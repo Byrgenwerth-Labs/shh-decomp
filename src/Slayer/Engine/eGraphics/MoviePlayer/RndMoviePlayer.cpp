@@ -90,7 +90,7 @@ TRndMoviePlayerPlatformSpecificData::TRndMoviePlayerPlatformSpecificData() // FU
 
 
 
-TRndMoviePlayerPlatformSpecificData::~TRndMoviePlayerPlatformSpecificData() // FUNCTION: SHH 0x111758a0 // STUB: SHH360 0x82996f78
+TRndMoviePlayerPlatformSpecificData::~TRndMoviePlayerPlatformSpecificData() // FUNCTION: SHH 0x111758a0 // FUNCTION: SHH360 0x82996f78
 {
 	Close();
 }
@@ -318,14 +318,14 @@ void TRndMoviePlayerPlatformSpecificData::OpenPreview(const char* pFilename, uns
 
 
 
-unsigned int TRndMoviePlayerPlatformSpecificData::GetFinishedFrameID() // FUNCTION: SHH 0x11175c70 // STUB: SHH360 0x829934a0
+unsigned int TRndMoviePlayerPlatformSpecificData::GetFinishedFrameID() // FUNCTION: SHH 0x11175c70 // FUNCTION: SHH360 0x829934a0
 {
 	return m_BinkBuffers.FrameNum;
 }
 
 
 
-void TRndMoviePlayerPlatformSpecificData::Play() // FUNCTION: SHH 0x11175c90 // STUB: SHH360 0x829934a8
+void TRndMoviePlayerPlatformSpecificData::Play() // FUNCTION: SHH 0x11175c90 // FUNCTION: SHH360 0x829934a8
 {
 	if (!(m_Status & RND_PLATFORMMOVIE_STATUS_PLAYING))
 		BinkPause(m_BinkHandle, 0);
@@ -338,7 +338,7 @@ void TRndMoviePlayerPlatformSpecificData::Play() // FUNCTION: SHH 0x11175c90 // 
 
 
 
-void TRndMoviePlayerPlatformSpecificData::Pause() // FUNCTION: SHH 0x11175cf0 // STUB: SHH360 0x82993500
+void TRndMoviePlayerPlatformSpecificData::Pause() // FUNCTION: SHH 0x11175cf0 // FUNCTION: SHH360 0x82993500
 {
 	if (!(m_Status & RND_PLATFORMMOVIE_STATUS_PAUSED))
 		BinkPause(m_BinkHandle, 1);
@@ -351,7 +351,7 @@ void TRndMoviePlayerPlatformSpecificData::Pause() // FUNCTION: SHH 0x11175cf0 //
 
 
 
-void TRndMoviePlayerPlatformSpecificData::Seek(unsigned int frameNum) // FUNCTION: SHH 0x11175d50 // STUB: SHH360 0x82993558
+void TRndMoviePlayerPlatformSpecificData::Seek(unsigned int frameNum) // FUNCTION: SHH 0x11175d50 // FUNCTION: SHH360 0x82993558
 {
 	BinkGoto(m_BinkHandle, frameNum + 1, 0);
 
@@ -527,7 +527,7 @@ void TRndMoviePlayerPlatformSpecificData::DecodeNextFrame() // FUNCTION: SHH 0x1
 
 
 
-void TRndMoviePlayerPlatformSpecificData::PrintUsageInformation() // FUNCTION: SHH 0x11176140 // STUB: SHH360 0x82993750
+void TRndMoviePlayerPlatformSpecificData::PrintUsageInformation() // FUNCTION: SHH 0x11176140 // FUNCTION: SHH360 0x82993750
 {
 	BINKSUMMARY summary;
 	BinkGetSummary(m_BinkHandle, &summary);
@@ -569,35 +569,35 @@ void TRndMoviePlayerPlatformSpecificData::PrintUsageInformation() // FUNCTION: S
 
 
 
-unsigned int TRndMoviePlayerPlatformSpecificData::GetWidth() const // FUNCTION: SHH 0x11176b80 // STUB: SHH360 0x829940c8
+unsigned int TRndMoviePlayerPlatformSpecificData::GetWidth() const // FUNCTION: SHH 0x11176b80 // FUNCTION: SHH360 0x829940c8
 {
 	return m_BinkHandle->Width;
 }
 
 
 
-unsigned int TRndMoviePlayerPlatformSpecificData::GetHeight() const // FUNCTION: SHH 0x11176ba0 // STUB: SHH360 0x829940d8
+unsigned int TRndMoviePlayerPlatformSpecificData::GetHeight() const // FUNCTION: SHH 0x11176ba0 // FUNCTION: SHH360 0x829940d8
 {
 	return m_BinkHandle->Height;
 }
 
 
 
-unsigned int TRndMoviePlayerPlatformSpecificData::GetNumFrames() const // FUNCTION: SHH 0x11176bc0 // STUB: SHH360 0x829940e8
+unsigned int TRndMoviePlayerPlatformSpecificData::GetNumFrames() const // FUNCTION: SHH 0x11176bc0 // FUNCTION: SHH360 0x829940e8
 {
 	return m_BinkHandle->Frames;
 }
 
 
 
-float TRndMoviePlayerPlatformSpecificData::GetFrameRate() const // FUNCTION: SHH 0x11176be0 // STUB: SHH360 0x829940f8
+float TRndMoviePlayerPlatformSpecificData::GetFrameRate() const // FUNCTION: SHH 0x11176be0 // FUNCTION: SHH360 0x829940f8
 {
 	return static_cast<float>(m_BinkHandle->FrameRate / m_BinkHandle->FrameRateDiv);
 }
 
 
 
-unsigned int TRndMoviePlayerPlatformSpecificData::GetCurrentFrameNumber() const // FUNCTION: SHH 0x11176c10 // STUB: SHH360 0x82994128
+unsigned int TRndMoviePlayerPlatformSpecificData::GetCurrentFrameNumber() const // FUNCTION: SHH 0x11176c10 // FUNCTION: SHH360 0x82994128
 {
 	return m_BinkHandle->FrameNum;
 }
@@ -1117,7 +1117,7 @@ static inline unsigned int BinkPercentageFull(BINK* bink)
 
 
 
-unsigned int TRndMoviePlayer::GetLowestFilledIOBufferPercentage() // FUNCTION: SHH 0x11177e00 // STUB: SHH360 0x82997080
+unsigned int TRndMoviePlayer::GetLowestFilledIOBufferPercentage() // FUNCTION: SHH 0x11177e00 // FUNCTION: SHH360 0x82997080
 {
 	unsigned int lowest = 100;
 	for (TSList<TRndMoviePlayerPlatformSpecificData*>::iterator it = m_pPlatformSpecficDataList->begin();
@@ -1240,7 +1240,7 @@ static void __stdcall BinkFree(void* ptr) // FUNCTION: SHH 0x11178480 static Bin
 
 
 
-void TRndMoviePlayer::Init() // FUNCTION: SHH 0x11178320 // STUB: SHH360 0x82996b78
+void TRndMoviePlayer::Init() // FUNCTION: SHH 0x11178320 // FUNCTION: SHH360 0x82996b78
 {
 	m_pMoviePlayerList = new TSList<TRndMoviePlayer*>;
 	m_pPlatformSpecficDataList = new TSList<TRndMoviePlayerPlatformSpecificData*>;
@@ -1253,14 +1253,14 @@ void TRndMoviePlayer::Init() // FUNCTION: SHH 0x11178320 // STUB: SHH360 0x82996
 
 
 }
-void TRndMoviePlayer::LoadShaders() // FUNCTION: SHH 0x111784a0 // STUB: SHH360 0x82994208
+void TRndMoviePlayer::LoadShaders() // FUNCTION: SHH 0x111784a0 // FUNCTION: SHH360 0x82994208
 {
 	m_pPxlShader_RenderCompositeMovieFrame = TRndShaderLib::GetPShaderByName("Movie", "PS_RenderCompositeMovieFrame");
 	m_pPxlShader_RenderCompositeMovieFrameNoAlpha = TRndShaderLib::GetPShaderByName("Movie", "PS_RenderMovieFrameNoAlpha");
 
 }
 
-void TRndMoviePlayer::UnloadShaders() // FUNCTION: SHH 0x111784e0 // STUB: SHH360 0x82994268
+void TRndMoviePlayer::UnloadShaders() // FUNCTION: SHH 0x111784e0 // FUNCTION: SHH360 0x82994268
 {
 	if (m_pPxlShader_RenderCompositeMovieFrame)
 		TRndShaderLib::ReleasePShader(m_pPxlShader_RenderCompositeMovieFrame);
@@ -1337,7 +1337,7 @@ void TRndMoviePlayer::BinkDummyOpen() // FUNCTION: SHH 0x111787d0
 	BinkClose(binkHandle);
 }
 
-void TRndMoviePlayer::DeleteDeferredTextures() // FUNCTION: SHH 0x11178900 // STUB: SHH360 0x82997318
+void TRndMoviePlayer::DeleteDeferredTextures() // FUNCTION: SHH 0x11178900 // FUNCTION: SHH360 0x82997318
 {
 	for (TSList<TRndTexture*>::iterator it = m_pTexturesToBeDeletedList->begin(); it != m_pTexturesToBeDeletedList->end(); ++it)
 	{
@@ -1348,7 +1348,7 @@ void TRndMoviePlayer::DeleteDeferredTextures() // FUNCTION: SHH 0x11178900 // ST
 	m_pTexturesToBeDeletedList->Clear();
 }
 
-void TRndMoviePlayer::SetFilenameToOpen(const char* pFilename) // FUNCTION: SHH 0x111789a0 // STUB: SHH360 0x829942d8
+void TRndMoviePlayer::SetFilenameToOpen(const char* pFilename) // FUNCTION: SHH 0x111789a0 // FUNCTION: SHH360 0x829942d8
 {
 	m_bOpenFromMemory = false;
 	if (m_movieFilename)
@@ -1364,7 +1364,7 @@ void TRndMoviePlayer::SetFilenameToOpen(const char* pFilename) // FUNCTION: SHH 
 
 }
 
-void TRndMoviePlayer::SetMemoryFileToOpen(const void* pMemoryFile) // FUNCTION: SHH 0x11178a20 // STUB: SHH360 0x82994350
+void TRndMoviePlayer::SetMemoryFileToOpen(const void* pMemoryFile) // FUNCTION: SHH 0x11178a20 // FUNCTION: SHH360 0x82994350
 {
 	m_bOpenFromMemory = true;
 	m_pMemoryFile = pMemoryFile;
@@ -1372,14 +1372,14 @@ void TRndMoviePlayer::SetMemoryFileToOpen(const void* pMemoryFile) // FUNCTION: 
 }
 
 
-void TRndMoviePlayer::Open() // FUNCTION: SHH 0x11178a40 // STUB: SHH360 0x82994360
+void TRndMoviePlayer::Open() // FUNCTION: SHH 0x11178a40 // FUNCTION: SHH360 0x82994360
 {
 	m_playerCommand |= RND_MOVIEPLAYER_COMMAND_OPEN;
 }
 
 
 
-void TRndMoviePlayer::OpenPreview() // FUNCTION: SHH 0x11178a60 // STUB: SHH360 0x82996ca8
+void TRndMoviePlayer::OpenPreview() // FUNCTION: SHH 0x11178a60 // FUNCTION: SHH360 0x82996ca8
 {
 	if (m_bOpenFromMemory)
 	{
@@ -1395,14 +1395,14 @@ void TRndMoviePlayer::OpenPreview() // FUNCTION: SHH 0x11178a60 // STUB: SHH360 
 	}
 }
 
-void TRndMoviePlayer::Close() // FUNCTION: SHH 0x11178b30 // STUB: SHH360 0x82994370
+void TRndMoviePlayer::Close() // FUNCTION: SHH 0x11178b30 // FUNCTION: SHH360 0x82994370
 {
 	m_playerCommand |= RND_MOVIEPLAYER_COMMAND_CLOSE;
 }
 
 
 
-void TRndMoviePlayer::Play() // FUNCTION: SHH 0x11178b50 // STUB: SHH360 0x82994380
+void TRndMoviePlayer::Play() // FUNCTION: SHH 0x11178b50 // FUNCTION: SHH360 0x82994380
 {
 	m_playerCommand &= ~RND_MOVIEPLAYER_COMMAND_PAUSE;
 	m_playerCommand |= RND_MOVIEPLAYER_COMMAND_PLAY;
@@ -1410,7 +1410,7 @@ void TRndMoviePlayer::Play() // FUNCTION: SHH 0x11178b50 // STUB: SHH360 0x82994
 
 
 
-void TRndMoviePlayer::Pause() // FUNCTION: SHH 0x11178b80 // STUB: SHH360 0x82994398
+void TRndMoviePlayer::Pause() // FUNCTION: SHH 0x11178b80 // FUNCTION: SHH360 0x82994398
 {
 	m_playerCommand &= ~RND_MOVIEPLAYER_COMMAND_PLAY;
 	m_playerCommand |= RND_MOVIEPLAYER_COMMAND_PAUSE;
@@ -1463,7 +1463,7 @@ void TRndMoviePlayer::Seek(unsigned int frameNum) // FUNCTION: SHH 0x11178bb0 //
 }
 
 
-void TRndMoviePlayer::Seek(float time) // FUNCTION: SHH 0x11178c70 // STUB: SHH360 0x82994440
+void TRndMoviePlayer::Seek(float time) // FUNCTION: SHH 0x11178c70 // FUNCTION: SHH360 0x82994440
 {
 	unsigned int frameNum = static_cast<unsigned int>(time * GetFrameRate());
 	Seek(frameNum);
@@ -1471,21 +1471,21 @@ void TRndMoviePlayer::Seek(float time) // FUNCTION: SHH 0x11178c70 // STUB: SHH3
 
 
 
-void TRndMoviePlayer::Loop(bool enable) // FUNCTION: SHH 0x11178cc0 // STUB: SHH360 0x829944b0
+void TRndMoviePlayer::Loop(bool enable) // FUNCTION: SHH 0x11178cc0 // FUNCTION: SHH360 0x829944b0
 {
 	m_bLoop = enable;
 }
 
 
 
-bool TRndMoviePlayer::IsPlaying() // FUNCTION: SHH 0x11178ce0 // STUB: SHH360 0x829944b8
+bool TRndMoviePlayer::IsPlaying() // FUNCTION: SHH 0x11178ce0 // FUNCTION: SHH360 0x829944b8
 {
 	return (m_playerCommand & RND_MOVIEPLAYER_COMMAND_PLAY) != 0;
 }
 
 
 
-bool TRndMoviePlayer::IsPaused() // FUNCTION: SHH 0x11178d00 // STUB: SHH360 0x829944c8
+bool TRndMoviePlayer::IsPaused() // FUNCTION: SHH 0x11178d00 // FUNCTION: SHH360 0x829944c8
 {
 	if (m_pPlatformSpecficData)
 		return (m_playerCommand & RND_MOVIEPLAYER_COMMAND_PAUSE) && !IsPlaybackDone();
@@ -1497,14 +1497,14 @@ bool TRndMoviePlayer::IsPaused() // FUNCTION: SHH 0x11178d00 // STUB: SHH360 0x8
 }
 
 
-bool TRndMoviePlayer::IsPlaybackDone() // FUNCTION: SHH 0x11178d50 // STUB: SHH360 0x82994540
+bool TRndMoviePlayer::IsPlaybackDone() // FUNCTION: SHH 0x11178d50 // FUNCTION: SHH360 0x82994540
 {
 	return GetCurrentFrameNumber() == GetNumFrames();
 }
 
 
 
-void TRndMoviePlayer::SetVolumeAllTracks(float volume) // FUNCTION: SHH 0x11178d90 // STUB: SHH360 0x829945a8
+void TRndMoviePlayer::SetVolumeAllTracks(float volume) // FUNCTION: SHH 0x11178d90 // FUNCTION: SHH360 0x829945a8
 {
 	m_playerCommand |= RND_MOVIEPLAYER_COMMAND_SETVOLUME;
 	m_currentVolume = volume;
@@ -1512,42 +1512,42 @@ void TRndMoviePlayer::SetVolumeAllTracks(float volume) // FUNCTION: SHH 0x11178d
 
 
 
-unsigned int TRndMoviePlayer::GetWidth() const // FUNCTION: SHH 0x11178dc0 // STUB: SHH360 0x829945c0
+unsigned int TRndMoviePlayer::GetWidth() const // FUNCTION: SHH 0x11178dc0 // FUNCTION: SHH360 0x829945c0
 {
 	return m_movieWidth;
 }
 
 
 
-unsigned int TRndMoviePlayer::GetHeight() const // FUNCTION: SHH 0x11178de0 // STUB: SHH360 0x829945c8
+unsigned int TRndMoviePlayer::GetHeight() const // FUNCTION: SHH 0x11178de0 // FUNCTION: SHH360 0x829945c8
 {
 	return m_movieHeight;
 }
 
 
 
-unsigned int TRndMoviePlayer::GetNumFrames() const // FUNCTION: SHH 0x11178e00 // STUB: SHH360 0x829945d0
+unsigned int TRndMoviePlayer::GetNumFrames() const // FUNCTION: SHH 0x11178e00 // FUNCTION: SHH360 0x829945d0
 {
 	return m_movieNumFrames;
 }
 
 
 
-float TRndMoviePlayer::GetFrameRate() const // FUNCTION: SHH 0x11178e20 // STUB: SHH360 0x829945d8
+float TRndMoviePlayer::GetFrameRate() const // FUNCTION: SHH 0x11178e20 // FUNCTION: SHH360 0x829945d8
 {
 	return m_movieFramerate;
 }
 
 
 
-unsigned int TRndMoviePlayer::GetCurrentFrameNumber() const // FUNCTION: SHH 0x11178e40 // STUB: SHH360 0x829945e0
+unsigned int TRndMoviePlayer::GetCurrentFrameNumber() const // FUNCTION: SHH 0x11178e40 // FUNCTION: SHH360 0x829945e0
 {
 	return m_movieCurrentFrameNum;
 }
 
 
 
-TRndTexture* TRndMoviePlayer::GetCurrentFrame() // FUNCTION: SHH 0x11178e60 // STUB: SHH360 0x829945e8
+TRndTexture* TRndMoviePlayer::GetCurrentFrame() // FUNCTION: SHH 0x11178e60 // FUNCTION: SHH360 0x829945e8
 {
 	return m_pFinalCompositeTexture;
 }
@@ -1560,18 +1560,18 @@ void TRndMoviePlayer::FreeGlobals() // FUNCTION: SHH 0x111788d0
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x11179c20 ??_GTRndMoviePlayer@@UAEPAXI@Z // STUB: SHH360 0x82997e38
+// FUNCTION: SHH 0x11179c20 ??_GTRndMoviePlayer@@UAEPAXI@Z // FUNCTION: SHH360 0x82997e38
 
 // Out-of-line instances owned by this object.
-// FUNCTION: SHH 0x11179c60 ?Clear@?$TSList@PAUTRndMoviePlayerPlatformSpecificData@@@@QAEXXZ // STUB: SHH360 0x829946d8
-// FUNCTION: SHH 0x11179cd0 ?Remove@?$TSList@PAUTRndMoviePlayerPlatformSpecificData@@@@QAE?AUiterator@1@ABQAUTRndMoviePlayerPlatformSpecificData@@@Z // STUB: SHH360 0x82997380
-// FUNCTION: SHH 0x11179d50 ?PushBack@?$TSList@PAUTRndMoviePlayerPlatformSpecificData@@@@QAEXABQAUTRndMoviePlayerPlatformSpecificData@@@Z // STUB: SHH360 0x82994740
-// FUNCTION: SHH 0x11179de0 ?Clear@?$TSList@PAUTRndMoviePlayer@@@@QAEXXZ // STUB: SHH360 0x829947c8
-// FUNCTION: SHH 0x11179e50 ?Remove@?$TSList@PAUTRndMoviePlayer@@@@QAE?AUiterator@1@ABQAUTRndMoviePlayer@@@Z // STUB: SHH360 0x829973e8
-// FUNCTION: SHH 0x11179ed0 ?PushBack@?$TSList@PAUTRndMoviePlayer@@@@QAEXABQAUTRndMoviePlayer@@@Z // STUB: SHH360 0x82994830
-// FUNCTION: SHH 0x11179f60 ?Clear@?$TSList@PAUTRndTexture@@@@QAEXXZ // STUB: SHH360 0x829948b8
-// FUNCTION: SHH 0x11179fd0 ?PushBack@?$TSList@PAUTRndTexture@@@@QAEXABQAUTRndTexture@@@Z // STUB: SHH360 0x82994920
-// FUNCTION: SHH 0x1117a060 ?Remove@?$TSList@PAUTRndMoviePlayerPlatformSpecificData@@@@QAE?AUiterator@1@U21@@Z // STUB: SHH360 0x82996e48
-// FUNCTION: SHH 0x1117a170 ?Remove@?$TSList@PAUTRndMoviePlayer@@@@QAE?AUiterator@1@U21@@Z // STUB: SHH360 0x82996ee0
+// FUNCTION: SHH 0x11179c60 ?Clear@?$TSList@PAUTRndMoviePlayerPlatformSpecificData@@@@QAEXXZ // FUNCTION: SHH360 0x829946d8
+// FUNCTION: SHH 0x11179cd0 ?Remove@?$TSList@PAUTRndMoviePlayerPlatformSpecificData@@@@QAE?AUiterator@1@ABQAUTRndMoviePlayerPlatformSpecificData@@@Z // FUNCTION: SHH360 0x82997380
+// FUNCTION: SHH 0x11179d50 ?PushBack@?$TSList@PAUTRndMoviePlayerPlatformSpecificData@@@@QAEXABQAUTRndMoviePlayerPlatformSpecificData@@@Z // FUNCTION: SHH360 0x82994740
+// FUNCTION: SHH 0x11179de0 ?Clear@?$TSList@PAUTRndMoviePlayer@@@@QAEXXZ // FUNCTION: SHH360 0x829947c8
+// FUNCTION: SHH 0x11179e50 ?Remove@?$TSList@PAUTRndMoviePlayer@@@@QAE?AUiterator@1@ABQAUTRndMoviePlayer@@@Z // FUNCTION: SHH360 0x829973e8
+// FUNCTION: SHH 0x11179ed0 ?PushBack@?$TSList@PAUTRndMoviePlayer@@@@QAEXABQAUTRndMoviePlayer@@@Z // FUNCTION: SHH360 0x82994830
+// FUNCTION: SHH 0x11179f60 ?Clear@?$TSList@PAUTRndTexture@@@@QAEXXZ // FUNCTION: SHH360 0x829948b8
+// FUNCTION: SHH 0x11179fd0 ?PushBack@?$TSList@PAUTRndTexture@@@@QAEXABQAUTRndTexture@@@Z // FUNCTION: SHH360 0x82994920
+// FUNCTION: SHH 0x1117a060 ?Remove@?$TSList@PAUTRndMoviePlayerPlatformSpecificData@@@@QAE?AUiterator@1@U21@@Z // FUNCTION: SHH360 0x82996e48
+// FUNCTION: SHH 0x1117a170 ?Remove@?$TSList@PAUTRndMoviePlayer@@@@QAE?AUiterator@1@U21@@Z // FUNCTION: SHH360 0x82996ee0
 
 template void TSList<TRndMoviePlayerPlatformSpecificData*>::PushBack(TRndMoviePlayerPlatformSpecificData* const&);

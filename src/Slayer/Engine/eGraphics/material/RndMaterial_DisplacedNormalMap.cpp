@@ -27,7 +27,7 @@
 
 
 
-TRndMaterial_DisplacedNormalMap::TRndMaterial_DisplacedNormalMap() // FUNCTION: SHH 0x11081dc0 // STUB: SHH360 0x8289c8c8
+TRndMaterial_DisplacedNormalMap::TRndMaterial_DisplacedNormalMap() // FUNCTION: SHH 0x11081dc0 // FUNCTION: SHH360 0x8289c8c8
 {
 	m_type = RND_MATERIAL_DISPLACEDNORMALMAP;
 	m_subTypeID = 0;
@@ -46,14 +46,14 @@ TRndMaterial_DisplacedNormalMap::TRndMaterial_DisplacedNormalMap() // FUNCTION: 
 
 
 
-TRndMaterial_DisplacedNormalMap::~TRndMaterial_DisplacedNormalMap() // FUNCTION: SHH 0x11081f50 // STUB: SHH360 0x8289c988
+TRndMaterial_DisplacedNormalMap::~TRndMaterial_DisplacedNormalMap() // FUNCTION: SHH 0x11081f50 // FUNCTION: SHH360 0x8289c988
 {
 }
 
 
 
 
-void TRndMaterial_DisplacedNormalMap::LoadShaders() // FUNCTION: SHH 0x11081f70 // STUB: SHH360 0x8289d048
+void TRndMaterial_DisplacedNormalMap::LoadShaders() // FUNCTION: SHH 0x11081f70 // FUNCTION: SHH360 0x8289d048
 {
 	LoadMaterialShaders("M_DISPNM");
 	for (unsigned int i = 0; i < RND_MATERIALGEOM_NUM_TYPES; ++i)
@@ -79,13 +79,13 @@ void TRndMaterial_DisplacedNormalMap::LoadShaders() // FUNCTION: SHH 0x11081f70 
 
 
 
-void TRndMaterial_DisplacedNormalMap::UnloadShaders() // FUNCTION: SHH 0x11082bf0 // STUB: SHH360 0x8289c998
+void TRndMaterial_DisplacedNormalMap::UnloadShaders() // FUNCTION: SHH 0x11082bf0 // FUNCTION: SHH360 0x8289c998
 {
 	UnloadMaterialShaders();
 }
 
 
-void TRndMaterial_DisplacedNormalMap::LoadFromArchive(TArchive& archive, bool ignoreTextures) // FUNCTION: SHH 0x11082df0 // STUB: SHH360 0x8289d120
+void TRndMaterial_DisplacedNormalMap::LoadFromArchive(TArchive& archive, bool ignoreTextures) // FUNCTION: SHH 0x11082df0 // FUNCTION: SHH360 0x8289d120
 {
 
 	TRndMaterial::LoadFromArchive(archive, ignoreTextures);
@@ -204,7 +204,7 @@ void TRndMaterial_DisplacedNormalMap::Enable() // FUNCTION: SHH 0x11083080 // ST
 
 
 
-void TRndMaterial_DisplacedNormalMap::AttachToRenderable(TRndRenderable* pRenderable) // FUNCTION: SHH 0x11083690 // STUB: SHH360 0x8289c9a0
+void TRndMaterial_DisplacedNormalMap::AttachToRenderable(TRndRenderable* pRenderable) // FUNCTION: SHH 0x11083690 // FUNCTION: SHH360 0x8289c9a0
 {
 	AttachCommonToRenderable(pRenderable);
 }
@@ -212,12 +212,12 @@ void TRndMaterial_DisplacedNormalMap::AttachToRenderable(TRndRenderable* pRender
 
 
 
-void TRndMaterial_DisplacedNormalMap::DetachFromRenderable(TRndRenderable* pRenderable) // FUNCTION: SHH 0x110836b0 // STUB: SHH360 0x8289c9a8
+void TRndMaterial_DisplacedNormalMap::DetachFromRenderable(TRndRenderable* pRenderable) // FUNCTION: SHH 0x110836b0 // FUNCTION: SHH360 0x8289c9a8
 {
 }
 
 
-inline void TRndMaterial_DisplacedNormalMap::ProcessLerpVisualHint(TRndVisualHint* pHint, int& frameNumber, float& percentile) // FUNCTION: SHH 0x11085b30 // STUB: SHH360 0x8289d288
+inline void TRndMaterial_DisplacedNormalMap::ProcessLerpVisualHint(TRndVisualHint* pHint, int& frameNumber, float& percentile) // FUNCTION: SHH 0x11085b30 // FUNCTION: SHH360 0x8289d288
 {
 	TRndVisualHint_Lerp* pLerpHint = static_cast<TRndVisualHint_Lerp*>(pHint);
 
@@ -240,7 +240,7 @@ inline void TRndMaterial_DisplacedNormalMap::ProcessVisualHints(TRndRenderable* 
 #undef RND_VISUALHINT_PROCESS_DISPLACEMENT
 
 	bool displacementTextureWasReplaced = false;
-	pHint = pRenderable->m_visualHints[0].m_hintQueue[RND_VISUALHINTLIFE_TEMPORARY].m_pNext;
+	pHint = pRenderable->m_visualHints[RndOutBufferIndex].m_hintQueue[RND_VISUALHINTLIFE_TEMPORARY].m_pNext;
 	while (pHint)
 	{
 		switch (pHint->GetType())
@@ -344,7 +344,7 @@ inline void TRndMaterial_DisplacedNormalMap::ProcessVisualHintsShadowPass(TRndRe
 
 	int frameNumber = 0;
 	float percentile = 0.0f;
-	TRndVisualHint* pHint = pRenderable->m_visualHints[0].m_hintQueue[RND_VISUALHINTLIFE_TEMPORARY].m_pNext;
+	TRndVisualHint* pHint = pRenderable->m_visualHints[RndOutBufferIndex].m_hintQueue[RND_VISUALHINTLIFE_TEMPORARY].m_pNext;
 	bool displacementTextureWasReplaced = false;
 	while (pHint)
 	{
@@ -386,12 +386,12 @@ inline void TRndMaterial_DisplacedNormalMap::ProcessVisualHintsShadowPass(TRndRe
 
 
 
-bool TRndMaterial_DisplacedNormalMap::PreProcessVisualHints(TRndRenderable* pRenderable) // FUNCTION: SHH 0x110836c0 // STUB: SHH360 0x828a02c8
+bool TRndMaterial_DisplacedNormalMap::PreProcessVisualHints(TRndRenderable* pRenderable) // FUNCTION: SHH 0x110836c0 // FUNCTION: SHH360 0x828a02c8
 {
 	bool bMaterialInvalid = pRenderable->IsInvisible();
 	if (!bMaterialInvalid)
 	{
-		TRndVisualHint* pHint = pRenderable->m_visualHints[0].m_hintQueue[RND_VISUALHINTLIFE_TEMPORARY].m_pNext;
+		TRndVisualHint* pHint = pRenderable->m_visualHints[RndOutBufferIndex].m_hintQueue[RND_VISUALHINTLIFE_TEMPORARY].m_pNext;
 		float percentile = 0.0f;
 		while (pHint)
 		{
@@ -518,7 +518,7 @@ void TRndMaterial_DisplacedNormalMap::Render(TRndRenderable* pRenderable) // FUN
 
 
 
-// FUNCTION: SHH 0x11084230 ??_GTRndMaterial_DisplacedNormalMap@@UAEPAXI@Z // STUB: SHH360 0x8289cfe8
+// FUNCTION: SHH 0x11084230 ??_GTRndMaterial_DisplacedNormalMap@@UAEPAXI@Z // FUNCTION: SHH360 0x8289cfe8
 
 
 

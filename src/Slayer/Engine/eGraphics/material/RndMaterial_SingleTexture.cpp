@@ -17,7 +17,7 @@
 
 
 
-TRndMaterial_SingleTexture::TRndMaterial_SingleTexture() // FUNCTION: SHH 0x110ce680 // STUB: SHH360 0x828fa5e0
+TRndMaterial_SingleTexture::TRndMaterial_SingleTexture() // FUNCTION: SHH 0x110ce680 // FUNCTION: SHH360 0x828fa5e0
 {
 	m_type = RND_MATERIAL_SINGLETEXTURE;
 	m_subTypeID = 0;
@@ -29,14 +29,14 @@ TRndMaterial_SingleTexture::TRndMaterial_SingleTexture() // FUNCTION: SHH 0x110c
 
 
 
-TRndMaterial_SingleTexture::~TRndMaterial_SingleTexture() // FUNCTION: SHH 0x110ce770 // STUB: SHH360 0x828fa670
+TRndMaterial_SingleTexture::~TRndMaterial_SingleTexture() // FUNCTION: SHH 0x110ce770 // FUNCTION: SHH360 0x828fa670
 {
 
 }
 
 
 
-void TRndMaterial_SingleTexture::LoadShaders() // FUNCTION: SHH 0x110ce790 // STUB: SHH360 0x828fadc0
+void TRndMaterial_SingleTexture::LoadShaders() // FUNCTION: SHH 0x110ce790 // FUNCTION: SHH360 0x828fadc0
 {
 	LoadMaterialShaders("M_ST");
 }
@@ -44,14 +44,14 @@ void TRndMaterial_SingleTexture::LoadShaders() // FUNCTION: SHH 0x110ce790 // ST
 
 
 
-void TRndMaterial_SingleTexture::UnloadShaders() // FUNCTION: SHH 0x110cf340 // STUB: SHH360 0x828fa680
+void TRndMaterial_SingleTexture::UnloadShaders() // FUNCTION: SHH 0x110cf340 // FUNCTION: SHH360 0x828fa680
 {
 	UnloadMaterialShaders();
 }
 
 
 
-void TRndMaterial_SingleTexture::LoadFromArchive(TArchive& archive, bool ignoreTextures) // FUNCTION: SHH 0x110cf540 // STUB: SHH360 0x828fa688
+void TRndMaterial_SingleTexture::LoadFromArchive(TArchive& archive, bool ignoreTextures) // FUNCTION: SHH 0x110cf540 // FUNCTION: SHH360 0x828fa688
 {
 
 	TRndMaterial::LoadFromArchive(archive, ignoreTextures);
@@ -110,7 +110,7 @@ void TRndMaterial_SingleTexture::Enable() // FUNCTION: SHH 0x110cf610 // STUB: S
 
 
 
-void TRndMaterial_SingleTexture::AttachToRenderable(TRndRenderable* pRenderable) // FUNCTION: SHH 0x110cf860 // STUB: SHH360 0x828fa718
+void TRndMaterial_SingleTexture::AttachToRenderable(TRndRenderable* pRenderable) // FUNCTION: SHH 0x110cf860 // FUNCTION: SHH360 0x828fa718
 {
 	AttachCommonToRenderable(pRenderable);
 }
@@ -118,7 +118,7 @@ void TRndMaterial_SingleTexture::AttachToRenderable(TRndRenderable* pRenderable)
 
 
 
-void TRndMaterial_SingleTexture::DetachFromRenderable(TRndRenderable* pRenderable) // FUNCTION: SHH 0x110cf880 // STUB: SHH360 0x828fa720
+void TRndMaterial_SingleTexture::DetachFromRenderable(TRndRenderable* pRenderable) // FUNCTION: SHH 0x110cf880 // FUNCTION: SHH360 0x828fa720
 {
 
 }
@@ -182,7 +182,7 @@ void TRndMaterial_SingleTexture::Render(TRndRenderable* pRenderable) // FUNCTION
 
 
 
-// FUNCTION: SHH 0x110cff70 ??_ETRndMaterial_SingleTexture@@UAEPAXI@Z // STUB: SHH360 0x828fad60
+// FUNCTION: SHH 0x110cff70 ??_ETRndMaterial_SingleTexture@@UAEPAXI@Z // FUNCTION: SHH360 0x828fad60
 
 // FUNCTION: SHH 0x110ce7b0 static LoadMaterialShaders
 // FUNCTION: SHH 0x110cf350 static UnloadMaterialShaders

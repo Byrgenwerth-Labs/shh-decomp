@@ -24,18 +24,18 @@ unsigned short TRndShaderLib::m_maxDynamicPShaderIdx;
 TRndVShader TRndShaderLib::m_pVShaders[1024];
 TRndPShader TRndShaderLib::m_pPShaders[8192];
 static inline TEInterface* IEngine() { return IStandard->base.pIF; }
+#ifdef _XBOX
+#define RND_PUSH_TIMER(name) TTimerManager::XboxPushTimer(__FILE__, __LINE__, name)
+#define RND_POP_TIMER() TTimerManager::XboxPopTimer(__FILE__, __LINE__)
+#else
+#define RND_PUSH_TIMER(name) TTimerManager::PushTimer(__FILE__, __LINE__, name)
+#define RND_POP_TIMER() TTimerManager::PopTimer(__FILE__, __LINE__)
+#endif
 
 
 
 
-
-
-
-
-
-
-
-void TRndShaderLib::Init() // FUNCTION: SHH 0x1116fd10 // STUB: SHH360 0x82982ec8
+void TRndShaderLib::Init() // FUNCTION: SHH 0x1116fd10 // FUNCTION: SHH360 0x82982ec8
 {
 	m_maxDynamicVShaderIdx = 0;
 	m_maxDynamicPShaderIdx = 0;
@@ -55,7 +55,11 @@ void TRndShaderLib::Init() // FUNCTION: SHH 0x1116fd10 // STUB: SHH360 0x82982ec
 		m_pPShaders[j].m_pDX9Handle = 0;
 	}
 
+#ifdef _XBOX
+	StrCpy(TRndDeviceManager::s_shaderPath, "d:\\Shaders\\");
+#else
 	StrCpy(TRndDeviceManager::s_shaderPath, "..\\Engine\\Shaders\\");
+#endif
 	TVector4 dummyFogCoeff(0.0f, 0.0f, 0.0f, 0.0f);
 	TVector4 dummyFogCol(0.0f, 0.0f, 0.0f, 0.0f);
 	TVector4 dummyFogConstants(1.0f, 1.0f, 1.0f, 1.0f);
@@ -81,12 +85,8 @@ void TRndShaderLib::Init() // FUNCTION: SHH 0x1116fd10 // STUB: SHH360 0x82982ec
 
 
 
-
-
-
-
 }
-void TRndShaderLib::Shutdown() // FUNCTION: SHH 0x1116ff90 // STUB: SHH360 0x82982300
+void TRndShaderLib::Shutdown() // FUNCTION: SHH 0x1116ff90 // FUNCTION: SHH360 0x82982300
 {
 	for (unsigned short i = 0; i < RNDDX9_SHADERLIB_MAX_VSHADERS; ++i)
 	{
@@ -109,7 +109,7 @@ void TRndShaderLib::Shutdown() // FUNCTION: SHH 0x1116ff90 // STUB: SHH360 0x829
 		}
 	}
 }
-void TRndShaderLib::CleanupUnusedVShaders() // FUNCTION: SHH 0x11170200 // STUB: SHH360 0x829824b0
+void TRndShaderLib::CleanupUnusedVShaders() // FUNCTION: SHH 0x11170200 // FUNCTION: SHH360 0x829824b0
 {
 	for (unsigned short i = 0; i < 1024; ++i)
 	{
@@ -120,7 +120,7 @@ void TRndShaderLib::CleanupUnusedVShaders() // FUNCTION: SHH 0x11170200 // STUB:
 		}
 	}
 }
-void TRndShaderLib::CleanupUnusedPShaders() // FUNCTION: SHH 0x11170280 // STUB: SHH360 0x82982518
+void TRndShaderLib::CleanupUnusedPShaders() // FUNCTION: SHH 0x11170280 // FUNCTION: SHH360 0x82982518
 {
 	for (unsigned short i = 0; i < 8192; ++i)
 	{
@@ -131,7 +131,7 @@ void TRndShaderLib::CleanupUnusedPShaders() // FUNCTION: SHH 0x11170280 // STUB:
 		}
 	}
 }
-TRndVShader* TRndShaderLib::GetVShaderByName(const char* pFilename, const char* pFunctionName) // FUNCTION: SHH 0x11170300 // STUB: SHH360 0x82983078
+TRndVShader* TRndShaderLib::GetVShaderByName(const char* pFilename, const char* pFunctionName) // FUNCTION: SHH 0x11170300 // FUNCTION: SHH360 0x82983078
 {
 	unsigned short firstUnusedShaderSlot = 0;
 	for (unsigned short i = 0; i < m_maxDynamicVShaderIdx; ++i)
@@ -145,7 +145,7 @@ TRndVShader* TRndShaderLib::GetVShaderByName(const char* pFilename, const char* 
 		if (i < firstUnusedShaderSlot && !m_pVShaders[i].m_numRefs)
 			firstUnusedShaderSlot = i;
 	}
-	TTimerManager::PushTimer(__FILE__, __LINE__, "LoadAndCompileShader");
+	RND_PUSH_TIMER("LoadAndCompileShader");
 	if (!firstUnusedShaderSlot)
 	{
 		firstUnusedShaderSlot = m_maxDynamicVShaderIdx;
@@ -161,13 +161,13 @@ TRndVShader* TRndShaderLib::GetVShaderByName(const char* pFilename, const char* 
 	++m_pVShaders[firstUnusedShaderSlot].m_numRefs;
 
 
-	TTimerManager::PopTimer(__FILE__, __LINE__);
+	RND_POP_TIMER();
 	return &m_pVShaders[firstUnusedShaderSlot];
 
 
 
 }
-void TRndShaderLib::ReleaseVShader(TRndVShader* pVShader) // FUNCTION: SHH 0x11170540 // STUB: SHH360 0x82982578
+void TRndShaderLib::ReleaseVShader(TRndVShader* pVShader) // FUNCTION: SHH 0x11170540 // FUNCTION: SHH360 0x82982578
 {
 	ASSERTMSG(pVShader, TString("Trying to release NULL vertex shader"));
 	ASSERTMSG(pVShader->m_numRefs, TString("Trying to release vertex shader with num refs=0"));
@@ -176,7 +176,7 @@ void TRndShaderLib::ReleaseVShader(TRndVShader* pVShader) // FUNCTION: SHH 0x111
 
 
 
-TRndPShader* TRndShaderLib::GetPShaderByName(const char* pFilename, const char* pFunctionName) // FUNCTION: SHH 0x111706d0 // STUB: SHH360 0x82983248
+TRndPShader* TRndShaderLib::GetPShaderByName(const char* pFilename, const char* pFunctionName) // FUNCTION: SHH 0x111706d0 // FUNCTION: SHH360 0x82983248
 {
 	unsigned short firstUnusedShaderSlot = 0;
 	for (unsigned short i = 0; i < m_maxDynamicPShaderIdx; ++i)

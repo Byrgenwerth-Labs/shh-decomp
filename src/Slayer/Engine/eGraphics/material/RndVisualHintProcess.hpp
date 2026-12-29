@@ -19,7 +19,7 @@
 
 	TResource<TRndTexture> pTexture = m_pTextures ? m_pTextures[0] : TResource<TRndTexture>::Null;
 
-	TRndVisualHint* pHint = pRenderable->m_visualHints[0].m_hintQueue[RND_VISUALHINTLIFE_TEMPORARY].m_pNext;
+	TRndVisualHint* pHint = pRenderable->m_visualHints[RndOutBufferIndex].m_hintQueue[RND_VISUALHINTLIFE_TEMPORARY].m_pNext;
 	while (pHint)
 	{
 		switch (pHint->GetType())

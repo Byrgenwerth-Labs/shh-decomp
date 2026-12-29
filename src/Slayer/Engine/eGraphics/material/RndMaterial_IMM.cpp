@@ -53,7 +53,7 @@ static TRndImmVertexShaderBatch pVertexShaders[1];
 
 
 
-TRndMaterial_IMM::TRndMaterial_IMM() // FUNCTION: SHH 0x1109e130 // STUB: SHH360 0x828c0390
+TRndMaterial_IMM::TRndMaterial_IMM() // FUNCTION: SHH 0x1109e130 // FUNCTION: SHH360 0x828c0390
 {
 	m_type = RND_MATERIAL_IMM;
 	m_subTypeID = 0;
@@ -67,14 +67,14 @@ TRndMaterial_IMM::TRndMaterial_IMM() // FUNCTION: SHH 0x1109e130 // STUB: SHH360
 
 
 
-TRndMaterial_IMM::~TRndMaterial_IMM() // FUNCTION: SHH 0x1109e220 // STUB: SHH360 0x828c0420
+TRndMaterial_IMM::~TRndMaterial_IMM() // FUNCTION: SHH 0x1109e220 // FUNCTION: SHH360 0x828c0420
 {
 	UnloadShaders();
 }
 
 
 
-void TRndMaterial_IMM::LoadShaders() // FUNCTION: SHH 0x1109e270 // STUB: SHH360 0x828c01e8
+void TRndMaterial_IMM::LoadShaders() // FUNCTION: SHH 0x1109e270 // FUNCTION: SHH360 0x828c01e8
 {
 	if (refCount == 0)
 	{
@@ -97,7 +97,7 @@ void TRndMaterial_IMM::LoadShaders() // FUNCTION: SHH 0x1109e270 // STUB: SHH360
 
 
 
-void TRndMaterial_IMM::UnloadShaders() // FUNCTION: SHH 0x1109e2f0 // STUB: SHH360 0x828c0280
+void TRndMaterial_IMM::UnloadShaders() // FUNCTION: SHH 0x1109e2f0 // FUNCTION: SHH360 0x828c0280
 {
 	if (--refCount == 0)
 	{
@@ -116,7 +116,7 @@ void TRndMaterial_IMM::UnloadShaders() // FUNCTION: SHH 0x1109e2f0 // STUB: SHH3
 
 
 
-void TRndMaterial_IMM::LoadFromArchive(TArchive& archive, bool ignoreTextures) // FUNCTION: SHH 0x1109e370 // STUB: SHH360 0x828c02f0
+void TRndMaterial_IMM::LoadFromArchive(TArchive& archive, bool ignoreTextures) // FUNCTION: SHH 0x1109e370 // FUNCTION: SHH360 0x828c02f0
 {
 
 	TRndMaterial::LoadFromArchive(archive, ignoreTextures);
@@ -174,7 +174,7 @@ void TRndMaterial_IMM::Enable() // FUNCTION: SHH 0x1109e440 // STUB: SHH360 0x82
 
 
 
-void TRndMaterial_IMM::AttachToRenderable(TRndRenderable* pRenderable) // FUNCTION: SHH 0x1109e690 // STUB: SHH360 0x828c0380
+void TRndMaterial_IMM::AttachToRenderable(TRndRenderable* pRenderable) // FUNCTION: SHH 0x1109e690 // FUNCTION: SHH360 0x828c0380
 {
 	AttachCommonToRenderable(pRenderable);
 }
@@ -182,12 +182,12 @@ void TRndMaterial_IMM::AttachToRenderable(TRndRenderable* pRenderable) // FUNCTI
 
 
 
-void TRndMaterial_IMM::DetachFromRenderable(TRndRenderable* pRenderable) // FUNCTION: SHH 0x1109e6b0 // STUB: SHH360 0x828c0388
+void TRndMaterial_IMM::DetachFromRenderable(TRndRenderable* pRenderable) // FUNCTION: SHH 0x1109e6b0 // FUNCTION: SHH360 0x828c0388
 {
 }
 
 
-// FUNCTION: SHH 0x1109ea10 ??_GTRndMaterial_IMM@@UAEPAXI@Z // STUB: SHH360 0x828c0460
+// FUNCTION: SHH 0x1109ea10 ??_GTRndMaterial_IMM@@UAEPAXI@Z // FUNCTION: SHH360 0x828c0460
 
 
 #include "../VisualHints/RndVisualHint_AddLight.h"

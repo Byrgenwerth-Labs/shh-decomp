@@ -65,7 +65,7 @@ TFXStripInstance::~TFXStripInstance() // FUNCTION: SHH 0x1100ad40 // FUNCTION: S
 
 
 
-bool TFXStripInstance::Init(TResource<TFXTemplate>& pTemplate) // FUNCTION: SHH 0x1100adb0 // Recover template reference conversion and initialization frame. // STUB: SHH360 0x8283e2e0
+bool TFXStripInstance::Init(TResource<TFXTemplate>& pTemplate) // FUNCTION: SHH 0x1100adb0 // Recover template reference conversion and initialization frame. // FUNCTION: SHH360 0x8283e2e0
 {
 	if (!TFXInstance::Init(pTemplate))
 		return false;
@@ -126,7 +126,7 @@ void TFXStripInstance::Reset() // FUNCTION: SHH 0x1100af30 // FUNCTION: SHH360 0
 
 
 
-int TFXStripInstance::Tick(float elapsed, const TMatrix4& tmParent) // FUNCTION: SHH 0x1100afc0 // Recover the tick's branch temporaries and template access frame. // STUB: SHH360 0x8283e490
+int TFXStripInstance::Tick(float elapsed, const TMatrix4& tmParent) // FUNCTION: SHH 0x1100afc0 // Recover the tick's branch temporaries and template access frame. // FUNCTION: SHH360 0x8283e490
 {
 	int result = TFXInstance::Tick(elapsed, tmParent);
 	unsigned char state = UpdateState(elapsed);
@@ -207,7 +207,7 @@ void TFXStripInstance::TickInterpolators(float elapsed) // FUNCTION: SHH 0x1100b
 
 
 
-int TFXStripInstance::Render(const TMatrix4& cameraPos, const TMatrix4& objectPos, float fade) // FUNCTION: SHH 0x1100b370 // STUB: SHH360 0x8283d770
+int TFXStripInstance::Render(const TMatrix4& cameraPos, const TMatrix4& objectPos, float fade) // FUNCTION: SHH 0x1100b370 // FUNCTION: SHH360 0x8283d770
 {
 	if (IsActive())
 		RenderStrip(cameraPos.rl);
@@ -219,7 +219,7 @@ int TFXStripInstance::Render(const TMatrix4& cameraPos, const TMatrix4& objectPo
 
 
 
-void TFXStripInstance::Trigger() // FUNCTION: SHH 0x1100b3b0 // STUB: SHH360 0x8283e800
+void TFXStripInstance::Trigger() // FUNCTION: SHH 0x1100b3b0 // FUNCTION: SHH360 0x8283e800
 {
 	Reset();
 	TFXInstance::ChangeState(FXACTIVATE, 0.0f);
@@ -514,7 +514,7 @@ void TFXStripInstance::RenderStrip(const TVector& cameraPos) // FUNCTION: SHH 0x
 
 
 
-void TFXStripInstance::RenderStripDebug() // FUNCTION: SHH 0x1100c240 // STUB: SHH360 0x8283fc60
+void TFXStripInstance::RenderStripDebug() // FUNCTION: SHH 0x1100c240 // FUNCTION: SHH360 0x8283fc60
 {
 	TString lifetime;
 	TMatrix4 pos(true);

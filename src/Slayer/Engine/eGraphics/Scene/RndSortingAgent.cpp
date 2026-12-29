@@ -2,7 +2,11 @@
 #include "../Geometry/RndGeometry.h"
 #include "../Geometry/RndMesh.h"
 #include "../material/RndMaterial.h"
+#ifdef _XBOX
+#include <xtl.h>
+#else
 #include <d3d9.h>
+#endif
 #include "../../../Standard/StdMem_Track.h"
 #include <new>
 // include: c:\slayer\pc\slayer\engine\egraphics
@@ -26,7 +30,6 @@ struct TRndSortBand
 	TRndDepthNode** m_ppNodes;
 	void Init(unsigned int numNodes);
 };
-
 // GLOBAL: SHH 0x11e57c90
 static TRndDepthNode* s_pNode;
 // GLOBAL: SHH 0x11e57c94
@@ -68,7 +71,6 @@ struct TRndSortingGroupMask
 	}
 };
 static TRndSortingGroupMask s_usedSortingGroups; // GLOBAL: SHH 0x11e57de8
-
 inline void TRndSortBand::Init(unsigned int bias)
 {
 	m_bias = bias;
@@ -85,9 +87,7 @@ inline void TRndSortNodeBias::operator+=(unsigned char group)
 {
 	data += static_cast<unsigned int>(group) << 24;
 }
-
 static unsigned int s_activeLightReceiverFlag; // GLOBAL: SHH 0x11e57c88
-
 struct TRndConcatenatedGeometry : public TRndGeometry
 {
 	TRndConcatenatedGeometry(TRndRenderable* pRenderable, TRndGeometry* pGeometry) // FUNCTION: SHH 0x1113e820 // STUB: SHH360 0x82956668
@@ -106,7 +106,9 @@ struct TRndConcatenatedGeometry : public TRndGeometry
 		m_primitiveType = pGeometry->m_primitiveType;
 		m_pIndexBuffer = pGeometry->m_pIndexBuffer;
 		m_numIndices = pGeometry->m_numIndices;
+#ifndef _XBOX
 		unk90 = pGeometry->unk90;
+#endif
 		m_profileNumPolys = pGeometry->m_profileNumPolys;
 		m_visualHints[0].SetParent(&pRenderable->m_visualHints[0]);
 	}
@@ -122,23 +124,23 @@ struct TRndConcatenatedGeometry : public TRndGeometry
 	{
 		m_numVtx += pGeometry->m_numVtx;
 		m_numIndices += pGeometry->m_numIndices;
+#ifndef _XBOX
 		if (unk90 < pGeometry->unk90)
 		{
 			unk90 = pGeometry->unk90;
 		}
+#endif
 		m_profileNumPolys += pGeometry->m_profileNumPolys;
 	}
 	static void* operator new(unsigned int size)
 	{
 		return TRndStackPool::Alloc(size, RND_MEM_ALIGN_16);
 	}
-	static void operator delete(void*) {} // FUNCTION: SHH 0x1113ea00 // STUB: SHH360 0x829567b8
+	static void operator delete(void*) {} // FUNCTION: SHH 0x1113ea00 // FUNCTION: SHH360 0x829567b8
 };
 
-
 static TRndSMData s_globalVisibility; // GLOBAL: SHH 0x11e57cb0
-
-inline void TRndSortNodeCategorized::Init(TRndMaterial* pMaterial) // FUNCTION: SHH 0x1113e780 // STUB: SHH360 0x82956898
+inline void TRndSortNodeCategorized::Init(TRndMaterial* pMaterial) // FUNCTION: SHH 0x1113e780 // FUNCTION: SHH360 0x82956898
 {
 	TRndSceneLink* pLink = static_cast<TRndSceneLink*>(TRndStackPool::Alloc(sizeof(TRndSceneLink), RND_MEM_ALIGN_16));
 	pLink->m_pData = pMaterial;
@@ -150,9 +152,7 @@ inline void TRndSortNodeCategorized::Init(TRndMaterial* pMaterial) // FUNCTION: 
 	}
 	m_pMaterial = pLink;
 	m_pNext = 0;
-
 }
-
 struct TRndSortNodeShader
 {
 	TRndSortNodeCategorized* m_pNode;
@@ -684,7 +684,7 @@ void TRndSortingAgent::SortOpaques() // FUNCTION: SHH 0x11139c20 // STUB: SHH360
 
 
 
-void TRndSortingAgent::AddPreviousBatchToRenderList() // FUNCTION: SHH 0x11139fa0 // STUB: SHH360 0x82957aa8
+void TRndSortingAgent::AddPreviousBatchToRenderList() // FUNCTION: SHH 0x11139fa0 // FUNCTION: SHH360 0x82957aa8
 {
 	struct TTmpBatchStuff
 	{
@@ -863,7 +863,7 @@ inline void TRndConcatBatch::AddMaterialAndGeometry(TRndMaterial* pMaterial, TRn
 }
 
 
-inline void TRndSortingAgent::AddConcatenatedGeometry(TRndMaterial* pMaterial, TRndRenderable* pRenderable, TRndGeometry* pGeometry) // FUNCTION: SHH 0x1113f2d0 // STUB: SHH360 0x82957cb8
+inline void TRndSortingAgent::AddConcatenatedGeometry(TRndMaterial* pMaterial, TRndRenderable* pRenderable, TRndGeometry* pGeometry) // FUNCTION: SHH 0x1113f2d0 // FUNCTION: SHH360 0x82957cb8
 {
 	const TRndDynamicRenderable* pTransformParent = pRenderable->m_pTransformParent;
 	if (pTransformParent != m_concatenationData.m_pTransformParent || m_concatenationData.m_currentVertexBuffer != pGeometry->m_pVtxStreams[0].m_pVertexBuffer)
@@ -1363,7 +1363,7 @@ void TRndSortingAgent::ProcessSkinnedModel(TRndModel* pModel, TRndSceneList* pRe
 }
 
 
-TRndLightBatchMeshAssociation* TRndSortingAgent::GetLightBatch(unsigned __int64 projectorKey, unsigned __int64 perPixelKey) // FUNCTION: SHH 0x1113bdc0 // STUB: SHH360 0x82957190
+TRndLightBatchMeshAssociation* TRndSortingAgent::GetLightBatch(unsigned __int64 projectorKey, unsigned __int64 perPixelKey) // FUNCTION: SHH 0x1113bdc0 // FUNCTION: SHH360 0x82957190
 {
 	TRndLightBatchMeshAssociation* pBatch = m_pLightBatches->m_pNext;
 	while (pBatch)
@@ -1387,7 +1387,7 @@ TRndLightBatchMeshAssociation* TRndSortingAgent::GetLightBatch(unsigned __int64 
 }
 
 
-void TRndSortingAgent::InvalidateLightBatches() // FUNCTION: SHH 0x1113beb0 // STUB: SHH360 0x82957230
+void TRndSortingAgent::InvalidateLightBatches() // FUNCTION: SHH 0x1113beb0 // FUNCTION: SHH360 0x82957230
 {
 	TRndLightBatchMeshAssociation* pBatch = m_pLightBatches;
 	while (pBatch)
@@ -2054,7 +2054,7 @@ void TRndSortingAgent::Execute() // FUNCTION: SHH 0x1113c220 // STUB: SHH360 0x8
 
 
 
-void TRndLightBatchMeshAssociation::AddRenderable(TRndSceneList* pRenderList, TRndMaterial* pMaterial, TRndRenderable* pRenderable) // FUNCTION: SHH 0x1113f080 // STUB: SHH360 0x82956580
+void TRndLightBatchMeshAssociation::AddRenderable(TRndSceneList* pRenderList, TRndMaterial* pMaterial, TRndRenderable* pRenderable) // FUNCTION: SHH 0x1113f080 // FUNCTION: SHH360 0x82956580
 {
 	TRndRenderableBatchPass* pRenderableList = m_pRenderableList;
 	TRndRenderableBatchPass** ppRenderableList = &m_pRenderableList;
@@ -2085,7 +2085,7 @@ void TRndLightBatchMeshAssociation::AddRenderable(TRndSceneList* pRenderList, TR
 }
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x1113e740 ??_ETRndSortingAgent@@UAEPAXI@Z // STUB: SHH360 0x829574f0
+// FUNCTION: SHH 0x1113e740 ??_ETRndSortingAgent@@UAEPAXI@Z // FUNCTION: SHH360 0x829574f0
 
 
 

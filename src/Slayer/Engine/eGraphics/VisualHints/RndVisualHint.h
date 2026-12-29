@@ -99,7 +99,7 @@ inline void TRndVisualHintQueue::Add(TRndVisualHint* pHint) // FUNCTION: SHH 0x1
 
 struct TRndVisualHintManager
 {
-	enum { RND_VISUALHINT_THREAD_BUFFER_COUNT = 1 };
+	enum { RND_VISUALHINT_THREAD_BUFFER_COUNT = RND_THREAD_BUFFER_COUNT };
 	TRndVisualHintQueue m_hintQueue[2];
 	int m_threadIndex;
 	static TRndVisualHintManagerLink* s_pTempLink[2];

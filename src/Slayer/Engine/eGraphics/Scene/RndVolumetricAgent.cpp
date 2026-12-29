@@ -60,7 +60,7 @@ static TVector4 g_PoissonScaled[8];
 
 
 
-TRndVolumetricAgent::TRndVolumetricAgent() // FUNCTION: SHH 0x1113fdb0 // STUB: SHH360 0x8295d998
+TRndVolumetricAgent::TRndVolumetricAgent() // FUNCTION: SHH 0x1113fdb0 // FUNCTION: SHH360 0x8295d998
 {
 	InitLists(1, 0, 1);
 	LoadShaders();
@@ -114,13 +114,13 @@ void TRndVolumetricAgent::CalcRangeScaleAndShift(float attenuationRange, float a
 
 
 
-void TRndVolumetricAgent::SetRangeRescaleConstant(float rangeScale, float rangeShift, unsigned int rangeRescaleReg) // FUNCTION: SHH 0x1113ff00 // STUB: SHH360 0x8295d4a0
+void TRndVolumetricAgent::SetRangeRescaleConstant(float rangeScale, float rangeShift, unsigned int rangeRescaleReg) // FUNCTION: SHH 0x1113ff00 // FUNCTION: SHH360 0x8295d4a0
 {
 	// The shader uses two components of the uploaded register.
 	float values[2] = { rangeScale, rangeShift };
 	TRndDriver::SetPixelShaderConstant(rangeRescaleReg, values, 0, 1, 1);
 }
-void TRndVolumetricAgent::SetupVolAttenParams(bool directionAttenEnabled, float globalAtten0to1) // FUNCTION: SHH 0x1113ff60 // STUB: SHH360 0x8295d520
+void TRndVolumetricAgent::SetupVolAttenParams(bool directionAttenEnabled, float globalAtten0to1) // FUNCTION: SHH 0x1113ff60 // FUNCTION: SHH360 0x8295d520
 {
 	enum { VOL_ATTENUATION_PARAMETERS = 114 };
 	// The shader uses three components of the uploaded register.
@@ -270,7 +270,7 @@ struct TVolumetricRenderingPass
 
 	TVolumetricRenderingPass() { m_depthBufMin = FLT_MAX; m_depthBufMax = -FLT_MAX; m_numRenderables = 0; m_totalComplexity = 0; }
 
-	void AddInitial(TRndVolumetric* pVol, float depthBufMin, float depthBufMax) // FUNCTION: SHH 0x11141a80 // STUB: SHH360 0x8295ed08
+	void AddInitial(TRndVolumetric* pVol, float depthBufMin, float depthBufMax) // FUNCTION: SHH 0x11141a80 // FUNCTION: SHH360 0x8295ed08
 	{
 		m_depthBufMin = depthBufMin;
 		m_depthBufMax = depthBufMax;
@@ -284,7 +284,7 @@ struct TVolumetricRenderingPass
 		Add(pVol, depthBufMin, depthBufMax);
 	}
 
-	bool DoVolumetricParamsMatch(TRndVolumetric* pVol) // FUNCTION: SHH 0x11141bd0 // STUB: SHH360 0x8295d5e8
+	bool DoVolumetricParamsMatch(TRndVolumetric* pVol) // FUNCTION: SHH 0x11141bd0 // FUNCTION: SHH360 0x8295d5e8
 	{
 		return m_densityClamp == pVol->GetDensityClamp() &&
 			m_densityScale == pVol->GetDensityScale() &&
@@ -966,4 +966,4 @@ void TRndVolumetricAgent::UnloadShaders() // FUNCTION: SHH 0x11141410 // STUB: S
 	TRndShaderLib::ReleasePShader(gpPShaderFogBuffer);
 	TRndShaderLib::ReleasePShader(gpPShaderFullScreen);
 }
-// FUNCTION: SHH 0x11141a40 // STUB: SHH360 0x8295fa28
+// FUNCTION: SHH 0x11141a40 // FUNCTION: SHH360 0x8295fa28

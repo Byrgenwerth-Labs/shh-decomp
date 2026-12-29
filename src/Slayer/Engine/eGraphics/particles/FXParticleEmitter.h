@@ -61,7 +61,9 @@ public:
 	virtual void UpdateEmitter() = 0;
 	virtual TVector* GetDims() = 0;
 	virtual void Serialize(TArchive& aArchive);
+#ifndef _XBOX
 	virtual void GetOptionsList(TOptionsList&) = 0;
+#endif
 	int GetEmissionMultiplier() { return m_EmissionMultipier; }
 	TEmitterClass GetClassType() { return m_Types; }
 

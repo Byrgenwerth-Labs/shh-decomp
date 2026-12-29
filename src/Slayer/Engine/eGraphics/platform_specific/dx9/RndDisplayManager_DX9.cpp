@@ -1,4 +1,8 @@
+#ifdef _XBOX
+#include <xtl.h>
+#else
 #include <d3d9.h>
+#endif
 #include "../../system/RndDisplayManager.h"
 #include "../../system/rndDeviceManager.h"
 #include "../../material/RndDynamicTexture.h"
@@ -9,6 +13,7 @@
 #include "../../../../Standard/StdAssert.h"
 #include "../../../../Standard/StdCriticalSection.h"
 #include "../../../../Standard/StdSimple.h"
+#ifndef _XBOX
 bool GetValidFullscreenMode(float width, float height, IDirect3D9* pD3D, unsigned int adapter, D3DDISPLAYMODE* pMode) // FUNCTION: SHH 0x1116c540
 {
 	const D3DFORMAT formats[] = { D3DFMT_X8R8G8B8 };
@@ -31,13 +36,13 @@ bool GetValidFullscreenMode(float width, float height, IDirect3D9* pD3D, unsigne
 	}
 	return false;
 }
-
 bool GetValidFullscreenMode(IDirect3D9* pD3D, unsigned int adapter, D3DDISPLAYMODE* pMode) // FUNCTION: SHH 0x1116c660
 {
 	D3DDISPLAYMODE mode;
 	pD3D->GetAdapterDisplayMode(D3DADAPTER_DEFAULT, &mode);
 	return GetValidFullscreenMode(float(mode.Width), float(mode.Height), pD3D, adapter, pMode);
 }
+#endif
 
 #include "../../system/RndCameraState.hpp"
 #include "../../VisualHints/RndVisualHint.h"
@@ -70,11 +75,6 @@ static unsigned int gHeapSize;
 
 
 
-
-
-
-
-
 void TRndDisplayManager::Init(unsigned short xResolution, unsigned short yResolution, TRndPixelFormat bufferFmt, bool windowed, void* hWnd) // FUNCTION: SHH 0x1116c6c0 // STUB: SHH360 0x82981798
 { ASSERTMSG(gpD3D==NULL, TString("Error while trying to initialize Direct3D more than once!"));
 	ASSERTMSG(gpD3DDevice==NULL, TString("Error while trying to initialize Direct3D more than once!"));
@@ -87,6 +87,7 @@ void TRndDisplayManager::Init(unsigned short xResolution, unsigned short yResolu
 
 	D3DFORMAT format = D3DFMT_A8R8G8B8;
 	unsigned int refreshRate = 60;
+#ifndef _XBOX
 	if (!windowed)
 	{
 		unsigned int adapter = D3DADAPTER_DEFAULT;
@@ -100,7 +101,6 @@ void TRndDisplayManager::Init(unsigned short xResolution, unsigned short yResolu
 
 
 
-
 				ASSERTMSG(false, TString("Couldn't get valid fullscreen mode."));
 			}
 		}
@@ -109,6 +109,7 @@ void TRndDisplayManager::Init(unsigned short xResolution, unsigned short yResolu
 		format = mode.Format;
 		refreshRate = mode.RefreshRate;
 	}
+#endif
 
 	unsigned int createDeviceFlags = D3DCREATE_HARDWARE_VERTEXPROCESSING;
 	D3DPRESENT_PARAMETERS d3dpp;
@@ -135,10 +136,9 @@ void TRndDisplayManager::Init(unsigned short xResolution, unsigned short yResolu
 		result = gpD3D->CreateDevice(D3DADAPTER_DEFAULT, D3DDEVTYPE_HAL, NULL, createDeviceFlags, &d3dpp, &gpD3DDevice);
 	else
 		result = gpD3D->CreateDevice(D3DADAPTER_DEFAULT, D3DDEVTYPE_HAL, (HWND)hWnd, createDeviceFlags, &d3dpp, &gpD3DDevice);
+#ifndef _XBOX
 	SendMessage((HWND)hWnd, WM_SETFOCUS, 0, 0);
-
-
-
+#endif
 
 
 
@@ -525,7 +525,7 @@ void TRndDisplayManager::EnableConditionalNode(TRndConditionalNode* pNode) // FU
 
 
 
-void TRndDisplayManager::RestoreHiDepthAndStencil() // FUNCTION: SHH 0x1116d800 // STUB: SHH360 0x82981f18
+void TRndDisplayManager::RestoreHiDepthAndStencil() // FUNCTION: SHH 0x1116d800 // FUNCTION: SHH360 0x82981f18
 {
 }
 
@@ -613,7 +613,7 @@ void TRndDisplayManager::RestoreHiDepthAndStencil() // FUNCTION: SHH 0x1116d800 
 
 
 
-
+#ifndef _XBOX
 void TRndDeviceManager::AddManagedTexture(TRndTexture* texture) // FUNCTION: SHH 0x1116d810
 {
 	if (!gDisableTextureCaching)
@@ -1896,3 +1896,4 @@ void TRndDeviceManager::OnActivate(bool bForce) // FUNCTION: SHH 0x1116d980
 	s_renderTargetsWereReset = true;
 	Trace("eGraphics: Done activating");
 }
+#endif

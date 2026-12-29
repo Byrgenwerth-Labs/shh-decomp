@@ -7,11 +7,11 @@
 #include "../../../../Standard/StdAssert.h"
 #include <string.h>
 
+#ifdef _XBOX
+#include <xtl.h>
+#else
 #include <d3d9.h>
-
-
-
-
+#endif
 
 
 

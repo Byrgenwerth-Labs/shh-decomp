@@ -19,7 +19,7 @@
 
 
 
-TRndMaterial_TripleTexturedNormalMap::TRndMaterial_TripleTexturedNormalMap() // FUNCTION: SHH 0x110d7540 // STUB: SHH360 0x829045b0
+TRndMaterial_TripleTexturedNormalMap::TRndMaterial_TripleTexturedNormalMap() // FUNCTION: SHH 0x110d7540 // FUNCTION: SHH360 0x829045b0
 {
 	m_type = RND_MATERIAL_TRIPLETEXTUREDNORMALMAP;
 	m_subTypeID = 0;
@@ -34,14 +34,14 @@ TRndMaterial_TripleTexturedNormalMap::TRndMaterial_TripleTexturedNormalMap() // 
 
 
 
-TRndMaterial_TripleTexturedNormalMap::~TRndMaterial_TripleTexturedNormalMap() // FUNCTION: SHH 0x110d76a0 // STUB: SHH360 0x82904658
+TRndMaterial_TripleTexturedNormalMap::~TRndMaterial_TripleTexturedNormalMap() // FUNCTION: SHH 0x110d76a0 // FUNCTION: SHH360 0x82904658
 {
 }
 
 
 
 
-void TRndMaterial_TripleTexturedNormalMap::LoadShaders() // FUNCTION: SHH 0x110d76c0 // STUB: SHH360 0x82904e00
+void TRndMaterial_TripleTexturedNormalMap::LoadShaders() // FUNCTION: SHH 0x110d76c0 // FUNCTION: SHH360 0x82904e00
 {
 	LoadMaterialShaders("M_TTNM");
 }
@@ -49,14 +49,14 @@ void TRndMaterial_TripleTexturedNormalMap::LoadShaders() // FUNCTION: SHH 0x110d
 
 
 
-void TRndMaterial_TripleTexturedNormalMap::UnloadShaders() // FUNCTION: SHH 0x110d8270 // STUB: SHH360 0x82904668
+void TRndMaterial_TripleTexturedNormalMap::UnloadShaders() // FUNCTION: SHH 0x110d8270 // FUNCTION: SHH360 0x82904668
 {
 	UnloadMaterialShaders();
 }
 
 
 
-void TRndMaterial_TripleTexturedNormalMap::LoadFromArchive(TArchive& archive, bool ignoreTextures) // FUNCTION: SHH 0x110d8470 // STUB: SHH360 0x82904670
+void TRndMaterial_TripleTexturedNormalMap::LoadFromArchive(TArchive& archive, bool ignoreTextures) // FUNCTION: SHH 0x110d8470 // FUNCTION: SHH360 0x82904670
 {
 
 	TRndMaterial::LoadFromArchive(archive, ignoreTextures);
@@ -139,7 +139,7 @@ void TRndMaterial_TripleTexturedNormalMap::Enable() // FUNCTION: SHH 0x110d8610 
 
 
 
-void TRndMaterial_TripleTexturedNormalMap::AttachToRenderable(TRndRenderable* pRenderable) // FUNCTION: SHH 0x110d8a90 // STUB: SHH360 0x82904758
+void TRndMaterial_TripleTexturedNormalMap::AttachToRenderable(TRndRenderable* pRenderable) // FUNCTION: SHH 0x110d8a90 // FUNCTION: SHH360 0x82904758
 {
 	AttachCommonToRenderable(pRenderable);
 }
@@ -147,7 +147,7 @@ void TRndMaterial_TripleTexturedNormalMap::AttachToRenderable(TRndRenderable* pR
 
 
 
-void TRndMaterial_TripleTexturedNormalMap::DetachFromRenderable(TRndRenderable* pRenderable) // FUNCTION: SHH 0x110d8ab0 // STUB: SHH360 0x82904760
+void TRndMaterial_TripleTexturedNormalMap::DetachFromRenderable(TRndRenderable* pRenderable) // FUNCTION: SHH 0x110d8ab0 // FUNCTION: SHH360 0x82904760
 {
 }
 
@@ -196,7 +196,7 @@ void TRndMaterial_TripleTexturedNormalMap::Render(TRndRenderable* pRenderable) /
 }
 
 
-// FUNCTION: SHH 0x110d9280 ??_ETRndMaterial_TripleTexturedNormalMap@@UAEPAXI@Z // STUB: SHH360 0x82904da0
+// FUNCTION: SHH 0x110d9280 ??_ETRndMaterial_TripleTexturedNormalMap@@UAEPAXI@Z // FUNCTION: SHH360 0x82904da0
 
 // FUNCTION: SHH 0x110d76e0 static LoadMaterialShaders
 // FUNCTION: SHH 0x110d8280 static UnloadMaterialShaders

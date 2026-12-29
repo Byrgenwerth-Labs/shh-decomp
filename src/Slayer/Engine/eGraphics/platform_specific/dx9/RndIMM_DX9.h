@@ -3,8 +3,12 @@
 
 struct TRndPool;
 struct TMutex;
+#ifdef _XBOX
+#include "RndResource_DX9.h"
+#else
 struct TRndVertexBufferResource;
 struct TRndIndexBufferResource;
+#endif
 
 struct TRndImmPlatformStream
 {

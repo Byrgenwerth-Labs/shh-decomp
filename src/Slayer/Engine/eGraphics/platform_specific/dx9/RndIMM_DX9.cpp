@@ -1,4 +1,5 @@
 // path: Slayer\Engine\eGraphics\platform_specific\Dx9\RndIMM_DX9.cpp
+#ifndef _XBOX
 #include "../../Geometry/RndIMM.h"
 #include "../../system/RndResourceManager.h"
 #include "RndResource_DX9.h"
@@ -25,7 +26,6 @@ static void DefaultDestroyVertexBuffer(void* pBuffer, TRndPool*) // FUNCTION: SH
 	if (pBuffer)
 		TRndResourceManager::Destroy(static_cast<TRndVertexBufferResource*>(pBuffer));
 }
-
 
 
 
@@ -709,3 +709,4 @@ void TRndImmGeometry::Render() // FUNCTION: SHH 0x11166c10
 
 
 
+#endif

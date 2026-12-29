@@ -36,6 +36,6 @@ public:
 
 
 
-inline unsigned int TRndMaterial_Mirror::GetVersion() { return 1; } // FUNCTION: SHH 0x110b8940 // STUB: SHH360 0x828de468
+inline unsigned int TRndMaterial_Mirror::GetVersion() { return 1; } // FUNCTION: SHH 0x110b8940 // FUNCTION: SHH360 0x828de468
 
 #endif

@@ -10,7 +10,7 @@
 #include "../platform_specific/dx9/RndDriver_DX9.h"
 #include "../Geometry/RndIMM.h"
 #include "../system/RndCameraState.h"
-inline bool TRndMaterial::PreProcessVisualHints(TRndRenderable* pRenderable) // FUNCTION: SHH 0x11066ee0 // STUB: SHH360 0x8287afa0
+inline bool TRndMaterial::PreProcessVisualHints(TRndRenderable* pRenderable) // FUNCTION: SHH 0x11066ee0 // FUNCTION: SHH360 0x8287afa0
 {
 	return !pRenderable->IsInvisible();
 }
@@ -117,7 +117,7 @@ inline void TRndMaterial::PrepareForShadowMappingRender(const unsigned int mode,
 
 
 
-inline void TRndMaterial::SetCommonDepthCoefficients(const unsigned int commonDepthCoefficientsReg) // FUNCTION: SHH 0x110806a0 // STUB: SHH360 0x82898ba0
+inline void TRndMaterial::SetCommonDepthCoefficients(const unsigned int commonDepthCoefficientsReg) // FUNCTION: SHH 0x110806a0 // FUNCTION: SHH360 0x82898ba0
 {
 	float depthCoefficients[4];
 	TRndCameraState::GetDepthCoefficientsForDepthTextureRendering(depthCoefficients[0], depthCoefficients[1], depthCoefficients[2], depthCoefficients[3]);
@@ -163,7 +163,7 @@ inline TRndMaterialGeomHint TRndMaterial::ObjectMode(TRndRenderable* pRenderable
 
 
 inline void TRndMaterial::ApplyDebugLighting(const bool bDisableLighting, const unsigned int ambientTintAndLerp,
-	const unsigned int ambientAdd, bool& bUseSunlight, unsigned int& numProjectors, unsigned int& numPerPixels) // FUNCTION: SHH 0x11080890 // STUB: SHH360 0x82898c40
+	const unsigned int ambientAdd, bool& bUseSunlight, unsigned int& numProjectors, unsigned int& numPerPixels) // FUNCTION: SHH 0x11080890 // FUNCTION: SHH360 0x82898c40
 {
 	if (bDisableLighting)
 	{

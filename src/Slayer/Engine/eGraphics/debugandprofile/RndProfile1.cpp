@@ -2,7 +2,11 @@
 #include "../system/RndMemory.h"
 #include "../../../Standard/StdIDString.hpp"
 #include "../../../Standard/StdTimer.h"
+#ifdef _XBOX
+#include <xtl.h>
+#else
 #include <windows.h>
+#endif
 
 TRndProfile* TRndProfile::s_pCurrent;
 TRndProfile* TRndProfile::s_pGPUNodes;
@@ -21,18 +25,14 @@ unsigned int TRndProfile::s_bIsGPU;
 
 
 
-
-
-
-
-void TRndProfile::BeginGPUSampleCallback(unsigned int context) // FUNCTION: SHH 0x1102ebc0 // STUB: SHH360 0x82851658
+void TRndProfile::BeginGPUSampleCallback(unsigned int context) // FUNCTION: SHH 0x1102ebc0 // FUNCTION: SHH360 0x82851658
 {
 	QueryPerformanceCounter(reinterpret_cast<LARGE_INTEGER*>(&reinterpret_cast<TRndProfile*>(context)->m_ticks));
 }
 
 
 
-void TRndProfile::EndGPUSampleCallback(unsigned int context) // FUNCTION: SHH 0x1102ebe0 // STUB: SHH360 0x82851660
+void TRndProfile::EndGPUSampleCallback(unsigned int context) // FUNCTION: SHH 0x1102ebe0 // FUNCTION: SHH360 0x82851660
 {
 	LARGE_INTEGER ticks;
 	QueryPerformanceCounter(&ticks);
@@ -40,7 +40,7 @@ void TRndProfile::EndGPUSampleCallback(unsigned int context) // FUNCTION: SHH 0x
 }
 
 
-void TRndProfile::SubtractChildTime(TRndProfile* pChild) // FUNCTION: SHH 0x1102ec10 // STUB: SHH360 0x828516a0
+void TRndProfile::SubtractChildTime(TRndProfile* pChild) // FUNCTION: SHH 0x1102ec10 // FUNCTION: SHH360 0x828516a0
 {
 	TRndProfile* pParent = pChild->m_pParent;
 	if (pParent)
@@ -56,9 +56,14 @@ void TRndProfile::SubtractChildTime(TRndProfile* pChild) // FUNCTION: SHH 0x1102
 
 void TRndProfile::OutputStats() // FUNCTION: SHH 0x1102ec60 // MATCH-PENDING: R17, the empty dead conditional stands in for the X360 GPU-profiler BlockUntilIdle; without it every register is off by one, and the PC text is unknown // STUB: SHH360 0x82851700
 {
+#ifdef _XBOX
+	if (TRndDisplayManager::DebugRenderModeEnabled(RND_DEBUGMODE_GPUPROFILER))
+		gpD3DDevice->BlockUntilIdle();
+#else
 	if (false && TRndDisplayManager::DebugRenderModeEnabled(RND_DEBUGMODE_GPUPROFILER)) // X360 _d lines 55-57 block the GPU until idle here; the PC build compiles the test away
 	{
 	}
+#endif
 
 	TRndProfile* pNode = s_pGPUNodes;
 	unsigned int numNodes = 0;

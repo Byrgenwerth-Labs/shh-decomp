@@ -185,7 +185,7 @@ void TRndVFXDepthOfField::UnloadShaders() // FUNCTION: SHH 0x1115e070 // STUB: S
 }
 
 
-TRndVFXDepthOfField::TRndVFXDepthOfField() // FUNCTION: SHH 0x1115e120 // STUB: SHH360 0x8297acf0
+TRndVFXDepthOfField::TRndVFXDepthOfField() // FUNCTION: SHH 0x1115e120 // FUNCTION: SHH360 0x8297acf0
 {
 	m_type = RND_VFX_DEPTHOFFIELD;
 	m_bIsEnabled = false;
@@ -447,7 +447,7 @@ void TRndVFXDepthOfField::Release() // FUNCTION: SHH 0x1115eae0 // STUB: SHH360 
 
 
 
-void TRndVFXDepthOfField::SetParams(float power, float _near, float focusPoint, float _far) // FUNCTION: SHH 0x1115eca0 // STUB: SHH360 0x8297ad70
+void TRndVFXDepthOfField::SetParams(float power, float _near, float focusPoint, float _far) // FUNCTION: SHH 0x1115eca0 // FUNCTION: SHH360 0x8297ad70
 {
 	m_DOFPower = power <= 2.0 ? power : 0.5f;
 	m_nearPlane = _near;

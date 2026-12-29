@@ -12,7 +12,7 @@
 
 
 
-inline void TRndProjectorLight::SetLightType(TRndLightType lightType) // FUNCTION: SHH 0x10e50780 // STUB: SHH360 0x829125a0
+inline void TRndProjectorLight::SetLightType(TRndLightType lightType) // FUNCTION: SHH 0x10e50780 // FUNCTION: SHH360 0x829125a0
 {
 	ASSERTMSG((m_usageFlags & RND_CAMUSAGE_LIMITED_ACCESS)==0, "Can not edit a sector light!");
 	m_type = lightType;
@@ -25,7 +25,7 @@ inline void TRndProjectorLight::SetLightType(TRndLightType lightType) // FUNCTIO
 
 
 
-inline void TRndProjectorLight::SetShadowmapContainsStatic(bool enable) // FUNCTION: SHH 0x10e508a0 // STUB: SHH360 0x82912648
+inline void TRndProjectorLight::SetShadowmapContainsStatic(bool enable) // FUNCTION: SHH 0x10e508a0 // FUNCTION: SHH360 0x82912648
 {
 	ASSERTMSG((m_usageFlags & RND_CAMUSAGE_LIMITED_ACCESS)==0, "Can not edit a sector light!");
 	if (enable)
@@ -36,7 +36,7 @@ inline void TRndProjectorLight::SetShadowmapContainsStatic(bool enable) // FUNCT
 
 
 
-inline void TRndProjectorLight::SetShadowmapContainsDynamic(bool enable) // FUNCTION: SHH 0x10e509a0 // STUB: SHH360 0x829126e8
+inline void TRndProjectorLight::SetShadowmapContainsDynamic(bool enable) // FUNCTION: SHH 0x10e509a0 // FUNCTION: SHH360 0x829126e8
 {
 	ASSERTMSG((m_usageFlags & RND_CAMUSAGE_LIMITED_ACCESS)==0, "Can not edit a sector light!");
 	if (enable)
@@ -47,7 +47,7 @@ inline void TRndProjectorLight::SetShadowmapContainsDynamic(bool enable) // FUNC
 
 
 
-inline void TRndProjectorLight::SetAttenuationType(TRndLightAttenuationType attenuationType, float power) // FUNCTION: SHH 0x10e50aa0 // STUB: SHH360 0x82912788
+inline void TRndProjectorLight::SetAttenuationType(TRndLightAttenuationType attenuationType, float power) // FUNCTION: SHH 0x10e50aa0 // FUNCTION: SHH360 0x82912788
 {
 	ASSERTMSG((m_usageFlags & RND_CAMUSAGE_LIMITED_ACCESS)==0, "Can not edit a sector light!");
 	m_attenuationType = attenuationType;
@@ -118,7 +118,7 @@ inline void TRndPixelLight::SetAttenuationType(TRndLightAttenuationType attenuat
 }
 
 // rndlight.h:218
-inline void TRndLight::SetName(const char* pName) // FUNCTION: SHH 0x10e50670 // STUB: SHH360 0x82948308
+inline void TRndLight::SetName(const char* pName) // FUNCTION: SHH 0x10e50670 // FUNCTION: SHH360 0x82948308
 {
 	m_name = TIDString(pName);
 	StrCpy(m_pName, pName);

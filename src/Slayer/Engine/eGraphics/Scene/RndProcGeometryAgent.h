@@ -1,24 +1,24 @@
 #ifndef RNDPROCGEOMETRYAGENT_H
 #define RNDPROCGEOMETRYAGENT_H
-
 #include "RndAgent.h"
 #include "RndScene.h"
-
 struct TRndSceneList;
 template <class T> struct THashMulti;
 struct TRndRenderable;
 struct TProcessedSkinnedRenderable;
+#ifdef _XBOX
+#include "../platform_specific/dx9/RndResource_DX9.h"
+#else
 struct TRndVertexBufferResource;
-
+#endif
 enum { MAX_NUM_PROC_GEOMETRY_VTX_BANKS = 32 };
-
 struct TRndProcGeometryVtxBank
 {
 	struct TProcVtxBuffer
 	{
 		TRndVertexBufferResource* m_pBuffer;
 		unsigned int m_syncFence;
-		TProcVtxBuffer() // FUNCTION: SHH 0x111223e0 // STUB: SHH360 0x8293fe40
+		TProcVtxBuffer() // FUNCTION: SHH 0x111223e0 // FUNCTION: SHH360 0x8293fe40
 		{
 			m_pBuffer = 0;
 			m_syncFence = 0;
@@ -167,7 +167,7 @@ public:
 
 
 
-inline void TRndProcGeometryAgent::AddList(TRndSceneList* pList) // FUNCTION: SHH 0x111382f0 // STUB: SHH360 0x829486e8
+inline void TRndProcGeometryAgent::AddList(TRndSceneList* pList) // FUNCTION: SHH 0x111382f0 // FUNCTION: SHH360 0x829486e8
 {
 	if (pList->m_renderableList.GetHead())
 	{

@@ -32,7 +32,7 @@
 
 
 
-TRndMaterial_LerpMaskNormalMap::TRndMaterial_LerpMaskNormalMap() // FUNCTION: SHH 0x110a3760 // STUB: SHH360 0x828c88e0
+TRndMaterial_LerpMaskNormalMap::TRndMaterial_LerpMaskNormalMap() // FUNCTION: SHH 0x110a3760 // FUNCTION: SHH360 0x828c88e0
 {
 	m_type = RND_MATERIAL_LERPMASKNORMALMAP;
 	m_subTypeID = 0;
@@ -55,11 +55,11 @@ TRndMaterial_LerpMaskNormalMap::TRndMaterial_LerpMaskNormalMap() // FUNCTION: SH
 
 
 
-TRndMaterial_LerpMaskNormalMap::~TRndMaterial_LerpMaskNormalMap() // FUNCTION: SHH 0x110a3950 // STUB: SHH360 0x828c8138
+TRndMaterial_LerpMaskNormalMap::~TRndMaterial_LerpMaskNormalMap() // FUNCTION: SHH 0x110a3950 // FUNCTION: SHH360 0x828c8138
 {
 }
 
-void TRndMaterial_LerpMaskNormalMap::LoadShaders() // FUNCTION: SHH 0x110a3970 // STUB: SHH360 0x828c8a20
+void TRndMaterial_LerpMaskNormalMap::LoadShaders() // FUNCTION: SHH 0x110a3970 // FUNCTION: SHH360 0x828c8a20
 {
 	LOAD_MASK_MATERIAL_SHADERS("M_LMASKNM", "M_LMASKNM_S", "M_LMASKNM_ZPP");
 }
@@ -74,7 +74,7 @@ void TRndMaterial_LerpMaskNormalMap::LoadShaders() // FUNCTION: SHH 0x110a3970 /
 
 
 
-void TRndMaterial_LerpMaskNormalMap::UnloadShaders() // FUNCTION: SHH 0x110a47a0 // STUB: SHH360 0x828c8150
+void TRndMaterial_LerpMaskNormalMap::UnloadShaders() // FUNCTION: SHH 0x110a47a0 // FUNCTION: SHH360 0x828c8150
 {
 	UnloadMaterialShaders();
 }
@@ -233,7 +233,7 @@ void TRndMaterial_LerpMaskNormalMap::Enable() // FUNCTION: SHH 0x110a4cd0 // STU
 
 
 
-void TRndMaterial_LerpMaskNormalMap::AttachToRenderable(TRndRenderable* pRenderable) // FUNCTION: SHH 0x110a5360 // STUB: SHH360 0x828c81c8
+void TRndMaterial_LerpMaskNormalMap::AttachToRenderable(TRndRenderable* pRenderable) // FUNCTION: SHH 0x110a5360 // FUNCTION: SHH360 0x828c81c8
 {
 	AttachCommonToRenderable(pRenderable);
 }
@@ -241,7 +241,7 @@ void TRndMaterial_LerpMaskNormalMap::AttachToRenderable(TRndRenderable* pRendera
 
 
 
-void TRndMaterial_LerpMaskNormalMap::DetachFromRenderable(TRndRenderable* pRenderable) // FUNCTION: SHH 0x110a5380 // STUB: SHH360 0x828c81d0
+void TRndMaterial_LerpMaskNormalMap::DetachFromRenderable(TRndRenderable* pRenderable) // FUNCTION: SHH 0x110a5380 // FUNCTION: SHH360 0x828c81d0
 {
 }
 
@@ -287,7 +287,7 @@ inline void TRndMaterial_LerpMaskNormalMap::ProcessVisualHintsShadowPass(TRndRen
 {
 	float lerpValues[2] = { m_lerpThresholdMinRange[0], m_lerpThresholdMinRange[1] };
 
-	TRndVisualHint* pHint = pRenderable->m_visualHints[0].m_hintQueue[RND_VISUALHINTLIFE_TEMPORARY].GetHead();
+	TRndVisualHint* pHint = pRenderable->m_visualHints[RndOutBufferIndex].m_hintQueue[RND_VISUALHINTLIFE_TEMPORARY].GetHead();
 	while (pHint)
 	{
 		switch (pHint->GetType())
@@ -344,7 +344,7 @@ void TRndMaterial_LerpMaskNormalMap::Render(TRndRenderable* pRenderable) // FUNC
 }
 
 
-// FUNCTION: SHH 0x110a5d50 ??_ETRndMaterial_LerpMaskNormalMap@@UAEPAXI@Z // STUB: SHH360 0x828c89c0
+// FUNCTION: SHH 0x110a5d50 ??_ETRndMaterial_LerpMaskNormalMap@@UAEPAXI@Z // FUNCTION: SHH360 0x828c89c0
 // FUNCTION: SHH 0x110a3c10 static LoadMaterialShaders
 // FUNCTION: SHH 0x110a47b0 static UnloadMaterialShaders
 // FUNCTION: SHH 0x110a54e0 static SetMaterialShaders

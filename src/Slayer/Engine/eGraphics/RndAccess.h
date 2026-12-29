@@ -1,6 +1,13 @@
 #ifndef RNDACCESS_H
 #define RNDACCESS_H
 
+// The renderer keeps separate game and render thread buffers on Xbox 360.
+#ifdef _XBOX
+enum { RND_THREAD_BUFFER_COUNT = 2, RndOutBufferIndex = 1 };
+#else
+enum { RND_THREAD_BUFFER_COUNT = 1, RndOutBufferIndex = 0 };
+#endif
+
 // The access of the renderer classes' protected and private sections (TRndRenderable, TRndVisualHint and its
 // hint types). Retail mangles those members public in the renderer's own objects (RndFont, FXMeshInstance) and
 // with their declared access in the game's objects (GameExec, WpnComHighlight); the X360 PDB keeps both forms

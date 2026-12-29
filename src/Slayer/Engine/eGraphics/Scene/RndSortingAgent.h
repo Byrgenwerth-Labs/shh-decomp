@@ -9,7 +9,11 @@ struct TRndMaterial;
 struct TRndRenderable;
 struct TRndGeometry;
 struct TRndDynamicRenderable;
+#ifdef _XBOX
+#include "../platform_specific/dx9/RndResource_DX9.h"
+#else
 struct TRndVertexBufferResource;
+#endif
 enum TRndSortingList
 {
 	RND_SORTLIST_OPAQUE = 0,

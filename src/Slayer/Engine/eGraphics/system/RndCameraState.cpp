@@ -105,7 +105,7 @@ static float s_zMinForDepthTextureRendering = 0.1f;
 
 
 
-void TRndCameraState::Init() // FUNCTION: SHH 0x11143ab0 // STUB: SHH360 0x82962248
+void TRndCameraState::Init() // FUNCTION: SHH 0x11143ab0 // FUNCTION: SHH360 0x82962248
 {
 	s_worldMtx.Identity();
 	s_worldViewMtx.Identity();
@@ -175,7 +175,7 @@ void TRndCameraState::Init() // FUNCTION: SHH 0x11143ab0 // STUB: SHH360 0x82962
 }
 
 
-void TRndCameraState::Clean() // FUNCTION: SHH 0x11143cd0 // STUB: SHH360 0x82961d00
+void TRndCameraState::Clean() // FUNCTION: SHH 0x11143cd0 // FUNCTION: SHH360 0x82961d00
 {
 	s_pCurrentCamera = 0;
 	s_ppCurrentCamera = s_ppCameraStack;
@@ -183,12 +183,12 @@ void TRndCameraState::Clean() // FUNCTION: SHH 0x11143cd0 // STUB: SHH360 0x8296
 }
 
 
-void TRndCameraState::ShutDown() // FUNCTION: SHH 0x11143cf0 // STUB: SHH360 0x82961d20
+void TRndCameraState::ShutDown() // FUNCTION: SHH 0x11143cf0 // FUNCTION: SHH360 0x82961d20
 {
 }
 
 
-void TRndCameraState::Update() // FUNCTION: SHH 0x11143d00 // STUB: SHH360 0x829627c0
+void TRndCameraState::Update() // FUNCTION: SHH 0x11143d00 // FUNCTION: SHH360 0x829627c0
 {
 	// The precedence groups the view flag alone, so the 4 always passes: the original's quirk.
 	if (s_mtxDirty & 2 | 4)

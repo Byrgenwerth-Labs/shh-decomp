@@ -1,4 +1,5 @@
 // path: Slayer\Engine\eGraphics\platform_specific\DX9\RndMoviePlayer_DX9.cpp
+#ifndef _XBOX
 #include "../../MoviePlayer/RndMoviePlayer.h"
 #include "../../material/RndTexture.h"
 #include "../../material/RndDynamicTexture.h"
@@ -12,7 +13,6 @@ enum
 	RND_MOVIE_BINK_DECODE_USAGE = 0x000C0009,
 	RND_MOVIE_BINK_RENDER_USAGE = 0x00000409
 };
-
 void TRndMoviePlayerPlatformSpecificData::AllocateTexturesForBink() // FUNCTION: SHH 0x111748f0
 {
 	unsigned int yaBufferWidth = m_BinkBuffers.YABufferWidth;
@@ -190,3 +190,4 @@ void TRndMoviePlayerPlatformSpecificData::CopyDecompressedFrameToRenderableFrame
 			gpD3DDevice->UpdateTexture(pASrc, pATexDst);
 	}
 }
+#endif

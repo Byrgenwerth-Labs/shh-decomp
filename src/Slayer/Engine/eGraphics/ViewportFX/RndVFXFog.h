@@ -18,7 +18,9 @@ public:
 	TRndVFXFog();
 	virtual ~TRndVFXFog() {}
 	virtual void Render();
+#ifndef _XBOX
 	virtual void Release();
+#endif
 	void SetTint(const TRGB& col);
 	void SetNearFar(const float nval, const float fval, const float volnval, const float volfval);
 	void SetScale(const float scale);

@@ -370,11 +370,11 @@ void TRndGeometry::LoadFromArchive(TArchive& archive) // FUNCTION: SHH 0x11041aa
 		if (gpD3DDevice)
 		{
 			unsigned int allocStreamSize = streamSize;
+#ifdef _XBOX
+			m_pVtxStreams[i].m_pVertexBuffer = TRndResourceManager::CreateVertexBuffer(streamSize, 0, D3DPOOL_MANAGED);
+#else
 			m_pVtxStreams[i].m_pVertexBuffer = TRndResourceManager::CreateVertexBuffer(streamSize, 0, D3DPOOL_MANAGED, false);
-
-
-
-
+#endif
 
 
 
@@ -588,7 +588,11 @@ void TRndGeometry::LoadFromArchive(TArchive& archive) // FUNCTION: SHH 0x11041aa
 					if (pIndexBufferData[j] != pIndexBufferData[j + 1] && pIndexBufferData[j] != pIndexBufferData[j + 2] && pIndexBufferData[j + 1] != pIndexBufferData[j + 2])
 						numRealTriangles++;
 				}
+#ifdef _XBOX
+				m_pIndexBuffer = TRndResourceManager::CreateIndexBuffer(numRealTriangles * 3 * sizeof(unsigned int), 0, D3DFMT_INDEX32, D3DPOOL_MANAGED);
+#else
 				m_pIndexBuffer = TRndResourceManager::CreateIndexBuffer(numRealTriangles * 3 * sizeof(unsigned int), 0, D3DFMT_INDEX32, D3DPOOL_MANAGED, false);
+#endif
 				m_pIndexBuffer->Lock(0, 0, &indexBufferData, 0);
 				m_primitiveType = D3DPT_TRIANGLELIST;
 				m_numPrimitives = numRealTriangles;
@@ -624,7 +628,11 @@ void TRndGeometry::LoadFromArchive(TArchive& archive) // FUNCTION: SHH 0x11041aa
 		{
 			if (numIndices)
 			{
+#ifdef _XBOX
+				m_pIndexBuffer = TRndResourceManager::CreateIndexBuffer(numIndices * sizeof(unsigned int), 0, D3DFMT_INDEX32, D3DPOOL_MANAGED);
+#else
 				m_pIndexBuffer = TRndResourceManager::CreateIndexBuffer(numIndices * sizeof(unsigned int), 0, D3DFMT_INDEX32, D3DPOOL_MANAGED, false);
+#endif
 				m_pIndexBuffer->Lock(0, 0, &indexBufferData, 0);
 				if (archive.GetRequiresEndianSwap())
 				{
@@ -714,14 +722,6 @@ void TRndGeometry::LoadFromArchive(TArchive& archive) // FUNCTION: SHH 0x11041aa
 	}
 	LoadHackForVertexBufferSkinning();
 }
-
-
-
-
-
-
-
-
 
 
 
@@ -1013,15 +1013,23 @@ void TRndGeometry::Render() // FUNCTION: SHH 0x110431a0 // STUB: SHH360 0x828613
 	TRndDriver::SetVertexDeclaration(reinterpret_cast<IDirect3DVertexDeclaration9*>(m_pVtxFormat->GetPlatformSpecificHandle()));
 	if (m_pIndexBuffer)
 	{
+#ifdef _XBOX
+		TRndDriver::SetIndices(m_pIndexBuffer, m_useIndex16 ? RND_INDEX_16 : RND_INDEX_32);
+#else
 		if (m_useIndex16)
 			TRndDriver::SetIndices(m_pIndexBuffer);
 		else
 			TRndDriver::SetIndices(m_pIndexBuffer);
+#endif
 		if (m_renderRangeStart == -1)
 			m_renderRangeStart = 0;
 		if (m_renderRangeCount == -1)
 			m_renderRangeCount = m_numPrimitives;
+#ifdef _XBOX
+		TRndDriver::DrawIndexedPrimitive(static_cast<TRndPrimitiveType>(m_primitiveType), 0, 0, m_numVtx, m_renderRangeStart, m_renderRangeCount);
+#else
 		TRndDriver::DrawIndexedPrimitive(m_primitiveType, 0, 0, unk90, m_renderRangeStart, m_renderRangeCount);
+#endif
 	}
 	else
 	{
@@ -1029,7 +1037,11 @@ void TRndGeometry::Render() // FUNCTION: SHH 0x110431a0 // STUB: SHH360 0x828613
 			m_renderRangeStart = 0;
 		if (m_renderRangeCount == -1)
 			m_renderRangeCount = m_numVtx / 3;
+#ifdef _XBOX
+		TRndDriver::DrawPrimitive(RND_PRIMITIVE_TRILIST, m_renderRangeStart, m_renderRangeCount);
+#else
 		TRndDriver::DrawPrimitive(D3DPT_TRIANGLELIST, m_renderRangeStart, m_renderRangeCount);
+#endif
 	}
 	if (renderMode == RND_MODE_NORMAL)
 	{
@@ -1047,24 +1059,12 @@ void TRndGeometry::Render() // FUNCTION: SHH 0x110431a0 // STUB: SHH360 0x828613
 		STAT_INC_GEOM("ZPrepass Rendering - Total Num Vertices", m_numVtx);
 	}
 }
-
-
-
-
-
-
-
-
-
-
 TRndGeometryRef::TRndGeometryRef() // FUNCTION: SHH 0x11043d20 // STUB: SHH360 0x82861ca8
 {
 	m_type = RND_RENDERABLE_GEOMETRY;
 
 	m_pTemplate = 0;
 }
-
-
 
 void TRndGeometryRef::PrepareRender() // FUNCTION: SHH 0x11043d60 // STUB: SHH360 0x82861d68
 {

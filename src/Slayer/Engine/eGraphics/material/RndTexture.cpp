@@ -1,14 +1,18 @@
 #include "RndSTImageBase.h"
 #include "../../../Standard/StdAssert.h"
 #include "../../../Standard/StdString.h"
+#ifdef _XBOX
+#include <xtl.h>
+#else
 #include <d3d9.h>
+#endif
 #include "RndDynamicTexture.h"
 #include <stdio.h>
 #include "../../../Standard/StdMem_Track.h"
 #include "../../../Standard/StdFile.h"
 #include "../../../Standard/StdMem_Helper.h"
 #include "../system/RndDirectory.h"
-TRndTexture::TRndTexture() // FUNCTION: SHH 0x110686b0 // STUB: SHH360 0x8287f6d0
+TRndTexture::TRndTexture() // FUNCTION: SHH 0x110686b0 // FUNCTION: SHH360 0x8287f6d0
 {
 	m_flags = 0x200;
 	m_curFrame = 0;
@@ -35,12 +39,8 @@ TRndTexture::TRndTexture() // FUNCTION: SHH 0x110686b0 // STUB: SHH360 0x8287f6d
 	m_pName[0] = 0;
 
 
-
-
-
-
 }
-TRndTexture::~TRndTexture() // FUNCTION: SHH 0x110687b0 // STUB: SHH360 0x8287f7b0
+TRndTexture::~TRndTexture() // FUNCTION: SHH 0x110687b0 // FUNCTION: SHH360 0x8287f7b0
 {
 	Deallocate();
 	if (m_pFileMemoryBlock)
@@ -51,7 +51,7 @@ TRndTexture::~TRndTexture() // FUNCTION: SHH 0x110687b0 // STUB: SHH360 0x8287f7
 }
 #include "../../../StdGlobal/EGInterface.h"
 
-void* TRndTexture::Resource_Load(TArchive& archive, int archiveLength, const TFileName& filename, void* pExtendedData) // FUNCTION: SHH 0x11068830 // STUB: SHH360 0x828807e0
+void* TRndTexture::Resource_Load(TArchive& archive, int archiveLength, const TFileName& filename, void* pExtendedData) // FUNCTION: SHH 0x11068830 // FUNCTION: SHH360 0x828807e0
 {
 	bool bUsePool = false;
 	TMemoryGroup group;
@@ -65,7 +65,7 @@ void* TRndTexture::Resource_Load(TArchive& archive, int archiveLength, const TFi
 }
 
 
-void TRndTexture::Resource_Unload(void* pData) // FUNCTION: SHH 0x110688c0 // STUB: SHH360 0x8287f828
+void TRndTexture::Resource_Unload(void* pData) // FUNCTION: SHH 0x110688c0 // FUNCTION: SHH360 0x8287f828
 {
 	if (pData)
 	{
@@ -73,7 +73,7 @@ void TRndTexture::Resource_Unload(void* pData) // FUNCTION: SHH 0x110688c0 // ST
 	}
 }
 
-const char* TRndTexture::Resource_Stat(void* pData, int bytes, int iter, char* output) // FUNCTION: SHH 0x11068900 // STUB: SHH360 0x8287f848
+const char* TRndTexture::Resource_Stat(void* pData, int bytes, int iter, char* output) // FUNCTION: SHH 0x11068900 // FUNCTION: SHH360 0x8287f848
 {
 	TRndTexture* pTexture = static_cast<TRndTexture*>(pData);
 	switch (iter)
@@ -129,7 +129,7 @@ bool TRndTexture::LoadFromFileMemoryBlock(void* pFileMemoryBlock, unsigned int m
 }
 
 
-bool TRndTexture::LoadFromArchive(TArchiveReadFile& archive) // FUNCTION: SHH 0x11068ab0 // STUB: SHH360 0x828801c0
+bool TRndTexture::LoadFromArchive(TArchiveReadFile& archive) // FUNCTION: SHH 0x11068ab0 // FUNCTION: SHH360 0x828801c0
 {
 	return LoadFromArchivePrivate(archive, false);
 }
@@ -233,17 +233,17 @@ bool TRndTexture::LoadFromArchivePrivate(TArchiveReadFile& archive, bool bReadin
 	m_flags = 1;
 	m_prevFrame = 0;
 	m_platformSpecific.AllocHandles(m_numFrames);
+#ifdef _XBOX
+	bool success = m_platformSpecific.LoadFromArchive(archive, header, m_pFileMemoryBlock);
+#else
 	bool success = m_platformSpecific.LoadFromArchive(archive, header);
+#endif
 	if (m_numMipmaps <= 1)
 	{
 		m_mipFilter = D3DTEXF_NONE;
 	}
 	return success;
 }
-
-
-
-
 
 
 
@@ -419,7 +419,7 @@ TResource<TRndTexture> TRndTexture::CreateFromAsset(const char* assetName) // FU
 
 
 
-TRndTexture* TRndTexture::CreateFromFile(const char* filename) // FUNCTION: SHH 0x110699c0 // STUB: SHH360 0x82880668
+TRndTexture* TRndTexture::CreateFromFile(const char* filename) // FUNCTION: SHH 0x110699c0 // FUNCTION: SHH360 0x82880668
 {
 	TRndTexture* pNewTexture = new TRndTexture;
 	bool bSuccess = true; // RULE-EXCEPTION: R36, the shipped function initializes this unused result.
@@ -452,7 +452,7 @@ TRndTexture* TRndTexture::CreateFromFile(const char* filename) // FUNCTION: SHH 
 
 
 
-void TRndTexture::Resource_MapUnload(void* pData) // FUNCTION: SHH 0x11069b90 // STUB: SHH360 0x8287f978
+void TRndTexture::Resource_MapUnload(void* pData) // FUNCTION: SHH 0x11069b90 // FUNCTION: SHH360 0x8287f978
 {
 	if (!pData)
 		return;
@@ -461,12 +461,12 @@ void TRndTexture::Resource_MapUnload(void* pData) // FUNCTION: SHH 0x11069b90 //
 	pTexture->m_curFrame = 0;
 }
 
-// FUNCTION: SHH 0x1106a780 ??$array_pool_new@PAUIDirect3DBaseTexture9@@@@YAPAPAUIDirect3DBaseTexture9@@I@Z
+// FUNCTION: SHH 0x1106a780 ??$array_pool_new@PAUIDirect3DBaseTexture9@@@@YAPAPAUIDirect3DBaseTexture9@@I@Z // FUNCTION: SHH360 0x8287f990
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x1106a1a0 ??_ETRndTexture@@UAEPAXI@Z // STUB: SHH360 0x8287fb88
-// FUNCTION: SHH 0x1106a1e0 ?AllocHandles@TRndTexture_PlatformSpecific@@QAEXI@Z // STUB: SHH360 0x8287fac0
+// FUNCTION: SHH 0x1106a1a0 ??_ETRndTexture@@UAEPAXI@Z // FUNCTION: SHH360 0x8287fb88
+// FUNCTION: SHH 0x1106a1e0 ?AllocHandles@TRndTexture_PlatformSpecific@@QAEXI@Z // FUNCTION: SHH360 0x8287fac0
 // FUNCTION: SHH 0x1106a5a0 ?Allocate@?$TResource@UTRndTexture@@@@QAE_NW4RESOURCETYPE@@@Z // STUB: SHH360 0x8287fff8
-// FUNCTION: SHH 0x1106a7e0 ??$array_pool_new@PAE@@YAPAPAEI@Z // STUB: SHH360 0x8287f9f8
-// FUNCTION: SHH 0x1106a840 ??$pool_new@UTRndTexture@@@@YAPAUTRndTexture@@XZ // STUB: SHH360 0x8287fa60
+// FUNCTION: SHH 0x1106a7e0 ??$array_pool_new@PAE@@YAPAPAEI@Z // FUNCTION: SHH360 0x8287f9f8
+// FUNCTION: SHH 0x1106a840 ??$pool_new@UTRndTexture@@@@YAPAUTRndTexture@@XZ // FUNCTION: SHH360 0x8287fa60

@@ -5,7 +5,11 @@
 #include "../../../StdOS/StdThreading.h"
 #include "../../../StdOS/PC/StdThreading_PCXbox.h"
 #include "../../../Standard/StdAssert.h"
+#ifdef _XBOX
+#include <xtl.h>
+#else
 #include <windows.h>
+#endif
 #include "../Geometry/RndRenderable.h"
 bool (*TRndDeviceManager::RayTrace)(const TVector&, const TVector&);
 float TRndDeviceManager::s_currentTimeMs;
@@ -106,7 +110,6 @@ static const STD_CRITSEC_CATEGORY STD_CRITSEC_DEFERREDDEADLIST_PC = static_cast<
 #include "RndShaderPak.h"
 #include "../Geometry/RndVtxFormat.h"
 #include "../Scene/RndLight.h"
-#define RndCurrentThreadID() Threading_GetCurrentThreadId()
 static inline TEInterface* IEngine() { return IStandard->base.pIF; }
 #include "../Helpers/RndFont.h"
 #include "RndMemImage.h"
@@ -126,14 +129,12 @@ static inline TEInterface* IEngine() { return IStandard->base.pIF; }
 #include "../Geometry/RndMesh.h"
 #include "../Geometry/rndModel.h"
 #include "../Geometry/RndClothMesh.h"
-bool DummyCollisionCallback(const TVector& srcPos, const TVector& destPos) // FUNCTION: SHH 0x11145d70 // STUB: SHH360 0x82964818
+bool DummyCollisionCallback(const TVector& srcPos, const TVector& destPos) // FUNCTION: SHH 0x11145d70 // FUNCTION: SHH360 0x82964818
 {
 	return false;
 }
 #include "../Geometry/RndGeometry.h"
-
-
-void VerifyStructSizesCorrect() // FUNCTION: SHH 0x11145d80 // STUB: SHH360 0x82964820
+void VerifyStructSizesCorrect() // FUNCTION: SHH 0x11145d80 // FUNCTION: SHH360 0x82964820
 {
 
 
@@ -194,7 +195,6 @@ void VerifyStructSizesCorrect() // FUNCTION: SHH 0x11145d80 // STUB: SHH360 0x82
 
 
 
-
 	ASSERTMSG(sizeofFloat == 4, "The Float datatype changed in size. Its used in mem images and the size change will invalidate them");
 	ASSERTMSG(sizeofUlong == 4, "The Ulong datatype changed in size. Its used in mem images and the size change will invalidate them");
 	ASSERTMSG(sizeofSlong == 4, "The Slong datatype changed in size. Its used in mem images and the size change will invalidate them");
@@ -222,15 +222,15 @@ void VerifyStructSizesCorrect() // FUNCTION: SHH 0x11145d80 // STUB: SHH360 0x82
 
 
 
-
-
-
-
-
+#ifdef _XBOX
+	ASSERTMSG(sizeofTRndThreadSafeFlags32 == 8, "The TRndThreadSafeFlags32 datatype changed in size. Its used in mem images and the size change will invalidate them");
+	ASSERTMSG(sizeofTRndThreadSafeMergeableFlags16 == 12, "The TRndThreadSafeMergableFlags16 datatype changed in size. Its used in mem images and the size change will invalidate them");
+	ASSERTMSG(sizeofTRndThreadSafeMergeableFlags32 == 24, "The TRndThreadSafeMergableFlags32 datatype changed in size. Its used in mem images and the size change will invalidate them");
+#else
 	ASSERTMSG(sizeofTRndThreadSafeFlags32 == 4, "The TRndThreadSafeFlags32 datatype changed in size. Its used in mem images and the size change will invalidate them");
 	ASSERTMSG(sizeofTRndThreadSafeMergeableFlags16 == 2, "The TRndThreadSafeMergableFlags16 datatype changed in size. Its used in mem images and the size change will invalidate them");
 	ASSERTMSG(sizeofTRndThreadSafeMergeableFlags32 == 4, "The TRndThreadSafeMergableFlags32 datatype changed in size. Its used in mem images and the size change will invalidate them");
-
+#endif
 
 	ASSERTMSG(sizeofTRndVisualHintManager == 44, "The TRndVisualHintManager datatype changed in size. Its used in mem images and the size change will invalidate them");
 
@@ -241,19 +241,19 @@ void VerifyStructSizesCorrect() // FUNCTION: SHH 0x11145d80 // STUB: SHH360 0x82
 
 
 
-
-
-
-
-
-
-
+#ifdef _XBOX
+	ASSERTMSG(sizeofTRndRenderable == 184, "The TRndRenderable datatype changed in size. Its used in mem images and the size change will invalidate them");
+	ASSERTMSG(sizeofTRndStaticRenderable == 356, "The TRndStaticRenderable datatype changed in size. Its used in mem images and the size change will invalidate them");
+	ASSERTMSG(sizeofTRndDynamicRenderable == 528, "The TRndDynamicRenderable datatype changed in size. Its used in mem images and the size change will invalidate them");
+	ASSERTMSG(sizeofTRndGeometryRef == 188, "The TRndGeometryRef datatype changed in size. Its used in mem images and the size change will invalidate them");
+	ASSERTMSG(sizeofTRndGeometry == 308, "The TRndGeometry datatype changed in size. Its used in mem images and the size change will invalidate them");
+#else
 	ASSERTMSG(sizeofTRndRenderable == 100, "The TRndRenderable datatype changed in size. Its used in mem images and the size change will invalidate them");
 	ASSERTMSG(sizeofTRndStaticRenderable == 232, "The TRndStaticRenderable datatype changed in size. Its used in mem images and the size change will invalidate them");
 	ASSERTMSG(sizeofTRndDynamicRenderable == 336, "The TRndDynamicRenderable datatype changed in size. Its used in mem images and the size change will invalidate them");
 	ASSERTMSG(sizeofTRndGeometryRef == 104, "The TRndGeometryRef datatype changed in size. Its used in mem images and the size change will invalidate them");
 	ASSERTMSG(sizeofTRndGeometry == 228, "The TRndGeometry datatype changed in size. Its used in mem images and the size change will invalidate them");
-
+#endif
 
 
 
@@ -274,17 +274,17 @@ void VerifyStructSizesCorrect() // FUNCTION: SHH 0x11145d80 // STUB: SHH360 0x82
 
 
 
-
-
-
-
-
-
+#ifdef _XBOX
+	ASSERTMSG(sizeofTRndMeshStatic == 456, "The TRndMeshStatic datatype changed in size. Its used in mem images and the size change will invalidate them");
+	ASSERTMSG(sizeofTRndMeshDynamic == 592, "The TRndMeshDynamic datatype changed in size. Its used in mem images and the size change will invalidate them");
+	ASSERTMSG(sizeofTRndMeshRef == 544, "The TRndMeshRef datatype changed in size. Its used in mem images and the size change will invalidate them");
+	ASSERTMSG(sizeofTRndModel == 704, "The TRndModel datatype changed in size. Its used in mem images and the size change will invalidate them");
+#else
 	ASSERTMSG(sizeofTRndMeshStatic == 332, "The TRndMeshStatic datatype changed in size. Its used in mem images and the size change will invalidate them");
 	ASSERTMSG(sizeofTRndMeshDynamic == 400, "The TRndMeshDynamic datatype changed in size. Its used in mem images and the size change will invalidate them");
 	ASSERTMSG(sizeofTRndMeshRef == 352, "The TRndMeshRef datatype changed in size. Its used in mem images and the size change will invalidate them");
 	ASSERTMSG(sizeofTRndModel == 512, "The TRndModel datatype changed in size. Its used in mem images and the size change will invalidate them");
-
+#endif
 
 
 
@@ -725,7 +725,7 @@ bool TRndDeviceManager::BeginFrame() // FUNCTION: SHH 0x111478b0 // STUB: SHH360
 }
 
 
-void TRndDeviceManager::SetTimeDeltaMs(float currentTimeDeltaMs) // FUNCTION: SHH 0x11147a90 // STUB: SHH360 0x829648f0
+void TRndDeviceManager::SetTimeDeltaMs(float currentTimeDeltaMs) // FUNCTION: SHH 0x11147a90 // FUNCTION: SHH360 0x829648f0
 {
 	s_currentTimeDeltaMs = currentTimeDeltaMs;
 	s_currentTimeDeltaSecs = currentTimeDeltaMs * 0.001f;
@@ -873,7 +873,7 @@ bool RenderablesPendingDeletion() // FUNCTION: SHH 0x11147e20 // STUB: SHH360 0x
 }
 
 
-void TRndDeviceManager::OnMapLoad() // FUNCTION: SHH 0x11147ef0 // STUB: SHH360 0x82964c28
+void TRndDeviceManager::OnMapLoad() // FUNCTION: SHH 0x11147ef0 // FUNCTION: SHH360 0x82964c28
 {
 	TRndMoviePlayer::OnMapLoad();
 }
@@ -1369,7 +1369,7 @@ bool TRndDeviceManager::IsActivated() // FUNCTION: SHH 0x11148300 // STUB: SHH36
 }
 
 
-void TRndDeviceManager::GetDisplayResolution(float& width, float& height, TRndCamera* pCamera) // FUNCTION: SHH 0x11148310 // STUB: SHH360 0x82964f38
+void TRndDeviceManager::GetDisplayResolution(float& width, float& height, TRndCamera* pCamera) // FUNCTION: SHH 0x11148310 // FUNCTION: SHH360 0x82964f38
 {
 	TRectangle viewport;
 
@@ -1388,7 +1388,7 @@ void TRndDeviceManager::GetDisplayResolution(float& width, float& height, TRndCa
 }
 
 
-void TRndDeviceManager::GetCanvasResolution(float& width, float& height, TRndCamera* pCamera) // FUNCTION: SHH 0x111483b0 // STUB: SHH360 0x82964fe0
+void TRndDeviceManager::GetCanvasResolution(float& width, float& height, TRndCamera* pCamera) // FUNCTION: SHH 0x111483b0 // FUNCTION: SHH360 0x82964fe0
 {
 	TRectangle viewport;
 
@@ -1408,7 +1408,7 @@ void TRndDeviceManager::GetCanvasResolution(float& width, float& height, TRndCam
 }
 
 
-void TRndDeviceManager::SetRayTraceCallback(bool (*pCallback)(const TVector&, const TVector&)) // FUNCTION: SHH 0x11148470 // STUB: SHH360 0x829650a0
+void TRndDeviceManager::SetRayTraceCallback(bool (*pCallback)(const TVector&, const TVector&)) // FUNCTION: SHH 0x11148470 // FUNCTION: SHH360 0x829650a0
 {
 	RayTrace = pCallback;
 }
@@ -1423,7 +1423,7 @@ void TRndDeviceManager::SetRayTraceCallback(bool (*pCallback)(const TVector&, co
 
 
 
-void TRndDeviceManager::SetGammaAdjustment(float adjNeg1To1) // FUNCTION: SHH 0x11148480 // STUB: SHH360 0x829650b0
+void TRndDeviceManager::SetGammaAdjustment(float adjNeg1To1) // FUNCTION: SHH 0x11148480 // FUNCTION: SHH360 0x829650b0
 {
 	if (adjNeg1To1 < -1.0)
 	{
@@ -1448,7 +1448,7 @@ void TRndDeviceManager::SetGammaAdjustment(float adjNeg1To1) // FUNCTION: SHH 0x
 	s_lastGammaAdjNeg1To1 = adjNeg1To1;
 }
 
-void TRndDeviceManager::GetGammaRamp(TRndGammaRamp& output) // FUNCTION: SHH 0x11148570 // STUB: SHH360 0x82965178
+void TRndDeviceManager::GetGammaRamp(TRndGammaRamp& output) // FUNCTION: SHH 0x11148570 // FUNCTION: SHH360 0x82965178
 {
 	output = TRndPlatformDriver::m_lastGammaRamp;
 }
@@ -1764,19 +1764,19 @@ void TRndDeviceManager::UnloadShaders() // FUNCTION: SHH 0x11148670 // STUB: SHH
 
 }
 
-void TRndDeviceManager::LoadStartupShaders() // FUNCTION: SHH 0x11148750 // STUB: SHH360 0x829655c0
+void TRndDeviceManager::LoadStartupShaders() // FUNCTION: SHH 0x11148750 // FUNCTION: SHH360 0x829655c0
 {
 	TRndMaterial_SingleTexture::LoadShaders();
 }
 
 
-void TRndDeviceManager::UnloadStartupShaders() // FUNCTION: SHH 0x11148760 // STUB: SHH360 0x829655c8
+void TRndDeviceManager::UnloadStartupShaders() // FUNCTION: SHH 0x11148760 // FUNCTION: SHH360 0x829655c8
 {
 	TRndMaterial_SingleTexture::UnloadShaders();
 }
 
 
-bool TRndDeviceManager::CreateShaderPak() // FUNCTION: SHH 0x11148770 // STUB: SHH360 0x829655d0
+bool TRndDeviceManager::CreateShaderPak() // FUNCTION: SHH 0x11148770 // FUNCTION: SHH360 0x829655d0
 {
 	return true;
 }

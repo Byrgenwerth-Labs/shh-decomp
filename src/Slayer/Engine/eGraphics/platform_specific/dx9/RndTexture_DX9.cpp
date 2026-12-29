@@ -1,4 +1,5 @@
 // path: Slayer\Engine\eGraphics\platform_specific\Dx9\RndTexture_DX9.cpp
+#ifndef _XBOX
 #include "../../material/RndTexture.h"
 #include "../../material/RndDynamicTexture.h"
 #include "../../../../StdGlobal/EGInterface.h"
@@ -11,7 +12,6 @@
 #include "StdAssert.h"
 #include "../../system/rndDeviceManager.h"
 #include "RndDriver_DX9.hpp"
-#include <d3d9.h>
 #include <d3dx9.h>
 #include <string.h>
 #pragma intrinsic(strcpy, strlen)
@@ -1066,3 +1066,4 @@ void TRndTexture::BindDepth(TRndTexture* pDepth) // FUNCTION: SHH 0x1116b6b0
 	m_bSharesDepth = true;
 	m_pSharedDepth = pDepth;
 }
+#endif

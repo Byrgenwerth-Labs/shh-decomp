@@ -161,7 +161,7 @@ void TRndAgent::GetTransformParentLODSMFlags(TRndCameraBase* pCamera, TRndSMData
 
 
 
-void TRndAgent::GetMeshLODSMFlags(TRndCameraBase* pCamera, const TRndStaticRenderable* pTransformParent, const TRndSMData& cameraThrowoutFlags, TRndSMData& throwOutFlags, unsigned int& lodActive) // FUNCTION: SHH 0x110ddf20 // STUB: SHH360 0x8290b728
+void TRndAgent::GetMeshLODSMFlags(TRndCameraBase* pCamera, const TRndStaticRenderable* pTransformParent, const TRndSMData& cameraThrowoutFlags, TRndSMData& throwOutFlags, unsigned int& lodActive) // FUNCTION: SHH 0x110ddf20 // FUNCTION: SHH360 0x8290b728
 {
 	if (pCamera->IsProjector())
 	{

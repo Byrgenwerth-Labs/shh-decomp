@@ -20,9 +20,10 @@ protected:
 	TResource<TRndModel> m_pModelTemplate;
 public:
 	TFXMeshInstance();
-
 	virtual ~TFXMeshInstance();
+#ifndef _XBOX
 	virtual void FreeData();
+#endif
 	virtual TFXType GetType() const { return FXMESH; } // FUNCTION: SHH 0x10ffe150 // FUNCTION: SHH360 0x828362b0
 	virtual bool Init(TResource<TFXTemplate>& pTemplate);
 	virtual bool SetTemplate(TResource<TFXTemplate>& pTemplate);

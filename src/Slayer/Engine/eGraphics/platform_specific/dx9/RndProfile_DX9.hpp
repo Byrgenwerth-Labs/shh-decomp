@@ -51,6 +51,9 @@ inline void TRndProfile::BeginGPUSample(const char* name)
 		pNode->m_pParent = s_pCurrent;
 		s_pGPUNodes = pNode;
 		s_pCurrent = pNode;
+#ifdef _XBOX
+		gpD3DDevice->InsertCallback(D3DCALLBACK_IDLE, reinterpret_cast<D3DCALLBACK>(BeginGPUSampleCallback), reinterpret_cast<unsigned int>(pNode));
+#else
 		D3DPERF_BeginEvent(D3DCOLOR(0xFFFFFFFF), (LPCWSTR)name);
 		++s_bIsGPU;
 		if (s_bIsGPU == 1)
@@ -61,6 +64,7 @@ inline void TRndProfile::BeginGPUSample(const char* name)
 			while (pQuery->GetData(0, 0, D3DGETDATA_FLUSH) == S_FALSE) {}
 			QueryPerformanceCounter((LARGE_INTEGER*)&pNode->m_ticks);
 		}
+#endif
 	}
 }
 
@@ -75,6 +79,9 @@ inline void TRndProfile::EndGPUSample()
 {
 	if (TRndDisplayManager::DebugRenderModeEnabled((TRndDebugMode)0x80000))
 	{
+#ifdef _XBOX
+		gpD3DDevice->InsertCallback(D3DCALLBACK_IDLE, reinterpret_cast<D3DCALLBACK>(EndGPUSampleCallback), reinterpret_cast<unsigned int>(s_pCurrent));
+#else
 		D3DPERF_EndEvent();
 		if (--s_bIsGPU == 0)
 		{
@@ -84,6 +91,7 @@ inline void TRndProfile::EndGPUSample()
 			while (pQuery->GetData(0, 0, D3DGETDATA_FLUSH) == S_FALSE) {}
 			s_pCurrent->EndSample();
 		}
+#endif
 		s_pCurrent = s_pCurrent->m_pParent;
 	}
 }

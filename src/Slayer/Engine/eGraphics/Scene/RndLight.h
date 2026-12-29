@@ -2,6 +2,8 @@
 #define RNDLIGHT_H
 
 #include "../RndColor.h"
+#include "../RndAccess.h"
+#include "../system/rndDeviceManager.h"
 #include "../../../Standard/StdIDString.hpp"
 #include "../../../Standard/StdSimple.h"
 #include "../../../Standard/StdMathVector.h"
@@ -225,7 +227,7 @@ protected: friend struct TRndMaterial;
 	char m_pName[32];
 	TRndLightType m_type;
 	TRndLightTechnique m_technique;
-	bool m_bEnabled[1];
+	bool m_bEnabled[RND_THREAD_BUFFER_COUNT];
 	unsigned char m_clipTest;
 	union
 	{
@@ -234,7 +236,7 @@ protected: friend struct TRndMaterial;
 	};
 	TRndLightTransformabilityType m_transformability;
 	TRndLightAffectsSectorType m_affectsSector;
-	TRndColor m_color[1];
+	TRndColor m_color[RND_THREAD_BUFFER_COUNT];
 	TRndLightAttenuationType m_attenuationType;
 	float m_attenuationPower;
 	TRndSceneLinkPairManager* m_pSectorCache;
@@ -261,9 +263,9 @@ public:
 	void AddToRenderable(TRndRenderable* pRenderable);
 	void RemoveFromRenderable(TRndRenderable* pRenderable);
 	void SetActive(bool active);
-	bool IsActive() const { return m_bEnabled[0]; } bool IsRealTime() const { unsigned int flags = m_flags; if (m_flags & RND_LIGHT_FLAG_LIGHTMAPPED) flags &= ~RND_LIGHT_FLAG_AFFECTSSTATIC; if (flags & (RND_LIGHT_FLAG_AFFECTSSTATIC | RND_LIGHT_FLAG_AFFECTSCHARACTERS | RND_LIGHT_FLAG_AFFECTSPROPS | RND_LIGHT_FLAG_SUNLIGHT | RND_LIGHT_FLAG_AFFECTS_PARTICLES)) return true; return false; }
-	void SetColor(const TRGB& col) { m_color[0] = TRndColorConvert(col); } // rndlight.h:213
-	const TRndColor& GetColor() const { return m_color[0]; }
+	bool IsActive() const { return m_bEnabled[RndThreadIndex()]; } bool IsRealTime() const { unsigned int flags = m_flags; if (m_flags & RND_LIGHT_FLAG_LIGHTMAPPED) flags &= ~RND_LIGHT_FLAG_AFFECTSSTATIC; if (flags & (RND_LIGHT_FLAG_AFFECTSSTATIC | RND_LIGHT_FLAG_AFFECTSCHARACTERS | RND_LIGHT_FLAG_AFFECTSPROPS | RND_LIGHT_FLAG_SUNLIGHT | RND_LIGHT_FLAG_AFFECTS_PARTICLES)) return true; return false; }
+	void SetColor(const TRGB& col) { m_color[RndThreadIndex()] = TRndColorConvert(col); } // rndlight.h:213
+	const TRndColor& GetColor() const { return m_color[RndThreadIndex()]; }
 	TRndLightAttenuationType GetAttenuationType() const { return m_attenuationType; }
 	float GetAttenuationPower() const { return m_attenuationPower; }
 	void SetName(const char* pName);
@@ -272,12 +274,10 @@ public:
 	virtual void MarkForDeletion() {}
 	virtual TRndLightTechnique GetTechnique() = 0;
 };
-
 inline void TRndLight::SetActive(bool active)
 {
-	m_bEnabled[0] = active;
+	m_bEnabled[RndThreadIndex()] = active;
 }
-
 struct TRndVertexLight : public TRndLight, public TRndCameraBase
 {
 protected:
@@ -291,7 +291,7 @@ public:
 	void LoadFromArchive(TArchive& archive);
 	virtual void SyncFromRenderer() {} // FUNCTION: SHH 0x110ed270 // FUNCTION: SHH360 0x82913350
 	virtual void SyncToRenderer(TRndCameraBase*) {} // FUNCTION: SHH 0x110ed280 // FUNCTION: SHH360 0x82913358
-	virtual ~TRndVertexLight() {} // FUNCTION: SHH 0x110ed2e0 // STUB: SHH360 0x82913360
+	virtual ~TRndVertexLight() {} // FUNCTION: SHH 0x110ed2e0 // FUNCTION: SHH360 0x82913360
 public:
 	TRndVertexLight();
 	TRndVertexLight(TRndLightType ltype);
@@ -329,7 +329,7 @@ public:
 	TRndPixelLight();
 	TRndPixelLight(TRndLightType ltype);
 	void SetLightType(TRndLightType);
-	virtual unsigned int GetLightID() { return GetID(); } // FUNCTION: SHH 0x110ed4b0 // STUB: SHH360 0x82915918
+	virtual unsigned int GetLightID() { return GetID(); } // FUNCTION: SHH 0x110ed4b0 // FUNCTION: SHH360 0x82915918
 	void SetPosition(const TVector& p);
 	void SetDirection(const TVector& p);
 	void SetRange(float r) { SetFarClip(r); }
@@ -344,10 +344,6 @@ public:
 	virtual void MarkForDeletion();
 	virtual TRndLightTechnique GetTechnique() { return RND_LIGHT_TECHNIQUE_PERPIXEL; } // FUNCTION: SHH 0x110ed500 // FUNCTION: SHH360 0x82915960
 };
-
-
-
-
 
 
 
@@ -542,7 +538,11 @@ private: friend void CalcProjectorLOD(TRndProjectorLight* pProjectorLight);
 	float m_biasScale;
 	TRndAtlas m_atlas;
 	unsigned int m_registryThread;
+#ifdef _XBOX
+	TRndProjectorRegisteryLink m_registryLink[3];
+#else
 	TRndProjectorRegisteryLink m_registryLink[2];
+#endif
 public:
 	static unsigned int s_shaderConstantKey;
 	static void ClearShaderConstantsList();

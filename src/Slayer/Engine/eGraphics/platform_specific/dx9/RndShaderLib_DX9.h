@@ -4,24 +4,40 @@
 struct TRndVShader;
 struct TRndPShader;
 
+#ifdef _XBOX
+struct D3DVertexShader;
+#else
 struct IDirect3DVertexShader9;
+#endif
 struct TRndVtxFormat;
 struct TRndVShader
 {
 	const char* m_pFilename;
 	const char* m_pFunctionName;
 	unsigned short m_numRefs;
+#ifdef _XBOX
+	D3DVertexShader* m_pDX9Handle;
+#else
 	IDirect3DVertexShader9* m_pDX9Handle;
+#endif
 	TRndVtxFormat* m_pVtxFormat;
 };
 
+#ifdef _XBOX
+struct D3DPixelShader;
+#else
 struct IDirect3DPixelShader9;
+#endif
 struct TRndPShader
 {
 	const char* m_pFilename;
 	const char* m_pFunctionName;
 	unsigned short m_numRefs;
+#ifdef _XBOX
+	D3DPixelShader* m_pDX9Handle;
+#else
 	IDirect3DPixelShader9* m_pDX9Handle;
+#endif
 	void SetRegisterCount(unsigned char registerCount);
 };
 

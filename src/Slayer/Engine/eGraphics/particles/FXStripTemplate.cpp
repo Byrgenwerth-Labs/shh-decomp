@@ -163,7 +163,7 @@ bool TFXStripTemplate::PreCache() // FUNCTION: SHH 0x1101cc10 // FUNCTION: SHH36
 
 
 
-bool TFXStripTemplate::GetBindingIndex(int& index, const char* bindName) const // FUNCTION: SHH 0x1101d0c0 // STUB: SHH360 0x82846688
+bool TFXStripTemplate::GetBindingIndex(int& index, const char* bindName) const // FUNCTION: SHH 0x1101d0c0 // FUNCTION: SHH360 0x82846688
 {
 	int i = 0;
 	for (int count = GetBindingCount(); i < count; ++i)
@@ -233,7 +233,7 @@ void TFXStripTemplate::ClearTextures() // FUNCTION: SHH 0x1101d130 // FUNCTION: 
 
 
 
-void TFXStripTemplate::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x1101d150 // STUB: SHH360 0x82846eb8
+void TFXStripTemplate::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x1101d150 // FUNCTION: SHH360 0x82846eb8
 {
 	m_uvScrollSpeed.Serialize(aArchive);
 	m_stripAlpha.Serialize(aArchive);

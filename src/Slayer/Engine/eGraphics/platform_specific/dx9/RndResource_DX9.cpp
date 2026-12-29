@@ -1,3 +1,4 @@
+#ifndef _XBOX
 #include "../../system/RndResourceManager.h"
 #include "RndResource_DX9.h"
 #include <d3d9.h>
@@ -6,7 +7,6 @@
 #include "../../../../Standard/StdSimple.h"
 #include "../../../../Standard/StdMem_util.h"
 #include "../../../../Standard/StdMem_Track.h"
-
 
 
 
@@ -284,3 +284,4 @@ void Destroy(TRndIndexBufferResource* pResource) // FUNCTION: SHH 0x1116f850
 // FUNCTION: SHH 0x1116fc30 ??_GTRndResource@@MAEPAXI@Z
 // FUNCTION: SHH 0x1116fc70 ??_GTRndVertexBufferResource@@MAEPAXI@Z
 // FUNCTION: SHH 0x1116fcc0 ??_ETRndIndexBufferResource@@MAEPAXI@Z
+#endif

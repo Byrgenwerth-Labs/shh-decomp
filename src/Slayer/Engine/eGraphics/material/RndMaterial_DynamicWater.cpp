@@ -43,7 +43,7 @@ const int TRndMaterial_DynamicWater::SimulationVertexTextureSlotIndex = 0; // GL
 
 
 
-TRndMaterial_DynamicWater::TRndMaterial_DynamicWater() : // FUNCTION: SHH 0x11095c50 // STUB: SHH360 0x828b5d08
+TRndMaterial_DynamicWater::TRndMaterial_DynamicWater() : // FUNCTION: SHH 0x11095c50 // FUNCTION: SHH360 0x828b5d08
 	m_diffuseMultiplier(TRndColorConvert(1.0f, 1.0f, 1.0f, 1.0f)),
 	m_specularMultiplier(TRndColorConvert(1.0f, 1.0f, 1.0f, 1.0f)),
 	m_normalMapScale(1.0f),
@@ -108,7 +108,7 @@ TRndMaterial_DynamicWater::TRndMaterial_DynamicWater() : // FUNCTION: SHH 0x1109
 
 
 
-void TRndMaterial_DynamicWater::LoadFromArchive(TArchive& archive, bool ignoreTextures) // FUNCTION: SHH 0x11096ed0 // STUB: SHH360 0x828b53d8
+void TRndMaterial_DynamicWater::LoadFromArchive(TArchive& archive, bool ignoreTextures) // FUNCTION: SHH 0x11096ed0 // FUNCTION: SHH360 0x828b53d8
 {
 
 	TRndMaterial::LoadFromArchive(archive, ignoreTextures);
@@ -218,14 +218,14 @@ void TRndMaterial_DynamicWater::LoadFromArchive(TArchive& archive, bool ignoreTe
 
 
 
-TRndMaterial_DynamicWater::~TRndMaterial_DynamicWater() // FUNCTION: SHH 0x11096100 // STUB: SHH360 0x828b53b8
+TRndMaterial_DynamicWater::~TRndMaterial_DynamicWater() // FUNCTION: SHH 0x11096100 // FUNCTION: SHH360 0x828b53b8
 {
 }
 
 
 
 
-void TRndMaterial_DynamicWater::LoadShaders() // FUNCTION: SHH 0x11096120 // STUB: SHH360 0x828b5fa0
+void TRndMaterial_DynamicWater::LoadShaders() // FUNCTION: SHH 0x11096120 // FUNCTION: SHH360 0x828b5fa0
 {
 	LoadMaterialShaders("M_DYNWATER");
 }
@@ -233,7 +233,7 @@ void TRndMaterial_DynamicWater::LoadShaders() // FUNCTION: SHH 0x11096120 // STU
 
 
 
-void TRndMaterial_DynamicWater::UnloadShaders() // FUNCTION: SHH 0x11096cd0 // STUB: SHH360 0x828b53d0
+void TRndMaterial_DynamicWater::UnloadShaders() // FUNCTION: SHH 0x11096cd0 // FUNCTION: SHH360 0x828b53d0
 {
 	UnloadMaterialShaders();
 }
@@ -516,13 +516,13 @@ void TRndMaterial_DynamicWater::AttachToRenderable(TRndRenderable* pRenderable) 
 
 
 
-void TRndMaterial_DynamicWater::DetachFromRenderable(TRndRenderable* pRenderable) // FUNCTION: SHH 0x11098040 // STUB: SHH360 0x828b5650
+void TRndMaterial_DynamicWater::DetachFromRenderable(TRndRenderable* pRenderable) // FUNCTION: SHH 0x11098040 // FUNCTION: SHH360 0x828b5650
 {
 }
 
 
 
-// FUNCTION: SHH 0x11098d00 ??_GTRndMaterial_DynamicWater@@UAEPAXI@Z // STUB: SHH360 0x828b5f40
+// FUNCTION: SHH 0x11098d00 ??_GTRndMaterial_DynamicWater@@UAEPAXI@Z // FUNCTION: SHH360 0x828b5f40
 
 // FUNCTION: SHH 0x11096140 static LoadMaterialShaders
 // FUNCTION: SHH 0x11096ce0 static UnloadMaterialShaders

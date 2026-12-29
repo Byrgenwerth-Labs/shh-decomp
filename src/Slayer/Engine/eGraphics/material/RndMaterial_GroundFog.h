@@ -38,6 +38,6 @@ public:
 
 
 
-inline unsigned int TRndMaterial_GroundFog::GetVersion() { return 1; } // FUNCTION: SHH 0x1109cc20 // STUB: SHH360 0x828bb360
+inline unsigned int TRndMaterial_GroundFog::GetVersion() { return 1; } // FUNCTION: SHH 0x1109cc20 // FUNCTION: SHH360 0x828bb360
 
 #endif

@@ -29,7 +29,7 @@
 
 
 
-TRndMaterial_LerpMaskBRDF::TRndMaterial_LerpMaskBRDF() // FUNCTION: SHH 0x1109fdc0 // STUB: SHH360 0x828c3098
+TRndMaterial_LerpMaskBRDF::TRndMaterial_LerpMaskBRDF() // FUNCTION: SHH 0x1109fdc0 // FUNCTION: SHH360 0x828c3098
 {
 	m_type = RND_MATERIAL_LERPMASKBRDF;
 	m_subTypeID = 0;
@@ -55,14 +55,14 @@ TRndMaterial_LerpMaskBRDF::TRndMaterial_LerpMaskBRDF() // FUNCTION: SHH 0x1109fd
 
 
 
-TRndMaterial_LerpMaskBRDF::~TRndMaterial_LerpMaskBRDF() // FUNCTION: SHH 0x1109fff0 // STUB: SHH360 0x828c3198
+TRndMaterial_LerpMaskBRDF::~TRndMaterial_LerpMaskBRDF() // FUNCTION: SHH 0x1109fff0 // FUNCTION: SHH360 0x828c3198
 {
 
 }
 
 
 
-void TRndMaterial_LerpMaskBRDF::LoadShaders() // FUNCTION: SHH 0x110a0010 // STUB: SHH360 0x828c3978
+void TRndMaterial_LerpMaskBRDF::LoadShaders() // FUNCTION: SHH 0x110a0010 // FUNCTION: SHH360 0x828c3978
 {
 	LOAD_MASK_MATERIAL_SHADERS("M_LMASKBRDF", "M_LMASKBRDF_S", "M_LMASKBRDF_ZPP");
 }
@@ -74,14 +74,14 @@ void TRndMaterial_LerpMaskBRDF::LoadShaders() // FUNCTION: SHH 0x110a0010 // STU
 
 
 
-void TRndMaterial_LerpMaskBRDF::UnloadShaders() // FUNCTION: SHH 0x110a0e40 // STUB: SHH360 0x828c31a8
+void TRndMaterial_LerpMaskBRDF::UnloadShaders() // FUNCTION: SHH 0x110a0e40 // FUNCTION: SHH360 0x828c31a8
 {
 	UnloadMaterialShaders();
 }
 
 
 
-void TRndMaterial_LerpMaskBRDF::LoadFromArchive(TArchive& archive, bool ignoreTextures) // FUNCTION: SHH 0x110a1040 // STUB: SHH360 0x828c31b0
+void TRndMaterial_LerpMaskBRDF::LoadFromArchive(TArchive& archive, bool ignoreTextures) // FUNCTION: SHH 0x110a1040 // FUNCTION: SHH360 0x828c31b0
 {
 
 	TRndMaterial::LoadFromArchive(archive, ignoreTextures);
@@ -208,7 +208,7 @@ void TRndMaterial_LerpMaskBRDF::Enable() // FUNCTION: SHH 0x110a1230 // STUB: SH
 
 
 
-void TRndMaterial_LerpMaskBRDF::AttachToRenderable(TRndRenderable* pRenderable) // FUNCTION: SHH 0x110a19a0 // STUB: SHH360 0x828c32d0
+void TRndMaterial_LerpMaskBRDF::AttachToRenderable(TRndRenderable* pRenderable) // FUNCTION: SHH 0x110a19a0 // FUNCTION: SHH360 0x828c32d0
 {
 	AttachCommonToRenderable(pRenderable);
 }
@@ -216,7 +216,7 @@ void TRndMaterial_LerpMaskBRDF::AttachToRenderable(TRndRenderable* pRenderable) 
 
 
 
-void TRndMaterial_LerpMaskBRDF::DetachFromRenderable(TRndRenderable* pRenderable) // FUNCTION: SHH 0x110a19c0 // STUB: SHH360 0x828c32d8
+void TRndMaterial_LerpMaskBRDF::DetachFromRenderable(TRndRenderable* pRenderable) // FUNCTION: SHH 0x110a19c0 // FUNCTION: SHH360 0x828c32d8
 {
 
 }
@@ -289,7 +289,7 @@ void TRndMaterial_LerpMaskBRDF::Render(TRndRenderable* pRenderable) // FUNCTION:
 
 
 
-// FUNCTION: SHH 0x110a2340 ??_GTRndMaterial_LerpMaskBRDF@@UAEPAXI@Z // STUB: SHH360 0x828c3918
+// FUNCTION: SHH 0x110a2340 ??_GTRndMaterial_LerpMaskBRDF@@UAEPAXI@Z // FUNCTION: SHH360 0x828c3918
 
 // FUNCTION: SHH 0x110a0e50 static UnloadMaterialShaders
 // FUNCTION: SHH 0x110a02b0 static LoadMaterialShaders

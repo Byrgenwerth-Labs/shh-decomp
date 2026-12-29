@@ -1,12 +1,15 @@
 #ifndef RNDRESOURCE_DX9_H
 #define RNDRESOURCE_DX9_H
-
+#ifdef _XBOX
+struct D3DVertexBuffer;
+struct D3DIndexBuffer;
+typedef D3DVertexBuffer TRndVertexBufferResource;
+typedef D3DIndexBuffer TRndIndexBufferResource;
+#else
 // PC only: the X360 PDB has no record of these classes. Names are inferred from the Direct3D calls.
 #include "../../../../Standard/StdMem_Helper.h"
-
 struct IDirect3DVertexBuffer9;
 struct IDirect3DIndexBuffer9;
-
 // A Direct3D buffer the renderer can rebuild after a lost device. Buffers outside the managed pool are
 // chained on a list so ReleaseManaged and RestoreManaged can walk them; a buffer that is not mapped
 // locally keeps a system-memory copy of its contents to refill it on restore.
@@ -18,7 +21,6 @@ protected:
 	virtual int Restore() = 0;
 	virtual void Release() = 0;
 	void UnlockCommon();
-
 	unsigned int m_length;
 	unsigned int m_usage;
 	unsigned int m_pool;
@@ -28,13 +30,11 @@ protected:
 	void* m_pLockedData;
 	TRndResource** m_ppPrev;
 	TRndResource* m_pNext;
-
 public:
 	static void ReleaseManaged();
 	static void RestoreManaged();
 	static void Delete(TRndResource* pResource);
 };
-
 inline void TRndResource::UnlockCommon() // FUNCTION: SHH 0x1116fbb0
 {
 	if (m_pLocalCopy && m_pLockedData)
@@ -72,5 +72,7 @@ protected:
 	unsigned int m_format;
 	IDirect3DIndexBuffer9* m_pBuffer;
 };
+
+#endif
 
 #endif

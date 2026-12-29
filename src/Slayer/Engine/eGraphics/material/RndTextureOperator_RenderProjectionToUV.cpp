@@ -20,7 +20,7 @@ TRndPShader* TRndTextureOperator_OverrideModelRenderToTexture::m_PixelShader; //
 
 
 TRndTextureOperator_OverrideModelRenderToTexture::TRndTextureOperator_OverrideModelRenderToTexture()
-	: m_Texture(0), m_ProjectionMatrix(true), m_Model(0), m_RenderTarget(0), m_BlendType(RND_FINALBLEND_ALPHA), m_MappingChannel(0) // FUNCTION: SHH 0x11076690 // STUB: SHH360 0x8288f1b0
+	: m_Texture(0), m_ProjectionMatrix(true), m_Model(0), m_RenderTarget(0), m_BlendType(RND_FINALBLEND_ALPHA), m_MappingChannel(0) // FUNCTION: SHH 0x11076690 // FUNCTION: SHH360 0x8288f1b0
 {
 	LoadShaders();
 
@@ -29,12 +29,12 @@ TRndTextureOperator_OverrideModelRenderToTexture::TRndTextureOperator_OverrideMo
 	m_TintColor.r = m_TintColor.g = m_TintColor.b = m_TintColor.a = 1.0f;
 }
 
-TRndTextureOperator_OverrideModelRenderToTexture::~TRndTextureOperator_OverrideModelRenderToTexture() // FUNCTION: SHH 0x110767c0 // STUB: SHH360 0x8288e510
+TRndTextureOperator_OverrideModelRenderToTexture::~TRndTextureOperator_OverrideModelRenderToTexture() // FUNCTION: SHH 0x110767c0 // FUNCTION: SHH360 0x8288e510
 {
 	UnloadShaders();
 }
 
-void TRndTextureOperator_OverrideModelRenderToTexture::LoadShaders() // FUNCTION: SHH 0x11076810 // STUB: SHH360 0x8288e160
+void TRndTextureOperator_OverrideModelRenderToTexture::LoadShaders() // FUNCTION: SHH 0x11076810 // FUNCTION: SHH360 0x8288e160
 {
 	m_VertexShaderUnskinned[0] = TRndShaderLib::GetVShaderByName("ProjToUV", "VS_NSKUV0");
 	m_VertexShaderUnskinned[1] = TRndShaderLib::GetVShaderByName("ProjToUV", "VS_NSKUV1");
@@ -47,7 +47,7 @@ void TRndTextureOperator_OverrideModelRenderToTexture::LoadShaders() // FUNCTION
 	m_PixelShader = TRndShaderLib::GetPShaderByName("ProjToUV", "PS_");
 }
 
-void TRndTextureOperator_OverrideModelRenderToTexture::UnloadShaders() // FUNCTION: SHH 0x110768c0 // STUB: SHH360 0x8288e238
+void TRndTextureOperator_OverrideModelRenderToTexture::UnloadShaders() // FUNCTION: SHH 0x110768c0 // FUNCTION: SHH360 0x8288e238
 {
 	for (int i = 0; i < NumberOfPossibleMappingChannels; ++i)
 	{
@@ -121,7 +121,7 @@ void TRndTextureOperator_OverrideModelRenderToTexture::BeginBatch() // FUNCTION:
 	TRndDriver::SetPixelShader(m_PixelShader);
 }
 
-void TRndTextureOperator_OverrideModelRenderToTexture::ExecuteBatch() // FUNCTION: SHH 0x11076cc0 // STUB: SHH360 0x8288f340
+void TRndTextureOperator_OverrideModelRenderToTexture::ExecuteBatch() // FUNCTION: SHH 0x11076cc0 // FUNCTION: SHH360 0x8288f340
 {
 	static TArray<int> empty;
 	ExecuteBatch(empty, empty);
@@ -250,14 +250,14 @@ void TRndTextureOperator_OverrideModelRenderToTexture::EndBatch() // FUNCTION: S
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x110778e0 ??_ETRndTextureOperator_OverrideModelRenderToTexture@@UAEPAXI@Z // STUB: SHH360 0x8288f290
-// FUNCTION: SHH 0x11077ae0 ??_ETRndLight@@UAEPAXI@Z // STUB: SHH360 0x8288df28
-// FUNCTION: SHH 0x11077ba0 ??_GTRndProjectorLight@@UAEPAXI@Z // STUB: SHH360 0x8288e0d8
+// FUNCTION: SHH 0x110778e0 ??_ETRndTextureOperator_OverrideModelRenderToTexture@@UAEPAXI@Z // FUNCTION: SHH360 0x8288f290
+// FUNCTION: SHH 0x11077ae0 ??_ETRndLight@@UAEPAXI@Z // FUNCTION: SHH360 0x8288df28
+// FUNCTION: SHH 0x11077ba0 ??_GTRndProjectorLight@@UAEPAXI@Z // FUNCTION: SHH360 0x8288e0d8
 // FUNCTION: SHH 0x11077be0 ??_ETRndProjectorLight@@WLA@AEPAXI@Z
 // FUNCTION: SHH 0x11077920 ??1TRndProjectorLight@@UAE@XZ // The batch render path must emit this light method. // STUB: SHH360 0x8288df88
-// FUNCTION: SHH 0x11077a70 ??1TRndLight@@UAE@XZ // STUB: SHH360 0x8288def8
-// FUNCTION: SHH 0x11077aa0 ?GetLightID@TRndLight@@UAEIXZ // STUB: SHH360 0x8288df10
-// FUNCTION: SHH 0x11077ab0 ?CloneAndSynchronize@TRndLight@@UAEPAU1@XZ // STUB: SHH360 0x8288df18
-// FUNCTION: SHH 0x11077ad0 ?MarkForDeletion@TRndLight@@UAEXXZ // STUB: SHH360 0x8288df20
-// FUNCTION: SHH 0x11077b30 ?GetLightID@TRndProjectorLight@@UAEIXZ // STUB: SHH360 0x8288e088
-// FUNCTION: SHH 0x11077b80 ?GetTechnique@TRndProjectorLight@@UAE?AW4TRndLightTechnique@@XZ // STUB: SHH360 0x8288e0d0
+// FUNCTION: SHH 0x11077a70 ??1TRndLight@@UAE@XZ // FUNCTION: SHH360 0x8288def8
+// FUNCTION: SHH 0x11077aa0 ?GetLightID@TRndLight@@UAEIXZ // FUNCTION: SHH360 0x8288df10
+// FUNCTION: SHH 0x11077ab0 ?CloneAndSynchronize@TRndLight@@UAEPAU1@XZ // FUNCTION: SHH360 0x8288df18
+// FUNCTION: SHH 0x11077ad0 ?MarkForDeletion@TRndLight@@UAEXXZ // FUNCTION: SHH360 0x8288df20
+// FUNCTION: SHH 0x11077b30 ?GetLightID@TRndProjectorLight@@UAEIXZ // FUNCTION: SHH360 0x8288e088
+// FUNCTION: SHH 0x11077b80 ?GetTechnique@TRndProjectorLight@@UAE?AW4TRndLightTechnique@@XZ // FUNCTION: SHH360 0x8288e0d0

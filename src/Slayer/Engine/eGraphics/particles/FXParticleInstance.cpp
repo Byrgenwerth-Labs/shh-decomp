@@ -298,7 +298,7 @@ TFXParticleInstance::TFXParticleInstance() // FUNCTION: SHH 0x10ffe6f0 // FUNCTI
 
 
 
-TFXParticleInstance::TFXParticleInstance(TResource<TFXTemplate>& pTemplate) // FUNCTION: SHH 0x10ffe860 // STUB: SHH360 0x8283bd60
+TFXParticleInstance::TFXParticleInstance(TResource<TFXTemplate>& pTemplate) // FUNCTION: SHH 0x10ffe860 // FUNCTION: SHH360 0x8283bd60
 	: m_systemCenter(0.0f, 0.0f, 0.0f), m_systemRadius(0.0f),
 	  m_liveUntilUntriggerCountdown(0.0f), m_liveUntilUntriggerFakeAge(0.0f),
 	  m_livingAfterUntriggter(false)
@@ -321,7 +321,7 @@ TFXParticleInstance::~TFXParticleInstance() // FUNCTION: SHH 0x10ffe9d0 // FUNCT
 	Cleanup();
 }
 
-void TFXParticleInstance::DefaultInstance() // FUNCTION: SHH 0x10ffea40 // The initialization sequence is present. The packed color setter and matrix temporary still differ. // STUB: SHH360 0x82838bc0
+void TFXParticleInstance::DefaultInstance() // FUNCTION: SHH 0x10ffea40 // The initialization sequence is present. The packed color setter and matrix temporary still differ. // FUNCTION: SHH360 0x82838bc0
 {
 	FreeParticles();
 	m_fScale = 1.0f;
@@ -478,7 +478,7 @@ void TFXParticleInstance::ChangeState(unsigned char aState, float fTimeToChange)
 
 }
 
-bool TFXParticleInstance::Init(TResource<TFXTemplate>& pTemplate) // FUNCTION: SHH 0x10ffee20 // STUB: SHH360 0x82837770
+bool TFXParticleInstance::Init(TResource<TFXTemplate>& pTemplate) // FUNCTION: SHH 0x10ffee20 // FUNCTION: SHH360 0x82837770
 {
 	return SetTemplate(pTemplate);
 }
@@ -540,7 +540,7 @@ void TFXParticleInstance::SetMesh(TFXMeshInstance* pFXMeshInstance) // FUNCTION:
 	}
 }
 
-void TFXParticleInstance::Attach_Chunks(TArray<TMatrix4 *>* pdEmissionArray) // FUNCTION: SHH 0x10fff2a0 // STUB: SHH360 0x82837780
+void TFXParticleInstance::Attach_Chunks(TArray<TMatrix4 *>* pdEmissionArray) // FUNCTION: SHH 0x10fff2a0 // FUNCTION: SHH360 0x82837780
 {
 	if (m_pEmitter && m_pEmitter->GetClassType() != tecGeometry)
 	{

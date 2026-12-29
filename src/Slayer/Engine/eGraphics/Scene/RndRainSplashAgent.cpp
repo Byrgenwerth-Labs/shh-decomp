@@ -118,7 +118,7 @@ TRndRainSplashAgent::~TRndRainSplashAgent() // FUNCTION: SHH 0x111241a0 // STUB:
 
 
 
-bool TRndRainSplashAgent::SetupRainSplashDepthTexture(TRndSceneList* pSceneList) // FUNCTION: SHH 0x11124310 // STUB: SHH360 0x82943c10
+bool TRndRainSplashAgent::SetupRainSplashDepthTexture(TRndSceneList* pSceneList) // FUNCTION: SHH 0x11124310 // FUNCTION: SHH360 0x82943c10
 {
 	return true;
 }
@@ -383,4 +383,4 @@ void TRndRainSplashAgent::Execute() // FUNCTION: SHH 0x11124320 // STUB: SHH360 
 
 
 
-// FUNCTION: SHH 0x11124c30 // STUB: SHH360 0x82943c18
+// FUNCTION: SHH 0x11124c30 // FUNCTION: SHH360 0x82943c18

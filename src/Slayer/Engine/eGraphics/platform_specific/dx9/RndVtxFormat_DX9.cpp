@@ -81,14 +81,14 @@ static BYTE s_attributeUsage[RND_VTXATTRIBUTEUSAGE_NUMTYPES] =
 
 
 
-void TRndVtxFormat::InitPlatformSpecific() // FUNCTION: SHH 0x11167820 // STUB: SHH360 0x82980e78
+void TRndVtxFormat::InitPlatformSpecific() // FUNCTION: SHH 0x11167820 // FUNCTION: SHH360 0x82980e78
 {
 	m_platformSpecificHandle = 0;
 }
 
 
 
-void TRndVtxFormat::ShutdownPlatformSpecific() // FUNCTION: SHH 0x11167840 // STUB: SHH360 0x82980e88
+void TRndVtxFormat::ShutdownPlatformSpecific() // FUNCTION: SHH 0x11167840 // FUNCTION: SHH360 0x82980e88
 {
 	if (m_platformSpecificHandle)
 	{
@@ -287,7 +287,7 @@ void TRndVtxFormat::ConvertToPlatformSpecific() // FUNCTION: SHH 0x11167880 // S
 
 
 
-void TRndVtxFormat::DeletePlatformSpecific() // FUNCTION: SHH 0x11167bc0 // STUB: SHH360 0x82981150
+void TRndVtxFormat::DeletePlatformSpecific() // FUNCTION: SHH 0x11167bc0 // FUNCTION: SHH360 0x82981150
 {
 	if (m_platformSpecificHandle)
 		reinterpret_cast<IDirect3DVertexDeclaration9*>(m_platformSpecificHandle)->Release();

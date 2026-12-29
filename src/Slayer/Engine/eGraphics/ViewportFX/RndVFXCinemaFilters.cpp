@@ -351,7 +351,7 @@ void TRndVFXCinemaFilters::UnloadShaders() // FUNCTION: SHH 0x1115bea0 // STUB: 
 
 
 
-TRndVFXCinemaFilters::TRndVFXCinemaFilters() // FUNCTION: SHH 0x1115bfa0 // STUB: SHH360 0x829758f0
+TRndVFXCinemaFilters::TRndVFXCinemaFilters() // FUNCTION: SHH 0x1115bfa0 // FUNCTION: SHH360 0x829758f0
 {
 	m_type = RND_VFX_CINEMAFILTERS;
 	m_bIsEnabled = false;
@@ -392,7 +392,7 @@ TRndVFXCinemaFilters::TRndVFXCinemaFilters() // FUNCTION: SHH 0x1115bfa0 // STUB
 
 
 
-void TRndVFXCinemaFilters::PreRenderUpdateState() // FUNCTION: SHH 0x1115c1b0 // STUB: SHH360 0x829754f8
+void TRndVFXCinemaFilters::PreRenderUpdateState() // FUNCTION: SHH 0x1115c1b0 // FUNCTION: SHH360 0x829754f8
 {
 	m_grainTimer += TRndDeviceManager::GetTimeDeltaSecs();
 	if (m_grainTimer > m_grainFrameTime)

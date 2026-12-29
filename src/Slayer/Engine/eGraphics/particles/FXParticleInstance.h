@@ -115,7 +115,7 @@ public:
 	virtual bool IsActive() const;
 	virtual void FreeDependents();
 	virtual int Tick(float fElapsedTime, const TMatrix4& tmParent, const TVector& vMovementDiff, const TVector& vMovementNorm, bool bPositionDirty);
-	virtual int Render(const TMatrix4& tmCamera, const TMatrix4& tmObject, float fFade) // FUNCTION: SHH 0x110093c0 // STUB: SHH360 0x82838a98
+	virtual int Render(const TMatrix4& tmCamera, const TMatrix4& tmObject, float fFade) // FUNCTION: SHH 0x110093c0 // FUNCTION: SHH360 0x82838a98
 	{
 		return Render(tmCamera, tmObject, fFade, 0);
 	}

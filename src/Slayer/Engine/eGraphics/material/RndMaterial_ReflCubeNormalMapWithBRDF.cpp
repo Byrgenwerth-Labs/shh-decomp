@@ -19,7 +19,7 @@
 
 
 
-TRndMaterial_ReflCubeNormalMapWithBRDF::TRndMaterial_ReflCubeNormalMapWithBRDF() // FUNCTION: SHH 0x110cb3c0 // STUB: SHH360 0x828f6120
+TRndMaterial_ReflCubeNormalMapWithBRDF::TRndMaterial_ReflCubeNormalMapWithBRDF() // FUNCTION: SHH 0x110cb3c0 // FUNCTION: SHH360 0x828f6120
 {
 	m_type = RND_MATERIAL_REFLCUBENORMALMAPWITHBRDF;
 	m_subTypeID = 0;
@@ -35,14 +35,14 @@ TRndMaterial_ReflCubeNormalMapWithBRDF::TRndMaterial_ReflCubeNormalMapWithBRDF()
 
 
 
-TRndMaterial_ReflCubeNormalMapWithBRDF::~TRndMaterial_ReflCubeNormalMapWithBRDF() // FUNCTION: SHH 0x110cb530 // STUB: SHH360 0x828f61d0
+TRndMaterial_ReflCubeNormalMapWithBRDF::~TRndMaterial_ReflCubeNormalMapWithBRDF() // FUNCTION: SHH 0x110cb530 // FUNCTION: SHH360 0x828f61d0
 {
 
 }
 
 
 
-void TRndMaterial_ReflCubeNormalMapWithBRDF::LoadShaders() // FUNCTION: SHH 0x110cb550 // STUB: SHH360 0x828f69c0
+void TRndMaterial_ReflCubeNormalMapWithBRDF::LoadShaders() // FUNCTION: SHH 0x110cb550 // FUNCTION: SHH360 0x828f69c0
 {
 	LoadMaterialShaders("M_RCNMWBRDF");
 }
@@ -50,14 +50,14 @@ void TRndMaterial_ReflCubeNormalMapWithBRDF::LoadShaders() // FUNCTION: SHH 0x11
 
 
 
-void TRndMaterial_ReflCubeNormalMapWithBRDF::UnloadShaders() // FUNCTION: SHH 0x110cc100 // STUB: SHH360 0x828f61e0
+void TRndMaterial_ReflCubeNormalMapWithBRDF::UnloadShaders() // FUNCTION: SHH 0x110cc100 // FUNCTION: SHH360 0x828f61e0
 {
 	UnloadMaterialShaders();
 }
 
 
 
-void TRndMaterial_ReflCubeNormalMapWithBRDF::LoadFromArchive(TArchive& archive, bool ignoreTextures) // FUNCTION: SHH 0x110cc300 // STUB: SHH360 0x828f61e8
+void TRndMaterial_ReflCubeNormalMapWithBRDF::LoadFromArchive(TArchive& archive, bool ignoreTextures) // FUNCTION: SHH 0x110cc300 // FUNCTION: SHH360 0x828f61e8
 {
 
 	TRndMaterial::LoadFromArchive(archive, ignoreTextures);
@@ -148,7 +148,7 @@ void TRndMaterial_ReflCubeNormalMapWithBRDF::Enable() // FUNCTION: SHH 0x110cc51
 
 
 
-void TRndMaterial_ReflCubeNormalMapWithBRDF::AttachToRenderable(TRndRenderable* pRenderable) // FUNCTION: SHH 0x110cc9d0 // STUB: SHH360 0x828f6318
+void TRndMaterial_ReflCubeNormalMapWithBRDF::AttachToRenderable(TRndRenderable* pRenderable) // FUNCTION: SHH 0x110cc9d0 // FUNCTION: SHH360 0x828f6318
 {
 	AttachCommonToRenderable(pRenderable);
 }
@@ -156,7 +156,7 @@ void TRndMaterial_ReflCubeNormalMapWithBRDF::AttachToRenderable(TRndRenderable* 
 
 
 
-void TRndMaterial_ReflCubeNormalMapWithBRDF::DetachFromRenderable(TRndRenderable* pRenderable) // FUNCTION: SHH 0x110cc9f0 // STUB: SHH360 0x828f6320
+void TRndMaterial_ReflCubeNormalMapWithBRDF::DetachFromRenderable(TRndRenderable* pRenderable) // FUNCTION: SHH 0x110cc9f0 // FUNCTION: SHH360 0x828f6320
 {
 
 }
@@ -267,7 +267,7 @@ void TRndMaterial_ReflCubeNormalMapWithBRDF::Render(TRndRenderable* pRenderable)
 
 
 
-// FUNCTION: SHH 0x110cd2d0 ??_ETRndMaterial_ReflCubeNormalMapWithBRDF@@UAEPAXI@Z // STUB: SHH360 0x828f6960
+// FUNCTION: SHH 0x110cd2d0 ??_ETRndMaterial_ReflCubeNormalMapWithBRDF@@UAEPAXI@Z // FUNCTION: SHH360 0x828f6960
 
 // FUNCTION: SHH 0x110cb570 static LoadMaterialShaders
 // FUNCTION: SHH 0x110cc110 static UnloadMaterialShaders

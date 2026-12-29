@@ -34,6 +34,6 @@ public:
 
 
 
-inline unsigned int TRndMaterial_UVsOpacityNormalMap::GetVersion() { return 1; } // FUNCTION: SHH 0x110dc2b0 // STUB: SHH360 0x829080c8
+inline unsigned int TRndMaterial_UVsOpacityNormalMap::GetVersion() { return 1; } // FUNCTION: SHH 0x110dc2b0 // FUNCTION: SHH360 0x829080c8
 
 #endif

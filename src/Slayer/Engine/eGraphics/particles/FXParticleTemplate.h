@@ -110,10 +110,17 @@ struct TFileDependency;
 struct TFXParticleTemplate : public TFXTemplate
 {
 	RTTI_DECLARE_NO_ID(TFXParticleTemplate, TFXTemplate) // FUNCTION: SHH 0x1101bde0 // FUNCTION: SHH 0x1101be10 // FUNCTION: SHH 0x1101be90 // FUNCTION: SHH 0x1101bec0 // FUNCTION: SHH360 0x82844938 // FUNCTION: SHH360 0x82844970 // FUNCTION: SHH360 0x82844a00 // FUNCTION: SHH360 0x82843db0
+#ifdef _XBOX
+	void GetOptionsList(TOptionsList&);
+	void GetTemplateOptions(TOptionsList&);
+	void GetEmitterOptions(TOptionsList&);
+	void GetParticleOptions(TOptionsList&);
+#else
 	virtual void GetOptionsList(TOptionsList&);
 	virtual void GetTemplateOptions(TOptionsList&);
 	virtual void GetEmitterOptions(TOptionsList&);
 	virtual void GetParticleOptions(TOptionsList&);
+#endif
 	void SwapVelocity();
 	void ResetTextureWidth();
 	static TFXParticleTemplate* s_pGlobalList;
@@ -159,7 +166,6 @@ struct TFXParticleTemplate : public TFXTemplate
 	static void Setup();
 	static TArray<TString> m_strOrientMode;
 };
-
 struct TFXParticleBasic : public TParticle
 {
 	virtual TFXParticleBasic* Next();
@@ -167,14 +173,12 @@ struct TFXParticleBasic : public TParticle
 	static TFXParticleBasic* s_pFixedParticlePool;
 	static int s_nFixedParticleCount;
 };
-
 inline TFXParticleBasic* TFXParticleBasic::Next() // FUNCTION: SHH 0x1021c640 // FUNCTION: SHH360 0x82317f50
 {
 	if (indexNext > s_nFixedParticleCount - 1)
 		return 0;
 	return &s_pFixedParticlePool[indexNext];
 }
-
 inline TFXParticleBasic* TFXParticleBasic::GetPoolPointer() const // FUNCTION: SHH 0x1021c680 // FUNCTION: SHH360 0x82317f88
 {
 	return s_pFixedParticlePool;

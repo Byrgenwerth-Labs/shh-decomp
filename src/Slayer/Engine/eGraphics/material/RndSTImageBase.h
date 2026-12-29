@@ -49,7 +49,7 @@ struct TSYTImageHeader
 	bool ValidateHeader() const;
 };
 
-inline TImagePlatformType TSYTImageHeader::GetPlatform() const // FUNCTION: SHH 0x1106a520 // STUB: SHH360 0x8287f440
+inline TImagePlatformType TSYTImageHeader::GetPlatform() const // FUNCTION: SHH 0x1106a520 // FUNCTION: SHH360 0x8287f440
 {
 	if (!StrICmp("SYT\0\0\0\0\0", m_magicNumber))
 	{
@@ -239,7 +239,7 @@ inline void TSYTImageHeader::ComputeMipmapDim(unsigned int mip, unsigned int* wi
 
 
 
-inline bool TSYTImageHeader::ValidateHeader() const // FUNCTION: SHH 0x1106a270 // MATCH-PENDING: R17, retail tests a compile-time constant as the fifth version term (mov edx, 1; test edx, edx), written here as true: the original constant is not recoverable from the bytes // STUB: SHH360 0x8287f528
+inline bool TSYTImageHeader::ValidateHeader() const // FUNCTION: SHH 0x1106a270 // MATCH-PENDING: R17, retail tests a compile-time constant as the fifth version term (mov edx, 1; test edx, edx), written here as true: the original constant is not recoverable from the bytes // FUNCTION: SHH360 0x8287f528
 {
 	if (!IsPowerOf2Texture())
 	{
@@ -260,7 +260,11 @@ inline bool TSYTImageHeader::ValidateHeader() const // FUNCTION: SHH 0x1106a270 
 			return false;
 		}
 	}
+#ifdef _XBOX
+	if (m_VersionMajor == 1 && m_VersionMinor == 0 && m_Dim < ST_TEXTURECOLOR_NUMTYPES && m_DataType <= ST_TEXTURECOMPRESSION_NUMTYPES)
+#else
 	if (m_VersionMajor == 1 && m_VersionMinor == 0 && m_Dim < ST_TEXTURECOLOR_NUMTYPES && m_DataType <= ST_TEXTURECOMPRESSION_NUMTYPES && true)
+#endif
 		return true;
 	return false;
 }

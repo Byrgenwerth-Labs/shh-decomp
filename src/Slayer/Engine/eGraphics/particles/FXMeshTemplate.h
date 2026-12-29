@@ -44,7 +44,11 @@ struct TFXMeshTemplate : public TFXTemplate
 	static void ResourceFree(void* pData);
 	static void Resource_GetDependencies(TArchiveReadFile& archive, TArray<TFileDependency>& fileDependencies);
 	static void Setup();
+#ifdef _XBOX
+	void GetTemplateOptions(TOptionsList& aOptionsList);
+#else
 	virtual void GetTemplateOptions(TOptionsList& aOptionsList);
+#endif
 
 	static float sm_nMatrixCount;
 

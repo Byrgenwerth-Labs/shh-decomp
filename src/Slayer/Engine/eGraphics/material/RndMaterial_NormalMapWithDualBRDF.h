@@ -33,6 +33,6 @@ public:
 
 
 
-inline unsigned int TRndMaterial_NormalMapWithDualBRDF::GetVersion() { return 1; } // FUNCTION: SHH 0x110c1e30 // STUB: SHH360 0x828e8918
+inline unsigned int TRndMaterial_NormalMapWithDualBRDF::GetVersion() { return 1; } // FUNCTION: SHH 0x110c1e30 // FUNCTION: SHH360 0x828e8918
 
 #endif

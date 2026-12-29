@@ -15,7 +15,7 @@ struct TRndReflectionPlaneSectorInfo
 	TRndReflectionPlane* m_pReflectionPlane;
 	TPlane* m_pPlanes;
 	TRndConvexHull m_convexHull;
-	~TRndReflectionPlaneSectorInfo() // FUNCTION: SHH 0x111273a0 // STUB: SHH360 0x82944ae0
+	~TRndReflectionPlaneSectorInfo() // FUNCTION: SHH 0x111273a0 // FUNCTION: SHH360 0x82944ae0
 	{
 		if (m_pPlanes)
 		{

@@ -17,7 +17,7 @@
 
 
 
-TRndMaterial_Skin::TRndMaterial_Skin() // FUNCTION: SHH 0x110d1320 // STUB: SHH360 0x828fd910
+TRndMaterial_Skin::TRndMaterial_Skin() // FUNCTION: SHH 0x110d1320 // FUNCTION: SHH360 0x828fd910
 {
 	m_type = RND_MATERIAL_SKIN;
 	m_subTypeID = 0;
@@ -32,14 +32,14 @@ TRndMaterial_Skin::TRndMaterial_Skin() // FUNCTION: SHH 0x110d1320 // STUB: SHH3
 
 
 
-TRndMaterial_Skin::~TRndMaterial_Skin() // FUNCTION: SHH 0x110d1480 // STUB: SHH360 0x828fd9b8
+TRndMaterial_Skin::~TRndMaterial_Skin() // FUNCTION: SHH 0x110d1480 // FUNCTION: SHH360 0x828fd9b8
 {
 
 }
 
 
 
-void TRndMaterial_Skin::LoadShaders() // FUNCTION: SHH 0x110d14a0 // STUB: SHH360 0x828fe1f0
+void TRndMaterial_Skin::LoadShaders() // FUNCTION: SHH 0x110d14a0 // FUNCTION: SHH360 0x828fe1f0
 {
 	LoadMaterialShaders("M_SKIN");
 }
@@ -47,14 +47,14 @@ void TRndMaterial_Skin::LoadShaders() // FUNCTION: SHH 0x110d14a0 // STUB: SHH36
 
 
 
-void TRndMaterial_Skin::UnloadShaders() // FUNCTION: SHH 0x110d2050 // STUB: SHH360 0x828fd9c8
+void TRndMaterial_Skin::UnloadShaders() // FUNCTION: SHH 0x110d2050 // FUNCTION: SHH360 0x828fd9c8
 {
 	UnloadMaterialShaders();
 }
 
 
 
-void TRndMaterial_Skin::LoadFromArchive(TArchive& archive, bool ignoreTextures) // FUNCTION: SHH 0x110d2250 // STUB: SHH360 0x828fd9d0
+void TRndMaterial_Skin::LoadFromArchive(TArchive& archive, bool ignoreTextures) // FUNCTION: SHH 0x110d2250 // FUNCTION: SHH360 0x828fd9d0
 {
 
 	TRndMaterial::LoadFromArchive(archive, ignoreTextures);
@@ -162,7 +162,7 @@ void TRndMaterial_Skin::Enable() // FUNCTION: SHH 0x110d2540 // STUB: SHH360 0x8
 
 
 
-void TRndMaterial_Skin::AttachToRenderable(TRndRenderable* pRenderable) // FUNCTION: SHH 0x110d29e0 // STUB: SHH360 0x828fdb48
+void TRndMaterial_Skin::AttachToRenderable(TRndRenderable* pRenderable) // FUNCTION: SHH 0x110d29e0 // FUNCTION: SHH360 0x828fdb48
 {
 	AttachCommonToRenderable(pRenderable);
 }
@@ -170,7 +170,7 @@ void TRndMaterial_Skin::AttachToRenderable(TRndRenderable* pRenderable) // FUNCT
 
 
 
-void TRndMaterial_Skin::DetachFromRenderable(TRndRenderable* pRenderable) // FUNCTION: SHH 0x110d2a00 // STUB: SHH360 0x828fdb50
+void TRndMaterial_Skin::DetachFromRenderable(TRndRenderable* pRenderable) // FUNCTION: SHH 0x110d2a00 // FUNCTION: SHH360 0x828fdb50
 {
 
 }
@@ -234,7 +234,7 @@ void TRndMaterial_Skin::Render(TRndRenderable* pRenderable) // FUNCTION: SHH 0x1
 
 
 
-// FUNCTION: SHH 0x110d3230 ??_ETRndMaterial_Skin@@UAEPAXI@Z // STUB: SHH360 0x828fe190
+// FUNCTION: SHH 0x110d3230 ??_ETRndMaterial_Skin@@UAEPAXI@Z // FUNCTION: SHH360 0x828fe190
 
 // FUNCTION: SHH 0x110d14c0 static LoadMaterialShaders
 // FUNCTION: SHH 0x110d2060 static UnloadMaterialShaders

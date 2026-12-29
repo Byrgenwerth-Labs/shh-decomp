@@ -83,7 +83,7 @@ TRndTextureProcedure* TRndTextureProcedure_DynamicWater::CreateInstance() const 
 
 
 
-void TRndTextureProcedure_DynamicWater::XML_Serialize(TXMLPropertyFormatter& formatter) // FUNCTION: SHH 0x110798e0 // STUB: SHH360 0x828913a0
+void TRndTextureProcedure_DynamicWater::XML_Serialize(TXMLPropertyFormatter& formatter) // FUNCTION: SHH 0x110798e0 // FUNCTION: SHH360 0x828913a0
 {
 	TRndTextureProcedure::XML_Serialize(formatter);
 }
@@ -636,9 +636,9 @@ int TRndTextureProcedure_DynamicWater::GetNumSplats() // FUNCTION: SHH 0x1107b10
 
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x1107b770 ??_GTRndTextureProcedure_DynamicWater@@UAEPAXI@Z // STUB: SHH360 0x82894e58
-// FUNCTION: SHH 0x1107b720 ?XML_GetInstName@TRndTextureProcedure_DynamicWater@@UBEPBDXZ // STUB: SHH360 0x82891948
-// FUNCTION: SHH 0x1107b740 ?GetOutputTextureSlotCount@TRndTextureProcedure_DynamicWater@@MAEIXZ // STUB: SHH360 0x82891958
-// FUNCTION: SHH 0x1107b760 ?ExecuteVisible@TRndTextureProcedure_DynamicWater@@UAEXPAUTRndRenderable@@@Z // STUB: SHH360 0x82891960
+// FUNCTION: SHH 0x1107b720 ?XML_GetInstName@TRndTextureProcedure_DynamicWater@@UBEPBDXZ // FUNCTION: SHH360 0x82891948
+// FUNCTION: SHH 0x1107b740 ?GetOutputTextureSlotCount@TRndTextureProcedure_DynamicWater@@MAEIXZ // FUNCTION: SHH360 0x82891958
+// FUNCTION: SHH 0x1107b760 ?ExecuteVisible@TRndTextureProcedure_DynamicWater@@UAEXPAUTRndRenderable@@@Z // FUNCTION: SHH360 0x82891960
 // FUNCTION: SHH 0x1107b7b0 ?ClearFrameBuffer@TRndDriver@@SAXIUTColor@@MI@Z // STUB: SHH360 0x828910a0
-// FUNCTION: SHH 0x1107ba40 ?BeginGPUSample@TRndProfile@@SAXPBD@Z // STUB: SHH360 0x82894cb0
-// FUNCTION: SHH 0x1107bb80 ?EndGPUSample@TRndProfile@@SAXXZ // STUB: SHH360 0x82894d80
+// FUNCTION: SHH 0x1107ba40 ?BeginGPUSample@TRndProfile@@SAXPBD@Z // FUNCTION: SHH360 0x82894cb0
+// FUNCTION: SHH 0x1107bb80 ?EndGPUSample@TRndProfile@@SAXXZ // FUNCTION: SHH360 0x82894d80

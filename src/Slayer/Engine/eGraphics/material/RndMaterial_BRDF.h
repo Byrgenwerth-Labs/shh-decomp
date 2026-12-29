@@ -32,6 +32,6 @@ public:
 
 
 
-inline unsigned int TRndMaterial_BRDF::GetVersion() { return 1; } // FUNCTION: SHH 0x1107ff20 // STUB: SHH360 0x82898a38
+inline unsigned int TRndMaterial_BRDF::GetVersion() { return 1; } // FUNCTION: SHH 0x1107ff20 // FUNCTION: SHH360 0x82898a38
 
 #endif

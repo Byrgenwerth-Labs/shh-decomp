@@ -74,6 +74,6 @@ public:
 
 
 
-inline unsigned int TRndMaterial_DynamicWater::GetVersion() { return 5; } // FUNCTION: SHH 0x11098ce0 // STUB: SHH360 0x828b53c8
+inline unsigned int TRndMaterial_DynamicWater::GetVersion() { return 5; } // FUNCTION: SHH 0x11098ce0 // FUNCTION: SHH360 0x828b53c8
 
 #endif

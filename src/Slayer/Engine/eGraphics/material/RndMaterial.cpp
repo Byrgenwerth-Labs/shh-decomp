@@ -212,7 +212,7 @@ unsigned int gpUVAddressConversionTable[RND_UVADDRESS_NUMTYPES] = { D3DTADDRESS_
 
 
 
-TIDString TRndMaterial::EnumToString(TRndMaterialType materialTypeEnum) // FUNCTION: SHH 0x1105d860 // STUB: SHH360 0x82878008
+TIDString TRndMaterial::EnumToString(TRndMaterialType materialTypeEnum) // FUNCTION: SHH 0x1105d860 // FUNCTION: SHH360 0x82878008
 {
 	ASSERTMSG(materialTypeEnum < RND_MATERIAL_NUMTYPES, TString("Material type num out of range"));
 	return TIDString(gpMaterialTypeStrings[materialTypeEnum]);
@@ -235,7 +235,7 @@ TRndMaterialType TRndMaterial::StringToEnum(char* materialTypeString) // FUNCTIO
 
 
 
-TRndMaterial::TRndMaterial() // FUNCTION: SHH 0x1105db30 // STUB: SHH360 0x8287a230
+TRndMaterial::TRndMaterial() // FUNCTION: SHH 0x1105db30 // FUNCTION: SHH360 0x8287a230
 {
 	m_name = TIDString("TRndMaterial base class");
 	m_type = RND_MATERIAL_NONE;
@@ -276,7 +276,7 @@ TRndMaterial::TRndMaterial() // FUNCTION: SHH 0x1105db30 // STUB: SHH360 0x8287a
 
 
 
-TRndMaterial::~TRndMaterial() // FUNCTION: SHH 0x1105dd00 // STUB: SHH360 0x8287e860
+TRndMaterial::~TRndMaterial() // FUNCTION: SHH 0x1105dd00 // FUNCTION: SHH360 0x8287e860
 {
 	TRndTextureProcedureManager::ReleaseTextureProcedureXMLTemplate(this);
 
@@ -360,7 +360,7 @@ bool TRndMaterial::ApplyDebugHints(const TRndRenderable* pRenderable, bool& bDis
 
 
 
-		TRndVisualHint* pHint = pRenderable->m_visualHints[0].m_hintQueue[RND_VISUALHINTLIFE_TEMPORARY].m_pNext;
+		TRndVisualHint* pHint = pRenderable->m_visualHints[RndOutBufferIndex].m_hintQueue[RND_VISUALHINTLIFE_TEMPORARY].m_pNext;
 		while (pHint)
 		{
 			if (pHint->GetType() == RND_VISUALHINT_DEBUG)
@@ -434,7 +434,7 @@ bool TRndMaterial::ApplyDebugHints(const TRndRenderable* pRenderable, bool& bDis
 	return bShouldRender;
 }
 
-void TRndMaterial::ResetDebugHints(const TRndRenderable* pRenderable) // FUNCTION: SHH 0x1105e1e0 // STUB: SHH360 0x828781d0
+void TRndMaterial::ResetDebugHints(const TRndRenderable* pRenderable) // FUNCTION: SHH 0x1105e1e0 // FUNCTION: SHH360 0x828781d0
 {
 	TRndDriver::FillMode_Pop();
 	TRndDriver::BlendEnable_Pop();
@@ -445,7 +445,7 @@ void TRndMaterial::ResetDebugHints(const TRndRenderable* pRenderable) // FUNCTIO
 
 
 
-void* TRndMaterial::LoadParameterBlockFromArchiveBinary(TArchive& archive) // FUNCTION: SHH 0x1105e200 // STUB: SHH360 0x82878278
+void* TRndMaterial::LoadParameterBlockFromArchiveBinary(TArchive& archive) // FUNCTION: SHH 0x1105e200 // FUNCTION: SHH360 0x82878278
 {
 	unsigned int blockSize;
 	archive << blockSize;
@@ -458,7 +458,7 @@ void* TRndMaterial::LoadParameterBlockFromArchiveBinary(TArchive& archive) // FU
 
 
 
-void* TRndMaterial::LoadParameterBlockFromArchiveText(TArchive& archive) // FUNCTION: SHH 0x1105e260 // STUB: SHH360 0x82878300
+void* TRndMaterial::LoadParameterBlockFromArchiveText(TArchive& archive) // FUNCTION: SHH 0x1105e260 // FUNCTION: SHH360 0x82878300
 {
 
 	const char* buffer = TRndParser::GetCurrentBuffer();
@@ -604,7 +604,7 @@ void* TRndMaterial::LoadParameterBlockFromArchiveText(TArchive& archive) // FUNC
 
 
 
-void* TRndMaterial::LoadParameterBlockFromArchive(TArchive& archive) // FUNCTION: SHH 0x1105f170 // STUB: SHH360 0x82878880
+void* TRndMaterial::LoadParameterBlockFromArchive(TArchive& archive) // FUNCTION: SHH 0x1105f170 // FUNCTION: SHH360 0x82878880
 {
 	return LoadParameterBlockFromArchiveText(archive);
 }
@@ -615,7 +615,7 @@ void* TRndMaterial::LoadParameterBlockFromArchive(TArchive& archive) // FUNCTION
 
 
 
-void TRndMaterial::LoadFromArchiveBinary(TArchive& archive, bool ignoreTextures) // FUNCTION: SHH 0x1105f190 // STUB: SHH360 0x8287b960
+void TRndMaterial::LoadFromArchiveBinary(TArchive& archive, bool ignoreTextures) // FUNCTION: SHH 0x1105f190 // FUNCTION: SHH360 0x8287b960
 {
 	archive << m_numTextures;
 	SetNumTextures(m_numTextures);
@@ -724,7 +724,7 @@ void TRndMaterial::AttachCommonToRenderable(TRndRenderable* pRenderable) // FUNC
 }
 
 
-void TRndMaterial::LoadFromArchiveTextInParsingBuffer(TArchive& archive) // FUNCTION: SHH 0x1105f4d0 // STUB: SHH360 0x82878888
+void TRndMaterial::LoadFromArchiveTextInParsingBuffer(TArchive& archive) // FUNCTION: SHH 0x1105f4d0 // FUNCTION: SHH360 0x82878888
 {
 	unsigned int bufferLength = archive.Length();
 	char* buffer = new char[bufferLength + 1];
@@ -1196,7 +1196,7 @@ void TRndMaterial::LoadFromArchiveText(TArchive& archive, bool ignoreTextures) /
 
 
 
-TRndMaterialType TRndMaterial::FindMaterialTypeFromParsingBuffer() // FUNCTION: SHH 0x11061ae0 // STUB: SHH360 0x82878900
+TRndMaterialType TRndMaterial::FindMaterialTypeFromParsingBuffer() // FUNCTION: SHH 0x11061ae0 // FUNCTION: SHH360 0x82878900
 {
 	TRndMaterialType type = RND_MATERIAL_NONE;
 
@@ -1227,7 +1227,7 @@ TRndMaterialType TRndMaterial::FindMaterialTypeFromParsingBuffer() // FUNCTION: 
 
 
 
-void TRndMaterial::FindMaterialSysAndClassVersionsFromParsingBuffer(unsigned int& sysVersion, unsigned int& classVersion) // FUNCTION: SHH 0x11061c30 // STUB: SHH360 0x828789e8
+void TRndMaterial::FindMaterialSysAndClassVersionsFromParsingBuffer(unsigned int& sysVersion, unsigned int& classVersion) // FUNCTION: SHH 0x11061c30 // FUNCTION: SHH360 0x828789e8
 {
 	const char* buffer = TRndParser::GetCurrentBuffer();
 
@@ -1262,7 +1262,7 @@ void TRndMaterial::FindMaterialSysAndClassVersionsFromParsingBuffer(unsigned int
 
 
 
-void TRndMaterial::LoadFromArchive(TArchive& archive, bool ignoreTextures) // FUNCTION: SHH 0x11061e30 // STUB: SHH360 0x8287d1b0
+void TRndMaterial::LoadFromArchive(TArchive& archive, bool ignoreTextures) // FUNCTION: SHH 0x11061e30 // FUNCTION: SHH360 0x8287d1b0
 {
 
 	LoadFromArchiveText(archive, ignoreTextures);
@@ -1287,7 +1287,7 @@ void TRndMaterial::LoadFromArchive(TArchive& archive, bool ignoreTextures) // FU
 
 
 
-TRndMaterial* TRndMaterial::CreateMaterialByType(TRndMaterialType materialType) // FUNCTION: SHH 0x11061f70 // STUB: SHH360 0x82878b48
+TRndMaterial* TRndMaterial::CreateMaterialByType(TRndMaterialType materialType) // FUNCTION: SHH 0x11061f70 // FUNCTION: SHH360 0x82878b48
 {
 	switch (materialType)
 	{
@@ -1404,14 +1404,14 @@ TRndMaterial* TRndMaterial::CreateMaterialByType(TRndMaterialType materialType) 
 
 
 
-TRndMaterial* TRndMaterial::CreateMaterialByTypeName(char* pMaterialTypeName) // FUNCTION: SHH 0x11062e70 // STUB: SHH360 0x82879380
+TRndMaterial* TRndMaterial::CreateMaterialByTypeName(char* pMaterialTypeName) // FUNCTION: SHH 0x11062e70 // FUNCTION: SHH360 0x82879380
 {
 	return CreateMaterialByType(StringToEnum(pMaterialTypeName));
 }
 
 
 
-TRndMaterial* TRndMaterial::CreateMaterialFromArchive(TArchive& archive) // FUNCTION: SHH 0x11062e90 // STUB: SHH360 0x828793a8
+TRndMaterial* TRndMaterial::CreateMaterialFromArchive(TArchive& archive) // FUNCTION: SHH 0x11062e90 // FUNCTION: SHH360 0x828793a8
 {
 
 
@@ -1464,7 +1464,7 @@ TRndMaterial* TRndMaterial::CreateMaterialFromArchive(TArchive& archive) // FUNC
 
 
 
-void* TRndMaterial::Resource_Load(TArchive& archive, int archiveLength, const TFileName& filename, void* pExtendedData) // FUNCTION: SHH 0x11062ef0 // STUB: SHH360 0x82879418
+void* TRndMaterial::Resource_Load(TArchive& archive, int archiveLength, const TFileName& filename, void* pExtendedData) // FUNCTION: SHH 0x11062ef0 // FUNCTION: SHH360 0x82879418
 {
 	TMemoryGroup group;
 	bool bHeapPushed = false; // R36: Retail sets this flag for FX/UI resources and never reads it.
@@ -1477,13 +1477,13 @@ void* TRndMaterial::Resource_Load(TArchive& archive, int archiveLength, const TF
 }
 
 
-void TRndMaterial::Resource_Unload(void* pData) // FUNCTION: SHH 0x11062f80 // STUB: SHH360 0x828794d0
+void TRndMaterial::Resource_Unload(void* pData) // FUNCTION: SHH 0x11062f80 // FUNCTION: SHH360 0x828794d0
 {
 	TRndMaterial* pMaterial = static_cast<TRndMaterial*>(pData);
 	if (pMaterial) { delete pMaterial; }
 }
 
-void TRndMaterial::Resource_GetDependencies(TArchiveReadFile& archive, TArray<TFileDependency>& fileDependencies) // FUNCTION: SHH 0x11062fd0 // STUB: SHH360 0x8287eed8
+void TRndMaterial::Resource_GetDependencies(TArchiveReadFile& archive, TArray<TFileDependency>& fileDependencies) // FUNCTION: SHH 0x11062fd0 // FUNCTION: SHH360 0x8287eed8
 {
 	unsigned int fileSize = archive.Length();
 	char* buffer = new char[fileSize + 1];
@@ -1547,7 +1547,7 @@ void TRndMaterial::Resource_GetDependencies(TArchiveReadFile& archive, TArray<TF
 }
 
 
-TResource<TRndMaterial> TRndMaterial::CreateFromAsset(const char* assetName) // FUNCTION: SHH 0x11063330 // STUB: SHH360 0x8287d2c8
+TResource<TRndMaterial> TRndMaterial::CreateFromAsset(const char* assetName) // FUNCTION: SHH 0x11063330 // FUNCTION: SHH360 0x8287d2c8
 {
 	TResource<TRndMaterial> pMaterial;
 	if (TResourceManager::s_bUseResourceManager)
@@ -1624,7 +1624,7 @@ TResource<TRndMaterial> TRndMaterial::CreateFromAsset(const char* assetName) // 
 }
 static const TVector4 s_additiveFogColour(0.0f, 0.0f, 0.0f, 0.0f);
 static const TVector4 s_multiplyFogColour(1.0f, 1.0f, 1.0f, 1.0f);
-void TRndMaterial::SetupFogConstants(const unsigned int fogCoeffReg, const unsigned int fogColReg, TRndFinalBlendType finalBlendType) // FUNCTION: SHH 0x11063b80 // STUB: SHH360 0x828794f0
+void TRndMaterial::SetupFogConstants(const unsigned int fogCoeffReg, const unsigned int fogColReg, TRndFinalBlendType finalBlendType) // FUNCTION: SHH 0x11063b80 // FUNCTION: SHH360 0x828794f0
 {
 	// Multiplied and additive blends fog towards their own colours instead of s_fogColour.
 	const float* pFogColour = &s_fogColour.x;
@@ -2021,13 +2021,13 @@ void TRndMaterial::SetLights(TRndLightBatch* pLightBatch) // FUNCTION: SHH 0x110
 
 
 
-const char* TRndMaterial::SortingGroupTypeToString(TRndMaterialSortingGroupType sortGroup) // FUNCTION: SHH 0x11064ea0 // STUB: SHH360 0x828795f8
+const char* TRndMaterial::SortingGroupTypeToString(TRndMaterialSortingGroupType sortGroup) // FUNCTION: SHH 0x11064ea0 // FUNCTION: SHH360 0x828795f8
 {
 	ASSERT(sortGroup >= 0 && sortGroup < RND_MATERIAL_SORTGROUP_NUMTYPES);
 	return s_sortingGroupNames[sortGroup];
 }
 
-TRndMaterialSortingGroupType TRndMaterial::StringToSortingGroupType(const char* str) // FUNCTION: SHH 0x11064ef0 // STUB: SHH360 0x82879658
+TRndMaterialSortingGroupType TRndMaterial::StringToSortingGroupType(const char* str) // FUNCTION: SHH 0x11064ef0 // FUNCTION: SHH360 0x82879658
 {
 	for (int i = 0; i < RND_MATERIAL_SORTGROUP_NUMTYPES; ++i)
 	{
@@ -2041,7 +2041,7 @@ TRndMaterialSortingGroupType TRndMaterial::StringToSortingGroupType(const char* 
 	return RND_MATERIAL_SORTGROUP_DEFAULT;
 }
 
-const TArray<char const *>& TRndMaterial::GetSortingGroupTypeStrings() // FUNCTION: SHH 0x11065010 // STUB: SHH360 0x8287ede8
+const TArray<char const *>& TRndMaterial::GetSortingGroupTypeStrings() // FUNCTION: SHH 0x11065010 // FUNCTION: SHH360 0x8287ede8
 {
 	static TArray<const char*> strings;
 
@@ -2056,20 +2056,20 @@ const TArray<char const *>& TRndMaterial::GetSortingGroupTypeStrings() // FUNCTI
 }
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x11066f10 ??_ETRndMaterial@@UAEPAXI@Z // STUB: SHH360 0x8287ed98
+// FUNCTION: SHH 0x11066f10 ??_ETRndMaterial@@UAEPAXI@Z // FUNCTION: SHH360 0x8287ed98
 
 // Out-of-line instances owned by this object.
 
-// FUNCTION: SHH 0x11066f50 ?InternalSet@TRndDriver@@CA_NII@Z // STUB: SHH360 0x82877298
-// FUNCTION: SHH 0x11066fa0 ?InternalPush@TRndDriver@@CAXI@Z // STUB: SHH360 0x828772d8
-// FUNCTION: SHH 0x110670b0 ?GetCurrent@TRndCameraState@@SAPAUTRndCamera@@XZ // STUB: SHH360 0x82877488
+// FUNCTION: SHH 0x11066f50 ?InternalSet@TRndDriver@@CA_NII@Z // FUNCTION: SHH360 0x82877298
+// FUNCTION: SHH 0x11066fa0 ?InternalPush@TRndDriver@@CAXI@Z // FUNCTION: SHH360 0x828772d8
+// FUNCTION: SHH 0x110670b0 ?GetCurrent@TRndCameraState@@SAPAUTRndCamera@@XZ // FUNCTION: SHH360 0x82877488
 
 
-// FUNCTION: SHH 0x110672a0 ?AlphaTestEnable_Set@TRndDriver@@SAXI@Z // STUB: SHH360 0x82877c38
+// FUNCTION: SHH 0x110672a0 ?AlphaTestEnable_Set@TRndDriver@@SAXI@Z // FUNCTION: SHH360 0x82877c38
 
 
 
-// FUNCTION: SHH 0x11067580 ?InternalPop@TRndDriver@@CA_NI@Z // STUB: SHH360 0x82877398
+// FUNCTION: SHH 0x11067580 ?InternalPop@TRndDriver@@CA_NI@Z // FUNCTION: SHH360 0x82877398
 
 
 
@@ -2095,5 +2095,5 @@ inline void TRndMaterial::SetShadowmap(unsigned int textureID, TRndTexture* pTex
 	TRndDriver::SetSamplerState(textureID, RND_SMP_MIPFILTER, D3DTEXF_NONE);
 }
 
-// FUNCTION: SHH 0x11068560 ?IsResourceValid@?$TResource@UTRndTexture@@@@QBE_NXZ // STUB: SHH360 0x8287e7b8
-// FUNCTION: SHH 0x11068610 ?IsLoaded@?$TResource@UTRndTexture@@@@QBE_NXZ // STUB: SHH360 0x8287adb0
+// FUNCTION: SHH 0x11068560 ?IsResourceValid@?$TResource@UTRndTexture@@@@QBE_NXZ // FUNCTION: SHH360 0x8287e7b8
+// FUNCTION: SHH 0x11068610 ?IsLoaded@?$TResource@UTRndTexture@@@@QBE_NXZ // FUNCTION: SHH360 0x8287adb0

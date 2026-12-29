@@ -3,13 +3,13 @@
 #include "../system/RndCameraState.hpp"
 #include "../../../Standard/StdAssert.h"
 #include "../../../Standard/StdTimer.h"
-TRndSimpleWorldAgent::TRndSimpleWorldAgent() // FUNCTION: SHH 0x11138eb0 // STUB: SHH360 0x82955f40
+TRndSimpleWorldAgent::TRndSimpleWorldAgent() // FUNCTION: SHH 0x11138eb0 // FUNCTION: SHH360 0x82955f40
 {
 	InitLists(1, 0, 1);
 }
 
 
-TRndSimpleWorldAgent::~TRndSimpleWorldAgent() // FUNCTION: SHH 0x11138f50 // STUB: SHH360 0x82955fb0
+TRndSimpleWorldAgent::~TRndSimpleWorldAgent() // FUNCTION: SHH 0x11138f50 // FUNCTION: SHH360 0x82955fb0
 {
 }
 
@@ -73,4 +73,4 @@ void TRndSimpleWorldAgent::Execute() // FUNCTION: SHH 0x11138fe0 // STUB: SHH360
 
 
 
-// FUNCTION: SHH 0x111393b0 // STUB: SHH360 0x82956328
+// FUNCTION: SHH 0x111393b0 // FUNCTION: SHH360 0x82956328

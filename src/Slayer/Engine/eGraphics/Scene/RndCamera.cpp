@@ -945,7 +945,7 @@ void TRndCamera::RemoveVisualFX(const TRndVFX* pFX) // FUNCTION: SHH 0x110e17c0 
 }
 
 
-void TRndCamera::ActivateVisualFX(const eFXPassType pass) // FUNCTION: SHH 0x110e1860 // STUB: SHH360 0x8290eac8
+void TRndCamera::ActivateVisualFX(const eFXPassType pass) // FUNCTION: SHH 0x110e1860 // FUNCTION: SHH360 0x8290eac8
 {
 	if (!TRndDisplayManager::DebugRenderModeEnabled(RND_DEBUGMODE_NOFULLSCREENFX))
 	{

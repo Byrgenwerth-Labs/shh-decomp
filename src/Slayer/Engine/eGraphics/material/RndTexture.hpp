@@ -15,7 +15,7 @@
 
 
 
-inline void TRndTexture::CalculateCurrentFrame() // FUNCTION: SHH 0x11067450 // STUB: SHH360 0x82877200
+inline void TRndTexture::CalculateCurrentFrame() // FUNCTION: SHH 0x11067450 // FUNCTION: SHH360 0x82877200
 {
 	if (NumFrames() > 1 && m_bAutoplayAnimation)
 	{

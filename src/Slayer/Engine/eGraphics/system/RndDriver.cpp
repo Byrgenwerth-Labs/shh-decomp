@@ -52,7 +52,7 @@ bool TRndDriver::Init() // FUNCTION: SHH 0x1114e3f0 // STUB: SHH360 0x8296d998
 }
 
 
-void TRndDriver::Reset() // FUNCTION: SHH 0x1114e470 // STUB: SHH360 0x8296da38
+void TRndDriver::Reset() // FUNCTION: SHH 0x1114e470 // FUNCTION: SHH360 0x8296da38
 {
 	ResetPlatform();
 	for (unsigned int i = 0; i < RND_STATE_NUMTYPES; ++i)
@@ -66,7 +66,7 @@ void TRndDriver::Reset() // FUNCTION: SHH 0x1114e470 // STUB: SHH360 0x8296da38
 }
 
 
-void TRndDriver::ShutDown() // FUNCTION: SHH 0x1114e4e0 // STUB: SHH360 0x8296c9c0
+void TRndDriver::ShutDown() // FUNCTION: SHH 0x1114e4e0 // FUNCTION: SHH360 0x8296c9c0
 {
 }
 
@@ -167,7 +167,7 @@ void TRndDriver::RenderStates_PopAll() // FUNCTION: SHH 0x1114e8d0 // MATCH-PEND
 }
 
 
-TRndGammaRamp::TRndGammaRamp(float gamma) // FUNCTION: SHH 0x1114e930 // STUB: SHH360 0x8296d848
+TRndGammaRamp::TRndGammaRamp(float gamma) // FUNCTION: SHH 0x1114e930 // FUNCTION: SHH360 0x8296d848
 {
 	const float step = 1.0f / 128.0f;
 	for (int i = 0; i < 128; ++i)

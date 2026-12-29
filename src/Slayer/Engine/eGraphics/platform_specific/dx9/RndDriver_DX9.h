@@ -2,6 +2,9 @@
 #define RNDDRIVER_DX9_H
 
 #include "../../RndMode.h"
+#ifdef _XBOX
+#include <xtl.h>
+#endif
 
 struct TRndVShader;
 struct TRndPShader;
@@ -12,14 +15,82 @@ struct TColor;
 struct TRndStateValue;
 union _StateVal;
 enum TRndSamplerState;
+#ifdef _XBOX
+#include "RndResource_DX9.h"
+
+enum TRndIndexStride
+{
+	RND_INDEX_UNKNOWN = 0,
+	RND_INDEX_16 = 1,
+	RND_INDEX_32 = 2
+};
+
+enum TRndPrimitiveType
+{
+	RND_PRIMITIVE_TRILIST = D3DPT_TRIANGLELIST,
+	RND_PRIMITIVE_TRISTRIP = D3DPT_TRIANGLESTRIP,
+	RND_PRIMITIVE_TRIFAN = D3DPT_TRIANGLEFAN,
+	RND_PRIMITIVE_LINELIST = D3DPT_LINELIST,
+	RND_PRIMITIVE_LINESTRIP = D3DPT_LINESTRIP,
+	RND_PRIMITIVE_POINTLIST = D3DPT_POINTLIST,
+	RND_PRIMITIVE_NUMTYPES = 6,
+	RND_PRIMITIVE_MAXNUM = -1
+};
+#else
 struct TRndVertexBufferResource;
+struct TRndIndexBufferResource;
+#endif
 struct _D3DVIEWPORT9;
 struct tagRECT;
 
 // Static shader interface used by materials.
-struct TRndIndexBufferResource;
 struct IDirect3DVertexDeclaration9;
+struct TRndFrameBuffer;
+struct TRndSampler;
+struct TRndXBoxCopyStates;
+struct IDirect3DDevice9;
+struct TRndGammaRamp;
+struct TRndPlatformDriver
+{
+	friend struct TRndDriver; friend struct TRndCameraState;
+	friend struct TRndDeviceManager;
+protected:
+	static IDirect3DVertexDeclaration9* m_pVtxDecl;
+	static TRndVShader* m_pVShader;
+	static TRndPShader* m_pPShader;
+	static unsigned int m_depthEnableMask;
+	static unsigned int m_colourEnableMask;
+	static TRndFrameBuffer m_frameBuffer;
+	static unsigned int m_frameBufferFlags;
+	static unsigned int m_frameBufferWriteable;
+	static IDirect3DDevice9* m_pDriverStack[4];
+	static unsigned int m_curDriver;
+	static unsigned int m_sceneDepth;
+	static bool m_bAllowAntiAliasing;
+	static unsigned int m_queryIndex;
+	static unsigned int m_clipPlaneFlags;
+	static TRndGammaRamp m_lastGammaRamp;
+	static bool m_gammaRampChanged; static bool m_invertCulling;
+	static TRndSampler m_samplers[20];
+	static TRndXBoxCopyStates m_copyStates;
+	static _D3DVIEWPORT9 m_currentViewport;
+	static tagRECT m_currentScissor;
+#ifdef _XBOX
+	static void AllocateEDRAMForRenderTargets(const TRndFrameBuffer& newFrameBuffer);
+public:
+	static bool AttemptResolve(TRndTexture* pSource, TRndTexture* pDest, struct TRectangle* pSourceRect, TRectangle* pDestRect);
+#else
+	static void CheckRenderTargetsAgainstTextures();
+#endif
+public:
+	static void ResetQueryCount() { m_queryIndex = 0; }
+};
+
+#ifdef _XBOX
+struct TRndDriver : public TRndPlatformDriver
+#else
 struct TRndDriver
+#endif
 {
 private:
 	static TRndMode m_currentRenderMode;
@@ -79,11 +150,20 @@ public:
 	static void SetVertexShader(TRndVShader* pShader);
 	static void SetPixelShader(TRndPShader* pShader);
 	static void SetStreamSource(const unsigned char streamNum, TRndVertexBufferResource* pVB, unsigned int offset, unsigned short stride);
+#ifdef _XBOX
+	static void SetIndices(D3DIndexBuffer* handle, TRndIndexStride idxType);
+#else
 	static void SetStreamSourceFreq(const unsigned char streamNum, unsigned int freq);
 	static void SetIndices(TRndIndexBufferResource* pIB);
+#endif
 	static void SetVertexDeclaration(IDirect3DVertexDeclaration9* pVtxDecl);
+#ifdef _XBOX
+	static void DrawPrimitive(TRndPrimitiveType primType, int offset, int count);
+	static void DrawIndexedPrimitive(TRndPrimitiveType primType, unsigned int baseVertex, unsigned int minVertex, unsigned int maxVertex, unsigned int startIdx, int count);
+#else
 	static void DrawPrimitive(unsigned int primType, unsigned int startVertex, unsigned int primCount);
 	static void DrawIndexedPrimitive(unsigned int primType, int baseVertexIndex, unsigned int minVertexIndex, unsigned int numVertices, unsigned int startIndex, unsigned int primCount);
+#endif
 	static void DisableTexture(unsigned int stage); static void DisableVertexTexture(unsigned int stage);
 	static void SetTexture(unsigned int stage, TRndTexture* pTexture); static void SetVertexTexture(unsigned int stage, TRndTexture* pTexture); static void SetDepthTexture(unsigned int samplerStage, TRndTexture* pTexture, bool bPS3UseRawTexture); static TRndTexture* GetTexture(unsigned int samplerStage);
 	static void SetSamplerState(unsigned int stage, TRndSamplerState state, int value); static void SetVertexSamplerState(unsigned int stage, TRndSamplerState state, int value);
@@ -223,68 +303,26 @@ public:
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 inline TRndFrameBuffer::TRndFrameBuffer(TRndTexture* pTexture, const bool bUseBoundDepth) // FUNCTION: SHH 0x11076410 // STUB: SHH360 0x8288a2a8
 {
 	Clear();
 	SetRenderTarget(0, pTexture, 0, RND_CUBEFACE_FIRST, bUseBoundDepth);
 }
-
 enum TRndSamplerState
 {
+#ifdef _XBOX
+	RND_SMP_ADDRESSU = 0,
+	RND_SMP_ADDRESSV = 65,
+	RND_SMP_ADDRESSW = 130,
+	RND_SMP_BORDERCOLOR = 195,
+	RND_SMP_MAGFILTER = 260,
+	RND_SMP_MINFILTER = 325,
+	RND_SMP_MIPFILTER = 390,
+	RND_SMP_MIPLODBIAS = 455,
+	RND_SMP_MAXMIPLEVEL = 520,
+	RND_SMP_MAXANISOTROPY = 585,
+	RND_SMP_NUM_STATES = 586
+#else
 	RND_SMP_ADDRESSU = 0x10,
 	RND_SMP_ADDRESSV = 0x21,
 	RND_SMP_ADDRESSW = 0x32,
@@ -295,8 +333,8 @@ enum TRndSamplerState
 	RND_SMP_MIPLODBIAS = 0x87,
 	RND_SMP_MAXMIPLEVEL = 0x98,
 	RND_SMP_MAXANISOTROPY = 0xa9
+#endif
 };
-
 struct TRndTexture;
 struct TRndSampler
 {
@@ -308,7 +346,6 @@ struct TRndSampler
 			m_state[i] = unsigned(-1);
 	}
 };
-
 struct IDirect3DVertexDeclaration9;
 struct TRndVShader;
 struct TRndPShader;
@@ -322,7 +359,7 @@ struct TRndXBoxCopyStates
 	unsigned int m_prevFrameBufferFlags;
 	TRndXBoxCopyStates();
 };
-inline TRndXBoxCopyStates::TRndXBoxCopyStates() // FUNCTION: SHH 0x11160dc0 // STUB: SHH360 0x829800b0
+inline TRndXBoxCopyStates::TRndXBoxCopyStates() // FUNCTION: SHH 0x11160dc0 // FUNCTION: SHH360 0x829800b0
 	: m_pVtxDecl(0), m_pVShader(0), m_pPShader(0), m_prevFrameBufferFlags(0)
 {
 	m_stateName[0] = RND_SMP_ADDRESSU;
@@ -336,39 +373,6 @@ inline TRndXBoxCopyStates::TRndXBoxCopyStates() // FUNCTION: SHH 0x11160dc0 // S
 	m_stateName[8] = RND_SMP_MAXMIPLEVEL;
 	m_stateName[9] = RND_SMP_MAXANISOTROPY;
 }
-
-struct IDirect3DDevice9;
-struct TRndGammaRamp;
-
-struct TRndPlatformDriver
-{
-	friend struct TRndDriver; friend struct TRndCameraState;
-	friend struct TRndDeviceManager;
-protected:
-	static IDirect3DVertexDeclaration9* m_pVtxDecl;
-	static TRndVShader* m_pVShader;
-	static TRndPShader* m_pPShader;
-	static unsigned int m_depthEnableMask;
-	static unsigned int m_colourEnableMask;
-	static TRndFrameBuffer m_frameBuffer;
-	static unsigned int m_frameBufferFlags;
-	static unsigned int m_frameBufferWriteable;
-	static IDirect3DDevice9* m_pDriverStack[4];
-	static unsigned int m_curDriver;
-	static unsigned int m_sceneDepth;
-	static bool m_bAllowAntiAliasing;
-	static unsigned int m_queryIndex;
-	static unsigned int m_clipPlaneFlags;
-	static TRndGammaRamp m_lastGammaRamp;
-	static bool m_gammaRampChanged; static bool m_invertCulling;
-	static TRndSampler m_samplers[20];
-	static TRndXBoxCopyStates m_copyStates;
-	static _D3DVIEWPORT9 m_currentViewport;
-	static tagRECT m_currentScissor;
-	static void CheckRenderTargetsAgainstTextures();
-public:
-	static void ResetQueryCount() { m_queryIndex = 0; }
-};
 
 enum
 {

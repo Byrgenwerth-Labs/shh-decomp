@@ -1,6 +1,5 @@
 #ifndef RNDGEOMETRY_H
 #define RNDGEOMETRY_H
-
 #include "RndRenderable.h"
 #include "../../../Standard/StdMathBound.h"
 struct TRndBlendVector { unsigned int m_vtxIDToAffect; unsigned int m_normalAndAODiff; unsigned int m_binormalDiff; unsigned int m_tangentDiff; TVector m_posDiff; };
@@ -15,7 +14,6 @@ struct TRndBlendShapeMapper
 	unsigned int m_tangentOffset;
 	TRndBlendShapeMapper();
 };
-
 struct TTRndMiniBBox { TVectorP m_vMin; unsigned int m_firstPrimitiveID; TVectorP m_vMax; unsigned int m_numPrimitives; };
 struct TRndGeometryBoundData
 {
@@ -25,9 +23,13 @@ struct TRndGeometryBoundData
 	TTRndMiniBBox* m_pMiniBBoxes;
 	TRndGeometryBoundData();
 };
-
 struct TRndVtxFormat;
-struct TRndVertexBufferResource; struct TRndIndexBufferResource; typedef TRndVertexBufferResource* TRndVertexBufferHandle;
+#ifdef _XBOX
+#include "../platform_specific/dx9/RndResource_DX9.h"
+#else
+struct TRndVertexBufferResource; struct TRndIndexBufferResource;
+#endif
+typedef TRndVertexBufferResource* TRndVertexBufferHandle;
 struct TRndVtxStream
 {
 	unsigned int m_vtxSize;
@@ -37,7 +39,6 @@ struct TRndVtxStream
 	unsigned char* m_pOriginalVtxData;
 	unsigned int m_originalVertexBufferOffset;
 	TRndVertexBufferResource* m_pOriginalVertexBuffer;
-
 	TRndVtxStream();
 	~TRndVtxStream();
 };
@@ -71,7 +72,9 @@ private: friend struct TRndMeshStatic; friend struct TRndMesh; friend struct TRn
 	bool m_useIndex16;
 	unsigned int m_primitiveType;
 	unsigned int m_numIndices;
+#ifndef _XBOX
 	unsigned int unk90; // Vertex count passed to the PC indexed draw.
+#endif
 	unsigned int m_numPrimitives;
 	TRndIndexBufferResource* m_pIndexBuffer;
 	TRndBlendShapeMapper m_blendShapeData;
@@ -94,7 +97,6 @@ public:
 	void PreDeleteVtxStreamCleanup();
 	static void* operator new(unsigned int s, void* addr) { return addr; }
 };
-
 struct TRndGeometryRef : public TRndRenderable
 {
 	TRndGeometry* m_pTemplate; void SetTemplate(TRndGeometry* pTemplate) { m_pTemplate = pTemplate; }
@@ -103,12 +105,10 @@ struct TRndGeometryRef : public TRndRenderable
 	virtual void PrepareRender();
 	virtual void Render();
 };
-
 inline TRndGeometryBoundData::TRndGeometryBoundData() // FUNCTION: SHH 0x11044950 // STUB: SHH360 0x8285f4e8
 	: m_numMiniBBoxes(0), m_pMiniBBoxes(0)
 {
 }
-
 inline const TRndBlendShapeMapper* TRndGeometry::GetBlendShapeMapper() const // FUNCTION: SHH 0x11044a60 // STUB: SHH360 0x8285f840
 {
 	return &m_blendShapeData;

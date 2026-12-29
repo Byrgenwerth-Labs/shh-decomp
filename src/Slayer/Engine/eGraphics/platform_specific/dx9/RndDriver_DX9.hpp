@@ -4,12 +4,16 @@
 #include "RndDriver_DX9.h"
 #include "RndShaderLib_DX9.h"
 #include "RndResource_DX9.h"
-#include "../../material/RndTexture.h"
 #ifdef _XBOX
+#include "../../material/RndTexture.hpp"
 #include <xtl.h>
 #else
+#include "../../material/RndTexture.h"
 #include <d3d9.h>
 #endif
+
+
+
 
 extern IDirect3D9* gpD3D;
 extern IDirect3DDevice9* gpD3DDevice;
@@ -78,10 +82,6 @@ inline void TRndDriver::SetInvertCulling(bool invert)
 
 
 
-
-
-
-
 // The sampler cache index of a texture stage: the vertex texture stages follow the pixel stages. The X360 PDB
 // homes both stage helpers here as file statics (rnddriver_dx9.hpp:182 and 198).
 static inline unsigned int GetInternalTextureStageIndex(unsigned int samplerStage)
@@ -114,21 +114,21 @@ inline void TRndDriver::SetTexture(unsigned int samplerStage, TRndTexture* pText
 	if (pTexture)
 	{
 		pTexture->CalculateCurrentFrame();
+#ifdef _XBOX
+		pTexture->m_platformSpecific.SetActiveHandle(pTexture->m_curFrame);
+		enum { RENDER_TARGET_BOUND = 1 << 7, WRITE_COMBINED_MEMORY = 1 << 15, READ_WRITE_MEMORY = 1 << 16, CAN_RESOLVE = 1 << 17, DISABLE_AUTO_FLUSH = 1 << 12 };
+		if ((pTexture->m_flags & (RENDER_TARGET_BOUND | WRITE_COMBINED_MEMORY | READ_WRITE_MEMORY | CAN_RESOLVE)) && !(pTexture->m_flags & DISABLE_AUTO_FLUSH))
+			TRndPlatformDriver::AttemptResolve(pTexture, pTexture, 0, 0);
+		gpD3DDevice->SetTexture(GetDriverTextureStageIndex(samplerStage), pTexture->m_platformSpecific.m_ActivepDX9Handle->GetResource());
+#else
 		if (pTexture->m_platformSpecific.m_pDX9Handle)
 			pTexture->m_platformSpecific.m_ActivepDX9Handle = pTexture->m_platformSpecific.m_pDX9Handle[pTexture->m_curFrame];
 		gpD3DDevice->SetTexture(GetDriverTextureStageIndex(samplerStage), pTexture->m_platformSpecific.m_ActivepDX9Handle);
+#endif
 		return;
 	}
 	gpD3DDevice->SetTexture(GetDriverTextureStageIndex(samplerStage), 0);
 }
-
-
-
-
-
-
-
-
 
 inline void TRndDriver::SetDepthTexture(unsigned int samplerStage, TRndTexture* pTexture, bool bPS3UseRawTexture) // FUNCTION: SHH 0x1109cc80 // STUB: SHH360 0x828bac68
 {
@@ -143,13 +143,13 @@ inline void TRndDriver::SetDepthTexture(unsigned int samplerStage, TRndTexture* 
 	}
 }
 
-inline void TRndDriver::DisableTexture(unsigned int stage) // FUNCTION: SHH 0x110684c0 // STUB: SHH360 0x82877f98
+inline void TRndDriver::DisableTexture(unsigned int stage) // FUNCTION: SHH 0x110684c0 // FUNCTION: SHH360 0x82877f98
 {
 	TRndPlatformDriver::m_samplers[GetInternalTextureStageIndex(stage)].m_pTexture = 0;
 	gpD3DDevice->SetTexture(GetDriverTextureStageIndex(stage), 0);
 }
 
-inline void TRndDriver::SetSamplerState(unsigned int samplerStage, TRndSamplerState samplerState, int stateVal) // FUNCTION: SHH 0x11068330 // STUB: SHH360 0x82877ef8
+inline void TRndDriver::SetSamplerState(unsigned int samplerStage, TRndSamplerState samplerState, int stateVal) // FUNCTION: SHH 0x11068330 // FUNCTION: SHH360 0x82877ef8
 {
 	enum { SAMPLER_STATE_INDEX_MASK = 0xF, SAMPLER_STATE_D3D_SHIFT = 4 };
 	TRndSampler& sampler = TRndPlatformDriver::m_samplers[GetInternalTextureStageIndex(samplerStage)];
@@ -198,7 +198,7 @@ inline void TRndDriver::SetVertexTexture(unsigned int stage, TRndTexture* pTextu
 	SetTexture(stage | VERTEX_TEXTURE_STAGE, pTexture);
 }
 inline void TRndDriver::SetVertexShaderConstant(const unsigned int registerID, const float* pConstantData,
-	const int offset, const int count, const int elementSize) // FUNCTION: SHH 0x110765c0 // STUB: SHH360 0x82877c80
+	const int offset, const int count, const int elementSize) // FUNCTION: SHH 0x110765c0 // FUNCTION: SHH360 0x82877c80
 {
 	const int registerOffset = offset * elementSize;
 	const int registerCount = count * elementSize;
@@ -316,12 +316,19 @@ inline void TRndDriver::SetFrameBuffer(const TRndFrameBuffer& newFrameBuffer)
 	unsigned int colorMaskBit = 1;
 	TRndPlatformDriver::m_depthEnableMask = 0;
 	TRndPlatformDriver::m_colourEnableMask = 0;
+#ifdef _XBOX
+	TRndPlatformDriver::AllocateEDRAMForRenderTargets(newFrameBuffer);
+#endif
 
 	for (unsigned int rtIdx = 0; rtIdx < 4; ++rtIdx)
 	{
 		const TRndFrameBuffer::TRenderTarget& renderTarget = newFrameBuffer.m_buffer[rtIdx];
 		TRndTexture* pTexture = renderTarget.m_pTexture;
 		IDirect3DSurface9* pColorSurface = 0;
+#ifdef _XBOX
+		if (pTexture)
+			pColorSurface = pTexture->GetPlatformSpecific().m_pRenderTargetSurfaceHandle;
+#else
 		IDirect3DSurface9* pOldColorSurface = 0;
 		TRndFrameBuffer::TRenderTarget& oldTarget = TRndPlatformDriver::m_frameBuffer.m_buffer[rtIdx];
 		TRndTexture* pOldTexture = oldTarget.m_pTexture;
@@ -329,9 +336,6 @@ inline void TRndDriver::SetFrameBuffer(const TRndFrameBuffer& newFrameBuffer)
 		{
 			gpD3DDevice->GetRenderTarget(rtIdx, &pOldColorSurface);
 		}
-
-
-
 
 
 
@@ -350,11 +354,7 @@ inline void TRndDriver::SetFrameBuffer(const TRndFrameBuffer& newFrameBuffer)
 				pColorSurface = pTexture->m_platformSpecific.m_pDX9ColorSurfaceHandle;
 			}
 		}
-
-
-
-
-
+#endif
 
 		if (pColorSurface)
 		{
@@ -362,18 +362,33 @@ inline void TRndDriver::SetFrameBuffer(const TRndFrameBuffer& newFrameBuffer)
 			gpD3DDevice->SetRenderTarget(rtIdx, pColorSurface);
 			TRndPlatformDriver::m_colourEnableMask |= colorMaskBit;
 		}
+#ifdef _XBOX
+		else
+			gpD3DDevice->SetRenderTarget(rtIdx, 0);
+#else
 		if (pOldColorSurface)
 		{
 			pOldColorSurface->Release();
 		}
+#endif
 		ColorWrite_Set(rtIdx, Current(RND_STID_REQUESTED_COLORWRITEENABLE0 + rtIdx).iValue);
+#ifdef _XBOX
+		if (pColorSurface)
+			TRndPlatformDriver::m_frameBufferWriteable |= 1 << rtIdx;
+		else
+			TRndPlatformDriver::m_frameBufferWriteable &= ~(1 << rtIdx);
+#endif
 		colorMaskBit <<= 1;
 	}
 	TRndPlatformDriver::m_frameBuffer = newFrameBuffer;
 	TRndTexture* pDepthTexture = TRndPlatformDriver::m_frameBuffer.m_buffer[4].m_pTexture;
 	if (pDepthTexture)
 	{
+#ifdef _XBOX
+		gpD3DDevice->SetDepthStencilSurface(pDepthTexture->m_platformSpecific.m_pRenderTargetSurfaceHandle);
+#else
 		gpD3DDevice->SetDepthStencilSurface(pDepthTexture->m_platformSpecific.m_pDX9DepthSurfaceHandle);
+#endif
 		TRndPlatformDriver::m_depthEnableMask = ~0U;
 	}
 	else
@@ -384,7 +399,6 @@ inline void TRndDriver::SetFrameBuffer(const TRndFrameBuffer& newFrameBuffer)
 	DepthTest_Set(Current(RND_STID_REQUESTED_ZTESTENABLE).iValue, Current(RND_STID_REQUESTED_ZWRITEENABLE).iValue);
 	StencilTestEnable_Set(Current(RND_STID_REQUESTED_STENCILENABLE).iValue);
 }
-
 inline void TRndDriver::SetVertexShader(TRndVShader* pVShader)
 {
 	if (TRndPlatformDriver::m_pVShader != pVShader)
@@ -396,7 +410,6 @@ inline void TRndDriver::SetVertexShader(TRndVShader* pVShader)
 			gpD3DDevice->SetVertexShader(0);
 	}
 }
-
 inline void TRndDriver::SetViewport(const int x, const int y, const int width, const int height, const float minz, const float maxz)
 {
 	TRndPlatformDriver::m_currentViewport.MinZ = minz;
@@ -407,7 +420,6 @@ inline void TRndDriver::SetViewport(const int x, const int y, const int width, c
 	TRndPlatformDriver::m_currentViewport.Height = height;
 	gpD3DDevice->SetViewport(&TRndPlatformDriver::m_currentViewport);
 }
-
 inline void TRndDriver::SetScissor(const int x, const int y, const int width, const int height)
 {
 	TRndPlatformDriver::m_currentScissor.left = x;
@@ -416,22 +428,29 @@ inline void TRndDriver::SetScissor(const int x, const int y, const int width, co
 	TRndPlatformDriver::m_currentScissor.bottom = y + height;
 	gpD3DDevice->SetScissorRect(&TRndPlatformDriver::m_currentScissor);
 }
-
+#ifdef _XBOX
+inline void TRndDriver::SetStreamSource(const unsigned char streamNum, D3DVertexBuffer* pVB, unsigned int offset, unsigned short stride)
+{
+	gpD3DDevice->SetStreamSource(streamNum, pVB, offset, stride);
+}
+inline void TRndDriver::SetIndices(D3DIndexBuffer* handle, TRndIndexStride idxType)
+{
+	gpD3DDevice->SetIndices(handle);
+}
+#else
 inline void TRndDriver::SetStreamSource(const unsigned char streamNum, TRndVertexBufferResource* pVB, unsigned int offset, unsigned short stride)
 {
 	gpD3DDevice->SetStreamSource(streamNum, pVB ? pVB->GetBuffer() : 0, offset, stride);
 }
-
 inline void TRndDriver::SetStreamSourceFreq(const unsigned char streamNum, unsigned int freq)
 {
 	gpD3DDevice->SetStreamSourceFreq(streamNum, freq);
 }
-
 inline void TRndDriver::SetIndices(TRndIndexBufferResource* pIB)
 {
 	gpD3DDevice->SetIndices(pIB ? pIB->GetBuffer() : 0);
 }
-
+#endif
 inline void TRndDriver::SetVertexDeclaration(IDirect3DVertexDeclaration9* pVtxDecl)
 {
 	if (TRndPlatformDriver::m_pVtxDecl != pVtxDecl)
@@ -440,21 +459,30 @@ inline void TRndDriver::SetVertexDeclaration(IDirect3DVertexDeclaration9* pVtxDe
 		gpD3DDevice->SetVertexDeclaration(pVtxDecl);
 	}
 }
-
+#ifdef _XBOX
+inline void TRndDriver::DrawPrimitive(TRndPrimitiveType primType, int offset, int count)
+{
+	TRndPlatformDriver::m_frameBufferFlags |= TRndPlatformDriver::m_frameBufferWriteable;
+	gpD3DDevice->DrawPrimitive(static_cast<D3DPRIMITIVETYPE>(primType), offset, count);
+}
+inline void TRndDriver::DrawIndexedPrimitive(TRndPrimitiveType primType, unsigned int baseVertex, unsigned int minVertex, unsigned int maxVertex, unsigned int startIdx, int count)
+{
+	TRndPlatformDriver::m_frameBufferFlags |= TRndPlatformDriver::m_frameBufferWriteable;
+	gpD3DDevice->DrawIndexedPrimitive(static_cast<D3DPRIMITIVETYPE>(primType), baseVertex, minVertex, maxVertex, startIdx, count);
+}
+#else
 inline void TRndDriver::DrawPrimitive(unsigned int primType, unsigned int startVertex, unsigned int primCount)
 {
 	TRndPlatformDriver::m_frameBufferFlags |= TRndPlatformDriver::m_frameBufferWriteable;
 	gpD3DDevice->DrawPrimitive(static_cast<D3DPRIMITIVETYPE>(primType), startVertex, primCount);
 }
-
 inline void TRndDriver::DrawIndexedPrimitive(unsigned int primType, int baseVertexIndex, unsigned int minVertexIndex, unsigned int numVertices, unsigned int startIndex, unsigned int primCount)
 {
 	TRndPlatformDriver::m_frameBufferFlags |= TRndPlatformDriver::m_frameBufferWriteable;
 	gpD3DDevice->DrawIndexedPrimitive(static_cast<D3DPRIMITIVETYPE>(primType), baseVertexIndex, minVertexIndex, numVertices, startIndex, primCount);
 }
-
+#endif
 #include "../../../../Standard/StdColor.h"
-
 inline void TRndDriver::ClearFrameBuffer(unsigned int clearFlags, TColor color, float depth, unsigned int stencil)
 {
 	unsigned int d3dFlags = 0;
@@ -502,7 +530,6 @@ inline void TRndDriver::ClearFrameBuffer(unsigned int clearFlags, TColor color, 
 		TRndPlatformDriver::m_frameBufferFlags |= dirtyFlags & TRndPlatformDriver::m_frameBufferWriteable;
 	}
 }
-
 inline void TRndDriver::ApplyQueuedGammaChangeIfAny() // FUNCTION: SHH 0x1116e900 // STUB: SHH360 0x82981660
 {
 	if (!TRndPlatformDriver::m_gammaRampChanged)
@@ -542,33 +569,6 @@ inline void TRndDriver::SetVertexSamplerState(unsigned int samplerStage, TRndSam
 	enum { VERTEX_TEXTURE_STAGE = 0x80000000 };
 	SetSamplerState(samplerStage | VERTEX_TEXTURE_STAGE, samplerState, stateVal);
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 

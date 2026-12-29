@@ -38,7 +38,7 @@ unsigned short TRndScene::m_defaultWorldId = 0xFFFF; unsigned short TRndScene::m
 unsigned short TRndScene::m_defaultUI2DPost3DId = 0xFFFF; unsigned short TRndScene::m_defaultScreenFXID = 0xFFFF; unsigned short TRndScene::m_loadingScreenId = 0xFFFF;
 TRndLink* TRndLinkManager::s_pLink; TRndLink** TRndLinkManager::s_ppLink; TRndLink** TRndLinkManager::s_ppNextLink;
 
-TRndScene::TRndAgentInput::TRndAgentInput() // FUNCTION: SHH 0x110f3280 // STUB: SHH360 0x8291e058
+TRndScene::TRndAgentInput::TRndAgentInput() // FUNCTION: SHH 0x110f3280 // FUNCTION: SHH360 0x8291e058
 {
 	m_pAgent = 0;
 	for (int i = 0; i < NUM_INPUT_LISTS; ++i)
@@ -52,7 +52,7 @@ TRndScene::TRndAgentInput::TRndAgentInput() // FUNCTION: SHH 0x110f3280 // STUB:
 
 
 
-TRndScene::TRndAgentInput::~TRndAgentInput() // FUNCTION: SHH 0x110f3300 // STUB: SHH360 0x8291d100
+TRndScene::TRndAgentInput::~TRndAgentInput() // FUNCTION: SHH 0x110f3300 // FUNCTION: SHH360 0x8291d100
 { }
 
 
@@ -169,7 +169,7 @@ bool TRndSceneList::AddPersistentLight(const void* pLight) // FUNCTION: SHH 0x11
 
 
 
-bool TRndSceneList::AddRenderable(TRndRenderable* pRenderable, unsigned int addPerFrame) // FUNCTION: SHH 0x110f37e0 // STUB: SHH360 0x8291bf38
+bool TRndSceneList::AddRenderable(TRndRenderable* pRenderable, unsigned int addPerFrame) // FUNCTION: SHH 0x110f37e0 // FUNCTION: SHH360 0x8291bf38
 {
 	if (!(pRenderable->m_renderListFlags & m_listVectorBit))
 	{
@@ -246,7 +246,7 @@ void TRndSceneList::AddConditionalNode(unsigned int nodeID, bool bSurvey, bool b
 
 
 
-void TRndSceneList::RemoveRenderable(TRndRenderable* pRenderable) // FUNCTION: SHH 0x110f3a80 // STUB: SHH360 0x8291d238
+void TRndSceneList::RemoveRenderable(TRndRenderable* pRenderable) // FUNCTION: SHH 0x110f3a80 // FUNCTION: SHH360 0x8291d238
 {
 	unsigned int persistentRenderList = pRenderable->m_persistentListFlags.Flags();
 	unsigned int tempRenderList = pRenderable->m_renderListFlags.Flags() & ~persistentRenderList;
@@ -285,7 +285,7 @@ void TRndSceneList::RemoveRenderable(TRndRenderable* pRenderable) // FUNCTION: S
 
 
 
-void TRndSceneList::RemoveAllRenderables(TRndRenderableType renderableType) // FUNCTION: SHH 0x110f3c30 // STUB: SHH360 0x8291d390
+void TRndSceneList::RemoveAllRenderables(TRndRenderableType renderableType) // FUNCTION: SHH 0x110f3c30 // FUNCTION: SHH360 0x8291d390
 {
 	TRndSceneLink* pRemoved;
 	do
@@ -460,7 +460,7 @@ TRndSceneLink* TRndSceneLinkManager::RemoveLink(void* pData) // FUNCTION: SHH 0x
 
 
 
-void TRndScene::Init() // FUNCTION: SHH 0x110f4220 // STUB: SHH360 0x8291c4f0
+void TRndScene::Init() // FUNCTION: SHH 0x110f4220 // FUNCTION: SHH360 0x8291c4f0
 {
 	m_numActiveLists = 0;
 	for (unsigned short i = 0; i < RND_SCENE_MAX_LISTS; ++i)
@@ -480,7 +480,7 @@ void TRndScene::Init() // FUNCTION: SHH 0x110f4220 // STUB: SHH360 0x8291c4f0
 
 
 
-void TRndScene::OnMapUnload() // FUNCTION: SHH 0x110f42d0 // STUB: SHH360 0x8291c570
+void TRndScene::OnMapUnload() // FUNCTION: SHH 0x110f42d0 // FUNCTION: SHH360 0x8291c570
 {
 	for (unsigned short i = 0; i < RND_SCENE_MAX_LISTS; ++i)
 	{
@@ -569,7 +569,7 @@ void TRndScene::OnMapUnload() // FUNCTION: SHH 0x110f42d0 // STUB: SHH360 0x8291
 
 
 
-void TRndScene::Shutdown() // FUNCTION: SHH 0x110f4790 // STUB: SHH360 0x8291ca60
+void TRndScene::Shutdown() // FUNCTION: SHH 0x110f4790 // FUNCTION: SHH360 0x8291ca60
 {
 	for (unsigned short i = 0; i < RND_SCENE_MAX_LISTS; ++i)
 	{
@@ -583,11 +583,11 @@ void TRndScene::Shutdown() // FUNCTION: SHH 0x110f4790 // STUB: SHH360 0x8291ca6
 
 
 
-void TRndScene::CleanAll() // FUNCTION: SHH 0x110f4810 // STUB: SHH360 0x8291d460
+void TRndScene::CleanAll() // FUNCTION: SHH 0x110f4810 // FUNCTION: SHH360 0x8291d460
 {
 	for (unsigned short i = 0; i < m_numActiveLists; ++i)
 	{
-		m_agentInput[i].m_inputList[0].Clear();
+		m_agentInput[i].m_inputList[RndThreadIndex()].Clear();
 	}
 
 }
@@ -608,46 +608,46 @@ void TRndScene::ExecuteAll() // FUNCTION: SHH 0x110f4850 // FUNCTION: SHH360 0x8
 }
 
 
-void TRndScene::Execute(unsigned short idx, bool clearWhenDone) // FUNCTION: SHH 0x110f4890 // STUB: SHH360 0x8291cac0
+void TRndScene::Execute(unsigned short idx, bool clearWhenDone) // FUNCTION: SHH 0x110f4890 // FUNCTION: SHH360 0x8291cac0
 {
+#ifndef _XBOX
 	Mem_PushCategory("UNKNOWN", MEMORYGROUP_RENDERER_SYSTEM);
-
-
+#endif
 	ASSERTMSG(TRndDisplayManager::IsRendering() == TRUE, "Cannot execute a list outside of BeginRendering!");
 
 	TRndAgentInput& agentInput = m_agentInput[idx];
-	TRndSceneList* pSceneList = &agentInput.m_inputList[0];
+	TRndSceneList* pSceneList = &agentInput.m_inputList[RndOutBufferIndex];
 
-	if (agentInput.m_ownerID == TRndDeviceManager::GetOwnerThread() && agentInput.m_bEnabled[0])
+	if (agentInput.m_ownerID == TRndDeviceManager::GetOwnerThread() && agentInput.m_bEnabled[RndOutBufferIndex])
 	{
+#ifndef _XBOX
 		*pSceneList->m_renderableList.m_ppTail = pSceneList->m_persistentRenderableList.m_pHead;
 		*pSceneList->m_lightList.m_ppTail = pSceneList->m_persistentLightList.m_pHead;
-
-
+#endif
 
 
 
 
 		ASSERTMSG(agentInput.m_pAgent, TString("No agent assigned for this list"));
 
-		agentInput.m_pAgent->SetClearHint(agentInput.m_bClearZ[0] ? 0x10 : 0);
+		agentInput.m_pAgent->SetClearHint(agentInput.m_bClearZ[RndOutBufferIndex] ? 0x10 : 0);
 		agentInput.m_pAgent->SetInputList(0, pSceneList);
 		agentInput.m_pAgent->Execute();
 	}
 
+#ifndef _XBOX
 	if (clearWhenDone)
 		pSceneList->Clear();
 
 	Mem_PopCategory("UNKNOWN");
-
-
+#endif
 
 
 
 }
 
 
-bool TRndScene::AssignAgent(unsigned short listIdx, unsigned int agentId, bool bSetDefaultOwnerThread) // FUNCTION: SHH 0x110f4aa0 // STUB: SHH360 0x8291cbf8
+bool TRndScene::AssignAgent(unsigned short listIdx, unsigned int agentId, bool bSetDefaultOwnerThread) // FUNCTION: SHH 0x110f4aa0 // FUNCTION: SHH360 0x8291cbf8
 {
 	if (listIdx >= RND_SCENE_MAX_LISTS)
 		return false;
@@ -681,7 +681,7 @@ bool TRndScene::AssignAgent(unsigned short listIdx, unsigned int agentId, bool b
 
 
 
-void TRndScene::SetThreadOwnership(unsigned short group) // FUNCTION: SHH 0x110f4d00 // STUB: SHH360 0x8291cd40
+void TRndScene::SetThreadOwnership(unsigned short group) // FUNCTION: SHH 0x110f4d00 // FUNCTION: SHH360 0x8291cd40
 {
 	ASSERT(group<RND_SCENE_MAX_LISTS);
 	ASSERTMSG(((m_agentInput[group].m_ownerID == RND_INVALID_OWNERID) || (m_agentInput[group].m_ownerID == Threading_GetCurrentThreadId())), "This list is already owned by another thread!");
@@ -691,7 +691,7 @@ void TRndScene::SetThreadOwnership(unsigned short group) // FUNCTION: SHH 0x110f
 }
 
 
-void TRndScene::SetNumActiveLists(unsigned short numActiveLists) // FUNCTION: SHH 0x110f4e00 // STUB: SHH360 0x8291cde0
+void TRndScene::SetNumActiveLists(unsigned short numActiveLists) // FUNCTION: SHH 0x110f4e00 // FUNCTION: SHH360 0x8291cde0
 {
 	m_numActiveLists = numActiveLists + 2;
 	AssignAgent(numActiveLists, 1, true);
@@ -940,12 +940,12 @@ void TRndScene::PreProcessRenderListsForMultiThreading() // FUNCTION: SHH 0x110f
 
 }
 
-void TRndScene::PatchReflectionPlanePointers() // FUNCTION: SHH 0x110f4f70 // STUB: SHH360 0x8291d038
+void TRndScene::PatchReflectionPlanePointers() // FUNCTION: SHH 0x110f4f70 // FUNCTION: SHH360 0x8291d038
 {
 	for (unsigned short i = 0; i < m_numActiveLists; ++i)
 	{
 		TRndAgentInput& renderList = m_agentInput[i];
-		TRndSceneLink* pLink = renderList.m_inputList[0].m_renderableList.GetHead();
+		TRndSceneLink* pLink = renderList.m_inputList[RndOutBufferIndex].m_renderableList.GetHead();
 		if (pLink)
 		{
 			while (pLink)
@@ -955,7 +955,7 @@ void TRndScene::PatchReflectionPlanePointers() // FUNCTION: SHH 0x110f4f70 // ST
 				pLink = pLink->m_pNext;
 			}
 		}
-		pLink = renderList.m_inputList[0].m_persistentRenderableList.GetHead();
+		pLink = renderList.m_inputList[RndOutBufferIndex].m_persistentRenderableList.GetHead();
 		if (pLink)
 		{
 			while (pLink)

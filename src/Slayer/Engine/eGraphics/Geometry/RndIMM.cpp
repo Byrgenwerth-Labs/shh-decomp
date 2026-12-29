@@ -274,11 +274,19 @@ unsigned int TRndImmBankPool::GetBuffer(const unsigned int numElements, const in
 				TRndHeap::PushCategory("IMM Bank");
 				if (m_bankType == IMMBANKTYPE_VERTEX)
 				{
+#ifdef _XBOX
+					pImmBank->m_pBuffer = TRndResourceManager::CreateVertexBuffer(pImmBank->m_totalSpace, D3DUSAGE_WRITEONLY, 0);
+#else
 					pImmBank->m_pBuffer = TRndResourceManager::CreateVertexBuffer(pImmBank->m_totalSpace, D3DUSAGE_DYNAMIC | D3DUSAGE_WRITEONLY, 0, true);
+#endif
 				}
 				else
 				{
+#ifdef _XBOX
+					pImmBank->m_pBuffer = TRndResourceManager::CreateIndexBuffer(pImmBank->m_totalSpace, D3DUSAGE_WRITEONLY, D3DFMT_INDEX16, 0);
+#else
 					pImmBank->m_pBuffer = TRndResourceManager::CreateIndexBuffer(pImmBank->m_totalSpace, D3DUSAGE_DYNAMIC | D3DUSAGE_WRITEONLY, D3DFMT_INDEX16, 0, true);
+#endif
 				}
 				TRndHeap::PopCategory();
 				Mem_PopCategory("IMM Bank");
@@ -298,15 +306,7 @@ unsigned int TRndImmBankPool::GetBuffer(const unsigned int numElements, const in
 
 
 
-
-
-
-
-
-
 }
-
-
 
 void TRndImmStream::Init(const int memoryAllowance) // FUNCTION: SHH 0x11045420 // STUB: SHH360 0x828624d8
 {

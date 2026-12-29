@@ -30,7 +30,7 @@ public:
 
 
 
-inline unsigned int TRndMaterial_IMM::GetVersion() { return 1; } // FUNCTION: SHH 0x1109e9f0 // STUB: SHH360 0x828c0418
+inline unsigned int TRndMaterial_IMM::GetVersion() { return 1; } // FUNCTION: SHH 0x1109e9f0 // FUNCTION: SHH360 0x828c0418
 
 extern unsigned int refCount;
 extern TRndPShader* pPShaderTextured;

@@ -23,7 +23,7 @@ static const char* s_renderPassNames[RND_NUM_RENDERAGENTLISTS] =
 	"Render_GPU_Fading",
 	0,
 	0
-};TRndRenderAgent::TRndRenderAgent() // FUNCTION: SHH 0x11127980 // STUB: SHH360 0x82947798
+};TRndRenderAgent::TRndRenderAgent() // FUNCTION: SHH 0x11127980 // FUNCTION: SHH360 0x82947798
 {
 	InitLists(RND_NUM_RENDERAGENTLISTS, 0, 1);
 	m_bRenderDataExists = false;
@@ -41,13 +41,13 @@ static const char* s_renderPassNames[RND_NUM_RENDERAGENTLISTS] =
 
 
 
-TRndRenderAgent::~TRndRenderAgent() // FUNCTION: SHH 0x11127a50 // STUB: SHH360 0x82947830
+TRndRenderAgent::~TRndRenderAgent() // FUNCTION: SHH 0x11127a50 // FUNCTION: SHH360 0x82947830
 {
 }
 
 
 
-void TRndRenderAgent::SetRenderableInputList(const unsigned int idx, TRndSceneList* pList, const TRndMode mode, const bool bSkyBoxFudge) // FUNCTION: SHH 0x11127a70 // STUB: SHH360 0x82947840
+void TRndRenderAgent::SetRenderableInputList(const unsigned int idx, TRndSceneList* pList, const TRndMode mode, const bool bSkyBoxFudge) // FUNCTION: SHH 0x11127a70 // FUNCTION: SHH360 0x82947840
 {
 	SetInputList(static_cast<unsigned short>(idx), pList);
 	m_renderHint[idx].m_mode = mode;
@@ -503,4 +503,4 @@ void TRndRenderAgent::Execute() // FUNCTION: SHH 0x11127d30 // STUB: SHH360 0x82
 
 
 
-// FUNCTION: SHH 0x11128380 // STUB: SHH360 0x82947b80
+// FUNCTION: SHH 0x11128380 // FUNCTION: SHH360 0x82947b80

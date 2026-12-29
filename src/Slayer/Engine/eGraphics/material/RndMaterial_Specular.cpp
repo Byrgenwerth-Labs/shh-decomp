@@ -17,7 +17,7 @@
 
 
 
-TRndMaterial_Specular::TRndMaterial_Specular() // FUNCTION: SHH 0x110d45e0 // STUB: SHH360 0x829014d8
+TRndMaterial_Specular::TRndMaterial_Specular() // FUNCTION: SHH 0x110d45e0 // FUNCTION: SHH360 0x829014d8
 {
 	m_type = RND_MATERIAL_SPECULAR;
 	m_subTypeID = 0;
@@ -31,14 +31,14 @@ TRndMaterial_Specular::TRndMaterial_Specular() // FUNCTION: SHH 0x110d45e0 // ST
 
 
 
-TRndMaterial_Specular::~TRndMaterial_Specular() // FUNCTION: SHH 0x110d4730 // STUB: SHH360 0x82901578
+TRndMaterial_Specular::~TRndMaterial_Specular() // FUNCTION: SHH 0x110d4730 // FUNCTION: SHH360 0x82901578
 {
 
 }
 
 
 
-void TRndMaterial_Specular::LoadShaders() // FUNCTION: SHH 0x110d4750 // STUB: SHH360 0x82901d18
+void TRndMaterial_Specular::LoadShaders() // FUNCTION: SHH 0x110d4750 // FUNCTION: SHH360 0x82901d18
 {
 	LoadMaterialShaders("M_S");
 }
@@ -46,14 +46,14 @@ void TRndMaterial_Specular::LoadShaders() // FUNCTION: SHH 0x110d4750 // STUB: S
 
 
 
-void TRndMaterial_Specular::UnloadShaders() // FUNCTION: SHH 0x110d5300 // STUB: SHH360 0x82901588
+void TRndMaterial_Specular::UnloadShaders() // FUNCTION: SHH 0x110d5300 // FUNCTION: SHH360 0x82901588
 {
 	UnloadMaterialShaders();
 }
 
 
 
-void TRndMaterial_Specular::LoadFromArchive(TArchive& archive, bool ignoreTextures) // FUNCTION: SHH 0x110d5500 // STUB: SHH360 0x82901590
+void TRndMaterial_Specular::LoadFromArchive(TArchive& archive, bool ignoreTextures) // FUNCTION: SHH 0x110d5500 // FUNCTION: SHH360 0x82901590
 {
 
 	TRndMaterial::LoadFromArchive(archive, ignoreTextures);
@@ -129,7 +129,7 @@ void TRndMaterial_Specular::Enable() // FUNCTION: SHH 0x110d5680 // STUB: SHH360
 
 
 
-void TRndMaterial_Specular::AttachToRenderable(TRndRenderable* pRenderable) // FUNCTION: SHH 0x110d59f0 // STUB: SHH360 0x82901670
+void TRndMaterial_Specular::AttachToRenderable(TRndRenderable* pRenderable) // FUNCTION: SHH 0x110d59f0 // FUNCTION: SHH360 0x82901670
 {
 	AttachCommonToRenderable(pRenderable);
 }
@@ -137,7 +137,7 @@ void TRndMaterial_Specular::AttachToRenderable(TRndRenderable* pRenderable) // F
 
 
 
-void TRndMaterial_Specular::DetachFromRenderable(TRndRenderable* pRenderable) // FUNCTION: SHH 0x110d5a10 // STUB: SHH360 0x82901678
+void TRndMaterial_Specular::DetachFromRenderable(TRndRenderable* pRenderable) // FUNCTION: SHH 0x110d5a10 // FUNCTION: SHH360 0x82901678
 {
 
 }
@@ -201,7 +201,7 @@ void TRndMaterial_Specular::Render(TRndRenderable* pRenderable) // FUNCTION: SHH
 
 
 
-// FUNCTION: SHH 0x110d6190 ??_GTRndMaterial_Specular@@UAEPAXI@Z // STUB: SHH360 0x82901cb8
+// FUNCTION: SHH 0x110d6190 ??_GTRndMaterial_Specular@@UAEPAXI@Z // FUNCTION: SHH360 0x82901cb8
 
 // FUNCTION: SHH 0x110d4770 static LoadMaterialShaders
 // FUNCTION: SHH 0x110d5310 static UnloadMaterialShaders

@@ -48,15 +48,15 @@ public:
 	virtual void Copy(TFXParticleEmitter* pSrcEmitter);
 	virtual void Serialize(TArchive& aArchive);
 	unsigned int GetObjectType();
+#ifdef _XBOX
+	void GetOptionsList(TOptionsList& aOptionsList);
+#else
 	virtual void GetOptionsList(TOptionsList& aOptionsList);
+#endif
 	void GetEmitterOptionsList(TOptionsList& aOptionsList);
 	void GetFlagOptionsList(TOptionsList& aOptionsList);
 	void GetVelocityOptionsList(TOptionsList& aOptionsList);
-
-
-
 };
-
 inline void TFXParticleEmitterObject::SetDimensions(TFXModAttribute Width, TFXModAttribute Height, TFXModAttribute Depth) // FUNCTION: SHH 0x10ff70c0 // FUNCTION: SHH360 0x8282e788
 {
 	m_Width = Width;

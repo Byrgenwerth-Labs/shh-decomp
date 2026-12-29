@@ -74,7 +74,7 @@ TRndModel::~TRndModel() // FUNCTION: SHH 0x110507d0 // STUB: SHH360 0x82873038
 	{
 		if (m_pBoneData)
 		{
-			for (int i = 0; i < 1; ++i)
+			for (int i = 0; i < RND_THREAD_BUFFER_COUNT; ++i)
 			{
 				if (m_pBoneData->m_pBoneMatrices[i])
 				{
@@ -85,7 +85,7 @@ TRndModel::~TRndModel() // FUNCTION: SHH 0x110507d0 // STUB: SHH360 0x82873038
 		}
 		if (m_pBlendShapeData)
 		{
-			for (int i = 0; i < 1; ++i)
+			for (int i = 0; i < RND_THREAD_BUFFER_COUNT; ++i)
 			{
 				if (m_pBlendShapeData->m_pBlendShapeWeights[i])
 				{
@@ -96,7 +96,7 @@ TRndModel::~TRndModel() // FUNCTION: SHH 0x110507d0 // STUB: SHH360 0x82873038
 		}
 		if (m_pPSDData)
 		{
-			for (int i = 0; i < 1; ++i)
+			for (int i = 0; i < RND_THREAD_BUFFER_COUNT; ++i)
 			{
 				if (m_pPSDData->m_pDriverBoneAngles[i])
 				{
@@ -175,7 +175,7 @@ TRndModel::~TRndModel() // FUNCTION: SHH 0x110507d0 // STUB: SHH360 0x82873038
 		}
 		if (m_pBoneData)
 		{
-			for (int i = 0; i < 1; ++i)
+			for (int i = 0; i < RND_THREAD_BUFFER_COUNT; ++i)
 			{
 				if (m_pBoneData->m_pBoneMatrices[i])
 				{
@@ -214,7 +214,7 @@ TRndModel::~TRndModel() // FUNCTION: SHH 0x110507d0 // STUB: SHH360 0x82873038
 		}
 		if (m_pBlendShapeData)
 		{
-			for (int i = 0; i < 1; ++i)
+			for (int i = 0; i < RND_THREAD_BUFFER_COUNT; ++i)
 			{
 				if (m_pBlendShapeData->m_pBlendShapeWeights[i])
 				{
@@ -233,7 +233,7 @@ TRndModel::~TRndModel() // FUNCTION: SHH 0x110507d0 // STUB: SHH360 0x82873038
 		}
 		if (m_pPSDData)
 		{
-			for (int i = 0; i < 1; ++i)
+			for (int i = 0; i < RND_THREAD_BUFFER_COUNT; ++i)
 			{
 				if (m_pPSDData->m_pDriverBoneAngles[i])
 				{
@@ -742,7 +742,11 @@ TRndModel* TRndModel::LoadFromArchiveMemoryImage(TArchive& archive, bool ignoreM
 			void* vtxBufferData;
 			if (gpD3DDevice)
 			{
+#ifdef _XBOX
+				vtxBuffer[numVtxBuffers] = TRndResourceManager::CreateVertexBuffer(allocStreamSize, 0, D3DPOOL_MANAGED);
+#else
 				vtxBuffer[numVtxBuffers] = TRndResourceManager::CreateVertexBuffer(allocStreamSize, 0, D3DPOOL_MANAGED, false);
+#endif
 				vtxBuffer[numVtxBuffers]->Lock(0, 0, &vtxBufferData, 0);
 			}
 			else
@@ -755,10 +759,6 @@ TRndModel* TRndModel::LoadFromArchiveMemoryImage(TArchive& archive, bool ignoreM
 			else
 				delete[] static_cast<unsigned char*>(vtxBufferData);
 			numVtxBuffers++;
-
-
-
-
 
 
 
@@ -850,7 +850,11 @@ TRndModel* TRndModel::LoadFromArchiveMemoryImage(TArchive& archive, bool ignoreM
 				if (pVertexIndexInfoArray[i].isIndex16) stride = D3DFMT_INDEX16; else stride = D3DFMT_INDEX32;
 				if (gpD3DDevice)
 				{
+#ifdef _XBOX
+					*pIndexBuffer = TRndResourceManager::CreateIndexBuffer(convertedIndexBufferDataLength, 0, stride, D3DPOOL_MANAGED);
+#else
 					*pIndexBuffer = TRndResourceManager::CreateIndexBuffer(convertedIndexBufferDataLength, 0, stride, D3DPOOL_MANAGED, false);
+#endif
 					(*pIndexBuffer)->Lock(0, 0, &indexBufferData, 0);
 				}
 				else
@@ -873,15 +877,15 @@ TRndModel* TRndModel::LoadFromArchiveMemoryImage(TArchive& archive, bool ignoreM
 
 
 
-
-
-
-
 				ASSERTMSG(*pIndexBuffer == NULL, "Index buffer already set!");
 				if (pVertexIndexInfoArray[i].isIndex16) stride = D3DFMT_INDEX16; else stride = D3DFMT_INDEX32;
 				if (gpD3DDevice)
 				{
+#ifdef _XBOX
+					*pIndexBuffer = TRndResourceManager::CreateIndexBuffer(pVertexIndexInfoArray[i].byteLength, 0, stride, D3DPOOL_MANAGED);
+#else
 					*pIndexBuffer = TRndResourceManager::CreateIndexBuffer(pVertexIndexInfoArray[i].byteLength, 0, stride, D3DPOOL_MANAGED, false);
+#endif
 					(*pIndexBuffer)->Lock(0, 0, &indexBufferData, 0);
 				}
 				else
@@ -970,10 +974,6 @@ TRndModel* TRndModel::LoadFromArchiveMemoryImage(TArchive& archive, bool ignoreM
 
 
 
-
-
-
-
 void TRndModel::MemoryImagePostLoad(bool ignoreMaterials) // FUNCTION: SHH 0x11052d20 // STUB: SHH360 0x8286f8a8
 {
 	m_flags |= 0x80;
@@ -982,7 +982,7 @@ void TRndModel::MemoryImagePostLoad(bool ignoreMaterials) // FUNCTION: SHH 0x110
 
 	if (m_pBoneData)
 	{
-		for (int i = 0; i < 1; ++i)
+		for (int i = 0; i < RND_THREAD_BUFFER_COUNT; ++i)
 		{
 			m_pBoneData->m_pBoneMatrices[i] = array_pool_new<TMatrix4>(m_pBoneData->m_numBones);
 			for (unsigned int j = 0; j < m_pBoneData->m_numBones; ++j)
@@ -992,7 +992,7 @@ void TRndModel::MemoryImagePostLoad(bool ignoreMaterials) // FUNCTION: SHH 0x110
 
 	if (m_pBlendShapeData)
 	{
-		for (int i = 0; i < 1; ++i)
+		for (int i = 0; i < RND_THREAD_BUFFER_COUNT; ++i)
 		{
 			m_pBlendShapeData->m_pBlendShapeWeights[i] = array_pool_new<float>(m_pBlendShapeData->m_numBlendShapes);
 			memset(m_pBlendShapeData->m_pBlendShapeWeights[i], 0, m_pBlendShapeData->m_numBlendShapes * sizeof(float));
@@ -1001,7 +1001,7 @@ void TRndModel::MemoryImagePostLoad(bool ignoreMaterials) // FUNCTION: SHH 0x110
 
 	if (m_pPSDData)
 	{
-		for (int i = 0; i < 1; ++i)
+		for (int i = 0; i < RND_THREAD_BUFFER_COUNT; ++i)
 		{
 			m_pPSDData->m_pDriverBoneAngles[i] = array_pool_new<float>(m_pPSDData->m_numDriverBoneEntries);
 			memset(m_pPSDData->m_pDriverBoneAngles[i], 0, m_pPSDData->m_numDriverBoneEntries * sizeof(float));
@@ -1183,7 +1183,7 @@ void TRndModel::LoadFromArchiveIntermediate(TArchive& archive, bool ignoreMateri
 		m_pBoneData->m_pBoneGroupIndexCounts = 0;
 		m_pBoneData->m_pBoneGroupIndices = 0;
 		m_pBoneData->m_numBones = numBones;
-		for (int i = 0; i < 1; i++)
+		for (int i = 0; i < RND_THREAD_BUFFER_COUNT; i++)
 			m_pBoneData->m_pBoneMatrices[i] = array_pool_new<TMatrix4>(numBones);
 		m_pBoneData->m_pBoneNames = array_pool_new<char*>(numBones);
 		m_pBoneData->m_pBoneEulerRotOrders = array_pool_new<TRndEulerRotOrder>(numBones);
@@ -1250,14 +1250,14 @@ void TRndModel::LoadFromArchiveIntermediate(TArchive& archive, bool ignoreMateri
 			m_pBlendShapeData = pool_new<TRndBlendShapeData>();
 			m_pBlendShapeData->m_numBlendShapes = numBlendShapes;
 			m_pBlendShapeData->m_pBlendShapeNames = array_pool_new<char*>(numBlendShapes);
-			for (int i = 0; i < 1; i++)
+			for (int i = 0; i < RND_THREAD_BUFFER_COUNT; i++)
 				m_pBlendShapeData->m_pBlendShapeWeights[i] = array_pool_new<float>(numBlendShapes);
 			for (unsigned int i = 0; i < numBlendShapes; i++)
 			{
 				int offset;
 				archive << offset;
 				m_pBlendShapeData->m_pBlendShapeNames[i] = stringTable + offset;
-				for (int j = 0; j < 1; j++)
+				for (int j = 0; j < RND_THREAD_BUFFER_COUNT; j++)
 					m_pBlendShapeData->m_pBlendShapeWeights[j][i] = 0.0f;
 			}
 		}
@@ -1271,7 +1271,7 @@ void TRndModel::LoadFromArchiveIntermediate(TArchive& archive, bool ignoreMateri
 			m_pPSDData = pool_new<TRndPSDData>();
 			m_pPSDData->m_numDriverBoneEntries = numPSDEntries;
 			m_pPSDData->m_pDriverBoneEntries = new TRndPSDDriverBoneEntry[numPSDEntries];
-			for (int i = 0; i < 1; i++)
+			for (int i = 0; i < RND_THREAD_BUFFER_COUNT; i++)
 				m_pPSDData->m_pDriverBoneAngles[i] = array_pool_new<float>(numPSDEntries);
 			for (unsigned int i = 0; i < numPSDEntries; i++)
 			{
@@ -1550,7 +1550,7 @@ void TRndModel::CreateFromTemplate(TResource<TRndModel>& pTemplateModel, char* p
 	{
 		m_pBoneData = new TRndBoneData;
 		m_pBoneData->m_numBones = pTemplateModel->m_pBoneData->m_numBones;
-		for (int i = 0; i < 1; i++)
+		for (int i = 0; i < RND_THREAD_BUFFER_COUNT; i++)
 			m_pBoneData->m_pBoneMatrices[i] = new TMatrix4[m_pBoneData->m_numBones];
 		m_pBoneData->m_pBoneNames = pTemplateModel->m_pBoneData->m_pBoneNames;
 		m_pBoneData->m_pBoneEulerRotOrders = pTemplateModel->m_pBoneData->m_pBoneEulerRotOrders;
@@ -1572,7 +1572,7 @@ void TRndModel::CreateFromTemplate(TResource<TRndModel>& pTemplateModel, char* p
 		m_pBlendShapeData = new TRndBlendShapeData;
 		m_pBlendShapeData->m_numBlendShapes = pTemplateModel->m_pBlendShapeData->m_numBlendShapes;
 
-		for (int i = 0; i < 1; i++)
+		for (int i = 0; i < RND_THREAD_BUFFER_COUNT; i++)
 		{
 			m_pBlendShapeData->m_pBlendShapeWeights[i] = new float[m_pBlendShapeData->m_numBlendShapes];
 
@@ -1594,7 +1594,7 @@ void TRndModel::CreateFromTemplate(TResource<TRndModel>& pTemplateModel, char* p
 		m_pPSDData->m_numDriverBoneEntries = pTemplateModel->m_pPSDData->m_numDriverBoneEntries;
 		m_pPSDData->m_pDriverBoneEntries = pTemplateModel->m_pPSDData->m_pDriverBoneEntries;
 
-		for (int j = 0; j < 1; j++)
+		for (int j = 0; j < RND_THREAD_BUFFER_COUNT; j++)
 		{
 			float* pDriverBoneAnglesDest = new float[m_pPSDData->m_numDriverBoneEntries];
 			float* pDriverBoneAnglesSrc = pTemplateModel->m_pPSDData->m_pDriverBoneAngles[j];
@@ -1645,7 +1645,7 @@ void TRndModel::ReleaseStreamingInstance() // FUNCTION: SHH 0x11055480 // STUB: 
 
 	if (m_pBoneData)
 	{
-		for (int i = 0; i < 1; ++i)
+		for (int i = 0; i < RND_THREAD_BUFFER_COUNT; ++i)
 		{
 			if (m_pBoneData->m_pBoneMatrices[i])
 			{
@@ -1661,7 +1661,7 @@ void TRndModel::ReleaseStreamingInstance() // FUNCTION: SHH 0x11055480 // STUB: 
 
 	if (m_pBlendShapeData)
 	{
-		for (int i = 0; i < 1; ++i)
+		for (int i = 0; i < RND_THREAD_BUFFER_COUNT; ++i)
 		{
 			if (m_pBlendShapeData->m_pBlendShapeWeights[i])
 			{
@@ -1679,7 +1679,7 @@ void TRndModel::ReleaseStreamingInstance() // FUNCTION: SHH 0x11055480 // STUB: 
 
 	if (m_pPSDData)
 	{
-		for (int i = 0; i < 1; ++i)
+		for (int i = 0; i < RND_THREAD_BUFFER_COUNT; ++i)
 		{
 			if (m_pPSDData->m_pDriverBoneAngles[i])
 			{
@@ -1900,7 +1900,7 @@ void TRndModel::SkinPoint(const TRndBoneData* pBoneData, const unsigned int* pBo
 	*pOutPos = TVector(0.0f, 0.0f, 0.0f);
 
 
-	const TMatrix4* pBoneMatrices = pBoneData->m_pBoneMatrices[0];
+	const TMatrix4* pBoneMatrices = pBoneData->m_pBoneMatrices[RndOutBufferIndex];
 	for (unsigned int i = 0; i < numInfluences; ++i)
 	{
 

@@ -34,6 +34,6 @@ public:
 
 
 
-inline unsigned int TRndMaterial_NormalMap::GetVersion() { return 1; } // FUNCTION: SHH 0x110bbbf0 // STUB: SHH360 0x828e1b00
+inline unsigned int TRndMaterial_NormalMap::GetVersion() { return 1; } // FUNCTION: SHH 0x110bbbf0 // FUNCTION: SHH360 0x828e1b00
 
 #endif

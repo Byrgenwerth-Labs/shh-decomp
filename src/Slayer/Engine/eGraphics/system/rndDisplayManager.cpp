@@ -79,7 +79,7 @@ TRndDisplayManager::TRndDisplayManager() // FUNCTION: SHH 0x1114bfe0 // STUB: SH
 }
 
 
-TRndDisplayManager::~TRndDisplayManager() // FUNCTION: SHH 0x1114c0b0 // STUB: SHH360 0x829696a0
+TRndDisplayManager::~TRndDisplayManager() // FUNCTION: SHH 0x1114c0b0 // FUNCTION: SHH360 0x829696a0
 {
 	s_pRenderTargetGroup = 0;
 	s_pBlurShader = 0;
@@ -125,7 +125,7 @@ void TRndDisplayManager::CreateDebugTextures() // FUNCTION: SHH 0x1114c130 // ST
 	Mem_PopCategory("debug texture");
 }
 
-void TRndDisplayManager::DeleteDebugTextures() // FUNCTION: SHH 0x1114c6e0 // STUB: SHH360 0x8296bc00
+void TRndDisplayManager::DeleteDebugTextures() // FUNCTION: SHH 0x1114c6e0 // FUNCTION: SHH360 0x8296bc00
 {
 	if (TResourceManager::s_bUseResourceManager)
 	{
@@ -145,7 +145,7 @@ void TRndDisplayManager::DeleteDebugTextures() // FUNCTION: SHH 0x1114c6e0 // ST
 	}
 }
 
-void TRndDisplayManager::LoadShaders() // FUNCTION: SHH 0x1114c7e0 // STUB: SHH360 0x829697d8
+void TRndDisplayManager::LoadShaders() // FUNCTION: SHH 0x1114c7e0 // FUNCTION: SHH360 0x829697d8
 {
 	s_pBlurShader = TRndShaderLib::GetPShaderByName("BFX_CinemaFilters", "PS_Blur8Tap");
 
@@ -158,7 +158,7 @@ void TRndDisplayManager::LoadShaders() // FUNCTION: SHH 0x1114c7e0 // STUB: SHH3
 }
 
 
-void TRndDisplayManager::UnloadShaders() // FUNCTION: SHH 0x1114c800 // STUB: SHH360 0x82969810
+void TRndDisplayManager::UnloadShaders() // FUNCTION: SHH 0x1114c800 // FUNCTION: SHH360 0x82969810
 {
 	TRndShaderLib::ReleasePShader(s_pBlurShader);
 	s_pBlurShader = 0;
@@ -174,7 +174,7 @@ void TRndDisplayManager::UnloadShaders() // FUNCTION: SHH 0x1114c800 // STUB: SH
 }
 
 
-void TRndDisplayManager::PreAllocateTextures() // FUNCTION: SHH 0x1114c820 // STUB: SHH360 0x82969848
+void TRndDisplayManager::PreAllocateTextures() // FUNCTION: SHH 0x1114c820 // FUNCTION: SHH360 0x82969848
 {
 
 
@@ -194,7 +194,7 @@ void TRndDisplayManager::PreAllocateTextures() // FUNCTION: SHH 0x1114c820 // ST
 }
 
 
-void TRndDisplayManager::DeallocateTextures() // FUNCTION: SHH 0x1114c830 // STUB: SHH360 0x8296a098
+void TRndDisplayManager::DeallocateTextures() // FUNCTION: SHH 0x1114c830 // FUNCTION: SHH360 0x8296a098
 {
 	if (s_pRenderTargetGroup)
 	{
@@ -384,7 +384,7 @@ void TRndDisplayManager::RenderBlurredBackBufferBands() // FUNCTION: SHH 0x1114c
 }
 
 
-void TRndDisplayManager::GenerateDepthContrastMask() // FUNCTION: SHH 0x1114d020 // STUB: SHH360 0x829699b8
+void TRndDisplayManager::GenerateDepthContrastMask() // FUNCTION: SHH 0x1114d020 // FUNCTION: SHH360 0x829699b8
 {
 
 
@@ -802,11 +802,11 @@ void TRndDisplayManager::GetFrameBuffer(unsigned char* pData) // FUNCTION: SHH 0
 
 
 
-void TRndDisplayManager::SetLightmappingEnabled(bool enabled) // FUNCTION: SHH 0x1114dca0 // STUB: SHH360 0x8296a080
+void TRndDisplayManager::SetLightmappingEnabled(bool enabled) // FUNCTION: SHH 0x1114dca0 // FUNCTION: SHH360 0x8296a080
 {
 	s_useLightmaps = enabled;
 }
 
-void TRndDisplayManager::OnMapUnload() // FUNCTION: SHH 0x1114dcb0 // STUB: SHH360 0x8296a090
+void TRndDisplayManager::OnMapUnload() // FUNCTION: SHH 0x1114dcb0 // FUNCTION: SHH360 0x8296a090
 {
 }

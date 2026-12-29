@@ -77,7 +77,7 @@ void TRndVFXFog::SetScale(const float scale) // FUNCTION: SHH 0x1115f580 // FUNC
 	m_scale = scale;
 }
 
-
+#ifndef _XBOX
 void TRndVFXFog::Release() // FUNCTION: SHH 0x1115f1e0
 {
 	TRndMaterial::s_fogDensity = 0.0f;
@@ -86,3 +86,4 @@ void TRndVFXFog::Release() // FUNCTION: SHH 0x1115f1e0
 	TRndMaterial::s_fogVolFarPlane = 0.0f;
 	TRndMaterial::s_fogVolNearPlane = 0.0f;
 }
+#endif

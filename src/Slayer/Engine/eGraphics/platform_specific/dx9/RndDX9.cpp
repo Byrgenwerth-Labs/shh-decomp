@@ -69,7 +69,7 @@ bool TRndPlatformDriver::m_invertCulling;
 
 
 #include "../../../../Standard/StdAssert.h"
-void TRndDriver::ResetPlatform() // FUNCTION: SHH 0x11160b40 // STUB: SHH360 0x82980138
+void TRndDriver::ResetPlatform() // FUNCTION: SHH 0x11160b40 // FUNCTION: SHH360 0x82980138
 {
 	TRndPlatformDriver::m_pVtxDecl = 0;
 	TRndPlatformDriver::m_pVShader = 0;
@@ -85,12 +85,12 @@ void TRndDriver::ResetPlatform() // FUNCTION: SHH 0x11160b40 // STUB: SHH360 0x8
 	TRndPlatformDriver::m_queryIndex = 0;
 	TRndPlatformDriver::m_clipPlaneFlags = 0;
 	EnqueueGammaRampChange(TRndGammaRamp(1.0f));
-
 }
 void TRndDriver::InitPlatform() // FUNCTION: SHH 0x11160c70 // STUB: SHH360 0x82980220
 {
 	ResetPlatform();
 }
+#ifndef _XBOX
 void TRndPlatformDriver::CheckRenderTargetsAgainstTextures() // FUNCTION: SHH 0x11160c80
 {
 	for (unsigned int i = 0; i < RND_MAX_TEXTURE_SAMPLERS; ++i)
@@ -107,6 +107,7 @@ void TRndPlatformDriver::CheckRenderTargetsAgainstTextures() // FUNCTION: SHH 0x
 		}
 	}
 }
+#endif
 
 TRndSampler TRndPlatformDriver::m_samplers[20];
 TRndXBoxCopyStates TRndPlatformDriver::m_copyStates;

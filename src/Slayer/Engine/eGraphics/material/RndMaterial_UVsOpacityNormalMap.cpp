@@ -17,7 +17,7 @@
 
 
 
-TRndMaterial_UVsOpacityNormalMap::TRndMaterial_UVsOpacityNormalMap() // FUNCTION: SHH 0x110da630 // STUB: SHH360 0x82908028
+TRndMaterial_UVsOpacityNormalMap::TRndMaterial_UVsOpacityNormalMap() // FUNCTION: SHH 0x110da630 // FUNCTION: SHH360 0x82908028
 {
 	m_type = RND_MATERIAL_UVSOPACITYNORMALMAP;
 	m_subTypeID = 0;
@@ -32,14 +32,14 @@ TRndMaterial_UVsOpacityNormalMap::TRndMaterial_UVsOpacityNormalMap() // FUNCTION
 
 
 
-TRndMaterial_UVsOpacityNormalMap::~TRndMaterial_UVsOpacityNormalMap() // FUNCTION: SHH 0x110da790 // STUB: SHH360 0x829080d0
+TRndMaterial_UVsOpacityNormalMap::~TRndMaterial_UVsOpacityNormalMap() // FUNCTION: SHH 0x110da790 // FUNCTION: SHH360 0x829080d0
 {
 
 }
 
 
 
-void TRndMaterial_UVsOpacityNormalMap::LoadShaders() // FUNCTION: SHH 0x110da7b0 // STUB: SHH360 0x82908878
+void TRndMaterial_UVsOpacityNormalMap::LoadShaders() // FUNCTION: SHH 0x110da7b0 // FUNCTION: SHH360 0x82908878
 {
 	LoadMaterialShaders("M_UVONM");
 }
@@ -47,14 +47,14 @@ void TRndMaterial_UVsOpacityNormalMap::LoadShaders() // FUNCTION: SHH 0x110da7b0
 
 
 
-void TRndMaterial_UVsOpacityNormalMap::UnloadShaders() // FUNCTION: SHH 0x110db360 // STUB: SHH360 0x829080e0
+void TRndMaterial_UVsOpacityNormalMap::UnloadShaders() // FUNCTION: SHH 0x110db360 // FUNCTION: SHH360 0x829080e0
 {
 	UnloadMaterialShaders();
 }
 
 
 
-void TRndMaterial_UVsOpacityNormalMap::LoadFromArchive(TArchive& archive, bool ignoreTextures) // FUNCTION: SHH 0x110db560 // STUB: SHH360 0x829080e8
+void TRndMaterial_UVsOpacityNormalMap::LoadFromArchive(TArchive& archive, bool ignoreTextures) // FUNCTION: SHH 0x110db560 // FUNCTION: SHH360 0x829080e8
 {
 
 	TRndMaterial::LoadFromArchive(archive, ignoreTextures);
@@ -135,7 +135,7 @@ void TRndMaterial_UVsOpacityNormalMap::Enable() // FUNCTION: SHH 0x110db700 // S
 
 
 
-void TRndMaterial_UVsOpacityNormalMap::AttachToRenderable(TRndRenderable* pRenderable) // FUNCTION: SHH 0x110dbb00 // STUB: SHH360 0x829081d0
+void TRndMaterial_UVsOpacityNormalMap::AttachToRenderable(TRndRenderable* pRenderable) // FUNCTION: SHH 0x110dbb00 // FUNCTION: SHH360 0x829081d0
 {
 	AttachCommonToRenderable(pRenderable);
 }
@@ -143,7 +143,7 @@ void TRndMaterial_UVsOpacityNormalMap::AttachToRenderable(TRndRenderable* pRende
 
 
 
-void TRndMaterial_UVsOpacityNormalMap::DetachFromRenderable(TRndRenderable* pRenderable) // FUNCTION: SHH 0x110dbb20 // STUB: SHH360 0x829081d8
+void TRndMaterial_UVsOpacityNormalMap::DetachFromRenderable(TRndRenderable* pRenderable) // FUNCTION: SHH 0x110dbb20 // FUNCTION: SHH360 0x829081d8
 {
 
 }
@@ -207,7 +207,7 @@ void TRndMaterial_UVsOpacityNormalMap::Render(TRndRenderable* pRenderable) // FU
 
 
 
-// FUNCTION: SHH 0x110dc2d0 ??_GTRndMaterial_UVsOpacityNormalMap@@UAEPAXI@Z // STUB: SHH360 0x82908818
+// FUNCTION: SHH 0x110dc2d0 ??_GTRndMaterial_UVsOpacityNormalMap@@UAEPAXI@Z // FUNCTION: SHH360 0x82908818
 
 // FUNCTION: SHH 0x110da7d0 static LoadMaterialShaders
 // FUNCTION: SHH 0x110db370 static UnloadMaterialShaders

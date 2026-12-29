@@ -519,7 +519,7 @@ void TRndVFX::CopyBuffer(TRndTexture* pSrc, TRndTexture* pDest, TRectangle* pSrc
 }
 
 
-void TRndVFX::ReleaseCommon() // FUNCTION: SHH 0x11174320 // STUB: SHH360 0x82986650
+void TRndVFX::ReleaseCommon() // FUNCTION: SHH 0x11174320 // FUNCTION: SHH360 0x82986650
 {
 	UnloadShaders();
 	if (gs_pQuadMesh)

@@ -176,21 +176,21 @@ void TRndTextureProcedure_ProjectedDamage::PushInstruction(const TRndTextureProc
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x1107ced0 ??_ETRndTextureProcedure_ProjectedDamage@@UAEPAXI@Z // STUB: SHH360 0x828977e0
-// FUNCTION: SHH 0x1107d7a0 ??_E?$TArray@VInstruction@TRndTextureProcedure_ProjectedDamage@@@@UAEPAXI@Z // STUB: SHH360 0x82897050
+// FUNCTION: SHH 0x1107ced0 ??_ETRndTextureProcedure_ProjectedDamage@@UAEPAXI@Z // FUNCTION: SHH360 0x828977e0
+// FUNCTION: SHH 0x1107d7a0 ??_E?$TArray@VInstruction@TRndTextureProcedure_ProjectedDamage@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82897050
 
-// FUNCTION: SHH 0x1107d050 ??0?$TArray@VInstruction@TRndTextureProcedure_ProjectedDamage@@@@QAE@XZ // STUB: SHH360 0x828956f8
-// FUNCTION: SHH 0x1107d0d0 ??1?$TArray@VInstruction@TRndTextureProcedure_ProjectedDamage@@@@UAE@XZ // STUB: SHH360 0x82896f28
-// FUNCTION: SHH 0x1107d1e0 ?Clear@?$TArray@VInstruction@TRndTextureProcedure_ProjectedDamage@@@@QAEXXZ // STUB: SHH360 0x82896fa0
-// FUNCTION: SHH 0x1107d280 ?OnHeapSwitch@?$TArray@VInstruction@TRndTextureProcedure_ProjectedDamage@@@@UAEXXZ // STUB: SHH360 0x82895750
-// FUNCTION: SHH 0x1107d2c0 ?OnHeapReset@?$TArray@VInstruction@TRndTextureProcedure_ProjectedDamage@@@@UAEXXZ // STUB: SHH360 0x82896fe8
-// FUNCTION: SHH 0x1107d3a0 ?Add@?$TArray@VInstruction@TRndTextureProcedure_ProjectedDamage@@@@QAEHABVInstruction@TRndTextureProcedure_ProjectedDamage@@@Z // STUB: SHH360 0x82897a60
+// FUNCTION: SHH 0x1107d050 ??0?$TArray@VInstruction@TRndTextureProcedure_ProjectedDamage@@@@QAE@XZ // FUNCTION: SHH360 0x828956f8
+// FUNCTION: SHH 0x1107d0d0 ??1?$TArray@VInstruction@TRndTextureProcedure_ProjectedDamage@@@@UAE@XZ // FUNCTION: SHH360 0x82896f28
+// FUNCTION: SHH 0x1107d1e0 ?Clear@?$TArray@VInstruction@TRndTextureProcedure_ProjectedDamage@@@@QAEXXZ // FUNCTION: SHH360 0x82896fa0
+// FUNCTION: SHH 0x1107d280 ?OnHeapSwitch@?$TArray@VInstruction@TRndTextureProcedure_ProjectedDamage@@@@UAEXXZ // FUNCTION: SHH360 0x82895750
+// FUNCTION: SHH 0x1107d2c0 ?OnHeapReset@?$TArray@VInstruction@TRndTextureProcedure_ProjectedDamage@@@@UAEXXZ // FUNCTION: SHH360 0x82896fe8
+// FUNCTION: SHH 0x1107d3a0 ?Add@?$TArray@VInstruction@TRndTextureProcedure_ProjectedDamage@@@@QAEHABVInstruction@TRndTextureProcedure_ProjectedDamage@@@Z // FUNCTION: SHH360 0x82897a60
 // FUNCTION: SHH 0x1107d7e0 ?Expand@?$TArray@VInstruction@TRndTextureProcedure_ProjectedDamage@@@@AAEXH@Z // STUB: SHH360 0x828979b8
-// FUNCTION: SHH 0x1107d880 ?MoveToNewBuffer@?$TArray@VInstruction@TRndTextureProcedure_ProjectedDamage@@@@AAEXXZ // STUB: SHH360 0x82897830
-// FUNCTION: SHH 0x1107d900 ?SetAllocLength@?$TArray@VInstruction@TRndTextureProcedure_ProjectedDamage@@@@QAEXH@Z // STUB: SHH360 0x828978c0
-// FUNCTION: SHH 0x1107da60 ?Allocate@?$TArray@VInstruction@TRndTextureProcedure_ProjectedDamage@@@@CAPAVInstruction@TRndTextureProcedure_ProjectedDamage@@H@Z // STUB: SHH360 0x828957a8
-// FUNCTION: SHH 0x1107dab0 ??$UninitializedCopy@PAVInstruction@TRndTextureProcedure_ProjectedDamage@@PAV12@@opt@@YAXPAVInstruction@TRndTextureProcedure_ProjectedDamage@@00@Z // STUB: SHH360 0x82897780
-// FUNCTION: SHH 0x1107dc40 ?Erase@?$TArray@VInstruction@TRndTextureProcedure_ProjectedDamage@@@@QAEXPAVInstruction@TRndTextureProcedure_ProjectedDamage@@0@Z // STUB: SHH360 0x82896108
-// FUNCTION: SHH 0x1107dd50 ??$Move@PAVInstruction@TRndTextureProcedure_ProjectedDamage@@PAV12@@opt@@YAXPAVInstruction@TRndTextureProcedure_ProjectedDamage@@00@Z // STUB: SHH360 0x828977b0
+// FUNCTION: SHH 0x1107d880 ?MoveToNewBuffer@?$TArray@VInstruction@TRndTextureProcedure_ProjectedDamage@@@@AAEXXZ // FUNCTION: SHH360 0x82897830
+// FUNCTION: SHH 0x1107d900 ?SetAllocLength@?$TArray@VInstruction@TRndTextureProcedure_ProjectedDamage@@@@QAEXH@Z // FUNCTION: SHH360 0x828978c0
+// FUNCTION: SHH 0x1107da60 ?Allocate@?$TArray@VInstruction@TRndTextureProcedure_ProjectedDamage@@@@CAPAVInstruction@TRndTextureProcedure_ProjectedDamage@@H@Z // FUNCTION: SHH360 0x828957a8
+// FUNCTION: SHH 0x1107dab0 ??$UninitializedCopy@PAVInstruction@TRndTextureProcedure_ProjectedDamage@@PAV12@@opt@@YAXPAVInstruction@TRndTextureProcedure_ProjectedDamage@@00@Z // FUNCTION: SHH360 0x82897780
+// FUNCTION: SHH 0x1107dc40 ?Erase@?$TArray@VInstruction@TRndTextureProcedure_ProjectedDamage@@@@QAEXPAVInstruction@TRndTextureProcedure_ProjectedDamage@@0@Z // FUNCTION: SHH360 0x82896108
+// FUNCTION: SHH 0x1107dd50 ??$Move@PAVInstruction@TRndTextureProcedure_ProjectedDamage@@PAV12@@opt@@YAXPAVInstruction@TRndTextureProcedure_ProjectedDamage@@00@Z // FUNCTION: SHH360 0x828977b0
 
 

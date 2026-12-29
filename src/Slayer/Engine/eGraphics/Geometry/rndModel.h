@@ -67,7 +67,7 @@ struct TRndPSDData
 	unsigned int m_numDriverBoneEntries;
 	TRndPSDDriverBoneEntry* m_pDriverBoneEntries;
 	// The PC pose data holds one driver-angle buffer.
-	float* m_pDriverBoneAngles[1];
+	float* m_pDriverBoneAngles[RND_THREAD_BUFFER_COUNT];
 
 	void SetPSDDriverBoneAngle(unsigned int idx, const float angle) { m_pDriverBoneAngles[0][idx] = angle; }
 };
@@ -162,7 +162,7 @@ public:
 	void GetMeshEntries(TArray<TRndMeshEntry>& dList) const;
 	unsigned short GetNumMeshes() const;
 	void CreateFromTemplate(TResource<TRndModel>& pTemplate, char* pszName);
-	TRndMeshStatic* GetMesh(unsigned short meshIdx) const; TRndCapsule* GetCapsule(unsigned short capsuleIdx) const { ASSERT(capsuleIdx < m_numCapsules); return &m_pCapsules[capsuleIdx]; } // FUNCTION: SHH 0x1103c5b0 // STUB: SHH360 0x82851a70
+	TRndMeshStatic* GetMesh(unsigned short meshIdx) const; TRndCapsule* GetCapsule(unsigned short capsuleIdx) const { ASSERT(capsuleIdx < m_numCapsules); return &m_pCapsules[capsuleIdx]; } // FUNCTION: SHH 0x1103c5b0 // FUNCTION: SHH360 0x82851a70
 	bool GetMesh(const TIDString& name, unsigned short& meshOut) const;
 	void GetRenderableMeshes(unsigned short baseIndex, TArray<unsigned short>& dOut) const;
 	bool AddToRenderList(unsigned int groupBitVector, unsigned int addPerFrame);

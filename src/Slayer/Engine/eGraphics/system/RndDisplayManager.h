@@ -1,44 +1,92 @@
 #ifndef RNDDISPLAYMANAGER_H
 #define RNDDISPLAYMANAGER_H
 
+#include "../RndAccess.h"
+#include "rndDeviceManager.h"
+
 template <class T>
 struct TRndMergeableFlags
 {
 	T m_sumFlags;
 	T operator&(const T val) const { return m_sumFlags & val; }
+#ifdef _XBOX
+	T m_addFlags;
+	T m_deleteFlags;
+	TRndMergeableFlags() : m_sumFlags(0), m_addFlags(0), m_deleteFlags(0) {}
+	TRndMergeableFlags& operator+=(const T val)
+	{
+		m_sumFlags |= val;
+		m_addFlags |= val;
+		m_deleteFlags &= ~val;
+		return *this;
+	}
+	TRndMergeableFlags& operator-=(const T val)
+	{
+		m_sumFlags &= ~val;
+		m_deleteFlags |= val;
+		m_addFlags &= ~val;
+		return *this;
+	}
+	TRndMergeableFlags& operator=(const T val)
+	{
+		m_sumFlags = val;
+		m_addFlags = val;
+		m_deleteFlags = 0;
+		return *this;
+	}
+#else
 	TRndMergeableFlags() { m_sumFlags = 0; }
 	TRndMergeableFlags& operator+=(const T val) { m_sumFlags |= val; return *this; }
 	TRndMergeableFlags& operator-=(const T val) { m_sumFlags &= ~val; return *this; }
 	TRndMergeableFlags& operator=(const T val) { m_sumFlags = val; return *this; }
+#endif
 };
 
 template <class T>
 struct TRndThreadSafeMergeableFlags
 {
+#ifdef _XBOX
+	TRndMergeableFlags<T> m_flags[2];
+	T Flags() const { return m_flags[RndThreadIndex()].m_sumFlags; } // FUNCTION: SHH360 0x82940458
+	T operator&(const T val) const { return m_flags[RndThreadIndex()] & val; }
+	TRndThreadSafeMergeableFlags& operator+=(const T val) { m_flags[RndThreadIndex()] += val; return *this; }
+	TRndThreadSafeMergeableFlags& operator-=(const T val) { m_flags[RndThreadIndex()] -= val; return *this; }
+	TRndThreadSafeMergeableFlags& operator=(const T val) { m_flags[RndThreadIndex()] = val; return *this; }
+	TRndThreadSafeMergeableFlags& Merge()
+	{
+		m_flags[0].m_sumFlags = (m_flags[0].m_sumFlags | m_flags[1].m_addFlags) & ~m_flags[1].m_deleteFlags;
+		m_flags[1].m_sumFlags = (m_flags[1].m_sumFlags | m_flags[0].m_addFlags) & ~m_flags[0].m_deleteFlags;
+		m_flags[0].m_addFlags = 0;
+		m_flags[0].m_deleteFlags = 0;
+		m_flags[1].m_addFlags = 0;
+		m_flags[1].m_deleteFlags = 0;
+		return *this;
+	}
+#else
 	// The PC renderer has one render thread.
 	TRndMergeableFlags<T> m_flags[1];
 	T Flags() const { return m_flags[0].m_sumFlags; }
 	T operator&(const T val) const { return m_flags[0].m_sumFlags & val; }
 	TRndThreadSafeMergeableFlags& operator+=(const T val) { m_flags[0] += val; return *this; }
 	TRndThreadSafeMergeableFlags& operator-=(const T val) { m_flags[0] -= val; return *this; }
-	TRndMergeableFlags<T>& operator[](const T threadIndex) { return m_flags[threadIndex]; }
+#endif
+	TRndMergeableFlags<T>& operator[](const T threadIndex) { return m_flags[threadIndex]; } // FUNCTION: SHH360 0x82957490
 };
 
 struct TRndThreadSafeFlags32
 {
-	// The PC renderer has one render thread.
-	enum { NUM_THREAD_BUFFERS = 1 };
-	unsigned int m_flags[1];
+	enum { NUM_THREAD_BUFFERS = RND_THREAD_BUFFER_COUNT };
+	unsigned int m_flags[NUM_THREAD_BUFFERS];
 	unsigned int operator&(const unsigned int val) const;
 	bool operator==(const unsigned int val) const;
 	bool operator==(const TRndThreadSafeFlags32&) const;
-	TRndThreadSafeFlags32& operator|=(const unsigned int val) { m_flags[0] |= val; return *this; }
+	TRndThreadSafeFlags32& operator|=(const unsigned int val) { m_flags[RndThreadIndex()] |= val; return *this; }
 	TRndThreadSafeFlags32& operator|=(const TRndThreadSafeFlags32&);
-	TRndThreadSafeFlags32& operator&=(const unsigned int val) { m_flags[0] &= val; return *this; }
-	TRndThreadSafeFlags32& operator&=(const TRndThreadSafeFlags32& other) { const unsigned int threadIdx = 0; m_flags[threadIdx] &= other.m_flags[threadIdx]; return *this; }
+	TRndThreadSafeFlags32& operator&=(const unsigned int val) { m_flags[RndThreadIndex()] &= val; return *this; } // FUNCTION: SHH360 0x8291baa0
+	TRndThreadSafeFlags32& operator&=(const TRndThreadSafeFlags32& other) { const unsigned int threadIdx = RndThreadIndex(); m_flags[threadIdx] &= other.m_flags[threadIdx]; return *this; }
 	unsigned int operator[](const unsigned int);
-	unsigned int Flags() const { return m_flags[0]; }
-	TRndThreadSafeFlags32& operator=(const unsigned int val) { m_flags[0] = val; return *this; }
+	unsigned int Flags() const { return m_flags[RndThreadIndex()]; }
+	TRndThreadSafeFlags32& operator=(const unsigned int val) { m_flags[RndThreadIndex()] = val; return *this; }
 	TRndThreadSafeFlags32()
 	{
 		for (int iThread = 0; iThread < NUM_THREAD_BUFFERS; iThread++)
@@ -86,14 +134,14 @@ enum TRndDebugMode
 enum TRndPixelFormat;
 struct TFileName;
 struct TRectangle;
-inline bool TRndThreadSafeFlags32::operator==(const unsigned int val) const
+inline bool TRndThreadSafeFlags32::operator==(const unsigned int val) const // FUNCTION: SHH360 0x82873db0
 {
-	return m_flags[0] == val;
+	return m_flags[RndThreadIndex()] == val;
 }
 
 inline unsigned int TRndThreadSafeFlags32::operator&(const unsigned int val) const
 {
-	return m_flags[0] & val;
+	return m_flags[RndThreadIndex()] & val;
 }
 
 struct TRndTexture;
@@ -183,54 +231,6 @@ private:
 	static TRndCamera s_default2DCamera;
 	static TRndCamera s_defaultScreenFXCamera;
 };
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 

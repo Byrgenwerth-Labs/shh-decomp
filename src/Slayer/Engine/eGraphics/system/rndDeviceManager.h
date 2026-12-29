@@ -1,10 +1,11 @@
 // rndDeviceManager.h -- the renderer's device manager, a class of static members.
 #ifndef RNDDEVICEMANAGER_H
 #define RNDDEVICEMANAGER_H
-
 #include "../../../Standard/StdSimple.h"
 #include "../material/RndDynamicTexture.h"
-
+#ifdef _XBOX
+#include "../../../StdOS/StdThreading.h"
+#endif
 struct TVector;
 struct TRndRenderable;
 struct TRndLight;
@@ -35,8 +36,7 @@ struct TRndDeviceManagerParams
 	unsigned int m_preAllocRndHeapHandles;
 	TRndDeviceManagerParams();
 };
-
-inline TRndDeviceManagerParams::TRndDeviceManagerParams() // FUNCTION: SHH 0x10f688a0 // STUB: SHH360 0x829646c8
+inline TRndDeviceManagerParams::TRndDeviceManagerParams() // FUNCTION: SHH 0x10f688a0 // FUNCTION: SHH360 0x829646c8
 {
 	m_screenWidth = 1280;
 	m_screenHeight = 720;
@@ -294,7 +294,11 @@ public:
 
 	static float GetGammaAdjustment() { return s_lastGammaAdjNeg1To1; } // rnddevicemanager.h:236
 	static void GetGammaRamp(TRndGammaRamp& output); // rnddevicemanager.cpp:1440
+#ifdef _XBOX
+	static unsigned int GetRenderThreadID() { return s_renderThreadID; }
+#else
 	static unsigned int GetRenderThreadID();
+#endif
 
 	static bool CanSafelyDeleteRenderable() { return s_bDoingSafeDelete; } // rnddevicemanager.h:240
 	static void NotifyForSafeRenderableDeletion(bool);
@@ -337,5 +341,16 @@ inline float TRndDeviceManager::GetTimeDeltaSecs()
 inline bool TRndDeviceManager::RenderTargetsWereReset() { return s_renderTargetsWereReset; }
 
 extern unsigned int g_loadingThreadID;
+
+#define RndCurrentThreadID() Threading_GetCurrentThreadId()
+#ifdef _XBOX
+// The renderer reads the second buffer on the render thread. Helper name inferred.
+inline unsigned int RndThreadIndex()
+{
+	return RndCurrentThreadID() == TRndDeviceManager::GetRenderThreadID();
+}
+#else
+#define RndThreadIndex() 0
+#endif
 
 #endif

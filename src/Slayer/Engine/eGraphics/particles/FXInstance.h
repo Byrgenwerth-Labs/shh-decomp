@@ -37,10 +37,11 @@ protected:
 	unsigned char UpdateState(float fTimeElapsed);
 public:
 	TFXInstance();
-
 	virtual ~TFXInstance();
 	void Cleanup();
+#ifndef _XBOX
 	virtual void FreeData() {}
+#endif
 	virtual TFXType GetType() const = 0;
 	virtual bool Init(TResource<TFXTemplate>&) { return true; } // FUNCTION: SHH 0x10ffa970 // FUNCTION: SHH360 0x82834258
 	unsigned char GetState() const { return m_aCurrentState; }

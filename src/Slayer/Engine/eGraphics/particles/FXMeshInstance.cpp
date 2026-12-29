@@ -22,12 +22,16 @@ TFXMeshInstance::TFXMeshInstance() // FUNCTION: SHH 0x10ffc9b0 // FUNCTION: SHH3
 // TFXMeshInstance::~TFXMeshInstance
 TFXMeshInstance::~TFXMeshInstance() // FUNCTION: SHH 0x10ffca00 // STUB: SHH360 0x82836cf8
 {
+#ifdef _XBOX
+	Cleanup();
+	if (m_pModel.IsPtrValid())
+	{
+		if (m_pModel.GetResourceBase()->m_flags & 0x8000)
+			m_pModel.Free(false);
+	}
+#else
 	FreeData();
-
-
-
-
-
+#endif
 }
 // TFXMeshInstance::Init
 bool TFXMeshInstance::Init(TResource<TFXTemplate>& pTemplate) // FUNCTION: SHH 0x10ffcaf0 // STUB: SHH360 0x82835de8
@@ -39,13 +43,11 @@ bool TFXMeshInstance::Init(TResource<TFXTemplate>& pTemplate) // FUNCTION: SHH 0
 	m_vTextureCoordsCur.Set(0.0f, 0.0f);
 	return SetTemplate(pTemplate);
 }
-
 // TFXMeshInstance::SetTemplate
 bool TFXMeshInstance::SetTemplate(TResource<TFXTemplate>& pTemplate) // FUNCTION: SHH 0x10ffcbe0 // FUNCTION: SHH360 0x828366a8
 {
 	if (!TFXInstance::SetTemplate(pTemplate))
 		return false;
-
 	TResource<TFXMeshTemplate>& pMeshTemplate = reinterpret_cast<TResource<TFXMeshTemplate>&>(m_pTemplate);
 	if (pMeshTemplate->m_pModelTemplate.IsPtrValid() && !m_pModel.IsPtrValid())
 	{
@@ -55,8 +57,6 @@ bool TFXMeshInstance::SetTemplate(TResource<TFXTemplate>& pTemplate) // FUNCTION
 	m_pModelTemplate = pMeshTemplate->m_pModelTemplate;
 	return true;
 }
-
-
 // TFXMeshInstance::Reset
 void TFXMeshInstance::Reset(const TMatrix4& ptmParent) // FUNCTION: SHH 0x10ffccd0 // FUNCTION: SHH360 0x82835e68
 {
@@ -71,21 +71,22 @@ void TFXMeshInstance::SetRenderOptions(unsigned int flgOptions) // FUNCTION: SHH
 // TFXMeshInstance::Finish
 void TFXMeshInstance::Finish(float fTimeToFinish) // FUNCTION: SHH 0x10ffcd10 // STUB: SHH360 0x82836d88
 {
+#ifdef _XBOX
+	if (m_pModel.IsPtrValid())
+	{
+		if (m_pModel.GetResourceBase()->m_flags & 0x8000)
+			m_pModel.Free(false);
+	}
+#else
 	FreeData();
-
+#endif
 }
-
-
 // TFXMeshInstance::IsFinished
 bool TFXMeshInstance::IsFinished() const // FUNCTION: SHH 0x10ffcd30 // FUNCTION: SHH360 0x82835ea8
 { return TFXInstance::IsFinished(); }
-
-
 // TFXMeshInstance::ChangeState
 void TFXMeshInstance::ChangeState(unsigned char aState, float fTimeToChange) // FUNCTION: SHH 0x10ffcd50 // FUNCTION: SHH360 0x82835eb0
 { TFXInstance::ChangeState(aState, fTimeToChange); }
-
-
 // TFXMeshInstance::IsActive
 bool TFXMeshInstance::IsActive() const // FUNCTION: SHH 0x10ffcd70 // FUNCTION: SHH360 0x82835eb8
 {
@@ -194,7 +195,6 @@ int TFXMeshInstance::Tick(float fTimeElapsed, const TMatrix4& ptmParent) // FUNC
 	return 0;
 }
 
-
 int TFXMeshInstance::Render(const TMatrix4& tmCamera, const TMatrix4& tmObject, float fFade) // FUNCTION: SHH 0x10ffd6b0 // STUB: SHH360 0x82836400
 {
 	TResource<TFXMeshTemplate> pTemplate = m_pTemplate.m_pResBase;
@@ -283,7 +283,7 @@ float TFXMeshInstance::GetNormalizedAge() // FUNCTION: SHH 0x10ffdb60 // The typ
 }
 
 
-
+#ifndef _XBOX
 // TFXMeshInstance::FreeData
 void TFXMeshInstance::FreeData() // FUNCTION: SHH 0x10ffca60
 {
@@ -295,7 +295,7 @@ void TFXMeshInstance::FreeData() // FUNCTION: SHH 0x10ffca60
 	}
 	m_pModelTemplate = TResource<TRndModel>::Null;
 }
-
+#endif
 
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x10ffe1a0 ??_GTFXMeshInstance@@UAEPAXI@Z // STUB: SHH360 0x82836dd8

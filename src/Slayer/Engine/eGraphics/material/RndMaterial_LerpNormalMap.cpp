@@ -22,7 +22,7 @@
 
 
 
-TRndMaterial_LerpNormalMap::TRndMaterial_LerpNormalMap() // FUNCTION: SHH 0x110b02a0 // STUB: SHH360 0x828d5ae8
+TRndMaterial_LerpNormalMap::TRndMaterial_LerpNormalMap() // FUNCTION: SHH 0x110b02a0 // FUNCTION: SHH360 0x828d5ae8
 {
 	m_type = RND_MATERIAL_LERPNORMALMAP;
 	m_subTypeID = 0;
@@ -43,14 +43,14 @@ TRndMaterial_LerpNormalMap::TRndMaterial_LerpNormalMap() // FUNCTION: SHH 0x110b
 
 
 
-TRndMaterial_LerpNormalMap::~TRndMaterial_LerpNormalMap() // FUNCTION: SHH 0x110b0480 // STUB: SHH360 0x828d5bb8
+TRndMaterial_LerpNormalMap::~TRndMaterial_LerpNormalMap() // FUNCTION: SHH 0x110b0480 // FUNCTION: SHH360 0x828d5bb8
 {
 
 }
 
 
 
-void TRndMaterial_LerpNormalMap::LoadShaders() // FUNCTION: SHH 0x110b04a0 // STUB: SHH360 0x828d6388
+void TRndMaterial_LerpNormalMap::LoadShaders() // FUNCTION: SHH 0x110b04a0 // FUNCTION: SHH360 0x828d6388
 {
 	LoadMaterialShaders("M_LNM");
 }
@@ -58,14 +58,14 @@ void TRndMaterial_LerpNormalMap::LoadShaders() // FUNCTION: SHH 0x110b04a0 // ST
 
 
 
-void TRndMaterial_LerpNormalMap::UnloadShaders() // FUNCTION: SHH 0x110b1050 // STUB: SHH360 0x828d5bc8
+void TRndMaterial_LerpNormalMap::UnloadShaders() // FUNCTION: SHH 0x110b1050 // FUNCTION: SHH360 0x828d5bc8
 {
 	UnloadMaterialShaders();
 }
 
 
 
-void TRndMaterial_LerpNormalMap::LoadFromArchive(TArchive& archive, bool ignoreTextures) // FUNCTION: SHH 0x110b1250 // STUB: SHH360 0x828d5bd0
+void TRndMaterial_LerpNormalMap::LoadFromArchive(TArchive& archive, bool ignoreTextures) // FUNCTION: SHH 0x110b1250 // FUNCTION: SHH360 0x828d5bd0
 {
 
 	TRndMaterial::LoadFromArchive(archive, ignoreTextures);
@@ -177,7 +177,7 @@ void TRndMaterial_LerpNormalMap::AttachToRenderable(TRndRenderable* pRenderable)
 
 
 
-void TRndMaterial_LerpNormalMap::DetachFromRenderable(TRndRenderable* pRenderable) // FUNCTION: SHH 0x110b1b10 // STUB: SHH360 0x828d5ce8
+void TRndMaterial_LerpNormalMap::DetachFromRenderable(TRndRenderable* pRenderable) // FUNCTION: SHH 0x110b1b10 // FUNCTION: SHH360 0x828d5ce8
 {
 
 }
@@ -256,7 +256,7 @@ void TRndMaterial_LerpNormalMap::Render(TRndRenderable* pRenderable) // FUNCTION
 
 
 
-// FUNCTION: SHH 0x110b23a0 ??_ETRndMaterial_LerpNormalMap@@UAEPAXI@Z // STUB: SHH360 0x828d6328
+// FUNCTION: SHH 0x110b23a0 ??_ETRndMaterial_LerpNormalMap@@UAEPAXI@Z // FUNCTION: SHH360 0x828d6328
 
 // FUNCTION: SHH 0x110b04c0 static LoadMaterialShaders
 // FUNCTION: SHH 0x110b1060 static UnloadMaterialShaders

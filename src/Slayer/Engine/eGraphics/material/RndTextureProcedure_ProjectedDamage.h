@@ -60,7 +60,7 @@ private:
 	TRndTextureOperator_OverrideModelRenderToTexture m_ModelRenderer;
 };
 
-inline unsigned int TRndTextureProcedure_ProjectedDamage::GetOutputTextureSlotCount() // FUNCTION: SHH 0x1107cdc0 // STUB: SHH360 0x828973c8
+inline unsigned int TRndTextureProcedure_ProjectedDamage::GetOutputTextureSlotCount() // FUNCTION: SHH 0x1107cdc0 // FUNCTION: SHH360 0x828973c8
 {
 	return 1;
 }
@@ -70,7 +70,7 @@ inline TRndDynamicTexture* TRndTextureProcedure_ProjectedDamage::GetOutputTextur
 	return m_ResultRenderTarget;
 }
 
-inline void TRndTextureProcedure_ProjectedDamage::ExecuteVisible(TRndRenderable* renderable) // FUNCTION: SHH 0x1107ce00 // STUB: SHH360 0x828973d8
+inline void TRndTextureProcedure_ProjectedDamage::ExecuteVisible(TRndRenderable* renderable) // FUNCTION: SHH 0x1107ce00 // FUNCTION: SHH360 0x828973d8
 {
 }
 
@@ -79,7 +79,7 @@ inline void TRndTextureProcedure_ProjectedDamage::ExecuteVisible(TRndRenderable*
 
 
 
-inline TRndTextureProcedure_ProjectedDamage::Instruction::Instruction(const Instruction& copySource) // FUNCTION: SHH 0x1107db70 // STUB: SHH360 0x828958e0
+inline TRndTextureProcedure_ProjectedDamage::Instruction::Instruction(const Instruction& copySource) // FUNCTION: SHH 0x1107db70 // FUNCTION: SHH360 0x828958e0
 
 {
 	m_InstructionType = copySource.m_InstructionType;
@@ -132,14 +132,14 @@ inline TRndTextureProcedure_ProjectedDamage::Instruction::Instruction(TResource<
 
 
 
-inline void TRndTextureProcedure_ProjectedDamage::XML_Serialize(TXMLPropertyFormatter& formatter) // FUNCTION: SHH 0x1107cd00 // STUB: SHH360 0x82897358
+inline void TRndTextureProcedure_ProjectedDamage::XML_Serialize(TXMLPropertyFormatter& formatter) // FUNCTION: SHH 0x1107cd00 // FUNCTION: SHH360 0x82897358
 {
 	ASSERTMSG(FALSE, "XML Serialisation of TRndTextureProcedure_ProjectedDamage");
 
 }
 
 
-inline TRndTextureProcedure* TRndTextureProcedure_ProjectedDamage::CreateInstance() const // FUNCTION: SHH 0x1107ce10 // STUB: SHH360 0x828973e0
+inline TRndTextureProcedure* TRndTextureProcedure_ProjectedDamage::CreateInstance() const // FUNCTION: SHH 0x1107ce10 // FUNCTION: SHH360 0x828973e0
 {
 
 	ASSERTMSG(FALSE, "XML Serialisation of TRndTextureProcedure_ProjectedDamage");

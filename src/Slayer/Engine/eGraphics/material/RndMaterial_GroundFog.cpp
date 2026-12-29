@@ -27,7 +27,7 @@
 
 
 
-TRndMaterial_GroundFog::TRndMaterial_GroundFog() // FUNCTION: SHH 0x1109a300 // STUB: SHH360 0x828bb270
+TRndMaterial_GroundFog::TRndMaterial_GroundFog() // FUNCTION: SHH 0x1109a300 // FUNCTION: SHH360 0x828bb270
 {
 	m_type = RND_MATERIAL_GROUNDFOG;
 	m_subTypeID = 0;
@@ -54,14 +54,14 @@ TRndMaterial_GroundFog::TRndMaterial_GroundFog() // FUNCTION: SHH 0x1109a300 // 
 
 
 
-TRndMaterial_GroundFog::~TRndMaterial_GroundFog() // FUNCTION: SHH 0x1109a4c0 // STUB: SHH360 0x828bb368
+TRndMaterial_GroundFog::~TRndMaterial_GroundFog() // FUNCTION: SHH 0x1109a4c0 // FUNCTION: SHH360 0x828bb368
 {
 }
 
 
 
 
-void TRndMaterial_GroundFog::LoadShaders() // FUNCTION: SHH 0x1109a4e0 // STUB: SHH360 0x828bbeb8
+void TRndMaterial_GroundFog::LoadShaders() // FUNCTION: SHH 0x1109a4e0 // FUNCTION: SHH360 0x828bbeb8
 {
 	LoadMaterialShaders("M_GF");
 }
@@ -69,14 +69,14 @@ void TRndMaterial_GroundFog::LoadShaders() // FUNCTION: SHH 0x1109a4e0 // STUB: 
 
 
 
-void TRndMaterial_GroundFog::UnloadShaders() // FUNCTION: SHH 0x1109b090 // STUB: SHH360 0x828bb378
+void TRndMaterial_GroundFog::UnloadShaders() // FUNCTION: SHH 0x1109b090 // FUNCTION: SHH360 0x828bb378
 {
 	UnloadMaterialShaders();
 }
 
 
 
-void TRndMaterial_GroundFog::LoadFromArchive(TArchive& archive, bool ignoreTextures) // FUNCTION: SHH 0x1109b290 // STUB: SHH360 0x828bb380
+void TRndMaterial_GroundFog::LoadFromArchive(TArchive& archive, bool ignoreTextures) // FUNCTION: SHH 0x1109b290 // FUNCTION: SHH360 0x828bb380
 {
 
 	TRndMaterial::LoadFromArchive(archive, ignoreTextures);
@@ -242,7 +242,7 @@ void TRndMaterial_GroundFog::Enable() // FUNCTION: SHH 0x1109b430 // STUB: SHH36
 
 
 
-void TRndMaterial_GroundFog::AttachToRenderable(TRndRenderable* pRenderable) // FUNCTION: SHH 0x1109c1f0 // STUB: SHH360 0x828bb470
+void TRndMaterial_GroundFog::AttachToRenderable(TRndRenderable* pRenderable) // FUNCTION: SHH 0x1109c1f0 // FUNCTION: SHH360 0x828bb470
 {
 	AttachCommonToRenderable(pRenderable);
 }
@@ -250,7 +250,7 @@ void TRndMaterial_GroundFog::AttachToRenderable(TRndRenderable* pRenderable) // 
 
 
 
-void TRndMaterial_GroundFog::DetachFromRenderable(TRndRenderable* pRenderable) // FUNCTION: SHH 0x1109c210 // STUB: SHH360 0x828bb478
+void TRndMaterial_GroundFog::DetachFromRenderable(TRndRenderable* pRenderable) // FUNCTION: SHH 0x1109c210 // FUNCTION: SHH360 0x828bb478
 {
 }
 
@@ -306,7 +306,7 @@ void TRndMaterial_GroundFog::Render(TRndRenderable* pRenderable) // FUNCTION: SH
 }
 
 
-// FUNCTION: SHH 0x1109cc40 ??_ETRndMaterial_GroundFog@@UAEPAXI@Z // STUB: SHH360 0x828bbe58
+// FUNCTION: SHH 0x1109cc40 ??_ETRndMaterial_GroundFog@@UAEPAXI@Z // FUNCTION: SHH360 0x828bbe58
 
 // FUNCTION: SHH 0x1109a500 static LoadMaterialShaders
 // FUNCTION: SHH 0x1109b0a0 static UnloadMaterialShaders

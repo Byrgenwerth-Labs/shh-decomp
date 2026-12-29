@@ -110,7 +110,7 @@ TVector TRndWeatherParticleFog::sm_cameraCutPos(0.0f, 0.0f, 0.0f);
 
 
 
-TRndWeatherParticleFog::TParams::TParams() // FUNCTION: SHH 0x1117e320 // STUB: SHH360 0x8299c110
+TRndWeatherParticleFog::TParams::TParams() // FUNCTION: SHH 0x1117e320 // FUNCTION: SHH360 0x8299c110
 	: m_color(255.0f, 255.0f, 255.0f),
 	  m_minSize(10.0f), m_maxSize(100.0f), m_fadeInTime(2.0f),
 	  m_halfDistribSizeNear(10.0f, 10.0f, 100.0f),
@@ -147,7 +147,7 @@ TRndWeatherParticleFog::TParams::TParams() // FUNCTION: SHH 0x1117e320 // STUB: 
 
 
 
-TRndWeatherParticleFog::TRndWeatherParticleFog() // FUNCTION: SHH 0x1117e6d0 // STUB: SHH360 0x8299baa8
+TRndWeatherParticleFog::TRndWeatherParticleFog() // FUNCTION: SHH 0x1117e6d0 // FUNCTION: SHH360 0x8299baa8
 {
 	m_enable = false;
 	m_intensity = 0.0f;
@@ -155,21 +155,21 @@ TRndWeatherParticleFog::TRndWeatherParticleFog() // FUNCTION: SHH 0x1117e6d0 // 
 
 
 
-TRndWeatherParticleFog::~TRndWeatherParticleFog() // FUNCTION: SHH 0x1117e710 // STUB: SHH360 0x829a1108
+TRndWeatherParticleFog::~TRndWeatherParticleFog() // FUNCTION: SHH 0x1117e710 // FUNCTION: SHH360 0x829a1108
 {
 	Release();
 }
 
 
 
-void TRndWeatherParticleFog::PreAllocateTexturesAndShaders() // FUNCTION: SHH 0x1117e770 // STUB: SHH360 0x8299c258
+void TRndWeatherParticleFog::PreAllocateTexturesAndShaders() // FUNCTION: SHH 0x1117e770 // FUNCTION: SHH360 0x8299c258
 {
 	CreateOffscreenBuffer();
 	LoadShaders();
 }
 
 
-void TRndWeatherParticleFog::Release() // FUNCTION: SHH 0x1117e780 // STUB: SHH360 0x8299e718
+void TRndWeatherParticleFog::Release() // FUNCTION: SHH 0x1117e780 // FUNCTION: SHH360 0x8299e718
 {
 	m_enable = false;
 	Reset(0);
@@ -193,7 +193,7 @@ void TRndWeatherParticleFog::Release() // FUNCTION: SHH 0x1117e780 // STUB: SHH3
 }
 
 
-void TRndWeatherParticleFog::OnMapUnload() // FUNCTION: SHH 0x1117e7d0 // STUB: SHH360 0x8299c280
+void TRndWeatherParticleFog::OnMapUnload() // FUNCTION: SHH 0x1117e7d0 // FUNCTION: SHH360 0x8299c280
 {
 	if (m_pOffscreenBuffer && !Mem_DataIsInGlobalHeap(m_pOffscreenBuffer))
 	{
@@ -215,19 +215,19 @@ void TRndWeatherParticleFog::OnMapUnload() // FUNCTION: SHH 0x1117e7d0 // STUB: 
 }
 
 
-void TRndWeatherParticleFog::Reset(unsigned char a) // FUNCTION: SHH 0x1117e860 // STUB: SHH360 0x8299c318
+void TRndWeatherParticleFog::Reset(unsigned char a) // FUNCTION: SHH 0x1117e860 // FUNCTION: SHH360 0x8299c318
 {
 	m_theEffect.Reset();
 }
 
 
-void TRndWeatherParticleFog::TSubEffect::ApplyParams(const TRndWeatherParticleFog::TParams& p) // FUNCTION: SHH 0x1117e880 // STUB: SHH360 0x8299bb08
+void TRndWeatherParticleFog::TSubEffect::ApplyParams(const TRndWeatherParticleFog::TParams& p) // FUNCTION: SHH 0x1117e880 // FUNCTION: SHH360 0x8299bb08
 {
 	m_params = p;
 }
 
 
-void TRndWeatherParticleFog::OnCameraCut(const TVector& cameraCutPos) // FUNCTION: SHH 0x1117e8b0 // STUB: SHH360 0x8299bb18
+void TRndWeatherParticleFog::OnCameraCut(const TVector& cameraCutPos) // FUNCTION: SHH 0x1117e8b0 // FUNCTION: SHH360 0x8299bb18
 {
 	sm_cameraCut = 1;
 	sm_cameraCutPos = cameraCutPos;
@@ -238,7 +238,7 @@ void TRndWeatherParticleFog::OnCameraCut(const TVector& cameraCutPos) // FUNCTIO
 
 
 
-bool TRndWeatherParticleFog::Tick(const TMatrix4& cameraMatrix, float elapsedTime, const bool bPausedRender) // FUNCTION: SHH 0x1117e8f0 // STUB: SHH360 0x8299bb40
+bool TRndWeatherParticleFog::Tick(const TMatrix4& cameraMatrix, float elapsedTime, const bool bPausedRender) // FUNCTION: SHH 0x1117e8f0 // FUNCTION: SHH360 0x8299bb40
 {
 	return true;
 }
@@ -265,12 +265,12 @@ void TRndWeatherParticleFog::TSubEffect::PushParticle(TRndImmStream& vtx, const 
 	vtx.SetPosition(LL.x, LL.y, LL.z); vtx.SetColor(color); vtx.SetUV(0.0f, 1.0f); vtx.Next(); vtx.SetPosition(UR.x, UR.y, UR.z); vtx.SetColor(color); vtx.SetUV(1.0f, 0.0f); vtx.Next(); vtx.SetPosition(LR.x, LR.y, LR.z); vtx.SetColor(color); vtx.SetUV(1.0f, 1.0f); vtx.Next();
 }
 
-bool TRndWeatherParticleFog::Render() // FUNCTION: SHH 0x1117ee10 // STUB: SHH360 0x8299bb48
+bool TRndWeatherParticleFog::Render() // FUNCTION: SHH 0x1117ee10 // FUNCTION: SHH360 0x8299bb48
 {
 	return true;
 }
 
-void TRndWeatherParticleFog::TParams::InterpolateConeParams(float front0to1) // FUNCTION: SHH 0x1117ee20 // STUB: SHH360 0x8299bb50
+void TRndWeatherParticleFog::TParams::InterpolateConeParams(float front0to1) // FUNCTION: SHH 0x1117ee20 // FUNCTION: SHH360 0x8299bb50
 {
 	if (front0to1 < 0.0)
 	{
@@ -429,7 +429,7 @@ void TRndWeatherParticleFog::ApplyToBackBuffer() // FUNCTION: SHH 0x1117efb0 // 
 
 
 
-void TRndWeatherParticleFog::Refresh(const float elapsedTime) // FUNCTION: SHH 0x1117f8c0 // STUB: SHH360 0x8299bbe8
+void TRndWeatherParticleFog::Refresh(const float elapsedTime) // FUNCTION: SHH 0x1117f8c0 // FUNCTION: SHH360 0x8299bbe8
 {
 }
 
@@ -461,12 +461,12 @@ void TRndWeatherParticleFog::PullLightParamsFromFlashlight(TRndPixelLight* pFlas
 	sm_flashlight_on = isOn;
 }
 
-TRndWeatherParticleFog::TSubEffect::TSubEffect() // FUNCTION: SHH 0x1117fa60 // STUB: SHH360 0x8299ced8
+TRndWeatherParticleFog::TSubEffect::TSubEffect() // FUNCTION: SHH 0x1117fa60 // FUNCTION: SHH360 0x8299ced8
 {
 	m_numFogParticles = 0;
 }
 
-TRndWeatherParticleFog::TSubEffect::~TSubEffect() // FUNCTION: SHH 0x1117fad0 // STUB: SHH360 0x8299bda0
+TRndWeatherParticleFog::TSubEffect::~TSubEffect() // FUNCTION: SHH 0x1117fad0 // FUNCTION: SHH360 0x8299bda0
 {
 	m_pTexture.m_pResBase = 0;
 
@@ -651,7 +651,7 @@ void TRndWeatherParticleFog::TSubEffect::RenderSubEffect(TRndImmStream& vtx) // 
 
 }
 
-void TRndWeatherParticleFog::TSubEffect::ResetParticles() // FUNCTION: SHH 0x11180900 // STUB: SHH360 0x8299bdb8
+void TRndWeatherParticleFog::TSubEffect::ResetParticles() // FUNCTION: SHH 0x11180900 // FUNCTION: SHH360 0x8299bdb8
 {
 	for (TFogParticle* pThisPart = &m_particles[0]; pThisPart - 1 != &m_particles[MAX_FOG_PARTICLES - 1]; ++pThisPart)
 	{
@@ -661,7 +661,7 @@ void TRndWeatherParticleFog::TSubEffect::ResetParticles() // FUNCTION: SHH 0x111
 	}
 
 }
-void TRndWeatherParticleFog::TSubEffect::Reset() // FUNCTION: SHH 0x11180980 // STUB: SHH360 0x8299be10
+void TRndWeatherParticleFog::TSubEffect::Reset() // FUNCTION: SHH 0x11180980 // FUNCTION: SHH360 0x8299be10
 {
 	ResetParticles();
 	if (m_pConeGeom)
@@ -711,7 +711,7 @@ void TRndWeatherParticleFog::CreateOffscreenBuffer() // FUNCTION: SHH 0x111809e0
 
 
 
-void TRndWeatherParticleFog::DestroyOffscreenBuffer() // FUNCTION: SHH 0x11180af0 // STUB: SHH360 0x8299bf90
+void TRndWeatherParticleFog::DestroyOffscreenBuffer() // FUNCTION: SHH 0x11180af0 // FUNCTION: SHH360 0x8299bf90
 {
 
 
@@ -835,7 +835,7 @@ void TRndWeatherParticleFog::GenerateConeIntoVertexStream(float radius, float he
 
 }
 
-void TRndWeatherParticleFog::DoAllRendering(TRndCamera* pCamera) // FUNCTION: SHH 0x111812a0 // STUB: SHH360 0x829a1190
+void TRndWeatherParticleFog::DoAllRendering(TRndCamera* pCamera) // FUNCTION: SHH 0x111812a0 // FUNCTION: SHH360 0x829a1190
 {
 	s_pRenderTargetGroup->Enable();
 	RenderParticleFogToOffscreenBuffer(pCamera);
@@ -1010,4 +1010,4 @@ void TRndWeatherParticleFog::RenderParticleFogToOffscreenBuffer(TRndCamera* pCam
 }
 
 
-// FUNCTION: SHH 0x111826d0 ?OnMapLoad@TRndWeatherParticleSys@@UAEXXZ // STUB: SHH360 0x8299bb00
+// FUNCTION: SHH 0x111826d0 ?OnMapLoad@TRndWeatherParticleSys@@UAEXXZ // FUNCTION: SHH360 0x8299bb00

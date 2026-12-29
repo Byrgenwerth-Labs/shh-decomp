@@ -253,12 +253,12 @@ void TRndLight::RemoveFromRenderable(TRndRenderable* pRenderable) // FUNCTION: S
 }
 
 
-TRndLight::TRndLight() // FUNCTION: SHH 0x110e90e0 // STUB: SHH360 0x82912c28
+TRndLight::TRndLight() // FUNCTION: SHH 0x110e90e0 // FUNCTION: SHH360 0x82912c28
 {
 	m_affectsSector = RND_LIGHT_AFFECTSSECTOR_AUTOMATIC;
 	m_transformability = RND_LIGHT_TRANFORMABILITY_STATIC;
 	m_clipTest = 0x0f;
-	for (int i = 0; i < 1; ++i)
+	for (int i = 0; i < RND_THREAD_BUFFER_COUNT; ++i)
 	{
 		m_bEnabled[i] = true;
 	}
@@ -274,7 +274,7 @@ TRndLight::TRndLight() // FUNCTION: SHH 0x110e90e0 // STUB: SHH360 0x82912c28
 }
 
 
-void TRndLight::LoadFromArchive(TArchive& archive) // FUNCTION: SHH 0x110e91e0 // STUB: SHH360 0x82912cc0
+void TRndLight::LoadFromArchive(TArchive& archive) // FUNCTION: SHH 0x110e91e0 // FUNCTION: SHH360 0x82912cc0
 {
 	archive.Serialize(m_pName, 32);
 	m_name = TIDString(m_pName);
@@ -385,7 +385,7 @@ void TRndLight::LoadFromArchive(TArchive& archive) // FUNCTION: SHH 0x110e91e0 /
 	archive << color.g;
 	archive << color.b;
 	color.a = 1.0f;
-	for (int i = 0; i < 1; ++i)
+	for (int i = 0; i < RND_THREAD_BUFFER_COUNT; ++i)
 		m_color[i] = color;
 
 	unsigned int attenuationTypeUlong;
@@ -462,13 +462,13 @@ void TRndVertexLight::Constructor(TRndLightType ltype) // FUNCTION: SHH 0x110e96
 }
 
 
-TRndVertexLight::TRndVertexLight() // FUNCTION: SHH 0x110e9760 // STUB: SHH360 0x829132f0
+TRndVertexLight::TRndVertexLight() // FUNCTION: SHH 0x110e9760 // FUNCTION: SHH360 0x829132f0
 {
 	Constructor(RND_LIGHT_PARALLEL);
 }
 
 
-TRndVertexLight::TRndVertexLight(TRndLightType ltype) // FUNCTION: SHH 0x110e97e0 // STUB: SHH360 0x82913448
+TRndVertexLight::TRndVertexLight(TRndLightType ltype) // FUNCTION: SHH 0x110e97e0 // FUNCTION: SHH360 0x82913448
 {
 	Constructor(ltype);
 }
@@ -508,7 +508,7 @@ void TRndVertexLight::Update() // FUNCTION: SHH 0x110e9980 // FUNCTION: SHH360 0
 
 }
 
-TRndPixelLight::~TRndPixelLight() // FUNCTION: SHH 0x110e9a20 // STUB: SHH360 0x82918ce8
+TRndPixelLight::~TRndPixelLight() // FUNCTION: SHH 0x110e9a20 // FUNCTION: SHH360 0x82918ce8
 {
 	if (GetCloneRef() && !(m_flags & RND_LIGHT_FLAG_CLONE))
 	{
@@ -573,13 +573,13 @@ void TRndPixelLight::LoadFromArchive(TArchive& archive) // FUNCTION: SHH 0x110e9
 	Update();
 }
 
-TRndPixelLight::TRndPixelLight() // FUNCTION: SHH 0x110e9dd0 // STUB: SHH360 0x829158b8
+TRndPixelLight::TRndPixelLight() // FUNCTION: SHH 0x110e9dd0 // FUNCTION: SHH360 0x829158b8
 {
 	Constructor(RND_LIGHT_OMNI);
 }
 
 
-TRndPixelLight::TRndPixelLight(TRndLightType ltype) // FUNCTION: SHH 0x110e9e70 // STUB: SHH360 0x82915970
+TRndPixelLight::TRndPixelLight(TRndLightType ltype) // FUNCTION: SHH 0x110e9e70 // FUNCTION: SHH360 0x82915970
 {
 	Constructor(ltype);
 }
@@ -774,7 +774,7 @@ void TRndProjectorLight::ClearShaderConstantsList() // FUNCTION: SHH 0x110ea340 
 
 
 
-void TRndProjectorLight::DefaultConstructor() // FUNCTION: SHH 0x110ea350 // STUB: SHH360 0x82915b78
+void TRndProjectorLight::DefaultConstructor() // FUNCTION: SHH 0x110ea350 // FUNCTION: SHH360 0x82915b78
 {
 	m_flags |= RND_LIGHT_FLAG_SHADOWMAP_CONTAINS_STATIC | RND_LIGHT_FLAG_SHADOWMAP_CONTAINS_DYNAMIC;
 	m_frustumHull.m_planeFlags |= 2;
@@ -814,7 +814,7 @@ void TRndProjectorLight::DefaultConstructor() // FUNCTION: SHH 0x110ea350 // STU
 
 
 }
-TRndProjectorLight::TRndProjectorLight(bool bRequiresColorAtlas) : TRndCamera(RND_CAMUSAGE_PROJECTOR) // FUNCTION: SHH 0x110ea520 // STUB: SHH360 0x82915cd8
+TRndProjectorLight::TRndProjectorLight(bool bRequiresColorAtlas) : TRndCamera(RND_CAMUSAGE_PROJECTOR) // FUNCTION: SHH 0x110ea520 // FUNCTION: SHH360 0x82915cd8
 {
 	DefaultConstructor();
 	if (bRequiresColorAtlas)
@@ -849,7 +849,7 @@ TRndProjectorLight::TRndProjectorLight(TRndLightType lightType, TRndLightAttenua
 
 
 
-void TRndProjectorLight::DefaultDestructor() // FUNCTION: SHH 0x110ea860 // STUB: SHH360 0x82918e88
+void TRndProjectorLight::DefaultDestructor() // FUNCTION: SHH 0x110ea860 // FUNCTION: SHH360 0x82918e88
 {
 	TRndShadowMapAgent::UnregisterProjector(this);
 	TRndPortalAgent::CleanLightCache(this);
@@ -993,7 +993,7 @@ void TRndProjectorLight::LoadFromArchive(TArchive& archive, bool bSkipTextureLoa
 			pSubLight->m_colorSourceType = m_colorSourceType;
 			pSubLight->m_pTexture = pTexture;
 			pSubLight->m_pMaterial = pMaterial;
-			for (int j = 0; j < 1; ++j)
+			for (int j = 0; j < RND_THREAD_BUFFER_COUNT; ++j)
 				pSubLight->m_color[j] = m_color[j];
 		}
 	}
@@ -1032,7 +1032,7 @@ void TRndProjectorLight::LoadFromArchive(TArchive& archive, bool bSkipTextureLoa
 
 
 
-void TRndProjectorLight::_SetTexture(TResource<TRndTexture>& pTexture) // FUNCTION: SHH 0x110eb1a0 // STUB: SHH360 0x82916b30
+void TRndProjectorLight::_SetTexture(TResource<TRndTexture>& pTexture) // FUNCTION: SHH 0x110eb1a0 // FUNCTION: SHH360 0x82916b30
 {
 	if (m_pTexture != pTexture)
 	{
@@ -1462,7 +1462,7 @@ void TRndProjectorLight::RefreshShaderConstants() // FUNCTION: SHH 0x110ebc50 //
 
 
 
-TRndProjectorLightShaderConstants* TRndProjectorLight::GetShaderConstants(bool bIsStatic, float sunStrength) // FUNCTION: SHH 0x110ebcb0 // STUB: SHH360 0x82913870
+TRndProjectorLightShaderConstants* TRndProjectorLight::GetShaderConstants(bool bIsStatic, float sunStrength) // FUNCTION: SHH 0x110ebcb0 // FUNCTION: SHH360 0x82913870
 {
 	if (bIsStatic)
 	{
@@ -1605,7 +1605,7 @@ bool TRndProjectorLight::GenerateVisibleFrustumGeometry(TRndConvexHull& cameraHu
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x110ed2a0 ??_GTRndVertexLight@@UAEPAXI@Z // STUB: SHH360 0x829133c8
+// FUNCTION: SHH 0x110ed2a0 ??_GTRndVertexLight@@UAEPAXI@Z // FUNCTION: SHH360 0x829133c8
 // FUNCTION: SHH 0x110ed520 ??_GTRndPixelLight@@UAEPAXI@Z // FUNCTION: SHH360 0x82918e00
 // FUNCTION: SHH 0x110ed560 ??_ETRndLightObjectCacheElement@@QAEPAXI@Z // FUNCTION: SHH360 0x829152c8
 // FUNCTION: SHH 0x110ed5f0 ??1TRndLightObjectCacheElement@@QAE@XZ // FUNCTION: SHH360 0x82913528
@@ -1628,10 +1628,10 @@ bool TRndProjectorLight::GenerateVisibleFrustumGeometry(TRndConvexHull& cameraHu
 // FUNCTION: SHH 0x110ed610 ??0TRndAtlas@@QAE@XZ // FUNCTION: SHH360 0x82914cc0
 // FUNCTION: SHH 0x110ed740 ?Free@?$TRndStructPool@UTRndProjectorLight@@@@QAEXPAUTRndProjectorLight@@@Z // STUB: SHH360 0x82914508
 // FUNCTION: SHH 0x110ed920 ?Init@?$TRndStructPool@UTRndProjectorLight@@@@QAEXII@Z // STUB: SHH360 0x82919598
-// FUNCTION: SHH 0x110edaf0 ?Shutdown@?$TRndStructPool@UTRndProjectorLight@@@@QAEXXZ // STUB: SHH360 0x82919808
+// FUNCTION: SHH 0x110edaf0 ?Shutdown@?$TRndStructPool@UTRndProjectorLight@@@@QAEXXZ // FUNCTION: SHH360 0x82919808
 // FUNCTION: SHH 0x110edbd0 ?Free@?$TRndStructPool@UTRndPixelLight@@@@QAEXPAUTRndPixelLight@@@Z // STUB: SHH360 0x82914630
 // FUNCTION: SHH 0x110eddb0 ?Init@?$TRndStructPool@UTRndPixelLight@@@@QAEXII@Z // STUB: SHH360 0x82919420
-// FUNCTION: SHH 0x110edf80 ?Shutdown@?$TRndStructPool@UTRndPixelLight@@@@QAEXXZ // STUB: SHH360 0x82919670
+// FUNCTION: SHH 0x110edf80 ?Shutdown@?$TRndStructPool@UTRndPixelLight@@@@QAEXXZ // FUNCTION: SHH360 0x82919670
 // FUNCTION: SHH 0x110ee080 ?Clear@?$TArray@PAUTRndProjectorLight@@@@QAEXXZ // FUNCTION: SHH360 0x82917730
 // FUNCTION: SHH 0x110ee100 ?Reset@?$TArray@PAUTRndProjectorLight@@@@QAEXXZ // FUNCTION: SHH360 0x82917778
 // FUNCTION: SHH 0x110ee1b0 ?Add@?$TArray@PAUTRndProjectorLight@@@@QAEHABQAUTRndProjectorLight@@@Z // FUNCTION: SHH360 0x82918880

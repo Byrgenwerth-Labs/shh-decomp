@@ -33,6 +33,6 @@ public:
 
 
 
-inline unsigned int TRndMaterial_Particle_PointSprite::GetVersion() { return 1; } // FUNCTION: SHH 0x110c7700 // STUB: SHH360 0x828f0908
+inline unsigned int TRndMaterial_Particle_PointSprite::GetVersion() { return 1; } // FUNCTION: SHH 0x110c7700 // FUNCTION: SHH360 0x828f0908
 
 #endif

@@ -36,6 +36,6 @@ public:
 
 
 
-inline unsigned int TRndMaterial_ReflCubeNormalMap::GetVersion() { return 2; } // FUNCTION: SHH 0x110c9ff0 // STUB: SHH360 0x828f2300
+inline unsigned int TRndMaterial_ReflCubeNormalMap::GetVersion() { return 2; } // FUNCTION: SHH 0x110c9ff0 // FUNCTION: SHH360 0x828f2300
 
 #endif

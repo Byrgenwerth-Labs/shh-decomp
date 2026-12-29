@@ -22,12 +22,12 @@ TFXInstance::TFXInstance() : m_ptmOffset(0), m_ptmFrozen(0), m_aCurrentState(FXI
 {
 }
 // TFXInstance::~TFXInstance
-TFXInstance::~TFXInstance() // FUNCTION: SHH 0x10ff9f50 // STUB: SHH360 0x82834568
+TFXInstance::~TFXInstance() // FUNCTION: SHH 0x10ff9f50 // FUNCTION: SHH360 0x82834568
 {
 	Cleanup();
 }
 // TFXInstance::Cleanup
-void TFXInstance::Cleanup() // FUNCTION: SHH 0x10ff9fb0 // STUB: SHH360 0x828342d0
+void TFXInstance::Cleanup() // FUNCTION: SHH 0x10ff9fb0 // FUNCTION: SHH360 0x828342d0
 {
 	Reset(TMatrix4(false));
 }
@@ -99,7 +99,7 @@ unsigned char TFXInstance::UpdateState(float fTimeElapsed) // FUNCTION: SHH 0x10
 
 
 // TFXInstance::SetTemplate
-bool TFXInstance::SetTemplate(TResource<TFXTemplate>& pTemplate) // FUNCTION: SHH 0x10ffa2c0 // STUB: SHH360 0x82834300
+bool TFXInstance::SetTemplate(TResource<TFXTemplate>& pTemplate) // FUNCTION: SHH 0x10ffa2c0 // FUNCTION: SHH360 0x82834300
 {
 	m_pTemplate = 0;
 	Reset(TMatrix4(false));
@@ -151,7 +151,7 @@ void TFXInstance::ChangeState(unsigned char aState, float fTimeToChange) // FUNC
 	}
 }
 // TFXInstance::Finish
-void TFXInstance::Finish(float fTimeToFinish) // FUNCTION: SHH 0x10ffa620 // STUB: SHH360 0x828340b8
+void TFXInstance::Finish(float fTimeToFinish) // FUNCTION: SHH 0x10ffa620 // FUNCTION: SHH360 0x828340b8
 { ChangeState(FXFINISH, fTimeToFinish); }
 
 
@@ -168,7 +168,7 @@ TString TFXInstance::toString() const // FUNCTION: SHH 0x10ffa670 // FUNCTION: S
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x10ffa990 ??_GTFXInstance@@UAEPAXI@Z // STUB: SHH360 0x82834760
+// FUNCTION: SHH 0x10ffa990 ??_GTFXInstance@@UAEPAXI@Z // FUNCTION: SHH360 0x82834760
 
 // FUNCTION: SHH 0x10ffa9d0 ?Allocate@?$TParticlePool@UTMatrix4Data@TMatrix4List@@@@QAEPAUTMatrix4Data@TMatrix4List@@XZ // FUNCTION: SHH360 0x82834360
 // FUNCTION: SHH 0x10ffaae0 ?Free@?$TParticlePool@UTMatrix4Data@TMatrix4List@@@@QAEPAUTMatrix4Data@TMatrix4List@@PAU23@@Z // FUNCTION: SHH360 0x82834440

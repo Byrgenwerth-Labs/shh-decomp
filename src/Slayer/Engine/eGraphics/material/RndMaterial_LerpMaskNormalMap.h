@@ -48,6 +48,6 @@ public:
 
 
 
-inline unsigned int TRndMaterial_LerpMaskNormalMap::GetVersion() { return 1; } // FUNCTION: SHH 0x110a5d30 // STUB: SHH360 0x828c8148
+inline unsigned int TRndMaterial_LerpMaskNormalMap::GetVersion() { return 1; } // FUNCTION: SHH 0x110a5d30 // FUNCTION: SHH360 0x828c8148
 
 #endif

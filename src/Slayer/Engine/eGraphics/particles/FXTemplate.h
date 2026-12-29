@@ -39,10 +39,12 @@ public:
 	bool IsLoaded() const;
 	virtual TString toString() const;
 	static void Setup();
+#ifndef _XBOX
 	virtual void GetOptionsList(TOptionsList&) {}
 	virtual void GetTemplateOptions(TOptionsList&) {}
 	virtual void GetEmitterOptions(TOptionsList&) {}
 	virtual void GetParticleOptions(TOptionsList&) {}
+#endif
 
 
 

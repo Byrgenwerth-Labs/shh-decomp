@@ -6,14 +6,14 @@
 
 
 
-TRndWeatherAgent::TRndWeatherAgent() // FUNCTION: SHH 0x11142180 // STUB: SHH360 0x82960470
+TRndWeatherAgent::TRndWeatherAgent() // FUNCTION: SHH 0x11142180 // FUNCTION: SHH360 0x82960470
 {
 	InitLists(1, 0, 1);
 }
 
 
 
-TRndWeatherAgent::~TRndWeatherAgent() // FUNCTION: SHH 0x11142210 // STUB: SHH360 0x829604d8
+TRndWeatherAgent::~TRndWeatherAgent() // FUNCTION: SHH 0x11142210 // FUNCTION: SHH360 0x829604d8
 {
 }
 
@@ -73,4 +73,4 @@ void TRndWeatherAgent::Execute() // FUNCTION: SHH 0x11142290 // STUB: SHH360 0x8
 
 
 
-// FUNCTION: SHH 0x11142340 // STUB: SHH360 0x829605e0
+// FUNCTION: SHH 0x11142340 // FUNCTION: SHH360 0x829605e0

@@ -3,6 +3,8 @@
 
 #include "../../../Standard/StdAssert.h"
 #include "../../../StdOS/StdThreading.h"
+#include "../RndAccess.h"
+#include "../system/rndDeviceManager.h"
 
 enum { RND_SCENE_MAX_LISTS = 32, RND_INVALID_LISTID = 0xffff };
 static const unsigned int RND_INVALID_OWNERID = -1;
@@ -79,10 +81,8 @@ struct TRndSceneLink
 	void* m_pData;
 	TRndSceneLink* m_pNext;
 	TRndSceneLinkType m_type;
-
 	TRndSceneLink() { m_pNext = 0; }
 };
-
 inline void TRndLinkManager::AddLink(TRndLink* link)
 {
 	ASSERTMSG(link, "There is no link!");
@@ -259,14 +259,14 @@ struct TRndScene {
 	struct TRndAgentInput {
 		unsigned int m_ownerID; /* +0x000 */
 		TRndAgent* m_pAgent; /* +0x004 */
-		enum { NUM_INPUT_LISTS = 1 };
+		enum { NUM_INPUT_LISTS = RND_THREAD_BUFFER_COUNT };
 		TRndSceneList m_inputList[NUM_INPUT_LISTS];
 		bool m_bClearZ[NUM_INPUT_LISTS];
 		bool m_bEnabled[NUM_INPUT_LISTS];
 		bool m_bPreviousEnabled;
 		TRndAgentInput(); // rndscene.cpp:43
 		~TRndAgentInput(); // rndscene.cpp:57
-	}; // sizeof 0x44
+	};
 private:
 	TRndScene();
 	~TRndScene();
@@ -440,7 +440,7 @@ inline void TRndSceneLinkPairManager::RemoveLink(TRndSceneLinkPair* link)
 
 
 
-inline bool TRndScene::IsListOwnedByThisThread(unsigned int group) // FUNCTION: SHH 0x110e2af0 // STUB: SHH360 0x8290bb08
+inline bool TRndScene::IsListOwnedByThisThread(unsigned int group) // FUNCTION: SHH 0x110e2af0 // FUNCTION: SHH360 0x8290bb08
 {
 	ASSERT((group<RND_SCENE_MAX_LISTS) || (group==RND_INVALID_LISTID));
 	if (group == RND_INVALID_LISTID)
@@ -456,18 +456,18 @@ inline TRndSceneList* TRndScene::GetSceneList(unsigned int group) // FUNCTION: S
 {
 	ASSERT(group<RND_SCENE_MAX_LISTS);
 	TRndAgentInput& agentInput = m_agentInput[group];
-	int threadIndex = 0;
-	TRndSceneList* pList = &agentInput.m_inputList[threadIndex];
+	int threadBufferIndex = RndThreadIndex();
+	TRndSceneList* pList = &agentInput.m_inputList[threadBufferIndex];
+#ifdef _XBOX
+
+
+
+
+
+	ASSERTMSG(((RndCurrentThreadID() == agentInput.m_ownerID) || (threadBufferIndex == RndOutBufferIndex)), "This list is not owned by the caller thread!");
+#endif
 	return pList;
 }
-
-
-
-
-
-
-
-
 
 inline TRndAgent* TRndScene::GetAgent(unsigned int group)
 {
@@ -494,8 +494,8 @@ inline TRndAgent* TRndScene::GetAgent(unsigned int group)
 inline void TRndScene::SetActive(unsigned short group, bool bIsActive) // FUNCTION: SHH 0x10197590 // STUB: SHH360 0x82298278
 {
 	ASSERT(group<RND_SCENE_MAX_LISTS);
-	m_agentInput[group].m_bPreviousEnabled = m_agentInput[group].m_bEnabled[0];
-	m_agentInput[group].m_bEnabled[0] = bIsActive;
+	m_agentInput[group].m_bPreviousEnabled = m_agentInput[group].m_bEnabled[RndThreadIndex()];
+	m_agentInput[group].m_bEnabled[RndThreadIndex()] = bIsActive;
 }
 
 #endif

@@ -72,7 +72,7 @@ private:
 		MAX_FOG_PARTICLES = 700,
 	};
 	struct TFogParticle {
-		TFogParticle() // FUNCTION: SHH 0x111826e0 // STUB: SHH360 0x8299c0b8
+		TFogParticle() // FUNCTION: SHH 0x111826e0 // FUNCTION: SHH360 0x8299c0b8
 		{
 			m_alpha = 0.0f;
 			m_visible = false;
