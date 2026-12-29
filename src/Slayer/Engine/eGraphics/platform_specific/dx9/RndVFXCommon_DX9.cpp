@@ -568,3 +568,9 @@ void TRndVFX::UnloadShaders() // FUNCTION: SHH 0x111743c0 // STUB: SHH360 0x8298
 
 }
 // FUNCTION: SHH360 0x82983860 static GetInternalTextureStageIndex
+
+// Xbox 360 inline and compiler-generated functions.
+// FUNCTION: SHH360 0x829833d8 static D3DTag_Index
+// FUNCTION: SHH360 0x82983438 static D3DTag_SamplerMask
+// FUNCTION: SHH360 0x82983468 static D3DDevice_SetSamplerState_AddressU_Inline
+// FUNCTION: SHH360 0x829837a8 static D3DDevice_SetVertexShaderConstantF

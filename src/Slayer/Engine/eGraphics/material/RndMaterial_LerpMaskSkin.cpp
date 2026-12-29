@@ -574,3 +574,11 @@ void TRndMaterial_LerpMaskSkin::Render(TRndRenderable* pRenderable) // FUNCTION:
 // FUNCTION: SHH 0x110ac150 static UnloadMaterialShaders // FUNCTION: SHH360 0x828d0ce8 static DeleteShaderLookupTables
 // FUNCTION: SHH 0x110adc60 static SetMaterialShaders // FUNCTION: SHH360 0x828d0de0 static EnableShaders
 // FUNCTION: SHH360 0x828d0cb0 static GetInternalTextureStageIndex
+
+// Xbox 360 inline and compiler-generated functions.
+// FUNCTION: SHH360 0x828d0820 static D3DTag_Index
+// FUNCTION: SHH360 0x828d0880 static D3DTag_SamplerMask
+// FUNCTION: SHH360 0x828d08b0 static D3DDevice_SetSamplerState_AddressU_Inline
+// FUNCTION: SHH360 0x828d0bf0 static D3DDevice_SetPixelShaderConstantF1
+// FUNCTION: SHH360 0x828d0c50 static D3DDevice_SetVertexShaderConstantF
+// FUNCTION: SHH360 0x828d0c80 static D3DDevice_SetPixelShaderConstantF

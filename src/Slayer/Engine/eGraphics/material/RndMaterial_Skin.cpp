@@ -240,3 +240,10 @@ void TRndMaterial_Skin::Render(TRndRenderable* pRenderable) // FUNCTION: SHH 0x1
 // FUNCTION: SHH 0x110d2060 static UnloadMaterialShaders // FUNCTION: SHH360 0x828fd6a8 static DeleteShaderLookupTables
 // FUNCTION: SHH 0x110d2b20 static SetMaterialShaders // FUNCTION: SHH360 0x828fd7a0 static EnableShaders
 // FUNCTION: SHH360 0x828fd670 static GetInternalTextureStageIndex
+
+// Xbox 360 inline and compiler-generated functions.
+// FUNCTION: SHH360 0x828fd240 static D3DTag_SamplerMask
+// FUNCTION: SHH360 0x828fd270 static D3DDevice_SetSamplerState_AddressU_Inline
+// FUNCTION: SHH360 0x828fd5b0 static D3DDevice_SetPixelShaderConstantF1
+// FUNCTION: SHH360 0x828fd610 static D3DDevice_SetVertexShaderConstantF
+// FUNCTION: SHH360 0x828fd640 static D3DDevice_SetPixelShaderConstantF

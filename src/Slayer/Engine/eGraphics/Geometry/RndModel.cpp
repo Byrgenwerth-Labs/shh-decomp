@@ -23,7 +23,7 @@ TRndModel::TRndModel() // FUNCTION: SHH 0x110505c0 // FUNCTION: SHH360 0x8287257
 	m_numCapsules = 0;
 	m_pCapsules = 0;
 	m_pLightmap = 0;
-// flags-x360: /D RND_HINT_INTERNAL
+// flags-x360: /D RND_HINT_INTERNAL /GS-
 	for (int i = 0; i < static_cast<int>(sizeof(m_worldTransform) / sizeof(m_worldTransform[0])); ++i)
 	{
 		m_worldTransform[i].Identity();
@@ -397,7 +397,7 @@ void TRndModel::SetReflectionPlane(TRndReflectionPlane* plane) // FUNCTION: SHH 
 
 }
 
-void TRndModel::SetNumMeshes(unsigned short numMeshes) // FUNCTION: SHH 0x11051770 // STUB: SHH360 0x8286e238
+void TRndModel::SetNumMeshes(unsigned short numMeshes) // FUNCTION: SHH 0x11051770 // FUNCTION: SHH360 0x8286e238
 {
 
 	ASSERTMSG(m_pMeshes==NULL, "Meshes already set for this model!!!It might cause memory leaking and mesh overwritten!!!");
@@ -675,7 +675,7 @@ unsigned char* TRndModel::ConvertIndexBufferFromTriStripToTriList(unsigned char*
 	return pNewIndexBufferData;
 }
 
-TRndModel* TRndModel::LoadFromArchiveMemoryImage(TArchive& archive, bool ignoreMaterials) // FUNCTION: SHH 0x11052160 // STUB: SHH360 0x82872730
+TRndModel* TRndModel::LoadFromArchiveMemoryImage(TArchive& archive, bool ignoreMaterials) // FUNCTION: SHH 0x11052160 // FUNCTION: SHH360 0x82872730
 {
 	enum { RND_MODEL_MEM_IMAGE_VERSION = 4 };
 	unsigned int archivePos = archive.Pos();
@@ -974,7 +974,7 @@ TRndModel* TRndModel::LoadFromArchiveMemoryImage(TArchive& archive, bool ignoreM
 
 
 
-void TRndModel::MemoryImagePostLoad(bool ignoreMaterials) // FUNCTION: SHH 0x11052d20 // STUB: SHH360 0x8286f8a8
+void TRndModel::MemoryImagePostLoad(bool ignoreMaterials) // FUNCTION: SHH 0x11052d20 // FUNCTION: SHH360 0x8286f8a8
 {
 	m_flags |= 0x80;
 	m_name = TIDString(m_pName);
@@ -1032,7 +1032,7 @@ void TRndModel::MemoryImagePostLoad(bool ignoreMaterials) // FUNCTION: SHH 0x110
 		SetAsProp();
 
 	if (m_numCapsules)
-		AddStateFlag(0x8000200, 0);
+		AddStateFlag(0x8000200, RndThreadIndex());
 
 	if (!ignoreMaterials)
 		TRndTextureProcedureManager::InstantiateTemplatesForModel(this);
@@ -1511,7 +1511,7 @@ void TRndModel::CreateFromTemplate(TResource<TRndModel>& pTemplateModel, char* p
 
 
 		m_flags |= pTemplateModel->m_flags;
-		int iThread = 1;
+		int iThread = RND_THREAD_BUFFER_COUNT;
 
 		while (iThread--)
 		{
@@ -1763,7 +1763,7 @@ const char* TRndModel::Resource_Stat(void* pData, int bytes, int iter, char* out
 
 
 
-void TRndModel::Resource_GetDependencies(TArchiveReadFile& archive, TArray<TFileDependency>& fileDependencies) // FUNCTION: SHH 0x110559d0 // STUB: SHH360 0x82873b70
+void TRndModel::Resource_GetDependencies(TArchiveReadFile& archive, TArray<TFileDependency>& fileDependencies) // FUNCTION: SHH 0x110559d0 // FUNCTION: SHH360 0x82873b70
 {
 	if (archive.IsFileEIFF())
 	{
@@ -1810,15 +1810,15 @@ void TRndModel::Resource_GetDependencies(TArchiveReadFile& archive, TArray<TFile
 
 
 
-void TRndDynamicRenderable::SetUpMatrix() const // FUNCTION: SHH 0x11055c00 // STUB: SHH360 0x8286d450
+void TRndDynamicRenderable::SetUpMatrix() const // FUNCTION: SHH 0x11055c00 // FUNCTION: SHH360 0x8286d450
 {
-	TRndCameraState::SetWorldMtx(m_worldTransform);
+	TRndCameraState::SetWorldMtx(&m_worldTransform[RndOutBufferIndex]);
 
 
 
 }
 
-bool TRndModel::AddToRenderList(unsigned int groupBitVector, unsigned int addPerFrame) // FUNCTION: SHH 0x11055c70 // STUB: SHH360 0x8286d4d0
+bool TRndModel::AddToRenderList(unsigned int groupBitVector, unsigned int addPerFrame) // FUNCTION: SHH 0x11055c70 // FUNCTION: SHH360 0x8286d4d0
 {
 	TRndSceneList* pList = TRndScene::GetSceneList(groupBitVector);
 	if (pList)
@@ -1925,7 +1925,7 @@ void TRndModel::SkinPoint(const TRndBoneData* pBoneData, const unsigned int* pBo
 }
 
 
-void TRndModel::SkinCapsules() // FUNCTION: SHH 0x11056080 // STUB: SHH360 0x8286ea90
+void TRndModel::SkinCapsules() // FUNCTION: SHH 0x11056080 // FUNCTION: SHH360 0x8286ea90
 {
 	if (!m_numCapsules)
 		return;
@@ -1949,7 +1949,7 @@ void TRndModel::SkinCapsules() // FUNCTION: SHH 0x11056080 // STUB: SHH360 0x828
 	{
 		for (unsigned int i = 0; i < m_numCapsules; ++i)
 		{
-			const TMatrix4& worldTransform = m_worldTransform[0];
+			const TMatrix4& worldTransform = m_worldTransform[RndThreadIndex()];
 			TRndCapsule* pCapsule = &m_pCapsules[i];
 
 			pCapsule->m_previousSkinnedCenter[0] = pCapsule->m_skinnedCenter[0];
@@ -1999,7 +1999,7 @@ void TRndModel::Update() // FUNCTION: SHH 0x11056450 // STUB: SHH360 0x8286ed00
 {
 	if (m_numMeshes)
 	{
-		TMatrix4& worldMtx = m_worldTransform[0];
+		TMatrix4& worldMtx = m_worldTransform[RndThreadIndex()];
 		TVector modelScale;
 		worldMtx.Get_Matrix3()->RetrieveScale(&modelScale);
 		float maxAxisScale = MathMax(MathMax(modelScale.x, modelScale.y), modelScale.z);
@@ -2074,7 +2074,7 @@ void TRndModel::ProcessPSDs() // FUNCTION: SHH 0x110569a0 // STUB: SHH360 0x8287
 	if (!ArePSDsEnabled())
 		return;
 
-	const unsigned int threadIdx = 0;
+	const unsigned int threadIdx = RndThreadIndex();
 	float* pWeights = m_pBlendShapeData->GetBlendShapeWeights();
 	float* pAngles = m_pPSDData->m_pDriverBoneAngles[threadIdx];
 
@@ -2136,9 +2136,9 @@ void TRndModel::SetAsCharacter() // FUNCTION: SHH 0x11056d80 // FUNCTION: SHH360
 
 
 
-void TRndModel::AddVisualHintToMaterial(const TResource<TRndMaterial>& pMaterial, TRndVisualHint* pHint) // FUNCTION: SHH 0x11056e10 // STUB: SHH360 0x82871de0
+void TRndModel::AddVisualHintToMaterial(const TResource<TRndMaterial>& pMaterial, TRndVisualHint* pHint) // FUNCTION: SHH 0x11056e10 // FUNCTION: SHH360 0x82871de0
 {
-	const unsigned int threadIdx = 0;
+	const unsigned int threadIdx = RndThreadIndex();
 	m_stateFlags += HAS_VISUAL_HINTS;
 	if (pMaterial.IsPtrValid())
 	{
@@ -2187,11 +2187,11 @@ void TRndModel::AddVisualHintToMaterial(const TResource<TRndMaterial>& pMaterial
 
 
 
-void TRndModel::RemoveVisualHintFromMaterial(const TResource<TRndMaterial>& pMaterial, eRndVisualHintType hintType) // FUNCTION: SHH 0x11056f90 // STUB: SHH360 0x8286ef90
+void TRndModel::RemoveVisualHintFromMaterial(const TResource<TRndMaterial>& pMaterial, eRndVisualHintType hintType) // FUNCTION: SHH 0x11056f90 // FUNCTION: SHH360 0x8286ef90
 {
 	unsigned short numMeshes = m_numMeshes;
 	TRndMeshStatic* pMesh = m_pMeshes;
-	const unsigned int threadIdx = 0;
+	const unsigned int threadIdx = RndThreadIndex();
 	while (numMeshes--)
 	{
 		TResource<TRndMaterial>* ppMaterials = pMesh->m_pMaterials;
@@ -2234,7 +2234,7 @@ void TRndModel::MapUnloadCleanup() // FUNCTION: SHH 0x11057120 // STUB: SHH360 0
 	enum { NUM_VISUAL_HINT_MANAGERS = sizeof(m_visualHints) / sizeof(m_visualHints[0]) };
 	unsigned short numMeshes = m_numMeshes;
 	TRndMeshStatic* pMesh = m_pMeshes;
-	const unsigned int threadIdx = 0; // The PC build keeps this initialization while clearing every visual-hint slot.
+	const unsigned int threadIdx = RndThreadIndex(); // The PC build keeps this initialization while clearing every visual-hint slot.
 
 
 	while (numMeshes--)
@@ -2263,20 +2263,23 @@ void TRndModel::MarkForDeletion() // FUNCTION: SHH 0x110571f0 // FUNCTION: SHH36
 }
 
 
-inline unsigned int CalcLODBit(float inputScale, float& blendScale) // FUNCTION: SHH 0x11059790 // STUB: SHH360 0x8286da08
+RND_FORCEINLINE unsigned int CalcLODBit(float inputScale, float& blendScale) // FUNCTION: SHH 0x11059790 // FUNCTION: SHH360 0x8286da08
 {
 	union
 	{
 		float scale;
 		unsigned int bits;
 	};
-
 	scale = inputScale;
 	unsigned int exponent = bits >> 23;
 	if (exponent < 127)
 	{
 		if (scale >= 0.25)
+#ifdef _XBOX
+			blendScale = 1.0f - (scale - 0.25f) / 0.75f;
+#else
 			blendScale = 1.0 - (scale - 0.25) / 0.75;
+#endif
 		else
 			blendScale = 1.0f;
 		return 1;
@@ -2286,16 +2289,13 @@ inline unsigned int CalcLODBit(float inputScale, float& blendScale) // FUNCTION:
 	if (exponent >= 133)
 		return 128;
 	return 1 << (exponent - 126);
-
-
-
 }
 
-inline float CalcLODScale(TRndStaticRenderable* pRenderable, const TMatrix4& camMtx, const float yProj) // FUNCTION: SHH 0x11059860 // STUB: SHH360 0x8286f368
+RND_FORCEINLINE float CalcLODScale(TRndStaticRenderable* pRenderable, const TMatrix4& camMtx, const float yProj) // FUNCTION: SHH 0x11059860 // FUNCTION: SHH360 0x8286f368
 {
 	if (pRenderable->m_lodBitField != static_cast<unsigned int>(-1))
 	{
-		const TBoundSphere& sphere = pRenderable->m_boundSphere[0];
+		const TBoundSphere& sphere = pRenderable->m_boundSphere[RndOutBufferIndex];
 		TVector center = sphere.GetCenter();
 		TVector transformedCenter = camMtx * center;
 
@@ -2467,7 +2467,7 @@ void TRndModel::SynchronizeForMultiThreading() // FUNCTION: SHH 0x11057390 // ST
 
 
 
-void TRndModel::ClearTemporaryFlags() // FUNCTION: SHH 0x110573a0 // STUB: SHH360 0x82872490
+void TRndModel::ClearTemporaryFlags() // FUNCTION: SHH 0x110573a0 // FUNCTION: SHH360 0x82872490
 {
 	enum { TEMPORARY_STATE_FLAGS = 0x3 };
 	ClearFlags(0, TEMPORARY_STATE_FLAGS);
@@ -2536,7 +2536,7 @@ void TRndModel::AddAndRemoveStateFlag(unsigned int addFlag, unsigned int removeF
 
 }
 
-void TRndModel::VisualHint_Light(const TRndLight* pLight, TRndProjectorLightShaderConstants* pProjectorConstants) // FUNCTION: SHH 0x110576c0 // STUB: SHH360 0x8286dae8
+void TRndModel::VisualHint_Light(const TRndLight* pLight, TRndProjectorLightShaderConstants* pProjectorConstants) // FUNCTION: SHH 0x110576c0 // FUNCTION: SHH360 0x8286dae8
 {
 	TRndSMData eyeMask(0);
 	eyeMask.SetBit(127);

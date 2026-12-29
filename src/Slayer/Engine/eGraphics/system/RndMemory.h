@@ -332,7 +332,7 @@ template <class T> inline bool TRndStructPool<T>::IsValid() { return m_pStack !=
 
 
 template <class T>
-inline T* TRndStructPool<T>::New()
+RND_FORCEINLINE T* TRndStructPool<T>::New()
 {
 	if (m_pFree)
 	{
@@ -380,7 +380,7 @@ inline T* TRndStructPool<T>::Alloc()
 
 
 
-template <class T> inline void TRndStructPool<T>::Delete(T* pData)
+template <class T> RND_FORCEINLINE void TRndStructPool<T>::Delete(T* pData)
 {
 	if (pData && m_pStack) {
 		TRndElement* pElement = reinterpret_cast<TRndElement*>(pData);
@@ -423,7 +423,7 @@ extern bool g_ShuttingDown;
 #endif
 
 template <class T>
-inline void TRndStructPool<T>::Free(T* pData)
+RND_FORCEINLINE void TRndStructPool<T>::Free(T* pData)
 {
 	if (pData && m_pStack)
 	{

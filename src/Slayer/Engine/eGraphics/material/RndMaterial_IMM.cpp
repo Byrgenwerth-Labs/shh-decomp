@@ -249,3 +249,10 @@ void TRndMaterial_IMM::Render(TRndRenderable* pRenderable) // FUNCTION: SHH 0x11
 // Xbox 360 inline and compiler-generated functions.
 // FUNCTION: SHH360 0x828c01d8 ??0TRndImmVertexShaderBatch@@QAA@XZ
 // FUNCTION: SHH360 0x828c01a0 static GetInternalTextureStageIndex
+
+// FUNCTION: SHH360 0x828bfd10 static D3DTag_Index
+// FUNCTION: SHH360 0x828bfd70 static D3DTag_SamplerMask
+// FUNCTION: SHH360 0x828bfda0 static D3DDevice_SetSamplerState_AddressU_Inline
+// FUNCTION: SHH360 0x828c00e0 static D3DDevice_SetPixelShaderConstantF1
+// FUNCTION: SHH360 0x828c0140 static D3DDevice_SetVertexShaderConstantF
+// FUNCTION: SHH360 0x828c0170 static D3DDevice_SetPixelShaderConstantF

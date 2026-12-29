@@ -452,7 +452,7 @@ inline bool TRndScene::IsListOwnedByThisThread(unsigned int group) // FUNCTION: 
 
 
 
-inline TRndSceneList* TRndScene::GetSceneList(unsigned int group) // FUNCTION: SHH 0x107d6080 // FUNCTION: SHH360 0x827072d0
+RND_FORCEINLINE TRndSceneList* TRndScene::GetSceneList(unsigned int group) // FUNCTION: SHH 0x107d6080 // FUNCTION: SHH360 0x827072d0
 {
 	ASSERT(group<RND_SCENE_MAX_LISTS);
 	TRndAgentInput& agentInput = m_agentInput[group];

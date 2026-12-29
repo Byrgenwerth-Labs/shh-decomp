@@ -19,7 +19,7 @@ struct TRndRadianceColour
 		unsigned short m_ushort;
 	};
 	void SetColor(float r, float g, float b);
-	void SetColor(unsigned short col) { m_ushort = col; }
+	void SetColor(unsigned short col);
 	TRndRadianceColour() {}
 	TRndRadianceColour(float r, float g, float b) { SetColor(r, g, b); }
 	TRndRadianceColour(const TRndRadianceColour&, const TRndRadianceColour&, const float);
@@ -50,8 +50,6 @@ public:
 	static const TVector4* GetVectors() { return s_normals; } // FUNCTION: SHH360 0x82919df0 ?GetVectors@TRndRadianceNode@@SAPBUTVector4@@XZ
 };
 
-struct TRndRadianceColour;
-struct TRndColor;
 struct TRndRadianceColourHiRes
 {
 	float m_r;
@@ -66,8 +64,6 @@ struct TRndRadianceColourHiRes
 	const TRndColor GetRGB();
 };
 
-struct TRndColor;
-struct TRndRadianceNode;
 struct TRndRadianceNodeHiRes
 {
 	TRndRadianceColourHiRes m_light[6];
@@ -81,9 +77,13 @@ struct TRndRadianceNodeHiRes
 	TRndRadianceNodeHiRes& operator/=(const float val);
 };
 
-struct TRndNodeCoord;
-struct TRndRadianceNode;
-struct TRndRadianceNodeHiRes;
+#ifdef _XBOX
+#define RADIANCE_UNIT 1.0f
+#define RADIANCE_MAX_COMPONENT 31.0f
+#else
+#define RADIANCE_UNIT 1.0
+#define RADIANCE_MAX_COMPONENT 31.0
+#endif
 struct TArchive;
 struct TRndRadiance
 {
@@ -103,30 +103,30 @@ struct TRndRadiance
 	void LoadFromArchive(TArchive& archive);
 };
 
-inline void TRndRadianceColour::SetColor(float r, float g, float b) // FUNCTION: SHH 0x110f2da0 // STUB: SHH360 0x82919968
+inline void TRndRadianceColour::SetColor(float r, float g, float b) // FUNCTION: SHH 0x110f2da0 // FUNCTION: SHH360 0x82919968
 {
-	m_r = static_cast<unsigned char>(r >= 1.0 ? 31.0 : r * 31.0);
-	m_g = static_cast<unsigned char>(g >= 1.0 ? 31.0 : g * 31.0);
-	m_b = static_cast<unsigned char>(b >= 1.0 ? 31.0 : b * 31.0);
+	m_r = static_cast<unsigned char>(r >= RADIANCE_UNIT ? RADIANCE_MAX_COMPONENT : r * RADIANCE_MAX_COMPONENT);
+	m_g = static_cast<unsigned char>(g >= RADIANCE_UNIT ? RADIANCE_MAX_COMPONENT : g * RADIANCE_MAX_COMPONENT);
+	m_b = static_cast<unsigned char>(b >= RADIANCE_UNIT ? RADIANCE_MAX_COMPONENT : b * RADIANCE_MAX_COMPONENT);
 }
 
-inline TRndRadianceNode::TRndRadianceNode(const TRndColor& col) // FUNCTION: SHH 0x110f3050 // STUB: SHH360 0x82919ab0
+inline TRndRadianceNode::TRndRadianceNode(const TRndColor& col) // FUNCTION: SHH 0x110f3050 // FUNCTION: SHH360 0x82919ab0
 {
 	for (unsigned int i = 0; i < 6; ++i)
 		m_light[i] = TRndRadianceColour(col.r, col.g, col.b);
 }
 
-
-
-
-
-
-
-
-
-
-
-
+inline void TRndRadianceColour::SetColor(unsigned short col)
+{
+#ifdef _XBOX
+	m_r = static_cast<unsigned char>(col);
+	m_g = static_cast<unsigned char>(col >> 5);
+	m_b = static_cast<unsigned char>(col >> 10);
+	m_bit = static_cast<unsigned char>(col >> 15);
+#else
+	m_ushort = col;
+#endif
+}
 
 
 
@@ -140,11 +140,11 @@ inline TRndRadianceColourHiRes::TRndRadianceColourHiRes() // FUNCTION: SHH 0x110
 
 
 
-inline TRndRadianceColourHiRes::TRndRadianceColourHiRes(const TRndRadianceColour& col) // FUNCTION: SHH 0x110f2a30 // STUB: SHH360 0x82919e18
+inline TRndRadianceColourHiRes::TRndRadianceColourHiRes(const TRndRadianceColour& col) // FUNCTION: SHH 0x110f2a30 // FUNCTION: SHH360 0x82919e18
 {
-	m_r = static_cast<float>(col.m_r) / 31.0;
-	m_g = static_cast<float>(col.m_g) / 31.0;
-	m_b = static_cast<float>(col.m_b) / 31.0;
+	m_r = static_cast<float>(col.m_r) / RADIANCE_MAX_COMPONENT;
+	m_g = static_cast<float>(col.m_g) / RADIANCE_MAX_COMPONENT;
+	m_b = static_cast<float>(col.m_b) / RADIANCE_MAX_COMPONENT;
 }
 
 inline TRndRadianceColourHiRes::TRndRadianceColourHiRes(const TRndRadianceColourHiRes& col1, const TRndRadianceColourHiRes& col2, const float weight) // FUNCTION: SHH 0x110f2be0 // FUNCTION: SHH360 0x82919e90
@@ -154,8 +154,8 @@ inline TRndRadianceColourHiRes::TRndRadianceColourHiRes(const TRndRadianceColour
 	m_b = (col2.m_b - col1.m_b) * weight + col1.m_b;
 }
 
-
-
+#undef RADIANCE_UNIT
+#undef RADIANCE_MAX_COMPONENT
 
 inline void TRndRadianceColourHiRes::operator*=(const float scale) // FUNCTION: SHH 0x110f2870 // FUNCTION: SHH360 0x82919ed0
 {
@@ -245,9 +245,13 @@ inline TRndRadianceNodeHiRes& TRndRadianceNodeHiRes::operator+=(const TRndRadian
 
 
 
-inline TRndRadianceNodeHiRes& TRndRadianceNodeHiRes::operator/=(const float val) // FUNCTION: SHH 0x110f27d0 // STUB: SHH360 0x8291a1c8
+inline TRndRadianceNodeHiRes& TRndRadianceNodeHiRes::operator/=(const float val) // FUNCTION: SHH 0x110f27d0 // FUNCTION: SHH360 0x8291a1c8
 {
+#ifdef _XBOX
+	float scale = 1.0f / val;
+#else
 	float scale = 1.0 / val;
+#endif
 	m_sunLightAmount *= scale;
 	for (unsigned int j = 0; j < 6; ++j)
 		m_light[j] *= scale;
@@ -255,26 +259,22 @@ inline TRndRadianceNodeHiRes& TRndRadianceNodeHiRes::operator/=(const float val)
 }
 
 
-
-
-
-
-inline TRndRadianceNodeHiRes& TRndRadianceNodeHiRes::operator=(const TRndRadianceNode& node) // FUNCTION: SHH 0x110f28f0 // STUB: SHH360 0x8291a2c0
+inline TRndRadianceNodeHiRes& TRndRadianceNodeHiRes::operator=(const TRndRadianceNode& node) // FUNCTION: SHH 0x110f28f0 // FUNCTION: SHH360 0x8291a2c0
 {
 	unsigned char sunlight = node.m_light[1].m_bit;
 	sunlight |= node.m_light[2].m_bit << 1;
 	sunlight |= node.m_light[3].m_bit << 2;
 	sunlight |= node.m_light[4].m_bit << 3;
 	sunlight |= node.m_light[5].m_bit << 4;
+#ifdef _XBOX
+	m_sunLightAmount = static_cast<float>(sunlight) / 31.0f;
+#else
 	m_sunLightAmount = static_cast<float>(sunlight) / 31.0;
+#endif
 	for (unsigned int i = 0; i < 6; ++i)
 		m_light[i] = TRndRadianceColourHiRes(node.m_light[i]);
 	return *this;
 }
-
-
-
-
 
 
 

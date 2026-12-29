@@ -895,3 +895,9 @@ void TRndRenderable::PatchReflectionPlanePointer() // FUNCTION: SHH 0x11126a30 /
 
 // FUNCTION: SHH 0x11127580
 // FUNCTION: SHH360 0x82944b90 static GetInternalTextureStageIndex
+
+// Xbox 360 inline and compiler-generated functions.
+// FUNCTION: SHH360 0x82944620 static D3DTag_Index
+// FUNCTION: SHH360 0x82944680 static D3DTag_SamplerMask
+// FUNCTION: SHH360 0x829446b0 static D3DDevice_SetSamplerState_AddressU_Inline
+// FUNCTION: SHH360 0x829449f0 static D3DDevice_SetPixelShaderConstantF

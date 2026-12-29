@@ -617,3 +617,6 @@ void TRndRadianceAgent::Execute() // FUNCTION: SHH 0x111232b0 // STUB: SHH360 0x
 // FUNCTION: SHH360 0x829430c8 ??3TRndElement@?$TRndStructPool@UTRndTexture@@@@SAXPAX@Z
 // FUNCTION: SHH360 0x82943140 ??_GTRndElement@?$TRndStructPool@UTRndTexture@@@@QAAPAXI@Z
 // FUNCTION: SHH360 0x82943618 ??1?$TRndStructPool@UTRndTexture@@@@QAA@XZ
+
+// FUNCTION: SHH360 0x83194fb0 static ??__Es_radianceTexturePool@@YAXXZ
+// FUNCTION: SHH360 0x832dfe78 static ??__Fs_radianceTexturePool@@YAXXZ

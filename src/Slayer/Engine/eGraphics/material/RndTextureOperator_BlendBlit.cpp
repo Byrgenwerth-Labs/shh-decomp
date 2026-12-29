@@ -395,3 +395,8 @@ void TRndTextureOperator_BlendBlit::Execute() // FUNCTION: SHH 0x11074320 // STU
 // FUNCTION: SHH360 0x8288c1e0 ??0TRndTextureProcedureDataList@@QAA@XZ
 // FUNCTION: SHH360 0x8288c258 ??0TRndTextureOperator@@QAA@XZ
 // FUNCTION: SHH360 0x82889cb0 static GetInternalTextureStageIndex
+
+// FUNCTION: SHH360 0x828893e8 static D3DTag_Index
+// FUNCTION: SHH360 0x82889448 static D3DTag_SamplerMask
+// FUNCTION: SHH360 0x82889478 static D3DDevice_SetSamplerState_AddressU_Inline
+// FUNCTION: SHH360 0x828897b8 static D3DDevice_SetPixelShaderConstantF

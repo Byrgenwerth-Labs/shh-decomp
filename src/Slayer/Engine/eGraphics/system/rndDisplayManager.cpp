@@ -28,7 +28,7 @@ bool TRndDisplayManager::s_bRequestedBlurredBackBufferBands[1];
 bool TRndDisplayManager::s_bBlurredBandsDirty = true;
 bool TRndDisplayManager::s_bBlurredBandsInitialized;
 bool TRndDisplayManager::s_useLightmaps = true;
-
+// flags-x360: /GS-
 TRndTexture* TRndDisplayManager::m_pDefaultBackBuffer;
 TRndTexture* TRndDisplayManager::m_pDefaultDepthBuffer;
 TRndTexture* TRndDisplayManager::m_pDefaultFrontBuffer;
@@ -87,7 +87,7 @@ TRndDisplayManager::~TRndDisplayManager() // FUNCTION: SHH 0x1114c0b0 // FUNCTIO
 }
 
 
-void TRndDisplayManager::InitDefaultCameras() // FUNCTION: SHH 0x1114c0e0 // STUB: SHH360 0x829696c0
+void TRndDisplayManager::InitDefaultCameras() // FUNCTION: SHH 0x1114c0e0 // FUNCTION: SHH360 0x829696c0
 {
 	float screenWidth, screenHeight;
 	TRndDeviceManager::GetDisplayResolution(screenWidth, screenHeight, 0);
@@ -590,7 +590,7 @@ void TRndDisplayManager::Present() // FUNCTION: SHH 0x1114d280 // STUB: SHH360 0
 
 
 
-bool TRndDisplayManager::SaveTGAToFile(unsigned char* pImage, unsigned int width, unsigned int height, const TFileName& name) // FUNCTION: SHH 0x1114d3e0 // STUB: SHH360 0x82969cf8
+bool TRndDisplayManager::SaveTGAToFile(unsigned char* pImage, unsigned int width, unsigned int height, const TFileName& name) // FUNCTION: SHH 0x1114d3e0 // FUNCTION: SHH360 0x82969cf8
 {
 	struct TGA_HEADER
 	{
@@ -810,3 +810,12 @@ void TRndDisplayManager::SetLightmappingEnabled(bool enabled) // FUNCTION: SHH 0
 void TRndDisplayManager::OnMapUnload() // FUNCTION: SHH 0x1114dcb0 // FUNCTION: SHH360 0x8296a090
 {
 }
+
+// Xbox 360 inline and compiler-generated functions.
+// FUNCTION: SHH360 0x829691f0 static D3DTag_Index
+// FUNCTION: SHH360 0x82969250 static D3DTag_SamplerMask
+// FUNCTION: SHH360 0x82969280 static D3DDevice_SetSamplerState_AddressU_Inline
+// FUNCTION: SHH360 0x829695c0 static D3DDevice_SetPixelShaderConstantF
+// FUNCTION: SHH360 0x83195308 static ??__E?s_default2DCamera@TRndDisplayManager@@0UTRndCamera@@A@@YAXXZ
+// FUNCTION: SHH360 0x83195340 static ??__E?s_defaultScreenFXCamera@TRndDisplayManager@@0UTRndCamera@@A@@YAXXZ
+// FUNCTION: SHH360 0x832e0030 static ??__F?s_defaultScreenFXCamera@TRndDisplayManager@@0UTRndCamera@@A@@YAXXZ

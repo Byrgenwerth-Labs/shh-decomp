@@ -16,11 +16,11 @@ static bool s_bIgnoreZBuffer;
 #define Int(value) static_cast<int>(value)
 #include "../Geometry/RndIMM.h"
 #include "RndPrimitives.h"
-
-
-
-
-
+#ifdef _XBOX
+static const float LINE_WIDTH_DIVISOR = 2.0f;
+#else
+static const double LINE_WIDTH_DIVISOR = 2.0;
+#endif
 
 
 
@@ -28,12 +28,12 @@ static bool s_bIgnoreZBuffer;
 
 namespace TRnd2DPrim
 {
-static inline void SetLine(const TVector2& p0, const TVector2& p1, float Width, TColor color, float depth) // FUNCTION: SHH 0x10fd4000 static TRnd2DPrim::SetLine
+static inline void SetLine(const TVector2& p0, const TVector2& p1, float Width, TColor color, float depth) // FUNCTION: SHH 0x10fd4000 static TRnd2DPrim::SetLine // FUNCTION: SHH360 0x8280a5b8 static TRnd2DPrim::SetLine
 {
 	TVector2 tmp; tmp = p1 - p0;
 	TVector2 vW(tmp.y, -tmp.x);
 	vW.Normalize();
-	tmp = vW * (-Width / 2.0);
+	tmp = vW * (-Width / LINE_WIDTH_DIVISOR);
 	tmp += p0;
 	TRndImmStreamAPI* pVtx = TRndImm::GetCurrentStream();
 
@@ -41,19 +41,19 @@ static inline void SetLine(const TVector2& p0, const TVector2& p1, float Width, 
 	pVtx->SetPosition(tmp.x, tmp.y, depth);
 	pVtx->Next();
 
-	tmp = vW * (Width / 2.0);
+	tmp = vW * (Width / LINE_WIDTH_DIVISOR);
 	tmp += p0;
 	pVtx->SetColor(color);
 	pVtx->SetPosition(tmp.x, tmp.y, depth);
 	pVtx->Next();
 
-	tmp = vW * (-Width / 2.0);
+	tmp = vW * (-Width / LINE_WIDTH_DIVISOR);
 	tmp += p1;
 	pVtx->SetColor(color);
 	pVtx->SetPosition(tmp.x, tmp.y, depth);
 	pVtx->Next();
 
-	tmp = vW * (Width / 2.0);
+	tmp = vW * (Width / LINE_WIDTH_DIVISOR);
 	tmp += p1;
 	pVtx->SetColor(color);
 	pVtx->SetPosition(tmp.x, tmp.y, depth);
@@ -365,3 +365,6 @@ void TRnd2DPrim::Polygon(TArray<TVector2>& dPoint, const TColor& color, float de
 		TRndImm::End();
 	}
 }
+
+// Xbox 360 inline and compiler-generated functions.
+// FUNCTION: SHH360 0x8280a550 ?GetCurrentStream@TRndImm@@SAPAUTRndImmStreamAPI@@XZ

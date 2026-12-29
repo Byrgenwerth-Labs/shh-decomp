@@ -202,3 +202,6 @@ void TRndVFXLink::Free() // FUNCTION: SHH 0x111607f0 // FUNCTION: SHH360 0x8297f
 
 // Xbox 360 inline and compiler-generated functions.
 // FUNCTION: SHH360 0x8297f6d0 ??0TRndVFXLink@@IAA@XZ
+
+// FUNCTION: SHH360 0x83195590 static ??__Es_vfxListCriticalSection@@YAXXZ
+// FUNCTION: SHH360 0x832e00b8 static ??__Fs_vfxListCriticalSection@@YAXXZ

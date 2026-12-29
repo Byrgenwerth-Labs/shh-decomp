@@ -528,3 +528,6 @@ inline TRndTextureProcedureList::TRndTextureProcedureList() : m_ReferenceCount(0
 // FUNCTION: SHH360 0x828885c0 ?Reserve@?$TArray@UAssociation@TRndTextureProcedureManager@@@@QAAXH@Z
 // FUNCTION: SHH360 0x828886b8 ?Push@?$TArray@UAssociation@TRndTextureProcedureManager@@@@QAAXABUAssociation@TRndTextureProcedureManager@@@Z
 // FUNCTION: SHH360 0x828886c0 ?Reserve@?$TArray@UProcedureListTemplate@TRndTextureProcedureManager@@@@QAAXH@Z
+
+// FUNCTION: SHH360 0x831944f0 static ??__E?s_Instance@TRndTextureProcedureManager@@0V1@A@@YAXXZ
+// FUNCTION: SHH360 0x832dfb18 static ??__F?s_Instance@TRndTextureProcedureManager@@0V1@A@@YAXXZ

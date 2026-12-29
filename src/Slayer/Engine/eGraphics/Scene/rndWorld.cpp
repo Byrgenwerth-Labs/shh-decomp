@@ -15,9 +15,9 @@
 #include "../../../StdGlobal/StdGlobalStream.h"
 #include "../../../Standard/StdDynArray.hpp"
 TResource<TRndWorld> TRndWorld::s_world; // GLOBAL: SHH 0x11e0da90
+// flags-x360: /GS-
 
-
-TRndWorld::TRndWorld() // FUNCTION: SHH 0x110ff750 // STUB: SHH360 0x82928240
+TRndWorld::TRndWorld() // FUNCTION: SHH 0x110ff750 // FUNCTION: SHH360 0x82928240
 {
 	m_nSectors = 0;
 	m_sectors = 0;
@@ -49,7 +49,7 @@ TRndWorld::~TRndWorld() // FUNCTION: SHH 0x110ff850 // FUNCTION: SHH360 0x829283
 
 
 
-void* TRndWorld::Resource_Load(TArchive& archive, int archiveLength, const TFileName& filename, void* pExtendedData) // FUNCTION: SHH 0x110ff990 // STUB: SHH360 0x82928448
+void* TRndWorld::Resource_Load(TArchive& archive, int archiveLength, const TFileName& filename, void* pExtendedData) // FUNCTION: SHH 0x110ff990 // FUNCTION: SHH360 0x82928448
 {
 	Mem_PushCategory("World", MEMORYGROUP_ENVIRONMENT_ART);
 	TRndWorld* pWorld = new TRndWorld;
@@ -203,7 +203,7 @@ void* TRndWorld::Resource_Load(TArchive& archive, int archiveLength, const TFile
 
 
 
-void TRndWorld::Resource_Init(void* pData) // FUNCTION: SHH 0x110ffdd0 // STUB: SHH360 0x82924f78
+void TRndWorld::Resource_Init(void* pData) // FUNCTION: SHH 0x110ffdd0 // FUNCTION: SHH360 0x82924f78
 {
 	TRndWorld* pWorld = static_cast<TRndWorld*>(pData);
 	pWorld->m_nSectors = pWorld->m_sectorNames.Length();
@@ -256,7 +256,7 @@ void TRndWorld::Resource_Unload(void* pData) // FUNCTION: SHH 0x11100510 // FUNC
 		TRndDeviceManager::AddDeadRenderable(pWorld);
 	s_world.m_pResBase = 0;
 }
-void TRndWorld::Resource_GetDependencies(TArchiveReadFile& archive, TArray<TFileDependency>& fileDependencies) // FUNCTION: SHH 0x11100540 // STUB: SHH360 0x82928bd0
+void TRndWorld::Resource_GetDependencies(TArchiveReadFile& archive, TArray<TFileDependency>& fileDependencies) // FUNCTION: SHH 0x11100540 // FUNCTION: SHH360 0x82928bd0
 {
 	if (archive.IsFileEIFF())
 	{

@@ -73,7 +73,7 @@ void TRndMovieFile::Resource_Unload(void* pData) // FUNCTION: SHH 0x1117a3e0 // 
 		delete static_cast<TRndMovieFile*>(pData);
 	}
 }
-void TRndPlaybackInterface::CreateMoviePlaybackQuadAndMaterial() // FUNCTION: SHH 0x1117a430 // STUB: SHH360 0x82998f08
+void TRndPlaybackInterface::CreateMoviePlaybackQuadAndMaterial() // FUNCTION: SHH 0x1117a430 // FUNCTION: SHH360 0x82998f08
 {
 	if (!m_pFullscreenMovieMaterial)
 	{

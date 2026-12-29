@@ -23,7 +23,7 @@ namespace
 	private:
 		TArray<TRndFont::TUnicodeMap*> m_maps;
 	};
-// flags-x360: /D RND_HINT_INTERNAL
+// flags-x360: /D RND_HINT_INTERNAL /GS-
 	// GLOBAL: SHH 0x11dfc7dc
 	TUnicodeMapFactory* gpUnicodeMapFactory;
 
@@ -339,7 +339,7 @@ TRndFont::~TRndFont() // FUNCTION: SHH 0x10fdcbb0 // FUNCTION: SHH360 0x8281f2e0
 
 
 
-inline void TRndFont::CreateFontMaterial() // FUNCTION: SHH 0x10fdf830 // STUB: SHH360 0x8281c520
+inline void TRndFont::CreateFontMaterial() // FUNCTION: SHH 0x10fdf830 // FUNCTION: SHH360 0x8281c520
 {
 	if (!s_pMaterial.IsPtrValid())
 	{
@@ -666,7 +666,7 @@ namespace
 }
 
 template <class T>
-inline bool TRndFont::RenderString(const TVector2& position, const T* string, const TColor& color, float scaleX, float scaleY, int nChars, eRndCoordSystem coordSystem, int renderList) // FUNCTION: SHH 0x10fe1300 // FUNCTION: SHH 0x10fe1b70 // FUNCTION: SHH360 0x8281f618 // FUNCTION: SHH360 0x82820288
+RND_FORCEINLINE bool TRndFont::RenderString(const TVector2& position, const T* string, const TColor& color, float scaleX, float scaleY, int nChars, eRndCoordSystem coordSystem, int renderList) // FUNCTION: SHH 0x10fe1300 // FUNCTION: SHH 0x10fe1b70 // FUNCTION: SHH360 0x8281f618 // FUNCTION: SHH360 0x82820288
 {
 	// Static font drawing can dispatch through a null current font.
 	if (!this)
@@ -759,13 +759,13 @@ inline bool TRndFont::RenderString(const TVector2& position, const T* string, co
 
 
 
-bool TRndFont::DrawString(float x, float y, const unsigned short* string, const TColor& color, float scaleX, float scaleY, int nChars, int renderList) // FUNCTION: SHH 0x10fde0c0 // STUB: SHH360 0x82821058
+bool TRndFont::DrawString(float x, float y, const unsigned short* string, const TColor& color, float scaleX, float scaleY, int nChars, int renderList) // FUNCTION: SHH 0x10fde0c0 // FUNCTION: SHH360 0x82821058
 {
 	return s_currentFont->RenderString(TVector2(x, y), string, color, scaleX, scaleY, nChars, RND2DCOORD_VIRTUAL, renderList);
 }
 
 
-bool TRndFont::DrawStringList(float x, float y, int yDelta, const unsigned short** string, int nString, TColor color, float scaleX, float scaleY, int nChars, int renderList) // FUNCTION: SHH 0x10fde110 // STUB: SHH360 0x82821cc8
+bool TRndFont::DrawStringList(float x, float y, int yDelta, const unsigned short** string, int nString, TColor color, float scaleX, float scaleY, int nChars, int renderList) // FUNCTION: SHH 0x10fde110 // FUNCTION: SHH360 0x82821cc8
 {
 	for (int i = 0; i < nString; ++i)
 	{
@@ -776,13 +776,13 @@ bool TRndFont::DrawStringList(float x, float y, int yDelta, const unsigned short
 }
 
 
-bool TRndFont::DrawASCIIString(float x, float y, const char* string, const TColor& color, float scaleX, float scaleY, int nChars, int renderList) // FUNCTION: SHH 0x10fde190 // STUB: SHH360 0x82821d68
+bool TRndFont::DrawASCIIString(float x, float y, const char* string, const TColor& color, float scaleX, float scaleY, int nChars, int renderList) // FUNCTION: SHH 0x10fde190 // FUNCTION: SHH360 0x82821d68
 {
 	return s_currentFont->RenderString(TVector2(x, y), string, color, scaleX, scaleY, nChars, RND2DCOORD_VIRTUAL, renderList);
 }
 
 
-bool TRndFont::DrawASCIIStringList(float x, float y, int yDelta, const char** string, int nString, TColor color, float scaleX, float scaleY, int nChars, int renderList) // FUNCTION: SHH 0x10fde1e0 // STUB: SHH360 0x828229e0
+bool TRndFont::DrawASCIIStringList(float x, float y, int yDelta, const char** string, int nString, TColor color, float scaleX, float scaleY, int nChars, int renderList) // FUNCTION: SHH 0x10fde1e0 // FUNCTION: SHH360 0x828229e0
 {
 	for (int i = 0; i < nString; ++i)
 	{
@@ -795,13 +795,13 @@ bool TRndFont::DrawASCIIStringList(float x, float y, int yDelta, const char** st
 
 
 
-bool TRndFont::DrawStringAbsolute(float x, float y, const unsigned short* string, const TColor& color, float scaleX, float scaleY, int nChars, int renderList) // FUNCTION: SHH 0x10fde260 // STUB: SHH360 0x82822a80
+bool TRndFont::DrawStringAbsolute(float x, float y, const unsigned short* string, const TColor& color, float scaleX, float scaleY, int nChars, int renderList) // FUNCTION: SHH 0x10fde260 // FUNCTION: SHH360 0x82822a80
 {
 	return s_currentFont->RenderString(TVector2(x, y), string, color, scaleX, scaleY, nChars, RND2DCOORD_ABSOLUTE, renderList);
 }
 
 
-bool TRndFont::DrawStringAbsoluteList(float x, float y, int yDelta, const unsigned short** string, int nString, TColor color, float scaleX, float scaleY, int nChars, int renderList) // FUNCTION: SHH 0x10fde2b0 // STUB: SHH360 0x828236f0
+bool TRndFont::DrawStringAbsoluteList(float x, float y, int yDelta, const unsigned short** string, int nString, TColor color, float scaleX, float scaleY, int nChars, int renderList) // FUNCTION: SHH 0x10fde2b0 // FUNCTION: SHH360 0x828236f0
 {
 	for (int i = 0; i < nString; ++i)
 	{
@@ -812,13 +812,13 @@ bool TRndFont::DrawStringAbsoluteList(float x, float y, int yDelta, const unsign
 }
 
 
-bool TRndFont::DrawASCIIStringAbsolute(float x, float y, const char* string, const TColor& color, float scaleX, float scaleY, int nChars, int renderList) // FUNCTION: SHH 0x10fde330 // STUB: SHH360 0x82823790
+bool TRndFont::DrawASCIIStringAbsolute(float x, float y, const char* string, const TColor& color, float scaleX, float scaleY, int nChars, int renderList) // FUNCTION: SHH 0x10fde330 // FUNCTION: SHH360 0x82823790
 {
 	return s_currentFont->RenderString(TVector2(x, y), string, color, scaleX, scaleY, nChars, RND2DCOORD_ABSOLUTE, renderList);
 }
 
 
-bool TRndFont::DrawASCIIStringAbsoluteList(float x, float y, int yDelta, const char** string, int nString, TColor color, float scaleX, float scaleY, int nChars, int renderList) // FUNCTION: SHH 0x10fde380 // STUB: SHH360 0x82824408
+bool TRndFont::DrawASCIIStringAbsoluteList(float x, float y, int yDelta, const char** string, int nString, TColor color, float scaleX, float scaleY, int nChars, int renderList) // FUNCTION: SHH 0x10fde380 // FUNCTION: SHH360 0x82824408
 {
 	for (int i = 0; i < nString; ++i)
 	{
@@ -937,7 +937,7 @@ template TArray<TCharCoords>::~TArray();
 template void TArray<TCharCoords>::OnHeapSwitch();
 // FUNCTION: SHH 0x10fe10c0 ?OnHeapReset@?$TArray@UTCharCoords@@@@UAEXXZ // FUNCTION: SHH360 0x8281cd80
 template void TArray<TCharCoords>::OnHeapReset();
-// FUNCTION: SHH 0x10fe11a0 ?Add@?$TArray@UTCharCoords@@@@QAEHABUTCharCoords@@@Z // STUB: SHH360 0x8281ef38
+// FUNCTION: SHH 0x10fe11a0 ?Add@?$TArray@UTCharCoords@@@@QAEHABUTCharCoords@@@Z // FUNCTION: SHH360 0x8281ef38
 template int TArray<TCharCoords>::Add(const TCharCoords&);
 // FUNCTION: SHH 0x10fe1880 ?SetTextureOverride@TRndImm@@SAXAAU?$TResource@UTRndTexture@@@@@Z // FUNCTION: SHH360 0x8281b9a8
 // FUNCTION: SHH 0x10fe19a0 ?Duplicate@TRndVisualHint@@UAEPAU1@XZ // FUNCTION: SHH360 0x8281a980
@@ -1157,3 +1157,6 @@ template TCharCoords* TArray<TCharCoords>::Allocate(int);
 // FUNCTION: SHH360 0x828244a8 ??$Copy@PAUTUnicodeMapRec@?A0xab9d6ce9@@V?$insert_iterator@U?$TArray@UTUnicodeMapRec@?A0xab9d6ce9@@@@@Std@@@Std@@YA?AV?$insert_iterator@U?$TArray@UTUnicodeMapRec@?A0xab9d6ce9@@@@@0@PAUTUnicodeMapRec@?A0xab9d6ce9@@0V10@@Z
 // FUNCTION: SHH360 0x828244f0 ??$sort@PAUTUnicodeMapRec@?A0xab9d6ce9@@@std@@YAXPAUTUnicodeMapRec@?A0xab9d6ce9@@0@Z
 // FUNCTION: SHH360 0x82824500 ??$Sort@PAUTUnicodeMapRec@?A0xab9d6ce9@@@Std@@YAXPAUTUnicodeMapRec@?A0xab9d6ce9@@0@Z
+
+// FUNCTION: SHH360 0x83193ca8 static ??__E?s_fonts@TRndFont@@0U?$TArray@PAUTRndFont@@@@A@@YAXXZ
+// FUNCTION: SHH360 0x832df800 static ??__F?s_fonts@TRndFont@@0U?$TArray@PAUTRndFont@@@@A@@YAXXZ

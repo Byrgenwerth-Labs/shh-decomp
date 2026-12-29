@@ -60,7 +60,7 @@ TRndVisualHint* TRndVisualHintManager::GetFirstHintOfType(eRndVisualHintType vis
 }
 
 
-void TRndVisualHintManager::Add(TRndVisualHint* pHint) // FUNCTION: SHH 0x1115a110 // STUB: SHH360 0x82973f50
+void TRndVisualHintManager::Add(TRndVisualHint* pHint) // FUNCTION: SHH 0x1115a110 // FUNCTION: SHH360 0x82973f50
 {
 	eRndVisualHintLife lifeSpan = pHint->GetLifespan();
 	TRndVisualHintQueue& hintQueue = GetQueue(lifeSpan);

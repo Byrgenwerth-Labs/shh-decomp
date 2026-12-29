@@ -14,7 +14,7 @@
 #include "../../../StdGlobal/EGInterface.h"
 #include "RndParticleInterface.h"
 #include <string.h>
-
+// flags-x360: /GS-
 
 
 
@@ -765,7 +765,7 @@ void TFXParticleTemplate::ResourceFree(void* pData) // FUNCTION: SHH 0x110167d0 
 	delete static_cast<TFXParticleTemplate*>(pData);
 }
 
-void TFXParticleTemplate::Resource_GetDependencies(TArchiveReadFile& archive, TArray<TFileDependency>& fileDependencies) // FUNCTION: SHH 0x11016810 // STUB: SHH360 0x828463e0
+void TFXParticleTemplate::Resource_GetDependencies(TArchiveReadFile& archive, TArray<TFileDependency>& fileDependencies) // FUNCTION: SHH 0x11016810 // FUNCTION: SHH360 0x828463e0
 {
 
 	if (archive.IsFileEIFF())
@@ -1149,3 +1149,8 @@ template int TArraySorted<unsigned int, int>::SearchItem(const int&) const;
 // FUNCTION: SHH360 0x82844788 ??1?$TArraySorted@IH@@QAA@XZ
 // FUNCTION: SHH360 0x82844900 ?GetRTTI@TFXParticleTemplate@@SA?AUTTypeInfoPrim@@XZ
 // FUNCTION: SHH360 0x82845358 ?Contains@?$TArraySorted@IH@@QBA_NABH@Z
+
+// FUNCTION: SHH360 0x83194018 static ??__E?m_strBlendModes@TFXParticleLivingParams@@2U?$TArray@UTString@@@@A@@YAXXZ
+// FUNCTION: SHH360 0x83194088 static ??__E?m_strOrientMode@TFXParticleTemplate@@2U?$TArray@UTString@@@@A@@YAXXZ
+// FUNCTION: SHH360 0x832df890 static ??__Fs_aFailedTextureIDArray@?BJ@??PreCache@TFXParticleTemplate@@UAA_NXZ@YAXXZ
+// FUNCTION: SHH360 0x832df8d0 static ??__F?m_strOrientMode@TFXParticleTemplate@@2U?$TArray@UTString@@@@A@@YAXXZ

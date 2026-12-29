@@ -843,3 +843,9 @@ void TRndImmGeometry::Render() // FUNCTION: SHH360 0x8298c590
 // FUNCTION: SHH360 0x8298b280 ?IsFencePending@D3DDevice@@QAAHK@Z
 
 #endif
+
+// Xbox 360 inline and compiler-generated functions.
+// FUNCTION: SHH360 0x8298b1b0 static D3DTagCollection_Set
+// FUNCTION: SHH360 0x8298b1c8 static D3DDevice_SetStreamSource_Inline
+// FUNCTION: SHH360 0x8298b1f0 static D3DDevice_SetVertexShaderConstantF1
+// FUNCTION: SHH360 0x8298b250 static D3DDevice_SetVertexShaderConstantF

@@ -130,3 +130,5 @@ bool TRndPlatformDriver::m_gammaRampChanged;
 
 // Xbox 360 inline and compiler-generated functions.
 // FUNCTION: SHH360 0x82980088 ??0TRndSampler@@QAA@XZ
+
+// FUNCTION: SHH360 0x83195610 static ??__E?m_copyStates@TRndPlatformDriver@@1UTRndXBoxCopyStates@@A@@YAXXZ

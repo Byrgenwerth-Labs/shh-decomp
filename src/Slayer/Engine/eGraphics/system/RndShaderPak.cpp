@@ -565,3 +565,11 @@ unsigned int TRndShaderPak::GetEntrySize(const char* filename) // FUNCTION: SHH 
 // FUNCTION: SHH360 0x829722a0 ??$Move@PAPAUTRndVShader@@PAPAU1@@opt@@YAXPAPAUTRndVShader@@00@Z
 // FUNCTION: SHH360 0x829722c0 ??1?$THash@UTPakFileEntry@TRndShaderPak@@@@QAA@XZ
 // FUNCTION: SHH360 0x82972b70 ?end@?$THash@UTPakFileEntry@TRndShaderPak@@@@QBA?AUiterator@1@XZ
+
+// FUNCTION: SHH360 0x83195430 static ??__E?m_entries@TRndShaderPak@@0U?$THash@UTPakFileEntry@TRndShaderPak@@@@A@@YAXXZ
+// FUNCTION: SHH360 0x83195440 static ??__E?m_entryNames@TRndShaderPak@@0U?$TArray@UTString@@@@A@@YAXXZ
+// FUNCTION: SHH360 0x831954b0 static ??__E?m_pixelShaders@TRndShaderPak@@0U?$TArray@PAUTRndPShader@@@@A@@YAXXZ
+// FUNCTION: SHH360 0x83195520 static ??__E?m_vertexShaders@TRndShaderPak@@0U?$TArray@PAUTRndVShader@@@@A@@YAXXZ
+// FUNCTION: SHH360 0x832e0040 static ??__F?m_entries@TRndShaderPak@@0U?$THash@UTPakFileEntry@TRndShaderPak@@@@A@@YAXXZ
+// FUNCTION: SHH360 0x832e0098 static ??__F?m_vertexShaders@TRndShaderPak@@0U?$TArray@PAUTRndVShader@@@@A@@YAXXZ
+// FUNCTION: SHH360 0x832e00a8 static ??__F?m_entryNames@TRndShaderPak@@0U?$TArray@UTString@@@@A@@YAXXZ

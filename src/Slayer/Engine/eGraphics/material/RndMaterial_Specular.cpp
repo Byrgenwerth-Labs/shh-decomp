@@ -207,3 +207,10 @@ void TRndMaterial_Specular::Render(TRndRenderable* pRenderable) // FUNCTION: SHH
 // FUNCTION: SHH 0x110d5310 static UnloadMaterialShaders // FUNCTION: SHH360 0x82901270 static DeleteShaderLookupTables
 // FUNCTION: SHH 0x110d5b30 static SetMaterialShaders // FUNCTION: SHH360 0x82901368 static EnableShaders
 // FUNCTION: SHH360 0x82901238 static GetInternalTextureStageIndex
+
+// Xbox 360 inline and compiler-generated functions.
+// FUNCTION: SHH360 0x82900e08 static D3DTag_SamplerMask
+// FUNCTION: SHH360 0x82900e38 static D3DDevice_SetSamplerState_AddressU_Inline
+// FUNCTION: SHH360 0x82901178 static D3DDevice_SetPixelShaderConstantF1
+// FUNCTION: SHH360 0x829011d8 static D3DDevice_SetVertexShaderConstantF
+// FUNCTION: SHH360 0x82901208 static D3DDevice_SetPixelShaderConstantF

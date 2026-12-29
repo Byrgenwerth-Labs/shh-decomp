@@ -150,3 +150,5 @@ void TRndDecalInterface::ClearDecals() // FUNCTION: SHH 0x110e83c0 // FUNCTION: 
 // Xbox 360 inline and compiler-generated functions.
 // FUNCTION: SHH360 0x82911bd0 ?IsFree@TDecal@TRndDecalInterface@@QAA_NXZ
 // FUNCTION: SHH360 0x82911cc8 ?IsBusy@TDecal@TRndDecalInterface@@QAA_NXZ
+
+// FUNCTION: SHH360 0x83194bf8 static ??__E?m_Decals@TRndDecalInterface@@2PAUTDecal@1@A@@YAXXZ

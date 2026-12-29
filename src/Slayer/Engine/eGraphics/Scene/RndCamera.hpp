@@ -4,7 +4,7 @@
 #include "../../../Standard/StdSimple.h"
 #include "../../../Standard/StdColor.h"
 #include "../../../Standard/StdMathPlane.h"
-inline void TRndCameraBase::SetMatrix(const TMatrix4& matrix)
+RND_FORCEINLINE void TRndCameraBase::SetMatrix(const TMatrix4& matrix)
 {
 	ASSERTMSG((m_usageFlags & RND_CAMUSAGE_LIMITED_ACCESS)==0, "Can not edit a sector light!");
 
@@ -13,7 +13,7 @@ inline void TRndCameraBase::SetMatrix(const TMatrix4& matrix)
 }
 #include "../../../Standard/StdMathHomogeneousMatrix.h"
 #include "../ViewportFX/RndVFXManager.h"
-inline void TRndCameraBase::SetFOV(const float fov)
+RND_FORCEINLINE void TRndCameraBase::SetFOV(const float fov)
 {
 	ASSERTMSG((m_usageFlags & RND_CAMUSAGE_LIMITED_ACCESS)==0, "Can not edit a sector light!");
 	_SetFOV(fov);
@@ -21,7 +21,7 @@ inline void TRndCameraBase::SetFOV(const float fov)
 
 enum eFXPassType { RND_CAMFXPASS_PRE = 0, RND_CAMFXPASS_POST = 1, RND_CAMFXPASS_NUMPASSES = 2, };
 
-inline void TRndCameraBase::SetAspectRatio(const float aspectRatio)
+RND_FORCEINLINE void TRndCameraBase::SetAspectRatio(const float aspectRatio)
 {
 	ASSERTMSG((m_usageFlags & RND_CAMUSAGE_LIMITED_ACCESS)==0, "Can not edit a sector light!");
 	_SetAspectRatio(aspectRatio);
@@ -29,7 +29,7 @@ inline void TRndCameraBase::SetAspectRatio(const float aspectRatio)
 
 struct TRndVFXLink;
 struct TRndVFX;
-inline void TRndCameraBase::SetNearClip(const float innear) // FUNCTION: SHH 0x10297cd0 // FUNCTION: SHH360 0x8237b160
+RND_FORCEINLINE void TRndCameraBase::SetNearClip(const float innear) // FUNCTION: SHH 0x10297cd0 // FUNCTION: SHH360 0x8237b160
 {
 	ASSERTMSG((m_usageFlags & RND_CAMUSAGE_LIMITED_ACCESS)==0, "Can not edit a sector light!");
 	_SetNearClip(innear);
@@ -37,7 +37,7 @@ inline void TRndCameraBase::SetNearClip(const float innear) // FUNCTION: SHH 0x1
 
 
 
-inline void TRndCameraBase::SetFarClip(const float infar) // FUNCTION: SHH 0x10297a80 // FUNCTION: SHH360 0x8237b208
+RND_FORCEINLINE void TRndCameraBase::SetFarClip(const float infar) // FUNCTION: SHH 0x10297a80 // FUNCTION: SHH360 0x8237b208
 {
 	ASSERTMSG((m_usageFlags & RND_CAMUSAGE_LIMITED_ACCESS)==0, "Can not edit a sector light!");
 	_SetFarClip(infar);
@@ -56,13 +56,13 @@ struct TRndCameraVFX
 	void AddVisualFX(TRndVFX* pFX);
 };
 
-inline TRndConvexHull& TRndCameraBase::GetFrustumHull(const bool forceUpdate) // FUNCTION: SHH360 0x8284e4d0 ?GetFrustumHull@TRndCameraBase@@QAAAAUTRndConvexHull@@_N@Z
+RND_FORCEINLINE TRndConvexHull& TRndCameraBase::GetFrustumHull(const bool forceUpdate) // FUNCTION: SHH360 0x8284e4d0 ?GetFrustumHull@TRndCameraBase@@QAAAAUTRndConvexHull@@_N@Z
 {
 	if (m_bIsDirty || forceUpdate)
 		Update();
 	return m_frustumHull;
 }
-inline void TRndCameraBase::SetLookAtMatrix(const TVector& look, const TVector& at) // FUNCTION: SHH 0x104af960 // FUNCTION: SHH360 0x824ec070
+RND_FORCEINLINE void TRndCameraBase::SetLookAtMatrix(const TVector& look, const TVector& at) // FUNCTION: SHH 0x104af960 // FUNCTION: SHH360 0x824ec070
 {
 	ASSERTMSG((m_usageFlags & RND_CAMUSAGE_LIMITED_ACCESS)==0, "Can not edit a sector light!");
 	_SetLookAtMatrix(look, at);

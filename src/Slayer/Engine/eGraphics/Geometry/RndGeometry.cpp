@@ -939,7 +939,7 @@ void TRndGeometry::PrepareRender() // FUNCTION: SHH 0x11043110 // FUNCTION: SHH3
 
 
 #define STAT_INC_GEOM(name, val) { static TStatisticsManager::TStatisticsNode* __s_pStatNode = 0; static TIDString __s_statName(name); __s_pStatNode = TStatisticsManager::Increment(__s_pStatNode, __s_statName, ESTATCATEGORY_RENDER_GEOMETRY, (val)); }
-void TRndGeometry::Render() // FUNCTION: SHH 0x110431a0 // STUB: SHH360 0x82861310
+void TRndGeometry::Render() // FUNCTION: SHH 0x110431a0 // FUNCTION: SHH360 0x82861310
 {
 	if (!m_numVtx || !m_numVtxStreams)
 		return;
@@ -1014,7 +1014,10 @@ void TRndGeometry::Render() // FUNCTION: SHH 0x110431a0 // STUB: SHH360 0x828613
 	if (m_pIndexBuffer)
 	{
 #ifdef _XBOX
-		TRndDriver::SetIndices(m_pIndexBuffer, m_useIndex16 ? RND_INDEX_16 : RND_INDEX_32);
+		if (m_useIndex16)
+			TRndDriver::SetIndices(m_pIndexBuffer, RND_INDEX_16);
+		else
+			TRndDriver::SetIndices(m_pIndexBuffer, RND_INDEX_32);
 #else
 		if (m_useIndex16)
 			TRndDriver::SetIndices(m_pIndexBuffer);
@@ -1037,11 +1040,8 @@ void TRndGeometry::Render() // FUNCTION: SHH 0x110431a0 // STUB: SHH360 0x828613
 			m_renderRangeStart = 0;
 		if (m_renderRangeCount == -1)
 			m_renderRangeCount = m_numVtx / 3;
-#ifdef _XBOX
+
 		TRndDriver::DrawPrimitive(RND_PRIMITIVE_TRILIST, m_renderRangeStart, m_renderRangeCount);
-#else
-		TRndDriver::DrawPrimitive(D3DPT_TRIANGLELIST, m_renderRangeStart, m_renderRangeCount);
-#endif
 	}
 	if (renderMode == RND_MODE_NORMAL)
 	{
@@ -1115,3 +1115,5 @@ void TRndGeometryRef::Render() // FUNCTION: SHH 0x11043df0 // FUNCTION: SHH360 0
 // FUNCTION: SHH360 0x8285f4d8 ??0TRndBlendVector@@QAA@XZ
 // FUNCTION: SHH360 0x8285f4e0 ??0TTRndMiniBBox@@QAA@XZ
 // FUNCTION: SHH360 0x82861cf8 ??1TRndGeometryRef@@UAA@XZ
+
+// FUNCTION: SHH360 0x8285ec50 static D3DDevice_SetStreamSource_Inline

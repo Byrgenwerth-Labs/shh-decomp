@@ -525,3 +525,10 @@ void TRndMaterial_DisplacedNormalMap::Render(TRndRenderable* pRenderable) // FUN
 // FUNCTION: SHH 0x11082060 static LoadMaterialShaders // FUNCTION: SHH360 0x8289c9b0 static CreateShaderLookupTables
 // FUNCTION: SHH 0x11082c00 static UnloadMaterialShaders // FUNCTION: SHH360 0x8289c660 static DeleteShaderLookupTables
 // FUNCTION: SHH 0x11083a10 static SetMaterialShaders // FUNCTION: SHH360 0x8289c758 static EnableShaders
+
+// Xbox 360 inline and compiler-generated functions.
+// FUNCTION: SHH360 0x8289c1f0 static D3DTag_SamplerMask
+// FUNCTION: SHH360 0x8289c220 static D3DDevice_SetSamplerState_AddressU_Inline
+// FUNCTION: SHH360 0x8289c560 static D3DDevice_SetPixelShaderConstantF1
+// FUNCTION: SHH360 0x8289c5c0 static D3DDevice_SetVertexShaderConstantF
+// FUNCTION: SHH360 0x8289c5f0 static D3DDevice_SetPixelShaderConstantF

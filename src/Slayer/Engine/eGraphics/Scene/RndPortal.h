@@ -1,6 +1,6 @@
 #ifndef RNDPORTAL_H
 #define RNDPORTAL_H
-
+#include "../RndAccess.h"
 #include "../../../Standard/StdMathBound.h"
 #include "../../../Standard/StdIDString.hpp"
 #include "../../../Standard/StdMathPlane.h"
@@ -51,7 +51,7 @@ inline TRndPortal::~TRndPortal()
 	m_pVolumeHull = 0;
 }
 
-inline TRndPortal::TRndPortal() // FUNCTION: SHH 0x110fdf70 // STUB: SHH360 0x8291f8a0
+inline TRndPortal::TRndPortal() // FUNCTION: SHH 0x110fdf70 // FUNCTION: SHH360 0x8291f8a0
 {
 	m_pName = 0;
 	m_pAdjacentSectorName[0] = 0;
@@ -63,7 +63,7 @@ inline TRndPortal::TRndPortal() // FUNCTION: SHH 0x110fdf70 // STUB: SHH360 0x82
 	m_pVolumeHull = 0;
 	m_bound.m_center = TVector(0.0f, 0.0f, 0.0f);
 	m_bound.m_radius = 0.0f;
-	for (int i = 0; i < 1; ++i)
+	for (int i = 0; i < RND_THREAD_BUFFER_COUNT; ++i)
 		m_bIsEnabled[i] = true;
 }
 

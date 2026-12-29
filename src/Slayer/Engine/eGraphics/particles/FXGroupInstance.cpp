@@ -1765,3 +1765,18 @@ template void TArray<TParticleGroupAssetTrack::TEntryGroup*>::Erase(TParticleGro
 // FUNCTION: SHH360 0x8282e6a0 ??$Move@PAPAUTFXInstance@@PAPAU1@@opt@@YAXPAPAUTFXInstance@@00@Z
 // FUNCTION: SHH360 0x8282e768 ??$Move@PAPAUTEntryGroup@TParticleGroupAssetTrack@@PAPAU12@@opt@@YAXPAPAUTEntryGroup@TParticleGroupAssetTrack@@00@Z
 // FUNCTION: SHH360 0x82832fb8 ?AccumulateData@?$THashString@PAUTEntryGroup@TParticleGroupAssetTrack@@$0GF@@@QBAXAAU?$TArray@PAUTEntryGroup@TParticleGroupAssetTrack@@@@@Z
+
+// FUNCTION: SHH360 0x83193d18 static ??__E?m_strMessages@TFXGroupInstance@@1U?$TArray@UTString@@@@A@@YAXXZ
+// FUNCTION: SHH360 0x83193d88 static ??__E?m_strSubMessages@TFXGroupInstance@@1U?$TArray@UTString@@@@A@@YAXXZ
+// FUNCTION: SHH360 0x83193df8 static ??__E?s_dTemplateName@TParticleGroupAssetTrack@@2U?$TArray@PAUTString@@@@A@@YAXXZ
+// FUNCTION: SHH360 0x83193e68 static ??__E?s_hLookupTemplate@TParticleGroupAssetTrack@@2U?$THashString@F$0GF@@@A@@YAXXZ
+// FUNCTION: SHH360 0x83193ec0 static ??__E?s_hGroup@TParticleGroupAssetTrack@@2U?$THashString@PAUTEntryGroup@TParticleGroupAssetTrack@@$0GF@@@A@@YAXXZ
+// FUNCTION: SHH360 0x83193f18 static ??__E?s_hId@TParticleGroupAssetTrack@@2U?$THashString@PAUTEntryGroup@TParticleGroupAssetTrack@@$0GF@@@A@@YAXXZ
+// FUNCTION: SHH360 0x83193f70 static ??__E?s_pID@TParticleGroupAssetTrack@@2UTIDString@@A@@YAXXZ
+// FUNCTION: SHH360 0x832df810 static ??__F?s_pID@TParticleGroupAssetTrack@@2UTIDString@@A@@YAXXZ
+// FUNCTION: SHH360 0x832df820 static ??__F?m_strMessages@TFXGroupInstance@@1U?$TArray@UTString@@@@A@@YAXXZ
+// FUNCTION: SHH360 0x832df830 static ??__F?m_strSubMessages@TFXGroupInstance@@1U?$TArray@UTString@@@@A@@YAXXZ
+// FUNCTION: SHH360 0x832df840 static ??__F?s_dTemplateName@TParticleGroupAssetTrack@@2U?$TArray@PAUTString@@@@A@@YAXXZ
+// FUNCTION: SHH360 0x832df850 static ??__F?s_hLookupTemplate@TParticleGroupAssetTrack@@2U?$THashString@F$0GF@@@A@@YAXXZ
+// FUNCTION: SHH360 0x832df860 static ??__F?s_hGroup@TParticleGroupAssetTrack@@2U?$THashString@PAUTEntryGroup@TParticleGroupAssetTrack@@$0GF@@@A@@YAXXZ
+// FUNCTION: SHH360 0x832df870 static ??__F?s_hId@TParticleGroupAssetTrack@@2U?$THashString@PAUTEntryGroup@TParticleGroupAssetTrack@@$0GF@@@A@@YAXXZ

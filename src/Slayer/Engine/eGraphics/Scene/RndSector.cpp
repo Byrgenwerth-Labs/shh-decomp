@@ -1,3 +1,4 @@
+// flags-x360: /GS-
 #include "RndSector.h"
 #include "RndPortal.h"
 #include "RndVolumetric.h"
@@ -9,8 +10,7 @@
 #include "../../../Standard/StdFile.h"
 #include "RndLight.hpp"
 #include "rndWorld.h"
-#include "../../../Standard/StdCriticalSection.h"
-TRndSector::TRndSector() // FUNCTION: SHH 0x110f5830 // STUB: SHH360 0x829208d8
+TRndSector::TRndSector() // FUNCTION: SHH 0x110f5830 // FUNCTION: SHH360 0x829208d8
 {
 	m_type = RND_SECTOR_INDOOR;
 	m_numPortals = 0;
@@ -68,8 +68,8 @@ TRndSector::TRndSector() // FUNCTION: SHH 0x110f5830 // STUB: SHH360 0x829208d8
 
 
 
-
 }
+#include "../../../Standard/StdCriticalSection.h"
 #include "../../../StdGlobal/EGInterface.h"
 #include "../Geometry/RndIMM.h"
 #include "RndRadiance.h"
@@ -191,7 +191,7 @@ TRndSector::~TRndSector() // FUNCTION: SHH 0x110f5c80 // FUNCTION: SHH360 0x8292
 #include "../Geometry/RndGeometry.h"
 #include "../system/RndDirectory.h"
 
-bool TRndSector::AddToRenderList(unsigned int groupBitVector, unsigned int addPerFrame) // FUNCTION: SHH 0x110f64a0 // STUB: SHH360 0x8291e5f8
+bool TRndSector::AddToRenderList(unsigned int groupBitVector, unsigned int addPerFrame) // FUNCTION: SHH 0x110f64a0 // FUNCTION: SHH360 0x8291e5f8
 {
 	TRndSceneList* pList = TRndScene::GetSceneList(groupBitVector);
 	if (pList)
@@ -517,11 +517,11 @@ bool TRndSector::LoadFromArchive(TArchive& archive, TResource<TRndModel>* pModel
 
 
 				if (!IStandard->base.pIF->pStaticParams || (IStandard->base.pIF->pStaticParams && !IStandard->base.pIF->pStaticParams->disableMemoryImages))
+#ifdef _XBOX
+					newFilename.Path_ReplaceExtension("x2_mdl");
+#else
 					newFilename.Path_ReplaceExtension("pc_mdl");
-
-
-
-
+#endif
 				model[i].Allocate(RESOURCETYPE_MODEL);
 				TRndModel::LoadFromFileIntoResource(*newFilename, model[i]);
 			}
@@ -934,7 +934,7 @@ bool TRndSector::LoadFromArchive(TArchive& archive, TResource<TRndModel>* pModel
 
 
 
-	for (int i = 0; i < 1; ++i)
+	for (int i = 0; i < RND_THREAD_BUFFER_COUNT; ++i)
 	{
 		m_boundBox[i].m_vMin = vMin;
 		m_boundBox[i].m_vMax = vMax;
@@ -944,7 +944,7 @@ bool TRndSector::LoadFromArchive(TArchive& archive, TResource<TRndModel>* pModel
 	TVector center = (vMin + vMax) * 0.5f;
 	TVector extent = vMax - center;
 	float radius = MSqrt(extent.LengthSquared());
-	for (int i = 0; i < 1; ++i)
+	for (int i = 0; i < RND_THREAD_BUFFER_COUNT; ++i)
 	{
 		m_boundSphere[i].m_center = center;
 		m_boundSphere[i].m_radius = radius;
@@ -1037,7 +1037,7 @@ void TRndSector::Resource_InitStreaming(void* pData) // FUNCTION: SHH 0x110f9cc0
 }
 
 #include "StdDynArray.hpp"
-void TRndSector::Resource_GetDependencies(TArchiveReadFile& archive, TArray<TFileDependency>& fileDependencies) // FUNCTION: SHH 0x110f9d20 // STUB: SHH360 0x829235b8
+void TRndSector::Resource_GetDependencies(TArchiveReadFile& archive, TArray<TFileDependency>& fileDependencies) // FUNCTION: SHH 0x110f9d20 // FUNCTION: SHH360 0x829235b8
 {
 	TFileName path;
 	TFileName filename(archive.GetName());
@@ -1602,7 +1602,7 @@ void TRndSector::PrepareRender() // FUNCTION: SHH 0x110fca80 // FUNCTION: SHH360
 // FUNCTION: SHH 0x110fda80 ?Allocate@?$TResource@UTRndSector@@@@QAE_NPAUTRndSector@@W4RESOURCETYPE@@@Z // The typed resource lookup, archive read, or streaming ownership path is incomplete. // STUB: SHH360 0x82920458
 // FUNCTION: SHH 0x110fdbc0 ?Free@?$TResource@UTRndSector@@@@QAE_N_N@Z // STUB: SHH360 0x82920c80
 template bool TResource<TRndSector>::Free(bool);
-// FUNCTION: SHH 0x110fde60 ??$array_pool_new@UTRndPortal@@@@YAPAUTRndPortal@@I@Z // STUB: SHH360 0x82920510
+// FUNCTION: SHH 0x110fde60 ??$array_pool_new@UTRndPortal@@@@YAPAUTRndPortal@@I@Z // FUNCTION: SHH360 0x82920510
 
 // FUNCTION: SHH 0x110fe190 ??$array_pool_new@UTRndConvexHull@@@@YAPAUTRndConvexHull@@I@Z // FUNCTION: SHH360 0x8291f150
 // FUNCTION: SHH 0x110fe290 ??$array_pool_new@U?$TResource@UTRndModel@@@@@@YAPAU?$TResource@UTRndModel@@@@I@Z // FUNCTION: SHH360 0x82920dd0

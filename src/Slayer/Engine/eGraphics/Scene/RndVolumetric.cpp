@@ -20,7 +20,7 @@ static TRndVtxFormat* s_pVtxFormat; // GLOBAL: SHH 0x11e0da7c
 
 
 
-TRndVolumetric::TRndVolumetric() : m_shineDirection(0.0f, 0.0f, 1.0f) // FUNCTION: SHH 0x110feac0 // STUB: SHH360 0x829244e8
+TRndVolumetric::TRndVolumetric() : m_shineDirection(0.0f, 0.0f, 1.0f) // FUNCTION: SHH 0x110feac0 // FUNCTION: SHH360 0x829244e8
 {
 	TRndConvexHull(); // R36: The original constructs and discards a temporary base object here.
 	m_pIMMGeometry = 0;

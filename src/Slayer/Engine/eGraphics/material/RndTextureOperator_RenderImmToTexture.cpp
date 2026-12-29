@@ -209,3 +209,10 @@ void TRndTextureOperator_RenderImmToTexture::Execute() // FUNCTION: SHH 0x11075e
 // FUNCTION: SHH360 0x8288c7f8 ?SetVertexShader@D3DDevice@@QAAJPAUD3DVertexShader@@@Z
 // FUNCTION: SHH360 0x8288c8a0 ??0RenderImmToTextureBlitInfo@TRndTextureOperator_RenderImmToTexture@@QAA@XZ
 // FUNCTION: SHH360 0x8288c820 static GetInternalTextureStageIndex
+
+// FUNCTION: SHH360 0x8288c368 static D3DTag_Index
+// FUNCTION: SHH360 0x8288c3c8 static D3DTag_SamplerMask
+// FUNCTION: SHH360 0x8288c3f8 static D3DDevice_SetSamplerState_AddressU_Inline
+// FUNCTION: SHH360 0x8288c738 static D3DDevice_SetPixelShaderConstantF1
+// FUNCTION: SHH360 0x8288c798 static D3DDevice_SetVertexShaderConstantF
+// FUNCTION: SHH360 0x8288c7c8 static D3DDevice_SetPixelShaderConstantF

@@ -51,6 +51,19 @@ struct TParticlePage
 // is inferred; retail evaluates its argument once per channel (RenderPages builds four TColor temporaries).
 #define PARTICLE_STREAM_COLOR(c) (((c).a << 24) | ((c).b << 16) | ((c).g << 8) | (c).r)
 
+// Normalized velocity is packed into three unsigned bytes. Macro name inferred.
+#ifdef _XBOX
+#define PARTICLE_STREAM_VELOCITY(v) \
+	((static_cast<unsigned char>((v).z * 127.0f + 128.0f) << 16) | \
+	 (static_cast<unsigned char>((v).y * 127.0f + 128.0f) << 8) | \
+	 static_cast<unsigned char>((v).x * 127.0f + 128.0f))
+#else
+#define PARTICLE_STREAM_VELOCITY(v) \
+	((static_cast<unsigned char>((v).z * 127.0 + 128.0) << 16) | \
+	 (static_cast<unsigned char>((v).y * 127.0 + 128.0) << 8) | \
+	 static_cast<unsigned char>((v).x * 127.0 + 128.0))
+#endif
+
 // One particle vertex in the control stream of a TRndParticleGeom (X360 rndparticle.h).
 struct TParticleStream
 {
@@ -74,9 +87,13 @@ inline void TParticleStream::Set(const TParticle& p)
 	m_size = p.wsSize;
 	m_vColor = PARTICLE_STREAM_COLOR(p.wsColor);
 	m_normal_frame = (p.wsFrame << 24) | (p.normal.z << 16) | (p.normal.y << 8) | p.normal.x;
-	m_velocity = (static_cast<unsigned char>(v.z * 127.0 + 128.0) << 16) | (static_cast<unsigned char>(v.y * 127.0 + 128.0) << 8) | static_cast<unsigned char>(v.x * 127.0 + 128.0);
+	m_velocity = PARTICLE_STREAM_VELOCITY(v);
 	m_vRotation = p.wsRotation;
+#ifdef _XBOX
+	m_vAspect = static_cast<short>(p.wsAspect * 64.0f);
+#else
 	m_vAspect = static_cast<short>(p.wsAspect * 64.0);
+#endif
 }
 
 #include "../../../StdGlobal/StdGlobalResource.h"

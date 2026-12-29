@@ -220,3 +220,10 @@ void TRndMaterial_DualTexturedReflCubeNormalMap::Render(TRndRenderable* pRendera
 // FUNCTION: SHH 0x110927b0 static LoadMaterialShaders // FUNCTION: SHH360 0x828b0ac0 static CreateShaderLookupTables
 // FUNCTION: SHH 0x11093350 static UnloadMaterialShaders // FUNCTION: SHH360 0x828b0000 static DeleteShaderLookupTables
 // FUNCTION: SHH 0x11093da0 static SetMaterialShaders // FUNCTION: SHH360 0x828b00f8 static EnableShaders
+
+// Xbox 360 inline and compiler-generated functions.
+// FUNCTION: SHH360 0x828afb40 static D3DTag_SamplerMask
+// FUNCTION: SHH360 0x828afb70 static D3DDevice_SetSamplerState_AddressU_Inline
+// FUNCTION: SHH360 0x828afeb0 static D3DDevice_SetPixelShaderConstantF1
+// FUNCTION: SHH360 0x828aff10 static D3DDevice_SetVertexShaderConstantF
+// FUNCTION: SHH360 0x828aff40 static D3DDevice_SetPixelShaderConstantF

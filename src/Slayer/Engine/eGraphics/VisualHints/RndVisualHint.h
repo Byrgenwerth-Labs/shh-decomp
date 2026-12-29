@@ -77,7 +77,7 @@ private:
 
 
 
-inline void TRndVisualHintQueue::Clean() // FUNCTION: SHH 0x10fe8e40 // FUNCTION: SHH360 0x828260b8
+RND_FORCEINLINE void TRndVisualHintQueue::Clean() // FUNCTION: SHH 0x10fe8e40 // FUNCTION: SHH360 0x828260b8
 {
 	ASSERTMSG(m_type == RND_VISUALHINT_NONE, "Deleted!");
 	m_pNext = const_cast<TRndVisualHint*>(m_pParent);
@@ -88,7 +88,7 @@ inline void TRndVisualHintQueue::Clean() // FUNCTION: SHH 0x10fe8e40 // FUNCTION
 
 
 
-inline void TRndVisualHintQueue::Add(TRndVisualHint* pHint) // FUNCTION: SHH 0x1115b0c0 // FUNCTION: SHH360 0x829737b8
+RND_FORCEINLINE void TRndVisualHintQueue::Add(TRndVisualHint* pHint) // FUNCTION: SHH 0x1115b0c0 // FUNCTION: SHH360 0x829737b8
 {
 	ASSERT(pHint);
 	ASSERTMSG(m_type == RND_VISUALHINT_NONE, "Deleted!");
@@ -125,7 +125,7 @@ public:
 	static void EndFrame();
 };
 
-inline void TRndVisualHintManager::Remove(eRndVisualHintType hintType)
+RND_FORCEINLINE void TRndVisualHintManager::Remove(eRndVisualHintType hintType) // FUNCTION: SHH360 0x828261a8
 {
 	m_hintQueue[0].Remove(hintType);
 	m_hintQueue[0].Clean();
@@ -133,7 +133,7 @@ inline void TRndVisualHintManager::Remove(eRndVisualHintType hintType)
 }
 
 // The temporary queue's parent is the persistent queue.
-inline TRndVisualHintManager::TRndVisualHintManager() // FUNCTION: SHH 0x10fe9880 // STUB: SHH360 0x82826ea0
+inline TRndVisualHintManager::TRndVisualHintManager() // FUNCTION: SHH 0x10fe9880 // FUNCTION: SHH360 0x82826ea0
 {
 	m_threadIndex = -1;
 	m_hintQueue[RND_VISUALHINTLIFE_TEMPORARY].m_pParent = &m_hintQueue[RND_VISUALHINTLIFE_PERSISTENT];
@@ -141,7 +141,7 @@ inline TRndVisualHintManager::TRndVisualHintManager() // FUNCTION: SHH 0x10fe988
 	m_hintQueue[RND_VISUALHINTLIFE_TEMPORARY].Clean();
 }
 
-inline TRndVisualHintManager::~TRndVisualHintManager() // FUNCTION: SHH 0x10fe9a50 // STUB: SHH360 0x82826fb8
+inline TRndVisualHintManager::~TRndVisualHintManager() // FUNCTION: SHH 0x10fe9a50 // FUNCTION: SHH360 0x82826fb8
 {
 	Remove(RND_VISUALHINT_NUMTYPES);
 	m_threadIndex = -1;
@@ -167,7 +167,7 @@ inline TRndVisualHintQueue& TRndVisualHintManager::GetQueue(eRndVisualHintLife l
 	return m_hintQueue[lifeSpan];
 }
 
-inline void TRndVisualHintManager::SetParent(const TRndVisualHintManager* pParent)
+inline void TRndVisualHintManager::SetParent(const TRndVisualHintManager* pParent) // FUNCTION: SHH360 0x828664b0
 {
 	if (pParent)
 		m_hintQueue[RND_VISUALHINTLIFE_PERSISTENT].m_pParent = &pParent->m_hintQueue[RND_VISUALHINTLIFE_TEMPORARY];

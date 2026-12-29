@@ -2110,3 +2110,13 @@ inline void TRndMaterial::SetShadowmap(unsigned int textureID, TRndTexture* pTex
 // FUNCTION: SHH360 0x82879790 ?IsMemoryValid@?$TResource@UTRndTexture@@@@IBA_NXZ
 // FUNCTION: SHH360 0x828797f8 ??$GetResource@UTRndMaterial@@@TResourceManager@@QAAXAAU?$TResource@UTRndMaterial@@@@ABUTIDString@@I@Z
 // FUNCTION: SHH360 0x8287ae18 ??$GetResource@UTRndMaterial@@@TResourceManager@@QAAXAAU?$TResource@UTRndMaterial@@@@ABUTFileName@@I@Z
+
+// FUNCTION: SHH360 0x82876b38 static D3DTag_SamplerMask
+// FUNCTION: SHH360 0x82876b68 static D3DDevice_SetSamplerState_AddressU_Inline
+// FUNCTION: SHH360 0x82876e28 static D3DDevice_SetTexture_Inline
+// FUNCTION: SHH360 0x82876ed0 static D3DDevice_SetPixelShaderConstantF1
+// FUNCTION: SHH360 0x82876f30 static D3DDevice_SetVertexShaderConstantF
+// FUNCTION: SHH360 0x82876f60 static D3DDevice_SetPixelShaderConstantF
+// FUNCTION: SHH360 0x83194288 static ??__E?s_ambientTint@TRndMaterial@@2PAUTRndColor@@A@@YAXXZ
+// FUNCTION: SHH360 0x831943d8 static ??__E?s_ambientNode@TRndMaterial@@2PAUTRndColor@@A@@YAXXZ
+// FUNCTION: SHH360 0x832dfb08 static ??__Fstrings@?1??GetSortingGroupTypeStrings@TRndMaterial@@SAABU?$TArray@PBD@@XZ@YAXXZ

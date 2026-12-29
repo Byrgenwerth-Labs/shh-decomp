@@ -632,7 +632,7 @@ void TRndWeatherParticleFog::TSubEffect::TickSubEffect(float elapsedTime, bool h
 	}
 }
 
-void TRndWeatherParticleFog::TSubEffect::RenderSubEffect(TRndImmStream& vtx) // FUNCTION: SHH 0x11180750 // STUB: SHH360 0x8299d820
+void TRndWeatherParticleFog::TSubEffect::RenderSubEffect(TRndImmStream& vtx) // FUNCTION: SHH 0x11180750 // FUNCTION: SHH360 0x8299d820
 {
 	TParams& params = m_params;
 	for (int i = 0; i < MAX_FOG_PARTICLES; ++i)
@@ -641,14 +641,14 @@ void TRndWeatherParticleFog::TSubEffect::RenderSubEffect(TRndImmStream& vtx) // 
 		{
 			static TVector normal(0.0f, 0.0f, -1.0f);
 			static TVector up(0.0f, 1.0f, 0.0f);
+#ifdef _XBOX
+			TColor col(static_cast<unsigned char>(m_particles[i].m_alpha * 255.0f), m_particles[i].m_color.r, m_particles[i].m_color.g, m_particles[i].m_color.b);
+#else
 			TColor col(static_cast<unsigned char>(m_particles[i].m_alpha * 255.0), m_particles[i].m_color.r, m_particles[i].m_color.g, m_particles[i].m_color.b);
+#endif
 			PushParticle(vtx, m_particles[i].m_pos, normal, col, m_particles[i].m_rotation, m_particles[i].m_size);
 		}
 	}
-
-
-
-
 }
 
 void TRndWeatherParticleFog::TSubEffect::ResetParticles() // FUNCTION: SHH 0x11180900 // FUNCTION: SHH360 0x8299bdb8
@@ -1014,3 +1014,9 @@ void TRndWeatherParticleFog::RenderParticleFogToOffscreenBuffer(TRndCamera* pCam
 
 // Xbox 360 inline and compiler-generated functions.
 // FUNCTION: SHH360 0x8299ba38 ??0TConeParams@TRndWeatherParticleFog@@QAA@XZ
+
+// FUNCTION: SHH360 0x8299b698 static D3DTag_SamplerMask
+// FUNCTION: SHH360 0x8299b6c8 static D3DDevice_SetSamplerState_AddressU_Inline
+// FUNCTION: SHH360 0x8299ba08 static D3DDevice_SetPixelShaderConstantF
+// FUNCTION: SHH360 0x831956b0 static ??__E?m_theEffect@TRndWeatherParticleFog@@0UTSubEffect@1@A@@YAXXZ
+// FUNCTION: SHH360 0x832e00e8 static ??__F?m_theEffect@TRndWeatherParticleFog@@0UTSubEffect@1@A@@YAXXZ

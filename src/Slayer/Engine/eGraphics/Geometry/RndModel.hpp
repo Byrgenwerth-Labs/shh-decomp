@@ -6,7 +6,7 @@
 
 
 
-inline TRndMeshStatic* TRndModel::GetMesh(unsigned short meshIdx) const
+RND_FORCEINLINE TRndMeshStatic* TRndModel::GetMesh(unsigned short meshIdx) const
 {
 	ASSERTMSG(meshIdx<m_numMeshes, TString("Out of range mesh access in mesh %s", GetName()));
 	ASSERTMSG(m_pMeshes, TString("No meshes allocated for this model"));

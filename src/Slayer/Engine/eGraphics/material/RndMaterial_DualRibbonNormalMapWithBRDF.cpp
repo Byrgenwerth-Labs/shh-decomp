@@ -243,3 +243,10 @@ void TRndMaterial_DualRibbonNormalMapWithBRDF::Render(TRndRenderable* pRenderabl
 // FUNCTION: SHH 0x11089d40 static UnloadMaterialShaders // FUNCTION: SHH360 0x828a4330 static DeleteShaderLookupTables
 // FUNCTION: SHH 0x1108a980 static SetMaterialShaders // FUNCTION: SHH360 0x828a4428 static EnableShaders
 // FUNCTION: SHH360 0x828a42f8 static GetInternalTextureStageIndex
+
+// Xbox 360 inline and compiler-generated functions.
+// FUNCTION: SHH360 0x828a3ec8 static D3DTag_SamplerMask
+// FUNCTION: SHH360 0x828a3ef8 static D3DDevice_SetSamplerState_AddressU_Inline
+// FUNCTION: SHH360 0x828a4238 static D3DDevice_SetPixelShaderConstantF1
+// FUNCTION: SHH360 0x828a4298 static D3DDevice_SetVertexShaderConstantF
+// FUNCTION: SHH360 0x828a42c8 static D3DDevice_SetPixelShaderConstantF

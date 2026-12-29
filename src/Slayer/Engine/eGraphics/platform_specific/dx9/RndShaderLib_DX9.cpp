@@ -465,3 +465,10 @@ void TRndShaderLib::Reload() // FUNCTION: SHH 0x111717a0 // STUB: SHH360 0x82982
 // Xbox 360 inline and compiler-generated functions.
 // FUNCTION: SHH360 0x82982220 ?CreateVertexShader@D3DDevice@@QAAJPBKPAPAUD3DVertexShader@@@Z
 // FUNCTION: SHH360 0x82982280 ?CreatePixelShader@D3DDevice@@QAAJPBKPAPAUD3DPixelShader@@@Z
+
+// FUNCTION: SHH360 0x82982088 static D3DTag_Index
+// FUNCTION: SHH360 0x829820e8 static D3DTagCollection_Set
+// FUNCTION: SHH360 0x82982100 static D3DDevice_SetVertexShaderConstantF1
+// FUNCTION: SHH360 0x82982160 static D3DDevice_SetPixelShaderConstantF1
+// FUNCTION: SHH360 0x829821c0 static D3DDevice_SetVertexShaderConstantF
+// FUNCTION: SHH360 0x829821f0 static D3DDevice_SetPixelShaderConstantF

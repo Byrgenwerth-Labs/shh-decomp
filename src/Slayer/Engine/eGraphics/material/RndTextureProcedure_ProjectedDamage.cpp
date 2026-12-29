@@ -209,3 +209,8 @@ void TRndTextureProcedure_ProjectedDamage::PushInstruction(const TRndTextureProc
 // FUNCTION: SHH360 0x828961d0 ??$placement_new@VInstruction@TRndTextureProcedure_ProjectedDamage@@V12@@@YAPAVInstruction@TRndTextureProcedure_ProjectedDamage@@PAXABV01@@Z
 // FUNCTION: SHH360 0x828970a0 ??$UninitializedCopyOpt@PAVInstruction@TRndTextureProcedure_ProjectedDamage@@PAV12@@detail@opt@@YAXPAVInstruction@TRndTextureProcedure_ProjectedDamage@@00U?$IsPODTag@$0A@@01@@Z
 // FUNCTION: SHH360 0x82897170 ??$MoveOpt@PAVInstruction@TRndTextureProcedure_ProjectedDamage@@PAV12@@detail@opt@@YAXPAVInstruction@TRndTextureProcedure_ProjectedDamage@@00U?$IsPODTag@$0A@@01@@Z
+
+// FUNCTION: SHH360 0x82895618 static D3DDevice_SetRenderState
+// FUNCTION: SHH360 0x82895638 ?SetUV@TRndImmStreamAPI@@QAAXABUTVector2@@@Z
+// FUNCTION: SHH360 0x832dfbf0 static ??__Fcamera2D@?1??ExecuteInstructionClear@TRndTextureProcedure_ProjectedDamage@@AAAXABVInstruction@1@@Z@YAXXZ
+// FUNCTION: SHH360 0x832dfc00 static ??__Fcamera2D@?1??ExecuteInstructionRectangle@TRndTextureProcedure_ProjectedDamage@@AAAXAAVInstruction@1@@Z@YAXXZ

@@ -970,3 +970,10 @@ void TRndVolumetricAgent::UnloadShaders() // FUNCTION: SHH 0x11141410 // FUNCTIO
 
 // Xbox 360 inline and compiler-generated functions.
 // FUNCTION: SHH360 0x8295d5c0 ??0TVolumetricRenderingPass@@QAA@XZ
+
+// FUNCTION: SHH360 0x8295cdf0 static D3DTag_Index
+// FUNCTION: SHH360 0x8295ce50 static D3DTag_SamplerMask
+// FUNCTION: SHH360 0x8295ce80 static D3DDevice_SetSamplerState_AddressU_Inline
+// FUNCTION: SHH360 0x8295d1c0 static D3DDevice_SetPixelShaderConstantF1
+// FUNCTION: SHH360 0x8295d220 static D3DDevice_SetVertexShaderConstantF
+// FUNCTION: SHH360 0x8295d250 static D3DDevice_SetPixelShaderConstantF

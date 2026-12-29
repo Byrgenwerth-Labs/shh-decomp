@@ -345,10 +345,7 @@ extern unsigned int g_loadingThreadID;
 #define RndCurrentThreadID() Threading_GetCurrentThreadId()
 #ifdef _XBOX
 // The renderer reads the second buffer on the render thread. Helper name inferred.
-inline unsigned int RndThreadIndex()
-{
-	return RndCurrentThreadID() == TRndDeviceManager::GetRenderThreadID();
-}
+#define RndThreadIndex() (RndCurrentThreadID() == TRndDeviceManager::GetRenderThreadID())
 #else
 #define RndThreadIndex() 0
 #endif

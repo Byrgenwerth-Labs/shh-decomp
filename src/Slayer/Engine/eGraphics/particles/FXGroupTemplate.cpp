@@ -6,7 +6,7 @@
 #include "StdMem_Track.h"
 #include "StdMathTrig.h"
 #include "StdSimple.h"
-
+// flags-x360: /GS-
 #include "StdFile.h"
 #include "../../../StdGlobal/EGInterface.h"
 #include <string.h>
@@ -544,7 +544,7 @@ void TFXGroupTemplate::ResourceFree(void* pData) // FUNCTION: SHH 0x1100fed0 // 
 	delete static_cast<TFXGroupTemplate*>(pData);
 }
 
-void TFXGroupTemplate::Resource_GetDependencies(TArchiveReadFile& archive, TArray<TFileDependency>& fileDependencies) // FUNCTION: SHH 0x1100ff20 // STUB: SHH360 0x828421f8
+void TFXGroupTemplate::Resource_GetDependencies(TArchiveReadFile& archive, TArray<TFileDependency>& fileDependencies) // FUNCTION: SHH 0x1100ff20 // FUNCTION: SHH360 0x828421f8
 {
 
 	if (archive.IsFileEIFF())
@@ -656,3 +656,6 @@ void TFXGroupTemplate::GetOptionsList(TOptionsList& options) // FUNCTION: SHH 0x
 // FUNCTION: SHH360 0x828402f8 ??$UninitializedCopy@PAPAUTFXEventMapper@@PAPAU1@@opt@@YAXPAPAUTFXEventMapper@@00@Z
 // FUNCTION: SHH360 0x82840320 ??$Move@PAPAUTFXEventMapper@@PAPAU1@@opt@@YAXPAPAUTFXEventMapper@@00@Z
 // FUNCTION: SHH360 0x82841588 ??_GTFXGroupTemplate@@QAAPAXI@Z
+
+// FUNCTION: SHH360 0x83193fa8 static ??__E?m_strFadeDistance@TFXGroupTemplate@@0U?$TArray@UTString@@@@A@@YAXXZ
+// FUNCTION: SHH360 0x832df880 static ??__F?m_strFadeDistance@TFXGroupTemplate@@0U?$TArray@UTString@@@@A@@YAXXZ

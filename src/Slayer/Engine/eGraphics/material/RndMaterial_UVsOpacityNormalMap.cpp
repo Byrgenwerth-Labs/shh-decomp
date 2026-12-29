@@ -213,3 +213,10 @@ void TRndMaterial_UVsOpacityNormalMap::Render(TRndRenderable* pRenderable) // FU
 // FUNCTION: SHH 0x110db370 static UnloadMaterialShaders // FUNCTION: SHH360 0x82907dc0 static DeleteShaderLookupTables
 // FUNCTION: SHH 0x110dbc40 static SetMaterialShaders // FUNCTION: SHH360 0x82907eb8 static EnableShaders
 // FUNCTION: SHH360 0x82907d88 static GetInternalTextureStageIndex
+
+// Xbox 360 inline and compiler-generated functions.
+// FUNCTION: SHH360 0x82907958 static D3DTag_SamplerMask
+// FUNCTION: SHH360 0x82907988 static D3DDevice_SetSamplerState_AddressU_Inline
+// FUNCTION: SHH360 0x82907cc8 static D3DDevice_SetPixelShaderConstantF1
+// FUNCTION: SHH360 0x82907d28 static D3DDevice_SetVertexShaderConstantF
+// FUNCTION: SHH360 0x82907d58 static D3DDevice_SetPixelShaderConstantF

@@ -384,3 +384,6 @@ void TRndRainSplashAgent::Execute() // FUNCTION: SHH 0x11124320 // STUB: SHH360 
 
 
 // FUNCTION: SHH 0x11124c30 // FUNCTION: SHH360 0x82943c18
+
+// Xbox 360 inline and compiler-generated functions.
+// FUNCTION: SHH360 0x82943620 static D3DDevice_SetRenderState

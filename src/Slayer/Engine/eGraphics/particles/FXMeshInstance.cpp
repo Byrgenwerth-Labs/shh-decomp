@@ -195,7 +195,7 @@ int TFXMeshInstance::Tick(float fTimeElapsed, const TMatrix4& ptmParent) // FUNC
 	return 0;
 }
 
-int TFXMeshInstance::Render(const TMatrix4& tmCamera, const TMatrix4& tmObject, float fFade) // FUNCTION: SHH 0x10ffd6b0 // STUB: SHH360 0x82836400
+int TFXMeshInstance::Render(const TMatrix4& tmCamera, const TMatrix4& tmObject, float fFade) // FUNCTION: SHH 0x10ffd6b0 // FUNCTION: SHH360 0x82836400
 {
 	TResource<TFXMeshTemplate> pTemplate = m_pTemplate.m_pResBase;
 	if (pTemplate.IsPtrValid() && !m_bHidden)

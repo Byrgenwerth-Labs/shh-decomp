@@ -54,8 +54,8 @@ struct TRndThreadSafeMergeableFlags
 		return flags & val;
 	}
 	__forceinline TRndThreadSafeMergeableFlags& operator+=(const T val) { m_flags[RndThreadIndex()] += val; return *this; }
-	TRndThreadSafeMergeableFlags& operator-=(const T val) { m_flags[RndThreadIndex()] -= val; return *this; }
-	TRndThreadSafeMergeableFlags& operator=(const T val) { m_flags[RndThreadIndex()] = val; return *this; }
+	__forceinline TRndThreadSafeMergeableFlags& operator-=(const T val) { m_flags[RndThreadIndex()] -= val; return *this; }
+	__forceinline TRndThreadSafeMergeableFlags& operator=(const T val) { m_flags[RndThreadIndex()] = val; return *this; }
 	TRndThreadSafeMergeableFlags& Merge()
 	{
 		m_flags[0].m_sumFlags = (m_flags[0].m_sumFlags | m_flags[1].m_addFlags) & ~m_flags[1].m_deleteFlags;

@@ -349,3 +349,12 @@ void TRndMaterial_LerpMaskNormalMap::Render(TRndRenderable* pRenderable) // FUNC
 // FUNCTION: SHH 0x110a47b0 static UnloadMaterialShaders // FUNCTION: SHH360 0x828c7ed0 static DeleteShaderLookupTables
 // FUNCTION: SHH 0x110a54e0 static SetMaterialShaders // FUNCTION: SHH360 0x828c7fc8 static EnableShaders
 // FUNCTION: SHH360 0x828c7e98 static GetInternalTextureStageIndex
+
+// Xbox 360 inline and compiler-generated functions.
+// FUNCTION: SHH360 0x828c7a08 static D3DTag_Index
+// FUNCTION: SHH360 0x828c7a68 static D3DTag_SamplerMask
+// FUNCTION: SHH360 0x828c7a98 static D3DDevice_SetSamplerState_AddressU_Inline
+// FUNCTION: SHH360 0x828c7dd8 static D3DDevice_SetPixelShaderConstantF1
+// FUNCTION: SHH360 0x828c7e38 static D3DDevice_SetVertexShaderConstantF
+// FUNCTION: SHH360 0x828c7e68 static D3DDevice_SetPixelShaderConstantF
+// FUNCTION: SHH360 0x828c81d8 ?ProcessLerpVisualHint@TRndMaterial_LerpMaskNormalMap@@AAAXPAUTRndVisualHint@@PAM@Z

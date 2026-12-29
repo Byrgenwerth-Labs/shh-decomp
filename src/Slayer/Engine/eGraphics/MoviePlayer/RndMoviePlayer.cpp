@@ -1614,3 +1614,7 @@ template void TSList<TRndMoviePlayerPlatformSpecificData*>::PushBack(TRndMoviePl
 // FUNCTION: SHH360 0x82997228 ??_G?$TSList@PAUTRndMoviePlayer@@@@QAAPAXI@Z
 // FUNCTION: SHH360 0x82997278 ??_G?$TSList@PAUTRndMoviePlayerPlatformSpecificData@@@@QAAPAXI@Z
 // FUNCTION: SHH360 0x829972c8 ??_G?$TSList@PAUTRndTexture@@@@QAAPAXI@Z
+
+// FUNCTION: SHH360 0x82992d10 static D3DTag_SamplerMask
+// FUNCTION: SHH360 0x82992d40 static D3DDevice_SetSamplerState_AddressU_Inline
+// FUNCTION: SHH360 0x82993080 static D3DDevice_SetPixelShaderConstantF

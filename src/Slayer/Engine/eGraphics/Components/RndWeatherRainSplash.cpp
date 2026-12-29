@@ -225,7 +225,7 @@ void TRndRainSplash::OnMapLoad() // FUNCTION: SHH 0x11185690 // STUB: SHH360 0x8
 			pParticle->m_vSizeEnd = TRndWeatherManager::RandInRange(m_rainSplashSizeEndMin, m_rainSplashSizeEndMax);
 		}
 	}
-	m_pOcclusionHint = static_cast<TRndVisualHintP_WeatherData*>(pRenderable->m_visualHints[0].GetFirstHintOfType(RND_VISUALHINT_WEATHER_DATA, RND_VISUALHINTLIFE_PERSISTENT));
+	m_pOcclusionHint = static_cast<TRndVisualHintP_WeatherData*>(pRenderable->m_visualHints[RndThreadIndex()].GetFirstHintOfType(RND_VISUALHINT_WEATHER_DATA, RND_VISUALHINTLIFE_PERSISTENT));
 }
 
 
@@ -280,7 +280,7 @@ bool TRndRainSplash::ShouldWeSpawn() const // FUNCTION: SHH 0x11185b90 // FUNCTI
 }
 
 
-void TRndRainSplash::SetTexture(TResource<TRndTexture>& texture) // FUNCTION: SHH 0x11185ba0 // STUB: SHH360 0x829a34a8
+void TRndRainSplash::SetTexture(TResource<TRndTexture>& texture) // FUNCTION: SHH 0x11185ba0 // FUNCTION: SHH360 0x829a34a8
 {
 	m_texHandle = texture;
 	if (m_pMaterial.IsPtrValid())

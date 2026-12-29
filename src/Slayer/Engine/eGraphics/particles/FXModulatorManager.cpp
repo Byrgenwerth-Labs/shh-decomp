@@ -15,7 +15,7 @@
 #include "../../../StdGlobal/EGInterface.h"
 #include "../../../StdOS/PC/pcStdFile.h"
 static inline TEInterface* IEngine() { return IStandard->base.pIF; }
-
+// flags-x360: /GS-
 
 // GLOBAL: SHH 0x11dfd438
 TFXModulatorManagerPersistent* TFXModulatorManager::sm_pData;
@@ -45,7 +45,7 @@ const char* TFXModulatorManager::GetLastError() // FUNCTION: SHH 0x110223e0 // F
 	return *TPersistentData<TFXModulatorManagerPersistent>::Get().m_strLastError;
 }
 
-bool TFXModulatorManager::ImportDir(const char* dir) // FUNCTION: SHH 0x11022420 // STUB: SHH360 0x8284bdc8
+bool TFXModulatorManager::ImportDir(const char* dir) // FUNCTION: SHH 0x11022420 // FUNCTION: SHH360 0x8284bdc8
 {
 	TArray<TRefFile*> FileList;
 	TString fPath("%s\\*.mod", dir);
@@ -165,7 +165,7 @@ bool TFXModulatorManager::ExportDir(const char* dir) // FUNCTION: SHH 0x110229a0
 	return bSuccess;
 }
 
-bool TFXModulatorManager::SaveCompiledTables(const char* dir, const char* fname) // FUNCTION: SHH 0x11022bf0 // STUB: SHH360 0x8284c828
+bool TFXModulatorManager::SaveCompiledTables(const char* dir, const char* fname) // FUNCTION: SHH 0x11022bf0 // FUNCTION: SHH360 0x8284c828
 {
 	bool bSuccess = false;
 	TArray<TModulatorTableArchive> m_aModTableArray;
@@ -220,7 +220,7 @@ bool TFXModulatorManager::SaveCompiledTables(const char* dir, const char* fname)
 	return bSuccess;
 }
 
-bool TFXModulatorManager::SaveCompiledTable(const char* pszPath, bool bMulti) // FUNCTION: SHH 0x11022f20 // STUB: SHH360 0x8284cac0
+bool TFXModulatorManager::SaveCompiledTable(const char* pszPath, bool bMulti) // FUNCTION: SHH 0x11022f20 // FUNCTION: SHH360 0x8284cac0
 {
 	bool bSuccess = false;
 	int nTableVersion = 2;
@@ -357,7 +357,7 @@ bool TFXModulatorManager::LoadModulator(const char* filename) // FUNCTION: SHH 0
 	return bResult;
 }
 
-bool TFXModulatorManager::SaveModulator(int index, const char* dir) // FUNCTION: SHH 0x110235f0 // STUB: SHH360 0x8284b440
+bool TFXModulatorManager::SaveModulator(int index, const char* dir) // FUNCTION: SHH 0x110235f0 // FUNCTION: SHH360 0x8284b440
 {
 	bool bResult = false;
 	if (index >= MF_LAST && index < MODULATOR_MAX && GetModulatorByIndex(index))
@@ -670,10 +670,10 @@ inline void TFXModulatorManagerPersistent::Clear() // FUNCTION: SHH 0x11024a60 /
 // FUNCTION: SHH 0x11024ed0 ??1?$TArray@UTModulatorTableArchive@@@@UAE@XZ // FUNCTION: SHH360 0x8284baa8
 // FUNCTION: SHH 0x11024fe0 ?OnHeapSwitch@?$TArray@UTModulatorTableArchive@@@@UAEXXZ // FUNCTION: SHH360 0x8284a8f0
 // FUNCTION: SHH 0x11025020 ?OnHeapReset@?$TArray@UTModulatorTableArchive@@@@UAEXXZ // FUNCTION: SHH360 0x8284bb20
-// FUNCTION: SHH 0x11025100 ??$?6UTModulatorTableArchive@@@@YAAAUTArchive@@AAU0@AAU?$TArray@UTModulatorTableArchive@@@@@Z // STUB: SHH360 0x8284c618
+// FUNCTION: SHH 0x11025100 ??$?6UTModulatorTableArchive@@@@YAAAUTArchive@@AAU0@AAU?$TArray@UTModulatorTableArchive@@@@@Z // FUNCTION: SHH360 0x8284c618
 // FUNCTION: SHH 0x11025260 ?SetLength@?$TArray@UTModulatorTableArchive@@@@QAEXHABUTModulatorTableArchive@@@Z // FUNCTION: SHH360 0x8284c3f0
 // FUNCTION: SHH 0x110253b0 ?At@?$TArray@UTModulatorTableArchive@@@@QAEAAUTModulatorTableArchive@@H@Z // FUNCTION: SHH360 0x8284a938
-// FUNCTION: SHH 0x110254a0 ?Add@?$TArray@UTModulatorTableArchive@@@@QAEHABUTModulatorTableArchive@@@Z // STUB: SHH360 0x8284c4d0
+// FUNCTION: SHH 0x110254a0 ?Add@?$TArray@UTModulatorTableArchive@@@@QAEHABUTModulatorTableArchive@@@Z // FUNCTION: SHH360 0x8284c4d0
 template int TArray<TModulatorTableArchive>::Add(const TModulatorTableArchive&);
 // FUNCTION: SHH 0x110256a0 ??$WriteArrayHeader@UTModulatorTableArchive@@@detail@@YAXAAUTArchive@@ABU?$TArray@UTModulatorTableArchive@@@@@Z // FUNCTION: SHH360 0x8284ae20
 // FUNCTION: SHH 0x11025760 ?Erase@?$TArray@UTModulatorTableArchive@@@@QAEXPAUTModulatorTableArchive@@0@Z // FUNCTION: SHH360 0x8284aee8

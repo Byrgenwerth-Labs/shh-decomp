@@ -8,7 +8,7 @@
 #include "../system/RndMemory.h"
 #include <d3d9.h>
 #include "RndVtxFormat.h"
-
+// flags-x360: /GS-
 
 
 
@@ -674,7 +674,7 @@ void TRndImmGeometry::OnMapUnload() // FUNCTION: SHH 0x11045d30 // FUNCTION: SHH
 }
 
 
-TRndImmGeometry::TRndImmGeometry() // FUNCTION: SHH 0x11046050 // STUB: SHH360 0x82865a50
+TRndImmGeometry::TRndImmGeometry() // FUNCTION: SHH 0x11046050 // FUNCTION: SHH360 0x82865a50
 {
 	m_pImmMaterial = 0;
 	m_pMaterial = 0;
@@ -782,7 +782,7 @@ void TRndImmStreamFormat::Clean() // FUNCTION: SHH 0x110463c0 // FUNCTION: SHH36
 }
 
 
-void TRndImmStreamFormat::SetStreamFormat(TRndVtxFormat* pVtxFormat, unsigned short streamID) // FUNCTION: SHH 0x11046420 // STUB: SHH360 0x82862778
+void TRndImmStreamFormat::SetStreamFormat(TRndVtxFormat* pVtxFormat, unsigned short streamID) // FUNCTION: SHH 0x11046420 // FUNCTION: SHH360 0x82862778
 {
 	if (pVtxFormat)
 	{
@@ -960,7 +960,7 @@ TRndImmMaterial* TRndImmGeometry::CreateMaterial(TRndTexture* pTexture, const un
 }
 
 
-void TRndImmGeometry::InitialiseBatch(const unsigned int primType, const int maxVertices, const unsigned int buffType, const unsigned int vtxComponents, const eRndCoordSystem coordSystem) // FUNCTION: SHH 0x11046af0 // STUB: SHH360 0x82864688
+void TRndImmGeometry::InitialiseBatch(const unsigned int primType, const int maxVertices, const unsigned int buffType, const unsigned int vtxComponents, const eRndCoordSystem coordSystem) // FUNCTION: SHH 0x11046af0 // FUNCTION: SHH360 0x82864688
 {
 	const unsigned int multiStripMask = primType & 0x40;
 	const unsigned int basePrim = primType & 0x3f;
@@ -1118,7 +1118,7 @@ void TRndImmGeometry::SetMaterial(const TResource<TRndMaterial>& pMaterial, TRnd
 	m_pMaterial->AttachToRenderable(this);
 	m_pImmMaterial = pImmMaterial;
 }
-void TRndImmGeometry::AddToRenderList(const int renderPipeID, const int numVerts) // FUNCTION: SHH 0x11047110 // STUB: SHH360 0x82864a48
+void TRndImmGeometry::AddToRenderList(const int renderPipeID, const int numVerts) // FUNCTION: SHH 0x11047110 // FUNCTION: SHH360 0x82864a48
 {
 	ASSERTMSG((renderPipeID > -1) && (renderPipeID < Int(TRndScene::GetNumActiveLists())), TString("Invalid render list!"));
 	ASSERTMSG(m_pMaterial.IsPtrValid(), TString("TRndImmGeometry::AddToRenderList::No material defined! You need to set a material for the ImmGeometry before rendering!"));
@@ -1131,7 +1131,7 @@ void TRndImmGeometry::AddToRenderList(const int renderPipeID, const int numVerts
 
 
 
-void TRndImmGeometry::PrepareRender() // FUNCTION: SHH 0x11047310 // STUB: SHH360 0x82862928
+void TRndImmGeometry::PrepareRender() // FUNCTION: SHH 0x11047310 // FUNCTION: SHH360 0x82862928
 {
 	TRndCameraState::SetWorldMtx((m_flags & RND_IMM_HAS_WORLD_MATRIX) ? &m_worldTransform[RndOutBufferIndex] : 0);
 }
@@ -1213,7 +1213,7 @@ void TRndImmGeometry::SynchronizeForMultiThreading() // FUNCTION: SHH 0x11047520
 
 
 
-void TRndInstancedImmGeometry::AddToRenderList(const int renderPipeID) // FUNCTION: SHH 0x11047530 // STUB: SHH360 0x82862ae0
+void TRndInstancedImmGeometry::AddToRenderList(const int renderPipeID) // FUNCTION: SHH 0x11047530 // FUNCTION: SHH360 0x82862ae0
 {
 	ASSERTMSG((renderPipeID > -1) && (renderPipeID < Int(TRndScene::GetNumActiveLists())), TString("Invalid render list!"));
 
@@ -1235,9 +1235,9 @@ void TRndInstancedImmGeometry::Render() // FUNCTION: SHH 0x11047660 // FUNCTION:
 }
 
 
-void TRndInstancedImmGeometry::PrepareRender() // FUNCTION: SHH 0x11047690 // STUB: SHH360 0x82862ca0
+void TRndInstancedImmGeometry::PrepareRender() // FUNCTION: SHH 0x11047690 // FUNCTION: SHH360 0x82862ca0
 {
-	TRndCameraState::SetWorldMtx(m_worldTransform);
+	TRndCameraState::SetWorldMtx(&m_worldTransform[RndOutBufferIndex]);
 }
 
 

@@ -576,7 +576,11 @@ void TRndRadiance::LoadFromArchive(TArchive& archive) // FUNCTION: SHH 0x110f193
 				unsigned char blue = *pCur++;
 				if (j < 6)
 				{
+#ifdef _XBOX
+					m_pData[i].m_light[j].SetColor(static_cast<float>(red) / 255.0f, static_cast<float>(green) / 255.0f, static_cast<float>(blue) / 255.0f);
+#else
 					m_pData[i].m_light[j].SetColor(static_cast<float>(red) / 255.0, static_cast<float>(green) / 255.0, static_cast<float>(blue) / 255.0);
+#endif
 				}
 			}
 		}
@@ -593,6 +597,9 @@ void TRndRadiance::LoadFromArchive(TArchive& archive) // FUNCTION: SHH 0x110f193
 			for (unsigned int j = 0; j < 6; ++j)
 			{
 				unsigned short col = *pCur++;
+#ifdef _XBOX
+				col = static_cast<unsigned short>((col << 8) | (col >> 8));
+#endif
 				m_pData[i].m_light[j].SetColor(col);
 			}
 		}
@@ -601,13 +608,6 @@ void TRndRadiance::LoadFromArchive(TArchive& archive) // FUNCTION: SHH 0x110f193
 	m_nodeDimx = m_dimx + 1;
 	m_nodeDimy = (m_dimx + 1) * (m_dimy + 1);
 }
-
-
-
-
-
-
-
 
 
 
@@ -711,3 +711,5 @@ void TRndRadiance::LoadFromArchive(TArchive& archive) // FUNCTION: SHH 0x110f193
 // FUNCTION: SHH360 0x82919e08 ??0TRndRadianceColourHiRes@@QAA@MMM@Z
 // FUNCTION: SHH360 0x82919f30 ??0TRndRadianceNodeHiRes@@QAA@XZ
 // FUNCTION: SHH360 0x8291aab0 ??_FTQuat@@QAAXXZ
+
+// FUNCTION: SHH360 0x83194e98 static ??__Es_blackNode@@YAXXZ

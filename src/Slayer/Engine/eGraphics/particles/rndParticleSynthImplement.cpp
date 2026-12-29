@@ -3,7 +3,7 @@
 #include "StdMemory.h"
 #include "StdSimple.h"
 #include "../material/RndTexture.h"
-// flags-x360: /D RND_HINT_INTERNAL
+// flags-x360: /D RND_HINT_INTERNAL /GS-
 #include "StdDynArray.hpp"
 
 namespace { enum { TEMPLATE_CACHE_DIVISOR = 1009 }; }
@@ -95,7 +95,7 @@ TResource<TFXGroupTemplate> TParticleSynthSlayerInterface::Group_Lock(const char
 	return hGroup;
 }
 
-bool TParticleSynthSlayerInterface::Group_IsLocked(const char* pszGroupName) // FUNCTION: SHH 0x10fe52e0 // STUB: SHH360 0x8282a8b8
+bool TParticleSynthSlayerInterface::Group_IsLocked(const char* pszGroupName) // FUNCTION: SHH 0x10fe52e0 // FUNCTION: SHH360 0x8282a8b8
 {
 	char lookupName[256];
 
@@ -604,7 +604,7 @@ void TParticleSynthSlayerInterface::Texture_GetSize(TResource<TRndTexture>& hndT
 
 
 
-TResource<TRndModel> TParticleSynthSlayerInterface::AllocMeshModelInst(const TString& strFilename) // FUNCTION: SHH 0x10fe77a0 // STUB: SHH360 0x8282a288
+TResource<TRndModel> TParticleSynthSlayerInterface::AllocMeshModelInst(const TString& strFilename) // FUNCTION: SHH 0x10fe77a0 // FUNCTION: SHH360 0x8282a288
 {
 	TResource<TRndModel> pModel;
 	bool lowresMesh = false;
@@ -778,7 +778,7 @@ const char* TParticleSynthSlayerInterface::QueryBlendShapeName(TResource<TRndMod
 
 
 // FUNCTION: SHH 0x10fe9e50 ?SetData@TRndImmStreamAPI@@QAEXPAX@Z // FUNCTION: SHH360 0x82826658
-// FUNCTION: SHH 0x10fe9ed0 ?Set@TParticleStream@@QAEXABUTParticle@@@Z // STUB: SHH360 0x82826768
+// FUNCTION: SHH 0x10fe9ed0 ?Set@TParticleStream@@QAEXABUTParticle@@@Z // FUNCTION: SHH360 0x82826768
 // FUNCTION: SHH 0x10fea090 ?SetBits@TRndSMData@@AAEXI@Z // FUNCTION: SHH360 0x828262a0
 
 // Xbox 360 inline and compiler-generated functions.

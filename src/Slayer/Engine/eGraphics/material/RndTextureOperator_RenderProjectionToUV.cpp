@@ -76,7 +76,7 @@ void TRndTextureOperator_OverrideModelRenderToTexture::UploadProjectionAttenuati
 	};
 }
 
-void TRndTextureOperator_OverrideModelRenderToTexture::Execute() // FUNCTION: SHH 0x11076a80 // STUB: SHH360 0x8288f3e8
+void TRndTextureOperator_OverrideModelRenderToTexture::Execute() // FUNCTION: SHH 0x11076a80 // FUNCTION: SHH360 0x8288f3e8
 {
 	BeginBatch();
 	ExecuteBatch();
@@ -84,14 +84,14 @@ void TRndTextureOperator_OverrideModelRenderToTexture::Execute() // FUNCTION: SH
 }
 
 
-void TRndTextureOperator_OverrideModelRenderToTexture::Execute(const TArray<int>& meshIndices, const TArray<int>& materialIndices) // FUNCTION: SHH 0x11076ab0 // STUB: SHH360 0x8288f300
+void TRndTextureOperator_OverrideModelRenderToTexture::Execute(const TArray<int>& meshIndices, const TArray<int>& materialIndices) // FUNCTION: SHH 0x11076ab0 // FUNCTION: SHH360 0x8288f300
 {
 	BeginBatch();
 	ExecuteBatch(meshIndices, materialIndices);
 	EndBatch();
 }
 
-void TRndTextureOperator_OverrideModelRenderToTexture::BeginBatch() // FUNCTION: SHH 0x11076ae0 // STUB: SHH360 0x8288e358
+void TRndTextureOperator_OverrideModelRenderToTexture::BeginBatch() // FUNCTION: SHH 0x11076ae0 // FUNCTION: SHH360 0x8288e358
 {
 	ASSERTMSG(m_RenderTarget != NULL, "Invalid call to BeginBatch without having setup a renderTarget");
 	if (m_RenderTarget == NULL)
@@ -241,7 +241,7 @@ void TRndTextureOperator_OverrideModelRenderToTexture::ExecuteBatch(const TArray
 
 }
 
-void TRndTextureOperator_OverrideModelRenderToTexture::EndBatch() // FUNCTION: SHH 0x11077480 // STUB: SHH360 0x8288e288
+void TRndTextureOperator_OverrideModelRenderToTexture::EndBatch() // FUNCTION: SHH 0x11077480 // FUNCTION: SHH360 0x8288e288
 {
 	TRndCameraState::EndContext();
 	TRndCameraState::PopCurrent();
@@ -264,3 +264,11 @@ void TRndTextureOperator_OverrideModelRenderToTexture::EndBatch() // FUNCTION: S
 
 // Xbox 360 inline and compiler-generated functions.
 // FUNCTION: SHH360 0x8288e2f8 ??_ETRndProjectorLight@@WMA@AAPAXI@Z
+
+// FUNCTION: SHH360 0x8288dab0 static D3DTag_SamplerMask
+// FUNCTION: SHH360 0x8288dae0 static D3DDevice_SetSamplerState_AddressU_Inline
+// FUNCTION: SHH360 0x8288de20 static D3DDevice_SetPixelShaderConstantF1
+// FUNCTION: SHH360 0x8288de80 static D3DDevice_SetVertexShaderConstantF
+// FUNCTION: SHH360 0x8288deb0 static D3DDevice_SetPixelShaderConstantF
+// FUNCTION: SHH360 0x832dfb80 static ??__Flight@?1??UploadProjectionAttenuation@TRndTextureOperator_OverrideModelRenderToTexture@@AAAXXZ@YAXXZ
+// FUNCTION: SHH360 0x832dfb90 static ??__FlocalCamera@?6??BeginBatch@TRndTextureOperator_OverrideModelRenderToTexture@@QAAXXZ@YAXXZ

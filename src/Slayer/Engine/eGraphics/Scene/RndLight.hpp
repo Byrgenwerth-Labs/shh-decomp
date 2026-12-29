@@ -124,12 +124,12 @@ inline void TRndLight::SetName(const char* pName) // FUNCTION: SHH 0x10e50670 //
 	StrCpy(m_pName, pName);
 }
 
-inline void TRndVertexLight::SetPosition(const TVector& p) // FUNCTION: SHH 0x110ed390 // STUB: SHH360 0x82914e20
+inline void TRndVertexLight::SetPosition(const TVector& p) // FUNCTION: SHH 0x110ed390 // FUNCTION: SHH360 0x82914e20
 {
 	SetLookAtMatrix(p, p + TVector(m_matrix.rz));
 }
 
-inline void TRndVertexLight::SetDirection(const TVector& p) // FUNCTION: SHH 0x110ed420 // STUB: SHH360 0x82914ed8
+inline void TRndVertexLight::SetDirection(const TVector& p) // FUNCTION: SHH 0x110ed420 // FUNCTION: SHH360 0x82914ed8
 {
 	TVector position(m_matrix.rl);
 	SetLookAtMatrix(position, position + p);
@@ -220,7 +220,7 @@ inline void TRndPixelLight::SetPosition(const TVector& p) // FUNCTION: SHH 0x108
 	SetLookAtMatrix(p, p + TVector(m_matrix.rz));
 }
 
-inline void TRndPixelLight::SetDirection(const TVector& p) // FUNCTION: SHH 0x10e50bb0 // STUB: SHH360 0x82914d48
+inline void TRndPixelLight::SetDirection(const TVector& p) // FUNCTION: SHH 0x10e50bb0 // FUNCTION: SHH360 0x82914d48
 {
 	TVector position(m_matrix.rl);
 	SetLookAtMatrix(position, position + p);

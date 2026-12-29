@@ -351,7 +351,7 @@ inline TResource<TRndTexture>& TRndMaterial::GetTexture(unsigned short textureId
 
 
 
-inline void TRndMaterial::SetTexture(unsigned short textureIdx, TResource<TRndTexture> pTexture) // FUNCTION: SHH 0x103835d0 // FUNCTION: SHH360 0x82424920
+RND_FORCEINLINE void TRndMaterial::SetTexture(unsigned short textureIdx, TResource<TRndTexture> pTexture) // FUNCTION: SHH 0x103835d0 // FUNCTION: SHH360 0x82424920
 {
 	ASSERTMSG(textureIdx < m_numTextures, TString("Out of range texture slot while trying to set texture"));
 	m_pTextures[textureIdx] = pTexture;

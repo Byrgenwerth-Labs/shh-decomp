@@ -595,7 +595,7 @@ void TRndWeatherSnow::OnMapLoad() // FUNCTION: SHH 0x11189680 // STUB: SHH360 0x
 			pParticle->m_vSize = static_cast<unsigned int>(GetSnowSize());
 		}
 	}
-	m_pOcclusionHint = static_cast<TRndVisualHintP_WeatherData*>(pGeometry->m_visualHints[0].GetFirstHintOfType(RND_VISUALHINT_WEATHER_DATA, RND_VISUALHINTLIFE_PERSISTENT));
+	m_pOcclusionHint = static_cast<TRndVisualHintP_WeatherData*>(pGeometry->m_visualHints[RndThreadIndex()].GetFirstHintOfType(RND_VISUALHINT_WEATHER_DATA, RND_VISUALHINTLIFE_PERSISTENT));
 }
 
 
@@ -820,7 +820,7 @@ bool TRndWeatherSnow::Tick(const TMatrix4& cameraMatrix, float elapsedTime) // F
 
 }
 
-void TRndWeatherSnow::SetSnowTexture(TResource<TRndTexture>& texture) // FUNCTION: SHH 0x11189eb0 // STUB: SHH360 0x829a55b0
+void TRndWeatherSnow::SetSnowTexture(TResource<TRndTexture>& texture) // FUNCTION: SHH 0x11189eb0 // FUNCTION: SHH360 0x829a55b0
 {
 	m_texHandle = texture;
 	if (m_pMaterial.IsPtrValid())

@@ -231,3 +231,10 @@ void TRndMaterial_Mirror::Render(TRndRenderable* pRenderable) // FUNCTION: SHH 0
 // FUNCTION: SHH 0x110b7970 static UnloadMaterialShaders // FUNCTION: SHH360 0x828de158 static DeleteShaderLookupTables
 // FUNCTION: SHH360 0x828de120 static GetInternalTextureStageIndex
 // FUNCTION: SHH360 0x828de250 static EnableShaders
+
+// Xbox 360 inline and compiler-generated functions.
+// FUNCTION: SHH360 0x828ddcf0 static D3DTag_SamplerMask
+// FUNCTION: SHH360 0x828ddd20 static D3DDevice_SetSamplerState_AddressU_Inline
+// FUNCTION: SHH360 0x828de060 static D3DDevice_SetPixelShaderConstantF1
+// FUNCTION: SHH360 0x828de0c0 static D3DDevice_SetVertexShaderConstantF
+// FUNCTION: SHH360 0x828de0f0 static D3DDevice_SetPixelShaderConstantF

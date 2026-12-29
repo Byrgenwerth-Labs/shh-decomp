@@ -260,3 +260,10 @@ void TRndMaterial::SetStaticShadowmap(unsigned int textureID, TRndTexture* pText
 
 // Xbox 360 inline and compiler-generated functions.
 // FUNCTION: SHH360 0x82898538 ??0TRndColorConvert@@QAA@PBM@Z
+
+// FUNCTION: SHH360 0x828980a8 static D3DTag_Index
+// FUNCTION: SHH360 0x82898108 static D3DTag_SamplerMask
+// FUNCTION: SHH360 0x82898138 static D3DDevice_SetSamplerState_AddressU_Inline
+// FUNCTION: SHH360 0x82898478 static D3DDevice_SetPixelShaderConstantF1
+// FUNCTION: SHH360 0x828984d8 static D3DDevice_SetVertexShaderConstantF
+// FUNCTION: SHH360 0x82898508 static D3DDevice_SetPixelShaderConstantF

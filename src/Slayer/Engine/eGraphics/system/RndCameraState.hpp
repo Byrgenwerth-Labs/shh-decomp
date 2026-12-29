@@ -23,7 +23,7 @@ RND_FORCEINLINE TRndCamera* TRndCameraState::GetCurrent()
 inline const TRndTexture* TRndCameraState::GetRenderTarget(const int rtIdx) { return TRndDriver::GetRenderTarget(rtIdx); }
 
 
-inline void TRndCameraState::PushCurrent(TRndCameraBase* pCamera)
+RND_FORCEINLINE void TRndCameraState::PushCurrent(TRndCameraBase* pCamera)
 {
 	ASSERT(s_ppCurrentCamera < (s_ppCameraStack+RND_CAMERA_STACK));
 
@@ -34,7 +34,7 @@ inline void TRndCameraState::PushCurrent(TRndCameraBase* pCamera)
 }
 
 
-inline void TRndCameraState::PopCurrent()
+RND_FORCEINLINE void TRndCameraState::PopCurrent()
 {
 	ASSERT(s_ppCurrentCamera > s_ppCameraStack);
 
@@ -89,7 +89,7 @@ inline void TRndCameraState::SetRenderTarget(const TRndFrameBuffer& newFrameBuff
 	}
 }
 
-inline void TRndCameraState::SetWorldMtx(const TMatrix4* pMatrix) // FUNCTION: SHH 0x11160380 // FUNCTION: SHH360 0x8285eee0
+RND_FORCEINLINE void TRndCameraState::SetWorldMtx(const TMatrix4* pMatrix) // FUNCTION: SHH 0x11160380 // FUNCTION: SHH360 0x8285eee0
 {
 	if (pMatrix)
 	{

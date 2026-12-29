@@ -207,3 +207,10 @@ void TRndMaterial_DualNormalMap::Render(TRndRenderable* pRenderable) // FUNCTION
 // FUNCTION: SHH 0x11086c20 static UnloadMaterialShaders // FUNCTION: SHH360 0x828a0bd8 static DeleteShaderLookupTables
 // FUNCTION: SHH 0x11087520 static SetMaterialShaders // FUNCTION: SHH360 0x828a0cd0 static EnableShaders
 // FUNCTION: SHH360 0x828a0ba0 static GetInternalTextureStageIndex
+
+// Xbox 360 inline and compiler-generated functions.
+// FUNCTION: SHH360 0x828a0770 static D3DTag_SamplerMask
+// FUNCTION: SHH360 0x828a07a0 static D3DDevice_SetSamplerState_AddressU_Inline
+// FUNCTION: SHH360 0x828a0ae0 static D3DDevice_SetPixelShaderConstantF1
+// FUNCTION: SHH360 0x828a0b40 static D3DDevice_SetVertexShaderConstantF
+// FUNCTION: SHH360 0x828a0b70 static D3DDevice_SetPixelShaderConstantF

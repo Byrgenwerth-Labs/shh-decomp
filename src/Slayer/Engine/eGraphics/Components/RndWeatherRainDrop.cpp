@@ -16,7 +16,7 @@ TVectorP TRainParticles::s_lastGridPos;
 #include "rndWeatherMgr.h"
 #include "../system/RndDisplayManager.h"
 #include "../RndTimers.h"
-struct TParticleStream { TVectorP m_vPosition; float m_size; unsigned int m_vColor; unsigned int m_normal_frame; unsigned int m_velocity; short m_vRotation; short m_vAspect; };
+#include "../particles/RndParticle.h"
 #include "../Scene/RndCamera.hpp"
 
 
@@ -112,11 +112,11 @@ TRainParticleSystem::TRainParticleSystem(const unsigned short availableParticles
 	TRainParticles::s_lastGridPos = TVectorP(-9999.0f, -9999.0f, -9999.0f);
 }
 
-
-
-
-
-
+#ifdef _XBOX
+static const float RAIN_SIZE_SCALE = 32.0f;
+#else
+static const double RAIN_SIZE_SCALE = 32.0;
+#endif
 
 
 
@@ -139,9 +139,9 @@ void TRainParticleSystem::Update(const float elapsedTime) // FUNCTION: SHH 0x111
 							const float vx = pParticle->m_vVelocity.x * partSpeed; const float vy = pParticle->m_vVelocity.y * partSpeed; const float vz = pParticle->m_vVelocity.z * partSpeed;
 							pParticle->m_vPosition.x += vx; pParticle->m_vPosition.y += vy; pParticle->m_vPosition.z += vz;
 							TVectorP normal = pParticle->m_vVelocity; TColor& col = pParticle->m_vColor; normal.Normalize();
-							TParticleStream pcontrol; pcontrol.m_vPosition = pParticle->m_vPosition; pcontrol.m_size = pParticle->m_vSize / 32.0;
-							pcontrol.m_vColor = (col.a << 24) | (col.b << 16) | (col.g << 8) | col.r; pcontrol.m_normal_frame = 0;
-							pcontrol.m_velocity = (static_cast<unsigned char>(normal.z * 127.0 + 128.0) << 16) | (static_cast<unsigned char>(normal.y * 127.0 + 128.0) << 8) | static_cast<unsigned char>(normal.x * 127.0 + 128.0);
+							TParticleStream pcontrol; pcontrol.m_vPosition = pParticle->m_vPosition; pcontrol.m_size = pParticle->m_vSize / RAIN_SIZE_SCALE;
+							pcontrol.m_vColor = PARTICLE_STREAM_COLOR(col); pcontrol.m_normal_frame = 0;
+							pcontrol.m_velocity = PARTICLE_STREAM_VELOCITY(normal);
 							pcontrol.m_vAspect = pParticle->m_vAspect; vertices.SetData(&pcontrol); vertices.Next();
 						}
 					} else { *ppParticle = pNextParticle; pSimpleParticle->m_vLifeLeft = -1.0f; pSimpleParticle->m_vNext = m_vFreeHead; m_vFreeHead = pSimpleParticle; --particleCount; }
@@ -274,7 +274,7 @@ void TRainParticleSystem::Update(const float elapsedTime) // FUNCTION: SHH 0x111
 
 
 
-void TRainParticles::RenderParticles(TSimpleParticleMaterial* pMaterial, TRndCamera* camera) // FUNCTION: SHH 0x11183130 // STUB: SHH360 0x829a1f80
+void TRainParticles::RenderParticles(TSimpleParticleMaterial* pMaterial, TRndCamera* camera) // FUNCTION: SHH 0x11183130 // FUNCTION: SHH360 0x829a1f80
 {
 	if (!camera)
 		return;
@@ -537,7 +537,7 @@ void TRndWeatherRain::OnMapLoad() // FUNCTION: SHH 0x11183e00 // STUB: SHH360 0x
 	pRenderable->VisualHintPersist_WeatherData(TVector(0.0f, 0.0f, 0.0f), TVector2(0.0f, 0.0f));
 	pRenderable->SetRenderPassHint_PostBackBufferBlur();
 
-	m_pOcclusionHint = static_cast<TRndVisualHintP_WeatherData*>(pRenderable->m_visualHints[0].GetFirstHintOfType(RND_VISUALHINT_WEATHER_DATA, RND_VISUALHINTLIFE_PERSISTENT));
+	m_pOcclusionHint = static_cast<TRndVisualHintP_WeatherData*>(pRenderable->m_visualHints[RndThreadIndex()].GetFirstHintOfType(RND_VISUALHINT_WEATHER_DATA, RND_VISUALHINTLIFE_PERSISTENT));
 
 	s_pRainParticleSystem->Reset();
 	m_pParticleMaterial->SetRenderable(pRenderable);
@@ -781,7 +781,7 @@ bool TRndWeatherRain::Tick(const TMatrix4& cameraMatrix, float elapsedTime) // F
 
 
 
-void TRndWeatherRain::SetTextures(TResource<TRndTexture>& diffuse, TResource<TRndTexture>& normal, TResource<TRndTexture>& splash) // FUNCTION: SHH 0x11184350 // STUB: SHH360 0x829a1da8
+void TRndWeatherRain::SetTextures(TResource<TRndTexture>& diffuse, TResource<TRndTexture>& normal, TResource<TRndTexture>& splash) // FUNCTION: SHH 0x11184350 // FUNCTION: SHH360 0x829a1da8
 {
 	m_splash.SetTexture(splash);
 	m_rainDropDiffuseTexture = diffuse;

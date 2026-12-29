@@ -316,3 +316,10 @@ void TRndVFXHeatHaze::Render() // FUNCTION: SHH 0x1115fba0 // STUB: SHH360 0x829
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x11160340 ??_ETRndVFXHeatHaze@@UAEPAXI@Z // FUNCTION: SHH360 0x8297f668
 // FUNCTION: SHH360 0x8297db98 static GetInternalTextureStageIndex
+
+// Xbox 360 inline and compiler-generated functions.
+// FUNCTION: SHH360 0x8297d768 static D3DTag_SamplerMask
+// FUNCTION: SHH360 0x8297d798 static D3DDevice_SetSamplerState_AddressU_Inline
+// FUNCTION: SHH360 0x8297dad8 static D3DDevice_SetPixelShaderConstantF1
+// FUNCTION: SHH360 0x8297db38 static D3DDevice_SetVertexShaderConstantF
+// FUNCTION: SHH360 0x8297db68 static D3DDevice_SetPixelShaderConstantF

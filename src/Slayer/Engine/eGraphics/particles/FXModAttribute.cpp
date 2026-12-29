@@ -1,5 +1,5 @@
 // FXModAttribute.cpp -- modulators for particle attributes
-
+// flags-x360: /GS-
 #include "FXModAttribute.h"
 #include "FXModulatorManager.h"
 #include "StdArchive.h"

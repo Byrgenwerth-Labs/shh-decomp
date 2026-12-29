@@ -629,3 +629,10 @@ void TRndMaterial_Particle::Render(TRndRenderable* pRenderable) // FUNCTION: SHH
 // FUNCTION: SHH360 0x828ec8f8 ?Set@TVector4@@QAAXABUTVector@@M@Z
 // FUNCTION: SHH360 0x828ed288 ??0TVector4@@QAA@ABUTVector@@M@Z
 // FUNCTION: SHH360 0x828ed2b8 ??0TRndParticleMaterialGroup@@QAA@XZ
+
+// FUNCTION: SHH360 0x828ec4c8 static D3DTag_SamplerMask
+// FUNCTION: SHH360 0x828ec4f8 static D3DDevice_SetSamplerState_AddressU_Inline
+// FUNCTION: SHH360 0x828ec838 static D3DDevice_SetPixelShaderConstantF1
+// FUNCTION: SHH360 0x828ec898 static D3DDevice_SetVertexShaderConstantF
+// FUNCTION: SHH360 0x828ec8c8 static D3DDevice_SetPixelShaderConstantF
+// FUNCTION: SHH360 0x83194938 static ??__Es_materialGroup@@YAXXZ

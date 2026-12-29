@@ -457,3 +457,8 @@ void TRndVFXDepthOfField::SetParams(float power, float _near, float focusPoint, 
 
 }
 // FUNCTION: SHH360 0x8297aa00 static GetInternalTextureStageIndex
+
+// Xbox 360 inline and compiler-generated functions.
+// FUNCTION: SHH360 0x8297a660 static D3DTag_SamplerMask
+// FUNCTION: SHH360 0x8297a690 static D3DDevice_SetSamplerState_AddressU_Inline
+// FUNCTION: SHH360 0x8297a9d0 static D3DDevice_SetPixelShaderConstantF

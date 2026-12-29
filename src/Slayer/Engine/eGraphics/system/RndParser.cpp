@@ -4,7 +4,7 @@
 #include <stdlib.h>
 #include <string.h>
 #pragma intrinsic(strlen)
-
+// flags-x360: /GS-
 const char* TRndParser::m_pCurrentBuffer;
 unsigned int TRndParser::m_currentChar;
 unsigned int TRndParser::m_currentLine = 1;
@@ -203,7 +203,7 @@ const char* TRndParser::GetCurrentBuffer() // FUNCTION: SHH 0x11153e50 // FUNCTI
 
 
 
-TRndParserTokenType TRndParser::FindTokenFromString(const char* string) // FUNCTION: SHH 0x11153e60 // STUB: SHH360 0x82970d10
+TRndParserTokenType TRndParser::FindTokenFromString(const char* string) // FUNCTION: SHH 0x11153e60 // FUNCTION: SHH360 0x82970d10
 {
 	for (unsigned int i = 0; i < TOKEN_NUMTYPES; ++i)
 	{
@@ -227,7 +227,7 @@ TRndParserTokenType TRndParser::FindTokenFromString(const char* string) // FUNCT
 
 
 
-TRndParserTokenType TRndParser::NextToken(const char* buffer) // FUNCTION: SHH 0x11153f60 // STUB: SHH360 0x82970db8
+TRndParserTokenType TRndParser::NextToken(const char* buffer) // FUNCTION: SHH 0x11153f60 // FUNCTION: SHH360 0x82970db8
 {
 	SetCurrentBuffer(buffer);
 	while (!IsLetter(buffer[m_currentChar]) && !IsNumber(buffer[m_currentChar])

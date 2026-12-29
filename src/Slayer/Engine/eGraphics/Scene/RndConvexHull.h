@@ -1,6 +1,6 @@
 #ifndef RNDCONVEXHULL_H
 #define RNDCONVEXHULL_H
-
+#include "../RndAccess.h"
 #include "../../../Standard/StdMathBound.h"
 #include "../../../Standard/StdAssert.h"
 #include "../../../Standard/StdIDString.hpp"
@@ -141,7 +141,7 @@ inline TIDString TRndConvexHull::Name() // FUNCTION: SHH 0x110fd900 // FUNCTION:
 #include "../../../Standard/StdMathPlane.h"
 #include "../../../Standard/StdMem_Track.h"
 enum { RND_CONVEXHULLMEMORY_USER = 0, RND_CONVEXHULLMEMORY_PLANES = 0x1, RND_CONVEXHULLMEMORY_VERTICES = 0x2 };
-inline void TRndConvexHull::InitPlanesAndVertices(const unsigned int numPlanes, TPlane* pPlaneMemory, unsigned int numVertices, TVector* pVertices) // FUNCTION: SHH 0x110e2890 // FUNCTION: SHH360 0x8290b960
+RND_FORCEINLINE void TRndConvexHull::InitPlanesAndVertices(const unsigned int numPlanes, TPlane* pPlaneMemory, unsigned int numVertices, TVector* pVertices) // FUNCTION: SHH 0x110e2890 // FUNCTION: SHH360 0x8290b960
 {
 	ASSERT(m_memoryOwned == RND_CONVEXHULLMEMORY_USER);
 

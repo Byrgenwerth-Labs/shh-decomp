@@ -774,3 +774,6 @@ TRndVtxFormat* TRndVtxFormat::EndAndRegister(bool createPlatformData, bool strea
 }
 
 
+
+// Xbox 360 inline and compiler-generated functions.
+// FUNCTION: SHH360 0x82876940 ??_GTRndVtxFormat@@AAAPAXI@Z

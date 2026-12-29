@@ -527,3 +527,10 @@ void TRndMaterial_DynamicWater::DetachFromRenderable(TRndRenderable* pRenderable
 // FUNCTION: SHH 0x11096140 static LoadMaterialShaders // FUNCTION: SHH360 0x828b56d0 static CreateShaderLookupTables
 // FUNCTION: SHH 0x11096ce0 static UnloadMaterialShaders // FUNCTION: SHH360 0x828b5150 static DeleteShaderLookupTables
 // FUNCTION: SHH 0x11098270 static SetMaterialShaders // FUNCTION: SHH360 0x828b5248 static EnableShaders
+
+// Xbox 360 inline and compiler-generated functions.
+// FUNCTION: SHH360 0x828b4b58 static D3DTag_SamplerMask
+// FUNCTION: SHH360 0x828b4b88 static D3DDevice_SetSamplerState_AddressU_Inline
+// FUNCTION: SHH360 0x828b4ec8 static D3DDevice_SetPixelShaderConstantF1
+// FUNCTION: SHH360 0x828b4f28 static D3DDevice_SetVertexShaderConstantF
+// FUNCTION: SHH360 0x828b4f58 static D3DDevice_SetPixelShaderConstantF

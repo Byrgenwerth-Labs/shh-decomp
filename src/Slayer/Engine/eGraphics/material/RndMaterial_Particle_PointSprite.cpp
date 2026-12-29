@@ -296,3 +296,11 @@ inline void TRndMaterial_Particle_PointSprite::ProcessVisualHints(TRndRenderable
 	}
 }
 // FUNCTION: SHH360 0x828f0810 static GetInternalTextureStageIndex
+
+// Xbox 360 inline and compiler-generated functions.
+// FUNCTION: SHH360 0x828f02d8 static D3DTag_Index
+// FUNCTION: SHH360 0x828f0338 static D3DTag_SamplerMask
+// FUNCTION: SHH360 0x828f0368 static D3DDevice_SetSamplerState_AddressU_Inline
+// FUNCTION: SHH360 0x828f06a8 static D3DDevice_SetPixelShaderConstantF1
+// FUNCTION: SHH360 0x828f0708 static D3DDevice_SetVertexShaderConstantF
+// FUNCTION: SHH360 0x828f0738 static D3DDevice_SetPixelShaderConstantF

@@ -647,3 +647,10 @@ int TRndTextureProcedure_DynamicWater::GetNumSplats() // FUNCTION: SHH 0x1107b10
 // FUNCTION: SHH360 0x82891008 ?Clear@D3DDevice@@QAAJKPBU_D3DRECT@@KKMK@Z
 // FUNCTION: SHH360 0x82891030 ?InsertCallback@D3DDevice@@QAAJKP6AXK@ZK@Z
 // FUNCTION: SHH360 0x828916d8 ??0Splat@TRndTextureProcedure_DynamicWater@@QAA@XZ
+
+// FUNCTION: SHH360 0x82890c08 static D3DTag_Index
+// FUNCTION: SHH360 0x82890c68 static D3DTag_SamplerMask
+// FUNCTION: SHH360 0x82890c98 static D3DDevice_SetSamplerState_AddressU_Inline
+// FUNCTION: SHH360 0x82890fd8 static D3DDevice_SetPixelShaderConstantF
+// FUNCTION: SHH360 0x832dfbd0 static ??__FmaterialIndices@?7??PeturbWaterPrivate@TRndTextureProcedure_DynamicWater@@AAAXAAUSplat@1@@Z@YAXXZ
+// FUNCTION: SHH360 0x832dfbe0 static ??__FmeshIndices@?7??PeturbWaterPrivate@TRndTextureProcedure_DynamicWater@@AAAXAAUSplat@1@@Z@YAXXZ

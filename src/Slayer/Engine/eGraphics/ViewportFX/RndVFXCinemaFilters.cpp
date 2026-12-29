@@ -917,3 +917,8 @@ void TRndVFXCinemaFilters::Render() // FUNCTION: SHH 0x1115cd80 // STUB: SHH360 
 
 }
 // FUNCTION: SHH360 0x829750d0 static GetInternalTextureStageIndex
+
+// Xbox 360 inline and compiler-generated functions.
+// FUNCTION: SHH360 0x82974d30 static D3DTag_SamplerMask
+// FUNCTION: SHH360 0x82974d60 static D3DDevice_SetSamplerState_AddressU_Inline
+// FUNCTION: SHH360 0x829750a0 static D3DDevice_SetPixelShaderConstantF

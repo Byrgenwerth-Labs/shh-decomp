@@ -2621,3 +2621,8 @@ void TRndClothMesh::UpdateExternalCollisionLists(TRndClothDeferredJob* pRootJob,
 // FUNCTION: SHH360 0x8285b070 ?Reserve@?$TArray@PAUTRndClothMeshData_Sphere@@@@QAAXH@Z
 // FUNCTION: SHH360 0x8285b168 ?Reserve@?$TArray@PAUTRndClothMeshData_Capsule@@@@QAAXH@Z
 // FUNCTION: SHH360 0x8285b260 ?Reserve@?$TArray@PAUTRndClothMeshData_TaperedCapsule@@@@QAAXH@Z
+
+// FUNCTION: SHH360 0x831940f8 static ??__E?m_currentListOfInterfaces@TRndClothMeshInterface@@2U?$TSList@PAUTRndClothMeshInterface@@@@A@@YAXXZ
+// FUNCTION: SHH360 0x83194108 static ??__E?m_sharedResourcesHash@TRndClothMeshInterface@@2U?$THashMulti@UTRndClothSharedResource@TRndClothMeshInterface@@@@A@@YAXXZ
+// FUNCTION: SHH360 0x832df8e0 static ??__F?m_currentListOfInterfaces@TRndClothMeshInterface@@2U?$TSList@PAUTRndClothMeshInterface@@@@A@@YAXXZ
+// FUNCTION: SHH360 0x832df8f0 static ??__F?m_sharedResourcesHash@TRndClothMeshInterface@@2U?$THashMulti@UTRndClothSharedResource@TRndClothMeshInterface@@@@A@@YAXXZ

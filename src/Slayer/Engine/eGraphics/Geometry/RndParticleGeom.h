@@ -112,7 +112,7 @@ struct TRndParticleGroup : public TRndDynamicRenderable
 	void AddToGroup(TRndParticleGeom* pGeom, unsigned short renderList);
 };
 
-inline TRndParticleGroup::TRndParticleGroup() // FUNCTION: SHH 0x10ff6e20 // STUB: SHH360 0x82831890
+inline TRndParticleGroup::TRndParticleGroup() // FUNCTION: SHH 0x10ff6e20 // FUNCTION: SHH360 0x82831890
 {
 	m_type = RND_RENDERABLE_PARTICLEGROUP;
 	ClearCalcRadianceAndLightingFlag();

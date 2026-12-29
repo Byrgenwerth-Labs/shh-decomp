@@ -294,3 +294,11 @@ void TRndMaterial_LerpMaskBRDF::Render(TRndRenderable* pRenderable) // FUNCTION:
 // FUNCTION: SHH 0x110a0e50 static UnloadMaterialShaders // FUNCTION: SHH360 0x828c2e30 static DeleteShaderLookupTables
 // FUNCTION: SHH 0x110a02b0 static LoadMaterialShaders // FUNCTION: SHH360 0x828c32e0 static CreateShaderLookupTables
 // FUNCTION: SHH 0x110a1af0 static SetMaterialShaders // FUNCTION: SHH360 0x828c2f28 static EnableShaders
+
+// Xbox 360 inline and compiler-generated functions.
+// FUNCTION: SHH360 0x828c2960 static D3DTag_Index
+// FUNCTION: SHH360 0x828c29c0 static D3DTag_SamplerMask
+// FUNCTION: SHH360 0x828c29f0 static D3DDevice_SetSamplerState_AddressU_Inline
+// FUNCTION: SHH360 0x828c2d30 static D3DDevice_SetPixelShaderConstantF1
+// FUNCTION: SHH360 0x828c2d90 static D3DDevice_SetVertexShaderConstantF
+// FUNCTION: SHH360 0x828c2dc0 static D3DDevice_SetPixelShaderConstantF

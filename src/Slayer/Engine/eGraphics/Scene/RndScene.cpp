@@ -704,7 +704,7 @@ void TRndScene::SetNumActiveLists(unsigned short numActiveLists) // FUNCTION: SH
 }
 
 
-bool TRndRenderable::RemoveFromAllRenderLists() // FUNCTION: SHH 0x110f4e50 // STUB: SHH360 0x8291d570
+bool TRndRenderable::RemoveFromAllRenderLists() // FUNCTION: SHH 0x110f4e50 // FUNCTION: SHH360 0x8291d570
 {
 	unsigned int persistentMask = m_persistentListFlags.Flags();
 	unsigned int currentListFlags = m_renderListFlags.Flags();
@@ -1006,3 +1006,6 @@ void TRndScene::PostProcessRenderListsForMultiThreading(unsigned int optionalThr
 // FUNCTION: SHH360 0x8291bb60 ??0TRndSceneLinkManager@@QAA@XZ
 // FUNCTION: SHH360 0x8291bc60 ??4TRndSceneLinkManager@@QAAAAU0@AAU0@@Z
 // FUNCTION: SHH360 0x8291bc90 ??YTRndSceneLinkManager@@QAAAAU0@AAU0@@Z
+
+// FUNCTION: SHH360 0x83194ee0 static ??__E?m_agentInput@TRndScene@@0PAUTRndAgentInput@1@A@@YAXXZ
+// FUNCTION: SHH360 0x832dfce8 static ??__F?m_agentInput@TRndScene@@0PAUTRndAgentInput@1@A@@YAXXZ

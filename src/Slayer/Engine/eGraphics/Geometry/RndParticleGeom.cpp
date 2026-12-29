@@ -305,11 +305,11 @@ void TRndParticleGeom::SynchronizeForMultiThreading() // FUNCTION: SHH 0x1105a82
 
 
 
-void TRndParticleGroup::Clear() // FUNCTION: SHH 0x1105a830 // STUB: SHH360 0x828753d0
+void TRndParticleGroup::Clear() // FUNCTION: SHH 0x1105a830 // FUNCTION: SHH360 0x828753d0
 {
 	if (m_renderListFlags == 0)
 	{
-		m_particle[0].Clear();
+		m_particle[RndThreadIndex()].Clear();
 	}
 }
 
@@ -414,7 +414,7 @@ void TRndParticleGroup::AddToRenderList(const int renderList) // FUNCTION: SHH 0
 
 
 	ASSERTMSG(succeeded, "Why is this already on the list?");
-	const unsigned int bufferIndex = 0;
+	const unsigned int bufferIndex = RndThreadIndex();
 	TArray<TRndParticleGeom*>& particles = m_particle[bufferIndex];
 	TRndParticleGeom* pFirst = particles.At(0);
 	const TBoundSphere* firstBound = pFirst->GetBoundSphere();
@@ -455,11 +455,11 @@ void TRndParticleGroup::AddToRenderList(const int renderList) // FUNCTION: SHH 0
 	TVector diff = maxBound - avg;
 	float distSq = diff.x * diff.x + diff.y * diff.y + diff.z * diff.z;
 	float rad = MSqrt(distSq);
-	m_boundSphere[0] = TBoundSphere(avg, rad);
+	m_boundSphere[bufferIndex] = TBoundSphere(avg, rad);
 }
 
 
-void TRndParticleGroup::AddToGroup(TRndParticleGeom* pGeom, unsigned short renderList) // FUNCTION: SHH 0x1105b1f0 // STUB: SHH360 0x828757d0
+void TRndParticleGroup::AddToGroup(TRndParticleGeom* pGeom, unsigned short renderList) // FUNCTION: SHH 0x1105b1f0 // FUNCTION: SHH360 0x828757d0
 {
 	if (pGeom)
 	{
@@ -468,7 +468,7 @@ void TRndParticleGroup::AddToGroup(TRndParticleGeom* pGeom, unsigned short rende
 		{
 			pGeom->SetGroupedRenderFlag();
 			pGeom->AddToRenderList(renderList, -1);
-			m_particle[0].Add(pGeom);
+			m_particle[RndThreadIndex()].Add(pGeom);
 		}
 		const unsigned short groupPass = m_sortFlags & 0x3c0;
 		const unsigned short newPass = pGeom->m_sortFlags & 0x3c0;

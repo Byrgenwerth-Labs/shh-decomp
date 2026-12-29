@@ -521,7 +521,7 @@ void TRndShadowMapResource::Destroy() // FUNCTION: SHH360 0x82992330
 
 
 
-void TRndShadowMapResource::Free(TRndShadowMapCache& shadowMapData, const bool bDeleteTexture) // STUB: SHH360 0x82992408 // The pool free path is not fully inlined.
+void TRndShadowMapResource::Free(TRndShadowMapCache& shadowMapData, const bool bDeleteTexture) // FUNCTION: SHH360 0x82992408
 {
 	TRndShadowMap* pStatic = shadowMapData.m_pShadowMap[RND_SHADOWMAP_STATIC];
 	TRndShadowMap* pDynamic = shadowMapData.m_pShadowMap[RND_SHADOWMAP_DYNAMIC];

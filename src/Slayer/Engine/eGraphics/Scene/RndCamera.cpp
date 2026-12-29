@@ -111,13 +111,13 @@ TRndCamera::TRndCamera(unsigned short camUsageFlags) // FUNCTION: SHH 0x110de590
 }
 
 
-TRndCameraBase::~TRndCameraBase() // FUNCTION: SHH 0x110de830 // STUB: SHH360 0x8290de80
+TRndCameraBase::~TRndCameraBase() // FUNCTION: SHH 0x110de830 // FUNCTION: SHH360 0x8290de80
 {
 	ReleaseID();
 }
 
 
-TRndCamera::~TRndCamera() // FUNCTION: SHH 0x110de890 // STUB: SHH360 0x8290dec0
+TRndCamera::~TRndCamera() // FUNCTION: SHH 0x110de890 // FUNCTION: SHH360 0x8290dec0
 {
 }
 
@@ -197,7 +197,7 @@ void TRndCameraBase::_SetFOV(const float fov) // FUNCTION: SHH 0x110deb20 // FUN
 }
 
 
-void TRndCamera::SetViewport(const TRectangle& dimensions) // FUNCTION: SHH 0x110deb70 // STUB: SHH360 0x8290cb78
+void TRndCamera::SetViewport(const TRectangle& dimensions) // FUNCTION: SHH 0x110deb70 // FUNCTION: SHH360 0x8290cb78
 {
 	m_viewport = dimensions;
 	if (!(m_dependencyFlags & 1))
@@ -337,7 +337,7 @@ void TRndCameraBase::AllocID() // FUNCTION: SHH 0x110df0b0 // FUNCTION: SHH360 0
 }
 
 
-void TRndCameraBase::ReleaseID() // FUNCTION: SHH 0x110df210 // STUB: SHH360 0x8290cd68
+void TRndCameraBase::ReleaseID() // FUNCTION: SHH 0x110df210 // FUNCTION: SHH360 0x8290cd68
 {
 	TRndCameraBase* pOwner = m_pOwner;
 	if (pOwner && pOwner->m_pCamID)
@@ -970,7 +970,7 @@ void TRndCamera::ActivateVisualFX(const eFXPassType pass) // FUNCTION: SHH 0x110
 
 
 
-void TRndCamera::AddToRenderList(unsigned int group) const // FUNCTION: SHH 0x110e18d0 // STUB: SHH360 0x8290c300
+void TRndCamera::AddToRenderList(unsigned int group) const // FUNCTION: SHH 0x110e18d0 // FUNCTION: SHH360 0x8290c300
 {
 	if (group != RND_INVALID_LISTID)
 	{
@@ -1165,8 +1165,8 @@ TRndCamera* TRndCamera::CloneAndSynchronize() // FUNCTION: SHH 0x110e1a80 // STU
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x110e2850 ??_GTRndCameraBase@@MAEPAXI@Z // STUB: SHH360 0x8290f220
-// FUNCTION: SHH 0x110e2ab0 ??_GTRndCamera@@UAEPAXI@Z // STUB: SHH360 0x8290f428
+// FUNCTION: SHH 0x110e2850 ??_GTRndCameraBase@@MAEPAXI@Z // FUNCTION: SHH360 0x8290f220
+// FUNCTION: SHH 0x110e2ab0 ??_GTRndCamera@@UAEPAXI@Z // FUNCTION: SHH360 0x8290f428
 // FUNCTION: SHH 0x110e4000 ??4TRndVFXHeatHaze@@QAEAAU0@ABU0@@Z // FUNCTION: SHH360 0x8290d9b8
 // FUNCTION: SHH 0x110e41e0 ??4TRndVFXCinemaFilters@@QAEAAU0@ABU0@@Z // FUNCTION: SHH360 0x8290db00
 // FUNCTION: SHH 0x110e4480 ??4TRndVFXDepthOfField@@QAEAAU0@ABU0@@Z // FUNCTION: SHH360 0x8290dc48
@@ -1182,7 +1182,7 @@ TRndCamera* TRndCamera::CloneAndSynchronize() // FUNCTION: SHH 0x110e1a80 // STU
 // FUNCTION: SHH 0x110e3500 ?Shutdown@?$TRndStructPool@UTRndCamID@@@@QAEXXZ // FUNCTION: SHH360 0x8290eb60
 // FUNCTION: SHH 0x110e35d0 ?Free@?$TRndStructPool@UTRndCamera@@@@QAEXPAUTRndCamera@@@Z // FUNCTION: SHH360 0x8290c698
 // FUNCTION: SHH 0x110e37b0 ?Init@?$TRndStructPool@UTRndCamera@@@@QAEXII@Z // FUNCTION: SHH360 0x82910030
-// FUNCTION: SHH 0x110e3980 ?Shutdown@?$TRndStructPool@UTRndCamera@@@@QAEXXZ // STUB: SHH360 0x82910108
+// FUNCTION: SHH 0x110e3980 ?Shutdown@?$TRndStructPool@UTRndCamera@@@@QAEXXZ // FUNCTION: SHH360 0x82910108
 // FUNCTION: SHH 0x110e3a70 ?Clear@?$TArray@PAUTRndCamera@@@@QAEXXZ // FUNCTION: SHH360 0x8290ec98
 // FUNCTION: SHH 0x110e3af0 ?Add@?$TArray@PAUTRndCamera@@@@QAEHABQAUTRndCamera@@@Z // FUNCTION: SHH360 0x829101a8
 // FUNCTION: SHH 0x110e45f0 ?At@?$TArray@PAUTRndCamera@@@@QAEAAPAUTRndCamera@@H@Z // FUNCTION: SHH360 0x8290c8b8
@@ -1229,3 +1229,12 @@ TRndCamera* TRndCamera::CloneAndSynchronize() // FUNCTION: SHH 0x110e1a80 // STU
 // FUNCTION: SHH360 0x8290eba0 ??1?$TRndStructPool@UTRndCamID@@@@QAA@XZ
 // FUNCTION: SHH360 0x8290ff50 ??0TRndElement@?$TRndStructPool@UTRndCamera@@@@QAA@XZ
 // FUNCTION: SHH360 0x829101a0 ??1?$TRndStructPool@UTRndCamera@@@@QAA@XZ
+
+// FUNCTION: SHH360 0x8290ebe0 ??1TRndElement@?$TRndStructPool@UTRndCamera@@@@QAA@XZ
+// FUNCTION: SHH360 0x8290ff08 ??_GTRndElement@?$TRndStructPool@UTRndCamera@@@@QAAPAXI@Z
+// FUNCTION: SHH360 0x83194b68 static ??__Es_IDPool@@YAXXZ
+// FUNCTION: SHH360 0x83194b78 static ??__Es_clonedCameras@@YAXXZ
+// FUNCTION: SHH360 0x83194b88 static ??__Es_deferredCameraDeleteList@@YAXXZ
+// FUNCTION: SHH360 0x832dfc10 static ??__Fs_IDPool@@YAXXZ
+// FUNCTION: SHH360 0x832dfc58 static ??__Fs_deferredCameraDeleteList@@YAXXZ
+// FUNCTION: SHH360 0x832dfc68 static ??__Fs_clonedCameras@@YAXXZ

@@ -18,7 +18,7 @@ static TArray<TRndLight*> s_deferredLightList; // GLOBAL: SHH 0x11e0cc54
 static TArray<TRndProjectorLight*> s_clonedProjectorsForDelete; // GLOBAL: SHH 0x11e0cc74
 static TArray<TRndPixelLight*> s_clonedPixelForDelete; // GLOBAL: SHH 0x11e0cc94
 static TArray<TRndLightAssociation> s_deferredLightAssociationAddList; // GLOBAL: SHH 0x11e0ccb4
-
+// flags-x360: /GS-
 static const double radiansPerDegree = 0.0174532925199433f;
 enum
 {
@@ -67,7 +67,7 @@ void TRndLight::Init() // FUNCTION: SHH 0x110e8a50 // FUNCTION: SHH360 0x8291972
 }
 
 
-void TRndLight::SychronizeRenderableAssociation() // FUNCTION: SHH 0x110e8b00 // STUB: SHH360 0x82918110
+void TRndLight::SychronizeRenderableAssociation() // FUNCTION: SHH 0x110e8b00 // FUNCTION: SHH360 0x82918110
 {
 	for (unsigned int i = 0; i < static_cast<unsigned int>(s_deferredLightAssociationRemoveList.Length()); ++i)
 	{
@@ -137,7 +137,7 @@ void TRndLight::SychronizeRenderableAssociation() // FUNCTION: SHH 0x110e8b00 //
 
 }
 
-void TRndLight::DeleteDeferredLights() // FUNCTION: SHH 0x110e8d10 // STUB: SHH360 0x82918450
+void TRndLight::DeleteDeferredLights() // FUNCTION: SHH 0x110e8d10 // FUNCTION: SHH360 0x82918450
 {
 	for (unsigned int i = 0; i < static_cast<unsigned int>(s_deferredLightList.Length()); ++i)
 	{
@@ -182,7 +182,7 @@ void TRndLight::Shutdown() // FUNCTION: SHH 0x110e8e30 // The pool shutdown and 
 
 
 
-bool TRndLight::_AddToRenderList(unsigned int groupBitVector, bool bPersistent) // FUNCTION: SHH 0x110e8e80 // STUB: SHH360 0x82912ac0
+bool TRndLight::_AddToRenderList(unsigned int groupBitVector, bool bPersistent) // FUNCTION: SHH 0x110e8e80 // FUNCTION: SHH360 0x82912ac0
 {
 	TRndSceneList* pSceneList = TRndScene::GetSceneList(groupBitVector);
 	m_transformability = RND_LIGHT_TRANFORMABILITY_TRANSLATABLE;
@@ -1734,3 +1734,18 @@ bool TRndProjectorLight::GenerateVisibleFrustumGeometry(TRndConvexHull& cameraHu
 // FUNCTION: SHH360 0x829196f0 ??1?$TRndStructPool@UTRndPixelLight@@@@QAA@XZ
 // FUNCTION: SHH360 0x829196f8 ??_GTRndElement@?$TRndStructPool@UTRndProjectorLight@@@@QAAPAXI@Z
 // FUNCTION: SHH360 0x82919888 ??1?$TRndStructPool@UTRndProjectorLight@@@@QAA@XZ
+
+// FUNCTION: SHH360 0x82912860 ?SetRange@TRndVertexLight@@QAAXM@Z
+// FUNCTION: SHH360 0x83194c58 static ??__Es_clonedPixelLights@@YAXXZ
+// FUNCTION: SHH360 0x83194c68 static ??__Es_clonedProjectorsForDelete@@YAXXZ
+// FUNCTION: SHH360 0x83194cd8 static ??__Es_clonedPixelForDelete@@YAXXZ
+// FUNCTION: SHH360 0x83194d48 static ??__Es_deferredLightList@@YAXXZ
+// FUNCTION: SHH360 0x83194db8 static ??__Es_deferredLightAssociationAddList@@YAXXZ
+// FUNCTION: SHH360 0x83194e28 static ??__Es_deferredLightAssociationRemoveList@@YAXXZ
+// FUNCTION: SHH360 0x832dfc78 static ??__Fs_clonedProjectorsForDelete@@YAXXZ
+// FUNCTION: SHH360 0x832dfc88 static ??__Fs_clonedPixelForDelete@@YAXXZ
+// FUNCTION: SHH360 0x832dfc98 static ??__Fs_deferredLightList@@YAXXZ
+// FUNCTION: SHH360 0x832dfca8 static ??__Fs_deferredLightAssociationAddList@@YAXXZ
+// FUNCTION: SHH360 0x832dfcb8 static ??__Fs_deferredLightAssociationRemoveList@@YAXXZ
+// FUNCTION: SHH360 0x832dfcc8 static ??__Fs_clonedPixelLights@@YAXXZ
+// FUNCTION: SHH360 0x832dfcd8 static ??__Fs_clonedProjectorLights@@YAXXZ

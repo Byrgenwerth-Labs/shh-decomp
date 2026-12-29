@@ -1,5 +1,5 @@
 // FXMeshTemplate.cpp -- mesh effect resource and modifiers
-
+// flags-x360: /GS-
 #include "FXMeshTemplate.h"
 #include "StdSimple.h"
 #include "StdMemory.h"
@@ -190,7 +190,7 @@ void TFXMeshTemplate::ResourceFree(void* pData) // FUNCTION: SHH 0x11012330 // F
 
 
 
-void TFXMeshTemplate::Resource_GetDependencies(TArchiveReadFile& archive, TArray<TFileDependency>& fileDependencies) // FUNCTION: SHH 0x11012370 // STUB: SHH360 0x82843100
+void TFXMeshTemplate::Resource_GetDependencies(TArchiveReadFile& archive, TArray<TFileDependency>& fileDependencies) // FUNCTION: SHH 0x11012370 // FUNCTION: SHH360 0x82843100
 {
 	if (archive.IsFileEIFF())
 	{
