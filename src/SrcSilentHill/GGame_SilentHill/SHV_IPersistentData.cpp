@@ -26,7 +26,12 @@
 INSTANCE_IMPLEMENT(ISilentHillPersistentData, IEntity) // FUNCTION: SHH 0x10e2f110 // FUNCTION: SHH 0x10e2f120 // FUNCTION: SHH 0x10e2f130 // FUNCTION: SHH 0x10e2f140 // FUNCTION: SHH 0x10e2f150 // FUNCTION: SHH360 0x82b2c838 // FUNCTION: SHH360 0x82b2c848 // FUNCTION: SHH360 0x82b2c858 // FUNCTION: SHH360 0x82b2c860 // FUNCTION: SHH360 0x82b2c870
 
 TSilentHillPersistentDataManager* TSilentHillPersistentDataManager::s_pInstance;
+#ifdef _XBOX
+enum { PERSISTENT_DATA_LEVEL_SIZE = 0x1C00, PERSISTENT_DATA_SIZE = 0x21C00 };
+#else
+enum { PERSISTENT_DATA_LEVEL_SIZE = 0x7800, PERSISTENT_DATA_SIZE = 0xA5000 };
 unsigned char* TSilentHillPersistentDataManager::s_staticPersistentData;
+#endif
 
 ISilentHillPersistentData::ISilentHillPersistentData() // FUNCTION: SHH 0x10e2f190 // FUNCTION: SHH360 0x82b2e378
 {
@@ -58,16 +63,18 @@ void ISilentHillPersistentData::SerializePersistentDataList(TArchive& aArchive) 
 	}
 }
 
-void TSilentHillPersistentDataManager::CreateInstance() // FUNCTION: SHH 0x10e2f460 // STUB: SHH360 0x82b2db88
+void TSilentHillPersistentDataManager::CreateInstance() // FUNCTION: SHH 0x10e2f460 // FUNCTION: SHH360 0x82b2db88
 {
 	s_pInstance = new TSilentHillPersistentDataManager();
+#ifndef _XBOX
 	if (s_staticPersistentData == 0)
 	{
-		s_staticPersistentData = new unsigned char[0xA5000];
+		s_staticPersistentData = new unsigned char[PERSISTENT_DATA_SIZE];
 	}
+#endif
 }
 
-void TSilentHillPersistentDataManager::DestroyInstance() // FUNCTION: SHH 0x10e2f510 // STUB: SHH360 0x82b2dbf0
+void TSilentHillPersistentDataManager::DestroyInstance() // FUNCTION: SHH 0x10e2f510 // FUNCTION: SHH360 0x82b2dbf0
 {
 	delete s_pInstance;
 	s_pInstance = 0;
@@ -78,19 +85,23 @@ TSilentHillPersistentDataManager* TSilentHillPersistentDataManager::GetInstance(
 	return s_pInstance;
 }
 
-TSilentHillPersistentDataManager::TSilentHillPersistentDataManager() // FUNCTION: SHH 0x10e2f580 // STUB: SHH360 0x82b2d338
+TSilentHillPersistentDataManager::TSilentHillPersistentDataManager() // FUNCTION: SHH 0x10e2f580 // FUNCTION: SHH360 0x82b2d338
 {
 	m_bDataLoaded = false;
+#ifndef _XBOX
 	unk175 = false;
-	m_dataSize = 0xA5000;
+#endif
+	m_dataSize = PERSISTENT_DATA_SIZE;
 	m_persistentData = new unsigned char[m_dataSize];
 	MemSet(m_persistentData, 0, m_dataSize);
 }
 
-TSilentHillPersistentDataManager::~TSilentHillPersistentDataManager() // FUNCTION: SHH 0x10e2f610 // STUB: SHH360 0x82b2c8b0
+TSilentHillPersistentDataManager::~TSilentHillPersistentDataManager() // FUNCTION: SHH 0x10e2f610 // FUNCTION: SHH360 0x82b2c8b0
 {
 	delete[] m_persistentData;
+#ifndef _XBOX
 	m_persistentData = 0;
+#endif
 }
 
 void TSilentHillPersistentDataManager::SaveCheckpoint() // FUNCTION: SHH 0x10e2f650 // FUNCTION: SHH360 0x82b2ea50
@@ -99,23 +110,25 @@ void TSilentHillPersistentDataManager::SaveCheckpoint() // FUNCTION: SHH 0x10e2f
 	GatherPersistentData();
 }
 
-void TSilentHillPersistentDataManager::ClearCheckpoint() // FUNCTION: SHH 0x10e2f670 // STUB: SHH360 0x82b2c8b8
+void TSilentHillPersistentDataManager::ClearCheckpoint() // FUNCTION: SHH 0x10e2f670 // FUNCTION: SHH360 0x82b2c8b8
 {
 	TVariableSystem::GetInstance()->ReloadVariableDefinitions(0);
 	IStandard->base.pIF->pStaticParams->savedPickups = "";
 	IStandard->base.pIF->pStaticParams->equippedPickup = "";
 	IStandard->base.pIF->pStaticParams->playerHealth = 0.0f;
+#ifndef _XBOX
 	IAlex::m_sCostumeIndex = 0;
 	TFlashlight::m_bOn = false;
+#endif
 }
 
-void TSilentHillPersistentDataManager::CopySaveGameDataIntoPersistentData(const unsigned char* pData) // FUNCTION: SHH 0x10e2f6f0 // STUB: SHH360 0x82b2c980
+void TSilentHillPersistentDataManager::CopySaveGameDataIntoPersistentData(const unsigned char* pData) // FUNCTION: SHH 0x10e2f6f0 // FUNCTION: SHH360 0x82b2c980
 {
-	MemCpy(m_persistentData, pData, 0xA5000);
+	MemCpy(m_persistentData, pData, PERSISTENT_DATA_SIZE);
 	m_bDataLoaded = true;
 }
 
-void TSilentHillPersistentDataManager::ReadInData() // FUNCTION: SHH 0x10e2f730 // STUB: SHH360 0x82b2d3a8
+void TSilentHillPersistentDataManager::ReadInData() // FUNCTION: SHH 0x10e2f730 // FUNCTION: SHH360 0x82b2d3a8
 {
 	if (IStandard->base.pIF->pStaticParams->loadPersistentData)
 	{
@@ -128,7 +141,7 @@ void TSilentHillPersistentDataManager::ReadInData() // FUNCTION: SHH 0x10e2f730 
 	}
 }
 
-void TSilentHillPersistentDataManager::WriteOutData() // FUNCTION: SHH 0x10e2f780 // STUB: SHH360 0x82b2d420
+void TSilentHillPersistentDataManager::WriteOutData() // FUNCTION: SHH 0x10e2f780 // FUNCTION: SHH360 0x82b2d420
 {
 	IStandard->base.pIF->pStaticParams->loadPersistentData = true;
 	Temp_WriteDataFile();
@@ -140,31 +153,17 @@ void TSilentHillPersistentDataManager::WriteOutData() // FUNCTION: SHH 0x10e2f78
 #include "../../SrcCore/GCore/GObjects/IWeapon.h"
 #undef GetObject
 #include "../../SrcCore/GCore/GObjects/GO.h"
-enum { PERSISTENT_DATA_LEVEL_SIZE = 0x7800, PERSISTENT_DATA_SIZE = 0xA5000 };
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-void TSilentHillPersistentDataManager::GatherPersistentData() // FUNCTION: SHH 0x10e2f7b0 // STUB: SHH360 0x82b2e868
+void TSilentHillPersistentDataManager::GatherPersistentData() // FUNCTION: SHH 0x10e2f7b0 // FUNCTION: SHH360 0x82b2e868
 {
-
+#ifdef _XBOX
+	if (IStandard->base.pIF->pStaticParams->SpecialDemoMode == 3 || IStandard->base.pIF->pStaticParams->SpecialDemoMode == 4)
+		return;
+#endif
 
 	const TStdFileHandle* fileHandle = StdFile::MemoryFileOpen(WriteAccess, 0, 0);
-
-
-
 
 
 	TArchiveWriteFile archive(fileHandle, false);
@@ -174,28 +173,30 @@ void TSilentHillPersistentDataManager::GatherPersistentData() // FUNCTION: SHH 0
 
 
 
-
-
+#ifdef _XBOX // The two builds record different source lines for this assertion.
 	ASSERTMSG(archiveLength <= m_dataSize, TString("Serialization data does not fit in Persistent Data, need to increase size."));
+#else
+	ASSERTMSG(archiveLength <= m_dataSize, TString("Serialization data does not fit in Persistent Data, need to increase size."));
+#endif
 	MemCpy(m_persistentData, StdFile::MemoryFileQueryData(fileHandle), archiveLength);
 	StdFile::MemoryFileClose(fileHandle);
 }
 
-void TSilentHillPersistentDataManager::GatherSettings() // FUNCTION: SHH 0x10e2f950 // STUB: SHH360 0x82b2dc48
+void TSilentHillPersistentDataManager::GatherSettings() // FUNCTION: SHH 0x10e2f950 // STUB: SHH360 0x82b2dc48 // The size assertion uses line 201 on Xbox and 195 on PC.
 {
+#ifdef _XBOX
+	if (IStandard->base.pIF->pStaticParams->SpecialDemoMode == 3 || IStandard->base.pIF->pStaticParams->SpecialDemoMode == 4)
+		return;
+#endif
 	const TStdFileHandle* fileHandle = StdFile::MemoryFileOpen(WriteAccess, 0, 0);
-
-
 	TArchiveWriteFile archive(fileHandle, false);
 	SerializeSettings(archive);
-
 	unsigned int archiveLength = fileHandle->m_dMemoryFile.Length();
-
-
 	ASSERTMSG(archiveLength <= m_dataSize, TString("Serialization data does not fit in Persistent Data, need to increase size."));
 	MemCpy(m_persistentData, StdFile::MemoryFileQueryData(fileHandle), archiveLength);
 	StdFile::MemoryFileClose(fileHandle);
 }
+
 
 void TSilentHillPersistentDataManager::DistributePersistentData() // FUNCTION: SHH 0x10e2faf0 // FUNCTION: SHH360 0x82b2e970
 {
@@ -221,8 +222,18 @@ void TSilentHillPersistentDataManager::SerializeAllData(TArchive& archive) // FU
 	SerializeLevelData(archive);
 }
 
-void TSilentHillPersistentDataManager::SerializeSettings(TArchive& archive) // FUNCTION: SHH 0x10e2fc10 // STUB: SHH360 0x82b2d440
+void TSilentHillPersistentDataManager::SerializeSettings(TArchive& archive) // FUNCTION: SHH 0x10e2fc10 // FUNCTION: SHH360 0x82b2d440
 {
+#ifdef _XBOX
+	archive << IStandard->base.pIF->pDynamicParams->soundVolumeFX;
+	archive << IStandard->base.pIF->pDynamicParams->soundVolumeMusic;
+	archive << IStandard->base.pIF->pDynamicParams->soundVolumeVoice;
+	archive << IStandard->base.pIF->pDynamicParams->subTitles;
+	archive << IStandard->base.pIF->pDynamicParams->rumble;
+	archive << IStandard->base.pIF->pDynamicParams->nDifficultyLevel;
+	archive << IStandard->base.pIF->pDynamicParams->cameraInvertFirstVert;
+	archive << IStandard->base.pIF->pDynamicParams->gamma;
+#endif
 	archive << ISilentHillRadio::s_globalRadioVolume;
 	static_cast<ISilentHillControllerRemapManager*>(ISilentHillControllerRemapManager::GetSingleton())->SerializePersistentData(archive);
 
@@ -245,17 +256,6 @@ void TSilentHillPersistentDataManager::SerializeSettings(TArchive& archive) // F
 
 void TSilentHillPersistentDataManager::SerializeRelevantParams(TArchive& archive) // FUNCTION: SHH 0x10e2fd50 // FUNCTION: SHH360 0x82b2c9c0
 {
-
-
-
-
-
-
-
-
-
-
-
 
 
 
@@ -556,26 +556,55 @@ void TSilentHillPersistentDataManager::UpdatePlayerInventoryString() // FUNCTION
 	}
 }
 
-void TSilentHillPersistentDataManager::Temp_ClearDataFile() // FUNCTION: SHH 0x10e311a0 // STUB: SHH360 0x82b2ce28
+void TSilentHillPersistentDataManager::Temp_ClearDataFile() // FUNCTION: SHH 0x10e311a0 // FUNCTION: SHH360 0x82b2ce28
 {
+#ifdef _XBOX
+	const TStdFileHandle* fileHandle = StdFile::Open(ReadAccess, "persistentData.per", false);
+	if (!fileHandle)
+	{
+		fileHandle = StdFile::Open(ReadAccess, "e:\\persistentData.per", false);
+		if (fileHandle)
+		{
+			StdFile::Close(fileHandle);
+			StdFile::Delete("e:\\persistentData.per");
+			return;
+		}
+	}
+	else
+	{
+		StdFile::Close(fileHandle);
+	}
+
+	StdFile::Delete("persistentData.per"); // Also attempted when neither path opened.
+#else
 	// The PC build keeps the persistent data in memory, so the file is never deleted.
 	if (true)
 		return;
 
 	StdFile::Delete("persistentData.per");
+#endif
 }
 
-bool TSilentHillPersistentDataManager::Temp_ReadDataFile() // FUNCTION: SHH 0x10e311d0 // STUB: SHH360 0x82b2cea8
+bool TSilentHillPersistentDataManager::Temp_ReadDataFile() // FUNCTION: SHH 0x10e311d0 // FUNCTION: SHH360 0x82b2cea8
 {
+#ifdef _XBOX
+	if (IStandard->base.pIF->pStaticParams->SpecialDemoMode == 3 || IStandard->base.pIF->pStaticParams->SpecialDemoMode == 4)
+		return false;
+#endif
 	bool bLoaded = false;
-
+#ifndef _XBOX
 	// The PC build keeps the persistent data in a static buffer rather than a file.
 	MemCpy(m_persistentData, s_staticPersistentData, m_dataSize);
 	bLoaded = true;
 
 	if (!bLoaded)
+#endif
 	{
 		const TStdFileHandle* fileHandle = StdFile::Open(ReadAccess, "persistentData.per", true);
+#ifdef _XBOX
+		if (!fileHandle)
+			fileHandle = StdFile::Open(ReadAccess, "e:\\persistentData.per", false);
+#endif
 		if (fileHandle)
 		{
 			if (StdFile::Serialize(fileHandle, m_dataSize, m_persistentData) == 0)
@@ -590,8 +619,12 @@ bool TSilentHillPersistentDataManager::Temp_ReadDataFile() // FUNCTION: SHH 0x10
 	return bLoaded;
 }
 
-void TSilentHillPersistentDataManager::Temp_WriteDataFile() // FUNCTION: SHH 0x10e31320 // STUB: SHH360 0x82b2cfb8
+void TSilentHillPersistentDataManager::Temp_WriteDataFile() // FUNCTION: SHH 0x10e31320 // FUNCTION: SHH360 0x82b2cfb8
 {
+#ifdef _XBOX
+	if (IStandard->base.pIF->pStaticParams->SpecialDemoMode == 3 || IStandard->base.pIF->pStaticParams->SpecialDemoMode == 4)
+		return;
+#else
 	bool bSaved = false;
 
 	// The PC build keeps the persistent data in a static buffer rather than a file.
@@ -599,8 +632,13 @@ void TSilentHillPersistentDataManager::Temp_WriteDataFile() // FUNCTION: SHH 0x1
 	bSaved = true;
 
 	if (!bSaved)
+#endif
 	{
 		const TStdFileHandle* fileHandle = StdFile::Open(CreateAccess, "persistentData.per", true);
+#ifdef _XBOX
+		if (!fileHandle)
+			fileHandle = StdFile::Open(CreateAccess, "e:\\persistentData.per", false);
+#endif
 		if (fileHandle)
 		{
 			StdFile::Serialize(fileHandle, m_dataSize, m_persistentData);
@@ -624,13 +662,28 @@ TLevelData::TLevelData(const TString& levelName) // FUNCTION: SHH 0x10e313c0 // 
 	StrCpy(m_levelName, *modifiedLevelName);
 }
 
-bool TLevelData::IsLevel(const TString& levelName) // FUNCTION: SHH 0x10e31470 // STUB: SHH360 0x82b2d850
+bool TLevelData::IsLevel(const TString& levelName) // FUNCTION: SHH 0x10e31470 // FUNCTION: SHH360 0x82b2d850
 {
+#ifdef _XBOX
+	TString modifiedLevelName(levelName);
+	if (modifiedLevelName.Length() >= 20)
+	{
+		modifiedLevelName = modifiedLevelName.Mid(0, 19);
+	}
+	return StrICmp(m_levelName, *modifiedLevelName) == 0;
+#else
 	return StrNICmp(m_levelName, *levelName, sizeof(m_levelName)) == 0;
+#endif
 }
 
-void TLevelData::Serialize(TArchive& archive) // FUNCTION: SHH 0x10e314a0 // STUB: SHH360 0x82b2d070
+void TLevelData::Serialize(TArchive& archive) // FUNCTION: SHH 0x10e314a0 // FUNCTION: SHH360 0x82b2d070
 {
+#ifdef _XBOX
+	for (int i = 0; i < 20; ++i)
+	{
+		archive << m_levelName[i];
+	}
+#else
 	unsigned int offset = archive.Pos();
 
 	archive.Serialize(m_levelName, sizeof(m_levelName));
@@ -638,6 +691,7 @@ void TLevelData::Serialize(TArchive& archive) // FUNCTION: SHH 0x10e314a0 // STU
 	{
 		printf("Read level name at offset 0x%x as '%s'", offset, m_levelName);
 	}
+#endif
 }
 
 TLevelList::TLevelList() // FUNCTION: SHH 0x10e31500 // FUNCTION: SHH360 0x82b2d0b8
@@ -645,7 +699,7 @@ TLevelList::TLevelList() // FUNCTION: SHH 0x10e31500 // FUNCTION: SHH360 0x82b2d
 	nextLevelData = 0;
 }
 
-int TLevelList::GetIndex(const TString& levelName) // FUNCTION: SHH 0x10e31550 // STUB: SHH360 0x82b2d8e0
+int TLevelList::GetIndex(const TString& levelName) // FUNCTION: SHH 0x10e31550 // FUNCTION: SHH360 0x82b2d8e0
 {
 	for (int i = 0; i < MAX_SILENT_HILL_LEVELS; i++)
 	{
@@ -663,60 +717,6 @@ int TLevelList::GetIndex(const TString& levelName) // FUNCTION: SHH 0x10e31550 /
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 void TLevelList::AddLevel(const TString& levelName) // FUNCTION: SHH 0x10e315a0 // STUB: SHH360 0x82b2d990
 {
 	dLevelData[nextLevelData] = TLevelData(levelName);
@@ -724,7 +724,7 @@ void TLevelList::AddLevel(const TString& levelName) // FUNCTION: SHH 0x10e315a0 
 	ASSERT(nextLevelData < MAX_SILENT_HILL_LEVELS);
 }
 
-void TLevelList::Serialize(TArchive& archive) // FUNCTION: SHH 0x10e31630 // STUB: SHH360 0x82b2d0c8
+void TLevelList::Serialize(TArchive& archive) // FUNCTION: SHH 0x10e31630 // FUNCTION: SHH360 0x82b2d0c8
 {
 	archive << nextLevelData;
 	for (int i = 0; i < MAX_SILENT_HILL_LEVELS; i++)

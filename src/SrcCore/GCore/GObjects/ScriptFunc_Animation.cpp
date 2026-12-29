@@ -1761,7 +1761,7 @@ bool scripting::TScriptCharacter::Home(int ticks, int degreesPerSecond, int offs
 
 
 
-int scripting::TScriptCharacter::GetCharacterTarget(bool indexNext) // FUNCTION: SHH 0x105a78e0 // STUB: SHH360 0x82596b40
+int scripting::TScriptCharacter::GetCharacterTarget(bool indexNext) // FUNCTION: SHH 0x105a78e0 // FUNCTION: SHH360 0x82596b40
 {
 	int id = m_scriptData->m_pTargetFinder->GetCharacterId(0);
 	m_scriptData->m_pTargetFinder->SetTarget(id);
@@ -1840,7 +1840,7 @@ bool scripting::TScriptCharacter::Target_FindCharacterProspects() // FUNCTION: S
 
 
 
-bool scripting::TScriptCharacter::Target_FindProspects() // FUNCTION: SHH 0x105a7b30 // STUB: SHH360 0x8259bcf8
+bool scripting::TScriptCharacter::Target_FindProspects() // FUNCTION: SHH 0x105a7b30 // FUNCTION: SHH360 0x8259bcf8
 {
 	ICharacter* pMe = m_owner;
 
@@ -2576,7 +2576,7 @@ bool scripting::TScriptCharacter::AI_Trans(bool inputCondition, short seqIndex, 
 	return AI_Trans(inputCondition, seqIndex, tween, skip, target, TIDString(), bias, 0.0f, false);
 }
 
-bool scripting::TScriptCharacter::AI_Trans(bool inputCondition, short seqIndex, int tween, int skip, int targetable, const TIDString& pPreferredTargetBone, float bias, float tweenAnimSpeed, bool testStraightPath) // FUNCTION: SHH 0x105aa220 // STUB: SHH360 0x8259be58
+bool scripting::TScriptCharacter::AI_Trans(bool inputCondition, short seqIndex, int tween, int skip, int targetable, const TIDString& pPreferredTargetBone, float bias, float tweenAnimSpeed, bool testStraightPath) // FUNCTION: SHH 0x105aa220 // STUB: SHH360 0x8259be58 // Two assertion lines and a vector addition differ.
 {
 
 

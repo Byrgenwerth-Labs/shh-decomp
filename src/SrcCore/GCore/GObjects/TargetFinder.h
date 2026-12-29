@@ -58,7 +58,11 @@ public:
 	int GetCharacterId(int index) const
 	{
 		if (index < m_dCharacters.Length())
+#ifdef _XBOX
+			return m_dCharacters[index].id;
+#else
 			return m_dCharacters.At(index).id;
+#endif
 		else
 			return 0;
 	}
@@ -74,7 +78,11 @@ public:
 	{
 		if (index < m_dProspects[mode].Length())
 		{
+#ifdef _XBOX
+			return &m_dProspects[mode][index];
+#else
 			return &m_dProspects[mode].At(index);
+#endif
 		}
 		else
 			return &m_defaultProspect;

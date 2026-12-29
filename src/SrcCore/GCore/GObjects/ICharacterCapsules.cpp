@@ -17,7 +17,13 @@
 #include "../../../Slayer/Engine/eGraphics/Helpers/Rnd3DPrim.h"
 #include "../../../Slayer/StdGlobal/EGInterface.h"
 #include "ILevelProperties.h"
+// cwd-x360: SrcCore\GCore
+// include-x360: ..\GHavokPhysics
+#ifdef _XBOX
+#include "HavokPhysicsManager.h"
+#else
 #include "SrcCore\GHavokPhysics\HavokPhysicsManager.h"
+#endif
 #include "../../GHavokPhysics/HavokWorld.h"
 #include "../../GHavokPhysics/HavokShapes.h"
 #include "../../GHavokPhysics/HavokRigidBodyApi.h"
@@ -27,12 +33,6 @@
 #include "TargetFinder.h"
 #include "AttackTable.h"
 #include "GAttackCollision.h"
-
-
-
-
-
-
 
 
 
@@ -80,7 +80,7 @@ ICharacterCapsules::~ICharacterCapsules() // FUNCTION: SHH 0x1055ee90 // FUNCTIO
 
 
 
-bool ICharacterCapsules::Init() // FUNCTION: SHH 0x1055ef70 // STUB: SHH360 0x825684a0
+bool ICharacterCapsules::Init() // FUNCTION: SHH 0x1055ef70 // STUB: SHH360 0x825684a0 // The XDK frame is 0x3e0 bytes instead of 0x400.
 {
 	if (!IObject::Init())
 		return false;

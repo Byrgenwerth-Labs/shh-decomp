@@ -937,9 +937,7 @@ void _UI::TUISaveGameScript::ActivateCorrectInputListener() // FUNCTION: SHH 0x1
 
 
 
-
-
-void _UI::TUISaveGameScript::ParseScriptMessage(TIDString scriptMessage) // FUNCTION: SHH 0x10dc93a0 // STUB: SHH360 0x82ae73d8
+void _UI::TUISaveGameScript::ParseScriptMessage(TIDString scriptMessage) // FUNCTION: SHH 0x10dc93a0 // STUB: SHH360 0x82ae73d8 // Six PPC or instructions still have reversed inputs.
 {
 	if (scriptMessage == TIDStringLiteral("StartLoadGame"))
 	{
@@ -949,7 +947,9 @@ void _UI::TUISaveGameScript::ParseScriptMessage(TIDString scriptMessage) // FUNC
 	}
 	else if (scriptMessage == TIDStringLiteral("StartNewGame"))
 	{
+#ifndef _XBOX
 		Sessions::TSilentHillLoadSaveInterface::Instance()->ResetCurrentDeviceId();
+#endif
 		m_bSelectedNewGame = true;
 		StartLoadGame();
 		return;

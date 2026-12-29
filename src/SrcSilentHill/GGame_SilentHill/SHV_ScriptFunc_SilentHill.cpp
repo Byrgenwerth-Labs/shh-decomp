@@ -979,7 +979,7 @@ void char_script_BaseCharacter::Dialogue_Interrupt(int interruptID) // FUNCTION:
 
 
 
-void char_script_BaseCharacter::Target_StalkState_FindProspects() // FUNCTION: SHH 0x10ddc880 // STUB: SHH360 0x82af96c8
+void char_script_BaseCharacter::Target_StalkState_FindProspects() // FUNCTION: SHH 0x10ddc880 // FUNCTION: SHH360 0x82af96c8
 {
 	ICharacter* pCharacter = m_owner;
 	if (!pCharacter->m_bUpdateProspects)

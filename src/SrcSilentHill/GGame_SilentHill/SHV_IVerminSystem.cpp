@@ -21,7 +21,7 @@ struct IPointSpline;
 #include "XMLDataLoader.h"
 #include "StdSimple.h"
 #include "../../Slayer/StdGlobal/EGInterface.h"
-#include "StdTimer.h"
+#include "../../SrcCore/GCore/GCoreTimers.h"
 #include "../../Slayer/StdGlobal/StdGlobalParams.h"
 #include "../../SrcCore/GMesh/GMMesh.h"
 #include "TInstRenderData.h"
@@ -48,7 +48,7 @@ static TMatrix4 s_cameraMat;
 #include "StdTime.h"
 #include "../../Slayer/Engine/eGraphics/Geometry/RndModel.h"
 #include "StdMathQuat.h"
-
+#include "GCoreReal.h"
 
 
 
@@ -537,7 +537,7 @@ IVerminSystem::TVermin::~TVermin() // FUNCTION: SHH 0x10ec3640 // FUNCTION: SHH3
 	m_dAllocatedSplines.Reset();
 }
 
-bool IVerminSystem::TVermin::Init(IVerminSystem* pVerminSystem, IVerminSystem::TVerminTemplate* pVerminTemplate) // FUNCTION: SHH 0x10ec37f0 // STUB: SHH360 0x82b9bd20
+bool IVerminSystem::TVermin::Init(IVerminSystem* pVerminSystem, IVerminSystem::TVerminTemplate* pVerminTemplate) // FUNCTION: SHH 0x10ec37f0 // STUB: SHH360 0x82b9bd20 // GetMaxRadius still differs in the inlined bounds math.
 {
 	if (!pVerminSystem || !pVerminTemplate)
 		return false;
@@ -566,7 +566,7 @@ bool IVerminSystem::TVermin::Init(IVerminSystem* pVerminSystem, IVerminSystem::T
 
 	m_scale = m_pTemplate->m_minScale + TGO::Rand(m_pTemplate->m_maxScale - m_pTemplate->m_minScale);
 	m_realScale = m_scale;
-	m_realInverseScale = 1.0 / m_realScale;
+	m_realInverseScale = GCORE_REAL(1.0) / m_realScale;
 
 	for (unsigned int i = 0, numi = m_dpMesh.Length(); i < numi; ++i)
 	{
@@ -1245,11 +1245,11 @@ void IVerminSystem::InitInLevel() // FUNCTION: SHH 0x10ec8950 // FUNCTION: SHH36
 
 
 
-void IVerminSystem::Tick(const TGTickParams& params) // FUNCTION: SHH 0x10ec8cd0 // STUB: SHH360 0x82b9dd08
+void IVerminSystem::Tick(const TGTickParams& params) // FUNCTION: SHH 0x10ec8cd0 // STUB: SHH360 0x82b9dd08 // GetOptions embeds a different assertion line.
 {
 	Parent::Tick(params);
 
-	TTimerManager::PushTimer(__FILE__, __LINE__, "VerminSystemTick");
+	GCORE_PUSH_TIMER("VerminSystemTick");
 
 	s_cameraMat = TGO::GetCamera()->Mtx_GetWorld();
 	s_playerMat = TGO::GetPlayer()->Mtx_GetWorld();
@@ -1276,7 +1276,7 @@ void IVerminSystem::Tick(const TGTickParams& params) // FUNCTION: SHH 0x10ec8cd0
 
 
 
-	TTimerManager::PopTimer(__FILE__, __LINE__);
+	GCORE_POP_TIMER();
 }
 
 void IVerminSystem::Trigger() // FUNCTION: SHH 0x10ec8f70 // FUNCTION: SHH360 0x82b917b8

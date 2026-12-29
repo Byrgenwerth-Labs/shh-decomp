@@ -17,9 +17,13 @@ void ITriggerDifficulty::Prop_Serialize() // FUNCTION: SHH 0x10e38800 // FUNCTIO
 		->SetHelpText("Triggers are only sent if the difficulty is equal to this level.\n");
 }
 
-bool ITriggerDifficulty::ShouldObjectRespondToTrigger() // FUNCTION: SHH 0x10e38860 // STUB: SHH360 0x82b336f0
+bool ITriggerDifficulty::ShouldObjectRespondToTrigger() // FUNCTION: SHH 0x10e38860 // FUNCTION: SHH360 0x82b336f0
 {
+#ifdef _XBOX
+	if (static_cast<int>(m_difficulty) != IStandard->base.pIF->pDynamicParams->nDifficultyLevel)
+#else
 	if (m_difficulty != static_cast<unsigned int>(IStandard->base.pIF->pDynamicParams->nDifficultyLevel))
+#endif
 		return false;
 
 	return Parent::ShouldObjectRespondToTrigger();

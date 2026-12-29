@@ -1,3 +1,5 @@
+// cwd-x360: SrcSilentHill\GGame_SilentHill
+// include-x360: ..\..\slayer\StdOs
 // include: c:\slayer\PC\Slayer\StdOs
 #include <StdGlobalSessionStorage.h>
 #include "SHV_TSilentHillLoadSaveInterface.h"
@@ -12,6 +14,9 @@
 #include "SHV_UIScript.h"
 #include "SHV_SHELL_GameScript.h"
 #include "SHV_IAlex.h"
+#ifdef _XBOX
+#include "SHV_ControllerRemap.h"
+#endif
 
 namespace Sessions
 {
@@ -146,11 +151,6 @@ TSilentHillSaveGameData::TSilentHillSaveGameData(const char* fileName, const uns
 {
 	MemSet(m_dUnlockedCostumes, 0, sizeof(m_dUnlockedCostumes));
 }
-
-
-
-
-
 
 
 
@@ -434,9 +434,45 @@ void TSilentHillLoadSaveInterface::OnUserSignedIn(int userIndex) // FUNCTION: SH
 	}
 }
 
-void TSilentHillLoadSaveInterface::SetUserAsCurrent(int userIndex) // FUNCTION: SHH 0x10ee50d0 // STUB: SHH360 0x82ba6db8
+void TSilentHillLoadSaveInterface::SetUserAsCurrent(int userIndex) // FUNCTION: SHH 0x10ee50d0 // FUNCTION: SHH360 0x82ba6db8
 {
 	m_scurrentUserId = userIndex;
+#ifdef _XBOX
+	if (IsUserSignedIn(userIndex))
+	{
+		GetStorageManager()->SetActiveUser(userIndex);
+
+		IStandard->base.pIF->pDynamicParams->cameraInvertFirstVert = GetStorageManager()->GetUserSetting(userIndex, Setting_YAxis_Inversion) != 0;
+
+		// The first two profile settings both select normal difficulty.
+		switch (GetStorageManager()->GetUserSetting(userIndex, Setting_Game_Difficulty))
+		{
+		case 0:
+			IStandard->base.pIF->pDynamicParams->nDifficultyLevel = 0;
+			break;
+		case 1:
+			IStandard->base.pIF->pDynamicParams->nDifficultyLevel = 0;
+			break;
+		case 2:
+			IStandard->base.pIF->pDynamicParams->nDifficultyLevel = 1;
+			break;
+		}
+
+		int thumbstickControl = GetStorageManager()->GetUserSetting(userIndex, Setting_Thumbstick_Control);
+		if (thumbstickControl == 0)
+		{
+			if (static_cast<ISilentHillControllerRemapManager*>(ISilentHillControllerRemapManager::GetSingleton())->IsSetup() &&
+				static_cast<ISilentHillControllerRemapManager*>(ISilentHillControllerRemapManager::GetSingleton())->AreSticksSwapped())
+				static_cast<ISilentHillControllerRemapManager*>(ISilentHillControllerRemapManager::GetSingleton())->SwapSticks();
+		}
+		else if (thumbstickControl == 1)
+		{
+			if (static_cast<ISilentHillControllerRemapManager*>(ISilentHillControllerRemapManager::GetSingleton())->IsSetup() &&
+				!static_cast<ISilentHillControllerRemapManager*>(ISilentHillControllerRemapManager::GetSingleton())->AreSticksSwapped())
+				static_cast<ISilentHillControllerRemapManager*>(ISilentHillControllerRemapManager::GetSingleton())->SwapSticks();
+		}
+	}
+#endif
 }
 
 void TSilentHillLoadSaveInterface::OnUserSignedOut(int userIndex) // FUNCTION: SHH 0x10ee50f0 // FUNCTION: SHH360 0x82ba6f50

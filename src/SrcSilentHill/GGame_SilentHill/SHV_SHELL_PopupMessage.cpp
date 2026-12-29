@@ -246,13 +246,17 @@ void _UI::TUIPopupMessageScript::QueueMessage(const TPopupMessageData& popupData
 	m_dPopupMessageDataList.Add(new TPopupMessageData(popupData));
 }
 
-void _UI::TUIPopupMessageScript::StartPopupMessage() // FUNCTION: SHH 0x10db65b0 // STUB: SHH360 0x82addc70
+void _UI::TUIPopupMessageScript::StartPopupMessage() // FUNCTION: SHH 0x10db65b0 // STUB: SHH360 0x82addc70 // TArray::Front expands here, the prototype calls its checked implementation.
 {
 	TPopupMessageData* pPopupData = m_pCurrentMessageData;
 
 
 	if (pPopupData) return;
+#ifdef _XBOX
+	m_pCurrentMessageData = m_dPopupMessageDataList.Front();
+#else
 	m_pCurrentMessageData = m_dPopupMessageDataList[0];
+#endif
 
 	m_dPopupMessageDataList.Remove(0);
 

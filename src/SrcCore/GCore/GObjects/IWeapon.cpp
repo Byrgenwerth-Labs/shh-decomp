@@ -1482,7 +1482,7 @@ void IWeapon::StopAnimation() // FUNCTION: SHH 0x1043dab0 // FUNCTION: SHH360 0x
 
 
 
-void IWeapon::Tick(const TGTickParams& params) // FUNCTION: SHH 0x1043db90 // STUB: SHH360 0x824a56f0
+void IWeapon::Tick(const TGTickParams& params) // FUNCTION: SHH 0x1043db90 // FUNCTION: SHH360 0x824a56f0
 {
 	if (params.elapsed <= 0.0f)
 		return;

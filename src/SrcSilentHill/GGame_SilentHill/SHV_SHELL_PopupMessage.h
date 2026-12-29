@@ -63,7 +63,9 @@ private:
 	TArray<TPopupMessageData *> m_dPopupMessageDataList;
 	TPopupMessageData* m_pCurrentMessageData;
 	float m_cooldownBetweenMessages;
+#ifndef _XBOX
 	bool unk030; // PC-only: the cursor state TurnOnPopupUI saves for TurnOffPopupUI
+#endif
 };
 
 struct TUIControllerPopupMessageTrigger : public _UI::TUIController /* +0x0 */ {

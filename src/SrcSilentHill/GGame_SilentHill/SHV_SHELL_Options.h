@@ -2,6 +2,9 @@
 #define SHV_SHELL_OPTIONS_H
 
 #include "SHV_UIScript.h"
+#ifdef _XBOX
+#include "GO.h"
+#endif
 
 extern int g_ReloadVidRes;
 extern int g_ReloadVidResH;
@@ -13,6 +16,7 @@ namespace _UI
 struct TUITextScreenItem;
 struct TUITextureScreenItem;
 struct TUICursorHoverController;
+struct TUIController;
 
 enum EOptionsScreenCommandType
 {
@@ -27,7 +31,11 @@ enum EOptionsScreenCommandType
 	OptionsCommand_Count
 };
 
+#ifdef _XBOX
+COMMAND ConvertOptionCommandToGameCommand(EOptionsScreenCommandType eType);
+#else
 unsigned char ConvertOptionCommandToGameCommand(EOptionsScreenCommandType eType);
+#endif
 
 enum EOptionsScreenToggleType
 {
@@ -92,6 +100,50 @@ private:
 	int m_draggedSlider; /* +0x5C */
 #endif
 };
+
+#ifdef _XBOX
+struct TUIControllerRemapScript : public TUISilentHillScript
+{
+	TUIControllerRemapScript(TUISilentHillScriptInterface* pMasterScript);
+	virtual ~TUIControllerRemapScript(); // FUNCTION: SHH360 0x82ad8718
+	virtual TIDString GetScriptName() { return TIDStringLiteral("ControllerRemapScript"); } // FUNCTION: SHH360 0x82ad7e18
+	RTTI_DECLARE(TUIControllerRemapScript, TUISilentHillScript) // FUNCTION: SHH360 0x82ad8360 // FUNCTION: SHH360 0x82ad8398 // FUNCTION: SHH360 0x82ad8428 // FUNCTION: SHH360 0x82ad7e60
+	// FUNCTION: SHH360 0x82ad8328 // FUNCTION: SHH360 0x82ad7e50
+
+	virtual void PreCache();
+	virtual void Init();
+	virtual bool Call(TIDString scriptMessage);
+	virtual void Tick(float elapsed);
+protected:
+	void ParseScriptMessage(TIDString scriptMessage);
+	void StartInputPolling(EOptionsScreenCommandType eType);
+	void StopInputPolling();
+
+	TUITextScreenItem* GetTextFromCommand(int eCommand) const;
+	TUIController* GetTurnOnControllerFromCommand(int eCommand) const;
+	TUIController* GetTurnOffControllerFromCommand(int eCommand) const;
+	void UpdateStickText();
+	void UpdateTriggerText();
+	void UpdateBumperText();
+	void UpdateHeavyAttackText();
+	void UpdateLightAttackText();
+	void UpdateDefenseText();
+	void UpdateReloadText();
+	void UpdateAllText();
+
+	void RemapCommandWithBinding(EOptionsScreenCommandType eType, unsigned char binding);
+	void SwapSticks();
+	void SwapTriggers();
+	void SwapBumpers();
+	bool AreSticksSwapped();
+	bool AreTriggersSwapped();
+	bool AreBumpersSwapped();
+private:
+	TUITextureScreenItem* m_dOptionsCommandList[OptionsCommand_Count];
+	EOptionsScreenCommandType m_ePollingCommandType;
+	bool m_bPollingInput;
+};
+#endif
 
 struct TUIVideoScript : public TUISilentHillScript
 {

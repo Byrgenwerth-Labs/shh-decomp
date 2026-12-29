@@ -36,11 +36,11 @@
 #include "CameraTools.h"
 #include "StdCollision.h"
 #include "IPickup.h"
-
-
-
-
-
+#ifdef _XBOX
+#define DEFAULT_COLLISION_TRACE_RADIUS 5.0f
+#else
+#define DEFAULT_COLLISION_TRACE_RADIUS 6.0f
+#endif
 
 
 void TCamComCombatSHV::TSHVCamComCombatWaypoint::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10d0d0f0 // FUNCTION: SHH360 0x82a717c8
@@ -543,7 +543,7 @@ TCamComCombatSHV::SEQUENCE_CATEGORY_PRIORITY TCamComCombatSHV::TCombatTargetSequ
 	return NO_MATCH;
 }
 
-TCamComCombatSHV::TCombatTarget::TCombatTarget() : m_name(TIDStringLiteral("INVALIDIDSNAMEADDSOMEEXTRACHARS")), m_defaultPathSetName(TIDStringLiteral("INVALIDIDSNAMEADDSOMEEXTRACHARS")), m_defaultCollisionTraceRadius(6.0f), m_currentCategoryIndex(-1) // FUNCTION: SHH 0x10d0fa50 // STUB: SHH360 0x82a6c0a0
+TCamComCombatSHV::TCombatTarget::TCombatTarget() : m_name(TIDStringLiteral("INVALIDIDSNAMEADDSOMEEXTRACHARS")), m_defaultPathSetName(TIDStringLiteral("INVALIDIDSNAMEADDSOMEEXTRACHARS")), m_defaultCollisionTraceRadius(DEFAULT_COLLISION_TRACE_RADIUS), m_currentCategoryIndex(-1) // FUNCTION: SHH 0x10d0fa50 // FUNCTION: SHH360 0x82a6c0a0
 {
 }
 
@@ -1199,7 +1199,7 @@ void TCamComCombatSHV::FindClosestPointOnPathAndSetT(const TVector& position) //
 
 
 
-float TCamComCombatSHV::GetCollisionTraceRadius() // FUNCTION: SHH 0x10d14d00 // STUB: SHH360 0x82a68ed0
+float TCamComCombatSHV::GetCollisionTraceRadius() // FUNCTION: SHH 0x10d14d00 // FUNCTION: SHH360 0x82a68ed0
 {
 
 	if (m_currentTargetIndex >= 0)
@@ -1207,7 +1207,7 @@ float TCamComCombatSHV::GetCollisionTraceRadius() // FUNCTION: SHH 0x10d14d00 //
 		return m_dTargets[m_currentTargetIndex].GetCollisionTraceRadius();
 	}
 
-	return 6.0f;
+	return DEFAULT_COLLISION_TRACE_RADIUS;
 }
 
 TVector TCamComCombatSHV::GetCurrentStartPathPointPosition() // FUNCTION: SHH 0x10d14d50 // FUNCTION: SHH360 0x82a68f20
@@ -1579,7 +1579,7 @@ template void TArray<TCamComCombatSHV::TCombatTarget>::MoveToNewBuffer();
 // FUNCTION: SHH 0x10d1c1b0 ??$XML_ElementList@UTSHVCamComCombatPathSet@TCamComCombatSHV@@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTSHVCamComCombatPathSet@TCamComCombatSHV@@@@H@Z // FUNCTION: SHH360 0x82a74078
 // FUNCTION: SHH 0x10d1c370 ??$XML_ElementList@UTSHVCamComCombatPathSet@TCamComCombatSHV@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTSHVCamComCombatPathSet@TCamComCombatSHV@@@@H@Z // FUNCTION: SHH360 0x82a73b68
 // FUNCTION: SHH 0x10d1c4b0 ??$XML_ElementList@UTSHVCamComCombatPathSet@TCamComCombatSHV@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTSHVCamComCombatPathSet@TCamComCombatSHV@@@@H@Z // FUNCTION: SHH360 0x82a72f98
-// FUNCTION: SHH 0x10d1c680 ??$XML_ElementList@UTCombatTarget@TCamComCombatSHV@@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTCombatTarget@TCamComCombatSHV@@@@H@Z // STUB: SHH360 0x82a74228
+// FUNCTION: SHH 0x10d1c680 ??$XML_ElementList@UTCombatTarget@TCamComCombatSHV@@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTCombatTarget@TCamComCombatSHV@@@@H@Z // FUNCTION: SHH360 0x82a74228
 // FUNCTION: SHH 0x10d1c850 ??$XML_ElementList@UTCombatTarget@TCamComCombatSHV@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTCombatTarget@TCamComCombatSHV@@@@H@Z // FUNCTION: SHH360 0x82a73c88
 // FUNCTION: SHH 0x10d1c9b0 ??$XML_ElementList@UTCombatTarget@TCamComCombatSHV@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTCombatTarget@TCamComCombatSHV@@@@H@Z // FUNCTION: SHH360 0x82a73258
 // FUNCTION: SHH 0x10d20ac0 ??$Move@PAUTSHVCamComCombatPathPoint@TCamComCombatSHV@@PAU12@@opt@@YAXPAUTSHVCamComCombatPathPoint@TCamComCombatSHV@@00@Z // Awaiting the owning inline or template body. // FUNCTION: SHH360 0x82a69ba0

@@ -586,11 +586,15 @@ void IInvestigation::PlayerInput_LDPadInputFromDirection(E_DIRECTION dir) // FUN
 	}
 }
 
-void IInvestigation::PlayerInput_RStick(E_DIRECTION dir) // FUNCTION: SHH 0x10e55f20 // STUB: SHH360 0x82b46c60
+void IInvestigation::PlayerInput_RStick(E_DIRECTION dir) // FUNCTION: SHH 0x10e55f20 // FUNCTION: SHH360 0x82b46c60
 {
 	if (m_pItemQueuedForFP)
 		return;
+#ifdef _XBOX
+	if (m_fSelectionLockoutTimer != 0.0f || dir == NONE)
+#else
 	if (m_fSelectionLockoutTimer > 0.0 || dir == NONE)
+#endif
 		return;
 	PlayerInput_SetRStickInputFromDirection(dir);
 }
@@ -717,10 +721,6 @@ bool IInvestigation::PerformAction() // FUNCTION: SHH 0x10e58a00 // FUNCTION: SH
 	}
 	return false;
 }
-
-
-
-
 
 void IInvestigation::Tick(const TGTickParams& params) // FUNCTION: SHH 0x10e53970 // STUB: SHH360 0x82b4f2f8
 {

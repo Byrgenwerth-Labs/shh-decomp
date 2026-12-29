@@ -91,7 +91,7 @@ void _UI::TUISilentHillScriptInterface::ReceiveEvent(int eEventType) // FUNCTION
 	TUIScriptInterface::ReceiveEvent(eEventType);
 }
 
-bool _UI::TUISilentHillScriptInterface::CallScript(TIDString scriptName, TIDString scriptMessage) // FUNCTION: SHH 0x10dcebd0 // STUB: SHH360 0x82aed528
+bool _UI::TUISilentHillScriptInterface::CallScript(TIDString scriptName, TIDString scriptMessage) // FUNCTION: SHH 0x10dcebd0 // FUNCTION: SHH360 0x82aed528
 {
 	if (scriptName == TIDStringLiteral("SetDifficultyNormal"))
 	{
@@ -186,10 +186,12 @@ bool _UI::TUISilentHillScriptInterface::CallScript(TIDString scriptName, TIDStri
 		{
 			return false;
 		}
+#ifndef _XBOX
 		if (static_cast<ICinematicsManager*>(ICinematicsManager::GetSingleton())->GetFader().IsFadedOut())
 		{
 			return false;
 		}
+#endif
 		if (IInvestigation::AnInvestigationIsActive() && !IInvestigation::IsCurrentInvestigationInviting())
 		{
 			return false;
@@ -202,6 +204,7 @@ bool _UI::TUISilentHillScriptInterface::CallScript(TIDString scriptName, TIDStri
 		{
 			return false;
 		}
+#ifndef _XBOX
 		TString mapName;
 		TGO::Map_QueryName(mapName);
 		if (StrICmp(mapName.GetBufPtr(), "m15_010_010") == 0) return false;
@@ -211,6 +214,7 @@ bool _UI::TUISilentHillScriptInterface::CallScript(TIDString scriptName, TIDStri
 		if (StrICmp(mapName.GetBufPtr(), "m15_045_010") == 0) return false;
 		if (StrICmp(mapName.GetBufPtr(), "M15_060") == 0) return false;
 		if (StrICmp(mapName.GetBufPtr(), "m09_050B_Lake") == 0) return false;
+#endif
 		return true;
 	}
 
@@ -231,7 +235,7 @@ void _UI::TUISilentHillScriptInterface::CleanupLevelData() // FUNCTION: SHH 0x10
 	TUIScriptInterface::CleanupLevelData();
 }
 
-void _UI::TUISilentHillScriptInterface::CreateScripts() // FUNCTION: SHH 0x10dcfcd0 // STUB: SHH360 0x82ae9910
+void _UI::TUISilentHillScriptInterface::CreateScripts() // FUNCTION: SHH 0x10dcfcd0 // FUNCTION: SHH360 0x82ae9910
 {
 	if (!IsScriptListEmpty())
 	{
@@ -250,10 +254,15 @@ void _UI::TUISilentHillScriptInterface::CreateScripts() // FUNCTION: SHH 0x10dcf
 		AddScript(new TUISaveGameScript(this));
 		AddScript(new TUIOptionToggleScript(this));
 		AddScript(new TUIOptionSliderScript(this));
+#ifdef _XBOX
+		AddScript(new TUIControllerRemapScript(this));
+#endif
 		AddScript(new TUIHelpButtonScript(this));
+#ifndef _XBOX
 		AddScript(new TUIVideoScript(this));
 		AddScript(new TUICursorScript(this));
 		AddScript(new TUIControlsScript(this));
+#endif
 		AddScript(new TUICombatWheelScript(this));
 		AddScript(new TUIInventoryWheelScript(this));
 		AddScript(new TUISubtitleScript(this));
@@ -276,12 +285,17 @@ void _UI::TUISilentHillScriptInterface::CreateScripts() // FUNCTION: SHH 0x10dcf
 		AddScript(new TUISaveGameScript(this));
 		AddScript(new TUIOptionToggleScript(this));
 		AddScript(new TUIOptionSliderScript(this));
+#ifdef _XBOX
+		AddScript(new TUIControllerRemapScript(this));
+#endif
 		AddScript(new TUIStartScreenScript(this));
 		AddScript(new TUICostumeScript(this));
+#ifndef _XBOX
 		AddScript(new TUIVideoScript(this));
 		AddScript(new TUICursorScript(this));
 		AddScript(new TUIControlsScript(this));
 		AddScript(new TUIStartScript(this));
+#endif
 	}
 }
 void _UI::TUISilentHillScriptInterface::PreCacheEvent() // FUNCTION: SHH 0x10dd0e00 // FUNCTION: SHH360 0x82ae8840
@@ -309,8 +323,9 @@ bool _UI::TUISilentHillScriptInterface::IsControllerRemovedPopupActive() // FUNC
 	return PopupMessage_IsCurrent(TIDStringLiteral("IDS_SHELL_CONTROLLER_REMOVED"))
 		|| PopupMessage_IsInQueue(TIDStringLiteral("IDS_SHELL_CONTROLLER_REMOVED"));
 }
-bool _UI::TUISilentHillScriptInterface::IsControllerInserted(int inputStream) // FUNCTION: SHH 0x10dd0fb0 // STUB: SHH360 0x82aea0e0
+bool _UI::TUISilentHillScriptInterface::IsControllerInserted(int inputStream) // FUNCTION: SHH 0x10dd0fb0 // FUNCTION: SHH360 0x82aea0e0
 {
+#ifndef _XBOX
 	// The PC release treats the controller as inserted before querying devices.
 	bool bAlwaysInserted = false;
 
@@ -320,6 +335,7 @@ bool _UI::TUISilentHillScriptInterface::IsControllerInserted(int inputStream) //
 	{
 		return true;
 	}
+#endif
 	TEInterface* pInterface = IStandard->base.pIF;
 	TInputDevice* device = pInterface->Input()->GetDevice(INPUT_DEVICE_CONTROLLER, static_cast<unsigned char>(inputStream));
 	if (device && device->IsEnabled())
@@ -328,7 +344,7 @@ bool _UI::TUISilentHillScriptInterface::IsControllerInserted(int inputStream) //
 	}
 	return false;
 }
-void _UI::TUISilentHillScriptInterface::PollForController() // FUNCTION: SHH 0x10dd1020 // STUB: SHH360 0x82aed008
+void _UI::TUISilentHillScriptInterface::PollForController() // FUNCTION: SHH 0x10dd1020 // FUNCTION: SHH360 0x82aed008
 {
 	if (TGO::GetTotalElapsedGameTimeWithPause() < 1.0f)
 		return;
@@ -336,7 +352,11 @@ void _UI::TUISilentHillScriptInterface::PollForController() // FUNCTION: SHH 0x1
 	if (TManager_SilentHill::GameMode() == 0)
 		return;
 
+#ifdef _XBOX
+	int inputStream = GetPlayerInputStream();
+#else
 	unsigned char inputStream = static_cast<unsigned char>(GetPlayerInputStream());
+#endif
 	if (IsControllerInserted(inputStream))
 	{
 		if (IsControllerRemovedPopupActive())
@@ -449,9 +469,14 @@ void _UI::TUISilentHillScriptInterface::Death_TriggerScreen() // FUNCTION: SHH 0
 
 
 
-void _UI::TUISilentHillScriptInterface::Death_UnTriggerScreen() // FUNCTION: SHH 0x10dd13e0 // STUB: SHH360 0x82ae8930
+void _UI::TUISilentHillScriptInterface::Death_UnTriggerScreen() // FUNCTION: SHH 0x10dd13e0 // FUNCTION: SHH360 0x82ae8930
 {
+#ifdef _XBOX
+	TInputStreamId inputStream = static_cast<TInputStreamId>(GetPlayerInputStream());
+	static_cast<TCommandManager*>(TCommandManager::GetSingleton())->LockInputStream(inputStream, false, false);
+#else
 	static_cast<TCommandManager*>(TCommandManager::GetSingleton())->ClearLockedInputStream();
+#endif
 	TGO::Interface_MasterCamera()->SetCameraInputLocked(false);
 	TGO::FreezeGame(false, false, false, false);
 	GetManager()->GetScreenList()->Reset();

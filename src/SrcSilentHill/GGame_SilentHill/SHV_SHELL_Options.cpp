@@ -46,7 +46,6 @@ static const char* s_sliderBarHoverNames[Slider_Count] =
 	"BrightnessSliderBarHover",
 	"SensitivitySliderBarHover"
 };
-#endif
 // PC command values used by the options screen.
 enum
 {
@@ -72,6 +71,33 @@ unsigned char ConvertOptionCommandToGameCommand(EOptionsScreenCommandType eType)
 		return COMMAND_Invalid;
 	}
 }
+#else
+const COMMAND COMMAND_PUNCH = COMMAND(4);
+const COMMAND COMMAND_KICK = COMMAND(5);
+const COMMAND COMMAND_JUMP = COMMAND(6);
+const COMMAND COMMAND_USE = COMMAND(9);
+const COMMAND COMMAND_STALK = COMMAND(7);
+const COMMAND COMMAND_BLOCK = COMMAND(8);
+const COMMAND COMMAND_RELOAD = COMMAND(10);
+const COMMAND COMMAND_EXT_1 = COMMAND(24);
+const COMMAND COMMAND_UI_SELECT = COMMAND(46);
+const COMMAND COMMAND_UI_BACK = COMMAND(49);
+const COMMAND COMMAND_UI_X = COMMAND(54);
+const COMMAND COMMAND_UI_Y = COMMAND(55);
+
+COMMAND ConvertOptionCommandToGameCommand(EOptionsScreenCommandType eType) // FUNCTION: SHH360 0x82ad7810
+{
+	switch (eType)
+	{
+	case OptionsCommand_HeavyAttack: return COMMAND_PUNCH;
+	case OptionsCommand_Reload: return COMMAND_USE;
+	case OptionsCommand_LightAttack: return COMMAND_KICK;
+	case OptionsCommand_Defense: return COMMAND_JUMP;
+	default:
+		return COMMAND_INVALID;
+	}
+}
+#endif
 
 }
 _UI::TUIOptionToggleScript::TUIOptionToggleScript(TUISilentHillScriptInterface* pMasterScript) // FUNCTION: SHH 0x10dab7c0 // FUNCTION: SHH360 0x82ad7870
@@ -300,6 +326,437 @@ _UI::TUIOptionSliderScript::TUIOptionSliderScript(TUISilentHillScriptInterface* 
 	}
 #endif
 }
+
+#ifdef _XBOX
+namespace _UI
+{
+TUIControllerRemapScript::TUIControllerRemapScript(TUISilentHillScriptInterface* pMasterScript) // FUNCTION: SHH360 0x82ad7dd0
+	: TUISilentHillScript(pMasterScript),
+	  m_bPollingInput(false)
+{
+}
+
+TUIControllerRemapScript::~TUIControllerRemapScript() // FUNCTION: SHH360 0x82ad7e70
+{
+
+}
+
+void TUIControllerRemapScript::PreCache() // FUNCTION: SHH360 0x82ad7e80
+{
+
+}
+
+void TUIControllerRemapScript::Init() // FUNCTION: SHH360 0x82ad9688
+{
+	m_dOptionsCommandList[OptionsCommand_CombatMode] = rtti_cast<TUITextureScreenItem>(GetScriptInterface()->GetManager()->GetScreenList()->GetScreen(TIDStringLiteral("ControlsScreen"))->GetScreenItem("CombatModeButton"));
+	m_dOptionsCommandList[OptionsCommand_FireGun] = rtti_cast<TUITextureScreenItem>(GetScriptInterface()->GetManager()->GetScreenList()->GetScreen(TIDStringLiteral("ControlsScreen"))->GetScreenItem("FireGunButton"));
+	m_dOptionsCommandList[OptionsCommand_Flashlight] = rtti_cast<TUITextureScreenItem>(GetScriptInterface()->GetManager()->GetScreenList()->GetScreen(TIDStringLiteral("ControlsScreen"))->GetScreenItem("FlashlightButton"));
+	m_dOptionsCommandList[OptionsCommand_WeaponWheel] = rtti_cast<TUITextureScreenItem>(GetScriptInterface()->GetManager()->GetScreenList()->GetScreen(TIDStringLiteral("ControlsScreen"))->GetScreenItem("WeaponWheelButton"));
+	m_dOptionsCommandList[OptionsCommand_HeavyAttack] = rtti_cast<TUITextureScreenItem>(GetScriptInterface()->GetManager()->GetScreenList()->GetScreen(TIDStringLiteral("ControlsScreen"))->GetScreenItem("HeavyAttackButton"));
+	m_dOptionsCommandList[OptionsCommand_Reload] = rtti_cast<TUITextureScreenItem>(GetScriptInterface()->GetManager()->GetScreenList()->GetScreen(TIDStringLiteral("ControlsScreen"))->GetScreenItem("ReloadButton"));
+	m_dOptionsCommandList[OptionsCommand_LightAttack] = rtti_cast<TUITextureScreenItem>(GetScriptInterface()->GetManager()->GetScreenList()->GetScreen(TIDStringLiteral("ControlsScreen"))->GetScreenItem("LightAttackButton"));
+	m_dOptionsCommandList[OptionsCommand_Defense] = rtti_cast<TUITextureScreenItem>(GetScriptInterface()->GetManager()->GetScreenList()->GetScreen(TIDStringLiteral("ControlsScreen"))->GetScreenItem("DefenseButton"));
+}
+
+bool TUIControllerRemapScript::Call(TIDString scriptMessage) // FUNCTION: SHH360 0x82adb528
+{
+	if (scriptMessage == TIDStringLiteral("VerifyCanBackOut"))
+	{
+		return static_cast<ISilentHillControllerRemapManager*>(ISilentHillControllerRemapManager::GetSingleton())->AreAllCommandsMapped();
+	}
+	else
+	{
+		ParseScriptMessage(scriptMessage);
+	}
+
+	return true;
+}
+
+void TUIControllerRemapScript::Tick(float elapsed) // FUNCTION: SHH360 0x82adb5f0
+{
+	if (!m_bPollingInput)
+		return;
+
+	INPUT_STREAM inputStream = static_cast<INPUT_STREAM>(GetSilentHillScriptInterface()->GetPlayerInputStream());
+
+	if (TGO::GetButton(COMMAND_UI_SELECT, inputStream, true))
+	{
+		RemapCommandWithBinding(m_ePollingCommandType, 1);
+		StopInputPolling();
+	}
+	else if (TGO::GetButton(COMMAND_UI_BACK, inputStream, true))
+	{
+		RemapCommandWithBinding(m_ePollingCommandType, 2);
+		StopInputPolling();
+	}
+	else if (TGO::GetButton(COMMAND_UI_X, inputStream, true))
+	{
+		RemapCommandWithBinding(m_ePollingCommandType, 3);
+		StopInputPolling();
+	}
+	else if (TGO::GetButton(COMMAND_UI_Y, inputStream, true))
+	{
+		RemapCommandWithBinding(m_ePollingCommandType, 4);
+		StopInputPolling();
+	}
+}
+
+void TUIControllerRemapScript::UpdateStickText() // FUNCTION: SHH360 0x82ad9ab0
+{
+	TUITextScreenItem* pLeft = rtti_cast<TUITextScreenItem>(GetScriptInterface()->GetManager()->GetScreenList()->GetScreen(TIDStringLiteral("ControlsScreen"))->GetScreenItem("Left_Stick_Text"));
+	TUITextScreenItem* pRight = rtti_cast<TUITextScreenItem>(GetScriptInterface()->GetManager()->GetScreenList()->GetScreen(TIDStringLiteral("ControlsScreen"))->GetScreenItem("Right_Stick_Text"));
+
+	if (pLeft && pRight)
+	{
+		if (AreSticksSwapped())
+		{
+			pLeft->SetText(TIDStringLiteral("IDS_SHELL_CAMERA_CONTROL"));
+			pRight->SetText(TIDStringLiteral("IDS_SHELL_CHARACTER_MOVEMENT"));
+		}
+		else
+		{
+			pLeft->SetText(TIDStringLiteral("IDS_SHELL_CHARACTER_MOVEMENT"));
+			pRight->SetText(TIDStringLiteral("IDS_SHELL_CAMERA_CONTROL"));
+		}
+	}
+}
+
+void TUIControllerRemapScript::UpdateTriggerText() // FUNCTION: SHH360 0x82ad9cb0
+{
+	TUITextScreenItem* pLeft = rtti_cast<TUITextScreenItem>(GetScriptInterface()->GetManager()->GetScreenList()->GetScreen(TIDStringLiteral("ControlsScreen"))->GetScreenItem("Left_Trigger_Text"));
+	TUITextScreenItem* pRight = rtti_cast<TUITextScreenItem>(GetScriptInterface()->GetManager()->GetScreenList()->GetScreen(TIDStringLiteral("ControlsScreen"))->GetScreenItem("Right_Trigger_Text"));
+
+	if (pLeft && pRight)
+	{
+		if (AreTriggersSwapped())
+		{
+			pLeft->SetText(TIDStringLiteral("IDS_SHELL_FIRE_GUN"));
+			pRight->SetText(TIDStringLiteral("IDS_SHELL_COMBAT_MODE"));
+		}
+		else
+		{
+			pLeft->SetText(TIDStringLiteral("IDS_SHELL_COMBAT_MODE"));
+			pRight->SetText(TIDStringLiteral("IDS_SHELL_FIRE_GUN"));
+		}
+	}
+}
+
+void TUIControllerRemapScript::UpdateBumperText() // FUNCTION: SHH360 0x82ad9eb0
+{
+	TUITextScreenItem* pLeft = rtti_cast<TUITextScreenItem>(GetScriptInterface()->GetManager()->GetScreenList()->GetScreen(TIDStringLiteral("ControlsScreen"))->GetScreenItem("Left_Bumper_Text"));
+	TUITextScreenItem* pRight = rtti_cast<TUITextScreenItem>(GetScriptInterface()->GetManager()->GetScreenList()->GetScreen(TIDStringLiteral("ControlsScreen"))->GetScreenItem("Right_Bumper_Text"));
+
+	if (pLeft && pRight)
+	{
+		if (AreBumpersSwapped())
+		{
+			pLeft->SetText(TIDStringLiteral("IDS_SHELL_WEAPON_WHEEL"));
+			pRight->SetText(TIDStringLiteral("IDS_SHELL_INVENTORY_WHEEL"));
+		}
+		else
+		{
+			pLeft->SetText(TIDStringLiteral("IDS_SHELL_INVENTORY_WHEEL"));
+			pRight->SetText(TIDStringLiteral("IDS_SHELL_WEAPON_WHEEL"));
+		}
+	}
+}
+
+TUITextScreenItem* TUIControllerRemapScript::GetTextFromCommand(int eCommand) const // FUNCTION: SHH360 0x82ada0b0
+{
+	switch (static_cast<ISilentHillControllerRemapManager*>(ISilentHillControllerRemapManager::GetSingleton())->GetCurrentBinding(eCommand))
+	{
+	case 1: return rtti_cast<TUITextScreenItem>(GetScriptInterface()->GetManager()->GetScreenList()->GetScreen(TIDStringLiteral("ControlsScreen"))->GetScreenItem("A_Button_Text"));
+	case 2: return rtti_cast<TUITextScreenItem>(GetScriptInterface()->GetManager()->GetScreenList()->GetScreen(TIDStringLiteral("ControlsScreen"))->GetScreenItem("B_Button_Text"));
+	case 3: return rtti_cast<TUITextScreenItem>(GetScriptInterface()->GetManager()->GetScreenList()->GetScreen(TIDStringLiteral("ControlsScreen"))->GetScreenItem("X_Button_Text"));
+	case 4: return rtti_cast<TUITextScreenItem>(GetScriptInterface()->GetManager()->GetScreenList()->GetScreen(TIDStringLiteral("ControlsScreen"))->GetScreenItem("Y_Button_Text"));
+	}
+
+	return 0;
+}
+
+TUIController* TUIControllerRemapScript::GetTurnOnControllerFromCommand(int eCommand) const // FUNCTION: SHH360 0x82ada270
+{
+	switch (static_cast<ISilentHillControllerRemapManager*>(ISilentHillControllerRemapManager::GetSingleton())->GetCurrentBinding(eCommand))
+	{
+	case 1: return rtti_cast<TUIController>(GetScriptInterface()->GetManager()->GetScreenList()->GetScreen(TIDStringLiteral("ControlsScreen"))->GetController("A_Button_On"));
+	case 2: return rtti_cast<TUIController>(GetScriptInterface()->GetManager()->GetScreenList()->GetScreen(TIDStringLiteral("ControlsScreen"))->GetController("B_Button_On"));
+	case 3: return rtti_cast<TUIController>(GetScriptInterface()->GetManager()->GetScreenList()->GetScreen(TIDStringLiteral("ControlsScreen"))->GetController("X_Button_On"));
+	case 4: return rtti_cast<TUIController>(GetScriptInterface()->GetManager()->GetScreenList()->GetScreen(TIDStringLiteral("ControlsScreen"))->GetController("Y_Button_On"));
+	}
+
+	return 0;
+}
+
+TUIController* TUIControllerRemapScript::GetTurnOffControllerFromCommand(int eCommand) const // FUNCTION: SHH360 0x82ada430
+{
+	switch (static_cast<ISilentHillControllerRemapManager*>(ISilentHillControllerRemapManager::GetSingleton())->GetCurrentBinding(eCommand))
+	{
+	case 1: return rtti_cast<TUIController>(GetScriptInterface()->GetManager()->GetScreenList()->GetScreen(TIDStringLiteral("ControlsScreen"))->GetController("A_Button_Off"));
+	case 2: return rtti_cast<TUIController>(GetScriptInterface()->GetManager()->GetScreenList()->GetScreen(TIDStringLiteral("ControlsScreen"))->GetController("B_Button_Off"));
+	case 3: return rtti_cast<TUIController>(GetScriptInterface()->GetManager()->GetScreenList()->GetScreen(TIDStringLiteral("ControlsScreen"))->GetController("X_Button_Off"));
+	case 4: return rtti_cast<TUIController>(GetScriptInterface()->GetManager()->GetScreenList()->GetScreen(TIDStringLiteral("ControlsScreen"))->GetController("Y_Button_Off"));
+	}
+
+	return 0;
+}
+
+void TUIControllerRemapScript::UpdateHeavyAttackText() // FUNCTION: SHH360 0x82ada5f0
+{
+	TUITextScreenItem* pText = GetTextFromCommand(COMMAND_PUNCH);
+
+	if (pText)
+		pText->SetText(TIDStringLiteral("IDS_SHELL_HEAVY_ATTACK"));
+}
+
+void TUIControllerRemapScript::UpdateLightAttackText() // FUNCTION: SHH360 0x82ada670
+{
+	TUITextScreenItem* pText = GetTextFromCommand(COMMAND_KICK);
+
+	if (pText)
+		pText->SetText(TIDStringLiteral("IDS_SHELL_LIGHT_ATTACK"));
+}
+
+void TUIControllerRemapScript::UpdateDefenseText() // FUNCTION: SHH360 0x82ada6f0
+{
+	TUITextScreenItem* pText = GetTextFromCommand(COMMAND_JUMP);
+
+	if (pText)
+		pText->SetText(TIDStringLiteral("IDS_SHELL_DEFENSE"));
+}
+
+void TUIControllerRemapScript::UpdateReloadText() // FUNCTION: SHH360 0x82ada770
+{
+	TUITextScreenItem* pText = GetTextFromCommand(COMMAND_USE);
+
+	if (pText)
+		pText->SetText(TIDStringLiteral("IDS_SHELL_MAP_SCREEN")); // The prototype labels Reload as the map screen.
+}
+
+void TUIControllerRemapScript::UpdateAllText() // FUNCTION: SHH360 0x82ada7f0
+{
+	UpdateStickText();
+	UpdateTriggerText();
+	UpdateBumperText();
+	UpdateHeavyAttackText();
+	UpdateLightAttackText();
+	UpdateDefenseText();
+	UpdateReloadText();
+}
+
+void TUIControllerRemapScript::RemapCommandWithBinding(EOptionsScreenCommandType eType, unsigned char binding) // FUNCTION: SHH360 0x82ada850
+{
+	COMMAND command = ConvertOptionCommandToGameCommand(eType);
+	int otherCommand = static_cast<ISilentHillControllerRemapManager*>(ISilentHillControllerRemapManager::GetSingleton())->FindCommandWithBinding(binding);
+
+	if (otherCommand != COMMAND_INVALID)
+	{
+		unsigned char oldBinding = static_cast<ISilentHillControllerRemapManager*>(ISilentHillControllerRemapManager::GetSingleton())->GetCurrentBinding(command);
+		static_cast<ISilentHillControllerRemapManager*>(ISilentHillControllerRemapManager::GetSingleton())->RemapCommand(otherCommand, oldBinding);
+	}
+
+	static_cast<ISilentHillControllerRemapManager*>(ISilentHillControllerRemapManager::GetSingleton())->RemapCommand(command, binding);
+
+	TUIController* pOn = GetTurnOnControllerFromCommand(command);
+	TUIController* pOff = GetTurnOffControllerFromCommand(otherCommand);
+
+	if (pOff)
+		pOff->Trigger(0);
+
+	if (pOn)
+		pOn->Trigger(0);
+
+	UpdateAllText();
+}
+
+bool TUIControllerRemapScript::AreSticksSwapped() // FUNCTION: SHH360 0x82ad7e88
+{
+	return static_cast<ISilentHillControllerRemapManager*>(ISilentHillControllerRemapManager::GetSingleton())->AreSticksSwapped();
+}
+
+void TUIControllerRemapScript::SwapSticks() // FUNCTION: SHH360 0x82ad7eb0
+{
+	static_cast<ISilentHillControllerRemapManager*>(ISilentHillControllerRemapManager::GetSingleton())->SwapSticks();
+}
+
+bool TUIControllerRemapScript::AreTriggersSwapped() // FUNCTION: SHH360 0x82ad7ed8
+{
+	return static_cast<ISilentHillControllerRemapManager*>(ISilentHillControllerRemapManager::GetSingleton())->GetCurrentBinding(COMMAND_STALK) != static_cast<ISilentHillControllerRemapManager*>(ISilentHillControllerRemapManager::GetSingleton())->GetDefaultBinding(COMMAND_STALK);
+}
+
+void TUIControllerRemapScript::SwapTriggers() // FUNCTION: SHH360 0x82ad7f30
+{
+	if (!AreTriggersSwapped())
+	{
+		static_cast<ISilentHillControllerRemapManager*>(ISilentHillControllerRemapManager::GetSingleton())->RemapCommand(COMMAND_STALK, 18);
+		static_cast<ISilentHillControllerRemapManager*>(ISilentHillControllerRemapManager::GetSingleton())->RemapCommand(COMMAND_EXT_1, 17);
+	}
+	else
+	{
+		static_cast<ISilentHillControllerRemapManager*>(ISilentHillControllerRemapManager::GetSingleton())->ResetCommandToDefault(COMMAND_STALK);
+		static_cast<ISilentHillControllerRemapManager*>(ISilentHillControllerRemapManager::GetSingleton())->ResetCommandToDefault(COMMAND_EXT_1);
+	}
+}
+
+bool TUIControllerRemapScript::AreBumpersSwapped() // FUNCTION: SHH360 0x82ad7fc8
+{
+	return static_cast<ISilentHillControllerRemapManager*>(ISilentHillControllerRemapManager::GetSingleton())->GetCurrentBinding(COMMAND_BLOCK) != static_cast<ISilentHillControllerRemapManager*>(ISilentHillControllerRemapManager::GetSingleton())->GetDefaultBinding(COMMAND_BLOCK);
+}
+
+void TUIControllerRemapScript::SwapBumpers() // FUNCTION: SHH360 0x82ad8020
+{
+	if (!AreBumpersSwapped())
+	{
+		static_cast<ISilentHillControllerRemapManager*>(ISilentHillControllerRemapManager::GetSingleton())->RemapCommand(COMMAND_BLOCK, 8);
+		static_cast<ISilentHillControllerRemapManager*>(ISilentHillControllerRemapManager::GetSingleton())->RemapCommand(COMMAND_RELOAD, 7);
+	}
+	else
+	{
+		static_cast<ISilentHillControllerRemapManager*>(ISilentHillControllerRemapManager::GetSingleton())->ResetCommandToDefault(COMMAND_BLOCK);
+		static_cast<ISilentHillControllerRemapManager*>(ISilentHillControllerRemapManager::GetSingleton())->ResetCommandToDefault(COMMAND_RELOAD);
+	}
+}
+
+void TUIControllerRemapScript::StartInputPolling(EOptionsScreenCommandType eType) // FUNCTION: SHH360 0x82ada9a0
+{
+	GetSilentHillScriptInterface()->GetManager()->SetInputEnabled(false);
+	GetSilentHillScriptInterface()->SelectionAnimation_Disable(true);
+
+	TUIController* pController = rtti_cast<TUIController>(GetScriptInterface()->GetManager()->GetScreenList()->GetScreen(TIDStringLiteral("ControlsScreen"))->GetController("AssignMessage_On"));
+
+	if (pController)
+		pController->Trigger(0);
+
+	TUITextScreenItem* pText = rtti_cast<TUITextScreenItem>(GetScriptInterface()->GetManager()->GetScreenList()->GetScreen(TIDStringLiteral("ControlsScreen"))->GetScreenItem("AssignMessage_Text"));
+
+	if (pText)
+	{
+		switch (eType)
+		{
+		case OptionsCommand_HeavyAttack: pText->SetText(TIDStringLiteral("IDS_SHELL_REMAP_HEAVY_ATTACK_MESSAGE")); break;
+		case OptionsCommand_LightAttack: pText->SetText(TIDStringLiteral("IDS_SHELL_REMAP_LIGHT_ATTACK_MESSAGE")); break;
+		case OptionsCommand_Defense: pText->SetText(TIDStringLiteral("IDS_SHELL_REMAP_DEFENSE_MESSAGE")); break;
+		case OptionsCommand_Reload: pText->SetText(TIDStringLiteral("IDS_SHELL_REMAP_RELOAD_MESSAGE")); break;
+		}
+	}
+
+	m_ePollingCommandType = eType;
+	m_bPollingInput = true;
+}
+
+void TUIControllerRemapScript::StopInputPolling() // FUNCTION: SHH360 0x82adac40
+{
+	GetSilentHillScriptInterface()->GetManager()->SetInputEnabled(true);
+	GetSilentHillScriptInterface()->SelectionAnimation_Disable(false);
+
+	TUIController* pController = rtti_cast<TUIController>(GetScriptInterface()->GetManager()->GetScreenList()->GetScreen(TIDStringLiteral("ControlsScreen"))->GetController("AssignMessage_Off"));
+
+	if (pController)
+		pController->Trigger(0);
+
+	m_bPollingInput = false;
+}
+
+void TUIControllerRemapScript::ParseScriptMessage(TIDString scriptMessage) // FUNCTION: SHH360 0x82adad28
+{
+	if (scriptMessage == TIDStringLiteral("UpdateCommandButtonList"))
+	{
+		UpdateAllText();
+	}
+	else if (scriptMessage == TIDStringLiteral("HeavyAttackChange"))
+	{
+		StartInputPolling(OptionsCommand_HeavyAttack);
+	}
+	else if (scriptMessage == TIDStringLiteral("ReloadChange"))
+	{
+		StartInputPolling(OptionsCommand_Reload);
+	}
+	else if (scriptMessage == TIDStringLiteral("LightAttackChange"))
+	{
+		StartInputPolling(OptionsCommand_LightAttack);
+	}
+	else if (scriptMessage == TIDStringLiteral("DefenseChange"))
+	{
+		StartInputPolling(OptionsCommand_Defense);
+	}
+	else if (scriptMessage == TIDStringLiteral("HeavyAttackOn"))
+	{
+		TUIController* pController = GetTurnOnControllerFromCommand(COMMAND_PUNCH);
+
+		if (pController)
+			pController->Trigger(0);
+	}
+	else if (scriptMessage == TIDStringLiteral("HeavyAttackOff"))
+	{
+		TUIController* pController = GetTurnOffControllerFromCommand(COMMAND_PUNCH);
+
+		if (pController)
+			pController->Trigger(0);
+	}
+	else if (scriptMessage == TIDStringLiteral("LightAttackOn"))
+	{
+		TUIController* pController = GetTurnOnControllerFromCommand(COMMAND_KICK);
+
+		if (pController)
+			pController->Trigger(0);
+	}
+	else if (scriptMessage == TIDStringLiteral("LightAttackOff"))
+	{
+		TUIController* pController = GetTurnOffControllerFromCommand(COMMAND_KICK);
+
+		if (pController)
+			pController->Trigger(0);
+	}
+	else if (scriptMessage == TIDStringLiteral("DefenseOn"))
+	{
+		TUIController* pController = GetTurnOnControllerFromCommand(COMMAND_JUMP);
+
+		if (pController)
+			pController->Trigger(0);
+	}
+	else if (scriptMessage == TIDStringLiteral("DefenseOff"))
+	{
+		TUIController* pController = GetTurnOffControllerFromCommand(COMMAND_JUMP);
+
+		if (pController)
+			pController->Trigger(0);
+	}
+	else if (scriptMessage == TIDStringLiteral("ReloadOn"))
+	{
+		TUIController* pController = GetTurnOnControllerFromCommand(COMMAND_USE);
+
+		if (pController)
+			pController->Trigger(0);
+	}
+	else if (scriptMessage == TIDStringLiteral("ReloadOff"))
+	{
+		TUIController* pController = GetTurnOffControllerFromCommand(COMMAND_USE);
+
+		if (pController)
+			pController->Trigger(0);
+	}
+	else if (scriptMessage == TIDStringLiteral("UseDefaultConfirmed"))
+	{
+		static_cast<ISilentHillControllerRemapManager*>(ISilentHillControllerRemapManager::GetSingleton())->ResetAllCommandsToDefault();
+		UpdateAllText();
+	}
+	else if (scriptMessage == TIDStringLiteral("SwapSticks"))
+	{
+		SwapSticks();
+		UpdateStickText();
+	}
+	else if (scriptMessage == TIDStringLiteral("SwapTriggers"))
+	{
+		SwapTriggers();
+		UpdateTriggerText();
+	}
+	else if (scriptMessage == TIDStringLiteral("SwapBumpers"))
+	{
+		SwapBumpers();
+		UpdateBumperText();
+	}
+}
+}
+#endif
 
 _UI::TUIVideoScript::TUIVideoScript(TUISilentHillScriptInterface* pMasterScript) // FUNCTION: SHH 0x10dae8e0
 	: TUISilentHillScript(pMasterScript), m_bSettingsChanged(false)

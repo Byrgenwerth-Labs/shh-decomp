@@ -1,3 +1,5 @@
+// cwd-x360: SrcCore\GCore
+// include-x360: ..\GHavokPhysics
 #include "ICharacter.h"
 #include "ICharacterPhysics.h"
 #include "GO.h"
@@ -13,7 +15,7 @@
 #endif
 // include: c:\slayer\PC\SrcCore\GHavokPhysics
 #include "CharScriptImplement.h"
-#include "StdTimer.h"
+#include "../GCoreTimers.h"
 #include "ICollisionPrimitive.h"
 #include "StdMathTrig.h"
 #include "GameCharState.h"
@@ -34,8 +36,6 @@
 #include "../../../Slayer/StdGlobal/EGInterface.h"
 #include "../../../Slayer/StdGlobal/StdGlobalParams.h"
 #include "GCoreReal.h"
-
-
 
 
 
@@ -396,9 +396,9 @@ void ICharacter::Event_PreProxyPhysics(float elapsed, TVector& desiredVelocity, 
 	TVector Movement(0.0f, 0.0f, 0.0f);
 
 
-	TTimerManager::PushTimer(__FILE__, __LINE__, "Movement_Drop");
+	GCORE_PUSH_TIMER("Movement_Drop");
 	Movement_Drop(Movement);
-	TTimerManager::PopTimer(__FILE__, __LINE__);
+	GCORE_POP_TIMER();
 
 	if (m_characterBoundsFilter != PHYSICS_CLASS_DISABLED_CHARACTER)
 		deltaVelocity += Movement;
@@ -557,9 +557,9 @@ void ICharacter::Event_Bump(const TEventParams_Bump& params, TEventOutput_Bump& 
 			bHitWall = true;
 			pScriptData->flags |= 2;
 
-			TTimerManager::PushTimer(__FILE__, __LINE__, "HitWorld");
+			GCORE_PUSH_TIMER("HitWorld");
 			HandleBumpWorld(params, output, bHitWall);
-			TTimerManager::PopTimer(__FILE__, __LINE__);
+			GCORE_POP_TIMER();
 		}
 		else if (isGround)
 		{
@@ -2346,7 +2346,7 @@ void ICharacter::TickPhysics(const TGTickParams& params) // FUNCTION: SHH 0x1056
 	m_applyGravity = m_enableGravity && m_scaleGravity != 0.0;
 
 
-	TTimerManager::PushTimer(__FILE__, __LINE__, "Movement");
+	GCORE_PUSH_TIMER("Movement");
 	TVector totalDelta = pScriptData->physical.queuedMotion + pScriptData->physical.queuedDeltas;
 	pScriptData->physical.queuedMotion.Zero();
 	pScriptData->physical.queuedDeltas.Zero();
@@ -2372,7 +2372,7 @@ void ICharacter::TickPhysics(const TGTickParams& params) // FUNCTION: SHH 0x1056
 
 
 
-	TTimerManager::PopTimer(__FILE__, __LINE__);
+	GCORE_POP_TIMER();
 
 
 

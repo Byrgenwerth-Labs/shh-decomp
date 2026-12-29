@@ -95,6 +95,7 @@ struct ISilentHillControllerRemapManager : public IEntity
 	void SwapSticks();
 	void SwapSelectAndBack();
 	bool AreSelectAndBackSwapped() const;
+	bool IsSetup() const { return m_dBindingList.Length() > 0; }
 protected:
 	void CreateBindingList();
 	void CreateBindingByCommand(COMMAND command, TInputStream* pStream);
