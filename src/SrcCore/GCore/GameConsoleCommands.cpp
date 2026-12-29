@@ -1901,20 +1901,21 @@ bool TConsoleFace::Execute(const TArray<TString>& dArguments) // FUNCTION: SHH 0
 	matrix.rz = v;
 	matrix.ry = TVector::UNITY;
 	matrix.rx = TVector::UNITY % matrix.rz;
-
 	pCharacter->Mtx_SetWorld(matrix, true);
 	return true;
 }
-
-
-bool TConsoleLockStream::Execute(const TArray<TString>& dArguments) // FUNCTION: SHH 0x10151f90 // STUB: SHH360 0x8228e9b8
+bool TConsoleLockStream::Execute(const TArray<TString>& dArguments) // FUNCTION: SHH 0x10151f90 // FUNCTION: SHH360 0x8228e9b8
 {
 	if (dArguments.Length() < 2)
 	{
 		IStandard->base.pIF->lpConsole->printf("Format: lockstream <stream> <true/false>");
 		return true;
 	}
+#ifdef _XBOX
+	INPUT_STREAM stream = static_cast<INPUT_STREAM>(AToI(*dArguments[1]));
+#else
 	unsigned char stream = (unsigned char)AToI(*dArguments[1]);
+#endif
 	bool bLock = true;
 	if (dArguments.Length() > 2)
 	{
@@ -1928,7 +1929,6 @@ bool TConsoleLockStream::Execute(const TArray<TString>& dArguments) // FUNCTION:
 	static_cast<TCommandManager*>(TCommandManager::GetSingleton())->LockInputStream(stream, bLock, true);
 	return true;
 }
-
 
 
 

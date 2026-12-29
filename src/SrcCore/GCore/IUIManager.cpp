@@ -1587,20 +1587,10 @@ _UI::UIPlatform _UI::IUIManager::GetUIPlatform() const // FUNCTION: SHH 0x107cfd
 	return UIPlatform_PC;
 #endif
 }
-
-
-
-
-
-
-
 _UI::UIAspectRatio _UI::IUIManager::GetUIAspectRatio() const // FUNCTION: SHH 0x107cfd90 // FUNCTION: SHH360 0x82708b20
 {
 	return UIAspectRatio_16_9;
 }
-
-
-
 #ifdef _XBOX
 _UI::TUIElement* _UI::IUIManager::ConstructCustomElements(TXMLPropertyFormatter& f, const char* name, bool bSerialize) // FUNCTION: SHH360 0x82708b28
 #else
@@ -1610,58 +1600,69 @@ _UI::TUIElement* _UI::IUIManager::ConstructCustomElements(TXMLPropertyFormatter&
 	if (StrICmp(name, "TextColor") == 0) { TUITextColor* p = new TUITextColor(); if (bSerialize) p->XML_Serialize(f); return p; }
 	if (StrICmp(name, "Font") == 0) { TUIFont* p = new TUIFont(); if (bSerialize) p->XML_Serialize(f); return p; }
 #ifdef _XBOX
-	if (StrICmp(name, "InputTrigger") == 0) { TUIInputTrigger* p = new TUIInputTrigger(); if (bSerialize) p->XML_Serialize(f); return p; }
+	if (StrICmp(name, TUIInputTrigger::XML_GetName()) == 0) { TUIInputTrigger* p = new TUIInputTrigger(); if (bSerialize) p->XML_Serialize(f); return p; }
 #else
 	if (StrICmp(name, "InputTrigger") == 0) { TUIInputTrigger* p = new TUIInputTrigger(pScreen); if (bSerialize) p->XML_Serialize(f); return p; }
 #endif
-
 	return 0;
 }
+#ifdef _XBOX
+#define UI_XML_NAME(type, tag) type::XML_GetName()
+#else
+#define UI_XML_NAME(type, tag) tag
+#endif
+#define UI_CREATE_CHILD(type, tag) \
+	if (StrICmp(name, UI_XML_NAME(type, tag)) == 0) \
+	{ \
+		type* p = new type(pParent, pScreen); \
+		if (bSerialize) p->XML_Serialize(f); \
+		return p; \
+	}
 
 _UI::TUIController* _UI::IUIManager::ConstructCustomControllers(TXMLPropertyFormatter& f, const char* name, _UI::TUIController* pParent, _UI::TUIScreen* pScreen, bool bSerialize) // FUNCTION: SHH 0x107cff60 // FUNCTION: SHH360 0x82708c50
 {
-	if (StrICmp(name, "Controller") == 0) { TUIController* p = new TUIController(pParent, pScreen); if (bSerialize) p->XML_Serialize(f); return p; }
-	if (StrICmp(name, "ScriptTrigger") == 0) { TUIControllerScriptTrigger* p = new TUIControllerScriptTrigger(pParent, pScreen); if (bSerialize) p->XML_Serialize(f); return p; }
-	if (StrICmp(name, "ConditionalTrigger") == 0) { TUIControllerConditionalTrigger* p = new TUIControllerConditionalTrigger(pParent, pScreen); if (bSerialize) p->XML_Serialize(f); return p; }
-	if (StrICmp(name, "InputListener") == 0) { TUIControllerInputListener* p = new TUIControllerInputListener(pParent, pScreen); if (bSerialize) p->XML_Serialize(f); return p; }
-	if (StrICmp(name, "InputFocusChanger") == 0) { TUIControllerInputFocusChanger* p = new TUIControllerInputFocusChanger(pParent, pScreen); if (bSerialize) p->XML_Serialize(f); return p; }
-	if (StrICmp(name, "InputDisable") == 0) { TUIControllerInputDisable* p = new TUIControllerInputDisable(pParent, pScreen); if (bSerialize) p->XML_Serialize(f); return p; }
-	if (StrICmp(name, "Sound") == 0) { TUIControllerSound* p = new TUIControllerSound(pParent, pScreen); if (bSerialize) p->XML_Serialize(f); return p; }
-	if (StrICmp(name, "Dialogue") == 0) { TUIControllerDialogue* p = new TUIControllerDialogue(pParent, pScreen); if (bSerialize) p->XML_Serialize(f); return p; }
-	if (StrICmp(name, "OnOffSwitch") == 0) { TUIControllerOnOffSwitch* p = new TUIControllerOnOffSwitch(pParent, pScreen); if (bSerialize) p->XML_Serialize(f); return p; }
-	if (StrICmp(name, "AlphaChanger") == 0) { TUIControllerAlphaChanger* p = new TUIControllerAlphaChanger(pParent, pScreen); if (bSerialize) p->XML_Serialize(f); return p; }
-	if (StrICmp(name, "ScaleChanger") == 0) { TUIControllerScaleChanger* p = new TUIControllerScaleChanger(pParent, pScreen); if (bSerialize) p->XML_Serialize(f); return p; }
-	if (StrICmp(name, "PositionChanger") == 0) { TUIControllerPositionChanger* p = new TUIControllerPositionChanger(pParent, pScreen); if (bSerialize) p->XML_Serialize(f); return p; }
-	if (StrICmp(name, "TextSwitcher") == 0) { TUIControllerTextSwitcher* p = new TUIControllerTextSwitcher(pParent, pScreen); if (bSerialize) p->XML_Serialize(f); return p; }
-	if (StrICmp(name, "TextColorSwitcher") == 0) { TUIControllerTextColorSwitcher* p = new TUIControllerTextColorSwitcher(pParent, pScreen); if (bSerialize) p->XML_Serialize(f); return p; }
-	if (StrICmp(name, "TextureSwitcher") == 0) { TUIControllerTextureSwitcher* p = new TUIControllerTextureSwitcher(pParent, pScreen); if (bSerialize) p->XML_Serialize(f); return p; }
-	if (StrICmp(name, "MeshSwitcher") == 0) { TUIControllerMeshSwitcher* p = new TUIControllerMeshSwitcher(pParent, pScreen); if (bSerialize) p->XML_Serialize(f); return p; }
-	if (StrICmp(name, "TextureColorSwitcher") == 0) { TUIControllerTextureColorSwitcher* p = new TUIControllerTextureColorSwitcher(pParent, pScreen); if (bSerialize) p->XML_Serialize(f); return p; }
-	if (StrICmp(name, "Timer") == 0) { TUIControllerTimer* p = new TUIControllerTimer(pParent, pScreen); if (bSerialize) p->XML_Serialize(f); return p; }
-	if (StrICmp(name, "RandomTimer") == 0) { TUIControllerRandomTimer* p = new TUIControllerRandomTimer(pParent, pScreen); if (bSerialize) p->XML_Serialize(f); return p; }
-	if (StrICmp(name, "MovementTimer") == 0) { TUIControllerMovementTimer* p = new TUIControllerMovementTimer(pParent, pScreen); if (bSerialize) p->XML_Serialize(f); return p; }
-	if (StrICmp(name, "AlphaTimer") == 0) { TUIControllerAlphaTimer* p = new TUIControllerAlphaTimer(pParent, pScreen); if (bSerialize) p->XML_Serialize(f); return p; }
-	if (StrICmp(name, "ScaleTimer") == 0) { TUIControllerScaleTimer* p = new TUIControllerScaleTimer(pParent, pScreen); if (bSerialize) p->XML_Serialize(f); return p; }
-	if (StrICmp(name, "RotationTimer") == 0) { TUIControllerRotationTimer* p = new TUIControllerRotationTimer(pParent, pScreen); if (bSerialize) p->XML_Serialize(f); return p; }
-	if (StrICmp(name, "LerpTimer") == 0) { TUIControllerLerpTimer* p = new TUIControllerLerpTimer(pParent, pScreen); if (bSerialize) p->XML_Serialize(f); return p; }
-	if (StrICmp(name, "ColorTimer") == 0) { TUIControllerColorTimer* p = new TUIControllerColorTimer(pParent, pScreen); if (bSerialize) p->XML_Serialize(f); return p; }
-	if (StrICmp(name, "ScreenChanger") == 0) { TUIControllerScreenChanger* p = new TUIControllerScreenChanger(pParent, pScreen); if (bSerialize) p->XML_Serialize(f); return p; }
-	if (StrICmp(name, "ForegroundScreenTrigger") == 0) { TUIControllerForegroundScreenTrigger* p = new TUIControllerForegroundScreenTrigger(pParent, pScreen); if (bSerialize) p->XML_Serialize(f); return p; }
-	if (StrICmp(name, "BackgroundScreenTrigger") == 0) { TUIControllerBackgroundScreenTrigger* p = new TUIControllerBackgroundScreenTrigger(pParent, pScreen); if (bSerialize) p->XML_Serialize(f); return p; }
-	if (StrICmp(name, "GameFreezeTrigger") == 0) { TUIControllerGameFreezeTrigger* p = new TUIControllerGameFreezeTrigger(pParent, pScreen); if (bSerialize) p->XML_Serialize(f); return p; }
-	if (StrICmp(name, "GameOverrideFreezeTrigger") == 0) { TUIControllerGameOverrideFreezeTrigger* p = new TUIControllerGameOverrideFreezeTrigger(pParent, pScreen); if (bSerialize) p->XML_Serialize(f); return p; }
-	if (StrICmp(name, "GameResumeFreezeTrigger") == 0) { TUIControllerGameResumeFreezeTrigger* p = new TUIControllerGameResumeFreezeTrigger(pParent, pScreen); if (bSerialize) p->XML_Serialize(f); return p; }
-	if (StrICmp(name, "MapLaunchTrigger") == 0) { TUIControllerMapLaunchTrigger* p = new TUIControllerMapLaunchTrigger(pParent, pScreen); if (bSerialize) p->XML_Serialize(f); return p; }
-	if (StrICmp(name, "AnimatedTextureController") == 0) { TUIControllerAnimatedTexture* p = new TUIControllerAnimatedTexture(pParent, pScreen); if (bSerialize) p->XML_Serialize(f); return p; }
-	if (StrICmp(name, "TriggerRandom") == 0) { TUIControllerTriggerRandom* p = new TUIControllerTriggerRandom(pParent, pScreen); if (bSerialize) p->XML_Serialize(f); return p; }
-	if (StrICmp(name, "Untrigger") == 0) { TUIControllerUntrigger* p = new TUIControllerUntrigger(pParent, pScreen); if (bSerialize) p->XML_Serialize(f); return p; }
-	if (StrICmp(name, "Movie") == 0) { TUIControllerMovie* p = new TUIControllerMovie(pParent, pScreen); if (bSerialize) p->XML_Serialize(f); return p; }
-	if (StrICmp(name, "VisualEffectTrigger") == 0) { TUIControllerVisualEffectTrigger* p = new TUIControllerVisualEffectTrigger(pParent, pScreen); if (bSerialize) p->XML_Serialize(f); return p; }
-	if (StrICmp(name, "AdjustForLanguage") == 0) { TUIControllerAdjustForLanguage* p = new TUIControllerAdjustForLanguage(pParent, pScreen); if (bSerialize) p->XML_Serialize(f); return p; }
-	if (StrICmp(name, "AdjustForAspectRatio") == 0) { TUIControllerAdjustForAspectRatio* p = new TUIControllerAdjustForAspectRatio(pParent, pScreen); if (bSerialize) p->XML_Serialize(f); return p; }
-	if (StrICmp(name, "StartingLineChanger") == 0) { TUIControllerStartingLineChanger* p = new TUIControllerStartingLineChanger(pParent, pScreen); if (bSerialize) p->XML_Serialize(f); return p; }
-	if (StrICmp(name, "TextFontSwitcher") == 0) { TUIControllerTextFontSwitcher* p = new TUIControllerTextFontSwitcher(pParent, pScreen); if (bSerialize) p->XML_Serialize(f); return p; }
-	if (StrICmp(name, "StreamGroup") == 0) { TUIControllerStreamGroup* p = new TUIControllerStreamGroup(pParent, pScreen); if (bSerialize) p->XML_Serialize(f); return p; }
+	UI_CREATE_CHILD(TUIController, "Controller");
+	UI_CREATE_CHILD(TUIControllerScriptTrigger, "ScriptTrigger");
+	UI_CREATE_CHILD(TUIControllerConditionalTrigger, "ConditionalTrigger");
+	UI_CREATE_CHILD(TUIControllerInputListener, "InputListener");
+	UI_CREATE_CHILD(TUIControllerInputFocusChanger, "InputFocusChanger");
+	UI_CREATE_CHILD(TUIControllerInputDisable, "InputDisable");
+	UI_CREATE_CHILD(TUIControllerSound, "Sound");
+	UI_CREATE_CHILD(TUIControllerDialogue, "Dialogue");
+	UI_CREATE_CHILD(TUIControllerOnOffSwitch, "OnOffSwitch");
+	UI_CREATE_CHILD(TUIControllerAlphaChanger, "AlphaChanger");
+	UI_CREATE_CHILD(TUIControllerScaleChanger, "ScaleChanger");
+	UI_CREATE_CHILD(TUIControllerPositionChanger, "PositionChanger");
+	UI_CREATE_CHILD(TUIControllerTextSwitcher, "TextSwitcher");
+	UI_CREATE_CHILD(TUIControllerTextColorSwitcher, "TextColorSwitcher");
+	UI_CREATE_CHILD(TUIControllerTextureSwitcher, "TextureSwitcher");
+	UI_CREATE_CHILD(TUIControllerMeshSwitcher, "MeshSwitcher");
+	UI_CREATE_CHILD(TUIControllerTextureColorSwitcher, "TextureColorSwitcher");
+	UI_CREATE_CHILD(TUIControllerTimer, "Timer");
+	UI_CREATE_CHILD(TUIControllerRandomTimer, "RandomTimer");
+	UI_CREATE_CHILD(TUIControllerMovementTimer, "MovementTimer");
+	UI_CREATE_CHILD(TUIControllerAlphaTimer, "AlphaTimer");
+	UI_CREATE_CHILD(TUIControllerScaleTimer, "ScaleTimer");
+	UI_CREATE_CHILD(TUIControllerRotationTimer, "RotationTimer");
+	UI_CREATE_CHILD(TUIControllerLerpTimer, "LerpTimer");
+	UI_CREATE_CHILD(TUIControllerColorTimer, "ColorTimer");
+	UI_CREATE_CHILD(TUIControllerScreenChanger, "ScreenChanger");
+	UI_CREATE_CHILD(TUIControllerForegroundScreenTrigger, "ForegroundScreenTrigger");
+	UI_CREATE_CHILD(TUIControllerBackgroundScreenTrigger, "BackgroundScreenTrigger");
+	UI_CREATE_CHILD(TUIControllerGameFreezeTrigger, "GameFreezeTrigger");
+	UI_CREATE_CHILD(TUIControllerGameOverrideFreezeTrigger, "GameOverrideFreezeTrigger");
+	UI_CREATE_CHILD(TUIControllerGameResumeFreezeTrigger, "GameResumeFreezeTrigger");
+	UI_CREATE_CHILD(TUIControllerMapLaunchTrigger, "MapLaunchTrigger");
+	UI_CREATE_CHILD(TUIControllerAnimatedTexture, "AnimatedTextureController");
+	UI_CREATE_CHILD(TUIControllerTriggerRandom, "TriggerRandom");
+	UI_CREATE_CHILD(TUIControllerUntrigger, "Untrigger");
+	UI_CREATE_CHILD(TUIControllerMovie, "Movie");
+	UI_CREATE_CHILD(TUIControllerVisualEffectTrigger, "VisualEffectTrigger");
+	UI_CREATE_CHILD(TUIControllerAdjustForLanguage, "AdjustForLanguage");
+	UI_CREATE_CHILD(TUIControllerAdjustForAspectRatio, "AdjustForAspectRatio");
+	UI_CREATE_CHILD(TUIControllerStartingLineChanger, "StartingLineChanger");
+	UI_CREATE_CHILD(TUIControllerTextFontSwitcher, "TextFontSwitcher");
+	UI_CREATE_CHILD(TUIControllerStreamGroup, "StreamGroup");
 #ifndef _XBOX
 	if (StrICmp(name, "CursorController") == 0) { TUICursorController* p = new TUICursorController(pParent, pScreen); if (bSerialize) p->XML_Serialize(f); return p; }
 	if (StrICmp(name, "CursorHoverController") == 0) { TUICursorHoverController* p = new TUICursorHoverController(pParent, pScreen); if (bSerialize) p->XML_Serialize(f); return p; }
@@ -1679,21 +1680,22 @@ _UI::TUIScreen* _UI::IUIManager::ConstructCustomScreens(TXMLPropertyFormatter& f
 
 _UI::TUIScreenItem* _UI::IUIManager::ConstructCustomScreenItems(TXMLPropertyFormatter& f, const char* name, _UI::TUIScreenItem* pParent, _UI::TUIScreen* pScreen, bool bSerialize) // FUNCTION: SHH 0x107d1d70 // FUNCTION: SHH360 0x82709928
 {
-	if (StrICmp(name, "ScreenItem") == 0) { TUIScreenItem* p = new TUIScreenItem(pParent, pScreen); if (bSerialize) p->XML_Serialize(f); return p; }
-	if (StrICmp(name, "Text") == 0) { TUITextScreenItem* p = new TUITextScreenItem(pParent, pScreen); if (bSerialize) p->XML_Serialize(f); return p; }
-	if (StrICmp(name, "NonLocalizedText") == 0) { TUINonLocalizedTextScreenItem* p = new TUINonLocalizedTextScreenItem(pParent, pScreen); if (bSerialize) p->XML_Serialize(f); return p; }
-	if (StrICmp(name, "Texture") == 0) { TUITextureScreenItem* p = new TUITextureScreenItem(pParent, pScreen); if (bSerialize) p->XML_Serialize(f); return p; }
-	if (StrICmp(name, "HeavyTexture") == 0) { TUIHeavyTextureScreenItem* p = new TUIHeavyTextureScreenItem(pParent, pScreen); if (bSerialize) p->XML_Serialize(f); return p; }
-	if (StrICmp(name, "Mesh") == 0) { TUIMeshScreenItem* p = new TUIMeshScreenItem(pParent, pScreen); if (bSerialize) p->XML_Serialize(f); return p; }
-	if (StrICmp(name, "Light") == 0) { TUILightScreenItem* p = new TUILightScreenItem(pParent, pScreen); if (bSerialize) p->XML_Serialize(f); return p; }
-	if (StrICmp(name, "WordWrappedText") == 0) { TUIWordWrappedTextScreenItem* p = new TUIWordWrappedTextScreenItem(pParent, pScreen); if (bSerialize) p->XML_Serialize(f); return p; }
+	UI_CREATE_CHILD(TUIScreenItem, "ScreenItem");
+	UI_CREATE_CHILD(TUITextScreenItem, "Text");
+	UI_CREATE_CHILD(TUINonLocalizedTextScreenItem, "NonLocalizedText");
+	UI_CREATE_CHILD(TUITextureScreenItem, "Texture");
+	UI_CREATE_CHILD(TUIHeavyTextureScreenItem, "HeavyTexture");
+	UI_CREATE_CHILD(TUIMeshScreenItem, "Mesh");
+	UI_CREATE_CHILD(TUILightScreenItem, "Light");
+	UI_CREATE_CHILD(TUIWordWrappedTextScreenItem, "WordWrappedText");
 #ifndef _XBOX
 	if (StrICmp(name, "MouseCursor") == 0) { TUIMouseCursorScreenItem* p = new TUIMouseCursorScreenItem(pParent, pScreen); if (bSerialize) p->XML_Serialize(f); return p; }
 #endif
 
 	return 0;
 }
-
+#undef UI_CREATE_CHILD
+#undef UI_XML_NAME
 
 int _UI::IUIManager::Get2DRenderList(bool bPost3D) // FUNCTION: SHH 0x107d22d0 // FUNCTION: SHH360 0x82709be8
 {
@@ -2841,3 +2843,54 @@ template void TXMLPropertyFormatter::Deserialize<_UI::TUIScreenList>(char const*
 // FUNCTION: SHH360 0x831934a0 static ??__E__s_ILoadingScreenManagerScriptDef@_UI@@YAXXZ
 // FUNCTION: SHH360 0x832df520 static ??__F__s_IUIManagerScriptDef@_UI@@YAXXZ
 // FUNCTION: SHH360 0x832df530 static ??__F__s_ILoadingScreenManagerScriptDef@_UI@@YAXXZ
+// FUNCTION: SHH360 0x82706f48 ?XML_GetName@TUIInputTrigger@_UI@@SAPBDXZ
+// FUNCTION: SHH360 0x82706f68 ?XML_GetName@TUIController@_UI@@SAPBDXZ
+// FUNCTION: SHH360 0x82706f88 ?XML_GetName@TUIControllerScriptTrigger@_UI@@SAPBDXZ
+// FUNCTION: SHH360 0x82706f98 ?XML_GetName@TUIControllerConditionalTrigger@_UI@@SAPBDXZ
+// FUNCTION: SHH360 0x82706fa8 ?XML_GetName@TUIControllerTriggerRandom@_UI@@SAPBDXZ
+// FUNCTION: SHH360 0x82706fb8 ?XML_GetName@TUIControllerUntrigger@_UI@@SAPBDXZ
+// FUNCTION: SHH360 0x82706fc8 ?XML_GetName@TUIControllerTimer@_UI@@SAPBDXZ
+// FUNCTION: SHH360 0x82706fd8 ?XML_GetName@TUIControllerRandomTimer@_UI@@SAPBDXZ
+// FUNCTION: SHH360 0x82706fe8 ?XML_GetName@TUIControllerAlphaTimer@_UI@@SAPBDXZ
+// FUNCTION: SHH360 0x82706ff8 ?XML_GetName@TUIControllerMovementTimer@_UI@@SAPBDXZ
+// FUNCTION: SHH360 0x82707008 ?XML_GetName@TUIControllerScaleTimer@_UI@@SAPBDXZ
+// FUNCTION: SHH360 0x82707018 ?XML_GetName@TUIControllerRotationTimer@_UI@@SAPBDXZ
+// FUNCTION: SHH360 0x82707028 ?XML_GetName@TUIControllerLerpTimer@_UI@@SAPBDXZ
+// FUNCTION: SHH360 0x82707038 ?XML_GetName@TUIControllerColorTimer@_UI@@SAPBDXZ
+// FUNCTION: SHH360 0x82707048 ?XML_GetName@TUIControllerTextSwitcher@_UI@@SAPBDXZ
+// FUNCTION: SHH360 0x82707058 ?XML_GetName@TUIControllerTextColorSwitcher@_UI@@SAPBDXZ
+// FUNCTION: SHH360 0x82707068 ?XML_GetName@TUIControllerTextFontSwitcher@_UI@@SAPBDXZ
+// FUNCTION: SHH360 0x82707078 ?XML_GetName@TUIControllerStartingLineChanger@_UI@@SAPBDXZ
+// FUNCTION: SHH360 0x82707088 ?XML_GetName@TUIControllerOnOffSwitch@_UI@@SAPBDXZ
+// FUNCTION: SHH360 0x82707098 ?XML_GetName@TUIControllerAlphaChanger@_UI@@SAPBDXZ
+// FUNCTION: SHH360 0x827070a8 ?XML_GetName@TUIControllerScaleChanger@_UI@@SAPBDXZ
+// FUNCTION: SHH360 0x827070b8 ?XML_GetName@TUIControllerPositionChanger@_UI@@SAPBDXZ
+// FUNCTION: SHH360 0x827070c8 ?XML_GetName@TUIControllerTextureSwitcher@_UI@@SAPBDXZ
+// FUNCTION: SHH360 0x827070d8 ?XML_GetName@TUIControllerMeshSwitcher@_UI@@SAPBDXZ
+// FUNCTION: SHH360 0x827070e8 ?XML_GetName@TUIControllerTextureColorSwitcher@_UI@@SAPBDXZ
+// FUNCTION: SHH360 0x827070f8 ?XML_GetName@TUIControllerAdjustForLanguage@_UI@@SAPBDXZ
+// FUNCTION: SHH360 0x82707108 ?XML_GetName@TUIControllerAdjustForAspectRatio@_UI@@SAPBDXZ
+// FUNCTION: SHH360 0x82707118 ?XML_GetName@TUIControllerInputListener@_UI@@SAPBDXZ
+// FUNCTION: SHH360 0x82707138 ?XML_GetName@TUIControllerInputDisable@_UI@@SAPBDXZ
+// FUNCTION: SHH360 0x82707148 ?XML_GetName@TUIControllerInputFocusChanger@_UI@@SAPBDXZ
+// FUNCTION: SHH360 0x82707158 ?XML_GetName@TUIControllerScreenChanger@_UI@@SAPBDXZ
+// FUNCTION: SHH360 0x82707168 ?XML_GetName@TUIControllerForegroundScreenTrigger@_UI@@SAPBDXZ
+// FUNCTION: SHH360 0x82707178 ?XML_GetName@TUIControllerBackgroundScreenTrigger@_UI@@SAPBDXZ
+// FUNCTION: SHH360 0x82707188 ?XML_GetName@TUIControllerSound@_UI@@SAPBDXZ
+// FUNCTION: SHH360 0x82707198 ?XML_GetName@TUIControllerDialogue@_UI@@SAPBDXZ
+// FUNCTION: SHH360 0x827071a8 ?XML_GetName@TUIControllerGameFreezeTrigger@_UI@@SAPBDXZ
+// FUNCTION: SHH360 0x827071b8 ?XML_GetName@TUIControllerGameResumeFreezeTrigger@_UI@@SAPBDXZ
+// FUNCTION: SHH360 0x827071c8 ?XML_GetName@TUIControllerGameOverrideFreezeTrigger@_UI@@SAPBDXZ
+// FUNCTION: SHH360 0x827071d8 ?XML_GetName@TUIControllerMapLaunchTrigger@_UI@@SAPBDXZ
+// FUNCTION: SHH360 0x827071e8 ?XML_GetName@TUIControllerAnimatedTexture@_UI@@SAPBDXZ
+// FUNCTION: SHH360 0x827071f8 ?XML_GetName@TUIControllerMovie@_UI@@SAPBDXZ
+// FUNCTION: SHH360 0x82707208 ?XML_GetName@TUIControllerVisualEffectTrigger@_UI@@SAPBDXZ
+// FUNCTION: SHH360 0x82707218 ?XML_GetName@TUIControllerStreamGroup@_UI@@SAPBDXZ
+// FUNCTION: SHH360 0x827073a0 ?XML_GetName@TUIScreenItem@_UI@@SAPBDXZ
+// FUNCTION: SHH360 0x827073c0 ?XML_GetName@TUITextScreenItem@_UI@@SAPBDXZ
+// FUNCTION: SHH360 0x827073d0 ?XML_GetName@TUINonLocalizedTextScreenItem@_UI@@SAPBDXZ
+// FUNCTION: SHH360 0x827073e0 ?XML_GetName@TUIWordWrappedTextScreenItem@_UI@@SAPBDXZ
+// FUNCTION: SHH360 0x827073f0 ?XML_GetName@TUITextureScreenItem@_UI@@SAPBDXZ
+// FUNCTION: SHH360 0x82707400 ?XML_GetName@TUIHeavyTextureScreenItem@_UI@@SAPBDXZ
+// FUNCTION: SHH360 0x82707410 ?XML_GetName@TUILightScreenItem@_UI@@SAPBDXZ
+// FUNCTION: SHH360 0x82707420 ?XML_GetName@TUIMeshScreenItem@_UI@@SAPBDXZ

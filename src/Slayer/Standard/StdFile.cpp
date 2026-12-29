@@ -561,22 +561,22 @@ int TArchiveReadFile::SizePush() // FUNCTION: SHH 0x100ac340 // FUNCTION: SHH360
 
 
 
-int TArchiveReadFile::SizePop() // FUNCTION: SHH 0x100ab6e0 // STUB: SHH360 0x827d3478
+int TArchiveReadFile::SizePop() // FUNCTION: SHH 0x100ab6e0 // FUNCTION: SHH360 0x827d3478
 {
 	ASSERTMSG(aPosList.Length(), TErrorString("Write archive pop does not have a push."));
 	int index = aPosList.Length() - 1;
+#ifdef _XBOX
+	int pos = Pos();
+	int target = aPosList.At(index);
+#else
 	unsigned int pos = Pos();
 	unsigned int target = aPosList.At(index);
+#endif
 	if (pos != target)
 		SeekPosition(target);
 	aPosList.Remove(index);
 	return pos - target;
 }
-
-
-
-
-
 
 
 void TArchiveReadFile::FileDependencies(int& nFileDependency, TEIFFFileDependency*& dFileDependency) // FUNCTION: SHH 0x100a9f10 // STUB: SHH360 0x827d2038

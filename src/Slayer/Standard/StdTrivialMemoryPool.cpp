@@ -332,7 +332,7 @@ void TTrivialMemoryPool::PushPoolThreadLink(TTrivialMemoryPool* pPool, unsigned 
 
 
 
-TTrivialMemoryPool::TTrivialMemoryPool(int uniqueIdentifierIndex, unsigned int absoluteLimit, unsigned int monitoredLimit, eTrivialMemoryPoolUse poolUsageType) // FUNCTION: SHH 0x10100690 // STUB: SHH360 0x82c4a678
+TTrivialMemoryPool::TTrivialMemoryPool(int uniqueIdentifierIndex, unsigned int absoluteLimit, unsigned int monitoredLimit, eTrivialMemoryPoolUse poolUsageType) // FUNCTION: SHH 0x10100690 // FUNCTION: SHH360 0x82c4a678
 {
 	ASSERTMSG((absoluteLimit & 0xF) == 0, TErrorString("Limit must be 16-byte aligned (absolute=%d)", absoluteLimit));
 	ASSERTMSG((monitoredLimit & 0xF) == 0, TErrorString("Limit must be 16-byte aligned (monitored=%d)", monitoredLimit));
@@ -373,13 +373,13 @@ TTrivialMemoryPool::TTrivialMemoryPool(int uniqueIdentifierIndex, unsigned int a
 
 
 
+#ifdef _XBOX
+	enum { alignment = 4096 };
+#else
+	enum { alignment = 16 };
+#endif
 
-
-
-
-
-
-	m_overview.m_preAssignedAddress = __Mem_Allocate(absoluteLimit, 16, __FILE__, __LINE__);
+	m_overview.m_preAssignedAddress = __Mem_Allocate(absoluteLimit, alignment, __FILE__, __LINE__);
 	m_overview.m_ownedMemory = true;
 	m_initialized = false;
 

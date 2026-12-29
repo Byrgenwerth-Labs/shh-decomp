@@ -497,61 +497,6 @@ public:
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 unsigned long Threading_GetCurrentThreadId();
 
 template <class T>
@@ -579,6 +524,61 @@ public:
 
 
 	bool IsResourceValid() const { return IsPtrValid() && (!CanBeStreamed() || IsLoaded()); } // stdglobalresource.h:526
+
+
+
+
+
+
+#ifdef _XBOX
+	T* operator->() // stdglobalresource.h:534
+	{
+		if (!IsPtrValid())
+		{
+			if (m_pResBase) {
+				ASSERTMSG(0, TErrorString("Resource '%s' of type %d has invalid ptr.", m_pResBase->m_filename.ToCharPtr(), m_pResBase->m_type));
+			}
+			else
+			{
+				ASSERT(m_pResBase);
+			}
+		}
+		return static_cast<T*>(m_pResBase->m_pData);
+	}
+
+
+
+
+	bool operator==(const TResource<T>& other) const; // stdglobalresource.h:552
+	bool operator!=(const TResource<T>& other) const; // stdglobalresource.h:553
+
+	T* GetPtr(); // stdglobalresource.h:555
+	const T* GetPtr() const { return IsPtrValid() ? static_cast<const T*>(m_pResBase->m_pData) : 0; } // stdglobalresource.h:556
+	T* GetNonConstPtr() const;
+
+	const T* operator->() const { const T* pData = GetPtr(); ASSERT(pData); return pData; } // stdglobalresource.h:559
+	T& operator*() { T* pData = GetPtr(); ASSERT(pData); return *pData; } // stdglobalresource.h:560
+#else
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -613,7 +613,7 @@ public:
 
 	const T* operator->() const { const T* pData = GetPtr(); ASSERT(pData); return pData; } // stdglobalresource.h:559
 	T& operator*() { T* pData = GetPtr(); ASSERT(pData); return *pData; } // stdglobalresource.h:560
-
+#endif
 	TResource_Base* GetResourceBase() { return m_pResBase; } // stdglobalresource.h:562
 	void InvalidateMemory() { m_pResBase->m_flags &= ~RESOURCEFLAG_IN_MEMORY; } // stdglobalresource.h:565
 	void SetPtr(T* pData) { m_pResBase->m_pData = pData; } // stdglobalresource.h:568

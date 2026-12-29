@@ -1,12 +1,12 @@
 #include "gamelink.h"
 #include "../../Standard/StdMem_Track.h"
-
-
-
-
-
-
-
+#ifdef _XBOX
+#define SHELL_PUSH_TIMER(name) TTimerManager::XboxPushTimer(__FILE__, __LINE__, name)
+#define SHELL_POP_TIMER() TTimerManager::XboxPopTimer(__FILE__, __LINE__)
+#else
+#define SHELL_PUSH_TIMER(name) TTimerManager::PushTimer(__FILE__, __LINE__, name)
+#define SHELL_POP_TIMER() TTimerManager::PopTimer(__FILE__, __LINE__)
+#endif
 
 
 
@@ -116,12 +116,12 @@ void TGameLinkManager::Remove(char* name) // FUNCTION: SHH 0x10f68c30 // FUNCTIO
 	}
 }
 
-void TGameLinkManager::Exec(float& elapse, unsigned int& flags) // FUNCTION: SHH 0x10f68d80 // STUB: SHH360 0x829f3eb8
+void TGameLinkManager::Exec(float& elapse, unsigned int& flags) // FUNCTION: SHH 0x10f68d80 // FUNCTION: SHH360 0x829f3eb8
 {
 	TGameLink* link = m_head;
 
 	TTimerManager::PushGroup(__FILE__, __LINE__, TIMERCAT_SYSTEM);
-	TTimerManager::PushTimer(__FILE__, __LINE__, "SystemManagers");
+	SHELL_PUSH_TIMER("SystemManagers");
 	while (link)
 	{
 		if (link->m_callback)
@@ -133,7 +133,7 @@ void TGameLinkManager::Exec(float& elapse, unsigned int& flags) // FUNCTION: SHH
 				TTimerManager::PushTimer(__FILE__, __LINE__, link->m_name);
 
 				link->m_callback(elapse, flags);
-				TTimerManager::PopTimer(__FILE__, __LINE__);
+				SHELL_POP_TIMER();
 			}
 	// statement
 			else
@@ -141,14 +141,14 @@ void TGameLinkManager::Exec(float& elapse, unsigned int& flags) // FUNCTION: SHH
 				TTimerManager::PushTimer(__FILE__, __LINE__, link->m_name);
 
 				link->m_callback(elapse, flags);
-				TTimerManager::PopTimer(__FILE__, __LINE__);
+				SHELL_POP_TIMER();
 			}
 			TTimerManager::PopGroup(link->m_timerGroup);
 		}
 
 		link = link->m_next;
 	}
-	TTimerManager::PopTimer(__FILE__, __LINE__);
+	SHELL_POP_TIMER();
 	TTimerManager::PopGroup(TIMERCAT_SYSTEM);
 }
 

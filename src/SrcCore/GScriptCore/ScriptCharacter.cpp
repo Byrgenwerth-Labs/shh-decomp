@@ -747,7 +747,7 @@ bool scripting::TScriptCharacter::ExecuteTransition(short seqIndex, int tweenTic
 	return ExecuteTransition(m_mySequences.At(seqIndex).GetSequence(), tweenTicks, skipTicks, slot, defaultTweenOutLength, tweenAnimSpeed, calledFromNetCode, allowTransToSelf);
 }
 
-bool scripting::TScriptCharacter::ExecuteTransition(scripting::TSequence* seq, int tweenTicks, int skipTicks, int slot, int defaultTweenOutLength, float tweenAnimSpeed, bool calledFromNetCode, bool allowTransToSelf) // FUNCTION: SHH 0x1119b530 // STUB: SHH360 0x827f4738
+bool scripting::TScriptCharacter::ExecuteTransition(scripting::TSequence* seq, int tweenTicks, int skipTicks, int slot, int defaultTweenOutLength, float tweenAnimSpeed, bool calledFromNetCode, bool allowTransToSelf) // FUNCTION: SHH 0x1119b530 // FUNCTION: SHH360 0x827f4738
 {
 	if (!allowTransToSelf && m_sequences[slot] == seq)
 	{
@@ -768,22 +768,22 @@ bool scripting::TScriptCharacter::ExecuteTransition(scripting::TSequence* seq, i
 		m_owner->InformLeavingSequence(m_sequences[slot], slot);
 	}
 
-
-
-
+#ifdef _XBOX
+	ASSERT(seq);
+#else
 
 	ASSERT(seq);
-
-
-
-	if (slot == 0)
-		m_owner->pState->SetCurrentSequence(seq);
+#endif
+	if (slot == 0) m_owner->pState->SetCurrentSequence(seq);
 	m_sequences[slot] = seq;
 	m_owner->InformEnteringSequence(seq, tweenTicks, skipTicks, slot);
-
+#ifdef _XBOX
 	ASSERTMSG(skipTicks >= 0, TString("%s: Skip ticks value (%d) is not supposed to be negative.  Use tick 0 for the first frame of the sequence.", seq->GetName(), skipTicks));
 	ASSERTMSG(skipTicks <= seq->GetSequenceTicks(), TString("%s: Skip ticks value (%d) is beyond the end of the sequence.", seq->GetName(), skipTicks));
-
+#else
+	ASSERTMSG(skipTicks >= 0, TString("%s: Skip ticks value (%d) is not supposed to be negative.  Use tick 0 for the first frame of the sequence.", seq->GetName(), skipTicks));
+	ASSERTMSG(skipTicks <= seq->GetSequenceTicks(), TString("%s: Skip ticks value (%d) is beyond the end of the sequence.", seq->GetName(), skipTicks));
+#endif
 
 
 

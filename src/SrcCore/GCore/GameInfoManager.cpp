@@ -19,8 +19,6 @@ void TGlobalAudioCues::XML_Serialize(TXMLPropertyFormatter& propFormatter) // FU
 #include "XMLDataLoader.h"
 #include "../../Slayer/StdGlobal/EGInterface.h"
 #include "../../Slayer/StdGlobal/StdGlobalParams.h"
-
-
 namespace
 {
 	// PC command IDs used as the defaults for the camera and cheat window.
@@ -32,12 +30,14 @@ namespace
 		CAMERA_RIGHT = 3,
 		CAMERA_LOOK_X = 19,
 		CAMERA_LOOK_Y = 20,
+#ifdef _XBOX
+		COMMAND_UNASSIGNED = -1
+#else
 		COMMAND_UNASSIGNED = 93
+#endif
 	};
 }
-
-
-TGameInfoManager::TGameInfoManager() // FUNCTION: SHH 0x108367b0 // STUB: SHH360 0x82765d60
+TGameInfoManager::TGameInfoManager() // FUNCTION: SHH 0x108367b0 // FUNCTION: SHH360 0x82765d60
 	: m_DEBUG_Camera_MoveSpeed(100.0f), m_DEBUG_Camera_RotateSpeed(1.0f),
 	  m_CHEATWINDOW_Start1(COMMAND_UNASSIGNED), m_CHEATWINDOW_Start2(COMMAND_UNASSIGNED),
 	  m_CHEATWINDOW_Start3(COMMAND_UNASSIGNED), m_CHEATWINDOW_Start4(COMMAND_UNASSIGNED),
@@ -59,25 +59,25 @@ TGameInfoManager::TGameInfoManager() // FUNCTION: SHH 0x108367b0 // STUB: SHH360
 		IStandard->base.pIF->pRes->PreCache(xmlFile, RESOURCETYPE_XML, 0);
 	TXMLDataLoader::XML_Deserialize(XML_GetName(), *this, xmlFile, true);
 }
-
 #include "CommandManager.h"
-
 // The PDB gives each attribute and command conversion one source line.
+#ifdef _XBOX
+#define READ_GAME_INFO_COMMAND(tag, command) \
+	propFormatter.XML_Attr((tag), CommandName); \
+	static_cast<TCommandManager*>(TCommandManager::GetSingleton())->StringToCommand(reinterpret_cast<COMMAND*>(&(command)), CommandName.GetBufPtr())
+#else
 #define READ_GAME_INFO_COMMAND(tag, command) \
 	propFormatter.XML_Attr((tag), CommandName); \
 	static_cast<TCommandManager*>(TCommandManager::GetSingleton())->StringToCommand(reinterpret_cast<unsigned char*>(&(command)), CommandName.GetBufPtr())
-
-void TGameInfoManager::XML_Serialize(TXMLPropertyFormatter& propFormatter) // FUNCTION: SHH 0x10836a10 // STUB: SHH360 0x827645e0
+#endif
+void TGameInfoManager::XML_Serialize(TXMLPropertyFormatter& propFormatter) // FUNCTION: SHH 0x10836a10 // FUNCTION: SHH360 0x827645e0
 {
 	propFormatter.XML_Element("StdAudio", Audio, 0, "id");
 	propFormatter.XML_Element("GlobalCues", GlobalAudioCues, 0, "id");
-
 	propFormatter.XML_Attr("Camera_MoveSpeed", m_DEBUG_Camera_MoveSpeed);
 	propFormatter.XML_Attr("Camera_RotateSpeed", m_DEBUG_Camera_RotateSpeed);
 	propFormatter.XML_ChildValue("GammaTexture", m_GammaTexture);
-
 	TString CommandName;
-
 	READ_GAME_INFO_COMMAND("CheatWindow_Start1", m_CHEATWINDOW_Start1);
 	READ_GAME_INFO_COMMAND("CheatWindow_Start2", m_CHEATWINDOW_Start2);
 	READ_GAME_INFO_COMMAND("CheatWindow_Start3", m_CHEATWINDOW_Start3);

@@ -2259,7 +2259,7 @@ void TConsoleSimpleDebugDisplayDebugInfo::DrawDebugInfo(const TRectangle& rcArea
 
 
 
-void TConsoleSimpleDebugDisplayDebugInfo::DrawCharDebug(TVector2& vOffset, ICharacter* lpCharacter, bool isPrimary, const TVector2& vTextExtent) // FUNCTION: SHH 0x101664e0 // STUB: SHH360 0x822b5870
+void TConsoleSimpleDebugDisplayDebugInfo::DrawCharDebug(TVector2& vOffset, ICharacter* lpCharacter, bool isPrimary, const TVector2& vTextExtent) // FUNCTION: SHH 0x101664e0 // FUNCTION: SHH360 0x822b5870
 {
 	char szBuf[256];
 
@@ -2301,23 +2301,23 @@ void TConsoleSimpleDebugDisplayDebugInfo::DrawCharDebug(TVector2& vOffset, IChar
 		sprintf(szBuf, "   anim %s", TAnimationAPI::Anim_GetName(hAnim));
 		IStandard->base.pIF->lpConsole->DrawDebugString(m_hDbgWnd, szBuf, vOffset, pRemappedAnim ? TColor(255, 255, 255, 0) : TColor(255, 255, 255, 255), DBGALIGN_LEFT);
 		vOffset.y += vTextExtent.y;
-
 		float animTick = lpCharacter->m_script->GetAnimTick(i);
 		float animDuration = TAnimationAPI::Anim_GetLength(hAnim);
 		int seqTickLen = pSeq->GetSequenceTicks();
 		int seqTick = lpCharacter->m_script->GetSequenceTick(i);
-
 		sprintf(szBuf, "   [A:%3d/%3d] [S:%3d/%3d(%3d/%3d)]", (int)animTick, (int)(animDuration * TTickTime::m_tps), seqTick, seqTickLen,
+#ifdef _XBOX
+			TTickTime::TimeToTicks(lpCharacter->m_script->Sequence_GetTotalElapsed(0)), (int)(seqTickLen / lpCharacter->m_script->Anim_GetSpeed(i)));
+#else
 			TTickTime::TimeToTicks(lpCharacter->m_script->Sequence_GetTotalElapsed(0)), (int)((double)seqTickLen / lpCharacter->m_script->Anim_GetSpeed(i)));
+#endif
 		IStandard->base.pIF->lpConsole->DrawDebugString(m_hDbgWnd, szBuf, vOffset, TColor(255, 255, 255, 255), DBGALIGN_LEFT);
 		vOffset.y += vTextExtent.y;
-
 		sprintf(szBuf, "   SeqSpeed: %.4f", lpCharacter->m_script->Anim_GetSpeed(i));
 		IStandard->base.pIF->lpConsole->DrawDebugString(m_hDbgWnd, szBuf, vOffset,
 			lpCharacter->m_script->Anim_GetSpeed(i) == 1.0f ? TColor(255, 255, 255, 255) : TColor(255, 255, 255, 0), DBGALIGN_LEFT);
 		vOffset.y += vTextExtent.y;
 	}
-
 
 
 
@@ -8488,11 +8488,6 @@ void TInteractiveConsoleDisplay::TElementText::TickAndDraw(bool hasFocus) // FUN
 
 
 
-
-
-
-
-
 static char s_dikToChar[] =
 {
 	0, 0, '1', '2', '3', '4', '5', '6', '7', '8', '9', '0', '-', '=', 0, '\t',
@@ -8511,7 +8506,15 @@ static char s_dikToCharShift[] =
 	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 	'7', '8', '9', '-', '4', '5', '6', '+', '1', '2', '3', '0', '.'
 };
-void TInteractiveConsoleDisplay::TElementTextEdit::TickAndDraw(bool hasFocus) // FUNCTION: SHH 0x10182130 // STUB: SHH360 0x822aa898
+#ifdef _XBOX
+#define PLAYER_COMMAND_WAS_ON(cmd) static_cast<TCommandManager*>(TCommandManager::GetSingleton())->CommandWasOn( \
+	static_cast<INPUT_STREAM>(TGO::GetPlayer()->QueryInputStreamId()), static_cast<COMMAND>(cmd), false, 0)
+#else
+#define PLAYER_COMMAND_WAS_ON(cmd) static_cast<TCommandManager*>(TCommandManager::GetSingleton())->CommandWasOn( \
+	TGO::GetPlayer()->QueryInputStreamId(), cmd, false, 0)
+#endif
+
+void TInteractiveConsoleDisplay::TElementTextEdit::TickAndDraw(bool hasFocus) // FUNCTION: SHH 0x10182130 // FUNCTION: SHH360 0x822aa898
 {
 	if (hasFocus && m_userChangedText)
 	{
@@ -8522,16 +8525,13 @@ void TInteractiveConsoleDisplay::TElementTextEdit::TickAndDraw(bool hasFocus) //
 				bool caps = IEngine()->Input()->DebugKeyState(DIK_CAPITAL) != 0;
 				if (IEngine()->Input()->DebugKeyState(DIK_LSHIFT) || IEngine()->Input()->DebugKeyState(DIK_RSHIFT))
 					caps = !caps;
-
 				if (caps)
 					m_editedText.Append(s_dikToCharShift[i]);
 				else
 					m_editedText.Append(s_dikToChar[i]);
-
 				m_userChangedText = true;
 			}
 		}
-
 		if (IEngine()->Input()->DebugKeyState(DIK_BACK) == 1 && m_editedText.Length() > 0)
 		{
 			m_editedText.Remove(m_editedText.Length() - 1, 1);
@@ -8539,7 +8539,7 @@ void TInteractiveConsoleDisplay::TElementTextEdit::TickAndDraw(bool hasFocus) //
 		}
 
 		if (IEngine()->Input()->DebugKeyState(DIK_RETURN) == 1 || IEngine()->Input()->DebugKeyState(DIK_NUMPADENTER) == 1 ||
-			(static_cast<TCommandManager*>(TCommandManager::GetSingleton())->CommandWasOn(TGO::GetPlayer()->QueryInputStreamId(), 9, false, 0) && ms_bUseControllerInput))
+			(PLAYER_COMMAND_WAS_ON(9) && ms_bUseControllerInput))
 		{
 			m_text = m_editedText;
 			m_userChangedText = false;
@@ -8558,7 +8558,7 @@ void TInteractiveConsoleDisplay::TElementTextEdit::TickAndDraw(bool hasFocus) //
 	else
 	{
 		if (IEngine()->Input()->DebugKeyState(DIK_RETURN) == 1 || IEngine()->Input()->DebugKeyState(DIK_NUMPADENTER) == 1 ||
-			(static_cast<TCommandManager*>(TCommandManager::GetSingleton())->CommandWasOn(TGO::GetPlayer()->QueryInputStreamId(), 9, false, 0) && ms_bUseControllerInput))
+			(PLAYER_COMMAND_WAS_ON(9) && ms_bUseControllerInput))
 		{
 			m_userChangedText = true;
 		}
@@ -8687,15 +8687,15 @@ TInteractiveConsoleDisplay::TElementList::TElementList(const TString& title, TAr
 		m_text = m_list[0];
 }
 
-void TInteractiveConsoleDisplay::TElementList::TickAndDraw(bool hasFocus) // FUNCTION: SHH 0x10183570 // STUB: SHH360 0x822aaf40
+void TInteractiveConsoleDisplay::TElementList::TickAndDraw(bool hasFocus) // FUNCTION: SHH 0x10183570 // FUNCTION: SHH360 0x822aaf40
 {
 	if (hasFocus)
 	{
 		if (IEngine()->Input()->DebugKeyState(DIK_LEFT) == 1 ||
-			(static_cast<TCommandManager*>(TCommandManager::GetSingleton())->CommandWasOn(TGO::GetPlayer()->QueryInputStreamId(), 38, false, 0) && ms_bUseControllerInput))
+			(PLAYER_COMMAND_WAS_ON(38) && ms_bUseControllerInput))
 			m_selected--;
 		else if (IEngine()->Input()->DebugKeyState(DIK_RIGHT) == 1 ||
-			(static_cast<TCommandManager*>(TCommandManager::GetSingleton())->CommandWasOn(TGO::GetPlayer()->QueryInputStreamId(), 39, false, 0) && ms_bUseControllerInput))
+			(PLAYER_COMMAND_WAS_ON(39) && ms_bUseControllerInput))
 			m_selected++;
 		if (m_selected >= m_list.Length())
 			m_selected = 0;
@@ -8740,7 +8740,7 @@ void TInteractiveConsoleDisplay::TElementGroup::DeleteElements() // FUNCTION: SH
 	}
 	m_elements.Reset();
 }
-void TInteractiveConsoleDisplay::TElementGroup::TickAndDraw(bool hasFocus) // FUNCTION: SHH 0x101839b0 // STUB: SHH360 0x822ab158
+void TInteractiveConsoleDisplay::TElementGroup::TickAndDraw(bool hasFocus) // FUNCTION: SHH 0x101839b0 // FUNCTION: SHH360 0x822ab158
 {
 	for (int i = 0; i < m_elements.Length(); i++)
 	{
@@ -8758,7 +8758,7 @@ void TInteractiveConsoleDisplay::TElementGroup::TickAndDraw(bool hasFocus) // FU
 	{
 		unsigned int oldFocus = m_focus;
 		if (IEngine()->Input()->DebugKeyState(DIK_UP) == 1 || IEngine()->Input()->DebugKeyState(DIK_NUMPAD8) == 1 ||
-			(static_cast<TCommandManager*>(TCommandManager::GetSingleton())->CommandWasOn(TGO::GetPlayer()->QueryInputStreamId(), 40, false, 0) && ms_bUseControllerInput))
+			(PLAYER_COMMAND_WAS_ON(40) && ms_bUseControllerInput))
 		{
 			int i = m_focus - 1;
 			while (i != m_focus)
@@ -8775,7 +8775,7 @@ void TInteractiveConsoleDisplay::TElementGroup::TickAndDraw(bool hasFocus) // FU
 			}
 		}
 		else if (IEngine()->Input()->DebugKeyState(DIK_DOWN) == 1 || IEngine()->Input()->DebugKeyState(DIK_NUMPAD2) == 1 ||
-			(static_cast<TCommandManager*>(TCommandManager::GetSingleton())->CommandWasOn(TGO::GetPlayer()->QueryInputStreamId(), 41, false, 0) && ms_bUseControllerInput))
+			(PLAYER_COMMAND_WAS_ON(41) && ms_bUseControllerInput))
 		{
 			int i = m_focus + 1;
 			while (i != m_focus)
@@ -8842,18 +8842,18 @@ TInteractiveConsoleDisplay::TElementCollapsibleGroup::TElementCollapsibleGroup(c
 	pTitle->m_canHaveFocus = true;
 	AddElement(pTitle);
 }
-void TInteractiveConsoleDisplay::TElementCollapsibleGroup::TickAndDraw(bool hasFocus) // FUNCTION: SHH 0x10184130 // STUB: SHH360 0x822ab698
+void TInteractiveConsoleDisplay::TElementCollapsibleGroup::TickAndDraw(bool hasFocus) // FUNCTION: SHH 0x10184130 // FUNCTION: SHH360 0x822ab698
 {
 	if (hasFocus && (m_focus == 0 || m_collapsed))
 	{
 		if (IEngine()->Input()->DebugKeyState(DIK_LEFT) == 1 || IEngine()->Input()->DebugKeyState(DIK_NUMPAD4) == 1 ||
-			(static_cast<TCommandManager*>(TCommandManager::GetSingleton())->CommandWasOn(TGO::GetPlayer()->QueryInputStreamId(), 38, false, 0) && ms_bUseControllerInput))
+			(PLAYER_COMMAND_WAS_ON(38) && ms_bUseControllerInput))
 		{
 			m_collapsed = true;
 			m_focus = 0;
 		}
 		else if (IEngine()->Input()->DebugKeyState(DIK_RIGHT) == 1 || IEngine()->Input()->DebugKeyState(DIK_NUMPAD6) == 1 ||
-			(static_cast<TCommandManager*>(TCommandManager::GetSingleton())->CommandWasOn(TGO::GetPlayer()->QueryInputStreamId(), 39, false, 0) && ms_bUseControllerInput))
+			(PLAYER_COMMAND_WAS_ON(39) && ms_bUseControllerInput))
 		{
 			m_collapsed = false;
 			m_focus = 0;
@@ -8875,7 +8875,7 @@ void TInteractiveConsoleDisplay::TElementCollapsibleGroup::TickAndDraw(bool hasF
 }
 
 
-void TInteractiveConsoleDisplay::DrawDebugInfo(const TRectangle& rect, const TVector2& textExtent) // FUNCTION: SHH 0x10184560 // STUB: SHH360 0x822ab930
+void TInteractiveConsoleDisplay::DrawDebugInfo(const TRectangle& rect, const TVector2& textExtent) // FUNCTION: SHH 0x10184560 // FUNCTION: SHH360 0x822ab930
 {
 	ms_textExtent = textExtent;
 	ms_textPosition.Set(0.0f, 0.0f);
@@ -8888,14 +8888,15 @@ void TInteractiveConsoleDisplay::DrawDebugInfo(const TRectangle& rect, const TVe
 	if (!TElementGroup::ms_inputUsed)
 	{
 		if (IEngine()->Input()->DebugKeyState(DIK_UP) == 1 || IEngine()->Input()->DebugKeyState(DIK_NUMPAD8) == 1 ||
-			(static_cast<TCommandManager*>(TCommandManager::GetSingleton())->CommandWasOn(TGO::GetPlayer()->QueryInputStreamId(), 40, false, 0) && ms_bUseControllerInput))
+			(PLAYER_COMMAND_WAS_ON(40) && ms_bUseControllerInput))
 			m_mainGroup.GainedFocus(false);
 		else if (IEngine()->Input()->DebugKeyState(DIK_DOWN) == 1 || IEngine()->Input()->DebugKeyState(DIK_NUMPAD2) == 1 ||
-			(static_cast<TCommandManager*>(TCommandManager::GetSingleton())->CommandWasOn(TGO::GetPlayer()->QueryInputStreamId(), 41, false, 0) && ms_bUseControllerInput))
+			(PLAYER_COMMAND_WAS_ON(41) && ms_bUseControllerInput))
 			m_mainGroup.GainedFocus(true);
 	}
 	ms_bUseControllerInput = false;
 }
+#undef PLAYER_COMMAND_WAS_ON
 
 TExampleConsoleDisplay::TExampleConsoleDisplay() // FUNCTION: SHH 0x10184830 // FUNCTION: SHH360 0x822cedd0
 {

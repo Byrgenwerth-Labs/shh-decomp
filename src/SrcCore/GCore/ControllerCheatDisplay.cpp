@@ -563,52 +563,52 @@ void TCameraCheatDisplay::TCameraCheatDisplayEditElement::Tick() // FUNCTION: SH
 		ValueTickUpFocusElement();
 	}
 }
-
-
-bool TPhysicsCheatDisplay::Init() // FUNCTION: SHH 0x1011ac80 // STUB: SHH360 0x82262690
+bool TPhysicsCheatDisplay::Init() // FUNCTION: SHH 0x1011ac80 // FUNCTION: SHH360 0x82262690
 {
 	ICharacter* unk1 = rtti_cast<ICharacter>(TGO::GetPlayer());
 	if (unk1)
 	{
 		unk1->EnablePhysicsDebugMode(true);
+#ifdef _XBOX
+		static_cast<TCommandManager*>(TCommandManager::GetSingleton())->LockInputStream(static_cast<INPUT_STREAM>(unk1->QueryInputStreamId()), true, true);
+#else
 		static_cast<TCommandManager*>(TCommandManager::GetSingleton())->LockInputStream(unk1->QueryInputStreamId(), true, true);
+#endif
 		TControllerCheatDisplay::Instance()->m_bPhysicsCheatActive = true;
 	}
 	return true;
 }
-
-void TPhysicsCheatDisplay::EndDisplay() // FUNCTION: SHH 0x1011ace0 // STUB: SHH360 0x82262748
+void TPhysicsCheatDisplay::EndDisplay() // FUNCTION: SHH 0x1011ace0 // FUNCTION: SHH360 0x82262748
 {
 	ICharacter* unk1 = rtti_cast<ICharacter>(TGO::GetPlayer());
 	if (unk1)
 	{
 		unk1->EnablePhysicsDebugMode(false);
+#ifdef _XBOX
+		static_cast<TCommandManager*>(TCommandManager::GetSingleton())->LockInputStream(static_cast<INPUT_STREAM>(unk1->QueryInputStreamId()), false, true);
+#else
 		static_cast<TCommandManager*>(TCommandManager::GetSingleton())->LockInputStream(unk1->QueryInputStreamId(), false, true);
+#endif
 		TControllerCheatDisplay::Instance()->m_bPhysicsCheatActive = false;
 	}
 }
-
 TPhysicsCheatDisplay::TPhysicsCheatDisplay() // FUNCTION: SHH 0x1011ad40 // FUNCTION: SHH360 0x8225fc50
 {
 	m_name.Set("Physics Cheat");
 }
-
 bool TKillAllCheatDisplay::Init() // FUNCTION: SHH 0x1011ada0 // FUNCTION: SHH360 0x8225fd30
 {
 	gGame->KillAllVisibleCharacters();
 	return false;
 }
-
 TKillAllCheatDisplay::TKillAllCheatDisplay() // FUNCTION: SHH 0x1011adc0 // FUNCTION: SHH360 0x8225fd60
 {
 	m_name.Set("Kill All");
 }
-
 TKillNearestCheatDisplay::TKillNearestCheatDisplay() // FUNCTION: SHH 0x1011ae20 // FUNCTION: SHH360 0x8225fe40
 {
 	m_name.Set("Kill Nearest Character");
 }
-
 bool TKillNearestCheatDisplay::Init() // FUNCTION: SHH 0x1011ae80 // FUNCTION: SHH360 0x8225ff20
 {
 	gGame->KillNearestCharacterToCamera(true);

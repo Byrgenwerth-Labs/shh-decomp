@@ -248,16 +248,16 @@ bool TAIDatabaseMgr::LoadAIData() // FUNCTION: SHH 0x1062b370 // The shared PC s
 
 
 
-
-
-
-
-
-
+#ifdef _XBOX
+	if (!GetNumActionRecords() || !GetNumStimulusRecords() || !GetNumSensorRecords() ||
+		!GetNumActionSetRecords() || !GetNumGoalSetRecords() || !GetNumGoalRecords() ||
+		!GetNumAttributeSetRecords() || !GetNumActivityRecords() || !GetNumActivitySetRecords() ||
+#else
 	// Retail repeats the sensor check for the action sets, goals and goal sets.
 	if (!m_dActionRecords.Length() || !m_dStimulusRecords.Length() || !m_dSensorRecords.Length() ||
 		!m_dSensorRecords.Length() || !m_dSensorRecords.Length() || !m_dSensorRecords.Length() ||
 		!m_dAttributeSetRecords.Length() || !m_dActivityRecords.Length() || !m_dActivitySetRecords.Length() ||
+#endif
 		!m_pConstantsRecord || !m_pNavMeshFlagsRecord)
 		return false;
 
@@ -3240,3 +3240,12 @@ inline void TAIXMLActivity::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION:
 
 // FUNCTION: SHH360 0x83191530 static ??__E?s_dNotifyOnRefresh@TAIDatabaseMgr@@1U?$TArray@PAUTAIObjectBase@@@@A@@YAXXZ
 // FUNCTION: SHH360 0x832ded80 static ??__F?s_dNotifyOnRefresh@TAIDatabaseMgr@@1U?$TArray@PAUTAIObjectBase@@@@A@@YAXXZ
+// FUNCTION: SHH360 0x825f4b70 ?GetNumActionRecords@TAIDatabaseMgr@@QAAIXZ
+// FUNCTION: SHH360 0x825f4b78 ?GetNumStimulusRecords@TAIDatabaseMgr@@QAAIXZ
+// FUNCTION: SHH360 0x825f4b80 ?GetNumSensorRecords@TAIDatabaseMgr@@QAAIXZ
+// FUNCTION: SHH360 0x825f4b88 ?GetNumActionSetRecords@TAIDatabaseMgr@@QAAIXZ
+// FUNCTION: SHH360 0x825f4b90 ?GetNumGoalSetRecords@TAIDatabaseMgr@@QAAIXZ
+// FUNCTION: SHH360 0x825f4b98 ?GetNumGoalRecords@TAIDatabaseMgr@@QAAIXZ
+// FUNCTION: SHH360 0x825f4ba0 ?GetNumAttributeSetRecords@TAIDatabaseMgr@@QAAIXZ
+// FUNCTION: SHH360 0x825f4ba8 ?GetNumActivitySetRecords@TAIDatabaseMgr@@QAAIXZ
+// FUNCTION: SHH360 0x825f4bb0 ?GetNumActivityRecords@TAIDatabaseMgr@@QAAIXZ

@@ -506,87 +506,51 @@ void _UI::TUITextScreenItem::GetRenderBounds(TRectangle& bounds) const // FUNCTI
 	bounds.height = TGO::GetFontManager()->GetStringHeight(GetFontName()) * GetHeightScale();
 }
 #endif
-
-
-
-
-
-
-
-
-
-
-
-
-
 _UI::TUINonLocalizedTextScreenItem::TUINonLocalizedTextScreenItem(_UI::TUIScreenItem* pParent, _UI::TUIScreen* pScreen) // FUNCTION: SHH 0x107fcd70 // FUNCTION: SHH360 0x82733e88
 	: TUITextScreenItem(pParent, pScreen)
 {
 }
-
 void _UI::TUINonLocalizedTextScreenItem::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x107fce20 // FUNCTION: SHH360 0x82736ac0
 {
 	TUITextScreenItem::XML_Serialize(f);
 	f.XML_Attr("Text", m_text);
 }
-
 void _UI::TUINonLocalizedTextScreenItem::GetOptions(TOptionsList& aOptionsList) // FUNCTION: SHH 0x107fce60 // FUNCTION: SHH360 0x8272dc88
 {
 	TUITextScreenItem::GetOptions(aOptionsList);
 	aOptionsList.Opt_AddString("Text", m_text, 0);
 }
-
 void _UI::TUINonLocalizedTextScreenItem::SetNonLocalizedText(TString text) // FUNCTION: SHH 0x107fceb0 // FUNCTION: SHH360 0x8272dce0
 {
 	m_nonLocalizedText.Clear();
 	m_nonLocalizedText.AppendText(*text);
 	SetText(m_nonLocalizedText.UnicodeString());
 }
-
 void _UI::TUINonLocalizedTextScreenItem::Init() // FUNCTION: SHH 0x107fcf60 // FUNCTION: SHH360 0x82730950
 {
 	TUITextScreenItem::Init();
 	SetNonLocalizedText(m_text);
 }
-
 void _UI::TUINonLocalizedTextScreenItem::FreeLevelData() // FUNCTION: SHH 0x107fcfa0 // FUNCTION: SHH360 0x827340a0
 {
 	TUIScreenItem::FreeLevelData();
 	m_nonLocalizedText.OnHeapReset();
 }
-
-
 void _UI::TUIWordWrappedTextScreenItem::Init() // FUNCTION: SHH 0x107fd360 // FUNCTION: SHH360 0x827309a8
 {
 	TUITextScreenItem::Init();
-
-
 	if (m_lineSpacing == 0)
 	{
 		TFont* pFont = TGO::GetFontManager()->GetFontByName(GetFontName());
-
 		if (pFont)
 			m_lineSpacing = (int)pFont->GetCellHeight();
 	}
 }
-
-
 void _UI::TUIWordWrappedTextScreenItem::SetText(TIDString textTag) // FUNCTION: SHH 0x107fd420 // FUNCTION: SHH360 0x8272df38
 {
 	TUITextScreenItem::SetText(textTag);
-
 	SetText(IStandard->base.pIF->pStringTable->GetLocalText(textTag, 0));
 }
-
-
-
-
-
-
-
-
-
-
 void _UI::TUIWordWrappedTextScreenItem::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x107fd1e0 // FUNCTION: SHH360 0x82736b10
 {
 	TUITextScreenItem::XML_Serialize(f);
@@ -595,18 +559,54 @@ void _UI::TUIWordWrappedTextScreenItem::XML_Serialize(TXMLPropertyFormatter& f) 
 	f.XML_Attr("LineSpacing", m_lineSpacing);
 	f.XML_Attr("StartingLine", m_startingLine);
 }
-
-
-
-
-
-
-
-
-_UI::TUITextLine::TUITextLine(const unsigned short* pSrc, unsigned short index, int count) // FUNCTION: SHH 0x107fcfd0 // STUB: SHH360 0x8272dd58
+_UI::TUITextLine::TUITextLine(const unsigned short* pSrc, unsigned short index, int count) // FUNCTION: SHH 0x107fcfd0 // FUNCTION: SHH360 0x8272dd58
 {
+#ifdef _XBOX
 	ASSERTMSG(count < UI_TEXT_LINE_MAX_LENGTH, "More characters in one line of Word Wrapped Text than allowed");
+#else
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	ASSERTMSG(count < UI_TEXT_LINE_MAX_LENGTH, "More characters in one line of Word Wrapped Text than allowed");
+#endif
 	const unsigned short* pRead = pSrc + index;
 	unsigned short* pDest = lineInfo;
 
@@ -2347,7 +2347,7 @@ template _UI::TUILightScreenItem* rtti_cast<_UI::TUILightScreenItem>(TRTTI*);
 
 // FUNCTION: SHH 0x10805710 ??_GTUILightScreenItem@_UI@@UAEPAXI@Z // FUNCTION: SHH360 0x827361e0
 // FUNCTION: SHH 0x10805900 ??_ETUIMeshScreenItem@_UI@@UAEPAXI@Z // FUNCTION: SHH360 0x82736230
-// FUNCTION: SHH 0x10805ab0 ??C?$TResource@UTRndTexture@@@@QBEPBUTRndTexture@@XZ // STUB: SHH360 0x8272f540
+// FUNCTION: SHH 0x10805ab0 ??C?$TResource@UTRndTexture@@@@QBEPBUTRndTexture@@XZ // FUNCTION: SHH360 0x8272f540
 template const TRndTexture* TResource<TRndTexture>::operator->() const;
 
 #ifndef _XBOX

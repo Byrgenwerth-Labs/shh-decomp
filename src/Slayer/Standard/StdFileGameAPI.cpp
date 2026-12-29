@@ -834,9 +834,6 @@ void StdFile::Close(const TStdFileHandle* fileHandle) // FUNCTION: SHH 0x100b130
 
 
 
-
-
-
 const TStdFileHandle* StdFile::AsyncOpen(EStdFileAccess AccessMode, const char* pRelativePath, void (*callback)(StdFileCallbackResults&, void*), unsigned int priority, void* pCallbackData) // FUNCTION: SHH 0x100b1480 // FUNCTION: SHH360 0x82c10a10
 {
 	if (!g_fileSystemInitialized)
@@ -868,36 +865,39 @@ const TStdFileHandle* StdFile::AsyncOpen(EStdFileAccess AccessMode, const char* 
 	}
 	return 0;
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-int StdFile::AsyncSeek(const TStdFileHandle* fileHandle, EStdFileSeekMode SeekPos, int offset, void (*callback)(StdFileCallbackResults&, void*), unsigned int priority, void* pCallbackData) // FUNCTION: SHH 0x100b15b0 // STUB: SHH360 0x82c0ebc0
+int StdFile::AsyncSeek(const TStdFileHandle* fileHandle, EStdFileSeekMode SeekPos, int offset, void (*callback)(StdFileCallbackResults&, void*), unsigned int priority, void* pCallbackData) // FUNCTION: SHH 0x100b15b0 // FUNCTION: SHH360 0x82c0ebc0
 {
+#ifdef _XBOX
 	ASSERTMSG(g_fileSystemInitialized, "File system not initialized!");
 	if (fileHandle)
 	{
 		TStdFileHandle* pWorkHandle = const_cast<TStdFileHandle*>(fileHandle);
 
 		ASSERTMSG(fileHandle->m_fileReferenceId!=-1, "Invalid file reference id passed to StdFile::Seek()!");
+#else
+
+
+
+
+
+
+
+
+
+
+
+
+	ASSERTMSG(g_fileSystemInitialized, "File system not initialized!");
+	if (fileHandle)
+	{
+		TStdFileHandle* pWorkHandle = const_cast<TStdFileHandle*>(fileHandle);
+
+		ASSERTMSG(fileHandle->m_fileReferenceId!=-1, "Invalid file reference id passed to StdFile::Seek()!");
+#endif
 		pWorkHandle->m_requestId = SlayerFileSystem().m_requestTable.InsertSeek(pWorkHandle->m_fileReferenceId, SeekPos, offset, static_cast<unsigned char>(priority), callback, pCallbackData);
 	}
 	return 0;
 }
-
 
 
 

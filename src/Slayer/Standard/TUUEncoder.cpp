@@ -117,8 +117,7 @@ bool TUUEncoder::UUEncode(const unsigned char* pbSrcData, int nSrcLen, char* psz
 
 
 
-
-bool TUUEncoder::UUDecode(unsigned char* pbSrcData, int nSrcLen, unsigned char* pbDest, int* pnDestLen) // FUNCTION: SHH 0x10108420 // STUB: SHH360 0x827e8d30
+bool TUUEncoder::UUDecode(unsigned char* pbSrcData, int nSrcLen, unsigned char* pbDest, int* pnDestLen) // FUNCTION: SHH 0x10108420 // FUNCTION: SHH360 0x827e8d30
 {
 	bool bSuccess = false;
 	if (pbSrcData && pbDest && pnDestLen)
@@ -131,7 +130,6 @@ bool TUUEncoder::UUDecode(unsigned char* pbSrcData, int nSrcLen, unsigned char* 
 		int nLineLen = 0;
 		char szChars[4];
 		char ch;
-
 		while (nSrcLen > 0 && bSuccess)
 		{
 			if (*pbSrcData == '\r' || *pbSrcData == '\n')
@@ -176,10 +174,13 @@ bool TUUEncoder::UUDecode(unsigned char* pbSrcData, int nSrcLen, unsigned char* 
 					{
 						ch = ' ';
 					}
-
 					szChars[nConvert] = ch == '`' ? 0 : (ch - ' ') & 0x3f;
 					++nConvert;
+#ifdef _XBOX
+					if (nConvert == 4)
+#else
 					if (nConvert == sizeof(szChars))
+#endif
 					{
 						if (nDecoded++ < nLineLen)
 							*pbDest++ = ((szChars[0] & 0x3f) << 2) | ((szChars[1] & 0x3f) >> 4);

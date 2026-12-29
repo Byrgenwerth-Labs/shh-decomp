@@ -246,7 +246,7 @@ TAISensorBase* TAISensorMgr::AllocateSensor(EAISensorType eSensorType) // FUNCTI
 
 
 
-bool TAISensorMgr::UpdateSensors(bool bUpdateDistributedSensors) // FUNCTION: SHH 0x1060aed0 // STUB: SHH360 0x825d97c0
+bool TAISensorMgr::UpdateSensors(bool bUpdateDistributedSensors) // FUNCTION: SHH 0x1060aed0 // FUNCTION: SHH360 0x825d97c0
 {
 	TAISensorBase* pSensor;
 	float fUpdateRate;
@@ -313,22 +313,22 @@ bool TAISensorMgr::UpdateSensors(bool bUpdateDistributedSensors) // FUNCTION: SH
 		pSensor = m_dAISensors[iSensor];
 		iSensor = (iSensor + 1) % nSensors;
 
-
-
-
 		fUpdateRate = pSensor->GetSensorUpdateRate();
 		if (fUpdateRate == 0.0f)
 		{
 			pSensor->UpdateSensor();
 		}
+#ifdef _XBOX
+		else if (!bUpdatedDistributedSensor && pSensor->GetNextSensorUpdateTime() <= fCurTime)
+#else
 		else if (!bUpdatedDistributedSensor && fCurTime >= pSensor->GetNextSensorUpdateTime())
+#endif
 		{
 			bUpdatedDistributedSensor = pSensor->UpdateSensor();
 			pSensor->SetNextSensorUpdateTime(fCurTime + fUpdateRate);
 			if (bUpdatedDistributedSensor)
 				m_iSensorToUpdate = iSensor;
 		}
-
 
 
 

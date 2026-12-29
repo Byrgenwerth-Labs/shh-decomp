@@ -75,13 +75,8 @@ void* TPlatformDataFactory::Create(PlatformDataType type) // FUNCTION: SHH 0x10c
 
 
 
-
-
-
-
-
 }
-void TPlatformDataFactory::RegisterForDestroy(void* pData, PlatformDataType type) // FUNCTION: SHH 0x10c9ddb0 // STUB: SHH360 0x827d71c0
+void TPlatformDataFactory::RegisterForDestroy(void* pData, PlatformDataType type) // FUNCTION: SHH 0x10c9ddb0 // FUNCTION: SHH360 0x827d71c0
 {
 	TCriticalSectionLocker lock(TCriticalSection::StdCriticalSection(STD_CRITSEC_GLOBAL));
 	TDestroyEntry* pCurrEntry = m_destroyList;
@@ -94,9 +89,14 @@ void TPlatformDataFactory::RegisterForDestroy(void* pData, PlatformDataType type
 			break;
 		}
 	}
+#ifdef _XBOX
 	ASSERTMSG(pCurrEntry-m_destroyList<MAX_DESTROY_COUNT, "No free entries in destroy list, increase MAX_DESTROY_COUNT!");
-}
+#else
 
+
+	ASSERTMSG(pCurrEntry-m_destroyList<MAX_DESTROY_COUNT, "No free entries in destroy list, increase MAX_DESTROY_COUNT!");
+#endif
+}
 
 
 

@@ -1340,7 +1340,7 @@ void TAnimationAPI::Skel_GetBoneRefPoseM(void* hAnim, int boneIndex, TMatrix4& t
 	hInst->GetBoneRefPoseM(boneIndex, transform);
 }
 
-void TAnimationAPI::Skel_VerifyAnimSet(void* instance, TResource<HavokAnimationAPI::THavokAnimData>* dAnimation, int nAnimation) // FUNCTION: SHH 0x10fbe8d0 // STUB: SHH360 0x82241c28
+void TAnimationAPI::Skel_VerifyAnimSet(void* instance, TResource<HavokAnimationAPI::THavokAnimData>* dAnimation, int nAnimation) // FUNCTION: SHH 0x10fbe8d0 // FUNCTION: SHH360 0x82241c28
 {
 	THavokSkeletonInst* hInst = static_cast<THavokSkeletonInst*>(instance);
 	TString errorString;
@@ -4178,9 +4178,9 @@ TString TAnimationAPI::Skel_GetSkelName(void* hAnim) // FUNCTION: SHH 0x10fbccc0
 	return instance->GetModelName();
 }
 
-// FUNCTION: SHH 0x10fca930 ??C?$TResource@UTHavokAnimData@HavokAnimationAPI@@@@QAEPAUTHavokAnimData@HavokAnimationAPI@@XZ // STUB: SHH360 0x8224adf8
+// FUNCTION: SHH 0x10fca930 ??C?$TResource@UTHavokAnimData@HavokAnimationAPI@@@@QAEPAUTHavokAnimData@HavokAnimationAPI@@XZ // FUNCTION: SHH360 0x8224adf8
 template HavokAnimationAPI::THavokAnimData* TResource<HavokAnimationAPI::THavokAnimData>::operator->();
-// FUNCTION: SHH 0x10fcae50 ??C?$TResource@$$CBUTHavokSkeletonData@HavokAnimationAPI@@@@QAEPBUTHavokSkeletonData@HavokAnimationAPI@@XZ // STUB: SHH360 0x8224b4e8
+// FUNCTION: SHH 0x10fcae50 ??C?$TResource@$$CBUTHavokSkeletonData@HavokAnimationAPI@@@@QAEPBUTHavokSkeletonData@HavokAnimationAPI@@XZ // FUNCTION: SHH360 0x8224b4e8
 template HavokAnimationAPI::THavokSkeletonData const* TResource<HavokAnimationAPI::THavokSkeletonData const >::operator->();
 
 void TAnimationAPI::AttachBoneGroup(const char* name, void* skeleton, const char* skeletonName) // FUNCTION: SHH 0x10fbf990 // FUNCTION: SHH360 0x82242890

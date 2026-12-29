@@ -3898,7 +3898,7 @@ void* TDialogueEngine::SerializeBinary(TArchive& aArchive, int archiveLength, co
 
 
 
-// FUNCTION: SHH 0x10133830 ??C?$TResource@UTPackFile@@@@QAEPAUTPackFile@@XZ // STUB: SHH360 0x82268cf0
+// FUNCTION: SHH 0x10133830 ??C?$TResource@UTPackFile@@@@QAEPAUTPackFile@@XZ // FUNCTION: SHH360 0x82268cf0
 template TPackFile* TResource<TPackFile>::operator->();
 // FUNCTION: SHH 0x10133990 ??0?$TArray@PAUIObject@@@@QAE@XZ // FUNCTION: SHH360 0x82268de8
 // FUNCTION: SHH 0x10133a10 ??1?$TArray@PAUIObject@@@@UAE@XZ // FUNCTION: SHH360 0x8226faf0

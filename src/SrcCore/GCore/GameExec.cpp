@@ -6315,9 +6315,9 @@ template void TXMLPropertyFormatter::Deserialize<TMeshCapsuleInfo>(const char*, 
 template void TXMLPropertyFormatter::Deserialize<TSpecialFXXMLPreCacher>(const char*, TSpecialFXXMLPreCacher&, const TXMLPropNodeLink*);
 // FUNCTION: SHH 0x101e1f60 ??C?$TResource@UTRndModel@@@@QAEPAUTRndModel@@XZ
 template TRndModel* TResource<TRndModel>::operator->();
-// FUNCTION: SHH 0x101e20c0 ??C?$TResource@UTRndSector@@@@QAEPAUTRndSector@@XZ // STUB: SHH360 0x822dd940
+// FUNCTION: SHH 0x101e20c0 ??C?$TResource@UTRndSector@@@@QAEPAUTRndSector@@XZ // FUNCTION: SHH360 0x822dd940
 template TRndSector* TResource<TRndSector>::operator->();
-// FUNCTION: SHH 0x101e2220 ??C?$TResource@UTRndWorld@@@@QAEPAUTRndWorld@@XZ // STUB: SHH360 0x822dda40
+// FUNCTION: SHH 0x101e2220 ??C?$TResource@UTRndWorld@@@@QAEPAUTRndWorld@@XZ // FUNCTION: SHH360 0x822dda40
 template TRndWorld* TResource<TRndWorld>::operator->();
 // FUNCTION: SHH 0x101e7d90 ??$Res_DeserializeText@UTSpecialFXXMLPreCacher@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // STUB: SHH360 0x822fa830
 template void* TXMLDataLoader::Res_DeserializeText<TSpecialFXXMLPreCacher>(TArchive&, int, TFileName const&, void*);

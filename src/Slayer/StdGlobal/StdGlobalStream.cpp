@@ -2212,7 +2212,7 @@ void StreamingAsyncCallback(StdFileCallbackResults& Result, void* pReturnData) /
 }
 
 
-int TStreamManager::GetNextStreamGroup() // FUNCTION: SHH 0x10f2eed0 // STUB: SHH360 0x82a29488
+int TStreamManager::GetNextStreamGroup() // FUNCTION: SHH 0x10f2eed0 // FUNCTION: SHH360 0x82a29488
 {
 
 	ProcessPendingGroupList(false);
@@ -2246,33 +2246,33 @@ int TStreamManager::GetNextStreamGroup() // FUNCTION: SHH 0x10f2eed0 // STUB: SH
 			else if (Group.status != STREAM_UNLOADED)
 			{
 
+#ifndef _XBOX
+				ASSERTMSG(0, TErrorString("Stream group '%s' has status '%s', which is invalid during shutdown!", Group.name.ToCharPtr(), g_groupStateNames[Group.status]));
+#else
+
 
 				ASSERTMSG(0, TErrorString("Stream group '%s' has status '%s', which is invalid during shutdown!", Group.name.ToCharPtr(), g_groupStateNames[Group.status]));
+#endif
 			}
 		}
 		else if (Group.status == STREAM_UNLOAD)
 		{
-			if (!m_bEmulateStreaming)
-
-				Group.totalAssetSize = 0.0f;
-
-
+			if (!m_bEmulateStreaming) Group.totalAssetSize = 0.0f;
 			m_StreamingResourceState = StreamingStateDeactivateGroup;
 			return iGroup;
 		}
 		else if (Group.status == STREAM_TRIGGERED)
 		{
 			if (!m_bEmulateStreaming)
-
 				Group.totalAssetSize = 0.0f;
-
 			Group.status = STREAM_LOADING;
+#ifndef _XBOX
 			ASSERTMSG(iGroup != m_Buckets[Group.bucketIndex].occupyingGroupIndex, "Hey! Wait a minute! Why are we replacing this group with itself?");
+#else
 
 
-
-
-
+			ASSERTMSG(iGroup != m_Buckets[Group.bucketIndex].occupyingGroupIndex, "Hey! Wait a minute! Why are we replacing this group with itself?");
+#endif
 
 
 

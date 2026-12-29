@@ -1533,3 +1533,4 @@ template TArray<PackageSystem::TAssetTree::TFileDirPair>::TArray();
 // FUNCTION: SHH360 0x82eabbb0 ??$XML_SerializationDelegate@UTAssetGroup@TAssetTree@PackageSystem@@@@YAXAAUTAssetGroup@TAssetTree@PackageSystem@@AAUTXMLPropertyFormatter@@@Z
 // FUNCTION: SHH360 0x82eabc58 ??$XML_ElementList@UTAssetGroup@TAssetTree@PackageSystem@@@TXMLPropertyBinaryStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDPAUTAssetGroup@TAssetTree@PackageSystem@@AAHH@Z
 // FUNCTION: SHH360 0x82eabe58 ??$XML_ElementList@UTAssetGroup@TAssetTree@PackageSystem@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDPAUTAssetGroup@TAssetTree@PackageSystem@@AAHH@Z
+// FUNCTION: SHH360 0x82ea2f88 static ValidateName

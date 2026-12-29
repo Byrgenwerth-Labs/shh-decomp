@@ -1851,7 +1851,7 @@ bool TAIAttackMgr::CanSelectBlock() // FUNCTION: SHH 0x105eb150 // FUNCTION: SHH
 	return true;
 }
 
-bool TAIAttackMgr::SelectBlock() // FUNCTION: SHH 0x105eb3c0 // STUB: SHH360 0x825bf130
+bool TAIAttackMgr::SelectBlock() // FUNCTION: SHH 0x105eb3c0 // FUNCTION: SHH360 0x825bf130
 {
 	ICharacter* pEnemy = GetCurrentEnemy();
 
@@ -1868,15 +1868,16 @@ bool TAIAttackMgr::SelectBlock() // FUNCTION: SHH 0x105eb3c0 // STUB: SHH360 0x8
 	if (!m_bEnemyWasAttacking && bEnemyAttacking)
 	{
 		m_bEnemyWasAttacking = true;
-
-
 		if (m_pAI->IsOverriddenSequence(pEnemy->pState->GetCurrentSequence()->GetName(), 0))
 		{
 			FailBlock();
 			return false;
 		}
-
+#ifdef _XBOX
+		if (TGO::Rand(1.0f) < m_pAI->GetAttributes()->Get_BlockProbability())
+#else
 		if (m_pAI->GetAttributes()->Get_BlockProbability() > TGO::Rand(1.0f))
+#endif
 		{
 		}
 		else
@@ -1886,7 +1887,6 @@ bool TAIAttackMgr::SelectBlock() // FUNCTION: SHH 0x105eb3c0 // STUB: SHH360 0x8
 	}
 	else
 	{
-
 
 
 

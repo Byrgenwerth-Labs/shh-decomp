@@ -984,9 +984,9 @@ template TGMMesh::TAccumulatedMatrixData& TArray<TGMMesh::TAccumulatedMatrixData
 // FUNCTION: SHH 0x10c0bd50 ??_E?$TArray@UTAccumulatedMatrixData@TGMMesh@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82e9f9a0
 // FUNCTION: SHH 0x10c0bdd0 ??_E?$TArray@PBUTBaseConstraint@TMeshConstraintInfo@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82e9fa40
 // FUNCTION: SHH 0x10c09f30 ??_ETGMMesh@@UAEPAXI@Z // FUNCTION: SHH360 0x82ea0748
-// FUNCTION: SHH 0x10c0a120 ??C?$TResource@UTRndModel@@@@QBEPBUTRndModel@@XZ // STUB: SHH360 0x82e9e650
-// FUNCTION: SHH 0x10c0a1d0 ??C?$TResource@UTMeshAttachmentInfo@@@@QAEPAUTMeshAttachmentInfo@@XZ // STUB: SHH360 0x82e9d838
-// FUNCTION: SHH 0x10c0a650 ??C?$TResource@UTMeshCapsuleInfo@@@@QAEPAUTMeshCapsuleInfo@@XZ // STUB: SHH360 0x82e9d9d0
+// FUNCTION: SHH 0x10c0a120 ??C?$TResource@UTRndModel@@@@QBEPBUTRndModel@@XZ // FUNCTION: SHH360 0x82e9e650
+// FUNCTION: SHH 0x10c0a1d0 ??C?$TResource@UTMeshAttachmentInfo@@@@QAEPAUTMeshAttachmentInfo@@XZ // FUNCTION: SHH360 0x82e9d838
+// FUNCTION: SHH 0x10c0a650 ??C?$TResource@UTMeshCapsuleInfo@@@@QAEPAUTMeshCapsuleInfo@@XZ // FUNCTION: SHH360 0x82e9d9d0
 template TMeshAttachmentInfo* TResource<TMeshAttachmentInfo>::operator->();
 template TMeshCapsuleInfo* TResource<TMeshCapsuleInfo>::operator->();
 

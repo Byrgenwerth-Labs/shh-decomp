@@ -1,7 +1,6 @@
 #include "StdHashMulti.h"
 #include "StdAudioContext.h"
 #include <slayer/standard/TXMLPropertyFormatter.hpp>
-#include <StdDynArray.hpp>
 #include "StdAudioEvent.h"
 #include "StdAudioEventPool.h"
 #include "StdAudioFactory.h"
@@ -26,8 +25,7 @@ const int CONTEXT_ID = 0xFF00; const int FIRST_STATIC_ID = 0x10F00;
 const int FIRST_DYNAMIC_ID = 0x11F00; const unsigned int NUM_STARTUP_PASSES = 5;
 const unsigned int CONTEXT_HASH_DIVISOR = 0x7F80; const char EMPTY_NAME[] = "";
 }
-namespace StdAudio
-{
+namespace StdAudio {
 static void* Hash_Allocate(int nSize) // FUNCTION: SHH 0x10c29680 static StdAudio::Hash_Allocate
 {
 	void* pData = StdAudioMemory::Malloc(nSize);
@@ -40,8 +38,10 @@ static void Hash_Deallocate(void* pData, int nSize) // FUNCTION: SHH 0x10c296a0 
 }
 #include "../360/StdAudioHeart.h"
 #ifdef _XBOX
+#include <slayer\standard\StdDynArray.hpp>
 #include "../360/StdAudioSpeaker360.h"
 #else
+#include <StdDynArray.hpp>
 #include "../PC-Win32/StdAudioSpeakerPCWin32.h"
 #endif
 #include "StdAudioRest.h"
@@ -1279,8 +1279,8 @@ SA_ERROR StdAudioContext::Save(StdAudioString name) // FUNCTION: SHH 0x10c2be90 
 // FUNCTION: SHH 0x10c2e060 ?Remove@?$THashMulti@H@@QAEXPAU?$THashNodeMulti@H@@@Z // FUNCTION: SHH360 0x82bb61b0
 // FUNCTION: SHH 0x10c2e280 ??$XML_ElementInstanceList@UStdAudioItem@StdAudio@@UStdAudioController@2@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@ABUStdAudioController@StdAudio@@AAU?$TArray@PAUStdAudioItem@StdAudio@@@@H@Z // Recover text-reader instance-list element traversal. // FUNCTION: SHH360 0x82bb6f88
 // FUNCTION: SHH 0x10c2e370 ??$XML_ElementInstanceList@UStdAudioItem@StdAudio@@UStdAudioController@2@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@ABUStdAudioController@StdAudio@@AAU?$TArray@PAUStdAudioItem@StdAudio@@@@H@Z // Recover binary-reader instance-list count and object construction. // FUNCTION: SHH360 0x82bb7038
-// FUNCTION: SHH 0x10c2e490 ??$XML_ElementInstanceList@UStdAudioItem@StdAudio@@UStdAudioController@2@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@ABUStdAudioController@StdAudio@@AAU?$TArray@PAUStdAudioItem@StdAudio@@@@H@Z // STUB: SHH360 0x82bb6378
-// FUNCTION: SHH 0x10c2e690 ??$XML_ElementInstanceList@UStdAudioItem@StdAudio@@UStdAudioController@2@@TXMLPropertyBinaryStreamWriter@@QAEXAAUTXMLPropertyFormatter@@ABUStdAudioController@StdAudio@@AAU?$TArray@PAUStdAudioItem@StdAudio@@@@H@Z // STUB: SHH360 0x82bb5990
+// FUNCTION: SHH 0x10c2e490 ??$XML_ElementInstanceList@UStdAudioItem@StdAudio@@UStdAudioController@2@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@ABUStdAudioController@StdAudio@@AAU?$TArray@PAUStdAudioItem@StdAudio@@@@H@Z // FUNCTION: SHH360 0x82bb6378
+// FUNCTION: SHH 0x10c2e690 ??$XML_ElementInstanceList@UStdAudioItem@StdAudio@@UStdAudioController@2@@TXMLPropertyBinaryStreamWriter@@QAEXAAUTXMLPropertyFormatter@@ABUStdAudioController@StdAudio@@AAU?$TArray@PAUStdAudioItem@StdAudio@@@@H@Z // FUNCTION: SHH360 0x82bb5990
 // FUNCTION: SHH 0x10c2e7c0 ?FreeNode@?$THashMulti@PAUStdAudioItem@StdAudio@@@@AAEXPAU?$THashNodeMulti@PAUStdAudioItem@StdAudio@@@@@Z // FUNCTION: SHH360 0x82bb5b00
 // FUNCTION: SHH 0x10c2e860 ?Clear@?$THashMulti@PAUStdAudioItem@StdAudio@@@@QAEXXZ // FUNCTION: SHH360 0x82bb5b40
 // FUNCTION: SHH 0x10c2e910 ?FreeNode@?$THashMulti@H@@AAEXPAU?$THashNodeMulti@H@@@Z // FUNCTION: SHH360 0x82bb5bf8

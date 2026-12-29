@@ -697,3 +697,4 @@ inline void TPackage::TAssetRefSerializer::XML_Serialize(TXMLPropertyFormatter& 
 // FUNCTION: SHH360 0x82eb6188 ??$Serialize@UTPackage@PackageSystem@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTPackage@PackageSystem@@AAUTArchive@@@Z
 // FUNCTION: SHH360 0x82eb6190 ??$Deserialize@UTPackage@PackageSystem@@@TXMLPropertyTextStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTPackage@PackageSystem@@PBUTXMLPropNodeLink@@@Z
 // FUNCTION: SHH360 0x82eb6ad0 ??$XML_SerializeText@UTPackage@PackageSystem@@@TXMLPropertyArchiveHandler@@QAA_NPBDAAUTPackage@PackageSystem@@ABUTFileName@@PAUTSaxParserInterface@@@Z
+// FUNCTION: SHH360 0x82eafae0 static ValidateName

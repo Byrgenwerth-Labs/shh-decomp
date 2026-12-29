@@ -1172,7 +1172,7 @@ template void TXMLPropertyFormatter::Deserialize<IGameDecalManager>(char const*,
 // FUNCTION: SHH 0x101bd180 ??$UninitializedCopy@PAUTLightEffectInfo@@PAU1@@opt@@YAXPAUTLightEffectInfo@@00@Z
 // FUNCTION: SHH 0x101bd320 ??$Move@PAUTLightEffectInfo@@PAU1@@opt@@YAXPAUTLightEffectInfo@@00@Z
 
-// FUNCTION: SHH 0x101b1950 ??C?$TResource@UTRndMaterial@@@@QAEPAUTRndMaterial@@XZ // STUB: SHH360 0x822cfaf8
+// FUNCTION: SHH 0x101b1950 ??C?$TResource@UTRndMaterial@@@@QAEPAUTRndMaterial@@XZ // FUNCTION: SHH360 0x822cfaf8
 template TRndMaterial* TResource<TRndMaterial>::operator->();
 
 // Inline and compiler-generated functions emitted in this object.

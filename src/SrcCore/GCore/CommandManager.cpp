@@ -18,17 +18,17 @@ static inline TEInterface* IEngine()
 #define MAX_BUFFERED_EVENTS MAX_INPUT_FRAMES
 #include "IRumbleRecorder.h"
 #include "../../Slayer/Engine/eGraphics/system/rndDeviceManager.h"
-
 float autoValue1 = 0.0f;
 float autoValue2 = 0.0f;
+#ifdef _XBOX
+static const COMMAND COMMAND_INVALID = static_cast<COMMAND>(-1);
+#endif
 
-// The PC command assertions use the past-the-end values for the stream, device and command indices.
-#define INPUT_STREAM_INVALID INPUT_STREAM_COUNT
-#define INPUT_DEVICE_INVALID INPUT_DEVICE_COUNT
-#define COMMAND_INVALID COMMAND_COUNT
+
+
+
+
 // include: c:\slayer\PC
-
-
 
 
 
@@ -66,7 +66,7 @@ INSTANCE_IMPLEMENT(TCommandManager, IObject) // FUNCTION: SHH 0x10108970 // FUNC
 
 
 
-TCommandManager::TCommandManager() // FUNCTION: SHH 0x101089f0 // STUB: SHH360 0x8225c458
+TCommandManager::TCommandManager() // FUNCTION: SHH 0x101089f0 // FUNCTION: SHH360 0x8225c458
 	: m_lastRumbleState(false), m_ulFrame(0), m_rgFrames(0), m_rRepeatDelay(500.0f),
 	  m_rRepeatRate(125.0f), m_lastGameSpeed(-1.0f)
 {
@@ -459,7 +459,6 @@ void TCommandManager::Reset() // FUNCTION: SHH 0x1010a060 // Verify the stream r
 			m_InputStream[i]->m_pConsumer = 0;
 	}
 }
-
 bool TCommandManager::GetActive(unsigned char stream) // FUNCTION: SHH 0x1010a0b0 // Verify the device guards and enabled query.
 {
 	if (stream >= INPUT_STREAM_COUNT || !m_InputStream[stream] ||
@@ -467,13 +466,14 @@ bool TCommandManager::GetActive(unsigned char stream) // FUNCTION: SHH 0x1010a0b
 	{
 		return false;
 	}
-
 	TInputDevice* pDevice = IEngine()->Input()->GetDevice(m_InputStream[stream]->m_device, m_InputStream[stream]->m_bDevID);
 	return pDevice && pDevice->IsEnabled();
 }
-
-
+#ifdef _XBOX
+void TCommandManager::LockInputStream(INPUT_STREAM stream, bool fLock, bool fFlushDevice) // FUNCTION: SHH360 0x8225abe8
+#else
 void TCommandManager::LockInputStream(unsigned char stream, bool fLock, bool fFlushDevice) // FUNCTION: SHH 0x10109ec0
+#endif
 {
 	if (stream >= 0 && stream < INPUT_STREAM_COUNT && m_InputStream[stream] && m_InputStream[stream]->m_pConsumer)
 	{
@@ -487,10 +487,13 @@ void TCommandManager::LockInputStream(unsigned char stream, bool fLock, bool fFl
 			else if (pCharacter->pScriptData->lCommandLockCount > 0)
 			{
 				pCharacter->pScriptData->lCommandLockCount--;
-
 				// Optionally ignore buttons held through the lock until they are released.
 				if (fFlushDevice)
+#ifdef _XBOX
+					IEngine()->Input()->BlockAllDevicesUntilRelease(INPUT_DEVICE_INVALID);
+#else
 					IEngine()->Input()->BlockAllDevicesUntilRelease(INPUT_DEVICE_COUNT);
+#endif
 			}
 		}
 	}
@@ -631,12 +634,9 @@ void TCommandManager::LockInputStream(unsigned char stream, bool fLock, bool fFl
 
 
 
-
-
-
-
-
-
+// The PC command assertions use the past-the-end values for the stream, device and command indices.
+#define INPUT_STREAM_INVALID INPUT_STREAM_COUNT
+#define INPUT_DEVICE_INVALID INPUT_DEVICE_COUNT
 
 void TCommandManager::SetBinding(unsigned char stream, unsigned char command, unsigned char device, unsigned char bDevID, unsigned char object, unsigned char bBinding, float rMinRange, float rMaxRange, float rScaler) // FUNCTION: SHH 0x1010a190
 {
@@ -861,6 +861,8 @@ void TCommandManager::SetStreamDeviceID(unsigned char stream, unsigned char devi
 #endif
 	m_InputStream[stream]->m_bDevID = bDevID;
 }
+#undef INPUT_STREAM_INVALID
+#undef INPUT_DEVICE_INVALID
 bool TCommandManager::IsAnyMouseButtonDown() // FUNCTION: SHH 0x1010af30
 {
 	unsigned char numDevices = IEngine()->Input()->GetPortCount(INPUT_DEVICE_MOUSE);
@@ -880,13 +882,11 @@ bool TCommandManager::IsAnyMouseButtonDown() // FUNCTION: SHH 0x1010af30
 	} while (bDevID++ < numDevices);
 	return false;
 }
-
 unsigned char TCommandManager::GetMouseButtonDown(unsigned char& bDevID) // FUNCTION: SHH 0x1010b010
 {
 	unsigned char numDevices = IEngine()->Input()->GetPortCount(INPUT_DEVICE_MOUSE);
 	if (!numDevices)
 		return false;
-
 	if (!m_rgFrames)
 		return false;
 
@@ -1231,16 +1231,16 @@ int SortEffectsByForce(TRumble* const* pOne, TRumble* const* pTwo) // FUNCTION: 
 		return 1;
 	return 0;
 }
-
+#ifdef _XBOX
+void TCommandManager::SetRumbleDirect(INPUT_STREAM stream, float motor1, float motor2) // FUNCTION: SHH360 0x82256a98
+#else
 void TCommandManager::SetRumbleDirect(unsigned char stream, float motor1, float motor2) // FUNCTION: SHH 0x1010d320
+#endif
 {
 	if (!IStandard->base.pIF->pDynamicParams->rumble || IStandard->base.pIF->pDynamicParams->rumbleScale <= 0.0)
 		return;
-
 	IEngine()->pInput->SetMotorSpeed(m_InputStream[stream]->m_device, m_InputStream[stream]->m_bDevID, motor1, motor2);
 }
-
-
 
 
 
@@ -1510,36 +1510,36 @@ bool TCommandManager::GenericTrigger(TInputStream* pStream, TCommandBinding& Com
 
 
 
-
-
-
-
-
-
+#ifdef _XBOX
+unsigned int TCommandManager::CommandOn(INPUT_STREAM stream, COMMAND command, bool fBuffered, unsigned int ulBackTicks) // FUNCTION: SHH360 0x82256ea8
+{
+	if (stream == INPUT_STREAM_INVALID || command == COMMAND_INVALID || !m_InputStream[stream] || ulBackTicks > MAX_INPUT_FRAMES)
+#else
 unsigned int TCommandManager::CommandOn(unsigned char stream, unsigned char command, bool fBuffered, unsigned int ulBackTicks) // FUNCTION: SHH 0x1010e270 // Verify the query bounds and on-bit return.
 {
 	if (stream >= INPUT_STREAM_COUNT || command >= COMMAND_COUNT || !m_InputStream[stream] || ulBackTicks > MAX_INPUT_FRAMES)
+#endif
 		return 0;
-
 	const TCommandState& state = GetCommandState(stream, command, fBuffered, ulBackTicks);
 	if (state.m_Info.m_on)
 		return 1;
 	return 0;
 }
-
-
+#ifdef _XBOX
+unsigned int TCommandManager::CommandOff(INPUT_STREAM stream, COMMAND command, bool fBuffered, unsigned int ulBackTicks) // FUNCTION: SHH360 0x82256f18
+{
+	if (stream == INPUT_STREAM_INVALID || command == COMMAND_INVALID || !m_InputStream[stream] || ulBackTicks > MAX_INPUT_FRAMES)
+#else
 unsigned int TCommandManager::CommandOff(unsigned char stream, unsigned char command, bool fBuffered, unsigned int ulBackTicks) // FUNCTION: SHH 0x1010e2e0 // Verify the query bounds and off-bit return.
 {
 	if (stream >= INPUT_STREAM_COUNT || command >= COMMAND_COUNT || !m_InputStream[stream] || ulBackTicks > MAX_INPUT_FRAMES)
+#endif
 		return 0;
-
 	const TCommandState& state = GetCommandState(stream, command, fBuffered, ulBackTicks);
 	if (state.m_Info.m_on)
 		return 0;
 	return 1;
 }
-
-
 unsigned int TCommandManager::CommandRepeats(unsigned char stream, unsigned char command, bool fBuffered, unsigned int ulBackTicks) // FUNCTION: SHH 0x1010e350 // Verify the tick conversion.
 {
 	if (stream >= INPUT_STREAM_COUNT || command >= COMMAND_COUNT || !m_InputStream[stream] || ulBackTicks > MAX_INPUT_FRAMES)
@@ -1555,22 +1555,22 @@ bool TCommandManager::CommandRepeated(unsigned char stream, unsigned char comman
 {
 	if (stream >= INPUT_STREAM_COUNT || command >= COMMAND_COUNT || !m_InputStream[stream] || ulBackTicks > MAX_INPUT_FRAMES)
 		return false;
-
 	const TCommandState& state = GetCommandState(stream, command, fBuffered, ulBackTicks);
 	return state.m_Info.m_repeated != 0;
 }
-
-
-
+#ifdef _XBOX
+float TCommandManager::CommandAmount(INPUT_STREAM stream, COMMAND command, bool fBuffered, unsigned int ulBackTicks) // FUNCTION: SHH360 0x82257080
+{
+	if (stream == INPUT_STREAM_INVALID || command == COMMAND_INVALID || !m_InputStream[stream] || ulBackTicks > MAX_INPUT_FRAMES)
+#else
 float TCommandManager::CommandAmount(unsigned char stream, unsigned char command, bool fBuffered, unsigned int ulBackTicks) // FUNCTION: SHH 0x1010e440 // Verify the bounded analog value query.
 {
 	if (stream >= INPUT_STREAM_COUNT || command >= COMMAND_COUNT || !m_InputStream[stream] || ulBackTicks > MAX_INPUT_FRAMES)
+#endif
 		return 0.0f;
-
 	const TCommandState& state = GetCommandState(stream, command, fBuffered, ulBackTicks);
 	return state.m_Info.m_value;
 }
-
 
 
 
@@ -2090,8 +2090,8 @@ void TCommandManager::OffsetPosition(int BackTicks, int FrameOffset, int& Number
 
 
 
-
-
+#define INPUT_STREAM_INVALID INPUT_STREAM_COUNT
+#define COMMAND_INVALID COMMAND_COUNT
 
 const TCommandState& TCommandManager::GetCommandStateDirect(unsigned char stream, unsigned char command, bool fBuffered, unsigned int ulBackTicks) // FUNCTION: SHH 0x1010e0b0
 {
@@ -2135,8 +2135,8 @@ const TCommandState& TCommandManager::GetCommandState(unsigned char stream, unsi
 	}
 	return commandState.m_CommandState;
 }
-
-
+#undef INPUT_STREAM_INVALID
+#undef COMMAND_INVALID
 
 
 
@@ -2509,16 +2509,16 @@ unsigned int TCommandManager::StickTaps(unsigned char stream, float Angle, float
 			}
 		}
 	}
-
 	return NumberOfTaps;
 }
-
+#ifdef _XBOX
+bool TCommandManager::StickTaps(INPUT_STREAM stream, int TapAmount, float Angle, float AngleRange, int HoldTicks, int MaxHoldTicks, int MaxReleaseTicks, int BackTicks, bool CountHeldButtonAtBegin, bool CountHeldButtonAtEnd, int FrameOffset) // FUNCTION: SHH360 0x82259890
+#else
 bool TCommandManager::StickTaps(unsigned char stream, int TapAmount, float Angle, float AngleRange, int HoldTicks, int MaxHoldTicks, int MaxReleaseTicks, int BackTicks, bool CountHeldButtonAtBegin, bool CountHeldButtonAtEnd, int FrameOffset) // FUNCTION: SHH 0x1010ef10 // Verify the count overload and argument order.
+#endif
 {
 	return TapAmount == StickTaps(stream, Angle, AngleRange, HoldTicks, MaxHoldTicks, MaxReleaseTicks, BackTicks, CountHeldButtonAtBegin, CountHeldButtonAtEnd, FrameOffset);
 }
-
-
 
 
 
@@ -2982,12 +2982,9 @@ void TRumbleRamp::Init() // FUNCTION: SHH 0x1010f990 // STUB: SHH360 0x82257ce8
 
 	TRumble::Init();
 
-
 	m_rForceStep = (m_rEnd - m_rStart) / (static_cast<float>(m_ulDuration) / m_ulSamplePeriod);
 	m_rForce = m_rStart;
 }
-
-
 bool TCommandManager::StringToInputDevice(unsigned char* pid, const char* pszBuf) // FUNCTION: SHH 0x1010f2d0 // Verify the PC string-table search.
 {
 	int count = GetSizeOfInpuDevicesStringArray() / sizeof(const char*);
@@ -3001,28 +2998,33 @@ bool TCommandManager::StringToInputDevice(unsigned char* pid, const char* pszBuf
 	}
 	return false;
 }
-
 const char* TCommandManager::InputDeviceToString(unsigned char eDevice) // FUNCTION: SHH 0x1010f330 // Verify the PC input-device bound.
 {
 	if (eDevice < INPUT_DEVICE_COUNT)
 		return GetInpuDevicesStringArray()[eDevice];
 	return 0;
 }
-
+#ifdef _XBOX
+bool TCommandManager::StringToCommand(COMMAND* pcmd, const char* pszBuf) // FUNCTION: SHH360 0x82257878
+#else
 bool TCommandManager::StringToCommand(unsigned char* pcmd, const char* pszBuf) // FUNCTION: SHH 0x1010f360 // Verify the PC string-table search.
+#endif
 {
 	int count = GetSizeOfInpuCommandsStringArray() / sizeof(const char*);
 	for (int i = 0; i < count; ++i)
 	{
 		if (StrICmp(pszBuf, GetInpuCommandsStringArray()[i]) == 0)
 		{
+#ifdef _XBOX
+			*pcmd = static_cast<COMMAND>(i);
+#else
 			*pcmd = static_cast<unsigned char>(i);
+#endif
 			return true;
 		}
 	}
 	return false;
 }
-
 const char* TCommandManager::CommandToString(unsigned char cmd) // FUNCTION: SHH 0x1010f3c0 // Verify the two retail bounds checks.
 {
 	// Retail checks both strict bounds against COMMAND_COUNT, so no command enters this branch.
@@ -3030,7 +3032,6 @@ const char* TCommandManager::CommandToString(unsigned char cmd) // FUNCTION: SHH
 		return GetInpuCommandsStringArray()[cmd];
 	return 0;
 }
-
 const char* TCommandManager::BindTargetToString(unsigned char eObject, unsigned char bBind) // FUNCTION: SHH 0x1010f680 // Verify the switch and per-device bounds.
 {
 	switch (eObject)
@@ -3048,7 +3049,6 @@ const char* TCommandManager::BindTargetToString(unsigned char eObject, unsigned 
 	}
 	return 0;
 }
-
 
 
 
@@ -3351,13 +3351,10 @@ void TRumbleSine::ComputeForce() // FUNCTION: SHH 0x10110620 // STUB: SHH360 0x8
 
 
 
-
-
 	float rHalf = m_rMag / 2.0;
 	float rFraction = m_rAngle / 90.0;
 	unsigned int lSector = static_cast<unsigned int>(rFraction);
 	rFraction -= lSector;
-
 	// The original approximates the wave with four linear segments.
 	switch (lSector)
 	{
@@ -3375,11 +3372,15 @@ void TRumbleSine::ComputeForce() // FUNCTION: SHH 0x10110620 // STUB: SHH360 0x8
 		break;
 	}
 }
-void TCommandManager::SetSaturationZone(float SaturationZone) // FUNCTION: SHH 0x10110750 // Verify input accessor expansion and the guarded setter. // STUB: SHH360 0x8225b630
+void TCommandManager::SetSaturationZone(float SaturationZone) // FUNCTION: SHH 0x10110750 // Verify input accessor expansion and the guarded setter. // FUNCTION: SHH360 0x8225b630
 {
 	for (int i = 0; i < INPUT_STREAM_COUNT; ++i)
 	{
+#ifdef _XBOX
+		if (m_InputStream[i] && m_InputStream[i]->m_device != INPUT_DEVICE_INVALID && m_InputStream[i]->m_bDevID != 0xFF)
+#else
 		if (m_InputStream[i] && m_InputStream[i]->m_device < INPUT_DEVICE_COUNT && m_InputStream[i]->m_bDevID != 0xFF)
+#endif
 		{
 			TInputDevice* pDevice = IEngine()->Input()->GetDevice(m_InputStream[i]->m_device, m_InputStream[i]->m_bDevID);
 			if (pDevice)
@@ -3387,12 +3388,15 @@ void TCommandManager::SetSaturationZone(float SaturationZone) // FUNCTION: SHH 0
 		}
 	}
 }
-
-void TCommandManager::SetDeadZone(float DeadZone) // FUNCTION: SHH 0x10110830 // Verify input accessor expansion and the guarded setter. // STUB: SHH360 0x8225b6e8
+void TCommandManager::SetDeadZone(float DeadZone) // FUNCTION: SHH 0x10110830 // Verify input accessor expansion and the guarded setter. // FUNCTION: SHH360 0x8225b6e8
 {
 	for (int i = 0; i < INPUT_STREAM_COUNT; ++i)
 	{
+#ifdef _XBOX
+		if (m_InputStream[i] && m_InputStream[i]->m_device != INPUT_DEVICE_INVALID && m_InputStream[i]->m_bDevID != 0xFF)
+#else
 		if (m_InputStream[i] && m_InputStream[i]->m_device < INPUT_DEVICE_COUNT && m_InputStream[i]->m_bDevID != 0xFF)
+#endif
 		{
 			TInputDevice* pDevice = IEngine()->Input()->GetDevice(m_InputStream[i]->m_device, m_InputStream[i]->m_bDevID);
 			if (pDevice)
@@ -3409,8 +3413,6 @@ void TCommandManager::SetSaturationZone(void* pFloat) // FUNCTION: SHH 0x1011091
 	float SaturationZone = *static_cast<float*>(pFloat);
 	static_cast<TCommandManager*>(GetSingleton())->SetSaturationZone(SaturationZone);
 }
-
-
 void TCommandManager::SetDeadZone(void* pFloat) // FUNCTION: SHH 0x10110940 // FUNCTION: SHH360 0x8225b7e0
 {
 	if (!pFloat)
@@ -3420,8 +3422,6 @@ void TCommandManager::SetDeadZone(void* pFloat) // FUNCTION: SHH 0x10110940 // F
 	float DeadZone = *static_cast<float*>(pFloat);
 	static_cast<TCommandManager*>(GetSingleton())->SetDeadZone(DeadZone);
 }
-
-
 
 
 INSTANCE_IMPLEMENT(IToggleCharacterInputDisable, IEntity) // FUNCTION: SHH 0x10110970 // FUNCTION: SHH 0x10110980 // FUNCTION: SHH 0x10110990 // FUNCTION: SHH 0x101109a0 // FUNCTION: SHH 0x101109b0 // FUNCTION: SHH360 0x822582f8 // FUNCTION: SHH360 0x82258308 // FUNCTION: SHH360 0x82258318 // FUNCTION: SHH360 0x82258320 // FUNCTION: SHH360 0x82258330
@@ -3723,7 +3723,7 @@ template void TArray<TCommandConfigRecord>::Erase(TCommandConfigRecord*, TComman
 // FUNCTION: SHH 0x101136b0 ?IsTypeOf@IInstance@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x82259ff8
 // FUNCTION: SHH 0x10113730 ?IsTypeOf@TPropertyHandler@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x82259f30
 // FUNCTION: SHH 0x101137b0 ?IsTypeOf@TDataInterface@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x82259e60
-// FUNCTION: SHH 0x10113bf0 ??0TCommandFrame@@QAE@XZ // STUB: SHH360 0x82259188
+// FUNCTION: SHH 0x10113bf0 ??0TCommandFrame@@QAE@XZ // FUNCTION: SHH360 0x82259188
 
 
 
@@ -3793,7 +3793,7 @@ template void TArray<TCommandConfigRecord>::Erase(TCommandConfigRecord*, TComman
 // STUB: SHH360 0x82259038 ??$placement_new@UTCommandConfigRecord@@U1@@@YAPAUTCommandConfigRecord@@PAXABU0@@Z
 // FUNCTION: SHH360 0x82259070 ??GTVector@@QBA?AU0@ABU0@@Z
 // FUNCTION: SHH360 0x822590a8 ?GetRTTI@IObject@@SA?AUTTypeInfoPrim@@XZ
-// STUB: SHH360 0x82259108 ??0TCommandState@@QAA@XZ
+// FUNCTION: SHH360 0x82259108 ??0TCommandState@@QAA@XZ
 // FUNCTION: SHH360 0x822591a8 ?GetRTTI@TCommandManager@@SA?AUTTypeInfoPrim@@XZ
 // FUNCTION: SHH360 0x822591e0 ?GetRTTI@IToggleCharacterInputDisable@@SA?AUTTypeInfoPrim@@XZ
 // FUNCTION: SHH360 0x82259218 ?GetRTTI@ICharacter@@SA?AUTTypeInfoPrim@@XZ
@@ -3826,7 +3826,7 @@ template void TArray<TCommandConfigRecord>::Erase(TCommandConfigRecord*, TComman
 // FUNCTION: SHH360 0x8225a9c0 ??$MoveOpt@PAUTTypeInfoPrim@@PAU1@@detail@opt@@YAXPAUTTypeInfoPrim@@00U?$IsPODTag@$0A@@01@@Z
 // STUB: SHH360 0x8225aa10 ??$MoveOpt@PAUTCommandBinding@@PAU1@@detail@opt@@YAXPAUTCommandBinding@@00U?$IsPODTag@$0A@@01@@Z
 // STUB: SHH360 0x8225aa60 ??$MoveOpt@PAUTCommandConfigRecord@@PAU1@@detail@opt@@YAXPAUTCommandConfigRecord@@00U?$IsPODTag@$0A@@01@@Z
-// STUB: SHH360 0x8225ab10 ??0TCommandStateContainer@@QAA@XZ
+// FUNCTION: SHH360 0x8225ab10 ??0TCommandStateContainer@@QAA@XZ
 // STUB: SHH360 0x8225c0a0 ??$UninitializedCopy@PAUTCommandBinding@@PAU1@@opt@@YAXPAUTCommandBinding@@00@Z
 // STUB: SHH360 0x8225c208 ??$UninitializedCopy@PAUTCommandConfigRecord@@PAU1@@opt@@YAXPAUTCommandConfigRecord@@00@Z
 // STUB: SHH360 0x8225c2a8 ??$Move@PAUTCommandBinding@@PAU1@@opt@@YAXPAUTCommandBinding@@00@Z

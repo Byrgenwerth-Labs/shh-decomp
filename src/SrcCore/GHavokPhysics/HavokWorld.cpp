@@ -831,7 +831,7 @@ namespace physics { struct TSectorShape; }
 // FUNCTION: SHH 0x10fa5020 ??$ClearAndDelete@U?$TArray@PAUTSectorShape@physics@@@@@@YAXAAU?$TArray@PAUTSectorShape@physics@@@@@Z // FUNCTION: SHH360 0x829ccf48
 template void ClearAndDelete<TArray<physics::TSectorShape*> >(TArray<physics::TSectorShape*>&);
 
-// FUNCTION: SHH 0x10fa4230 ??C?$TResource@$$CBUTSectorCollisionData@physics@@@@QAEPBUTSectorCollisionData@physics@@XZ // STUB: SHH360 0x829cb978
+// FUNCTION: SHH 0x10fa4230 ??C?$TResource@$$CBUTSectorCollisionData@physics@@@@QAEPBUTSectorCollisionData@physics@@XZ // FUNCTION: SHH360 0x829cb978
 template const physics::TSectorCollisionData* TResource<const physics::TSectorCollisionData>::operator->();
 // FUNCTION: SHH 0x10fa46e0 ??0?$TArray@PAUTRigidBody@physics@@@@QAE@H@Z // FUNCTION: SHH360 0x829cde88
 template TArray<physics::TRigidBody*>::TArray(int);

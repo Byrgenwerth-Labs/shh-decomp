@@ -76,7 +76,7 @@ void TAISensorBaseStimulatable::Load() // FUNCTION: SHH 0x1068cd80 // FUNCTION: 
 
 
 
-bool TAISensorBaseStimulatable::UpdateSensor() // FUNCTION: SHH 0x1068cd90 // STUB: SHH360 0x82637790
+bool TAISensorBaseStimulatable::UpdateSensor() // FUNCTION: SHH 0x1068cd90 // FUNCTION: SHH360 0x82637790
 {
 
 
@@ -97,16 +97,16 @@ bool TAISensorBaseStimulatable::UpdateSensor() // FUNCTION: SHH 0x1068cd90 // ST
 
 	float fTime = TAITools::GetElapsedTime();
 
-
-
-
-
 	TAIWMFact* pFact = 0;
 	TAIWMFact** itFact = m_dReactionDelays.Begin();
 	while (itFact != m_dReactionDelays.End())
 	{
 		pFact = *itFact;
+#ifdef _XBOX
+		if (pFact->GetUpdateTime() <= fTime)
+#else
 		if (fTime >= pFact->GetUpdateTime())
+#endif
 		{
 			m_dReactionDelays.Erase(itFact, itFact + 1);
 			itFact = m_dReactionDelays.Begin();

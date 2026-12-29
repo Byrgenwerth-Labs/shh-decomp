@@ -707,14 +707,7 @@ void IMovieTrigger::SlayEd_Init() // FUNCTION: SHH 0x103760f0 // FUNCTION: SHH36
 
 
 
-
-
-
-
-
-
-
-void IMovieTrigger::Prop_Serialize() // FUNCTION: SHH 0x10376220 // STUB: SHH360 0x8241f448
+void IMovieTrigger::Prop_Serialize() // FUNCTION: SHH 0x10376220 // FUNCTION: SHH360 0x8241f448
 {
 	ITrigger::Prop_Serialize();
 	TScriptDef* pDef = GetClassScriptDef();
@@ -740,7 +733,15 @@ void IMovieTrigger::Prop_Serialize() // FUNCTION: SHH 0x10376220 // STUB: SHH360
 	pProperty = pDef->Prop_AddInstPtr("Trigger When Finished", m_pTriggerWhenFinished, 0);
 	pProperty->nSlayEdPropType = 2;
 	pProperty->SetHelpText("The object to trigger when the movie finishes.");
+#ifdef _XBOX
 	pProperty = pDef->Prop_AddGrpList_("Linked Meshes", m_dMovieMeshList, 256, 0, __FILE__, __LINE__);
+#else
+
+
+
+
+	pProperty = pDef->Prop_AddGrpList_("Linked Meshes", m_dMovieMeshList, 256, 0, __FILE__, __LINE__);
+#endif
 	pProperty->nSlayEdPropType = 2;
 	pProperty->SetHelpText("List of linked Meshes.");
 	pProperty = pDef->Prop_AddBool("Fade On Start", m_bFadeOnStart, 0)->SetHelpText("Set to true if you want to fade out of the game and back into this movie");
@@ -754,7 +755,6 @@ void IMovieTrigger::Prop_Serialize() // FUNCTION: SHH 0x10376220 // STUB: SHH360
 	pProperty = pDef->Prop_AddInt("Hold Fade Out Ticks", m_numHoldFadeOutTicks, 0, 0, INT_MAX)->SetHelpText("The number of frames to hold the solid color before fading back into the game (We use this to hide ugly frames that are needed to get the player and world back in order before we see the game again)");
 	pProperty = pDef->Prop_AddFlt("End Fade Out Time", m_endFadeOutTime, 0, -1e38f, 1e38f)->SetHelpText("Once the solid color is done being held, the time it takes to fade back into the game");
 }
-
 const char* IMovieTrigger::SlayEd_QueryDrawSpriteID() // FUNCTION: SHH 0x10376ac0 // FUNCTION: SHH360 0x8241a6b8
 {
 	return "movieplayer";

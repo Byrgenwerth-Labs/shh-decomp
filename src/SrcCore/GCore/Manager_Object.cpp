@@ -245,7 +245,7 @@ void TDebugRender::Render(IEntity* pEntity) // FUNCTION: SHH 0x1023e410 // FUNCT
 
 
 
-TManager_Object::TManager_Object(TGameStatus* pStatus) // FUNCTION: SHH 0x1023e420 // STUB: SHH360 0x8233b740
+TManager_Object::TManager_Object(TGameStatus* pStatus) // FUNCTION: SHH 0x1023e420 // FUNCTION: SHH360 0x8233b740
 	: TManager_Base(pStatus)
 {
 	m_pAllCallbackTimer = 0;

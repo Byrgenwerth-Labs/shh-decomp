@@ -3006,35 +3006,38 @@ TInteractiveConsoleDebugDisplay::~TInteractiveConsoleDebugDisplay() // FUNCTION:
 
 }
 
-void TInteractiveConsoleDebugDisplay::Show() // FUNCTION: SHH 0x1022e510 // STUB: SHH360 0x82331500
+void TInteractiveConsoleDebugDisplay::Show() // FUNCTION: SHH 0x1022e510 // FUNCTION: SHH360 0x82331500
 {
 
 	if (!m_pMainGroup)
 	{
 		CreateMainGroup(0);
 	}
-
 	if (!m_bInited)
 	{
 		m_bInited = Init();
 	}
-
 	if (!m_bInited)
 	{
-
 		delete m_pMainGroup;
 	}
-
+#ifdef _XBOX
+	if (m_bLockInput && m_playerInputStream != INPUT_STREAM_INVALID)
+#else
 	if (m_bLockInput && m_playerInputStream < INPUT_STREAM_COUNT)
+#endif
 	{
 		static_cast<TCommandManager*>(TCommandManager::GetSingleton())->LockInputStream(m_playerInputStream, true, true);
 		_UI::IUIManager::Instance()->SetManagerEnabled(false);
 	}
+#ifdef _XBOX
+	else if (m_bLockInput && m_playerInputStream == INPUT_STREAM_INVALID)
+#else
 	else if (m_bLockInput && m_playerInputStream >= INPUT_STREAM_COUNT)
+#endif
 	{
 		ErrorMessage(TString("PLAYER INPUT STREAM IS INVALID PLEASE TRY CLOSING AND REOPENING THE DEBUG WINDOW FOR INPUT TO FUNCTION CORRECTLY"), 180);
 	}
-
 	if (!m_pMainGroup->Init())
 	{
 		ErrorMessage(TString("MAIN GROUP INIT FALILED"), 180);
@@ -3042,12 +3045,13 @@ void TInteractiveConsoleDebugDisplay::Show() // FUNCTION: SHH 0x1022e510 // STUB
 		m_pMainGroup = 0;
 	}
 }
-
-
-void TInteractiveConsoleDebugDisplay::Hide() // FUNCTION: SHH 0x1022e6f0 // STUB: SHH360 0x82324240
+void TInteractiveConsoleDebugDisplay::Hide() // FUNCTION: SHH 0x1022e6f0 // FUNCTION: SHH360 0x82324240
 {
-
+#ifdef _XBOX
+	if (m_bLockInput && m_playerInputStream != INPUT_STREAM_INVALID)
+#else
 	if (m_bLockInput && m_playerInputStream < INPUT_STREAM_COUNT)
+#endif
 	{
 		static_cast<TCommandManager*>(TCommandManager::GetSingleton())->LockInputStream(m_playerInputStream, false, true);
 		_UI::IUIManager::Instance()->SetManagerEnabled(true);
@@ -3058,21 +3062,17 @@ const INPUT_STREAM DEFAULT_INPUT_STREAM = INPUT_STREAM_INVALID;
 #else
 const unsigned char DEFAULT_INPUT_STREAM = INPUT_STREAM_COUNT;
 #endif
-
 TInteractiveConsoleDebugDisplay::TInteractiveConsoleDebugDisplay() : m_pMainGroup(0), m_position(0.0f, 0.0f), m_maxNumberOfLines(54), 	  m_maxLineLength(INT_MAX), m_currentLine(0), m_align(DBGALIGN_LEFT), m_playerInputStream(DEFAULT_INPUT_STREAM), 	  m_bInited(false), m_bLockInput(false), m_bInputUsed(false), m_startScroll(0), 	  m_bGoToNextElement(false), m_bGoToPreviousElement(false), m_bDrawSameLine(false), 	  m_bIgnoreInput(false), m_bUseControllerInput(false), m_bDrawSecondaryTitle(true), 	  m_bDrawText(true), m_bDynamicResize(true) // FUNCTION: SHH 0x1022e740 // FUNCTION: SHH360 0x82331e38
 {
 	m_dErrorMessages.Clear();
 	m_dLines.Clear();
 	m_secondaryTitle.m_text.Set(" ");
 }
-
-
 bool TInteractiveConsoleDebugDisplay::DrawLine(const TString& text, const int indent, const TColor& color, bool bDrawSameLine) // FUNCTION: SHH 0x1022e920 // FUNCTION: SHH360 0x823332d0
 {
 	TI_C_D_D_LineEntry newEntry;
 	newEntry.m_text = text;
 	if (!m_bDrawSameLine || (m_bDrawSameLine && bDrawSameLine))
-
 		Indent(newEntry.m_text, indent);
 
 
@@ -3618,18 +3618,18 @@ template void TArray<TInteractiveConsoleDebugDisplay::TI_C_D_D_LineEntry>::Reset
 // FUNCTION: SHH 0x10238550 ??_G?$TArray@UTSkeletonBoneGroupsDebugInfo@@@@UAEPAXI@Z // FUNCTION: SHH360 0x823327f0
 // FUNCTION: SHH 0x10239ac0 ??_G?$TArray@UTBoneGroupDebugInfo@@@@UAEPAXI@Z
 // FUNCTION: SHH 0x10239dc0 ??_E?$TArray@UTBoneDebugInfo@@@@UAEPAXI@Z
-
-
-
-bool TI_C_D_D_CommandList::On(bool bInputUsed) // FUNCTION: SHH 0x10224fd0 // STUB: SHH360 0x82328a50
+bool TI_C_D_D_CommandList::On(bool bInputUsed) // FUNCTION: SHH 0x10224fd0 // FUNCTION: SHH360 0x82328a50
 {
 	if (HasInputBeenUsed() || (m_dCommands.Length() == 0 && m_dKeys.Length() == 0) || !m_bEnabled)
 		return false;
-
 	bool bResult = GetInputStreams().Length() > 0;
 	for (int i = GetInputStreams().Length() - 1; i >= 0; --i)
 	{
+#ifdef _XBOX
+		for (int j = m_dCommands.Length() - 1; j >= 0 && GetInputStreams()[i] != INPUT_STREAM_INVALID; --j)
+#else
 		for (int j = m_dCommands.Length() - 1; j >= 0 && GetInputStreams()[i] < INPUT_STREAM_COUNT; --j)
+#endif
 		{
 			if (static_cast<TCommandManager*>(TCommandManager::GetSingleton())->CommandWasOn(GetInputStreams()[i], m_dCommands[j], false, 0))
 			{
@@ -3661,20 +3661,21 @@ bool TI_C_D_D_CommandList::On(bool bInputUsed) // FUNCTION: SHH 0x10224fd0 // ST
 			bResult = false;
 		}
 	}
-
 	SetInputHasBeenUsed(bResult);
 	return bResult;
 }
-
-bool TI_C_D_D_CommandList::Held(bool bInputUsed) // FUNCTION: SHH 0x102252e0 // STUB: SHH360 0x82328e38
+bool TI_C_D_D_CommandList::Held(bool bInputUsed) // FUNCTION: SHH 0x102252e0 // FUNCTION: SHH360 0x82328e38
 {
 	if (HasInputBeenUsed() || (m_dCommands.Length() == 0 && m_dKeys.Length() == 0) || !m_bEnabled)
 		return false;
-
 	bool bResult = GetInputStreams().Length() > 0;
 	for (int i = GetInputStreams().Length() - 1; i >= 0; --i)
 	{
+#ifdef _XBOX
+		for (int j = m_dCommands.Length() - 1; j >= 0 && GetInputStreams()[i] != INPUT_STREAM_INVALID; --j)
+#else
 		for (int j = m_dCommands.Length() - 1; j >= 0 && GetInputStreams()[i] < INPUT_STREAM_COUNT; --j)
+#endif
 		{
 			if (static_cast<TCommandManager*>(TCommandManager::GetSingleton())->CommandOn(GetInputStreams()[i], m_dCommands[j], true, 1))
 			{
@@ -3698,7 +3699,6 @@ bool TI_C_D_D_CommandList::Held(bool bInputUsed) // FUNCTION: SHH 0x102252e0 // 
 			}
 		}
 	}
-
 	for (int k = m_dKeys.Length() - 1; k >= 0; --k)
 	{
 		if (IEngine()->Input()->DebugKeyState(m_dKeys[k]) == 2)

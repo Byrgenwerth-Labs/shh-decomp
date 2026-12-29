@@ -1074,3 +1074,4 @@ template bool TXMLPropertyArchiveHandler::XML_DeserializeText<TScriptBindSystem>
 
 // Inline and compiler-generated functions emitted in this object.
 // FUNCTION: SHH360 0x827e9230 ?IsExcluded@TSequence@scripting@@QBA_NXZ
+// FUNCTION: SHH360 0x827e9158 static ValidateName

@@ -120,7 +120,7 @@ TMemCategoryStats s_MemCategoryStats; // GLOBAL: SHH 0x11a651c8
 TMemCategoryNode* pMemList; // GLOBAL: SHH 0x11a651b8
 unsigned int g_memoryPeakAllocation; // GLOBAL: SHH 0x11a65188
 
-TMemCategoryStats::TMemCategoryStats() // FUNCTION: SHH 0x100fced0 // STUB: SHH360 0x82c47d00
+TMemCategoryStats::TMemCategoryStats() // FUNCTION: SHH 0x100fced0 // FUNCTION: SHH360 0x82c47d00
 {
 	pThreadMemStatList = 0;
 	TMemoryCategory* pCategory = dMemCategory_Buffer;
@@ -142,12 +142,12 @@ TMemCategoryStats::TMemCategoryStats() // FUNCTION: SHH 0x100fced0 // STUB: SHH3
 	nDeletes = 0;
 	nThreads = 0;
 	bTooManyThreads = false;
-
+#ifdef _XBOX
+	for (unsigned int i = sizeof(ThreadMemStats) / sizeof(ThreadMemStats[0]); i-- != 0; )
+#else
 	for (int i = sizeof(ThreadMemStats) / sizeof(ThreadMemStats[0]); i-- != 0; )
+#endif
 		ThreadMemStats[i].Init(pCategory);
-
-
-
 
 
 
@@ -163,20 +163,20 @@ TMemCategoryStats::TMemCategoryStats() // FUNCTION: SHH 0x100fced0 // STUB: SHH3
 
 
 
-
-
-
-void ThreadNotifyCallback(const TThreadInfo& info, eThreadManagerNotifyType type) // FUNCTION: SHH 0x100fcfe0 // STUB: SHH360 0x82c47e28
+void ThreadNotifyCallback(const TThreadInfo& info, eThreadManagerNotifyType type) // FUNCTION: SHH 0x100fcfe0 // FUNCTION: SHH360 0x82c47e28
 {
 	if (type == ThreadManager_NotifyThreadExit)
 	{
 		for (int i = 0; i < s_MemCategoryStats.nThreads; ++i)
 		{
+#ifdef _XBOX
+			if (s_MemCategoryStats.ThreadMemStats[i].ThreadId == info.m_threadId)
+#else
 			if (s_MemCategoryStats.ThreadMemStats[i].ThreadId == (int)info.m_threadId)
+#endif
 			{
 				for (int j = i; j < s_MemCategoryStats.nThreads - 1; ++j)
 					s_MemCategoryStats.ThreadMemStats[j] = s_MemCategoryStats.ThreadMemStats[j + 1];
-
 				s_MemCategoryStats.ThreadMemStats[s_MemCategoryStats.nThreads - 1].Init(s_MemCategoryStats.dMemCategory_Buffer);
 				--s_MemCategoryStats.nThreads;
 				s_MemCategoryStats.pThreadMemStatList = s_MemCategoryStats.ThreadMemStats;
@@ -479,10 +479,7 @@ void Mem_ForceMemoryCleanup(bool disableMemoryRelease) // FUNCTION: SHH 0x100fd9
 {
 	IStandard->base.GetPathList()->CleanUp();
 }
-
-
-
-void Mem_LogCategoryStack() // FUNCTION: SHH 0x100fd920 // STUB: SHH360 0x82c48aa0
+void Mem_LogCategoryStack() // FUNCTION: SHH 0x100fd920 // FUNCTION: SHH360 0x82c48aa0
 {
 	TCriticalSectionLocker lock(TCriticalSection::StdCriticalSection(STD_CRITSEC_MEMORYMANAGER));
 	char buffer[512];
@@ -494,7 +491,11 @@ void Mem_LogCategoryStack() // FUNCTION: SHH 0x100fd920 // STUB: SHH360 0x82c48a
 			TErrorString message(buffer);
 			Log(message);
 		}
+#ifdef _XBOX
+		for (unsigned int i = pThread->nMemCategoryStack; i != 0; )
+#else
 		for (int i = pThread->nMemCategoryStack; i != 0; )
+#endif
 			Log(TErrorString("  %s", pThread->MemCategoryStack[--i]->pName));
 		{
 			sprintf(buffer, "END CATEGORY STACK, Thread #%d (Id:0x%x)", pThread->ThreadIndex, pThread->ThreadId);
@@ -506,7 +507,6 @@ void Mem_LogCategoryStack() // FUNCTION: SHH 0x100fd920 // STUB: SHH360 0x82c48a
 }void Mem_SetArtificialCategory(const char* pBuffer, const char* pDisplayMessage, TMemoryGroup group, unsigned int currentByteTotal, int allocCount) // FUNCTION: SHH 0x100fdbe0 // STUB: SHH360 0x82c48c38
 {
 	TCriticalSectionLocker lock(TCriticalSection::StdCriticalSection(STD_CRITSEC_MEMORYMANAGER));
-
 	TMemoryCategory* pCategory;
 	for (pCategory = s_MemCategoryStats.dMemCategory_Buffer; pCategory; pCategory = pCategory->pNext)
 	{
@@ -609,7 +609,7 @@ TMemoryGroup Mem_GetCategory() // FUNCTION: SHH 0x100fe060 // FUNCTION: SHH360 0
 		return pThread->pMemCategoryCur->group;
 	return MEMORYGROUP_UNCATEGORIZED;
 }
-void Mem_PushCategory(const char* pBuffer, TMemoryGroup group) // FUNCTION: SHH 0x100fe090 // STUB: SHH360 0x82c49010
+void Mem_PushCategory(const char* pBuffer, TMemoryGroup group) // FUNCTION: SHH 0x100fe090 // FUNCTION: SHH360 0x82c49010
 {
 	TThreadMemCategoryStat* pThreadStats = GetThreadMemCategoryStatsPtr();
 	if (!pThreadStats || pThreadStats->currentCategoryLocked > 0)
@@ -624,19 +624,19 @@ void Mem_PushCategory(const char* pBuffer, TMemoryGroup group) // FUNCTION: SHH 
 
 
 
-
-
-
+#ifdef _XBOX
+		ASSERTMSG(0, TErrorString("Thread %d: Memory category stack overflow by %s", pThreadStats->ThreadIndex, pBuffer));
+#else
 
 
 
 
 
 		ASSERTMSG(0, TErrorString("Thread %d: Memory category stack overflow by %s", pThreadStats->ThreadIndex, pBuffer));
+#endif
 		++pThreadStats->currentCategoryLocked;
 		return;
 	}
-
 	pThreadStats->MemCategoryStack[pThreadStats->nMemCategoryStack++] = pThreadStats->pMemCategoryCur;
 	pThreadStats->pMemCategoryCur = Mem_FindAMemoryCategory(pBuffer, group);
 	if (group >= MEMORYGROUP_PROGRAMMING)
@@ -1276,23 +1276,23 @@ void Mem_QueryAllocations(unsigned int* pNews, unsigned int* pDeletes) // FUNCTI
 	*pDeletes = s_MemCategoryStats.nDeletes;
 }
 
-
-bool G_GetMemoryStack(const char** dDesc, int& count, int maxCount) // FUNCTION: SHH 0x100fe850 // STUB: SHH360 0x82c49710
+bool G_GetMemoryStack(const char** dDesc, int& count, int maxCount) // FUNCTION: SHH 0x100fe850 // FUNCTION: SHH360 0x82c49710
 {
 	TThreadMemCategoryStat* pThread = GetThreadMemCategoryStatsPtr();
 	count = 0;
 	if (!pThread->pMemCategoryCur)
 		return false;
-
+#ifdef _XBOX
+	for (unsigned int i = pThread->nMemCategoryStack; i != 0; )
+#else
 	for (int i = pThread->nMemCategoryStack; i != 0; )
+#endif
 	{
 		dDesc[count++] = pThread->MemCategoryStack[--i]->pName;
 		if (count >= maxCount)
 			break;
 	}
-
 	return true;
-
 
 
 

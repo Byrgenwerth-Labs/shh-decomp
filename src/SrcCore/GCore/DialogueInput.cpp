@@ -262,7 +262,7 @@ ICharacter* TDialogueEngine::GetTalkToCharacter(ICharacter* player) // FUNCTION:
 
 
 
-void TDialogueEngine::DialogueInputTick(float deltaTime) // FUNCTION: SHH 0x10145990 // STUB: SHH360 0x82288200
+void TDialogueEngine::DialogueInputTick(float deltaTime) // FUNCTION: SHH 0x10145990 // FUNCTION: SHH360 0x82288200
 {
 	if (!m_bEnabled)
 		return;
@@ -275,21 +275,21 @@ void TDialogueEngine::DialogueInputTick(float deltaTime) // FUNCTION: SHH 0x1014
 	ILevelProperties* pLevel = ILevelProperties::GetGlobalInstance();
 	if (pLevel)
 		bNoActionLevel = pLevel->m_noActionLevel;
-
 	if (bNoActionLevel && static_cast<ILetterBox*>(ILetterBox::GetSingleton())->IsClosed())
 	{
 		if (static_cast<ICinematicsManager*>(ICinematicsManager::GetSingleton())->DoesUserWantToSkip())
 			SkipDialog(true);
 		return;
 	}
-
+#ifdef _XBOX
+	gbUse = static_cast<TCommandManager*>(TCommandManager::GetSingleton())->CommandOn(static_cast<INPUT_STREAM>(TGO::GetPlayer()->QueryInputStreamId()), static_cast<COMMAND>(9), true, 0);
+#else
 	gbUse = static_cast<TCommandManager*>(TCommandManager::GetSingleton())->CommandOn(TGO::GetPlayer()->QueryInputStreamId(), 9, true, 0);
+#endif
 	gbBlockTTP = false;
-
 	dQueryTalkerList.Clear();
 	dQueryObjectList.Clear();
 	L_GetSortedTalkerList(gPlayer, dQueryObjectList, dQueryTalkerList);
-
 	float time = GetDialogueTime(false);
 
 	for (int i = 0; i < dQueryTalkerList.Length(); i++)

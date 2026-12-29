@@ -230,9 +230,16 @@ public:
 	unsigned int GetNumActionRecords() { return m_dActionRecords.Length(); }
 	unsigned int GetNumStimulusRecords() { return m_dStimulusRecords.Length(); }
 	unsigned int GetNumSensorRecords() { return m_dSensorRecords.Length(); }
+#ifdef _XBOX
+	// R36: The three getters below all read the sensor count.
+	unsigned int GetNumActionSetRecords() { return m_dSensorRecords.Length(); }
+	unsigned int GetNumGoalSetRecords() { return m_dSensorRecords.Length(); }
+	unsigned int GetNumGoalRecords() { return m_dSensorRecords.Length(); }
+#else
 	unsigned int GetNumActionSetRecords() { return m_dActionSetRecords.Length(); }
 	unsigned int GetNumGoalSetRecords() { return m_dGoalSetRecords.Length(); }
 	unsigned int GetNumGoalRecords() { return m_dGoalRecords.Length(); }
+#endif
 	unsigned int GetNumAttributeSetRecords() { return m_dAttributeSetRecords.Length(); }
 	unsigned int GetNumActivitySetRecords() { return m_dActivitySetRecords.Length(); }
 	unsigned int GetNumActivityRecords() { return m_dActivityRecords.Length(); }
@@ -280,27 +287,22 @@ public:
 	struct TAIXMLAttributeSetListCore : public TAIXMLAttributeSetListBase<TAIDB_AttributeSetRecord>
 	{
 	};
-
 protected:
 	template <class T>
 	static bool DeserializeRecords(const char* szFilename, const char* szDirName, const char* szRootName, T& xmlData);
 };
-
 inline void TAIDB_ConstantsRecord::TDBInterestPointType::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x106539b0 // The compiler-generated special member still differs from retail. // FUNCTION: SHH360 0x8279e1c8
 {
 	f.XML_Attr("Type", typeName);
 }
-
 inline void TAIDB_ConstantsRecord::TDBAggressionLevel::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10653fc0 // The compiler-generated special member still differs from retail. // FUNCTION: SHH360 0x8279e1e0
 {
 	f.XML_Attr("Name", aggressionLevelName);
 }
-
 inline TAIDB_ActivitySetRecord::TAIDB_ActivitySetRecord(TAIXMLActivitySet& data) // FUNCTION: SHH 0x106303d0 // FUNCTION: SHH360 0x826009f0
 {
 	InitFromXmlData(data);
 }
-
 inline TAIDB_ActionRecord::TAIDB_ActionRecord(TAIXMLAction& data) // FUNCTION: SHH 0x10630b70 // Verify the string-to-enum call arguments and frame. // FUNCTION: SHH360 0x82604bb0
 {
 	eActionType = TAITools::ActionNameToEnum(*data.typeName);
@@ -319,7 +321,6 @@ inline TAIDB_ActionRecord::TAIDB_ActionRecord(TAIXMLAction& data) // FUNCTION: S
 	bRequired = data.bRequired;
 	m_dCustomFields = data.m_dCustomFields;
 }
-
 inline TAIDB_StimulusRecord::TAIDB_StimulusRecord(TAIXMLStimulusType& data) // FUNCTION: SHH 0x10630da0 // Verify the string-to-enum call arguments and frame. // FUNCTION: SHH360 0x82604cf8
 {
 	eStimulusType = TAITools::StimulusNameToEnum(*data.stimulusName);
@@ -341,7 +342,6 @@ inline TAIDB_StimulusRecord::TAIDB_StimulusRecord(TAIXMLStimulusType& data) // F
 	bRequireSourceIsSelf = data.bRequireSourceIsSelf;
 	m_dCustomFields = data.m_dCustomFields;
 }
-
 inline TAIDB_SensorRecord::TAIDB_SensorRecord(TAIXMLSensor& data) // FUNCTION: SHH 0x10630fa0 // FUNCTION: SHH360 0x82604e28
 {
 	eSensorType = TAITools::SensorTypeNameToEnum(*data.sensorType);
