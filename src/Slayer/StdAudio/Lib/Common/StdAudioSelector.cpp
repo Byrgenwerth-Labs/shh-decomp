@@ -29,7 +29,7 @@ static const char* sg_SelTypeNames[] = { "Random", "RandomNoRepeat", "Sequential
 
 
 
-StdAudio::StdAudioSelector::StdAudioSelector() // FUNCTION: SHH 0x10c5ce80 // STUB: SHH360 0x82bd73e8
+StdAudio::StdAudioSelector::StdAudioSelector() // FUNCTION: SHH 0x10c5ce80 // FUNCTION: SHH360 0x82bd73e8
 {
 	m_Type = SA_ITEM_SELECTOR;
 	m_nLastSelection = -1;
@@ -42,7 +42,7 @@ StdAudio::StdAudioSelector::~StdAudioSelector() // FUNCTION: SHH 0x10c5ced0 // F
 
 }
 
-void StdAudio::StdAudioSelector::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10c5cef0 // The existing XML_Attr dispatch expands differently from the retail stream helpers. // STUB: SHH360 0x82bd7920
+void StdAudio::StdAudioSelector::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10c5cef0 // The existing XML_Attr dispatch expands differently from the retail stream helpers. // FUNCTION: SHH360 0x82bd7920
 {
 	StdAudioGroup::XML_Serialize(f);
 	f.XML_Attr("LastSelection", m_nLastSelection);
@@ -50,7 +50,7 @@ void StdAudio::StdAudioSelector::XML_Serialize(TXMLPropertyFormatter& f) // FUNC
 }
 
 
-void StdAudio::StdAudioSelector::SerializeProperties(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10c5cf40 // STUB: SHH360 0x82bd7988
+void StdAudio::StdAudioSelector::SerializeProperties(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10c5cf40 // FUNCTION: SHH360 0x82bd7988
 {
 	bool bReadOrBinary = f.XML_IsReading() || f.XML_IsBinary();
 	if (bReadOrBinary || m_SelType != SelType_RandomNoRepeat)
@@ -60,14 +60,14 @@ void StdAudio::StdAudioSelector::SerializeProperties(TXMLPropertyFormatter& f) /
 
 
 
-long StdAudio::StdAudioSelector::SetProperties(const char* pProperties) // FUNCTION: SHH 0x10c5cfe0 // STUB: SHH360 0x82bd7468
+long StdAudio::StdAudioSelector::SetProperties(const char* pProperties) // FUNCTION: SHH 0x10c5cfe0 // FUNCTION: SHH360 0x82bd7468
 {
 	m_SelType = *reinterpret_cast<const SelectionType*>(pProperties);
 	return sizeof(SelectionType);
 
 }
 
-long StdAudio::StdAudioSelector::GetProperties(char* pProperties, bool bSwapEndian) const // FUNCTION: SHH 0x10c5d000 // STUB: SHH360 0x82bd7480
+long StdAudio::StdAudioSelector::GetProperties(char* pProperties, bool bSwapEndian) const // FUNCTION: SHH 0x10c5d000 // FUNCTION: SHH360 0x82bd7480
 {
 
 	SelectionType* pSelection = reinterpret_cast<SelectionType*>(pProperties);
@@ -86,7 +86,7 @@ const char* const* StdAudio::StdAudioSelector::GetSelectionTypeNames() // FUNCTI
 
 
 
-StdAudio::SA_ERROR StdAudio::StdAudioSelector::EnqueueEvent(StdAudio::StdAudioEvent& theEvent) // FUNCTION: SHH 0x10c5d080 // STUB: SHH360 0x82bd7788
+StdAudio::SA_ERROR StdAudio::StdAudioSelector::EnqueueEvent(StdAudio::StdAudioEvent& theEvent) // FUNCTION: SHH 0x10c5d080 // FUNCTION: SHH360 0x82bd7788
 {
 	int id;
 	int nSelection;
@@ -151,7 +151,7 @@ StdAudio::SA_ERROR StdAudio::StdAudioSelector::EnqueueEvent(StdAudio::StdAudioEv
 
 
 
-StdAudio::SA_ERROR StdAudio::StdAudioSelector::StopAllExcept(int exceptId) // FUNCTION: SHH 0x10c5d1c0 // STUB: SHH360 0x82bd74d0
+StdAudio::SA_ERROR StdAudio::StdAudioSelector::StopAllExcept(int exceptId) // FUNCTION: SHH 0x10c5d1c0 // FUNCTION: SHH360 0x82bd74d0
 {
 	StdAudioEvent* pNewEvent = m_pContext->GetFreeEvent();
 	if (IsError(pNewEvent))
@@ -183,17 +183,17 @@ StdAudio::SA_ERROR StdAudio::StdAudioSelector::Detach() // FUNCTION: SHH 0x10c5d
 }
 
 
-void StdAudio::StdAudioSelector::SetSelectionType(StdAudio::StdAudioSelector::SelectionType SelType) // FUNCTION: SHH 0x10c5d250 // STUB: SHH360 0x82bd7550
+void StdAudio::StdAudioSelector::SetSelectionType(StdAudio::StdAudioSelector::SelectionType SelType) // FUNCTION: SHH 0x10c5d250 // FUNCTION: SHH360 0x82bd7550
 {
 	m_SelType = SelType;
 }
 
-StdAudio::StdAudioSelector::SelectionType StdAudio::StdAudioSelector::GetSelectionType() const // FUNCTION: SHH 0x10c5d270 // STUB: SHH360 0x82bd7558
+StdAudio::StdAudioSelector::SelectionType StdAudio::StdAudioSelector::GetSelectionType() const // FUNCTION: SHH 0x10c5d270 // FUNCTION: SHH360 0x82bd7558
 {
 	return m_SelType;
 }
 
-int StdAudio::StdAudioSelector::Select() // FUNCTION: SHH 0x10c5d290 // STUB: SHH360 0x82bd7768
+int StdAudio::StdAudioSelector::Select() // FUNCTION: SHH 0x10c5d290 // FUNCTION: SHH360 0x82bd7768
 {
 	switch (m_SelType)
 	{
@@ -220,7 +220,7 @@ int StdAudio::StdAudioSelector::SelectRandom() // FUNCTION: SHH 0x10c5d2d0 // FU
 
 }
 
-int StdAudio::StdAudioSelector::SelectRandomNoRepeat() // FUNCTION: SHH 0x10c5d320 // STUB: SHH360 0x82bd76d0
+int StdAudio::StdAudioSelector::SelectRandomNoRepeat() // FUNCTION: SHH 0x10c5d320 // FUNCTION: SHH360 0x82bd76d0
 {
 	unsigned int nLength = LengthLockless();
 	if (nLength > 0)
@@ -237,7 +237,7 @@ int StdAudio::StdAudioSelector::SelectRandomNoRepeat() // FUNCTION: SHH 0x10c5d3
 
 }
 
-int StdAudio::StdAudioSelector::SelectSequential() // FUNCTION: SHH 0x10c5d370 // STUB: SHH360 0x82bd7560
+int StdAudio::StdAudioSelector::SelectSequential() // FUNCTION: SHH 0x10c5d370 // FUNCTION: SHH360 0x82bd7560
 {
 	unsigned int nLength = LengthLockless();
 	if (nLength > 0)
@@ -257,3 +257,6 @@ int StdAudio::StdAudioSelector::SelectSequential() // FUNCTION: SHH 0x10c5d370 /
 
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x10c5d6a0 ??_EStdAudioSelector@StdAudio@@UAEPAXI@Z // FUNCTION: SHH360 0x82bd7600
+
+// Xbox 360 inline and compiler-generated functions.
+// FUNCTION: SHH360 0x82bd75c8 ?RandomUnsignedInt@StdAudioMath@StdAudio@@SAII@Z

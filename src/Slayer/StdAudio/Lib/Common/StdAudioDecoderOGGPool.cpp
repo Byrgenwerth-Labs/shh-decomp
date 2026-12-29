@@ -35,7 +35,7 @@ StdAudio::SA_ERROR StdAudioPoolSet(TTrivialMemoryPool* pCurrentPool) // FUNCTION
 }
 
 
-StdAudio::SA_ERROR StdAudioPoolCheck() // FUNCTION: SHH 0x10c35470 // STUB: SHH360 0x82bbc2a0
+StdAudio::SA_ERROR StdAudioPoolCheck() // FUNCTION: SHH 0x10c35470 // FUNCTION: SHH360 0x82bbc2a0
 {
 	if (!s_pCurrentPool)
 	{	STDAUDIO_DEBUG("No current pool set");

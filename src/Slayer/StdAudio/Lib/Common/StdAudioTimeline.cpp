@@ -26,7 +26,7 @@ const double s_UnknownTime = -1.0;
 
 
 
-StdAudio::StdAudioTimeline::StdAudioTimeline() // FUNCTION: SHH 0x10c628e0 // STUB: SHH360 0x82bda870
+StdAudio::StdAudioTimeline::StdAudioTimeline() // FUNCTION: SHH 0x10c628e0 // FUNCTION: SHH360 0x82bda870
 {
 	m_pgNowPlaying = 0;
 	m_nPlayRefCount = 0;
@@ -48,14 +48,14 @@ bool StdAudio::StdAudioTimeline::DoesProduceSound() // FUNCTION: SHH 0x10c62980 
 	return true;
 }
 
-void StdAudio::StdAudioTimeline::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10c62990 // STUB: SHH360 0x82bdb450
+void StdAudio::StdAudioTimeline::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10c62990 // FUNCTION: SHH360 0x82bdb450
 {
 	StdAudioGroup::XML_Serialize(f);
 	f.XML_Attr("ParentID", reinterpret_cast<unsigned int&>(m_idParent));
 	f.XML_Attr("Fermata", m_bFermata);
 }
 
-double StdAudio::StdAudioTimeline::GetOffset() // FUNCTION: SHH 0x10c629e0 // STUB: SHH360 0x82bda908
+double StdAudio::StdAudioTimeline::GetOffset() // FUNCTION: SHH 0x10c629e0 // FUNCTION: SHH360 0x82bda908
 {
 	if (!m_pFavoriteChild)
 		return s_UnknownTime;
@@ -63,7 +63,7 @@ double StdAudio::StdAudioTimeline::GetOffset() // FUNCTION: SHH 0x10c629e0 // ST
 	return m_pFavoriteChild->GetOffset();
 }
 
-double StdAudio::StdAudioTimeline::GetLength() // FUNCTION: SHH 0x10c62a20 // STUB: SHH360 0x82bda938
+double StdAudio::StdAudioTimeline::GetLength() // FUNCTION: SHH 0x10c62a20 // FUNCTION: SHH360 0x82bda938
 {
 	if (!m_pFavoriteChild)
 		return s_UnknownTime;
@@ -71,7 +71,7 @@ double StdAudio::StdAudioTimeline::GetLength() // FUNCTION: SHH 0x10c62a20 // ST
 	return m_pFavoriteChild->GetLength();
 }
 
-bool StdAudio::StdAudioTimeline::IsPlaying() // FUNCTION: SHH 0x10c62a60 // STUB: SHH360 0x82bda968
+bool StdAudio::StdAudioTimeline::IsPlaying() // FUNCTION: SHH 0x10c62a60 // FUNCTION: SHH360 0x82bda968
 {
 	if (!m_pFavoriteChild)
 		return false;
@@ -79,7 +79,7 @@ bool StdAudio::StdAudioTimeline::IsPlaying() // FUNCTION: SHH 0x10c62a60 // STUB
 	return m_pFavoriteChild->IsPlaying();
 }
 
-bool StdAudio::StdAudioTimeline::IsPrerolling() // FUNCTION: SHH 0x10c62a90 // STUB: SHH360 0x82bda990
+bool StdAudio::StdAudioTimeline::IsPrerolling() // FUNCTION: SHH 0x10c62a90 // FUNCTION: SHH360 0x82bda990
 {
 	if (!m_pFavoriteChild)
 		return false;
@@ -87,7 +87,7 @@ bool StdAudio::StdAudioTimeline::IsPrerolling() // FUNCTION: SHH 0x10c62a90 // S
 	return m_pFavoriteChild->IsPrerolling();
 }
 
-bool StdAudio::StdAudioTimeline::IsPaused() // FUNCTION: SHH 0x10c62ac0 // STUB: SHH360 0x82bda9b8
+bool StdAudio::StdAudioTimeline::IsPaused() // FUNCTION: SHH 0x10c62ac0 // FUNCTION: SHH360 0x82bda9b8
 {
 	if (!m_pFavoriteChild)
 		return false;
@@ -95,7 +95,7 @@ bool StdAudio::StdAudioTimeline::IsPaused() // FUNCTION: SHH 0x10c62ac0 // STUB:
 	return m_pFavoriteChild->IsPaused();
 }
 
-bool StdAudio::StdAudioTimeline::IsStopped() // FUNCTION: SHH 0x10c62af0 // STUB: SHH360 0x82bda9e0
+bool StdAudio::StdAudioTimeline::IsStopped() // FUNCTION: SHH 0x10c62af0 // FUNCTION: SHH360 0x82bda9e0
 {
 	if (HasEventsPending())
 		return false;
@@ -110,7 +110,7 @@ bool StdAudio::StdAudioTimeline::IsStopped() // FUNCTION: SHH 0x10c62af0 // STUB
 
 }
 
-bool StdAudio::StdAudioTimeline::SetFermata(bool bFermata) // FUNCTION: SHH 0x10c62b40 // STUB: SHH360 0x82bdaa68
+bool StdAudio::StdAudioTimeline::SetFermata(bool bFermata) // FUNCTION: SHH 0x10c62b40 // FUNCTION: SHH360 0x82bdaa68
 {
 	m_bFermata = bFermata;
 	return bFermata;
@@ -122,7 +122,7 @@ StdAudio::SA_ERROR StdAudio::StdAudioTimeline::Attach() // FUNCTION: SHH 0x10c62
 	return StdAudioGroup::Attach();
 }
 
-StdAudio::SA_ERROR StdAudio::StdAudioTimeline::Detach() // FUNCTION: SHH 0x10c62b80 // STUB: SHH360 0x82bdaa80
+StdAudio::SA_ERROR StdAudio::StdAudioTimeline::Detach() // FUNCTION: SHH 0x10c62b80 // FUNCTION: SHH360 0x82bdaa80
 {
 	m_pFavoriteChild = 0;
 	return StdAudioGroup::Detach();
@@ -133,7 +133,7 @@ StdAudio::SA_ERROR StdAudio::StdAudioTimeline::Detach() // FUNCTION: SHH 0x10c62
 
 
 
-StdAudio::SA_ERROR StdAudio::StdAudioTimeline::EnqueueEvent(StdAudio::StdAudioEvent& theEvent) // FUNCTION: SHH 0x10c62bc0 // STUB: SHH360 0x82bdaa98
+StdAudio::SA_ERROR StdAudio::StdAudioTimeline::EnqueueEvent(StdAudio::StdAudioEvent& theEvent) // FUNCTION: SHH 0x10c62bc0 // FUNCTION: SHH360 0x82bdaa98
 {
 	SA_ERROR result = EnqueueEventToChildren(theEvent);
 	if (IsError(result))
@@ -152,7 +152,7 @@ StdAudio::SA_ERROR StdAudio::StdAudioTimeline::EnqueueEvent(StdAudio::StdAudioEv
 
 
 
-StdAudio::SA_ERROR StdAudio::StdAudioTimeline::EnqueueEventToChildren(StdAudio::StdAudioEvent& theEvent) // FUNCTION: SHH 0x10c62c10 // STUB: SHH360 0x82bdb0a0
+StdAudio::SA_ERROR StdAudio::StdAudioTimeline::EnqueueEventToChildren(StdAudio::StdAudioEvent& theEvent) // FUNCTION: SHH 0x10c62c10 // FUNCTION: SHH360 0x82bdb0a0
 {
 	if (!m_bIsAttached)
 	{
@@ -231,16 +231,16 @@ StdAudio::SA_ERROR StdAudio::StdAudioTimeline::EnqueueEventToChildren(StdAudio::
 
 
 
-StdAudio::SA_ERROR StdAudio::StdAudioTimeline::SetParent(StdAudio::StdAudioProcess* pParent) // FUNCTION: SHH 0x10c62e10 // STUB: SHH360 0x82bdaaf0
+StdAudio::SA_ERROR StdAudio::StdAudioTimeline::SetParent(StdAudio::StdAudioProcess* pParent) // FUNCTION: SHH 0x10c62e10 // FUNCTION: SHH360 0x82bdaaf0
 {
 	m_pParent = static_cast<StdAudioTimeline*>(pParent);
 	return SA_ERROR_OK;
 }
-StdAudio::StdAudioProcess* StdAudio::StdAudioTimeline::GetParent() // FUNCTION: SHH 0x10c62e30 // STUB: SHH360 0x82bdab00
+StdAudio::StdAudioProcess* StdAudio::StdAudioTimeline::GetParent() // FUNCTION: SHH 0x10c62e30 // FUNCTION: SHH360 0x82bdab00
 {
 	return m_pParent;
 }
-StdAudio::SA_ERROR StdAudio::StdAudioTimeline::ProcessEvent(StdAudio::StdAudioEvent* pCurrentEvent) // FUNCTION: SHH 0x10c62e50 // STUB: SHH360 0x82bdab08
+StdAudio::SA_ERROR StdAudio::StdAudioTimeline::ProcessEvent(StdAudio::StdAudioEvent* pCurrentEvent) // FUNCTION: SHH 0x10c62e50 // FUNCTION: SHH360 0x82bdab08
 {
 	switch (pCurrentEvent->m_EventType)
 	{
@@ -257,7 +257,7 @@ StdAudio::SA_ERROR StdAudio::StdAudioTimeline::ProcessEvent(StdAudio::StdAudioEv
 	}
 	return StdAudioProcess::ProcessEvent(pCurrentEvent);
 }
-StdAudio::SA_ERROR StdAudio::StdAudioTimeline::InsertToPlaylist(int id, StdAudio::StdAudioProcess* pProcess) // FUNCTION: SHH 0x10c62ef0 // STUB: SHH360 0x82bdabb0
+StdAudio::SA_ERROR StdAudio::StdAudioTimeline::InsertToPlaylist(int id, StdAudio::StdAudioProcess* pProcess) // FUNCTION: SHH 0x10c62ef0 // FUNCTION: SHH360 0x82bdabb0
 {
 	SA_ERROR eResult;
 	{
@@ -324,7 +324,7 @@ StdAudio::SA_ERROR StdAudio::StdAudioTimeline::InsertToPlaylist(int id, StdAudio
 
 
 
-StdAudio::SA_ERROR StdAudio::StdAudioTimeline::StopAllExcept(int exceptId) // FUNCTION: SHH 0x10c63140 // STUB: SHH360 0x82bdb2a8
+StdAudio::SA_ERROR StdAudio::StdAudioTimeline::StopAllExcept(int exceptId) // FUNCTION: SHH 0x10c63140 // FUNCTION: SHH360 0x82bdb2a8
 {
 	int id;
 	StdAudioEvent* pEvent;
@@ -382,7 +382,7 @@ StdAudio::SA_ERROR StdAudio::StdAudioTimeline::StopAllExcept(int exceptId) // FU
 
 
 
-StdAudio::SA_ERROR StdAudio::StdAudioTimeline::RemoveFromPlaylist(int id, StdAudio::StdAudioProcess* pProcess) // FUNCTION: SHH 0x10c63300 // STUB: SHH360 0x82bdadc0
+StdAudio::SA_ERROR StdAudio::StdAudioTimeline::RemoveFromPlaylist(int id, StdAudio::StdAudioProcess* pProcess) // FUNCTION: SHH 0x10c63300 // FUNCTION: SHH360 0x82bdadc0
 {
 	SA_ERROR eResult;
 	if (!m_pgNowPlaying)
@@ -451,19 +451,19 @@ StdAudio::SA_ERROR StdAudio::StdAudioTimeline::RemoveFromPlaylist(int id, StdAud
 
 
 
-StdAudio::SA_ERROR StdAudio::StdAudioTimeline::SetCompletionCallback(StdAudio::SA_ERROR (*pfCompletionCallback)(StdAudio::StdAudioTimeline*)) // FUNCTION: SHH 0x10c634c0 // STUB: SHH360 0x82bdaf70
+StdAudio::SA_ERROR StdAudio::StdAudioTimeline::SetCompletionCallback(StdAudio::SA_ERROR (*pfCompletionCallback)(StdAudio::StdAudioTimeline*)) // FUNCTION: SHH 0x10c634c0 // FUNCTION: SHH360 0x82bdaf70
 {
 	m_pfCompletionCallback = pfCompletionCallback;
 	return SA_ERROR_OK;
 
 }
 
-StdAudio::SA_ERROR (*StdAudio::StdAudioTimeline::GetCompletionCallback())(StdAudio::StdAudioTimeline*) // FUNCTION: SHH 0x10c634e0 // STUB: SHH360 0x82bdaf80
+StdAudio::SA_ERROR (*StdAudio::StdAudioTimeline::GetCompletionCallback())(StdAudio::StdAudioTimeline*) // FUNCTION: SHH 0x10c634e0 // FUNCTION: SHH360 0x82bdaf80
 {
 	return m_pfCompletionCallback;
 }
 
-void StdAudio::StdAudioTimeline::GetPlayingCues(StdAudio::StdAudioArray<StdAudio::StdAudioCue *>& cueList) // FUNCTION: SHH 0x10c63500 // STUB: SHH360 0x82bdaf88
+void StdAudio::StdAudioTimeline::GetPlayingCues(StdAudio::StdAudioArray<StdAudio::StdAudioCue *>& cueList) // FUNCTION: SHH 0x10c63500 // FUNCTION: SHH360 0x82bdaf88
 {
 	if (!m_pgNowPlaying)
 		return;
@@ -489,12 +489,12 @@ void StdAudio::StdAudioTimeline::GetPlayingCues(StdAudio::StdAudioArray<StdAudio
 
 
 
-
-
-
 }
-
+#ifdef _XBOX
+void StdAudio::StdAudioTimeline::DeleteDependents() // FUNCTION: SHH360 0x82bdaa90
+#else
 StdAudio::SA_ERROR StdAudio::StdAudioTimeline::DeleteDependents() // FUNCTION: SHH 0x10c62ba0
+#endif
 {
 	return StdAudioGroup::DeleteDependents();
 }

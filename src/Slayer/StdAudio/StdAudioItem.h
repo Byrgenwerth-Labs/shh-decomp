@@ -54,18 +54,22 @@ enum SA_ITEM_TYPE
 struct StdAudioItem : public StdAudioObject
 {
 	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x10c31010 // FUNCTION: SHH360 0x82bb8ba0
-	static const char* XML_GetName() { return "StdAudioItem"; }
+	static const char* XML_GetName() { return "StdAudioItem"; } // FUNCTION: SHH360 0x82bad0f8
 	StdAudioItem();
 	virtual ~StdAudioItem();
 	virtual int MoveToContext(StdAudioContext& context, THashMulti<int>& idHash);
 	virtual SA_ERROR CreatePossessions();
 	virtual bool PossessionsExist();
+#ifdef _XBOX
+	virtual void DeleteDependents();
+#else
 	virtual SA_ERROR DeleteDependents();
 	virtual unsigned int CalculateChecksum();
 	virtual SA_ERROR UpdateChecksum();
 	virtual SA_ERROR VerifyChecksum();
 	unsigned int m_Checksum; // PC checksum stored by UpdateChecksum.
 	StdAudioLock m_Lock;
+#endif
 	int m_Id;
 	unsigned short m_Size;
 	SA_ITEM_TYPE m_Type;
@@ -74,13 +78,20 @@ struct StdAudioItem : public StdAudioObject
 	SA_ERROR SetPriority(unsigned int nPriority);
 	unsigned int GetPriority();
 	SA_ERROR SetID(int id);
+#ifdef _XBOX
+	StdAudioLock m_Lock;
+#endif
 	unsigned char m_nPriority;
 	bool m_bIsProcess : 1;
 	bool m_bSerializeInContext : 1;
 	bool m_bPossessionsCreated : 1;
 	template <class T> T* Lock(int id);
 	template <class T> T* LockTurn(int id);
+#ifdef _XBOX
+	template <class T> T* LockTry(int idToFind);
+#else
 	template <class T> T* LockTurn(int id, unsigned int maxRetries);
+#endif
 	SA_ERROR Lock();
 	SA_ERROR Lock(const StdAudioString);
 	SA_ERROR LockTurn();
@@ -97,8 +108,9 @@ protected:
 	StdAudioString m_Name;
 };
 
+#ifndef _XBOX
 unsigned long StdAudioAdlerChecksum(const char* pData, unsigned int length);
-// Inferred name for the typed lock retry used when attaching an audio item.
+#endif
 template <class T>
 inline T* StdAudioItem::LockTurn(int id)
 {
@@ -108,6 +120,127 @@ inline T* StdAudioItem::LockTurn(int id)
 	return pItem;
 }
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+#ifdef _XBOX
+// FUNCTION: SHH360 0x82bb4510 ??$LockTry@UStdAudioItem@StdAudio@@@StdAudioItem@StdAudio@@QAAPAU01@H@Z
+// FUNCTION: SHH360 0x82befaf0 ??$LockTry@UStdAudioCue@StdAudio@@@StdAudioItem@StdAudio@@QAAPAUStdAudioCue@1@H@Z
+template <class T>
+inline T* StdAudioItem::LockTry(int idToFind)
+{
+	T* pItem;
+	unsigned int retries = 0;
+	while ((pItem = Lock<T>(idToFind)) == reinterpret_cast<T*>(SA_ERROR_CANNOT_LOCK) && retries++ < 0x4000)
+		StdAudioRest::Rest();
+
+	return pItem;
+}
+#else
 template <class T>
 inline T* StdAudioItem::LockTurn(int id, unsigned int maxRetries)
 {
@@ -117,6 +250,7 @@ inline T* StdAudioItem::LockTurn(int id, unsigned int maxRetries)
 		StdAudioRest::Rest();
 	return pItem;
 }
+#endif
 }
 
 #endif

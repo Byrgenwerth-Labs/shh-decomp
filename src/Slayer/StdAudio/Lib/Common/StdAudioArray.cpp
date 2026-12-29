@@ -414,3 +414,42 @@ template void TArray<StdAudioCue*>::Erase(StdAudioCue**, StdAudioCue**);
 // FUNCTION: SHH 0x10c206a0 ?Erase@?$TArray@PAUStdAudioItem@StdAudio@@@@QAEXPAPAUStdAudioItem@StdAudio@@0@Z // FUNCTION: SHH360 0x82babad8
 // FUNCTION: SHH 0x10c20780 ?Erase@?$TArray@PAUStdAudioCue@StdAudio@@@@QAEXPAPAUStdAudioCue@StdAudio@@0@Z // FUNCTION: SHH360 0x82babba0
 // FUNCTION: SHH 0x10c20860 ??$MoveOpt@PAUStdAudioCurvePoint@StdAudio@@PAU12@@detail@opt@@YAXPAUStdAudioCurvePoint@StdAudio@@00U?$IsPODTag@$0A@@01@@Z // FUNCTION: SHH360 0x82babc68
+
+// Xbox 360 inline and compiler-generated functions.
+// FUNCTION: SHH360 0x82baaff0 ??4StdAudioCurvePoint@StdAudio@@QAAAAU01@ABU01@@Z
+// FUNCTION: SHH360 0x82bab010 ?Length@?$TArray@UStdAudioCurvePoint@StdAudio@@@@QBAHXZ
+// FUNCTION: SHH360 0x82bab018 ?Length@?$TArray@PAUStdAudioItem@StdAudio@@@@QBAHXZ
+// FUNCTION: SHH360 0x82bab020 ?Begin@?$TArray@PAUStdAudioItem@StdAudio@@@@QAAPAPAUStdAudioItem@StdAudio@@XZ
+// FUNCTION: SHH360 0x82bab028 ?End@?$TArray@PAUStdAudioItem@StdAudio@@@@QAAPAPAUStdAudioItem@StdAudio@@XZ
+// FUNCTION: SHH360 0x82bab0e0 ?Length@?$TArray@PAUStdAudioCue@StdAudio@@@@QBAHXZ
+// FUNCTION: SHH360 0x82bab0e8 ??0StdAudioCurvePoint@StdAudio@@QAA@ABU01@@Z
+// FUNCTION: SHH360 0x82bab170 ?IsPtrType@?$type_utils@UStdAudioCurvePoint@StdAudio@@@@SA_NXZ
+// FUNCTION: SHH360 0x82bab178 ?IsInGlobalHeap@?$type_utils@UStdAudioCurvePoint@StdAudio@@@@SA_NABUStdAudioCurvePoint@StdAudio@@@Z
+// FUNCTION: SHH360 0x82bab180 ?IsPtrType@?$type_utils@PAUStdAudioItem@StdAudio@@@@SA_NXZ
+// FUNCTION: SHH360 0x82bab188 ?IsInGlobalHeap@?$type_utils@PAUStdAudioItem@StdAudio@@@@SA_NPBUStdAudioItem@StdAudio@@@Z
+// FUNCTION: SHH360 0x82bab190 ?IsPtrType@?$type_utils@PAUStdAudioCue@StdAudio@@@@SA_NXZ
+// FUNCTION: SHH360 0x82bab198 ?IsInGlobalHeap@?$type_utils@PAUStdAudioCue@StdAudio@@@@SA_NPBUStdAudioCue@StdAudio@@@Z
+// FUNCTION: SHH360 0x82bab1a0 ?Begin@?$TArray@UStdAudioCurvePoint@StdAudio@@@@QAAPAUStdAudioCurvePoint@StdAudio@@XZ
+// FUNCTION: SHH360 0x82bab1a8 ?End@?$TArray@UStdAudioCurvePoint@StdAudio@@@@QAAPAUStdAudioCurvePoint@StdAudio@@XZ
+// FUNCTION: SHH360 0x82bab2d0 ??$DestroyOpt@PAPAUStdAudioItem@StdAudio@@@detail@opt@@YAXPAPAUStdAudioItem@StdAudio@@0U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82bab2d8 ?Begin@?$TArray@PAUStdAudioCue@StdAudio@@@@QAAPAPAUStdAudioCue@StdAudio@@XZ
+// FUNCTION: SHH360 0x82bab2e0 ?End@?$TArray@PAUStdAudioCue@StdAudio@@@@QAAPAPAUStdAudioCue@StdAudio@@XZ
+// FUNCTION: SHH360 0x82bab3a8 ??$DestroyOpt@PAUStdAudioCurvePoint@StdAudio@@@detail@opt@@YAXPAUStdAudioCurvePoint@StdAudio@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82bab458 ??$DestroyOpt@PAPAUStdAudioCue@StdAudio@@@detail@opt@@YAXPAPAUStdAudioCue@StdAudio@@0U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82bab460 ??$UninitializedCopyOpt@PAPAUStdAudioItem@StdAudio@@PAPAU12@@detail@opt@@YAXPAPAUStdAudioItem@StdAudio@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82bab488 ??$UninitializedCopyOpt@PAPAUStdAudioCue@StdAudio@@PAPAU12@@detail@opt@@YAXPAPAUStdAudioCue@StdAudio@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82bab4b0 ??$placement_new@UStdAudioCurvePoint@StdAudio@@U12@@@YAPAUStdAudioCurvePoint@StdAudio@@PAXABU01@@Z
+// FUNCTION: SHH360 0x82bab4e8 ??$MoveOpt@PAUStdAudioItem@StdAudio@@@detail@opt@@YAXPAPAUStdAudioItem@StdAudio@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82bab508 ??$MoveOpt@PAUStdAudioCue@StdAudio@@@detail@opt@@YAXPAPAUStdAudioCue@StdAudio@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82bab900 ??A?$TArray@UStdAudioCurvePoint@StdAudio@@@@QAAAAUStdAudioCurvePoint@StdAudio@@H@Z
+// FUNCTION: SHH360 0x82bab908 ??A?$TArray@PAUStdAudioItem@StdAudio@@@@QAAAAPAUStdAudioItem@StdAudio@@H@Z
+// FUNCTION: SHH360 0x82bab910 ??$Destroy@PAPAUStdAudioItem@StdAudio@@@opt@@YAXPAPAUStdAudioItem@StdAudio@@0@Z
+// FUNCTION: SHH360 0x82bab918 ??A?$TArray@PAUStdAudioCue@StdAudio@@@@QAAAAPAUStdAudioCue@StdAudio@@H@Z
+// FUNCTION: SHH360 0x82bab920 ??$Destroy@PAUStdAudioCurvePoint@StdAudio@@@opt@@YAXPAUStdAudioCurvePoint@StdAudio@@0@Z
+// FUNCTION: SHH360 0x82bab950 ??$Destroy@PAPAUStdAudioCue@StdAudio@@@opt@@YAXPAPAUStdAudioCue@StdAudio@@0@Z
+// FUNCTION: SHH360 0x82bab958 ??$UninitializedCopy@PAPAUStdAudioItem@StdAudio@@PAPAU12@@opt@@YAXPAPAUStdAudioItem@StdAudio@@00@Z
+// FUNCTION: SHH360 0x82bab980 ??$UninitializedCopy@PAPAUStdAudioCue@StdAudio@@PAPAU12@@opt@@YAXPAPAUStdAudioCue@StdAudio@@00@Z
+// FUNCTION: SHH360 0x82baba90 ??$UninitializedCopyOpt@PAUStdAudioCurvePoint@StdAudio@@PAU12@@detail@opt@@YAXPAUStdAudioCurvePoint@StdAudio@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82babb80 ??$Move@PAPAUStdAudioItem@StdAudio@@PAPAU12@@opt@@YAXPAPAUStdAudioItem@StdAudio@@00@Z
+// FUNCTION: SHH360 0x82babc48 ??$Move@PAPAUStdAudioCue@StdAudio@@PAPAU12@@opt@@YAXPAPAUStdAudioCue@StdAudio@@00@Z
+// FUNCTION: SHH360 0x82bac868 ??$Move@PAUStdAudioCurvePoint@StdAudio@@PAU12@@opt@@YAXPAUStdAudioCurvePoint@StdAudio@@00@Z

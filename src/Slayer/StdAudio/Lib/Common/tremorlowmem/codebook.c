@@ -1,4 +1,5 @@
 // flags: /D inline=__inline /D LITTLE_ENDIAN=1234 /D BIG_ENDIAN=4321 /D BYTE_ORDER=1234
+// flags-x360: /Oi /D inline=__inline /D LITTLE_ENDIAN=1234 /D BIG_ENDIAN=4321 /D BYTE_ORDER=4321 /D _LOW_ACCURACY_
 /********************************************************************
  *                                                                  *
  * THIS FILE IS PART OF THE OggVorbis 'TREMOR' CODEC SOURCE CODE.   *
@@ -27,7 +28,7 @@
 
 
 /**** pack/unpack helpers ******************************************/
-int _ilog(unsigned int v){ // FUNCTION: SHH 0x10c64d50 // STUB: SHH360 0x82bdc088
+int _ilog(unsigned int v){ // FUNCTION: SHH 0x10c64d50 // FUNCTION: SHH360 0x82bdc088
   int ret=0;
   while(v){
     ret++;
@@ -303,7 +304,7 @@ static int _make_decode_table(codebook *s,char *lengthlist,long quantvals,
 /* there might be a straightforward one-line way to do the below
    that's portable and totally safe against roundoff, but I haven't
    thought of it.  Therefore, we opt on the side of caution */
-long _book_maptype1_quantvals(codebook *b){ // FUNCTION: SHH 0x10c64d80 // STUB: SHH360 0x82bdca08
+long _book_maptype1_quantvals(codebook *b){ // FUNCTION: SHH 0x10c64d80 // FUNCTION: SHH360 0x82bdca08
   /* get us a starting hint, we'll polish it below */
   int bits=_ilog(b->entries);
   int vals=b->entries>>((bits-1)*(b->dim-1)/b->dim);
@@ -328,7 +329,7 @@ long _book_maptype1_quantvals(codebook *b){ // FUNCTION: SHH 0x10c64d80 // STUB:
   }
 }
 
-void vorbis_book_clear(codebook *b){ // FUNCTION: SHH 0x10c64e60 // STUB: SHH360 0x82bdcaa8
+void vorbis_book_clear(codebook *b){ // FUNCTION: SHH 0x10c64e60 // FUNCTION: SHH360 0x82bdcaa8
   /* static book is not cleared; we're likely called on the lookup and
      the static codebook belongs to the info struct */
   if(b->q_val)_ogg_free(b->q_val);
@@ -337,7 +338,7 @@ void vorbis_book_clear(codebook *b){ // FUNCTION: SHH 0x10c64e60 // STUB: SHH360
   memset(b,0,sizeof(*b));
 }
 
-int vorbis_book_unpack(oggpack_buffer *opb,codebook *s){ // FUNCTION: SHH 0x10c64eb0 // STUB: SHH360 0x82bdcb00
+int vorbis_book_unpack(oggpack_buffer *opb,codebook *s){ // FUNCTION: SHH 0x10c64eb0 // FUNCTION: SHH360 0x82bdcb00
   char         *lengthlist=NULL;
   int           quantvals=0;
   long          i,j;
@@ -635,12 +636,12 @@ static inline ogg_uint32_t decode_packed_entry_number(codebook *book,
 }
 
 /* returns the [original, not compacted] entry number or -1 on eof *********/
-long vorbis_book_decode(codebook *book, oggpack_buffer *b){ // FUNCTION: SHH 0x10c66370 // STUB: SHH360 0x82bdd5c8
+long vorbis_book_decode(codebook *book, oggpack_buffer *b){ // FUNCTION: SHH 0x10c66370 // FUNCTION: SHH360 0x82bdd5c8
   if(book->dec_type)return -1;
   return decode_packed_entry_number(book,b);
 }
 
-int decode_map(codebook *s, oggpack_buffer *b, ogg_int32_t *v, int point){ // FUNCTION: SHH 0x10c666c0 // STUB: SHH360 0x82bdd5e0
+int decode_map(codebook *s, oggpack_buffer *b, ogg_int32_t *v, int point){ // FUNCTION: SHH 0x10c666c0 // FUNCTION: SHH360 0x82bdd5e0
   ogg_uint32_t entry = decode_packed_entry_number(s,b);
   int i;
   if(oggpack_eop(b))return(-1);
@@ -710,7 +711,7 @@ int decode_map(codebook *s, oggpack_buffer *b, ogg_int32_t *v, int point){ // FU
 }
 
 /* returns 0 on OK or -1 on eof *************************************/
-long vorbis_book_decodevs_add(codebook *book,ogg_int32_t *a, // FUNCTION: SHH 0x10c66990 // STUB: SHH360 0x82bdd880
+long vorbis_book_decodevs_add(codebook *book,ogg_int32_t *a, // FUNCTION: SHH 0x10c66990 // FUNCTION: SHH360 0x82bdd880
 			      oggpack_buffer *b,int n,int point){
   int step=n/book->dim;
   ogg_int32_t *v = (ogg_int32_t *)alloca(sizeof(*v)*book->dim);
@@ -724,7 +725,7 @@ long vorbis_book_decodevs_add(codebook *book,ogg_int32_t *a, // FUNCTION: SHH 0x
   return 0;
 }
 
-long vorbis_book_decodev_add(codebook *book,ogg_int32_t *a, // FUNCTION: SHH 0x10c66a50 // STUB: SHH360 0x82bdd988
+long vorbis_book_decodev_add(codebook *book,ogg_int32_t *a, // FUNCTION: SHH 0x10c66a50 // FUNCTION: SHH360 0x82bdd988
 			     oggpack_buffer *b,int n,int point){
   ogg_int32_t *v = (ogg_int32_t *)alloca(sizeof(*v)*book->dim);
   int i,j;
@@ -738,7 +739,7 @@ long vorbis_book_decodev_add(codebook *book,ogg_int32_t *a, // FUNCTION: SHH 0x1
   return 0;
 }
 
-long vorbis_book_decodev_set(codebook *book,ogg_int32_t *a, // FUNCTION: SHH 0x10c66af0 // STUB: SHH360 0x82bdda78
+long vorbis_book_decodev_set(codebook *book,ogg_int32_t *a, // FUNCTION: SHH 0x10c66af0 // FUNCTION: SHH360 0x82bdda78
 			     oggpack_buffer *b,int n,int point){
   ogg_int32_t *v = (ogg_int32_t *)alloca(sizeof(*v)*book->dim);
   int i,j;
@@ -752,7 +753,7 @@ long vorbis_book_decodev_set(codebook *book,ogg_int32_t *a, // FUNCTION: SHH 0x1
   return 0;
 }
 
-long vorbis_book_decodevv_add(codebook *book,ogg_int32_t **a, // FUNCTION: SHH 0x10c66b90 // STUB: SHH360 0x82bddb60
+long vorbis_book_decodevv_add(codebook *book,ogg_int32_t **a, // FUNCTION: SHH 0x10c66b90 // FUNCTION: SHH360 0x82bddb60
 			      long offset,int ch,
 			      oggpack_buffer *b,int n,int point){
 

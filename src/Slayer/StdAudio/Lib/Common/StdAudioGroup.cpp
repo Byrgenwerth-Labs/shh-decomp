@@ -16,7 +16,7 @@ const unsigned int MAX_GROUP_LENGTH = 0x100000;
 
 
 
-StdAudioGroup::StdAudioGroup() // FUNCTION: SHH 0x10c3ea90 // STUB: SHH360 0x82bc2b78
+StdAudioGroup::StdAudioGroup() // FUNCTION: SHH 0x10c3ea90 // FUNCTION: SHH360 0x82bc2b78
 {
 	m_Type = SA_ITEM_GROUP;
 	m_Size = sizeof(StdAudioGroup);
@@ -25,11 +25,11 @@ StdAudioGroup::StdAudioGroup() // FUNCTION: SHH 0x10c3ea90 // STUB: SHH360 0x82b
 
 
 
-StdAudioGroup::~StdAudioGroup() // FUNCTION: SHH 0x10c3eaf0 // STUB: SHH360 0x82bc2bd8
+StdAudioGroup::~StdAudioGroup() // FUNCTION: SHH 0x10c3eaf0 // FUNCTION: SHH360 0x82bc2bd8
 {
 }
 
-int StdAudioGroup::MoveToContext(StdAudioContext& context, THashMulti<int>& idHash) // FUNCTION: SHH 0x10c3eb50 // STUB: SHH360 0x82bc2418
+int StdAudioGroup::MoveToContext(StdAudioContext& context, THashMulti<int>& idHash) // FUNCTION: SHH 0x10c3eb50 // FUNCTION: SHH360 0x82bc2418
 {
 	StdAudioContext* pNewContext = &context;
 	StdAudioContext* pOldContext = m_pContext;
@@ -50,7 +50,7 @@ int StdAudioGroup::MoveToContext(StdAudioContext& context, THashMulti<int>& idHa
 
 
 
-SA_ERROR StdAudioGroup::Insert(int itemToInsert) // FUNCTION: SHH 0x10c3ebe0 // STUB: SHH360 0x82bc2490
+SA_ERROR StdAudioGroup::Insert(int itemToInsert) // FUNCTION: SHH 0x10c3ebe0 // FUNCTION: SHH360 0x82bc2490
 {
 	if (!itemToInsert)
 		return SA_ERROR_NOT_AN_ITEM;
@@ -71,7 +71,7 @@ SA_ERROR StdAudioGroup::Insert(int itemToInsert) // FUNCTION: SHH 0x10c3ebe0 // 
 
 
 
-SA_ERROR StdAudioGroup::InsertLockless(int itemToInsert) // FUNCTION: SHH 0x10c3ec50 // STUB: SHH360 0x82bc2530
+SA_ERROR StdAudioGroup::InsertLockless(int itemToInsert) // FUNCTION: SHH 0x10c3ec50 // FUNCTION: SHH360 0x82bc2530
 {
 	if (!itemToInsert)
 		return SA_ERROR_NOT_AN_ITEM;
@@ -84,7 +84,7 @@ SA_ERROR StdAudioGroup::InsertLockless(int itemToInsert) // FUNCTION: SHH 0x10c3
 }
 
 
-SA_ERROR StdAudioGroup::Insert(StdAudioItem* itemToInsert) // FUNCTION: SHH 0x10c3eca0 // STUB: SHH360 0x82bc25a8
+SA_ERROR StdAudioGroup::Insert(StdAudioItem* itemToInsert) // FUNCTION: SHH 0x10c3eca0 // FUNCTION: SHH360 0x82bc25a8
 {
 	if (!itemToInsert)
 		return SA_ERROR_NOT_AN_ITEM;
@@ -105,7 +105,7 @@ SA_ERROR StdAudioGroup::Insert(StdAudioItem* itemToInsert) // FUNCTION: SHH 0x10
 
 
 
-SA_ERROR StdAudioGroup::InsertLockless(StdAudioItem* itemToInsert) // FUNCTION: SHH 0x10c3ed10 // STUB: SHH360 0x82bc2648
+SA_ERROR StdAudioGroup::InsertLockless(StdAudioItem* itemToInsert) // FUNCTION: SHH 0x10c3ed10 // FUNCTION: SHH360 0x82bc2648
 {
 	if (!itemToInsert)
 		return SA_ERROR_NOT_AN_ITEM;
@@ -119,7 +119,7 @@ SA_ERROR StdAudioGroup::InsertLockless(StdAudioItem* itemToInsert) // FUNCTION: 
 
 
 
-SA_ERROR StdAudioGroup::Remove(int itemToRemove) // FUNCTION: SHH 0x10c3ed60 // STUB: SHH360 0x82bc26c0
+SA_ERROR StdAudioGroup::Remove(int itemToRemove) // FUNCTION: SHH 0x10c3ed60 // FUNCTION: SHH360 0x82bc26c0
 {
 	if (!itemToRemove)
 		return SA_ERROR_NOT_AN_ITEM;
@@ -137,7 +137,7 @@ SA_ERROR StdAudioGroup::Remove(int itemToRemove) // FUNCTION: SHH 0x10c3ed60 // 
 
 
 
-SA_ERROR StdAudioGroup::Purge() // FUNCTION: SHH 0x10c3edc0 // STUB: SHH360 0x82bc2758
+SA_ERROR StdAudioGroup::Purge() // FUNCTION: SHH 0x10c3edc0 // FUNCTION: SHH360 0x82bc2758
 {
 	if (Lock() != SA_ERROR_OK)
 		return SA_ERROR_CANNOT_LOCK;
@@ -147,13 +147,13 @@ SA_ERROR StdAudioGroup::Purge() // FUNCTION: SHH 0x10c3edc0 // STUB: SHH360 0x82
 }
 
 
-SA_ERROR StdAudioGroup::PurgeLockless() // FUNCTION: SHH 0x10c3ee00 // STUB: SHH360 0x82bc27c0
+SA_ERROR StdAudioGroup::PurgeLockless() // FUNCTION: SHH 0x10c3ee00 // FUNCTION: SHH360 0x82bc27c0
 {
 	m_Group.Clear();
 	return SA_ERROR_OK;
 }
 
-SA_ERROR StdAudioGroup::RemoveLockless(int itemToRemove) // FUNCTION: SHH 0x10c3ee20 // STUB: SHH360 0x82bc27e8
+SA_ERROR StdAudioGroup::RemoveLockless(int itemToRemove) // FUNCTION: SHH 0x10c3ee20 // FUNCTION: SHH360 0x82bc27e8
 {
 	if (!itemToRemove)
 		return SA_ERROR_NOT_AN_ITEM;
@@ -163,7 +163,7 @@ SA_ERROR StdAudioGroup::RemoveLockless(int itemToRemove) // FUNCTION: SHH 0x10c3
 }
 
 
-SA_ERROR StdAudioGroup::Remove(StdAudioItem* itemToRemove) // FUNCTION: SHH 0x10c3ee50 // STUB: SHH360 0x82bc2838
+SA_ERROR StdAudioGroup::Remove(StdAudioItem* itemToRemove) // FUNCTION: SHH 0x10c3ee50 // FUNCTION: SHH360 0x82bc2838
 {
 	if (!itemToRemove)
 		return SA_ERROR_NOT_AN_ITEM;
@@ -181,7 +181,7 @@ SA_ERROR StdAudioGroup::Remove(StdAudioItem* itemToRemove) // FUNCTION: SHH 0x10
 
 
 
-int StdAudioGroup::Get(int index) // FUNCTION: SHH 0x10c3eeb0 // STUB: SHH360 0x82bc28d0
+int StdAudioGroup::Get(int index) // FUNCTION: SHH 0x10c3eeb0 // FUNCTION: SHH360 0x82bc28d0
 {
 	if (Lock() != SA_ERROR_OK)
 		return SA_ERROR_CANNOT_LOCK;
@@ -198,7 +198,7 @@ int StdAudioGroup::Get(int index) // FUNCTION: SHH 0x10c3eeb0 // STUB: SHH360 0x
 
 
 
-int StdAudioGroup::GetLockless(int index) // FUNCTION: SHH 0x10c3ef20 // STUB: SHH360 0x82bc2958
+int StdAudioGroup::GetLockless(int index) // FUNCTION: SHH 0x10c3ef20 // FUNCTION: SHH360 0x82bc2958
 {
 	if (index < 0 || index >= m_Group.Length())
 		return SA_ERROR_NOT_AN_ITEM;
@@ -208,7 +208,7 @@ int StdAudioGroup::GetLockless(int index) // FUNCTION: SHH 0x10c3ef20 // STUB: S
 
 
 
-int StdAudioGroup::GetFirstLockless() // FUNCTION: SHH 0x10c3ef70 // STUB: SHH360 0x82bc29c0
+int StdAudioGroup::GetFirstLockless() // FUNCTION: SHH 0x10c3ef70 // FUNCTION: SHH360 0x82bc29c0
 {
 	if (m_Group.Length() < 1)
 		return SA_ERROR_NOT_AN_ITEM;
@@ -218,7 +218,7 @@ int StdAudioGroup::GetFirstLockless() // FUNCTION: SHH 0x10c3ef70 // STUB: SHH36
 
 
 
-int StdAudioGroup::GetFirst() // FUNCTION: SHH 0x10c3efb0 // STUB: SHH360 0x82bc2a20
+int StdAudioGroup::GetFirst() // FUNCTION: SHH 0x10c3efb0 // FUNCTION: SHH360 0x82bc2a20
 {
 	if (Lock() != SA_ERROR_OK)
 		return SA_ERROR_CANNOT_LOCK;
@@ -235,14 +235,14 @@ int StdAudioGroup::GetFirst() // FUNCTION: SHH 0x10c3efb0 // STUB: SHH360 0x82bc
 
 
 
-SA_ERROR StdAudioGroup::Sort() // FUNCTION: SHH 0x10c3f010 // STUB: SHH360 0x82bc2ab0
+SA_ERROR StdAudioGroup::Sort() // FUNCTION: SHH 0x10c3f010 // FUNCTION: SHH360 0x82bc2ab0
 {
 	m_Group.QuickSort();
 	return SA_ERROR_OK;
 }
 
 
-int StdAudioGroup::Find(const int idToFind) // FUNCTION: SHH 0x10c3f030 // STUB: SHH360 0x82bc2c20
+int StdAudioGroup::Find(const int idToFind) // FUNCTION: SHH 0x10c3f030 // FUNCTION: SHH360 0x82bc2c20
 {
 	int id = StdAudioItem::Find(idToFind);
 	if (!IsError(id))
@@ -278,7 +278,7 @@ int StdAudioGroup::Find(const int idToFind) // FUNCTION: SHH 0x10c3f030 // STUB:
 
 
 
-int StdAudioGroup::Find(const StdAudioString nameToFind) // FUNCTION: SHH 0x10c3f140 // STUB: SHH360 0x82bc2d40
+int StdAudioGroup::Find(const StdAudioString nameToFind) // FUNCTION: SHH 0x10c3f140 // FUNCTION: SHH360 0x82bc2d40
 {
 	int id = StdAudioItem::Find(nameToFind);
 	if (!IsError(id))
@@ -315,7 +315,7 @@ int StdAudioGroup::Find(const StdAudioString nameToFind) // FUNCTION: SHH 0x10c3
 
 
 
-bool StdAudioGroup::ContainsLockless(int id) // FUNCTION: SHH 0x10c3f2e0 // STUB: SHH360 0x82bc2ad8
+bool StdAudioGroup::ContainsLockless(int id) // FUNCTION: SHH 0x10c3f2e0 // FUNCTION: SHH360 0x82bc2ad8
 {
 	return m_Group.Contains(id);
 }
@@ -332,7 +332,7 @@ SA_ERROR StdAudioGroup::Heartbeat(const double& timeToWork) // FUNCTION: SHH 0x1
 
 
 
-unsigned int StdAudioGroup::Length() // FUNCTION: SHH 0x10c3f330 // STUB: SHH360 0x82bc2af0
+unsigned int StdAudioGroup::Length() // FUNCTION: SHH 0x10c3f330 // FUNCTION: SHH360 0x82bc2af0
 {
 	if (Lock() != SA_ERROR_OK)
 		return SA_ERROR_CANNOT_LOCK;
@@ -343,7 +343,7 @@ unsigned int StdAudioGroup::Length() // FUNCTION: SHH 0x10c3f330 // STUB: SHH360
 
 
 
-unsigned int StdAudioGroup::LengthLockless() // FUNCTION: SHH 0x10c3f370 // STUB: SHH360 0x82bc2b50
+unsigned int StdAudioGroup::LengthLockless() // FUNCTION: SHH 0x10c3f370 // FUNCTION: SHH360 0x82bc2b50
 {
 	unsigned int result = m_Group.Length();
 	return result;
@@ -352,7 +352,7 @@ unsigned int StdAudioGroup::LengthLockless() // FUNCTION: SHH 0x10c3f370 // STUB
 
 
 
-SA_ERROR StdAudioGroup::EnqueueEventToChildren(StdAudioEvent& theEvent) // FUNCTION: SHH 0x10c3f390 // STUB: SHH360 0x82bc2e98
+SA_ERROR StdAudioGroup::EnqueueEventToChildren(StdAudioEvent& theEvent) // FUNCTION: SHH 0x10c3f390 // FUNCTION: SHH360 0x82bc2e98
 {
 	int id;
 	unsigned int nLength;
@@ -421,7 +421,7 @@ SA_ERROR StdAudioGroup::EnqueueEventToChildren(StdAudioEvent& theEvent) // FUNCT
 
 
 
-SA_ERROR StdAudioGroup::EnqueueEvent(StdAudioEvent& theEvent) // FUNCTION: SHH 0x10c3f570 // STUB: SHH360 0x82bc30a8
+SA_ERROR StdAudioGroup::EnqueueEvent(StdAudioEvent& theEvent) // FUNCTION: SHH 0x10c3f570 // FUNCTION: SHH360 0x82bc30a8
 {
 	SA_ERROR result = EnqueueEventToChildren(theEvent);
 	m_pContext->ReleaseEvent(&theEvent);
@@ -436,7 +436,7 @@ SA_ERROR StdAudioGroup::EnqueueEvent(StdAudioEvent& theEvent) // FUNCTION: SHH 0
 
 
 
-SA_ERROR StdAudioGroup::Attach() // FUNCTION: SHH 0x10c3f5c0 // STUB: SHH360 0x82bc3118
+SA_ERROR StdAudioGroup::Attach() // FUNCTION: SHH 0x10c3f5c0 // FUNCTION: SHH360 0x82bc3118
 {
 	int id;
 	unsigned int nLength;
@@ -479,7 +479,7 @@ SA_ERROR StdAudioGroup::Attach() // FUNCTION: SHH 0x10c3f5c0 // STUB: SHH360 0x8
 
 
 
-SA_ERROR StdAudioGroup::AttachTo(int idDownstreamProcess) // FUNCTION: SHH 0x10c3f6c0 // STUB: SHH360 0x82bc3278
+SA_ERROR StdAudioGroup::AttachTo(int idDownstreamProcess) // FUNCTION: SHH 0x10c3f6c0 // FUNCTION: SHH360 0x82bc3278
 {
 	int id;
 	unsigned int nLength;
@@ -524,7 +524,7 @@ SA_ERROR StdAudioGroup::AttachTo(int idDownstreamProcess) // FUNCTION: SHH 0x10c
 
 
 
-SA_ERROR StdAudioGroup::Detach() // FUNCTION: SHH 0x10c3f7d0 // STUB: SHH360 0x82bc33d8
+SA_ERROR StdAudioGroup::Detach() // FUNCTION: SHH 0x10c3f7d0 // FUNCTION: SHH360 0x82bc33d8
 {
 	int id;
 	unsigned int nLength = LengthLockless();
@@ -552,11 +552,11 @@ SA_ERROR StdAudioGroup::Detach() // FUNCTION: SHH 0x10c3f7d0 // STUB: SHH360 0x8
 
 
 
-
-
-
-
+#ifdef _XBOX
+void StdAudioGroup::DeleteDependents() // FUNCTION: SHH360 0x82bc3510
+#else
 SA_ERROR StdAudioGroup::DeleteDependents() // FUNCTION: SHH 0x10c3f8b0
+#endif
 {
 	int id;
 	unsigned int nLength = LengthLockless();
@@ -572,26 +572,29 @@ SA_ERROR StdAudioGroup::DeleteDependents() // FUNCTION: SHH 0x10c3f8b0
 
 
 
-
-
-
 				STDAUDIO_DEBUG("Incorrect id lookup -- hash table corrupted?!");
+#ifdef _XBOX
+			pItem->DeleteDependents();
+#else
 			SA_ERROR result = pItem->DeleteDependents();
 			if (result == SA_INFORMATION_ALREADY_INITIALIZED)
 			{
 				pItem->Unlock();
 				return SA_ERROR_OK;
 			}
+#endif
 			delete pItem;
 		}
 	}
 	m_Group.Clear();
+#ifndef _XBOX
 	return SA_ERROR_OK;
+#endif
 }
 
 
 
-void StdAudioGroup::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10c3f9e0 // STUB: SHH360 0x82bc3d58
+void StdAudioGroup::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10c3f9e0 // FUNCTION: SHH360 0x82bc3d58
 {
 	int nItems = m_Group.Length();
 	StdAudioProcess::XML_Serialize(f);
@@ -605,7 +608,7 @@ void StdAudioGroup::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x1
 
 
 
-// FUNCTION: SHH 0x10c40010 ??_EStdAudioGroup@StdAudio@@UAEPAXI@Z // STUB: SHH360 0x82bc3658
+// FUNCTION: SHH 0x10c40010 ??_EStdAudioGroup@StdAudio@@UAEPAXI@Z // FUNCTION: SHH360 0x82bc3658
 // Verify the compiler-generated deleting destructor with the group vtable.
 
 // FUNCTION: SHH 0x10c40050 ??$XML_ChildValueList@H@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@H@@@Z // STUB: SHH360 0x82bc3cc8
@@ -631,3 +634,7 @@ template void TXMLPropertyBinaryStreamWriter::XML_ChildValueList<int>(TXMLProper
 
 // FUNCTION: SHH 0x10c3faa0 static ValidateName
 // Needs the Standard XML name validator at its original header path.
+
+// Xbox 360 inline and compiler-generated functions.
+// FUNCTION: SHH360 0x82bc2b58 ??0?$StdAudioArray@H@StdAudio@@QAA@XZ
+// FUNCTION: SHH360 0x82bc2b70 ??1?$StdAudioArray@H@StdAudio@@QAA@XZ

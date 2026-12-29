@@ -24,7 +24,10 @@
 #include "../../../StdGlobal/StdGlobalParams.h"
 #include "../../../StdGlobal/StdGlobalResource.h"
 #include "../../../StdOS/StdThreading.h"
-
+#ifdef _XBOX
+#include <xaudio.h>
+#include <xmp.h>
+#endif
 using namespace StdAudio;
 
 
@@ -36,11 +39,6 @@ TSoundAPI::TSoundAPI() // FUNCTION: SHH 0x10c7f3c0 // __DATE__ and __TIME__ comp
 	m_fSavedMusicTrimmer = -1.0f;
 	m_fSavedSFXTrimmer = -1.0f;
 	m_fSavedAmbientTrimmer = -1.0f;
-
-
-
-
-
 
 
 	STDAUDIO_DEBUG(*TString("[StdAudio] Release mode, built on %s %s", __DATE__, __TIME__));
@@ -69,7 +67,7 @@ TSoundAPI::TSoundAPI() // FUNCTION: SHH 0x10c7f3c0 // __DATE__ and __TIME__ comp
 
 
 
-TSoundAPI::~TSoundAPI() // FUNCTION: SHH 0x10c7f670 // STUB: SHH360 0x82bf32e0
+TSoundAPI::~TSoundAPI() // FUNCTION: SHH 0x10c7f670 // FUNCTION: SHH360 0x82bf32e0
 {
 
 
@@ -78,10 +76,11 @@ TSoundAPI::~TSoundAPI() // FUNCTION: SHH 0x10c7f670 // STUB: SHH360 0x82bf32e0
 
 
 
-
+#ifndef _XBOX
 	if (IStandard->base.pIF && IStandard->base.pIF->pStaticParams &&
 		!IStandard->base.pIF->pStaticParams->createPakMode.IsEmpty())
 		return;
+#endif
 
 	delete mpListener;
 	delete m_pGlobalHierarchy;
@@ -92,6 +91,36 @@ TSoundAPI::~TSoundAPI() // FUNCTION: SHH 0x10c7f670 // STUB: SHH360 0x82bf32e0
 	}
 	StdAudioMemory::Shutdown();
 }
+#ifdef _XBOX
+bool TSoundAPI::InitializeLowLevelAudio() // FUNCTION: SHH360 0x82beee48
+{
+	if (!m_nLowLevelAudioDeviceReferenceCount++)
+	{
+
+		XAUDIOENGINEINIT EngineInit = {0};
+
+		EngineInit.pEffectTable = &XAudioDefaultEffectTable;
+
+
+
+		EngineInit.ThreadUsage = XAUDIOTHREADUSAGE_THREAD5;
+
+		if (FAILED(XAudioInitialize(&EngineInit)))
+		{
+			STDAUDIO_DEBUG("Failed to initialize XAudio!");
+			return false;
+		}
+	}
+
+	return true;
+}
+
+
+bool TSoundAPI::ShutdownLowLevelAudio() // FUNCTION: SHH360 0x82beef00
+{
+	// The prototype tests the count without decrementing it.
+	if (m_nLowLevelAudioDeviceReferenceCount < 0)
+	{
 
 
 
@@ -102,43 +131,12 @@ TSoundAPI::~TSoundAPI() // FUNCTION: SHH 0x10c7f670 // STUB: SHH360 0x82bf32e0
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+		ASSERTMSG(0, "Too many decrements on XAudio shutdown!");
+		return false;
+	}
+	return true;
+}
+#endif
 
 
 
@@ -175,9 +173,11 @@ static const double s_UnknownTime = -1.0;
 
 
 
-bool TSoundAPI::ResetEngine() // FUNCTION: SHH 0x10c7f8b0 // STUB: SHH360 0x82beef78
+bool TSoundAPI::ResetEngine() // FUNCTION: SHH 0x10c7f8b0 // FUNCTION: SHH360 0x82beef78
 {
+#ifndef _XBOX
 	s_nLastReverbPreset = -1;
+#endif
 	if (m_pContext)
 	{
 		delete m_pContext;
@@ -223,11 +223,8 @@ bool TSoundAPI::SetPreCaching(bool bIsPreCaching) // FUNCTION: SHH 0x10c7faa0 //
 	// The original leaves eResult unset when there is no context.
 	return !IsError(eResult);
 }
-bool TSoundAPI::InitializeEngine() // FUNCTION: SHH 0x10c7fae0 // STUB: SHH360 0x82bf0318
+bool TSoundAPI::InitializeEngine() // FUNCTION: SHH 0x10c7fae0 // FUNCTION: SHH360 0x82bf0318
 {
-
-
-
 	STDAUDIO_DEBUG("InitializeEngine");
 	if (!m_pContext)
 	{
@@ -257,7 +254,7 @@ bool TSoundAPI::InitializeEngine() // FUNCTION: SHH 0x10c7fae0 // STUB: SHH360 0
 
 
 
-bool TSoundAPI::PlayLoadingMusic() // FUNCTION: SHH 0x10c7fcc0 // STUB: SHH360 0x82bf04d0
+bool TSoundAPI::PlayLoadingMusic() // FUNCTION: SHH 0x10c7fcc0 // FUNCTION: SHH360 0x82bf04d0
 {
 	if (s_pLoadingContext)
 		return false;
@@ -271,6 +268,11 @@ bool TSoundAPI::PlayLoadingMusic() // FUNCTION: SHH 0x10c7fcc0 // STUB: SHH360 0
 	SA_ERROR eResult = pPlayer->Attach();
 	if (IsError(eResult))
 	{
+
+
+
+
+
 
 
 
@@ -339,7 +341,7 @@ bool TSoundAPI::PlayLoadingMusic() // FUNCTION: SHH 0x10c7fcc0 // STUB: SHH360 0
 
 }
 
-bool TSoundAPI::StopLoadingMusic() // FUNCTION: SHH 0x10c80170 // STUB: SHH360 0x82bef0b8
+bool TSoundAPI::StopLoadingMusic() // FUNCTION: SHH 0x10c80170 // FUNCTION: SHH360 0x82bef0b8
 {
 	if (s_pLoadingContext)
 	{
@@ -428,7 +430,7 @@ void TSoundAPI::UnloadConfigurations() // FUNCTION: SHH 0x10c80660 // FUNCTION: 
 
 
 
-void TSoundAPI::AddConfiguration(StdAudio::StdAudioConfiguration* pConfig) // FUNCTION: SHH 0x10c806e0 // MATCH-PENDING: R17, six code-free statements (lines 440-441) at X360 _d lines 443-449 (no code there; owner ruling 2026-12-11) // STUB: SHH360 0x82bf3960
+void TSoundAPI::AddConfiguration(StdAudio::StdAudioConfiguration* pConfig) // FUNCTION: SHH 0x10c806e0 // MATCH-PENDING: R17, six code-free statements (lines 440-441) at X360 _d lines 443-449 (no code there; owner ruling 2026-12-11) // FUNCTION: SHH360 0x82bf3960
 {
 	if (Mem_DataIsInGlobalHeap(pConfig))
 	{
@@ -437,14 +439,15 @@ void TSoundAPI::AddConfiguration(StdAudio::StdAudioConfiguration* pConfig) // FU
 		else
 			m_pGlobalConfiguration = pConfig;
 	}
+#ifndef _XBOX
 	if (0) {} if (0) {} if (0) {}
 	if (0) {} if (0) {} if (0) {}
+#endif
 	int nConfig;
 	if (m_Configurations.FindItem(NULL, nConfig))
 		m_Configurations[nConfig] = pConfig;
 	else
 		nConfig = m_Configurations.Add(pConfig);
-
 	{
 		StdAudioArray<TString> nameList;
 		pConfig->GetCueNames(nameList);
@@ -461,13 +464,14 @@ void TSoundAPI::AddConfiguration(StdAudio::StdAudioConfiguration* pConfig) // FU
 			}
 		}
 	}
-
 	if (m_pContext)
 	{
 		int nNextId = pConfig->GetNextId();
 		if (m_pContext->m_NextAvailableId < nNextId)
 		{
+#ifndef _XBOX
 			StdAudioLockAuto lock(m_pContext->m_IdLock);
+#endif
 			m_pContext->m_NextAvailableId = nNextId;
 		}
 		pConfig->Init();
@@ -541,18 +545,20 @@ void TSoundAPI::RemoveConfiguration(StdAudio::StdAudioConfiguration* pConfig) //
 
 }
 
-
-
-void TSoundAPI::ResetGlobalConfiguration() // FUNCTION: SHH 0x10c80c20 // STUB: SHH360 0x82bef240
+void TSoundAPI::ResetGlobalConfiguration() // FUNCTION: SHH 0x10c80c20 // FUNCTION: SHH360 0x82bef240
 {
 	if (m_pContext && m_pGlobalConfiguration)
 	{
 		int nNextId = m_pGlobalConfiguration->GetNextId();
 		if (m_pContext->m_NextAvailableId < nNextId) {
+#ifndef _XBOX
 			StdAudioLockAuto lock(m_pContext->m_IdLock);
+#endif
 			m_pContext->m_NextAvailableId = nNextId;
 		}
+#ifndef _XBOX
 		s_nLastReverbPreset = -1;
+#endif
 		m_pGlobalConfiguration->CreateGlobalItems();
 	}
 }
@@ -572,7 +578,7 @@ bool TSoundAPI::IsValidCueName(const TString& szCueName) // FUNCTION: SHH 0x10c8
 
 
 
-StdAudio::StdAudioCue* TSoundAPI::InstanceCue(const TString& szCueName) // FUNCTION: SHH 0x10c80d20 // STUB: SHH360 0x82bf3dd0
+StdAudio::StdAudioCue* TSoundAPI::InstanceCue(const TString& szCueName) // FUNCTION: SHH 0x10c80d20 // FUNCTION: SHH360 0x82bf3dd0
 {
 	unsigned int crc = stricrc32(szCueName.GetBufPtr());
 	ConfigCueInfo info;
@@ -599,27 +605,15 @@ StdAudio::StdAudioCue* TSoundAPI::InstanceCue(const TString& szCueName) // FUNCT
 
 
 
-unsigned int TSoundAPI::CueCompletionCallback(StdAudio::StdAudioCue* pCompletedCue) // FUNCTION: SHH 0x10c80dc0 // STUB: SHH360 0x82bef290
+unsigned int TSoundAPI::CueCompletionCallback(StdAudio::StdAudioCue* pCompletedCue) // FUNCTION: SHH 0x10c80dc0 // FUNCTION: SHH360 0x82bef290
 {
 	if (!IsError(pCompletedCue))
 		pCompletedCue->Destroy();
 	return 0;
 
-
-
-
-
 }
-
-
-
-void TSoundAPI::DeleteCue(unsigned int handle) // FUNCTION: SHH 0x10c80df0 // STUB: SHH360 0x82bf08a8
+void TSoundAPI::DeleteCue(unsigned int handle) // FUNCTION: SHH 0x10c80df0 // FUNCTION: SHH360 0x82bf08a8
 {
-
-
-
-
-
 	ASSERT(m_pContext != NULL);
 
 	if (m_pContext)
@@ -653,7 +647,7 @@ void TSoundAPI::Debug_QueryConfigurations(TArray<TString>& dList) // FUNCTION: S
 
 
 
-void TSoundAPI::UpdateCueProperty(const TString& szCueName, const TString& szPropertyName, float fPropertyValue) // FUNCTION: SHH 0x10c80fa0 // STUB: SHH360 0x82bf3f60
+void TSoundAPI::UpdateCueProperty(const TString& szCueName, const TString& szPropertyName, float fPropertyValue) // FUNCTION: SHH 0x10c80fa0 // FUNCTION: SHH360 0x82bf3f60
 {
 	if (!m_pContext)
 		return;
@@ -714,7 +708,7 @@ void TSoundAPI::UpdateCueProperty(const TString& szCueName, const TString& szPro
 
 
 
-void TSoundAPI::UpdateGlobalProperty(const TString& szName, const TString& szPropertyName, float fPropertyValue) // FUNCTION: SHH 0x10c81390 // STUB: SHH360 0x82bf0988
+void TSoundAPI::UpdateGlobalProperty(const TString& szName, const TString& szPropertyName, float fPropertyValue) // FUNCTION: SHH 0x10c81390 // FUNCTION: SHH360 0x82bf0988
 {
 	if (!m_pContext)
 		return;
@@ -741,7 +735,7 @@ void TSoundAPI::UpdateGlobalProperty(const TString& szName, const TString& szPro
 
 
 
-void* TSoundAPI::Resource_LoadConfiguration(TArchive& archive, int archiveLength, const TFileName& filename, void* pvExtendedData) // FUNCTION: SHH 0x10c81530 // STUB: SHH360 0x82bf4248
+void* TSoundAPI::Resource_LoadConfiguration(TArchive& archive, int archiveLength, const TFileName& filename, void* pvExtendedData) // FUNCTION: SHH 0x10c81530 // FUNCTION: SHH360 0x82bf4248
 {
 	const char* pFilename = filename.GetFile(REMOVE_EXT);
 	TString errorString;
@@ -789,7 +783,7 @@ void TSoundAPI::Resource_UnloadConfiguration(void* pvData) // FUNCTION: SHH 0x10
 
 
 
-void TSoundAPI::Resource_GetConfigurationDependencies(TArchiveReadFile& archive, TArray<TFileDependency>& fileDependencies) // FUNCTION: SHH 0x10c81810 // STUB: SHH360 0x82bf4db0
+void TSoundAPI::Resource_GetConfigurationDependencies(TArchiveReadFile& archive, TArray<TFileDependency>& fileDependencies) // FUNCTION: SHH 0x10c81810 // FUNCTION: SHH360 0x82bf4db0
 {
 	StdAudioConfigFile header;
 	archive.Serialize(&header, sizeof(header));
@@ -892,7 +886,7 @@ void TSoundAPI::StopAllSounds() // FUNCTION: SHH 0x10c81ca0 // FUNCTION: SHH360 
 
 
 
-bool TSoundAPI::ShutdownEngine() // FUNCTION: SHH 0x10c81cb0 // STUB: SHH360 0x82bf0ae8
+bool TSoundAPI::ShutdownEngine() // FUNCTION: SHH 0x10c81cb0 // FUNCTION: SHH360 0x82bf0ae8
 {
 
 
@@ -907,7 +901,7 @@ bool TSoundAPI::ShutdownEngine() // FUNCTION: SHH 0x10c81cb0 // STUB: SHH360 0x8
 	}
 	return true;
 }
-void TSoundAPI::SetListenerMatrix(const TMatrix4& camera) // FUNCTION: SHH 0x10c81da0 // STUB: SHH360 0x82bef358
+void TSoundAPI::SetListenerMatrix(const TMatrix4& camera) // FUNCTION: SHH 0x10c81da0 // FUNCTION: SHH360 0x82bef358
 {
 	if (mpListener && m_pSpeaker)
 		m_pSpeaker->SetListenerMatrix(camera);
@@ -1050,7 +1044,7 @@ bool TSoundAPI::StopFermata() // FUNCTION: SHH 0x10c822e0 // FUNCTION: SHH360 0x
 }
 
 
-bool TSoundAPI::DeprecatedPlay(const unsigned int handle, int lTimeOffsetMS, bool bFireAndForget) // FUNCTION: SHH 0x10c82450 // STUB: SHH360 0x82bef3b0
+bool TSoundAPI::DeprecatedPlay(const unsigned int handle, int lTimeOffsetMS, bool bFireAndForget) // FUNCTION: SHH 0x10c82450 // FUNCTION: SHH360 0x82bef3b0
 {
 	if (!m_pContext)
 		return false;
@@ -1064,7 +1058,7 @@ bool TSoundAPI::DeprecatedPlay(const unsigned int handle, int lTimeOffsetMS, boo
 
 
 
-bool TSoundAPI::Play(unsigned int& handle, const TString& szSoundBankName, const TString& szCueName, int lTimeOffsetMS, bool bIs3D) // FUNCTION: SHH 0x10c824a0 // STUB: SHH360 0x82bf45b8
+bool TSoundAPI::Play(unsigned int& handle, const TString& szSoundBankName, const TString& szCueName, int lTimeOffsetMS, bool bIs3D) // FUNCTION: SHH 0x10c824a0 // FUNCTION: SHH360 0x82bf45b8
 {
 	if (!m_pContext)
 		return false;
@@ -1087,7 +1081,7 @@ bool TSoundAPI::Play(unsigned int& handle, const TString& szSoundBankName, const
 
 
 
-bool TSoundAPI::Play(unsigned int& handle, const TString& szCueName, float fVolume) // FUNCTION: SHH 0x10c82520 // STUB: SHH360 0x82bf4650
+bool TSoundAPI::Play(unsigned int& handle, const TString& szCueName, float fVolume) // FUNCTION: SHH 0x10c82520 // FUNCTION: SHH360 0x82bf4650
 {
 	if (fVolume > 1.0)
 		fVolume = 1.0f;
@@ -1117,7 +1111,7 @@ bool TSoundAPI::Play(unsigned int& handle, const TString& szCueName, float fVolu
 }
 
 
-bool TSoundAPI::Restart(unsigned int& handle, const TString& szCueName, float fVolume) // FUNCTION: SHH 0x10c825f0 // STUB: SHH360 0x82bf4728
+bool TSoundAPI::Restart(unsigned int& handle, const TString& szCueName, float fVolume) // FUNCTION: SHH 0x10c825f0 // FUNCTION: SHH360 0x82bf4728
 {
 	if (!m_pContext)
 		return false;
@@ -1176,7 +1170,7 @@ bool TSoundAPI::Restart(unsigned int& handle, const TString& szCueName, float fV
 
 
 
-bool TSoundAPI::Play(unsigned int& handle, const TString& szSoundBankName, const TString& szCueName, const TMatrix4* pPositionMatrix) // FUNCTION: SHH 0x10c827d0 // STUB: SHH360 0x82bf4920
+bool TSoundAPI::Play(unsigned int& handle, const TString& szSoundBankName, const TString& szCueName, const TMatrix4* pPositionMatrix) // FUNCTION: SHH 0x10c827d0 // FUNCTION: SHH360 0x82bf4920
 {
 	if (!m_pContext)
 		return false;
@@ -1205,7 +1199,7 @@ bool TSoundAPI::Play(unsigned int& handle, const TString& szSoundBankName, const
 
 
 
-bool TSoundAPI::Play(unsigned int& handle, const TString& szCueName, const TMatrix4* pPositionMatrix, float fVolume) // FUNCTION: SHH 0x10c82870 // STUB: SHH360 0x82bf49c0
+bool TSoundAPI::Play(unsigned int& handle, const TString& szCueName, const TMatrix4* pPositionMatrix, float fVolume) // FUNCTION: SHH 0x10c82870 // FUNCTION: SHH360 0x82bf49c0
 {
 	if (fVolume > 1.0)
 		fVolume = 1.0f;
@@ -1241,7 +1235,7 @@ bool TSoundAPI::Play(unsigned int& handle, const TString& szCueName, const TMatr
 
 
 
-bool TSoundAPI::PlayAndForget(const TString& szBankName, const TString& szCueName, int lTimeOffsetMS, const TMatrix4* pPositionMatrix, const TSoundEmitterParams* pEmitterParams) // FUNCTION: SHH 0x10c82960 // STUB: SHH360 0x82bf4aa8
+bool TSoundAPI::PlayAndForget(const TString& szBankName, const TString& szCueName, int lTimeOffsetMS, const TMatrix4* pPositionMatrix, const TSoundEmitterParams* pEmitterParams) // FUNCTION: SHH 0x10c82960 // FUNCTION: SHH360 0x82bf4aa8
 {
 	if (!m_pContext)
 		return false;
@@ -1269,7 +1263,7 @@ bool TSoundAPI::PlayAndForget(const TString& szBankName, const TString& szCueNam
 
 
 
-float TSoundAPI::GetPlayOffset(unsigned int handle) // FUNCTION: SHH 0x10c829f0 // STUB: SHH360 0x82bf0b90
+float TSoundAPI::GetPlayOffset(unsigned int handle) // FUNCTION: SHH 0x10c829f0 // FUNCTION: SHH360 0x82bf0b90
 {
 	if (!m_pContext)
 		return 0.0f;
@@ -1306,7 +1300,7 @@ void TSoundAPI::ThawAudio() // FUNCTION: SHH 0x10c82ad0 // FUNCTION: SHH360 0x82
 
 
 
-bool TSoundAPI::StopSound(const unsigned int handle, const unsigned int flag) // FUNCTION: SHH 0x10c82ae0 // STUB: SHH360 0x82bef420
+bool TSoundAPI::StopSound(const unsigned int handle, const unsigned int flag) // FUNCTION: SHH 0x10c82ae0 // FUNCTION: SHH360 0x82bef420
 {
 	if (!m_pContext)
 		return false;
@@ -1334,22 +1328,22 @@ bool TSoundAPI::PauseSound(const unsigned int handle, const bool bPause) // FUNC
 
 
 
-bool TSoundAPI::SetSoundEmitterPosition(const unsigned int handle, const TMatrix4& position) // FUNCTION: SHH 0x10c82b50 // STUB: SHH360 0x82bf0c80
+bool TSoundAPI::SetSoundEmitterPosition(const unsigned int handle, const TMatrix4& position) // FUNCTION: SHH 0x10c82b50 // FUNCTION: SHH360 0x82bf0c80
 {
 	if (!m_pContext)
 		return false;
 
+#ifdef _XBOX
+	StdAudioCue* pCue = m_pContext->LockTry<StdAudioCue>(handle);
+#else
 	enum { MAX_LOCK_RETRIES = 0x4000 };
 	StdAudioCue* pCue = m_pContext->LockTurn<StdAudioCue>(handle, MAX_LOCK_RETRIES);
+#endif
 	if (IsError(pCue))
 		return false;
 	if (pCue->m_Type != SA_ITEM_CUE)
 	{
 		pCue->Unlock();
-
-
-
-
 
 
 
@@ -1373,7 +1367,7 @@ bool TSoundAPI::SetSoundEmitterVelocity(const unsigned int handle, TVector& velo
 }
 
 
-void* TSoundAPI::Resource_LoadOggVorbis(TArchive& archive, int archiveLength, const TFileName& filename, void* pExtendedData) // FUNCTION: SHH 0x10c82cd0 // STUB: SHH360 0x82bef4a0
+void* TSoundAPI::Resource_LoadOggVorbis(TArchive& archive, int archiveLength, const TFileName& filename, void* pExtendedData) // FUNCTION: SHH 0x10c82cd0 // FUNCTION: SHH360 0x82bef4a0
 {
 
 
@@ -1412,7 +1406,7 @@ void TSoundAPI::Resource_UnloadOggVorbis(void* pvData) // FUNCTION: SHH 0x10c82e
 }
 
 
-bool TSoundAPI::IsSoundPlaying(unsigned int handle) // FUNCTION: SHH 0x10c82e30 // STUB: SHH360 0x82bf1e28
+bool TSoundAPI::IsSoundPlaying(unsigned int handle) // FUNCTION: SHH 0x10c82e30 // FUNCTION: SHH360 0x82bf1e28
 {
 	if (!m_pContext)
 		return false;
@@ -1434,7 +1428,7 @@ bool TSoundAPI::IsSoundPlaying(unsigned int handle) // FUNCTION: SHH 0x10c82e30 
 }
 
 
-bool TSoundAPI::IsSoundPreparing(unsigned int handle) // FUNCTION: SHH 0x10c82ec0 // STUB: SHH360 0x82bf1ed8
+bool TSoundAPI::IsSoundPreparing(unsigned int handle) // FUNCTION: SHH 0x10c82ec0 // FUNCTION: SHH360 0x82bf1ed8
 {
 	if (!m_pContext)
 		return false;
@@ -1460,7 +1454,7 @@ bool TSoundAPI::IsSoundPreparing(unsigned int handle) // FUNCTION: SHH 0x10c82ec
 
 
 
-bool TSoundAPI::IsSoundStopped(unsigned int handle) // FUNCTION: SHH 0x10c82f50 // STUB: SHH360 0x82bf1f80
+bool TSoundAPI::IsSoundStopped(unsigned int handle) // FUNCTION: SHH 0x10c82f50 // FUNCTION: SHH360 0x82bf1f80
 {
 	if (!m_pContext)
 		return false;
@@ -1489,11 +1483,12 @@ void TSoundAPI::SetMasterVolume(const float volume) // FUNCTION: SHH 0x10c82fe0 
 }
 
 
-void TSoundAPI::SetMusicVolume(const float volume) // FUNCTION: SHH 0x10c83050 // STUB: SHH360 0x82bf2088
+void TSoundAPI::SetMusicVolume(const float volume) // FUNCTION: SHH 0x10c83050 // FUNCTION: SHH360 0x82bf2088
 {
 	SetGlobalRPC(TString("Music Volume"), volume);
-
-
+#ifdef _XBOX
+	XMPSetVolume(volume, NULL);
+#endif
 }
 
 
@@ -1519,7 +1514,7 @@ void TSoundAPI::StopCategory(const char* szCatName) // FUNCTION: SHH 0x10c83220 
 
 
 
-void TSoundAPI::PauseCategory(const char* szCatName, const bool On) // FUNCTION: SHH 0x10c83230 // STUB: SHH360 0x82bf0d50
+void TSoundAPI::PauseCategory(const char* szCatName, const bool On) // FUNCTION: SHH 0x10c83230 // FUNCTION: SHH360 0x82bf0d50
 {
 	if (!m_pContext)
 		return;
@@ -1572,9 +1567,14 @@ bool TSoundAPI::BankContainsCue(const TString& szBankName, const TString& szCueN
 
 
 
-void TSoundAPI::SetSoundVolume(unsigned int handle, float fVolume) // FUNCTION: SHH 0x10c83380 // STUB: SHH360 0x82bf0e30
+void TSoundAPI::SetSoundVolume(unsigned int handle, float fVolume) // FUNCTION: SHH 0x10c83380 // FUNCTION: SHH360 0x82bf0e30
 {
+#ifdef _XBOX
+	// R36: Without a context the prototype tests an uninitialized cue pointer.
+	StdAudioCue* pCue;
+#else
 	StdAudioCue* pCue = NULL;
+#endif
 	if (fVolume > 1.0)
 		fVolume = 1.0f;
 	if (fVolume < 0.0)
@@ -1588,7 +1588,9 @@ void TSoundAPI::SetSoundVolume(unsigned int handle, float fVolume) // FUNCTION: 
 		return;
 	if (pCue->m_Type != SA_ITEM_CUE)
 	{
+#ifndef _XBOX
 		pCue->Unlock();
+#endif
 		return;
 	}
 
@@ -1609,32 +1611,46 @@ void TSoundAPI::SetSoundVolume(unsigned int handle, float fVolume) // FUNCTION: 
 
 
 
-void TSoundAPI::SetSoundRPC(unsigned int handle, const TString& rpcName, float fValue) // FUNCTION: SHH 0x10c834c0 // STUB: SHH360 0x82bf0f78
+void TSoundAPI::SetSoundRPC(unsigned int handle, const TString& rpcName, float fValue) // FUNCTION: SHH 0x10c834c0 // FUNCTION: SHH360 0x82bf0f78
 {
 	if (!m_pContext)
 		return;
 
 	StdAudioTrimmer* pTrimmer = m_pContext->LockTurn<StdAudioTrimmer>(m_pContext->Find(rpcName.GetBufPtr()));
+#ifdef _XBOX
+	// The prototype unlocks only when the type also matches.
+	if (!IsError(pTrimmer) && pTrimmer->m_Type == SA_ITEM_TRIMMER)
+	{
+		pTrimmer->Set(fValue);
+#else
 	if (!IsError(pTrimmer))
 	{
 		if (pTrimmer->m_Type == SA_ITEM_TRIMMER)
 			pTrimmer->Set(fValue);
+#endif
 		pTrimmer->Unlock();
 	}
 
 }
 
 
-void TSoundAPI::SetGlobalRPC(const TString& rpcName, float fValue) // FUNCTION: SHH 0x10c835b0 // STUB: SHH360 0x82bf1058
+void TSoundAPI::SetGlobalRPC(const TString& rpcName, float fValue) // FUNCTION: SHH 0x10c835b0 // FUNCTION: SHH360 0x82bf1058
 {
 	if (!m_pContext)
 		return;
 
 	StdAudioTrimmer* pTrimmer = m_pContext->LockTurn<StdAudioTrimmer>(m_pContext->Find(rpcName.GetBufPtr()));
+#ifdef _XBOX
+	// The prototype unlocks only when the type also matches.
+	if (!IsError(pTrimmer) && pTrimmer->m_Type == SA_ITEM_TRIMMER)
+	{
+		pTrimmer->Set(fValue);
+#else
 	if (!IsError(pTrimmer))
 	{
 		if (pTrimmer->m_Type == SA_ITEM_TRIMMER)
 			pTrimmer->Set(fValue);
+#endif
 		pTrimmer->Unlock();
 	}
 
@@ -1642,17 +1658,24 @@ void TSoundAPI::SetGlobalRPC(const TString& rpcName, float fValue) // FUNCTION: 
 
 
 
-float TSoundAPI::GetGlobalRPC(const TString& rpcName) // FUNCTION: SHH 0x10c836a0 // STUB: SHH360 0x82bf1138
+float TSoundAPI::GetGlobalRPC(const TString& rpcName) // FUNCTION: SHH 0x10c836a0 // FUNCTION: SHH360 0x82bf1138
 {
 	if (!m_pContext)
 		return 0.0f;
 
 	float fValue = 0.0f;
 	StdAudioTrimmer* pTrimmer = m_pContext->LockTurn<StdAudioTrimmer>(m_pContext->Find(rpcName.GetBufPtr()));
+#ifdef _XBOX
+	// The prototype unlocks only when the type also matches.
+	if (!IsError(pTrimmer) && pTrimmer->m_Type == SA_ITEM_TRIMMER)
+	{
+		fValue = pTrimmer->Get();
+#else
 	if (!IsError(pTrimmer))
 	{
 		if (pTrimmer->m_Type == SA_ITEM_TRIMMER)
 			fValue = pTrimmer->Get();
+#endif
 		pTrimmer->Unlock();
 	}
 	return fValue;
@@ -1661,17 +1684,24 @@ float TSoundAPI::GetGlobalRPC(const TString& rpcName) // FUNCTION: SHH 0x10c836a
 }
 
 
-float TSoundAPI::GetTrimmerVelocity(const TString& rpcName) // FUNCTION: SHH 0x10c837a0 // STUB: SHH360 0x82bf1230
+float TSoundAPI::GetTrimmerVelocity(const TString& rpcName) // FUNCTION: SHH 0x10c837a0 // FUNCTION: SHH360 0x82bf1230
 {
 	if (!m_pContext)
 		return 0.0f;
 
 	float fValue = 0.0f;
 	StdAudioTrimmer* pTrimmer = m_pContext->LockTurn<StdAudioTrimmer>(m_pContext->Find(rpcName.GetBufPtr()));
+#ifdef _XBOX
+	// The prototype unlocks only when the type also matches.
+	if (!IsError(pTrimmer) && pTrimmer->m_Type == SA_ITEM_TRIMMER)
+	{
+		fValue = pTrimmer->GetVelocity();
+#else
 	if (!IsError(pTrimmer))
 	{
 		if (pTrimmer->m_Type == SA_ITEM_TRIMMER)
 			fValue = pTrimmer->GetVelocity();
+#endif
 		pTrimmer->Unlock();
 	}
 	return fValue;
@@ -1680,16 +1710,23 @@ float TSoundAPI::GetTrimmerVelocity(const TString& rpcName) // FUNCTION: SHH 0x1
 }
 
 
-void TSoundAPI::SetTrimmerVelocity(const TString& rpcName, float fValue) // FUNCTION: SHH 0x10c838a0 // STUB: SHH360 0x82bf1328
+void TSoundAPI::SetTrimmerVelocity(const TString& rpcName, float fValue) // FUNCTION: SHH 0x10c838a0 // FUNCTION: SHH360 0x82bf1328
 {
 	if (!m_pContext)
 		return;
 
 	StdAudioTrimmer* pTrimmer = m_pContext->LockTurn<StdAudioTrimmer>(m_pContext->Find(rpcName.GetBufPtr()));
+#ifdef _XBOX
+	// The prototype unlocks only when the type also matches.
+	if (!IsError(pTrimmer) && pTrimmer->m_Type == SA_ITEM_TRIMMER)
+	{
+		pTrimmer->SetVelocity(fValue);
+#else
 	if (!IsError(pTrimmer))
 	{
 		if (pTrimmer->m_Type == SA_ITEM_TRIMMER)
 			pTrimmer->SetVelocity(fValue);
+#endif
 		pTrimmer->Unlock();
 	}
 
@@ -1711,7 +1748,7 @@ void TSoundAPI::ReleaseHandleWhenDone(unsigned int handle) // FUNCTION: SHH 0x10
 
 
 
-unsigned int TSoundAPI::Acquire() // FUNCTION: SHH 0x10c839b0 // STUB: SHH360 0x82bef610
+unsigned int TSoundAPI::Acquire() // FUNCTION: SHH 0x10c839b0 // FUNCTION: SHH360 0x82bef610
 {
 	return SA_ERROR_NOT_FOUND;
 }
@@ -1766,16 +1803,23 @@ void TSoundAPI::SetReverbPreset(int nPreset, const char* lpszReverbName) // FUNC
 }
 
 
-void TSoundAPI::SetReverbPreset(const StdAudio::StdAudioReverbParams& params, const char* lpszReverbName) // FUNCTION: SHH 0x10c83b40 // STUB: SHH360 0x82bf1408
+void TSoundAPI::SetReverbPreset(const StdAudio::StdAudioReverbParams& params, const char* lpszReverbName) // FUNCTION: SHH 0x10c83b40 // FUNCTION: SHH360 0x82bf1408
 {
 	if (!m_pContext)
 		return;
 
 	StdAudioReverbFree* pReverb = m_pContext->LockTurn<StdAudioReverbFree>(m_pContext->Find(lpszReverbName));
+#ifdef _XBOX
+	// The prototype unlocks only when the type also matches.
+	if (!IsError(pReverb) && pReverb->m_Type == SA_ITEM_REVERB_FREE)
+	{
+		pReverb->SetProperties(reinterpret_cast<const char*>(&params));
+#else
 	if (!IsError(pReverb))
 	{
 		if (pReverb->m_Type == SA_ITEM_REVERB_FREE)
 			pReverb->SetProperties(reinterpret_cast<const char*>(&params));
+#endif
 		pReverb->Unlock();
 	}
 }
@@ -1936,3 +1980,55 @@ template void TXMLPropertyFormatter::Deserialize<StdAudio::StdAudioHierarchy>(ch
 // FUNCTION: SHH 0x10c8ac60 ?Erase@?$TArray@UTFileDependency@@@@QAEXPAUTFileDependency@@0@Z
 // FUNCTION: SHH 0x10c8ad60 ??$Move@PAUTFileDependency@@PAU1@@opt@@YAXPAUTFileDependency@@00@Z
 // FUNCTION: SHH 0x10c8ae20 ??$MoveOpt@PAUStdAudioHierarchy@StdAudio@@PAU12@@detail@opt@@YAXPAUStdAudioHierarchy@StdAudio@@00U?$IsPODTag@$0A@@01@@Z // STUB: SHH360 0x82bf18f8
+
+// Xbox 360 inline and compiler-generated functions.
+// FUNCTION: SHH360 0x82beed90 ?GetName@StdAudioConfiguration@StdAudio@@QBAPBDXZ
+// FUNCTION: SHH360 0x82beeda8 ?GetNextId@StdAudioConfiguration@StdAudio@@QBAHXZ
+// FUNCTION: SHH360 0x82beedc0 ??_GTSoundListener@@QAAPAXI@Z
+// FUNCTION: SHH360 0x82bef2e0 ??_GStdAudioConfiguration@StdAudio@@QAAPAXI@Z
+// FUNCTION: SHH360 0x82bef708 ??0?$StdAudioArray@UTString@@@StdAudio@@QAA@XZ
+// FUNCTION: SHH360 0x82bef728 ??0?$StdAudioArray@PAUStdAudioCue@StdAudio@@@StdAudio@@QAA@XZ
+// FUNCTION: SHH360 0x82bef838 ?Length@?$TArray@PAUStdAudioConfiguration@StdAudio@@@@QBAHXZ
+// FUNCTION: SHH360 0x82bef898 ??0?$THash@UConfigCueInfo@TSoundAPI@@@@QAA@XZ
+// FUNCTION: SHH360 0x82bef9e8 ??$LockTurn@UStdAudioCue@StdAudio@@@StdAudioItem@StdAudio@@QAAPAUStdAudioCue@1@H@Z
+// FUNCTION: SHH360 0x82befaa8 ??$LockTurn@UStdAudioPitchGain@StdAudio@@@StdAudioItem@StdAudio@@QAAPAUStdAudioPitchGain@1@H@Z
+// FUNCTION: SHH360 0x82befb48 ?IsPtrType@?$type_utils@PAUStdAudioConfiguration@StdAudio@@@@SA_NXZ
+// FUNCTION: SHH360 0x82befb50 ?IsInGlobalHeap@?$type_utils@PAUStdAudioConfiguration@StdAudio@@@@SA_NPBUStdAudioConfiguration@StdAudio@@@Z
+// FUNCTION: SHH360 0x82befb58 ?second@iterator@?$THash@UConfigCueInfo@TSoundAPI@@@@QBAAAUConfigCueInfo@TSoundAPI@@XZ
+// FUNCTION: SHH360 0x82befb68 ??9iterator@?$THash@UConfigCueInfo@TSoundAPI@@@@QBA_NU01@@Z
+// FUNCTION: SHH360 0x82befb98 ??0iterator@?$THash@UConfigCueInfo@TSoundAPI@@@@QAA@ABU01@@Z
+// FUNCTION: SHH360 0x82befc48 ?Begin@?$TArray@UStdAudioHierarchy@StdAudio@@@@QAAPAUStdAudioHierarchy@StdAudio@@XZ
+// FUNCTION: SHH360 0x82befc50 ?Begin@?$TArray@PAUStdAudioConfiguration@StdAudio@@@@QAAPAPAUStdAudioConfiguration@StdAudio@@XZ
+// FUNCTION: SHH360 0x82befc58 ?End@?$TArray@PAUStdAudioConfiguration@StdAudio@@@@QAAPAPAUStdAudioConfiguration@StdAudio@@XZ
+// FUNCTION: SHH360 0x82beff28 ??0iterator@?$THash@UConfigCueInfo@TSoundAPI@@@@QAA@PBU1@PAUTHashNode@1@H@Z
+// FUNCTION: SHH360 0x82beff38 ??$XML_SerializationDelegate@UStdAudioHierarchy@StdAudio@@@@YAXAAUStdAudioHierarchy@StdAudio@@AAUTXMLPropertyFormatter@@@Z
+// FUNCTION: SHH360 0x82beff68 ??$DestroyOpt@PAPAUStdAudioConfiguration@StdAudio@@@detail@opt@@YAXPAPAUStdAudioConfiguration@StdAudio@@0U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82bf0168 ??$UninitializedCopyOpt@PAPAUStdAudioConfiguration@StdAudio@@PAPAU12@@detail@opt@@YAXPAPAUStdAudioConfiguration@StdAudio@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82bf0190 ?IsPtrType@?$type_utils@UStdAudioHierarchy@StdAudio@@@@SA_NXZ
+// FUNCTION: SHH360 0x82bf0198 ?IsInGlobalHeap@?$type_utils@UStdAudioHierarchy@StdAudio@@@@SA_NABUStdAudioHierarchy@StdAudio@@@Z
+// FUNCTION: SHH360 0x82bf01c8 ??$MoveOpt@PAUStdAudioConfiguration@StdAudio@@@detail@opt@@YAXPAPAUStdAudioConfiguration@StdAudio@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82bf01e8 ??$Serialize@UStdAudioHierarchy@StdAudio@@@TXMLPropertyTextStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUStdAudioHierarchy@StdAudio@@AAUTArchive@@@Z
+// FUNCTION: SHH360 0x82bf0200 ?Begin@?$TArray@UStdAudioHierarchy@StdAudio@@@@QBAPBUStdAudioHierarchy@StdAudio@@XZ
+// FUNCTION: SHH360 0x82bf0208 ?End@?$TArray@UStdAudioHierarchy@StdAudio@@@@QBAPBUStdAudioHierarchy@StdAudio@@XZ
+// FUNCTION: SHH360 0x82bf0220 ??$UninitializedCopyOpt@PAUStdAudioHierarchy@StdAudio@@PAU12@@detail@opt@@YAXPAUStdAudioHierarchy@StdAudio@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82bf0270 ??$Deserialize@UStdAudioHierarchy@StdAudio@@@TXMLPropertyBinaryStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUStdAudioHierarchy@StdAudio@@PBUTXMLPropNodeLink@@@Z
+// FUNCTION: SHH360 0x82bf0288 ??$Deserialize@UStdAudioHierarchy@StdAudio@@@TXMLPropertyTextStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAUStdAudioHierarchy@StdAudio@@PBUTXMLPropNodeLink@@@Z
+// FUNCTION: SHH360 0x82bf02a0 ??$Deserialize@UStdAudioHierarchy@StdAudio@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAUStdAudioHierarchy@StdAudio@@PBUTXMLPropNodeLink@@@Z
+// FUNCTION: SHH360 0x82bf02b8 ??_GStdAudioHierarchy@StdAudio@@QAAPAXI@Z
+// FUNCTION: SHH360 0x82bf1520 ??A?$TArray@PAUStdAudioConfiguration@StdAudio@@@@QAAAAPAUStdAudioConfiguration@StdAudio@@H@Z
+// FUNCTION: SHH360 0x82bf16e8 ?End@?$TArray@UStdAudioHierarchy@StdAudio@@@@QAAPAUStdAudioHierarchy@StdAudio@@XZ
+// FUNCTION: SHH360 0x82bf1700 ??$Destroy@PAPAUStdAudioConfiguration@StdAudio@@@opt@@YAXPAPAUStdAudioConfiguration@StdAudio@@0@Z
+// FUNCTION: SHH360 0x82bf1708 ?Purge@?$THash@UConfigCueInfo@TSoundAPI@@@@QAAXXZ
+// FUNCTION: SHH360 0x82bf1748 ??A?$TArray@UStdAudioHierarchy@StdAudio@@@@QAAAAUStdAudioHierarchy@StdAudio@@H@Z
+// FUNCTION: SHH360 0x82bf17a8 ??$UninitializedCopy@PAPAUStdAudioConfiguration@StdAudio@@PAPAU12@@opt@@YAXPAPAUStdAudioConfiguration@StdAudio@@00@Z
+// FUNCTION: SHH360 0x82bf1888 ??$Move@PAPAUStdAudioConfiguration@StdAudio@@PAPAU12@@opt@@YAXPAPAUStdAudioConfiguration@StdAudio@@00@Z
+// FUNCTION: SHH360 0x82bf2598 ??$XML_ElementList@UStdAudioHierarchy@StdAudio@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UStdAudioHierarchy@StdAudio@@@@H@Z
+// FUNCTION: SHH360 0x82bf28a8 ??$Move@PAUStdAudioHierarchy@StdAudio@@PAU12@@opt@@YAXPAUStdAudioHierarchy@StdAudio@@00@Z
+// FUNCTION: SHH360 0x82bf2d68 ?end@?$THash@UConfigCueInfo@TSoundAPI@@@@QBA?AUiterator@1@XZ
+// FUNCTION: SHH360 0x82bf3270 ??0StdAudioHierarchy@StdAudio@@QAA@XZ
+// FUNCTION: SHH360 0x82bf3598 ?AddAndGet@?$TArray@UStdAudioHierarchy@StdAudio@@@@QAAAAUStdAudioHierarchy@StdAudio@@ABU23@@Z
+// FUNCTION: SHH360 0x82bf4d30 ?Reserve@?$TArray@UStdAudioHierarchy@StdAudio@@@@QAAXH@Z
+// FUNCTION: SHH360 0x82bf5248 ??$placement_new@UStdAudioHierarchy@StdAudio@@U12@@@YAPAUStdAudioHierarchy@StdAudio@@PAXABU01@@Z
+// FUNCTION: SHH360 0x82bf5588 ??$Serialize@UStdAudioHierarchy@StdAudio@@@TXMLPropertyBinaryStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUStdAudioHierarchy@StdAudio@@AAUTArchive@@@Z
+// FUNCTION: SHH360 0x82bf5668 ??$Serialize@UStdAudioHierarchy@StdAudio@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAUStdAudioHierarchy@StdAudio@@AAUTArchive@@@Z
+// FUNCTION: SHH360 0x82bf5670 ??$Deserialize@UStdAudioHierarchy@StdAudio@@@TXMLPropertyTextStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUStdAudioHierarchy@StdAudio@@PBUTXMLPropNodeLink@@@Z

@@ -26,7 +26,7 @@ const float s_DefaultWetness = 0.2f;
 
 
 
-StdAudio::StdAudioReverbSimple::StdAudioReverbSimple() // FUNCTION: SHH 0x10c5a110 // STUB: SHH360 0x82bd5958
+StdAudio::StdAudioReverbSimple::StdAudioReverbSimple() // FUNCTION: SHH 0x10c5a110 // FUNCTION: SHH360 0x82bd5958
 {
 	m_fWetness = s_DefaultWetness;
 	m_ppfWetness = 0;
@@ -50,7 +50,7 @@ StdAudio::StdAudioReverbSimple::StdAudioReverbSimple() // FUNCTION: SHH 0x10c5a1
 
 
 
-StdAudio::StdAudioReverbSimple::~StdAudioReverbSimple() // FUNCTION: SHH 0x10c5a200 // STUB: SHH360 0x82bd5a08
+StdAudio::StdAudioReverbSimple::~StdAudioReverbSimple() // FUNCTION: SHH 0x10c5a200 // FUNCTION: SHH360 0x82bd5a08
 {
 	if (m_pbfDelayLine)
 		delete m_pbfDelayLine;
@@ -60,7 +60,7 @@ StdAudio::StdAudioReverbSimple::~StdAudioReverbSimple() // FUNCTION: SHH 0x10c5a
 
 
 
-StdAudio::SA_ERROR StdAudio::StdAudioReverbSimple::SetDelayLineLength(int nDelayLineLength) // FUNCTION: SHH 0x10c5a2e0 // STUB: SHH360 0x82bd5900
+StdAudio::SA_ERROR StdAudio::StdAudioReverbSimple::SetDelayLineLength(int nDelayLineLength) // FUNCTION: SHH 0x10c5a2e0 // FUNCTION: SHH360 0x82bd5900
 {
 	// BUG: the original leaves the item locked after resizing its delay line.
 	Lock();
@@ -72,12 +72,12 @@ StdAudio::SA_ERROR StdAudio::StdAudioReverbSimple::SetDelayLineLength(int nDelay
 
 }
 
-int StdAudio::StdAudioReverbSimple::GetDelayLineLength() // FUNCTION: SHH 0x10c5a320 // STUB: SHH360 0x82bd5620
+int StdAudio::StdAudioReverbSimple::GetDelayLineLength() // FUNCTION: SHH 0x10c5a320 // FUNCTION: SHH360 0x82bd5620
 {
 	return m_nDelayLineLength;
 }
 
-StdAudio::SA_ERROR StdAudio::StdAudioReverbSimple::Attach() // FUNCTION: SHH 0x10c5a340 // STUB: SHH360 0x82bd5628
+StdAudio::SA_ERROR StdAudio::StdAudioReverbSimple::Attach() // FUNCTION: SHH 0x10c5a340 // FUNCTION: SHH360 0x82bd5628
 {
 	m_ppfInput = CacheInputPatch<StdAudioPatchFloat>("Input");
 	if (!m_ppfInput)
@@ -93,7 +93,7 @@ StdAudio::SA_ERROR StdAudio::StdAudioReverbSimple::Attach() // FUNCTION: SHH 0x1
 
 
 
-StdAudio::SA_ERROR StdAudio::StdAudioReverbSimple::Detach() // FUNCTION: SHH 0x10c5a3c0 // STUB: SHH360 0x82bd56c0
+StdAudio::SA_ERROR StdAudio::StdAudioReverbSimple::Detach() // FUNCTION: SHH 0x10c5a3c0 // FUNCTION: SHH360 0x82bd56c0
 {
 	m_ppfWetness = 0;
 	m_ppfInput = 0;
@@ -300,7 +300,7 @@ StdAudio::SA_ERROR StdAudio::StdAudioReverbSimple::Heartbeat(const double& timeT
 
 
 
-StdAudio::SA_ERROR StdAudio::StdAudioReverbSimple::CreatePatches() // FUNCTION: SHH 0x10c5a830 // STUB: SHH360 0x82bd56d0
+StdAudio::SA_ERROR StdAudio::StdAudioReverbSimple::CreatePatches() // FUNCTION: SHH 0x10c5a830 // FUNCTION: SHH360 0x82bd56d0
 {
 	SA_ERROR error = StdAudioPipe::CreatePatches();
 	if (IsError(error))
@@ -323,7 +323,7 @@ StdAudio::SA_ERROR StdAudio::StdAudioReverbSimple::CreatePatches() // FUNCTION: 
 
 
 
-StdAudio::SA_ERROR StdAudio::StdAudioReverbSimple::CreatePlugs() // FUNCTION: SHH 0x10c5a8b0 // STUB: SHH360 0x82bd5758
+StdAudio::SA_ERROR StdAudio::StdAudioReverbSimple::CreatePlugs() // FUNCTION: SHH 0x10c5a8b0 // FUNCTION: SHH360 0x82bd5758
 {
 	SA_ERROR error = StdAudioPipe::CreatePlugs();
 	if (IsError(error))
@@ -343,7 +343,7 @@ StdAudio::SA_ERROR StdAudio::StdAudioReverbSimple::CreatePlugs() // FUNCTION: SH
 
 
 
-void StdAudio::StdAudioReverbSimple::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10c5a920 // The existing XML_Attr dispatch expands differently from the retail stream helpers. // STUB: SHH360 0x82bd5dc0
+void StdAudio::StdAudioReverbSimple::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10c5a920 // The existing XML_Attr dispatch expands differently from the retail stream helpers. // FUNCTION: SHH360 0x82bd5dc0
 {
 	StdAudioProcess::XML_Serialize(f);
 	f.XML_Attr("DelayLineLength", m_nDelayLineLength);
@@ -354,7 +354,7 @@ void StdAudio::StdAudioReverbSimple::XML_Serialize(TXMLPropertyFormatter& f) // 
 
 
 
-void StdAudio::StdAudioReverbSimple::SerializeProperties(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10c5a9b0 // The existing XML_Attr dispatch expands differently from the retail stream helpers. // STUB: SHH360 0x82bd5e50
+void StdAudio::StdAudioReverbSimple::SerializeProperties(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10c5a9b0 // The existing XML_Attr dispatch expands differently from the retail stream helpers. // FUNCTION: SHH360 0x82bd5e50
 {
 	bool bReadOrBinary = f.XML_IsReading() || f.XML_IsBinary();
 	if (bReadOrBinary || m_nDelayLineLength != 593)
@@ -368,7 +368,7 @@ void StdAudio::StdAudioReverbSimple::SerializeProperties(TXMLPropertyFormatter& 
 
 
 
-long StdAudio::StdAudioReverbSimple::SetProperties(const char* pProperties) // FUNCTION: SHH 0x10c5aad0 // STUB: SHH360 0x82bd57e8
+long StdAudio::StdAudioReverbSimple::SetProperties(const char* pProperties) // FUNCTION: SHH 0x10c5aad0 // FUNCTION: SHH360 0x82bd57e8
 {
 	const unsigned int* pDelayLineLength = reinterpret_cast<const unsigned int*>(pProperties);
 	const float* pWetness = reinterpret_cast<const float*>(pDelayLineLength + 1);
@@ -389,7 +389,7 @@ long StdAudio::StdAudioReverbSimple::SetProperties(const char* pProperties) // F
 
 
 
-long StdAudio::StdAudioReverbSimple::GetProperties(char* pProperties, bool bSwapEndian) const // FUNCTION: SHH 0x10c5ab20 // STUB: SHH360 0x82bd5830
+long StdAudio::StdAudioReverbSimple::GetProperties(char* pProperties, bool bSwapEndian) const // FUNCTION: SHH 0x10c5ab20 // FUNCTION: SHH360 0x82bd5830
 {
 	unsigned long* pDelayLength = reinterpret_cast<unsigned long*>(pProperties);
 	float* pWetness = reinterpret_cast<float*>(pDelayLength + 1);
@@ -412,3 +412,6 @@ long StdAudio::StdAudioReverbSimple::GetProperties(char* pProperties, bool bSwap
 
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x10c5b020 ??_EStdAudioReverbSimple@StdAudio@@UAEPAXI@Z // FUNCTION: SHH360 0x82bd5d70
+
+// Xbox 360 inline and compiler-generated functions.
+// FUNCTION: SHH360 0x82bd5898 ??_G?$StdAudioBuffer@M@StdAudio@@QAAPAXI@Z

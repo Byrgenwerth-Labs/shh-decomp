@@ -29,7 +29,9 @@ protected:
 	virtual void RenderStereo(unsigned int& nActualInputSamples, float*& pfInput, unsigned int& nActualOutputSamples, float*& pfOutput);
 	virtual void RenderGeneric(unsigned int& nActualInputSamples, float*& pfInput, unsigned int& nActualOutputSamples, float*& pfOutput);
 	float m_fScale[8];
+#ifndef _XBOX
 	unsigned int unk7C;
+#endif
 	unsigned int m_nChannels;
 	bool m_bLowFrequencyEffectChannel;
 	StdAudioSpeaker* m_pSpeaker;

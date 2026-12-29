@@ -16,7 +16,7 @@
 
 
 
-StdAudio::StdAudioStreamPlayer::StdAudioStreamPlayer() // FUNCTION: SHH 0x10c62430 // STUB: SHH360 0x82bda420
+StdAudio::StdAudioStreamPlayer::StdAudioStreamPlayer() // FUNCTION: SHH 0x10c62430 // FUNCTION: SHH360 0x82bda420
 {
 	m_Type = SA_ITEM_PLAYER;
 	m_Size = sizeof(StdAudioStreamPlayer);

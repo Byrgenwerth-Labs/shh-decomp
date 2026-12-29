@@ -180,3 +180,7 @@ void TSoundEmitterParams::Prop_Serialize(TPropertySystem* pPropSystem) // FUNCTI
 {
 	pPropSystem->Prop_AddFlt("Volume Falloff Range", fVolumeRange, 0, 0.0f, 1e38f)->SetHelpText("Distance from the source where volume will be 0");
 }
+
+// Xbox 360 inline and compiler-generated functions.
+// FUNCTION: SHH360 0x82bf6af0 ??0TSoundListener_Base@@QAA@XZ
+// FUNCTION: SHH360 0x82bf6be8 ??0TSoundEmitter_Base@@QAA@XZ

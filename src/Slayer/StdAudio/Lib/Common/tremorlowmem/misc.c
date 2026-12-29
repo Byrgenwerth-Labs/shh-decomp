@@ -1,4 +1,5 @@
 // flags: /D inline=__inline /D LITTLE_ENDIAN=1234 /D BIG_ENDIAN=4321 /D BYTE_ORDER=1234
+// flags-x360: /Oi /D inline=__inline /D LITTLE_ENDIAN=1234 /D BIG_ENDIAN=4321 /D BYTE_ORDER=4321 /D _LOW_ACCURACY_
 /********************************************************************
  *                                                                  *
  * THIS FILE IS PART OF THE OggVorbis SOFTWARE CODEC SOURCE CODE.   *
@@ -177,7 +178,7 @@ static void _ripremove(void *ptr){
   pointers[insert]=NULL;
 }
 
-void _VDBG_dump(void){ // FUNCTION: SHH 0x10c708a0 // STUB: SHH360 0x82be4910
+void _VDBG_dump(void){ // FUNCTION: SHH 0x10c708a0 // FUNCTION: SHH360 0x82be4910
   int i;
   for(i=0;i<ptop;i++){
     head *ptr=pointers[i];

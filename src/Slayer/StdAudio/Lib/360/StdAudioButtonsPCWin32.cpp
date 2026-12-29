@@ -1,3 +1,4 @@
+#ifndef _XBOX
 #include "StdAudioButtons360.h"
 #include <windows.h>
 #include "../../StdAudioFilter.h"
@@ -100,3 +101,4 @@ StdAudio::SA_ERROR StdAudio::StdAudioButtons::Get(unsigned long& buttonsChanged,
 
 
 }
+#endif

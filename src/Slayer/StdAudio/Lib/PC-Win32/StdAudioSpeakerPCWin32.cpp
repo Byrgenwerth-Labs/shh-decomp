@@ -1,3 +1,4 @@
+#ifndef _XBOX
 #include "StdAudioSpeakerPCWin32.h"
 #include "../Common/StdAudioDebug.h"
 #include "../Common/StdAudioLockAuto.h"
@@ -476,3 +477,4 @@ void* pvDSBuffer;
 // GLOBAL: SHH 0x11b7d60c
 unsigned int s_nTotalBytesSent;
 }
+#endif

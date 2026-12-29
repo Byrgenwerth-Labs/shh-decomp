@@ -43,7 +43,7 @@ static StdAudioItem* _CreateItem(const char* name) // FUNCTION: SHH 0x10c39710 s
 
 
 
-StdAudioItem* StdAudioController::operator()(TXMLPropertyFormatter& f, const char* name) const // FUNCTION: SHH 0x10c39660 // STUB: SHH360 0x82bc0688
+StdAudioItem* StdAudioController::operator()(TXMLPropertyFormatter& f, const char* name) const // FUNCTION: SHH 0x10c39660 // FUNCTION: SHH360 0x82bc0688
 {
 	if (StrICmp("GroupEntry", name) == 0)
 		return NULL;
@@ -62,7 +62,7 @@ StdAudioItem* StdAudioController::operator()(TXMLPropertyFormatter& f, const cha
 
 
 
-StdAudioItem* StdAudioController::Instance(const char* name, TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10c3b8a0 // STUB: SHH360 0x82bc0710
+StdAudioItem* StdAudioController::Instance(const char* name, TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10c3b8a0 // FUNCTION: SHH360 0x82bc0710
 {
 	if (StrICmp("GroupEntry", name) == 0)
 		return NULL;

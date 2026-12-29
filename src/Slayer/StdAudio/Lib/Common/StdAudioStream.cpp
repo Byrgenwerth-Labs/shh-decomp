@@ -17,7 +17,7 @@ namespace StdAudio {
 unsigned int s_nStreams = 0;
 // GLOBAL: SHH 0x11b7ce88
 StdAudioLock s_lStreamCount; }
-StdAudio::StdAudioStream::StdAudioStream() // FUNCTION: SHH 0x10c5f930 // STUB: SHH360 0x82bd9df0
+StdAudio::StdAudioStream::StdAudioStream() // FUNCTION: SHH 0x10c5f930 // FUNCTION: SHH360 0x82bd9df0
 {
 	m_Length = 0;
 	m_hFile = 0;
@@ -30,36 +30,39 @@ StdAudio::StdAudioStream::StdAudioStream() // FUNCTION: SHH 0x10c5f930 // STUB: 
 	m_bIsReadPending.Set(false);
 	m_bIsOpening.Set(false);
 	m_bIsDetaching.Set(false);
+#ifndef _XBOX
 	unk5C.Set(false);
+#endif
 	StdAudioStream::Reset();
 }
-StdAudio::StdAudioStream::~StdAudioStream() // FUNCTION: SHH 0x10c5fab0 // STUB: SHH360 0x82bd90f0
+StdAudio::StdAudioStream::~StdAudioStream() // FUNCTION: SHH 0x10c5fab0 // FUNCTION: SHH360 0x82bd90f0
 {
+#ifndef _XBOX
 	unk5C.Set(true);
 	if (m_bIsAttached)
 	{
 
 
-
-
-
-
 		STDAUDIO_DEBUG("Stream is attached at destroy time!");
 		DumpToDebug();
 	}
+#endif
 	while ((m_bIsOpening.Get() || m_bIsReadPending.Get()) && !m_pContext->IsDying())
 	{
 
+#ifndef _XBOX
 		STDAUDIO_DEBUG("Read or opening pending during object destruction; waiting");
+#endif
 		StdAudioRest::Rest();
 	}
+#ifndef _XBOX
 	StdAudioLockAuto autoLock(m_lReadIssue);
+#endif
 	if (m_hFile)
 	{
-
-
-
+#ifndef _XBOX
 		STDAUDIO_DEBUG("Closing file");
+#endif
 		StdFile::AsyncClose(m_hFile, 0, 0, 0);
 	}
 	{
@@ -71,20 +74,10 @@ StdAudio::StdAudioStream::~StdAudioStream() // FUNCTION: SHH 0x10c5fab0 // STUB:
 		}
 	}
 }
-StdAudio::SA_ERROR StdAudio::StdAudioStream::Reset() // FUNCTION: SHH 0x10c5fd10 // STUB: SHH360 0x82bd9230
+StdAudio::SA_ERROR StdAudio::StdAudioStream::Reset() // FUNCTION: SHH 0x10c5fd10 // FUNCTION: SHH360 0x82bd9230
 {
 	while (m_bIsReadPending.Get() && !m_pContext->IsDying())
 	{
-
-
-
-
-
-
-
-
-
-
 		STDAUDIO_DEBUG("Read or opening pending during stream reset; waiting");
 		StdAudioRest::Rest();
 	}
@@ -95,12 +88,12 @@ StdAudio::SA_ERROR StdAudio::StdAudioStream::Prebuffer() // FUNCTION: SHH 0x10c5
 {
 	return SA_ERROR_OK;
 }
-StdAudio::SA_ERROR StdAudio::StdAudioStream::Prebuffer(StdAudioString sFileName) // FUNCTION: SHH 0x10c5fdb0 // STUB: SHH360 0x82bd9018
+StdAudio::SA_ERROR StdAudio::StdAudioStream::Prebuffer(StdAudioString sFileName) // FUNCTION: SHH 0x10c5fdb0 // FUNCTION: SHH360 0x82bd9018
 {
 	m_FileName = sFileName;
 	return Prebuffer();
 }
-StdAudio::SA_ERROR StdAudio::StdAudioStream::ProcessEvent(StdAudio::StdAudioEvent* pCurrentEvent) // FUNCTION: SHH 0x10c5fe20 // STUB: SHH360 0x82bd9078
+StdAudio::SA_ERROR StdAudio::StdAudioStream::ProcessEvent(StdAudio::StdAudioEvent* pCurrentEvent) // FUNCTION: SHH 0x10c5fe20 // FUNCTION: SHH360 0x82bd9078
 {
 	switch (pCurrentEvent->m_EventType)
 	{
@@ -112,6 +105,7 @@ StdAudio::SA_ERROR StdAudio::StdAudioStream::ProcessEvent(StdAudio::StdAudioEven
 }
 namespace StdAudio
 {
+#ifndef _XBOX
 static bool CheckDeferredDestroy(StdAudioStream* pStream)
 {
 	StdAudioPlayer* pPlayer = 0;
@@ -119,7 +113,6 @@ static bool CheckDeferredDestroy(StdAudioStream* pStream)
 		pPlayer = pStream->m_pParentPlayer;
 	if (pPlayer && pPlayer->unk7C.Get())
 	{
-
 
 
 
@@ -143,6 +136,7 @@ static bool CheckDeferredDestroy(StdAudioStream* pStream)
 	}
 	return false;
 }
+#endif
 static void StdAudioStreamOpenCallback(StdFileCallbackResults& results, void* pData) // FUNCTION: SHH 0x10c61330 static StdAudio::StdAudioStreamOpenCallback
 {
 	StdAudioStream* pStream = static_cast<StdAudioStream*>(pData);
@@ -180,17 +174,6 @@ static void StdAudioStreamOpenCallback(StdFileCallbackResults& results, void* pD
 		pStream->m_Length = StdFile::Length(*pStream->m_sQualifiedFileAndPath);
 		if (pStream->m_Length <= 0)
 		{
-
-
-
-
-
-
-
-
-
-
-
 			STDAUDIO_DEBUG(*TString("Stream not found: %s", *pStream->m_sQualifiedFileAndPath));
 			pStream->m_pbOutput->Unlock();
 			if (pStream->m_pParentPlayer)
@@ -198,8 +181,10 @@ static void StdAudioStreamOpenCallback(StdFileCallbackResults& results, void* pD
 			else
 				pStream->Stop();
 		}
+#ifndef _XBOX
 		if (CheckDeferredDestroy(pStream))
 			return;
+#endif
 		pStream->m_bIsOpening.Set(false);
 	}
 }
@@ -208,37 +193,11 @@ static void StdAudioStreamReadCallback(StdFileCallbackResults& results, void* pD
 	StdAudioStream* pStream = static_cast<StdAudioStream*>(pData);
 	if (!pStream->m_pContext || !pStream->m_Id || IsError(pStream->m_Id))
 	{
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 		STDAUDIO_DEBUG("Invalid context callback on read -- engine may have been shut down");
 		return;
 	}
 	if (results.ErrorCode)
 	{
-
 		STDAUDIO_DEBUG("Error in AsyncRead: does input stream file exist?");
 		pStream->Stop();
 		return;
@@ -248,11 +207,6 @@ static void StdAudioStreamReadCallback(StdFileCallbackResults& results, void* pD
 	{
 		if (IsError(ppbOutput->m_Id))
 		{
-
-
-
-
-
 			STDAUDIO_DEBUG("Async callback received after outgoing patch was destroyed!");
 			return;
 		}
@@ -262,29 +216,29 @@ static void StdAudioStreamReadCallback(StdFileCallbackResults& results, void* pD
 			if (eResult == SA_ERROR_CANNOT_LOCK)
 				StdAudioRest::Rest();
 			else
-
-
 				STDAUDIO_DEBUG("Could not lock downstream patch for release of buffer");
 		}
+#ifndef _XBOX
 		ppbOutput->unk5C.Set(false);
+#endif
 		ppbOutput->ReleaseInputBuffer();
 		ppbOutput->Unlock();
 	}
 	else
 	{
-
-
-
 		STDAUDIO_DEBUG("Input buffer vanished -- was stream detached?");
 	}
+#ifndef _XBOX
 	if (!ppbOutput->m_bBufferEnabled.Get())
 	{
-
 		STDAUDIO_DEBUG("Buffer disabled at conclusion of read!");
 		pStream->DumpToDebug();
 	}
+#endif
+#ifndef _XBOX
 	if (CheckDeferredDestroy(pStream))
 		return;
+#endif
 	pStream->m_bIsReadPending.Set(false);
 }
 static void StdAudioStreamSeekCallback(StdFileCallbackResults& results, void* pData) // FUNCTION: SHH 0x10c608c0 static StdAudio::StdAudioStreamSeekCallback
@@ -292,14 +246,6 @@ static void StdAudioStreamSeekCallback(StdFileCallbackResults& results, void* pD
 	StdAudioStream* pStream = static_cast<StdAudioStream*>(pData);
 	if (results.ErrorCode)
 	{
-
-
-
-
-
-
-
-
 		STDAUDIO_DEBUG("Error in AsyncSeek: does input stream file exist?");
 		pStream->Stop();
 	}
@@ -309,13 +255,17 @@ static void StdAudioStreamSeekCallback(StdFileCallbackResults& results, void* pD
 	}
 }
 }
-StdAudio::SA_ERROR StdAudio::StdAudioStream::Heartbeat(const double& timeToWork) // FUNCTION: SHH 0x10c5fe60 // STUB: SHH360 0x82bd9f30
+StdAudio::SA_ERROR StdAudio::StdAudioStream::Heartbeat(const double& timeToWork) // FUNCTION: SHH 0x10c5fe60 // FUNCTION: SHH360 0x82bd9f30
 {
 	unsigned int nRequestedSamples;
 	StdAudioLockAuto autoLock(m_lReadIssue);
-	if (m_bIsOpening.Get() || m_bIsReadPending.Get() || m_bIsDetaching.Get() || !m_pParentPlayer || (m_pParentPlayer && m_pParentPlayer->unk7C.Get()) || !m_hFile || !m_Length || !m_bIsAttached)
+	if (m_bIsOpening.Get() || m_bIsReadPending.Get() || m_bIsDetaching.Get()
+#ifndef _XBOX
+		|| !m_pParentPlayer || (m_pParentPlayer && m_pParentPlayer->unk7C.Get())
+#endif
+		 || !m_hFile || !m_Length || !m_bIsAttached)
 		return StdAudioProcess::Heartbeat(timeToWork);
-	if (m_pbOutput && m_pbOutput->HasWriters())
+	if (m_pbOutput && m_pbOutput->IsReceivingInput())
 		m_pbOutput->Heartbeat(0.0);
 	if (m_nReadHead >= static_cast<unsigned int>(m_Length) && m_pParentPlayer && m_pParentPlayer->WillLoop())
 	{
@@ -324,64 +274,6 @@ StdAudio::SA_ERROR StdAudio::StdAudioStream::Heartbeat(const double& timeToWork)
 		int sfErr = StdFile::AsyncSeek(m_hFile, SeekPosStart, 0, StdAudioStreamSeekCallback, 0, this);
 		if (sfErr)
 		{
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 			STDAUDIO_DEBUG("Async seek request rejected");
 			Stop();
 			return SA_ERROR_PATCH_EMPTY;
@@ -393,7 +285,7 @@ StdAudio::SA_ERROR StdAudio::StdAudioStream::Heartbeat(const double& timeToWork)
 	nRequestedSamples = 0x30000;
 	if (!m_pbOutput)
 		return SA_ERROR_CANNOT_ATTACH;
-	if (m_pbOutput->HasWriters())
+	if (m_pbOutput->IsReceivingInput())
 		return StdAudioProcess::Heartbeat(timeToWork);
 	if (IsError(m_pbOutput->Lock()))
 		return SA_ERROR_CANNOT_LOCK;
@@ -406,43 +298,9 @@ StdAudio::SA_ERROR StdAudio::StdAudioStream::Heartbeat(const double& timeToWork)
 		if (m_nReadHead >= static_cast<unsigned int>(m_Length))
 		{
 			m_pbOutput->Unlock();
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+#ifndef _XBOX
 			STDAUDIO_DEBUG("Read head exceeded length");
+#endif
 			return StdAudioProcess::Heartbeat(timeToWork);
 		}
 	}
@@ -451,11 +309,43 @@ StdAudio::SA_ERROR StdAudio::StdAudioStream::Heartbeat(const double& timeToWork)
 	if (nActualSamples)
 	{
 		m_bIsReadPending.Set(true);
+#ifndef _XBOX
 		m_pbOutput->unk5C.Set(true);
+#endif
 		m_nReadHead += nActualSamples;
 		int sfErr = StdFile::AsyncRead(m_hFile, nActualSamples, m_pReadBuffer, StdAudioStreamReadCallback, 0, this);
 		if (sfErr)
 		{
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -482,20 +372,19 @@ StdAudio::SA_ERROR StdAudio::StdAudioStream::Heartbeat(const double& timeToWork)
 	m_pbOutput->Unlock();
 	return StdAudioProcess::Heartbeat(timeToWork);
 }
-unsigned int StdAudio::StdAudioStream::GetDataLength() // FUNCTION: SHH 0x10c60940 // STUB: SHH360 0x82bd90d8
+unsigned int StdAudio::StdAudioStream::GetDataLength() // FUNCTION: SHH 0x10c60940 // FUNCTION: SHH360 0x82bd90d8
 {
 	if (m_Length)
 		return m_Length;
 	return SA_ERROR_UNKNOWN_LENGTH;
 }
-void StdAudio::StdAudioStream::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10c60970 // STUB: SHH360 0x82bda2d0
+void StdAudio::StdAudioStream::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10c60970 // FUNCTION: SHH360 0x82bda2d0
 {
 	StdAudioProcess::XML_Serialize(f);
 	if (f.XML_IsReading())
 	{
 		TString fileName;
 		fileName = *m_FileName;
-
 
 
 
@@ -520,27 +409,26 @@ void StdAudio::StdAudioStream::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTI
 		f.XML_Attr("FileName", fileName);
 	}
 }
-StdAudio::SA_ERROR StdAudio::StdAudioStream::Attach() // FUNCTION: SHH 0x10c60b10 // STUB: SHH360 0x82bd9688
+StdAudio::SA_ERROR StdAudio::StdAudioStream::Attach() // FUNCTION: SHH 0x10c60b10 // FUNCTION: SHH360 0x82bd9688
 {
+#ifndef _XBOX
 	m_bIsDetaching.Set(false);
+#endif
 	StdAudioLockAuto readLock(m_lReadIssue);
+#ifndef _XBOX
 	if (!m_pParentPlayer || (m_pParentPlayer && m_pParentPlayer->unk7C.Get()))
 	{
-
-
-
-
-
 		STDAUDIO_DEBUG("Can't attach right now; parent player is being destroyed");
 		return SA_ERROR_CANNOT_ATTACH;
 	}
+#endif
 	if (m_pContext->GetPreCaching())
 	{
-
-
+#ifndef _XBOX
 		STDAUDIO_DEBUG(*TString("Attempted to attach stream %s during precache phase", *m_FileName));
 		if (true)
 			return SA_ERROR_CANNOT_ATTACH;
+#endif
 		return SA_ERROR_CANNOT_ATTACH;
 	}
 	if (m_FileName == "")
@@ -567,13 +455,6 @@ StdAudio::SA_ERROR StdAudio::StdAudioStream::Attach() // FUNCTION: SHH 0x10c60b1
 			}
 			else
 			{
-
-
-
-
-
-
-
 
 
 
@@ -635,7 +516,7 @@ StdAudio::SA_ERROR StdAudio::StdAudioStream::Attach() // FUNCTION: SHH 0x10c60b1
 }
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x10c623f0 ??_EStdAudioStream@StdAudio@@UAEPAXI@Z // FUNCTION: SHH360 0x82bd9ee0
-StdAudio::SA_ERROR StdAudio::StdAudioStream::Detach() // FUNCTION: SHH 0x10c615c0 // STUB: SHH360 0x82bd9a00
+StdAudio::SA_ERROR StdAudio::StdAudioStream::Detach() // FUNCTION: SHH 0x10c615c0 // FUNCTION: SHH360 0x82bd9a00
 {
 	StdAudioLockAuto autoLock(m_lReadIssue);
 	m_bIsDetaching.Set(true);
@@ -647,6 +528,68 @@ StdAudio::SA_ERROR StdAudio::StdAudioStream::Detach() // FUNCTION: SHH 0x10c615c
 			m_bIsCounted = false;
 		}
 	}
+#ifdef _XBOX
+	while (m_bIsReadPending.Get())
+		StdAudioRest::Rest();
+
+	if (m_bIsReadPending.Get())
+
+
+
+
+
+		STDAUDIO_DEBUG("Pending read somehow set up during detach; memory stomp may occur");
+
+	if (m_bIsReadPending.Get() && m_pbOutput && IsOK(m_pbOutput->m_Id) && m_pbOutput->IsReceivingInput())
+	{
+		if (IsError(m_pbOutput->LockTurn()))
+		{
+
+
+
+			STDAUDIO_DEBUG("Output of stream not lockable for detach");
+		}
+		else
+		{
+			m_pbOutput->ReleaseInputBuffer();
+			StdAudioPatchByte* ppbOutput = m_pbOutput;
+			m_pbOutput = 0;
+			ppbOutput->Unlock();
+		}
+	}
+	while (m_bIsOpening.Get())
+		StdAudioRest::Rest();
+	if (m_hFile)
+	{
+		StdFile::AsyncClose(m_hFile, 0, 0, 0);
+		m_hFile = 0;
+	}
+	Reset();
+	if (m_bIsReadPending.Get())
+	{
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+		STDAUDIO_DEBUG("Pending read set up somehow during detach; memory stomp may occur");
+	}
+	m_bIsDetaching.Set(false);
+	Lock();
+	m_bIsAttached = false;
+	Unlock();
+#else
 	if (m_hFile)
 	{
 		StdFile::AsyncClose(m_hFile, 0, 0, 0);
@@ -673,7 +616,6 @@ StdAudio::SA_ERROR StdAudio::StdAudioStream::Detach() // FUNCTION: SHH 0x10c615c
 
 
 
-
 		STDAUDIO_DEBUG("Closing while opening!");
 		StdAudioRest::Rest();
 	}
@@ -693,9 +635,10 @@ StdAudio::SA_ERROR StdAudio::StdAudioStream::Detach() // FUNCTION: SHH 0x10c615c
 		STDAUDIO_DEBUG("Pending read set up somehow during detach; memory stomp may occur");
 	}
 	m_bIsAttached = false;
+#endif
 	return SA_ERROR_OK;
 }
-StdAudio::SA_ERROR StdAudio::StdAudioStream::CreatePlugs() // FUNCTION: SHH 0x10c61850 // STUB: SHH360 0x82bd9c90
+StdAudio::SA_ERROR StdAudio::StdAudioStream::CreatePlugs() // FUNCTION: SHH 0x10c61850 // FUNCTION: SHH360 0x82bd9c90
 {
 	StdAudioGroup* pgOutputs = 0;
 	StdAudioPlug* pplOutput = 0;

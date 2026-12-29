@@ -36,7 +36,7 @@ struct StdAudioCue : public StdAudioTimeline
 	StdAudioCue(const StdAudioCue&);
 	virtual ~StdAudioCue();
 	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x10c2fc40 // FUNCTION: SHH360 0x82bb7760
-	static const char* XML_GetName() { return "StdAudioCue"; }
+	static const char* XML_GetName() { return "StdAudioCue"; } // FUNCTION: SHH360 0x82bad618
 	virtual void XML_Serialize(TXMLPropertyFormatter& f);
 	virtual void SerializeProperties(TXMLPropertyFormatter& f);
 	virtual long SetProperties(const char* pProperties);
@@ -44,7 +44,11 @@ struct StdAudioCue : public StdAudioTimeline
 	virtual SA_ERROR Attach();
 	virtual SA_ERROR Detach();
 	virtual SA_ERROR CreatePossessions();
+#ifdef _XBOX
+	virtual void DeleteDependents();
+#else
 	virtual SA_ERROR DeleteDependents();
+#endif
 	virtual SA_ERROR Set3D(bool bIs3D);
 	virtual bool Get3D();
 	virtual int GetPitchGain();

@@ -23,7 +23,7 @@ struct StdAudioListener : public StdAudioItem
 	StdAudioListener() {}
 	virtual ~StdAudioListener() {}
 	virtual const char* XML_GetInstName() const;
-	static const char* XML_GetName() { return "StdAudioListener"; }
+	static const char* XML_GetName() { return "StdAudioListener"; } // FUNCTION: SHH360 0x82bad570
 	virtual SA_ERROR Set(TMatrix4* pMatrix);
 	TMatrix4* Get();
 };
@@ -33,7 +33,7 @@ struct StdAudioPositioner : public StdAudioPositionerBase
 	StdAudioPositioner();
 	virtual ~StdAudioPositioner();
 	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x10c518f0 // FUNCTION: SHH360 0x82bcf1a0
-	static const char* XML_GetName() { return "StdAudioPositioner"; }
+	static const char* XML_GetName() { return "StdAudioPositioner"; } // FUNCTION: SHH360 0x82bad5e8
 	virtual void XML_Serialize(TXMLPropertyFormatter& f);
 	virtual long SetProperties(const char* pProperties);
 	virtual long GetProperties(char* pProperties, bool bSwapEndian) const;
@@ -57,14 +57,14 @@ protected:
 struct StdAudioPositionerStripped : public StdAudioPositioner
 {
 	virtual const char* XML_GetInstName() const;
-	static const char* XML_GetName() { return "StdAudioPositionerStripped"; }
+	static const char* XML_GetName() { return "StdAudioPositionerStripped"; } // FUNCTION: SHH360 0x82bad5f8
 };
 
 struct StdAudioPositionerManual : public StdAudioPositionerBase
 {
 	StdAudioPositionerManual();
 	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x10c53300 // FUNCTION: SHH360 0x82bd0a18
-	static const char* XML_GetName() { return "StdAudioPositionerManual"; }
+	static const char* XML_GetName() { return "StdAudioPositionerManual"; } // FUNCTION: SHH360 0x82bad608
 	virtual void XML_Serialize(TXMLPropertyFormatter& f);
 	virtual void SerializeProperties(TXMLPropertyFormatter& f);
 	virtual SA_ERROR Attach();

@@ -20,7 +20,7 @@ const float defaultTrimmerVelocity = 0.025f;
 
 
 
-StdAudio::StdAudioTrimmer::StdAudioTrimmer() // FUNCTION: SHH 0x10c63ad0 // STUB: SHH360 0x82bdb7b0
+StdAudio::StdAudioTrimmer::StdAudioTrimmer() // FUNCTION: SHH 0x10c63ad0 // FUNCTION: SHH360 0x82bdb7b0
 {
 	m_Type = SA_ITEM_TRIMMER;
 	m_fValue = defaultTrimmerValue;
@@ -29,12 +29,12 @@ StdAudio::StdAudioTrimmer::StdAudioTrimmer() // FUNCTION: SHH 0x10c63ad0 // STUB
 	m_Size = sizeof(StdAudioTrimmer);
 }
 
-StdAudio::StdAudioTrimmer::~StdAudioTrimmer() // FUNCTION: SHH 0x10c63b40 // STUB: SHH360 0x82bdb828
+StdAudio::StdAudioTrimmer::~StdAudioTrimmer() // FUNCTION: SHH 0x10c63b40 // FUNCTION: SHH360 0x82bdb828
 {
 
 }
 
-StdAudio::SA_ERROR StdAudio::StdAudioTrimmer::CreatePossessions() // FUNCTION: SHH 0x10c63ba0 // STUB: SHH360 0x82bdb580
+StdAudio::SA_ERROR StdAudio::StdAudioTrimmer::CreatePossessions() // FUNCTION: SHH 0x10c63ba0 // FUNCTION: SHH360 0x82bdb580
 {
 
 
@@ -45,7 +45,7 @@ StdAudio::SA_ERROR StdAudio::StdAudioTrimmer::CreatePossessions() // FUNCTION: S
 
 }
 
-StdAudio::SA_ERROR StdAudio::StdAudioTrimmer::Heartbeat(const double& timeToWork) // FUNCTION: SHH 0x10c63bd0 // STUB: SHH360 0x82bdb8d8
+StdAudio::SA_ERROR StdAudio::StdAudioTrimmer::Heartbeat(const double& timeToWork) // FUNCTION: SHH 0x10c63bd0 // FUNCTION: SHH360 0x82bdb8d8
 {
 
 
@@ -98,18 +98,18 @@ StdAudio::SA_ERROR StdAudio::StdAudioTrimmer::BecomeBusProcess() // FUNCTION: SH
 }
 
 
-float StdAudio::StdAudioTrimmer::Get() // FUNCTION: SHH 0x10c63d80 // STUB: SHH360 0x82bdb5c8
+float StdAudio::StdAudioTrimmer::Get() // FUNCTION: SHH 0x10c63d80 // FUNCTION: SHH360 0x82bdb5c8
 {
 
 	return m_fValue;
 }
 
-float StdAudio::StdAudioTrimmer::GetTarget() // FUNCTION: SHH 0x10c63da0 // STUB: SHH360 0x82bdb5d0
+float StdAudio::StdAudioTrimmer::GetTarget() // FUNCTION: SHH 0x10c63da0 // FUNCTION: SHH360 0x82bdb5d0
 {
 	return m_fTarget;
 }
 
-void StdAudio::StdAudioTrimmer::Set(float newValue) // FUNCTION: SHH 0x10c63dc0 // STUB: SHH360 0x82bdb5d8
+void StdAudio::StdAudioTrimmer::Set(float newValue) // FUNCTION: SHH 0x10c63dc0 // FUNCTION: SHH360 0x82bdb5d8
 {
 
 
@@ -119,7 +119,7 @@ void StdAudio::StdAudioTrimmer::Set(float newValue) // FUNCTION: SHH 0x10c63dc0 
 	m_fTarget = newValue;
 }
 
-void StdAudio::StdAudioTrimmer::SetInstantly(float newValue) // FUNCTION: SHH 0x10c63e40 // STUB: SHH360 0x82bdb620
+void StdAudio::StdAudioTrimmer::SetInstantly(float newValue) // FUNCTION: SHH 0x10c63e40 // FUNCTION: SHH360 0x82bdb620
 {
 
 	if ((newValue > m_fValue && m_fVelocity < 0.0) ||
@@ -129,12 +129,12 @@ void StdAudio::StdAudioTrimmer::SetInstantly(float newValue) // FUNCTION: SHH 0x
 	m_fValue = newValue;
 }
 
-float StdAudio::StdAudioTrimmer::GetVelocity() // FUNCTION: SHH 0x10c63ed0 // STUB: SHH360 0x82bdb668
+float StdAudio::StdAudioTrimmer::GetVelocity() // FUNCTION: SHH 0x10c63ed0 // FUNCTION: SHH360 0x82bdb668
 {
 
 	return m_fVelocity;
 }
-void StdAudio::StdAudioTrimmer::SetVelocity(float newVelocity) // FUNCTION: SHH 0x10c63ef0 // STUB: SHH360 0x82bdb670
+void StdAudio::StdAudioTrimmer::SetVelocity(float newVelocity) // FUNCTION: SHH 0x10c63ef0 // FUNCTION: SHH360 0x82bdb670
 {
 	if (newVelocity == 0.0)
 		STDAUDIO_DEBUG("Velocity is zero -- trimmer won't slew");
@@ -143,7 +143,7 @@ void StdAudio::StdAudioTrimmer::SetVelocity(float newVelocity) // FUNCTION: SHH 
 
 }
 
-bool StdAudio::StdAudioTrimmer::IsSlewing() // FUNCTION: SHH 0x10c63f60 // STUB: SHH360 0x82bdb6f0
+bool StdAudio::StdAudioTrimmer::IsSlewing() // FUNCTION: SHH 0x10c63f60 // FUNCTION: SHH360 0x82bdb6f0
 {
 	return m_fTarget != m_fValue;
 }
@@ -160,7 +160,7 @@ StdAudio::SA_ERROR StdAudio::StdAudioTrimmer::Detach() // FUNCTION: SHH 0x10c63f
 }
 
 
-void StdAudio::StdAudioTrimmer::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10c63fe0 // The existing XML_Attr dispatch expands differently from the retail stream helpers. // STUB: SHH360 0x82bdba28
+void StdAudio::StdAudioTrimmer::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10c63fe0 // The existing XML_Attr dispatch expands differently from the retail stream helpers. // FUNCTION: SHH360 0x82bdba28
 {
 	StdAudioProcess::XML_Serialize(f);
 	f.XML_Attr("Value", m_fTarget);
@@ -174,7 +174,7 @@ void StdAudio::StdAudioTrimmer::XML_Serialize(TXMLPropertyFormatter& f) // FUNCT
 
 
 
-void StdAudio::StdAudioTrimmer::SerializeProperties(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10c64050 // The existing XML_Attr dispatch expands differently from the retail stream helpers. // STUB: SHH360 0x82bdba90
+void StdAudio::StdAudioTrimmer::SerializeProperties(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10c64050 // The existing XML_Attr dispatch expands differently from the retail stream helpers. // FUNCTION: SHH360 0x82bdba90
 {
 	bool bReadOrBinary = f.XML_IsReading() || f.XML_IsBinary();
 	if (bReadOrBinary || m_fTarget != defaultTrimmerValue)
@@ -193,7 +193,7 @@ void StdAudio::StdAudioTrimmer::SerializeProperties(TXMLPropertyFormatter& f) //
 
 
 
-long StdAudio::StdAudioTrimmer::SetProperties(const char* pProperties) // FUNCTION: SHH 0x10c64170 // STUB: SHH360 0x82bdb720
+long StdAudio::StdAudioTrimmer::SetProperties(const char* pProperties) // FUNCTION: SHH 0x10c64170 // FUNCTION: SHH360 0x82bdb720
 {
 
 	const float* pValues = reinterpret_cast<const float*>(pProperties);
@@ -204,7 +204,7 @@ long StdAudio::StdAudioTrimmer::SetProperties(const char* pProperties) // FUNCTI
 
 }
 
-long StdAudio::StdAudioTrimmer::GetProperties(char* pProperties, bool bSwapEndian) const // FUNCTION: SHH 0x10c641b0 // STUB: SHH360 0x82bdb748
+long StdAudio::StdAudioTrimmer::GetProperties(char* pProperties, bool bSwapEndian) const // FUNCTION: SHH 0x10c641b0 // FUNCTION: SHH360 0x82bdb748
 {
 	float* pValues = reinterpret_cast<float*>(pProperties);
 	pValues[0] = m_fTarget;
@@ -225,4 +225,4 @@ long StdAudio::StdAudioTrimmer::GetProperties(char* pProperties, bool bSwapEndia
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x10c645f0 ??_EStdAudioTrimmer@StdAudio@@UAEPAXI@Z // STUB: SHH360 0x82bdb870
+// FUNCTION: SHH 0x10c645f0 ??_EStdAudioTrimmer@StdAudio@@UAEPAXI@Z // FUNCTION: SHH360 0x82bdb870

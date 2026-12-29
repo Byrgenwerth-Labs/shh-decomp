@@ -20,22 +20,26 @@ struct StdAudioConfigPlayerParams {
 	unsigned short nFileIndex;
 };
 }
-namespace {
-const double UNKNOWN_TIME = -1.0;
+
+static const double UNKNOWN_TIME = -1.0;
 // GLOBAL: SHH 0x11b7c980
-int s_Players;
-}
+static int s_Players;
+
 #include "../../StdAudioFilter.h"
-StdAudioPlayer::StdAudioPlayer() // FUNCTION: SHH 0x10c4dd70 // STUB: SHH360 0x82bcd5d0
+StdAudioPlayer::StdAudioPlayer() // FUNCTION: SHH 0x10c4dd70 // FUNCTION: SHH360 0x82bcd5d0
 {
 	m_Type = SA_ITEM_PLAYER;
+
 	++s_Players;
+
 	m_FormatType = SA_PATCH_RAW;
 	m_Source = 0;
 	m_Patch = 0;
 	m_Decoder = 0;
 	m_bIsStreaming = false;
+#ifndef _XBOX
 	unk7C.Set(false);
+#endif
 	m_nLoopCount = 0;
 	m_nLoopsLeft = 0;
 	m_pSource = 0;
@@ -45,13 +49,11 @@ StdAudioPlayer::StdAudioPlayer() // FUNCTION: SHH 0x10c4dd70 // STUB: SHH360 0x8
 	m_FileName = m_cFileName;
 	m_Size = sizeof(StdAudioPlayer);
 }
-
-
-StdAudioPlayer::~StdAudioPlayer() // FUNCTION: SHH 0x10c4deb0 // STUB: SHH360 0x82bcd698
+StdAudioPlayer::~StdAudioPlayer() // FUNCTION: SHH 0x10c4deb0 // FUNCTION: SHH360 0x82bcd698
 {
 }
 
-int StdAudioPlayer::MoveToContext(StdAudioContext& context, THashMulti<int>& idHash) // FUNCTION: SHH 0x10c4df20 // STUB: SHH360 0x82bcd6e0
+int StdAudioPlayer::MoveToContext(StdAudioContext& context, THashMulti<int>& idHash) // FUNCTION: SHH 0x10c4df20 // FUNCTION: SHH360 0x82bcd6e0
 {
 	StdAudioContext* pNewContext = &context;
 	StdAudioContext* pOldContext = m_pContext;
@@ -74,14 +76,14 @@ int StdAudioPlayer::MoveToContext(StdAudioContext& context, THashMulti<int>& idH
 
 
 
-SA_ERROR StdAudioPlayer::CreatePossessions() // FUNCTION: SHH 0x10c4dfa0 // STUB: SHH360 0x82bcd748
+SA_ERROR StdAudioPlayer::CreatePossessions() // FUNCTION: SHH 0x10c4dfa0 // FUNCTION: SHH360 0x82bcd748
 {
 	CreateOutputPlug();
 	return StdAudioProcess::CreatePossessions();
 }
 
 
-SA_ERROR StdAudioPlayer::AttachTo(int idDownstreamProcess) // FUNCTION: SHH 0x10c4dfd0 // STUB: SHH360 0x82bcd788
+SA_ERROR StdAudioPlayer::AttachTo(int idDownstreamProcess) // FUNCTION: SHH 0x10c4dfd0 // FUNCTION: SHH360 0x82bcd788
 {
 	Attach();
 	if (m_pDecoder)
@@ -105,7 +107,7 @@ SA_ERROR StdAudioPlayer::AttachTo(int idDownstreamProcess) // FUNCTION: SHH 0x10
 
 
 
-SA_ERROR StdAudioPlayer::CreateOutputPlug() // FUNCTION: SHH 0x10c4e060 // STUB: SHH360 0x82bcdfd0
+SA_ERROR StdAudioPlayer::CreateOutputPlug() // FUNCTION: SHH 0x10c4e060 // FUNCTION: SHH360 0x82bcdfd0
 {
 	if (!m_OutputPlugs)
 	{
@@ -138,7 +140,7 @@ SA_ERROR StdAudioPlayer::CreateOutputPlug() // FUNCTION: SHH 0x10c4e060 // STUB:
 
 
 
-SA_ERROR StdAudioPlayer::SetFormatType(SA_PATCH_FORMAT_TYPE pfType) // FUNCTION: SHH 0x10c4e1f0 // STUB: SHH360 0x82bce0f8
+SA_ERROR StdAudioPlayer::SetFormatType(SA_PATCH_FORMAT_TYPE pfType) // FUNCTION: SHH 0x10c4e1f0 // FUNCTION: SHH360 0x82bce0f8
 {
 	StdAudioPatchMinorType* pMinor;
 	StdAudioSource* pSource = LockTurn<StdAudioSource>(m_Source);
@@ -164,24 +166,19 @@ SA_ERROR StdAudioPlayer::SetFormatType(SA_PATCH_FORMAT_TYPE pfType) // FUNCTION:
 
 
 
-
-SA_ERROR StdAudioPlayer::DetermineFormatTypeFromFileName(StdAudioString fileName) // FUNCTION: SHH 0x10c4e2b0 // STUB: SHH360 0x82bcd830
+SA_ERROR StdAudioPlayer::DetermineFormatTypeFromFileName(StdAudioString fileName) // FUNCTION: SHH 0x10c4e2b0 // FUNCTION: SHH360 0x82bcd830
 {
 	// NOTE: The PC build forces Ogg decoding before the extension checks.
 	m_FormatType = SA_PATCH_OGG;
 	return SA_ERROR_OK;
-
 	if (fileName.IsEmpty())
 		return SA_ERROR_NULL_POINTER;
-
 	char cNameBuffer[512];
 	char* pNameBuffer = cNameBuffer;
 	const char* pFileName = *fileName;
 	while (*pFileName && *pFileName++ != '.') {}
-
 	if (!*pFileName)
 	{
-
 		STDAUDIO_DEBUG("Could not find extension in file name");
 		m_FormatType = SA_PATCH_RAW;
 		return SA_ERROR_NULL_POINTER;
@@ -218,7 +215,7 @@ SA_ERROR StdAudioPlayer::DetermineFormatTypeFromFileName(StdAudioString fileName
 
 
 
-SA_ERROR StdAudioPlayer::CreateDecoder() // FUNCTION: SHH 0x10c4e5c0 // STUB: SHH360 0x82bcd878
+SA_ERROR StdAudioPlayer::CreateDecoder() // FUNCTION: SHH 0x10c4e5c0 // FUNCTION: SHH360 0x82bcd878
 {
 	StdAudioPatchByte* ppbInput;
 	StdAudioDecoder* pDecoder = 0;
@@ -226,6 +223,12 @@ SA_ERROR StdAudioPlayer::CreateDecoder() // FUNCTION: SHH 0x10c4e5c0 // STUB: SH
 	Mem_PushCategory("Decoders", MEMORYGROUP_AUDIO);
 	switch (m_FormatType)
 	{
+#ifdef _XBOX
+		case SA_PATCH_XMA:
+			pDecoder = new StdAudioDecoderXMA;
+			InsertToPossessions(pDecoder->m_Id);
+			break;
+#endif
 		case SA_PATCH_WAV:
 			pDecoder = new StdAudioDecoderWAV;
 			InsertToPossessions(pDecoder->m_Id);
@@ -280,10 +283,7 @@ SA_ERROR StdAudioPlayer::CreateDecoder() // FUNCTION: SHH 0x10c4e5c0 // STUB: SH
 
 
 
-
-
-
-SA_ERROR StdAudioPlayer::Attach() // FUNCTION: SHH 0x10c4e7b0 // STUB: SHH360 0x82bce1d8
+SA_ERROR StdAudioPlayer::Attach() // FUNCTION: SHH 0x10c4e7b0 // FUNCTION: SHH360 0x82bce1d8
 {
 	StdAudioSource* pSource;
 	SA_ERROR eResult;
@@ -404,7 +404,7 @@ SA_ERROR StdAudioPlayer::EnqueueEvent(StdAudioEvent& theEvent) // FUNCTION: SHH 
 
 
 
-SA_ERROR StdAudioPlayer::ProcessEvent(StdAudioEvent* pCurrentEvent) // FUNCTION: SHH 0x10c4eb70 // STUB: SHH360 0x82bce4f8
+SA_ERROR StdAudioPlayer::ProcessEvent(StdAudioEvent* pCurrentEvent) // FUNCTION: SHH 0x10c4eb70 // FUNCTION: SHH360 0x82bce4f8
 {
 	SA_ERROR eResult;
 	switch (pCurrentEvent->m_EventType)
@@ -500,7 +500,7 @@ SA_ERROR StdAudioPlayer::ProcessEvent(StdAudioEvent* pCurrentEvent) // FUNCTION:
 
 
 
-SA_ERROR StdAudioPlayer::Detach() // FUNCTION: SHH 0x10c4eea0 // STUB: SHH360 0x82bcda90
+SA_ERROR StdAudioPlayer::Detach() // FUNCTION: SHH 0x10c4eea0 // FUNCTION: SHH360 0x82bcda90
 {
 	if (m_bIsAttached && m_pSource)
 	{
@@ -516,41 +516,46 @@ SA_ERROR StdAudioPlayer::Detach() // FUNCTION: SHH 0x10c4eea0 // STUB: SHH360 0x
 				break;
 			default:
 
-
 				STDAUDIO_DEBUG("Unrecognized source type");
 				break;
 		}
 	}
+#ifndef _XBOX
 	if (unk7C.Get())
 		m_pParent = 0;
 	SA_ERROR eResult = StdAudioGroup::Detach();
+#endif
 	m_pDecoder = 0;
 	m_pSource = 0;
 	m_pFavoriteChild = 0;
+#ifdef _XBOX
+	return StdAudioGroup::Detach();
+#else
 	return eResult;
+#endif
 }
 
 
 
-SA_ERROR StdAudioPlayer::SetLoopCount(int nLoopCount) // FUNCTION: SHH 0x10c4efc0 // STUB: SHH360 0x82bcdb50
+SA_ERROR StdAudioPlayer::SetLoopCount(int nLoopCount) // FUNCTION: SHH 0x10c4efc0 // FUNCTION: SHH360 0x82bcdb50
 {
 	m_nLoopCount = nLoopCount;
 	return Detach();
 }
 
 
-bool StdAudioPlayer::WillLoop() // FUNCTION: SHH 0x10c4eff0 // STUB: SHH360 0x82bcdb68
+bool StdAudioPlayer::WillLoop() // FUNCTION: SHH 0x10c4eff0 // FUNCTION: SHH360 0x82bcdb68
 {
 	return m_nLoopsLeft != 0;
 }
 
-void StdAudioPlayer::DecoderLooped() // FUNCTION: SHH 0x10c4f010 // STUB: SHH360 0x82bcdb80
+void StdAudioPlayer::DecoderLooped() // FUNCTION: SHH 0x10c4f010 // FUNCTION: SHH360 0x82bcdb80
 {
 	if (m_nLoopsLeft > 0)
 		--m_nLoopsLeft;
 }
 
-SA_ERROR StdAudioPlayer::SetStreaming(bool bIsStreaming) // FUNCTION: SHH 0x10c4f040 // STUB: SHH360 0x82bcdb98
+SA_ERROR StdAudioPlayer::SetStreaming(bool bIsStreaming) // FUNCTION: SHH 0x10c4f040 // FUNCTION: SHH360 0x82bcdb98
 {
 	Lock();
 	if (m_bIsStreaming != bIsStreaming)
@@ -584,7 +589,7 @@ SA_ERROR StdAudioPlayer::SetStreaming(bool bIsStreaming) // FUNCTION: SHH 0x10c4
 
 
 
-bool StdAudioPlayer::GetStreaming() // FUNCTION: SHH 0x10c4f130 // STUB: SHH360 0x82bcdc78
+bool StdAudioPlayer::GetStreaming() // FUNCTION: SHH 0x10c4f130 // FUNCTION: SHH360 0x82bcdc78
 {
 	return m_bIsStreaming;
 }
@@ -594,7 +599,7 @@ bool StdAudioPlayer::DoesProduceSound() // FUNCTION: SHH 0x10c4f150 // FUNCTION:
 	return true;
 }
 
-unsigned int StdAudioPlayer::GetSourceLength() // FUNCTION: SHH 0x10c4f160 // STUB: SHH360 0x82bcdc88
+unsigned int StdAudioPlayer::GetSourceLength() // FUNCTION: SHH 0x10c4f160 // FUNCTION: SHH360 0x82bcdc88
 {
 	if (!m_pSource)
 		return SA_ERROR_UNKNOWN_LENGTH;
@@ -602,7 +607,7 @@ unsigned int StdAudioPlayer::GetSourceLength() // FUNCTION: SHH 0x10c4f160 // ST
 }
 
 
-SA_ERROR StdAudioPlayer::Prebuffer() // FUNCTION: SHH 0x10c4f1a0 // STUB: SHH360 0x82bce7a0
+SA_ERROR StdAudioPlayer::Prebuffer() // FUNCTION: SHH 0x10c4f1a0 // FUNCTION: SHH360 0x82bce7a0
 {
 	StdAudioSource* pSource = LockTurn<StdAudioSample>(m_Source);
 	if (!IsError(pSource))
@@ -615,13 +620,13 @@ SA_ERROR StdAudioPlayer::Prebuffer() // FUNCTION: SHH 0x10c4f1a0 // STUB: SHH360
 }
 
 
-SA_ERROR StdAudioPlayer::Prebuffer(StdAudioString fileName) // FUNCTION: SHH 0x10c4f220 // STUB: SHH360 0x82bcdcb8
+SA_ERROR StdAudioPlayer::Prebuffer(StdAudioString fileName) // FUNCTION: SHH 0x10c4f220 // FUNCTION: SHH360 0x82bcdcb8
 {
 	m_FileName = fileName;
 	return Prebuffer();
 }
 
-SA_ERROR StdAudioPlayer::SetFileName(StdAudioString fileName) // FUNCTION: SHH 0x10c4f290 // STUB: SHH360 0x82bce840
+SA_ERROR StdAudioPlayer::SetFileName(StdAudioString fileName) // FUNCTION: SHH 0x10c4f290 // FUNCTION: SHH360 0x82bce840
 {
 	StdAudioPatchMinorType* pMinor;
 	StdAudioSource* pSource;
@@ -676,122 +681,52 @@ SA_ERROR StdAudioPlayer::SetFileName(StdAudioString fileName) // FUNCTION: SHH 0
 
 
 
-
-
-
-StdAudioString StdAudioPlayer::GetFileName() // FUNCTION: SHH 0x10c4f530 // STUB: SHH360 0x82bcdd18
+StdAudioString StdAudioPlayer::GetFileName() // FUNCTION: SHH 0x10c4f530 // FUNCTION: SHH360 0x82bcdd18
 {
 	return m_FileName;
 }
-
-double StdAudioPlayer::GetOffset() // FUNCTION: SHH 0x10c4f570 // STUB: SHH360 0x82bcdd50
+double StdAudioPlayer::GetOffset() // FUNCTION: SHH 0x10c4f570 // FUNCTION: SHH360 0x82bcdd50
 {
 	if (!m_pDecoder)
 		return UNKNOWN_TIME;
 	return m_pDecoder->GetOffset();
 }
-
-
-double StdAudioPlayer::GetLength() // FUNCTION: SHH 0x10c4f5b0 // STUB: SHH360 0x82bcdd80
+double StdAudioPlayer::GetLength() // FUNCTION: SHH 0x10c4f5b0 // FUNCTION: SHH360 0x82bcdd80
 {
 	if (!m_pDecoder)
 		return UNKNOWN_TIME;
 	return m_pDecoder->m_tLength;
 }
-
-
 bool StdAudioPlayer::IsPlaying() // FUNCTION: SHH 0x10c4f5e0 // FUNCTION: SHH360 0x82bcdda0
 {
 	return StdAudioProcess::IsPlaying();
 }
-
-bool StdAudioPlayer::IsPrerolling() // FUNCTION: SHH 0x10c4f600 // STUB: SHH360 0x82bcdda8
+bool StdAudioPlayer::IsPrerolling() // FUNCTION: SHH 0x10c4f600 // FUNCTION: SHH360 0x82bcdda8
 {
 	if (!m_pDecoder)
 		return false;
 	return m_pDecoder->IsPrerolling();
 }
-
-
-bool StdAudioPlayer::IsPaused() // FUNCTION: SHH 0x10c4f640 // STUB: SHH360 0x82bcddd0
+bool StdAudioPlayer::IsPaused() // FUNCTION: SHH 0x10c4f640 // FUNCTION: SHH360 0x82bcddd0
 {
 	if (!m_pDecoder)
 		return false;
 	return m_pDecoder->IsPaused();
 }
-
-
 bool StdAudioPlayer::IsStopped() // FUNCTION: SHH 0x10c4f680 // FUNCTION: SHH360 0x82bcddf8
 {
 	return StdAudioProcess::IsStopped();
 }
-SA_ERROR StdAudioPlayer::DestroyDependents() // FUNCTION: SHH 0x10c4f6a0
+#ifdef _XBOX
+void StdAudioPlayer::DeleteDependents() // FUNCTION: SHH360 0x82bcde00
 {
-	return StdAudioGroup::DeleteDependents();
-}
-
-
-
-SA_ERROR StdAudioPlayer::DeleteDependents() // FUNCTION: SHH 0x10c4f6c0
-{
-	StdAudioStream* pStream = static_cast<StdAudioStream*>(m_pSource);
-	if (m_pSource && m_pSource->m_Type == SA_ITEM_STREAM)
-	{
-		pStream->m_bIsDetaching.Set(true);
-		{
-			StdAudioLockAuto autoLock(pStream->m_Lock);
-			if (pStream->m_bIsOpening.Get() || pStream->m_bIsReadPending.Get())
-			{
-				StdAudioDecoder* pDecoder;
-				{
-					StdAudioLockAuto readLock(pStream->m_lReadIssue);
-					unk7C.Set(true); // The I/O thread completes the deferred destruction.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-					STDAUDIO_DEBUG("Scheduling destroy from I/O thread:");
-					DumpToDebug();
-					pDecoder = m_pDecoder;
-					if (pDecoder)
-					{
-						SA_ERROR eResult = pDecoder->LockTurn();
-						if (IsError(eResult))
-						{
-
-
-
-
-							STDAUDIO_DEBUG("Decoder not lockable during scheduled destroy");
-							return SA_INFORMATION_ALREADY_INITIALIZED;
-						}
-						pDecoder->Stop();
-						pDecoder->Detach();
-						pDecoder->Unlock();
-					}
-				}
-				pStream->Stop();
-				pStream->Detach();
-				return SA_INFORMATION_ALREADY_INITIALIZED;
-			}
-		}
-		Detach();
-		return DestroyDependents();
-	}
 	Detach();
-	return DestroyDependents();
+	StdAudioGroup::DeleteDependents();
 }
-void StdAudioPlayer::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10c4f920 // STUB: SHH360 0x82bcea60
+#else
+#include "../PC-Win32/StdAudioPlayerDependents.inl"
+#endif
+void StdAudioPlayer::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10c4f920 // FUNCTION: SHH360 0x82bcea60
 {
 	StdAudioGroup::XML_Serialize(f);
 	f.XML_Attr("LoopCount", m_nLoopCount);
@@ -799,14 +734,6 @@ void StdAudioPlayer::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x
 	f.XML_Attr("Source", reinterpret_cast<unsigned int&>(m_Source));
 	f.XML_Attr("Patch", reinterpret_cast<unsigned int&>(m_Patch));
 	f.XML_Attr("Decoder", reinterpret_cast<unsigned int&>(m_Decoder));
-
-
-
-
-
-
-
-
 	if (f.XML_IsReading())
 	{
 		STDAUDIO_DEBUG("Setting name to temp id!");
@@ -827,7 +754,85 @@ void StdAudioPlayer::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x
 	f.XML_EnumAttr("MinorFormatType", reinterpret_cast<unsigned int&>(m_FormatType), g_MinorPatchFormatTypeMap);
 }
 
-void StdAudioPlayer::SerializeProperties(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10c4fb60 // STUB: SHH360 0x82bcec08
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+void StdAudioPlayer::SerializeProperties(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10c4fb60 // FUNCTION: SHH360 0x82bcec08
 {
 	bool bSerializeDefaults = f.XML_IsReading() || f.XML_IsBinary();
 	bool bIsLooping = false;
@@ -839,7 +844,7 @@ void StdAudioPlayer::SerializeProperties(TXMLPropertyFormatter& f) // FUNCTION: 
 		f.XML_Attr("IsStreaming", m_bIsStreaming);
 }
 
-long StdAudioPlayer::SetProperties(const char* pProperties) // FUNCTION: SHH 0x10c4fcb0 // STUB: SHH360 0x82bcde40
+long StdAudioPlayer::SetProperties(const char* pProperties) // FUNCTION: SHH 0x10c4fcb0 // FUNCTION: SHH360 0x82bcde40
 {
 	const StdAudioConfigPlayerParams* pParams = reinterpret_cast<const StdAudioConfigPlayerParams*>(pProperties);
 	m_nLoopCount = pParams->nLoopCount;
@@ -850,7 +855,7 @@ long StdAudioPlayer::SetProperties(const char* pProperties) // FUNCTION: SHH 0x1
 
 
 
-long StdAudioPlayer::GetProperties(char* pProperties, bool bSwapEndian) const // FUNCTION: SHH 0x10c4fcf0 // STUB: SHH360 0x82bcde70
+long StdAudioPlayer::GetProperties(char* pProperties, bool bSwapEndian) const // FUNCTION: SHH 0x10c4fcf0 // FUNCTION: SHH360 0x82bcde70
 {
 	StdAudioConfigPlayerParams* pParams = reinterpret_cast<StdAudioConfigPlayerParams*>(pProperties);
 	pParams->nLoopCount = static_cast<char>(m_nLoopCount);
@@ -865,8 +870,13 @@ long StdAudioPlayer::GetProperties(char* pProperties, bool bSwapEndian) const //
 
 
 
-// FUNCTION: SHH 0x10c506d0 ??_GStdAudioPlayer@StdAudio@@UAEPAXI@Z // STUB: SHH360 0x82bcdf68
+// FUNCTION: SHH 0x10c506d0 ??_GStdAudioPlayer@StdAudio@@UAEPAXI@Z // FUNCTION: SHH360 0x82bcdf68
 // Verify the compiler-generated deleting destructor with the player vtable.
 
 // FUNCTION: SHH 0x10c4fd30 static ValidateName
 // Needs the Standard XML name validator at its original header path.
+
+// Xbox 360 inline and compiler-generated functions.
+// FUNCTION: SHH360 0x82bcde90 ??$LockTurn@UStdAudioSource@StdAudio@@@StdAudioItem@StdAudio@@QAAPAUStdAudioSource@1@H@Z
+// FUNCTION: SHH360 0x82bcded8 ??$LockTurn@UStdAudioDecoder@StdAudio@@@StdAudioItem@StdAudio@@QAAPAUStdAudioDecoder@1@H@Z
+// FUNCTION: SHH360 0x82bcdf20 ??$LockTurn@UStdAudioSample@StdAudio@@@StdAudioItem@StdAudio@@QAAPAUStdAudioSample@1@H@Z

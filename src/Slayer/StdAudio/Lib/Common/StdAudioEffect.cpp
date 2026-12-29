@@ -20,13 +20,13 @@
 
 
 
-StdAudio::StdAudioEffect::StdAudioEffect() // FUNCTION: SHH 0x10c36af0 // STUB: SHH360 0x82bbd5b8
+StdAudio::StdAudioEffect::StdAudioEffect() // FUNCTION: SHH 0x10c36af0 // FUNCTION: SHH360 0x82bbd5b8
 {
 	m_bIsBusProcess = false;
 	m_bOutputSizeForced = false;
 }
 
-StdAudio::StdAudioPatchFloat* StdAudio::StdAudioEffect::ProvideInputPatch(StdAudio::StdAudioString sPatchName) // FUNCTION: SHH 0x10c36b20 // STUB: SHH360 0x82bbe848
+StdAudio::StdAudioPatchFloat* StdAudio::StdAudioEffect::ProvideInputPatch(StdAudio::StdAudioString sPatchName) // FUNCTION: SHH 0x10c36b20 // FUNCTION: SHH360 0x82bbe848
 {
 	StdAudioPatchFloat* ppfInput = CacheInputPatch<StdAudioPatchFloat>(sPatchName);
 	if (!ppfInput)
@@ -81,7 +81,7 @@ StdAudio::StdAudioPatchFloat* StdAudio::StdAudioEffect::ProvideInputPatch(StdAud
 
 
 
-StdAudio::StdAudioPlug* StdAudio::StdAudioEffect::ProvideInputPlug(StdAudio::StdAudioString sPatchName) // FUNCTION: SHH 0x10c36d90 // STUB: SHH360 0x82bbdd40
+StdAudio::StdAudioPlug* StdAudio::StdAudioEffect::ProvideInputPlug(StdAudio::StdAudioString sPatchName) // FUNCTION: SHH 0x10c36d90 // FUNCTION: SHH360 0x82bbdd40
 {
 	StdAudioPatchFloat* ppfInput = CacheInputPatch<StdAudioPatchFloat>(sPatchName);
 	if (!ppfInput)
@@ -127,7 +127,7 @@ StdAudio::StdAudioPlug* StdAudio::StdAudioEffect::ProvideInputPlug(StdAudio::Std
 
 
 
-bool StdAudio::StdAudioEffect::PollControlPatch(StdAudio::StdAudioPatchFloat* ppfControlPatch, float& fControlValue) // FUNCTION: SHH 0x10c37070 // STUB: SHH360 0x82bbe270
+bool StdAudio::StdAudioEffect::PollControlPatch(StdAudio::StdAudioPatchFloat* ppfControlPatch, float& fControlValue) // FUNCTION: SHH 0x10c37070 // FUNCTION: SHH360 0x82bbe270
 {
 	if (ppfControlPatch)
 	{
@@ -156,7 +156,7 @@ bool StdAudio::StdAudioEffect::PollControlPatch(StdAudio::StdAudioPatchFloat* pp
 	return false;
 }
 
-unsigned int StdAudio::StdAudioEffect::CalculateRequestedOutputSamples(const double& timeToWork) // FUNCTION: SHH 0x10c37170 // STUB: SHH360 0x82bbd6b0
+unsigned int StdAudio::StdAudioEffect::CalculateRequestedOutputSamples(const double& timeToWork) // FUNCTION: SHH 0x10c37170 // FUNCTION: SHH360 0x82bbd6b0
 {
 	if (!m_bIsBusProcess)
 		return DetermineFramesToProcess(timeToWork) * m_MinorType.m_NumChannels * 15 / 16;
@@ -173,7 +173,7 @@ StdAudio::SA_ERROR StdAudio::StdAudioEffect::PollControlPatches() // FUNCTION: S
 	return SA_ERROR_OK;
 }
 
-StdAudio::SA_ERROR StdAudio::StdAudioEffect::ProcessEvent(StdAudio::StdAudioEvent* pCurrentEvent) // FUNCTION: SHH 0x10c37200 // STUB: SHH360 0x82bbd748
+StdAudio::SA_ERROR StdAudio::StdAudioEffect::ProcessEvent(StdAudio::StdAudioEvent* pCurrentEvent) // FUNCTION: SHH 0x10c37200 // FUNCTION: SHH360 0x82bbd748
 {
 	switch (pCurrentEvent->m_EventType)
 	{
@@ -220,7 +220,7 @@ StdAudio::SA_ERROR StdAudio::StdAudioEffect::GetEffectRatio(unsigned int& nDivid
 
 
 
-StdAudio::SA_ERROR StdAudio::StdAudioEffect::Heartbeat(const double& timeToWork) // FUNCTION: SHH 0x10c372d0 // STUB: SHH360 0x82bbe390
+StdAudio::SA_ERROR StdAudio::StdAudioEffect::Heartbeat(const double& timeToWork) // FUNCTION: SHH 0x10c372d0 // FUNCTION: SHH360 0x82bbe390
 {
 	if (!m_ppOutput || !m_ppfInput)
 		return SA_ERROR_CANNOT_ATTACH;
@@ -285,17 +285,17 @@ StdAudio::SA_ERROR StdAudio::StdAudioEffect::Heartbeat(const double& timeToWork)
 
 	PollControlPatches();
 
+#ifdef _XBOX
+	unsigned int nRequestedInputSamples = CalculateRequestedInputSamples(nActualOutputSamples);
+#else
 	int nRequestedInputSamples = CalculateRequestedInputSamples(nActualOutputSamples);
+#endif
 	bool bSomeInputSamplesProcessed = false;
 
 	float* pfInput;
 	unsigned int nActualInputSamples;
-	while (nRequestedInputSamples > 0)
+	while (static_cast<int>(nRequestedInputSamples) > 0)
 	{
-
-
-
-
 
 
 
@@ -323,7 +323,7 @@ StdAudio::SA_ERROR StdAudio::StdAudioEffect::Heartbeat(const double& timeToWork)
 		bSomeInputSamplesProcessed = true;
 
 		nRequestedInputSamples -= nActualInputSamples;
-		if (nRequestedInputSamples < 0)
+		if (static_cast<int>(nRequestedInputSamples) < 0)
 		{
 			STDAUDIO_DEBUG("Requested input samples just went negative -- why?");
 		}
@@ -373,7 +373,7 @@ void StdAudio::StdAudioEffect::Render(unsigned int& nActualInputSamples, float*&
 		nActualOutputSamples--;
 	}
 }
-StdAudio::SA_ERROR StdAudio::StdAudioEffect::KickInputPatch() // FUNCTION: SHH 0x10c379c0 // STUB: SHH360 0x82bbd870
+StdAudio::SA_ERROR StdAudio::StdAudioEffect::KickInputPatch() // FUNCTION: SHH 0x10c379c0 // FUNCTION: SHH360 0x82bbd870
 {
 	if (m_bIsAttached && m_ppfInput)
 	{
@@ -390,7 +390,7 @@ StdAudio::SA_ERROR StdAudio::StdAudioEffect::KickInputPatch() // FUNCTION: SHH 0
 
 
 
-StdAudio::SA_ERROR StdAudio::StdAudioEffect::ChangeImpedance(StdAudio::SA_PATCH_MAJOR_TYPE* pMajorType, StdAudio::StdAudioPatchMinorType* pMinorType) // FUNCTION: SHH 0x10c37a80 // STUB: SHH360 0x82bbd948
+StdAudio::SA_ERROR StdAudio::StdAudioEffect::ChangeImpedance(StdAudio::SA_PATCH_MAJOR_TYPE* pMajorType, StdAudio::StdAudioPatchMinorType* pMinorType) // FUNCTION: SHH 0x10c37a80 // FUNCTION: SHH360 0x82bbd948
 {
 	if (m_bIsBusProcess)
 	{
@@ -406,7 +406,11 @@ StdAudio::SA_ERROR StdAudio::StdAudioEffect::ChangeImpedance(StdAudio::SA_PATCH_
 		if (!IsError(pPlug))
 		{
 			pPlug->m_MajorType = *pMajorType;
+#ifdef _XBOX
+			memcpy(&pPlug->m_MinorType, &m_MinorType, sizeof(StdAudioPatchMinorType));
+#else
 			pPlug->m_MinorType = m_MinorType;
+#endif
 			pPlug->Unlock();
 		}
 
@@ -414,7 +418,11 @@ StdAudio::SA_ERROR StdAudio::StdAudioEffect::ChangeImpedance(StdAudio::SA_PATCH_
 		if (!IsError(pPlug))
 		{
 			pPlug->m_MajorType = *pMajorType;
+#ifdef _XBOX
+			memcpy(&pPlug->m_MinorType, &m_MinorType, sizeof(StdAudioPatchMinorType));
+#else
 			pPlug->m_MinorType = m_MinorType;
+#endif
 			pPlug->Unlock();
 		}
 
@@ -425,7 +433,7 @@ StdAudio::SA_ERROR StdAudio::StdAudioEffect::ChangeImpedance(StdAudio::SA_PATCH_
 	return SA_INFORMATION_IMPEDANCE_CHANGED;
 }
 
-StdAudio::SA_ERROR StdAudio::StdAudioEffect::BecomeBusProcess() // FUNCTION: SHH 0x10c37c60 // STUB: SHH360 0x82bbdf80
+StdAudio::SA_ERROR StdAudio::StdAudioEffect::BecomeBusProcess() // FUNCTION: SHH 0x10c37c60 // FUNCTION: SHH360 0x82bbdf80
 {
 	if (!m_bIsBusProcess)
 	{
@@ -461,4 +469,11 @@ StdAudio::SA_ERROR StdAudio::StdAudioEffect::BecomeBusProcess() // FUNCTION: SHH
 }
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x10c38450 ??_GStdAudioEffect@StdAudio@@UAEPAXI@Z // STUB: SHH360 0x82bbd648
+// FUNCTION: SHH 0x10c38450 ??_GStdAudioEffect@StdAudio@@UAEPAXI@Z // FUNCTION: SHH360 0x82bbd648
+
+// Xbox 360 inline and compiler-generated functions.
+// FUNCTION: SHH360 0x82bbd600 ??1StdAudioEffect@StdAudio@@UAA@XZ
+// FUNCTION: SHH360 0x82bbdad0 ?GetInputAlignment@?$StdAudioPatchBase@M@StdAudio@@QAAGXZ
+// FUNCTION: SHH360 0x82bbdb98 ??$LockTurn@UStdAudioGroup@StdAudio@@@StdAudioItem@StdAudio@@QAAPAUStdAudioGroup@1@H@Z
+// FUNCTION: SHH360 0x82bbdbe0 ??$LockTurn@UStdAudioPlug@StdAudio@@@StdAudioItem@StdAudio@@QAAPAUStdAudioPlug@1@H@Z
+// FUNCTION: SHH360 0x82bbdc28 ??$LockTurn@UStdAudioPatchFloat@StdAudio@@@StdAudioItem@StdAudio@@QAAPAUStdAudioPatchFloat@1@H@Z

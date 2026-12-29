@@ -19,7 +19,7 @@ const float s_DefaultVolumeMax = 0.0f;
 
 
 
-StdAudio::StdAudioPitchGain::StdAudioPitchGain() // FUNCTION: SHH 0x10c49e00 // STUB: SHH360 0x82bcc1c0
+StdAudio::StdAudioPitchGain::StdAudioPitchGain() // FUNCTION: SHH 0x10c49e00 // FUNCTION: SHH360 0x82bcc1c0
 {
 	m_fPitch = s_DefaultPitch;
 	m_fPitchMin = s_DefaultPitchMin;
@@ -54,11 +54,11 @@ StdAudio::StdAudioPitchGain::StdAudioPitchGain() // FUNCTION: SHH 0x10c49e00 // 
 
 }
 
-StdAudio::StdAudioPitchGain::~StdAudioPitchGain() // FUNCTION: SHH 0x10c49fe0 // STUB: SHH360 0x82bcafa8
+StdAudio::StdAudioPitchGain::~StdAudioPitchGain() // FUNCTION: SHH 0x10c49fe0 // FUNCTION: SHH360 0x82bcafa8
 {
 }
 
-StdAudio::SA_ERROR StdAudio::StdAudioPitchGain::PollControlPatches() // FUNCTION: SHH 0x10c4a050 // STUB: SHH360 0x82bcaff0
+StdAudio::SA_ERROR StdAudio::StdAudioPitchGain::PollControlPatches() // FUNCTION: SHH 0x10c4a050 // FUNCTION: SHH360 0x82bcaff0
 {
 	float fOriginalPitch = m_fPitch;
 	float fOriginalVolume = m_fVolume;
@@ -92,12 +92,12 @@ StdAudio::SA_ERROR StdAudio::StdAudioPitchGain::PollControlPatches() // FUNCTION
 
 
 
-float StdAudio::StdAudioPitchGain::GetVolumeScalar() // FUNCTION: SHH 0x10c4a2f0 // STUB: SHH360 0x82bcb1b0
+float StdAudio::StdAudioPitchGain::GetVolumeScalar() // FUNCTION: SHH 0x10c4a2f0 // FUNCTION: SHH360 0x82bcb1b0
 {
 	return m_fVolumeScalar;
 }
 
-StdAudio::SA_ERROR StdAudio::StdAudioPitchGain::SetVolumeScalar(float fScalar) // FUNCTION: SHH 0x10c4a310 // STUB: SHH360 0x82bcb1b8
+StdAudio::SA_ERROR StdAudio::StdAudioPitchGain::SetVolumeScalar(float fScalar) // FUNCTION: SHH 0x10c4a310 // FUNCTION: SHH360 0x82bcb1b8
 {
 	m_fVolumeScalar = fScalar;
 	return SA_ERROR_OK;
@@ -106,7 +106,7 @@ StdAudio::SA_ERROR StdAudio::StdAudioPitchGain::SetVolumeScalar(float fScalar) /
 
 }
 
-StdAudio::SA_ERROR StdAudio::StdAudioPitchGain::Reset() // FUNCTION: SHH 0x10c4a330 // STUB: SHH360 0x82bcbf38
+StdAudio::SA_ERROR StdAudio::StdAudioPitchGain::Reset() // FUNCTION: SHH 0x10c4a330 // FUNCTION: SHH360 0x82bcbf38
 {
 	m_fRandomPitchMod = StdAudioMath::RandomFloat(m_fPitchMin, m_fPitchMax);
 	m_fRandomVolMod = StdAudioMath::RandomFloat(m_fVolumeMax, m_fVolumeMin);
@@ -119,7 +119,7 @@ StdAudio::SA_ERROR StdAudio::StdAudioPitchGain::Reset() // FUNCTION: SHH 0x10c4a
 
 }
 
-StdAudio::SA_ERROR StdAudio::StdAudioPitchGain::Attach() // FUNCTION: SHH 0x10c4a3c0 // STUB: SHH360 0x82bcc038
+StdAudio::SA_ERROR StdAudio::StdAudioPitchGain::Attach() // FUNCTION: SHH 0x10c4a3c0 // FUNCTION: SHH360 0x82bcc038
 {
 	m_ppfPitch = CacheInputPatch<StdAudioPatchFloat>("Pitch");
 	m_ppfPitchMax = CacheInputPatch<StdAudioPatchFloat>("PitchVarMax");
@@ -133,7 +133,7 @@ StdAudio::SA_ERROR StdAudio::StdAudioPitchGain::Attach() // FUNCTION: SHH 0x10c4
 
 	m_ppfInput->AddReader(m_Id);
 	m_ppfInput->SetOutputAlignment(1);
-	m_ppfInput->Resize(2048);
+	m_ppfInput->Resize(2 * DEFAULT_BUFFER_LENGTH);
 	return StdAudioPipe::Attach();
 
 
@@ -144,7 +144,7 @@ StdAudio::SA_ERROR StdAudio::StdAudioPitchGain::Attach() // FUNCTION: SHH 0x10c4
 
 }
 
-StdAudio::SA_ERROR StdAudio::StdAudioPitchGain::Detach() // FUNCTION: SHH 0x10c4a550 // STUB: SHH360 0x82bcb1c8
+StdAudio::SA_ERROR StdAudio::StdAudioPitchGain::Detach() // FUNCTION: SHH 0x10c4a550 // FUNCTION: SHH360 0x82bcb1c8
 {
 	if (m_ppfInput)
 		m_ppfInput->RemoveReader(m_Id);
@@ -159,7 +159,7 @@ StdAudio::SA_ERROR StdAudio::StdAudioPitchGain::Detach() // FUNCTION: SHH 0x10c4
 
 }
 
-unsigned int StdAudio::StdAudioPitchGain::CalculateRequestedOutputSamples(const double& timeToWork) // FUNCTION: SHH 0x10c4a5e0 // STUB: SHH360 0x82bcb238
+unsigned int StdAudio::StdAudioPitchGain::CalculateRequestedOutputSamples(const double& timeToWork) // FUNCTION: SHH 0x10c4a5e0 // FUNCTION: SHH360 0x82bcb238
 {
 	unsigned int nOutputSamples = DetermineFramesToProcess(timeToWork) * m_MinorType.m_NumChannels * 7 / 8;
 	return nOutputSamples;
@@ -172,7 +172,7 @@ unsigned int StdAudio::StdAudioPitchGain::CalculateRequestedOutputSamples(const 
 
 }
 
-unsigned int StdAudio::StdAudioPitchGain::CalculateRequestedInputSamples(unsigned int nActualOutputSamples) // FUNCTION: SHH 0x10c4a620 // STUB: SHH360 0x82bcb288
+unsigned int StdAudio::StdAudioPitchGain::CalculateRequestedInputSamples(unsigned int nActualOutputSamples) // FUNCTION: SHH 0x10c4a620 // FUNCTION: SHH360 0x82bcb288
 {
 	if (m_fVolumeStart != m_fVolumeEnd)
 		m_fVolumeAccel = (m_fVolumeEnd - m_fVolumeStart) / nActualOutputSamples;
@@ -218,7 +218,7 @@ unsigned int StdAudio::StdAudioPitchGain::CalculateRequestedInputSamples(unsigne
 }
 
 
-void StdAudio::StdAudioPitchGain::RenderMonoToMonoVariableVolumePitch(unsigned int& nActualInputSamples, float*& pfInput, unsigned int& nActualOutputSamples, float*& pfOutput) // FUNCTION: SHH 0x10c4a770 // STUB: SHH360 0x82bcb370
+void StdAudio::StdAudioPitchGain::RenderMonoToMonoVariableVolumePitch(unsigned int& nActualInputSamples, float*& pfInput, unsigned int& nActualOutputSamples, float*& pfOutput) // FUNCTION: SHH 0x10c4a770 // FUNCTION: SHH360 0x82bcb370
 {
 	float fInputPatchOffset;
 	float fFirstSampleAmount;
@@ -242,7 +242,11 @@ void StdAudio::StdAudioPitchGain::RenderMonoToMonoVariableVolumePitch(unsigned i
 		fbIndexInsideBounds = nInputPatchOffset + 1 >= nActualInputSamples;
 
 		*pfOutput++ += (fFirstSampleAmount * pfInput[nInputPatchOffset]
+#ifdef _XBOX
+			+ fbIndexInsideBounds * (pfInput[nInputPatchOffset + 1] * fSecondSampleAmount)) * fVol;
+#else
 			+ fSecondSampleAmount * pfInput[nInputPatchOffset + 1] * fbIndexInsideBounds) * fVol;
+#endif
 		fInputPatchOffset += fPitch;
 		--nActualOutputSamples;
 	}
@@ -269,7 +273,7 @@ void StdAudio::StdAudioPitchGain::RenderMonoToMonoVariableVolumePitch(unsigned i
 
 
 
-void StdAudio::StdAudioPitchGain::RenderMonoToMono(unsigned int& nActualInputSamples, float*& pfInput, unsigned int& nActualOutputSamples, float*& pfOutput) // FUNCTION: SHH 0x10c4a910 // STUB: SHH360 0x82bcb468
+void StdAudio::StdAudioPitchGain::RenderMonoToMono(unsigned int& nActualInputSamples, float*& pfInput, unsigned int& nActualOutputSamples, float*& pfOutput) // FUNCTION: SHH 0x10c4a910 // FUNCTION: SHH360 0x82bcb468
 {
 	if (m_fVolumeAccel != 0.0 || m_fPitchAccel != 0.0)
 	{
@@ -296,7 +300,7 @@ void StdAudio::StdAudioPitchGain::RenderMonoToMono(unsigned int& nActualInputSam
 	}
 	RenderMonoToMonoFixedVolumePitch(nActualInputSamples, pfInput, nActualOutputSamples, pfOutput);
 }
-void StdAudio::StdAudioPitchGain::RenderMonoToMonoNoPitch(unsigned int& nActualInputSamples, float*& pfInput, unsigned int& nActualOutputSamples, float*& pfOutput) // FUNCTION: SHH 0x10c4aa50 // STUB: SHH360 0x82bcb4f8
+void StdAudio::StdAudioPitchGain::RenderMonoToMonoNoPitch(unsigned int& nActualInputSamples, float*& pfInput, unsigned int& nActualOutputSamples, float*& pfOutput) // FUNCTION: SHH 0x10c4aa50 // FUNCTION: SHH360 0x82bcb4f8
 {
 	nActualOutputSamples -= nActualInputSamples;
 	while (nActualInputSamples--)
@@ -326,7 +330,7 @@ void StdAudio::StdAudioPitchGain::RenderMonoToMonoNoPitchNoVolume(unsigned int& 
 }
 
 
-void StdAudio::StdAudioPitchGain::RenderMonoToMonoFixedVolumePitch(unsigned int& nActualInputSamples, float*& pfInput, unsigned int& nActualOutputSamples, float*& pfOutput) // FUNCTION: SHH 0x10c4ab70 // STUB: SHH360 0x82bcb5f0
+void StdAudio::StdAudioPitchGain::RenderMonoToMonoFixedVolumePitch(unsigned int& nActualInputSamples, float*& pfInput, unsigned int& nActualOutputSamples, float*& pfOutput) // FUNCTION: SHH 0x10c4ab70 // FUNCTION: SHH360 0x82bcb5f0
 {
 	float fActualOutputSamples;
 	float fInputPatchOffset;
@@ -345,8 +349,13 @@ void StdAudio::StdAudioPitchGain::RenderMonoToMonoFixedVolumePitch(unsigned int&
 
 
 
+#ifdef _XBOX
+	fActualInputSamples = floor(fActualInputSamples);
+	fActualOutputSamples = floor(fActualOutputSamples + 0.5f);
+#else
 	fActualInputSamples = floorf(fActualInputSamples);
 	fActualOutputSamples = floorf(fActualOutputSamples + 0.5f);
+#endif
 	nActualInputSamples -= static_cast<unsigned int>(fActualInputSamples) + 1;
 	nActualOutputSamples -= static_cast<unsigned int>(fActualOutputSamples);
 	fPitch = fActualInputSamples / fActualOutputSamples;
@@ -355,7 +364,11 @@ void StdAudio::StdAudioPitchGain::RenderMonoToMonoFixedVolumePitch(unsigned int&
 	while (nInterpolations--)
 	{
 		fSecondSampleAmount = fInputPatchOffset - fabsf(fInputPatchOffset);
+#ifdef _XBOX
+		fFirstSampleAmount = 1.0f - fSecondSampleAmount;
+#else
 		fFirstSampleAmount = 1.0 - fSecondSampleAmount;
+#endif
 		nInputPatchOffset = static_cast<unsigned int>(fInputPatchOffset);
 		*pfOutput++ = (fFirstSampleAmount * pfInput[nInputPatchOffset]
 			+ fSecondSampleAmount * pfInput[nInputPatchOffset + 1]) * m_fVolumeStart;
@@ -391,7 +404,7 @@ void StdAudio::StdAudioPitchGain::RenderMonoToMonoFixedVolumePitch(unsigned int&
 
 
 
-void StdAudio::StdAudioPitchGain::Render(unsigned int& nActualInputSamples, float*& pfInput, unsigned int& nActualOutputSamples, float*& pfOutput) // FUNCTION: SHH 0x10c4ae20 // STUB: SHH360 0x82bcb758
+void StdAudio::StdAudioPitchGain::Render(unsigned int& nActualInputSamples, float*& pfInput, unsigned int& nActualOutputSamples, float*& pfOutput) // FUNCTION: SHH 0x10c4ae20 // FUNCTION: SHH360 0x82bcb758
 {
 	if (m_MinorType.m_NumChannels == 1)
 		RenderMonoToMono(nActualInputSamples, pfInput, nActualOutputSamples, pfOutput);
@@ -437,7 +450,7 @@ void StdAudio::StdAudioPitchGain::Render(unsigned int& nActualInputSamples, floa
 
 
 
-StdAudio::SA_ERROR StdAudio::StdAudioPitchGain::CreatePatches() // FUNCTION: SHH 0x10c4af80 // STUB: SHH360 0x82bcb818
+StdAudio::SA_ERROR StdAudio::StdAudioPitchGain::CreatePatches() // FUNCTION: SHH 0x10c4af80 // FUNCTION: SHH360 0x82bcb818
 {
 	SA_ERROR error = StdAudioPipe::CreatePatches();
 	if (IsError(error))
@@ -470,7 +483,7 @@ StdAudio::SA_ERROR StdAudio::StdAudioPitchGain::CreatePatches() // FUNCTION: SHH
 
 }
 
-StdAudio::SA_ERROR StdAudio::StdAudioPitchGain::ProcessEvent(StdAudio::StdAudioEvent* pCurrentEvent) // FUNCTION: SHH 0x10c4b170 // STUB: SHH360 0x82bcb998
+StdAudio::SA_ERROR StdAudio::StdAudioPitchGain::ProcessEvent(StdAudio::StdAudioEvent* pCurrentEvent) // FUNCTION: SHH 0x10c4b170 // FUNCTION: SHH360 0x82bcb998
 {
 	switch (pCurrentEvent->m_EventType)
 	{
@@ -484,7 +497,7 @@ StdAudio::SA_ERROR StdAudio::StdAudioPitchGain::ProcessEvent(StdAudio::StdAudioE
 
 }
 
-StdAudio::SA_ERROR StdAudio::StdAudioPitchGain::CreatePlugs() // FUNCTION: SHH 0x10c4b1b0 // STUB: SHH360 0x82bcb9f8
+StdAudio::SA_ERROR StdAudio::StdAudioPitchGain::CreatePlugs() // FUNCTION: SHH 0x10c4b1b0 // FUNCTION: SHH360 0x82bcb9f8
 {
 	SA_ERROR error = StdAudioPipe::CreatePlugs();
 	if (IsError(error))
@@ -512,7 +525,7 @@ StdAudio::SA_ERROR StdAudio::StdAudioPitchGain::CreatePlugs() // FUNCTION: SHH 0
 
 }
 
-float StdAudio::StdAudioPitchGain::GetPlugControlVariable(StdAudio::StdAudioString plugName) const // FUNCTION: SHH 0x10c4b340 // STUB: SHH360 0x82bcbb60
+float StdAudio::StdAudioPitchGain::GetPlugControlVariable(StdAudio::StdAudioString plugName) const // FUNCTION: SHH 0x10c4b340 // FUNCTION: SHH360 0x82bcbb60
 {
 	if (plugName == "Pitch")
 		return m_fPitch;
@@ -530,7 +543,7 @@ float StdAudio::StdAudioPitchGain::GetPlugControlVariable(StdAudio::StdAudioStri
 
 }
 
-void StdAudio::StdAudioPitchGain::SetPlugControlVariable(StdAudio::StdAudioString plugName, float fValue) // FUNCTION: SHH 0x10c4b520 // STUB: SHH360 0x82bcbca0
+void StdAudio::StdAudioPitchGain::SetPlugControlVariable(StdAudio::StdAudioString plugName, float fValue) // FUNCTION: SHH 0x10c4b520 // FUNCTION: SHH360 0x82bcbca0
 {
 	if (plugName == "Pitch")
 		m_fPitch = fValue;
@@ -548,7 +561,7 @@ void StdAudio::StdAudioPitchGain::SetPlugControlVariable(StdAudio::StdAudioStrin
 		StdAudioProcess::SetPlugControlVariable(plugName, fValue);
 }
 
-void StdAudio::StdAudioPitchGain::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10c4b670 // The existing XML_Attr dispatch expands differently from the retail stream helpers. // STUB: SHH360 0x82bcc300
+void StdAudio::StdAudioPitchGain::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10c4b670 // The existing XML_Attr dispatch expands differently from the retail stream helpers. // FUNCTION: SHH360 0x82bcc300
 {
 	StdAudioProcess::XML_Serialize(f);
 	f.XML_Attr("Pitch", m_fPitch);
@@ -562,7 +575,7 @@ void StdAudio::StdAudioPitchGain::XML_Serialize(TXMLPropertyFormatter& f) // FUN
 
 
 
-void StdAudio::StdAudioPitchGain::SerializeProperties(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10c4b720 // The existing XML_Attr dispatch expands differently from the retail stream helpers. // STUB: SHH360 0x82bcc3b8
+void StdAudio::StdAudioPitchGain::SerializeProperties(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10c4b720 // The existing XML_Attr dispatch expands differently from the retail stream helpers. // FUNCTION: SHH360 0x82bcc3b8
 {
 	bool bReadOrBinary = f.XML_IsReading() || f.XML_IsBinary();
 	if (bReadOrBinary || m_fPitch != s_DefaultPitch)
@@ -583,7 +596,7 @@ void StdAudio::StdAudioPitchGain::SerializeProperties(TXMLPropertyFormatter& f) 
 
 
 
-long StdAudio::StdAudioPitchGain::SetProperties(const char* pProperties) // FUNCTION: SHH 0x10c4b8f0 // STUB: SHH360 0x82bcbde0
+long StdAudio::StdAudioPitchGain::SetProperties(const char* pProperties) // FUNCTION: SHH 0x10c4b8f0 // FUNCTION: SHH360 0x82bcbde0
 {
 	const float* pValues = reinterpret_cast<const float*>(pProperties);
 	m_fPitch = pValues[0];
@@ -596,7 +609,7 @@ long StdAudio::StdAudioPitchGain::SetProperties(const char* pProperties) // FUNC
 
 }
 
-long StdAudio::StdAudioPitchGain::GetProperties(char* pProperties, bool bSwapEndian) const // FUNCTION: SHH 0x10c4b960 // STUB: SHH360 0x82bcbe20
+long StdAudio::StdAudioPitchGain::GetProperties(char* pProperties, bool bSwapEndian) const // FUNCTION: SHH 0x10c4b960 // FUNCTION: SHH360 0x82bcbe20
 {
 	float* pValues = reinterpret_cast<float*>(pProperties);
 	pValues[0] = m_fPitch;
@@ -621,5 +634,9 @@ long StdAudio::StdAudioPitchGain::GetProperties(char* pProperties, bool bSwapEnd
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x10c4c4d0 ??_GStdAudioPitchGain@StdAudio@@UAEPAXI@Z // STUB: SHH360 0x82bcc298
+// FUNCTION: SHH 0x10c4c4d0 ??_GStdAudioPitchGain@StdAudio@@UAEPAXI@Z // FUNCTION: SHH360 0x82bcc298
 // FUNCTION: SHH 0x10c4c430 ??1StdAudioEffect@StdAudio@@UAE@XZ
+
+// Xbox 360 inline and compiler-generated functions.
+// FUNCTION: SHH360 0x82bcaf68 ?SemitonesToRatio@StdAudioMath@StdAudio@@SAMM@Z
+// FUNCTION: SHH360 0x82bcae70 ?floor@@YAMM@Z

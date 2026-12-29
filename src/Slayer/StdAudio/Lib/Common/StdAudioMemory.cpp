@@ -146,11 +146,15 @@ StdAudioLock s_MemoryLock;
 
 
 
-void StdAudio::StdAudioMemory::Initialize() // FUNCTION: SHH 0x10c7dab0 // STUB: SHH360 0x82bed620
+void StdAudio::StdAudioMemory::Initialize() // FUNCTION: SHH 0x10c7dab0 // FUNCTION: SHH360 0x82bed620
 {
 	Mem_PushCategory("StdAudio generic memory pool", MEMORYGROUP_AUDIO);
 	dl_mspace_mallopt(M_TRIM_THRESHOLD, 1024 * 1024 * 1024);
+#ifdef _XBOX
+	s_AudioSpace = create_mspace(4 * 1024 * 1024, 0);
+#else
 	s_AudioSpace = create_mspace(32 * 1024 * 1024, 0);
+#endif
 	Mem_PopCategory("StdAudio generic memory pool");
 
 
@@ -185,7 +189,7 @@ void StdAudio::StdAudioMemory::Initialize() // FUNCTION: SHH 0x10c7dab0 // STUB:
 
 }
 
-void StdAudio::StdAudioMemory::ResetHeap() // FUNCTION: SHH 0x10c7db00 // STUB: SHH360 0x82bed680
+void StdAudio::StdAudioMemory::ResetHeap() // FUNCTION: SHH 0x10c7db00 // FUNCTION: SHH360 0x82bed680
 {
 	s_bAudioSoftHeapReset = 1;
 	dl_mspace_malloc_stats(s_AudioSpace);
@@ -209,19 +213,15 @@ void StdAudio::StdAudioMemory::Shutdown() // FUNCTION: SHH 0x10c7db50 // FUNCTIO
 
 
 
-void* StdAudio::StdAudioMemory::Malloc(unsigned int size) // FUNCTION: SHH 0x10c7db70 // STUB: SHH360 0x82bed728
+void* StdAudio::StdAudioMemory::Malloc(unsigned int size) // FUNCTION: SHH 0x10c7db70 // FUNCTION: SHH360 0x82bed728
 {
 	while (s_MemoryLock.Lock(reinterpret_cast<int>(&s_MemoryLock)) == SA_ERROR_CANNOT_LOCK)
 		StdAudioRest::Rest();
 	void* p = dl_mspace_malloc(s_AudioSpace, size);
 	s_MemoryLock.Unlock();
+#ifndef _XBOX
 	if (!p)
 	{
-
-
-
-
-
 
 
 
@@ -231,21 +231,21 @@ void* StdAudio::StdAudioMemory::Malloc(unsigned int size) // FUNCTION: SHH 0x10c
 		STDAUDIO_DEBUG("Out of memory condition!");
 		dl_mspace_malloc_stats(s_AudioSpace);
 	}
+#endif
 	return p;
 
 
 }
 
-void* StdAudio::StdAudioMemory::Memalign(unsigned int alignment, unsigned int size) // FUNCTION: SHH 0x10c7dc10 // STUB: SHH360 0x82bed7a0
+void* StdAudio::StdAudioMemory::Memalign(unsigned int alignment, unsigned int size) // FUNCTION: SHH 0x10c7dc10 // FUNCTION: SHH360 0x82bed7a0
 {
 	while (s_MemoryLock.Lock(reinterpret_cast<int>(&s_MemoryLock)) == SA_ERROR_CANNOT_LOCK)
 		StdAudioRest::Rest();
 	void* p = dl_mspace_memalign(s_AudioSpace, alignment, size);
 	s_MemoryLock.Unlock();
+#ifndef _XBOX
 	if (!p)
 	{
-
-
 
 
 
@@ -253,12 +253,13 @@ void* StdAudio::StdAudioMemory::Memalign(unsigned int alignment, unsigned int si
 		STDAUDIO_DEBUG("Out of memory condition!");
 		dl_mspace_malloc_stats(s_AudioSpace);
 	}
+#endif
 	return p;
 
 
 }
 
-StdAudio::SA_ERROR StdAudio::StdAudioMemory::Free(void* p) // FUNCTION: SHH 0x10c7dcb0 // STUB: SHH360 0x82bed820
+StdAudio::SA_ERROR StdAudio::StdAudioMemory::Free(void* p) // FUNCTION: SHH 0x10c7dcb0 // FUNCTION: SHH360 0x82bed820
 {
 	while (s_MemoryLock.Lock(reinterpret_cast<int>(&s_MemoryLock)) == SA_ERROR_CANNOT_LOCK)
 		StdAudioRest::Rest();
@@ -266,7 +267,6 @@ StdAudio::SA_ERROR StdAudio::StdAudioMemory::Free(void* p) // FUNCTION: SHH 0x10
 	s_MemoryLock.Unlock();
 	return SA_ERROR_OK;
 }
-
 bool StdAudio::StdAudioMemory::IsValid(void* p) // FUNCTION: SHH 0x10c7dd00
 {
 	char* pBase = static_cast<char*>(StdAudioGetMemoryBase());
@@ -284,15 +284,15 @@ bool StdAudio::StdAudioMemory::IsValid(void* p) // FUNCTION: SHH 0x10c7dd00
 	return false;
 }
 
-void* StdAudio::StdAudioObject::operator new(unsigned int size) // FUNCTION: SHH 0x10c7dd70 // STUB: SHH360 0x82bed890
+void* StdAudio::StdAudioObject::operator new(unsigned int size) // FUNCTION: SHH 0x10c7dd70 // FUNCTION: SHH360 0x82bed890
 {
 	while (s_MemoryLock.Lock(reinterpret_cast<int>(&s_MemoryLock)) == SA_ERROR_CANNOT_LOCK)
 		StdAudioRest::Rest();
 	void* p = dl_mspace_malloc(s_AudioSpace, size);
 	s_MemoryLock.Unlock();
+#ifndef _XBOX
 	if (!p)
 	{
-
 
 
 
@@ -301,20 +301,20 @@ void* StdAudio::StdAudioObject::operator new(unsigned int size) // FUNCTION: SHH
 		STDAUDIO_DEBUG("Out of memory condition!");
 		dl_mspace_malloc_stats(s_AudioSpace);
 	}
+#endif
 	return p;
 
 }
 
-void* StdAudio::StdAudioObject::operator new(unsigned int size, const char* file, int line) // FUNCTION: SHH 0x10c7de10 // STUB: SHH360 0x82bed908
+void* StdAudio::StdAudioObject::operator new(unsigned int size, const char* file, int line) // FUNCTION: SHH 0x10c7de10 // FUNCTION: SHH360 0x82bed908
 {
 	while (s_MemoryLock.Lock(reinterpret_cast<int>(&s_MemoryLock)) == SA_ERROR_CANNOT_LOCK)
 		StdAudioRest::Rest();
 	void* p = dl_mspace_malloc(s_AudioSpace, size);
 	s_MemoryLock.Unlock();
+#ifndef _XBOX
 	if (!p)
 	{
-
-
 
 
 
@@ -322,11 +322,12 @@ void* StdAudio::StdAudioObject::operator new(unsigned int size, const char* file
 		STDAUDIO_DEBUG("Out of memory condition!");
 		dl_mspace_malloc_stats(s_AudioSpace);
 	}
+#endif
 	return p;
 
 }
 
-void StdAudio::StdAudioObject::operator delete(void* p) // FUNCTION: SHH 0x10c7deb0 // STUB: SHH360 0x82bed980
+void StdAudio::StdAudioObject::operator delete(void* p) // FUNCTION: SHH 0x10c7deb0 // FUNCTION: SHH360 0x82bed980
 {
 	while (s_MemoryLock.Lock(reinterpret_cast<int>(&s_MemoryLock)) == SA_ERROR_CANNOT_LOCK)
 		StdAudioRest::Rest();
@@ -339,7 +340,7 @@ void StdAudio::StdAudioObject::operator delete(void* p) // FUNCTION: SHH 0x10c7d
 
 }
 
-void StdAudio::StdAudioObject::operator delete(void* p, const char* file, int line) // FUNCTION: SHH 0x10c7def0 // STUB: SHH360 0x82bed9f0
+void StdAudio::StdAudioObject::operator delete(void* p, const char* file, int line) // FUNCTION: SHH 0x10c7def0 // FUNCTION: SHH360 0x82bed9f0
 {
 	while (s_MemoryLock.Lock(reinterpret_cast<int>(&s_MemoryLock)) == SA_ERROR_CANNOT_LOCK)
 		StdAudioRest::Rest();

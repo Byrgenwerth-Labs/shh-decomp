@@ -31,7 +31,7 @@ enum SA_PROCESS_STATE
 struct StdAudioProcess : public StdAudioItem
 {
 	virtual const char* XML_GetInstName() const;
-	static const char* XML_GetName() { return "StdAudioProcess"; }
+	static const char* XML_GetName() { return "StdAudioProcess"; } // FUNCTION: SHH360 0x82bad118
 	StdAudioProcess();
 	virtual ~StdAudioProcess();
 	virtual int MoveToContext(StdAudioContext& context, THashMulti<int>& idHash);

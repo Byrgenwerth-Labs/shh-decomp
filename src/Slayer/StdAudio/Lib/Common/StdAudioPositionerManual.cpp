@@ -17,13 +17,13 @@
 
 
 
-StdAudio::StdAudioPositionerManual::StdAudioPositionerManual() // FUNCTION: SHH 0x10c52910 // STUB: SHH360 0x82bd09c0
+StdAudio::StdAudioPositionerManual::StdAudioPositionerManual() // FUNCTION: SHH 0x10c52910 // FUNCTION: SHH360 0x82bd09c0
 {
 	for (unsigned int i = 0; i < sizeof(m_ppfScale) / sizeof(m_ppfScale[0]); i++)
 		m_ppfScale[i] = 0;
 }
 
-StdAudio::SA_ERROR StdAudio::StdAudioPositionerManual::Attach() // FUNCTION: SHH 0x10c52960 // STUB: SHH360 0x82bd0580
+StdAudio::SA_ERROR StdAudio::StdAudioPositionerManual::Attach() // FUNCTION: SHH 0x10c52960 // FUNCTION: SHH360 0x82bd0580
 {
 	StdAudioString sPatchName;
 	for (unsigned int t = 0; t < m_nChannels; t++)
@@ -46,7 +46,7 @@ StdAudio::SA_ERROR StdAudio::StdAudioPositionerManual::Attach() // FUNCTION: SHH
 
 
 
-StdAudio::SA_ERROR StdAudio::StdAudioPositionerManual::Detach() // FUNCTION: SHH 0x10c52a60 // STUB: SHH360 0x82bd0640
+StdAudio::SA_ERROR StdAudio::StdAudioPositionerManual::Detach() // FUNCTION: SHH 0x10c52a60 // FUNCTION: SHH360 0x82bd0640
 {
 	for (unsigned int i = 0; i < m_nChannels; i++)
 		m_ppfScale[i] = 0;
@@ -54,7 +54,7 @@ StdAudio::SA_ERROR StdAudio::StdAudioPositionerManual::Detach() // FUNCTION: SHH
 }
 
 
-StdAudio::SA_ERROR StdAudio::StdAudioPositionerManual::PollControlPatches() // FUNCTION: SHH 0x10c52ab0 // STUB: SHH360 0x82bd0678
+StdAudio::SA_ERROR StdAudio::StdAudioPositionerManual::PollControlPatches() // FUNCTION: SHH 0x10c52ab0 // FUNCTION: SHH360 0x82bd0678
 {
 	for (unsigned int i = 0; i < m_nChannels; i++)
 		PollControlPatch(m_ppfScale[i], m_fScale[i]);
@@ -62,7 +62,7 @@ StdAudio::SA_ERROR StdAudio::StdAudioPositionerManual::PollControlPatches() // F
 
 }
 
-StdAudio::SA_ERROR StdAudio::StdAudioPositionerManual::CreatePatches() // FUNCTION: SHH 0x10c52b10 // STUB: SHH360 0x82bd06d8
+StdAudio::SA_ERROR StdAudio::StdAudioPositionerManual::CreatePatches() // FUNCTION: SHH 0x10c52b10 // FUNCTION: SHH360 0x82bd06d8
 {
 	SA_ERROR eResult = StdAudioPositionerBase::CreatePatches();
 	if (IsError(eResult))
@@ -90,7 +90,7 @@ StdAudio::SA_ERROR StdAudio::StdAudioPositionerManual::CreatePatches() // FUNCTI
 
 
 
-StdAudio::SA_ERROR StdAudio::StdAudioPositionerManual::CreatePlugs() // FUNCTION: SHH 0x10c52bb0 // STUB: SHH360 0x82bd0780
+StdAudio::SA_ERROR StdAudio::StdAudioPositionerManual::CreatePlugs() // FUNCTION: SHH 0x10c52bb0 // FUNCTION: SHH360 0x82bd0780
 {
 	SA_ERROR eResult = StdAudioPositionerBase::CreatePlugs();
 	if (IsError(eResult))
@@ -119,7 +119,7 @@ StdAudio::SA_ERROR StdAudio::StdAudioPositionerManual::CreatePlugs() // FUNCTION
 
 
 
-StdAudio::SA_ERROR StdAudio::StdAudioPositionerManual::Set(unsigned int nTrimmerIndex, float fNewValue) // FUNCTION: SHH 0x10c52c50 // STUB: SHH360 0x82bd0828
+StdAudio::SA_ERROR StdAudio::StdAudioPositionerManual::Set(unsigned int nTrimmerIndex, float fNewValue) // FUNCTION: SHH 0x10c52c50 // FUNCTION: SHH360 0x82bd0828
 {
 	if (nTrimmerIndex < 0 || nTrimmerIndex >= m_nChannels)
 		return SA_ERROR_OUT_OF_RANGE;
@@ -129,7 +129,7 @@ StdAudio::SA_ERROR StdAudio::StdAudioPositionerManual::Set(unsigned int nTrimmer
 }
 
 
-float StdAudio::StdAudioPositionerManual::Get(unsigned int nTrimmerIndex) const // FUNCTION: SHH 0x10c52c90 // STUB: SHH360 0x82bd0858
+float StdAudio::StdAudioPositionerManual::Get(unsigned int nTrimmerIndex) const // FUNCTION: SHH 0x10c52c90 // FUNCTION: SHH360 0x82bd0858
 {
 	if (nTrimmerIndex < 0 || nTrimmerIndex >= m_nChannels)
 		return static_cast<float>(SA_ERROR_OUT_OF_RANGE);
@@ -137,7 +137,7 @@ float StdAudio::StdAudioPositionerManual::Get(unsigned int nTrimmerIndex) const 
 
 }
 
-void StdAudio::StdAudioPositionerManual::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10c52cd0 // Manual positioner XML name scopes still differ in their emitted frame. // STUB: SHH360 0x82bd0ad8
+void StdAudio::StdAudioPositionerManual::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10c52cd0 // Manual positioner XML name scopes still differ in their emitted frame. // FUNCTION: SHH360 0x82bd0ad8
 {
 	StdAudioProcess::XML_Serialize(f);
 	for (unsigned int i = 0; i < m_nChannels; ++i)
@@ -148,7 +148,7 @@ void StdAudio::StdAudioPositionerManual::XML_Serialize(TXMLPropertyFormatter& f)
 
 
 
-void StdAudio::StdAudioPositionerManual::SerializeProperties(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10c52d40 // STUB: SHH360 0x82bd0b40
+void StdAudio::StdAudioPositionerManual::SerializeProperties(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10c52d40 // FUNCTION: SHH360 0x82bd0b40
 {
 	bool bReadOrBinary = f.XML_IsReading() || f.XML_IsBinary();
 	TString sScaleName;
@@ -168,7 +168,7 @@ void StdAudio::StdAudioPositionerManual::SerializeProperties(TXMLPropertyFormatt
 
 
 
-float StdAudio::StdAudioPositionerManual::GetPlugControlVariable(StdAudioString plugName) const // FUNCTION: SHH 0x10c52e70 // STUB: SHH360 0x82bd0880
+float StdAudio::StdAudioPositionerManual::GetPlugControlVariable(StdAudioString plugName) const // FUNCTION: SHH 0x10c52e70 // FUNCTION: SHH360 0x82bd0880
 {
 	unsigned int nChannel;
 	if (sscanf(*plugName, "Scale%d", &nChannel) == 1)
@@ -183,7 +183,7 @@ float StdAudio::StdAudioPositionerManual::GetPlugControlVariable(StdAudioString 
 
 
 
-void StdAudio::StdAudioPositionerManual::SetPlugControlVariable(StdAudio::StdAudioString plugName, float fValue) // FUNCTION: SHH 0x10c52f30 // STUB: SHH360 0x82bd0920
+void StdAudio::StdAudioPositionerManual::SetPlugControlVariable(StdAudio::StdAudioString plugName, float fValue) // FUNCTION: SHH 0x10c52f30 // FUNCTION: SHH360 0x82bd0920
 {
 	unsigned int nChannel;
 	if (sscanf(*plugName, "Scale%d", &nChannel) == 1)
@@ -193,4 +193,7 @@ void StdAudio::StdAudioPositionerManual::SetPlugControlVariable(StdAudio::StdAud
 }
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x10c53320 ??_GStdAudioPositionerManual@StdAudio@@UAEPAXI@Z // STUB: SHH360 0x82bd0a70
+// FUNCTION: SHH 0x10c53320 ??_GStdAudioPositionerManual@StdAudio@@UAEPAXI@Z // FUNCTION: SHH360 0x82bd0a70
+
+// Xbox 360 inline and compiler-generated functions.
+// FUNCTION: SHH360 0x82bd0a28 ??1StdAudioPositionerManual@StdAudio@@UAA@XZ

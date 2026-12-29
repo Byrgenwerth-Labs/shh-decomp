@@ -16,8 +16,7 @@ enum { SA_DEFAULT_DECODER_INPUT_PATCH_LENGTH = 32768 };
 }
 
 
-
-StdAudio::StdAudioDecoder::StdAudioDecoder() // FUNCTION: SHH 0x10c31b80 // STUB: SHH360 0x82bb9fe8
+StdAudio::StdAudioDecoder::StdAudioDecoder() // FUNCTION: SHH 0x10c31b80 // FUNCTION: SHH360 0x82bb9fe8
 {
 	m_pbInput = 0;
 	m_pfOutput = 0;
@@ -28,16 +27,18 @@ StdAudio::StdAudioDecoder::StdAudioDecoder() // FUNCTION: SHH 0x10c31b80 // STUB
 	m_tLength = unknownTime;
 	m_bZombie.Set(false);
 }
-StdAudio::StdAudioDecoder::~StdAudioDecoder() // FUNCTION: SHH 0x10c31c50 // STUB: SHH360 0x82bb9df8
+StdAudio::StdAudioDecoder::~StdAudioDecoder() // FUNCTION: SHH 0x10c31c50 // FUNCTION: SHH360 0x82bb9df8
 {
+#ifndef _XBOX
 	if (m_bIsAttached)
 	{
 		STDAUDIO_DEBUG("Decoder is attached at destroy time!");
 		DumpToDebug();
 	}
+#endif
 }
 
-StdAudio::SA_ERROR StdAudio::StdAudioDecoder::CreatePlugs() // FUNCTION: SHH 0x10c31d20 // STUB: SHH360 0x82bb9e48
+StdAudio::SA_ERROR StdAudio::StdAudioDecoder::CreatePlugs() // FUNCTION: SHH 0x10c31d20 // FUNCTION: SHH360 0x82bb9e48
 { // The input plug construction path has an unresolved stack slot.
 	if (m_InputPlugs == 0)
 	{
@@ -74,7 +75,7 @@ StdAudio::SA_ERROR StdAudio::StdAudioDecoder::CreatePlugs() // FUNCTION: SHH 0x1
 
 
 
-StdAudio::SA_ERROR StdAudio::StdAudioDecoder::CreatePatches() // FUNCTION: SHH 0x10c31ec0 // STUB: SHH360 0x82bba0e0
+StdAudio::SA_ERROR StdAudio::StdAudioDecoder::CreatePatches() // FUNCTION: SHH 0x10c31ec0 // FUNCTION: SHH360 0x82bba0e0
 {
 	StdAudioPlug* ppInput = GetInputPlug();
 	if (ppInput == 0)
@@ -163,20 +164,24 @@ bool StdAudio::StdAudioDecoder::DoesProduceSound() // FUNCTION: SHH 0x10c32220 /
 
 
 
-StdAudio::SA_ERROR StdAudio::StdAudioDecoder::ProcessEvent(StdAudio::StdAudioEvent* pCurrentEvent) // FUNCTION: SHH 0x10c32230 // MATCH-PENDING: R17, four code-free statements (lines 171-173 in the stop case, 179) at X360 _d lines 161-166 and 170-178 (no code there; owner ruling 2026-12-11) // STUB: SHH360 0x82bb9b20
+StdAudio::SA_ERROR StdAudio::StdAudioDecoder::ProcessEvent(StdAudio::StdAudioEvent* pCurrentEvent) // FUNCTION: SHH 0x10c32230 // MATCH-PENDING: R17, four code-free statements (lines 171-173 in the stop case, 179) at X360 _d lines 161-166 and 170-178 (no code there; owner ruling 2026-12-11) // FUNCTION: SHH360 0x82bb9b20
 {
 	switch (pCurrentEvent->m_EventType)
 	{
 	case SA_EVENT_STOP:
+#ifndef _XBOX
 		if (0) {}
 		if (0) {}
 		if (0) {}
+#endif
 
 		break;
 	case SA_EVENT_START:
 		if (m_bIsAttached && m_pbInput) IsPlaying();
 	}
+#ifndef _XBOX
 	if (0) {}
+#endif
 
 
 
@@ -189,7 +194,7 @@ StdAudio::SA_ERROR StdAudio::StdAudioDecoder::ProcessEvent(StdAudio::StdAudioEve
 
 
 
-unsigned int StdAudio::StdAudioDecoder::GetSourceLength() // FUNCTION: SHH 0x10c32290 // STUB: SHH360 0x82bb9b98
+unsigned int StdAudio::StdAudioDecoder::GetSourceLength() // FUNCTION: SHH 0x10c32290 // FUNCTION: SHH360 0x82bb9b98
 {
 	if (m_pParentPlayer)
 		return m_pParentPlayer->GetSourceLength();
@@ -229,7 +234,7 @@ bool StdAudio::StdAudioDecoder::IsStopped() // FUNCTION: SHH 0x10c32340 // FUNCT
 	return true;
 }
 
-StdAudio::SA_ERROR StdAudio::StdAudioDecoder::Attach() // FUNCTION: SHH 0x10c32350 // STUB: SHH360 0x82bb9c08
+StdAudio::SA_ERROR StdAudio::StdAudioDecoder::Attach() // FUNCTION: SHH 0x10c32350 // FUNCTION: SHH360 0x82bb9c08
 {
 
 
@@ -244,30 +249,22 @@ StdAudio::SA_ERROR StdAudio::StdAudioDecoder::Attach() // FUNCTION: SHH 0x10c323
 
 
 }
-
-
-StdAudio::SA_ERROR StdAudio::StdAudioDecoder::Detach() // FUNCTION: SHH 0x10c32390 // STUB: SHH360 0x82bb9c38
+StdAudio::SA_ERROR StdAudio::StdAudioDecoder::Detach() // FUNCTION: SHH 0x10c32390 // FUNCTION: SHH360 0x82bb9c38
 {
 	m_pbInput = 0;
 	m_pfOutput = 0;
 	m_pParentPlayer = 0;
 	return StdAudioPipe::Detach();
 }
-
-
-StdAudio::SA_ERROR StdAudio::StdAudioDecoder::GiveUp() // FUNCTION: SHH 0x10c323d0 // STUB: SHH360 0x82bb9f78
+StdAudio::SA_ERROR StdAudio::StdAudioDecoder::GiveUp() // FUNCTION: SHH 0x10c323d0 // FUNCTION: SHH360 0x82bb9f78
 {
-
-
 	m_bZombie.Set(true);
 	SA_ERROR error = Stop();
 	if (m_pParentPlayer)
 		error = m_pParentPlayer->Stop();
 	return error;
-
-
 }
-StdAudio::SA_ERROR StdAudio::StdAudioDecoder::KickInputPatch() // FUNCTION: SHH 0x10c32430 // STUB: SHH360 0x82bb9c50
+StdAudio::SA_ERROR StdAudio::StdAudioDecoder::KickInputPatch() // FUNCTION: SHH 0x10c32430 // FUNCTION: SHH360 0x82bb9c50
 {
 	if (m_bIsAttached && m_pbInput && !IsError(m_pbInput->LockTurn()))
 	{
@@ -275,7 +272,6 @@ StdAudio::SA_ERROR StdAudio::StdAudioDecoder::KickInputPatch() // FUNCTION: SHH 
 		m_pbInput->Unlock();
 		return SA_ERROR_OK;
 	}
-
 	STDAUDIO_DEBUG("Input patch could not be locked for heartbeat");
 	return SA_ERROR_CANNOT_LOCK;
 }
@@ -289,4 +285,4 @@ StdAudio::SA_ERROR StdAudio::StdAudioDecoder::KickInputPatch() // FUNCTION: SHH 
 
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x10c328c0 ??1StdAudioPipe@StdAudio@@UAE@XZ
-// FUNCTION: SHH 0x10c32930 ??_EStdAudioDecoder@StdAudio@@UAEPAXI@Z // STUB: SHH360 0x82bba070
+// FUNCTION: SHH 0x10c32930 ??_EStdAudioDecoder@StdAudio@@UAEPAXI@Z // FUNCTION: SHH360 0x82bba070

@@ -17,7 +17,7 @@
 
 
 StdAudio::StdAudioLockAuto::StdAudioLockAuto(StdAudio::StdAudioLock& lock)
-	: m_pLock(&lock) // FUNCTION: SHH 0x10c48590 // STUB: SHH360 0x82bc9e50
+	: m_pLock(&lock) // FUNCTION: SHH 0x10c48590 // FUNCTION: SHH360 0x82bc9e50
 {
 
 

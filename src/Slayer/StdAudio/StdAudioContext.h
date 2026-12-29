@@ -22,7 +22,7 @@ struct StdAudioReaper;
 struct StdAudioContext : public StdAudioTimeline
 {
 	virtual const char* XML_GetInstName() const { return XML_GetName(); }
-	static const char* XML_GetName() { return "StdAudioContext"; }
+	static const char* XML_GetName() { return "StdAudioContext"; } // FUNCTION: SHH360 0x82bad298
 	StdAudioContext();
 	virtual ~StdAudioContext();
 	virtual SA_ERROR EnqueueEvent(StdAudioEvent& theEvent);
@@ -88,13 +88,9 @@ struct StdAudioContext : public StdAudioTimeline
 
 				return reinterpret_cast<T*>(status);
 			}
-
 			lockStatus = m_HashLock.Unlock();
 			if (IsError(lockStatus))
 			{
-
-
-
 				STDAUDIO_DEBUG("Could not unlock hash lock");
 				return reinterpret_cast<T*>(lockStatus);
 			}
@@ -137,7 +133,9 @@ struct StdAudioContext : public StdAudioTimeline
 	unsigned int m_nEventsProcessed;
 	unsigned int m_nHeartbeatsProcessed;
 	void ResetCounters() { m_nEventsProcessed = 0; m_nHeartbeatsProcessed = 0; }
+#ifndef _XBOX
 	StdAudioLock m_IdLock;
+#endif
 	SA_ERROR ScheduleIDForRemoval(int id);
 	SA_ERROR ExecutePendingRemovals();
 	SA_ERROR HandleRemoval(StdAudioItem* pItem);

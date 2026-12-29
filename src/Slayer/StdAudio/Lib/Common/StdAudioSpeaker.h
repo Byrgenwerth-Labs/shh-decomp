@@ -33,19 +33,30 @@ struct StdAudioSpeaker : public StdAudioCollector
 	virtual unsigned int GetHunger() = 0;
 	virtual unsigned int GetPreferredChannels() const;
 	virtual unsigned int GetActualChannels() const;
+#ifndef _XBOX
 	virtual bool IsMusicMuted() { return false; } // FUNCTION: SHH 0x10c5e660
+#endif
 	virtual SA_ERROR SetListenerMatrix(const TMatrix4& matrix);
 	const TMatrix4& GetListenerMatrix() const;
 	virtual SA_ERROR CalculateEarCoefficientsFromAngle(const float fAngle, float* fScale, unsigned int nChannels);
 protected:
 	virtual SA_ERROR CreatePatchAndPlug(StdAudioString, unsigned int, StdAudioPatchFloat**, StdAudioPlug**, StdAudioGroup*);
 	virtual SA_ERROR HeartbeatPatch(const double&, StdAudioPatchFloat*, unsigned int) = 0;
+#ifdef _XBOX
+	StdAudioPatchFloat* m_pPatch[8];
+	StdAudioPlug* m_pPlug[8];
+#else
 	StdAudioPatchFloat* m_pPatch[9];
 	StdAudioPlug* m_pPlug[9];
+#endif
 	StdAudioGroup* m_pInputPlugs;
 	TMatrix4* m_pMatListener;
 	virtual SA_ERROR CopyAndConvertToWAVOrder(float* pfTarget, float* pfSource, unsigned int nActualSamples);
+#ifdef _XBOX
+	virtual SA_ERROR CopyAndDownmix5_1ToStereo(float* pfTarget, float* pfSource, unsigned int nActualSamples);
+#else
 	virtual SA_ERROR CopyAndDownmix5_1ToStereo(float* pfTarget, float* pfSource, unsigned int nActualSamples, unsigned int nChannels);
+#endif
 
 
 

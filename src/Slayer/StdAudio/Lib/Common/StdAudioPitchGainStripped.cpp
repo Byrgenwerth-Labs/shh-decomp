@@ -20,7 +20,7 @@
 
 
 
-StdAudio::StdAudioPitchGainStripped::StdAudioPitchGainStripped() // FUNCTION: SHH 0x10c4c510 // STUB: SHH360 0x82bcc538
+StdAudio::StdAudioPitchGainStripped::StdAudioPitchGainStripped() // FUNCTION: SHH 0x10c4c510 // FUNCTION: SHH360 0x82bcc538
 {
 	m_Type = SA_ITEM_PITCH_GAIN;
 	m_Size = sizeof(StdAudioPitchGainStripped);
@@ -30,7 +30,7 @@ StdAudio::StdAudioPitchGainStripped::~StdAudioPitchGainStripped() // FUNCTION: S
 {
 }
 
-StdAudio::SA_ERROR StdAudio::StdAudioPitchGainStripped::PollControlPatches() // FUNCTION: SHH 0x10c4c570 // STUB: SHH360 0x82bcc5a8
+StdAudio::SA_ERROR StdAudio::StdAudioPitchGainStripped::PollControlPatches() // FUNCTION: SHH 0x10c4c570 // FUNCTION: SHH360 0x82bcc5a8
 {
 	float fOriginalPitch = m_fPitch;
 	float fOriginalVolume = m_fVolume;
@@ -67,7 +67,7 @@ StdAudio::SA_ERROR StdAudio::StdAudioPitchGainStripped::PollControlPatches() // 
 
 
 
-StdAudio::SA_ERROR StdAudio::StdAudioPitchGainStripped::Attach() // FUNCTION: SHH 0x10c4c730 // STUB: SHH360 0x82bcc768
+StdAudio::SA_ERROR StdAudio::StdAudioPitchGainStripped::Attach() // FUNCTION: SHH 0x10c4c730 // FUNCTION: SHH360 0x82bcc768
 {
 	m_ppfInput = CacheInputPatch<StdAudioPatchFloat>("Input");
 	if (!m_ppfInput)
@@ -75,7 +75,7 @@ StdAudio::SA_ERROR StdAudio::StdAudioPitchGainStripped::Attach() // FUNCTION: SH
 
 	m_ppfInput->AddReader(m_Id);
 	m_ppfInput->SetOutputAlignment(1);
-	m_ppfInput->Resize(2048);
+	m_ppfInput->Resize(2 * DEFAULT_BUFFER_LENGTH);
 	return StdAudioPipe::Attach();
 }
 

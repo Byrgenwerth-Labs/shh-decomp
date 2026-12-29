@@ -6,6 +6,14 @@
 
 namespace StdAudio
 {
+// Inferred names for the mixer period and double-buffered sample count.
+#ifdef _XBOX
+const unsigned int DEFAULT_PROCESS_FRAMES = 384;
+#else
+const unsigned int DEFAULT_PROCESS_FRAMES = 512;
+#endif
+const unsigned int DEFAULT_BUFFER_LENGTH = 2 * DEFAULT_PROCESS_FRAMES;
+
 template <class T>
 struct StdAudioBuffer : public StdAudioObject
 {
@@ -33,6 +41,9 @@ struct StdAudioBuffer : public StdAudioObject
 		else
 			return m_Buffer + offset;
 	}
+	// FUNCTION: SHH360 0x82baea40 ??A?$StdAudioBuffer@M@StdAudio@@QAAPAMI@Z
+	// FUNCTION: SHH360 0x82baec58 ??A?$StdAudioBuffer@F@StdAudio@@QAAPAFI@Z
+	// FUNCTION: SHH360 0x82baee60 ??A?$StdAudioBuffer@D@StdAudio@@QAAPADI@Z
 	T* operator[](unsigned int offset) { return GetElement(offset); }
 	T* Begin() { return m_Buffer; }
 	T* End();
@@ -44,7 +55,6 @@ protected:
 template <class T>
 inline StdAudioBuffer<T>::StdAudioBuffer()
 {
-	enum { DEFAULT_BUFFER_LENGTH = 1024 };
 	m_Length = DEFAULT_BUFFER_LENGTH;
 	Mem_PushCategory("StdAudioBuffer", MEMORYGROUP_AUDIO);
 	m_Buffer = static_cast<T*>(StdAudioMemory::Malloc(m_Length * sizeof(T)));

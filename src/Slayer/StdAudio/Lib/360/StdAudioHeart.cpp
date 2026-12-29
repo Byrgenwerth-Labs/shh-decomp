@@ -4,7 +4,6 @@
 #include "../Common/StdAudioDebug.h"
 #include "../../../StdOS/StdThreading.h"
 #include "../../../Standard/StdMem_Track.h"
-#include <windows.h>
 #include "../../StdAudioFilter.h"
 namespace
 {
@@ -55,7 +54,7 @@ void StdAudio::SetThreadName(unsigned long dwThreadID, const char* szThreadName)
 	}
 }
 
-StdAudio::StdAudioHeart::StdAudioHeart() // FUNCTION: SHH 0x10c40740 // STUB: SHH360 0x82bc3ee0
+StdAudio::StdAudioHeart::StdAudioHeart() // FUNCTION: SHH 0x10c40740 // FUNCTION: SHH360 0x82bc3ee0
 {
 	m_bIsDying.Set(false);
 	m_bIsDead.Set(false);
@@ -67,7 +66,7 @@ StdAudio::StdAudioHeart::StdAudioHeart() // FUNCTION: SHH 0x10c40740 // STUB: SH
 	m_pDefaultOutput = 0;
 }
 
-StdAudio::StdAudioHeart::~StdAudioHeart() // FUNCTION: SHH 0x10c40830 // STUB: SHH360 0x82bc45f8
+StdAudio::StdAudioHeart::~StdAudioHeart() // FUNCTION: SHH 0x10c40830 // FUNCTION: SHH360 0x82bc45f8
 {
 	Stop();
 	m_bIsDying.Set(true);
@@ -113,30 +112,29 @@ unsigned long StdAudio::StdAudioHeartbeat(void* pData) // FUNCTION: SHH 0x10c408
 
 
 
-
 		TTimerManager::PushGroup(__FILE__, __LINE__, TIMERCAT_AUDIO);
-		TTimerManager::PushTimer(__FILE__, __LINE__, "StdAudioMasterHeartbeat");
+		STDAUDIO_PUSH_TIMER("StdAudioMasterHeartbeat");
 		if (pHeart->m_pContext)
 			pHeart->m_pContext->ResetCounters();
 
 		if (pHeart->m_pContext)
 			pHeart->m_pContext->Heartbeat();
-
 		nPumpsSoFar = 0;
 		while (pHeart->m_pContext
 			&& !pHeart->m_bIsDying.Get()
 			&& !StdAudioHeart::m_bForceThreadContinuation.Get()
+#ifdef _XBOX
+			&& nPumpsSoFar++ < 200
+#else
 			&& nPumpsSoFar++ < 100
+#endif
 			&& pHeart->m_pDefaultOutput->GetHunger() < 111)
 		{
 			if (pHeart->m_pContext)
 				pHeart->m_pContext->Heartbeat();
 		}
-
-
-
-		TTimerManager::PopTimer(__FILE__, __LINE__);
-		TTimerManager::PushTimer(__FILE__, __LINE__, "StdAudioReaper");
+		STDAUDIO_POP_TIMER();
+		STDAUDIO_PUSH_TIMER("StdAudioReaper");
 		fReapTime = static_cast<float>(clock.Get());
 
 		if (!pHeart->m_bIsDying.Get() && pHeart->m_pContext && pHeart->m_pContext->m_pReaper)
@@ -147,7 +145,7 @@ unsigned long StdAudio::StdAudioHeartbeat(void* pData) // FUNCTION: SHH 0x10c408
 
 
 
-		TTimerManager::PopTimer(__FILE__, __LINE__);
+		STDAUDIO_POP_TIMER();
 		TTimerManager::PopGroup(TIMERCAT_AUDIO);
 		fCurrentTime = static_cast<float>(clock.Get());
 		fActualTime = fCurrentTime - fLastTime;
@@ -187,33 +185,38 @@ unsigned long StdAudio::StdAudioHeartbeat(void* pData) // FUNCTION: SHH 0x10c408
 
 
 
-
-
-
-
-StdAudio::SA_ERROR StdAudio::StdAudioHeart::Start() // FUNCTION: SHH 0x10c40c20 // STUB: SHH360 0x82bc42c8
+StdAudio::SA_ERROR StdAudio::StdAudioHeart::Start() // FUNCTION: SHH 0x10c40c20 // FUNCTION: SHH360 0x82bc42c8
 {
 	m_pDefaultOutput = LockTurn<StdAudioSpeaker>(SA_DEFAULT_OUTPUT_ID);
 	if (IsError(m_pDefaultOutput))
+
+
+
+
 		STDAUDIO_DEBUG("Could not lock default output; heartbeat will not occur; no sounds will be heard");
 	else
 		m_pDefaultOutput->Unlock();
-
 	unsigned long dResult;
 	unsigned long dThreadId;
 	m_Thread = new TThread(StdAudioHeartbeat, this, "StdAudio Engine", TThread::PRIORITY_HIGH,
 		TThread::CREATE_THREAD_SUSPENDED, 0, &dThreadId);
 	if (!m_Thread)
 		return static_cast<SA_ERROR>(GetLastError());
-
+#ifdef _XBOX
+	dResult = m_Thread->AssignThreadToCPU(CPU_StdAudioThread);
+#else
 	dResult = m_Thread->AssignThreadToCPU(CPU_Main);
+#endif
 	if (dResult < 0)
 		return static_cast<SA_ERROR>(GetLastError());
-
+#ifdef _XBOX
+	m_Timer = CreateWaitableTimerA(NULL, FALSE, SA_HEARTBEAT_TIMER_NAME);
+#else
 	SECURITY_ATTRIBUTES security = {0};
 	security.nLength = sizeof(security);
 	security.bInheritHandle = TRUE;
 	m_Timer = CreateWaitableTimerA(&security, FALSE, SA_HEARTBEAT_TIMER_NAME);
+#endif
 	if (!m_Timer)
 		return static_cast<SA_ERROR>(GetLastError());
 
@@ -226,11 +229,6 @@ StdAudio::SA_ERROR StdAudio::StdAudioHeart::Start() // FUNCTION: SHH 0x10c40c20 
 	dResult = m_Thread->Resume();
 	if (dResult < 0)
 		return static_cast<SA_ERROR>(GetLastError());
-
-
-
-
-
 
 
 
@@ -266,7 +264,7 @@ StdAudio::SA_ERROR StdAudio::StdAudioHeart::Start() // FUNCTION: SHH 0x10c40c20 
 
 
 
-StdAudio::SA_ERROR StdAudio::StdAudioHeart::Stop() // FUNCTION: SHH 0x10c40e50 // STUB: SHH360 0x82bc4468
+StdAudio::SA_ERROR StdAudio::StdAudioHeart::Stop() // FUNCTION: SHH 0x10c40e50 // FUNCTION: SHH360 0x82bc4468
 {
 	Lock();
 	m_bIsDying.Set(true);
@@ -305,13 +303,13 @@ StdAudio::SA_ERROR StdAudio::StdAudioHeart::Stop() // FUNCTION: SHH 0x10c40e50 /
 
 
 
-StdAudio::SA_ERROR StdAudio::StdAudioHeart::FreezeHeartbeat() // FUNCTION: SHH 0x10c40fd0 // STUB: SHH360 0x82bc4588
+StdAudio::SA_ERROR StdAudio::StdAudioHeart::FreezeHeartbeat() // FUNCTION: SHH 0x10c40fd0 // FUNCTION: SHH360 0x82bc4588
 {
 	m_bForceThreadContinuation.Set(true);
 	return SA_ERROR_OK;
 }
 
-StdAudio::SA_ERROR StdAudio::StdAudioHeart::ThawHeartbeat() // FUNCTION: SHH 0x10c40ff0 // STUB: SHH360 0x82bc45c0
+StdAudio::SA_ERROR StdAudio::StdAudioHeart::ThawHeartbeat() // FUNCTION: SHH 0x10c40ff0 // FUNCTION: SHH360 0x82bc45c0
 {
 	m_bForceThreadContinuation.Set(false);
 	return SA_ERROR_OK;
@@ -319,4 +317,8 @@ StdAudio::SA_ERROR StdAudio::StdAudioHeart::ThawHeartbeat() // FUNCTION: SHH 0x1
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x10c41270 ??_GStdAudioHeart@StdAudio@@UAEPAXI@Z // STUB: SHH360 0x82bc4668
+// FUNCTION: SHH 0x10c41270 ??_GStdAudioHeart@StdAudio@@UAEPAXI@Z // FUNCTION: SHH360 0x82bc4668
+
+// Xbox 360 inline and compiler-generated functions.
+// FUNCTION: SHH360 0x82bc3e08 ?ResetCounters@StdAudioContext@StdAudio@@QAAXXZ
+// FUNCTION: SHH360 0x82bc3e98 ??$LockTurn@UStdAudioSpeaker@StdAudio@@@StdAudioItem@StdAudio@@QAAPAUStdAudioSpeaker@1@H@Z

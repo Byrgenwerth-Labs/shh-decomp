@@ -16,7 +16,7 @@
 
 
 
-StdAudio::StdAudioSamplePlayer::StdAudioSamplePlayer() // FUNCTION: SHH 0x10c5cda0 // STUB: SHH360 0x82bd7248
+StdAudio::StdAudioSamplePlayer::StdAudioSamplePlayer() // FUNCTION: SHH 0x10c5cda0 // FUNCTION: SHH360 0x82bd7248
 {
 	m_Size = sizeof(StdAudioSamplePlayer);
 	m_bIsStreaming = false;

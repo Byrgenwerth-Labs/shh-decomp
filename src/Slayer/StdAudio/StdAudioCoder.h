@@ -1,6 +1,7 @@
 #ifndef STDAUDIOCODER_H
 #define STDAUDIOCODER_H
 
+#include "StdAudioEndian.h"
 #include "Lib/Common/StdAudioDecoder.h"
 #include "Lib/Common/StdAudioObject.h"
 
@@ -37,12 +38,6 @@ struct StdAudioChunkFmt
 	unsigned short wBitsPerSample;
 };
 
-template <class T>
-void LittleEndianToLocal(T& thingToConvert)
-{
-	// The PC stores these values in little-endian order.
-}
-
 unsigned int StdAudioDecoderOGGCallbackRead(void* ptr, unsigned int size, unsigned int count, void* stream);
 int StdAudioDecoderOGGCallbackFseek(void* stream, __int64 offset, int origin);
 int StdAudioDecoderOGGCallbackFclose(void* stream);
@@ -54,7 +49,7 @@ struct StdAudioDecoderWAV : public StdAudioDecoder
 	StdAudioDecoderWAV();
 	virtual ~StdAudioDecoderWAV();
 	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x10c36a50 // FUNCTION: SHH360 0x82bbc5e0
-	static const char* XML_GetName() { return "StdAudioDecoderWAV"; }
+	static const char* XML_GetName() { return "StdAudioDecoderWAV"; } // FUNCTION: SHH360 0x82bad3d0
 	virtual SA_ERROR Attach();
 	virtual SA_ERROR Detach();
 	virtual void XML_Serialize(TXMLPropertyFormatter& f);
@@ -84,7 +79,7 @@ struct StdAudioDecoderOGG : public StdAudioDecoder
 	StdAudioDecoderOGG();
 	virtual ~StdAudioDecoderOGG();
 	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x10c34dd0 // FUNCTION: SHH360 0x82bbb5b0
-	static const char* XML_GetName() { return "StdAudioDecoderOGG"; }
+	static const char* XML_GetName() { return "StdAudioDecoderOGG"; } // FUNCTION: SHH360 0x82bad3e0
 	virtual SA_ERROR Attach();
 	virtual SA_ERROR Detach();
 	virtual void XML_Serialize(TXMLPropertyFormatter& f);
@@ -121,7 +116,7 @@ struct StdAudioDecoderXMA : public StdAudioDecoder
 	StdAudioDecoderXMA() {}
 	virtual ~StdAudioDecoderXMA() {}
 	virtual const char* XML_GetInstName() const;
-	static const char* XML_GetName() { return "StdAudioDecoderXMA"; }
+	static const char* XML_GetName() { return "StdAudioDecoderXMA"; } // FUNCTION: SHH360 0x82bad450
 };
 }
 

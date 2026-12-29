@@ -75,7 +75,11 @@ struct StdAudioConfigReverbPresets
 
 struct StdAudioConfigFile
 {
+#ifdef _XBOX
+	static const unsigned long FILEID = 0x41434647; // "ACFG" in big-endian files.
+#else
 	static const unsigned long FILEID = 0x47464341; // "ACFG" in little-endian files.
+#endif
 	static const unsigned short CURRENT_VERSION = 7;
 
 	unsigned long m_nFileID;

@@ -42,7 +42,7 @@ StdAudio::StdAudioGain::StdAudioGain() // FUNCTION: SHH 0x10c3d030 // STUB: SHH3
 	m_Size = sizeof(StdAudioGain);
 }
 
-StdAudio::StdAudioGain::~StdAudioGain() // FUNCTION: SHH 0x10c3d140 // STUB: SHH360 0x82bc13a8
+StdAudio::StdAudioGain::~StdAudioGain() // FUNCTION: SHH 0x10c3d140 // FUNCTION: SHH360 0x82bc13a8
 {
 }
 
@@ -74,7 +74,7 @@ StdAudio::SA_ERROR StdAudio::StdAudioGain::PollControlPatches() // FUNCTION: SHH
 
 
 
-StdAudio::SA_ERROR StdAudio::StdAudioGain::Attach() // FUNCTION: SHH 0x10c3d3b0 // STUB: SHH360 0x82bc15a0
+StdAudio::SA_ERROR StdAudio::StdAudioGain::Attach() // FUNCTION: SHH 0x10c3d3b0 // FUNCTION: SHH360 0x82bc15a0
 {
 	m_ppfInput = CacheInputPatch<StdAudioPatchFloat>("Input");
 	if (!m_ppfInput)
@@ -93,7 +93,7 @@ StdAudio::SA_ERROR StdAudio::StdAudioGain::Attach() // FUNCTION: SHH 0x10c3d3b0 
 
 
 
-StdAudio::SA_ERROR StdAudio::StdAudioGain::Detach() // FUNCTION: SHH 0x10c3d4d0 // STUB: SHH360 0x82bc16b8
+StdAudio::SA_ERROR StdAudio::StdAudioGain::Detach() // FUNCTION: SHH 0x10c3d4d0 // FUNCTION: SHH360 0x82bc16b8
 {
 	if (m_ppfInput)
 		m_ppfInput->RemoveReader(m_Id);
@@ -335,7 +335,7 @@ void StdAudio::StdAudioGain::Render(unsigned int& nActualInputSamples, float*& p
 
 
 
-StdAudio::SA_ERROR StdAudio::StdAudioGain::CreatePatches() // FUNCTION: SHH 0x10c3dbf0 // STUB: SHH360 0x82bc1868
+StdAudio::SA_ERROR StdAudio::StdAudioGain::CreatePatches() // FUNCTION: SHH 0x10c3dbf0 // FUNCTION: SHH360 0x82bc1868
 {
 	SA_ERROR error = StdAudioPipe::CreatePatches();
 	if (IsError(error))
@@ -365,7 +365,7 @@ StdAudio::SA_ERROR StdAudio::StdAudioGain::CreatePatches() // FUNCTION: SHH 0x10
 
 
 
-StdAudio::SA_ERROR StdAudio::StdAudioGain::CreatePlugs() // FUNCTION: SHH 0x10c3dd40 // STUB: SHH360 0x82bc1988
+StdAudio::SA_ERROR StdAudio::StdAudioGain::CreatePlugs() // FUNCTION: SHH 0x10c3dd40 // FUNCTION: SHH360 0x82bc1988
 {
 	SA_ERROR error = StdAudioPipe::CreatePlugs();
 	if (IsError(error))
@@ -390,7 +390,7 @@ StdAudio::SA_ERROR StdAudio::StdAudioGain::CreatePlugs() // FUNCTION: SHH 0x10c3
 
 
 
-float StdAudio::StdAudioGain::GetPlugControlVariable(StdAudio::StdAudioString sPlugName) const // FUNCTION: SHH 0x10c3de60 // STUB: SHH360 0x82bc1a98
+float StdAudio::StdAudioGain::GetPlugControlVariable(StdAudio::StdAudioString sPlugName) const // FUNCTION: SHH 0x10c3de60 // FUNCTION: SHH360 0x82bc1a98
 {
 	if (sPlugName == "Volume")
 		return m_fVolume;
@@ -404,7 +404,7 @@ float StdAudio::StdAudioGain::GetPlugControlVariable(StdAudio::StdAudioString sP
 
 
 
-void StdAudio::StdAudioGain::SetPlugControlVariable(StdAudio::StdAudioString sPlugName, float fValue) // FUNCTION: SHH 0x10c3df80 // STUB: SHH360 0x82bc1b68
+void StdAudio::StdAudioGain::SetPlugControlVariable(StdAudio::StdAudioString sPlugName, float fValue) // FUNCTION: SHH 0x10c3df80 // FUNCTION: SHH360 0x82bc1b68
 {
 	if (sPlugName == "Volume")
 		m_fVolume = fValue;
@@ -418,7 +418,7 @@ void StdAudio::StdAudioGain::SetPlugControlVariable(StdAudio::StdAudioString sPl
 
 
 
-void StdAudio::StdAudioGain::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10c3e060 // The existing XML_Attr dispatch expands differently from the retail stream helpers. // STUB: SHH360 0x82bc21d0
+void StdAudio::StdAudioGain::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10c3e060 // The existing XML_Attr dispatch expands differently from the retail stream helpers. // FUNCTION: SHH360 0x82bc21d0
 {
 	StdAudioProcess::XML_Serialize(f);
 	f.XML_Attr("Volume", m_fVolume);
@@ -441,7 +441,7 @@ void StdAudio::StdAudioGain::SerializeProperties(TXMLPropertyFormatter& f) // FU
 
 
 
-long StdAudio::StdAudioGain::SetProperties(const char* pProperties) // FUNCTION: SHH 0x10c3e1e0 // STUB: SHH360 0x82bc1c38
+long StdAudio::StdAudioGain::SetProperties(const char* pProperties) // FUNCTION: SHH 0x10c3e1e0 // FUNCTION: SHH360 0x82bc1c38
 {
 
 	const float* pValues = reinterpret_cast<const float*>(pProperties);
@@ -451,7 +451,7 @@ long StdAudio::StdAudioGain::SetProperties(const char* pProperties) // FUNCTION:
 	return 3 * sizeof(float);
 }
 
-long StdAudio::StdAudioGain::GetProperties(char* pProperties, bool bSwapEndian) const // FUNCTION: SHH 0x10c3e220 // STUB: SHH360 0x82bc1c60
+long StdAudio::StdAudioGain::GetProperties(char* pProperties, bool bSwapEndian) const // FUNCTION: SHH 0x10c3e220 // FUNCTION: SHH360 0x82bc1c60
 {
 	float* pValues = reinterpret_cast<float*>(pProperties);
 	pValues[0] = m_fVolume;
@@ -472,4 +472,7 @@ long StdAudio::StdAudioGain::GetProperties(char* pProperties, bool bSwapEndian) 
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x10c3e980 ??_GStdAudioGain@StdAudio@@UAEPAXI@Z // STUB: SHH360 0x82bc1d68
+// FUNCTION: SHH 0x10c3e980 ??_GStdAudioGain@StdAudio@@UAEPAXI@Z // FUNCTION: SHH360 0x82bc1d68
+
+// Xbox 360 inline and compiler-generated functions.
+// FUNCTION: SHH360 0x82bc12d0 ?NextSeed@StdAudioMath@StdAudio@@SAXXZ

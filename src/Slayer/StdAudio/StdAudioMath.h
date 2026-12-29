@@ -32,24 +32,39 @@ inline unsigned int StdAudioMath::RandomUnsignedInt(unsigned int iMax)
 	return m_iSeed % iMax;
 }
 
-inline float StdAudioMath::RandomFloat()
+inline float StdAudioMath::RandomFloat() // FUNCTION: SHH360 0x82bc9f48
 {
 	NextSeed();
+#ifdef _XBOX
+	return m_iSeed / -2147483648.0f;
+#else
 	return static_cast<float>(m_iSeed / -2147483648.0);
+#endif
 }
-inline float StdAudioMath::RandomFloat(float fMin, float fMax) // FUNCTION: SHH 0x10c3e9c0 // STUB: SHH360 0x82bc1cf8
+inline float StdAudioMath::RandomFloat(float fMin, float fMax) // FUNCTION: SHH 0x10c3e9c0 // FUNCTION: SHH360 0x82bc1cf8
 {
 	float maxF = MMax(fMax, fMin);
 	float minF = MMin(fMax, fMin);
 	NextSeed();
+#ifdef _XBOX
+	float temp = m_iSeed / 4294967296.0f;
+#else
 	float temp = static_cast<float>(m_iSeed / 4294967296.0);
+#endif
 	return (maxF - minF) * temp + minF;
 }
 
-inline float StdAudioMath::DecibelsToVoltage(float decibels)
+inline float StdAudioMath::DecibelsToVoltage(float decibels) // FUNCTION: SHH360 0x82bb8470
 {
 	return static_cast<float>(pow(10.0, decibels / 10.0));
 }
+
+#ifdef _XBOX
+inline float StdAudioMath::VoltageToDecibels(float voltage) // FUNCTION: SHH360 0x82bb84b0
+{
+	return static_cast<float>(log10(voltage) * 10.0);
+}
+#endif
 
 inline float StdAudioMath::SemitonesToRatio(float fSemitones)
 {

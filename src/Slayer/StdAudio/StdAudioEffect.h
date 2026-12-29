@@ -46,7 +46,7 @@ struct StdAudioPitchGain : public StdAudioEffect
 	StdAudioPitchGain();
 	virtual ~StdAudioPitchGain();
 	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x10c4c4b0 // FUNCTION: SHH360 0x82bcc288
-	static const char* XML_GetName() { return "StdAudioPitchGain"; }
+	static const char* XML_GetName() { return "StdAudioPitchGain"; } // FUNCTION: SHH360 0x82bad380
 	virtual SA_ERROR Attach();
 	virtual SA_ERROR Detach();
 	virtual SA_ERROR CreatePlugs();
@@ -101,7 +101,7 @@ struct StdAudioPitchGainStripped : public StdAudioPitchGain
 	StdAudioPitchGainStripped();
 	virtual ~StdAudioPitchGainStripped();
 	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x10c4c920 // FUNCTION: SHH360 0x82bcc588
-	static const char* XML_GetName() { return "StdAudioPitchGainStripped"; }
+	static const char* XML_GetName() { return "StdAudioPitchGainStripped"; } // FUNCTION: SHH360 0x82bad390
 	virtual SA_ERROR Attach();
 	virtual SA_ERROR CreatePlugs();
 	virtual SA_ERROR CreatePatches();
@@ -114,7 +114,7 @@ struct StdAudioReverbSimple : public StdAudioEffect
 	StdAudioReverbSimple();
 	virtual ~StdAudioReverbSimple();
 	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x10c5b000 // FUNCTION: SHH360 0x82bd59f8
-	static const char* XML_GetName() { return "StdAudioReverb"; }
+	static const char* XML_GetName() { return "StdAudioReverb"; } // FUNCTION: SHH360 0x82bad3b0
 	virtual SA_ERROR Attach();
 	virtual SA_ERROR Detach();
 	virtual SA_ERROR CreatePlugs();
@@ -138,7 +138,7 @@ struct StdAudioFunction : public StdAudioEffect
 	StdAudioFunction();
 	virtual ~StdAudioFunction();
 	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x10c3cfd0 // FUNCTION: SHH360 0x82bc08e0
-	static const char* XML_GetName() { return "StdAudioFunction"; }
+	static const char* XML_GetName() { return "StdAudioFunction"; } // FUNCTION: SHH360 0x82bad3a0
 	virtual SA_ERROR Attach();
 	virtual SA_ERROR Detach();
 	virtual SA_ERROR CreatePlugs();
@@ -166,7 +166,7 @@ struct StdAudioGain : public StdAudioEffect
 
 	virtual ~StdAudioGain();
 	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x10c3e960 // FUNCTION: SHH360 0x82bc1398
-	static const char* XML_GetName() { return "StdAudioGain"; }
+	static const char* XML_GetName() { return "StdAudioGain"; } // FUNCTION: SHH360 0x82bad350
 	virtual SA_ERROR Attach();
 	virtual SA_ERROR Detach();
 	virtual SA_ERROR CreatePlugs();
@@ -205,7 +205,7 @@ struct StdAudioPitchShifter : public StdAudioEffect
 
 	virtual ~StdAudioPitchShifter();
 	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x10c4dd10 // FUNCTION: SHH360 0x82bcd310
-	static const char* XML_GetName() { return "StdAudioPitchShifter"; }
+	static const char* XML_GetName() { return "StdAudioPitchShifter"; } // FUNCTION: SHH360 0x82bad370
 	virtual SA_ERROR Attach();
 	virtual SA_ERROR Detach();
 	virtual SA_ERROR CreatePlugs();
@@ -249,7 +249,7 @@ struct StdAudioStateVariableFilter : public StdAudioEffect
 	StdAudioStateVariableFilter();
 	virtual ~StdAudioStateVariableFilter();
 	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x10c5f8d0 // FUNCTION: SHH360 0x82bd85b0
-	static const char* XML_GetName() { return "StdAudioStateVariableFilter"; }
+	static const char* XML_GetName() { return "StdAudioStateVariableFilter"; } // FUNCTION: SHH360 0x82bad360
 	virtual SA_ERROR Attach();
 	virtual SA_ERROR Detach();
 	virtual SA_ERROR CreatePlugs();
@@ -297,7 +297,7 @@ struct StdAudioReverbFree : public StdAudioEffect
 	StdAudioReverbFree();
 	virtual ~StdAudioReverbFree();
 	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x10c5a0b0 // FUNCTION: SHH360 0x82bd40e8
-	static const char* XML_GetName() { return "StdAudioReverbFree"; }
+	static const char* XML_GetName() { return "StdAudioReverbFree"; } // FUNCTION: SHH360 0x82bad3c0
 	virtual SA_ERROR Attach();
 	virtual SA_ERROR Detach();
 	virtual SA_ERROR CreatePlugs();
@@ -312,10 +312,12 @@ struct StdAudioReverbFree : public StdAudioEffect
 	virtual unsigned int CalculateRequestedInputSamples(unsigned int nActualOutputSamples);
 	virtual unsigned int CalculateRequestedOutputSamples(const double& timeToWork);
 	virtual void Render(unsigned int& nActualInputSamples, float*& pfInput, unsigned int& nActualOutputSamples, float*& pfOutput);
+#ifndef _XBOX
 	void RenderMono(unsigned int& nActualInputSamples, float*& pfInput, unsigned int& nActualOutputSamples, float*& pfOutput);
 	void RenderStereo(unsigned int& nActualInputSamples, float*& pfInput, unsigned int& nActualOutputSamples, float*& pfOutput);
 	void Render6Channel(unsigned int& nActualInputSamples, float*& pfInput, unsigned int& nActualOutputSamples, float*& pfOutput);
 	void Render8Channel(unsigned int& nActualInputSamples, float*& pfInput, unsigned int& nActualOutputSamples, float*& pfOutput);
+#endif
 	StdAudioReverbParams m_Params;
 	StdAudioPatchFloat* m_ppfDry;
 	StdAudioPatchFloat* m_ppfWet;

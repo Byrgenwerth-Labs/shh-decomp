@@ -38,7 +38,7 @@ const char* g_EventTypeMap[] = {
 
 
 
-StdAudio::StdAudioEvent::StdAudioEvent() // FUNCTION: SHH 0x10c39300 // STUB: SHH360 0x82bbf678
+StdAudio::StdAudioEvent::StdAudioEvent() // FUNCTION: SHH 0x10c39300 // FUNCTION: SHH360 0x82bbf678
 {
 	m_DispatchTime = 0.0;
 	m_Type = SA_ITEM_EVENT;
@@ -47,7 +47,7 @@ StdAudio::StdAudioEvent::StdAudioEvent() // FUNCTION: SHH 0x10c39300 // STUB: SH
 	m_bSerializeInContext = false;
 	Reset();
 }
-void StdAudio::StdAudioEvent::Reset() // FUNCTION: SHH 0x10c39390 // STUB: SHH360 0x82bbf640
+void StdAudio::StdAudioEvent::Reset() // FUNCTION: SHH 0x10c39390 // FUNCTION: SHH360 0x82bbf640
 {
 	m_Process = 0;
 	m_Callback = 0;
@@ -59,7 +59,7 @@ StdAudio::StdAudioEvent::~StdAudioEvent() // FUNCTION: SHH 0x10c393c0 // FUNCTIO
 {
 }
 
-void StdAudio::StdAudioEvent::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10c393e0 // STUB: SHH360 0x82bbf758
+void StdAudio::StdAudioEvent::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10c393e0 // FUNCTION: SHH360 0x82bbf758
 {
 	StdAudioItem::XML_Serialize(f);
 	f.XML_Attr("Process", m_Process);

@@ -1,4 +1,5 @@
 // flags: /D inline=__inline /D LITTLE_ENDIAN=1234 /D BIG_ENDIAN=4321 /D BYTE_ORDER=1234
+// flags-x360: /Oi /D inline=__inline /D LITTLE_ENDIAN=1234 /D BIG_ENDIAN=4321 /D BYTE_ORDER=4321 /D _LOW_ACCURACY_
 /********************************************************************
  *                                                                  *
  * THIS FILE IS PART OF THE OggVorbis 'TREMOR' CODEC SOURCE CODE.   *
@@ -62,7 +63,7 @@ static void _span(oggpack_buffer *b){
   }
 }
 
-void oggpack_readinit(oggpack_buffer *b,ogg_reference *r){ // FUNCTION: SHH 0x10c64630 // STUB: SHH360 0x82bdbc70
+void oggpack_readinit(oggpack_buffer *b,ogg_reference *r){ // FUNCTION: SHH 0x10c64630 // FUNCTION: SHH360 0x82bdbc70
   memset(b,0,sizeof(*b));
 
   b->tail=b->head=r;
@@ -80,7 +81,7 @@ void oggpack_readinit(oggpack_buffer *b,ogg_reference *r){ // FUNCTION: SHH 0x10
                       }
 
 /* Read in bits without advancing the bitptr; bits <= 32 */
-long oggpack_look(oggpack_buffer *b,int bits){ // FUNCTION: SHH 0x10c64780 // STUB: SHH360 0x82bdbcb8
+long oggpack_look(oggpack_buffer *b,int bits){ // FUNCTION: SHH 0x10c64780 // FUNCTION: SHH360 0x82bdbcb8
   unsigned long m=mask[bits];
   unsigned long ret;
 
@@ -140,7 +141,7 @@ long oggpack_look(oggpack_buffer *b,int bits){ // FUNCTION: SHH 0x10c64780 // ST
 }
 
 /* limited to 32 at a time */
-void oggpack_adv(oggpack_buffer *b,int bits){ // FUNCTION: SHH 0x10c64aa0 // STUB: SHH360 0x82bdbf28
+void oggpack_adv(oggpack_buffer *b,int bits){ // FUNCTION: SHH 0x10c64aa0 // FUNCTION: SHH360 0x82bdbf28
   bits+=b->headbit;
   b->headbit=bits&7;
   b->headend-=(bits>>3);
@@ -148,25 +149,25 @@ void oggpack_adv(oggpack_buffer *b,int bits){ // FUNCTION: SHH 0x10c64aa0 // STU
   if(b->headend<1)_span(b);
 }
 
-int oggpack_eop(oggpack_buffer *b){ // FUNCTION: SHH 0x10c64b00 // STUB: SHH360 0x82bdbf68
+int oggpack_eop(oggpack_buffer *b){ // FUNCTION: SHH 0x10c64b00 // FUNCTION: SHH360 0x82bdbf68
   if(b->headend<0)return -1;
   return 0;
 }
 
 /* bits <= 32 */
-long oggpack_read(oggpack_buffer *b,int bits){ // FUNCTION: SHH 0x10c64b20 // STUB: SHH360 0x82bdbf80
+long oggpack_read(oggpack_buffer *b,int bits){ // FUNCTION: SHH 0x10c64b20 // FUNCTION: SHH360 0x82bdbf80
   long ret=oggpack_look(b,bits);
   oggpack_adv(b,bits);
   return(ret);
 }
 
-long oggpack_bytes(oggpack_buffer *b){ // FUNCTION: SHH 0x10c64b50 // STUB: SHH360 0x82bdc000
+long oggpack_bytes(oggpack_buffer *b){ // FUNCTION: SHH 0x10c64b50 // FUNCTION: SHH360 0x82bdc000
   if(b->headend<0)return b->count+b->head->length;
   return b->count + b->head->length-b->headend + 
     (b->headbit+7)/8;
 }
 
-long oggpack_bits(oggpack_buffer *b){ // FUNCTION: SHH 0x10c64ba0 // STUB: SHH360 0x82bdc048
+long oggpack_bits(oggpack_buffer *b){ // FUNCTION: SHH 0x10c64ba0 // FUNCTION: SHH360 0x82bdc048
   if(b->headend<0)return (b->count+b->head->length)*8;
   return (b->count + b->head->length-b->headend)*8 + 
     b->headbit;

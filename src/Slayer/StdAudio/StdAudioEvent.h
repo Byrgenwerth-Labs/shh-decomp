@@ -36,7 +36,7 @@ struct StdAudioEvent : public StdAudioItem
 	StdAudioEvent();
 	virtual ~StdAudioEvent();
 	virtual const char* XML_GetInstName() const;
-	static const char* XML_GetName() { return "StdAudioEvent"; }
+	static const char* XML_GetName() { return "StdAudioEvent"; } // FUNCTION: SHH360 0x82bad108
 	volatile bool m_bActive; // volatile: audio state shared across threads
 	SA_EVENT_TYPE m_EventType;
 	int m_Process;

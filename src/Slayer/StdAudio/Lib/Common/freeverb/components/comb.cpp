@@ -29,10 +29,14 @@ void StdAudio::comb::mute() // FUNCTION: SHH 0x10c75b40 // FUNCTION: SHH360 0x82
 		buffer[i] = 0.0f;
 }
 
-void StdAudio::comb::setdamp(float val) // FUNCTION: SHH 0x10c75b90 // STUB: SHH360 0x82be7c48
+void StdAudio::comb::setdamp(float val) // FUNCTION: SHH 0x10c75b90 // FUNCTION: SHH360 0x82be7c48
 {
 	damp1 = val;
+#ifdef _XBOX
+	damp2 = 1.0f - val;
+#else
 	damp2 = 1.0 - val;
+#endif
 }
 
 float StdAudio::comb::getdamp() // FUNCTION: SHH 0x10c75bd0 // FUNCTION: SHH360 0x82be7c60

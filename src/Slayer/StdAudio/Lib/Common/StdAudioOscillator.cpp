@@ -19,13 +19,13 @@
 
 
 
-StdAudio::SA_ERROR StdAudio::StdAudioTriangle::Attach() // FUNCTION: SHH 0x10c48860 // STUB: SHH360 0x82bca180
+StdAudio::SA_ERROR StdAudio::StdAudioTriangle::Attach() // FUNCTION: SHH 0x10c48860 // FUNCTION: SHH360 0x82bca180
 {
 	m_pkFrequency = 0;
 	return StdAudioPipe::Attach();
 }
 
-StdAudio::SA_ERROR StdAudio::StdAudioTriangle::Detach() // FUNCTION: SHH 0x10c48880 // STUB: SHH360 0x82bca190
+StdAudio::SA_ERROR StdAudio::StdAudioTriangle::Detach() // FUNCTION: SHH 0x10c48880 // FUNCTION: SHH360 0x82bca190
 {
 	m_pkFrequency = 0;
 	return StdAudioPipe::Detach();
@@ -33,7 +33,11 @@ StdAudio::SA_ERROR StdAudio::StdAudioTriangle::Detach() // FUNCTION: SHH 0x10c48
 
 StdAudio::SA_ERROR StdAudio::StdAudioTriangle::Heartbeat(const double& timeToWork) // FUNCTION: SHH 0x10c488a0 // STUB: SHH360 0x82bca238
 { // pfTriangleOriginal, fVolume and fFreqAccel are declared ahead of their first use: the X360 _d frame keeps that declaration order (one hash bucket).
+#ifdef _XBOX
+	unsigned int nRequestedSamples = DetermineFramesToProcess(timeToWork);
+#else
 	unsigned int nRequestedSamples = 1024;
+#endif
 	if (!m_ppOutput)
 		return SA_ERROR_CANNOT_ATTACH;
 	if (IsError(m_ppOutput->Lock()))
@@ -179,10 +183,13 @@ StdAudio::SA_ERROR StdAudio::StdAudioTriangle::Heartbeat(const double& timeToWor
 
 
 
-void StdAudio::StdAudioOscillator::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10c48cc0 // The existing XML_Attr dispatch expands differently from the retail stream helpers. // STUB: SHH360 0x82bca438
+void StdAudio::StdAudioOscillator::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10c48cc0 // The existing XML_Attr dispatch expands differently from the retail stream helpers. // FUNCTION: SHH360 0x82bca438
 {
 	StdAudioProcess::XML_Serialize(f);
 	f.XML_Attr("Current", m_fCurrent);
 	f.XML_Attr("Max", m_fMax);
 	f.XML_Attr("Step", m_fStep);
 }
+
+// Xbox 360 inline and compiler-generated functions.
+// FUNCTION: SHH360 0x82bca1a0 ?Get@?$StdAudioKnobBase@M@StdAudio@@QAAMXZ

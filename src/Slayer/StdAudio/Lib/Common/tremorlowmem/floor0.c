@@ -1,4 +1,5 @@
 // flags: /D inline=__inline /D LITTLE_ENDIAN=1234 /D BIG_ENDIAN=4321 /D BYTE_ORDER=1234
+// flags-x360: /Oi /D inline=__inline /D LITTLE_ENDIAN=1234 /D BIG_ENDIAN=4321 /D BYTE_ORDER=4321 /D _LOW_ACCURACY_
 /********************************************************************
  *                                                                  *
  * THIS FILE IS PART OF THE OggVorbis 'TREMOR' CODEC SOURCE CODE.   *
@@ -123,7 +124,7 @@ static const unsigned char MLOOP_2[64]={
 static const unsigned char MLOOP_3[8]={0,1,2,2,3,3,3,3};
 
 
-void vorbis_lsp_to_curve(ogg_int32_t *curve,int n,int ln, // FUNCTION: SHH 0x10c681d0 // STUB: SHH360 0x82bde6d0
+void vorbis_lsp_to_curve(ogg_int32_t *curve,int n,int ln, // FUNCTION: SHH 0x10c681d0 // FUNCTION: SHH360 0x82bde6d0
 			 ogg_int32_t *lsp,int m,
 			 ogg_int32_t amp,
 			 ogg_int32_t ampoffset,
@@ -339,12 +340,12 @@ void vorbis_lsp_to_curve(ogg_int32_t *curve,int n,int ln, // FUNCTION: SHH 0x10c
 
 /*************** vorbis decode glue ************/
 
-void floor0_free_info(vorbis_info_floor *i){ // FUNCTION: SHH 0x10c68a40 // STUB: SHH360 0x82bdecb8
+void floor0_free_info(vorbis_info_floor *i){ // FUNCTION: SHH 0x10c68a40 // FUNCTION: SHH360 0x82bdecb8
   vorbis_info_floor0 *info=(vorbis_info_floor0 *)i;
   if(info)_ogg_free(info);
 }
 
-vorbis_info_floor *floor0_info_unpack (vorbis_info *vi,oggpack_buffer *opb){ // FUNCTION: SHH 0x10c68a60 // STUB: SHH360 0x82bdecc8
+vorbis_info_floor *floor0_info_unpack (vorbis_info *vi,oggpack_buffer *opb){ // FUNCTION: SHH 0x10c68a60 // FUNCTION: SHH360 0x82bdecc8
   codec_setup_info     *ci=(codec_setup_info *)vi->codec_setup;
   int j;
 
@@ -373,12 +374,12 @@ vorbis_info_floor *floor0_info_unpack (vorbis_info *vi,oggpack_buffer *opb){ // 
   return(NULL);
 }
 
-int floor0_memosize(vorbis_info_floor *i){ // FUNCTION: SHH 0x10c68b90 // STUB: SHH360 0x82bdee00
+int floor0_memosize(vorbis_info_floor *i){ // FUNCTION: SHH 0x10c68b90 // FUNCTION: SHH360 0x82bdee00
   vorbis_info_floor0 *info=(vorbis_info_floor0 *)i;
   return info->order+1;
 }
 
-ogg_int32_t *floor0_inverse1(vorbis_dsp_state *vd,vorbis_info_floor *i, // FUNCTION: SHH 0x10c68bb0 // STUB: SHH360 0x82bdee10
+ogg_int32_t *floor0_inverse1(vorbis_dsp_state *vd,vorbis_info_floor *i, // FUNCTION: SHH 0x10c68bb0 // FUNCTION: SHH360 0x82bdee10
 			     ogg_int32_t *lsp){
   vorbis_info_floor0 *info=(vorbis_info_floor0 *)i;
   int j,k;
@@ -409,7 +410,7 @@ ogg_int32_t *floor0_inverse1(vorbis_dsp_state *vd,vorbis_info_floor *i, // FUNCT
   return(NULL);
 }
 
-int floor0_inverse2(vorbis_dsp_state *vd,vorbis_info_floor *i, // FUNCTION: SHH 0x10c68d30 // STUB: SHH360 0x82bdef98
+int floor0_inverse2(vorbis_dsp_state *vd,vorbis_info_floor *i, // FUNCTION: SHH 0x10c68d30 // FUNCTION: SHH360 0x82bdef98
 			   ogg_int32_t *lsp,ogg_int32_t *out){
   vorbis_info_floor0 *info=(vorbis_info_floor0 *)i;
   codec_setup_info  *ci=(codec_setup_info *)vd->vi->codec_setup;

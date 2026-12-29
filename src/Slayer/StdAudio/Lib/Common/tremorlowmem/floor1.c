@@ -1,4 +1,5 @@
 // flags: /D inline=__inline /D LITTLE_ENDIAN=1234 /D BIG_ENDIAN=4321 /D BYTE_ORDER=1234
+// flags-x360: /Oi /D inline=__inline /D LITTLE_ENDIAN=1234 /D BIG_ENDIAN=4321 /D BYTE_ORDER=4321 /D _LOW_ACCURACY_
 /********************************************************************
  *                                                                  *
  * THIS FILE IS PART OF THE OggVorbis 'TREMOR' CODEC SOURCE CODE.   *
@@ -30,7 +31,7 @@
 
 /***********************************************/
  
-void floor1_free_info(vorbis_info_floor *i){ // FUNCTION: SHH 0x10c690d0 // STUB: SHH360 0x82bdf058
+void floor1_free_info(vorbis_info_floor *i){ // FUNCTION: SHH 0x10c690d0 // FUNCTION: SHH360 0x82bdf058
   vorbis_info_floor1 *info=(vorbis_info_floor1 *)i;
   if(info){
     if(info->class)_ogg_free(info->class);
@@ -84,7 +85,7 @@ static void mergesort(char *index,ogg_uint16_t *vals,ogg_uint16_t n){
 }
 
 
-vorbis_info_floor *floor1_info_unpack (vorbis_info *vi,oggpack_buffer *opb){ // FUNCTION: SHH 0x10c691b0 // STUB: SHH360 0x82bdf2e0
+vorbis_info_floor *floor1_info_unpack (vorbis_info *vi,oggpack_buffer *opb){ // FUNCTION: SHH 0x10c691b0 // FUNCTION: SHH360 0x82bdf2e0
   codec_setup_info     *ci=(codec_setup_info *)vi->codec_setup;
   int j,k,count=0,maxclass=-1,rangebits;
   
@@ -222,14 +223,14 @@ static void render_line(int x0,int x1,int y0,int y1,ogg_int32_t *d){
   }
 }
 
-int floor1_memosize(vorbis_info_floor *i){ // FUNCTION: SHH 0x10c69930 // STUB: SHH360 0x82bdf870
+int floor1_memosize(vorbis_info_floor *i){ // FUNCTION: SHH 0x10c69930 // FUNCTION: SHH360 0x82bdf870
   vorbis_info_floor1 *info=(vorbis_info_floor1 *)i;
   return info->posts;
 }
 
 static int quant_look[4]={256,128,86,64};
 
-ogg_int32_t *floor1_inverse1(vorbis_dsp_state *vd,vorbis_info_floor *in, // FUNCTION: SHH 0x10c69950 // STUB: SHH360 0x82bdf878
+ogg_int32_t *floor1_inverse1(vorbis_dsp_state *vd,vorbis_info_floor *in, // FUNCTION: SHH 0x10c69950 // FUNCTION: SHH360 0x82bdf878
 			     ogg_int32_t *fit_value){
   vorbis_info_floor1 *info=(vorbis_info_floor1 *)in;
   codec_setup_info   *ci=(codec_setup_info *)vd->vi->codec_setup;
@@ -315,7 +316,7 @@ ogg_int32_t *floor1_inverse1(vorbis_dsp_state *vd,vorbis_info_floor *in, // FUNC
   return(NULL);
 }
 
-int floor1_inverse2(vorbis_dsp_state *vd,vorbis_info_floor *in, // FUNCTION: SHH 0x10c69d90 // STUB: SHH360 0x82bdfbb8
+int floor1_inverse2(vorbis_dsp_state *vd,vorbis_info_floor *in, // FUNCTION: SHH 0x10c69d90 // FUNCTION: SHH360 0x82bdfbb8
 		    ogg_int32_t *fit_value,ogg_int32_t *out){
   vorbis_info_floor1 *info=(vorbis_info_floor1 *)in;
 

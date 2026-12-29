@@ -1,4 +1,5 @@
 // flags: /D inline=__inline /D LITTLE_ENDIAN=1234 /D BIG_ENDIAN=4321 /D BYTE_ORDER=1234
+// flags-x360: /Oi /D inline=__inline /D LITTLE_ENDIAN=1234 /D BIG_ENDIAN=4321 /D BYTE_ORDER=4321 /D _LOW_ACCURACY_
 /********************************************************************
  *                                                                  *
  * THIS FILE IS PART OF THE OggVorbis 'TREMOR' CODEC SOURCE CODE.   *
@@ -36,7 +37,7 @@ static void _v_readstring(oggpack_buffer *o,char *buf,int bytes){
   }
 }
 
-void vorbis_comment_init(vorbis_comment *vc){ // FUNCTION: SHH 0x10c6c8d0 // STUB: SHH360 0x82be2008
+void vorbis_comment_init(vorbis_comment *vc){ // FUNCTION: SHH 0x10c6c8d0 // FUNCTION: SHH360 0x82be2008
   memset(vc,0,sizeof(*vc));
 }
 
@@ -52,7 +53,7 @@ static int tagcompare(const char *s1, const char *s2, int n){
   return 0;
 }
 
-char *vorbis_comment_query(vorbis_comment *vc, char *tag, int count){ // FUNCTION: SHH 0x10c6c8f0 // STUB: SHH360 0x82be2090
+char *vorbis_comment_query(vorbis_comment *vc, char *tag, int count){ // FUNCTION: SHH 0x10c6c8f0 // FUNCTION: SHH360 0x82be2090
   long i;
   int found = 0;
   int taglen = strlen(tag)+1; /* +1 for the = we append */
@@ -73,7 +74,7 @@ char *vorbis_comment_query(vorbis_comment *vc, char *tag, int count){ // FUNCTIO
   return NULL; /* didn't find anything */
 }
 
-int vorbis_comment_query_count(vorbis_comment *vc, char *tag){ // FUNCTION: SHH 0x10c6ca80 // STUB: SHH360 0x82be21d8
+int vorbis_comment_query_count(vorbis_comment *vc, char *tag){ // FUNCTION: SHH 0x10c6ca80 // FUNCTION: SHH360 0x82be21d8
   int i,count=0;
   int taglen = strlen(tag)+1; /* +1 for the = we append */
   char *fulltag = (char *)alloca(taglen+1);
@@ -88,7 +89,7 @@ int vorbis_comment_query_count(vorbis_comment *vc, char *tag){ // FUNCTION: SHH 
   return count;
 }
 
-void vorbis_comment_clear(vorbis_comment *vc){ // FUNCTION: SHH 0x10c6cb90 // STUB: SHH360 0x82be22f0
+void vorbis_comment_clear(vorbis_comment *vc){ // FUNCTION: SHH 0x10c6cb90 // FUNCTION: SHH360 0x82be22f0
   if(vc){
     long i;
     for(i=0;i<vc->comments;i++)
@@ -102,18 +103,18 @@ void vorbis_comment_clear(vorbis_comment *vc){ // FUNCTION: SHH 0x10c6cb90 // ST
 
 /* blocksize 0 is guaranteed to be short, 1 is guarantted to be long.
    They may be equal, but short will never ge greater than long */
-int vorbis_info_blocksize(vorbis_info *vi,int zo){ // FUNCTION: SHH 0x10c6cc40 // STUB: SHH360 0x82be2398
+int vorbis_info_blocksize(vorbis_info *vi,int zo){ // FUNCTION: SHH 0x10c6cc40 // FUNCTION: SHH360 0x82be2398
   codec_setup_info *ci = (codec_setup_info *)vi->codec_setup;
   return ci ? ci->blocksizes[zo] : -1;
 }
 
 /* used by synthesis, which has a full, alloced vi */
-void vorbis_info_init(vorbis_info *vi){ // FUNCTION: SHH 0x10c6cc80 // STUB: SHH360 0x82be23b8
+void vorbis_info_init(vorbis_info *vi){ // FUNCTION: SHH 0x10c6cc80 // FUNCTION: SHH360 0x82be23b8
   memset(vi,0,sizeof(*vi));
   vi->codec_setup=(codec_setup_info *)_ogg_calloc(1,sizeof(codec_setup_info));
 }
 
-void vorbis_info_clear(vorbis_info *vi){ // FUNCTION: SHH 0x10c6ccc0 // STUB: SHH360 0x82be2410
+void vorbis_info_clear(vorbis_info *vi){ // FUNCTION: SHH 0x10c6ccc0 // FUNCTION: SHH360 0x82be2410
   codec_setup_info     *ci=(codec_setup_info *)vi->codec_setup;
   int i;
 
@@ -291,7 +292,7 @@ static int _vorbis_unpack_books(vorbis_info *vi,oggpack_buffer *opb){
    with bitstream comments and a third packet that holds the
    codebook. */
 
-int vorbis_dsp_headerin(vorbis_info *vi,vorbis_comment *vc,ogg_packet *op){ // FUNCTION: SHH 0x10c6ce90 // STUB: SHH360 0x82be2bc8
+int vorbis_dsp_headerin(vorbis_info *vi,vorbis_comment *vc,ogg_packet *op){ // FUNCTION: SHH 0x10c6ce90 // FUNCTION: SHH360 0x82be2bc8
   oggpack_buffer opb;
   
   if(op){

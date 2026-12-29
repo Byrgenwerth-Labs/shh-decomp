@@ -1,4 +1,5 @@
 // flags: /D inline=__inline /D LITTLE_ENDIAN=1234 /D BIG_ENDIAN=4321 /D BYTE_ORDER=1234
+// flags-x360: /Oi /D inline=__inline /D LITTLE_ENDIAN=1234 /D BIG_ENDIAN=4321 /D BYTE_ORDER=4321 /D _LOW_ACCURACY_
 /********************************************************************
  *                                                                  *
  * THIS FILE IS PART OF THE OggVorbis 'TREMOR' CODEC SOURCE CODE.   *
@@ -381,7 +382,7 @@ STIN void mdct_step8(DATA_TYPE *x, int n, int step){
 /* partial; doesn't perform last-step deinterleave/unrolling.  That
    can be done more efficiently during pcm output */
 
-void mdct_backward(int n, DATA_TYPE *in){ // FUNCTION: SHH 0x10c6e5f0 // STUB: SHH360 0x82be4398
+void mdct_backward(int n, DATA_TYPE *in){ // FUNCTION: SHH 0x10c6e5f0 // FUNCTION: SHH360 0x82be4398
   int shift;
   int step;
   
@@ -396,7 +397,7 @@ void mdct_backward(int n, DATA_TYPE *in){ // FUNCTION: SHH 0x10c6e5f0 // STUB: S
   mdct_step8(in,n,step);
 }
 
-void mdct_shift_right(int n, DATA_TYPE *in, DATA_TYPE *right){ // FUNCTION: SHH 0x10c6fc60 // STUB: SHH360 0x82be4530
+void mdct_shift_right(int n, DATA_TYPE *in, DATA_TYPE *right){ // FUNCTION: SHH 0x10c6fc60 // FUNCTION: SHH360 0x82be4530
   int i;
   n>>=2;
   in+=1;
@@ -406,7 +407,7 @@ void mdct_shift_right(int n, DATA_TYPE *in, DATA_TYPE *right){ // FUNCTION: SHH 
 }
 
 
-void mdct_unroll_lap(int n0,int n1, // FUNCTION: SHH 0x10c6fcb0 // STUB: SHH360 0x82be4568
+void mdct_unroll_lap(int n0,int n1, // FUNCTION: SHH 0x10c6fcb0 // FUNCTION: SHH360 0x82be4568
 		     int lW,int W,
 		     DATA_TYPE *in,
 		     DATA_TYPE *right,

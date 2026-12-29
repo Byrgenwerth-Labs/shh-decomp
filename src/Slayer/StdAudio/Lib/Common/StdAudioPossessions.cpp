@@ -16,7 +16,7 @@
 
 
 
-StdAudio::StdAudioPossessions::StdAudioPossessions() // FUNCTION: SHH 0x10c533c0 // STUB: SHH360 0x82bd0c40
+StdAudio::StdAudioPossessions::StdAudioPossessions() // FUNCTION: SHH 0x10c533c0 // FUNCTION: SHH360 0x82bd0c40
 {
 	m_Type = SA_ITEM_POSSESSIONS;
 	m_bSerializeInContext = false;
@@ -36,7 +36,7 @@ StdAudio::StdAudioPossessions::~StdAudioPossessions() // FUNCTION: SHH 0x10c5341
 
 }
 
-int StdAudio::StdAudioPossessions::MoveToContext(StdAudio::StdAudioContext& context, THashMulti<int>& idHash) // FUNCTION: SHH 0x10c534f0 // STUB: SHH360 0x82bd0ee8
+int StdAudio::StdAudioPossessions::MoveToContext(StdAudio::StdAudioContext& context, THashMulti<int>& idHash) // FUNCTION: SHH 0x10c534f0 // FUNCTION: SHH360 0x82bd0ee8
 {
 	StdAudioContext* pNewContext = &context;
 	StdAudioContext* pOldContext = m_pContext;
@@ -101,7 +101,7 @@ void StdAudio::StdAudioPossessions::XML_Serialize(TXMLPropertyFormatter& f) // F
 
 
 
-void StdAudio::StdAudioPossessions::FillPtrArray(StdAudio::StdAudioArray<StdAudio::StdAudioItem*>& itemList) // FUNCTION: SHH 0x10c53790 // STUB: SHH360 0x82bd0cb0
+void StdAudio::StdAudioPossessions::FillPtrArray(StdAudio::StdAudioArray<StdAudio::StdAudioItem*>& itemList) // FUNCTION: SHH 0x10c53790 // FUNCTION: SHH360 0x82bd0cb0
 {
 	int nNumItems = LengthLockless();
 	itemList.Reserve(nNumItems);
@@ -120,10 +120,11 @@ void StdAudio::StdAudioPossessions::FillPtrArray(StdAudio::StdAudioArray<StdAudi
 
 
 
-void StdAudio::StdAudioPossessions::FillLockedPtrArray(StdAudio::StdAudioArray<StdAudio::StdAudioItem*>& itemList) // FUNCTION: SHH 0x10c53830 // STUB: SHH360 0x82bd0d70
+void StdAudio::StdAudioPossessions::FillLockedPtrArray(StdAudio::StdAudioArray<StdAudio::StdAudioItem*>& itemList) // FUNCTION: SHH 0x10c53830 // FUNCTION: SHH360 0x82bd0d70
 {
 	int nNumItems = LengthLockless();
 	itemList.Reserve(nNumItems);
+#ifndef _XBOX
 	if (m_pContext->IsDying())
 	{
 		for (int nItem = 0; nItem < nNumItems; ++nItem)
@@ -134,6 +135,7 @@ void StdAudio::StdAudioPossessions::FillLockedPtrArray(StdAudio::StdAudioArray<S
 		}
 	}
 	else
+#endif
 	{
 		for (int nItem = 0; nItem < nNumItems; ++nItem)
 		{

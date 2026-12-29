@@ -38,7 +38,7 @@ inline T StdAudioKnobBase<T>::Clamp(const T& valueToClamp, const T& lowClamp, co
 }
 
 template <class T>
-inline T StdAudioKnobBase<T>::GetNext() // FUNCTION: SHH 0x10c48fc0 // STUB: SHH360 0x82bca1a8
+inline T StdAudioKnobBase<T>::GetNext() // FUNCTION: SHH 0x10c48fc0 // FUNCTION: SHH360 0x82bca1a8
 {
 	if (IsPlaying())
 	{
@@ -50,7 +50,7 @@ inline T StdAudioKnobBase<T>::GetNext() // FUNCTION: SHH 0x10c48fc0 // STUB: SHH
 }
 
 template <class T>
-inline SA_ERROR StdAudioKnobBase<T>::Set(const T& newSetting) // FUNCTION: SHH 0x10c48240 // STUB: SHH360 0x82bc9d28
+inline SA_ERROR StdAudioKnobBase<T>::Set(const T& newSetting) // FUNCTION: SHH 0x10c48240 // FUNCTION: SHH360 0x82bc9d28
 {
 	if (m_Step < 0)
 		m_Step = -m_Step;
@@ -65,7 +65,7 @@ inline SA_ERROR StdAudioKnobBase<T>::Set(const T& newSetting) // FUNCTION: SHH 0
 }
 
 template <class T>
-inline SA_ERROR StdAudioKnobBase<T>::Heartbeat(const double& timeToWork) // FUNCTION: SHH 0x10c48390 // STUB: SHH360 0x82bc9b30
+inline SA_ERROR StdAudioKnobBase<T>::Heartbeat(const double& timeToWork) // FUNCTION: SHH 0x10c48390 // FUNCTION: SHH360 0x82bc9b30
 {
 	unsigned int nFrames = DetermineFramesToProcess(timeToWork);
 	m_tLastHeartbeatStep = m_Step * nFrames;
@@ -100,7 +100,7 @@ struct StdAudioKnob : public StdAudioKnobBase<float>
 	StdAudioKnob();
 	virtual ~StdAudioKnob();
 	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x10c48110 // FUNCTION: SHH360 0x82bc9b20
-	static const char* XML_GetName() { return "StdAudioKnob"; }
+	static const char* XML_GetName() { return "StdAudioKnob"; } // FUNCTION: SHH360 0x82bad170
 	virtual void XML_Serialize(TXMLPropertyFormatter& f);
 };
 
@@ -109,7 +109,7 @@ struct StdAudioKnobInt : public StdAudioKnobBase<int>
 	StdAudioKnobInt() {}
 	virtual ~StdAudioKnobInt() {}
 	virtual const char* XML_GetInstName() const;
-	static const char* XML_GetName() { return "StdAudioKnobInt"; }
+	static const char* XML_GetName() { return "StdAudioKnobInt"; } // FUNCTION: SHH360 0x82bad180
 	virtual void XML_Serialize(TXMLPropertyFormatter& f);
 };
 }

@@ -19,7 +19,7 @@
 
 
 
-StdAudio::StdAudioDecoderWAV::StdAudioDecoderWAV() // FUNCTION: SHH 0x10c356e0 // STUB: SHH360 0x82bbcfd8
+StdAudio::StdAudioDecoderWAV::StdAudioDecoderWAV() // FUNCTION: SHH 0x10c356e0 // FUNCTION: SHH360 0x82bbcfd8
 {
 	m_pbInput = 0;
 	m_pfOutput = 0;
@@ -63,7 +63,7 @@ void StdAudio::StdAudioDecoderWAV::XML_Serialize(TXMLPropertyFormatter& f) // FU
 	StdAudioProcess::XML_Serialize(f);
 }
 
-StdAudio::SA_ERROR StdAudio::StdAudioDecoderWAV::Heartbeat(const double& timeToWork) // FUNCTION: SHH 0x10c35900 // STUB: SHH360 0x82bbc5f8
+StdAudio::SA_ERROR StdAudio::StdAudioDecoderWAV::Heartbeat(const double& timeToWork) // FUNCTION: SHH 0x10c35900 // FUNCTION: SHH360 0x82bbc5f8
 {
 	SA_ERROR eResult;
 	m_bHeartbeatDone = false;
@@ -182,7 +182,7 @@ StdAudio::SA_ERROR StdAudio::StdAudioDecoderWAV::Heartbeat(const double& timeToW
 
 
 
-StdAudio::SA_ERROR StdAudio::StdAudioDecoderWAV::ForceGetInput(void** ppThingToLoad, unsigned int sizeInBytes) // FUNCTION: SHH 0x10c35b60 // STUB: SHH360 0x82bbd048
+StdAudio::SA_ERROR StdAudio::StdAudioDecoderWAV::ForceGetInput(void** ppThingToLoad, unsigned int sizeInBytes) // FUNCTION: SHH 0x10c35b60 // FUNCTION: SHH360 0x82bbd048
 {
 	if (!m_pbInput)
 		return SA_ERROR_CANNOT_ATTACH;
@@ -204,7 +204,7 @@ StdAudio::SA_ERROR StdAudio::StdAudioDecoderWAV::ForceGetInput(void** ppThingToL
 
 }
 
-StdAudio::SA_ERROR StdAudio::StdAudioDecoderWAV::GetRIFFPayload() // FUNCTION: SHH 0x10c35be0 // STUB: SHH360 0x82bbcac0
+StdAudio::SA_ERROR StdAudio::StdAudioDecoderWAV::GetRIFFPayload() // FUNCTION: SHH 0x10c35be0 // FUNCTION: SHH360 0x82bbcac0
 {
 	unsigned long* pRiffType;
 	SA_ERROR error = ForceGetInput(reinterpret_cast<void**>(&pRiffType), sizeof(unsigned long));
@@ -228,7 +228,7 @@ StdAudio::SA_ERROR StdAudio::StdAudioDecoderWAV::GetRIFFPayload() // FUNCTION: S
 
 }
 
-StdAudio::SA_ERROR StdAudio::StdAudioDecoderWAV::GetFmtPayload() // FUNCTION: SHH 0x10c35c60 // STUB: SHH360 0x82bbcb88
+StdAudio::SA_ERROR StdAudio::StdAudioDecoderWAV::GetFmtPayload() // FUNCTION: SHH 0x10c35c60 // FUNCTION: SHH360 0x82bbcb88
 {
 	StdAudioPlug* pOutputPlug;
 	bool bFormatChanged = false;
@@ -408,12 +408,16 @@ StdAudio::SA_ERROR StdAudio::StdAudioDecoderWAV::GetDataPayload(const double& ti
 
 
 
-StdAudio::SA_ERROR StdAudio::StdAudioDecoderWAV::GetJunkPayload() // FUNCTION: SHH 0x10c361b0 // STUB: SHH360 0x82bbd350
+StdAudio::SA_ERROR StdAudio::StdAudioDecoderWAV::GetJunkPayload() // FUNCTION: SHH 0x10c361b0 // FUNCTION: SHH360 0x82bbd350
 {
 	if (!m_pfOutput || !m_pbInput)
 		return SA_ERROR_CANNOT_ATTACH;
 
+#ifdef _XBOX
+	int nBytesLeft = m_pchCurrent->chunk.size + m_pchCurrent->nOffset - m_nBytesProcessed;
+#else
 	unsigned int nBytesLeft = m_pchCurrent->chunk.size + m_pchCurrent->nOffset - m_nBytesProcessed;
+#endif
 	while (nBytesLeft)
 	{
 		KickInputPatch();
@@ -450,7 +454,7 @@ StdAudio::SA_ERROR StdAudio::StdAudioDecoderWAV::GetJunkPayload() // FUNCTION: S
 
 
 
-StdAudio::SA_ERROR StdAudio::StdAudioDecoderWAV::GetChunkHeader() // FUNCTION: SHH 0x10c36270 // STUB: SHH360 0x82bbd430
+StdAudio::SA_ERROR StdAudio::StdAudioDecoderWAV::GetChunkHeader() // FUNCTION: SHH 0x10c36270 // FUNCTION: SHH360 0x82bbd430
 {
 	if (!m_pbInput)
 		return SA_ERROR_CANNOT_ATTACH;
@@ -494,7 +498,7 @@ StdAudio::SA_ERROR StdAudio::StdAudioDecoderWAV::GetChunkHeader() // FUNCTION: S
 
 
 
-StdAudio::SA_ERROR StdAudio::StdAudioDecoderWAV::ProcessEvent(StdAudio::StdAudioEvent* pCurrentEvent) // FUNCTION: SHH 0x10c36390 // STUB: SHH360 0x82bbc810
+StdAudio::SA_ERROR StdAudio::StdAudioDecoderWAV::ProcessEvent(StdAudio::StdAudioEvent* pCurrentEvent) // FUNCTION: SHH 0x10c36390 // FUNCTION: SHH360 0x82bbc810
 {
 	switch (pCurrentEvent->m_EventType)
 	{
@@ -512,7 +516,7 @@ StdAudio::SA_ERROR StdAudio::StdAudioDecoderWAV::ProcessEvent(StdAudio::StdAudio
 
 }
 
-StdAudio::SA_ERROR StdAudio::StdAudioDecoderWAV::Attach() // FUNCTION: SHH 0x10c363f0 // STUB: SHH360 0x82bbce00
+StdAudio::SA_ERROR StdAudio::StdAudioDecoderWAV::Attach() // FUNCTION: SHH 0x10c363f0 // FUNCTION: SHH360 0x82bbce00
 {
 	if (CountInputPlugs() != 1)
 		return SA_ERROR_CANNOT_ATTACH;
@@ -567,7 +571,7 @@ StdAudio::SA_ERROR StdAudio::StdAudioDecoderWAV::Attach() // FUNCTION: SHH 0x10c
 
 
 
-StdAudio::SA_ERROR StdAudio::StdAudioDecoderWAV::Detach() // FUNCTION: SHH 0x10c365b0 // STUB: SHH360 0x82bbc890
+StdAudio::SA_ERROR StdAudio::StdAudioDecoderWAV::Detach() // FUNCTION: SHH 0x10c365b0 // FUNCTION: SHH360 0x82bbc890
 {
 	m_pbInput = 0;
 	m_pfOutput = 0;
@@ -577,7 +581,7 @@ StdAudio::SA_ERROR StdAudio::StdAudioDecoderWAV::Detach() // FUNCTION: SHH 0x10c
 
 }
 
-StdAudio::SA_ERROR StdAudio::StdAudioDecoderWAV::CreatePlugs() // FUNCTION: SHH 0x10c365e0 // STUB: SHH360 0x82bbc8d0
+StdAudio::SA_ERROR StdAudio::StdAudioDecoderWAV::CreatePlugs() // FUNCTION: SHH 0x10c365e0 // FUNCTION: SHH360 0x82bbc8d0
 {
 	if (IsError(StdAudioDecoder::CreatePlugs()))
 		return SA_ERROR_CANNOT_ATTACH;
@@ -598,7 +602,7 @@ StdAudio::SA_ERROR StdAudio::StdAudioDecoderWAV::CreatePatches() // FUNCTION: SH
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x10c36a70 ??_GStdAudioDecoderWAV@StdAudio@@UAEPAXI@Z // FUNCTION: SHH360 0x82bbc9f0
 
-template void StdAudio::LittleEndianToLocal(unsigned long&); // FUNCTION: SHH 0x10c36ab0 ??$LittleEndianToLocal@K@StdAudio@@YAXAAK@Z // STUB: SHH360 0x82bbc970
-template void StdAudio::LittleEndianToLocal(unsigned short&); // FUNCTION: SHH 0x10c36ac0 ??$LittleEndianToLocal@G@StdAudio@@YAXAAG@Z // STUB: SHH360 0x82bbc998
-template void StdAudio::LittleEndianToLocal(short&); // FUNCTION: SHH 0x10c36ad0 ??$LittleEndianToLocal@F@StdAudio@@YAXAAF@Z // STUB: SHH360 0x82bbc9b0
-template void StdAudio::LittleEndianToLocal(float&); // FUNCTION: SHH 0x10c36ae0 ??$LittleEndianToLocal@M@StdAudio@@YAXAAM@Z // STUB: SHH360 0x82bbc9c8
+template void StdAudio::LittleEndianToLocal(unsigned long&); // FUNCTION: SHH 0x10c36ab0 ??$LittleEndianToLocal@K@StdAudio@@YAXAAK@Z // FUNCTION: SHH360 0x82bbc970
+template void StdAudio::LittleEndianToLocal(unsigned short&); // FUNCTION: SHH 0x10c36ac0 ??$LittleEndianToLocal@G@StdAudio@@YAXAAG@Z // FUNCTION: SHH360 0x82bbc998
+template void StdAudio::LittleEndianToLocal(short&); // FUNCTION: SHH 0x10c36ad0 ??$LittleEndianToLocal@F@StdAudio@@YAXAAF@Z // FUNCTION: SHH360 0x82bbc9b0
+template void StdAudio::LittleEndianToLocal(float&); // FUNCTION: SHH 0x10c36ae0 ??$LittleEndianToLocal@M@StdAudio@@YAXAAM@Z // FUNCTION: SHH360 0x82bbc9c8
