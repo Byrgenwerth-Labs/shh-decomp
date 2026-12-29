@@ -80,7 +80,7 @@ public:
 
 
 
-	T& operator[](int lIndex) // FUNCTION: SHH 0x10f4c680 // STUB: SHH360 0x829deb38 // The assert expects the relative ..\..\standard\circularqueue.h include path.
+	T& operator[](int lIndex) // FUNCTION: SHH 0x10f4c680 // FUNCTION: SHH360 0x829deb38
 	{
 		ASSERT(lIndex < (Slong)m_ulSize && lIndex > -(Slong)m_ulSize);
 

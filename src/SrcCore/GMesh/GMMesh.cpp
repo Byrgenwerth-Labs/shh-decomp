@@ -19,8 +19,8 @@
 #include "../GCore/GObjects/GO.h"
 #include "../GCore/GObjects/IObject.h"
 namespace physics { namespace import { const TResource<TMeshCollisionData> ImportHavokCollision(const TString&); } }
-
-
+// cwd-x360: SrcCore\GMesh
+// include-x360: ..\..
 
 
 
@@ -494,7 +494,7 @@ bool TGMMesh::Unload() // FUNCTION: SHH 0x10c07c90 // FUNCTION: SHH360 0x82e9fc2
 	return true;
 }
 
-void TGMMesh::Update_Base(const TMatrix4& modelToWorld, float elapsed, float scale, const TVector& vRndBoundOffset) // FUNCTION: SHH 0x10c07f90 // STUB: SHH360 0x82e9ecc0
+void TGMMesh::Update_Base(const TMatrix4& modelToWorld, float elapsed, float scale, const TVector& vRndBoundOffset) // FUNCTION: SHH 0x10c07f90 // FUNCTION: SHH360 0x82e9ecc0
 {
 	if (!m_pModel.IsResourceValid())
 		return;
@@ -1001,7 +1001,7 @@ template TResource<TMeshCapsuleInfo> TResourceCache<TMeshCapsuleInfo, RESOURCETY
 // Compiler-emitted functions.
 // FUNCTION: SHH 0x10c0a900 ?Find@?$THashString@U?$TResource@UTMeshCapsuleInfo@@@@$0CF@@@QBE_NAAU?$TResource@UTMeshCapsuleInfo@@@@PBD@Z // FUNCTION: SHH360 0x82e9e808
 
-// FUNCTION: SHH 0x10c0adb0 ?Allocate@?$THashAllocator@U?$TResource@UTMeshCapsuleInfo@@@@@@QAEPAU?$THashNode@U?$TResource@UTMeshCapsuleInfo@@@@@@XZ // STUB: SHH360 0x82e9dc18
+// FUNCTION: SHH 0x10c0adb0 ?Allocate@?$THashAllocator@U?$TResource@UTMeshCapsuleInfo@@@@@@QAEPAU?$THashNode@U?$TResource@UTMeshCapsuleInfo@@@@@@XZ // FUNCTION: SHH360 0x82e9dc18
 template THashNode<TResource<TMeshCapsuleInfo> >* THashAllocator<TResource<TMeshCapsuleInfo> >::Allocate();
 // FUNCTION: SHH 0x10c09f70 ??1TResource_Base@@QAE@XZ
 // FUNCTION: SHH 0x10c0a9c0 ?Insert@?$THashString@U?$TResource@UTMeshCapsuleInfo@@@@$0CF@@@QAEXPBDU?$TResource@UTMeshCapsuleInfo@@@@@Z // FUNCTION: SHH360 0x82e9e8a0

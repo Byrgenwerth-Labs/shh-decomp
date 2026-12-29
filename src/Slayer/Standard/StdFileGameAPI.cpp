@@ -55,7 +55,7 @@ void StdFile::AsyncCallback(StdFileCallbackResults& Result, void* pReturnData) /
 	pResult->bOperationComplete = true;
 }
 
-void StdFile::Init(const char* pRoot) // FUNCTION: SHH 0x100af810 // STUB: SHH360 0x82c0fda0
+void StdFile::Init(const char* pRoot) // FUNCTION: SHH 0x100af810 // FUNCTION: SHH360 0x82c0fda0
 {
 	if (!g_fileSystemInitialized)
 	{
@@ -73,12 +73,12 @@ void StdFile::Init(const char* pRoot) // FUNCTION: SHH 0x100af810 // STUB: SHH36
 		{
 
 
-
-
-
-
 			g_pDiscManagementThread = new TThread(FileSystemDiscAccess().GetThreadProc(), FileSystemDiscAccess().GetThreadClass(), "AsyncDiscAccessThread", TThread::PRIORITY_NORMAL, TThread::CREATE_THREAD_SUSPENDED, 16 * 1024, 0);
+#ifdef _XBOX
+			g_pDiscManagementThread->AssignThreadToCPU(CPU_AsyncFileThread);
+#else
 			g_pDiscManagementThread->AssignThreadToCPU(CPU_Main);
+#endif
 			g_pDiscManagementThread->ChangePriority(TThread::PRIORITY_HIGH);
 			g_pDiscManagementThread->Resume();
 		}

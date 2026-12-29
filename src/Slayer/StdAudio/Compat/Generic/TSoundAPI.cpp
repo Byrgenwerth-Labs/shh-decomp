@@ -1,5 +1,6 @@
 // include: c:\slayer\PC
 #ifdef _XBOX
+#include <Slayer\Standard\StdHash.h>
 #include "Slayer/Standard/TXMLPropertyFormatter.h" // FUNCTION: SHH360 0x82beecc0 static ValidateName
 #endif
 #include "../TSoundAPI.h"
@@ -32,7 +33,6 @@
 #include <xmp.h>
 #endif
 using namespace StdAudio;
-
 TSoundAPI::TSoundAPI() // FUNCTION: SHH 0x10c7f3c0 // __DATE__ and __TIME__ compare by shape: config/stamp-masks.tsv. // STUB: SHH360 0x82bf3630
 {
 	m_pGlobalConfiguration = NULL;
@@ -1879,7 +1879,7 @@ void TSoundAPI::ChangeReverbPreset(int nPreset, const StdAudio::StdAudioReverbPa
 // FUNCTION: SHH 0x10c858c0 ?FindItem@?$TArray@PAUStdAudioConfiguration@StdAudio@@@@QBE_NABQAUStdAudioConfiguration@StdAudio@@AAH@Z // FUNCTION: SHH360 0x82bef840
 // FUNCTION: SHH 0x10c85930 ?Add@?$TArray@PAUTResource_Base@@@@QAEHABQAUTResource_Base@@@Z
 // FUNCTION: SHH 0x10c85a90 ??1?$THash@UConfigCueInfo@TSoundAPI@@@@QAE@XZ // FUNCTION: SHH360 0x82bf2360
-// FUNCTION: SHH 0x10c85ae0 ?SetDivisor@?$THash@UConfigCueInfo@TSoundAPI@@@@QAEXI@Z // STUB: SHH360 0x82bef8c0
+// FUNCTION: SHH 0x10c85ae0 ?SetDivisor@?$THash@UConfigCueInfo@TSoundAPI@@@@QAEXI@Z // FUNCTION: SHH360 0x82bef8c0
 // FUNCTION: SHH 0x10c85cc0 ?Insert@?$THash@UConfigCueInfo@TSoundAPI@@@@QAE_NIUConfigCueInfo@TSoundAPI@@@Z // FUNCTION: SHH360 0x82bf1528
 // FUNCTION: SHH 0x10c85d50 ?Contains@?$THash@UConfigCueInfo@TSoundAPI@@@@QAE_NI@Z // FUNCTION: SHH360 0x82bf3480
 // FUNCTION: SHH 0x10c85dd0 ?Find@?$THash@UConfigCueInfo@TSoundAPI@@@@QAE_NAAUConfigCueInfo@TSoundAPI@@I@Z // FUNCTION: SHH360 0x82bf3500

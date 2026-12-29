@@ -1,11 +1,11 @@
 #include "StdContainerManager.h"
 #include "StdCriticalSection.h"
 #include "StdMemory.h"
-
+#ifdef _XBOX
+#include "StdMem_Manager.h"
+#endif
 // GLOBAL: SHH 0x11a00bf8
 TStdContainerManager* TStdContainerManager::s_pInstance;
-
-
 
 
 
@@ -24,7 +24,7 @@ TStdContainerManaged::~TStdContainerManaged() // FUNCTION: SHH 0x100a5a40 // FUN
 
 }
 
-void TStdContainerManaged::Managed_Register() // FUNCTION: SHH 0x100a5a60 // STUB: SHH360 0x827d0190
+void TStdContainerManaged::Managed_Register() // FUNCTION: SHH 0x100a5a60 // FUNCTION: SHH360 0x827d0190
 {
 	if (!TStdContainerManager::GetInstance())
 		return;
@@ -46,7 +46,7 @@ void TStdContainerManaged::Managed_Register() // FUNCTION: SHH 0x100a5a60 // STU
 
 }
 
-void TStdContainerManaged::Managed_UnRegister() // FUNCTION: SHH 0x100a5ac0 // STUB: SHH360 0x827d0220
+void TStdContainerManaged::Managed_UnRegister() // FUNCTION: SHH 0x100a5ac0 // FUNCTION: SHH360 0x827d0220
 {
 	if (!TStdContainerManager::GetInstance())
 		return;
@@ -263,13 +263,13 @@ void TStdContainerManager::Test() // FUNCTION: SHH 0x100a6300 // FUNCTION: SHH36
 
 }
 
-void TStdContainerManager::Register(TStdContainerManaged* pContainer) // FUNCTION: SHH 0x100a6310 // STUB: SHH360 0x827d00f0
+void TStdContainerManager::Register(TStdContainerManaged* pContainer) // FUNCTION: SHH 0x100a6310 // FUNCTION: SHH360 0x827d00f0
 {
+#ifdef _XBOX
+	if (!StdMem::MemGetDefaultHeap())
+		return;
+#endif
 	AddItem(pContainer);
-
-
-
-
 
 
 
@@ -278,13 +278,13 @@ void TStdContainerManager::Register(TStdContainerManaged* pContainer) // FUNCTIO
 
 }
 
-void TStdContainerManager::UnRegister(TStdContainerManaged* pContainer) // FUNCTION: SHH 0x100a6330 // STUB: SHH360 0x827d0140
+void TStdContainerManager::UnRegister(TStdContainerManaged* pContainer) // FUNCTION: SHH 0x100a6330 // FUNCTION: SHH360 0x827d0140
 {
+#ifdef _XBOX
+	if (!StdMem::MemGetDefaultHeap())
+		return;
+#endif
 	RemoveItem(pContainer);
-
-
-
-
 
 
 

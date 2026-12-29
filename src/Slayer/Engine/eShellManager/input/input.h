@@ -229,7 +229,7 @@ inline void TInputData::Clear()
 
 
 #ifdef _XBOX
-inline void TInputData::SetKeyState(const unsigned char keyID, const bool onOff) // STUB: SHH360 0x829de710 // The assert expects the relative input\input.h include path.
+inline void TInputData::SetKeyState(const unsigned char keyID, const bool onOff) // FUNCTION: SHH360 0x829de710
 {
 	unsigned short byteIndex = keyID >> 3;
 	unsigned short bitIndex = keyID & 7;

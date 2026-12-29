@@ -19,7 +19,7 @@ bool s_initialized = false;
 
 // GLOBAL: SHH360 0x83657972
 bool s_initTried = false;
-static bool s_logCallstacks = true;
+
 
 
 
@@ -194,20 +194,20 @@ void WriteAddressData(void* hFile, int nTraceID, int nCatID, int nAddresses, int
 	}
 }
 
-void TStdMem_CallstackHelper::WriteNodeStackTrace(void* hFile, TMemCategoryNode* pNode) // STUB: SHH360 0x82c4d2a0 // The callstack logging flag and trace setup compile differently.
+void TStdMem_CallstackHelper::WriteNodeStackTrace(void* hFile, TMemCategoryNode* pNode) // FUNCTION: SHH360 0x82c4d2a0
 {
 	if (hFile == INVALID_HANDLE_VALUE)
 		return;
 
-
-	if (!s_logCallstacks)
+	static bool s_doIt = true;
+	if (!s_doIt)
 		return;
 
-	void** addresses = pNode->GetCallstackData().callstackAddresses;
+
 	unsigned int nAddresses = 0;
 	for (unsigned int i = 0; i < 15; ++i)
 	{
-		if (!addresses[i])
+		if (!pNode->callstackData.callstackAddresses[i])
 			break;
 		++nAddresses;
 	}
@@ -227,11 +227,11 @@ void TStdMem_CallstackHelper::WriteNodeStackTrace(void* hFile, TMemCategoryNode*
 	if (!s_initialized)
 		WriteModuleDetails(hFile);
 
-	DWORD writeCount = 0;
-	sprintf_s(buffer, "Trace id %d, %u entries, category %d, size %d, address 0x%8x:\r\n", nTraceID, nAddresses - nStartAt, nCatID, size, &pNode->GetCallstackData() + 1);
+	DWORD writeCount;
+	sprintf_s(buffer, "Trace id %d, %u entries, category %d, size %d, address 0x%8x:\r\n", nTraceID, nAddresses - nStartAt, nCatID, size, pNode + 1);
 	WriteFile(hFile, buffer, StrLen(buffer), &writeCount, 0);
 
-	WriteAddressData(hFile, nTraceID, nCatID, nAddresses, nStartAt, addresses);
+	WriteAddressData(hFile, nTraceID, nCatID, nAddresses, nStartAt, pNode->callstackData.callstackAddresses);
 }
 
 void TStdMem_CallstackHelper::LogLoadedModules() // STUB: SHH360 0x82c4d3f0 // Module enumeration and signature conversion emit four extra instructions.

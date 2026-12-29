@@ -4330,10 +4330,13 @@ bool TAnimationAPI::BoneGroupExists(const TString& name, void* skeleton) // FUNC
 // FUNCTION: SHH360 0x8224add0 ?IsPtrValid@?$TResource@UTHavokAnimData@HavokAnimationAPI@@@@QBA_NXZ
 // FUNCTION: SHH360 0x8224aec8 ??9?$TResource@UTHavokAnimData@HavokAnimationAPI@@@@QBA_NABU0@@Z
 // FUNCTION: SHH360 0x8224aef8 ?IsPtrValid@?$TResource@UTHavokSkeletonData@HavokAnimationAPI@@@@QBA_NXZ
+// FUNCTION: SHH360 0x8224af20 ??C?$TResource@UTHavokSkeletonData@HavokAnimationAPI@@@@QAAPAUTHavokSkeletonData@HavokAnimationAPI@@XZ
 // FUNCTION: SHH360 0x8224aff0 ?GetPtr@?$TResource@UTHavokSkeletonData@HavokAnimationAPI@@@@QAAPAUTHavokSkeletonData@HavokAnimationAPI@@XZ
+// FUNCTION: SHH360 0x8224b030 ??C?$TResource@UTHavokSkeletonData@HavokAnimationAPI@@@@QBAPBUTHavokSkeletonData@HavokAnimationAPI@@XZ
 // FUNCTION: SHH360 0x8224b0b8 ??0?$TResource@UTRndMaterial@@@@QAA@PAUTResource_Base@@@Z
 // FUNCTION: SHH360 0x8224b0c0 ??0?$TResource@UTRndModel@@@@QAA@PAUTResource_Base@@@Z
 // FUNCTION: SHH360 0x8224b0c8 ?CanBeStreamed@?$TResource@UTRndModel@@@@QBA_NXZ
+// FUNCTION: SHH360 0x8224b0f8 ??C?$TResource@UTRndModel@@@@QAAPAUTRndModel@@XZ
 // FUNCTION: SHH360 0x8224b1c8 ??9?$TResource@UTRndModel@@@@QBA_NABU0@@Z
 // FUNCTION: SHH360 0x8224b5b8 ??8?$TResource@$$CBUTHavokSkeletonData@HavokAnimationAPI@@@@QBA_NABU0@@Z
 // FUNCTION: SHH360 0x8224b5d0 ?GetPtr@?$TResource@UTHavokSkeletonData@HavokAnimationAPI@@@@QBAPBUTHavokSkeletonData@HavokAnimationAPI@@XZ

@@ -2107,7 +2107,7 @@ TGMAnimMesh::TGMAnimMesh() // FUNCTION: SHH 0x10beed60 // FUNCTION: SHH360 0x82e
 	m_pBoneGroups.SetLength(34, TCBoneAnimTarget());
 }
 
-void TGMAnimMesh::UpdateSkeletonMatrixArray(const TMatrix4& World) // FUNCTION: SHH 0x10bf18d0 // STUB: SHH360 0x82e900d0
+void TGMAnimMesh::UpdateSkeletonMatrixArray(const TMatrix4& World) // FUNCTION: SHH 0x10bf18d0 // FUNCTION: SHH360 0x82e900d0
 { if (m_pSkeletonState && m_pSkeletonState->GetInstanceData() && m_pModel.IsPtrValid() && m_pModel.IsResourceValid() && m_pModel->GetBoneMatrices() && m_pModel->GetBoneData()) TAnimationAPI::Skel_UpdateMatrixArray(m_pSkeletonState->GetInstanceData(), World, m_pModel->GetBoneMatrices());
 }
 

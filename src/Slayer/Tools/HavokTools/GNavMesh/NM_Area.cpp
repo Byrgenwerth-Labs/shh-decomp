@@ -1,3 +1,6 @@
+#ifdef _XBOX
+#include <StdBitField.h>
+#endif
 #include "nm_area.h"
 #include "../../../Standard/StdDynArray.hpp"
 #include "../../../Standard/StdBitField.h"
@@ -18,17 +21,14 @@ void TNMArea::FixEdgeListAreaIndexes() // FUNCTION: SHH 0x1089ca00 // FUNCTION: 
 			edge->m_areaface[1].SetAreaIndex(m_areaidx);
 	}
 }
-
 void TNMArea::CacheFaceCenters() // FUNCTION: SHH 0x1089cb10 // FUNCTION: SHH360 0x829d0580
 {
-
 	TVector tempcenter;
-
 	for (unsigned short faceidx = 0; faceidx < m_FaceList.Length(); ++faceidx)
 		GetFaceCenter(faceidx, tempcenter);
 }
-
-
+// cwd-x360: Slayer\Tools\HavokTools
+// include-x360: ..\..\standard
 void TNMArea::CacheVertEdgeRelationships() // FUNCTION: SHH 0x1089cb70 // The edge incidence reserve path and branch layout differ. // FUNCTION: SHH360 0x829d1d58
 {
 
@@ -658,9 +658,9 @@ void TNMArea::BuildArea(const unsigned char areaIdx, const TArray<TVector>& inVe
 // FUNCTION: SHH 0x108a02c0 ?Inflate@TBoundBox@@QAEXABUTVector@@@Z // FUNCTION: SHH360 0x829cec80
 
 // FUNCTION: SHH 0x108a10b0 ?Contains2D_XZ@TBoundBox@@QBE_NABUTVector@@M@Z // FUNCTION: SHH360 0x829cec28
-// FUNCTION: SHH 0x108a1230 ??0TNMFaceAtr@@QAE@AAUTSurfaceOptions@@@Z // STUB: SHH360 0x829cf818
+// FUNCTION: SHH 0x108a1230 ??0TNMFaceAtr@@QAE@AAUTSurfaceOptions@@@Z // FUNCTION: SHH360 0x829cf818
 // FUNCTION: SHH 0x108a1360 ??8@YA_NABUTNMFaceAtr@@0@Z
-// FUNCTION: SHH 0x108a1610 ??0TNMEdgeAtr@@QAE@AAUTEdgeOptions@@@Z // STUB: SHH360 0x829cf6f8
+// FUNCTION: SHH 0x108a1610 ??0TNMEdgeAtr@@QAE@AAUTEdgeOptions@@@Z // FUNCTION: SHH360 0x829cf6f8
 // FUNCTION: SHH 0x108a1710 ??8@YA_NABUTNMEdgeAtr@@0@Z
 // FUNCTION: SHH 0x108a1860 ??8@YA_NABUTNMEdge@@0@Z // FUNCTION: SHH360 0x829ced80
 // FUNCTION: SHH 0x108a1980 ??0TNMFace@@QAE@XZ

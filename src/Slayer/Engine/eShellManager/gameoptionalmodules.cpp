@@ -125,3 +125,4 @@ void GAMEMODULES::GameUnInitString(float& elapse, unsigned int& flags) // FUNCTI
 {
 }
 // FUNCTION: SHH360 0x829f5310 ??_GTRndWeatherManager@@QAAPAXI@Z
+// FUNCTION: SHH360 0x829f53b8 ??D?$TResource@UTTextReader@@@@QAAAAUTTextReader@@XZ

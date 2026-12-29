@@ -1,4 +1,13 @@
 #ifdef _XBOX
+// cwd-x360: Slayer\Engine\eShellManager
+// include-x360: input
+// include-x360: ..\..\standard
+// include: c:\slayer\PC
+#include <xtl.h>
+#include <StdAssert.h>
+#include <slayer\standard\StdDynArray.hpp>
+#include <input.h>
+#include <circularqueue.h>
 #include "i_xinput.h"
 #include "StdMem_Track.h"
 
@@ -24,15 +33,6 @@ static unsigned char keyMap[MAX_NUM_KEYS] =
 };
 
 static tagDEBUGINFO debugInfo;
-
-
-
-
-
-
-
-
-
 
 
 

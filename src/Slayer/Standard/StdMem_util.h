@@ -20,7 +20,7 @@ TMemoryGroup Mem_GetCategory();
 TMemoryCategory* Mem_GetCurrentCategory();
 const TMemoryCategory* Mem_QueryCurrentCategory();
 short Mem_GetCurrentRefinementCategory();
-const TMemoryCategory* Mem_QueryCategory(int& count);
+const TMemoryCategory* Mem_QueryCategory(int& debugBytesPerAlloc);
 enum { MAX_MEMPOOL_NODE = 4096, SYSTEM_MEMORY_HASH_BUCKETS = 317, SYSTEM_MEMORY_NODES_PER_BLOCK = 1024 };
 
 struct TMemPoolNode
@@ -94,6 +94,17 @@ struct MemReport
 	int TotalAllocations;
 	int DebugBytesPerAlloc;
 	unsigned int TotalHeapInUse;
+#ifdef _XBOX
+	unsigned int TotalMem;
+	unsigned int TotalMemStolen;
+	unsigned int LargestBlockFree;
+	unsigned int DynamicHeapSize;
+	unsigned int DynamicHeapFree;
+	unsigned int DynamicHeapInUse;
+	unsigned int PersistentHeapSize;
+	unsigned int PersistentHeapFree;
+	unsigned int PersistentHeapInUse;
+#endif
 };
 void Mem_GetAllocationStats(MemReport& ReportInfo);
 

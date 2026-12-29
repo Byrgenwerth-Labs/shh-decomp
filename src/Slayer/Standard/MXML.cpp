@@ -161,7 +161,7 @@ CXMLTree* CXMLTree::FindChildKey(const char* pszKey) // FUNCTION: SHH 0x10cb7270
 	return GetChild(HasChildKey(pszKey));
 }
 
-CXMLTree* CXMLTree::FindDescendentKey(const char* pszKey, bool bDepthFirst) // FUNCTION: SHH 0x10cb72b0 // STUB: SHH360 0x827e3ce8
+CXMLTree* CXMLTree::FindDescendentKey(const char* pszKey, bool bDepthFirst) // FUNCTION: SHH 0x10cb72b0 // FUNCTION: SHH360 0x827e3ce8
 {
 	CXMLTree* pNode = 0;
 
@@ -189,7 +189,11 @@ CXMLTree* CXMLTree::FindDescendentKey(const char* pszKey, bool bDepthFirst) // F
 		{
 			for (int i = 0; i < m_node.Length(); ++i)
 			{
+#ifdef _XBOX
+				pNode = m_node[i].FindDescendentKey(pszKey, bDepthFirst);
+#else
 				pNode = m_node[i].FindDescendentKey(pszKey, false);
+#endif
 				if (pNode)
 					break;
 			}
@@ -221,10 +225,6 @@ CXMLTree* CXMLTree::FindKeyPath(const char* pszKeyPath) // FUNCTION: SHH 0x10cb7
 	}
 	return pNode;
 }
-
-
-
-
 
 
 

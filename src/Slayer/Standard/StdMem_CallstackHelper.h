@@ -47,8 +47,13 @@ struct TMemCategoryNode
 	short refinementCategory;
 	unsigned char memoryCategory;
 	unsigned char bIsFromLevelHeap;
+#ifdef _XBOX
+	TCallstackData callstackData;
+	TCallstackData& GetCallstackData() { return callstackData; }
+#else
 	// The call stack writer reads the optional trace directly after the allocation header.
 	TCallstackData& GetCallstackData() { return *reinterpret_cast<TCallstackData*>(this + 1); }
+#endif
 };
 
 struct TStdMem_CallstackHelper

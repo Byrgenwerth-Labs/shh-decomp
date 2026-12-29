@@ -15,7 +15,7 @@
 unsigned int g_DefaultAlignment;
 bool g_bAllocatingLevelHeap;
 static bool s_bUseDualHeapScheme;
-static bool s_bAllocatingFromLevelHeap;
+
 static bool bIgnoreOutOfMemory;
 static bool bAssertOnFreeingMemoryFromOtherHeap;
 static unsigned int s_lowHeapBound;
@@ -39,11 +39,11 @@ void TPersistentDataPrim::VerifyReady(int nUseCount, void* pPersistentData, cons
 	ASSERTMSG(nUseCount && pPersistentData, TErrorString("Failed to verify persistent data - file: %s, line: %d", pszFile, nLine));
 }
 unsigned int g_memoryPeakAllocation_Physical;
-
-
-
-
-
+#ifdef _XBOX
+static bool s_bAllocatingFromLevelHeap = true;
+#else
+static bool s_bAllocatingFromLevelHeap;
+#endif
 
 struct TThreadMemCategoryStat
 {
@@ -450,20 +450,20 @@ void Mem_ActivateLevelHeap() // FUNCTION: SHH 0x100fefd0 // FUNCTION: SHH360 0x8
 	g_MemHeapTracker.ActivateLevelHeap();
 }
 
-
-
-
-
-bool Mem_IsInLevelHeap() // FUNCTION: SHH 0x100fd8c0 // STUB: SHH360 0x82c48a28
+bool Mem_IsInLevelHeap() // FUNCTION: SHH 0x100fd8c0 // FUNCTION: SHH360 0x82c48a28
 {
+#ifdef _XBOX
+	if (!s_bUseDualHeapScheme)
+		return true;
+	return s_bAllocatingFromLevelHeap;
+#else
 	bool bLevelHeap = true;
 	if (s_bUseDualHeapScheme)
 		bLevelHeap = s_bAllocatingFromLevelHeap;
 	return bLevelHeap;
-
-
-
+#endif
 }
+
 
 
 
@@ -504,7 +504,9 @@ void Mem_LogCategoryStack() // FUNCTION: SHH 0x100fd920 // FUNCTION: SHH360 0x82
 		}
 		pThread = pThread->pNext;
 	}
-}void Mem_SetArtificialCategory(const char* pBuffer, const char* pDisplayMessage, TMemoryGroup group, unsigned int currentByteTotal, int allocCount) // FUNCTION: SHH 0x100fdbe0 // STUB: SHH360 0x82c48c38
+}
+
+void Mem_SetArtificialCategory(const char* pBuffer, const char* pDisplayMessage, TMemoryGroup group, unsigned int currentByteTotal, int allocCount) // FUNCTION: SHH 0x100fdbe0 // STUB: SHH360 0x82c48c38
 {
 	TCriticalSectionLocker lock(TCriticalSection::StdCriticalSection(STD_CRITSEC_MEMORYMANAGER));
 	TMemoryCategory* pCategory;
@@ -512,8 +514,6 @@ void Mem_LogCategoryStack() // FUNCTION: SHH 0x100fd920 // FUNCTION: SHH360 0x82
 	{
 		if (group == pCategory->group && pCategory->pDisplayName[0] && StrCmp(pCategory->pName, pBuffer) == 0)
 		{
-
-
 
 
 
@@ -714,68 +714,59 @@ void Mem_PopCategory(const char* pBuffer) // FUNCTION: SHH 0x100fe230 // STUB: S
 
 
 
+#ifdef _XBOX
+#include "StdMem_Manager.h"
+#include "stdMem_internal.h"
+#include <xtl.h>
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-void Mem_BeginHiddenCategory(const char* pBuffer) // FUNCTION: SHH 0x100fe530 // STUB: SHH360 0x82c493b8
+static unsigned int Mem_GetAllocatedMemory() // FUNCTION: SHH360 0x82c49358 static Mem_GetAllocatedMemory
 {
+	unsigned int inuseBytes, freeBytes;
+	{
+		TCriticalSectionLocker lock(TCriticalSection::StdCriticalSection(STD_CRITSEC_MEMORYMANAGER));
+		StdMem::THeap* pHeap = StdMem::MemGetDefaultHeap();
+		StdMem::HeapInfo(pHeap, 0, &inuseBytes, &freeBytes, 0, 0);
+	}
+	return inuseBytes;
+}
+#endif
 
-
-
-
-
-
-
-
-
-
+void Mem_BeginHiddenCategory(const char* pBuffer) // FUNCTION: SHH 0x100fe530 // FUNCTION: SHH360 0x82c493b8
+{
+#ifdef _XBOX
+	TThreadMemCategoryStat* pThreadStats = GetThreadMemCategoryStatsPtr();
+	if (pThreadStats)
+	{
+		TMemoryCategory* pCategory = Mem_FindAMemoryCategory(pBuffer, MEMORYGROUP_PROGRAMMING);
+		pThreadStats->markHidden = Mem_GetAllocatedMemory();
+		pThreadStats->pMemHidden = pCategory;
+		pThreadStats->bytesDuringHidden = 0;
+	}
+#endif
 }
 
 
 
-void Mem_EndHiddenCategory() // FUNCTION: SHH 0x100fe540 // STUB: SHH360 0x82c49420
+void Mem_EndHiddenCategory() // FUNCTION: SHH 0x100fe540 // FUNCTION: SHH360 0x82c49420
 {
+#ifdef _XBOX
+	TCriticalSectionLocker lock(TCriticalSection::StdCriticalSection(STD_CRITSEC_MEMORYMANAGER));
+	TThreadMemCategoryStat* pThreadStats = GetThreadMemCategoryStatsPtr();
+	if (pThreadStats)
+	{
+		ASSERT(pThreadStats->pMemHidden);
+		++pThreadStats->pMemHidden->countAllocs;
+		int bytes = Mem_GetAllocatedMemory() - pThreadStats->markHidden - pThreadStats->bytesDuringHidden;
+		pThreadStats->bytesDuringHidden = 0;
+		pThreadStats->markHidden = 0;
+		pThreadStats->pMemHidden->current += bytes;
+		pThreadStats->pMemHidden = 0;
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+		s_MemCategoryStats.curMemory += bytes;
+		if (s_MemCategoryStats.curMemory > s_MemCategoryStats.peakMemory)
+			s_MemCategoryStats.peakMemory = s_MemCategoryStats.curMemory;
+	}
+#endif
 }
 
 
@@ -791,47 +782,56 @@ void Mem_EndHiddenCategory() // FUNCTION: SHH 0x100fe540 // STUB: SHH360 0x82c49
 
 
 
+#ifdef _XBOX
+void Mem_ReportAndClearLevelHeapAllocations() // FUNCTION: SHH360 0x82c48578
+{
+	TCriticalSectionLocker lock(TCriticalSection::StdCriticalSection(STD_CRITSEC_MEMORYMANAGER));
+	TMemCategoryNode* pNode = pMemList;
+	IStandard->base.pLog("---- Memory Leaks ----");
 
+	unsigned int totalBytes = 0;
+	int numLeaks = 0;
+	TStdMem_CallstackHelper::Get().LogLoadedModules();
 
+	HANDLE hFile = CreateFile("e:\\levelheapleaks.txt", GENERIC_WRITE, 0, NULL, CREATE_ALWAYS, 0, NULL);
+	HANDLE hCallstacks = CreateFile("e:\\levelheapleaks_callstacks.txt", GENERIC_WRITE, 0, NULL, CREATE_ALWAYS, 0, NULL);
+	bool bLogLeaks = hFile != NULL; // R36: Both file handles are tested against NULL instead of INVALID_HANDLE_VALUE.
+	bool bLogCallstacks = hCallstacks != NULL;
 
+	while (pNode)
+	{
+		if (pNode->bIsFromLevelHeap)
+		{
+			unsigned int size = pNode->size;
+			totalBytes += size;
+			++numLeaks;
 
+			char szBuffer[256] = { 0 };
+			sprintf(szBuffer, "%s(%d) (seq %d) : %d bytes leaked.\r\n", "Unknown", 0, 0, size);
+			if (bLogLeaks)
+			{
+				DWORD nWritten = 0;
+				WriteFile(hFile, szBuffer, StrLen(szBuffer), &nWritten, NULL);
+			}
+			if (bLogCallstacks)
+				TStdMem_CallstackHelper::Get().WriteNodeStackTrace(hCallstacks, pNode);
+		}
+		pNode = pNode->pNext;
+	}
 
+	if (bLogLeaks)
+		CloseHandle(hFile);
+	if (bLogCallstacks)
+		CloseHandle(hCallstacks);
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+	char szBuffer[256];
+	sprintf(szBuffer, "Total Number of Leaks: %d", numLeaks);
+	IStandard->base.pLog(szBuffer);
+	sprintf(szBuffer, "Total Bytes Leaked: %d (%.2f mb)", totalBytes, totalBytes / (1024.0f * 1024.0f));
+	IStandard->base.pLog(szBuffer);
+	IStandard->base.pLog("---------------------------");
+}
+#endif
 
 
 
@@ -1000,47 +1000,7 @@ void Mem_LogSequenceGroup(int seqNumber) // FUNCTION: SHH 0x100fe570 // FUNCTION
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 const unsigned int MaxMemCategoryNum = 256;
 
@@ -1053,38 +1013,78 @@ static int CompareCategories(const TMemoryCategory* pA, const TMemoryCategory* p
 }
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-void Mem_GetAllocationStats(MemReport& ReportInfo) // FUNCTION: SHH 0x100fe580 // STUB: SHH360 0x82c49958
+void Mem_GetAllocationStats(MemReport& ReportInfo) // FUNCTION: SHH 0x100fe580 // STUB: SHH360 0x82c49958 // Heap offsets, memory size loads and the PC assertion line differ on Xbox.
 {
+#ifdef _XBOX
+	const TMemoryCategory* pCategory = s_MemCategoryStats.dMemCategory_Buffer;
+	ReportInfo.TotalAllocations = 0;
+	ReportInfo.TotalHeapInUse = 0;
+	ReportInfo.DebugBytesPerAlloc = sizeof(TMemCategoryNode);
+	ReportInfo.NumCategories = 0;
+	ReportInfo.LargestBlockFree = 0;
+
+	for (; pCategory; pCategory = pCategory->pNext)
+	{
+
+		ReportInfo.TotalHeapInUse += pCategory->current + pCategory->countAllocs * sizeof(TMemCategoryNode);
+		ReportInfo.TotalAllocations += pCategory->countAllocs;
+	}
+
+
+	StdMem::THeap* pHeap = StdMem::MemGetDefaultHeap();
+	StdMem::THeap* pPersistentHeap = StdMem::MemGetPersistentHeap();
+
+	if (!pPersistentHeap && pHeap)
+	{
+		pPersistentHeap = pHeap;
+		pHeap = 0;
+	}
+
+	if (pHeap)
+	{
+		ReportInfo.DynamicHeapSize = s_highHeapBound - s_lowHeapBound;
+		StdMem::HeapInfo(pHeap, 0, &ReportInfo.DynamicHeapInUse, &ReportInfo.DynamicHeapFree,
+			&ReportInfo.LargestBlockFree, 0);
+		StdMem::HeapInfo(pPersistentHeap, 0, &ReportInfo.PersistentHeapInUse, &ReportInfo.PersistentHeapFree, 0, 0);
+	}
+	else
+	{
+		ReportInfo.DynamicHeapInUse = 0;
+		ReportInfo.DynamicHeapFree = 0;
+		ReportInfo.DynamicHeapSize = 0;
+		StdMem::HeapInfo(pPersistentHeap, 0, &ReportInfo.PersistentHeapInUse, &ReportInfo.PersistentHeapFree,
+			&ReportInfo.LargestBlockFree, 0);
+	}
+
+	ReportInfo.PersistentHeapSize = s_baseMemorySize - ReportInfo.DynamicHeapSize;
+
+	MEMORYSTATUS status;
+	GlobalMemoryStatus(&status);
+	ReportInfo.TotalMem = status.dwTotalPhys;
+	ReportInfo.TotalMemStolen = ReportInfo.TotalMem - ReportInfo.PersistentHeapSize - ReportInfo.DynamicHeapSize;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+#else
 	ReportInfo.DebugBytesPerAlloc = sizeof(TMemCategoryNode);
 	const TMemoryCategory* pCategory = s_MemCategoryStats.dMemCategory_Buffer;
 	ReportInfo.TotalAllocations = 0;
@@ -1096,7 +1096,7 @@ void Mem_GetAllocationStats(MemReport& ReportInfo) // FUNCTION: SHH 0x100fe580 /
 		ReportInfo.TotalHeapInUse += pCategory->current + pCategory->countAllocs * ReportInfo.DebugBytesPerAlloc;
 		ReportInfo.TotalAllocations += pCategory->countAllocs;
 	}
-
+#endif
 	ReportInfo.DebugBytesPerAlloc = sizeof(TMemCategoryNode); // R36: the original stores the per-allocation overhead a second time
 	for (pCategory = s_MemCategoryStats.dMemCategory_Buffer; pCategory; pCategory = pCategory->pNext)
 	{
@@ -1122,7 +1122,11 @@ void Mem_GetAllocationStats(MemReport& ReportInfo) // FUNCTION: SHH 0x100fe580 /
 
 
 
+#ifdef _XBOX
+	unsigned int group = MEMORYGROUP_MAX;
+#else
 	int group = MEMORYGROUP_MAX;
+#endif
 	while (group--)
 	{
 		ReportInfo.GroupStats[group].TotalAllocs = 0;
@@ -1140,10 +1144,6 @@ void Mem_GetAllocationStats(MemReport& ReportInfo) // FUNCTION: SHH 0x100fe580 /
 
 
 }
-
-
-
-
 
 
 
@@ -1342,9 +1342,6 @@ void Mem_PhysicalMem_Free(void* pData) // FUNCTION: SHH 0x100feff0 // FUNCTION: 
 
 
 
-
-
-
 const char* G_GetMemoryGroupName(TMemoryGroup group) // FUNCTION: SHH 0x100fcbd0
 {
 	switch (group)
@@ -1364,13 +1361,17 @@ const char* G_GetMemoryGroupName(TMemoryGroup group) // FUNCTION: SHH 0x100fcbd0
 	}
 }
 
-void Mem_DebugInit() // FUNCTION: SHH 0x100fd350 // STUB: SHH360 0x82c481f0
+void Mem_DebugInit() // FUNCTION: SHH 0x100fd350 // FUNCTION: SHH360 0x82c481f0
 {
+#ifdef _XBOX
+	g_DefaultAlignment = MIN_ALIGN;
+#else
 	TStdOSMemory::SetHeapFeatures(TStdOSMemory::LowFragmentationHeap, true);
 	g_DefaultAlignment = 16;
+#endif
 }
 
-void Mem_EnableDualHeapScheme() // FUNCTION: SHH 0x100fd370 // STUB: SHH360 0x82c48208
+void Mem_EnableDualHeapScheme() // FUNCTION: SHH 0x100fd370 // FUNCTION: SHH360 0x82c48208
 {
 	s_bAllocatingFromLevelHeap = false;
 	s_bUseDualHeapScheme = true;
@@ -1382,12 +1383,12 @@ void Mem_SetTrackMemoryState(bool, bool) {} // FUNCTION: SHH 0x100fd600 // FUNCT
 void Mem_LogMemory(int) {} // FUNCTION: SHH 0x100fd610 // FUNCTION: SHH360 0x82c48560
 void Mem_LogFragReport(TFragReport&) {} // FUNCTION: SHH 0x100fd620 // FUNCTION: SHH360 0x82c48568
 void LogMemoryLeaks(int) {} // FUNCTION: SHH 0x100fd630 // FUNCTION: SHH360 0x82c48570
-void Mem_ReportAndClearLevelHeapAllocations() {} // FUNCTION: SHH 0x100fd640 // STUB: SHH360 0x82c48578
-
-const TMemoryCategory* Mem_QueryCategory(int& count) // FUNCTION: SHH 0x100fd830 // STUB: SHH360 0x82c48970
+#ifndef _XBOX
+void Mem_ReportAndClearLevelHeapAllocations() {} // FUNCTION: SHH 0x100fd640
+#endif
+const TMemoryCategory* Mem_QueryCategory(int& debugBytesPerAlloc) // FUNCTION: SHH 0x100fd830 // FUNCTION: SHH360 0x82c48970
 {
-	const int visibleCategoryCount = 20;
-	count = visibleCategoryCount;
+	debugBytesPerAlloc = sizeof(TMemCategoryNode);
 	return s_MemCategoryStats.dMemCategory_Buffer;
 }
 
@@ -1420,10 +1421,9 @@ void operator delete(void* pMem) // FUNCTION: SHH 0x100fedb0
 
 
 
-
 // This PC build disables the optional tracking reports.
 
-unsigned int Mem_GetAllocationSize(void* pData) // FUNCTION: SHH 0x100fd5d0 // STUB: SHH360 0x82c48530
+unsigned int Mem_GetAllocationSize(void* pData) // FUNCTION: SHH 0x100fd5d0 // FUNCTION: SHH360 0x82c48530
 {
 	if (!pData)
 		return 0;
@@ -1461,13 +1461,20 @@ void Mem_QueryRefinementCategory_Extended(short minIndex, short maxIndex, bool (
 
 MemHeapTracker g_MemHeapTracker; // GLOBAL: SHH 0x11a6fb94
 
-bool Mem_DataIsInGlobalHeap(const void* ptr) // FUNCTION: SHH 0x100fef80 // STUB: SHH360 0x82c49900
+bool Mem_DataIsInGlobalHeap(const void* ptr) // FUNCTION: SHH 0x100fef80 // STUB: SHH360 0x82c49900 // Relative offsets of the heap bounds and dual heap flag differ.
 {
 	if (!s_bUseDualHeapScheme)
 		return false;
 	if (!ptr || !s_bAllocatingFromLevelHeap)
 		return true;
+#ifdef _XBOX
+	unsigned int address = reinterpret_cast<unsigned int>(ptr);
+	if (address >= s_lowHeapBound && address < s_highHeapBound)
+		return false;
+	return true;
+#else
 	return g_MemHeapTracker.IsInGlobalHeap(ptr);
+#endif
 }
 
 MemHeapTracker::~MemHeapTracker() // FUNCTION: SHH 0x100fe8d0
@@ -1497,13 +1504,6 @@ void MemHeapTracker::RemoveAllocation(unsigned int start, unsigned int size) // 
 {
 	TMemHeapTrackerNode* prev = 0;
 	TMemHeapTrackerNode* node = GetPersistentNode(start, size, &prev);
-
-
-
-
-
-
-
 
 
 

@@ -1,9 +1,9 @@
 // flags: /O2 /Ob2
 #include "TModulatorFunction.h"
 #include "StdString.h"
-
-
-
+#ifdef _XBOX
+#include "StdMem_Track.h"
+#endif
 // GLOBAL: SHH 0x11de5050
 float TModulatorFunction::m_fCollision;
 // GLOBAL: SHH 0x11de5054
@@ -214,4 +214,4 @@ bool TModulatorFunction::IsName(const char* isname) // FUNCTION: SHH 0x10cadd40 
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x10cadd70 ??_GTModulatorFunction@@UAEPAXI@Z // STUB: SHH360 0x827dbb60
+// FUNCTION: SHH 0x10cadd70 ??_GTModulatorFunction@@UAEPAXI@Z // FUNCTION: SHH360 0x827dbb60

@@ -251,7 +251,7 @@ void* Slayer_XMemAlloc(unsigned long dwSize, unsigned long dwAllocAttributes) //
 }
 
 
-void Slayer_XMemFree(void* pBaseAddress, unsigned long dwAllocAttributes) // STUB: SHH360 0x827e0ee8 // The surface pool release stays out of line.
+void Slayer_XMemFree(void* pBaseAddress, unsigned long dwAllocAttributes) // FUNCTION: SHH360 0x827e0ee8
 {
 	if (!pBaseAddress)
 		return;

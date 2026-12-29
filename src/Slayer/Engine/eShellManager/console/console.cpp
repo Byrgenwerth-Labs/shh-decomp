@@ -14,12 +14,12 @@
 void TConsoleInterface::OnMapUnload() // FUNCTION: SHH 0x10f59570 // FUNCTION: SHH360 0x829df948
 {
 }
-
+#include <stdio.h>
 // GLOBAL: SHH 0x11df4d64
 TConsoleInterface* g_lpConsole;
 // include: c:\slayer\PC\Slayer\standard
-#include <stdio.h>
-
+// cwd-x360: Slayer\Engine\eShellManager
+// include-x360: ..\..\standard
 #include "../gamemanager.h"
 #include "../gameconstants.h"
 #include "../../../Standard/StdTextReader.h"
@@ -1035,7 +1035,7 @@ bool TConsole::VariableImpl::SetOrPrint(const char* const name, const char* cons
 	return true;
 }
 
-void TConsole::VariableImpl::GetSortedList(TArray<TString>* lpdVariables) const // FUNCTION: SHH 0x10f4f3f0 // STUB: SHH360 0x829e9280
+void TConsole::VariableImpl::GetSortedList(TArray<TString>* lpdVariables) const // FUNCTION: SHH 0x10f4f3f0 // FUNCTION: SHH360 0x829e9280
 {
 	const TVariableNode* lpNode;
 	for (int i = 0; i < m_Variables.TableSize(); ++i)
@@ -2871,9 +2871,9 @@ void TConsoleBase::VariableFinalImpl::GetSortedList(TArray<TString>* lpdVariable
 // FUNCTION: SHH 0x10f5bed0 ?Clear@?$THashString@PAUTConsoleCommand@@$0CF@@@QAEXXZ // FUNCTION: SHH360 0x829e3aa8
 // FUNCTION: SHH 0x10f5c020 ?HashKey@?$THashString@UTString@@$0CF@@@QBEIPBD@Z // FUNCTION: SHH360 0x829e1620
 // FUNCTION: SHH 0x10f5c0f0 ??1?$THashAllocator@PAUcvar@@@@QAE@XZ // FUNCTION: SHH360 0x829e1750
-// FUNCTION: SHH 0x10f5c150 ?Allocate@?$THashAllocator@PAUcvar@@@@QAEPAU?$THashNode@PAUcvar@@@@XZ // STUB: SHH360 0x829e17a8
+// FUNCTION: SHH 0x10f5c150 ?Allocate@?$THashAllocator@PAUcvar@@@@QAEPAU?$THashNode@PAUcvar@@@@XZ // FUNCTION: SHH360 0x829e17a8
 // FUNCTION: SHH 0x10f5c210 ??1?$THashAllocator@PAUTConsoleCommand@@@@QAE@XZ // FUNCTION: SHH360 0x829e1820
-// FUNCTION: SHH 0x10f5c270 ?Allocate@?$THashAllocator@PAUTConsoleCommand@@@@QAEPAU?$THashNode@PAUTConsoleCommand@@@@XZ // STUB: SHH360 0x829e1878
+// FUNCTION: SHH 0x10f5c270 ?Allocate@?$THashAllocator@PAUTConsoleCommand@@@@QAEPAU?$THashNode@PAUTConsoleCommand@@@@XZ // FUNCTION: SHH360 0x829e1878
 // FUNCTION: SHH 0x10f5c330 ??1?$THashAllocator@UTString@@@@QAE@XZ
 // FUNCTION: SHH 0x10f5c3a0 ?Allocate@?$THashAllocator@UTString@@@@QAEPAU?$THashNode@UTString@@@@XZ
 // FUNCTION: SHH 0x10f5c460 ?Free@?$THashAllocator@UTString@@@@QAEPAU?$THashNode@UTString@@@@PAU2@@Z
@@ -3005,6 +3005,7 @@ template void THashString<TString, 37>::AccumulateNames(TArray<const char*>& dNa
 // FUNCTION: SHH360 0x829e0e78 ??0TDebugString@TConsole@@QAA@XZ
 // FUNCTION: SHH360 0x829e0f70 ??0?$THashString@PAUcvar@@$0CF@@@QAA@_NPAU?$THashAllocator@PAUcvar@@@@@Z
 // FUNCTION: SHH360 0x829e0fe8 ?TableSize@?$THashString@PAUcvar@@$0CF@@@QBAHXZ
+// FUNCTION: SHH360 0x829e0ff0 ??A?$THashString@PAUcvar@@$0CF@@@QBAPBU?$THashNode@PAUcvar@@@@H@Z
 // FUNCTION: SHH360 0x829e1060 ??0?$THashString@PAUTConsoleCommand@@$0CF@@@QAA@_NPAU?$THashAllocator@PAUTConsoleCommand@@@@@Z
 // FUNCTION: SHH360 0x829e10d8 ??0?$THashString@UTString@@$0CF@@@QAA@_NPAU?$THashAllocator@UTString@@@@@Z
 // FUNCTION: SHH360 0x829e1150 ??0?$cvar_type@M@@QAA@PAM@Z

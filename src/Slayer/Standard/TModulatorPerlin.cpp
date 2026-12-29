@@ -2,9 +2,9 @@
 // flags: /O2 /Ob2
 #include "TModulatorPerlin.h"
 #include "StdString.h"
-
-
-
+#ifdef _XBOX
+#include "StdMem_Track.h"
+#endif
 
 
 
@@ -22,4 +22,4 @@ TModulatorPerlin::~TModulatorPerlin() // FUNCTION: SHH 0x100f78a0 // FUNCTION: S
 // FUNCTION: SHH 0x100f7870 // FUNCTION: SHH360 0x827dbc18
 // FUNCTION: SHH 0x100f7880 // FUNCTION: SHH360 0x827dbc20
 // FUNCTION: SHH 0x100f7890 // FUNCTION: SHH360 0x827dbc28
-// FUNCTION: SHH 0x100f78b0 ??_GTModulatorPerlin@@UAEPAXI@Z // STUB: SHH360 0x827dbc40
+// FUNCTION: SHH 0x100f78b0 ??_GTModulatorPerlin@@UAEPAXI@Z // FUNCTION: SHH360 0x827dbc40

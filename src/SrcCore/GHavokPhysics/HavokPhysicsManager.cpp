@@ -1,4 +1,7 @@
 #include <GOPhysics.h>
+#ifdef _XBOX
+#include <StdHash.h>
+#endif
 #include "HavokPhysicsManager.h"
 #include "HavokWorld.h"
 #include "../../Slayer/Tools/HavokTools/HavokSystem.h"
@@ -17,12 +20,9 @@
 #include "HavokCharacterPhysics.h"
 #include "HavokDebugger.h"
 #include "../../Slayer/Tools/HavokTools/HavokTimers.h"
-
-
-
-
-
-
+// cwd-x360: SrcCore\GHavokPhysics
+// include-x360: ..\GCore
+// include-x360: ..\..\Slayer\standard
 
 
 void physics::TPhysicsManager::Initialize() // FUNCTION: SHH 0x10f94a50 // FUNCTION: SHH360 0x829c2998
@@ -376,7 +376,7 @@ namespace physics { struct TCollisionRep; }
 
 // FUNCTION: SHH 0x10f96560 ??1?$THash@PAUTCollisionRep@physics@@@@QAE@XZ // FUNCTION: SHH360 0x829c25c8
 template THash<physics::TCollisionRep*>::~THash();
-// FUNCTION: SHH 0x10f965b0 ?SetDivisor@?$THash@PAUTCollisionRep@physics@@@@QAEXI@Z // STUB: SHH360 0x829c15a8
+// FUNCTION: SHH 0x10f965b0 ?SetDivisor@?$THash@PAUTCollisionRep@physics@@@@QAEXI@Z // FUNCTION: SHH360 0x829c15a8
 template void THash<physics::TCollisionRep*>::SetDivisor(unsigned int);
 // FUNCTION: SHH 0x10f96790 ?Insert@?$THash@PAUTCollisionRep@physics@@@@QAE_NIPAUTCollisionRep@physics@@@Z // FUNCTION: SHH360 0x829c2058
 template bool THash<physics::TCollisionRep*>::Insert(unsigned int, physics::TCollisionRep*);
@@ -389,17 +389,17 @@ template void THash<physics::TCollisionRep*>::Clear();
 
 // FUNCTION: SHH 0x10f95e30 ?RemoveFromList@?$TEntityNode@UTObjectInterface@physics@@@@QAEXXZ // FUNCTION: SHH360 0x829c1388
 template void TEntityNode<physics::TObjectInterface>::RemoveFromList();
-// FUNCTION: SHH 0x10f95eb0 ?AddToList@?$TEntityNode@UTObjectInterface@physics@@@@QAEXPAU1@@Z // STUB: SHH360 0x829c13b8
+// FUNCTION: SHH 0x10f95eb0 ?AddToList@?$TEntityNode@UTObjectInterface@physics@@@@QAEXPAU1@@Z // FUNCTION: SHH360 0x829c13b8
 template void TEntityNode<physics::TObjectInterface>::AddToList(TEntityNode<physics::TObjectInterface>*);
-// FUNCTION: SHH 0x10f95f60 ?AddToList@?$TEntityNode@UTRigidBody@physics@@@@QAEXPAU1@@Z // STUB: SHH360 0x829c1e18
+// FUNCTION: SHH 0x10f95f60 ?AddToList@?$TEntityNode@UTRigidBody@physics@@@@QAEXPAU1@@Z // FUNCTION: SHH360 0x829c1e18
 template void TEntityNode<physics::TRigidBody>::AddToList(TEntityNode<physics::TRigidBody>*);
 // FUNCTION: SHH 0x10f96010 ?RemoveFromList@?$TEntityNode@UTPhantom@physics@@@@QAEXXZ // FUNCTION: SHH360 0x829c1eb8
 template void TEntityNode<physics::TPhantom>::RemoveFromList();
-// FUNCTION: SHH 0x10f96090 ?AddToList@?$TEntityNode@UTPhantom@physics@@@@QAEXPAU1@@Z // STUB: SHH360 0x829c1ee8
+// FUNCTION: SHH 0x10f96090 ?AddToList@?$TEntityNode@UTPhantom@physics@@@@QAEXPAU1@@Z // FUNCTION: SHH360 0x829c1ee8
 template void TEntityNode<physics::TPhantom>::AddToList(TEntityNode<physics::TPhantom>*);
 // FUNCTION: SHH 0x10f96140 ?RemoveFromList@?$TEntityNode@UTCharacterProxy@physics@@@@QAEXXZ // FUNCTION: SHH360 0x829c1f88
 template void TEntityNode<physics::TCharacterProxy>::RemoveFromList();
-// FUNCTION: SHH 0x10f961c0 ?AddToList@?$TEntityNode@UTCharacterProxy@physics@@@@QAEXPAU1@@Z // STUB: SHH360 0x829c1fb8
+// FUNCTION: SHH 0x10f961c0 ?AddToList@?$TEntityNode@UTCharacterProxy@physics@@@@QAEXPAU1@@Z // FUNCTION: SHH360 0x829c1fb8
 template void TEntityNode<physics::TCharacterProxy>::AddToList(TEntityNode<physics::TCharacterProxy>*);
 // FUNCTION: SHH 0x10f96270 ?RemoveFromList@?$TEntityNode@UTRigidBody@physics@@@@QAEXXZ // FUNCTION: SHH360 0x829c14a8
 template void TEntityNode<physics::TRigidBody>::RemoveFromList();

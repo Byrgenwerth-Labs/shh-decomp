@@ -21,6 +21,12 @@ extern void* g_SpecialD3DAllocation;
 
 namespace StdMem
 {
+#ifdef _XBOX
+	struct THeap;
+	THeap* MemGetDefaultHeap();
+	THeap* MemGetPersistentHeap();
+	void HeapInfo(const THeap* heap, unsigned int* numInuse, unsigned int* inuseBytes, unsigned int* freeBytes, unsigned int* maxFreeBytes, unsigned int* numFailedAllocs);
+#endif
 	bool MemSystemInit(unsigned int systemSize, bool autoExpand, unsigned int miniAlign);
 	void* MemSwitchFromPersistentToDynamicHeap(unsigned int* outActualDynamicHeapSize, unsigned int* outWastedPersistentHeap);
 }

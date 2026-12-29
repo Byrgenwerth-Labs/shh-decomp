@@ -285,14 +285,18 @@ inline void TWeatherGridTreeNodes::Construct(TVector2& min, TVector2& max) // FU
 }
 
 
-inline bool TWeatherGridTreeNodes::GetFitNode(TVector& p, TWeatherGridTreeNodes** node) // FUNCTION: SHH 0x10f3e790 // STUB: SHH360 0x82a322b8
+inline bool TWeatherGridTreeNodes::GetFitNode(TVector& p, TWeatherGridTreeNodes** node) // FUNCTION: SHH 0x10f3e790 // FUNCTION: SHH360 0x82a322b8
 {
 	if (*node)
 		return true;
 	if (!m_bounds.IsInArea(p.x, p.z, 0.0f))
 		return false;
 
+#ifdef _XBOX
+	unsigned int leaf = 1;
+#else
 	int leaf = 1;
+#endif
 	for (unsigned int i = 0; i < 4; i++)
 	{
 		if (m_Nodes[i])
@@ -308,14 +312,18 @@ inline bool TWeatherGridTreeNodes::GetFitNode(TVector& p, TWeatherGridTreeNodes*
 	return true;
 }
 
-inline bool TWeatherGridTreeNodes::GetFitNode(TWeatherGridArea& p, TWeatherGridTreeNodes** node) // FUNCTION: SHH 0x10f3e980 // STUB: SHH360 0x82a323a0
+inline bool TWeatherGridTreeNodes::GetFitNode(TWeatherGridArea& p, TWeatherGridTreeNodes** node) // FUNCTION: SHH 0x10f3e980 // FUNCTION: SHH360 0x82a323a0
 {
 	if (*node)
 		return true;
 	if (m_bounds.Collide(p) != TWeatherGridArea::Contained)
 		return false;
 
+#ifdef _XBOX
+	unsigned int leaf = 1;
+#else
 	int leaf = 1;
+#endif
 	for (unsigned int i = 0; i < 4; i++)
 	{
 		if (m_Nodes[i])
