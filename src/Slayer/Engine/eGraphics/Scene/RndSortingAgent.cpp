@@ -992,8 +992,12 @@ void TRndSortingAgent::ProcessGeometry(TRndMaterial* pMaterial, TRndRenderable* 
 					{
 						bWarnedOnce = true;
 						TErrorString message("Too many transparency bands!");
+#ifdef _XBOX
+						Warning(WARNING_MiscArt, message);
+#else
 						++g_numEngineWarnings;
 						IStandard->base.pWarning(WARNING_MiscArt, message.GetBuffer());
+#endif
 					}
 				}
 			}
@@ -1018,8 +1022,12 @@ void TRndSortingAgent::ProcessGeometry(TRndMaterial* pMaterial, TRndRenderable* 
 				{
 					bWarnedOnce = true;
 					TErrorString message("Too many transparencies. We've run out of sorting nodes!");
+#ifdef _XBOX
+					Warning(WARNING_MiscArt, message);
+#else
 					++g_numEngineWarnings;
 					IStandard->base.pWarning(WARNING_MiscArt, message.GetBuffer());
+#endif
 				}
 			}
 		}
@@ -1056,16 +1064,7 @@ void TRndSortingAgent::ProcessIMMMesh(TRndStaticRenderable* pRenderable, TRndSce
 	s_usedSortingGroups.Clear();
 	ProcessGeometry(pMaterial, pRenderable, depth, pRenderListOpaque, pRenderListTranslucent, sortingHint);
 
-
-
-
-
-
-
-
-
 }
-
 
 void TRndSortingAgent::ProcessIMMInstanceMesh(TRndStaticRenderable* pRenderable, TRndSceneList* pRenderListOpaque, TRndSceneList* pRenderListTranslucent, TRndLight* pCurrentLight, const TMatrix4& camMtx, unsigned int sortingHint) // FUNCTION: SHH 0x1113a660 // FUNCTION: SHH360 0x829587e0
 {
@@ -1137,7 +1136,6 @@ void TRndSortingAgent::ProcessParticleGroup(TRndStaticRenderable* pRenderable, T
 	}
 }
 
-
 bool TRndSortingAgent::ProcessMeshLightAndLOD(TRndStaticRenderable* pRenderable, const unsigned int meshFlags, const unsigned int lodBitMask, TRndLight* pCurrentLight, const unsigned int shadowExclusion, const float sunStrength) // FUNCTION: SHH 0x1113acf0 // FUNCTION: SHH360 0x82959410
 {
 	if ((pRenderable->m_stateFlags & s_lightingFlags) && (meshFlags & 0x10) &&
@@ -1164,8 +1162,7 @@ bool TRndSortingAgent::ProcessMeshLightAndLOD(TRndStaticRenderable* pRenderable,
 	return true;
 }
 
-
-void TRndSortingAgent::ProcessMeshRef(TRndStaticRenderable* pRenderable, TRndSceneList* pRenderListOpaque, TRndSceneList* pRenderListTranslucent, TRndLight* pCurrentLight, const TMatrix4& camMtx, unsigned int sortingHint) // FUNCTION: SHH 0x1113adb0 // STUB: SHH360 0x82959550
+void TRndSortingAgent::ProcessMeshRef(TRndStaticRenderable* pRenderable, TRndSceneList* pRenderListOpaque, TRndSceneList* pRenderListTranslucent, TRndLight* pCurrentLight, const TMatrix4& camMtx, unsigned int sortingHint) // FUNCTION: SHH 0x1113adb0 // FUNCTION: SHH360 0x82959550
 {
 	TRndMeshRef* pRefMesh = static_cast<TRndMeshRef*>(pRenderable);
 	const TRndMesh* pMesh = pRefMesh->m_pTemplate;
@@ -1177,7 +1174,12 @@ void TRndSortingAgent::ProcessMeshRef(TRndStaticRenderable* pRenderable, TRndSce
 		s_usedSortingGroups.Clear();
 		const TVectorP& centre = meshBound.m_center;
 		const float bias = meshBound.m_radius - pMesh->m_sortBias;
+#ifdef _XBOX
+		TVector centrePos(centre);
+		Matrix4Transform(&centrePos, &camMtx, &centrePos);
+#else
 		TVector centrePos = camMtx * TVector(centre);
+#endif
 		TRndSortNodeBias depth(centrePos.z - bias);
 		const unsigned int numGeometries = pMesh->GetNumGeometries();
 		if (!(sortingHint & 0x8004))
@@ -1198,11 +1200,9 @@ void TRndSortingAgent::ProcessMeshRef(TRndStaticRenderable* pRenderable, TRndSce
 		}
 	}
 
-
 }
 
-
-void TRndSortingAgent::ProcessMesh(TRndMeshStatic* pMesh, TRndSceneList* pRenderListOpaque, TRndSceneList* pRenderListTranslucent, TRndLight* pCurrentLight, const TMatrix4& camMtx, unsigned int sortingHint, const unsigned int shadowExclusion) // FUNCTION: SHH 0x1113b120 // STUB: SHH360 0x82959c78
+void TRndSortingAgent::ProcessMesh(TRndMeshStatic* pMesh, TRndSceneList* pRenderListOpaque, TRndSceneList* pRenderListTranslucent, TRndLight* pCurrentLight, const TMatrix4& camMtx, unsigned int sortingHint, const unsigned int shadowExclusion) // FUNCTION: SHH 0x1113b120 // FUNCTION: SHH360 0x82959c78
 {
 	bool bVisible = pMesh->IsStatic() ? pMesh->IsValidForCurrentCamera(TRndCameraState::GetCurrentBase()) : 1;
 	if (bVisible && ProcessMeshLightAndLOD(pMesh, pMesh->m_flags, pMesh->m_lodBitField, pCurrentLight, shadowExclusion, 1.0f))
@@ -1215,7 +1215,12 @@ void TRndSortingAgent::ProcessMesh(TRndMeshStatic* pMesh, TRndSceneList* pRender
 			pMesh->GetBoundSphere(meshBound);
 			const TVectorP& centre = meshBound.m_center;
 			const float bias = meshBound.m_radius - pMesh->m_sortBias;
+#ifdef _XBOX
+			TVector centrePos(centre);
+			Matrix4Transform(&centrePos, &camMtx, &centrePos);
+#else
 			TVector centrePos = camMtx * TVector(centre);
+#endif
 			TRndSortNodeBias depth(centrePos.z - bias);
 			for (unsigned int j = 0; j < numGeometries; ++j)
 			{
@@ -1231,7 +1236,6 @@ void TRndSortingAgent::ProcessMesh(TRndMeshStatic* pMesh, TRndSceneList* pRender
 			}
 		}
 	}
-
 
 }
 #include "../Geometry/rndModel.h"
@@ -1359,9 +1363,7 @@ void TRndSortingAgent::ProcessSkinnedModel(TRndModel* pModel, TRndSceneList* pRe
 		}
 	}
 
-
 }
-
 
 TRndLightBatchMeshAssociation* TRndSortingAgent::GetLightBatch(unsigned __int64 projectorKey, unsigned __int64 perPixelKey) // FUNCTION: SHH 0x1113bdc0 // FUNCTION: SHH360 0x82957190
 {
@@ -1379,10 +1381,8 @@ TRndLightBatchMeshAssociation* TRndSortingAgent::GetLightBatch(unsigned __int64 
 	pNewBatch->m_projectorKey = projectorKey;
 	pNewBatch->m_perPixelKey = perPixelKey;
 
-
 	AddLightBatch(pNewBatch);
 	return pNewBatch;
-
 
 }
 

@@ -98,6 +98,7 @@ public:
 	static void PushCopyStates();
 	static void PopCopyStates();
 	static void InitEDRAM();
+	static void EnableTiling();
 	static void DisableTiling();
 	static void ClearFrameBufferDirtyFlag(const unsigned int renderTargetIndex) // FUNCTION: SHH360 0x828898b0
 	{
@@ -191,7 +192,7 @@ public:
 	static void SetStreamSource(const unsigned char streamNum, TRndVertexBufferResource* pVB, unsigned int offset, unsigned short stride);
 #ifdef _XBOX
 	static void SetIndices(D3DIndexBuffer* handle, TRndIndexStride idxType);
-	static void SetPixelShaderMatrix4x4(const unsigned int registerID, const float* pConstantData, const int offset, const int count)
+	static void SetPixelShaderMatrix4x4(const unsigned int registerID, const float* pConstantData, const int offset, const int count) // FUNCTION: SHH360 0x82879910 ?SetPixelShaderMatrix4x4@TRndDriver@@SAXIPBMHH@Z
 	{
 		SetPixelShaderConstant(registerID, pConstantData, offset, count, 4);
 	}

@@ -901,14 +901,10 @@ void TRndShadowMapAgent::SynchronizeRegisteredProjectors() // FUNCTION: SHH 0x11
 }
 
 
-void TRndShadowMapAgent::ResetEverything() // FUNCTION: SHH 0x11129080 // STUB: SHH360 0x82949798 // Shadow grid statics have different offsets and several atlas sums have reversed operands.
+void TRndShadowMapAgent::ResetEverything() // FUNCTION: SHH 0x11129080 // STUB: SHH360 0x82949798 // Several atlas sums have reversed operands.
 {
 	if (s_shadowMapScaleRequested != s_shadowMapScale)
 	{
-
-
-
-
 
 
 		s_shadowMapScale = s_shadowMapScaleRequested;
@@ -963,7 +959,11 @@ void TRndShadowMapAgent::ResetEverything() // FUNCTION: SHH 0x11129080 // STUB: 
 		s_masterLightViewport.y = 0.0f;
 		s_masterLightViewport.width = static_cast<float>(s_gridResResolution);
 		s_masterLightViewport.height = static_cast<float>(s_gridResResolution);
+#ifdef _XBOX
+		s_bAllocatedDBShadowMap = false;
+#else
 		s_bGridCreated = false;
+#endif
 		TRndShadowMapResource::Init(sizeof(s_gridData) / sizeof(s_gridData[0]), static_cast<unsigned int>(gridResTotalWidth), static_cast<unsigned int>(gridResTotalHeight));
 		TRndShadowMapResource::CreateSunAtlasBufferData(sizeof(s_sunAtlasClamp) / sizeof(s_sunAtlasClamp[0]), s_sunAtlasScalesAndOffset, s_sunAtlasClamp);
 	}
@@ -1411,9 +1411,8 @@ void TRndShadowMapAgent::UpdateGlobalProjector() // FUNCTION: SHH 0x1112a940 // 
 }
 
 
-void TRndShadowMapAgent::ClearSharedShadowMap() // FUNCTION: SHH 0x1112a950 // STUB: SHH360 0x8294cd68
+void TRndShadowMapAgent::ClearSharedShadowMap() // FUNCTION: SHH 0x1112a950 // STUB: SHH360 0x8294cd68 // The indexed frame buffer load has reversed operands.
 {
-
 
 
 
@@ -1433,43 +1432,44 @@ void TRndShadowMapAgent::ClearSharedShadowMap() // FUNCTION: SHH 0x1112a950 // S
 		for (unsigned int i = 0; i < sizeof(frameBuffers) / sizeof(frameBuffers[0]); ++i)
 		{
 			TRndTexture* pFrameBuffer = frameBuffers[i];
+#ifdef _XBOX
+			TRectangle buffDimensions(0.0f, 0.0f, (float)s_gridResTexStep, (float)s_gridResTexStep);
+#endif
 			pFrameBuffer->SetAutoFlush(false);
 			pFrameBuffer->SetDiscardFlag();
+#ifdef _XBOX
+			TRndCameraState::SetRenderTarget(pFrameBuffer, false);
+			TRndCameraState::SetViewport(buffDimensions, false, 0.0f, 1.0f);
+#else
 			TRndCameraState::SetRenderTarget(pFrameBuffer, true);
-
+#endif
 			TRndDriver::ColorWrite_Set(0, 0xf);
 			TRndDriver::DepthTest_Set(true, 1);
+#ifdef _XBOX
+			TRndDriver::ClearFrameBuffer(0x30, TColor(0, 0, 0, 0), 1.0f, 0);
+
+			TRectangle blitarea;
+			blitarea.y = 0.0f;
+			blitarea.width = (float)s_gridResTexStep;
+			blitarea.height = (float)s_gridResTexStep;
+			for (int y = 0; y < pFrameBuffer->Height() / s_gridResTexStep; ++y)
+			{
+				blitarea.x = 0.0f;
+				for (int x = 0; x < pFrameBuffer->Width() / s_gridResTexStep; ++x)
+				{
+					pFrameBuffer->CopyBuffer(pFrameBuffer, 0, &blitarea);
+					blitarea.x += s_gridResTexStep;
+				}
+				blitarea.y += s_gridResTexStep;
+			}
+#else
 			TRndDriver::ClearFrameBuffer(0x31, TColor(255, 255, 255, 255), 1.0f, 0);
+#endif
 		}
 		TRndCameraState::EndContext();
 		TRndCameraState::PopCurrent();
 		s_bClearSharedShadowmaps = false;
 	}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
@@ -1545,14 +1545,24 @@ void TRndShadowMapAgent::SetReservedSunAtlasData(TRndProjectorLight* pSunProject
 	pSunProjector->m_shadowMap.BorrowBuffer(RND_SHADOWMAP_STATIC, s_gridProjCache[2], RND_SHADOWMAP_STATIC);
 	pSunProjector->m_shadowMap.BorrowBuffer(RND_SHADOWMAP_DYNAMIC, s_gridProjCache[2], RND_SHADOWMAP_STATIC);
 }
-void TRndShadowMapAgent::CreateGridPool() // FUNCTION: SHH 0x1112add0 // STUB: SHH360 0x8294dab8
+void TRndShadowMapAgent::CreateGridPool() // FUNCTION: SHH 0x1112add0 // FUNCTION: SHH360 0x8294dab8
 {
+#ifdef _XBOX
+	s_bAllocatedDBShadowMap = true;
+#else
 	s_bGridCreated = true;
+#endif
 	if (!s_bAllocatedSharedShadowMap)
 	{
+#ifdef _XBOX
+		if (!s_bGridCreated)
+		{
+			s_gridProjResource.Allocate(s_gridProjCache[2], RND_LIGHT_FLAG_SM_UPDATESTATIC, false);
+#else
 		if (!s_bAllocatedDBShadowMap)
 		{
 			s_gridProjResource.Allocate(s_gridProjCache[2], RND_LIGHT_FLAG_SM_UPDATESTATIC, true);
+#endif
 			s_gridProjCache[0] = s_gridProjCache[2];
 			s_gridProjCache[1] = s_gridProjCache[0];
 		}
@@ -1603,23 +1613,13 @@ void TRndShadowMapAgent::CreateGridPool() // FUNCTION: SHH 0x1112add0 // STUB: S
 	s_bufferIdx = 0;
 	s_sunlightFrozen = 1;
 	s_sunFocusPos = TVector(0.0f, 0.0f, 0.0f);
+#ifdef _XBOX
+	s_bUpdateGlobalProjector = false;
+	s_bResetShadowGrid = true;
+#else
 	s_bResetShadowGrid = false;
 	s_bUpdateGlobalProjector = true;
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+#endif
 
 
 
@@ -1688,7 +1688,7 @@ void TRndShadowMapAgent::CreateGridPool() // FUNCTION: SHH 0x1112add0 // STUB: S
 }
 
 
-unsigned int TRndShadowMapAgent::CalcClippedFrustumViewport(TRndCamera* pCamera, TRndProjectorLight* pProjector, const TBoundSphere& bound, TRectangle& viewport) // FUNCTION: SHH 0x1112b390 // STUB: SHH360 0x8294f820
+unsigned int TRndShadowMapAgent::CalcClippedFrustumViewport(TRndCamera* pCamera, TRndProjectorLight* pProjector, const TBoundSphere& bound, TRectangle& viewport) // FUNCTION: SHH 0x1112b390 // FUNCTION: SHH360 0x8294f820
 {
 
 
@@ -1703,15 +1703,15 @@ unsigned int TRndShadowMapAgent::CalcClippedFrustumViewport(TRndCamera* pCamera,
 	nearFace[2] = viewCentre + TVector(radius, -radius, -radius);
 	nearFace[3] = viewCentre + TVector(-radius, -radius, -radius);
 
-	farFace[0] = nearFace[0] + TVector(0.0f, 0.0f, radius * 2.0);
-	farFace[1] = nearFace[1] + TVector(0.0f, 0.0f, radius * 2.0);
-	farFace[2] = nearFace[2] + TVector(0.0f, 0.0f, radius * 2.0);
-	farFace[3] = nearFace[3] + TVector(0.0f, 0.0f, radius * 2.0);
+	farFace[0] = nearFace[0] + TVector(0.0f, 0.0f, radius * TRndScalar(2.0));
+	farFace[1] = nearFace[1] + TVector(0.0f, 0.0f, radius * TRndScalar(2.0));
+	farFace[2] = nearFace[2] + TVector(0.0f, 0.0f, radius * TRndScalar(2.0));
+	farFace[3] = nearFace[3] + TVector(0.0f, 0.0f, radius * TRndScalar(2.0));
 
 	const TMatrix4x4& projMtx = pProjector->GetProjMatrix();
 
-	const float invProjx = 1.0 / projMtx.rx.x;
-	const float invProjy = 1.0 / projMtx.ry.y;
+	const float invProjx = TRndScalar(1.0) / projMtx.rx.x;
+	const float invProjy = TRndScalar(1.0) / projMtx.ry.y;
 
 	for (unsigned int j = 0; j < 4; ++j)
 	{
@@ -1990,20 +1990,20 @@ bool TRndShadowMapAgent::RequestPersonalizedProjector(TRndModel* pModel, TRndPro
 }
 
 
-bool TRndShadowMapAgent::CalculateProjectionForPersonalizedProjector(TRndCamera* pCamera, TRndProjectorLight* pOriginalProjector, TRndProjectorLight* pPersonalizedProjector, const TBoundSphere& focusBound, const TRndAtlas& srcAtlas) // FUNCTION: SHH 0x1112d970 // STUB: SHH360 0x82950430
+bool TRndShadowMapAgent::CalculateProjectionForPersonalizedProjector(TRndCamera* pCamera, TRndProjectorLight* pOriginalProjector, TRndProjectorLight* pPersonalizedProjector, const TBoundSphere& focusBound, const TRndAtlas& srcAtlas) // FUNCTION: SHH 0x1112d970 // FUNCTION: SHH360 0x82950430
 {
 	TRectangle viewport;
 	if (CalcClippedFrustumViewport(pCamera, pOriginalProjector, focusBound, viewport))
 	{
 		TRectangle normalizedViewport(
-			viewport.x * 0.5 + 0.5,
-			viewport.y * 0.5 + 0.5,
-			viewport.width * 0.5,
-			viewport.height * 0.5);
-		normalizedViewport.y = 1.0 - (normalizedViewport.y + normalizedViewport.height);
+			(viewport.x * TRndScalar(0.5)) + TRndScalar(0.5),
+			(viewport.y * TRndScalar(0.5)) + TRndScalar(0.5),
+			viewport.width * TRndScalar(0.5),
+			viewport.height * TRndScalar(0.5));
+		normalizedViewport.y = TRndScalar(1.0) - (normalizedViewport.y + normalizedViewport.height);
 
-		float xScale = 1.0 / normalizedViewport.width;
-		float yScale = 1.0 / normalizedViewport.height;
+		float xScale = TRndScalar(1.0) / normalizedViewport.width;
+		float yScale = TRndScalar(1.0) / normalizedViewport.height;
 		TRectangle desiredViewport(
 			-normalizedViewport.x * xScale,
 			-normalizedViewport.y * yScale,
@@ -2365,7 +2365,7 @@ void TRndShadowMapAgent::CreateTextureFromMaterial(TRndProjectorLight* pLight) /
 }
 
 
-static inline void RenderTextureToColorAtlas(bool bAllocateFromAtlas, TArray<TRndAtlasCache>& atlasCache, TRndAtlas& projAtlas, TResource<TRndTexture>& pProjTexture, bool bAllocateFromTop) // FUNCTION: SHH 0x1112faa0 static RenderTextureToColorAtlas
+static inline void RenderTextureToColorAtlas(bool bAllocateFromAtlas, TArray<TRndAtlasCache>& atlasCache, TRndAtlas& projAtlas, TResource<TRndTexture>& pProjTexture, bool bAllocateFromTop) // FUNCTION: SHH 0x1112faa0 static RenderTextureToColorAtlas // FUNCTION: SHH360 0x82953d80 static RenderTextureToColorAtlas
 {
 	unsigned int xpos, ypos;
 	unsigned int width = pProjTexture->Width();
@@ -2452,10 +2452,6 @@ static inline void RenderTextureToColorAtlas(bool bAllocateFromAtlas, TArray<TRn
 		ypos = (unsigned int)projAtlas.m_colViewport.y;
 	}
 
-
-
-
-
 	pProjTexture->m_flags |= RND_TEXTUREUSAGE_ASSIGNEDTOATLAS;
 
 
@@ -2465,7 +2461,11 @@ static inline void RenderTextureToColorAtlas(bool bAllocateFromAtlas, TArray<TRn
 
 
 	TRndCameraState::SetViewport(TRectangle(0.0f, 0.0f, (float)s_pColourMap->Width(), (float)s_pColourMap->Height()), false, 0.0f, 1.0f);
+#ifdef _XBOX
+	TRndCameraState::SetCameraMtx(TMatrix4::IDENTITY, TMatrix4::IDENTITY);
+#else
 	TRndCameraState::SetCameraMtx(TMatrix4::IDENTITY);
+#endif
 	TRndCameraState::SetProjectionMtx(TMatrix4x4::IDENTITY);
 
 	TRndImm::SetMaterial(TResource<TRndTexture>::Null, 7, RND_FINALBLEND_REPLACE, RND_ALPHATEST_GREATER, 2.0f);
@@ -2480,15 +2480,15 @@ static inline void RenderTextureToColorAtlas(bool bAllocateFromAtlas, TArray<TRn
 		pVtx->SetColor(borderColour);
 		pVtx->Next();
 
-		pVtx->SetPosition(TVector(xpos + width - 1.0, (float)ypos, 0.0f));
+		pVtx->SetPosition(TVector(xpos + width - TRndScalar(1.0), (float)ypos, 0.0f));
 		pVtx->SetColor(borderColour);
 		pVtx->Next();
 
-		pVtx->SetPosition(TVector(xpos + width - 1.0, ypos + height - 1.0, 0.0f));
+		pVtx->SetPosition(TVector(xpos + width - TRndScalar(1.0), ypos + height - TRndScalar(1.0), 0.0f));
 		pVtx->SetColor(borderColour);
 		pVtx->Next();
 
-		pVtx->SetPosition(TVector((float)xpos, ypos + height - 1.0, 0.0f));
+		pVtx->SetPosition(TVector((float)xpos, ypos + height - TRndScalar(1.0), 0.0f));
 		pVtx->SetColor(borderColour);
 		pVtx->Next();
 
@@ -3003,7 +3003,7 @@ void TRndShadowMapAgent::AssignShadowBuffer(TRndProjectorLight* pLight) // FUNCT
 
 
 
-TVector4 GetShadowToColorAtlasScales(const TRectangle& shadowViewportTexelSpace, const TRndTexture* pShadowMap, const TRectangle& colvp, const TRndTexture* pColorMap, bool bIsPersonalized) // FUNCTION: SHH 0x11131540 // STUB: SHH360 0x8294e9d0
+TVector4 GetShadowToColorAtlasScales(const TRectangle& shadowViewportTexelSpace, const TRndTexture* pShadowMap, const TRectangle& colvp, const TRndTexture* pColorMap, bool bIsPersonalized) // FUNCTION: SHH 0x11131540 // FUNCTION: SHH360 0x8294e9d0
 {
 	float cxpos = colvp.x;
 	float cypos = colvp.y;
@@ -3011,16 +3011,16 @@ TVector4 GetShadowToColorAtlasScales(const TRectangle& shadowViewportTexelSpace,
 	float cheight = colvp.height;
 	if (!bIsPersonalized)
 	{
-		cxpos += 0.5;
-		cypos += 0.5;
-		cwidth -= 1.0;
-		cheight -= 1.0;
+		cxpos += TRndScalar(0.5);
+		cypos += TRndScalar(0.5);
+		cwidth -= TRndScalar(1.0);
+		cheight -= TRndScalar(1.0);
 	}
 
-	const float rprojWidth = 1.0 / static_cast<float>(pShadowMap->Width());
-	const float rprojHeight = 1.0 / static_cast<float>(pShadowMap->Height());
-	const float rcojWidth = 1.0 / static_cast<float>(pColorMap->Width());
-	const float rcojHeight = 1.0 / static_cast<float>(pColorMap->Height());
+	const float rprojWidth = TRndScalar(1.0) / static_cast<float>(pShadowMap->Width());
+	const float rprojHeight = TRndScalar(1.0) / static_cast<float>(pShadowMap->Height());
+	const float rcojWidth = TRndScalar(1.0) / static_cast<float>(pColorMap->Width());
+	const float rcojHeight = TRndScalar(1.0) / static_cast<float>(pColorMap->Height());
 	float scalex = (cwidth * rcojWidth) / (shadowViewportTexelSpace.width * rprojWidth);
 	float scaley = (cheight * rcojHeight) / (shadowViewportTexelSpace.height * rprojHeight);
 	float offsetTo0x = shadowViewportTexelSpace.x * rprojWidth;

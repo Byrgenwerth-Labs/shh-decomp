@@ -475,7 +475,7 @@ TRndWeatherParticleFog::TSubEffect::~TSubEffect() // FUNCTION: SHH 0x1117fad0 //
 
 }
 
-void TRndWeatherParticleFog::TSubEffect::TickSubEffect(float elapsedTime, bool hardReset) // FUNCTION: SHH 0x1117faf0 // STUB: SHH360 0x8299cf90
+void TRndWeatherParticleFog::TSubEffect::TickSubEffect(float elapsedTime, bool hardReset) // FUNCTION: SHH 0x1117faf0 // FUNCTION: SHH360 0x8299cf90
 {
 	m_numFogParticles = MMin(MAX_FOG_PARTICLES, m_params.m_numParticles);
 
@@ -619,7 +619,7 @@ void TRndWeatherParticleFog::TSubEffect::TickSubEffect(float elapsedTime, bool h
 		float partAlpha = pThisPart->m_alpha;
 
 		if (partAlpha < myMax)
-			partAlpha += myMax * (p.m_fadeInTime != 0.0f ? elapsedTime / p.m_fadeInTime : 1.0);
+			partAlpha += myMax * (p.m_fadeInTime != 0.0f ? elapsedTime / p.m_fadeInTime : TRndScalar(1.0));
 
 		if (partAlpha > myMax)
 			partAlpha = myMax;

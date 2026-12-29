@@ -19,7 +19,7 @@
 
 
 
-inline void TRndDriver::StencilWriteMask_Set(unsigned int writeMask)
+RND_FORCEINLINE void TRndDriver::StencilWriteMask_Set(unsigned int writeMask)
 {
 	if (InternalSet(RND_STID_STENCILWRITEMASK, writeMask))
 	{
@@ -30,7 +30,7 @@ TRndStateValue TRndDriver::m_states[RND_STATE_NUMTYPES];
 bool TRndDriver::m_bRenderingScene;
 TRndMode TRndDriver::m_currentRenderMode;
 
-bool TRndDriver::Init() // FUNCTION: SHH 0x1114e3f0 // STUB: SHH360 0x8296d998
+bool TRndDriver::Init() // FUNCTION: SHH 0x1114e3f0 // FUNCTION: SHH360 0x8296d998
 {
 	InitPlatform();
 	for (unsigned int i = 0; i < RND_STATE_NUMTYPES; ++i)
@@ -40,11 +40,11 @@ bool TRndDriver::Init() // FUNCTION: SHH 0x1114e3f0 // STUB: SHH360 0x8296d998
 	RenderStates_SetToDefault();
 	m_bRenderingScene = false;
 	m_currentRenderMode = RND_MODE_NORMAL;
+#ifdef _XBOX
+	if (m_bAllowAntiAliasing && !m_bTiledRendering)
+		EnableTiling();
+#endif
 	return true;
-
-
-
-
 
 
 
@@ -73,13 +73,13 @@ void TRndDriver::ShutDown() // FUNCTION: SHH 0x1114e4e0 // FUNCTION: SHH360 0x82
 
 
 
-
-
-
-
-void TRndDriver::RenderStates_SetToDefault() // FUNCTION: SHH 0x1114e4f0 // STUB: SHH360 0x8296c9c8
+void TRndDriver::RenderStates_SetToDefault() // FUNCTION: SHH 0x1114e4f0 // FUNCTION: SHH360 0x8296c9c8
 {
+#ifdef _XBOX
+	DepthFunc_Set(D3DCMP_GREATEREQUAL);
+#else
 	DepthFunc_Set(D3DCMP_LESSEQUAL);
+#endif
 	DepthTest_Set(true, true);
 	BlendFunc_Set(D3DBLEND_ONE, D3DBLENDOP_ADD, D3DBLEND_ZERO, D3DBLEND_ONE, D3DBLENDOP_ADD, D3DBLEND_ZERO);
 	BlendColor_Set(TRndColorConvert(0.0f, 0.0f, 0.0f, 1.0f));
@@ -104,18 +104,10 @@ void TRndDriver::RenderStates_SetToDefault() // FUNCTION: SHH 0x1114e4f0 // STUB
 	DisableClipPlane(3);
 	DisableClipPlane(4);
 	DisableClipPlane(5);
-
-
-
-
-
-
-
-
 }
 
 
-void TRndDriver::RenderStates_PushAll() // FUNCTION: SHH 0x1114e7e0 // STUB: SHH360 0x8296d170
+void TRndDriver::RenderStates_PushAll() // FUNCTION: SHH 0x1114e7e0 // FUNCTION: SHH360 0x8296d170
 {
 	InternalPush(RND_STID_ZFUNC);
 	DepthTest_Push();
@@ -125,6 +117,14 @@ void TRndDriver::RenderStates_PushAll() // FUNCTION: SHH 0x1114e7e0 // STUB: SHH
 	InternalPush(RND_STID_ALPHAREF);
 	InternalPush(RND_STID_COLORWRITEENABLE0);
 	InternalPush(RND_STID_REQUESTED_COLORWRITEENABLE0);
+#ifdef _XBOX
+	InternalPush(RND_STID_COLORWRITEENABLE1);
+	InternalPush(RND_STID_COLORWRITEENABLE2);
+	InternalPush(RND_STID_COLORWRITEENABLE3);
+	InternalPush(RND_STID_REQUESTED_COLORWRITEENABLE1);
+	InternalPush(RND_STID_REQUESTED_COLORWRITEENABLE2);
+	InternalPush(RND_STID_REQUESTED_COLORWRITEENABLE3);
+#endif
 	InternalPush(RND_STID_FILLMODE);
 	InternalPush(RND_STID_CULLMODE);
 	InternalPush(RND_STID_ZBIAS);
@@ -144,7 +144,7 @@ void TRndDriver::RenderStates_PushAll() // FUNCTION: SHH 0x1114e7e0 // STUB: SHH
 }
 
 
-void TRndDriver::RenderStates_PopAll() // FUNCTION: SHH 0x1114e8d0 // MATCH-PENDING: R17, no source evidence for the unbraced write-mask tests in ColorWrite_Pop and DepthTest_Pop. // STUB: SHH360 0x8296d2c0
+void TRndDriver::RenderStates_PopAll() // FUNCTION: SHH 0x1114e8d0 // MATCH-PENDING: R17, no source evidence for the unbraced write-mask tests in ColorWrite_Pop and DepthTest_Pop. // FUNCTION: SHH360 0x8296d2c0
 {
 	DepthFunc_Pop();
 	DepthTest_Pop();

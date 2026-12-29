@@ -79,9 +79,11 @@ struct TRndParticleMaterialGroup
 
 void TRndMaterial_Particle_SetConstant();
 
+#ifndef _XBOX
 RND_FORCEINLINE void TRndMaterial::SetTextureDepth(unsigned int textureID, TRndTexture* pTexture) // RndMaterial.hpp:335
 {
 	TRndDriver::SetDepthTexture(textureID, pTexture, false);
 }
+#endif
 
 #endif

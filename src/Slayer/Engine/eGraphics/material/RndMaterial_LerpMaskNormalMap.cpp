@@ -81,7 +81,7 @@ void TRndMaterial_LerpMaskNormalMap::UnloadShaders() // FUNCTION: SHH 0x110a47a0
 
 
 
-void TRndMaterial_LerpMaskNormalMap::LoadFromArchive(TArchive& archive, bool ignoreTextures) // FUNCTION: SHH 0x110a49a0 // STUB: SHH360 0x828c8bd0
+void TRndMaterial_LerpMaskNormalMap::LoadFromArchive(TArchive& archive, bool ignoreTextures) // FUNCTION: SHH 0x110a49a0 // FUNCTION: SHH360 0x828c8bd0
 {
 
 	TRndMaterial::LoadFromArchive(archive, ignoreTextures);
@@ -121,19 +121,19 @@ void TRndMaterial_LerpMaskNormalMap::LoadFromArchive(TArchive& archive, bool ign
 
 
 
-void TRndMaterial_LerpMaskNormalMap::SetLerpThreshold(float min, float range) // FUNCTION: SHH 0x110a4be0 // STUB: SHH360 0x828c8158
+void TRndMaterial_LerpMaskNormalMap::SetLerpThreshold(float min, float range) // FUNCTION: SHH 0x110a4be0 // FUNCTION: SHH360 0x828c8158
 {
-	if (range < 0.0)
+	if (range < TRndScalar(0.0))
 		range = 0.0f;
 
 	m_range = range;
 	m_lerpThresholdMinRange[0] = min;
-	if ((range < 0.0 ? -range : range) > 0.000001f)
-		m_lerpThresholdMinRange[1] = 1.0 / range;
+	if ((range < TRndScalar(0.0) ? -range : range) > 0.000001f)
+		m_lerpThresholdMinRange[1] = TRndScalar(1.0) / range;
 	else
 	{
 		m_lerpThresholdMinRange[1] = 256.0f;
-		if (min == 0.0)
+		if (min == TRndScalar(0.0))
 			m_lerpThresholdMinRange[1] = 1.0f / 256.0f;
 	}
 }

@@ -10,7 +10,7 @@
 #define FX_TWO_PI (2.0f * FX_PI)
 
 #include "TOption.h"
-
+#include "../RndAccess.h"
 TArray<TString> TFXParticleEmitterObject::m_strEmitterTypes;
 TArray<TString> TFXParticleEmitterObject::m_strLiveUntilUntriggerTypes;
 
@@ -155,7 +155,7 @@ void TFXParticleEmitterObject::Copy(TFXParticleEmitter* pSrcEmitter) // FUNCTION
 }
 
 
-void TFXParticleEmitterObject::GenerateBox() // FUNCTION: SHH 0x10feca00 // STUB: SHH360 0x8282c230
+void TFXParticleEmitterObject::GenerateBox() // FUNCTION: SHH 0x10feca00 // FUNCTION: SHH360 0x8282c230
 {
 	GetPoint() = TVector(0.0f, 0.0f, 0.0f);
 	TFXParticleEmitter::GetVector() = TRandom::RandNormal();
@@ -174,7 +174,7 @@ void TFXParticleEmitterObject::GenerateBox() // FUNCTION: SHH 0x10feca00 // STUB
 		{
 			TFXParticleEmitter::GetVector().Set(0.0f, 0.0f, 1.0f);
 			if (m_Flags & EMIT_NORMAL_INWARD)
-				TFXParticleEmitter::GetVector().z *= -1.0;
+				TFXParticleEmitter::GetVector().z *= -TRndScalar(1.0);
 		}
 		else
 			TFXParticleEmitter::GetVector() = TRandom::RandNormal();
@@ -182,8 +182,8 @@ void TFXParticleEmitterObject::GenerateBox() // FUNCTION: SHH 0x10feca00 // STUB
 		switch (iSide)
 		{
 			case 1:
-				GetPoint().z *= -1.0;
-				TFXParticleEmitter::GetVector().z *= -1.0;
+				GetPoint().z *= -TRndScalar(1.0);
+				TFXParticleEmitter::GetVector().z *= -TRndScalar(1.0);
 				break;
 			case 2:
 				GetPoint().Set(GetPoint().z, GetPoint().y, GetPoint().x);

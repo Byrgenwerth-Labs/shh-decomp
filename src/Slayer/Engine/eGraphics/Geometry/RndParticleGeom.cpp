@@ -270,7 +270,7 @@ void TRndParticleGeom::MarkForDeletion() // FUNCTION: SHH 0x1105a800 // FUNCTION
 
 
 
-void TRndParticleGeom::SynchronizeForMultiThreading() // FUNCTION: SHH 0x1105a820 // STUB: SHH360 0x82874608 // The two state flag loads in MergeFlags are reversed.
+void TRndParticleGeom::SynchronizeForMultiThreading() // FUNCTION: SHH 0x1105a820 // FUNCTION: SHH360 0x82874608
 {
 #ifdef _XBOX
 	const unsigned int addFlags = m_stateFlags[0].m_addFlags;

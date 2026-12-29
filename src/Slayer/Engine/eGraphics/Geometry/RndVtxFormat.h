@@ -94,8 +94,8 @@ public:
 	static void ShutDown();
 	static void Destroy(TRndVtxFormat* pVtxFormat);
 	static TRndVtxFormat* LoadFromArchive(TArchive& archive, bool addToDB);
-	const TRndVtxAttribute* GetAttributes() const { return m_pVtxAttributes; }
-	unsigned short GetNumAttributes() const { return m_numVtxAttributes; }
+	const TRndVtxAttribute* GetAttributes() const { return m_pVtxAttributes; } // FUNCTION: SHH360 0x8285ee70 ?GetAttributes@TRndVtxFormat@@QBAPBUTRndVtxAttribute@@XZ
+	unsigned short GetNumAttributes() const { return m_numVtxAttributes; } // FUNCTION: SHH360 0x8285ee78 ?GetNumAttributes@TRndVtxFormat@@QBAGXZ
 	unsigned short CalculateVtxSizeForStream(unsigned short streamIdx);
 	bool StreamContainsSkinningMatrices(unsigned short streamIdx);
 	unsigned int GetByteOffsetForUsage(TRndVtxAttributeUsage usage, unsigned short streamID, unsigned short ordinal) const;

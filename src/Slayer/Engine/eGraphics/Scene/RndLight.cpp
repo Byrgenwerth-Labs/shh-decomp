@@ -22,7 +22,7 @@ static TArray<TRndProjectorLight*> s_clonedProjectorsForDelete; // GLOBAL: SHH 0
 static TArray<TRndPixelLight*> s_clonedPixelForDelete; // GLOBAL: SHH 0x11e0cc94
 static TArray<TRndLightAssociation> s_deferredLightAssociationAddList; // GLOBAL: SHH 0x11e0ccb4
 // flags-x360: /GS-
-static const double radiansPerDegree = 0.0174532925199433f;
+#define RADIANS_PER_DEGREE TRndScalar(0.0174532925199433f)
 enum
 {
 	RND_LIGHT_AFFECTSSTATIC = 1 << 1,
@@ -445,7 +445,7 @@ void TRndLight::LoadFromArchive(TArchive& archive) // FUNCTION: SHH 0x110e91e0 /
 
 
 
-void TRndVertexLight::Constructor(TRndLightType ltype) // FUNCTION: SHH 0x110e96a0 // STUB: SHH360 0x82913138
+void TRndVertexLight::Constructor(TRndLightType ltype) // FUNCTION: SHH 0x110e96a0 // FUNCTION: SHH360 0x82913138
 {
 	m_technique = RND_LIGHT_TECHNIQUE_PERVERTEX;
 	m_type = ltype;
@@ -474,7 +474,7 @@ TRndVertexLight::TRndVertexLight(TRndLightType ltype) // FUNCTION: SHH 0x110e97e
 }
 
 
-void TRndVertexLight::LoadFromArchive(TArchive& archive) // FUNCTION: SHH 0x110e9860 // STUB: SHH360 0x82914fb0
+void TRndVertexLight::LoadFromArchive(TArchive& archive) // FUNCTION: SHH 0x110e9860 // FUNCTION: SHH360 0x82914fb0
 {
 	TRndLight::LoadFromArchive(archive);
 
@@ -489,8 +489,8 @@ void TRndVertexLight::LoadFromArchive(TArchive& archive) // FUNCTION: SHH 0x110e
 	archive << position;
 	archive << direction;
 
-	SetOuter(outerangle * radiansPerDegree);
-	SetInner(innerangle * radiansPerDegree);
+	SetOuter(outerangle * RADIANS_PER_DEGREE);
+	SetInner(innerangle * RADIANS_PER_DEGREE);
 	SetRange(range);
 	SetPosition(position);
 	SetDirection(direction);
@@ -528,7 +528,7 @@ TRndPixelLight::~TRndPixelLight() // FUNCTION: SHH 0x110e9a20 // FUNCTION: SHH36
 }
 
 
-void TRndPixelLight::Constructor(TRndLightType ltype) // FUNCTION: SHH 0x110e9bd0 // STUB: SHH360 0x82915368
+void TRndPixelLight::Constructor(TRndLightType ltype) // FUNCTION: SHH 0x110e9bd0 // FUNCTION: SHH360 0x82915368
 {
 	m_technique = RND_LIGHT_TECHNIQUE_PERPIXEL;
 	m_type = ltype;
@@ -550,7 +550,7 @@ void TRndPixelLight::Constructor(TRndLightType ltype) // FUNCTION: SHH 0x110e9bd
 }
 
 
-void TRndPixelLight::LoadFromArchive(TArchive& archive) // FUNCTION: SHH 0x110e9cb0 // STUB: SHH360 0x829155a0
+void TRndPixelLight::LoadFromArchive(TArchive& archive) // FUNCTION: SHH 0x110e9cb0 // FUNCTION: SHH360 0x829155a0
 {
 	TRndLight::LoadFromArchive(archive);
 
@@ -565,8 +565,8 @@ void TRndPixelLight::LoadFromArchive(TArchive& archive) // FUNCTION: SHH 0x110e9
 	archive << position;
 	archive << direction;
 
-	SetOuter(outerangle * radiansPerDegree);
-	SetInner(innerangle * radiansPerDegree);
+	SetOuter(outerangle * RADIANS_PER_DEGREE);
+	SetInner(innerangle * RADIANS_PER_DEGREE);
 	SetRange(range);
 	SetPosition(position);
 	SetDirection(direction);
@@ -585,7 +585,7 @@ TRndPixelLight::TRndPixelLight(TRndLightType ltype) // FUNCTION: SHH 0x110e9e70 
 }
 
 
-void TRndPixelLight::Update() // FUNCTION: SHH 0x110e9f20 // STUB: SHH360 0x82913530
+void TRndPixelLight::Update() // FUNCTION: SHH 0x110e9f20 // FUNCTION: SHH360 0x82913530
 {
 	m_bIsDirty = false;
 	Matrix4Inverse(&m_viewMatrix, &m_matrix);
@@ -597,19 +597,19 @@ void TRndPixelLight::Update() // FUNCTION: SHH 0x110e9f20 // STUB: SHH360 0x8291
 	m_usageFlags &= ~RND_CAMERA_2D;
 	if (m_type != RND_LIGHT_OMNI)
 	{
-		float halfOuter = GetOuter() * 0.5;
+		float halfOuter = GetOuter() * TRndScalar(0.5);
 		nearClip = 0.0f;
-		if (halfOuter <= double(3.1415927f * 0.25f))
+		if (halfOuter <= TRndScalar(3.1415927f * 0.25f))
 		{
 			width = tanf(halfOuter);
 		}
-		else if (halfOuter <= double(3.1415927f * 0.5f))
+		else if (halfOuter <= TRndScalar(3.1415927f * 0.5f))
 		{
 			m_usageFlags |= RND_CAMERA_2D;
 		}
 		else
 		{
-			nearClip = -range * tanf(halfOuter - double(3.1415927f * 0.5f));
+			nearClip = -range * tanf(halfOuter - TRndScalar(3.1415927f * 0.5f));
 			m_usageFlags |= RND_CAMERA_2D;
 		}
 	}
@@ -718,7 +718,7 @@ void TRndPixelLight::MarkForDeletion() // FUNCTION: SHH 0x110ea150 // FUNCTION: 
 
 
 
-void TRndPixelLight::InitializeShaderConstants() // FUNCTION: SHH 0x110ea190 // STUB: SHH360 0x829136b8
+void TRndPixelLight::InitializeShaderConstants() // FUNCTION: SHH 0x110ea190 // FUNCTION: SHH360 0x829136b8
 {
 	if (m_type == RND_LIGHT_OMNI)
 	{
@@ -729,7 +729,7 @@ void TRndPixelLight::InitializeShaderConstants() // FUNCTION: SHH 0x110ea190 // 
 	{
 		float innerAngleDp = m_cosInnerAngle;
 		float outerAngleDp = m_cosOuterAngle;
-		float ooInnerDpMinusOuterDp = 1.0 / (innerAngleDp - outerAngleDp);
+		float ooInnerDpMinusOuterDp = TRndScalar(1.0) / (innerAngleDp - outerAngleDp);
 		m_shaderLightInfo1Constants.x = ooInnerDpMinusOuterDp;
 		m_shaderLightInfo1Constants.y = -outerAngleDp * ooInnerDpMinusOuterDp;
 	}
@@ -738,7 +738,7 @@ void TRndPixelLight::InitializeShaderConstants() // FUNCTION: SHH 0x110ea190 // 
 	if (m_attenuationType == RND_LIGHT_ATTENUATION_NONE)
 		m_shaderLightInfo1Constants.w = 0.0f;
 	else
-		m_shaderLightInfo1Constants.w = -1.0 / GetRange();
+		m_shaderLightInfo1Constants.w = -TRndScalar(1.0) / GetRange();
 
 	if (m_flags & RND_LIGHT_FLAG_AFFECTS_SUBSURFACE_AND_RIM)
 		m_shaderLightInfo2Constants.x = 1.0f;
@@ -827,7 +827,7 @@ TRndProjectorLight::TRndProjectorLight(bool bRequiresColorAtlas) : TRndCamera(RN
 
 
 
-TRndProjectorLight::TRndProjectorLight(TRndLightType lightType, TRndLightAttenuationType attnType, bool bShadowmapContainsStatic, bool bShadowmapContainsDynamic, bool bAllowPersonalizeProjector) : TRndCamera(RND_CAMUSAGE_PROJECTOR) // FUNCTION: SHH 0x110ea690 // STUB: SHH360 0x82915e18
+TRndProjectorLight::TRndProjectorLight(TRndLightType lightType, TRndLightAttenuationType attnType, bool bShadowmapContainsStatic, bool bShadowmapContainsDynamic, bool bAllowPersonalizeProjector) : TRndCamera(RND_CAMUSAGE_PROJECTOR) // FUNCTION: SHH 0x110ea690 // FUNCTION: SHH360 0x82915e18
 {
 	DefaultConstructor();
 	m_transformability = RND_LIGHT_TRANFORMABILITY_TRANSLATABLE;
@@ -890,7 +890,7 @@ void TRndProjectorLight::DefaultDestructor() // FUNCTION: SHH 0x110ea860 // FUNC
 
 
 
-void TRndProjectorLight::LoadFromArchive(TArchive& archive, bool bSkipTextureLoading) // FUNCTION: SHH 0x110eaab0 // STUB: SHH360 0x82916150
+void TRndProjectorLight::LoadFromArchive(TArchive& archive, bool bSkipTextureLoading) // FUNCTION: SHH 0x110eaab0 // FUNCTION: SHH360 0x82916150
 {
 	TRndLight::LoadFromArchive(archive);
 	float nearPlane;
@@ -1290,11 +1290,11 @@ TRndLight* TRndProjectorLight::CloneAndSynchronize() // FUNCTION: SHH 0x110eb230
 
 
 
-
-
-
-
+#ifdef _XBOX
+void TRndProjectorLight::SetShaderConstants(TRndProjectorLightShaderConstants* pShaderConstants, unsigned int bIsStatic) // FUNCTION: SHH360 0x82916ce8
+#else
 void TRndProjectorLight::SetShaderConstants(TRndProjectorLightShaderConstants* pShaderConstants, unsigned int bIsStatic, bool bRefresh) // FUNCTION: SHH 0x110eb240
+#endif
 {
 	TRndTexture* pShadowMap;
 	pShadowMap = m_shadowMap.GetRenderTarget(RND_SHADOWMAP_STATIC);
@@ -1347,12 +1347,24 @@ void TRndProjectorLight::SetShaderConstants(TRndProjectorLightShaderConstants* p
 
 	const TVector& pos = m_matrix.rl;
 	const TVector& dir = m_matrix.rz;
-	const TRndColor& col = m_color[0];
+	const TRndColor& col = m_color[RndOutBufferIndex];
 
 	pShaderConstants->m_shaderColPlusBorderScaleConstants = TVector4(col.r, col.g, col.b, 0.0f);
 	pShaderConstants->m_shaderPosPlusDPMinConstants = TVector4(pos.x, pos.y, pos.z, 0.0f);
 	pShaderConstants->m_shaderDirPlusIsSunlightConstants = TVector4(dir.x, dir.y, dir.z, 0.0f);
 
+#ifdef _XBOX
+	if (m_flags & (0x20000 | RND_LIGHT_FLAG_FADE_TO_FAKE_SUNLIGHT))
+	{
+		pShaderConstants->m_key = 0;
+		if (bIsStatic)
+			pShaderConstants->m_shaderDirPlusIsSunlightConstants.w = 1.0f;
+	}
+	else
+	{
+		pShaderConstants->m_key = 0x800;
+	}
+#else
 	unsigned int key = 0x800;
 	if (m_flags & (0x20000 | RND_LIGHT_FLAG_FADE_TO_FAKE_SUNLIGHT))
 	{
@@ -1366,7 +1378,7 @@ void TRndProjectorLight::SetShaderConstants(TRndProjectorLightShaderConstants* p
 	{
 		pShaderConstants->m_key = key;
 	}
-
+#endif
 	if (m_type == RND_LIGHT_SPOT)
 	{
 		pShaderConstants->m_shaderLightInfo1Constants.x = 1.0f;
@@ -1375,7 +1387,6 @@ void TRndProjectorLight::SetShaderConstants(TRndProjectorLightShaderConstants* p
 	{
 		pShaderConstants->m_shaderLightInfo1Constants.x = 0.0f;
 	}
-
 	if (isSubtractive)
 	{
 		pShaderConstants->m_shaderLightInfo1Constants.y = 0.0f;
@@ -1390,7 +1401,6 @@ void TRndProjectorLight::SetShaderConstants(TRndProjectorLightShaderConstants* p
 		pShaderConstants->m_shaderLightInfo1Constants.y = 1.0f;
 		pShaderConstants->m_shaderLightInfo1Constants.z = 0.0f;
 	}
-
 	if (m_flags & RND_LIGHT_FLAG_ACTIVELYSHADOWCASTING)
 	{
 		pShaderConstants->m_shaderLightInfo1Constants.w = 0.0f;
@@ -1399,7 +1409,6 @@ void TRndProjectorLight::SetShaderConstants(TRndProjectorLightShaderConstants* p
 	{
 		pShaderConstants->m_shaderLightInfo1Constants.w = 1.0f;
 	}
-
 	if (m_flags & RND_LIGHT_FLAG_AFFECTS_SUBSURFACE_AND_RIM)
 	{
 		pShaderConstants->m_shaderLightInfo2Constants.x = 1.0f;
@@ -1408,23 +1417,17 @@ void TRndProjectorLight::SetShaderConstants(TRndProjectorLightShaderConstants* p
 	{
 		pShaderConstants->m_shaderLightInfo2Constants.x = 0.0f;
 	}
-
 	pShaderConstants->m_shaderLightInfo2Constants.y = m_attenuationPower;
 	pShaderConstants->m_shaderLightInfo2Constants.z = rprojWidth;
 	pShaderConstants->m_shaderLightInfo2Constants.w = rprojHeight;
-
 	pShaderConstants->m_shaderFilterConstants = TVector4(1.0f / pShadowMap->Width(), 1.0f / pShadowMap->Height(), pShadowMap->Width(), pShadowMap->Height());
-
 	pShaderConstants->m_shaderLightShadowAttenuationFactors.x = Is2D() ? m_shaderTextureProjMatrix.rz.z : -m_shaderTextureProjMatrix.rz.z;
 	pShaderConstants->m_shaderLightShadowAttenuationFactors.y = Is2D() ? -m_shaderTextureProjMatrix.rl.z : m_shaderTextureProjMatrix.rl.z;
 	pShaderConstants->m_shaderLightShadowAttenuationFactors.z = !Is2D();
 	pShaderConstants->m_shaderLightShadowAttenuationFactors.w = !!Is2D();
-
 	pShaderConstants->m_pLight = this;
 }
-
-
-void TRndProjectorLight::InitializeShaderConstants() // FUNCTION: SHH 0x110ebbb0 // STUB: SHH360 0x829170c8
+void TRndProjectorLight::InitializeShaderConstants() // FUNCTION: SHH 0x110ebbb0 // FUNCTION: SHH360 0x829170c8
 {
 	for (unsigned int i = 0; i < sizeof(m_pShaderConstants) / sizeof(m_pShaderConstants[0]); ++i)
 	{
@@ -1432,36 +1435,33 @@ void TRndProjectorLight::InitializeShaderConstants() // FUNCTION: SHH 0x110ebbb0
 			static_cast<TRndProjectorLightShaderConstants*>(TRndStackPool::Alloc(sizeof(TRndProjectorLightShaderConstants), RND_MEM_ALIGN_16));
 		if (pShaderConstants)
 		{
+#ifdef _XBOX
+			SetShaderConstants(pShaderConstants, i);
+#else
 			SetShaderConstants(pShaderConstants, i, false);
+#endif
 			pShaderConstants->m_key |= s_shaderConstantKey++;
 			pShaderConstants->m_pNext = 0;
 		}
 		m_pShaderConstants[i] = pShaderConstants;
 	}
-
-
 }
-
-
-
-void TRndProjectorLight::RefreshShaderConstants() // FUNCTION: SHH 0x110ebc50 // STUB: SHH360 0x82917150
+void TRndProjectorLight::RefreshShaderConstants() // FUNCTION: SHH 0x110ebc50 // FUNCTION: SHH360 0x82917150
 {
 	for (unsigned int i = 0; i < sizeof(m_pShaderConstants) / sizeof(m_pShaderConstants[0]); ++i)
 	{
 		TRndProjectorLightShaderConstants* pShaderConstants = m_pShaderConstants[i];
 		while (pShaderConstants)
 		{
+#ifdef _XBOX
+			SetShaderConstants(pShaderConstants, i);
+#else
 			SetShaderConstants(pShaderConstants, i, true);
+#endif
 			pShaderConstants = pShaderConstants->m_pNext;
 		}
 	}
-
-
-
 }
-
-
-
 TRndProjectorLightShaderConstants* TRndProjectorLight::GetShaderConstants(bool bIsStatic, float sunStrength) // FUNCTION: SHH 0x110ebcb0 // FUNCTION: SHH360 0x82913870
 {
 	if (bIsStatic)

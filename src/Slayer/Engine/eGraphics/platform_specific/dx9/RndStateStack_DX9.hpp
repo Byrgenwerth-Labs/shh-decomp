@@ -13,7 +13,7 @@ RND_FORCEINLINE void TRndDriver::SeparateAlphaBlendEnable_Set(unsigned int isEna
 	}
 }
 
-inline void TRndDriver::StencilFunc_Set(unsigned int testFunc, unsigned int ref, unsigned int refMask) // FUNCTION: SHH 0x1114ee60 // FUNCTION: SHH360 0x8296c670
+RND_FORCEINLINE void TRndDriver::StencilFunc_Set(unsigned int testFunc, unsigned int ref, unsigned int refMask) // FUNCTION: SHH 0x1114ee60 // FUNCTION: SHH360 0x8296c670
 {
 	if (InternalSet(RND_STID_STENCILFUNC, testFunc))
 	{
@@ -29,7 +29,7 @@ inline void TRndDriver::StencilFunc_Set(unsigned int testFunc, unsigned int ref,
 	}
 }
 
-inline void TRndDriver::StencilOp_Set(unsigned int stencilFail, unsigned int stencilPassZFail, unsigned int zPass) // FUNCTION: SHH 0x1114efb0 // FUNCTION: SHH360 0x8296c7e0
+RND_FORCEINLINE void TRndDriver::StencilOp_Set(unsigned int stencilFail, unsigned int stencilPassZFail, unsigned int zPass) // FUNCTION: SHH 0x1114efb0 // FUNCTION: SHH360 0x8296c7e0
 {
 	if (InternalSet(RND_STID_STENCILFAIL, stencilFail))
 	{
@@ -63,7 +63,7 @@ inline void TRndDriver::BlendFunc_Push() // FUNCTION: SHH 0x1114f140 // FUNCTION
 	InternalPush(RND_STID_ALPHADESTBLEND);
 }
 
-inline void TRndDriver::DepthFunc_Pop() // FUNCTION: SHH 0x1114f1a0 // FUNCTION: SHH360 0x8296bfc0
+RND_FORCEINLINE void TRndDriver::DepthFunc_Pop() // FUNCTION: SHH 0x1114f1a0 // FUNCTION: SHH360 0x8296bfc0
 {
 	if (InternalPop(RND_STID_ZFUNC))
 	{
@@ -71,7 +71,7 @@ inline void TRndDriver::DepthFunc_Pop() // FUNCTION: SHH 0x1114f1a0 // FUNCTION:
 	}
 }
 
-inline void TRndDriver::SeparateAlphaBlendEnable_Pop() // FUNCTION: SHH 0x1114f5a0 // FUNCTION: SHH360 0x8296c1e0
+RND_FORCEINLINE void TRndDriver::SeparateAlphaBlendEnable_Pop() // FUNCTION: SHH 0x1114f5a0 // FUNCTION: SHH360 0x8296c1e0
 {
 	if (InternalPop(RND_STID_SEPARATEALPHABLENDENABLE))
 	{
@@ -79,7 +79,7 @@ inline void TRndDriver::SeparateAlphaBlendEnable_Pop() // FUNCTION: SHH 0x1114f5
 	}
 }
 
-inline void TRndDriver::ColorWrite_Pop() // FUNCTION: SHH 0x1114f6d0 // STUB: SHH360 0x8296c2b8
+RND_FORCEINLINE void TRndDriver::ColorWrite_Pop() // FUNCTION: SHH 0x1114f6d0 // FUNCTION: SHH360 0x8296c2b8
 {
 	if (InternalPop(RND_STID_COLORWRITEENABLE0))
 	{
@@ -90,15 +90,33 @@ inline void TRndDriver::ColorWrite_Pop() // FUNCTION: SHH 0x1114f6d0 // STUB: SH
 	unsigned int disabledTargets = 0;
 	if (!Current(RND_STID_COLORWRITEENABLE0).iValue)
 		disabledTargets |= 1;
-
+#ifdef _XBOX
+	if (InternalPop(RND_STID_COLORWRITEENABLE1))
+		gpD3DDevice->SetRenderState(D3DRS_COLORWRITEENABLE1, Current(RND_STID_COLORWRITEENABLE1).iValue);
+	if (!Current(RND_STID_COLORWRITEENABLE1).iValue)
+		disabledTargets |= 2;
+	if (InternalPop(RND_STID_COLORWRITEENABLE2))
+		gpD3DDevice->SetRenderState(D3DRS_COLORWRITEENABLE2, Current(RND_STID_COLORWRITEENABLE2).iValue);
+	if (!Current(RND_STID_COLORWRITEENABLE2).iValue)
+		disabledTargets |= 4;
+	if (InternalPop(RND_STID_COLORWRITEENABLE3))
+		gpD3DDevice->SetRenderState(D3DRS_COLORWRITEENABLE3, Current(RND_STID_COLORWRITEENABLE3).iValue);
+	if (!Current(RND_STID_COLORWRITEENABLE3).iValue)
+		disabledTargets |= 8;
+#endif
 
 	disabledTargets = ~disabledTargets;
 	TRndPlatformDriver::m_frameBufferWriteable &= disabledTargets;
 	TRndPlatformDriver::m_frameBufferWriteable |= disabledTargets & 0xF;
 	InternalPop(RND_STID_REQUESTED_COLORWRITEENABLE0);
+#ifdef _XBOX
+	InternalPop(RND_STID_REQUESTED_COLORWRITEENABLE1);
+	InternalPop(RND_STID_REQUESTED_COLORWRITEENABLE2);
+	InternalPop(RND_STID_REQUESTED_COLORWRITEENABLE3);
+#endif
 }
 
-inline void TRndDriver::CullMode_Pop() // FUNCTION: SHH 0x1114f7d0 // FUNCTION: SHH360 0x8296c3f8
+RND_FORCEINLINE void TRndDriver::CullMode_Pop() // FUNCTION: SHH 0x1114f7d0 // FUNCTION: SHH360 0x8296c3f8
 {
 	if (InternalPop(RND_STID_CULLMODE))
 	{
@@ -106,7 +124,7 @@ inline void TRndDriver::CullMode_Pop() // FUNCTION: SHH 0x1114f7d0 // FUNCTION: 
 	}
 }
 
-inline void TRndDriver::BlendColor_Pop() // FUNCTION: SHH 0x1114f900 // FUNCTION: SHH360 0x8296c4c8
+RND_FORCEINLINE void TRndDriver::BlendColor_Pop() // FUNCTION: SHH 0x1114f900 // FUNCTION: SHH360 0x8296c4c8
 {
 	if (InternalPop(RND_STID_BLENDFACTOR))
 	{
@@ -114,7 +132,7 @@ inline void TRndDriver::BlendColor_Pop() // FUNCTION: SHH 0x1114f900 // FUNCTION
 	}
 }
 
-inline void TRndDriver::StencilWriteMask_Pop() // FUNCTION: SHH 0x1114fb90 // FUNCTION: SHH360 0x8296c8a8
+RND_FORCEINLINE void TRndDriver::StencilWriteMask_Pop() // FUNCTION: SHH 0x1114fb90 // FUNCTION: SHH360 0x8296c8a8
 {
 	if (InternalPop(RND_STID_STENCILWRITEMASK))
 	{
@@ -122,7 +140,7 @@ inline void TRndDriver::StencilWriteMask_Pop() // FUNCTION: SHH 0x1114fb90 // FU
 	}
 }
 
-inline void TRndDriver::ZBias_Pop() // FUNCTION: SHH 0x1114f840 // FUNCTION: SHH360 0x8296c448
+RND_FORCEINLINE void TRndDriver::ZBias_Pop() // FUNCTION: SHH 0x1114f840 // FUNCTION: SHH360 0x8296c448
 {
 	if (InternalPop(RND_STID_ZBIAS))
 	{
@@ -134,7 +152,7 @@ inline void TRndDriver::ZBias_Pop() // FUNCTION: SHH 0x1114f840 // FUNCTION: SHH
 	}
 }
 
-inline void TRndDriver::StencilFunc_Pop() // FUNCTION: SHH 0x1114f970 // FUNCTION: SHH360 0x8296c5c8
+RND_FORCEINLINE void TRndDriver::StencilFunc_Pop() // FUNCTION: SHH 0x1114f970 // FUNCTION: SHH360 0x8296c5c8
 {
 	if (InternalPop(RND_STID_STENCILFUNC))
 	{
@@ -150,7 +168,7 @@ inline void TRndDriver::StencilFunc_Pop() // FUNCTION: SHH 0x1114f970 // FUNCTIO
 	}
 }
 
-inline void TRndDriver::StencilOp_Pop() // FUNCTION: SHH 0x1114fa80 // FUNCTION: SHH360 0x8296c738
+RND_FORCEINLINE void TRndDriver::StencilOp_Pop() // FUNCTION: SHH 0x1114fa80 // FUNCTION: SHH360 0x8296c738
 {
 	if (InternalPop(RND_STID_STENCILFAIL))
 	{
@@ -166,7 +184,7 @@ inline void TRndDriver::StencilOp_Pop() // FUNCTION: SHH 0x1114fa80 // FUNCTION:
 	}
 }
 
-inline void TRndDriver::StencilTestEnable_Pop() // FUNCTION: SHH 0x1114fc00 // FUNCTION: SHH360 0x8296c940
+RND_FORCEINLINE void TRndDriver::StencilTestEnable_Pop() // FUNCTION: SHH 0x1114fc00 // FUNCTION: SHH360 0x8296c940
 {
 	if (InternalPop(RND_STID_STENCILENABLE))
 	{
@@ -202,7 +220,7 @@ RND_FORCEINLINE void TRndDriver::DepthTest_Pop() // FUNCTION: SHH 0x1114f210 // 
 	InternalPop(RND_STID_REQUESTED_ZWRITEENABLE);
 }
 
-inline void TRndDriver::AlphaFunc_Pop() // FUNCTION: SHH 0x1114f610 // FUNCTION: SHH360 0x8296c230
+RND_FORCEINLINE void TRndDriver::AlphaFunc_Pop() // FUNCTION: SHH 0x1114f610 // FUNCTION: SHH360 0x8296c230
 {
 	if (InternalPop(RND_STID_ALPHAFUNC) | InternalPop(RND_STID_ALPHAREF))
 	{
@@ -211,7 +229,7 @@ inline void TRndDriver::AlphaFunc_Pop() // FUNCTION: SHH 0x1114f610 // FUNCTION:
 	}
 }
 
-inline void TRndDriver::BlendFunc_Pop() // FUNCTION: SHH 0x1114f350 // STUB: SHH360 0x8296c0c8
+RND_FORCEINLINE void TRndDriver::BlendFunc_Pop() // FUNCTION: SHH 0x1114f350 // FUNCTION: SHH360 0x8296c0c8
 {
 	if (InternalPop(RND_STID_BLENDOP))
 	{
@@ -227,6 +245,9 @@ inline void TRndDriver::BlendFunc_Pop() // FUNCTION: SHH 0x1114f350 // STUB: SHH
 		const unsigned int destBlend = Current(RND_STID_DESTBLEND).iValue;
 		gpD3DDevice->SetRenderState(D3DRS_SRCBLEND, srcBlend);
 		gpD3DDevice->SetRenderState(D3DRS_DESTBLEND, destBlend);
+#ifdef _XBOX
+		gpD3DDevice->SetRenderState(D3DRS_HIGHPRECISIONBLENDENABLE, TRUE);
+#endif
 	}
 	if (InternalPop(RND_STID_ALPHASRCBLEND) | InternalPop(RND_STID_ALPHADESTBLEND))
 	{
@@ -237,7 +258,7 @@ inline void TRndDriver::BlendFunc_Pop() // FUNCTION: SHH 0x1114f350 // STUB: SHH
 	}
 }
 
-inline void TRndDriver::BlendColor_Set(const TRndColor& color) // FUNCTION: SHH 0x1114ed80 // FUNCTION: SHH360 0x8296c518
+RND_FORCEINLINE void TRndDriver::BlendColor_Set(const TRndColor& color) // FUNCTION: SHH 0x1114ed80 // FUNCTION: SHH360 0x8296c518
 {
 	TColor packedColor(static_cast<unsigned char>(color.a), static_cast<unsigned char>(color.r),
 		static_cast<unsigned char>(color.g), static_cast<unsigned char>(color.b));
@@ -272,7 +293,7 @@ RND_FORCEINLINE void TRndDriver::DepthFunc_Set(const unsigned int val) // FUNCTI
 	}
 }
 
-inline void TRndDriver::FillMode_Pop() // FUNCTION: SHH 0x11067510 // FUNCTION: SHH360 0x82877990
+RND_FORCEINLINE void TRndDriver::FillMode_Pop() // FUNCTION: SHH 0x11067510 // FUNCTION: SHH360 0x82877990
 {
 	if (InternalPop(RND_STID_FILLMODE))
 	{
@@ -280,7 +301,7 @@ inline void TRndDriver::FillMode_Pop() // FUNCTION: SHH 0x11067510 // FUNCTION: 
 	}
 }
 
-inline void TRndDriver::BlendEnable_Pop() // FUNCTION: SHH 0x11067690 // FUNCTION: SHH360 0x82877b50
+RND_FORCEINLINE void TRndDriver::BlendEnable_Pop() // FUNCTION: SHH 0x11067690 // FUNCTION: SHH360 0x82877b50
 {
 	if (InternalPop(RND_STID_ALPHABLENDENABLE))
 	{
@@ -288,7 +309,7 @@ inline void TRndDriver::BlendEnable_Pop() // FUNCTION: SHH 0x11067690 // FUNCTIO
 	}
 }
 
-inline void TRndDriver::AlphaTestEnable_Pop() // FUNCTION: SHH 0x11067700 // FUNCTION: SHH360 0x82877be8
+RND_FORCEINLINE void TRndDriver::AlphaTestEnable_Pop() // FUNCTION: SHH 0x11067700 // FUNCTION: SHH360 0x82877be8
 {
 	if (InternalPop(RND_STID_ALPHATESTENABLE))
 	{
@@ -389,7 +410,7 @@ RND_FORCEINLINE void TRndDriver::CullMode_Set(const unsigned int mode) // FUNCTI
 	}
 }
 
-inline void TRndDriver::FillMode_Set(unsigned int mode) // FUNCTION: SHH 0x110671a0 // FUNCTION: SHH360 0x828779e0
+RND_FORCEINLINE void TRndDriver::FillMode_Set(unsigned int mode) // FUNCTION: SHH 0x110671a0 // FUNCTION: SHH360 0x828779e0
 {
 	if (InternalSet(RND_STID_FILLMODE, mode))
 	{

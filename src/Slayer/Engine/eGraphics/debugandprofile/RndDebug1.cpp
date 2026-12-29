@@ -480,16 +480,16 @@ void TRndDebug::DrawDebugSweep(TVector* frustumBox) // FUNCTION: SHH 0x1102bf50 
 
 
 
+// Debug legend row position. Macro name inferred.
+#ifdef _XBOX
+#define DEBUG_KEY_Y(row, top) (((row) * 16.0f) + (top))
+#else
+#define DEBUG_KEY_Y(row, top) ((row) * 16.0f + (top))
+#endif
 
 
 
-
-
-
-
-
-
-void TRndDebug::DrawDebugKeys() // FUNCTION: SHH 0x1102c150 // STUB: SHH360 0x8284f0a0
+void TRndDebug::DrawDebugKeys() // FUNCTION: SHH 0x1102c150 // FUNCTION: SHH360 0x8284f0a0
 {
 
 	TRndFont::PushFont(0);
@@ -514,8 +514,8 @@ void TRndDebug::DrawDebugKeys() // FUNCTION: SHH 0x1102c150 // STUB: SHH360 0x82
 
 		for (unsigned int y = 0; y < 2; ++y)
 		{
-			TRnd2DPrim::Rectangle(TRectangle(1000.0f, y * 16.0f + 48.0f, 64.0f, 16.0f), true, complexityColor[y], true, 0.0f, false, -1);
-			TRndFont::DrawASCIIString(1076.0f, y * 16.0f + 48.0f, complexityDescription[y], TColor(200, 200, 200, 200), 0.5f, 0.5f, -1, -1);
+			TRnd2DPrim::Rectangle(TRectangle(1000.0f, DEBUG_KEY_Y(y, 48.0f), 64.0f, 16.0f), true, complexityColor[y], true, 0.0f, false, -1);
+			TRndFont::DrawASCIIString(1076.0f, DEBUG_KEY_Y(y, 48.0f), complexityDescription[y], TColor(200, 200, 200, 200), 0.5f, 0.5f, -1, -1);
 		}
 
 		currentY = 3;
@@ -540,8 +540,8 @@ void TRndDebug::DrawDebugKeys() // FUNCTION: SHH 0x1102c150 // STUB: SHH360 0x82
 
 		for (unsigned int y = 0; y < 2; ++y)
 		{
-			TRnd2DPrim::Rectangle(TRectangle(1000.0f, y * 16.0f + 48.0f, 64.0f, 16.0f), true, complexityColor[y], true, 0.0f, false, -1);
-			TRndFont::DrawASCIIString(1076.0f, y * 16.0f + 48.0f, complexityDescription[y], TColor(200, 200, 200, 200), 0.5f, 0.5f, -1, -1);
+			TRnd2DPrim::Rectangle(TRectangle(1000.0f, DEBUG_KEY_Y(y, 48.0f), 64.0f, 16.0f), true, complexityColor[y], true, 0.0f, false, -1);
+			TRndFont::DrawASCIIString(1076.0f, DEBUG_KEY_Y(y, 48.0f), complexityDescription[y], TColor(200, 200, 200, 200), 0.5f, 0.5f, -1, -1);
 		}
 
 		currentY = 3;
@@ -578,8 +578,8 @@ void TRndDebug::DrawDebugKeys() // FUNCTION: SHH 0x1102c150 // STUB: SHH360 0x82
 
 		for (unsigned int y = 0; y < 7; ++y)
 		{
-			TRnd2DPrim::Rectangle(TRectangle(1000.0f, y * 16.0f + 48.0f, 64.0f, 16.0f), true, complexityColor[y], true, 0.0f, false, -1);
-			TRndFont::DrawASCIIString(1076.0f, y * 16.0f + 48.0f, complexityDescription[y], TColor(200, 200, 200, 200), 0.5f, 0.5f, -1, -1);
+			TRnd2DPrim::Rectangle(TRectangle(1000.0f, DEBUG_KEY_Y(y, 48.0f), 64.0f, 16.0f), true, complexityColor[y], true, 0.0f, false, -1);
+			TRndFont::DrawASCIIString(1076.0f, DEBUG_KEY_Y(y, 48.0f), complexityDescription[y], TColor(200, 200, 200, 200), 0.5f, 0.5f, -1, -1);
 		}
 
 		currentY = 8;
@@ -601,8 +601,8 @@ void TRndDebug::DrawDebugKeys() // FUNCTION: SHH 0x1102c150 // STUB: SHH360 0x82
 
 		for (unsigned int y = 0; y < 2; ++y)
 		{
-			TRnd2DPrim::Rectangle(TRectangle(1000.0f, y * 16.0f + 48.0f, 64.0f, 16.0f), true, complexityColor[y], true, 0.0f, false, -1);
-			TRndFont::DrawASCIIString(1076.0f, y * 16.0f + 48.0f, complexityDescription[y], TColor(200, 200, 200, 200), 0.5f, 0.5f, -1, -1);
+			TRnd2DPrim::Rectangle(TRectangle(1000.0f, DEBUG_KEY_Y(y, 48.0f), 64.0f, 16.0f), true, complexityColor[y], true, 0.0f, false, -1);
+			TRndFont::DrawASCIIString(1076.0f, DEBUG_KEY_Y(y, 48.0f), complexityDescription[y], TColor(200, 200, 200, 200), 0.5f, 0.5f, -1, -1);
 		}
 
 		currentY = 3;
@@ -671,8 +671,8 @@ void TRndDebug::DrawDebugKeys() // FUNCTION: SHH 0x1102c150 // STUB: SHH360 0x82
 
 		for (unsigned int y = 0; y < 5; ++y)
 		{
-			TRnd2DPrim::Rectangle(TRectangle(1000.0f, currentY * 16.0f + 32.0f, 64.0f, 16.0f), true, complexityColor[y], true, 0.0f, false, -1);
-			TRndFont::DrawASCIIString(1076.0f, currentY * 16.0f + 32.0f, complexityDescription[y], TColor(200, 200, 200, 200), 0.5f, 0.5f, -1, -1);
+			TRnd2DPrim::Rectangle(TRectangle(1000.0f, DEBUG_KEY_Y(currentY, 32.0f), 64.0f, 16.0f), true, complexityColor[y], true, 0.0f, false, -1);
+			TRndFont::DrawASCIIString(1076.0f, DEBUG_KEY_Y(currentY, 32.0f), complexityDescription[y], TColor(200, 200, 200, 200), 0.5f, 0.5f, -1, -1);
 
 			currentY++;
 		}
@@ -708,8 +708,8 @@ void TRndDebug::DrawDebugKeys() // FUNCTION: SHH 0x1102c150 // STUB: SHH360 0x82
 
 		for (unsigned int y = 0; y < 7; ++y)
 		{
-			TRnd2DPrim::Rectangle(TRectangle(1000.0f, currentY * 16.0f + 32.0f, 64.0f, 16.0f), true, complexityColor[y], true, 0.0f, false, -1);
-			TRndFont::DrawASCIIString(1076.0f, currentY * 16.0f + 32.0f, complexityDescription[y], TColor(200, 200, 200, 200), 0.5f, 0.5f, -1, -1);
+			TRnd2DPrim::Rectangle(TRectangle(1000.0f, DEBUG_KEY_Y(currentY, 32.0f), 64.0f, 16.0f), true, complexityColor[y], true, 0.0f, false, -1);
+			TRndFont::DrawASCIIString(1076.0f, DEBUG_KEY_Y(currentY, 32.0f), complexityDescription[y], TColor(200, 200, 200, 200), 0.5f, 0.5f, -1, -1);
 
 			currentY++;
 		}
@@ -735,8 +735,8 @@ void TRndDebug::DrawDebugKeys() // FUNCTION: SHH 0x1102c150 // STUB: SHH360 0x82
 
 		for (unsigned int y = 0; y < 2; ++y)
 		{
-			TRnd2DPrim::Rectangle(TRectangle(1000.0f, currentY * 16.0f + 32.0f, 64.0f, 16.0f), true, complexityColor[y], true, 0.0f, false, -1);
-			TRndFont::DrawASCIIString(1076.0f, currentY * 16.0f + 32.0f, complexityDescription[y], TColor(200, 200, 200, 200), 0.5f, 0.5f, -1, -1);
+			TRnd2DPrim::Rectangle(TRectangle(1000.0f, DEBUG_KEY_Y(currentY, 32.0f), 64.0f, 16.0f), true, complexityColor[y], true, 0.0f, false, -1);
+			TRndFont::DrawASCIIString(1076.0f, DEBUG_KEY_Y(currentY, 32.0f), complexityDescription[y], TColor(200, 200, 200, 200), 0.5f, 0.5f, -1, -1);
 
 			currentY++;
 		}

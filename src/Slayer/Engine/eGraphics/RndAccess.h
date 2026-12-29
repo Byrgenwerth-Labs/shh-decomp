@@ -2,10 +2,13 @@
 #define RNDACCESS_H
 
 // The XDK expands these renderer helpers even in large callers. Macro name inferred.
+// Renderer constants use single precision on Xbox 360. Type name inferred.
 #ifdef _XBOX
 #define RND_FORCEINLINE __forceinline
+typedef float TRndScalar;
 #else
 #define RND_FORCEINLINE inline
+typedef double TRndScalar;
 #endif
 
 // The renderer keeps separate game and render thread buffers on Xbox 360.

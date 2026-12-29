@@ -6,7 +6,7 @@
 #include "../../../Standard/StdSimple.h"
 #include "../../../Standard/StdString.h"
 #include "../../../Standard/StdTrivialMemoryPool.h"
-
+#include "../RndAccess.h"
 TVector4 TRndRadianceNode::s_normals[6] =
 {
 	TVector4(0.0f, 1.0f, 0.0f, 0.0f),
@@ -467,7 +467,7 @@ bool TRndRadiance::GetNode(const TVector& inpos, TRndRadianceNodeHiRes& radiance
 
 
 
-TRndRadiance::TRndRadiance() // FUNCTION: SHH 0x110f1510 // STUB: SHH360 0x8291aea0
+TRndRadiance::TRndRadiance() // FUNCTION: SHH 0x110f1510 // FUNCTION: SHH360 0x8291aea0
 {
 	m_pData = 0;
 	m_dimx = 0;
@@ -493,7 +493,7 @@ TRndRadiance::TRndRadiance() // FUNCTION: SHH 0x110f1510 // STUB: SHH360 0x8291a
 		const TVector4& n = TRndRadianceNode::GetVectors()[i];
 		TVector dir(n.x, n.y, n.z);
 		TMatrix4 matrix;
-		Matrix4LookAt(matrix, TVector(0.0f, 0.0f, 0.0f), dir, ((dir.y < 0.0 ? -dir.y : dir.y) >= 0.99999f) ? brokenUpVec : upVec);
+		Matrix4LookAt(matrix, TVector(0.0f, 0.0f, 0.0f), dir, ((dir.y < TRndScalar(0.0) ? -dir.y : dir.y) >= 0.99999f) ? brokenUpVec : upVec);
 		s_radianceQuats[i] = MQuatFromMatrix(matrix);
 	}
 }

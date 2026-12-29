@@ -69,7 +69,7 @@ void TRndVolumetric::OnMapUnload() // FUNCTION: SHH 0x110fed60 // FUNCTION: SHH3
 
 
 
-void TRndVolumetric::ConstructBoundingPrimitives() // FUNCTION: SHH 0x110fed90 // STUB: SHH360 0x82923ab0
+void TRndVolumetric::ConstructBoundingPrimitives() // FUNCTION: SHH 0x110fed90 // FUNCTION: SHH360 0x82923ab0
 {
 	TBoundBox boundBox;
 	for (unsigned int i = 0; i < m_numVertices; ++i)
@@ -85,7 +85,7 @@ void TRndVolumetric::ConstructBoundingPrimitives() // FUNCTION: SHH 0x110fed90 /
 
 
 
-void TRndVolumetric::SynchronizeForMultiThreading() // FUNCTION: SHH 0x110fef00 // STUB: SHH360 0x82923cc0 // The two state flag loads in MergeFlags are reversed.
+void TRndVolumetric::SynchronizeForMultiThreading() // FUNCTION: SHH 0x110fef00 // FUNCTION: SHH360 0x82923cc0
 {
 #ifdef _XBOX
 	const unsigned int addFlags = m_stateFlags[0].m_addFlags;

@@ -514,7 +514,7 @@ void TRndCameraState::EndContext() // FUNCTION: SHH 0x11144a90 // FUNCTION: SHH3
 
 
 
-unsigned int TRndCameraState::GetViewportProjectionFudgeMatrix(TMatrix4x4& fudgeMtx, TRectangle& correctedViewport, const TRectangle& scissorBound, const TRectangle& viewport, const bool bScissoredViewport) // FUNCTION: SHH 0x11144b20 // STUB: SHH360 0x82961f28
+unsigned int TRndCameraState::GetViewportProjectionFudgeMatrix(TMatrix4x4& fudgeMtx, TRectangle& correctedViewport, const TRectangle& scissorBound, const TRectangle& viewport, const bool bScissoredViewport) // FUNCTION: SHH 0x11144b20 // FUNCTION: SHH360 0x82961f28
 {
 	float vpx, vpy, vpw, vph;
 	float bufferMinX = scissorBound.x;
@@ -563,31 +563,31 @@ unsigned int TRndCameraState::GetViewportProjectionFudgeMatrix(TMatrix4x4& fudge
 		updateFlags = 0x41;
 	}
 
-	if (vpw < 1.0)
+	if (vpw < TRndScalar(1.0))
 		vpw = 1.0f;
-	if (vph < 1.0)
+	if (vph < TRndScalar(1.0))
 		vph = 1.0f;
 
 	float desiredvpw;
 	float desiredvph;
 	float desiredvpox;
 	float desiredvpoy;
-	float actualvpw = (float)(vpw * 0.5);
-	float actualvph = (float)(vph * 0.5);
+	float actualvpw = (float)(vpw * TRndScalar(0.5));
+	float actualvph = (float)(vph * TRndScalar(0.5));
 	float actualvox = vpx + actualvpw;
 	float actualvoy = vpy + actualvph;
 
 	if (bScissoredViewport)
 	{
-		desiredvpw = (float)(scissorBound.width * 0.5);
-		desiredvph = (float)(scissorBound.height * 0.5);
+		desiredvpw = (float)(scissorBound.width * TRndScalar(0.5));
+		desiredvph = (float)(scissorBound.height * TRndScalar(0.5));
 		desiredvpox = desiredvpw;
 		desiredvpoy = desiredvph;
 	}
 	else
 	{
-		desiredvpw = (float)(viewport.width * 0.5);
-		desiredvph = (float)(viewport.height * 0.5);
+		desiredvpw = (float)(viewport.width * TRndScalar(0.5));
+		desiredvph = (float)(viewport.height * TRndScalar(0.5));
 		desiredvpox = viewport.x + desiredvpw;
 		desiredvpoy = viewport.y + desiredvph;
 	}
@@ -732,7 +732,7 @@ unsigned int TRndCameraState::GetViewportProjectionFudgeMatrix(TMatrix4x4& fudge
 }
 
 
-void TRndCameraState::UpdateInternal() // FUNCTION: SHH 0x11144f40 // STUB: SHH360 0x82963180
+void TRndCameraState::UpdateInternal() // FUNCTION: SHH 0x11144f40 // FUNCTION: SHH360 0x82963180
 {
 	if (s_hwDirty & 0x23)
 	{
@@ -748,15 +748,15 @@ void TRndCameraState::UpdateInternal() // FUNCTION: SHH 0x11144f40 // STUB: SHH3
 			s_hwDirty |= fudgeFlags;
 			if (s_hwDirty & 1)
 			{
-				if (correctedViewport.x >= 0.0 && correctedViewport.y >= 0.0 &&
-					correctedViewport.width > 0.0 && correctedViewport.height > 0.0)
+				if (correctedViewport.x >= TRndScalar(0.0) && correctedViewport.y >= TRndScalar(0.0) &&
+					correctedViewport.width > TRndScalar(0.0) && correctedViewport.height > TRndScalar(0.0))
 				{
 					s_usedViewport = correctedViewport;
 					SetDepthMinMax(s_zMin, s_zMax);
 					TRndDriver::SetScissor((int)correctedViewport.x, (int)correctedViewport.y,
 						(int)correctedViewport.width, (int)correctedViewport.height);
-					s_vpMtxConstants.x = (float)(correctedViewport.width / 2.0);
-					s_vpMtxConstants.y = (float)(correctedViewport.height / -2.0);
+					s_vpMtxConstants.x = (float)(correctedViewport.width / TRndScalar(2.0));
+					s_vpMtxConstants.y = (float)(correctedViewport.height / -TRndScalar(2.0));
 					s_vpMtxConstants.z = correctedViewport.x + correctedViewport.width / 2.0f;
 					s_vpMtxConstants.w = correctedViewport.y + correctedViewport.height / 2.0f;
 				}

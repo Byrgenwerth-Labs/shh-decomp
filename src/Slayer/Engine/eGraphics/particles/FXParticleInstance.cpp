@@ -1569,7 +1569,7 @@ void TFXParticleInstance::PostRenderPages() // FUNCTION: SHH 0x110031f0 // FUNCT
 
 }
 
-void TFXParticleInstance::RenderPages(TRndCamera* pCamera, TParticlePage* pPages, int maxParticles) // FUNCTION: SHH 0x11003200 // STUB: SHH360 0x8283b268
+void TFXParticleInstance::RenderPages(TRndCamera* pCamera, TParticlePage* pPages, int maxParticles) // FUNCTION: SHH 0x11003200 // FUNCTION: SHH360 0x8283b268
 {
 
 	TRndParticleGeom* pGeom = m_pParticleGeom;
@@ -1645,7 +1645,7 @@ void TFXParticleInstance::RenderPages(TRndCamera* pCamera, TParticlePage* pPages
 				vtx2.Next();
 
 
-				float size = pParticle->wsSize * 0.5;
+				float size = pParticle->wsSize * TRndScalar(0.5);
 				TVector pos(pParticle->wsPt);
 				TVector posmin = pos - size;
 				TVector posmax = pos + size;

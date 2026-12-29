@@ -35,7 +35,7 @@ private: friend struct TRndShadowMapAgent; friend struct TRndShadowMapResource; 
 	void SetAtlasArea(eRndShadowMapID id, TRectangle* pAtlasArea) { m_pAtlasArea[id] = pAtlasArea; }
 	TRectangle* GetAtlasArea(eRndShadowMapID id);
 public:
-	void BorrowBuffer(eRndShadowMapID destID, TRndShadowMapCache& srcMap, eRndShadowMapID srcID) // FUNCTION: SHH 0x11136d90 // FUNCTION: SHH360 0x82948550
+	RND_FORCEINLINE void BorrowBuffer(eRndShadowMapID destID, TRndShadowMapCache& srcMap, eRndShadowMapID srcID) // FUNCTION: SHH 0x11136d90 // FUNCTION: SHH360 0x82948550
 	{
 		ASSERTMSG(m_pShadowMap[destID]==NULL, "Shadowmap is already set");
 		ASSERTMSG(srcMap.m_pShadowMap[srcID], "Shadowmap source does not exist");

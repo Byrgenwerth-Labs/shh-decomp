@@ -303,7 +303,7 @@ public:
 struct TRndPixelLight : public TRndLight, public TRndCameraBase
 {
 #ifdef _XBOX // The shader key assertion is at 306 on Xbox and 308 on PC.
-	unsigned int GetShaderLightKey() { ASSERT(m_shaderLightKey != 0xFFFFFFFF); return m_shaderLightKey; }
+	unsigned int GetShaderLightKey() { ASSERT(m_shaderLightKey != 0xFFFFFFFF); return m_shaderLightKey; } // FUNCTION: SHH360 0x82956480 ?GetShaderLightKey@TRndPixelLight@@QAAIXZ
 #else
 	unsigned int GetShaderLightKey() { ASSERT(m_shaderLightKey != 0xFFFFFFFF); return m_shaderLightKey; }
 #endif
@@ -333,7 +333,7 @@ public:
 	virtual unsigned int GetLightID() { return GetID(); } // FUNCTION: SHH 0x110ed4b0 // FUNCTION: SHH360 0x82915918
 	void SetPosition(const TVector& p);
 	void SetDirection(const TVector& p);
-	void SetRange(float r) { SetFarClip(r); }
+	RND_FORCEINLINE void SetRange(float r) { SetFarClip(r); }
 	void SetOuter(float r);
 	void SetInner(float r);
 	void SetAttenuationType(TRndLightAttenuationType attenuationType, float power);
@@ -525,7 +525,11 @@ private: friend void CalcProjectorLOD(TRndProjectorLight* pProjectorLight);
 	void DefaultConstructor();
 	void DefaultDestructor();
 	void _SetTexture(TResource<TRndTexture>& pTexture);
+#ifdef _XBOX
+	void SetShaderConstants(TRndProjectorLightShaderConstants* pShaderConstants, unsigned int bIsStatic);
+#else
 	void SetShaderConstants(TRndProjectorLightShaderConstants* pShaderConstants, unsigned int bIsStatic, bool bRefresh);
+#endif
 	TRndLightColorSourceType m_colorSourceType;
 	ePlaneClipTest m_visibilityThreshold;
 	unsigned char m_updateStaticTick;
@@ -538,11 +542,7 @@ private: friend void CalcProjectorLOD(TRndProjectorLight* pProjectorLight);
 	float m_biasScale;
 	TRndAtlas m_atlas;
 	unsigned int m_registryThread;
-#ifdef _XBOX
-	TRndProjectorRegisteryLink m_registryLink[3];
-#else
-	TRndProjectorRegisteryLink m_registryLink[2];
-#endif
+	TRndProjectorRegisteryLink m_registryLink[RND_THREAD_BUFFER_COUNT + 1];
 public:
 	static unsigned int s_shaderConstantKey;
 	static void ClearShaderConstantsList();

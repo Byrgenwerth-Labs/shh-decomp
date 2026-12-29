@@ -125,7 +125,7 @@ void TSnowParticleSystem::CreateFilterKernel(float* kernel, const int kernelSize
 		}
 	}
 }
-TSnowParticleSystem::TSnowParticleSystem(const unsigned short availableParticles) // FUNCTION: SHH 0x11188010 // STUB: SHH360 0x829a5ee8
+TSnowParticleSystem::TSnowParticleSystem(const unsigned short availableParticles) // FUNCTION: SHH 0x11188010 // FUNCTION: SHH360 0x829a5ee8
 {
 	enum { GRID_SIZE = 43, PERLIN_SIZE = 64, PERLIN_OCTAVES = 5 };
 	m_numParticlesAllocated = availableParticles;
@@ -179,7 +179,7 @@ TSnowParticleSystem::TSnowParticleSystem(const unsigned short availableParticles
 			{
 				const int windowSize = (1 << octave) - 1;
 				int ampScalar = 1 << (PERLIN_OCTAVES - octave);
-				float amplitudeScale = 1.0 / float(ampScalar);
+				float amplitudeScale = TRndScalar(1.0) / float(ampScalar);
 				float amplitude = persistence * amplitudeScale;
 				const int kernelSize = windowSize * 2 + 1;
 				float* weights = new float[kernelSize * kernelSize];
@@ -224,11 +224,11 @@ TSnowParticleSystem::TSnowParticleSystem(const unsigned short availableParticles
 					for (int y = 0; y < PERLIN_SIZE; ++y)
 					{
 						float value = workTable[y][x] - minAmp;
-						value *= 1.0 / (maxAmp - minAmp);
+						value *= TRndScalar(1.0) / (maxAmp - minAmp);
 						destTable[y][x] += value * amplitude;
 					}
 				}
-				sigma *= 2.0;
+				sigma *= TRndScalar(2.0);
 				delete[] weights;
 			}
 
@@ -237,9 +237,15 @@ TSnowParticleSystem::TSnowParticleSystem(const unsigned short availableParticles
 				for (int x = 0; x < PERLIN_SIZE; ++x)
 				{
 					float val = destTable[x][y];
+#ifdef _XBOX
+					float theta = val * (2.0f * 3.1415927f);
+					float sinang = sinf(theta) * 128.0f;
+					float cosang = cosf(theta) * 128.0f;
+#else
 					float theta = val * double(2 * 3.1415927f);
 					float sinang = float(sin(theta)) * 128.0;
 					float cosang = float(cos(theta)) * 128.0;
+#endif
 					if (sinang > 127.0)
 						sinang = 127.0f;
 					else if (sinang < -128.0)
@@ -255,12 +261,6 @@ TSnowParticleSystem::TSnowParticleSystem(const unsigned short availableParticles
 		}
 	}
 }
-
-
-
-
-
-
 
 
 

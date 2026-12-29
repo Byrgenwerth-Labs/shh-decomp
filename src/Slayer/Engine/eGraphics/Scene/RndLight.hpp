@@ -12,7 +12,7 @@
 
 
 
-inline void TRndProjectorLight::SetLightType(TRndLightType lightType) // FUNCTION: SHH 0x10e50780 // FUNCTION: SHH360 0x829125a0
+RND_FORCEINLINE void TRndProjectorLight::SetLightType(TRndLightType lightType) // FUNCTION: SHH 0x10e50780 // FUNCTION: SHH360 0x829125a0
 {
 	ASSERTMSG((m_usageFlags & RND_CAMUSAGE_LIMITED_ACCESS)==0, "Can not edit a sector light!");
 	m_type = lightType;
@@ -25,7 +25,7 @@ inline void TRndProjectorLight::SetLightType(TRndLightType lightType) // FUNCTIO
 
 
 
-inline void TRndProjectorLight::SetShadowmapContainsStatic(bool enable) // FUNCTION: SHH 0x10e508a0 // FUNCTION: SHH360 0x82912648
+RND_FORCEINLINE void TRndProjectorLight::SetShadowmapContainsStatic(bool enable) // FUNCTION: SHH 0x10e508a0 // FUNCTION: SHH360 0x82912648
 {
 	ASSERTMSG((m_usageFlags & RND_CAMUSAGE_LIMITED_ACCESS)==0, "Can not edit a sector light!");
 	if (enable)
@@ -36,7 +36,7 @@ inline void TRndProjectorLight::SetShadowmapContainsStatic(bool enable) // FUNCT
 
 
 
-inline void TRndProjectorLight::SetShadowmapContainsDynamic(bool enable) // FUNCTION: SHH 0x10e509a0 // FUNCTION: SHH360 0x829126e8
+RND_FORCEINLINE void TRndProjectorLight::SetShadowmapContainsDynamic(bool enable) // FUNCTION: SHH 0x10e509a0 // FUNCTION: SHH360 0x829126e8
 {
 	ASSERTMSG((m_usageFlags & RND_CAMUSAGE_LIMITED_ACCESS)==0, "Can not edit a sector light!");
 	if (enable)
@@ -47,7 +47,7 @@ inline void TRndProjectorLight::SetShadowmapContainsDynamic(bool enable) // FUNC
 
 
 
-inline void TRndProjectorLight::SetAttenuationType(TRndLightAttenuationType attenuationType, float power) // FUNCTION: SHH 0x10e50aa0 // FUNCTION: SHH360 0x82912788
+RND_FORCEINLINE void TRndProjectorLight::SetAttenuationType(TRndLightAttenuationType attenuationType, float power) // FUNCTION: SHH 0x10e50aa0 // FUNCTION: SHH360 0x82912788
 {
 	ASSERTMSG((m_usageFlags & RND_CAMUSAGE_LIMITED_ACCESS)==0, "Can not edit a sector light!");
 	m_attenuationType = attenuationType;
@@ -70,7 +70,7 @@ inline void TRndProjectorLight::SetAttenuationType(TRndLightAttenuationType atte
 
 
 
-inline void TRndProjectorLight::SetTexture(TResource<TRndTexture> pTexture)
+RND_FORCEINLINE void TRndProjectorLight::SetTexture(TResource<TRndTexture> pTexture)
 {
 	ASSERTMSG((m_usageFlags & RND_CAMUSAGE_LIMITED_ACCESS)==0, "Can not edit a sector light!");
 
@@ -124,56 +124,56 @@ inline void TRndLight::SetName(const char* pName) // FUNCTION: SHH 0x10e50670 //
 	StrCpy(m_pName, pName);
 }
 
-inline void TRndVertexLight::SetPosition(const TVector& p) // FUNCTION: SHH 0x110ed390 // FUNCTION: SHH360 0x82914e20
+RND_FORCEINLINE void TRndVertexLight::SetPosition(const TVector& p) // FUNCTION: SHH 0x110ed390 // FUNCTION: SHH360 0x82914e20
 {
 	SetLookAtMatrix(p, p + TVector(m_matrix.rz));
 }
 
-inline void TRndVertexLight::SetDirection(const TVector& p) // FUNCTION: SHH 0x110ed420 // FUNCTION: SHH360 0x82914ed8
+RND_FORCEINLINE void TRndVertexLight::SetDirection(const TVector& p) // FUNCTION: SHH 0x110ed420 // FUNCTION: SHH360 0x82914ed8
 {
 	TVector position(m_matrix.rl);
 	SetLookAtMatrix(position, position + p);
 }
 
-inline void TRndVertexLight::SetRange(float r)
+RND_FORCEINLINE void TRndVertexLight::SetRange(float r)
 {
 	SetFarClip(r);
 }
 
-inline void TRndVertexLight::SetOuter(float r) // FUNCTION: SHH 0x110ed0e0 // STUB: SHH360 0x82912908
+RND_FORCEINLINE void TRndVertexLight::SetOuter(float r) // FUNCTION: SHH 0x110ed0e0 // FUNCTION: SHH360 0x82912908
 {
 	SetFOV(r);
 	if (r == m_innerAngle)
 	{
-		m_cosInnerAngle = MCos(m_innerAngle * 0.5 - 0.001745329238474369);
+		m_cosInnerAngle = MCos(m_innerAngle * TRndScalar(0.5) - TRndScalar(0.001745329238474369));
 	}
-	m_cosOuterAngle = MCos(r * 0.5);
+	m_cosOuterAngle = MCos(r * TRndScalar(0.5));
 }
 
-inline void TRndVertexLight::SetInner(float r) // FUNCTION: SHH 0x110ed1b0 // STUB: SHH360 0x829129e0
+RND_FORCEINLINE void TRndVertexLight::SetInner(float r) // FUNCTION: SHH 0x110ed1b0 // FUNCTION: SHH360 0x829129e0
 {
 	m_innerAngle = r;
 	if (r == GetFOV())
 	{
-		m_cosInnerAngle = MCos(r * 0.5 - 0.001745329238474369);
+		m_cosInnerAngle = MCos(r * TRndScalar(0.5) - TRndScalar(0.001745329238474369));
 	}
 	else
 	{
-		m_cosInnerAngle = MCos(r * 0.5);
+		m_cosInnerAngle = MCos(r * TRndScalar(0.5));
 	}
 }
 
-inline void TRndProjectorLight::SetRenderTarget(TRndTexture* pSurface)
+RND_FORCEINLINE void TRndProjectorLight::SetRenderTarget(TRndTexture* pSurface)
 {
 	TRndCamera::SetRenderTarget(pSurface);
 }
 
-inline void TRndProjectorLight::SetClearFunction(const unsigned char flags, const TColor colour, const float depth, const unsigned int stencil)
+RND_FORCEINLINE void TRndProjectorLight::SetClearFunction(const unsigned char flags, const TColor colour, const float depth, const unsigned int stencil)
 {
 	TRndCamera::SetClearFunction(flags, colour, depth, stencil);
 }
 
-inline void TRndProjectorLight::SetTextureViewport(const TRectangle& dimensions)
+RND_FORCEINLINE void TRndProjectorLight::SetTextureViewport(const TRectangle& dimensions)
 {
 	TRndCamera::SetTextureViewport(dimensions);
 }
@@ -183,26 +183,26 @@ inline void TRndProjectorLight::SetTextureViewport(const TRectangle& dimensions)
 
 
 
-inline void TRndPixelLight::SetOuter(float r) // FUNCTION: SHH 0x10466790 // STUB: SHH360 0x824bc528
+RND_FORCEINLINE void TRndPixelLight::SetOuter(float r) // FUNCTION: SHH 0x10466790 // STUB: SHH360 0x824bc528
 {
 	SetFOV(r);
 	if (r == m_innerAngle)
 	{
-		m_cosInnerAngle = MCos(m_innerAngle * 0.5 - 0.001745329238474369);
+		m_cosInnerAngle = MCos(m_innerAngle * TRndScalar(0.5) - TRndScalar(0.001745329238474369));
 	}
-	m_cosOuterAngle = MCos(r * 0.5);
+	m_cosOuterAngle = MCos(r * TRndScalar(0.5));
 }
 
-inline void TRndPixelLight::SetInner(float r) // FUNCTION: SHH 0x10466860 // STUB: SHH360 0x824bc600
+RND_FORCEINLINE void TRndPixelLight::SetInner(float r) // FUNCTION: SHH 0x10466860 // STUB: SHH360 0x824bc600
 {
 	m_innerAngle = r;
 	if (r == GetFOV())
 	{
-		m_cosInnerAngle = MCos(r * 0.5 - 0.001745329238474369);
+		m_cosInnerAngle = MCos(r * TRndScalar(0.5) - TRndScalar(0.001745329238474369));
 	}
 	else
 	{
-		m_cosInnerAngle = MCos(r * 0.5);
+		m_cosInnerAngle = MCos(r * TRndScalar(0.5));
 	}
 }
 
@@ -215,12 +215,12 @@ inline void TRndPixelLight::SetInner(float r) // FUNCTION: SHH 0x10466860 // STU
 
 
 
-inline void TRndPixelLight::SetPosition(const TVector& p) // FUNCTION: SHH 0x10805750 // FUNCTION: SHH360 0x8272f108
+RND_FORCEINLINE void TRndPixelLight::SetPosition(const TVector& p) // FUNCTION: SHH 0x10805750 // FUNCTION: SHH360 0x8272f108
 {
 	SetLookAtMatrix(p, p + TVector(m_matrix.rz));
 }
 
-inline void TRndPixelLight::SetDirection(const TVector& p) // FUNCTION: SHH 0x10e50bb0 // FUNCTION: SHH360 0x82914d48
+RND_FORCEINLINE void TRndPixelLight::SetDirection(const TVector& p) // FUNCTION: SHH 0x10e50bb0 // FUNCTION: SHH360 0x82914d48
 {
 	TVector position(m_matrix.rl);
 	SetLookAtMatrix(position, position + p);

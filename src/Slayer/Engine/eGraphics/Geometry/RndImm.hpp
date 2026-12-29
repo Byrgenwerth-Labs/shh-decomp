@@ -164,12 +164,12 @@ struct TRndImmPByte
 		unsigned int m_dataUlong;
 	};
 
-	TRndImmPByte(const TVector& nrm) // FUNCTION: SHH 0x1110bad0 // STUB: SHH360 0x82928e48 // The XDK factors out the scale instead of emitting three fused multiply-adds.
+	TRndImmPByte(const TVector& nrm) // FUNCTION: SHH 0x1110bad0 // FUNCTION: SHH360 0x82928e48
 	{
 #ifdef _XBOX
-		m_dataUlong = (static_cast<unsigned char>(nrm.z * 127.5f + 127.5f) << 16) | 0xff000000
-			| (static_cast<unsigned char>(nrm.y * 127.5f + 127.5f) << 8)
-			| static_cast<unsigned char>(nrm.x * 127.5f + 127.5f);
+		m_dataUlong = (static_cast<unsigned char>((nrm.z * 127.5f) + 127.5f) << 16) | 0xff000000
+			| (static_cast<unsigned char>((nrm.y * 127.5f) + 127.5f) << 8)
+			| static_cast<unsigned char>((nrm.x * 127.5f) + 127.5f);
 #else
 		m_dataUlong = (static_cast<unsigned char>(nrm.z * 127.5 + 127.5) << 16) | 0xff000000
 			| (static_cast<unsigned char>(nrm.y * 127.5 + 127.5) << 8)
@@ -239,7 +239,7 @@ RND_FORCEINLINE void TRndImm::SetTextureOverride(TResource<TRndTexture>& pTextur
 
 
 
-inline void TRndImmStream::SetElementCount(const unsigned short num)
+RND_FORCEINLINE void TRndImmStream::SetElementCount(const unsigned short num)
 {
 	ASSERTMSG(m_numVertsAllocated==0, "This stream has already been created!!!");
 	m_numVertsAllocated = num;

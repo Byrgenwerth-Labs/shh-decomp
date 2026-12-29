@@ -496,18 +496,18 @@ void TRndHeap::PopCategory() // FUNCTION: SHH 0x11151610 // FUNCTION: SHH360 0x8
 
 
 
-void TRndHeap::DumpStats() // FUNCTION: SHH 0x111516d0 // STUB: SHH360 0x8296f990
+void TRndHeap::DumpStats() // FUNCTION: SHH 0x111516d0 // FUNCTION: SHH360 0x8296f990
 {
 	for (unsigned int i = 0; i < s_numHeaps; ++i)
 	{
 		TRndHeapDebugStats* pDebugStats = &s_pHeaps[i]->m_debugStats;
 		printf("\nHeap: %s\n", pDebugStats->m_name);
-		printf("\tSize: %.2f MB\n", pDebugStats->m_memBudget / (1024.0 * 1024.0));
-		printf("\tRemaining: %.2f MB\n", pDebugStats->m_memRemaining / (1024.0 * 1024.0));
-		printf("\t%d failed allocations: %.2f MB\n\n", pDebugStats->m_numFailedAllocations, pDebugStats->m_memFailed / (1024.0 * 1024.0));
+		printf("\tSize: %.2f MB\n", pDebugStats->m_memBudget / (TRndScalar(1024.0) * TRndScalar(1024.0)));
+		printf("\tRemaining: %.2f MB\n", pDebugStats->m_memRemaining / (TRndScalar(1024.0) * TRndScalar(1024.0)));
+		printf("\t%d failed allocations: %.2f MB\n\n", pDebugStats->m_numFailedAllocations, pDebugStats->m_memFailed / (TRndScalar(1024.0) * TRndScalar(1024.0)));
 		for (unsigned int j = 0; j < pDebugStats->m_numCategoryStats; ++j)
 			printf("\t\t%Category: %s, %d allocations totalling %.2f MB\n", pDebugStats->m_categoryStats[j].m_pName,
-				pDebugStats->m_categoryStats[j].m_numAllocs, pDebugStats->m_categoryStats[j].m_allocSize / (1024.0 * 1024.0));
+				pDebugStats->m_categoryStats[j].m_numAllocs, pDebugStats->m_categoryStats[j].m_allocSize / (TRndScalar(1024.0) * TRndScalar(1024.0)));
 	}
 }
 

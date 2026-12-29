@@ -154,14 +154,14 @@ public:
 	void ReleaseID();
 	virtual void SyncFromRenderer() = 0; // vtbl slot 2
 	virtual void SyncToRenderer(TRndCameraBase*) = 0; // vtbl slot 3
-	TRndCameraBase* GetCloneRef() { return m_pOwner; }
+	TRndCameraBase* GetCloneRef() { return m_pOwner; } // FUNCTION: SHH360 0x8290bae8 ?GetCloneRef@TRndCameraBase@@QAAPAU1@XZ
 	void SetMatrix(const TMatrix4& matrix);
 	void SetLookAtMatrix(const TVector& look, const TVector& at);
 	void SetFOV(const float fov);
 	void SetAspectRatio(const float aspectRatio);
 	void SetNearClip(const float innear);
 	void SetFarClip(const float infar);
-	void SetNearAndFarClip(const float innear, const float infar)
+	RND_FORCEINLINE void SetNearAndFarClip(const float innear, const float infar)
 	{
 		if (infar < m_projection.m_near)
 		{

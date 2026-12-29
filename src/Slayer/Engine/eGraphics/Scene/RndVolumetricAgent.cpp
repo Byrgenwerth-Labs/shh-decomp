@@ -4,11 +4,11 @@
 #include "../system/RndDisplayManager.h"
 #include "../../../Standard/StdAssert.h"
 #ifdef _XBOX
-static TRndVShader* gpVShaderFogBuffer = NULL;
-static TRndVShader* gpVShaderFullScreen = NULL;
-static TRndPShader* gpPShaderFogBuffer = NULL;
-static TRndPShader* gpPShaderFullScreen = NULL;
+static TRndVShader *gpVShaderFogBuffer = NULL, *gpVShaderFullScreen = NULL;
+static TRndPShader *gpPShaderFogBuffer = NULL, *gpPShaderFullScreen = NULL;
 static TRndTexture* gpPenetrationBuffer = NULL;
+static TRndTexture* gpFinalBufferAccumulate = NULL;
+static TRndTexture* gpStencilBuffer = NULL;
 static unsigned int gRefCounter = 0;
 static TRndRenderTargetGroup* s_pRenderTargetGroup = NULL;
 #else
@@ -16,7 +16,7 @@ static TRndTexture* gpPenetrationBuffer; // GLOBAL: SHH 0x11e57f40
 static TRndRenderTargetGroup* s_pRenderTargetGroup; // GLOBAL: SHH 0x11e57f50
 #endif
 
-void TRndVolumetricAgent::PreAllocateTextures() // FUNCTION: SHH 0x1113fc90 // STUB: SHH360 0x8295d348
+void TRndVolumetricAgent::PreAllocateTextures() // FUNCTION: SHH 0x1113fc90 // FUNCTION: SHH360 0x8295d348
 {
 	ASSERTMSG(!s_pRenderTargetGroup, "We already have a texture group!");
 	s_pRenderTargetGroup = TRndRenderTargetGroup::CreateAndOpen();
@@ -25,7 +25,11 @@ void TRndVolumetricAgent::PreAllocateTextures() // FUNCTION: SHH 0x1113fc90 // S
 		unsigned int width = TRndDisplayManager::GetBackBufferRenderTarget()->Width();
 		unsigned int height = TRndDisplayManager::GetBackBufferRenderTarget()->Height();
 		gpPenetrationBuffer = s_pRenderTargetGroup->PreAllocate("Penetration Buffer", width, height, 1,
+#ifdef _XBOX
+			ST_TEXTUREDIMENSION_2D, RND_PIXELFORMAT_32BIT_HALF,
+#else
 			ST_TEXTUREDIMENSION_2D, RND_PIXELFORMAT_64BIT_HALF,
+#endif
 			RND_TEXTUREUSAGE_TEXTURE | RND_TEXTUREUSAGE_RENDERTARGET, 1);
 		s_pRenderTargetGroup->Close();
 	}
@@ -49,16 +53,12 @@ static unsigned int gRefCounter; // GLOBAL: SHH 0x11e57f4c
 #include "../../../Standard/StdString.h"
 #include "RndCamera.hpp"
 #ifdef _XBOX
-static bool s_clearBackBuffer = false;
+static bool g_debugVolumetric = false;
 #else
 static bool s_clearBackBuffer; // GLOBAL: SHH 0x11e57f54
 #endif
 static const TVector2 g_Poisson[8] = { TVector2(0.0f, 0.0f), TVector2(0.527837f, -0.085868f), TVector2(-0.040088f, 0.536087f), TVector2(-0.670445f, -0.179949f), TVector2(-0.419418f, -0.616039f), TVector2(0.440453f, -0.639399f), TVector2(-0.757088f, 0.349334f), TVector2(0.574619f, 0.685879f) };
 static TVector4 g_PoissonScaled[8];
-
-
-
-
 
 TRndVolumetricAgent::TRndVolumetricAgent() // FUNCTION: SHH 0x1113fdb0 // FUNCTION: SHH360 0x8295d998
 {
@@ -71,7 +71,7 @@ TRndVolumetricAgent::TRndVolumetricAgent() // FUNCTION: SHH 0x1113fdb0 // FUNCTI
 
 
 
-TRndVolumetricAgent::~TRndVolumetricAgent() // FUNCTION: SHH 0x1113fe20 // STUB: SHH360 0x8295da00
+TRndVolumetricAgent::~TRndVolumetricAgent() // FUNCTION: SHH 0x1113fe20 // FUNCTION: SHH360 0x8295da00
 {
 	UnloadShaders();
 	if (!--gRefCounter)
@@ -83,15 +83,15 @@ TRndVolumetricAgent::~TRndVolumetricAgent() // FUNCTION: SHH 0x1113fe20 // STUB:
 
 
 
-void TRndVolumetricAgent::CalcRangeScaleAndShift(float attenuationRange, float attenuationPower, float currentRangeScale, float& outScale, float& outShift) // FUNCTION: SHH 0x1113fed0 // STUB: SHH360 0x8295d428
+void TRndVolumetricAgent::CalcRangeScaleAndShift(float attenuationRange, float attenuationPower, float currentRangeScale, float& outScale, float& outShift) // FUNCTION: SHH 0x1113fed0 // FUNCTION: SHH360 0x8295d428
 {
 	outScale = 1.0f;
 	outShift = 0.0f;
+#ifdef _XBOX
+	static float magicScale = 15.0f;
+	outScale = ((powf(1.0f / attenuationRange, attenuationPower) * 5.0f) * magicScale) * currentRangeScale;
+#endif
 }
-
-
-
-
 
 
 
@@ -294,7 +294,7 @@ struct TVolumetricRenderingPass
 			m_attenuationRange == pVol->GetAttenuationRange();
 	}
 
-	void Add(TRndVolumetric* pVol, float depthBufMin, float depthBufMax) // FUNCTION: SHH 0x11141da0 // STUB: SHH360 0x8295d690
+	void Add(TRndVolumetric* pVol, float depthBufMin, float depthBufMax) // FUNCTION: SHH 0x11141da0 // FUNCTION: SHH360 0x8295d690
 	{
 		if (depthBufMin > depthBufMax)
 		{
@@ -315,7 +315,7 @@ struct TVolumetricRenderingPass
 		m_pVols[m_numRenderables] = pVol;
 		m_numRenderables++;
 		m_totalComplexity += pVol->GetDepthComplexity();
-		if (m_totalComplexity > 16.0)
+		if (m_totalComplexity > TRndScalar(16.0))
 			m_totalComplexity = 16;
 	}
 };
@@ -361,15 +361,15 @@ struct TVolumetricRenderingPass
 
 
 
-void TRndVolumetricAgent::FitRenderPassIntoPrecisionRange(const TVolumetricRenderingPass& thisPass, float& outScale, float& outShift) // FUNCTION: SHH 0x11140730 // STUB: SHH360 0x8295d850
+void TRndVolumetricAgent::FitRenderPassIntoPrecisionRange(const TVolumetricRenderingPass& thisPass, float& outScale, float& outShift) // FUNCTION: SHH 0x11140730 // FUNCTION: SHH360 0x8295d850
 {
+#ifdef _XBOX
+	int complexity = MMax(1, (int)thisPass.m_totalComplexity);
+	float scale = 32.0f / complexity / MAbs(thisPass.m_depthBufMax);
+	outScale = MMin(1.0f, scale);
+	outShift = 0.0f;
+#endif
 }
-
-
-
-
-
-
 
 
 float TRndVolumetricAgent::SimulatePixelShaderCalcs(TRndVolumetric* pVol, const TVector& worldPos, const TVector& eyePos) // FUNCTION: SHH 0x11140740 // FUNCTION: SHH360 0x8295ed60
@@ -394,27 +394,27 @@ float TRndVolumetricAgent::SimulatePixelShaderCalcs(TRndVolumetric* pVol, const 
 
 
 
-void TRndVolumetricAgent::CalcFinalPixelValueRange(TRndVolumetric* pVol, const TMatrix4& viewMatrix, float& outMin, float& outMax) // FUNCTION: SHH 0x11140820 // STUB: SHH360 0x8295ee88
+void TRndVolumetricAgent::CalcFinalPixelValueRange(TRndVolumetric* pVol, const TMatrix4& viewMatrix, float& outMin, float& outMax) // FUNCTION: SHH 0x11140820 // STUB: SHH360 0x8295ee88 // Two multiplies at the far sphere point have reversed operands.
 {
+#ifdef _XBOX
+	const TVector& eyePos = TRndCameraState::GetCameraMatrix().rl;
+	TVector direction = eyePos - pVol->GetOrigin();
+	direction.Normalize();
+
+	// Include both extrema of the sphere along the eye direction.
+	float depth = SimulatePixelShaderCalcs(pVol, pVol->m_bound.GetCenter() + direction * pVol->m_bound.GetRadius(), eyePos);
+	outMin = outMax = depth; // The first sample is also tested against both limits below.
+	if (depth < outMin) outMin = depth;
+	if (depth > outMax) outMax = depth;
+
+	depth = SimulatePixelShaderCalcs(pVol, pVol->m_bound.GetCenter() - direction * pVol->m_bound.GetRadius(), eyePos);
+	if (depth < outMin) outMin = depth;
+	if (depth > outMax) outMax = depth;
+
+	if (outMin < 0.0f) outMin = 0.0f;
+	if (outMax < 0.0f) outMax = 0.0f;
+#endif
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
@@ -524,15 +524,7 @@ void TRndVolumetricAgent::ApplyVolumetricPenetrationToBackBuffer(const TVolumetr
 
 
 
-
-
-
-
-
-
-
-
-void TRndVolumetricAgent::Execute() // FUNCTION: SHH 0x11140bc0 // STUB: SHH360 0x8295fa78
+void TRndVolumetricAgent::Execute() // FUNCTION: SHH 0x11140bc0 // FUNCTION: SHH360 0x8295fa78
 {
 	TRndCamera* pCurrentCamera = TRndCameraState::GetCurrent();
 	if (pCurrentCamera->IsReflection())
@@ -553,25 +545,29 @@ void TRndVolumetricAgent::Execute() // FUNCTION: SHH 0x11140bc0 // STUB: SHH360 
 	}
 	if (bailOut)
 		return;
-
 	s_pRenderTargetGroup->Enable();
 	TRndCamera* pCam = TRndCameraState::GetCurrent();
+#ifdef _XBOX
+	TRndTexture* pOldBackBuffer = pCam->GetRenderTarget();
+	gpPenetrationBuffer->SetDiscardFlag();
+	pCam->SetRenderTarget(gpPenetrationBuffer);
+#else
 	float nearPlane = pCam->GetNearClip();
 	float farPlane = pCam->GetFarClip();
+#endif
 	TRndCameraState::BeginContext(0, false);
-
-	float defaultminz;
-	float defaultmaxz;
+	float defaultminz, defaultmaxz;
 	TRndCameraState::GetDepthMinMax(defaultminz, defaultmaxz);
-
 	unsigned int numPasses = 0;
 	TVolumetricRenderingPass renderingPass[TVolumetricRenderingPass::MAX_RENDERING_PASSES];
-
+#ifdef _XBOX
+	if (g_debugVolumetric)
+#else
 	if (s_clearBackBuffer)
+#endif
 	{
 		TRndDriver::ClearFrameBuffer(1, TColor(0, 0, 0, 0), 1.0f, 0);
 	}
-
 	TMatrix4 viewMatrix(TRndCameraState::GetViewMatrix());
 	for (unsigned int index = 0; index < m_numInputLists; ++index)
 	{
@@ -582,6 +578,10 @@ void TRndVolumetricAgent::Execute() // FUNCTION: SHH 0x11140bc0 // STUB: SHH360 
 			while (runner)
 			{
 				TRndSceneLink* pNext = runner->m_pNext;
+#ifdef _XBOX
+				__dcbt(0, pNext ? pNext : runner);
+				__dcbt(0, pNext ? pNext->m_pData : runner->m_pData);
+#endif
 				if (runner->m_type == 2)
 				{
 					TRndRenderable* pRenderable = (TRndRenderable*)runner->m_pData;
@@ -665,6 +665,9 @@ void TRndVolumetricAgent::Execute() // FUNCTION: SHH 0x11140bc0 // STUB: SHH360 
 	}
 
 	TRndCameraState::EndContext();
+#ifdef _XBOX
+	pCam->SetRenderTarget(pOldBackBuffer);
+#endif
 	s_pRenderTargetGroup->Disable();
 
 	for (unsigned int index = 0; index < m_numInputLists; ++index)

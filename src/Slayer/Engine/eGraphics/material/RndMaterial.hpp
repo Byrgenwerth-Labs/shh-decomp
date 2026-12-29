@@ -325,12 +325,12 @@ RND_FORCEINLINE void TRndMaterial::SetTexture2D(unsigned int textureID, TRndText
 
 
 
-
-
-
-
-
-
+#ifdef _XBOX
+RND_FORCEINLINE void TRndMaterial::SetTextureDepth(unsigned int textureID, TRndTexture* pTexture) // FUNCTION: SHH360 0x828bb480 ?SetTextureDepth@TRndMaterial@@SAXIPAUTRndTexture@@@Z
+{
+	TRndDriver::SetDepthTexture(textureID, pTexture, false);
+}
+#endif
 
 RND_FORCEINLINE void TRndMaterial::SetTextureCube(unsigned int textureID, TRndTexture* pTexture, TRndUVAddressType uAddressType, TRndUVAddressType vAddressType, TRndUVAddressType wAddressType)
 {

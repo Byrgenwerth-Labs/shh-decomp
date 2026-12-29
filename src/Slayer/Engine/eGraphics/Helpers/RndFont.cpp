@@ -831,7 +831,7 @@ bool TRndFont::DrawASCIIStringAbsoluteList(float x, float y, int yDelta, const c
 
 
 
-void TRndFont::DebugText3D(TRndCamera* pCamera, int nMessages, const char** messages, const TVector& position, const TRGBA& color) // FUNCTION: SHH 0x10fde400 // STUB: SHH360 0x82825df0
+void TRndFont::DebugText3D(TRndCamera* pCamera, int nMessages, const char** messages, const TVector& position, const TRGBA& color) // FUNCTION: SHH 0x10fde400 // FUNCTION: SHH360 0x82825df0
 {
 	TVector2 screenPos;
 	if (pCamera->ProjectWorld2Screen(screenPos, position, false))
@@ -840,7 +840,7 @@ void TRndFont::DebugText3D(TRndCamera* pCamera, int nMessages, const char** mess
 		int y = static_cast<int>(screenPos.y) - (nMessages * 14) / 2;
 		TColor drawColor;
 		drawColor.Set(color);
-		float scale = 12.0 / GetHeight(0, 1.0f);
+		float scale = TRndScalar(12.0) / GetHeight(0, 1.0f);
 		for (int i = 0; i < nMessages; ++i)
 		{
 			int halfW = static_cast<int>(GetASCIIStringWidth(0, messages[i], scale)) >> 1;

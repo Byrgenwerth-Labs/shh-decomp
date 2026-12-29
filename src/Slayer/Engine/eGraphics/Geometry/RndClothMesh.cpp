@@ -1970,7 +1970,7 @@ void TRndClothMesh::UpdateMinMaxPositions() // FUNCTION: SHH 0x11038170 // FUNCT
 
 
 
-void TRndClothMesh::UpdateParentGeometryBoundingBoxes(TRndClothDeferredJob* pRootJob) // FUNCTION: SHH 0x11038310 // STUB: SHH360 0x82855c10
+void TRndClothMesh::UpdateParentGeometryBoundingBoxes(TRndClothDeferredJob* pRootJob) // FUNCTION: SHH 0x11038310 // FUNCTION: SHH360 0x82855c10
 {
 	TRndClothDeferredJob* pCurrentJob = pRootJob;
 	while (pCurrentJob)

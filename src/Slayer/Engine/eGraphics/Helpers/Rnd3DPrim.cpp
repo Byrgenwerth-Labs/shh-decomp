@@ -165,25 +165,22 @@ void TRnd3DPrim::SwapFloat(float& a, float& b) // static: not in the PC map
 	b = t;
 }
 
-void TRnd3DPrim::Capsule(const TVector& position0, const TVector& position1, float radius0, float radius1, const TRGBA& color, int nCross, int nRadial, bool wireframe, bool ignoreZbuffer, int renderList) // FUNCTION: SHH 0x10fd5a90 // STUB: SHH360 0x828102a8 // The XDK leaves the last axis normalization out of line.
+void TRnd3DPrim::Capsule(const TVector& position0, const TVector& position1, float radius0, float radius1, const TRGBA& color, int nCross, int nRadial, bool wireframe, bool ignoreZbuffer, int renderList) // FUNCTION: SHH 0x10fd5a90 // STUB: SHH360 0x828102a8 // Axis normalization and cross products differ in floating-point operand order.
 {
 	unsigned int nMaterialType = 0;
 	if (ignoreZbuffer || s_bIgnoreZBuffer)
 		nMaterialType |= 3;
-
 	TRndImm::SetMaterial(TResource<TRndTexture>::Null, nMaterialType,
 		color.a >= 1.0 ? RND_FINALBLEND_REPLACE : RND_FINALBLEND_ALPHA, RND_ALPHATEST_GREATER, 2.0f);
 
 	if (renderList == -1)
 		renderList = s_defaultRenderList;
-
 	int numVerts = nCross * nRadial * 6 + nCross * nRadial * 6 + nRadial * 6;
 	TRndImmStreamAPI* pVtx = TRndImm::Begin(renderList, 0, numVerts, RND3DCOORD, 1);
 	if (pVtx)
 	{
 		TMatrix4 mat;
 		mat.Identity();
-
 		TVector lowerPoint;
 		TVector higherPoint;
 		if (position0.y < position1.y)
@@ -197,17 +194,20 @@ void TRnd3DPrim::Capsule(const TVector& position0, const TVector& position1, flo
 			lowerPoint = position1;
 			higherPoint = position0;
 		}
-
 		TVector Dist = higherPoint - lowerPoint;
 		TVector Up;
 		Up.x = 0.0f;
 		Up.y = 1.0f;
 		Up.z = 0.0f;
-
+#ifndef _XBOX
 		float capLength = Dist.Length();
 		float halfLength = static_cast<float>(capLength / TPrimScalar(2));
+#endif
 		TVector Y;
 		Y = Dist;
+#ifdef _XBOX
+		float capLength = Y.Length();
+#endif
 		Y.Normalize();
 		TVector Z;
 		Z = Y % Up;

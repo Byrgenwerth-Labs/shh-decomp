@@ -297,7 +297,7 @@ public:
 	const TBoundSphere* GetBoundSphere() const { return &m_boundSphere[RndThreadIndex()]; }
 	void GetBoundBox(TBoundBox& bound) const { bound = m_boundBox[RndThreadIndex()]; }
 	RND_FORCEINLINE void SetBoundSphere(const TBoundSphere& bound) { const unsigned int threadIdx = RndThreadIndex(); m_boundSphere[threadIdx] = bound; m_stateFlags[threadIdx] += 0x400000; AddStateFlag(0x80, RndThreadIndex()); } // FUNCTION: SHH 0x10bf9780 // FUNCTION: SHH360 0x82827668
-	void SetBoundBox(const TBoundBox& bound) { const unsigned int threadIdx = RndThreadIndex(); m_boundBox[threadIdx] = bound; m_stateFlags[threadIdx] += 0x400000; AddStateFlag(0x80, RndThreadIndex()); } // FUNCTION: SHH360 0x82853858
+	RND_FORCEINLINE void SetBoundBox(const TBoundBox& bound) { const unsigned int threadIdx = RndThreadIndex(); m_boundBox[threadIdx] = bound; m_stateFlags[threadIdx] += 0x400000; AddStateFlag(0x80, RndThreadIndex()); } // FUNCTION: SHH360 0x82853858
 };
 
 inline void TRndStaticRenderable::ClearSceneManagementFlags() // FUNCTION: SHH 0x10fe9110 // FUNCTION: SHH360 0x82828738
@@ -453,13 +453,13 @@ inline void TRndRenderable::RemoveVisualHintFromMaterial(const TResource<TRndMat
 
 inline const TRndBlendShapeMapper* TRndRenderable::GetBlendShapeMapper() const { return 0; } // FUNCTION: SHH 0x10fe8f10 // FUNCTION: SHH360 0x82827350
 #ifdef _XBOX
-inline void TRndRenderable::MergeFlags()
+inline void TRndRenderable::MergeFlags() // FUNCTION: SHH360 0x82827468 ?MergeFlags@TRndRenderable@@QAAXXZ
 {
 	m_sortFlags.Merge();
 	m_stateFlags.Merge();
 }
 #endif
-inline void TRndRenderable::SynchronizeForMultiThreading() // FUNCTION: SHH 0x10fe93a0 // STUB: SHH360 0x82828268
+inline void TRndRenderable::SynchronizeForMultiThreading() // FUNCTION: SHH 0x10fe93a0 // FUNCTION: SHH360 0x82828268
 {
 #ifdef _XBOX
 	m_synchronizeListState = 0;

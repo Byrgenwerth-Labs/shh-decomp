@@ -243,7 +243,7 @@ bool TRndRainSplash::Init() // FUNCTION: SHH 0x11185900 // STUB: SHH360 0x829a3c
 }
 
 
-void TRndRainSplash::TurnOff() // FUNCTION: SHH 0x111859f0 // STUB: SHH360 0x829a3ea8
+void TRndRainSplash::TurnOff() // FUNCTION: SHH 0x111859f0 // FUNCTION: SHH360 0x829a3ea8
 {
 	if (!s_pSplashParticleSystem)
 		return;
@@ -256,7 +256,7 @@ void TRndRainSplash::TurnOff() // FUNCTION: SHH 0x111859f0 // STUB: SHH360 0x829
 		{
 			float lifetime = GetRandomLifetime();
 			s_SplashParticlePool[i] = pParticle;
-			pParticle->m_vRecipTotalLife = 1.0 / lifetime;
+			pParticle->m_vRecipTotalLife = TRndScalar(1.0) / lifetime;
 			pParticle->m_vLifeLeft = lifetime;
 			pParticle->m_vPosition.x = -99999.0f;
 			pParticle->m_vPosition.y = -99999.0f;
@@ -492,13 +492,13 @@ bool TRndRainSplash::Tick(const TMatrix4& cameraMatrix, float elapsedTime) // FU
 }
 
 
-void TRndRainSplash::AddSplash(const TVector& pos) // FUNCTION: SHH 0x11186b90 // STUB: SHH360 0x829a2ab8
+void TRndRainSplash::AddSplash(const TVector& pos) // FUNCTION: SHH 0x11186b90 // FUNCTION: SHH360 0x829a2ab8
 {
 	TSplashParticle* pParticle = static_cast<TSplashParticle*>(m_pParticleMaterial->SpawnNewParticle());
 	if (pParticle)
 	{
 		float lifetime = GetRandomLifetime();
-		pParticle->m_vRecipTotalLife = 1.0 / lifetime;
+		pParticle->m_vRecipTotalLife = TRndScalar(1.0) / lifetime;
 		pParticle->m_vLifeLeft = lifetime;
 		pParticle->m_vPosition = pos;
 		pParticle->m_vColorStart.Set(static_cast<unsigned char>(m_rainSplashOpacity), 160, 160, 160);

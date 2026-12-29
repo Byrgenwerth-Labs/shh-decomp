@@ -78,7 +78,7 @@ TRndCameraBase::TRndCameraBase() // FUNCTION: SHH 0x110de420 // FUNCTION: SHH360
 }
 
 
-TRndCamera::TRndCamera(unsigned short camUsageFlags) // FUNCTION: SHH 0x110de590 // STUB: SHH360 0x8290f288
+TRndCamera::TRndCamera(unsigned short camUsageFlags) // FUNCTION: SHH 0x110de590 // FUNCTION: SHH360 0x8290f288
 {
 	SetCamUsage(camUsageFlags);
 
@@ -242,19 +242,19 @@ void TRndCameraBase::_SetNearClip(const float innear) // FUNCTION: SHH 0x110dec9
 }
 
 
-void TRndCamera::SetDepthRange(const float minz, const float maxz) // FUNCTION: SHH 0x110ded10 // STUB: SHH360 0x8290be18
+void TRndCamera::SetDepthRange(const float minz, const float maxz) // FUNCTION: SHH 0x110ded10 // FUNCTION: SHH360 0x8290be18
 {
 	m_projection.m_minz = minz;
 	m_projection.m_maxz = maxz;
+#ifdef _XBOX
+	float hwMinz = 1.0f - minz;
+	float hwMaxz = 1.0f - maxz;
+#else
 	float hwMinz = minz;
 	float hwMaxz = maxz;
+#endif
 	m_vpDepthScale = hwMaxz - hwMinz;
 	m_vpDepthOffset = hwMinz;
-
-
-
-
-
 
 
 
@@ -285,7 +285,7 @@ void TRndCamera::SetClearColor(const TColor colour) // FUNCTION: SHH 0x110dedd0 
 }
 
 
-void TRndCameraBase::_SetLookAtMatrix(const TVector& orig, const TVector& target) // FUNCTION: SHH 0x110dedf0 // STUB: SHH360 0x8290df00
+void TRndCameraBase::_SetLookAtMatrix(const TVector& orig, const TVector& target) // FUNCTION: SHH 0x110dedf0 // FUNCTION: SHH360 0x8290df00
 {
 	m_bIsDirty = true;
 	TMatrix4& viewMtx = m_matrix;
@@ -293,7 +293,7 @@ void TRndCameraBase::_SetLookAtMatrix(const TVector& orig, const TVector& target
 	z = target - orig;
 	z.Normalize();
 	TVector y;
-	if ((z.y < 0.0 ? -z.y : z.y) >= 0.99999f)
+	if ((z.y < TRndScalar(0.0) ? -z.y : z.y) >= 0.99999f)
 		y.Set(0.0f, 0.0f, 1.0f);
 	else
 		y.Set(0.0f, 1.0f, 0.0f);
@@ -378,7 +378,7 @@ bool TRndCamera::GetGPUClipPlane(unsigned char clipPlaneID, TPlane& plane) // FU
 		return false;
 	}
 }
-void TRndCamera::Update() // FUNCTION: SHH 0x110df380 // STUB: SHH360 0x8290f820
+void TRndCamera::Update() // FUNCTION: SHH 0x110df380 // FUNCTION: SHH360 0x8290f820
 {
 	ASSERTMSG(m_projection.m_near < m_projection.m_far, TErrorString("Invalid camera data! Near %f, Far %f\n", m_projection.m_near, m_projection.m_far));
 
@@ -397,11 +397,15 @@ void TRndCamera::Update() // FUNCTION: SHH 0x110df380 // STUB: SHH360 0x8290f820
 
 
 
-		float tmpYScale = static_cast<float>(m_projection.m_fov * 0.5);
+		float tmpYScale = static_cast<float>(m_projection.m_fov * TRndScalar(0.5));
 
 		if (!(m_usageFlags & RND_CAMERA_UNK8) && !(m_usageFlags & RND_CAMERA_2D))
 		{
+#ifdef _XBOX
+			tmpYScale = tanf(tmpYScale);
+#else
 			tmpYScale = static_cast<float>(tan(tmpYScale));
+#endif
 		}
 
 
@@ -423,8 +427,8 @@ void TRndCamera::Update() // FUNCTION: SHH 0x110df380 // STUB: SHH360 0x8290f820
 
 
 	{
-		float halfWidth = static_cast<float>(m_textureViewport.width * 0.5);
-		float halfHeight = static_cast<float>(m_textureViewport.height * 0.5);
+		float halfWidth = static_cast<float>(m_textureViewport.width * TRndScalar(0.5));
+		float halfHeight = static_cast<float>(m_textureViewport.height * TRndScalar(0.5));
 
 		TMatrix4x4 textureMatrix;
 		textureMatrix.rx = TVector4(halfWidth, 0.0f, 0.0f, 0.0f);
@@ -437,34 +441,30 @@ void TRndCamera::Update() // FUNCTION: SHH 0x110df380 // STUB: SHH360 0x8290f820
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 		float depthOffset = m_vpDepthOffset;
 
 		if (!(m_usageFlags & RND_CAMERA_2D))
 		{
+#ifdef _XBOX
+			static float s_perspBiasEpsilon = -0.0002f;
+#else
 			static float s_perspBiasEpsilon = 0.00002f;
+#endif
 			depthOffset -= GetDepthBias() * s_perspBiasEpsilon;
 		}
 		else
 		{
+#ifdef _XBOX
+			float depthDeltaPerWorldUnit = 1.0f / (m_projection.m_far - m_projection.m_near);
+			static float s_orthoBiasEpsilon = -1.0f;
+			depthOffset -= GetDepthBias() * depthDeltaPerWorldUnit * s_orthoBiasEpsilon;
+#else
 			const float maxDepth = 16777215.0f;
 			float depthDeltaPerWorldUnit = static_cast<float>(maxDepth / (m_projection.m_far - m_projection.m_near));
 			static float s_orthoBiasEpsilon = 0.25f;
 			const float bias = static_cast<float>(GetDepthBias() * depthDeltaPerWorldUnit * s_orthoBiasEpsilon);
 			depthOffset -= bias / maxDepth;
+#endif
 		}
 
 
@@ -496,23 +496,27 @@ void TRndCamera::Update() // FUNCTION: SHH 0x110df380 // STUB: SHH360 0x8290f820
 
 
 
-void TRndCamera::BuildProjectionMatrix(float& xScale, float& yScale) // FUNCTION: SHH 0x110dfae0 // STUB: SHH360 0x8290bf68
+void TRndCamera::BuildProjectionMatrix(float& xScale, float& yScale) // FUNCTION: SHH 0x110dfae0 // FUNCTION: SHH360 0x8290bf68
 {
 	float Q1 = 1.0f;
 	float Q2 = 0.0f;
-	float tmpYScale = static_cast<float>(m_projection.m_fov * 0.5);
+	float tmpYScale = static_cast<float>(m_projection.m_fov * TRndScalar(0.5));
 	unsigned short bIsOrthogonal = m_usageFlags & RND_CAMERA_2D;
 
 	if (!(m_usageFlags & RND_CAMERA_UNK8))
 	{
 		if (bIsOrthogonal)
 		{
-			Q1 = static_cast<float>(1.0 / (m_projection.m_far - m_projection.m_near));
+			Q1 = static_cast<float>(TRndScalar(1.0) / (m_projection.m_far - m_projection.m_near));
 			Q2 = static_cast<float>(m_projection.m_near / (m_projection.m_near - m_projection.m_far));
 		}
 		else
 		{
+#ifdef _XBOX
+			tmpYScale = tanf(tmpYScale);
+#else
 			tmpYScale = static_cast<float>(tan(tmpYScale));
+#endif
 			Q1 = static_cast<float>(m_projection.m_far / (m_projection.m_far - m_projection.m_near));
 			Q2 = static_cast<float>(-Q1 * m_projection.m_near);
 		}
@@ -522,7 +526,7 @@ void TRndCamera::BuildProjectionMatrix(float& xScale, float& yScale) // FUNCTION
 
 	m_projMatrix.Identity();
 	m_projMatrix.rx.x = static_cast<float>(m_projection.m_aspect / tmpYScale);
-	m_projMatrix.ry.y = static_cast<float>(1.0 / tmpYScale);
+	m_projMatrix.ry.y = static_cast<float>(TRndScalar(1.0) / tmpYScale);
 
 	if (!bIsOrthogonal)
 	{
@@ -535,10 +539,6 @@ void TRndCamera::BuildProjectionMatrix(float& xScale, float& yScale) // FUNCTION
 
 	xScale = tmpXScale;
 	yScale = tmpYScale;
-
-
-
-
 
 
 
@@ -672,13 +672,13 @@ void TRndCamera::BuildClipPlanesAndFrustumBox(const float xScale, const float yS
 
 
 
-void TRndCamera::BuildFrustumBox(const float nearPlane, const float farPlane, TVector* pBox) // FUNCTION: SHH 0x110e09b0 // STUB: SHH360 0x8290cf18
+void TRndCamera::BuildFrustumBox(const float nearPlane, const float farPlane, TVector* pBox) // FUNCTION: SHH 0x110e09b0 // FUNCTION: SHH360 0x8290cf18
 {
 	if (m_bIsDirty)
 		Update();
 
-	const float recipXScale = static_cast<float>(1.0 / m_projMatrix.rx.x);
-	const float recipYScale = static_cast<float>(1.0 / m_projMatrix.ry.y);
+	const float recipXScale = static_cast<float>(TRndScalar(1.0) / m_projMatrix.rx.x);
+	const float recipYScale = static_cast<float>(TRndScalar(1.0) / m_projMatrix.ry.y);
 
 	float xNear, yNear, xFar, yFar;
 
@@ -722,7 +722,7 @@ void TRndCamera::BuildFrustumBox(const float nearPlane, const float farPlane, TV
 
 
 
-bool TRndCamera::ProjectWorld2Screen(TVector2& screenPoint, const TVector& worldPoint, const bool ignoreFrustrum) // FUNCTION: SHH 0x110e1080 // STUB: SHH360 0x8290d3f0
+bool TRndCamera::ProjectWorld2Screen(TVector2& screenPoint, const TVector& worldPoint, const bool ignoreFrustrum) // FUNCTION: SHH 0x110e1080 // FUNCTION: SHH360 0x8290d3f0
 {
 	if (m_bIsDirty)
 		Update();
@@ -750,9 +750,9 @@ bool TRndCamera::ProjectWorld2Screen(TVector2& screenPoint, const TVector& world
 		}
 
 		TVector4 finalVec = m_viewProjMatrix * TVector4(worldPoint.x, worldPoint.y, worldPoint.z, 1.0f);
-		float invW = static_cast<float>(1.0 / finalVec.w);
-		float halfW = static_cast<float>(viewport.width * 0.5);
-		float halfH = static_cast<float>(viewport.height * 0.5);
+		float invW = static_cast<float>(TRndScalar(1.0) / finalVec.w);
+		float halfW = static_cast<float>(viewport.width * TRndScalar(0.5));
+		float halfH = static_cast<float>(viewport.height * TRndScalar(0.5));
 		float centerX = static_cast<float>(viewport.x + halfW);
 		float centerY = static_cast<float>(viewport.y + halfH);
 		screenPoint.x = static_cast<float>(finalVec.x * halfW * invW + centerX);
@@ -764,7 +764,7 @@ bool TRndCamera::ProjectWorld2Screen(TVector2& screenPoint, const TVector& world
 
 
 
-void TRndCamera::ProjectScreen2World(TVector& worldPoint, const TVector2& screenPoint, const bool clipNearDepth, const float depth) // FUNCTION: SHH 0x110e1330 // STUB: SHH360 0x8290d5d0
+void TRndCamera::ProjectScreen2World(TVector& worldPoint, const TVector2& screenPoint, const bool clipNearDepth, const float depth) // FUNCTION: SHH 0x110e1330 // FUNCTION: SHH360 0x8290d5d0
 {
 	if (m_bIsDirty)
 		Update();
@@ -795,8 +795,8 @@ void TRndCamera::ProjectScreen2World(TVector& worldPoint, const TVector2& screen
 		}
 	}
 
-	float halfW = static_cast<float>(viewport.width * 0.5);
-	float halfH = static_cast<float>(viewport.height * 0.5);
+	float halfW = static_cast<float>(viewport.width * TRndScalar(0.5));
+	float halfH = static_cast<float>(viewport.height * TRndScalar(0.5));
 	float centerX = static_cast<float>(viewport.x + halfW);
 	float centerY = static_cast<float>(viewport.y + halfH);
 

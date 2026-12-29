@@ -161,7 +161,7 @@ RND_FORCEINLINE void TRndCameraState::SetProjectionMtx(const TMatrix4x4& matrix)
 	}
 }
 
-RND_FORCEINLINE void TRndCameraState::SetCameraMtx(const TMatrix4& camMatrix, const TMatrix4& viewMatrix)
+RND_FORCEINLINE void TRndCameraState::SetCameraMtx(const TMatrix4& camMatrix, const TMatrix4& viewMatrix) // FUNCTION: SHH360 0x82944b28 ?SetCameraMtx@TRndCameraState@@SAXABUTMatrix4@@0@Z
 {
 	s_cameraMtx = camMatrix;
 	s_viewMtx = viewMatrix;

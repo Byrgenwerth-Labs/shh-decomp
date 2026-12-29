@@ -57,9 +57,9 @@ float Min3(float a, float b, float c) // FUNCTION: SHH 0x11102a40 // FUNCTION: S
 	return MathMin(MathMin(a, b), c);
 
 }
-bool SpheresIntersect(const TVector& v1, const TVector& v2, float r1, float r2) // FUNCTION: SHH 0x11102aa0 // STUB: SHH360 0x829299a8
+bool SpheresIntersect(const TVector& v1, const TVector& v2, float r1, float r2) // FUNCTION: SHH 0x11102aa0 // FUNCTION: SHH360 0x829299a8
 {
-	return (v1 - v2).LengthSquared() < r1 * r1 + 2.0 * r1 * r2 + r2 * r2;
+	return (v1 - v2).LengthSquared() < r1 * r1 + TRndScalar(2.0) * r1 * r2 + r2 * r2;
 }
 
 
@@ -169,7 +169,7 @@ static DecalVertexPool s_VertexScratchPool;
 
 #include "../Geometry/RndImm.h"
 
-bool DecalVertexPool::AddVertex(WorkFace::Vertex& vertex) // FUNCTION: SHH 0x1110b760 // STUB: SHH360 0x82929a38
+bool DecalVertexPool::AddVertex(WorkFace::Vertex& vertex) // FUNCTION: SHH 0x1110b760 // FUNCTION: SHH360 0x82929a38
 {
 	if (m_UsedVertexCount >= s_MaxVertices)
 		return false;
@@ -195,8 +195,8 @@ bool DecalVertexPool::AddVertex(WorkFace::Vertex& vertex) // FUNCTION: SHH 0x111
 		newVertex.vertexLightmap.m_ambientColor = TColor(static_cast<unsigned char>(color.w), static_cast<unsigned char>(color.x), static_cast<unsigned char>(color.y), static_cast<unsigned char>(color.z)).Data();
 	}
 
-	newVertex.m_u = static_cast<unsigned char>(MMin(MMax(vertex.m_uv.x, 0.0), 1.0) * 255.0);
-	newVertex.m_v = static_cast<unsigned char>(MMin(MMax(vertex.m_uv.y, 0.0), 1.0) * 255.0);
+	newVertex.m_u = static_cast<unsigned char>(MMin(MMax(vertex.m_uv.x, TRndScalar(0.0)), TRndScalar(1.0)) * TRndScalar(255.0));
+	newVertex.m_v = static_cast<unsigned char>(MMin(MMax(vertex.m_uv.y, TRndScalar(0.0)), TRndScalar(1.0)) * TRndScalar(255.0));
 
 	newVertex.m_ownerDecalSet = vertex.m_decalSetIndex;
 	newVertex.m_alpha = static_cast<unsigned char>(vertex.m_alpha);
@@ -881,11 +881,11 @@ bool CheckGeometryMiniBoundingBoxes(TTRndMiniBBox** miniBBoxes, unsigned int& nu
 
 
 
-void CalculateTangentAndBinormal(const TRndDecalInterface::TDecal& decal, WorkFace& face) // FUNCTION: SHH 0x111046b0 // STUB: SHH360 0x8292ab38
+void CalculateTangentAndBinormal(const TRndDecalInterface::TDecal& decal, WorkFace& face) // FUNCTION: SHH 0x111046b0 // FUNCTION: SHH360 0x8292ab38
 {
 
-	float reciprocalWidth = 1.0 / decal.m_width;
-	float reciprocalHeight = 1.0 / decal.m_height;
+	float reciprocalWidth = TRndScalar(1.0) / decal.m_width;
+	float reciprocalHeight = TRndScalar(1.0) / decal.m_height;
 	for (unsigned int vertexIndex = 0; vertexIndex != 3; ++vertexIndex)
 	{
 		face.m_vertices[vertexIndex].m_uv.x = (decal.m_decalMatrix.rx ^ ((face.m_vertices[vertexIndex].m_position - decal.m_decalMatrix.rl) * reciprocalWidth)) + 0.5f;
@@ -911,7 +911,7 @@ void CalculateTangentAndBinormal(const TRndDecalInterface::TDecal& decal, WorkFa
 	float t2 = face.m_vertices[2].m_uv.y - face.m_vertices[0].m_uv.y;
 
 
-	float scale = 1.0 / (s1 * t2 - s2 * t1);
+	float scale = TRndScalar(1.0) / (s1 * t2 - s2 * t1);
 
 
 	face.m_binormal = (delta1 * t2 - delta2 * t1) * scale;
@@ -1775,7 +1775,7 @@ bool TRndDecalAgent::CalculateDecalVertexData(TRndDecalInterface::TDecal& decal)
 
 
 
-TRndImmGeometry* TRndDecalAgent::CreateImmGeometry(TRndDecalInterface::DecalDataSet& decalDataSet, TResource<TRndMaterial> rndMaterial) // FUNCTION: SHH 0x11108b20 // STUB: SHH360 0x8292c8d0 // Xbox normal packing still expands to separate adds and multiplies.
+TRndImmGeometry* TRndDecalAgent::CreateImmGeometry(TRndDecalInterface::DecalDataSet& decalDataSet, TResource<TRndMaterial> rndMaterial) // FUNCTION: SHH 0x11108b20 // FUNCTION: SHH360 0x8292c8d0
 {
 	if (decalDataSet.m_TriangleCount == 0)
 		return 0;

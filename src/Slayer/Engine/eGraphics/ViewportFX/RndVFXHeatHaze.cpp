@@ -87,20 +87,20 @@ void TRndVFXHeatHaze::UnloadShaders() // FUNCTION: SHH 0x1115f720 // FUNCTION: S
 }
 
 
-void TRndVFXHeatHaze::AnimatePerlinParameters(float elapsedTime) // FUNCTION: SHH 0x1115f770 // STUB: SHH360 0x8297dcb0
+void TRndVFXHeatHaze::AnimatePerlinParameters(float elapsedTime) // FUNCTION: SHH 0x1115f770 // FUNCTION: SHH360 0x8297dcb0
 {
 	for (int i = 0; i < HEATHAZE_NUMBEROFPERLINOCTAVES; ++i)
 	{
 		float phaseOffset = float(i) / HEATHAZE_NUMBEROFPERLINOCTAVES * 2.0f * 3.1415927f;
 		m_OctaveBlendWeights[i] = m_OctaveBlendWeightBases[i];
 		m_TurbulencePhase[i] += m_TurbulanceSpeed[i] * elapsedTime * m_speedMultiplier;
+#ifdef _XBOX
+		m_Turbulance[i][0] = cosf(phaseOffset + m_TurbulencePhase[i]);
+#else
 		m_Turbulance[i][0] = (float)cos(float(phaseOffset + m_TurbulencePhase[i]));
+#endif
 		m_Turbulance[i][1] = phaseOffset + m_TurbulencePhase[i];
 	}
-
-
-
-
 
 
 }

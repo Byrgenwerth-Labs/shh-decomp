@@ -278,7 +278,7 @@ void TRndGeometry::MemoryImagePostLoad() // FUNCTION: SHH 0x110418a0 // FUNCTION
 
 
 
-void TRndGeometry::LoadFromArchive(TArchive& archive) // FUNCTION: SHH 0x11041aa0 // STUB: SHH360 0x8285ff38 // Vertex stream address calculations have reversed index operands.
+void TRndGeometry::LoadFromArchive(TArchive& archive) // FUNCTION: SHH 0x11041aa0 // FUNCTION: SHH360 0x8285ff38
 {
 	unsigned int tag;
 	archive << tag;

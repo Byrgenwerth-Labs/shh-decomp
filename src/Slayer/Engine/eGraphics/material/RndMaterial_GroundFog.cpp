@@ -118,7 +118,11 @@ void TRndMaterial_GroundFog::Enable() // FUNCTION: SHH 0x1109b430 // FUNCTION: S
 		SetTexture2D(3, m_pTextures[3].GetPtr(), RND_UVADDRESS_CLAMP, RND_UVADDRESS_CLAMP);
 
 		TRndTexture* pDepthMap = TRndDisplayManager::GetDefaultDepthBuffer();
+#ifdef _XBOX
+		SetTextureDepth(4, pDepthMap);
+#else
 		TRndDriver::SetDepthTexture(4, pDepthMap, false);
+#endif
 
 		TRndDriver::SetPixelShaderConstant(104, &m_diffuseMultiplier.r, 0, 1, 1);
 		float depthCoefficients[4];
@@ -203,10 +207,6 @@ void TRndMaterial_GroundFog::Enable() // FUNCTION: SHH 0x1109b430 // FUNCTION: S
 		SetCommonDepthCoefficients(98);
 	}
 }
-
-
-
-
 
 
 

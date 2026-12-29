@@ -15,7 +15,7 @@
 #include "RndParticleInterface.h"
 #include <string.h>
 // flags-x360: /GS-
-
+#include "../RndAccess.h"
 
 
 
@@ -553,7 +553,7 @@ int TFXParticleTemplate::SimulationCount() // FUNCTION: SHH 0x11015d80 // FUNCTI
 	return TFXParticleSim::CountSims(m_Simulation);
 }
 
-void TFXParticleTemplate::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x11015da0 // STUB: SHH360 0x82843f38
+void TFXParticleTemplate::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x11015da0 // FUNCTION: SHH360 0x82843f38
 {
 	if (aArchive.IsFileEIFF() || !aArchive.IsReading())
 	{
@@ -581,7 +581,7 @@ void TFXParticleTemplate::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x11015
 	m_ParticleParams.Serialize(aArchive);
 	m_Emitter.Serialize(aArchive);
 
-	if (m_CommonParams.m_SystemLifespan <= 0.0)
+	if (m_CommonParams.m_SystemLifespan <= TRndScalar(0.0))
 	{
 		Warning(WARNING_FXArt, TString("Warning: Particle Template %s has a system lifetime of 0!", GetName()));
 	}
@@ -610,14 +610,14 @@ void TFXParticleTemplate::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x11015
 
 		if (aArchive.version < 0x90020 && m_CommonParams.m_OrientMode == 2)
 		{
-			m_ParticleParams.m_Size.GetMaxField() *= 2.0;
-			m_ParticleParams.m_Size.GetMinField() *= 2.0;
+			m_ParticleParams.m_Size.GetMaxField() *= TRndScalar(2.0);
+			m_ParticleParams.m_Size.GetMinField() *= TRndScalar(2.0);
 		}
 
 		if (aArchive.version < 0x90036 && m_CommonParams.m_OrientMode == 0)
 		{
-			m_CreationParams.m_SpinIncPos.SetMinimum((float)(m_CreationParams.m_SpinIncPos.GetMinimum() + 180.0));
-			m_CreationParams.m_SpinIncPos.SetMaximum((float)(m_CreationParams.m_SpinIncPos.GetMaximum() + 180.0));
+			m_CreationParams.m_SpinIncPos.SetMinimum((float)(m_CreationParams.m_SpinIncPos.GetMinimum() + TRndScalar(180.0)));
+			m_CreationParams.m_SpinIncPos.SetMaximum((float)(m_CreationParams.m_SpinIncPos.GetMaximum() + TRndScalar(180.0)));
 		}
 
 		m_TextureFrameHeight = 1;

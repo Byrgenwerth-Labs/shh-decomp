@@ -178,7 +178,7 @@ inline const TMatrix4& TRndCameraBase::GetMatrix() const
 	return m_matrix;
 }
 
-inline const TMatrix4& TRndCameraBase::GetViewMatrix() // FUNCTION: SHH360 0x82912480 ?GetViewMatrix@TRndCameraBase@@QAAABUTMatrix4@@XZ
+RND_FORCEINLINE const TMatrix4& TRndCameraBase::GetViewMatrix() // FUNCTION: SHH360 0x82912480 ?GetViewMatrix@TRndCameraBase@@QAAABUTMatrix4@@XZ
 {
 	if (m_bIsDirty)
 	{
