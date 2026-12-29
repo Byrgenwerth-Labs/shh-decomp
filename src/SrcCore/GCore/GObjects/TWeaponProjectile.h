@@ -14,10 +14,10 @@ struct TFXStripTracerTemplate;
 
 struct IBulletTracerStripFX : public IStripFX
 {
-	INSTANCE_DECLARE(IBulletTracerStripFX, IStripFX, false) // FUNCTION: SHH 0x104d2be0 // FUNCTION: SHH 0x104d2c10 // FUNCTION: SHH 0x104d2d40 // FUNCTION: SHH 0x104d2d70 // FUNCTION: SHH 0x104d2d90 // STUB: SHH360 0x823ed878 // STUB: SHH360 0x823ed8b0 // STUB: SHH360 0x823ed940 // STUB: SHH360 0x823ed708 // STUB: SHH360 0x823ed718
+	INSTANCE_DECLARE(IBulletTracerStripFX, IStripFX, false) // FUNCTION: SHH 0x104d2be0 // FUNCTION: SHH 0x104d2c10 // FUNCTION: SHH 0x104d2d40 // FUNCTION: SHH 0x104d2d70 // FUNCTION: SHH 0x104d2d90 // FUNCTION: SHH360 0x823ed878 // FUNCTION: SHH360 0x823ed8b0 // FUNCTION: SHH360 0x823ed940 // FUNCTION: SHH360 0x823ed708 // FUNCTION: SHH360 0x823ed718
 	virtual bool Init();
 	virtual void Tick(const TGTickParams& params);
-	virtual bool UseIObjectMatrixToPosition() const { return true; } // FUNCTION: SHH 0x104d2da0 // STUB: SHH360 0x823ed720
+	virtual bool UseIObjectMatrixToPosition() const { return true; } // FUNCTION: SHH 0x104d2da0 // FUNCTION: SHH360 0x823ed720
 	TResource<TFXStripTracerTemplate> m_props;
 };
 

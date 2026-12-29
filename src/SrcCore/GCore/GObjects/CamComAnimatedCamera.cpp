@@ -11,7 +11,7 @@ TCamComAnimatedCameraState TCamComAnimatedCamera::sm_sharedState;
 #include "StdAssert.h"
 #include "../../../Slayer/Engine/eGraphics/Helpers/Rnd3DPrim.h"
 #include "../../GScriptCore/ScriptCharacter.h"
-#include "StdTimer.h"
+#include "../GCoreTimers.h"
 
 
 
@@ -38,7 +38,7 @@ void TCamComAnimatedCamera::UnTrigger() // FUNCTION: SHH 0x10470050 // FUNCTION:
 	m_bTickThisComponenet = false;
 }
 
-void TCamComAnimatedCamera::ModifyCameraData(TCamData& modified, TControlInput& input, bool firstTime) // FUNCTION: SHH 0x10470070 // STUB: SHH360 0x824c40d8
+void TCamComAnimatedCamera::ModifyCameraData(TCamData& modified, TControlInput& input, bool firstTime) // FUNCTION: SHH 0x10470070 // FUNCTION: SHH360 0x824c40d8
 {
 
 	if (!sm_sharedState.m_cameraPlaying.m_isRunning)
@@ -52,7 +52,7 @@ void TCamComAnimatedCamera::ModifyCameraData(TCamData& modified, TControlInput& 
 
 
 
-	TTimerManager::PushTimer(__FILE__, __LINE__, "CAMCOM_ANIMATEDCAMERA_MODIFYCAMERADATA");
+	GCORE_PUSH_TIMER("CAMCOM_ANIMATEDCAMERA_MODIFYCAMERADATA");
 
 
 	ICharacter* pChar = sm_sharedState.m_cameraPlaying.GetCharacterYouAreRelativeTo();
@@ -273,7 +273,7 @@ void TCamComAnimatedCamera::ModifyCameraData(TCamData& modified, TControlInput& 
 
 
 
-	TTimerManager::PopTimer(__FILE__, __LINE__);
+	GCORE_POP_TIMER();
 }
 
 void TCamComAnimatedCamera::Play(const TCameraPlaying& newCam) // FUNCTION: SHH 0x10470950 // FUNCTION: SHH360 0x824c3d70

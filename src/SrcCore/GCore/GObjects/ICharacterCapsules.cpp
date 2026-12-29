@@ -6,7 +6,7 @@
 #include "../../../Slayer/StdGlobal/StdGlobalMeshProperties.h"
 #include "../../GScriptCore/ScriptCharacter.h"
 #include "../../GHavokPhysics/HavokRigidBody.h"
-#include "StdTimer.h"
+#include "../GCoreTimers.h"
 #include "../../../Slayer/StdGlobal/StdGlobalParams.h"
 #include "ICharacter.h"
 #include "GameCharState.h"
@@ -271,12 +271,12 @@ void ICharacterCapsules::UnGhost() // FUNCTION: SHH 0x1055fff0 // FUNCTION: SHH3
 }
 
 
-void ICharacterCapsules::Tick(const TGTickParams& params) // FUNCTION: SHH 0x10560090 // STUB: SHH360 0x82569370
+void ICharacterCapsules::Tick(const TGTickParams& params) // FUNCTION: SHH 0x10560090 // FUNCTION: SHH360 0x82569370
 {
 	if (m_pOwner->IsHordeManaged()) return;
 	if (m_pOwner->m_sleepData.Asleep()) return;
 	if (m_pOwner->m_bTickDisabledViaCinematics) return;
-	TTimerManager::PushTimer(__FILE__, __LINE__, "ICharacterCapsules");
+	GCORE_PUSH_TIMER("ICharacterCapsules");
 	UpdateCapsules(params, true);
 
 	TMatrix4 world;
@@ -286,7 +286,7 @@ void ICharacterCapsules::Tick(const TGTickParams& params) // FUNCTION: SHH 0x105
 	TDebugDrawOptions drawOptions;
 
 	Render_Debug(drawOptions);
-	TTimerManager::PopTimer(__FILE__, __LINE__);
+	GCORE_POP_TIMER();
 }
 
 

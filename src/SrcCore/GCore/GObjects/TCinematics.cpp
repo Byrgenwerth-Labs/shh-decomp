@@ -52,7 +52,7 @@ void TCinematics::SetInitialParentPosition(const TVector& vPosition) // FUNCTION
 	m_aCineEventData.m_tmLastParent.Identity();
 }
 
-void TCinematics::GatherSequences(TSequenceUsageTracker* pSequences) // FUNCTION: SHH 0x107b1030 // STUB: SHH360 0x826f6e10
+void TCinematics::GatherSequences(TSequenceUsageTracker* pSequences) // FUNCTION: SHH 0x107b1030 // FUNCTION: SHH360 0x826f6e10
 {
 	TCinematicList& list = GetCinematicList();
 	for (int i = 0; i < list.Length(); ++i)
@@ -137,7 +137,7 @@ void TCinematics::Mtx_GetRelativePosition(float Time, TVector& Position) // FUNC
 
 
 
-int TCinematics::NewCinematic(const char* pszName) // FUNCTION: SHH 0x107b1470 // STUB: SHH360 0x826f6320
+int TCinematics::NewCinematic(const char* pszName) // FUNCTION: SHH 0x107b1470 // FUNCTION: SHH360 0x826f6320
 {
 	TCinematic* pCinematic = new TCinematic;
 
@@ -168,7 +168,7 @@ int TCinematics::NewCinematic(const char* pszName) // FUNCTION: SHH 0x107b1470 /
 }
 
 
-int TCinematics::NewCinematic(TKeyframe* pKeyframe) // FUNCTION: SHH 0x107b1750 // STUB: SHH360 0x826f6540
+int TCinematics::NewCinematic(TKeyframe* pKeyframe) // FUNCTION: SHH 0x107b1750 // FUNCTION: SHH360 0x826f6540
 {
 	int nReturn = NewCinematic(*pKeyframe->m_strName);
 	TCinematic* pCinematic = GetCinematic(nReturn);
@@ -423,7 +423,7 @@ TAnimPreviewData& TCinematics::GetAnimPreviewData() // FUNCTION: SHH 0x107b23a0 
 	return m_aAnimPreviewData;
 }
 
-void TCinematics::GetEvents(float fTimeBegin, float fTimeEnd, TArray<TCine_Event*>& aEventPtrList, int nType) // FUNCTION: SHH 0x107b23c0 // STUB: SHH360 0x826f7520
+void TCinematics::GetEvents(float fTimeBegin, float fTimeEnd, TArray<TCine_Event*>& aEventPtrList, int nType) // FUNCTION: SHH 0x107b23c0 // FUNCTION: SHH360 0x826f7520
 {
 	aEventPtrList.Clear();
 
@@ -450,7 +450,7 @@ void TCinematics::GetEvents(float fTimeBegin, float fTimeEnd, TArray<TCine_Event
 		}
 	}
 }
-void TCinematics::Dump() // FUNCTION: SHH 0x107b2550 // STUB: SHH360 0x826f52b0
+void TCinematics::Dump() // FUNCTION: SHH 0x107b2550 // FUNCTION: SHH360 0x826f52b0
 {
 	Log(TString("*** Cinematics for '%s' ***", m_aCineEventData.m_pObject->m_instanceName.ToCharPtr()));
 

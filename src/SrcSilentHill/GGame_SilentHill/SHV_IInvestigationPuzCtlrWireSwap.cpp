@@ -665,7 +665,7 @@ void IInvestigationPuzzle_WireSwap::ResetCurrentToUpperConnector() // FUNCTION: 
 
 
 
-void IInvestigationPuzzle_WireSwap::Tick(const TGTickParams& params) // FUNCTION: SHH 0x10e8f250 // STUB: SHH360 0x82b74b28
+void IInvestigationPuzzle_WireSwap::Tick(const TGTickParams& params) // FUNCTION: SHH 0x10e8f250 // FUNCTION: SHH360 0x82b74b28
 {
 	DisplayActions();
 	if (m_eMoveState == MOVE_STATE_DISPLAY_INVITE)
@@ -1035,7 +1035,7 @@ void TXMLWirePuzzleOnOffData::Clear() // FUNCTION: SHH 0x10e90ef0 // Open. Origi
 	}
 }
 
-void TXMLWireSwapPuzzleControllerData::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10e90f90 // STUB: SHH360 0x82b7a378
+void TXMLWireSwapPuzzleControllerData::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10e90f90 // FUNCTION: SHH360 0x82b7a378
 {
 	TXMLPuzzleControllerData::XML_Serialize(f);
 	f.XML_ElementList("MeshData", meshData);
@@ -1521,9 +1521,13 @@ void TXMLWireSwapPuzzleControllerData::HighlightActiveConnector(float fElapsed, 
 	}
 }
 
-TXMLWireSwapPuzzleControllerData::TXMLWireSwapPuzzleControllerData() // FUNCTION: SHH 0x10e96650 // STUB: SHH360 0x82b75368
+TXMLWireSwapPuzzleControllerData::TXMLWireSwapPuzzleControllerData() // FUNCTION: SHH 0x10e96650 // FUNCTION: SHH360 0x82b75368
+#ifdef _XBOX
+	: m_highlightColor(1.0f, 1.0f, 1.0f, 1.0f)
+#else
 	: m_meshFadeTime(0.0f)
 	, m_highlightColor(1.0f, 1.0f, 1.0f, 1.0f)
+#endif
 	, m_wireAttachSound("")
 	, m_wireSwapSound("")
 	, m_lightOnSound("")
@@ -1531,17 +1535,21 @@ TXMLWireSwapPuzzleControllerData::TXMLWireSwapPuzzleControllerData() // FUNCTION
 	, m_powerFailSound("")
 	, m_SwitchOnSound("")
 	, m_SwitchOffSound("")
+#ifndef _XBOX
 	, unk344(false)
+#endif
 	, m_nSwitchState(SWITCH_START_OFF)
 	, m_pSwithFPRef(0)
 	, m_fSwitchtimer(0.0f)
+#ifndef _XBOX
 	, m_fTotalSwitchTime(0.0f)
+#endif
 	, m_fSwitchOnTime(1.9f)
 	, m_lightClickCounter(0)
 {
 }
 
-TXMLWireSwapPuzzleControllerData::~TXMLWireSwapPuzzleControllerData() // FUNCTION: SHH 0x10e92f20 // STUB: SHH360 0x82b75720
+TXMLWireSwapPuzzleControllerData::~TXMLWireSwapPuzzleControllerData() // FUNCTION: SHH 0x10e92f20 // FUNCTION: SHH360 0x82b75720
 {
 	if (TGO::RunningEditor())
 		return;
@@ -1563,7 +1571,7 @@ TXMLWireSwapPuzzleControllerData::~TXMLWireSwapPuzzleControllerData() // FUNCTIO
 	Clear();
 }
 
-void TXMLWireSwapPuzzleControllerData::HighlightSwitch(float elapsed, bool bHighlight) // FUNCTION: SHH 0x10e93540 // STUB: SHH360 0x82b71808
+void TXMLWireSwapPuzzleControllerData::HighlightSwitch(float elapsed, bool bHighlight) // FUNCTION: SHH 0x10e93540 // FUNCTION: SHH360 0x82b71808
 {
 	TGMMesh* pMesh = 0;
 	int solutionCount;
@@ -1596,18 +1604,26 @@ void TXMLWireSwapPuzzleControllerData::HighlightSwitch(float elapsed, bool bHigh
 		}
 		break;
 	case SWITCH_TURN_OFF:
+#ifndef _XBOX
 		{
 			TWireSwapMessageTestSolution msg;
 			m_pSwithFPRef->GetFocusPoint()->GetState()->PuzzleControllerMessage(&msg);
 			unk344 = msg.unk4;
 		}
 		if (!unk344)
+#endif
 		{
 			if (m_SndSwitchOff.IsValid())
 			{
 				m_SndSwitchOff.Set3DPosition(m_pSwithFPRef->GetFocusPoint()->Mtx_GetWorld());
 				m_SndSwitchOff.Play();
 			}
+#ifdef _XBOX
+			{
+				TWireSwapMessageTestSolution message;
+				m_pSwithFPRef->GetFocusPoint()->GetState()->PuzzleControllerMessage(&message);
+			}
+#endif
 			if (m_Switch.m_pOnMesh)
 				m_Switch.m_pOnMesh->RemoveFromDefaultWorldRenderList();
 			pMesh = m_Switch.m_pOffMesh;
@@ -1623,7 +1639,11 @@ void TXMLWireSwapPuzzleControllerData::HighlightSwitch(float elapsed, bool bHigh
 			m_SndSwitchOn.Play();
 		}
 		solutionCount = GetSolutionCount();
+#ifdef _XBOX
+		m_fTotalSwitchTime = (m_fSwitchOnTime / 5.0f) * (float)(solutionCount + 1);
+#else
 		m_fTotalSwitchTime = (m_fSwitchOnTime / 5.0) * (float)(solutionCount + 1);
+#endif
 		if (m_Switch.m_pOffMesh)
 			m_Switch.m_pOffMesh->RemoveFromDefaultWorldRenderList();
 		pMesh = m_Switch.m_pOnMesh;
@@ -1633,11 +1653,16 @@ void TXMLWireSwapPuzzleControllerData::HighlightSwitch(float elapsed, bool bHigh
 		break;
 	}
 
+// The prototype assumes a mesh was selected when highlighting the switch.
+#ifdef _XBOX
+	if (bHighlight)
+#else
 	if (bHighlight && pMesh)
+#endif
 		pMesh->m_pModel->VisualHint_Tint(1.0f, m_highlightColor, TRGBA(0.0f, 0.0f, 0.0f, 0.0f), false);
 }
 
-void TXMLWireSwapPuzzleControllerData::HighlightLights() // FUNCTION: SHH 0x10e939c0 // STUB: SHH360 0x82b70498
+void TXMLWireSwapPuzzleControllerData::HighlightLights() // FUNCTION: SHH 0x10e939c0 // FUNCTION: SHH360 0x82b70498
 {
 	TGMMesh* pMesh = 0;
 	int nSolutions = GetSolutionCount();
@@ -1656,11 +1681,13 @@ void TXMLWireSwapPuzzleControllerData::HighlightLights() // FUNCTION: SHH 0x10e9
 			if (pMesh && pMesh->m_pModel.IsPtrValid())
 				pMesh->AddToDefaultWorldRenderList(0);
 			break;
+#ifndef _XBOX
 		case SWITCH_OFF:
 			if (!unk344)
 				break;
 			nSolutions = nLights;
 			lightLimit = (float)nLights;
+#endif
 		case SWITCH_ON:
 			if (i < nSolutions && (float)i <= lightLimit)
 			{
@@ -1682,7 +1709,9 @@ void TXMLWireSwapPuzzleControllerData::HighlightLights() // FUNCTION: SHH 0x10e9
 			}
 			break;
 		case SWITCH_TURN_OFF:
+#ifndef _XBOX
 			if (!unk344)
+#endif
 			{
 				if (m_Lights[idx].m_pOnMesh)
 					m_Lights[idx].m_pOnMesh->RemoveFromDefaultWorldRenderList();

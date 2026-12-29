@@ -32,7 +32,9 @@ struct IDynamicMesh : public IMesh /* +0x0 */ {
 private:
 	TString m_collisionSoundEntry; /* +0x390 */
 	float m_fLastImpactStimulus; /* +0x394 */
+#ifndef _XBOX
 	float m_fDeactivateTimer; /* PC only, +0x398 */
+#endif
 	bool m_bStartRagdoll; /* +0x39C */
 	TArray<IInstancePtr<IRagdollAttachment> > m_dAttachmentPoints; /* +0x3A0 */
 }; // sizeof 0x3C0

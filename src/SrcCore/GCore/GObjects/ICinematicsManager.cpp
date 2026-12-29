@@ -450,7 +450,7 @@ bool ICinematicsManager::GetCutsceneList(TArray<ICutscene *>& dCutscene) // FUNC
 
 
 
-void ICinematicsManager::_LogEvent(TCine_Event* pEvent, const TCineElapse* pElapse) // FUNCTION: SHH 0x10759f20 // STUB: SHH360 0x826c4190
+void ICinematicsManager::_LogEvent(TCine_Event* pEvent, const TCineElapse* pElapse) // FUNCTION: SHH 0x10759f20 // FUNCTION: SHH360 0x826c4190
 {
 	if (IStandard->base.pIF->pStaticParams && pEvent)
 

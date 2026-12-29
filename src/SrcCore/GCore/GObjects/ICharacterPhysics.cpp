@@ -334,7 +334,7 @@ void ICharacter::EnablePhysicsDebugMode(bool enable) // FUNCTION: SHH 0x105670a0
 
 }
 
-void ICharacter::Event_ProcessProxyConstraints(const hkArray<hkpRootCdPoint>& manifold, hkpSimplexSolverInput& input) // FUNCTION: SHH 0x10567130 // STUB: SHH360 0x8256d820
+void ICharacter::Event_ProcessProxyConstraints(const hkArray<hkpRootCdPoint>& manifold, hkpSimplexSolverInput& input) // FUNCTION: SHH 0x10567130 // FUNCTION: SHH360 0x8256d820
 {
 	m_physics.m_allowStepUp = false;
 	m_physics.m_blockedByWall = false;
@@ -2562,7 +2562,7 @@ void ICharacter::SetRigidBodiesKeyframed(bool Keyframed) // FUNCTION: SHH 0x1057
 
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x10573200 ??0TEventParams_Bump@@QAE@ABU0@@Z // FUNCTION: SHH360 0x8256b618
-// FUNCTION: SHH 0x10573310 ??4hkpSurfaceConstraintInfo@@QAEAAU0@ABU0@@Z // STUB: SHH360 0x82569c28
+// FUNCTION: SHH 0x10573310 ??4hkpSurfaceConstraintInfo@@QAEAAU0@ABU0@@Z // FUNCTION: SHH360 0x82569c28
 // FUNCTION: SHH 0x10573520 ??_GTBoundShapeSetupData@physics@@UAEPAXI@Z // FUNCTION: SHH360 0x82569520
 // FUNCTION: SHH 0x105736d0 ??_ETBoundSphereSetupData@physics@@UAEPAXI@Z // FUNCTION: SHH360 0x8256a690
 // FUNCTION: SHH 0x10573a10 ??1TBoundSphereSetupData@physics@@UAE@XZ // FUNCTION: SHH360 0x82569a28

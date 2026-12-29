@@ -4132,7 +4132,7 @@ void char_script_BaseCharacter::Death_SetAnim() // FUNCTION: SHH 0x10ad3ba0 // F
 
 
 
-void char_script_BaseCharacter::Death_UpdateState() // FUNCTION: SHH 0x10ad3c60 // STUB: SHH360 0x82dd3810
+void char_script_BaseCharacter::Death_UpdateState() // FUNCTION: SHH 0x10ad3c60 // FUNCTION: SHH360 0x82dd3810
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_BaseCharacter);
 	if (c.Grapple_Target() != 0)
@@ -4162,13 +4162,13 @@ void char_script_BaseCharacter::Death_UpdateState() // FUNCTION: SHH 0x10ad3c60 
 		{
 			c.Hud_TriggerDeathScreen();
 			c.bTriggeredDeathScreen = true;
+#ifndef _XBOX
 			char_script_Alex* pAlex = (char_script_Alex*)c.GetScriptCharacter(c.Get_PlayerID());
 			if (pAlex)
 				pAlex->SetPlayerDied();
+#endif
 		}
 	}
-
-
 
 
 

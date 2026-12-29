@@ -18,7 +18,7 @@
 		return p; \
 	}
 #include "ICharacter.h"
-#include "StdTimer.h"
+#include "../GCoreTimers.h"
 #include "StdTime.h"
 #include "../../../Slayer/StdGlobal/EGInterface.h"
 #include "../../../Slayer/StdGlobal/StdGlobalResource.h"
@@ -199,9 +199,9 @@ void TCinEventManager::InitInLevel() // FUNCTION: SHH 0x10742e30 // FUNCTION: SH
 
 
 
-void TCinEventManager::Tick(float elapsed) // FUNCTION: SHH 0x10742e50 // STUB: SHH360 0x826b5288
+void TCinEventManager::Tick(float elapsed) // FUNCTION: SHH 0x10742e50 // FUNCTION: SHH360 0x826b5288
 {
-	TTimerManager::PushTimer(__FILE__, __LINE__, "CinEventManager");
+	GCORE_PUSH_TIMER("CinEventManager");
 	m_elapsed += elapsed;
 
 
@@ -211,7 +211,7 @@ void TCinEventManager::Tick(float elapsed) // FUNCTION: SHH 0x10742e50 // STUB: 
 
 
 	m_lastTick = tick;
-	TTimerManager::PopTimer(__FILE__, __LINE__);
+	GCORE_POP_TIMER();
 }
 
 

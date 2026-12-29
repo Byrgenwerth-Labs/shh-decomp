@@ -243,7 +243,7 @@ void TSilentHillPersistentDataManager::SerializeSettings(TArchive& archive) // F
 	}
 }
 
-void TSilentHillPersistentDataManager::SerializeRelevantParams(TArchive& archive) // FUNCTION: SHH 0x10e2fd50 // STUB: SHH360 0x82b2c9c0
+void TSilentHillPersistentDataManager::SerializeRelevantParams(TArchive& archive) // FUNCTION: SHH 0x10e2fd50 // FUNCTION: SHH360 0x82b2c9c0
 {
 
 
@@ -265,7 +265,7 @@ void TSilentHillPersistentDataManager::SerializeRelevantParams(TArchive& archive
 	archive << ISilentHillRadio::s_bToggledOn;
 	archive << TFlashlight::m_bOn;
 	archive << IAlex::m_sCostumeIndex;
-
+#ifndef _XBOX
 	IAlex* pAlex = rtti_cast<IAlex>(TGO::GetPlayer());
 	ASSERT(pAlex);
 
@@ -297,7 +297,7 @@ void TSilentHillPersistentDataManager::SerializeRelevantParams(TArchive& archive
 		pAlex->unk237B = false;
 		TFlashlight::m_bOn = false;
 	}
-
+#endif
 	Sessions::TSilentHillLoadSaveInterface::Serialize(archive);
 
 	archive << IStandard->base.pIF->pStaticParams->playerHealth;
@@ -320,18 +320,18 @@ void TSilentHillPersistentDataManager::SerializeRelevantParams(TArchive& archive
 	archive << versionMinor;
 	archive << versionMajor;
 
+#ifdef _XBOX
+	if (versionMajor != IStandard->base.pIF->pStaticParams->version_major)
+		Abort(TErrorString("Save game build version doesn't match current build version.  Delete your old save game file."));
+	if (versionMinor != IStandard->base.pIF->pStaticParams->version_minor)
+		Abort(TErrorString("Save game build version doesn't match current build version.  Delete your old save game file."));
+#else
 	if (versionMajor != IStandard->base.pIF->pStaticParams->version_major)
 		Abort(TErrorString("Save game build version (%d.%d) doesn't match current build version (%d.%d).  Delete your old save game file.", versionMajor, versionMinor, IStandard->base.pIF->pStaticParams->version_major, IStandard->base.pIF->pStaticParams->version_minor));
 	if (versionMinor != IStandard->base.pIF->pStaticParams->version_minor)
 		Abort(TErrorString("Save game build version (%d.%d) doesn't match current build version (%d.%d).  Delete your old save game file.", versionMajor, versionMinor, IStandard->base.pIF->pStaticParams->version_major, IStandard->base.pIF->pStaticParams->version_minor));
+#endif
 }
-
-
-
-
-
-
-
 
 
 

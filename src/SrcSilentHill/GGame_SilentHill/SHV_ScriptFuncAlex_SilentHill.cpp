@@ -511,6 +511,7 @@ bool char_script_Alex::IsUsingTertiaryModel() // FUNCTION: SHH 0x10de6b50 // FUN
 	return m_pAlex->IsUsingTertiaryModel();
 }
 
+#ifndef _XBOX
 bool char_script_Alex::IsRadioVisible() // FUNCTION: SHH 0x10de6b80
 {
 	return m_pAlex->unk2379 || m_pAlex->unk237A;
@@ -525,6 +526,7 @@ void char_script_Alex::SetPlayerDied() // FUNCTION: SHH 0x10de6c20
 {
 	m_pAlex->unk237C = true;
 }
+#endif
 
 // FUNCTION: SHH 0x10de70f0 ??$rtti_cast@UTCamComInvestigation@@@@YAPAUTCamComInvestigation@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x82af9ee8
 template TCamComInvestigation* rtti_cast<TCamComInvestigation>(TRTTI*);

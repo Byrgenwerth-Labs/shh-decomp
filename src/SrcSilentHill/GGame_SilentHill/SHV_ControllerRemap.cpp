@@ -254,7 +254,6 @@ void ISilentHillControllerRemapManager::UpdateManager() // FUNCTION: SHH 0x10e20
 			m_dBindingList[i].GetCurrentObject(),
 			m_dBindingList[i].GetPreviousBinding(),
 			m_dBindingList[i].GetCurrentBinding());
-
 #ifndef _XBOX
 		if (m_dBindingList[i].GetStream() == 1)
 		{
@@ -268,7 +267,6 @@ void ISilentHillControllerRemapManager::UpdateManager() // FUNCTION: SHH 0x10e20
 #endif
 	}
 }
-
 void ISilentHillControllerRemapManager::RemapCommand(unsigned char stream, unsigned char command, unsigned char device,
 	unsigned char deviceID, unsigned char object, unsigned char binding) // FUNCTION: SHH 0x10e205f0
 {

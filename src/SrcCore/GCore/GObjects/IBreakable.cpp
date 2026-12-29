@@ -73,7 +73,7 @@ IBreakable::IBreakable() // FUNCTION: SHH 0x10352f80 // FUNCTION: SHH360 0x82414
 	mesh.m_file.SetPath("");
 }
 
-IBreakable::~IBreakable() // FUNCTION: SHH 0x10353140 // STUB: SHH360 0x82413ec8
+IBreakable::~IBreakable() // FUNCTION: SHH 0x10353140 // FUNCTION: SHH360 0x82413ec8
 {
 }
 

@@ -288,7 +288,7 @@ void _UI::TUICombatWheelScript::Activate() // FUNCTION: SHH 0x10d86500 // FUNCTI
 	TurnOnWheel(true);
 }
 
-bool _UI::TUICombatWheelScript::ShouldWheelTick() const // FUNCTION: SHH 0x10d86520 // STUB: SHH360 0x82ac03e0
+bool _UI::TUICombatWheelScript::ShouldWheelTick() const // FUNCTION: SHH 0x10d86520 // FUNCTION: SHH360 0x82ac03e0
 {
 	if (!GetSilentHillScriptInterface()->IsHUDActive())
 		return false;

@@ -14,7 +14,7 @@
 #include "StdSequenceOptimizers.hpp"
 #include "StdSimple.h"
 #include "../../../Slayer/StdGlobal/EGInterface.h"
-#include "StdTimer.h"
+#include "../GCoreTimers.h"
 #include "TCine_EventsDef.h"
 struct TProperty;
 struct TGMMeshSpec;
@@ -427,8 +427,8 @@ void TInstanceManager::OnMapUnload() // FUNCTION: SHH 0x10311a10 // STUB: SHH360
 }
 
 
-void TInstanceManager::RemoveNonPersistentData() { // FUNCTION: SHH 0x10311b10 // STUB: SHH360 0x823e0f90
-	TTimerManager::PushTimer(__FILE__, __LINE__, "ReleaseMemory");
+void TInstanceManager::RemoveNonPersistentData() { // FUNCTION: SHH 0x10311b10 // FUNCTION: SHH360 0x823e0f90
+	GCORE_PUSH_TIMER("ReleaseMemory");
 	Mem_PushCategory("InstanceManager", MEMORYGROUP_PROGRAMMING);
 
 
@@ -446,7 +446,7 @@ void TInstanceManager::RemoveNonPersistentData() { // FUNCTION: SHH 0x10311b10 /
 
 
 	Mem_PopCategory("InstanceManager");
-	TTimerManager::PopTimer(__FILE__, __LINE__);
+	GCORE_POP_TIMER();
 }
 
 

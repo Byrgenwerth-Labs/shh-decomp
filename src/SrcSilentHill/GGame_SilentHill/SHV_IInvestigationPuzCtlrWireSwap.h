@@ -86,7 +86,9 @@ struct TWireSwapMessageUnhideWire : public TPuzzleControllerMessage /* +0x0 */ {
 
 struct TWireSwapMessageTestSolution : public TPuzzleControllerMessage /* +0x0 */ {
 	RTTI_DECLARE_NO_ID(TWireSwapMessageTestSolution, TPuzzleControllerMessage) // shv_iinvestigationpuzctlrwireswap.h:289
+#ifndef _XBOX
 	bool unk4; /* +0x004 */
+#endif
 }; // sizeof 0x4
 
 struct TWireSwapMessageActionOver : public TPuzzleControllerMessage /* +0x0 */ {
@@ -126,7 +128,9 @@ struct TXMLWireSwapPuzzleControllerData : public TXMLPuzzleControllerData
 	GSound m_SndPowerFail;
 	GSound m_SndSwitchOn;
 	GSound m_SndSwitchOff;
+#ifndef _XBOX
 	bool unk344; // PC only: the TWireSwapMessageTestSolution result, read by HighlightSwitch and HighlightLights
+#endif
 	ESWITCHSTATE m_nSwitchState;
 	TXMLFocusPointref* m_pSwithFPRef;
 	float m_fSwitchtimer;

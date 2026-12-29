@@ -65,10 +65,13 @@ void IAlex::RenderSetup(const TGTickParams& params) // FUNCTION: SHH 0x10ccc790 
 #include "../../SrcCore/GCore/GObjects/IMessenger.h"
 int IAlex::m_sCostumeIndex = 0; // GLOBAL: SHH 0x11de6480
 #include "../../Slayer/Engine/eGraphics/Geometry/rndModel.h"
-IAlex::IAlex() // FUNCTION: SHH 0x10cc90d0 // STUB: SHH360 0x82a38630
+IAlex::IAlex() // FUNCTION: SHH 0x10cc90d0 // FUNCTION: SHH360 0x82a38630
 	: m_bSecondaryModelSet(false), m_bTertiaryModelSet(false), m_pInvestigationBound(0), m_pModelMemoryPool(0), m_bArtistFlashlightMode(false),
 	  m_additionalHeadPitchDeg(0.0f), m_additionalHeadPitchDegOrig(0.0f), m_additionalHeadYawDeg(0.0f), m_additionalHeadYawDegOrig(0.0f),
-	  m_additionalHeadCountdown(0.0f), m_additionalHeadCountdownOrig(0.0f), unk2378(false), unk2379(false), unk237A(false), unk237B(false), unk237C(false)
+	  m_additionalHeadCountdown(0.0f), m_additionalHeadCountdownOrig(0.0f)
+#ifndef _XBOX
+	  , unk2378(false), unk2379(false), unk237A(false), unk237B(false), unk237C(false)
+#endif
 {
 	pBaseInformation = &Info_Alex;
 	m_UseHiResShadows = true;
@@ -151,7 +154,7 @@ void IAlex::PreCache() // FUNCTION: SHH 0x10cc94d0 // STUB: SHH360 0x82a3ac00
 #include "../../SrcCore/GCore/GObjects/CharacterInventory.h"
 #include "../../SrcCore/GScriptCore/ScriptCharacter.h"
 
-bool IAlex::Init() // FUNCTION: SHH 0x10cc96d0 // STUB: SHH360 0x82a38a40
+bool IAlex::Init() // FUNCTION: SHH 0x10cc96d0 // FUNCTION: SHH360 0x82a38a40
 {
 	if (!ICharacterSilentHill::Init())
 		return false;
@@ -424,9 +427,6 @@ void IAlex::InitInLevel() // FUNCTION: SHH 0x10cc9da0 // STUB: SHH360 0x82a3ada0
 
 
 
-
-
-
 	LoadCostume();
 
 	ReplaceModelWithCostume();
@@ -577,12 +577,14 @@ void IAlex::InitInLevel() // FUNCTION: SHH 0x10cc9da0 // STUB: SHH360 0x82a3ada0
 	m_headtrackmgr.GetTargetSelector().Reset();
 	AddLightEffectToFlashlight();
 	m_LightFlashlight.InitInLevel();
+#ifndef _XBOX
 	if (StrIStr(*mapName, "M15"))
 		static_cast<ICharacterVariationManager*>(ICharacterVariationManager::GetSingleton())->TurnPartOff(this, TIDStringLiteral("FlashLight:FlashLight"));
 	else if (unk2379 || unk237B)
 		static_cast<ICharacterVariationManager*>(ICharacterVariationManager::GetSingleton())->TurnPartOn(this, TIDStringLiteral("FlashLight:FlashLight"));
 	if (unk2379 || unk237A)
 		static_cast<ICharacterVariationManager*>(ICharacterVariationManager::GetSingleton())->TurnPartOn(this, TIDStringLiteral("WalkieTalkie_01:polySurface8"));
+#endif
 
 	if (m_pMesh && m_pMesh->m_pModel.IsPtrValid())
 		m_pMesh->m_pModel->AddToRenderList(TRndScene::GetDefaultWorldListID(), 0);
@@ -591,6 +593,7 @@ void IAlex::InitInLevel() // FUNCTION: SHH 0x10cc9da0 // STUB: SHH360 0x82a3ada0
 	if (savedPlayerHealth)
 		m_health.current = (float)savedPlayerHealth;
 
+#ifndef _XBOX
 	if (unk237C)
 	{
 		if (IStandard->base.pIF->pDynamicParams->nDifficultyLevel == 0 && m_health.current < 50.0)
@@ -601,12 +604,9 @@ void IAlex::InitInLevel() // FUNCTION: SHH 0x10cc9da0 // STUB: SHH360 0x82a3ada0
 	unk237C = false;
 
 	IWoundManager* pWoundManager = static_cast<IWoundManager*>(IWoundManager::GetSingleton());
-#ifdef _XBOX
-	pWoundManager->ResetCharacterWounds(this);
-#else
 	pWoundManager->ResetCharacterWounds(this, false);
-#endif
 	unk2378 = true;
+#endif
 }
 
 

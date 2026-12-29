@@ -29,7 +29,7 @@ struct TTriggerGroup {
 }; // sizeof 0x24
 
 struct ITrigger : public IEntity /* +0x0 */ {
-	INSTANCE_DECLARE(ITrigger, IEntity, false) // FUNCTION: SHH 0x1035bcf0 // STUB: SHH360 0x823ed1e0
+	INSTANCE_DECLARE(ITrigger, IEntity, false) // FUNCTION: SHH 0x1035bcf0 // FUNCTION: SHH360 0x823ed1e0
 	TArray<IInstancePtr<IObject> > dTriggerInstance; /* +0x220 */
 	TArray<IInstancePtr<IObject> >* m_pTriggerList; /* +0x240 */
 	bool m_triggerOnlyOnce; /* +0x244 */
@@ -38,8 +38,8 @@ struct ITrigger : public IEntity /* +0x0 */ {
 	unsigned int m_TriggerAction; /* +0x24C */
 	float m_MaxInterval; /* +0x250 */
 	float m_MinInterval; /* +0x254 */
-	virtual void HasBeenTriggered() {} // FUNCTION: SHH 0x1035bb30 // STUB: SHH360 0x823eccb0
-	virtual void HasBeenUnTriggered() {} // FUNCTION: SHH 0x1035bb40 // STUB: SHH360 0x823eccb8
+	virtual void HasBeenTriggered() {} // FUNCTION: SHH 0x1035bb30 // FUNCTION: SHH360 0x823eccb0
+	virtual void HasBeenUnTriggered() {} // FUNCTION: SHH 0x1035bb40 // FUNCTION: SHH360 0x823eccb8
 	virtual void Trigger(); // override, itrigger.cpp:558
 	virtual void UnTrigger(); // override, itrigger.cpp:591
 	void SlayEd_Trigger(); // itrigger.cpp:664
@@ -54,7 +54,7 @@ struct ITrigger : public IEntity /* +0x0 */ {
 	virtual void Prop_Serialize(); // override, itrigger.cpp:142
 	virtual bool ShouldObjectRespondToTrigger(); // vtbl slot 132, itrigger.cpp:501
 	virtual bool CanObjectCauseTrigger(IObject* pObject); // vtbl slot 133, itrigger.cpp:520
-	virtual const TTriggerGroup& TriggeredBy() const { return m_triggeredBy; } // FUNCTION: SHH 0x1035bb60 // STUB: SHH360 0x823eccc0
+	virtual const TTriggerGroup& TriggeredBy() const { return m_triggeredBy; } // FUNCTION: SHH 0x1035bb60 // FUNCTION: SHH360 0x823eccc0
 	virtual bool CanTrigger(bool calledFromNetCode) const; // vtbl slot 135, itrigger.cpp:543
 	void __cdecl NetTrigger(RPCParameters* rpcParms); // itrigger.cpp:551
 	virtual void WaitTriggerDelayEnded() {} // vtbl slot 136, itrigger.h:129

@@ -41,7 +41,7 @@ void TCineList::RemoveAllEvents() // FUNCTION: SHH 0x107a2aa0 // FUNCTION: SHH36
 	m_iLastAccess = iterator();
 }
 
-void TCineList::UpdateRefLinks(THash<unsigned char *>& aRefLinkHash, unsigned int nRefType) // FUNCTION: SHH 0x107a2b20 // STUB: SHH360 0x826eb718
+void TCineList::UpdateRefLinks(THash<unsigned char *>& aRefLinkHash, unsigned int nRefType) // FUNCTION: SHH 0x107a2b20 // FUNCTION: SHH360 0x826eb718
 {
 	for (iterator i = Begin(); i != End(); ++i)
 	{
@@ -49,7 +49,7 @@ void TCineList::UpdateRefLinks(THash<unsigned char *>& aRefLinkHash, unsigned in
 	}
 }
 
-bool TCineList::IsRef(unsigned char* nRef, unsigned int nRefType) // FUNCTION: SHH 0x107a2ba0 // STUB: SHH360 0x826eb770
+bool TCineList::IsRef(unsigned char* nRef, unsigned int nRefType) // FUNCTION: SHH 0x107a2ba0 // FUNCTION: SHH360 0x826eb770
 {
 	bool bIsRef = false;
 
@@ -65,7 +65,7 @@ bool TCineList::IsRef(unsigned char* nRef, unsigned int nRefType) // FUNCTION: S
 	return bIsRef;
 }
 
-void TCineList::UpdateRef(unsigned char* nRefOld, unsigned char* nRefNew, unsigned int nRefType) // FUNCTION: SHH 0x107a2c30 // STUB: SHH360 0x826eb7e8
+void TCineList::UpdateRef(unsigned char* nRefOld, unsigned char* nRefNew, unsigned int nRefType) // FUNCTION: SHH 0x107a2c30 // FUNCTION: SHH360 0x826eb7e8
 {
 	for (iterator i = Begin(); i != End(); ++i)
 	{
@@ -73,7 +73,7 @@ void TCineList::UpdateRef(unsigned char* nRefOld, unsigned char* nRefNew, unsign
 	}
 }
 
-void TCineList::AccumulateRef(TArray<unsigned char *>& aRefArray, unsigned int nRefType) // FUNCTION: SHH 0x107a2cb0 // STUB: SHH360 0x826eb848
+void TCineList::AccumulateRef(TArray<unsigned char *>& aRefArray, unsigned int nRefType) // FUNCTION: SHH 0x107a2cb0 // FUNCTION: SHH360 0x826eb848
 {
 	for (iterator i = Begin(); i != End(); ++i)
 	{
@@ -87,7 +87,7 @@ void TCineList::SerializeEvent(TCine_Event* pEvent) // FUNCTION: SHH 0x107a2d30 
 }
 
 
-void TCineList::AddEvent(TCine_Event* pEvent) // FUNCTION: SHH 0x107a2d50 // STUB: SHH360 0x826eb8a0
+void TCineList::AddEvent(TCine_Event* pEvent) // FUNCTION: SHH 0x107a2d50 // FUNCTION: SHH360 0x826eb8a0
 {
 	TCine_Event* pEventPrev = TCine_Event::FindEvent(pEvent->GetID());
 	if (pEvent->GetID() <= 0 || (pEventPrev && pEventPrev != pEvent))
@@ -138,17 +138,17 @@ void TCineList::RemoveEvent(TCine_Event* pEvent, bool bDelete) // FUNCTION: SHH 
 
 
 
-float TCineList::GetFirstEventTime() const // FUNCTION: SHH 0x107a2f30 // STUB: SHH360 0x826eb980
+float TCineList::GetFirstEventTime() const // FUNCTION: SHH 0x107a2f30 // FUNCTION: SHH360 0x826eb980
 { return !IsEmpty() ? Front()->GetBeginTime() : FLT_MAX; }
 
 
 
-float TCineList::GetLastEventTime() const // FUNCTION: SHH 0x107a2f80 // STUB: SHH360 0x826eb9b0
+float TCineList::GetLastEventTime() const // FUNCTION: SHH 0x107a2f80 // FUNCTION: SHH360 0x826eb9b0
 { return !IsEmpty() ? Back()->GetEndTime() : 0.0f; }
 
 
 
-float TCineList::GetNextEventTime(float fTime) // FUNCTION: SHH 0x107a2fd0 // STUB: SHH360 0x826eb9e0
+float TCineList::GetNextEventTime(float fTime) // FUNCTION: SHH 0x107a2fd0 // FUNCTION: SHH360 0x826eb9e0
 {
 	float fNextTime = FLT_MAX;
 
@@ -171,7 +171,7 @@ float TCineList::GetNextEventTime(float fTime) // FUNCTION: SHH 0x107a2fd0 // ST
 }
 
 
-float TCineList::GetPrevEventTime(float fTime) // FUNCTION: SHH 0x107a30e0 // STUB: SHH360 0x826eba98
+float TCineList::GetPrevEventTime(float fTime) // FUNCTION: SHH 0x107a30e0 // FUNCTION: SHH360 0x826eba98
 {
 	float fPrevTime = -FLT_MAX;
 
@@ -194,7 +194,7 @@ float TCineList::GetPrevEventTime(float fTime) // FUNCTION: SHH 0x107a30e0 // ST
 }
 
 
-float TCineList::GetEventTimeFromIndex(unsigned int index) // FUNCTION: SHH 0x107a31f0 // STUB: SHH360 0x826ebb50
+float TCineList::GetEventTimeFromIndex(unsigned int index) // FUNCTION: SHH 0x107a31f0 // FUNCTION: SHH360 0x826ebb50
 {
 	int i = 0;
 	iterator iEvent = Begin();
@@ -211,7 +211,7 @@ float TCineList::GetEventTimeFromIndex(unsigned int index) // FUNCTION: SHH 0x10
 	return pEvent ? pEvent->m_fTime : 0.0f;
 }
 
-bool TCineList::UpdateEventList(TArray<TCine_Event *>& aEventList, float fTime) // FUNCTION: SHH 0x107a32a0 // STUB: SHH360 0x826f2088
+bool TCineList::UpdateEventList(TArray<TCine_Event *>& aEventList, float fTime) // FUNCTION: SHH 0x107a32a0 // FUNCTION: SHH360 0x826f2088
 {
 	bool bReturn = false;
 
@@ -234,7 +234,7 @@ bool TCineList::UpdateEventList(TArray<TCine_Event *>& aEventList, float fTime) 
 	return bReturn;
 }
 
-TCineList::iterator TCineList::FindEvent(TCine_Event* pEvent) // FUNCTION: SHH 0x107a33c0 // STUB: SHH360 0x826ebb98
+TCineList::iterator TCineList::FindEvent(TCine_Event* pEvent) // FUNCTION: SHH 0x107a33c0 // FUNCTION: SHH360 0x826ebb98
 {
 	iterator iReturn = Begin();
 	for (; iReturn != End(); ++iReturn)
@@ -248,7 +248,7 @@ TCineList::iterator TCineList::FindEvent(TCine_Event* pEvent) // FUNCTION: SHH 0
 
 	return iReturn;
 }
-TCineList::iterator TCineList::GetFirstEvent(float fTime) // FUNCTION: SHH 0x107a3450 // STUB: SHH360 0x826ebbd8
+TCineList::iterator TCineList::GetFirstEvent(float fTime) // FUNCTION: SHH 0x107a3450 // FUNCTION: SHH360 0x826ebbd8
 {
 	TCine_Event::AdjustTick(fTime, false);
 	fTime -= 0.001f;
@@ -269,7 +269,7 @@ TCineList::iterator TCineList::GetFirstEvent(float fTime) // FUNCTION: SHH 0x107
 	return m_iLastAccess;
 }
 
-TCineList::iterator TCineList::GetLastEvent(float fTime) // FUNCTION: SHH 0x107a3560 // STUB: SHH360 0x826ebc98
+TCineList::iterator TCineList::GetLastEvent(float fTime) // FUNCTION: SHH 0x107a3560 // FUNCTION: SHH360 0x826ebc98
 {
 	TCine_Event::AdjustTick(fTime, false);
 	fTime += 0.001f;
@@ -290,7 +290,7 @@ TCineList::iterator TCineList::GetLastEvent(float fTime) // FUNCTION: SHH 0x107a
 	return m_iLastAccess;
 }
 
-TCineList::iterator TCineList::GetFirstEventOfType(float fTime, int nType) // FUNCTION: SHH 0x107a3670 // STUB: SHH360 0x826ebd58
+TCineList::iterator TCineList::GetFirstEventOfType(float fTime, int nType) // FUNCTION: SHH 0x107a3670 // FUNCTION: SHH360 0x826ebd58
 {
 	iterator iEvent = GetLastEvent(fTime);
 
@@ -305,7 +305,7 @@ TCineList::iterator TCineList::GetFirstEventOfType(float fTime, int nType) // FU
 	return iEvent;
 }
 
-TCineList::iterator TCineList::GetLastEventOfType(float fTime, int nType) // FUNCTION: SHH 0x107a3700 // STUB: SHH360 0x826ebde8
+TCineList::iterator TCineList::GetLastEventOfType(float fTime, int nType) // FUNCTION: SHH 0x107a3700 // FUNCTION: SHH360 0x826ebde8
 {
 	iterator iEvent = GetLastEvent(fTime);
 
@@ -324,7 +324,7 @@ TCineList::iterator TCineList::GetLastEventOfType(float fTime, int nType) // FUN
 
 
 
-bool TCineInstantEventList::Elapse(TCineElapse& aCineElapse) // FUNCTION: SHH 0x107a3790 // STUB: SHH360 0x826ebe78
+bool TCineInstantEventList::Elapse(TCineElapse& aCineElapse) // FUNCTION: SHH 0x107a3790 // FUNCTION: SHH360 0x826ebe78
 {
 	bool bReturn = false;
 	if (aCineElapse.m_aElapseZone.m_fBeginTime <= aCineElapse.m_aElapseZone.m_fEndTime)
@@ -432,7 +432,7 @@ bool TCineAnimationTriggerList::Elapse(TCineElapse& aCineElapse) // FUNCTION: SH
 
 
 
-void TCineInterpolatedEventList::AddEvent(TCine_Event* pEvent) // FUNCTION: SHH 0x107a3c00 // STUB: SHH360 0x826ec228
+void TCineInterpolatedEventList::AddEvent(TCine_Event* pEvent) // FUNCTION: SHH 0x107a3c00 // FUNCTION: SHH360 0x826ec228
 {
 	if (IsValidType(pEvent->GetEventType()))
 	{
@@ -557,7 +557,7 @@ void TCinePositionList::RemoveEvent(TCine_Event* pEvent, bool bDelete) // FUNCTI
 	ResetSpline();
 }
 
-void TCinePositionList::Transform(TMatrix4x4& tm) // FUNCTION: SHH 0x107a42a0 // STUB: SHH360 0x826ec690
+void TCinePositionList::Transform(TMatrix4x4& tm) // FUNCTION: SHH 0x107a42a0 // FUNCTION: SHH360 0x826ec690
 {
 	for (iterator i = Begin(); i != End(); ++i)
 
@@ -772,7 +772,7 @@ void TCinePositionList::EnableSplineReset(bool bEnable) // FUNCTION: SHH 0x107a4
 
 
 
-TVector TCineOrientationList::GetRotation(float fTime) // FUNCTION: SHH 0x107a4d50 // STUB: SHH360 0x826ec7f0
+TVector TCineOrientationList::GetRotation(float fTime) // FUNCTION: SHH 0x107a4d50 // FUNCTION: SHH360 0x826ec7f0
 {
 	TVector vReturn(0.0f, 0.0f, 0.0f);
 	int nLength = Length();
@@ -799,7 +799,7 @@ TVector TCineOrientationList::GetRotation(float fTime) // FUNCTION: SHH 0x107a4d
 
 
 
-TVector TCineLocalRotationList::GetRotation(float fTime) // FUNCTION: SHH 0x107a4fa0 // STUB: SHH360 0x826ec998
+TVector TCineLocalRotationList::GetRotation(float fTime) // FUNCTION: SHH 0x107a4fa0 // FUNCTION: SHH360 0x826ec998
 {
 	TVector vReturn(0.0f, 0.0f, 0.0f);
 	int nLength = Length();
@@ -825,7 +825,7 @@ TVector TCineLocalRotationList::GetRotation(float fTime) // FUNCTION: SHH 0x107a
 
 
 
-TVector TCineScaleList::GetScale(float fTime) // FUNCTION: SHH 0x107a51f0 // STUB: SHH360 0x826ea980
+TVector TCineScaleList::GetScale(float fTime) // FUNCTION: SHH 0x107a51f0 // FUNCTION: SHH360 0x826ea980
 {
 	TVector vReturn(1.0f, 1.0f, 1.0f);
 	TEventInterp aEventInterp;
@@ -863,7 +863,7 @@ bool TCineFOVList::Elapse(TCineElapse& aCineElapse) // FUNCTION: SHH 0x107a5350 
 }
 
 
-float TCineFOVList::GetFOV(float fTime) // FUNCTION: SHH 0x107a53e0 // STUB: SHH360 0x826e8f38
+float TCineFOVList::GetFOV(float fTime) // FUNCTION: SHH 0x107a53e0 // FUNCTION: SHH360 0x826e8f38
 {
 	float fReturn = 45.0f;
 	TEventInterp aEventInterp;
@@ -871,18 +871,23 @@ float TCineFOVList::GetFOV(float fTime) // FUNCTION: SHH 0x107a53e0 // STUB: SHH
 	{
 		TCine_FOV* pFOVPrev = static_cast<TCine_FOV*>(aEventInterp.m_pInterpPrev);
 		TCine_FOV* pFOVNext = static_cast<TCine_FOV*>(aEventInterp.m_pInterpNext);
-
 		float fFOVPrev = pFOVPrev->GetFOV();
 		float fFOVNext = pFOVNext->GetFOV();
-
 		float fDefault = 45.0f;
-
+#ifdef _XBOX
+		if (0.0f == fFOVPrev)
+#else
 		if (0.0 == fFOVPrev)
+#endif
 		{
 			fFOVPrev = fDefault;
 		}
 
+#ifdef _XBOX
+		if (0.0f == fFOVNext)
+#else
 		if (0.0 == fFOVNext)
+#endif
 		{
 			fFOVNext = fDefault;
 		}
@@ -892,11 +897,6 @@ float TCineFOVList::GetFOV(float fTime) // FUNCTION: SHH 0x107a53e0 // STUB: SHH
 
 	return fReturn;
 }
-
-
-
-
-
 
 bool TCineTimeScaleList::Elapse(TCineElapse& aCineElapse) // FUNCTION: SHH 0x107a54d0 // FUNCTION: SHH360 0x826eab50
 {
@@ -915,7 +915,7 @@ bool TCineTimeScaleList::Elapse(TCineElapse& aCineElapse) // FUNCTION: SHH 0x107
 	return false;
 }
 
-float TCineTimeScaleList::GetTimeScale(float fTime) // FUNCTION: SHH 0x107a5580 // STUB: SHH360 0x826e8ff8
+float TCineTimeScaleList::GetTimeScale(float fTime) // FUNCTION: SHH 0x107a5580 // FUNCTION: SHH360 0x826e8ff8
 {
 	float fReturn = 1.0f;
 	TEventInterp aEventInterp;
@@ -938,7 +938,7 @@ float TCineTimeScaleList::GetTimeScale(float fTime) // FUNCTION: SHH 0x107a5580 
 
 
 
-float TCineAlphaList::GetAlpha(float fTime) // FUNCTION: SHH 0x107a5620 // STUB: SHH360 0x826e9090
+float TCineAlphaList::GetAlpha(float fTime) // FUNCTION: SHH 0x107a5620 // FUNCTION: SHH360 0x826e9090
 {
 	float fReturn = 1.0f;
 	TEventInterp aEventInterp;
@@ -981,7 +981,7 @@ bool TCineFadeList::Elapse(TCineElapse& aCineElapse) // FUNCTION: SHH 0x107a56c0
 
 
 
-void TCineFadeList::PausedTick() // FUNCTION: SHH 0x107a57b0 // STUB: SHH360 0x826eacf0
+void TCineFadeList::PausedTick() // FUNCTION: SHH 0x107a57b0 // FUNCTION: SHH360 0x826eacf0
 {
 	TRGBA fadeColor(0.0f, 0.0f, 0.0f, 0.0f);
 	TEventInterp eventInterp;
@@ -998,7 +998,7 @@ void TCineFadeList::PausedTick() // FUNCTION: SHH 0x107a57b0 // STUB: SHH360 0x8
 }
 
 
-TRGBA TCineFadeList::GetFade(float fTime) // FUNCTION: SHH 0x107a5880 // STUB: SHH360 0x826e9128
+TRGBA TCineFadeList::GetFade(float fTime) // FUNCTION: SHH 0x107a5880 // FUNCTION: SHH360 0x826e9128
 {
 	TRGBA aReturn(0.0f, 0.0f, 0.0f, 0.0f);
 	TEventInterp aEventInterp;
@@ -1170,7 +1170,7 @@ TCinematic::~TCinematic() // FUNCTION: SHH 0x107a6f10 // FUNCTION: SHH360 0x826f
 
 
 
-void TCinematic::Copy(const TCinematic& aCinematic) // FUNCTION: SHH 0x107a7930 // STUB: SHH360 0x826f03e0
+void TCinematic::Copy(const TCinematic& aCinematic) // FUNCTION: SHH 0x107a7930 // FUNCTION: SHH360 0x826f03e0
 {
 	m_isLocalIdentity = false;
 	m_noScalePresent = false;
@@ -1422,7 +1422,7 @@ bool TCinematic::AddEvent(TCine_Event* pEvent) // FUNCTION: SHH 0x107a8460 // FU
 
 
 
-bool TCinematic::AddEvent(TCine_Event* pEvent, bool bMinTick, bool bUpdateLargest) // FUNCTION: SHH 0x107a8490 // STUB: SHH360 0x826f05c0
+bool TCinematic::AddEvent(TCine_Event* pEvent, bool bMinTick, bool bUpdateLargest) // FUNCTION: SHH 0x107a8490 // FUNCTION: SHH360 0x826f05c0
 {
 	bool bReturn = false;
 	if (pEvent)
@@ -1442,7 +1442,9 @@ bool TCinematic::AddEvent(TCine_Event* pEvent, bool bMinTick, bool bUpdateLarges
 				}
 				if (bUpdateLargest)
 					UpdateLargestSingleEventCount();
+#ifndef _XBOX
 				pEvent->OnPropChanged(this);
+#endif
 				bReturn = true;
 			}
 		}
@@ -1451,7 +1453,7 @@ bool TCinematic::AddEvent(TCine_Event* pEvent, bool bMinTick, bool bUpdateLarges
 	return bReturn;
 }
 
-void TCinematic::ApplyEvent(TCine_Event* pEvent) // FUNCTION: SHH 0x107a85f0 // STUB: SHH360 0x826f0740
+void TCinematic::ApplyEvent(TCine_Event* pEvent) // FUNCTION: SHH 0x107a85f0 // FUNCTION: SHH360 0x826f0740
 {
 	TCine_Event::AdjustTick(pEvent->m_fTime, true);
 
@@ -1463,15 +1465,15 @@ void TCinematic::ApplyEvent(TCine_Event* pEvent) // FUNCTION: SHH 0x107a85f0 // 
 			break;
 		}
 	}
-
+#ifndef _XBOX
 	pEvent->OnPropChanged(this);
-
+#endif
 
 	UpdateLargestSingleEventCount();
 	CacheFirstLastEventTimes();
 }
 
-void TCinematic::RemoveEvent(TCine_Event* pEvent) // FUNCTION: SHH 0x107a86c0 // STUB: SHH360 0x826f08d8
+void TCinematic::RemoveEvent(TCine_Event* pEvent) // FUNCTION: SHH 0x107a86c0 // FUNCTION: SHH360 0x826f08d8
 {
 	for (int i = 0, count = m_aCineListList.Length(); i < count; ++i)
 	{
@@ -1579,7 +1581,7 @@ void TCinematic::RemoveEvent(TCine_Event* pEvent) // FUNCTION: SHH 0x107a86c0 //
 
 
 
-void TCinematic::ApplyPosition(TCine_Position& aCinePosition) // FUNCTION: SHH 0x107a8770 // STUB: SHH360 0x826e9420
+void TCinematic::ApplyPosition(TCine_Position& aCinePosition) // FUNCTION: SHH 0x107a8770 // FUNCTION: SHH360 0x826e9420
 {
 	bool shouldAdd = true;
 	TCine_Position* pPos = static_cast<TCine_Position*>(GetSimilarEvent(&aCinePosition, eventCurrent));
@@ -1606,7 +1608,7 @@ void TCinematic::ApplyPosition(TCine_Position& aCinePosition) // FUNCTION: SHH 0
 	}
 }
 
-TCine_Event* TCinematic::GetSimilarEvent(TCine_Event* pEvent, TCinematic::EEventOrder eOrder) // FUNCTION: SHH 0x107a88d0 // STUB: SHH360 0x826ecf50
+TCine_Event* TCinematic::GetSimilarEvent(TCine_Event* pEvent, TCinematic::EEventOrder eOrder) // FUNCTION: SHH 0x107a88d0 // FUNCTION: SHH360 0x826ecf50
 {
 	TCine_Event* pReturn = 0;
 	if (!pEvent->IsInstantEvent())
@@ -1813,7 +1815,7 @@ int TCinematic::GetSingleEventCount() // FUNCTION: SHH 0x107a9470 // FUNCTION: S
 
 
 
-int TCinematic::GetEventLevel(TCine_Event* pEvent) // FUNCTION: SHH 0x107a9490 // STUB: SHH360 0x826f0a68
+int TCinematic::GetEventLevel(TCine_Event* pEvent) // FUNCTION: SHH 0x107a9490 // FUNCTION: SHH360 0x826f0a68
 {
 	int nLevel = 0;
 	for (int i = 0, nCount = m_aCineListList.Length() - 1; i < nCount; ++i)
@@ -1838,12 +1840,12 @@ int TCinematic::GetEventLevel(TCine_Event* pEvent) // FUNCTION: SHH 0x107a9490 /
 	return nLevel;
 }
 
-float TCinematic::GetEventBeginTime(TCine_Event* pEvent) // FUNCTION: SHH 0x107a95f0 // STUB: SHH360 0x826e9538
+float TCinematic::GetEventBeginTime(TCine_Event* pEvent) // FUNCTION: SHH 0x107a95f0 // FUNCTION: SHH360 0x826e9538
 {
 	return pEvent->GetBeginTime();
 }
 
-float TCinematic::GetEventEndTime(TCine_Event* pEvent) // FUNCTION: SHH 0x107a9610 // STUB: SHH360 0x826e9550
+float TCinematic::GetEventEndTime(TCine_Event* pEvent) // FUNCTION: SHH 0x107a9610 // FUNCTION: SHH360 0x826e9550
 {
 	float fEndTime = pEvent->GetEndTime();
 	if (pEvent->IsInterpolatedEvent())
@@ -1869,7 +1871,7 @@ void TCinematic::CacheFirstLastEventTimes() // FUNCTION: SHH 0x107a96a0 // FUNCT
 	m_lastEventTime = FindLastEventTime();
 }
 
-float TCinematic::FindFirstEventTime() const // FUNCTION: SHH 0x107a96e0 // STUB: SHH360 0x826ed6e8
+float TCinematic::FindFirstEventTime() const // FUNCTION: SHH 0x107a96e0 // FUNCTION: SHH360 0x826ed6e8
 {
 	float fFirstTime = FLT_MAX;
 
@@ -1880,7 +1882,7 @@ float TCinematic::FindFirstEventTime() const // FUNCTION: SHH 0x107a96e0 // STUB
 	return fFirstTime;
 }
 
-float TCinematic::FindLastEventTime() const // FUNCTION: SHH 0x107a9770 // STUB: SHH360 0x826ed7e8
+float TCinematic::FindLastEventTime() const // FUNCTION: SHH 0x107a9770 // FUNCTION: SHH360 0x826ed7e8
 {
 	float fLastTime = m_aCineListList.Length() ? -FLT_MAX : 0.0f;
 
@@ -2297,7 +2299,7 @@ TVector TCinematic::GetPosition(float fTime) // FUNCTION: SHH 0x107aa3c0 // FUNC
 	}
 }
 
-TVector TCinematic::GetRotation(float fTime) // FUNCTION: SHH 0x107aa450 // STUB: SHH360 0x826edf10
+TVector TCinematic::GetRotation(float fTime) // FUNCTION: SHH 0x107aa450 // FUNCTION: SHH360 0x826edf10
 {
 	if (m_aCineOrientationList.Length() == 1)
 		return static_cast<TCine_Orientation*>(*m_aCineOrientationList.Begin())->GetOrientation();
@@ -2313,7 +2315,7 @@ TVector TCinematic::GetRotation(float fTime) // FUNCTION: SHH 0x107aa450 // STUB
 
 
 
-TVector TCinematic::GetLocalRotation(float fTime) // FUNCTION: SHH 0x107aa5f0 // STUB: SHH360 0x826ee058
+TVector TCinematic::GetLocalRotation(float fTime) // FUNCTION: SHH 0x107aa5f0 // FUNCTION: SHH360 0x826ee058
 {
 	if (m_aCineLocalRotationList.Length() == 1)
 		return static_cast<TCine_Orientation*>(*m_aCineLocalRotationList.Begin())->GetOrientation();
@@ -2540,7 +2542,7 @@ TVector TCinematic::GetAnimationPivot(float fTime) // FUNCTION: SHH 0x107ab130 /
 // FUNCTION: SHH 0x107af0c0 ??4TCinePositionList@@QAEAAU0@ABU0@@Z // FUNCTION: SHH360 0x826f4288
 // FUNCTION: SHH 0x107af1e0 ??Eiterator@TCinematic@@QAE?AU01@XZ // FUNCTION: SHH360 0x826f3b18
 // FUNCTION: SHH 0x107af280 ??1iterator@TCinematic@@UAE@XZ // FUNCTION: SHH360 0x826ef5e0
-void TCinematic::OnPropChanged() // FUNCTION: SHH 0x107ab3c0 // STUB: SHH360 0x826eeaa0
+void TCinematic::OnPropChanged() // FUNCTION: SHH 0x107ab3c0 // FUNCTION: SHH360 0x826eeaa0
 {
 	for (int ii = 0, iTotal = m_aCineListList.Length(); ii < iTotal; ++ii)
 	{
@@ -2549,7 +2551,9 @@ void TCinematic::OnPropChanged() // FUNCTION: SHH 0x107ab3c0 // STUB: SHH360 0x8
 		{
 			for (TCineList::TEventIterator iEvent = pCineList->Begin(); iEvent != pCineList->End(); ++iEvent)
 			{
+#ifndef _XBOX
 				(*iEvent)->OnPropChanged(this);
+#endif
 			}
 		}
 	}
@@ -2606,7 +2610,7 @@ template TArray<T_Keyframe*>& TArray<T_Keyframe*>::operator=(TArray<T_Keyframe*>
 
 
 
-void TCinematic::UpdateLargestSingleEventCount() // FUNCTION: SHH 0x107a8bd0 // STUB: SHH360 0x826ed210
+void TCinematic::UpdateLargestSingleEventCount() // FUNCTION: SHH 0x107a8bd0 // FUNCTION: SHH360 0x826ed210
 {
 	m_nSingleEventCount = 0;
 	if (m_aCinePositionList.Length())
@@ -2731,7 +2735,7 @@ bool TCinematic::IsTransformationApplicable() // FUNCTION: SHH 0x107ab210 // FUN
 		|| !m_aCineOrientationList.IsEmpty() || !m_aCineScaleList.IsEmpty();
 }
 
-CINE_UPDATEMODE TCinematic::GetTranslationUpdateMode() // FUNCTION: SHH 0x107ab2a0 // STUB: SHH360 0x826ee9a8
+CINE_UPDATEMODE TCinematic::GetTranslationUpdateMode() // FUNCTION: SHH 0x107ab2a0 // FUNCTION: SHH360 0x826ee9a8
 {
 	CINE_UPDATEMODE mode = CINE_UPDATEMODE_LOCKED;
 	if (!TGO::Cine_IsCutsceneSkipping())
@@ -2747,7 +2751,7 @@ CINE_UPDATEMODE TCinematic::GetTranslationUpdateMode() // FUNCTION: SHH 0x107ab2
 	return mode;
 }
 
-CINE_UPDATEMODE TCinematic::GetOrientationUpdateMode() // FUNCTION: SHH 0x107ab330 // STUB: SHH360 0x826eea30
+CINE_UPDATEMODE TCinematic::GetOrientationUpdateMode() // FUNCTION: SHH 0x107ab330 // FUNCTION: SHH360 0x826eea30
 {
 	CINE_UPDATEMODE mode = CINE_UPDATEMODE_LOCKED;
 	TCineList::TEventIterator it = m_aCineOrientationList.GetLastEvent(GetTime());

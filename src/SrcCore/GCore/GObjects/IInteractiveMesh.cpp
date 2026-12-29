@@ -7624,9 +7624,6 @@ bool IInteractiveMesh::StartInteraction(int CharacterID, int boundRepId, int Sta
 
 
 
-
-
-
 #include "StdMathLineSeg.h"
 void IInteractiveMesh::CalculateAlignmentMatrix(TIDString& AlignmentMode) // FUNCTION: SHH 0x103ae3e0 // STUB: SHH360 0x82431588
 {
@@ -7764,8 +7761,7 @@ bool IInteractiveMesh::TickLinkedMeshes(float elapsed) // FUNCTION: SHH 0x103af1
 	return finished;
 }
 
-
-void IInteractiveMesh::CheckChangeStates(float elapsed) // FUNCTION: SHH 0x103af740 // STUB: SHH360 0x8247d8b0
+void IInteractiveMesh::CheckChangeStates(float elapsed) // FUNCTION: SHH 0x103af740 // FUNCTION: SHH360 0x8247d8b0
 {
 	ICharacter* pCharacter = (ICharacter*)TGO::GetObject(m_characterID, false);
 	m_timeSinceLastUsed += elapsed;
@@ -7782,7 +7778,11 @@ void IInteractiveMesh::CheckChangeStates(float elapsed) // FUNCTION: SHH 0x103af
 		{
 			TVector player = TGO::GetPlayer()->Mtx_GetPosition();
 			TVector object = Mtx_GetPosition();
+#ifdef _XBOX
+			if ((player - object).LengthSquared() > changeState.m_distance * changeState.m_distance)
+#else
 			if (changeState.m_distance * changeState.m_distance < (player - object).LengthSquared())
+#endif
 				bChange = true;
 		}
 		if (pCharacter)

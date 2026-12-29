@@ -68,7 +68,7 @@ const char* g_pOffsetType[3] = { "Object Relative", "World Relative", 0 };
 #include "InstanceManager.h"
 #include "StdMathTrig.h"
 #include "ICharacter.h"
-#include "StdTimer.h"
+#include "../GCoreTimers.h"
 #include "IPoint.h"
 #include "StdMathInclude.h"
 #include "../../GScriptCore/ScriptAPIDefs.h"
@@ -219,7 +219,7 @@ void TCamComPrimaryFocusList::XML_Serialize(TXMLPropertyFormatter& formatter) //
 
 
 void TCamComPrimaryFocusList::ModifyCameraData(TCamData& modified, TControlInput& input, bool bFirstTime) // FUNCTION: SHH 0x10472120 // STUB: SHH360 0x824cafa0
-{	TTimerManager::PushTimer(__FILE__, __LINE__, "CAMCOM_PRIMARYFOCUSLIST_MODIFYCAMERADATA");
+{	GCORE_PUSH_TIMER("CAMCOM_PRIMARYFOCUSLIST_MODIFYCAMERADATA");
 	TVector primary;
 	for (int i = 0, n = m_dFocusList.Length(); i < n; ++i)
 	{
@@ -230,7 +230,7 @@ void TCamComPrimaryFocusList::ModifyCameraData(TCamData& modified, TControlInput
 
 
 
-			if (!focus.IsActive()) { TTimerManager::PopTimer(__FILE__, __LINE__); return; }
+			if (!focus.IsActive()) { GCORE_POP_TIMER(); return; }
 
 			focus.GetBoundSphere(m_sphere);
 
@@ -259,7 +259,7 @@ void TCamComPrimaryFocusList::ModifyCameraData(TCamData& modified, TControlInput
 
 
 
-	modified.m_foc = m_sphere.center; TTimerManager::PopTimer(__FILE__, __LINE__);
+	modified.m_foc = m_sphere.center; GCORE_POP_TIMER();
 }
 
 
@@ -362,7 +362,7 @@ void TCamComPositioning::XML_Serialize(TXMLPropertyFormatter& formatter) // FUNC
 
 
 void TCamComPositioning::ModifyCameraData(TCamData& modified, TControlInput& input, bool bFirstTime) // FUNCTION: SHH 0x10472d20 // STUB: SHH360 0x824cb250
-{	TTimerManager::PushTimer(__FILE__, __LINE__, "CAMCOM_POSITIONING_MODIFYCAMERADATA");
+{	GCORE_PUSH_TIMER("CAMCOM_POSITIONING_MODIFYCAMERADATA");
 
 	const TMatrix4& mat = m_pOwner->Mtx_GetWorld();
 	switch (m_type)
@@ -433,7 +433,7 @@ void TCamComPositioning::ModifyCameraData(TCamData& modified, TControlInput& inp
 		break;
 	}
 	}
-	TTimerManager::PopTimer(__FILE__, __LINE__);
+	GCORE_POP_TIMER();
 }
 
 
@@ -522,7 +522,7 @@ void TCamComConstrainDistance::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dL
 }
 void TCamComConstrainDistance::ModifyCameraData(TCamData& modified, TControlInput& input, bool bFirstTime) // FUNCTION: SHH 0x10473910 // STUB: SHH360 0x824c7098
 {
-	TTimerManager::PushTimer(__FILE__, __LINE__, "CAMCOM_CONSTRAINDISTANCE_MODIFYCAMERADATA");
+	GCORE_PUSH_TIMER("CAMCOM_CONSTRAINDISTANCE_MODIFYCAMERADATA");
 	TVector v;
 	if (m_bUseRanged)
 	{
@@ -545,7 +545,7 @@ void TCamComConstrainDistance::ModifyCameraData(TCamData& modified, TControlInpu
 
 
 
-	TTimerManager::PopTimer(__FILE__, __LINE__);
+	GCORE_POP_TIMER();
 }
 
 
@@ -600,12 +600,12 @@ void TCamComConstrainPosition::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTIO
 void TCamComConstrainPosition::XML_Serialize(TXMLPropertyFormatter& formatter) {} // FUNCTION: SHH 0x10473ea0 // FUNCTION: SHH360 0x824c4bc0
 void TCamComConstrainPosition::ModifyCameraData(TCamData& modified, TControlInput& input, bool bFirstTime) // FUNCTION: SHH 0x10473eb0 // STUB: SHH360 0x824c96b8
 {
-	TTimerManager::PushTimer(__FILE__, __LINE__, "CAMCOM_CONSTRAINPOSITION_MODIFYCAMERADATA");
+	GCORE_PUSH_TIMER("CAMCOM_CONSTRAINPOSITION_MODIFYCAMERADATA");
 
 	if (m_helper != NULL)
 		m_helper->m_helperBound.ConstrainPoint(modified.m_pos, &modified.m_foc);
 
-	TTimerManager::PopTimer(__FILE__, __LINE__);
+	GCORE_POP_TIMER();
 }
 
 
@@ -670,8 +670,8 @@ void TCamComConstrainRotation::XML_Serialize(TXMLPropertyFormatter& formatter) /
 
 
 
-void TCamComConstrainRotation::ModifyCameraData(TCamData& modified, TControlInput& input, bool bFirstTime) // FUNCTION: SHH 0x10474460 // STUB: SHH360 0x824c9770
-{	TTimerManager::PushTimer(__FILE__, __LINE__, "CAMCOM_CONSTRAINROTATION_MODIFYCAMERADATA");
+void TCamComConstrainRotation::ModifyCameraData(TCamData& modified, TControlInput& input, bool bFirstTime) // FUNCTION: SHH 0x10474460 // FUNCTION: SHH360 0x824c9770
+{	GCORE_PUSH_TIMER("CAMCOM_CONSTRAINROTATION_MODIFYCAMERADATA");
 
 
 	IObject* pObj = m_helper ? static_cast<IObject*>((ICameraControlHelper*)m_helper) : static_cast<IObject*>(m_pOwner);
@@ -712,7 +712,7 @@ void TCamComConstrainRotation::ModifyCameraData(TCamData& modified, TControlInpu
 		else
 			modified.m_pos = modified.m_foc - viewMat.rz * dist;
 	}
-	TTimerManager::PopTimer(__FILE__, __LINE__);
+	GCORE_POP_TIMER();
 }
 
 
@@ -867,8 +867,8 @@ void TCamComControlOrientation::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTI
 void TCamComControlOrientation::XML_Serialize(TXMLPropertyFormatter& formatter) // FUNCTION: SHH 0x104750e0 // FUNCTION: SHH360 0x824d1320
 {	formatter.XML_Attr("YawRate", m_yawRate); formatter.XML_Attr("PitchRate", m_pitchRate);
 }
-void TCamComControlOrientation::ModifyCameraData(TCamData& modified, TControlInput& input, bool bFirstTime) // FUNCTION: SHH 0x10475120 // STUB: SHH360 0x824c78d0
-{	TTimerManager::PushTimer(__FILE__, __LINE__, "CAMCOM_CONTROLORIENTATION_MODIFYCAMERADATA");
+void TCamComControlOrientation::ModifyCameraData(TCamData& modified, TControlInput& input, bool bFirstTime) // FUNCTION: SHH 0x10475120 // FUNCTION: SHH360 0x824c78d0
+{	GCORE_PUSH_TIMER("CAMCOM_CONTROLORIENTATION_MODIFYCAMERADATA");
 	TVector view = modified.m_pos - modified.m_foc;
 	SpinViewAroundY(input.m_rotInput.x * m_yawRate, view);
 	TVector pitchVec(0.0f, view.y, view.LengthHoriz());
@@ -902,7 +902,7 @@ void TCamComControlOrientation::ModifyCameraData(TCamData& modified, TControlInp
 
 
 
-	TTimerManager::PopTimer(__FILE__, __LINE__);
+	GCORE_POP_TIMER();
 }
 
 
@@ -1000,8 +1000,8 @@ void TCamComControlPivot::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SH
 
 
 
-void TCamComControlPivot::ModifyCameraData(TCamData& modified, TControlInput& input, bool bFirstTime) // FUNCTION: SHH 0x104757f0 // STUB: SHH360 0x824c7af8
-{	TTimerManager::PushTimer(__FILE__, __LINE__, "CAMCOM_CONTROLPIVOT_MODIFYCAMERADATA");
+void TCamComControlPivot::ModifyCameraData(TCamData& modified, TControlInput& input, bool bFirstTime) // FUNCTION: SHH 0x104757f0 // FUNCTION: SHH360 0x824c7af8
+{	GCORE_PUSH_TIMER("CAMCOM_CONTROLPIVOT_MODIFYCAMERADATA");
 
 	TVector v = modified.m_foc - modified.m_pos;
 	float elapsed = TGO::GetElapsedTimeThisFrame();
@@ -1032,7 +1032,7 @@ void TCamComControlPivot::ModifyCameraData(TCamData& modified, TControlInput& in
 	SpinViewAroundY(m_yaw * 0.017453292f, v);
 
 	modified.m_foc = modified.m_pos + v;
-	TTimerManager::PopTimer(__FILE__, __LINE__);
+	GCORE_POP_TIMER();
 }
 
 
@@ -1099,8 +1099,8 @@ void TCamComCollideGeometry::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION:
 
 void TCamComCollideGeometry::XML_Serialize(TXMLPropertyFormatter& formatter) // FUNCTION: SHH 0x10476660 // FUNCTION: SHH360 0x824d1418
 {    formatter.XML_Attr("TraceRadius", m_traceRadius); }
-void TCamComCollideGeometry::ModifyCameraData(TCamData& modified, TControlInput& input, bool bFirstTime) // FUNCTION: SHH 0x10476690 // STUB: SHH360 0x824c7e08
-{	TTimerManager::PushTimer(__FILE__, __LINE__, "CAMCOM_COLLIDEGEOMETRY_MODIFYCAMERADATA");
+void TCamComCollideGeometry::ModifyCameraData(TCamData& modified, TControlInput& input, bool bFirstTime) // FUNCTION: SHH 0x10476690 // FUNCTION: SHH360 0x824c7e08
+{	GCORE_PUSH_TIMER("CAMCOM_COLLIDEGEOMETRY_MODIFYCAMERADATA");
 	m_IsColliding = false;
 	TCollision col;
 	if (TGO::TestCollision_LineTrace(col, modified.m_foc, modified.m_pos, m_traceRadius, 0x6001c, 0, 0))
@@ -1127,7 +1127,7 @@ void TCamComCollideGeometry::ModifyCameraData(TCamData& modified, TControlInput&
 
 
 
-	TTimerManager::PopTimer(__FILE__, __LINE__);
+	GCORE_POP_TIMER();
 }
 
 
@@ -1198,8 +1198,8 @@ void TCamComSmoothing::XML_Serialize(TXMLPropertyFormatter& formatter) // FUNCTI
 	formatter.XML_Attr("PositionSmoothing", m_positionSmoothing);
 	formatter.XML_Attr("FOVSmoothing", m_fovSmoothing);
 }
-void TCamComSmoothing::ModifyCameraData(TCamData& modified, TControlInput& input, bool bFirstTime) // FUNCTION: SHH 0x10476d00 // STUB: SHH360 0x824c7f70
-{	TTimerManager::PushTimer(__FILE__, __LINE__, "CAMCOM_SMOOTHING_MODIFYCAMERADATA");
+void TCamComSmoothing::ModifyCameraData(TCamData& modified, TControlInput& input, bool bFirstTime) // FUNCTION: SHH 0x10476d00 // FUNCTION: SHH360 0x824c7f70
+{	GCORE_PUSH_TIMER("CAMCOM_SMOOTHING_MODIFYCAMERADATA");
 	if (!bFirstTime)
 	{	float elapsed = TGO::GetElapsedTimeThisFrame();
 		float frameScale = elapsed / (1.0f / 60.0f);
@@ -1210,7 +1210,7 @@ void TCamComSmoothing::ModifyCameraData(TCamData& modified, TControlInput& input
 	m_lastData = modified;
 
 
-	TTimerManager::PopTimer(__FILE__, __LINE__);
+	GCORE_POP_TIMER();
 }
 
 
@@ -1282,7 +1282,7 @@ void TCamComFraming::XML_Serialize(TXMLPropertyFormatter& formatter) // FUNCTION
 	formatter.XML_Attr("FrameSize", m_frameSize);
 }
 void TCamComFraming::ModifyCameraData(TCamData& modified, TControlInput& input, bool bFirstTime) // FUNCTION: SHH 0x104773b0 // STUB: SHH360 0x824c9c88
-{	TTimerManager::PushTimer(__FILE__, __LINE__, "CAMCOM_FRAMING_MODIFYCAMERADATA");
+{	GCORE_PUSH_TIMER("CAMCOM_FRAMING_MODIFYCAMERADATA");
 	float minAngle = 0.0f;
 	float maxAngle = 0.0f;
 	TVector look = modified.m_foc - modified.m_pos;
@@ -1333,7 +1333,7 @@ void TCamComFraming::ModifyCameraData(TCamData& modified, TControlInput& input, 
 
 
 
-	TTimerManager::PopTimer(__FILE__, __LINE__);
+	GCORE_POP_TIMER();
 }
 void TCamComCollideGeometry::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList, ICameraControl* pOwner) { TCameraControlComponentBase::SlayEd_QueryDrawInfo(dList, pOwner); } // FUNCTION: SHH 0x10476640
 void TCamComSmoothing::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList, ICameraControl* pOwner) { TCameraControlComponentBase::SlayEd_QueryDrawInfo(dList, pOwner); } // FUNCTION: SHH 0x10476c60
@@ -1479,7 +1479,7 @@ void TCamComLookAhead::Reset(TCamData& camData, float resetTime) // FUNCTION: SH
 }
 
 void TCamComLookAhead::ModifyCameraData(TCamData& modified, TControlInput& input, bool bFirstTime) // FUNCTION: SHH 0x10477f30 // STUB: SHH360 0x824c9fc8
-{	TTimerManager::PushTimer(__FILE__, __LINE__, "CAMCOM_LOOKAHEAD_MODIFYCAMERADATA");
+{	GCORE_PUSH_TIMER("CAMCOM_LOOKAHEAD_MODIFYCAMERADATA");
 
 
 	IObject* pObj = m_objectPoint->GetObject();
@@ -1517,7 +1517,7 @@ void TCamComLookAhead::ModifyCameraData(TCamData& modified, TControlInput& input
 
 
 
-	TTimerManager::PopTimer(__FILE__, __LINE__);
+	GCORE_POP_TIMER();
 }
 
 
@@ -1583,9 +1583,9 @@ void TCamComFirstPerson::Reset(TCamData& camData, float resetTime) // FUNCTION: 
 }
 
 
-void TCamComFirstPerson::ModifyCameraData(TCamData& modified, TControlInput& input, bool bFirstTime) // FUNCTION: SHH 0x104785f0 // STUB: SHH360 0x824cbda8
+void TCamComFirstPerson::ModifyCameraData(TCamData& modified, TControlInput& input, bool bFirstTime) // FUNCTION: SHH 0x104785f0 // FUNCTION: SHH360 0x824cbda8
 {
-	TTimerManager::PushTimer(__FILE__, __LINE__, "CAMCOM_FIRSTPERSON_MODIFYCAMERADATA");
+	GCORE_PUSH_TIMER("CAMCOM_FIRSTPERSON_MODIFYCAMERADATA");
 
 	m_Focus.Update(0);
 
@@ -1595,7 +1595,7 @@ void TCamComFirstPerson::ModifyCameraData(TCamData& modified, TControlInput& inp
 
 	modified.m_foc = modified.m_pos + pObject->Mtx_GetWorld().rz * 5.0f;
 
-	TTimerManager::PopTimer(__FILE__, __LINE__);
+	GCORE_POP_TIMER();
 }
 
 void TCamComControlOrientation::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList, ICameraControl* pOwner) // FUNCTION: SHH 0x104750c0

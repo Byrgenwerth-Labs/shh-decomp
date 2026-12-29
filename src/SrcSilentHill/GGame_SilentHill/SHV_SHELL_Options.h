@@ -45,7 +45,9 @@ enum EOptionsScreenSliderType
 	Slider_EffectsVolume,
 	Slider_RadioVolume,
 	Slider_ForceBrightness,
+#ifndef _XBOX
 	Slider_MouseSensitivity,
+#endif
 	Slider_Count
 };
 
@@ -84,9 +86,11 @@ protected:
 	void SetSlider(EOptionsScreenSliderType eType, float& currentValue, float minValue, float maxValue, float percent);
 private:
 	TUITextureScreenItem* m_dOptionSliderList[Slider_Count];
+#ifndef _XBOX
 	TUICursorHoverController* m_dSliderLeftArrowList[Slider_Count];
 	TUICursorHoverController* m_dSliderRightArrowList[Slider_Count];
 	int m_draggedSlider; /* +0x5C */
+#endif
 };
 
 struct TUIVideoScript : public TUISilentHillScript

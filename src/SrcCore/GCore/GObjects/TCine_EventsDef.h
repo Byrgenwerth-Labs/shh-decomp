@@ -120,33 +120,33 @@ struct TCineEventData
 
 struct TCinematic;
 #include "TFactory.h"
-// The factory family is recorded in the PC map. The macro name is invented.
+// Reconstructed macros for the PC property editor and its event factories.
+#ifdef _XBOX
+typedef TRTTI TCine_EventBase;
+#define CINE_EVENT_BASE(Class, ParentClass) ParentClass
+#else
+typedef TCorePropertyHandler TCine_EventBase;
+#define CINE_EVENT_BASE(Class, ParentClass) TPropertyDef<Class, ParentClass>
 #define CINE_FACTORY_DECLARE(Class, ParentClass) \
 	static TFactoryItem<TCine_Event, Class, Class, ParentClass> sm_aFactoryItem##Class; \
 	virtual TFactoryDef<TCine_Event>& GetFactoryDef() { return sm_aFactoryItem##Class; }
+#endif
 
 
 
 
 
 
-
-
-
-
-
-
-
-struct TCine_Event : public TCorePropertyHandler, public TRefLinkBase
+struct TCine_Event : public TCine_EventBase, public TRefLinkBase
 {
 
-	RTTI_DECLARE(TCine_Event, TCorePropertyHandler) // FUNCTION: SHH 0x107800e0 // FUNCTION: SHH 0x1077ea30 // FUNCTION: SHH 0x10780110 // FUNCTION: SHH 0x10780140 // FUNCTION: SHH360 0x826d9eb0 // STUB: SHH360 0x826d9ee8 // STUB: SHH360 0x826d9f80 // FUNCTION: SHH360 0x826d9b10
+	RTTI_DECLARE(TCine_Event, TCine_EventBase) // FUNCTION: SHH 0x107800e0 // FUNCTION: SHH 0x1077ea30 // FUNCTION: SHH 0x10780110 // FUNCTION: SHH 0x10780140 // FUNCTION: SHH360 0x826d9eb0 // FUNCTION: SHH360 0x826d9ee8 // FUNCTION: SHH360 0x826d9f80 // FUNCTION: SHH360 0x826d9b10
 
 	// A copy receives a fresh ID when it is registered.
-	TCine_Event() : m_fTime(0.0f), m_nID(0) {} // FUNCTION: SHH 0x107920a0 // STUB: SHH360 0x826d9ac0
-	TCine_Event(const TCine_Event& aEvent) : TCorePropertyHandler(aEvent) { m_fTime = aEvent.m_fTime; m_nID = 0; } // FUNCTION: SHH 0x10792400 // STUB: SHH360 0x826d9fb8
+	TCine_Event() : m_fTime(0.0f), m_nID(0) {} // FUNCTION: SHH 0x107920a0 // FUNCTION: SHH360 0x826d9ac0
+	TCine_Event(const TCine_Event& aEvent) : TCine_EventBase(aEvent) { m_fTime = aEvent.m_fTime; m_nID = 0; } // FUNCTION: SHH 0x10792400 // FUNCTION: SHH360 0x826d9fb8
 
-	int GetID() { return m_nID; }
+	int GetID() { return m_nID; } // FUNCTION: SHH360 0x826d8988
 	void SetID(int nID); // tcine_events.cpp:421
 	void NewID(); // tcine_events.cpp:427
 
@@ -175,8 +175,8 @@ struct TCine_Event : public TCorePropertyHandler, public TRefLinkBase
 
 
 
-	virtual float GetBeginTime() const { return m_fTime; } // FUNCTION: SHH 0x1077e7a0 // STUB: SHH360 0x826d9e68
-	virtual float GetEndTime() const { return m_fTime; } // FUNCTION: SHH 0x1077e7c0 // STUB: SHH360 0x826d9e70
+	virtual float GetBeginTime() const { return m_fTime; } // FUNCTION: SHH 0x1077e7a0 // FUNCTION: SHH360 0x826d9e68
+	virtual float GetEndTime() const { return m_fTime; } // FUNCTION: SHH 0x1077e7c0 // FUNCTION: SHH360 0x826d9e70
 	static void OnMapUnload(); // tcine_events.cpp:314
 	static void Init(); // tcine_events.cpp:336
 	static void Deinit(); // tcine_events.cpp:353
@@ -193,10 +193,12 @@ struct TCine_Event : public TCorePropertyHandler, public TRefLinkBase
 	static float GetAdjustTickMul(); // tcine_events.cpp:383
 	float m_fTime; /* +0x018 */
 	int m_nID; /* +0x01C */
+#ifndef _XBOX
 	virtual void Prop_Serialize();
 	virtual void OnPropChanged(TCinematic* pCinematic) {} // FUNCTION: SHH 0x1077e7e0
 	static TFactoryBase* GetFactoryBase();
 	static TArray<TCine_Event*>& GetDefaultCineEventArray();
+#endif
 };
 
 TArchive& operator<<(TArchive& aArchive, TCine_Event*& pEvent);

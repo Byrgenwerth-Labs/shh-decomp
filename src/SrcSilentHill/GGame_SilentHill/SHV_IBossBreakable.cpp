@@ -39,7 +39,7 @@ IBossBreakable::IBossBreakable() // FUNCTION: SHH 0x10e22f20 // FUNCTION: SHH360
 }
 
 
-IBossBreakable::~IBossBreakable() // FUNCTION: SHH 0x10e230a0 // STUB: SHH360 0x82b25248
+IBossBreakable::~IBossBreakable() // FUNCTION: SHH 0x10e230a0 // FUNCTION: SHH360 0x82b25248
 {
 
 }

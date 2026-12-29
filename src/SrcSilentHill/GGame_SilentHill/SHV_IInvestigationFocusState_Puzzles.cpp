@@ -905,7 +905,7 @@ bool TInvestigationFocusState_PuzzleWirePlacement::IsDone() // FUNCTION: SHH 0x1
 	return m_bMoveDone;
 }
 
-void TInvestigationFocusState_PuzzleWirePlacement::PuzzleControllerMessage(TPuzzleControllerMessage* pMessage) // FUNCTION: SHH 0x10e71850 // STUB: SHH360 0x82b5bdd0
+void TInvestigationFocusState_PuzzleWirePlacement::PuzzleControllerMessage(TPuzzleControllerMessage* pMessage) // FUNCTION: SHH 0x10e71850 // FUNCTION: SHH360 0x82b5bdd0
 {
 	IInvestigationFocusState::PuzzleControllerMessage(pMessage);
 	TWireSwapMessageActionOver* pActionOver = rtti_cast<TWireSwapMessageActionOver>(pMessage);
@@ -913,7 +913,11 @@ void TInvestigationFocusState_PuzzleWirePlacement::PuzzleControllerMessage(TPuzz
 		m_bMoveDone = true;
 	TWireSwapMessageTestSolution* pTestSolution = rtti_cast<TWireSwapMessageTestSolution>(pMessage);
 	if (pTestSolution)
+#ifdef _XBOX
+		m_pFP->GetInvestigationObject()->GetPuzzleController()->TestForSolution();
+#else
 		pTestSolution->unk4 = m_pFP->GetInvestigationObject()->GetPuzzleController()->TestForSolution();
+#endif
 }
 
 void TInvestigationFocusState_PuzzleWirePlacement::Highlight() // FUNCTION: SHH 0x10e718f0 // FUNCTION: SHH360 0x82b5b818

@@ -24,6 +24,7 @@
 #include "SHV_IRadio.h"
 namespace _UI
 {
+#ifndef _XBOX
 static const char* s_sliderHoverNames[Slider_Count] =
 {
 	"BrightnessSliderHover",
@@ -45,6 +46,7 @@ static const char* s_sliderBarHoverNames[Slider_Count] =
 	"BrightnessSliderBarHover",
 	"SensitivitySliderBarHover"
 };
+#endif
 // PC command values used by the options screen.
 enum
 {
@@ -87,7 +89,7 @@ void _UI::TUIOptionToggleScript::Init() // FUNCTION: SHH 0x10dab820 // FUNCTION:
 	m_dOptionToggleList[Toggle_Vibration] = rtti_cast<TUITextScreenItem>(GetScriptInterface()->GetManager()->GetScreenList()->GetScreen(TIDStringLiteral("GameOptionsScreen"))->GetScreenItem("VibrationToggle"));
 }
 
-bool _UI::TUIOptionToggleScript::Call(TIDString message) // FUNCTION: SHH 0x10dab9c0 // STUB: SHH360 0x82ad8908
+bool _UI::TUIOptionToggleScript::Call(TIDString message) // FUNCTION: SHH 0x10dab9c0 // FUNCTION: SHH360 0x82ad8908
 {
 	if (message == TIDStringLiteral("UpdateToggleList"))
 	{
@@ -110,7 +112,11 @@ bool _UI::TUIOptionToggleScript::Call(TIDString message) // FUNCTION: SHH 0x10da
 		int userId = Sessions::TSilentHillLoadSaveInterface::Instance()->GetCurrentUserId();
 		if (Sessions::TSilentHillLoadSaveInterface::Instance()->IsUserSignedIn(userId))
 		{
+#ifdef _XBOX
+			Sessions::TSilentHillLoadSaveInterface::Instance()->ForceSelectDevice(Sessions::TSilentHillLoadSaveInterface::Instance()->GetCurrentUserId(), 0xab800);
+#else
 			Sessions::TSilentHillLoadSaveInterface::Instance()->ForceSelectDevice(Sessions::TSilentHillLoadSaveInterface::Instance()->GetCurrentUserId(), 0x33bc00);
+#endif
 		}
 		else
 		{
@@ -189,30 +195,26 @@ void _UI::TUIOptionToggleScript::SwitchToggle(_UI::EOptionsScreenToggleType eTyp
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 _UI::TUIOptionSliderScript::~TUIOptionSliderScript() // FUNCTION: SHH 0x10dac300 // FUNCTION: SHH360 0x82ad7c20
 {
 }
 
 
-void _UI::TUIOptionSliderScript::Init() // FUNCTION: SHH 0x10dac330 // STUB: SHH360 0x82ad8c40
+void _UI::TUIOptionSliderScript::Init() // FUNCTION: SHH 0x10dac330 // FUNCTION: SHH360 0x82ad8c40
 {
+#ifdef _XBOX
+	m_dOptionSliderList[Slider_Brightness] = rtti_cast<TUITextureScreenItem>(GetScriptInterface()->GetManager()->GetScreenList()->GetScreen(TIDStringLiteral("DisplayScreen"))->GetScreenItem("BrightnessSlider"));
+	m_dOptionSliderList[Slider_MusicVolume] = rtti_cast<TUITextureScreenItem>(GetScriptInterface()->GetManager()->GetScreenList()->GetScreen(TIDStringLiteral("DisplayScreen"))->GetScreenItem("MusicSlider"));
+	m_dOptionSliderList[Slider_VoiceVolume] = rtti_cast<TUITextureScreenItem>(GetScriptInterface()->GetManager()->GetScreenList()->GetScreen(TIDStringLiteral("DisplayScreen"))->GetScreenItem("VoiceSlider"));
+	m_dOptionSliderList[Slider_RadioVolume] = rtti_cast<TUITextureScreenItem>(GetScriptInterface()->GetManager()->GetScreenList()->GetScreen(TIDStringLiteral("DisplayScreen"))->GetScreenItem("RadioSlider"));
+	m_dOptionSliderList[Slider_EffectsVolume] = rtti_cast<TUITextureScreenItem>(GetScriptInterface()->GetManager()->GetScreenList()->GetScreen(TIDStringLiteral("DisplayScreen"))->GetScreenItem("EffectsSlider"));
+
+	if (TManager_SilentHill::GameMode() == 0 && GetSilentHillScriptInterface()->GetManager()->IsShell())
+		m_dOptionSliderList[Slider_ForceBrightness] = rtti_cast<TUITextureScreenItem>(GetScriptInterface()->GetManager()->GetScreenList()->GetScreen(TIDStringLiteral("BrightnessScreen"))->GetScreenItem("BrightnessSlider"));
+#endif
 }
 
-bool _UI::TUIOptionSliderScript::Call(TIDString message) // FUNCTION: SHH 0x10dac340 // STUB: SHH360 0x82ad8f68
+bool _UI::TUIOptionSliderScript::Call(TIDString message) // FUNCTION: SHH 0x10dac340 // FUNCTION: SHH360 0x82ad8f68
 {
 	if (message == TIDStringLiteral("UpdateSliderList"))
 	{
@@ -244,10 +246,12 @@ bool _UI::TUIOptionSliderScript::Call(TIDString message) // FUNCTION: SHH 0x10da
 	{
 		IncrementSlider(Slider_EffectsVolume, IStandard->base.pIF->pDynamicParams->soundVolumeFX, 0.0f, 1.0f);
 	}
+#ifndef _XBOX
 	else if (message == TIDStringLiteral("IncrementSensitivity"))
 	{
 		IncrementSlider(Slider_MouseSensitivity, IStandard->base.pIF->pDynamicParams->rMouseSpeed, 0.25f, 4.0f);
 	}
+#endif
 	else if (message == TIDStringLiteral("DecrementBrightness"))
 	{
 		DecrementSlider(Slider_Brightness, IStandard->base.pIF->pDynamicParams->gamma, -1.0f, 0.0f);
@@ -274,23 +278,27 @@ bool _UI::TUIOptionSliderScript::Call(TIDString message) // FUNCTION: SHH 0x10da
 	{
 		DecrementSlider(Slider_EffectsVolume, IStandard->base.pIF->pDynamicParams->soundVolumeFX, 0.0f, 1.0f);
 	}
+#ifndef _XBOX
 	else if (message == TIDStringLiteral("DecrementSensitivity"))
 	{
 		DecrementSlider(Slider_MouseSensitivity, IStandard->base.pIF->pDynamicParams->rMouseSpeed, 0.25f, 4.0f);
 	}
+#endif
 
 	return true;
 }
 
-_UI::TUIOptionSliderScript::TUIOptionSliderScript(TUISilentHillScriptInterface* pMasterScript) // FUNCTION: SHH 0x10dac290 // STUB: SHH360 0x82ad7b88
+_UI::TUIOptionSliderScript::TUIOptionSliderScript(TUISilentHillScriptInterface* pMasterScript) // FUNCTION: SHH 0x10dac290 // FUNCTION: SHH360 0x82ad7b88
 	: TUISilentHillScript(pMasterScript)
 {
+#ifndef _XBOX
 	for (int i = 0; i < Slider_Count; ++i)
 	{
 		m_dOptionSliderList[i] = 0;
 		m_dSliderLeftArrowList[i] = 0;
 		m_dSliderRightArrowList[i] = 0;
 	}
+#endif
 }
 
 _UI::TUIVideoScript::TUIVideoScript(TUISilentHillScriptInterface* pMasterScript) // FUNCTION: SHH 0x10dae8e0
@@ -507,8 +515,9 @@ void _UI::TUIOptionSliderScript::Tick(float elapsed) // FUNCTION: SHH 0x10dad260
 }
 #endif
 
-void _UI::TUIOptionSliderScript::UpdateSliderList() // FUNCTION: SHH 0x10dad990 // STUB: SHH360 0x82ad8578
+void _UI::TUIOptionSliderScript::UpdateSliderList() // FUNCTION: SHH 0x10dad990 // FUNCTION: SHH360 0x82ad8578
 {
+#ifndef _XBOX
 	if (TManager_SilentHill::GameMode() == 0)
 	{
 		m_dOptionSliderList[Slider_Brightness] = rtti_cast<TUITextureScreenItem>(GetScriptInterface()->GetManager()->GetScreenList()->GetScreen(TIDStringLiteral("VideoScreen"))->GetScreenItem("BrightnessSlider"));
@@ -562,6 +571,17 @@ void _UI::TUIOptionSliderScript::UpdateSliderList() // FUNCTION: SHH 0x10dad990 
 	{
 		UpdateSlider(Slider_ForceBrightness, (float)((IStandard->base.pIF->pDynamicParams->gamma - -1.0) / 1.0));
 	}
+#else
+	UpdateSlider(Slider_Brightness, (IStandard->base.pIF->pDynamicParams->gamma - -1.0f) / 1.0f);
+	UpdateSlider(Slider_MusicVolume, (IStandard->base.pIF->pDynamicParams->soundVolumeMusic - 0.0f) / 1.0f);
+	UpdateSlider(Slider_VoiceVolume, (IStandard->base.pIF->pDynamicParams->soundVolumeVoice - 0.0f) / 1.0f);
+	UpdateSlider(Slider_RadioVolume, (ISilentHillRadio::s_globalRadioVolume - 0.0f) / 1.0f);
+	UpdateSlider(Slider_EffectsVolume, (IStandard->base.pIF->pDynamicParams->soundVolumeFX - 0.0f) / 1.0f);
+	if (TManager_SilentHill::GameMode() == 0)
+	{
+		UpdateSlider(Slider_ForceBrightness, (IStandard->base.pIF->pDynamicParams->gamma - -1.0f) / 1.0f);
+	}
+#endif
 }
 
 void _UI::TUIOptionSliderScript::UpdateSlider(_UI::EOptionsScreenSliderType eType, float percent) // FUNCTION: SHH 0x10dae5f0 // FUNCTION: SHH360 0x82ad7c30

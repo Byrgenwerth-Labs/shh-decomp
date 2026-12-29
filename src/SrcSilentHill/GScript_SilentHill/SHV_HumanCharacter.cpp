@@ -1913,7 +1913,7 @@ void char_script_Human::Item_SwitchEquipType(bool bPlayAnimation) // FUNCTION: S
 	}
 }
 
-void char_script_Human::Melee_OfferAttacks() // FUNCTION: SHH 0x10ae8260 // STUB: SHH360 0x82ddf870
+void char_script_Human::Melee_OfferAttacks() // FUNCTION: SHH 0x10ae8260 // FUNCTION: SHH360 0x82ddf870
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Human);
 	if (c.Item_IsWeaponInHand(9, -1) || c.Item_IsWeaponInHand(10, -1))
@@ -1923,15 +1923,27 @@ void char_script_Human::Melee_OfferAttacks() // FUNCTION: SHH 0x10ae8260 // STUB
 		switch (iRandomAttack)
 		{
 		case 0:
+#ifdef _XBOX
+			c.AI_Blend(c.bLightAttack, sq_idx_Shotgun_Butt, 0, 10, false, 24);
+#else
 			c.AI_Blend(c.bHeavyAttack, sq_idx_Shotgun_Butt, 0, 10, false, 24);
+#endif
 			break;
 		case 1:
+#ifdef _XBOX
+			c.AI_Blend(c.bLightAttack, sq_idx_Shotgun_Hook, 0, 10, false, 24);
+#else
 			c.AI_Blend(c.bHeavyAttack, sq_idx_Shotgun_Hook, 0, 10, false, 24);
+#endif
 			break;
 		}
 	}
 	if (c.Item_IsWeaponInHand(11, -1) || c.Item_IsWeaponInHand(8, -1))
+#ifdef _XBOX
+		c.AI_Blend(c.bLightAttack, sq_idx_Pistol_Whip, 0, 10, false, 24);
+#else
 		c.AI_Blend(c.bHeavyAttack, sq_idx_Pistol_Whip, 0, 10, false, 24);
+#endif
 	if (c.Item_IsWeaponInHand(2, -1))
 	{
 		c.Melee_OfferGroundAttacks();
@@ -5481,18 +5493,6 @@ void char_script_Human::Interact_ProcessAction() // FUNCTION: SHH 0x10af0130 // 
 		c.Interact_CheckReachForPickup();
 	}
 }
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 

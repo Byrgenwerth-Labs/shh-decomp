@@ -3112,6 +3112,13 @@ bool ICharacter::InitScript() // FUNCTION: SHH 0x1051f0c0 // STUB: SHH360 0x8254
 
 
 
+
+
+
+
+
+
+
 	TTimerManager::PopTimer(__FILE__, __LINE__);
 	m_script->m_attackTable = pAttackTable;
 	for (int i = 0; i < pReactionTable.Length(); ++i) m_script->m_reactTable.Add(pReactionTable[i]);
@@ -3243,13 +3250,6 @@ void ICharacter::SetPlayerUnlimitedAmmo(void* lpvData) // FUNCTION: SHH 0x1051fc
 	pChar = static_cast<ICharacter*>(TGO::GetPlayer());
 	pChar->SetUnlimitedAmmo(nValue == 1);
 }
-
-
-
-
-
-
-
 
 
 
@@ -4711,11 +4711,15 @@ void ICharacter::Teleport_TargetRelative(unsigned int nTargetID, float distance,
 	}
 }
 
-void ICharacter::Teleport_ToTargetPoint(float fDelayTime) // FUNCTION: SHH 0x10525a60 // STUB: SHH360 0x8253de60
+void ICharacter::Teleport_ToTargetPoint(float fDelayTime) // FUNCTION: SHH 0x10525a60 // FUNCTION: SHH360 0x8253de60
 {
 	if (fDelayTime > 0.0)
 	{
+#ifdef _XBOX
+		TGO::CreateObjectTimer(this, 2, (int)(fDelayTime * 1000.0f), false);
+#else
 		TGO::CreateObjectTimer(this, 2, (int)(fDelayTime * 1000.0), false);
+#endif
 		Ghost();
 		return;
 	}
@@ -4811,7 +4815,7 @@ void ICharacter::Ghost() // FUNCTION: SHH 0x10525f10 // FUNCTION: SHH360 0x82531
 		m_worldCollisionRep->Disable();
 }
 
-void ICharacter::UnGhost() // FUNCTION: SHH 0x10525ff0 // STUB: SHH360 0x825460f8
+void ICharacter::UnGhost() // FUNCTION: SHH 0x10525ff0 // FUNCTION: SHH360 0x825460f8
 {
 	if (!Ghosted())
 		return;
@@ -4857,9 +4861,15 @@ void ICharacter::UnGhost() // FUNCTION: SHH 0x10525ff0 // STUB: SHH360 0x825460f
 	{
 		if (m_physicsRep)
 			GetPhysics()->EnableAllCollision(true);
+#ifdef _XBOX
+	}
+	if (m_worldCollisionRep)
+		m_worldCollisionRep->Enable();
+#else
 		if (m_worldCollisionRep)
 			m_worldCollisionRep->Enable();
 	}
+#endif
 }
 
 void ICharacter::Trigger() // FUNCTION: SHH 0x105262a0 // FUNCTION: SHH360 0x825316c8
@@ -4909,16 +4919,6 @@ float ICharacter::GetScriptEditorTick() const // FUNCTION: SHH 0x10526570 // FUN
 {	return TInGameSequenceEditor::Instance()->GetTickTime(); }
 void ICharacter::Momentum_Clear() // FUNCTION: SHH 0x105265a0 // FUNCTION: SHH360 0x82543448
 {	pScriptData->physical.dQueuedMomentum.Clear(); }
-
-
-
-
-
-
-
-
-
-
 
 
 

@@ -259,7 +259,12 @@ public:
 	void LoadTertiaryModel(const char* modelName);
 	void SwapForTertiaryModel();
 	bool IsUsingTertiaryModel();
-	bool IsRadioVisible(); bool IsFlashLightVisible(); void SetPlayerDied(); void Flashlight_SetTargetBoneFacing();
+#ifndef _XBOX
+	bool IsRadioVisible();
+	bool IsFlashLightVisible();
+	void SetPlayerDied();
+#endif
+	void Flashlight_SetTargetBoneFacing();
 	static bool m_unDeadStripped;
 };
 

@@ -15,13 +15,13 @@
 #include "../../GHavokPhysics/HavokRigidBodyApi.h"
 #include "../../GHavokPhysics/HavokRigidBody.h"
 #include "StdMemory.h"
-
 INSTANCE_IMPLEMENT(IDynamicMesh, IMesh) // FUNCTION: SHH 0x10298970 // FUNCTION: SHH 0x10298980 // FUNCTION: SHH 0x10298990 // FUNCTION: SHH 0x102989a0 // FUNCTION: SHH 0x102989b0 // FUNCTION: SHH360 0x8237da08 // FUNCTION: SHH360 0x8237da18 // FUNCTION: SHH360 0x8237da28 // FUNCTION: SHH360 0x8237da30 // FUNCTION: SHH360 0x8237da40
 INSTANCE_IMPLEMENT(IRagdollAttachment, IEntity) // FUNCTION: SHH 0x10299610 // FUNCTION: SHH 0x10299620 // FUNCTION: SHH 0x10299630 // FUNCTION: SHH 0x10299640 // FUNCTION: SHH 0x10299650 // FUNCTION: SHH360 0x8237dd78 // FUNCTION: SHH360 0x8237dd88 // FUNCTION: SHH360 0x8237dd98 // FUNCTION: SHH360 0x8237dda0 // FUNCTION: SHH360 0x8237ddb0
-
-IDynamicMesh::IDynamicMesh() // FUNCTION: SHH 0x102989f0 // STUB: SHH360 0x8237fc30
+IDynamicMesh::IDynamicMesh() // FUNCTION: SHH 0x102989f0 // FUNCTION: SHH360 0x8237fc30
 	: m_fLastImpactStimulus(0.0f)
+#ifndef _XBOX
 	, m_fDeactivateTimer(-1.0f)
+#endif
 	, m_bStartRagdoll(false)
 {
 	managerFlags |= 0x40;
@@ -33,7 +33,7 @@ IDynamicMesh::IDynamicMesh() // FUNCTION: SHH 0x102989f0 // STUB: SHH360 0x8237f
 	m_myClass = PHYSICS_CLASS_DYNAMIC;
 }
 
-void IDynamicMesh::Prop_Serialize() // FUNCTION: SHH 0x10298b00 // STUB: SHH360 0x82380460
+void IDynamicMesh::Prop_Serialize() // FUNCTION: SHH 0x10298b00 // FUNCTION: SHH360 0x82380460
 {
 	IMesh::Prop_Serialize();
 	GetClassScriptDef()->Prop_AddStr("CollisionSoundEntry", m_collisionSoundEntry, 0);
@@ -48,7 +48,7 @@ void IDynamicMesh::PreCache() // FUNCTION: SHH 0x10298b90 // FUNCTION: SHH360 0x
 		static_cast<ICollisionSoundManager*>(ICollisionSoundManager::GetSingleton())->PreCacheSoundEntry(m_collisionSoundEntry);
 }
 
-bool IDynamicMesh::Init() // FUNCTION: SHH 0x10298c00 // STUB: SHH360 0x8237ec20
+bool IDynamicMesh::Init() // FUNCTION: SHH 0x10298c00 // FUNCTION: SHH360 0x8237ec20
 {
 	memory::TScopeMemTracker memTracker("DynamicMesh", MEMORYGROUP_ENVIRONMENT_ART);
 	physics::SetAllocationMark(8);
@@ -85,7 +85,7 @@ bool IDynamicMesh::Init() // FUNCTION: SHH 0x10298c00 // STUB: SHH360 0x8237ec20
 	return true;
 }
 
-void IDynamicMesh::Event_Bump(const TEventParams_Bump& bump, TEventOutput_Bump& output) // FUNCTION: SHH 0x10298e80 // STUB: SHH360 0x82380648
+void IDynamicMesh::Event_Bump(const TEventParams_Bump& bump, TEventOutput_Bump& output) // FUNCTION: SHH 0x10298e80 // FUNCTION: SHH360 0x82380648
 {
 	if (!m_collisionSoundEntry.IsEmpty())
 	{
@@ -96,8 +96,10 @@ void IDynamicMesh::Event_Bump(const TEventParams_Bump& bump, TEventOutput_Bump& 
 			if (dBodies[iBody]->GetLinearVelocity().LengthSquared() > 16.0)
 			{
 				static_cast<ICollisionSoundManager*>(ICollisionSoundManager::GetSingleton())->PlaySound(GetID(), bump, m_collisionSoundEntry);
+#ifndef _XBOX
 				if (bump.m_otherRep->GetOwner() == TGO::GetPlayer())
 					m_fDeactivateTimer = 15.0f;
+#endif
 				if (m_fLastImpactStimulus == 0.0 || TGO::GetTotalElapsedGameTime() - m_fLastImpactStimulus > 3.0)
 				{
 					TGO::MakeNoise(this, Mtx_GetWorld().GetTranslation(), 100.0f, STIMTYPE_ObjectImpactSound, 0);
@@ -108,7 +110,6 @@ void IDynamicMesh::Event_Bump(const TEventParams_Bump& bump, TEventOutput_Bump& 
 		}
 	}
 }
-
 void IDynamicMesh::Ghost() // FUNCTION: SHH 0x102990d0 // STUB: SHH360 0x8237eec0
 {
 	IMesh::Ghost();
@@ -121,7 +122,6 @@ void IDynamicMesh::Ghost() // FUNCTION: SHH 0x102990d0 // STUB: SHH360 0x8237eec
 		m_pMesh->m_pModel->SetVisible(false);
 	}
 }
-
 void IDynamicMesh::UnGhost() // FUNCTION: SHH 0x102991b0 // STUB: SHH360 0x8237efa0
 {
 	IMesh::UnGhost();
@@ -156,7 +156,7 @@ void IDynamicMesh::Event_ActivatedByPhysics() // FUNCTION: SHH 0x10299320 // FUN
 	SetManagerFlags(managerFlags | 8);
 }
 
-void IDynamicMesh::Event_DeactivatedByPhysics() // FUNCTION: SHH 0x10299350 // STUB: SHH360 0x8237db20
+void IDynamicMesh::Event_DeactivatedByPhysics() // FUNCTION: SHH 0x10299350 // FUNCTION: SHH360 0x8237db20
 {
 	IMesh::Event_DeactivatedByPhysics();
 	if (!m_bStartRagdoll)
@@ -196,12 +196,12 @@ void IDynamicMesh::GetRagdollBoneNames(TArray<TIDString>& dBonenames) // FUNCTIO
 	}
 }
 
-void IDynamicMesh::AddAttachmentPoint(IInstancePtr<IRagdollAttachment> pAttachment) // FUNCTION: SHH 0x10299530 // STUB: SHH360 0x82380850
+void IDynamicMesh::AddAttachmentPoint(IInstancePtr<IRagdollAttachment> pAttachment) // FUNCTION: SHH 0x10299530 // FUNCTION: SHH360 0x82380850
 {
 	m_dAttachmentPoints.AddUnique(pAttachment);
 }
 
-void IDynamicMesh::RemoveAttachmentPoint(IInstancePtr<IRagdollAttachment> pAttachment) // FUNCTION: SHH 0x102995b0 // STUB: SHH360 0x823801e0
+void IDynamicMesh::RemoveAttachmentPoint(IInstancePtr<IRagdollAttachment> pAttachment) // FUNCTION: SHH 0x102995b0 // FUNCTION: SHH360 0x823801e0
 {
 	m_dAttachmentPoints.RemoveItem(pAttachment);
 }
@@ -320,7 +320,7 @@ void IRagdollAttachment::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList) /
 // FUNCTION: SHH 0x1029a230 ?GetParentTypeInfo@IDynamicMesh@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x8237fea8
 // FUNCTION: SHH 0x1029a260 ?GetTypeName@IDynamicMesh@@UAEPBDXZ // FUNCTION: SHH360 0x8237fd38
 // FUNCTION: SHH 0x1029a280 ?IsEditorType@IDynamicMesh@@UBE_NXZ // FUNCTION: SHH360 0x8237fd48
-// FUNCTION: SHH 0x1029a290 ??_EIDynamicMesh@@UAEPAXI@Z // STUB: SHH360 0x82380178
+// FUNCTION: SHH 0x1029a290 ??_EIDynamicMesh@@UAEPAXI@Z // FUNCTION: SHH360 0x82380178
 // FUNCTION: SHH 0x1029c2b0 ?GetTypeInfo@IRagdollAttachment@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x8237e490
 // FUNCTION: SHH 0x1029c2e0 ?IsTypeOf@IRagdollAttachment@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x8237e4c8
 // FUNCTION: SHH 0x1029c370 ?GetParentTypeInfo@IRagdollAttachment@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x8237e558

@@ -1249,11 +1249,13 @@ void char_script_Alex::Unlockable_OverrideStatus(bool& bUnlockableFlag, int& iDe
 
 
 
-void char_script_Alex::Mesh_UpdateHiddenStatus() // FUNCTION: SHH 0x108c77a0 // STUB: SHH360 0x82c69a00
+void char_script_Alex::Mesh_UpdateHiddenStatus() // FUNCTION: SHH 0x108c77a0 // FUNCTION: SHH360 0x82c69a00
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Alex);
 
+#ifndef _XBOX
 	if (c.IsRadioVisible())
+#endif
 	{
 		const bool bInPrecision = c.GetCurrentState() && c.GetCurrentState()->GetScore() == 6;
 		if (bInPrecision && !c.IV.WalkieTalkie_MeshHidden)
@@ -1268,6 +1270,42 @@ void char_script_Alex::Mesh_UpdateHiddenStatus() // FUNCTION: SHH 0x108c77a0 // 
 		}
 	}
 
+#ifdef _XBOX
+	const bool bHideKnife = !c.IV.LargeKnife_Owned || c.IV.Current_PickupID == c.IV.LargeKnife_ID || c.IV.Current_PickupID == c.IV.Dagger_ID;
+	if (!c.IV.LargeKnife_MeshHidden && bHideKnife)
+	{
+		c.IV.LargeKnife_MeshHidden = true;
+		c.Mesh_Hide("AlexKnife_Mesh");
+	}
+	else if (c.IV.LargeKnife_MeshHidden && !bHideKnife)
+	{
+		c.IV.LargeKnife_MeshHidden = false;
+		c.Mesh_Show("AlexKnife_Mesh");
+	}
+
+	const bool bHidePistol = !c.IV.Pistol_Owned || c.IV.Current_PickupID == c.IV.Pistol_ID;
+	if (!c.IV.Pistol_MeshHidden && bHidePistol)
+	{
+		c.IV.Pistol_MeshHidden = true;
+		c.Mesh_Hide("AlexGun_Mesh");
+	}
+	else if (c.IV.Pistol_MeshHidden && !bHidePistol)
+	{
+		c.IV.Pistol_MeshHidden = false;
+		c.Mesh_Show("AlexGun_Mesh");
+	}
+
+	if (c.Item_IsWeaponInHand(1, -1))
+	{
+		c.IV.BareHands_FadedDown = true;
+		c.Inventory_FadeDown(-1.0f);
+	}
+	else if (c.IV.BareHands_FadedDown)
+	{
+		c.IV.BareHands_FadedDown = false;
+		c.Inventory_FadeUp(-1.0f);
+	}
+#else
 	if (c.Item_IsWeaponInHand(1, -1))
 	{
 		c.IV.LargeKnife_MeshHidden = true;
@@ -1278,32 +1316,8 @@ void char_script_Alex::Mesh_UpdateHiddenStatus() // FUNCTION: SHH 0x108c77a0 // 
 		c.IV.LargeKnife_MeshHidden = false;
 		c.Inventory_FadeUp(-1.0f);
 	}
+#endif
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 void char_script_Alex::AnimCam_StopFinisherCam() // FUNCTION: SHH 0x108c7910 // FUNCTION: SHH360 0x82c660c8
 {

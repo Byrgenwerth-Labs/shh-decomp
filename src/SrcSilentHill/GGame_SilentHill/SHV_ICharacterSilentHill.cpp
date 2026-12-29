@@ -1181,7 +1181,7 @@ void THeldItemIK::Update(float Elapsed) // FUNCTION: SHH 0x10cd5090 // STUB: SHH
 
 
 
-TFootIK::TFootIK(void* skelInst, ICharacterSilentHill* pCharacter) // FUNCTION: SHH 0x10cd5260 // STUB: SHH360 0x82a3e520
+TFootIK::TFootIK(void* skelInst, ICharacterSilentHill* pCharacter) // FUNCTION: SHH 0x10cd5260 // FUNCTION: SHH360 0x82a3e520
 	: HavokAnimationAPI::THavokIKFoot(skelInst), m_pCharacter(pCharacter)
 {
 	Init();
@@ -1190,7 +1190,7 @@ TFootIK::TFootIK(void* skelInst, ICharacterSilentHill* pCharacter) // FUNCTION: 
 
 
 
-void TFootIK::Init() // FUNCTION: SHH 0x10cd52d0 // STUB: SHH360 0x82a3d498
+void TFootIK::Init() // FUNCTION: SHH 0x10cd52d0 // FUNCTION: SHH360 0x82a3d498
 {
 	TIDString charname(m_pCharacter->pBaseInformation->m_ScriptName);
 	ICharacterVariationManager* pMgr = (ICharacterVariationManager*)ICharacterVariationManager::GetSingleton();
