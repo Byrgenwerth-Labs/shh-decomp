@@ -23,14 +23,16 @@ struct TLevelPropertiesPersistent {
 }; // sizeof 0x20
 
 struct ILevelProperties : public IInstance /* +0x0 */ {
-	INSTANCE_DECLARE(ILevelProperties, IInstance, true) // FUNCTION: SHH 0x1035e800 // FUNCTION: SHH 0x1035e830 // FUNCTION: SHH 0x1035e8b0 // FUNCTION: SHH 0x1035e8e0 // FUNCTION: SHH 0x1035e900 // STUB: SHH360 0x82418f20 // STUB: SHH360 0x82418f58 // STUB: SHH360 0x82418fe8 // STUB: SHH360 0x82418f08 // STUB: SHH360 0x82418f18
+	INSTANCE_DECLARE(ILevelProperties, IInstance, true) // FUNCTION: SHH 0x1035e800 // FUNCTION: SHH 0x1035e830 // FUNCTION: SHH 0x1035e8b0 // FUNCTION: SHH 0x1035e8e0 // FUNCTION: SHH 0x1035e900 // FUNCTION: SHH360 0x82418f20 // FUNCTION: SHH360 0x82418f58 // FUNCTION: SHH360 0x82418fe8 // FUNCTION: SHH360 0x82418f08 // FUNCTION: SHH360 0x82418f18
 	typedef IInstance Parent;
 	ILevelProperties(); // ilevelproperties.cpp:93
 	virtual ~ILevelProperties(); // override, ilevelproperties.cpp:123
 	virtual void Prop_Serialize(); // override, ilevelproperties.cpp:339
 	virtual void PreCache(); // override, ilevelproperties.cpp:134
 	virtual bool Init(); // override, ilevelproperties.cpp:152
+#ifndef _XBOX
 	virtual void SlayEd_Init(); void GetSoundCategory(TString& soundBank, TString& cue, TString& category); // PC only
+#endif
 	virtual void InitLevelLoaded(); // override, ilevelproperties.cpp:318
 	virtual void Tick(const TGTickParams& params); // vtbl slot 43, ilevelproperties.cpp:372
 	static TArray<TString>& GetXMLEffectsList(); // ilevelproperties.cpp:602
@@ -48,8 +50,10 @@ struct ILevelProperties : public IInstance /* +0x0 */ {
 	TString m_xmlSpecialFXFile; /* +0x03C */
 	TString m_soundLevelDependencyFile; /* +0x040 */
 	TString m_soundLevelConfigFile; /* +0x044 */
+#ifndef _XBOX
 	TString unk48; /* +0x048, PC only */
 	TXactInfoReader* m_pXactInfoReader; /* +0x04C, PC only */
+#endif
 	TRGB m_sceneAmbientColor; /* +0x050 */
 	TRGB m_characterAmbientColor; /* +0x05C */
 	TRGB m_playerAmbientColor; /* +0x068 */

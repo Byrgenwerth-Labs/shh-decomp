@@ -204,3 +204,7 @@ template bool TArray<unsigned int>::Remove(int);
 // FUNCTION: SHH 0x10073cb0 ?SetAllocLength@?$TArray@PAUIObject@@@@QAEXH@Z
 // FUNCTION: SHH 0x10073e60 ?Allocate@?$TArray@PAUIObject@@@@CAPAPAUIObject@@H@Z
 // FUNCTION: SHH 0x10073eb0 ?Erase@?$TArray@PAUIObject@@@@QAEXPAPAUIObject@@0@Z
+
+// Inline and compiler-generated functions emitted by this object.
+// FUNCTION: SHH360 0x829d3508 ??1TNMFaceBlockerIDSet@@QAA@XZ
+// FUNCTION: SHH360 0x829d35e8 ??_GTNMFaceBlockerIDSet@@QAAPAXI@Z

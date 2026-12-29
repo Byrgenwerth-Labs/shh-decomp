@@ -13,8 +13,8 @@
 #include "../../Slayer/StdGlobal/StdGlobalParams.h"
 #include "ICharacter.h"
 // flags: /D RND_EXTERNAL
-struct TSortProspectsStalkStateSHV
-{
+// flags-x360: /D RND_EXTERNAL
+struct TSortProspectsStalkStateSHV {
 	TSortProspectsStalkStateSHV(ICharacter* pMe) : pMe(pMe) {}
 	float Score(TGTargetProspect& pTarg);
 	bool operator()(TGTargetProspect& target1, TGTargetProspect& target2)
@@ -205,7 +205,7 @@ void char_script_BaseCharacter::EnableInvertedGravity(bool bStickToGravity) // F
 
 
 
-bool char_script_BaseCharacter::GetFlashlightDirection(TVector& vDir) // FUNCTION: SHH 0x10dd9f00 // STUB: SHH360 0x82af3fd0
+bool char_script_BaseCharacter::GetFlashlightDirection(TVector& vDir) // FUNCTION: SHH 0x10dd9f00 // FUNCTION: SHH360 0x82af3fd0
 {
 	IAlex* pAlex = rtti_cast<IAlex>(TGO::GetPlayer());
 	if (pAlex && TFlashlight::m_bOn)
@@ -216,7 +216,7 @@ bool char_script_BaseCharacter::GetFlashlightDirection(TVector& vDir) // FUNCTIO
 	return false;
 }
 
-void char_script_BaseCharacter::SetFrontHitAngle(float degrees) // FUNCTION: SHH 0x10dd9f70 // STUB: SHH360 0x82af0710
+void char_script_BaseCharacter::SetFrontHitAngle(float degrees) // FUNCTION: SHH 0x10dd9f70 // FUNCTION: SHH360 0x82af0710
 {
 	ICharacterSilentHill* pChar = static_cast<ICharacterSilentHill*>(m_owner);
 
@@ -225,7 +225,7 @@ void char_script_BaseCharacter::SetFrontHitAngle(float degrees) // FUNCTION: SHH
 	pChar->m_hitAngleFront = cosf(degrees * RADIANS_PER_DEGREE);
 }
 
-void char_script_BaseCharacter::SetBackHitAngle(float degrees) // FUNCTION: SHH 0x10dda040 // STUB: SHH360 0x82af07c0
+void char_script_BaseCharacter::SetBackHitAngle(float degrees) // FUNCTION: SHH 0x10dda040 // FUNCTION: SHH360 0x82af07c0
 {
 	ICharacterSilentHill* pChar = static_cast<ICharacterSilentHill*>(m_owner);
 
@@ -235,7 +235,7 @@ void char_script_BaseCharacter::SetBackHitAngle(float degrees) // FUNCTION: SHH 
 }
 
 
-bool char_script_BaseCharacter::StartWeaponArmed() // FUNCTION: SHH 0x10dda110 // STUB: SHH360 0x82af4080
+bool char_script_BaseCharacter::StartWeaponArmed() // FUNCTION: SHH 0x10dda110 // FUNCTION: SHH360 0x82af4080
 {
 	ICharacterSilentHill* pCharacter = rtti_cast<ICharacterSilentHill>(m_owner);
 	if (pCharacter && pCharacter->m_bScriptStartWeaponArmed)
@@ -634,7 +634,7 @@ bool char_script_BaseCharacter::Needler_SnapToCeiling(float castDistance) // FUN
 }
 
 
-bool char_script_BaseCharacter::Needler_StartOnCeiling() // FUNCTION: SHH 0x10ddb840 // STUB: SHH360 0x82af46b0
+bool char_script_BaseCharacter::Needler_StartOnCeiling() // FUNCTION: SHH 0x10ddb840 // FUNCTION: SHH360 0x82af46b0
 {
 	INeedler* pNeedler = rtti_cast<INeedler>(m_owner);
 	if (pNeedler)
@@ -645,7 +645,7 @@ bool char_script_BaseCharacter::Needler_StartOnCeiling() // FUNCTION: SHH 0x10dd
 
 
 
-bool char_script_BaseCharacter::Order_WeaponIsNone() // FUNCTION: SHH 0x10ddb880 // STUB: SHH360 0x82af4730
+bool char_script_BaseCharacter::Order_WeaponIsNone() // FUNCTION: SHH 0x10ddb880 // FUNCTION: SHH360 0x82af4730
 {
 	IOrder* pOrder = rtti_cast<IOrder>(m_owner);
 	if (pOrder && pOrder->m_sOrderWeapon == "None")
@@ -656,7 +656,7 @@ bool char_script_BaseCharacter::Order_WeaponIsNone() // FUNCTION: SHH 0x10ddb880
 
 
 
-bool char_script_BaseCharacter::Order_WeaponIsPipe() // FUNCTION: SHH 0x10ddb8d0 // STUB: SHH360 0x82af47b8
+bool char_script_BaseCharacter::Order_WeaponIsPipe() // FUNCTION: SHH 0x10ddb8d0 // FUNCTION: SHH360 0x82af47b8
 {
 	IOrder* pOrder = rtti_cast<IOrder>(m_owner);
 	if (pOrder && pOrder->m_sOrderWeapon == "Pipe")
@@ -666,7 +666,7 @@ bool char_script_BaseCharacter::Order_WeaponIsPipe() // FUNCTION: SHH 0x10ddb8d0
 
 
 
-bool char_script_BaseCharacter::Order_WeaponIsRifle() // FUNCTION: SHH 0x10ddb920 // STUB: SHH360 0x82af4840
+bool char_script_BaseCharacter::Order_WeaponIsRifle() // FUNCTION: SHH 0x10ddb920 // FUNCTION: SHH360 0x82af4840
 {
 	IOrder* pOrder = rtti_cast<IOrder>(m_owner);
 	if (pOrder && pOrder->m_sOrderWeapon == "Rifle")
@@ -677,7 +677,7 @@ bool char_script_BaseCharacter::Order_WeaponIsRifle() // FUNCTION: SHH 0x10ddb92
 
 
 
-void char_script_BaseCharacter::Order_SetWeapon(const char* weaponName) // FUNCTION: SHH 0x10ddb970 // STUB: SHH360 0x82af48c8
+void char_script_BaseCharacter::Order_SetWeapon(const char* weaponName) // FUNCTION: SHH 0x10ddb970 // FUNCTION: SHH360 0x82af48c8
 {
 	IOrder* pOrder = rtti_cast<IOrder>(m_owner);
 	if (pOrder)
@@ -1382,13 +1382,13 @@ void char_script_BaseCharacter::DisableHeadTracking() // FUNCTION: SHH 0x10dde1b
 
 
 
-const TVector& char_script_BaseCharacter::GetWeaponTargetBodyFollow() // FUNCTION: SHH 0x10dde1e0 // STUB: SHH360 0x82af1528
+const TVector& char_script_BaseCharacter::GetWeaponTargetBodyFollow() // FUNCTION: SHH 0x10dde1e0 // FUNCTION: SHH360 0x82af1528
 {
 	ICharacterSilentHill* pCharacter = static_cast<ICharacterSilentHill*>(m_owner);
 	return pCharacter->m_weaponTargetBodyFollow;
 }
 
-const TVector& char_script_BaseCharacter::GetWeaponTargetHeadFollow() // FUNCTION: SHH 0x10dde200 // STUB: SHH360 0x82af1538
+const TVector& char_script_BaseCharacter::GetWeaponTargetHeadFollow() // FUNCTION: SHH 0x10dde200 // FUNCTION: SHH360 0x82af1538
 {
 	ICharacterSilentHill* pCharacter = static_cast<ICharacterSilentHill*>(m_owner);
 	return pCharacter->m_weaponTargetHeadFollow;
@@ -1428,7 +1428,7 @@ void char_script_BaseCharacter::SetWeaponTargetStraightAhead(float numInches) //
 
 
 
-void char_script_BaseCharacter::Strafe_SetTranslation(const TVector& trans) // FUNCTION: SHH 0x10dde350 // STUB: SHH360 0x82af1588
+void char_script_BaseCharacter::Strafe_SetTranslation(const TVector& trans) // FUNCTION: SHH 0x10dde350 // FUNCTION: SHH360 0x82af1588
 {
 	ICharacterSilentHill* pCharacter = static_cast<ICharacterSilentHill*>(m_owner);
 	pCharacter->m_rangedTranslationVec = trans;
@@ -1458,13 +1458,13 @@ void char_script_BaseCharacter::SetScreenFilter_off() // FUNCTION: SHH 0x10dde45
 	static_cast<IScreenFilterMgr*>(IScreenFilterMgr::GetSingleton())->StopScreenFilter();
 }
 
-void char_script_BaseCharacter::SnapBodyAndHeadToTarget(const TVector& target) // FUNCTION: SHH 0x10dde470 // STUB: SHH360 0x82af16d0
+void char_script_BaseCharacter::SnapBodyAndHeadToTarget(const TVector& target) // FUNCTION: SHH 0x10dde470 // FUNCTION: SHH360 0x82af16d0
 {
 	ICharacterSilentHill* pCharacter = static_cast<ICharacterSilentHill*>(m_owner);
 	pCharacter->m_weaponTargetBodyFollow = pCharacter->m_weaponTargetHeadFollow = target;
 }
 
-void char_script_BaseCharacter::HeadTrackingAdditionalRotation(float yawDegrees, float pitchDegrees, float secsToFalloffToZero) // FUNCTION: SHH 0x10dde4d0 // STUB: SHH360 0x82af5480
+void char_script_BaseCharacter::HeadTrackingAdditionalRotation(float yawDegrees, float pitchDegrees, float secsToFalloffToZero) // FUNCTION: SHH 0x10dde4d0 // FUNCTION: SHH360 0x82af5480
 {
 	if (IAlex* pAlex = rtti_cast<IAlex>(m_owner))
 	{
@@ -2184,7 +2184,7 @@ void char_script_BaseCharacter::Swarm_SetFacingBlendTarget(float blend0to1) // F
 	pCharacter->GetSwarmAttachmentManager()->SetBlendAmount(blend0to1);
 }
 
-bool char_script_BaseCharacter::Swarm_AttachToAttachmentPoint() // FUNCTION: SHH 0x10de0660 // STUB: SHH360 0x82af5d58
+bool char_script_BaseCharacter::Swarm_AttachToAttachmentPoint() // FUNCTION: SHH 0x10de0660 // FUNCTION: SHH360 0x82af5d58
 {
 	ICharacterSilentHill* pSHVChar = static_cast<ICharacterSilentHill*>(m_owner);
 	if (pSHVChar->GetSwarmAttachmentManager()->Attach())
@@ -2243,7 +2243,7 @@ void char_script_BaseCharacter::Swarm_SetEndOffset(float x, float y, float z, fl
 	pCharacter->GetSwarmAttachmentManager()->SetOffset(false, TVector(x, y, z), blendTimeInSecs);
 }
 
-void char_script_BaseCharacter::Swarm_DetachBugOnAttachment(int attachmentID) // FUNCTION: SHH 0x10de08b0 // STUB: SHH360 0x82af5df8
+void char_script_BaseCharacter::Swarm_DetachBugOnAttachment(int attachmentID) // FUNCTION: SHH 0x10de08b0 // FUNCTION: SHH360 0x82af5df8
 {
 
 
@@ -2362,7 +2362,7 @@ void char_script_BaseCharacter::Swarm_HurtPlayer(int damage) // FUNCTION: SHH 0x
 
 
 
-bool char_script_BaseCharacter::InvestigationTransitionRequested() // FUNCTION: SHH 0x10de0bd0 // STUB: SHH360 0x82af5fe8
+bool char_script_BaseCharacter::InvestigationTransitionRequested() // FUNCTION: SHH 0x10de0bd0 // FUNCTION: SHH360 0x82af5fe8
 {
 	int seq_idx = -1; // Original quirk: the transition query leaves this sequence index unused.
 
@@ -2382,7 +2382,7 @@ bool char_script_BaseCharacter::InvestigationTransitionRequested() // FUNCTION: 
 
 
 
-int char_script_BaseCharacter::InvestigationGetSequenceIdx() // FUNCTION: SHH 0x10de0c30 // STUB: SHH360 0x82af6080
+int char_script_BaseCharacter::InvestigationGetSequenceIdx() // FUNCTION: SHH 0x10de0c30 // FUNCTION: SHH360 0x82af6080
 {
 	int sequenceIdx = -1;
 
@@ -2438,7 +2438,7 @@ int char_script_BaseCharacter::InvestigationGetSequenceIdx() // FUNCTION: SHH 0x
 
 
 
-bool char_script_BaseCharacter::InvestigationInvitationActive() // FUNCTION: SHH 0x10de0ca0 // STUB: SHH360 0x82af6118
+bool char_script_BaseCharacter::InvestigationInvitationActive() // FUNCTION: SHH 0x10de0ca0 // FUNCTION: SHH360 0x82af6118
 {
 	if (IAlex* pAlex = rtti_cast<IAlex>(m_owner))
 	{
@@ -2453,7 +2453,7 @@ bool char_script_BaseCharacter::InvestigationInvitationActive() // FUNCTION: SHH
 
 
 
-bool char_script_BaseCharacter::InvestigationNotActive() // FUNCTION: SHH 0x10de0cf0 // STUB: SHH360 0x82af61b0
+bool char_script_BaseCharacter::InvestigationNotActive() // FUNCTION: SHH 0x10de0cf0 // FUNCTION: SHH360 0x82af61b0
 {
 	if (IAlex* pAlex = rtti_cast<IAlex>(m_owner))
 	{
@@ -2468,7 +2468,7 @@ bool char_script_BaseCharacter::InvestigationNotActive() // FUNCTION: SHH 0x10de
 
 
 
-void char_script_BaseCharacter::InvestigationInterrupted() // FUNCTION: SHH 0x10de0d40 // STUB: SHH360 0x82af6280
+void char_script_BaseCharacter::InvestigationInterrupted() // FUNCTION: SHH 0x10de0d40 // FUNCTION: SHH360 0x82af6280
 {
 	IAlex* pAlex = rtti_cast<IAlex>(m_owner);
 
@@ -2483,7 +2483,7 @@ void char_script_BaseCharacter::InvestigationInterrupted() // FUNCTION: SHH 0x10
 
 
 
-void char_script_BaseCharacter::InvestigationAction() // FUNCTION: SHH 0x10de0d80 // STUB: SHH360 0x82af62f8
+void char_script_BaseCharacter::InvestigationAction() // FUNCTION: SHH 0x10de0d80 // FUNCTION: SHH360 0x82af62f8
 {
 	if (IAlex* pAlex = rtti_cast<IAlex>(m_owner))
 	{
@@ -2496,7 +2496,7 @@ void char_script_BaseCharacter::InvestigationAction() // FUNCTION: SHH 0x10de0d8
 
 
 
-void char_script_BaseCharacter::InvestigationAction2() // FUNCTION: SHH 0x10de0dc0 // STUB: SHH360 0x82af6370
+void char_script_BaseCharacter::InvestigationAction2() // FUNCTION: SHH 0x10de0dc0 // FUNCTION: SHH360 0x82af6370
 {
 	if (IAlex* pAlex = rtti_cast<IAlex>(m_owner))
 	{
@@ -2509,7 +2509,7 @@ void char_script_BaseCharacter::InvestigationAction2() // FUNCTION: SHH 0x10de0d
 
 
 
-void char_script_BaseCharacter::InvestigationBack() // FUNCTION: SHH 0x10de0e00 // STUB: SHH360 0x82af63e8
+void char_script_BaseCharacter::InvestigationBack() // FUNCTION: SHH 0x10de0e00 // FUNCTION: SHH360 0x82af63e8
 {
 	if (IAlex* pAlex = rtti_cast<IAlex>(m_owner))
 	{
@@ -2522,7 +2522,7 @@ void char_script_BaseCharacter::InvestigationBack() // FUNCTION: SHH 0x10de0e00 
 
 
 
-void char_script_BaseCharacter::InvestigationInput(unsigned int BitPackedStickControls, unsigned int BitPackedDPadControls) // FUNCTION: SHH 0x10de0e40 // STUB: SHH360 0x82af6460
+void char_script_BaseCharacter::InvestigationInput(unsigned int BitPackedStickControls, unsigned int BitPackedDPadControls) // FUNCTION: SHH 0x10de0e40 // FUNCTION: SHH360 0x82af6460
 {
 	if (IAlex* pAlex = rtti_cast<IAlex>(m_owner))
 	{
@@ -2538,7 +2538,7 @@ void char_script_BaseCharacter::InvestigationInput(unsigned int BitPackedStickCo
 
 
 
-bool char_script_BaseCharacter::InvestigationGrabInitiated() // FUNCTION: SHH 0x10de0eb0 // STUB: SHH360 0x82af64f8
+bool char_script_BaseCharacter::InvestigationGrabInitiated() // FUNCTION: SHH 0x10de0eb0 // FUNCTION: SHH360 0x82af64f8
 {
 	if (IAlex* pAlex = rtti_cast<IAlex>(m_owner))
 	{
@@ -2553,7 +2553,7 @@ bool char_script_BaseCharacter::InvestigationGrabInitiated() // FUNCTION: SHH 0x
 
 
 
-bool char_script_BaseCharacter::InvestigationGrabDone() // FUNCTION: SHH 0x10de0f00 // STUB: SHH360 0x82af6588
+bool char_script_BaseCharacter::InvestigationGrabDone() // FUNCTION: SHH 0x10de0f00 // FUNCTION: SHH360 0x82af6588
 {
 	if (IAlex* pAlex = rtti_cast<IAlex>(m_owner))
 	{
@@ -2568,7 +2568,7 @@ bool char_script_BaseCharacter::InvestigationGrabDone() // FUNCTION: SHH 0x10de0
 
 
 
-bool char_script_BaseCharacter::InvestigationSwipeInitiated() // FUNCTION: SHH 0x10de0f50 // STUB: SHH360 0x82af6618
+bool char_script_BaseCharacter::InvestigationSwipeInitiated() // FUNCTION: SHH 0x10de0f50 // FUNCTION: SHH360 0x82af6618
 {
 	if (IAlex* pAlex = rtti_cast<IAlex>(m_owner))
 	{
@@ -2583,7 +2583,7 @@ bool char_script_BaseCharacter::InvestigationSwipeInitiated() // FUNCTION: SHH 0
 
 
 
-bool char_script_BaseCharacter::InvestigationOverTargetObject() // FUNCTION: SHH 0x10de0fa0 // STUB: SHH360 0x82af66a8
+bool char_script_BaseCharacter::InvestigationOverTargetObject() // FUNCTION: SHH 0x10de0fa0 // FUNCTION: SHH360 0x82af66a8
 {
 	if (IAlex* pAlex = rtti_cast<IAlex>(m_owner))
 	{
@@ -2598,7 +2598,7 @@ bool char_script_BaseCharacter::InvestigationOverTargetObject() // FUNCTION: SHH
 
 
 
-void char_script_BaseCharacter::Investigation_PerformAction(bool bPerformAction) // FUNCTION: SHH 0x10de1030 // STUB: SHH360 0x82af6768
+void char_script_BaseCharacter::Investigation_PerformAction(bool bPerformAction) // FUNCTION: SHH 0x10de1030 // FUNCTION: SHH360 0x82af6768
 {
 	if (IAlex* pAlex = rtti_cast<IAlex>(m_owner))
 	{
@@ -2612,7 +2612,7 @@ void char_script_BaseCharacter::Investigation_PerformAction(bool bPerformAction)
 
 
 
-void char_script_BaseCharacter::SendMessageToInvestigation(int MessageId, TScriptMessage* pMessage) // FUNCTION: SHH 0x10de1080 // STUB: SHH360 0x82af67f0
+void char_script_BaseCharacter::SendMessageToInvestigation(int MessageId, TScriptMessage* pMessage) // FUNCTION: SHH 0x10de1080 // FUNCTION: SHH360 0x82af67f0
 {
 	if (IAlex* pAlex = rtti_cast<IAlex>(m_owner))
 	{
@@ -2625,7 +2625,7 @@ void char_script_BaseCharacter::SendMessageToInvestigation(int MessageId, TScrip
 
 
 
-void char_script_BaseCharacter::Investigation_SetActionDelay(float actionDelay) // FUNCTION: SHH 0x10de10e0 // STUB: SHH360 0x82af6870
+void char_script_BaseCharacter::Investigation_SetActionDelay(float actionDelay) // FUNCTION: SHH 0x10de10e0 // FUNCTION: SHH360 0x82af6870
 {
 	if (IAlex* pAlex = rtti_cast<IAlex>(m_owner))
 	{
@@ -2638,7 +2638,7 @@ void char_script_BaseCharacter::Investigation_SetActionDelay(float actionDelay) 
 
 
 
-void char_script_BaseCharacter::Investigation_SetExitDelay(float exitDelay) // FUNCTION: SHH 0x10de1130 // STUB: SHH360 0x82af68f8
+void char_script_BaseCharacter::Investigation_SetExitDelay(float exitDelay) // FUNCTION: SHH 0x10de1130 // FUNCTION: SHH360 0x82af68f8
 {
 	if (IAlex* pAlex = rtti_cast<IAlex>(m_owner))
 	{
@@ -2651,7 +2651,7 @@ void char_script_BaseCharacter::Investigation_SetExitDelay(float exitDelay) // F
 
 
 
-void char_script_BaseCharacter::Investigation_GhostAllPlaceItems() // FUNCTION: SHH 0x10de1180 // STUB: SHH360 0x82af6980
+void char_script_BaseCharacter::Investigation_GhostAllPlaceItems() // FUNCTION: SHH 0x10de1180 // FUNCTION: SHH360 0x82af6980
 {
 	if (IAlex* pAlex = rtti_cast<IAlex>(m_owner))
 	{
@@ -2724,7 +2724,7 @@ void char_script_BaseCharacter::EnableFootLeveling(bool enable) // FUNCTION: SHH
 	if (pCharacter->m_pFootIK)
 		pCharacter->m_pFootIK->m_footIKData.m_footPlacementOn = enable;
 }
-void char_script_BaseCharacter::BloodBoss_TriggerCine(int iCine) // FUNCTION: SHH 0x10de1540 // STUB: SHH360 0x82af6bb0
+void char_script_BaseCharacter::BloodBoss_TriggerCine(int iCine) // FUNCTION: SHH 0x10de1540 // FUNCTION: SHH360 0x82af6bb0
 {
 	IBloodBoss* pBloodBoss = rtti_cast<IBloodBoss>(m_owner);
 	if (iCine == 1)
@@ -2740,7 +2740,7 @@ void char_script_BaseCharacter::BloodBoss_TriggerCine(int iCine) // FUNCTION: SH
 
 }
 
-void char_script_BaseCharacter::Asphyxia_TriggerCine() // FUNCTION: SHH 0x10de1600 // STUB: SHH360 0x82af6c90
+void char_script_BaseCharacter::Asphyxia_TriggerCine() // FUNCTION: SHH 0x10de1600 // FUNCTION: SHH360 0x82af6c90
 {
 	IAsphyxia* pAsphyxia = IAsphyxia::GetAsphyxia();
 	if (pAsphyxia && pAsphyxia->m_pTriggerCine)
@@ -2748,7 +2748,7 @@ void char_script_BaseCharacter::Asphyxia_TriggerCine() // FUNCTION: SHH 0x10de16
 }
 
 
-void char_script_BaseCharacter::Amnion_TriggerCine() // FUNCTION: SHH 0x10de1660 // STUB: SHH360 0x82af6cf8
+void char_script_BaseCharacter::Amnion_TriggerCine() // FUNCTION: SHH 0x10de1660 // FUNCTION: SHH360 0x82af6cf8
 {
 	IAmnion* pAmnion = rtti_cast<IAmnion>(m_owner);
 	if (pAmnion && pAmnion->m_pTriggerCine1)
@@ -3285,3 +3285,43 @@ template void TTargetFinder::SortProspects<TSortProspectsStalkStateSHV>(TArray<T
 // FUNCTION: SHH 0x10de5340 ??$_Sort_heap@PAUTGTargetProspect@@UTSortProspectsStalkStateSHV@@@std@@YAXPAUTGTargetProspect@@0UTSortProspectsStalkStateSHV@@@Z // Template emission or compiler-generated body remains to be verified. // FUNCTION: SHH360 0x82af8ca0
 // FUNCTION: SHH 0x10de56f0 ??$_Adjust_heap@PAUTGTargetProspect@@HU1@UTSortProspectsStalkStateSHV@@@std@@YAXPAUTGTargetProspect@@HHU1@UTSortProspectsStalkStateSHV@@@Z // Template emission or compiler-generated body remains to be verified. // FUNCTION: SHH360 0x82af3df0
 // FUNCTION: SHH 0x10de5890 ??$_Push_heap@PAUTGTargetProspect@@HU1@UTSortProspectsStalkStateSHV@@@std@@YAXPAUTGTargetProspect@@HHU1@UTSortProspectsStalkStateSHV@@@Z // Template emission or compiler-generated body remains to be verified. // FUNCTION: SHH360 0x82af2d80
+
+// Inline and compiler-generated functions emitted by this object.
+// FUNCTION: SHH360 0x82af0318 ?Set_SightRadius@TAIAttributes@@QAAXM@Z
+// FUNCTION: SHH360 0x82af0320 ?Set_HearingRadius@TAIAttributes@@QAAXM@Z
+// FUNCTION: SHH360 0x82af0328 ?GetHomingTarget@TTargetHomer@@QBAHXZ
+// FUNCTION: SHH360 0x82af0330 ?Block@TTC_BlockAllTargeting@@QAAXXZ
+// FUNCTION: SHH360 0x82af0340 ?Unblock@TTC_BlockAllTargeting@@QAAXXZ
+// FUNCTION: SHH360 0x82af0350 ?GetController_BlockAllTargeting@TCharacterHeadTracker@@QAAAAUTTC_BlockAllTargeting@@XZ
+// FUNCTION: SHH360 0x82af0360 ?GetProjectorLight@TFlashlight@@QAAPAUTRndProjectorLight@@XZ
+// FUNCTION: SHH360 0x82af0368 ?GetInvestigationBound@IAlex@@QAAPAUIInvestigation@@XZ
+// FUNCTION: SHH360 0x82af0370 ?GetAsphyxia@IAsphyxia@@SAPAU1@XZ
+// FUNCTION: SHH360 0x82af0380 ?IsCameraInputLocked@ICameraControlManager@@QBA_NXZ
+// FUNCTION: SHH360 0x82af0388 ?CurrentIndex@IInvestigation@@QBAHXZ
+// FUNCTION: SHH360 0x82af0390 ?IsSequenceTransitionRequested@IInvestigation@@QAA_NXZ
+// FUNCTION: SHH360 0x82af03a8 ?IsOverInteractionTarget@IInvestigation@@QAA_NXZ
+// FUNCTION: SHH360 0x82af03e8 ?GetRetreatDir@TAIStateFeralStalk@@QAAABUTVector@@XZ
+// FUNCTION: SHH360 0x82af03f0 ?IsRetreatEnabled@TAIStateFeralStalk@@QBA_NXZ
+// FUNCTION: SHH360 0x82af03f8 ?EnableRetreat@TAIStateFeralStalk@@QAAX_N@Z
+// FUNCTION: SHH360 0x82af0400 ?Init@TRndVisualHint_MotionBlurNudge@@AAAXABUTVector@@@Z
+// FUNCTION: SHH360 0x82af0428 ??0TRndVisualHint_MotionBlurNudge@@QAA@ABUTVector@@@Z
+// FUNCTION: SHH360 0x82af0468 ??0TRndVisualHint_MotionBlurNudge@@QAA@PAU0@@Z
+// FUNCTION: SHH360 0x82af04a8 ??1TRndVisualHint_MotionBlurNudge@@UAA@XZ
+// FUNCTION: SHH360 0x82af04b8 ??2TRndVisualHint_MotionBlurNudge@@SAPAXI@Z
+// FUNCTION: SHH360 0x82af04c0 ??3TRndVisualHint_MotionBlurNudge@@SAXPAX@Z
+// FUNCTION: SHH360 0x82af0600 ?DetachMyself@TSwarmAttachmentManager@@QAA_NXZ
+// FUNCTION: SHH360 0x82af0608 ?GetFlyingToBone@TSwarmAttachmentManager@@QBAHXZ
+// FUNCTION: SHH360 0x82af0610 ?IsAttached@TCommit_FlyToTarget@@QBA_NXZ
+// FUNCTION: SHH360 0x82af0618 ?GetTargetObjId@TCommit_FlyToTarget@@QAAHXZ
+// FUNCTION: SHH360 0x82af0620 ??0TSortProspectsStalkStateSHV@@QAA@PAUICharacter@@@Z
+// FUNCTION: SHH360 0x82af0628 ??RTSortProspectsStalkStateSHV@@QAA_NAAUTGTargetProspect@@0@Z
+// FUNCTION: SHH360 0x82af0648 ??0TDualUlongMessage@@QAA@HII@Z
+// FUNCTION: SHH360 0x82af37d0 ??A?$TArray@UTRule_WeaponLayerRule@TCharScript_Navigation@@@@QAAAAUTRule_WeaponLayerRule@TCharScript_Navigation@@H@Z
+// FUNCTION: SHH360 0x82af3f08 ??$_Pop_heap@PAUTGTargetProspect@@HU1@UTSortProspectsStalkStateSHV@@@std@@YAXPAUTGTargetProspect@@00U1@UTSortProspectsStalkStateSHV@@PAH@Z
+// FUNCTION: SHH360 0x82af6e50 ??$_Make_heap@PAUTGTargetProspect@@HU1@UTSortProspectsStalkStateSHV@@@std@@YAXPAUTGTargetProspect@@0UTSortProspectsStalkStateSHV@@PAH0@Z
+// FUNCTION: SHH360 0x82af6ed0 ??$_Pop_heap_0@PAUTGTargetProspect@@U1@UTSortProspectsStalkStateSHV@@@std@@YAXPAUTGTargetProspect@@0UTSortProspectsStalkStateSHV@@0@Z
+// FUNCTION: SHH360 0x82af8c80 ??$pop_heap@PAUTGTargetProspect@@UTSortProspectsStalkStateSHV@@@std@@YAXPAUTGTargetProspect@@0UTSortProspectsStalkStateSHV@@@Z
+// FUNCTION: SHH360 0x82af9410 ??$sort_heap@PAUTGTargetProspect@@UTSortProspectsStalkStateSHV@@@std@@YAXPAUTGTargetProspect@@0UTSortProspectsStalkStateSHV@@@Z
+// FUNCTION: SHH360 0x82af9540 ??$sort@PAUTGTargetProspect@@UTSortProspectsStalkStateSHV@@@std@@YAXPAUTGTargetProspect@@0UTSortProspectsStalkStateSHV@@@Z
+// FUNCTION: SHH360 0x82af96a8 ??$SortProspects@UTSortProspectsStalkStateSHV@@@TTargetFinder@@QAAXIAAUTSortProspectsStalkStateSHV@@@Z
+// FUNCTION: SHH360 0x82af96b8 ??$SortCharacters@UTSortProspectsStalkStateSHV@@@TTargetFinder@@QAAXAAUTSortProspectsStalkStateSHV@@@Z

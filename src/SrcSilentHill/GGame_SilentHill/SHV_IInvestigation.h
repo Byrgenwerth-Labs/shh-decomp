@@ -79,7 +79,7 @@ struct IInvestigation : public ITriggerBound /* +0x0 */ {
 	virtual void HasBeenTriggered(); // override, shv_iinvestigation.cpp:664
 	virtual void HasBeenUnTriggered(); // override, shv_iinvestigation.cpp:696
 	virtual void Tick(const TGTickParams& params); // override, shv_iinvestigation.cpp:717
-	virtual void SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList); // shv_iinvestigation.cpp:759
+	void SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList); // shv_iinvestigation.cpp:759
 	virtual void Ghost(); // override, shv_iinvestigation.cpp:801
 	virtual void UnGhost(); // override, shv_iinvestigation.cpp:806
 	virtual bool IsInventoryWheelAllowed() { return !m_PuzzleController; } // FUNCTION: SHH 0x10e5bcc0 // FUNCTION: SHH360 0x82b4ba50

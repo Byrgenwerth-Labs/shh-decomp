@@ -2189,7 +2189,9 @@ void char_script_Human::UpdateVariables(float elapsed) // FUNCTION: SHH 0x10ae4f
 		c.tRunningTimer--;
 	else
 		c.tRunningTimer = 0;
+#ifndef _XBOX
 	c.unk12C4++;
+#endif
 	if (!bPlayerControlled)
 		c.Melee_UpdateAttackDelay();
 }
@@ -2309,8 +2311,6 @@ void char_script_Human::Melee_StoreInput() // FUNCTION: SHH 0x10ae74d0 // STUB: 
 	c.bStickNeutral = !c.bStickUp && !c.bStickDown && !c.bStickLeft && !c.bStickRight;
 	c.bDodgeBeingOffered = c.AI_IsDodgeActive();
 }
-
-
 
 
 
@@ -5729,3 +5729,19 @@ void char_script_Human::Interact_EquipPickupFromWorld() // FUNCTION: SHH 0x10af0
 template void TScriptState_navigation<char_script_Human>::ExecuteNavigation(float);
 // FUNCTION: SHH 0x10afc290 ?ExecuteNavigation@?$TScriptState_hurt_nav@Uchar_script_Human@@@@UAEXM@Z // code exact; frame 0xec vs 0xe8: the declined-inline reserve above the temps is 0x5c against 0x58 // STUB: SHH360 0x82de6d08
 template void TScriptState_hurt_nav<char_script_Human>::ExecuteNavigation(float);
+
+// Inline and compiler-generated functions emitted by this object.
+// FUNCTION: SHH360 0x82dddcc8 ?GetEquipType@HumanInventoryVariables@@QAAHH@Z
+// FUNCTION: SHH360 0x82de2a98 ??0?$TScriptCharacterDefImpl@Uchar_script_Human@@@scripting@@QAA@PBD@Z
+// FUNCTION: SHH360 0x82de2ad8 ??1?$TScriptStateImpl@Uchar_script_Human@@@scripting@@UAA@XZ
+// FUNCTION: SHH360 0x82de2ae8 ??0?$TScriptStateImpl@Uchar_script_Human@@@scripting@@QAA@PAUchar_script_Human@@PBDIH@Z
+// FUNCTION: SHH360 0x82de2b60 ?GetRTTIName@?$TScriptStateImpl@Uchar_script_Human@@@scripting@@SAPBDXZ
+// FUNCTION: SHH360 0x82de42b8 ??0?$TScriptState_idle@Uchar_script_Human@@@@QAA@PAUchar_script_Human@@@Z
+// FUNCTION: SHH360 0x82de43e8 ??1?$TScriptState_idle@Uchar_script_Human@@@@UAA@XZ
+// FUNCTION: SHH360 0x82de4430 ??0?$TScriptState_navigation@Uchar_script_Human@@@@QAA@PAUchar_script_Human@@@Z
+// FUNCTION: SHH360 0x82de4520 ??1?$TScriptState_navigation@Uchar_script_Human@@@@UAA@XZ
+// FUNCTION: SHH360 0x82de4530 ??0?$TScriptState_hurt_nav@Uchar_script_Human@@@@QAA@PAUchar_script_Human@@@Z
+// FUNCTION: SHH360 0x82de4750 ??1?$TScriptState_hurt_nav@Uchar_script_Human@@@@UAA@XZ
+// FUNCTION: SHH360 0x82de4760 ??0?$TScriptState_death@Uchar_script_Human@@@@QAA@PAUchar_script_Human@@@Z
+// FUNCTION: SHH360 0x82de4860 ??1?$TScriptState_death@Uchar_script_Human@@@@UAA@XZ
+// FUNCTION: SHH360 0x82de4990 ?GetRTTI@?$TScriptStateImpl@Uchar_script_Human@@@scripting@@SA?AUTTypeInfoPrim@@XZ

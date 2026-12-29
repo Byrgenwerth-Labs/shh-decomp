@@ -16,7 +16,7 @@
 #include "HavokRigidBody.h"
 #include "HavokCharacterPhysics.h"
 #include "HavokDebugger.h"
-#include "StdTimer.h"
+#include "../../Slayer/Tools/HavokTools/HavokTimers.h"
 
 
 
@@ -108,7 +108,7 @@ void physics::TPhysicsManager::StartSimulation() // FUNCTION: SHH 0x10f94fd0 // 
 	m_simulationActive = true;
 }
 
-void physics::TPhysicsManager::StepSimulation(float elapsed) { // FUNCTION: SHH 0x10f94ff0 // STUB: SHH360 0x829c2228
+void physics::TPhysicsManager::StepSimulation(float elapsed) { // FUNCTION: SHH 0x10f94ff0 // FUNCTION: SHH360 0x829c2228
 	ASSERT(m_world);
 
 	++m_tickCount;
@@ -124,21 +124,21 @@ void physics::TPhysicsManager::StepSimulation(float elapsed) { // FUNCTION: SHH 
 	SetAllocationMark(13);
 	PreStepSimulation(m_elapsed);
 
-	TTimerManager::PushTimer(__FILE__, __LINE__, "WorldSimulation");
+	HAVOK_PUSH_TIMER("WorldSimulation");
 	m_world->Tick(m_elapsed);
-	TTimerManager::PopTimer(__FILE__, __LINE__);
+	HAVOK_POP_TIMER();
 
 	PostStepSimulation(m_elapsed);
 	ClearAllocationMark();
 }
 
 
-void physics::TPhysicsManager::EndFrame(float elapsed) // FUNCTION: SHH 0x10f95100 // STUB: SHH360 0x829c12c8
+void physics::TPhysicsManager::EndFrame(float elapsed) // FUNCTION: SHH 0x10f95100 // FUNCTION: SHH360 0x829c12c8
 {	TTimerManager::PushGroup(__FILE__, __LINE__, TIMERCAT_HAVOK);
-	TTimerManager::PushTimer(__FILE__, __LINE__, "Debugger");
+	HAVOK_PUSH_TIMER("Debugger");
 	if (m_debugger)
 		m_debugger->EndFrame(elapsed);
-	TTimerManager::PopTimer(__FILE__, __LINE__);
+	HAVOK_POP_TIMER();
 	TTimerManager::PopGroup(TIMERCAT_HAVOK);
 }
 
@@ -178,67 +178,67 @@ void physics::TPhysicsManager::PreStepSimulation(float elapsed) // FUNCTION: SHH
 	float invElapsed = (float)(1.0 / elapsed);
 
 
-	TTimerManager::PushTimer(__FILE__, __LINE__, "PreStepSimulation");
+	HAVOK_PUSH_TIMER("PreStepSimulation");
 	for (TEntityNode<TObjectInterface>* pNode = m_entityList.GetNext(); pNode; pNode = pNode->GetNext())
 	{
 		TObjectInterface* pEntity = pNode->GetEntityNodeData();
 		pEntity->PreStepSimulation(invElapsed);
 	}
-	TTimerManager::PopTimer(__FILE__, __LINE__);
+	HAVOK_POP_TIMER();
 
-	TTimerManager::PushTimer(__FILE__, __LINE__, "PreStep_RigidBodies");
+	HAVOK_PUSH_TIMER("PreStep_RigidBodies");
 	for (TEntityNode<TRigidBody>* pNode = m_PreStepRigidBodyList.GetNext(); pNode; pNode = pNode->GetNext())
 	{
 		TRigidBody* pBody = pNode->GetEntityNodeData();
 		pBody->PreStep(invElapsed);
 	}
-	TTimerManager::PopTimer(__FILE__, __LINE__);
+	HAVOK_POP_TIMER();
 
-	TTimerManager::PushTimer(__FILE__, __LINE__, "PreStep_Proxies");
+	HAVOK_PUSH_TIMER("PreStep_Proxies");
 	for (TEntityNode<TCharacterProxy>* pNode = m_proxyList.GetNext(); pNode; pNode = pNode->GetNext())
 	{
 		TCharacterProxy* pProxy = pNode->GetEntityNodeData();
 		pProxy->PreStep(elapsed);
 	}
-	TTimerManager::PopTimer(__FILE__, __LINE__);
+	HAVOK_POP_TIMER();
 }
 
 
-void physics::TPhysicsManager::PostStepSimulation(float elapsed) // FUNCTION: SHH 0x10f95500 // STUB: SHH360 0x829c1c48
+void physics::TPhysicsManager::PostStepSimulation(float elapsed) // FUNCTION: SHH 0x10f95500 // FUNCTION: SHH360 0x829c1c48
 {	if (elapsed == 0.0) return;
 
 
-	TTimerManager::PushTimer(__FILE__, __LINE__, "PostStepSimulation");
+	HAVOK_PUSH_TIMER("PostStepSimulation");
 	for (TEntityNode<TObjectInterface>* pNode = m_entityList.GetNext(); pNode; pNode = pNode->GetNext())
 	{
 		TObjectInterface* pEntity = pNode->GetEntityNodeData();
 		pEntity->PostStepSimulation(elapsed);
 	}
-	TTimerManager::PopTimer(__FILE__, __LINE__);
+	HAVOK_POP_TIMER();
 
-	TTimerManager::PushTimer(__FILE__, __LINE__, "PostStep_Phantoms");
+	HAVOK_PUSH_TIMER("PostStep_Phantoms");
 	for (TEntityNode<TPhantom>* pNode = m_activePhantomList.GetNext(); pNode; pNode = pNode->GetNext())
 	{
 		TPhantom* pPhantom = pNode->GetEntityNodeData();
 		pPhantom->PostStep(elapsed);
 	}
-	TTimerManager::PopTimer(__FILE__, __LINE__);
+	HAVOK_POP_TIMER();
 
-	TTimerManager::PushTimer(__FILE__, __LINE__, "PostStep_RigidBodies");
+	HAVOK_PUSH_TIMER("PostStep_RigidBodies");
 	for (TEntityNode<TRigidBody>* pNode = m_PostStepRigidBodyList.GetNext(); pNode; pNode = pNode->GetNext())
 	{
 		TRigidBody* pBody = pNode->GetEntityNodeData();
 		pBody->PostStep(elapsed);
 	}
-	TTimerManager::PopTimer(__FILE__, __LINE__);
+	HAVOK_POP_TIMER();
 
-	TTimerManager::PushTimer(__FILE__, __LINE__, "PostStep_Proxies");
+	HAVOK_PUSH_TIMER("PostStep_Proxies");
 	for (TEntityNode<TCharacterProxy>* pNode = m_proxyList.GetNext(); pNode; pNode = pNode->GetNext())
 	{
 		TCharacterProxy* pProxy = pNode->GetEntityNodeData();
 		pProxy->PostStep(elapsed);
 	}
-	TTimerManager::PopTimer(__FILE__, __LINE__);
+	HAVOK_POP_TIMER();
 }
 
 
@@ -410,3 +410,22 @@ template physics::TCollisionRep* THash<physics::TCollisionRep*>::Find(unsigned i
 template THash<physics::TCollisionRep*>::iterator THash<physics::TCollisionRep*>::FindItem(unsigned int) const;
 // FUNCTION: SHH 0x10f96a70 ?AllocNode@?$THash@PAUTCollisionRep@physics@@@@IAEPAUTHashNode@1@XZ // FUNCTION: SHH360 0x829c1708
 template THash<physics::TCollisionRep*>::THashNode* THash<physics::TCollisionRep*>::AllocNode();
+
+// Inline and compiler-generated functions emitted by this object.
+// FUNCTION: SHH360 0x829c11e0 ??_GTVisualDebugger@physics@@QAAPAXI@Z
+// FUNCTION: SHH360 0x829c1230 ??_GTWorld@physics@@QAAPAXI@Z
+// FUNCTION: SHH360 0x829c1458 ??0?$TEntityNode@UTRigidBody@physics@@@@QAA@XZ
+// FUNCTION: SHH360 0x829c1470 ?GetNext@?$TEntityNode@UTRigidBody@physics@@@@QBAPAU1@XZ
+// FUNCTION: SHH360 0x829c1478 ?GetEntityNodeData@?$TEntityNode@UTRigidBody@physics@@@@QBAPAUTRigidBody@physics@@XZ
+// FUNCTION: SHH360 0x829c1480 ?GetNext@?$TEntityNode@UTPhantom@physics@@@@QBAPAU1@XZ
+// FUNCTION: SHH360 0x829c1488 ?GetEntityNodeData@?$TEntityNode@UTPhantom@physics@@@@QBAPAUTPhantom@physics@@XZ
+// FUNCTION: SHH360 0x829c1580 ??0?$THash@PAUTCollisionRep@physics@@@@QAA@XZ
+// FUNCTION: SHH360 0x829c16d0 ??8iterator@?$THash@PAUTCollisionRep@physics@@@@QBA_NU01@@Z
+// FUNCTION: SHH360 0x829c1700 ?Begin@?$TArray@PAUTObjectInterface@physics@@@@QAAPAPAUTObjectInterface@physics@@XZ
+// FUNCTION: SHH360 0x829c17d8 ??0iterator@?$THash@PAUTCollisionRep@physics@@@@QAA@PBU1@PAUTHashNode@1@H@Z
+// FUNCTION: SHH360 0x829c17e8 ?Length@?$TArray@PAUTObjectInterface@physics@@@@QBAHXZ
+// FUNCTION: SHH360 0x829c17f0 ??$DestroyOpt@PAPAUTObjectInterface@physics@@@detail@opt@@YAXPAPAUTObjectInterface@physics@@0U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x829c21c8 ?End@?$TArray@PAUTObjectInterface@physics@@@@QAAPAPAUTObjectInterface@physics@@XZ
+// FUNCTION: SHH360 0x829c21e0 ??$Destroy@PAPAUTObjectInterface@physics@@@opt@@YAXPAPAUTObjectInterface@physics@@0@Z
+// FUNCTION: SHH360 0x829c21e8 ?Purge@?$THash@PAUTCollisionRep@physics@@@@QAAXXZ
+// FUNCTION: SHH360 0x829c2a10 ??_GTPhysicsManager@physics@@AAAPAXI@Z

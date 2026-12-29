@@ -4,14 +4,14 @@
 struct TRndLight;
 struct IPointSpawnPlayer;
 // include: c:\slayer\PC\Slayer\StdOS
-// FUNCTION: SHH 0x10cd1a70 ?Contains@?$TArray@PAUTRndLight@@@@QBE_NABQAUTRndLight@@@Z // STUB: SHH360 0x82a385c0
-// FUNCTION: SHH 0x10cd1ad0 ?Clear@?$TArray@UTSwarmBone@TSwarmAttachmentManager@@@@QAEXXZ // STUB: SHH360 0x82a3ab40
+// FUNCTION: SHH 0x10cd1a70 ?Contains@?$TArray@PAUTRndLight@@@@QBE_NABQAUTRndLight@@@Z // FUNCTION: SHH360 0x82a385c0
+// FUNCTION: SHH 0x10cd1ad0 ?Clear@?$TArray@UTSwarmBone@TSwarmAttachmentManager@@@@QAEXXZ // FUNCTION: SHH360 0x82a3ab40
 // FUNCTION: SHH 0x10cd1b60 ??0?$TArray@PAUIPointSpawnPlayer@@@@QAE@XZ
 // FUNCTION: SHH 0x10cd1be0 ??1?$TArray@PAUIPointSpawnPlayer@@@@UAE@XZ
 // FUNCTION: SHH 0x10cd1cd0 ?OnHeapSwitch@?$TArray@PAUIPointSpawnPlayer@@@@UAEXXZ
 // FUNCTION: SHH 0x10cd1d10 ?OnHeapReset@?$TArray@PAUIPointSpawnPlayer@@@@UAEXXZ
 // FUNCTION: SHH 0x10cd1f20 ??_G?$TArray@PAUIPointSpawnPlayer@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10cd1f60 ??$Destroy@PAUTSwarmBone@TSwarmAttachmentManager@@@opt@@YAXPAUTSwarmBone@TSwarmAttachmentManager@@0@Z // STUB: SHH360 0x82a3a3c8
+// FUNCTION: SHH 0x10cd1f60 ??$Destroy@PAUTSwarmBone@TSwarmAttachmentManager@@@opt@@YAXPAUTSwarmBone@TSwarmAttachmentManager@@0@Z // FUNCTION: SHH360 0x82a3a3c8
 // FUNCTION: SHH 0x10cd1fd0 ?At@?$TArray@PAUIPointSpawnPlayer@@@@QAEAAPAUIPointSpawnPlayer@@H@Z
 
 template bool TArray<TRndLight*>::Contains(TRndLight* const&)const ;
@@ -23,37 +23,37 @@ template void TArray<IPointSpawnPlayer*>::OnHeapReset();
 template void opt::Destroy<TSwarmAttachmentManager::TSwarmBone*>(TSwarmAttachmentManager::TSwarmBone*, TSwarmAttachmentManager::TSwarmBone*);
 template IPointSpawnPlayer*& TArray<IPointSpawnPlayer*>::At(int);
 
-void IAlex::RenderReticle() // FUNCTION: SHH 0x10ccca90 // STUB: SHH360 0x82a37b20
+void IAlex::RenderReticle() // FUNCTION: SHH 0x10ccca90 // FUNCTION: SHH360 0x82a37b20
 {
 }
 
-void IAlex::XML_ConstructDefaults() // FUNCTION: SHH 0x10cd18b0 // STUB: SHH360 0x82a38838
+void IAlex::XML_ConstructDefaults() // FUNCTION: SHH 0x10cd18b0 // FUNCTION: SHH360 0x82a38838
 {
 }
 
-void IAlex::Replace_Mesh(int meshIndex) // FUNCTION: SHH 0x10cc9940 // STUB: SHH360 0x82a37ab0
+void IAlex::Replace_Mesh(int meshIndex) // FUNCTION: SHH 0x10cc9940 // FUNCTION: SHH360 0x82a37ab0
 {
 }
 
-bool IAlex::Load_Mesh() // FUNCTION: SHH 0x10cc9920 // STUB: SHH360 0x82a37aa8
+bool IAlex::Load_Mesh() // FUNCTION: SHH 0x10cc9920 // FUNCTION: SHH360 0x82a37aa8
 {
 	bool unk1 = ICharacter::Load_Mesh();
 	return unk1;
 }
 
-bool IAlex::InitFlashlight() // FUNCTION: SHH 0x10ccc700 // STUB: SHH360 0x82a37ab8
+bool IAlex::InitFlashlight() // FUNCTION: SHH 0x10ccc700 // FUNCTION: SHH360 0x82a37ab8
 {
 	m_LightFlashlight.Init();
 	return true;
 }
 
-bool IAlex::Reaction_Call(const TEventParams_Bump* params, TAttackCollision& data, scripting::TSequence** ppSequence) // FUNCTION: SHH 0x10cce780 // STUB: SHH360 0x82a383d8
+bool IAlex::Reaction_Call(const TEventParams_Bump* params, TAttackCollision& data, scripting::TSequence** ppSequence) // FUNCTION: SHH 0x10cce780 // FUNCTION: SHH360 0x82a383d8
 {
 	bool unk1 = ICharacterSilentHill::Reaction_Call(params, data, ppSequence);
 	return unk1;
 }
 
-void IAlex::RenderSetup(const TGTickParams& params) // FUNCTION: SHH 0x10ccc790 // STUB: SHH360 0x82a37ae0
+void IAlex::RenderSetup(const TGTickParams& params) // FUNCTION: SHH 0x10ccc790 // FUNCTION: SHH360 0x82a37ae0
 {
 	ICharacter::RenderSetup(params);
 	RenderReticle();
@@ -74,7 +74,7 @@ IAlex::IAlex() // FUNCTION: SHH 0x10cc90d0 // STUB: SHH360 0x82a38630
 	m_UseHiResShadows = true;
 	m_pSwarmAttachmentManager = new TSwarmAttachmentManager(GetID());
 }
-IAlex::~IAlex() // FUNCTION: SHH 0x10cc9310 // STUB: SHH360 0x82a3a1e0
+IAlex::~IAlex() // FUNCTION: SHH 0x10cc9310 // FUNCTION: SHH360 0x82a3a1e0
 {
 	delete m_pModelMemoryPool;
 	m_pModelMemoryPool = 0;
@@ -286,7 +286,7 @@ void IAlex::LoadPickupsFromRelaunch() // FUNCTION: SHH 0x10cccaa0 // STUB: SHH36
 	Inventory()->IsLoading(false);
 }
 
-void IAlex::UpgradePickupsFromRelaunch() // FUNCTION: SHH 0x10ccce70 // STUB: SHH360 0x82a37b28
+void IAlex::UpgradePickupsFromRelaunch() // FUNCTION: SHH 0x10ccce70 // FUNCTION: SHH360 0x82a37b28
 {
 	if (Inventory()->FindByName("ceremonialdagger"))
 		m_script->Weapon_Upgrade("largeknife", "ceremonialdagger");
@@ -323,7 +323,7 @@ bool IAlex::PrecachePickupsFromRelaunch() // FUNCTION: SHH 0x10ccd0e0 // STUB: S
 	return true;
 }
 
-void IAlex::XML_Serialize(InstanceTemplates::TXMLPropertyTemplate& t) // FUNCTION: SHH 0x10ccd380 // STUB: SHH360 0x82a3c670
+void IAlex::XML_Serialize(InstanceTemplates::TXMLPropertyTemplate& t) // FUNCTION: SHH 0x10ccd380 // FUNCTION: SHH360 0x82a3c670
 {
 	IObject::XML_Serialize(t);
 	t.GetFormattter().XML_Element("Flashlight", m_LightFlashlight, 0, "id");
@@ -912,7 +912,7 @@ void IAlex::AddLightEffectToFlashlight() // FUNCTION: SHH 0x10ccc720 // STUB: SH
 
 
 #include "../../Slayer/Engine/eShellManager/input/input.h"
-#include <dinput.h>
+#include "SHV_Keyboard.h"
 #include "../../SrcCore/GCore/GameExec.h"
 
 void IAlex::Tick(const TGTickParams& params) // FUNCTION: SHH 0x10ccc7c0 // STUB: SHH360 0x82a39ad0
@@ -974,7 +974,7 @@ void IAlex::Tick(const TGTickParams& params) // FUNCTION: SHH 0x10ccc7c0 // STUB
 		}
 	}
 }
-void IAlex::ReceiveMessage(TTriggerMessage* pMessage) // FUNCTION: SHH 0x10ccd270 // STUB: SHH360 0x82a38de8
+void IAlex::ReceiveMessage(TTriggerMessage* pMessage) // FUNCTION: SHH 0x10ccd270 // FUNCTION: SHH360 0x82a38de8
 {
 	static TIDString tidRenderFlashlight = TIDStringLiteral("RENDER_FLASHLIGHT");
 	if (tidRenderFlashlight == pMessage->m_tag)
@@ -1419,7 +1419,7 @@ void IAlex::SwapForTertiaryModel() // FUNCTION: SHH 0x10ccf3e0 // STUB: SHH360 0
 
 
 
-bool IAlex::AddLightExclusion(TRndLight* pLight) // FUNCTION: SHH 0x10ccf6b0 // STUB: SHH360 0x82a3c4e8
+bool IAlex::AddLightExclusion(TRndLight* pLight) // FUNCTION: SHH 0x10ccf6b0 // FUNCTION: SHH360 0x82a3c4e8
 {
 	if (!ICharacter::AddLightExclusion(pLight))
 	{
@@ -1445,7 +1445,7 @@ bool IAlex::AddLightExclusion(TRndLight* pLight) // FUNCTION: SHH 0x10ccf6b0 // 
 	return true;
 }
 
-bool IAlex::RemoveLightExclusion(TRndLight* pLight) // FUNCTION: SHH 0x10ccf7e0 // STUB: SHH360 0x82a3a9a8
+bool IAlex::RemoveLightExclusion(TRndLight* pLight) // FUNCTION: SHH 0x10ccf7e0 // FUNCTION: SHH360 0x82a3a9a8
 {
 	if (!ICharacter::RemoveLightExclusion(pLight))
 	{
@@ -1478,7 +1478,7 @@ bool IAlex::RemoveLightExclusion(TRndLight* pLight) // FUNCTION: SHH 0x10ccf7e0 
 
 	return true;
 }
-bool IAlex::RemoveAllExclusions() // FUNCTION: SHH 0x10ccf9b0 // STUB: SHH360 0x82a3a2e0
+bool IAlex::RemoveAllExclusions() // FUNCTION: SHH 0x10ccf9b0 // FUNCTION: SHH360 0x82a3a2e0
 {
 	if (!IObject::RemoveAllExclusions())
 	{
@@ -1497,7 +1497,7 @@ bool IAlex::RemoveAllExclusions() // FUNCTION: SHH 0x10ccf9b0 // STUB: SHH360 0x
 
 	return true;
 }
-bool IAlex::ReplicateObjectExclusions(IObject* pObj) // FUNCTION: SHH 0x10ccfa80 // STUB: SHH360 0x82a3a0a8
+bool IAlex::ReplicateObjectExclusions(IObject* pObj) // FUNCTION: SHH 0x10ccfa80 // FUNCTION: SHH360 0x82a3a0a8
 {
 	if (!IObject::ReplicateObjectExclusions(pObj))
 	{
@@ -1520,19 +1520,48 @@ bool IAlex::ReplicateObjectExclusions(IObject* pObj) // FUNCTION: SHH 0x10ccfa80
 
 
 
-// FUNCTION: SHH 0x10cd1620 ?CreateBoneInfo@ICharacterSilentHill@@MAEPAUTCharacterBoneInfo@@XZ // STUB: SHH360 0x82a387b8
-// FUNCTION: SHH 0x10cd16c0 ?XML_Serialize@TAlexFlashlight@@UAEXAAUTXMLPropertyFormatter@@@Z // STUB: SHH360 0x82a378f8
-// FUNCTION: SHH 0x10cd16e0 ?GetTypeInfo@IAlex@@UBE?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x82a38940
-// FUNCTION: SHH 0x10cd1710 ?IsTypeOf@IAlex@@UBE_NUTTypeInfoPrim@@@Z // STUB: SHH360 0x82a38978
-// FUNCTION: SHH 0x10cd17b0 ?IsTypeOf@ICharacterSilentHill@@UBE_NUTTypeInfoPrim@@@Z // STUB: SHH360 0x82a38878
-// FUNCTION: SHH 0x10cd1850 ?GetParentTypeInfo@IAlex@@UBE?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x82a38a08
-// FUNCTION: SHH 0x10cd1880 ?GetTypeName@IAlex@@UAEPBDXZ // STUB: SHH360 0x82a38820
-// FUNCTION: SHH 0x10cd18a0 ?IsEditorType@IAlex@@UBE_NXZ // STUB: SHH360 0x82a38830
-// FUNCTION: SHH 0x10cd18c0 ??_GIAlex@@UAEPAXI@Z // STUB: SHH360 0x82a3a3f8
-// FUNCTION: SHH 0x10cd1900 ??1TAlexFlashlight@@QAE@XZ // STUB: SHH360 0x82a379b0
-// FUNCTION: SHH 0x10cd1920 ??4TFlashlightProperties@@QAEAAU0@ABU0@@Z // STUB: SHH360 0x82a379b8
-// FUNCTION: SHH 0x10cd1dd0 ??$XML_Element@UTAlexFlashlight@@@TXMLPropertyFormatter@@QAEXPBDAAUTAlexFlashlight@@00@Z // STUB: SHH360 0x82a3c5c0
+// FUNCTION: SHH 0x10cd1620 ?CreateBoneInfo@ICharacterSilentHill@@MAEPAUTCharacterBoneInfo@@XZ // FUNCTION: SHH360 0x82a387b8
+// FUNCTION: SHH 0x10cd16c0 ?XML_Serialize@TAlexFlashlight@@UAEXAAUTXMLPropertyFormatter@@@Z // FUNCTION: SHH360 0x82a378f8
+// FUNCTION: SHH 0x10cd16e0 ?GetTypeInfo@IAlex@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82a38940
+// FUNCTION: SHH 0x10cd1710 ?IsTypeOf@IAlex@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x82a38978
+// FUNCTION: SHH 0x10cd17b0 ?IsTypeOf@ICharacterSilentHill@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x82a38878
+// FUNCTION: SHH 0x10cd1850 ?GetParentTypeInfo@IAlex@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82a38a08
+// FUNCTION: SHH 0x10cd1880 ?GetTypeName@IAlex@@UAEPBDXZ // FUNCTION: SHH360 0x82a38820
+// FUNCTION: SHH 0x10cd18a0 ?IsEditorType@IAlex@@UBE_NXZ // FUNCTION: SHH360 0x82a38830
+// FUNCTION: SHH 0x10cd18c0 ??_GIAlex@@UAEPAXI@Z // FUNCTION: SHH360 0x82a3a3f8
+// FUNCTION: SHH 0x10cd1900 ??1TAlexFlashlight@@QAE@XZ // FUNCTION: SHH360 0x82a379b0
+// FUNCTION: SHH 0x10cd1920 ??4TFlashlightProperties@@QAEAAU0@ABU0@@Z // FUNCTION: SHH360 0x82a379b8
+// FUNCTION: SHH 0x10cd1dd0 ??$XML_Element@UTAlexFlashlight@@@TXMLPropertyFormatter@@QAEXPBDAAUTAlexFlashlight@@00@Z // FUNCTION: SHH360 0x82a3c5c0
 #include "XMLDataLoader.hpp"
 template void TXMLPropertyFormatter::XML_Element<TAlexFlashlight>(char const*, TAlexFlashlight&, char const*, char const*);
-// FUNCTION: SHH 0x10cd20c0 ??$XML_Element@UTAlexFlashlight@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAUTAlexFlashlight@@11@Z // STUB: SHH360 0x82a3c330
+// FUNCTION: SHH 0x10cd20c0 ??$XML_Element@UTAlexFlashlight@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAUTAlexFlashlight@@11@Z // FUNCTION: SHH360 0x82a3c330
 template void TXMLPropertyTextStreamWriter::XML_Element<TAlexFlashlight>(TXMLPropertyFormatter&, char const*, TAlexFlashlight&, char const*, char const*);
+
+// Inline and compiler-generated functions emitted by this object.
+// FUNCTION: SHH360 0x82a37888 ?GetFormattter@TXMLPropertyTemplate@InstanceTemplates@@QAAAAUTXMLPropertyFormatter@@XZ
+// FUNCTION: SHH360 0x82a37898 ?GetInstance@TXMLPropertyTemplate@InstanceTemplates@@QBAPAUIInstance@@XZ
+// FUNCTION: SHH360 0x82a378a0 ??0TScriptMessage@@QAA@HH@Z
+// FUNCTION: SHH360 0x82a378b0 ??0TAlexFlashlight@@QAA@XZ
+// FUNCTION: SHH360 0x82a37900 ?IsUsingSecondaryModel@IAlex@@QAA_NXZ
+// FUNCTION: SHH360 0x82a37908 ?IsUsingTertiaryModel@IAlex@@QAA_NXZ
+// FUNCTION: SHH360 0x82a37910 ??0TSlongMessage@@QAA@HH@Z
+// FUNCTION: SHH360 0x82a37928 ?SetUnloadedAmmo@TWeaponComponentAmmo@@QAAXH@Z
+// FUNCTION: SHH360 0x82a37930 ?SetLastHeld@TCharacterInventory@@QAAXH@Z
+// FUNCTION: SHH360 0x82a37938 ?IsLoading@TCharacterInventory@@QAAX_N@Z
+// FUNCTION: SHH360 0x82a37940 ?VisualHint_RemoveLights@TRndRenderable@@QAAXXZ
+// FUNCTION: SHH360 0x82a38608 ?Begin@?$TArray@UTSwarmBone@TSwarmAttachmentManager@@@@QAAPAUTSwarmBone@TSwarmAttachmentManager@@XZ
+// FUNCTION: SHH360 0x82a38610 ?Length@?$TArray@UTSwarmBone@TSwarmAttachmentManager@@@@QBAHXZ
+// FUNCTION: SHH360 0x82a38618 ??$XML_SerializationDelegate@UTAlexFlashlight@@@@YAXAAUTAlexFlashlight@@AAUTXMLPropertyFormatter@@@Z
+// FUNCTION: SHH360 0x82a38628 ??1TSwarmBone@TSwarmAttachmentManager@@QAA@XZ
+// FUNCTION: SHH360 0x82a387a8 ?GetRTTIName@ICharacterSilentHill@@SAPBDXZ
+// FUNCTION: SHH360 0x82a38810 ?GetRTTIName@IAlex@@SAPBDXZ
+// FUNCTION: SHH360 0x82a38840 ?GetRTTI@ICharacterSilentHill@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82a38908 ?GetRTTI@IAlex@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82a39810 ?End@?$TArray@UTSwarmBone@TSwarmAttachmentManager@@@@QAAPAUTSwarmBone@TSwarmAttachmentManager@@XZ
+// FUNCTION: SHH360 0x82a39828 ??$XML_Element@UTAlexFlashlight@@@TXMLPropertyTextStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTAlexFlashlight@@11@Z
+// FUNCTION: SHH360 0x82a39888 ??$XML_Element@UTAlexFlashlight@@@TXMLPropertyBinaryStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTAlexFlashlight@@11@Z
+// FUNCTION: SHH360 0x82a398a0 ??$XML_Element@UTAlexFlashlight@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTAlexFlashlight@@11@Z
+// FUNCTION: SHH360 0x82a398b8 ??_GTSwarmBone@TSwarmAttachmentManager@@QAAPAXI@Z
+// FUNCTION: SHH360 0x82a3a190 ??$DestroyOpt@PAUTSwarmBone@TSwarmAttachmentManager@@@detail@opt@@YAXPAUTSwarmBone@TSwarmAttachmentManager@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82a3abc8 ?OnMapUnload@TSwarmAttachmentManager@@SAXXZ
+// FUNCTION: SHH360 0x82a3c2d8 ?AddUnique@?$TArray@PAUTRndLight@@@@QAAHABQAUTRndLight@@@Z

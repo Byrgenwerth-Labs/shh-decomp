@@ -590,15 +590,11 @@ bool physics::TRigidBody::IsFixed() const // FUNCTION: SHH 0x10f9c670 // FUNCTIO
 {
 	return m_rigidBody->isFixed();
 }
-
-
 bool physics::TRigidBody::IsActive() const // FUNCTION: SHH 0x10f9c6b0 // FUNCTION: SHH360 0x829c5b38
 {
 	return m_rigidBody->isActive();
 }
-
-
-void physics::TRigidBody::UpdateProps(const physics::TRigidBodyProps& props) // FUNCTION: SHH 0x10f9c6e0 // STUB: SHH360 0x829c6f40
+void physics::TRigidBody::UpdateProps(const physics::TRigidBodyProps& props) // FUNCTION: SHH 0x10f9c6e0 // FUNCTION: SHH360 0x829c6f40
 {
 	m_props = props;
 	if (props.m_overrideData && !m_rigidBody->isFixedOrKeyframed())
@@ -610,7 +606,11 @@ void physics::TRigidBody::UpdateProps(const physics::TRigidBodyProps& props) // 
 		m_rigidBody->getMaterial().setRestitution(props.m_data.m_restitution);
 		if (m_rigidBody->getWorld())
 		{
+#ifdef _XBOX
+			physics::Instance()->GetWorld()->GetHavokWorld()->updateCollisionFilterOnEntity(m_rigidBody, HK_UPDATE_FILTER_ON_ENTITY_FULL_CHECK, HK_UPDATE_COLLECTION_FILTER_PROCESS_SHAPE_COLLECTIONS);
+#else
 			TPhysicsManager::Instance()->GetWorld()->GetHavokWorld()->updateCollisionFilterOnEntity(m_rigidBody, HK_UPDATE_FILTER_ON_ENTITY_FULL_CHECK, HK_UPDATE_COLLECTION_FILTER_PROCESS_SHAPE_COLLECTIONS);
+#endif
 		}
 	}
 }
@@ -806,3 +806,32 @@ void physics::TRigidBody::Deactivate() // FUNCTION: SHH 0x10f9d160
 // FUNCTION: SHH 0x10f9df10 ??0hkpMassProperties@@QAE@XZ // hkVector4::setZero4 inlined in retail // STUB: SHH360 0x829c5920
 // FUNCTION: SHH 0x10f9dfc0 ??$InstantiateHavokClass@VhkpRigidBody@@VhkpRigidBodyCinfo@@@factory@physics@@YAPAVhkpRigidBody@@AAVhkpRigidBodyCinfo@@@Z // STUB: SHH360 0x829c61f0
 // FUNCTION: SHH 0x10f9e080 ??3hkpEntity@@SAXPAX@Z
+
+// Inline and compiler-generated functions emitted by this object.
+// FUNCTION: SHH360 0x829c5558 ?getTranslation@hkTransform@@QAAAAVhkVector4@@XZ
+// FUNCTION: SHH360 0x829c5568 ?setUserData@hkpShape@@QAAXK@Z
+// FUNCTION: SHH360 0x829c5580 ?setName@hkpWorldObject@@QAAXPBD@Z
+// FUNCTION: SHH360 0x829c5598 ?getAngularVelocity@hkpMotion@@QBAABVhkVector4@@XZ
+// FUNCTION: SHH360 0x829c5750 ?getMass@hkpRigidBody@@QBAMXZ
+// FUNCTION: SHH360 0x829c5758 ?getAngularVelocity@hkpRigidBody@@QBAABVhkVector4@@XZ
+// FUNCTION: SHH360 0x829c5760 ?applyPointImpulse@hkpRigidBody@@QAAXABVhkVector4@@0@Z
+// FUNCTION: SHH360 0x829c57a0 ?applyAngularImpulse@hkpRigidBody@@QAAXABVhkVector4@@@Z
+// FUNCTION: SHH360 0x829c57f0 ?applyForce@hkpRigidBody@@QAAXMABVhkVector4@@@Z
+// FUNCTION: SHH360 0x829c5850 ?applyForce@hkpRigidBody@@QAAXMABVhkVector4@@0@Z
+// FUNCTION: SHH360 0x829c58a0 ?applyTorque@hkpRigidBody@@QAAXMABVhkVector4@@@Z
+// FUNCTION: SHH360 0x829c5900 ?setLinearDamping@hkpRigidBody@@QAAXM@Z
+// FUNCTION: SHH360 0x829c5908 ?setAngularDamping@hkpRigidBody@@QAAXM@Z
+// FUNCTION: SHH360 0x829c5910 ?getCollisionFilterInfo@hkpRigidBody@@QBAIXZ
+// FUNCTION: SHH360 0x829c5918 ?setQualityType@hkpRigidBody@@QAAXW4hkpCollidableQualityType@@@Z
+// FUNCTION: SHH360 0x829c59a8 ?IsKeyframed@TRigidBodyProps@physics@@QBA_NXZ
+// FUNCTION: SHH360 0x829c59c0 ??1hkpEntityActivationListener@@UAA@XZ
+// FUNCTION: SHH360 0x829c5a18 ??0Options@hkPackfileWriter@@QAA@XZ
+// FUNCTION: SHH360 0x829c5a70 ??1TEntityActivationListener@physics@@UAA@XZ
+// FUNCTION: SHH360 0x829c5a80 ??0hkpEntityActivationListener@@QAA@XZ
+// FUNCTION: SHH360 0x829c6170 ?SetEntityNodeData@?$TEntityNode@UTRigidBody@physics@@@@QAAXPAUTRigidBody@physics@@@Z
+// FUNCTION: SHH360 0x829c6178 ??0?$hkSmallArray@PAVhkpEntityActivationListener@@@@QAA@XZ
+// FUNCTION: SHH360 0x829c6190 ?indexOf@?$hkSmallArray@PAVhkpEntityActivationListener@@@@QBAHABQAVhkpEntityActivationListener@@@Z
+// FUNCTION: SHH360 0x829c61d8 ??0?$hkSmallArray@PAVhkpEntityListener@@@@QAA@XZ
+// FUNCTION: SHH360 0x829c6470 ??0TEntityActivationListener@physics@@QAA@XZ
+// FUNCTION: SHH360 0x829c69f8 ??4TRigidBodyProps@physics@@QAAAAU01@ABU01@@Z
+// FUNCTION: SHH360 0x829c70f8 ??0ExtendedListeners@hkpEntity@@QAA@XZ

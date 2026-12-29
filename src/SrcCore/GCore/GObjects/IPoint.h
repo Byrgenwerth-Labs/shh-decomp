@@ -12,7 +12,11 @@ struct IPoint : public IEntity /* +0x0 */ {
 	IPoint();
 	virtual ~IPoint();
 	virtual void Prop_Serialize();
+#ifdef _XBOX
+	void SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList);
+#else
 	virtual void SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList);
+#endif
 	virtual const char* SlayEd_QueryDrawSpriteID();
 	bool m_bShowDirection; /* +0x220 */
 }; // sizeof 0x230 (X360: 0x220)

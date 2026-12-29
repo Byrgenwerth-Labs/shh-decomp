@@ -3,7 +3,7 @@
 #include "../../Slayer/Standard/StdMemory.h"
 #include "../../Slayer/Standard/StdIDString.hpp"
 #include "../../Slayer/Standard/StdMathTrig.h"
-#include "../../Slayer/Standard/StdTimer.h"
+#include "../../Slayer/Tools/HavokTools/HavokTimers.h"
 #include "../../Slayer/Engine/EAnimation/HavokAnimationAPI.h"
 #include "HavokPhysicsManager.h"
 #include "HavokWorld.h"
@@ -324,7 +324,7 @@ void THavokIKFoot::CreateFootPlacementIkSolvers() // FUNCTION: SHH 0x10f8e010
 
 void THavokIKFoot::SolveFootPlacementIK(bool ResetIK) // FUNCTION: SHH 0x10f8e880 // STUB: SHH360 0x829bd450
 {
-	TTimerManager::PushTimer(__FILE__, __LINE__, "HavokFootIK_AnimCB");
+	HAVOK_PUSH_TIMER("HavokFootIK_AnimCB");
 
 	THavokSkeletonInst* pInst = static_cast<THavokSkeletonInst*>(m_SkelInst);
 	ASSERT(pInst != NULL);
@@ -402,7 +402,7 @@ void THavokIKFoot::SolveFootPlacementIK(bool ResetIK) // FUNCTION: SHH 0x10f8e88
 
 
 
-		TTimerManager::PopTimer(__FILE__, __LINE__);
+		HAVOK_POP_TIMER();
 		return;
 	}
 
@@ -425,7 +425,7 @@ void THavokIKFoot::SolveFootPlacementIK(bool ResetIK) // FUNCTION: SHH 0x10f8e88
 
 
 
-	TTimerManager::PopTimer(__FILE__, __LINE__);
+	HAVOK_POP_TIMER();
 }
 
 void THavokIKFoot::Teleport() // FUNCTION: SHH 0x10f8ecb0 // STUB: SHH360 0x829bd7d8
@@ -535,3 +535,18 @@ void THavokSpring::Update(float Elapsed) // FUNCTION: SHH 0x10f8eeb0 // STUB: SH
 
 // FUNCTION: SHH 0x10f8fff0 ??C?$TResource@UTHavokSkeletonData@HavokAnimationAPI@@@@QAEPAUTHavokSkeletonData@HavokAnimationAPI@@XZ
 template HavokAnimationAPI::THavokSkeletonData* TResource<HavokAnimationAPI::THavokSkeletonData>::operator->();
+
+// Inline and compiler-generated functions emitted by this object.
+// FUNCTION: SHH360 0x829bc870 ?reset@hkpShapeRayCastOutput@@QAAXXZ
+// FUNCTION: SHH360 0x829bc898 ?reset@hkpWorldRayCastOutput@@QAAXXZ
+// FUNCTION: SHH360 0x829bc8c8 ?reset@hkpClosestRayHitCollector@@QAAXXZ
+// FUNCTION: SHH360 0x829bc958 ?hasHit@hkpClosestRayHitCollector@@QBA?AVhkBool@@XZ
+// FUNCTION: SHH360 0x829bc970 ?getHit@hkpClosestRayHitCollector@@QBAABUhkpWorldRayCastOutput@@XZ
+// FUNCTION: SHH360 0x829bc978 ??1hkaRaycastInterface@@UAA@XZ
+// FUNCTION: SHH360 0x829bca18 ?AddReference@THavokIKFootRaycastInterface@HavokAnimationAPI@@QAAXXZ
+// FUNCTION: SHH360 0x829bca28 ?RemoveReference@THavokIKFootRaycastInterface@HavokAnimationAPI@@QAAXXZ
+// FUNCTION: SHH360 0x829bca38 ?GetReferenceCounter@THavokIKFootRaycastInterface@HavokAnimationAPI@@QAAHXZ
+// FUNCTION: SHH360 0x829bca40 ??0hkaRaycastInterface@@QAA@XZ
+// FUNCTION: SHH360 0x829bccc0 ??0Output@hkaFootPlacementIkSolver@@QAA@XZ
+// FUNCTION: SHH360 0x829bcd80 ??0THavokIKFootRaycastInterface@HavokAnimationAPI@@QAA@PAVhkpWorld@@@Z
+// FUNCTION: SHH360 0x829bcda0 ??1THavokIKFootRaycastInterface@HavokAnimationAPI@@UAA@XZ

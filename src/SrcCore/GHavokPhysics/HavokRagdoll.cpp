@@ -597,3 +597,27 @@ template void hkDeallocateStack<hkQsTransform>(hkQsTransform*);
 // FUNCTION: SHH 0x10f9aaf0 ?releaseMemory@?$hkArray@PAVhkpPositionConstraintMotor@@@@IAEXXZ // STUB: SHH360 0x829c3190
 template void hkArray<hkpPositionConstraintMotor*>::releaseMemory();
 // FUNCTION: SHH 0x10f9a920 ??1?$hkLocalBuffer@VhkQsTransform@@@@QAE@XZ // STUB: SHH360 0x829c3488
+
+// Inline and compiler-generated functions emitted by this object.
+// FUNCTION: SHH360 0x829c2bc0 ?setLinearVelocity@hkpRigidBody@@QAAXABVhkVector4@@@Z
+// FUNCTION: SHH360 0x829c2c10 ?setAngularVelocity@hkpRigidBody@@QAAXABVhkVector4@@@Z
+// FUNCTION: SHH360 0x829c2c60 ?setCollisionFilterInfo@hkpRigidBody@@QAAXI@Z
+// FUNCTION: SHH360 0x829c2c68 ?getMotor@hkpLimitedHingeConstraintData@@QBAPAVhkpConstraintMotor@@XZ
+// FUNCTION: SHH360 0x829c2c70 ?getNumBones@hkaRagdollInstance@@QBAHXZ
+// FUNCTION: SHH360 0x829c2c80 ?getSkeleton@hkaPose@@QBAPBVhkaSkeleton@@XZ
+// FUNCTION: SHH360 0x829c2cc0 ?GetMapper@THavokRagdollManager@@QBAPAUTRagdollMapper@physics@@XZ
+// FUNCTION: SHH360 0x829c3050 ??A?$hkArray@H@@QBAABHH@Z
+// FUNCTION: SHH360 0x829c3060 ?begin@?$hkArray@PAVhkpConstraintInstance@@@@QBAPBQAVhkpConstraintInstance@@XZ
+// FUNCTION: SHH360 0x829c3068 ??0?$hkArray@PAVhkpPositionConstraintMotor@@@@QAA@XZ
+// FUNCTION: SHH360 0x829c3080 ??A?$hkArray@PAVhkpPositionConstraintMotor@@@@QAAAAPAVhkpPositionConstraintMotor@@H@Z
+// FUNCTION: SHH360 0x829c3090 ?getSize@?$hkArray@PAVhkpPositionConstraintMotor@@@@QBAHXZ
+// FUNCTION: SHH360 0x829c3098 ?indexOf@?$hkArray@PAVhkpPositionConstraintMotor@@@@QBAHABQAVhkpPositionConstraintMotor@@@Z
+// FUNCTION: SHH360 0x829c3160 ??4?$hkPadSpu@PAVhkQsTransform@@@@QAAXPAVhkQsTransform@@@Z
+// FUNCTION: SHH360 0x829c3170 ??B?$hkPadSpu@PAVhkQsTransform@@@@QBAPAVhkQsTransform@@XZ
+// FUNCTION: SHH360 0x829c3178 ??0?$hkPadSpu@PAVhkQsTransform@@@@QAA@XZ
+// FUNCTION: SHH360 0x829c3180 ?getCapacity@?$hkArray@PAVhkpPositionConstraintMotor@@@@QBAHXZ
+// FUNCTION: SHH360 0x829c31c0 ?getRigidBodyOfBone@hkaRagdollInstance@@QBAPAVhkpRigidBody@@H@Z
+// FUNCTION: SHH360 0x829c31f0 ?getConstraintOfBone@hkaRagdollInstance@@QBAPAVhkpConstraintInstance@@H@Z
+// FUNCTION: SHH360 0x829c3220 ?getWorld@hkaRagdollInstance@@QBAPAVhkpWorld@@XZ
+// FUNCTION: SHH360 0x829c3468 ??A?$hkFixedArray@VhkQsTransform@@@@QAAAAVhkQsTransform@@H@Z
+// FUNCTION: SHH360 0x829c3480 ?begin@?$hkFixedArray@VhkQsTransform@@@@QAAPAVhkQsTransform@@XZ

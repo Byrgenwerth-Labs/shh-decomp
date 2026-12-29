@@ -432,8 +432,6 @@ static bool CheckTeleportOK(ICharacter* pTarget, ICharacter* pTeleporter, const 
 }
 
 
-
-
 INSTANCE_IMPLEMENT(IModifyCharacter, IEntity) // FUNCTION: SHH 0x10512960 // FUNCTION: SHH 0x10512970 // FUNCTION: SHH 0x10512980 // FUNCTION: SHH 0x10512990 // FUNCTION: SHH 0x105129a0 // FUNCTION: SHH360 0x825302b0 // FUNCTION: SHH360 0x825302c0 // FUNCTION: SHH360 0x825302d0 // FUNCTION: SHH360 0x825302d8 // FUNCTION: SHH360 0x825302e8
 
 IModifyCharacter::IModifyCharacter() // FUNCTION: SHH 0x105129e0 // FUNCTION: SHH360 0x825459e0
@@ -452,21 +450,23 @@ const char* IModifyCharacter::SlayEd_QueryDrawSpriteID() // FUNCTION: SHH 0x1051
 }
 
 
-void IModifyCharacter::TCharacterModification::SlayEd_QueryDrawInfo(IModifyCharacter* pIModifyCharacter, TArray<TInstRenderData *>& dList) // FUNCTION: SHH 0x10512ab0 // STUB: SHH360 0x82530328
+void IModifyCharacter::TCharacterModification::SlayEd_QueryDrawInfo(IModifyCharacter* pIModifyCharacter, TArray<TInstRenderData *>& dList) // FUNCTION: SHH 0x10512ab0 // FUNCTION: SHH360 0x82530328
 {
+#ifndef _XBOX
 	if (m_pCharacter)
 	{
 		dList.Add(new TInstRenderDataLink(pIModifyCharacter, m_pCharacter, TRGB(0.5f, 0.5f, 0.0f), true, 1.0f, false));
 	}
+#endif
 }
-void IModifyCharacter::SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList) // FUNCTION: SHH 0x10512c10 // STUB: SHH360 0x82530330
+void IModifyCharacter::SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList) // FUNCTION: SHH 0x10512c10 // FUNCTION: SHH360 0x82530330
 {
+#ifndef _XBOX
 	IEntity::SlayEd_QueryDrawInfo(dList);
 	for (unsigned int i = 0; i < m_dModifications.Length(); ++i)
 		m_dModifications[i].SlayEd_QueryDrawInfo(this, dList);
+#endif
 }
-
-
 
 
 void IModifyCharacter::TCharacterModification::Prop_Serialize(TScriptDef* pScriptdef) // FUNCTION: SHH 0x10512c80 // FUNCTION: SHH360 0x8254a7b8
@@ -1379,7 +1379,7 @@ float ICharacter::GetDefaultRadius() // FUNCTION: SHH 0x10516720 // FUNCTION: SH
 
 
 
-ICharacter::ICharacter() // FUNCTION: SHH 0x10516760 // STUB: SHH360 0x82552618
+ICharacter::ICharacter() // FUNCTION: SHH 0x10516760 // FUNCTION: SHH360 0x82552618
 	: m_pAttachedPhantom(0),
 	  m_pTextureSuffixOverride(0),
 	  m_animationTranslationLastApplied(0.0f, 0.0f, 0.0f),
@@ -1519,10 +1519,8 @@ ICharacter::ICharacter() // FUNCTION: SHH 0x10516760 // STUB: SHH360 0x82552618
 	managerFlags |= 0x40000;
 	managerFlags |= 0x800000;
 	managerFlags |= 0x1000000;
-
 	managerSortOrder = 1;
 	m_debugInputMode = false;
-
 	m_triggerFlags |= 0x2;
 	m_pTriggerWhenHit = 0;
 	m_pTriggerWhenDying = 0;
@@ -1531,15 +1529,17 @@ ICharacter::ICharacter() // FUNCTION: SHH 0x10516760 // STUB: SHH360 0x82552618
 	m_pTriggerWhenStunned = 0;
 	pScriptData = 0;
 	pState = 0;
-
 	pCapsules = 0;
 	m_pPhysicsControl = 0;
 	m_physicsControlDone = false;
 	m_enabledEnvironCollisions = true;
 	m_enabledCharacterCollisions = true;
-
 	initialized = false;
+#ifdef _XBOX
+	inputId = INPUT_STREAM_INVALID;
+#else
 	inputId = INPUT_STREAM_COUNT;
+#endif
 	ai = 0;
 	m_bAIEnabledDuringCutscenes = false;
 
@@ -3112,13 +3112,6 @@ bool ICharacter::InitScript() // FUNCTION: SHH 0x1051f0c0 // STUB: SHH360 0x8254
 
 
 
-
-
-
-
-
-
-
 	TTimerManager::PopTimer(__FILE__, __LINE__);
 	m_script->m_attackTable = pAttackTable;
 	for (int i = 0; i < pReactionTable.Length(); ++i) m_script->m_reactTable.Add(pReactionTable[i]);
@@ -3128,7 +3121,6 @@ bool ICharacter::InitScript() // FUNCTION: SHH 0x1051f0c0 // STUB: SHH360 0x8254
 	m_script->InitSequencePoseBlendViewMappers();
 	return true;
 }
-
 void ICharacter::SpawnCapsules() // FUNCTION: SHH 0x1051f740 // FUNCTION: SHH360 0x82530db8
 {
 	if (!m_UseCharacterCapsules) return;
@@ -3153,7 +3145,11 @@ void ICharacter::DumpCapsules() // FUNCTION: SHH 0x1051f860 // FUNCTION: SHH360 
 }
 void ICharacter::ToggleInputStreamId() // FUNCTION: SHH 0x1051f8a0 // STUB: SHH360 0x82537988
 {
+#ifdef _XBOX
+	if (QueryInputStreamId() == INPUT_STREAM_INVALID)
+#else
 	if (QueryInputStreamId() >= 4)
+#endif
 	{
 		if (TGO::GetPrimaryCharacter() == this && IStandard->base.pIF->pStaticParams->debugInputStream1 >= 0)
 			SetInputStreamId(IStandard->base.pIF->pStaticParams->debugInputStream1);
@@ -3165,7 +3161,11 @@ void ICharacter::ToggleInputStreamId() // FUNCTION: SHH 0x1051f8a0 // STUB: SHH3
 			SetInputStreamId(0);
 	}
 	else
+#ifdef _XBOX
+		SetInputStreamId(INPUT_STREAM_INVALID);
+#else
 		SetInputStreamId(4);
+#endif
 }
 void ICharacter::InitPhysics() // FUNCTION: SHH 0x1051f980 // FUNCTION: SHH360 0x82537a58
 {
@@ -6378,19 +6378,15 @@ bool ICharacter::Reaction_Handle(const TEventParams_Bump* params, const TReactio
 
 
 
-
-
-
-
-
-
 	return bRet;
 }
-
-
-void ICharacter::HandleRumble(IObject* pAttackObject, ICharacter* pAttackerCharacter, float damage) // FUNCTION: SHH 0x1052cbe0 // STUB: SHH360 0x82531b98
+void ICharacter::HandleRumble(IObject* pAttackObject, ICharacter* pAttackerCharacter, float damage) // FUNCTION: SHH 0x1052cbe0 // FUNCTION: SHH360 0x82531b98
 {
+#ifdef _XBOX
+	if (pAttackerCharacter && pAttackerCharacter->inputId != INPUT_STREAM_INVALID && m_lastReactionPowerLevel > 1)
+#else
 	if (pAttackerCharacter && pAttackerCharacter->inputId < 4 && m_lastReactionPowerLevel > 1)
+#endif
 	{
 		switch (m_lastReactionPowerLevel)
 		{
@@ -6407,7 +6403,11 @@ void ICharacter::HandleRumble(IObject* pAttackObject, ICharacter* pAttackerChara
 			break;
 		}
 	}
+#ifdef _XBOX
+	if (pAttackerCharacter != this && inputId != INPUT_STREAM_INVALID)
+#else
 	if (pAttackerCharacter != this && inputId < 4)
+#endif
 	{
 		switch (m_lastReactionPowerLevel)
 		{
@@ -6460,7 +6460,7 @@ unsigned int ICharacter::SetDialogHitZone(const TVector& defenderLocalHitPos, co
 }
 
 
-bool ICharacter::Blocking() // FUNCTION: SHH 0x1052cf00 // STUB: SHH360 0x8253e300
+bool ICharacter::Blocking() // FUNCTION: SHH 0x1052cf00 // FUNCTION: SHH360 0x8253e300
 {
 	if (pState->IsCurCategory(2) && !pState->IsCurCategory(4))
 		return false;
@@ -7001,8 +7001,6 @@ bool ICharacter::Condition_IsValid(const char* val) const // FUNCTION: SHH 0x105
 	return false;
 }
 
-
-
 TAI* ICharacter::AI() // FUNCTION: SHH 0x1052e660 // FUNCTION: SHH360 0x8253ec38
 {
 	if (!ai) {
@@ -7016,11 +7014,13 @@ TAI* ICharacter::AI() // FUNCTION: SHH 0x1052e660 // FUNCTION: SHH360 0x8253ec38
 	}
 	return ai;
 }
-
-
-bool ICharacter::IsAIControlled() const // FUNCTION: SHH 0x1052e6c0 // STUB: SHH360 0x82538b50
+bool ICharacter::IsAIControlled() const // FUNCTION: SHH 0x1052e6c0 // FUNCTION: SHH360 0x82538b50
 {
+#ifdef _XBOX
+	if (inputId == INPUT_STREAM_INVALID)
+#else
 	if (inputId >= INPUT_STREAM_COUNT)
+#endif
 		return true;
 	if (ExecutingGoto(0))
 		return true;
@@ -7339,18 +7339,18 @@ bool ICharacter::GetMeshAnimFrameDescriptions(const TString& animName, TArray<ch
 {
 	return false;
 }
-
 bool ICharacter::Mtx_GetCapsuleMatrix(TMatrix4& world) // FUNCTION: SHH 0x1052f150 // FUNCTION: SHH360 0x82532390
 {
 	world = Mtx_GetWorld();
 	return false;
 }
-
-
-
-bool ICharacter::BlockVelocityChanges() // FUNCTION: SHH 0x1052f180 // STUB: SHH360 0x825323e8
+bool ICharacter::BlockVelocityChanges() // FUNCTION: SHH 0x1052f180 // FUNCTION: SHH360 0x825323e8
 {
+#ifdef _XBOX
+	if (inputId != INPUT_STREAM_INVALID)
+#else
 	if (inputId < INPUT_STREAM_COUNT)
+#endif
 		return false;
 
 	if (!GetAI())
@@ -7723,41 +7723,25 @@ void ICharacter::SetupPowerSlide(const TVector& distance, float time, float powe
 		AddVelocity(TVector::ZERO);
 	}
 }
-
-
-
 void ICharacter::BeginScriptProfiler(const char* name) // FUNCTION: SHH 0x10531030 // FUNCTION: SHH360 0x825325b0
 {
 	m_profile->m_scriptProfiler.BeginProfiler(name);
 }
-
-
-
 void ICharacter::EndScriptProfiler(const char* name) // FUNCTION: SHH 0x10531060 // FUNCTION: SHH360 0x825325c0
 {
 	m_profile->m_scriptProfiler.EndProfiler(name);
 }
-
-
 void ICharacter::Event_HeldItemPutAway(IPickup* pPickup) // FUNCTION: SHH 0x10531090 // FUNCTION: SHH360 0x825325d0
 {
 }
-
 void ICharacter::Event_GaveHit(const scripting::TSequence* pSequence, ICharacter* pDefender) // FUNCTION: SHH 0x105310a0 // FUNCTION: SHH360 0x825325d8
 {
 	++m_hitsGivenThisSequence;
 }
-
-
 void ICharacter::BindSequenceTrigger(int objID, const scripting::TSequence* pSequence, int onAnimTick, int offAnimTick, bool onEnter, bool onExit) // FUNCTION: SHH 0x105310d0 // FUNCTION: SHH360 0x8254cb30
 {
 	m_dSeqBoundTriggers.Add(TObjectTriggerSeqBind(objID, pSequence, onAnimTick, offAnimTick, onEnter, onExit));
 }
-
-
-
-
-
 void ICharacter::CheckSequenceTriggers(int tick) // FUNCTION: SHH 0x10531120 // FUNCTION: SHH360 0x8253fb38
 {
 	for (int i = 0; i < m_dSeqBoundTriggers.Length(); ++i)
@@ -7787,10 +7771,6 @@ void ICharacter::CheckSequenceTriggers(int tick) // FUNCTION: SHH 0x10531120 // 
 		}
 	}
 }
-
-
-
-
 void ICharacter::CheckSequenceEnterTriggers(const scripting::TSequence* pSequence) // FUNCTION: SHH 0x10531230 // FUNCTION: SHH360 0x8253fc80
 {
 	for (int i = 0; i < m_dSeqBoundTriggers.Length(); ++i)
@@ -7821,24 +7801,16 @@ void ICharacter::CheckSequenceExitTriggers(const scripting::TSequence* pSequence
 		}
 	}
 }
-
-
-
-
-
-
 bool ICharacter::CanSeeCharacter(ICharacter* pCheckAgainst) // FUNCTION: SHH 0x10531350 // FUNCTION: SHH360 0x825325e8
 {
 	if (!pCheckAgainst)
 	{
 		return false;
 	}
-
 	if (this == pCheckAgainst)
 	{
 		return true;
 	}
-
 	TAIWMFact factQuery;
 	factQuery.SetFactType(FACT_Character, 1.0f);
 	factQuery.SetTargetObject(pCheckAgainst->GetID(), 1.0f);
@@ -7847,28 +7819,17 @@ bool ICharacter::CanSeeCharacter(ICharacter* pCheckAgainst) // FUNCTION: SHH 0x1
 	{
 		return true;
 	}
-
 	return false;
-
 }
-
 void ICharacter::PlayFacialAnimation(int facialAnimId, float time, float weight, int facialAnimOldId, float timeOld, float weightOld) // FUNCTION: SHH 0x10531480 // FUNCTION: SHH360 0x825326c8
 {
 	m_pMesh->PlayFacialAnimation(facialAnimId, time, weight, facialAnimOldId, timeOld, weightOld, 0.0f, -1.0f, false);
 }
-
-
-
-
-
 void ICharacter::Event_PlayStreamedCinematic() // FUNCTION: SHH 0x105314e0 // FUNCTION: SHH360 0x82532748
 {
 	m_nIdleTransitionCountdown = 1;
 	TGO::TimeScaleReset();
 }
-
-
-
 void ICharacter::EnableFootstepsHACK() // FUNCTION: SHH 0x10531500 // FUNCTION: SHH360 0x82532758
 {
 	if (m_pFootstepManager)
@@ -7883,14 +7844,6 @@ void ICharacter::DisableFootstepsHACK() // FUNCTION: SHH 0x10531530 // FUNCTION:
 		m_pFootstepManager->DisableHACK();
 	}
 }
-
-
-
-
-
-
-
-
 bool ICharacter::AddLightExclusion(TRndLight* pLight) // FUNCTION: SHH 0x10531560 // FUNCTION: SHH360 0x82532788
 {
 	if (IObject::AddLightExclusion(pLight))
@@ -7903,7 +7856,6 @@ bool ICharacter::AddLightExclusion(TRndLight* pLight) // FUNCTION: SHH 0x1053156
 	}
 	return false;
 }
-
 bool ICharacter::RemoveLightExclusion(TRndLight* pLight) // FUNCTION: SHH 0x105315c0 // FUNCTION: SHH360 0x82532810
 {
 	if (IObject::RemoveLightExclusion(pLight))
@@ -7916,13 +7868,10 @@ bool ICharacter::RemoveLightExclusion(TRndLight* pLight) // FUNCTION: SHH 0x1053
 	}
 	return false;
 }
-
 TGameFacialAnimation& ICharacter::GetFA() // FUNCTION: SHH 0x10531620 // FUNCTION: SHH360 0x82532898
 {
 	return m_pMesh->m_facialAnimation;
 }
-
-
 void ICharacter::SetPlayerStun(void* lpvData) // FUNCTION: SHH 0x10531640 // FUNCTION: SHH360 0x825328a8
 {
 	ICharacter* pChar;
@@ -7930,7 +7879,6 @@ void ICharacter::SetPlayerStun(void* lpvData) // FUNCTION: SHH 0x10531640 // FUN
 	pChar = TGO::GetPrimaryCharacter();
 	pChar->m_StunCurrentPoints = (float)value;
 }
-
 void ICharacter::SetPlayerMaxStun(void* lpvData) // FUNCTION: SHH 0x10531670 // FUNCTION: SHH360 0x825328f0
 {
 	ICharacter* pChar;
@@ -7947,9 +7895,6 @@ void ICharacter::SetTargetStun(void* lpvData) // FUNCTION: SHH 0x105316b0 // FUN
 	if (pChar)
 		pChar->m_StunCurrentPoints = (float)value;
 }
-
-
-
 void ICharacter::SetTargetMaxStun(void* lpvData) // FUNCTION: SHH 0x105316e0 // FUNCTION: SHH360 0x82532988
 {
 	ICharacter* pChar;
@@ -7961,26 +7906,19 @@ void ICharacter::SetTargetMaxStun(void* lpvData) // FUNCTION: SHH 0x105316e0 // 
 		pChar->m_StunMaxPoints = pChar->m_StunCurrentPoints;
 	}
 }
-
-
 void ICharacter::Event_IMSBegin(IInteractiveMesh* pInteractiveMesh) // FUNCTION: SHH 0x10531730 // FUNCTION: SHH360 0x8254cb78
 {
 	m_pLastInteractiveMesh = pInteractiveMesh;
 	m_pInteractiveMesh = pInteractiveMesh;
 	ExecuteScript(TIDStringLiteral("IMS_Begin"), 0.0f, 0);
 }
-
 void ICharacter::Event_IMSInterrupt() // FUNCTION: SHH 0x105317c0 // FUNCTION: SHH360 0x8254cbe8
 {
 	ExecuteScript(TIDStringLiteral("IMS_Interrupt"), 0.0f, 0);
 }
-
 void ICharacter::Event_IMSEnd() // FUNCTION: SHH 0x10531830 // FUNCTION: SHH360 0x8254cc50
 {
 	ExecuteScript(TIDStringLiteral("IMS_End"), 0.0f, 0);
-
-
-
 	m_pInteractiveMesh = 0;
 	if (AI())
 		GetAI()->GetBrain()->Set_InvalidatePath(true);
@@ -7989,21 +7927,15 @@ void ICharacter::Event_IMSEquip() // FUNCTION: SHH 0x105318e0 // FUNCTION: SHH36
 {
 	ExecuteScript(TIDStringLiteral("IMS_EquipEvent"), 0.0f, 0);
 }
-
 void ICharacter::EnableAllIK(bool bEnable) // FUNCTION: SHH 0x10531950 // FUNCTION: SHH360 0x825329d8
 {
 	if (m_pMesh)
 		m_pMesh->m_updateIK = bEnable;
 }
-
 void ICharacter::Singleton_OnMapEvent(const char* szMapName, IObject::EMapEvent eEvent, unsigned int flags) // FUNCTION: SHH 0x10531980 // STUB: SHH360 0x82551090
 {
-
-
 	if (eEvent == MAPEVENT_Unload)
 	{
-
-
 		if (this != TGO::GetPlayer())
 		{
 			DumpCapsules();
@@ -8013,8 +7945,6 @@ void ICharacter::Singleton_OnMapEvent(const char* szMapName, IObject::EMapEvent 
 			g_CharacterLoadInfoCache.OnMapUnload();
 			g_CharacterBoneInfoCache.OnMapUnload();
 		}
-
-
 		if (m_physicsRep)
 		{
 			delete m_physicsRep->GetCharacterProxy();
@@ -8022,30 +7952,16 @@ void ICharacter::Singleton_OnMapEvent(const char* szMapName, IObject::EMapEvent 
 			m_worldCollisionRep = 0;
 		}
 		m_ddGrowingBound.Reset();
-
-
 		m_deathCountdown = 0.0f;
 		m_delayDestroy = 0.0f;
-
-
 		if (ai)
 			ai->CleanupLevelData();
 		Phys_RemoveController();
 	}
 }
-
-
-
-
-
-
-
-
-
 void ICharacter::Script_Setup() // FUNCTION: SHH 0x10531ac0 // FUNCTION: SHH360 0x825329f0
 {
 }
-
 void ICharacter::SendTriggerEvent(int idx, bool untrigger) // FUNCTION: SHH 0x1052ef00 // FUNCTION: SHH360 0x8253ef70
 {
 	if (idx >= 5 || idx < 0)
@@ -8053,15 +7969,6 @@ void ICharacter::SendTriggerEvent(int idx, bool untrigger) // FUNCTION: SHH 0x10
 	for (int i = 0; i < m_ddScriptTriggerEventList[idx].Length(); i++)
 		SendTrigger(m_ddScriptTriggerEventList[idx].At(i), untrigger);
 }
-
-
-
-
-
-
-
-
-
 // FUNCTION: SHH 0x1053d210 ?Remove@?$TArray@PAUTInstRenderData@@@@QAE_NH@Z
 // FUNCTION: SHH 0x1053d3f0 ??1?$TArray@PAUTAttackTable@@@@UAE@XZ // FUNCTION: SHH360 0x82540160
 // FUNCTION: SHH 0x1053d5c0 ?Clear@?$TArray@PAUTAttackTable@@@@QAEXXZ // FUNCTION: SHH360 0x825401d8
@@ -8177,7 +8084,6 @@ void ICharacter::SendTriggerEvent(int idx, bool untrigger) // FUNCTION: SHH 0x10
 // FUNCTION: SHH 0x1055c8b0 ?Free@?$THashAllocator@PBUTCharacterLoadInfo@@@@QAEPAU?$THashNode@PBUTCharacterLoadInfo@@@@PAU2@@Z // FUNCTION: SHH360 0x82533298
 // FUNCTION: SHH 0x1055cc60 ?Free@?$THashAllocator@PBUTCharacterBoneInfo@@@@QAEPAU?$THashNode@PBUTCharacterBoneInfo@@@@PAU2@@Z // FUNCTION: SHH360 0x82533370
 // FUNCTION: SHH 0x1055d5a0 ?GetTypeInfo@?$TScriptDefTemplate@UICharacter@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82538ec0
-
 template bool TArray<TInstRenderData*>::Remove(int);
 template TArray<TAttackTable*>::~TArray();
 template void TArray<TAttackTable*>::Clear();
@@ -8313,7 +8219,6 @@ template TArray<TAttackTable*>& TArray<TAttackTable*>::operator=(TArray<TAttackT
 template TArray<TDodgeTable*>& TArray<TDodgeTable*>::operator=(TArray<TDodgeTable*> const&);
 // FUNCTION: SHH 0x10540810 ??4?$TArray@PAUTReactionTable@@@@QAEAAU0@ABU0@@Z // FUNCTION: SHH360 0x8254d440
 template TArray<TReactionTable*>& TArray<TReactionTable*>::operator=(TArray<TReactionTable*> const&);
-
 // FUNCTION: SHH 0x10539a70 ??_GTCharacterLoadInfo@@UAEPAXI@Z // FUNCTION: SHH360 0x825480a0
 // FUNCTION: SHH 0x10539ab0 ??_GTCharacterBoneInfo@@UAEPAXI@Z // FUNCTION: SHH360 0x82536ad8
 // FUNCTION: SHH 0x10539c10 ??_EIModifyCharacter@@UAEPAXI@Z // FUNCTION: SHH360 0x825481b0
@@ -8832,7 +8737,6 @@ template IInstance* TScriptDefTemplate<ICharacterVariationManager>::CreateInstan
 template TTypeInfoPrim TScriptDefTemplate<ICharacterVariationManager>::GetTypeInfo();
 // FUNCTION: SHH 0x1055d230 ?CreateDefaultInstance@?$TScriptDefTemplate@UICharacterVariationManager@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x8255b780
 template IInstance* TScriptDefTemplate<ICharacterVariationManager>::CreateDefaultInstance();
-
 // FUNCTION: SHH 0x1053a660 ??_EICharacter@@UAEPAXI@Z // FUNCTION: SHH360 0x82552df0
 // FUNCTION: SHH 0x1053fc20 ??0?$TArray@UTObjectTriggerSeqBind@ICharacter@@@@QAE@XZ // FUNCTION: SHH360 0x825338c0
 template TArray<ICharacter::TObjectTriggerSeqBind>::TArray();
@@ -8871,10 +8775,6 @@ template void TArray<ICharacter::TObjectTriggerSeqBind>::Erase(ICharacter::TObje
 template IInstance* TScriptDefTemplate<ICharacter>::CreateInstance();
 // FUNCTION: SHH 0x1055d5d0 ?CreateDefaultInstance@?$TScriptDefTemplate@UICharacter@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x825540b0
 template IInstance* TScriptDefTemplate<ICharacter>::CreateDefaultInstance();
-
-
-
-
 // FUNCTION: SHH 0x10539df0 ??0TLod@TCharacter@TXML@ICharacterVariationManager@@QAE@XZ // FUNCTION: SHH360 0x82545ed8
 // FUNCTION: SHH 0x10539e60 ??1TLod@TCharacter@TXML@ICharacterVariationManager@@QAE@XZ // FUNCTION: SHH360 0x82545f48
 // FUNCTION: SHH 0x1053a6a0 ??1TDialogueData@@QAE@XZ // FUNCTION: SHH360 0x82530578
@@ -8911,7 +8811,6 @@ template void TArray<TVector>::InsertAtIndex(int, const TVector&);
 // FUNCTION: SHH 0x1055d030 ??_E?$TScriptDefTemplate@UIModifyCharacter@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82532e68
 // FUNCTION: SHH 0x1055d3d0 ??_E?$TScriptDefTemplate@UICharacterVariationManager@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82532eb8
 // FUNCTION: SHH 0x1055d770 ??_G?$TScriptDefTemplate@UICharacter@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82532f08
-
 // FUNCTION: SHH 0x105406b0 ?Remove@?$TArray@UTRule_WallSplat@TCharScript_Navigation@@@@QAE_NH@Z // FUNCTION: SHH360 0x82549438
 template bool TArray<TCharScript_Navigation::TRule_WallSplat>::Remove(int);
 // FUNCTION: SHH 0x105449f0 ??$ClearAndDelete@U?$TArray@PAUTCharEventManager@@@@@@YAXAAU?$TArray@PAUTCharEventManager@@@@@Z // FUNCTION: SHH360 0x82543f68
@@ -8924,15 +8823,12 @@ template void TArray<TCharScript_Navigation::TRule_WallSplat>::Erase(TCharScript
 template void opt::Destroy<TCharScript_Navigation::TRule_WallSplat*>(TCharScript_Navigation::TRule_WallSplat*, TCharScript_Navigation::TRule_WallSplat*);
 // FUNCTION: SHH 0x10548730 ?At@?$TArray@UTRule_CarryRule@TCharScript_Navigation@@@@QAEAAUTRule_CarryRule@TCharScript_Navigation@@H@Z // FUNCTION: SHH360 0x82534c78
 template TCharScript_Navigation::TRule_CarryRule& TArray<TCharScript_Navigation::TRule_CarryRule>::At(int);
-
 inline TGCharConditionChecker::~TGCharConditionChecker()
 {
 }
 // FUNCTION: SHH 0x1053ac40 ??_GTGReactionConditionChecker@@UAEPAXI@Z // FUNCTION: SHH360 0x8252fe50
 // FUNCTION: SHH 0x1053b3d0 ??1TGCharConditionChecker@@UAE@XZ // FUNCTION: SHH360 0x82531968
 // FUNCTION: SHH 0x1053b400 ??_GTGCharConditionChecker@@UAEPAXI@Z // FUNCTION: SHH360 0x825387b0
-
-
 void ICharacter::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList) // FUNCTION: SHH 0x1051a710
 {
 	if (pBaseInformation)
@@ -8952,9 +8848,7 @@ void ICharacter::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList) // FUNCTI
 		if (m_SpeakerTag == "NPC")
 			m_SpeakerTag = pBaseInformation->Get_DialogueTag(m_MeshIdentifier);
 	}
-
 	IEntity::SlayEd_QueryDrawInfo(dList);
-
 	for (int i = dList.Length() - 1; i >= 0; --i)
 	{
 		if (rtti_cast<TInstRenderDataDefault>(dList[i]))
@@ -8969,7 +8863,6 @@ void ICharacter::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList) // FUNCTI
 				pMeshData->pTextureSetSuffix = pBaseInformation->Get_TextureSuffix(m_TextureIndexStart);
 		}
 	}
-
 	if (m_pTriggerWhenHit.GetPtr())
 		dList.Add(new TInstRenderDataLink(this, m_pTriggerWhenHit, TRGB(1.0f, 0.5f, 0.5f), true, 1.0f, false));
 	if (m_pTriggerWhenDying.GetPtr())
@@ -8980,18 +8873,15 @@ void ICharacter::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList) // FUNCTI
 		dList.Add(new TInstRenderDataLink(this, m_pTriggerWhenStunned, TRGB(1.0f, 0.5f, 0.5f), true, 1.0f, false));
 	if (m_pTriggerWhenNoHealth.GetPtr())
 		dList.Add(new TInstRenderDataLink(this, m_pTriggerWhenNoHealth, TRGB(1.0f, 0.5f, 0.5f), true, 1.0f, false));
-
 	if (ai)
 		ai->GetAttributes()->SlayEd_QueryDrawInfo(dList, this);
 }
-
 int ICharacter::SlayEd_Tick(float fElapsed) // FUNCTION: SHH 0x1051b1e0
 {
 	IInstance::SlayEd_Tick(fElapsed);
 	m_animPreview.Tick(fElapsed);
 	return 0;
 }
-
 // FUNCTION: SHH 0x10548220 ?At@?$TArray@UTRegisterCapsule@@@@QBEABUTRegisterCapsule@@H@Z // FUNCTION: SHH360 0x82534a38
 template TRegisterCapsule const& TArray<TRegisterCapsule>::At(int)const ;
 // FUNCTION: SHH 0x10558770 ??$Serialize@UTXML@ICharacterVariationManager@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAUTXML@ICharacterVariationManager@@AAUTArchive@@@Z // FUNCTION: SHH360 0x8255f428
@@ -9000,7 +8890,6 @@ template void TXMLPropertyTextStreamWriter::Serialize<ICharacterVariationManager
 template void TXMLPropertyTextStreamWriter::Serialize<TCharacterLoadInfo>(TXMLPropertyFormatter&, char const*, TCharacterLoadInfo&, TArchive&);
 // FUNCTION: SHH 0x1055b2e0 ??$Serialize@UTCharacterBoneInfo@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAUTCharacterBoneInfo@@AAUTArchive@@@Z // FUNCTION: SHH360 0x82545808
 template void TXMLPropertyTextStreamWriter::Serialize<TCharacterBoneInfo>(TXMLPropertyFormatter&, char const*, TCharacterBoneInfo&, TArchive&);
-
 // FUNCTION: SHH 0x1054df80 ??4TRule_WallSplat@TCharScript_Navigation@@QAEAAU01@ABU01@@Z // FUNCTION: SHH360 0x82535340
 // FUNCTION: SHH 0x10557af0 ??$UninitializedCopy@PAUTLod@TCharacter@TXML@ICharacterVariationManager@@PAU1234@@opt@@YAXPAUTLod@TCharacter@TXML@ICharacterVariationManager@@00@Z // FUNCTION: SHH360 0x82557ff0
 // FUNCTION: SHH 0x105583c0 ??$Move@PAUTDelayedScript@@PAU1@@opt@@YAXPAUTDelayedScript@@00@Z // FUNCTION: SHH360 0x82542780
@@ -9021,7 +8910,6 @@ template void TXMLPropertyTextStreamWriter::Serialize<TCharacterBoneInfo>(TXMLPr
 // FUNCTION: SHH 0x1055c280 ??$MoveOpt@PAUTLod@TCharacter@TXML@ICharacterVariationManager@@PAU1234@@detail@opt@@YAXPAUTLod@TCharacter@TXML@ICharacterVariationManager@@00U?$IsPODTag@$0A@@01@@Z // FUNCTION: SHH360 0x82557b30
 // FUNCTION: SHH 0x1055c3a0 ??$MoveOpt@PAUTCharacter@TXML@ICharacterVariationManager@@PAU123@@detail@opt@@YAXPAUTCharacter@TXML@ICharacterVariationManager@@00U?$IsPODTag@$0A@@01@@Z // FUNCTION: SHH360 0x8255e8d8
 // FUNCTION: SHH 0x1055c480 ??$MoveOpt@PAUTCharacterModification@IModifyCharacter@@PAU12@@detail@opt@@YAXPAUTCharacterModification@IModifyCharacter@@00U?$IsPODTag@$0A@@01@@Z // FUNCTION: SHH360 0x8253a5e8
-
 // FUNCTION: SHH 0x1053c350 ?OnMapUnload@?$TDataCache@UTCharacterLoadInfo@@@@QAEXXZ // FUNCTION: SHH360 0x8254cd50
 template void TDataCache<TCharacterLoadInfo>::OnMapUnload();
 // FUNCTION: SHH 0x1053c4d0 ?OnMapUnload@?$TDataCache@UTCharacterBoneInfo@@@@QAEXXZ // FUNCTION: SHH360 0x8254cf08
@@ -9151,7 +9039,6 @@ template void TXMLDataLoader::XML_SerializeBinaryOnlyIfNeeded<TCharacterBoneInfo
 // FUNCTION: SHH 0x1053b450 ??0TReactionDescDetailed@@QAE@ABU0@@Z // FUNCTION: SHH360 0x82553bb0
 // FUNCTION: SHH 0x1053ba10 ??4TReactionDescDetailed@@QAEAAU0@ABU0@@Z // FUNCTION: SHH360 0x82553e78
 // FUNCTION: SHH 0x1053bf30 ??0TReactionExt@@QAE@ABU0@@Z // FUNCTION: SHH360 0x825387f8
-
 inline TReaction::TReaction(const TReaction& source) // FUNCTION: SHH 0x1053bfb0 // FUNCTION: SHH360 0x82536988
 {
 	cueName = source.cueName;
@@ -9163,7 +9050,6 @@ inline TReaction::TReaction(const TReaction& source) // FUNCTION: SHH 0x1053bfb0
 	effect = source.effect;
 	woundDamageType = source.woundDamageType;
 }
-
 inline void TReaction::TApplyData::Clear() // FUNCTION: SHH 0x1053ae40 // FUNCTION: SHH360 0x8252fec8
 {
 	reaction = "";
@@ -9178,7 +9064,6 @@ inline void TReaction::TApplyData::Clear() // FUNCTION: SHH 0x1053ae40 // FUNCTI
 	homing.nTicks = 0xff;
 	stunDamage = -1;
 }
-
 inline void TReaction::Clear() // FUNCTION: SHH 0x1053ad50 // FUNCTION: SHH360 0x8252ff60
 {
 	cueName.Empty();
@@ -9187,7 +9072,6 @@ inline void TReaction::Clear() // FUNCTION: SHH 0x1053ad50 // FUNCTION: SHH360 0
 	attacker.Clear();
 	defender.Clear();
 }
-
 inline void TReaction::SwapDefenderAttacker() // FUNCTION: SHH 0x1053af20 // FUNCTION: SHH360 0x82536a38
 {
 	TApplyData temp(attacker);
@@ -9198,3 +9082,499 @@ inline void TReaction::SwapDefenderAttacker() // FUNCTION: SHH 0x1053af20 // FUN
 	woundDamageType = TIDString();
 }
 // FUNCTION: SHH 0x1053b140 ??0TApplyData@TReaction@@QAE@ABU01@@Z // FUNCTION: SHH360 0x825300b8
+// Inline and compiler-generated functions emitted by this object.
+// FUNCTION: SHH360 0x8252f8b0 ?SetEnabled@TCollisionRep@physics@@QAAX_N@Z
+// FUNCTION: SHH360 0x8252f8d8 ?UseRigidBodyVelocity@TNavMeshOccupier@@QAAX_N@Z
+// FUNCTION: SHH360 0x8252f8e0 ?EnableHACK@TFootstepManager@@QAAXXZ
+// FUNCTION: SHH360 0x8252f8f0 ?DisableHACK@TFootstepManager@@QAAXXZ
+// FUNCTION: SHH360 0x8252f948 ?Get_RagdollName@TCharacterInformation@@QAAPADH@Z
+// FUNCTION: SHH360 0x8252fa50 ?GetTween@TAnimFrameManager@scripting@@QBAMXZ
+// FUNCTION: SHH360 0x8252fa58 ?GetTweenLength@TAnimFrameManager@scripting@@QBAMXZ
+// FUNCTION: SHH360 0x8252fa60 ?GetAnimName@TSequence@scripting@@QBAPBDXZ
+// FUNCTION: SHH360 0x8252fa68 ?GetDefaultSpeed@TSequence@scripting@@QBAMXZ
+// FUNCTION: SHH360 0x8252fa70 ?GetLengthModBegin@TSequence@scripting@@QAAHXZ
+// FUNCTION: SHH360 0x8252fa78 ?GetLengthModEnd@TSequence@scripting@@QAAHXZ
+// FUNCTION: SHH360 0x8252fa80 ?GetLengthModMin@TSequence@scripting@@QAAHXZ
+// FUNCTION: SHH360 0x8252fa88 ?GetBoneGroup@TSequence@scripting@@QAAHXZ
+// FUNCTION: SHH360 0x8252fa90 ?Get_GuardErosionTimer@TAIBrain@@QBAMXZ
+// FUNCTION: SHH360 0x8252fa98 ?Set_GuardErosionTimer@TAIBrain@@QAAXM@Z
+// FUNCTION: SHH360 0x8252faa0 ?Increment_GuardErosionTimer@TAIBrain@@QAAXM@Z
+// FUNCTION: SHH360 0x8252fab0 ?Get_HitsBlocked@TAIBrain@@QBAHXZ
+// FUNCTION: SHH360 0x8252fab8 ?Increment_HitsBlocked@TAIBrain@@QAAXH@Z
+// FUNCTION: SHH360 0x8252fac8 ?Get_HitCountBeforeBlocking@TAIBrain@@QBAHXZ
+// FUNCTION: SHH360 0x8252fad0 ?Get_BlockCount@TAIBrain@@QBAHXZ
+// FUNCTION: SHH360 0x8252fad8 ?Increment_BlockCount@TAIBrain@@QAAXH@Z
+// FUNCTION: SHH360 0x8252fae8 ?Get_HitCountBeforeBlowback@TAIBrain@@QBAHXZ
+// FUNCTION: SHH360 0x8252faf0 ?Length@TText@localization@@QBAHXZ
+// FUNCTION: SHH360 0x8252fb10 ?Get_GuardErosionTime@TAIAttributes@@QAAMXZ
+// FUNCTION: SHH360 0x8252fb18 ?Get_GuardResetIncrementTime@TAIAttributes@@QAAMXZ
+// FUNCTION: SHH360 0x8252fb20 ?Get_GuardErosionTimeCap@TAIAttributes@@QAAMXZ
+// FUNCTION: SHH360 0x8252fb28 ?Get_GuardSequence@TAIAttributes@@QAAAAUTIDString@@XZ
+// FUNCTION: SHH360 0x8252fb30 ?Get_BlowbackSequence@TAIAttributes@@QAAAAUTIDString@@XZ
+// FUNCTION: SHH360 0x8252fb38 ?UnlockTarget@TTargetHomer@@QAAXXZ
+// FUNCTION: SHH360 0x8252fb60 ?GetTweenElapsed@TScriptCharacter@scripting@@QBAMH@Z
+// FUNCTION: SHH360 0x8252fb70 ?GetTweenLength@TScriptCharacter@scripting@@QBAMH@Z
+// FUNCTION: SHH360 0x8252fb80 ?SetLengthModSpeed@TScriptCharacter@scripting@@QAAXM@Z
+// FUNCTION: SHH360 0x8252fb88 ?GetClassInfo@TScriptCharacter@scripting@@QBAPBUTScriptCharacterInfo@2@XZ
+// FUNCTION: SHH360 0x8252fb98 ??1TTargetConditionBase@@UAA@XZ
+// FUNCTION: SHH360 0x8252fba8 ??1TTC_BlockAllTargeting@@UAA@XZ
+// FUNCTION: SHH360 0x8252fbb8 ??1TTC_CheckPlayerHealth@@UAA@XZ
+// FUNCTION: SHH360 0x8252fbc8 ??1TTC_AnimStateDisabler@@UAA@XZ
+// FUNCTION: SHH360 0x8252fbd8 ??1TTC_DialogDirectorControl@@UAA@XZ
+// FUNCTION: SHH360 0x8252fbe8 ??1TTC_DialogTalkerListener@@UAA@XZ
+// FUNCTION: SHH360 0x8252fbf8 ??1TTC_NothingToLookAt@@UAA@XZ
+// FUNCTION: SHH360 0x8252fc08 ?HeadBoneIndex@TCharacterHeadTracker@@QAAXF@Z
+// FUNCTION: SHH360 0x8252fc10 ?XML_GetRootName@TCharacterLoadInfo@@SAPBDXZ
+// FUNCTION: SHH360 0x8252fc20 ?XML_GetRootName@TCharacterBoneInfo@@SAPBDXZ
+// FUNCTION: SHH360 0x8252fc30 ??0TDynamicHeightData@@QAA@XZ
+// FUNCTION: SHH360 0x8252fc60 ??0TCinematicsSaveInfo@@QAA@XZ
+// FUNCTION: SHH360 0x8252fc70 ??0TDelayedScript@@QAA@ABUTIDString@@M@Z
+// FUNCTION: SHH360 0x8252fca0 ?SetUnlimitedAmmo@ICharacter@@QAAX_N@Z
+// FUNCTION: SHH360 0x8252fca8 ??0TObjectTriggerSeqBind@ICharacter@@QAA@HPBUTSequence@scripting@@HH_N1@Z
+// FUNCTION: SHH360 0x8252fcc8 ?GetCameraShotLocation@ICharacterCapsules@@QBA_NAAUTMatrix4@@@Z
+// FUNCTION: SHH360 0x8252fd60 ?IsCategory@TCharState@@QBA_NPBUTSequence@scripting@@II@Z
+// FUNCTION: SHH360 0x8252fdb8 ?IsCategory@TCharState@@QBA_NPBUTSequence@scripting@@III@Z
+// FUNCTION: SHH360 0x8252fe40 ??1TGReactionConditionChecker@@UAA@XZ
+// FUNCTION: SHH360 0x8252fe98 ??0TApplyData@TReaction@@QAA@XZ
+// FUNCTION: SHH360 0x82530190 ?SetConditionOverride@TDialogueEngine@@QAAXPBD@Z
+// FUNCTION: SHH360 0x82530198 ?IsFollower@TGrappleManager@@QBA_NXZ
+// FUNCTION: SHH360 0x825301c0 ?GetCollidingProjectileTemplate@TProjectileManager@@QBAPBUTProjectileTemplate@@XZ
+// FUNCTION: SHH360 0x825301c8 ?GetCollidingObject@TProjectileManager@@QBAPBUIObject@@XZ
+// FUNCTION: SHH360 0x825301d0 ?GetTickTime@TInGameSequenceEditor@@QAAMXZ
+// FUNCTION: SHH360 0x825301d8 ?IsReinitializing@TGameMapManager@@QAA_NXZ
+// FUNCTION: SHH360 0x825302a8 ??1?$TScriptDefTemplate@UIModifyCharacter@@@@UAA@XZ
+// FUNCTION: SHH360 0x82530338 ??1?$TScriptDefTemplate@UICharacterVariationManager@@@@UAA@XZ
+// FUNCTION: SHH360 0x82530480 ??1?$TScriptDefTemplate@UICharacter@@@@UAA@XZ
+// FUNCTION: SHH360 0x825305b8 ??_GTCharState@@QAAPAXI@Z
+// FUNCTION: SHH360 0x82530608 ??_GTFootstepManager@@QAAPAXI@Z
+// FUNCTION: SHH360 0x82530658 ??_GTCharacterProfile@@QAAPAXI@Z
+// FUNCTION: SHH360 0x82531af0 ??0TGReactionConditionChecker@@QAA@XZ
+// FUNCTION: SHH360 0x82531b00 ??0TCollisionInfo@TScriptFX@@QAA@XZ
+// FUNCTION: SHH360 0x825329f8 ??0?$THashString@PBUTCharacterLoadInfo@@$0CF@@@QAA@_NPAU?$THashAllocator@PBUTCharacterLoadInfo@@@@@Z
+// FUNCTION: SHH360 0x82532a70 ??0?$THashString@PBUTCharacterBoneInfo@@$0CF@@@QAA@_NPAU?$THashAllocator@PBUTCharacterBoneInfo@@@@@Z
+// FUNCTION: SHH360 0x82532ae8 ??0?$TScriptDefTemplate@UIModifyCharacter@@@@QAA@PBD0IH@Z
+// FUNCTION: SHH360 0x82532b30 ?GetRTTIName@IModifyCharacter@@SAPBDXZ
+// FUNCTION: SHH360 0x82532c18 ??0?$TScriptDefTemplate@UICharacterVariationManager@@@@QAA@PBD0IH@Z
+// FUNCTION: SHH360 0x82532c60 ?GetRTTIName@ICharacterVariationManager@@SAPBDXZ
+// FUNCTION: SHH360 0x82532d48 ??0?$TScriptDefTemplate@UICharacter@@@@QAA@PBD0IH@Z
+// FUNCTION: SHH360 0x825330a8 ?Compare@?$THashString@PBUTCharacterLoadInfo@@$0CF@@@QBA_NPBD0@Z
+// FUNCTION: SHH360 0x825331a8 ?Compare@?$THashString@PBUTCharacterBoneInfo@@$0CF@@@QBA_NPBD0@Z
+// FUNCTION: SHH360 0x82533208 ??0?$THashNode@PBUTCharacterLoadInfo@@@@QAA@XZ
+// FUNCTION: SHH360 0x825332e0 ??0?$THashNode@PBUTCharacterBoneInfo@@@@QAA@XZ
+// FUNCTION: SHH360 0x825333b8 ?Length@?$TArray@UTBoneGroup@TScriptCharacterInfo@scripting@@@@QBAHXZ
+// FUNCTION: SHH360 0x825333c0 ?Length@?$TArray@UTScrWatch@@@@QBAHXZ
+// FUNCTION: SHH360 0x825333c8 ??0?$TArray@PAUTAttackTable@@@@QAA@XZ
+// FUNCTION: SHH360 0x825334b8 ?Length@?$TArray@PAUTReactionGenericTable@@@@QBAHXZ
+// FUNCTION: SHH360 0x825334c0 ??0?$TArray@PAUTDodgeTable@@@@QAA@XZ
+// FUNCTION: SHH360 0x82533538 ?Length@?$TArray@PAUTDodgeTable@@@@QBAHXZ
+// FUNCTION: SHH360 0x82533598 ?Length@?$TArray@UTRandomPickPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@QBAHXZ
+// FUNCTION: SHH360 0x825335a0 ?Length@?$TArray@UTRandomPickPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@QBAHXZ
+// FUNCTION: SHH360 0x825335a8 ?Length@?$TArray@UTIfPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@QBAHXZ
+// FUNCTION: SHH360 0x825335b0 ?Length@?$TArray@UTIfPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@QBAHXZ
+// FUNCTION: SHH360 0x825335b8 ?Length@?$TArray@UTVariation@TCharacter@TXML@ICharacterVariationManager@@@@QBAHXZ
+// FUNCTION: SHH360 0x82533638 ?Length@?$TArray@UTBoneMap@TXML@ICharacterVariationManager@@@@QBAHXZ
+// FUNCTION: SHH360 0x82533640 ?Length@?$TArray@UTIKTuningParameters@TXML@ICharacterVariationManager@@@@QBAHXZ
+// FUNCTION: SHH360 0x82533648 ?Length@?$TArray@UTLod@TCharacter@TXML@ICharacterVariationManager@@@@QBAHXZ
+// FUNCTION: SHH360 0x825336c8 ?Length@?$TArray@UTCharacter@TXML@ICharacterVariationManager@@@@QBAHXZ
+// FUNCTION: SHH360 0x825337c0 ?Length@?$TArray@PAUTCharEventManager@@@@QBAHXZ
+// FUNCTION: SHH360 0x825338b8 ?Length@?$TArray@UTImmunityEntry@@@@QBAHXZ
+// FUNCTION: SHH360 0x82533938 ?Length@?$TArray@UTObjectTriggerSeqBind@ICharacter@@@@QBAHXZ
+// FUNCTION: SHH360 0x825339b8 ?Length@?$TArray@UTFadeSequence@ICharacter@@@@QBAHXZ
+// FUNCTION: SHH360 0x82533a38 ?Length@?$TArray@U?$IInstancePtr@UITeleportTarget@@@@@@QBAHXZ
+// FUNCTION: SHH360 0x82533a40 ?Length@?$TArray@UTRegisterCapsule@@@@QBAHXZ
+// FUNCTION: SHH360 0x82533a48 ?Length@?$TArray@UTRule_LayerRuleData@@@@QBAHXZ
+// FUNCTION: SHH360 0x82533a50 ?Length@?$TArray@UTRule_WallSplat@TCharScript_Navigation@@@@QBAHXZ
+// FUNCTION: SHH360 0x82533a58 ?Length@?$TArray@UTRule_LayerRule@@@@QBAHXZ
+// FUNCTION: SHH360 0x82533a60 ?Length@?$TArray@UTRule_CarryRule@TCharScript_Navigation@@@@QBAHXZ
+// FUNCTION: SHH360 0x82533a68 ??0?$TArray@PAUTReactionTable@@@@QAA@XZ
+// FUNCTION: SHH360 0x82533ae0 ?Length@?$TArray@PAUTReactionTable@@@@QBAHXZ
+// FUNCTION: SHH360 0x82533b60 ?Length@?$TArray@PBUTCharacterLoadInfo@@@@QBAHXZ
+// FUNCTION: SHH360 0x82533be0 ?Length@?$TArray@PBUTCharacterBoneInfo@@@@QBAHXZ
+// FUNCTION: SHH360 0x82533be8 ??_GTCharEventManager@@QAAPAXI@Z
+// FUNCTION: SHH360 0x82533c38 ?IsPtrType@?$type_utils@PAUTAttackTable@@@@SA_NXZ
+// FUNCTION: SHH360 0x82533c40 ?IsInGlobalHeap@?$type_utils@PAUTAttackTable@@@@SA_NPBUTAttackTable@@@Z
+// FUNCTION: SHH360 0x82533c48 ?IsPtrType@?$type_utils@PAUTReactionGenericTable@@@@SA_NXZ
+// FUNCTION: SHH360 0x82533c50 ?IsInGlobalHeap@?$type_utils@PAUTReactionGenericTable@@@@SA_NPBUTReactionGenericTable@@@Z
+// FUNCTION: SHH360 0x82533c58 ?IsPtrType@?$type_utils@PAUTDodgeTable@@@@SA_NXZ
+// FUNCTION: SHH360 0x82533c60 ?IsInGlobalHeap@?$type_utils@PAUTDodgeTable@@@@SA_NPBUTDodgeTable@@@Z
+// FUNCTION: SHH360 0x82533c68 ?IsPtrType@?$type_utils@UTDelayedScript@@@@SA_NXZ
+// FUNCTION: SHH360 0x82533c70 ?IsInGlobalHeap@?$type_utils@UTDelayedScript@@@@SA_NABUTDelayedScript@@@Z
+// FUNCTION: SHH360 0x82533c78 ?IsPtrType@?$type_utils@PAUTCharEventManager@@@@SA_NXZ
+// FUNCTION: SHH360 0x82533c80 ?IsInGlobalHeap@?$type_utils@PAUTCharEventManager@@@@SA_NPBUTCharEventManager@@@Z
+// FUNCTION: SHH360 0x82533c88 ?IsPtrType@?$type_utils@UTImmunityEntry@@@@SA_NXZ
+// FUNCTION: SHH360 0x82533c90 ?IsInGlobalHeap@?$type_utils@UTImmunityEntry@@@@SA_NABUTImmunityEntry@@@Z
+// FUNCTION: SHH360 0x82533c98 ?IsPtrType@?$type_utils@UTObjectTriggerSeqBind@ICharacter@@@@SA_NXZ
+// FUNCTION: SHH360 0x82533ca0 ?IsInGlobalHeap@?$type_utils@UTObjectTriggerSeqBind@ICharacter@@@@SA_NABUTObjectTriggerSeqBind@ICharacter@@@Z
+// FUNCTION: SHH360 0x82533ca8 ?IsPtrType@?$type_utils@PAUTReactionTable@@@@SA_NXZ
+// FUNCTION: SHH360 0x82533cb0 ?IsInGlobalHeap@?$type_utils@PAUTReactionTable@@@@SA_NPBUTReactionTable@@@Z
+// FUNCTION: SHH360 0x82533cb8 ?IsPtrType@?$type_utils@PBUTCharacterLoadInfo@@@@SA_NXZ
+// FUNCTION: SHH360 0x82533cc0 ?IsInGlobalHeap@?$type_utils@PBUTCharacterLoadInfo@@@@SA_NPBUTCharacterLoadInfo@@@Z
+// FUNCTION: SHH360 0x82533cc8 ?IsPtrType@?$type_utils@PBUTCharacterBoneInfo@@@@SA_NXZ
+// FUNCTION: SHH360 0x82533cd0 ?IsInGlobalHeap@?$type_utils@PBUTCharacterBoneInfo@@@@SA_NPBUTCharacterBoneInfo@@@Z
+// FUNCTION: SHH360 0x82533d60 ??$XML_ChildValue@UTString@@@TXMLPropertyBinaryStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTString@@@Z
+// FUNCTION: SHH360 0x82533d70 ??$XML_ChildValue@UTString@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTString@@@Z
+// FUNCTION: SHH360 0x82533e08 ?Begin@?$TArray@PAUTAttackTable@@@@QAAPAPAUTAttackTable@@XZ
+// FUNCTION: SHH360 0x82533e10 ?Begin@?$TArray@PAUTAttackTable@@@@QBAPBQAUTAttackTable@@XZ
+// FUNCTION: SHH360 0x82533e18 ?End@?$TArray@PAUTAttackTable@@@@QAAPAPAUTAttackTable@@XZ
+// FUNCTION: SHH360 0x82533e30 ?End@?$TArray@PAUTAttackTable@@@@QBAPBQAUTAttackTable@@XZ
+// FUNCTION: SHH360 0x82533ed0 ?Begin@?$TArray@PAUTReactionGenericTable@@@@QAAPAPAUTReactionGenericTable@@XZ
+// FUNCTION: SHH360 0x82533ed8 ?End@?$TArray@PAUTReactionGenericTable@@@@QAAPAPAUTReactionGenericTable@@XZ
+// FUNCTION: SHH360 0x82533f78 ?Begin@?$TArray@PAUTDodgeTable@@@@QAAPAPAUTDodgeTable@@XZ
+// FUNCTION: SHH360 0x82533f80 ?Begin@?$TArray@PAUTDodgeTable@@@@QBAPBQAUTDodgeTable@@XZ
+// FUNCTION: SHH360 0x82533f88 ?End@?$TArray@PAUTDodgeTable@@@@QAAPAPAUTDodgeTable@@XZ
+// FUNCTION: SHH360 0x82533fa0 ?End@?$TArray@PAUTDodgeTable@@@@QBAPBQAUTDodgeTable@@XZ
+// FUNCTION: SHH360 0x82534040 ?Begin@?$TArray@PAUTTargetConditionBase@@@@QAAPAPAUTTargetConditionBase@@XZ
+// FUNCTION: SHH360 0x825340d8 ?Begin@?$TArray@UTRandomPickPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@QAAPAUTRandomPickPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@XZ
+// FUNCTION: SHH360 0x825340e0 ?End@?$TArray@UTRandomPickPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@QAAPAUTRandomPickPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@XZ
+// FUNCTION: SHH360 0x82534180 ?Begin@?$TArray@UTRandomPickPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@QAAPAUTRandomPickPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@XZ
+// FUNCTION: SHH360 0x82534188 ?End@?$TArray@UTRandomPickPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@QAAPAUTRandomPickPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@XZ
+// FUNCTION: SHH360 0x82534228 ?Begin@?$TArray@UTIfPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@QAAPAUTIfPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@XZ
+// FUNCTION: SHH360 0x82534230 ?End@?$TArray@UTIfPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@QAAPAUTIfPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@XZ
+// FUNCTION: SHH360 0x825342d0 ?Begin@?$TArray@UTIfPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@QAAPAUTIfPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@XZ
+// FUNCTION: SHH360 0x825342d8 ?End@?$TArray@UTIfPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@QAAPAUTIfPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@XZ
+// FUNCTION: SHH360 0x82534378 ?Begin@?$TArray@UTVariation@TCharacter@TXML@ICharacterVariationManager@@@@QAAPAUTVariation@TCharacter@TXML@ICharacterVariationManager@@XZ
+// FUNCTION: SHH360 0x82534380 ?End@?$TArray@UTVariation@TCharacter@TXML@ICharacterVariationManager@@@@QAAPAUTVariation@TCharacter@TXML@ICharacterVariationManager@@XZ
+// FUNCTION: SHH360 0x82534420 ?Begin@?$TArray@UTBoneMap@TXML@ICharacterVariationManager@@@@QAAPAUTBoneMap@TXML@ICharacterVariationManager@@XZ
+// FUNCTION: SHH360 0x82534428 ?End@?$TArray@UTBoneMap@TXML@ICharacterVariationManager@@@@QAAPAUTBoneMap@TXML@ICharacterVariationManager@@XZ
+// FUNCTION: SHH360 0x825344c8 ?Begin@?$TArray@UTIKTuningParameters@TXML@ICharacterVariationManager@@@@QAAPAUTIKTuningParameters@TXML@ICharacterVariationManager@@XZ
+// FUNCTION: SHH360 0x825344d0 ?End@?$TArray@UTIKTuningParameters@TXML@ICharacterVariationManager@@@@QAAPAUTIKTuningParameters@TXML@ICharacterVariationManager@@XZ
+// FUNCTION: SHH360 0x82534570 ?Begin@?$TArray@UTLod@TCharacter@TXML@ICharacterVariationManager@@@@QAAPAUTLod@TCharacter@TXML@ICharacterVariationManager@@XZ
+// FUNCTION: SHH360 0x82534578 ?End@?$TArray@UTLod@TCharacter@TXML@ICharacterVariationManager@@@@QAAPAUTLod@TCharacter@TXML@ICharacterVariationManager@@XZ
+// FUNCTION: SHH360 0x82534618 ?Begin@?$TArray@UTCharacter@TXML@ICharacterVariationManager@@@@QAAPAUTCharacter@TXML@ICharacterVariationManager@@XZ
+// FUNCTION: SHH360 0x82534620 ?End@?$TArray@UTCharacter@TXML@ICharacterVariationManager@@@@QAAPAUTCharacter@TXML@ICharacterVariationManager@@XZ
+// FUNCTION: SHH360 0x825346c0 ?Begin@?$TArray@UTDelayedScript@@@@QAAPAUTDelayedScript@@XZ
+// FUNCTION: SHH360 0x825346c8 ?Begin@?$TArray@PAUTCharEventManager@@@@QAAPAPAUTCharEventManager@@XZ
+// FUNCTION: SHH360 0x825346d0 ?End@?$TArray@PAUTCharEventManager@@@@QAAPAPAUTCharEventManager@@XZ
+// FUNCTION: SHH360 0x82534770 ?Begin@?$TArray@U?$TArray@H@@@@QAAPAU?$TArray@H@@XZ
+// FUNCTION: SHH360 0x82534778 ?Begin@?$TArray@UTImmunityEntry@@@@QAAPAUTImmunityEntry@@XZ
+// FUNCTION: SHH360 0x82534780 ?End@?$TArray@UTImmunityEntry@@@@QAAPAUTImmunityEntry@@XZ
+// FUNCTION: SHH360 0x82534820 ?Begin@?$TArray@UTObjectTriggerSeqBind@ICharacter@@@@QAAPAUTObjectTriggerSeqBind@ICharacter@@XZ
+// FUNCTION: SHH360 0x82534828 ?End@?$TArray@UTObjectTriggerSeqBind@ICharacter@@@@QAAPAUTObjectTriggerSeqBind@ICharacter@@XZ
+// FUNCTION: SHH360 0x825348d8 ?Begin@?$TArray@UTFadeSequence@ICharacter@@@@QAAPAUTFadeSequence@ICharacter@@XZ
+// FUNCTION: SHH360 0x825348e0 ?End@?$TArray@UTFadeSequence@ICharacter@@@@QAAPAUTFadeSequence@ICharacter@@XZ
+// FUNCTION: SHH360 0x82534990 ?Begin@?$TArray@U?$IInstancePtr@UITeleportTarget@@@@@@QAAPAU?$IInstancePtr@UITeleportTarget@@@@XZ
+// FUNCTION: SHH360 0x82534998 ?End@?$TArray@U?$IInstancePtr@UITeleportTarget@@@@@@QAAPAU?$IInstancePtr@UITeleportTarget@@@@XZ
+// FUNCTION: SHH360 0x82534b48 ?Begin@?$TArray@UTRule_WallSplat@TCharScript_Navigation@@@@QAAPAUTRule_WallSplat@TCharScript_Navigation@@XZ
+// FUNCTION: SHH360 0x82534b50 ?End@?$TArray@UTRule_WallSplat@TCharScript_Navigation@@@@QAAPAUTRule_WallSplat@TCharScript_Navigation@@XZ
+// FUNCTION: SHH360 0x82534d00 ?Begin@?$TArray@PAUTReactionTable@@@@QAAPAPAUTReactionTable@@XZ
+// FUNCTION: SHH360 0x82534d08 ?Begin@?$TArray@PAUTReactionTable@@@@QBAPBQAUTReactionTable@@XZ
+// FUNCTION: SHH360 0x82534d10 ?End@?$TArray@PAUTReactionTable@@@@QAAPAPAUTReactionTable@@XZ
+// FUNCTION: SHH360 0x82534d28 ?End@?$TArray@PAUTReactionTable@@@@QBAPBQAUTReactionTable@@XZ
+// FUNCTION: SHH360 0x825351e8 ?GetPtr@?$IInstancePtr@UITeleportTarget@@@@QBAPAUITeleportTarget@@XZ
+// FUNCTION: SHH360 0x825351f0 ?Begin@?$TArray@PBUTCharacterLoadInfo@@@@QAAPAPBUTCharacterLoadInfo@@XZ
+// FUNCTION: SHH360 0x825351f8 ?End@?$TArray@PBUTCharacterLoadInfo@@@@QAAPAPBUTCharacterLoadInfo@@XZ
+// FUNCTION: SHH360 0x82535298 ?Begin@?$TArray@PBUTCharacterBoneInfo@@@@QAAPAPBUTCharacterBoneInfo@@XZ
+// FUNCTION: SHH360 0x825352a0 ?End@?$TArray@PBUTCharacterBoneInfo@@@@QAAPAPBUTCharacterBoneInfo@@XZ
+// FUNCTION: SHH360 0x82535400 ??0TBoneMap@TXML@ICharacterVariationManager@@QAA@XZ
+// FUNCTION: SHH360 0x82535480 ?IsPtrType@?$type_utils@UTLod@TCharacter@TXML@ICharacterVariationManager@@@@SA_NXZ
+// FUNCTION: SHH360 0x82535488 ?IsInGlobalHeap@?$type_utils@UTLod@TCharacter@TXML@ICharacterVariationManager@@@@SA_NABUTLod@TCharacter@TXML@ICharacterVariationManager@@@Z
+// FUNCTION: SHH360 0x82535490 ?Capacity@?$TArray@UTVector@@@@QBAHXZ
+// FUNCTION: SHH360 0x825354c0 ??$DestroyOpt@PAPAUTAttackTable@@@detail@opt@@YAXPAPAUTAttackTable@@0U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x825354f0 ??$DestroyOpt@PAPAUTReactionGenericTable@@@detail@opt@@YAXPAPAUTReactionGenericTable@@0U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82535520 ??$DestroyOpt@PAPAUTDodgeTable@@@detail@opt@@YAXPAPAUTDodgeTable@@0U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82535528 ?Length@?$TArray@PAUTTargetConditionBase@@@@QBAHXZ
+// FUNCTION: SHH360 0x82535530 ??$DestroyOpt@PAPAUTTargetConditionBase@@@detail@opt@@YAXPAPAUTTargetConditionBase@@0U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82535890 ??$DestroyOpt@PAUTIKTuningParameters@TXML@ICharacterVariationManager@@@detail@opt@@YAXPAUTIKTuningParameters@TXML@ICharacterVariationManager@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82535910 ?Length@?$TArray@UTDelayedScript@@@@QBAHXZ
+// FUNCTION: SHH360 0x82535968 ??$DestroyOpt@PAPAUTCharEventManager@@@detail@opt@@YAXPAPAUTCharEventManager@@0U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82535970 ?Length@?$TArray@U?$TArray@H@@@@QBAHXZ
+// FUNCTION: SHH360 0x82535978 ??$DestroyOpt@PAU?$TArray@H@@@detail@opt@@YAXPAU?$TArray@H@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82535a00 ??$DestroyOpt@PAUTImmunityEntry@@@detail@opt@@YAXPAUTImmunityEntry@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82535a38 ??$DestroyOpt@PAUTObjectTriggerSeqBind@ICharacter@@@detail@opt@@YAXPAUTObjectTriggerSeqBind@ICharacter@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82535a40 ??$DestroyOpt@PAUTFadeSequence@ICharacter@@@detail@opt@@YAXPAUTFadeSequence@ICharacter@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82535a70 ??$DestroyOpt@PAPAUTReactionTable@@@detail@opt@@YAXPAPAUTReactionTable@@0U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82535aa0 ??$DestroyOpt@PAPBUTCharacterLoadInfo@@@detail@opt@@YAXPAPBUTCharacterLoadInfo@@0U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82535ad0 ??$DestroyOpt@PAPBUTCharacterBoneInfo@@@detail@opt@@YAXPAPBUTCharacterBoneInfo@@0U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82535ad8 ??0TCharacterModification@IModifyCharacter@@QAA@ABU01@@Z
+// FUNCTION: SHH360 0x82535b10 ??0TBoneMap@TXML@ICharacterVariationManager@@QAA@ABU012@@Z
+// FUNCTION: SHH360 0x82535bf0 ??_GTDelayedScript@@QAAPAXI@Z
+// FUNCTION: SHH360 0x82535c40 ??1TRule_WallSplat@TCharScript_Navigation@@QAA@XZ
+// FUNCTION: SHH360 0x82535c48 ?IsPtrType@?$type_utils@UTCharacterModification@IModifyCharacter@@@@SA_NXZ
+// FUNCTION: SHH360 0x82535c50 ?IsInGlobalHeap@?$type_utils@UTCharacterModification@IModifyCharacter@@@@SA_NABUTCharacterModification@IModifyCharacter@@@Z
+// FUNCTION: SHH360 0x82535c58 ??$MoveBackwardsOpt@UTVector@@@detail@opt@@YAXPAUTVector@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82535c80 ??$UninitializedCopyOpt@PAPAUTAttackTable@@PAPAU1@@detail@opt@@YAXPAPAUTAttackTable@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82535ca8 ??$UninitializedCopyOpt@PAPAUTReactionGenericTable@@PAPAU1@@detail@opt@@YAXPAPAUTReactionGenericTable@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82535cd0 ??$UninitializedCopyOpt@PAPAUTDodgeTable@@PAPAU1@@detail@opt@@YAXPAPAUTDodgeTable@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82535cf8 ?Back@?$TArray@UTRandomPickPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@QAAAAUTRandomPickPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@XZ
+// FUNCTION: SHH360 0x82535d08 ?Back@?$TArray@UTRandomPickPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@QAAAAUTRandomPickPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@XZ
+// FUNCTION: SHH360 0x82535d18 ?Back@?$TArray@UTIfPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@QAAAAUTIfPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@XZ
+// FUNCTION: SHH360 0x82535dd0 ?Back@?$TArray@UTIfPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@QAAAAUTIfPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@XZ
+// FUNCTION: SHH360 0x82535e88 ?Back@?$TArray@UTVariation@TCharacter@TXML@ICharacterVariationManager@@@@QAAAAUTVariation@TCharacter@TXML@ICharacterVariationManager@@XZ
+// FUNCTION: SHH360 0x82535e98 ?Back@?$TArray@UTBoneMap@TXML@ICharacterVariationManager@@@@QAAAAUTBoneMap@TXML@ICharacterVariationManager@@XZ
+// FUNCTION: SHH360 0x82535ea8 ?Back@?$TArray@UTIKTuningParameters@TXML@ICharacterVariationManager@@@@QAAAAUTIKTuningParameters@TXML@ICharacterVariationManager@@XZ
+// FUNCTION: SHH360 0x82535ee0 ?Back@?$TArray@UTCharacter@TXML@ICharacterVariationManager@@@@QAAAAUTCharacter@TXML@ICharacterVariationManager@@XZ
+// FUNCTION: SHH360 0x82535ef0 ??$UninitializedCopyOpt@PAPAUTCharEventManager@@PAPAU1@@detail@opt@@YAXPAPAUTCharEventManager@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82535f18 ??1?$IInstancePtr@UITeleportTarget@@@@QAA@XZ
+// FUNCTION: SHH360 0x82535f20 ??$UninitializedCopyOpt@PAPAUTReactionTable@@PAPAU1@@detail@opt@@YAXPAPAUTReactionTable@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82535f48 ??$Serialize@UTXML@ICharacterVariationManager@@@TXMLPropertyTextStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTXML@ICharacterVariationManager@@AAUTArchive@@@Z
+// FUNCTION: SHH360 0x82535f60 ??$UninitializedCopyOpt@PAPBUTCharacterLoadInfo@@PAPBU1@@detail@opt@@YAXPAPBUTCharacterLoadInfo@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82535f88 ??$UninitializedCopyOpt@PAPBUTCharacterBoneInfo@@PAPBU1@@detail@opt@@YAXPAPBUTCharacterBoneInfo@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82536008 ??4TDelayedScript@@QAAAAU0@ABU0@@Z
+// FUNCTION: SHH360 0x82536050 ?IsPtrType@?$type_utils@UTRandomPickPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@SA_NXZ
+// FUNCTION: SHH360 0x82536058 ?IsInGlobalHeap@?$type_utils@UTRandomPickPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@SA_NABUTRandomPickPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@@Z
+// FUNCTION: SHH360 0x82536060 ?IsPtrType@?$type_utils@UTRandomPickPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@SA_NXZ
+// FUNCTION: SHH360 0x82536068 ?IsInGlobalHeap@?$type_utils@UTRandomPickPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@SA_NABUTRandomPickPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@@Z
+// FUNCTION: SHH360 0x82536070 ?IsPtrType@?$type_utils@UTIfPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@SA_NXZ
+// FUNCTION: SHH360 0x82536078 ?IsInGlobalHeap@?$type_utils@UTIfPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@SA_NABUTIfPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@@Z
+// FUNCTION: SHH360 0x82536080 ?IsPtrType@?$type_utils@UTIfPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@SA_NXZ
+// FUNCTION: SHH360 0x82536088 ?IsInGlobalHeap@?$type_utils@UTIfPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@SA_NABUTIfPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@@Z
+// FUNCTION: SHH360 0x82536090 ?IsPtrType@?$type_utils@UTVariation@TCharacter@TXML@ICharacterVariationManager@@@@SA_NXZ
+// FUNCTION: SHH360 0x82536098 ?IsInGlobalHeap@?$type_utils@UTVariation@TCharacter@TXML@ICharacterVariationManager@@@@SA_NABUTVariation@TCharacter@TXML@ICharacterVariationManager@@@Z
+// FUNCTION: SHH360 0x825360a0 ?IsPtrType@?$type_utils@UTBoneMap@TXML@ICharacterVariationManager@@@@SA_NXZ
+// FUNCTION: SHH360 0x825360a8 ?IsInGlobalHeap@?$type_utils@UTBoneMap@TXML@ICharacterVariationManager@@@@SA_NABUTBoneMap@TXML@ICharacterVariationManager@@@Z
+// FUNCTION: SHH360 0x825360b0 ?IsPtrType@?$type_utils@UTIKTuningParameters@TXML@ICharacterVariationManager@@@@SA_NXZ
+// FUNCTION: SHH360 0x825360b8 ?IsInGlobalHeap@?$type_utils@UTIKTuningParameters@TXML@ICharacterVariationManager@@@@SA_NABUTIKTuningParameters@TXML@ICharacterVariationManager@@@Z
+// FUNCTION: SHH360 0x825360c0 ?IsPtrType@?$type_utils@UTCharacter@TXML@ICharacterVariationManager@@@@SA_NXZ
+// FUNCTION: SHH360 0x825360c8 ?IsInGlobalHeap@?$type_utils@UTCharacter@TXML@ICharacterVariationManager@@@@SA_NABUTCharacter@TXML@ICharacterVariationManager@@@Z
+// FUNCTION: SHH360 0x825360d0 ??$MoveOpt@PAUTAttackTable@@@detail@opt@@YAXPAPAUTAttackTable@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x825360f0 ??$MoveOpt@PAUTReactionGenericTable@@@detail@opt@@YAXPAPAUTReactionGenericTable@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82536110 ??$MoveOpt@PAUTDodgeTable@@@detail@opt@@YAXPAPAUTDodgeTable@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x825362a0 ??$placement_new@UTDelayedScript@@U1@@@YAPAUTDelayedScript@@PAXABU0@@Z
+// FUNCTION: SHH360 0x825362d8 ??$MoveOpt@PAUTCharEventManager@@@detail@opt@@YAXPAPAUTCharEventManager@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x825362f8 ??$placement_new@UTImmunityEntry@@U1@@@YAPAUTImmunityEntry@@PAXABU0@@Z
+// FUNCTION: SHH360 0x82536330 ??$placement_new@UTObjectTriggerSeqBind@ICharacter@@U12@@@YAPAUTObjectTriggerSeqBind@ICharacter@@PAXABU01@@Z
+// FUNCTION: SHH360 0x82536368 ??$MoveOpt@PAUTReactionTable@@@detail@opt@@YAXPAPAUTReactionTable@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82536388 ??$Serialize@UTCharacterLoadInfo@@@TXMLPropertyTextStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTCharacterLoadInfo@@AAUTArchive@@@Z
+// FUNCTION: SHH360 0x825363a0 ??$Serialize@UTCharacterLoadInfo@@@TXMLPropertyBinaryStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTCharacterLoadInfo@@AAUTArchive@@@Z
+// FUNCTION: SHH360 0x825363b8 ??$Serialize@UTCharacterLoadInfo@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTCharacterLoadInfo@@AAUTArchive@@@Z
+// FUNCTION: SHH360 0x825363d0 ??$Serialize@UTCharacterBoneInfo@@@TXMLPropertyTextStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTCharacterBoneInfo@@AAUTArchive@@@Z
+// FUNCTION: SHH360 0x825363e8 ??$Serialize@UTCharacterBoneInfo@@@TXMLPropertyBinaryStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTCharacterBoneInfo@@AAUTArchive@@@Z
+// FUNCTION: SHH360 0x82536400 ??$Serialize@UTCharacterBoneInfo@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTCharacterBoneInfo@@AAUTArchive@@@Z
+// FUNCTION: SHH360 0x82536418 ??$MoveOpt@PBUTCharacterLoadInfo@@@detail@opt@@YAXPAPBUTCharacterLoadInfo@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82536438 ??$MoveOpt@PBUTCharacterBoneInfo@@@detail@opt@@YAXPAPBUTCharacterBoneInfo@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82536458 ?Begin@?$TArray@UTRandomPickPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@QBAPBUTRandomPickPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@XZ
+// FUNCTION: SHH360 0x82536460 ?End@?$TArray@UTRandomPickPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@QBAPBUTRandomPickPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@XZ
+// FUNCTION: SHH360 0x82536478 ?Begin@?$TArray@UTRandomPickPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@QBAPBUTRandomPickPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@XZ
+// FUNCTION: SHH360 0x82536480 ?End@?$TArray@UTRandomPickPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@QBAPBUTRandomPickPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@XZ
+// FUNCTION: SHH360 0x82536498 ?Begin@?$TArray@UTIfPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@QBAPBUTIfPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@XZ
+// FUNCTION: SHH360 0x825364a0 ?End@?$TArray@UTIfPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@QBAPBUTIfPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@XZ
+// FUNCTION: SHH360 0x825364b8 ?Begin@?$TArray@UTIfPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@QBAPBUTIfPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@XZ
+// FUNCTION: SHH360 0x825364c0 ?End@?$TArray@UTIfPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@QBAPBUTIfPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@XZ
+// FUNCTION: SHH360 0x825364d8 ?Begin@?$TArray@UTVariation@TCharacter@TXML@ICharacterVariationManager@@@@QBAPBUTVariation@TCharacter@TXML@ICharacterVariationManager@@XZ
+// FUNCTION: SHH360 0x825364e0 ?End@?$TArray@UTVariation@TCharacter@TXML@ICharacterVariationManager@@@@QBAPBUTVariation@TCharacter@TXML@ICharacterVariationManager@@XZ
+// FUNCTION: SHH360 0x825364f8 ?Begin@?$TArray@UTBoneMap@TXML@ICharacterVariationManager@@@@QBAPBUTBoneMap@TXML@ICharacterVariationManager@@XZ
+// FUNCTION: SHH360 0x82536500 ?End@?$TArray@UTBoneMap@TXML@ICharacterVariationManager@@@@QBAPBUTBoneMap@TXML@ICharacterVariationManager@@XZ
+// FUNCTION: SHH360 0x82536518 ?Begin@?$TArray@UTIKTuningParameters@TXML@ICharacterVariationManager@@@@QBAPBUTIKTuningParameters@TXML@ICharacterVariationManager@@XZ
+// FUNCTION: SHH360 0x82536520 ?End@?$TArray@UTIKTuningParameters@TXML@ICharacterVariationManager@@@@QBAPBUTIKTuningParameters@TXML@ICharacterVariationManager@@XZ
+// FUNCTION: SHH360 0x82536538 ?Begin@?$TArray@UTLod@TCharacter@TXML@ICharacterVariationManager@@@@QBAPBUTLod@TCharacter@TXML@ICharacterVariationManager@@XZ
+// FUNCTION: SHH360 0x82536540 ?End@?$TArray@UTLod@TCharacter@TXML@ICharacterVariationManager@@@@QBAPBUTLod@TCharacter@TXML@ICharacterVariationManager@@XZ
+// FUNCTION: SHH360 0x82536558 ??$Deserialize@UTXML@ICharacterVariationManager@@@TXMLPropertyBinaryStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTXML@ICharacterVariationManager@@PBUTXMLPropNodeLink@@@Z
+// FUNCTION: SHH360 0x82536570 ??$Deserialize@UTXML@ICharacterVariationManager@@@TXMLPropertyTextStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTXML@ICharacterVariationManager@@PBUTXMLPropNodeLink@@@Z
+// FUNCTION: SHH360 0x82536588 ??$Deserialize@UTXML@ICharacterVariationManager@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTXML@ICharacterVariationManager@@PBUTXMLPropNodeLink@@@Z
+// FUNCTION: SHH360 0x825365a0 ??$Deserialize@UTCharacterLoadInfo@@@TXMLPropertyBinaryStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTCharacterLoadInfo@@PBUTXMLPropNodeLink@@@Z
+// FUNCTION: SHH360 0x825365b8 ??$Deserialize@UTCharacterLoadInfo@@@TXMLPropertyTextStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTCharacterLoadInfo@@PBUTXMLPropNodeLink@@@Z
+// FUNCTION: SHH360 0x825365d0 ??$Deserialize@UTCharacterLoadInfo@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTCharacterLoadInfo@@PBUTXMLPropNodeLink@@@Z
+// FUNCTION: SHH360 0x825365e8 ??$Deserialize@UTCharacterBoneInfo@@@TXMLPropertyBinaryStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTCharacterBoneInfo@@PBUTXMLPropNodeLink@@@Z
+// FUNCTION: SHH360 0x82536600 ??$Deserialize@UTCharacterBoneInfo@@@TXMLPropertyTextStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTCharacterBoneInfo@@PBUTXMLPropNodeLink@@@Z
+// FUNCTION: SHH360 0x82536618 ??$Deserialize@UTCharacterBoneInfo@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTCharacterBoneInfo@@PBUTXMLPropNodeLink@@@Z
+// FUNCTION: SHH360 0x82536630 ??$placement_new@UTCharacterModification@IModifyCharacter@@U12@@@YAPAUTCharacterModification@IModifyCharacter@@PAXABU01@@Z
+// FUNCTION: SHH360 0x82536678 ??$placement_new@UTBoneMap@TXML@ICharacterVariationManager@@U123@@@YAPAUTBoneMap@TXML@ICharacterVariationManager@@PAXABU012@@Z
+// FUNCTION: SHH360 0x82536690 ??$placement_new@UTIKTuningParameters@TXML@ICharacterVariationManager@@U123@@@YAPAUTIKTuningParameters@TXML@ICharacterVariationManager@@PAXABU012@@Z
+// FUNCTION: SHH360 0x82536800 ?GetRTTI@IModifyCharacter@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82536838 ?GetRTTI@ICharacterVariationManager@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82536870 ??0TPhysicsData@ICharacter@@QAA@XZ
+// FUNCTION: SHH360 0x82538600 ??0TReactionExt@@QAA@XZ
+// FUNCTION: SHH360 0x82538680 ??0TGCharConditionChecker@@QAA@XZ
+// FUNCTION: SHH360 0x82538998 ??4TReactionExt@@QAAAAU0@ABU0@@Z
+// FUNCTION: SHH360 0x82538ef8 ??_G?$THashAllocator@PBUTCharacterLoadInfo@@@@QAAPAXI@Z
+// FUNCTION: SHH360 0x82538f70 ??_G?$THashAllocator@PBUTCharacterBoneInfo@@@@QAAPAXI@Z
+// FUNCTION: SHH360 0x825396b8 ??A?$TArray@UTBoneGroup@TScriptCharacterInfo@scripting@@@@QBAABUTBoneGroup@TScriptCharacterInfo@scripting@@H@Z
+// FUNCTION: SHH360 0x825396c8 ??A?$TArray@PAUTAttackTable@@@@QAAAAPAUTAttackTable@@H@Z
+// FUNCTION: SHH360 0x825396d0 ??A?$TArray@PAUTReactionGenericTable@@@@QAAAAPAUTReactionGenericTable@@H@Z
+// FUNCTION: SHH360 0x825396d8 ??A?$TArray@PAUTDodgeTable@@@@QAAAAPAUTDodgeTable@@H@Z
+// FUNCTION: SHH360 0x825396e0 ??A?$TArray@UTCharacterModification@IModifyCharacter@@@@QAAAAUTCharacterModification@IModifyCharacter@@H@Z
+// FUNCTION: SHH360 0x825396e8 ??A?$TArray@UTRandomPickPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@QAAAAUTRandomPickPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@H@Z
+// FUNCTION: SHH360 0x825396f0 ??A?$TArray@UTRandomPickPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@QAAAAUTRandomPickPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@H@Z
+// FUNCTION: SHH360 0x825396f8 ??A?$TArray@UTIfPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@QAAAAUTIfPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@H@Z
+// FUNCTION: SHH360 0x82539700 ??A?$TArray@UTIfPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@QAAAAUTIfPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@H@Z
+// FUNCTION: SHH360 0x82539708 ??A?$TArray@UTVariation@TCharacter@TXML@ICharacterVariationManager@@@@QAAAAUTVariation@TCharacter@TXML@ICharacterVariationManager@@H@Z
+// FUNCTION: SHH360 0x82539710 ??A?$TArray@UTBoneMap@TXML@ICharacterVariationManager@@@@QAAAAUTBoneMap@TXML@ICharacterVariationManager@@H@Z
+// FUNCTION: SHH360 0x82539718 ??A?$TArray@UTIKTuningParameters@TXML@ICharacterVariationManager@@@@QAAAAUTIKTuningParameters@TXML@ICharacterVariationManager@@H@Z
+// FUNCTION: SHH360 0x82539720 ??A?$TArray@UTLod@TCharacter@TXML@ICharacterVariationManager@@@@QAAAAUTLod@TCharacter@TXML@ICharacterVariationManager@@H@Z
+// FUNCTION: SHH360 0x82539728 ??A?$TArray@UTCharacter@TXML@ICharacterVariationManager@@@@QAAAAUTCharacter@TXML@ICharacterVariationManager@@H@Z
+// FUNCTION: SHH360 0x82539730 ??A?$TArray@PAUTCharEventManager@@@@QAAAAPAUTCharEventManager@@H@Z
+// FUNCTION: SHH360 0x82539738 ??A?$TArray@UTImmunityEntry@@@@QAAAAUTImmunityEntry@@H@Z
+// FUNCTION: SHH360 0x82539740 ??A?$TArray@UTObjectTriggerSeqBind@ICharacter@@@@QAAAAUTObjectTriggerSeqBind@ICharacter@@H@Z
+// FUNCTION: SHH360 0x82539748 ??A?$TArray@UTFadeSequence@ICharacter@@@@QAAAAUTFadeSequence@ICharacter@@H@Z
+// FUNCTION: SHH360 0x82539750 ??A?$TArray@U?$IInstancePtr@UITeleportTarget@@@@@@QAAAAU?$IInstancePtr@UITeleportTarget@@@@H@Z
+// FUNCTION: SHH360 0x82539758 ??A?$TArray@UTRegisterCapsule@@@@QBAABUTRegisterCapsule@@H@Z
+// FUNCTION: SHH360 0x82539768 ??A?$TArray@UTRule_WallSplat@TCharScript_Navigation@@@@QAAAAUTRule_WallSplat@TCharScript_Navigation@@H@Z
+// FUNCTION: SHH360 0x82539770 ??A?$TArray@UTRule_LayerRule@@@@QAAAAUTRule_LayerRule@@H@Z
+// FUNCTION: SHH360 0x82539778 ??A?$TArray@UTRule_CarryRule@TCharScript_Navigation@@@@QAAAAUTRule_CarryRule@TCharScript_Navigation@@H@Z
+// FUNCTION: SHH360 0x82539780 ??A?$TArray@PAUTReactionTable@@@@QAAAAPAUTReactionTable@@H@Z
+// FUNCTION: SHH360 0x82539788 ??C?$IInstancePtr@UITeleportTarget@@@@QBAPAUITeleportTarget@@XZ
+// FUNCTION: SHH360 0x82539790 ??A?$TArray@PBUTCharacterLoadInfo@@@@QAAAAPBUTCharacterLoadInfo@@H@Z
+// FUNCTION: SHH360 0x82539798 ??A?$TArray@PBUTCharacterBoneInfo@@@@QAAAAPBUTCharacterBoneInfo@@H@Z
+// FUNCTION: SHH360 0x825397a0 ??$XML_ChildValue@UTString@@@TXMLPropertyTextStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTString@@@Z
+// FUNCTION: SHH360 0x825397f8 ??$Destroy@PAPAUTAttackTable@@@opt@@YAXPAPAUTAttackTable@@0@Z
+// FUNCTION: SHH360 0x82539800 ??$Destroy@PAPAUTReactionGenericTable@@@opt@@YAXPAPAUTReactionGenericTable@@0@Z
+// FUNCTION: SHH360 0x82539808 ??$Destroy@PAPAUTDodgeTable@@@opt@@YAXPAPAUTDodgeTable@@0@Z
+// FUNCTION: SHH360 0x82539810 ?End@?$TArray@PAUTTargetConditionBase@@@@QAAPAPAUTTargetConditionBase@@XZ
+// FUNCTION: SHH360 0x82539828 ??$Destroy@PAPAUTTargetConditionBase@@@opt@@YAXPAPAUTTargetConditionBase@@0@Z
+// FUNCTION: SHH360 0x82539830 ??$Destroy@PAUTIKTuningParameters@TXML@ICharacterVariationManager@@@opt@@YAXPAUTIKTuningParameters@TXML@ICharacterVariationManager@@0@Z
+// FUNCTION: SHH360 0x82539838 ?Back@?$TArray@UTLod@TCharacter@TXML@ICharacterVariationManager@@@@QAAAAUTLod@TCharacter@TXML@ICharacterVariationManager@@XZ
+// FUNCTION: SHH360 0x82539848 ?End@?$TArray@UTDelayedScript@@@@QAAPAUTDelayedScript@@XZ
+// FUNCTION: SHH360 0x82539860 ??$Destroy@PAPAUTCharEventManager@@@opt@@YAXPAPAUTCharEventManager@@0@Z
+// FUNCTION: SHH360 0x82539868 ?End@?$TArray@U?$TArray@H@@@@QAAPAU?$TArray@H@@XZ
+// FUNCTION: SHH360 0x82539880 ??$Destroy@PAU?$TArray@H@@@opt@@YAXPAU?$TArray@H@@0@Z
+// FUNCTION: SHH360 0x825398b0 ??$Destroy@PAUTImmunityEntry@@@opt@@YAXPAUTImmunityEntry@@0@Z
+// FUNCTION: SHH360 0x825398b8 ??$Destroy@PAUTObjectTriggerSeqBind@ICharacter@@@opt@@YAXPAUTObjectTriggerSeqBind@ICharacter@@0@Z
+// FUNCTION: SHH360 0x825398c0 ??$Destroy@PAUTFadeSequence@ICharacter@@@opt@@YAXPAUTFadeSequence@ICharacter@@0@Z
+// FUNCTION: SHH360 0x825398c8 ??$Destroy@PAPAUTReactionTable@@@opt@@YAXPAPAUTReactionTable@@0@Z
+// FUNCTION: SHH360 0x825398d0 ??$Destroy@PAPBUTCharacterLoadInfo@@@opt@@YAXPAPBUTCharacterLoadInfo@@0@Z
+// FUNCTION: SHH360 0x825398d8 ??$Destroy@PAPBUTCharacterBoneInfo@@@opt@@YAXPAPBUTCharacterBoneInfo@@0@Z
+// FUNCTION: SHH360 0x825398e0 ??4TCharacterModification@IModifyCharacter@@QAAAAU01@ABU01@@Z
+// FUNCTION: SHH360 0x82539938 ??$MoveBackwards@PAUTVector@@PAU1@@opt@@YAXPAUTVector@@00@Z
+// FUNCTION: SHH360 0x82539960 ??$UninitializedCopy@PAPAUTAttackTable@@PAPAU1@@opt@@YAXPAPAUTAttackTable@@00@Z
+// FUNCTION: SHH360 0x82539988 ??$UninitializedCopy@PAPAUTReactionGenericTable@@PAPAU1@@opt@@YAXPAPAUTReactionGenericTable@@00@Z
+// FUNCTION: SHH360 0x825399b0 ??$UninitializedCopy@PAPAUTDodgeTable@@PAPAU1@@opt@@YAXPAPAUTDodgeTable@@00@Z
+// FUNCTION: SHH360 0x825399d8 ??$DestroyOpt@PAUTBoneMap@TXML@ICharacterVariationManager@@@detail@opt@@YAXPAUTBoneMap@TXML@ICharacterVariationManager@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82539a38 ??$DestroyOpt@PAUTDelayedScript@@@detail@opt@@YAXPAUTDelayedScript@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82539a88 ??$UninitializedCopy@PAPAUTCharEventManager@@PAPAU1@@opt@@YAXPAPAUTCharEventManager@@00@Z
+// FUNCTION: SHH360 0x82539ab0 ??$UninitializedCopy@PAPAUTReactionTable@@PAPAU1@@opt@@YAXPAPAUTReactionTable@@00@Z
+// FUNCTION: SHH360 0x82539ad8 ??$UninitializedCopy@PAPBUTCharacterLoadInfo@@PAPBU1@@opt@@YAXPAPBUTCharacterLoadInfo@@00@Z
+// FUNCTION: SHH360 0x82539b00 ??$UninitializedCopy@PAPBUTCharacterBoneInfo@@PAPBU1@@opt@@YAXPAPBUTCharacterBoneInfo@@00@Z
+// FUNCTION: SHH360 0x82539b28 ??_G?$IInstancePtr@UITeleportTarget@@@@QAAPAXI@Z
+// FUNCTION: SHH360 0x82539b68 ??_GTRule_WallSplat@TCharScript_Navigation@@QAAPAXI@Z
+// FUNCTION: SHH360 0x82539bc0 ??$Move@PAPAUTAttackTable@@PAPAU1@@opt@@YAXPAPAUTAttackTable@@00@Z
+// FUNCTION: SHH360 0x82539c88 ??$Move@PAPAUTReactionGenericTable@@PAPAU1@@opt@@YAXPAPAUTReactionGenericTable@@00@Z
+// FUNCTION: SHH360 0x82539ca8 ??$Move@PAPAUTDodgeTable@@PAPAU1@@opt@@YAXPAPAUTDodgeTable@@00@Z
+// FUNCTION: SHH360 0x82539d60 ??$UninitializedCopyOpt@PAUTDelayedScript@@PAU1@@detail@opt@@YAXPAUTDelayedScript@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82539e50 ??$Move@PAPAUTCharEventManager@@PAPAU1@@opt@@YAXPAPAUTCharEventManager@@00@Z
+// FUNCTION: SHH360 0x82539e70 ??$UninitializedCopyOpt@PAUTImmunityEntry@@PAU1@@detail@opt@@YAXPAUTImmunityEntry@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82539f90 ??$UninitializedCopyOpt@PAUTObjectTriggerSeqBind@ICharacter@@PAU12@@detail@opt@@YAXPAUTObjectTriggerSeqBind@ICharacter@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82539fd8 ??$Move@PAPAUTReactionTable@@PAPAU1@@opt@@YAXPAPAUTReactionTable@@00@Z
+// FUNCTION: SHH360 0x8253a0a0 ??$Move@PAPBUTCharacterLoadInfo@@PAPBU1@@opt@@YAXPAPBUTCharacterLoadInfo@@00@Z
+// FUNCTION: SHH360 0x8253a168 ??$Move@PAPBUTCharacterBoneInfo@@PAPBU1@@opt@@YAXPAPBUTCharacterBoneInfo@@00@Z
+// FUNCTION: SHH360 0x8253a188 ??$MoveOpt@PAUTDelayedScript@@PAU1@@detail@opt@@YAXPAUTDelayedScript@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x8253a1f0 ??$MoveOpt@PAUTImmunityEntry@@PAU1@@detail@opt@@YAXPAUTImmunityEntry@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x8253a238 ??$MoveOpt@PAUTObjectTriggerSeqBind@ICharacter@@PAU12@@detail@opt@@YAXPAUTObjectTriggerSeqBind@ICharacter@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x8253a280 ??$UninitializedCopyOpt@PAUTCharacterModification@IModifyCharacter@@PAU12@@detail@opt@@YAXPAUTCharacterModification@IModifyCharacter@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x8253a2d8 ??$UninitializedCopyOpt@PAUTBoneMap@TXML@ICharacterVariationManager@@PAU123@@detail@opt@@YAXPAUTBoneMap@TXML@ICharacterVariationManager@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x8253a468 ??$UninitializedCopyOpt@PAUTIKTuningParameters@TXML@ICharacterVariationManager@@PAU123@@detail@opt@@YAXPAUTIKTuningParameters@TXML@ICharacterVariationManager@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x8253a4b8 ??$MoveOpt@PAUTIKTuningParameters@TXML@ICharacterVariationManager@@PAU123@@detail@opt@@YAXPAUTIKTuningParameters@TXML@ICharacterVariationManager@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x8253a508 ??$Deserialize@UTCharacterLoadInfo@@@TXMLPropertyTextStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTCharacterLoadInfo@@PBUTXMLPropNodeLink@@@Z
+// FUNCTION: SHH360 0x8253a578 ??$Deserialize@UTCharacterBoneInfo@@@TXMLPropertyTextStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTCharacterBoneInfo@@PBUTXMLPropNodeLink@@@Z
+// FUNCTION: SHH360 0x8253c2d0 ??_GTReactionExt@@QAAPAXI@Z
+// FUNCTION: SHH360 0x8253fe60 ?Find@?$TDataCache@UTCharacterLoadInfo@@@@QAA_NPBDAAPBUTCharacterLoadInfo@@@Z
+// FUNCTION: SHH360 0x8253fec8 ?Add@?$TDataCache@UTCharacterLoadInfo@@@@QAAXPBDPBUTCharacterLoadInfo@@@Z
+// FUNCTION: SHH360 0x8253ff90 ?Find@?$TDataCache@UTCharacterBoneInfo@@@@QAA_NPBDAAPBUTCharacterBoneInfo@@@Z
+// FUNCTION: SHH360 0x8253fff8 ?Add@?$TDataCache@UTCharacterBoneInfo@@@@QAAXPBDPBUTCharacterBoneInfo@@@Z
+// FUNCTION: SHH360 0x82541728 ??$Destroy@PAUTBoneMap@TXML@ICharacterVariationManager@@@opt@@YAXPAUTBoneMap@TXML@ICharacterVariationManager@@0@Z
+// FUNCTION: SHH360 0x82541f28 ??$UninitializedCopy@PAUTDelayedScript@@PAU1@@opt@@YAXPAUTDelayedScript@@00@Z
+// FUNCTION: SHH360 0x82542090 ??$UninitializedCopy@PAUTImmunityEntry@@PAU1@@opt@@YAXPAUTImmunityEntry@@00@Z
+// FUNCTION: SHH360 0x825420e0 ??$UninitializedCopy@PAUTObjectTriggerSeqBind@ICharacter@@PAU12@@opt@@YAXPAUTObjectTriggerSeqBind@ICharacter@@00@Z
+// FUNCTION: SHH360 0x82542130 ??$DestroyOpt@PAU?$IInstancePtr@UITeleportTarget@@@@@detail@opt@@YAXPAU?$IInstancePtr@UITeleportTarget@@@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82542138 ??$DestroyOpt@PAUTRule_WallSplat@TCharScript_Navigation@@@detail@opt@@YAXPAUTRule_WallSplat@TCharScript_Navigation@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x825427b0 ??$Move@PAUTImmunityEntry@@PAU1@@opt@@YAXPAUTImmunityEntry@@00@Z
+// FUNCTION: SHH360 0x82542800 ??$Move@PAUTObjectTriggerSeqBind@ICharacter@@PAU12@@opt@@YAXPAUTObjectTriggerSeqBind@ICharacter@@00@Z
+// FUNCTION: SHH360 0x825428b0 ??$Move@PAUTBoneMap@TXML@ICharacterVariationManager@@PAU123@@opt@@YAXPAUTBoneMap@TXML@ICharacterVariationManager@@00@Z
+// FUNCTION: SHH360 0x825428e0 ??$UninitializedCopy@PAUTIKTuningParameters@TXML@ICharacterVariationManager@@PAU123@@opt@@YAXPAUTIKTuningParameters@TXML@ICharacterVariationManager@@00@Z
+// FUNCTION: SHH360 0x82542930 ??$Move@PAUTIKTuningParameters@TXML@ICharacterVariationManager@@PAU123@@opt@@YAXPAUTIKTuningParameters@TXML@ICharacterVariationManager@@00@Z
+// FUNCTION: SHH360 0x82542be0 ??$Move@PAUTCharacterModification@IModifyCharacter@@PAU12@@opt@@YAXPAUTCharacterModification@IModifyCharacter@@00@Z
+// FUNCTION: SHH360 0x82542d08 ??1?$TDataCache@UTCharacterLoadInfo@@@@QAA@XZ
+// FUNCTION: SHH360 0x82542d78 ??1?$TDataCache@UTCharacterBoneInfo@@@@QAA@XZ
+// FUNCTION: SHH360 0x82543398 ??1TTargetSelector@@QAA@XZ
+// FUNCTION: SHH360 0x82544718 ??$Destroy@PAU?$IInstancePtr@UITeleportTarget@@@@@opt@@YAXPAU?$IInstancePtr@UITeleportTarget@@@@0@Z
+// FUNCTION: SHH360 0x82544948 ??0TRandomPickPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@QAA@XZ
+// FUNCTION: SHH360 0x825449a8 ??0TRandomPickPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@QAA@XZ
+// FUNCTION: SHH360 0x82544a08 ?Reserve@?$TArray@PAUTAttackTable@@@@QAAXH@Z
+// FUNCTION: SHH360 0x82544a20 ?Reserve@?$TArray@PAUTDodgeTable@@@@QAAXH@Z
+// FUNCTION: SHH360 0x82544ee0 ?Reserve@?$TArray@PAUTReactionTable@@@@QAAXH@Z
+// FUNCTION: SHH360 0x82544ef8 ??_GTRandomPickPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@QAAPAXI@Z
+// FUNCTION: SHH360 0x82544f48 ??_GTRandomPickPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@QAAPAXI@Z
+// FUNCTION: SHH360 0x82547258 ??1?$TPropertyTemplateBase@U?$TProperty_GroupList@UTCharacterModification@IModifyCharacter@@@@UTCharacterModification@IModifyCharacter@@UTProperty_GroupInterface@@PAU23@@@UAA@XZ
+// FUNCTION: SHH360 0x825472b0 ??0?$TPropertyTemplateBase@U?$TProperty_GroupList@UTCharacterModification@IModifyCharacter@@@@UTCharacterModification@IModifyCharacter@@UTProperty_GroupInterface@@PAU23@@@QAA@XZ
+// FUNCTION: SHH360 0x825474c8 ?GetRTTIName@?$TProperty_GroupList@UTCharacterModification@IModifyCharacter@@@@SAPBDXZ
+// FUNCTION: SHH360 0x82547558 ?GetRTTI@?$TProperty_GroupList@UTCharacterModification@IModifyCharacter@@@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82547818 ??$DestroyOpt@PAUTRandomPickPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@@detail@opt@@YAXPAUTRandomPickPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82547868 ??$DestroyOpt@PAUTRandomPickPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@@detail@opt@@YAXPAUTRandomPickPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82547960 ?Reserve@?$TArray@UTBoneMap@TXML@ICharacterVariationManager@@@@QAAXH@Z
+// FUNCTION: SHH360 0x82547a28 ?Reserve@?$TArray@UTIKTuningParameters@TXML@ICharacterVariationManager@@@@QAAXH@Z
+// FUNCTION: SHH360 0x82547c10 ??_GTLod@TCharacter@TXML@ICharacterVariationManager@@QAAPAXI@Z
+// FUNCTION: SHH360 0x82548fa8 ?AccumulateData@?$THashString@PBUTCharacterLoadInfo@@$0CF@@@QBAXAAU?$TArray@PBUTCharacterLoadInfo@@@@@Z
+// FUNCTION: SHH360 0x82549000 ?AccumulateData@?$THashString@PBUTCharacterBoneInfo@@$0CF@@@QBAXAAU?$TArray@PBUTCharacterBoneInfo@@@@@Z
+// FUNCTION: SHH360 0x82549498 ??$Prop_AddInstPtrList@UITeleportTarget@@@TScriptDef@@QAAPAUTProperty@@PBDAAU?$TArray@U?$IInstancePtr@UITeleportTarget@@@@@@FGUTTypeInfoPrim@@@Z
+// FUNCTION: SHH360 0x82549970 ??0?$TProperty_GroupList@UTCharacterModification@IModifyCharacter@@@@QAA@PBDH@Z
+// FUNCTION: SHH360 0x82549db0 ??0?$TProperty_GroupList@UTCharacterModification@IModifyCharacter@@@@QAA@XZ
+// FUNCTION: SHH360 0x8254a020 ?AddAndGet@?$TArray@UTBoneMap@TXML@ICharacterVariationManager@@@@QAAAAUTBoneMap@TXML@ICharacterVariationManager@@ABU234@@Z
+// FUNCTION: SHH360 0x8254a060 ?AddAndGet@?$TArray@UTIKTuningParameters@TXML@ICharacterVariationManager@@@@QAAAAUTIKTuningParameters@TXML@ICharacterVariationManager@@ABU234@@Z
+// FUNCTION: SHH360 0x8254a0a0 ??$DestroyOpt@PAUTLod@TCharacter@TXML@ICharacterVariationManager@@@detail@opt@@YAXPAUTLod@TCharacter@TXML@ICharacterVariationManager@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x8254e048 ??_GTIfPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@QAAPAXI@Z
+// FUNCTION: SHH360 0x8254e2d8 ??4TLod@TCharacter@TXML@ICharacterVariationManager@@QAAAAU0123@ABU0123@@Z
+// FUNCTION: SHH360 0x8254e3b0 ?InitState@TCharScriptData@@QAAXPAUTCharState@@PAUTReactionTable@@AAU?$TArray@PAUTReactionTable@@@@1AAU?$TArray@PAUTAttackTable@@@@AAU?$TArray@PAUTDodgeTable@@@@@Z
+// FUNCTION: SHH360 0x825512a0 ??$Prop_AddGrpList_@UTCharacterModification@IModifyCharacter@@@TScriptDef@@QAAPAUTProperty@@PBDAAU?$TArray@UTCharacterModification@IModifyCharacter@@@@FG0H@Z
+// FUNCTION: SHH360 0x825522a8 ??$DestroyOpt@PAUTIfPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@@detail@opt@@YAXPAUTIfPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82552330 ??$XML_SerializationDelegate@UTBoneMap@TXML@ICharacterVariationManager@@@@YAXAAUTBoneMap@TXML@ICharacterVariationManager@@AAUTXMLPropertyFormatter@@@Z
+// FUNCTION: SHH360 0x82552338 ??$XML_SerializationDelegate@UTIKTuningParameters@TXML@ICharacterVariationManager@@@@YAXAAUTIKTuningParameters@TXML@ICharacterVariationManager@@AAUTXMLPropertyFormatter@@@Z
+// FUNCTION: SHH360 0x82552340 ??$XML_SerializationDelegate@UTRandomPickPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@YAXAAUTRandomPickPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@AAUTXMLPropertyFormatter@@@Z
+// FUNCTION: SHH360 0x82552358 ??$XML_SerializationDelegate@UTRandomPickPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@YAXAAUTRandomPickPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@AAUTXMLPropertyFormatter@@@Z
+// FUNCTION: SHH360 0x82552370 ??0TRandomPickPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@QAA@ABU01234@@Z
+// FUNCTION: SHH360 0x825523e0 ??0TRandomPickPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@QAA@ABU01234@@Z
+// FUNCTION: SHH360 0x82552450 ??4TRandomPickPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@QAAAAU01234@ABU01234@@Z
+// FUNCTION: SHH360 0x82552480 ??4TRandomPickPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@QAAAAU01234@ABU01234@@Z
+// FUNCTION: SHH360 0x82552588 ??$placement_new@UTRandomPickPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@U12345@@@YAPAUTRandomPickPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@PAXABU01234@@Z
+// FUNCTION: SHH360 0x825525a0 ??$placement_new@UTRandomPickPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@U12345@@@YAPAUTRandomPickPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@PAXABU01234@@Z
+// FUNCTION: SHH360 0x82554660 ??$XML_ElementList@UTBoneMap@TXML@ICharacterVariationManager@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTBoneMap@TXML@ICharacterVariationManager@@@@H@Z
+// FUNCTION: SHH360 0x82554738 ??$XML_Element@UTIKTuningParameters@TXML@ICharacterVariationManager@@@TXMLPropertyTextStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTIKTuningParameters@TXML@ICharacterVariationManager@@11@Z
+// FUNCTION: SHH360 0x82554790 ??$XML_Element@UTIKTuningParameters@TXML@ICharacterVariationManager@@@TXMLPropertyBinaryStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTIKTuningParameters@TXML@ICharacterVariationManager@@11@Z
+// FUNCTION: SHH360 0x82554948 ??$XML_Element@UTIKTuningParameters@TXML@ICharacterVariationManager@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTIKTuningParameters@TXML@ICharacterVariationManager@@11@Z
+// FUNCTION: SHH360 0x82554e28 ??$XML_ElementList@UTIKTuningParameters@TXML@ICharacterVariationManager@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTIKTuningParameters@TXML@ICharacterVariationManager@@@@H@Z
+// FUNCTION: SHH360 0x825550f8 ??$XML_ElementList@UTRandomPickPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTRandomPickPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@H@Z
+// FUNCTION: SHH360 0x82555470 ??$XML_ElementList@UTRandomPickPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTRandomPickPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@H@Z
+// FUNCTION: SHH360 0x825555f0 ??0TLod@TCharacter@TXML@ICharacterVariationManager@@QAA@ABU0123@@Z
+// FUNCTION: SHH360 0x825557f8 ??$UninitializedCopyOpt@PAUTRandomPickPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@PAU12345@@detail@opt@@YAXPAUTRandomPickPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82555980 ??$UninitializedCopyOpt@PAUTRandomPickPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@PAU12345@@detail@opt@@YAXPAUTRandomPickPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82555b98 ??$placement_new@UTLod@TCharacter@TXML@ICharacterVariationManager@@U1234@@@YAPAUTLod@TCharacter@TXML@ICharacterVariationManager@@PAXABU0123@@Z
+// FUNCTION: SHH360 0x825578f8 ??_GTIfPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@QAAPAXI@Z
+// FUNCTION: SHH360 0x825579b8 ??$Move@PAUTRandomPickPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@PAU12345@@opt@@YAXPAUTRandomPickPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@00@Z
+// FUNCTION: SHH360 0x82557a18 ??$Move@PAUTRandomPickPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@PAU12345@@opt@@YAXPAUTRandomPickPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@00@Z
+// FUNCTION: SHH360 0x82557a48 ??$UninitializedCopyOpt@PAUTLod@TCharacter@TXML@ICharacterVariationManager@@PAU1234@@detail@opt@@YAXPAUTLod@TCharacter@TXML@ICharacterVariationManager@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82557c28 ??$DestroyOpt@PAUTIfPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@@detail@opt@@YAXPAUTIfPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82558140 ??$Move@PAUTLod@TCharacter@TXML@ICharacterVariationManager@@PAU1234@@opt@@YAXPAUTLod@TCharacter@TXML@ICharacterVariationManager@@00@Z
+// FUNCTION: SHH360 0x82558298 ?Reserve@?$TArray@UTRandomPickPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@QAAXH@Z
+// FUNCTION: SHH360 0x82558358 ?Reserve@?$TArray@UTRandomPickPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@QAAXH@Z
+// FUNCTION: SHH360 0x825587a8 ?Reserve@?$TArray@UTLod@TCharacter@TXML@ICharacterVariationManager@@@@QAAXH@Z
+// FUNCTION: SHH360 0x825591a0 ?AddAndGet@?$TArray@UTRandomPickPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@QAAAAUTRandomPickPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@ABU23456@@Z
+// FUNCTION: SHH360 0x825591e0 ?AddAndGet@?$TArray@UTRandomPickPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@QAAAAUTRandomPickPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@ABU23456@@Z
+// FUNCTION: SHH360 0x825592c8 ??_GTVariation@TCharacter@TXML@ICharacterVariationManager@@QAAPAXI@Z
+// FUNCTION: SHH360 0x82559950 ??$DestroyOpt@PAUTVariation@TCharacter@TXML@ICharacterVariationManager@@@detail@opt@@YAXPAUTVariation@TCharacter@TXML@ICharacterVariationManager@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82559c18 ?AddAndGet@?$TArray@UTLod@TCharacter@TXML@ICharacterVariationManager@@@@QAAAAUTLod@TCharacter@TXML@ICharacterVariationManager@@ABU2345@@Z
+// FUNCTION: SHH360 0x8255a030 ??$placement_new@UTIfPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@U12345@@@YAPAUTIfPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@PAXABU01234@@Z
+// FUNCTION: SHH360 0x8255a8e0 ??$XML_SerializationDelegate@UTIfPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@YAXAAUTIfPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@AAUTXMLPropertyFormatter@@@Z
+// FUNCTION: SHH360 0x8255a8e8 ??_GTCharacter@TXML@ICharacterVariationManager@@QAAPAXI@Z
+// FUNCTION: SHH360 0x8255aa38 ??$UninitializedCopyOpt@PAUTIfPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@PAU12345@@detail@opt@@YAXPAUTIfPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x8255ae48 ??$XML_ElementList@UTIfPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTIfPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@H@Z
+// FUNCTION: SHH360 0x8255af20 ??$DestroyOpt@PAUTCharacter@TXML@ICharacterVariationManager@@@detail@opt@@YAXPAUTCharacter@TXML@ICharacterVariationManager@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x8255afc0 ??$Move@PAUTIfPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@PAU12345@@opt@@YAXPAUTIfPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@00@Z
+// FUNCTION: SHH360 0x8255b3d0 ??0TXML@ICharacterVariationManager@@QAA@XZ
+// FUNCTION: SHH360 0x8255b450 ??1TXML@ICharacterVariationManager@@QAA@XZ
+// FUNCTION: SHH360 0x8255b5f8 ?AddAndGet@?$TArray@UTIfPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@QAAAAUTIfPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@ABU23456@@Z
+// FUNCTION: SHH360 0x8255bb30 ?Reserve@?$TArray@UTIfPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@QAAXH@Z
+// FUNCTION: SHH360 0x8255c130 ??$placement_new@UTIfPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@U12345@@@YAPAUTIfPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@PAXABU01234@@Z
+// FUNCTION: SHH360 0x8255c220 ??$XML_SerializationDelegate@UTIfPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@YAXAAUTIfPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@AAUTXMLPropertyFormatter@@@Z
+// FUNCTION: SHH360 0x8255c228 ??$UninitializedCopyOpt@PAUTIfPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@PAU12345@@detail@opt@@YAXPAUTIfPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x8255c4f0 ??$XML_ElementList@UTIfPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTIfPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@H@Z
+// FUNCTION: SHH360 0x8255c618 ??$Move@PAUTIfPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@PAU12345@@opt@@YAXPAUTIfPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@00@Z
+// FUNCTION: SHH360 0x8255c878 ?AddAndGet@?$TArray@UTIfPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@QAAAAUTIfPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@ABU23456@@Z
+// FUNCTION: SHH360 0x8255cd38 ?Reserve@?$TArray@UTIfPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@QAAXH@Z
+// FUNCTION: SHH360 0x8255d368 ??$placement_new@UTVariation@TCharacter@TXML@ICharacterVariationManager@@U1234@@@YAPAUTVariation@TCharacter@TXML@ICharacterVariationManager@@PAXABU0123@@Z
+// FUNCTION: SHH360 0x8255d458 ??$XML_SerializationDelegate@UTVariation@TCharacter@TXML@ICharacterVariationManager@@@@YAXAAUTVariation@TCharacter@TXML@ICharacterVariationManager@@AAUTXMLPropertyFormatter@@@Z
+// FUNCTION: SHH360 0x8255d460 ??$UninitializedCopyOpt@PAUTVariation@TCharacter@TXML@ICharacterVariationManager@@PAU1234@@detail@opt@@YAXPAUTVariation@TCharacter@TXML@ICharacterVariationManager@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x8255d540 ??$XML_Element@UTVariation@TCharacter@TXML@ICharacterVariationManager@@@TXMLPropertyTextStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTVariation@TCharacter@TXML@ICharacterVariationManager@@11@Z
+// FUNCTION: SHH360 0x8255d598 ??$XML_Element@UTVariation@TCharacter@TXML@ICharacterVariationManager@@@TXMLPropertyBinaryStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTVariation@TCharacter@TXML@ICharacterVariationManager@@11@Z
+// FUNCTION: SHH360 0x8255d750 ??$XML_Element@UTVariation@TCharacter@TXML@ICharacterVariationManager@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTVariation@TCharacter@TXML@ICharacterVariationManager@@11@Z
+// FUNCTION: SHH360 0x8255d940 ??$XML_ElementList@UTVariation@TCharacter@TXML@ICharacterVariationManager@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTVariation@TCharacter@TXML@ICharacterVariationManager@@@@H@Z
+// FUNCTION: SHH360 0x8255da68 ??$Move@PAUTVariation@TCharacter@TXML@ICharacterVariationManager@@PAU1234@@opt@@YAXPAUTVariation@TCharacter@TXML@ICharacterVariationManager@@00@Z
+// FUNCTION: SHH360 0x8255de70 ?Reserve@?$TArray@UTVariation@TCharacter@TXML@ICharacterVariationManager@@@@QAAXH@Z
+// FUNCTION: SHH360 0x8255e0e8 ?AddAndGet@?$TArray@UTVariation@TCharacter@TXML@ICharacterVariationManager@@@@QAAAAUTVariation@TCharacter@TXML@ICharacterVariationManager@@ABU2345@@Z
+// FUNCTION: SHH360 0x8255e6b0 ??$placement_new@UTCharacter@TXML@ICharacterVariationManager@@U123@@@YAPAUTCharacter@TXML@ICharacterVariationManager@@PAXABU012@@Z
+// FUNCTION: SHH360 0x8255e768 ??$XML_SerializationDelegate@UTCharacter@TXML@ICharacterVariationManager@@@@YAXAAUTCharacter@TXML@ICharacterVariationManager@@AAUTXMLPropertyFormatter@@@Z
+// FUNCTION: SHH360 0x8255e888 ??$UninitializedCopyOpt@PAUTCharacter@TXML@ICharacterVariationManager@@PAU123@@detail@opt@@YAXPAUTCharacter@TXML@ICharacterVariationManager@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x8255eb18 ??$XML_ElementList@UTCharacter@TXML@ICharacterVariationManager@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTCharacter@TXML@ICharacterVariationManager@@@@H@Z
+// FUNCTION: SHH360 0x8255ec40 ??$Move@PAUTCharacter@TXML@ICharacterVariationManager@@PAU123@@opt@@YAXPAUTCharacter@TXML@ICharacterVariationManager@@00@Z
+// FUNCTION: SHH360 0x8255ef68 ?Reserve@?$TArray@UTCharacter@TXML@ICharacterVariationManager@@@@QAAXH@Z
+// FUNCTION: SHH360 0x8255f168 ?AddAndGet@?$TArray@UTCharacter@TXML@ICharacterVariationManager@@@@QAAAAUTCharacter@TXML@ICharacterVariationManager@@ABU234@@Z
+// FUNCTION: SHH360 0x8255f420 ??$Serialize@UTXML@ICharacterVariationManager@@@TXMLPropertyBinaryStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTXML@ICharacterVariationManager@@AAUTArchive@@@Z
+// FUNCTION: SHH360 0x8255f500 ??$Serialize@UTXML@ICharacterVariationManager@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTXML@ICharacterVariationManager@@AAUTArchive@@@Z
+// FUNCTION: SHH360 0x8255f508 ??$Deserialize@UTXML@ICharacterVariationManager@@@TXMLPropertyTextStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTXML@ICharacterVariationManager@@PBUTXMLPropNodeLink@@@Z

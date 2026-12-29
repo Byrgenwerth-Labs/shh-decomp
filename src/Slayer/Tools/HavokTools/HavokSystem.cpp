@@ -111,7 +111,7 @@ void HavokSystemFreeOverride(void* p) // FUNCTION: SHH 0x108b5580 // FUNCTION: S
 
 
 
-
+#ifndef _XBOX
 void* THavokMemoryManager::allocateRuntimeBlock(int nbytes, HK_MEMORY_CLASS cl) // FUNCTION: SHH 0x108b6f50
 {
 	ASSERT(0);
@@ -145,44 +145,44 @@ void THavokMemoryManager::printStatistics(hkOstream* stream) // FUNCTION: SHH 0x
 void THavokMemoryManager::calculateStatistics(hkMemoryStatistics& stats) // FUNCTION: SHH 0x108b70f0
 {
 }
+#endif
 
 
-
-
-
-void THavokMemoryManager::allocateChunkBatch(void** blocksOut, int nblocks, int nbytes) // FUNCTION: SHH 0x108b6e40 // STUB: SHH360 0x827b5b98
+void THavokMemoryManager::allocateChunkBatch(void** blocksOut, int nblocks, int nbytes) // FUNCTION: SHH 0x108b6e40 // FUNCTION: SHH360 0x827b5b98
 {
+#ifdef _XBOX
+	hkFreeListMemory::allocateChunkBatch(blocksOut, nblocks, nbytes);
+#else
 	for (int i = 0; i < nblocks; ++i)
 		blocksOut[i] = HavokSystemMallocOverride(nbytes, HAVOK_ALIGNMENT);
+#endif
 }
-void THavokMemoryManager::deallocateChunkBatch(void** blocks, int nblocks, int nbytes) // FUNCTION: SHH 0x108b6ea0 // STUB: SHH360 0x827b5ba0
+void THavokMemoryManager::deallocateChunkBatch(void** blocks, int nblocks, int nbytes) // FUNCTION: SHH 0x108b6ea0 // FUNCTION: SHH360 0x827b5ba0
 {
+#ifdef _XBOX
+	hkFreeListMemory::deallocateChunkBatch(blocks, nblocks, nbytes);
+#else
 	for (int i = 0; i < nblocks; ++i) { void* p = blocks[i]; HavokSystemFreeOverride(p); }
+#endif
 }
-void* THavokMemoryManager::allocateChunk(int nbytes, HK_MEMORY_CLASS cl) // FUNCTION: SHH 0x108b6f00 // STUB: SHH360 0x827b5ba8
+void* THavokMemoryManager::allocateChunk(int nbytes, HK_MEMORY_CLASS cl) // FUNCTION: SHH 0x108b6f00 // FUNCTION: SHH360 0x827b5ba8
 {
+#ifdef _XBOX
+	return hkFreeListMemory::allocateChunk(nbytes, cl);
+#else
 	return HavokSystemMallocOverride(nbytes, HAVOK_ALIGNMENT);
+#endif
 }
 
 
-void THavokMemoryManager::deallocateChunk(void* p, int nbytes, HK_MEMORY_CLASS cl) // FUNCTION: SHH 0x108b6f30 // STUB: SHH360 0x827b5bb0
+void THavokMemoryManager::deallocateChunk(void* p, int nbytes, HK_MEMORY_CLASS cl) // FUNCTION: SHH 0x108b6f30 // FUNCTION: SHH360 0x827b5bb0
 {
+#ifdef _XBOX
+	hkFreeListMemory::deallocateChunk(p, nbytes, cl);
+#else
 	HavokSystemFreeOverride(p);
+#endif
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
@@ -238,12 +238,6 @@ void OnMapUnload() // FUNCTION: SHH 0x108b56d0 // FUNCTION: SHH360 0x827b5cb8
 }
 
 
-
-
-
-
-
-
 void InitializeBaseSystem() // FUNCTION: SHH 0x108b5710 // STUB: SHH360 0x827b6e30
 {
 	Mem_PushCategory("Havok_System", MEMORYGROUP_PROGRAMMING);
@@ -253,7 +247,14 @@ void InitializeBaseSystem() // FUNCTION: SHH 0x108b5710 // STUB: SHH360 0x827b6e
 	const float fHardLimit = fMeg * 15.0;
 	const float fCriticalLimit = fMeg * 1.0;
 
+#ifdef _XBOX
+	g_pHavokFixedMem = __Mem_Allocate((unsigned int)fHardLimit, HAVOK_ALIGNMENT, __FILE__, __LINE__);
+	g_pHavokMemoryBlockServer = factory::InstantiateHavokClass<hkFixedMemoryBlockServer>(g_pHavokFixedMem, fHardLimit);
+	g_nFinalPoolSizeMB = 15;
+	g_pHavokMemoryManager = factory::InstantiateHavokClass<THavokMemoryManager>(g_pHavokMemoryBlockServer);
+#else
 	g_pHavokMemoryManager = factory::InstantiateHavokClass<THavokMemoryManager>();
+#endif
 	int maxNumElemsOnFreeList = 0;
 	g_pHavokThreadMemory = factory::InstantiateHavokClass<hkThreadMemory>(g_pHavokMemoryManager, maxNumElemsOnFreeList);
 	if (hkBaseSystem::init(g_pHavokMemoryManager, g_pHavokThreadMemory, HavokOutput, 0) == HK_FAILURE)
@@ -268,7 +269,6 @@ void InitializeBaseSystem() // FUNCTION: SHH 0x108b5710 // STUB: SHH360 0x827b6e
 	ClearAllocationMark();
 	Mem_PopCategory("Havok_System");
 }
-
 
 
 
@@ -603,9 +603,6 @@ void hkMatrix3::getCols(hkVector4& r0, hkVector4& r1, hkVector4& r2) const // FU
 // FUNCTION: SHH 0x108b6320 ??0hkDefaultError@@QAE@P6AXPBDPAX@Z1@Z // FUNCTION: SHH360 0x827b6a10
 
 
-
-
-
 // FUNCTION: SHH 0x108b64e0 ?message@hkDefaultError@@UAEHW4Message@hkError@@HPBD1H@Z // FUNCTION: SHH360 0x827b62b8
 // FUNCTION: SHH 0x108b6670 ?showMessage@hkDefaultError@@IAEXPBDH00HVhkBool@@@Z // STUB: SHH360 0x827b5880
 
@@ -643,15 +640,12 @@ template void hkArray<int>::pushBack(const int&);
 // FUNCTION: SHH 0x108b7200 ??$InstantiateHavokClass@UTErrorHandler@physics@@@factory@physics@@YAPAUTErrorHandler@1@XZ // STUB: SHH360 0x827b6d50
 // FUNCTION: SHH 0x108b72b0 ?releaseMemory@?$hkArray@H@@IAEXXZ // STUB: SHH360 0x827b6280
 template void hkArray<int>::releaseMemory();
-
 void hkError::sectionBegin(int id, const char* sectionName) // FUNCTION: SHH 0x108b6410 // FUNCTION: SHH360 0x827b63f8
 {
 }
-
 void hkError::sectionEnd() // FUNCTION: SHH 0x108b6420 // FUNCTION: SHH360 0x827b6400
 {
 }
-
 void hkDefaultError::setEnabled(int id, hkBool enabled) // FUNCTION: SHH 0x108b6430 // FUNCTION: SHH360 0x827b6aa0
 {
 	if (enabled)
@@ -663,34 +657,27 @@ void hkDefaultError::setEnabled(int id, hkBool enabled) // FUNCTION: SHH 0x108b6
 		m_disabledAssertIds.insert(id, 1);
 	}
 }
-
 hkBool hkDefaultError::isEnabled(int id) // FUNCTION: SHH 0x108b6480 // FUNCTION: SHH360 0x827b6ac0
 {
 	return m_disabledAssertIds.getWithDefault(id, 0) == 0;
 }
-
 void hkDefaultError::enableAll() // FUNCTION: SHH 0x108b64c0 // FUNCTION: SHH360 0x827b6b10
 {
 	m_disabledAssertIds.clear();
 }
-
 void hkDefaultError::sectionBegin(int id, const char* sectionName) // FUNCTION: SHH 0x108b68e0 // FUNCTION: SHH360 0x827b6b98
 {
 	m_sectionIds.pushBack(id);
 }
-
 void hkDefaultError::sectionEnd() // FUNCTION: SHH 0x108b6910 // FUNCTION: SHH360 0x827b6b18
 {
 	m_sectionIds.popBack();
 }
-
 #include "HavokRegisteredClasses.h"
-
 // GLOBAL: SHH 0x116a81c8
 const char HK_KEYCODE[] = "CLIENT.XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"; // Havok licence keycode: a placeholder of the same length; retail's is not published.
 // GLOBAL: SHH 0x116a8204
 const unsigned int HK_KEYVALUE = 0; // Placeholder for the licence key value.
-
 // GLOBAL: SHH 0x116a8208
 const hkTypeInfo* const hkBuiltinTypeRegistry::StaticLinkedTypeInfos[] =
 {
@@ -1047,7 +1034,6 @@ const hkTypeInfo* const hkBuiltinTypeRegistry::StaticLinkedTypeInfos[] =
 	&hkpSerializedTrack1nInfoTypeInfo,
 	0
 };
-
 // GLOBAL: SHH 0x116a8788
 const hkClass* const hkBuiltinTypeRegistry::StaticLinkedClasses[] =
 {
@@ -1438,7 +1424,6 @@ const hkClass* const hkBuiltinTypeRegistry::StaticLinkedClasses[] =
 	&hkpWorldObjectClass,
 	0
 };
-
 // GLOBAL: SHH 0x118e99c8
 const hkVersionRegistry::Updater* hkVersionRegistry::StaticLinkedUpdaters[] =
 {
@@ -1468,7 +1453,6 @@ const hkVersionRegistry::Updater* hkVersionRegistry::StaticLinkedUpdaters[] =
 	&hkCompat_hk500r1_hk510r1::hkVersionUpdater,
 	0
 };
-
 // GLOBAL: SHH 0x118e9a30
 hkVersionRegistry::ClassList hkVersionRegistry::StaticLinkedClassList[] =
 {
@@ -1499,3 +1483,24 @@ hkVersionRegistry::ClassList hkVersionRegistry::StaticLinkedClassList[] =
 	{ "Havok-5.1.0-r1", const_cast<hkClass* const*>(hkBuiltinTypeRegistry::StaticLinkedClasses), -1, 1 },
 	{ 0, 0, 0, 0 }
 };
+// Inline and compiler-generated functions emitted by this object.
+// FUNCTION: SHH360 0x827b5840 ??2hkThreadMemory@@SAPAXI@Z
+// FUNCTION: SHH360 0x827b59f8 ??1?$hkSingleton@VhkError@@@@UAA@XZ
+// FUNCTION: SHH360 0x827b5ee8 ?getInstance@?$hkSingleton@VhkError@@@@SAAAVhkError@@XZ
+// FUNCTION: SHH360 0x827b5ef8 ?replaceInstance@?$hkSingleton@VhkError@@@@SAXPAVhkError@@@Z
+// FUNCTION: SHH360 0x827b5fb0 ??0?$hkPointerMap@HH@@QAA@XZ
+// FUNCTION: SHH360 0x827b5fe0 ?getInstance@?$hkSingleton@VhkDebugDisplay@@@@SAAAVhkDebugDisplay@@XZ
+// FUNCTION: SHH360 0x827b6050 ??0?$hkArray@H@@QAA@XZ
+// FUNCTION: SHH360 0x827b6068 ?back@?$hkArray@H@@QAAAAHXZ
+// FUNCTION: SHH360 0x827b6080 ?getSize@?$hkArray@H@@QBAHXZ
+// FUNCTION: SHH360 0x827b6270 ?getCapacity@?$hkArray@H@@QBAHXZ
+// FUNCTION: SHH360 0x827b63e0 ??0hkError@@QAA@XZ
+// FUNCTION: SHH360 0x827b6a70 ?insert@?$hkPointerMap@HH@@QAAXHH@Z
+// FUNCTION: SHH360 0x827b6a78 ?getWithDefault@?$hkPointerMap@HH@@QBAHHH@Z
+// FUNCTION: SHH360 0x827b6a80 ?remove@?$hkPointerMap@HH@@QAA?AW4hkResult@@H@Z
+// FUNCTION: SHH360 0x827b6a88 ?clear@?$hkPointerMap@HH@@QAAXXZ
+
+// Inline and compiler-generated functions emitted by this object.
+// FUNCTION: SHH360 0x827b5b20 ??0THavokMemoryManager@physics@@QAA@PAVhkMemoryBlockServer@@@Z
+// FUNCTION: SHH360 0x827b5bb8 ??1THavokMemoryManager@physics@@UAA@XZ
+// FUNCTION: SHH360 0x827b62b0 ??_ETHavokMemoryManager@physics@@WKBI@AAPAXI@Z

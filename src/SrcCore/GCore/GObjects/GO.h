@@ -19,6 +19,7 @@ struct SaveState {
 
 #ifdef _XBOX
 enum COMMAND {
+	COMMAND_SKIP_CUTSCENE = 0x45,
 	COMMAND_COUNT = 77,
 };
 #else

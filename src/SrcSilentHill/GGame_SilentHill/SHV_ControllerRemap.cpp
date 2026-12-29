@@ -7,10 +7,8 @@
 #include "../../Slayer/StdGlobal/StdGlobalParams.h"
 #include "../../SrcCore/GCore/MouseCursor.h"
 #define INPUT_STREAM_INVALID INPUT_STREAM_COUNT // the PC remap assertion uses the past-the-end stream value, as in CommandManager.cpp
-namespace
-{
-	enum
-	{
+namespace {
+	enum {
 		COMMAND_FORWARD = 0,
 		COMMAND_BACKWARD = 1,
 		COMMAND_RIGHT = 3,
@@ -51,7 +49,9 @@ namespace
 		COMMAND_UI_TABPREV = 51,
 		COMMAND_UI_Y = 55,
 		COMMAND_UI_START = 48,
+#ifndef _XBOX
 		COMMAND_SKIP_CUTSCENE = 69,
+#endif
 		COMMAND_INVALID = 93,
 		REMAPPABLE_STREAMS = 2
 	};
@@ -647,3 +647,13 @@ template void TArray<TSilentHillControllerBinding>::SetAllocLength(int);
 // FUNCTION: SHH 0x10e22ab0 ?Allocate@?$TArray@UTSilentHillControllerBinding@@@@CAPAUTSilentHillControllerBinding@@H@Z // STUB: SHH360 0x82b20c88
 template TSilentHillControllerBinding* TArray<TSilentHillControllerBinding>::Allocate(int);
 // FUNCTION: SHH 0x10e22390
+
+// Inline and compiler-generated functions emitted by this object.
+// FUNCTION: SHH360 0x82b203d8 ??1?$TScriptDefTemplate@UISilentHillControllerRemapManager@@@@UAA@XZ
+// FUNCTION: SHH360 0x82b20990 ??0?$TScriptDefTemplate@UISilentHillControllerRemapManager@@@@QAA@PBD0IH@Z
+// FUNCTION: SHH360 0x82b209d8 ?GetRTTIName@ISilentHillControllerRemapManager@@SAPBDXZ
+// FUNCTION: SHH360 0x82b20b68 ?IsPtrType@?$type_utils@UTSilentHillControllerBinding@@@@SA_NXZ
+// FUNCTION: SHH360 0x82b20b70 ?IsInGlobalHeap@?$type_utils@UTSilentHillControllerBinding@@@@SA_NABUTSilentHillControllerBinding@@@Z
+// FUNCTION: SHH360 0x82b20cd8 ?GetRTTI@ISilentHillControllerRemapManager@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82b20d48 ??A?$TArray@UTSilentHillControllerBinding@@@@QAAAAUTSilentHillControllerBinding@@H@Z
+// FUNCTION: SHH360 0x82b20d50 ??A?$TArray@UTSilentHillControllerBinding@@@@QBAABUTSilentHillControllerBinding@@H@Z

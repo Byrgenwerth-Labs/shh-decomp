@@ -320,7 +320,11 @@ public:
 	};
 };
 
+#ifdef _XBOX
+extern __declspec(thread) hkMonitorStream* hkMonitorStream__m_instance;
+#else
 extern hkThreadLocalData<hkMonitorStream*> hkMonitorStream__m_instance;
+#endif
 
 namespace physics
 {

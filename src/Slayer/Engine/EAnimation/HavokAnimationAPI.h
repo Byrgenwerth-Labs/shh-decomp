@@ -469,11 +469,27 @@ public:
 	hkEnum<int, signed char> m_blendHint;
 };
 
+#ifdef _XBOX
+class hkaAnimationControl;
+class hkaDefaultAnimationControlListener;
+
+class hkaAnimationControlListener
+{
+public:
+	virtual void controlDeletedCallback(hkaAnimationControl*);
+	virtual ~hkaAnimationControlListener();
+};
+#endif
+
 class hkaAnimationControl : public hkReferencedObject
 {
 public:
 	static void* operator new(unsigned int nbytes) { hkThreadMemory& mem = hkThreadMemory::getInstance(); hkReferencedObject* b = static_cast<hkReferencedObject*>(mem.allocateChunk(static_cast<int>(nbytes), static_cast<HK_MEMORY_CLASS>(0x3b))); b->m_memSizeAndFlags = static_cast<unsigned short>(nbytes); return b; }
 	static void operator delete(void* p) { hkReferencedObject* b = static_cast<hkReferencedObject*>(p); hkThreadMemory& mem = hkThreadMemory::getInstance(); mem.deallocateChunk(p, b->m_memSizeAndFlags, static_cast<HK_MEMORY_CLASS>(0x3b)); }
+#ifdef _XBOX
+	virtual void update(float) = 0;
+	virtual void getFutureTime(float, float&, int&) const = 0;
+#endif
 	const hkaAnimationBinding* getAnimationBinding() const { return m_binding; }
 	void setLocalTime(float t) { m_localTime = t; }
 	float getLocalTime() const { return m_localTime; }
@@ -484,7 +500,11 @@ public:
 	float m_weight;
 	hkArray<unsigned char> m_trackWeights;
 	const hkaAnimationBinding* m_binding;
+#ifdef _XBOX
+	hkArray<hkaAnimationControlListener*> m_listeners;
+#else
 	hkArray<void*> m_listeners;
+#endif
 	float m_motionTrackWeight;
 };
 
@@ -492,6 +512,10 @@ class hkaDefaultAnimationControl : public hkaAnimationControl
 {
 public:
 	hkaDefaultAnimationControl(const hkaAnimationBinding* binding, hkBool startEaseIn = true, int maxCycles = -1);
+#ifdef _XBOX
+	virtual void update(float);
+	virtual void getFutureTime(float, float&, int&) const;
+#endif
 	void setMasterWeight(float weight) { m_masterWeight = weight; }
 	void setPlaybackSpeed(float speed) { m_playbackSpeed = speed; }
 protected:
@@ -500,7 +524,9 @@ protected:
 	unsigned int m_overflowCount;
 	unsigned int m_underflowCount;
 	int m_maxCycles;
+#ifndef _XBOX
 	int m_pad44[3];
+#endif
 	hkVector4 m_easeInCurve;
 	hkVector4 m_easeOutCurve;
 	float m_easeInvDuration;
@@ -508,16 +534,27 @@ protected:
 	int m_easeStatus;
 	float m_cropStartAmountLocalTime;
 	float m_cropEndAmountLocalTime;
+#ifdef _XBOX
+	hkArray<hkaDefaultAnimationControlListener*> m_defaultListeners;
+#else
 	hkArray<void*> m_defaultListeners;
+#endif
 };
 
 class hkaAnimatedSkeleton : public hkReferencedObject
+#ifdef _XBOX
+	, protected hkaAnimationControlListener
+#endif
 {
 public:
 	static void* operator new(unsigned int nbytes) { hkThreadMemory& mem = hkThreadMemory::getInstance(); hkReferencedObject* b = static_cast<hkReferencedObject*>(mem.allocateChunk(static_cast<int>(nbytes), HK_MEMORY_CLASS_ANIM_RIG)); b->m_memSizeAndFlags = static_cast<unsigned short>(nbytes); return b; }
 	static void operator delete(void* p) { hkReferencedObject* b = static_cast<hkReferencedObject*>(p); hkThreadMemory& mem = hkThreadMemory::getInstance(); mem.deallocateChunk(p, b->m_memSizeAndFlags, HK_MEMORY_CLASS_ANIM_RIG); }
 	hkaAnimatedSkeleton(const hkaSkeleton* skeleton);
 	virtual void stepDeltaTime(float deltaTime);
+#ifdef _XBOX
+	virtual void sampleAndCombineAnimations(hkQsTransform*, hkaChunkCache*) const;
+	virtual void sampleAndCombinePartialAnimations(hkQsTransform*, unsigned int, hkaChunkCache*) const;
+#endif
 	void addAnimationControl(hkaAnimationControl* control);
 	void removeAnimationControl(hkaAnimationControl* control);
 	int getNumAnimationControls() const { return m_animationControls.getSize(); }
@@ -527,12 +564,19 @@ public:
 	float getReferencePoseWeightThreshold() const { return m_referencePoseWeightThreshold; }
 	void getDeltaReferenceFrame(float deltaTime, hkQsTransform& deltaMotionOut) const;
 protected:
+#ifdef _XBOX
+	virtual void controlDeletedCallback(hkaAnimationControl*);
+	__declspec(align(16)) hkArray<hkaAnimationControl*> m_animationControls;
+#else
 	void* m_listenerVptr;
 	int m_listenerPad;
 	hkArray<hkaAnimationControl*> m_animationControls;
+#endif
 	const hkaSkeleton* m_skeleton;
 	float m_referencePoseWeightThreshold;
+#ifndef _XBOX
 	int m_pad24[3];
+#endif
 };
 
 class CustomAnimatedSkeleton : public hkaAnimatedSkeleton

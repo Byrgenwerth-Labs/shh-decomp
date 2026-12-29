@@ -844,3 +844,57 @@ template TArray<physics::TRigidBody*>::TArray(int);
 // FUNCTION: SHH 0x10fa4e10 ?numShapeKeyHitsLimitBreached@hkpCollisionFilter@@UBEHABUhkpCollisionInput@@ABVhkpCdBody@@1PBVhkpBvTreeShape@@AAVhkAabb@@PAIH@Z // FUNCTION: SHH360 0x829cb670
 // FUNCTION: SHH 0x10fa4e30 ?dummyUnused@hkpGroupFilter@@UAEHXZ // FUNCTION: SHH360 0x829cb678
 // FUNCTION: SHH 0x10fa4f60 ??$ClearAndDelete@U?$TArray@PAUTRigidBody@physics@@@@@@YAXAAU?$TArray@PAUTRigidBody@physics@@@@@Z // FUNCTION: SHH360 0x829cca88
+
+// Inline and compiler-generated functions emitted by this object.
+// FUNCTION: SHH360 0x829cb500 ?getCollisionDispatcher@hkpWorld@@QBAPAVhkpCollisionDispatcher@@XZ
+// FUNCTION: SHH360 0x829cb598 ??0TMeshProps@physics@@QAA@ABUTString@@@Z
+// FUNCTION: SHH360 0x829cb5d0 ?GetMeshPath@TMeshProps@physics@@QBAABUTString@@XZ
+// FUNCTION: SHH360 0x829cb740 ??1TCollisionFilter@physics@@UAA@XZ
+// FUNCTION: SHH360 0x829cb748 ??0TBroadPhaseBorder@physics@@QAA@PAVhkpWorld@@W4BroadPhaseBorderBehaviour@hkpWorldCinfo@@@Z
+// FUNCTION: SHH360 0x829cb7c0 ??1TBroadPhaseBorder@physics@@UAA@XZ
+// FUNCTION: SHH360 0x829cb948 ??0?$TResource@$$CBUTSectorCollisionData@physics@@@@QAA@PAUTResource_Base@@@Z
+// FUNCTION: SHH360 0x829cb950 ?IsPtrValid@?$TResource@$$CBUTSectorCollisionData@physics@@@@QBA_NXZ
+// FUNCTION: SHH360 0x829cba48 ?GetPtr@?$TResource@$$CBUTSectorCollisionData@physics@@@@QBAPBUTSectorCollisionData@physics@@XZ
+// FUNCTION: SHH360 0x829cba88 ??0?$TArray@PAUTSectorShape@physics@@@@QAA@XZ
+// FUNCTION: SHH360 0x829cbb00 ?Length@?$TArray@PAUTSectorShape@physics@@@@QBAHXZ
+// FUNCTION: SHH360 0x829cbb08 ??0?$TArray@PAUTRndImmGeometry@@@@QAA@XZ
+// FUNCTION: SHH360 0x829cbb80 ?Length@?$TArray@PAUTRndImmGeometry@@@@QBAHXZ
+// FUNCTION: SHH360 0x829cbb88 ?Data@?$TArray@G@@QBAPBGXZ
+// FUNCTION: SHH360 0x829cbc28 ?IsPtrType@?$type_utils@PAUTSectorShape@physics@@@@SA_NXZ
+// FUNCTION: SHH360 0x829cbc30 ?IsInGlobalHeap@?$type_utils@PAUTSectorShape@physics@@@@SA_NPBUTSectorShape@physics@@@Z
+// FUNCTION: SHH360 0x829cbc38 ?IsPtrType@?$type_utils@PAUTRndImmGeometry@@@@SA_NXZ
+// FUNCTION: SHH360 0x829cbc40 ?IsInGlobalHeap@?$type_utils@PAUTRndImmGeometry@@@@SA_NPBUTRndImmGeometry@@@Z
+// FUNCTION: SHH360 0x829cbc48 ?Begin@?$TArray@PAUTSectorShape@physics@@@@QAAPAPAUTSectorShape@physics@@XZ
+// FUNCTION: SHH360 0x829cbc50 ?End@?$TArray@PAUTSectorShape@physics@@@@QAAPAPAUTSectorShape@physics@@XZ
+// FUNCTION: SHH360 0x829cbcf0 ?Begin@?$TArray@PAUTRndImmGeometry@@@@QAAPAPAUTRndImmGeometry@@XZ
+// FUNCTION: SHH360 0x829cbcf8 ?End@?$TArray@PAUTRndImmGeometry@@@@QAAPAPAUTRndImmGeometry@@XZ
+// FUNCTION: SHH360 0x829cbdc0 ??$DestroyOpt@PAPAUTSectorShape@physics@@@detail@opt@@YAXPAPAUTSectorShape@physics@@0U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x829cbdf0 ??$DestroyOpt@PAPAUTRndImmGeometry@@@detail@opt@@YAXPAPAUTRndImmGeometry@@0U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x829cbdf8 ??$UninitializedCopyOpt@PAPAUTSectorShape@physics@@PAPAU12@@detail@opt@@YAXPAPAUTSectorShape@physics@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x829cbe20 ??$UninitializedCopyOpt@PAPAUTRndImmGeometry@@PAPAU1@@detail@opt@@YAXPAPAUTRndImmGeometry@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x829cbe48 ??$MoveOpt@PAUTSectorShape@physics@@@detail@opt@@YAXPAPAUTSectorShape@physics@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x829cbe68 ??$MoveOpt@PAUTRndImmGeometry@@@detail@opt@@YAXPAPAUTRndImmGeometry@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x829cbe88 ??_ETCollisionFilter@physics@@WBA@AAPAXI@Z
+// FUNCTION: SHH360 0x829cbe90 ??_ETCollisionFilter@physics@@WBE@AAPAXI@Z
+// FUNCTION: SHH360 0x829cbe98 ??_ETBroadPhaseBorder@physics@@W7AAPAXI@Z
+// FUNCTION: SHH360 0x829cbea0 ??_ETBroadPhaseBorder@physics@@WM@AAPAXI@Z
+// FUNCTION: SHH360 0x829cbea8 ??_ETCollisionFilter@physics@@W7AAPAXI@Z
+// FUNCTION: SHH360 0x829cbeb0 ??_ETCollisionFilter@physics@@WM@AAPAXI@Z
+// FUNCTION: SHH360 0x829cbeb8 ?SetMaterial@TRndImmGeometry@@QAA_NU?$TResource@UTRndTexture@@@@IW4TRndFinalBlendType@@W4TRndAlphaTestType@@M@Z
+// FUNCTION: SHH360 0x829cc030 ?GetSectorData@TSectorShape@physics@@QBAPBUTSectorCollisionData@2@XZ
+// FUNCTION: SHH360 0x829cc070 ?IsEmpty@?$TArray@PAUTSectorShape@physics@@@@QBA_NXZ
+// FUNCTION: SHH360 0x829cc090 ??A?$TArray@PAUTSectorShape@physics@@@@QAAAAPAUTSectorShape@physics@@H@Z
+// FUNCTION: SHH360 0x829cc098 ?IsEmpty@?$TArray@PAUTRndImmGeometry@@@@QBA_NXZ
+// FUNCTION: SHH360 0x829cc0b8 ??A?$TArray@PAUTRndImmGeometry@@@@QAAAAPAUTRndImmGeometry@@H@Z
+// FUNCTION: SHH360 0x829cc0c0 ??$Destroy@PAPAUTSectorShape@physics@@@opt@@YAXPAPAUTSectorShape@physics@@0@Z
+// FUNCTION: SHH360 0x829cc0c8 ??$Destroy@PAPAUTRndImmGeometry@@@opt@@YAXPAPAUTRndImmGeometry@@0@Z
+// FUNCTION: SHH360 0x829cc0d0 ??$UninitializedCopy@PAPAUTSectorShape@physics@@PAPAU12@@opt@@YAXPAPAUTSectorShape@physics@@00@Z
+// FUNCTION: SHH360 0x829cc0f8 ??$UninitializedCopy@PAPAUTRndImmGeometry@@PAPAU1@@opt@@YAXPAPAUTRndImmGeometry@@00@Z
+// FUNCTION: SHH360 0x829cc1c8 ??$Move@PAPAUTSectorShape@physics@@PAPAU12@@opt@@YAXPAPAUTSectorShape@physics@@00@Z
+// FUNCTION: SHH360 0x829cc290 ??$Move@PAPAUTRndImmGeometry@@PAPAU1@@opt@@YAXPAPAUTRndImmGeometry@@00@Z
+// FUNCTION: SHH360 0x829cc7b8 ?Reset@?$TArray@M@@QAAXXZ
+// FUNCTION: SHH360 0x829cca50 ??1TSectorShape@physics@@QAA@XZ
+// FUNCTION: SHH360 0x829ccbd8 ??_GTSectorShape@physics@@QAAPAXI@Z
+// FUNCTION: SHH360 0x829cd140 ??$Add@PBM@?$TArray@M@@QAAXPBM0@Z
+// FUNCTION: SHH360 0x829cdf00 ?Add@?$TArray@M@@QAAXABU1@@Z
+// FUNCTION: SHH360 0x829ce470 ??4?$TArray@M@@QAAAAU0@ABU0@@Z

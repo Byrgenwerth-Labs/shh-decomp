@@ -336,7 +336,7 @@ TConstraint::TConstraint(TRigidBody* body1, TRigidBody* body2, hkpConstraintData
 }
 
 
-TConstraint::~TConstraint() // FUNCTION: SHH 0x10f85900 // STUB: SHH360 0x829b5dc8
+TConstraint::~TConstraint() // FUNCTION: SHH 0x10f85900 // FUNCTION: SHH360 0x829b5dc8
 {
 	Disable();
 	if (m_data)
@@ -344,8 +344,7 @@ TConstraint::~TConstraint() // FUNCTION: SHH 0x10f85900 // STUB: SHH360 0x829b5d
 	if (m_instance)
 		m_instance->removeReference();
 }
-
-void TConstraint::RemoveReference(TRigidBody* body) // FUNCTION: SHH 0x10f85940 // STUB: SHH360 0x829b6000
+void TConstraint::RemoveReference(TRigidBody* body) // FUNCTION: SHH 0x10f85940 // FUNCTION: SHH360 0x829b6000
 {
 	if (m_body1 == body)
 		m_body1 = 0;
@@ -355,29 +354,30 @@ void TConstraint::RemoveReference(TRigidBody* body) // FUNCTION: SHH 0x10f85940 
 	if (!m_body1 && !m_body2)
 		delete this;
 }
-
-
-
-void TConstraint::Enable() // FUNCTION: SHH 0x10f859e0 // STUB: SHH360 0x829b5888
+void TConstraint::Enable() // FUNCTION: SHH 0x10f859e0 // FUNCTION: SHH360 0x829b5888
 {
 	if (!m_enabled && m_body1 && m_body2 && m_body1->IsEnabled() && m_body2->IsEnabled())
 	{
+#ifdef _XBOX
+		if (!m_instance->getOwner() && !physics::Instance()->GetWorld()->GetHavokWorld()->addConstraint(m_instance))
+#else
 		if (!m_instance->getOwner() && !TPhysicsManager::Instance()->GetWorld()->GetHavokWorld()->addConstraint(m_instance))
+#endif
 			m_enabled = false;
 		else
 			m_enabled = true;
 	}
 }
-
-
-
-
-void TConstraint::Disable() // FUNCTION: SHH 0x10f85ad0 // STUB: SHH360 0x829b5948
+void TConstraint::Disable() // FUNCTION: SHH 0x10f85ad0 // FUNCTION: SHH360 0x829b5948
 {
 	if (m_enabled)
 	{
 		if (m_instance->getOwner())
+#ifdef _XBOX
+			physics::Instance()->GetWorld()->GetHavokWorld()->removeConstraint(m_instance);
+#else
 			TPhysicsManager::Instance()->GetWorld()->GetHavokWorld()->removeConstraint(m_instance);
+#endif
 		m_enabled = false;
 	}
 }
@@ -404,3 +404,15 @@ void TConstraint::Disable() // FUNCTION: SHH 0x10f85ad0 // STUB: SHH360 0x829b59
 template hkpRagdollConstraintData* physics::factory::InstantiateHavokClass<hkpRagdollConstraintData>();
 // FUNCTION: SHH 0x10f86f10 ??$InstantiateHavokClass@VhkpConstraintInstance@@PAVhkpRigidBody@@PAV2@PAVhkpConstraintData@@@factory@physics@@YAPAVhkpConstraintInstance@@AAPAVhkpRigidBody@@0AAPAVhkpConstraintData@@@Z // STUB: SHH360 0x829b5c20
 // FUNCTION: SHH 0x10f86fe0 ??3hkpConstraintInstance@@SAXPAX@Z
+
+// Inline and compiler-generated functions emitted by this object.
+// FUNCTION: SHH360 0x829b5640 ?sqrt@hkMath@@YAMM@Z
+// FUNCTION: SHH360 0x829b5728 ?getOwner@hkpConstraintInstance@@QBAPAVhkpConstraintOwner@@XZ
+// FUNCTION: SHH360 0x829b57b0 ?setMaxAngularLimit@hkpLimitedHingeConstraintData@@QAAXM@Z
+// FUNCTION: SHH360 0x829b57b8 ?setMinAngularLimit@hkpLimitedHingeConstraintData@@QAAXM@Z
+// FUNCTION: SHH360 0x829b57c0 ?setMaxFrictionTorque@hkpLimitedHingeConstraintData@@QAAXM@Z
+// FUNCTION: SHH360 0x829b57d0 ?setMaxLinearLimit@hkpPrismaticConstraintData@@QAAXM@Z
+// FUNCTION: SHH360 0x829b57d8 ?setMinLinearLimit@hkpPrismaticConstraintData@@QAAXM@Z
+// FUNCTION: SHH360 0x829b57e0 ?setThreshold@hkpBreakableConstraintData@@QAAXM@Z
+// FUNCTION: SHH360 0x829b57e8 ?setRemoveWhenBroken@hkpBreakableConstraintData@@QAAXVhkBool@@@Z
+// FUNCTION: SHH360 0x829b5828 ?GetRigidBodies@TWorld@physics@@QAAAAU?$TArray@PAUTRigidBody@physics@@@@XZ

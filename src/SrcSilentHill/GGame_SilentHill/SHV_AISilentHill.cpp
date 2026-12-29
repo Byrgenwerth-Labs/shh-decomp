@@ -37,7 +37,7 @@
 
 
 
-TAISilentHill::TAISilentHill() // FUNCTION: SHH 0x10e067a0 // STUB: SHH360 0x82b13508
+TAISilentHill::TAISilentHill() // FUNCTION: SHH 0x10e067a0 // FUNCTION: SHH360 0x82b13508
 {
 	m_pBrain = &m_AIBrain;
 	m_pAttributes = &m_AIAttributes;
@@ -85,14 +85,14 @@ void TAISilentHill::NotifyScript_FirstEnemySighted() // FUNCTION: SHH 0x10e06ac0
 	m_pCharacter->ExecuteScript(TIDStringLiteral("Notify_FirstEnemySighted"), 0.0f, 0);
 }
 
-void TAISilentHill::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x10e06b40 // STUB: SHH360 0x82b13330
+void TAISilentHill::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x10e06b40 // FUNCTION: SHH360 0x82b13330
 {
 	pScriptDef->Prop_AddGrp_("AI Attributes", m_AIAttributes, 0, __FILE__, __LINE__);
 	pScriptDef->Prop_AddGrp_("AI Events", m_AIEvents, 0, __FILE__, __LINE__);
 }
 
 
-float TAISilentHill::GetSightRange() const // FUNCTION: SHH 0x10e06b90 // STUB: SHH360 0x82b13398
+float TAISilentHill::GetSightRange() const // FUNCTION: SHH 0x10e06b90 // FUNCTION: SHH360 0x82b13398
 {
 	IAlex* pAlex = rtti_cast<IAlex>(TGO::GetPlayer());
 	bool flashlightOff = pAlex && !pAlex->m_LightFlashlight.m_bOn;
@@ -102,7 +102,7 @@ float TAISilentHill::GetSightRange() const // FUNCTION: SHH 0x10e06b90 // STUB: 
 }
 
 
-float TAISilentHill::GetHearingRange() const // FUNCTION: SHH 0x10e06c30 // STUB: SHH360 0x82b13450
+float TAISilentHill::GetHearingRange() const // FUNCTION: SHH 0x10e06c30 // FUNCTION: SHH360 0x82b13450
 {
 	IAlex* pAlex = rtti_cast<IAlex>(TGO::GetPlayer());
 	bool flashlightOff = pAlex && !pAlex->m_LightFlashlight.m_bOn;
@@ -155,3 +155,11 @@ void TAISilentHill::Script_Setup() // FUNCTION: SHH 0x10e06cd0 // FUNCTION: SHH3
 // FUNCTION: SHH 0x10e06e30 ??_ETAIBrainSHV@@UAEPAXI@Z // FUNCTION: SHH360 0x82b132d0
 // FUNCTION: SHH 0x10e06e70 // FUNCTION: SHH360 0x82b131a0
 // FUNCTION: SHH 0x10e06f10 // FUNCTION: SHH360 0x82b13238
+
+// Inline and compiler-generated functions emitted by this object.
+// FUNCTION: SHH360 0x82b12eb8 ??0TAIBrainSHV@@QAA@XZ
+// FUNCTION: SHH360 0x82b12ef8 ?Get_UnawareSightRadius@TAIAttributesSHV@@QBAMXZ
+// FUNCTION: SHH360 0x82b12f00 ?Get_UnawareHearingRadius@TAIAttributesSHV@@QBAMXZ
+// FUNCTION: SHH360 0x82b12f08 ?GetBrain@TAISilentHill@@QBAPAUTAIBrainSHV@@XZ
+// FUNCTION: SHH360 0x82b13320 ??$Prop_AddGrp_@UTAIAttributesSHV@@@TScriptDef@@QAAPAUTProperty@@PBDAAUTAIAttributesSHV@@G0H@Z
+// FUNCTION: SHH360 0x82b13328 ??$Prop_AddGrp_@UTAIEvents@@@TScriptDef@@QAAPAUTProperty@@PBDAAUTAIEvents@@G0H@Z

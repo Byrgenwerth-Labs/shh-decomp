@@ -65,8 +65,10 @@ struct IDirector : public IStreamedCinematicManager
 	IDirector();
 	virtual ~IDirector();
 	virtual bool Init();
+#ifndef _XBOX
 	virtual void SlayEd_Init();
 	virtual void SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList);
+#endif
 	virtual void Cine_Tick(float fElapsed);
 	virtual void Prop_Serialize();
 	virtual void Trigger();

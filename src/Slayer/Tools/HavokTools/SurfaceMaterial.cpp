@@ -432,3 +432,64 @@ template void TXMLPropertyFormatter::Deserialize<TSurfaceEdgePropertyManager::TP
 // FUNCTION: SHH 0x108bdcc0 ?Erase@?$TArray@PAUTBaseProperty@@@@QAEXPAPAUTBaseProperty@@0@Z // FUNCTION: SHH360 0x827b8668
 template void TArray<TBaseProperty*>::Erase(TBaseProperty**, TBaseProperty**);
 // FUNCTION: SHH 0x108b8c80 static ValidateName
+
+// Inline and compiler-generated functions emitted by this object.
+// FUNCTION: SHH360 0x827b7300 ?XML_GetName@TBaseEdgeProperty@@SAPBDXZ
+// FUNCTION: SHH360 0x827b7318 ?XML_GetName@TNavMeshEdgeFlag1@@SAPBDXZ
+// FUNCTION: SHH360 0x827b7330 ?XML_GetName@TNavMeshEdgeCost1@@SAPBDXZ
+// FUNCTION: SHH360 0x827b7340 ?XML_GetName@TNavMeshEdgeAssoc1@@SAPBDXZ
+// FUNCTION: SHH360 0x827b7350 ?XML_GetName@TBaseFaceProperty@@SAPBDXZ
+// FUNCTION: SHH360 0x827b7360 ??0TBaseFaceProperty@@QAA@I@Z
+// FUNCTION: SHH360 0x827b73d0 ?XML_GetName@THavokFaceProperty@@SAPBDXZ
+// FUNCTION: SHH360 0x827b73e8 ?XML_GetName@TSpecialFaceProperty@@SAPBDXZ
+// FUNCTION: SHH360 0x827b73f8 ??0TSpecialFaceProperty@@QAA@I@Z
+// FUNCTION: SHH360 0x827b7468 ?XML_GetName@TGameFaceProperty@@SAPBDXZ
+// FUNCTION: SHH360 0x827b7478 ??0TGameFaceProperty@@QAA@I@Z
+// FUNCTION: SHH360 0x827b74e8 ?XML_GetName@TNavMeshFaceFlag@@SAPBDXZ
+// FUNCTION: SHH360 0x827b74f8 ??0TNavMeshFaceFlag@@QAA@I@Z
+// FUNCTION: SHH360 0x827b7568 ?XML_GetName@TBasePropertyGroup@@SAPBDXZ
+// FUNCTION: SHH360 0x827b7578 ?XML_GetName@TNavMeshFacePropertyGroup@@SAPBDXZ
+// FUNCTION: SHH360 0x827b7588 ?XML_GetName@TNavMeshFacePropertyGroupDisallowChars@@SAPBDXZ
+// FUNCTION: SHH360 0x827b7598 ?XML_GetName@TNavMeshEdgePropertyGroup@@SAPBDXZ
+// FUNCTION: SHH360 0x827b78a0 ?Begin@?$TArray@PAUTBaseProperty@@@@QAAPAPAUTBaseProperty@@XZ
+// FUNCTION: SHH360 0x827b78a8 ?End@?$TArray@PAUTBaseProperty@@@@QAAPAPAUTBaseProperty@@XZ
+// FUNCTION: SHH360 0x827b78c0 ?At@?$TArray@PAUTBaseProperty@@@@QAAAAPAUTBaseProperty@@H@Z
+// FUNCTION: SHH360 0x827b7948 ?Begin@?$TArray@PAUTBasePropertyGroup@@@@QAAPAPAUTBasePropertyGroup@@XZ
+// FUNCTION: SHH360 0x827b7950 ?Begin@?$TArray@PAUTBasePropertyGroup@@@@QBAPBQAUTBasePropertyGroup@@XZ
+// FUNCTION: SHH360 0x827b7958 ?End@?$TArray@PAUTBasePropertyGroup@@@@QAAPAPAUTBasePropertyGroup@@XZ
+// FUNCTION: SHH360 0x827b7970 ?End@?$TArray@PAUTBasePropertyGroup@@@@QBAPBQAUTBasePropertyGroup@@XZ
+// FUNCTION: SHH360 0x827b7988 ?At@?$TArray@PAUTBasePropertyGroup@@@@QAAAAPAUTBasePropertyGroup@@H@Z
+// FUNCTION: SHH360 0x827b7b70 ??$DestroyOpt@PAPAUTBaseProperty@@@detail@opt@@YAXPAPAUTBaseProperty@@0U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x827b7b78 ??$DestroyOpt@PAPAUTBasePropertyGroup@@@detail@opt@@YAXPAPAUTBasePropertyGroup@@0U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x827b7b80 ?IsPtrType@?$type_utils@PAUTBaseProperty@@@@SA_NXZ
+// FUNCTION: SHH360 0x827b7b88 ?IsInGlobalHeap@?$type_utils@PAUTBaseProperty@@@@SA_NPBUTBaseProperty@@@Z
+// FUNCTION: SHH360 0x827b7b90 ?IsPtrType@?$type_utils@PAUTBasePropertyGroup@@@@SA_NXZ
+// FUNCTION: SHH360 0x827b7b98 ?IsInGlobalHeap@?$type_utils@PAUTBasePropertyGroup@@@@SA_NPBUTBasePropertyGroup@@@Z
+// FUNCTION: SHH360 0x827b7bf0 ??$UninitializedCopyOpt@PAPAUTBasePropertyGroup@@PAPAU1@@detail@opt@@YAXPAPAUTBasePropertyGroup@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x827b7c18 ??$MoveOpt@PAUTBasePropertyGroup@@@detail@opt@@YAXPAPAUTBasePropertyGroup@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x827b7c38 ??$Serialize@UTPropertyGroupList@TSurfaceEdgePropertyManager@@@TXMLPropertyTextStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTPropertyGroupList@TSurfaceEdgePropertyManager@@AAUTArchive@@@Z
+// FUNCTION: SHH360 0x827b7c50 ??$UninitializedCopyOpt@PAPAUTBaseProperty@@PAPAU1@@detail@opt@@YAXPAPAUTBaseProperty@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x827b7c78 ??$Deserialize@UTPropertyGroupList@TSurfaceEdgePropertyManager@@@TXMLPropertyBinaryStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTPropertyGroupList@TSurfaceEdgePropertyManager@@PBUTXMLPropNodeLink@@@Z
+// FUNCTION: SHH360 0x827b7c90 ??$Deserialize@UTPropertyGroupList@TSurfaceEdgePropertyManager@@@TXMLPropertyTextStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTPropertyGroupList@TSurfaceEdgePropertyManager@@PBUTXMLPropNodeLink@@@Z
+// FUNCTION: SHH360 0x827b7ca8 ??$Deserialize@UTPropertyGroupList@TSurfaceEdgePropertyManager@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTPropertyGroupList@TSurfaceEdgePropertyManager@@PBUTXMLPropNodeLink@@@Z
+// FUNCTION: SHH360 0x827b7cc0 ??$MoveOpt@PAUTBaseProperty@@@detail@opt@@YAXPAPAUTBaseProperty@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x827b7ce0 ??0TBaseEdgeProperty@@QAA@I@Z
+// FUNCTION: SHH360 0x827b7d50 ??0TNavMeshEdgeFlag1@@QAA@I@Z
+// FUNCTION: SHH360 0x827b7dc0 ??0TNavMeshEdgeCost1@@QAA@I@Z
+// FUNCTION: SHH360 0x827b7e38 ??0TNavMeshEdgeAssoc1@@QAA@I@Z
+// FUNCTION: SHH360 0x827b8250 ??A?$TArray@PAUTBaseProperty@@@@QAAAAPAUTBaseProperty@@H@Z
+// FUNCTION: SHH360 0x827b8258 ??A?$TArray@PAUTBasePropertyGroup@@@@QAAAAPAUTBasePropertyGroup@@H@Z
+// FUNCTION: SHH360 0x827b8260 ??$Destroy@PAPAUTBaseProperty@@@opt@@YAXPAPAUTBaseProperty@@0@Z
+// FUNCTION: SHH360 0x827b8268 ??$Destroy@PAPAUTBasePropertyGroup@@@opt@@YAXPAPAUTBasePropertyGroup@@0@Z
+// FUNCTION: SHH360 0x827b85f8 ??$UninitializedCopy@PAPAUTBasePropertyGroup@@PAPAU1@@opt@@YAXPAPAUTBasePropertyGroup@@00@Z
+// FUNCTION: SHH360 0x827b8620 ??$Move@PAPAUTBasePropertyGroup@@PAPAU1@@opt@@YAXPAPAUTBasePropertyGroup@@00@Z
+// FUNCTION: SHH360 0x827b8640 ??$UninitializedCopy@PAPAUTBaseProperty@@PAPAU1@@opt@@YAXPAPAUTBaseProperty@@00@Z
+// FUNCTION: SHH360 0x827b8710 ??$Move@PAPAUTBaseProperty@@PAPAU1@@opt@@YAXPAPAUTBaseProperty@@00@Z
+// FUNCTION: SHH360 0x827b9010 ??0TPropertyGroupList@TSurfaceEdgePropertyManager@@QAA@XZ
+// FUNCTION: SHH360 0x827b9260 ?Reserve@?$TArray@PAUTBasePropertyGroup@@@@QAAXH@Z
+// FUNCTION: SHH360 0x827b9878 ??0TNavMeshFacePropertyGroup@@QAA@I@Z
+// FUNCTION: SHH360 0x827b9958 ??0TNavMeshEdgePropertyGroup@@QAA@I@Z
+// FUNCTION: SHH360 0x827b9ca8 ??0TNavMeshFacePropertyGroupDisallowChars@@QAA@I@Z
+// FUNCTION: SHH360 0x827ba678 ??$Serialize@UTPropertyGroupList@TSurfaceEdgePropertyManager@@@TXMLPropertyBinaryStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTPropertyGroupList@TSurfaceEdgePropertyManager@@AAUTArchive@@@Z
+// FUNCTION: SHH360 0x827ba7a8 ??$Serialize@UTPropertyGroupList@TSurfaceEdgePropertyManager@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTPropertyGroupList@TSurfaceEdgePropertyManager@@AAUTArchive@@@Z
+// FUNCTION: SHH360 0x827ba7e8 ??$Deserialize@UTPropertyGroupList@TSurfaceEdgePropertyManager@@@TXMLPropertyTextStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTPropertyGroupList@TSurfaceEdgePropertyManager@@PBUTXMLPropNodeLink@@@Z

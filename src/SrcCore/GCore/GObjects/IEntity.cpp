@@ -11,20 +11,19 @@
 
 
 
+INSTANCE_IMPLEMENT(IEntity, IObject) // FUNCTION: SHH 0x10333dc0 // FUNCTION: SHH 0x10333dd0 // FUNCTION: SHH 0x10333de0 // FUNCTION: SHH 0x10333df0 // FUNCTION: SHH 0x10333e00 // FUNCTION: SHH360 0x823fab40 // FUNCTION: SHH360 0x823fab50 // FUNCTION: SHH360 0x823fab60 // FUNCTION: SHH360 0x823fab68 // FUNCTION: SHH360 0x823fab78
 
-
-INSTANCE_IMPLEMENT(IEntity, IObject) // FUNCTION: SHH 0x10333dc0 // FUNCTION: SHH 0x10333dd0 // FUNCTION: SHH 0x10333de0 // FUNCTION: SHH 0x10333df0 // FUNCTION: SHH 0x10333e00 // STUB: SHH360 0x823fab40 // STUB: SHH360 0x823fab50 // STUB: SHH360 0x823fab60 // STUB: SHH360 0x823fab68 // STUB: SHH360 0x823fab78
-
-IEntity::IEntity() // FUNCTION: SHH 0x10333e40 // STUB: SHH360 0x823faba8
+IEntity::IEntity() // FUNCTION: SHH 0x10333e40 // FUNCTION: SHH360 0x823faba8
 {
 
 }
 
-IEntity::~IEntity() // FUNCTION: SHH 0x10333e60 // STUB: SHH360 0x823fac00
+IEntity::~IEntity() // FUNCTION: SHH 0x10333e60 // FUNCTION: SHH360 0x823fac00
 {
 }
 
 // PC only (the editor build).
+#ifndef _XBOX
 void IEntity::SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList) // FUNCTION: SHH 0x10333e80
 {
 	TGMMeshSpec* pSpec = 0;
@@ -45,8 +44,13 @@ void IEntity::SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList) // FUNCTION
 
 	Parent::SlayEd_QueryDrawInfo(dList);
 }
+#endif
 
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x10334450 ??_GTInstRenderDataDefault@@UAEPAXI@Z
-// FUNCTION: SHH 0x10334310 ??_GIEntity@@UAEPAXI@Z // STUB: SHH360 0x823faef0
-// FUNCTION: SHH 0x103347f0 ??_G?$TScriptDefTemplate@UIEntity@@@@UAEPAXI@Z // STUB: SHH360 0x823fae30
+// FUNCTION: SHH 0x10334310 ??_GIEntity@@UAEPAXI@Z // FUNCTION: SHH360 0x823faef0
+// FUNCTION: SHH 0x103347f0 ??_G?$TScriptDefTemplate@UIEntity@@@@UAEPAXI@Z // FUNCTION: SHH360 0x823fae30
+
+// Inline and compiler-generated functions emitted by this object.
+// FUNCTION: SHH360 0x823fab38 ??1?$TScriptDefTemplate@UIEntity@@@@UAA@XZ
+// FUNCTION: SHH360 0x823fac10 ??0?$TScriptDefTemplate@UIEntity@@@@QAA@PBD0IH@Z

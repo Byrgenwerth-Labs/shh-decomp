@@ -77,3 +77,10 @@ const TBaseProperty* physics::GetSurfaceMaterial(const hkpCdBody* phkCdBody, uns
 	const TPhysicsMeshMaterial* pPhysMat = static_cast<const TPhysicsMeshMaterial*>(pMat);
 	return pPhysMat->m_pMaterial;
 }
+
+// Inline and compiler-generated functions emitted by this object.
+// FUNCTION: SHH360 0x827b1fd8 ?getChild@hkpSingleShapeContainer@@QBAPBVhkpShape@@XZ
+// FUNCTION: SHH360 0x827b1fe8 ??8?$hkEnum@W4MaterialIndexStridingType@hkpMeshShape@@C@@QBA?AVhkBool@@W4MaterialIndexStridingType@hkpMeshShape@@@Z
+// FUNCTION: SHH360 0x827b2008 ?getInstance@?$hkSingleton@VhkBuiltinTypeRegistry@@@@SAAAVhkBuiltinTypeRegistry@@XZ
+// FUNCTION: SHH360 0x827b2018 ??A?$hkArray@USubpart@hkpMeshShape@@@@QBAABUSubpart@hkpMeshShape@@H@Z
+// FUNCTION: SHH360 0x827b2028 ?isEmpty@?$hkArray@USubpart@hkpMeshShape@@@@QBA?AVhkBool@@XZ

@@ -283,3 +283,47 @@ template void hkArray<hkVector4>::pushBack(const hkVector4&);
 // FUNCTION: SHH 0x10fa0480 ??_EhkpSphereRepShape@@UAEPAXI@Z // STUB: SHH360 0x829c8b00
 // FUNCTION: SHH 0x10fa04d0 ??_EhkpConvexShape@@UAEPAXI@Z // STUB: SHH360 0x829c8b88
 // FUNCTION: SHH 0x10fa0540 ??_EhkpTriangleShape@@UAEPAXI@Z // STUB: SHH360 0x829c8c88
+
+// Inline and compiler-generated functions emitted by this object.
+// FUNCTION: SHH360 0x829c8378 ??1hkpShape@@UAA@XZ
+// FUNCTION: SHH360 0x829c8388 ??1hkpSphereRepShape@@UAA@XZ
+// FUNCTION: SHH360 0x829c8398 ??1hkpConvexShape@@UAA@XZ
+// FUNCTION: SHH360 0x829c83f8 ?GetRadius@TSphereProps@physics@@QBAMXZ
+// FUNCTION: SHH360 0x829c8400 ?GetRadius@TCylinderProps@physics@@QBAMXZ
+// FUNCTION: SHH360 0x829c8408 ?GetEndPoint1@TCylinderProps@physics@@QBAABUTVector@@XZ
+// FUNCTION: SHH360 0x829c8410 ?GetEndPoint2@TCylinderProps@physics@@QBAABUTVector@@XZ
+// FUNCTION: SHH360 0x829c8418 ?GetHalfExtents@TBoxProps@physics@@QBAABUTVector@@XZ
+// FUNCTION: SHH360 0x829c8420 ?GetEndPoint1@TCapsuleProps@physics@@QBAABUTVector@@XZ
+// FUNCTION: SHH360 0x829c8428 ?GetEndPoint2@TCapsuleProps@physics@@QBAABUTVector@@XZ
+// FUNCTION: SHH360 0x829c8430 ?GetRadius@TCapsuleProps@physics@@QBAMXZ
+// FUNCTION: SHH360 0x829c8438 ?GetVertices@TTriangleProps@physics@@QBAPBUTVector@@XZ
+// FUNCTION: SHH360 0x829c8440 ?GetVertices@TConvexPolygonProps@physics@@QBAABU?$TArray@UTVector@@@@XZ
+// FUNCTION: SHH360 0x829c8448 ?GetMeshData@TMeshProps@physics@@QBAPBUTMesh@TMeshBoundInfo@@XZ
+// FUNCTION: SHH360 0x829c8450 ?GetConvexHullData@TConvexHullProps@physics@@QBAPBUTHull@TMeshBoundInfo@@XZ
+// FUNCTION: SHH360 0x829c8468 ?GetRTTIName@TShapeCreatorImpl@physics@@SAPBDXZ
+// FUNCTION: SHH360 0x829c8488 ??0TShapeCreator@physics@@QAA@XZ
+// FUNCTION: SHH360 0x829c8498 ?GetRTTIName@TShapeCreator@physics@@SAPBDXZ
+// FUNCTION: SHH360 0x829c8500 ??0TEntry@TShapeCreatorImpl@physics@@QAA@XZ
+// FUNCTION: SHH360 0x829c8508 ??0?$hkEnum@W4hkpShapeType@@I@@QAA@XZ
+// FUNCTION: SHH360 0x829c8510 ??4?$hkEnum@W4hkpShapeType@@I@@QAAXW4hkpShapeType@@@Z
+// FUNCTION: SHH360 0x829c8528 ??0?$hkArray@UTriangle@hkGeometry@@@@QAA@XZ
+// FUNCTION: SHH360 0x829c85b8 ?Length@?$TArray@UTEntry@TShapeCreatorImpl@physics@@@@QBAHXZ
+// FUNCTION: SHH360 0x829c8910 ?IsPtrType@?$type_utils@UTEntry@TShapeCreatorImpl@physics@@@@SA_NXZ
+// FUNCTION: SHH360 0x829c8918 ?IsInGlobalHeap@?$type_utils@UTEntry@TShapeCreatorImpl@physics@@@@SA_NABUTEntry@TShapeCreatorImpl@physics@@@Z
+// FUNCTION: SHH360 0x829c8920 ?Begin@?$TArray@UTEntry@TShapeCreatorImpl@physics@@@@QAAPAUTEntry@TShapeCreatorImpl@physics@@XZ
+// FUNCTION: SHH360 0x829c8928 ?End@?$TArray@UTEntry@TShapeCreatorImpl@physics@@@@QAAPAUTEntry@TShapeCreatorImpl@physics@@XZ
+// FUNCTION: SHH360 0x829c89d8 ?getCapacity@?$hkArray@UTriangle@hkGeometry@@@@QBAHXZ
+// FUNCTION: SHH360 0x829c8a18 ??$DestroyOpt@PAUTEntry@TShapeCreatorImpl@physics@@@detail@opt@@YAXPAUTEntry@TShapeCreatorImpl@physics@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x829c8ad8 ??0hkpSphereRepShape@@QAA@W4hkpShapeType@@@Z
+// FUNCTION: SHH360 0x829c8c78 ??1hkpTriangleShape@@UAA@XZ
+// FUNCTION: SHH360 0x829c8ce8 ?GetRTTI@TShapeCreator@physics@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x829c8e28 ?GetRTTI@TShapeCreatorImpl@physics@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x829c97d0 ??A?$TArray@UTEntry@TShapeCreatorImpl@physics@@@@QAAAAUTEntry@TShapeCreatorImpl@physics@@H@Z
+// FUNCTION: SHH360 0x829c9900 ??0TEntry@TShapeCreatorImpl@physics@@QAA@ABU012@@Z
+// FUNCTION: SHH360 0x829c99b8 ??$Destroy@PAUTEntry@TShapeCreatorImpl@physics@@@opt@@YAXPAUTEntry@TShapeCreatorImpl@physics@@0@Z
+// FUNCTION: SHH360 0x829c9a98 ??$placement_new@UTEntry@TShapeCreatorImpl@physics@@U123@@@YAPAUTEntry@TShapeCreatorImpl@physics@@PAXABU012@@Z
+// FUNCTION: SHH360 0x829c9f88 ??$UninitializedCopyOpt@PAUTEntry@TShapeCreatorImpl@physics@@PAU123@@detail@opt@@YAXPAUTEntry@TShapeCreatorImpl@physics@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x829ca028 ??$MoveOpt@PAUTEntry@TShapeCreatorImpl@physics@@PAU123@@detail@opt@@YAXPAUTEntry@TShapeCreatorImpl@physics@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x829ca0c8 ??0hkGeometry@@QAA@XZ
+// FUNCTION: SHH360 0x829ca180 ??0TShapeCreatorImpl@physics@@QAA@XZ
+// FUNCTION: SHH360 0x829ca308 ??1TShapeCreatorImpl@physics@@UAA@XZ

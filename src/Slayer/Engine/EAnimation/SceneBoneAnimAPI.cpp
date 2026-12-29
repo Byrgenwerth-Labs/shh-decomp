@@ -108,7 +108,7 @@ THashString<TBoneAnimPackageRef*, 37>* h_Packages;
 TArray<TBoneAnimRef*> s_dTempRefs;
 // GLOBAL: SHH 0x11dfc730
 TArray<TBoneAnimPackageRef*> m_dPackages;
-#include "StdTimer.h"
+#include "../../Tools/HavokTools/HavokTimers.h"
 #include "../../StdGlobal/EGInterface.h"
 namespace TAnimationAPI
 {
@@ -325,7 +325,7 @@ void Resource_UnloadAnim(void* pData) // FUNCTION: SHH 0x10fd0620 // STUB: SHH36
 
 void LoadAnimations(const TArray<const char*>& packages, const TArray<const char*>& animNames, const TArray<bool>* pAnimNamesInUse, TArray<TResource<HavokAnimationAPI::THavokAnimData> >& handles, TArray<const char*>& noMatchesOut, bool) // FUNCTION: SHH 0x10fd0640 // STUB: SHH360 0x822526f8
 {
-	TTimerManager::PushTimer(__FILE__, __LINE__, "GetAnims");
+	HAVOK_PUSH_TIMER("GetAnims");
 	Mem_PushCategory("BoneAnims", MEMORYGROUP_SCRIPT_ANIMATION);
 	for (int i = 0; i < animNames.Length(); ++i)
 	{
@@ -338,7 +338,7 @@ void LoadAnimations(const TArray<const char*>& packages, const TArray<const char
 	}
 	Mem_PopCategory("BoneAnims");
 
-	TTimerManager::PopTimer(__FILE__, __LINE__);
+	HAVOK_POP_TIMER();
 }
 
 
@@ -485,3 +485,74 @@ void* TAnimationAPI::Resource_LoadSkel(TArchive& archive, int bytes, const TFile
 	else
 		return CreateNonNativeSkeletonData(archive, bytes, filename);
 }
+
+// Inline and compiler-generated functions emitted by this object.
+// FUNCTION: SHH360 0x82251bb8 ??0TBoneAnimRef@@QAA@XZ
+// FUNCTION: SHH360 0x82252aa8 ??8?$TResource@UTHavokAnimData@HavokAnimationAPI@@@@QBA_NABU0@@Z
+// FUNCTION: SHH360 0x82252e60 ??0?$THashString@H$0GF@@@QAA@_NPAU?$THashAllocator@H@@@Z
+// FUNCTION: SHH360 0x82252f80 ?Find@?$THashString@H$0GF@@@QBA_NAAHPBD@Z
+// FUNCTION: SHH360 0x82253018 ?Insert@?$THashString@H$0GF@@@QAAXPBDH@Z
+// FUNCTION: SHH360 0x822534f0 ??_G?$THashString@H$0GF@@@UAAPAXI@Z
+// FUNCTION: SHH360 0x82253540 ??_G?$THashAllocator@H@@QAAPAXI@Z
+// FUNCTION: SHH360 0x82253750 ?HashKey@?$THashString@H$0GF@@@QBAIPBD@Z
+// FUNCTION: SHH360 0x822537f0 ?Compare@?$THashString@H$0GF@@@QBA_NPBD0@Z
+// FUNCTION: SHH360 0x82253850 ?Clear@?$THashString@H$0GF@@@QAAXXZ
+// FUNCTION: SHH360 0x822539f0 ??0?$THashNode@UTBoneAnimRef@@@@QAA@XZ
+// FUNCTION: SHH360 0x82253ae0 ??0?$THashNode@H@@QAA@XZ
+// FUNCTION: SHH360 0x82253af8 ??1?$THashAllocator@H@@QAA@XZ
+// FUNCTION: SHH360 0x82253b50 ?Allocate@?$THashAllocator@H@@QAAPAU?$THashNode@H@@XZ
+// FUNCTION: SHH360 0x82253c40 ??0?$THashNode@PAUTBoneAnimPackageRef@@@@QAA@XZ
+// FUNCTION: SHH360 0x82253c98 ?Free@?$THashAllocator@H@@QAAPAU?$THashNode@H@@PAU2@@Z
+// FUNCTION: SHH360 0x82253cd8 ?Length@?$TArray@U?$TResource@UTHavokAnimData@HavokAnimationAPI@@@@@@QBAHXZ
+// FUNCTION: SHH360 0x822540b8 ?Clear@?$TArray@UTAnimationRep@TAnimationAPI@@@@QAAXXZ
+// FUNCTION: SHH360 0x82254268 ?Length@?$TArray@PBD@@QBAHXZ
+// FUNCTION: SHH360 0x82254270 ??A?$TArray@PBD@@QBAABQBDH@Z
+// FUNCTION: SHH360 0x822543b0 ??$GetResource@UTHavokAnimData@HavokAnimationAPI@@@TResourceManager@@QAAXAAU?$TResource@UTHavokAnimData@HavokAnimationAPI@@@@ABUTIDString@@I@Z
+// FUNCTION: SHH360 0x822543e8 ??$Lock@UTHavokAnimData@HavokAnimationAPI@@@TResourceManager@@QAA_NAAU?$TResource@UTHavokAnimData@HavokAnimationAPI@@@@PAUTTextReaderParams@@@Z
+// FUNCTION: SHH360 0x82254530 ?IsPtrType@?$type_utils@U?$TResource@UTHavokAnimData@HavokAnimationAPI@@@@@@SA_NXZ
+// FUNCTION: SHH360 0x82254538 ?IsInGlobalHeap@?$type_utils@U?$TResource@UTHavokAnimData@HavokAnimationAPI@@@@@@SA_NABU?$TResource@UTHavokAnimData@HavokAnimationAPI@@@@@Z
+// FUNCTION: SHH360 0x82254540 ?IsPtrType@?$type_utils@PAUTBoneAnimPackageRef@@@@SA_NXZ
+// FUNCTION: SHH360 0x82254548 ?IsInGlobalHeap@?$type_utils@PAUTBoneAnimPackageRef@@@@SA_NPBUTBoneAnimPackageRef@@@Z
+// FUNCTION: SHH360 0x82254550 ?IsPtrType@?$type_utils@PBD@@SA_NXZ
+// FUNCTION: SHH360 0x82254558 ?IsInGlobalHeap@?$type_utils@PBD@@SA_NPBD@Z
+// FUNCTION: SHH360 0x82254560 ?Begin@?$TArray@U?$TResource@UTHavokAnimData@HavokAnimationAPI@@@@@@QAAPAU?$TResource@UTHavokAnimData@HavokAnimationAPI@@@@XZ
+// FUNCTION: SHH360 0x82254568 ?End@?$TArray@U?$TResource@UTHavokAnimData@HavokAnimationAPI@@@@@@QAAPAU?$TResource@UTHavokAnimData@HavokAnimationAPI@@@@XZ
+// FUNCTION: SHH360 0x82254580 ?Expand@?$TArray@U?$TResource@UTHavokAnimData@HavokAnimationAPI@@@@@@AAAXH@Z
+// FUNCTION: SHH360 0x82254628 ?MoveToNewBuffer@?$TArray@U?$TResource@UTHavokAnimData@HavokAnimationAPI@@@@@@AAAXXZ
+// FUNCTION: SHH360 0x822546c0 ??$Destroy@PAU?$TResource@UTHavokAnimData@HavokAnimationAPI@@@@@opt@@YAXPAU?$TResource@UTHavokAnimData@HavokAnimationAPI@@@@0@Z
+// FUNCTION: SHH360 0x822546c8 ?Begin@?$TArray@PAUTBoneAnimPackageRef@@@@QAAPAPAUTBoneAnimPackageRef@@XZ
+// FUNCTION: SHH360 0x822546d0 ?End@?$TArray@PAUTBoneAnimPackageRef@@@@QAAPAPAUTBoneAnimPackageRef@@XZ
+// FUNCTION: SHH360 0x82254808 ??$Destroy@PAPAUTBoneAnimPackageRef@@@opt@@YAXPAPAUTBoneAnimPackageRef@@0@Z
+// FUNCTION: SHH360 0x82254810 ?Begin@?$TArray@PAUTBoneAnimRef@@@@QAAPAPAUTBoneAnimRef@@XZ
+// FUNCTION: SHH360 0x82254818 ?End@?$TArray@PAUTBoneAnimRef@@@@QAAPAPAUTBoneAnimRef@@XZ
+// FUNCTION: SHH360 0x82254830 ??$Destroy@PAPAUTBoneAnimRef@@@opt@@YAXPAPAUTBoneAnimRef@@0@Z
+// FUNCTION: SHH360 0x82254838 ?Begin@?$TArray@PBD@@QAAPAPBDXZ
+// FUNCTION: SHH360 0x82254840 ?End@?$TArray@PBD@@QAAPAPBDXZ
+// FUNCTION: SHH360 0x822548e0 ?Expand@?$TArray@PBD@@AAAXH@Z
+// FUNCTION: SHH360 0x82254988 ?MoveToNewBuffer@?$TArray@PBD@@AAAXXZ
+// FUNCTION: SHH360 0x82254a18 ??$Destroy@PAPBD@opt@@YAXPAPBD0@Z
+// FUNCTION: SHH360 0x82254a20 ?SetAllocLength@?$TArray@U?$TResource@UTHavokAnimData@HavokAnimationAPI@@@@@@QAAXH@Z
+// FUNCTION: SHH360 0x82254b58 ?Allocate@?$TArray@U?$TResource@UTHavokAnimData@HavokAnimationAPI@@@@@@CAPAU?$TResource@UTHavokAnimData@HavokAnimationAPI@@@@H@Z
+// FUNCTION: SHH360 0x82254b80 ??$UninitializedCopy@PAU?$TResource@UTHavokAnimData@HavokAnimationAPI@@@@PAU1@@opt@@YAXPAU?$TResource@UTHavokAnimData@HavokAnimationAPI@@@@00@Z
+// FUNCTION: SHH360 0x82254bb0 ??$DestroyOpt@PAU?$TResource@UTHavokAnimData@HavokAnimationAPI@@@@@detail@opt@@YAXPAU?$TResource@UTHavokAnimData@HavokAnimationAPI@@@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82254bb8 ?Length@?$TArray@PAUTBoneAnimPackageRef@@@@QBAHXZ
+// FUNCTION: SHH360 0x82254d00 ??$UninitializedCopy@PAPAUTBoneAnimPackageRef@@PAPAU1@@opt@@YAXPAPAUTBoneAnimPackageRef@@00@Z
+// FUNCTION: SHH360 0x82254d28 ??$DestroyOpt@PAPAUTBoneAnimPackageRef@@@detail@opt@@YAXPAPAUTBoneAnimPackageRef@@0U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82254d30 ?Length@?$TArray@PAUTBoneAnimRef@@@@QBAHXZ
+// FUNCTION: SHH360 0x82254d38 ??$DestroyOpt@PAPAUTBoneAnimRef@@@detail@opt@@YAXPAPAUTBoneAnimRef@@0U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82254d40 ?SetAllocLength@?$TArray@PBD@@QAAXH@Z
+// FUNCTION: SHH360 0x82254e58 ?Allocate@?$TArray@PBD@@CAPAPBDH@Z
+// FUNCTION: SHH360 0x82254e80 ??$UninitializedCopy@PAPBDPAPBD@opt@@YAXPAPBD00@Z
+// FUNCTION: SHH360 0x82254ea8 ??$DestroyOpt@PAPBD@detail@opt@@YAXPAPBD0U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82254eb0 ?Erase@?$TArray@U?$TResource@UTHavokAnimData@HavokAnimationAPI@@@@@@QAAXPAU?$TResource@UTHavokAnimData@HavokAnimationAPI@@@@0@Z
+// FUNCTION: SHH360 0x82254f58 ??$Move@PAU?$TResource@UTHavokAnimData@HavokAnimationAPI@@@@PAU1@@opt@@YAXPAU?$TResource@UTHavokAnimData@HavokAnimationAPI@@@@00@Z
+// FUNCTION: SHH360 0x82254f88 ??$UninitializedCopyOpt@PAU?$TResource@UTHavokAnimData@HavokAnimationAPI@@@@PAU1@@detail@opt@@YAXPAU?$TResource@UTHavokAnimData@HavokAnimationAPI@@@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82255060 ??$Move@PAPAUTBoneAnimPackageRef@@PAPAU1@@opt@@YAXPAPAUTBoneAnimPackageRef@@00@Z
+// FUNCTION: SHH360 0x82255080 ??$UninitializedCopyOpt@PAPAUTBoneAnimPackageRef@@PAPAU1@@detail@opt@@YAXPAPAUTBoneAnimPackageRef@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x822550a8 ?Erase@?$TArray@PBD@@QAAXPAPBD0@Z
+// FUNCTION: SHH360 0x82255150 ??$Move@PAPBDPAPBD@opt@@YAXPAPBD00@Z
+// FUNCTION: SHH360 0x82255170 ??$UninitializedCopyOpt@PAPBDPAPBD@detail@opt@@YAXPAPBD00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82255198 ??$MoveOpt@PAU?$TResource@UTHavokAnimData@HavokAnimationAPI@@@@PAU1@@detail@opt@@YAXPAU?$TResource@UTHavokAnimData@HavokAnimationAPI@@@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x822551c8 ??$placement_new@U?$TResource@UTHavokAnimData@HavokAnimationAPI@@@@U1@@@YAPAU?$TResource@UTHavokAnimData@HavokAnimationAPI@@@@PAXABU0@@Z
+// FUNCTION: SHH360 0x822551e8 ??$MoveOpt@PAUTBoneAnimPackageRef@@@detail@opt@@YAXPAPAUTBoneAnimPackageRef@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82255208 ??$MoveOpt@PBD@detail@opt@@YAXPAPBD00U?$IsPODTag@$00@01@@Z

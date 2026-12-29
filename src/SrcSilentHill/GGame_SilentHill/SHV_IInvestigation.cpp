@@ -437,7 +437,7 @@ void IInvestigation::Prop_Serialize() // FUNCTION: SHH 0x10e52ee0 // STUB: SHH36
 }
 
 
-void IInvestigation::HasBeenUnTriggered() // FUNCTION: SHH 0x10e53900 // STUB: SHH360 0x82b4a750
+void IInvestigation::HasBeenUnTriggered() // FUNCTION: SHH 0x10e53900 // FUNCTION: SHH360 0x82b4a750
 {
 	RemoveActiveInvestigation(this);
 	Character_ClearInvestigationBound();
@@ -1310,13 +1310,13 @@ void IInvestigation::Character_InformOfInvitation() // FUNCTION: SHH 0x10e554b0 
 	pChar->ExecuteScript(m_idsScriptFn_Start, 0.0f, 0);
 }
 
-void IInvestigation::Character_SetInvestigationBound(IInvestigation* ptr) // FUNCTION: SHH 0x10e554e0 // STUB: SHH360 0x82b46818
+void IInvestigation::Character_SetInvestigationBound(IInvestigation* ptr) // FUNCTION: SHH 0x10e554e0 // FUNCTION: SHH360 0x82b46818
 {
 	IAlex* pAlex = static_cast<IAlex*>(TGO::GetPlayer());
 	pAlex->SetInvestigationBound(ptr);
 }
 
-void IInvestigation::Character_ClearInvestigationBound() // FUNCTION: SHH 0x10e55510 // STUB: SHH360 0x82b46848
+void IInvestigation::Character_ClearInvestigationBound() // FUNCTION: SHH 0x10e55510 // FUNCTION: SHH360 0x82b46848
 {
 	IAlex* pAlex = static_cast<IAlex*>(TGO::GetPlayer());
 	if (pAlex->GetInvestigationBound() == this)
@@ -2497,7 +2497,7 @@ void IInvestigation::StartFlashlight() // FUNCTION: SHH 0x10e58580 // STUB: SHH3
 
 
 
-void IInvestigation::StopFlashlight() // FUNCTION: SHH 0x10e58690 // STUB: SHH360 0x82b46f68
+void IInvestigation::StopFlashlight() // FUNCTION: SHH 0x10e58690 // FUNCTION: SHH360 0x82b46f68
 {
 	if (!m_bFlashlightStateSaved)
 		return;
@@ -3236,3 +3236,93 @@ IInvestigationFocusPoint* IInvestigation::GetNearestToCameraAim(TArray<IInvestig
 		pNearest = 0;
 	return pNearest;
 }
+
+// Inline and compiler-generated functions emitted by this object.
+// FUNCTION: SHH360 0x82b46440 ?GetInvitationTID@IInvestigationFocusState@@QAAPAUTIDString@@XZ
+// FUNCTION: SHH360 0x82b46448 ?SetPerformAction@IInvestigationFocusState@@QAAX_N@Z
+// FUNCTION: SHH360 0x82b46450 ?GetRTTIName@IInvestigationFocusPoint@@SAPBDXZ
+// FUNCTION: SHH360 0x82b46460 ?GetInvitationTID@IInvestigationFocusPoint@@QAAPAUTIDString@@XZ
+// FUNCTION: SHH360 0x82b46478 ?GetAction@IInvestigationFocusPoint@@QAA?AW4TIPActionEnum@1@XZ
+// FUNCTION: SHH360 0x82b46480 ?SetPerformAction@IInvestigationFocusPoint@@QAAX_N@Z
+// FUNCTION: SHH360 0x82b464a8 ?LimitToSpecificCharacter@TSequenceController@@QAAXPBD@Z
+// FUNCTION: SHH360 0x82b464b0 ?LimitToSpecificAnimations@TSequenceController@@QAAXPBD@Z
+// FUNCTION: SHH360 0x82b464b8 ?GetActiveFocusPoint@IInvestigation@@QAAPAUIInvestigationFocusPoint@@XZ
+// FUNCTION: SHH360 0x82b464c0 ?HasActiveFocusPoint@IInvestigation@@QAA_NXZ
+// FUNCTION: SHH360 0x82b46508 ?SetInputLockoutTimer@IInvestigation@@QAAXXZ
+// FUNCTION: SHH360 0x82b46518 ?Camera_IsTweenDone@IInvestigation@@AAA_NXZ
+// FUNCTION: SHH360 0x82b46520 ?QueueItemForFP@IInvestigation@@AAAXPAUIWeapon@@@Z
+// FUNCTION: SHH360 0x82b46528 ?ActiveFPHasChanged@IInvestigation@@AAA_NXZ
+// FUNCTION: SHH360 0x82b46548 ?AcceptNewFP@IInvestigation@@AAAXXZ
+// FUNCTION: SHH360 0x82b46560 ?SetInvestigationBound@IAlex@@QAAXPAUIInvestigation@@@Z
+// FUNCTION: SHH360 0x82b46568 ??1?$TScriptDefTemplate@UIInvestigation@@@@UAA@XZ
+// FUNCTION: SHH360 0x82b47160 ??0?$TScriptDefTemplate@UIInvestigation@@@@QAA@PBD0IH@Z
+// FUNCTION: SHH360 0x82b471a8 ?GetRTTIName@IInvestigation@@SAPBDXZ
+// FUNCTION: SHH360 0x82b472e0 ??0?$IInstancePtr@UIInvestigationFocusPoint@@@@QAA@PAUIInvestigationFocusPoint@@@Z
+// FUNCTION: SHH360 0x82b47338 ??0?$IInstancePtr@UIInvestigationFocusPoint@@@@QAA@ABU0@@Z
+// FUNCTION: SHH360 0x82b47348 ?GetPtr@?$IInstancePtr@UIInvestigationFocusPoint@@@@QBAPAUIInvestigationFocusPoint@@XZ
+// FUNCTION: SHH360 0x82b47350 ??0?$IInstancePtr@UIInvestigation@@@@QAA@PAUIInvestigation@@@Z
+// FUNCTION: SHH360 0x82b473a8 ??4?$IInstancePtr@UIInvestigation@@@@QAAAAU0@PAUIInvestigation@@@Z
+// FUNCTION: SHH360 0x82b47400 ?GetPtr@?$IInstancePtr@UIInvestigation@@@@QBAPAUIInvestigation@@XZ
+// FUNCTION: SHH360 0x82b47408 ??0?$TSList@PAUIInvestigation@@@@QAA@XZ
+// FUNCTION: SHH360 0x82b47418 ?IsEmpty@?$TSList@PAUIInvestigation@@@@QBA_NXZ
+// FUNCTION: SHH360 0x82b47428 ?GetHead@?$TSList@PAUIInvestigation@@@@QBAPAU?$TNodeS_@PAUIInvestigation@@@@XZ
+// FUNCTION: SHH360 0x82b47520 ?Length@?$TArray@UTInvestigationAnimationEvent@@@@QBAHXZ
+// FUNCTION: SHH360 0x82b47528 ??0?$IInstancePtr@UIInvestigationPuzzleController@@@@QAA@H@Z
+// FUNCTION: SHH360 0x82b47538 ?GetPtr@?$IInstancePtr@UIInvestigationPuzzleController@@@@QBAPAUIInvestigationPuzzleController@@XZ
+// FUNCTION: SHH360 0x82b47548 ??$?0UIInvestigationPuzzleController@@@?$IInstancePtr@UIInstance@@@@QAA@ABU?$IInstancePtr@UIInvestigationPuzzleController@@@@@Z
+// FUNCTION: SHH360 0x82b475d0 ?Length@?$TArray@PAUIInvestigationFocusPoint@@@@QBAHXZ
+// FUNCTION: SHH360 0x82b475e0 ??0iterator@?$TSList@PAUIInvestigation@@@@QAA@PAU?$TNodeS_@PAUIInvestigation@@@@@Z
+// FUNCTION: SHH360 0x82b475e8 ?IsPtrType@?$type_utils@U?$IInstancePtr@UIInvestigationFocusPoint@@@@@@SA_NXZ
+// FUNCTION: SHH360 0x82b475f0 ?IsInGlobalHeap@?$type_utils@U?$IInstancePtr@UIInvestigationFocusPoint@@@@@@SA_NABU?$IInstancePtr@UIInvestigationFocusPoint@@@@@Z
+// FUNCTION: SHH360 0x82b475f8 ?IsPtrType@?$type_utils@PAUIInvestigationFocusPoint@@@@SA_NXZ
+// FUNCTION: SHH360 0x82b47600 ?IsInGlobalHeap@?$type_utils@PAUIInvestigationFocusPoint@@@@SA_NPBUIInvestigationFocusPoint@@@Z
+// FUNCTION: SHH360 0x82b476f8 ?GetNodeOf@?$TSList@PAUIInvestigation@@@@QBAPAU?$TNodeS_@PAUIInvestigation@@@@ABQAUIInvestigation@@@Z
+// FUNCTION: SHH360 0x82b47728 ?Begin@?$TArray@UTInvestigationAnimationEvent@@@@QAAPAUTInvestigationAnimationEvent@@XZ
+// FUNCTION: SHH360 0x82b47730 ?End@?$TArray@UTInvestigationAnimationEvent@@@@QAAPAUTInvestigationAnimationEvent@@XZ
+// FUNCTION: SHH360 0x82b477d0 ?Begin@?$TArray@PAUIInvestigationFocusPoint@@@@QAAPAPAUIInvestigationFocusPoint@@XZ
+// FUNCTION: SHH360 0x82b477d8 ?End@?$TArray@PAUIInvestigationFocusPoint@@@@QAAPAPAUIInvestigationFocusPoint@@XZ
+// FUNCTION: SHH360 0x82b47888 ??0iterator@?$TSList@PAUIInvestigation@@@@QAA@ABU01@@Z
+// FUNCTION: SHH360 0x82b47898 ??9iterator@?$TSList@PAUIInvestigation@@@@QBAHU01@@Z
+// FUNCTION: SHH360 0x82b478e0 ?GetNodeOfPrev@?$TSList@PAUIInvestigation@@@@QBAPAU?$TNodeS_@PAUIInvestigation@@@@PAU2@@Z
+// FUNCTION: SHH360 0x82b479d0 ??$DestroyOpt@PAPAUIInvestigationFocusPoint@@@detail@opt@@YAXPAPAUIInvestigationFocusPoint@@0U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82b479d8 ?IsPtrType@?$type_utils@UTInvestigationAnimationEvent@@@@SA_NXZ
+// FUNCTION: SHH360 0x82b479e0 ?IsInGlobalHeap@?$type_utils@UTInvestigationAnimationEvent@@@@SA_NABUTInvestigationAnimationEvent@@@Z
+// FUNCTION: SHH360 0x82b479e8 ??$UninitializedCopyOpt@PAPAUIInvestigationFocusPoint@@PAPAU1@@detail@opt@@YAXPAPAUIInvestigationFocusPoint@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82b47a10 ??4?$IInstancePtr@UIInvestigationFocusPoint@@@@QAAAAU0@ABU0@@Z
+// FUNCTION: SHH360 0x82b47a20 ??$placement_new@U?$IInstancePtr@UIInvestigationFocusPoint@@@@U1@@@YAPAU?$IInstancePtr@UIInvestigationFocusPoint@@@@PAXABU0@@Z
+// FUNCTION: SHH360 0x82b47a68 ??$MoveOpt@PAUIInvestigationFocusPoint@@@detail@opt@@YAXPAPAUIInvestigationFocusPoint@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82b47a88 ?GetObject@IInvestigationFocusState@@QAAPAUIObject@@XZ
+// FUNCTION: SHH360 0x82b47a90 ?HasObjectAttached@IInvestigationFocusState@@QAA_NXZ
+// FUNCTION: SHH360 0x82b47ac0 ?GetRTTI@IInvestigationFocusPoint@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82b47af8 ?SetInvestigationObject@IInvestigationFocusPoint@@QAAXPAUIInvestigation@@@Z
+// FUNCTION: SHH360 0x82b47b60 ?GetInvestigationObject@IInvestigationFocusPoint@@QAAPAUIInvestigation@@XZ
+// FUNCTION: SHH360 0x82b47b68 ?GetRTTI@IInvestigation@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82b480d0 ??A?$TArray@U?$IInstancePtr@UIInvestigationFocusPoint@@@@@@QAAAAU?$IInstancePtr@UIInvestigationFocusPoint@@@@H@Z
+// FUNCTION: SHH360 0x82b480d8 ??C?$IInstancePtr@UIInvestigationFocusPoint@@@@QBAPAUIInvestigationFocusPoint@@XZ
+// FUNCTION: SHH360 0x82b480e0 ??1?$TSList@PAUIInvestigation@@@@QAA@XZ
+// FUNCTION: SHH360 0x82b480e8 ?Contains@?$TSList@PAUIInvestigation@@@@QBA_NABQAUIInvestigation@@@Z
+// FUNCTION: SHH360 0x82b48128 ??A?$TArray@UTInvestigationAnimationEvent@@@@QAAAAUTInvestigationAnimationEvent@@H@Z
+// FUNCTION: SHH360 0x82b48130 ??B?$IInstancePtr@UIInvestigationPuzzleController@@@@QBAPAUIInvestigationPuzzleController@@XZ
+// FUNCTION: SHH360 0x82b48138 ??C?$IInstancePtr@UIInvestigationPuzzleController@@@@QBAPAUIInvestigationPuzzleController@@XZ
+// FUNCTION: SHH360 0x82b48140 ??A?$TArray@PAUIInvestigationFocusPoint@@@@QAAAAPAUIInvestigationFocusPoint@@H@Z
+// FUNCTION: SHH360 0x82b481e0 ??$Destroy@PAPAUIInvestigationFocusPoint@@@opt@@YAXPAPAUIInvestigationFocusPoint@@0@Z
+// FUNCTION: SHH360 0x82b48230 ??4TInvestigationAnimationEvent@@QAAAAU0@ABU0@@Z
+// FUNCTION: SHH360 0x82b482b0 ??$UninitializedCopy@PAPAUIInvestigationFocusPoint@@PAPAU1@@opt@@YAXPAPAUIInvestigationFocusPoint@@00@Z
+// FUNCTION: SHH360 0x82b482d8 ??0TInvestigationAnimationEvent@@QAA@ABU0@@Z
+// FUNCTION: SHH360 0x82b48358 ??_GTInvestigationAnimationEvent@@QAAPAXI@Z
+// FUNCTION: SHH360 0x82b483c8 ??$UninitializedCopyOpt@PAU?$IInstancePtr@UIInvestigationFocusPoint@@@@PAU1@@detail@opt@@YAXPAU?$IInstancePtr@UIInvestigationFocusPoint@@@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82b484a0 ??$Move@PAPAUIInvestigationFocusPoint@@PAPAU1@@opt@@YAXPAPAUIInvestigationFocusPoint@@00@Z
+// FUNCTION: SHH360 0x82b484c0 ??$MoveOpt@PAU?$IInstancePtr@UIInvestigationFocusPoint@@@@PAU1@@detail@opt@@YAXPAU?$IInstancePtr@UIInvestigationFocusPoint@@@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82b48508 ?CurrentlyActive@IInvestigation@@AAA_NXZ
+// FUNCTION: SHH360 0x82b4a1c8 ??$UninitializedCopy@PAU?$IInstancePtr@UIInvestigationFocusPoint@@@@PAU1@@opt@@YAXPAU?$IInstancePtr@UIInvestigationFocusPoint@@@@00@Z
+// FUNCTION: SHH360 0x82b4a1f8 ??$DestroyOpt@PAUTInvestigationAnimationEvent@@@detail@opt@@YAXPAUTInvestigationAnimationEvent@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82b4a450 ??$UninitializedCopyOpt@PAUTInvestigationAnimationEvent@@PAU1@@detail@opt@@YAXPAUTInvestigationAnimationEvent@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82b4a4d8 ??$MoveOpt@PAUTInvestigationAnimationEvent@@PAU1@@detail@opt@@YAXPAUTInvestigationAnimationEvent@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82b4acd8 ??$UninitializedCopy@PAUTInvestigationAnimationEvent@@PAU1@@opt@@YAXPAUTInvestigationAnimationEvent@@00@Z
+// FUNCTION: SHH360 0x82b4b040 ??1?$TPropertyTemplateBase@U?$TProperty_GroupList@UTInvestigationAnimationEvent@@@@UTInvestigationAnimationEvent@@UTProperty_GroupInterface@@PAU2@@@UAA@XZ
+// FUNCTION: SHH360 0x82b4b098 ??0?$TPropertyTemplateBase@U?$TProperty_GroupList@UTInvestigationAnimationEvent@@@@UTInvestigationAnimationEvent@@UTProperty_GroupInterface@@PAU2@@@QAA@XZ
+// FUNCTION: SHH360 0x82b4b2b0 ?GetRTTIName@?$TProperty_GroupList@UTInvestigationAnimationEvent@@@@SAPBDXZ
+// FUNCTION: SHH360 0x82b4b340 ?GetRTTI@?$TProperty_GroupList@UTInvestigationAnimationEvent@@@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82b4c6f0 ??0?$TProperty_GroupList@UTInvestigationAnimationEvent@@@@QAA@PBDH@Z
+// FUNCTION: SHH360 0x82b4cb90 ??0?$TProperty_GroupList@UTInvestigationAnimationEvent@@@@QAA@XZ
+// FUNCTION: SHH360 0x82b4f4c8 ??$Prop_AddGrpList_@UTInvestigationAnimationEvent@@@TScriptDef@@QAAPAUTProperty@@PBDAAU?$TArray@UTInvestigationAnimationEvent@@@@FG0H@Z

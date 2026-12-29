@@ -246,7 +246,9 @@ struct char_script_BaseCharacter : public scripting::TScriptCharacter
 	float rDeferredDmgValue;
 	ScriptTimer tTimeInReaction;
 	ScriptTimer tReactionBuffer;
+#ifndef _XBOX
 	ScriptTimer unkC60; // The PC constructor initializes an additional timer here.
+#endif
 	int nLastCameraPath;
 	int nLastCameraID;
 	int CAM_ALX_OnBack_Recovery_180;

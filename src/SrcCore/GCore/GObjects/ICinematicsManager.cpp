@@ -107,11 +107,18 @@ bool ICinematicsManager::IsSkipCommandOn() // FUNCTION: SHH 0x10758bf0 // STUB: 
 	return false;
 }
 
+#ifdef _XBOX
+COMMAND ICinematicsManager::GetSkipCommand()
+{
+	return COMMAND_SKIP_CUTSCENE;
+}
+#else
 unsigned char ICinematicsManager::GetSkipCommand() // FUNCTION: SHH 0x10758d60
 {
 	enum { SKIP_CUTSCENE = 0x45 };
 	return SKIP_CUTSCENE;
 }
+#endif
 void ICinematicsManager::Tick(const TGTickParams& params) // FUNCTION: SHH 0x10758d70 // STUB: SHH360 0x826c6c08
 {
 	for (int ii = 0; ii < m_dEvent.Length(); ii++)
@@ -375,7 +382,7 @@ void ICinematicsManager::GetActiveCinematicObjects(TArray<IObject*>& dObjects) /
 	}
 }
 
-void ICinematicsManager::CleanupSingleton() // FUNCTION: SHH 0x10759bf0 // STUB: SHH360 0x826c6510
+void ICinematicsManager::CleanupSingleton() // FUNCTION: SHH 0x10759bf0 // FUNCTION: SHH360 0x826c6510
 {
 	static_cast<ICinematicsManager*>(GetSingleton())->m_dInfo.Clear();
 	static_cast<ICinematicsManager*>(GetSingleton())->m_bPaused = false;
@@ -618,3 +625,34 @@ template int TArraySorted<TCinematicInfo, IObject*>::SearchItem(IObject* const&)
 // FUNCTION: SHH 0x1075bb40 ?Remove@?$TArray@UTCineEventInfo@@@@QAE_NHH@Z // FUNCTION: SHH360 0x826c69b8
 // FUNCTION: SHH 0x1075c980 ??$UninitializedCopy@PAUTCineEventInfo@@PAU1@@opt@@YAXPAUTCineEventInfo@@00@Z // FUNCTION: SHH360 0x826c5848
 // FUNCTION: SHH 0x1075cb50 ??$MoveOpt@PAUTCineEventInfo@@PAU1@@detail@opt@@YAXPAUTCineEventInfo@@00U?$IsPODTag@$0A@@01@@Z // FUNCTION: SHH360 0x826c50a0
+
+// Inline and compiler-generated functions emitted by this object.
+// FUNCTION: SHH360 0x826c3ee8 ??0TCineEventInfo@@QAA@XZ
+// FUNCTION: SHH360 0x826c3f28 ??1?$TScriptDefTemplate@UICinematicsManager@@@@UAA@XZ
+// FUNCTION: SHH360 0x826c4170 ?GetSkipCommand@ICinematicsManager@@UAA?AW4COMMAND@@XZ
+// FUNCTION: SHH360 0x826c4320 ??0?$TScriptDefTemplate@UICinematicsManager@@@@QAA@PBD0IH@Z
+// FUNCTION: SHH360 0x826c4368 ?GetRTTIName@ICinematicsManager@@SAPBDXZ
+// FUNCTION: SHH360 0x826c4600 ??0TNode@?$TArraySorted@UTCinematicInfo@@PAUIObject@@@@QAA@XZ
+// FUNCTION: SHH360 0x826c4610 ??0TCineEventInfo@@QAA@ABU0@@Z
+// FUNCTION: SHH360 0x826c4668 ?IsPtrType@?$type_utils@PAUICutscene@@@@SA_NXZ
+// FUNCTION: SHH360 0x826c4670 ?IsInGlobalHeap@?$type_utils@PAUICutscene@@@@SA_NPBUICutscene@@@Z
+// FUNCTION: SHH360 0x826c4678 ?IsPtrType@?$type_utils@UTCineEventInfo@@@@SA_NXZ
+// FUNCTION: SHH360 0x826c4680 ?IsInGlobalHeap@?$type_utils@UTCineEventInfo@@@@SA_NABUTCineEventInfo@@@Z
+// FUNCTION: SHH360 0x826c4688 ?Begin@?$TArray@PAUICutscene@@@@QBAPBQAUICutscene@@XZ
+// FUNCTION: SHH360 0x826c4690 ?End@?$TArray@PAUICutscene@@@@QBAPBQAUICutscene@@XZ
+// FUNCTION: SHH360 0x826c49b0 ??4TCineEventInfo@@QAAAAU0@ABU0@@Z
+// FUNCTION: SHH360 0x826c4a60 ??$UninitializedCopyOpt@PAPAUICutscene@@PAPAU1@@detail@opt@@YAXPAPAUICutscene@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x826c4a88 ??$MoveOpt@PAUICutscene@@@detail@opt@@YAXPAPAUICutscene@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x826c4aa8 ??$placement_new@UTCineEventInfo@@U1@@@YAPAUTCineEventInfo@@PAXABU0@@Z
+// FUNCTION: SHH360 0x826c4b10 ?GetRTTI@ICinematicsManager@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x826c4cb0 ?IsEmpty@?$TArray@PAUIStreamedCinematicManager@@@@QBA_NXZ
+// FUNCTION: SHH360 0x826c4cd0 ?Get@?$TArraySorted@UTCinematicInfo@@PAUIObject@@@@QBA_NABQAUIObject@@AAUTCinematicInfo@@@Z
+// FUNCTION: SHH360 0x826c4eb8 ?RemoveKey@?$TArraySorted@UTCinematicInfo@@PAUIObject@@@@QAA_NABQAUIObject@@@Z
+// FUNCTION: SHH360 0x826c4f18 ?Contains@?$TArraySorted@UTCinematicInfo@@PAUIObject@@@@QBA_NABQAUIObject@@@Z
+// FUNCTION: SHH360 0x826c4f48 ??A?$TArray@UTCineEventInfo@@@@QAAAAUTCineEventInfo@@H@Z
+// FUNCTION: SHH360 0x826c4f50 ??$UninitializedCopy@PAPAUICutscene@@PAPAU1@@opt@@YAXPAPAUICutscene@@00@Z
+// FUNCTION: SHH360 0x826c5020 ??$Move@PAPAUICutscene@@PAPAU1@@opt@@YAXPAPAUICutscene@@00@Z
+// FUNCTION: SHH360 0x826c5040 ??$UninitializedCopyOpt@PAUTCineEventInfo@@PAU1@@detail@opt@@YAXPAUTCineEventInfo@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x826c5878 ??$Move@PAUTCineEventInfo@@PAU1@@opt@@YAXPAUTCineEventInfo@@00@Z
+// FUNCTION: SHH360 0x826c5ae0 ?RemoveItem@?$TArray@PAUIStreamedCinematicManager@@@@QAA_NABQAUIStreamedCinematicManager@@@Z
+// FUNCTION: SHH360 0x826c5c00 ?Reserve@?$TArray@PAUICutscene@@@@QAAXH@Z

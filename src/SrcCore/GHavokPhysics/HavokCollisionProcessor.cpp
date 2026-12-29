@@ -149,3 +149,9 @@ void hkpCollisionListener::contactProcessCallback(hkpContactProcessEvent& event)
 
 // FUNCTION: SHH 0x10f79160 ??1hkpCollisionListener@@UAE@XZ // FUNCTION: SHH360 0x829ae340
 // FUNCTION: SHH 0x10f79180 ??_EhkpCollisionListener@@UAEPAXI@Z // FUNCTION: SHH360 0x829ae358
+
+// Inline and compiler-generated functions emitted by this object.
+// FUNCTION: SHH360 0x829ae328 ?getShapeKey@hkpCdBody@@QBAIXZ
+// FUNCTION: SHH360 0x829ae330 ?getLinearVelocity@hkpMotion@@QBAABVhkVector4@@XZ
+// FUNCTION: SHH360 0x829ae338 ?getLinearVelocity@hkpRigidBody@@QBAABVhkVector4@@XZ
+// FUNCTION: SHH360 0x829ae3b0 ??0hkpCollisionListener@@QAA@XZ

@@ -103,10 +103,10 @@ void IAudio::SlayEd_Init() // FUNCTION: SHH 0x104b33e0
 
 	Init();
 
+#ifndef _XBOX
 	ILevelProperties::GetGlobalInstance()->GetSoundCategory(mSound.GetSoundBankName(), mSound.GetCueName(), m_soundCategory);
-
+#endif
 }
-
 
 void IAudio::Prop_Serialize() // FUNCTION: SHH 0x104b3420 // STUB: SHH360 0x824f0ce0
 {
@@ -357,3 +357,23 @@ template void TArray<IInstancePtr<IAudioBound> >::MoveToNewBuffer();
 template void TArray<IInstancePtr<IAudioBound> >::SetAllocLength(int);
 // FUNCTION: SHH 0x104b4d50 ??$Move@PAU?$IInstancePtr@UIAudioBound@@@@PAU1@@opt@@YAXPAU?$IInstancePtr@UIAudioBound@@@@00@Z // FUNCTION: SHH360 0x824f02a8
 template void opt::Move<IInstancePtr<IAudioBound>*, IInstancePtr<IAudioBound>*>(IInstancePtr<IAudioBound>*, IInstancePtr<IAudioBound>*, IInstancePtr<IAudioBound>*);
+
+// Inline and compiler-generated functions emitted by this object.
+// FUNCTION: SHH360 0x824ef8a8 ??1?$TScriptDefTemplate@UIAudio@@@@UAA@XZ
+// FUNCTION: SHH360 0x824efb50 ??0?$TScriptDefTemplate@UIAudio@@@@QAA@PBD0IH@Z
+// FUNCTION: SHH360 0x824efd38 ?Length@?$TArray@U?$IInstancePtr@UIAudioBound@@@@@@QBAHXZ
+// FUNCTION: SHH360 0x824efd40 ??0?$IInstancePtr@UIAudioBound@@@@QAA@PAUIAudioBound@@@Z
+// FUNCTION: SHH360 0x824efda0 ?IsPtrType@?$type_utils@U?$IInstancePtr@UIAudioBound@@@@@@SA_NXZ
+// FUNCTION: SHH360 0x824efda8 ?IsInGlobalHeap@?$type_utils@U?$IInstancePtr@UIAudioBound@@@@@@SA_NABU?$IInstancePtr@UIAudioBound@@@@@Z
+// FUNCTION: SHH360 0x824efdb0 ?Begin@?$TArray@U?$IInstancePtr@UIAudioBound@@@@@@QAAPAU?$IInstancePtr@UIAudioBound@@@@XZ
+// FUNCTION: SHH360 0x824efdb8 ?End@?$TArray@U?$IInstancePtr@UIAudioBound@@@@@@QAAPAU?$IInstancePtr@UIAudioBound@@@@XZ
+// FUNCTION: SHH360 0x824efe58 ??0?$IInstancePtr@UIAudioBound@@@@QAA@ABU0@@Z
+// FUNCTION: SHH360 0x824efe68 ?GetPtr@?$IInstancePtr@UIAudioBound@@@@QBAPAUIAudioBound@@XZ
+// FUNCTION: SHH360 0x824efe98 ??_G?$IInstancePtr@UIAudioBound@@@@QAAPAXI@Z
+// FUNCTION: SHH360 0x824efed8 ??4?$IInstancePtr@UIAudioBound@@@@QAAAAU0@ABU0@@Z
+// FUNCTION: SHH360 0x824efee8 ??$placement_new@U?$IInstancePtr@UIAudioBound@@@@U1@@@YAPAU?$IInstancePtr@UIAudioBound@@@@PAXABU0@@Z
+// FUNCTION: SHH360 0x824effc0 ??$DestroyOpt@PAU?$IInstancePtr@UIAudioBound@@@@@detail@opt@@YAXPAU?$IInstancePtr@UIAudioBound@@@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x824effc8 ??$UninitializedCopyOpt@PAU?$IInstancePtr@UIAudioBound@@@@PAU1@@detail@opt@@YAXPAU?$IInstancePtr@UIAudioBound@@@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x824efff8 ??$MoveOpt@PAU?$IInstancePtr@UIAudioBound@@@@PAU1@@detail@opt@@YAXPAU?$IInstancePtr@UIAudioBound@@@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x824f01c8 ??$Destroy@PAU?$IInstancePtr@UIAudioBound@@@@@opt@@YAXPAU?$IInstancePtr@UIAudioBound@@@@0@Z
+// FUNCTION: SHH360 0x824f01d0 ??$UninitializedCopy@PAU?$IInstancePtr@UIAudioBound@@@@PAU1@@opt@@YAXPAU?$IInstancePtr@UIAudioBound@@@@00@Z

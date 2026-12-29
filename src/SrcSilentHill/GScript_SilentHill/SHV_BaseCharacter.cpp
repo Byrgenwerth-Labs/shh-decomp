@@ -4200,13 +4200,7 @@ void char_script_BaseCharacter::Death_UpdateState() // FUNCTION: SHH 0x10ad3c60 
 
 
 
-
-
-
-
 }
-
-
 
 
 void char_script_BaseCharacter::Death_KillCharacter(bool bPlayDeathAnim) // FUNCTION: SHH 0x10ad3e20 // STUB: SHH360 0x82dd39e8
@@ -4217,13 +4211,27 @@ void char_script_BaseCharacter::Death_KillCharacter(bool bPlayDeathAnim) // FUNC
 }
 
 
-
-
-
-
 void char_script_BaseCharacter::UpdateReactionTimer() // FUNCTION: SHH 0x10ad3e60 // STUB: SHH360 0x82dd3a10
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_BaseCharacter);
+#ifdef _XBOX
+	if (IsSqCat(_sqcat_reaction, -1) && !c.IsSqCat(_sqcat_stunned, -1) && !c.IsSqCat(_sqcat_grabreact, -1)
+		&& (Target_IsSqCat(_sqcat_dodgeAttack, -1) || Target_IsSqCat(_sqcat_heavyAttack, -1) || Target_IsSqCat(_sqcat_groundAttack, -1) || (Target_IsSqCat(_sqcat_lightAttack, -1) && IsSqCat(_sqcat_block, -1))))
+	{
+		c.tTimeInReaction++;
+		c.tReactionBuffer = 60;
+	}
+	else if (c.tReactionBuffer.ticks > 0)
+	{
+		c.tTimeInReaction++;
+		c.tReactionBuffer--;
+	}
+	else
+	{
+		c.tTimeInReaction = 0;
+		c.tReactionBuffer = 0;
+	}
+#else
 	if (IsSqCat(_sqcat_reaction, -1) && !c.IsSqCat(_sqcat_stunned, -1) && !c.IsSqCat(_sqcat_grabreact, -1)
 		&& (Target_IsSqCat(_sqcat_dodgeAttack, -1) || Target_IsSqCat(_sqcat_heavyAttack, -1) || Target_IsSqCat(_sqcat_groundAttack, -1) || (Target_IsSqCat(_sqcat_lightAttack, -1) && IsSqCat(_sqcat_block, -1))))
 	{
@@ -4240,16 +4248,9 @@ void char_script_BaseCharacter::UpdateReactionTimer() // FUNCTION: SHH 0x10ad3e6
 		c.tReactionBuffer = 0;
 		c.unkC60 = 0;
 	}
-
-
-
-
-
-
+#endif
 
 }
-
-
 
 
 bool char_script_BaseCharacter::InReactionForAmountOfTime(float rTime) // FUNCTION: SHH 0x10ad3fa0 // STUB: SHH360 0x82dd3b90
@@ -4262,7 +4263,6 @@ bool char_script_BaseCharacter::InReactionForAmountOfTime(float rTime) // FUNCTI
 
 
 }
-
 
 
 float char_script_BaseCharacter::UrgencyToMagnitude(EAIMoveUrgency eUrgency) // FUNCTION: SHH 0x10ad3fe0 // FUNCTION: SHH360 0x82dd3ba8
@@ -4560,3 +4560,15 @@ template const char* scripting::TScriptStateImpl<char_script_BaseCharacter>::Get
 // FUNCTION: SHH 0x10ada690 ??_E?$TScriptStateImpl@Uchar_script_BaseCharacter@@@scripting@@UAEPAXI@Z // FUNCTION: SHH360 0x82dd4780
 template scripting::TScriptStateImpl<char_script_BaseCharacter>::TScriptStateImpl(char_script_BaseCharacter*, const char*, unsigned int, int);
 template TScriptState_interaction<char_script_BaseCharacter>::TScriptState_interaction(char_script_BaseCharacter*);
+
+// Inline and compiler-generated functions emitted by this object.
+// FUNCTION: SHH360 0x82dd0818 ?ForceStateSwitch@TCharScriptData@@QAAX_N@Z
+// FUNCTION: SHH360 0x82dd4698 ??0?$TScriptCharacterDefImpl@Uchar_script_BaseCharacter@@@scripting@@QAA@PBD@Z
+// FUNCTION: SHH360 0x82dd4740 ??1?$TScriptStateImpl@Uchar_script_BaseCharacter@@@scripting@@UAA@XZ
+// FUNCTION: SHH360 0x82dd4750 ??0?$TScriptStateImpl@Uchar_script_BaseCharacter@@@scripting@@QAA@PAUchar_script_BaseCharacter@@PBDIH@Z
+// FUNCTION: SHH360 0x82dd47c8 ?GetRTTIName@?$TScriptStateImpl@Uchar_script_BaseCharacter@@@scripting@@SAPBDXZ
+// FUNCTION: SHH360 0x82dd47d8 ?GetNumStates@TScriptCharacter@scripting@@QBAHXZ
+// FUNCTION: SHH360 0x82dd67e8 ??0?$TScriptState_interaction@Uchar_script_BaseCharacter@@@@QAA@PAUchar_script_BaseCharacter@@@Z
+// FUNCTION: SHH360 0x82dd6a08 ??1?$TScriptState_interaction@Uchar_script_BaseCharacter@@@@UAA@XZ
+// FUNCTION: SHH360 0x82dd6a98 ?GetRTTI@?$TScriptStateImpl@Uchar_script_BaseCharacter@@@scripting@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82dd6bb0 ?GetState@TScriptCharacter@scripting@@QBAPAUTScriptState@2@H@Z

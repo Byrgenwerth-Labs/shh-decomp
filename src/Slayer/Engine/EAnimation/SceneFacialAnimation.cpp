@@ -225,3 +225,22 @@ float TFacialAnimation::GetOldMaxWeight(unsigned int group) // FUNCTION: SHH 0x1
 }
 
 // FUNCTION: SHH 0x10fd2eb0 // FUNCTION: SHH360 0x82255ad0
+
+// Inline and compiler-generated functions emitted by this object.
+// FUNCTION: SHH360 0x82255278 ?MMin@@YAMMM@Z
+// FUNCTION: SHH360 0x82255288 ??$MathMin@MM@@YAMMM@Z
+// FUNCTION: SHH360 0x82255298 ?GetAEtoFAEInterp@TFacialAnimationGroup@@QAAMXZ
+// FUNCTION: SHH360 0x822552b0 ?GetOldFrame@TFacialAnimationGroup@@QAAIXZ
+// FUNCTION: SHH360 0x822552b8 ?GetFrame@TFacialAnimationGroup@@QAAIXZ
+// FUNCTION: SHH360 0x822552c0 ?GetOldInterp@TFacialAnimationGroup@@QAAMXZ
+// FUNCTION: SHH360 0x822552c8 ?GetInterp@TFacialAnimationGroup@@QAAMXZ
+// FUNCTION: SHH360 0x822552d0 ?GetOldMaxWeight@TFacialAnimationGroup@@QAAMXZ
+// FUNCTION: SHH360 0x822552d8 ?SetVisemePlaying@TFacialAnimationGroup@@QAAX_N@Z
+// FUNCTION: SHH360 0x82255b28 ??1?$TArray@UTRotTransStore@TFacialAnimationGroup@@@@UAA@XZ
+// FUNCTION: SHH360 0x82255ba0 ?OnHeapSwitch@?$TArray@UTRotTransStore@TFacialAnimationGroup@@@@UAAXXZ
+// FUNCTION: SHH360 0x82255bc0 ?OnHeapReset@?$TArray@UTRotTransStore@TFacialAnimationGroup@@@@UAAXXZ
+// FUNCTION: SHH360 0x82255cc8 ?Begin@?$TArray@UTRotTransStore@TFacialAnimationGroup@@@@QAAPAUTRotTransStore@TFacialAnimationGroup@@XZ
+// FUNCTION: SHH360 0x82255cd0 ?End@?$TArray@UTRotTransStore@TFacialAnimationGroup@@@@QAAPAUTRotTransStore@TFacialAnimationGroup@@XZ
+// FUNCTION: SHH360 0x82255ce8 ??$Destroy@PAUTRotTransStore@TFacialAnimationGroup@@@opt@@YAXPAUTRotTransStore@TFacialAnimationGroup@@0@Z
+// FUNCTION: SHH360 0x82255cf0 ?Length@?$TArray@UTRotTransStore@TFacialAnimationGroup@@@@QBAHXZ
+// FUNCTION: SHH360 0x82255cf8 ??$DestroyOpt@PAUTRotTransStore@TFacialAnimationGroup@@@detail@opt@@YAXPAUTRotTransStore@TFacialAnimationGroup@@0U?$IsPODTag@$0A@@01@@Z

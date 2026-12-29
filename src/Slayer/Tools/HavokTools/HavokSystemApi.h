@@ -603,6 +603,19 @@ private:
 	DWORD m_slot; // Win32 TLS index
 };
 
+#ifdef _XBOX
+extern __declspec(thread) hkThreadMemory* hkThreadMemory__s_threadMemoryInstance;
+
+inline hkThreadMemory* hkThreadMemory::getInstancePtr()
+{
+	return hkThreadMemory__s_threadMemoryInstance;
+}
+
+inline hkThreadMemory& hkThreadMemory::getInstance()
+{
+	return *hkThreadMemory__s_threadMemoryInstance;
+}
+#else
 extern hkThreadLocalData<hkThreadMemory*> hkThreadMemory__s_threadMemoryInstance;
 
 inline hkThreadMemory* hkThreadMemory::getInstancePtr()
@@ -615,6 +628,7 @@ inline hkThreadMemory& hkThreadMemory::getInstance()
 {
 	return *hkThreadMemory__s_threadMemoryInstance.getData();
 }
+#endif
 
 inline void hkReferencedObject::operator delete(void* p)
 {

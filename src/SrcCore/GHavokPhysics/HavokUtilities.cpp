@@ -120,3 +120,8 @@ unsigned int physics::GetLastShapeKeyFromHierarchy(const unsigned int* keys) // 
 
 // FUNCTION: SHH 0x10fa1940 ??$rtti_cast@UTCharacterProxy@physics@@@@YAPAUTCharacterProxy@physics@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x829cb3a8
 template physics::TCharacterProxy* rtti_cast<physics::TCharacterProxy>(TRTTI*);
+
+// Inline and compiler-generated functions emitted by this object.
+// FUNCTION: SHH360 0x829caf10 ?getPhantoms@hkpWorld@@QBAABV?$hkArray@PAVhkpPhantom@@@@XZ
+// FUNCTION: SHH360 0x829caf18 ?hkGetPhantom@@YAPAVhkpPhantom@@PBVhkpCollidable@@@Z
+// FUNCTION: SHH360 0x829cb2b8 ?indexOf@?$hkArray@PAVhkpPhantom@@@@QBAHABQAVhkpPhantom@@@Z

@@ -8,7 +8,7 @@ struct TScriptDef;
 struct IInstance;
 struct TAnimPreview;
 struct IEntity : public IObject /* +0x0 */ {
-	INSTANCE_DECLARE(IEntity, IObject, true) // FUNCTION: SHH 0x10334280 // FUNCTION: SHH 0x103342b0 // FUNCTION: SHH 0x103342e0 // FUNCTION: SHH 0x10334300 // STUB: SHH360 0x823fae80 // STUB: SHH360 0x823faeb8 // STUB: SHH360 0x823fabe8 // STUB: SHH360 0x823fabf8
+	INSTANCE_DECLARE(IEntity, IObject, true) // FUNCTION: SHH 0x10334280 // FUNCTION: SHH 0x103342b0 // FUNCTION: SHH 0x103342e0 // FUNCTION: SHH 0x10334300 // FUNCTION: SHH360 0x823fae80 // FUNCTION: SHH360 0x823faeb8 // FUNCTION: SHH360 0x823fabe8 // FUNCTION: SHH360 0x823fabf8
 	IEntity(); // ientity.cpp:19
 	virtual ~IEntity(); // override, ientity.cpp:24
 #ifndef _XBOX

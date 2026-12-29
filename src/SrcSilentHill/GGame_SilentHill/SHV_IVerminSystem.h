@@ -128,8 +128,10 @@ struct IBound;
 struct IVerminSystem : public IEntity /* +0x0 */ {
 	INSTANCE_DECLARE(IVerminSystem, IEntity, true) // FUNCTION: SHH 0x10ecca30 // FUNCTION: SHH 0x10ecca60 // FUNCTION: SHH 0x10eccaf0 // FUNCTION: SHH 0x10eccb20 // FUNCTION: SHH 0x10eccb40 // FUNCTION: SHH360 0x82b951f0 // FUNCTION: SHH360 0x82b95228 // FUNCTION: SHH360 0x82b952b8 // FUNCTION: SHH360 0x82b951d8 // FUNCTION: SHH360 0x82b951e8
 	struct TVerminTemplate {
+#ifndef _XBOX
 		TArray<TIDString> unk000; /* +0x000 */
 		TArray<IInstancePtr<IPointSpline> > m_dpSplines; /* +0x020 */
+#endif
 		TArray<int> m_dSplineID; /* +0x040 */
 		TArray<TSplineCR *> m_dpSplineCR; /* +0x060 */
 		unsigned int m_splineBehavior; /* +0x080 */
@@ -206,10 +208,17 @@ struct IVerminSystem : public IEntity /* +0x0 */ {
 	// [compiler-generated] IVerminSystem(const IVerminSystem&);
 	virtual ~IVerminSystem(); // override, shv_iverminsystem.cpp:1141
 	// PC editor overrides.
+#ifdef _XBOX
+	void SlayEd_Init();
+	void SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList);
+	const char* SlayEd_QueryDrawSpriteID();
+	int SlayEd_Tick(float fElapsed);
+#else
 	virtual void SlayEd_Init();
 	virtual void SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList);
 	virtual const char* SlayEd_QueryDrawSpriteID();
 	virtual int SlayEd_Tick(float fElapsed);
+#endif
 	virtual void Prop_Serialize(); // override, shv_iverminsystem.cpp:1195
 	virtual void PreCache(); // override, shv_iverminsystem.cpp:1202
 	virtual void InitInLevel(); // override, shv_iverminsystem.cpp:1213

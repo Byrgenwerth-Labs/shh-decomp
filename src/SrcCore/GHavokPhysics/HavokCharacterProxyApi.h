@@ -167,7 +167,103 @@ public: virtual void getAabbImpl(const class hkTransform&, float, class hkAabb&)
 	hkVector4 m_aabbCenter; /* +0x040 */
 	unsigned int m_enabledChildren[8]; /* +0x050 */
 };
-extern float hkConvexShapeDefaultRadius; class hkpSphereRepShape : public hkpShape { public: hkpSphereRepShape(hkpShapeType type) : hkpShape(type) {} }; class hkpConvexShape : public hkpSphereRepShape { public: virtual void castRayWithCollector(const struct hkpShapeRayCastInput&, const class hkpCdBody&, class hkpRayHitCollector&) const; hkpConvexShape(hkpShapeType type, float radius) : hkpSphereRepShape(type), m_radius(radius) {} float getRadius() const { return m_radius; } void setRadius(float radius) { m_radius = radius; } protected: float m_radius; /* +0x010 */ }; class hkpSphereShape : public hkpConvexShape { public: virtual void getAabbImpl(const class hkTransform&, float, class hkAabb&) const; virtual hkBool castRayImpl(const struct hkpShapeRayCastInput&, struct hkpShapeRayCastOutput&) const; hkpSphereShape(float radius); unsigned int m_pad16[3]; }; class hkpCapsuleShape : public hkpConvexShape { public: virtual void getAabbImpl(const class hkTransform&, float, class hkAabb&) const; virtual hkBool castRayImpl(const struct hkpShapeRayCastInput&, struct hkpShapeRayCastOutput&) const; hkpCapsuleShape(const hkVector4& vertexA, const hkVector4& vertexB, float radius); const hkVector4& getVertex(int i) const { return (&m_vertexA)[i]; } void setVertex(int i, const hkVector4& position) { (&m_vertexA)[i] = position; (&m_vertexA)[i](3) = m_radius; } protected: hkVector4 m_vertexA; hkVector4 m_vertexB; }; class hkpCylinderShape : public hkpConvexShape { public: virtual void getAabbImpl(const class hkTransform&, float, class hkAabb&) const; virtual hkBool castRayImpl(const struct hkpShapeRayCastInput&, struct hkpShapeRayCastOutput&) const; hkpCylinderShape(const hkVector4& vertexA, const hkVector4& vertexB, float cylinderRadius, float paddingRadius = hkConvexShapeDefaultRadius); float getCylinderRadius() const; void setCylinderRadius(float radius); const hkVector4& getVertex(int i) const { return (&m_vertexA)[i]; } void setVertex(int i, const hkVector4& position) { (&m_vertexA)[i] = position; } protected: float m_cylRadius; float m_cylBaseRadiusFactorForHeightFieldCollisions; hkVector4 m_vertexA; hkVector4 m_vertexB; hkVector4 m_perpendicular1; hkVector4 m_perpendicular2; };
+extern float hkConvexShapeDefaultRadius;
+
+class hkSphere;
+class hkpCdVertex;
+
+class hkpSphereRepShape : public hkpShape
+{
+public:
+#ifdef _XBOX
+protected:
+	virtual int getNumCollisionSpheresImpl() const = 0;
+	virtual const hkSphere* getCollisionSpheresImpl(hkSphere*) const = 0;
+public:
+#endif
+	hkpSphereRepShape(hkpShapeType type) : hkpShape(type) {}
+};
+
+class hkpConvexShape : public hkpSphereRepShape
+{
+public:
+#ifdef _XBOX
+	virtual void getFirstVertex(hkVector4&) const = 0;
+	virtual float getMaximumProjection(const hkVector4&) const;
+protected:
+	virtual void getSupportingVertexImpl(const hkVector4&, hkpCdVertex&) const = 0;
+	virtual void convertVertexIdsToVerticesImpl(const unsigned short*, int, hkpCdVertex*) const = 0;
+	virtual int weldContactPointImpl(unsigned short*, unsigned char&, hkVector4&, const hkTransform*, const hkpConvexShape*, const hkTransform*, hkVector4&) const;
+	virtual void getCentreImpl(hkVector4&) const;
+public:
+#endif
+	virtual void castRayWithCollector(const struct hkpShapeRayCastInput&, const class hkpCdBody&, class hkpRayHitCollector&) const; hkpConvexShape(hkpShapeType type, float radius) : hkpSphereRepShape(type), m_radius(radius) {} float getRadius() const { return m_radius; }
+	void setRadius(float radius) { m_radius = radius; }
+protected:
+	float m_radius; /* +0x010 */
+};
+
+class hkpSphereShape : public hkpConvexShape
+{
+public:
+#ifdef _XBOX
+	virtual int calcSizeForSpu(const hkpShape::CalcSizeForSpuInput&, int) const;
+	virtual void getSupportingVertexImpl(const hkVector4&, hkpCdVertex&) const;
+	virtual void convertVertexIdsToVerticesImpl(const unsigned short*, int, hkpCdVertex*) const;
+	virtual void getCentreImpl(hkVector4&) const;
+	virtual int getNumCollisionSpheresImpl() const;
+	virtual const hkSphere* getCollisionSpheresImpl(hkSphere*) const;
+	virtual void getFirstVertex(hkVector4&) const;
+	virtual void calcStatistics(hkStatisticsCollector*) const;
+#endif
+	virtual void getAabbImpl(const class hkTransform&, float, class hkAabb&) const;
+	virtual hkBool castRayImpl(const struct hkpShapeRayCastInput&, struct hkpShapeRayCastOutput&) const; hkpSphereShape(float radius); unsigned int m_pad16[3];
+};
+
+class hkpCapsuleShape : public hkpConvexShape
+{
+public:
+#ifdef _XBOX
+	virtual void getSupportingVertexImpl(const hkVector4&, hkpCdVertex&) const;
+	virtual void convertVertexIdsToVerticesImpl(const unsigned short*, int, hkpCdVertex*) const;
+	virtual void getCentreImpl(hkVector4&) const;
+	virtual int calcSizeForSpu(const hkpShape::CalcSizeForSpuInput&, int) const;
+	virtual int getNumCollisionSpheresImpl() const;
+	virtual const hkSphere* getCollisionSpheresImpl(hkSphere*) const;
+	virtual void getFirstVertex(hkVector4&) const;
+	virtual void calcStatistics(hkStatisticsCollector*) const;
+#endif
+	virtual void getAabbImpl(const class hkTransform&, float, class hkAabb&) const;
+	virtual hkBool castRayImpl(const struct hkpShapeRayCastInput&, struct hkpShapeRayCastOutput&) const; hkpCapsuleShape(const hkVector4& vertexA, const hkVector4& vertexB, float radius); const hkVector4& getVertex(int i) const { return (&m_vertexA)[i]; }
+	void setVertex(int i, const hkVector4& position) { (&m_vertexA)[i] = position; (&m_vertexA)[i](3) = m_radius; }
+protected:
+	hkVector4 m_vertexA;
+	hkVector4 m_vertexB;
+};
+
+class hkpCylinderShape : public hkpConvexShape
+{
+public:
+#ifdef _XBOX
+	virtual int calcSizeForSpu(const hkpShape::CalcSizeForSpuInput&, int) const;
+	virtual void getSupportingVertexImpl(const hkVector4&, hkpCdVertex&) const;
+	virtual void convertVertexIdsToVerticesImpl(const unsigned short*, int, hkpCdVertex*) const;
+	virtual void getCentreImpl(hkVector4&) const;
+	virtual int getNumCollisionSpheresImpl() const;
+	virtual const hkSphere* getCollisionSpheresImpl(hkSphere*) const;
+	virtual void getFirstVertex(hkVector4&) const;
+	virtual void calcStatistics(hkStatisticsCollector*) const;
+#endif
+	virtual void getAabbImpl(const class hkTransform&, float, class hkAabb&) const;
+	virtual hkBool castRayImpl(const struct hkpShapeRayCastInput&, struct hkpShapeRayCastOutput&) const; hkpCylinderShape(const hkVector4& vertexA, const hkVector4& vertexB, float cylinderRadius, float paddingRadius = hkConvexShapeDefaultRadius); float getCylinderRadius() const; void setCylinderRadius(float radius); const hkVector4& getVertex(int i) const { return (&m_vertexA)[i]; }
+	void setVertex(int i, const hkVector4& position) { (&m_vertexA)[i] = position; }
+protected:
+	float m_cylRadius; float m_cylBaseRadiusFactorForHeightFieldCollisions;
+	hkVector4 m_vertexA;
+	hkVector4 m_vertexB;
+	hkVector4 m_perpendicular1;
+	hkVector4 m_perpendicular2;
+};
 class hkpPhantom : public hkpWorldObject
 {
 public:

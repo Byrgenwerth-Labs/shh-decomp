@@ -28,10 +28,16 @@ struct IAudioFermata : public IAudio
 	virtual void DisplayDebugInfo();
 	void SetVolume(float fVolume);
 	void StopSound();
+#ifdef _XBOX
+	void SlayEd_Init();
+	void SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList);
+	void SlayEd_Link(IInstance* pInstance);
+#else
 	virtual void SlayEd_Init();
 	virtual void SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList);
 	virtual void SlayEd_Select(bool bSelected) { m_bSelected = bSelected; } // FUNCTION: SHH 0x104b6450
 	virtual void SlayEd_Link(IInstance* pInstance);
+#endif
 
 protected:
 	float m_fVelocity;

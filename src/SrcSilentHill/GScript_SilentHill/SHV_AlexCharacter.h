@@ -115,8 +115,10 @@ names.Add("Alex"); names.Add("Human"); names.Add("BaseCharacter"); names.Add("ba
 	bool bLStickRightLast;
 	ScriptTimer tSwarmAttachmentTimer;
 	GSound* sfxRadioSwitch;
+#ifndef _XBOX
 	bool unk16F0; // PC-only: cleared by InitLocals, not in the X360 build
 	bool unk16F1; // PC-only: cleared by InitLocals, not in the X360 build
+#endif
 	GSound* sfxTortureChairDrilling;
 	GSound* sfxTortureChairStanding;
 	unsigned int fxLegBlood;
@@ -173,8 +175,10 @@ names.Add("Alex"); names.Add("Human"); names.Add("BaseCharacter"); names.Add("ba
 		bGurneyIdleStartedOnce = false;
 		tSwarmAttachmentTimer = 0;
 		sfxRadioSwitch = 0;
+#ifndef _XBOX
 		unk16F0 = false;
 		unk16F1 = false;
+#endif
 		sfxTortureChairDrilling = 0;
 		sfxTortureChairStanding = 0;
 	}

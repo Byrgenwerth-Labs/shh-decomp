@@ -2092,9 +2092,6 @@ void char_script_Alex::Melee_OfferDefenses() // FUNCTION: SHH 0x108ca090 // FUNC
 
 
 
-
-
-
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x108cbf10 ??0TScriptState@scripting@@QAE@PBDIH@Z // FUNCTION: SHH360 0x82c65730
 // FUNCTION: SHH 0x108cbfe0 ??_ETScriptState@scripting@@UAEPAXI@Z // FUNCTION: SHH360 0x82c66ae0
@@ -2222,9 +2219,6 @@ template void TScriptState_stalk<char_script_Alex>::ExecuteMoves(float);
 
 
 // FUNCTION: SHH 0x108d41c0 ??0ScriptTimer@@QAE@H@Z
-
-
-
 
 
 // X360 home scriptcharacter.h:515. char_script_BaseCharacter::InitLocals calls it out of line; the PC map gives its copy to this object.
@@ -2405,8 +2399,12 @@ inline void char_script_BaseCharacter::InitLocals() // FUNCTION: SHH 0x108d07d0 
 	bCharacterIsNightmare = false;
 	bJumpInAir = false;
 	bVulnerable = false;
+#ifdef _XBOX
+	tReactionBuffer = 60;
+#else
 	tReactionBuffer = 0;
 	unkC60 = 60;
+#endif
 	nLastCameraPath = -1;
 	nLastCameraID = -1;
 	bReadyToUseIMS = false;
@@ -2692,7 +2690,9 @@ void char_script_Human::InitLocals() // FUNCTION: SHH 0x108d2830 // STUB: SHH360
 	bSawHeavySoundOn = false;
 	bHumanCharIsCurtis = false;
 	tSawSoundFXTimer = 0;
+#ifndef _XBOX
 	unk12C4 = 0;
+#endif
 	iSawMotorFXTimer = 0;
 	rSawMotorStamina = 100.0f;
 	rHumanGrapplePowerPool = 0.0f;
@@ -2807,3 +2807,54 @@ template bool TScriptState_stalk<char_script_Alex>::ScoreControl();
 template bool TScriptState_precision<char_script_Alex>::ScoreControl();
 // FUNCTION: SHH 0x108cc8b0 ?SetAnim@?$TScriptState_stalk@Uchar_script_Alex@@@@UAEXXZ // STUB: SHH360 0x82c6a5d8
 template void TScriptState_stalk<char_script_Alex>::SetAnim();
+
+// Inline and compiler-generated functions emitted by this object.
+// FUNCTION: SHH360 0x82c65718 ??0TDualFloatMessage@@QAA@HMM@Z
+// FUNCTION: SHH360 0x82c65750 ?GetRTTIName@TScriptState@scripting@@SAPBDXZ
+// FUNCTION: SHH360 0x82c657b0 ??1TScriptState@scripting@@UAA@XZ
+// FUNCTION: SHH360 0x82c657c0 ??0TScrWatch@@QAA@HW4TVarType@0@HPAD@Z
+// FUNCTION: SHH360 0x82c657d8 ??0TNavCamMessage@@QAA@XZ
+// FUNCTION: SHH360 0x82c65820 ??0TBoolMessage@@QAA@H_N@Z
+// FUNCTION: SHH360 0x82c65838 ??0TFloatMessage@@QAA@HM@Z
+// FUNCTION: SHH360 0x82c66530 ?GetRTTIName@char_script_Sepulcher@@SAPBDXZ
+// FUNCTION: SHH360 0x82c66628 ??0?$TScriptCharacterDefImpl@Uchar_script_Alex@@@scripting@@QAA@PBD@Z
+// FUNCTION: SHH360 0x82c66668 ??0ScriptTimer@@QAA@XZ
+// FUNCTION: SHH360 0x82c66840 ??0RecordPlayerVariables@@QAA@XZ
+// FUNCTION: SHH360 0x82c66858 ??0HumanInventoryVariables@@QAA@XZ
+// FUNCTION: SHH360 0x82c66860 ??0TFlashLightDefaults@char_script_Alex@@QAA@XZ
+// FUNCTION: SHH360 0x82c66890 ??1TFlashLightDefaults@char_script_Alex@@QAA@XZ
+// FUNCTION: SHH360 0x82c66898 ??1?$TScriptStateImpl@Uchar_script_Alex@@@scripting@@UAA@XZ
+// FUNCTION: SHH360 0x82c668a8 ??0?$TScriptStateImpl@Uchar_script_Alex@@@scripting@@QAA@PAUchar_script_Alex@@PBDIH@Z
+// FUNCTION: SHH360 0x82c66920 ?GetRTTIName@?$TScriptStateImpl@Uchar_script_Alex@@@scripting@@SAPBDXZ
+// FUNCTION: SHH360 0x82c66930 ?IsPtrType@?$type_utils@UTScrWatch@@@@SA_NXZ
+// FUNCTION: SHH360 0x82c66938 ?IsInGlobalHeap@?$type_utils@UTScrWatch@@@@SA_NABUTScrWatch@@@Z
+// FUNCTION: SHH360 0x82c66968 ??$placement_new@UTScrWatch@@U1@@@YAPAUTScrWatch@@PAXABU0@@Z
+// FUNCTION: SHH360 0x82c669a0 ?GetRTTI@TScriptState@scripting@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82c66b28 ??0TVectorMessage@@QAA@HABUTVector@@@Z
+// FUNCTION: SHH360 0x82c67398 ??0HeadTrackingVariables@@QAA@XZ
+// FUNCTION: SHH360 0x82c67850 ?GetRTTI@char_script_Sepulcher@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82c67888 ??0?$TScriptState_wade_nav@Uchar_script_Alex@@@@QAA@PAUchar_script_Alex@@@Z
+// FUNCTION: SHH360 0x82c67930 ??1?$TScriptState_wade_nav@Uchar_script_Alex@@@@UAA@XZ
+// FUNCTION: SHH360 0x82c67978 ??0?$TScriptState_lookat@Uchar_script_Alex@@@@QAA@PAUchar_script_Alex@@@Z
+// FUNCTION: SHH360 0x82c67ab0 ??1?$TScriptState_lookat@Uchar_script_Alex@@@@UAA@XZ
+// FUNCTION: SHH360 0x82c67ac0 ??0?$TScriptState_stalk@Uchar_script_Alex@@@@QAA@PAUchar_script_Alex@@@Z
+// FUNCTION: SHH360 0x82c67af0 ?Item_IsTempInHand@char_script_Human@@QAA_NXZ
+// FUNCTION: SHH360 0x82c67e90 ??1?$TScriptState_stalk@Uchar_script_Alex@@@@UAA@XZ
+// FUNCTION: SHH360 0x82c67ea0 ??0?$TScriptState_precision@Uchar_script_Alex@@@@QAA@PAUchar_script_Alex@@@Z
+// FUNCTION: SHH360 0x82c67ed0 ?Precision_Enter@HumanInventoryVariables@@QAAXXZ
+// FUNCTION: SHH360 0x82c67ef8 ?Precision_Exit@HumanInventoryVariables@@QAAXXZ
+// FUNCTION: SHH360 0x82c68198 ??1?$TScriptState_precision@Uchar_script_Alex@@@@UAA@XZ
+// FUNCTION: SHH360 0x82c681a8 ??0?$TScriptState_investigation@Uchar_script_Alex@@@@QAA@PAUchar_script_Alex@@@Z
+// FUNCTION: SHH360 0x82c68320 ??1?$TScriptState_investigation@Uchar_script_Alex@@@@UAA@XZ
+// FUNCTION: SHH360 0x82c68570 ?GetRTTI@?$TScriptStateImpl@Uchar_script_Alex@@@scripting@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82c686e0 ??$UninitializedCopyOpt@PAUTScrWatch@@PAU1@@detail@opt@@YAXPAUTScrWatch@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82c68728 ??$MoveOpt@PAUTScrWatch@@PAU1@@detail@opt@@YAXPAUTScrWatch@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82c6b7b8 ??$UninitializedCopy@PAUTScrWatch@@PAU1@@opt@@YAXPAUTScrWatch@@00@Z
+// FUNCTION: SHH360 0x82c6b808 ??$Move@PAUTScrWatch@@PAU1@@opt@@YAXPAUTScrWatch@@00@Z
+// FUNCTION: SHH360 0x82c6ba08 ?ResetGrabData@HumanInventoryVariables@@QAAXXZ
+// FUNCTION: SHH360 0x82c6bb40 ?ResetEquipData@HumanInventoryVariables@@QAAXXZ
+// FUNCTION: SHH360 0x82c6c438 ?GetRTTIName@char_script_Alex@@SAPBDXZ
+// FUNCTION: SHH360 0x82c6c468 ?GetRTTI@char_script_Alex@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82c6e8e8 ?Internal_AddWatch@TScrWatch@@SAXHPAXAAHPADAAU?$TArray@UTScrWatch@@@@@Z
+// FUNCTION: SHH360 0x82c6e930 ?Internal_AddWatch@TScrWatch@@SAXHPAXAAMPADAAU?$TArray@UTScrWatch@@@@@Z
+// FUNCTION: SHH360 0x82c6e978 ?Internal_AddWatch@TScrWatch@@SAXHPAXAAUScriptTimer@@PADAAU?$TArray@UTScrWatch@@@@@Z

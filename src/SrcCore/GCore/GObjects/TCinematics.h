@@ -17,15 +17,15 @@ struct TMatrix4;
 struct TMatrix4x4;
 struct TCine_Event;
 
-// FUNCTION: SHH 0x10345fe0 // STUB: SHH360 0x824045b0
-// FUNCTION: SHH 0x10346000 // STUB: SHH360 0x824045b8
+// FUNCTION: SHH 0x10345fe0 // FUNCTION: SHH360 0x824045b0
+// FUNCTION: SHH 0x10346000 // FUNCTION: SHH360 0x824045b8
 struct TCinematicList : public TArray<TCinematic *>
 {
 };
 
 struct TCinematics : public TRefLinkBase
 {
-	TCinematics() { m_nCurrentCinematic = 0; m_bPositionLocked = false; m_bOrientationLocked = false; } // FUNCTION: SHH 0x10345e60 // STUB: SHH360 0x82405e90
+	TCinematics() { m_nCurrentCinematic = 0; m_bPositionLocked = false; m_bOrientationLocked = false; } // FUNCTION: SHH 0x10345e60 // FUNCTION: SHH360 0x82405e90
 	TCinematics(const TCinematics&);
 	~TCinematics();
 	void Init(IObject* pObject);

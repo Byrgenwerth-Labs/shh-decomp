@@ -73,7 +73,9 @@ struct char_script_Human : public char_script_BaseCharacter
 	bool bSawHeavySoundOn;
 	bool bHumanCharIsCurtis;
 	ScriptTimer tSawSoundFXTimer;
+#ifndef _XBOX
 	ScriptTimer unk12C4; // The PC constructor initializes an additional timer here.
+#endif
 	int iSawMotorFXTimer;
 	float rSawMotorStamina;
 	float rHumanGrapplePowerPool;

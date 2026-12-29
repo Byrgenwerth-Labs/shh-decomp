@@ -319,7 +319,7 @@ public: friend struct TGO;
 	TArray<IInstancePtr<IObject> >& Hier_GetChildren() { return m_dChildren; } // iobject.h:500
 	const TArray<IInstancePtr<IObject> >& Hier_GetChildren() const;
 	bool Hier_HasChildren() const;
-	bool Hier_IsChild(IObject* pInstance) const { return pInstance && m_dChildren.Contains(pInstance); } // iobject.h:503 // FUNCTION: SHH 0x103460a0 // STUB: SHH360 0x82402120
+	bool Hier_IsChild(IObject* pInstance) const { return pInstance && m_dChildren.Contains(pInstance); } // iobject.h:503 // FUNCTION: SHH 0x103460a0 // FUNCTION: SHH360 0x82402120
 	void Hier_SetParent(IObject* pParent); // iobject.cpp:2512
 	void Hier_Reorder(IObject* pObject, IObject* pAfter); // iobject.cpp:2527
 	void Hier_ReorderLast(IObject* pObject); // iobject.cpp:2533

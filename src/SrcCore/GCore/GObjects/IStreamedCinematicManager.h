@@ -111,7 +111,11 @@ struct IStreamedCinematicManager : public IEntity
 	void FreeAnims();
 	virtual void CleanData();
 	virtual void Prop_Serialize();
+#ifdef _XBOX
+	void SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList);
+#else
 	virtual void SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList);
+#endif
 	virtual void Tick(const TGTickParams& params);
 	void CinObjects_SetShot(int shotIndex);
 	void CinObjects_Elapse(float& startFrameShotElapsed, float thisFrameElapsed, float thisTickOnly);

@@ -558,7 +558,14 @@ SCRIPT_SEQUENCE_INIT(seq_R4_ElectricFence_Front) // FUNCTION: SHH 0x10ba4300 // 
 
 SCRIPT_SEQUENCE_EVENTS(seq_R4_ElectricFence_Front) // FUNCTION: SHH 0x10ba4350 // FUNCTION: SHH360 0x82e71b88
 	SCRIPT_SEQUENCE_EVENT(seq_R4_ElectricFence_Front, char_script_Human, TDummyCondition condition, ) // FUNCTION: SHH 0x10ba4710 // FUNCTION: SHH360 0x82e6fb40
-	SCRIPT_SEQUENCE_EVENT(seq_R4_ElectricFence_Front, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Enter), if ((c.unk12C4 < 7.0f)) { c.BlendFromCommittedState(-1, -1); } else { c.unk12C4 = 0; } if (c.Item_IsWeaponInHand(6, -1)) { c.SoundPlay(c.sfxSawStall, 1.0f); } c.bDoNotSetDeathAnimation = true; if (c.AI_GetTargetCharClass() == 14) { c.Phys_EnableMomentumDistance(true, false, 7, 3.0f, 1.0f); } c.bGetUp_InputInvalid = false; c.rGetUp_AnimSpeed = c.Anim_GetSpeed(0); c.SnapFriction();) // FUNCTION: SHH 0x10ba4730 // STUB: SHH360 0x82e6fb48
+#ifdef _XBOX
+	SCRIPT_SEQUENCE_EVENT(seq_R4_ElectricFence_Front, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Enter),
+		if (c.Item_IsWeaponInHand(6, -1)) { c.SoundPlay(c.sfxSawStall, 1.0f); } c.bDoNotSetDeathAnimation = true; if (c.AI_GetTargetCharClass() == 14) { c.Phys_EnableMomentumDistance(true, false, 7, 3.0f, 1.0f); } c.bGetUp_InputInvalid = false; c.rGetUp_AnimSpeed = c.Anim_GetSpeed(0); c.SnapFriction();)
+#else
+	SCRIPT_SEQUENCE_EVENT(seq_R4_ElectricFence_Front, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Enter),
+		if ((c.unk12C4 < 7.0f)) { c.BlendFromCommittedState(-1, -1); } else { c.unk12C4 = 0; }
+		if (c.Item_IsWeaponInHand(6, -1)) { c.SoundPlay(c.sfxSawStall, 1.0f); } c.bDoNotSetDeathAnimation = true; if (c.AI_GetTargetCharClass() == 14) { c.Phys_EnableMomentumDistance(true, false, 7, 3.0f, 1.0f); } c.bGetUp_InputInvalid = false; c.rGetUp_AnimSpeed = c.Anim_GetSpeed(0); c.SnapFriction();) // FUNCTION: SHH 0x10ba4730 // STUB: SHH360 0x82e6fb48
+#endif
 
 
 
@@ -617,3 +624,16 @@ SCRIPT_SEQUENCE_EVENTS(seq_R4_ElectricFence_Front) // FUNCTION: SHH 0x10ba4350 /
 SCRIPT_SEQUENCE_TICK(seq_R4_ElectricFence_Front, char_script_Human) // FUNCTION: SHH 0x10ba4c70 // FUNCTION: SHH360 0x82e70018
 
 SCRIPT_SEQUENCE_INSTANCE(seq_R4_ElectricFence_Front)
+
+// Inline and compiler-generated functions emitted by this object.
+// FUNCTION: SHH360 0x82e71ef8 ??1seq_R4_Hit_High_Front@seq_R4_Hit_High_Front_namespace@@QAA@XZ
+// FUNCTION: SHH360 0x82e71fb0 ??1seq_R4_Hit_High_Back@seq_R4_Hit_High_Back_namespace@@QAA@XZ
+// FUNCTION: SHH360 0x82e72068 ??1seq_R4_Hit_Mid_Front@seq_R4_Hit_Mid_Front_namespace@@QAA@XZ
+// FUNCTION: SHH360 0x82e72120 ??1seq_R4_Hit_Low_Front@seq_R4_Hit_Low_Front_namespace@@QAA@XZ
+// FUNCTION: SHH360 0x82e721d8 ??1seq_R4_Hit_Low_Back@seq_R4_Hit_Low_Back_namespace@@QAA@XZ
+// FUNCTION: SHH360 0x82e72290 ??1seq_R4_Hit_Low_Left@seq_R4_Hit_Low_Left_namespace@@QAA@XZ
+// FUNCTION: SHH360 0x82e72348 ??1seq_R4_Hit_Low_Right@seq_R4_Hit_Low_Right_namespace@@QAA@XZ
+// FUNCTION: SHH360 0x82e72400 ??1seq_Death@seq_Death_namespace@@QAA@XZ
+// FUNCTION: SHH360 0x82e724b8 ??1seq_Death_FlopFront@seq_Death_FlopFront_namespace@@QAA@XZ
+// FUNCTION: SHH360 0x82e72570 ??1seq_Death_FlopBack@seq_Death_FlopBack_namespace@@QAA@XZ
+// FUNCTION: SHH360 0x82e72628 ??1seq_R4_ElectricFence_Front@seq_R4_ElectricFence_Front_namespace@@QAA@XZ

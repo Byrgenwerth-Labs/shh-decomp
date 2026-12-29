@@ -80,3 +80,13 @@ void THavokIKCCD::Update(float Elapsed) // FUNCTION: SHH 0x10f8d460 // FUNCTION:
 // FUNCTION: SHH 0x10f8d7b0 ??$hkDeallocateStack@UIkConstraint@hkaCcdIkSolver@@@@YAXPAUIkConstraint@hkaCcdIkSolver@@@Z // STUB: SHH360 0x829bc3f0
 // FUNCTION: SHH 0x10f8d800 ?reserve@?$hkArray@UIkConstraint@hkaCcdIkSolver@@@@QAEXH@Z // FUNCTION: SHH360 0x829bc4b0
 // FUNCTION: SHH 0x10f8d880 ?releaseMemory@?$hkArray@UIkConstraint@hkaCcdIkSolver@@@@IAEXXZ // STUB: SHH360 0x829bc4e0
+
+// Inline and compiler-generated functions emitted by this object.
+// FUNCTION: SHH360 0x829bc2a8 ??0TAnimationCallback@TAnimationAPI@@QAA@PAX@Z
+// FUNCTION: SHH360 0x829bc2c8 ??1TAnimationCallback@TAnimationAPI@@UAA@XZ
+// FUNCTION: SHH360 0x829bc340 ?setGain@hkaCcdIkSolver@@QAAXM@Z
+// FUNCTION: SHH360 0x829bc348 ??0TCcdIKData@HavokAnimationAPI@@QAA@XZ
+// FUNCTION: SHH360 0x829bc380 ??0?$hkArray@UIkConstraint@hkaCcdIkSolver@@@@QAA@XZ
+// FUNCTION: SHH360 0x829bc398 ??A?$hkArray@UIkConstraint@hkaCcdIkSolver@@@@QAAAAUIkConstraint@hkaCcdIkSolver@@H@Z
+// FUNCTION: SHH360 0x829bc428 ?getCapacity@?$hkArray@UIkConstraint@hkaCcdIkSolver@@@@QBAHXZ
+// FUNCTION: SHH360 0x829bc540 ?setSize@?$hkArray@UIkConstraint@hkaCcdIkSolver@@@@QAAXH@Z

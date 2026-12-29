@@ -26,7 +26,7 @@ struct TDialogueTreeVariableListener
 {
 	// vfptr /* +0x000 */, 1-slot vtable
 	static const char* XML_GetName() { return "VariableListener"; }
-	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x10d46a90 // STUB: SHH360 0x82a8fed8
+	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x10d46a90 // FUNCTION: SHH360 0x82a8fed8
 	TDialogueTreeVariableListener(); // shv_dialoguetreesystem.cpp:148
 	~TDialogueTreeVariableListener(); // shv_dialoguetreesystem.cpp:153
 	void XML_Serialize(TXMLPropertyFormatter& f); // shv_dialoguetreesystem.cpp:158
@@ -43,12 +43,12 @@ struct TDialogueTreeConversation
 {
 	// vfptr /* +0x000 */, 1-slot vtable
 	static const char* XML_GetName() { return "Conversation"; }
-	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x10d46ad0 // STUB: SHH360 0x82a90058
+	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x10d46ad0 // FUNCTION: SHH360 0x82a90058
 	TDialogueTreeConversation(); // shv_dialoguetreesystem.cpp:249
 	~TDialogueTreeConversation(); // shv_dialoguetreesystem.cpp:254
 	void XML_Serialize(TXMLPropertyFormatter& f); // shv_dialoguetreesystem.cpp:259
 	void SerializePersistentData(TArchive& archive); // shv_dialoguetreesystem.cpp:269
-	TIDString GetConversationName() const { return m_conversationName; } // FUNCTION: SHH 0x10d46cb0 // STUB: SHH360 0x82a87aa8
+	TIDString GetConversationName() const { return m_conversationName; } // FUNCTION: SHH 0x10d46cb0 // FUNCTION: SHH360 0x82a87aa8
 	void Play(); // shv_dialoguetreesystem.cpp:274
 	void End(); // shv_dialoguetreesystem.cpp:293
 	void Abort(); // shv_dialoguetreesystem.cpp:309
@@ -68,7 +68,7 @@ struct TDialogueTreeResponse
 {
 	// vfptr /* +0x000 */, 1-slot vtable
 	static const char* XML_GetName() { return "Response"; }
-	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x10d46ab0 // STUB: SHH360 0x82a8ffa8
+	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x10d46ab0 // FUNCTION: SHH360 0x82a8ffa8
 	TDialogueTreeResponse(); // shv_dialoguetreesystem.cpp:197
 	~TDialogueTreeResponse(); // shv_dialoguetreesystem.cpp:202
 	void XML_Serialize(TXMLPropertyFormatter& f); // shv_dialoguetreesystem.cpp:207
@@ -78,8 +78,8 @@ struct TDialogueTreeResponse
 	void Unghost() { m_bGhosted = false; }
 	bool IsGhosted() const { return m_bGhosted; }
 	bool IsExitResponse() const { return m_bIsExitResponse; }
-	TIDString GetResponseName() const { return m_responseName; } // FUNCTION: SHH 0x10d46c10 // STUB: SHH360 0x82a87b08
-	TIDString GetTextTag() const { return m_textTag; } // FUNCTION: SHH 0x10d46ba0 // STUB: SHH360 0x82a87b28
+	TIDString GetResponseName() const { return m_responseName; } // FUNCTION: SHH 0x10d46c10 // FUNCTION: SHH360 0x82a87b08
+	TIDString GetTextTag() const { return m_textTag; } // FUNCTION: SHH 0x10d46ba0 // FUNCTION: SHH360 0x82a87b28
 	TDialogueTreeCommand GetCommand() const { return m_eCommand; }
 	int GetButton() const; // shv_dialoguetreesystem.cpp:233
 private:
@@ -95,7 +95,7 @@ struct TDialogueTreeTopic
 {
 	// vfptr /* +0x000 */, 2-slot vtable
 	static const char* XML_GetName() { return "Topic"; }
-	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x10d46b40 // STUB: SHH360 0x82a900e8
+	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x10d46b40 // FUNCTION: SHH360 0x82a900e8
 	TDialogueTreeTopic(); // shv_dialoguetreesystem.cpp:343
 	virtual ~TDialogueTreeTopic(); // vtbl slot 1, shv_dialoguetreesystem.cpp:351
 	void XML_Serialize(TXMLPropertyFormatter& f); // shv_dialoguetreesystem.cpp:356
@@ -103,7 +103,7 @@ struct TDialogueTreeTopic
 	void Activate(); // shv_dialoguetreesystem.cpp:371
 	void Deactivate(); // shv_dialoguetreesystem.cpp:389
 	void GetResponseList(TArray<TDialogueTreeResponse *>& dResponseList) const { dResponseList = m_dResponseList; } // shv_dialoguetreesystem.h:167
-	TIDString GetTopicName() const { return m_topicName; } // FUNCTION: SHH 0x10d46c60 // STUB: SHH360 0x82a87b60
+	TIDString GetTopicName() const { return m_topicName; } // FUNCTION: SHH 0x10d46c60 // FUNCTION: SHH360 0x82a87b60
 	TIDString GetDescriptionTag() const { return m_descriptionTag; }
 	bool ScanTopicInput(); // shv_dialoguetreesystem.cpp:460
 	bool HasAvailableResponse() const; // shv_dialoguetreesystem.cpp:491
@@ -149,8 +149,8 @@ struct TDialogueTreeData
 	bool ScanTreeInput(); // shv_dialoguetreesystem.cpp:792
 	bool IsDisabled() const; // shv_dialoguetreesystem.cpp:609
 	bool IsRefusalPlaying() const; // shv_dialoguetreesystem.cpp:641
-	TIDString GetTreeName() const { return m_treeName; } // FUNCTION: SHH 0x10d46eb0 // STUB: SHH360 0x82a87c70
-	TIDString GetInvitationTextTag() const { return m_invitationTextTag; } // FUNCTION: SHH 0x10d46e60 // STUB: SHH360 0x82a87c90
+	TIDString GetTreeName() const { return m_treeName; } // FUNCTION: SHH 0x10d46eb0 // FUNCTION: SHH360 0x82a87c70
+	TIDString GetInvitationTextTag() const { return m_invitationTextTag; } // FUNCTION: SHH 0x10d46e60 // FUNCTION: SHH360 0x82a87c90
 	TDialogueTreeTopic* GetTopic(TIDString) const; // shv_dialoguetreesystem.cpp:805
 	TDialogueTreeTopic* GetActiveTopic() const { return m_pActiveTopic; }
 	TDialogueTreeConversation* GetConversation(TIDString) const; // shv_dialoguetreesystem.cpp:816
@@ -183,7 +183,7 @@ private:
 
 struct IDialogueTree : public IEntity
 {
-	INSTANCE_DECLARE(IDialogueTree, IEntity, true) // FUNCTION: SHH 0x10d46d00 // FUNCTION: SHH 0x10d46d30 // FUNCTION: SHH 0x10d46dc0 // FUNCTION: SHH 0x10d46df0 // FUNCTION: SHH 0x10d46e10 // STUB: SHH360 0x82a8bc60 // STUB: SHH360 0x82a8bc98 // STUB: SHH360 0x82a8bd28 // STUB: SHH360 0x82a8bc48 // STUB: SHH360 0x82a8bc58
+	INSTANCE_DECLARE(IDialogueTree, IEntity, true) // FUNCTION: SHH 0x10d46d00 // FUNCTION: SHH 0x10d46d30 // FUNCTION: SHH 0x10d46dc0 // FUNCTION: SHH 0x10d46df0 // FUNCTION: SHH 0x10d46e10 // FUNCTION: SHH360 0x82a8bc60 // FUNCTION: SHH360 0x82a8bc98 // FUNCTION: SHH360 0x82a8bd28 // FUNCTION: SHH360 0x82a8bc48 // FUNCTION: SHH360 0x82a8bc58
 	IDialogueTree(); // shv_dialoguetreesystem.cpp:853
 	virtual ~IDialogueTree(); // override, shv_dialoguetreesystem.cpp:858
 	virtual void Object_Remove(); // override, shv_dialoguetreesystem.cpp:863
@@ -213,7 +213,7 @@ private:
 
 struct IDialogueTreePoint : public IPoint
 {
-	INSTANCE_DECLARE(IDialogueTreePoint, IPoint, true) // FUNCTION: SHH 0x10d46f00 // FUNCTION: SHH 0x10d46f30 // FUNCTION: SHH 0x10d46fd0 // FUNCTION: SHH 0x10d47000 // FUNCTION: SHH 0x10d47020 // STUB: SHH360 0x82a8be48 // STUB: SHH360 0x82a8be80 // STUB: SHH360 0x82a8bf10 // STUB: SHH360 0x82a8be30 // STUB: SHH360 0x82a8be40
+	INSTANCE_DECLARE(IDialogueTreePoint, IPoint, true) // FUNCTION: SHH 0x10d46f00 // FUNCTION: SHH 0x10d46f30 // FUNCTION: SHH 0x10d46fd0 // FUNCTION: SHH 0x10d47000 // FUNCTION: SHH 0x10d47020 // FUNCTION: SHH360 0x82a8be48 // FUNCTION: SHH360 0x82a8be80 // FUNCTION: SHH360 0x82a8bf10 // FUNCTION: SHH360 0x82a8be30 // FUNCTION: SHH360 0x82a8be40
 	IDialogueTreePoint(); // shv_dialoguetreesystem.cpp:1067
 	virtual ~IDialogueTreePoint(); // override, shv_dialoguetreesystem.cpp:1072
 	virtual void Prop_Serialize(); // override, shv_dialoguetreesystem.cpp:1077
@@ -227,7 +227,7 @@ private:
 struct IDialogueTreeManager : public IEntity
 {
 	static IDialogueTreeManager* Instance() { return m_spInstance; }
-	INSTANCE_DECLARE(IDialogueTreeManager, IEntity, false) // FUNCTION: SHH 0x10d47070 // FUNCTION: SHH 0x10d470a0 // FUNCTION: SHH 0x10d47130 // FUNCTION: SHH 0x10d47160 // FUNCTION: SHH 0x10d47180 // STUB: SHH360 0x82a905c8 // STUB: SHH360 0x82a90600 // STUB: SHH360 0x82a90690 // STUB: SHH360 0x82a905b0 // STUB: SHH360 0x82a905c0
+	INSTANCE_DECLARE(IDialogueTreeManager, IEntity, false) // FUNCTION: SHH 0x10d47070 // FUNCTION: SHH 0x10d470a0 // FUNCTION: SHH 0x10d47130 // FUNCTION: SHH 0x10d47160 // FUNCTION: SHH 0x10d47180 // FUNCTION: SHH360 0x82a905c8 // FUNCTION: SHH360 0x82a90600 // FUNCTION: SHH360 0x82a90690 // FUNCTION: SHH360 0x82a905b0 // FUNCTION: SHH360 0x82a905c0
 	IDialogueTreeManager(); // shv_dialoguetreesystem.cpp:1106
 	virtual ~IDialogueTreeManager(); // override, shv_dialoguetreesystem.cpp:1112
 	virtual bool Init(); // override, shv_dialoguetreesystem.cpp:1117
@@ -263,9 +263,9 @@ private:
 struct TDialogueTreeTrigger : public TRTTI
 {
 	TDialogueTreeTrigger(); // shv_dialoguetreesystem.cpp:1439
-	virtual ~TDialogueTreeTrigger() {} // FUNCTION: SHH 0x10d47280 // STUB: SHH360 0x82a87cf0
+	virtual ~TDialogueTreeTrigger() {} // FUNCTION: SHH 0x10d47280 // FUNCTION: SHH360 0x82a87cf0
 	static const char* XML_GetName() { return "DoNotUse"; }
-	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x10d471d0 // STUB: SHH360 0x82a87d48
+	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x10d471d0 // FUNCTION: SHH360 0x82a87d48
 	virtual void XML_Serialize(TXMLPropertyFormatter& f); // vtbl slot 6, shv_dialoguetreesystem.cpp:1444
 	virtual void Trigger() = 0; // vtbl slot 7
 	TIDString GetTriggerName() const;
@@ -277,8 +277,8 @@ struct TDialogueTreeTriggerStartConversation : public TDialogueTreeTrigger
 {
 	TDialogueTreeTriggerStartConversation(); // shv_dialoguetreesystem.cpp:1452
 	static const char* XML_GetName() { return "StartConversationTrigger"; }
-	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x10d472f0 // STUB: SHH360 0x82a88560
-	RTTI_DECLARE(TDialogueTreeTriggerStartConversation, TDialogueTreeTrigger) // FUNCTION: SHH 0x10d47310 // FUNCTION: SHH 0x10d47340 // FUNCTION: SHH 0x10d473e0 // FUNCTION: SHH 0x10d47410 // STUB: SHH360 0x82a8a7f0 // STUB: SHH360 0x82a8a828 // STUB: SHH360 0x82a8a8c0 // STUB: SHH360 0x82a88580
+	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x10d472f0 // FUNCTION: SHH360 0x82a88560
+	RTTI_DECLARE(TDialogueTreeTriggerStartConversation, TDialogueTreeTrigger) // FUNCTION: SHH 0x10d47310 // FUNCTION: SHH 0x10d47340 // FUNCTION: SHH 0x10d473e0 // FUNCTION: SHH 0x10d47410 // FUNCTION: SHH360 0x82a8a7f0 // FUNCTION: SHH360 0x82a8a828 // FUNCTION: SHH360 0x82a8a8c0 // FUNCTION: SHH360 0x82a88580
 	virtual void XML_Serialize(TXMLPropertyFormatter& f); // override, shv_dialoguetreesystem.cpp:1457
 	virtual void Trigger(); // override, shv_dialoguetreesystem.cpp:1462
 private:
@@ -289,11 +289,11 @@ struct TDialogueTreeTriggerChangeTopic : public TDialogueTreeTrigger
 {
 	TDialogueTreeTriggerChangeTopic(); // shv_dialoguetreesystem.cpp:1470
 	static const char* XML_GetName() { return "ChangeTopicTrigger"; }
-	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x10d474e0 // STUB: SHH360 0x82a88638
-	RTTI_DECLARE(TDialogueTreeTriggerChangeTopic, TDialogueTreeTrigger) // FUNCTION: SHH 0x10d47500 // FUNCTION: SHH 0x10d47530 // FUNCTION: SHH 0x10d475d0 // FUNCTION: SHH 0x10d47600 // STUB: SHH360 0x82a8a930 // STUB: SHH360 0x82a8a968 // STUB: SHH360 0x82a8aa00 // STUB: SHH360 0x82a88648
+	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x10d474e0 // FUNCTION: SHH360 0x82a88638
+	RTTI_DECLARE(TDialogueTreeTriggerChangeTopic, TDialogueTreeTrigger) // FUNCTION: SHH 0x10d47500 // FUNCTION: SHH 0x10d47530 // FUNCTION: SHH 0x10d475d0 // FUNCTION: SHH 0x10d47600 // FUNCTION: SHH360 0x82a8a930 // FUNCTION: SHH360 0x82a8a968 // FUNCTION: SHH360 0x82a8aa00 // FUNCTION: SHH360 0x82a88648
 	virtual void XML_Serialize(TXMLPropertyFormatter& f); // override, shv_dialoguetreesystem.cpp:1475
 	virtual void Trigger(); // override, shv_dialoguetreesystem.cpp:1480
-	TIDString GetTargetTopicName() const { return m_targetTopicName; } // FUNCTION: SHH 0x10d46af0 // STUB: SHH360 0x82a87df8
+	TIDString GetTargetTopicName() const { return m_targetTopicName; } // FUNCTION: SHH 0x10d46af0 // FUNCTION: SHH360 0x82a87df8
 private:
 	TIDString m_targetTopicName; /* +0x010 */
 }; // sizeof 0x1C
@@ -302,8 +302,8 @@ struct TDialogueTreeTriggerGhostResponse : public TDialogueTreeTrigger
 {
 	TDialogueTreeTriggerGhostResponse(); // shv_dialoguetreesystem.cpp:1488
 	static const char* XML_GetName() { return "GhostResponseTrigger"; }
-	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x10d476d0 // STUB: SHH360 0x82a88708
-	RTTI_DECLARE(TDialogueTreeTriggerGhostResponse, TDialogueTreeTrigger) // FUNCTION: SHH 0x10d476f0 // FUNCTION: SHH 0x10d47720 // FUNCTION: SHH 0x10d477c0 // FUNCTION: SHH 0x10d477f0 // STUB: SHH360 0x82a8aa70 // STUB: SHH360 0x82a8aaa8 // STUB: SHH360 0x82a8ab40 // STUB: SHH360 0x82a88728
+	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x10d476d0 // FUNCTION: SHH360 0x82a88708
+	RTTI_DECLARE(TDialogueTreeTriggerGhostResponse, TDialogueTreeTrigger) // FUNCTION: SHH 0x10d476f0 // FUNCTION: SHH 0x10d47720 // FUNCTION: SHH 0x10d477c0 // FUNCTION: SHH 0x10d477f0 // FUNCTION: SHH360 0x82a8aa70 // FUNCTION: SHH360 0x82a8aaa8 // FUNCTION: SHH360 0x82a8ab40 // FUNCTION: SHH360 0x82a88728
 	virtual void XML_Serialize(TXMLPropertyFormatter& f); // override, shv_dialoguetreesystem.cpp:1493
 	virtual void Trigger(); // override, shv_dialoguetreesystem.cpp:1499
 private:
@@ -315,8 +315,8 @@ struct TDialogueTreeTriggerUnghostResponse : public TDialogueTreeTrigger
 {
 	TDialogueTreeTriggerUnghostResponse(); // shv_dialoguetreesystem.cpp:1507
 	static const char* XML_GetName() { return "UnghostResponseTrigger"; }
-	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x10d478f0 // STUB: SHH360 0x82a887f0
-	RTTI_DECLARE(TDialogueTreeTriggerUnghostResponse, TDialogueTreeTrigger) // FUNCTION: SHH 0x10d47910 // FUNCTION: SHH 0x10d47940 // FUNCTION: SHH 0x10d479e0 // FUNCTION: SHH 0x10d47a10 // STUB: SHH360 0x82a8abb0 // STUB: SHH360 0x82a8abe8 // STUB: SHH360 0x82a8ac80 // STUB: SHH360 0x82a88810
+	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x10d478f0 // FUNCTION: SHH360 0x82a887f0
+	RTTI_DECLARE(TDialogueTreeTriggerUnghostResponse, TDialogueTreeTrigger) // FUNCTION: SHH 0x10d47910 // FUNCTION: SHH 0x10d47940 // FUNCTION: SHH 0x10d479e0 // FUNCTION: SHH 0x10d47a10 // FUNCTION: SHH360 0x82a8abb0 // FUNCTION: SHH360 0x82a8abe8 // FUNCTION: SHH360 0x82a8ac80 // FUNCTION: SHH360 0x82a88810
 	virtual void XML_Serialize(TXMLPropertyFormatter& f); // override, shv_dialoguetreesystem.cpp:1512
 	virtual void Trigger(); // override, shv_dialoguetreesystem.cpp:1518
 private:
@@ -328,8 +328,8 @@ struct TDialogueTreeTriggerExitTree : public TDialogueTreeTrigger
 {
 	TDialogueTreeTriggerExitTree(); // shv_dialoguetreesystem.cpp:1526
 	static const char* XML_GetName() { return "ExitTreeTrigger"; }
-	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x10d47b10 // STUB: SHH360 0x82a888c8
-	RTTI_DECLARE(TDialogueTreeTriggerExitTree, TDialogueTreeTrigger) // FUNCTION: SHH 0x10d47b30 // FUNCTION: SHH 0x10d47b60 // FUNCTION: SHH 0x10d47c00 // FUNCTION: SHH 0x10d47c30 // STUB: SHH360 0x82a8acf0 // STUB: SHH360 0x82a8ad28 // STUB: SHH360 0x82a8adc0 // STUB: SHH360 0x82a888e8
+	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x10d47b10 // FUNCTION: SHH360 0x82a888c8
+	RTTI_DECLARE(TDialogueTreeTriggerExitTree, TDialogueTreeTrigger) // FUNCTION: SHH 0x10d47b30 // FUNCTION: SHH 0x10d47b60 // FUNCTION: SHH 0x10d47c00 // FUNCTION: SHH 0x10d47c30 // FUNCTION: SHH360 0x82a8acf0 // FUNCTION: SHH360 0x82a8ad28 // FUNCTION: SHH360 0x82a8adc0 // FUNCTION: SHH360 0x82a888e8
 	virtual void Trigger(); // override, shv_dialoguetreesystem.cpp:1531
 }; // sizeof 0x10
 
@@ -337,8 +337,8 @@ struct TDialogueTreeTriggerGameObject : public TDialogueTreeTrigger
 {
 	TDialogueTreeTriggerGameObject(); // shv_dialoguetreesystem.cpp:1540
 	static const char* XML_GetName() { return "GameObjectTrigger"; }
-	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x10d47ce0 // STUB: SHH360 0x82a889c8
-	RTTI_DECLARE(TDialogueTreeTriggerGameObject, TDialogueTreeTrigger) // FUNCTION: SHH 0x10d47d00 // FUNCTION: SHH 0x10d47d30 // FUNCTION: SHH 0x10d47dd0 // FUNCTION: SHH 0x10d47e00 // STUB: SHH360 0x82a8ae30 // STUB: SHH360 0x82a8ae68 // STUB: SHH360 0x82a8af00 // STUB: SHH360 0x82a889e8
+	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x10d47ce0 // FUNCTION: SHH360 0x82a889c8
+	RTTI_DECLARE(TDialogueTreeTriggerGameObject, TDialogueTreeTrigger) // FUNCTION: SHH 0x10d47d00 // FUNCTION: SHH 0x10d47d30 // FUNCTION: SHH 0x10d47dd0 // FUNCTION: SHH 0x10d47e00 // FUNCTION: SHH360 0x82a8ae30 // FUNCTION: SHH360 0x82a8ae68 // FUNCTION: SHH360 0x82a8af00 // FUNCTION: SHH360 0x82a889e8
 	virtual void XML_Serialize(TXMLPropertyFormatter& f); // override, shv_dialoguetreesystem.cpp:1545
 	virtual void Trigger(); // override, shv_dialoguetreesystem.cpp:1550
 private:
@@ -349,8 +349,8 @@ struct TDialogueTreeTriggerDisableTree : public TDialogueTreeTrigger
 {
 	TDialogueTreeTriggerDisableTree(); // shv_dialoguetreesystem.cpp:1570
 	static const char* XML_GetName() { return "DisableTreeTrigger"; }
-	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x10d47ed0 // STUB: SHH360 0x82a88b80
-	RTTI_DECLARE(TDialogueTreeTriggerDisableTree, TDialogueTreeTrigger) // FUNCTION: SHH 0x10d47ef0 // FUNCTION: SHH 0x10d47f20 // FUNCTION: SHH 0x10d47fc0 // FUNCTION: SHH 0x10d47ff0 // STUB: SHH360 0x82a8af70 // STUB: SHH360 0x82a8afa8 // STUB: SHH360 0x82a8b040 // STUB: SHH360 0x82a88ba0
+	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x10d47ed0 // FUNCTION: SHH360 0x82a88b80
+	RTTI_DECLARE(TDialogueTreeTriggerDisableTree, TDialogueTreeTrigger) // FUNCTION: SHH 0x10d47ef0 // FUNCTION: SHH 0x10d47f20 // FUNCTION: SHH 0x10d47fc0 // FUNCTION: SHH 0x10d47ff0 // FUNCTION: SHH360 0x82a8af70 // FUNCTION: SHH360 0x82a8afa8 // FUNCTION: SHH360 0x82a8b040 // FUNCTION: SHH360 0x82a88ba0
 	virtual void XML_Serialize(TXMLPropertyFormatter& f); // override, shv_dialoguetreesystem.cpp:1575
 	virtual void Trigger(); // override, shv_dialoguetreesystem.cpp:1580
 }; // sizeof 0x10
@@ -359,8 +359,8 @@ struct TDialogueTreeTriggerEnableTree : public TDialogueTreeTrigger
 {
 	TDialogueTreeTriggerEnableTree(); // shv_dialoguetreesystem.cpp:1588
 	static const char* XML_GetName() { return "EnableTreeTrigger"; }
-	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x10d480a0 // STUB: SHH360 0x82a88c70
-	RTTI_DECLARE(TDialogueTreeTriggerEnableTree, TDialogueTreeTrigger) // FUNCTION: SHH 0x10d480c0 // FUNCTION: SHH 0x10d480f0 // FUNCTION: SHH 0x10d48190 // FUNCTION: SHH 0x10d481c0 // STUB: SHH360 0x82a8b0b0 // STUB: SHH360 0x82a8b0e8 // STUB: SHH360 0x82a8b180 // STUB: SHH360 0x82a88c90
+	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x10d480a0 // FUNCTION: SHH360 0x82a88c70
+	RTTI_DECLARE(TDialogueTreeTriggerEnableTree, TDialogueTreeTrigger) // FUNCTION: SHH 0x10d480c0 // FUNCTION: SHH 0x10d480f0 // FUNCTION: SHH 0x10d48190 // FUNCTION: SHH 0x10d481c0 // FUNCTION: SHH360 0x82a8b0b0 // FUNCTION: SHH360 0x82a8b0e8 // FUNCTION: SHH360 0x82a8b180 // FUNCTION: SHH360 0x82a88c90
 	virtual void XML_Serialize(TXMLPropertyFormatter& f); // override, shv_dialoguetreesystem.cpp:1593
 	virtual void Trigger(); // override, shv_dialoguetreesystem.cpp:1598
 }; // sizeof 0x10
@@ -369,8 +369,8 @@ struct TDialogueTreeTriggerChangeFirstConversation : public TDialogueTreeTrigger
 {
 	TDialogueTreeTriggerChangeFirstConversation(); // shv_dialoguetreesystem.cpp:1606
 	static const char* XML_GetName() { return "ChangeFirstConversationTrigger"; }
-	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x10d48270 // STUB: SHH360 0x82a88d68
-	RTTI_DECLARE(TDialogueTreeTriggerChangeFirstConversation, TDialogueTreeTrigger) // FUNCTION: SHH 0x10d48290 // FUNCTION: SHH 0x10d482c0 // FUNCTION: SHH 0x10d48360 // FUNCTION: SHH 0x10d48390 // STUB: SHH360 0x82a8b1f0 // STUB: SHH360 0x82a8b228 // STUB: SHH360 0x82a8b2c0 // STUB: SHH360 0x82a88d88
+	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x10d48270 // FUNCTION: SHH360 0x82a88d68
+	RTTI_DECLARE(TDialogueTreeTriggerChangeFirstConversation, TDialogueTreeTrigger) // FUNCTION: SHH 0x10d48290 // FUNCTION: SHH 0x10d482c0 // FUNCTION: SHH 0x10d48360 // FUNCTION: SHH 0x10d48390 // FUNCTION: SHH360 0x82a8b1f0 // FUNCTION: SHH360 0x82a8b228 // FUNCTION: SHH360 0x82a8b2c0 // FUNCTION: SHH360 0x82a88d88
 	virtual void XML_Serialize(TXMLPropertyFormatter& f); // override, shv_dialoguetreesystem.cpp:1611
 	virtual void Trigger(); // override, shv_dialoguetreesystem.cpp:1616
 private:
@@ -381,8 +381,8 @@ struct TDialogueTreeTriggerChangeFirstTopic : public TDialogueTreeTrigger
 {
 	TDialogueTreeTriggerChangeFirstTopic(); // shv_dialoguetreesystem.cpp:1624
 	static const char* XML_GetName() { return "ChangeFirstTopicTrigger"; }
-	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x10d48460 // STUB: SHH360 0x82a88ea0
-	RTTI_DECLARE(TDialogueTreeTriggerChangeFirstTopic, TDialogueTreeTrigger) // FUNCTION: SHH 0x10d48480 // FUNCTION: SHH 0x10d484b0 // FUNCTION: SHH 0x10d48550 // FUNCTION: SHH 0x10d48580 // STUB: SHH360 0x82a8b330 // STUB: SHH360 0x82a8b368 // STUB: SHH360 0x82a8b400 // STUB: SHH360 0x82a88ec0
+	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x10d48460 // FUNCTION: SHH360 0x82a88ea0
+	RTTI_DECLARE(TDialogueTreeTriggerChangeFirstTopic, TDialogueTreeTrigger) // FUNCTION: SHH 0x10d48480 // FUNCTION: SHH 0x10d484b0 // FUNCTION: SHH 0x10d48550 // FUNCTION: SHH 0x10d48580 // FUNCTION: SHH360 0x82a8b330 // FUNCTION: SHH360 0x82a8b368 // FUNCTION: SHH360 0x82a8b400 // FUNCTION: SHH360 0x82a88ec0
 	virtual void XML_Serialize(TXMLPropertyFormatter& f); // override, shv_dialoguetreesystem.cpp:1629
 	virtual void Trigger(); // override, shv_dialoguetreesystem.cpp:1634
 private:
@@ -393,8 +393,8 @@ struct TDialogueTreeTriggerChangeRefusal : public TDialogueTreeTrigger
 {
 	TDialogueTreeTriggerChangeRefusal(); // shv_dialoguetreesystem.cpp:1642
 	static const char* XML_GetName() { return "ChangeRefusalTrigger"; }
-	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x10d48650 // STUB: SHH360 0x82a88ff8
-	RTTI_DECLARE(TDialogueTreeTriggerChangeRefusal, TDialogueTreeTrigger) // FUNCTION: SHH 0x10d48670 // FUNCTION: SHH 0x10d486a0 // FUNCTION: SHH 0x10d48740 // FUNCTION: SHH 0x10d48770 // STUB: SHH360 0x82a8b470 // STUB: SHH360 0x82a8b4a8 // STUB: SHH360 0x82a8b540 // STUB: SHH360 0x82a89018
+	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x10d48650 // FUNCTION: SHH360 0x82a88ff8
+	RTTI_DECLARE(TDialogueTreeTriggerChangeRefusal, TDialogueTreeTrigger) // FUNCTION: SHH 0x10d48670 // FUNCTION: SHH 0x10d486a0 // FUNCTION: SHH 0x10d48740 // FUNCTION: SHH 0x10d48770 // FUNCTION: SHH360 0x82a8b470 // FUNCTION: SHH360 0x82a8b4a8 // FUNCTION: SHH360 0x82a8b540 // FUNCTION: SHH360 0x82a89018
 	virtual void XML_Serialize(TXMLPropertyFormatter& f); // override, shv_dialoguetreesystem.cpp:1647
 	virtual void Trigger(); // override, shv_dialoguetreesystem.cpp:1656
 private:

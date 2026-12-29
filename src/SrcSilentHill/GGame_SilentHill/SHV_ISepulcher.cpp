@@ -37,14 +37,14 @@ struct TRTTI;
 
 
 
-ISepulcher::ISepulcher() : m_idGlass(0), m_pGlassAttack(0), m_nGlassAttackBlend(4), m_nGlassAttackSkip(4) // FUNCTION: SHH 0x10cd73b0 // STUB: SHH360 0x82a409d8
+ISepulcher::ISepulcher() : m_idGlass(0), m_pGlassAttack(0), m_nGlassAttackBlend(4), m_nGlassAttackSkip(4) // FUNCTION: SHH 0x10cd73b0 // FUNCTION: SHH360 0x82a409d8
 {
 	pBaseInformation = &Info_Sepulcher;
 }
 
 
 
-void ISepulcher::InitInLevel() // FUNCTION: SHH 0x10cd7470 // STUB: SHH360 0x82a3f808
+void ISepulcher::InitInLevel() // FUNCTION: SHH 0x10cd7470 // FUNCTION: SHH360 0x82a3f808
 {
 	ICharacterSilentHill::InitInLevel();
 
@@ -67,7 +67,7 @@ bool ISepulcher::Init() // FUNCTION: SHH 0x10cd74d0 // FUNCTION: SHH360 0x82a3f8
 
 
 
-void ISepulcher::PreCache() // FUNCTION: SHH 0x10cd74f0 // STUB: SHH360 0x82a3fce8
+void ISepulcher::PreCache() // FUNCTION: SHH 0x10cd74f0 // FUNCTION: SHH360 0x82a3fce8
 {
 	ICharacter::PreCache();
 
@@ -81,7 +81,7 @@ void ISepulcher::PreCache() // FUNCTION: SHH 0x10cd74f0 // STUB: SHH360 0x82a3fc
 
 
 
-void ISepulcher::Prop_Serialize() // FUNCTION: SHH 0x10cd7590 // STUB: SHH360 0x82a40d30
+void ISepulcher::Prop_Serialize() // FUNCTION: SHH 0x10cd7590 // FUNCTION: SHH360 0x82a40d30
 {
 	ICharacterSilentHill::Prop_Serialize();
 
@@ -156,7 +156,7 @@ void ISepulcher::Health_Change(float delta, bool overrideGodMode, IObject* pAtta
 
 
 
-void ISepulcher::Event_Die(TEventParams_Die& params) // FUNCTION: SHH 0x10cd79b0 // STUB: SHH360 0x82a40050
+void ISepulcher::Event_Die(TEventParams_Die& params) // FUNCTION: SHH 0x10cd79b0 // FUNCTION: SHH360 0x82a40050
 {
 	if (m_idGlass)
 	{
@@ -174,7 +174,7 @@ void ISepulcher::Event_Die(TEventParams_Die& params) // FUNCTION: SHH 0x10cd79b0
 
 
 
-bool ISepulcher::QueueGlassAttack(scripting::TSequence* pAttack, int blend, int skip) // FUNCTION: SHH 0x10cd7a20 // STUB: SHH360 0x82a3f918
+bool ISepulcher::QueueGlassAttack(scripting::TSequence* pAttack, int blend, int skip) // FUNCTION: SHH 0x10cd7a20 // FUNCTION: SHH360 0x82a3f918
 {
 	if (m_pGlassAttack == 0)
 	{
@@ -190,14 +190,14 @@ bool ISepulcher::QueueGlassAttack(scripting::TSequence* pAttack, int blend, int 
 
 
 
-void ISepulcher::UnqueueGlassAttack() // FUNCTION: SHH 0x10cd7a70 // STUB: SHH360 0x82a3f948
+void ISepulcher::UnqueueGlassAttack() // FUNCTION: SHH 0x10cd7a70 // FUNCTION: SHH360 0x82a3f948
 {
 	m_pGlassAttack = 0;
 }
 
 
 
-bool ISepulcher::DoGlassAttack(TBossGlass* pGlass, float radius, int targetID) // FUNCTION: SHH 0x10cd7a90 // STUB: SHH360 0x82a400c0
+bool ISepulcher::DoGlassAttack(TBossGlass* pGlass, float radius, int targetID) // FUNCTION: SHH 0x10cd7a90 // FUNCTION: SHH360 0x82a400c0
 {
 	if (pGlass)
 	{
@@ -228,7 +228,7 @@ bool ISepulcher::DoGlassAttack(TBossGlass* pGlass, float radius, int targetID) /
 
 
 
-bool ISepulcher::SpawnGlassAttack(const TVector& location, float radius, int targetID) // FUNCTION: SHH 0x10cd7c70 // STUB: SHH360 0x82a40298
+bool ISepulcher::SpawnGlassAttack(const TVector& location, float radius, int targetID) // FUNCTION: SHH 0x10cd7c70 // FUNCTION: SHH360 0x82a40298
 {
 
 
@@ -293,14 +293,14 @@ void ISepulcher::Kill() // FUNCTION: SHH 0x10cd7eb0 // FUNCTION: SHH360 0x82a3f9
 
 
 
-IMeatsack::IMeatsack() : m_sepulcherID(0) // FUNCTION: SHH 0x10cd7f00 // STUB: SHH360 0x82a3f9c0
+IMeatsack::IMeatsack() : m_sepulcherID(0) // FUNCTION: SHH 0x10cd7f00 // FUNCTION: SHH360 0x82a3f9c0
 {
 	pBaseInformation = &Info_Meatsack;
 }
 
 
 
-void IMeatsack::InitInLevel() // FUNCTION: SHH 0x10cd7f40 // STUB: SHH360 0x82a40718
+void IMeatsack::InitInLevel() // FUNCTION: SHH 0x10cd7f40 // FUNCTION: SHH360 0x82a40718
 {
 	ICharacterSilentHill::InitInLevel();
 
@@ -356,8 +356,8 @@ bool IMeatsack::Reaction_Call(const TEventParams_Bump* params, TAttackCollision&
 	return success;
 }
 
-// FUNCTION: SHH 0x10cd8a40 ??_GISepulcher@@UAEPAXI@Z // STUB: SHH360 0x82a40cc0
-// FUNCTION: SHH 0x10cd8a80 ??1ISepulcher@@UAE@XZ // STUB: SHH360 0x82a40bc8
+// FUNCTION: SHH 0x10cd8a40 ??_GISepulcher@@UAEPAXI@Z // FUNCTION: SHH360 0x82a40cc0
+// FUNCTION: SHH 0x10cd8a80 ??1ISepulcher@@UAE@XZ // FUNCTION: SHH360 0x82a40bc8
 // FUNCTION: SHH 0x10cd8b20 ??1TBossGlass@@UAE@XZ // FUNCTION: SHH360 0x82a3f890
 // FUNCTION: SHH 0x10cd8d20 ??_GIMeatsack@@UAEPAXI@Z // FUNCTION: SHH360 0x82a3fd50
 
@@ -375,3 +375,23 @@ template IInstancePtr<IParticleSynthEffect>& TArray<IInstancePtr<IParticleSynthE
 // FUNCTION: SHH 0x10cd9110 ??$rtti_cast@UTBossGlass@@@@YAPAUTBossGlass@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x82a3fda8
 template TBossGlass* rtti_cast<TBossGlass>(TRTTI*);
 // FUNCTION: SHH 0x10cd9050 ??$Prop_AddInstPtrList@UIParticleSynthEffect@@@TScriptDef@@QAEPAUTProperty@@PBDAAU?$TArray@U?$IInstancePtr@UIParticleSynthEffect@@@@@@FG@Z // FUNCTION: SHH360 0x82a40c10
+
+// Inline and compiler-generated functions emitted by this object.
+// FUNCTION: SHH360 0x82a3f7f0 ?Set_AlwaysSeeEnemy@TAIAttributes@@QAAX_N@Z
+// FUNCTION: SHH360 0x82a3f7f8 ?GetRTTIName@TBossGlass@@SAPBDXZ
+// FUNCTION: SHH360 0x82a3fa10 ?GetRTTIName@IMeatsack@@SAPBDXZ
+// FUNCTION: SHH360 0x82a3fa38 ??1IMeatsack@@UAA@XZ
+// FUNCTION: SHH360 0x82a3fab8 ?Length@?$TArray@U?$IInstancePtr@UIParticleSynthEffect@@@@@@QBAHXZ
+// FUNCTION: SHH360 0x82a3fac0 ?Begin@?$TArray@U?$IInstancePtr@UIParticleSynthEffect@@@@@@QAAPAU?$IInstancePtr@UIParticleSynthEffect@@@@XZ
+// FUNCTION: SHH360 0x82a3fac8 ?End@?$TArray@U?$IInstancePtr@UIParticleSynthEffect@@@@@@QAAPAU?$IInstancePtr@UIParticleSynthEffect@@@@XZ
+// FUNCTION: SHH360 0x82a3fb68 ?GetPtr@?$IInstancePtr@UIParticleSynthEffect@@@@QBAPAUIParticleSynthEffect@@XZ
+// FUNCTION: SHH360 0x82a3fb70 ??1?$IInstancePtr@UIParticleSynthEffect@@@@QAA@XZ
+// FUNCTION: SHH360 0x82a3fb78 ?GetRTTI@IMeatsack@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82a3fcb0 ?GetRTTI@TBossGlass@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82a3fda0 ??A?$TArray@U?$IInstancePtr@UIParticleSynthEffect@@@@@@QAAAAU?$IInstancePtr@UIParticleSynthEffect@@@@H@Z
+// FUNCTION: SHH360 0x82a3fe18 ??C?$IInstancePtr@UIParticleSynthEffect@@@@QBAPAUIParticleSynthEffect@@XZ
+// FUNCTION: SHH360 0x82a3fe20 ??_G?$IInstancePtr@UIParticleSynthEffect@@@@QAAPAXI@Z
+// FUNCTION: SHH360 0x82a40710 ??$DestroyOpt@PAU?$IInstancePtr@UIParticleSynthEffect@@@@@detail@opt@@YAXPAU?$IInstancePtr@UIParticleSynthEffect@@@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82a408a0 ??$Destroy@PAU?$IInstancePtr@UIParticleSynthEffect@@@@@opt@@YAXPAU?$IInstancePtr@UIParticleSynthEffect@@@@0@Z
+// FUNCTION: SHH360 0x82a40a68 ?GetRTTIName@ISepulcher@@SAPBDXZ
+// FUNCTION: SHH360 0x82a40a90 ?GetRTTI@ISepulcher@@SA?AUTTypeInfoPrim@@XZ

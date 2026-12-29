@@ -7,7 +7,7 @@
 #include "StdDynArray.hpp"
 #include "StdMathMatrix.h"
 #include "StdAssert.h"
-#include "StdTimer.h"
+#include "../../Tools/HavokTools/HavokTimers.h"
 class hkaAnimationBinding;
 #include "StdMathQuat.h"
 #include "../../../SrcCore/GHavokPhysics/HavokRigidBodyApi.h"
@@ -336,7 +336,7 @@ void CustomAnimatedSkeleton::customSampleAndCombineAnimations(hkQsTransform* pos
 	const unsigned short numBones = static_cast<unsigned short>(getSkeleton()->m_numBones);
 
 	TTimerManager::PushGroup(__FILE__, __LINE__, TIMERCAT_ANIMENGINE);
-	TTimerManager::PushTimer(__FILE__, __LINE__, "SampleCombineAnim");
+	HAVOK_PUSH_TIMER("SampleCombineAnim");
 
 
 
@@ -650,7 +650,7 @@ void CustomAnimatedSkeleton::customSampleAndCombineAnimations(hkQsTransform* pos
 	}
 
 
-	TTimerManager::PopTimer(__FILE__, __LINE__);
+	HAVOK_POP_TIMER();
 	TTimerManager::PopGroup(TIMERCAT_ANIMENGINE);
 }
 #include "../../StdGlobal/EGInterface.h"
@@ -2689,13 +2689,13 @@ HavokAnimationAPI::THavokSkeletonInst::~THavokSkeletonInst() // FUNCTION: SHH 0x
 
 
 
-void HavokAnimationAPI::THavokSkeletonInst::Update(const TAnimationAPI::TSkeletonState& state) // FUNCTION: SHH 0x10fc3720 // STUB: SHH360 0x82246fc8
+void HavokAnimationAPI::THavokSkeletonInst::Update(const TAnimationAPI::TSkeletonState& state) // FUNCTION: SHH 0x10fc3720 // FUNCTION: SHH360 0x82246fc8
 {
 	const int numAnimations = state.GetNumAnimation();
 	if (numAnimations == 0)
 		return;
 	TTimerManager::PushGroup(__FILE__, __LINE__, TIMERCAT_ANIMENGINE);
-	TTimerManager::PushTimer(__FILE__, __LINE__, "AnimControlUpdate");
+	HAVOK_PUSH_TIMER("AnimControlUpdate");
 
 	if (state.GetDirtyFlag())
 		UpdateAnimControls(state);
@@ -2706,7 +2706,7 @@ void HavokAnimationAPI::THavokSkeletonInst::Update(const TAnimationAPI::TSkeleto
 
 
 
-	TTimerManager::PopTimer(__FILE__, __LINE__);
+	HAVOK_POP_TIMER();
 	TTimerManager::PopGroup(TIMERCAT_ANIMENGINE);
 }
 
@@ -2821,7 +2821,7 @@ void HavokAnimationAPI::THavokSkeletonInst::CreateAnimControl(const TAnimationAP
 {
 	ASSERT(animRep.GetAnimation().IsPtrValid());
 
-	TTimerManager::PushTimer(__FILE__, __LINE__, "CreateAnimControl");
+	HAVOK_PUSH_TIMER("CreateAnimControl");
 	TResource<THavokAnimData> hndAnim = animRep.GetAnimation();
 	hkaAnimationBinding* pBinding = NULL;
 
@@ -2838,7 +2838,7 @@ void HavokAnimationAPI::THavokSkeletonInst::CreateAnimControl(const TAnimationAP
 
 
 
-	TTimerManager::PushTimer(__FILE__, __LINE__, "BindToSkeleton");
+	HAVOK_PUSH_TIMER("BindToSkeleton");
 	if (animRep.GetIsFacialFlag())
 		pBinding = hndAnim->BindToSkeletonForPlayFacial(reinterpret_cast<TResource<const THavokSkeletonData>&>(m_pSkeletonData));
 	else
@@ -2852,7 +2852,7 @@ void HavokAnimationAPI::THavokSkeletonInst::CreateAnimControl(const TAnimationAP
 
 
 
-	TTimerManager::PopTimer(__FILE__, __LINE__);
+	HAVOK_POP_TIMER();
 	hkaDefaultAnimationControl* ctrl = operator_new::Instantiate<hkaDefaultAnimationControl>(pBinding);
 	if (ctrl)
 	{
@@ -2875,7 +2875,7 @@ void HavokAnimationAPI::THavokSkeletonInst::CreateAnimControl(const TAnimationAP
 
 
 
-	TTimerManager::PopTimer(__FILE__, __LINE__);
+	HAVOK_POP_TIMER();
 }
 
 
@@ -3367,11 +3367,11 @@ void HavokAnimationAPI::THavokSkeletonInst::GetPSDDriverBoneEulerAngles(const TR
 
 
 
-
-
-
-
-
+#ifdef _XBOX
+static const float TRACK_WEIGHT_MAX = 255.0f;
+#else
+static const double TRACK_WEIGHT_MAX = 255.0;
+#endif
 
 
 void HavokAnimationAPI::THavokSkeletonInst::SetBoneTRSLocalSpace(int boneID, const TVector& T, const TQuat& R, const TVector& S) // FUNCTION: SHH 0x10fc5d40 // STUB: SHH360 0x82249080
@@ -3404,10 +3404,10 @@ void HavokAnimationAPI::THavokSkeletonInst::SetBoneTRSModelSpace(int boneID, con
 
 
 
-HavokAnimationAPI::THavokTrackMask* HavokAnimationAPI::THavokSkeletonInst::CreateTrackMask(const TArray<TIDString>& boneNames, float weight) // FUNCTION: SHH 0x10fc6280 // STUB: SHH360 0x82249888
+HavokAnimationAPI::THavokTrackMask* HavokAnimationAPI::THavokSkeletonInst::CreateTrackMask(const TArray<TIDString>& boneNames, float weight) // FUNCTION: SHH 0x10fc6280 // FUNCTION: SHH360 0x82249888
 {
 	int nameCount = boneNames.Length();
-	THavokTrackMask* mask = new THavokTrackMask(nameCount, static_cast<unsigned char>(weight * 255.0));
+	THavokTrackMask* mask = new THavokTrackMask(nameCount, static_cast<unsigned char>(weight * TRACK_WEIGHT_MAX));
 	for (int i = 0; i < nameCount; ++i)
 	{
 		int boneIndex = GetBoneIndex(boneNames[i]);
@@ -3431,7 +3431,7 @@ HavokAnimationAPI::THavokTrackMask* HavokAnimationAPI::THavokSkeletonInst::Creat
 	{
 		int boneIndex = GetBoneIndex(boneNames[i]);
 		mask->m_BoneIndices[i] = boneIndex;
-		mask->m_TrackWeights[boneIndex] = static_cast<unsigned char>(boneWeights[i] * 255.0);
+		mask->m_TrackWeights[boneIndex] = static_cast<unsigned char>(boneWeights[i] * TRACK_WEIGHT_MAX);
 	}
 	BubbleUpSortTrackMask(mask);
 	return mask;
@@ -3451,7 +3451,7 @@ HavokAnimationAPI::THavokTrackMask* HavokAnimationAPI::THavokSkeletonInst::Creat
 	for (int i = 0; i < numTracks; ++i)
 	{
 		pTrackMask->m_BoneIndices[i] = boneIndices[i];
-		pTrackMask->m_TrackWeights[boneIndices[i]] = static_cast<unsigned char>(blendWeights[i] * 255.0);
+		pTrackMask->m_TrackWeights[boneIndices[i]] = static_cast<unsigned char>(blendWeights[i] * TRACK_WEIGHT_MAX);
 	}
 	BubbleUpSortTrackMask(pTrackMask);
 	return pTrackMask;
@@ -3464,7 +3464,7 @@ HavokAnimationAPI::THavokTrackMask* HavokAnimationAPI::THavokSkeletonInst::Creat
 	for (int i = 0; i < numTracks; ++i)
 	{
 		mask->m_BoneIndices[i] = boneIndices[i];
-		mask->m_TrackWeights[boneIndices[i]] = static_cast<unsigned char>(blendWeights[i] * 255.0);
+		mask->m_TrackWeights[boneIndices[i]] = static_cast<unsigned char>(blendWeights[i] * TRACK_WEIGHT_MAX);
 	}
 	BubbleUpSortTrackMask(mask);
 	return mask;
@@ -3479,7 +3479,7 @@ void HavokAnimationAPI::THavokSkeletonInst::UpdateTrackMask(void* hTrackMask, co
 	THavokTrackMask* mask = static_cast<THavokTrackMask*>(hTrackMask);
 	ASSERT(mask != NULL);
 	for (int i = 0; i < mask->m_NumTracks; ++i)
-		mask->m_TrackWeights[i] = static_cast<unsigned char>(blendWeights[i] * 255.0);
+		mask->m_TrackWeights[i] = static_cast<unsigned char>(blendWeights[i] * TRACK_WEIGHT_MAX);
 }
 
 
@@ -4212,3 +4212,330 @@ bool TAnimationAPI::BoneGroupExists(const TString& name, void* skeleton) // FUNC
 {
 	return BoneGroupExists(TIDString(name), skeleton);
 }
+
+// Inline and compiler-generated functions emitted by this object.
+// FUNCTION: SHH360 0x8223af88 asinf
+// FUNCTION: SHH360 0x8223afb0 atan2f
+// FUNCTION: SHH360 0x8223b000 ??0TErrorString@@QAA@PBD@Z
+// FUNCTION: SHH360 0x8223b110 ?Error@@YAXABVTErrorString@@@Z
+// FUNCTION: SHH360 0x8223b170 ??0TVector@@QAA@XZ
+// FUNCTION: SHH360 0x8223b178 ??0TVector@@QAA@MMM@Z
+// FUNCTION: SHH360 0x8223b188 ??0TVector@@QAA@ABU0@@Z
+// FUNCTION: SHH360 0x8223b1b8 ?Set@TVectorP@@QAAXMMM@Z
+// FUNCTION: SHH360 0x8223b1c8 ??0TVector4@@QAA@XZ
+// FUNCTION: SHH360 0x8223b1d0 ?Set@TVector4P@@QAAXMMMM@Z
+// FUNCTION: SHH360 0x8223b1e8 ?Set@TVector@@QAAXABU1@@Z
+// FUNCTION: SHH360 0x8223b208 ?Set@TVector@@QAAXMMM@Z
+// FUNCTION: SHH360 0x8223b218 ??0TMatrix4@@QAA@XZ
+// FUNCTION: SHH360 0x8223b220 ??0TMatrix4@@QAA@ABUTVector@@000@Z
+// FUNCTION: SHH360 0x8223b2d8 ??DTMatrix4@@QBA?AU0@ABU0@@Z
+// FUNCTION: SHH360 0x8223b308 ?Identity@TMatrix4@@QAAXXZ
+// FUNCTION: SHH360 0x8223b350 ??0TQuat@@QAA@ABUTMatrix4@@@Z
+// FUNCTION: SHH360 0x8223b380 ?Set@TQuat@@QAAXMMMM@Z
+// FUNCTION: SHH360 0x8223b398 ?Res@TEInterface@@QAAPAUTResourceManager@@XZ
+// FUNCTION: SHH360 0x8223b3a0 ??0hkBool@@QAA@_N@Z
+// FUNCTION: SHH360 0x8223b3a8 ??BhkBool@@QBA_NXZ
+// FUNCTION: SHH360 0x8223b3c0 ??4hkBool@@QAAAAV0@_N@Z
+// FUNCTION: SHH360 0x8223b3c8 ?put@FreeList@hkThreadMemory@@QAAXPAX@Z
+// FUNCTION: SHH360 0x8223b3e8 ?get@FreeList@hkThreadMemory@@QAAPAXXZ
+// FUNCTION: SHH360 0x8223b438 ?addReference@hkReferencedObject@@QBAXXZ
+// FUNCTION: SHH360 0x8223b458 ?removeReference@hkReferencedObject@@QBAXXZ
+// FUNCTION: SHH360 0x8223b590 ?sqrtInverse@hkMath@@YAMM@Z
+// FUNCTION: SHH360 0x8223b5a8 ??0hkVector4@@QAA@XZ
+// FUNCTION: SHH360 0x8223b5b0 ??0hkQuaternion@@QAA@XZ
+// FUNCTION: SHH360 0x8223b5b8 ??0hkMatrix3@@QAA@XZ
+// FUNCTION: SHH360 0x8223b5c0 ??0hkRotation@@QAA@XZ
+// FUNCTION: SHH360 0x8223b5c8 ??0hkQsTransform@@QAA@XZ
+// FUNCTION: SHH360 0x8223b840 ??RhkVector4@@QAAAAMH@Z
+// FUNCTION: SHH360 0x8223b850 ??RhkVector4@@QBAABMH@Z
+// FUNCTION: SHH360 0x8223b9a8 ?getReal@hkQuaternion@@QBAMXZ
+// FUNCTION: SHH360 0x8223bb30 ??RhkQuaternion@@QBAABMH@Z
+// FUNCTION: SHH360 0x8223bbf0 ?getTranslation@hkQsTransform@@QBAABVhkVector4@@XZ
+// FUNCTION: SHH360 0x8223bc08 ?getRotation@hkQsTransform@@QBAABVhkQuaternion@@XZ
+// FUNCTION: SHH360 0x8223bc20 ?getScale@hkQsTransform@@QBAABVhkVector4@@XZ
+// FUNCTION: SHH360 0x8223c0c8 ?constSizeToRow@hkThreadMemory@@SAHH@Z
+// FUNCTION: SHH360 0x8223c470 ?allocateStack@hkThreadMemory@@QAAPAXH@Z
+// FUNCTION: SHH360 0x8223c4b0 ?deallocateStack@hkThreadMemory@@QAAXPAX@Z
+// FUNCTION: SHH360 0x8223c4d8 ?hasExtractedMotion@hkaSkeletalAnimation@@QBA?AVhkBool@@XZ
+// FUNCTION: SHH360 0x8223c530 ?getSkeleton@hkaAnimatedSkeleton@@QBAPBVhkaSkeleton@@XZ
+// FUNCTION: SHH360 0x8223c538 ?getReferencePoseWeightThreshold@hkaAnimatedSkeleton@@QBAMXZ
+// FUNCTION: SHH360 0x8223c550 ?getNumAnimationControls@hkaAnimatedSkeleton@@QBAHXZ
+// FUNCTION: SHH360 0x8223c558 ?getAnimationControl@hkaAnimatedSkeleton@@QBAPAVhkaAnimationControl@@H@Z
+// FUNCTION: SHH360 0x8223c5e8 ?getLocalTime@hkaAnimationControl@@QBAMXZ
+// FUNCTION: SHH360 0x8223c5f0 ?setLocalTime@hkaAnimationControl@@QAAXM@Z
+// FUNCTION: SHH360 0x8223c5f8 ?getWeight@hkaAnimationControl@@QBAMXZ
+// FUNCTION: SHH360 0x8223c600 ?getAnimationBinding@hkaAnimationControl@@QBAPBVhkaAnimationBinding@@XZ
+// FUNCTION: SHH360 0x8223c6b8 ??0hkaAnimationBinding@@QAA@XZ
+// FUNCTION: SHH360 0x8223c6d0 ?setMasterWeight@hkaDefaultAnimationControl@@QAAXM@Z
+// FUNCTION: SHH360 0x8223c6d8 ?setPlaybackSpeed@hkaDefaultAnimationControl@@QAAXM@Z
+// FUNCTION: SHH360 0x8223c770 ?isFlagOn@hkaPose@@ABAHHC@Z
+// FUNCTION: SHH360 0x8223c7c0 ?getBoneModelSpace@hkaPose@@QBAABVhkQsTransform@@H@Z
+// FUNCTION: SHH360 0x8223d428 ?GetAnimation@TAnimationRep@TAnimationAPI@@QBA?AU?$TResource@UTHavokAnimData@HavokAnimationAPI@@@@XZ
+// FUNCTION: SHH360 0x8223d438 ?GetBoneGroup@TAnimationRep@TAnimationAPI@@QBAPAXXZ
+// FUNCTION: SHH360 0x8223d440 ?GetUpdateTrackMaskFlag@TAnimationRep@TAnimationAPI@@QBA_NXZ
+// FUNCTION: SHH360 0x8223d448 ?GetIsFacialFlag@TAnimationRep@TAnimationAPI@@QBA_NXZ
+// FUNCTION: SHH360 0x8223d450 ?GetTime@TAnimationRep@TAnimationAPI@@QBAMXZ
+// FUNCTION: SHH360 0x8223d458 ?GetWeight@TAnimationRep@TAnimationAPI@@QBAMXZ
+// FUNCTION: SHH360 0x8223d460 ??0TSkeletonState@TAnimationAPI@@QAA@XZ
+// FUNCTION: SHH360 0x8223d4d8 ?SetClean@TSkeletonState@TAnimationAPI@@QAAXXZ
+// FUNCTION: SHH360 0x8223d4e8 ?SetInstanceData@TSkeletonState@TAnimationAPI@@QAAXPAX@Z
+// FUNCTION: SHH360 0x8223d4f8 ?AddRep@TSkeletonState@TAnimationAPI@@QAAXABUTAnimationRep@2@@Z
+// FUNCTION: SHH360 0x8223d558 ?GetInstanceData@TSkeletonState@TAnimationAPI@@QAAPAXXZ
+// FUNCTION: SHH360 0x8223d560 ?GetDirtyFlag@TSkeletonState@TAnimationAPI@@QBA_NXZ
+// FUNCTION: SHH360 0x8223d568 ?GetNumAnimation@TSkeletonState@TAnimationAPI@@QBAHXZ
+// FUNCTION: SHH360 0x8223d640 ?GetAnimationName@THavokAnimData@HavokAnimationAPI@@QBAPBDXZ
+// FUNCTION: SHH360 0x8223d6a0 ?GetNumAnimations@THavokAnimData@HavokAnimationAPI@@QBAHXZ
+// FUNCTION: SHH360 0x8223d6b0 ?GetHKAnimationFacial@THavokAnimData@HavokAnimationAPI@@QBAPBVhkaSkeletalAnimation@@XZ
+// FUNCTION: SHH360 0x8223d6d8 ?HasAHOData@THavokAnimData@HavokAnimationAPI@@QBA_NXZ
+// FUNCTION: SHH360 0x8223d6f0 ?HasFacialAnimData@THavokAnimData@HavokAnimationAPI@@QBA_NXZ
+// FUNCTION: SHH360 0x8223d708 ?GetNumCameraData@THavokAnimData@HavokAnimationAPI@@QBAHXZ
+// FUNCTION: SHH360 0x8223d710 ?GetAnimCameraInfoNodes@THavokAnimData@HavokAnimationAPI@@QBAPBUTAnimCameraInfo@@XZ
+// FUNCTION: SHH360 0x8223d718 ?IsMapped@THavokSkeletonData@HavokAnimationAPI@@QBA_NXZ
+// FUNCTION: SHH360 0x8223d720 ?GetMappedId@THavokSkeletonData@HavokAnimationAPI@@QBAGH@Z
+// FUNCTION: SHH360 0x8223d748 ?GetHKSkeleton@THavokSkeletonData@HavokAnimationAPI@@QBAPBVhkaSkeleton@@XZ
+// FUNCTION: SHH360 0x8223d750 ?GetBindPoseInverseTM@THavokSkeletonData@HavokAnimationAPI@@QBAABUTMatrix4@@H@Z
+// FUNCTION: SHH360 0x8223d758 ?GetParentIndices@THavokSkeletonData@HavokAnimationAPI@@QBAPAHXZ
+// FUNCTION: SHH360 0x8223d768 ?GetNumFacialWeightBones@THavokSkeletonData@HavokAnimationAPI@@QBAHXZ
+// FUNCTION: SHH360 0x8223d770 ?GetFacialWeightBoneId@THavokSkeletonData@HavokAnimationAPI@@QBAGH@Z
+// FUNCTION: SHH360 0x8223d798 ?GetNumEyeBones@THavokSkeletonData@HavokAnimationAPI@@QBAHXZ
+// FUNCTION: SHH360 0x8223d7a0 ?GetEyeBoneId@THavokSkeletonData@HavokAnimationAPI@@QBAGH@Z
+// FUNCTION: SHH360 0x8223d7c8 ?GetNumBlendShapes@THavokSkeletonData@HavokAnimationAPI@@QBAHXZ
+// FUNCTION: SHH360 0x8223d7d0 ?GetBlendShapeId@THavokSkeletonData@HavokAnimationAPI@@QBAGH@Z
+// FUNCTION: SHH360 0x8223d7f8 ?GetMappedPSDDriverId@THavokSkeletonData@HavokAnimationAPI@@QBAGH@Z
+// FUNCTION: SHH360 0x8223d820 ?GetNumMappedPSDDrivers@THavokSkeletonData@HavokAnimationAPI@@QBAHXZ
+// FUNCTION: SHH360 0x8223d828 ?GetModelName@THavokSkeletonInst@HavokAnimationAPI@@QBAABUTString@@XZ
+// FUNCTION: SHH360 0x8223d850 ?IsSkeletonMapped@THavokSkeletonInst@HavokAnimationAPI@@QBA_NXZ
+// FUNCTION: SHH360 0x8223d878 ?GetNumBones@THavokSkeletonInst@HavokAnimationAPI@@QBAHXZ
+// FUNCTION: SHH360 0x8223d8a0 ?SetModelToWorldTM@THavokSkeletonInst@HavokAnimationAPI@@QAAXABUTMatrix4@@@Z
+// FUNCTION: SHH360 0x8223d8c8 ?GetModelToWorldTM@THavokSkeletonInst@HavokAnimationAPI@@QAAABUTMatrix4@@XZ
+// FUNCTION: SHH360 0x8223d948 ?GetBoneIndex@THavokSkeletonInst@HavokAnimationAPI@@QAAHPBD@Z
+// FUNCTION: SHH360 0x8223d980 ?GetBoneIndex@THavokSkeletonInst@HavokAnimationAPI@@QAAHABUTIDString@@@Z
+// FUNCTION: SHH360 0x8223d9b8 ?GetBoneParentIndex@THavokSkeletonInst@HavokAnimationAPI@@QAAHH@Z
+// FUNCTION: SHH360 0x8223da30 ?GetParentIndices@THavokSkeletonInst@HavokAnimationAPI@@QBAPAHXZ
+// FUNCTION: SHH360 0x8223da60 ?GetSkeletonData@THavokSkeletonInst@HavokAnimationAPI@@QBA?AU?$TResource@UTHavokSkeletonData@HavokAnimationAPI@@@@XZ
+// FUNCTION: SHH360 0x8223da70 ?GetGameplayMatrices@THavokSkeletonInst@HavokAnimationAPI@@QBAPBUTMatrix4@@XZ
+// FUNCTION: SHH360 0x8223da78 ?GetCurrentPose@THavokSkeletonInst@HavokAnimationAPI@@QAAPAVhkaPose@@XZ
+// FUNCTION: SHH360 0x8223da80 ?GetBoneRefPoseS@THavokSkeletonInst@HavokAnimationAPI@@QAAXHAAUTVector@@@Z
+// FUNCTION: SHH360 0x8223daf0 ?GetBoneRefPoseR@THavokSkeletonInst@HavokAnimationAPI@@QAAXHAAUTQuat@@@Z
+// FUNCTION: SHH360 0x8223db68 ?GetBoneRefPoseT@THavokSkeletonInst@HavokAnimationAPI@@QAAXHAAUTVector@@@Z
+// FUNCTION: SHH360 0x8223dbd8 ?GetBoneRefPoseM@THavokSkeletonInst@HavokAnimationAPI@@QAAXHAAUTMatrix4@@@Z
+// FUNCTION: SHH360 0x8223dc20 ??_I@YAXPAXIHP6AX0@Z@Z
+// FUNCTION: SHH360 0x8223dd10 ?GetName@TRndModel@@QBAPBDXZ
+// FUNCTION: SHH360 0x82242ff8 ??0TFileDependency@@QAA@XZ
+// FUNCTION: SHH360 0x82243028 ??1TFileDependency@@QAA@XZ
+// FUNCTION: SHH360 0x82243598 ??0hkaDefaultChunkCacheCinfo@@QAA@XZ
+// FUNCTION: SHH360 0x82244060 ??0TAnimCameraInfo@@QAA@XZ
+// FUNCTION: SHH360 0x8224adb8 ?getInstance@?$hkSingleton@VhkVersionRegistry@@@@SAAAVhkVersionRegistry@@XZ
+// FUNCTION: SHH360 0x8224adc8 ??0?$TResource@UTHavokAnimData@HavokAnimationAPI@@@@QAA@PAUTResource_Base@@@Z
+// FUNCTION: SHH360 0x8224add0 ?IsPtrValid@?$TResource@UTHavokAnimData@HavokAnimationAPI@@@@QBA_NXZ
+// FUNCTION: SHH360 0x8224aec8 ??9?$TResource@UTHavokAnimData@HavokAnimationAPI@@@@QBA_NABU0@@Z
+// FUNCTION: SHH360 0x8224aef8 ?IsPtrValid@?$TResource@UTHavokSkeletonData@HavokAnimationAPI@@@@QBA_NXZ
+// FUNCTION: SHH360 0x8224aff0 ?GetPtr@?$TResource@UTHavokSkeletonData@HavokAnimationAPI@@@@QAAPAUTHavokSkeletonData@HavokAnimationAPI@@XZ
+// FUNCTION: SHH360 0x8224b0b8 ??0?$TResource@UTRndMaterial@@@@QAA@PAUTResource_Base@@@Z
+// FUNCTION: SHH360 0x8224b0c0 ??0?$TResource@UTRndModel@@@@QAA@PAUTResource_Base@@@Z
+// FUNCTION: SHH360 0x8224b0c8 ?CanBeStreamed@?$TResource@UTRndModel@@@@QBA_NXZ
+// FUNCTION: SHH360 0x8224b1c8 ??9?$TResource@UTRndModel@@@@QBA_NABU0@@Z
+// FUNCTION: SHH360 0x8224b5b8 ??8?$TResource@$$CBUTHavokSkeletonData@HavokAnimationAPI@@@@QBA_NABU0@@Z
+// FUNCTION: SHH360 0x8224b5d0 ?GetPtr@?$TResource@UTHavokSkeletonData@HavokAnimationAPI@@@@QBAPBUTHavokSkeletonData@HavokAnimationAPI@@XZ
+// FUNCTION: SHH360 0x8224b610 ?IsPtrValid@?$TResource@UTRndModel@@@@QBA_NXZ
+// FUNCTION: SHH360 0x8224b638 ?IsPtrValid@?$TResource@$$CBUTHavokSkeletonData@HavokAnimationAPI@@@@QBA_NXZ
+// FUNCTION: SHH360 0x8224b660 ??0?$TArray@E@@QAA@XZ
+// FUNCTION: SHH360 0x8224b6b8 ??1?$TArray@E@@UAA@XZ
+// FUNCTION: SHH360 0x8224b730 ?Clear@?$TArray@E@@QAAXXZ
+// FUNCTION: SHH360 0x8224b778 ?OnHeapSwitch@?$TArray@E@@UAAXXZ
+// FUNCTION: SHH360 0x8224b798 ?OnHeapReset@?$TArray@E@@UAAXXZ
+// FUNCTION: SHH360 0x8224b800 ?SetLength@?$TArray@E@@QAAXHABE@Z
+// FUNCTION: SHH360 0x8224b898 ??A?$TArray@E@@QAAAAEH@Z
+// FUNCTION: SHH360 0x8224b8a0 ??A?$hkArray@PAVhkaAnimationControl@@@@QBAABQAVhkaAnimationControl@@H@Z
+// FUNCTION: SHH360 0x8224b8b0 ?getSize@?$hkArray@PAVhkaAnimationControl@@@@QBAHXZ
+// FUNCTION: SHH360 0x8224b8b8 ??0?$hkArray@UhkaChunkPoolCinfo@@@@QAA@XZ
+// FUNCTION: SHH360 0x8224b910 ??A?$hkArray@UhkaChunkPoolCinfo@@@@QAAAAUhkaChunkPoolCinfo@@H@Z
+// FUNCTION: SHH360 0x8224b990 ??A?$hkArray@E@@QBAABEH@Z
+// FUNCTION: SHH360 0x8224b9a0 ??A?$hkArray@E@@QAAAAEH@Z
+// FUNCTION: SHH360 0x8224b9b0 ??0?$hkArray@VhkQsTransform@@@@QAA@PAVhkQsTransform@@HH@Z
+// FUNCTION: SHH360 0x8224b9c8 ??0?$hkArray@VhkQsTransform@@@@QAA@XZ
+// FUNCTION: SHH360 0x8224bb30 ??A?$hkArray@VhkQsTransform@@@@QBAABVhkQsTransform@@H@Z
+// FUNCTION: SHH360 0x8224bb48 ??A?$hkArray@VhkQsTransform@@@@QAAAAVhkQsTransform@@H@Z
+// FUNCTION: SHH360 0x8224bb60 ?getSize@?$hkArray@VhkQsTransform@@@@QBAHXZ
+// FUNCTION: SHH360 0x8224bbd0 ?setSizeUnchecked@?$hkArray@VhkQsTransform@@@@QAAXH@Z
+// FUNCTION: SHH360 0x8224bbd8 ?begin@?$hkArray@VhkQsTransform@@@@QBAPBVhkQsTransform@@XZ
+// FUNCTION: SHH360 0x8224bbe0 ?begin@?$hkArray@VhkQsTransform@@@@QAAPAVhkQsTransform@@XZ
+// FUNCTION: SHH360 0x8224bbe8 ??0?$hkArray@C@@QAA@XZ
+// FUNCTION: SHH360 0x8224bc30 ??A?$hkArray@C@@QAAAACH@Z
+// FUNCTION: SHH360 0x8224bca8 ??0?$TArray@UTAnimationRep@TAnimationAPI@@@@QAA@XZ
+// FUNCTION: SHH360 0x8224bd78 ?OnHeapSwitch@?$TArray@UTAnimationRep@TAnimationAPI@@@@UAAXXZ
+// FUNCTION: SHH360 0x8224be00 ?Length@?$TArray@UTAnimationRep@TAnimationAPI@@@@QBAHXZ
+// FUNCTION: SHH360 0x8224be08 ??A?$TArray@UTAnimationRep@TAnimationAPI@@@@QAAAAUTAnimationRep@TAnimationAPI@@H@Z
+// FUNCTION: SHH360 0x8224be10 ??A?$TArray@UTAnimationRep@TAnimationAPI@@@@QBAABUTAnimationRep@TAnimationAPI@@H@Z
+// FUNCTION: SHH360 0x8224c128 ?Length@?$TArray@U?$TResource@$$CBUTHavokSkeletonData@HavokAnimationAPI@@@@@@QBAHXZ
+// FUNCTION: SHH360 0x8224c130 ??A?$TArray@U?$TResource@$$CBUTHavokSkeletonData@HavokAnimationAPI@@@@@@QAAAAU?$TResource@$$CBUTHavokSkeletonData@HavokAnimationAPI@@@@H@Z
+// FUNCTION: SHH360 0x8224c390 ?Length@?$TArray@PAVhkaAnimationBinding@@@@QBAHXZ
+// FUNCTION: SHH360 0x8224c398 ??A?$TArray@PAVhkaAnimationBinding@@@@QAAAAPAVhkaAnimationBinding@@H@Z
+// FUNCTION: SHH360 0x8224c6b0 ?Length@?$TArray@UTAnimCameraInfo@@@@QBAHXZ
+// FUNCTION: SHH360 0x8224c6b8 ??A?$TArray@UTAnimCameraInfo@@@@QBAABUTAnimCameraInfo@@H@Z
+// FUNCTION: SHH360 0x8224c7b0 ?SetLength@?$TArray@H@@QAAXHABH@Z
+// FUNCTION: SHH360 0x8224c860 ??0?$TArray@G@@QAA@XZ
+// FUNCTION: SHH360 0x8224c8b8 ??1?$TArray@G@@UAA@XZ
+// FUNCTION: SHH360 0x8224c930 ?Clear@?$TArray@G@@QAAXXZ
+// FUNCTION: SHH360 0x8224c978 ?OnHeapSwitch@?$TArray@G@@UAAXXZ
+// FUNCTION: SHH360 0x8224c998 ?OnHeapReset@?$TArray@G@@UAAXXZ
+// FUNCTION: SHH360 0x8224ca00 ?Length@?$TArray@G@@QBAHXZ
+// FUNCTION: SHH360 0x8224ca08 ?SetLength@?$TArray@G@@QAAXHABG@Z
+// FUNCTION: SHH360 0x8224cab8 ??A?$TArray@G@@QBAABGH@Z
+// FUNCTION: SHH360 0x8224cd28 ?Length@?$TArray@UTMatrix4@@@@QBAHXZ
+// FUNCTION: SHH360 0x8224cd30 ?SetLength@?$TArray@UTMatrix4@@@@QAAXHABUTMatrix4@@@Z
+// FUNCTION: SHH360 0x8224d038 ??A?$TArray@UTMatrix4@@@@QAAAAUTMatrix4@@H@Z
+// FUNCTION: SHH360 0x8224d050 ?IsEmpty@?$TArray@UTIDString@@@@QBA_NXZ
+// FUNCTION: SHH360 0x8224d070 ?SetLength@?$TArray@UTIDString@@@@QAAXHABUTIDString@@@Z
+// FUNCTION: SHH360 0x8224d140 ??A?$TArray@UTIDString@@@@QAAAAUTIDString@@H@Z
+// FUNCTION: SHH360 0x8224d148 ??0?$TArray@M@@QAA@XZ
+// FUNCTION: SHH360 0x8224d1a0 ??1?$TArray@M@@UAA@XZ
+// FUNCTION: SHH360 0x8224d218 ?OnHeapSwitch@?$TArray@M@@UAAXXZ
+// FUNCTION: SHH360 0x8224d238 ?OnHeapReset@?$TArray@M@@UAAXXZ
+// FUNCTION: SHH360 0x8224d2a0 ?Length@?$TArray@M@@QBAHXZ
+// FUNCTION: SHH360 0x8224d2a8 ?SetLength@?$TArray@M@@QAAXHABM@Z
+// FUNCTION: SHH360 0x8224d400 ??A?$TArray@M@@QBAABMH@Z
+// FUNCTION: SHH360 0x8224d410 ??$array_pool_new@D@@YAPADI@Z
+// FUNCTION: SHH360 0x8224d690 ??0?$hkArray@M@@QAA@XZ
+// FUNCTION: SHH360 0x8224d6d8 ??A?$hkArray@M@@QAAAAMH@Z
+// FUNCTION: SHH360 0x8224d6e8 ?setSize@?$hkArray@M@@QAAXH@Z
+// FUNCTION: SHH360 0x8224d750 ??0?$hkArray@PBVhkaAnimationControl@@@@QAA@XZ
+// FUNCTION: SHH360 0x8224d798 ??A?$hkArray@PBVhkaAnimationControl@@@@QAAAAPBVhkaAnimationControl@@H@Z
+// FUNCTION: SHH360 0x8224d7a8 ?setSize@?$hkArray@PBVhkaAnimationControl@@@@QAAXH@Z
+// FUNCTION: SHH360 0x8224d890 ?AddAndGet@?$TArray@UTFileDependency@@@@QAAAAUTFileDependency@@ABU2@@Z
+// FUNCTION: SHH360 0x8224e0d8 ??0TAnimCameraInfo@@QAA@ABU0@@Z
+// FUNCTION: SHH360 0x8224e420 ?IsPtrType@?$type_utils@UTAnimationRep@TAnimationAPI@@@@SA_NXZ
+// FUNCTION: SHH360 0x8224e428 ?IsInGlobalHeap@?$type_utils@UTAnimationRep@TAnimationAPI@@@@SA_NABUTAnimationRep@TAnimationAPI@@@Z
+// FUNCTION: SHH360 0x8224e430 ?IsPtrType@?$type_utils@U?$TResource@$$CBUTHavokSkeletonData@HavokAnimationAPI@@@@@@SA_NXZ
+// FUNCTION: SHH360 0x8224e438 ?IsInGlobalHeap@?$type_utils@U?$TResource@$$CBUTHavokSkeletonData@HavokAnimationAPI@@@@@@SA_NABU?$TResource@$$CBUTHavokSkeletonData@HavokAnimationAPI@@@@@Z
+// FUNCTION: SHH360 0x8224e440 ?IsPtrType@?$type_utils@PAVhkaAnimationBinding@@@@SA_NXZ
+// FUNCTION: SHH360 0x8224e448 ?IsInGlobalHeap@?$type_utils@PAVhkaAnimationBinding@@@@SA_NPBVhkaAnimationBinding@@@Z
+// FUNCTION: SHH360 0x8224e450 ?IsPtrType@?$type_utils@UTAnimCameraInfo@@@@SA_NXZ
+// FUNCTION: SHH360 0x8224e458 ?IsInGlobalHeap@?$type_utils@UTAnimCameraInfo@@@@SA_NABUTAnimCameraInfo@@@Z
+// FUNCTION: SHH360 0x8224e460 ?IsPtrType@?$type_utils@G@@SA_NXZ
+// FUNCTION: SHH360 0x8224e468 ?IsInGlobalHeap@?$type_utils@G@@SA_NABG@Z
+// FUNCTION: SHH360 0x8224e470 ?Length@?$TArray@E@@QBAHXZ
+// FUNCTION: SHH360 0x8224e478 ?Begin@?$TArray@E@@QAAPAEXZ
+// FUNCTION: SHH360 0x8224e480 ?End@?$TArray@E@@QAAPAEXZ
+// FUNCTION: SHH360 0x8224e490 ?At@?$TArray@E@@QAAAAEH@Z
+// FUNCTION: SHH360 0x8224e518 ?Erase@?$TArray@E@@QAAXPAE0@Z
+// FUNCTION: SHH360 0x8224e5b0 ?Expand@?$TArray@E@@AAAXH@Z
+// FUNCTION: SHH360 0x8224e658 ??$Destroy@PAE@opt@@YAXPAE0@Z
+// FUNCTION: SHH360 0x8224e6d0 ?getCapacity@?$hkArray@VhkQsTransform@@@@QBAHXZ
+// FUNCTION: SHH360 0x8224e7a8 ?getCapacity@?$hkArray@C@@QBAHXZ
+// FUNCTION: SHH360 0x8224e7b8 ?reserve@?$hkArray@C@@QAAXH@Z
+// FUNCTION: SHH360 0x8224e818 ?Begin@?$TArray@UTAnimationRep@TAnimationAPI@@@@QAAPAUTAnimationRep@TAnimationAPI@@XZ
+// FUNCTION: SHH360 0x8224e820 ?End@?$TArray@UTAnimationRep@TAnimationAPI@@@@QAAPAUTAnimationRep@TAnimationAPI@@XZ
+// FUNCTION: SHH360 0x8224e840 ?At@?$TArray@UTAnimationRep@TAnimationAPI@@@@QAAAAUTAnimationRep@TAnimationAPI@@H@Z
+// FUNCTION: SHH360 0x8224ea48 ?Expand@?$TArray@UTAnimationRep@TAnimationAPI@@@@AAAXH@Z
+// FUNCTION: SHH360 0x8224eaf0 ?MoveToNewBuffer@?$TArray@UTAnimationRep@TAnimationAPI@@@@AAAXXZ
+// FUNCTION: SHH360 0x8224ebb8 ?Begin@?$TArray@U?$TResource@$$CBUTHavokSkeletonData@HavokAnimationAPI@@@@@@QAAPAU?$TResource@$$CBUTHavokSkeletonData@HavokAnimationAPI@@@@XZ
+// FUNCTION: SHH360 0x8224ebc0 ?End@?$TArray@U?$TResource@$$CBUTHavokSkeletonData@HavokAnimationAPI@@@@@@QAAPAU?$TResource@$$CBUTHavokSkeletonData@HavokAnimationAPI@@@@XZ
+// FUNCTION: SHH360 0x8224ed80 ??$Destroy@PAU?$TResource@$$CBUTHavokSkeletonData@HavokAnimationAPI@@@@@opt@@YAXPAU?$TResource@$$CBUTHavokSkeletonData@HavokAnimationAPI@@@@0@Z
+// FUNCTION: SHH360 0x8224ed88 ?Begin@?$TArray@PAVhkaAnimationBinding@@@@QAAPAPAVhkaAnimationBinding@@XZ
+// FUNCTION: SHH360 0x8224ed90 ?End@?$TArray@PAVhkaAnimationBinding@@@@QAAPAPAVhkaAnimationBinding@@XZ
+// FUNCTION: SHH360 0x8224ef48 ??$Destroy@PAPAVhkaAnimationBinding@@@opt@@YAXPAPAVhkaAnimationBinding@@0@Z
+// FUNCTION: SHH360 0x8224ef50 ?Begin@?$TArray@UTAnimCameraInfo@@@@QAAPAUTAnimCameraInfo@@XZ
+// FUNCTION: SHH360 0x8224ef58 ?End@?$TArray@UTAnimCameraInfo@@@@QAAPAUTAnimCameraInfo@@XZ
+// FUNCTION: SHH360 0x8224f140 ?Begin@?$TArray@G@@QAAPAGXZ
+// FUNCTION: SHH360 0x8224f148 ?End@?$TArray@G@@QAAPAGXZ
+// FUNCTION: SHH360 0x8224f160 ?At@?$TArray@G@@QAAAAGH@Z
+// FUNCTION: SHH360 0x8224f1e8 ?At@?$TArray@G@@QBAABGH@Z
+// FUNCTION: SHH360 0x8224f270 ?Erase@?$TArray@G@@QAAXPAG0@Z
+// FUNCTION: SHH360 0x8224f318 ?Expand@?$TArray@G@@AAAXH@Z
+// FUNCTION: SHH360 0x8224f3c0 ?MoveToNewBuffer@?$TArray@G@@AAAXXZ
+// FUNCTION: SHH360 0x8224f450 ??$Destroy@PAG@opt@@YAXPAG0@Z
+// FUNCTION: SHH360 0x8224f458 ?Begin@?$TArray@UTMatrix4@@@@QAAPAUTMatrix4@@XZ
+// FUNCTION: SHH360 0x8224f460 ?End@?$TArray@UTMatrix4@@@@QAAPAUTMatrix4@@XZ
+// FUNCTION: SHH360 0x8224f478 ?At@?$TArray@UTMatrix4@@@@QAAAAUTMatrix4@@H@Z
+// FUNCTION: SHH360 0x8224f588 ?Erase@?$TArray@UTMatrix4@@@@QAAXPAUTMatrix4@@0@Z
+// FUNCTION: SHH360 0x8224f648 ?Expand@?$TArray@UTMatrix4@@@@AAAXH@Z
+// FUNCTION: SHH360 0x8224f6f0 ??$Destroy@PAUTMatrix4@@@opt@@YAXPAUTMatrix4@@0@Z
+// FUNCTION: SHH360 0x8224f6f8 ?At@?$TArray@UTIDString@@@@QAAAAUTIDString@@H@Z
+// FUNCTION: SHH360 0x8224f788 ?Begin@?$TArray@M@@QAAPAMXZ
+// FUNCTION: SHH360 0x8224f790 ?End@?$TArray@M@@QAAPAMXZ
+// FUNCTION: SHH360 0x8224f7a8 ?At@?$TArray@M@@QAAAAMH@Z
+// FUNCTION: SHH360 0x8224f830 ?At@?$TArray@M@@QBAABMH@Z
+// FUNCTION: SHH360 0x8224f8b8 ?Erase@?$TArray@M@@QAAXPAM0@Z
+// FUNCTION: SHH360 0x8224f960 ?Expand@?$TArray@M@@AAAXH@Z
+// FUNCTION: SHH360 0x8224fa08 ??$Destroy@PAM@opt@@YAXPAM0@Z
+// FUNCTION: SHH360 0x8224fa10 ?Length@?$TArray@P6AXABUTMatrix4@@AAUTVector@@@Z@@QBAHXZ
+// FUNCTION: SHH360 0x8224fa18 ?Begin@?$TArray@P6AXABUTMatrix4@@AAUTVector@@@Z@@QAAPAP6AXABUTMatrix4@@AAUTVector@@@ZXZ
+// FUNCTION: SHH360 0x8224fa20 ?End@?$TArray@P6AXABUTMatrix4@@AAUTVector@@@Z@@QAAPAP6AXABUTMatrix4@@AAUTVector@@@ZXZ
+// FUNCTION: SHH360 0x8224fbb0 ??$Destroy@PAP6AXABUTMatrix4@@AAUTVector@@@Z@opt@@YAXPAP6AXABUTMatrix4@@AAUTVector@@@Z2@Z
+// FUNCTION: SHH360 0x8224fcb0 ?Begin@?$TArray@UTFileDependency@@@@QAAPAUTFileDependency@@XZ
+// FUNCTION: SHH360 0x8224fcb8 ?End@?$TArray@UTFileDependency@@@@QAAPAUTFileDependency@@XZ
+// FUNCTION: SHH360 0x8224fcd0 ?Back@?$TArray@UTFileDependency@@@@QAAAAUTFileDependency@@XZ
+// FUNCTION: SHH360 0x8224fe50 ??$Destroy@PAUTFileDependency@@@opt@@YAXPAUTFileDependency@@0@Z
+// FUNCTION: SHH360 0x8224fe80 ?IsPtrType@?$type_utils@UTFileDependency@@@@SA_NXZ
+// FUNCTION: SHH360 0x8224fe88 ?IsInGlobalHeap@?$type_utils@UTFileDependency@@@@SA_NABUTFileDependency@@@Z
+// FUNCTION: SHH360 0x8224fe90 ?SetAllocLength@?$TArray@E@@QAAXH@Z
+// FUNCTION: SHH360 0x8224ff90 ??$DestroyOpt@PAE@detail@opt@@YAXPAE0U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x8224ff98 ?getCapacity@?$hkArray@UhkaChunkPoolCinfo@@@@QBAHXZ
+// FUNCTION: SHH360 0x82250140 ?Allocate@?$TArray@UTAnimationRep@TAnimationAPI@@@@CAPAUTAnimationRep@TAnimationAPI@@H@Z
+// FUNCTION: SHH360 0x82250170 ??$UninitializedCopy@PAUTAnimationRep@TAnimationAPI@@PAU12@@opt@@YAXPAUTAnimationRep@TAnimationAPI@@00@Z
+// FUNCTION: SHH360 0x82250328 ??$UninitializedCopy@PAU?$TResource@$$CBUTHavokSkeletonData@HavokAnimationAPI@@@@PAU1@@opt@@YAXPAU?$TResource@$$CBUTHavokSkeletonData@HavokAnimationAPI@@@@00@Z
+// FUNCTION: SHH360 0x82250358 ??$DestroyOpt@PAU?$TResource@$$CBUTHavokSkeletonData@HavokAnimationAPI@@@@@detail@opt@@YAXPAU?$TResource@$$CBUTHavokSkeletonData@HavokAnimationAPI@@@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x822504a0 ??$UninitializedCopy@PAPAVhkaAnimationBinding@@PAPAV1@@opt@@YAXPAPAVhkaAnimationBinding@@00@Z
+// FUNCTION: SHH360 0x822504c8 ??$DestroyOpt@PAPAVhkaAnimationBinding@@@detail@opt@@YAXPAPAVhkaAnimationBinding@@0U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82250620 ??$DestroyOpt@PAUTAnimCameraInfo@@@detail@opt@@YAXPAUTAnimCameraInfo@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82250670 ?SetAllocLength@?$TArray@G@@QAAXH@Z
+// FUNCTION: SHH360 0x82250788 ?Allocate@?$TArray@G@@CAPAGH@Z
+// FUNCTION: SHH360 0x822507b0 ??$UninitializedCopy@PAGPAG@opt@@YAXPAG00@Z
+// FUNCTION: SHH360 0x822507d8 ??$DestroyOpt@PAG@detail@opt@@YAXPAG0U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x822507e0 ?SetAllocLength@?$TArray@UTMatrix4@@@@QAAXH@Z
+// FUNCTION: SHH360 0x82250910 ??$DestroyOpt@PAUTMatrix4@@@detail@opt@@YAXPAUTMatrix4@@0U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82250918 ?SetAllocLength@?$TArray@M@@QAAXH@Z
+// FUNCTION: SHH360 0x82250a30 ??$DestroyOpt@PAM@detail@opt@@YAXPAM0U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82250b50 ??$DestroyOpt@PAP6AXABUTMatrix4@@AAUTVector@@@Z@detail@opt@@YAXPAP6AXABUTMatrix4@@AAUTVector@@@Z2U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82250b58 ?getCapacity@?$hkArray@M@@QBAHXZ
+// FUNCTION: SHH360 0x82250b68 ?getCapacity@?$hkArray@PBVhkaAnimationControl@@@@QBAHXZ
+// FUNCTION: SHH360 0x82250b78 ?Length@?$TArray@UTFileDependency@@@@QBAHXZ
+// FUNCTION: SHH360 0x82250b80 ?At@?$TArray@UTFileDependency@@@@QAAAAUTFileDependency@@H@Z
+// FUNCTION: SHH360 0x82250c08 ?Expand@?$TArray@UTFileDependency@@@@AAAXH@Z
+// FUNCTION: SHH360 0x82250cb0 ?MoveToNewBuffer@?$TArray@UTFileDependency@@@@AAAXXZ
+// FUNCTION: SHH360 0x82250d60 ??$DestroyOpt@PAUTFileDependency@@@detail@opt@@YAXPAUTFileDependency@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82250e20 ??_GTFileDependency@@QAAPAXI@Z
+// FUNCTION: SHH360 0x82250e70 ?Allocate@?$TArray@E@@CAPAEH@Z
+// FUNCTION: SHH360 0x82250e98 ??$UninitializedCopy@PAEPAE@opt@@YAXPAE00@Z
+// FUNCTION: SHH360 0x82250ec0 ??$Move@PAEPAE@opt@@YAXPAE00@Z
+// FUNCTION: SHH360 0x82250f28 ??$UninitializedCopyOpt@PAUTAnimationRep@TAnimationAPI@@PAU12@@detail@opt@@YAXPAUTAnimationRep@TAnimationAPI@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82251018 ??$Move@PAU?$TResource@$$CBUTHavokSkeletonData@HavokAnimationAPI@@@@PAU1@@opt@@YAXPAU?$TResource@$$CBUTHavokSkeletonData@HavokAnimationAPI@@@@00@Z
+// FUNCTION: SHH360 0x82251048 ??$UninitializedCopyOpt@PAU?$TResource@$$CBUTHavokSkeletonData@HavokAnimationAPI@@@@PAU1@@detail@opt@@YAXPAU?$TResource@$$CBUTHavokSkeletonData@HavokAnimationAPI@@@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82251120 ??$Move@PAPAVhkaAnimationBinding@@PAPAV1@@opt@@YAXPAPAVhkaAnimationBinding@@00@Z
+// FUNCTION: SHH360 0x82251140 ??$UninitializedCopyOpt@PAPAVhkaAnimationBinding@@PAPAV1@@detail@opt@@YAXPAPAVhkaAnimationBinding@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82251240 ??$Move@PAUTAnimCameraInfo@@PAU1@@opt@@YAXPAUTAnimCameraInfo@@00@Z
+// FUNCTION: SHH360 0x82251270 ??$UninitializedCopyOpt@PAUTAnimCameraInfo@@PAU1@@detail@opt@@YAXPAUTAnimCameraInfo@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x822512c8 ??$Move@PAGPAG@opt@@YAXPAG00@Z
+// FUNCTION: SHH360 0x822512e8 ??$UninitializedCopyOpt@PAGPAG@detail@opt@@YAXPAG00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82251310 ?Allocate@?$TArray@UTMatrix4@@@@CAPAUTMatrix4@@H@Z
+// FUNCTION: SHH360 0x82251338 ??$UninitializedCopy@PAUTMatrix4@@PAU1@@opt@@YAXPAUTMatrix4@@00@Z
+// FUNCTION: SHH360 0x82251380 ??$Move@PAUTMatrix4@@PAU1@@opt@@YAXPAUTMatrix4@@00@Z
+// FUNCTION: SHH360 0x822513a0 ?Allocate@?$TArray@M@@CAPAMH@Z
+// FUNCTION: SHH360 0x822513c8 ??$UninitializedCopy@PAMPAM@opt@@YAXPAM00@Z
+// FUNCTION: SHH360 0x822513f0 ??$Move@PAMPAM@opt@@YAXPAM00@Z
+// FUNCTION: SHH360 0x82251438 ??$UninitializedCopy@PAP6AXABUTMatrix4@@AAUTVector@@@ZPAP6AX01@Z@opt@@YAXPAP6AXABUTMatrix4@@AAUTVector@@@Z22@Z
+// FUNCTION: SHH360 0x82251460 ??$Move@PAP6AXABUTMatrix4@@AAUTVector@@@ZPAP6AX01@Z@opt@@YAXPAP6AXABUTMatrix4@@AAUTVector@@@Z22@Z
+// FUNCTION: SHH360 0x82251480 ?SetAllocLength@?$TArray@UTFileDependency@@@@QAAXH@Z
+// FUNCTION: SHH360 0x822515b8 ?Allocate@?$TArray@UTFileDependency@@@@CAPAUTFileDependency@@H@Z
+// FUNCTION: SHH360 0x822515e0 ??$UninitializedCopy@PAUTFileDependency@@PAU1@@opt@@YAXPAUTFileDependency@@00@Z
+// FUNCTION: SHH360 0x82251630 ??4TAnimCameraInfo@@QAAAAU0@ABU0@@Z
+// FUNCTION: SHH360 0x82251678 ??$UninitializedCopyOpt@PAEPAE@detail@opt@@YAXPAE00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x822516a0 ??$MoveOpt@E@detail@opt@@YAXPAE00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82251700 ??$placement_new@UTAnimationRep@TAnimationAPI@@U12@@@YAPAUTAnimationRep@TAnimationAPI@@PAXABU01@@Z
+// FUNCTION: SHH360 0x82251738 ??$MoveOpt@PAU?$TResource@$$CBUTHavokSkeletonData@HavokAnimationAPI@@@@PAU1@@detail@opt@@YAXPAU?$TResource@$$CBUTHavokSkeletonData@HavokAnimationAPI@@@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82251768 ??$placement_new@U?$TResource@$$CBUTHavokSkeletonData@HavokAnimationAPI@@@@U1@@@YAPAU?$TResource@$$CBUTHavokSkeletonData@HavokAnimationAPI@@@@PAXABU0@@Z
+// FUNCTION: SHH360 0x82251788 ??$MoveOpt@PAVhkaAnimationBinding@@@detail@opt@@YAXPAPAVhkaAnimationBinding@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82251808 ??$placement_new@UTAnimCameraInfo@@U1@@@YAPAUTAnimCameraInfo@@PAXABU0@@Z
+// FUNCTION: SHH360 0x82251860 ??$MoveOpt@G@detail@opt@@YAXPAG00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82251880 ??$UninitializedCopyOpt@PAUTMatrix4@@PAU1@@detail@opt@@YAXPAUTMatrix4@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x822518c0 ??$MoveOpt@UTMatrix4@@@detail@opt@@YAXPAUTMatrix4@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x822518e0 ??$UninitializedCopyOpt@PAMPAM@detail@opt@@YAXPAM00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82251908 ??$MoveOpt@M@detail@opt@@YAXPAM00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82251928 ??$UninitializedCopyOpt@PAP6AXABUTMatrix4@@AAUTVector@@@ZPAP6AX01@Z@detail@opt@@YAXPAP6AXABUTMatrix4@@AAUTVector@@@Z22U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82251950 ??$MoveOpt@P6AXABUTMatrix4@@AAUTVector@@@Z@detail@opt@@YAXPAP6AXABUTMatrix4@@AAUTVector@@@Z22U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82251a50 ??$Move@PAUTFileDependency@@PAU1@@opt@@YAXPAUTFileDependency@@00@Z
+// FUNCTION: SHH360 0x82251a80 ??$UninitializedCopyOpt@PAUTFileDependency@@PAU1@@detail@opt@@YAXPAUTFileDependency@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82251ac8 ??4TFileDependency@@QAAAAU0@ABU0@@Z
+// FUNCTION: SHH360 0x82251b18 ??$MoveOpt@PAUTFileDependency@@PAU1@@detail@opt@@YAXPAUTFileDependency@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82251b80 ??$placement_new@UTFileDependency@@U1@@@YAPAUTFileDependency@@PAXABU0@@Z

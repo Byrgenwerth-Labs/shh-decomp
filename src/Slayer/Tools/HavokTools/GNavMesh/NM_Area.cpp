@@ -873,3 +873,17 @@ bool operator==(const TNMFaceAtr& fa1, const TNMFaceAtr& fa2)
 	bEqual &= (fa1.m_pAdvNavObj == fa2.m_pAdvNavObj);
 	return bEqual;
 }
+
+// Inline and compiler-generated functions emitted by this object.
+// FUNCTION: SHH360 0x829ceac8 ??8TVectorP@@QBA_NABU0@@Z
+// FUNCTION: SHH360 0x829cece8 ??0TNMEdge@@QAA@IIGGEEG@Z
+// FUNCTION: SHH360 0x829ced30 ?AddAreaFace@TNMEdge@@QAA_NUTNMFaceLocater@@@Z
+// FUNCTION: SHH360 0x829cee18 ?SetCenter@TNMFace@@QAAXAAUTVector@@@Z
+// FUNCTION: SHH360 0x829cee30 ?GetBound@TNMFace@@QAAAAUTBoundBox@@XZ
+// FUNCTION: SHH360 0x829cee38 ?SetEdgeIdxs@TNMFace@@QAAXGGG@Z
+// FUNCTION: SHH360 0x829cf6c0 ??A?$TArray@UTBoundBox@@@@QAAAAUTBoundBox@@H@Z
+// FUNCTION: SHH360 0x829cf6c8 ??A?$TArray@UTNMFaceSector@@@@QAAAAUTNMFaceSector@@H@Z
+// FUNCTION: SHH360 0x829cf6d8 ??A?$TArray@U?$TArray@G@@@@QAAAAU?$TArray@G@@H@Z
+// FUNCTION: SHH360 0x829cf6e8 ??A?$TArray@UTSurfaceOptions@@@@QAAAAUTSurfaceOptions@@H@Z
+// FUNCTION: SHH360 0x829cf6f0 ??A?$TArray@UTEdgeOptions@@@@QAAAAUTEdgeOptions@@H@Z
+// FUNCTION: SHH360 0x829d06f0 ??0TNMFaceSector@@QAA@XZ

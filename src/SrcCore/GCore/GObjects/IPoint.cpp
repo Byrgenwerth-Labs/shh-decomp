@@ -360,58 +360,37 @@ bool IPointSpawnPlayer::ShouldSpawnPlayer() const // FUNCTION: SHH 0x1046cc10 //
 void IPointSpawnPlayer::SpawnPlayer(ICharacter* pPlayer) // FUNCTION: SHH 0x1046d0f0 // FUNCTION: SHH360 0x824c3598
 {
 	ASSERTMSG(pPlayer, TErrorString("IPointSpawnPlayer %s attempt to spawn a null character", m_instanceName.ToCharPtr()));
-
 	m_pPlayer = pPlayer;
-
-
-
-
-
-
-
-
-
 	pPlayer->m_pTriggerWhenDead = m_pPlayerDeathTrigger;
 	pPlayer->m_pTriggerWhenSpawned = m_pSpawnTrigger;
-
-
 	if (!m_dLightEffects.IsEmpty())
 	{
 		TGO::GetPlayer()->m_dLightEffects = m_dLightEffects;
 		m_dLightEffects.Clear();
 	}
-
 	if (!m_characterVariation.IsEmpty())
 	{
 		pPlayer->m_idsVariationName = m_characterVariation;
-
-
 		static_cast<ICharacterVariationManager*>(ICharacterVariationManager::GetSingleton())->InitCharacterVariation(pPlayer);
-
-
 		static_cast<IWoundManager*>(IWoundManager::GetSingleton())->InitCharacterWounds(pPlayer);
 	}
-
-
 	TGameLoadLog::Message(TString("Spawning player at ISpawnPointPlayer %d", GetID()).GetBufPtr());
-
 }
-
-void IPointSpawnPlayer::SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList) // FUNCTION: SHH 0x1046d350 // STUB: SHH360 0x824c0468
+void IPointSpawnPlayer::SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList) // FUNCTION: SHH 0x1046d350 // FUNCTION: SHH360 0x824c0468
 {
+#ifndef _XBOX
 	dList.Add(new TInstRenderDataDirection(TInstRenderDataDirection::showDir_zPos));
 	for (int i = 0; i < m_dInitialTriggerList.Length(); ++i)
 		dList.Add(new TInstRenderDataLink(this, m_dInitialTriggerList[i], TRGB(1.0f, 0.0f, 1.0f), true, 1.0f, false));
 	if (m_pSpawnTrigger.GetPtr())
 		dList.Add(new TInstRenderDataLink(this, m_pSpawnTrigger, TRGB(0.25f, 0.25f, 0.25f), true, 1.0f, false));
 	IPoint::SlayEd_QueryDrawInfo(dList);
+#endif
 }
-
 const char* IPointSpawnPlayer::SlayEd_QueryDrawSpriteID() // FUNCTION: SHH 0x1046d7f0 // FUNCTION: SHH360 0x824c0470
 {
 	return "Spawn";
 }
-
 void IPointSpawnPlayer::Prop_Serialize() // FUNCTION: SHH 0x1046d800 // FUNCTION: SHH360 0x824c2668
 {
 	IPoint::Prop_Serialize();
@@ -421,7 +400,6 @@ void IPointSpawnPlayer::Prop_Serialize() // FUNCTION: SHH 0x1046d800 // FUNCTION
 	GetClassScriptDef()->Prop_AddIDStr("CharacterVariation Name", m_characterVariation, 0)->SetHelpText("Set this to one of the Character Variation Names in the gameinfo CharacterVariation.xml");
 	GetClassScriptDef()->Prop_AddBool("Snap To Ground", m_bSnapToGround, 0);
 }
-
 // FUNCTION: SHH 0x1046e150 ?GetTypeInfo@IPoint@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x824c0bb8
 // FUNCTION: SHH 0x1046e180 ?GetParentTypeInfo@IPoint@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x824c0bf0
 // FUNCTION: SHH 0x1046e1b0 ?GetTypeName@IPoint@@UAEPBDXZ // FUNCTION: SHH360 0x824c0290
@@ -442,7 +420,6 @@ void IPointSpawnPlayer::Prop_Serialize() // FUNCTION: SHH 0x1046d800 // FUNCTION
 // FUNCTION: SHH 0x1046f840 ??_E?$TScriptDefTemplate@UIPoint@@@@UAEPAXI@Z // FUNCTION: SHH360 0x824c08f8
 // FUNCTION: SHH 0x1046fbe0 ??_E?$TScriptDefTemplate@UIPointWarp@@@@UAEPAXI@Z // FUNCTION: SHH360 0x824c0948
 // FUNCTION: SHH 0x1046ff80 ??_E?$TScriptDefTemplate@UIPointSpawnPlayer@@@@UAEPAXI@Z // FUNCTION: SHH360 0x824c0998
-
 // FUNCTION: SHH 0x1046e570 ?Clear@?$TArray@UTLightEffectInfo@@@@QAEXXZ // FUNCTION: SHH360 0x824c20a0
 // FUNCTION: SHH 0x1046e9a0 ??1?$TArray@PAUIPointWarp@@@@UAE@XZ // FUNCTION: SHH360 0x824c1508
 // FUNCTION: SHH 0x1046ea90 ?OnHeapSwitch@?$TArray@PAUIPointWarp@@@@UAEXXZ // FUNCTION: SHH360 0x824c0a40
@@ -453,7 +430,6 @@ void IPointSpawnPlayer::Prop_Serialize() // FUNCTION: SHH 0x1046d800 // FUNCTION
 // FUNCTION: SHH 0x1046f670 ?GetTypeInfo@?$TScriptDefTemplate@UIPoint@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x824c0cc0
 // FUNCTION: SHH 0x1046fc30 ?CreateInstance@?$TScriptDefTemplate@UIPointSpawnPlayer@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x824c0820
 // FUNCTION: SHH 0x1046fdb0 ?GetTypeInfo@?$TScriptDefTemplate@UIPointSpawnPlayer@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x824c0d30
-
 template void TArray<TLightEffectInfo>::Clear();
 template TArray<IPointWarp*>::~TArray();
 template void TArray<IPointWarp*>::OnHeapSwitch();
@@ -463,7 +439,6 @@ template IInstance* TScriptDefTemplate<IPoint>::CreateInstance();
 template TTypeInfoPrim TScriptDefTemplate<IPoint>::GetTypeInfo();
 template IInstance* TScriptDefTemplate<IPointSpawnPlayer>::CreateInstance();
 template TTypeInfoPrim TScriptDefTemplate<IPointSpawnPlayer>::GetTypeInfo();
-
 // FUNCTION: SHH 0x1046e620 ?Clear@?$TArray@UTWarpData@IPointWarp@@@@QAEXXZ // FUNCTION: SHH360 0x824c14c0
 template void TArray<IPointWarp::TWarpData>::Clear();
 // FUNCTION: SHH 0x1046e6c0 ?Add@?$TArray@UTWarpData@IPointWarp@@@@QAEHABUTWarpData@IPointWarp@@@Z // FUNCTION: SHH360 0x824c2360
@@ -492,6 +467,39 @@ template TTypeInfoPrim TScriptDefTemplate<IPointWarp>::GetTypeInfo();
 template IInstance* TScriptDefTemplate<IPointWarp>::CreateDefaultInstance();
 // FUNCTION: SHH 0x1046fde0 ?CreateDefaultInstance@?$TScriptDefTemplate@UIPointSpawnPlayer@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x824c1fa8
 template IInstance* TScriptDefTemplate<IPointSpawnPlayer>::CreateDefaultInstance();
-
 // FUNCTION: SHH 0x1046ebd0 ?Insert@?$TArray@UTWarpData@IPointWarp@@@@QAEPAUTWarpData@IPointWarp@@PAU23@ABU23@@Z // FUNCTION: SHH360 0x824c2440
 template IPointWarp::TWarpData* TArray<IPointWarp::TWarpData>::Insert(IPointWarp::TWarpData*, IPointWarp::TWarpData const&);
+// Inline and compiler-generated functions emitted by this object.
+// FUNCTION: SHH360 0x824c01d8 ??1?$TScriptDefTemplate@UIPoint@@@@UAA@XZ
+// FUNCTION: SHH360 0x824c0338 ??1?$TScriptDefTemplate@UIPointWarp@@@@UAA@XZ
+// FUNCTION: SHH360 0x824c03c0 ??1?$TScriptDefTemplate@UIPointSpawnPlayer@@@@UAA@XZ
+// FUNCTION: SHH360 0x824c0480 ??0?$TScriptDefTemplate@UIPoint@@@@QAA@PBD0IH@Z
+// FUNCTION: SHH360 0x824c06a8 ??0?$TScriptDefTemplate@UIPointWarp@@@@QAA@PBD0IH@Z
+// FUNCTION: SHH360 0x824c06f0 ?GetRTTIName@IPointWarp@@SAPBDXZ
+// FUNCTION: SHH360 0x824c07d8 ??0?$TScriptDefTemplate@UIPointSpawnPlayer@@@@QAA@PBD0IH@Z
+// FUNCTION: SHH360 0x824c09e8 ??0?$TArray@PAUIPointWarp@@@@QAA@XZ
+// FUNCTION: SHH360 0x824c0a60 ?Length@?$TArray@PAUIPointWarp@@@@QBAHXZ
+// FUNCTION: SHH360 0x824c0a68 ?IsPtrType@?$type_utils@UTWarpData@IPointWarp@@@@SA_NXZ
+// FUNCTION: SHH360 0x824c0a70 ?IsInGlobalHeap@?$type_utils@UTWarpData@IPointWarp@@@@SA_NABUTWarpData@IPointWarp@@@Z
+// FUNCTION: SHH360 0x824c0a78 ?Begin@?$TArray@UTLightEffectInfo@@@@QBAPBUTLightEffectInfo@@XZ
+// FUNCTION: SHH360 0x824c0a80 ?End@?$TArray@UTLightEffectInfo@@@@QBAPBUTLightEffectInfo@@XZ
+// FUNCTION: SHH360 0x824c0aa0 ?Begin@?$TArray@PAUIPointWarp@@@@QAAPAPAUIPointWarp@@XZ
+// FUNCTION: SHH360 0x824c0aa8 ?End@?$TArray@PAUIPointWarp@@@@QAAPAPAUIPointWarp@@XZ
+// FUNCTION: SHH360 0x824c0b48 ?Capacity@?$TArray@UTWarpData@IPointWarp@@@@QBAHXZ
+// FUNCTION: SHH360 0x824c0b80 ??$DestroyOpt@PAPAUIPointWarp@@@detail@opt@@YAXPAPAUIPointWarp@@0U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x824c0b88 ??$placement_new@UTWarpData@IPointWarp@@U12@@@YAPAUTWarpData@IPointWarp@@PAXABU01@@Z
+// FUNCTION: SHH360 0x824c0c28 ?GetRTTI@IPointWarp@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x824c0d68 ?IsEmpty@?$TArray@UTLightEffectInfo@@@@QBA_NXZ
+// FUNCTION: SHH360 0x824c0d88 ??A?$TArray@PAUIPointWarp@@@@QAAAAPAUIPointWarp@@H@Z
+// FUNCTION: SHH360 0x824c0d90 ??$Destroy@PAPAUIPointWarp@@@opt@@YAXPAPAUIPointWarp@@0@Z
+// FUNCTION: SHH360 0x824c0d98 ??$MoveBackwardsOpt@PAUTWarpData@IPointWarp@@PAU12@@detail@opt@@YAXPAUTWarpData@IPointWarp@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x824c0dd8 ??$UninitializedCopyOpt@PAUTWarpData@IPointWarp@@PAU12@@detail@opt@@YAXPAUTWarpData@IPointWarp@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x824c0e18 ??$MoveOpt@PAUTWarpData@IPointWarp@@PAU12@@detail@opt@@YAXPAUTWarpData@IPointWarp@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x824c1700 ??$MoveBackwards@PAUTWarpData@IPointWarp@@PAU12@@opt@@YAXPAUTWarpData@IPointWarp@@00@Z
+// FUNCTION: SHH360 0x824c1748 ??$UninitializedCopy@PAUTWarpData@IPointWarp@@PAU12@@opt@@YAXPAUTWarpData@IPointWarp@@00@Z
+// FUNCTION: SHH360 0x824c1790 ??$Move@PAUTWarpData@IPointWarp@@PAU12@@opt@@YAXPAUTWarpData@IPointWarp@@00@Z
+// FUNCTION: SHH360 0x824c2130 ?Reset@?$TArray@UTLightEffectInfo@@@@QAAXXZ
+// FUNCTION: SHH360 0x824c2570 ?Reserve@?$TArray@UTLightEffectInfo@@@@QAAXH@Z
+// FUNCTION: SHH360 0x824c2800 ??$Add@PBUTLightEffectInfo@@@?$TArray@UTLightEffectInfo@@@@QAAXPBUTLightEffectInfo@@0@Z
+// FUNCTION: SHH360 0x824c3488 ?Add@?$TArray@UTLightEffectInfo@@@@QAAXABU1@@Z
+// FUNCTION: SHH360 0x824c34f8 ??4?$TArray@UTLightEffectInfo@@@@QAAAAU0@ABU0@@Z

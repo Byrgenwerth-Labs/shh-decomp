@@ -231,7 +231,11 @@ protected:
 	float m_controlX; /* +0x1C0 */
 	float m_controlZ; /* +0x1C4 */
 	// PC: 93 (0x5d in TAI::ClearControls; places m_pSpecialLaunchTarget at +0x228, sizeof 0x230); X360: 77.
+#ifdef _XBOX
+	bool m_buttonState[77]; /* +0x1C8 */
+#else
 	bool m_buttonState[93]; /* +0x1C8 */
+#endif
 public:
 	void Event_UnGhost();
 	void Event_Delete();

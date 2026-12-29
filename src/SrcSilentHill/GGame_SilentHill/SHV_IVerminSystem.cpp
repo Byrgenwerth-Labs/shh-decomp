@@ -1166,8 +1166,7 @@ IVerminSystem::~IVerminSystem() // FUNCTION: SHH 0x10ec8480 // FUNCTION: SHH360 
 
 
 
-
-
+#ifndef _XBOX
 int IVerminSystem::SlayEd_Tick(float fElapsed) // FUNCTION: SHH 0x10ec8710
 {
 	bool bDirty = false;
@@ -1190,6 +1189,7 @@ int IVerminSystem::SlayEd_Tick(float fElapsed) // FUNCTION: SHH 0x10ec8710
 		return Parent::SlayEd_Tick(fElapsed) | 2;
 	return Parent::SlayEd_Tick(fElapsed);
 }
+#endif
 
 void IVerminSystem::Prop_Serialize() // FUNCTION: SHH 0x10ec8820 // FUNCTION: SHH360 0x82b98ee0
 {
@@ -1198,7 +1198,7 @@ void IVerminSystem::Prop_Serialize() // FUNCTION: SHH 0x10ec8820 // FUNCTION: SH
 	GetClassScriptDef()->Prop_AddInstPtrList("ReactTo", m_dpReactTo, 64, 0)->SetHelpText("Link to any IObject that the vermin should react to.")->nSlayEdPropType = 2;
 }
 
-void IVerminSystem::PreCache() // FUNCTION: SHH 0x10ec88d0 // STUB: SHH360 0x82b92598
+void IVerminSystem::PreCache() // FUNCTION: SHH 0x10ec88d0 // FUNCTION: SHH360 0x82b92598
 {
 	IStandard->base.pIF->pRes->BeginStreamGroup(-1);
 
@@ -1209,7 +1209,7 @@ void IVerminSystem::PreCache() // FUNCTION: SHH 0x10ec88d0 // STUB: SHH360 0x82b
 	IStandard->base.pIF->pRes->EndStreamGroup();
 }
 
-void IVerminSystem::InitInLevel() // FUNCTION: SHH 0x10ec8950 // STUB: SHH360 0x82b9d8e0
+void IVerminSystem::InitInLevel() // FUNCTION: SHH 0x10ec8950 // FUNCTION: SHH360 0x82b9d8e0
 {
 	if (!ISplineManager::s_pSplineManager)
 		TGO::Object_Spawn(ISplineManager::GetClassScriptDef(), 0, m4Identity);
@@ -1279,7 +1279,7 @@ void IVerminSystem::Tick(const TGTickParams& params) // FUNCTION: SHH 0x10ec8cd0
 	TTimerManager::PopTimer(__FILE__, __LINE__);
 }
 
-void IVerminSystem::Trigger() // FUNCTION: SHH 0x10ec8f70 // STUB: SHH360 0x82b917b8
+void IVerminSystem::Trigger() // FUNCTION: SHH 0x10ec8f70 // FUNCTION: SHH360 0x82b917b8
 {
 	SetManagerFlags(managerFlags | MANAGERFLAG_UNK8);
 
@@ -1320,19 +1320,27 @@ void IVerminSystem::UnTrigger() // FUNCTION: SHH 0x10ec9070 // FUNCTION: SHH360 
 const char* g_verminSplineStart[2] = { "Start Spawning", "Start Dispersed" };
 const char* g_vemrinSplineBehavior[5] = { "Trigger to Restart", "Trigger to Reverse", "Restart until Untrigger", "Reverse until Untrigger", "Roam" };
 
-IVerminSystem::TVerminTemplate::TVerminTemplate() // FUNCTION: SHH 0x10ec9090 // STUB: SHH360 0x82b92eb0
+IVerminSystem::TVerminTemplate::TVerminTemplate() // FUNCTION: SHH 0x10ec9090 // FUNCTION: SHH360 0x82b92eb0
 : m_splineBehavior(2), m_splineStart(0), m_bStayAtSpawnPointUntilReact(false), m_numVermin(1), m_spawnTime(0.0f), m_minScale(1.0f), m_maxScale(1.0f), m_minSpeed(1.0f), m_maxSpeed(1.0f)
 {
 }
-void IVerminSystem::TVerminTemplate::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x10ec91e0 // STUB: SHH360 0x82b94480
+void IVerminSystem::TVerminTemplate::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x10ec91e0 // FUNCTION: SHH360 0x82b94480
 {
+#ifndef _XBOX
 	if (!unk000.Length())
 		unk000.Add(TIDStringLiteral("None"));
 
+#endif
+#ifdef _XBOX
+	pScriptDef->Prop_AddIDStr("Vermin", m_idsVerminName, 0)->SetHelpText("Select the vermin");
+#else
 	pScriptDef->Prop_AddDataDrpIDStr("Vermin", m_idsVerminName, 0, unk000)->SetHelpText("Select the vermin");
+#endif
 	pScriptDef->Prop_AddInt("Number of Vermin", m_numVermin, 0, 1, 0x7fffffff)->SetHelpText("How many vermin of this type should the system have");
 	pScriptDef->Prop_AddFlt("Spawn Time", m_spawnTime, 0, 0.0f, 1e38f)->SetHelpText("Over how much time shoud these randomly spawn");
+#ifndef _XBOX
 	pScriptDef->Prop_AddInstPtrList("Splines", m_dpSplines, 64, 0)->SetHelpText("Spline the vermin should path on")->nSlayEdPropType = 2;
+#endif
 	pScriptDef->Prop_AddIntList("SplineID", m_dSplineID, 64, 6, 0x80000000, 0x7fffffff);
 	pScriptDef->Prop_AddDrp("Spline Behavior", m_splineBehavior, 0, g_vemrinSplineBehavior, 5)->SetHelpText("Determines the behavior of the spline.");
 	pScriptDef->Prop_AddDrp("Spline Start", m_splineStart, 0, g_verminSplineStart, 2)->SetHelpText("Determines if the vermin should start already dispersed or start normaly.");
@@ -1346,6 +1354,7 @@ void IVerminSystem::TVerminTemplate::Prop_Serialize(TScriptDef* pScriptDef) // F
 	pScriptDef->Prop_AddInstPtrList("ReactTo", m_dpReactTo, 64, 0)->SetHelpText("Link to any IObject that the vermin should react to.");
 }
 
+#ifndef _XBOX
 void IVerminSystem::TVerminTemplate::SlayEd_QueryDrawInfo(IVerminSystem* pSystem, TArray<TInstRenderData*>& dList) // FUNCTION: SHH 0x10ec9590
 {
 	unk000.Clear();
@@ -1389,23 +1398,17 @@ void IVerminSystem::TVerminTemplate::SlayEd_QueryDrawInfo(IVerminSystem* pSystem
 		dList.Add(new TInstRenderDataLink(pSystem, m_dpSpawnPoint[i], TRGB(0.0f, 0.0f, 0.0f), true, 1.0f, false));
 	}
 }
+#endif
 
 
 
 
-
-
-
-
-
-
-
-void IVerminSystem::TVerminTemplate::PreCache() // FUNCTION: SHH 0x10ec9ef0 // STUB: SHH360 0x82b918c8
+void IVerminSystem::TVerminTemplate::PreCache() // FUNCTION: SHH 0x10ec9ef0 // FUNCTION: SHH360 0x82b918c8
 {
 	static_cast<IVerminManager*>(IVerminManager::GetSingleton())->PreCacheVerminTemplate(m_idsVerminName);
 }
 
-bool IVerminSystem::TVerminTemplate::InitInLevel() // FUNCTION: SHH 0x10ec9f30 // STUB: SHH360 0x82b93a08
+bool IVerminSystem::TVerminTemplate::InitInLevel() // FUNCTION: SHH 0x10ec9f30 // FUNCTION: SHH360 0x82b93a08
 {
 	if (!static_cast<IVerminManager*>(IVerminManager::GetSingleton())->InitVerminTemplate(m_idsVerminName))
 		return false;
@@ -1444,7 +1447,7 @@ IBound* IVerminSystem::TVerminTemplate::InBound(const TVector& position) // FUNC
 	}
 	return 0;
 }
-void IVerminSystem::RegisterStreamingCallbacks() // FUNCTION: SHH 0x10eca170 // STUB: SHH360 0x82b926d0
+void IVerminSystem::RegisterStreamingCallbacks() // FUNCTION: SHH 0x10eca170 // FUNCTION: SHH360 0x82b926d0
 {
 	for (unsigned int i = 0, numi = m_dVerminTemplate.Length(); i < numi; ++i)
 	{
@@ -1491,11 +1494,7 @@ void IVerminSystem::StreamingCallbackLoad(TResource_Base* pMasterResource, void*
 }
 
 
-
-
-
-
-
+#ifndef _XBOX
 void IVerminSystem::SlayEd_Init() // FUNCTION: SHH 0x10ec8500
 {
 }
@@ -1513,6 +1512,7 @@ const char* IVerminSystem::SlayEd_QueryDrawSpriteID() // FUNCTION: SHH 0x10ec870
 {
 	return "verminsystem";
 }
+#endif
 
 // FUNCTION: SHH 0x10ecc9a0 ??_EIVerminManager@@UAEPAXI@Z // Compiler-generated deleting destructor. // FUNCTION: SHH360 0x82b97920
 // FUNCTION: SHH 0x10eccb50 ??_EIVerminSystem@@UAEPAXI@Z // Compiler-generated deleting destructor. // FUNCTION: SHH360 0x82b95cb8
@@ -1635,11 +1635,11 @@ template void TArray<IVerminManager::TVermin>::OnHeapSwitch();
 template void TArray<IVerminManager::TVermin>::OnHeapReset();
 // FUNCTION: SHH 0x10ecdba0 ??0?$TArray@UTVerminTemplate@IVerminSystem@@@@QAE@XZ // FUNCTION: SHH360 0x82b90048
 template TArray<IVerminSystem::TVerminTemplate>::TArray();
-// FUNCTION: SHH 0x10ecdc20 ??1?$TArray@UTVerminTemplate@IVerminSystem@@@@UAE@XZ // STUB: SHH360 0x82b94868
+// FUNCTION: SHH 0x10ecdc20 ??1?$TArray@UTVerminTemplate@IVerminSystem@@@@UAE@XZ // FUNCTION: SHH360 0x82b94868
 template TArray<IVerminSystem::TVerminTemplate>::~TArray();
 // FUNCTION: SHH 0x10ecdd20 ?OnHeapSwitch@?$TArray@UTVerminTemplate@IVerminSystem@@@@UAEXXZ // FUNCTION: SHH360 0x82b900a0
 template void TArray<IVerminSystem::TVerminTemplate>::OnHeapSwitch();
-// FUNCTION: SHH 0x10ecdd60 ?OnHeapReset@?$TArray@UTVerminTemplate@IVerminSystem@@@@UAEXXZ // STUB: SHH360 0x82b94908
+// FUNCTION: SHH 0x10ecdd60 ?OnHeapReset@?$TArray@UTVerminTemplate@IVerminSystem@@@@UAEXXZ // FUNCTION: SHH360 0x82b94908
 template void TArray<IVerminSystem::TVerminTemplate>::OnHeapReset();
 // FUNCTION: SHH 0x10ecde30 ??0?$TArray@UTVermin@IVerminSystem@@@@QAE@XZ // FUNCTION: SHH360 0x82b900c8
 template TArray<IVerminSystem::TVermin>::TArray();
@@ -1665,7 +1665,7 @@ template void opt::Destroy<IVerminManager::TVermin::TState*>(IVerminManager::TVe
 template IVerminManager::TVermin& TArray<IVerminManager::TVermin>::At(int);
 // FUNCTION: SHH 0x10ecfde0 ??$Destroy@PAUTVermin@IVerminManager@@@opt@@YAXPAUTVermin@IVerminManager@@0@Z
 template void opt::Destroy<IVerminManager::TVermin*>(IVerminManager::TVermin*, IVerminManager::TVermin*);
-// FUNCTION: SHH 0x10ed02d0 ?At@?$TArray@UTVerminTemplate@IVerminSystem@@@@QAEAAUTVerminTemplate@IVerminSystem@@H@Z // STUB: SHH360 0x82b903e0
+// FUNCTION: SHH 0x10ed02d0 ?At@?$TArray@UTVerminTemplate@IVerminSystem@@@@QAEAAUTVerminTemplate@IVerminSystem@@H@Z // FUNCTION: SHH360 0x82b903e0
 template IVerminSystem::TVerminTemplate& TArray<IVerminSystem::TVerminTemplate>::At(int);
 // FUNCTION: SHH 0x10ed03d0 ??$Destroy@PAUTVerminTemplate@IVerminSystem@@@opt@@YAXPAUTVerminTemplate@IVerminSystem@@0@Z // FUNCTION: SHH360 0x82b93cb8
 template void opt::Destroy<IVerminSystem::TVerminTemplate*>(IVerminSystem::TVerminTemplate*, IVerminSystem::TVerminTemplate*);
@@ -1715,9 +1715,9 @@ template void* TProperty_GroupList<IVerminSystem::TVerminTemplate>::GetPropertyD
 template IVerminSystem::TVerminTemplate* TProperty_GroupList<IVerminSystem::TVerminTemplate>::GetValue(void* const, short)const ;
 // FUNCTION: SHH 0x10ed23c0 ??$Prop_AddGrpList__@UTVerminTemplate@IVerminSystem@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTVerminTemplate@IVerminSystem@@@@FG0H@Z // STUB: SHH360 0x82b98540
 template TProperty* TPropertySystem::Prop_AddGrpList__<IVerminSystem::TVerminTemplate, TScriptDef>(const char*, TArray<IVerminSystem::TVerminTemplate>&, short, unsigned short, const char*, int);
-// FUNCTION: SHH 0x10ed32c0 ?SetValue@?$TProperty_GroupList@UTVerminTemplate@IVerminSystem@@@@UAEXPAXABQAUTVerminTemplate@IVerminSystem@@F@Z // STUB: SHH360 0x82b96d38
+// FUNCTION: SHH 0x10ed32c0 ?SetValue@?$TProperty_GroupList@UTVerminTemplate@IVerminSystem@@@@UAEXPAXABQAUTVerminTemplate@IVerminSystem@@F@Z // FUNCTION: SHH360 0x82b96d38
 template void TProperty_GroupList<IVerminSystem::TVerminTemplate>::SetValue(void*, IVerminSystem::TVerminTemplate* const&, short);
-// FUNCTION: SHH 0x10ed33f0 ?SerializeList@?$TProperty_GroupList@UTVerminTemplate@IVerminSystem@@@@MAEXAAUTArchive@@PAX1@Z // STUB: SHH360 0x82b98740
+// FUNCTION: SHH 0x10ed33f0 ?SerializeList@?$TProperty_GroupList@UTVerminTemplate@IVerminSystem@@@@MAEXAAUTArchive@@PAX1@Z // FUNCTION: SHH360 0x82b98740
 template void TProperty_GroupList<IVerminSystem::TVerminTemplate>::SerializeList(TArchive&, void*, void*);
 // FUNCTION: SHH 0x10ed3550 ?SerializeItem@?$TProperty_GroupList@UTVerminTemplate@IVerminSystem@@@@MAEXAAUTArchive@@PAX1F@Z // FUNCTION: SHH360 0x82b93e68
 template void TProperty_GroupList<IVerminSystem::TVerminTemplate>::SerializeItem(TArchive&, void*, void*, short);
@@ -1725,9 +1725,9 @@ template void TProperty_GroupList<IVerminSystem::TVerminTemplate>::SerializeItem
 template void TProperty_GroupList<IVerminSystem::TVerminTemplate>::ConstrainItem(void*, short);
 // FUNCTION: SHH 0x10ed35f0 ?NewProperty@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTVerminTemplate@IVerminSystem@@@@UTVerminTemplate@IVerminSystem@@UTProperty_GroupInterface@@PAU23@@@UBEPAUTProperty@@XZ // FUNCTION: SHH360 0x82b94b68
 template TProperty* TPropertyTemplateBase<TProperty_GroupList<IVerminSystem::TVerminTemplate>, IVerminSystem::TVerminTemplate, TProperty_GroupInterface, IVerminSystem::TVerminTemplate*>::NewProperty()const ;
-// FUNCTION: SHH 0x10ed36a0 ?AddItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTVerminTemplate@IVerminSystem@@@@UTVerminTemplate@IVerminSystem@@UTProperty_GroupInterface@@PAU23@@@UAEHQAX0@Z // STUB: SHH360 0x82b98860
+// FUNCTION: SHH 0x10ed36a0 ?AddItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTVerminTemplate@IVerminSystem@@@@UTVerminTemplate@IVerminSystem@@UTProperty_GroupInterface@@PAU23@@@UAEHQAX0@Z // FUNCTION: SHH360 0x82b98860
 template int TPropertyTemplateBase<TProperty_GroupList<IVerminSystem::TVerminTemplate>, IVerminSystem::TVerminTemplate, TProperty_GroupInterface, IVerminSystem::TVerminTemplate*>::AddItem(void* const, void* const);
-// FUNCTION: SHH 0x10ed3790 ?RemoveItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTVerminTemplate@IVerminSystem@@@@UTVerminTemplate@IVerminSystem@@UTProperty_GroupInterface@@PAU23@@@UAEXQAXF@Z // STUB: SHH360 0x82b97548
+// FUNCTION: SHH 0x10ed3790 ?RemoveItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTVerminTemplate@IVerminSystem@@@@UTVerminTemplate@IVerminSystem@@UTProperty_GroupInterface@@PAU23@@@UAEXQAXF@Z // FUNCTION: SHH360 0x82b97548
 template void TPropertyTemplateBase<TProperty_GroupList<IVerminSystem::TVerminTemplate>, IVerminSystem::TVerminTemplate, TProperty_GroupInterface, IVerminSystem::TVerminTemplate*>::RemoveItem(void* const, short);
 // FUNCTION: SHH 0x10ed37d0 ?GetListLength@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTVerminTemplate@IVerminSystem@@@@UTVerminTemplate@IVerminSystem@@UTProperty_GroupInterface@@PAU23@@@UBEHQAX@Z // FUNCTION: SHH360 0x82b93138
 template int TPropertyTemplateBase<TProperty_GroupList<IVerminSystem::TVerminTemplate>, IVerminSystem::TVerminTemplate, TProperty_GroupInterface, IVerminSystem::TVerminTemplate*>::GetListLength(void* const)const ;
@@ -1751,11 +1751,11 @@ template void TArray<IVerminManager::TVermin::TState>::SetLength(int, IVerminMan
 template TArray<IVerminManager::TVermin>& TArray<IVerminManager::TVermin>::operator=(TArray<IVerminManager::TVermin> const&);
 // FUNCTION: SHH 0x10ed4280 ?SetLength@?$TArray@UTVermin@IVerminManager@@@@QAEXHABUTVermin@IVerminManager@@@Z // FUNCTION: SHH360 0x82b994e8
 template void TArray<IVerminManager::TVermin>::SetLength(int, IVerminManager::TVermin const&);
-// FUNCTION: SHH 0x10ed47b0 ?SetLength@?$TArray@UTVerminTemplate@IVerminSystem@@@@QAEXHABUTVerminTemplate@IVerminSystem@@@Z // STUB: SHH360 0x82b98200
+// FUNCTION: SHH 0x10ed47b0 ?SetLength@?$TArray@UTVerminTemplate@IVerminSystem@@@@QAEXHABUTVerminTemplate@IVerminSystem@@@Z // FUNCTION: SHH360 0x82b98200
 template void TArray<IVerminSystem::TVerminTemplate>::SetLength(int, IVerminSystem::TVerminTemplate const&);
-// FUNCTION: SHH 0x10ed4900 ?Add@?$TArray@UTVerminTemplate@IVerminSystem@@@@QAEHABUTVerminTemplate@IVerminSystem@@@Z // STUB: SHH360 0x82b982a8
+// FUNCTION: SHH 0x10ed4900 ?Add@?$TArray@UTVerminTemplate@IVerminSystem@@@@QAEHABUTVerminTemplate@IVerminSystem@@@Z // FUNCTION: SHH360 0x82b982a8
 template int TArray<IVerminSystem::TVerminTemplate>::Add(IVerminSystem::TVerminTemplate const&);
-// FUNCTION: SHH 0x10ed4b70 ?Remove@?$TArray@UTVerminTemplate@IVerminSystem@@@@QAE_NH@Z // STUB: SHH360 0x82b96de8
+// FUNCTION: SHH 0x10ed4b70 ?Remove@?$TArray@UTVerminTemplate@IVerminSystem@@@@QAE_NH@Z // FUNCTION: SHH360 0x82b96de8
 template bool TArray<IVerminSystem::TVerminTemplate>::Remove(int);
 // FUNCTION: SHH 0x10ed4be0 ?Expand@?$TArray@UTVermin@IVerminSystem@@@@AAEXH@Z // FUNCTION: SHH360 0x82b975a8
 template void TArray<IVerminSystem::TVermin>::Expand(int);
@@ -1795,11 +1795,11 @@ template void TArray<IVerminManager::TVermin>::Erase(IVerminManager::TVermin*, I
 template void TArray<IVerminManager::TVermin>::SetAllocLength(int);
 // FUNCTION: SHH 0x10ed6c40 ?Expand@?$TArray@UTVermin@IVerminManager@@@@AAEXH@Z // FUNCTION: SHH360 0x82b993b0
 template void TArray<IVerminManager::TVermin>::Expand(int);
-// FUNCTION: SHH 0x10ed74f0 ?Erase@?$TArray@UTVerminTemplate@IVerminSystem@@@@QAEXPAUTVerminTemplate@IVerminSystem@@0@Z // STUB: SHH360 0x82b96a70
+// FUNCTION: SHH 0x10ed74f0 ?Erase@?$TArray@UTVerminTemplate@IVerminSystem@@@@QAEXPAUTVerminTemplate@IVerminSystem@@0@Z // FUNCTION: SHH360 0x82b96a70
 template void TArray<IVerminSystem::TVerminTemplate>::Erase(IVerminSystem::TVerminTemplate*, IVerminSystem::TVerminTemplate*);
 // FUNCTION: SHH 0x10ed75f0 ?Expand@?$TArray@UTVerminTemplate@IVerminSystem@@@@AAEXH@Z // FUNCTION: SHH360 0x82b97f90
 template void TArray<IVerminSystem::TVerminTemplate>::Expand(int);
-// FUNCTION: SHH 0x10ed7690 ?MoveToNewBuffer@?$TArray@UTVerminTemplate@IVerminSystem@@@@AAEXXZ // STUB: SHH360 0x82b97bf8
+// FUNCTION: SHH 0x10ed7690 ?MoveToNewBuffer@?$TArray@UTVerminTemplate@IVerminSystem@@@@AAEXXZ // FUNCTION: SHH360 0x82b97bf8
 template void TArray<IVerminSystem::TVerminTemplate>::MoveToNewBuffer();
 // FUNCTION: SHH 0x10ed7c20 ??4?$TArray@UTMesh@TVermin@IVerminManager@@@@QAEAAU0@ABU0@@Z // FUNCTION: SHH360 0x82b95c10
 template TArray<IVerminManager::TVermin::TMesh>& TArray<IVerminManager::TVermin::TMesh>::operator=(TArray<IVerminManager::TVermin::TMesh> const&);
@@ -1823,9 +1823,9 @@ template IVerminManager::TVermin* TArray<IVerminManager::TVermin>::Allocate(int)
 template void TArray<IVerminManager::TVermin>::MoveToNewBuffer();
 // FUNCTION: SHH 0x10ed82f0 ??$Add@PBUTVermin@IVerminManager@@@?$TArray@UTVermin@IVerminManager@@@@QAEXPBUTVermin@IVerminManager@@0@Z
 template void TArray<IVerminManager::TVermin>::Add<IVerminManager::TVermin const*>(IVerminManager::TVermin const*, IVerminManager::TVermin const*);
-// FUNCTION: SHH 0x10ed8600 ?SetAllocLength@?$TArray@UTVerminTemplate@IVerminSystem@@@@QAEXH@Z // STUB: SHH360 0x82b97c88
+// FUNCTION: SHH 0x10ed8600 ?SetAllocLength@?$TArray@UTVerminTemplate@IVerminSystem@@@@QAEXH@Z // FUNCTION: SHH360 0x82b97c88
 template void TArray<IVerminSystem::TVerminTemplate>::SetAllocLength(int);
-// FUNCTION: SHH 0x10ed87c0 ?Allocate@?$TArray@UTVerminTemplate@IVerminSystem@@@@CAPAUTVerminTemplate@IVerminSystem@@H@Z // STUB: SHH360 0x82b90980
+// FUNCTION: SHH 0x10ed87c0 ?Allocate@?$TArray@UTVerminTemplate@IVerminSystem@@@@CAPAUTVerminTemplate@IVerminSystem@@H@Z // FUNCTION: SHH360 0x82b90980
 template IVerminSystem::TVerminTemplate* TArray<IVerminSystem::TVerminTemplate>::Allocate(int);
 // FUNCTION: SHH 0x10ed8c20 ?Reset@?$TArray@UTMesh@TVermin@IVerminManager@@@@QAEXXZ // FUNCTION: SHH360 0x82b91eb8
 template void TArray<IVerminManager::TVermin::TMesh>::Reset();
@@ -1868,25 +1868,25 @@ template TProperty* TScriptDef::Prop_AddInstPtrList<IBound>(const char*, TArray<
 // FUNCTION: SHH 0x10ed2d00 ??1TMesh@TVermin@IVerminManager@@QAE@XZ // Verify the compiler-generated body and its member lifetimes.
 // FUNCTION: SHH 0x10ed2d90 ??1TState@TVermin@IVerminManager@@QAE@XZ // Verify the compiler-generated body and its member lifetimes.
 // FUNCTION: SHH 0x10ed2e20 ??1TVermin@IVerminManager@@QAE@XZ // Verify the compiler-generated body and its member lifetimes.
-// FUNCTION: SHH 0x10ed2f00 ??1TVerminTemplate@IVerminSystem@@QAE@XZ // Verify the compiler-generated body and its member lifetimes. // STUB: SHH360 0x82b92b20
-// FUNCTION: SHH 0x10ed3b80 ??4TVerminTemplate@IVerminSystem@@QAEAAU01@ABU01@@Z // Verify the compiler-generated body and its member lifetimes. // STUB: SHH360 0x82b96690
+// FUNCTION: SHH 0x10ed2f00 ??1TVerminTemplate@IVerminSystem@@QAE@XZ // Verify the compiler-generated body and its member lifetimes. // FUNCTION: SHH360 0x82b92b20
+// FUNCTION: SHH 0x10ed3b80 ??4TVerminTemplate@IVerminSystem@@QAEAAU01@ABU01@@Z // Verify the compiler-generated body and its member lifetimes. // FUNCTION: SHH360 0x82b96690
 // FUNCTION: SHH 0x10ed3d30 ??_G?$TPropertyTemplateBase@U?$TProperty_GroupList@UTVerminTemplate@IVerminSystem@@@@UTVerminTemplate@IVerminSystem@@UTProperty_GroupInterface@@PAU23@@@UAEPAXI@Z // Verify the compiler-generated body and its member lifetimes. // FUNCTION: SHH360 0x82b934f8
 // FUNCTION: SHH 0x10ed4d00 ??$MoveOpt@PAUTVermin@IVerminSystem@@PAU12@@detail@opt@@YAXPAUTVermin@IVerminSystem@@00U?$IsPODTag@$0A@@01@@Z // Verify the typed container copy or move. // FUNCTION: SHH360 0x82b967a0
 // FUNCTION: SHH 0x10ed52c0 ??0TMesh@TVermin@IVerminManager@@QAE@ABU012@@Z // Verify the compiler-generated body and its member lifetimes. // FUNCTION: SHH360 0x82b90e80
 // FUNCTION: SHH 0x10ed5380 ??0TState@TVermin@IVerminManager@@QAE@ABU012@@Z // Verify the compiler-generated body and its member lifetimes. // FUNCTION: SHH360 0x82b95930
 // FUNCTION: SHH 0x10ed5520 ??0TVermin@IVerminManager@@QAE@ABU01@@Z // Verify the compiler-generated body and its member lifetimes. // FUNCTION: SHH360 0x82b98908
-// FUNCTION: SHH 0x10ed56c0 ??0TVerminTemplate@IVerminSystem@@QAE@ABU01@@Z // Verify the compiler-generated body and its member lifetimes. // STUB: SHH360 0x82b967f8
+// FUNCTION: SHH 0x10ed56c0 ??0TVerminTemplate@IVerminSystem@@QAE@ABU01@@Z // Verify the compiler-generated body and its member lifetimes. // FUNCTION: SHH360 0x82b967f8
 // FUNCTION: SHH 0x10ed7910 ??4TMesh@TVermin@IVerminManager@@QAEAAU012@ABU012@@Z // Verify the compiler-generated body and its member lifetimes. // FUNCTION: SHH360 0x82b90828
 // FUNCTION: SHH 0x10ed79a0 ??4TState@TVermin@IVerminManager@@QAEAAU012@ABU012@@Z // Verify the compiler-generated body and its member lifetimes. // FUNCTION: SHH360 0x82b95b48
 // FUNCTION: SHH 0x10ed7ad0 ??4TVermin@IVerminManager@@QAEAAU01@ABU01@@Z // Verify the compiler-generated body and its member lifetimes. // FUNCTION: SHH360 0x82b98a70
 // FUNCTION: SHH 0x10ed7e60 ??$UninitializedCopy@PAUTMesh@TVermin@IVerminManager@@PAU123@@opt@@YAXPAUTMesh@TVermin@IVerminManager@@00@Z // Verify the typed container copy or move. // FUNCTION: SHH360 0x82b92d80
 // FUNCTION: SHH 0x10ed8160 ??$UninitializedCopy@PAUTState@TVermin@IVerminManager@@PAU123@@opt@@YAXPAUTState@TVermin@IVerminManager@@00@Z // Verify the typed container copy or move. // FUNCTION: SHH360 0x82b96ed8
 // FUNCTION: SHH 0x10ed8330 ??$UninitializedCopy@PAUTVermin@IVerminManager@@PAU12@@opt@@YAXPAUTVermin@IVerminManager@@00@Z // Verify the typed container copy or move. // FUNCTION: SHH360 0x82b99218
-// FUNCTION: SHH 0x10ed8810 ??$UninitializedCopy@PAUTVerminTemplate@IVerminSystem@@PAU12@@opt@@YAXPAUTVerminTemplate@IVerminSystem@@00@Z // Verify the typed container copy or move. // STUB: SHH360 0x82b978a0
+// FUNCTION: SHH 0x10ed8810 ??$UninitializedCopy@PAUTVerminTemplate@IVerminSystem@@PAU12@@opt@@YAXPAUTVerminTemplate@IVerminSystem@@00@Z // Verify the typed container copy or move. // FUNCTION: SHH360 0x82b978a0
 // FUNCTION: SHH 0x10ed8d20 ??$MoveOpt@PAUTMesh@TVermin@IVerminManager@@PAU123@@detail@opt@@YAXPAUTMesh@TVermin@IVerminManager@@00U?$IsPODTag@$0A@@01@@Z // Verify the typed container copy or move. // FUNCTION: SHH360 0x82b92030
 // FUNCTION: SHH 0x10ed8ee0 ??$MoveOpt@PAUTState@TVermin@IVerminManager@@PAU123@@detail@opt@@YAXPAUTState@TVermin@IVerminManager@@00U?$IsPODTag@$0A@@01@@Z // Verify the typed container copy or move. // FUNCTION: SHH360 0x82b96b90
 // FUNCTION: SHH 0x10ed8fa0 ??$MoveOpt@PAUTVermin@IVerminManager@@PAU12@@detail@opt@@YAXPAUTVermin@IVerminManager@@00U?$IsPODTag@$0A@@01@@Z // Verify the typed container copy or move. // FUNCTION: SHH360 0x82b98e58
-// FUNCTION: SHH 0x10ed9330 ??$MoveOpt@PAUTVerminTemplate@IVerminSystem@@PAU12@@detail@opt@@YAXPAUTVerminTemplate@IVerminSystem@@00U?$IsPODTag@$0A@@01@@Z // Verify the typed container copy or move. // STUB: SHH360 0x82b96fa8
+// FUNCTION: SHH 0x10ed9330 ??$MoveOpt@PAUTVerminTemplate@IVerminSystem@@PAU12@@detail@opt@@YAXPAUTVerminTemplate@IVerminSystem@@00U?$IsPODTag@$0A@@01@@Z // Verify the typed container copy or move. // FUNCTION: SHH360 0x82b96fa8
 
 // FUNCTION: SHH 0x10ed88e0 ??$Serialize@UIVerminManager@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAUIVerminManager@@AAUTArchive@@@Z // FUNCTION: SHH360 0x82b99a58
 template void TXMLPropertyTextStreamWriter::Serialize<IVerminManager>(TXMLPropertyFormatter&, char const*, IVerminManager&, TArchive&);
@@ -1910,3 +1910,121 @@ template void TXMLPropertyFormatter::Deserialize<IVerminManager>(char const*, IV
 // FUNCTION: SHH 0x10ece640 ??$XML_Deserialize@UIVerminManager@@@TXMLDataLoader@@SA_NPBDAAUIVerminManager@@ABUTFileName@@_N@Z // STUB: SHH360 0x82b9a5d8
 // FUNCTION: SHH 0x10ed15d0 ??$XML_DeserializeDelegate@UIVerminManager@@@TXMLDataLoader@@SA_NPBDAAUIVerminManager@@ABUTFileName@@IP6APAXAAUTArchive@@H2PAX@Z@Z // STUB: SHH360 0x82b90538
 // FUNCTION: SHH 0x10ed1b50 ??$XML_SerializeBinaryOnlyIfNeeded@UIVerminManager@@@TXMLDataLoader@@SAXAAUIVerminManager@@ABUTFileName@@I@Z // STUB: SHH360 0x82b9a1e0
+
+// Inline and compiler-generated functions emitted by this object.
+// FUNCTION: SHH360 0x82b8f800 ?GetSkelState@TGMAnimMesh@@QAAPAUTSkeletonState@TAnimationAPI@@XZ
+// FUNCTION: SHH360 0x82b8f808 ?SetScaleFactor@TGMAnimMesh@@QAAXM@Z
+// FUNCTION: SHH360 0x82b8fa10 ??1?$TScriptDefTemplate@UIVerminManager@@@@UAA@XZ
+// FUNCTION: SHH360 0x82b8fb40 ??1?$TScriptDefTemplate@UIVerminSystem@@@@UAA@XZ
+// FUNCTION: SHH360 0x82b8fbc0 ??0?$TScriptDefTemplate@UIVerminManager@@@@QAA@PBD0IH@Z
+// FUNCTION: SHH360 0x82b8fc08 ?GetRTTIName@IVerminManager@@SAPBDXZ
+// FUNCTION: SHH360 0x82b8fcf0 ??0?$TScriptDefTemplate@UIVerminSystem@@@@QAA@PBD0IH@Z
+// FUNCTION: SHH360 0x82b8fd38 ?GetRTTIName@IVerminSystem@@SAPBDXZ
+// FUNCTION: SHH360 0x82b90040 ?Length@?$TArray@U?$IInstancePtr@UIBound@@@@@@QBAHXZ
+// FUNCTION: SHH360 0x82b900c0 ?Length@?$TArray@UTVerminTemplate@IVerminSystem@@@@QBAHXZ
+// FUNCTION: SHH360 0x82b90140 ?Length@?$TArray@UTVermin@IVerminSystem@@@@QBAHXZ
+// FUNCTION: SHH360 0x82b90148 ?IsPtrType@?$type_utils@U?$IInstancePtr@UIBound@@@@@@SA_NXZ
+// FUNCTION: SHH360 0x82b90150 ?IsInGlobalHeap@?$type_utils@U?$IInstancePtr@UIBound@@@@@@SA_NABU?$IInstancePtr@UIBound@@@@@Z
+// FUNCTION: SHH360 0x82b90158 ?Begin@?$TArray@UTAccumulatedMatrixData@TGMMesh@@@@QAAPAUTAccumulatedMatrixData@TGMMesh@@XZ
+// FUNCTION: SHH360 0x82b902f8 ?Begin@?$TArray@U?$IInstancePtr@UIBound@@@@@@QAAPAU?$IInstancePtr@UIBound@@@@XZ
+// FUNCTION: SHH360 0x82b90300 ?End@?$TArray@U?$IInstancePtr@UIBound@@@@@@QAAPAU?$IInstancePtr@UIBound@@@@XZ
+// FUNCTION: SHH360 0x82b903a0 ??0?$IInstancePtr@UIBound@@@@QAA@ABU0@@Z
+// FUNCTION: SHH360 0x82b903b8 ?GetPtr@?$IInstancePtr@UIBound@@@@QBAPAUIBound@@XZ
+// FUNCTION: SHH360 0x82b903c0 ?Begin@?$TArray@UTVerminTemplate@IVerminSystem@@@@QAAPAUTVerminTemplate@IVerminSystem@@XZ
+// FUNCTION: SHH360 0x82b903c8 ?End@?$TArray@UTVerminTemplate@IVerminSystem@@@@QAAPAUTVerminTemplate@IVerminSystem@@XZ
+// FUNCTION: SHH360 0x82b90468 ?Begin@?$TArray@UTVermin@IVerminSystem@@@@QAAPAUTVermin@IVerminSystem@@XZ
+// FUNCTION: SHH360 0x82b90470 ?End@?$TArray@UTVermin@IVerminSystem@@@@QAAPAUTVermin@IVerminSystem@@XZ
+// FUNCTION: SHH360 0x82b90698 ?IsPtrType@?$type_utils@UTVermin@IVerminSystem@@@@SA_NXZ
+// FUNCTION: SHH360 0x82b906a0 ?IsInGlobalHeap@?$type_utils@UTVermin@IVerminSystem@@@@SA_NABUTVermin@IVerminSystem@@@Z
+// FUNCTION: SHH360 0x82b906a8 ?Length@?$TArray@UTAccumulatedMatrixData@TGMMesh@@@@QBAHXZ
+// FUNCTION: SHH360 0x82b906b0 ??$DestroyOpt@PAUTAccumulatedMatrixData@TGMMesh@@@detail@opt@@YAXPAUTAccumulatedMatrixData@TGMMesh@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82b90768 ??_G?$IInstancePtr@UIBound@@@@QAAPAXI@Z
+// FUNCTION: SHH360 0x82b907a8 ?IsPtrType@?$type_utils@UTVerminTemplate@IVerminSystem@@@@SA_NXZ
+// FUNCTION: SHH360 0x82b907b0 ?IsInGlobalHeap@?$type_utils@UTVerminTemplate@IVerminSystem@@@@SA_NABUTVerminTemplate@IVerminSystem@@@Z
+// FUNCTION: SHH360 0x82b907b8 ?Begin@?$TArray@PAUTSplineCR@@@@QBAPBQAUTSplineCR@@XZ
+// FUNCTION: SHH360 0x82b907c0 ?End@?$TArray@PAUTSplineCR@@@@QBAPBQAUTSplineCR@@XZ
+// FUNCTION: SHH360 0x82b907d8 ?Back@?$TArray@UTMesh@TVermin@IVerminManager@@@@QAAAAUTMesh@TVermin@IVerminManager@@XZ
+// FUNCTION: SHH360 0x82b907e8 ?Back@?$TArray@UTState@TVermin@IVerminManager@@@@QAAAAUTState@TVermin@IVerminManager@@XZ
+// FUNCTION: SHH360 0x82b907f8 ?Back@?$TArray@UTVermin@IVerminManager@@@@QAAAAUTVermin@IVerminManager@@XZ
+// FUNCTION: SHH360 0x82b90808 ?Begin@?$TArray@U?$IInstancePtr@UIBound@@@@@@QBAPBU?$IInstancePtr@UIBound@@@@XZ
+// FUNCTION: SHH360 0x82b90810 ?End@?$TArray@U?$IInstancePtr@UIBound@@@@@@QBAPBU?$IInstancePtr@UIBound@@@@XZ
+// FUNCTION: SHH360 0x82b908a8 ?IsPtrType@?$type_utils@UTMesh@TVermin@IVerminManager@@@@SA_NXZ
+// FUNCTION: SHH360 0x82b908b0 ?IsInGlobalHeap@?$type_utils@UTMesh@TVermin@IVerminManager@@@@SA_NABUTMesh@TVermin@IVerminManager@@@Z
+// FUNCTION: SHH360 0x82b908b8 ?IsPtrType@?$type_utils@UTState@TVermin@IVerminManager@@@@SA_NXZ
+// FUNCTION: SHH360 0x82b908c0 ?IsInGlobalHeap@?$type_utils@UTState@TVermin@IVerminManager@@@@SA_NABUTState@TVermin@IVerminManager@@@Z
+// FUNCTION: SHH360 0x82b908c8 ?IsPtrType@?$type_utils@UTVermin@IVerminManager@@@@SA_NXZ
+// FUNCTION: SHH360 0x82b908d0 ?IsInGlobalHeap@?$type_utils@UTVermin@IVerminManager@@@@SA_NABUTVermin@IVerminManager@@@Z
+// FUNCTION: SHH360 0x82b90950 ??4?$IInstancePtr@UIBound@@@@QAAAAU0@ABU0@@Z
+// FUNCTION: SHH360 0x82b90960 ??$placement_new@U?$IInstancePtr@UIBound@@@@U1@@@YAPAU?$IInstancePtr@UIBound@@@@PAXABU0@@Z
+// FUNCTION: SHH360 0x82b909a8 ??$Serialize@UIVerminManager@@@TXMLPropertyTextStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUIVerminManager@@AAUTArchive@@@Z
+// FUNCTION: SHH360 0x82b909c0 ?Begin@?$TArray@UTMesh@TVermin@IVerminManager@@@@QBAPBUTMesh@TVermin@IVerminManager@@XZ
+// FUNCTION: SHH360 0x82b909c8 ?End@?$TArray@UTMesh@TVermin@IVerminManager@@@@QBAPBUTMesh@TVermin@IVerminManager@@XZ
+// FUNCTION: SHH360 0x82b909e0 ?Begin@?$TArray@UTState@TVermin@IVerminManager@@@@QBAPBUTState@TVermin@IVerminManager@@XZ
+// FUNCTION: SHH360 0x82b909e8 ?End@?$TArray@UTState@TVermin@IVerminManager@@@@QBAPBUTState@TVermin@IVerminManager@@XZ
+// FUNCTION: SHH360 0x82b90a00 ??$Deserialize@UIVerminManager@@@TXMLPropertyBinaryStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUIVerminManager@@PBUTXMLPropNodeLink@@@Z
+// FUNCTION: SHH360 0x82b90a18 ??$Deserialize@UIVerminManager@@@TXMLPropertyTextStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAUIVerminManager@@PBUTXMLPropNodeLink@@@Z
+// FUNCTION: SHH360 0x82b90a30 ??$Deserialize@UIVerminManager@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAUIVerminManager@@PBUTXMLPropNodeLink@@@Z
+// FUNCTION: SHH360 0x82b90aa0 ?GetRTTI@IVerminManager@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82b90ad8 ?GetRTTI@IVerminSystem@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82b90e00 ??A?$TArray@UTMesh@TVermin@IVerminManager@@@@QAAAAUTMesh@TVermin@IVerminManager@@H@Z
+// FUNCTION: SHH360 0x82b90e08 ??A?$TArray@UTState@TVermin@IVerminManager@@@@QAAAAUTState@TVermin@IVerminManager@@H@Z
+// FUNCTION: SHH360 0x82b90e10 ??A?$TArray@UTVermin@IVerminManager@@@@QAAAAUTVermin@IVerminManager@@H@Z
+// FUNCTION: SHH360 0x82b90e18 ??A?$TArray@U?$IInstancePtr@UIBound@@@@@@QAAAAU?$IInstancePtr@UIBound@@@@H@Z
+// FUNCTION: SHH360 0x82b90e20 ??A?$TArray@UTVerminTemplate@IVerminSystem@@@@QAAAAUTVerminTemplate@IVerminSystem@@H@Z
+// FUNCTION: SHH360 0x82b90e28 ??A?$TArray@UTVermin@IVerminSystem@@@@QAAAAUTVermin@IVerminSystem@@H@Z
+// FUNCTION: SHH360 0x82b90e30 ??B?$IInstancePtr@UIBound@@@@QBAPAUIBound@@XZ
+// FUNCTION: SHH360 0x82b90e38 ??C?$IInstancePtr@UIBound@@@@QBAPAUIBound@@XZ
+// FUNCTION: SHH360 0x82b90e40 ?End@?$TArray@UTAccumulatedMatrixData@TGMMesh@@@@QAAPAUTAccumulatedMatrixData@TGMMesh@@XZ
+// FUNCTION: SHH360 0x82b90e60 ??$Destroy@PAUTAccumulatedMatrixData@TGMMesh@@@opt@@YAXPAUTAccumulatedMatrixData@TGMMesh@@0@Z
+// FUNCTION: SHH360 0x82b90e68 ?Back@?$TArray@UTVermin@IVerminSystem@@@@QAAAAUTVermin@IVerminSystem@@XZ
+// FUNCTION: SHH360 0x82b90e78 ??$DestroyOpt@PAU?$IInstancePtr@UIBound@@@@@detail@opt@@YAXPAU?$IInstancePtr@UIBound@@@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82b90ef8 ??$UninitializedCopyOpt@PAU?$IInstancePtr@UIBound@@@@PAU1@@detail@opt@@YAXPAU?$IInstancePtr@UIBound@@@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82b90f28 ??$MoveOpt@PAU?$IInstancePtr@UIBound@@@@PAU1@@detail@opt@@YAXPAU?$IInstancePtr@UIBound@@@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82b90f58 ??$placement_new@UTMesh@TVermin@IVerminManager@@U123@@@YAPAUTMesh@TVermin@IVerminManager@@PAXABU012@@Z
+// FUNCTION: SHH360 0x82b91b40 ?Clear@?$TArray@UTAccumulatedMatrixData@TGMMesh@@@@QAAXXZ
+// FUNCTION: SHH360 0x82b91bf0 ??$Destroy@PAU?$IInstancePtr@UIBound@@@@@opt@@YAXPAU?$IInstancePtr@UIBound@@@@0@Z
+// FUNCTION: SHH360 0x82b91bf8 ??$UninitializedCopy@PAU?$IInstancePtr@UIBound@@@@PAU1@@opt@@YAXPAU?$IInstancePtr@UIBound@@@@00@Z
+// FUNCTION: SHH360 0x82b91ea0 ?Reserve@?$TArray@PAUTSplineCR@@@@QAAXH@Z
+// FUNCTION: SHH360 0x82b91f48 ??$UninitializedCopyOpt@PAUTMesh@TVermin@IVerminManager@@PAU123@@detail@opt@@YAXPAUTMesh@TVermin@IVerminManager@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82b92130 ?ClearAccumulatedMatrixDelta@TGMMesh@@QAAXXZ
+// FUNCTION: SHH360 0x82b92cb0 ??_GTVerminTemplate@IVerminSystem@@QAAPAXI@Z
+// FUNCTION: SHH360 0x82b92d30 ??_GTVermin@IVerminSystem@@QAAPAXI@Z
+// FUNCTION: SHH360 0x82b92db0 ??$Move@PAUTMesh@TVermin@IVerminManager@@PAU123@@opt@@YAXPAUTMesh@TVermin@IVerminManager@@00@Z
+// FUNCTION: SHH360 0x82b92de0 ?Reserve@?$TArray@U?$IInstancePtr@UIBound@@@@@@QAAXH@Z
+// FUNCTION: SHH360 0x82b930a0 ??1?$TPropertyTemplateBase@U?$TProperty_GroupList@UTVerminTemplate@IVerminSystem@@@@UTVerminTemplate@IVerminSystem@@UTProperty_GroupInterface@@PAU23@@@UAA@XZ
+// FUNCTION: SHH360 0x82b930f8 ??0?$TPropertyTemplateBase@U?$TProperty_GroupList@UTVerminTemplate@IVerminSystem@@@@UTVerminTemplate@IVerminSystem@@UTProperty_GroupInterface@@PAU23@@@QAA@XZ
+// FUNCTION: SHH360 0x82b93310 ?GetRTTIName@?$TProperty_GroupList@UTVerminTemplate@IVerminSystem@@@@SAPBDXZ
+// FUNCTION: SHH360 0x82b933a0 ?GetRTTI@?$TProperty_GroupList@UTVerminTemplate@IVerminSystem@@@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82b93578 ??$DestroyOpt@PAUTVerminTemplate@IVerminSystem@@@detail@opt@@YAXPAUTVerminTemplate@IVerminSystem@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82b93748 ??$DestroyOpt@PAUTVermin@IVerminSystem@@@detail@opt@@YAXPAUTVermin@IVerminSystem@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82b93d70 ??0?$TProperty_GroupList@UTVerminTemplate@IVerminSystem@@@@QAA@PBDH@Z
+// FUNCTION: SHH360 0x82b94110 ??0?$TProperty_GroupList@UTVerminTemplate@IVerminSystem@@@@QAA@XZ
+// FUNCTION: SHH360 0x82b941f8 ?Reserve@?$TArray@UTMesh@TVermin@IVerminManager@@@@QAAXH@Z
+// FUNCTION: SHH360 0x82b94ce0 ?AddAndGet@?$TArray@UTMesh@TVermin@IVerminManager@@@@QAAAAUTMesh@TVermin@IVerminManager@@ABU234@@Z
+// FUNCTION: SHH360 0x82b95920 ??$XML_SerializationDelegate@UTMesh@TVermin@IVerminManager@@@@YAXAAUTMesh@TVermin@IVerminManager@@AAUTXMLPropertyFormatter@@@Z
+// FUNCTION: SHH360 0x82b95928 ??$XML_SerializationDelegate@UTState@TVermin@IVerminManager@@@@YAXAAUTState@TVermin@IVerminManager@@AAUTXMLPropertyFormatter@@@Z
+// FUNCTION: SHH360 0x82b95b30 ??$placement_new@UTVermin@IVerminSystem@@U12@@@YAPAUTVermin@IVerminSystem@@PAXABU01@@Z
+// FUNCTION: SHH360 0x82b95ca0 ??$placement_new@UTState@TVermin@IVerminManager@@U123@@@YAPAUTState@TVermin@IVerminManager@@PAXABU012@@Z
+// FUNCTION: SHH360 0x82b962f8 ??$XML_ElementList@UTMesh@TVermin@IVerminManager@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTMesh@TVermin@IVerminManager@@@@H@Z
+// FUNCTION: SHH360 0x82b965b8 ??$XML_ElementList@UTState@TVermin@IVerminManager@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTState@TVermin@IVerminManager@@@@H@Z
+// FUNCTION: SHH360 0x82b96750 ??$UninitializedCopyOpt@PAUTVermin@IVerminSystem@@PAU12@@detail@opt@@YAXPAUTVermin@IVerminSystem@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82b96b40 ??$UninitializedCopyOpt@PAUTState@TVermin@IVerminManager@@PAU123@@detail@opt@@YAXPAUTState@TVermin@IVerminManager@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82b96c00 ??$placement_new@UTVerminTemplate@IVerminSystem@@U12@@@YAPAUTVerminTemplate@IVerminSystem@@PAXABU01@@Z
+// FUNCTION: SHH360 0x82b96d08 ??$Move@PAUTVermin@IVerminSystem@@PAU12@@opt@@YAXPAUTVermin@IVerminSystem@@00@Z
+// FUNCTION: SHH360 0x82b96f28 ??$Move@PAUTState@TVermin@IVerminManager@@PAU123@@opt@@YAXPAUTState@TVermin@IVerminManager@@00@Z
+// FUNCTION: SHH360 0x82b96f58 ??$UninitializedCopyOpt@PAUTVerminTemplate@IVerminSystem@@PAU12@@detail@opt@@YAXPAUTVerminTemplate@IVerminSystem@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82b978f0 ??$Move@PAUTVerminTemplate@IVerminSystem@@PAU12@@opt@@YAXPAUTVerminTemplate@IVerminSystem@@00@Z
+// FUNCTION: SHH360 0x82b97af8 ?Reserve@?$TArray@UTState@TVermin@IVerminManager@@@@QAAXH@Z
+// FUNCTION: SHH360 0x82b97de0 ?AddAndGet@?$TArray@UTVermin@IVerminSystem@@@@QAAAAUTVermin@IVerminSystem@@ABU23@@Z
+// FUNCTION: SHH360 0x82b97f50 ?AddAndGet@?$TArray@UTState@TVermin@IVerminManager@@@@QAAAAUTState@TVermin@IVerminManager@@ABU234@@Z
+// FUNCTION: SHH360 0x82b98b28 ??$placement_new@UTVermin@IVerminManager@@U12@@@YAPAUTVermin@IVerminManager@@PAXABU01@@Z
+// FUNCTION: SHH360 0x82b98d28 ??$Prop_AddGrpList_@UTVerminTemplate@IVerminSystem@@@TScriptDef@@QAAPAUTProperty@@PBDAAU?$TArray@UTVerminTemplate@IVerminSystem@@@@FG0H@Z
+// FUNCTION: SHH360 0x82b98d30 ??$XML_SerializationDelegate@UTVermin@IVerminManager@@@@YAXAAUTVermin@IVerminManager@@AAUTXMLPropertyFormatter@@@Z
+// FUNCTION: SHH360 0x82b98e08 ??$UninitializedCopyOpt@PAUTVermin@IVerminManager@@PAU12@@detail@opt@@YAXPAUTVermin@IVerminManager@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82b99140 ??$XML_ElementList@UTVermin@IVerminManager@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTVermin@IVerminManager@@@@H@Z
+// FUNCTION: SHH360 0x82b99268 ??$Move@PAUTVermin@IVerminManager@@PAU12@@opt@@YAXPAUTVermin@IVerminManager@@00@Z
+// FUNCTION: SHH360 0x82b99590 ?Reserve@?$TArray@UTVermin@IVerminManager@@@@QAAXH@Z
+// FUNCTION: SHH360 0x82b997c0 ?AddAndGet@?$TArray@UTVermin@IVerminManager@@@@QAAAAUTVermin@IVerminManager@@ABU23@@Z
+// FUNCTION: SHH360 0x82b99a38 ??$Serialize@UIVerminManager@@@TXMLPropertyBinaryStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUIVerminManager@@AAUTArchive@@@Z
+// FUNCTION: SHH360 0x82b99b40 ??$Serialize@UIVerminManager@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAUIVerminManager@@AAUTArchive@@@Z
+// FUNCTION: SHH360 0x82b99b60 ??$Deserialize@UIVerminManager@@@TXMLPropertyTextStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUIVerminManager@@PBUTXMLPropNodeLink@@@Z

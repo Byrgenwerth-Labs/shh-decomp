@@ -33,3 +33,6 @@ void TNMFace::CalcBoundBox(unsigned char& areaidx) // FUNCTION: SHH 0x10072050 /
 // FUNCTION: SHH 0x100723c0 ?AddPoint@TBoundBox@@QAEXABUTVector@@@Z // FUNCTION: SHH360 0x82320690
 // FUNCTION: SHH 0x10072620 ?At@?$TArray@UTVector@@@@QAEAAUTVector@@H@Z // FUNCTION: SHH360 0x8229e3f8
 // FUNCTION: SHH 0x10072730 ?At@?$TArray@UTNMEdge@@@@QAEAAUTNMEdge@@H@Z // FUNCTION: SHH360 0x823f6b00
+
+// Inline and compiler-generated functions emitted by this object.
+// FUNCTION: SHH360 0x829d2f48 ??9TBoundBox@@QAA_NABU0@@Z

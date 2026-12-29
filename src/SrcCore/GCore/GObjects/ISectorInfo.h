@@ -30,7 +30,7 @@ struct TWaterProcess
 
 struct ISectorInfo : public IEntity
 {
-	INSTANCE_DECLARE(ISectorInfo, IEntity, true) // FUNCTION: SHH 0x1037fbe0 // FUNCTION: SHH 0x1037fc10 // FUNCTION: SHH 0x1037fca0 // FUNCTION: SHH 0x1037fcd0 // FUNCTION: SHH 0x1037fcf0 // STUB: SHH360 0x824233d0 // STUB: SHH360 0x82423408 // STUB: SHH360 0x82423498 // STUB: SHH360 0x824233b0 // STUB: SHH360 0x824233c0
+	INSTANCE_DECLARE(ISectorInfo, IEntity, true) // FUNCTION: SHH 0x1037fbe0 // FUNCTION: SHH 0x1037fc10 // FUNCTION: SHH 0x1037fca0 // FUNCTION: SHH 0x1037fcd0 // FUNCTION: SHH 0x1037fcf0 // FUNCTION: SHH360 0x824233d0 // FUNCTION: SHH360 0x82423408 // FUNCTION: SHH360 0x82423498 // FUNCTION: SHH360 0x824233b0 // FUNCTION: SHH360 0x824233c0
 	TString descOfSector; /* +0x210 */
 	TString descOfSkybox; /* +0x214 */
 	float scrollSpeedU; /* +0x218 */
@@ -50,11 +50,15 @@ struct ISectorInfo : public IEntity
 	virtual ~ISectorInfo();
 	virtual bool Init();
 	virtual void Trigger();
+#ifdef _XBOX
+	void SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList);
+#else
 	virtual void SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList);
+#endif
 	virtual void Prop_Serialize();
 	virtual bool QueryReactionClassify(TArray<TString>& dList) const;
 	virtual void Event_ObjectEntered(IObject* pObject, const ISectorInfo* pOldSectorOfObject);
-	virtual void Event_ObjectExited(IObject* pObject, const ISectorInfo* pNewSectorOfObject) {} // FUNCTION: SHH 0x1037fd00 // STUB: SHH360 0x824233c8
+	virtual void Event_ObjectExited(IObject* pObject, const ISectorInfo* pNewSectorOfObject) {} // FUNCTION: SHH 0x1037fd00 // FUNCTION: SHH360 0x824233c8
 };
 
 #endif

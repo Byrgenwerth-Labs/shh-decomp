@@ -88,6 +88,10 @@ struct HumanInventoryVariables
 	bool Laser_Owned;
 	bool WalkieTalkie_MeshHidden;
 	bool LargeKnife_MeshHidden;
+#ifdef _XBOX
+	bool Pistol_MeshHidden;
+	bool BareHands_FadedDown;
+#endif
 	int Inventory_MeleeTotal;
 	int Inventory_RangedTotal;
 	int InventoryTimer;

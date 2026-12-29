@@ -5,7 +5,7 @@
 #include "../../Slayer/Engine/EAnimation/SceneBoneAnimAPI.h"
 #include "../../Slayer/StdGlobal/EGInterface.h"
 #include "../../Slayer/Engine/eShellManager/input/input.h"
-#include <dinput.h>
+#include "SHV_Keyboard.h"
 #include "IMapTrigger.h"
 #include "../../SrcCore/GCore/AITestBed.h"
 #include "CommandManager.h"
@@ -43,7 +43,7 @@ EGameMode TManager_SilentHill::m_gameMode = GAMEMODE_Game;
 TManager_SilentHill* TManager_SilentHill::m_pInstance;
 // GLOBAL: SHH 0x11debd44
 bool TManager_SilentHill::s_bIsCinematicLevel;
-TManager_SilentHill::TManager_SilentHill() : TManager_Base(0) // FUNCTION: SHH 0x10dd90b0 // STUB: SHH360 0x82aefbb0
+TManager_SilentHill::TManager_SilentHill() : TManager_Base(0) // FUNCTION: SHH 0x10dd90b0 // FUNCTION: SHH360 0x82aefbb0
 {
 	m_pInstance = this;
 
@@ -54,7 +54,7 @@ TManager_SilentHill::TManager_SilentHill() : TManager_Base(0) // FUNCTION: SHH 0
 
 
 
-TManager_SilentHill::~TManager_SilentHill() // FUNCTION: SHH 0x10dd9120 // STUB: SHH360 0x82aefc08
+TManager_SilentHill::~TManager_SilentHill() // FUNCTION: SHH 0x10dd9120 // FUNCTION: SHH360 0x82aefc08
 {
 	TAnimationAPI::Shutdown();
 }
@@ -118,19 +118,19 @@ void TManager_SilentHill::Startup(TStartupParameters& params) // FUNCTION: SHH 0
 
 
 
-void TManager_SilentHill::PreShutdown() // FUNCTION: SHH 0x10dd93b0 // STUB: SHH360 0x82aefd68
+void TManager_SilentHill::PreShutdown() // FUNCTION: SHH 0x10dd93b0 // FUNCTION: SHH360 0x82aefd68
 {
 }
 
 
 
-void TManager_SilentHill::Shutdown() // FUNCTION: SHH 0x10dd93c0 // STUB: SHH360 0x82aefd70
+void TManager_SilentHill::Shutdown() // FUNCTION: SHH 0x10dd93c0 // FUNCTION: SHH360 0x82aefd70
 {
 }
 
 
 
-void TManager_SilentHill::Map_PreLoad() // FUNCTION: SHH 0x10dd93d0 // STUB: SHH360 0x82aefd78
+void TManager_SilentHill::Map_PreLoad() // FUNCTION: SHH 0x10dd93d0 // FUNCTION: SHH360 0x82aefd78
 {
 
 
@@ -143,27 +143,27 @@ void TManager_SilentHill::Map_PreLoad() // FUNCTION: SHH 0x10dd93d0 // STUB: SHH
 
 
 
-void TManager_SilentHill::Map_ManageInstances(TMapSetParameters& params) // FUNCTION: SHH 0x10dd93e0 // STUB: SHH360 0x82aefd80
+void TManager_SilentHill::Map_ManageInstances(TMapSetParameters& params) // FUNCTION: SHH 0x10dd93e0 // FUNCTION: SHH360 0x82aefd80
 {
 }
 
 
 
-void TManager_SilentHill::Map_InstancesSet(TMapSetParameters& params) // FUNCTION: SHH 0x10dd93f0 // STUB: SHH360 0x82aefd88
+void TManager_SilentHill::Map_InstancesSet(TMapSetParameters& params) // FUNCTION: SHH 0x10dd93f0 // FUNCTION: SHH360 0x82aefd88
 {
 	params.applySpawnPoint = true;
 }
 
 
 
-void TManager_SilentHill::Map_PreInitInLevel() // FUNCTION: SHH 0x10dd9410 // STUB: SHH360 0x82aefd98
+void TManager_SilentHill::Map_PreInitInLevel() // FUNCTION: SHH 0x10dd9410 // FUNCTION: SHH360 0x82aefd98
 {
 
 }
 
 
 
-void TManager_SilentHill::Map_PostInitInLevel() // FUNCTION: SHH 0x10dd9420 // STUB: SHH360 0x82aefda0
+void TManager_SilentHill::Map_PostInitInLevel() // FUNCTION: SHH 0x10dd9420 // FUNCTION: SHH360 0x82aefda0
 {
 
 }
@@ -180,7 +180,7 @@ void TManager_SilentHill::Map_PreInit() // FUNCTION: SHH 0x10dd9430 // STUB: SHH
 	if (TSilentHillPersistentDataManager::GetInstance())
 		TSilentHillPersistentDataManager::GetInstance()->DistributePersistentData();
 }
-void TManager_SilentHill::Map_PostInit() // FUNCTION: SHH 0x10dd9550 // STUB: SHH360 0x82aefdd8
+void TManager_SilentHill::Map_PostInit() // FUNCTION: SHH 0x10dd9550 // FUNCTION: SHH360 0x82aefdd8
 {
 	TGO::EnableHUD(true);
 }
@@ -188,7 +188,7 @@ void TManager_SilentHill::Map_PostInit() // FUNCTION: SHH 0x10dd9550 // STUB: SH
 
 
 
-void TManager_SilentHill::Map_Loaded(TMapSetParameters& params) // FUNCTION: SHH 0x10dd9570 // STUB: SHH360 0x82aefde0
+void TManager_SilentHill::Map_Loaded(TMapSetParameters& params) // FUNCTION: SHH 0x10dd9570 // FUNCTION: SHH360 0x82aefde0
 {
 	if (TGO::GetPlayer())
 
@@ -206,21 +206,21 @@ void TManager_SilentHill::Map_Loaded(TMapSetParameters& params) // FUNCTION: SHH
 
 
 
-void TManager_SilentHill::Map_Unloaded() // FUNCTION: SHH 0x10dd9590 // STUB: SHH360 0x82aefe10
+void TManager_SilentHill::Map_Unloaded() // FUNCTION: SHH 0x10dd9590 // FUNCTION: SHH360 0x82aefe10
 {
 	TSilentHillPersistentDataManager::DestroyInstance();
 }
 
 
 
-void TManager_SilentHill::Map_Completed() // FUNCTION: SHH 0x10dd95a0 // STUB: SHH360 0x82aefe18
+void TManager_SilentHill::Map_Completed() // FUNCTION: SHH 0x10dd95a0 // FUNCTION: SHH360 0x82aefe18
 {
 
 }
 
 
 
-void TManager_SilentHill::Map_Ended() // FUNCTION: SHH 0x10dd95b0 // STUB: SHH360 0x82aeff30
+void TManager_SilentHill::Map_Ended() // FUNCTION: SHH 0x10dd95b0 // FUNCTION: SHH360 0x82aeff30
 {
 	if (TSilentHillPersistentDataManager::GetInstance())
 	{
@@ -244,7 +244,7 @@ void TManager_SilentHill::Map_Ended() // FUNCTION: SHH 0x10dd95b0 // STUB: SHH36
 
 
 
-void TManager_SilentHill::Frame_Enter(float& elapsed) // FUNCTION: SHH 0x10dd9670 // STUB: SHH360 0x82aefe20
+void TManager_SilentHill::Frame_Enter(float& elapsed) // FUNCTION: SHH 0x10dd9670 // FUNCTION: SHH360 0x82aefe20
 {
 	m_pGameStatus->renderGame = true;
 }
@@ -277,25 +277,25 @@ void TManager_SilentHill::Frame_PreRender() // FUNCTION: SHH 0x10dd9690 // STUB:
 
 
 
-void TManager_SilentHill::Frame_Render() // FUNCTION: SHH 0x10dd9940 // STUB: SHH360 0x82aefe30
+void TManager_SilentHill::Frame_Render() // FUNCTION: SHH 0x10dd9940 // FUNCTION: SHH360 0x82aefe30
 {
 }
 
 
 
-void TManager_SilentHill::Frame_PostRender() // FUNCTION: SHH 0x10dd9950 // STUB: SHH360 0x82aefe38
+void TManager_SilentHill::Frame_PostRender() // FUNCTION: SHH 0x10dd9950 // FUNCTION: SHH360 0x82aefe38
 {
 }
 
 
 
-void TManager_SilentHill::Frame_Cleanup() // FUNCTION: SHH 0x10dd9960 // STUB: SHH360 0x82aefe40
+void TManager_SilentHill::Frame_Cleanup() // FUNCTION: SHH 0x10dd9960 // FUNCTION: SHH360 0x82aefe40
 {
 }
 
 
 
-void TManager_SilentHill::Frame_Tick(float elapsed) // FUNCTION: SHH 0x10dd9970 // STUB: SHH360 0x82aefe48
+void TManager_SilentHill::Frame_Tick(float elapsed) // FUNCTION: SHH 0x10dd9970 // FUNCTION: SHH360 0x82aefe48
 {
 
 }
@@ -306,7 +306,7 @@ void TManager_SilentHill::Frame_Tick(float elapsed) // FUNCTION: SHH 0x10dd9970 
 
 
 
-void TManager_SilentHill::PlayOutroMovie(const char* outroMovie) // FUNCTION: SHH 0x10dd9980 // STUB: SHH360 0x82aefe50
+void TManager_SilentHill::PlayOutroMovie(const char* outroMovie) // FUNCTION: SHH 0x10dd9980 // FUNCTION: SHH360 0x82aefe50
 {
 	if (!IMapTrigger::MapWasCompleted())
 		return;
@@ -330,5 +330,5 @@ void TManager_SilentHill::PlayOutroMovie(const char* outroMovie) // FUNCTION: SH
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x10dd9c90 ??_ETManager_SilentHill@@UAEPAXI@Z // STUB: SHH360 0x82aefec8
+// FUNCTION: SHH 0x10dd9c90 ??_ETManager_SilentHill@@UAEPAXI@Z // FUNCTION: SHH360 0x82aefec8
 // FUNCTION: SHH 0x10dd9cd0 ??1TTriggerMessage@@UAE@XZ

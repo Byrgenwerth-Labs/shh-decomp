@@ -127,3 +127,15 @@ template void hkArray<hkaSkeletonMapperUtils::UserMapping>::releaseMemory();
 // FUNCTION: SHH 0x10f91fe0 ??1hkaSkeletonMapperData@@QAE@XZ // STUB: SHH360 0x829be670
 // FUNCTION: SHH 0x10f92060 ??1Params@hkaSkeletonMapperUtils@@QAE@XZ // STUB: SHH360 0x829be4e8
 // FUNCTION: SHH 0x10f920e0 ??_GhkaSkeletonMapperData@@QAEPAXI@Z // STUB: SHH360 0x829be998
+
+// Inline and compiler-generated functions emitted by this object.
+// FUNCTION: SHH360 0x829be150 ??0?$hkArray@USimpleMapping@hkaSkeletonMapperData@@@@QAA@XZ
+// FUNCTION: SHH360 0x829be168 ??0?$hkArray@UChainMapping@hkaSkeletonMapperData@@@@QAA@XZ
+// FUNCTION: SHH360 0x829be180 ??0?$hkArray@F@@QAA@XZ
+// FUNCTION: SHH360 0x829be198 ??0?$hkArray@UUserChain@hkaSkeletonMapperUtils@@@@QAA@XZ
+// FUNCTION: SHH360 0x829be1b0 ??0?$hkArray@UUserMapping@hkaSkeletonMapperUtils@@@@QAA@XZ
+// FUNCTION: SHH360 0x829be1c8 ?getCapacity@?$hkArray@UUserChain@hkaSkeletonMapperUtils@@@@QBAHXZ
+// FUNCTION: SHH360 0x829be208 ?getCapacity@?$hkArray@UUserMapping@hkaSkeletonMapperUtils@@@@QBAHXZ
+// FUNCTION: SHH360 0x829be248 ?getCapacity@?$hkArray@USimpleMapping@hkaSkeletonMapperData@@@@QBAHXZ
+// FUNCTION: SHH360 0x829be258 ?getCapacity@?$hkArray@UChainMapping@hkaSkeletonMapperData@@@@QBAHXZ
+// FUNCTION: SHH360 0x829be268 ?getCapacity@?$hkArray@F@@QBAHXZ

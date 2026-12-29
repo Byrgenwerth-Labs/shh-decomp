@@ -42,8 +42,10 @@ struct IObject;
 template <class T> struct TArray;
 struct TArchive;
 struct TInteractiveTriggerList {
+#ifndef _XBOX
 	TArray<TIDString> m_dStateNames; /* +0x000 */
 	TArray<TIDString> m_dAttachmentNames; /* +0x020 */
+#endif
 	IInstancePtr<IObject> m_pObject; /* +0x040 */
 	bool m_bUntrigger; /* +0x044 */
 	bool m_bOnce; /* +0x045 */
@@ -60,7 +62,9 @@ struct TInteractiveTriggerList {
 struct IMesh;
 template <class T> struct TArray;
 struct TLinkedMeshMapEntry {
+#ifndef _XBOX
 	TArray<TIDString> m_dMountNames; /* +0x000 */ // Name inferred from the PC MountName drop list.
+#endif
 	TIDString m_idsMountName; /* +0x020 */
 	IInstancePtr<IMesh> m_pIMesh; /* +0x02C */
 	bool m_bNeedsTick; /* +0x030 */
@@ -555,8 +559,10 @@ struct TInteractiveFX : public TProfiled /* +0x0 */ {
 }; // sizeof 0x48
 
 struct TInteractiveRequirements {
+#ifndef _XBOX
     TArray<TIDString> m_dStateNames; /* +0x000 */
     TArray<TIDString> m_dAttachmentNames; /* +0x020 */
+#endif
     TIDString m_idsStateName; /* +0x040 */
     TIDString m_idsAttachmentName; /* +0x04C */
     TInteractiveRequiredItem m_heldItem; /* +0x058 */
@@ -576,8 +582,10 @@ struct TInteractiveRequirements {
 
 struct TInteractiveAttachmentOverrideFeedback : public TInteractiveFeedback /* +0x0 */ {
     typedef TInteractiveFeedback Parent;
+#ifndef _XBOX
     TArray<TIDString> m_dStateNames; /* +0x140 */
     TArray<TIDString> m_dAttachmentNames; /* +0x160 */
+#endif
     TIDString m_idsStateName; /* +0x180 */
     TIDString m_idsAttachmentName; /* +0x18C */
     bool m_bOnTouchText; /* +0x198 */
@@ -594,9 +602,11 @@ struct TInteractiveAttachmentOverrideFeedback : public TInteractiveFeedback /* +
 }; // sizeof 0x1A0 (X360: 0x160)
 
 struct TInteractiveAttachmentOverrideBound {
+#ifndef _XBOX
     TArray<TIDString> m_dStateNames; /* +0x000 */
     TArray<TIDString> m_dAttachmentNames; /* +0x020 */
     TArray<TIDString> m_dAlignmentModes; /* +0x040 */
+#endif
     TIDString m_idsStateName; /* +0x060 */
     TIDString m_idsAttachmentName; /* +0x06C */
     bool m_bCanPlayerUse; /* +0x078 */
@@ -1004,9 +1014,11 @@ struct IInteractiveMeshTrigger : public IEntity
 	INSTANCE_DECLARE(IInteractiveMeshTrigger, IEntity, true)
 
 	// Editor fields used by the retail PC property lists. Their names describe their use.
+#ifndef _XBOX
 	TArray<TIDString> m_dTypeNames; /* +0x220 */
 	TArray<TIDString> m_dStateNames; /* +0x240 */
 	TArray<TIDString> m_dAttachmentNames; /* +0x260 */
+#endif
 	IInstancePtr<IInteractiveMesh> m_pIMS; /* +0x280 */
 	bool m_bActivateObject; /* +0x284 */
 	bool m_bDeactivateObject; /* +0x285 */
@@ -1026,8 +1038,13 @@ struct IInteractiveMeshTrigger : public IEntity
 	virtual void Trigger(); // override, iinteractivemesh.cpp:12205
 	virtual void ScriptBind(); // iinteractivemesh.cpp:12330
 	virtual void Prop_Serialize(); // override, iinteractivemesh.cpp:11974
+#ifdef _XBOX
+	void SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList); // iinteractivemesh.cpp:12021
+	const char* SlayEd_QueryDrawSpriteID(); // iinteractivemesh.cpp:12138
+#else
 	virtual void SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList); // iinteractivemesh.cpp:12021
 	virtual const char* SlayEd_QueryDrawSpriteID(); // iinteractivemesh.cpp:12138
+#endif
 	virtual void PreCache(); // override, iinteractivemesh.cpp:12143
 	virtual bool Init(); // override, iinteractivemesh.cpp:12164
 	virtual void InitInLevel(); // override, iinteractivemesh.cpp:12171

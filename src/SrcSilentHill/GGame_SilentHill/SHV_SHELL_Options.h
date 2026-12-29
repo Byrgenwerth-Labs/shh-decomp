@@ -53,8 +53,8 @@ struct TUIOptionToggleScript : public TUISilentHillScript
 {
 	TUIOptionToggleScript(TUISilentHillScriptInterface* pMasterScript);
 	virtual ~TUIOptionToggleScript();
-	virtual TIDString GetScriptName() { return TIDStringLiteral("OptionToggleScript"); } // FUNCTION: SHH 0x10db4190 // STUB: SHH360 0x82ad78b0
-	RTTI_DECLARE(TUIOptionToggleScript, TUISilentHillScript) // FUNCTION: SHH 0x10db41d0 // FUNCTION: SHH 0x10db4200 // FUNCTION: SHH 0x10db4280 // FUNCTION: SHH 0x10db42b0 // STUB: SHH360 0x82ad80f0 // STUB: SHH360 0x82ad8128 // STUB: SHH360 0x82ad81b8 // STUB: SHH360 0x82ad78f8
+	virtual TIDString GetScriptName() { return TIDStringLiteral("OptionToggleScript"); } // FUNCTION: SHH 0x10db4190 // FUNCTION: SHH360 0x82ad78b0
+	RTTI_DECLARE(TUIOptionToggleScript, TUISilentHillScript) // FUNCTION: SHH 0x10db41d0 // FUNCTION: SHH 0x10db4200 // FUNCTION: SHH 0x10db4280 // FUNCTION: SHH 0x10db42b0 // FUNCTION: SHH360 0x82ad80f0 // FUNCTION: SHH360 0x82ad8128 // FUNCTION: SHH360 0x82ad81b8 // FUNCTION: SHH360 0x82ad78f8
 	virtual void Init();
 	virtual bool Call(TIDString);
 protected:
@@ -69,11 +69,13 @@ struct TUIOptionSliderScript : public TUISilentHillScript
 {
 	TUIOptionSliderScript(TUISilentHillScriptInterface* pMasterScript);
 	virtual ~TUIOptionSliderScript();
-	virtual TIDString GetScriptName() { return TIDStringLiteral("OptionSliderScript"); } // FUNCTION: SHH 0x10db44c0 // STUB: SHH360 0x82ad7bc8
-	RTTI_DECLARE(TUIOptionSliderScript, TUISilentHillScript) // FUNCTION: SHH 0x10db4500 // FUNCTION: SHH 0x10db4530 // FUNCTION: SHH 0x10db45b0 // FUNCTION: SHH 0x10db45e0 // STUB: SHH360 0x82ad8228 // STUB: SHH360 0x82ad8260 // STUB: SHH360 0x82ad82f0 // STUB: SHH360 0x82ad7c10
+	virtual TIDString GetScriptName() { return TIDStringLiteral("OptionSliderScript"); } // FUNCTION: SHH 0x10db44c0 // FUNCTION: SHH360 0x82ad7bc8
+	RTTI_DECLARE(TUIOptionSliderScript, TUISilentHillScript) // FUNCTION: SHH 0x10db4500 // FUNCTION: SHH 0x10db4530 // FUNCTION: SHH 0x10db45b0 // FUNCTION: SHH 0x10db45e0 // FUNCTION: SHH360 0x82ad8228 // FUNCTION: SHH360 0x82ad8260 // FUNCTION: SHH360 0x82ad82f0 // FUNCTION: SHH360 0x82ad7c10
 	virtual void Init();
 	virtual bool Call(TIDString);
+#ifndef _XBOX
 	virtual void Tick(float elapsed);
+#endif
 protected:
 	void UpdateSliderList();
 	void UpdateSlider(EOptionsScreenSliderType eType, float percent);

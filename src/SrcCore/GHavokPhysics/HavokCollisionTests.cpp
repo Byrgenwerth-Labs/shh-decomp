@@ -641,3 +641,34 @@ template physics::tests::TWorldTraceOutput* placement_new<physics::tests::TWorld
 // FUNCTION: SHH 0x10f82160 ??1hkpAllCdPointCollector@@UAE@XZ
 // FUNCTION: SHH 0x10f821e0 ??0?$hkInplaceArray@UhkpWorldRayCastOutput@@$07@@QAE@H@Z // FUNCTION: SHH360 0x829b34b0
 // FUNCTION: SHH 0x10f82340 ?releaseMemory@?$hkArray@UhkpWorldRayCastOutput@@@@IAEXXZ // STUB: SHH360 0x829b32d8
+
+// Inline and compiler-generated functions emitted by this object.
+// FUNCTION: SHH360 0x829b1df8 ?setDistance@hkContactPoint@@QAAXM@Z
+// FUNCTION: SHH360 0x829b1e18 ??0hkpShapeRayCastCollectorOutput@@QAA@XZ
+// FUNCTION: SHH360 0x829b1e48 ??0hkpShapeRayCastOutput@@QAA@XZ
+// FUNCTION: SHH360 0x829b1e70 ?setRadius@hkpConvexShape@@QAAXM@Z
+// FUNCTION: SHH360 0x829b1eb8 ??0hkpLinearCastInput@@QAA@XZ
+// FUNCTION: SHH360 0x829b1ed0 ??0hkpWorldRayCastInput@@QAA@XZ
+// FUNCTION: SHH360 0x829b1ee0 ??0hkpWorldRayCastOutput@@QAA@XZ
+// FUNCTION: SHH360 0x829b1f10 ?hasHit@hkpWorldRayCastOutput@@QBA?AVhkBool@@XZ
+// FUNCTION: SHH360 0x829b1f80 ?reset@hkpRayHitCollector@@QAAXXZ
+// FUNCTION: SHH360 0x829b1f90 ??0hkpRayHitCollector@@QAA@XZ
+// FUNCTION: SHH360 0x829b1fb0 ?getHits@hkpAllRayHitCollector@@QBAABV?$hkArray@UhkpWorldRayCastOutput@@@@XZ
+// FUNCTION: SHH360 0x829b1fe8 ?hasHit@hkpClosestCdPointCollector@@QBA?AVhkBool@@XZ
+// FUNCTION: SHH360 0x829b2000 ?getHit@hkpClosestCdPointCollector@@QBAABUhkpRootCdPoint@@XZ
+// FUNCTION: SHH360 0x829b2010 ?GetSurfaceMaterial@ICollisionPrimitive@@QBAPBUTBaseProperty@@XZ
+// FUNCTION: SHH360 0x829b2018 ?GetSurfaceMaterial@IMesh@@QAAPBUTBaseProperty@@XZ
+// FUNCTION: SHH360 0x829b22d0 ??A?$hkArray@UhkpWorldRayCastOutput@@@@QBAABUhkpWorldRayCastOutput@@H@Z
+// FUNCTION: SHH360 0x829b22e8 ?getSize@?$hkArray@UhkpWorldRayCastOutput@@@@QBAHXZ
+// FUNCTION: SHH360 0x829b22f0 ?clear@?$hkArray@UhkpWorldRayCastOutput@@@@QAAXXZ
+// FUNCTION: SHH360 0x829b2300 ??0?$hkArray@UhkpWorldRayCastOutput@@@@QAA@PAUhkpWorldRayCastOutput@@HH@Z
+// FUNCTION: SHH360 0x829b2318 ?IsPtrType@?$type_utils@UTWorldTraceOutput@tests@physics@@@@SA_NXZ
+// FUNCTION: SHH360 0x829b2320 ?IsInGlobalHeap@?$type_utils@UTWorldTraceOutput@tests@physics@@@@SA_NABUTWorldTraceOutput@tests@physics@@@Z
+// FUNCTION: SHH360 0x829b2328 ?getCapacity@?$hkArray@UhkpWorldRayCastOutput@@@@QBAHXZ
+// FUNCTION: SHH360 0x829b23f0 ?reset@hkpAllRayHitCollector@@QAAXXZ
+// FUNCTION: SHH360 0x829b2408 ??0hkpClosestCdPointCollector@@QAA@XZ
+// FUNCTION: SHH360 0x829b3618 ??0TWorldTraceOutput@tests@physics@@QAA@ABU012@@Z
+// FUNCTION: SHH360 0x829b3778 ??$UninitializedCopyOpt@PAUTWorldTraceOutput@tests@physics@@PAU123@@detail@opt@@YAXPAUTWorldTraceOutput@tests@physics@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x829b3830 ??$MoveOpt@PAUTWorldTraceOutput@tests@physics@@PAU123@@detail@opt@@YAXPAUTWorldTraceOutput@tests@physics@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x829b4aa8 ??$UninitializedCopy@PAUTWorldTraceOutput@tests@physics@@PAU123@@opt@@YAXPAUTWorldTraceOutput@tests@physics@@00@Z
+// FUNCTION: SHH360 0x829b4ad8 ??$Move@PAUTWorldTraceOutput@tests@physics@@PAU123@@opt@@YAXPAUTWorldTraceOutput@tests@physics@@00@Z

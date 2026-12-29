@@ -121,7 +121,7 @@ struct TPopupMessageData
 
 
 
-inline TPopupMessageData::TPopupMessageData() // FUNCTION: SHH 0x10db4310 // STUB: SHH360 0x82ad7788
+inline TPopupMessageData::TPopupMessageData() // FUNCTION: SHH 0x10db4310 // FUNCTION: SHH360 0x82ad7788
 	: eType(PopupType_Decision), eState(PopupState_Denied), bDisableInput(true), bPauseGame(true)
 {
 }

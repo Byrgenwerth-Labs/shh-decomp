@@ -522,3 +522,56 @@ template void TArray<physics::TConstraint*>::Erase(physics::TConstraint**, physi
 template void TArray<physics::TCollisionRep*>::Erase(physics::TCollisionRep**, physics::TCollisionRep**);
 // FUNCTION: SHH 0x10f7c040 ??_G?$TArray@PAUTPhantom@physics@@@@UAEPAXI@Z // FUNCTION: SHH360 0x829afec8
 // FUNCTION: SHH 0x10f7c080 ??_G?$TArray@PAUTConstraint@physics@@@@UAEPAXI@Z // FUNCTION: SHH360 0x829aff18
+
+// Inline and compiler-generated functions emitted by this object.
+// FUNCTION: SHH360 0x829ae8b8 ?getName@hkpWorldObject@@QBAPBDXZ
+// FUNCTION: SHH360 0x829ae8c0 ?getEntityA@hkpConstraintInstance@@QBAPAVhkpEntity@@XZ
+// FUNCTION: SHH360 0x829ae8c8 ?getEntityB@hkpConstraintInstance@@QBAPAVhkpEntity@@XZ
+// FUNCTION: SHH360 0x829ae8e0 ?getData@hkpConstraintInstance@@QBAPAVhkpConstraintData@@XZ
+// FUNCTION: SHH360 0x829ae8e8 ?getRigidBodies@hkpPhysicsSystem@@QBAABV?$hkArray@PAVhkpRigidBody@@@@XZ
+// FUNCTION: SHH360 0x829ae8f0 ?getConstraints@hkpPhysicsSystem@@QBAABV?$hkArray@PAVhkpConstraintInstance@@@@XZ
+// FUNCTION: SHH360 0x829ae8f8 ?GetShape@TShape@physics@@QBAPAVhkpShape@@XZ
+// FUNCTION: SHH360 0x829ae900 ?GetPhantom@TPhantom@physics@@QBAPAVhkpShapePhantom@@XZ
+// FUNCTION: SHH360 0x829aeaa0 ??_GTConstraint@physics@@QAAPAXI@Z
+// FUNCTION: SHH360 0x829aeb98 ??0?$TEntityNode@UTObjectInterface@physics@@@@QAA@XZ
+// FUNCTION: SHH360 0x829aebb0 ?SetEntityNodeData@?$TEntityNode@UTObjectInterface@physics@@@@QAAXPAUTObjectInterface@physics@@@Z
+// FUNCTION: SHH360 0x829aebb8 ??A?$hkArray@PAVhkpConstraintInstance@@@@QBAABQAVhkpConstraintInstance@@H@Z
+// FUNCTION: SHH360 0x829aebc8 ??A?$hkArray@PAVhkpConstraintInstance@@@@QAAAAPAVhkpConstraintInstance@@H@Z
+// FUNCTION: SHH360 0x829aebd8 ?getSize@?$hkArray@PAVhkpConstraintInstance@@@@QBAHXZ
+// FUNCTION: SHH360 0x829aebe0 ??A?$hkArray@PAVhkpRigidBody@@@@QBAABQAVhkpRigidBody@@H@Z
+// FUNCTION: SHH360 0x829aebf0 ??A?$hkArray@PAVhkpRigidBody@@@@QAAAAPAVhkpRigidBody@@H@Z
+// FUNCTION: SHH360 0x829aec00 ?getSize@?$hkArray@PAVhkpRigidBody@@@@QBAHXZ
+// FUNCTION: SHH360 0x829aecf8 ?Length@?$TArray@PAUTConstraint@physics@@@@QBAHXZ
+// FUNCTION: SHH360 0x829aed00 ?IsPtrType@?$type_utils@PAUTPhantom@physics@@@@SA_NXZ
+// FUNCTION: SHH360 0x829aed08 ?IsInGlobalHeap@?$type_utils@PAUTPhantom@physics@@@@SA_NPBUTPhantom@physics@@@Z
+// FUNCTION: SHH360 0x829aed10 ?IsPtrType@?$type_utils@PAUTConstraint@physics@@@@SA_NXZ
+// FUNCTION: SHH360 0x829aed18 ?IsInGlobalHeap@?$type_utils@PAUTConstraint@physics@@@@SA_NPBUTConstraint@physics@@@Z
+// FUNCTION: SHH360 0x829aed20 ?IsPtrType@?$type_utils@PAUTCollisionRep@physics@@@@SA_NXZ
+// FUNCTION: SHH360 0x829aed28 ?IsInGlobalHeap@?$type_utils@PAUTCollisionRep@physics@@@@SA_NPBUTCollisionRep@physics@@@Z
+// FUNCTION: SHH360 0x829aed30 ?Begin@?$TArray@PAUTPhantom@physics@@@@QAAPAPAUTPhantom@physics@@XZ
+// FUNCTION: SHH360 0x829aed38 ?End@?$TArray@PAUTPhantom@physics@@@@QAAPAPAUTPhantom@physics@@XZ
+// FUNCTION: SHH360 0x829aedd8 ?Begin@?$TArray@PAUTConstraint@physics@@@@QAAPAPAUTConstraint@physics@@XZ
+// FUNCTION: SHH360 0x829aede0 ?End@?$TArray@PAUTConstraint@physics@@@@QAAPAPAUTConstraint@physics@@XZ
+// FUNCTION: SHH360 0x829aef30 ??$DestroyOpt@PAPAUTPhantom@physics@@@detail@opt@@YAXPAPAUTPhantom@physics@@0U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x829aef60 ??$DestroyOpt@PAPAUTConstraint@physics@@@detail@opt@@YAXPAPAUTConstraint@physics@@0U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x829aef90 ??$UninitializedCopyOpt@PAPAUTPhantom@physics@@PAPAU12@@detail@opt@@YAXPAPAUTPhantom@physics@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x829aefb8 ??$UninitializedCopyOpt@PAPAUTConstraint@physics@@PAPAU12@@detail@opt@@YAXPAPAUTConstraint@physics@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x829aefe0 ??$UninitializedCopyOpt@PAPAUTCollisionRep@physics@@PAPAU12@@detail@opt@@YAXPAPAUTCollisionRep@physics@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x829af008 ??$MoveOpt@PAUTPhantom@physics@@@detail@opt@@YAXPAPAUTPhantom@physics@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x829af028 ??$MoveOpt@PAUTConstraint@physics@@@detail@opt@@YAXPAPAUTConstraint@physics@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x829af048 ??$MoveOpt@PAUTCollisionRep@physics@@@detail@opt@@YAXPAPAUTCollisionRep@physics@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x829af068 ?getType@hkpMotion@@QBA?AW4MotionType@1@XZ
+// FUNCTION: SHH360 0x829af098 ?getMotionType@hkpRigidBody@@QBA?AW4MotionType@hkpMotion@@XZ
+// FUNCTION: SHH360 0x829af268 ?IsEmpty@?$TArray@PAUTPhantom@physics@@@@QBA_NXZ
+// FUNCTION: SHH360 0x829af288 ??A?$TArray@PAUTPhantom@physics@@@@QAAAAPAUTPhantom@physics@@H@Z
+// FUNCTION: SHH360 0x829af290 ??A?$TArray@PAUTConstraint@physics@@@@QAAAAPAUTConstraint@physics@@H@Z
+// FUNCTION: SHH360 0x829af298 ??A?$TArray@PAVhkpPhysicsSystem@@@@QBAABQAVhkpPhysicsSystem@@H@Z
+// FUNCTION: SHH360 0x829af2a0 ??$Destroy@PAPAUTPhantom@physics@@@opt@@YAXPAPAUTPhantom@physics@@0@Z
+// FUNCTION: SHH360 0x829af2a8 ??$Destroy@PAPAUTConstraint@physics@@@opt@@YAXPAPAUTConstraint@physics@@0@Z
+// FUNCTION: SHH360 0x829af2b0 ??$UninitializedCopy@PAPAUTPhantom@physics@@PAPAU12@@opt@@YAXPAPAUTPhantom@physics@@00@Z
+// FUNCTION: SHH360 0x829af2d8 ??$UninitializedCopy@PAPAUTConstraint@physics@@PAPAU12@@opt@@YAXPAPAUTConstraint@physics@@00@Z
+// FUNCTION: SHH360 0x829af300 ??$UninitializedCopy@PAPAUTCollisionRep@physics@@PAPAU12@@opt@@YAXPAPAUTCollisionRep@physics@@00@Z
+// FUNCTION: SHH360 0x829af328 ??$Move@PAPAUTPhantom@physics@@PAPAU12@@opt@@YAXPAPAUTPhantom@physics@@00@Z
+// FUNCTION: SHH360 0x829af3f0 ??$Move@PAPAUTConstraint@physics@@PAPAU12@@opt@@YAXPAPAUTConstraint@physics@@00@Z
+// FUNCTION: SHH360 0x829af4b8 ??$Move@PAPAUTCollisionRep@physics@@PAPAU12@@opt@@YAXPAPAUTCollisionRep@physics@@00@Z
+// FUNCTION: SHH360 0x829b1060 ?AddConstraint@TRigidBody@physics@@QAAXPAUTConstraint@2@@Z

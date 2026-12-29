@@ -67,9 +67,9 @@ bool IAudioFermata::Init() // FUNCTION: SHH 0x104b5c20 // STUB: SHH360 0x824f1bf
 void IAudioFermata::SlayEd_Init() // FUNCTION: SHH 0x104b5d40
 {
 	Init();
+#ifndef _XBOX
 	ILevelProperties::GetGlobalInstance()->GetSoundCategory(mSound.GetSoundBankName(), mSound.GetCueName(), m_soundCategory);
-
-
+#endif
 
 
 }
@@ -221,3 +221,9 @@ void IAudioFermata::SetVolume(float fVolume) // FUNCTION: SHH 0x104b6180 // FUNC
 // FUNCTION: SHH 0x104b64b0 ?CreateInstance@?$TScriptDefTemplate@UIAudioFermata@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x824f15e0
 // FUNCTION: SHH 0x104b6630 ?GetTypeInfo@?$TScriptDefTemplate@UIAudioFermata@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x824f19b0
 // FUNCTION: SHH 0x104b6660 ?CreateDefaultInstance@?$TScriptDefTemplate@UIAudioFermata@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x824f16b8
+
+// Inline and compiler-generated functions emitted by this object.
+// FUNCTION: SHH360 0x824f1380 ??1?$TScriptDefTemplate@UIAudioFermata@@@@UAA@XZ
+// FUNCTION: SHH360 0x824f1438 ?GetRTTIName@IAudioFermata@@SAPBDXZ
+// FUNCTION: SHH360 0x824f1598 ??0?$TScriptDefTemplate@UIAudioFermata@@@@QAA@PBD0IH@Z
+// FUNCTION: SHH360 0x824f1818 ?GetRTTI@IAudioFermata@@SA?AUTTypeInfoPrim@@XZ

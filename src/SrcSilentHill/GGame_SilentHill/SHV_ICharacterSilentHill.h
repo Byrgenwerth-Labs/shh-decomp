@@ -38,8 +38,12 @@ struct ICharacterSilentHill : public ICharacter
 	virtual ~ICharacterSilentHill();
 	virtual void Prop_Serialize();
 	virtual bool Init();
+#ifndef _XBOX
 	virtual void InitInLevel();
+#endif
+#ifndef _XBOX
 	virtual void UnGhost();
+#endif
 	virtual void Script_Setup();
 	virtual void InitPhysics();
 	virtual void Tick(const TGTickParams& params);

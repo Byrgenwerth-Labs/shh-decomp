@@ -247,3 +247,16 @@ template void opt::Move<TNM_PathNode*, TNM_PathNode*>(TNM_PathNode*, TNM_PathNod
 template TNMFace& TArray<TNMFace>::At(int);
 template TNMEdgeAtr& TArray<TNMEdgeAtr>::At(int);
 template TNMArea& TArray<TNMArea>::At(int);
+
+// Inline and compiler-generated functions emitted by this object.
+// FUNCTION: SHH360 0x829d3830 ??0TNM_PathNode@@QAA@XZ
+// FUNCTION: SHH360 0x829d38e8 ?IsPtrType@?$type_utils@UTNM_PathNode@@@@SA_NXZ
+// FUNCTION: SHH360 0x829d38f0 ?IsInGlobalHeap@?$type_utils@UTNM_PathNode@@@@SA_NABUTNM_PathNode@@@Z
+// FUNCTION: SHH360 0x829d38f8 ?Begin@?$TArray@UTNM_PathNode@@@@QAAPAUTNM_PathNode@@XZ
+// FUNCTION: SHH360 0x829d3900 ?End@?$TArray@UTNM_PathNode@@@@QAAPAUTNM_PathNode@@XZ
+// FUNCTION: SHH360 0x829d3950 ??$DestroyOpt@PAUTNM_PathNode@@@detail@opt@@YAXPAUTNM_PathNode@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x829d39d0 ??$Destroy@PAUTNM_PathNode@@@opt@@YAXPAUTNM_PathNode@@0@Z
+// FUNCTION: SHH360 0x829d3ab0 ??$placement_new@UTNM_PathNode@@U1@@@YAPAUTNM_PathNode@@PAXABU0@@Z
+// FUNCTION: SHH360 0x829d3cb0 ??$UninitializedCopyOpt@PAUTNM_PathNode@@PAU1@@detail@opt@@YAXPAUTNM_PathNode@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x829d3d60 ??$MoveOpt@PAUTNM_PathNode@@PAU1@@detail@opt@@YAXPAUTNM_PathNode@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x829d41d8 ?Reserve@?$TArray@UTNM_PathNode@@@@QAAXH@Z

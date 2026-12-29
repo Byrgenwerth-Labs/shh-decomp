@@ -150,3 +150,6 @@ void THavokIKLookAt::Update(float Elapsed) // FUNCTION: SHH 0x10f904a0 // FUNCTI
 
 
 // FUNCTION: SHH 0x10f90d30 ?GetBoneParentIndex@THavokSkeletonInst@HavokAnimationAPI@@QAEHH@Z
+
+// Inline and compiler-generated functions emitted by this object.
+// FUNCTION: SHH360 0x829bd9b8 ??0TLookAtIKData@HavokAnimationAPI@@QAA@XZ

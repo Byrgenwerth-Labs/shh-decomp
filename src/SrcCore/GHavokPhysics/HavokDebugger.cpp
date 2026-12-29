@@ -20,7 +20,11 @@
 #include "HavokCharacterProxyApi.h"
 #include "HavokShapeClasses.h"
 #include "../../Slayer/Engine/eGraphics/Helpers/Rnd3DPrim.h"
+#ifdef _XBOX
+inline hkMonitorStream& hkMonitorStream::getInstance() { return *hkMonitorStream__m_instance; }
+#else
 inline hkMonitorStream& hkMonitorStream::getInstance() { return *hkMonitorStream__m_instance.getData(); }
+#endif
 namespace physics
 {
 bool SaveWorldSnapshot(const char* filename, bool binary) // FUNCTION: SHH 0x10f87030 // FUNCTION: SHH360 0x829b7d08
@@ -46,10 +50,6 @@ TVisualDebugger::TVisualDebugger(hkpWorld* world) : m_world(world) // FUNCTION: 
 }
 
 void RenderShape(const TMatrix4& tm, const hkpShape* shape, const TRGBA& color, bool wireframe, bool drawOrigin);
-
-
-
-
 
 
 
@@ -937,3 +937,86 @@ template void hkArray<hkString>::swap(hkArray<hkString>&);
 // FUNCTION: SHH 0x10f8cb50 ?reserve@?$hkObjectArray@VhkString@@@@QAEXH@Z // STUB: SHH360 0x829b99c0
 // FUNCTION: SHH 0x10f8d020 ?swap@?$hkObjectArray@VhkString@@@@QAEXAAV1@@Z // FUNCTION: SHH360 0x829b9068
 // FUNCTION: SHH 0x10f8c500 ?pushBack@?$hkObjectArray@VhkString@@@@QAEXABVhkString@@@Z // STUB: SHH360 0x829b9cb8
+
+// Inline and compiler-generated functions emitted by this object.
+// FUNCTION: SHH360 0x829b7b28 ??0hkBool@@QAA@XZ
+// FUNCTION: SHH360 0x829b7b30 ?getStreamWriter@hkOstream@@QAAPAVhkStreamWriter@@XZ
+// FUNCTION: SHH360 0x829b7b50 ?getColumn@hkTransform@@QBAABVhkVector4@@H@Z
+// FUNCTION: SHH360 0x829b7b60 ?getTranslation@hkTransform@@QBAABVhkVector4@@XZ
+// FUNCTION: SHH360 0x829b7b68 ??2hkString@@SAPAXIPAX@Z
+// FUNCTION: SHH360 0x829b7b70 ?getInstance@hkMemory@@SAAAV1@XZ
+// FUNCTION: SHH360 0x829b7be8 ?getPosition@hkpRigidBody@@QBAABVhkVector4@@XZ
+// FUNCTION: SHH360 0x829b7bf0 ?getTransform@hkpShapePhantom@@QBAABVhkTransform@@XZ
+// FUNCTION: SHH360 0x829b7bf8 ?getHalfExtents@hkpBoxShape@@QBAABVhkVector4@@XZ
+// FUNCTION: SHH360 0x829b7c00 ?getChildShape@hkpTransformShape@@QBAPBVhkpShape@@XZ
+// FUNCTION: SHH360 0x829b7c08 ?getTransform@hkpTransformShape@@QBAABVhkTransform@@XZ
+// FUNCTION: SHH360 0x829b7c10 ?getChildShape@hkpConvexTranslateShape@@QBAPBVhkpConvexShape@@XZ
+// FUNCTION: SHH360 0x829b7c18 ?getTranslation@hkpConvexTranslateShape@@QBAABVhkVector4@@XZ
+// FUNCTION: SHH360 0x829b7c20 ?getChildShape@hkpConvexTransformShape@@QBAPBVhkpConvexShape@@XZ
+// FUNCTION: SHH360 0x829b7c28 ?getTransform@hkpConvexTransformShape@@QBAABVhkTransform@@XZ
+// FUNCTION: SHH360 0x829b7c30 ?getLayerFromFilterInfo@hkpGroupFilter@@SAHI@Z
+// FUNCTION: SHH360 0x829b7cc8 ?GetRigidBodies@TObjectInterface@physics@@QBAABU?$TArray@PAUTRigidBody@physics@@@@XZ
+// FUNCTION: SHH360 0x829b7cd0 ?GetEntityList@TPhysicsManager@physics@@QBAABU?$TEntityNode@UTObjectInterface@physics@@@@XZ
+// FUNCTION: SHH360 0x829b7cd8 ?GetProxyList@TPhysicsManager@physics@@QBAABU?$TEntityNode@UTCharacterProxy@physics@@@@XZ
+// FUNCTION: SHH360 0x829b7ce0 ?GetInstanceTable@TPhysicsManager@physics@@QAAAAU?$THash@PAUTCollisionRep@physics@@@@XZ
+// FUNCTION: SHH360 0x829b7ce8 ?GetProps@TPhantom@physics@@QBAABUTPhantomProps@2@XZ
+// FUNCTION: SHH360 0x829b7cf0 ?GetShape@TPhantom@physics@@QBAPAVhkpShape@@XZ
+// FUNCTION: SHH360 0x829b7cf8 ?GetListShape@TBoundShapeManager@physics@@IBAPAVhkpShape@@XZ
+// FUNCTION: SHH360 0x829b7ea8 ?GetRTTIName@TConsoleDebugDisplayHavokPerf@physics@@SAPBDXZ
+// FUNCTION: SHH360 0x829b7ec8 ??1TConsoleDebugDisplayHavokPerf@physics@@UAA@XZ
+// FUNCTION: SHH360 0x829b7f78 ??0CursorKeys@hkMonitorStreamAnalyzer@@QAA@XZ
+// FUNCTION: SHH360 0x829b8018 ?GetNext@?$TEntityNode@UTObjectInterface@physics@@@@QBAPAU1@XZ
+// FUNCTION: SHH360 0x829b8020 ?GetEntityNodeData@?$TEntityNode@UTObjectInterface@physics@@@@QBAPAUTObjectInterface@physics@@XZ
+// FUNCTION: SHH360 0x829b8028 ?GetNext@?$TEntityNode@UTCharacterProxy@physics@@@@QBAPAU1@XZ
+// FUNCTION: SHH360 0x829b8030 ?GetEntityNodeData@?$TEntityNode@UTCharacterProxy@physics@@@@QBAPAUTCharacterProxy@physics@@XZ
+// FUNCTION: SHH360 0x829b8038 ?second@iterator@?$THash@PAUTCollisionRep@physics@@@@QBAAAPAUTCollisionRep@physics@@XZ
+// FUNCTION: SHH360 0x829b80d8 ??9iterator@?$THash@PAUTCollisionRep@physics@@@@QBA_NU01@@Z
+// FUNCTION: SHH360 0x829b8108 ??0iterator@?$THash@PAUTCollisionRep@physics@@@@QAA@ABU01@@Z
+// FUNCTION: SHH360 0x829b8128 ??0?$hkArray@D@@QAA@XZ
+// FUNCTION: SHH360 0x829b8140 ??A?$hkArray@D@@QAAAADH@Z
+// FUNCTION: SHH360 0x829b8150 ?getSize@?$hkArray@D@@QBAHXZ
+// FUNCTION: SHH360 0x829b8158 ?getCapacity@?$hkArray@D@@QBAHXZ
+// FUNCTION: SHH360 0x829b8168 ?reserve@?$hkArray@D@@QAAXH@Z
+// FUNCTION: SHH360 0x829b8200 ?begin@?$hkArray@D@@QBAPBDXZ
+// FUNCTION: SHH360 0x829b8208 ?begin@?$hkArray@D@@QAAPADXZ
+// FUNCTION: SHH360 0x829b8210 ??A?$hkArray@PAUNode@hkMonitorStreamAnalyzer@@@@QAAAAPAUNode@hkMonitorStreamAnalyzer@@H@Z
+// FUNCTION: SHH360 0x829b8220 ?getSize@?$hkArray@PAUNode@hkMonitorStreamAnalyzer@@@@QBAHXZ
+// FUNCTION: SHH360 0x829b8228 ??0?$hkArray@VhkVector4@@@@QAA@XZ
+// FUNCTION: SHH360 0x829b8240 ??A?$hkArray@VhkVector4@@@@QAAAAVhkVector4@@H@Z
+// FUNCTION: SHH360 0x829b8250 ?getSize@?$hkArray@VhkVector4@@@@QBAHXZ
+// FUNCTION: SHH360 0x829b8258 ??A?$hkArray@UChildInfo@hkpListShape@@@@QBAABUChildInfo@hkpListShape@@H@Z
+// FUNCTION: SHH360 0x829b8268 ??0?$hkArray@PAVhkProcessContext@@@@QAA@XZ
+// FUNCTION: SHH360 0x829b8318 ??0?$TArray@UTRenderPrim@physics@@@@QAA@XZ
+// FUNCTION: SHH360 0x829b8390 ?Length@?$TArray@UTRenderPrim@physics@@@@QBAHXZ
+// FUNCTION: SHH360 0x829b8398 ?IsPtrType@?$type_utils@UTRenderPrim@physics@@@@SA_NXZ
+// FUNCTION: SHH360 0x829b83a0 ?IsInGlobalHeap@?$type_utils@UTRenderPrim@physics@@@@SA_NABUTRenderPrim@physics@@@Z
+// FUNCTION: SHH360 0x829b83d8 ?getCapacity@?$hkArray@PAVhkProcessContext@@@@QBAHXZ
+// FUNCTION: SHH360 0x829b8418 ?Begin@?$TArray@UTRenderPrim@physics@@@@QAAPAUTRenderPrim@physics@@XZ
+// FUNCTION: SHH360 0x829b8420 ?End@?$TArray@UTRenderPrim@physics@@@@QAAPAUTRenderPrim@physics@@XZ
+// FUNCTION: SHH360 0x829b84d0 ??0?$hkArray@VhkString@@@@QAA@XZ
+// FUNCTION: SHH360 0x829b84e8 ??A?$hkArray@VhkString@@@@QAAAAVhkString@@H@Z
+// FUNCTION: SHH360 0x829b8500 ?getSize@?$hkArray@VhkString@@@@QBAHXZ
+// FUNCTION: SHH360 0x829b8508 ?getCapacity@?$hkArray@VhkString@@@@QBAHXZ
+// FUNCTION: SHH360 0x829b8518 ?setSizeUnchecked@?$hkArray@VhkString@@@@QAAXH@Z
+// FUNCTION: SHH360 0x829b8520 ?getCapacity@?$hkArray@VhkVector4@@@@QBAHXZ
+// FUNCTION: SHH360 0x829b8560 ??$DestroyOpt@PAUTRenderPrim@physics@@@detail@opt@@YAXPAUTRenderPrim@physics@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x829b8580 ?reserve@?$hkArray@VhkString@@@@QAAXH@Z
+// FUNCTION: SHH360 0x829b85b0 ?begin@?$hkArray@VhkString@@@@QAAPAVhkString@@XZ
+// FUNCTION: SHH360 0x829b8630 ??$placement_new@UTRenderPrim@physics@@U12@@@YAPAUTRenderPrim@physics@@PAXABU01@@Z
+// FUNCTION: SHH360 0x829b86b0 ?getLength@hkString@@QBAHXZ
+// FUNCTION: SHH360 0x829b86c8 ?setLength@hkString@@AAAXH@Z
+// FUNCTION: SHH360 0x829b8730 ?getStart@hkMonitorStream@@QAAPADXZ
+// FUNCTION: SHH360 0x829b8738 ?getEnd@hkMonitorStream@@QAAPADXZ
+// FUNCTION: SHH360 0x829b8740 ?getCapacity@hkMonitorStream@@QAAPADXZ
+// FUNCTION: SHH360 0x829b8748 ?isFixed@hkpEntity@@QBA?AVhkBool@@XZ
+// FUNCTION: SHH360 0x829b8760 ?getChildShapeInl@hkpListShape@@QBAPBVhkpShape@@H@Z
+// FUNCTION: SHH360 0x829b8c00 ?GetRTTI@TConsoleDebugDisplayHavokPerf@physics@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x829b8f78 ??A?$TArray@UTRenderPrim@physics@@@@QAAAAUTRenderPrim@physics@@H@Z
+// FUNCTION: SHH360 0x829b9020 ??$Destroy@PAUTRenderPrim@physics@@@opt@@YAXPAUTRenderPrim@physics@@0@Z
+// FUNCTION: SHH360 0x829b9168 ??$UninitializedCopyOpt@PAUTRenderPrim@physics@@PAU12@@detail@opt@@YAXPAUTRenderPrim@physics@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x829b91a8 ??$MoveOpt@PAUTRenderPrim@physics@@PAU12@@detail@opt@@YAXPAUTRenderPrim@physics@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x829b9620 ??0?$hkObjectArray@VhkString@@@@QAA@XZ
+// FUNCTION: SHH360 0x829b9740 ??$UninitializedCopy@PAUTRenderPrim@physics@@PAU12@@opt@@YAXPAUTRenderPrim@physics@@00@Z
+// FUNCTION: SHH360 0x829b9788 ??$Move@PAUTRenderPrim@physics@@PAU12@@opt@@YAXPAUTRenderPrim@physics@@00@Z
+// FUNCTION: SHH360 0x829b97d0 ?begin@?$THash@PAUTCollisionRep@physics@@@@QBA?AUiterator@1@XZ
+// FUNCTION: SHH360 0x829b9818 ?end@?$THash@PAUTCollisionRep@physics@@@@QBA?AUiterator@1@XZ

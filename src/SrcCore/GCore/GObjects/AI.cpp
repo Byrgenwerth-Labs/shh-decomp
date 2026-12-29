@@ -85,7 +85,7 @@
 
 
 
-TAI::TAI() // FUNCTION: SHH 0x105d0890 // STUB: SHH360 0x825b3020
+TAI::TAI() // FUNCTION: SHH 0x105d0890 // FUNCTION: SHH360 0x825b3020
 : m_bHandledDeath(false)
 , m_pAttributes(0)
 , m_pEvents(0)
@@ -1398,3 +1398,35 @@ template TAI::SequenceWithChance& TArray<TAI::SequenceWithChance>::At(int);
 // FUNCTION: SHH 0x105d7360 ??$Destroy@PAUSequenceWithChance@TAI@@@opt@@YAXPAUSequenceWithChance@TAI@@0@Z // FUNCTION: SHH360 0x825b2ac0
 template void opt::Destroy<TAI::SequenceWithChance*>(TAI::SequenceWithChance*, TAI::SequenceWithChance*);
 // FUNCTION: SHH 0x105d64e0 ?IsCurCategory@TCharState@@QBE_NIIII@Z // STUB: SHH360 0x825b0510
+
+// Inline and compiler-generated functions emitted by this object.
+// FUNCTION: SHH360 0x825afa88 ?Set_InvalidateTarget@TAIBrain@@QAAX_N@Z
+// FUNCTION: SHH360 0x825afa90 ?Get_PreviousTargetObject@TAIBrain@@QBAIXZ
+// FUNCTION: SHH360 0x825afa98 ?Get_IsBlocking@TAIBrain@@QBA_NXZ
+// FUNCTION: SHH360 0x825afaa0 ?Set_LastStickPressTime@TAIBrain@@QAAXM@Z
+// FUNCTION: SHH360 0x825afaa8 ?GetPathKnowledgeMgr@TAI@@QBAPAUTAIPathKnowledgeMgr@@XZ
+// FUNCTION: SHH360 0x825afab8 ?GetCharacter@TAI@@QBAPAUICharacter@@XZ
+// FUNCTION: SHH360 0x825b01b0 ?Length@?$TArray@USequenceWithChance@TAI@@@@QBAHXZ
+// FUNCTION: SHH360 0x825b02a8 ?Length@?$TArray@PAUTDodgeEntry@@@@QBAHXZ
+// FUNCTION: SHH360 0x825b02b0 ?IsPtrType@?$type_utils@PAUTDodgeEntry@@@@SA_NXZ
+// FUNCTION: SHH360 0x825b02b8 ?IsInGlobalHeap@?$type_utils@PAUTDodgeEntry@@@@SA_NPBUTDodgeEntry@@@Z
+// FUNCTION: SHH360 0x825b02c0 ?Begin@?$TArray@PAUTAIStateBase@@@@QAAPAPAUTAIStateBase@@XZ
+// FUNCTION: SHH360 0x825b02c8 ?Begin@?$TArray@USequenceWithChance@TAI@@@@QAAPAUSequenceWithChance@TAI@@XZ
+// FUNCTION: SHH360 0x825b02d0 ?End@?$TArray@USequenceWithChance@TAI@@@@QAAPAUSequenceWithChance@TAI@@XZ
+// FUNCTION: SHH360 0x825b0370 ?Begin@?$TArray@PAUTDodgeEntry@@@@QAAPAPAUTDodgeEntry@@XZ
+// FUNCTION: SHH360 0x825b0378 ?End@?$TArray@PAUTDodgeEntry@@@@QAAPAPAUTDodgeEntry@@XZ
+// FUNCTION: SHH360 0x825b0418 ?Length@?$TArray@PAUTAIStateBase@@@@QBAHXZ
+// FUNCTION: SHH360 0x825b0420 ??$DestroyOpt@PAPAUTAIStateBase@@@detail@opt@@YAXPAPAUTAIStateBase@@0U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x825b0450 ??$DestroyOpt@PAPAUTDodgeEntry@@@detail@opt@@YAXPAPAUTDodgeEntry@@0U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x825b0458 ??1SequenceWithChance@TAI@@QAA@XZ
+// FUNCTION: SHH360 0x825b0460 ??$UninitializedCopyOpt@PAPAUTDodgeEntry@@PAPAU1@@detail@opt@@YAXPAPAUTDodgeEntry@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x825b0488 ??$MoveOpt@PAUTDodgeEntry@@@detail@opt@@YAXPAPAUTDodgeEntry@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x825b1518 ??A?$TArray@USequenceWithChance@TAI@@@@QAAAAUSequenceWithChance@TAI@@H@Z
+// FUNCTION: SHH360 0x825b1520 ??A?$TArray@PAUTDodgeEntry@@@@QAAAAPAUTDodgeEntry@@H@Z
+// FUNCTION: SHH360 0x825b1528 ?End@?$TArray@PAUTAIStateBase@@@@QAAPAPAUTAIStateBase@@XZ
+// FUNCTION: SHH360 0x825b1540 ??$Destroy@PAPAUTAIStateBase@@@opt@@YAXPAPAUTAIStateBase@@0@Z
+// FUNCTION: SHH360 0x825b1548 ??$Destroy@PAPAUTDodgeEntry@@@opt@@YAXPAPAUTDodgeEntry@@0@Z
+// FUNCTION: SHH360 0x825b1550 ??$UninitializedCopy@PAPAUTDodgeEntry@@PAPAU1@@opt@@YAXPAPAUTDodgeEntry@@00@Z
+// FUNCTION: SHH360 0x825b1578 ??_GSequenceWithChance@TAI@@QAAPAXI@Z
+// FUNCTION: SHH360 0x825b1670 ??$Move@PAPAUTDodgeEntry@@PAPAU1@@opt@@YAXPAPAUTDodgeEntry@@00@Z
+// FUNCTION: SHH360 0x825b21f8 ??$DestroyOpt@PAUSequenceWithChance@TAI@@@detail@opt@@YAXPAUSequenceWithChance@TAI@@0U?$IsPODTag@$0A@@01@@Z

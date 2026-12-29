@@ -1037,4 +1037,55 @@ template void opt::UninitializedCopy<physics::TFaceContainer::TFace*, physics::T
 // FUNCTION: SHH 0x108b5480 ??$MoveOpt@PAUTFace@TFaceContainer@physics@@PAU123@@detail@opt@@YAXPAUTFace@TFaceContainer@physics@@00U?$IsPODTag@$0A@@01@@Z // FUNCTION: SHH360 0x827b4ba0
 template void opt::detail::MoveOpt<physics::TFaceContainer::TFace*, physics::TFaceContainer::TFace*>(physics::TFaceContainer::TFace*, physics::TFaceContainer::TFace*, physics::TFaceContainer::TFace*, opt::detail::IsPODTag<false>);
 
-
+// Inline and compiler-generated functions emitted by this object.
+// FUNCTION: SHH360 0x827b22b8 ??1hkBaseObject@@UAA@XZ
+// FUNCTION: SHH360 0x827b22c8 ??0hkBaseObject@@QAA@XZ
+// FUNCTION: SHH360 0x827b2320 ??1hkReferencedObject@@UAA@XZ
+// FUNCTION: SHH360 0x827b2330 ??0hkReferencedObject@@QAA@XZ
+// FUNCTION: SHH360 0x827b23c8 ??0hkStreamReader@@QAA@XZ
+// FUNCTION: SHH360 0x827b2400 ??1hkStreamReader@@UAA@XZ
+// FUNCTION: SHH360 0x827b2410 ?read16u@hkIArchive@@QAAGXZ
+// FUNCTION: SHH360 0x827b2440 ?read32@hkIArchive@@QAAHXZ
+// FUNCTION: SHH360 0x827b2470 ?readFloat32@hkIArchive@@QAAMXZ
+// FUNCTION: SHH360 0x827b2540 ?setRadius@hkpMeshShape@@QAAXM@Z
+// FUNCTION: SHH360 0x827b2578 ?getPhysicsSystems@hkpPhysicsData@@QBAABV?$hkArray@PAVhkpPhysicsSystem@@@@XZ
+// FUNCTION: SHH360 0x827b2580 ?IsPtrValid@?$TResource@X@@QBA_NXZ
+// FUNCTION: SHH360 0x827b25a8 ??0TCollisionDataBase@physics@@QAA@XZ
+// FUNCTION: SHH360 0x827b29f0 ??0?$hkEnum@W4IndexStridingType@hkpMeshShape@@C@@QAA@XZ
+// FUNCTION: SHH360 0x827b29f8 ??4?$hkEnum@W4IndexStridingType@hkpMeshShape@@C@@QAAXW4IndexStridingType@hkpMeshShape@@@Z
+// FUNCTION: SHH360 0x827b2a00 ??0?$hkEnum@W4MaterialIndexStridingType@hkpMeshShape@@C@@QAA@XZ
+// FUNCTION: SHH360 0x827b2a08 ??4?$hkEnum@W4MaterialIndexStridingType@hkpMeshShape@@C@@QAAXW4MaterialIndexStridingType@hkpMeshShape@@@Z
+// FUNCTION: SHH360 0x827b2a10 ??A?$hkArray@USubpart@hkpMeshShape@@@@QAAAAUSubpart@hkpMeshShape@@H@Z
+// FUNCTION: SHH360 0x827b2a20 ?getSize@?$hkArray@USubpart@hkpMeshShape@@@@QBAHXZ
+// FUNCTION: SHH360 0x827b2a28 ??A?$hkArray@PAVhkpPhysicsSystem@@@@QBAABQAVhkpPhysicsSystem@@H@Z
+// FUNCTION: SHH360 0x827b2a38 ?getSize@?$hkArray@PAVhkpPhysicsSystem@@@@QBAHXZ
+// FUNCTION: SHH360 0x827b2a40 ?Length@?$TArray@UTFaceInformation@TMeshBoundInfo@@@@QBAHXZ
+// FUNCTION: SHH360 0x827b2ac0 ??0?$TArray@UTFace@TFaceContainer@physics@@@@QAA@XZ
+// FUNCTION: SHH360 0x827b2b38 ?Length@?$TArray@UTFace@TFaceContainer@physics@@@@QBAHXZ
+// FUNCTION: SHH360 0x827b2c00 ?IsPtrType@?$type_utils@PAVhkpPhysicsSystem@@@@SA_NXZ
+// FUNCTION: SHH360 0x827b2c08 ?IsInGlobalHeap@?$type_utils@PAVhkpPhysicsSystem@@@@SA_NPBVhkpPhysicsSystem@@@Z
+// FUNCTION: SHH360 0x827b2c98 ?Begin@?$TArray@PAVhkpPhysicsSystem@@@@QAAPAPAVhkpPhysicsSystem@@XZ
+// FUNCTION: SHH360 0x827b2ca0 ?Begin@?$TArray@UTFace@TFaceContainer@physics@@@@QAAPAUTFace@TFaceContainer@physics@@XZ
+// FUNCTION: SHH360 0x827b2ca8 ?End@?$TArray@UTFace@TFaceContainer@physics@@@@QAAPAUTFace@TFaceContainer@physics@@XZ
+// FUNCTION: SHH360 0x827b2d48 ?Length@?$TArray@PAVhkpPhysicsSystem@@@@QBAHXZ
+// FUNCTION: SHH360 0x827b2d78 ??$DestroyOpt@PAPAVhkpPhysicsSystem@@@detail@opt@@YAXPAPAVhkpPhysicsSystem@@0U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x827b2d80 ??$UninitializedCopyOpt@PAPAVhkpPhysicsSystem@@PAPAV1@@detail@opt@@YAXPAPAVhkpPhysicsSystem@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x827b2da8 ??$MoveOpt@PAVhkpPhysicsSystem@@@detail@opt@@YAXPAPAVhkpPhysicsSystem@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x827b2e68 ??0Subpart@hkpMeshShape@@QAA@XZ
+// FUNCTION: SHH360 0x827b2e98 ?Find@TSurfaceEdgePropertyManager@@QBAPBUTBaseProperty@@ABUTString@@@Z
+// FUNCTION: SHH360 0x827b2f38 ??A?$TArray@UTFaceInformation@TMeshBoundInfo@@@@QBAABUTFaceInformation@TMeshBoundInfo@@H@Z
+// FUNCTION: SHH360 0x827b2f40 ??A?$TArray@UTFace@TFaceContainer@physics@@@@QAAAAUTFace@TFaceContainer@physics@@H@Z
+// FUNCTION: SHH360 0x827b2f48 ?End@?$TArray@PAVhkpPhysicsSystem@@@@QAAPAPAVhkpPhysicsSystem@@XZ
+// FUNCTION: SHH360 0x827b2f60 ??$Destroy@PAPAVhkpPhysicsSystem@@@opt@@YAXPAPAVhkpPhysicsSystem@@0@Z
+// FUNCTION: SHH360 0x827b3010 ??$UninitializedCopy@PAPAVhkpPhysicsSystem@@PAPAV1@@opt@@YAXPAPAVhkpPhysicsSystem@@00@Z
+// FUNCTION: SHH360 0x827b3038 ??$Move@PAPAVhkpPhysicsSystem@@PAPAV1@@opt@@YAXPAPAVhkpPhysicsSystem@@00@Z
+// FUNCTION: SHH360 0x827b4148 ?Reserve@?$TArray@PAVhkpPhysicsSystem@@@@QAAXH@Z
+// FUNCTION: SHH360 0x827b4290 ??0TFace@TFaceContainer@physics@@QAA@XZ
+// FUNCTION: SHH360 0x827b46b8 ??_GTFace@TFaceContainer@physics@@QAAPAXI@Z
+// FUNCTION: SHH360 0x827b4708 ??$DestroyOpt@PAUTFace@TFaceContainer@physics@@@detail@opt@@YAXPAUTFace@TFaceContainer@physics@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x827b4908 ??0TFace@TFaceContainer@physics@@QAA@ABU012@@Z
+// FUNCTION: SHH360 0x827b4978 ??4TFace@TFaceContainer@physics@@QAAAAU012@ABU012@@Z
+// FUNCTION: SHH360 0x827b49a8 ??$placement_new@UTFace@TFaceContainer@physics@@U123@@@YAPAUTFace@TFaceContainer@physics@@PAXABU012@@Z
+// FUNCTION: SHH360 0x827b49c0 ??0TFaceContainer@physics@@QAA@XZ
+// FUNCTION: SHH360 0x827b4ae8 ??$UninitializedCopyOpt@PAUTFace@TFaceContainer@physics@@PAU123@@detail@opt@@YAXPAUTFace@TFaceContainer@physics@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x827b4c90 ??$Move@PAUTFace@TFaceContainer@physics@@PAU123@@opt@@YAXPAUTFace@TFaceContainer@physics@@00@Z

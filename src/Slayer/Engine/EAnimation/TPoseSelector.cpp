@@ -130,3 +130,7 @@ void TPoseSelector::GetPoseSelector(TPoseResults& result, TPoseWeights& weights)
 		result.fFrame = MClamp(result.fFrame * m_fFPSConversion, (float)rangelow, (float)rangehigh);
 	}
 }
+
+// Inline and compiler-generated functions emitted by this object.
+// FUNCTION: SHH360 0x82255d18 ?MMax@@YAMMM@Z
+// FUNCTION: SHH360 0x82255d28 ?MClamp@@YAMMMM@Z

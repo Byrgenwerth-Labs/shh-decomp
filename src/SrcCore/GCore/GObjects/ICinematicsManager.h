@@ -2,6 +2,9 @@
 #define ICINEMATICSMANAGER_H
 
 #include "IEntity.h"
+#ifdef _XBOX
+#include "GO.h"
+#endif
 #include "StdSortedArray.h"
 
 struct TCineEventInfo
@@ -93,7 +96,11 @@ struct ICinematicsManager : public IEntity
 	virtual void GetEventList(const TArray<TCineEventInfo>*& pdEvent);
 	virtual bool DoesUserWantToSkip();
 	virtual bool IsSkipCommandOn();
+#ifdef _XBOX
+	virtual COMMAND GetSkipCommand();
+#else
 	virtual unsigned char GetSkipCommand();
+#endif
 	virtual CM_FADESTATE GetFadeState() { return m_nFadeState; }
 	virtual void ResetFadeState() { m_nFadeState = FS_None; }
 	TFullScreenFade& GetFader() { return m_fader; }

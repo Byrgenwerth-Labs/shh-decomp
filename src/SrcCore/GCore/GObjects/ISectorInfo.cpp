@@ -109,11 +109,11 @@ void TWaterProcess::ProcessEntry(IObject* pObject, int indexSector, const ISecto
 
 }
 
-void TWaterProcess::ProcessExit(IObject* pObject, const ISectorInfo* pNewSector) // FUNCTION: SHH 0x1037ec20 // STUB: SHH360 0x824225d8
+void TWaterProcess::ProcessExit(IObject* pObject, const ISectorInfo* pNewSector) // FUNCTION: SHH 0x1037ec20 // FUNCTION: SHH360 0x824225d8
 {
 }
 
-void TWaterProcess::ProcessFootstep(IObject* pObject, int indexSector) // FUNCTION: SHH 0x1037ec30 // STUB: SHH360 0x824225e0
+void TWaterProcess::ProcessFootstep(IObject* pObject, int indexSector) // FUNCTION: SHH 0x1037ec30 // FUNCTION: SHH360 0x824225e0
 {
 }void TWaterProcess::Tick(const TGTickParams& params) // FUNCTION: SHH 0x1037ec40 // STUB: SHH360 0x82423058
 {
@@ -143,16 +143,16 @@ void TWaterProcess::ProcessFootstep(IObject* pObject, int indexSector) // FUNCTI
 
 
 
-
-
-INSTANCE_IMPLEMENT(ISectorInfo, IEntity) // FUNCTION: SHH 0x1037ee00 // FUNCTION: SHH 0x1037ee10 // FUNCTION: SHH 0x1037ee20 // FUNCTION: SHH 0x1037ee30 // FUNCTION: SHH 0x1037ee40 // STUB: SHH360 0x824225f0 // STUB: SHH360 0x82422600 // STUB: SHH360 0x82422610 // STUB: SHH360 0x82422618 // STUB: SHH360 0x82422628
+INSTANCE_IMPLEMENT(ISectorInfo, IEntity) // FUNCTION: SHH 0x1037ee00 // FUNCTION: SHH 0x1037ee10 // FUNCTION: SHH 0x1037ee20 // FUNCTION: SHH 0x1037ee30 // FUNCTION: SHH 0x1037ee40 // FUNCTION: SHH360 0x824225f0 // FUNCTION: SHH360 0x82422600 // FUNCTION: SHH360 0x82422610 // FUNCTION: SHH360 0x82422618 // FUNCTION: SHH360 0x82422628
 
 
 ISectorInfo::ISectorInfo() // FUNCTION: SHH 0x1037ee80 // STUB: SHH360 0x824232c0
 {
 	m_bUseAutomaticSectorAssignment = true;
 	descOfSector = "Automatic";
+#ifndef _XBOX
 	unk15D = true;
+#endif
 	descOfSkybox = "Main";
 
 	scrollSpeedU = 3.0f;
@@ -169,15 +169,15 @@ ISectorInfo::ISectorInfo() // FUNCTION: SHH 0x1037ee80 // STUB: SHH360 0x824232c
 	Sleep_Allow(false);
 }
 
-ISectorInfo::~ISectorInfo() // FUNCTION: SHH 0x1037eff0 // STUB: SHH360 0x824234d0
+ISectorInfo::~ISectorInfo() // FUNCTION: SHH 0x1037eff0 // FUNCTION: SHH360 0x824234d0
 {
 }
-bool ISectorInfo::Init() // FUNCTION: SHH 0x1037f070 // STUB: SHH360 0x82422658
+bool ISectorInfo::Init() // FUNCTION: SHH 0x1037f070 // FUNCTION: SHH360 0x82422658
 {
 	m_sleepData.inSector = static_cast<short>(indexSector);
 	return Parent::Init();
 }
-void ISectorInfo::Trigger() // FUNCTION: SHH 0x1037f0a0 // STUB: SHH360 0x82422668
+void ISectorInfo::Trigger() // FUNCTION: SHH 0x1037f0a0 // FUNCTION: SHH360 0x82422668
 {
 	Parent::Trigger();
 }void ISectorInfo::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList) // FUNCTION: SHH 0x1037f0c0
@@ -189,7 +189,7 @@ void ISectorInfo::Trigger() // FUNCTION: SHH 0x1037f0a0 // STUB: SHH360 0x824226
 
 
 
-bool ISectorInfo::QueryReactionClassify(TArray<TString>& dList) const // FUNCTION: SHH 0x1037f2e0 // STUB: SHH360 0x82423940
+bool ISectorInfo::QueryReactionClassify(TArray<TString>& dList) const // FUNCTION: SHH 0x1037f2e0 // FUNCTION: SHH360 0x82423940
 {
 	dList.Add(TEnvironmentalAttackProperty::GetEnvAttackTypeName(m_aEnvAttack.m_nType));
 	return true;
@@ -200,7 +200,7 @@ bool ISectorInfo::QueryReactionClassify(TArray<TString>& dList) const // FUNCTIO
 
 
 
-void ISectorInfo::Prop_Serialize() // FUNCTION: SHH 0x1037f350 // STUB: SHH360 0x82423998
+void ISectorInfo::Prop_Serialize() // FUNCTION: SHH 0x1037f350 // FUNCTION: SHH360 0x82423998
 {
 	Parent::Prop_Serialize();
 
@@ -236,7 +236,7 @@ void ISectorInfo::Prop_Serialize() // FUNCTION: SHH 0x1037f350 // STUB: SHH360 0
 
 
 
-void ISectorInfo::Event_ObjectEntered(IObject* pObject, const ISectorInfo* pOldSectorOfObject) // FUNCTION: SHH 0x1037f6a0 // STUB: SHH360 0x82422a68
+void ISectorInfo::Event_ObjectEntered(IObject* pObject, const ISectorInfo* pOldSectorOfObject) // FUNCTION: SHH 0x1037f6a0 // FUNCTION: SHH360 0x82422a68
 {
 	if (TGO::GetPlayer() == pObject)
 	{
@@ -265,41 +265,59 @@ void ISectorInfo::Event_ObjectEntered(IObject* pObject, const ISectorInfo* pOldS
 
 
 
-// FUNCTION: SHH 0x1037fd10 ??_GISectorInfo@@UAEPAXI@Z // STUB: SHH360 0x824236c8
+// FUNCTION: SHH 0x1037fd10 ??_GISectorInfo@@UAEPAXI@Z // FUNCTION: SHH360 0x824236c8
 
 
 
 
 // FUNCTION: SHH 0x10380800 ?CreateInstance@?$TScriptDefTemplate@UISectorInfo@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x824226c0
-// FUNCTION: SHH 0x10380980 ?GetTypeInfo@?$TScriptDefTemplate@UISectorInfo@@@@UAE?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x824229b0
+// FUNCTION: SHH 0x10380980 ?GetTypeInfo@?$TScriptDefTemplate@UISectorInfo@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x824229b0
 
 template IInstance* TScriptDefTemplate<ISectorInfo>::CreateInstance();
 template TTypeInfoPrim TScriptDefTemplate<ISectorInfo>::GetTypeInfo();
-// FUNCTION: SHH 0x1037fd50 ??0?$TArray@UTDelayedAction@TWaterProcess@@@@QAE@XZ // STUB: SHH360 0x824227e8
+// FUNCTION: SHH 0x1037fd50 ??0?$TArray@UTDelayedAction@TWaterProcess@@@@QAE@XZ // FUNCTION: SHH360 0x824227e8
 template TArray<TWaterProcess::TDelayedAction>::TArray();
-// FUNCTION: SHH 0x1037fdd0 ?OnHeapSwitch@?$TArray@UTDelayedAction@TWaterProcess@@@@UAEXXZ // STUB: SHH360 0x82422840
+// FUNCTION: SHH 0x1037fdd0 ?OnHeapSwitch@?$TArray@UTDelayedAction@TWaterProcess@@@@UAEXXZ // FUNCTION: SHH360 0x82422840
 template void TArray<TWaterProcess::TDelayedAction>::OnHeapSwitch();
-// FUNCTION: SHH 0x1037fe10 ?OnHeapReset@?$TArray@UTDelayedAction@TWaterProcess@@@@UAEXXZ // STUB: SHH360 0x82422bc8
+// FUNCTION: SHH 0x1037fe10 ?OnHeapReset@?$TArray@UTDelayedAction@TWaterProcess@@@@UAEXXZ // FUNCTION: SHH360 0x82422bc8
 template void TArray<TWaterProcess::TDelayedAction>::OnHeapReset();
-// FUNCTION: SHH 0x1037fef0 ?Add@?$TArray@UTDelayedAction@TWaterProcess@@@@QAEHABUTDelayedAction@TWaterProcess@@@Z // STUB: SHH360 0x82423740
+// FUNCTION: SHH 0x1037fef0 ?Add@?$TArray@UTDelayedAction@TWaterProcess@@@@QAEHABUTDelayedAction@TWaterProcess@@@Z // FUNCTION: SHH360 0x82423740
 template int TArray<TWaterProcess::TDelayedAction>::Add(TWaterProcess::TDelayedAction const&);
-// FUNCTION: SHH 0x10380050 ?Remove@?$TArray@UTDelayedAction@TWaterProcess@@@@QAE_NH@Z // STUB: SHH360 0x82422e10
+// FUNCTION: SHH 0x10380050 ?Remove@?$TArray@UTDelayedAction@TWaterProcess@@@@QAE_NH@Z // FUNCTION: SHH360 0x82422e10
 template bool TArray<TWaterProcess::TDelayedAction>::Remove(int);
-// FUNCTION: SHH 0x10380100 ??1?$TArray@UTDelayedAction@TWaterProcess@@@@UAE@XZ // STUB: SHH360 0x82422b50
+// FUNCTION: SHH 0x10380100 ??1?$TArray@UTDelayedAction@TWaterProcess@@@@UAE@XZ // FUNCTION: SHH360 0x82422b50
 template TArray<TWaterProcess::TDelayedAction>::~TArray();
-// FUNCTION: SHH 0x10380210 ?At@?$TArray@UTDelayedAction@TWaterProcess@@@@QAEAAUTDelayedAction@TWaterProcess@@H@Z // STUB: SHH360 0x82422898
+// FUNCTION: SHH 0x10380210 ?At@?$TArray@UTDelayedAction@TWaterProcess@@@@QAEAAUTDelayedAction@TWaterProcess@@H@Z // FUNCTION: SHH360 0x82422898
 template TWaterProcess::TDelayedAction& TArray<TWaterProcess::TDelayedAction>::At(int);
-// FUNCTION: SHH 0x10380300 ?Erase@?$TArray@UTDelayedAction@TWaterProcess@@@@QAEXPAUTDelayedAction@TWaterProcess@@0@Z // STUB: SHH360 0x82422c80
+// FUNCTION: SHH 0x10380300 ?Erase@?$TArray@UTDelayedAction@TWaterProcess@@@@QAEXPAUTDelayedAction@TWaterProcess@@0@Z // FUNCTION: SHH360 0x82422c80
 template void TArray<TWaterProcess::TDelayedAction>::Erase(TWaterProcess::TDelayedAction*, TWaterProcess::TDelayedAction*);
-// FUNCTION: SHH 0x10380400 ?Expand@?$TArray@UTDelayedAction@TWaterProcess@@@@AAEXH@Z // STUB: SHH360 0x82423620
+// FUNCTION: SHH 0x10380400 ?Expand@?$TArray@UTDelayedAction@TWaterProcess@@@@AAEXH@Z // FUNCTION: SHH360 0x82423620
 template void TArray<TWaterProcess::TDelayedAction>::Expand(int);
-// FUNCTION: SHH 0x103804a0 ?MoveToNewBuffer@?$TArray@UTDelayedAction@TWaterProcess@@@@AAEXXZ // STUB: SHH360 0x82422e70
+// FUNCTION: SHH 0x103804a0 ?MoveToNewBuffer@?$TArray@UTDelayedAction@TWaterProcess@@@@AAEXXZ // FUNCTION: SHH360 0x82422e70
 template void TArray<TWaterProcess::TDelayedAction>::MoveToNewBuffer();
-// FUNCTION: SHH 0x10380580 ?SetAllocLength@?$TArray@UTDelayedAction@TWaterProcess@@@@QAEXH@Z // STUB: SHH360 0x82422f10
+// FUNCTION: SHH 0x10380580 ?SetAllocLength@?$TArray@UTDelayedAction@TWaterProcess@@@@QAEXH@Z // FUNCTION: SHH360 0x82422f10
 template void TArray<TWaterProcess::TDelayedAction>::SetAllocLength(int);
-// FUNCTION: SHH 0x103807b0 ?Allocate@?$TArray@UTDelayedAction@TWaterProcess@@@@CAPAUTDelayedAction@TWaterProcess@@H@Z // STUB: SHH360 0x82422920
+// FUNCTION: SHH 0x103807b0 ?Allocate@?$TArray@UTDelayedAction@TWaterProcess@@@@CAPAUTDelayedAction@TWaterProcess@@H@Z // FUNCTION: SHH360 0x82422920
 template TWaterProcess::TDelayedAction* TArray<TWaterProcess::TDelayedAction>::Allocate(int);
-// FUNCTION: SHH 0x103800c0 ??_G?$TArray@UTDelayedAction@TWaterProcess@@@@UAEPAXI@Z // STUB: SHH360 0x82422c30
+// FUNCTION: SHH 0x103800c0 ??_G?$TArray@UTDelayedAction@TWaterProcess@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82422c30
 // FUNCTION: SHH 0x103809b0 ?CreateDefaultInstance@?$TScriptDefTemplate@UISectorInfo@@@@MAEPAUIInstance@@XZ // The harvested instance needs byte verification. // STUB: SHH360 0x82423528
 template IInstance* TScriptDefTemplate<ISectorInfo>::CreateDefaultInstance();
-// FUNCTION: SHH 0x10380b50 ??_G?$TScriptDefTemplate@UISectorInfo@@@@UAEPAXI@Z // STUB: SHH360 0x82422798
+// FUNCTION: SHH 0x10380b50 ??_G?$TScriptDefTemplate@UISectorInfo@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82422798
+
+// Inline and compiler-generated functions emitted by this object.
+// FUNCTION: SHH360 0x824225c0 ??0TEnvironmentalAttackProperty@@QAA@XZ
+// FUNCTION: SHH360 0x824225e8 ??1?$TScriptDefTemplate@UISectorInfo@@@@UAA@XZ
+// FUNCTION: SHH360 0x82422678 ??0?$TScriptDefTemplate@UISectorInfo@@@@QAA@PBD0IH@Z
+// FUNCTION: SHH360 0x82422860 ?Length@?$TArray@UTDelayedAction@TWaterProcess@@@@QBAHXZ
+// FUNCTION: SHH360 0x82422868 ?IsPtrType@?$type_utils@UTDelayedAction@TWaterProcess@@@@SA_NXZ
+// FUNCTION: SHH360 0x82422870 ?IsInGlobalHeap@?$type_utils@UTDelayedAction@TWaterProcess@@@@SA_NABUTDelayedAction@TWaterProcess@@@Z
+// FUNCTION: SHH360 0x82422878 ?Begin@?$TArray@UTDelayedAction@TWaterProcess@@@@QAAPAUTDelayedAction@TWaterProcess@@XZ
+// FUNCTION: SHH360 0x82422880 ?End@?$TArray@UTDelayedAction@TWaterProcess@@@@QAAPAUTDelayedAction@TWaterProcess@@XZ
+// FUNCTION: SHH360 0x82422948 ??$DestroyOpt@PAUTDelayedAction@TWaterProcess@@@detail@opt@@YAXPAUTDelayedAction@TWaterProcess@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82422950 ??$placement_new@UTDelayedAction@TWaterProcess@@U12@@@YAPAUTDelayedAction@TWaterProcess@@PAXABU01@@Z
+// FUNCTION: SHH360 0x824229e8 ??A?$TArray@UTDelayedAction@TWaterProcess@@@@QAAAAUTDelayedAction@TWaterProcess@@H@Z
+// FUNCTION: SHH360 0x824229f0 ??$Destroy@PAUTDelayedAction@TWaterProcess@@@opt@@YAXPAUTDelayedAction@TWaterProcess@@0@Z
+// FUNCTION: SHH360 0x824229f8 ??$UninitializedCopyOpt@PAUTDelayedAction@TWaterProcess@@PAU12@@detail@opt@@YAXPAUTDelayedAction@TWaterProcess@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82422a30 ??$MoveOpt@PAUTDelayedAction@TWaterProcess@@PAU12@@detail@opt@@YAXPAUTDelayedAction@TWaterProcess@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82422d30 ??$UninitializedCopy@PAUTDelayedAction@TWaterProcess@@PAU12@@opt@@YAXPAUTDelayedAction@TWaterProcess@@00@Z
+// FUNCTION: SHH360 0x82422d70 ??$Move@PAUTDelayedAction@TWaterProcess@@PAU12@@opt@@YAXPAUTDelayedAction@TWaterProcess@@00@Z
