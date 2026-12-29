@@ -108,7 +108,7 @@ void TItemByte::Process(void* pAddress, const char* source)
 
 
 
-// FUNCTION: SHH 0x106fbaa0 // STUB: SHH360 0x82679568
+// FUNCTION: SHH 0x106fbaa0 // FUNCTION: SHH360 0x82679568
 void TItemPowerRank::Process(void* pAddress, const char* source)
 {
 	TPowerLevelRank* pRank = (TPowerLevelRank*)pAddress;
@@ -536,7 +536,7 @@ void TItemAggression::Process(void* pAddress, const char* source)
 
 
 
-// FUNCTION: SHH 0x106fcbb0 // STUB: SHH360 0x8267a340
+// FUNCTION: SHH 0x106fcbb0 // FUNCTION: SHH360 0x8267a340
 
 void TItemCharState::Process(void* pAddress, const char* source)
 {

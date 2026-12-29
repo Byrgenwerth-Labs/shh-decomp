@@ -89,7 +89,7 @@ static inline TResourceManager* IResource() { return IEngine()->pRes; }
 
 
 
-void MainReportMemory(const char* pFilename) // FUNCTION: SHH 0x101ed650 // STUB: SHH360 0x823030a0
+void MainReportMemory(const char* pFilename) // FUNCTION: SHH 0x101ed650 // FUNCTION: SHH360 0x823030a0
 {
 	if (!pFilename)
 	{
@@ -319,7 +319,7 @@ void MainSummarizeMemory(const char* pFilename) // FUNCTION: SHH 0x101ed960 // S
 
 
 
-TPerformanceTracker::TPerformanceTracker() // FUNCTION: SHH 0x101ee720 // STUB: SHH360 0x82302218
+TPerformanceTracker::TPerformanceTracker() // FUNCTION: SHH 0x101ee720 // FUNCTION: SHH360 0x82302218
 {
 	enabled = IStandard->base.pIF->pStaticParams->logFramerate;
 	alreadyLogged = false;
@@ -1252,7 +1252,7 @@ bool TGameMapManager::Queue_MapChange(const TString& _name, bool persistItems, b
 
 	return true;
 }
-bool TGameMapManager::Queue_MainMenu() // FUNCTION: SHH 0x101f2030 // Verify the queued menu flag and spawn-index reset. // STUB: SHH360 0x822fca68
+bool TGameMapManager::Queue_MainMenu() // FUNCTION: SHH 0x101f2030 // Verify the queued menu flag and spawn-index reset. // FUNCTION: SHH360 0x822fca68
 {
 	m_queueMainMenu = true;
 	IStandard->base.pIF->pStaticParams->spawnIndex = -1;
@@ -1659,7 +1659,7 @@ inline TSurfacePropsPreCacher::~TSurfacePropsPreCacher() // FUNCTION: SHH 0x101f
 	ClearAndDelete(tempArray);
 }
 
-bool TGameMapManager::IncludePreCacheStep() // FUNCTION: SHH 0x101f2c60 // STUB: SHH360 0x822fcba8
+bool TGameMapManager::IncludePreCacheStep() // FUNCTION: SHH 0x101f2c60 // FUNCTION: SHH360 0x822fcba8
 {
 	if (IStandard->base.pIF->pStaticParams && IStandard->base.pIF->pStaticParams->bDisablePrecache)
 		return false;
@@ -1683,7 +1683,7 @@ bool TGameMapManager::IncludePreCacheStep() // FUNCTION: SHH 0x101f2c60 // STUB:
 
 
 
-void TGameMapManager::PreCacheLevelSpecialCases(TString mapName) // FUNCTION: SHH 0x101f2c90 // STUB: SHH360 0x822fe2a0
+void TGameMapManager::PreCacheLevelSpecialCases(TString mapName) // FUNCTION: SHH 0x101f2c90 // FUNCTION: SHH360 0x822fe2a0
 {
 	if (IStandard->base.pIF->pRes->IsPackMode())
 		return;
@@ -2192,11 +2192,11 @@ template bool TXMLPropertyArchiveHandler::XML_DeserializeText<TGameDecalsXMLPreC
 #include "IAudio.h"
 // FUNCTION: SHH 0x101f6650 ??$rtti_cast@UIAudio@@@@YAPAUIAudio@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x822fe880
 template IAudio* rtti_cast<IAudio>(TRTTI*);
-// FUNCTION: SHH 0x101f7610 ??$XML_Deserialize@UTSurfacePropsPreCacher@@@TXMLDataLoader@@SA_NPBDAAUTSurfacePropsPreCacher@@ABUTFileName@@_N@Z // STUB: SHH360 0x8230a7a8
+// FUNCTION: SHH 0x101f7610 ??$XML_Deserialize@UTSurfacePropsPreCacher@@@TXMLDataLoader@@SA_NPBDAAUTSurfacePropsPreCacher@@ABUTFileName@@_N@Z // FUNCTION: SHH360 0x8230a7a8
 template bool TXMLDataLoader::XML_Deserialize<TSurfacePropsPreCacher>(const char*, TSurfacePropsPreCacher&, const TFileName&, bool);
-// FUNCTION: SHH 0x101f83d0 ??$XML_Deserialize@UTProjectilePreCacher@@@TXMLDataLoader@@SA_NPBDAAUTProjectilePreCacher@@ABUTFileName@@_N@Z // STUB: SHH360 0x8230c998
+// FUNCTION: SHH 0x101f83d0 ??$XML_Deserialize@UTProjectilePreCacher@@@TXMLDataLoader@@SA_NPBDAAUTProjectilePreCacher@@ABUTFileName@@_N@Z // FUNCTION: SHH360 0x8230c998
 template bool TXMLDataLoader::XML_Deserialize<TProjectilePreCacher>(const char*, TProjectilePreCacher&, const TFileName&, bool);
-// FUNCTION: SHH 0x101f9190 ??$XML_Deserialize@UTGameDecalsXMLPreCacher@@@TXMLDataLoader@@SA_NPBDAAUTGameDecalsXMLPreCacher@@ABUTFileName@@_N@Z // STUB: SHH360 0x8230af80
+// FUNCTION: SHH 0x101f9190 ??$XML_Deserialize@UTGameDecalsXMLPreCacher@@@TXMLDataLoader@@SA_NPBDAAUTGameDecalsXMLPreCacher@@ABUTFileName@@_N@Z // FUNCTION: SHH360 0x8230af80
 template bool TXMLDataLoader::XML_Deserialize<TGameDecalsXMLPreCacher>(const char*, TGameDecalsXMLPreCacher&, const TFileName&, bool);
 // FUNCTION: SHH 0x101fb030 ??$XML_DeserializeDelegate@UTSurfacePropsPreCacher@@@TXMLDataLoader@@SA_NPBDAAUTSurfacePropsPreCacher@@ABUTFileName@@IP6APAXAAUTArchive@@H2PAX@Z@Z // STUB: SHH360 0x822fd558
 // FUNCTION: SHH 0x101fba70 ??$XML_DeserializeDelegate@UTProjectilePreCacher@@@TXMLDataLoader@@SA_NPBDAAUTProjectilePreCacher@@ABUTFileName@@IP6APAXAAUTArchive@@H2PAX@Z@Z // STUB: SHH360 0x822fd6b8

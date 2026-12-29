@@ -381,7 +381,7 @@ bool TGameManager::Unload(bool done) // FUNCTION: SHH 0x10f69fd0 // FUNCTION: SH
 
 
 
-bool TGameManager::Frame() // FUNCTION: SHH 0x10f6a060 // STUB: SHH360 0x829f4ad8
+bool TGameManager::Frame() // FUNCTION: SHH 0x10f6a060 // FUNCTION: SHH360 0x829f4ad8
 {
 	enum { quitRequested = 0x01, stopFrameLoop = 0x20 };
 
@@ -423,7 +423,7 @@ inline TDynamicParams::TDynamicParams() // FUNCTION: SHH 0x10f6a570 // FUNCTION:
 {
 	Defaults();
 }
-inline TStaticParams::TStaticParams() // FUNCTION: SHH 0x10f6a620 // STUB: SHH360 0x829f40d8
+inline TStaticParams::TStaticParams() // FUNCTION: SHH 0x10f6a620 // FUNCTION: SHH360 0x829f40d8
 	: pMathLib(0), pDataShare(0)
 {
 	pVersion_Name = 0;
@@ -437,7 +437,7 @@ inline TStaticParams::TStaticParams() // FUNCTION: SHH 0x10f6a620 // STUB: SHH36
 	strRenderDriver.Set("D3D");
 	streamingMemoryScale = 2.4f;
 }
-TStaticParams::~TStaticParams() // FUNCTION: SHH 0x10f6ab50 // STUB: SHH360 0x829f4290
+TStaticParams::~TStaticParams() // FUNCTION: SHH 0x10f6ab50 // FUNCTION: SHH360 0x829f4290
 {
 }
 // FUNCTION: SHH 0x10f6aed0 ??_GTDynamicParams@@IAEPAXI@Z // FUNCTION: SHH360 0x829f4918

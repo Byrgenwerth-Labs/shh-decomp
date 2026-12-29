@@ -1211,7 +1211,7 @@ bool IInvestigationPuzzle_Keypad::IsCursorInBounds(IInvestigationFocusPoint* pFo
 #undef FindResource
 #endif
 
-void TXMLKeypadPuzzleControllerData::CreateXMLAssets() // FUNCTION: SHH 0x10e86bb0 // STUB: SHH360 0x82b68f10
+void TXMLKeypadPuzzleControllerData::CreateXMLAssets() // FUNCTION: SHH 0x10e86bb0 // FUNCTION: SHH360 0x82b68f10
 {
 	if (TGO::RunningEngine())
 	{

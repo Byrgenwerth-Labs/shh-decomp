@@ -1664,7 +1664,7 @@ void ICameraControlManager::GetCameraInput(bool& isMouse, TVector& move, TVector
 
 
 
-void ICameraControlManager::PrecacheDefaultCameras() // FUNCTION: SHH 0x10494870 -- TArray<TFileName> dSearchBinary ctor not inlined by VC8 /Ob1 with pRes // STUB: SHH360 0x824e8960
+void ICameraControlManager::PrecacheDefaultCameras() // FUNCTION: SHH 0x10494870 -- TArray<TFileName> dSearchBinary ctor not inlined by VC8 /Ob1 with pRes // FUNCTION: SHH360 0x824e8960
 {
 	TArray<TFileName> dSearchBinary;
 	TFileName PathFilename("gameinfo\\camera\\*.*", LOWERCASE);
@@ -1815,7 +1815,7 @@ void ICameraControlManager::AddDefaultCameras() // FUNCTION: SHH 0x10494c90 // M
 
 
 
-void ICameraControlManager::ReloadDefaultCameras() // FUNCTION: SHH 0x10495130 // STUB: SHH360 0x824e9328
+void ICameraControlManager::ReloadDefaultCameras() // FUNCTION: SHH 0x10495130 // FUNCTION: SHH360 0x824e9328
 {
 	if (IStandard->base.pIF->pStaticParams && IStandard->base.pIF->pStaticParams->enableBinaryXML)
 		return;
@@ -3481,7 +3481,7 @@ template void TXMLPropertyFormatter::Deserialize<ICameraControl>(char const*, IC
 // FUNCTION: SHH 0x1049f020 ??4TCamComLookAhead@@QAEAAU0@ABU0@@Z // FUNCTION: SHH360 0x824de968
 // FUNCTION: SHH 0x1049f140 ??4TCamComOmniNavigation@@QAEAAU0@ABU0@@Z // FUNCTION: SHH360 0x824ea178
 // FUNCTION: SHH 0x1049f660 ??4TEnemyArray@@QAEAAU0@ABU0@@Z // FUNCTION: SHH360 0x824e99b0
-// FUNCTION: SHH 0x104a2a70 ??$XML_Deserialize@UICameraControl@@@TXMLDataLoader@@SA_NPBDAAUICameraControl@@ABUTFileName@@_N@Z // STUB: SHH360 0x824e6aa8
+// FUNCTION: SHH 0x104a2a70 ??$XML_Deserialize@UICameraControl@@@TXMLDataLoader@@SA_NPBDAAUICameraControl@@ABUTFileName@@_N@Z // FUNCTION: SHH360 0x824e6aa8
 template bool TXMLDataLoader::XML_Deserialize<ICameraControl>(const char*, ICameraControl&, const TFileName&, bool);
 // FUNCTION: SHH 0x104a5b60 ??$XML_DeserializeDelegate@UICameraControl@@@TXMLDataLoader@@SA_NPBDAAUICameraControl@@ABUTFileName@@IP6APAXAAUTArchive@@H2PAX@Z@Z // STUB: SHH360 0x824da468
 template bool TXMLDataLoader::XML_DeserializeDelegate<ICameraControl>(const char*, ICameraControl&, const TFileName&, unsigned int, void* (*)(TArchive&, int, const TFileName&, void*));

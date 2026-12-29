@@ -6,7 +6,7 @@
 #include "StdColor.h"
 #include "../../RndColor.h"
 
-inline void TRndImmStreamAPI::SetColor(const TColor& col) // FUNCTION: SHH 0x1019a2b0 // STUB: SHH360 0x82298330
+inline void TRndImmStreamAPI::SetColor(const TColor& col) // FUNCTION: SHH 0x1019a2b0 // FUNCTION: SHH360 0x82298330
 {
 	const TRndImmVtxElementData& element = m_format.m_element[RND_VTXATTRIBUTEUSAGE_COLOR][0];
 
@@ -34,7 +34,7 @@ inline void TRndImmStreamAPI::SetColor(const unsigned int r, const unsigned int 
 
 
 
-inline void TRndImmStreamAPI::SetAttribute(TRndVtxAttributeUsage usage, const TColor& attribute, unsigned int ordinal) // FUNCTION: SHH 0x101b16a0 // STUB: SHH360 0x822cf918
+inline void TRndImmStreamAPI::SetAttribute(TRndVtxAttributeUsage usage, const TColor& attribute, unsigned int ordinal) // FUNCTION: SHH 0x101b16a0 // FUNCTION: SHH360 0x822cf918
 {
 	const TRndImmVtxElementData& element = m_format.m_element[usage][ordinal];
 

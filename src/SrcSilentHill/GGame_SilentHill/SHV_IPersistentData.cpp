@@ -502,7 +502,7 @@ void TSilentHillPersistentDataManager::SerializeLevelData(TArchive& archive) // 
 	ASSERTMSG(archive.Pos() < levelArchivePosition + PERSISTENT_DATA_LEVEL_SIZE, "archive.Pos() %d levelArchivePosition %d");
 }
 
-void TSilentHillPersistentDataManager::UpdatePlayerInventoryString() // FUNCTION: SHH 0x10e30e50 // STUB: SHH360 0x82b2e150
+void TSilentHillPersistentDataManager::UpdatePlayerInventoryString() // FUNCTION: SHH 0x10e30e50 // FUNCTION: SHH360 0x82b2e150
 {
 	TString fullLevelName;
 	TGO::Map_QueryName(fullLevelName);

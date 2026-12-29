@@ -189,7 +189,7 @@ void IScreenShake::Trigger() // FUNCTION: SHH 0x104abb00 // STUB: SHH360 0x824eb
 	}
 }
 
-void IScreenShake::UnTrigger() // FUNCTION: SHH 0x104abd50 // STUB: SHH360 0x824ebc78
+void IScreenShake::UnTrigger() // FUNCTION: SHH 0x104abd50 // FUNCTION: SHH360 0x824ebc78
 {
 	m_bPlaying = false;
 	mSound.Stop();

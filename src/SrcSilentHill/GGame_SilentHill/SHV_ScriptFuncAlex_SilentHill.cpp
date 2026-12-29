@@ -37,7 +37,7 @@
 
 
 
-void char_script_Alex::InitCharacterSpecific() // FUNCTION: SHH 0x10de5990 // STUB: SHH360 0x82af9f58
+void char_script_Alex::InitCharacterSpecific() // FUNCTION: SHH 0x10de5990 // FUNCTION: SHH360 0x82af9f58
 {
 	m_pAlex = rtti_cast<IAlex>(m_owner);
 }
@@ -149,24 +149,24 @@ bool char_script_Alex::IsAmnionInTargetList() // FUNCTION: SHH 0x10de5dc0 // FUN
 	return false;
 }
 
-int char_script_Alex::GetAlexCostumeIndex() // FUNCTION: SHH 0x10de5eb0 // STUB: SHH360 0x82af98f0
+int char_script_Alex::GetAlexCostumeIndex() // FUNCTION: SHH 0x10de5eb0 // FUNCTION: SHH360 0x82af98f0
 {
 	return IStandard->base.pIF->pStaticParams->costumeIndex;
 }
 
 
 
-void char_script_Alex::Flashlight_Suspend() // FUNCTION: SHH 0x10de5ed0 // STUB: SHH360 0x82af9908
+void char_script_Alex::Flashlight_Suspend() // FUNCTION: SHH 0x10de5ed0 // FUNCTION: SHH360 0x82af9908
 {
 	FV.IsSuspended = true;
 }
 
-void char_script_Alex::Flashlight_Release() // FUNCTION: SHH 0x10de5ef0 // STUB: SHH360 0x82af9918
+void char_script_Alex::Flashlight_Release() // FUNCTION: SHH 0x10de5ef0 // FUNCTION: SHH360 0x82af9918
 {
 	FV.IsSuspended = false;
 }
 
-void char_script_Alex::Flashlight_Init() // FUNCTION: SHH 0x10de5f10 // STUB: SHH360 0x82af9d68
+void char_script_Alex::Flashlight_Init() // FUNCTION: SHH 0x10de5f10 // FUNCTION: SHH360 0x82af9d68
 {
 	float fFarDistance = 480.0f;
 
@@ -232,7 +232,7 @@ bool char_script_Alex::Flashlight_IsOn() // FUNCTION: SHH 0x10de6140 // FUNCTION
 }
 
 
-void char_script_Alex::Flashlight_Snap() // FUNCTION: SHH 0x10de6150 // STUB: SHH360 0x82af9938
+void char_script_Alex::Flashlight_Snap() // FUNCTION: SHH 0x10de6150 // FUNCTION: SHH360 0x82af9938
 {
 	m_pAlex->m_LightFlashlight.SnapInterpToTarget();
 }
@@ -246,7 +246,7 @@ void char_script_Alex::Flashlight_SetTargetBoneFacing() // FUNCTION: SHH 0x10de6
 	m_pAlex->m_LightFlashlight.SetTargetTrackCharacterJoint(m_pAlex, m_FlashlightDefaults.sourceJointName, offset);
 }
 
-void char_script_Alex::Flashlight_SetSourceAndTargetToDefault() // FUNCTION: SHH 0x10de6250 // STUB: SHH360 0x82af9948
+void char_script_Alex::Flashlight_SetSourceAndTargetToDefault() // FUNCTION: SHH 0x10de6250 // FUNCTION: SHH360 0x82af9948
 {
 	m_pAlex->m_LightFlashlight.SetInterpTargetMode(true);
 	m_pAlex->m_LightFlashlight.SetSourceTrackCharacterJoint(m_pAlex, m_FlashlightDefaults.sourceJointName, m_FlashlightDefaults.sourceOffset);
@@ -255,13 +255,13 @@ void char_script_Alex::Flashlight_SetSourceAndTargetToDefault() // FUNCTION: SHH
 	m_pAlex->m_LightFlashlight.SetTargetModeNormal();
 }
 
-void char_script_Alex::Flashlight_SetTargetToPrecision() // FUNCTION: SHH 0x10de62f0 // STUB: SHH360 0x82af99b0
+void char_script_Alex::Flashlight_SetTargetToPrecision() // FUNCTION: SHH 0x10de62f0 // FUNCTION: SHH360 0x82af99b0
 {
 	m_pAlex->m_LightFlashlight.SetInterpTargetMode(true);
 	m_pAlex->m_LightFlashlight.SetTargetTrackCharRelativeWithCamPitch(m_pAlex, TGO::GetCamera(), m_FlashlightDefaults.precisionTargetOffset);
 }
 
-void char_script_Alex::Flashlight_SetTargetPrecision() // FUNCTION: SHH 0x10de6340 // STUB: SHH360 0x82af9a10
+void char_script_Alex::Flashlight_SetTargetPrecision() // FUNCTION: SHH 0x10de6340 // FUNCTION: SHH360 0x82af9a10
 {
 	m_pAlex->m_LightFlashlight.SetInterpTargetMode(true);
 	m_pAlex->m_LightFlashlight.SetTargetTrackObject(TGO::GetCamera(), m_FlashlightDefaults.precisionTargetOffset);
@@ -269,7 +269,7 @@ void char_script_Alex::Flashlight_SetTargetPrecision() // FUNCTION: SHH 0x10de63
 }
 
 
-void char_script_Alex::Flashlight_SetTargetToLookAt() // FUNCTION: SHH 0x10de63a0 // STUB: SHH360 0x82af9e70
+void char_script_Alex::Flashlight_SetTargetToLookAt() // FUNCTION: SHH 0x10de63a0 // FUNCTION: SHH360 0x82af9e70
 {
 	m_pAlex->m_LightFlashlight.SetInterpTargetMode(true);
 
@@ -292,7 +292,7 @@ void char_script_Alex::Flashlight_Log(char* message) // FUNCTION: SHH 0x10de6490
 	TErrorString error(message);
 	Log(error);
 }
-void char_script_Alex::Flashlight_Enable(bool bEnable) // FUNCTION: SHH 0x10de64f0 // STUB: SHH360 0x82af9ae8
+void char_script_Alex::Flashlight_Enable(bool bEnable) // FUNCTION: SHH 0x10de64f0 // FUNCTION: SHH360 0x82af9ae8
 {
 	if (bEnable != TFlashlight::m_bOn)
 	{
@@ -303,7 +303,7 @@ void char_script_Alex::Flashlight_Enable(bool bEnable) // FUNCTION: SHH 0x10de64
 
 
 
-void char_script_Alex::Flashlight_SetColor(float rRed, float rGreen, float rBlue) // FUNCTION: SHH 0x10de6560 // STUB: SHH360 0x82af9b28
+void char_script_Alex::Flashlight_SetColor(float rRed, float rGreen, float rBlue) // FUNCTION: SHH 0x10de6560 // FUNCTION: SHH360 0x82af9b28
 {
 	TRGB newColor(rRed, rGreen, rBlue);
 
@@ -321,7 +321,7 @@ void char_script_Alex::Flashlight_SetColor(float rRed, float rGreen, float rBlue
 	}
 }
 
-void char_script_Alex::Flashlight_SetFOV(float rNewFOV) // FUNCTION: SHH 0x10de6620 // STUB: SHH360 0x82af9bb8
+void char_script_Alex::Flashlight_SetFOV(float rNewFOV) // FUNCTION: SHH 0x10de6620 // FUNCTION: SHH360 0x82af9bb8
 {
 	TFlashlightProperties* pProperties = m_pAlex->m_LightFlashlight.GetProperties();
 	if (pProperties) {
@@ -330,7 +330,7 @@ void char_script_Alex::Flashlight_SetFOV(float rNewFOV) // FUNCTION: SHH 0x10de6
 	}
 }
 
-void char_script_Alex::Flashlight_EnableFlicker(bool bEnable) // FUNCTION: SHH 0x10de6670 // STUB: SHH360 0x82af9c10
+void char_script_Alex::Flashlight_EnableFlicker(bool bEnable) // FUNCTION: SHH 0x10de6670 // FUNCTION: SHH360 0x82af9c10
 {
 	TFlashlightProperties* pProperties = m_pAlex->m_LightFlashlight.GetProperties();
 	if (pProperties) {
@@ -339,21 +339,21 @@ void char_script_Alex::Flashlight_EnableFlicker(bool bEnable) // FUNCTION: SHH 0
 	}
 }
 
-void char_script_Alex::Flashlight_EnableDebug(bool bEnable) // FUNCTION: SHH 0x10de66c0 // STUB: SHH360 0x82af9c68
+void char_script_Alex::Flashlight_EnableDebug(bool bEnable) // FUNCTION: SHH 0x10de66c0 // FUNCTION: SHH360 0x82af9c68
 {
 	m_pAlex->m_LightFlashlight.SetDebugEnabled(bEnable);
 }
 
-void char_script_Alex::Flashlight_SetLightTargetLocation(TVector& pos) // FUNCTION: SHH 0x10de66f0 // STUB: SHH360 0x82af9c78
+void char_script_Alex::Flashlight_SetLightTargetLocation(TVector& pos) // FUNCTION: SHH 0x10de66f0 // FUNCTION: SHH360 0x82af9c78
 {
 	m_pAlex->m_LightFlashlight.SetTargetTrackWorldPos(pos);
 }
 
-void char_script_Alex::Flashlight_SetLightOriginMatrix(TMatrix4& mat) // FUNCTION: SHH 0x10de6720 // STUB: SHH360 0x82af9c88
+void char_script_Alex::Flashlight_SetLightOriginMatrix(TMatrix4& mat) // FUNCTION: SHH 0x10de6720 // FUNCTION: SHH360 0x82af9c88
 {
 	m_pAlex->m_LightFlashlight.SetSourceTrackWorldMtx(mat);
 }
-void char_script_Alex::Flashlight_LockRelativeToChar() // FUNCTION: SHH 0x10de6750 // STUB: SHH360 0x82af9c98
+void char_script_Alex::Flashlight_LockRelativeToChar() // FUNCTION: SHH 0x10de6750 // FUNCTION: SHH360 0x82af9c98
 {
 	m_pAlex->m_LightFlashlight.SetSourceTrackCharacterJoint(m_pAlex, m_FlashlightDefaults.sourceJointName, m_FlashlightDefaults.sourceOffset);
 	m_pAlex->m_LightFlashlight.m_TargetMtx.ConvertToCharacterJointRelative(m_pAlex, m_pAlex->m_LightFlashlight.m_SourceMtx.GetJoint());
@@ -365,7 +365,7 @@ void char_script_Alex::Flashlight_UnlockRelativeToChar() // FUNCTION: SHH 0x10de
 }
 
 
-void char_script_Alex::Flashlight_TargetLockRelativeToEnemyJoint_Interp(int CharID, int nJointID) // FUNCTION: SHH 0x10de67f0 // STUB: SHH360 0x82afa428
+void char_script_Alex::Flashlight_TargetLockRelativeToEnemyJoint_Interp(int CharID, int nJointID) // FUNCTION: SHH 0x10de67f0 // FUNCTION: SHH360 0x82afa428
 {
 	m_pAlex->m_LightFlashlight.SetInterpTargetMode(true);
 	ICharacter* pChar = rtti_cast<ICharacter>(TGO::GetObject(CharID, false));
@@ -376,7 +376,7 @@ void char_script_Alex::Flashlight_TargetLockRelativeToEnemyJoint_Interp(int Char
 	}
 }
 
-void char_script_Alex::Flashlight_TargetLockRelativeToEnemyJoint_NoInterp(int CharID, int nJointID) // FUNCTION: SHH 0x10de6890 // STUB: SHH360 0x82afa4d0
+void char_script_Alex::Flashlight_TargetLockRelativeToEnemyJoint_NoInterp(int CharID, int nJointID) // FUNCTION: SHH 0x10de6890 // FUNCTION: SHH360 0x82afa4d0
 {
 	m_pAlex->m_LightFlashlight.SetInterpTargetMode(false);
 	ICharacter* pChar = rtti_cast<ICharacter>(TGO::GetObject(CharID, false));
@@ -388,17 +388,17 @@ void char_script_Alex::Flashlight_TargetLockRelativeToEnemyJoint_NoInterp(int Ch
 }
 
 
-void char_script_Alex::Flashlight_LockoutCinematicOverride(bool bLockout) // FUNCTION: SHH 0x10de6930 // STUB: SHH360 0x82af9cf8
+void char_script_Alex::Flashlight_LockoutCinematicOverride(bool bLockout) // FUNCTION: SHH 0x10de6930 // FUNCTION: SHH360 0x82af9cf8
 {
 	m_pAlex->m_LightFlashlight.LockoutCinematicOverride(bLockout);
 }
 
-void char_script_Alex::Inventory_Restore() // FUNCTION: SHH 0x10de6960 // STUB: SHH360 0x82af9d08
+void char_script_Alex::Inventory_Restore() // FUNCTION: SHH 0x10de6960 // FUNCTION: SHH360 0x82af9d08
 {
 	m_pAlex->RestoreInventroy();
 }
 
-void char_script_Alex::InventoryItem_Restore(const TString& sWeaponName) // FUNCTION: SHH 0x10de6980 // STUB: SHH360 0x82af9d10
+void char_script_Alex::InventoryItem_Restore(const TString& sWeaponName) // FUNCTION: SHH 0x10de6980 // FUNCTION: SHH360 0x82af9d10
 {
 	m_pAlex->RestoreInventoryItem(sWeaponName);
 }
@@ -472,41 +472,41 @@ void char_script_Alex::InvestigationCamera_SetFOV(float fov, float filterRatio) 
 
 
 
-void char_script_Alex::PreCacheSecondaryModel(const char* modelName) // FUNCTION: SHH 0x10de6a60 // STUB: SHH360 0x82af9d18
+void char_script_Alex::PreCacheSecondaryModel(const char* modelName) // FUNCTION: SHH 0x10de6a60 // FUNCTION: SHH360 0x82af9d18
 {
 	m_pAlex->PreCacheSecondaryModel(modelName);
 }
 
-void char_script_Alex::LoadSecondaryModel(const char* modelName) // FUNCTION: SHH 0x10de6a80 // STUB: SHH360 0x82af9d20
+void char_script_Alex::LoadSecondaryModel(const char* modelName) // FUNCTION: SHH 0x10de6a80 // FUNCTION: SHH360 0x82af9d20
 {
 	m_pAlex->LoadSecondaryModel(modelName);
 }
 
-void char_script_Alex::SwapForSecondaryModel() // FUNCTION: SHH 0x10de6aa0 // STUB: SHH360 0x82af9d28
+void char_script_Alex::SwapForSecondaryModel() // FUNCTION: SHH 0x10de6aa0 // FUNCTION: SHH360 0x82af9d28
 {
 	m_pAlex->SwapForSecondaryModel();
 }
-bool char_script_Alex::IsUsingSecondaryModel() // FUNCTION: SHH 0x10de6ac0 // STUB: SHH360 0x82af9d30
+bool char_script_Alex::IsUsingSecondaryModel() // FUNCTION: SHH 0x10de6ac0 // FUNCTION: SHH360 0x82af9d30
 {
 	return m_pAlex->IsUsingSecondaryModel();
 }
 
 
-void char_script_Alex::PreCacheTertiaryModel(const char* modelName) // FUNCTION: SHH 0x10de6af0 // STUB: SHH360 0x82af9d40
+void char_script_Alex::PreCacheTertiaryModel(const char* modelName) // FUNCTION: SHH 0x10de6af0 // FUNCTION: SHH360 0x82af9d40
 {
 	m_pAlex->PreCacheTertiaryModel(modelName);
 }
 
-void char_script_Alex::LoadTertiaryModel(const char* modelName) // FUNCTION: SHH 0x10de6b10 // STUB: SHH360 0x82af9d48
+void char_script_Alex::LoadTertiaryModel(const char* modelName) // FUNCTION: SHH 0x10de6b10 // FUNCTION: SHH360 0x82af9d48
 {
 	m_pAlex->LoadTertiaryModel(modelName);
 }
 
-void char_script_Alex::SwapForTertiaryModel() // FUNCTION: SHH 0x10de6b30 // STUB: SHH360 0x82af9d50
+void char_script_Alex::SwapForTertiaryModel() // FUNCTION: SHH 0x10de6b30 // FUNCTION: SHH360 0x82af9d50
 {
 	m_pAlex->SwapForTertiaryModel();
 }
-bool char_script_Alex::IsUsingTertiaryModel() // FUNCTION: SHH 0x10de6b50 // STUB: SHH360 0x82af9d58
+bool char_script_Alex::IsUsingTertiaryModel() // FUNCTION: SHH 0x10de6b50 // FUNCTION: SHH360 0x82af9d58
 {
 	return m_pAlex->IsUsingTertiaryModel();
 }

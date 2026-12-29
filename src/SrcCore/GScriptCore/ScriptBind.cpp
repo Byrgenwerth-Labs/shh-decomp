@@ -65,7 +65,7 @@ const TScriptBind* TScriptBindList::FindScriptBind(const char* pszBindName) cons
 	return 0;
 }
 
-void TScriptBindSystem::Deserialize() // FUNCTION: SHH 0x1118ef90 // STUB: SHH360 0x827ef870
+void TScriptBindSystem::Deserialize() // FUNCTION: SHH 0x1118ef90 // FUNCTION: SHH360 0x827ef870
 {
 	TFileName IMSSequenceBindsFilename;
 	if (IStandard->base.pIF->pStaticParams && IStandard->base.pIF->pStaticParams->enableBinaryXML && IStandard->base.pIF->pRes->QueryPath("SequenceBindsIMS", RESOURCETYPE_BINARY_XML, IMSSequenceBindsFilename))
@@ -991,9 +991,9 @@ template void TXMLDataLoader::XML_SerializeBinaryOnlyIfNeeded<TScriptBindSystem>
 // FUNCTION: SHH 0x111986e0 ??$Move@PAUTAnimBind@@PAU1@@opt@@YAXPAUTAnimBind@@00@Z // FUNCTION: SHH360 0x827e9ea8
 // FUNCTION: SHH 0x111987a0 ??$MoveOpt@PAUTInteractiveMeshScriptBind@@PAU1@@detail@opt@@YAXPAUTInteractiveMeshScriptBind@@00U?$IsPODTag@$0A@@01@@Z // FUNCTION: SHH360 0x827ec688
 
-// FUNCTION: SHH 0x11191f10 ??$XML_Deserialize@UTInteractiveMeshScriptBindsXML@@@TXMLDataLoader@@SA_NPBDAAUTInteractiveMeshScriptBindsXML@@ABUTFileName@@_N@Z // STUB: SHH360 0x827ef098
+// FUNCTION: SHH 0x11191f10 ??$XML_Deserialize@UTInteractiveMeshScriptBindsXML@@@TXMLDataLoader@@SA_NPBDAAUTInteractiveMeshScriptBindsXML@@ABUTFileName@@_N@Z // FUNCTION: SHH360 0x827ef098
 template bool TXMLDataLoader::XML_Deserialize<TInteractiveMeshScriptBindsXML>(const char*, TInteractiveMeshScriptBindsXML&, const TFileName&, bool);
-// FUNCTION: SHH 0x11192cd0 ??$XML_Deserialize@UTScriptBindSystem@@@TXMLDataLoader@@SA_NPBDAAUTScriptBindSystem@@ABUTFileName@@_N@Z // STUB: SHH360 0x827ee180
+// FUNCTION: SHH 0x11192cd0 ??$XML_Deserialize@UTScriptBindSystem@@@TXMLDataLoader@@SA_NPBDAAUTScriptBindSystem@@ABUTFileName@@_N@Z // FUNCTION: SHH360 0x827ee180
 template bool TXMLDataLoader::XML_Deserialize<TScriptBindSystem>(const char*, TScriptBindSystem&, const TFileName&, bool);
 // FUNCTION: SHH 0x11193a90 ??$XML_SerializeBinary@UTScriptBindSystem@@@TXMLDataLoader@@SA_NAAUTScriptBindSystem@@ABUTFileName@@@Z // STUB: SHH360 0x827ed9e8
 template bool TXMLDataLoader::XML_SerializeBinary<TScriptBindSystem>(TScriptBindSystem&, const TFileName&);

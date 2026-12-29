@@ -1977,7 +1977,7 @@ void _UI::TUIMeshScreenItem::Release() // FUNCTION: SHH 0x108014c0 // FUNCTION: 
 	ReleaseMeshAndWeapon();
 }
 
-void _UI::TUIMeshScreenItem::PreCache() // FUNCTION: SHH 0x108016a0 // STUB: SHH360 0x82731b88
+void _UI::TUIMeshScreenItem::PreCache() // FUNCTION: SHH 0x108016a0 // FUNCTION: SHH360 0x82731b88
 {
 	TUIStreamingScreenItem::PreCache();
 	if (IsStreamed())
@@ -2022,7 +2022,7 @@ void _UI::TUIMeshScreenItem::CreateLightList() // FUNCTION: SHH 0x108018e0 // FU
 	}
 }
 
-void _UI::TUIMeshScreenItem::Init() // FUNCTION: SHH 0x10801a10 // STUB: SHH360 0x82736438
+void _UI::TUIMeshScreenItem::Init() // FUNCTION: SHH 0x10801a10 // FUNCTION: SHH360 0x82736438
 {
 	TUIStreamingScreenItem::Init();
 	CreateLightList();

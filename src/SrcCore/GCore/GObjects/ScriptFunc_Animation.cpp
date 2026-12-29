@@ -67,7 +67,7 @@ short scripting::TScriptCharacter::GetIMSReturnSeq() // FUNCTION: SHH 0x105a1f60
 }
 
 
-void scripting::TScriptCharacter::FacialAnimation_Setup(const char* EyeBalls, const char* EyeBrows, const char* Eyes, const char* Mouth, const char* Head) // FUNCTION: SHH 0x105a1f80 // STUB: SHH360 0x825905a8
+void scripting::TScriptCharacter::FacialAnimation_Setup(const char* EyeBalls, const char* EyeBrows, const char* Eyes, const char* Mouth, const char* Head) // FUNCTION: SHH 0x105a1f80 // FUNCTION: SHH360 0x825905a8
 {
 
 

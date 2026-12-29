@@ -257,8 +257,10 @@ void TRndShaderLib::LoadPixelShaderIntoSlot(int slot, const char* pFilename, con
 	bool bLowQualityShaders = false;
 	if (IStandard && IStandard->base.pIF && IStandard->base.pIF->pDynamicParams)
 		bLowQualityShaders = IStandard->base.pIF->pDynamicParams->LowQualityShaders;
+#ifndef _XBOX
 	if (IStandard->base.pIF->pStaticParams->relaunch)
 		bLowQualityShaders = IStandard->base.pIF->pStaticParams->reloadLowQualityShaders;
+#endif
 
 	if (bLowQualityShaders)
 		StrCat(pFullFilename, "DX9_Low\\");
@@ -343,8 +345,10 @@ void TRndShaderLib::LoadVertexShaderIntoSlot(int slot, const char* pFilename, co
 	bool bLowQualityShaders = false;
 	if (IStandard && IStandard->base.pIF && IStandard->base.pIF->pDynamicParams)
 		bLowQualityShaders = IStandard->base.pIF->pDynamicParams->LowQualityShaders;
+#ifndef _XBOX
 	if (IStandard->base.pIF->pStaticParams->relaunch)
 		bLowQualityShaders = IStandard->base.pIF->pStaticParams->reloadLowQualityShaders;
+#endif
 
 	if (bLowQualityShaders)
 		StrCat(pFullFilename, "DX9_Low\\");

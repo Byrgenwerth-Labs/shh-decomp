@@ -84,7 +84,7 @@ void TVariableSystem::ClearAllVariables() // FUNCTION: SHH 0x10257610 // FUNCTIO
 
 
 
-void TVariableSystem::PreCache(const char* pFilename) // FUNCTION: SHH 0x10257760 // STUB: SHH360 0x8234b3c0
+void TVariableSystem::PreCache(const char* pFilename) // FUNCTION: SHH 0x10257760 // FUNCTION: SHH360 0x8234b3c0
 {
 
 	TFileName fileName;
@@ -429,7 +429,7 @@ const TArray<TVariableDefinition>& TVariableSystem::GetDefinitionList() // FUNCT
 
 
 
-bool TVariableSystem::SaveVariableDefinitions(const char* pFilename) // FUNCTION: SHH 0x10258a00 // STUB: SHH360 0x82350d70
+bool TVariableSystem::SaveVariableDefinitions(const char* pFilename) // FUNCTION: SHH 0x10258a00 // FUNCTION: SHH360 0x82350d70
 {
 	TXMLVariableList variableList;
 
@@ -1161,8 +1161,8 @@ template bool TXMLPropertyArchiveHandler::XML_DeserializeText<TXMLVariableList>(
 template bool TXMLPropertyArchiveHandler::SerializeMain<TXMLVariableList>(char const*, TXMLVariableList&, TString const&, TFileName const&, TSaxParserInterface*);
 // FUNCTION: SHH 0x10260a40 ??$Deserialize@UTXMLVariableList@@@TXMLPropertyFormatter@@AAEXPBDAAUTXMLVariableList@@PBUTXMLPropNodeLink@@@Z // FUNCTION: SHH360 0x8234c698
 template void TXMLPropertyFormatter::Deserialize<TXMLVariableList>(char const*, TXMLVariableList&, TXMLPropNodeLink const*);
-// FUNCTION: SHH 0x1025beb0 ??$XML_Deserialize@UTXMLVariableList@@@TXMLDataLoader@@SA_NPBDAAUTXMLVariableList@@ABUTFileName@@_N@Z // STUB: SHH360 0x8234ff48
-// FUNCTION: SHH 0x1025cc70 ??$XML_Serialize@UTXMLVariableList@@@TXMLDataLoader@@SA_NPBDAAUTXMLVariableList@@ABUTFileName@@PAX@Z // STUB: SHH360 0x82350720
+// FUNCTION: SHH 0x1025beb0 ??$XML_Deserialize@UTXMLVariableList@@@TXMLDataLoader@@SA_NPBDAAUTXMLVariableList@@ABUTFileName@@_N@Z // FUNCTION: SHH360 0x8234ff48
+// FUNCTION: SHH 0x1025cc70 ??$XML_Serialize@UTXMLVariableList@@@TXMLDataLoader@@SA_NPBDAAUTXMLVariableList@@ABUTFileName@@PAX@Z // FUNCTION: SHH360 0x82350720
 // FUNCTION: SHH 0x1025de50 ??$XML_DeserializeDelegate@UTXMLVariableList@@@TXMLDataLoader@@SA_NPBDAAUTXMLVariableList@@ABUTFileName@@IP6APAXAAUTArchive@@H2PAX@Z@Z // STUB: SHH360 0x8234ad00
 // FUNCTION: SHH 0x1025e3a0 ??$XML_SerializeBinaryOnlyIfNeeded@UTXMLVariableList@@@TXMLDataLoader@@SAXAAUTXMLVariableList@@ABUTFileName@@I@Z // STUB: SHH360 0x8234f170
 

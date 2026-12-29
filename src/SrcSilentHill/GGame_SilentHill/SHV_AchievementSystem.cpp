@@ -53,7 +53,7 @@ ISilentHillAchievement::~ISilentHillAchievement() // FUNCTION: SHH 0x10e18470 //
 
 
 
-void ISilentHillAchievement::PreCache() // FUNCTION: SHH 0x10e18510 // STUB: SHH360 0x82b1abf8
+void ISilentHillAchievement::PreCache() // FUNCTION: SHH 0x10e18510 // FUNCTION: SHH360 0x82b1abf8
 {
 
 
@@ -555,7 +555,7 @@ template TArray<TSilentHillAchievementEntry>::~TArray();
 template void TArray<TSilentHillAchievementEntry>::OnHeapSwitch();
 // FUNCTION: SHH 0x10e1b0a0 ?OnHeapReset@?$TArray@UTSilentHillAchievementEntry@@@@UAEXXZ // FUNCTION: SHH360 0x82b1d398
 template void TArray<TSilentHillAchievementEntry>::OnHeapReset();
-void ISilentHillSubtitleTrigger::Tick(const TGTickParams& params) // FUNCTION: SHH 0x10e19cd0 // STUB: SHH360 0x82b1cf40
+void ISilentHillSubtitleTrigger::Tick(const TGTickParams& params) // FUNCTION: SHH 0x10e19cd0 // FUNCTION: SHH360 0x82b1cf40
 {
 	if (m_currentSubtitle == m_dSubtitleLines.Length())
 	{
@@ -712,7 +712,7 @@ template void TXMLPropertyFormatter::Serialize<TSilentHillAchievementsDatabase>(
 template bool TXMLPropertyArchiveHandler::XML_DeserializeText<TSilentHillAchievementsDatabase>(char const*, TSilentHillAchievementsDatabase&, TTextReader&, TSaxParserInterface*);
 // FUNCTION: SHH 0x10e1e590 ??$Deserialize@UTSilentHillAchievementsDatabase@@@TXMLPropertyFormatter@@AAEXPBDAAUTSilentHillAchievementsDatabase@@PBUTXMLPropNodeLink@@@Z // FUNCTION: SHH360 0x82b1ee00
 template void TXMLPropertyFormatter::Deserialize<TSilentHillAchievementsDatabase>(char const*, TSilentHillAchievementsDatabase&, TXMLPropNodeLink const*);
-// FUNCTION: SHH 0x10e1b170 ??$XML_Deserialize@UTSilentHillAchievementsDatabase@@@TXMLDataLoader@@SA_NPBDAAUTSilentHillAchievementsDatabase@@ABUTFileName@@_N@Z // STUB: SHH360 0x82b1f750
+// FUNCTION: SHH 0x10e1b170 ??$XML_Deserialize@UTSilentHillAchievementsDatabase@@@TXMLDataLoader@@SA_NPBDAAUTSilentHillAchievementsDatabase@@ABUTFileName@@_N@Z // FUNCTION: SHH360 0x82b1f750
 template bool TXMLDataLoader::XML_Deserialize<TSilentHillAchievementsDatabase>(const char*, TSilentHillAchievementsDatabase&, const TFileName&, bool);
 // FUNCTION: SHH 0x10e1c4b0 ??$XML_DeserializeDelegate@UTSilentHillAchievementsDatabase@@@TXMLDataLoader@@SA_NPBDAAUTSilentHillAchievementsDatabase@@ABUTFileName@@IP6APAXAAUTArchive@@H2PAX@Z@Z // STUB: SHH360 0x82b1bc20
 template bool TXMLDataLoader::XML_DeserializeDelegate<TSilentHillAchievementsDatabase>(const char*, TSilentHillAchievementsDatabase&, const TFileName&, unsigned int, void* (*)(TArchive&, int, const TFileName&, void*));

@@ -266,7 +266,7 @@ const char* TGO::Interface_GetVersionNumber() // FUNCTION: SHH 0x10211510 // FUN
 
 
 
-const char* TGO::Interface_GetLevelName() // FUNCTION: SHH 0x10211560 // STUB: SHH360 0x82315970
+const char* TGO::Interface_GetLevelName() // FUNCTION: SHH 0x10211560 // FUNCTION: SHH360 0x82315970
 {
 	if (gGame && IStandard->base.pIF->pStaticParams)
 		return *IStandard->base.pIF->pStaticParams->levelName;
@@ -1380,49 +1380,49 @@ bool TGO::ParticlesEnabled() // FUNCTION: SHH 0x10214800 // FUNCTION: SHH360 0x8
 	return IStandard->base.pIF->pDynamicParams->conRenderOptions.particles;
 }
 
-bool TGO::MPServer() // FUNCTION: SHH 0x10214830 // STUB: SHH360 0x82316d00
+bool TGO::MPServer() // FUNCTION: SHH 0x10214830 // FUNCTION: SHH360 0x82316d00
 {
 	if (RunningEditor())
 		return false;
 	return (IStandard->base.pIF->pStaticParams->multiplayerMode & MultiplayerServer) != 0;
 }
-bool TGO::MPClient() // FUNCTION: SHH 0x10214860 // STUB: SHH360 0x82316d30
+bool TGO::MPClient() // FUNCTION: SHH 0x10214860 // FUNCTION: SHH360 0x82316d30
 {
 	if (RunningEditor())
 		return false;
 	return (IStandard->base.pIF->pStaticParams->multiplayerMode & MultiplayerClient) != 0;
 }
-bool TGO::MPDedicatedClient() // FUNCTION: SHH 0x10214890 // STUB: SHH360 0x82316d60
+bool TGO::MPDedicatedClient() // FUNCTION: SHH 0x10214890 // FUNCTION: SHH360 0x82316d60
 {
 	if (RunningEditor())
 		return false;
 	return IStandard->base.pIF->pStaticParams->multiplayerMode == MultiplayerClient;
 }
-bool TGO::MPDedicatedServer() // FUNCTION: SHH 0x102148c0 // STUB: SHH360 0x82316d98
+bool TGO::MPDedicatedServer() // FUNCTION: SHH 0x102148c0 // FUNCTION: SHH360 0x82316d98
 {
 	if (RunningEditor())
 		return false;
 	return IStandard->base.pIF->pStaticParams->multiplayerMode == MultiplayerServer;
 }
-bool TGO::MPServerOrClient() // FUNCTION: SHH 0x102148f0 // STUB: SHH360 0x82316dd0
+bool TGO::MPServerOrClient() // FUNCTION: SHH 0x102148f0 // FUNCTION: SHH360 0x82316dd0
 {
 	if (RunningEditor())
 		return false;
 	return MPClient() || MPServer();
 }
-bool TGO::MPServerAndClient() // FUNCTION: SHH 0x10214940 // STUB: SHH360 0x82316e20
+bool TGO::MPServerAndClient() // FUNCTION: SHH 0x10214940 // FUNCTION: SHH360 0x82316e20
 {
 	if (RunningEditor())
 		return false;
 	return MPClient() && MPServer();
 }
-bool TGO::DisableDefaultPlayerSpawn() // FUNCTION: SHH 0x10214990 // STUB: SHH360 0x82316e70
+bool TGO::DisableDefaultPlayerSpawn() // FUNCTION: SHH 0x10214990 // FUNCTION: SHH360 0x82316e70
 {
 	if (IStandard->base.pIF->pStaticParams)
 		return IStandard->base.pIF->pStaticParams->disableDefaultPlayerSpawn;
 	return false;
 }
-bool TGO::ShouldLogPackets() // FUNCTION: SHH 0x102149c0 // STUB: SHH360 0x82316e98
+bool TGO::ShouldLogPackets() // FUNCTION: SHH 0x102149c0 // FUNCTION: SHH360 0x82316e98
 {
 	if (IStandard->base.pIF->pStaticParams)
 		return IStandard->base.pIF->pStaticParams->logPackets;

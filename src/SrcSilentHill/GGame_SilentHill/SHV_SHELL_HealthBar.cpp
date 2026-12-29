@@ -52,7 +52,7 @@ void _UI::TUIHealthBarScript::Init() // FUNCTION: SHH 0x10d8e400 // FUNCTION: SH
 	InitHealthBarData();
 }
 
-void _UI::TUIHealthBarScript::InitInLevel() // FUNCTION: SHH 0x10d8e420 // STUB: SHH360 0x82ac40f8
+void _UI::TUIHealthBarScript::InitInLevel() // FUNCTION: SHH 0x10d8e420 // FUNCTION: SHH360 0x82ac40f8
 {
 	int savedPlayerHealth = static_cast<int>(IEngine()->pStaticParams->playerHealth);
 	if (savedPlayerHealth == 0)

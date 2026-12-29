@@ -836,7 +836,7 @@ void _UI::TUIScreenList::LoadScreens() // FUNCTION: SHH 0x107cda90 // STUB: SHH3
 
 }
 
-void _UI::TUIScreenList::PreCache() // FUNCTION: SHH 0x107cdcc0 // STUB: SHH360 0x82715a20
+void _UI::TUIScreenList::PreCache() // FUNCTION: SHH 0x107cdcc0 // FUNCTION: SHH360 0x82715a20
 {
 	for (int i = 0, maxLength = m_dScreenXMLFileList.Length(); i < maxLength; ++i)
 	{
@@ -2705,8 +2705,8 @@ template bool TXMLPropertyArchiveHandler::XML_DeserializeText<_UI::TUIScreenList
 template void TXMLPropertyFormatter::Deserialize<_UI::TUIScreen>(char const*, _UI::TUIScreen&, TXMLPropNodeLink const*);
 // FUNCTION: SHH 0x107e0850 ??$Deserialize@UTUIScreenList@_UI@@@TXMLPropertyFormatter@@AAEXPBDAAUTUIScreenList@_UI@@PBUTXMLPropNodeLink@@@Z // FUNCTION: SHH360 0x82715df8
 template void TXMLPropertyFormatter::Deserialize<_UI::TUIScreenList>(char const*, _UI::TUIScreenList&, TXMLPropNodeLink const*);
-// FUNCTION: SHH 0x107d7d30 ??$XML_Deserialize@UTUIScreen@_UI@@@TXMLDataLoader@@SA_NPBDAAUTUIScreen@_UI@@ABUTFileName@@_N@Z // STUB: SHH360 0x82714f38
-// FUNCTION: SHH 0x107d8af0 ??$XML_Deserialize@UTUIScreenList@_UI@@@TXMLDataLoader@@SA_NPBDAAUTUIScreenList@_UI@@ABUTFileName@@_N@Z // STUB: SHH360 0x82716748
+// FUNCTION: SHH 0x107d7d30 ??$XML_Deserialize@UTUIScreen@_UI@@@TXMLDataLoader@@SA_NPBDAAUTUIScreen@_UI@@ABUTFileName@@_N@Z // FUNCTION: SHH360 0x82714f38
+// FUNCTION: SHH 0x107d8af0 ??$XML_Deserialize@UTUIScreenList@_UI@@@TXMLDataLoader@@SA_NPBDAAUTUIScreenList@_UI@@ABUTFileName@@_N@Z // FUNCTION: SHH360 0x82716748
 // FUNCTION: SHH 0x107dbe80 ??$XML_DeserializeDelegate@UTUIScreen@_UI@@@TXMLDataLoader@@SA_NPBDAAUTUIScreen@_UI@@ABUTFileName@@IP6APAXAAUTArchive@@H2PAX@Z@Z // STUB: SHH360 0x8270adf0
 // FUNCTION: SHH 0x107dc3b0 ??$XML_SerializeBinaryOnlyIfNeeded@UTUIScreen@_UI@@@TXMLDataLoader@@SAXAAUTUIScreen@_UI@@ABUTFileName@@I@Z // STUB: SHH360 0x82714a98
 // FUNCTION: SHH 0x107dc8c0 ??$XML_DeserializeDelegate@UTUIScreenList@_UI@@@TXMLDataLoader@@SA_NPBDAAUTUIScreenList@_UI@@ABUTFileName@@IP6APAXAAUTArchive@@H2PAX@Z@Z // STUB: SHH360 0x8270af50

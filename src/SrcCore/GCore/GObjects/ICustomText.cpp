@@ -669,7 +669,7 @@ void ICustomTextManager::SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList) 
 
 
 
-void ICustomTextManager::PreCache() // FUNCTION: SHH 0x10286c20 // STUB: SHH360 0x8237afa0
+void ICustomTextManager::PreCache() // FUNCTION: SHH 0x10286c20 // FUNCTION: SHH360 0x8237afa0
 {
 	if (IStandard->base.pIF->pStaticParams && IStandard->base.pIF->pStaticParams->enableBinaryXML &&
 		IStandard->base.pIF->pRes->QueryResourceExists(static_cast<const TFileName&>("customtext"), RESOURCETYPE_BINARY_XML))
@@ -1307,7 +1307,7 @@ template void TXMLPropertyFormatter::XML_ElementList<TXMLCharacter>(char const*,
 template bool TXMLPropertyArchiveHandler::XML_DeserializeText<TXMLFont>(char const*, TXMLFont&, TTextReader&, TSaxParserInterface*);
 // FUNCTION: SHH 0x102942a0 ??$Deserialize@UTXMLFont@@@TXMLPropertyFormatter@@AAEXPBDAAUTXMLFont@@PBUTXMLPropNodeLink@@@Z // FUNCTION: SHH360 0x823795f0
 template void TXMLPropertyFormatter::Deserialize<TXMLFont>(char const*, TXMLFont&, TXMLPropNodeLink const*);
-// FUNCTION: SHH 0x1028a4f0 ??$XML_Deserialize@UTXMLFont@@@TXMLDataLoader@@SA_NPBDAAUTXMLFont@@ABUTFileName@@_N@Z // STUB: SHH360 0x82379f40
+// FUNCTION: SHH 0x1028a4f0 ??$XML_Deserialize@UTXMLFont@@@TXMLDataLoader@@SA_NPBDAAUTXMLFont@@ABUTFileName@@_N@Z // FUNCTION: SHH360 0x82379f40
 template bool TXMLDataLoader::XML_Deserialize<TXMLFont>(const char*, TXMLFont&, const TFileName&, bool);
 // FUNCTION: SHH 0x1028cdf0 ??$XML_DeserializeDelegate@UTXMLFont@@@TXMLDataLoader@@SA_NPBDAAUTXMLFont@@ABUTFileName@@IP6APAXAAUTArchive@@H2PAX@Z@Z // STUB: SHH360 0x8236e3b0
 template bool TXMLDataLoader::XML_DeserializeDelegate<TXMLFont>(const char*, TXMLFont&, const TFileName&, unsigned int, void* (*)(TArchive&, int, const TFileName&, void*));
@@ -1317,6 +1317,6 @@ template void TXMLDataLoader::XML_SerializeBinaryOnlyIfNeeded<TXMLFont>(TXMLFont
 template void opt::UninitializedCopy<TCustomText*, TCustomText*>(TCustomText*, TCustomText*, TCustomText*);
 // FUNCTION: SHH 0x10293750 ??$MoveOpt@PAUTCustomText@@PAU1@@detail@opt@@YAXPAUTCustomText@@00U?$IsPODTag@$0A@@01@@Z // Frame is 0x10 smaller than retail (TCustomText copy ctor declined inline). // FUNCTION: SHH360 0x82376970
 template void opt::detail::MoveOpt<TCustomText*, TCustomText*>(TCustomText*, TCustomText*, TCustomText*, opt::detail::IsPODTag<false>);
-// FUNCTION: SHH 0x10288790 ?BreakStrip@TRndImmStreamAPI@@QAEXXZ // STUB: SHH360 0x8236d500
+// FUNCTION: SHH 0x10288790 ?BreakStrip@TRndImmStreamAPI@@QAEXXZ // FUNCTION: SHH360 0x8236d500
 
 // FUNCTION: SHH 0x102879a0 static ValidateName

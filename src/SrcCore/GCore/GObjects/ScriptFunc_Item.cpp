@@ -37,7 +37,7 @@
 
 
 
-bool scripting::TScriptCharacter::FullAmmoCheatOn() // FUNCTION: SHH 0x105c14f0 // STUB: SHH360 0x825a5030
+bool scripting::TScriptCharacter::FullAmmoCheatOn() // FUNCTION: SHH 0x105c14f0 // FUNCTION: SHH360 0x825a5030
 {
 	return IStandard->base.pIF && IStandard->base.pIF->pStaticParams->fullAmmo;
 }

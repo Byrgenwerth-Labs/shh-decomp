@@ -103,7 +103,7 @@ void ITriggerAIGoalEnabled::TGoalSwitch::Prop_Serialize(TScriptDef* pScriptDef) 
 	pScriptDef->Prop_AddBool("Enabled?", m_bEnable, 0)->SetHelpText("Whether the goal should be enabled or disabled on trigger.");
 }
 
-void ITriggerAIGoalEnabled::CheckGoalNamesLoaded() // FUNCTION: SHH 0x10e35b90 // STUB: SHH360 0x82b32280
+void ITriggerAIGoalEnabled::CheckGoalNamesLoaded() // FUNCTION: SHH 0x10e35b90 // FUNCTION: SHH360 0x82b32280
 {
 	if (TGoalSwitch::s_dGoalNames.Length() == 0)
 	{

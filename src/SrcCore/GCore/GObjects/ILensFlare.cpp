@@ -1539,7 +1539,7 @@ template IInstance* TScriptDefTemplate<ILensFlare>::CreateDefaultInstance();
 
 
 // FUNCTION: SHH 0x10733d30 ??4TLensFlare_RenderOpts@@QAEAAU0@ABU0@@Z // FUNCTION: SHH360 0x826a7568
-// FUNCTION: SHH 0x10733e70 ?SetElementCount@TRndImmStream@@QAEXG@Z // STUB: SHH360 0x826a54b8
+// FUNCTION: SHH 0x10733e70 ?SetElementCount@TRndImmStream@@QAEXG@Z // FUNCTION: SHH360 0x826a54b8
 // FUNCTION: SHH 0x10733f50 ??0TParticleRenderAttributes@@QAE@XZ // FUNCTION: SHH360 0x826a74d0
 // FUNCTION: SHH 0x10734220 ?GetIndex@?$TParticlePool@UTFXParticleBasic@@@@QAEHPAUTFXParticleBasic@@@Z // FUNCTION: SHH360 0x826a69e8
 // FUNCTION: SHH 0x107342b0 ?Allocate@?$TParticlePool@UTFXParticleBasic@@@@QAEPAUTFXParticleBasic@@XZ // FUNCTION: SHH360 0x826a6a78

@@ -62,7 +62,7 @@ void IBossBreakable::Object_Remove() // FUNCTION: SHH 0x10e231b0 // FUNCTION: SH
 }
 
 
-void IBossBreakable::PreCache() // FUNCTION: SHH 0x10e23280 // STUB: SHH360 0x82b233a0
+void IBossBreakable::PreCache() // FUNCTION: SHH 0x10e23280 // FUNCTION: SHH360 0x82b233a0
 {
 	IDynamicMesh::PreCache();
 

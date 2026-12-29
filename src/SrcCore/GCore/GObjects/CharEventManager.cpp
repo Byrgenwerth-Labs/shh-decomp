@@ -102,7 +102,7 @@ TString TCharEventTree::GetSourceName() const // FUNCTION: SHH 0x10715420 // FUN
 	return m_name;
 }
 
-bool TCharEventTree::SerializeToXML() // FUNCTION: SHH 0x10715460 // STUB: SHH360 0x8269adf8
+bool TCharEventTree::SerializeToXML() // FUNCTION: SHH 0x10715460 // FUNCTION: SHH360 0x8269adf8
 {
 	if (!m_bUpdated)
 		return true;
@@ -929,9 +929,9 @@ template bool TXMLPropertyArchiveHandler::SerializeMain<TCharEventTree>(char con
 template bool TXMLPropertyArchiveHandler::XML_DeserializeText<TCharEventTree>(char const*, TCharEventTree&, TTextReader&, TSaxParserInterface*);
 // FUNCTION: SHH 0x10722ba0 ??$Deserialize@UTCharEventTree@@@TXMLPropertyFormatter@@AAEXPBDAAUTCharEventTree@@PBUTXMLPropNodeLink@@@Z // FUNCTION: SHH360 0x8269a1b0
 template void TXMLPropertyFormatter::Deserialize<TCharEventTree>(char const*, TCharEventTree&, TXMLPropNodeLink const*);
-// FUNCTION: SHH 0x1071a1a0 ??$XML_Serialize@UTCharEventTree@@@TXMLDataLoader@@SA_NPBDAAUTCharEventTree@@ABUTFileName@@PAX@Z // STUB: SHH360 0x8269ac90
+// FUNCTION: SHH 0x1071a1a0 ??$XML_Serialize@UTCharEventTree@@@TXMLDataLoader@@SA_NPBDAAUTCharEventTree@@ABUTFileName@@PAX@Z // FUNCTION: SHH360 0x8269ac90
 template bool TXMLDataLoader::XML_Serialize<TCharEventTree>(const char*, TCharEventTree&, const TFileName&, void*);
-// FUNCTION: SHH 0x1071a230 ??$XML_Deserialize@UTCharEventTree@@@TXMLDataLoader@@SA_NPBDAAUTCharEventTree@@ABUTFileName@@_N@Z // STUB: SHH360 0x8269b0f0
+// FUNCTION: SHH 0x1071a230 ??$XML_Deserialize@UTCharEventTree@@@TXMLDataLoader@@SA_NPBDAAUTCharEventTree@@ABUTFileName@@_N@Z // FUNCTION: SHH360 0x8269b0f0
 template bool TXMLDataLoader::XML_Deserialize<TCharEventTree>(const char*, TCharEventTree&, const TFileName&, bool);
 // FUNCTION: SHH 0x1071f040 ??$XML_DeserializeDelegate@UTCharEventTree@@@TXMLDataLoader@@SA_NPBDAAUTCharEventTree@@ABUTFileName@@IP6APAXAAUTArchive@@H2PAX@Z@Z // STUB: SHH360 0x826918c0
 template bool TXMLDataLoader::XML_DeserializeDelegate<TCharEventTree>(const char*, TCharEventTree&, const TFileName&, unsigned int, void* (*)(TArchive&, int, const TFileName&, void*));

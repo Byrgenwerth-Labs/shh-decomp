@@ -142,7 +142,7 @@ void ICinematicsPlayer::GatherSequences(TSequenceUsageTracker* pSequences) // FU
 
 
 
-void ICinematicsPlayer::Prop_Serialize() // FUNCTION: SHH 0x1075d720 // STUB: SHH360 0x826c7920
+void ICinematicsPlayer::Prop_Serialize() // FUNCTION: SHH 0x1075d720 // FUNCTION: SHH360 0x826c7920
 {
 	IObject::Prop_Serialize();
 	GetClassScriptDef()->Prop_AddBool("Apply min anim tween?", m_applyAutoMinTween, 0);

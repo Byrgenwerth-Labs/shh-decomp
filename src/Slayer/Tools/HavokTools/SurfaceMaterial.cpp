@@ -180,7 +180,7 @@ TSurfaceEdgePropertyManager* TSurfaceEdgePropertyManager::GetInstance() // FUNCT
 	return m_instance;
 }
 
-void PreCacheXML(const char* szFilename) // FUNCTION: SHH 0x108b7ed0 // STUB: SHH360 0x827b75f8
+void PreCacheXML(const char* szFilename) // FUNCTION: SHH 0x108b7ed0 // FUNCTION: SHH360 0x827b75f8
 {
 	if (IStandard->base.pIF->pStaticParams &&
 		IStandard->base.pIF->pStaticParams->enableBinaryXML &&

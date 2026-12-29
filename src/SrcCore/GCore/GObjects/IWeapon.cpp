@@ -45,7 +45,7 @@ struct TWeaponComponentController
 #include "../../../Slayer/Engine/eGraphics/Geometry/RndModel.h"
 
 
-TWeaponComponentBase* TWeaponComponentController::operator()(TXMLPropertyFormatter& f, const char* name) const // FUNCTION: SHH 0x10438270 // STUB: SHH360 0x824a0200
+TWeaponComponentBase* TWeaponComponentController::operator()(TXMLPropertyFormatter& f, const char* name) const // FUNCTION: SHH 0x10438270 // FUNCTION: SHH360 0x824a0200
 {
 	if (StrICmp(name, "WeaponComponentBase") == 0) { TWeaponComponentBase* p = new TWeaponComponentBase(); p->XML_Serialize(f); return p; }
 	if (StrICmp(name, "Melee") == 0) { TWeaponComponentMelee* p = new TWeaponComponentMelee(); p->XML_Serialize(f); return p; }
@@ -66,7 +66,7 @@ TWeaponComponentBase* TWeaponComponentController::operator()(TXMLPropertyFormatt
 
 
 
-TWeaponComponentBase* TWeaponComponentPrecacheController::operator()(TXMLPropertyFormatter& f, const char* name) const // FUNCTION: SHH 0x10438a50 // STUB: SHH360 0x824a0648
+TWeaponComponentBase* TWeaponComponentPrecacheController::operator()(TXMLPropertyFormatter& f, const char* name) const // FUNCTION: SHH 0x10438a50 // FUNCTION: SHH360 0x824a0648
 {
 	if (StrICmp(name, "WeaponComponentBase") == 0) { TWeaponComponentBase* p = new TWeaponComponentBase(); p->PreCache(f); delete p; return 0; }
 	if (StrICmp(name, "Melee") == 0) { TWeaponComponentMelee* p = new TWeaponComponentMelee(); p->PreCache(f); delete p; return 0; }
@@ -360,7 +360,7 @@ bool IWeapon::BeginAction(const int actionToFulfill, void* actionData) // FUNCTI
 	return bSucceeded;
 }
 
-void IWeapon::BeDropped() // FUNCTION: SHH 0x1043a420 // STUB: SHH360 0x824a2b18
+void IWeapon::BeDropped() // FUNCTION: SHH 0x1043a420 // FUNCTION: SHH360 0x824a2b18
 {
 	if (Disabled())
 		return;
@@ -1175,7 +1175,7 @@ inline void TWeaponXMLPreCacher::XML_Serialize(TXMLPropertyFormatter& f) // FUNC
 	if (f.XML_IsReading() && !m_destroyedWeaponName.IsEmpty())
 		TWeaponManager::GetInstance()->PreCache(m_destroyedWeaponName.GetBufPtr());
 }
-inline void TWeaponXMLPreCacher::Precache() // FUNCTION: SHH 0x10442db0 // STUB: SHH360 0x8249e9f8
+inline void TWeaponXMLPreCacher::Precache() // FUNCTION: SHH 0x10442db0 // FUNCTION: SHH360 0x8249e9f8
 {
 	if (!m_Mesh.IsEmpty())
 	{
@@ -1200,7 +1200,7 @@ inline void TWeaponXMLPreCacher::Precache() // FUNCTION: SHH 0x10442db0 // STUB:
 			IStandard->base.pIF->pRes->PreCache(m_ChunkMesh, RESOURCETYPE_SKELETON_MODEL, 0);
 	}
 }
-void IWeapon::PreCache(const char* weaponName) // FUNCTION: SHH 0x1043cfd0 // STUB: SHH360 0x824ad6d8
+void IWeapon::PreCache(const char* weaponName) // FUNCTION: SHH 0x1043cfd0 // FUNCTION: SHH360 0x824ad6d8
 {
 	if (!IStandard->base.pIF->pRes->IsPackMode())
 	{
@@ -2033,13 +2033,13 @@ template void TXMLPropertyFormatter::Serialize<TWeaponXMLPreCacher>(char const*,
 template bool TXMLPropertyArchiveHandler::XML_DeserializeText<TWeaponXMLPreCacher>(char const*, TWeaponXMLPreCacher&, TTextReader&, TSaxParserInterface*);
 // FUNCTION: SHH 0x1044d3b0 ??$Deserialize@UTWeaponXMLPreCacher@@@TXMLPropertyFormatter@@AAEXPBDAAUTWeaponXMLPreCacher@@PBUTXMLPropNodeLink@@@Z // FUNCTION: SHH360 0x824ac5b0
 template void TXMLPropertyFormatter::Deserialize<TWeaponXMLPreCacher>(char const*, TWeaponXMLPreCacher&, TXMLPropNodeLink const*);
-// FUNCTION: SHH 0x104442d0 ??$XML_Deserialize@UIWeapon@@@TXMLDataLoader@@SA_NPBDAAUIWeapon@@ABUTFileName@@_N@Z // STUB: SHH360 0x824a96d8
+// FUNCTION: SHH 0x104442d0 ??$XML_Deserialize@UIWeapon@@@TXMLDataLoader@@SA_NPBDAAUIWeapon@@ABUTFileName@@_N@Z // FUNCTION: SHH360 0x824a96d8
 template bool TXMLDataLoader::XML_Deserialize<IWeapon>(const char*, IWeapon&, const TFileName&, bool);
 // FUNCTION: SHH 0x10447000 ??$XML_DeserializeDelegate@UIWeapon@@@TXMLDataLoader@@SA_NPBDAAUIWeapon@@ABUTFileName@@IP6APAXAAUTArchive@@H2PAX@Z@Z // STUB: SHH360 0x8249f750
 template bool TXMLDataLoader::XML_DeserializeDelegate<IWeapon>(const char*, IWeapon&, const TFileName&, unsigned int, void* (*)(TArchive&, int, const TFileName&, void*));
 // FUNCTION: SHH 0x10447530 ??$XML_SerializeBinaryOnlyIfNeeded@UIWeapon@@@TXMLDataLoader@@SAXAAUIWeapon@@ABUTFileName@@I@Z // STUB: SHH360 0x824a9180
 template void TXMLDataLoader::XML_SerializeBinaryOnlyIfNeeded<IWeapon>(IWeapon&, const TFileName&, unsigned int);
-// FUNCTION: SHH 0x10445320 ??$XML_Deserialize@UTWeaponXMLPreCacher@@@TXMLDataLoader@@SA_NPBDAAUTWeaponXMLPreCacher@@ABUTFileName@@_N@Z // STUB: SHH360 0x824acf00
+// FUNCTION: SHH 0x10445320 ??$XML_Deserialize@UTWeaponXMLPreCacher@@@TXMLDataLoader@@SA_NPBDAAUTWeaponXMLPreCacher@@ABUTFileName@@_N@Z // FUNCTION: SHH360 0x824acf00
 template bool TXMLDataLoader::XML_Deserialize<TWeaponXMLPreCacher>(const char*, TWeaponXMLPreCacher&, const TFileName&, bool);
 // FUNCTION: SHH 0x10447aa0 ??$XML_DeserializeDelegate@UTWeaponXMLPreCacher@@@TXMLDataLoader@@SA_NPBDAAUTWeaponXMLPreCacher@@ABUTFileName@@IP6APAXAAUTArchive@@H2PAX@Z@Z // STUB: SHH360 0x8249f8b8
 template bool TXMLDataLoader::XML_DeserializeDelegate<TWeaponXMLPreCacher>(const char*, TWeaponXMLPreCacher&, const TFileName&, unsigned int, void* (*)(TArchive&, int, const TFileName&, void*));

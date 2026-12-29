@@ -88,7 +88,7 @@ void IVerminManager::TVermin::TMesh::XML_Serialize(TXMLPropertyFormatter& f) // 
 }
 
 
-void IVerminManager::TVermin::TMesh::PreCache() // FUNCTION: SHH 0x10ec1930 // STUB: SHH360 0x82b8f810
+void IVerminManager::TVermin::TMesh::PreCache() // FUNCTION: SHH 0x10ec1930 // FUNCTION: SHH360 0x82b8f810
 {
 	if (m_bPreChached)
 		return;
@@ -312,7 +312,7 @@ IVerminManager::IVerminManager() // FUNCTION: SHH 0x10ec2700 // FUNCTION: SHH360
 	m_timerGroup = TIMERCAT_DEBUG;
 }
 
-void IVerminManager::PreCache() // FUNCTION: SHH 0x10ec2790 // STUB: SHH360 0x82b8fa80
+void IVerminManager::PreCache() // FUNCTION: SHH 0x10ec2790 // FUNCTION: SHH360 0x82b8fa80
 {
 	TFileName xmlFile("gameinfo\\VerminSystem.xml", LOWERCASE);
 
@@ -1907,7 +1907,7 @@ template void TXMLPropertyFormatter::Serialize<IVerminManager>(char const*, IVer
 template bool TXMLPropertyArchiveHandler::XML_DeserializeText<IVerminManager>(char const*, IVerminManager&, TTextReader&, TSaxParserInterface*);
 // FUNCTION: SHH 0x10ed8a40 ??$Deserialize@UIVerminManager@@@TXMLPropertyFormatter@@AAEXPBDAAUIVerminManager@@PBUTXMLPropNodeLink@@@Z // FUNCTION: SHH360 0x82b99c88
 template void TXMLPropertyFormatter::Deserialize<IVerminManager>(char const*, IVerminManager&, TXMLPropNodeLink const*);
-// FUNCTION: SHH 0x10ece640 ??$XML_Deserialize@UIVerminManager@@@TXMLDataLoader@@SA_NPBDAAUIVerminManager@@ABUTFileName@@_N@Z // STUB: SHH360 0x82b9a5d8
+// FUNCTION: SHH 0x10ece640 ??$XML_Deserialize@UIVerminManager@@@TXMLDataLoader@@SA_NPBDAAUIVerminManager@@ABUTFileName@@_N@Z // FUNCTION: SHH360 0x82b9a5d8
 // FUNCTION: SHH 0x10ed15d0 ??$XML_DeserializeDelegate@UIVerminManager@@@TXMLDataLoader@@SA_NPBDAAUIVerminManager@@ABUTFileName@@IP6APAXAAUTArchive@@H2PAX@Z@Z // STUB: SHH360 0x82b90538
 // FUNCTION: SHH 0x10ed1b50 ??$XML_SerializeBinaryOnlyIfNeeded@UIVerminManager@@@TXMLDataLoader@@SAXAAUIVerminManager@@ABUTFileName@@I@Z // STUB: SHH360 0x82b9a1e0
 

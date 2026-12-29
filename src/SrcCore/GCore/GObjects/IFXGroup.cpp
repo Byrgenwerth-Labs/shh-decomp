@@ -982,7 +982,7 @@ const TString IFXGroup::toString() // FUNCTION: SHH 0x107b7780 // FUNCTION: SHH3
 	return strDebug;
 }
 
-void IFXGroup::OnResourceReloaded() // FUNCTION: SHH 0x107b7e60 // STUB: SHH360 0x826f7d78
+void IFXGroup::OnResourceReloaded() // FUNCTION: SHH 0x107b7e60 // FUNCTION: SHH360 0x826f7d78
 {
 	KillParticles();
 	bool bSleep = false;

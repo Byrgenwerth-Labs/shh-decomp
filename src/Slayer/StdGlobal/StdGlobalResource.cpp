@@ -633,7 +633,7 @@ void TResourceManager::PreCacheDependencies(TResource_Base& resource) // FUNCTIO
 	}
 }
 
-TResource_Base* TResourceManager::FindResource(const TIDString& filename, unsigned int type) // FUNCTION: SHH 0x10f13230 // STUB: SHH360 0x82a1dc60
+TResource_Base* TResourceManager::FindResource(const TIDString& filename, unsigned int type) // FUNCTION: SHH 0x10f13230 // FUNCTION: SHH360 0x82a1dc60
 {
 	TResource_Base* pResult = 0;
 	if (filename.IsEmpty())
@@ -1925,7 +1925,7 @@ bool TResourceManager::Unlock(TResource_Base* resource, bool unlockAll, bool unl
 	}
 	return false;
 }
-bool TResourceManager::IsPackMode() // FUNCTION: SHH 0x10f16460 // STUB: SHH360 0x82a18018
+bool TResourceManager::IsPackMode() // FUNCTION: SHH 0x10f16460 // FUNCTION: SHH360 0x82a18018
 {
 	return IStandard->base.pIF->pStaticParams && IStandard->base.pIF->pStaticParams->setPackMode;
 }
@@ -2427,7 +2427,7 @@ void TResourceManager::ConsolidateStreamingResources() // FUNCTION: SHH 0x10f16f
 	}
 }
 
-void TResourceManager::RegisterStreamingResources() // FUNCTION: SHH 0x10f170d0 // STUB: SHH360 0x82a18050
+void TResourceManager::RegisterStreamingResources() // FUNCTION: SHH 0x10f170d0 // FUNCTION: SHH360 0x82a18050
 {
 	if (IStandard->base.pIF->pStaticParams && IStandard->base.pIF->pStreamMgr && IStandard->base.pIF->pStaticParams->enableStreaming)
 	{
@@ -2445,7 +2445,7 @@ void TResourceManager::RegisterStreamingResources() // FUNCTION: SHH 0x10f170d0 
 	}
 }
 
-void TResourceManager::LoadGlobalResources() // FUNCTION: SHH 0x10f171a0 // STUB: SHH360 0x82a22fc8
+void TResourceManager::LoadGlobalResources() // FUNCTION: SHH 0x10f171a0 // FUNCTION: SHH360 0x82a22fc8
 {
 	LoadAllResources(true);
 	if (IStandard->base.pIF->pStaticParams && IStandard->base.pIF->pStaticParams->logXML)
@@ -3919,7 +3919,7 @@ void TResourceManager::Tick(float& elapsedTime, unsigned int& flags) // FUNCTION
 {
 }
 
-int TResourceManager::QueryStreamingGroup() // FUNCTION: SHH 0x10f1d610 // STUB: SHH360 0x82a188a8
+int TResourceManager::QueryStreamingGroup() // FUNCTION: SHH 0x10f1d610 // FUNCTION: SHH360 0x82a188a8
 {
 	if (IStandard->base.pIF->pStaticParams && IStandard->base.pIF->pStaticParams->enableStreaming)
 	{

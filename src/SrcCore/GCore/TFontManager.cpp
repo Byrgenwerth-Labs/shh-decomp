@@ -152,7 +152,7 @@ void TFont::LoadTexture(const TString& textureFile) // FUNCTION: SHH 0x107e2950 
 		m_textureHeight = m_pFontTexture->Height();
 }
 
-void TFont::LoadResource(const TString& resourceFile) // FUNCTION: SHH 0x107e2ab0 // STUB: SHH360 0x8271c7e0
+void TFont::LoadResource(const TString& resourceFile) // FUNCTION: SHH 0x107e2ab0 // FUNCTION: SHH360 0x8271c7e0
 {
 
 	if (IStandard->base.pIF->pStaticParams && IStandard->base.pIF->pStaticParams->enableBinaryXML && IStandard->base.pIF->pRes->QueryResourceExists(resourceFile, RESOURCETYPE_BINARY_XML))
@@ -685,7 +685,7 @@ template void TXMLPropertyFormatter::Serialize<TFont>(char const*, TFont&, TArch
 template bool TXMLPropertyArchiveHandler::XML_DeserializeText<TFont>(char const*, TFont&, TTextReader&, TSaxParserInterface*);
 // FUNCTION: SHH 0x107e9280 ??$Deserialize@UTFont@@@TXMLPropertyFormatter@@AAEXPBDAAUTFont@@PBUTXMLPropNodeLink@@@Z // FUNCTION: SHH360 0x8271b6b8
 template void TXMLPropertyFormatter::Deserialize<TFont>(char const*, TFont&, TXMLPropNodeLink const*);
-// FUNCTION: SHH 0x107e5b00 ??$XML_Deserialize@UTFont@@@TXMLDataLoader@@SA_NPBDAAUTFont@@ABUTFileName@@_N@Z // STUB: SHH360 0x8271c008
+// FUNCTION: SHH 0x107e5b00 ??$XML_Deserialize@UTFont@@@TXMLDataLoader@@SA_NPBDAAUTFont@@ABUTFileName@@_N@Z // FUNCTION: SHH360 0x8271c008
 // FUNCTION: SHH 0x107e77a0 ??$XML_DeserializeDelegate@UTFont@@@TXMLDataLoader@@SA_NPBDAAUTFont@@ABUTFileName@@IP6APAXAAUTArchive@@H2PAX@Z@Z // STUB: SHH360 0x82717d78
 // FUNCTION: SHH 0x107e7cd0 ??$XML_SerializeBinaryOnlyIfNeeded@UTFont@@@TXMLDataLoader@@SAXAAUTFont@@ABUTFileName@@I@Z // STUB: SHH360 0x8271bc10
 // FUNCTION: SHH 0x107e8040 ??4TFont@@QAEAAU0@ABU0@@Z

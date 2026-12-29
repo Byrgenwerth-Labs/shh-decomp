@@ -2800,7 +2800,7 @@ void TDialogueEngine::GetDialogueName(const TString& mapName, TString& DialogueN
 }
 
 
-void TDialogueEngine::PreCache(const TString& mapName) // FUNCTION: SHH 0x1012c4d0 // STUB: SHH360 0x82285380
+void TDialogueEngine::PreCache(const TString& mapName) // FUNCTION: SHH 0x1012c4d0 // FUNCTION: SHH360 0x82285380
 {
 	m_bEnabled = IEngine()->pStaticParams->dialogueEnabled;
 	if (!m_bEnabled)
@@ -2876,7 +2876,7 @@ void TDialogueEngine::PreCache(const TString& mapName) // FUNCTION: SHH 0x1012c4
 
 
 
-void TDialogueEngine::LoadDialogueDatabase(const TString& mapName) // FUNCTION: SHH 0x1012cb40 // STUB: SHH360 0x82285618
+void TDialogueEngine::LoadDialogueDatabase(const TString& mapName) // FUNCTION: SHH 0x1012cb40 // FUNCTION: SHH360 0x82285618
 {
 
 	unsigned __int64 startClocks = TTimerManager::GetClocks();

@@ -906,7 +906,7 @@ void IDialogueTree::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList) // FUN
 		dList.Add(new TInstRenderDataLink(this, m_pTriggerOnCloseTree, TRGB(1.0f, 0.0f, 0.0f), true, 1.0f, false));
 }
 
-void IDialogueTree::PreCache() // FUNCTION: SHH 0x10d42940 // STUB: SHH360 0x82a88160
+void IDialogueTree::PreCache() // FUNCTION: SHH 0x10d42940 // FUNCTION: SHH360 0x82a88160
 {
 	if (IStandard->base.pIF->pStaticParams &&
 		IStandard->base.pIF->pStaticParams->enableBinaryXML &&
@@ -2038,7 +2038,7 @@ template void TXMLPropertyFormatter::Serialize<TDialogueTreeData>(char const*, T
 template bool TXMLPropertyArchiveHandler::XML_DeserializeText<TDialogueTreeData>(char const*, TDialogueTreeData&, TTextReader&, TSaxParserInterface*);
 // FUNCTION: SHH 0x10d528c0 ??$Deserialize@UTDialogueTreeData@@@TXMLPropertyFormatter@@AAEXPBDAAUTDialogueTreeData@@PBUTXMLPropNodeLink@@@Z // FUNCTION: SHH360 0x82a963a0
 template void TXMLPropertyFormatter::Deserialize<TDialogueTreeData>(char const*, TDialogueTreeData&, TXMLPropNodeLink const*);
-// FUNCTION: SHH 0x10d4a570 ??$XML_Deserialize@UTDialogueTreeData@@@TXMLDataLoader@@SA_NPBDAAUTDialogueTreeData@@ABUTFileName@@_N@Z // STUB: SHH360 0x82a96cf0
+// FUNCTION: SHH 0x10d4a570 ??$XML_Deserialize@UTDialogueTreeData@@@TXMLDataLoader@@SA_NPBDAAUTDialogueTreeData@@ABUTFileName@@_N@Z // FUNCTION: SHH360 0x82a96cf0
 template bool TXMLDataLoader::XML_Deserialize<TDialogueTreeData>(const char*, TDialogueTreeData&, const TFileName&, bool);
 // FUNCTION: SHH 0x10d4e920 ??$XML_DeserializeDelegate@UTDialogueTreeData@@@TXMLDataLoader@@SA_NPBDAAUTDialogueTreeData@@ABUTFileName@@IP6APAXAAUTArchive@@H2PAX@Z@Z // STUB: SHH360 0x82a89fa0
 template bool TXMLDataLoader::XML_DeserializeDelegate<TDialogueTreeData>(const char*, TDialogueTreeData&, const TFileName&, unsigned int, void* (*)(TArchive&, int, const TFileName&, void*));

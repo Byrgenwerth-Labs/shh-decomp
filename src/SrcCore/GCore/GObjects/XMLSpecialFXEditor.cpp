@@ -731,7 +731,7 @@ bool TDbgXmlPropertyReader::CreateFX(const TString& group, const TString& name, 
 
 
 
-void TDbgXmlPropertyReader::XML_Serialize() // FUNCTION: SHH 0x1080dd30 // STUB: SHH360 0x8273faa8
+void TDbgXmlPropertyReader::XML_Serialize() // FUNCTION: SHH 0x1080dd30 // FUNCTION: SHH360 0x8273faa8
 {
 	TXMLDataLoader::XML_Serialize("Temp_Global_FXData", m_dEffects[1], TFileName("Temp_Global_FX_Data.xml", LOWERCASE));
 	TXMLDataLoader::XML_Serialize("Temp_Triggerable_FX_Data", m_dEffects[0], TFileName("Temp_Triggerable_FX_Data.xml", LOWERCASE));
@@ -1476,8 +1476,8 @@ template void TArray<TDbgXmlPropertyReader::TDbgSpecialFXGroup>::Reset();
 // FUNCTION: SHH 0x10817620 ??$placement_new@UTDbgSpecialFXGroup@TDbgXmlPropertyReader@@U12@@@YAPAUTDbgSpecialFXGroup@TDbgXmlPropertyReader@@PAXABU01@@Z // FUNCTION: SHH360 0x82741be8
 // FUNCTION: SHH 0x10813810 ??$XML_Element@UTDbgSpecialFXGroup@TDbgXmlPropertyReader@@@TXMLPropertyFormatter@@QAEXPBDAAUTDbgSpecialFXGroup@TDbgXmlPropertyReader@@00@Z // FUNCTION: SHH360 0x8273e948
 // FUNCTION: SHH 0x108151f0 ??$XML_Element@UTDbgSpecialFXGroup@TDbgXmlPropertyReader@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAUTDbgSpecialFXGroup@TDbgXmlPropertyReader@@11@Z // FUNCTION: SHH360 0x8273dcd0
-// FUNCTION: SHH 0x10813960 ??$XML_Serialize@UTDbgSpecialFXGroupList@TDbgXmlPropertyReader@@@TXMLDataLoader@@SA_NPBDAAUTDbgSpecialFXGroupList@TDbgXmlPropertyReader@@ABUTFileName@@PAX@Z // STUB: SHH360 0x8273f8a0
-// FUNCTION: SHH 0x108139f0 ??$XML_Serialize@UTDbgSpecialFX@TDbgXmlPropertyReader@@@TXMLDataLoader@@SA_NPBDAAUTDbgSpecialFX@TDbgXmlPropertyReader@@ABUTFileName@@PAX@Z // STUB: SHH360 0x8273f8e8
+// FUNCTION: SHH 0x10813960 ??$XML_Serialize@UTDbgSpecialFXGroupList@TDbgXmlPropertyReader@@@TXMLDataLoader@@SA_NPBDAAUTDbgSpecialFXGroupList@TDbgXmlPropertyReader@@ABUTFileName@@PAX@Z // FUNCTION: SHH360 0x8273f8a0
+// FUNCTION: SHH 0x108139f0 ??$XML_Serialize@UTDbgSpecialFX@TDbgXmlPropertyReader@@@TXMLDataLoader@@SA_NPBDAAUTDbgSpecialFX@TDbgXmlPropertyReader@@ABUTFileName@@PAX@Z // FUNCTION: SHH360 0x8273f8e8
 // FUNCTION: SHH 0x10815490 ??$XML_SerializeBinary@UTDbgSpecialFXGroupList@TDbgXmlPropertyReader@@@TXMLDataLoader@@SA_NAAUTDbgSpecialFXGroupList@TDbgXmlPropertyReader@@ABUTFileName@@@Z // STUB: SHH360 0x8273eae0
 // FUNCTION: SHH 0x10815680 ??$XML_SerializeText@UTDbgSpecialFXGroupList@TDbgXmlPropertyReader@@@TXMLDataLoader@@SA_NPBDAAUTDbgSpecialFXGroupList@TDbgXmlPropertyReader@@ABUTFileName@@PAX@Z // STUB: SHH360 0x8273ebd8
 // FUNCTION: SHH 0x10815900 ??$XML_SerializeBinary@UTDbgSpecialFX@TDbgXmlPropertyReader@@@TXMLDataLoader@@SA_NAAUTDbgSpecialFX@TDbgXmlPropertyReader@@ABUTFileName@@@Z // STUB: SHH360 0x8273ed28

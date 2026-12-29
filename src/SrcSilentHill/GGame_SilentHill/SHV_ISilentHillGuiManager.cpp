@@ -205,7 +205,7 @@ void _UI::ISilentHillUIManager::CleanupSingleton() // FUNCTION: SHH 0x10d53c20 /
 	IUIManager::CleanupSingleton();
 }
 
-void _UI::ISilentHillUIManager::PreCacheFonts() // FUNCTION: SHH 0x10d53c50 // STUB: SHH360 0x82a97948
+void _UI::ISilentHillUIManager::PreCacheFonts() // FUNCTION: SHH 0x10d53c50 // FUNCTION: SHH360 0x82a97948
 {
 	for (unsigned int i = 0; g_AllFonts[i] != 0; ++i)
 	{
@@ -529,7 +529,7 @@ void _UI::ISilentHillShellManager::CleanupSingleton() // FUNCTION: SHH 0x10d5509
 	IUIManager::CleanupSingleton();
 }
 
-void _UI::ISilentHillShellManager::PreCacheFonts() // FUNCTION: SHH 0x10d550c0 // STUB: SHH360 0x82a98120
+void _UI::ISilentHillShellManager::PreCacheFonts() // FUNCTION: SHH 0x10d550c0 // FUNCTION: SHH360 0x82a98120
 {
 	for (unsigned int i = 0; g_AllFonts[i] != 0; ++i)
 	{
@@ -660,7 +660,7 @@ _UI::TUIScriptInterface* _UI::ISilentHillLoadingScreenManager::CreateScriptInter
 	return new TUISilentHillLoadingScreenScriptInterface(this);
 }
 
-void _UI::ISilentHillLoadingScreenManager::PreCacheFonts() // FUNCTION: SHH 0x10d55880 // STUB: SHH360 0x82a986d8
+void _UI::ISilentHillLoadingScreenManager::PreCacheFonts() // FUNCTION: SHH 0x10d55880 // FUNCTION: SHH360 0x82a986d8
 {
 	for (unsigned int i = 0; g_AllLoadingScreenFonts[i] != 0; ++i)
 	{
@@ -718,7 +718,7 @@ bool _UI::ISilentHillLoadingScreenManager::LoadingScreen_Init() // FUNCTION: SHH
 
 
 
-void _UI::ISilentHillLoadingScreenManager::LoadingScreen_Disable() // FUNCTION: SHH 0x10d55c70 // STUB: SHH360 0x82a9a710
+void _UI::ISilentHillLoadingScreenManager::LoadingScreen_Disable() // FUNCTION: SHH 0x10d55c70 // FUNCTION: SHH360 0x82a9a710
 {
 
 	if (IStandard->base.pIF->pStaticParams && !IStandard->base.pIF->pStaticParams->createPakMode.IsEmpty())

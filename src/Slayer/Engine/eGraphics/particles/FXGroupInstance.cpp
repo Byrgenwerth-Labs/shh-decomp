@@ -124,7 +124,7 @@ void TFXGroupInstance::PreCache() // FUNCTION: SHH 0x10fee900 // FUNCTION: SHH36
 	PreCache(*m_strGroupName, m_id);
 }
 
-bool TFXGroupInstance::Init(float fParticleCollisionDistanceScale, bool& bSleep) // FUNCTION: SHH 0x10fee990 // STUB: SHH360 0x82833b18
+bool TFXGroupInstance::Init(float fParticleCollisionDistanceScale, bool& bSleep) // FUNCTION: SHH 0x10fee990 // FUNCTION: SHH360 0x82833b18
 {
 	bool bSuccess = false;
 	TFXParticleCollisionSim::sm_fCollisionDistanceScale = fParticleCollisionDistanceScale;
@@ -562,7 +562,7 @@ void TFXGroupInstance::UnLock() // FUNCTION: SHH 0x10ff0330 // STUB: SHH360 0x82
 		m_paGroup = 0;
 	}
 }
-bool TFXGroupInstance::PreCache(const char* pszFilename, const TIDString& pszKey) // FUNCTION: SHH 0x10ff04f0 // STUB: SHH360 0x82831e80
+bool TFXGroupInstance::PreCache(const char* pszFilename, const TIDString& pszKey) // FUNCTION: SHH 0x10ff04f0 // FUNCTION: SHH360 0x82831e80
 {
 	bool bSuccess = true;
 	if (IEngine()->pStaticParams && IEngine()->pStaticParams->logMemory)

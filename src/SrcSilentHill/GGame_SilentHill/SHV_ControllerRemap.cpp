@@ -255,6 +255,7 @@ void ISilentHillControllerRemapManager::UpdateManager() // FUNCTION: SHH 0x10e20
 			m_dBindingList[i].GetPreviousBinding(),
 			m_dBindingList[i].GetCurrentBinding());
 
+#ifndef _XBOX
 		if (m_dBindingList[i].GetStream() == 1)
 		{
 			unsigned char command = m_dBindingList[i].GetCommand();
@@ -264,6 +265,7 @@ void ISilentHillControllerRemapManager::UpdateManager() // FUNCTION: SHH 0x10e20
 			if (command == COMMAND_PC_UNK91 || command == COMMAND_PC_UNK92)
 				IStandard->base.pIF->pStaticParams->totallySweetHack_CamY = (device != INPUT_DEVICE_COUNT);
 		}
+#endif
 	}
 }
 

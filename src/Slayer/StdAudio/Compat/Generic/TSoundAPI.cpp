@@ -369,7 +369,7 @@ bool TSoundAPI::StopLoadingMusic() // FUNCTION: SHH 0x10c80170 // FUNCTION: SHH3
 
 
 
-bool TSoundAPI::LoadGlobalHierarchy(const TString& filename) // FUNCTION: SHH 0x10c80270 // STUB: SHH360 0x82bf6898
+bool TSoundAPI::LoadGlobalHierarchy(const TString& filename) // FUNCTION: SHH 0x10c80270 // FUNCTION: SHH360 0x82bf6898
 {
 	m_pGlobalHierarchy->m_Children.Clear();
 
@@ -1884,7 +1884,7 @@ void TSoundAPI::ChangeReverbPreset(int nPreset, const StdAudio::StdAudioReverbPa
 // FUNCTION: SHH 0x10c85d50 ?Contains@?$THash@UConfigCueInfo@TSoundAPI@@@@QAE_NI@Z // FUNCTION: SHH360 0x82bf3480
 // FUNCTION: SHH 0x10c85dd0 ?Find@?$THash@UConfigCueInfo@TSoundAPI@@@@QAE_NAAUConfigCueInfo@TSoundAPI@@I@Z // FUNCTION: SHH360 0x82bf3500
 // FUNCTION: SHH 0x10c85e60 ?Remove@?$THash@UConfigCueInfo@TSoundAPI@@@@QAE_NI@Z // FUNCTION: SHH360 0x82bf15d8
-// FUNCTION: SHH 0x10c85f20 ??$XML_Deserialize@UStdAudioHierarchy@StdAudio@@@TXMLDataLoader@@SA_NPBDAAUStdAudioHierarchy@StdAudio@@ABUTFileName@@_N@Z // Hierarchy XML resource selection and archive dispatch are unresolved. // STUB: SHH360 0x82bf60c0
+// FUNCTION: SHH 0x10c85f20 ??$XML_Deserialize@UStdAudioHierarchy@StdAudio@@@TXMLDataLoader@@SA_NPBDAAUStdAudioHierarchy@StdAudio@@ABUTFileName@@_N@Z // Hierarchy XML resource selection and archive dispatch are unresolved. // FUNCTION: SHH360 0x82bf60c0
 // FUNCTION: SHH 0x10c86ce0 ??0?$TArray@PAUStdAudioCue@StdAudio@@@@QAE@XZ // FUNCTION: SHH360 0x82befa30
 // FUNCTION: SHH 0x10c86d60 ??1?$TArray@PAUStdAudioCue@StdAudio@@@@UAE@XZ // FUNCTION: SHH360 0x82bf23a0
 // FUNCTION: SHH 0x10c86e50 ?OnHeapSwitch@?$TArray@PAUStdAudioCue@StdAudio@@@@UAEXXZ // FUNCTION: SHH360 0x82befa88

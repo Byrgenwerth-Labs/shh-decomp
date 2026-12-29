@@ -491,7 +491,7 @@ inline TRndAgent* TRndScene::GetAgent(unsigned int group) // FUNCTION: SHH360 0x
 
 
 
-inline void TRndScene::SetActive(unsigned short group, bool bIsActive) // FUNCTION: SHH 0x10197590 // STUB: SHH360 0x82298278
+inline void TRndScene::SetActive(unsigned short group, bool bIsActive) // FUNCTION: SHH 0x10197590 // FUNCTION: SHH360 0x82298278
 {
 	ASSERT(group<RND_SCENE_MAX_LISTS);
 	m_agentInput[group].m_bPreviousEnabled = m_agentInput[group].m_bEnabled[RndThreadIndex()];

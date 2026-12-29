@@ -92,7 +92,7 @@ TMapNotationMesh::~TMapNotationMesh() // FUNCTION: SHH 0x10d75840 // FUNCTION: S
 	}
 }
 
-void TMapNotationMesh::PreCache() // FUNCTION: SHH 0x10d75910 // STUB: SHH360 0x82ab25f8
+void TMapNotationMesh::PreCache() // FUNCTION: SHH 0x10d75910 // FUNCTION: SHH360 0x82ab25f8
 {
 	IStandard->base.pIF->pRes->PreCache(m_meshFileName, RESOURCETYPE_MODEL, 0);
 	TFileName attachmentXMLFile(m_meshFileName, LOWERCASE);
@@ -854,7 +854,7 @@ ISilentHillMapManager::ISilentHillMapManager() // FUNCTION: SHH 0x10d786f0 // FU
 	managerFlags |= MANAGERFLAG_SINGLETON;
 }
 
-void ISilentHillMapManager::PreCache() // FUNCTION: SHH 0x10d78730 // STUB: SHH360 0x82ab9d10
+void ISilentHillMapManager::PreCache() // FUNCTION: SHH 0x10d78730 // FUNCTION: SHH360 0x82ab9d10
 {
 	TFileName xmlFile("MapDatabase.xml", LOWERCASE);
 	if (IStandard->base.pIF->pStaticParams && IStandard->base.pIF->pStaticParams->enableBinaryXML
@@ -1091,6 +1091,6 @@ template void TXMLPropertyFormatter::Serialize<TSilentHillMapDatabase>(char cons
 template bool TXMLPropertyArchiveHandler::XML_DeserializeText<TSilentHillMapDatabase>(char const*, TSilentHillMapDatabase&, TTextReader&, TSaxParserInterface*);
 // FUNCTION: SHH 0x10d7dff0 ??$Deserialize@UTSilentHillMapDatabase@@@TXMLPropertyFormatter@@AAEXPBDAAUTSilentHillMapDatabase@@PBUTXMLPropNodeLink@@@Z // FUNCTION: SHH360 0x82ab8a60
 template void TXMLPropertyFormatter::Deserialize<TSilentHillMapDatabase>(char const*, TSilentHillMapDatabase&, TXMLPropNodeLink const*);
-// FUNCTION: SHH 0x10d7ae40 ??$XML_Deserialize@UTSilentHillMapDatabase@@@TXMLDataLoader@@SA_NPBDAAUTSilentHillMapDatabase@@ABUTFileName@@_N@Z // STUB: SHH360 0x82ab93b0
+// FUNCTION: SHH 0x10d7ae40 ??$XML_Deserialize@UTSilentHillMapDatabase@@@TXMLDataLoader@@SA_NPBDAAUTSilentHillMapDatabase@@ABUTFileName@@_N@Z // FUNCTION: SHH360 0x82ab93b0
 // FUNCTION: SHH 0x10d7c950 ??$XML_DeserializeDelegate@UTSilentHillMapDatabase@@@TXMLDataLoader@@SA_NPBDAAUTSilentHillMapDatabase@@ABUTFileName@@IP6APAXAAUTArchive@@H2PAX@Z@Z // STUB: SHH360 0x82ab4550
 // FUNCTION: SHH 0x10d7cea0 ??$XML_SerializeBinaryOnlyIfNeeded@UTSilentHillMapDatabase@@@TXMLDataLoader@@SAXAAUTSilentHillMapDatabase@@ABUTFileName@@I@Z // STUB: SHH360 0x82ab8fb8

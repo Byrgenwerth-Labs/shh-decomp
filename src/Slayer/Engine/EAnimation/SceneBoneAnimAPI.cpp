@@ -478,7 +478,7 @@ void TAnimationAPI::Shutdown() // FUNCTION: SHH 0x10fd0330 // STUB: SHH360 0x822
 #include "../../StdGlobal/EGInterface.h"
 #include "../../StdGlobal/StdGlobalParams.h"
 
-void* TAnimationAPI::Resource_LoadSkel(TArchive& archive, int bytes, const TFileName& filename, void*) // FUNCTION: SHH 0x10fd0340 // STUB: SHH360 0x82252380
+void* TAnimationAPI::Resource_LoadSkel(TArchive& archive, int bytes, const TFileName& filename, void*) // FUNCTION: SHH 0x10fd0340 // FUNCTION: SHH360 0x82252380
 {
 	if (IStandard->base.pIF->pStaticParams && IStandard->base.pIF->pStaticParams->setPackMode)
 		return CreateNativeSkeletonData(archive, bytes, filename);

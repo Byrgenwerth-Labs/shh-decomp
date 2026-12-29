@@ -321,7 +321,7 @@ void GAMEMODULES::GameInitPackMode(float& elapse, unsigned int& flags) // FUNCTI
 
 
 
-void GAMEMODULES::GameInitStreamManager(float& elapse, unsigned int& flags) // FUNCTION: SHH 0x10f679e0 // STUB: SHH360 0x829f2528
+void GAMEMODULES::GameInitStreamManager(float& elapse, unsigned int& flags) // FUNCTION: SHH 0x10f679e0 // FUNCTION: SHH360 0x829f2528
 {
 	if (!IStandard->base.pIF->pStreamMgr)
 		IStandard->base.pIF->pStreamMgr = new TStreamManager;

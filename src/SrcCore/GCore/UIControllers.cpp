@@ -1942,7 +1942,7 @@ void _UI::TUIControllerMapLaunchTrigger::GetOptions(TOptionsList& aOptionsList) 
 	aOptionsList.Opt_AddBool("ClearCheckPoint", m_bClearCheckPoint, 0);
 }
 
-void _UI::TUIControllerMapLaunchTrigger::Trigger(_UI::TUIElement* pCaller) // FUNCTION: SHH 0x107eefa0 // STUB: SHH360 0x827229b0
+void _UI::TUIControllerMapLaunchTrigger::Trigger(_UI::TUIElement* pCaller) // FUNCTION: SHH 0x107eefa0 // FUNCTION: SHH360 0x827229b0
 {
 	TUIController::Trigger(pCaller);
 	TParamsMapSet params;

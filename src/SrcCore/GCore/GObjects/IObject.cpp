@@ -534,7 +534,7 @@ void IObject::InitInLevel() // FUNCTION: SHH 0x1033b0f0 // FUNCTION: SHH360 0x82
 	}
 }
 
-void IObject::PreFirstFrame() // FUNCTION: SHH 0x1033b1e0 // STUB: SHH360 0x823feb18
+void IObject::PreFirstFrame() // FUNCTION: SHH 0x1033b1e0 // FUNCTION: SHH360 0x823feb18
 {
 	if ((m_triggerFlags & TriggerAtStartup) && IStandard->base.pIF->pStaticParams->checkpoint == -1) SendTrigger(this, false);
 }

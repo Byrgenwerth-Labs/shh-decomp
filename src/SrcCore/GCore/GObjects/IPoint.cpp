@@ -296,7 +296,7 @@ TIDString IPointSpawnPlayer::GetSpawnVariableName() const // FUNCTION: SHH 0x104
 
 
 
-bool IPointSpawnPlayer::ShouldSpawnPlayer() const // FUNCTION: SHH 0x1046cc10 // STUB: SHH360 0x824c11c8
+bool IPointSpawnPlayer::ShouldSpawnPlayer() const // FUNCTION: SHH 0x1046cc10 // FUNCTION: SHH360 0x824c11c8
 {
 	if (TGO::DisableDefaultPlayerSpawn())
 		return false;

@@ -43,7 +43,7 @@ struct TGameStatus
 	float timeScale; /* +0x00C */
 	bool input_holdingControl; /* +0x010 */
 	bool input_holdingAlt; /* +0x011 */
-	TGameStatus() // FUNCTION: SHH 0x101dde20 // STUB: SHH360 0x822d9b00
+	TGameStatus() // FUNCTION: SHH 0x101dde20 // FUNCTION: SHH360 0x822d9b00
 		: renderGame(true), mapLoaded(false), gamePaused(false), timeScale(1.0f), input_holdingControl(false), input_holdingAlt(false)
 	{
 	}

@@ -3663,7 +3663,7 @@ inline hkaPose::hkaPose(const hkaSkeleton* skeleton) // FUNCTION: SHH 0x10fcc670
 	m_boneFlags.setSize(numBones);
 }
 
-HavokAnimationAPI::THavokAnimData::THavokAnimData(TArchive& archive, int size) // FUNCTION: SHH 0x10fc0730 // STUB: SHH360 0x82243648
+HavokAnimationAPI::THavokAnimData::THavokAnimData(TArchive& archive, int size) // FUNCTION: SHH 0x10fc0730 // FUNCTION: SHH360 0x82243648
 	: m_AnimationName(archive.GetName()),
 	  m_pHKAnimContainer(NULL),
 	  m_ahoSkelIndex(-1),

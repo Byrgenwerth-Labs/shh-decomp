@@ -309,7 +309,7 @@ bool ICharacter::CharRequiresFixedTick() // FUNCTION: SHH 0x1057f800 // FUNCTION
 
 
 
-void ICharacter::HackTickInitCalls(const TGTickParams& params) // FUNCTION: SHH 0x1057f840 // STUB: SHH360 0x825779b8
+void ICharacter::HackTickInitCalls(const TGTickParams& params) // FUNCTION: SHH 0x1057f840 // FUNCTION: SHH360 0x825779b8
 {
 	if (m_hackInitialized)
 		return;

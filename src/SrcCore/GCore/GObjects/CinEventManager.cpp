@@ -89,7 +89,7 @@ void TCinEventTree::Event_StopPlaying(IStreamedCinematicManager* pCine) // FUNCT
 }
 struct TCinEventController
 {
-	TCinEventNode* operator()(TXMLPropertyFormatter& f, const char* name) const // FUNCTION: SHH 0x10744b10 // STUB: SHH360 0x826b6560
+	TCinEventNode* operator()(TXMLPropertyFormatter& f, const char* name) const // FUNCTION: SHH 0x10744b10 // FUNCTION: SHH360 0x826b6560
 	{
 		CIN_EVENT(LoadMesh)
 		CIN_EVENT(LinkInstance)
@@ -441,7 +441,7 @@ template void opt::Destroy<TCinMeshRenderLink*>(TCinMeshRenderLink*, TCinMeshRen
 
 // FUNCTION: SHH 0x107434b0 ??_ETCinEventTree@@UAEPAXI@Z // FUNCTION: SHH360 0x826b6030
 // FUNCTION: SHH 0x107436a0 ??_GTCinEventNode@@UAEPAXI@Z // FUNCTION: SHH360 0x826b2f98
-// FUNCTION: SHH 0x10743b30 ??$XML_Deserialize@UTCinEventTree@@@TXMLDataLoader@@SA_NPBDAAUTCinEventTree@@ABUTFileName@@_N@Z // Needs the original template body or its instantiating caller. // STUB: SHH360 0x826b7b40
+// FUNCTION: SHH 0x10743b30 ??$XML_Deserialize@UTCinEventTree@@@TXMLDataLoader@@SA_NPBDAAUTCinEventTree@@ABUTFileName@@_N@Z // Needs the original template body or its instantiating caller. // FUNCTION: SHH360 0x826b7b40
 // FUNCTION: SHH 0x10745cb0 ??_ETCinEvent_LoadMesh@@UAEPAXI@Z // FUNCTION: SHH360 0x826b6d48
 // FUNCTION: SHH 0x10745cf0 ??1TCinEventNode@@UAE@XZ // FUNCTION: SHH360 0x826b2d30
 // FUNCTION: SHH 0x10746060 ??_ETCinEvent_LoadFX@@UAEPAXI@Z // FUNCTION: SHH360 0x826b3808

@@ -107,6 +107,7 @@ void TCommandManager::Update(float elapsed) // FUNCTION: SHH 0x10108c80 // STUB:
 	unsigned int frames = IEngine()->Input()->GetInput(&m_rgFrames);
 	ASSERT(frames != 0);
 	UpdateCommands(elapsed);
+#ifndef _XBOX
 	if (IStandard->base.pIF->pStaticParams->totallySweetHack_CamX) {
 		TCommandState& rCamX = const_cast<TCommandState&>(GetCommandState(1, 0x13, false, 0));
 		const TCommandState& rCamLeft = GetCommandState(1, 0x59, false, 0);
@@ -131,6 +132,7 @@ void TCommandManager::Update(float elapsed) // FUNCTION: SHH 0x10108c80 // STUB:
 		float fScale = MathMax(fabsf(rCamX.m_Info.m_value), fabsf(rY.m_Info.m_value)) / MSqrt(rCamX.m_Info.m_value * rCamX.m_Info.m_value + rY.m_Info.m_value * rY.m_Info.m_value);
 		rCamX.m_Info.m_value *= fScale; rY.m_Info.m_value *= fScale;
 	}
+#endif
 }
 void TCommandManager::UpdateCommands(float elapsed) // FUNCTION: SHH 0x10109060 // STUB: SHH360 0x8225c6a0
 {
@@ -254,6 +256,7 @@ void TCommandManager::UpdateBufferedCommands(float elapsed) // FUNCTION: SHH 0x1
 			TCommandStateContainer& CommandMap = pStream->m_CommandBindsIndex[ulCommand];
 			TCommandFrame& CommandFrame = CommandMap.m_CommandFrame[m_ulFrame];
 			TCommandState& CommandStateBuffered = CommandFrame.m_CommandState;
+#ifndef _XBOX
 			if (ulStream == 1 && ulCommand == 0x13 && !pCamXState)
 			{
 				pCamXState = &CommandStateBuffered;
@@ -264,6 +267,7 @@ void TCommandManager::UpdateBufferedCommands(float elapsed) // FUNCTION: SHH 0x1
 				pYState = &CommandStateBuffered;
 				if (IStandard->base.pIF->pStaticParams->totallySweetHack_CamY) { CommandStateBuffered.Clear(); continue; }
 			}
+#endif
 			for (int j = 0; j < TCommandStateContainer::MAX_BINDINGS; ++j)
 			{
 				unsigned char CommandBindIndex = CommandMap.m_CommandStateIndex[j];
@@ -273,6 +277,7 @@ void TCommandManager::UpdateBufferedCommands(float elapsed) // FUNCTION: SHH 0x1
 				CommandStateBuffered = BindCommandState;
 				if (BindCommandState.m_Info.m_device < INPUT_DEVICE_COUNT) break;
 			}
+#ifndef _XBOX
 			if (ulStream == 1)
 			{
 				if (IStandard->base.pIF->pStaticParams->totallySweetHack_CamX)
@@ -312,6 +317,7 @@ void TCommandManager::UpdateBufferedCommands(float elapsed) // FUNCTION: SHH 0x1
 					}
 				}
 			}
+#endif
 			if (pStream->m_buttonIgnore[ulCommand] && !CommandStateBuffered.m_Info.m_on)
 				pStream->m_buttonIgnore[ulCommand] = false;
 		}

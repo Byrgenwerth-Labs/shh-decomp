@@ -182,7 +182,7 @@ void IMesh::Event_Delete() // FUNCTION: SHH 0x1041a3a0 // FUNCTION: SHH360 0x824
 	IObject::Event_Delete();
 }
 
-void IMesh::Object_Remove() // FUNCTION: SHH 0x1041a3e0 // STUB: SHH360 0x8248dbd0
+void IMesh::Object_Remove() // FUNCTION: SHH 0x1041a3e0 // FUNCTION: SHH360 0x8248dbd0
 {
 	if (IStandard->base.pIF->pStreamMgr)
 	{
@@ -643,7 +643,7 @@ void IMesh::SlayEd_Init() // FUNCTION: SHH 0x1041ab50
 	}
 }
 
-void IMesh::PreCache() // FUNCTION: SHH 0x1041ac90 // STUB: SHH360 0x82488ae8
+void IMesh::PreCache() // FUNCTION: SHH 0x1041ac90 // FUNCTION: SHH360 0x82488ae8
 {
 	IStandard->base.pIF->pRes->PreCache(mesh.m_file.GetFile(REMOVE_EXT), RESOURCETYPE_MODEL, 0);
 
@@ -911,7 +911,7 @@ bool IMeshVariationManager::Init() // FUNCTION: SHH 0x1041f120 // FUNCTION: SHH3
 	return IObject::Init();
 }
 
-void IMeshVariationManager::PreCache() // FUNCTION: SHH 0x1041f160 // STUB: SHH360 0x8248d5e8
+void IMeshVariationManager::PreCache() // FUNCTION: SHH 0x1041f160 // FUNCTION: SHH360 0x8248d5e8
 {
 	TFileName finalFile("gameinfo\\FinalMeshVariation.xmb", LOWERCASE);
 	if (IStandard->base.pIF->pStaticParams && IStandard->base.pIF->pStaticParams->enableBinaryXML && IStandard->base.pIF->pRes->QueryResourceExists(finalFile, RESOURCETYPE_BINARY_XML))
@@ -1297,7 +1297,7 @@ void IMesh::Tick(const TGTickParams& params) // FUNCTION: SHH 0x1041d5e0 // FUNC
 		m_pMesh->Render_Debug();
 }
 
-bool IMeshVariationManager::InitXML() // FUNCTION: SHH 0x1041f340 // STUB: SHH360 0x82493680
+bool IMeshVariationManager::InitXML() // FUNCTION: SHH 0x1041f340 // FUNCTION: SHH360 0x82493680
 {
 	m_bInited = true;
 	bool bCreate = false;
@@ -1675,7 +1675,7 @@ template void TXMLPropertyFormatter::XML_ElementList<IMeshVariationManager::TXML
 template bool TXMLPropertyArchiveHandler::XML_DeserializeText<IMeshVariationManager::TXML>(char const*, IMeshVariationManager::TXML&, TTextReader&, TSaxParserInterface*);
 // FUNCTION: SHH 0x10428b80 ??$Deserialize@UTXML@IMeshVariationManager@@@TXMLPropertyFormatter@@AAEXPBDAAUTXML@IMeshVariationManager@@PBUTXMLPropNodeLink@@@Z // FUNCTION: SHH360 0x82492460
 template void TXMLPropertyFormatter::Deserialize<IMeshVariationManager::TXML>(char const*, IMeshVariationManager::TXML&, TXMLPropNodeLink const*);
-// FUNCTION: SHH 0x104230b0 ??$XML_Deserialize@UTXML@IMeshVariationManager@@@TXMLDataLoader@@SA_NPBDAAUTXML@IMeshVariationManager@@ABUTFileName@@_N@Z // STUB: SHH360 0x82492ea8
+// FUNCTION: SHH 0x104230b0 ??$XML_Deserialize@UTXML@IMeshVariationManager@@@TXMLDataLoader@@SA_NPBDAAUTXML@IMeshVariationManager@@ABUTFileName@@_N@Z // FUNCTION: SHH360 0x82492ea8
 template bool TXMLDataLoader::XML_Deserialize<IMeshVariationManager::TXML>(const char*, IMeshVariationManager::TXML&, const TFileName&, bool);
 // FUNCTION: SHH 0x10424c80 ??$XML_DeserializeDelegate@UTXML@IMeshVariationManager@@@TXMLDataLoader@@SA_NPBDAAUTXML@IMeshVariationManager@@ABUTFileName@@IP6APAXAAUTArchive@@H2PAX@Z@Z // STUB: SHH360 0x82489870
 template bool TXMLDataLoader::XML_DeserializeDelegate<IMeshVariationManager::TXML>(const char*, IMeshVariationManager::TXML&, const TFileName&, unsigned int, void* (*)(TArchive&, int, const TFileName&, void*));

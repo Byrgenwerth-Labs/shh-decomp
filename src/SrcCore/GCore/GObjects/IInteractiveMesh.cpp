@@ -60,7 +60,7 @@ INSTANCE_IMPLEMENT(IInteractiveMeshTrigger, IEntity) // FUNCTION: SHH 0x10383b20
 #include "../../../Slayer/StdGlobal/StdGlobalParticleEvents.h"
 #include "TWeaponManager.h"
 #include "../../../Slayer/StdGlobal/StdGlobalParams.h"
-void GetCharacterClasses(TArray<EAICharClass>& dCharacterClass, TArray<TString>& dCharacterClassNames) // FUNCTION: SHH 0x10383ba0 // STUB: SHH360 0x8243ed10
+void GetCharacterClasses(TArray<EAICharClass>& dCharacterClass, TArray<TString>& dCharacterClassNames) // FUNCTION: SHH 0x10383ba0 // FUNCTION: SHH360 0x8243ed10
 {
 	int nCharClasses = TGCoreInterface::GetGCoreInterface()->AI_GetNumberOfCharacterClasses();
 	TString* it;
@@ -3050,7 +3050,7 @@ void TInteractiveMeshGroup::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION:
 
 
 
-void TInteractiveMeshGroup::PreCache() // FUNCTION: SHH 0x10393c10 // STUB: SHH360 0x82426d40
+void TInteractiveMeshGroup::PreCache() // FUNCTION: SHH 0x10393c10 // FUNCTION: SHH360 0x82426d40
 {
 	if (m_bPreCached)
 		return;
@@ -3114,7 +3114,7 @@ void TInteractiveMeshXML::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: S
 
 #include "StdFile.h"
 #include "XMLDataLoader.hpp"
-TInteractiveMeshManager::TInteractiveMeshManager() : m_pGuiManager(0), m_pIndexText(0), m_textTimer(-1.0f), m_delayText(-1.0f) // FUNCTION: SHH 0x10393f20 (inline-budget flip on 3rd TErrorString ctor and 2nd TArray<TFileName> ctor) // STUB: SHH360 0x8246d0f8
+TInteractiveMeshManager::TInteractiveMeshManager() : m_pGuiManager(0), m_pIndexText(0), m_textTimer(-1.0f), m_delayText(-1.0f) // FUNCTION: SHH 0x10393f20 (inline-budget flip on 3rd TErrorString ctor and 2nd TArray<TFileName> ctor) // FUNCTION: SHH360 0x8246d0f8
 {
 	bool bForceGen = false;
 	TFileName PathFilename("gameinfo\\interactivemesh\\*.*");
@@ -3695,7 +3695,7 @@ void AddBinds(TInteractiveMeshScriptBindsXML& BindXML, TIDString& idsSequence, T
 
 
 
-void TInteractiveMeshManager::GenerateScriptBindInfoFile() // FUNCTION: SHH 0x10396110 // STUB: SHH360 0x824513e8
+void TInteractiveMeshManager::GenerateScriptBindInfoFile() // FUNCTION: SHH 0x10396110 // FUNCTION: SHH360 0x824513e8
 {
 
 
@@ -13737,9 +13737,9 @@ template void TXMLPropertyFormatter::Serialize<TInteractiveMeshScriptBindsXML>(c
 template bool TXMLPropertyArchiveHandler::XML_DeserializeText<TInteractiveMeshXML>(char const*, TInteractiveMeshXML&, TTextReader&, TSaxParserInterface*);
 // FUNCTION: SHH 0x10414d50 ??$Deserialize@UTInteractiveMeshXML@@@TXMLPropertyFormatter@@AAEXPBDAAUTInteractiveMeshXML@@PBUTXMLPropNodeLink@@@Z // FUNCTION: SHH360 0x8246bed8
 template void TXMLPropertyFormatter::Deserialize<TInteractiveMeshXML>(char const*, TInteractiveMeshXML&, TXMLPropNodeLink const*);
-// FUNCTION: SHH 0x103e2890 ??$XML_Deserialize@UTInteractiveMeshXML@@@TXMLDataLoader@@SA_NPBDAAUTInteractiveMeshXML@@ABUTFileName@@_N@Z // STUB: SHH360 0x8246c920
+// FUNCTION: SHH 0x103e2890 ??$XML_Deserialize@UTInteractiveMeshXML@@@TXMLDataLoader@@SA_NPBDAAUTInteractiveMeshXML@@ABUTFileName@@_N@Z // FUNCTION: SHH360 0x8246c920
 template bool TXMLDataLoader::XML_Deserialize<TInteractiveMeshXML>(const char*, TInteractiveMeshXML&, const TFileName&, bool);
-// FUNCTION: SHH 0x103e4790 ??$XML_Deserialize@UTMeshAttachmentInfo@@@TXMLDataLoader@@SA_NPBDAAUTMeshAttachmentInfo@@ABUTFileName@@_N@Z // STUB: SHH360 0x82443b10
+// FUNCTION: SHH 0x103e4790 ??$XML_Deserialize@UTMeshAttachmentInfo@@@TXMLDataLoader@@SA_NPBDAAUTMeshAttachmentInfo@@ABUTFileName@@_N@Z // FUNCTION: SHH360 0x82443b10
 template bool TXMLDataLoader::XML_Deserialize<TMeshAttachmentInfo>(const char*, TMeshAttachmentInfo&, const TFileName&, bool);
 // FUNCTION: SHH 0x103f0af0 ??$XML_DeserializeDelegate@UTInteractiveMeshXML@@@TXMLDataLoader@@SA_NPBDAAUTInteractiveMeshXML@@ABUTFileName@@IP6APAXAAUTArchive@@H2PAX@Z@Z // STUB: SHH360 0x8242a3d8
 template bool TXMLDataLoader::XML_DeserializeDelegate<TInteractiveMeshXML>(const char*, TInteractiveMeshXML&, const TFileName&, unsigned int, void* (*)(TArchive&, int, const TFileName&, void*));

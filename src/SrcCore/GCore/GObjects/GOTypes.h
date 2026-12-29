@@ -86,7 +86,7 @@ struct TNetworkInfo
 		isImportant = _isImportant;
 		fTimeSinceEvent = _fTimeSinceEvent;
 	}
-	TNetworkInfo(const TNetworkInfo& copy) // FUNCTION: SHH 0x101a3900 // STUB: SHH360 0x82297bc8
+	TNetworkInfo(const TNetworkInfo& copy) // FUNCTION: SHH 0x101a3900 // FUNCTION: SHH360 0x82297bc8
 	{
 		playerId = copy.playerId;
 		msg = copy.msg;

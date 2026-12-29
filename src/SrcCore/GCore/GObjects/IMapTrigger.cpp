@@ -116,7 +116,7 @@ void IMapTrigger::SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList) // FUNC
 
 
 
-void IMapTrigger::Trigger() // FUNCTION: SHH 0x104d9d70 // STUB: SHH360 0x82508c08
+void IMapTrigger::Trigger() // FUNCTION: SHH 0x104d9d70 // FUNCTION: SHH360 0x82508c08
 {
 
 
@@ -165,7 +165,7 @@ inline int L_HexCharToNumber(char ch) // FUNCTION: SHH 0x104da780 // FUNCTION: S
 		return ch - 'A' + 10;
 	return 0;
 }
-void IMapTrigger::TickFade(float fPercent) // FUNCTION: SHH 0x104d9e80 // STUB: SHH360 0x82509248
+void IMapTrigger::TickFade(float fPercent) // FUNCTION: SHH 0x104d9e80 // FUNCTION: SHH360 0x82509248
 {
 
 	TRGBA color(fPercent, 0.0f, 0.0f, 0.0f);
@@ -226,7 +226,7 @@ void IMapTrigger::Tick(const TGTickParams& params) // FUNCTION: SHH 0x104da050 /
 	}
 
 }
-void IMapTrigger::DoMapChange() // FUNCTION: SHH 0x104da190 // STUB: SHH360 0x82509580
+void IMapTrigger::DoMapChange() // FUNCTION: SHH 0x104da190 // FUNCTION: SHH360 0x82509580
 {
 	TString NextMapName;
 

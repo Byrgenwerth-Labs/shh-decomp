@@ -51,7 +51,7 @@ template void opt::Destroy<TSilentHillRP_Mode*>(TSilentHillRP_Mode*, TSilentHill
 template void TArray<TSilentHillRP_LocationEntry>::SetLength(int, TSilentHillRP_LocationEntry const&);
 // FUNCTION: SHH 0x10e48b20 ?SetLength@?$TArray@UTSilentHillRP_Mode@@@@QAEXHABUTSilentHillRP_Mode@@@Z // FUNCTION: SHH360 0x82b3e050
 template void TArray<TSilentHillRP_Mode>::SetLength(int, TSilentHillRP_Mode const&);
-void ISilentHillRichPresence::PreCache() // FUNCTION: SHH 0x10e443a0 // STUB: SHH360 0x82b3bc98
+void ISilentHillRichPresence::PreCache() // FUNCTION: SHH 0x10e443a0 // FUNCTION: SHH360 0x82b3bc98
 {
 	TFileName RichPresenceXMLFile("RichPresence.xml", LOWERCASE);
 	if (IStandard->base.pIF->pStaticParams && IStandard->base.pIF->pStaticParams->enableBinaryXML &&
@@ -900,6 +900,6 @@ template void TXMLPropertyFormatter::Serialize<TSilentHillRichPresenceDatabase>(
 template bool TXMLPropertyArchiveHandler::XML_DeserializeText<TSilentHillRichPresenceDatabase>(char const*, TSilentHillRichPresenceDatabase&, TTextReader&, TSaxParserInterface*);
 // FUNCTION: SHH 0x10e4a570 ??$Deserialize@UTSilentHillRichPresenceDatabase@@@TXMLPropertyFormatter@@AAEXPBDAAUTSilentHillRichPresenceDatabase@@PBUTXMLPropNodeLink@@@Z // FUNCTION: SHH360 0x82b3f798
 template void TXMLPropertyFormatter::Deserialize<TSilentHillRichPresenceDatabase>(char const*, TSilentHillRichPresenceDatabase&, TXMLPropNodeLink const*);
-// FUNCTION: SHH 0x10e45f40 ??$XML_Deserialize@UTSilentHillRichPresenceDatabase@@@TXMLDataLoader@@SA_NPBDAAUTSilentHillRichPresenceDatabase@@ABUTFileName@@_N@Z // STUB: SHH360 0x82b400e8
+// FUNCTION: SHH 0x10e45f40 ??$XML_Deserialize@UTSilentHillRichPresenceDatabase@@@TXMLDataLoader@@SA_NPBDAAUTSilentHillRichPresenceDatabase@@ABUTFileName@@_N@Z // FUNCTION: SHH360 0x82b400e8
 // FUNCTION: SHH 0x10e475e0 ??$XML_DeserializeDelegate@UTSilentHillRichPresenceDatabase@@@TXMLDataLoader@@SA_NPBDAAUTSilentHillRichPresenceDatabase@@ABUTFileName@@IP6APAXAAUTArchive@@H2PAX@Z@Z // STUB: SHH360 0x82b3c4d0
 // FUNCTION: SHH 0x10e47b40 ??$XML_SerializeBinaryOnlyIfNeeded@UTSilentHillRichPresenceDatabase@@@TXMLDataLoader@@SAXAAUTSilentHillRichPresenceDatabase@@ABUTFileName@@I@Z // STUB: SHH360 0x82b3fcf0

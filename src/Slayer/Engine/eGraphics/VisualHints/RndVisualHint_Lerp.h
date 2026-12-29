@@ -20,7 +20,7 @@ public:
 	static void* operator new(unsigned int size) { return TRndStackPool::Alloc(size, RND_MEM_ALIGN_16); }
 	static void operator delete(void* ptr) {}
 RND_HINT_PROTECTED:
-	virtual TRndVisualHint* Duplicate() // FUNCTION: SHH 0x102acba0 // STUB: SHH360 0x8238b330
+	virtual TRndVisualHint* Duplicate() // FUNCTION: SHH 0x102acba0 // FUNCTION: SHH360 0x8238b330
 	{
 		TRndVisualHint_Lerp* pHint = new TRndVisualHint_Lerp(this);
 		return pHint;

@@ -23,12 +23,14 @@ struct TStaticParams {
 	TString strLoadingScreenXmlName; /* +0x028 */
 	TString strLoadingScreenTip; /* +0x02C */
 	bool strippedGraphics; /* +0x030 */
+#ifndef _XBOX
 	bool relaunch; /* +0x031 */
 	int reloadVidResWidth; /* +0x034 */
 	int reloadVidResHeight; /* +0x038 */
 	int reloadRefresh; /* +0x03C */
 	bool reloadFullScreen; /* +0x040 */
 	bool reloadLowQualityShaders; /* +0x041 */
+#endif
 	TString globalVariables; /* +0x044 */
 	TString savedPickups; /* +0x048 */
 	TString equippedPickup; /* +0x04C */
@@ -73,6 +75,9 @@ struct TStaticParams {
 	bool measureStreamingUsage; /* +0x088 */
 	float streamingMemoryScale; /* +0x08C */
 	float streamingGlobalBudget; /* +0x090 */
+#ifdef _XBOX
+	int vidRes; /* +0x084 */
+#endif
 	bool useLetterbox; /* +0x094 */
 	bool useWidescreen; /* +0x095 */
 	bool stepVisemes; /* +0x096 */
@@ -80,6 +85,9 @@ struct TStaticParams {
 	bool disableSunlight; /* +0x098 */
 	bool disableBlendShapes; /* +0x099 */
 	int skipFirstTextureMIP; /* +0x09C */
+#ifdef _XBOX
+	int autoDownResTextures; /* +0x094 */
+#endif
 	bool convertTriStripsIntoTriLists; /* +0x0A0 */
 	int highResolutionScreenshotScale; /* +0x0A4 */
 	bool disableVSync; /* +0x0A8 */
@@ -121,7 +129,9 @@ struct TStaticParams {
 	bool disableNPC; /* +0x128 */
 	bool cutScene; /* +0x129 */
 	bool minimizeWarnings; /* +0x12A */
+#ifndef _XBOX
 	bool ignoreAborts; /* +0x12B */
+#endif
 	bool warnCategories[11]; /* +0x12C */
 	bool logLoad; /* +0x137 */
 	bool logClassUsage; /* +0x138 */
@@ -142,10 +152,14 @@ struct TStaticParams {
 	bool logXML; /* +0x150, the "logmemorystats" constant */
 	bool logMaterialDescriptors; /* +0x151 */
 	bool preserveLogFile; /* +0x152 */
+#ifndef _XBOX
 	bool GoToLauncherOnCrash; /* +0x153 */
+#endif
 	bool noControl; /* +0x154 */
 	bool cinematicCaptureMode; /* +0x155 */
+#ifndef _XBOX
 	bool ExitAfterLoad; /* +0x156 */
+#endif
 	float cinematicCaptureFrameTime; /* +0x158 */
 	int cinematicCaptureScreenHeight; /* +0x15C */
 	int nextmap; /* +0x160 */
@@ -200,11 +214,13 @@ struct TStaticParams {
 	bool bDisablePrecache; /* +0x208 */
 	TString strLevelAudioConfig; /* +0x20C */
 	bool bEnterButtonIsX; /* +0x210 */
+#ifndef _XBOX
 	bool totallySweetHack_CamX; /* +0x211 */
 	bool totallySweetHack_CamY; /* +0x212 */
+#endif
 	TStaticParams(); // stdglobalparams.h:672
 	~TStaticParams(); // stdglobalparams.h:688
-}; // sizeof 0x214
+}; // sizeof 0x214 (X360: 0x208)
 
 struct TDebugDrawOptions {
 	float drawGrid; /* +0x000 */

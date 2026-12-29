@@ -189,7 +189,7 @@ bool IAlex::Init() // FUNCTION: SHH 0x10cc96d0 // STUB: SHH360 0x82a38a40
 	return true;
 }
 
-void IAlex::LoadCostume() // FUNCTION: SHH 0x10cc9950 // STUB: SHH360 0x82a39910
+void IAlex::LoadCostume() // FUNCTION: SHH 0x10cc9950 // FUNCTION: SHH360 0x82a39910
 {
 	if (m_sCostumeIndex == 0)
 	{
@@ -302,7 +302,7 @@ void IAlex::UpgradePickupsFromRelaunch() // FUNCTION: SHH 0x10ccce70 // FUNCTION
 		m_script->Weapon_Upgrade("rifle", "upgrade_rifle");
 }
 
-bool IAlex::PrecachePickupsFromRelaunch() // FUNCTION: SHH 0x10ccd0e0 // STUB: SHH360 0x82a3a828
+bool IAlex::PrecachePickupsFromRelaunch() // FUNCTION: SHH 0x10ccd0e0 // FUNCTION: SHH360 0x82a3a828
 {
 	if (!IEngine()->pStaticParams)
 		return false;

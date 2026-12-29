@@ -158,7 +158,7 @@ void IWoundManager::TWoundXML::TChunk::PreCache() // FUNCTION: SHH 0x102becc0 //
 	m_chunkDef.PreCache();
 }
 
-bool IWoundManager::TWoundXML::TChunk::Init() // FUNCTION: SHH 0x102becf0 // STUB: SHH360 0x8239bac0
+bool IWoundManager::TWoundXML::TChunk::Init() // FUNCTION: SHH 0x102becf0 // FUNCTION: SHH360 0x8239bac0
 {
 	if (m_bInited)
 		return true;
@@ -1182,7 +1182,7 @@ void IWoundManager::TWoundXML::Reset() // FUNCTION: SHH 0x102c3d90 // FUNCTION: 
 	m_dCharacter.Reset();
 }
 
-bool IWoundManager::TWoundXML::Load() // FUNCTION: SHH 0x102c3e50 // STUB: SHH360 0x823c75e8
+bool IWoundManager::TWoundXML::Load() // FUNCTION: SHH 0x102c3e50 // FUNCTION: SHH360 0x823c75e8
 {
 	m_bLoaded = true;
 	bool bForceGen = false;
@@ -3523,7 +3523,7 @@ IWoundManager::~IWoundManager() // FUNCTION: SHH 0x102d3f40 // FUNCTION: SHH360 
 	s_pTmpCam = 0;
 }
 
-void IWoundManager::PreCache() // FUNCTION: SHH 0x102d4010 // STUB: SHH360 0x823adae0
+void IWoundManager::PreCache() // FUNCTION: SHH 0x102d4010 // FUNCTION: SHH360 0x823adae0
 {
 	TFileName finalFile("gameinfo\\FinalWounds.xmb", LOWERCASE);
 	if (IStandard->base.pIF->pStaticParams && IStandard->base.pIF->pStaticParams->enableBinaryXML &&
@@ -5537,7 +5537,7 @@ template void TXMLPropertyFormatter::Serialize<IWoundManager::TWoundXML>(char co
 template bool TXMLPropertyArchiveHandler::XML_DeserializeText<IWoundManager::TWoundXML>(char const*, IWoundManager::TWoundXML&, TTextReader&, TSaxParserInterface*);
 // FUNCTION: SHH 0x10306690 ??$Deserialize@UTWoundXML@IWoundManager@@@TXMLPropertyFormatter@@AAEXPBDAAUTWoundXML@IWoundManager@@PBUTXMLPropNodeLink@@@Z // FUNCTION: SHH360 0x823c63c8
 template void TXMLPropertyFormatter::Deserialize<IWoundManager::TWoundXML>(char const*, IWoundManager::TWoundXML&, TXMLPropNodeLink const*);
-// FUNCTION: SHH 0x102e9d20 ??$XML_Deserialize@UTWoundXML@IWoundManager@@@TXMLDataLoader@@SA_NPBDAAUTWoundXML@IWoundManager@@ABUTFileName@@_N@Z // STUB: SHH360 0x823c6e10
+// FUNCTION: SHH 0x102e9d20 ??$XML_Deserialize@UTWoundXML@IWoundManager@@@TXMLDataLoader@@SA_NPBDAAUTWoundXML@IWoundManager@@ABUTFileName@@_N@Z // FUNCTION: SHH360 0x823c6e10
 template bool TXMLDataLoader::XML_Deserialize<IWoundManager::TWoundXML>(const char*, IWoundManager::TWoundXML&, const TFileName&, bool);
 // FUNCTION: SHH 0x102f2940 ??$XML_DeserializeDelegate@UTWoundXML@IWoundManager@@@TXMLDataLoader@@SA_NPBDAAUTWoundXML@IWoundManager@@ABUTFileName@@IP6APAXAAUTArchive@@H2PAX@Z@Z // STUB: SHH360 0x8239dfa8
 template bool TXMLDataLoader::XML_DeserializeDelegate<IWoundManager::TWoundXML>(const char*, IWoundManager::TWoundXML&, const TFileName&, unsigned int, void* (*)(TArchive&, int, const TFileName&, void*));

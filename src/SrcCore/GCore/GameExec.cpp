@@ -359,16 +359,16 @@ bool L_PositionOrientationUp(float* pPosition, float* pOrientation, float* pUp, 
 
 
 // L_HoldingControl
-bool L_HoldingControl() // FUNCTION: SHH 0x101bda50 // STUB: SHH360 0x822e2e18
+bool L_HoldingControl() // FUNCTION: SHH 0x101bda50 // FUNCTION: SHH360 0x822e2e18
 {
 	return !IStandard->base.pIF->pStaticParams->noControl && (IEngine()->Input()->DebugKeyState(DIK_LCONTROL) || IEngine()->Input()->DebugKeyState(DIK_RCONTROL));
 }
-bool L_HoldingShift() // FUNCTION: SHH 0x101bdb60 // STUB: SHH360 0x822e2e98
+bool L_HoldingShift() // FUNCTION: SHH 0x101bdb60 // FUNCTION: SHH360 0x822e2e98
 {
 	return !IStandard->base.pIF->pStaticParams->noControl && (IEngine()->Input()->DebugKeyState(DIK_LSHIFT) || IEngine()->Input()->DebugKeyState(DIK_RSHIFT));
 }
 // L_HoldingAlt
-bool L_HoldingAlt() // FUNCTION: SHH 0x101bdc60 // STUB: SHH360 0x822e2f18
+bool L_HoldingAlt() // FUNCTION: SHH 0x101bdc60 // FUNCTION: SHH360 0x822e2f18
 {
 	return !IStandard->base.pIF->pStaticParams->noControl && (IEngine()->Input()->DebugKeyState(DIK_LMENU) || IEngine()->Input()->DebugKeyState(DIK_RMENU));
 }
@@ -728,7 +728,7 @@ void TGame::SetGameState(TGAMESTATE newState) // FUNCTION: SHH 0x101bec20 // FUN
 	m_eGameState = newState;
 }
 
-void TGameManager::LogTimer() // FUNCTION: SHH 0x101bec40 // STUB: SHH360 0x822da7a8
+void TGameManager::LogTimer() // FUNCTION: SHH 0x101bec40 // FUNCTION: SHH360 0x822da7a8
 {
 	if (IStandard->base.pIF->pStaticParams->logLoad)
 	{
@@ -868,7 +868,7 @@ void TGame::PreCacheSpecialFX() // FUNCTION: SHH 0x101befe0 // FUNCTION: SHH360 
 	static_cast<TXMLSpecialFXManager*>(TXMLSpecialFXManager::GetSingleton())->EndPreCache();
 }
 
-bool TGame::IncludePreCacheStep() // FUNCTION: SHH 0x101bf2d0 // STUB: SHH360 0x822da910
+bool TGame::IncludePreCacheStep() // FUNCTION: SHH 0x101bf2d0 // FUNCTION: SHH360 0x822da910
 {
 
 	if (IStandard->base.pIF->pStaticParams && IStandard->base.pIF->pStaticParams->bDisablePrecache)
@@ -1382,7 +1382,7 @@ void TGame::Map_QueueChange(const char* szName) // FUNCTION: SHH 0x101c0170 // S
 	}
 }
 
-bool TGame::ReloadMap(TString& outputMessage, bool log) // FUNCTION: SHH 0x101c0250 // STUB: SHH360 0x822f8a30
+bool TGame::ReloadMap(TString& outputMessage, bool log) // FUNCTION: SHH 0x101c0250 // FUNCTION: SHH360 0x822f8a30
 {
 
 
@@ -4409,7 +4409,7 @@ bool TGame::PreCacheGlobalBegin() // FUNCTION: SHH 0x101cdaf0 // FUNCTION: SHH36
 	return true;
 }
 // TGame::PreCacheGlobalEnd
-bool TGame::PreCacheGlobalEnd() // FUNCTION: SHH 0x101cdb10 // STUB: SHH360 0x822db760
+bool TGame::PreCacheGlobalEnd() // FUNCTION: SHH 0x101cdb10 // FUNCTION: SHH360 0x822db760
 {
 	IStandard->base.pIF->pRes->EndGlobalPreCachePhase();
 
@@ -4809,8 +4809,10 @@ bool TGame::DoMapLoad(const char* szMapName, TString* pOutputMessage, bool bLog)
 	{
 		TGameLoadLog::Message("Loading Level Resources...", false, true);
 		IStandard->base.pIF->pRes->DonePreCaching();
+#ifndef _XBOX
 		if (IStandard->base.pIF->pStaticParams->ExitAfterLoad)
 			exit(0);
+#endif
 	}
 
 
@@ -5106,6 +5108,7 @@ bool TGame::DoMapLoad(const char* szMapName, TString* pOutputMessage, bool bLog)
 	TGameLoadLog::Message("First Frame...", false, true, TRGB(0.2f, 0.2f, 1.0f));
 	TGameLoadLog::Clear();
 	TGameLoadLog::SetEnabled(false);
+#ifndef _XBOX
 	if (IStandard->base.pIF->pStaticParams->relaunch)
 	{
 		IStandard->base.pIF->pDynamicParams->ScreenResWidth = IStandard->base.pIF->pStaticParams->reloadVidResWidth;
@@ -5114,6 +5117,7 @@ bool TGame::DoMapLoad(const char* szMapName, TString* pOutputMessage, bool bLog)
 		IStandard->base.pIF->pDynamicParams->LowQualityShaders = IStandard->base.pIF->pStaticParams->reloadLowQualityShaders;
 		IStandard->base.pIF->lpConsole->SaveVariables();
 	}
+#endif
 	float fElapsed = 0.017f; // never read: the X360 _d build also stores it and passes the literal (R36)
 	Render(false, false, 0.017f);
 
@@ -6332,9 +6336,9 @@ template bool TXMLPropertyArchiveHandler::XML_DeserializeText<TSpecialFXXMLPreCa
 // FUNCTION: SHH 0x115bde70 ??__FsgSingleton@?1??GetSingleton@TScriptBindSystem@@SAPAU1@XZ@YAXXZ // FUNCTION: SHH360 0x832dddc8
 // FUNCTION: SHH 0x101ddf50 ?DisableAllActiveLists@TRndScene@@SAXXZ // FUNCTION: SHH360 0x822debc8
 // FUNCTION: SHH 0x101ddfa0 ?RestoreAllActiveLists@TRndScene@@SAXXZ // FUNCTION: SHH360 0x822dec88
-// FUNCTION: SHH 0x101e4ca0 ??$XML_Deserialize@UTSpecialFXXMLPreCacher@@@TXMLDataLoader@@SA_NPBDAAUTSpecialFXXMLPreCacher@@ABUTFileName@@_N@Z // STUB: SHH360 0x822fa950
-// FUNCTION: SHH 0x101e67c0 ??$XML_DeserializeFromResource@UTMeshAttachmentInfo@@@TXMLDataLoader@@SA_NPBDAAUTMeshAttachmentInfo@@AAUTArchive@@HABUTFileName@@I_N@Z // STUB: SHH360 0x822f29c0
-// FUNCTION: SHH 0x101e7020 ??$XML_DeserializeFromResource@UTMeshCapsuleInfo@@@TXMLDataLoader@@SA_NPBDAAUTMeshCapsuleInfo@@AAUTArchive@@HABUTFileName@@I_N@Z // STUB: SHH360 0x822f2e90
+// FUNCTION: SHH 0x101e4ca0 ??$XML_Deserialize@UTSpecialFXXMLPreCacher@@@TXMLDataLoader@@SA_NPBDAAUTSpecialFXXMLPreCacher@@ABUTFileName@@_N@Z // FUNCTION: SHH360 0x822fa950
+// FUNCTION: SHH 0x101e67c0 ??$XML_DeserializeFromResource@UTMeshAttachmentInfo@@@TXMLDataLoader@@SA_NPBDAAUTMeshAttachmentInfo@@AAUTArchive@@HABUTFileName@@I_N@Z // FUNCTION: SHH360 0x822f29c0
+// FUNCTION: SHH 0x101e7020 ??$XML_DeserializeFromResource@UTMeshCapsuleInfo@@@TXMLDataLoader@@SA_NPBDAAUTMeshCapsuleInfo@@AAUTArchive@@HABUTFileName@@I_N@Z // FUNCTION: SHH360 0x822f2e90
 // FUNCTION: SHH 0x101e7a30 ??$XML_DeserializeDelegate@UTSpecialFXXMLPreCacher@@@TXMLDataLoader@@SA_NPBDAAUTSpecialFXXMLPreCacher@@ABUTFileName@@IP6APAXAAUTArchive@@H2PAX@Z@Z // STUB: SHH360 0x822de378
 // FUNCTION: SHH 0x101e7f50 ??$XML_SerializeBinaryOnlyIfNeeded@UTSpecialFXXMLPreCacher@@@TXMLDataLoader@@SAXAAUTSpecialFXXMLPreCacher@@ABUTFileName@@I@Z // STUB: SHH360 0x822fa558
 // FUNCTION: SHH 0x101e89d0 ??$XML_SerializeBinaryOnlyIfNeeded@UTMeshAttachmentInfo@@@TXMLDataLoader@@SAXAAUTMeshAttachmentInfo@@ABUTFileName@@I@Z // STUB: SHH360 0x822f0638

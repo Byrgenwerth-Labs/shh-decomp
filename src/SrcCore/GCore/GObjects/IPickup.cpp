@@ -429,7 +429,7 @@ bool IPickup::Sleep_AttemptToSleep() // FUNCTION: SHH 0x1042d5d0 // FUNCTION: SH
 }
 
 
-bool IPickup::Init() // FUNCTION: SHH 0x1042d630 // STUB: SHH360 0x8249b438
+bool IPickup::Init() // FUNCTION: SHH 0x1042d630 // FUNCTION: SHH360 0x8249b438
 {
 	Mem_PushCategory("Pickup", MEMORYGROUP_PROGRAMMING);
 
@@ -1176,7 +1176,7 @@ void IPickup::SpecialTickCases() // FUNCTION: SHH 0x1042fbd0 // FUNCTION: SHH360
 
 
 
-void IPickup::BeDropped() // FUNCTION: SHH 0x1042fbe0 // STUB: SHH360 0x82499980
+void IPickup::BeDropped() // FUNCTION: SHH 0x1042fbe0 // FUNCTION: SHH360 0x82499980
 {
 	if (Disabled())
 		return;
@@ -2186,7 +2186,7 @@ void IPickup::Event_LoseParent(const TEventParams_LoseParent& params) // FUNCTIO
 
 
 
-void IPickup::Event_Delete() // FUNCTION: SHH 0x10431c10 // STUB: SHH360 0x82499df8
+void IPickup::Event_Delete() // FUNCTION: SHH 0x10431c10 // FUNCTION: SHH360 0x82499df8
 {
 
 	m_bPlayerCannotDrop = false;

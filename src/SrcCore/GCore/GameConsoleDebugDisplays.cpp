@@ -11724,7 +11724,7 @@ template TAIPathNode const& TArray<TAIPathNode>::At(int) const;
 // FUNCTION: SHH360 0x82297dc0 ??0TRndGammaRampEntry@TRndGammaRamp@@QAA@XZ
 // FUNCTION: SHH360 0x82297e48 ?GetGeneratedFromGamma@TRndGammaRamp@@QBAMXZ
 // FUNCTION: SHH360 0x82297e50 ?GetGammaAdjustment@TRndDeviceManager@@SAMXZ
-// STUB: SHH360 0x82297e60 ?GetStream@TRndImmGeometry@@QAAAAUTRndImmStream@@W4eIMMStream@@@Z
+// FUNCTION: SHH360 0x82297e60 ?GetStream@TRndImmGeometry@@QAAAAUTRndImmStream@@W4eIMMStream@@@Z
 // FUNCTION: SHH360 0x82297e80 ?SetMaterial@TRndImmGeometry@@QAA_NPAUTRndTexture@@IW4TRndFinalBlendType@@W4TRndAlphaTestType@@M@Z
 // FUNCTION: SHH360 0x82297ef8 ?SetMaterial@TRndImmGeometry@@QAA_NU?$TResource@UTRndMaterial@@@@@Z
 // FUNCTION: SHH360 0x82298268 ?DebugText@TRndFont@@SAXMMPBDUTColor@@M@Z

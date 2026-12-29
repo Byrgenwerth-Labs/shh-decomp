@@ -64,7 +64,7 @@ void TWeaponManager::DeleteInstance() // FUNCTION: SHH 0x1044f000 // FUNCTION: S
 	}
 }
 
-void TWeaponManager::PreCache() // FUNCTION: SHH 0x1044f060 // STUB: SHH360 0x824b34a0
+void TWeaponManager::PreCache() // FUNCTION: SHH 0x1044f060 // FUNCTION: SHH360 0x824b34a0
 {
 	TFileName XMLFile("gameinfo\\weapons\\_PickupLoadRules.xml", LOWERCASE);
 
@@ -144,7 +144,7 @@ bool TWeaponManager::Init() // FUNCTION: SHH 0x1044f220 // FUNCTION: SHH360 0x82
 }
 
 
-int TWeaponManager::AddWeapon(const char* weaponName, int atIndex) // FUNCTION: SHH 0x1044f390 // STUB: SHH360 0x824b0a38
+int TWeaponManager::AddWeapon(const char* weaponName, int atIndex) // FUNCTION: SHH 0x1044f390 // FUNCTION: SHH360 0x824b0a38
 {
 	TFileName PickUpLoadRules;
 	if (IStandard->base.pIF->pStaticParams && IStandard->base.pIF->pStaticParams->enableBinaryXML && IStandard->base.pIF->pRes->QueryPath("_pickuploadrules", RESOURCETYPE_BINARY_XML, PickUpLoadRules))
@@ -715,7 +715,7 @@ template bool TXMLPropertyArchiveHandler::XML_DeserializeText<TPickupLoadRules>(
 // FUNCTION: SHH 0x104560b0 ??$Deserialize@UTPickupLoadRules@@@TXMLPropertyFormatter@@AAEXPBDAAUTPickupLoadRules@@PBUTXMLPropNodeLink@@@Z // FUNCTION: SHH360 0x824b2150
 template void TXMLPropertyFormatter::Deserialize<TPickupLoadRules>(char const*, TPickupLoadRules&, TXMLPropNodeLink const*);
 // FUNCTION: SHH 0x10451500 ??1TPickupLoadRules@@QAE@XZ // FUNCTION: SHH360 0x824b0908
-// FUNCTION: SHH 0x10451fa0 ??$XML_Deserialize@UTPickupLoadRules@@@TXMLDataLoader@@SA_NPBDAAUTPickupLoadRules@@ABUTFileName@@_N@Z // STUB: SHH360 0x824b2aa0
+// FUNCTION: SHH 0x10451fa0 ??$XML_Deserialize@UTPickupLoadRules@@@TXMLDataLoader@@SA_NPBDAAUTPickupLoadRules@@ABUTFileName@@_N@Z // FUNCTION: SHH360 0x824b2aa0
 // FUNCTION: SHH 0x10453860 ??$XML_DeserializeDelegate@UTPickupLoadRules@@@TXMLDataLoader@@SA_NPBDAAUTPickupLoadRules@@ABUTFileName@@IP6APAXAAUTArchive@@H2PAX@Z@Z // STUB: SHH360 0x824aeba0
 // FUNCTION: SHH 0x10453da0 ??$XML_SerializeBinaryOnlyIfNeeded@UTPickupLoadRules@@@TXMLDataLoader@@SAXAAUTPickupLoadRules@@ABUTFileName@@I@Z // STUB: SHH360 0x824b26a8
 // FUNCTION: SHH 0x10454950 ??$MoveBackwardsOpt@PAUTWeaponInfo@@PAU1@@detail@opt@@YAXPAUTWeaponInfo@@00U?$IsPODTag@$0A@@01@@Z // FUNCTION: SHH360 0x824aef88

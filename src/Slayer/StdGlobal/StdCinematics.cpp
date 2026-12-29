@@ -107,7 +107,7 @@ void TAnimatedCinematicData::TCinematicObject::FreeAnims() // FUNCTION: SHH 0x10
 	m_dAnimationData.Reset();
 }
 
-int TAnimatedCinematicData::TCinematicObject::GetAnimSize() // FUNCTION: SHH 0x10eeb3f0 // STUB: SHH360 0x829f9eb0
+int TAnimatedCinematicData::TCinematicObject::GetAnimSize() // FUNCTION: SHH 0x10eeb3f0 // FUNCTION: SHH360 0x829f9eb0
 {
 	int fileSize = 0;
 	TFileName fullPath;

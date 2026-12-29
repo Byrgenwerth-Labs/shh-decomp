@@ -66,7 +66,7 @@ void TCinEvent_LoadMesh::Init(IStreamedCinematicManager* pCine) // FUNCTION: SHH
 
 
 
-void TCinEvent_LoadMesh::PreCache(IStreamedCinematicManager* pCine) // FUNCTION: SHH 0x10749d10 // STUB: SHH360 0x826b8660
+void TCinEvent_LoadMesh::PreCache(IStreamedCinematicManager* pCine) // FUNCTION: SHH 0x10749d10 // FUNCTION: SHH360 0x826b8660
 {
 	if (!m_className.IsEmpty())
 	{

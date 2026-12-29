@@ -30,7 +30,7 @@ static TRndWeatherManager* s_pWeatherManager;
 
 
 
-void GAMEMODULES::GameInitMapSequence(float& elapse, unsigned int& flags) // FUNCTION: SHH 0x10f6af70 // STUB: SHH360 0x829f5438
+void GAMEMODULES::GameInitMapSequence(float& elapse, unsigned int& flags) // FUNCTION: SHH 0x10f6af70 // FUNCTION: SHH360 0x829f5438
 {
 	TTextReaderParams textParams("", "'\"", " \t", "#");
 	textParams.bReturnSeparators = textParams.bReturnDelimiters = false;

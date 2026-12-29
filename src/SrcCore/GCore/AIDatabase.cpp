@@ -185,7 +185,7 @@ TAIDatabaseMgr::~TAIDatabaseMgr() // FUNCTION: SHH 0x1062b0a0 // FUNCTION: SHH36
 
 }
 
-bool TAIDatabaseMgr::LoadAIData() // FUNCTION: SHH 0x1062b370 // The shared PC static-parameter layout still places the binary XML flags at the X360 offsets. // STUB: SHH360 0x826204f0
+bool TAIDatabaseMgr::LoadAIData() // FUNCTION: SHH 0x1062b370 // The shared PC static-parameter layout still places the binary XML flags at the X360 offsets. // FUNCTION: SHH360 0x826204f0
 {
 
 	bool bDebugLock = IEngine()->Res()->IsDebugLockEnabled();
@@ -2326,27 +2326,27 @@ template void TArray<TAIDB_ConstantsRecord::TDBInterestPointType>::Add<TAIDB_Con
 // FUNCTION: SHH 0x1066ad40 ??$Add@PBUTDBAggressionLevel@TAIDB_ConstantsRecord@@@?$TArray@UTDBAggressionLevel@TAIDB_ConstantsRecord@@@@QAEXPBUTDBAggressionLevel@TAIDB_ConstantsRecord@@0@Z
 template void TArray<TAIDB_ConstantsRecord::TDBAggressionLevel>::Add<TAIDB_ConstantsRecord::TDBAggressionLevel const*>(TAIDB_ConstantsRecord::TDBAggressionLevel const*, TAIDB_ConstantsRecord::TDBAggressionLevel const*);
 
-// FUNCTION: SHH 0x10636de0 ??$DeserializeRecords@UTAIXMLActivitySetList@@@TAIDatabaseMgr@@KA_NPBD00AAUTAIXMLActivitySetList@@@Z // STUB: SHH360 0x8261ebf0
+// FUNCTION: SHH 0x10636de0 ??$DeserializeRecords@UTAIXMLActivitySetList@@@TAIDatabaseMgr@@KA_NPBD00AAUTAIXMLActivitySetList@@@Z // FUNCTION: SHH360 0x8261ebf0
 template bool TAIDatabaseMgr::DeserializeRecords<TAIXMLActivitySetList>(const char*, const char*, const char*, TAIXMLActivitySetList&);
-// FUNCTION: SHH 0x10636fb0 ??$DeserializeRecords@UTAIXMLActionSetList@@@TAIDatabaseMgr@@KA_NPBD00AAUTAIXMLActionSetList@@@Z // STUB: SHH360 0x8261ed30
+// FUNCTION: SHH 0x10636fb0 ??$DeserializeRecords@UTAIXMLActionSetList@@@TAIDatabaseMgr@@KA_NPBD00AAUTAIXMLActionSetList@@@Z // FUNCTION: SHH360 0x8261ed30
 template bool TAIDatabaseMgr::DeserializeRecords<TAIXMLActionSetList>(const char*, const char*, const char*, TAIXMLActionSetList&);
-// FUNCTION: SHH 0x10637180 ??$DeserializeRecords@UTAIXMLGoalSetList@@@TAIDatabaseMgr@@KA_NPBD00AAUTAIXMLGoalSetList@@@Z // STUB: SHH360 0x8261ee70
+// FUNCTION: SHH 0x10637180 ??$DeserializeRecords@UTAIXMLGoalSetList@@@TAIDatabaseMgr@@KA_NPBD00AAUTAIXMLGoalSetList@@@Z // FUNCTION: SHH360 0x8261ee70
 template bool TAIDatabaseMgr::DeserializeRecords<TAIXMLGoalSetList>(const char*, const char*, const char*, TAIXMLGoalSetList&);
-// FUNCTION: SHH 0x10637350 ??$DeserializeRecords@UTAIXMLActivityList@@@TAIDatabaseMgr@@KA_NPBD00AAUTAIXMLActivityList@@@Z // STUB: SHH360 0x8261ba08
+// FUNCTION: SHH 0x10637350 ??$DeserializeRecords@UTAIXMLActivityList@@@TAIDatabaseMgr@@KA_NPBD00AAUTAIXMLActivityList@@@Z // FUNCTION: SHH360 0x8261ba08
 template bool TAIDatabaseMgr::DeserializeRecords<TAIXMLActivityList>(const char*, const char*, const char*, TAIXMLActivityList&);
-// FUNCTION: SHH 0x10637520 ??$DeserializeRecords@UTAIXMLGoalList@@@TAIDatabaseMgr@@KA_NPBD00AAUTAIXMLGoalList@@@Z // STUB: SHH360 0x8261efb0
+// FUNCTION: SHH 0x10637520 ??$DeserializeRecords@UTAIXMLGoalList@@@TAIDatabaseMgr@@KA_NPBD00AAUTAIXMLGoalList@@@Z // FUNCTION: SHH360 0x8261efb0
 template bool TAIDatabaseMgr::DeserializeRecords<TAIXMLGoalList>(const char*, const char*, const char*, TAIXMLGoalList&);
-// FUNCTION: SHH 0x106376f0 ??$DeserializeRecords@UTAIDB_ConstantsRecord@@@TAIDatabaseMgr@@KA_NPBD00AAUTAIDB_ConstantsRecord@@@Z // STUB: SHH360 0x82605b40
+// FUNCTION: SHH 0x106376f0 ??$DeserializeRecords@UTAIDB_ConstantsRecord@@@TAIDatabaseMgr@@KA_NPBD00AAUTAIDB_ConstantsRecord@@@Z // FUNCTION: SHH360 0x82605b40
 template bool TAIDatabaseMgr::DeserializeRecords<TAIDB_ConstantsRecord>(const char*, const char*, const char*, TAIDB_ConstantsRecord&);
-// FUNCTION: SHH 0x106378c0 ??$DeserializeRecords@UTAIXMLActionList@@@TAIDatabaseMgr@@KA_NPBD00AAUTAIXMLActionList@@@Z // STUB: SHH360 0x8261bb48
+// FUNCTION: SHH 0x106378c0 ??$DeserializeRecords@UTAIXMLActionList@@@TAIDatabaseMgr@@KA_NPBD00AAUTAIXMLActionList@@@Z // FUNCTION: SHH360 0x8261bb48
 template bool TAIDatabaseMgr::DeserializeRecords<TAIXMLActionList>(const char*, const char*, const char*, TAIXMLActionList&);
-// FUNCTION: SHH 0x10637a90 ??$DeserializeRecords@UTAIXMLAttributeSetList@@@TAIDatabaseMgr@@KA_NPBD00AAUTAIXMLAttributeSetList@@@Z // STUB: SHH360 0x82605c80
+// FUNCTION: SHH 0x10637a90 ??$DeserializeRecords@UTAIXMLAttributeSetList@@@TAIDatabaseMgr@@KA_NPBD00AAUTAIXMLAttributeSetList@@@Z // FUNCTION: SHH360 0x82605c80
 template bool TAIDatabaseMgr::DeserializeRecords<TAIXMLAttributeSetList>(const char*, const char*, const char*, TAIXMLAttributeSetList&);
-// FUNCTION: SHH 0x10637c60 ??$DeserializeRecords@UTAIXMLStimulusList@@@TAIDatabaseMgr@@KA_NPBD00AAUTAIXMLStimulusList@@@Z // STUB: SHH360 0x8261bc88
+// FUNCTION: SHH 0x10637c60 ??$DeserializeRecords@UTAIXMLStimulusList@@@TAIDatabaseMgr@@KA_NPBD00AAUTAIXMLStimulusList@@@Z // FUNCTION: SHH360 0x8261bc88
 template bool TAIDatabaseMgr::DeserializeRecords<TAIXMLStimulusList>(const char*, const char*, const char*, TAIXMLStimulusList&);
-// FUNCTION: SHH 0x10637e30 ??$DeserializeRecords@UTAIXMLSensorList@@@TAIDatabaseMgr@@KA_NPBD00AAUTAIXMLSensorList@@@Z // STUB: SHH360 0x8261f0f0
+// FUNCTION: SHH 0x10637e30 ??$DeserializeRecords@UTAIXMLSensorList@@@TAIDatabaseMgr@@KA_NPBD00AAUTAIXMLSensorList@@@Z // FUNCTION: SHH360 0x8261f0f0
 template bool TAIDatabaseMgr::DeserializeRecords<TAIXMLSensorList>(const char*, const char*, const char*, TAIXMLSensorList&);
-// FUNCTION: SHH 0x10638000 ??$DeserializeRecords@UTAIDB_NavMeshFlagsRecord@@@TAIDatabaseMgr@@KA_NPBD00AAUTAIDB_NavMeshFlagsRecord@@@Z // STUB: SHH360 0x826183c8
+// FUNCTION: SHH 0x10638000 ??$DeserializeRecords@UTAIDB_NavMeshFlagsRecord@@@TAIDatabaseMgr@@KA_NPBD00AAUTAIDB_NavMeshFlagsRecord@@@Z // FUNCTION: SHH360 0x826183c8
 template bool TAIDatabaseMgr::DeserializeRecords<TAIDB_NavMeshFlagsRecord>(const char*, const char*, const char*, TAIDB_NavMeshFlagsRecord&);
 
 
@@ -2426,17 +2426,17 @@ template void* TXMLDataLoader::Res_DeserializeText<TAIXMLSensorList>(TArchive&, 
 template void* TXMLDataLoader::Res_DeserializeBinary<TAIDB_NavMeshFlagsRecord>(TArchive&, int, TFileName const&, void*);
 // FUNCTION: SHH 0x1064d2e0 ??$Res_DeserializeText@UTAIDB_NavMeshFlagsRecord@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // STUB: SHH360 0x82614cd0
 template void* TXMLDataLoader::Res_DeserializeText<TAIDB_NavMeshFlagsRecord>(TArchive&, int, TFileName const&, void*);
-// FUNCTION: SHH 0x1063be60 ??$XML_Deserialize@UTAIXMLActivitySetList@@@TXMLDataLoader@@SA_NPBDAAUTAIXMLActivitySetList@@ABUTFileName@@_N@Z // STUB: SHH360 0x8261bdc8
-// FUNCTION: SHH 0x1063cc20 ??$XML_Deserialize@UTAIXMLActionSetList@@@TXMLDataLoader@@SA_NPBDAAUTAIXMLActionSetList@@ABUTFileName@@_N@Z // STUB: SHH360 0x8261c5a0
-// FUNCTION: SHH 0x1063d9e0 ??$XML_Deserialize@UTAIXMLGoalSetList@@@TXMLDataLoader@@SA_NPBDAAUTAIXMLGoalSetList@@ABUTFileName@@_N@Z // STUB: SHH360 0x8261cd78
-// FUNCTION: SHH 0x1063e7a0 ??$XML_Deserialize@UTAIXMLActivityList@@@TXMLDataLoader@@SA_NPBDAAUTAIXMLActivityList@@ABUTFileName@@_N@Z // STUB: SHH360 0x82619ce0
-// FUNCTION: SHH 0x1063f560 ??$XML_Deserialize@UTAIXMLGoalList@@@TXMLDataLoader@@SA_NPBDAAUTAIXMLGoalList@@ABUTFileName@@_N@Z // STUB: SHH360 0x8261d550
-// FUNCTION: SHH 0x10640320 ??$XML_Deserialize@UTAIDB_ConstantsRecord@@@TXMLDataLoader@@SA_NPBDAAUTAIDB_ConstantsRecord@@ABUTFileName@@_N@Z // STUB: SHH360 0x82603268
-// FUNCTION: SHH 0x106410e0 ??$XML_Deserialize@UTAIXMLActionList@@@TXMLDataLoader@@SA_NPBDAAUTAIXMLActionList@@ABUTFileName@@_N@Z // STUB: SHH360 0x8261a4b8
-// FUNCTION: SHH 0x10641ea0 ??$XML_Deserialize@UTAIXMLAttributeSetList@@@TXMLDataLoader@@SA_NPBDAAUTAIXMLAttributeSetList@@ABUTFileName@@_N@Z // STUB: SHH360 0x82603a40
-// FUNCTION: SHH 0x10642c60 ??$XML_Deserialize@UTAIXMLStimulusList@@@TXMLDataLoader@@SA_NPBDAAUTAIXMLStimulusList@@ABUTFileName@@_N@Z // STUB: SHH360 0x8261ac90
-// FUNCTION: SHH 0x10643a20 ??$XML_Deserialize@UTAIXMLSensorList@@@TXMLDataLoader@@SA_NPBDAAUTAIXMLSensorList@@ABUTFileName@@_N@Z // STUB: SHH360 0x8261dd28
-// FUNCTION: SHH 0x106447e0 ??$XML_Deserialize@UTAIDB_NavMeshFlagsRecord@@@TXMLDataLoader@@SA_NPBDAAUTAIDB_NavMeshFlagsRecord@@ABUTFileName@@_N@Z // STUB: SHH360 0x826160a0
+// FUNCTION: SHH 0x1063be60 ??$XML_Deserialize@UTAIXMLActivitySetList@@@TXMLDataLoader@@SA_NPBDAAUTAIXMLActivitySetList@@ABUTFileName@@_N@Z // FUNCTION: SHH360 0x8261bdc8
+// FUNCTION: SHH 0x1063cc20 ??$XML_Deserialize@UTAIXMLActionSetList@@@TXMLDataLoader@@SA_NPBDAAUTAIXMLActionSetList@@ABUTFileName@@_N@Z // FUNCTION: SHH360 0x8261c5a0
+// FUNCTION: SHH 0x1063d9e0 ??$XML_Deserialize@UTAIXMLGoalSetList@@@TXMLDataLoader@@SA_NPBDAAUTAIXMLGoalSetList@@ABUTFileName@@_N@Z // FUNCTION: SHH360 0x8261cd78
+// FUNCTION: SHH 0x1063e7a0 ??$XML_Deserialize@UTAIXMLActivityList@@@TXMLDataLoader@@SA_NPBDAAUTAIXMLActivityList@@ABUTFileName@@_N@Z // FUNCTION: SHH360 0x82619ce0
+// FUNCTION: SHH 0x1063f560 ??$XML_Deserialize@UTAIXMLGoalList@@@TXMLDataLoader@@SA_NPBDAAUTAIXMLGoalList@@ABUTFileName@@_N@Z // FUNCTION: SHH360 0x8261d550
+// FUNCTION: SHH 0x10640320 ??$XML_Deserialize@UTAIDB_ConstantsRecord@@@TXMLDataLoader@@SA_NPBDAAUTAIDB_ConstantsRecord@@ABUTFileName@@_N@Z // FUNCTION: SHH360 0x82603268
+// FUNCTION: SHH 0x106410e0 ??$XML_Deserialize@UTAIXMLActionList@@@TXMLDataLoader@@SA_NPBDAAUTAIXMLActionList@@ABUTFileName@@_N@Z // FUNCTION: SHH360 0x8261a4b8
+// FUNCTION: SHH 0x10641ea0 ??$XML_Deserialize@UTAIXMLAttributeSetList@@@TXMLDataLoader@@SA_NPBDAAUTAIXMLAttributeSetList@@ABUTFileName@@_N@Z // FUNCTION: SHH360 0x82603a40
+// FUNCTION: SHH 0x10642c60 ??$XML_Deserialize@UTAIXMLStimulusList@@@TXMLDataLoader@@SA_NPBDAAUTAIXMLStimulusList@@ABUTFileName@@_N@Z // FUNCTION: SHH360 0x8261ac90
+// FUNCTION: SHH 0x10643a20 ??$XML_Deserialize@UTAIXMLSensorList@@@TXMLDataLoader@@SA_NPBDAAUTAIXMLSensorList@@ABUTFileName@@_N@Z // FUNCTION: SHH360 0x8261dd28
+// FUNCTION: SHH 0x106447e0 ??$XML_Deserialize@UTAIDB_NavMeshFlagsRecord@@@TXMLDataLoader@@SA_NPBDAAUTAIDB_NavMeshFlagsRecord@@ABUTFileName@@_N@Z // FUNCTION: SHH360 0x826160a0
 // FUNCTION: SHH 0x10646880 ??$XML_DeserializeDelegate@UTAIXMLActivitySetList@@@TXMLDataLoader@@SA_NPBDAAUTAIXMLActivitySetList@@ABUTFileName@@IP6APAXAAUTArchive@@H2PAX@Z@Z // STUB: SHH360 0x825f2af8
 // FUNCTION: SHH 0x10646dc0 ??$XML_SerializeBinaryOnlyIfNeeded@UTAIXMLActivitySetList@@@TXMLDataLoader@@SAXAAUTAIXMLActivitySetList@@ABUTFileName@@I@Z // STUB: SHH360 0x82618608
 // FUNCTION: SHH 0x106472d0 ??$XML_DeserializeDelegate@UTAIXMLActionSetList@@@TXMLDataLoader@@SA_NPBDAAUTAIXMLActionSetList@@ABUTFileName@@IP6APAXAAUTArchive@@H2PAX@Z@Z // STUB: SHH360 0x825f2c58

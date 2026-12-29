@@ -1374,7 +1374,7 @@ void TGameNetDebugServer::ReloadAsset(const TString& assetName) // FUNCTION: SHH
 
 
 
-void TGameNetDebugServer::ReloadResource(TResource_Base* pRes, const TString& sResName) // FUNCTION: SHH 0x10208f80 // STUB: SHH360 0x8230dac0
+void TGameNetDebugServer::ReloadResource(TResource_Base* pRes, const TString& sResName) // FUNCTION: SHH 0x10208f80 // FUNCTION: SHH360 0x8230dac0
 {
 	int type = pRes->GetType();
 	unsigned int nLocks = pRes->m_lockCount;

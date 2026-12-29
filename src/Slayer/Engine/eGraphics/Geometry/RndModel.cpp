@@ -501,7 +501,7 @@ bool TRndModel::LoadFromFileIntoResource(const char* name, TResource<TRndModel>&
 
 
 
-TRndModel* TRndModel::LoadFromArchive(TArchive& archive, bool ignoreMaterials) // FUNCTION: SHH 0x11051bb0 // STUB: SHH360 0x82872f30
+TRndModel* TRndModel::LoadFromArchive(TArchive& archive, bool ignoreMaterials) // FUNCTION: SHH 0x11051bb0 // FUNCTION: SHH360 0x82872f30
 {
 	TRndModel* pNewModel = 0;
 	if (!IStandard->base.pIF->pStaticParams || (IStandard->base.pIF->pStaticParams && !IStandard->base.pIF->pStaticParams->disableMemoryImages))

@@ -211,7 +211,7 @@ void TCharacterLoadInfo::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SH
 	f.XML_ChildValue("BoneInfoFile", m_customBoneInfoFile);
 }
 
-void TCharacterLoadInfo::PreCache() // FUNCTION: SHH 0x10512380 // STUB: SHH360 0x8253a828
+void TCharacterLoadInfo::PreCache() // FUNCTION: SHH 0x10512380 // FUNCTION: SHH360 0x8253a828
 {
 	if (!m_customFootstepRuleFile.IsEmpty())
 	{
@@ -540,7 +540,7 @@ bool ICharacterVariationManager::Init() // FUNCTION: SHH 0x105130f0 // FUNCTION:
 }
 
 
-void ICharacterVariationManager::PreCache() // FUNCTION: SHH 0x10513130 // STUB: SHH360 0x82545b70
+void ICharacterVariationManager::PreCache() // FUNCTION: SHH 0x10513130 // FUNCTION: SHH360 0x82545b70
 {
 	TFileName finalFile("gameinfo\\FinalCharacterVariations.xml");
 	if (IStandard->base.pIF->pStaticParams && IStandard->base.pIF->pStaticParams->enableBinaryXML &&
@@ -576,7 +576,7 @@ void ICharacterVariationManager::PreCache() // FUNCTION: SHH 0x10513130 // STUB:
 
 
 
-bool ICharacterVariationManager::InitXML() // FUNCTION: SHH 0x10513330 // STUB: SHH360 0x82560828
+bool ICharacterVariationManager::InitXML() // FUNCTION: SHH 0x10513330 // FUNCTION: SHH360 0x82560828
 {
 	m_bInited = true;
 	bool bForceGen = false;
@@ -1657,7 +1657,7 @@ ICharacter::~ICharacter() // FUNCTION: SHH 0x10517bf0 // FUNCTION: SHH360 0x8254
 #include "../TGCoreInterface.h"
 #include "GWatchState.h"
 
-bool ICharacter::GetDebugWatchInfo(TArray<TWatchText>& dList, unsigned int mode, TVector& worldOrigin) // FUNCTION: SHH 0x10518400 // STUB: SHH360 0x8254aaa8
+bool ICharacter::GetDebugWatchInfo(TArray<TWatchText>& dList, unsigned int mode, TVector& worldOrigin) // FUNCTION: SHH 0x10518400 // FUNCTION: SHH360 0x8254aaa8
 {
 	IObject::GetDebugWatchInfo(dList, mode, worldOrigin);
 
@@ -3564,7 +3564,7 @@ void ICharacter::UpdateLayerRule() // FUNCTION: SHH 0x10520a00 // MATCH-PENDING:
 
 
 
-void ICharacter::InformEnteringSequence(const scripting::TSequence* pSequence, int tweenTicks, int skipTicks, int slot) // FUNCTION: SHH 0x10520c20 // MATCH-PENDING: R17, one code-free statement (line 3626) at X360 _d lines 3654-3665 (no code there; owner ruling 2026-12-11) // STUB: SHH360 0x825482d0
+void ICharacter::InformEnteringSequence(const scripting::TSequence* pSequence, int tweenTicks, int skipTicks, int slot) // FUNCTION: SHH 0x10520c20 // MATCH-PENDING: R17, one code-free statement (line 3626) at X360 _d lines 3654-3665 (no code there; owner ruling 2026-12-11) // FUNCTION: SHH360 0x825482d0
 {
 	if (IStandard->base.pIF->pStaticParams->logTransitions)
 	{
@@ -3974,7 +3974,7 @@ void ICharacter::Event_Delete() // FUNCTION: SHH 0x10522020 // STUB: SHH360 0x82
 }
 
 
-void ICharacter::Object_Remove() // FUNCTION: SHH 0x105220b0 // STUB: SHH360 0x82537e50
+void ICharacter::Object_Remove() // FUNCTION: SHH 0x105220b0 // FUNCTION: SHH360 0x82537e50
 {
 	if (m_pMesh && m_pMesh->m_pModel.CanBeStreamed())
 	{
@@ -4281,7 +4281,7 @@ void ICharacter::Cine_AdjustAnimationSpeed(float fElapsed) // FUNCTION: SHH 0x10
 	ASSERTMSG(m_pCinematics, TErrorString("NULL m_pCinematics. Internal Error. Tell Michel."));
 }
 
-void ICharacter::Cine_Tick(float fElapsed) // FUNCTION: SHH 0x105232e0 // STUB: SHH360 0x82538238
+void ICharacter::Cine_Tick(float fElapsed) // FUNCTION: SHH 0x105232e0 // FUNCTION: SHH360 0x82538238
 {
 	if (IStandard->base.pIF->pStaticParams->disableNPC && TGO::GetPlayer() != this)
 		return;
@@ -7579,7 +7579,7 @@ void ICharacter::Cinematic_Play(short idxBoneAnim) // FUNCTION: SHH 0x105301c0 /
 	pState->PushRunMode(3);
 	m_applyGravity = false;
 }
-void ICharacter::Cinematic_Stop() // FUNCTION: SHH 0x10530250 // STUB: SHH360 0x82532530
+void ICharacter::Cinematic_Stop() // FUNCTION: SHH 0x10530250 // FUNCTION: SHH360 0x82532530
 {
 	pState->m_idxCinematic = -1;
 	pState->PopRunMode();
@@ -9012,19 +9012,19 @@ template void TXMLPropertyFormatter::Deserialize<ICharacterVariationManager::TXM
 template void TXMLPropertyFormatter::Deserialize<TCharacterLoadInfo>(char const*, TCharacterLoadInfo&, TXMLPropNodeLink const*);
 // FUNCTION: SHH 0x1055b440 ??$Deserialize@UTCharacterBoneInfo@@@TXMLPropertyFormatter@@AAEXPBDAAUTCharacterBoneInfo@@PBUTXMLPropNodeLink@@@Z // FUNCTION: SHH360 0x82542ab0
 template void TXMLPropertyFormatter::Deserialize<TCharacterBoneInfo>(char const*, TCharacterBoneInfo&, TXMLPropNodeLink const*);
-// FUNCTION: SHH 0x10540bd0 ??$XML_Deserialize@UTXML@ICharacterVariationManager@@@TXMLDataLoader@@SA_NPBDAAUTXML@ICharacterVariationManager@@ABUTFileName@@_N@Z // STUB: SHH360 0x82560050
+// FUNCTION: SHH 0x10540bd0 ??$XML_Deserialize@UTXML@ICharacterVariationManager@@@TXMLDataLoader@@SA_NPBDAAUTXML@ICharacterVariationManager@@ABUTFileName@@_N@Z // FUNCTION: SHH360 0x82560050
 template bool TXMLDataLoader::XML_Deserialize<ICharacterVariationManager::TXML>(const char*, ICharacterVariationManager::TXML&, const TFileName&, bool);
 // FUNCTION: SHH 0x10549150 ??$XML_DeserializeDelegate@UTXML@ICharacterVariationManager@@@TXMLDataLoader@@SA_NPBDAAUTXML@ICharacterVariationManager@@ABUTFileName@@IP6APAXAAUTArchive@@H2PAX@Z@Z // STUB: SHH360 0x82534dc8
 template bool TXMLDataLoader::XML_DeserializeDelegate<ICharacterVariationManager::TXML>(const char*, ICharacterVariationManager::TXML&, const TFileName&, unsigned int, void* (*)(TArchive&, int, const TFileName&, void*));
 // FUNCTION: SHH 0x105496d0 ??$XML_SerializeBinaryOnlyIfNeeded@UTXML@ICharacterVariationManager@@@TXMLDataLoader@@SAXAAUTXML@ICharacterVariationManager@@ABUTFileName@@I@Z // STUB: SHH360 0x8255fc58
 template void TXMLDataLoader::XML_SerializeBinaryOnlyIfNeeded<ICharacterVariationManager::TXML>(ICharacterVariationManager::TXML&, const TFileName&, unsigned int);
-// FUNCTION: SHH 0x10542e70 ??$XML_Deserialize@UTCharacterLoadInfo@@@TXMLDataLoader@@SA_NPBDAAUTCharacterLoadInfo@@ABUTFileName@@_N@Z // STUB: SHH360 0x825512a8
+// FUNCTION: SHH 0x10542e70 ??$XML_Deserialize@UTCharacterLoadInfo@@@TXMLDataLoader@@SA_NPBDAAUTCharacterLoadInfo@@ABUTFileName@@_N@Z // FUNCTION: SHH360 0x825512a8
 template bool TXMLDataLoader::XML_Deserialize<TCharacterLoadInfo>(const char*, TCharacterLoadInfo&, const TFileName&, bool);
 // FUNCTION: SHH 0x1054c820 ??$XML_DeserializeDelegate@UTCharacterLoadInfo@@@TXMLDataLoader@@SA_NPBDAAUTCharacterLoadInfo@@ABUTFileName@@IP6APAXAAUTArchive@@H2PAX@Z@Z // STUB: SHH360 0x82534f28
 template bool TXMLDataLoader::XML_DeserializeDelegate<TCharacterLoadInfo>(const char*, TCharacterLoadInfo&, const TFileName&, unsigned int, void* (*)(TArchive&, int, const TFileName&, void*));
 // FUNCTION: SHH 0x1054cd50 ??$XML_SerializeBinaryOnlyIfNeeded@UTCharacterLoadInfo@@@TXMLDataLoader@@SAXAAUTCharacterLoadInfo@@ABUTFileName@@I@Z // STUB: SHH360 0x8254d8b0
 template void TXMLDataLoader::XML_SerializeBinaryOnlyIfNeeded<TCharacterLoadInfo>(TCharacterLoadInfo&, const TFileName&, unsigned int);
-// FUNCTION: SHH 0x10543c30 ??$XML_Deserialize@UTCharacterBoneInfo@@@TXMLDataLoader@@SA_NPBDAAUTCharacterBoneInfo@@ABUTFileName@@_N@Z // STUB: SHH360 0x82551a80
+// FUNCTION: SHH 0x10543c30 ??$XML_Deserialize@UTCharacterBoneInfo@@@TXMLDataLoader@@SA_NPBDAAUTCharacterBoneInfo@@ABUTFileName@@_N@Z // FUNCTION: SHH360 0x82551a80
 template bool TXMLDataLoader::XML_Deserialize<TCharacterBoneInfo>(const char*, TCharacterBoneInfo&, const TFileName&, bool);
 // FUNCTION: SHH 0x1054d260 ??$XML_DeserializeDelegate@UTCharacterBoneInfo@@@TXMLDataLoader@@SA_NPBDAAUTCharacterBoneInfo@@ABUTFileName@@IP6APAXAAUTArchive@@H2PAX@Z@Z // STUB: SHH360 0x82535088
 template bool TXMLDataLoader::XML_DeserializeDelegate<TCharacterBoneInfo>(const char*, TCharacterBoneInfo&, const TFileName&, unsigned int, void* (*)(TArchive&, int, const TFileName&, void*));

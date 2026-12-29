@@ -194,7 +194,7 @@ TString ICharacterGoto::GetSequence() // FUNCTION: SHH 0x10754c50 // The control
 	return controller.GetSequence();
 }
 
-void ICharacterGoto::TriggerCharacter(ICharacter* pCharacter) // FUNCTION: SHH 0x10754c90 // STUB: SHH360 0x826c0980
+void ICharacterGoto::TriggerCharacter(ICharacter* pCharacter) // FUNCTION: SHH 0x10754c90 // FUNCTION: SHH360 0x826c0980
 {
 	if (pCharacter)
 	{
@@ -229,7 +229,7 @@ void ICharacterGoto::Trigger() // FUNCTION: SHH 0x10754d10 // FUNCTION: SHH360 0
 	}
 }
 
-bool ICharacterGoto::Activate(ICharacter* pCharacter) // FUNCTION: SHH 0x10754db0 // STUB: SHH360 0x826c1908
+bool ICharacterGoto::Activate(ICharacter* pCharacter) // FUNCTION: SHH 0x10754db0 // FUNCTION: SHH360 0x826c1908
 {
 	ResetOneTimeEvents(pCharacter);
 
@@ -277,7 +277,7 @@ bool ICharacterGoto::Deactivate(ICharacter* pCharacter) // FUNCTION: SHH 0x10754
 }
 
 
-void ICharacterGoto::UnTrigger() // FUNCTION: SHH 0x10754fd0 // STUB: SHH360 0x826c1068
+void ICharacterGoto::UnTrigger() // FUNCTION: SHH 0x10754fd0 // FUNCTION: SHH360 0x826c1068
 {
 	for (int i = 0; i < m_dMovingCharacters.Length(); ++i)
 	{
@@ -342,7 +342,7 @@ TMatrix4 ICharacterGoto::SkipLocation(ICharacter* pCharacter) // FUNCTION: SHH 0
 	return mat;
 }
 
-void ICharacterGoto::StopMoving(ICharacter* pCharacter) // FUNCTION: SHH 0x10755370 // STUB: SHH360 0x826c0a18
+void ICharacterGoto::StopMoving(ICharacter* pCharacter) // FUNCTION: SHH 0x10755370 // FUNCTION: SHH360 0x826c0a18
 {
 
 
@@ -363,7 +363,7 @@ void ICharacterGoto::StopMoving(ICharacter* pCharacter) // FUNCTION: SHH 0x10755
 }
 
 
-void ICharacterGoto::Pausing(ICharacter* pCharacter) // FUNCTION: SHH 0x10755490 // The virtual TriggerWhenReached call awaits matching. // STUB: SHH360 0x826c0af0
+void ICharacterGoto::Pausing(ICharacter* pCharacter) // FUNCTION: SHH 0x10755490 // The virtual TriggerWhenReached call awaits matching. // FUNCTION: SHH360 0x826c0af0
 {
 	TriggerWhenReached(pCharacter);
 }
@@ -391,7 +391,7 @@ void ICharacterGoto::HandleArrival(TAI* pAI) // FUNCTION: SHH 0x10755590 // The 
 	IAIHint::HandleArrival(pAI);
 }
 
-void ICharacterGoto::HandleUseComplete(TAI* pAI) // FUNCTION: SHH 0x107555b0 // STUB: SHH360 0x826c1318
+void ICharacterGoto::HandleUseComplete(TAI* pAI) // FUNCTION: SHH 0x107555b0 // FUNCTION: SHH360 0x826c1318
 {
 	IAIHint::HandleUseComplete(pAI);
 
@@ -507,7 +507,7 @@ ICharacter* ICharacterGoto::GetPrimaryCharacter() const // FUNCTION: SHH 0x10755
 
 	return 0;
 }
-void ICharacterGoto::OnSkip(ICharacter* pCharacter) // FUNCTION: SHH 0x107558c0 // STUB: SHH360 0x826c0b08
+void ICharacterGoto::OnSkip(ICharacter* pCharacter) // FUNCTION: SHH 0x107558c0 // FUNCTION: SHH360 0x826c0b08
 {
 	switch (m_nSkipAction)
 	{
@@ -542,7 +542,7 @@ bool ICharacterGoto::GetDebugWatchInfo(TArray<TWatchText>& dList, unsigned int m
 	}
 	return true;
 }
-void ICharacterGoto::GatherSequences(TSequenceUsageTracker* pTracker) // FUNCTION: SHH 0x10755ab0 // STUB: SHH360 0x826c2070
+void ICharacterGoto::GatherSequences(TSequenceUsageTracker* pTracker) // FUNCTION: SHH 0x10755ab0 // FUNCTION: SHH360 0x826c2070
 {
 	TArray<ICharacter*> dCharacters;
 	TGO::List_GetNearObject(reinterpret_cast<TArray<IObject*>&>(dCharacters), TProximity(), ICharacter::GetClassScriptDef(), true, -1, true);

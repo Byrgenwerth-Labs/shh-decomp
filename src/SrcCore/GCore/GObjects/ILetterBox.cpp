@@ -24,7 +24,7 @@ void ILetterBox::CleanupSingleton() // FUNCTION: SHH 0x104b01e0 // FUNCTION: SHH
 	Activate(false, 0.0f, LETTERBOX_DEFAULT_SIZE);
 }
 
-void ILetterBox::Activate(bool bActivate, float fTween, float fSize) // FUNCTION: SHH 0x104b0210 // STUB: SHH360 0x824edac8
+void ILetterBox::Activate(bool bActivate, float fTween, float fSize) // FUNCTION: SHH 0x104b0210 // FUNCTION: SHH360 0x824edac8
 {
 	if (fSize > 0.5f)
 	{

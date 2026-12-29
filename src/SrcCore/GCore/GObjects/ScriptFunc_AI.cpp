@@ -1025,7 +1025,7 @@ void scripting::TScriptCharacter::AI_ResetGuardVars() // FUNCTION: SHH 0x1059ec0
 
 
 
-bool scripting::TScriptCharacter::AI_GetCoverInfo(TAICoverWallInfo& coverInfo) // FUNCTION: SHH 0x1059ec40 // STUB: SHH360 0x8258f408
+bool scripting::TScriptCharacter::AI_GetCoverInfo(TAICoverWallInfo& coverInfo) // FUNCTION: SHH 0x1059ec40 // FUNCTION: SHH360 0x8258f408
 {
 	ICharacter* pChar = m_owner;
 	IAIHint* pHint = pChar->GetAI()->GetCurrentHint(false);

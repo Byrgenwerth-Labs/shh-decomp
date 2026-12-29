@@ -28,7 +28,7 @@ public:
 	static void* operator new(unsigned int size) { return TRndStackPool::Alloc(size, RND_MEM_ALIGN_16); }
 	static void operator delete(void* ptr) {} // FUNCTION: SHH 0x1029e920 // FUNCTION: SHH360 0x82380988
 RND_HINT_PROTECTED:
-	virtual TRndVisualHint* Duplicate() // FUNCTION: SHH 0x1029e770 // STUB: SHH360 0x82380990
+	virtual TRndVisualHint* Duplicate() // FUNCTION: SHH 0x1029e770 // FUNCTION: SHH360 0x82380990
 	{
 		TRndVisualHint_GroundFogHole* pHint = new TRndVisualHint_GroundFogHole(this);
 		return pHint;

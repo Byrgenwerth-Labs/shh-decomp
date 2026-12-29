@@ -657,7 +657,7 @@ bool physics::TWorld::SnapshotWorld() // FUNCTION: SHH 0x10fa3370 // FUNCTION: S
 
 
 
-bool physics::TWorld::DrawWorldCollision(bool bWireframeOnly) // FUNCTION: SHH 0x10fa3380 // STUB: SHH360 0x829ce358
+bool physics::TWorld::DrawWorldCollision(bool bWireframeOnly) // FUNCTION: SHH 0x10fa3380 // FUNCTION: SHH360 0x829ce358
 {
 	AllocateWorldCollision();
 	if (m_worldRenderGeo.IsEmpty())

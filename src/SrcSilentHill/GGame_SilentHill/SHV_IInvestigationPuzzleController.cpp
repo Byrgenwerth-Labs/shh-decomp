@@ -299,7 +299,7 @@ void IInvestigationPuzzleController::Tick(const TGTickParams& params) // FUNCTIO
 	}
 }
 
-void IInvestigationPuzzleController::PreCache() // FUNCTION: SHH 0x10ea10d0 // STUB: SHH360 0x82b7a6a8
+void IInvestigationPuzzleController::PreCache() // FUNCTION: SHH 0x10ea10d0 // FUNCTION: SHH360 0x82b7a6a8
 {
 	if (TGO::RunningEditor())
 		return;
@@ -746,7 +746,7 @@ template void TXMLPropertyFormatter::Serialize<TXMLPuzzleControllerData>(char co
 template bool TXMLPropertyArchiveHandler::XML_DeserializeText<TXMLPuzzleControllerData>(char const*, TXMLPuzzleControllerData&, TTextReader&, TSaxParserInterface*);
 // FUNCTION: SHH 0x10ea6680 ??$Deserialize@UTXMLPuzzleControllerData@@@TXMLPropertyFormatter@@AAEXPBDAAUTXMLPuzzleControllerData@@PBUTXMLPropNodeLink@@@Z // FUNCTION: SHH360 0x82b7bd08
 template void TXMLPropertyFormatter::Deserialize<TXMLPuzzleControllerData>(char const*, TXMLPuzzleControllerData&, TXMLPropNodeLink const*);
-// FUNCTION: SHH 0x10ea3730 ??$XML_Deserialize@UTXMLPuzzleControllerData@@@TXMLDataLoader@@SA_NPBDAAUTXMLPuzzleControllerData@@ABUTFileName@@_N@Z // STUB: SHH360 0x82b7e0b8
+// FUNCTION: SHH 0x10ea3730 ??$XML_Deserialize@UTXMLPuzzleControllerData@@@TXMLDataLoader@@SA_NPBDAAUTXMLPuzzleControllerData@@ABUTFileName@@_N@Z // FUNCTION: SHH360 0x82b7e0b8
 template bool TXMLDataLoader::XML_Deserialize<TXMLPuzzleControllerData>(const char*, TXMLPuzzleControllerData&, const TFileName&, bool);
 // FUNCTION: SHH 0x10ea4f80 ??$XML_DeserializeDelegate@UTXMLPuzzleControllerData@@@TXMLDataLoader@@SA_NPBDAAUTXMLPuzzleControllerData@@ABUTFileName@@IP6APAXAAUTArchive@@H2PAX@Z@Z // STUB: SHH360 0x82b7ad50
 template bool TXMLDataLoader::XML_DeserializeDelegate<TXMLPuzzleControllerData>(const char*, TXMLPuzzleControllerData&, const TFileName&, unsigned int, void* (*)(TArchive&, int, const TFileName&, void*));

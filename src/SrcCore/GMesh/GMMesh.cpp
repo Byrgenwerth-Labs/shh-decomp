@@ -357,7 +357,7 @@ bool TGMMesh::LoadPhysics(const TGMMeshSpec& spec) // FUNCTION: SHH 0x10c07250 /
 	return false;
 }
 
-bool TGMMesh::LoadProperties(const char* fileName) // FUNCTION: SHH 0x10c073b0 // STUB: SHH360 0x82ea0c38
+bool TGMMesh::LoadProperties(const char* fileName) // FUNCTION: SHH 0x10c073b0 // FUNCTION: SHH360 0x82ea0c38
 {
 	if (IStandard->base.pIF->pStaticParams && IStandard->base.pIF->pStaticParams->enableBinaryXML &&
 		IStandard->base.pIF->pRes->QueryResourceExists(fileName, RESOURCETYPE_BINARY_GAT))

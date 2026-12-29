@@ -202,7 +202,7 @@ ISilentHillJournalManager::ISilentHillJournalManager() : m_bInitialized(false) /
 	managerFlags |= MANAGERFLAG_SINGLETON;
 }
 
-void ISilentHillJournalManager::PreCache() // FUNCTION: SHH 0x10d6fea0 // STUB: SHH360 0x82aada60
+void ISilentHillJournalManager::PreCache() // FUNCTION: SHH 0x10d6fea0 // FUNCTION: SHH360 0x82aada60
 {
 
 
@@ -414,6 +414,6 @@ template void TXMLPropertyFormatter::Serialize<TSilentHillJournalDatabase>(char 
 template bool TXMLPropertyArchiveHandler::XML_DeserializeText<TSilentHillJournalDatabase>(char const*, TSilentHillJournalDatabase&, TTextReader&, TSaxParserInterface*);
 // FUNCTION: SHH 0x10d746e0 ??$Deserialize@UTSilentHillJournalDatabase@@@TXMLPropertyFormatter@@AAEXPBDAAUTSilentHillJournalDatabase@@PBUTXMLPropNodeLink@@@Z // FUNCTION: SHH360 0x82ab0d80
 template void TXMLPropertyFormatter::Deserialize<TSilentHillJournalDatabase>(char const*, TSilentHillJournalDatabase&, TXMLPropNodeLink const*);
-// FUNCTION: SHH 0x10d71430 ??$XML_Deserialize@UTSilentHillJournalDatabase@@@TXMLDataLoader@@SA_NPBDAAUTSilentHillJournalDatabase@@ABUTFileName@@_N@Z // STUB: SHH360 0x82ab16d0
+// FUNCTION: SHH 0x10d71430 ??$XML_Deserialize@UTSilentHillJournalDatabase@@@TXMLDataLoader@@SA_NPBDAAUTSilentHillJournalDatabase@@ABUTFileName@@_N@Z // FUNCTION: SHH360 0x82ab16d0
 // FUNCTION: SHH 0x10d72ff0 ??$XML_DeserializeDelegate@UTSilentHillJournalDatabase@@@TXMLDataLoader@@SA_NPBDAAUTSilentHillJournalDatabase@@ABUTFileName@@IP6APAXAAUTArchive@@H2PAX@Z@Z // STUB: SHH360 0x82aae5b8
 // FUNCTION: SHH 0x10d73540 ??$XML_SerializeBinaryOnlyIfNeeded@UTSilentHillJournalDatabase@@@TXMLDataLoader@@SAXAAUTSilentHillJournalDatabase@@ABUTFileName@@I@Z // STUB: SHH360 0x82ab12d8

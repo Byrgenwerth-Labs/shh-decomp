@@ -209,7 +209,7 @@ void ISilentHillObjectiveManager::SlayEd_GetObjectiveNameList(TArray<TIDString>&
 		m_pDatabase->SlayEd_GetObjectiveNameList(dObjectiveNameList);
 }
 
-void ISilentHillObjectiveManager::PreCache() // FUNCTION: SHH 0x10d805d0 // STUB: SHH360 0x82aba488
+void ISilentHillObjectiveManager::PreCache() // FUNCTION: SHH 0x10d805d0 // FUNCTION: SHH360 0x82aba488
 {
 
 
@@ -338,6 +338,6 @@ template void TXMLPropertyFormatter::Serialize<TSilentHillObjectiveDatabase>(cha
 template bool TXMLPropertyArchiveHandler::XML_DeserializeText<TSilentHillObjectiveDatabase>(char const*, TSilentHillObjectiveDatabase&, TTextReader&, TSaxParserInterface*);
 // FUNCTION: SHH 0x10d84950 ??$Deserialize@UTSilentHillObjectiveDatabase@@@TXMLPropertyFormatter@@AAEXPBDAAUTSilentHillObjectiveDatabase@@PBUTXMLPropNodeLink@@@Z // FUNCTION: SHH360 0x82abd000
 template void TXMLPropertyFormatter::Deserialize<TSilentHillObjectiveDatabase>(char const*, TSilentHillObjectiveDatabase&, TXMLPropNodeLink const*);
-// FUNCTION: SHH 0x10d81730 ??$XML_Deserialize@UTSilentHillObjectiveDatabase@@@TXMLDataLoader@@SA_NPBDAAUTSilentHillObjectiveDatabase@@ABUTFileName@@_N@Z // STUB: SHH360 0x82abd950
+// FUNCTION: SHH 0x10d81730 ??$XML_Deserialize@UTSilentHillObjectiveDatabase@@@TXMLDataLoader@@SA_NPBDAAUTSilentHillObjectiveDatabase@@ABUTFileName@@_N@Z // FUNCTION: SHH360 0x82abd950
 // FUNCTION: SHH 0x10d832e0 ??$XML_DeserializeDelegate@UTSilentHillObjectiveDatabase@@@TXMLDataLoader@@SA_NPBDAAUTSilentHillObjectiveDatabase@@ABUTFileName@@IP6APAXAAUTArchive@@H2PAX@Z@Z // STUB: SHH360 0x82abac38
 // FUNCTION: SHH 0x10d83830 ??$XML_SerializeBinaryOnlyIfNeeded@UTSilentHillObjectiveDatabase@@@TXMLDataLoader@@SAXAAUTSilentHillObjectiveDatabase@@ABUTFileName@@I@Z // STUB: SHH360 0x82abd558
