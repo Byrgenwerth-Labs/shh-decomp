@@ -2003,11 +2003,11 @@ void TWeaponAnimationData::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: 
 template bool TXMLPropertyArchiveHandler::XML_DeserializeText<IWeapon>(char const*, IWeapon&, TTextReader&, TSaxParserInterface*);
 // FUNCTION: SHH 0x10446240 ??$XML_ElementList@UTWeaponAnimationData@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTWeaponAnimationData@@@@H@Z // FUNCTION: SHH360 0x824abf18
 template void TXMLPropertyFormatter::XML_ElementList<TWeaponAnimationData>(char const*, TArray<TWeaponAnimationData>&, int);
-// FUNCTION: SHH 0x10446e60 ??$Res_DeserializeBinary@UIWeapon@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // STUB: SHH360 0x824a9080
+// FUNCTION: SHH 0x10446e60 ??$Res_DeserializeBinary@UIWeapon@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // FUNCTION: SHH360 0x824a9080
 template void* TXMLDataLoader::Res_DeserializeBinary<IWeapon>(TArchive&, int, TFileName const&, void*);
 // FUNCTION: SHH 0x10447370 ??$Res_DeserializeText@UIWeapon@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // STUB: SHH360 0x824a8820
 template void* TXMLDataLoader::Res_DeserializeText<IWeapon>(TArchive&, int, TFileName const&, void*);
-// FUNCTION: SHH 0x10447900 ??$Res_DeserializeBinary@UTWeaponXMLPreCacher@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // STUB: SHH360 0x824aca08
+// FUNCTION: SHH 0x10447900 ??$Res_DeserializeBinary@UTWeaponXMLPreCacher@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // FUNCTION: SHH360 0x824aca08
 template void* TXMLDataLoader::Res_DeserializeBinary<TWeaponXMLPreCacher>(TArchive&, int, TFileName const&, void*);
 // FUNCTION: SHH 0x10447e10 ??$Res_DeserializeText@UTWeaponXMLPreCacher@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // STUB: SHH360 0x824acde0
 template void* TXMLDataLoader::Res_DeserializeText<TWeaponXMLPreCacher>(TArchive&, int, TFileName const&, void*);
@@ -2037,13 +2037,13 @@ template void TXMLPropertyFormatter::Deserialize<TWeaponXMLPreCacher>(char const
 template bool TXMLDataLoader::XML_Deserialize<IWeapon>(const char*, IWeapon&, const TFileName&, bool);
 // FUNCTION: SHH 0x10447000 ??$XML_DeserializeDelegate@UIWeapon@@@TXMLDataLoader@@SA_NPBDAAUIWeapon@@ABUTFileName@@IP6APAXAAUTArchive@@H2PAX@Z@Z // FUNCTION: SHH360 0x8249f750
 template bool TXMLDataLoader::XML_DeserializeDelegate<IWeapon>(const char*, IWeapon&, const TFileName&, unsigned int, void* (*)(TArchive&, int, const TFileName&, void*));
-// FUNCTION: SHH 0x10447530 ??$XML_SerializeBinaryOnlyIfNeeded@UIWeapon@@@TXMLDataLoader@@SAXAAUIWeapon@@ABUTFileName@@I@Z // STUB: SHH360 0x824a9180
+// FUNCTION: SHH 0x10447530 ??$XML_SerializeBinaryOnlyIfNeeded@UIWeapon@@@TXMLDataLoader@@SAXAAUIWeapon@@ABUTFileName@@I@Z // FUNCTION: SHH360 0x824a9180
 template void TXMLDataLoader::XML_SerializeBinaryOnlyIfNeeded<IWeapon>(IWeapon&, const TFileName&, unsigned int);
 // FUNCTION: SHH 0x10445320 ??$XML_Deserialize@UTWeaponXMLPreCacher@@@TXMLDataLoader@@SA_NPBDAAUTWeaponXMLPreCacher@@ABUTFileName@@_N@Z // FUNCTION: SHH360 0x824acf00
 template bool TXMLDataLoader::XML_Deserialize<TWeaponXMLPreCacher>(const char*, TWeaponXMLPreCacher&, const TFileName&, bool);
 // FUNCTION: SHH 0x10447aa0 ??$XML_DeserializeDelegate@UTWeaponXMLPreCacher@@@TXMLDataLoader@@SA_NPBDAAUTWeaponXMLPreCacher@@ABUTFileName@@IP6APAXAAUTArchive@@H2PAX@Z@Z // FUNCTION: SHH360 0x8249f8b8
 template bool TXMLDataLoader::XML_DeserializeDelegate<TWeaponXMLPreCacher>(const char*, TWeaponXMLPreCacher&, const TFileName&, unsigned int, void* (*)(TArchive&, int, const TFileName&, void*));
-// FUNCTION: SHH 0x10447fd0 ??$XML_SerializeBinaryOnlyIfNeeded@UTWeaponXMLPreCacher@@@TXMLDataLoader@@SAXAAUTWeaponXMLPreCacher@@ABUTFileName@@I@Z // STUB: SHH360 0x824acb08
+// FUNCTION: SHH 0x10447fd0 ??$XML_SerializeBinaryOnlyIfNeeded@UTWeaponXMLPreCacher@@@TXMLDataLoader@@SAXAAUTWeaponXMLPreCacher@@ABUTFileName@@I@Z // FUNCTION: SHH360 0x824acb08
 template void TXMLDataLoader::XML_SerializeBinaryOnlyIfNeeded<TWeaponXMLPreCacher>(TWeaponXMLPreCacher&, const TFileName&, unsigned int);
 
 // FUNCTION: SHH 0x104434a0 ??0?$TArray@I@@QAE@ABU0@@Z // FUNCTION: SHH360 0x824a8608

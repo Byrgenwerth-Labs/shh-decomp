@@ -696,7 +696,7 @@ void ISilentHillSubtitleTrigger::Trigger() // FUNCTION: SHH 0x10e19c20 // FUNCTI
 // FUNCTION: SHH 0x10e1bf30 ??$XML_ElementList@UTSilentHillAchievementEntry@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTSilentHillAchievementEntry@@@@H@Z // FUNCTION: SHH360 0x82b1eaf0
 #include "XMLDataLoader.hpp"
 template void TXMLPropertyFormatter::XML_ElementList<TSilentHillAchievementEntry>(char const*, TArray<TSilentHillAchievementEntry>&, int);
-// FUNCTION: SHH 0x10e1c310 ??$Res_DeserializeBinary@UTSilentHillAchievementsDatabase@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // STUB: SHH360 0x82b1f258
+// FUNCTION: SHH 0x10e1c310 ??$Res_DeserializeBinary@UTSilentHillAchievementsDatabase@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // FUNCTION: SHH360 0x82b1f258
 template void* TXMLDataLoader::Res_DeserializeBinary<TSilentHillAchievementsDatabase>(TArchive&, int, TFileName const&, void*);
 // FUNCTION: SHH 0x10e1c840 ??$Res_DeserializeText@UTSilentHillAchievementsDatabase@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // STUB: SHH360 0x82b1f630
 template void* TXMLDataLoader::Res_DeserializeText<TSilentHillAchievementsDatabase>(TArchive&, int, TFileName const&, void*);
@@ -716,7 +716,7 @@ template void TXMLPropertyFormatter::Deserialize<TSilentHillAchievementsDatabase
 template bool TXMLDataLoader::XML_Deserialize<TSilentHillAchievementsDatabase>(const char*, TSilentHillAchievementsDatabase&, const TFileName&, bool);
 // FUNCTION: SHH 0x10e1c4b0 ??$XML_DeserializeDelegate@UTSilentHillAchievementsDatabase@@@TXMLDataLoader@@SA_NPBDAAUTSilentHillAchievementsDatabase@@ABUTFileName@@IP6APAXAAUTArchive@@H2PAX@Z@Z // FUNCTION: SHH360 0x82b1bc20
 template bool TXMLDataLoader::XML_DeserializeDelegate<TSilentHillAchievementsDatabase>(const char*, TSilentHillAchievementsDatabase&, const TFileName&, unsigned int, void* (*)(TArchive&, int, const TFileName&, void*));
-// FUNCTION: SHH 0x10e1ca00 ??$XML_SerializeBinaryOnlyIfNeeded@UTSilentHillAchievementsDatabase@@@TXMLDataLoader@@SAXAAUTSilentHillAchievementsDatabase@@ABUTFileName@@I@Z // STUB: SHH360 0x82b1f358
+// FUNCTION: SHH 0x10e1ca00 ??$XML_SerializeBinaryOnlyIfNeeded@UTSilentHillAchievementsDatabase@@@TXMLDataLoader@@SAXAAUTSilentHillAchievementsDatabase@@ABUTFileName@@I@Z // FUNCTION: SHH360 0x82b1f358
 template void TXMLDataLoader::XML_SerializeBinaryOnlyIfNeeded<TSilentHillAchievementsDatabase>(TSilentHillAchievementsDatabase&, const TFileName&, unsigned int);
 
 // FUNCTION: SHH360 0x82b1a928 ?GetName@TSilentHillAchievementEntry@@QAAPBDXZ

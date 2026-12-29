@@ -13701,7 +13701,7 @@ template bool TXMLDataLoader::XML_SerializeBinary<TInteractiveMeshBindSystem>(TI
 template bool TXMLDataLoader::XML_SerializeText<TInteractiveMeshScriptBindsXML>(char const*, TInteractiveMeshScriptBindsXML&, TFileName const&, void*);
 // FUNCTION: SHH 0x103e3f30 ??$XML_SerializeBinary@UTInteractiveMeshScriptBindsXML@@@TXMLDataLoader@@SA_NAAUTInteractiveMeshScriptBindsXML@@ABUTFileName@@@Z // STUB: SHH360 0x82440148
 template bool TXMLDataLoader::XML_SerializeBinary<TInteractiveMeshScriptBindsXML>(TInteractiveMeshScriptBindsXML&, TFileName const&);
-// FUNCTION: SHH 0x103f0950 ??$Res_DeserializeBinary@UTInteractiveMeshXML@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // STUB: SHH360 0x8246c428
+// FUNCTION: SHH 0x103f0950 ??$Res_DeserializeBinary@UTInteractiveMeshXML@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // FUNCTION: SHH360 0x8246c428
 template void* TXMLDataLoader::Res_DeserializeBinary<TInteractiveMeshXML>(TArchive&, int, TFileName const&, void*);
 // FUNCTION: SHH 0x103f0e70 ??$Res_DeserializeText@UTInteractiveMeshXML@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // STUB: SHH360 0x8246c800
 template void* TXMLDataLoader::Res_DeserializeText<TInteractiveMeshXML>(TArchive&, int, TFileName const&, void*);
@@ -13711,7 +13711,7 @@ template bool TXMLPropertyArchiveHandler::XML_SerializeBinary<TInteractiveMeshXM
 template bool TXMLPropertyArchiveHandler::XML_SerializeBinary<TInteractiveMeshBindSystem>(TInteractiveMeshBindSystem&, TArchive&);
 // FUNCTION: SHH 0x103f15a0 ??$XML_SerializeBinary@UTInteractiveMeshScriptBindsXML@@@TXMLPropertyArchiveHandler@@QAE_NAAUTInteractiveMeshScriptBindsXML@@AAUTArchive@@@Z // FUNCTION: SHH360 0x8243b9d8
 template bool TXMLPropertyArchiveHandler::XML_SerializeBinary<TInteractiveMeshScriptBindsXML>(TInteractiveMeshScriptBindsXML&, TArchive&);
-// FUNCTION: SHH 0x103f2980 ??$Res_DeserializeBinary@UTMeshAttachmentInfo@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // STUB: SHH360 0x824405d0
+// FUNCTION: SHH 0x103f2980 ??$Res_DeserializeBinary@UTMeshAttachmentInfo@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // FUNCTION: SHH360 0x824405d0
 template void* TXMLDataLoader::Res_DeserializeBinary<TMeshAttachmentInfo>(TArchive&, int, TFileName const&, void*);
 // FUNCTION: SHH 0x103f2ea0 ??$Res_DeserializeText@UTMeshAttachmentInfo@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // STUB: SHH360 0x8243bab8
 template void* TXMLDataLoader::Res_DeserializeText<TMeshAttachmentInfo>(TArchive&, int, TFileName const&, void*);
@@ -13743,7 +13743,7 @@ template bool TXMLDataLoader::XML_Deserialize<TInteractiveMeshXML>(const char*, 
 template bool TXMLDataLoader::XML_Deserialize<TMeshAttachmentInfo>(const char*, TMeshAttachmentInfo&, const TFileName&, bool);
 // FUNCTION: SHH 0x103f0af0 ??$XML_DeserializeDelegate@UTInteractiveMeshXML@@@TXMLDataLoader@@SA_NPBDAAUTInteractiveMeshXML@@ABUTFileName@@IP6APAXAAUTArchive@@H2PAX@Z@Z // FUNCTION: SHH360 0x8242a3d8
 template bool TXMLDataLoader::XML_DeserializeDelegate<TInteractiveMeshXML>(const char*, TInteractiveMeshXML&, const TFileName&, unsigned int, void* (*)(TArchive&, int, const TFileName&, void*));
-// FUNCTION: SHH 0x103f1030 ??$XML_SerializeBinaryOnlyIfNeeded@UTInteractiveMeshXML@@@TXMLDataLoader@@SAXAAUTInteractiveMeshXML@@ABUTFileName@@I@Z // STUB: SHH360 0x8246c528
+// FUNCTION: SHH 0x103f1030 ??$XML_SerializeBinaryOnlyIfNeeded@UTInteractiveMeshXML@@@TXMLDataLoader@@SAXAAUTInteractiveMeshXML@@ABUTFileName@@I@Z // FUNCTION: SHH360 0x8246c528
 template void TXMLDataLoader::XML_SerializeBinaryOnlyIfNeeded<TInteractiveMeshXML>(TInteractiveMeshXML&, const TFileName&, unsigned int);
 // FUNCTION: SHH 0x103f2b20 ??$XML_DeserializeDelegate@UTMeshAttachmentInfo@@@TXMLDataLoader@@SA_NPBDAAUTMeshAttachmentInfo@@ABUTFileName@@IP6APAXAAUTArchive@@H2PAX@Z@Z // FUNCTION: SHH360 0x8242a538
 template bool TXMLDataLoader::XML_DeserializeDelegate<TMeshAttachmentInfo>(const char*, TMeshAttachmentInfo&, const TFileName&, unsigned int, void* (*)(TArchive&, int, const TFileName&, void*));

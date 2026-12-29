@@ -1074,7 +1074,7 @@ template void TXMLPropertyTextStreamWriter::Serialize<TSilentHillMapDatabase>(TX
 // FUNCTION: SHH 0x10d7ac40 ??$XML_ElementList@UTSilentHillMap@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTSilentHillMap@@@@H@Z // FUNCTION: SHH360 0x82ab8750
 // FUNCTION: SHH 0x10d7de00 ??$Move@PAUTSilentHillMap@@PAU1@@opt@@YAXPAUTSilentHillMap@@00@Z // FUNCTION: SHH360 0x82ab6998
 // FUNCTION: SHH 0x10d7e1d0 ??$placement_new@UTSilentHillMap@@U1@@@YAPAUTSilentHillMap@@PAXABU0@@Z // FUNCTION: SHH360 0x82ab4828
-// FUNCTION: SHH 0x10d7c7b0 ??$Res_DeserializeBinary@UTSilentHillMapDatabase@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // STUB: SHH360 0x82ab8eb8
+// FUNCTION: SHH 0x10d7c7b0 ??$Res_DeserializeBinary@UTSilentHillMapDatabase@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // FUNCTION: SHH360 0x82ab8eb8
 #include "XMLDataLoader.hpp"
 template void* TXMLDataLoader::Res_DeserializeBinary<TSilentHillMapDatabase>(TArchive&, int, TFileName const&, void*);
 // FUNCTION: SHH 0x10d7cce0 ??$Res_DeserializeText@UTSilentHillMapDatabase@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // STUB: SHH360 0x82ab9290
@@ -1093,7 +1093,7 @@ template bool TXMLPropertyArchiveHandler::XML_DeserializeText<TSilentHillMapData
 template void TXMLPropertyFormatter::Deserialize<TSilentHillMapDatabase>(char const*, TSilentHillMapDatabase&, TXMLPropNodeLink const*);
 // FUNCTION: SHH 0x10d7ae40 ??$XML_Deserialize@UTSilentHillMapDatabase@@@TXMLDataLoader@@SA_NPBDAAUTSilentHillMapDatabase@@ABUTFileName@@_N@Z // FUNCTION: SHH360 0x82ab93b0
 // FUNCTION: SHH 0x10d7c950 ??$XML_DeserializeDelegate@UTSilentHillMapDatabase@@@TXMLDataLoader@@SA_NPBDAAUTSilentHillMapDatabase@@ABUTFileName@@IP6APAXAAUTArchive@@H2PAX@Z@Z // FUNCTION: SHH360 0x82ab4550
-// FUNCTION: SHH 0x10d7cea0 ??$XML_SerializeBinaryOnlyIfNeeded@UTSilentHillMapDatabase@@@TXMLDataLoader@@SAXAAUTSilentHillMapDatabase@@ABUTFileName@@I@Z // STUB: SHH360 0x82ab8fb8
+// FUNCTION: SHH 0x10d7cea0 ??$XML_SerializeBinaryOnlyIfNeeded@UTSilentHillMapDatabase@@@TXMLDataLoader@@SAXAAUTSilentHillMapDatabase@@ABUTFileName@@I@Z // FUNCTION: SHH360 0x82ab8fb8
 
 // FUNCTION: SHH360 0x82ab2290 ?GetRZ@TMatrix4@@QBAABUTVector@@XZ
 // FUNCTION: SHH360 0x82ab23e0 ?GetRTTIName@IMapCorner@@SAPBDXZ

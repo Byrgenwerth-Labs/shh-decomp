@@ -577,7 +577,7 @@ template TArray<InstanceTemplates::TXMLPropertyTemplate>& TArray<InstanceTemplat
 // FUNCTION: SHH 0x10339320 ??_G?$TScriptDefTemplate@UIInstance@@@@UAEPAXI@Z // FUNCTION: SHH360 0x823fb620
 // FUNCTION: SHH 0x10338c90 ??$Serialize@UTXMLPropertyTemplateContainer@InstanceTemplates@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAUTXMLPropertyTemplateContainer@InstanceTemplates@@AAUTArchive@@@Z // FUNCTION: SHH360 0x823fc938
 template void TXMLPropertyTextStreamWriter::Serialize<InstanceTemplates::TXMLPropertyTemplateContainer>(TXMLPropertyFormatter&, char const*, InstanceTemplates::TXMLPropertyTemplateContainer&, TArchive&);
-// FUNCTION: SHH 0x10337910 ??$Res_DeserializeBinary@UTXMLPropertyTemplateContainer@InstanceTemplates@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // STUB: SHH360 0x823fcef8
+// FUNCTION: SHH 0x10337910 ??$Res_DeserializeBinary@UTXMLPropertyTemplateContainer@InstanceTemplates@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // FUNCTION: SHH360 0x823fcef8
 template void* TXMLDataLoader::Res_DeserializeBinary<InstanceTemplates::TXMLPropertyTemplateContainer>(TArchive&, int, TFileName const&, void*);
 // FUNCTION: SHH 0x10337e50 ??$Res_DeserializeText@UTXMLPropertyTemplateContainer@InstanceTemplates@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // STUB: SHH360 0x823fcb70
 template void* TXMLDataLoader::Res_DeserializeText<InstanceTemplates::TXMLPropertyTemplateContainer>(TArchive&, int, TFileName const&, void*);
@@ -597,7 +597,7 @@ template void TXMLPropertyFormatter::Deserialize<InstanceTemplates::TXMLProperty
 template bool TXMLDataLoader::XML_Deserialize<InstanceTemplates::TXMLPropertyTemplateContainer>(const char*, InstanceTemplates::TXMLPropertyTemplateContainer&, const TFileName&, bool);
 // FUNCTION: SHH 0x10337ab0 ??$XML_DeserializeDelegate@UTXMLPropertyTemplateContainer@InstanceTemplates@@@TXMLDataLoader@@SA_NPBDAAUTXMLPropertyTemplateContainer@InstanceTemplates@@ABUTFileName@@IP6APAXAAUTArchive@@H2PAX@Z@Z // FUNCTION: SHH360 0x823fb670
 template bool TXMLDataLoader::XML_DeserializeDelegate<InstanceTemplates::TXMLPropertyTemplateContainer>(const char*, InstanceTemplates::TXMLPropertyTemplateContainer&, const TFileName&, unsigned int, void* (*)(TArchive&, int, const TFileName&, void*));
-// FUNCTION: SHH 0x10338010 ??$XML_SerializeBinaryOnlyIfNeeded@UTXMLPropertyTemplateContainer@InstanceTemplates@@@TXMLDataLoader@@SAXAAUTXMLPropertyTemplateContainer@InstanceTemplates@@ABUTFileName@@I@Z // STUB: SHH360 0x823fcff8
+// FUNCTION: SHH 0x10338010 ??$XML_SerializeBinaryOnlyIfNeeded@UTXMLPropertyTemplateContainer@InstanceTemplates@@@TXMLDataLoader@@SAXAAUTXMLPropertyTemplateContainer@InstanceTemplates@@ABUTFileName@@I@Z // FUNCTION: SHH360 0x823fcff8
 template void TXMLDataLoader::XML_SerializeBinaryOnlyIfNeeded<InstanceTemplates::TXMLPropertyTemplateContainer>(InstanceTemplates::TXMLPropertyTemplateContainer&, const TFileName&, unsigned int);
 
 // Inline and compiler-generated functions emitted by this object.

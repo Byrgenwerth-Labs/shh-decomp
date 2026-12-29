@@ -322,7 +322,7 @@ template void TXMLPropertyTextStreamWriter::Serialize<TSilentHillObjectiveDataba
 // FUNCTION: SHH 0x10d81530 ??$XML_ElementList@UTSilentHillObjective@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTSilentHillObjective@@@@H@Z // FUNCTION: SHH360 0x82abccf0
 #include "XMLDataLoader.hpp"
 template void TXMLPropertyFormatter::XML_ElementList<TSilentHillObjective>(char const*, TArray<TSilentHillObjective>&, int);
-// FUNCTION: SHH 0x10d83140 ??$Res_DeserializeBinary@UTSilentHillObjectiveDatabase@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // STUB: SHH360 0x82abd458
+// FUNCTION: SHH 0x10d83140 ??$Res_DeserializeBinary@UTSilentHillObjectiveDatabase@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // FUNCTION: SHH360 0x82abd458
 template void* TXMLDataLoader::Res_DeserializeBinary<TSilentHillObjectiveDatabase>(TArchive&, int, TFileName const&, void*);
 // FUNCTION: SHH 0x10d83670 ??$Res_DeserializeText@UTSilentHillObjectiveDatabase@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // STUB: SHH360 0x82abd830
 template void* TXMLDataLoader::Res_DeserializeText<TSilentHillObjectiveDatabase>(TArchive&, int, TFileName const&, void*);
@@ -340,7 +340,7 @@ template bool TXMLPropertyArchiveHandler::XML_DeserializeText<TSilentHillObjecti
 template void TXMLPropertyFormatter::Deserialize<TSilentHillObjectiveDatabase>(char const*, TSilentHillObjectiveDatabase&, TXMLPropNodeLink const*);
 // FUNCTION: SHH 0x10d81730 ??$XML_Deserialize@UTSilentHillObjectiveDatabase@@@TXMLDataLoader@@SA_NPBDAAUTSilentHillObjectiveDatabase@@ABUTFileName@@_N@Z // FUNCTION: SHH360 0x82abd950
 // FUNCTION: SHH 0x10d832e0 ??$XML_DeserializeDelegate@UTSilentHillObjectiveDatabase@@@TXMLDataLoader@@SA_NPBDAAUTSilentHillObjectiveDatabase@@ABUTFileName@@IP6APAXAAUTArchive@@H2PAX@Z@Z // FUNCTION: SHH360 0x82abac38
-// FUNCTION: SHH 0x10d83830 ??$XML_SerializeBinaryOnlyIfNeeded@UTSilentHillObjectiveDatabase@@@TXMLDataLoader@@SAXAAUTSilentHillObjectiveDatabase@@ABUTFileName@@I@Z // STUB: SHH360 0x82abd558
+// FUNCTION: SHH 0x10d83830 ??$XML_SerializeBinaryOnlyIfNeeded@UTSilentHillObjectiveDatabase@@@TXMLDataLoader@@SAXAAUTSilentHillObjectiveDatabase@@ABUTFileName@@I@Z // FUNCTION: SHH360 0x82abd558
 
 // FUNCTION: SHH360 0x82aba110 ?SetObjectiveState@TSilentHillObjective@@QAAXW4EObjectiveState@@@Z
 // FUNCTION: SHH360 0x82aba118 ?GetObjectiveState@TSilentHillObjective@@QBA?AW4EObjectiveState@@XZ

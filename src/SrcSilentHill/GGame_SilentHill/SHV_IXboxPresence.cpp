@@ -884,7 +884,7 @@ template void TXMLPropertyTextStreamWriter::XML_ElementList<TSilentHillRP_Locati
 template void TXMLPropertyFormatter::XML_ElementList<TSilentHillRP_Mode>(char const*, TArray<TSilentHillRP_Mode>&, int);
 // FUNCTION: SHH 0x10e46f00 ??$XML_ElementList@UTSilentHillRP_LocationEntry@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTSilentHillRP_LocationEntry@@@@H@Z // FUNCTION: SHH360 0x82b3f390
 template void TXMLPropertyFormatter::XML_ElementList<TSilentHillRP_LocationEntry>(char const*, TArray<TSilentHillRP_LocationEntry>&, int);
-// FUNCTION: SHH 0x10e47440 ??$Res_DeserializeBinary@UTSilentHillRichPresenceDatabase@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // STUB: SHH360 0x82b3fbf0
+// FUNCTION: SHH 0x10e47440 ??$Res_DeserializeBinary@UTSilentHillRichPresenceDatabase@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // FUNCTION: SHH360 0x82b3fbf0
 template void* TXMLDataLoader::Res_DeserializeBinary<TSilentHillRichPresenceDatabase>(TArchive&, int, TFileName const&, void*);
 // FUNCTION: SHH 0x10e47980 ??$Res_DeserializeText@UTSilentHillRichPresenceDatabase@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // STUB: SHH360 0x82b3ffc8
 template void* TXMLDataLoader::Res_DeserializeText<TSilentHillRichPresenceDatabase>(TArchive&, int, TFileName const&, void*);
@@ -902,7 +902,7 @@ template bool TXMLPropertyArchiveHandler::XML_DeserializeText<TSilentHillRichPre
 template void TXMLPropertyFormatter::Deserialize<TSilentHillRichPresenceDatabase>(char const*, TSilentHillRichPresenceDatabase&, TXMLPropNodeLink const*);
 // FUNCTION: SHH 0x10e45f40 ??$XML_Deserialize@UTSilentHillRichPresenceDatabase@@@TXMLDataLoader@@SA_NPBDAAUTSilentHillRichPresenceDatabase@@ABUTFileName@@_N@Z // FUNCTION: SHH360 0x82b400e8
 // FUNCTION: SHH 0x10e475e0 ??$XML_DeserializeDelegate@UTSilentHillRichPresenceDatabase@@@TXMLDataLoader@@SA_NPBDAAUTSilentHillRichPresenceDatabase@@ABUTFileName@@IP6APAXAAUTArchive@@H2PAX@Z@Z // FUNCTION: SHH360 0x82b3c4d0
-// FUNCTION: SHH 0x10e47b40 ??$XML_SerializeBinaryOnlyIfNeeded@UTSilentHillRichPresenceDatabase@@@TXMLDataLoader@@SAXAAUTSilentHillRichPresenceDatabase@@ABUTFileName@@I@Z // STUB: SHH360 0x82b3fcf0
+// FUNCTION: SHH 0x10e47b40 ??$XML_SerializeBinaryOnlyIfNeeded@UTSilentHillRichPresenceDatabase@@@TXMLDataLoader@@SAXAAUTSilentHillRichPresenceDatabase@@ABUTFileName@@I@Z // FUNCTION: SHH360 0x82b3fcf0
 
 // FUNCTION: SHH360 0x82b3bb88 ?GetName@TSilentHillRP_LocationEntry@@QAAPBDXZ
 // FUNCTION: SHH360 0x82b3bb90 ?GetId@TSilentHillRP_LocationEntry@@QBAIXZ

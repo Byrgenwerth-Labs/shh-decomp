@@ -1284,7 +1284,7 @@ template void TArray<TXMLFontGroup>::Add<TXMLFontGroup const*>(TXMLFontGroup con
 
 // FUNCTION: SHH 0x10294120 ??$Serialize@UTXMLFont@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAUTXMLFont@@AAUTArchive@@@Z // FUNCTION: SHH360 0x823793c8
 template void TXMLPropertyTextStreamWriter::Serialize<TXMLFont>(TXMLPropertyFormatter&, char const*, TXMLFont&, TArchive&);
-// FUNCTION: SHH 0x1028cc50 ??$Res_DeserializeBinary@UTXMLFont@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // STUB: SHH360 0x82379a48
+// FUNCTION: SHH 0x1028cc50 ??$Res_DeserializeBinary@UTXMLFont@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // FUNCTION: SHH360 0x82379a48
 #include "XMLDataLoader.hpp"
 template void* TXMLDataLoader::Res_DeserializeBinary<TXMLFont>(TArchive&, int, TFileName const&, void*);
 // FUNCTION: SHH 0x1028d170 ??$Res_DeserializeText@UTXMLFont@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // STUB: SHH360 0x82379e20
@@ -1311,7 +1311,7 @@ template void TXMLPropertyFormatter::Deserialize<TXMLFont>(char const*, TXMLFont
 template bool TXMLDataLoader::XML_Deserialize<TXMLFont>(const char*, TXMLFont&, const TFileName&, bool);
 // FUNCTION: SHH 0x1028cdf0 ??$XML_DeserializeDelegate@UTXMLFont@@@TXMLDataLoader@@SA_NPBDAAUTXMLFont@@ABUTFileName@@IP6APAXAAUTArchive@@H2PAX@Z@Z // FUNCTION: SHH360 0x8236e3b0
 template bool TXMLDataLoader::XML_DeserializeDelegate<TXMLFont>(const char*, TXMLFont&, const TFileName&, unsigned int, void* (*)(TArchive&, int, const TFileName&, void*));
-// FUNCTION: SHH 0x1028d330 ??$XML_SerializeBinaryOnlyIfNeeded@UTXMLFont@@@TXMLDataLoader@@SAXAAUTXMLFont@@ABUTFileName@@I@Z // STUB: SHH360 0x82379b48
+// FUNCTION: SHH 0x1028d330 ??$XML_SerializeBinaryOnlyIfNeeded@UTXMLFont@@@TXMLDataLoader@@SAXAAUTXMLFont@@ABUTFileName@@I@Z // FUNCTION: SHH360 0x82379b48
 template void TXMLDataLoader::XML_SerializeBinaryOnlyIfNeeded<TXMLFont>(TXMLFont&, const TFileName&, unsigned int);
 // FUNCTION: SHH 0x1028f220 ??$UninitializedCopy@PAUTCustomText@@PAU1@@opt@@YAXPAUTCustomText@@00@Z // FUNCTION: SHH360 0x82376e78
 template void opt::UninitializedCopy<TCustomText*, TCustomText*>(TCustomText*, TCustomText*, TCustomText*);

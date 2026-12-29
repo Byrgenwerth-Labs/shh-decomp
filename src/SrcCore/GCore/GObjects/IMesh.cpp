@@ -1655,7 +1655,7 @@ template void TXMLPropertyTextStreamWriter::Serialize<IMeshVariationManager::TXM
 // FUNCTION: SHH 0x10423e70 ??$XML_SerializeBinary@UTXML@IMeshVariationManager@@@TXMLDataLoader@@SA_NAAUTXML@IMeshVariationManager@@ABUTFileName@@@Z // STUB: SHH360 0x824928b8
 #include "XMLDataLoader.hpp"
 template bool TXMLDataLoader::XML_SerializeBinary<IMeshVariationManager::TXML>(IMeshVariationManager::TXML&, TFileName const&);
-// FUNCTION: SHH 0x10424ae0 ??$Res_DeserializeBinary@UTXML@IMeshVariationManager@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // STUB: SHH360 0x824929b0
+// FUNCTION: SHH 0x10424ae0 ??$Res_DeserializeBinary@UTXML@IMeshVariationManager@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // FUNCTION: SHH360 0x824929b0
 template void* TXMLDataLoader::Res_DeserializeBinary<IMeshVariationManager::TXML>(TArchive&, int, TFileName const&, void*);
 // FUNCTION: SHH 0x10425000 ??$Res_DeserializeText@UTXML@IMeshVariationManager@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // STUB: SHH360 0x82492d88
 template void* TXMLDataLoader::Res_DeserializeText<IMeshVariationManager::TXML>(TArchive&, int, TFileName const&, void*);
@@ -1679,7 +1679,7 @@ template void TXMLPropertyFormatter::Deserialize<IMeshVariationManager::TXML>(ch
 template bool TXMLDataLoader::XML_Deserialize<IMeshVariationManager::TXML>(const char*, IMeshVariationManager::TXML&, const TFileName&, bool);
 // FUNCTION: SHH 0x10424c80 ??$XML_DeserializeDelegate@UTXML@IMeshVariationManager@@@TXMLDataLoader@@SA_NPBDAAUTXML@IMeshVariationManager@@ABUTFileName@@IP6APAXAAUTArchive@@H2PAX@Z@Z // FUNCTION: SHH360 0x82489870
 template bool TXMLDataLoader::XML_DeserializeDelegate<IMeshVariationManager::TXML>(const char*, IMeshVariationManager::TXML&, const TFileName&, unsigned int, void* (*)(TArchive&, int, const TFileName&, void*));
-// FUNCTION: SHH 0x104251c0 ??$XML_SerializeBinaryOnlyIfNeeded@UTXML@IMeshVariationManager@@@TXMLDataLoader@@SAXAAUTXML@IMeshVariationManager@@ABUTFileName@@I@Z // STUB: SHH360 0x82492ab0
+// FUNCTION: SHH 0x104251c0 ??$XML_SerializeBinaryOnlyIfNeeded@UTXML@IMeshVariationManager@@@TXMLDataLoader@@SAXAAUTXML@IMeshVariationManager@@ABUTFileName@@I@Z // FUNCTION: SHH360 0x82492ab0
 template void TXMLDataLoader::XML_SerializeBinaryOnlyIfNeeded<IMeshVariationManager::TXML>(IMeshVariationManager::TXML&, const TFileName&, unsigned int);
 // FUNCTION: SHH 0x104299e0 ??_G?$TScriptDefTemplate@UIMeshVariationManager@@@@UAEPAXI@Z // FUNCTION: SHH360 0x824892d0
 // FUNCTION: SHH 0x10422190 ??1TRigidBodyData@physics@@QAE@XZ

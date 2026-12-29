@@ -709,7 +709,7 @@ void TProjectileManager::CleanupSingleton() // FUNCTION: SHH 0x104bb760
 // FUNCTION: SHH 0x104bfcc0 ??$XML_ElementInstanceList@UTProjectileTemplate@@UTProjectileTemplateController@@@TXMLPropertyFormatter@@QAEXABUTProjectileTemplateController@@AAU?$TArray@PAUTProjectileTemplate@@@@H@Z // FUNCTION: SHH360 0x824f9538
 #include "XMLDataLoader.hpp"
 template void TXMLPropertyFormatter::XML_ElementInstanceList<TProjectileTemplate, TProjectileTemplateController>(TProjectileTemplateController const&, TArray<TProjectileTemplate*>&, int);
-// FUNCTION: SHH 0x104c0660 ??$Res_DeserializeBinary@UTProjectileManager@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // STUB: SHH360 0x824f9a78
+// FUNCTION: SHH 0x104c0660 ??$Res_DeserializeBinary@UTProjectileManager@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // FUNCTION: SHH360 0x824f9a78
 template void* TXMLDataLoader::Res_DeserializeBinary<TProjectileManager>(TArchive&, int, TFileName const&, void*);
 // FUNCTION: SHH 0x104c0b70 ??$Res_DeserializeText@UTProjectileManager@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // STUB: SHH360 0x824f95d8
 template void* TXMLDataLoader::Res_DeserializeText<TProjectileManager>(TArchive&, int, TFileName const&, void*);
@@ -737,7 +737,7 @@ template void TXMLPropertyFormatter::Deserialize<TProjectileManager>(char const*
 template bool TXMLDataLoader::XML_Deserialize<TProjectileManager>(const char*, TProjectileManager&, const TFileName&, bool);
 // FUNCTION: SHH 0x104c0800 ??$XML_DeserializeDelegate@UTProjectileManager@@@TXMLDataLoader@@SA_NPBDAAUTProjectileManager@@ABUTFileName@@IP6APAXAAUTArchive@@H2PAX@Z@Z // FUNCTION: SHH360 0x824f59e8
 template bool TXMLDataLoader::XML_DeserializeDelegate<TProjectileManager>(const char*, TProjectileManager&, const TFileName&, unsigned int, void* (*)(TArchive&, int, const TFileName&, void*));
-// FUNCTION: SHH 0x104c0d30 ??$XML_SerializeBinaryOnlyIfNeeded@UTProjectileManager@@@TXMLDataLoader@@SAXAAUTProjectileManager@@ABUTFileName@@I@Z // STUB: SHH360 0x824f9b78
+// FUNCTION: SHH 0x104c0d30 ??$XML_SerializeBinaryOnlyIfNeeded@UTProjectileManager@@@TXMLDataLoader@@SAXAAUTProjectileManager@@ABUTFileName@@I@Z // FUNCTION: SHH360 0x824f9b78
 template void TXMLDataLoader::XML_SerializeBinaryOnlyIfNeeded<TProjectileManager>(TProjectileManager&, const TFileName&, unsigned int);
 // FUNCTION: SHH 0x104be370 ??1TAttachmentInfo@@QAE@XZ // FUNCTION: SHH360 0x824f5490
 // FUNCTION: SHH 0x104c16c0 ??4TProjectileManager@@QAEAAU0@ABU0@@Z

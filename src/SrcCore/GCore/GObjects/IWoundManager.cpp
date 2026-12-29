@@ -5521,7 +5521,7 @@ template void TXMLPropertyBinaryStreamReader::XML_ChildValueList<TIDString>(TXML
 template void TXMLPropertyTextStreamWriter::XML_ChildValueList<TIDString>(TXMLPropertyFormatter&, char const*, TArray<TIDString>&);
 // FUNCTION: SHH 0x102f0730 ??$XML_ChildValueList@UTIDString@@@TXMLPropertyBinaryStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTIDString@@@@@Z // FUNCTION: SHH360 0x823a34f0
 template void TXMLPropertyBinaryStreamWriter::XML_ChildValueList<TIDString>(TXMLPropertyFormatter&, char const*, TArray<TIDString>&);
-// FUNCTION: SHH 0x102f27a0 ??$Res_DeserializeBinary@UTWoundXML@IWoundManager@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // STUB: SHH360 0x823c6918
+// FUNCTION: SHH 0x102f27a0 ??$Res_DeserializeBinary@UTWoundXML@IWoundManager@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // FUNCTION: SHH360 0x823c6918
 template void* TXMLDataLoader::Res_DeserializeBinary<IWoundManager::TWoundXML>(TArchive&, int, TFileName const&, void*);
 // FUNCTION: SHH 0x102f2cb0 ??$Res_DeserializeText@UTWoundXML@IWoundManager@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // STUB: SHH360 0x823c6cf0
 template void* TXMLDataLoader::Res_DeserializeText<IWoundManager::TWoundXML>(TArchive&, int, TFileName const&, void*);
@@ -5541,7 +5541,7 @@ template void TXMLPropertyFormatter::Deserialize<IWoundManager::TWoundXML>(char 
 template bool TXMLDataLoader::XML_Deserialize<IWoundManager::TWoundXML>(const char*, IWoundManager::TWoundXML&, const TFileName&, bool);
 // FUNCTION: SHH 0x102f2940 ??$XML_DeserializeDelegate@UTWoundXML@IWoundManager@@@TXMLDataLoader@@SA_NPBDAAUTWoundXML@IWoundManager@@ABUTFileName@@IP6APAXAAUTArchive@@H2PAX@Z@Z // FUNCTION: SHH360 0x8239dfa8
 template bool TXMLDataLoader::XML_DeserializeDelegate<IWoundManager::TWoundXML>(const char*, IWoundManager::TWoundXML&, const TFileName&, unsigned int, void* (*)(TArchive&, int, const TFileName&, void*));
-// FUNCTION: SHH 0x102f2e70 ??$XML_SerializeBinaryOnlyIfNeeded@UTWoundXML@IWoundManager@@@TXMLDataLoader@@SAXAAUTWoundXML@IWoundManager@@ABUTFileName@@I@Z // STUB: SHH360 0x823c6a18
+// FUNCTION: SHH 0x102f2e70 ??$XML_SerializeBinaryOnlyIfNeeded@UTWoundXML@IWoundManager@@@TXMLDataLoader@@SAXAAUTWoundXML@IWoundManager@@ABUTFileName@@I@Z // FUNCTION: SHH360 0x823c6a18
 template void TXMLDataLoader::XML_SerializeBinaryOnlyIfNeeded<IWoundManager::TWoundXML>(IWoundManager::TWoundXML&, const TFileName&, unsigned int);
 
 // Inline and compiler-generated functions emitted in this object.
