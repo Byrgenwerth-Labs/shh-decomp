@@ -1049,7 +1049,7 @@ inline TSubtable_Rule::TSubtable_Rule() // FUNCTION: SHH 0x1070f9b0 // FUNCTION:
 inline TSubtable::TSubtable() : defaultHandler(false) {} // FUNCTION: SHH 0x1070feb0 // FUNCTION: SHH360 0x826883d0
 inline TSubtable::~TSubtable() { ClearAndDelete(dMove); ClearAndDelete(dRule); } // FUNCTION: SHH 0x1070ff20 // FUNCTION: SHH360 0x8268b1e0
 
-static void GetIntPair(int* p1, int* p2, const char* sourceIn) // FUNCTION: SHH 0x1070c870 static GetIntPair
+static void GetIntPair(int* p1, int* p2, const char* sourceIn) // FUNCTION: SHH 0x1070c870 static GetIntPair // FUNCTION: SHH360 0x82685a70 static GetIntPair
 {
 	*p1 = *p2 = LONG_UNSET;
 	if (sourceIn[0])
@@ -1070,7 +1070,7 @@ static void GetIntPair(int* p1, int* p2, const char* sourceIn) // FUNCTION: SHH 
 		}
 	}
 }
-static void GetFloatPair(float* p1, float* p2, const char* sourceIn) // FUNCTION: SHH 0x1070c950 static GetFloatPair
+static void GetFloatPair(float* p1, float* p2, const char* sourceIn) // FUNCTION: SHH 0x1070c950 static GetFloatPair // FUNCTION: SHH360 0x82685b30 static GetFloatPair
 {
 	*p1 = *p2 = 0.0f;
 	if (sourceIn[0])
@@ -1087,7 +1087,7 @@ static void GetFloatPair(float* p1, float* p2, const char* sourceIn) // FUNCTION
 		}
 	}
 }
-static bool GetIntMomentum(int* x, int* y, int* z, const char* sourceIn) // FUNCTION: SHH 0x1070c9c0 static GetIntMomentum
+static bool GetIntMomentum(int* x, int* y, int* z, const char* sourceIn) // FUNCTION: SHH 0x1070c9c0 static GetIntMomentum // FUNCTION: SHH360 0x82685bb0 static GetIntMomentum
 {
 	*x = *y = *z = 0;
 	if (sourceIn[0])
@@ -1114,7 +1114,7 @@ static bool GetIntMomentum(int* x, int* y, int* z, const char* sourceIn) // FUNC
 	else
 		return false;
 }
-static void GetIntTriplet(int* x, int* y, int* z, const char* sourceIn) // FUNCTION: SHH 0x1070ca50 static GetIntTriplet
+static void GetIntTriplet(int* x, int* y, int* z, const char* sourceIn) // FUNCTION: SHH 0x1070ca50 static GetIntTriplet // FUNCTION: SHH360 0x82685c60 static GetIntTriplet
 {
 	*x = *y = *z = LONG_UNSET;
 	if (sourceIn[0])

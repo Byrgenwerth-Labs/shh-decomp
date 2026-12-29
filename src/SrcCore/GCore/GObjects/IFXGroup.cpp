@@ -428,7 +428,7 @@ void IFXGroup::UpdatePosition(const TMatrix4& mat) // FUNCTION: SHH 0x107b6280 /
 
 
 
-void IFXGroup::Tick(const TGTickParams& params) // FUNCTION: SHH 0x107b5d70 // STUB: SHH360 0x826fa130
+void IFXGroup::Tick(const TGTickParams& params) // FUNCTION: SHH 0x107b5d70 // FUNCTION: SHH360 0x826fa130
 { TScopeTimer st_IFXGroup_Tick(__FILE__, __LINE__, "IFXGroup_Tick");
 	IObject::Tick(params);
 	if (m_nObjectID)

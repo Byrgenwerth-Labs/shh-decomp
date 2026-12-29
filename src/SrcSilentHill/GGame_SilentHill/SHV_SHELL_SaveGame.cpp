@@ -205,57 +205,57 @@ void ConvertDateTimeToString(const Sessions::TSessionDateTime& dateTime, TString
 #include "CommandManager.h"
 namespace
 {
-	const unsigned char COMMAND_UI_LEFT = 38;
-	const unsigned char COMMAND_UI_RIGHT = 39;
-	const unsigned char COMMAND_UI_UP = 40;
-	const unsigned char COMMAND_UI_DOWN = 41;
-	const unsigned char COMMAND_UI_SELECT = 46;
-	const unsigned char COMMAND_UI_BACK = 49;
-	const unsigned char COMMAND_UI_X = 54;
-	const unsigned char COMMAND_UI_Y = 55;
+	const TCommandId COMMAND_UI_LEFT = TCommandId(38);
+	const TCommandId COMMAND_UI_RIGHT = TCommandId(39);
+	const TCommandId COMMAND_UI_UP = TCommandId(40);
+	const TCommandId COMMAND_UI_DOWN = TCommandId(41);
+	const TCommandId COMMAND_UI_SELECT = TCommandId(46);
+	const TCommandId COMMAND_UI_BACK = TCommandId(49);
+	const TCommandId COMMAND_UI_X = TCommandId(54);
+	const TCommandId COMMAND_UI_Y = TCommandId(55);
 }
 
-void _UI::TCheatCodeChecker::Update() // FUNCTION: SHH 0x10dc2f00 // STUB: SHH360 0x82ae6340
+void _UI::TCheatCodeChecker::Update() // FUNCTION: SHH 0x10dc2f00 // FUNCTION: SHH360 0x82ae6340
 {
 	if (IsEntered())
 		return;
 
-	if (!static_cast<TCommandManager*>(TCommandManager::GetSingleton())->GetInputStream(static_cast<unsigned char>(m_inputStream)))
+	if (!static_cast<TCommandManager*>(TCommandManager::GetSingleton())->GetInputStream(static_cast<TInputStreamId>(m_inputStream)))
 		return;
 
-	if (TGO::GetButton(static_cast<unsigned char>(m_dCheatStack[0]), static_cast<unsigned char>(m_inputStream), true))
+	if (TGO::GetButton(static_cast<TCommandId>(m_dCheatStack[0]), static_cast<TInputStreamId>(m_inputStream), true))
 	{
 		m_dCheatStack.Remove(0);
 	}
-	else if (TGO::GetButton(COMMAND_UI_DOWN, static_cast<unsigned char>(m_inputStream), true))
+	else if (TGO::GetButton(COMMAND_UI_DOWN, static_cast<TInputStreamId>(m_inputStream), true))
 	{
 		m_bFailed = true;
 	}
-	else if (TGO::GetButton(COMMAND_UI_UP, static_cast<unsigned char>(m_inputStream), true))
+	else if (TGO::GetButton(COMMAND_UI_UP, static_cast<TInputStreamId>(m_inputStream), true))
 	{
 		m_bFailed = true;
 	}
-	else if (TGO::GetButton(COMMAND_UI_LEFT, static_cast<unsigned char>(m_inputStream), true))
+	else if (TGO::GetButton(COMMAND_UI_LEFT, static_cast<TInputStreamId>(m_inputStream), true))
 	{
 		m_bFailed = true;
 	}
-	else if (TGO::GetButton(COMMAND_UI_RIGHT, static_cast<unsigned char>(m_inputStream), true))
+	else if (TGO::GetButton(COMMAND_UI_RIGHT, static_cast<TInputStreamId>(m_inputStream), true))
 	{
 		m_bFailed = true;
 	}
-	else if (TGO::GetButton(COMMAND_UI_SELECT, static_cast<unsigned char>(m_inputStream), true))
+	else if (TGO::GetButton(COMMAND_UI_SELECT, static_cast<TInputStreamId>(m_inputStream), true))
 	{
 		m_bFailed = true;
 	}
-	else if (TGO::GetButton(COMMAND_UI_BACK, static_cast<unsigned char>(m_inputStream), true))
+	else if (TGO::GetButton(COMMAND_UI_BACK, static_cast<TInputStreamId>(m_inputStream), true))
 	{
 		m_bFailed = true;
 	}
-	else if (TGO::GetButton(COMMAND_UI_X, static_cast<unsigned char>(m_inputStream), true))
+	else if (TGO::GetButton(COMMAND_UI_X, static_cast<TInputStreamId>(m_inputStream), true))
 	{
 		m_bFailed = true;
 	}
-	else if (TGO::GetButton(COMMAND_UI_Y, static_cast<unsigned char>(m_inputStream), true))
+	else if (TGO::GetButton(COMMAND_UI_Y, static_cast<TInputStreamId>(m_inputStream), true))
 	{
 		m_bFailed = true;
 	}

@@ -158,3 +158,4 @@ void TWeaponComponentCasing::Tick(const TGTickParams& params) // FUNCTION: SHH 0
 
 // FUNCTION: SHH360 0x824b6b78 ?GetRTTIName@TWeaponComponentCasing@@SAPBDXZ
 // FUNCTION: SHH360 0x824b6be0 ?GetRTTI@TWeaponComponentCasing@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x824b6980 static ValidateName

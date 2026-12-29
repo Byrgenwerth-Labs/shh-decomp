@@ -2177,7 +2177,7 @@ void IInvestigationPuzzle_WireSwap::DisplayActions() // FUNCTION: SHH 0x10e8f9c0
 	}
 }
 
-// FUNCTION: SHH 0x10e94280 static ValidateName
+// FUNCTION: SHH 0x10e94280 static ValidateName // FUNCTION: SHH360 0x82b6b938 static ValidateName
 
 
 

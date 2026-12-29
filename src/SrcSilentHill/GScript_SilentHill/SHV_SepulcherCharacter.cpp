@@ -424,3 +424,4 @@ void char_script_Sepulcher::HandleSepulRotation() // FUNCTION: SHH 0x10a68a50 //
 // FUNCTION: SHH360 0x82d964c0 ??0?$TScriptStateImpl@Uchar_script_Sepulcher@@@scripting@@QAA@PAUchar_script_Sepulcher@@PBDIH@Z
 // FUNCTION: SHH360 0x82d96538 ?GetRTTIName@?$TScriptStateImpl@Uchar_script_Sepulcher@@@scripting@@SAPBDXZ
 // FUNCTION: SHH360 0x82d96f80 ?GetRTTI@?$TScriptStateImpl@Uchar_script_Sepulcher@@@scripting@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82d963e0 ??1char_script_Sepulcher@@UAA@XZ

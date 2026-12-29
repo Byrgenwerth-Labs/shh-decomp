@@ -334,11 +334,15 @@ bool GetExtraIconFileNames(const TString& commandString, TString& fileName) // F
 	return false;
 }
 
-_UI::TTipIcon* _UI::TUITipScreenItem::GetCorrectTipIcon(unsigned short* pCommand) const // FUNCTION: SHH 0x10d6c4a0 // STUB: SHH360 0x82aab848
+_UI::TTipIcon* _UI::TUITipScreenItem::GetCorrectTipIcon(unsigned short* pCommand) const // FUNCTION: SHH 0x10d6c4a0 // FUNCTION: SHH360 0x82aab848
 {
 	TString cmdStr(pCommand);
 	int eCommand = static_cast<ISilentHillControllerRemapManager*>(ISilentHillControllerRemapManager::GetSingleton())->GetCommandFromString(cmdStr);
+#ifdef _XBOX
+	const char* pIconName = static_cast<ISilentHillControllerRemapManager*>(ISilentHillControllerRemapManager::GetSingleton())->GetIconFileNameFromCommand(eCommand, false);
+#else
 	const char* pIconName = static_cast<ISilentHillControllerRemapManager*>(ISilentHillControllerRemapManager::GetSingleton())->GetIconFileNameFromCommand((unsigned char)eCommand, false);
+#endif
 	if (!pIconName)
 	{
 		TString extraName;
@@ -346,11 +350,13 @@ _UI::TTipIcon* _UI::TUITipScreenItem::GetCorrectTipIcon(unsigned short* pCommand
 			return 0;
 		pIconName = *extraName;
 	}
+#ifndef _XBOX
 	if (!(unsigned char)IStandard->base.pIF->pDynamicParams->inputstream || static_cast<IMouseCursor*>(IMouseCursor::GetSingleton())->IsCursorEnabled())
 	{
 		if (pIconName)
 			pIconName = "shv_buttonactionpc";
 	}
+#endif
 	for (int i = 0; i < m_dTipIcons.Length(); ++i)
 	{
 		if (!StrICmp(pIconName, *m_dTipIcons[i]->m_IconFileName))
@@ -379,14 +385,20 @@ void _UI::TUIControllerButtonIconChanger::XML_Serialize(TXMLPropertyFormatter& f
 	f.XML_Attr("TargetScreenItem", m_targetScreenItem);
 }
 
-void _UI::TUIControllerButtonIconChanger::Trigger(_UI::TUIElement* pCaller) // FUNCTION: SHH 0x10d6c780 // STUB: SHH360 0x82aab9c0
+void _UI::TUIControllerButtonIconChanger::Trigger(_UI::TUIElement* pCaller) // FUNCTION: SHH 0x10d6c780 // FUNCTION: SHH360 0x82aab9c0
 {
 	Parent::Trigger(pCaller);
 
 	int command = static_cast<ISilentHillControllerRemapManager*>(ISilentHillControllerRemapManager::GetSingleton())->GetCommandFromString(m_commandString);
+#ifdef _XBOX
+	const char* iconFileName = static_cast<ISilentHillControllerRemapManager*>(ISilentHillControllerRemapManager::GetSingleton())->GetIconFileNameFromCommand(command, false);
+#else
 	const char* iconFileName = static_cast<ISilentHillControllerRemapManager*>(ISilentHillControllerRemapManager::GetSingleton())->GetIconFileNameFromCommand((unsigned char)command, false);
+#endif
+#ifndef _XBOX
 	if (!IStandard->base.pIF->pDynamicParams->inputstream || static_cast<IMouseCursor*>(IMouseCursor::GetSingleton())->IsCursorEnabled())
 		iconFileName = "shv_buttonactionpc";
+#endif
 	if (!iconFileName)
 		return;
 

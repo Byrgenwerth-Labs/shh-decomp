@@ -602,3 +602,5 @@ template TScriptState_precision<char_script_Order>::TScriptState_precision(char_
 // FUNCTION: SHH360 0x82c8bf90 ??0?$TScriptStateImpl@Uchar_script_Order@@@scripting@@QAA@PAUchar_script_Order@@PBDIH@Z
 // FUNCTION: SHH360 0x82c8c008 ?GetRTTIName@?$TScriptStateImpl@Uchar_script_Order@@@scripting@@SAPBDXZ
 // FUNCTION: SHH360 0x82c8c890 ?GetRTTI@?$TScriptStateImpl@Uchar_script_Order@@@scripting@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82c8b7e8 ?Set_IgnoreQuadrantToAttack@TAIBrain@@QAAX_N@Z
+// FUNCTION: SHH360 0x82c8d400 ??1char_script_Order@@UAA@XZ

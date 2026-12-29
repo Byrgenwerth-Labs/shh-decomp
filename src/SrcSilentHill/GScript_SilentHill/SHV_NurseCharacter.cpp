@@ -442,3 +442,5 @@ bool char_script_Nurse::Stalk_UpdateAIInput(TAIBrain& Brain) // FUNCTION: SHH 0x
 // FUNCTION: SHH360 0x82d62508 ??0?$TScriptStateImpl@Uchar_script_Nurse@@@scripting@@QAA@PAUchar_script_Nurse@@PBDIH@Z
 // FUNCTION: SHH360 0x82d62580 ?GetRTTIName@?$TScriptStateImpl@Uchar_script_Nurse@@@scripting@@SAPBDXZ
 // FUNCTION: SHH360 0x82d63258 ?GetRTTI@?$TScriptStateImpl@Uchar_script_Nurse@@@scripting@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82d616b8 ?Continue@TScriptData_FormationSector@@QAAXXZ
+// FUNCTION: SHH360 0x82d62430 ??1char_script_Nurse@@UAA@XZ

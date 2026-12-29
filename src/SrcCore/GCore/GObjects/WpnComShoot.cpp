@@ -701,3 +701,4 @@ template void TXMLPropertyFormatter::XML_ElementList<TShootRangeInformation>(cha
 // FUNCTION: SHH360 0x824bea30 ?AddAndGet@?$TArray@UTShootRangeInformation@@@@QAAAAUTShootRangeInformation@@ABU2@@Z
 // FUNCTION: SHH360 0x824beb48 ??$XML_SerializationDelegate@UTShootRangeInformation@@@@YAXAAUTShootRangeInformation@@AAUTXMLPropertyFormatter@@@Z
 // FUNCTION: SHH360 0x824bf060 ??$XML_ElementList@UTShootRangeInformation@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTShootRangeInformation@@@@H@Z
+// FUNCTION: SHH360 0x824bd360 static ValidateName

@@ -105,7 +105,7 @@ bool ISilentHillRadio::Init() // FUNCTION: SHH 0x10dd7860 // FUNCTION: SHH360 0x
 
 }
 
-void ISilentHillRadio::Tick(const TGTickParams& params) // FUNCTION: SHH 0x10dd7910 // STUB: SHH360 0x82aef968
+void ISilentHillRadio::Tick(const TGTickParams& params) // FUNCTION: SHH 0x10dd7910 // FUNCTION: SHH360 0x82aef968
 {
 	TScopeTimer timer(__FILE__, __LINE__, "ISilentHillRadio");
 

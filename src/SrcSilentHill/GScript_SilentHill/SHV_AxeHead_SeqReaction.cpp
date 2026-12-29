@@ -876,3 +876,4 @@ SCRIPT_SEQUENCE_EVENTS(seq_AxeHead_OnBack_Death) // FUNCTION: SHH 0x109a78d0 // 
 SCRIPT_SEQUENCE_TICK(seq_AxeHead_OnBack_Death, char_script_AxeHead) // FUNCTION: SHH 0x109a7a40 // FUNCTION: SHH360 0x82d09480
 
 SCRIPT_SEQUENCE_INSTANCE(seq_AxeHead_OnBack_Death) // FUNCTION: SHH360 0x82d0fad0
+// FUNCTION: SHH360 0x82d06f90 ??0TLengthModCondition@scripting@@QAA@H@Z

@@ -266,3 +266,6 @@ template void TScriptState_stalk<char_script_Curtis>::ExecuteMoves(float);
 // FUNCTION: SHH360 0x82c8e670 ??0?$TScriptStateImpl@Uchar_script_Curtis@@@scripting@@QAA@PAUchar_script_Curtis@@PBDIH@Z
 // FUNCTION: SHH360 0x82c8e6e8 ?GetRTTIName@?$TScriptStateImpl@Uchar_script_Curtis@@@scripting@@SAPBDXZ
 // FUNCTION: SHH360 0x82c8eb70 ?GetRTTI@?$TScriptStateImpl@Uchar_script_Curtis@@@scripting@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82c8f128 ??0char_script_Curtis@@QAA@PAUTScriptCharacterDef@scripting@@@Z
+// FUNCTION: SHH360 0x82c8f338 ??1char_script_Curtis@@UAA@XZ
+// FUNCTION: SHH360 0x82c8f830 ?Internal_AddWatch@TScrWatch@@SAXHPAXAA_NPADAAU?$TArray@UTScrWatch@@@@@Z

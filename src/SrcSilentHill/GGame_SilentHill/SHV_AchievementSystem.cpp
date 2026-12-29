@@ -714,7 +714,7 @@ template bool TXMLPropertyArchiveHandler::XML_DeserializeText<TSilentHillAchieve
 template void TXMLPropertyFormatter::Deserialize<TSilentHillAchievementsDatabase>(char const*, TSilentHillAchievementsDatabase&, TXMLPropNodeLink const*);
 // FUNCTION: SHH 0x10e1b170 ??$XML_Deserialize@UTSilentHillAchievementsDatabase@@@TXMLDataLoader@@SA_NPBDAAUTSilentHillAchievementsDatabase@@ABUTFileName@@_N@Z // FUNCTION: SHH360 0x82b1f750
 template bool TXMLDataLoader::XML_Deserialize<TSilentHillAchievementsDatabase>(const char*, TSilentHillAchievementsDatabase&, const TFileName&, bool);
-// FUNCTION: SHH 0x10e1c4b0 ??$XML_DeserializeDelegate@UTSilentHillAchievementsDatabase@@@TXMLDataLoader@@SA_NPBDAAUTSilentHillAchievementsDatabase@@ABUTFileName@@IP6APAXAAUTArchive@@H2PAX@Z@Z // STUB: SHH360 0x82b1bc20
+// FUNCTION: SHH 0x10e1c4b0 ??$XML_DeserializeDelegate@UTSilentHillAchievementsDatabase@@@TXMLDataLoader@@SA_NPBDAAUTSilentHillAchievementsDatabase@@ABUTFileName@@IP6APAXAAUTArchive@@H2PAX@Z@Z // FUNCTION: SHH360 0x82b1bc20
 template bool TXMLDataLoader::XML_DeserializeDelegate<TSilentHillAchievementsDatabase>(const char*, TSilentHillAchievementsDatabase&, const TFileName&, unsigned int, void* (*)(TArchive&, int, const TFileName&, void*));
 // FUNCTION: SHH 0x10e1ca00 ??$XML_SerializeBinaryOnlyIfNeeded@UTSilentHillAchievementsDatabase@@@TXMLDataLoader@@SAXAAUTSilentHillAchievementsDatabase@@ABUTFileName@@I@Z // STUB: SHH360 0x82b1f358
 template void TXMLDataLoader::XML_SerializeBinaryOnlyIfNeeded<TSilentHillAchievementsDatabase>(TSilentHillAchievementsDatabase&, const TFileName&, unsigned int);
@@ -769,3 +769,4 @@ template void TXMLDataLoader::XML_SerializeBinaryOnlyIfNeeded<TSilentHillAchieve
 // FUNCTION: SHH360 0x82b1ebb0 ??$Serialize@UTSilentHillAchievementsDatabase@@@TXMLPropertyBinaryStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTSilentHillAchievementsDatabase@@AAUTArchive@@@Z
 // FUNCTION: SHH360 0x82b1ecb8 ??$Serialize@UTSilentHillAchievementsDatabase@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTSilentHillAchievementsDatabase@@AAUTArchive@@@Z
 // FUNCTION: SHH360 0x82b1ecd8 ??$Deserialize@UTSilentHillAchievementsDatabase@@@TXMLPropertyTextStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTSilentHillAchievementsDatabase@@PBUTXMLPropNodeLink@@@Z
+// FUNCTION: SHH360 0x82b1a858 static ValidateName

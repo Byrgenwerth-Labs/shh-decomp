@@ -357,3 +357,4 @@ void TWeaponComponentEquip::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION:
 // FUNCTION: SHH 0x1045ecc0 ?GetLeftWeaponAttachment@ICharacter@@QAE?AUTIDString@@XZ // FUNCTION: SHH360 0x824b76f0
 
 // FUNCTION: SHH360 0x824b7668 ?SetHandedness@IPickup@@QAAXH@Z
+// FUNCTION: SHH360 0x824b7598 static ValidateName

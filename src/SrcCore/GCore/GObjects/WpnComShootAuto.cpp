@@ -293,3 +293,4 @@ void TWeaponComponentShootAuto::XML_Serialize(TXMLPropertyFormatter& f) // FUNCT
 
 // FUNCTION: SHH360 0x824bf490 ?GetFiringRate@TWeaponComponentShoot@@QAAMXZ
 // FUNCTION: SHH360 0x824bf498 ?GetElapsedSinceLastFire@TWeaponComponentShoot@@QAAMXZ
+// FUNCTION: SHH360 0x824bf3c0 static ValidateName

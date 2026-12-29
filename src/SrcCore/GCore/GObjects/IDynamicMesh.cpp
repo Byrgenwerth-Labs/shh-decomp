@@ -464,3 +464,4 @@ template IInstance* TScriptDefTemplate<IRagdollAttachment>::CreateDefaultInstanc
 // FUNCTION: SHH360 0x82380018 ?RemoveItem@?$TArray@U?$IInstancePtr@UIRagdollAttachment@@@@@@QAA_NABU?$IInstancePtr@UIRagdollAttachment@@@@@Z
 // FUNCTION: SHH360 0x82380580 ?AddUnique@?$TArray@U?$IInstancePtr@UIRagdollAttachment@@@@@@QAAHABU?$IInstancePtr@UIRagdollAttachment@@@@@Z
 // FUNCTION: SHH360 0x8237e590 ??1IRagdollAttachment@@UAA@XZ
+// FUNCTION: SHH360 0x8237fee0 ??1IDynamicMesh@@UAA@XZ

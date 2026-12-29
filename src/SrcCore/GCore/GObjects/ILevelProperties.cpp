@@ -51,7 +51,7 @@ static inline TEInterface* IEngine()
 
 
 
-static bool ScriptDefCallback(TScriptDef* pDef, int depth, void* pData) // FUNCTION: SHH 0x1035de80 static ScriptDefCallback
+static bool ScriptDefCallback(TScriptDef* pDef, int depth, void* pData) // FUNCTION: SHH 0x1035de80 static ScriptDefCallback // FUNCTION: SHH360 0x82419360 static ScriptDefCallback
 {
 	TArray<TString>* pArray = (TArray<TString>*)pData;
 	ASSERT(pArray);

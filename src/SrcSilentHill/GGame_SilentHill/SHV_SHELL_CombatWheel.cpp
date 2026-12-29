@@ -978,8 +978,9 @@ int _UI::TUICombatWheelScript::GetClosestSelectedIndex(int index) const // FUNCT
 	}
 
 	return closestIndex;
-}int _UI::TUICombatWheelScript::GetSelectedIndex() const // FUNCTION: SHH 0x10d882b0 // STUB: SHH360 0x82abe840
+}int _UI::TUICombatWheelScript::GetSelectedIndex() const // FUNCTION: SHH 0x10d882b0 // FUNCTION: SHH360 0x82abe840
 {
+#ifndef _XBOX
 	if (!IStandard->base.pIF->pDynamicParams->inputstream || static_cast<IMouseCursor*>(IMouseCursor::GetSingleton())->IsCursorEnabled())
 	{
 		TIDString hoverNames[14] = {
@@ -1013,13 +1014,14 @@ int _UI::TUICombatWheelScript::GetClosestSelectedIndex(int index) const // FUNCT
 		return index;
 	}
 	else
+#endif
 	{
-		float x = TGO::GetControl(3, 0xff) + TGO::GetControl(2, 0xff);
-		float y = TGO::GetControl(0, 0xff) + TGO::GetControl(1, 0xff);
+		float x = TGO::GetControl(TCommandId(3), TInputStreamId(INPUT_STREAM_INVALID)) + TGO::GetControl(TCommandId(2), TInputStreamId(INPUT_STREAM_INVALID));
+		float y = TGO::GetControl(TCommandId(0), TInputStreamId(INPUT_STREAM_INVALID)) + TGO::GetControl(TCommandId(1), TInputStreamId(INPUT_STREAM_INVALID));
 		if (MAbs(x) < 0.1f && MAbs(y) < 0.1f)
 		{
-			x = TGO::GetControl(0x13, 0xff);
-			y = TGO::GetControl(0x14, 0xff);
+			x = TGO::GetControl(TCommandId(0x13), TInputStreamId(INPUT_STREAM_INVALID));
+			y = TGO::GetControl(TCommandId(0x14), TInputStreamId(INPUT_STREAM_INVALID));
 		}
 		if (MAbs(x) < 0.1f && MAbs(y) < 0.1f)
 		{
@@ -1038,7 +1040,11 @@ int _UI::TUICombatWheelScript::GetClosestSelectedIndex(int index) const // FUNCT
 		degrees = (float)((int)degrees % 360);
 		int sizeofArc = 360 / COMBATWHEEL_NUM_NODES;
 		float selection = degrees / (float)sizeofArc;
+#ifdef _XBOX
+		return (int)(selection + 0.5f) % COMBATWHEEL_NUM_NODES;
+#else
 		return (int)(selection + 0.5) % COMBATWHEEL_NUM_NODES;
+#endif
 	}
 }
 
@@ -1070,7 +1076,7 @@ int _UI::TUICombatWheelScript::GetNumberOfActiveNodes() const // FUNCTION: SHH 0
 }
 
 
-void _UI::TUICombatWheelScript::TurnOnWheel(bool bLockOn) // FUNCTION: SHH 0x10d88a90 // STUB: SHH360 0x82ac2108
+void _UI::TUICombatWheelScript::TurnOnWheel(bool bLockOn) // FUNCTION: SHH 0x10d88a90 // FUNCTION: SHH360 0x82ac2108
 {
 	if (IsWheelActive())
 		return;
@@ -1090,7 +1096,11 @@ void _UI::TUICombatWheelScript::TurnOnWheel(bool bLockOn) // FUNCTION: SHH 0x10d
 
 	GetSilentHillScriptInterface()->HealthBar_Activate(0.5f);
 	GetSilentHillScriptInterface()->GetManager()->SetInputEnabled(false);
+#ifdef _XBOX
+	TGO::FreezeGame(true, false, true, false);
+#else
 	TGO::OverrideFreezeState(true, false, true, false);
+#endif
 
 	TUIController* pTurnOnController = GetWheelTurnOnController();
 	if (pTurnOnController)
@@ -1102,15 +1112,21 @@ void _UI::TUICombatWheelScript::TurnOffWheel(bool bEquipSelectedItem) // FUNCTIO
 	ClearInspectionMode();
 
 	m_bWheelActive = false;
+#ifndef _XBOX
 	m_timeUntilNextDpadPress = 0.5f;
+#endif
 	m_bLockedOn = false;
 	m_wheelButtonHeldElapsed = 0.0f;
 
-	unsigned char inputStream = static_cast<unsigned char>(GetSilentHillScriptInterface()->GetPlayerInputStream());
-	static_cast<TCommandManager*>(TCommandManager::GetSingleton())->IgnoreCommandUntilRelease(inputStream, COMBATWHEEL_COMMAND_RELOAD, true);
+	TInputStreamId inputStream = static_cast<TInputStreamId>(GetSilentHillScriptInterface()->GetPlayerInputStream());
+	static_cast<TCommandManager*>(TCommandManager::GetSingleton())->IgnoreCommandUntilRelease(inputStream, TCommandId(COMBATWHEEL_COMMAND_RELOAD), true);
 
 	GetSilentHillScriptInterface()->GetManager()->SetInputEnabled(true);
+#ifdef _XBOX
+	TGO::FreezeGame(false, false, false, false);
+#else
 	TGO::ResumeFreezeState();
+#endif
 
 	TurnOffController(m_currentSelectedIndex);
 

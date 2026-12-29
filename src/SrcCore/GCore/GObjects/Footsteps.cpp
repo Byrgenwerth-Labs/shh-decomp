@@ -712,7 +712,7 @@ template bool TXMLPropertyArchiveHandler::XML_SerializeBinary<TFootstepManager::
 template void TXMLPropertyFormatter::Deserialize<TFootstepManager::TFootstepRules>(char const*, TFootstepManager::TFootstepRules&, TXMLPropNodeLink const*);
 // FUNCTION: SHH 0x10599310 ??$XML_SerializeBinaryOnlyIfNeeded@UTFootstepRules@TFootstepManager@@@TXMLDataLoader@@SAXAAUTFootstepRules@TFootstepManager@@ABUTFileName@@I@Z // STUB: SHH360 0x8258b270
 template void TXMLDataLoader::XML_SerializeBinaryOnlyIfNeeded<TFootstepManager::TFootstepRules>(TFootstepManager::TFootstepRules&, const TFileName&, unsigned int);
-// FUNCTION: SHH 0x105953c0 static ValidateName
+// FUNCTION: SHH 0x105953c0 static ValidateName // FUNCTION: SHH360 0x825852c8 static ValidateName
 
 // FUNCTION: SHH360 0x82585208 ??0TFootstepEffect@TFootstepManager@@QAA@XZ
 // FUNCTION: SHH360 0x82585298 ??0TMaterial@TRuleSet@TFootstepRules@TFootstepManager@@QAA@XZ

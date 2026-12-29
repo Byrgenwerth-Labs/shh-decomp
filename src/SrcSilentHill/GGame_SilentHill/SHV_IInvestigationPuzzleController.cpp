@@ -748,7 +748,7 @@ template bool TXMLPropertyArchiveHandler::XML_DeserializeText<TXMLPuzzleControll
 template void TXMLPropertyFormatter::Deserialize<TXMLPuzzleControllerData>(char const*, TXMLPuzzleControllerData&, TXMLPropNodeLink const*);
 // FUNCTION: SHH 0x10ea3730 ??$XML_Deserialize@UTXMLPuzzleControllerData@@@TXMLDataLoader@@SA_NPBDAAUTXMLPuzzleControllerData@@ABUTFileName@@_N@Z // FUNCTION: SHH360 0x82b7e0b8
 template bool TXMLDataLoader::XML_Deserialize<TXMLPuzzleControllerData>(const char*, TXMLPuzzleControllerData&, const TFileName&, bool);
-// FUNCTION: SHH 0x10ea4f80 ??$XML_DeserializeDelegate@UTXMLPuzzleControllerData@@@TXMLDataLoader@@SA_NPBDAAUTXMLPuzzleControllerData@@ABUTFileName@@IP6APAXAAUTArchive@@H2PAX@Z@Z // STUB: SHH360 0x82b7ad50
+// FUNCTION: SHH 0x10ea4f80 ??$XML_DeserializeDelegate@UTXMLPuzzleControllerData@@@TXMLDataLoader@@SA_NPBDAAUTXMLPuzzleControllerData@@ABUTFileName@@IP6APAXAAUTArchive@@H2PAX@Z@Z // FUNCTION: SHH360 0x82b7ad50
 template bool TXMLDataLoader::XML_DeserializeDelegate<TXMLPuzzleControllerData>(const char*, TXMLPuzzleControllerData&, const TFileName&, unsigned int, void* (*)(TArchive&, int, const TFileName&, void*));
 // FUNCTION: SHH 0x10ea54e0 ??$XML_SerializeBinaryOnlyIfNeeded@UTXMLPuzzleControllerData@@@TXMLDataLoader@@SAXAAUTXMLPuzzleControllerData@@ABUTFileName@@I@Z // STUB: SHH360 0x82b7ddc8
 template void TXMLDataLoader::XML_SerializeBinaryOnlyIfNeeded<TXMLPuzzleControllerData>(TXMLPuzzleControllerData&, const TFileName&, unsigned int);

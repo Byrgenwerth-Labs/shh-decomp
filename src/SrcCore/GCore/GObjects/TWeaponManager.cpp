@@ -716,7 +716,7 @@ template bool TXMLPropertyArchiveHandler::XML_DeserializeText<TPickupLoadRules>(
 template void TXMLPropertyFormatter::Deserialize<TPickupLoadRules>(char const*, TPickupLoadRules&, TXMLPropNodeLink const*);
 // FUNCTION: SHH 0x10451500 ??1TPickupLoadRules@@QAE@XZ // FUNCTION: SHH360 0x824b0908
 // FUNCTION: SHH 0x10451fa0 ??$XML_Deserialize@UTPickupLoadRules@@@TXMLDataLoader@@SA_NPBDAAUTPickupLoadRules@@ABUTFileName@@_N@Z // FUNCTION: SHH360 0x824b2aa0
-// FUNCTION: SHH 0x10453860 ??$XML_DeserializeDelegate@UTPickupLoadRules@@@TXMLDataLoader@@SA_NPBDAAUTPickupLoadRules@@ABUTFileName@@IP6APAXAAUTArchive@@H2PAX@Z@Z // STUB: SHH360 0x824aeba0
+// FUNCTION: SHH 0x10453860 ??$XML_DeserializeDelegate@UTPickupLoadRules@@@TXMLDataLoader@@SA_NPBDAAUTPickupLoadRules@@ABUTFileName@@IP6APAXAAUTArchive@@H2PAX@Z@Z // FUNCTION: SHH360 0x824aeba0
 // FUNCTION: SHH 0x10453da0 ??$XML_SerializeBinaryOnlyIfNeeded@UTPickupLoadRules@@@TXMLDataLoader@@SAXAAUTPickupLoadRules@@ABUTFileName@@I@Z // STUB: SHH360 0x824b26a8
 // FUNCTION: SHH 0x10454950 ??$MoveBackwardsOpt@PAUTWeaponInfo@@PAU1@@detail@opt@@YAXPAUTWeaponInfo@@00U?$IsPODTag@$0A@@01@@Z // FUNCTION: SHH360 0x824aef88
 
@@ -768,3 +768,4 @@ template void TXMLPropertyFormatter::Deserialize<TPickupLoadRules>(char const*, 
 // FUNCTION: SHH360 0x824b1f28 ??$Serialize@UTPickupLoadRules@@@TXMLPropertyBinaryStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTPickupLoadRules@@AAUTArchive@@@Z
 // FUNCTION: SHH360 0x824b2028 ??$Serialize@UTPickupLoadRules@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTPickupLoadRules@@AAUTArchive@@@Z
 // FUNCTION: SHH360 0x824b2040 ??$Deserialize@UTPickupLoadRules@@@TXMLPropertyTextStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTPickupLoadRules@@PBUTXMLPropNodeLink@@@Z
+// FUNCTION: SHH360 0x824ae720 static ValidateName

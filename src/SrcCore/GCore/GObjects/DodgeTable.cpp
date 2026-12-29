@@ -74,7 +74,7 @@ static const char* s_headers[] =
 
 
 
-static int GetHeaderIndex(const char* name) // static: not in the PC map
+static int GetHeaderIndex(const char* name) // FUNCTION: SHH360 0x826829a8 static GetHeaderIndex
 {
 	for (int i = 0; s_headers[i]; ++i)
 	{
@@ -108,7 +108,7 @@ static int GetHeaderIndex(const char* name) // static: not in the PC map
 
 
 
-static bool ProcessIDString(const char* string, bool required, TIDString& output) // static: not in the PC map
+static bool ProcessIDString(const char* string, bool required, TIDString& output) // FUNCTION: SHH360 0x82682a18 static ProcessIDString
 {
 	if (string && string[0])
 	{
@@ -140,7 +140,7 @@ static bool ProcessIDString(const char* string, bool required, TIDString& output
 
 
 
-static bool ProcessShortPair(const char* string, bool required, short& output1, short& output2, short optionalDefault1, short optionalDefault2) // static: not in the PC map
+static bool ProcessShortPair(const char* string, bool required, short& output1, short& output2, short optionalDefault1, short optionalDefault2) // FUNCTION: SHH360 0x82682a90 static ProcessShortPair
 {
 	int length = StrLen(string);
 	int commaPos = 0;
@@ -192,7 +192,7 @@ static bool ProcessShortPair(const char* string, bool required, short& output1, 
 
 
 
-static bool ProcessFacing(const char* string, bool required, unsigned char& angle, short& arc, unsigned char defaultAngle, short defaultArc) // static: not in the PC map
+static bool ProcessFacing(const char* string, bool required, unsigned char& angle, short& arc, unsigned char defaultAngle, short defaultArc) // FUNCTION: SHH360 0x82682bd0 static ProcessFacing
 {
 	int length = StrLen(string);
 	int commaPos = 0;
@@ -272,7 +272,7 @@ static bool ProcessFacing(const char* string, bool required, unsigned char& angl
 
 
 
-static bool ProcessByte(const char* string, bool required, unsigned char& output, unsigned char optionalDefault) // static: not in the PC map
+static bool ProcessByte(const char* string, bool required, unsigned char& output, unsigned char optionalDefault) // FUNCTION: SHH360 0x82682df8 static ProcessByte
 {
 	if (string && string[0])
 	{
@@ -323,7 +323,7 @@ static bool ProcessByte(const char* string, bool required, unsigned char& output
 
 
 
-static bool ProcessBlendSkip(const char* string, bool required, unsigned char& tween, unsigned char& skip, float& blendWeight, unsigned char defaultTween, unsigned char defaultSkip, float defaultWeight) // static: not in the PC map
+static bool ProcessBlendSkip(const char* string, bool required, unsigned char& tween, unsigned char& skip, float& blendWeight, unsigned char defaultTween, unsigned char defaultSkip, float defaultWeight) // FUNCTION: SHH360 0x82682e70 static ProcessBlendSkip
 {
 	if (string[0])
 	{
@@ -373,7 +373,7 @@ static bool ProcessBlendSkip(const char* string, bool required, unsigned char& t
 
 
 
-static bool ProcessMoveCondition(const char* string, bool required, unsigned int& output, unsigned int optionalDefault) // static: not in the PC map
+static bool ProcessMoveCondition(const char* string, bool required, unsigned int& output, unsigned int optionalDefault) // FUNCTION: SHH360 0x82682f78 static ProcessMoveCondition
 {
 	if (string && string[0])
 	{

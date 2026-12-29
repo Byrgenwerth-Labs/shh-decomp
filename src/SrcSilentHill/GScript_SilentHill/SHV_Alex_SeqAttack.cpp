@@ -216,3 +216,5 @@ template void TArray<scripting::TLinkedSequence>::OnHeapReset();
 // FUNCTION: SHH 0x108dcb70 ??_G?$TArray@U?$TSequenceEvent@UTAnimEventCondition@scripting@@@scripting@@@@UAEPAXI@Z
 // FUNCTION: SHH 0x108dcbb0 ??_G?$TArray@UTLinkedSequence@scripting@@@@UAEPAXI@Z
 // FUNCTION: SHH 0x108dc3d0 ??1TSequence@scripting@@QAE@XZ // FUNCTION: SHH360 0x82c730f0
+// FUNCTION: SHH360 0x82c6f150 ??0TAnimEventCondition@scripting@@QAA@W4Type@01@@Z
+// FUNCTION: SHH360 0x82c6f158 ??0TDummyCondition@scripting@@QAA@XZ

@@ -1538,7 +1538,7 @@ template void TArray<IInvestigationPuzzleController::TMeshFadeData>::OnHeapReset
 // FUNCTION: SHH 0x10e7c7f0 ??1TBlockSliderMessageDoneMoving@@UAE@XZ // FUNCTION: SHH360 0x82b5f968
 // FUNCTION: SHH 0x10e7c810 ??_GTBlockSliderMessageDoneMoving@@UAEPAXI@Z // FUNCTION: SHH360 0x82b5f978
 // FUNCTION: SHH 0x10e7c850 ??0TPuzzleControllerMessage@@QAE@XZ
-// FUNCTION: SHH 0x10e7b0d0 static ValidateName
+// FUNCTION: SHH 0x10e7b0d0 static ValidateName // FUNCTION: SHH360 0x82b5e9c0 static ValidateName
 
 // FUNCTION: SHH360 0x82b5ea90 ?IsValidLocation@TXML2DGridLocation@@QBA_NXZ
 // FUNCTION: SHH360 0x82b5eab8 ?SetInvalidLocation@TXML2DGridLocation@@QAAXXZ

@@ -57,7 +57,7 @@ static void InvalidTableEntry(const TString& data)
 	display.Append(data);
 	Abort(display);
 }
-// FUNCTION: SHH 0x106f9680 static ?RangeCheck@@YAXHHH@Z
+// FUNCTION: SHH 0x106f9680 static ?RangeCheck@@YAXHHH@Z // FUNCTION: SHH360 0x82679420 static ?RangeCheck@@YAXHHH@Z
 
 static void RangeCheck(int value, int min, int max)
 {
@@ -67,7 +67,7 @@ static void RangeCheck(int value, int min, int max)
 	}
 }
 
-// FUNCTION: SHH 0x106f9710 static ?RangeCheck@@YAXMMM@Z
+// FUNCTION: SHH 0x106f9710 static ?RangeCheck@@YAXMMM@Z // FUNCTION: SHH360 0x82679668 static ?RangeCheck@@YAXMMM@Z
 
 static void RangeCheck(float value, float min, float max)
 {

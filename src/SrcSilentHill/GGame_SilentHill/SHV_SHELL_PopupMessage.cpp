@@ -9,6 +9,7 @@
 #include "../../Slayer/StdGlobal/EGInterface.h"
 #include "../../Slayer/StdGlobal/StdGlobalParams.h"
 #include "GO.h"
+#include "CommandManager.h"
 // GLOBAL: SHH 0x118f9344
 const char* UI_POPUP_MESSAGE_STATES[] = { "Confirmed", "Denied", NULL };
 // GLOBAL: SHH 0x118f93bc
@@ -38,11 +39,11 @@ void _UI::TUIPopupMessageScript::OnMapUnload() // FUNCTION: SHH 0x10db6860
 
 namespace
 {
-	const unsigned char COMMAND_UI_UP = 40;
-	const unsigned char COMMAND_UI_DOWN = 41;
-	const unsigned char COMMAND_UI_STICK_UP = 44;
-	const unsigned char COMMAND_UI_STICK_DOWN = 45;
-	const unsigned char COMMAND_UI_SELECT = 46;
+	const TCommandId COMMAND_UI_UP = TCommandId(40);
+	const TCommandId COMMAND_UI_DOWN = TCommandId(41);
+	const TCommandId COMMAND_UI_STICK_UP = TCommandId(44);
+	const TCommandId COMMAND_UI_STICK_DOWN = TCommandId(45);
+	const TCommandId COMMAND_UI_SELECT = TCommandId(46);
 	const unsigned char COMMAND_MOUSE_LEFT_CLICK = 79;
 }
 
@@ -127,20 +128,46 @@ void _UI::TUIPopupMessageScript::TickCurrentPopupMessage(float elapsed) // FUNCT
 }
 
 
-void _UI::TUIPopupMessageScript::CheckCurrentPopupInput() // FUNCTION: SHH 0x10db5e10 // STUB: SHH360 0x82addad0
+void _UI::TUIPopupMessageScript::CheckCurrentPopupInput() // FUNCTION: SHH 0x10db5e10 // FUNCTION: SHH360 0x82addad0
 {
 	TPopupMessageData* pCurrentPopupMessage = GetCurrentPopupMessage();
 	if (!pCurrentPopupMessage)
 		return;
 
-	unsigned char inputStream = static_cast<unsigned char>(GetScriptInterface()->GetPlayerInputStream());
+	TInputStreamId inputStream = static_cast<TInputStreamId>(GetScriptInterface()->GetPlayerInputStream());
+#ifndef _XBOX
 	TUICursorHoverController* pHoverYes = rtti_cast<TUICursorHoverController>(GetScriptInterface()->GetManager()->GetScreenList()->GetScreen(TIDStringLiteral("ForegroundScreen"))->GetController("PopupMessageHover_Yes"));
 	TUICursorHoverController* pHoverNo = rtti_cast<TUICursorHoverController>(GetScriptInterface()->GetManager()->GetScreenList()->GetScreen(TIDStringLiteral("ForegroundScreen"))->GetController("PopupMessageHover_No"));
+#endif
 	if (pCurrentPopupMessage->eType != PopupType_Automatic)
 	{
+#ifdef _XBOX
+		if (TGO::GetButton(COMMAND_UI_SELECT, inputStream, true))
+#else
 		if (TGO::GetButton(COMMAND_UI_SELECT, inputStream, true) || ((!static_cast<unsigned char>(IStandard->base.pIF->pDynamicParams->inputstream) || static_cast<IMouseCursor*>(IMouseCursor::GetSingleton())->IsCursorEnabled()) && TGO::GetButton(COMMAND_MOUSE_LEFT_CLICK, inputStream, false) && (pCurrentPopupMessage->eType == PopupType_Confirmation || (pHoverNo && pHoverNo->IsHovering()) || (pHoverYes && pHoverYes->IsHovering()))))
+#endif
 			EndCurrentPopupMessage(false);
 	}
+#ifdef _XBOX
+	if (pCurrentPopupMessage->eType == PopupType_Decision && pCurrentPopupMessage->eState == PopupState_Confirmed &&
+		(TGO::GetButton(COMMAND_UI_DOWN, inputStream, true) || TGO::GetButton(COMMAND_UI_STICK_DOWN, inputStream, true)))
+	{
+		pCurrentPopupMessage->eState = PopupState_Denied;
+		TurnYesOff();
+		TurnNoOn();
+		TUIController* pController = rtti_cast<TUIController>(GetScriptInterface()->GetManager()->GetScreenList()->GetScreen(TIDStringLiteral("ForegroundScreen"))->GetController("Vertical_Sound"));
+		if (pController) pController->Trigger(0);
+	}
+	else if (pCurrentPopupMessage->eType == PopupType_Decision && pCurrentPopupMessage->eState == PopupState_Denied &&
+		(TGO::GetButton(COMMAND_UI_UP, inputStream, true) || TGO::GetButton(COMMAND_UI_STICK_UP, inputStream, true)))
+	{
+		pCurrentPopupMessage->eState = PopupState_Confirmed;
+		TurnYesOn();
+		TurnNoOff();
+		TUIController* pController = rtti_cast<TUIController>(GetScriptInterface()->GetManager()->GetScreenList()->GetScreen(TIDStringLiteral("ForegroundScreen"))->GetController("Vertical_Sound"));
+		if (pController) pController->Trigger(0);
+	}
+#else
 	if (pCurrentPopupMessage->eType == PopupType_Decision)
 	{
 		if (pCurrentPopupMessage->eState == PopupState_Confirmed)
@@ -164,6 +191,7 @@ void _UI::TUIPopupMessageScript::CheckCurrentPopupInput() // FUNCTION: SHH 0x10d
 			else if ((!static_cast<unsigned char>(IStandard->base.pIF->pDynamicParams->inputstream) || static_cast<IMouseCursor*>(IMouseCursor::GetSingleton())->IsCursorEnabled()) && pHoverYes && pHoverYes->IsHovering()) { pCurrentPopupMessage->eState = PopupState_Confirmed; TurnYesOn(); TurnNoOff(); }
 		}
 	}
+#endif
 }
 
 void _UI::TUIPopupMessageScript::Tick(float elapsed) // FUNCTION: SHH 0x10db6350 // FUNCTION: SHH360 0x82ade168
@@ -268,7 +296,7 @@ void _UI::TUIPopupMessageScript::ClearOutAllPopups() // FUNCTION: SHH 0x10db6830
 	EndCurrentPopupMessage(true);
 }
 
-void _UI::TUIPopupMessageScript::TurnOnPopupUI() // FUNCTION: SHH 0x10db6880 // STUB: SHH360 0x82add4c8
+void _UI::TUIPopupMessageScript::TurnOnPopupUI() // FUNCTION: SHH 0x10db6880 // FUNCTION: SHH360 0x82add4c8
 {
 	TPopupMessageData* pPopupData = m_pCurrentMessageData;
 
@@ -303,7 +331,13 @@ void _UI::TUIPopupMessageScript::TurnOnPopupUI() // FUNCTION: SHH 0x10db6880 // 
 	else if (pPopupData->eType == PopupType_Decision)
 	{
 		ActivateDecisionContainer();
+#ifdef _XBOX
+		ActivateButtonPrompt();
+		if (pButtonTextScreenItem)
+			pButtonTextScreenItem->SetText(TIDStringLiteral("IDS_SHELL_SELECT"));
+#else
 		DeactivateButtonPrompt();
+#endif
 
 		if (pPopupData->eState == PopupState_Confirmed)
 			TurnYesOn();
@@ -312,20 +346,24 @@ void _UI::TUIPopupMessageScript::TurnOnPopupUI() // FUNCTION: SHH 0x10db6880 // 
 	}
 
 
+#ifndef _XBOX
 	if ((!static_cast<unsigned char>(IStandard->base.pIF->pDynamicParams->inputstream) || static_cast<IMouseCursor*>(IMouseCursor::GetSingleton())->IsCursorEnabled()) && pPopupData->eType != PopupType_Automatic)
 	{
 		unk030 = static_cast<IMouseCursor*>(IMouseCursor::GetSingleton())->IsCursorEnabled();
 		IUIManager::Instance()->EnableCursor();
 	}
+#endif
 }
 
-void _UI::TUIPopupMessageScript::TurnOffPopupUI() // FUNCTION: SHH 0x10db6a60 // STUB: SHH360 0x82add658
+void _UI::TUIPopupMessageScript::TurnOffPopupUI() // FUNCTION: SHH 0x10db6a60 // FUNCTION: SHH360 0x82add658
 {
 	TPopupMessageData* pPopupData = m_pCurrentMessageData;
 
 	if (!pPopupData)
 		return;
+#ifndef _XBOX
 	if ((!static_cast<unsigned char>(IStandard->base.pIF->pDynamicParams->inputstream) || static_cast<IMouseCursor*>(IMouseCursor::GetSingleton())->IsCursorEnabled()) && pPopupData->eType != PopupType_Automatic && !unk030) IUIManager::Instance()->DisableCursor();
+#endif
 	TUIController* pController = GetPopupDeactivateController();
 
 	if (pController)

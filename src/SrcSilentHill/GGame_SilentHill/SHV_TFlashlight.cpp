@@ -1020,3 +1020,4 @@ bool TFlashlight::m_bOn = false;
 // FUNCTION: SHH360 0x82b45fd8 ??$XML_Element@UTFlashlightOmniProperties@@@TXMLPropertyTextStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTFlashlightOmniProperties@@11@Z
 // FUNCTION: SHH360 0x82b46030 ??$XML_Element@UTFlashlightOmniProperties@@@TXMLPropertyBinaryStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTFlashlightOmniProperties@@11@Z
 // FUNCTION: SHH360 0x82b461e8 ??$XML_Element@UTFlashlightOmniProperties@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTFlashlightOmniProperties@@11@Z
+// FUNCTION: SHH360 0x82b416f8 static ValidateName

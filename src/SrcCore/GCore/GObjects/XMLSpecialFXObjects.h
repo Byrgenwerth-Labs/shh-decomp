@@ -148,7 +148,11 @@ protected:
 	int InterpolateValue(int x, int y, float amount)
 	{
 		float diff = (y - x) * amount;
+#ifdef _XBOX
+		return static_cast<int>(x + diff + 0.5f);
+#else
 		return static_cast<int>(x + diff + 0.5);
+#endif
 	}
 private:
 	XMLSpecialFXType m_type; /* +0x010 */

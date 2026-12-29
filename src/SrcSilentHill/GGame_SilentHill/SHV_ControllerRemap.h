@@ -2,11 +2,29 @@
 #define SHV_CONTROLLERREMAP_H
 
 #include "IEntity.h"
+#ifdef _XBOX
+#include "GO.h"
+#endif
 
 struct TInputStream;
 
 struct TSilentHillControllerBinding
 {
+#ifdef _XBOX
+	void Create(COMMAND command, unsigned char binding);
+	bool Serialize(TArchive& arch);
+	void UpdateBinding(unsigned char binding);
+	void ClearBinding();
+	int GetCommand() const { return m_command; } // FUNCTION: SHH360 0x82b202e0
+	unsigned char GetDefaultBinding() const { return m_defaultBinding; } // FUNCTION: SHH360 0x82b202e8
+	unsigned char GetCurrentBinding() const { return m_currentBinding; } // FUNCTION: SHH360 0x82b202f0
+	unsigned char GetPreviousBinding() const { return m_previousBinding; }
+private:
+	int m_command;
+	unsigned char m_defaultBinding;
+	unsigned char m_currentBinding;
+	unsigned char m_previousBinding;
+#else
 	void Create(unsigned char command, unsigned char stream, unsigned char device, unsigned char deviceID,
 		unsigned char object, unsigned char binding);
 	bool Serialize(TArchive& arch);
@@ -44,6 +62,7 @@ private:
 	unsigned char m_defaultBinding;
 	unsigned char m_currentBinding;
 	unsigned char m_previousBinding;
+#endif
 };
 
 struct ISilentHillControllerRemapManager : public IEntity
@@ -59,6 +78,29 @@ struct ISilentHillControllerRemapManager : public IEntity
 	void RemapCommand(unsigned char stream, unsigned char command, unsigned char device,
 		unsigned char deviceID, unsigned char object, unsigned char binding);
 	void ResetAllCommandsToDefault();
+#ifdef _XBOX
+	void RemapCommand(int command, unsigned char binding);
+	void ResetCommandToDefault(int command);
+	void UpdateManager();
+	int FindCommandWithBinding(unsigned char binding) const;
+	int GetCommandFromString(const TString& commandString) const;
+	unsigned char GetCurrentBinding(int command) const;
+	unsigned char GetDefaultBinding(int command) const;
+	unsigned char GetCurrentBinding(unsigned char stream, unsigned char command, unsigned char& device,
+		unsigned char& deviceID, unsigned char& object) const;
+	bool AreAllCommandsMapped() const;
+	bool IsStickCommand(int command) const;
+	const char* GetIconFileNameFromCommand(int command, bool bStruggleIcon) const;
+	bool AreSticksSwapped() const;
+	void SwapSticks();
+	void SwapSelectAndBack();
+	bool AreSelectAndBackSwapped() const;
+protected:
+	void CreateBindingList();
+	void CreateBindingByCommand(COMMAND command, TInputStream* pStream);
+	void UpdateManagerByCommand(int command, unsigned char oldBinding, unsigned char newBinding);
+	int GetInputStreamID() const;
+#else
 	void ResetCommandToDefault(unsigned char command);
 	void UpdateManager();
 	unsigned char FindCommandWithBinding(unsigned char device,
@@ -76,6 +118,7 @@ protected:
 	void CreateBindingList();
 	void CreateBindingByCommand(unsigned char command, unsigned char stream);
 	unsigned char GetInputStreamID() const;
+#endif
 	TInputStream* GetInputStream() const;
 
 private:

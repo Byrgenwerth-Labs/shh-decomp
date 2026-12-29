@@ -777,3 +777,4 @@ template void TXMLPropertyTextStreamWriter::XML_Element<TWeaponAttackCapsule>(TX
 // FUNCTION: SHH360 0x824bbf68 ??$XML_Element@UTWeaponAttackCapsule@@@TXMLPropertyTextStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTWeaponAttackCapsule@@11@Z
 // FUNCTION: SHH360 0x824bbfc0 ??$XML_Element@UTWeaponAttackCapsule@@@TXMLPropertyBinaryStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTWeaponAttackCapsule@@11@Z
 // FUNCTION: SHH360 0x824bc178 ??$XML_Element@UTWeaponAttackCapsule@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTWeaponAttackCapsule@@11@Z
+// FUNCTION: SHH360 0x824b9a00 static ValidateName

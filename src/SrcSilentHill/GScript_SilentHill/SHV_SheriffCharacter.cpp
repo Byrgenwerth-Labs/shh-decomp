@@ -433,3 +433,4 @@ template TScriptState_precision<char_script_Sheriff>::TScriptState_precision(cha
 // FUNCTION: SHH360 0x82ca0398 ??0?$TScriptStateImpl@Uchar_script_Sheriff@@@scripting@@QAA@PAUchar_script_Sheriff@@PBDIH@Z
 // FUNCTION: SHH360 0x82ca0410 ?GetRTTIName@?$TScriptStateImpl@Uchar_script_Sheriff@@@scripting@@SAPBDXZ
 // FUNCTION: SHH360 0x82ca08c8 ?GetRTTI@?$TScriptStateImpl@Uchar_script_Sheriff@@@scripting@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82ca0f80 ??1char_script_Sheriff@@UAA@XZ

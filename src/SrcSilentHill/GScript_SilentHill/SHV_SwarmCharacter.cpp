@@ -462,3 +462,6 @@ void char_script_Swarm::Swarm_Death_UpdateState() // FUNCTION: SHH 0x109c7f00 //
 // FUNCTION: SHH360 0x82d23e30 ??0?$TScriptStateImpl@Uchar_script_Swarm@@@scripting@@QAA@PAUchar_script_Swarm@@PBDIH@Z
 // FUNCTION: SHH360 0x82d23ea8 ?GetRTTIName@?$TScriptStateImpl@Uchar_script_Swarm@@@scripting@@SAPBDXZ
 // FUNCTION: SHH360 0x82d24d60 ?GetRTTI@?$TScriptStateImpl@Uchar_script_Swarm@@@scripting@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82d220c8 ?Set_StalkIdlePercentage@TAIAttributes@@QAAXM@Z
+// FUNCTION: SHH360 0x82d220d0 ?Get_FlyingCharacter@TAIAttributesSHV@@QAA_NXZ
+// FUNCTION: SHH360 0x82d23d58 ??1char_script_Swarm@@UAA@XZ

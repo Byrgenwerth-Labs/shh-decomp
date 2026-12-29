@@ -263,7 +263,7 @@ void IMaterialBlendControl::ForgetMeshes() // FUNCTION: SHH 0x102ab540 // FUNCTI
 
 
 
-void IMaterialBlendControl::Tick(const TGTickParams& params) // FUNCTION: SHH 0x102ab5a0 // STUB: SHH360 0x8238c6a8
+void IMaterialBlendControl::Tick(const TGTickParams& params) // FUNCTION: SHH 0x102ab5a0 // FUNCTION: SHH360 0x8238c6a8
 {
 	TScopeTimer st_IMaterialBlendControl_Tick(__FILE__, __LINE__, "IMaterialBlendControl_Tick");
 

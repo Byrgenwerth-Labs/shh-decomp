@@ -40,7 +40,7 @@ void TCamComGrapple::GetDebugStrings(TArray<TColorString>& strings) // FUNCTION:
 {
 }
 
-static short GetBoneIndex(int objectId, const TIDString& boneName) // FUNCTION: SHH 0x10d24fb0 static GetBoneIndex
+static short GetBoneIndex(int objectId, const TIDString& boneName) // FUNCTION: SHH 0x10d24fb0 static GetBoneIndex // FUNCTION: SHH360 0x82a770a0 static GetBoneIndex
 {
 	if (boneName.IsEmpty())
 		return -1;

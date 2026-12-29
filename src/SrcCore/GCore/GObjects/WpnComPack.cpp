@@ -147,3 +147,4 @@ void TWeaponComponentPack::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: 
 	f.XML_Attr("IncludesHeld", m_MaxPackedIncludesHeld);
 	f.XML_Attr("WeaponSlot", m_WeaponSlot);
 }
+// FUNCTION: SHH360 0x824bcd88 static ValidateName

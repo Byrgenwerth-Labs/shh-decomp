@@ -186,3 +186,4 @@ void TWeaponComponentPickup::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION
 	if (f.XML_IsReading())
 		m_ePickupAction = static_cast<ePickupAction>(pickupAction);
 }
+// FUNCTION: SHH360 0x824bd078 static ValidateName

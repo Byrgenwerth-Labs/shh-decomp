@@ -537,8 +537,9 @@ int _UI::TUIInventoryWheelScript::GetClosestSelectedIndex(int index) const // FU
 	return closestIndex;
 }
 
-int _UI::TUIInventoryWheelScript::GetSelectedIndex() const // FUNCTION: SHH 0x10dbb790 // STUB: SHH360 0x82ade6c0
+int _UI::TUIInventoryWheelScript::GetSelectedIndex() const // FUNCTION: SHH 0x10dbb790 // FUNCTION: SHH360 0x82ade6c0
 {
+#ifndef _XBOX
 	if (!IStandard->base.pIF->pDynamicParams->inputstream || static_cast<IMouseCursor*>(IMouseCursor::GetSingleton())->IsCursorEnabled())
 	{
 		TIDString hoverNames[12] = {
@@ -569,13 +570,14 @@ int _UI::TUIInventoryWheelScript::GetSelectedIndex() const // FUNCTION: SHH 0x10
 		return index;
 	}
 	else
+#endif
 	{
-		float x = TGO::GetControl(3, 0xff) + TGO::GetControl(2, 0xff);
-		float y = TGO::GetControl(0, 0xff) + TGO::GetControl(1, 0xff);
+		float x = TGO::GetControl(TCommandId(3), TInputStreamId(INPUT_STREAM_INVALID)) + TGO::GetControl(TCommandId(2), TInputStreamId(INPUT_STREAM_INVALID));
+		float y = TGO::GetControl(TCommandId(0), TInputStreamId(INPUT_STREAM_INVALID)) + TGO::GetControl(TCommandId(1), TInputStreamId(INPUT_STREAM_INVALID));
 		if (MAbs(x) < 0.1f && MAbs(y) < 0.1f)
 		{
-			x = TGO::GetControl(0x13, 0xff);
-			y = TGO::GetControl(0x14, 0xff);
+			x = TGO::GetControl(TCommandId(0x13), TInputStreamId(INPUT_STREAM_INVALID));
+			y = TGO::GetControl(TCommandId(0x14), TInputStreamId(INPUT_STREAM_INVALID));
 		}
 		if (MAbs(x) < 0.1f && MAbs(y) < 0.1f)
 		{
@@ -594,7 +596,11 @@ int _UI::TUIInventoryWheelScript::GetSelectedIndex() const // FUNCTION: SHH 0x10
 		degrees = (float)((int)degrees % 360);
 		int sizeofArc = 360 / 12;
 		float selection = degrees / (float)sizeofArc;
+#ifdef _XBOX
+		return (int)(selection + 0.5f) % 12;
+#else
 		return (int)(selection + 0.5) % 12;
+#endif
 	}
 }
 
@@ -609,7 +615,7 @@ int _UI::TUIInventoryWheelScript::GetNumberOfActiveNodes() const // FUNCTION: SH
 	return nActive;
 }
 
-void _UI::TUIInventoryWheelScript::TurnOnWheel(bool bLockOn) // FUNCTION: SHH 0x10dbbdd0 // STUB: SHH360 0x82ae1fa8
+void _UI::TUIInventoryWheelScript::TurnOnWheel(bool bLockOn) // FUNCTION: SHH 0x10dbbdd0 // FUNCTION: SHH360 0x82ae1fa8
 {
 	if (IsWheelActive())
 		return;
@@ -623,25 +629,33 @@ void _UI::TUIInventoryWheelScript::TurnOnWheel(bool bLockOn) // FUNCTION: SHH 0x
 	UpdateCurrentItemTitle();
 	GetSilentHillScriptInterface()->HealthBar_Activate(0.5f);
 	GetSilentHillScriptInterface()->GetManager()->SetInputEnabled(false);
-	unsigned char inputStream = GetSilentHillScriptInterface()->GetPlayerInputStream();
-	static_cast<TCommandManager*>(TCommandManager::GetSingleton())->IgnoreCommandUntilRelease(inputStream, 0x36, true);
-	static_cast<TCommandManager*>(TCommandManager::GetSingleton())->IgnoreCommandUntilRelease(inputStream, 0x37, true);
+#ifdef _XBOX
+	TGO::FreezeGame(true, false, true, false);
+#else
+	TInputStreamId inputStream = TInputStreamId(GetSilentHillScriptInterface()->GetPlayerInputStream());
+	static_cast<TCommandManager*>(TCommandManager::GetSingleton())->IgnoreCommandUntilRelease(inputStream, TCommandId(0x36), true);
+	static_cast<TCommandManager*>(TCommandManager::GetSingleton())->IgnoreCommandUntilRelease(inputStream, TCommandId(0x37), true);
 	TGO::OverrideFreezeState(true, false, true, false);
+#endif
 	TUIController* pTurnOn = GetWheelTurnOnController();
 	if (pTurnOn)
 		pTurnOn->Trigger(0);
 }
 
-void _UI::TUIInventoryWheelScript::TurnOffWheel(bool bEquipSelectedItem) // FUNCTION: SHH 0x10dbbef0 // STUB: SHH360 0x82ae1470
+void _UI::TUIInventoryWheelScript::TurnOffWheel(bool bEquipSelectedItem) // FUNCTION: SHH 0x10dbbef0 // FUNCTION: SHH360 0x82ae1470
 {
 	ClearInspectionMode();
 	m_bWheelActive = false;
 	m_bLockedOn = false;
 	m_wheelButtonHeldElapsed = 0.0f;
-	unsigned char inputStream = GetSilentHillScriptInterface()->GetPlayerInputStream();
-	static_cast<TCommandManager*>(TCommandManager::GetSingleton())->IgnoreCommandUntilRelease(inputStream, 8, true);
+	TInputStreamId inputStream = TInputStreamId(GetSilentHillScriptInterface()->GetPlayerInputStream());
+	static_cast<TCommandManager*>(TCommandManager::GetSingleton())->IgnoreCommandUntilRelease(inputStream, TCommandId(8), true);
 	GetSilentHillScriptInterface()->GetManager()->SetInputEnabled(true);
+#ifdef _XBOX
+	TGO::FreezeGame(false, false, false, false);
+#else
 	TGO::ResumeFreezeState();
+#endif
 	TurnOffController(m_currentSelectedIndex);
 	TUIController* pTurnOff = GetWheelTurnOffController();
 	if (pTurnOff)
@@ -780,20 +794,6 @@ bool _UI::TUIInventoryWheelScript::UseCurrentItem() // FUNCTION: SHH 0x10dbc1c0 
 
 	return false;
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 

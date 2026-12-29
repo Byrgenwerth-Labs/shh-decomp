@@ -205,3 +205,4 @@ void char_script_Joshua::ExecuteConditionalScripts(float elapsed) // FUNCTION: S
 // FUNCTION: SHH360 0x82ca8c70 ??0?$TScriptStateImpl@Uchar_script_Joshua@@@scripting@@QAA@PAUchar_script_Joshua@@PBDIH@Z
 // FUNCTION: SHH360 0x82ca8ce8 ?GetRTTIName@?$TScriptStateImpl@Uchar_script_Joshua@@@scripting@@SAPBDXZ
 // FUNCTION: SHH360 0x82ca8f70 ?GetRTTI@?$TScriptStateImpl@Uchar_script_Joshua@@@scripting@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82ca9978 ??1char_script_Joshua@@UAA@XZ

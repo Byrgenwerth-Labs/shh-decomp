@@ -435,12 +435,12 @@ void _UI::TUISilentHillScriptInterface::RenderEvent() // FUNCTION: SHH 0x10dd127
 
 
 
-void _UI::TUISilentHillScriptInterface::Death_TriggerScreen() // FUNCTION: SHH 0x10dd1290 // STUB: SHH360 0x82ae8868
+void _UI::TUISilentHillScriptInterface::Death_TriggerScreen() // FUNCTION: SHH 0x10dd1290 // FUNCTION: SHH360 0x82ae8868
 {
 	if (GetManager()->GetScreenList()->GetCurrentScreen() == GetManager()->GetScreenList()->GetScreen(TIDStringLiteral("DeathScreen")))
 		return;
 
-	unsigned char inputStream = static_cast<unsigned char>(GetPlayerInputStream());
+	TInputStreamId inputStream = static_cast<TInputStreamId>(GetPlayerInputStream());
 	static_cast<TCommandManager*>(TCommandManager::GetSingleton())->LockInputStream(inputStream, true, true);
 	TGO::Interface_MasterCamera()->SetCameraInputLocked(true);
 	GetManager()->GetScreenList()->ChangeCurrentScreen(TIDStringLiteral("DeathScreen"));

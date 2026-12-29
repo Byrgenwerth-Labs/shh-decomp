@@ -901,7 +901,7 @@ template bool TXMLPropertyArchiveHandler::XML_DeserializeText<TSilentHillRichPre
 // FUNCTION: SHH 0x10e4a570 ??$Deserialize@UTSilentHillRichPresenceDatabase@@@TXMLPropertyFormatter@@AAEXPBDAAUTSilentHillRichPresenceDatabase@@PBUTXMLPropNodeLink@@@Z // FUNCTION: SHH360 0x82b3f798
 template void TXMLPropertyFormatter::Deserialize<TSilentHillRichPresenceDatabase>(char const*, TSilentHillRichPresenceDatabase&, TXMLPropNodeLink const*);
 // FUNCTION: SHH 0x10e45f40 ??$XML_Deserialize@UTSilentHillRichPresenceDatabase@@@TXMLDataLoader@@SA_NPBDAAUTSilentHillRichPresenceDatabase@@ABUTFileName@@_N@Z // FUNCTION: SHH360 0x82b400e8
-// FUNCTION: SHH 0x10e475e0 ??$XML_DeserializeDelegate@UTSilentHillRichPresenceDatabase@@@TXMLDataLoader@@SA_NPBDAAUTSilentHillRichPresenceDatabase@@ABUTFileName@@IP6APAXAAUTArchive@@H2PAX@Z@Z // STUB: SHH360 0x82b3c4d0
+// FUNCTION: SHH 0x10e475e0 ??$XML_DeserializeDelegate@UTSilentHillRichPresenceDatabase@@@TXMLDataLoader@@SA_NPBDAAUTSilentHillRichPresenceDatabase@@ABUTFileName@@IP6APAXAAUTArchive@@H2PAX@Z@Z // FUNCTION: SHH360 0x82b3c4d0
 // FUNCTION: SHH 0x10e47b40 ??$XML_SerializeBinaryOnlyIfNeeded@UTSilentHillRichPresenceDatabase@@@TXMLDataLoader@@SAXAAUTSilentHillRichPresenceDatabase@@ABUTFileName@@I@Z // STUB: SHH360 0x82b3fcf0
 
 // FUNCTION: SHH360 0x82b3bb88 ?GetName@TSilentHillRP_LocationEntry@@QAAPBDXZ
@@ -958,3 +958,4 @@ template void TXMLPropertyFormatter::Deserialize<TSilentHillRichPresenceDatabase
 // FUNCTION: SHH360 0x82b3f618 ??$Serialize@UTSilentHillRichPresenceDatabase@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTSilentHillRichPresenceDatabase@@AAUTArchive@@@Z
 // FUNCTION: SHH360 0x82b3f688 ??$Deserialize@UTSilentHillRichPresenceDatabase@@@TXMLPropertyTextStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTSilentHillRichPresenceDatabase@@PBUTXMLPropNodeLink@@@Z
 // FUNCTION: SHH360 0x82b3e320 ?SlayEd_QueryDrawInfo@ISilentHillRichPresence@@QAAXAAU?$TArray@PAUTInstRenderData@@@@@Z
+// FUNCTION: SHH360 0x82b3bab8 static ValidateName

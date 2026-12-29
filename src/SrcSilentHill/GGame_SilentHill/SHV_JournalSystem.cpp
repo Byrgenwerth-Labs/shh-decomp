@@ -415,7 +415,7 @@ template bool TXMLPropertyArchiveHandler::XML_DeserializeText<TSilentHillJournal
 // FUNCTION: SHH 0x10d746e0 ??$Deserialize@UTSilentHillJournalDatabase@@@TXMLPropertyFormatter@@AAEXPBDAAUTSilentHillJournalDatabase@@PBUTXMLPropNodeLink@@@Z // FUNCTION: SHH360 0x82ab0d80
 template void TXMLPropertyFormatter::Deserialize<TSilentHillJournalDatabase>(char const*, TSilentHillJournalDatabase&, TXMLPropNodeLink const*);
 // FUNCTION: SHH 0x10d71430 ??$XML_Deserialize@UTSilentHillJournalDatabase@@@TXMLDataLoader@@SA_NPBDAAUTSilentHillJournalDatabase@@ABUTFileName@@_N@Z // FUNCTION: SHH360 0x82ab16d0
-// FUNCTION: SHH 0x10d72ff0 ??$XML_DeserializeDelegate@UTSilentHillJournalDatabase@@@TXMLDataLoader@@SA_NPBDAAUTSilentHillJournalDatabase@@ABUTFileName@@IP6APAXAAUTArchive@@H2PAX@Z@Z // STUB: SHH360 0x82aae5b8
+// FUNCTION: SHH 0x10d72ff0 ??$XML_DeserializeDelegate@UTSilentHillJournalDatabase@@@TXMLDataLoader@@SA_NPBDAAUTSilentHillJournalDatabase@@ABUTFileName@@IP6APAXAAUTArchive@@H2PAX@Z@Z // FUNCTION: SHH360 0x82aae5b8
 // FUNCTION: SHH 0x10d73540 ??$XML_SerializeBinaryOnlyIfNeeded@UTSilentHillJournalDatabase@@@TXMLDataLoader@@SAXAAUTSilentHillJournalDatabase@@ABUTFileName@@I@Z // STUB: SHH360 0x82ab12d8
 
 // FUNCTION: SHH360 0x82aad720 ?SetJournalEntryState@TSilentHillJournalEntry@@QAAXW4EJournalEntryState@@@Z
@@ -470,3 +470,4 @@ template void TXMLPropertyFormatter::Deserialize<TSilentHillJournalDatabase>(cha
 // FUNCTION: SHH360 0x82ab0b30 ??$Serialize@UTSilentHillJournalDatabase@@@TXMLPropertyBinaryStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTSilentHillJournalDatabase@@AAUTArchive@@@Z
 // FUNCTION: SHH360 0x82ab0c38 ??$Serialize@UTSilentHillJournalDatabase@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTSilentHillJournalDatabase@@AAUTArchive@@@Z
 // FUNCTION: SHH360 0x82ab0c58 ??$Deserialize@UTSilentHillJournalDatabase@@@TXMLPropertyTextStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTSilentHillJournalDatabase@@PBUTXMLPropNodeLink@@@Z
+// FUNCTION: SHH360 0x82aad650 static ValidateName

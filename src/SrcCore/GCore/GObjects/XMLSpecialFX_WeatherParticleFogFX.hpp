@@ -176,7 +176,7 @@ inline TXMLSpecialFX& TWeatherParticleFogFX::operator=(const TXMLSpecialFX& newE
 	return *this;
 }
 
-inline bool TWeatherParticleFogFX::Interpolate(TXMLSpecialFX* pTargetFXState, TXMLSpecialFX* pPrevEntry, float MixRatio) // FUNCTION: SHH 0x10369070 // STUB: SHH360 0x8274af18
+inline bool TWeatherParticleFogFX::Interpolate(TXMLSpecialFX* pTargetFXState, TXMLSpecialFX* pPrevEntry, float MixRatio) // FUNCTION: SHH 0x10369070 // FUNCTION: SHH360 0x8274af18
 {
 	if (MixRatio > 1.0)
 	{

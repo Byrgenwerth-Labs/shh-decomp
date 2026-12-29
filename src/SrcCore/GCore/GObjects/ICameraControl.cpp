@@ -969,7 +969,7 @@ const char* ICameraControlManager::Debug_GetCameraModeName() // FUNCTION: SHH 0x
 
 
 
-void ICameraControlManager::Debug_SetCameraMode(int mode) // FUNCTION: SHH 0x10492950 // STUB: SHH360 0x824e2a38
+void ICameraControlManager::Debug_SetCameraMode(int mode) // FUNCTION: SHH 0x10492950 // FUNCTION: SHH360 0x824e2a38
 {
 	if (mode == m_CameraMode)
 		return;
@@ -1013,9 +1013,9 @@ void ICameraControlManager::Debug_SetCameraMode(int mode) // FUNCTION: SHH 0x104
 	if (pCharacter)
 	{
 		if (m_CameraMode == 0)
-			static_cast<TCommandManager*>(TCommandManager::GetSingleton())->LockInputStream(pCharacter->inputId, false, false);
+			static_cast<TCommandManager*>(TCommandManager::GetSingleton())->LockInputStream(TInputStreamId(pCharacter->inputId), false, false);
 		else if (PreviousMode == 0)
-			static_cast<TCommandManager*>(TCommandManager::GetSingleton())->LockInputStream(pCharacter->inputId, true, true);
+			static_cast<TCommandManager*>(TCommandManager::GetSingleton())->LockInputStream(TInputStreamId(pCharacter->inputId), true, true);
 	}
 }
 
@@ -1595,10 +1595,6 @@ void ICameraControlManager::Reset(float resetTime) // FUNCTION: SHH 0x10494390 /
 
 	m_activeScreenShakes.Reset();
 }
-
-
-
-
 void ICameraControlManager::GetDebugStrings(TArray<TColorString>& dStrings) // FUNCTION: SHH 0x10494490 // FUNCTION: SHH360 0x824de370
 {
 	if (!m_dActiveCameras.IsEmpty())
@@ -1612,18 +1608,22 @@ void ICameraControlManager::GetDebugStrings(TArray<TColorString>& dStrings) // F
 	}
 }
 #ifdef _XBOX
-void ICameraControlManager::GetCameraInput(bool& isMouse, TVector& move, TVector2& rot, TVector2& fovZoom, bool bFirstPerson, bool bBuffered, INPUT_STREAM eIS)
+void ICameraControlManager::GetCameraInput(bool& isMouse, TVector& move, TVector2& rot, TVector2& fovZoom, bool bFirstPerson, bool bBuffered, INPUT_STREAM eIS) // FUNCTION: SHH360 0x824d7e10
 #else
 void ICameraControlManager::GetCameraInput(bool& isMouse, TVector& move, TVector2& rot, TVector2& fovZoom, bool bFirstPerson, bool bBuffered, unsigned char eIS) // FUNCTION: SHH 0x10494540
 #endif
 {
 	isMouse = false;
 
-	unsigned char CameraInputStream;
+	TInputStreamId CameraInputStream;
+#ifdef _XBOX
+	if (eIS != INPUT_STREAM_INVALID)
+#else
 	if (eIS < 4)
+#endif
 		CameraInputStream = eIS;
 	else
-		CameraInputStream = (unsigned char)IStandard->base.pIF->pDynamicParams->inputstream;
+		CameraInputStream = (TInputStreamId)IStandard->base.pIF->pDynamicParams->inputstream;
 
 	move.x = 0.0f; move.y = 0.0f; move.z = 0.0f;
 	rot.x = 0.0f; rot.y = 0.0f;
@@ -1631,12 +1631,12 @@ void ICameraControlManager::GetCameraInput(bool& isMouse, TVector& move, TVector
 
 	TCommandManager* pComMan = static_cast<TCommandManager*>(TCommandManager::GetSingleton());
 
-	const TCommandState& ComUp = pComMan->GetCommandState(CameraInputStream, 0, bBuffered, 0);
-	const TCommandState& ComDown = pComMan->GetCommandState(CameraInputStream, 1, bBuffered, 0);
-	const TCommandState& ComRight = pComMan->GetCommandState(CameraInputStream, 3, bBuffered, 0);
-	const TCommandState& ComLeft = pComMan->GetCommandState(CameraInputStream, 2, bBuffered, 0);
-	const TCommandState& CameraX = pComMan->GetCommandState(CameraInputStream, 0x13, bBuffered, 0);
-	const TCommandState& CameraY = pComMan->GetCommandState(CameraInputStream, 0x14, bBuffered, 0);
+	const TCommandState& ComUp = pComMan->GetCommandState(CameraInputStream, TCommandId(0), bBuffered, 0);
+	const TCommandState& ComDown = pComMan->GetCommandState(CameraInputStream, TCommandId(1), bBuffered, 0);
+	const TCommandState& ComRight = pComMan->GetCommandState(CameraInputStream, TCommandId(3), bBuffered, 0);
+	const TCommandState& ComLeft = pComMan->GetCommandState(CameraInputStream, TCommandId(2), bBuffered, 0);
+	const TCommandState& CameraX = pComMan->GetCommandState(CameraInputStream, TCommandId(0x13), bBuffered, 0);
+	const TCommandState& CameraY = pComMan->GetCommandState(CameraInputStream, TCommandId(0x14), bBuffered, 0);
 
 	if (CameraX.m_Info.m_device == 1 || CameraY.m_Info.m_device == 1)
 		isMouse = true;
@@ -1654,11 +1654,19 @@ void ICameraControlManager::GetCameraInput(bool& isMouse, TVector& move, TVector
 	rot.x = CameraX.m_Info.m_value;
 	rot.y = CameraY.m_Info.m_value;
 
+#ifdef _XBOX
+	if (IStandard->base.pIF->pDynamicParams->cameraInvertThirdVert)
+		rot.y *= -1.0f;
+
+	if (IStandard->base.pIF->pDynamicParams->cameraInvertThirdHoriz)
+		rot.x *= -1.0f;
+#else
 	if (IStandard->base.pIF->pDynamicParams->cameraInvertThirdVert)
 		rot.y *= -1.0;
 
 	if (IStandard->base.pIF->pDynamicParams->cameraInvertThirdHoriz)
 		rot.x *= -1.0;
+#endif
 }
 
 
@@ -1717,14 +1725,6 @@ void ICameraControlManager::Singleton_OnMapEvent(const char* szMapName, IObject:
 		break;
 	}
 }
-
-
-
-
-
-
-
-
 
 
 void ICameraControlManager::AddDefaultCameras() // FUNCTION: SHH 0x10494c90 // MATCH-PENDING: R17, the code-free `if (0) {}` stands where X360 _d lines 1741-1743 have no code; without it the registers from the dSearchText query on rotate one step off // FUNCTION: SHH360 0x824e8da0
@@ -3483,7 +3483,7 @@ template void TXMLPropertyFormatter::Deserialize<ICameraControl>(char const*, IC
 // FUNCTION: SHH 0x1049f660 ??4TEnemyArray@@QAEAAU0@ABU0@@Z // FUNCTION: SHH360 0x824e99b0
 // FUNCTION: SHH 0x104a2a70 ??$XML_Deserialize@UICameraControl@@@TXMLDataLoader@@SA_NPBDAAUICameraControl@@ABUTFileName@@_N@Z // FUNCTION: SHH360 0x824e6aa8
 template bool TXMLDataLoader::XML_Deserialize<ICameraControl>(const char*, ICameraControl&, const TFileName&, bool);
-// FUNCTION: SHH 0x104a5b60 ??$XML_DeserializeDelegate@UICameraControl@@@TXMLDataLoader@@SA_NPBDAAUICameraControl@@ABUTFileName@@IP6APAXAAUTArchive@@H2PAX@Z@Z // STUB: SHH360 0x824da468
+// FUNCTION: SHH 0x104a5b60 ??$XML_DeserializeDelegate@UICameraControl@@@TXMLDataLoader@@SA_NPBDAAUICameraControl@@ABUTFileName@@IP6APAXAAUTArchive@@H2PAX@Z@Z // FUNCTION: SHH360 0x824da468
 template bool TXMLDataLoader::XML_DeserializeDelegate<ICameraControl>(const char*, ICameraControl&, const TFileName&, unsigned int, void* (*)(TArchive&, int, const TFileName&, void*));
 // FUNCTION: SHH 0x104a6090 ??$XML_SerializeBinaryOnlyIfNeeded@UICameraControl@@@TXMLDataLoader@@SAXAAUICameraControl@@ABUTFileName@@I@Z // STUB: SHH360 0x824e65a8
 template void TXMLDataLoader::XML_SerializeBinaryOnlyIfNeeded<ICameraControl>(ICameraControl&, const TFileName&, unsigned int);

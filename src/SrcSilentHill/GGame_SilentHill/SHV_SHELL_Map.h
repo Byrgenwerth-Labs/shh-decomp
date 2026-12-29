@@ -61,10 +61,12 @@ private:
 	TArray<TSilentHillMap> m_dMapList;
 	TUIMeshScreenItem* m_pCurrentMapScreenItem;
 	ICurrentMap* m_pCurrentMapEntity;
+#ifndef _XBOX
 	TUICursorHoverController* m_pLeftArrowHover; // PC-only mouse hover controllers, looked up by Activate
 	TUICursorHoverController* m_pRightArrowHover;
 	TUICursorHoverController* m_pObjectivesHover;
 	TUICursorHoverController* m_pZoomHover;
+#endif
 	float m_countdownUntilNextInput;
 	int m_currentIndex;
 	bool m_bZoomedIn;

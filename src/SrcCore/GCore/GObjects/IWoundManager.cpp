@@ -82,7 +82,7 @@ bool IWoundManager::TWoundXML::TBase::Init() // FUNCTION: SHH 0x102be770 // FUNC
 	m_bInited = true;
 	return true;
 }
-// FUNCTION: SHH 0x102d8c00 static ValidateName
+// FUNCTION: SHH 0x102d8c00 static ValidateName // FUNCTION: SHH360 0x8239b570 static ValidateName
 void IWoundManager::TWoundXML::TBase::PreCache() // FUNCTION: SHH 0x102be790 // FUNCTION: SHH360 0x8239ba40
 {
 }
@@ -5539,7 +5539,7 @@ template bool TXMLPropertyArchiveHandler::XML_DeserializeText<IWoundManager::TWo
 template void TXMLPropertyFormatter::Deserialize<IWoundManager::TWoundXML>(char const*, IWoundManager::TWoundXML&, TXMLPropNodeLink const*);
 // FUNCTION: SHH 0x102e9d20 ??$XML_Deserialize@UTWoundXML@IWoundManager@@@TXMLDataLoader@@SA_NPBDAAUTWoundXML@IWoundManager@@ABUTFileName@@_N@Z // FUNCTION: SHH360 0x823c6e10
 template bool TXMLDataLoader::XML_Deserialize<IWoundManager::TWoundXML>(const char*, IWoundManager::TWoundXML&, const TFileName&, bool);
-// FUNCTION: SHH 0x102f2940 ??$XML_DeserializeDelegate@UTWoundXML@IWoundManager@@@TXMLDataLoader@@SA_NPBDAAUTWoundXML@IWoundManager@@ABUTFileName@@IP6APAXAAUTArchive@@H2PAX@Z@Z // STUB: SHH360 0x8239dfa8
+// FUNCTION: SHH 0x102f2940 ??$XML_DeserializeDelegate@UTWoundXML@IWoundManager@@@TXMLDataLoader@@SA_NPBDAAUTWoundXML@IWoundManager@@ABUTFileName@@IP6APAXAAUTArchive@@H2PAX@Z@Z // FUNCTION: SHH360 0x8239dfa8
 template bool TXMLDataLoader::XML_DeserializeDelegate<IWoundManager::TWoundXML>(const char*, IWoundManager::TWoundXML&, const TFileName&, unsigned int, void* (*)(TArchive&, int, const TFileName&, void*));
 // FUNCTION: SHH 0x102f2e70 ??$XML_SerializeBinaryOnlyIfNeeded@UTWoundXML@IWoundManager@@@TXMLDataLoader@@SAXAAUTWoundXML@IWoundManager@@ABUTFileName@@I@Z // STUB: SHH360 0x823c6a18
 template void TXMLDataLoader::XML_SerializeBinaryOnlyIfNeeded<IWoundManager::TWoundXML>(IWoundManager::TWoundXML&, const TFileName&, unsigned int);

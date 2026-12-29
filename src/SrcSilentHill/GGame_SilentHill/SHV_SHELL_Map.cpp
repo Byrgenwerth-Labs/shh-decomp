@@ -23,23 +23,25 @@ struct TRTTI;
 
 namespace
 {
-	const unsigned char COMMAND_USE = 9;
-	const unsigned char COMMAND_CAMERA_X = 19;
-	const unsigned char COMMAND_CAMERA_Y = 20;
-	const unsigned char COMMAND_UI_LEFT = 38;
-	const unsigned char COMMAND_UI_RIGHT = 39;
-	const unsigned char COMMAND_UI_STICK_LEFT = 42;
-	const unsigned char COMMAND_UI_STICK_RIGHT = 43;
-	const unsigned char COMMAND_UI_BACK = 49;
-	const unsigned char COMMAND_UI_X = 54;
-	const unsigned char COMMAND_RIGHT_THUMBSTICK_BUTTON = 68;
-	const unsigned char COMMAND_MOUSE_LEFT_CLICK = 79;
+	const TCommandId COMMAND_USE = TCommandId(9);
+	const TCommandId COMMAND_CAMERA_X = TCommandId(19);
+	const TCommandId COMMAND_CAMERA_Y = TCommandId(20);
+	const TCommandId COMMAND_UI_LEFT = TCommandId(38);
+	const TCommandId COMMAND_UI_RIGHT = TCommandId(39);
+	const TCommandId COMMAND_UI_STICK_LEFT = TCommandId(42);
+	const TCommandId COMMAND_UI_STICK_RIGHT = TCommandId(43);
+	const TCommandId COMMAND_UI_BACK = TCommandId(49);
+	const TCommandId COMMAND_UI_X = TCommandId(54);
+	const TCommandId COMMAND_RIGHT_THUMBSTICK_BUTTON = TCommandId(68);
+	const TCommandId COMMAND_MOUSE_LEFT_CLICK = TCommandId(79);
 }
 
+#ifndef _XBOX
 // GLOBAL: SHH 0x118f9150
 static float s_mouseScrollScale = 25.0f; // PC-only: scales mouse panning of the zoomed map
+#endif
 
-_UI::TUIMapScript::TUIMapScript(TUISilentHillScriptInterface* pMasterScript) // FUNCTION: SHH 0x10d99530 // STUB: SHH360 0x82acca18
+_UI::TUIMapScript::TUIMapScript(TUISilentHillScriptInterface* pMasterScript) // FUNCTION: SHH 0x10d99530 // FUNCTION: SHH360 0x82acca18
 	: TUISilentHillScript(pMasterScript), m_pCurrentMapScreenItem(0), m_bZoomedIn(false), m_bActive(false), m_bRenderedLastFrame(false)
 {
 }
@@ -54,7 +56,7 @@ void _UI::TUIMapScript::Init() // FUNCTION: SHH 0x10d99640 // FUNCTION: SHH360 0
 }
 
 
-void _UI::TUIMapScript::OnMapUnload() // FUNCTION: SHH 0x10d99650 // STUB: SHH360 0x82acc688
+void _UI::TUIMapScript::OnMapUnload() // FUNCTION: SHH 0x10d99650 // FUNCTION: SHH360 0x82acc688
 {
 	if (IsActive())
 		Deactivate();
@@ -69,9 +71,9 @@ bool _UI::TUIMapScript::Call(TIDString) // FUNCTION: SHH 0x10d99680 // FUNCTION:
 }
 
 
-void _UI::TUIMapScript::Tick(float elapsed) // FUNCTION: SHH 0x10d996e0 // STUB: SHH360 0x82acd5e0
+void _UI::TUIMapScript::Tick(float elapsed) // FUNCTION: SHH 0x10d996e0 // FUNCTION: SHH360 0x82acd5e0
 {
-	unsigned char inputStream = static_cast<unsigned char>(GetSilentHillScriptInterface()->GetPlayerInputStream());
+	TInputStreamId inputStream = static_cast<TInputStreamId>(GetSilentHillScriptInterface()->GetPlayerInputStream());
 
 	if (!IsActive())
 	{
@@ -125,6 +127,7 @@ void _UI::TUIMapScript::Tick(float elapsed) // FUNCTION: SHH 0x10d996e0 // STUB:
 		if (TGO::IsGameFrozen())
 			return;
 
+#ifndef _XBOX
 		TString mapName;
 
 		TGO::Map_QueryName(mapName);
@@ -137,21 +140,37 @@ void _UI::TUIMapScript::Tick(float elapsed) // FUNCTION: SHH 0x10d996e0 // STUB:
 		if (!StrICmp(mapName.GetBufPtr(), "m15_045_010")) return;
 		if (!StrICmp(mapName.GetBufPtr(), "M15_060")) return;
 		if (!StrICmp(mapName.GetBufPtr(), "m09_050B_Lake")) return;
+#endif
 
 		Activate();
 		return;
 	}
+#ifndef _XBOX
 	bool bMouseClicked = false; if ((!static_cast<unsigned char>(IStandard->base.pIF->pDynamicParams->inputstream) || static_cast<IMouseCursor*>(IMouseCursor::GetSingleton())->IsCursorEnabled())) bMouseClicked = TGO::GetButton(COMMAND_MOUSE_LEFT_CLICK, inputStream, true);
+#endif
 	if (TGO::GetButton(COMMAND_UI_BACK, inputStream, true))
 	{
 		if (GetSilentHillScriptInterface()->ObjectiveList_IsActive())
 		{ GetSilentHillScriptInterface()->ObjectiveList_Deactivate(); return; }
+#ifndef _XBOX
 		if ((!static_cast<unsigned char>(IStandard->base.pIF->pDynamicParams->inputstream) || static_cast<IMouseCursor*>(IMouseCursor::GetSingleton())->IsCursorEnabled()) && IsZoomedIn()) { ToggleZoomIn(); UpdateCurrentMap(); UpdateNavigationArrows(); return; }
+#endif
 		Deactivate();
 
 		return;
 	}
+#ifdef _XBOX
+	if (TGO::GetButton(COMMAND_UI_X, inputStream, true))
+	{
+		if (GetSilentHillScriptInterface()->ObjectiveList_IsActive())
+			GetSilentHillScriptInterface()->ObjectiveList_Deactivate();
+		else
+			GetSilentHillScriptInterface()->ObjectiveList_Activate();
+		return;
+	}
+#else
 	if ((!static_cast<unsigned char>(IStandard->base.pIF->pDynamicParams->inputstream) || static_cast<IMouseCursor*>(IMouseCursor::GetSingleton())->IsCursorEnabled())) { if (bMouseClicked && m_pObjectivesHover && m_pObjectivesHover->IsHovering() && !GetSilentHillScriptInterface()->ObjectiveList_IsActive()) GetSilentHillScriptInterface()->ObjectiveList_Activate(); } else if (TGO::GetButton(COMMAND_UI_X, inputStream, true)) { if (GetSilentHillScriptInterface()->ObjectiveList_IsActive()) GetSilentHillScriptInterface()->ObjectiveList_Deactivate(); else GetSilentHillScriptInterface()->ObjectiveList_Activate(); return; }
+#endif
 	if (GetSilentHillScriptInterface()->ObjectiveList_IsActive())
 		return;
 
@@ -160,7 +179,9 @@ void _UI::TUIMapScript::Tick(float elapsed) // FUNCTION: SHH 0x10d996e0 // STUB:
 		Deactivate();
 		return;
 	}
+#ifndef _XBOX
 	if (m_pCurrentMapScreenItem && (!static_cast<unsigned char>(IStandard->base.pIF->pDynamicParams->inputstream) || static_cast<IMouseCursor*>(IMouseCursor::GetSingleton())->IsCursorEnabled()) && bMouseClicked && m_pZoomHover && m_pZoomHover->IsHovering() && !IsZoomedIn()) { ToggleZoomIn(); UpdateCurrentMap(); UpdateNavigationArrows(); }
+#endif
 	if (m_pCurrentMapScreenItem && TGO::GetButton(COMMAND_RIGHT_THUMBSTICK_BUTTON, inputStream, true))
 	{
 		ToggleZoomIn();
@@ -173,6 +194,22 @@ void _UI::TUIMapScript::Tick(float elapsed) // FUNCTION: SHH 0x10d996e0 // STUB:
 		TVector mapPosition;
 		m_pCurrentMapScreenItem->GetBasePosition(mapPosition);
 
+#ifdef _XBOX
+		float deltaX = elapsed * 1000.0f;
+		float deltaY = elapsed * 1200.0f;
+
+		if (TGO::GetControl(COMMAND_CAMERA_X, inputStream) < -0.25f)
+			mapPosition.x -= TGO::GetControl(COMMAND_CAMERA_X, inputStream) * deltaX;
+
+		if (TGO::GetControl(COMMAND_CAMERA_X, inputStream) > 0.25f)
+			mapPosition.x -= TGO::GetControl(COMMAND_CAMERA_X, inputStream) * deltaX;
+
+		if (TGO::GetControl(COMMAND_CAMERA_Y, inputStream) > 0.25f)
+			mapPosition.y += TGO::GetControl(COMMAND_CAMERA_Y, inputStream) * deltaY;
+
+		if (TGO::GetControl(COMMAND_CAMERA_Y, inputStream) < -0.25f)
+			mapPosition.y += TGO::GetControl(COMMAND_CAMERA_Y, inputStream) * deltaY;
+#else
 		float deltaX = 0.0f;
 		float deltaY = 0.0f;
 
@@ -193,6 +230,7 @@ void _UI::TUIMapScript::Tick(float elapsed) // FUNCTION: SHH 0x10d996e0 // STUB:
 		}
 		mapPosition.x -= deltaX;
 		mapPosition.y += deltaY;
+#endif
 
 		mapPosition.x = MClamp(mapPosition.x, -160.0f, 1440.0f);
 		mapPosition.y = MClamp(mapPosition.y, -740.0f, 1460.0f);
@@ -208,7 +246,11 @@ void _UI::TUIMapScript::Tick(float elapsed) // FUNCTION: SHH 0x10d996e0 // STUB:
 		if (m_countdownUntilNextInput > 0.0f)
 			return;
 
-		if (TGO::GetButton(COMMAND_UI_LEFT, inputStream, false) || TGO::GetControl(COMMAND_UI_STICK_LEFT, inputStream) < -0.5f || ((!static_cast<unsigned char>(IStandard->base.pIF->pDynamicParams->inputstream) || static_cast<IMouseCursor*>(IMouseCursor::GetSingleton())->IsCursorEnabled()) && bMouseClicked && m_pLeftArrowHover && m_pLeftArrowHover->IsHovering()))
+		if (TGO::GetButton(COMMAND_UI_LEFT, inputStream, false) || TGO::GetControl(COMMAND_UI_STICK_LEFT, inputStream) < -0.5f
+#ifndef _XBOX
+			|| ((!static_cast<unsigned char>(IStandard->base.pIF->pDynamicParams->inputstream) || static_cast<IMouseCursor*>(IMouseCursor::GetSingleton())->IsCursorEnabled()) && bMouseClicked && m_pLeftArrowHover && m_pLeftArrowHover->IsHovering())
+#endif
+		)
 		{
 			m_countdownUntilNextInput = GetTimeCountdown();
 
@@ -219,7 +261,11 @@ void _UI::TUIMapScript::Tick(float elapsed) // FUNCTION: SHH 0x10d996e0 // STUB:
 			}
 		}
 
-		if (TGO::GetButton(COMMAND_UI_RIGHT, inputStream, false) || TGO::GetControl(COMMAND_UI_STICK_RIGHT, inputStream) > 0.5f || ((!static_cast<unsigned char>(IStandard->base.pIF->pDynamicParams->inputstream) || static_cast<IMouseCursor*>(IMouseCursor::GetSingleton())->IsCursorEnabled()) && bMouseClicked && m_pRightArrowHover && m_pRightArrowHover->IsHovering()))
+		if (TGO::GetButton(COMMAND_UI_RIGHT, inputStream, false) || TGO::GetControl(COMMAND_UI_STICK_RIGHT, inputStream) > 0.5f
+#ifndef _XBOX
+			|| ((!static_cast<unsigned char>(IStandard->base.pIF->pDynamicParams->inputstream) || static_cast<IMouseCursor*>(IMouseCursor::GetSingleton())->IsCursorEnabled()) && bMouseClicked && m_pRightArrowHover && m_pRightArrowHover->IsHovering())
+#endif
+		)
 		{
 			m_countdownUntilNextInput = GetTimeCountdown();
 
@@ -241,7 +287,7 @@ void _UI::TUIMapScript::Tick(float elapsed) // FUNCTION: SHH 0x10d996e0 // STUB:
 	UpdateNotationList(elapsed);
 }
 
-void _UI::TUIMapScript::Render() // FUNCTION: SHH 0x10d9a500 // STUB: SHH360 0x82acb858
+void _UI::TUIMapScript::Render() // FUNCTION: SHH 0x10d9a500 // FUNCTION: SHH360 0x82acb858
 {
 	if (!m_pCurrentMapScreenItem)
 	{
@@ -324,7 +370,7 @@ void _UI::TUIMapScript::SetupMapList() // FUNCTION: SHH 0x10d9a7d0 // FUNCTION: 
 	}
 }
 
-void _UI::TUIMapScript::Activate() // FUNCTION: SHH 0x10d9a890 // STUB: SHH360 0x82acd360
+void _UI::TUIMapScript::Activate() // FUNCTION: SHH 0x10d9a890 // FUNCTION: SHH360 0x82acd360
 {
 	TUIController* pController = rtti_cast<TUIController>(GetScriptInterface()->GetManager()->GetScreenList()->GetScreen(TIDStringLiteral("HUD"))->GetController("SwitchToMapScreen"));
 
@@ -360,9 +406,11 @@ void _UI::TUIMapScript::Activate() // FUNCTION: SHH 0x10d9a890 // STUB: SHH360 0
 	UpdateNoMapsText();
 	UpdateNoCurrentMapText();
 	UpdateCurrentMap();
+#ifndef _XBOX
 	m_pLeftArrowHover = rtti_cast<TUICursorHoverController>(GetScriptInterface()->GetManager()->GetScreenList()->GetScreen(TIDStringLiteral("MapScreen"))->GetController("HoverController_LeftArrow")); m_pRightArrowHover = rtti_cast<TUICursorHoverController>(GetScriptInterface()->GetManager()->GetScreenList()->GetScreen(TIDStringLiteral("MapScreen"))->GetController("HoverController_RightArrow")); m_pObjectivesHover = rtti_cast<TUICursorHoverController>(GetScriptInterface()->GetManager()->GetScreenList()->GetScreen(TIDStringLiteral("MapScreen"))->GetController("ObjectivesHover")); m_pZoomHover = rtti_cast<TUICursorHoverController>(GetScriptInterface()->GetManager()->GetScreenList()->GetScreen(TIDStringLiteral("MapScreen"))->GetController("ZoomHover")); unsigned char inputStream = static_cast<unsigned char>(GetSilentHillScriptInterface()->GetPlayerInputStream()); static_cast<TCommandManager*>(TCommandManager::GetSingleton())->IgnoreCommandUntilRelease(inputStream, COMMAND_UI_STICK_LEFT, true); static_cast<TCommandManager*>(TCommandManager::GetSingleton())->IgnoreCommandUntilRelease(inputStream, COMMAND_UI_STICK_RIGHT, true);
+#endif
 }
-void _UI::TUIMapScript::Deactivate() // FUNCTION: SHH 0x10d9ae10 // STUB: SHH360 0x82acb970
+void _UI::TUIMapScript::Deactivate() // FUNCTION: SHH 0x10d9ae10 // FUNCTION: SHH360 0x82acb970
 {
 	TUIController* pController = rtti_cast<TUIController>(GetScriptInterface()->GetManager()->GetScreenList()->GetScreen(TIDStringLiteral("MapScreen"))->GetController("SwitchToHUD"));
 
@@ -393,7 +441,7 @@ void _UI::TUIMapScript::UpdateNoMapsText() // FUNCTION: SHH 0x10d9af10 // FUNCTI
 	}
 }
 
-void _UI::TUIMapScript::UpdateNoCurrentMapText() // FUNCTION: SHH 0x10d9afe0 // STUB: SHH360 0x82acbb30
+void _UI::TUIMapScript::UpdateNoCurrentMapText() // FUNCTION: SHH 0x10d9afe0 // FUNCTION: SHH360 0x82acbb30
 {
 	TUITextScreenItem* pTextScreenItem = rtti_cast<TUITextScreenItem>(GetScriptInterface()->GetManager()->GetScreenList()->GetScreen(TIDStringLiteral("MapScreen"))->GetScreenItem("NoCurrentMapText"));
 
@@ -406,7 +454,7 @@ void _UI::TUIMapScript::UpdateNoCurrentMapText() // FUNCTION: SHH 0x10d9afe0 // 
 	}
 }
 
-void _UI::TUIMapScript::UpdateNavigationArrows() // FUNCTION: SHH 0x10d9b0b0 // STUB: SHH360 0x82acbbf0
+void _UI::TUIMapScript::UpdateNavigationArrows() // FUNCTION: SHH 0x10d9b0b0 // FUNCTION: SHH360 0x82acbbf0
 {
 	TUIScreenItem* pLeftArrow = rtti_cast<TUIScreenItem>(GetScriptInterface()->GetManager()->GetScreenList()->GetScreen(TIDStringLiteral("MapScreen"))->GetScreenItem("Map_LeftArrow"));
 	TUIScreenItem* pRightArrow = rtti_cast<TUIScreenItem>(GetScriptInterface()->GetManager()->GetScreenList()->GetScreen(TIDStringLiteral("MapScreen"))->GetScreenItem("Map_RightArrow"));
@@ -426,12 +474,14 @@ void _UI::TUIMapScript::UpdateNavigationArrows() // FUNCTION: SHH 0x10d9b0b0 // 
 	}
 }
 
-void _UI::TUIMapScript::ToggleZoomIn() // FUNCTION: SHH 0x10d9b220 // STUB: SHH360 0x82acb028
+void _UI::TUIMapScript::ToggleZoomIn() // FUNCTION: SHH 0x10d9b220 // FUNCTION: SHH360 0x82acb028
 {
 	if (m_bZoomedIn == true) m_bZoomedIn = false; else m_bZoomedIn = true;
 
+#ifndef _XBOX
 	if (!static_cast<unsigned char>(IStandard->base.pIF->pDynamicParams->inputstream) || static_cast<IMouseCursor*>(IMouseCursor::GetSingleton())->IsCursorEnabled())
 		if (m_bZoomedIn) IUIManager::Instance()->DisableCursor(); else IUIManager::Instance()->EnableCursor();
+#endif
 }
 
 ICurrentMap* _UI::TUIMapScript::FindMapInLevel(const TIDString& mapName) // FUNCTION: SHH 0x10d9b2a0 // FUNCTION: SHH360 0x82acc6e8
@@ -453,7 +503,7 @@ ICurrentMap* _UI::TUIMapScript::FindMapInLevel(const TIDString& mapName) // FUNC
 	return NULL;
 }
 
-void _UI::TUIMapScript::UpdateCurrentMap() // FUNCTION: SHH 0x10d9b480 // STUB: SHH360 0x82accfe0
+void _UI::TUIMapScript::UpdateCurrentMap() // FUNCTION: SHH 0x10d9b480 // FUNCTION: SHH360 0x82accfe0
 {
 	if (m_pCurrentMapScreenItem)
 		m_pCurrentMapScreenItem->SetVisible(false);
@@ -620,7 +670,7 @@ bool _UI::TUIMapScript::GetObjectRotation(IInstancePtr<IObject> pObject, const T
 	return true;
 }
 
-bool _UI::TUIMapScript::IncrementCurrentIndex() // FUNCTION: SHH 0x10d9c2b0 // STUB: SHH360 0x82acbea8
+bool _UI::TUIMapScript::IncrementCurrentIndex() // FUNCTION: SHH 0x10d9c2b0 // FUNCTION: SHH360 0x82acbea8
 {
 	if (m_dMapList.Length() <= 1)
 		return false;
@@ -644,7 +694,7 @@ bool _UI::TUIMapScript::IncrementCurrentIndex() // FUNCTION: SHH 0x10d9c2b0 // S
 	return true;
 }
 
-bool _UI::TUIMapScript::DecrementCurrentIndex() // FUNCTION: SHH 0x10d9c3f0 // STUB: SHH360 0x82acbfb0
+bool _UI::TUIMapScript::DecrementCurrentIndex() // FUNCTION: SHH 0x10d9c3f0 // FUNCTION: SHH360 0x82acbfb0
 {
 	if (m_dMapList.Length() <= 1)
 		return false;

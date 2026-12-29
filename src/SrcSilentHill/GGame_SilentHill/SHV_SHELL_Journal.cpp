@@ -3,6 +3,7 @@
 #include "../../SrcCore/GCore/UIScreenItems.h"
 #include "../../SrcCore/GCore/UIControllers.h"
 #include "GO.h"
+#include "CommandManager.h"
 #include "../../Slayer/StdGlobal/EGInterface.h"
 #include "../../Slayer/StdGlobal/StdGlobalParams.h"
 #include "../../Slayer/StdGlobal/StdGlobalIDStringTable.h"
@@ -433,7 +434,7 @@ void _UI::TUIJournalScript::UpdateEmptyText(EJournalEntryType eJournalEntryType)
 	}
 }
 
-void _UI::TUIJournalScript::Tick(float elapsed) // FUNCTION: SHH 0x10d93090 // STUB: SHH360 0x82ac8fb8
+void _UI::TUIJournalScript::Tick(float elapsed) // FUNCTION: SHH 0x10d93090 // FUNCTION: SHH360 0x82ac8fb8
 {
 	if (!IsActive())
 		return;
@@ -443,9 +444,9 @@ void _UI::TUIJournalScript::Tick(float elapsed) // FUNCTION: SHH 0x10d93090 // S
 	if (m_countdownUntilNextInput > 0.0f)
 		return;
 
-	unsigned char inputStream = static_cast<unsigned char>(GetSilentHillScriptInterface()->GetPlayerInputStream());
+	TInputStreamId inputStream = static_cast<TInputStreamId>(GetSilentHillScriptInterface()->GetPlayerInputStream());
 
-	if (TGO::GetButton(0x26, inputStream, true) || TGO::GetControl(0x2a, inputStream) < -0.25f)
+	if (TGO::GetButton(TCommandId(0x26), inputStream, true) || TGO::GetControl(TCommandId(0x2a), inputStream) < -0.25f)
 	{
 		if (DecrementPage())
 		{
@@ -456,7 +457,7 @@ void _UI::TUIJournalScript::Tick(float elapsed) // FUNCTION: SHH 0x10d93090 // S
 		}
 	}
 
-	if (TGO::GetButton(0x27, inputStream, true) || TGO::GetControl(0x2b, inputStream) > 0.25f)
+	if (TGO::GetButton(TCommandId(0x27), inputStream, true) || TGO::GetControl(TCommandId(0x2b), inputStream) > 0.25f)
 	{
 		if (IncrementPage())
 		{
@@ -467,6 +468,7 @@ void _UI::TUIJournalScript::Tick(float elapsed) // FUNCTION: SHH 0x10d93090 // S
 		}
 	}
 
+#ifndef _XBOX
 	if (!static_cast<unsigned char>(IStandard->base.pIF->pDynamicParams->inputstream) || static_cast<IMouseCursor*>(IMouseCursor::GetSingleton())->IsCursorEnabled())
 	{
 		if (TGO::GetButton(0x4f, inputStream, true))
@@ -505,6 +507,7 @@ void _UI::TUIJournalScript::Tick(float elapsed) // FUNCTION: SHH 0x10d93090 // S
 			}
 		}
 	}
+#endif
 }
 
 void _UI::TUIJournalScript::GetJournalTextList(TArray<_UI::TUIWordWrappedTextScreenItem *>& dJournalTextList) const // FUNCTION: SHH 0x10d93390 // FUNCTION: SHH360 0x82ac7f58

@@ -1908,7 +1908,7 @@ template bool TXMLPropertyArchiveHandler::XML_DeserializeText<IVerminManager>(ch
 // FUNCTION: SHH 0x10ed8a40 ??$Deserialize@UIVerminManager@@@TXMLPropertyFormatter@@AAEXPBDAAUIVerminManager@@PBUTXMLPropNodeLink@@@Z // FUNCTION: SHH360 0x82b99c88
 template void TXMLPropertyFormatter::Deserialize<IVerminManager>(char const*, IVerminManager&, TXMLPropNodeLink const*);
 // FUNCTION: SHH 0x10ece640 ??$XML_Deserialize@UIVerminManager@@@TXMLDataLoader@@SA_NPBDAAUIVerminManager@@ABUTFileName@@_N@Z // FUNCTION: SHH360 0x82b9a5d8
-// FUNCTION: SHH 0x10ed15d0 ??$XML_DeserializeDelegate@UIVerminManager@@@TXMLDataLoader@@SA_NPBDAAUIVerminManager@@ABUTFileName@@IP6APAXAAUTArchive@@H2PAX@Z@Z // STUB: SHH360 0x82b90538
+// FUNCTION: SHH 0x10ed15d0 ??$XML_DeserializeDelegate@UIVerminManager@@@TXMLDataLoader@@SA_NPBDAAUIVerminManager@@ABUTFileName@@IP6APAXAAUTArchive@@H2PAX@Z@Z // FUNCTION: SHH360 0x82b90538
 // FUNCTION: SHH 0x10ed1b50 ??$XML_SerializeBinaryOnlyIfNeeded@UIVerminManager@@@TXMLDataLoader@@SAXAAUIVerminManager@@ABUTFileName@@I@Z // STUB: SHH360 0x82b9a1e0
 
 // Inline and compiler-generated functions emitted by this object.
@@ -2028,3 +2028,4 @@ template void TXMLPropertyFormatter::Deserialize<IVerminManager>(char const*, IV
 // FUNCTION: SHH360 0x82b99a38 ??$Serialize@UIVerminManager@@@TXMLPropertyBinaryStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUIVerminManager@@AAUTArchive@@@Z
 // FUNCTION: SHH360 0x82b99b40 ??$Serialize@UIVerminManager@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAUIVerminManager@@AAUTArchive@@@Z
 // FUNCTION: SHH360 0x82b99b60 ??$Deserialize@UIVerminManager@@@TXMLPropertyTextStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUIVerminManager@@PBUTXMLPropNodeLink@@@Z
+// FUNCTION: SHH360 0x82b8f730 static ValidateName

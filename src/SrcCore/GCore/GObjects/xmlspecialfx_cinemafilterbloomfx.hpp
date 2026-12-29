@@ -68,7 +68,7 @@ inline void TCinemaFilterBloomFX::SetRnDEffect(TRndVFX* pFX) // FUNCTION: SHH 0x
 	pCF->SetActiveBloom(m_enable);
 }
 
-inline bool TCinemaFilterBloomFX::Interpolate(TXMLSpecialFX* pTargetFXState, TXMLSpecialFX* pPrevEntry, float MixRatio) // FUNCTION: SHH 0x10363820 // STUB: SHH360 0x82743be8
+inline bool TCinemaFilterBloomFX::Interpolate(TXMLSpecialFX* pTargetFXState, TXMLSpecialFX* pPrevEntry, float MixRatio) // FUNCTION: SHH 0x10363820 // FUNCTION: SHH360 0x82743be8
 {
 	if (MixRatio > 1.0)
 	{

@@ -1759,7 +1759,7 @@ void IInvestigation::ReceiveMessage(int MessageId, TScriptMessage* pScriptMessag
 	}
 }
 
-static void ExtractDirection(unsigned int input, E_DIRECTION& dir, int shift) // FUNCTION: SHH 0x10e59250 static ExtractDirection
+static void ExtractDirection(unsigned int input, E_DIRECTION& dir, int shift) // FUNCTION: SHH 0x10e59250 static ExtractDirection // FUNCTION: SHH360 0x82b465d8 static ExtractDirection
 {
 	dir = NONE;
 	if (input & (1 << (shift + 3)))

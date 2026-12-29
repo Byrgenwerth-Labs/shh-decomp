@@ -119,7 +119,7 @@ void ILetterBox::InstantOpen() // FUNCTION: SHH 0x104b0560 // FUNCTION: SHH360 0
 }
 #include "../../../Slayer/Engine/eGraphics/Helpers/Rnd2DPrim.h"
 #include "../../../Slayer/Engine/eGraphics/system/rndDeviceManager.h"
-void ILetterBox::Tick(const TGTickParams& params) // FUNCTION: SHH 0x104b05a0 // STUB: SHH360 0x824ee0c8
+void ILetterBox::Tick(const TGTickParams& params) // FUNCTION: SHH 0x104b05a0 // FUNCTION: SHH360 0x824ee0c8
 { TScopeTimer st_ILetterBox(__FILE__, __LINE__, "ILetterBox");
 
 

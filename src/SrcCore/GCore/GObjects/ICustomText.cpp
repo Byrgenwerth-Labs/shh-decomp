@@ -84,7 +84,7 @@ inline void TXMLFont::XML_Serialize(TXMLPropertyFormatter& f)
 
 
 
-static void SlayEd_GetFontNames() // FUNCTION: SHH 0x102860b0 static SlayEd_GetFontNames
+static void SlayEd_GetFontNames() // FUNCTION: SHH 0x102860b0 static SlayEd_GetFontNames // FUNCTION: SHH360 0x8237a718 static SlayEd_GetFontNames
 {
 	TXMLFont aXMLData;
 	TXMLDataLoader::XML_Deserialize("customtext", aXMLData, "GameInfo\\CustomText.xml", false);
@@ -259,7 +259,7 @@ void TCustomText::ConstructTexture() // FUNCTION: SHH 0x10285060 // FUNCTION: SH
 
 
 
-void TCustomText::Render(const TMatrix4& tmLocalToWorld, bool bWireframe) // FUNCTION: SHH 0x10285680 // STUB: SHH360 0x823702c0
+void TCustomText::Render(const TMatrix4& tmLocalToWorld, bool bWireframe) // FUNCTION: SHH 0x10285680 // FUNCTION: SHH360 0x823702c0
 {
 	if (!m_bManaged && m_pCustomTextPoint && m_pCustomTextPoint->Ghosted())
 		return;
@@ -608,7 +608,7 @@ void ICustomTextManager::SlayEd_Init() // FUNCTION: SHH 0x102867b0
 }
 
 
-bool ICustomTextManager::SlayEd_BorrowData(IObject* pObject) // FUNCTION: SHH 0x10286810
+bool ICustomTextManager::SlayEd_BorrowData(IObject* pObject) // FUNCTION: SHH 0x10286810 // FUNCTION: SHH360 0x82378258
 {
 	if (pObject->IsTypeOf(ICustomTextPoint::GetRTTI()))
 	{
@@ -777,7 +777,7 @@ void ICustomTextManager::InitInLevel() // FUNCTION: SHH 0x10286e40 // FUNCTION: 
 
 
 
-void ICustomTextManager::Tick(const TGTickParams& params) // FUNCTION: SHH 0x10287210 // STUB: SHH360 0x823710c0
+void ICustomTextManager::Tick(const TGTickParams& params) // FUNCTION: SHH 0x10287210 // FUNCTION: SHH360 0x823710c0
 {
 	TScopeTimer st_ICustomTextManager(__FILE__, __LINE__, "ICustomTextManager");
 
@@ -1309,7 +1309,7 @@ template bool TXMLPropertyArchiveHandler::XML_DeserializeText<TXMLFont>(char con
 template void TXMLPropertyFormatter::Deserialize<TXMLFont>(char const*, TXMLFont&, TXMLPropNodeLink const*);
 // FUNCTION: SHH 0x1028a4f0 ??$XML_Deserialize@UTXMLFont@@@TXMLDataLoader@@SA_NPBDAAUTXMLFont@@ABUTFileName@@_N@Z // FUNCTION: SHH360 0x82379f40
 template bool TXMLDataLoader::XML_Deserialize<TXMLFont>(const char*, TXMLFont&, const TFileName&, bool);
-// FUNCTION: SHH 0x1028cdf0 ??$XML_DeserializeDelegate@UTXMLFont@@@TXMLDataLoader@@SA_NPBDAAUTXMLFont@@ABUTFileName@@IP6APAXAAUTArchive@@H2PAX@Z@Z // STUB: SHH360 0x8236e3b0
+// FUNCTION: SHH 0x1028cdf0 ??$XML_DeserializeDelegate@UTXMLFont@@@TXMLDataLoader@@SA_NPBDAAUTXMLFont@@ABUTFileName@@IP6APAXAAUTArchive@@H2PAX@Z@Z // FUNCTION: SHH360 0x8236e3b0
 template bool TXMLDataLoader::XML_DeserializeDelegate<TXMLFont>(const char*, TXMLFont&, const TFileName&, unsigned int, void* (*)(TArchive&, int, const TFileName&, void*));
 // FUNCTION: SHH 0x1028d330 ??$XML_SerializeBinaryOnlyIfNeeded@UTXMLFont@@@TXMLDataLoader@@SAXAAUTXMLFont@@ABUTFileName@@I@Z // STUB: SHH360 0x82379b48
 template void TXMLDataLoader::XML_SerializeBinaryOnlyIfNeeded<TXMLFont>(TXMLFont&, const TFileName&, unsigned int);
@@ -1506,3 +1506,4 @@ template void opt::detail::MoveOpt<TCustomText*, TCustomText*>(TCustomText*, TCu
 // FUNCTION: SHH360 0x82370f78 ?SlayEd_Init@ICustomTextManager@@QAAXXZ
 // FUNCTION: SHH360 0x82373048 ?SlayEd_QueryDrawInfo@ICustomTextPoint@@QAAXAAU?$TArray@PAUTInstRenderData@@@@@Z
 // FUNCTION: SHH360 0x82373258 ?SlayEd_QueryDrawInfo@ICustomTextManager@@QAAXAAU?$TArray@PAUTInstRenderData@@@@@Z
+// FUNCTION: SHH360 0x8236d558 ?SetPosition@TRndImmStreamAPI@@QAAXABUTVector@@@Z

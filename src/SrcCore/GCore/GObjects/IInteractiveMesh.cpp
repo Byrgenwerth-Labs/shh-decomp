@@ -13741,11 +13741,11 @@ template void TXMLPropertyFormatter::Deserialize<TInteractiveMeshXML>(char const
 template bool TXMLDataLoader::XML_Deserialize<TInteractiveMeshXML>(const char*, TInteractiveMeshXML&, const TFileName&, bool);
 // FUNCTION: SHH 0x103e4790 ??$XML_Deserialize@UTMeshAttachmentInfo@@@TXMLDataLoader@@SA_NPBDAAUTMeshAttachmentInfo@@ABUTFileName@@_N@Z // FUNCTION: SHH360 0x82443b10
 template bool TXMLDataLoader::XML_Deserialize<TMeshAttachmentInfo>(const char*, TMeshAttachmentInfo&, const TFileName&, bool);
-// FUNCTION: SHH 0x103f0af0 ??$XML_DeserializeDelegate@UTInteractiveMeshXML@@@TXMLDataLoader@@SA_NPBDAAUTInteractiveMeshXML@@ABUTFileName@@IP6APAXAAUTArchive@@H2PAX@Z@Z // STUB: SHH360 0x8242a3d8
+// FUNCTION: SHH 0x103f0af0 ??$XML_DeserializeDelegate@UTInteractiveMeshXML@@@TXMLDataLoader@@SA_NPBDAAUTInteractiveMeshXML@@ABUTFileName@@IP6APAXAAUTArchive@@H2PAX@Z@Z // FUNCTION: SHH360 0x8242a3d8
 template bool TXMLDataLoader::XML_DeserializeDelegate<TInteractiveMeshXML>(const char*, TInteractiveMeshXML&, const TFileName&, unsigned int, void* (*)(TArchive&, int, const TFileName&, void*));
 // FUNCTION: SHH 0x103f1030 ??$XML_SerializeBinaryOnlyIfNeeded@UTInteractiveMeshXML@@@TXMLDataLoader@@SAXAAUTInteractiveMeshXML@@ABUTFileName@@I@Z // STUB: SHH360 0x8246c528
 template void TXMLDataLoader::XML_SerializeBinaryOnlyIfNeeded<TInteractiveMeshXML>(TInteractiveMeshXML&, const TFileName&, unsigned int);
-// FUNCTION: SHH 0x103f2b20 ??$XML_DeserializeDelegate@UTMeshAttachmentInfo@@@TXMLDataLoader@@SA_NPBDAAUTMeshAttachmentInfo@@ABUTFileName@@IP6APAXAAUTArchive@@H2PAX@Z@Z // STUB: SHH360 0x8242a538
+// FUNCTION: SHH 0x103f2b20 ??$XML_DeserializeDelegate@UTMeshAttachmentInfo@@@TXMLDataLoader@@SA_NPBDAAUTMeshAttachmentInfo@@ABUTFileName@@IP6APAXAAUTArchive@@H2PAX@Z@Z // FUNCTION: SHH360 0x8242a538
 template bool TXMLDataLoader::XML_DeserializeDelegate<TMeshAttachmentInfo>(const char*, TMeshAttachmentInfo&, const TFileName&, unsigned int, void* (*)(TArchive&, int, const TFileName&, void*));
 // FUNCTION: SHH 0x103fb620 ??_G?$TPropertyTemplateBase@U?$TProperty_GroupList@UTLinkedMeshMapEntry@@@@UTLinkedMeshMapEntry@@UTProperty_GroupInterface@@PAU2@@@UAEPAXI@Z // FUNCTION: SHH360 0x82439c60
 // FUNCTION: SHH 0x103fb660 ??_G?$TPropertyTemplateBase@U?$TProperty_GroupList@UTInteractiveRequirements@@@@UTInteractiveRequirements@@UTProperty_GroupInterface@@PAU2@@@UAEPAXI@Z // FUNCTION: SHH360 0x82439ce0
@@ -14464,3 +14464,4 @@ template bool TXMLDataLoader::XML_DeserializeDelegate<TMeshAttachmentInfo>(const
 // FUNCTION: SHH360 0x8246bc90 ??$Serialize@UTInteractiveMeshXML@@@TXMLPropertyBinaryStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTInteractiveMeshXML@@AAUTArchive@@@Z
 // FUNCTION: SHH360 0x8246bd98 ??$Serialize@UTInteractiveMeshXML@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTInteractiveMeshXML@@AAUTArchive@@@Z
 // FUNCTION: SHH360 0x8246bdb8 ??$Deserialize@UTInteractiveMeshXML@@@TXMLPropertyTextStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTInteractiveMeshXML@@PBUTXMLPropNodeLink@@@Z
+// FUNCTION: SHH360 0x82425c28 static ValidateName

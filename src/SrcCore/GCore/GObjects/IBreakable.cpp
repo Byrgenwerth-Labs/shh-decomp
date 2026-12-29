@@ -192,7 +192,7 @@ bool IBreakable::Init() // FUNCTION: SHH 0x103533e0 // STUB: SHH360 0x82412320
 
 
 
-void IBreakable::Tick(const TGTickParams& params) // FUNCTION: SHH 0x10353a20 // STUB: SHH360 0x82411fe8
+void IBreakable::Tick(const TGTickParams& params) // FUNCTION: SHH 0x10353a20 // FUNCTION: SHH360 0x82411fe8
 {
 	TScopeTimer timer(__FILE__, __LINE__, "IBreakableTick");
 	if (m_pMesh == m_pDestroyedMesh && !m_keepCollisionAfterDeath && m_destroyedCollisionInit)

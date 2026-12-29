@@ -217,3 +217,4 @@ void char_script_PyramidHead::ExecuteConditionalScripts(float elapsed) // FUNCTI
 // FUNCTION: SHH360 0x82d90990 ??0?$TScriptStateImpl@Uchar_script_PyramidHead@@@scripting@@QAA@PAUchar_script_PyramidHead@@PBDIH@Z
 // FUNCTION: SHH360 0x82d90a08 ?GetRTTIName@?$TScriptStateImpl@Uchar_script_PyramidHead@@@scripting@@SAPBDXZ
 // FUNCTION: SHH360 0x82d91408 ?GetRTTI@?$TScriptStateImpl@Uchar_script_PyramidHead@@@scripting@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82d908d0 ??1char_script_PyramidHead@@UAA@XZ

@@ -933,7 +933,7 @@ template void TXMLPropertyFormatter::Deserialize<TCharEventTree>(char const*, TC
 template bool TXMLDataLoader::XML_Serialize<TCharEventTree>(const char*, TCharEventTree&, const TFileName&, void*);
 // FUNCTION: SHH 0x1071a230 ??$XML_Deserialize@UTCharEventTree@@@TXMLDataLoader@@SA_NPBDAAUTCharEventTree@@ABUTFileName@@_N@Z // FUNCTION: SHH360 0x8269b0f0
 template bool TXMLDataLoader::XML_Deserialize<TCharEventTree>(const char*, TCharEventTree&, const TFileName&, bool);
-// FUNCTION: SHH 0x1071f040 ??$XML_DeserializeDelegate@UTCharEventTree@@@TXMLDataLoader@@SA_NPBDAAUTCharEventTree@@ABUTFileName@@IP6APAXAAUTArchive@@H2PAX@Z@Z // STUB: SHH360 0x826918c0
+// FUNCTION: SHH 0x1071f040 ??$XML_DeserializeDelegate@UTCharEventTree@@@TXMLDataLoader@@SA_NPBDAAUTCharEventTree@@ABUTFileName@@IP6APAXAAUTArchive@@H2PAX@Z@Z // FUNCTION: SHH360 0x826918c0
 template bool TXMLDataLoader::XML_DeserializeDelegate<TCharEventTree>(const char*, TCharEventTree&, const TFileName&, unsigned int, void* (*)(TArchive&, int, const TFileName&, void*));
 // FUNCTION: SHH 0x1071f570 ??$XML_SerializeBinaryOnlyIfNeeded@UTCharEventTree@@@TXMLDataLoader@@SAXAAUTCharEventTree@@ABUTFileName@@I@Z // STUB: SHH360 0x8269a9b8
 template void TXMLDataLoader::XML_SerializeBinaryOnlyIfNeeded<TCharEventTree>(TCharEventTree&, const TFileName&, unsigned int);

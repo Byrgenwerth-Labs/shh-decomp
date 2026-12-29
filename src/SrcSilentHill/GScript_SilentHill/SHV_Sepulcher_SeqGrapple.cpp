@@ -143,3 +143,4 @@ SCRIPT_SEQUENCE_EVENTS(seq_GR_Sepul_GrappleRelease) // FUNCTION: SHH 0x10a75000 
 SCRIPT_SEQUENCE_TICK(seq_GR_Sepul_GrappleRelease, char_script_Sepulcher) // FUNCTION: SHH 0x10a752a0 // FUNCTION: SHH360 0x82d9efc8
 
 SCRIPT_SEQUENCE_INSTANCE(seq_GR_Sepul_GrappleRelease) // FUNCTION: SHH360 0x82d9fb18
+// FUNCTION: SHH360 0x82d9ec58 ?SetCheckCollision@TAnimatedCameraPotentialPath@@QAAX_N@Z

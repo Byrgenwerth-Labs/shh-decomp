@@ -339,7 +339,7 @@ template bool TXMLPropertyArchiveHandler::XML_DeserializeText<TSilentHillObjecti
 // FUNCTION: SHH 0x10d84950 ??$Deserialize@UTSilentHillObjectiveDatabase@@@TXMLPropertyFormatter@@AAEXPBDAAUTSilentHillObjectiveDatabase@@PBUTXMLPropNodeLink@@@Z // FUNCTION: SHH360 0x82abd000
 template void TXMLPropertyFormatter::Deserialize<TSilentHillObjectiveDatabase>(char const*, TSilentHillObjectiveDatabase&, TXMLPropNodeLink const*);
 // FUNCTION: SHH 0x10d81730 ??$XML_Deserialize@UTSilentHillObjectiveDatabase@@@TXMLDataLoader@@SA_NPBDAAUTSilentHillObjectiveDatabase@@ABUTFileName@@_N@Z // FUNCTION: SHH360 0x82abd950
-// FUNCTION: SHH 0x10d832e0 ??$XML_DeserializeDelegate@UTSilentHillObjectiveDatabase@@@TXMLDataLoader@@SA_NPBDAAUTSilentHillObjectiveDatabase@@ABUTFileName@@IP6APAXAAUTArchive@@H2PAX@Z@Z // STUB: SHH360 0x82abac38
+// FUNCTION: SHH 0x10d832e0 ??$XML_DeserializeDelegate@UTSilentHillObjectiveDatabase@@@TXMLDataLoader@@SA_NPBDAAUTSilentHillObjectiveDatabase@@ABUTFileName@@IP6APAXAAUTArchive@@H2PAX@Z@Z // FUNCTION: SHH360 0x82abac38
 // FUNCTION: SHH 0x10d83830 ??$XML_SerializeBinaryOnlyIfNeeded@UTSilentHillObjectiveDatabase@@@TXMLDataLoader@@SAXAAUTSilentHillObjectiveDatabase@@ABUTFileName@@I@Z // STUB: SHH360 0x82abd558
 
 // FUNCTION: SHH360 0x82aba110 ?SetObjectiveState@TSilentHillObjective@@QAAXW4EObjectiveState@@@Z
@@ -387,3 +387,4 @@ template void TXMLPropertyFormatter::Deserialize<TSilentHillObjectiveDatabase>(c
 // FUNCTION: SHH360 0x82abcdb0 ??$Serialize@UTSilentHillObjectiveDatabase@@@TXMLPropertyBinaryStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTSilentHillObjectiveDatabase@@AAUTArchive@@@Z
 // FUNCTION: SHH360 0x82abceb8 ??$Serialize@UTSilentHillObjectiveDatabase@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTSilentHillObjectiveDatabase@@AAUTArchive@@@Z
 // FUNCTION: SHH360 0x82abced8 ??$Deserialize@UTSilentHillObjectiveDatabase@@@TXMLPropertyTextStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTSilentHillObjectiveDatabase@@PBUTXMLPropNodeLink@@@Z
+// FUNCTION: SHH360 0x82aba040 static ValidateName

@@ -341,7 +341,7 @@ void TXMLFocusPointGrid::SetInvitation(TIDString invitation) // FUNCTION: SHH 0x
 	}
 }
 
-// FUNCTION: SHH 0x10e63c50 static ValidateName
+// FUNCTION: SHH 0x10e63c50 static ValidateName // FUNCTION: SHH360 0x82b51360 static ValidateName
 
 
 // FUNCTION: SHH 0x10e64670 ?Clear@?$TArray@UTXMLFocusPointref@@@@QAEXXZ // STUB: SHH360 0x82b53950
@@ -536,3 +536,4 @@ template IInvestigationFocusPoint* rtti_cast<IInvestigationFocusPoint>(TRTTI*);
 // FUNCTION: SHH360 0x82b562a0 ??$XML_ElementList@UTMXLFocusPointBlock@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTMXLFocusPointBlock@@@@H@Z
 // FUNCTION: SHH360 0x82b56420 ?Reserve@?$TArray@UTMXLFocusPointBlock@@@@QAAXH@Z
 // FUNCTION: SHH360 0x82b566d0 ?AddAndGet@?$TArray@UTMXLFocusPointBlock@@@@QAAAAUTMXLFocusPointBlock@@ABU2@@Z
+// FUNCTION: SHH360 0x82b51e50 ?CheckName@TXMLFocusPointref@@QBA_NABU1@@Z

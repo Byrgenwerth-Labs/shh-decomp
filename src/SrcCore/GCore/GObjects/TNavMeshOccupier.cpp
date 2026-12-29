@@ -62,7 +62,7 @@ struct TObjectOverlapCallbackData // FUNCTION: SHH 0x10332320 ??0TObjectOverlapC
 	}
 };
 
-static void NavObjectOnFaceCallback(TAIAStarNodeNavMeshFace* pFaceNode, void* pData) // FUNCTION: SHH 0x1032d1e0 static NavObjectOnFaceCallback
+static void NavObjectOnFaceCallback(TAIAStarNodeNavMeshFace* pFaceNode, void* pData) // FUNCTION: SHH 0x1032d1e0 static NavObjectOnFaceCallback // FUNCTION: SHH360 0x823f6828 static NavObjectOnFaceCallback
 {
 	TObjectOverlapCallbackData* pCallbackdata = static_cast<TObjectOverlapCallbackData*>(pData);
 	IObject* pObj = pCallbackdata->pObj;

@@ -205,7 +205,7 @@ IInstance* TInstanceManager::CreateInstance(TScriptDef* pDef) // FUNCTION: SHH 0
 }
 
 
-static bool S_GatherAll(TScriptDef* pDef, int depth, void* pAppData) // FUNCTION: SHH 0x10311350 static S_GatherAll
+static bool S_GatherAll(TScriptDef* pDef, int depth, void* pAppData) // FUNCTION: SHH 0x10311350 static S_GatherAll // FUNCTION: SHH360 0x823e4158 static S_GatherAll
 {
 	TArray<TScriptDef*>& dAll = *(TArray<TScriptDef*>*)pAppData;
 	dAll.Add(pDef);
@@ -599,7 +599,7 @@ static unsigned __int64 s_initStartClocks[16];
 static unsigned __int64 s_initChildClocks[16];
 static int s_initDepth;
 
-static void L_AssignFileStats(TScriptDef* pDef) // FUNCTION: SHH 0x10312020 static L_AssignFileStats
+static void L_AssignFileStats(TScriptDef* pDef) // FUNCTION: SHH 0x10312020 static L_AssignFileStats // FUNCTION: SHH360 0x823d81c8 static L_AssignFileStats
 {
 	if (pDef)
 	{
@@ -683,7 +683,7 @@ void TScriptDef::LogInitTimers() // FUNCTION: SHH 0x10312320 // FUNCTION: SHH360
 	Log(TString("================================"));
 	Log(TString("================================"));
 }
-static bool AccumInitTimers(TScriptDef* pDef, int depth, void* pData) // FUNCTION: SHH 0x10312e70 static AccumInitTimers
+static bool AccumInitTimers(TScriptDef* pDef, int depth, void* pData) // FUNCTION: SHH 0x10312e70 static AccumInitTimers // FUNCTION: SHH360 0x823e4388 static AccumInitTimers
 {
 	TArray<TScriptDef*>* pList = (TArray<TScriptDef*>*)pData;
 	if (pDef->m_initCount)
@@ -2428,3 +2428,33 @@ template THash<TScriptDef*>::THashNode* THash<TScriptDef*>::AllocNode();
 // FUNCTION: SHH360 0x823e7250 ??$?6UTString@@@@YAAAUTArchive@@AAU0@AAU?$TArray@UTString@@@@@Z
 // FUNCTION: SHH360 0x823e7770 ??0TXMLPropertyTemplateContainer@InstanceTemplates@@QAA@XZ
 // FUNCTION: SHH360 0x823e7ef8 ?SerializeList@?$TPropertySerializeTemplate@UTProperty_ResourceString@@UTString@@U?$TPropertyTemplateBase@UTProperty_ResourceString@@UTString@@UTProperty_Resource@@U2@@@@@MAAXAAUTArchive@@AAU?$TArray@UTString@@@@@Z
+// FUNCTION: SHH360 0x823d7b80 ?GetRTTIName@TProperty_Controller@@SAPBDXZ
+// FUNCTION: SHH360 0x823d8e00 ?GetList@?$TPropertyTemplateBase@UTProperty_Flags@@IUTProperty@@I@@MBAAAU?$TArray@I@@QAX@Z
+// FUNCTION: SHH360 0x823d9108 ?GetList@?$TPropertyTemplateBase@UTProperty_Transform@@UTMatrix4@@UTProperty@@U2@@@MBAAAU?$TArray@UTMatrix4@@@@QAX@Z
+// FUNCTION: SHH360 0x823d9310 ?GetList@?$TPropertyTemplateBase@UTProperty_ResourceString@@UTString@@UTProperty_Resource@@U2@@@MBAAAU?$TArray@UTString@@@@QAX@Z
+// FUNCTION: SHH360 0x823dafc0 ?GetRTTI@TProperty_Flags@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x823db190 ?GetRTTI@TProperty_Controller@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x823db1c8 ?GetRTTI@TProperty_Transform@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x823db388 ?GetRTTI@TProperty_Resource@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x823db3c0 ?GetTypeInfo@TProperty_Resource@@UBA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x823db3f8 ?IsTypeOf@TProperty_Resource@@UBA_NUTTypeInfoPrim@@@Z
+// FUNCTION: SHH360 0x823db4c0 ?GetRTTI@TProperty_ResourceString@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x823dca70 ??$rtti_cast@UTProperty_Flags@@@@YAPAUTProperty_Flags@@PAUTRTTI@@@Z
+// FUNCTION: SHH360 0x823dcae0 ??$rtti_cast@UTProperty_Transform@@@@YAPAUTProperty_Transform@@PAUTRTTI@@@Z
+// FUNCTION: SHH360 0x823dcb50 ??$rtti_cast@UTProperty_ResourceString@@@@YAPAUTProperty_ResourceString@@PAUTRTTI@@@Z
+// FUNCTION: SHH360 0x823de330 ?GetData@?$TPropertyTemplateBase@UTProperty_Flags@@IUTProperty@@I@@MBAAAIQAXF@Z
+// FUNCTION: SHH360 0x823de3b0 ?IsEqualItem@?$TPropertyTemplateBase@UTProperty_Flags@@IUTProperty@@I@@MAA_NPAXPAUTProperty@@00F@Z
+// FUNCTION: SHH360 0x823de460 ?GetData@?$TPropertyTemplateBase@UTProperty_Transform@@UTMatrix4@@UTProperty@@U2@@@MBAAAUTMatrix4@@QAXF@Z
+// FUNCTION: SHH360 0x823de6a0 ?GetData@?$TPropertyTemplateBase@UTProperty_ResourceString@@UTString@@UTProperty_Resource@@U2@@@MBAAAUTString@@QAXF@Z
+// FUNCTION: SHH360 0x823de720 ?IsEqualItem@?$TPropertyTemplateBase@UTProperty_ResourceString@@UTString@@UTProperty_Resource@@U2@@@MAA_NPAXPAUTProperty@@00F@Z
+// FUNCTION: SHH360 0x823e3288 ?GetTypeInfo@TProperty_Flags@@UBA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x823e32c0 ?IsTypeOf@TProperty_Flags@@UBA_NUTTypeInfoPrim@@@Z
+// FUNCTION: SHH360 0x823e3540 ?GetTypeInfo@TProperty_Transform@@UBA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x823e3578 ?IsTypeOf@TProperty_Transform@@UBA_NUTTypeInfoPrim@@@Z
+// FUNCTION: SHH360 0x823e37a0 ?GetTypeInfo@TProperty_ResourceString@@UBA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x823e37d8 ?IsTypeOf@TProperty_ResourceString@@UBA_NUTTypeInfoPrim@@@Z
+// FUNCTION: SHH360 0x823e3868 ?GetParentTypeInfo@TProperty_ResourceString@@UBA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x823e5a50 ?GetRTTI@TProperty_EngineResource@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x823e5a88 ?GetTypeInfo@TProperty_EngineResource@@UBA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x823e5ac0 ?IsTypeOf@TProperty_EngineResource@@UBA_NUTTypeInfoPrim@@@Z
+// FUNCTION: SHH360 0x823e5b50 ?GetParentTypeInfo@TProperty_EngineResource@@UBA?AUTTypeInfoPrim@@XZ

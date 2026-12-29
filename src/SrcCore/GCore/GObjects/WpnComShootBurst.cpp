@@ -312,3 +312,4 @@ void TWeaponComponentShootBurst::XML_Serialize(TXMLPropertyFormatter& f) // FUNC
 
 
 }
+// FUNCTION: SHH360 0x824bfa60 static ValidateName

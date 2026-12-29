@@ -85,10 +85,10 @@ ITriggerActivate::~ITriggerActivate() // FUNCTION: SHH 0x104ee5a0 // FUNCTION: S
 {
 }
 
-bool ITriggerActivate::Init() // FUNCTION: SHH 0x104ee840 // STUB: SHH360 0x82516060
+bool ITriggerActivate::Init() // FUNCTION: SHH 0x104ee840 // FUNCTION: SHH360 0x82516060
 {
 	TMatrix4 world = Mtx_GetWorld();
-	if (!static_cast<TCommandManager*>(TCommandManager::GetSingleton())->StringToCommand((unsigned char*)&m_activateCommand, s_pCommandNames[m_activateCommand]))
+	if (!static_cast<TCommandManager*>(TCommandManager::GetSingleton())->StringToCommand((TCommandId*)&m_activateCommand, s_pCommandNames[m_activateCommand]))
 		m_activateCommand = 0;
 	if (Parent::Init())
 	{
@@ -197,13 +197,13 @@ void ITriggerActivate::Tick(const TGTickParams& params) // FUNCTION: SHH 0x104f1
 		SlideCharacter(params.elapsed);
 }
 
-void ITriggerActivate::Start(ICharacter* pCharacter) // FUNCTION: SHH 0x104f0d30 // STUB: SHH360 0x82517420
+void ITriggerActivate::Start(ICharacter* pCharacter) // FUNCTION: SHH 0x104f0d30 // FUNCTION: SHH360 0x82517420
 {
 	pCharacter->Event_TriggerActivate(this);
 	if (!m_bImediateSequenceTrans)
 		pCharacter->ExecuteScript(TIDStringLiteral("CallReturnFromCommittedState"), 0.0f, 0);
 	if (m_LockInput && pCharacter == TGO::GetPlayer())
-		static_cast<TCommandManager*>(TCommandManager::GetSingleton())->LockInputStream(pCharacter->inputId, true, false);
+		static_cast<TCommandManager*>(TCommandManager::GetSingleton())->LockInputStream(TInputStreamId(pCharacter->inputId), true, false);
 	pCharacter->pScriptData->m_pTargetFinder->SetTarget(0);
 	if ((!m_bEquipItem || !EquipItem(pCharacter)) && m_bPutHeldItemAway && pCharacter->Inventory()->HeldItem())
 		pCharacter->Inventory()->ToggleHeld(false);
@@ -273,14 +273,14 @@ void ITriggerActivate::Trigger() // FUNCTION: SHH 0x104ef2b0 // FUNCTION: SHH360
 	ITrigger::Trigger();
 }
 
-void ITriggerActivate::Completed() // FUNCTION: SHH 0x104f1ab0 // STUB: SHH360 0x82517cd0
+void ITriggerActivate::Completed() // FUNCTION: SHH 0x104f1ab0 // FUNCTION: SHH360 0x82517cd0
 {
 	TString empty;
 	TGO::Interface_DialogueEngine()->PlayDialog(m_pLastUseCharacter, m_strTypeSuccess, m_strLineTagSuccess, empty, empty, empty);
 	if (m_bUseUpItem && m_pLastUseCharacter && m_pLastUsedItem)
 		TGO::Object_Delete(m_pLastUsedItem);
 	if (m_LockInput && m_pLastUseCharacter)
-		static_cast<TCommandManager*>(TCommandManager::GetSingleton())->LockInputStream(m_pLastUseCharacter->inputId, false, false);
+		static_cast<TCommandManager*>(TCommandManager::GetSingleton())->LockInputStream(TInputStreamId(m_pLastUseCharacter->inputId), false, false);
 	if (m_restoreItemID && m_bRestoreOriginalItem)
 	{
 		IPickup* pPickup = (IPickup*)TGO::GetObject(m_restoreItemID, false);

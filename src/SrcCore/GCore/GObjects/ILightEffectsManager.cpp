@@ -876,7 +876,7 @@ void ILightEffectsManager::Prop_Serialize() // FUNCTION: SHH 0x107bd730 // FUNCT
 
 
 
-void ILightEffectsManager::Tick(const TGTickParams& params) // FUNCTION: SHH 0x107bd880 // STUB: SHH360 0x827004f0
+void ILightEffectsManager::Tick(const TGTickParams& params) // FUNCTION: SHH 0x107bd880 // FUNCTION: SHH360 0x827004f0
 {
 	TScopeTimer st_ILightEffectsManager(__FILE__, __LINE__, "ILightEffectsManager");
 

@@ -613,3 +613,4 @@ void char_script_Siam::PlayerSiamFacingUpdate() // FUNCTION: SHH 0x10a40cb0 // S
 // FUNCTION: SHH360 0x82d7ac70 ??0?$TScriptStateImpl@Uchar_script_Siam@@@scripting@@QAA@PAUchar_script_Siam@@PBDIH@Z
 // FUNCTION: SHH360 0x82d7ace8 ?GetRTTIName@?$TScriptStateImpl@Uchar_script_Siam@@@scripting@@SAPBDXZ
 // FUNCTION: SHH360 0x82d7b978 ?GetRTTI@?$TScriptStateImpl@Uchar_script_Siam@@@scripting@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82d7ab90 ??1char_script_Siam@@UAA@XZ

@@ -23,7 +23,7 @@ TFXIDStringTable* IFXHandleManager::m_pIDTable;
 
 
 
-static void AssertFXGroup(const char* groupName, const char* ownerTypeName, int groupId, int state) // FUNCTION: SHH 0x1072b640 static AssertFXGroup
+static void AssertFXGroup(const char* groupName, const char* ownerTypeName, int groupId, int state) // FUNCTION: SHH 0x1072b640 static AssertFXGroup // FUNCTION: SHH360 0x826a3658 static AssertFXGroup
 {
 	bool ret1 = rtti_cast<IFXGroup>(TGO::GetObject(groupId, false)) != 0;
 	bool ret2 = state == FX_STATE_ACTIVE;
@@ -183,7 +183,7 @@ inline void TObjectVerificationList::Remove(TObjectVerificationNode* pNode) // F
 
 
 
-static int L_CmpStr(const TIDString* p1, const TIDString* p2) // FUNCTION: SHH 0x1072af30 static L_CmpStr
+static int L_CmpStr(const TIDString* p1, const TIDString* p2) // FUNCTION: SHH 0x1072af30 static L_CmpStr // FUNCTION: SHH360 0x826a2b00 static L_CmpStr
 {
 	return StrICmp(p1->ToCharPtr(), p2->ToCharPtr());
 }

@@ -1677,7 +1677,7 @@ template bool TXMLPropertyArchiveHandler::XML_DeserializeText<IMeshVariationMana
 template void TXMLPropertyFormatter::Deserialize<IMeshVariationManager::TXML>(char const*, IMeshVariationManager::TXML&, TXMLPropNodeLink const*);
 // FUNCTION: SHH 0x104230b0 ??$XML_Deserialize@UTXML@IMeshVariationManager@@@TXMLDataLoader@@SA_NPBDAAUTXML@IMeshVariationManager@@ABUTFileName@@_N@Z // FUNCTION: SHH360 0x82492ea8
 template bool TXMLDataLoader::XML_Deserialize<IMeshVariationManager::TXML>(const char*, IMeshVariationManager::TXML&, const TFileName&, bool);
-// FUNCTION: SHH 0x10424c80 ??$XML_DeserializeDelegate@UTXML@IMeshVariationManager@@@TXMLDataLoader@@SA_NPBDAAUTXML@IMeshVariationManager@@ABUTFileName@@IP6APAXAAUTArchive@@H2PAX@Z@Z // STUB: SHH360 0x82489870
+// FUNCTION: SHH 0x10424c80 ??$XML_DeserializeDelegate@UTXML@IMeshVariationManager@@@TXMLDataLoader@@SA_NPBDAAUTXML@IMeshVariationManager@@ABUTFileName@@IP6APAXAAUTArchive@@H2PAX@Z@Z // FUNCTION: SHH360 0x82489870
 template bool TXMLDataLoader::XML_DeserializeDelegate<IMeshVariationManager::TXML>(const char*, IMeshVariationManager::TXML&, const TFileName&, unsigned int, void* (*)(TArchive&, int, const TFileName&, void*));
 // FUNCTION: SHH 0x104251c0 ??$XML_SerializeBinaryOnlyIfNeeded@UTXML@IMeshVariationManager@@@TXMLDataLoader@@SAXAAUTXML@IMeshVariationManager@@ABUTFileName@@I@Z // STUB: SHH360 0x82492ab0
 template void TXMLDataLoader::XML_SerializeBinaryOnlyIfNeeded<IMeshVariationManager::TXML>(IMeshVariationManager::TXML&, const TFileName&, unsigned int);
@@ -1888,7 +1888,7 @@ bool IMesh::GetDebugWatchInfo(TArray<TWatchText>& dList, unsigned int mode, TVec
 
 	return status;
 }
-// FUNCTION: SHH 0x10420140 static ValidateName
+// FUNCTION: SHH 0x10420140 static ValidateName // FUNCTION: SHH360 0x82488338 static ValidateName
 
 // FUNCTION: SHH360 0x82488330 ?Get_FadeOpacity@IObject@@QAAMXZ
 // FUNCTION: SHH360 0x82488408 ?GetDamageThreshold@TBreakController@ChunkSystem@@QBAMXZ

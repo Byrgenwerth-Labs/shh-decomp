@@ -219,7 +219,13 @@ void TDialogueTreeResponse::SerializePersistentData(TArchive& archive) // FUNCTI
 	archive << m_bGhosted;
 }
 
-void TDialogueTreeResponse::Select() // FUNCTION: SHH 0x10d40250 // STUB: SHH360 0x82a8cfc0
+#ifdef _XBOX
+static const int COMMAND_INVALID = -1;
+#else
+static const int COMMAND_INVALID = 93;
+#endif
+
+void TDialogueTreeResponse::Select() // FUNCTION: SHH 0x10d40250 // FUNCTION: SHH360 0x82a8cfc0
 {
 	static_cast<_UI::ISilentHillUIManager*>(_UI::ISilentHillUIManager::GetSingleton())->GetSilentHillUIScript()->DialogueTree_AnimateResponse(GetButton());
 	for (int iTrigger = 0, triggerCount = m_dTriggerList.Length(); iTrigger < triggerCount; ++iTrigger)
@@ -229,7 +235,7 @@ void TDialogueTreeResponse::Select() // FUNCTION: SHH 0x10d40250 // STUB: SHH360
 		m_dTriggerList[iTrigger]->Trigger();
 	}
 }
-int TDialogueTreeResponse::GetButton() const // FUNCTION: SHH 0x10d402d0 // STUB: SHH360 0x82a87f00
+int TDialogueTreeResponse::GetButton() const // FUNCTION: SHH 0x10d402d0 // FUNCTION: SHH360 0x82a87f00
 {
 	switch (m_eCommand)
 	{
@@ -239,7 +245,7 @@ int TDialogueTreeResponse::GetButton() const // FUNCTION: SHH 0x10d402d0 // STUB
 	case DTC_Y: return 55;
 	}
 
-	return 93;
+	return COMMAND_INVALID;
 }
 
 
@@ -283,12 +289,6 @@ void TDialogueTreeConversation::Play() // FUNCTION: SHH 0x10d40520 // FUNCTION: 
 
 	m_playingThread = TGO::Interface_DialogueEngine()->PlayDialog(pSpeaker, m_dialogueType, m_dialogueTag, listenerTag, m_speakerTag, m_lineID);
 }
-
-
-
-
-
-
 void TDialogueTreeConversation::End() // FUNCTION: SHH 0x10d40620 // FUNCTION: SHH360 0x82a8d0e0
 {
 	if (IsPlaying())
@@ -427,7 +427,7 @@ TDialogueTreeResponse* TDialogueTreeTopic::GetNextAvailableResponse(TDialogueTre
 	return 0;
 }
 
-void TDialogueTreeTopic::UpdateUserInterface() // FUNCTION: SHH 0x10d40bb0 // STUB: SHH360 0x82a931b8
+void TDialogueTreeTopic::UpdateUserInterface() // FUNCTION: SHH 0x10d40bb0 // FUNCTION: SHH360 0x82a931b8
 {
 	TArray<TDialogueTreeUIData> dResponseList;
 
@@ -442,28 +442,32 @@ void TDialogueTreeTopic::UpdateUserInterface() // FUNCTION: SHH 0x10d40bb0 // ST
 		else
 		{
 			newData.textTag = TIDStringLiteral("");
-			newData.eCommand = 93;
+			newData.eCommand = COMMAND_INVALID;
 		}
 		dResponseList.Add(newData);
 	}
 	static_cast<_UI::ISilentHillUIManager*>(_UI::ISilentHillUIManager::GetSingleton())->GetSilentHillUIScript()->DialogueTree_ActivateResponseList(dResponseList);
 }
 
-
-
 void TDialogueTreeTopic::ClearUserInterface() // FUNCTION: SHH 0x10d40d00 // FUNCTION: SHH360 0x82a87fd8
 {
 	static_cast<_UI::ISilentHillUIManager*>(_UI::ISilentHillUIManager::GetSingleton())->GetSilentHillUIScript()->DialogueTree_DeactivateResponseList();
 }
 
-bool TDialogueTreeTopic::ScanTopicInput() // FUNCTION: SHH 0x10d40d20 // STUB: SHH360 0x82a8d5c0
+bool TDialogueTreeTopic::ScanTopicInput() // FUNCTION: SHH 0x10d40d20 // FUNCTION: SHH360 0x82a8d5c0
 {
+#ifndef _XBOX
 	bool bClicked = false;
 	if (!static_cast<unsigned char>(IStandard->base.pIF->pDynamicParams->inputstream) || static_cast<IMouseCursor*>(IMouseCursor::GetSingleton())->IsCursorEnabled())
 		bClicked = TGO::GetButton(static_cast<unsigned char>(79), static_cast<unsigned char>(INPUT_STREAM_INVALID), true);
+#endif
 	for (int i = 0; i < DTC_Count; ++i)
 	{
 		if (!m_dCurrentResponseList[i]) continue;
+#ifdef _XBOX
+		COMMAND eCommand = static_cast<COMMAND>(m_dCurrentResponseList[i]->GetButton());
+		if (TGO::GetButton(eCommand, INPUT_STREAM_INVALID, true))
+#else
 		unsigned char eCommand = static_cast<unsigned char>(m_dCurrentResponseList[i]->GetButton());
 		bool hovered = false;
 		if (!static_cast<unsigned char>(IStandard->base.pIF->pDynamicParams->inputstream) || static_cast<IMouseCursor*>(IMouseCursor::GetSingleton())->IsCursorEnabled())
@@ -473,6 +477,7 @@ bool TDialogueTreeTopic::ScanTopicInput() // FUNCTION: SHH 0x10d40d20 // STUB: S
 			if (pHoverController) hovered = pHoverController->IsHovering();
 		}
 		if (TGO::GetButton(eCommand, static_cast<unsigned char>(INPUT_STREAM_INVALID), true) || ((!static_cast<unsigned char>(IStandard->base.pIF->pDynamicParams->inputstream) || static_cast<IMouseCursor*>(IMouseCursor::GetSingleton())->IsCursorEnabled()) && bClicked && hovered))
+#endif
 		{ m_dCurrentResponseList[i]->Select(); Deactivate(); return true; }
 	}
 	return false;
@@ -487,7 +492,6 @@ TDialogueTreeResponse* TDialogueTreeTopic::GetResponse(TIDString name) const // 
 	return 0;
 }
 
-
 bool TDialogueTreeTopic::HasAvailableResponse() const // FUNCTION: SHH 0x10d410c0 // FUNCTION: SHH360 0x82a8d818
 {
 	for (int i = 0; i < m_dResponseList.Length(); ++i)
@@ -498,7 +502,6 @@ bool TDialogueTreeTopic::HasAvailableResponse() const // FUNCTION: SHH 0x10d410c
 	return false;
 }
 
-
 bool TDialogueTreeTopic::HasAvailableNonExitResponse() const // FUNCTION: SHH 0x10d41140 // FUNCTION: SHH360 0x82a8d940
 {
 	for (int i = 0; i < m_dResponseList.Length(); ++i)
@@ -508,9 +511,6 @@ bool TDialogueTreeTopic::HasAvailableNonExitResponse() const // FUNCTION: SHH 0x
 	}
 	return false;
 }
-
-
-
 
 
 
@@ -646,7 +646,7 @@ bool TDialogueTreeData::IsRefusalPlaying() const // FUNCTION: SHH 0x10d418d0 // 
 }
 
 
-bool TDialogueTreeData::Open() // FUNCTION: SHH 0x10d41900 // STUB: SHH360 0x82a952d8
+bool TDialogueTreeData::Open() // FUNCTION: SHH 0x10d41900 // FUNCTION: SHH360 0x82a952d8
 {
 	if (IsRefusalPlaying())
 		return false;
@@ -682,7 +682,7 @@ bool TDialogueTreeData::Open() // FUNCTION: SHH 0x10d41900 // STUB: SHH360 0x82a
 	if (pPlayer)
 		pPlayer->ExecuteScript(TIDStringLiteral("GUI_EnterDialogueTree"), 0.0f, 0);
 
-	unsigned char inputStream = IStandard->base.pIF->pDynamicParams->inputstream;
+	TInputStreamId inputStream = TInputStreamId(IStandard->base.pIF->pDynamicParams->inputstream);
 	static_cast<TCommandManager*>(TCommandManager::GetSingleton())->LockInputStream(inputStream, true, true);
 	static_cast<_UI::ISilentHillUIManager*>(_UI::ISilentHillUIManager::GetSingleton())->GetSilentHillUIScript()->DialogueTree_Activate();
 	return true;
@@ -700,7 +700,7 @@ bool TDialogueTreeData::Open() // FUNCTION: SHH 0x10d41900 // STUB: SHH360 0x82a
 
 
 
-void TDialogueTreeData::Close() // FUNCTION: SHH 0x10d41b30 // STUB: SHH360 0x82a8dc28
+void TDialogueTreeData::Close() // FUNCTION: SHH 0x10d41b30 // FUNCTION: SHH360 0x82a8dc28
 {
 	static_cast<_UI::ISilentHillUIManager*>(_UI::ISilentHillUIManager::GetSingleton())->GetSilentHillUIScript()->DialogueTree_Deactivate();
 	TGO::Interface_MasterCamera()->SetCameraInputLocked(false);
@@ -719,10 +719,10 @@ void TDialogueTreeData::Close() // FUNCTION: SHH 0x10d41b30 // STUB: SHH360 0x82
 		}
 	}
 
-	unsigned char inputStream = IStandard->base.pIF->pDynamicParams->inputstream;
+	TInputStreamId inputStream = TInputStreamId(IStandard->base.pIF->pDynamicParams->inputstream);
 	static_cast<TCommandManager*>(TCommandManager::GetSingleton())->LockInputStream(inputStream, false, false);
 	static_cast<TCommandManager*>(TCommandManager::GetSingleton())->FlushStream(inputStream, false);
-	static_cast<TCommandManager*>(TCommandManager::GetSingleton())->IgnoreCommandUntilRelease(inputStream, 6, true);
+	static_cast<TCommandManager*>(TCommandManager::GetSingleton())->IgnoreCommandUntilRelease(inputStream, TCommandId(6), true);
 
 	if (pPlayer)
 		pPlayer->ExecuteScript(TIDStringLiteral("CallReturnFromCommittedState"), 0.0f, 0);
@@ -930,8 +930,6 @@ bool IDialogueTree::SerializePersistentData(TArchive& aArchive) // FUNCTION: SHH
 	return aArchive.errorMessage == 0;
 }
 
-
-
 bool IDialogueTree::Init() // FUNCTION: SHH 0x10d42b60 // FUNCTION: SHH360 0x82a97688
 {
 	if (!Parent::Init())
@@ -941,11 +939,13 @@ bool IDialogueTree::Init() // FUNCTION: SHH 0x10d42b60 // FUNCTION: SHH360 0x82a
 	return true;
 }
 
-void IDialogueTree::TickTree(float elapsed) // FUNCTION: SHH 0x10d42ba0 // STUB: SHH360 0x82a91718
+void IDialogueTree::TickTree(float elapsed) // FUNCTION: SHH 0x10d42ba0 // FUNCTION: SHH360 0x82a91718
 {
+#ifndef _XBOX
 	if (!static_cast<unsigned char>(IStandard->base.pIF->pDynamicParams->inputstream) || static_cast<IMouseCursor*>(IMouseCursor::GetSingleton())->IsCursorEnabled())
 		if (!static_cast<IMouseCursor*>(IMouseCursor::GetSingleton())->IsCursorEnabled())
 			_UI::IUIManager::Instance()->EnableCursor();
+#endif
 	m_pTree->Tick(elapsed);
 }
 
@@ -1149,7 +1149,7 @@ void IDialogueTreeManager::CleanupSingleton() // FUNCTION: SHH 0x10d438c0 // FUN
 	m_pCurrentBestMatch = 0;
 }
 
-void IDialogueTreeManager::Tick(const TGTickParams& params) // FUNCTION: SHH 0x10d43910 // STUB: SHH360 0x82a94d28
+void IDialogueTreeManager::Tick(const TGTickParams& params) // FUNCTION: SHH 0x10d43910 // FUNCTION: SHH360 0x82a94d28
 {
 	IObject::Tick(params);
 	if (TGO::IsGameFrozen())
@@ -2040,7 +2040,7 @@ template bool TXMLPropertyArchiveHandler::XML_DeserializeText<TDialogueTreeData>
 template void TXMLPropertyFormatter::Deserialize<TDialogueTreeData>(char const*, TDialogueTreeData&, TXMLPropNodeLink const*);
 // FUNCTION: SHH 0x10d4a570 ??$XML_Deserialize@UTDialogueTreeData@@@TXMLDataLoader@@SA_NPBDAAUTDialogueTreeData@@ABUTFileName@@_N@Z // FUNCTION: SHH360 0x82a96cf0
 template bool TXMLDataLoader::XML_Deserialize<TDialogueTreeData>(const char*, TDialogueTreeData&, const TFileName&, bool);
-// FUNCTION: SHH 0x10d4e920 ??$XML_DeserializeDelegate@UTDialogueTreeData@@@TXMLDataLoader@@SA_NPBDAAUTDialogueTreeData@@ABUTFileName@@IP6APAXAAUTArchive@@H2PAX@Z@Z // STUB: SHH360 0x82a89fa0
+// FUNCTION: SHH 0x10d4e920 ??$XML_DeserializeDelegate@UTDialogueTreeData@@@TXMLDataLoader@@SA_NPBDAAUTDialogueTreeData@@ABUTFileName@@IP6APAXAAUTArchive@@H2PAX@Z@Z // FUNCTION: SHH360 0x82a89fa0
 template bool TXMLDataLoader::XML_DeserializeDelegate<TDialogueTreeData>(const char*, TDialogueTreeData&, const TFileName&, unsigned int, void* (*)(TArchive&, int, const TFileName&, void*));
 // FUNCTION: SHH 0x10d4ee50 ??$XML_SerializeBinaryOnlyIfNeeded@UTDialogueTreeData@@@TXMLDataLoader@@SAXAAUTDialogueTreeData@@ABUTFileName@@I@Z // STUB: SHH360 0x82a968f8
 template void TXMLDataLoader::XML_SerializeBinaryOnlyIfNeeded<TDialogueTreeData>(TDialogueTreeData&, const TFileName&, unsigned int);
@@ -2240,3 +2240,4 @@ template void TXMLDataLoader::XML_SerializeBinaryOnlyIfNeeded<TDialogueTreeData>
 // FUNCTION: SHH360 0x82a961b8 ??$Serialize@UTDialogueTreeData@@@TXMLPropertyBinaryStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTDialogueTreeData@@AAUTArchive@@@Z
 // FUNCTION: SHH360 0x82a96298 ??$Serialize@UTDialogueTreeData@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTDialogueTreeData@@AAUTArchive@@@Z
 // FUNCTION: SHH360 0x82a962a0 ??$Deserialize@UTDialogueTreeData@@@TXMLPropertyTextStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTDialogueTreeData@@PBUTXMLPropNodeLink@@@Z
+// FUNCTION: SHH360 0x82a879a8 static ValidateName

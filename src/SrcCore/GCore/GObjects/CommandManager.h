@@ -6,6 +6,15 @@
 #include "../../../Slayer/Engine/eShellManager/input/input.h"
 #include "GO.h"
 
+// The command manager takes enums on Xbox and byte IDs on PC.
+#ifdef _XBOX
+typedef INPUT_STREAM TInputStreamId;
+typedef COMMAND TCommandId;
+#else
+typedef unsigned char TInputStreamId;
+typedef unsigned char TCommandId;
+#endif
+
 struct TCommandState
 {
 	union
@@ -16,10 +25,17 @@ struct TCommandState
 			float m_value;
 			float m_Time;
 			float m_TimeTillRepeat;
+#ifdef _XBOX
+			unsigned char m_on;
+			unsigned char m_repeated;
+			unsigned char m_device;
+			unsigned char m_FirstOn;
+#else
 			unsigned char m_on : 1;
 			unsigned char m_repeated : 1;
 			unsigned char m_FirstOn : 1;
 			unsigned char m_device;
+#endif
 		} m_Info;
 	};
 
@@ -72,8 +88,15 @@ inline TCommandState::TCommandState()
 	Clear();
 }
 
-inline void TCommandState::Clear() // FUNCTION: SHH 0x101134f0 // STUB: SHH360 0x82256718
+inline void TCommandState::Clear() // FUNCTION: SHH 0x101134f0 // FUNCTION: SHH360 0x82256718
 {
+#ifdef _XBOX
+	m_dwordData[0] = 0;
+	m_dwordData[1] = 0;
+	m_dwordData[2] = 0;
+	m_dwordData[3] = 0;
+	m_Info.m_device = INPUT_DEVICE_INVALID;
+#else
 	m_Info.m_value = 0.0f;
 	m_Info.m_Time = 0.0f;
 	m_Info.m_TimeTillRepeat = 0.0f;
@@ -81,9 +104,10 @@ inline void TCommandState::Clear() // FUNCTION: SHH 0x101134f0 // STUB: SHH360 0
 	m_Info.m_repeated = 0;
 	m_Info.m_FirstOn = 0;
 	m_Info.m_device = 3;
+#endif
 }
 
-inline void TCommandState::Pressed(float Elapsed, float RepeatDelay) // FUNCTION: SHH 0x10113d50 // STUB: SHH360 0x82256760
+inline void TCommandState::Pressed(float Elapsed, float RepeatDelay) // FUNCTION: SHH 0x10113d50 // FUNCTION: SHH360 0x82256760
 {
 	m_Info.m_FirstOn = 0;
 	if (!m_Info.m_on)
@@ -102,14 +126,18 @@ inline void TCommandState::Pressed(float Elapsed, float RepeatDelay) // FUNCTION
 	}
 }
 
-inline void TCommandState::Released(float Elapsed) // FUNCTION: SHH 0x10113e60 // STUB: SHH360 0x822567c0
+inline void TCommandState::Released(float Elapsed) // FUNCTION: SHH 0x10113e60 // FUNCTION: SHH360 0x822567c0
 {
 	if (m_Info.m_on)
 	{
 		m_Info.m_Time = 0.0f;
 		m_Info.m_TimeTillRepeat = 0.0f;
 		m_Info.m_repeated = 0;
+#ifdef _XBOX
+		m_Info.m_device = INPUT_DEVICE_INVALID;
+#else
 		m_Info.m_device = 3;
+#endif
 	}
 	m_Info.m_FirstOn = 0;
 	m_Info.m_on = 0;
@@ -350,6 +378,25 @@ public:
 	unsigned int TicksNow(float);
 	void Update(float elapsed); // commandmanager.cpp:101
 	void Tick(float elapsed); // commandmanager.cpp:90
+#ifdef _XBOX
+	void ModifyBinding(INPUT_STREAM stream, COMMAND command, INPUT_DEVICE device, unsigned char oldBinding, unsigned char newBinding);
+	TInputStream* GetInputStream(INPUT_STREAM stream) { return m_InputStream[stream]; }
+	const TCommandState& GetCommandState(INPUT_STREAM stream, COMMAND command, bool fBuffered, unsigned int ulBackTicks);
+	const TCommandState& GetCommandStateDirect(INPUT_STREAM stream, COMMAND command, bool fBuffered, unsigned int ulBackTicks);
+	void FlushStream(INPUT_STREAM stream, bool fBlock);
+	void LockInputStream(INPUT_STREAM stream, bool fLock, bool fBlock);
+	void IgnoreCommandUntilRelease(INPUT_STREAM stream, COMMAND command, bool ignore);
+	void SetRumbleDirect(INPUT_STREAM stream, float motor1, float motor2);
+	bool StringToCommand(COMMAND* pcmd, const char* pszBuf);
+	bool CommandWasOn(INPUT_STREAM stream, COMMAND Command, bool Buffered, unsigned int BackTicks);
+	unsigned int CommandOn(INPUT_STREAM stream, COMMAND command, bool fBuffered, unsigned int ulBackTicks);
+	unsigned int CommandOff(INPUT_STREAM stream, COMMAND command, bool fBuffered, unsigned int ulBackTicks);
+	float CommandAmount(INPUT_STREAM stream, COMMAND command, bool fBuffered, unsigned int ulBackTicks);
+	unsigned int CommandTaps(INPUT_STREAM stream, COMMAND command, unsigned int ulTapTicks, unsigned int ulTickBegin, unsigned int ulTickEnd);
+	unsigned int CommandTaps(INPUT_STREAM stream, COMMAND command, int HoldTicks, int ReleaseTicks, int TickBegin, bool CountHeldButton, int FrameOffset);
+	unsigned int StickTaps(INPUT_STREAM stream, float Angle, float AngleRange, int HoldTicks, int MaxHoldTicks, int MaxReleaseTicks, int TickBegin, bool CountHeldButtonAtBegin, bool CountHeldButtonAtEnd, int FrameOffset);
+	bool StickTaps(INPUT_STREAM stream, int TapAmount, float Angle, float AngleRange, int HoldTicks, int MaxHoldTicks, int MaxReleaseTicks, int BackTicks, bool CountHeldButtonAtBegin, bool CountHeldButtonAtEnd, int FrameOffset);
+#endif
 	bool GetActive(unsigned char stream); // commandmanager.cpp:464
 	void SetConfigBinding(int deviceUID, int configID, unsigned char cmd, unsigned char device, unsigned char inputObj, unsigned char binding, float minRange, float maxRange, float scalar); // commandmanager.cpp:623
 	void ActivateConfig(unsigned char inputStream, int deviceUID, int configID); // commandmanager.cpp:630

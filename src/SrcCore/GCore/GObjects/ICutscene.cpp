@@ -413,7 +413,7 @@ bool ICutscene::StopCutsceneButDontStopCin() // FUNCTION: SHH 0x1075fb00 // FUNC
 
 	return false;
 }
-void ICutscene::DoStart() // FUNCTION: SHH 0x1075fb30 // STUB: SHH360 0x826c9238
+void ICutscene::DoStart() // FUNCTION: SHH 0x1075fb30 // FUNCTION: SHH360 0x826c9238
 {
 	if (TGO::PlayCinematics())
 	{
@@ -436,7 +436,7 @@ void ICutscene::DoStart() // FUNCTION: SHH 0x1075fb30 // STUB: SHH360 0x826c9238
 			if (pCharacter)
 			{
 				static_cast<TCommandManager*>(TCommandManager::GetSingleton())->LockInputStream(
-					static_cast<unsigned char>(pCharacter->inputId), true, true);
+					static_cast<TInputStreamId>(pCharacter->inputId), true, true);
 			}
 		}
 
@@ -454,11 +454,7 @@ void ICutscene::DoStart() // FUNCTION: SHH 0x1075fb30 // STUB: SHH360 0x826c9238
 
 
 
-
-
-
-
-void ICutscene::DoStop(bool bStopUnderlyingCinematic) // FUNCTION: SHH 0x1075fcd0 // STUB: SHH360 0x826c9490
+void ICutscene::DoStop(bool bStopUnderlyingCinematic) // FUNCTION: SHH 0x1075fcd0 // FUNCTION: SHH360 0x826c9490
 {
 	if (m_bDelayStop)
 	{
@@ -469,7 +465,11 @@ void ICutscene::DoStop(bool bStopUnderlyingCinematic) // FUNCTION: SHH 0x1075fcd
 	s_bAllowCombat = false;
 
 
+#ifdef _XBOX
+	int nSkipMode = m_nSkipMode;
+#else
 	unsigned int nSkipMode = m_nSkipMode;
+#endif
 	if (IStandard->base.pIF->pDynamicParams->ffAllCinematics)
 	{
 		nSkipMode = CUTSCENE_SKIP_FAST_FORWARD;
@@ -502,8 +502,8 @@ void ICutscene::DoStop(bool bStopUnderlyingCinematic) // FUNCTION: SHH 0x1075fcd
 			ICharacter* pCharacter = rtti_cast<ICharacter>(players[i]);
 			if (pCharacter)
 			{
-				static_cast<TCommandManager*>(TCommandManager::GetSingleton())->FlushStream(static_cast<unsigned char>(pCharacter->inputId), true);
-				static_cast<TCommandManager*>(TCommandManager::GetSingleton())->LockInputStream(static_cast<unsigned char>(pCharacter->inputId), false, true);
+				static_cast<TCommandManager*>(TCommandManager::GetSingleton())->FlushStream(static_cast<TInputStreamId>(pCharacter->inputId), true);
+				static_cast<TCommandManager*>(TCommandManager::GetSingleton())->LockInputStream(static_cast<TInputStreamId>(pCharacter->inputId), false, true);
 			}
 		}
 	}

@@ -1094,7 +1094,7 @@ bool TXMLKeypadButton::ValidateData() // FUNCTION: SHH 0x10e87de0 // FUNCTION: S
 		return false;
 	return true;
 }
-// FUNCTION: SHH 0x10e87e30 static ValidateName
+// FUNCTION: SHH 0x10e87e30 static ValidateName // FUNCTION: SHH360 0x82b66870 static ValidateName
 
 void IInvestigationPuzzle_Keypad::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList) // FUNCTION: SHH 0x10e85620
 {

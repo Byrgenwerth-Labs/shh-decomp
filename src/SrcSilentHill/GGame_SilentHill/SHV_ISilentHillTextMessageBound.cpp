@@ -17,7 +17,11 @@ enum { MANAGERFLAG_UNK2000000 = 0x2000000 };
 #include "../../Slayer/StdGlobal/StdGlobalParams.h"
 #include "../../SrcCore/GCore/GObjects/GOTypes.h"
 // Command IDs used by the bound's interaction and back controls.
+#ifdef _XBOX
+enum { TEXT_MESSAGE_ACTION_COMMAND = 5, TEXT_MESSAGE_BACK_COMMAND = 6 };
+#else
 enum { TEXT_MESSAGE_ACTION_COMMAND = 0x22, TEXT_MESSAGE_BACK_COMMAND = 6 };
+#endif
 enum { INVESTIGATION_BLUR_CHANNEL = 6 };
 #include "../../SrcCore/GCore/GObjects/ICameraControl.h"
 #include "../../SrcCore/GCore/GObjects/CommandManager.h"
@@ -55,10 +59,6 @@ void TTextMessageBoundData::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: 
 	pScriptDef->Prop_AddDrp("Justification", Justification, 0, _UI::UI_HORIZONTAL_TEXT_JUSTIFICATION, 4)->SetHelpText("The justification of this block of text.");
 	pScriptDef->Prop_AddFlt("Time To Display", TimeToDisplay, 0, -1.0e38f, 1.0e38f)->SetHelpText("The time to display the text.  Any number less than 0 will be displayed until untriggered.");
 }
-
-
-
-
 
 
 INSTANCE_IMPLEMENT(ISilentHillTextMessageBound, IBound) // FUNCTION: SHH 0x10d5a740 // FUNCTION: SHH 0x10d5a750 // FUNCTION: SHH 0x10d5a760 // FUNCTION: SHH 0x10d5a770 // FUNCTION: SHH 0x10d5a780 // FUNCTION: SHH360 0x82a9d050 // FUNCTION: SHH360 0x82a9d060 // FUNCTION: SHH360 0x82a9d070 // FUNCTION: SHH360 0x82a9d078 // FUNCTION: SHH360 0x82a9d088
@@ -136,8 +136,6 @@ void ISilentHillTextMessageBound::Prop_Serialize() // FUNCTION: SHH 0x10d5aa20 /
 	GetClassScriptDef()->Prop_AddIDStr("Invitation Message", m_actionPromptTag, 0)->SetHelpText("The Invitation Message to display to the player, from the strings file.");
 }
 
-
-
 const char* ISilentHillTextMessageBound::SlayEd_QueryDrawSpriteID() // FUNCTION: SHH 0x10d5af10
 {
 	return "text";
@@ -158,12 +156,14 @@ void ISilentHillTextMessageBound::SlayEd_QueryDrawInfo(TArray<TInstRenderData *>
 	}
 }
 
-void ISilentHillTextMessageBound::Tick(const TGTickParams& params) // FUNCTION: SHH 0x10d5b210 // STUB: SHH360 0x82aa5e08
+void ISilentHillTextMessageBound::Tick(const TGTickParams& params) // FUNCTION: SHH 0x10d5b210 // FUNCTION: SHH360 0x82aa5e08
 {
+#ifndef _XBOX
 	if (!(managerFlags & 8))
 		return;
 
 	m_bActivatedThisFrame = false;
+#endif
 
 	IObject::Tick(params);
 
@@ -303,8 +303,6 @@ void ISilentHillTextMessageBound::Trigger() // FUNCTION: SHH 0x10d5b610 // FUNCT
 	Activate();
 }
 
-
-
 void ISilentHillTextMessageBound::UnTrigger() // FUNCTION: SHH 0x10d5b640 // FUNCTION: SHH360 0x82aa1508
 {
 	// This override also calls the base Trigger handler.
@@ -312,7 +310,7 @@ void ISilentHillTextMessageBound::UnTrigger() // FUNCTION: SHH 0x10d5b640 // FUN
 	Deactivate();
 	DisableMessageTick();
 }
-void ISilentHillTextMessageBound::Activate() // FUNCTION: SHH 0x10d5b670 // STUB: SHH360 0x82aa51c0
+void ISilentHillTextMessageBound::Activate() // FUNCTION: SHH 0x10d5b670 // FUNCTION: SHH360 0x82aa51c0
 {
 	if (m_bActive)
 		return;
@@ -357,10 +355,13 @@ void ISilentHillTextMessageBound::Activate() // FUNCTION: SHH 0x10d5b670 // STUB
 	if (m_pTriggerOnUse)
 		IObject::GlobalSendTrigger(m_pTriggerOnUse, false, 0, false, 0, false);
 
+#ifdef _XBOX
+	m_bActivatedThisFrame = false;
+#else
 	if (!m_bImmobilizePlayer)
 		m_bActivatedThisFrame = false;
+#endif
 }
-
 
 void ISilentHillTextMessageBound::Deactivate() // FUNCTION: SHH 0x10d5b920 // FUNCTION: SHH360 0x82aa02c0
 {
@@ -407,9 +408,6 @@ void ISilentHillTextMessageBound::SetupInspectItem() // FUNCTION: SHH 0x10d5b9e0
 
 	IStandard->base.pIF->pRes->EndStreamGroup();
 
-
-
-
 }
 
 void ISilentHillTextMessageBound::ClearInspectItem() // FUNCTION: SHH 0x10d5bb60 // FUNCTION: SHH360 0x82a9ebc8
@@ -422,15 +420,15 @@ void ISilentHillTextMessageBound::ClearInspectItem() // FUNCTION: SHH 0x10d5bb60
 	static_cast<_UI::ISilentHillUIManager*>(_UI::ISilentHillUIManager::GetSingleton())->UntriggerInspectionMesh();
 }
 
-void ISilentHillTextMessageBound::RemovePlayerControl() // FUNCTION: SHH 0x10d5bba0 // STUB: SHH360 0x82a9d0f8
+void ISilentHillTextMessageBound::RemovePlayerControl() // FUNCTION: SHH 0x10d5bba0 // FUNCTION: SHH360 0x82a9d0f8
 {
 	if (!m_bImmobilizePlayer) return;
 
-
 	TGO::Interface_MasterCamera()->SetCameraInputLocked(true);
 
-	unsigned char nInputStream = IStandard->base.pIF->pDynamicParams->inputstream;
+	TInputStreamId nInputStream = TInputStreamId(IStandard->base.pIF->pDynamicParams->inputstream);
 	static_cast<TCommandManager*>(TCommandManager::GetSingleton())->LockInputStream(nInputStream, true, true);
+#ifndef _XBOX
 	ICharacter* pPlayer = rtti_cast<ICharacter>(TGO::GetPlayer());
 	if (pPlayer)
 	{
@@ -438,25 +436,29 @@ void ISilentHillTextMessageBound::RemovePlayerControl() // FUNCTION: SHH 0x10d5b
 		pPlayer->SetAverageVelocity(TVector(0.0f, 0.0f, 0.0f));
 		pPlayer->TriggerToSequence(pPlayer, "Idle", 0.0f, 0, false, 1.0f, false);
 	}
+#endif
 }
 
-void ISilentHillTextMessageBound::ReturnPlayerControl() // FUNCTION: SHH 0x10d5bcc0 // STUB: SHH360 0x82a9d160
+void ISilentHillTextMessageBound::ReturnPlayerControl() // FUNCTION: SHH 0x10d5bcc0 // FUNCTION: SHH360 0x82a9d160
 {
 	if (!m_bImmobilizePlayer) return;
 
-
 	TGO::Interface_MasterCamera()->SetCameraInputLocked(false);
 
-	unsigned char nInputStream = IStandard->base.pIF->pDynamicParams->inputstream;
+	TInputStreamId nInputStream = TInputStreamId(IStandard->base.pIF->pDynamicParams->inputstream);
 	static_cast<TCommandManager*>(TCommandManager::GetSingleton())->LockInputStream(nInputStream, false, false);
 }
 
-void ISilentHillTextMessageBound::StartScreenBlur() // FUNCTION: SHH 0x10d5bd20 // STUB: SHH360 0x82a9d1c8
+void ISilentHillTextMessageBound::StartScreenBlur() // FUNCTION: SHH 0x10d5bd20 // FUNCTION: SHH360 0x82a9d1c8
 {
 	if (!m_bBlurScreen)
 		return;
 
+#ifdef _XBOX
+	static_cast<TXMLSpecialFXManager*>(TXMLSpecialFXManager::GetSingleton())->SetTriggerableEffect("SFX_DepthOfField", "InvestigationBlur", INVESTIGATION_BLUR_CHANNEL);
+#else
 	static_cast<TXMLSpecialFXManager*>(TXMLSpecialFXManager::GetSingleton())->SetTriggerableEffect("SFX_DepthOfField", "InvestigationBlur_UI", INVESTIGATION_BLUR_CHANNEL);
+#endif
 }
 
 void ISilentHillTextMessageBound::ClearScreenBlur() // FUNCTION: SHH 0x10d5bd60 // FUNCTION: SHH360 0x82a9d228
@@ -490,7 +492,6 @@ void ISilentHillTextMessageBound::EnableActionPrompt() // FUNCTION: SHH 0x10d5bd
 
 	static_cast<_UI::ISilentHillUIManager*>(_UI::ISilentHillUIManager::GetSingleton())->GetSilentHillUIScript()->TextMessage_Queue(m_actionPromptTag, TIDStringLiteral("White"), 0.0f, 1, 3, false);
 }
-
 
 void ISilentHillTextMessageBound::DisableActionPrompt() // FUNCTION: SHH 0x10d5bef0 // FUNCTION: SHH360 0x82a9d280
 {
@@ -546,7 +547,6 @@ void ISilentHillTextMessageBound::IncrementCurrentIndex() // FUNCTION: SHH 0x10d
 	if (m_dTextTagList.Length() != 0 && !static_cast<_UI::ISilentHillUIManager*>(_UI::ISilentHillUIManager::GetSingleton())->GetSilentHillUIScript()->TextMessage_IsCurrent(m_dTextTagList[m_currentIndex].Tag))
 		return;
 
-
 	if (m_currentIndex >= m_dTextTagList.Length() - 1)
 	{
 		if (!m_bRequiresBackButtonToExit && !m_bCannotExitManually)
@@ -588,7 +588,7 @@ void ISilentHillTextMessageBound::ResetCurrentIndex() // FUNCTION: SHH 0x10d5c3f
 	m_currentIndex = 0;
 }
 
-void ISilentHillTextMessageBound::EnableHelpButtons() // FUNCTION: SHH 0x10d5c410 // STUB: SHH360 0x82aa4710
+void ISilentHillTextMessageBound::EnableHelpButtons() // FUNCTION: SHH 0x10d5c410 // FUNCTION: SHH360 0x82aa4710
 {
 	if (!m_bImmobilizePlayer)
 		return;
@@ -634,16 +634,16 @@ bool ISilentHillTextMessageBound::IsTextMessageActive() // FUNCTION: SHH 0x10d5c
 	return m_bActive;
 }
 
-bool ISilentHillTextMessageBound::CheckActionButton() // FUNCTION: SHH 0x10d5c7b0 // STUB: SHH360 0x82a9d568
+bool ISilentHillTextMessageBound::CheckActionButton() // FUNCTION: SHH 0x10d5c7b0 // FUNCTION: SHH360 0x82a9d568
 {
-	unsigned char inputStream = static_cast<unsigned char>(IStandard->base.pIF->pDynamicParams->inputstream);
+	TInputStreamId inputStream = static_cast<TInputStreamId>(IStandard->base.pIF->pDynamicParams->inputstream);
 
-	if (TGO::GetButton(TEXT_MESSAGE_ACTION_COMMAND, inputStream, true))
+	if (TGO::GetButton(TCommandId(TEXT_MESSAGE_ACTION_COMMAND), inputStream, true))
 		return true;
 	return false;
 }
 
-bool ISilentHillTextMessageBound::CheckBackButton() // FUNCTION: SHH 0x10d5c7f0 // STUB: SHH360 0x82a9d5b8
+bool ISilentHillTextMessageBound::CheckBackButton() // FUNCTION: SHH 0x10d5c7f0 // FUNCTION: SHH360 0x82a9d5b8
 {
 	if (m_bCannotExitManually)
 		return false;
@@ -651,25 +651,25 @@ bool ISilentHillTextMessageBound::CheckBackButton() // FUNCTION: SHH 0x10d5c7f0 
 	if (m_bCannotBackOut)
 		return false;
 
-	unsigned char inputStream = static_cast<unsigned char>(IStandard->base.pIF->pDynamicParams->inputstream);
+	TInputStreamId inputStream = static_cast<TInputStreamId>(IStandard->base.pIF->pDynamicParams->inputstream);
 
-	if (TGO::GetButton(TEXT_MESSAGE_BACK_COMMAND, inputStream, true))
+	if (TGO::GetButton(TCommandId(TEXT_MESSAGE_BACK_COMMAND), inputStream, true))
 		return true;
 	return false;
 }
 
-void ISilentHillTextMessageBound::HandleStickInput() // FUNCTION: SHH 0x10d5c860 // STUB: SHH360 0x82aa0510
+void ISilentHillTextMessageBound::HandleStickInput() // FUNCTION: SHH 0x10d5c860 // FUNCTION: SHH360 0x82aa0510
 {
 	enum { PREVIOUS_MESSAGE_BUTTON = 0x26, NEXT_MESSAGE_BUTTON = 0x27, PREVIOUS_MESSAGE_STICK = 0x2a, NEXT_MESSAGE_STICK = 0x2b };
 	if (!m_bAllowStickInput)
 		return;
 
-	unsigned char inputStream = static_cast<unsigned char>(IStandard->base.pIF->pDynamicParams->inputstream);
+	TInputStreamId inputStream = static_cast<TInputStreamId>(IStandard->base.pIF->pDynamicParams->inputstream);
 
-	if (TGO::GetButton(PREVIOUS_MESSAGE_BUTTON, inputStream, true) || TGO::GetControl(PREVIOUS_MESSAGE_STICK, inputStream) < -0.25)
+	if (TGO::GetButton(TCommandId(PREVIOUS_MESSAGE_BUTTON), inputStream, true) || TGO::GetControl(TCommandId(PREVIOUS_MESSAGE_STICK), inputStream) < -0.25)
 		DecrementCurrentIndex();
 
-	else if (TGO::GetButton(NEXT_MESSAGE_BUTTON, inputStream, true) || TGO::GetControl(NEXT_MESSAGE_STICK, inputStream) > 0.25)
+	else if (TGO::GetButton(TCommandId(NEXT_MESSAGE_BUTTON), inputStream, true) || TGO::GetControl(TCommandId(NEXT_MESSAGE_STICK), inputStream) > 0.25)
 		IncrementCurrentIndex();
 
 
@@ -1255,7 +1255,6 @@ void TTextMessageBound::Activate() // FUNCTION: SHH 0x10d5e3c0 // FUNCTION: SHH3
 
 }
 
-
 void TTextMessageBound::Deactivate() // FUNCTION: SHH 0x10d5e630 // FUNCTION: SHH360 0x82aa0670
 {
 	if (!m_bActive)
@@ -1309,15 +1308,15 @@ void TTextMessageBound::ClearInspectItem() // FUNCTION: SHH 0x10d5e860 // FUNCTI
 	static_cast<_UI::ISilentHillUIManager*>(_UI::ISilentHillUIManager::GetSingleton())->UntriggerInspectionMesh();
 }
 
-void TTextMessageBound::RemovePlayerControl() // FUNCTION: SHH 0x10d5e8a0 // STUB: SHH360 0x82a9d700
+void TTextMessageBound::RemovePlayerControl() // FUNCTION: SHH 0x10d5e8a0 // FUNCTION: SHH360 0x82a9d700
 {
 	if (!m_bImmobilizePlayer) return;
 
-
 	TGO::Interface_MasterCamera()->SetCameraInputLocked(true);
 
-	unsigned char nInputStream = IStandard->base.pIF->pDynamicParams->inputstream;
+	TInputStreamId nInputStream = TInputStreamId(IStandard->base.pIF->pDynamicParams->inputstream);
 	static_cast<TCommandManager*>(TCommandManager::GetSingleton())->LockInputStream(nInputStream, true, true);
+#ifndef _XBOX
 	ICharacter* pPlayer = rtti_cast<ICharacter>(TGO::GetPlayer());
 	if (pPlayer)
 	{
@@ -1325,25 +1324,29 @@ void TTextMessageBound::RemovePlayerControl() // FUNCTION: SHH 0x10d5e8a0 // STU
 		pPlayer->SetAverageVelocity(TVector(0.0f, 0.0f, 0.0f));
 		pPlayer->TriggerToSequence(pPlayer, "Idle", 0.0f, 0, false, 1.0f, false);
 	}
+#endif
 }
 
-void TTextMessageBound::ReturnPlayerControl() // FUNCTION: SHH 0x10d5e9c0 // STUB: SHH360 0x82a9d768
+void TTextMessageBound::ReturnPlayerControl() // FUNCTION: SHH 0x10d5e9c0 // FUNCTION: SHH360 0x82a9d768
 {
 	if (!m_bImmobilizePlayer) return;
 
-
 	TGO::Interface_MasterCamera()->SetCameraInputLocked(false);
 
-	unsigned char nInputStream = IStandard->base.pIF->pDynamicParams->inputstream;
+	TInputStreamId nInputStream = TInputStreamId(IStandard->base.pIF->pDynamicParams->inputstream);
 	static_cast<TCommandManager*>(TCommandManager::GetSingleton())->LockInputStream(nInputStream, false, false);
 }
 
-void TTextMessageBound::StartScreenBlur() // FUNCTION: SHH 0x10d5ea20 // STUB: SHH360 0x82a9d7d0
+void TTextMessageBound::StartScreenBlur() // FUNCTION: SHH 0x10d5ea20 // FUNCTION: SHH360 0x82a9d7d0
 {
 	if (!m_bBlurScreen)
 		return;
 
+#ifdef _XBOX
+	static_cast<TXMLSpecialFXManager*>(TXMLSpecialFXManager::GetSingleton())->SetTriggerableEffect("SFX_DepthOfField", "InvestigationBlur", INVESTIGATION_BLUR_CHANNEL);
+#else
 	static_cast<TXMLSpecialFXManager*>(TXMLSpecialFXManager::GetSingleton())->SetTriggerableEffect("SFX_DepthOfField", "InvestigationBlur_UI", INVESTIGATION_BLUR_CHANNEL);
+#endif
 }
 
 void TTextMessageBound::ClearScreenBlur() // FUNCTION: SHH 0x10d5ea60 // FUNCTION: SHH360 0x82a9d830
@@ -1367,7 +1370,6 @@ void TTextMessageBound::EnableActionPrompt() // FUNCTION: SHH 0x10d5ea90 // FUNC
 
 	static_cast<_UI::ISilentHillUIManager*>(_UI::ISilentHillUIManager::GetSingleton())->GetSilentHillUIScript()->TextMessage_Queue(m_actionPromptTag, TIDStringLiteral("White"), 0.0f, 1, 3, false);
 }
-
 
 void TTextMessageBound::DisableActionPrompt() // FUNCTION: SHH 0x10d5ebb0 // FUNCTION: SHH360 0x82a9d868
 {
@@ -1406,7 +1408,6 @@ void TTextMessageBound::RemoveTextMessage() // FUNCTION: SHH 0x10d5edf0 // FUNCT
 	static_cast<_UI::ISilentHillUIManager*>(_UI::ISilentHillUIManager::GetSingleton())->GetSilentHillUIScript()->TextMessage_Remove(m_dTextTagList[m_currentIndex].Tag);
 }
 
-
 void TTextMessageBound::DeactivateThroughPlayerAction() // FUNCTION: SHH 0x10d5ee70 // FUNCTION: SHH360 0x82aa0748
 {
 	Deactivate();
@@ -1420,7 +1421,6 @@ void TTextMessageBound::IncrementCurrentIndex() // FUNCTION: SHH 0x10d5eee0 // F
 
 	if (m_dTextTagList.Length() != 0 && !static_cast<_UI::ISilentHillUIManager*>(_UI::ISilentHillUIManager::GetSingleton())->GetSilentHillUIScript()->TextMessage_IsCurrent(m_dTextTagList[m_currentIndex].Tag))
 		return;
-
 
 	if (m_currentIndex >= m_dTextTagList.Length() - 1)
 	{
@@ -1458,7 +1458,7 @@ void TTextMessageBound::ResetCurrentIndex() // FUNCTION: SHH 0x10d5f080 // FUNCT
 	m_currentIndex = 0;
 }
 
-void TTextMessageBound::EnableHelpButtons() // FUNCTION: SHH 0x10d5f0a0 // STUB: SHH360 0x82aa4878
+void TTextMessageBound::EnableHelpButtons() // FUNCTION: SHH 0x10d5f0a0 // FUNCTION: SHH360 0x82aa4878
 {
 	if (!m_bImmobilizePlayer)
 		return;
@@ -1504,11 +1504,11 @@ bool TTextMessageBound::IsTextMessageActive() // FUNCTION: SHH 0x10d5f420 // FUN
 	return m_bActive;
 }
 
-bool TTextMessageBound::CheckActionButton() // FUNCTION: SHH 0x10d5f440 // STUB: SHH360 0x82a9db48
+bool TTextMessageBound::CheckActionButton() // FUNCTION: SHH 0x10d5f440 // FUNCTION: SHH360 0x82a9db48
 {
-	unsigned char inputStream = static_cast<unsigned char>(IStandard->base.pIF->pDynamicParams->inputstream);
+	TInputStreamId inputStream = static_cast<TInputStreamId>(IStandard->base.pIF->pDynamicParams->inputstream);
 
-	if (TGO::GetButton(TEXT_MESSAGE_ACTION_COMMAND, inputStream, true))
+	if (TGO::GetButton(TCommandId(TEXT_MESSAGE_ACTION_COMMAND), inputStream, true))
 		return true;
 	return false;
 }
@@ -1516,7 +1516,7 @@ bool TTextMessageBound::CheckActionButton() // FUNCTION: SHH 0x10d5f440 // STUB:
 
 
 
-bool TTextMessageBound::CheckBackButton() // FUNCTION: SHH 0x10d5f480 // STUB: SHH360 0x82a9db98
+bool TTextMessageBound::CheckBackButton() // FUNCTION: SHH 0x10d5f480 // FUNCTION: SHH360 0x82a9db98
 {
 	if (m_bCannotExitManually)
 		return false;
@@ -1524,9 +1524,9 @@ bool TTextMessageBound::CheckBackButton() // FUNCTION: SHH 0x10d5f480 // STUB: S
 	if (m_bCannotBackOut)
 		return false;
 
-	unsigned char inputStream = static_cast<unsigned char>(IStandard->base.pIF->pDynamicParams->inputstream);
+	TInputStreamId inputStream = static_cast<TInputStreamId>(IStandard->base.pIF->pDynamicParams->inputstream);
 
-	if (TGO::GetButton(TEXT_MESSAGE_BACK_COMMAND, inputStream, true))
+	if (TGO::GetButton(TCommandId(TEXT_MESSAGE_BACK_COMMAND), inputStream, true))
 		return true;
 	return false;
 }
@@ -1534,17 +1534,17 @@ bool TTextMessageBound::CheckBackButton() // FUNCTION: SHH 0x10d5f480 // STUB: S
 
 
 
-void TTextMessageBound::HandleStickInput() // FUNCTION: SHH 0x10d5f4f0 // STUB: SHH360 0x82aa0888
+void TTextMessageBound::HandleStickInput() // FUNCTION: SHH 0x10d5f4f0 // FUNCTION: SHH360 0x82aa0888
 {
 	enum { PREVIOUS_MESSAGE_BUTTON = 0x26, NEXT_MESSAGE_BUTTON = 0x27, PREVIOUS_MESSAGE_STICK = 0x2a, NEXT_MESSAGE_STICK = 0x2b };
 	if (!m_bAllowStickInput)
 		return;
 
-	unsigned char inputStream = static_cast<unsigned char>(IStandard->base.pIF->pDynamicParams->inputstream);
+	TInputStreamId inputStream = static_cast<TInputStreamId>(IStandard->base.pIF->pDynamicParams->inputstream);
 
-	if (TGO::GetButton(PREVIOUS_MESSAGE_BUTTON, inputStream, true) || TGO::GetControl(PREVIOUS_MESSAGE_STICK, inputStream) < -0.25)
+	if (TGO::GetButton(TCommandId(PREVIOUS_MESSAGE_BUTTON), inputStream, true) || TGO::GetControl(TCommandId(PREVIOUS_MESSAGE_STICK), inputStream) < -0.25)
 		DecrementCurrentIndex();
-	else if (TGO::GetButton(NEXT_MESSAGE_BUTTON, inputStream, true) || TGO::GetControl(NEXT_MESSAGE_STICK, inputStream) > 0.25)
+	else if (TGO::GetButton(TCommandId(NEXT_MESSAGE_BUTTON), inputStream, true) || TGO::GetControl(TCommandId(NEXT_MESSAGE_STICK), inputStream) > 0.25)
 		IncrementCurrentIndex();
 }
 

@@ -382,3 +382,4 @@ void TWeaponComponentHighlight::TickFade(float elapsed) // FUNCTION: SHH 0x1045f
 // FUNCTION: SHH360 0x824b86f8 ??0TRndVisualHint_Tint@@QAA@MABUTRGBA@@0_N@Z
 // FUNCTION: SHH360 0x824b8888 ?GetRTTIName@TWeaponComponentHighlight@@SAPBDXZ
 // FUNCTION: SHH360 0x824b8ae0 ?GetRTTI@TWeaponComponentHighlight@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x824b8590 static ValidateName

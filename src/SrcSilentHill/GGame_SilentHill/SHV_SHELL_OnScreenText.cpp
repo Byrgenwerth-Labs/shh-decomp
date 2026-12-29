@@ -10,6 +10,10 @@
 #include "StdMem_Track.h"
 #include "StdAssert.h"
 #include "GO.h"
+#ifdef _XBOX
+static const COMMAND COMMAND_KICK = COMMAND(5);
+static const COMMAND COMMAND_JUMP = COMMAND(6);
+#endif
 #include "SHV_ISilentHillGuiManager.h"
 #include "SHV_ICharacterSilentHill.h"
 #include "CharacterInventory.h"
@@ -140,11 +144,13 @@ bool _UI::TUISubtitleScript::IsSubtitleActive() const // FUNCTION: SHH 0x10d9e5d
 	return m_pCurrentSubtitle != 0;
 }
 
-void _UI::TUISubtitleScript::CleanupLevelData() // FUNCTION: SHH 0x10d9e5f0 // STUB: SHH360 0x82ad57e8
+void _UI::TUISubtitleScript::CleanupLevelData() // FUNCTION: SHH 0x10d9e5f0 // FUNCTION: SHH360 0x82ad57e8
 {
 	ClearAndDelete(m_dSubtitleDataList);
+#ifndef _XBOX
 	if (m_pCurrentSubtitle)
 		EndSubtitle();
+#endif
 }
 
 void _UI::TUISubtitleScript::QueueSubtitle(localization::TText speakerTag, localization::TText dialogueTag, int mSoundHandle, float overrideTime) // FUNCTION: SHH 0x10d9e620 // STUB: SHH360 0x82ad6490
@@ -611,14 +617,18 @@ _UI::TUIController* _UI::TUIStrugglePromptScript::GetStrugglePromptAnimationList
 	return rtti_cast<TUIController>(GetSilentHillScriptInterface()->GetManager()->GetScreenList()->GetScreen(TIDStringLiteral("HUD"))->GetController(TIDStringLiteral("StrugglePromptAnimationList")));
 }
 
-_UI::TUIControllerTextureSwitcher* _UI::TUIStrugglePromptScript::GetTextureSwitcherByCommand(int eCommand) const // FUNCTION: SHH 0x10da0470 // STUB: SHH360 0x82ad3380
+_UI::TUIControllerTextureSwitcher* _UI::TUIStrugglePromptScript::GetTextureSwitcherByCommand(int eCommand) const // FUNCTION: SHH 0x10da0470 // FUNCTION: SHH360 0x82ad3380
 {
 	TUIController* pList = GetStrugglePromptAnimationListController();
 	if (pList)
 	{
 		TArray<TUIController*> dChildren;
 		pList->GetChildren(dChildren, false);
+#ifdef _XBOX
+		const char* pIconName = static_cast<ISilentHillControllerRemapManager*>(ISilentHillControllerRemapManager::GetSingleton())->GetIconFileNameFromCommand(eCommand, true);
+#else
 		const char* pIconName = static_cast<ISilentHillControllerRemapManager*>(ISilentHillControllerRemapManager::GetSingleton())->GetIconFileNameFromCommand((unsigned char)eCommand, true);
+#endif
 		if (!pIconName)
 			return 0;
 		for (int i = 0; i < dChildren.Length(); ++i)
@@ -1038,7 +1048,7 @@ void _UI::TUIInspectionScript::OnMapUnload() // FUNCTION: SHH 0x10da2670 // FUNC
 
 	static_cast<ISilentHillUIManager*>(ISilentHillUIManager::GetSingleton())->UntriggerInspectionMesh();
 	Deactivate();
-}void _UI::TUIInspectionScript::Tick(float elapsed) // FUNCTION: SHH 0x10da26a0 // STUB: SHH360 0x82ad75b8
+}void _UI::TUIInspectionScript::Tick(float elapsed) // FUNCTION: SHH 0x10da26a0 // FUNCTION: SHH360 0x82ad75b8
 {
 	if (!IsActive())
 		return;
@@ -1048,6 +1058,10 @@ void _UI::TUIInspectionScript::OnMapUnload() // FUNCTION: SHH 0x10da2670 // FUNC
 	if (m_timeUntilCanInteract >= 0.0)
 		m_timeUntilCanInteract -= elapsed;
 
+#ifdef _XBOX
+	if ((m_timeUntilCanInteract < 0.0 && TGO::GetButton(COMMAND_KICK, INPUT_STREAM(GetSilentHillScriptInterface()->GetPlayerInputStream()), true) == true) ||
+		(m_timeUntilCanInteract < 0.0 && TGO::GetButton(COMMAND_JUMP, INPUT_STREAM(GetSilentHillScriptInterface()->GetPlayerInputStream()), true) == true))
+#else
 	if (m_timeUntilCanInteract < 0.0 && m_pInspectItem->IsInspecting() && TGO::GetButton(0x22, GetSilentHillScriptInterface()->GetPlayerInputStream(), true) == true)
 	{
 		m_timeUntilCanInteract = 1.0f;
@@ -1059,6 +1073,7 @@ void _UI::TUIInspectionScript::OnMapUnload() // FUNCTION: SHH 0x10da2670 // FUNC
 		}
 	}
 	else if (m_timeUntilCanInteract < 0.0 && m_pInspectItem->IsInspecting() && TGO::GetButton(6, GetSilentHillScriptInterface()->GetPlayerInputStream(), true) == true)
+#endif
 	{
 		m_timeUntilCanInteract = 1.0f;
 		m_pInspectItem->PlayerInput_Action();
@@ -1081,8 +1096,12 @@ void _UI::TUIInspectionScript::OnMapUnload() // FUNCTION: SHH 0x10da2670 // FUNC
 		eState = eNewState;
 	}
 
+#ifdef _XBOX
+	Deactivate();
+#else
 	if (m_pInspectItem->IsDone())
 		Deactivate();
+#endif
 }
 
 
@@ -1090,7 +1109,7 @@ void _UI::TUIInspectionScript::OnMapUnload() // FUNCTION: SHH 0x10da2670 // FUNC
 
 
 
-void _UI::TUIInspectionScript::Activate(int entityID, bool bPauseGame) // FUNCTION: SHH 0x10da28d0 // STUB: SHH360 0x82ad4088
+void _UI::TUIInspectionScript::Activate(int entityID, bool bPauseGame) // FUNCTION: SHH 0x10da28d0 // FUNCTION: SHH360 0x82ad4088
 {
 	if (IsActive())
 		return;
@@ -1129,7 +1148,11 @@ void _UI::TUIInspectionScript::Activate(int entityID, bool bPauseGame) // FUNCTI
 	if (m_bGamePaused)
 		TGO::FreezeGame(true, false, true, false);
 	EnableHelpButtons();
+#ifdef _XBOX
+	static_cast<TCommandManager*>(TCommandManager::GetSingleton())->IgnoreCommandUntilRelease(INPUT_STREAM(GetSilentHillScriptInterface()->GetPlayerInputStream()), COMMAND_KICK, true);
+#else
 	static_cast<TCommandManager*>(TCommandManager::GetSingleton())->IgnoreCommandUntilRelease(GetSilentHillScriptInterface()->GetPlayerInputStream(), 0x22, true);
+#endif
 	GetSilentHillScriptInterface()->GetManager()->SetInputEnabled(false);
 }
 
@@ -1142,10 +1165,6 @@ void _UI::TUIInspectionScript::Deactivate() // FUNCTION: SHH 0x10da2d00 // FUNCT
 	{
 		TGO::FreezeGame(false, false, false, false);
 	}
-
-
-
-
 	DisableHelpButtons();
 	GetSilentHillScriptInterface()->GetManager()->SetInputEnabled(true);
 	GetSilentHillScriptInterface()->TextMessage_Remove(m_pickupTextTag);
@@ -1596,7 +1615,7 @@ void _UI::TUIHelpButtonScript::OnMapUnload() // FUNCTION: SHH 0x10da52f0 // FUNC
 {
 	Deactivate(4);
 }
-void _UI::TUIHelpButtonScript::Activate(TArray<TUIHelpButtonData>& dButtonList) // FUNCTION: SHH 0x10da5310 // STUB: SHH360 0x82ad4ef0
+void _UI::TUIHelpButtonScript::Activate(TArray<TUIHelpButtonData>& dButtonList) // FUNCTION: SHH 0x10da5310 // FUNCTION: SHH360 0x82ad4ef0
 {
 	for (int i = 0; i < dButtonList.Length(); ++i)
 	{
@@ -1605,7 +1624,11 @@ void _UI::TUIHelpButtonScript::Activate(TArray<TUIHelpButtonData>& dButtonList) 
 		if (pButtonText)
 			pButtonText->SetText(dButtonList[i].m_textTag);
 		if (pButtonIcon)
+#ifdef _XBOX
+			pButtonIcon->SetTexture(static_cast<ISilentHillControllerRemapManager*>(ISilentHillControllerRemapManager::GetSingleton())->GetIconFileNameFromCommand(dButtonList[i].m_eCommand, false));
+#else
 			pButtonIcon->SetTexture(static_cast<ISilentHillControllerRemapManager*>(ISilentHillControllerRemapManager::GetSingleton())->GetIconFileNameFromCommand((unsigned char)dButtonList[i].m_eCommand, false));
+#endif
 	}
 	TurnOnButtons(dButtonList.Length());
 }

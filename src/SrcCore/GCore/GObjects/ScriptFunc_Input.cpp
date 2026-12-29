@@ -197,9 +197,9 @@ const TVector& scripting::TScriptCharacter::grCtrlFacingDir2(float X, float Y, f
 }
 
 
-void scripting::TScriptCharacter::Command_FlushStream() // FUNCTION: SHH 0x105bd3b0 // STUB: SHH360 0x825a2388
+void scripting::TScriptCharacter::Command_FlushStream() // FUNCTION: SHH 0x105bd3b0 // FUNCTION: SHH360 0x825a2388
 {
-	static_cast<TCommandManager*>(TCommandManager::GetSingleton())->FlushStream(m_owner->inputId, true);
+	static_cast<TCommandManager*>(TCommandManager::GetSingleton())->FlushStream(TInputStreamId(m_owner->inputId), true);
 }
 
 
@@ -275,34 +275,34 @@ float scripting::TScriptCharacter::grFacingAngle(const TVector& facing) // FUNCT
 
 
 
-int scripting::TScriptCharacter::giCommand_On(unsigned int ulCommand, unsigned int ulBackTicks) // FUNCTION: SHH 0x105bd9a0 // STUB: SHH360 0x825a25f0
+int scripting::TScriptCharacter::giCommand_On(unsigned int ulCommand, unsigned int ulBackTicks) // FUNCTION: SHH 0x105bd9a0 // FUNCTION: SHH360 0x825a25f0
 {
 	if (m_owner->AI())
 		return m_owner->GetAI()->IsButton(ulCommand);
 	if (m_scriptData->lCommandLockCount != 0)
 		return 0;
-	return static_cast<TCommandManager*>(TCommandManager::GetSingleton())->CommandOn(m_owner->inputId, ulCommand, true, ulBackTicks);
+	return static_cast<TCommandManager*>(TCommandManager::GetSingleton())->CommandOn(TInputStreamId(m_owner->inputId), TCommandId(ulCommand), true, ulBackTicks);
 }
 
 
 
-void scripting::TScriptCharacter::Command_IgnoreUntilReleased(unsigned int Command) // FUNCTION: SHH 0x105bda30 // STUB: SHH360 0x825a2688
+void scripting::TScriptCharacter::Command_IgnoreUntilReleased(unsigned int Command) // FUNCTION: SHH 0x105bda30 // FUNCTION: SHH360 0x825a2688
 {
-	static_cast<TCommandManager*>(TCommandManager::GetSingleton())->IgnoreCommandUntilRelease(m_owner->inputId, Command, true);
+	static_cast<TCommandManager*>(TCommandManager::GetSingleton())->IgnoreCommandUntilRelease(TInputStreamId(m_owner->inputId), TCommandId(Command), true);
 }
 
-int scripting::TScriptCharacter::giCommand_OnUnfiltered(unsigned int ulCommand, unsigned int ulBackTicks) // FUNCTION: SHH 0x105bda60 // STUB: SHH360 0x825a26d8
+int scripting::TScriptCharacter::giCommand_OnUnfiltered(unsigned int ulCommand, unsigned int ulBackTicks) // FUNCTION: SHH 0x105bda60 // FUNCTION: SHH360 0x825a26d8
 {
 	if (m_owner->AI())
 		return m_owner->GetAI()->IsButton(ulCommand);
-	return static_cast<TCommandManager*>(TCommandManager::GetSingleton())->CommandOn(m_owner->inputId, ulCommand, true, ulBackTicks);
+	return static_cast<TCommandManager*>(TCommandManager::GetSingleton())->CommandOn(TInputStreamId(m_owner->inputId), TCommandId(ulCommand), true, ulBackTicks);
 }
 
 
 
-int scripting::TScriptCharacter::giCommand_Off(unsigned int ulCommand, unsigned int ulBackTicks) // FUNCTION: SHH 0x105bdad0 // STUB: SHH360 0x825a2750
+int scripting::TScriptCharacter::giCommand_Off(unsigned int ulCommand, unsigned int ulBackTicks) // FUNCTION: SHH 0x105bdad0 // FUNCTION: SHH360 0x825a2750
 {
-	return static_cast<TCommandManager*>(TCommandManager::GetSingleton())->CommandOff(m_owner->inputId, ulCommand, true, ulBackTicks);
+	return static_cast<TCommandManager*>(TCommandManager::GetSingleton())->CommandOff(TInputStreamId(m_owner->inputId), TCommandId(ulCommand), true, ulBackTicks);
 }
 
 
@@ -310,7 +310,7 @@ int scripting::TScriptCharacter::giCommand_Off(unsigned int ulCommand, unsigned 
 
 
 
-bool scripting::TScriptCharacter::gbCommand_IsHeld(int cmd, int heldTicks) // FUNCTION: SHH 0x105bdb00 // STUB: SHH360 0x825a2790
+bool scripting::TScriptCharacter::gbCommand_IsHeld(int cmd, int heldTicks) // FUNCTION: SHH 0x105bdb00 // FUNCTION: SHH360 0x825a2790
 {
 	for (int i = 0; i < heldTicks; ++i)
 	{
@@ -344,7 +344,7 @@ void scripting::TScriptCharacter::PressButton(int cmd) // FUNCTION: SHH 0x105bdb
 
 
 
-bool scripting::TScriptCharacter::gbCommand_WasOn(int cmd, int lBackTicks, int lLow, int lHigh) // FUNCTION: SHH 0x105bdc10 // STUB: SHH360 0x825a2928
+bool scripting::TScriptCharacter::gbCommand_WasOn(int cmd, int lBackTicks, int lLow, int lHigh) // FUNCTION: SHH 0x105bdc10 // FUNCTION: SHH360 0x825a2928
 {
 	ICharacter* pOwner = m_owner;
 	if (pOwner->IsInputDebugMode())
@@ -353,7 +353,7 @@ bool scripting::TScriptCharacter::gbCommand_WasOn(int cmd, int lBackTicks, int l
 		return pOwner->GetAI()->IsButton(cmd);
 	if (m_scriptData->lCommandLockCount != 0)
 		return false;
-	return static_cast<TCommandManager*>(TCommandManager::GetSingleton())->CommandWasOn(pOwner->inputId, cmd, true, lBackTicks);
+	return static_cast<TCommandManager*>(TCommandManager::GetSingleton())->CommandWasOn(TInputStreamId(pOwner->inputId), TCommandId(cmd), true, lBackTicks);
 }
 
 
@@ -364,14 +364,14 @@ bool scripting::TScriptCharacter::gbCommand_WasOn(int cmd, int lBackTicks, int l
 
 
 
-bool scripting::TScriptCharacter::gbCommand_WasOnUnfiltered(int cmd, int lBackTicks, int lLow, int lHigh) // FUNCTION: SHH 0x105bdca0 // STUB: SHH360 0x825a29c8
+bool scripting::TScriptCharacter::gbCommand_WasOnUnfiltered(int cmd, int lBackTicks, int lLow, int lHigh) // FUNCTION: SHH 0x105bdca0 // FUNCTION: SHH360 0x825a29c8
 {
 	ICharacter* pOwner = m_owner;
 	if (pOwner->IsInputDebugMode())
 		return false;
 	if (pOwner->AI())
 		return pOwner->GetAI()->IsButton(cmd);
-	return static_cast<TCommandManager*>(TCommandManager::GetSingleton())->CommandWasOn(pOwner->inputId, cmd, true, lBackTicks);
+	return static_cast<TCommandManager*>(TCommandManager::GetSingleton())->CommandWasOn(TInputStreamId(pOwner->inputId), TCommandId(cmd), true, lBackTicks);
 }
 
 
@@ -379,13 +379,13 @@ bool scripting::TScriptCharacter::gbCommand_WasOnUnfiltered(int cmd, int lBackTi
 
 
 
-int scripting::TScriptCharacter::giCommand_Taps(unsigned int ulCommand, unsigned int ulTapTicks, unsigned int ulTickBegin, unsigned int ulTickEnd) // FUNCTION: SHH 0x105bdd20 // STUB: SHH360 0x825a2a58
+int scripting::TScriptCharacter::giCommand_Taps(unsigned int ulCommand, unsigned int ulTapTicks, unsigned int ulTickBegin, unsigned int ulTickEnd) // FUNCTION: SHH 0x105bdd20 // FUNCTION: SHH360 0x825a2a58
 {
 
 	if (m_scriptData->lCommandLockCount != 0)
 		return 0;
 
-	return static_cast<TCommandManager*>(TCommandManager::GetSingleton())->CommandTaps(m_owner->inputId, ulCommand, ulTapTicks, ulTickBegin, ulTickEnd);
+	return static_cast<TCommandManager*>(TCommandManager::GetSingleton())->CommandTaps(TInputStreamId(m_owner->inputId), TCommandId(ulCommand), ulTapTicks, ulTickBegin, ulTickEnd);
 }
 
 
@@ -404,13 +404,13 @@ int scripting::TScriptCharacter::giCommand_Taps(unsigned int ulCommand, unsigned
 
 
 
-int scripting::TScriptCharacter::giCommand_Taps(int Command, int HoldTicks, int ReleaseTicks, int TickBegin, bool CountHeldButton, int FrameOffset) // FUNCTION: SHH 0x105bdd70 // STUB: SHH360 0x825a2ac0
+int scripting::TScriptCharacter::giCommand_Taps(int Command, int HoldTicks, int ReleaseTicks, int TickBegin, bool CountHeldButton, int FrameOffset) // FUNCTION: SHH 0x105bdd70 // FUNCTION: SHH360 0x825a2ac0
 {
 
 	if (m_scriptData->lCommandLockCount != 0)
 		return 0;
 
-	return static_cast<TCommandManager*>(TCommandManager::GetSingleton())->CommandTaps(m_owner->inputId, Command, HoldTicks, ReleaseTicks, TickBegin, CountHeldButton, FrameOffset);
+	return static_cast<TCommandManager*>(TCommandManager::GetSingleton())->CommandTaps(TInputStreamId(m_owner->inputId), TCommandId(Command), HoldTicks, ReleaseTicks, TickBegin, CountHeldButton, FrameOffset);
 }
 
 
@@ -430,45 +430,45 @@ int scripting::TScriptCharacter::giCommand_Taps(int Command, int HoldTicks, int 
 
 
 
-int scripting::TScriptCharacter::giStick_Taps(float Angle, float AngleSlop, int HoldTicks, int MaxHoldTicks, int ReleaseTicks, int TickBegin, bool CountHeldButton, int FrameOffset) // FUNCTION: SHH 0x105bddd0 // STUB: SHH360 0x825a2b38
+int scripting::TScriptCharacter::giStick_Taps(float Angle, float AngleSlop, int HoldTicks, int MaxHoldTicks, int ReleaseTicks, int TickBegin, bool CountHeldButton, int FrameOffset) // FUNCTION: SHH 0x105bddd0 // FUNCTION: SHH360 0x825a2b38
 {
 
 	if (m_scriptData->lCommandLockCount != 0)
 		return 0;
 
-	return static_cast<TCommandManager*>(TCommandManager::GetSingleton())->StickTaps(m_owner->inputId, Angle, AngleSlop, HoldTicks, MaxHoldTicks, ReleaseTicks, TickBegin, true, CountHeldButton, FrameOffset);
+	return static_cast<TCommandManager*>(TCommandManager::GetSingleton())->StickTaps(TInputStreamId(m_owner->inputId), Angle, AngleSlop, HoldTicks, MaxHoldTicks, ReleaseTicks, TickBegin, true, CountHeldButton, FrameOffset);
 }
 
 
-bool scripting::TScriptCharacter::giStick_Taps(int TapAmount, float Angle, float AngleSlop, int HoldTicks, int MaxHoldTicks, int ReleaseTicks, int BackTicks, bool CountHeldButtonAtBegin, bool CountHeldButtonAtEnd, int FrameOffset) // FUNCTION: SHH 0x105bde40 // STUB: SHH360 0x825a2be0
+bool scripting::TScriptCharacter::giStick_Taps(int TapAmount, float Angle, float AngleSlop, int HoldTicks, int MaxHoldTicks, int ReleaseTicks, int BackTicks, bool CountHeldButtonAtBegin, bool CountHeldButtonAtEnd, int FrameOffset) // FUNCTION: SHH 0x105bde40 // FUNCTION: SHH360 0x825a2be0
 {
 
 	if (m_scriptData->lCommandLockCount != 0)
 		return false;
 
-	return static_cast<TCommandManager*>(TCommandManager::GetSingleton())->StickTaps(m_owner->inputId, TapAmount, Angle, AngleSlop, HoldTicks, MaxHoldTicks, ReleaseTicks, BackTicks, CountHeldButtonAtBegin, CountHeldButtonAtEnd, FrameOffset);
+	return static_cast<TCommandManager*>(TCommandManager::GetSingleton())->StickTaps(TInputStreamId(m_owner->inputId), TapAmount, Angle, AngleSlop, HoldTicks, MaxHoldTicks, ReleaseTicks, BackTicks, CountHeldButtonAtBegin, CountHeldButtonAtEnd, FrameOffset);
 }
 
 
 
-bool scripting::TScriptCharacter::Command_FirstPressed(unsigned int Command) // FUNCTION: SHH 0x105bdeb0 // STUB: SHH360 0x825a2c90
+bool scripting::TScriptCharacter::Command_FirstPressed(unsigned int Command) // FUNCTION: SHH 0x105bdeb0 // FUNCTION: SHH360 0x825a2c90
 {
 
 	if (m_scriptData->lCommandLockCount != 0)
 		return false;
 
-	return static_cast<TCommandManager*>(TCommandManager::GetSingleton())->GetCommandStateDirect(m_owner->inputId, Command, true, 0).m_Info.m_FirstOn == 1;
+	return static_cast<TCommandManager*>(TCommandManager::GetSingleton())->GetCommandStateDirect(TInputStreamId(m_owner->inputId), TCommandId(Command), true, 0).m_Info.m_FirstOn == 1;
 }
 
 
 
-float scripting::TScriptCharacter::grCommand_Amount(unsigned int ulCommand, unsigned int ulBackTicks) // FUNCTION: SHH 0x105bdf10 // STUB: SHH360 0x825a2d08
+float scripting::TScriptCharacter::grCommand_Amount(unsigned int ulCommand, unsigned int ulBackTicks) // FUNCTION: SHH 0x105bdf10 // FUNCTION: SHH360 0x825a2d08
 {
 	if (m_scriptData->lCommandLockCount != 0)
 		return 0.0f;
 	if (m_owner->AI())
 		return static_cast<float>(m_owner->GetAI()->IsButton(ulCommand));
-	return static_cast<TCommandManager*>(TCommandManager::GetSingleton())->CommandAmount(m_owner->inputId, ulCommand, true, ulBackTicks);
+	return static_cast<TCommandManager*>(TCommandManager::GetSingleton())->CommandAmount(TInputStreamId(m_owner->inputId), TCommandId(ulCommand), true, ulBackTicks);
 }
 
 
@@ -913,7 +913,7 @@ float scripting::TScriptCharacter::grCtrl_Z(int backtick) // FUNCTION: SHH 0x105
 
 
 
-float scripting::TScriptCharacter::grCtrl_CameraX(int backtick) // FUNCTION: SHH 0x105bf6b0 // STUB: SHH360 0x825a2de0
+float scripting::TScriptCharacter::grCtrl_CameraX(int backtick) // FUNCTION: SHH 0x105bf6b0 // FUNCTION: SHH360 0x825a2de0
 {
 
 
@@ -924,15 +924,15 @@ float scripting::TScriptCharacter::grCtrl_CameraX(int backtick) // FUNCTION: SHH
 
 	TCommandManager* pCommandManager = static_cast<TCommandManager*>(TCommandManager::GetSingleton());
 
-	unsigned char InputStream = pCharacter->inputId;
+	TInputStreamId InputStream = TInputStreamId(pCharacter->inputId);
 
-	const TCommandState& CommandCamera = pCommandManager->GetCommandState(InputStream, 0x13, true, backtick); // command 0x13: the id is not named in the evidence
+	const TCommandState& CommandCamera = pCommandManager->GetCommandState(InputStream, TCommandId(0x13), true, backtick);
 
 	return CommandCamera.m_Info.m_value;
 }
 
 
-float scripting::TScriptCharacter::grCtrl_CameraZ(int backtick) // FUNCTION: SHH 0x105bf710 // STUB: SHH360 0x825a2e50
+float scripting::TScriptCharacter::grCtrl_CameraZ(int backtick) // FUNCTION: SHH 0x105bf710 // FUNCTION: SHH360 0x825a2e50
 {
 
 
@@ -943,9 +943,9 @@ float scripting::TScriptCharacter::grCtrl_CameraZ(int backtick) // FUNCTION: SHH
 
 	TCommandManager* pCommandManager = static_cast<TCommandManager*>(TCommandManager::GetSingleton());
 
-	unsigned char InputStream = pCharacter->inputId;
+	TInputStreamId InputStream = TInputStreamId(pCharacter->inputId);
 
-	const TCommandState& CommandCamera = pCommandManager->GetCommandState(InputStream, 0x14, true, backtick); // command 0x14: the id is not named in the evidence
+	const TCommandState& CommandCamera = pCommandManager->GetCommandState(InputStream, TCommandId(0x14), true, backtick);
 
 	return CommandCamera.m_Info.m_value;
 }
@@ -1112,17 +1112,17 @@ void scripting::TScriptCharacter::RumblePeriodic(unsigned int ulType, float rMag
 }
 
 
-void scripting::TScriptCharacter::SetRumbleDirect(float motor1, float motor2) // FUNCTION: SHH 0x105c0110 // STUB: SHH360 0x825a3150
+void scripting::TScriptCharacter::SetRumbleDirect(float motor1, float motor2) // FUNCTION: SHH 0x105c0110 // FUNCTION: SHH360 0x825a3150
 {
 	if (m_owner)
 	{
-		static_cast<TCommandManager*>(TCommandManager::GetSingleton())->SetRumbleDirect(m_owner->inputId, motor1, motor2);
+		static_cast<TCommandManager*>(TCommandManager::GetSingleton())->SetRumbleDirect(TInputStreamId(m_owner->inputId), motor1, motor2);
 	}
 }
 
-void scripting::TScriptCharacter::EatButtonInput(int buttonToEat) // FUNCTION: SHH 0x105c0150 // STUB: SHH360 0x825a31b0
+void scripting::TScriptCharacter::EatButtonInput(int buttonToEat) // FUNCTION: SHH 0x105c0150 // FUNCTION: SHH360 0x825a31b0
 {
-	static_cast<TCommandManager*>(TCommandManager::GetSingleton())->IgnoreCommandUntilRelease(m_owner->QueryInputStreamId(), buttonToEat, true);
+	static_cast<TCommandManager*>(TCommandManager::GetSingleton())->IgnoreCommandUntilRelease(TInputStreamId(m_owner->QueryInputStreamId()), TCommandId(buttonToEat), true);
 }
 
 

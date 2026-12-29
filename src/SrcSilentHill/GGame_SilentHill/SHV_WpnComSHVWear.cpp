@@ -148,3 +148,4 @@ void TWeaponComponentSHVWear::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTIO
 // FUNCTION: SHH360 0x82ba8a30 ?GetRTTIName@TWeaponComponentSHVWear@@SAPBDXZ
 // FUNCTION: SHH360 0x82ba8a50 ??1TWeaponComponentSHVWear@@UAA@XZ
 // FUNCTION: SHH360 0x82ba8af0 ?GetRTTI@TWeaponComponentSHVWear@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82ba88f8 static ValidateName

@@ -170,7 +170,7 @@ bool IBossBreakable::Init() // FUNCTION: SHH 0x10e236f0 // FUNCTION: SHH360 0x82
 
 
 
-void IBossBreakable::Tick(const TGTickParams& params) // FUNCTION: SHH 0x10e23e90 // STUB: SHH360 0x82b23088
+void IBossBreakable::Tick(const TGTickParams& params) // FUNCTION: SHH 0x10e23e90 // FUNCTION: SHH360 0x82b23088
 {
 	TScopeTimer scopeTimer(__FILE__, __LINE__, "IBossBreakableTick");
 

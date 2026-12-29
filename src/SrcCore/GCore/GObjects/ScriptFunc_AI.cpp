@@ -304,7 +304,7 @@ void scripting::TScriptCharacter::AI_OfferDialog(char* szType) // FUNCTION: SHH 
 	m_owner->PlayDialogLine(szType, 0, false, false, 0);
 }
 
-bool scripting::TScriptCharacter::AI_HasPartner(float fWithinRadius, int* pID) // FUNCTION: SHH 0x1059caa0 // STUB: SHH360 0x8258eeb8
+bool scripting::TScriptCharacter::AI_HasPartner(float fWithinRadius, int* pID) // FUNCTION: SHH 0x1059caa0 // FUNCTION: SHH360 0x8258eeb8
 {
 	const TArray<IPartnerManager*>& dManagers = IPartnerManager::s_dPartnerManagers;
 	for (unsigned int iMgr = 0; iMgr < dManagers.Length(); ++iMgr)
@@ -324,7 +324,11 @@ bool scripting::TScriptCharacter::AI_HasPartner(float fWithinRadius, int* pID) /
 				{
 					float fDistToPartnerSq = (pPartner->Mtx_GetPosition() - m_owner->Mtx_GetPosition()).LengthSquared();
 
+#ifdef _XBOX
+					if (fWithinRadius == FLT_MAX || fDistToPartnerSq < fWithinRadius * fWithinRadius)
+#else
 					if (fWithinRadius == FLT_MAX || fWithinRadius * fWithinRadius > fDistToPartnerSq)
+#endif
 					{
 						if (pID)
 							*pID = pPartner->GetID();
@@ -400,10 +404,6 @@ int scripting::TScriptCharacter::AI_GetCurrentActionID(int optionalID) // FUNCTI
 		return pGoal->GetCurrentAction()->m_eActionType;
 	return -1;
 }
-
-
-
-
 int scripting::TScriptCharacter::AI_GetCurrentGoalID(int optionalID) // FUNCTION: SHH 0x1059cea0 // FUNCTION: SHH360 0x8258c448
 {
 	ICharacter* pOwner = m_owner;

@@ -1593,3 +1593,4 @@ template void TArray<TDbgXmlPropertyReader::TDbgSpecialFXGroup>::Reset();
 // FUNCTION: SHH360 0x82742988 ??$UninitializedCopyOpt@PAUTDbgSpecialFXGroupList@TDbgXmlPropertyReader@@PAU12@@detail@opt@@YAXPAUTDbgSpecialFXGroupList@TDbgXmlPropertyReader@@00U?$IsPODTag@$0A@@01@@Z
 // FUNCTION: SHH360 0x82742bb0 ??$Move@PAUTDbgSpecialFXGroupList@TDbgXmlPropertyReader@@PAU12@@opt@@YAXPAUTDbgSpecialFXGroupList@TDbgXmlPropertyReader@@00@Z
 // FUNCTION: SHH360 0x82742e10 ?Shrink@?$TArray@UTDbgSpecialFXGroupList@TDbgXmlPropertyReader@@@@QAAXXZ
+// FUNCTION: SHH360 0x82738e08 static ValidateName
