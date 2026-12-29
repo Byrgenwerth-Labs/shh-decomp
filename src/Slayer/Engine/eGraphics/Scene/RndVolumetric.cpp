@@ -85,25 +85,25 @@ void TRndVolumetric::ConstructBoundingPrimitives() // FUNCTION: SHH 0x110fed90 /
 
 
 
-void TRndVolumetric::SynchronizeForMultiThreading() // FUNCTION: SHH 0x110fef00 // STUB: SHH360 0x82923cc0
+void TRndVolumetric::SynchronizeForMultiThreading() // FUNCTION: SHH 0x110fef00 // STUB: SHH360 0x82923cc0 // The two state flag loads in MergeFlags are reversed.
 {
+#ifdef _XBOX
+	const unsigned int addFlags = m_stateFlags[0].m_addFlags;
+	m_visualHints[1].SynchronizeForMultiThreading(m_visualHints[0]);
+
+	if (addFlags & 0x400000)
+	{
+		m_boundSphere[1] = m_boundSphere[0];
+		m_boundBox[1] = m_boundBox[0];
+
+		m_worldTransform[1] = m_worldTransform[0];
+	}
+
+	MergeFlags();
+	m_pIMMGeometry->SynchronizeForMultiThreading();
+	m_synchronizeListState = 0;
+#endif
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
@@ -210,11 +210,11 @@ void TRndVolumetric::ConstructIMMGeometry() // FUNCTION: SHH 0x110fef10 // STUB:
 
 
 
-void TRndVolumetric::Render() // FUNCTION: SHH 0x110ff1a0 // STUB: SHH360 0x82924270
+void TRndVolumetric::Render() // FUNCTION: SHH 0x110ff1a0 // FUNCTION: SHH360 0x82924270
 {
 	if (m_pIMMGeometry)
 	{
-		m_pIMMGeometry->SetWorldTransform(m_worldTransform[0], TVector::ZERO);
+		m_pIMMGeometry->SetWorldTransform(m_worldTransform[RndOutBufferIndex], TVector::ZERO);
 		static_cast<TRndRenderable*>(m_pIMMGeometry)->Render();
 	}
 	else
@@ -233,9 +233,9 @@ void TRndVolumetric::Render() // FUNCTION: SHH 0x110ff1a0 // STUB: SHH360 0x8292
 
 
 
-void TRndVolumetric::PrepareRender() // FUNCTION: SHH 0x110ff290 // STUB: SHH360 0x829239d0
+void TRndVolumetric::PrepareRender() // FUNCTION: SHH 0x110ff290 // FUNCTION: SHH360 0x829239d0
 {
-	TRndCameraState::SetWorldMtx(m_worldTransform);
+	TRndCameraState::SetWorldMtx(&m_worldTransform[RndOutBufferIndex]);
 }
 
 

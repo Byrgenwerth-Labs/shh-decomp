@@ -1038,16 +1038,16 @@ TFXInstance* TFXGroupInstance::GetInstance(int nIdx) // FUNCTION: SHH 0x10ff1e60
 
 
 }
-
-
-
-
-void TFXGroupInstance::SetProgrammableModulator(int nModIndex, float fValue) // FUNCTION: SHH 0x10ff1ea0 // STUB: SHH360 0x8282cda8
+void TFXGroupInstance::SetProgrammableModulator(int nModIndex, float fValue) // FUNCTION: SHH 0x10ff1ea0 // FUNCTION: SHH360 0x8282cda8
 {
+#ifdef _XBOX
 	ASSERTMSG(nModIndex < MOD_PROGRAM_COUNT, TString("TFXGroupInstance::SetProgrammableModulator(nModIndex = %d) is out of bounds!  Valid range is 0..%d", nModIndex, MOD_PROGRAM_COUNT));
+#else
+
+	ASSERTMSG(nModIndex < MOD_PROGRAM_COUNT, TString("TFXGroupInstance::SetProgrammableModulator(nModIndex = %d) is out of bounds!  Valid range is 0..%d", nModIndex, MOD_PROGRAM_COUNT));
+#endif
 	m_fProgramMod[nModIndex] = fValue;
 }
-
 void TFXGroupInstance::SetTemplateScale(TFXEventMapper* pEventMapper, float fValue) // FUNCTION: SHH 0x10ff1f90 // FUNCTION: SHH360 0x828304a8
 {
 	if (m_paGroup.IsPtrValid())
@@ -1354,7 +1354,7 @@ const TString TFXGroupInstance::toString() // FUNCTION: SHH 0x10ff25d0 // FUNCTI
 
 
 
-void TParticleGroupAssetTrack::Begin_ID(const TIDString& pName, const char* pGroup) // FUNCTION: SHH 0x10ff3ee0 // STUB: SHH360 0x8282ddd0
+void TParticleGroupAssetTrack::Begin_ID(const TIDString& pName, const char* pGroup) // FUNCTION: SHH 0x10ff3ee0 // FUNCTION: SHH360 0x8282ddd0
 {
 	if (s_done)
 		return;
@@ -1364,12 +1364,12 @@ void TParticleGroupAssetTrack::Begin_ID(const TIDString& pName, const char* pGro
 		Begin_RawGroup(pGroup);
 		return;
 	}
-
-
-
+#ifdef _XBOX
+	ASSERTMSG(!s_Processing, TString("You are in 'begin' tracking particle groups, and attempting to enter again!"));
+#else
 
 	ASSERTMSG(!s_Processing, TString("You are in 'begin' tracking particle groups, and attempting to enter again!"));
-
+#endif
 	s_pGroup = pGroup;
 	s_pID = pName;
 	s_nTemplate = 0;
@@ -1402,13 +1402,14 @@ void TParticleGroupAssetTrack::AddTemplate(const char* pName) // FUNCTION: SHH 0
 		++s_nTemplate;
 	}
 }
-
-
-void TParticleGroupAssetTrack::End() // FUNCTION: SHH 0x10ff42e0 // STUB: SHH360 0x82830b68
-{
-	if (s_done)
-		return;
+void TParticleGroupAssetTrack::End() { // FUNCTION: SHH 0x10ff42e0 // FUNCTION: SHH360 0x82830b68
+	if (s_done) return;
+#ifdef _XBOX
 	ASSERTMSG(s_Processing, TString("You are 'end' processing particle groups, but no matching begin!"));
+#else
+
+	ASSERTMSG(s_Processing, TString("You are 'end' processing particle groups, but no matching begin!"));
+#endif
 	TEntryGroup* pInsert = 0;
 	if (!s_pID.IsEmpty())
 	{
@@ -1444,7 +1445,6 @@ void TParticleGroupAssetTrack::End() // FUNCTION: SHH 0x10ff42e0 // STUB: SHH360
 	s_pID = TIDString();
 	s_Processing = false;
 }
-
 
 static int L_CompareEntry(TParticleGroupAssetTrack::TEntryGroup* const* p1, TParticleGroupAssetTrack::TEntryGroup* const* p2) // FUNCTION: SHH 0x10ff5230 static L_CompareEntry // FUNCTION: SHH360 0x8282d0a8 static L_CompareEntry
 {

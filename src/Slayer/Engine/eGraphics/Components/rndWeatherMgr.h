@@ -98,7 +98,7 @@ public:
 
 extern TRndWeatherManager* g_pRndWeatherMgr;
 
-inline float TRndWeatherManager::RandInRange(float min, float max) // FUNCTION: SHH 0x1117e250 // STUB: SHH360 0x8299ad80
+inline float TRndWeatherManager::RandInRange(float min, float max) // FUNCTION: SHH 0x1117e250 // FUNCTION: SHH360 0x8299ad80
 {
 	if (min == max)
 	{
@@ -110,20 +110,31 @@ inline float TRndWeatherManager::RandInRange(float min, float max) // FUNCTION: 
 		min = max;
 		max = temp;
 	}
+#ifdef _XBOX
+	return (rand() & RAND_MAX) * (1.0f / RAND_MAX) * (max - min) + min;
+#else
 	return (rand() & RAND_MAX) * double(1.0f / RAND_MAX) * (max - min) + min;
+#endif
 }
 
-inline TVector2 TRndWeatherManager::RandInUnitCircle() // FUNCTION: SHH 0x1118ba00 // STUB: SHH360 0x829a67e8
+inline TVector2 TRndWeatherManager::RandInUnitCircle() // FUNCTION: SHH 0x1118ba00 // FUNCTION: SHH360 0x829a67e8
 {
 	TVector2 ret;
 	for (;;)
 	{
+#ifdef _XBOX
+		const float verticalNoise = (rand() & RAND_MAX) * (2.0f / RAND_MAX) - 1.0f;
+		const float horizontalNoise = (rand() & RAND_MAX) * (2.0f / RAND_MAX) - 1.0f;
+		ret.x = horizontalNoise * 2.0f - 1.0f;
+		ret.y = verticalNoise * 2.0f - 1.0f;
+#else
 		const float verticalNoise = float(rand() & RAND_MAX) * double(2.0f / RAND_MAX) - 1.0;
 		{
 			const float x = float(float(rand() & RAND_MAX) * double(2.0f / RAND_MAX) - 1.0) * 2.0 - 1.0;
 			ret.x = x;
 		}
 		ret.y = verticalNoise * 2.0 - 1.0;
+#endif
 		if (ret.LengthSquared() <= 1.0)
 			return ret;
 	}

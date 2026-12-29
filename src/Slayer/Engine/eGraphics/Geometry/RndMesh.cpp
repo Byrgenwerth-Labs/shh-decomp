@@ -1133,33 +1133,33 @@ void TRndMeshStatic::SetReflectionPlane(TRndReflectionPlane* plane) // FUNCTION:
 
 
 
-void TRndMeshStatic::SynchronizeForMultiThreading() // FUNCTION: SHH 0x1104d810 // STUB: SHH360 0x8286a6d8
+void TRndMeshStatic::SynchronizeForMultiThreading() // FUNCTION: SHH 0x1104d810 // FUNCTION: SHH360 0x8286a6d8
 {
+#ifdef _XBOX
+	const unsigned int addFlags = m_stateFlags[0].m_addFlags;
+	TRndRenderable::SynchronizeForMultiThreading();
 
+	if (addFlags & 0x400000)
+	{
+		m_boundSphere[1] = m_boundSphere[0];
+		m_boundBox[1] = m_boundBox[0];
+	}
 
+	if (m_numGeometries)
+	{
+		unsigned int numGeometries = m_numGeometries - 1;
+		TRndGeometry* pGeometries = m_pGeometries;
+		__dcbt(0, pGeometries);
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+		while (numGeometries--)
+		{
+			__dcbt(0, pGeometries + 1);
+			pGeometries->SynchronizeForMultiThreading();
+			++pGeometries;
+		}
+		pGeometries->SynchronizeForMultiThreading();
+	}
+#endif
 
 
 
@@ -1362,12 +1362,12 @@ void TRndMeshDynamic::SetReflectionPlane(TRndReflectionPlane* plane) // FUNCTION
 }
 
 
-void TRndMeshDynamic::SynchronizeForMultiThreading() // FUNCTION: SHH 0x1104df20 // STUB: SHH360 0x8286a938
+void TRndMeshDynamic::SynchronizeForMultiThreading() // FUNCTION: SHH 0x1104df20 // FUNCTION: SHH360 0x8286a938
 {
-
+#ifdef _XBOX
+	TRndRenderable::SynchronizeForMultiThreading();
+#endif
 }
-
-
 
 
 
@@ -1456,74 +1456,74 @@ void TRndMeshRef::RemoveVisualHintFromMaterial(const TResource<TRndMaterial>& pM
 	m_visualHints[threadIdx].Remove(hintType);
 }
 
-
-
-
-
-
-
-
-
-
-
-void TRndMeshRef::SynchronizeForMultiThreading() // FUNCTION: SHH 0x1104e1d0 // STUB: SHH360 0x8286aab8
+void TRndMeshRef::SynchronizeForMultiThreading() // FUNCTION: SHH 0x1104e1d0 // FUNCTION: SHH360 0x8286aab8
 {
+#ifdef _XBOX
+	const unsigned int addFlags = m_stateFlags[0].m_addFlags;
+	TRndRenderable::SynchronizeForMultiThreading();
 
+	if (addFlags & 0x400000)
+	{
+		m_boundSphere[1] = m_boundSphere[0];
+		m_boundBox[1] = m_boundBox[0];
 
+		m_worldTransform[1] = m_worldTransform[0];
+	}
 
+	if (m_pPSDData)
+	{
+		const unsigned int numEntries = m_pPSDData->m_numDriverBoneEntries;
+		float* pSrcData = m_pPSDData->m_pDriverBoneAngles[0];
+		float* pDestData = m_pPSDData->m_pDriverBoneAngles[1];
 
+		for (int i = 0; i < numEntries; ++i)
+			pDestData[i] = pSrcData[i];
+	}
 
+	if (m_pBlendShapeData)
+	{
+		const unsigned int numEntries = m_pBlendShapeData->m_numBlendShapes;
+		float* pSrcData = m_pBlendShapeData->m_pBlendShapeWeights[0];
+		float* pDestData = m_pBlendShapeData->m_pBlendShapeWeights[1];
 
+		for (int i = 0; i < numEntries; ++i)
+			pDestData[i] = pSrcData[i];
+	}
 
+	if (m_pBoneData)
+	{
+		const unsigned int numEntries = m_pBoneData->m_numBones;
+		TMatrix4* pSrcData = m_pBoneData->m_pBoneMatrices[0];
+		TMatrix4* pDestData = m_pBoneData->m_pBoneMatrices[1];
 
+		for (int i = 0; i < numEntries; ++i)
+			pDestData[i] = pSrcData[i];
+	}
 
+	TRndGeometryRef* pGeometries = m_pGeometries;
+	unsigned int numGeometries = m_pTemplate->GetNumGeometries();
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+	while (numGeometries--)
+	{
+		pGeometries->SynchronizeForMultiThreading();
+		++pGeometries;
+	}
+#endif
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 // Compiler-generated in this object:

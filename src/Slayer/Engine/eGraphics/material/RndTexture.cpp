@@ -1,3 +1,4 @@
+// flags-x360: /GS-
 #include "RndSTImageBase.h"
 #include "../../../Standard/StdAssert.h"
 #include "../../../Standard/StdString.h"
@@ -38,7 +39,6 @@ TRndTexture::TRndTexture() // FUNCTION: SHH 0x110686b0 // FUNCTION: SHH360 0x828
 	m_pFileMemoryBlock = 0;
 	m_pName[0] = 0;
 
-
 }
 TRndTexture::~TRndTexture() // FUNCTION: SHH 0x110687b0 // FUNCTION: SHH360 0x8287f7b0
 {
@@ -63,8 +63,6 @@ void* TRndTexture::Resource_Load(TArchive& archive, int archiveLength, const TFi
 	if (bHasGroup) Mem_PopCategory("Textures");
 	return pTexture;
 }
-
-
 void TRndTexture::Resource_Unload(void* pData) // FUNCTION: SHH 0x110688c0 // FUNCTION: SHH360 0x8287f828
 {
 	if (pData)
@@ -72,7 +70,6 @@ void TRndTexture::Resource_Unload(void* pData) // FUNCTION: SHH 0x110688c0 // FU
 		delete static_cast<TRndTexture*>(pData);
 	}
 }
-
 const char* TRndTexture::Resource_Stat(void* pData, int bytes, int iter, char* output) // FUNCTION: SHH 0x11068900 // FUNCTION: SHH360 0x8287f848
 {
 	TRndTexture* pTexture = static_cast<TRndTexture*>(pData);
@@ -90,42 +87,45 @@ const char* TRndTexture::Resource_Stat(void* pData, int bytes, int iter, char* o
 	case 4:
 		TImageCompressionType compression = pTexture->GetCompressionType();
 		if (compression == ST_TEXTURECOMPRESSION_NONE)
-		{
 			StrCpy(output, "Uncompressed");
-		}
 		else
-		{
 			sprintf(output, "DXT%c", compression + '0');
-		}
 		return "Format";
 	}
 	return 0;
 }
-
-bool TRndTexture::LoadFromFileMemoryBlock(void* pFileMemoryBlock, unsigned int memBlockSize) // FUNCTION: SHH 0x11068a10 // STUB: SHH360 0x82880110
+bool TRndTexture::LoadFromFileMemoryBlock(void* pFileMemoryBlock, unsigned int memBlockSize) // FUNCTION: SHH 0x11068a10 // FUNCTION: SHH360 0x82880110
 {
+#ifdef _XBOX
+	ASSERT(pFileMemoryBlock != NULL);
+
+
+
+	m_pFileMemoryBlock = pFileMemoryBlock;
+	const TStdFileHandle* fileHandle = StdFile::MemoryFileOpen(ReadAccess, static_cast<const unsigned char*>(pFileMemoryBlock), memBlockSize);
+
+
+	if (StdFile::GetError(fileHandle) == 0)
+	{
 
 
 
 
+		TArchiveReadFile aArchive(fileHandle, false);
+		aArchive.SetRequiresEndianSwap(true);
 
+		bool success = LoadFromArchivePrivate(aArchive, true);
 
+		StdFile::MemoryFileClose(fileHandle);
+		return success;
+	}
 
-
-
-
-
-
-
-
-
-
-
-
+	return false;
+#else
 
 	ASSERTMSG(FALSE, "Platform currently unsupported!");
 	return false;
-
+#endif
 }
 
 
@@ -136,7 +136,7 @@ bool TRndTexture::LoadFromArchive(TArchiveReadFile& archive) // FUNCTION: SHH 0x
 
 
 
-bool TRndTexture::LoadFromArchivePrivate(TArchiveReadFile& archive, bool bReadingFromFileMemoryBlock) // FUNCTION: SHH 0x11068ad0 // STUB: SHH360 0x8287fbd8
+bool TRndTexture::LoadFromArchivePrivate(TArchiveReadFile& archive, bool bReadingFromFileMemoryBlock) // FUNCTION: SHH 0x11068ad0 // FUNCTION: SHH360 0x8287fbd8
 {
 	ASSERT((bReadingFromFileMemoryBlock == FALSE && m_pFileMemoryBlock == NULL) || (bReadingFromFileMemoryBlock == TRUE && m_pFileMemoryBlock != NULL));
 	TSYTImageHeader header;
@@ -235,6 +235,8 @@ bool TRndTexture::LoadFromArchivePrivate(TArchiveReadFile& archive, bool bReadin
 	m_platformSpecific.AllocHandles(m_numFrames);
 #ifdef _XBOX
 	bool success = m_platformSpecific.LoadFromArchive(archive, header, m_pFileMemoryBlock);
+	if (bReadingFromFileMemoryBlock)
+		m_flags |= RND_TEXTUREUSAGE_DATABLOCKEXTERNALLYALLOCATED;
 #else
 	bool success = m_platformSpecific.LoadFromArchive(archive, header);
 #endif
@@ -258,14 +260,12 @@ bool TRndTexture::LoadFromArchivePrivate(TArchiveReadFile& archive, bool bReadin
 
 
 
-
-
-
-
-
-
-
-bool TRndTexture::LoadFromFilename(const char* filename) // FUNCTION: SHH 0x11069230 // STUB: SHH360 0x828801c8
+#ifdef _XBOX
+static const char s_textureExtension[] = ".x2_syt";
+#else
+static const char s_textureExtension[] = ".syt";
+#endif
+bool TRndTexture::LoadFromFilename(const char* filename) // FUNCTION: SHH 0x11069230 // FUNCTION: SHH360 0x828801c8
 {
 	bool bSuccess = false;
 	enum { NAMEBUFFERLENGTH = 256 };
@@ -273,7 +273,7 @@ bool TRndTexture::LoadFromFilename(const char* filename) // FUNCTION: SHH 0x1106
 	texture_name[NAMEBUFFERLENGTH - 1] = 0;
 	StrNCpy(texture_name, filename, NAMEBUFFERLENGTH - 1);
 	ASSERT(StrLen( texture_name ) < ( NAMEBUFFERLENGTH - 3 ));
-	StrCat(texture_name, ".syt");
+	StrCat(texture_name, s_textureExtension);
 	TString returnedPath;
 	if (TRndDirectory::GetPathOfFilename(returnedPath, TString(texture_name)))
 	{
@@ -339,11 +339,11 @@ bool TRndTexture::LoadFromFilename(const char* filename) // FUNCTION: SHH 0x1106
 
 
 
-TResource<TRndTexture> TRndTexture::CreateFromAsset(const char* assetName) // FUNCTION: SHH 0x110695a0 // STUB: SHH360 0x82880390
+TResource<TRndTexture> TRndTexture::CreateFromAsset(const char* assetName) // FUNCTION: SHH 0x110695a0 // FUNCTION: SHH360 0x82880390
 {
 	TResource<TRndTexture> pNewTexture;
 	bool bSuccess = true;
-	TString fullTextureNameSYT = TString(assetName) + TString(const_cast<char*>(".syt"));
+	TString fullTextureNameSYT = TString(assetName) + TString(const_cast<char*>(s_textureExtension));
 	if (TResourceManager::s_bUseResourceManager)
 	{
 		IStandard->base.pIF->Res()->GetResource(pNewTexture, fullTextureNameSYT, RESOURCETYPE_TEXTURE);
@@ -358,7 +358,7 @@ TResource<TRndTexture> TRndTexture::CreateFromAsset(const char* assetName) // FU
 	if (!pNewTexture.IsPtrValid() || !bSuccess)
 	{
 		Warning(WARNING_MiscArt, TString("Missing texture: %s", assetName));
-		TString fullTextureNameSYT = TString("__missingTexture") + TString(const_cast<char*>(".syt"));
+		TString fullTextureNameSYT = TString("__missingTexture") + TString(const_cast<char*>(s_textureExtension));
 		if (TResourceManager::s_bUseResourceManager)
 		{
 			IStandard->base.pIF->Res()->BeginStreamGroup(-1);

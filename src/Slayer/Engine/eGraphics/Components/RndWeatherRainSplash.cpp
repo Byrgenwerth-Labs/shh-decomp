@@ -1,3 +1,8 @@
+// include-x360: c:\slayer\main
+#ifdef _XBOX
+#include <Slayer\Standard\StdHash.h>
+#endif
+
 #include "RndWeatherRainSplash.h"
 #include "rndWeatherMgr.h"
 #include "../Geometry/RndIMM.h"
@@ -15,11 +20,6 @@ static unsigned short s_FreeParticleIndices[MAX_SPLASH_PARTICLES];
 static TSplashParticle* s_SplashParticlePool[MAX_SPLASH_PARTICLES];
 static TSplashParticleSystem* s_pSplashParticleSystem;
 #include <math.h>
-
-
-
-
-
 
 
 
@@ -517,7 +517,7 @@ void TRndRainSplash::AddSplash(const TVector& pos) // FUNCTION: SHH 0x11186b90 /
 // FUNCTION: SHH 0x111875d0 ??Eiterator@?$THash@PAUTRndModel@@@@QAEAAU01@XZ // FUNCTION: SHH360 0x829a2b98
 // FUNCTION: SHH 0x111876a0 ??Eiterator@?$THash@PAUTRndModel@@@@QAE?AU01@H@Z // FUNCTION: SHH360 0x829a35e0
 // FUNCTION: SHH 0x11187710 ??1?$THash@PAUTRndModel@@@@QAE@XZ // FUNCTION: SHH360 0x829a4008
-// FUNCTION: SHH 0x11187760 ?SetDivisor@?$THash@PAUTRndModel@@@@QAEXI@Z // STUB: SHH360 0x829a2c70
+// FUNCTION: SHH 0x11187760 ?SetDivisor@?$THash@PAUTRndModel@@@@QAEXI@Z // FUNCTION: SHH360 0x829a2c70
 // FUNCTION: SHH 0x11187940 ?Insert@?$THash@PAUTRndModel@@@@QAE_NIPAUTRndModel@@@Z // FUNCTION: SHH360 0x829a3630
 // FUNCTION: SHH 0x111879d0 ?Contains@?$THash@PAUTRndModel@@@@QAE_NI@Z // FUNCTION: SHH360 0x829a4298
 // FUNCTION: SHH 0x11187a50 ??0iterator@?$THash@PAUTRndModel@@@@QAE@PBU1@@Z // FUNCTION: SHH360 0x829a3fc0

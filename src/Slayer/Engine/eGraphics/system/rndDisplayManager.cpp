@@ -24,7 +24,7 @@ TRndTexture* TRndDisplayManager::s_pQtrResBackbuffer;
 TRndTexture* TRndDisplayManager::m_pBackBufferRenderTarget;
 TRndTexture* TRndDisplayManager::m_pBlurredBackBufferBands[1];
 TRndThreadSafeMergeableFlags<unsigned int> TRndDisplayManager::m_currentDebugRenderMode;
-bool TRndDisplayManager::s_bRequestedBlurredBackBufferBands[1];
+bool TRndDisplayManager::s_bRequestedBlurredBackBufferBands[RND_THREAD_BUFFER_COUNT];
 bool TRndDisplayManager::s_bBlurredBandsDirty = true;
 bool TRndDisplayManager::s_bBlurredBandsInitialized;
 bool TRndDisplayManager::s_useLightmaps = true;
@@ -52,11 +52,7 @@ bool TRndDisplayManager::s_bIsRendering;
 float TRndDisplayManager::s_samplerMIPLODBias;
 unsigned short TRndDisplayManager::s_currentFrameCount;
 
-
-
-
-
-TRndDisplayManager::TRndDisplayManager() // FUNCTION: SHH 0x1114bfe0 // STUB: SHH360 0x8296a0f0
+TRndDisplayManager::TRndDisplayManager() // FUNCTION: SHH 0x1114bfe0 // FUNCTION: SHH360 0x8296a0f0
 {
 	m_ClearColor = TColor(0, 0, 0, 0);
 	m_pDefaultBackBuffer = 0;
@@ -71,8 +67,12 @@ TRndDisplayManager::TRndDisplayManager() // FUNCTION: SHH 0x1114bfe0 // STUB: SH
 	{
 		m_pBlurredBackBufferBands[band] = 0;
 	}
+#ifdef _XBOX
+	m_currentDebugRenderMode = 0;
+#else
 	m_currentDebugRenderMode.m_flags[0].m_sumFlags = 0;
-	for (unsigned int thread = 0; thread < 1; ++thread)
+#endif
+	for (unsigned int thread = 0; thread < RND_THREAD_BUFFER_COUNT; ++thread)
 	{
 		s_bRequestedBlurredBackBufferBands[thread] = false;
 	}
@@ -98,13 +98,7 @@ void TRndDisplayManager::InitDefaultCameras() // FUNCTION: SHH 0x1114c0e0 // FUN
 
 }
 
-
-
-
-
-
-
-void TRndDisplayManager::CreateDebugTextures() // FUNCTION: SHH 0x1114c130 // STUB: SHH360 0x8296a1c8
+void TRndDisplayManager::CreateDebugTextures() // FUNCTION: SHH 0x1114c130 // FUNCTION: SHH360 0x8296a1c8
 {
 	Mem_PushCategory("debug texture", MEMORYGROUP_RENDERER_SYSTEM);
 
@@ -116,15 +110,21 @@ void TRndDisplayManager::CreateDebugTextures() // FUNCTION: SHH 0x1114c130 // ST
 	m_pBlackTexture = TRndTexture::CreateFromAsset("black");
 	m_pWhiteTexture = TRndTexture::CreateFromAsset("white");
 	m_pWaterDebugTexture = TRndTexture::CreateFromAsset("waterdebug");
-
+#ifdef _XBOX
 	ASSERTMSG(m_pUpNormalMap.GetPtr(), TString("Could not locate 'up' normal map (not even missing texture)"));
 	ASSERTMSG(m_pBlackCubeMap.GetPtr(), TString("Could not locate 'black' cube map (not even missing texture)"));
 	ASSERTMSG(m_pBlackTexture.GetPtr(), TString("Could not locate 'black' texture (not even missing texture)"));
 	ASSERTMSG(m_pWhiteTexture.GetPtr(), TString("Could not locate 'white' texture (not even missing texture)"));
 	ASSERTMSG(m_pWaterDebugTexture.GetPtr(), TString("Could not locate 'waterdebug' texture (not even missing texture)"));
+#else
+	ASSERTMSG(m_pUpNormalMap.GetPtr(), TString("Could not locate 'up' normal map (not even missing texture)"));
+	ASSERTMSG(m_pBlackCubeMap.GetPtr(), TString("Could not locate 'black' cube map (not even missing texture)"));
+	ASSERTMSG(m_pBlackTexture.GetPtr(), TString("Could not locate 'black' texture (not even missing texture)"));
+	ASSERTMSG(m_pWhiteTexture.GetPtr(), TString("Could not locate 'white' texture (not even missing texture)"));
+	ASSERTMSG(m_pWaterDebugTexture.GetPtr(), TString("Could not locate 'waterdebug' texture (not even missing texture)"));
+#endif
 	Mem_PopCategory("debug texture");
 }
-
 void TRndDisplayManager::DeleteDebugTextures() // FUNCTION: SHH 0x1114c6e0 // FUNCTION: SHH360 0x8296bc00
 {
 	if (TResourceManager::s_bUseResourceManager)
@@ -204,7 +204,7 @@ void TRndDisplayManager::DeallocateTextures() // FUNCTION: SHH 0x1114c830 // FUN
 }
 
 
-void TRndDisplayManager::SynchronizeForMultithreading() // FUNCTION: SHH 0x1114c890 // STUB: SHH360 0x82969850
+void TRndDisplayManager::SynchronizeForMultithreading() // FUNCTION: SHH 0x1114c890 // FUNCTION: SHH360 0x82969850
 {
 	// The PC renderer uses one slot for the game and render thread.
 	s_bRequestedBlurredBackBufferBands[RENDER_THREAD_INDEX] = s_bRequestedBlurredBackBufferBands[GAME_THREAD_INDEX];
@@ -214,7 +214,7 @@ void TRndDisplayManager::SynchronizeForMultithreading() // FUNCTION: SHH 0x1114c
 }
 
 
-void TRndDisplayManager::CreateBlurredBackBufferBands() // FUNCTION: SHH 0x1114c8b0 // STUB: SHH360 0x82969870
+void TRndDisplayManager::CreateBlurredBackBufferBands() // FUNCTION: SHH 0x1114c8b0 // FUNCTION: SHH360 0x82969870
 {
 	unsigned int rtWidth = GetBackBufferRenderTarget()->Width();
 	unsigned int rtHeight = GetBackBufferRenderTarget()->Height();
@@ -228,35 +228,36 @@ void TRndDisplayManager::CreateBlurredBackBufferBands() // FUNCTION: SHH 0x1114c
 
 
 
-
-
-
+#ifdef _XBOX
+		ASSERT(m_pBlurredBackBufferBands[ band ] == NULL);
+#else
 
 
 
 
 		ASSERT(m_pBlurredBackBufferBands[ band ] == NULL);
+#endif
 		if (!m_pBlurredBackBufferBands[band])
 		{
-			unsigned int newWidth = rtWidth / (2 << band);
-			unsigned int newHeight = rtHeight / (2 << band);
+			unsigned int newWidth = rtWidth / (2 << band), newHeight = rtHeight / (2 << band);
 			m_pBlurredBackBufferBands[band] = new TRndTexture;
 			m_pBlurredBackBufferBands[band]->Allocate("BlurredBands", static_cast<unsigned short>(newWidth), static_cast<unsigned short>(newHeight), 0, ST_TEXTUREDIMENSION_2D, format, RND_TEXTUREUSAGE_RENDERTARGET | 1, 1);
 		}
 	}
 }
-
-
-
-
-
-
-
-void TRndDisplayManager::DeleteBlurredBackBufferBands() // FUNCTION: SHH 0x1114ca30 // STUB: SHH360 0x82969930
+void TRndDisplayManager::DeleteBlurredBackBufferBands() // FUNCTION: SHH 0x1114ca30 // FUNCTION: SHH360 0x82969930
 {
 	for (unsigned int band = 0; band < RND_MAX_BLURRED_BACKBUFFER_BANDS; ++band)
 	{
+#ifdef _XBOX
 		ASSERT(m_pBlurredBackBufferBands[ band ] != NULL);
+#else
+
+
+
+
+		ASSERT(m_pBlurredBackBufferBands[ band ] != NULL);
+#endif
 		if (m_pBlurredBackBufferBands[band])
 		{
 			m_pBlurredBackBufferBands[band]->Deallocate();
@@ -265,7 +266,6 @@ void TRndDisplayManager::DeleteBlurredBackBufferBands() // FUNCTION: SHH 0x1114c
 		}
 	}
 }
-
 
 
 
@@ -356,19 +356,19 @@ void TRndDisplayManager::RenderPoissonBands(TRndTexture* pInitialSamplingTexture
 
 
 
-void TRndDisplayManager::RenderBlurredBackBufferBands() // FUNCTION: SHH 0x1114cfd0 // STUB: SHH360 0x8296b4b0
+void TRndDisplayManager::RenderBlurredBackBufferBands() // FUNCTION: SHH 0x1114cfd0 // FUNCTION: SHH360 0x8296b4b0
 {
+#ifdef _XBOX
+	if (s_bBlurredBandsDirty && s_bRequestedBlurredBackBufferBands[RndThreadIndex()])
+#else
 	if (s_bBlurredBandsDirty && s_bRequestedBlurredBackBufferBands[0])
+#endif
 	{
 		RenderPoissonBands(m_pBackBufferRenderTarget, m_pBlurredBackBufferBands, 1);
 		s_bBlurredBandsInitialized = true;
 		s_bBlurredBandsDirty = false;
-		s_bRequestedBlurredBackBufferBands[0] = false;
+		s_bRequestedBlurredBackBufferBands[RENDER_THREAD_INDEX] = false;
 	}
-
-
-
-
 
 
 
@@ -649,18 +649,18 @@ bool TRndDisplayManager::SaveTGAToFile(unsigned char* pImage, unsigned int width
 
 
 
-
-
-
-
-
-
-
-
-
-
-bool TRndDisplayManager::CaptureScreen(const TFileName& fn) // FUNCTION: SHH 0x1114d5d0 // STUB: SHH360 0x82969eb0
+bool TRndDisplayManager::CaptureScreen(const TFileName& fn) // FUNCTION: SHH 0x1114d5d0 // FUNCTION: SHH360 0x82969eb0
 {
+#ifdef _XBOX
+	ASSERT(m_pDefaultBackBuffer);
+	ASSERT(m_pDefaultBackBuffer->PixelFormat()==RND_PIXELFORMAT_32BIT_INTEGER);
+#else
+
+
+
+
+
+
 
 
 
@@ -668,6 +668,7 @@ bool TRndDisplayManager::CaptureScreen(const TFileName& fn) // FUNCTION: SHH 0x1
 
 	ASSERT(m_pDefaultBackBuffer);
 	ASSERT(m_pDefaultBackBuffer->PixelFormat()==RND_PIXELFORMAT_32BIT_INTEGER);
+#endif
 	unsigned int w = m_pDefaultBackBuffer->Width();
 	unsigned int h = m_pDefaultBackBuffer->Height();
 	unsigned int DataSize = w * h * sizeof(unsigned int);
@@ -677,7 +678,6 @@ bool TRndDisplayManager::CaptureScreen(const TFileName& fn) // FUNCTION: SHH 0x1
 	delete[] pData;
 	return result;
 }
-
 
 
 

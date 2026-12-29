@@ -341,16 +341,17 @@ struct TRndBlendShapeData
 	unsigned int m_numBlendShapes;
 	char** m_pBlendShapeNames;
 private: friend struct TRndModel; friend struct TRndDynamicRenderable;
+#ifdef _XBOX
+	friend struct TRndMeshRef;
+#endif
 	float* m_pBlendShapeWeights[RND_THREAD_BUFFER_COUNT]; // The PC renderer has one render thread.
 public: float* GetBlendShapeWeights() const { return m_pBlendShapeWeights[RndThreadIndex()]; } };
 struct TRndPSDData;
-
 struct TRndDynamicRenderable : public TRndStaticRenderable
 {
 protected:
 	TBoundSphere m_templateBoundSphere;
 	void SetTemplateBoundSphere(const TBoundSphere& bound) { m_templateBoundSphere = bound; } // FUNCTION: SHH360 0x82866870 ?SetTemplateBoundSphere@TRndDynamicRenderable@@IAAXABUTBoundSphere@@@Z
-
 public:
 	TRndBoneData* m_pBoneData;
 	TRndBlendShapeData* m_pBlendShapeData;
@@ -364,7 +365,6 @@ public:
 	RND_FORCEINLINE TMatrix4& GetWorldTransform() { return m_worldTransform[RndThreadIndex()]; }
 	const TMatrix4& GetWorldTransform() const { return m_worldTransform[RndThreadIndex()]; } TRndVisualHintP_AddLight* GetRadianceHint(); const TBoundSphere& GetTemplateBoundSphere() const { return m_templateBoundSphere; } TMatrix4* GetBoneMatrices() const; float* GetBlendShapeWeights();
 };
-
 // State flags 0x8, 0x10 and 0x1000000 are set for every dynamic renderable; their names are not recorded.
 
 inline TRndDynamicRenderable::TRndDynamicRenderable() // FUNCTION: SHH 0x10fe9180 // FUNCTION: SHH360 0x828287b0
@@ -553,17 +553,17 @@ RND_FORCEINLINE void TRndRenderable::CopyFlags(const TRndRenderable* pTemplate) 
 	m_stateFlags.m_flags[RndThreadIndex()] = pTemplate->m_stateFlags & ~0x3;
 	m_sortFlags.m_flags[RndThreadIndex()] = pTemplate->m_sortFlags & 0xffff;
 }
-RND_FORCEINLINE void TRndRenderable::CopyAndMergeFlags(const TRndRenderable* pTemplate) // FUNCTION: SHH 0x11059530 // STUB: SHH360 0x8286cc60
+RND_FORCEINLINE void TRndRenderable::CopyAndMergeFlags(const TRndRenderable* pTemplate) // FUNCTION: SHH 0x11059530 // FUNCTION: SHH360 0x8286cc60
 {
 	for (int i = 0; i < RND_THREAD_BUFFER_COUNT; ++i)
 	{
 		m_stateFlags.m_flags[i].m_sumFlags |= (pTemplate->m_stateFlags.m_flags[i].m_sumFlags & ~0x3);
 		m_sortFlags.m_flags[i].m_sumFlags |= pTemplate->m_sortFlags.m_flags[i].m_sumFlags;
 #ifdef _XBOX
-		m_stateFlags[i].m_addFlags |= (pTemplate->m_stateFlags.m_flags[i].m_addFlags & ~0x3);
-		m_stateFlags[i].m_deleteFlags |= (pTemplate->m_stateFlags.m_flags[i].m_deleteFlags & ~0x3);
-		m_sortFlags[i].m_addFlags |= pTemplate->m_sortFlags.m_flags[i].m_addFlags;
-		m_sortFlags[i].m_deleteFlags |= pTemplate->m_sortFlags.m_flags[i].m_deleteFlags;
+		m_stateFlags.m_flags[i].m_addFlags |= (pTemplate->m_stateFlags.m_flags[i].m_addFlags & ~0x3);
+		m_stateFlags.m_flags[i].m_deleteFlags |= (pTemplate->m_stateFlags.m_flags[i].m_deleteFlags & ~0x3);
+		m_sortFlags.m_flags[i].m_addFlags |= pTemplate->m_sortFlags.m_flags[i].m_addFlags;
+		m_sortFlags.m_flags[i].m_deleteFlags |= pTemplate->m_sortFlags.m_flags[i].m_deleteFlags;
 #endif
 	}
 }

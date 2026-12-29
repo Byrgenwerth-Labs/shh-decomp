@@ -635,16 +635,16 @@ TResource<TRndModel> TParticleSynthSlayerInterface::AllocMeshModelInst(const TSt
 
 
 
-
-
-
-
-void TParticleSynthSlayerInterface::FreeMeshModelInst(TResource<TRndModel>& pRndModel) // FUNCTION: SHH 0x10fe78e0 // STUB: SHH360 0x8282a430
+void TParticleSynthSlayerInterface::FreeMeshModelInst(TResource<TRndModel>& pRndModel) // FUNCTION: SHH 0x10fe78e0 // FUNCTION: SHH360 0x8282a430
 {
+#ifdef _XBOX
+	ASSERTMSG(pRndModel.IsPtrValid(), TString("Invalid pRndModel."));
+#else
+
 
 
 	ASSERTMSG(pRndModel.IsPtrValid(), TString("Invalid pRndModel."));
-
+#endif
 	TResource_Base* pTemplate = pRndModel->m_pTemplate.m_pResBase;
 
 	pRndModel.Free(false);
@@ -670,42 +670,42 @@ bool TParticleSynthSlayerInterface::GetMeshVector(TResource<TRndModel>& pRndMode
 
 
 
-
-
-
-
-int TParticleSynthSlayerInterface::QueryMeshCount(TResource<TRndModel>& pRndModel) const // FUNCTION: SHH 0x10fe7a20 // The resource assertion and inline model accessor frame still differ. // STUB: SHH360 0x82827938
+int TParticleSynthSlayerInterface::QueryMeshCount(TResource<TRndModel>& pRndModel) const // FUNCTION: SHH 0x10fe7a20 // FUNCTION: SHH360 0x82827938
 {
+#ifdef _XBOX
+	ASSERTMSG(pRndModel.IsPtrValid(), TString("Invalid pRndModel."));
+#else
+
 
 
 	ASSERTMSG(pRndModel.IsPtrValid(), TString("Invalid pRndModel."));
-
+#endif
 	return pRndModel->GetNumMeshes();
 }
 
-
-
-
-
-const char* TParticleSynthSlayerInterface::QueryMeshName(TResource<TRndModel>& pRndModel, int idx) const // FUNCTION: SHH 0x10fe7b30 // STUB: SHH360 0x82827a08
+const char* TParticleSynthSlayerInterface::QueryMeshName(TResource<TRndModel>& pRndModel, int idx) const // FUNCTION: SHH 0x10fe7b30 // FUNCTION: SHH360 0x82827a08
 {
+#ifdef _XBOX
+	ASSERTMSG(pRndModel.IsPtrValid(), TString("Invalid pRndModel."));
+#else
+
 
 
 	ASSERTMSG(pRndModel.IsPtrValid(), TString("Invalid pRndModel."));
-
+#endif
 	return pRndModel->GetMesh(static_cast<unsigned short>(idx))->GetName();
 }
 
-
-
-
-
-int TParticleSynthSlayerInterface::QueryBlendShapeCount(TResource<TRndModel>& pRndModel) const // FUNCTION: SHH 0x10fe7c50 // STUB: SHH360 0x82827bc0
+int TParticleSynthSlayerInterface::QueryBlendShapeCount(TResource<TRndModel>& pRndModel) const // FUNCTION: SHH 0x10fe7c50 // FUNCTION: SHH360 0x82827bc0
 {
+#ifdef _XBOX
+	ASSERTMSG(pRndModel.IsPtrValid(), TString("Invalid pRndModel."));
+#else
+
 
 
 	ASSERTMSG(pRndModel.IsPtrValid(), TString("Invalid pRndModel."));
-
+#endif
 	const TRndBlendShapeData* pBlendShapeData = pRndModel->GetBlendShapeData();
 	if (pBlendShapeData)
 		return pBlendShapeData->m_numBlendShapes;

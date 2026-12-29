@@ -1,3 +1,8 @@
+// include-x360: c:\slayer\main
+// flags-x360: /GS-
+#ifdef _XBOX
+#include <Slayer\Standard\StdHash.h>
+#endif
 #include "RndShaderPak.h"
 #include "../platform_specific/dx9/RndShaderLib_DX9.h"
 #include "../../../StdOS/PC/pcStdFile.h"
@@ -33,29 +38,25 @@ TArray<TRndVShader*> TRndShaderPak::m_vertexShaders;
 	TTimerManager::PopGroup(TIMERCAT_DEBUG)
 #include "../../../StdGlobal/StdGlobalParams.h"
 const char* const s_shaderPakFile = "SHADERS.PAK";
+const char* const s_shaderPakFileLOW = "SHADERSL.PAK";
 int CompareRefList(const TRefFile** ppFile1, const TRefFile** ppFile2) // FUNCTION: SHH 0x11155070 // FUNCTION: SHH360 0x829716e8
 {
 	bool greaterOrEqual = TString((*ppFile1)->name) >= TString((*ppFile2)->name);
 	if (greaterOrEqual) return 1;
 	return -1;
 }
-
-
 void TRndShaderPak::GetFileList(TString folder, TString extension, TFileRefList& files) // FUNCTION: SHH 0x11155110 // FUNCTION: SHH360 0x82971768
 {
 	TString extensionMask = folder + "/*" + extension;
 	Dir_Find(files, extensionMask, true, false, false);
 }
-
-
-void TRndShaderPak::Load(const char* pakPath) // FUNCTION: SHH 0x111551f0 // STUB: SHH360 0x82973420
+void TRndShaderPak::Load(const char* pakPath) // FUNCTION: SHH 0x111551f0 // FUNCTION: SHH360 0x82973420
 {
 	if (m_initialized)
 		return;
 
 	if (!Open(pakPath))
 		return;
-
 	m_allocatedCount = m_entryNames.Length();
 	m_fileNames = new char*[m_allocatedCount];
 	m_functionNames = new char*[m_allocatedCount];
@@ -69,18 +70,17 @@ void TRndShaderPak::Load(const char* pakPath) // FUNCTION: SHH 0x111551f0 // STU
 	for (int fileIndex = 0; fileIndex < m_allocatedCount; ++fileIndex)
 	{
 		filename = m_entryNames[fileIndex];
+#ifndef _XBOX
 		filename.ToUpper();
-
+#endif
 		if (!m_entries.Find(entry, static_cast<unsigned int>(TIDString(*filename).ToUlong())))
 			continue;
-
 		if (entry.type == RND_SHADERBIN)
 			continue;
 		else if (entry.type == RND_PIXELSHADER)
 			split = filename.InStr("PS_");
 		else if (entry.type == RND_VERTEXSHADER)
 			split = filename.InStr("VS_");
-
 		if (split < 0)
 			continue;
 
@@ -97,18 +97,19 @@ void TRndShaderPak::Load(const char* pakPath) // FUNCTION: SHH 0x111551f0 // STU
 		else if (entry.type == RND_VERTEXSHADER)
 			m_vertexShaders.Add(TRndShaderLib::GetVShaderByName(m_fileNames[fileIndex], m_functionNames[fileIndex]));
 
-
-
-
-
-
+#ifdef _XBOX
 		MEM_VERIFY("TRndShaderPak::Load");
+#endif
+
+
+#ifndef _XBOX
+		MEM_VERIFY("TRndShaderPak::Load");
+#endif
 	}
 	Close();
 	m_initialized = true;
 }
-const char* const s_shaderPakFileLOW = "SHADERSL.PAK";
-bool TRndShaderPak::Open(const char* pakPath) // FUNCTION: SHH 0x11155700 // STUB: SHH360 0x829731c8
+bool TRndShaderPak::Open(const char* pakPath) // FUNCTION: SHH 0x11155700 // STUB: SHH360 0x829731c8 // The compiler folds the shader pack name instead of loading the pointer.
 {
 	if (!m_divisorSet)
 	{
@@ -116,19 +117,20 @@ bool TRndShaderPak::Open(const char* pakPath) // FUNCTION: SHH 0x11155700 // STU
 		m_entries.SetDivisor(ENTRY_HASH_DIVISOR);
 		m_divisorSet = true;
 	}
-
+#ifdef _XBOX
+	TString pak(s_shaderPakFile);
+#else
 	TString pak;
 	bool bLowQualityShaders = false;
 	if (IStandard && IStandard->base.pIF && IStandard->base.pIF->pDynamicParams)
 		bLowQualityShaders = IStandard->base.pIF->pDynamicParams->LowQualityShaders;
-#ifndef _XBOX
 	if (IStandard->base.pIF->pStaticParams->relaunch)
 		bLowQualityShaders = IStandard->base.pIF->pStaticParams->reloadLowQualityShaders;
-#endif
 	if (bLowQualityShaders)
 		pak = TString("Pak\\PC\\%s", s_shaderPakFileLOW).GetBufPtr();
 	else
 		pak = TString("Pak\\PC\\%s", s_shaderPakFile).GetBufPtr();
+#endif
 	m_pakHandle = StdFile::Open(ReadAccess, *pak, false);
 	if (StdFile::GetError(m_pakHandle))
 	{
@@ -146,7 +148,9 @@ bool TRndShaderPak::Open(const char* pakPath) // FUNCTION: SHH 0x11155700 // STU
 	for (int i = 0; i < header.numFiles; ++i)
 	{
 		archive.Serialize(entry.fileName, sizeof(entry.fileName));
+#ifndef _XBOX
 		_strupr(entry.fileName);
+#endif
 		archive << entry.filePos;
 		archive << entry.fileSize;
 		archive << entry.type;
@@ -156,15 +160,12 @@ bool TRndShaderPak::Open(const char* pakPath) // FUNCTION: SHH 0x11155700 // STU
 	}
 	return true;
 }
-
-void TRndShaderPak::ReadEntry(const char* filename, char* buffer) // FUNCTION: SHH 0x11155b80 // STUB: SHH360 0x82973028
+void TRndShaderPak::ReadEntry(const char* filename, char* buffer) // FUNCTION: SHH 0x11155b80 // FUNCTION: SHH360 0x82973028
 {
 	StrCpy(szConvertBuffer, filename);
+#ifndef _XBOX
 	_strupr(szConvertBuffer);
-
-
-
-
+#endif
 	TIDString hashedEntry(szConvertBuffer);
 	TPakFileEntry entry;
 	if (!m_entries.Find(entry, hashedEntry.ToUlong()))
@@ -172,31 +173,30 @@ void TRndShaderPak::ReadEntry(const char* filename, char* buffer) // FUNCTION: S
 	unsigned int curPos = StdFile::Pos(m_pakHandle);
 	unsigned int length = StdFile::Length(m_pakHandle);
 	int seekDist = entry.filePos - curPos;
-
 	StdFile::Seek(m_pakHandle, SeekPosStart, entry.filePos);
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+#ifdef _XBOX
 	ASSERTMSG(entry.fileSize > 0, "Trying to load a missing resource!");
+#endif
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+#ifndef _XBOX
+	ASSERTMSG(entry.fileSize > 0, "Trying to load a missing resource!");
+#endif
 	StdFile::SetFileCompressionType(m_pakHandle, COMP_NONE);
 	if (entry.fileSize > 0)
 		StdFile::Serialize(m_pakHandle, entry.fileSize, buffer);
-
 
 
 
@@ -443,14 +443,14 @@ void TRndShaderPak::WriteShaderPak(const char* sourcePath, const char* pakPath, 
 
 
 
-unsigned int TRndShaderPak::GetEntrySize(const char* filename) // FUNCTION: SHH 0x11156f40 // STUB: SHH360 0x82973120
+unsigned int TRndShaderPak::GetEntrySize(const char* filename) // FUNCTION: SHH 0x11156f40 // FUNCTION: SHH360 0x82973120
 {
 	if (!filename)
 		return 0;
-
 	StrCpy(szConvertBuffer, filename);
+#ifndef _XBOX
 	_strupr(szConvertBuffer);
-
+#endif
 	TIDString id(szConvertBuffer);
 	TPakFileEntry entry;
 
@@ -497,7 +497,7 @@ unsigned int TRndShaderPak::GetEntrySize(const char* filename) // FUNCTION: SHH 
 // FUNCTION: SHH 0x11159e40 ??_G?$TArray@PAUTRndVShader@@@@UAEPAXI@Z // FUNCTION: SHH360 0x829725a0
 
 // Out-of-line instances owned by this object.
-// FUNCTION: SHH 0x11157830 ?SetDivisor@?$THash@UTPakFileEntry@TRndShaderPak@@@@QAEXI@Z // STUB: SHH360 0x82971830
+// FUNCTION: SHH 0x11157830 ?SetDivisor@?$THash@UTPakFileEntry@TRndShaderPak@@@@QAEXI@Z // FUNCTION: SHH360 0x82971830
 // FUNCTION: SHH 0x11157a10 ?Insert@?$THash@UTPakFileEntry@TRndShaderPak@@@@QAE_NIUTPakFileEntry@TRndShaderPak@@@Z // FUNCTION: SHH360 0x82971e98
 // FUNCTION: SHH 0x11157ab0 ?Find@?$THash@UTPakFileEntry@TRndShaderPak@@@@QAE_NAAUTPakFileEntry@TRndShaderPak@@I@Z // FUNCTION: SHH360 0x82972dd0
 // FUNCTION: SHH 0x11157b50 ?Clear@?$THash@UTPakFileEntry@TRndShaderPak@@@@QAEXXZ // FUNCTION: SHH360 0x82971f68

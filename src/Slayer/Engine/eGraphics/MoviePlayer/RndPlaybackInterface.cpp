@@ -1,3 +1,7 @@
+// include-x360: c:\slayer\main
+#ifdef _XBOX
+#include <Slayer\Standard\StdHash.h>
+#endif
 #include "RndMoviePlayer.h"
 #include "../Geometry/RndIMM.h"
 #include "../material/RndMaterial_MoviePlayback.h"
@@ -9,10 +13,6 @@
 #include "StdTrivialMemoryPool.h"
 #include "StdDynArray.hpp"
 #include "RndMovieFile.h"
-
-
-
-
 
 
 
@@ -470,7 +470,7 @@ void TRndPlaybackInterface::RenderIntoBackBuffer() // FUNCTION: SHH 0x1117b6f0 /
 // FUNCTION: SHH 0x1117b7b0 ??Eiterator@?$THash@PAUTRndPlaybackInterface@@@@QAEAAU01@XZ // FUNCTION: SHH360 0x82998150
 // FUNCTION: SHH 0x1117b880 ??Eiterator@?$THash@PAUTRndPlaybackInterface@@@@QAE?AU01@H@Z // FUNCTION: SHH360 0x82998b38
 // FUNCTION: SHH 0x1117b8f0 ??$pool_new@UTRndMovieFile@@@@YAPAUTRndMovieFile@@XZ // FUNCTION: SHH360 0x82998278
-// FUNCTION: SHH 0x1117b990 ?SetDivisor@?$THash@PAUTRndPlaybackInterface@@@@QAEXI@Z // STUB: SHH360 0x82998308
+// FUNCTION: SHH 0x1117b990 ?SetDivisor@?$THash@PAUTRndPlaybackInterface@@@@QAEXI@Z // FUNCTION: SHH360 0x82998308
 // FUNCTION: SHH 0x1117bb70 ?Insert@?$THash@PAUTRndPlaybackInterface@@@@QAE_NIPAUTRndPlaybackInterface@@@Z // FUNCTION: SHH360 0x82998b88
 // FUNCTION: SHH 0x1117bc00 ?Contains@?$THash@PAUTRndPlaybackInterface@@@@QAE_NI@Z // FUNCTION: SHH360 0x8299a268
 // FUNCTION: SHH 0x1117bc80 ??0iterator@?$THash@PAUTRndPlaybackInterface@@@@QAE@PBU1@@Z // FUNCTION: SHH360 0x82999a68

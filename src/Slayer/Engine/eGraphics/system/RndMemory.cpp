@@ -141,7 +141,7 @@ inline void TRndMemoryData::OnMapUnload() // FUNCTION: SHH 0x11152c60 // FUNCTIO
 
 
 
-inline unsigned int TRndMemoryData::_Alloc(unsigned int size, eRndStackAlignment alignment, unsigned int pushHdrSize, unsigned int pushHdrMask) // FUNCTION: SHH 0x11152f50 // FUNCTION: SHH360 0x8296e9d8
+RND_FORCEINLINE unsigned int TRndMemoryData::_Alloc(unsigned int size, eRndStackAlignment alignment, unsigned int pushHdrSize, unsigned int pushHdrMask) // FUNCTION: SHH 0x11152f50 // FUNCTION: SHH360 0x8296e9d8
 {
 	unsigned int curAddr = m_pCurrentBank->m_currDataAddress;
 	unsigned int alignedAddr = (curAddr + alignment) & ~alignment;
@@ -215,7 +215,7 @@ inline unsigned int TRndMemoryData::_Alloc(unsigned int size, eRndStackAlignment
 
 
 
-inline void* TRndMemoryData::Alloc(unsigned int size, eRndStackAlignment alignment) // FUNCTION: SHH 0x111532d0 // STUB: SHH360 0x8296eba8
+RND_FORCEINLINE void* TRndMemoryData::Alloc(unsigned int size, eRndStackAlignment alignment) // FUNCTION: SHH 0x111532d0 // FUNCTION: SHH360 0x8296eba8
 {
 	m_pushDepth = 0;
 	unsigned int address = _Alloc(size, alignment, 0, 0);
@@ -229,7 +229,7 @@ inline void* TRndMemoryData::Alloc(unsigned int size, eRndStackAlignment alignme
 
 
 
-inline void* TRndMemoryData::Push(unsigned int size, eRndStackAlignment alignment) // FUNCTION: SHH 0x11153340 // STUB: SHH360 0x8296ed78
+RND_FORCEINLINE void* TRndMemoryData::Push(unsigned int size, eRndStackAlignment alignment) // FUNCTION: SHH 0x11153340 // FUNCTION: SHH360 0x8296ed78
 {
 	enum { PushHeaderSize = 2 * sizeof(unsigned int), PushHeaderMask = PushHeaderSize - 1 };
 	++m_pushDepth;
@@ -245,7 +245,7 @@ inline void* TRndMemoryData::Push(unsigned int size, eRndStackAlignment alignmen
 
 
 
-inline void* TRndMemoryData::Pop() // FUNCTION: SHH 0x111533d0 // FUNCTION: SHH360 0x8296ef68
+RND_FORCEINLINE void* TRndMemoryData::Pop() // FUNCTION: SHH 0x111533d0 // FUNCTION: SHH360 0x8296ef68
 {
 	ASSERTMSG(m_pushDepth, "Nothing to pop!");
 
@@ -375,16 +375,16 @@ void TRndStackPool::Init(unsigned int bankSize, unsigned int preAllocSize) // FU
 		preAllocSize = bankSize;
 
 	unsigned int bgSize = preAllocSize;
-	unsigned int mainSize = RND_THREAD_BUFFER_COUNT == 2 ? preAllocSize / 4 : preAllocSize;
+#ifdef _XBOX
+	unsigned int mainSize = preAllocSize / 4;
+#else
+	unsigned int mainSize = preAllocSize;
+#endif
 	for (int i = 0; i < RND_STACK_BUFFERS; ++i)
 		s_memoryInstance[i].Init(bankSize, i == RND_STACK_BACKGROUND_BUFFER ? bgSize : mainSize);
 
 	s_stackMainBuffer = 0;
 }
-
-
-
-
 
 
 
@@ -405,30 +405,30 @@ void TRndStackPool::Clear() // FUNCTION: SHH 0x111513a0 // FUNCTION: SHH360 0x82
 	unsigned int index = StackBufferIndex();
 	if (index != RND_STACK_BACKGROUND_BUFFER)
 	{
+#ifdef _XBOX
 		s_stackMainBuffer = (s_stackMainBuffer - 1) & (RND_THREAD_BUFFER_COUNT - 1);
+#else
+		s_stackMainBuffer = (s_stackMainBuffer + 1) & (RND_THREAD_BUFFER_COUNT - 1);
+#endif
 		index = s_stackMainBuffer;
 	}
 	s_memoryInstance[index].Clear();
 }
 
 
-
-
-
-
-void* TRndStackPool::Alloc(const unsigned int size, const eRndStackAlignment alignment) // FUNCTION: SHH 0x11151420 // STUB: SHH360 0x8296f2a0
+void* TRndStackPool::Alloc(const unsigned int size, const eRndStackAlignment alignment) // FUNCTION: SHH 0x11151420 // FUNCTION: SHH360 0x8296f2a0
 {
 	return s_memoryInstance[StackBufferIndex()].Alloc(size, alignment);
 }
 
 
-void* TRndStackPool::Push(const unsigned int size, const eRndStackAlignment alignment) // FUNCTION: SHH 0x11151490 // STUB: SHH360 0x8296f480
+void* TRndStackPool::Push(const unsigned int size, const eRndStackAlignment alignment) // FUNCTION: SHH 0x11151490 // FUNCTION: SHH360 0x8296f480
 {
 	return s_memoryInstance[StackBufferIndex()].Push(size, alignment);
 }
 
 
-void* TRndStackPool::Pop() // FUNCTION: SHH 0x111514c0 // STUB: SHH360 0x8296f680
+void* TRndStackPool::Pop() // FUNCTION: SHH 0x111514c0 // FUNCTION: SHH360 0x8296f680
 {
 	return s_memoryInstance[StackBufferIndex()].Pop();
 }

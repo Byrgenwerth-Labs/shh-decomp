@@ -215,7 +215,7 @@ inline void TRndPixelLight::SetInner(float r) // FUNCTION: SHH 0x10466860 // STU
 
 
 
-inline void TRndPixelLight::SetPosition(const TVector& p) // FUNCTION: SHH 0x10805750 // STUB: SHH360 0x8272f108
+inline void TRndPixelLight::SetPosition(const TVector& p) // FUNCTION: SHH 0x10805750 // FUNCTION: SHH360 0x8272f108
 {
 	SetLookAtMatrix(p, p + TVector(m_matrix.rz));
 }

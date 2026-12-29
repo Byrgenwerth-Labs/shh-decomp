@@ -113,7 +113,7 @@ enum { RND_IMM_CONSTRUCTED = 0x10 };
 enum { IMM_MAX_ORDINALS = 4 };
 
 
-TRndImmGeometryBatch::TRndImmGeometryBatch(unsigned int numHandles) // FUNCTION: SHH 0x11044e80 // STUB: SHH360 0x82862028
+TRndImmGeometryBatch::TRndImmGeometryBatch(unsigned int numHandles) // FUNCTION: SHH 0x11044e80 // FUNCTION: SHH360 0x82862028
 {
 	m_pHandles = reinterpret_cast<TRndImmGeometry*>(new unsigned char[numHandles * sizeof(TRndImmGeometry)]);
 	if (m_pHandles)
@@ -121,7 +121,11 @@ TRndImmGeometryBatch::TRndImmGeometryBatch(unsigned int numHandles) // FUNCTION:
 		m_numHandles = numHandles;
 
 		TRndImmGeometry* pHandle = m_pHandles;
+#ifdef _XBOX
+		int numLinks = numHandles - 1;
+#else
 		unsigned int numLinks = numHandles - 1;
+#endif
 		while (numLinks--)
 		{
 			TRndImmGeometry* pNextHandle = pHandle + 1;
@@ -139,10 +143,6 @@ TRndImmGeometryBatch::TRndImmGeometryBatch(unsigned int numHandles) // FUNCTION:
 		m_numHandles = 0;
 	}
 	m_pNext = 0;
-
-
-
-
 
 }
 
@@ -1182,28 +1182,28 @@ void TRndImmGeometry::SwapBuffers() // FUNCTION: SHH 0x110473a0 // FUNCTION: SHH
 
 
 
-void TRndImmGeometry::SynchronizeForMultiThreading() // FUNCTION: SHH 0x11047520 // STUB: SHH360 0x828650c8
+void TRndImmGeometry::SynchronizeForMultiThreading() // FUNCTION: SHH 0x11047520 // FUNCTION: SHH360 0x828650c8
 {
+#ifdef _XBOX
+	const unsigned int addFlags = m_stateFlags[0].m_addFlags;
+	TRndRenderable::SynchronizeForMultiThreading();
 
+	if (m_renderBufferIndex != RndOutBufferIndex)
+	{
+		for (int i = 0; i < IMMSTREAM_MAX; ++i)
+		{
+			m_dataStream[1][i].SynchronizeForMultithreading(m_dataStream[0][i]);
+		}
 
+		if (addFlags & 0x400000)
+		{
+			m_boundSphere[1] = m_boundSphere[0];
+			m_boundBox[1] = m_boundBox[0];
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+			m_worldTransform[1] = m_worldTransform[0];
+		}
+	}
+#endif
 
 
 
@@ -1241,22 +1241,22 @@ void TRndInstancedImmGeometry::PrepareRender() // FUNCTION: SHH 0x11047690 // FU
 }
 
 
-void TRndInstancedImmGeometry::SynchronizeForMultiThreading() // FUNCTION: SHH 0x11047700 // STUB: SHH360 0x82864c50
+void TRndInstancedImmGeometry::SynchronizeForMultiThreading() // FUNCTION: SHH 0x11047700 // FUNCTION: SHH360 0x82864c50
 {
+#ifdef _XBOX
+	const unsigned int addFlags = m_stateFlags[0].m_addFlags;
+	m_visualHints[1].SynchronizeForMultiThreading(m_visualHints[0]);
 
+	if (addFlags & 0x400000)
+	{
+		m_boundSphere[1] = m_boundSphere[0];
 
+		m_worldTransform[1] = m_worldTransform[0];
+	}
 
-
-
-
-
-
-
-
-
-
-
-
+	MergeFlags();
+	m_synchronizeListState = 0;
+#endif
 
 
 

@@ -94,6 +94,7 @@ struct TRndImmStream : public TRndImmStreamAPI
 {
 private:
 #ifdef _XBOX
+	friend struct TRndParticleGeom;
 	void SynchronizeForMultithreading(TRndImmStream& other);
 #endif
 	void Clean(); bool Create(); void* RawLock(unsigned int vertexCount); void UpdateEditable();
@@ -121,7 +122,6 @@ private:
 	TRndImmGeometry* m_pNextToDie;
 	unsigned int m_renderRangeStart;
 	unsigned int m_renderRangeCount;
-
 public: virtual void Render();
 	virtual void PrepareRender();
 	virtual void SynchronizeForMultiThreading();
@@ -329,13 +329,14 @@ inline TRndImmStreamAPI::operator TRndImmStream*()
 
 
 
-
-
-
-
-
-
-
 #include "../../../Standard/StdMem_Track.h"
+#ifdef _XBOX
 inline void* TRndImmGeometry::operator new(unsigned int s) { return __Mem_Allocate(s, 16, __FILE__, __LINE__); }
+#endif
+
+
+
+#ifndef _XBOX
+inline void* TRndImmGeometry::operator new(unsigned int s) { return __Mem_Allocate(s, 16, __FILE__, __LINE__); }
+#endif
 #endif

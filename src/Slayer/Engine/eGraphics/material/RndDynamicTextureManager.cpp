@@ -1,8 +1,11 @@
+// include-x360: c:\slayer\main
+#ifdef _XBOX
+#include <Slayer\Standard\StdHash.h>
+#endif
 #include "StdMemory.h"
 #include "RndDynamicTextureManager.hpp"
 #include "StdIDString.hpp"
 #include "StdHash.h"
-
 // GLOBAL: SHH 0x11dfed98
 TRndDynamicTexturePool* TRndDynamicTextureManager::m_pTexturePool[RND_PROCTEXTURE_FORMAT_NUMTYPES];
 // GLOBAL: SHH 0x11dfee10
@@ -11,14 +14,11 @@ bool TRndDynamicTextureManager::m_bInitialized;
 bool TRndDynamicTextureManager::m_bPoolsInitialized;
 // GLOBAL: SHH 0x11dfee14
 THash<TRndDynamicTexture*>* TRndDynamicTextureManager::m_pExternalTextureHash;
-
 inline unsigned int TRndDynamicTextureManager::GetHashKey(const void* pData)
 {
 	return reinterpret_cast<unsigned int>(pData) >> 2;
 }
-
 enum { EXTERNAL_TEXTURE_HASH_DIVISOR = 1001 };
-
 
 
 
@@ -318,7 +318,7 @@ void TRndDynamicTextureManager::OnMapUnload() // FUNCTION: SHH 0x1106b7e0 // FUN
 // FUNCTION: SHH 0x1106cd50 ??Eiterator@?$THash@PAUTRndDynamicTexture@@@@QAEAAU01@XZ // FUNCTION: SHH360 0x82881180
 // FUNCTION: SHH 0x1106ce20 ??0iterator@?$THash@PAUTRndDynamicTexture@@@@QAE@PBU1@@Z // FUNCTION: SHH360 0x82881a80
 // FUNCTION: SHH 0x1106ce70 ??Eiterator@?$THash@PAUTRndDynamicTexture@@@@QAE?AU01@H@Z // FUNCTION: SHH360 0x82881608
-// FUNCTION: SHH 0x1106cee0 ?SetDivisor@?$THash@PAUTRndDynamicTexture@@@@QAEXI@Z // STUB: SHH360 0x82881288
+// FUNCTION: SHH 0x1106cee0 ?SetDivisor@?$THash@PAUTRndDynamicTexture@@@@QAEXI@Z // FUNCTION: SHH360 0x82881288
 // FUNCTION: SHH 0x1106d0c0 ?Insert@?$THash@PAUTRndDynamicTexture@@@@QAE_NIPAUTRndDynamicTexture@@@Z // FUNCTION: SHH360 0x82881658
 // FUNCTION: SHH 0x1106d150 ?Contains@?$THash@PAUTRndDynamicTexture@@@@QAE_NI@Z // FUNCTION: SHH360 0x828822a0
 // FUNCTION: SHH 0x1106d1d0 ?Find@?$THash@PAUTRndDynamicTexture@@@@QAEPAUTRndDynamicTexture@@I@Z // FUNCTION: SHH360 0x82882320

@@ -32,7 +32,7 @@ RND_FORCEINLINE bool TRndImmGeometry::SetMaterial(TRndTexture* pTexture, const u
 
 
 
-RND_FORCEINLINE TRndImmStreamAPI* TRndImm::Begin(const int renderPipeID, const unsigned int primType, const int maxVertices, const eRndCoordSystem coordSystem, const unsigned int vtxComponents) // FUNCTION: SHH 0x10199a40 // STUB: SHH360 0x822a1038
+RND_FORCEINLINE TRndImmStreamAPI* TRndImm::Begin(const int renderPipeID, const unsigned int primType, const int maxVertices, const eRndCoordSystem coordSystem, const unsigned int vtxComponents) // FUNCTION: SHH 0x10199a40 // FUNCTION: SHH360 0x822a1038
 {
 	TRndImmHelperData& tmpData = s_helperData[RndThreadIndex()];
 	ASSERT(tmpData.m_pIMMGeom==NULL);
@@ -78,7 +78,7 @@ RND_FORCEINLINE TRndImmStreamAPI* TRndImm::Begin(const int renderPipeID, const u
 
 
 
-RND_FORCEINLINE void TRndImm::SetMaterial(TRndTexture* pTexture, const unsigned int materialType, TRndFinalBlendType blendType, TRndAlphaTestType alphaTestType, float alphaTestThreshold) // FUNCTION: SHH 0x107d5fa0 // STUB: SHH360 0x8270bb90
+RND_FORCEINLINE void TRndImm::SetMaterial(TRndTexture* pTexture, const unsigned int materialType, TRndFinalBlendType blendType, TRndAlphaTestType alphaTestType, float alphaTestThreshold) // FUNCTION: SHH 0x107d5fa0 // FUNCTION: SHH360 0x8270bb90
 {
 	TRndImmHelperData& tmpData = s_helperData[RndThreadIndex()];
 	ASSERT(tmpData.m_pIMMGeom==NULL);
@@ -94,7 +94,7 @@ RND_FORCEINLINE void TRndImm::SetMaterial(TRndTexture* pTexture, const unsigned 
 
 
 
-RND_FORCEINLINE void TRndImm::SetMaterial(TResource<TRndTexture> pTexture, const unsigned int materialType, TRndFinalBlendType blendType, TRndAlphaTestType alphaTestType, float alphaTestThreshold) // FUNCTION: SHH 0x10199c60 // STUB: SHH360 0x822a11c0
+RND_FORCEINLINE void TRndImm::SetMaterial(TResource<TRndTexture> pTexture, const unsigned int materialType, TRndFinalBlendType blendType, TRndAlphaTestType alphaTestType, float alphaTestThreshold) // FUNCTION: SHH 0x10199c60 // FUNCTION: SHH360 0x822a11c0
 {
 	TRndImmHelperData& tmpData = s_helperData[RndThreadIndex()];
 	ASSERT(tmpData.m_pIMMGeom==NULL);
@@ -110,7 +110,7 @@ RND_FORCEINLINE void TRndImm::SetMaterial(TResource<TRndTexture> pTexture, const
 
 
 
-RND_FORCEINLINE void TRndImm::SetMaterial(TResource<TRndMaterial> pMaterial) // FUNCTION: SHH 0x102e2340 // STUB: SHH360 0x8239f3a0
+RND_FORCEINLINE void TRndImm::SetMaterial(TResource<TRndMaterial> pMaterial) // FUNCTION: SHH 0x102e2340 // FUNCTION: SHH360 0x8239f3a0
 {
 	TRndImmHelperData& tmpData = s_helperData[RndThreadIndex()];
 	ASSERT(tmpData.m_pIMMGeom==NULL);
@@ -123,7 +123,7 @@ RND_FORCEINLINE void TRndImm::SetMaterial(TResource<TRndMaterial> pMaterial) // 
 
 
 
-RND_FORCEINLINE void TRndImm::End() // FUNCTION: SHH 0x10199d80 // STUB: SHH360 0x82297f28
+RND_FORCEINLINE void TRndImm::End() // FUNCTION: SHH 0x10199d80 // FUNCTION: SHH360 0x82297f28
 {
 	TRndImmHelperData& tmpData = s_helperData[RndThreadIndex()];
 	ASSERT(tmpData.m_pIMMGeom);
@@ -189,7 +189,7 @@ struct TRndImmPByte
 
 
 
-RND_FORCEINLINE void TRndImm::SetWorldMtx(const TMatrix4* pMatrix) // FUNCTION: SHH 0x10288720 // STUB: SHH360 0x8236d470
+RND_FORCEINLINE void TRndImm::SetWorldMtx(const TMatrix4* pMatrix) // FUNCTION: SHH 0x10288720 // FUNCTION: SHH360 0x8236d470
 {
 	TRndImmHelperData& tmpData = s_helperData[RndThreadIndex()];
 	ASSERT(tmpData.m_pIMMGeom);

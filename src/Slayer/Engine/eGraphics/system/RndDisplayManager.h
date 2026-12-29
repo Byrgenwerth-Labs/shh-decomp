@@ -167,10 +167,10 @@ private:
 	enum
 	{
 		GAME_THREAD_INDEX = 0,
-		RENDER_THREAD_INDEX = 0,
+		RENDER_THREAD_INDEX = RndOutBufferIndex,
 		RND_MAX_BLURRED_BACKBUFFER_BANDS = 1
 	};
-	static bool s_bRequestedBlurredBackBufferBands[1];
+	static bool s_bRequestedBlurredBackBufferBands[RND_THREAD_BUFFER_COUNT];
 	static TRndTexture* m_pBackBufferRenderTarget;
 	static TRndTexture* m_pDefaultBackBuffer;
 	static TRndTexture* m_pDefaultDepthBuffer; friend struct TRndMaterial_Particle; friend struct TRndMaterial_Particle_PointSprite; friend struct TRndVolumetricAgent; friend struct TRndVFXCinemaFilters;

@@ -1,10 +1,13 @@
 #include "rndWeatherWind.h"
 #include "rndWeatherMgr.h"
 
-
-
+#ifdef _XBOX
+static const float DEGREES_TO_RADIANS = 3.1415927f / 180.0f;
+static const float TWO_PI = 2.0f * 3.1415927f;
+#else
 static const double DEGREES_TO_RADIANS = float(3.1415927f / 180.0f);
 static const double TWO_PI = 2.0f * 3.1415927f;
+#endif
 
 
 
@@ -12,10 +15,7 @@ static const double TWO_PI = 2.0f * 3.1415927f;
 
 
 
-
-
-
-void TRndWthrWind::SetWind(float windDirInDegrees, float windMagnitude, float windChangeMinInSecond, float windChangeMaxInSecond) // FUNCTION: SHH 0x1118a970 // STUB: SHH360 0x829a6898
+void TRndWthrWind::SetWind(float windDirInDegrees, float windMagnitude, float windChangeMinInSecond, float windChangeMaxInSecond) // FUNCTION: SHH 0x1118a970 // FUNCTION: SHH360 0x829a6898
 {
 	m_constWindDir = windDirInDegrees;
 	if (m_constWindDir < 0.0)
@@ -68,7 +68,7 @@ void TRndWthrWind::SetWind(float windDirInDegrees, float windMagnitude, float wi
 
 
 
-TRndWthrWind::TRndWthrWind() // FUNCTION: SHH 0x1118abc0 // STUB: SHH360 0x829a6cb8
+TRndWthrWind::TRndWthrWind() // FUNCTION: SHH 0x1118abc0 // FUNCTION: SHH360 0x829a6cb8
 {
 	m_constWindMag = 0.25f;
 	m_constWindDir = 90.0f;
@@ -103,7 +103,7 @@ TRndWthrWind::TRndWthrWind() // FUNCTION: SHH 0x1118abc0 // STUB: SHH360 0x829a6
 }
 
 
-void TRndWthrWind::Tick(const float elapseTime) // FUNCTION: SHH 0x1118aea0 // STUB: SHH360 0x829a69f0
+void TRndWthrWind::Tick(const float elapseTime) // FUNCTION: SHH 0x1118aea0 // STUB: SHH360 0x829a69f0 // The last wind vector addition loads its operands in reverse order.
 {
 	TVector2 vChopNoise(0.0f, 0.0f);
 	float chopFactor = 0.0f;
@@ -120,7 +120,11 @@ void TRndWthrWind::Tick(const float elapseTime) // FUNCTION: SHH 0x1118aea0 // S
 		}
 
 		float fract = m_varWindTimer / m_varWindTime;
+#ifdef _XBOX
+		m_vVarWind = m_vVarWindStart * fract + m_vVarWindEnd * (1.0f - fract);
+#else
 		m_vVarWind = m_vVarWindStart * fract + m_vVarWindEnd * (1.0 - fract);
+#endif
 	}
 
 	if (m_chopMagMax > 0.0)
@@ -136,15 +140,27 @@ void TRndWthrWind::Tick(const float elapseTime) // FUNCTION: SHH 0x1118aea0 // S
 
 		chopFactor = sin(float(m_chopTimer * TWO_PI));
 		if (m_chopTimer > 0.5)
+#ifdef _XBOX
+			chopFactor /= 2.0f * m_chopTimer;
+#else
 			chopFactor /= 2.0 * m_chopTimer;
+#endif
 
+#ifdef _XBOX
+		vChopNoise = TRndWeatherManager::RandInUnitCircle() * (m_chopMagMax * 0.5f * chopFactor);
+#else
 		vChopNoise = TRndWeatherManager::RandInUnitCircle() * (m_chopMagMax * 0.5 * chopFactor);
+#endif
 	}
 
 	TVector2 vWind2 = m_vConstWind + m_vVarWind + m_vChop * chopFactor + vChopNoise;
 	float length = vWind2.Length();
 	if (length > 1.0)
+#ifdef _XBOX
+		vWind2 *= 1.0f / length;
+#else
 		vWind2 /= length;
+#endif
 
 	m_vWind.x = vWind2.x;
 	m_vWind.z = vWind2.y;
@@ -152,7 +168,11 @@ void TRndWthrWind::Tick(const float elapseTime) // FUNCTION: SHH 0x1118aea0 // S
 	vWind2 = m_vConstWind + m_vVarWind;
 	length = vWind2.Length();
 	if (length > 1.0)
+#ifdef _XBOX
+		vWind2 *= 1.0f / length;
+#else
 		vWind2 /= length;
+#endif
 
 	m_vWindSmooth.x = vWind2.x;
 	m_vWindSmooth.z = vWind2.y;

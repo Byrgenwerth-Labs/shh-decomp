@@ -671,12 +671,12 @@ void TRndPixelLight::SyncToRenderer(TRndCameraBase* pOriginalBase) // FUNCTION: 
 }
 
 
-void TRndPixelLight::SynchronizeForMultiThreading() // FUNCTION: SHH 0x110ea130 // STUB: SHH360 0x82913690
+void TRndPixelLight::SynchronizeForMultiThreading() // FUNCTION: SHH 0x110ea130 // FUNCTION: SHH360 0x82913690
 {
-
-
-
-
+#ifdef _XBOX
+	m_bEnabled[1] = m_bEnabled[0];
+	m_color[1] = m_color[0];
+#endif
 }
 
 
@@ -1117,12 +1117,12 @@ void TRndProjectorLight::SyncToRenderer(TRndCameraBase* pOriginalBase) // FUNCTI
 }
 
 
-void TRndProjectorLight::SynchronizeForMultiThreading() // FUNCTION: SHH 0x110eb220 // STUB: SHH360 0x82913848
+void TRndProjectorLight::SynchronizeForMultiThreading() // FUNCTION: SHH 0x110eb220 // FUNCTION: SHH360 0x82913848
 {
-
-
-
-
+#ifdef _XBOX
+	m_bEnabled[1] = m_bEnabled[0];
+	m_color[1] = m_color[0];
+#endif
 }
 
 

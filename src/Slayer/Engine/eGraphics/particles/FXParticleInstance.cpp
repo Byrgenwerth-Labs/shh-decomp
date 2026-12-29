@@ -169,22 +169,9 @@ TParticle* TParticlePageManager::AddParticle(TParticlePage** ppPage) // FUNCTION
 }
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-void TParticlePageManager::DeleteParticle(TParticlePage* pPage, TParticle* pParticle) // FUNCTION: SHH 0x1100a700 // STUB: SHH360 0x828388a8
+void TParticlePageManager::DeleteParticle(TParticlePage* pPage, TParticle* pParticle) // FUNCTION: SHH 0x1100a700 // FUNCTION: SHH360 0x828388a8
 {
+#ifdef _XBOX
 	ASSERTMSG(pPage && pParticle, "Eh?");
 
 	TParticle* pParticleList = pPage->m_particles;
@@ -192,7 +179,20 @@ void TParticlePageManager::DeleteParticle(TParticlePage* pPage, TParticle* pPart
 	TParticle* pLastParticle = &pParticleList[nActive];
 
 	ASSERTMSG(pParticle >= pParticleList && pParticle <= pLastParticle, "Particle is not a member of this page!");
+#else
 
+
+
+
+
+	ASSERTMSG(pPage && pParticle, "Eh?");
+
+	TParticle* pParticleList = pPage->m_particles;
+	int nActive = pPage->m_numActive - 1;
+	TParticle* pLastParticle = &pParticleList[nActive];
+
+	ASSERTMSG(pParticle >= pParticleList && pParticle <= pLastParticle, "Particle is not a member of this page!");
+#endif
 	if (pParticle != pLastParticle)
 		*pParticle = *pLastParticle;
 	pPage->m_numActive = nActive;
@@ -405,7 +405,7 @@ TRGB TFXParticleInstance::CalcColor(float fColorPosition) // FUNCTION: SHH 0x110
 
 
 
-void TFXParticleInstance::ChangeState(unsigned char aState, float fTimeToChange) // FUNCTION: SHH 0x10ffebd0 // STUB: SHH360 0x82838e28
+void TFXParticleInstance::ChangeState(unsigned char aState, float fTimeToChange) // FUNCTION: SHH 0x10ffebd0 // FUNCTION: SHH360 0x82838e28
 {
 	unsigned char oldState = GetState();
 	TResource<TFXParticleTemplate>& pParticleTemplate = reinterpret_cast<TResource<TFXParticleTemplate>&>(GetTemplate());
@@ -430,18 +430,19 @@ void TFXParticleInstance::ChangeState(unsigned char aState, float fTimeToChange)
 			{
 				m_liveUntilUntriggerFakeAge = 0.0f;
 			}
+#ifdef _XBOX
+			fTimeToChange = m_liveUntilUntriggerCountdown * 200.0f;
+#else
 			fTimeToChange = static_cast<float>(m_liveUntilUntriggerCountdown * 200.0);
+#endif
 		}
 	}
-
 	TFXInstance::ChangeState(aState, fTimeToChange);
-
 	if (aState == FXACTIVATE)
 	{
 		m_liveUntilUntriggerCountdown = 0.0f;
 		m_livingAfterUntriggter = false;
 		m_liveUntilUntriggerFakeAge = 0.0f;
-
 		if (pParticleTemplate.IsPtrValid())
 		{
 			if (pParticleTemplate->m_Emitter.GetEmitCap() > 0)
@@ -456,7 +457,6 @@ void TFXParticleInstance::ChangeState(unsigned char aState, float fTimeToChange)
 			m_nTickIter = static_cast<short>(pParticleTemplate->m_CommonParams.m_PrecalcTicks + 1);
 		}
 	}
-
 
 
 

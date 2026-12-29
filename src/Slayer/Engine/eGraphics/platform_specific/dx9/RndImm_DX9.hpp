@@ -20,7 +20,7 @@ RND_FORCEINLINE void TRndImmStreamAPI::SetColor(const TColor& col) // FUNCTION: 
 
 }
 
-RND_FORCEINLINE void TRndImmStreamAPI::SetColor(const TRGBA& col) // FUNCTION: SHH 0x1019a1a0 // STUB: SHH360 0x822983a8
+RND_FORCEINLINE void TRndImmStreamAPI::SetColor(const TRGBA& col) // FUNCTION: SHH 0x1019a1a0 // FUNCTION: SHH360 0x822983a8
 {
 	SetColor(TColor(((unsigned int)(col.a * 255.0f) << 24) | ((unsigned int)(col.r * 255.0f) << 16) | ((unsigned int)(col.g * 255.0f) << 8) | (unsigned int)(col.b * 255.0f)));
 }

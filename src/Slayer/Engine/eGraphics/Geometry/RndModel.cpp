@@ -1463,7 +1463,7 @@ void TRndModel::LoadFromArchiveIntermediate(TArchive& archive, bool ignoreMateri
 #endif
 }
 
-void TRndModel::CreateFromTemplate(TResource<TRndModel>& pTemplateModel, char* pStreamingName) // FUNCTION: SHH 0x11054740 // STUB: SHH360 0x82870f48
+void TRndModel::CreateFromTemplate(TResource<TRndModel>& pTemplateModel, char* pStreamingName) // FUNCTION: SHH 0x11054740 // FUNCTION: SHH360 0x82870f48
 {
 
 
@@ -2341,77 +2341,77 @@ void TRndModel::CalculateLODAndBlendScale(const TMatrix4& camMtx, const float ve
 
 
 }
-
-void TRndModel::SynchronizeForMultiThreading() // FUNCTION: SHH 0x11057390 // STUB: SHH360 0x828722f0
+#include "../RndTimers.h"
+void TRndModel::SynchronizeForMultiThreading() // FUNCTION: SHH 0x11057390 // FUNCTION: SHH360 0x828722f0
 {
+#ifdef _XBOX
+	RND_PUSH_TIMER("Sync_Model");
+
+
+	const unsigned int addFlags = m_stateFlags[0].m_addFlags;
+
+	TRndRenderable::SynchronizeForMultiThreading();
+
+	if (addFlags & 0x400000)
+	{
+
+		m_boundSphere[1] = m_boundSphere[0];
+		m_boundBox[1] = m_boundBox[0];
+
+
+		m_worldTransform[1] = m_worldTransform[0];
+	}
+
+	if (m_pPSDData)
+	{
+		unsigned int numEntries = m_pPSDData->m_numDriverBoneEntries;
+		float* pDestData = m_pPSDData->m_pDriverBoneAngles[1];
+		float* pSrcData = m_pPSDData->m_pDriverBoneAngles[0];
+
+		XMemCpy(pDestData, pSrcData, numEntries * sizeof(float));
+	}
+
+	if (m_pBlendShapeData)
+	{
+		unsigned int numEntries = m_pBlendShapeData->m_numBlendShapes;
+		float* pDestData = m_pBlendShapeData->m_pBlendShapeWeights[1];
+		float* pSrcData = m_pBlendShapeData->m_pBlendShapeWeights[0];
+
+		XMemCpy(pDestData, pSrcData, numEntries * sizeof(float));
+	}
+
+	if (m_pBoneData)
+	{
+		unsigned int numEntries = m_pBoneData->m_numBones;
+		TMatrix4* pDestData = m_pBoneData->m_pBoneMatrices[1];
+		TMatrix4* pSrcData = m_pBoneData->m_pBoneMatrices[0];
+
+		XMemCpy(pDestData, pSrcData, numEntries * sizeof(TMatrix4));
+	}
+
+
+	TRndMeshStatic* pMesh = m_pMeshes;
+
+	__dcbt(0, pMesh);
+
+	for (unsigned short i = 0; i < m_numMeshes - 1; ++i)
+	{
+		TRndMeshStatic* pMesh2 = pMesh + 1;
+
+		__dcbt(0, pMesh2);
+
+		pMesh->SynchronizeForMultiThreading();
+
+		pMesh = pMesh2;
+	}
+
+
+	if (pMesh)
+		pMesh->SynchronizeForMultiThreading();
+
+	RND_POP_TIMER();
+#endif
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 

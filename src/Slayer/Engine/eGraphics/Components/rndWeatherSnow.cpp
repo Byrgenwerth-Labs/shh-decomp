@@ -663,9 +663,13 @@ void TRndWeatherSnow::TurnOff() // FUNCTION: SHH 0x11189a60 // FUNCTION: SHH360 
 
 
 
-inline float TRndWeatherSnow::GetSnowSize() const // FUNCTION: SHH 0x1118a8f0 // STUB: SHH360 0x829a4c50
+inline float TRndWeatherSnow::GetSnowSize() const // FUNCTION: SHH 0x1118a8f0 // FUNCTION: SHH360 0x829a4c50
 {
+#ifdef _XBOX
+	return TRndWeatherManager::RandInRange(int((m_snowSizeMin) * 32.0f), int((m_snowSizeMax) * 32.0f));
+#else
 	return TRndWeatherManager::RandInRange(int((m_snowSizeMin) * 32.0), int((m_snowSizeMax) * 32.0));
+#endif
 }
 
 inline float TRndWeatherSnow::GetSnowGravity() const

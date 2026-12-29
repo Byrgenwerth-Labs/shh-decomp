@@ -343,14 +343,19 @@ inline TResource<TRndTexture> TFXStripInstance::GetCurrentTexture() const // FUN
 
 
 
-inline float L_CalcAlphaFade(const TFXStripSegment& firstSeg, const TFXStripSegment& thisSeg, const TVector& dir, float len, float fadeInRatio, float fadeOutRatio) // FUNCTION: SHH 0x1100d9a0 // STUB: SHH360 0x8283df10
+inline float L_CalcAlphaFade(const TFXStripSegment& firstSeg, const TFXStripSegment& thisSeg, const TVector& dir, float len, float fadeInRatio, float fadeOutRatio) // FUNCTION: SHH 0x1100d9a0 // FUNCTION: SHH360 0x8283df10
 {
 	float alpha = 1.0f;
 	float ratio = MClamp((dir ^ (thisSeg.m_tip - firstSeg.m_tip)) / len, 0.0f, 1.0f);
 	if (ratio < fadeInRatio)
 		alpha = MClamp(ratio / fadeInRatio, 0.0f, 1.0f);
+#ifdef _XBOX
+	else if (ratio > 1.0f - fadeOutRatio)
+		alpha = (1.0f - ratio) / fadeOutRatio;
+#else
 	else if (1.0 - fadeOutRatio < ratio)
 		alpha = (1.0 - ratio) / fadeOutRatio;
+#endif
 	return alpha;
 }
 

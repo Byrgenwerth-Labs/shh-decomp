@@ -248,13 +248,13 @@ void TRndWeatherManager::SetSplashPoint(const TVector& pos, const TVector& nrm) 
 
 
 
-void TRndWeatherManager::SynchronizeForMultithreading() // FUNCTION: SHH 0x1117df40 // STUB: SHH360 0x8299b218
+void TRndWeatherManager::SynchronizeForMultithreading() // FUNCTION: SHH 0x1117df40 // FUNCTION: SHH360 0x8299b218
 {
-
-
-
+#ifdef _XBOX
+	if (m_enable)
+		m_fog[1] = m_fog[0];
+#endif
 }
-
 
 
 

@@ -9,7 +9,7 @@ TString* TRndDirectory::m_pWorkingPath;
 THashString<TString, 1000>* TRndDirectory::m_pDirectoryHash;
 THashString<TRndDirectoryStatus, 1000>* TRndDirectory::m_pScannedDirectories;
 void* TRndDirectory::m_pTree;
-
+// flags-x360: /GS-
 static bool gUseXMLFile = true; static bool gActuallyScanDirectories = true;
 #include "StdDynArray.hpp"
 #include "../../../StdOS/PC/pcStdFile.h"
@@ -322,7 +322,7 @@ bool TRndDirectory::ScanDirectoryForFilename(const TString& directoryPath, const
 
 
 
-bool TRndDirectory::GetPathOfFilename(TString& returnedPath, const TString& filenameWithoutPath) // FUNCTION: SHH 0x1114a580 // STUB: SHH360 0x82968688
+bool TRndDirectory::GetPathOfFilename(TString& returnedPath, const TString& filenameWithoutPath) // FUNCTION: SHH 0x1114a580 // STUB: SHH360 0x82968688 // The two scan flags use a different base address.
 {
 	if (m_pTree && gUseXMLFile)
 	{
@@ -344,7 +344,11 @@ bool TRndDirectory::GetPathOfFilename(TString& returnedPath, const TString& file
 		{
 			TString fullFilename(returnedFilename.GetFullFilePath());
 			if (resourceType == 2 && (!IStandard->base.pIF->pStaticParams || (IStandard->base.pIF->pStaticParams && !IStandard->base.pIF->pStaticParams->disableMemoryImages)))
+#ifdef _XBOX
+				fullFilename.Path_ReplaceExtension("x2_mdl");
+#else
 				fullFilename.Path_ReplaceExtension("pc_mdl");
+#endif
 			if (StdFile::Exists(fullFilename.GetBufPtr(), false))
 			{
 				const char* pPath = returnedFilename.GetFullPath(static_cast<AppendPathType>(0));
@@ -362,10 +366,6 @@ bool TRndDirectory::GetPathOfFilename(TString& returnedPath, const TString& file
 		returnedPath = path;
 		return FindIfFileExistsAndRescan(*m_pWorkingPath, returnedPath, filenameWithoutPath);
 	}
-
-
-
-
 
 
 

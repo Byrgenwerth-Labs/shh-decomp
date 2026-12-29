@@ -229,7 +229,7 @@ TRndParticleGeom::TRndParticleGeom(bool bIsLit, bool bAllocFromPool) // FUNCTION
 
 
 
-TRndParticleGeom* TRndParticleGeom::Create(TResource<TRndMaterial>& pMaterial, bool bIsLit, bool bAllocFromPool) // FUNCTION: SHH 0x1105a6e0 // STUB: SHH360 0x82874540
+TRndParticleGeom* TRndParticleGeom::Create(TResource<TRndMaterial>& pMaterial, bool bIsLit, bool bAllocFromPool) // FUNCTION: SHH 0x1105a6e0 // FUNCTION: SHH360 0x82874540
 {
 	Mem_PushCategory("ParticleGeom", MEMORYGROUP_PROGRAMMING);
 	TRndParticleGeom* geom = new TRndParticleGeom(bIsLit, bAllocFromPool);
@@ -270,29 +270,29 @@ void TRndParticleGeom::MarkForDeletion() // FUNCTION: SHH 0x1105a800 // FUNCTION
 
 
 
-void TRndParticleGeom::SynchronizeForMultiThreading() // FUNCTION: SHH 0x1105a820 // STUB: SHH360 0x82874608
+void TRndParticleGeom::SynchronizeForMultiThreading() // FUNCTION: SHH 0x1105a820 // STUB: SHH360 0x82874608 // The two state flag loads in MergeFlags are reversed.
 {
+#ifdef _XBOX
+	const unsigned int addFlags = m_stateFlags[0].m_addFlags;
+	MergeFlags();
+	m_visualHints[1].SynchronizeForMultiThreading(m_visualHints[0]);
 
+	if (m_renderBufferIndex != RndOutBufferIndex)
+	{
+		for (int i = 0; i < IMMSTREAM_MAX; ++i)
+		{
+			m_dataStream[1][i].SynchronizeForMultithreading(m_dataStream[0][i]);
+		}
 
+		if (addFlags & 0x400000)
+		{
+			m_boundSphere[1] = m_boundSphere[0];
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+			m_worldTransform[1] = m_worldTransform[0];
+		}
+	}
+	m_synchronizeListState = 0;
+#endif
 
 
 

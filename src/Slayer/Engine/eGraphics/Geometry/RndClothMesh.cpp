@@ -1909,14 +1909,14 @@ void TRndClothMesh::ApplyAttachmentConstraints() // FUNCTION: SHH 0x11037d50 // 
 
 
 
-void TRndClothMesh::CopyCurrentPositionsToPrevious() // FUNCTION: SHH 0x11037de0 // STUB: SHH360 0x82852818
+void TRndClothMesh::CopyCurrentPositionsToPrevious() // FUNCTION: SHH 0x11037de0 // FUNCTION: SHH360 0x82852818
 {
+#ifdef _XBOX
+	XMemCpy(m_pOldPositions, m_pNewPositions, sizeof(TRndClothMeshVector) * m_numOfVertices);
+#else
 	MemCpy(m_pOldPositions, m_pNewPositions, sizeof(TRndClothMeshVector) * m_numOfVertices);
+#endif
 }
-
-
-
-
 
 
 
