@@ -4,11 +4,19 @@
 #include "../platform_specific/dx9/RndShaderLib_DX9.h"
 #include "StdMem_Track.h"
 
+#ifdef _XBOX
+static unsigned int gs_ShaderReferenceCount = 0;
+static TRndPShader* gs_pUpdateWaterSimPixelShader = NULL;
+static TRndPShader* gs_pInitializeTexturesPixelShader = NULL;
+static TRndPShader* gs_pUpdateHeightmapPixelShader = NULL;
+static TRndPShader* gs_pPerturbWaterPixelShader = NULL;
+#else
 static unsigned int gs_ShaderReferenceCount;
 static TRndPShader* gs_pUpdateWaterSimPixelShader;
 static TRndPShader* gs_pInitializeTexturesPixelShader;
 static TRndPShader* gs_pUpdateHeightmapPixelShader;
 static TRndPShader* gs_pPerturbWaterPixelShader;
+#endif
 
 #include "../system/RndCameraState.hpp"
 #include "../platform_specific/dx9/RndDriver_DX9.h"
@@ -22,14 +30,6 @@ static TRndPShader* gs_pPerturbWaterPixelShader;
 #include "../Geometry/RndModel.h"
 #include "../../../Standard/StdContainerManager.h"
 static TRndCamera gs_projectionCamera;
-
-
-
-
-
-
-
-
 
 
 
@@ -219,7 +219,7 @@ void TRndTextureProcedure_DynamicWater::Release() // FUNCTION: SHH 0x11079f30 //
 
 
 
-void TRndTextureProcedure_DynamicWater::LoadShaders() // FUNCTION: SHH 0x11079fa0 // STUB: SHH360 0x82891488
+void TRndTextureProcedure_DynamicWater::LoadShaders() // FUNCTION: SHH 0x11079fa0 // FUNCTION: SHH360 0x82891488
 {
 	if (gs_ShaderReferenceCount == 0)
 	{
@@ -233,7 +233,7 @@ void TRndTextureProcedure_DynamicWater::LoadShaders() // FUNCTION: SHH 0x11079fa
 
 
 
-void TRndTextureProcedure_DynamicWater::UnloadShaders() // FUNCTION: SHH 0x1107a020 // STUB: SHH360 0x82891530
+void TRndTextureProcedure_DynamicWater::UnloadShaders() // FUNCTION: SHH 0x1107a020 // FUNCTION: SHH360 0x82891530
 {
 
 

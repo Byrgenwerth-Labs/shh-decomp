@@ -2,7 +2,7 @@
 #include "RndScene.h"
 #include "../system/RndCameraState.hpp"
 #include "../../../Standard/StdAssert.h"
-#include "../../../Standard/StdTimer.h"
+#include "../RndTimers.h"
 #include "../system/RndDisplayManager.h"
 TRndUIAgent::TRndUIAgent() // FUNCTION: SHH 0x1113f800 // FUNCTION: SHH360 0x8295c988
 {
@@ -48,10 +48,10 @@ void TRndUIAgent::Execute() // FUNCTION: SHH 0x1113f930 // STUB: SHH360 0x8295ca
 
 
 
-		TTimerManager::PushTimer(__FILE__, __LINE__, "ProcGeometryAgent");
+		RND_PUSH_TIMER("ProcGeometryAgent");
 		m_procGeometryAgent.SetInputList(0, m_portalAgent.GetOutputList(RND_PORTALLIST_PROCGEOMETRY, 0));
 		m_procGeometryAgent.Execute();
-		TTimerManager::PopTimer(__FILE__, __LINE__);
+		RND_POP_TIMER();
 
 		m_renderAgent.SetClearHint(m_clearFlags);
 		m_renderAgent.SetExecutionHints(RND_EXEC_ZPREPASS | RND_EXEC_COLOR);

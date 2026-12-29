@@ -2,7 +2,7 @@
 #include "RndDriver_DX9.hpp"
 #include "../../../../Standard/StdMathVector.h"
 #include "../../system/rndDeviceManager.h"
-#include "../../../../Standard/StdTimer.h"
+#include "../../RndTimers.h"
 #include "../../../../Standard/StdSimple.h"
 #include <d3d9.h>
 #include "../../../../Standard/StdAssert.h"
@@ -24,13 +24,13 @@ unsigned short TRndShaderLib::m_maxDynamicPShaderIdx;
 TRndVShader TRndShaderLib::m_pVShaders[1024];
 TRndPShader TRndShaderLib::m_pPShaders[8192];
 static inline TEInterface* IEngine() { return IStandard->base.pIF; }
-#ifdef _XBOX
-#define RND_PUSH_TIMER(name) TTimerManager::XboxPushTimer(__FILE__, __LINE__, name)
-#define RND_POP_TIMER() TTimerManager::XboxPopTimer(__FILE__, __LINE__)
-#else
-#define RND_PUSH_TIMER(name) TTimerManager::PushTimer(__FILE__, __LINE__, name)
-#define RND_POP_TIMER() TTimerManager::PopTimer(__FILE__, __LINE__)
-#endif
+
+
+
+
+
+
+
 
 
 

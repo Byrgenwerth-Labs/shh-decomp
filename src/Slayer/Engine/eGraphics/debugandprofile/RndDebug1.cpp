@@ -381,7 +381,7 @@ void TRndDebug::DrawSpotVertexLight(const TRndVertexLight* pRndVertexLight, floa
 	TRnd3DPrim::List(dPoint, CONTEXTPRIM_LINELIST, rgbaColor, 1.0f, false, -1);
 }
 
-void TRndDebug::DrawOmniVertexLight(const TRndVertexLight* pRndVertexLight) // FUNCTION: SHH 0x1102afb0 // STUB: SHH360 0x82850b58
+void TRndDebug::DrawOmniVertexLight(const TRndVertexLight* pRndVertexLight) // FUNCTION: SHH 0x1102afb0 // FUNCTION: SHH360 0x82850b58
 {
 	TArray<TVector> dPoint;
 	const TVector& vPosition = const_cast<TRndVertexLight*>(pRndVertexLight)->GetPosition();
@@ -436,7 +436,7 @@ void TRndDebug::DrawOmniVertexLight(const TRndVertexLight* pRndVertexLight) // F
 		dPoint.Add(TVector(0.0f, MCos(fAngle) * fRadius, MSin(fAngle) * fRadius) + vPosition);
 	}
 	dPoint.Add(TVector(0.0f, fRadius, 0.0f) + vPosition);
-	const TRndColor& color = pRndVertexLight->m_color[0];
+	const TRndColor& color = pRndVertexLight->m_color[RndOutBufferIndex];
 	TRGBA rgbaColor(1.0f, color.r, color.g, color.b);
 	TRnd3DPrim::List(dPoint, CONTEXTPRIM_LINELIST, rgbaColor, 1.0f, false, -1);
 }

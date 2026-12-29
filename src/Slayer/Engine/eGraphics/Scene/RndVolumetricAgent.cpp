@@ -3,18 +3,18 @@
 #include "../system/RndRenderTargetGroup.h"
 #include "../system/RndDisplayManager.h"
 #include "../../../Standard/StdAssert.h"
-#include "../platform_specific/dx9/RndDriver_DX9.hpp"
-#include "../system/RndCameraState.hpp"
-#include "RndVolumetric.h"
-#include "../material/RndMaterial.h"
-#include "../../../Standard/StdMathHomogeneousMatrix.h"
-static TRndVShader* gpVShaderFogBuffer; // GLOBAL: SHH 0x11e57f30
-static TRndVShader* gpVShaderFullScreen; // GLOBAL: SHH 0x11e57f34
-static TRndPShader* gpPShaderFogBuffer; // GLOBAL: SHH 0x11e57f38
-static TRndPShader* gpPShaderFullScreen; // GLOBAL: SHH 0x11e57f3c
+#ifdef _XBOX
+static TRndVShader* gpVShaderFogBuffer = NULL;
+static TRndVShader* gpVShaderFullScreen = NULL;
+static TRndPShader* gpPShaderFogBuffer = NULL;
+static TRndPShader* gpPShaderFullScreen = NULL;
+static TRndTexture* gpPenetrationBuffer = NULL;
+static unsigned int gRefCounter = 0;
+static TRndRenderTargetGroup* s_pRenderTargetGroup = NULL;
+#else
 static TRndTexture* gpPenetrationBuffer; // GLOBAL: SHH 0x11e57f40
-static unsigned int gRefCounter; // GLOBAL: SHH 0x11e57f4c
 static TRndRenderTargetGroup* s_pRenderTargetGroup; // GLOBAL: SHH 0x11e57f50
+#endif
 
 void TRndVolumetricAgent::PreAllocateTextures() // FUNCTION: SHH 0x1113fc90 // STUB: SHH360 0x8295d348
 {
@@ -31,30 +31,30 @@ void TRndVolumetricAgent::PreAllocateTextures() // FUNCTION: SHH 0x1113fc90 // S
 	}
 }
 
+#include "../platform_specific/dx9/RndDriver_DX9.hpp"
+#include "../system/RndCameraState.hpp"
+#include "RndVolumetric.h"
+#include "../material/RndMaterial.h"
+#include "../../../Standard/StdMathHomogeneousMatrix.h"
+#ifndef _XBOX
+static TRndVShader* gpVShaderFogBuffer; // GLOBAL: SHH 0x11e57f30
+static TRndVShader* gpVShaderFullScreen; // GLOBAL: SHH 0x11e57f34
+static TRndPShader* gpPShaderFogBuffer; // GLOBAL: SHH 0x11e57f38
+static TRndPShader* gpPShaderFullScreen; // GLOBAL: SHH 0x11e57f3c
+static unsigned int gRefCounter; // GLOBAL: SHH 0x11e57f4c
+#endif
 #include "../ViewportFX/RndVFXManager.h"
 #include "../platform_specific/dx9/RndProfile_DX9.hpp"
 #include "../../../Standard/StdStatistics.h"
 #include "../../../Standard/StdString.h"
 #include "RndCamera.hpp"
+#ifdef _XBOX
+static bool s_clearBackBuffer = false;
+#else
 static bool s_clearBackBuffer; // GLOBAL: SHH 0x11e57f54
+#endif
 static const TVector2 g_Poisson[8] = { TVector2(0.0f, 0.0f), TVector2(0.527837f, -0.085868f), TVector2(-0.040088f, 0.536087f), TVector2(-0.670445f, -0.179949f), TVector2(-0.419418f, -0.616039f), TVector2(0.440453f, -0.639399f), TVector2(-0.757088f, 0.349334f), TVector2(0.574619f, 0.685879f) };
 static TVector4 g_PoissonScaled[8];
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
@@ -947,7 +947,7 @@ void TRndVolumetricAgent::Execute() // FUNCTION: SHH 0x11140bc0 // STUB: SHH360 
 
 
 
-void TRndVolumetricAgent::LoadShaders() // FUNCTION: SHH 0x111413a0 // STUB: SHH360 0x8295d8b8
+void TRndVolumetricAgent::LoadShaders() // FUNCTION: SHH 0x111413a0 // FUNCTION: SHH360 0x8295d8b8
 {
 	gpVShaderFogBuffer = TRndShaderLib::GetVShaderByName("Volumetric", "VS_VolumetricFogBuffer");
 	gpVShaderFullScreen = TRndShaderLib::GetVShaderByName("Volumetric", "VS_VolumetricFullScreen");
@@ -959,7 +959,7 @@ void TRndVolumetricAgent::LoadShaders() // FUNCTION: SHH 0x111413a0 // STUB: SHH
 
 
 
-void TRndVolumetricAgent::UnloadShaders() // FUNCTION: SHH 0x11141410 // STUB: SHH360 0x8295d948
+void TRndVolumetricAgent::UnloadShaders() // FUNCTION: SHH 0x11141410 // FUNCTION: SHH360 0x8295d948
 {
 	TRndShaderLib::ReleaseVShader(gpVShaderFogBuffer);
 	TRndShaderLib::ReleaseVShader(gpVShaderFullScreen);

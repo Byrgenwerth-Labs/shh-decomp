@@ -33,7 +33,7 @@ float LENGTH_RECIPROCAL(const TVector& vec) // FUNCTION: SHH 0x10ffe4e0 // FUNCT
 static inline TEInterface* IEngine() { return IStandard->base.pIF; }
 #include "../../../StdGlobal/StdGlobalParams.h"
 #include "../Scene/RndCamera.hpp"
-#include "StdTimer.h"
+#include "../RndTimers.h"
 
 TParticleRenderAttributes TFXParticleInstance::sm_RenderAttribs;
 
@@ -698,7 +698,7 @@ bool TFXParticleInstance::SetTemplate(TResource<TFXTemplate>& pTemplate) // FUNC
 
 int TFXParticleInstance::CreateParticles(float aElapsedTime, const TMatrix4& tmParent) // FUNCTION: SHH 0x10fffbf0 // STUB: SHH360 0x82839918
 {
-	TTimerManager::PushTimer(__FILE__, __LINE__, "TFXParticleInstance::CreateParticles");
+	RND_PUSH_TIMER("TFXParticleInstance::CreateParticles");
 
 	TParticle* pParticle = NULL;
 	TResource<TFXParticleTemplate>& pTemplate = reinterpret_cast<TResource<TFXParticleTemplate>&>(GetTemplate());
@@ -739,7 +739,7 @@ int TFXParticleInstance::CreateParticles(float aElapsedTime, const TMatrix4& tmP
 
 	if (nActuallyCreate <= 0)
 	{
-		TTimerManager::PopTimer(__FILE__, __LINE__);
+		RND_POP_TIMER();
 		return 0;
 	}
 
@@ -1056,7 +1056,7 @@ int TFXParticleInstance::CreateParticles(float aElapsedTime, const TMatrix4& tmP
 			pParticle->wsPt = pPos;
 		}
 	}
-	TTimerManager::PopTimer(__FILE__, __LINE__);
+	RND_POP_TIMER();
 
 	return nActuallyCreate;
 }
@@ -1687,7 +1687,7 @@ void TFXParticleInstance::RenderPages(TRndCamera* pCamera, TParticlePage* pPages
 
 void TFXParticleInstance::UpdateParticles(float aElapsedTime, EParticleList aList, const TVector& vMovementDiff, const TVector& vMovementNorm) // FUNCTION: SHH 0x11003b70 // STUB: SHH360 0x8283c1a8
 {
-	TTimerManager::PushTimer(__FILE__, __LINE__, "TFXParticleInstance::UpdateParticles");
+	RND_PUSH_TIMER("TFXParticleInstance::UpdateParticles");
 	ASSERT(GetTemplate().IsPtrValid());
 
 	TResource<TFXParticleTemplate>& pTemplate = reinterpret_cast<TResource<TFXParticleTemplate>&>(GetTemplate());
@@ -1825,7 +1825,7 @@ void TFXParticleInstance::UpdateParticles(float aElapsedTime, EParticleList aLis
 
 		if (*ppPageList == NULL)
 		{
-			TTimerManager::PopTimer(__FILE__, __LINE__);
+			RND_POP_TIMER();
 			return;
 		}
 
@@ -2144,7 +2144,7 @@ void TFXParticleInstance::UpdateParticles(float aElapsedTime, EParticleList aLis
 		}
 	}
 
-	TTimerManager::PopTimer(__FILE__, __LINE__);
+	RND_POP_TIMER();
 }
 
 bool TFXParticleInstance::IsFinished() const // FUNCTION: SHH 0x11005d20 // FUNCTION: SHH360 0x82838698

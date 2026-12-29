@@ -91,7 +91,7 @@ public:
 	void SynchronizeForMultithreading();
 	void ReferenceCountIncrement();
 	void ReferenceCountDecrement();
-	unsigned int GetReferenceCount() const { return m_ReferenceCount; }
+	unsigned int GetReferenceCount() const { return m_ReferenceCount; } // FUNCTION: SHH360 0x82885cb0
 
 protected:
 	static void CopyBase(const TRndTextureProcedure* pBase, TRndTextureProcedure* pInstance);
@@ -175,7 +175,7 @@ inline const char* TRndTextureProcedure::XML_GetInstName() const // FUNCTION: SH
 	return XML_GetName();
 }
 
-inline TRndTextureProcedure::ProcedureType TRndTextureProcedure::GetType()
+inline TRndTextureProcedure::ProcedureType TRndTextureProcedure::GetType() // FUNCTION: SHH360 0x82883d48
 {
 	return m_Type;
 }
@@ -185,7 +185,7 @@ inline TIDString TRndTextureProcedure::GetName() const
 	return m_Name;
 }
 
-inline void TRndTextureProcedure::ReferenceCountIncrement()
+inline void TRndTextureProcedure::ReferenceCountIncrement() // FUNCTION: SHH360 0x82883d80
 {
 	++m_ReferenceCount;
 }

@@ -5,14 +5,14 @@
 #include "../../material/RndDynamicTexture.h"
 #include "StdAssert.h"
 #include "StdMemory.h"
+#include <ppcintrinsics.h>
 
-
-
-
-
-
-
-
+static inline void FlushPlaneForGPU(void* pBuffer, unsigned int size)
+{
+	unsigned char* p = static_cast<unsigned char*>(pBuffer);
+	for (unsigned int offset = 0; offset < size; offset += 128, p += 128)
+		__dcbst(0, p);
+}
 
 
 void TRndMoviePlayerPlatformSpecificData::AllocateTexturesForBink() // FUNCTION: SHH360 0x82992718
@@ -130,5 +130,18 @@ void TRndMoviePlayerPlatformSpecificData::AllocateTexturesForBink() // FUNCTION:
 
 
 
-// STUB: SHH360 0x82992ba8 // FlushCacheForGPU needs the Xbox member declaration in RndMoviePlayer.h.
+void TRndMoviePlayerPlatformSpecificData::FlushCacheForGPU() // FUNCTION: SHH360 0x82992ba8
+{
+
+
+	unsigned int frameID = GetFinishedFrameID();
+	FlushPlaneForGPU(m_BinkBuffers.Frames[frameID].YPlane.Buffer, m_textureSizes[0]);
+	FlushPlaneForGPU(m_BinkBuffers.Frames[frameID].cRPlane.Buffer, m_textureSizes[1]);
+	FlushPlaneForGPU(m_BinkBuffers.Frames[frameID].cBPlane.Buffer, m_textureSizes[2]);
+
+	if (m_bHasAlpha)
+	{
+		FlushPlaneForGPU(m_BinkBuffers.Frames[frameID].APlane.Buffer, m_textureSizes[3]);
+	}
+}
 #endif

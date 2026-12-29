@@ -13,6 +13,19 @@
 #include "../../../Standard/StdMem_Track.h"
 #include "RndReflectionPlane.h"
 enum { MAX_REFLECTION_TEXTURES = 4 };
+#ifdef _XBOX
+static bool gReflectionTextureProcessed[MAX_REFLECTION_TEXTURES] = {};
+static TRndCamera* gReflectionCameras[MAX_REFLECTION_TEXTURES] = {};
+static TRndTexture* gReflectionTextures[MAX_REFLECTION_TEXTURES] = {};
+static unsigned int s_refCounter = 0;
+static unsigned int gNumUsedReflectionTextures = 0;
+static TRndTexture* gReflectionDepthTarget = NULL;
+static TRndTexture* gReflectionBlurTarget = NULL;
+static TRndTexture** gReflectionMipTargets = NULL;
+static unsigned int gNumReflectionMipLevels = 4;
+static TRndPShader* gpPShaderBlur = NULL;
+static TRndPShader* gpPShaderCopy = NULL;
+#else
 static bool gReflectionTextureProcessed[MAX_REFLECTION_TEXTURES]; // GLOBAL: SHH 0x11e56190
 // Array names inferred from the camera and render-target assignments.
 static TRndCamera* gReflectionCameras[MAX_REFLECTION_TEXTURES]; // GLOBAL: SHH 0x11e56194
@@ -25,22 +38,9 @@ static TRndTexture** gReflectionMipTargets; // GLOBAL: SHH 0x11e561c4
 static unsigned int gNumReflectionMipLevels = 4; // GLOBAL: SHH 0x11901004
 static TRndPShader* gpPShaderBlur; // GLOBAL: SHH 0x11e561c8
 static TRndPShader* gpPShaderCopy; // GLOBAL: SHH 0x11e561cc
+#endif
 static const TVector2 s_poissonTaps[8] = { TVector2(0.0f, 0.0f), TVector2(0.527837f, -0.085868f), TVector2(-0.040088f, 0.536087f), TVector2(-0.670445f, -0.179949f), TVector2(-0.419418f, -0.616039f), TVector2(0.440453f, -0.639399f), TVector2(-0.757088f, 0.349334f), TVector2(0.574619f, 0.685879f) }; // GLOBAL: SHH 0x11e561d8
 #include "../../../Standard/PC/StdMathMatrix_pc.hpp"
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
@@ -153,7 +153,7 @@ TRndReflectionAgent::TRndReflectionAgent() // FUNCTION: SHH 0x11125020 // FUNCTI
 
 
 
-void TRndReflectionAgent::LoadShaders() // FUNCTION: SHH 0x11125090 // STUB: SHH360 0x82944ec8
+void TRndReflectionAgent::LoadShaders() // FUNCTION: SHH 0x11125090 // FUNCTION: SHH360 0x82944ec8
 {
 	gpPShaderBlur = TRndShaderLib::GetPShaderByName("BFX_CinemaFilters", "PS_Blur8Tap");
 	gpPShaderCopy = TRndShaderLib::GetPShaderByName("M_Common", "PS_CopyCol");
@@ -164,7 +164,7 @@ void TRndReflectionAgent::LoadShaders() // FUNCTION: SHH 0x11125090 // STUB: SHH
 
 
 
-void TRndReflectionAgent::UnloadShaders() // FUNCTION: SHH 0x111250d0 // STUB: SHH360 0x82944f28
+void TRndReflectionAgent::UnloadShaders() // FUNCTION: SHH 0x111250d0 // FUNCTION: SHH360 0x82944f28
 {
 	TRndShaderLib::ReleasePShader(gpPShaderBlur);
 	gpPShaderBlur = 0;
@@ -177,7 +177,7 @@ void TRndReflectionAgent::UnloadShaders() // FUNCTION: SHH 0x111250d0 // STUB: S
 
 
 
-TRndReflectionAgent::~TRndReflectionAgent() // FUNCTION: SHH 0x11125110 // STUB: SHH360 0x82944f78
+TRndReflectionAgent::~TRndReflectionAgent() // FUNCTION: SHH 0x11125110 // FUNCTION: SHH360 0x82944f78
 {
 	if (--s_refCounter == 0)
 	{
@@ -204,7 +204,7 @@ void TRndReflectionAgent::BeginFrame() // FUNCTION: SHH 0x111252c0 // FUNCTION: 
 {
 }
 
-TRndTexture* GetReflectionTexture(TRndCamera* pCamera) // FUNCTION: SHH 0x111252d0 // STUB: SHH360 0x829450c0
+TRndTexture* GetReflectionTexture(TRndCamera* pCamera) // FUNCTION: SHH 0x111252d0 // FUNCTION: SHH360 0x829450c0
 {
 	if (gNumUsedReflectionTextures < MAX_REFLECTION_TEXTURES)
 	{
@@ -221,7 +221,7 @@ TRndTexture* GetReflectionTexture(TRndCamera* pCamera) // FUNCTION: SHH 0x111252
 	}
 }
 
-TRndCameraCache* TRndReflectionAgent::InsertReflectionCameras(TRndCameraCache* pCameraCache, TRndReflectionPlaneSectorInfo** ppReflectionPlaneSectorInfo) // FUNCTION: SHH 0x111253a0 // STUB: SHH360 0x829454a8
+TRndCameraCache* TRndReflectionAgent::InsertReflectionCameras(TRndCameraCache* pCameraCache, TRndReflectionPlaneSectorInfo** ppReflectionPlaneSectorInfo) // FUNCTION: SHH 0x111253a0 // FUNCTION: SHH360 0x829454a8
 {
 	TRndCameraCache* pCameraCacheRunner = pCameraCache;
 	TRndCameraCache* pCameraCacheHead = pCameraCache;

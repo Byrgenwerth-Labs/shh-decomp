@@ -4,30 +4,26 @@
 #include "../../RndMode.h"
 #ifdef _XBOX
 #include <xtl.h>
+enum eRndAllocationPolicy;
 extern bool g_bAllocatingSurface[16];
 void InitSurfacePool(unsigned int numSurfaces);
 void ShutdownSurfacePool();
 #endif
-
-struct TRndVShader;
-struct TRndPShader;
+struct TRndVShader; struct TRndPShader;
 struct TRndTexture;
 struct TVector4;
-struct TRndColor;
-struct TColor;
+struct TRndColor; struct TColor;
 struct TRndStateValue;
 union _StateVal;
 enum TRndSamplerState;
 #ifdef _XBOX
 #include "RndResource_DX9.h"
-
 enum TRndIndexStride
 {
 	RND_INDEX_UNKNOWN = 0,
 	RND_INDEX_16 = 1,
 	RND_INDEX_32 = 2
 };
-
 enum TRndPrimitiveType
 {
 	RND_PRIMITIVE_TRILIST = D3DPT_TRIANGLELIST,
@@ -40,12 +36,9 @@ enum TRndPrimitiveType
 	RND_PRIMITIVE_MAXNUM = -1
 };
 #else
-struct TRndVertexBufferResource;
-struct TRndIndexBufferResource;
+struct TRndVertexBufferResource; struct TRndIndexBufferResource;
 #endif
-struct _D3DVIEWPORT9;
-struct tagRECT;
-
+struct _D3DVIEWPORT9; struct tagRECT;
 // Static shader interface used by materials.
 struct IDirect3DVertexDeclaration9;
 struct TRndFrameBuffer;
@@ -81,12 +74,19 @@ protected:
 	static tagRECT m_currentScissor;
 #ifdef _XBOX
 	static bool m_bTiledRendering;
+	enum { RND_MAX_DEFERRED_FENCES = 128 };
+	static volatile unsigned int* m_deferredFences[RND_MAX_DEFERRED_FENCES]; // volatile: Slayer_r.pdb TRndPlatformDriver::m_deferredFences
+	static unsigned int m_numDeferredFences;
 	static bool Resolve(unsigned int idx, TRndTexture* pSrcTexture, TRndTexture* pDestTexture, unsigned int mipLevel, unsigned int sliceID, struct TRectangle* pSrcArea, TRectangle* pDestArea);
 private:
 	static void FlagAsDirty(TRndTexture* pTexture, unsigned int renderTargetIndex);
 protected:
+	static void EvictIfNotUsed(unsigned int requiredColorTileSize, eRndAllocationPolicy allocPolicy);
 	static void AllocateEDRAMForRenderTargets(const TRndFrameBuffer& newFrameBuffer);
 public:
+	static void AddDeferredFence(volatile unsigned int* pDeferredFence); // volatile: Slayer_r.pdb TRndPlatformDriver::AddDeferredFence
+	static unsigned int CreateRenderTarget(unsigned int width, unsigned int height, unsigned int format, unsigned int sampleFormat, unsigned int sampleQuality, D3DSurface** ppSurface, unsigned int colorLocation);
+	static unsigned int CreateDepthStencil(unsigned int width, unsigned int height, unsigned int format, unsigned int sampleFormat, unsigned int sampleQuality, D3DSurface** ppSurface, unsigned int colorLocation, unsigned int hiZLocation);
 	static void InitEDRAM();
 	static void ShutdownEDRAM();
 	static bool FreeOldSurfaces();
@@ -99,7 +99,6 @@ public:
 public:
 	static void ResetQueryCount() { m_queryIndex = 0; } // FUNCTION: SHH360 0x82981650 ?ResetQueryCount@TRndPlatformDriver@@SAXXZ
 };
-
 #ifdef _XBOX
 struct TRndDriver : public TRndPlatformDriver
 #else
@@ -121,7 +120,8 @@ private:
 	static bool InternalSet(unsigned int state, unsigned int value);
 	static const _StateVal& Current(unsigned int state);
 public:
-	#ifdef _XBOX
+#ifdef _XBOX
+	static unsigned int InsertFence(); static void BlockOnFence(unsigned int fenceId);
 	static bool IsFencePending(unsigned int fenceId) // FUNCTION: SHH360 0x8298b2f0
 	{
 		return gpD3DDevice->IsFencePending(fenceId) != FALSE;

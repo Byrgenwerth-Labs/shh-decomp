@@ -20,7 +20,7 @@ TSList<TRndClothMeshInterface*> TRndClothMeshInterface::m_currentListOfInterface
 THashMulti<TRndClothMeshInterface::TRndClothSharedResource> TRndClothMeshInterface::m_sharedResourcesHash;
 // include: c:\slayer\PC\Slayer\Standard
 #include "../../../Standard/StdRandom.h"
-#include "../../../Standard/StdTimer.h"
+#include "../RndTimers.h"
 #include "RndRenderable.h"
 #include "RndGeometry.h"
 #include "RndMesh.h"
@@ -1482,8 +1482,8 @@ void TRndClothMesh::InterpolateExternalTaperedCapsuleConstraints(float lerpAmoun
 
 
 
-void TRndClothMesh::UpdateInternalCollisionPrimitives(const TRndDynamicRenderable* pParentRenderable) // FUNCTION: SHH 0x11036060 // STUB: SHH360 0x828545b8
-{	TTimerManager::PushTimer(__FILE__, __LINE__, "Cloth_UpdateInternalCollisionPrimitives");
+void TRndClothMesh::UpdateInternalCollisionPrimitives(const TRndDynamicRenderable* pParentRenderable) // FUNCTION: SHH 0x11036060 // FUNCTION: SHH360 0x828545b8
+{	RND_PUSH_TIMER("Cloth_UpdateInternalCollisionPrimitives");
 	const unsigned int numSkinningInfluences = 1;
 	if (pParentRenderable)
 	{
@@ -1600,14 +1600,14 @@ void TRndClothMesh::UpdateInternalCollisionPrimitives(const TRndDynamicRenderabl
 
 
 
-	TTimerManager::PopTimer(__FILE__, __LINE__);
+	RND_POP_TIMER();
 }
 
 
 
-void TRndClothMesh::UpdateAttachmentPoints(const TRndDynamicRenderable* pParentRenderable, unsigned int boneGroupID) // FUNCTION: SHH 0x11036a80 // MATCH-PENDING: R17, grouped matrix products preserve 0x111253a0 only with an unconfirmed TVector(n) conversion in one TPlane::Compute branch. // STUB: SHH360 0x82854cb0
+void TRndClothMesh::UpdateAttachmentPoints(const TRndDynamicRenderable* pParentRenderable, unsigned int boneGroupID) // FUNCTION: SHH 0x11036a80 // MATCH-PENDING: R17, grouped matrix products preserve 0x111253a0 only with an unconfirmed TVector(n) conversion in one TPlane::Compute branch. // FUNCTION: SHH360 0x82854cb0
 {
-	TTimerManager::PushTimer(__FILE__, __LINE__, "Cloth_UpdateAttachmentPoints");
+	RND_PUSH_TIMER("Cloth_UpdateAttachmentPoints");
 
 	if (pParentRenderable)
 	{
@@ -1645,7 +1645,7 @@ void TRndClothMesh::UpdateAttachmentPoints(const TRndDynamicRenderable* pParentR
 		}
 	}
 
-	TTimerManager::PopTimer(__FILE__, __LINE__);
+	RND_POP_TIMER();
 }
 
 bool TRndClothMesh::IsAnAttachmentPoint(unsigned int vertIndex) const // FUNCTION: SHH 0x11036c50 // FUNCTION: SHH360 0x828525b0
@@ -2204,7 +2204,7 @@ void TRndClothMesh::UpdateAllSimulations(TRndClothDeferredJob* pJob) // FUNCTION
 		float timeStepSave = pClothMesh->m_timeStep;
 		bool bTeleported = pJob->m_bTeleported;
 
-		TTimerManager::PushTimer(__FILE__, __LINE__, "ClothMeshUpdate");
+		RND_PUSH_TIMER("ClothMeshUpdate");
 		do
 		{
 			if (!pClothMesh->m_bIsActive || !TRndClothMeshInterface::GetEnabledAllClothMeshes())
@@ -2214,7 +2214,7 @@ void TRndClothMesh::UpdateAllSimulations(TRndClothDeferredJob* pJob) // FUNCTION
 
 
 
-			TTimerManager::PushTimer(__FILE__, __LINE__, "ClothMeshUpdateTimestepGlobalForces");
+			RND_PUSH_TIMER("ClothMeshUpdateTimestepGlobalForces");
 			unsigned int numIterations;
 			float timeStep;
 			pClothMesh->GetCurrentIterationsAndTimestep(numIterations, timeStep);
@@ -2234,7 +2234,7 @@ void TRndClothMesh::UpdateAllSimulations(TRndClothDeferredJob* pJob) // FUNCTION
 
 
 
-			TTimerManager::PopTimer(__FILE__, __LINE__);
+			RND_POP_TIMER();
 			for (unsigned int i = 0; i < numIterations; ++i)
 			{
 				float lerpAmount = (float)(i + 1) * ooNumIterations;
@@ -2244,29 +2244,29 @@ void TRndClothMesh::UpdateAllSimulations(TRndClothDeferredJob* pJob) // FUNCTION
 
 
 
-				TTimerManager::PushTimer(__FILE__, __LINE__, "ClothMeshInterpolateBindings");
+				RND_PUSH_TIMER("ClothMeshInterpolateBindings");
 				pClothMesh->InterpolateAllBindings(lerpAmount);
 
 
 
-				TTimerManager::PopTimer(__FILE__, __LINE__);
+				RND_POP_TIMER();
 
-				TTimerManager::PushTimer(__FILE__, __LINE__, "ClothMeshExternalTaperedCapsules");
+				RND_PUSH_TIMER("ClothMeshExternalTaperedCapsules");
 				pClothMesh->InterpolateExternalTaperedCapsuleConstraints(lerpAmount);
 
 
 
-				TTimerManager::PopTimer(__FILE__, __LINE__);
+				RND_POP_TIMER();
 
-				TTimerManager::PushTimer(__FILE__, __LINE__, "ClothMeshClearPositionWeights");
+				RND_PUSH_TIMER("ClothMeshClearPositionWeights");
 				pClothMesh->ClearCurrentPositionWeights();
 
 
 
-				TTimerManager::PopTimer(__FILE__, __LINE__);
+				RND_POP_TIMER();
 
 
-				TTimerManager::PushTimer(__FILE__, __LINE__, "ClothMeshInternalCollisionConstraints");
+				RND_PUSH_TIMER("ClothMeshInternalCollisionConstraints");
 				pClothMesh->ApplyTriangleTaperedCapsuleConstraints();
 				pClothMesh->ApplyTaperedCapsuleConstraints();
 
@@ -2280,62 +2280,62 @@ void TRndClothMesh::UpdateAllSimulations(TRndClothDeferredJob* pJob) // FUNCTION
 
 
 
-				TTimerManager::PopTimer(__FILE__, __LINE__);
+				RND_POP_TIMER();
 
 
-				TTimerManager::PushTimer(__FILE__, __LINE__, "ClothMeshExternalCollisionConstraints");
+				RND_PUSH_TIMER("ClothMeshExternalCollisionConstraints");
 				if (pClothMesh->m_collisionFlags & 4)
 					pClothMesh->ApplyExternalTaperedCapsuleConstraints();
 
 
 
-				TTimerManager::PopTimer(__FILE__, __LINE__);
+				RND_POP_TIMER();
 
 
-				TTimerManager::PushTimer(__FILE__, __LINE__, "ClothMeshIntegrate");
+				RND_PUSH_TIMER("ClothMeshIntegrate");
 				pClothMesh->Integrate();
 
 
 
-				TTimerManager::PopTimer(__FILE__, __LINE__);
+				RND_POP_TIMER();
 
 
-				TTimerManager::PushTimer(__FILE__, __LINE__, "ClothMeshEdgeConstraints0");
+				RND_PUSH_TIMER("ClothMeshEdgeConstraints0");
 				pClothMesh->ApplyEdgeConstraints();
 
 
 
-				TTimerManager::PopTimer(__FILE__, __LINE__);
+				RND_POP_TIMER();
 
 
-				TTimerManager::PushTimer(__FILE__, __LINE__, "ClothMeshStiffConstraints");
+				RND_PUSH_TIMER("ClothMeshStiffConstraints");
 				pClothMesh->ApplyStiffConstraints();
 
 
 
-				TTimerManager::PopTimer(__FILE__, __LINE__);
+				RND_POP_TIMER();
 
 
-				TTimerManager::PushTimer(__FILE__, __LINE__, "ClothMeshEdgeConstraints1");
+				RND_PUSH_TIMER("ClothMeshEdgeConstraints1");
 				pClothMesh->ApplyEdgeConstraints();
 
 
 
-				TTimerManager::PopTimer(__FILE__, __LINE__);
+				RND_POP_TIMER();
 
 
-				TTimerManager::PushTimer(__FILE__, __LINE__, "ClothMeshAttachmentConstraints");
+				RND_PUSH_TIMER("ClothMeshAttachmentConstraints");
 				pClothMesh->ApplyAttachmentConstraints();
 
 
 
-				TTimerManager::PopTimer(__FILE__, __LINE__);
+				RND_POP_TIMER();
 
-				TTimerManager::PushTimer(__FILE__, __LINE__, "ClothMeshBoundConstraints");
+				RND_PUSH_TIMER("ClothMeshBoundConstraints");
 				pClothMesh->ApplyBoundConstraints();
 
 
-				TTimerManager::PopTimer(__FILE__, __LINE__);
+				RND_POP_TIMER();
 			}
 			if (bTeleported)
 			{
@@ -2351,7 +2351,7 @@ void TRndClothMesh::UpdateAllSimulations(TRndClothDeferredJob* pJob) // FUNCTION
 
 
 
-		TTimerManager::PopTimer(__FILE__, __LINE__);
+		RND_POP_TIMER();
 		pClothMesh->HandleDeferredReset();
 
 
@@ -2364,7 +2364,7 @@ void TRndClothMesh::UpdateAllSimulations(TRndClothDeferredJob* pJob) // FUNCTION
 
 
 
-		TTimerManager::PushTimer(__FILE__, __LINE__, "ClothMeshUpdateRenderData");
+		RND_PUSH_TIMER("ClothMeshUpdateRenderData");
 		if (pClothMesh->m_bIsActive || !pClothMesh->m_bSimulationRanOnceAtLeast)
 			pClothMesh->UpdateRenderData(false);
 
@@ -2373,7 +2373,7 @@ void TRndClothMesh::UpdateAllSimulations(TRndClothDeferredJob* pJob) // FUNCTION
 
 
 
-		TTimerManager::PopTimer(__FILE__, __LINE__);
+		RND_POP_TIMER();
 		pClothMesh->m_bSimulationRanOnceAtLeast = true;
 		pClothMesh->RenderDebugCollisionPrimitives();
 		pJob = pJob->m_pNext;

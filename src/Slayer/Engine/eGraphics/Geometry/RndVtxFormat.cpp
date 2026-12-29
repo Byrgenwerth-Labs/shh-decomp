@@ -6,16 +6,20 @@
 #include "../../../Standard/StdTrivialMemoryPool.h"
 
 enum { MAX_REGISTERED_FORMATS = 256 };
+#ifdef _XBOX
+static TRndVtxFormat* s_vtxFormatDB[MAX_REGISTERED_FORMATS] = {};
+static unsigned int s_vtxFormatCnt = 0;
+static unsigned short s_currentAttributeID = 0;
+static unsigned short s_numVtxAttributes = 0;
+#else
 static TRndVtxFormat* s_vtxFormatDB[MAX_REGISTERED_FORMATS];
 static unsigned int s_vtxFormatCnt;
 static unsigned short s_currentAttributeID;
 static unsigned short s_numVtxAttributes;
+#endif
 
 enum { MAX_VTX_ATTRIBUTES = 64 };
 static TRndVtxAttribute s_pVtxAttributes[MAX_VTX_ATTRIBUTES];
-
-
-
 
 // GLOBAL: SHH 0x11900924
 unsigned short gpVtxAttributeByteSizesLookupTable[RND_VTXATTRIBUTESIZE_NUMTYPES] =
@@ -23,10 +27,6 @@ unsigned short gpVtxAttributeByteSizesLookupTable[RND_VTXATTRIBUTESIZE_NUMTYPES]
 	2, 4, 6, 8, 4, 8, 12, 16, 1, 2,
 	3, 4, 2, 4, 6, 8, 4, 4, 4, 8
 };
-
-
-
-
 
 // GLOBAL: SHH 0x119008a4
 const char* s_vtxAttribUsageName[RND_VTXATTRIBUTEUSAGE_NUMTYPES] =
@@ -72,7 +72,7 @@ static TIDString s_vtxFormatName;
 
 
 
-void TRndVtxFormat::Init() // FUNCTION: SHH 0x1105bb90 // STUB: SHH360 0x828759f0
+void TRndVtxFormat::Init() // FUNCTION: SHH 0x1105bb90 // FUNCTION: SHH360 0x828759f0
 {
 	s_vtxFormatCnt = 0;
 	s_currentAttributeID = 0;

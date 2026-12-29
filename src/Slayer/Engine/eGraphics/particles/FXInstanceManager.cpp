@@ -5,13 +5,14 @@
 #include "StdMem_Helper.h"
 #include "StdMemory.h"
 #include "StdSimple.h"
-
 template <class T>
 struct TEffectInstanceFixedPool
 {
 protected:
 	enum { INVALID_INDEX = 0xFFFF };
-
+#ifdef _XBOX
+	typedef T TItem;
+#else
 	struct TDustinIsShit
 	{
 		T m_instance;
@@ -24,19 +25,27 @@ protected:
 		static void operator delete(void*) {}
 		static void operator delete(void*, TDustinIsShit*) {}
 	};
+	typedef TDustinIsShit TItem;
+#endif
 
 private:
-	TDustinIsShit* m_pMasterList;
-	TDustinIsShit* m_pFreeList;
+	TItem* m_pMasterList;
+	TItem* m_pFreeList;
 	int m_nCount;
 	int m_nActive;
 	int m_nAllocated;
 	int m_nFreed;
 
+#ifdef _XBOX
+public:
+	T* Free(T* pItem);
+#else
+public:
+	void Free(T* pItem);
 protected:
-	TDustinIsShit* GetItem(unsigned short nIndex);
-	int GetIndex(TDustinIsShit* pItem);
-
+#endif
+	TItem* GetItem(unsigned short nIndex);
+	int GetIndex(TItem* pItem);
 public:
 	TEffectInstanceFixedPool(int nCount = 0) : m_pMasterList(0) { Init(nCount); }
 	~TEffectInstanceFixedPool() { Clear(); }
@@ -44,19 +53,10 @@ public:
 	void Reset();
 	void Clear();
 	T* Allocate();
-	void Free(T* pItem);
 };
-
-
-
-
-
-
-
-
-
-
-
+#ifdef _XBOX
+#include "FXInstancePool_X360.h"
+#else
 template <class T>
 typename TEffectInstanceFixedPool<T>::TDustinIsShit* TEffectInstanceFixedPool<T>::GetItem(unsigned short nIndex)
 {
@@ -114,58 +114,59 @@ inline void TEffectInstanceFixedPool<T>::Reset()
 	ASSERTMSG(m_nCount > 3, TString("TEffectInstanceFixedPool::Reset() - The fixed pool only has %d elements!  Are you CRAZY?!?  Why do you even need a fixed pool?  -DAM", m_nCount));
 
 	TDustinIsShit* pItem = m_pMasterList;
-	if (pItem->Allocated())
-		delete pItem;
+	if (pItem->Allocated()) delete pItem;
 	pItem->SetLinks(INVALID_INDEX, 1);
-
 	++pItem;
-
 	for (int i = 1; i < m_nCount - 1; ++i)
 	{
-		if (pItem->Allocated())
-			delete pItem;
-		pItem->SetLinks(static_cast<unsigned short>(i - 1),
-			static_cast<unsigned short>(i + 1));
+		if (pItem->Allocated()) delete pItem;
+		pItem->SetLinks(static_cast<unsigned short>(i - 1), static_cast<unsigned short>(i + 1));
 		++pItem;
 	}
-
-	if (pItem->Allocated())
-		delete pItem;
+	if (pItem->Allocated()) delete pItem;
 	pItem->SetLinks(static_cast<unsigned short>(m_nCount - 2), INVALID_INDEX);
-
 	m_nActive = 0;
 	m_nAllocated = 0;
 	m_nFreed = 0;
 	m_pFreeList = m_pMasterList;
 }
-
-
+#endif
+#ifdef _XBOX
 template <class T>
-inline void TEffectInstanceFixedPool<T>::Clear()
+inline T* TEffectInstanceFixedPool<T>::Free(T* pItem)
 {
-	if (m_pMasterList)
-	{
-		Reset();
-		if (!Mem_DataIsInGlobalHeap(m_pMasterList))
-			Mem_Free(m_pMasterList);
-	}
-	m_pMasterList = 0;
-	m_pFreeList = 0;
-	m_nCount = 0;
-	m_nActive = 0;
-	m_nAllocated = 0;
-	m_nFreed = 0;
+	ASSERT(pItem);
+	ASSERT(((Slong)pItem >= (Slong)m_pMasterList) && ((Slong)pItem < ((Slong)m_pMasterList + (sizeof(T) * m_nCount))));
+
+	T* pPrev = GetItem(pItem->GetPrev());
+	T* pNext = GetItem(pItem->GetNext());
+
+	if (pPrev)
+		pPrev->SetIndices(pPrev->GetPrev(), pItem->GetNext());
+
+	if (pNext)
+		pNext->SetIndices(pItem->GetPrev(), pNext->GetNext());
+
+	pItem->SetIndices(INVALID_INDEX, static_cast<unsigned short>(GetIndex(m_pFreeList)));
+	pItem->Reset(TMatrix4());
+	m_pFreeList = pItem;
+	--m_nActive;
+	++m_nFreed;
+
+	return pNext;
 }
+#endif
 
 
 
 
 
-
+#ifndef _XBOX
 template <class T>
 inline T* TEffectInstanceFixedPool<T>::Allocate()
 {
 	ASSERT((m_nActive >= 0) && (m_nActive <= m_nCount));
+
 	TDustinIsShit* pItem = m_pFreeList;
 	if (m_pFreeList)
 	{
@@ -178,7 +179,6 @@ inline T* TEffectInstanceFixedPool<T>::Allocate()
 	}
 	return 0;
 }
-
 
 
 
@@ -201,6 +201,7 @@ inline void TEffectInstanceFixedPool<T>::Free(T* pItem)
 	--m_nActive;
 	++m_nFreed;
 }
+#endif
 
 struct TEffectsInstanceListData
 {
@@ -210,7 +211,11 @@ struct TEffectsInstanceListData
 	void SetParticleInstanceSize(unsigned int nSize) { m_aParticleInstList.Init(nSize); }
 	void SetMeshInstanceSize(unsigned int nSize) { m_aMeshInstList.Init(nSize); }
 	TFXInstance* AllocInstance(TResource<TFXTemplate>& pTemplate);
+#ifdef _XBOX
+	TFXInstance* FreeInstance(TFXInstance* pFree);
+#else
 	void FreeInstance(TFXInstance* pFree);
+#endif
 	int GetInstancePeak(TFXType aInstanceType) { return m_nInstancePeak[aInstanceType]; }
 	int GetInstanceActive(TFXType aInstanceType) { return m_nInstanceActive[aInstanceType]; }
 
@@ -238,47 +243,42 @@ inline TEffectsInstanceListData::~TEffectsInstanceListData()
 
 inline void TEffectsInstanceListData::Reset()
 {
+#ifndef _XBOX
 	for (int i = 0, count = FXTOTAL; i < count; ++i)
 	{
 		m_nInstanceActive[i] = 0;
 		m_nInstancePeak[i] = 0;
 	}
+#endif
 	m_aMeshInstList.Reset();
 	m_aParticleInstList.Reset();
 }
-
-
-
-
-
-
+#ifdef _XBOX
+inline TFXInstance* TEffectsInstanceListData::FreeInstance(TFXInstance* pFree) // STUB: SHH360 0x828357b8 // The prototype asserts at line 295, inside the PC allocation path.
+{
+	ASSERTMSG(pFree, TString("TFXEffectsInstanceManager::FreeInstance() - No instance to delete!"));
+	TFXInstance* pNext;
+	TFXType type = pFree->GetType();
+	switch (type)
+	{
+	case FXPARTICLE:
+		pNext = m_aParticleInstList.Free(static_cast<TFXParticleInstance*>(pFree));
+		break;
+	case FXMESH:
+		pNext = m_aMeshInstList.Free(static_cast<TFXMeshInstance*>(pFree));
+		break;
+	case FXSTRIP:
+		delete pFree;
+	default:
+		pNext = 0;
+		break;
+	}
+	--m_nInstanceActive[type];
+	return pNext;
+}
+#endif
 inline TFXInstance* TEffectsInstanceListData::AllocInstance(TResource<TFXTemplate>& pTemplate)
 {
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 	ASSERTMSG(pTemplate.IsPtrValid(), TString("TEffectsInstanceListData::AllocInstance() - Invalid template passed in!  This should NEVER occur."));
 
 	TFXInstance* pOut;
@@ -329,7 +329,7 @@ typedef TPersistentData<TEffectsInstanceListData> TEffectsInstanceData;
 
 
 
-
+#ifndef _XBOX
 inline void TEffectsInstanceListData::FreeInstance(TFXInstance* pFree)
 {
 	ASSERTMSG(pFree, TString("TFXEffectsInstanceManager::FreeInstance() - No instance to delete!"));
@@ -348,7 +348,7 @@ inline void TEffectsInstanceListData::FreeInstance(TFXInstance* pFree)
 	}
 	--m_nInstanceActive[type];
 }
-
+#endif
 void TFXEffectsInstanceManager::Init() // FUNCTION: SHH 0x10ffacc0 // FUNCTION: SHH360 0x82835c48
 {
 	TEffectsInstanceData::Init();
@@ -359,7 +359,7 @@ void TFXEffectsInstanceManager::Deinit() // FUNCTION: SHH 0x10ffacd0 // FUNCTION
 	TEffectsInstanceData::Deinit();
 }
 
-void TFXEffectsInstanceManager::Reset() // FUNCTION: SHH 0x10fface0 // STUB: SHH360 0x828358c0
+void TFXEffectsInstanceManager::Reset() // FUNCTION: SHH 0x10fface0 // FUNCTION: SHH360 0x828358c0
 {
 	TEffectsInstanceData::Get().Reset();
 }
@@ -388,23 +388,46 @@ TFXInstance* TFXEffectsInstanceManager::AllocDynamicInstance(TResource<TFXTempla
 {
 	return TEffectsInstanceData::FastGet().AllocInstance(pTemplate);
 }
-
+#ifndef _XBOX
 void TFXEffectsInstanceManager::FreeDynamicInstance(TFXInstance* pInstance) // FUNCTION: SHH 0x10ffae20
 {
 	TEffectsInstanceData::FastGet().FreeInstance(pInstance);
 }
 
-// FUNCTION: SHH 0x10ffaea0 ?Reset@TEffectsInstanceListData@@QAEXXZ // STUB: SHH360 0x82834f70
+template <class T>
+inline void TEffectInstanceFixedPool<T>::Clear()
+{
+	if (m_pMasterList)
+	{
+		Reset();
+		if (!Mem_DataIsInGlobalHeap(m_pMasterList))
+			Mem_Free(m_pMasterList);
+	}
+	m_pMasterList = 0;
+	m_pFreeList = 0;
+	m_nCount = 0;
+	m_nActive = 0;
+	m_nAllocated = 0;
+	m_nFreed = 0;
+}
+#else
+TFXInstance* TFXEffectsInstanceManager::FreeDynamicInstance(TFXInstance* pInstance) // FUNCTION: SHH360 0x828359e8
+{
+	return TEffectsInstanceData::FastGet().FreeInstance(pInstance);
+}
+#endif
+
+// FUNCTION: SHH 0x10ffaea0 ?Reset@TEffectsInstanceListData@@QAEXXZ // FUNCTION: SHH360 0x82834f70
 // FUNCTION: SHH 0x10ffaf20 ?AllocInstance@TEffectsInstanceListData@@QAEPAUTFXInstance@@AAU?$TResource@UTFXTemplate@@@@@Z // STUB: SHH360 0x828355d0
 // FUNCTION: SHH 0x10ffb240 ?FreeInstance@TEffectsInstanceListData@@QAEXPAUTFXInstance@@@Z
-// FUNCTION: SHH 0x10ffb400 ?Init@?$TEffectInstanceFixedPool@UTFXParticleInstance@@@@QAEXH@Z // STUB: SHH360 0x82834fe0
+// FUNCTION: SHH 0x10ffb400 ?Init@?$TEffectInstanceFixedPool@UTFXParticleInstance@@@@QAEXH@Z // FUNCTION: SHH360 0x82834fe0
 // FUNCTION: SHH 0x10ffb4a0 ?Reset@?$TEffectInstanceFixedPool@UTFXParticleInstance@@@@QAEXXZ // STUB: SHH360 0x82834828
-// FUNCTION: SHH 0x10ffb850 ?Clear@?$TEffectInstanceFixedPool@UTFXParticleInstance@@@@QAEXXZ // STUB: SHH360 0x82834958
+// FUNCTION: SHH 0x10ffb850 ?Clear@?$TEffectInstanceFixedPool@UTFXParticleInstance@@@@QAEXXZ // FUNCTION: SHH360 0x82834958
 // FUNCTION: SHH 0x10ffb8f0 ?Allocate@?$TEffectInstanceFixedPool@UTFXParticleInstance@@@@QAEPAUTFXParticleInstance@@XZ // STUB: SHH360 0x828350b8
 // FUNCTION: SHH 0x10ffba60 ?Free@?$TEffectInstanceFixedPool@UTFXParticleInstance@@@@QAEXPAUTFXParticleInstance@@@Z
-// FUNCTION: SHH 0x10ffbc30 ?Init@?$TEffectInstanceFixedPool@UTFXMeshInstance@@@@QAEXH@Z // STUB: SHH360 0x82835288
+// FUNCTION: SHH 0x10ffbc30 ?Init@?$TEffectInstanceFixedPool@UTFXMeshInstance@@@@QAEXH@Z // FUNCTION: SHH360 0x82835288
 // FUNCTION: SHH 0x10ffbcd0 ?Reset@?$TEffectInstanceFixedPool@UTFXMeshInstance@@@@QAEXXZ // STUB: SHH360 0x828349f8
-// FUNCTION: SHH 0x10ffc080 ?Clear@?$TEffectInstanceFixedPool@UTFXMeshInstance@@@@QAEXXZ // STUB: SHH360 0x82834b28
+// FUNCTION: SHH 0x10ffc080 ?Clear@?$TEffectInstanceFixedPool@UTFXMeshInstance@@@@QAEXXZ // FUNCTION: SHH360 0x82834b28
 // FUNCTION: SHH 0x10ffc120 ?Allocate@?$TEffectInstanceFixedPool@UTFXMeshInstance@@@@QAEPAUTFXMeshInstance@@XZ // STUB: SHH360 0x82835360
 // FUNCTION: SHH 0x10ffc290 ?Free@?$TEffectInstanceFixedPool@UTFXMeshInstance@@@@QAEXPAUTFXMeshInstance@@@Z
 // FUNCTION: SHH 0x10ffc460 ?Init@?$TPersistentData@UTEffectsInstanceListData@@@@SA_NXZ // FUNCTION: SHH360 0x82835b30
@@ -431,3 +454,12 @@ void TFXEffectsInstanceManager::FreeDynamicInstance(TFXInstance* pInstance) // F
 // FUNCTION: SHH360 0x828359f8 ??0?$TEffectInstanceFixedPool@UTFXParticleInstance@@@@QAA@H@Z
 // FUNCTION: SHH360 0x82835a30 ??0?$TEffectInstanceFixedPool@UTFXMeshInstance@@@@QAA@H@Z
 // FUNCTION: SHH360 0x82835a68 ??_GTEffectsInstanceListData@@QAAPAXI@Z
+// FUNCTION: SHH360 0x82834bd8 ??_ETFXParticleInstance@@UAAPAXI@Z
+// FUNCTION: SHH360 0x82834c78 ??_ETFXMeshInstance@@UAAPAXI@Z
+// GetIndex and GetItem assert on lines 98 and 111 of the prototype unit, inside the PC pool implementation.
+// STUB: SHH360 0x82834d18 ?GetIndex@?$TEffectInstanceFixedPool@UTFXParticleInstance@@@@QAAHPAUTFXParticleInstance@@@Z
+// STUB: SHH360 0x82834da8 ?GetItem@?$TEffectInstanceFixedPool@UTFXParticleInstance@@@@QAAPAUTFXParticleInstance@@G@Z
+// STUB: SHH360 0x82834e20 ?GetIndex@?$TEffectInstanceFixedPool@UTFXMeshInstance@@@@QAAHPAUTFXMeshInstance@@@Z
+// STUB: SHH360 0x82834eb0 ?GetItem@?$TEffectInstanceFixedPool@UTFXMeshInstance@@@@QAAPAUTFXMeshInstance@@G@Z
+// FUNCTION: SHH360 0x82835178 ?Free@?$TEffectInstanceFixedPool@UTFXParticleInstance@@@@QAAPAUTFXParticleInstance@@PAU2@@Z
+// FUNCTION: SHH360 0x82835420 ?Free@?$TEffectInstanceFixedPool@UTFXMeshInstance@@@@QAAPAUTFXMeshInstance@@PAU2@@Z

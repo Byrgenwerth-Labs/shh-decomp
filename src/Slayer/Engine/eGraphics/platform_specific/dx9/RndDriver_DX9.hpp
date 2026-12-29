@@ -460,15 +460,29 @@ inline void TRndDriver::SetVertexDeclaration(IDirect3DVertexDeclaration9* pVtxDe
 	}
 }
 #ifdef _XBOX
-inline void TRndDriver::DrawPrimitive(TRndPrimitiveType primType, int offset, int count)
+__forceinline void TRndDriver::DrawPrimitive(TRndPrimitiveType primType, int offset, int count)
 {
 	TRndPlatformDriver::m_frameBufferFlags |= TRndPlatformDriver::m_frameBufferWriteable;
 	gpD3DDevice->DrawPrimitive(static_cast<D3DPRIMITIVETYPE>(primType), offset, count);
 }
-inline void TRndDriver::DrawIndexedPrimitive(TRndPrimitiveType primType, unsigned int baseVertex, unsigned int minVertex, unsigned int maxVertex, unsigned int startIdx, int count)
+__forceinline void TRndDriver::DrawIndexedPrimitive(TRndPrimitiveType primType, unsigned int baseVertex, unsigned int minVertex, unsigned int maxVertex, unsigned int startIdx, int count)
 {
 	TRndPlatformDriver::m_frameBufferFlags |= TRndPlatformDriver::m_frameBufferWriteable;
 	gpD3DDevice->DrawIndexedPrimitive(static_cast<D3DPRIMITIVETYPE>(primType), baseVertex, minVertex, maxVertex, startIdx, count);
+}
+
+
+
+
+
+inline unsigned int TRndDriver::InsertFence() // FUNCTION: SHH360 0x8293fe80
+{
+
+	if (!m_bTiledRendering)
+		return gpD3DDevice->InsertFence();
+
+	return 0;
+
 }
 #else
 inline void TRndDriver::DrawPrimitive(unsigned int primType, unsigned int startVertex, unsigned int primCount)
@@ -482,54 +496,40 @@ inline void TRndDriver::DrawIndexedPrimitive(unsigned int primType, int baseVert
 	gpD3DDevice->DrawIndexedPrimitive(static_cast<D3DPRIMITIVETYPE>(primType), baseVertexIndex, minVertexIndex, numVertices, startIndex, primCount);
 }
 #endif
-#include "../../../../Standard/StdColor.h"
-inline void TRndDriver::ClearFrameBuffer(unsigned int clearFlags, TColor color, float depth, unsigned int stencil)
+
+#ifdef _XBOX
+inline void TRndDriver::BlockOnFence(unsigned int fenceId) // FUNCTION: SHH360 0x8293fea8
 {
-	unsigned int d3dFlags = 0;
-	unsigned int dirtyFlags = 0;
-	if ((clearFlags & 1) && TRndPlatformDriver::m_frameBuffer.m_buffer[0].m_pTexture && (TRndPlatformDriver::m_frameBuffer.m_buffer[0].m_pTexture->m_flags & 2))
-	{
-		d3dFlags |= D3DCLEAR_TARGET;
-		dirtyFlags |= 1;
-		TRndPlatformDriver::m_frameBuffer.m_buffer[0].m_pTexture->m_flags &= ~0x40;
-	}
-	if ((clearFlags & 2) && TRndPlatformDriver::m_frameBuffer.m_buffer[1].m_pTexture && (TRndPlatformDriver::m_frameBuffer.m_buffer[1].m_pTexture->m_flags & 2))
-	{
-		d3dFlags |= D3DCLEAR_TARGET;
-		dirtyFlags |= 2;
-		TRndPlatformDriver::m_frameBuffer.m_buffer[1].m_pTexture->m_flags &= ~0x40;
-	}
-	if ((clearFlags & 4) && TRndPlatformDriver::m_frameBuffer.m_buffer[2].m_pTexture && (TRndPlatformDriver::m_frameBuffer.m_buffer[2].m_pTexture->m_flags & 2))
-	{
-		d3dFlags |= D3DCLEAR_TARGET;
-		dirtyFlags |= 4;
-		TRndPlatformDriver::m_frameBuffer.m_buffer[2].m_pTexture->m_flags &= ~0x40;
-	}
-	if ((clearFlags & 8) && TRndPlatformDriver::m_frameBuffer.m_buffer[3].m_pTexture && (TRndPlatformDriver::m_frameBuffer.m_buffer[3].m_pTexture->m_flags & 2))
-	{
-		d3dFlags |= D3DCLEAR_TARGET;
-		dirtyFlags |= 8;
-		TRndPlatformDriver::m_frameBuffer.m_buffer[3].m_pTexture->m_flags &= ~0x40;
-	}
-	if ((clearFlags & 0x10) && TRndPlatformDriver::m_frameBuffer.m_buffer[4].m_pTexture && (TRndPlatformDriver::m_frameBuffer.m_buffer[4].m_pTexture->m_flags & 4))
-	{
-		d3dFlags |= D3DCLEAR_ZBUFFER;
-		dirtyFlags |= 0x10;
-		TRndPlatformDriver::m_frameBuffer.m_buffer[4].m_pTexture->m_flags &= ~0x40;
-	}
-	if ((clearFlags & 0x20) && TRndPlatformDriver::m_frameBuffer.m_buffer[4].m_pTexture && (TRndPlatformDriver::m_frameBuffer.m_buffer[4].m_pTexture->m_flags & 4))
-	{
-		d3dFlags |= D3DCLEAR_STENCIL;
-		dirtyFlags |= 0x10;
-		TRndPlatformDriver::m_frameBuffer.m_buffer[4].m_pTexture->m_flags &= ~0x40;
-	}
-	if (d3dFlags)
-	{
-		if (d3dFlags)
-			gpD3DDevice->Clear(0, 0, d3dFlags, color.GetUlong(), depth, stencil);
-		TRndPlatformDriver::m_frameBufferFlags |= dirtyFlags & TRndPlatformDriver::m_frameBufferWriteable;
-	}
+	gpD3DDevice->BlockOnFence(fenceId);
 }
+#endif
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 inline void TRndDriver::ApplyQueuedGammaChangeIfAny() // FUNCTION: SHH 0x1116e900 // STUB: SHH360 0x82981660
 {
 	if (!TRndPlatformDriver::m_gammaRampChanged)
@@ -607,5 +607,421 @@ inline unsigned int TRndDriver::GetNewQueryIndex() // FUNCTION: SHH 0x1113f4f0 /
 	TRndPlatformDriver::m_queryIndex++;
 	return queryIndex;
 }
+
+#include "../../../../Standard/StdColor.h"
+inline void TRndDriver::ClearFrameBuffer(unsigned int clearFlags, TColor color, float depth, unsigned int stencil)
+{
+	unsigned int d3dFlags = 0;
+	unsigned int dirtyFlags = 0;
+	if ((clearFlags & 1) && TRndPlatformDriver::m_frameBuffer.m_buffer[0].m_pTexture && (TRndPlatformDriver::m_frameBuffer.m_buffer[0].m_pTexture->m_flags & 2))
+	{
+		d3dFlags |= D3DCLEAR_TARGET;
+		dirtyFlags |= 1;
+		TRndPlatformDriver::m_frameBuffer.m_buffer[0].m_pTexture->m_flags &= ~0x40;
+	}
+	if ((clearFlags & 2) && TRndPlatformDriver::m_frameBuffer.m_buffer[1].m_pTexture && (TRndPlatformDriver::m_frameBuffer.m_buffer[1].m_pTexture->m_flags & 2))
+	{
+		d3dFlags |= D3DCLEAR_TARGET;
+		dirtyFlags |= 2;
+		TRndPlatformDriver::m_frameBuffer.m_buffer[1].m_pTexture->m_flags &= ~0x40;
+	}
+	if ((clearFlags & 4) && TRndPlatformDriver::m_frameBuffer.m_buffer[2].m_pTexture && (TRndPlatformDriver::m_frameBuffer.m_buffer[2].m_pTexture->m_flags & 2))
+	{
+		d3dFlags |= D3DCLEAR_TARGET;
+		dirtyFlags |= 4;
+		TRndPlatformDriver::m_frameBuffer.m_buffer[2].m_pTexture->m_flags &= ~0x40;
+	}
+	if ((clearFlags & 8) && TRndPlatformDriver::m_frameBuffer.m_buffer[3].m_pTexture && (TRndPlatformDriver::m_frameBuffer.m_buffer[3].m_pTexture->m_flags & 2))
+	{
+		d3dFlags |= D3DCLEAR_TARGET;
+		dirtyFlags |= 8;
+		TRndPlatformDriver::m_frameBuffer.m_buffer[3].m_pTexture->m_flags &= ~0x40;
+	}
+	if ((clearFlags & 0x10) && TRndPlatformDriver::m_frameBuffer.m_buffer[4].m_pTexture && (TRndPlatformDriver::m_frameBuffer.m_buffer[4].m_pTexture->m_flags & 4))
+	{
+		d3dFlags |= D3DCLEAR_ZBUFFER;
+		dirtyFlags |= 0x10;
+		TRndPlatformDriver::m_frameBuffer.m_buffer[4].m_pTexture->m_flags &= ~0x40;
+	}
+	if ((clearFlags & 0x20) && TRndPlatformDriver::m_frameBuffer.m_buffer[4].m_pTexture && (TRndPlatformDriver::m_frameBuffer.m_buffer[4].m_pTexture->m_flags & 4))
+	{
+		d3dFlags |= D3DCLEAR_STENCIL;
+		dirtyFlags |= 0x10;
+		TRndPlatformDriver::m_frameBuffer.m_buffer[4].m_pTexture->m_flags &= ~0x40;
+	}
+	if (d3dFlags)
+	{
+		if (d3dFlags)
+			gpD3DDevice->Clear(0, 0, d3dFlags, color.GetUlong(), depth, stencil);
+		TRndPlatformDriver::m_frameBufferFlags |= dirtyFlags & TRndPlatformDriver::m_frameBufferWriteable;
+	}
+}
+
+#ifdef _XBOX
+#include "../../../../StdOS/StdThreading.h"
+
+__forceinline unsigned int TRndPlatformDriver::CreateRenderTarget(unsigned int width, unsigned int height, unsigned int format, unsigned int sampleFormat, unsigned int sampleQuality, D3DSurface** ppSurface, unsigned int colorLocation) // FUNCTION: SHH360 0x8298e8f8
+{
+
+
+	int threadIndex = Threading_GetCurrentThreadIndex();
+	g_bAllocatingSurface[threadIndex] = true;
+
+
+	D3DSURFACE_PARAMETERS allocParams;
+	allocParams.Base = colorLocation;
+	allocParams.HierarchicalZBase = 0;
+	allocParams.ColorExpBias = 0;
+	unsigned int retVal = gpD3DDevice->CreateRenderTarget(width, height, (D3DFORMAT)format, (D3DMULTISAMPLE_TYPE)sampleFormat, sampleQuality, FALSE, ppSurface, &allocParams);
+
+	g_bAllocatingSurface[threadIndex] = false;
+	return retVal;
+}
+
+__forceinline unsigned int TRndPlatformDriver::CreateDepthStencil(unsigned int width, unsigned int height, unsigned int format, unsigned int sampleFormat, unsigned int sampleQuality, D3DSurface** ppSurface, unsigned int colorLocation, unsigned int hiZLocation) // FUNCTION: SHH360 0x8298e990
+{
+
+
+	int threadIndex = Threading_GetCurrentThreadIndex();
+	g_bAllocatingSurface[threadIndex] = true;
+
+
+	D3DSURFACE_PARAMETERS allocParams;
+	allocParams.Base = colorLocation;
+	allocParams.HierarchicalZBase = hiZLocation;
+	allocParams.ColorExpBias = 0;
+	unsigned int retVal = gpD3DDevice->CreateDepthStencilSurface(width, height, (D3DFORMAT)format, (D3DMULTISAMPLE_TYPE)sampleFormat, sampleQuality, FALSE, ppSurface, &allocParams);
+
+	g_bAllocatingSurface[threadIndex] = false;
+	return retVal;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+inline void TRndPlatformDriver::AddDeferredFence(volatile unsigned int* pDeferredFence) // FUNCTION: SHH360 0x8298b320 // volatile: Slayer_r.pdb TRndPlatformDriver::AddDeferredFence
+{
+
+	ASSERTMSG(m_numDeferredFences < RND_MAX_DEFERRED_FENCES, TString("Out of deferred fences! %d is not enough. Increase.", RND_MAX_DEFERRED_FENCES));
+
+	m_deferredFences[m_numDeferredFences++] = pDeferredFence;
+
+}
+#endif
 
 #endif

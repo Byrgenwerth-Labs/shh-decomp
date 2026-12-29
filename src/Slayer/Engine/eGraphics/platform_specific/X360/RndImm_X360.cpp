@@ -6,9 +6,9 @@
 #include <xtl.h>
 
 #include "../dx9/RndDriver_DX9.h"
-
-
-
+#include "../../system/RndCameraState.hpp"
+#include "../../Geometry/RndVtxFormat.h"
+#include "StdStatistics.h"
 
 
 
@@ -369,15 +369,15 @@ bool TRndImmStream::Create() // FUNCTION: SHH360 0x8298ba70
 }
 
 
-bool TRndImmStream::Lock(const int rangeStart, const int rangeLength) // STUB: SHH360 0x8298bc48 // The buffer selection and lock path still differ.
+bool TRndImmStream::Lock(const int rangeStart, const int rangeLength) // FUNCTION: SHH360 0x8298bc48
 {
 	if (!(m_bufferType & IMMBUFFER_SHARED))
 	{
 		bool bSuccess = true;
 		bool bRet = true;
 
-		ASSERTMSG(!m_pBuffer, "Buffer already locked!");
 
+		ASSERTMSG(!m_pBuffer, "Buffer already locked!");
 		bool bLocked = false;
 		if (m_pMutex)
 		{
@@ -453,8 +453,10 @@ bool TRndImmStream::Lock(const int rangeStart, const int rangeLength) // STUB: S
 					m_idxUnedited = m_bIsMultiStrip;
 					m_bIsIndexed = m_bIsMultiStrip;
 
-					unsigned int fenceId = pBuffer->m_fenceId;
-					bool bSwap = m_pMutex && fenceId == -1 && m_pBufferBase;
+					int fenceId = pBuffer->m_fenceId;
+					bool bSwap = false;
+					if (m_pMutex && fenceId == -1 && m_pBufferBase)
+						bSwap = true;
 					while (bSwap || (fenceId != -1 && TRndDriver::IsFencePending(fenceId)))
 					{
 						unsigned short oldBufferIndex = m_activeBufferIndex;
@@ -492,8 +494,6 @@ bool TRndImmStream::Lock(const int rangeStart, const int rangeLength) // STUB: S
 			else
 				bRet = false;
 		}
-
-
 
 
 
@@ -707,6 +707,139 @@ void TRndImmStream::SynchronizeForMultithreading(TRndImmStream& other) // STUB: 
 	m_bMutexShared = other.m_bMutexShared;
 
 }
+
+void TRndImmGeometry::Render() // FUNCTION: SHH360 0x8298c590
+{
+
+
+
+
+	TRndImmStream* dataStream = m_dataStream[m_renderBufferIndex];
+
+
+
+	if (dataStream[IMMSTREAM_VERTEX].m_pMutex) dataStream[IMMSTREAM_VERTEX].m_pMutex->Lock(__FILE__, __LINE__);
+	if (dataStream[IMMSTREAM_CONTROL].m_pMutex) dataStream[IMMSTREAM_CONTROL].m_pMutex->Lock(__FILE__, __LINE__);
+
+
+	dataStream = m_dataStream[RndOutBufferIndex];
+	{
+		static TStatisticsManager::TStatisticsNode* __s_pStatNode = 0;
+		static TIDString __s_statName("Immediate mode batches");
+		__s_pStatNode = TStatisticsManager::Increment(__s_pStatNode, __s_statName, ESTATCATEGORY_RENDER_IMM, 1);
+	}
+
+	if (m_coordSystem)
+	{
+		TRndDriver::SetVertexShaderConstant(0, reinterpret_cast<const float*>(&TRndCameraState::GetShaderScreenViewportMatrix()), 0, 1, 4);
+	}
+
+	if (m_setConstants)
+		m_setConstants();
+
+	TRndDriver::SetVertexDeclaration(m_pVtxFmt->GetPlatformSpecificHandle());
+
+
+
+	for (unsigned int streamNum = 0; streamNum < IMMSTREAM_MAX; ++streamNum)
+	{
+		TRndImmStream* pStream = &dataStream[streamNum];
+		ASSERTMSG(pStream->m_pBuffer==NULL, "Buffer was locked but not unlocked!");
+
+		if (pStream->m_maxVertexEdited)
+		{
+			TRndImmBuffer& buffer = pStream->m_buffers[pStream->m_activeBufferIndex];
+
+			if (pStream->m_updateBuffer)
+				pStream->UpdateEditable();
+
+			TRndDriver::SetStreamSource(static_cast<unsigned char>(streamNum), buffer.m_pD3DVB, buffer.m_bufferStart * pStream->m_format.m_stride, pStream->m_format.m_stride);
+		}
+
+	}
+
+
+
+
+	unsigned short vertexBufferIndex = dataStream[IMMSTREAM_VERTEX].m_activeBufferIndex;
+	unsigned short controlBufferIndex = dataStream[IMMSTREAM_CONTROL].m_activeBufferIndex;
+
+	const TRndImmPrim& primData = s_primTranslate[m_primType];
+
+
+	if (dataStream[IMMSTREAM_CONTROL].m_maxVertexEdited)
+	{
+		if (m_renderRangeStart == -1) m_renderRangeStart = 0;
+		if (m_renderRangeCount == -1) m_renderRangeCount = static_cast<unsigned int>(dataStream[IMMSTREAM_CONTROL].m_maxVertexEdited / primData.m_scale + primData.m_add);
+		TRndDriver::DrawPrimitive(static_cast<TRndPrimitiveType>(primData.m_primitiveType), m_renderRangeStart, m_renderRangeCount);
+
+	}
+	else
+	{
+		if (dataStream[IMMSTREAM_VERTEX].m_maxVertexEdited)
+		{
+			TRndImmBuffer& buffer = dataStream[IMMSTREAM_VERTEX].m_buffers[vertexBufferIndex];
+
+			if (!buffer.m_pD3DIB)
+			{
+				if (m_renderRangeStart == -1) m_renderRangeStart = 0;
+				if (m_renderRangeCount == -1) m_renderRangeCount = static_cast<unsigned int>(dataStream[IMMSTREAM_VERTEX].m_maxVertexEdited / primData.m_scale + primData.m_add);
+				TRndDriver::DrawPrimitive(static_cast<TRndPrimitiveType>(primData.m_primitiveType), m_renderRangeStart, m_renderRangeCount);
+			}
+			else
+			{
+				TRndDriver::SetIndices(buffer.m_pD3DIB, RND_INDEX_16);
+				if (m_renderRangeStart == -1) m_renderRangeStart = buffer.m_indexStart;
+				if (m_renderRangeCount == -1) m_renderRangeCount = static_cast<unsigned int>(dataStream[IMMSTREAM_VERTEX].m_maxIndexEdited / primData.m_scale + primData.m_add);
+				TRndDriver::DrawIndexedPrimitive(static_cast<TRndPrimitiveType>(primData.m_primitiveType), 0, 0, dataStream[IMMSTREAM_VERTEX].m_maxVertexEdited, m_renderRangeStart, m_renderRangeCount);
+			}
+		}
+	}
+
+
+	m_renderRangeStart = m_renderRangeCount = -1;
+
+
+
+
+	TRndDriver::SetStreamSource(0, 0, 0, 0);
+	TRndDriver::SetStreamSource(1, 0, 0, 0);
+
+
+	TRndImmStream& control = m_dataStream[m_renderBufferIndex][IMMSTREAM_CONTROL];
+	TRndImmStream& vertex = m_dataStream[m_renderBufferIndex][IMMSTREAM_VERTEX];
+
+
+	if ((vertex.m_bufferType | control.m_bufferType) & IMMBUFFER_REUSABLE)
+	{
+
+		unsigned int fenceId = TRndDriver::InsertFence();
+
+
+		if (fenceId)
+		{
+
+			control.m_buffers[controlBufferIndex].m_fenceId = fenceId;
+			vertex.m_buffers[vertexBufferIndex].m_fenceId = fenceId;
+		}
+		else
+		{
+
+
+			TRndDriver::AddDeferredFence(&control.m_buffers[controlBufferIndex].m_fenceId);
+			TRndDriver::AddDeferredFence(&vertex.m_buffers[vertexBufferIndex].m_fenceId);
+		}
+	}
+
+
+
+	if (control.m_pMutex) control.m_pMutex->Unlock(__FILE__, __LINE__);
+	if (vertex.m_pMutex) vertex.m_pMutex->Unlock(__FILE__, __LINE__);
+
+
+
+}
+
 // FUNCTION: SHH360 0x8298b280 ?IsFencePending@D3DDevice@@QAAHK@Z
 
 #endif

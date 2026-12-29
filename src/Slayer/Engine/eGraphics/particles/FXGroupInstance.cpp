@@ -61,7 +61,7 @@ TArray<TString> TFXGroupInstance::m_strSubMessages;
 
 
 
-TFXGroupInstance::TFXGroupInstance() // FUNCTION: SHH 0x10fee4a0 // STUB: SHH360 0x82831af0
+TFXGroupInstance::TFXGroupInstance() // FUNCTION: SHH 0x10fee4a0 // FUNCTION: SHH360 0x82831af0
 	: m_bEnabled(false), m_boundWarningIssued(false), m_aState(PEM_NONE), m_bAxisRender(false), m_fAxisSize(100.0f), m_bDebugSphere(false), m_bHasLivingParticles(false), m_fGroupScale(1.0f), m_alwaysTickOffscreen(false), m_pMatrixSeries(0), m_numMatrices(0), m_bUseUIList(false), m_bRenderAlways(false), m_fGroupAlphaMultiplier(1.0f), m_fGroupAlphaAdd(0.0f), m_skipMatrixSeriesCallback(false)
 {
 	ClearInstanceState();
@@ -79,7 +79,7 @@ TFXGroupInstance::~TFXGroupInstance() // FUNCTION: SHH 0x10fee6a0 // FUNCTION: S
 
 }
 
-void TFXGroupInstance::Clear() // FUNCTION: SHH 0x10fee750 // STUB: SHH360 0x82831c18
+void TFXGroupInstance::Clear() // FUNCTION: SHH 0x10fee750 // FUNCTION: SHH360 0x82831c18
 {
 	for (int i = 0, iTotal = m_dInstanceArray.Length(); i < iTotal; ++i)
 
@@ -238,7 +238,7 @@ void TFXGroupInstance::PreTick(float fElapsed, int nCount, const TMatrix4& ptmPa
 
 }
 
-void TFXGroupInstance::Instance_Release() // FUNCTION: SHH 0x10feee70 // STUB: SHH360 0x8282ec28
+void TFXGroupInstance::Instance_Release() // FUNCTION: SHH 0x10feee70 // FUNCTION: SHH360 0x8282ec28
 {
 	ClearInstanceState();
 	for (int i = 0, iTotal = m_dInstanceArray.Length(); i < iTotal; ++i)
@@ -797,7 +797,7 @@ bool TFXGroupInstance::IsFinished() // FUNCTION: SHH 0x10ff1120 // FUNCTION: SHH
 
 }
 
-bool TFXGroupInstance::IsActive(bool bFreeInactive) // FUNCTION: SHH 0x10ff11e0 // STUB: SHH360 0x82830098
+bool TFXGroupInstance::IsActive(bool bFreeInactive) // FUNCTION: SHH 0x10ff11e0 // FUNCTION: SHH360 0x82830098
 {
 	if (!m_paGroup.IsPtrValid())
 		return false;
@@ -868,7 +868,7 @@ bool TFXGroupInstance::SetGroupTemplate(TResource<TFXGroupTemplate>& pGroup) // 
 
 }
 
-bool TFXGroupInstance::CacheTemplatesAndInstantiateInstances() // FUNCTION: SHH 0x10ff1510 // STUB: SHH360 0x82832b88
+bool TFXGroupInstance::CacheTemplatesAndInstantiateInstances() // FUNCTION: SHH 0x10ff1510 // FUNCTION: SHH360 0x82832b88
 {
 	if (!m_paGroup.IsPtrValid())
 		return false;
@@ -979,7 +979,7 @@ void TFXGroupInstance::Attach_InternalMeshes() // FUNCTION: SHH 0x10ff18e0 // FU
 
 
 
-bool TFXGroupInstance::RemoveInstance(int nIdx) // FUNCTION: SHH 0x10ff1c00 // STUB: SHH360 0x82832950
+bool TFXGroupInstance::RemoveInstance(int nIdx) // FUNCTION: SHH 0x10ff1c00 // FUNCTION: SHH360 0x82832950
 {
 	bool bRemoved = false;
 

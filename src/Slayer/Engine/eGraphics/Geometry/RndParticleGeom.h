@@ -1,6 +1,6 @@
 #ifndef RNDPARTICLEGEOM_H
 #define RNDPARTICLEGEOM_H
-
+#include "../RndAccess.h"
 #include "RndIMM.h"
 #include "RndParticleInstAttr.h"
 #include "../RndColor.h"
@@ -101,7 +101,7 @@ struct TRndParticleGroup : public TRndDynamicRenderable
 	virtual void Render();
 	virtual void PrepareRender();
 	virtual ~TRndParticleGroup();
-	TArray<TRndParticleGeom *> m_particle[1];
+	TArray<TRndParticleGeom *> m_particle[RND_THREAD_BUFFER_COUNT];
 	virtual void SynchronizeForMultiThreading();
 	TRndParticleGroup();
 	void SetLength(unsigned int length);
@@ -124,9 +124,9 @@ inline TRndParticleGroup::TRndParticleGroup() // FUNCTION: SHH 0x10ff6e20 // STU
 
 inline void TRndParticleGroup::Render() {} // FUNCTION: SHH 0x10ff6f40 // FUNCTION: SHH360 0x828319f8
 inline void TRndParticleGroup::PrepareRender() {} // FUNCTION: SHH 0x10ff6f50 // FUNCTION: SHH360 0x82831a00
-inline TRndParticleGroup::~TRndParticleGroup() {}
+inline TRndParticleGroup::~TRndParticleGroup() {} // FUNCTION: SHH360 0x82831a08
 
-inline void TRndParticleGroup::SetLength(unsigned int length) // FUNCTION: SHH 0x10ff7000 // STUB: SHH360 0x82832840
+inline void TRndParticleGroup::SetLength(unsigned int length) // FUNCTION: SHH 0x10ff7000 // FUNCTION: SHH360 0x82832840
 {
 	for (int i = 0; i < static_cast<int>(sizeof(m_particle) / sizeof(m_particle[0])); ++i)
 		m_particle[i].SetAllocLength(length);

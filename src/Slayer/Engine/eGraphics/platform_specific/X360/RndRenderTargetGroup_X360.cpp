@@ -4,11 +4,11 @@
 #include <xtl.h>
 #include <xgraphics.h>
 
-static unsigned int s_renderTargetMemorySize;
-static unsigned char* s_pRenderTargetMemory;
-static unsigned int s_renderTargetMemoryOffset;
+static unsigned int s_renderTargetMemorySize = 0;
+static unsigned char* s_pRenderTargetMemory = NULL;
+static unsigned int s_renderTargetMemoryOffset = 0;
 static const DWORD renderTargetAttributes = 0xbc7f0000;
-void TRndRenderTargetGroup::Enable() // STUB: SHH360 0x8298feb0 // The compiler groups the shared render target statics differently.
+void TRndRenderTargetGroup::Enable() // FUNCTION: SHH360 0x8298feb0
 {
 
 	ASSERTMSG(s_renderTargetMemoryOffset == 0, "Cannot have more than one group active at the moment!");
@@ -25,7 +25,7 @@ void TRndRenderTargetGroup::Enable() // STUB: SHH360 0x8298feb0 // The compiler 
 		pTexture->SetDiscardFlag();
 		pResource->m_address = address;
 
-		s_renderTargetMemoryOffset += pTexture->GetPlatformSpecific().m_memorySize;
+		s_renderTargetMemoryOffset += pTexture->GetAllocationSize();
 		s_renderTargetMemoryOffset = (s_renderTargetMemoryOffset + 4095) & ~4095;
 	}
 
@@ -65,7 +65,7 @@ void TRndRenderTargetGroup::ConsolidateAndAllocate() // FUNCTION: SHH360 0x8298f
 
 		for (unsigned int i = 0; i < group->m_numTextures; ++i)
 		{
-			unsigned int allocation = group->m_ppTextures[i]->GetPlatformSpecific().m_memorySize;
+			unsigned int allocation = group->m_ppTextures[i]->GetAllocationSize();
 
 			size += (allocation + 4095) & ~4095;
 		}
@@ -83,7 +83,7 @@ void TRndRenderTargetGroup::ConsolidateAndAllocate() // FUNCTION: SHH360 0x8298f
 
 
 
-void TRndRenderTargetGroup::DeallocateSharedMemory() // STUB: SHH360 0x8298fe60 // The memory base and offset loads use a different static base.
+void TRndRenderTargetGroup::DeallocateSharedMemory() // FUNCTION: SHH360 0x8298fe60
 {
 
 	XMemFree(s_pRenderTargetMemory, renderTargetAttributes);
@@ -94,5 +94,5 @@ void TRndRenderTargetGroup::DeallocateSharedMemory() // STUB: SHH360 0x8298fe60 
 
 }
 
-// STUB: SHH360 0x8298fea8 // TRndTexture::GetAllocationSize needs the Xbox declaration in RndTexture.h.
+
 #endif

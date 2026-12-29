@@ -11,12 +11,21 @@
 #include "../platform_specific/dx9/RndProfile_DX9.hpp"
 #include "../../../Standard/StdMathTrig.h"
 
+#ifdef _XBOX
+static TRndRenderTargetGroup* s_pRenderTargetGroup = NULL;
+static TRndTexture* s_pBlurQuarter = NULL;
+static TRndTexture* s_pBlurSixteenth[2] = {};
+static unsigned int gs_shadersReferenceCounter = 0;
+static TRndVShader* gs_pVShaders[1] = {};
+static TRndPShader* gs_pPShaders[4] = {};
+#else
 static TRndRenderTargetGroup* s_pRenderTargetGroup;
 static TRndTexture* s_pBlurQuarter;
 static TRndTexture* s_pBlurSixteenth[2];
 static unsigned int gs_shadersReferenceCounter;
 static TRndVShader* gs_pVShaders[1];
 static TRndPShader* gs_pPShaders[4];
+#endif
 static const char* gs_pVShaderNames[] = { "VS_Thru" };
 static const char* gs_pPShaderNames[] =
 {
@@ -25,15 +34,6 @@ static const char* gs_pPShaderNames[] =
 	"PS_DOF_Blur",
 	"PS_DOF_LerpFromDOF"
 };
-
-
-
-
-
-
-
-
-
 
 
 
@@ -161,7 +161,7 @@ void TRndVFXDepthOfField::LoadShaders() // FUNCTION: SHH 0x1115dfe0 // STUB: SHH
 
 }
 
-void TRndVFXDepthOfField::UnloadShaders() // FUNCTION: SHH 0x1115e070 // STUB: SHH360 0x8297ac70
+void TRndVFXDepthOfField::UnloadShaders() // FUNCTION: SHH 0x1115e070 // FUNCTION: SHH360 0x8297ac70
 {
 	for (unsigned short i = 0; i < 1; ++i)
 	{

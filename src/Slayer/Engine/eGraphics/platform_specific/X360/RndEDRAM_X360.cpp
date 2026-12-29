@@ -1,5 +1,5 @@
 #ifdef _XBOX
-#include "../dx9/RndDriver_DX9.h"
+#include "../dx9/RndDriver_DX9.hpp"
 #include "../../system/RndMemory.h"
 #include "../../../../StdOS/StdThreading.h"
 #include "StdMemory.h"
@@ -16,16 +16,16 @@ struct TRndEDRAMCache
 enum { RND_RECYCLABLE_SURFACES_MAX = 128 };
 
 // GLOBAL: SHH360 0x835deb38
-static TRndEDRAMCache s_liveSurfaces[32];
+static TRndEDRAMCache s_liveSurfaces[32] = {};
 // GLOBAL: SHH360 0x835ded38
-static D3DSurface* s_pDeadSurfaces[RND_RECYCLABLE_SURFACES_MAX];
+static D3DSurface* s_pDeadSurfaces[RND_RECYCLABLE_SURFACES_MAX] = {};
 // GLOBAL: SHH360 0x835def38
-static TRndHeap* s_pEDRAMHeap;
+static TRndHeap* s_pEDRAMHeap = NULL;
 // GLOBAL: SHH360 0x835def3c
-static unsigned int s_numDeadSurfaces;
+static unsigned int s_numDeadSurfaces = 0;
 // GLOBAL: SHH360 0x835def40
-static unsigned int s_numLiveSurfaces;
-
+static unsigned int s_numLiveSurfaces = 0;
+#include <xgraphics.h>
 
 
 inline void TRndPlatformDriver::FlagAsDirty(TRndTexture* pTexture, const unsigned int renderTargetIndex) // FUNCTION: SHH360 0x8298e8c8
@@ -58,7 +58,7 @@ void TRndPlatformDriver::ShutdownEDRAM() // FUNCTION: SHH360 0x8298ebb8
 
 
 
-bool TRndPlatformDriver::FreeOldSurfaces() // STUB: SHH360 0x8298ea98 // The dead surface cache offsets and branch layout differ.
+bool TRndPlatformDriver::FreeOldSurfaces() // FUNCTION: SHH360 0x8298ea98
 {
 
 	int threadIndex = Threading_GetCurrentThreadIndex();
@@ -67,7 +67,7 @@ bool TRndPlatformDriver::FreeOldSurfaces() // STUB: SHH360 0x8298ea98 // The dea
 
 	bool bFreed = false;
 
-	for (unsigned int i = 0; i < s_numDeadSurfaces; )
+	for (unsigned int i = 0; i < s_numDeadSurfaces; ++i)
 	{
 		D3DSurface* pDeadSurface = s_pDeadSurfaces[i];
 
@@ -76,19 +76,19 @@ bool TRndPlatformDriver::FreeOldSurfaces() // STUB: SHH360 0x8298ea98 // The dea
 			ASSERTMSG(pDeadSurface->ReferenceCount <= 1, "Surface is referenced!");
 
 			pDeadSurface->Release();
+
+			// The replacement surface waits until the next sweep.
+
+
 			s_pDeadSurfaces[i] = s_pDeadSurfaces[--s_numDeadSurfaces];
+
 			bFreed = true;
-		}
-		else
-		{
-			++i;
 		}
 	}
 
 	g_bAllocatingSurface[threadIndex] = false;
 
 	return bFreed;
-
 }
 
 
@@ -170,7 +170,7 @@ bool TRndPlatformDriver::AttemptResolve(TRndTexture* pSrcTexture, TRndTexture* p
 
 
 
-bool TRndPlatformDriver::Evict(TRndTexture* pTexture, bool bPreserveContents, bool bIgnoreReferenceCounting) // STUB: SHH360 0x8298f0e0 // The cache offsets and surface removal sequence differ.
+bool TRndPlatformDriver::Evict(TRndTexture* pTexture, bool bPreserveContents, bool bIgnoreReferenceCounting) // FUNCTION: SHH360 0x8298f0e0
 {
 	TRndTexture_PlatformSpecific& platform = pTexture->m_platformSpecific;
 	TRndEDRAMCache* pLocation = platform.m_pEDRAMLocation;
@@ -224,9 +224,11 @@ bool TRndPlatformDriver::Evict(TRndTexture* pTexture, bool bPreserveContents, bo
 			m_frameBuffer.m_buffer[platform.m_renderTargetIndex].Clear();
 		}
 
-		if (pTexture->m_pSharedDepth && pTexture->m_pSharedDepth->m_platformSpecific.m_renderTargetRefCounter)
+		if (pTexture->m_pSharedDepth)
 		{
-			--pTexture->m_pSharedDepth->m_platformSpecific.m_renderTargetRefCounter;
+			unsigned short& refCount = pTexture->m_pSharedDepth->m_platformSpecific.m_renderTargetRefCounter;
+			if (refCount)
+				refCount--;
 		}
 
 		pTexture->m_flags &= ~RND_TEXTUREUSAGE_RENDERTARGET_BOUND;
@@ -247,7 +249,7 @@ bool TRndPlatformDriver::Evict(TRndTexture* pTexture, bool bPreserveContents, bo
 }
 
 
-void TRndPlatformDriver::EvictAll(bool bPreserveContents) // STUB: SHH360 0x8298f2f0 // The live surface count has a different section offset.
+void TRndPlatformDriver::EvictAll(bool bPreserveContents) // FUNCTION: SHH360 0x8298f2f0
 {
 	for (unsigned int i = 0; i < s_numLiveSurfaces; ++i)
 	{
@@ -256,8 +258,402 @@ void TRndPlatformDriver::EvictAll(bool bPreserveContents) // STUB: SHH360 0x8298
 	}
 }
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+void TRndPlatformDriver::AllocateEDRAMForRenderTargets(const TRndFrameBuffer& newFrameBuffer) // STUB: SHH360 0x8298f6b0 // The XDK schedules the allocation and surface creation paths differently.
+{
+
+	unsigned int oldBufferFlags = m_frameBuffer.m_bufferSetFlags;
+	unsigned int oldIdx = 0;
+
+	while (oldBufferFlags)
+	{
+		if (oldBufferFlags & 1)
+		{
+			TRndTexture* pTexture = m_frameBuffer.m_buffer[oldIdx].m_pTexture;
+
+
+
+			FlagAsDirty(pTexture, oldIdx);
+
+			bool bReleaseDepth = true;
+
+
+			if (!(pTexture->m_flags & RND_TEXTUREUSAGE_ALLOC_PERSISTENT))
+			{
+
+
+
+
+				if (pTexture != newFrameBuffer.m_buffer[oldIdx].m_pTexture)
+				{
+					Evict(pTexture, true, false);
+					bReleaseDepth = false;
+				}
+				else if (m_frameBuffer.m_buffer[oldIdx].m_description != newFrameBuffer.m_buffer[oldIdx].m_description)
+				{
+					if (!(pTexture->m_flags & RND_TEXTUREUSAGE_DISABLEAUTOFLUSH))
+						AttemptResolve(pTexture, pTexture, NULL, NULL);
+				}
+			}
+
+			if (pTexture->m_pSharedDepth && bReleaseDepth)
+			{
+				unsigned short& refCount = pTexture->m_pSharedDepth->m_platformSpecific.m_renderTargetRefCounter;
+				if (refCount)
+					--refCount;
+			}
+
+			pTexture->m_flags &= ~RND_TEXTUREUSAGE_RENDERTARGET_BOUND;
+		}
+
+		oldBufferFlags >>= 1;
+		++oldIdx;
+	}
+	enum { RENDER_TARGET_MASK = 0x1f };
+	m_frameBufferWriteable &= ~RENDER_TARGET_MASK;
+	m_frameBufferFlags &= ~RENDER_TARGET_MASK;
+
+
+	unsigned int newIdx = 0;
+
+	unsigned int newBufferFlags = newFrameBuffer.m_bufferSetFlags;
+
+	while (newBufferFlags)
+	{
+		if (newBufferFlags & 1)
+		{
+
+
+			TRndTexture* pTexture = newFrameBuffer.m_buffer[newIdx].m_pTexture;
+			TRndTexture_PlatformSpecific& platform = pTexture->m_platformSpecific;
+			TRndEDRAMCache* pLocation = platform.m_pEDRAMLocation;
+			pTexture->m_flags &= ~RND_TEXTUREUSAGE_DISCARD;
+			pTexture->m_flags |= RND_TEXTUREUSAGE_RENDERTARGET_BOUND;
+
+
+
+			if (pLocation || !(pTexture->m_flags & RND_TEXTUREUSAGE_DEPTHTEXTURECONTAINER))
+			{
+				if (!pLocation)
+				{
+					unsigned int height = pTexture->Height();
+					D3DMULTISAMPLE_TYPE sampleFormat = D3DMULTISAMPLE_NONE;
+
+
+
+					if (m_bAllowAntiAliasing)
+					{
+						sampleFormat = (D3DMULTISAMPLE_TYPE)platform.m_multiSampleFormat;
+
+
+						if (sampleFormat == D3DMULTISAMPLE_2_SAMPLES)
+						{
+
+							height = XGNextMultiple(pTexture->Height() / 2, 32);
+						}
+					}
+
+					unsigned int colorTileSize = XGSurfaceSize(pTexture->Width(), height, (D3DFORMAT)platform.m_renderTargetFormat, sampleFormat);
+					unsigned int hizTileSize = XGHierarchicalZSize(pTexture->Width(), pTexture->Height(), sampleFormat);
+					bool bAllocHiZ = (pTexture->m_flags & RND_TEXTUREUSAGE_COLORBUFFER) == 0;
+					eRndAllocationPolicy allocPolicy = (pTexture->m_flags & RND_TEXTUREUSAGE_COLORBUFFER) ? RND_MEM_ALLOC_FROMTOP : RND_MEM_ALLOC_FROMBOTTOM;
+
+					TRndPool* pAllocation = s_pEDRAMHeap->AllocEDRAM(colorTileSize, hizTileSize, allocPolicy, bAllocHiZ);
+
+
+					if (!pAllocation)
+					{
+						EvictIfNotUsed(colorTileSize, allocPolicy);
+
+
+						pAllocation = s_pEDRAMHeap->AllocEDRAM(colorTileSize, hizTileSize, allocPolicy, bAllocHiZ);
+
+						ASSERTMSG(pAllocation, "Out of EDRAM for color surface!");
+					}
+
+
+
+
+					unsigned int colorLocation, hiZLocation;
+					pAllocation->GetEDRAMAddress(colorLocation, hiZLocation);
+					if (!bAllocHiZ)
+						hiZLocation = 0;
+
+
+					pLocation = &s_liveSurfaces[s_numLiveSurfaces++];
+
+					pLocation->m_pTexture = pTexture;
+					pLocation->m_pPool = pAllocation;
+					platform.m_pEDRAMLocation = pLocation;
+
+
+					unsigned int retVal;
+
+					if (pTexture->m_flags & RND_TEXTUREUSAGE_COLORBUFFER)
+						retVal = CreateRenderTarget(pTexture->Width(), height, platform.m_renderTargetFormat, sampleFormat, 0, &platform.m_pRenderTargetSurfaceHandle, colorLocation);
+					else
+						retVal = CreateDepthStencil(pTexture->Width(), height, platform.m_renderTargetFormat, sampleFormat, 0, &platform.m_pRenderTargetSurfaceHandle, colorLocation, hiZLocation);
+
+					if (retVal != D3D_OK)
+					{
+
+						while (!FreeOldSurfaces()) {}
+
+						if (pTexture->m_flags & RND_TEXTUREUSAGE_COLORBUFFER)
+							retVal = CreateRenderTarget(pTexture->Width(), height, platform.m_renderTargetFormat, sampleFormat, 0, &platform.m_pRenderTargetSurfaceHandle, colorLocation);
+						else
+							retVal = CreateDepthStencil(pTexture->Width(), height, platform.m_renderTargetFormat, sampleFormat, 0, &platform.m_pRenderTargetSurfaceHandle, colorLocation, hiZLocation);
+
+						ASSERTMSG(retVal == D3D_OK, "Couldn't allocate D3D surface!!!");
+					}
+
+					if (!(pTexture->m_flags & RND_TEXTUREUSAGE_COLORBUFFER))
+					{
+						if (retVal == D3D_OK)
+						{
+
+							if (height != pTexture->Height())
+							{
+								retVal = CreateDepthStencil(pTexture->Width(), pTexture->Height(), platform.m_renderTargetFormat, sampleFormat, 0, &platform.m_pZPrePassSurfaceHandle, colorLocation, hiZLocation);
+
+								if (retVal != D3D_OK)
+								{
+
+									while (!FreeOldSurfaces()) {}
+
+									retVal = CreateDepthStencil(pTexture->Width(), pTexture->Height(), platform.m_renderTargetFormat, sampleFormat, 0, &platform.m_pZPrePassSurfaceHandle, colorLocation, hiZLocation);
+
+									ASSERTMSG(retVal == D3D_OK, "Couldn't allocate D3D surface!!!");
+								}
+							}
+							else
+							{
+								platform.m_pZPrePassSurfaceHandle = platform.m_pRenderTargetSurfaceHandle;
+							}
+						}
+					}
+
+
+
+
+					pTexture->m_flags &= ~RND_TEXTUREUSAGE_RENDERTARGET_CACHED;
+					pTexture->m_flags &= ~RND_TEXTUREUSAGE_CANRESOLVE;
+				}
+
+
+
+				pLocation->m_mipLevel = newFrameBuffer.m_buffer[newIdx].m_mipLevel;
+				pLocation->m_faceID = newFrameBuffer.m_buffer[newIdx].m_faceID;
+			}
+
+
+			if (pTexture->m_pSharedDepth)
+			{
+
+				pTexture->m_pSharedDepth->m_platformSpecific.m_renderTargetRefCounter++;
+			}
+
+			platform.m_renderTargetIndex = newIdx;
+		}
+
+		newBufferFlags >>= 1;
+		++newIdx;
+	}
+}
+
+
 // Xbox 360 inline and compiler-generated functions.
+// FUNCTION: SHH360 0x8298e6b8 ?CreateRenderTarget@D3DDevice@@QAAJIIW4_D3DFORMAT@@W4_D3DMULTISAMPLE_TYPE@@KHPAPAUD3DSurface@@PBU_D3DSURFACE_PARAMETERS@@@Z
+// FUNCTION: SHH360 0x8298e728 ?CreateDepthStencilSurface@D3DDevice@@QAAJIIW4_D3DFORMAT@@W4_D3DMULTISAMPLE_TYPE@@KHPAPAUD3DSurface@@PBU_D3DSURFACE_PARAMETERS@@@Z
 // FUNCTION: SHH360 0x8298e7d0 ?IsBusy@D3DResource@@QAAHXZ
 // FUNCTION: SHH360 0x8298e7d8 ?IsSet@D3DResource@@QAAHPAUD3DDevice@@@Z
+// FUNCTION: SHH360 0x8298e7e0 XGNextMultiple
+// FUNCTION: SHH360 0x8298e7f8 XGSurfaceSize
+// FUNCTION: SHH360 0x8298e870 XGHierarchicalZSize
 
 #endif

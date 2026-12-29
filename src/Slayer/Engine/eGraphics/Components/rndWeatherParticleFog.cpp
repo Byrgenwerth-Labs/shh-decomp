@@ -20,10 +20,17 @@ TRndTexture* TRndWeatherParticleFog::m_pPenetrationBuffer;
 
 static TRndRenderTargetGroup* s_pRenderTargetGroup;
 
+#ifdef _XBOX
+static TRndVShader* g_pPartVShader = NULL;
+static TRndPShader* g_pPartPShader = NULL;
+static TRndVShader* g_pQuadVShader = NULL;
+static TRndPShader* g_pQuadPShader = NULL;
+#else
 static TRndVShader* g_pPartVShader;
 static TRndPShader* g_pPartPShader;
 static TRndVShader* g_pQuadVShader;
 static TRndPShader* g_pQuadPShader;
+#endif
 TVector TRndWeatherParticleFog::sm_flashlight_pos(0.0f, 0.0f, 0.0f);
 TVector TRndWeatherParticleFog::sm_flashlight_dir(0.0f, 0.0f, 1.0f);
 float TRndWeatherParticleFog::sm_flashlight_range;
@@ -41,7 +48,6 @@ static bool s_disableEffectBecauseNothingIsVisible;
 #include "rndWeatherMgr.h"
 #include "../Scene/RndCamera.hpp"
 
-
 #include "../system/RndCameraState.hpp"
 #include "../system/RndDisplayManager.h"
 #include "../platform_specific/dx9/RndProfile_DX9.hpp"
@@ -50,12 +56,6 @@ static bool s_disableEffectBecauseNothingIsVisible;
 
 int TRndWeatherParticleFog::sm_coneRadial = 20;
 TVector TRndWeatherParticleFog::sm_cameraCutPos(0.0f, 0.0f, 0.0f);
-
-
-
-
-
-
 
 
 
@@ -730,7 +730,7 @@ void TRndWeatherParticleFog::DestroyOffscreenBuffer() // FUNCTION: SHH 0x11180af
 
 }
 
-void TRndWeatherParticleFog::LoadShaders() // FUNCTION: SHH 0x11180b00 // STUB: SHH360 0x8299bf98
+void TRndWeatherParticleFog::LoadShaders() // FUNCTION: SHH 0x11180b00 // FUNCTION: SHH360 0x8299bf98
 {
 	Mem_PushCategory("Shaders", MEMORYGROUP_RENDERER_SYSTEM);
 	g_pPartVShader = TRndShaderLib::GetVShaderByName("ParticleFog", "VS_Part");
@@ -741,7 +741,7 @@ void TRndWeatherParticleFog::LoadShaders() // FUNCTION: SHH 0x11180b00 // STUB: 
 
 }
 
-void TRndWeatherParticleFog::UnloadShaders() // FUNCTION: SHH 0x11180b80 // STUB: SHH360 0x8299c028
+void TRndWeatherParticleFog::UnloadShaders() // FUNCTION: SHH 0x11180b80 // FUNCTION: SHH360 0x8299c028
 {
 	if (g_pPartVShader)
 	{

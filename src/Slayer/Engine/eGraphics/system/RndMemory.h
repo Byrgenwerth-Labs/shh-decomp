@@ -107,7 +107,7 @@ private:
 
 public:
 #ifdef _XBOX
-	void GetEDRAMAddress(unsigned int& colorTile, unsigned int& hizTile) // STUB: SHH360 0x8298e8b0 // The EDRAM allocation path that emits this inline is incomplete.
+	void GetEDRAMAddress(unsigned int& colorTile, unsigned int& hizTile) // FUNCTION: SHH360 0x8298e8b0
 	{
 		colorTile = m_offset;
 		hizTile = m_offsetEDRAMHiZ;
@@ -164,6 +164,9 @@ public:
 	void Reset();
 	unsigned int GetBaseAddress();
 	TRndPool* Alloc(unsigned int size, eRndStackAlignment alignment, eRndAllocationPolicy allocPolicy);
+#ifdef _XBOX
+	TRndPool* AllocEDRAM(unsigned int colorTileSize, unsigned int hizTileSize, const eRndAllocationPolicy allocPolicy, const bool bAllocHiZ);
+#endif
 	unsigned int GetTotalMemRemaining();
 	unsigned int GetTotalMemFailed();
 	unsigned int GetNumFailedAllocations();
@@ -226,9 +229,6 @@ public:
 	void Init(unsigned int numElements, unsigned int creationFlags);
 	void Shutdown();
 };
-
-
-
 
 
 

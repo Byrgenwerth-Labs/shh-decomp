@@ -33,7 +33,9 @@ protected:
 	float m_fScale;
 	float m_fTimeToFreeze;
 	bool m_bPropUpdated;
+#ifndef _XBOX
 	bool m_bHidden;
+#endif
 	unsigned char UpdateState(float fTimeElapsed);
 public:
 	TFXInstance();
@@ -75,13 +77,13 @@ private:
 protected:
 	unsigned short m_sPrevIndex;
 	unsigned short m_sNextIndex;
+#ifdef _XBOX
+	bool m_bHidden;
+#endif
 public:
 	void SetIndices(unsigned short sPrev, unsigned short sNext);
 	unsigned short GetPrev();
 	unsigned short GetNext();
-
-
-
 };
 
 inline TResource<TFXTemplate>& TFXInstance::GetTemplate() { return m_pTemplate; }
@@ -92,5 +94,16 @@ inline void TFXInstance::Scale(float fScaleAmount, bool bAbsolute) // FUNCTION: 
 	m_fScale = bAbsolute ? fScaleAmount : m_fScale * fScaleAmount;
 	m_bPropUpdated = true;
 }
+
+#ifdef _XBOX
+inline void TFXInstance::SetIndices(unsigned short sPrev, unsigned short sNext) // FUNCTION: SHH360 0x828347d8
+{
+	m_sPrevIndex = sPrev;
+	m_sNextIndex = sNext;
+}
+
+inline unsigned short TFXInstance::GetPrev() { return m_sPrevIndex; } // FUNCTION: SHH360 0x828347e8
+inline unsigned short TFXInstance::GetNext() { return m_sNextIndex; } // FUNCTION: SHH360 0x828347f0
+#endif
 
 #endif

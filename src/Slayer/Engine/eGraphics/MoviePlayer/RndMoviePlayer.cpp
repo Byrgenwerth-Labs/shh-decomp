@@ -5,7 +5,7 @@
 #include "StdList.h"
 #include "StdMemory.h"
 #include "StdMem_Track.h"
-#include "StdTimer.h"
+#include "../RndTimers.h"
 #include <stddef.h>
 #include "StdSimple.h"
 #include "../../../StdGlobal/EGInterface.h"
@@ -450,7 +450,7 @@ void TRndMoviePlayerPlatformSpecificData::DecodeNextFrame() // FUNCTION: SHH 0x1
 
 
 
-	TTimerManager::PushTimer(__FILE__, __LINE__, "MovieDecodeNextFrame");
+	RND_PUSH_TIMER("MovieDecodeNextFrame");
 
 	if (m_BinkHandle->FrameNum == m_BinkHandle->Frames)
 	{
@@ -519,7 +519,7 @@ void TRndMoviePlayerPlatformSpecificData::DecodeNextFrame() // FUNCTION: SHH 0x1
 
 
 
-	TTimerManager::PopTimer(__FILE__, __LINE__);
+	RND_POP_TIMER();
 }
 
 
@@ -653,7 +653,7 @@ static void GetMovieFilePath(const char* pMovieFilename, TString& outPath) // FU
 
 
 void TRndMoviePlayer::SynchronizeAndUpdateMovies() // FUNCTION: SHH 0x11176cb0 // STUB: SHH360 0x82997450
-{	TTimerManager::PushTimer(__FILE__, __LINE__, "SynchronizeAndUpdateMovies");
+{	RND_PUSH_TIMER("SynchronizeAndUpdateMovies");
 
 
 
@@ -884,7 +884,7 @@ void TRndMoviePlayer::SynchronizeAndUpdateMovies() // FUNCTION: SHH 0x11176cb0 /
 
 
 
-	TTimerManager::PopTimer(__FILE__, __LINE__);
+	RND_POP_TIMER();
 }
 
 
@@ -968,7 +968,7 @@ void TRndMoviePlayer::RenderFinalCompositeFrame(TRndMoviePlayerTextureFrame& com
 }
 void TRndMoviePlayer::RenderAllCompositeFrames() // FUNCTION: SHH 0x111779b0 // STUB: SHH360 0x82996fe0
 {
-	TTimerManager::PushTimer(__FILE__, __LINE__, "RenderAllCompositeFrames");
+	RND_PUSH_TIMER("RenderAllCompositeFrames");
 	for (TSList<TRndMoviePlayer*>::iterator it = m_pMoviePlayerList->begin(); it != m_pMoviePlayerList->end(); ++it)
 	{
 		TRndMoviePlayer* pMovie = *it;
@@ -989,7 +989,7 @@ void TRndMoviePlayer::RenderAllCompositeFrames() // FUNCTION: SHH 0x111779b0 // 
 
 
 
-	TTimerManager::PopTimer(__FILE__, __LINE__);
+	RND_POP_TIMER();
 
 
 }
@@ -999,7 +999,7 @@ void TRndMoviePlayer::RenderIntoBackBuffer() // FUNCTION: SHH 0x11177a90 // STUB
 {
 	ASSERT(m_bIsFullScreen == TRUE);
 
-	TTimerManager::PushTimer(__FILE__, __LINE__, "RenderIntoBackBuffer");
+	RND_PUSH_TIMER("RenderIntoBackBuffer");
 
 	float tintBrightnessContrastAlphaAmounts[4];
 	float tintColor[4];
@@ -1086,7 +1086,7 @@ void TRndMoviePlayer::RenderIntoBackBuffer() // FUNCTION: SHH 0x11177a90 // STUB
 
 
 
-	TTimerManager::PopTimer(__FILE__, __LINE__);
+	RND_POP_TIMER();
 
 
 

@@ -165,7 +165,7 @@ void TRndResourceManager::GetTextureSize(unsigned int width, unsigned int height
 }
 
 
-TRndTextureResource* TRndResourceManager::CreateTexture(unsigned int width, unsigned int height, unsigned int depth, unsigned int levels, unsigned int usageFlags, const D3DFORMAT format, eRndTextureType texType, unsigned int memFlags, unsigned int& baseSize, unsigned int& mipSize) // STUB: SHH360 0x82990780 // The texture header calls and allocation failure branch differ.
+TRndTextureResource* TRndResourceManager::CreateTexture(unsigned int width, unsigned int height, unsigned int depth, unsigned int levels, unsigned int usageFlags, const D3DFORMAT format, eRndTextureType texType, unsigned int memFlags, unsigned int& baseSize, unsigned int& mipSize) // FUNCTION: SHH360 0x82990780
 {
 	TRndTextureResource* handle = pool_new<TRndTextureResource>();
 
@@ -189,34 +189,36 @@ TRndTextureResource* TRndResourceManager::CreateTexture(unsigned int width, unsi
 
 
 
+
+
 	D3DBaseTexture* pResource;
 	switch (texType)
 	{
+	case RND_TEXTURETYPE_2D:
+	{
+		D3DTexture* pTexture = pool_new<D3DTexture>();
+		pResource = pTexture;
 
-
-
-	case RND_TEXTURETYPE_2D: {
-		pResource = pool_new<D3DTexture>();
-		XGSetTextureHeaderEx(width, height, levels, usage, format, 0, flags, 0, XGHEADER_CONTIGUOUS_MIP_OFFSET, 0, static_cast<D3DTexture*>(pResource), &baseSize, &mipSize);
-
-
+		XGSetTextureHeaderEx(width, height, levels, usage, format, 0, flags, 0, XGHEADER_CONTIGUOUS_MIP_OFFSET, 0, pTexture, &baseSize, &mipSize);
 
 		break;
 	}
-	case RND_TEXTURETYPE_CUBE: {
-		pResource = pool_new<D3DCubeTexture>();
-		XGSetCubeTextureHeaderEx(width, levels, usage, format, 0, flags, 0, XGHEADER_CONTIGUOUS_MIP_OFFSET, static_cast<D3DCubeTexture*>(pResource), &baseSize, &mipSize);
+	case RND_TEXTURETYPE_CUBE:
+	{
+		D3DCubeTexture* pTexture = pool_new<D3DCubeTexture>();
+		pResource = pTexture;
 
-
+		XGSetCubeTextureHeaderEx(width, levels, usage, format, 0, flags, 0, XGHEADER_CONTIGUOUS_MIP_OFFSET, pTexture, &baseSize, &mipSize);
 
 		break;
 	}
 
-	case RND_TEXTURETYPE_3D: {
-		pResource = new D3DVolumeTexture;
-		XGSetVolumeTextureHeaderEx(width, height, depth, levels, usage, format, 0, flags, 0, XGHEADER_CONTIGUOUS_MIP_OFFSET, static_cast<D3DVolumeTexture*>(pResource), &baseSize, &mipSize);
+	case RND_TEXTURETYPE_3D:
+	{
+		D3DVolumeTexture* pTexture = new D3DVolumeTexture;
+		pResource = pTexture;
 
-
+		XGSetVolumeTextureHeaderEx(width, height, depth, levels, usage, format, 0, flags, 0, XGHEADER_CONTIGUOUS_MIP_OFFSET, pTexture, &baseSize, &mipSize);
 
 		break;
 	}
@@ -226,13 +228,14 @@ TRndTextureResource* TRndResourceManager::CreateTexture(unsigned int width, unsi
 		break;
 	}
 
-
-
 	unsigned int protection = XALLOC_MEMPROTECT_WRITECOMBINE;
 	if (usageFlags & RND_TEXTUREUSAGE_READWRITE_MEMORY)
 		protection = XALLOC_MEMPROTECT_READWRITE;
 
-	unsigned int allocType = MAKE_XALLOC_ATTRIBUTES(0, FALSE, FALSE, FALSE, 127, XALLOC_PHYSICAL_ALIGNMENT_4K, protection, FALSE, XALLOC_MEMTYPE_PHYSICAL);
+
+
+
+
 	handle->m_flags = 0;
 
 	if (memFlags)
@@ -240,15 +243,12 @@ TRndTextureResource* TRndResourceManager::CreateTexture(unsigned int width, unsi
 		unsigned int size = baseSize + mipSize;
 
 		TTrivialMemoryPool::Enable();
-		void* pDataAddress = XMemAlloc(size, allocType);
+		void* pDataAddress = XMemAlloc(size, MAKE_XALLOC_ATTRIBUTES(0, FALSE, FALSE, FALSE, 127, XALLOC_PHYSICAL_ALIGNMENT_4K, protection, FALSE, XALLOC_MEMTYPE_PHYSICAL));
 		TTrivialMemoryPool::Disable();
 
+		ASSERTMSG(pDataAddress, "Could not allocate resource memory!");
 
-		if (!pDataAddress)
-		{
-			ASSERTMSG(pDataAddress, "Could not allocate resource memory!");
-		}
-		else
+		if (pDataAddress)
 		{
 
 			XGOffsetResourceAddress(pResource, pDataAddress);
@@ -263,9 +263,9 @@ TRndTextureResource* TRndResourceManager::CreateTexture(unsigned int width, unsi
 		handle->m_address = 0;
 	}
 
-	handle->m_pResource = pResource;
-	handle->m_allocType = allocType;
 
+	handle->m_pResource = pResource;
+	handle->m_allocType = MAKE_XALLOC_ATTRIBUTES(0, FALSE, FALSE, FALSE, 127, XALLOC_PHYSICAL_ALIGNMENT_4K, protection, FALSE, XALLOC_MEMTYPE_PHYSICAL);
 
 	return handle;
 }

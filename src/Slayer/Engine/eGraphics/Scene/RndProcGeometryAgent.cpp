@@ -30,9 +30,9 @@ static const unsigned int RND_GEOMETRY_CLOTH = 0x800;
 #include "../Geometry/RndClothMesh.h"
 #include "../system/RndDisplayManager.h"
 
-
-
-
+#ifdef _XBOX
+#include "../platform_specific/dx9/RndDriver_DX9.hpp"
+#endif
 
 
 
@@ -50,7 +50,7 @@ static TRndCapsuleContainer* s_pCapsules;
 static TRndCapsuleContainer** s_ppCapsules;
 static TRndClothDeferredJob* s_pClothJobs;
 static TRndClothDeferredJob** s_ppClothJobs = &s_pClothJobs;
-#include "../../../Standard/StdTimer.h"
+#include "../RndTimers.h"
 #include "../platform_specific/dx9/RndResource_DX9.h"
 
 
@@ -227,9 +227,13 @@ void TRndProcGeometryAgent::BeginFrame() // FUNCTION: SHH 0x11120c00 // STUB: SH
 
 
 
-void TRndProcGeometryAgent::EndFrame() // FUNCTION: SHH 0x11120c70 // STUB: SHH360 0x8293ff90
+void TRndProcGeometryAgent::EndFrame() // FUNCTION: SHH 0x11120c70 // FUNCTION: SHH360 0x8293ff90
 {
+#ifdef _XBOX
+	unsigned int syncFence = TRndDriver::InsertFence();
+#else
 	unsigned int syncFence = 0;
+#endif
 	for (unsigned int i = 0; i < s_numBanks; ++i)
 	{
 		if (s_pBanks[i].m_bufferUsage)
@@ -237,10 +241,6 @@ void TRndProcGeometryAgent::EndFrame() // FUNCTION: SHH 0x11120c70 // STUB: SHH3
 			s_pBanks[i].m_pScratchBuffer[s_currentBufferID].m_syncFence = syncFence;
 		}
 	}
-
-
-
-
 }
 
 
@@ -273,7 +273,7 @@ void TRndProcGeometryAgent::OnMapUnload() // FUNCTION: SHH 0x11120d00 // STUB: S
 }
 
 
-bool TRndProcGeometryAgent::AddBank() // FUNCTION: SHH 0x11120db0 // STUB: SHH360 0x82940ba0
+bool TRndProcGeometryAgent::AddBank() // FUNCTION: SHH 0x11120db0 // FUNCTION: SHH360 0x82940ba0
 {
 	ASSERTMSG(s_numBanks < MAX_NUM_PROC_GEOMETRY_VTX_BANKS, TString("Run out of proc geometry vtx banks"));
 	if (s_numBanks >= MAX_NUM_PROC_GEOMETRY_VTX_BANKS)
@@ -286,7 +286,7 @@ bool TRndProcGeometryAgent::AddBank() // FUNCTION: SHH 0x11120db0 // STUB: SHH36
 		TRndHeap::PushCategory("Proc Geometry Bank");
 #ifdef _XBOX
 		s_pBanks[s_numBanks].m_pScratchBuffer[i].m_pBuffer = TRndResourceManager::CreateVertexBuffer(
-			s_bufferSize, D3DUSAGE_WRITEONLY, D3DPOOL_DEFAULT);
+			s_bufferSize, D3DUSAGE_CPU_CACHED_MEMORY, D3DPOOL_DEFAULT);
 #else
 		s_pBanks[s_numBanks].m_pScratchBuffer[i].m_pBuffer = TRndResourceManager::CreateVertexBuffer(
 			s_bufferSize, D3DUSAGE_DYNAMIC | D3DUSAGE_WRITEONLY, D3DPOOL_DEFAULT, true);
@@ -303,7 +303,7 @@ bool TRndProcGeometryAgent::AddBank() // FUNCTION: SHH 0x11120db0 // STUB: SHH36
 	return true;
 
 }
-bool TRndProcGeometryAgent::AllocateScratchSpace(unsigned int sizeToAllocate, TRndVertexBufferResource** resultHandle, unsigned int& resultOffset) // FUNCTION: SHH 0x11121000
+bool TRndProcGeometryAgent::AllocateScratchSpace(unsigned int sizeToAllocate, TRndVertexBufferResource** resultHandle, unsigned int& resultOffset) // FUNCTION: SHH 0x11121000 // FUNCTION: SHH360 0x82940dd0
 {
 	for (unsigned int bankIdx = 0; bankIdx < s_numBanks; ++bankIdx)
 	{
@@ -312,6 +312,9 @@ bool TRndProcGeometryAgent::AllocateScratchSpace(unsigned int sizeToAllocate, TR
 			unsigned int fence = s_pBanks[bankIdx].m_pScratchBuffer[s_currentBufferID].m_syncFence;
 			if (fence != 0)
 			{
+#ifdef _XBOX
+				TRndDriver::BlockOnFence(fence);
+#endif
 				for (unsigned int i = 0; i < s_numBanks; ++i)
 				{
 					if (s_pBanks[i].m_pScratchBuffer[s_currentBufferID].m_syncFence == fence)
@@ -327,9 +330,6 @@ bool TRndProcGeometryAgent::AllocateScratchSpace(unsigned int sizeToAllocate, TR
 			return true;
 		}
 	}
-
-
-
 
 
 
@@ -745,7 +745,7 @@ void TRndProcGeometryAgent::UpdateClothRenderableData() // FUNCTION: SHH 0x11121
 
 
 
-			TTimerManager::PushTimer(__FILE__, __LINE__, "ClothMeshLockVBuffer");
+			RND_PUSH_TIMER("ClothMeshLockVBuffer");
 			void* pVtxData = 0;
 			HRESULT result = pGeometry->m_pVtxStreams[streamIndex].m_pVertexBuffer->Lock(
 				pGeometry->m_pVtxStreams[streamIndex].m_vertexBufferOffset,
@@ -762,10 +762,10 @@ void TRndProcGeometryAgent::UpdateClothRenderableData() // FUNCTION: SHH 0x11121
 
 
 
-			TTimerManager::PopTimer(__FILE__, __LINE__);
+			RND_POP_TIMER();
 
 
-			TTimerManager::PushTimer(__FILE__, __LINE__, "ClothMeshSplatOrigVBuffer");
+			RND_PUSH_TIMER("ClothMeshSplatOrigVBuffer");
 			MemCpy(pVtxData, pGeometry->m_pVtxStreams[0].m_pOriginalVtxData, pGeometry->m_pVtxStreams[0].m_originalVtxDataLength);
 
 
@@ -774,24 +774,24 @@ void TRndProcGeometryAgent::UpdateClothRenderableData() // FUNCTION: SHH 0x11121
 
 
 
-			TTimerManager::PopTimer(__FILE__, __LINE__);
+			RND_POP_TIMER();
 
 
-			TTimerManager::PushTimer(__FILE__, __LINE__, "ClothMeshUpdateVBuffer");
+			RND_PUSH_TIMER("ClothMeshUpdateVBuffer");
 			TRndClothMesh* pClothMesh = pJob->m_pMesh;
 			pClothMesh->RenderToVertexBuffer(streamIndex, pGeometry->GetVtxFormat(), pVtxData);
 
-			TTimerManager::PopTimer(__FILE__, __LINE__);
+			RND_POP_TIMER();
 
 
-			TTimerManager::PushTimer(__FILE__, __LINE__, "ClothMeshUnlockVBuffer");
+			RND_PUSH_TIMER("ClothMeshUnlockVBuffer");
 			pGeometry->m_pVtxStreams[streamIndex].m_pVertexBuffer->Unlock();
 
 
 
 
 
-			TTimerManager::PopTimer(__FILE__, __LINE__);
+			RND_POP_TIMER();
 		}
 		pJob = pJob->m_pNext;
 	}
@@ -1056,3 +1056,5 @@ void TRndProcGeometryAgent::Execute() // FUNCTION: SHH 0x11121a40 // STUB: SHH36
 // FUNCTION: SHH360 0x829424a0 ?Purge@?$THashMulti@PAUTRndModel@@@@QAAXXZ
 // FUNCTION: SHH360 0x82942828 ??_G?$THashMulti@PAUTRndRenderable@@@@QAAPAXI@Z
 // FUNCTION: SHH360 0x82942888 ??_G?$THashMulti@PAUTRndModel@@@@QAAPAXI@Z
+// FUNCTION: SHH360 0x8293fdd8 ?InsertFence@D3DDevice@@QAAKXZ
+// FUNCTION: SHH360 0x8293fde0 ?BlockOnFence@D3DDevice@@QAAJK@Z

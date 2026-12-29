@@ -44,7 +44,7 @@ struct DecalWorkData
 #include "RndCamera.hpp"
 #include "../system/RndCameraState.hpp"
 #include "../platform_specific/dx9/RndResource_DX9.h"
-#include "../../../Standard/StdTimer.h"
+#include "../RndTimers.h"
 #include <d3d9.h>
 #include "../../../Standard/StdStatistics.h"
 float Max3(float a, float b, float c) // FUNCTION: SHH 0x111029e0 // FUNCTION: SHH360 0x82929138
@@ -530,7 +530,7 @@ void TRndDecalAgent::Execute() // FUNCTION: SHH 0x11102c30 // STUB: SHH360 0x829
 		++numberOfDecalsExpandedThisExecution;
 
 
-		TTimerManager::PushTimer(__FILE__, __LINE__, "CalculatePoolVertex");
+		RND_PUSH_TIMER("CalculatePoolVertex");
 		{
 
 			bool success = CalculateDecalVertexData(*pCurrentDecal);
@@ -547,7 +547,7 @@ void TRndDecalAgent::Execute() // FUNCTION: SHH 0x11102c30 // STUB: SHH360 0x829
 				pCurrentDecal->Clear();
 			}
 		}
-		TTimerManager::PopTimer(__FILE__, __LINE__);
+		RND_POP_TIMER();
 
 		if (!pCurrentDecal->IsFree())
 		{

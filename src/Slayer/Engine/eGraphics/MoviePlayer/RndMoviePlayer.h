@@ -35,6 +35,9 @@ struct TRndMoviePlayerPlatformSpecificData
 	void PrintUsageInformation();
 private:
 	void AllocateTexturesForBink();
+#ifdef _XBOX
+	void FlushCacheForGPU();
+#endif
 	void LockTexturesForBink();
 	void UnlockTexturesForBink();
 	void CopyDecompressedFrameToRenderableFrame();

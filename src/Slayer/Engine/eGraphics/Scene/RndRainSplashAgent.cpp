@@ -6,10 +6,17 @@
 #include "../VisualHints/RndVisualHint_RainSplash.h"
 #include "../system/RndCameraState.hpp"
 
+#ifdef _XBOX
+static unsigned int s_ReferenceCount = 0;
+static TRndTexture* s_pSharedDepthBuffer = NULL;
+static TRndTexture* s_pRenderTarget = NULL;
+static TRndProjectorLight* s_pGridProjector = NULL;
+#else
 static unsigned int s_ReferenceCount; // GLOBAL: SHH 0x11e56154
 static TRndTexture* s_pSharedDepthBuffer; // GLOBAL: SHH 0x11e56158
 static TRndTexture* s_pRenderTarget; // GLOBAL: SHH 0x11e5615c
 static TRndProjectorLight* s_pGridProjector; // GLOBAL: SHH 0x11e56160
+#endif
 
 
 
@@ -19,21 +26,18 @@ static TRndProjectorLight* s_pGridProjector; // GLOBAL: SHH 0x11e56160
 
 
 
-
-
-
-
-
-
-
-void TRndRainSplashAgent::PreAllocateTextures() // FUNCTION: SHH 0x11123e20 // STUB: SHH360 0x829436f8
+void TRndRainSplashAgent::PreAllocateTextures() // FUNCTION: SHH 0x11123e20 // FUNCTION: SHH360 0x829436f8
 {
 	const unsigned int width = 512;
 	const unsigned int height = 512;
 
 	s_pSharedDepthBuffer = new TRndTexture;
 	s_pSharedDepthBuffer->Allocate("WeatherDepth", width, height, 0, ST_TEXTUREDIMENSION_2D,
+#ifdef _XBOX
+		RND_PIXELFORMAT_32BIT_D24FS8, RND_TEXTUREUSAGE_DEPTHBUFFER, 1);
+#else
 		RND_PIXELFORMAT_32BIT_D24S8, RND_TEXTUREUSAGE_DEPTHBUFFER, 1);
+#endif
 
 	s_pRenderTarget = new TRndTexture;
 	s_pRenderTarget->Allocate("WeatherColor", width, height, 0, ST_TEXTUREDIMENSION_2D,
@@ -41,10 +45,6 @@ void TRndRainSplashAgent::PreAllocateTextures() // FUNCTION: SHH 0x11123e20 // S
 
 	s_pRenderTarget->BindDepth(s_pSharedDepthBuffer);
 }
-
-
-
-
 
 
 
@@ -76,7 +76,7 @@ TRndRainSplashAgent::TRndRainSplashAgent() // FUNCTION: SHH 0x11123f50 // STUB: 
 }
 
 
-TRndRainSplashAgent::~TRndRainSplashAgent() // FUNCTION: SHH 0x111241a0 // STUB: SHH360 0x82943b18
+TRndRainSplashAgent::~TRndRainSplashAgent() // FUNCTION: SHH 0x111241a0 // FUNCTION: SHH360 0x82943b18
 {
 	if (--s_ReferenceCount == 0)
 	{

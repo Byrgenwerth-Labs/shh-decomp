@@ -2,7 +2,7 @@
 #include "RndScene.h"
 #include "../system/RndCameraState.hpp"
 #include "../../../Standard/StdAssert.h"
-#include "../../../Standard/StdTimer.h"
+#include "../RndTimers.h"
 TRndSimpleWorldAgent::TRndSimpleWorldAgent() // FUNCTION: SHH 0x11138eb0 // FUNCTION: SHH360 0x82955f40
 {
 	InitLists(1, 0, 1);
@@ -16,7 +16,7 @@ TRndSimpleWorldAgent::~TRndSimpleWorldAgent() // FUNCTION: SHH 0x11138f50 // FUN
 
 
 
-void TRndSimpleWorldAgent::Execute() // FUNCTION: SHH 0x11138fe0 // STUB: SHH360 0x82956010
+void TRndSimpleWorldAgent::Execute() // FUNCTION: SHH 0x11138fe0 // FUNCTION: SHH360 0x82956010
 {
 	TRndSceneLink* camera = m_pInputLists[0]->m_cameraList.GetHead();
 
@@ -41,10 +41,10 @@ void TRndSimpleWorldAgent::Execute() // FUNCTION: SHH 0x11138fe0 // STUB: SHH360
 
 
 
-		TTimerManager::PushTimer(__FILE__, __LINE__, "ProcGeometryAgent");
+		RND_PUSH_TIMER("ProcGeometryAgent");
 		m_procGeometryAgent.SetInputList(0, m_portalAgent.GetOutputList(RND_PORTALLIST_PROCGEOMETRY, 0));
 		m_procGeometryAgent.Execute();
-		TTimerManager::PopTimer(__FILE__, __LINE__);
+		RND_POP_TIMER();
 
 		m_renderAgent.SetClearHint(m_clearFlags);
 		m_renderAgent.SetExecutionHints(RND_EXEC_ZPREPASS | RND_EXEC_COLOR);

@@ -8,7 +8,7 @@
 #include "StdHash.h"
 #include "StdIDString.hpp"
 #include "StdMem_Track.h"
-#include "StdTimer.h"
+#include "../RndTimers.h"
 #include <string.h>
 #include "StdSimple.h"
 // GLOBAL: SHH 0x11e5b070
@@ -27,9 +27,9 @@ TArray<TRndVShader*> TRndShaderPak::m_vertexShaders;
 // The name is inferred from the timer label and the retail call to Mem_Verify_Ext.
 #define MEM_VERIFY(description) \
 	TTimerManager::PushGroup(__FILE__, __LINE__, TIMERCAT_DEBUG); \
-	TTimerManager::PushTimer(__FILE__, __LINE__, "\"MemVerify\""); \
+	RND_PUSH_TIMER("\"MemVerify\""); \
 	Mem_Verify_Ext(__FILE__, __LINE__, description, 0); \
-	TTimerManager::PopTimer(__FILE__, __LINE__); \
+	RND_POP_TIMER(); \
 	TTimerManager::PopGroup(TIMERCAT_DEBUG)
 #include "../../../StdGlobal/StdGlobalParams.h"
 const char* const s_shaderPakFile = "SHADERS.PAK";

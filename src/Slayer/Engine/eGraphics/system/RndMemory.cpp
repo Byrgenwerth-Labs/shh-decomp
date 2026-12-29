@@ -54,20 +54,20 @@ struct TRndMemoryData
 		m_pCurrentBank->m_currDataAddress = m_pCurrentBank->m_dataAddress;
 	}
 };
-
+#ifdef _XBOX
+static TRndHeap* s_pHeaps[RND_MAX_HEAPS] = {};
+static unsigned int s_numHeaps = 0;
+static unsigned int s_stackMainBuffer = 0;
+static TRndHeap::TPoolBlock* s_pPreAllocatedPoolBlocks = NULL;
+static TRndHeap::TPoolBlock* s_pFreePoolBlock = NULL;
+#else
 static TRndHeap* s_pHeaps[RND_MAX_HEAPS];
 static unsigned int s_numHeaps;
 static unsigned int s_stackMainBuffer;
 static TRndHeap::TPoolBlock* s_pPreAllocatedPoolBlocks;
 static TRndHeap::TPoolBlock* s_pFreePoolBlock;
+#endif
 static TRndMemoryData s_memoryInstance[RND_STACK_BUFFERS];
-
-
-
-
-
-
-
 
 inline void TRndMemoryData::Init(unsigned int bankSize, unsigned int preAllocSize) // FUNCTION: SHH 0x11152d50 // FUNCTION: SHH360 0x8296e840
 {
@@ -75,6 +75,7 @@ inline void TRndMemoryData::Init(unsigned int bankSize, unsigned int preAllocSiz
 	m_bankSize = bankSize;
 	m_bankIndex = 0;
 	m_pushDepth = 0;
+
 
 	for (unsigned int i = 0; i < RND_STACK_BANKS; ++i)
 		m_poolBanks[i].Clean();
@@ -86,7 +87,6 @@ inline void TRndMemoryData::Init(unsigned int bankSize, unsigned int preAllocSiz
 	m_pCurrentBank->m_bankSize = preAllocSize;
 	Mem_PopCategory("Stack Pool");
 }
-
 
 
 
@@ -517,7 +517,7 @@ void TRndHeap::DumpStats() // FUNCTION: SHH 0x111516d0 // STUB: SHH360 0x8296f99
 
 
 
-TRndHeap::TRndHeap() // FUNCTION: SHH 0x11151830 // STUB: SHH360 0x8296ff70
+TRndHeap::TRndHeap() // FUNCTION: SHH 0x11151830 // FUNCTION: SHH360 0x8296ff70
 {
 	ASSERTMSG(s_numHeaps < RND_MAX_HEAPS, "Out of heap banks! Please increase.");
 
@@ -721,7 +721,7 @@ unsigned int TRndHeap::GetNumHeaps() // FUNCTION: SHH 0x11151da0 // FUNCTION: SH
 	return s_numHeaps;
 }
 
-void TRndHeap::GetHeapStats(unsigned int index, TRndHeapDebugStats& debugStats) // FUNCTION: SHH 0x11151db0 // STUB: SHH360 0x8296fb10
+void TRndHeap::GetHeapStats(unsigned int index, TRndHeapDebugStats& debugStats) // FUNCTION: SHH 0x11151db0 // FUNCTION: SHH360 0x8296fb10
 {
 	ASSERTMSG(index < s_numHeaps, "Heap index out of range!");
 
@@ -1048,12 +1048,12 @@ inline TRndPool* TRndHeap::InternalAlloc(unsigned int size, unsigned int hiZSize
 
 
 
-
-
-
-
-
-
+#ifdef _XBOX
+TRndPool* TRndHeap::AllocEDRAM(unsigned int colorTileSize, unsigned int hizTileSize, const eRndAllocationPolicy allocPolicy, const bool bAllocHiZ) // FUNCTION: SHH360 0x82970bb0
+{
+	return InternalAlloc(colorTileSize, hizTileSize, RND_MEM_ALIGN_1, allocPolicy, bAllocHiZ);
+}
+#endif
 
 
 
@@ -1437,7 +1437,7 @@ void TRndPool::Free() // FUNCTION: SHH 0x11151f10 // STUB: SHH360 0x8296fbc0
 
 
 
-void TRndHeap::InitPreAllocated(unsigned int numHandles) // FUNCTION: SHH 0x11152280 // STUB: SHH360 0x82970110
+void TRndHeap::InitPreAllocated(unsigned int numHandles) // FUNCTION: SHH 0x11152280 // FUNCTION: SHH360 0x82970110
 {
 	unsigned int numBlocks = numHandles / RND_POOLS_PER_BLOCK;
 	if (numBlocks == 0 && numHandles)
@@ -1467,7 +1467,7 @@ void TRndHeap::InitPreAllocated(unsigned int numHandles) // FUNCTION: SHH 0x1115
 
 
 
-void TRndHeap::ShutdownPreAllocated() // FUNCTION: SHH 0x111523d0 // STUB: SHH360 0x829702e0
+void TRndHeap::ShutdownPreAllocated() // FUNCTION: SHH 0x111523d0 // FUNCTION: SHH360 0x829702e0
 {
 	delete[] s_pPreAllocatedPoolBlocks;
 	s_pPreAllocatedPoolBlocks = 0;

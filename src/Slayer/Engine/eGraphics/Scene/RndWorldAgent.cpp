@@ -4,7 +4,7 @@
 #include "../system/RndCameraState.h"
 #include "../system/RndDisplayManager.h"
 #include "../Components/rndWeatherParticleFog.h"
-#include "../../../Standard/StdTimer.h"
+#include "../RndTimers.h"
 TRndWorldAgent::TRndWorldAgent() // FUNCTION: SHH 0x11142380 // FUNCTION: SHH360 0x82960660
 {
 	InitLists(1, 0, 1);
@@ -183,10 +183,10 @@ void TRndWorldAgent::Execute() // FUNCTION: SHH 0x11142630 // MATCH-PENDING: R17
 		{
 			eyeCameraFlags.SetBit(pCamera->GetID());
 
-			TTimerManager::PushTimer(__FILE__, __LINE__, "PortalAgent_World");
+			RND_PUSH_TIMER("PortalAgent_World");
 
 			m_portalAgent.Execute();
-			TTimerManager::PopTimer(__FILE__, __LINE__);
+			RND_POP_TIMER();
 
 
 			TRndCameraCache* pCache = static_cast<TRndCameraCache*>(TRndStackPool::Alloc(sizeof(TRndCameraCache), RND_MEM_ALIGN_4));
@@ -252,9 +252,9 @@ void TRndWorldAgent::Execute() // FUNCTION: SHH 0x11142630 // MATCH-PENDING: R17
 			currentReflectionPlaneID++;
 
 
-			TTimerManager::PushTimer(__FILE__, __LINE__, "PortalAgent_World");
+			RND_PUSH_TIMER("PortalAgent_World");
 			m_portalAgent.Execute();
-			TTimerManager::PopTimer(__FILE__, __LINE__);
+			RND_POP_TIMER();
 
 			pCameraCacheRunner->m_pDynamic = *m_portalAgent.GetOutputList(RND_PORTALLIST_DYNAMIC, 0);
 			pCameraCacheRunner->m_pStatic = *m_portalAgent.GetOutputList(RND_PORTALLIST_STATIC, 0);
@@ -280,17 +280,17 @@ void TRndWorldAgent::Execute() // FUNCTION: SHH 0x11142630 // MATCH-PENDING: R17
 
 
 
-	TTimerManager::PushTimer(__FILE__, __LINE__, "ShadowMapAgent_SceneManagement");
+	RND_PUSH_TIMER("ShadowMapAgent_SceneManagement");
 	m_shadowMapAgent.SetInputList(0, m_pInputLists[0]);
 	m_shadowMapAgent.SetInputList(1, &lightList);
 	m_shadowMapAgent.SetCameraFlags(eyeCameraFlags, reflectionCameraFlags);
 	m_shadowMapAgent.ExecuteSceneManagement();
-	TTimerManager::PopTimer(__FILE__, __LINE__);
+	RND_POP_TIMER();
 
-	TTimerManager::PushTimer(__FILE__, __LINE__, "ProcGeometryAgent");
+	RND_PUSH_TIMER("ProcGeometryAgent");
 
 	m_procGeometryAgent.Execute();
-	TTimerManager::PopTimer(__FILE__, __LINE__);
+	RND_POP_TIMER();
 
 
 
@@ -304,18 +304,18 @@ void TRndWorldAgent::Execute() // FUNCTION: SHH 0x11142630 // MATCH-PENDING: R17
 
 
 
-	TTimerManager::PushTimer(__FILE__, __LINE__, "ShadowMapAgent_Execute");
+	RND_PUSH_TIMER("ShadowMapAgent_Execute");
 
 	m_shadowMapAgent.Execute();
 
-	TTimerManager::PopTimer(__FILE__, __LINE__);
+	RND_POP_TIMER();
 
-	TTimerManager::PushTimer(__FILE__, __LINE__, "RadianceAgent");
+	RND_PUSH_TIMER("RadianceAgent");
 
 	m_radianceAgent.SetInputList(0, m_pInputLists[0]);
 	m_radianceAgent.SetInputList(1, m_portalAgent.GetOutputList(RND_PORTALLIST_ALLDYNAMIC, 0));
 	m_radianceAgent.Execute();
-	TTimerManager::PopTimer(__FILE__, __LINE__);
+	RND_POP_TIMER();
 
 
 	pCameraCacheRunner = pCameraCache;
@@ -328,13 +328,13 @@ void TRndWorldAgent::Execute() // FUNCTION: SHH 0x11142630 // MATCH-PENDING: R17
 
 
 
-		TTimerManager::PushTimer(__FILE__, __LINE__, "RainSplashAgent");
+		RND_PUSH_TIMER("RainSplashAgent");
 		m_rainSplashAgent.SetInputList(0, m_pInputLists[0]);
 		m_rainSplashAgent.Execute();
-		TTimerManager::PopTimer(__FILE__, __LINE__);
+		RND_POP_TIMER();
 
 
-		TTimerManager::PushTimer(__FILE__, __LINE__, "SortingAgent_World");
+		RND_PUSH_TIMER("SortingAgent_World");
 
 
 		unsigned int sortingHints = 0x23000b;
@@ -362,14 +362,14 @@ void TRndWorldAgent::Execute() // FUNCTION: SHH 0x11142630 // MATCH-PENDING: R17
 		m_sortingAgent.SetInputList(RND_SORTINPUTLIST_SKYBOX, &pCameraCacheRunner->m_pSkybox);
 		m_sortingAgent.Execute();
 
-		TTimerManager::PopTimer(__FILE__, __LINE__);
+		RND_POP_TIMER();
 
 
 
-		TTimerManager::PushTimer(__FILE__, __LINE__, "ProcTextureAgent_World");
+		RND_PUSH_TIMER("ProcTextureAgent_World");
 		m_procTextureAgent.SetInputList(0, &pCameraCacheRunner->m_pStaticAndDynamic);
 		m_procTextureAgent.Execute();
-		TTimerManager::PopTimer(__FILE__, __LINE__);
+		RND_POP_TIMER();
 
 
 
@@ -403,7 +403,7 @@ void TRndWorldAgent::Execute() // FUNCTION: SHH 0x11142630 // MATCH-PENDING: R17
 		}
 
 
-		TTimerManager::PushTimer(__FILE__, __LINE__, "RenderAgent_World");
+		RND_PUSH_TIMER("RenderAgent_World");
 
 
 
@@ -435,7 +435,7 @@ void TRndWorldAgent::Execute() // FUNCTION: SHH 0x11142630 // MATCH-PENDING: R17
 		m_renderAgent.SetRenderableInputList(RND_RENDERAGENTLIST_FADING_TRANSPARENT, m_sortingAgent.GetOutputList(RND_SORTLIST_FADING_TRANSPARENT, 2), RND_MODE_NORMAL, false);
 		m_renderAgent.Execute();
 
-		TTimerManager::PopTimer(__FILE__, __LINE__);
+		RND_POP_TIMER();
 
 
 		m_motionBlurAgent.ReadCameraData();
@@ -458,11 +458,11 @@ void TRndWorldAgent::Execute() // FUNCTION: SHH 0x11142630 // MATCH-PENDING: R17
 
 
 
-		TTimerManager::PushTimer(__FILE__, __LINE__, "ReflectionAgent_World");
+		RND_PUSH_TIMER("ReflectionAgent_World");
 
 		m_reflectionAgent.Execute();
 
-		TTimerManager::PopTimer(__FILE__, __LINE__);
+		RND_POP_TIMER();
 
 		if (!pCamera->IsReflection())
 		{

@@ -3,38 +3,38 @@
 #include "../../material/RndTexture.h"
 #include "../../Scene/RndLight.h"
 #include "StdMemory.h"
-
+#include <xtl.h>
+#include <xgraphics.h>
+// GLOBAL: SHH360 0x835defe0
+static TRndTexture* s_pSharedDepthBuffer = NULL;
 // GLOBAL: SHH360 0x835defe4
-static TRndTexture* s_pSunAtlasBuffer;
+static TRndTexture* s_pSunAtlasBuffer = NULL;
 // GLOBAL: SHH360 0x835defe8
-static TRndTexture* s_pRotatedNoiseKernel;
+static TRndTexture* s_pRotatedNoiseKernel = NULL;
+// GLOBAL: SHH360 0x835defec
+static unsigned int s_refCounter = 0;
 // GLOBAL: SHH360 0x835deff0
-static TRndTexture* s_pSunAtlasBufferData[4];
+static TRndTexture* s_pSunAtlasBufferData[4] = {};
 // GLOBAL: SHH360 0x835df000
-static unsigned int s_sunAtlasBufferIndex;
+static unsigned int s_sunAtlasBufferIndex = 0;
+// GLOBAL: SHH360 0x835df004
+static unsigned int s_totalAllocated = 0;
+struct TRndAtlasData
+{
+	TVector4 m_atlasMap;
+	TVector4 m_atlasClamp;
+	TVector4 m_zOffsetScale;
+};
+
+// GLOBAL: SHH360 0x835df010
+static TRndAtlasData s_atlasData[10];
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+#include "../../material/RndDynamicTexture.h"
+#include <stdio.h>
+// Allocate formats a name in a 32-byte stack buffer without a security cookie.
+// flags-x360: /GS-
 
 
 
@@ -295,153 +295,154 @@ void TRndShadowMapResource::Create(unsigned int numTextures, unsigned short widt
 
 
 
+void TRndShadowMapResource::CreateSunAtlasBufferData(unsigned int numSegments, TVector4* pSegments, TVector4* pSegmentsClamp) // FUNCTION: SHH360 0x82991af8
+{
 
+	for (int i = 0; i < numSegments; ++i)
+	{
+		s_atlasData[i].m_atlasMap = pSegments[i];
+		s_atlasData[i].m_atlasClamp = pSegmentsClamp[i];
+		s_atlasData[i].m_zOffsetScale = TVector4(1.0f, 1.0f, 1.0f, 1.0f);
+	}
 
 
+	for (int i = 0; i < 4; ++i)
+	{
+		TRndTexture* pTexture = s_pSunAtlasBufferData[i];
+		D3DTexture* pResource = static_cast<D3DTexture*>(pTexture->GetPlatformSpecific().m_pDX9Handle[0]->GetResource());
 
 
+		XGTEXTURE_DESC textureDesc;
+		XGGetTextureDesc(pResource, 0, &textureDesc);
 
+		unsigned int offset = XGGetMipLevelOffset(pResource, 0, 0);
 
+		D3DLOCKED_RECT lock;
+		pResource->LockRect(0, &lock, 0, 0);
 
 
+		unsigned char* pData = static_cast<unsigned char*>(lock.pBits) + offset;
 
 
+		XGTileTextureLevel(sizeof(s_atlasData) / sizeof(TVector4), 1, 0, XGGetGpuFormat(textureDesc.Format), XGTILE_NONPACKED, pData, 0, s_atlasData, sizeof(s_atlasData), 0);
 
+		pResource->UnlockRect(0);
+	}
 
+}
 
 
+void TRndShadowMapResource::UpdateStaticAtlasScaleAndOffset(unsigned int numSegments, TVector4* pSegments, TVector4* pSegmentsClamp, const TVector4& scaleAndOffset, const TVector4& zScaleOffsetCam, const TVector4& zScaleOffsetWorld) // FUNCTION: SHH360 0x82990ae8
+{
 
+	for (unsigned int i = 0; i < numSegments; ++i)
+	{
+		s_atlasData[i].m_atlasMap = pSegments[i];
+		s_atlasData[i].m_atlasClamp = pSegmentsClamp[i];
+		s_atlasData[i].m_zOffsetScale = zScaleOffsetCam;
+	}
 
 
+	s_atlasData[0].m_atlasMap = scaleAndOffset;
+	s_atlasData[0].m_zOffsetScale = zScaleOffsetWorld;
 
 
+	s_sunAtlasBufferIndex = (s_sunAtlasBufferIndex + 1) % 4;
+	TRndTexture* pTexture = s_pSunAtlasBufferData[s_sunAtlasBufferIndex];
+	D3DTexture* pResource = static_cast<D3DTexture*>(pTexture->GetPlatformSpecific().m_pDX9Handle[0]->GetResource());
 
 
+	XGTEXTURE_DESC textureDesc;
 
+	XGGetTextureDesc(pResource, 0, &textureDesc);
 
+	unsigned int offset = XGGetMipLevelOffset(pResource, 0, 0);
 
+	D3DLOCKED_RECT lock;
+	pResource->LockRect(0, &lock, 0, 0);
 
 
+	unsigned char* pData = static_cast<unsigned char*>(lock.pBits) + offset;
 
+	XGTileTextureLevel(sizeof(s_atlasData) / sizeof(TVector4), 1, 0, XGGetGpuFormat(textureDesc.Format), XGTILE_NONPACKED, pData, 0, s_atlasData, sizeof(s_atlasData), 0);
 
+	pResource->UnlockRect(0);
 
+}
 
 
+void TRndShadowMapResource::ShutDown() // FUNCTION: SHH360 0x82990c50
+{
+	--s_refCounter;
+	if (!s_refCounter)
+	{
+		if (s_pSharedDepthBuffer && !Mem_DataIsInGlobalHeap(s_pSharedDepthBuffer))
+		{
+			delete s_pSharedDepthBuffer;
+			s_pSharedDepthBuffer = 0;
+		}
 
+		if (s_pSunAtlasBuffer && !Mem_DataIsInGlobalHeap(s_pSunAtlasBuffer))
+		{
+			delete s_pSunAtlasBuffer;
+			s_pSunAtlasBuffer = 0;
+		}
 
+		for (int i = 0; i < 4; ++i)
+		{
+			if (s_pSunAtlasBufferData[i] && !Mem_DataIsInGlobalHeap(s_pSunAtlasBufferData[i]))
+			{
+				delete s_pSunAtlasBufferData[i];
+				s_pSunAtlasBufferData[i] = 0;
+			}
+		}
+	}
+}
 
+TRndShadowMap* TRndShadowMapResource::Allocate(bool bIsRenderTarget) // FUNCTION: SHH360 0x82991df0
+{
+	Mem_PushCategory("ShadowMapping", MEMORYGROUP_RENDERER_SYSTEM);
 
+	TRndShadowMap* pShadowMap = m_texturePool.Alloc();
+	if (pShadowMap)
+	{
 
+		if (!pShadowMap->m_texture)
+		{
 
 
+			TRndTexture* pStencil = new TRndTexture;
+			unsigned int usageFlags = bIsRenderTarget ? RND_TEXTUREUSAGE_TEXTURE | RND_TEXTUREUSAGE_DEPTHBUFFER : RND_TEXTUREUSAGE_TEXTURE;
 
 
+			char textureName[32];
+			sprintf(textureName, "SMContainer %d", s_totalAllocated);
 
+			pShadowMap->m_texture = new TRndTexture;
+			pShadowMap->m_texture->Allocate(textureName, m_width, m_height, 0, ST_TEXTUREDIMENSION_2D, RND_PIXELFORMAT_32BIT_D24FS8, usageFlags, 1);
+			pShadowMap->m_texture->SetAutoFlush(false);
+			pShadowMap->m_stencilTexture = pStencil;
 
+			if (!bIsRenderTarget)
+				pShadowMap->m_texture->BindDepth(s_pSharedDepthBuffer);
 
 
+			pStencil->Allocate(textureName, m_width, m_height, 0, ST_TEXTUREDIMENSION_2D, RND_PIXELFORMAT_32BIT_INTEGER, RND_TEXTUREUSAGE_TEXTURE | RND_TEXTUREUSAGE_JUSTALLOCATEHEADER, 1);
 
 
+			D3DBaseTexture* pStencilResource = pStencil->GetPlatformSpecific().m_pDX9Handle[0]->GetResource();
+			D3DBaseTexture* pDepthResource = pShadowMap->m_texture->GetPlatformSpecific().m_pDX9Handle[0]->GetResource();
+			pStencilResource->Format.BaseAddress = pDepthResource->Format.BaseAddress;
 
 
+			++s_totalAllocated;
+		}
+	}
 
+	Mem_PopCategory("ShadowMapping");
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+	return pShadowMap;
+}
 
 
 
@@ -585,6 +586,7 @@ void TRndShadowMap::CopyBuffer(TRndShadowMap* pBuffer, eRndSurfaceUsage destUsag
 }
 
 // Xbox 360 inline and compiler-generated functions.
+// FUNCTION: SHH360 0x82990a70 ??0TRndAtlasData@@QAA@XZ
 // FUNCTION: SHH360 0x82990a58 ??0TRndShadowMap@@QAA@XZ
 // FUNCTION: SHH360 0x82990df0 ?GetHead@?$TRndStructPool@UTRndShadowMap@@@@QAAPAUTRndShadowMap@@XZ
 // FUNCTION: SHH360 0x82990df8 ?GetNext@?$TRndStructPool@UTRndShadowMap@@@@QAAPAUTRndShadowMap@@PAU2@@Z

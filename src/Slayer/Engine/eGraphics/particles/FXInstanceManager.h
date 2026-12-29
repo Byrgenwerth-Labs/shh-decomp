@@ -15,7 +15,11 @@ struct TFXEffectsInstanceManager
 	static int GetInstancePeak(int aInstanceType);
 	static int GetInstanceActive(int aInstanceType);
 	static TFXInstance* AllocDynamicInstance(TResource<TFXTemplate>& pTemplate);
+#ifdef _XBOX
+	static TFXInstance* FreeDynamicInstance(TFXInstance* pInstance);
+#else
 	static void FreeDynamicInstance(TFXInstance* pInstance);
+#endif
 };
 
 #endif

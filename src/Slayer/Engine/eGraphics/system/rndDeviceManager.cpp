@@ -121,7 +121,7 @@ static inline TEInterface* IEngine() { return IStandard->base.pIF; }
 #include "../VisualHints/RndVisualHint_Debug.h"
 #include "RndCameraState.h"
 #include "../../../Standard/StdStatistics.h"
-#include "../../../Standard/StdTimer.h"
+#include "../RndTimers.h"
 #include "RndRenderTargetGroup.h"
 #include "RndParser.h"
 #include "../Scene/RndRainSplashAgent.h"
@@ -294,9 +294,9 @@ void VerifyStructSizesCorrect() // FUNCTION: SHH 0x11145d80 // FUNCTION: SHH360 
 }
 #define MEM_VERIFY(description) \
 	TTimerManager::PushGroup(__FILE__, __LINE__, TIMERCAT_DEBUG); \
-	TTimerManager::PushTimer(__FILE__, __LINE__, "\"MemVerify\""); \
+	RND_PUSH_TIMER("\"MemVerify\""); \
 	Mem_Verify_Ext(__FILE__, __LINE__, description, 0); \
-	TTimerManager::PopTimer(__FILE__, __LINE__); \
+	RND_POP_TIMER(); \
 	TTimerManager::PopGroup(TIMERCAT_DEBUG)
 static bool s_bD3DOwnedByMain = true; // X360 PDB name; the PC build only sets it in Init
 bool TRndDeviceManager::Init(const TRndDeviceManagerParams& params, TRndWindowManager* pWinMgr, bool useResourceManager) // FUNCTION: SHH 0x111470f0 // STUB: SHH360 0x82965b18

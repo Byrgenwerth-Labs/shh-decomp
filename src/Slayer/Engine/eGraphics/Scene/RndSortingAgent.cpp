@@ -46,7 +46,7 @@ static TRndDepthNode* s_pCurrentDepthNode; // GLOBAL: SHH 0x11e57cac
 #include "RndLight.h"
 #include "../system/RndCameraState.h"
 #include "../../../Standard/StdSimple.h"
-#include "../../../Standard/StdTimer.h"
+#include "../RndTimers.h"
 static unsigned char s_sortingGroupBias[RND_MATERIAL_SORTGROUP_NUMTYPES]; // GLOBAL: SHH 0x11e57864
 static TRndSortBand* s_sortingGroupBand[RND_MATERIAL_SORTGROUP_MAXNUMTYPES + 1]; // GLOBAL: SHH 0x11e57888
 struct TRndSortingGroupMask
@@ -525,7 +525,7 @@ void TRndSortingAgent::SortTransparencies() // FUNCTION: SHH 0x11139840 // STUB:
 }
 
 
-void TRndSortingAgent::SortOpaques() // FUNCTION: SHH 0x11139c20 // STUB: SHH360 0x82957540
+void TRndSortingAgent::SortOpaques() // FUNCTION: SHH 0x11139c20 // FUNCTION: SHH360 0x82957540
 {
 	if (m_executionHintFlags & 8)
 	{
@@ -558,7 +558,7 @@ void TRndSortingAgent::SortOpaques() // FUNCTION: SHH 0x11139c20 // STUB: SHH360
 						pRenderableNode->m_pData = pRenderable;
 						pRenderableNode->m_pNext = 0;
 						pRenderableNode->m_type = RND_SCENELINK_RENDERABLE;
-						pSortGroup->m_sortGroups[pRenderable->m_sortFlags[0] & 3].AddLink(pRenderableNode);
+						pSortGroup->m_sortGroups[pRenderable->m_sortFlags[RndOutBufferIndex] & 3].AddLink(pRenderableNode);
 						pMatRendPair = pMatRendPair->m_pNext;
 					}
 
@@ -1402,8 +1402,8 @@ void TRndSortingAgent::InvalidateLightBatches() // FUNCTION: SHH 0x1113beb0 // F
 
 void TRndSortingAgent::AssignLightBatch(TRndStaticRenderable* pRenderable) // FUNCTION: SHH 0x1113bef0 // STUB: SHH360 0x82957258
 {
-	TTimerManager::PushTimer(__FILE__, __LINE__, "\"AssignLightBatch\"");
-	TRndVisualHintT_LightBatch* pHint = static_cast<TRndVisualHintT_LightBatch*>(pRenderable->m_visualHints[0].GetFirstHintOfType(RND_VISUALHINT_LIGHTBATCH, RND_VISUALHINTLIFE_TEMPORARY));
+	RND_PUSH_TIMER("\"AssignLightBatch\"");
+	TRndVisualHintT_LightBatch* pHint = static_cast<TRndVisualHintT_LightBatch*>(pRenderable->m_visualHints[RndOutBufferIndex].GetFirstHintOfType(RND_VISUALHINT_LIGHTBATCH, RND_VISUALHINTLIFE_TEMPORARY));
 	if (pHint)
 	{
 
@@ -1469,11 +1469,11 @@ void TRndSortingAgent::AssignLightBatch(TRndStaticRenderable* pRenderable) // FU
 			if (!m_pCurrentLightBatch->m_refCounter)
 				AddLightBatch(m_pCurrentLightBatch);
 		}
-		TTimerManager::PopTimer(__FILE__, __LINE__);
+		RND_POP_TIMER();
 	}
 	else
 	{
-		TTimerManager::PopTimer(__FILE__, __LINE__);
+		RND_POP_TIMER();
 
 
 		m_pCurrentLightBatch = m_pLightBatchNoLights;

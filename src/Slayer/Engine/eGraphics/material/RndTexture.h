@@ -1,11 +1,9 @@
 // RndTexture.h -- a texture. The class has a virtual destructor and platform-specific members.
 #ifndef RNDTEXTURE_H
 #define RNDTEXTURE_H
-
 #define ST_IMAGE_NAME_LEN 32
 #include "../../../StdGlobal/StdGlobalResource.h"
 #include "../platform_specific/dx9/RndTexture_DX9.h"
-
 enum TRndPixelFormat;
 struct TArchive;
 struct TArchiveReadFile;
@@ -18,7 +16,7 @@ enum
 	RND_TEXTUREUSAGE_DEPTHBUFFER = 0x4, RND_TEXTUREUSAGE_NORELEASEONDEACTIVATE = 0x8,
 #ifdef _XBOX
 	RND_TEXTUREUSAGE_RENDERTARGET_CACHED = 0x100, RND_TEXTUREUSAGE_DISABLEAUTOFLUSH = 0x1000,
-	RND_TEXTUREUSAGE_CANRESOLVE = 0x20000,
+	RND_TEXTUREUSAGE_CANRESOLVE = 0x20000, RND_TEXTUREUSAGE_ALLOC_PERSISTENT = 0x100000,
 	RND_TEXTUREUSAGE_RENDERTARGET_BOUND = 0x80, RND_TEXTUREUSAGE_READWRITE_MEMORY = 0x10000,
 	RND_TEXTUREUSAGE_JUSTALLOCATEHEADER = 0x2000, RND_TEXTUREUSAGE_WRITECOMBINED_MEMORY = 0x8000,
 	RND_TEXTUREUSAGE_DEPTHTEXTURECONTAINER = 0x200000, RND_TEXTUREUSAGE_MULTISAMPLE_2 = 0x800000,
@@ -26,7 +24,6 @@ enum
 	RND_TEXTUREUSAGE_DISCARD = 0x200, RND_TEXTUREUSAGE_ASSIGNEDTOATLAS = 0x800, RND_TEXTUREUSAGE_DISABLETILING = 0x1000000, RND_TEXTUREUSAGE_ALLOC_TEMPORARY = 0x2000000,
 	RND_TEXTUREUSAGE_DATABLOCKEXTERNALLYALLOCATED = 0x04000000
 };
-
 enum TImageDimensionType
 {
 	ST_TEXTUREDIMENSION_NONE = 0,
@@ -36,7 +33,6 @@ enum TImageDimensionType
 	ST_TEXTUREDIMENSION_CUBE = 4,
 	ST_TEXTURECOLOR_NUMTYPES = 5,
 };
-
 enum TImageCompressionType
 {
 	ST_TEXTURECOMPRESSION_NONE = 0,
@@ -90,6 +86,10 @@ struct TRndTexture
 	void SetAutoFlush(const bool isEnabled);
 	static void CreateVolumeFromAssets(TArray<TString>& fileNames, TRndTexture* pVolumeTexture);
 	static void RawCopyTextureToVolumeSlice(const TRndTexture* pSourceTexture, TRndTexture* pDestTexture, unsigned short slice); void SaveToFilename(const char* filename); void SaveToTGA(const char* filename); void SaveCubemapToDisk(const char* filename, const char* extension); unsigned short IsRenderTarget() const { return (unsigned short)(m_flags & 6); } const TRndTexture_PlatformSpecific& GetPlatformSpecific() const { return m_platformSpecific; } const char* GetName() const { return m_pName; }
+#ifdef _XBOX
+	void CreateFromDataBlock(const char* pName, const void* pDataBlock, unsigned short width, unsigned short height, unsigned short depth, unsigned short numMips, TImageDimensionType dimType, TImageCompressionType format, bool bSrcDataBlockIsLinear);
+	unsigned int GetAllocationSize() { return m_platformSpecific.m_memorySize; } // FUNCTION: SHH360 0x8298fea8
+#endif
 private:
 	friend struct TRndPlatformDriver; friend struct TRndDriver; friend struct TRndFrameBuffer; friend struct TRndMoviePlayerPlatformSpecificData; friend struct TRndReflectionAgent; friend struct TRndVFX; friend struct TRndVFXCinemaFilters; friend struct TRndDeviceManager; friend struct TRndDisplayManager; friend struct TFXMeshInstance;
 	friend struct TRndShadowMapAgent; friend struct TRndMaterial_BRDF; friend struct TRndMaterial; friend struct TRndMaterial_NormalMap; friend struct TRndMaterial_DualNormalMap; friend struct TRndMaterial_DualTexturedNormalMap; friend struct TRndMaterial_TripleTexturedNormalMap; friend struct TRndMaterial_DualTexturedNormalMapWithBlendTexture; friend struct TRndMaterial_UVsOpacityNormalMap; friend struct TRndMaterial_NormalMapWithBRDF; friend struct TRndMaterial_Skin; friend struct TRndMaterial_ReflCubeNormalMap; friend struct TRndMaterial_DualTexturedReflCubeNormalMap; friend struct TRndMaterial_ReflCubeNormalMapWithBRDF; friend struct TRndMaterial_NormalMapWithDualBRDF; friend struct TRndMaterial_Specular; friend struct TRndMaterial_LerpNormalMapWithBRDF; friend struct TRndMaterial_LerpNormalMap; friend struct TRndMaterial_LerpMaskNormalMap; friend struct TRndMaterial_LerpMaskBRDF; friend struct TRndMaterial_LerpMaskNormalMapWithBRDF; friend struct TRndMaterial_LerpMaskSkin; friend struct TRndMaterial_DualRibbonNormalMapWithBRDF; friend struct TRndMaterial_DisplacedNormalMap; friend void RenderTextureToColorAtlas(bool bAllocateFromAtlas, TArray<TRndAtlasCache>& atlasCache, TRndAtlas& projAtlas, TResource<TRndTexture>& pProjTexture, bool bAllocateFromTop); friend struct TRndMaterial_DynamicWater;

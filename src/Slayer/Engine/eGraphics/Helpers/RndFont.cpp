@@ -11,7 +11,7 @@ namespace
 	{
 		unsigned short unicode;
 		unsigned short index;
-		TUnicodeMapRec(unsigned short unicode, unsigned short index) : unicode(unicode), index(index) {}
+		TUnicodeMapRec(unsigned short unicode, unsigned short index) : unicode(unicode), index(index) {} // FUNCTION: SHH360 0x8281aa90
 		bool operator<(const TUnicodeMapRec& other) const { return unicode < other.unicode; }
 	};
 	struct TUnicodeMapFactory
@@ -164,7 +164,7 @@ inline void TRndFont::TUnicodeMap::RemapLowerToUpperCase() // FUNCTION: SHH 0x10
 
 
 
-inline const TRndFont::TUnicodeMap* TUnicodeMapFactory::CreateUnicodeMap(int numChars) // FUNCTION: SHH 0x10fdef60
+inline const TRndFont::TUnicodeMap* TUnicodeMapFactory::CreateUnicodeMap(int numChars) // FUNCTION: SHH 0x10fdef60 // FUNCTION: SHH360 0x828247b8
 {
 	for (int i = 0, end = m_maps.Length(); i != end; ++i)
 	{
@@ -193,7 +193,7 @@ inline const TRndFont::TUnicodeMap* TUnicodeMapFactory::CreateUnicodeMap(int num
 
 
 
-inline void TUnicodeMapFactory::DestroyUnicodeMap(const TRndFont::TUnicodeMap* p) // FUNCTION: SHH 0x10fdf600
+inline void TUnicodeMapFactory::DestroyUnicodeMap(const TRndFont::TUnicodeMap* p) // FUNCTION: SHH 0x10fdf600 // FUNCTION: SHH360 0x8281f230
 {
 	for (TRndFont::TUnicodeMap** i = m_maps.Begin(), **end = m_maps.End(); i != end; ++i)
 	{
@@ -231,7 +231,7 @@ inline void TUnicodeMapFactory::DestroyUnicodeMap(const TRndFont::TUnicodeMap* p
 	ASSERT(0);
 }
 
-inline TUnicodeMapFactory::~TUnicodeMapFactory() // FUNCTION: SHH 0x10fdf740
+inline TUnicodeMapFactory::~TUnicodeMapFactory() // FUNCTION: SHH 0x10fdf740 // FUNCTION: SHH360 0x8281f138
 {
 	for (TRndFont::TUnicodeMap** p = m_maps.Begin(), **end = m_maps.End(); p != end; ++p)
 		delete *p;
@@ -654,12 +654,12 @@ float TRndFont::GetASCIIStringWidth(void* fontHandle, const char* string, float 
 
 namespace
 {
-	inline unsigned short ConvertToUshort(char x)
+	inline unsigned short ConvertToUshort(char x) // FUNCTION: SHH360 0x8281ac88
 	{
 		return static_cast<unsigned char>(x);
 	}
 
-	inline unsigned short ConvertToUshort(unsigned short x)
+	inline unsigned short ConvertToUshort(unsigned short x) // FUNCTION: SHH360 0x8281ac90
 	{
 		return x;
 	}
@@ -1073,3 +1073,87 @@ template TCharCoords* TArray<TCharCoords>::Allocate(int);
 // FUNCTION: SHH360 0x8281eb58 ?Reserve@?$TArray@UTNormalizedCharCoords@TRndFont@@@@QAAXH@Z
 // FUNCTION: SHH360 0x8281ef20 ?Reserve@?$TArray@UTCharCoords@@@@QAAXH@Z
 // FUNCTION: SHH360 0x8281f370 ??_GTRndFont@@QAAPAXI@Z
+// FUNCTION: SHH360 0x8281ae28 ??0?$TArray@UTUnicodeMapRec@?A0xab9d6ce9@@@@QAA@XZ
+// FUNCTION: SHH360 0x8281ae80 ?OnHeapSwitch@?$TArray@UTUnicodeMapRec@?A0xab9d6ce9@@@@UAAXXZ
+// FUNCTION: SHH360 0x8281aea0 ?Length@?$TArray@UTUnicodeMapRec@?A0xab9d6ce9@@@@QBAHXZ
+// FUNCTION: SHH360 0x8281aea8 ?Begin@?$TArray@UTUnicodeMapRec@?A0xab9d6ce9@@@@QAAPAUTUnicodeMapRec@?A0xab9d6ce9@@XZ
+// FUNCTION: SHH360 0x8281aeb0 ?Begin@?$TArray@UTUnicodeMapRec@?A0xab9d6ce9@@@@QBAPBUTUnicodeMapRec@?A0xab9d6ce9@@XZ
+// FUNCTION: SHH360 0x8281aeb8 ?End@?$TArray@UTUnicodeMapRec@?A0xab9d6ce9@@@@QAAPAUTUnicodeMapRec@?A0xab9d6ce9@@XZ
+// FUNCTION: SHH360 0x8281aed0 ?End@?$TArray@UTUnicodeMapRec@?A0xab9d6ce9@@@@QBAPBUTUnicodeMapRec@?A0xab9d6ce9@@XZ
+// FUNCTION: SHH360 0x8281b008 ??0?$insert_iterator@U?$TArray@UTUnicodeMapRec@?A0xab9d6ce9@@@@@Std@@QAA@AAU?$TArray@UTUnicodeMapRec@?A0xab9d6ce9@@@@PAUTUnicodeMapRec@?A0xab9d6ce9@@@Z
+// FUNCTION: SHH360 0x8281b048 ?IsPtrType@?$type_utils@UTUnicodeMapRec@?A0xab9d6ce9@@@@SA_NXZ
+// FUNCTION: SHH360 0x8281b050 ?IsInGlobalHeap@?$type_utils@UTUnicodeMapRec@?A0xab9d6ce9@@@@SA_NABUTUnicodeMapRec@?A0xab9d6ce9@@@Z
+// FUNCTION: SHH360 0x8281b1c0 ?At@?$TArray@UTUnicodeMapRec@?A0xab9d6ce9@@@@QBAABUTUnicodeMapRec@?A0xab9d6ce9@@H@Z
+// FUNCTION: SHH360 0x8281b478 ?Allocate@?$TArray@UTUnicodeMapRec@?A0xab9d6ce9@@@@CAPAUTUnicodeMapRec@?A0xab9d6ce9@@H@Z
+// FUNCTION: SHH360 0x8281b4a0 ??$DestroyOpt@PAUTUnicodeMapRec@?A0xab9d6ce9@@@detail@opt@@YAXPAUTUnicodeMapRec@?A0xab9d6ce9@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x8281b4a8 ??$_Dist_type@PBUTUnicodeMapRec@?A0xab9d6ce9@@@std@@YAPAHPBUTUnicodeMapRec@?A0xab9d6ce9@@@Z
+// FUNCTION: SHH360 0x8281b4b0 ??$_Checked_assign_from_base@PBUTUnicodeMapRec@?A0xab9d6ce9@@@std@@YAXAAPBUTUnicodeMapRec@?A0xab9d6ce9@@ABQBU12@@Z
+// FUNCTION: SHH360 0x8281b4c0 ??$_Iter_random@PAUTUnicodeMapRec@?A0xab9d6ce9@@V?$insert_iterator@U?$TArray@UTUnicodeMapRec@?A0xab9d6ce9@@@@@Std@@@std@@YA?AUforward_iterator_tag@0@ABQAUTUnicodeMapRec@?A0xab9d6ce9@@ABV?$insert_iterator@U?$TArray@UTUnicodeMapRec@?A0xab9d6ce9@@@@@Std@@@Z
+// FUNCTION: SHH360 0x8281b4c8 ??$_Ptr_cat@PAUTUnicodeMapRec@?A0xab9d6ce9@@V?$insert_iterator@U?$TArray@UTUnicodeMapRec@?A0xab9d6ce9@@@@@Std@@@std@@YA?AU_Nonscalar_ptr_iterator_tag@0@AAPAUTUnicodeMapRec@?A0xab9d6ce9@@AAV?$insert_iterator@U?$TArray@UTUnicodeMapRec@?A0xab9d6ce9@@@@@Std@@@Z
+// FUNCTION: SHH360 0x8281b568 ??D?$insert_iterator@U?$TArray@UTUnicodeMapRec@?A0xab9d6ce9@@@@@Std@@QAAAAV01@XZ
+// FUNCTION: SHH360 0x8281b570 ??E?$insert_iterator@U?$TArray@UTUnicodeMapRec@?A0xab9d6ce9@@@@@Std@@QAAAAV01@XZ
+// FUNCTION: SHH360 0x8281b5c0 ??$_Checked_base@PBUTUnicodeMapRec@?A0xab9d6ce9@@@std@@YAPBUTUnicodeMapRec@?A0xab9d6ce9@@AAPBU12@U_Unchanged_checked_iterator_base_type_tag@0@@Z
+// FUNCTION: SHH360 0x8281b5c8 ??$_Checked_base@PAUTUnicodeMapRec@?A0xab9d6ce9@@@std@@YAPAUTUnicodeMapRec@?A0xab9d6ce9@@AAPAU12@U_Unchanged_checked_iterator_base_type_tag@0@@Z
+// FUNCTION: SHH360 0x8281b600 ??0?$pair@PAUTUnicodeMapRec@?A0xab9d6ce9@@PAU12@@std@@QAA@ABQAUTUnicodeMapRec@?A0xab9d6ce9@@0@Z
+// FUNCTION: SHH360 0x8281b650 ?Capacity@?$TArray@UTUnicodeMapRec@?A0xab9d6ce9@@@@QBAHXZ
+// FUNCTION: SHH360 0x8281b658 ??$placement_new@UTUnicodeMapRec@?A0xab9d6ce9@@U12@@@YAPAUTUnicodeMapRec@?A0xab9d6ce9@@PAXABU01@@Z
+// FUNCTION: SHH360 0x8281b680 ??$_Iter_cat@PBUTUnicodeMapRec@?A0xab9d6ce9@@@std@@YA?AUrandom_access_iterator_tag@0@ABQBUTUnicodeMapRec@?A0xab9d6ce9@@@Z
+// FUNCTION: SHH360 0x8281b688 ??$_Distance2@PBUTUnicodeMapRec@?A0xab9d6ce9@@H@std@@YAXPBUTUnicodeMapRec@?A0xab9d6ce9@@0AAHUrandom_access_iterator_tag@0@@Z
+// FUNCTION: SHH360 0x8281b6a0 ??$_Advance@PBUTUnicodeMapRec@?A0xab9d6ce9@@H@std@@YAXAAPBUTUnicodeMapRec@?A0xab9d6ce9@@HUrandom_access_iterator_tag@0@@Z
+// FUNCTION: SHH360 0x8281b6b8 ??$_Dist_type@PAUTUnicodeMapRec@?A0xab9d6ce9@@@std@@YAPAHPAUTUnicodeMapRec@?A0xab9d6ce9@@@Z
+// FUNCTION: SHH360 0x8281b6c0 ??$_Val_type@PAUTUnicodeMapRec@?A0xab9d6ce9@@@std@@YAPAUTUnicodeMapRec@?A0xab9d6ce9@@PAU12@@Z
+// FUNCTION: SHH360 0x8281b720 ??$MoveBackwardsOpt@PAUTUnicodeMapRec@?A0xab9d6ce9@@PAU12@@detail@opt@@YAXPAUTUnicodeMapRec@?A0xab9d6ce9@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x8281b758 ??$swap@UTUnicodeMapRec@?A0xab9d6ce9@@@std@@YAXAAUTUnicodeMapRec@?A0xab9d6ce9@@0@Z
+// FUNCTION: SHH360 0x8281b778 ??$_Push_heap@PAUTUnicodeMapRec@?A0xab9d6ce9@@HU12@@std@@YAXPAUTUnicodeMapRec@?A0xab9d6ce9@@HHU12@@Z
+// FUNCTION: SHH360 0x8281b7f0 ??$_Iter_random@PAUTUnicodeMapRec@?A0xab9d6ce9@@PAU12@@std@@YA?AUrandom_access_iterator_tag@0@ABQAUTUnicodeMapRec@?A0xab9d6ce9@@0@Z
+// FUNCTION: SHH360 0x8281b7f8 ??$_Ptr_cat@PAUTUnicodeMapRec@?A0xab9d6ce9@@PAU12@@std@@YA?AU_Nonscalar_ptr_iterator_tag@0@AAPAUTUnicodeMapRec@?A0xab9d6ce9@@0@Z
+// FUNCTION: SHH360 0x8281b800 ??$_Copy_backward_opt@PAUTUnicodeMapRec@?A0xab9d6ce9@@PAU12@Uforward_iterator_tag@std@@@std@@YAPAUTUnicodeMapRec@?A0xab9d6ce9@@PAU12@00Uforward_iterator_tag@0@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z
+// FUNCTION: SHH360 0x8281bb10 ??A?$TArray@UTUnicodeMapRec@?A0xab9d6ce9@@@@QBAABUTUnicodeMapRec@?A0xab9d6ce9@@H@Z
+// FUNCTION: SHH360 0x8281bb18 ??$Inserter@U?$TArray@UTUnicodeMapRec@?A0xab9d6ce9@@@@PAUTUnicodeMapRec@?A0xab9d6ce9@@@Std@@YA?AV?$insert_iterator@U?$TArray@UTUnicodeMapRec@?A0xab9d6ce9@@@@@0@AAU?$TArray@UTUnicodeMapRec@?A0xab9d6ce9@@@@PAUTUnicodeMapRec@?A0xab9d6ce9@@@Z
+// FUNCTION: SHH360 0x8281bc20 ??$Destroy@PAUTUnicodeMapRec@?A0xab9d6ce9@@@opt@@YAXPAUTUnicodeMapRec@?A0xab9d6ce9@@0@Z
+// FUNCTION: SHH360 0x8281bdd8 ?Erase@?$TArray@UTUnicodeMapRec@?A0xab9d6ce9@@@@QAAXPAUTUnicodeMapRec@?A0xab9d6ce9@@0@Z
+// FUNCTION: SHH360 0x8281be98 ??$_Checked_base@PBUTUnicodeMapRec@?A0xab9d6ce9@@@std@@YAPBUTUnicodeMapRec@?A0xab9d6ce9@@AAPBU12@@Z
+// FUNCTION: SHH360 0x8281bea0 ??$_Checked_base@PAUTUnicodeMapRec@?A0xab9d6ce9@@@std@@YAPAUTUnicodeMapRec@?A0xab9d6ce9@@AAPAU12@@Z
+// FUNCTION: SHH360 0x8281c030 ??$UninitializedCopyOpt@PAUTUnicodeMapRec@?A0xab9d6ce9@@PAU12@@detail@opt@@YAXPAUTUnicodeMapRec@?A0xab9d6ce9@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x8281c068 ??$MoveOpt@PAUTUnicodeMapRec@?A0xab9d6ce9@@PAU12@@detail@opt@@YAXPAUTUnicodeMapRec@?A0xab9d6ce9@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x8281c0a0 ??$_Distance@PBUTUnicodeMapRec@?A0xab9d6ce9@@H@std@@YAXPBUTUnicodeMapRec@?A0xab9d6ce9@@0AAH@Z
+// FUNCTION: SHH360 0x8281c0b8 ??$advance@PBUTUnicodeMapRec@?A0xab9d6ce9@@H@std@@YAXAAPBUTUnicodeMapRec@?A0xab9d6ce9@@H@Z
+// FUNCTION: SHH360 0x8281c180 ??$MoveBackwards@PAUTUnicodeMapRec@?A0xab9d6ce9@@PAU12@@opt@@YAXPAUTUnicodeMapRec@?A0xab9d6ce9@@00@Z
+// FUNCTION: SHH360 0x8281c1c0 ??$iter_swap@PAUTUnicodeMapRec@?A0xab9d6ce9@@PAU12@@std@@YAXPAUTUnicodeMapRec@?A0xab9d6ce9@@0@Z
+// FUNCTION: SHH360 0x8281c1e0 ??$_Med3@PAUTUnicodeMapRec@?A0xab9d6ce9@@@std@@YAXPAUTUnicodeMapRec@?A0xab9d6ce9@@00@Z
+// FUNCTION: SHH360 0x8281c280 ??$_Adjust_heap@PAUTUnicodeMapRec@?A0xab9d6ce9@@HU12@@std@@YAXPAUTUnicodeMapRec@?A0xab9d6ce9@@HHU12@@Z
+// FUNCTION: SHH360 0x8281c338 ??$_Copy_backward_opt@PAUTUnicodeMapRec@?A0xab9d6ce9@@PAU12@@std@@YAPAUTUnicodeMapRec@?A0xab9d6ce9@@PAU12@00Urandom_access_iterator_tag@0@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z
+// FUNCTION: SHH360 0x8281c380 ??$_Pop_heap@PAUTUnicodeMapRec@?A0xab9d6ce9@@HU12@@std@@YAXPAUTUnicodeMapRec@?A0xab9d6ce9@@00U12@PAH@Z
+// FUNCTION: SHH360 0x8281cb48 ??1?$TArray@UTUnicodeMapRec@?A0xab9d6ce9@@@@UAA@XZ
+// FUNCTION: SHH360 0x8281cbc0 ?OnHeapReset@?$TArray@UTUnicodeMapRec@?A0xab9d6ce9@@@@UAAXXZ
+// FUNCTION: SHH360 0x8281ced8 ??_G?$TArray@UTUnicodeMapRec@?A0xab9d6ce9@@@@UAAPAXI@Z
+// FUNCTION: SHH360 0x8281d540 ??$UninitializedCopy@PAUTUnicodeMapRec@?A0xab9d6ce9@@PAU12@@opt@@YAXPAUTUnicodeMapRec@?A0xab9d6ce9@@00@Z
+// FUNCTION: SHH360 0x8281d580 ??$Move@PAUTUnicodeMapRec@?A0xab9d6ce9@@PAU12@@opt@@YAXPAUTUnicodeMapRec@?A0xab9d6ce9@@00@Z
+// FUNCTION: SHH360 0x8281d5c0 ??$_Lower_bound@PBUTUnicodeMapRec@?A0xab9d6ce9@@U12@H@std@@YAPBUTUnicodeMapRec@?A0xab9d6ce9@@PBU12@0ABU12@PAH@Z
+// FUNCTION: SHH360 0x8281d7d8 ??$_Median@PAUTUnicodeMapRec@?A0xab9d6ce9@@@std@@YAXPAUTUnicodeMapRec@?A0xab9d6ce9@@00@Z
+// FUNCTION: SHH360 0x8281d870 ??$_Make_heap@PAUTUnicodeMapRec@?A0xab9d6ce9@@HU12@@std@@YAXPAUTUnicodeMapRec@?A0xab9d6ce9@@0PAH0@Z
+// FUNCTION: SHH360 0x8281d8d0 ??$unchecked_copy_backward@PAUTUnicodeMapRec@?A0xab9d6ce9@@PAU12@@stdext@@YAPAUTUnicodeMapRec@?A0xab9d6ce9@@PAU12@00@Z
+// FUNCTION: SHH360 0x8281d918 ??$_Pop_heap_0@PAUTUnicodeMapRec@?A0xab9d6ce9@@U12@@std@@YAXPAUTUnicodeMapRec@?A0xab9d6ce9@@00@Z
+// FUNCTION: SHH360 0x8281d948 ??0TUnicodeMapFactory@?A0xab9d6ce9@@QAA@XZ
+// FUNCTION: SHH360 0x8281df38 ?SetAllocLength@?$TArray@UTUnicodeMapRec@?A0xab9d6ce9@@@@QAAXH@Z
+// FUNCTION: SHH360 0x8281e080 ?Expand@?$TArray@UTUnicodeMapRec@?A0xab9d6ce9@@@@AAAXH@Z
+// FUNCTION: SHH360 0x8281e128 ?MoveToNewBuffer@?$TArray@UTUnicodeMapRec@?A0xab9d6ce9@@@@AAAXXZ
+// FUNCTION: SHH360 0x8281e1c8 ??$lower_bound@PBUTUnicodeMapRec@?A0xab9d6ce9@@U12@@std@@YAPBUTUnicodeMapRec@?A0xab9d6ce9@@PBU12@0ABU12@@Z
+// FUNCTION: SHH360 0x8281e538 ?Insert@?$TArray@UTUnicodeMapRec@?A0xab9d6ce9@@@@QAAPAUTUnicodeMapRec@?A0xab9d6ce9@@PAU23@ABU23@@Z
+// FUNCTION: SHH360 0x8281e638 ??$_Unguarded_partition@PAUTUnicodeMapRec@?A0xab9d6ce9@@@std@@YA?AU?$pair@PAUTUnicodeMapRec@?A0xab9d6ce9@@PAU12@@0@PAUTUnicodeMapRec@?A0xab9d6ce9@@0@Z
+// FUNCTION: SHH360 0x8281e8c8 ??$make_heap@PAUTUnicodeMapRec@?A0xab9d6ce9@@@std@@YAXPAUTUnicodeMapRec@?A0xab9d6ce9@@0@Z
+// FUNCTION: SHH360 0x8281e8e8 ??$_Insertion_sort1@PAUTUnicodeMapRec@?A0xab9d6ce9@@U12@@std@@YAXPAUTUnicodeMapRec@?A0xab9d6ce9@@00@Z
+// FUNCTION: SHH360 0x8281e9a8 ??$pop_heap@PAUTUnicodeMapRec@?A0xab9d6ce9@@@std@@YAXPAUTUnicodeMapRec@?A0xab9d6ce9@@0@Z
+// FUNCTION: SHH360 0x8281ed60 ?Reserve@?$TArray@UTUnicodeMapRec@?A0xab9d6ce9@@@@QAAXH@Z
+// FUNCTION: SHH360 0x8281ed78 ?Add@?$TArray@UTUnicodeMapRec@?A0xab9d6ce9@@@@QAAHABUTUnicodeMapRec@?A0xab9d6ce9@@@Z
+// FUNCTION: SHH360 0x8281f008 ??4?$insert_iterator@U?$TArray@UTUnicodeMapRec@?A0xab9d6ce9@@@@@Std@@QAAAAV01@ABUTUnicodeMapRec@?A0xab9d6ce9@@@Z
+// FUNCTION: SHH360 0x8281f050 ??$_Insertion_sort@PAUTUnicodeMapRec@?A0xab9d6ce9@@@std@@YAXPAUTUnicodeMapRec@?A0xab9d6ce9@@0@Z
+// FUNCTION: SHH360 0x8281f058 ??$_Sort_heap@PAUTUnicodeMapRec@?A0xab9d6ce9@@@std@@YAXPAUTUnicodeMapRec@?A0xab9d6ce9@@0@Z
+// FUNCTION: SHH360 0x8281f3c0 ??_GTUnicodeMapFactory@?A0xab9d6ce9@@QAAPAXI@Z
+// FUNCTION: SHH360 0x8281f470 ??$_Copy_opt@PAUTUnicodeMapRec@?A0xab9d6ce9@@V?$insert_iterator@U?$TArray@UTUnicodeMapRec@?A0xab9d6ce9@@@@@Std@@Uforward_iterator_tag@std@@@std@@YA?AV?$insert_iterator@U?$TArray@UTUnicodeMapRec@?A0xab9d6ce9@@@@@Std@@PAUTUnicodeMapRec@?A0xab9d6ce9@@0V12@Uforward_iterator_tag@0@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z
+// FUNCTION: SHH360 0x8281f4d0 ??$sort_heap@PAUTUnicodeMapRec@?A0xab9d6ce9@@@std@@YAXPAUTUnicodeMapRec@?A0xab9d6ce9@@0@Z
+// FUNCTION: SHH360 0x82820f00 ??$copy@PAUTUnicodeMapRec@?A0xab9d6ce9@@V?$insert_iterator@U?$TArray@UTUnicodeMapRec@?A0xab9d6ce9@@@@@Std@@@std@@YA?AV?$insert_iterator@U?$TArray@UTUnicodeMapRec@?A0xab9d6ce9@@@@@Std@@PAUTUnicodeMapRec@?A0xab9d6ce9@@0V12@@Z
+// FUNCTION: SHH360 0x82820f48 ??$_Sort@PAUTUnicodeMapRec@?A0xab9d6ce9@@H@std@@YAXPAUTUnicodeMapRec@?A0xab9d6ce9@@0H@Z
+// FUNCTION: SHH360 0x828244a8 ??$Copy@PAUTUnicodeMapRec@?A0xab9d6ce9@@V?$insert_iterator@U?$TArray@UTUnicodeMapRec@?A0xab9d6ce9@@@@@Std@@@Std@@YA?AV?$insert_iterator@U?$TArray@UTUnicodeMapRec@?A0xab9d6ce9@@@@@0@PAUTUnicodeMapRec@?A0xab9d6ce9@@0V10@@Z
+// FUNCTION: SHH360 0x828244f0 ??$sort@PAUTUnicodeMapRec@?A0xab9d6ce9@@@std@@YAXPAUTUnicodeMapRec@?A0xab9d6ce9@@0@Z
+// FUNCTION: SHH360 0x82824500 ??$Sort@PAUTUnicodeMapRec@?A0xab9d6ce9@@@Std@@YAXPAUTUnicodeMapRec@?A0xab9d6ce9@@0@Z

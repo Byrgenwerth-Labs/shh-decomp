@@ -12,7 +12,7 @@ namespace
 		TRndTextureProcedure::ProcedureType type;
 		const char* name;
 
-		ProcedureTypeStringMapping(TRndTextureProcedure::ProcedureType type, const char* name)
+		ProcedureTypeStringMapping(TRndTextureProcedure::ProcedureType type, const char* name) // FUNCTION: SHH360 0x82882f78
 			: type(type), name(name)
 		{
 		}

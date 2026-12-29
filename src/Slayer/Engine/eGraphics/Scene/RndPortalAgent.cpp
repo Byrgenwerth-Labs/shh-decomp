@@ -16,16 +16,27 @@ TRndSector** TRndPortalAgent::s_pSector; // GLOBAL: SHH 0x11e55b98
 unsigned int TRndPortalAgent::s_sectorCnt; // GLOBAL: SHH 0x11e55b9c
 unsigned int TRndPortalAgent::s_validSectorCnt; // GLOBAL: SHH 0x11e55ba0
 bool TRndPortalAgent::s_sectorCacheValid; // GLOBAL: SHH 0x11e55ba4
-#include "../../../Standard/StdTimer.h"
+#include "../RndTimers.h"
 #include "../Geometry/rndModel.h"
 static const unsigned int NUM_PORTAL_PLANES = 12288, NUM_PORTAL_POSITIONS = 8192;
 static const int MAX_PORTAL_HULLS = 256; static const unsigned int RND_PORTAL_STACK_DEPTH = 8, RND_SKYBOXSECTORS_MAX = 8;
 // path: Slayer\Engine\eGraphics\scene\RndPortalAgent.cpp
 static bool s_bCacheSunlightSectors = true; // GLOBAL: SHH 0x11900fd5
+#ifdef _XBOX
+static unsigned int s_refCounter = 0;
+static TRndSector* s_pDummyDynamicsSector = NULL;
+static TRndProjectorLight* s_pSunLight = NULL;
+static struct TRndWorld* s_pWorld = NULL;
+static unsigned int s_impostorableIndex = 0;
+static bool s_bSunLightIsStatic = false;
+#else
 static unsigned int s_refCounter; // GLOBAL: SHH 0x11e55ba8
 static TRndSector* s_pDummyDynamicsSector; // GLOBAL: SHH 0x11e55bac
 static TRndProjectorLight* s_pSunLight; // GLOBAL: SHH 0x11e55bb0
 static struct TRndWorld* s_pWorld; // GLOBAL: SHH 0x11e55b60
+static unsigned int s_impostorableIndex; // GLOBAL: SHH 0x11e55bb4
+static bool s_bSunLightIsStatic; // GLOBAL: SHH 0x11e55ba5
+#endif
 static TMatrix3 s_orientationMtx[6]; // GLOBAL: SHH 0x11e55bc0
 static TRndStructPool<TRndSceneLinkPair> s_linkPairPool; // GLOBAL: SHH 0x11e55ce0
 static TRndStructPool<TRndSceneLinkManager> s_linkMgrPool; // GLOBAL: SHH 0x11e55d00
@@ -37,18 +48,12 @@ static const unsigned int NUM_SCENE_LINK_MANAGERS = 512;
 static const float PORTAL_PI = 3.14159265358979323846f;
 static const float PORTAL_QUARTER_TURN = 1.57079632679489661923f;
 static const float PORTAL_NEGATIVE_QUARTER_TURN = -1.57079632679489661923f;
-// Visibility bits inferred from the impostor traversal.
-static const unsigned int SECTOR_VISIBILITY_IMPOSTOR_HIDDEN = 0x20, SECTOR_VISIBILITY_NO_IMPOSTOR = 0x40;
-static const unsigned int SECTOR_VISIBILITY_UNTESTED = 0x80, SECTOR_VISIBILITY_ALLOW_IMPOSTORS = 0x200;
-static const unsigned short PORTAL_HIDDEN_BY_IMPOSTOR = 0x10, ANTIPORTAL_TEMPORARY_FLAG = 0x4;
-static const unsigned int SECTOR_VISIBILITY_TEMPORARY_FLAGS = 0x2a4b;
 struct TRndPortalClone
 {
 	TRndPortal* m_pPortal;
 	TVector* m_pVertices;
 	unsigned short m_numVertices;
 	TRndPortalClone* m_pNext;
-
 	void operator=(TRndPortalClone& clone)
 	{
 		m_pPortal = clone.m_pPortal;
@@ -69,10 +74,7 @@ struct TRndPortalCachedEyeData
 	bool m_bCameraIsPointLight;
 	bool m_bCameraIsLight;
 };
-
-static unsigned int s_impostorableIndex; // GLOBAL: SHH 0x11e55bb4
 #include "../../../Standard/StdDynArray.hpp"
-static bool s_bSunLightIsStatic; // GLOBAL: SHH 0x11e55ba5
 static const unsigned int MAX_MANAGEABLE_LIGHTS = 512;
 #include "rndWorld.h"
 #include <float.h>
@@ -88,10 +90,8 @@ static const unsigned int RND_SECTORLIST_MAXOVERLAP = 8;
 TRndSector* TRndPortalAgent::s_pSkyBoxSectors[RND_SKYBOXSECTORS_MAX];
 TVector TRndPortalAgent::s_allSectorsTop;
 TVector TRndPortalAgent::s_allSectorsBottom;
-
 inline void TRndSectorList::operator+=(unsigned int secId)
 {
-
 	if ((m_mask[0] & 0xff000000) == 0xff000000)
 	{
 		m_mask[0] <<= 8;
@@ -155,7 +155,7 @@ void TRndPortalAgent::InitStatics() // FUNCTION: SHH 0x1110dc40 // STUB: SHH360 
 }
 
 
-void TRndPortalAgent::DestroyStatics() // FUNCTION: SHH 0x1110de50 // STUB: SHH360 0x8293b8f8
+void TRndPortalAgent::DestroyStatics() // FUNCTION: SHH 0x1110de50 // FUNCTION: SHH360 0x8293b8f8
 {
 	ASSERT(s_refCounter);
 
@@ -178,9 +178,9 @@ void TRndPortalAgent::DestroyStatics() // FUNCTION: SHH 0x1110de50 // STUB: SHH3
 		TRndPortalHull::Destroy();
 	}
 }
-
-
-
+// Visibility bits inferred from the impostor traversal.
+static const unsigned int SECTOR_VISIBILITY_IMPOSTOR_HIDDEN = 0x20, SECTOR_VISIBILITY_NO_IMPOSTOR = 0x40;
+static const unsigned int SECTOR_VISIBILITY_UNTESTED = 0x80, SECTOR_VISIBILITY_ALLOW_IMPOSTORS = 0x200;
 void TRndPortalHull::Init() // FUNCTION: SHH 0x1110df40 // FUNCTION: SHH360 0x82934500
 {
 	s_pPlaneStackBase = new TPlane[NUM_PORTAL_PLANES];
@@ -188,8 +188,8 @@ void TRndPortalHull::Init() // FUNCTION: SHH 0x1110df40 // FUNCTION: SHH360 0x82
 	Reset();
 
 }
-
-
+static const unsigned short PORTAL_HIDDEN_BY_IMPOSTOR = 0x10, ANTIPORTAL_TEMPORARY_FLAG = 0x4;
+static const unsigned int SECTOR_VISIBILITY_TEMPORARY_FLAGS = 0x2a4b;
 void TRndPortalHull::Destroy() // FUNCTION: SHH 0x1110e020 // FUNCTION: SHH360 0x82934580
 {
 	delete[] s_pPlaneStackBase;
@@ -1203,7 +1203,7 @@ void TRndPortalAgent::PreCacheStatic() // FUNCTION: SHH 0x11110a40 // STUB: SHH3
 
 
 
-	TTimerManager::PushTimer(__FILE__, __LINE__, "Portal_PreCache");
+	RND_PUSH_TIMER("Portal_PreCache");
 
 
 
@@ -1291,13 +1291,13 @@ void TRndPortalAgent::PreCacheStatic() // FUNCTION: SHH 0x11110a40 // STUB: SHH3
 
 
 
-	TTimerManager::PopTimer(__FILE__, __LINE__);
+	RND_POP_TIMER();
 }
 
 void TRndPortalAgent::PreCacheDynamic() // FUNCTION: SHH 0x11111230 // STUB: SHH360 0x8293bed8
 {
 
-	TTimerManager::PushTimer(__FILE__, __LINE__, "Portal_PreCache");
+	RND_PUSH_TIMER("Portal_PreCache");
 	for (unsigned int i = 0; i < s_sectorCnt; ++i)
 	{
 		TRndSector* pSector = s_pSector[i];
@@ -1335,7 +1335,7 @@ void TRndPortalAgent::PreCacheDynamic() // FUNCTION: SHH 0x11111230 // STUB: SHH
 
 
 
-	TTimerManager::PopTimer(__FILE__, __LINE__);
+	RND_POP_TIMER();
 }
 
 void TRndPortalAgent::ProcessSkyBox() // FUNCTION: SHH 0x11111370 // STUB: SHH360 0x82938920

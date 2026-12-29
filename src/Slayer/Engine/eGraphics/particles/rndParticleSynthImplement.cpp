@@ -15,7 +15,7 @@ TRndParticleGroup* TParticleSynthSlayerInterface::s_particleGroup;
 #include "RndParticle.h"
 #include "../Geometry/RndParticleGeom.h"
 #include "../material/RndMaterial_Particle.h"
-#include "StdTimer.h"
+#include "../RndTimers.h"
 
 const TRndParticleInstanceAttributes* TParticleSynthSlayerInterface::s_pInstanceAttributes;
 bool TParticleSynthSlayerInterface::s_shouldApplyNoSectoringHint;
@@ -152,7 +152,7 @@ int TParticleSynthSlayerInterface::Render(const TParticle* pList, TParticleRende
 	if (!attributes.m_pParticleGeom) return 0;
 
 	TTimerManager::PushGroup(__FILE__, __LINE__, TIMERCAT_FX);
-	TTimerManager::PushTimer(__FILE__, __LINE__, "ParticleSynthRender");
+	RND_PUSH_TIMER("ParticleSynthRender");
 
 	TRndParticleGeom* pGeom = attributes.m_pParticleGeom;
 
@@ -376,7 +376,7 @@ int TParticleSynthSlayerInterface::Render(const TParticle* pList, TParticleRende
 		}
 	}
 
-	TTimerManager::PopTimer(__FILE__, __LINE__);
+	RND_POP_TIMER();
 	TTimerManager::PopGroup(TIMERCAT_FX);
 
 	return attributes.m_ParticleCount;
@@ -409,7 +409,7 @@ int TParticleSynthSlayerInterface::Render(TVector& center, float radius, TPartic
 
 
 	TTimerManager::PushGroup(__FILE__, __LINE__, TIMERCAT_FX);
-	TTimerManager::PushTimer(__FILE__, __LINE__, "ParticleSynthRender");
+	RND_PUSH_TIMER("ParticleSynthRender");
 
 	TRndParticleGeom* pGeom = attributes.m_pParticleGeom;
 	int nParticles = 0;
@@ -547,7 +547,7 @@ int TParticleSynthSlayerInterface::Render(TVector& center, float radius, TPartic
 
 
 
-	TTimerManager::PopTimer(__FILE__, __LINE__);
+	RND_POP_TIMER();
 	TTimerManager::PopGroup(TIMERCAT_FX);
 	return nParticles;
 }

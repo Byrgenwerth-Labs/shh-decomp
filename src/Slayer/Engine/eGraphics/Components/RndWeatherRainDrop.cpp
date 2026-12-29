@@ -15,7 +15,7 @@ TVectorP TRainParticles::s_lastGridPos;
 #include "../VisualHints/RndVisualHint_RainSplash.h"
 #include "rndWeatherMgr.h"
 #include "../system/RndDisplayManager.h"
-#include "../../../Standard/StdTimer.h"
+#include "../RndTimers.h"
 struct TParticleStream { TVectorP m_vPosition; float m_size; unsigned int m_vColor; unsigned int m_normal_frame; unsigned int m_velocity; short m_vRotation; short m_vAspect; };
 #include "../Scene/RndCamera.hpp"
 
@@ -122,7 +122,7 @@ TRainParticleSystem::TRainParticleSystem(const unsigned short availableParticles
 
 void TRainParticleSystem::Update(const float elapsedTime) // FUNCTION: SHH 0x11182dc0 // STUB: SHH360 0x829a15e0
 {
-	TTimerManager::PushTimer(__FILE__, __LINE__, "RainUpdate");
+	RND_PUSH_TIMER("RainUpdate");
 	float partSpeed = m_speed * elapsedTime;
 	TSimpleParticleMaterial* pMaterialGroup = m_pMaterials;
 	while (pMaterialGroup) {
@@ -155,7 +155,7 @@ void TRainParticleSystem::Update(const float elapsedTime) // FUNCTION: SHH 0x111
 	}
 
 
-	TTimerManager::PopTimer(__FILE__, __LINE__);
+	RND_POP_TIMER();
 
 
 
@@ -577,7 +577,7 @@ bool TRndWeatherRain::Tick(const TMatrix4& cameraMatrix, float elapsedTime) // F
 	}
 	m_pOcclusionHint->SetGridCenter(cameraMatrix.rl);
 	m_pOcclusionHint->SetBlockableFlags(m_bBlockableByGeometry ? 0xd : 0);
-	TTimerManager::PushTimer(__FILE__, __LINE__, "RainTick");
+	RND_PUSH_TIMER("RainTick");
 	m_pParticleMaterial->Enable(true);
 	TRndDisplayManager::RequestBlurredBackBufferBands();
 	const float intensity = g_pRndWeatherMgr->GetIntensity();
@@ -663,7 +663,7 @@ bool TRndWeatherRain::Tick(const TMatrix4& cameraMatrix, float elapsedTime) // F
 
 
 
-	TTimerManager::PopTimer(__FILE__, __LINE__);
+	RND_POP_TIMER();
 	m_splash.Tick(cameraMatrix, elapsedTime);
 	return true;
 

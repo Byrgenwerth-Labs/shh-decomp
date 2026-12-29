@@ -89,7 +89,7 @@ public:
 	static const TMatrix4x4& GetShaderInvWorldViewMatrix() { if (s_mtxDirty) Update(); return s_shaderInvWorldViewMtx; } // FUNCTION: SHH360 0x828ecab8 ?GetShaderInvWorldViewMatrix@TRndCameraState@@SAABUTMatrix4x4@@XZ
 	static const TMatrix4x4& GetShaderWorldViewMatrix() { if (s_mtxDirty) Update(); return s_shaderWorldViewMtx; } // FUNCTION: SHH360 0x828eca80 ?GetShaderWorldViewMatrix@TRndCameraState@@SAABUTMatrix4x4@@XZ
 	static const TMatrix4x4& GetShaderScreenMatrix() { if (s_mtxDirty) Update(); return s_shaderWorldViewProjMtx; } // FUNCTION: SHH360 0x82877518 ?GetShaderScreenMatrix@TRndCameraState@@SAABUTMatrix4x4@@XZ
-	static const TMatrix4x4& GetShaderScreenViewportMatrix() { if (s_mtxDirty) Update(); return s_shaderViewProjMatrixWithViewport; }
+	static const TMatrix4x4& GetShaderScreenViewportMatrix() { if (s_mtxDirty) Update(); return s_shaderViewProjMatrixWithViewport; } // FUNCTION: SHH360 0x8298b2b8
 	static const TMatrix4x4& GetShaderProjMatrix() { if (s_mtxDirty) Update(); return s_shaderProjMtx; } // FUNCTION: SHH360 0x828eca48 ?GetShaderProjMatrix@TRndCameraState@@SAABUTMatrix4x4@@XZ
 	static const TRndTexture* GetRenderTarget(const int);
 	static const TRndTexture* GetDepthTarget();

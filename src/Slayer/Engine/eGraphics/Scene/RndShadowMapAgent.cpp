@@ -199,7 +199,7 @@ inline bool TRndAtlas::SetResolution(int res)
 #include "../system/RndDisplayManager.h"
 #include "../Geometry/RndIMM.h"
 
-#include "../../../Standard/StdTimer.h"
+#include "../RndTimers.h"
 #include "../platform_specific/dx9/RndProfile_DX9.hpp"
 #include "../material/RndMaterial.h"
 
@@ -3515,12 +3515,12 @@ void TRndShadowMapAgent::ProcessProjectorLight(TRndProjectorLight* pProjectorLig
 		m_renderAgent.SetRenderableInputList(RND_RENDERAGENTLIST_ZPREPASS_OPAQUE, m_sortingAgent.GetOutputList(RND_SORTLIST_CONCATENATED_ZPREPASS, 0), RND_MODE_SHADOWMAP, false);
 		m_renderAgent.SetRenderableInputList(RND_RENDERAGENTLIST_ZPREPASS_TRANSPARENT, m_sortingAgent.GetOutputList(RND_SORTLIST_TRANSLUCENT, 0), RND_MODE_SHADOWMAP_ALPHA, false);
 
-		TTimerManager::PushTimer(__FILE__, __LINE__, "RenderAgent_StaticShadows");
+		RND_PUSH_TIMER("RenderAgent_StaticShadows");
 		TRndProfile::BeginGPUSample("RenderStaticShadow_GPU");
 		m_renderAgent.Execute();
 		bAnythingRendered = m_renderAgent.DidWeRenderAnything();
 		TRndProfile::EndGPUSample();
-		TTimerManager::PopTimer(__FILE__, __LINE__);
+		RND_POP_TIMER();
 
 
 		if (bAnythingRendered)
@@ -3589,11 +3589,11 @@ void TRndShadowMapAgent::ProcessProjectorLight(TRndProjectorLight* pProjectorLig
 		m_renderAgent.SetRenderableInputList(RND_RENDERAGENTLIST_ZPREPASS_OPAQUE, m_sortingAgent.GetOutputList(RND_SORTLIST_CONCATENATED_ZPREPASS, 0), renderModeOpaque, false);
 		m_renderAgent.SetRenderableInputList(RND_RENDERAGENTLIST_ZPREPASS_TRANSPARENT, m_sortingAgent.GetOutputList(RND_SORTLIST_TRANSLUCENT, 0), renderModeTranslucent, false);
 
-		TTimerManager::PushTimer(__FILE__, __LINE__, "RenderAgent_DynamicShadows");
+		RND_PUSH_TIMER("RenderAgent_DynamicShadows");
 		TRndProfile::BeginGPUSample("RenderDynamicShadow_GPU");
 		m_renderAgent.Execute();
 		TRndProfile::EndGPUSample();
-		TTimerManager::PopTimer(__FILE__, __LINE__);
+		RND_POP_TIMER();
 
 		TRndMaterial::SetSourceShadowmap(NULL, NULL, NULL);
 		if (pOldViewport)

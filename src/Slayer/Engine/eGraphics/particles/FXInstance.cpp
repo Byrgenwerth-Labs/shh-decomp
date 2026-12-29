@@ -18,7 +18,7 @@
 
 
 TFXInstance::TFXInstance() : m_ptmOffset(0), m_ptmFrozen(0), m_aCurrentState(FXINACTIVE), m_aNextState(FXNONE),
-	m_fNextStateTime(0.0f), m_fScale(1.0f), m_fTimeToFreeze(-0.0001f), m_bPropUpdated(true), m_bHidden(false) // FUNCTION: SHH 0x10ff9eb0 // STUB: SHH360 0x828341e8
+	m_fNextStateTime(0.0f), m_fScale(1.0f), m_fTimeToFreeze(-0.0001f), m_bPropUpdated(true), m_bHidden(false) // FUNCTION: SHH 0x10ff9eb0 // FUNCTION: SHH360 0x828341e8
 {
 }
 // TFXInstance::~TFXInstance
