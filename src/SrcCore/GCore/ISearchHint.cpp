@@ -243,3 +243,6 @@ void ISearchHint::SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList) // FUNC
 // FUNCTION: SHH360 0x82663c88 ?GetRTTIName@ISearchHint@@SAPBDXZ
 // FUNCTION: SHH360 0x82663ec0 ??0?$TScriptDefTemplate@UISearchHint@@@@QAA@PBD0IH@Z
 // FUNCTION: SHH360 0x82664128 ?GetRTTI@ISearchHint@@SA?AUTTypeInfoPrim@@XZ
+
+// FUNCTION: SHH360 0x83192160 static ??__E__s_ISearchHintScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832df180 static ??__F__s_ISearchHintScriptDef@@YAXXZ

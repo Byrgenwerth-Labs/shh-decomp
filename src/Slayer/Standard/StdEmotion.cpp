@@ -55,23 +55,16 @@ void TEmotionSystem_FacialSequence::Init() // FUNCTION: SHH 0x10cb8a30 // FUNCTI
 	}
 }
 
-
 void TEmotionSystem_FacialMood::Init() // FUNCTION: SHH 0x10cb8aa0 // FUNCTION: SHH360 0x827e7678
 {
 	for (int i = 0; i < 5; i++)
 		m_iCurrentExpressionIndex[i] = 0;
-
 	for (int iChannel = 0; iChannel < 5; iChannel++)
 	{
 		if (!(m_iChannelStatus & (1 << iChannel)))
 			SelectExpression(iChannel);
 	}
 }
-
-
-
-
-
 
 void TEmotionSystem_FacialMood::PlaySequence(TEmotionSystem_FacialSequence* pSequence, unsigned short iSpeed) // FUNCTION: SHH 0x10cb8b20 // FUNCTION: SHH360 0x827e7140
 {
@@ -131,18 +124,26 @@ void TEmotionSystem_FacialMood::Tick(float elapsed) // FUNCTION: SHH 0x10cb8c50 
 	}
 }
 
-unsigned char TEmotionSystem_Expression::Tick(float elapsed) // FUNCTION: SHH 0x10cb8e10 // STUB: SHH360 0x827e65c8
+unsigned char TEmotionSystem_Expression::Tick(float elapsed) // FUNCTION: SHH 0x10cb8e10 // FUNCTION: SHH360 0x827e65c8
 {
 	unsigned char iNewPoses = 0;
 	if (m_bIsPlaying)
 	{
 		unsigned short iOldTime = m_iCurrentTime;
+#ifdef _XBOX
+		m_iCurrentTime += elapsed * 1000.0f * (float(m_iSpeed) / 100.0f) + 1.0f;
+#else
 		m_iCurrentTime += elapsed * 1000.0 * (float(m_iSpeed) / 100.0) + 1.0;
+#endif
 		for (int i = 0; i < 5; i++)
 		{
 			if (m_iCurrentlyControllingChannels & (1 << i))
 			{
+#ifdef _XBOX
+				m_iPoseCounters[i] += elapsed * 1000.0f * (float(m_iSpeed) / 100.0f) + 1.0f;
+#else
 				m_iPoseCounters[i] += elapsed * 1000.0 * (float(m_iSpeed) / 100.0) + 1.0;
+#endif
 				if (m_iPoseCounters[i] >= m_pPoses[i]->m_iLength)
 				{
 					m_pPoses[i] = 0;
@@ -163,10 +164,18 @@ unsigned char TEmotionSystem_Expression::Tick(float elapsed) // FUNCTION: SHH 0x
 	}
 	else if (m_iTimeSinceLastPlayed > 0)
 	{
+#ifdef _XBOX
+		if (elapsed * 1000.0f >= float(m_iTimeSinceLastPlayed))
+#else
 		if (elapsed * 1000.0 >= float(m_iTimeSinceLastPlayed))
+#endif
 			m_iTimeSinceLastPlayed = 0;
 		else
+#ifdef _XBOX
+			m_iTimeSinceLastPlayed -= elapsed * 1000.0f;
+#else
 			m_iTimeSinceLastPlayed -= elapsed * 1000.0;
+#endif
 	}
 	if (!m_iCurrentlyControllingChannels)
 		m_bIsPlaying = false;
@@ -231,15 +240,6 @@ unsigned short TEmotionSystem_FacialMood::CalculateTotalChance(unsigned char iCh
 	}
 	return iTotalChance;
 }
-
-
-
-
-
-
-
-
-
 
 
 

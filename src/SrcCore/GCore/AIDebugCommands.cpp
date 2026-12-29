@@ -525,3 +525,8 @@ bool TConsoleCommandAIDebug::ParsePosition(const TString& arg, TVector& vPos, in
 // FUNCTION: SHH360 0x82623548 ??1TAIDebugPrim@TAIDebugCommandMgr@@QAA@XZ
 // FUNCTION: SHH360 0x82623570 ??_GTAIDebugPrim@TAIDebugCommandMgr@@QAAPAXI@Z
 // FUNCTION: SHH360 0x826238e8 ??0TAIDebugPrim_Sphere@TAIDebugCommandMgr@@QAA@XZ
+
+// FUNCTION: SHH360 0x832def20 static ??__FrndText@?6??RenderIMM@TAIDebugPrim_Sphere@TAIDebugCommandMgr@@UAAXXZ@YAXXZ
+// FUNCTION: SHH360 0x832def30 static ??__FrndText@?6??RenderIMM@TAIDebugPrim_Line@TAIDebugCommandMgr@@UAAXXZ@YAXXZ
+// FUNCTION: SHH360 0x832def40 static ??__FdHelpMsgs@?1??PrintUsage@TConsoleCommandAIDebug@@SAXPBD@Z@YAXXZ
+// FUNCTION: SHH360 0x832def60 static ??__FdTokens@?1??ParsePosition@TConsoleCommandAIDebug@@SA_NABUTString@@AAUTVector@@AAH@Z@YAXXZ

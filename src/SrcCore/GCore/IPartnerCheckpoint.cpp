@@ -159,3 +159,6 @@ IAIHint* IPartnerCheckpoint::SelectDelegateHint(TAI* pAI, const TVector* pAttrac
 // FUNCTION: SHH360 0x8265d290 ??$iter_swap@PAU?$IInstancePtr@UIAIHint@@@@PAU1@@std@@YAXPAU?$IInstancePtr@UIAIHint@@@@0@Z
 // FUNCTION: SHH360 0x8265d2a8 ??$rotate@PAU?$IInstancePtr@UIAIHint@@@@@std@@YAXPAU?$IInstancePtr@UIAIHint@@@@00@Z
 // FUNCTION: SHH360 0x8265d370 ??$_Push_heap@PAU?$IInstancePtr@UIAIHint@@@@HU1@UTSortHintsDistance@@@std@@YAXPAU?$IInstancePtr@UIAIHint@@@@HHU1@UTSortHintsDistance@@@Z
+
+// FUNCTION: SHH360 0x83191f30 static ??__E__s_IPartnerCheckpointScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832df130 static ??__F__s_IPartnerCheckpointScriptDef@@YAXXZ

@@ -99,3 +99,13 @@ StdAudio::SA_ERROR StdAudio::StdAudioButtons::Get(unsigned long& buttonsChanged,
 	return SA_ERROR_OK;
 }
 #endif
+
+// FUNCTION: SHH360 0x8319eff8 static ??__ESA_NAME_DEFAULT_CONTEXT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x8319f038 static ??__ESA_NAME_LOADING_CONTEXT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x8319f078 static ??__ESA_NAME_INPUT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x8319f0b8 static ??__ESA_NAME_OUTPUT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x8319f0f8 static ??__EcsafStereoDownmixLeft@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x832e1a78 static ??__FSA_NAME_DEFAULT_CONTEXT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x832e1a88 static ??__FSA_NAME_LOADING_CONTEXT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x832e1a98 static ??__FSA_NAME_INPUT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x832e1aa8 static ??__FSA_NAME_OUTPUT@StdAudio@@YAXXZ

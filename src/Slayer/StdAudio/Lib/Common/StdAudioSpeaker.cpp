@@ -403,3 +403,13 @@ void StdAudio::StdAudioSpeaker::XML_Serialize(TXMLPropertyFormatter& f) // FUNCT
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x10c5e670 ??_EStdAudioSpeaker@StdAudio@@UAEPAXI@Z // FUNCTION: SHH360 0x82bd80f0
 // FUNCTION: SHH 0x10c5e6b0 ??1StdAudioCollector@StdAudio@@UAE@XZ
+
+// FUNCTION: SHH360 0x8319d448 static ??__ESA_NAME_DEFAULT_CONTEXT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x8319d488 static ??__ESA_NAME_LOADING_CONTEXT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x8319d4c8 static ??__ESA_NAME_INPUT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x8319d508 static ??__ESA_NAME_OUTPUT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x8319d548 static ??__EcsafStereoDownmixLeft@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x832e1658 static ??__FSA_NAME_DEFAULT_CONTEXT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x832e1668 static ??__FSA_NAME_LOADING_CONTEXT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x832e1678 static ??__FSA_NAME_INPUT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x832e1688 static ??__FSA_NAME_OUTPUT@StdAudio@@YAXXZ

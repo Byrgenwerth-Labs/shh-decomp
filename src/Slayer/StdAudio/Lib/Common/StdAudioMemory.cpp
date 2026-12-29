@@ -353,3 +353,13 @@ void StdAudio::StdAudioObject::operator delete(void* p, const char* file, int li
 
 
 }
+
+// FUNCTION: SHH360 0x8319e900 static ??__ESA_NAME_DEFAULT_CONTEXT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x8319e940 static ??__ESA_NAME_LOADING_CONTEXT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x8319e980 static ??__ESA_NAME_INPUT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x8319e9c0 static ??__ESA_NAME_OUTPUT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x8319ea00 static ??__EcsafStereoDownmixLeft@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x832e1968 static ??__FSA_NAME_DEFAULT_CONTEXT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x832e1978 static ??__FSA_NAME_LOADING_CONTEXT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x832e1988 static ??__FSA_NAME_INPUT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x832e1998 static ??__FSA_NAME_OUTPUT@StdAudio@@YAXXZ

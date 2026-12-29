@@ -46,13 +46,12 @@ const char* g_pInterpModes[] =
 
 
 
-float TInterpTime::Get(float elapsedTime) const // FUNCTION: SHH 0x10870f60 // STUB: SHH360 0x82788980
+float TInterpTime::Get(float elapsedTime) const // FUNCTION: SHH 0x10870f60 // FUNCTION: SHH360 0x82788980
 {
 	if (elapsedTime < 0.0f) return 0.0f;
 	else if (elapsedTime >= m_duration) return 1.0f;
 
 	elapsedTime /= m_duration;
-
 
 
 	switch (m_type)
@@ -66,13 +65,14 @@ float TInterpTime::Get(float elapsedTime) const // FUNCTION: SHH 0x10870f60 // S
 	case ITP_FASTSLOW:
 		return MSin(elapsedTime * (3.14159265f * 0.5f));
 	case ITP_SLOWFASTSLOW:
+#ifdef _XBOX
+		return (float)((MCos(elapsedTime * 3.14159265f) - 1.0f) * -0.5f);
+#else
 		return (float)((MCos(elapsedTime * 3.14159265f) - 1.0) * -0.5);
+#endif
 	}
-
 	return elapsedTime;
 }
-
-
 
 void TInterpTime::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x10871070 // FUNCTION: SHH360 0x82788a90
 {

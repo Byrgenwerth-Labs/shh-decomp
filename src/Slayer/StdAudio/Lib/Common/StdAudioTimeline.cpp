@@ -502,3 +502,13 @@ StdAudio::SA_ERROR StdAudio::StdAudioTimeline::DeleteDependents() // FUNCTION: S
 
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x10c63a90 ??_GStdAudioTimeline@StdAudio@@UAEPAXI@Z // FUNCTION: SHH360 0x82bdb040
+
+// FUNCTION: SHH360 0x8319dd30 static ??__ESA_NAME_DEFAULT_CONTEXT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x8319dd70 static ??__ESA_NAME_LOADING_CONTEXT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x8319ddb0 static ??__ESA_NAME_INPUT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x8319ddf0 static ??__ESA_NAME_OUTPUT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x8319de30 static ??__EcsafStereoDownmixLeft@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x832e17a8 static ??__FSA_NAME_DEFAULT_CONTEXT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x832e17b8 static ??__FSA_NAME_LOADING_CONTEXT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x832e17c8 static ??__FSA_NAME_INPUT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x832e17d8 static ??__FSA_NAME_OUTPUT@StdAudio@@YAXXZ

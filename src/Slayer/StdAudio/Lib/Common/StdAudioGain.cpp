@@ -476,3 +476,12 @@ long StdAudio::StdAudioGain::GetProperties(char* pProperties, bool bSwapEndian) 
 
 // Xbox 360 inline and compiler-generated functions.
 // FUNCTION: SHH360 0x82bc12d0 ?NextSeed@StdAudioMath@StdAudio@@SAXXZ
+
+// FUNCTION: SHH360 0x8319a4d0 static ??__ESA_NAME_DEFAULT_CONTEXT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x8319a510 static ??__ESA_NAME_LOADING_CONTEXT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x8319a550 static ??__ESA_NAME_INPUT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x8319a590 static ??__ESA_NAME_OUTPUT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x832e0f48 static ??__FSA_NAME_DEFAULT_CONTEXT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x832e0f58 static ??__FSA_NAME_LOADING_CONTEXT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x832e0f68 static ??__FSA_NAME_INPUT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x832e0f78 static ??__FSA_NAME_OUTPUT@StdAudio@@YAXXZ

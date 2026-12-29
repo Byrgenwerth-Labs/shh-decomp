@@ -83,3 +83,6 @@ void IAudioSpace::Trigger() // FUNCTION: SHH 0x104b9ad0 // FUNCTION: SHH360 0x82
 // FUNCTION: SHH360 0x824f41a8 ?GetRTTIName@IAudioSpace@@SAPBDXZ
 // FUNCTION: SHH360 0x824f4270 ??0?$TScriptDefTemplate@UIAudioSpace@@@@QAA@PBD0IH@Z
 // FUNCTION: SHH360 0x824f44f0 ?GetRTTI@IAudioSpace@@SA?AUTTypeInfoPrim@@XZ
+
+// FUNCTION: SHH360 0x83190648 static ??__E__s_IAudioSpaceScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832dea40 static ??__F__s_IAudioSpaceScriptDef@@YAXXZ

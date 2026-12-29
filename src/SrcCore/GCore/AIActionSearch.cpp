@@ -344,3 +344,6 @@ void TAIActionSearch::SetSearchTarget(TAI* pAI, unsigned int hTarget) // FUNCTIO
 
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x1067fbe0 ??_ETAIActionSearch@@UAEPAXI@Z // FUNCTION: SHH360 0x8262dee8
+
+// FUNCTION: SHH360 0x83191960 static ??__E?PASSIVE_ID@TAIActionSearch@@2UTIDString@@A@@YAXXZ
+// FUNCTION: SHH360 0x832defe0 static ??__F?PASSIVE_ID@TAIActionSearch@@2UTIDString@@A@@YAXXZ

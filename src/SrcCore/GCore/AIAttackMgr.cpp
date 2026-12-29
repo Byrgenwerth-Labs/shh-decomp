@@ -1300,7 +1300,7 @@ void TAIAttackMgr::ChooseBlockOrAttack() // FUNCTION: SHH 0x105e9cc0 // FUNCTION
 
 }
 
-void TAIAttackMgr::SetStalkAndGetAttackRange() // FUNCTION: SHH 0x105e9d20 // STUB: SHH360 0x825bf9c0
+void TAIAttackMgr::SetStalkAndGetAttackRange() // FUNCTION: SHH 0x105e9d20 // FUNCTION: SHH360 0x825bf9c0
 {
 
 
@@ -1312,13 +1312,15 @@ void TAIAttackMgr::SetStalkAndGetAttackRange() // FUNCTION: SHH 0x105e9d20 // ST
 		{
 			if (dTransList[i].pSequence == pSeq)
 			{
-
-
 				ICharacter* pEnemy = rtti_cast<ICharacter>(TGO::GetObject(m_pAI->GetBrain()->Get_TargetObject(), false));
 				float fMinDist;
 				if (pEnemy)
 				{
+#ifdef _XBOX
+					fMinDist = m_pCharacter->GetPrimaryBoundRadius() + pEnemy->GetPrimaryBoundRadius() + 1.0f;
+#else
 					fMinDist = m_pCharacter->GetPrimaryBoundRadius() + pEnemy->GetPrimaryBoundRadius() + 1.0;
+#endif
 				}
 				else
 				{
@@ -1326,8 +1328,6 @@ void TAIAttackMgr::SetStalkAndGetAttackRange() // FUNCTION: SHH 0x105e9d20 // ST
 				}
 
 				float fMinRange;
-
-
 
 
 
@@ -2121,3 +2121,8 @@ template TAITrans const** TArray<TAITrans const*>::Allocate(int);
 // FUNCTION: SHH360 0x825c0168 ??0TDecisionGroup@TAIAttackMgr@@QAA@XZ
 // FUNCTION: SHH360 0x825c01e8 ??1?$TMap@FM@@QAA@XZ
 // FUNCTION: SHH360 0x825c1138 ??0?$TMap@FM@@QAA@XZ
+
+// FUNCTION: SHH360 0x83191450 static ??__E?s_dApproach@TDecisionGroup@TAIAttackMgr@@2U?$TArray@H@@A@@YAXXZ
+// FUNCTION: SHH360 0x831914c0 static ??__E?s_dRetreat@TDecisionGroup@TAIAttackMgr@@2U?$TArray@H@@A@@YAXXZ
+// FUNCTION: SHH360 0x832ded20 static ??__F?s_dApproach@TDecisionGroup@TAIAttackMgr@@2U?$TArray@H@@A@@YAXXZ
+// FUNCTION: SHH360 0x832ded30 static ??__F?s_dRetreat@TDecisionGroup@TAIAttackMgr@@2U?$TArray@H@@A@@YAXXZ

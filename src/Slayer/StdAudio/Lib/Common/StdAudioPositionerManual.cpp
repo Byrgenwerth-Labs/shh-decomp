@@ -197,3 +197,13 @@ void StdAudio::StdAudioPositionerManual::SetPlugControlVariable(StdAudio::StdAud
 
 // Xbox 360 inline and compiler-generated functions.
 // FUNCTION: SHH360 0x82bd0a28 ??1StdAudioPositionerManual@StdAudio@@UAA@XZ
+
+// FUNCTION: SHH360 0x8319c518 static ??__ESA_NAME_DEFAULT_CONTEXT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x8319c558 static ??__ESA_NAME_LOADING_CONTEXT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x8319c598 static ??__ESA_NAME_INPUT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x8319c5d8 static ??__ESA_NAME_OUTPUT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x8319c618 static ??__EcsafStereoDownmixLeft@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x832e1418 static ??__FSA_NAME_DEFAULT_CONTEXT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x832e1428 static ??__FSA_NAME_LOADING_CONTEXT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x832e1438 static ??__FSA_NAME_INPUT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x832e1448 static ??__FSA_NAME_OUTPUT@StdAudio@@YAXXZ

@@ -356,3 +356,13 @@ StdAudio::SA_ERROR StdAudio::StdAudioFunction::SetCurve(int Id) // FUNCTION: SHH
 // Xbox 360 inline and compiler-generated functions.
 // FUNCTION: SHH360 0x82bc0e48 ??$LockTurn@UStdAudioCurve@StdAudio@@@StdAudioItem@StdAudio@@QAAPAUStdAudioCurve@1@H@Z
 // FUNCTION: SHH360 0x82bc0e90 ??$LockTurn@UStdAudioFunction@StdAudio@@@StdAudioItem@StdAudio@@QAAPAUStdAudioFunction@1@H@Z
+
+// FUNCTION: SHH360 0x8319a320 static ??__ESA_NAME_DEFAULT_CONTEXT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x8319a360 static ??__ESA_NAME_LOADING_CONTEXT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x8319a3a0 static ??__ESA_NAME_INPUT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x8319a3e0 static ??__ESA_NAME_OUTPUT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x8319a420 static ??__EcsafStereoDownmixLeft@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x832e0f08 static ??__FSA_NAME_DEFAULT_CONTEXT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x832e0f18 static ??__FSA_NAME_LOADING_CONTEXT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x832e0f28 static ??__FSA_NAME_INPUT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x832e0f38 static ??__FSA_NAME_OUTPUT@StdAudio@@YAXXZ

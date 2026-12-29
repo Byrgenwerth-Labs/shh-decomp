@@ -361,17 +361,17 @@ void TAnimSlot::SetPartialBoneGroup(int id, TGMAnimMesh* pMesh) // FUNCTION: SHH
 	m_boneGroupFacial[2] = CreatePartialBoneGroupHND(CBG_EYES, pMesh);
 	m_boneGroupFacial[3] = CreatePartialBoneGroupHND(CBG_MOUTH, pMesh);
 	m_boneGroupFacial[4] = CreatePartialBoneGroupHND(CBG_HEAD, pMesh);
-
 	m_identityTrackMask = true;
 	m_updateTrackMask = false;
 }
 
-
-
-
-void TAnimSlot::FadeOutPlayingAnims(float fadeLength, float speedmod) // FUNCTION: SHH 0x10bee840 // STUB: SHH360 0x82e8e3f8
+void TAnimSlot::FadeOutPlayingAnims(float fadeLength, float speedmod) // FUNCTION: SHH 0x10bee840 // FUNCTION: SHH360 0x82e8e3f8
 {
+#ifdef _XBOX
+	float fadeRate = 1.0f / fadeLength;
+#else
 	float fadeRate = 1.0 / fadeLength;
+#endif
 	for (int i = 0; i < 32; ++i)
 	{
 		if (m_fadeOutBuffer.m_fadeEntries[i].IsActive())
@@ -1935,7 +1935,6 @@ void TGMAnimMesh::FacialAnimation_SetupHeadTracking(const char* SightJoint, cons
 	int nHeadIndex = -1;
 	int nRightShoulderIndex = -1;
 	int nLeftShoulderIndex = -1;
-
 	if (SightJoint)
 		nSightIndex = TAnimationAPI::Skel_GetBoneIndex(m_pSkeletonState->GetInstanceData(), SightJoint);
 	if (HeadJoint)
@@ -1944,11 +1943,10 @@ void TGMAnimMesh::FacialAnimation_SetupHeadTracking(const char* SightJoint, cons
 		nLeftShoulderIndex = TAnimationAPI::Skel_GetBoneIndex(m_pSkeletonState->GetInstanceData(), LeftShoulderJoint);
 	if (RightShoulderJoint)
 		nRightShoulderIndex = TAnimationAPI::Skel_GetBoneIndex(m_pSkeletonState->GetInstanceData(), RightShoulderJoint);
-
 	m_facialAnimation.InitHeadTracking(m_pSkeletonState->GetInstanceData(), nSightIndex, nHeadIndex, nLeftShoulderIndex, nRightShoulderIndex);
 }
 
-void TGMAnimMesh::UpdateHead(float time, float weight, float timeOld, float weightOld, float trackTime, float trackWeight, float fProceduralTween, bool bIsImportant) // FUNCTION: SHH 0x10bf6ab0 // STUB: SHH360 0x82e8fb78
+void TGMAnimMesh::UpdateHead(float time, float weight, float timeOld, float weightOld, float trackTime, float trackWeight, float fProceduralTween, bool bIsImportant) // FUNCTION: SHH 0x10bf6ab0 // FUNCTION: SHH360 0x82e8fb78
 {
 	if (m_slots.Length() == 0)
 		return;
@@ -1966,7 +1964,11 @@ void TGMAnimMesh::UpdateHead(float time, float weight, float timeOld, float weig
 	playState.m_entries[2].m_time = trackTime;
 	playState.m_entries[2].m_weight = trackWeight;
 	playState.m_entries[2].m_additive = false;
+#ifdef _XBOX
+	float invTrackWeight = 1.0f - trackWeight;
+#else
 	float invTrackWeight = 1.0 - trackWeight;
+#endif
 	MClamp(invTrackWeight, 0.0f, 1.0f); // the clamped value is not stored
 	playState.m_entries[0].m_weight = invTrackWeight;
 }
@@ -1976,7 +1978,6 @@ void TGMAnimMesh::UpdateHead(float time, float weight, float timeOld, float weig
 // FUNCTION: SHH 0x10bf9610 ??0TAnimPlayState@@QAE@XZ // FUNCTION: SHH360 0x82e8ed40
 // FUNCTION: SHH 0x10bf9680 ??0TAnimFadeOutBuffer@@QAE@XZ // FUNCTION: SHH360 0x82e8e240
 // FUNCTION: SHH 0x10bf9720 ?AddRep@TSkeletonState@TAnimationAPI@@QAEXABUTAnimationRep@2@@Z
-
 // FUNCTION: SHH 0x10bf9b90 ?Clear@?$TArray@UTAccumulatedMatrixData@TGMMesh@@@@QAEXXZ
 template void TArray<TGMMesh::TAccumulatedMatrixData>::Clear();
 // FUNCTION: SHH 0x10bf9c30 ?Add@?$TArray@UTAccumulatedMatrixData@TGMMesh@@@@QAEHABUTAccumulatedMatrixData@TGMMesh@@@Z // FUNCTION: SHH360 0x82e928e0
@@ -2053,7 +2054,6 @@ template TAnimSlot* TArray<TAnimSlot>::Allocate(int);
 // FUNCTION: SHH 0x10bfaad0 ??_E?$TArray@UTAnimationRep@TAnimationAPI@@@@UAEPAXI@Z
 // FUNCTION: SHH 0x10bfac10 ??_E?$TArray@UTCBoneAnimTarget@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82e90698
 // FUNCTION: SHH 0x10bfac50 ??_G?$TArray@UTAnimSlot@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82e8fe08
-
 // FUNCTION: SHH 0x10bfbec0 ??$Move@PAUTAnimationRep@TAnimationAPI@@PAU12@@opt@@YAXPAUTAnimationRep@TAnimationAPI@@00@Z
 
 void TGMAnimMesh::BindAttachmentsToSkeleton() // FUNCTION: SHH 0x10bef750 // FUNCTION: SHH360 0x82e8eec8

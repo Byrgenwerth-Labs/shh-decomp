@@ -70,3 +70,13 @@ void StdAudio::StdAudioEvent::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTIO
 
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x10c39620 ??_EStdAudioEvent@StdAudio@@UAEPAXI@Z // FUNCTION: SHH360 0x82bbf6f8
+
+// FUNCTION: SHH360 0x83199fc0 static ??__ESA_NAME_DEFAULT_CONTEXT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x8319a000 static ??__ESA_NAME_LOADING_CONTEXT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x8319a040 static ??__ESA_NAME_INPUT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x8319a080 static ??__ESA_NAME_OUTPUT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x8319a0c0 static ??__EcsafStereoDownmixLeft@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x832e0e88 static ??__FSA_NAME_DEFAULT_CONTEXT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x832e0e98 static ??__FSA_NAME_LOADING_CONTEXT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x832e0ea8 static ??__FSA_NAME_INPUT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x832e0eb8 static ??__FSA_NAME_OUTPUT@StdAudio@@YAXXZ

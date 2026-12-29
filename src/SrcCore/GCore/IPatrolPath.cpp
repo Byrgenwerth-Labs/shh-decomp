@@ -189,3 +189,6 @@ template void opt::Move<IInstancePtr<IPatrolNode>*, IInstancePtr<IPatrolNode>*>(
 // FUNCTION: SHH360 0x82662f50 ??$Destroy@PAU?$IInstancePtr@UIPatrolNode@@@@@opt@@YAXPAU?$IInstancePtr@UIPatrolNode@@@@0@Z
 // FUNCTION: SHH360 0x82663000 ??$UninitializedCopy@PAU?$IInstancePtr@UIPatrolNode@@@@PAU1@@opt@@YAXPAU?$IInstancePtr@UIPatrolNode@@@@00@Z
 // FUNCTION: SHH360 0x82663820 ?Reserve@?$TArray@U?$IInstancePtr@UIPatrolNode@@@@@@QAAXH@Z
+
+// FUNCTION: SHH360 0x831920f0 static ??__E__s_IPatrolPathScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832df170 static ??__F__s_IPatrolPathScriptDef@@YAXXZ

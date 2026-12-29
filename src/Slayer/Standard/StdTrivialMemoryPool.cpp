@@ -1406,3 +1406,5 @@ void TTrivialMemoryPool::InitializeMemory(void* pData, int size, int sizeIncludi
 // FUNCTION: SHH 0x10103740 ??_G?$TArray@M@@UAEPAXI@Z
 // FUNCTION: SHH360 0x82c4a2c8 ?Reset@TAssetReference@TTrivialMemoryPool@@QAAXPBD@Z
 // FUNCTION: SHH360 0x82c4a2e0 ??0TPoolThreadLink@TTrivialMemoryPool@@QAA@XZ
+
+// FUNCTION: SHH360 0x8319fbc8 static ??__E?s_dPoolThreadLinks@TTrivialMemoryPool@@2PAUTPoolThreadLink@1@A@@YAXXZ

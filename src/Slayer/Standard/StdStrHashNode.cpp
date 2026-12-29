@@ -759,3 +759,5 @@ void StringsManager::CreateStrHashNode(StringsManager::TStrHashNode** p, const c
 // FUNCTION: SHH360 0x827ce498 ??_GTStrHashNode@StringsManager@@AAAPAXI@Z
 // FUNCTION: SHH360 0x827ce520 ?AllocateRawMemoryForStrHashNode@?A0x5d4de0af@StringsManager@@YAPAXH@Z
 // FUNCTION: SHH360 0x827ce880 ?FreeRawMemoryForStrHashNode@?A0x5d4de0af@StringsManager@@YAXPAXH@Z
+
+// FUNCTION: SHH360 0x832df710 static ??__Fn@?1??MSVC_BugWorkaround@TStrHashNode@StringsManager@@CAAAU12@XZ@YAXXZ

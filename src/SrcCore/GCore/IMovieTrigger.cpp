@@ -967,3 +967,8 @@ template bool TResource<TRndTexture>::Free(bool);
 // FUNCTION: SHH360 0x8241eaa8 ??$UninitializedCopyOpt@PAUTMovieMesh@@PAU1@@detail@opt@@YAXPAUTMovieMesh@@00U?$IsPODTag@$0A@@01@@Z
 // FUNCTION: SHH360 0x8241ec70 ??$Move@PAUTMovieMesh@@PAU1@@opt@@YAXPAUTMovieMesh@@00@Z
 // FUNCTION: SHH360 0x8241f440 ??$Prop_AddGrpList_@UTMovieMesh@@@TScriptDef@@QAAPAUTProperty@@PBDAAU?$TArray@UTMovieMesh@@@@FG0H@Z
+
+// FUNCTION: SHH360 0x8318f808 static ??__E__s_IMovieTriggerScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x8318f878 static ??__Es_MovieNames@@YAXXZ
+// FUNCTION: SHH360 0x832de730 static ??__F__s_IMovieTriggerScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832de740 static ??__Fs_MovieNames@@YAXXZ

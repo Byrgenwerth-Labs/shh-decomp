@@ -70,7 +70,7 @@ using namespace PackageSystem;
 
 
 
-// FUNCTION: SHH 0x10be1d30 ??$find@PBUTSubDirPair@TDirectoryTree@PackageSystem@@UTString@@@std@@YAPBUTSubDirPair@TDirectoryTree@PackageSystem@@PBU123@0ABUTString@@@Z // STUB: SHH360 0x82ead0d8
+// FUNCTION: SHH 0x10be1d30 ??$find@PBUTSubDirPair@TDirectoryTree@PackageSystem@@UTString@@@std@@YAPBUTSubDirPair@TDirectoryTree@PackageSystem@@PBU123@0ABUTString@@@Z // FUNCTION: SHH360 0x82ead0d8
 
 
 
@@ -332,7 +332,7 @@ void PackageSystem::TDirectoryTree::AddDirectory(const TString& inDirectory) // 
 	pair.m_SubDirIndex = AddStack(stack);
 	m_dDirectoryMap.Add(pair);
 }
-short PackageSystem::TDirectoryTree::FindDirectoryIndex(const TString& inDirectory) const // FUNCTION: SHH 0x10bdff40 // STUB: SHH360 0x82eae0e0
+short PackageSystem::TDirectoryTree::FindDirectoryIndex(const TString& inDirectory) const // FUNCTION: SHH 0x10bdff40 // FUNCTION: SHH360 0x82eae0e0
 {
 #ifdef _XBOX
 	const TSubDirPair* pDir = Std::Find(m_dDirectoryMap.Begin(), m_dDirectoryMap.End(), inDirectory);
@@ -406,7 +406,7 @@ short PackageSystem::TDirectoryTree::AddStack(const TArray<TString>& stack) // F
 
 }
 
-short PackageSystem::TDirectoryTree::MatchCount(const TArray<TString>& stack) // FUNCTION: SHH 0x10be0400 // STUB: SHH360 0x82eac8f8
+short PackageSystem::TDirectoryTree::MatchCount(const TArray<TString>& stack) // FUNCTION: SHH 0x10be0400 // FUNCTION: SHH360 0x82eac8f8
 {
 
 	short count = 0;
@@ -736,3 +736,6 @@ template void TArray<TTreeFileListEntry>::Erase(TTreeFileListEntry*, TTreeFileLi
 // FUNCTION: SHH360 0x82eaee98 ??$placement_new@UTPathFilePair@Helpers@PackageSystem@@U123@@@YAPAUTPathFilePair@Helpers@PackageSystem@@PAXABU012@@Z
 // FUNCTION: SHH360 0x82eaf100 ??$UninitializedCopyOpt@PAUTPathFilePair@Helpers@PackageSystem@@PAU123@@detail@opt@@YAXPAUTPathFilePair@Helpers@PackageSystem@@00U?$IsPODTag@$0A@@01@@Z
 // FUNCTION: SHH360 0x82eaf378 ??$Move@PAUTPathFilePair@Helpers@PackageSystem@@PAU123@@opt@@YAXPAUTPathFilePair@Helpers@PackageSystem@@00@Z
+
+// FUNCTION: SHH360 0x82eac9b0 ??$_Find@PBUTSubDirPair@TDirectoryTree@PackageSystem@@UTString@@@std@@YAPBUTSubDirPair@TDirectoryTree@PackageSystem@@PBU123@0ABUTString@@@Z
+// FUNCTION: SHH360 0x82ead620 ??$Find@PBUTSubDirPair@TDirectoryTree@PackageSystem@@UTString@@@Std@@YAPBUTSubDirPair@TDirectoryTree@PackageSystem@@PBU123@0ABUTString@@@Z

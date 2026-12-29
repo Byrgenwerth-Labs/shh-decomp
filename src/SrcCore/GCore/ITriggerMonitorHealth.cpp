@@ -87,3 +87,6 @@ void ITriggerMonitorHealth::SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dLis
 // FUNCTION: SHH360 0x826650d8 ??0?$TScriptDefTemplate@UITriggerMonitorHealth@@@@QAA@PBD0IH@Z
 // FUNCTION: SHH360 0x82665120 ?GetRTTIName@ITriggerMonitorHealth@@SAPBDXZ
 // FUNCTION: SHH360 0x82665258 ?GetRTTI@ITriggerMonitorHealth@@SA?AUTTypeInfoPrim@@XZ
+
+// FUNCTION: SHH360 0x83192240 static ??__E__s_ITriggerMonitorHealthScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832df1a0 static ??__F__s_ITriggerMonitorHealthScriptDef@@YAXXZ

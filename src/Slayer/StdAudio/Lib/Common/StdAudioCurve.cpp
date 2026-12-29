@@ -420,3 +420,13 @@ template StdAudioArray<StdAudioCurvePoint>::~StdAudioArray();
 // FUNCTION: SHH360 0x82bb95b8 ?Reserve@?$TArray@UStdAudioCurvePoint@StdAudio@@@@QAAXH@Z
 // FUNCTION: SHH360 0x82bb9700 ?AddAndGet@?$TArray@UStdAudioCurvePoint@StdAudio@@@@QAAAAUStdAudioCurvePoint@StdAudio@@ABU23@@Z
 // FUNCTION: SHH360 0x82bb8ec8 ?Back@?$TArray@UStdAudioCurvePoint@StdAudio@@@@QAAAAUStdAudioCurvePoint@StdAudio@@XZ
+
+// FUNCTION: SHH360 0x83199090 static ??__ESA_NAME_DEFAULT_CONTEXT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x831990d0 static ??__ESA_NAME_LOADING_CONTEXT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x83199110 static ??__ESA_NAME_INPUT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x83199150 static ??__ESA_NAME_OUTPUT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x83199190 static ??__EcsafStereoDownmixLeft@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x832e0c48 static ??__FSA_NAME_DEFAULT_CONTEXT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x832e0c58 static ??__FSA_NAME_LOADING_CONTEXT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x832e0c68 static ??__FSA_NAME_INPUT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x832e0c78 static ??__FSA_NAME_OUTPUT@StdAudio@@YAXXZ

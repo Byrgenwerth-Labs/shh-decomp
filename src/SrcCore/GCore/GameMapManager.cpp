@@ -129,7 +129,7 @@ void MainReportMemory(const char* pFilename) // FUNCTION: SHH 0x101ed650 // FUNC
 	s_ppReportFileHandle = &fileHandle;
 }
 
-void MainSummarizeMemory(const char* pFilename) // FUNCTION: SHH 0x101ed960 // STUB: SHH360 0x82301a58
+void MainSummarizeMemory(const char* pFilename) // FUNCTION: SHH 0x101ed960 // FUNCTION: SHH360 0x82301a58
 {
 	static bool alreadyLogged = false;
 	if (alreadyLogged)
@@ -230,7 +230,11 @@ void MainSummarizeMemory(const char* pFilename) // FUNCTION: SHH 0x101ed960 // S
 	const TMemoryCategory* pMemory = Mem_QueryCategory(debugBytes);
 	while (pMemory)
 	{
+#ifdef _XBOX
+		totalPerCategory[pMemory->group] += pMemory->current * (1.0f / (1024.0f * 1024.0f));
+#else
 		totalPerCategory[pMemory->group] += pMemory->current * (1.0 / (1024.0 * 1024.0));
+#endif
 		pMemory = pMemory->pNext;
 	}
 	int nSegmentsOverBudget = 0;
@@ -250,7 +254,11 @@ void MainSummarizeMemory(const char* pFilename) // FUNCTION: SHH 0x101ed960 // S
 	for (int i = 0; i < 11; i++)
 		sumAllCategories += totalPerCategory[i];
 	TString output("%s", displayName.Length() ? displayName.GetBufPtr() : "[Front End]");
+#ifdef _XBOX
+	output.Append(TString(",%6.3f", sumAllCategories > totalBudget ? sumAllCategories - totalBudget : 0.0f));
+#else
 	output.Append(TString(",%6.3f", sumAllCategories > totalBudget ? sumAllCategories - totalBudget : 0.0));
+#endif
 	output.Append(TString(",%d", nSegmentsOverBudget));
 	output.Append(TString(",%6.3f", sumAllCategories));
 	for (int i = 0; i < 11; i++)
@@ -267,14 +275,6 @@ void MainSummarizeMemory(const char* pFilename) // FUNCTION: SHH 0x101ed960 // S
 	StdFile::Serialize(fileHandle, output.Length(), (void*)output.GetBufPtr());
 	StdFile::Close(fileHandle);
 }
-
-
-
-
-
-
-
-
 
 
 
@@ -1393,14 +1393,7 @@ int TGameMapManager::SortTimer(const TGameMapManager::TLoadTimer* p1, const TGam
 	return 0;
 }
 
-
-
-
-
-
-
-
-void TGameMapManager::LogLoad() // FUNCTION: SHH 0x101f2790 // Verify the PC assertion and load-time log referents. // STUB: SHH360 0x822ffc88
+void TGameMapManager::LogLoad() // FUNCTION: SHH 0x101f2790 // Verify the PC assertion and load-time log referents. // FUNCTION: SHH360 0x822ffc88
 {
 	m_dLoadTimeMesh.Sort(SortTimer);
 
@@ -1420,7 +1413,15 @@ void TGameMapManager::LogLoad() // FUNCTION: SHH 0x101f2790 // Verify the PC ass
 		TGMMesh* pMesh;
 		TGMMeshSpec* pSpec;
 		bool status = timer.pObject->Mesh_Get(pSpec, pMesh);
+#ifdef _XBOX
 		ASSERT(status);
+#else
+
+
+
+
+		ASSERT(status);
+#endif
 		Log(TString("%1.2f %5.3f  %7d   %s", timer.elapsed / totalTime, timer.elapsed, timer.pObject->id, pSpec->m_file.GetFullFilePath()));
 		accumulatedTime += timer.elapsed;
 		if (accumulatedTime >= totalTime * 0.95f)
@@ -1429,7 +1430,6 @@ void TGameMapManager::LogLoad() // FUNCTION: SHH 0x101f2790 // Verify the PC ass
 	// The count includes the row that crossed the reporting threshold.
 	Log(TString("     %5.3f  [%d additional objects]", totalTime - accumulatedTime, m_dLoadTimeMesh.Length() - i));
 }
-
 
 // TGameDecalsXMLPreCacher::TSurface::XML_GetInstName
 const char* TGameDecalsXMLPreCacher::TSurface::XML_GetInstName() const // FUNCTION: SHH 0x10203990 // FUNCTION: SHH360 0x822fcb38
@@ -2388,3 +2388,10 @@ template bool TXMLDataLoader::XML_Deserialize<TGameDecalsXMLPreCacher>(const cha
 // FUNCTION: SHH360 0x8230bd48 ??$Serialize@UTProjectilePreCacher@@@TXMLPropertyBinaryStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTProjectilePreCacher@@AAUTArchive@@@Z
 // FUNCTION: SHH360 0x8230be78 ??$Serialize@UTProjectilePreCacher@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTProjectilePreCacher@@AAUTArchive@@@Z
 // FUNCTION: SHH360 0x8230beb8 ??$Deserialize@UTProjectilePreCacher@@@TXMLPropertyTextStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTProjectilePreCacher@@PBUTXMLPropNodeLink@@@Z
+
+// FUNCTION: SHH360 0x832dde08 static ??__FidStaticGeometriesWithShadow@?BI@??Frame@TPerformanceTracker@@QAAXM@Z@YAXXZ
+// FUNCTION: SHH360 0x832dde18 static ??__FidDynamicGeometriesWithShadow@?BI@??Frame@TPerformanceTracker@@QAAXM@Z@YAXXZ
+// FUNCTION: SHH360 0x832dde28 static ??__FidPolysWithShadow@?BI@??Frame@TPerformanceTracker@@QAAXM@Z@YAXXZ
+// FUNCTION: SHH360 0x832dde38 static ??__FidStaticGeometriesNoShadow@?BI@??Frame@TPerformanceTracker@@QAAXM@Z@YAXXZ
+// FUNCTION: SHH360 0x832dde48 static ??__FidDynamicGeometriesNoShadow@?BI@??Frame@TPerformanceTracker@@QAAXM@Z@YAXXZ
+// FUNCTION: SHH360 0x832dde58 static ??__FidPolysNoShadow@?BI@??Frame@TPerformanceTracker@@QAAXM@Z@YAXXZ

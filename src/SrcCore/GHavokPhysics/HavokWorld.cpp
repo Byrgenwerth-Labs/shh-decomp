@@ -519,11 +519,6 @@ physics::TWorld::~TWorld() // FUNCTION: SHH 0x10fa2a60 // FUNCTION: SHH360 0x829
 
 
 
-
-
-
-
-
 void physics::TWorld::PreCache(const TString& map) // FUNCTION: SHH 0x10fa2bb0 // FUNCTION: SHH360 0x829cb7c8
 {
 	IStandard->base.pIF->pRes->PreCache(map, RESOURCETYPE_HAVOK_COLLISION, 0);
@@ -570,25 +565,30 @@ void physics::TWorld::Init(const TString& map) // FUNCTION: SHH 0x10fa2c40 // FU
 	}
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
-void physics::TWorld::SetWorldCollisionFilter(int PhysClass, unsigned int Value) // FUNCTION: SHH 0x10fa3220 // STUB: SHH360 0x829cb848
+void physics::TWorld::SetWorldCollisionFilter(int PhysClass, unsigned int Value) // FUNCTION: SHH 0x10fa3220 // FUNCTION: SHH360 0x829cb848
 {
+#ifdef _XBOX
 	ASSERT(m_pWorldFilter);
 	ASSERTMSG(( PhysClass > 0 ) && ( PhysClass < 32 ), TString("TWorld::SetWorldCollisionFilter: You cannot set layer 0 directly."));
+#else
+
+
+
+
+
+
+
+
+
+
+
+
+
+	ASSERT(m_pWorldFilter);
+	ASSERTMSG(( PhysClass > 0 ) && ( PhysClass < 32 ), TString("TWorld::SetWorldCollisionFilter: You cannot set layer 0 directly."));
+#endif
 	m_pWorldFilter->m_collisionLookupTable[PhysClass] = Value | 1;
 }
-
 
 
 

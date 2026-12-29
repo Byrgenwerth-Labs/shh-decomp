@@ -1026,3 +1026,5 @@ template void hkArray<hkString>::swap(hkArray<hkString>&);
 // FUNCTION: SHH360 0x829b7be0 ?getPosition@hkpMotion@@QBAABVhkVector4@@XZ
 // FUNCTION: SHH360 0x829b7b90 ??3Node@hkMonitorStreamAnalyzer@@SAXPAX@Z
 // FUNCTION: SHH360 0x829b8660 ??3hkString@@SAXPAX@Z
+
+// FUNCTION: SHH360 0x832e0108 static ??__FlineList@?CA@??RenderShape@physics@@YAXABUTMatrix4@@PBVhkpShape@@ABUTRGBA@@_N3@Z@YAXXZ

@@ -1,3 +1,6 @@
+#ifdef _XBOX
+#include <xtl.h>
+#endif
 // StdFileGameAPI.cpp -- game-facing file operations.
 #include "StdFile.h"
 #include "StdFileDiscAccess.h"
@@ -40,13 +43,10 @@ namespace StdFile
 enum { COMPRESSION_BLOCK_SIZE = 65536, MAX_COMPRESSED_WRITE_SIZE = 16 * 1024 * 1024 };
 // Initial callback result while the request is queued.
 enum { ASYNC_FILE_RESULT_PENDING = 10106 };
-
 // GLOBAL: SHH 0x11a3ccf8
 static unsigned char g_CompressedBlock[COMPRESSION_BLOCK_SIZE + COMPRESSION_BLOCK_SIZE / 16 + 64 + 3];
 void StdFile::AsyncCallback(StdFileCallbackResults& Result, void* pReturnData) // FUNCTION: SHH 0x100af7e0 // FUNCTION: SHH360 0x82c0e570
 {
-
-
 
 
 	StdFileAsyncCallbackResults* pResult = static_cast<StdFileAsyncCallbackResults*>(pReturnData);
@@ -1689,7 +1689,7 @@ int StdFile::FindNext(int nHandle, _finddata64i32_t* pFindData) // FUNCTION: SHH
 
 
 
-int StdFile::FindClose(int nHandle) // FUNCTION: SHH 0x100b3460
+int StdFile::FindClose(int nHandle) // FUNCTION: SHH 0x100b3460 // FUNCTION: SHH360 0x82c0fd90
 {
 	return StdOSFile::FindClose(nHandle);
 }

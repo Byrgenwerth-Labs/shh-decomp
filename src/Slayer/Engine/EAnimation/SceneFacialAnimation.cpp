@@ -130,15 +130,21 @@ void TFacialAnimationGroup::SetAEtoAEFInterp(float interp, float time) // FUNCTI
 	}
 }
 
-void TFacialAnimationGroup::Tick(float elapsed) // FUNCTION: SHH 0x10fd28d0 // STUB: SHH360 0x822558b8
+void TFacialAnimationGroup::Tick(float elapsed) // FUNCTION: SHH 0x10fd28d0 // FUNCTION: SHH360 0x822558b8
 {
 	const float oldAEtoFAEInterp = m_AEtoFAEInterp;
 	const float oldInterp = m_interp;
-
+#ifdef _XBOX
+	m_AEtoFAEInterp = MathMin<float>(m_AEtoFAEInterp + (m_AEtoFAEInterpTime != 0.0 ? elapsed / m_AEtoFAEInterpTime : 1.0f), 1.0f);
+#else
 	m_AEtoFAEInterp = MathMin<float>(m_AEtoFAEInterp + (m_AEtoFAEInterpTime != 0.0 ? elapsed / m_AEtoFAEInterpTime : 1.0), 1.0f);
+#endif
 	m_currentAEtoFAEInterp = m_oldAEtoFAEInterp + (m_desiredAEtoFAEInterp - m_oldAEtoFAEInterp) * m_AEtoFAEInterp;
-
+#ifdef _XBOX
+	m_fPreInterp = MathMin<float>(m_fPreInterp + (m_interpTime != 0.0 ? elapsed / m_interpTime : 1.0f), 1.0f);
+#else
 	m_fPreInterp = MathMin<float>(m_fPreInterp + (m_interpTime != 0.0 ? elapsed / m_interpTime : 1.0), 1.0f);
+#endif
 	const float fCurrentInterp = MSin(m_fPreInterp * HALF_PI);
 	if (m_bDecreaseOldInterp)
 	{
@@ -151,15 +157,9 @@ void TFacialAnimationGroup::Tick(float elapsed) // FUNCTION: SHH 0x10fd28d0 // S
 	}
 	if (m_oldInterp < 0.0)
 		m_oldInterp = 0.0f;
-
 	if (oldAEtoFAEInterp != m_AEtoFAEInterp || oldInterp != m_interp)
 		m_isDirty = true;
 }
-
-
-
-
-
 
 
 

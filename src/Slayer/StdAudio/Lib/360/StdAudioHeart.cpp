@@ -322,3 +322,15 @@ StdAudio::SA_ERROR StdAudio::StdAudioHeart::ThawHeartbeat() // FUNCTION: SHH 0x1
 // Xbox 360 inline and compiler-generated functions.
 // FUNCTION: SHH360 0x82bc3e08 ?ResetCounters@StdAudioContext@StdAudio@@QAAXXZ
 // FUNCTION: SHH360 0x82bc3e98 ??$LockTurn@UStdAudioSpeaker@StdAudio@@@StdAudioItem@StdAudio@@QAAPAUStdAudioSpeaker@1@H@Z
+
+// FUNCTION: SHH360 0x8319a830 static ??__ESA_NAME_DEFAULT_CONTEXT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x8319a870 static ??__ESA_NAME_LOADING_CONTEXT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x8319a8b0 static ??__ESA_NAME_INPUT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x8319a8f0 static ??__ESA_NAME_OUTPUT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x8319a930 static ??__EcsafStereoDownmixLeft@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x8319a9e0 static ??__E?m_bForceThreadContinuation@StdAudioHeart@StdAudio@@2UStdAudioSafeBool@2@A@@YAXXZ
+// FUNCTION: SHH360 0x832e0fc8 static ??__FSA_NAME_DEFAULT_CONTEXT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x832e0fd8 static ??__FSA_NAME_LOADING_CONTEXT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x832e0fe8 static ??__FSA_NAME_INPUT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x832e0ff8 static ??__FSA_NAME_OUTPUT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x832e1008 static ??__F?m_bForceThreadContinuation@StdAudioHeart@StdAudio@@2UStdAudioSafeBool@2@A@@YAXXZ

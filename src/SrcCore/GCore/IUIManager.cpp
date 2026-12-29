@@ -2836,3 +2836,8 @@ template void TXMLPropertyFormatter::Deserialize<_UI::TUIScreenList>(char const*
 // FUNCTION: SHH360 0x827157f0 ??$Serialize@UTUIScreenList@_UI@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTUIScreenList@_UI@@AAUTArchive@@@Z
 // FUNCTION: SHH360 0x827157f8 ??$Deserialize@UTUIScreenList@_UI@@@TXMLPropertyTextStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTUIScreenList@_UI@@PBUTXMLPropNodeLink@@@Z
 // FUNCTION: SHH360 0x82706df0 static ValidateName
+
+// FUNCTION: SHH360 0x83193430 static ??__E__s_IUIManagerScriptDef@_UI@@YAXXZ
+// FUNCTION: SHH360 0x831934a0 static ??__E__s_ILoadingScreenManagerScriptDef@_UI@@YAXXZ
+// FUNCTION: SHH360 0x832df520 static ??__F__s_IUIManagerScriptDef@_UI@@YAXXZ
+// FUNCTION: SHH360 0x832df530 static ??__F__s_ILoadingScreenManagerScriptDef@_UI@@YAXXZ

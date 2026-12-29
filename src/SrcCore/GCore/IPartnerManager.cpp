@@ -734,3 +734,8 @@ template TProperty* TPropertySystem::Prop_AddGrpList__<TPartnerCheckpointInfo, T
 // FUNCTION: SHH360 0x826614d0 ??0?$TProperty_GroupList@UTPartnerCheckpointInfo@@@@QAA@PBDH@Z
 // FUNCTION: SHH360 0x82661938 ??0?$TProperty_GroupList@UTPartnerCheckpointInfo@@@@QAA@XZ
 // FUNCTION: SHH360 0x82661fd0 ??$Prop_AddGrpList_@UTPartnerCheckpointInfo@@@TScriptDef@@QAAPAUTProperty@@PBDAAU?$TArray@UTPartnerCheckpointInfo@@@@FG0H@Z
+
+// FUNCTION: SHH360 0x83191fa0 static ??__E__s_IPartnerManagerScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x83192010 static ??__E?s_dPartnerManagers@IPartnerManager@@2U?$TArray@PAUIPartnerManager@@@@A@@YAXXZ
+// FUNCTION: SHH360 0x832df140 static ??__F__s_IPartnerManagerScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832df150 static ??__F?s_dPartnerManagers@IPartnerManager@@2U?$TArray@PAUIPartnerManager@@@@A@@YAXXZ

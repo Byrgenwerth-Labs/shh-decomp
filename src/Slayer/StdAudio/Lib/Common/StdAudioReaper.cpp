@@ -169,3 +169,13 @@ StdAudio::SA_ERROR StdAudio::StdAudioReaper::Destroy(int idItemToDestroy) // FUN
 
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x10c57900 ??_GStdAudioReaper@StdAudio@@UAEPAXI@Z // FUNCTION: SHH360 0x82bd3d38
+
+// FUNCTION: SHH360 0x8319ca28 static ??__ESA_NAME_DEFAULT_CONTEXT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x8319ca68 static ??__ESA_NAME_LOADING_CONTEXT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x8319caa8 static ??__ESA_NAME_INPUT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x8319cae8 static ??__ESA_NAME_OUTPUT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x8319cb28 static ??__EcsafStereoDownmixLeft@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x832e14d8 static ??__FSA_NAME_DEFAULT_CONTEXT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x832e14e8 static ??__FSA_NAME_LOADING_CONTEXT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x832e14f8 static ??__FSA_NAME_INPUT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x832e1508 static ??__FSA_NAME_OUTPUT@StdAudio@@YAXXZ

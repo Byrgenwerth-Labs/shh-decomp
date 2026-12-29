@@ -98,14 +98,15 @@ void TCommandManager::Tick(float elapsed) // FUNCTION: SHH 0x10108c40 // FUNCTIO
 
 
 
-
-
-
-
-void TCommandManager::Update(float elapsed) // FUNCTION: SHH 0x10108c80 // STUB: SHH360 0x8225d798
+void TCommandManager::Update(float elapsed) // FUNCTION: SHH 0x10108c80 // FUNCTION: SHH360 0x8225d798
 {
 	unsigned int frames = IEngine()->Input()->GetInput(&m_rgFrames);
+#ifdef _XBOX
 	ASSERT(frames != 0);
+#else
+
+	ASSERT(frames != 0);
+#endif
 	UpdateCommands(elapsed);
 #ifndef _XBOX
 	if (IStandard->base.pIF->pStaticParams->totallySweetHack_CamX) {
@@ -202,7 +203,6 @@ void TCommandManager::UpdateCommands(float elapsed) // FUNCTION: SHH 0x10109060 
 		}
 	}
 }
-
 
 
 void TCommandManager::UpdateBufferedCommands(float elapsed) // FUNCTION: SHH 0x101092c0 // STUB: SHH360 0x8225c938
@@ -653,14 +653,16 @@ void TCommandManager::SetBinding(unsigned char stream, unsigned char command, un
 		Mem_PopCategory("Input");
 		ASSERT(m_InputStream[stream]);
 	}
-
 	TInputStream* pStream = m_InputStream[stream];
 	if (pStream->m_device >= INPUT_DEVICE_COUNT)
 	{
+#ifdef _XBOX
+		pStream->m_device = static_cast<INPUT_DEVICE>(device);
+#else
 		pStream->m_device = device;
+#endif
 		pStream->m_bDevID = bDevID;
 	}
-
 	TCommandBinding CommandBind;
 	CommandBind.input.device = device;
 	CommandBind.input.object = object;
@@ -669,11 +671,9 @@ void TCommandManager::SetBinding(unsigned char stream, unsigned char command, un
 	CommandBind.minrange = rMinRange;
 	CommandBind.maxrange = rMaxRange;
 	CommandBind.scaler = rScaler;
-
 	// COMMAND_INVENTORY and COMMAND_STALK on the first stream.
 	if ((command == 11 || command == 7) && stream == INPUT_STREAM_0)
 		CommandBind.unk10 = 1;
-
 	pStream->m_CommandBinds.Add(CommandBind);
 
 	bool bSlotFound = false;
@@ -711,14 +711,16 @@ void TCommandManager::AddBinding(unsigned char stream, unsigned char command, un
 		m_InputStream[stream] = new TInputStream();
 		ASSERT(m_InputStream[stream]);
 	}
-
 	TInputStream* pStream = m_InputStream[stream];
 	if (pStream->m_device >= INPUT_DEVICE_COUNT)
 	{
+#ifdef _XBOX
+		pStream->m_device = static_cast<INPUT_DEVICE>(device);
+#else
 		pStream->m_device = device;
+#endif
 		pStream->m_bDevID = bDevID;
 	}
-
 	TCommandBinding CommandBind;
 	CommandBind.input.device = device;
 	CommandBind.input.object = object;
@@ -728,7 +730,6 @@ void TCommandManager::AddBinding(unsigned char stream, unsigned char command, un
 	CommandBind.maxrange = rMaxRange;
 	CommandBind.scaler = rScaler;
 	pStream->m_CommandBinds.Add(CommandBind);
-
 	bool bSlotFound = false;
 	unsigned char* pBindIndex = pStream->m_CommandBindsIndex[command].m_CommandStateIndex;
 	for (int i = 0; i < TCommandStateContainer::MAX_BINDINGS; i++)
@@ -740,7 +741,6 @@ void TCommandManager::AddBinding(unsigned char stream, unsigned char command, un
 			break;
 		}
 	}
-
 	if (!bSlotFound)
 		Warning(WARNING_Scripting, TString("Too many command bindings for command %s, max bindings is %i", CommandToString(command), TCommandStateContainer::MAX_BINDINGS));
 }
@@ -854,7 +854,11 @@ void TCommandManager::SetStreamDeviceID(unsigned char stream, unsigned char devi
 	for (int i = 0; i < m_InputStream[stream]->m_CommandBinds.Length(); i++)
 		if (m_InputStream[stream]->m_CommandBinds[i].input.device == device)
 			m_InputStream[stream]->m_CommandBinds[i].input.bDevID = bDevID;
+#ifdef _XBOX
+	m_InputStream[stream]->m_device = static_cast<INPUT_DEVICE>(device);
+#else
 	m_InputStream[stream]->m_device = device;
+#endif
 	m_InputStream[stream]->m_bDevID = bDevID;
 }
 bool TCommandManager::IsAnyMouseButtonDown() // FUNCTION: SHH 0x1010af30
@@ -862,22 +866,18 @@ bool TCommandManager::IsAnyMouseButtonDown() // FUNCTION: SHH 0x1010af30
 	unsigned char numDevices = IEngine()->Input()->GetPortCount(INPUT_DEVICE_MOUSE);
 	if (!numDevices)
 		return false;
-
 	if (!m_rgFrames)
 		return false;
-
 	unsigned char bDevID = 0;
 	do
 	{
 		TInputDevice* pDevice = IEngine()->Input()->GetDevice(INPUT_DEVICE_MOUSE, bDevID);
 		if (!pDevice)
 			continue;
-
 		const TInputData& data = m_rgFrames->m_rgdEvents[INPUT_DEVICE_MOUSE][bDevID];
 		if (data.MOUSE.ulButtons)
 			return true;
 	} while (bDevID++ < numDevices);
-
 	return false;
 }
 
@@ -962,7 +962,7 @@ unsigned char TCommandManager::GetControllerButtonDown(unsigned char& bDevID) //
 	return 0xFF;
 }
 
-
+#ifndef _XBOX
 bool TCommandManager::IsAnyControllerAxisMoving() // FUNCTION: SHH 0x1010b3d0
 {
 	unsigned char numDevices = IEngine()->Input()->GetPortCount(INPUT_DEVICE_CONTROLLER);
@@ -1102,7 +1102,7 @@ bool TCommandManager::IsMouseMovingRight() // FUNCTION: SHH 0x1010bb70
 
 	return false;
 }
-
+#endif
 bool TCommandManager::IsKeyBoardKeyDown(unsigned char key) // FUNCTION: SHH 0x1010bca0
 {
 	unsigned char numDevices = IEngine()->Input()->GetPortCount(INPUT_DEVICE_KEYBOARD);
@@ -1178,7 +1178,7 @@ unsigned char TCommandManager::GetKeyboardKeyDown(unsigned char& bDevID) // FUNC
 
 	return 0xFF;
 }
-void TCommandManager::StopAllRumble() // FUNCTION: SHH 0x1010cc60 // STUB: SHH360 0x8225d970
+void TCommandManager::StopAllRumble() // FUNCTION: SHH 0x1010cc60 // FUNCTION: SHH360 0x8225d970
 {
 	ClearAndDelete(m_dEffects);
 	for (int i = 0; i < INPUT_STREAM_COUNT; ++i)
@@ -1275,31 +1275,31 @@ void TCommandManager::SetRumbleDirect(unsigned char stream, float motor1, float 
 bool TCommandManager::GenericTrigger(TInputStream* pStream, TCommandBinding& CommandBinding, TCommandState* pCommandState, float elapsed) // FUNCTION: SHH 0x1010c010 // STUB: SHH360 0x8225af40
 {
 	ASSERT(pCommandState);
-
 	if (!m_rgFrames)
 		return false;
-
 	pCommandState->m_Info.m_value = 0.0f;
-
+#ifdef _XBOX
+	unsigned char bCount = IEngine()->Input()->GetPortCount(static_cast<INPUT_DEVICE>(CommandBinding.input.device));
+#else
 	unsigned char bCount = IEngine()->Input()->GetPortCount(CommandBinding.input.device);
+#endif
 	if (!bCount)
 		return false;
-
 	float x;
 	float y;
 	TRndDeviceManager::GetDisplayResolution(x, y, 0);
-
 	unsigned char bDevID = (CommandBinding.input.bDevID == 0xFE) ? 0 : CommandBinding.input.bDevID;
 	do
 	{
+#ifdef _XBOX
+		if (!IEngine()->Input()->GetDevice(static_cast<INPUT_DEVICE>(CommandBinding.input.device), bDevID))
+#else
 		if (!IEngine()->Input()->GetDevice(CommandBinding.input.device, bDevID))
+#endif
 			continue;
-
 		const TInputData& ie = m_rgFrames->m_rgdEvents[CommandBinding.input.device][bDevID];
-
 		bool fBindTriggered = false;
 		bool triggered = false; // Original dead store on controller buttons 0 and 8.
-
 		switch (CommandBinding.input.device)
 		{
 		case INPUT_DEVICE_KEYBOARD:
@@ -1447,21 +1447,21 @@ bool TCommandManager::GenericTrigger(TInputStream* pStream, TCommandBinding& Com
 		{
 			if (CommandBinding.unk10 && CommandBinding.unk10_1)
 				CommandBinding.unk10_1 = 0;
-
 			pCommandState->Pressed(elapsed, m_rRepeatDelay);
 			pCommandState->m_Info.m_device = CommandBinding.input.device;
 			pCommandState->m_Info.m_value *= CommandBinding.scaler;
-
 			if (CommandBinding.input.device == INPUT_DEVICE_CONTROLLER && pStream->m_pConsumer == TGO::GetPlayer())
 				IStandard->base.pIF->pStaticParams->idxController = bDevID;
-
 			CommandBinding.input.bDevID = bDevID;
 			pStream->m_bDevID = bDevID;
+#ifdef _XBOX
+			pStream->m_device = static_cast<INPUT_DEVICE>(CommandBinding.input.device);
+#else
 			pStream->m_device = CommandBinding.input.device;
+#endif
 			return true;
 		}
 	} while (CommandBinding.input.bDevID == 0xFE && bDevID++ < bCount);
-
 	if (CommandBinding.unk10)
 	{
 		if (!CommandBinding.unk10_1 && CommandBinding.m_BoundCommandState.m_Info.m_on && CommandBinding.m_BoundCommandState.m_Info.m_Time < 0.5)
@@ -1664,19 +1664,19 @@ bool TCommandManager::PlayRumble(unsigned char stream, TRumble* pRumble) // FUNC
 
 
 	ASSERT(pRumble);
-
 	unsigned char device = m_InputStream[stream]->m_device;
 	unsigned char bDevID = m_InputStream[stream]->m_bDevID;
-
 	pRumble->m_stream = stream;
+#ifdef _XBOX
+	pRumble->m_device = static_cast<INPUT_DEVICE>(device);
+#else
 	pRumble->m_device = device;
+#endif
 	pRumble->m_bDevID = bDevID;
 	pRumble->Init();
-
 	m_dEffects.Add(pRumble);
 	return true;
 }
-
 bool TCommandManager::StopRumble(unsigned char stream, const char* pName) // FUNCTION: SHH 0x1010cb80
 {
 	for (int i = m_dEffects.Length() - 1; i >= 0; --i)
@@ -3746,7 +3746,7 @@ template void TArray<TCommandConfigRecord>::Erase(TCommandConfigRecord*, TComman
 // FUNCTION: SHH360 0x82256618 ?IsKeyDown@TInputData@@QBA_NE@Z
 // FUNCTION: SHH360 0x82256648 ?SetDeadZone@TInputDevice@@QAAXM@Z
 // FUNCTION: SHH360 0x82256650 ?SetSaturationZone@TInputDevice@@QAAXM@Z
-// STUB: SHH360 0x82256658 ?SetMotorScale@TIF_Input@@QAAXM@Z
+// FUNCTION: SHH360 0x82256658 ?SetMotorScale@TIF_Input@@QAAXM@Z
 // STUB: SHH360 0x82256700 ?GetForce@TRumble@@QAAMXZ
 // FUNCTION: SHH360 0x82256898 ?GetRTTIName@ICharacter@@SAPBDXZ
 // FUNCTION: SHH360 0x822568a8 ??1?$TScriptDefTemplate@UTCommandManager@@@@UAA@XZ
@@ -3833,3 +3833,7 @@ template void TArray<TCommandConfigRecord>::Erase(TCommandConfigRecord*, TComman
 // STUB: SHH360 0x8225c2f8 ??$Move@PAUTCommandConfigRecord@@PAU1@@opt@@YAXPAUTCommandConfigRecord@@00@Z
 // FUNCTION: SHH360 0x8225c698 ??1TInputStream@@QAA@XZ
 // FUNCTION: SHH360 0x8225d740 ??_GTInputStream@@QAAPAXI@Z
+
+// FUNCTION: SHH360 0x8318cd10 static ??__E__s_TCommandManagerScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x8318cd80 static ??__E__s_IToggleCharacterInputDisableScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832ddbf8 static ??__F__s_IToggleCharacterInputDisableScriptDef@@YAXXZ

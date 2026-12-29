@@ -833,3 +833,6 @@ int main() // STUB: SHH360 0x8280a138 // The startup sequence still differs in g
 // FUNCTION: SHH360 0x82808d70 ??_ETEInterface@@UAAPAXI@Z
 // FUNCTION: SHH360 0x828099e0 ??0TShellImplementation@@QAA@XZ
 #endif
+
+// FUNCTION: SHH360 0x83193c38 static ??__Eg_dPanic@@YAXXZ
+// FUNCTION: SHH360 0x832df7f0 static ??__Fg_dPanic@@YAXXZ

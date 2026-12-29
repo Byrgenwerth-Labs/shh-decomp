@@ -290,3 +290,5 @@ void TFileHandleMgr::MoveToFreeList(TStdFileHandle* pHandle) // FUNCTION: SHH 0x
 // FUNCTION: SHH360 0x82c11858 ??$Destroy@PAPAUTUncompressedBlock@TFileHandleMgr@@@opt@@YAXPAPAUTUncompressedBlock@TFileHandleMgr@@0@Z
 // FUNCTION: SHH360 0x82c11860 ??$UninitializedCopy@PAPAUTUncompressedBlock@TFileHandleMgr@@PAPAU12@@opt@@YAXPAPAUTUncompressedBlock@TFileHandleMgr@@00@Z
 // FUNCTION: SHH360 0x82c11930 ??$Move@PAPAUTUncompressedBlock@TFileHandleMgr@@PAPAU12@@opt@@YAXPAPAUTUncompressedBlock@TFileHandleMgr@@00@Z
+
+// FUNCTION: SHH360 0x832e1bc8 static ??__F?m_pool@TFileHandleMgr@@0PAUTStdFileHandle@@A@@YAXXZ

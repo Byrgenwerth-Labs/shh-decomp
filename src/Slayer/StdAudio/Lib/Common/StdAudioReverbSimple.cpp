@@ -415,3 +415,13 @@ long StdAudio::StdAudioReverbSimple::GetProperties(char* pProperties, bool bSwap
 
 // Xbox 360 inline and compiler-generated functions.
 // FUNCTION: SHH360 0x82bd5898 ??_G?$StdAudioBuffer@M@StdAudio@@QAAPAXI@Z
+
+// FUNCTION: SHH360 0x8319cd88 static ??__ESA_NAME_DEFAULT_CONTEXT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x8319cdc8 static ??__ESA_NAME_LOADING_CONTEXT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x8319ce08 static ??__ESA_NAME_INPUT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x8319ce48 static ??__ESA_NAME_OUTPUT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x8319ce88 static ??__EcsafStereoDownmixLeft@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x832e1558 static ??__FSA_NAME_DEFAULT_CONTEXT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x832e1568 static ??__FSA_NAME_LOADING_CONTEXT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x832e1578 static ??__FSA_NAME_INPUT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x832e1588 static ??__FSA_NAME_OUTPUT@StdAudio@@YAXXZ

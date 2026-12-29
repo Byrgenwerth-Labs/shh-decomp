@@ -597,3 +597,6 @@ template void TArray<TString>::Push(const TString&);
 // FUNCTION: SHH 0x100bd3f0 ?Push@?$TArray@UTString@@@@QAEXABUTString@@@Z
 // FUNCTION: SHH 0x100bd400 ?Push@?$TArray@UTTextLine@TTextReader@@@@QAEXABUTTextLine@TTextReader@@@Z // FUNCTION: SHH360 0x82c172a8
 // FUNCTION: SHH 0x100bd410 ??_GTTextReader@@UAEPAXI@Z // FUNCTION: SHH360 0x82c172b0
+
+// FUNCTION: SHH360 0x8319fad8 static ??__E?s_NullReader@TTextReader@@2U1@A@@YAXXZ
+// FUNCTION: SHH360 0x832e1ca0 static ??__F?s_NullReader@TTextReader@@2U1@A@@YAXXZ

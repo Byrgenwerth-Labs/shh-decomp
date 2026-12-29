@@ -927,3 +927,5 @@ template void TAStarBase<TAIAStarMapNavMeshFaceStraightPath, TAIAStarGoalNavMesh
 // FUNCTION: SHH360 0x8264a4f8 ?Reserve@?$TArray@UTAIPathNode@@@@QAAXH@Z
 // FUNCTION: SHH360 0x8264a970 ??4TAIPath@@QAAAAU0@ABU0@@Z
 // FUNCTION: SHH360 0x8264a9f8 ?SetCachedPath@TAIPathKnowledgeMgr@@QAAXAAUTAIPath@@HH@Z
+
+// FUNCTION: SHH360 0x832df050 static ??__FdPathNodeIndices@?7??GetClosestNodeOnFace@TAIPathFinder@@IAA_NPAUTAI@@ABUTVector@@1ABUTNMFaceLocater@@AAH@Z@YAXXZ

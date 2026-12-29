@@ -46,7 +46,7 @@ struct TDirectoryTree
 	struct TSubDirPair
 	{
 		bool operator<(const TSubDirPair& other) const { return m_FullDirectory < other.m_FullDirectory; }
-		bool operator==(const TString& name) const { return m_FullDirectory == name; }
+		bool operator==(const TString& name) const { return m_FullDirectory == name; } // FUNCTION: SHH360 0x82eac8e0
 
 		TString m_FullDirectory;
 		unsigned short m_SubDirIndex;

@@ -995,18 +995,19 @@ void TGameFacialAnimation::SetExpressionIndex(unsigned int index, float duration
 
 
 
-
-void TGameFacialAnimation::SetExpression(const char* name, float duration, float interpTime) // FUNCTION: SHH 0x10875bc0 // STUB: SHH360 0x8278f9b0
+void TGameFacialAnimation::SetExpression(const char* name, float duration, float interpTime) // FUNCTION: SHH 0x10875bc0 // FUNCTION: SHH360 0x8278f9b0
 {
 	if (m_pFacialAnimation && m_EmotionSystem.m_bInitialized && StrICmp(name, "") != 0)
 	{
 		unsigned short index = 0xFFFF;
-
-
+#ifdef _XBOX
+		ASSERTMSG(name, TString("TGameFacialAnimation::SetExpression is being called with no name specified."));
+#else
 
 
 
 		ASSERTMSG(name, TString("TGameFacialAnimation::SetExpression is being called with no name specified."));
+#endif
 		m_EmotionSystem.m_MoodNameToIndex.Get(TIDString(name), index);
 		if (index < m_EmotionSystem.m_aFacialMoods.Length())
 		{
@@ -1023,7 +1024,6 @@ void TGameFacialAnimation::SetExpression(const char* name, float duration, float
 		}
 	}
 }
-
 void TGameFacialAnimation::PlaySequence(TString strSequence, unsigned char iSpeed) // FUNCTION: SHH 0x10875e10 // FUNCTION: SHH360 0x8278aca8
 {
 	if (m_pFacialAnimation && m_EmotionSystem.m_bInitialized)
@@ -1850,3 +1850,6 @@ template void TXMLPropertyTextStreamReader::Deserialize<TEmotionSystem>(TXMLProp
 // FUNCTION: SHH360 0x82792aa0 ?XML_Serialize@TEmotionSystem@@QAAXAAUTXMLPropertyFormatter@@@Z
 // FUNCTION: SHH360 0x82792b10 ??$Serialize@UTEmotionSystem@@@TXMLPropertyBinaryStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTEmotionSystem@@AAUTArchive@@@Z
 // FUNCTION: SHH360 0x82792c88 ??$Serialize@UTEmotionSystem@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTEmotionSystem@@AAUTArchive@@@Z
+
+// FUNCTION: SHH360 0x83193900 static ??__E?m_EmotionSystem@TGameFacialAnimation@@2UTEmotionSystem@@A@@YAXXZ
+// FUNCTION: SHH360 0x832df5d0 static ??__F?m_EmotionSystem@TGameFacialAnimation@@2UTEmotionSystem@@A@@YAXXZ

@@ -15,7 +15,7 @@
 
 
 
-TInputDevice_Xbox::TInputDevice_Xbox(INPUT_DEVICE device, unsigned char bDevID, TIF_Input_Implement* lpInput) : TInputDevice(device, bDevID, lpInput) // FUNCTION: SHH 0x10f46560 // STUB: SHH360 0x829dcb08 // The Xbox constructor takes the INPUT_DEVICE enum.
+TInputDevice_Xbox::TInputDevice_Xbox(INPUT_DEVICE device, unsigned char bDevID, TIF_Input_Implement* lpInput) : TInputDevice(device, bDevID, lpInput) // FUNCTION: SHH 0x10f46560 // FUNCTION: SHH360 0x829dcb08
 {
 }
 
@@ -26,7 +26,7 @@ TInputDevice_Xbox::~TInputDevice_Xbox() // FUNCTION: SHH 0x10f46590 // FUNCTION:
 
 
 #ifdef _XBOX
-TInputDeviceXboxController::TInputDeviceXboxController(unsigned char bDevID, unsigned long dwPort, TIF_Input_Implement* lpInput) : TInputDevice_Xbox(INPUT_DEVICE_CONTROLLER, bDevID, lpInput) // STUB: SHH360 0x829ddf70 // The shared device type still uses byte storage.
+TInputDeviceXboxController::TInputDeviceXboxController(unsigned char bDevID, unsigned long dwPort, TIF_Input_Implement* lpInput) : TInputDevice_Xbox(INPUT_DEVICE_CONTROLLER, bDevID, lpInput) // FUNCTION: SHH360 0x829ddf70
 #else
 TInputDeviceXboxController::TInputDeviceXboxController(unsigned char bDevID, unsigned long dwPort, TIF_Input_Implement* lpInput) : TInputDevice_Xbox(INPUT_DEVICE_CONTROLLER, bDevID, lpInput), m_dwSubType(0) // FUNCTION: SHH 0x10f465c0
 #endif
@@ -37,7 +37,7 @@ TInputDeviceXboxController::TInputDeviceXboxController(unsigned char bDevID, uns
 	TObjectState state;
 	m_dStates.SetLength(CONTROLLER_AXES + CONTROLLER_BUTTONS, state);
 }
-void TInputDeviceXboxController::Set(unsigned char bDevID, unsigned long dwPort, TIF_Input_Implement* lpInput) // FUNCTION: SHH 0x10f46690 // STUB: SHH360 0x829dcb60 // The device field still uses byte storage.
+void TInputDeviceXboxController::Set(unsigned char bDevID, unsigned long dwPort, TIF_Input_Implement* lpInput) // FUNCTION: SHH 0x10f46690 // FUNCTION: SHH360 0x829dcb60
 {
 	m_device = INPUT_DEVICE_CONTROLLER;
 	m_bDevID = bDevID;
@@ -164,7 +164,7 @@ inline void TInputDeviceConvertThumbstickValue(short sThumbstickValueX, short sT
 }
 
 
-bool TInputDeviceXboxController::Poll() // FUNCTION: SHH 0x10f46c60 // STUB: SHH360 0x829dcd68 // The shared device layout changes the poll offset.
+bool TInputDeviceXboxController::Poll() // FUNCTION: SHH 0x10f46c60 // FUNCTION: SHH360 0x829dcd68
 {
 	if (!IsEnabled())
 		return false;
@@ -278,7 +278,7 @@ TXNAControllerManager::~TXNAControllerManager() // FUNCTION: SHH 0x10f470a0 // F
 }
 
 #ifdef _XBOX
-void TXNAControllerManager::Init(TArray<TInputDevice*>& devices, TIF_Input* lpInput) // STUB: SHH360 0x829de078 // The controller allocation size differs with the shared device layout.
+void TXNAControllerManager::Init(TArray<TInputDevice*>& devices, TIF_Input* lpInput) // FUNCTION: SHH360 0x829de078
 #else
 bool TXNAControllerManager::Init(TArray<TInputDevice*>& devices, TIF_Input* lpInput) // FUNCTION: SHH 0x10f470c0
 #endif

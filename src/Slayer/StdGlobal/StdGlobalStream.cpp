@@ -1671,8 +1671,7 @@ int TStreamManager::GetAutoDownResSetting(int setting) // FUNCTION: SHH 0x10f2e0
 
 
 
-
-void TStreamManager::GetGroupOffsetAndCount(int group, int& Index, int& Count) // FUNCTION: SHH 0x10f2e160 // STUB: SHH360 0x82a27528
+void TStreamManager::GetGroupOffsetAndCount(int group, int& Index, int& Count) // FUNCTION: SHH 0x10f2e160 // FUNCTION: SHH360 0x82a27528
 {
 	if (group < m_Groups.Length())
 	{
@@ -1681,14 +1680,15 @@ void TStreamManager::GetGroupOffsetAndCount(int group, int& Index, int& Count) /
 	}
 	else
 	{
+#ifndef _XBOX
 		ASSERTMSG(0, TString("The Stream Manager was unable to find any resources for stream group index of %d (there are only %d stream groups)", group, m_Groups.Length()).GetBufPtr());
+#else
+		ASSERTMSG(0, TString("The Stream Manager was unable to find any resources for stream group index of %d (there are only %d stream groups)", group, m_Groups.Length()).GetBufPtr());
+#endif
 		Index = 0;
 		Count = 0;
 	}
 }
-
-
-
 
 
 

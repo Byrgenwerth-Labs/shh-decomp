@@ -186,3 +186,6 @@ const char* IFleeToRegion::SlayEd_QueryDrawSpriteID() // FUNCTION: SHH 0x106c480
 // FUNCTION: SHH360 0x826595f0 ?GetRTTIName@IFleeToRegion@@SAPBDXZ
 // FUNCTION: SHH360 0x82659710 ??0?$TScriptDefTemplate@UIFleeToRegion@@@@QAA@PBD0IH@Z
 // FUNCTION: SHH360 0x82659978 ?GetRTTI@IFleeToRegion@@SA?AUTTypeInfoPrim@@XZ
+
+// FUNCTION: SHH360 0x83191cf0 static ??__E__s_IFleeToRegionScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832df0d0 static ??__F__s_IFleeToRegionScriptDef@@YAXXZ

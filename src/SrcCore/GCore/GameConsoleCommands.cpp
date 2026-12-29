@@ -81,7 +81,6 @@ bool TConsoleCommandSetBind::Execute(const TArray<TString>& dArgs) // FUNCTION: 
 		IStandard->base.pIF->lpConsole->printf(TString("Invalid command ID %d", cmd));
 		return false;
 	}
-
 	unsigned char id;
 	if (!static_cast<TCommandManager*>(TCommandManager::GetSingleton())->StringToInputDevice(&id, *dArgs[3]))
 	{
@@ -92,19 +91,20 @@ bool TConsoleCommandSetBind::Execute(const TArray<TString>& dArgs) // FUNCTION: 
 			return false;
 		}
 	}
-
+#ifdef _XBOX
+	if (!IEngine()->Input()->GetPortCount(static_cast<INPUT_DEVICE>(id)) && id != INPUT_DEVICE_COUNT)
+#else
 	if (!IEngine()->Input()->GetPortCount(id) && id != INPUT_DEVICE_COUNT)
+#endif
 	{
 		IStandard->base.pIF->lpConsole->printf(TString("No devices of type %d available", id));
 		return false;
 	}
-
 	unsigned char bDevID;
 	if (StrICmp(*dArgs[4], "ANY") == 0)
 		bDevID = INPUT_DEVID_ANY;
 	else
 		bDevID = (unsigned char)AToI(*dArgs[4]);
-
 	unsigned char bBinding;
 	unsigned char object;
 	if (id != INPUT_DEVICE_COUNT)
@@ -171,7 +171,6 @@ bool TConsoleCommandAddBind::Execute(const TArray<TString>& dArgs) // FUNCTION: 
 		IStandard->base.pIF->lpConsole->printf(TString("Invalid command ID %d", cmd));
 		return false;
 	}
-
 	unsigned char id;
 	if (!static_cast<TCommandManager*>(TCommandManager::GetSingleton())->StringToInputDevice(&id, *dArgs[3]))
 	{
@@ -182,19 +181,20 @@ bool TConsoleCommandAddBind::Execute(const TArray<TString>& dArgs) // FUNCTION: 
 			return false;
 		}
 	}
-
+#ifdef _XBOX
+	if (!IEngine()->Input()->GetPortCount(static_cast<INPUT_DEVICE>(id)))
+#else
 	if (!IEngine()->Input()->GetPortCount(id))
+#endif
 	{
 		IStandard->base.pIF->lpConsole->printf(TString("No devices of type %d available", id));
 		return false;
 	}
-
 	unsigned char bDevID;
 	if (StrICmp(*dArgs[4], "ANY") == 0)
 		bDevID = INPUT_DEVID_ANY;
 	else
 		bDevID = (unsigned char)AToI(*dArgs[4]);
-
 	unsigned char bBinding;
 	unsigned char object;
 	if (!static_cast<TCommandManager*>(TCommandManager::GetSingleton())->StringToBindTarget(&bBinding, &object, id, *dArgs[5]))

@@ -291,9 +291,7 @@ float TGO::QueryTargetLOD() // FUNCTION: SHH 0x102115f0 // FUNCTION: SHH360 0x82
 
 
 
-
-
-void TGO::UIMessage(const char* message, bool warning, float messageAdjustTime, const TRGBA& color, bool treatAsGameplay) // FUNCTION: SHH 0x10211630 // STUB: SHH360 0x82315a10
+void TGO::UIMessage(const char* message, bool warning, float messageAdjustTime, const TRGBA& color, bool treatAsGameplay) // FUNCTION: SHH 0x10211630 // FUNCTION: SHH360 0x82315a10
 {
 	if (!gGame || !gGame->m_pUI)
 		return;
@@ -301,10 +299,12 @@ void TGO::UIMessage(const char* message, bool warning, float messageAdjustTime, 
 	if (warning && color == TRGBA(1.0f, 1.0f, 0.0f, 0.0f))
 		gGame->m_pUI->Message_Warning(message);
 	else
+#ifdef _XBOX
+		gGame->m_pUI->Message_Timed(message, messageAdjustTime + 2.0f, color, treatAsGameplay);
+#else
 		gGame->m_pUI->Message_Timed(message, messageAdjustTime + 2.0, color, treatAsGameplay);
+#endif
 }
-
-
 
 void TGO::UIMessage(const TString& message, bool warning, float messageAdjustTime, const TRGBA& color, bool treatAsGameplay) // FUNCTION: SHH 0x102116f0 // FUNCTION: SHH360 0x82315ad8
 {
@@ -1067,7 +1067,7 @@ void TGO::Object_Delete(IObject* pObject) // FUNCTION: SHH 0x102137e0 // FUNCTIO
 }
 
 
-bool TGO::Object_DestroyDelayed(IObject* pObject, float time, const TGDamage& damage) // FUNCTION: SHH 0x102138a0 // STUB: SHH360 0x82318bb8
+bool TGO::Object_DestroyDelayed(IObject* pObject, float time, const TGDamage& damage) // FUNCTION: SHH 0x102138a0 // FUNCTION: SHH360 0x82318bb8
 {
 	ASSERTMSG(pObject, TErrorString("You are passing a NULL object to a TGO interface function '%s'", "Object_DestroyDelayed"));
 
@@ -1077,17 +1077,18 @@ bool TGO::Object_DestroyDelayed(IObject* pObject, float time, const TGDamage& da
 	params.m_pDamage = &damage;
 	if (!params.m_disallow)
 	{
-
 		if (params.m_delayTime <= 0.0f)
 			Object_Destroy(pObject, 0, damage, false);
 		else
+#ifdef _XBOX
+			TManager_Object::CreateDeathTimer(pObject, (int)(params.m_delayTime * 1000.0f), damage);
+#else
 			TManager_Object::CreateDeathTimer(pObject, (int)(params.m_delayTime * 1000.0), damage);
+#endif
 		return true;
 	}
-
 	return false;
 }
-
 
 bool TGO::Object_DestroyAllOwned(IObject* pObject) // FUNCTION: SHH 0x102139a0 // FUNCTION: SHH360 0x82316988
 {
@@ -1095,7 +1096,6 @@ bool TGO::Object_DestroyAllOwned(IObject* pObject) // FUNCTION: SHH 0x102139a0 /
 		gGame->m_pManagerObject->DestroyAllOwned(pObject);
 	return true;
 }
-
 
 inline void TypeQuery_GetClassNames_Recursive(TArray<TString>& dOutput, TScriptDef* pRoot) // FUNCTION: SHH 0x1021bd40 // FUNCTION: SHH360 0x8231e028
 {
@@ -1190,10 +1190,9 @@ TVector TGO::GetEyeDirection(IObject* pObject) // FUNCTION: SHH 0x10213e80 // ST
 }
 
 
-float TGO::GetChestOffset(IObject* pObject) // FUNCTION: SHH 0x10214140 // STUB: SHH360 0x8231a640
+float TGO::GetChestOffset(IObject* pObject) // FUNCTION: SHH 0x10214140 // FUNCTION: SHH360 0x8231a640
 {
 	ASSERTMSG(pObject, TErrorString("You are passing a NULL object to a TGO interface function '%s'", "GetChestOffset"));
-
 
 	TMatrix4 mat;
 	mat = pObject->Mtx_GetWorld();
@@ -1203,15 +1202,16 @@ float TGO::GetChestOffset(IObject* pObject) // FUNCTION: SHH 0x10214140 // STUB:
 	if (pCharacter)
 	{
 		pCharacter->GetChestBoneWorldMatrix(mat);
-
 		if (mat.rl.IsZero())
+#ifdef _XBOX
+			mat.rl.y = pCharacter->GetPrimaryBoundHeight() * 0.5f + pObject->Mtx_GetPosition().y;
+#else
 			mat.rl.y = pCharacter->GetPrimaryBoundHeight() * 0.5 + pObject->Mtx_GetPosition().y;
+#endif
 	}
-
 	return mat.rl.y - pObject->Mtx_GetPosition().y;
 
 }
-
 
 TVector TGO::GetChestLocation(IObject* pObject) // FUNCTION: SHH 0x102142b0 // FUNCTION: SHH360 0x8231a7a0
 {
@@ -1684,19 +1684,19 @@ void TGO::FreezeGame(bool bPauseGame, bool bPauseSound, bool bPauseDialog, bool 
 	gGame->m_bDialogFrozen = bPauseDialog;
 	gGame->m_bMusicFrozen = bPauseMusic;
 	TRndClothMeshInterface::SetEnabledAllClothMeshes(!gGame->m_bFrozen);
+#ifdef _XBOX
+	unsigned char device;
+#else
 	INPUT_DEVICE device;
+#endif
 	unsigned char devID;
 	((TCommandManager*)TCommandManager::GetSingleton())->GetStreamDeviceInfo(0, &device, &devID);
+#ifdef _XBOX
+	IEngine()->Input()->SetMotorSpeed(static_cast<INPUT_DEVICE>(device), devID, 0.0f, 0.0f);
+#else
 	IEngine()->Input()->SetMotorSpeed(device, devID, 0.0f, 0.0f);
+#endif
 }
-
-
-
-
-
-
-
-
 
 
 
@@ -3051,3 +3051,10 @@ template int TArray<IInstancePtr<IObject> >::Idx(IInstancePtr<IObject> const&)co
 // FUNCTION: SHH360 0x8231be08 ?RemoveItem@?$TArray@U?$IInstancePtr@UIObject@@@@@@QAA_NABU?$IInstancePtr@UIObject@@@@@Z
 // FUNCTION: SHH360 0x8231be80 ?Expand@?$TArray@U?$IInstancePtr@UIObject@@@@@@AAAXH@Z
 // FUNCTION: SHH360 0x8231dea0 ?Add@?$TArray@U?$IInstancePtr@UIObject@@@@@@QAAHABU?$IInstancePtr@UIObject@@@@@Z
+
+// FUNCTION: SHH360 0x8318d3e8 static ??__E?s_dDummyList@TGO@@1U?$TArray@PAUIObject@@@@A@@YAXXZ
+// FUNCTION: SHH360 0x8318d458 static ??__E?s_MasterParticleList@TGO@@0U?$TParticlePool@UTFXParticleBasic@@@@A@@YAXXZ
+// FUNCTION: SHH360 0x8318d468 static ??__E?s_saveStates@TGO@@1U?$TArray@USaveState@@@@A@@YAXXZ
+// FUNCTION: SHH360 0x832ddef8 static ??__F?s_MasterParticleList@TGO@@0U?$TParticlePool@UTFXParticleBasic@@@@A@@YAXXZ
+// FUNCTION: SHH360 0x832ddf60 static ??__F?s_saveStates@TGO@@1U?$TArray@USaveState@@@@A@@YAXXZ
+// FUNCTION: SHH360 0x832ddf70 static ??__FvalidationList@?BH@??MoveRelative@TGO@@SAXPAUIObject@@MABUTVector@@PBUTRotation@@_N@Z@YAXXZ

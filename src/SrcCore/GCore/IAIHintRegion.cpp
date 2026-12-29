@@ -75,22 +75,22 @@ IAIHintRegion::~IAIHintRegion() // FUNCTION: SHH 0x106b8b90 // FUNCTION: SHH360 
 
 
 
-
-
-
-
-
-
-void IAIHintRegion::InitInLevel() // FUNCTION: SHH 0x106b8bb0 // STUB: SHH360 0x82653c18
+void IAIHintRegion::InitInLevel() // FUNCTION: SHH 0x106b8bb0 // FUNCTION: SHH360 0x82653c18
 {
 	Parent::InitInLevel();
-
 	TCollision coll;
 	TVector vFrom = Mtx_GetPosition();
+#ifdef _XBOX
+	vFrom.y += 6.0f;
+#else
 	vFrom.y += 6.0;
+#endif
 	TVector vTo = vFrom;
+#ifdef _XBOX
+	vTo.y -= 48.0f;
+#else
 	vTo.y -= 48.0;
-
+#endif
 	if (TGO::TestCollision_LineTrace(coll, vFrom, vTo, 1.0f, 2, NULL, NULL))
 	{
 		if (PointInRegion(coll.contactPoint, 6.0f))
@@ -457,3 +457,6 @@ void IAIHintRegion::GetAABB(TBoundBox& AABB) // FUNCTION: SHH 0x106ba7e0 // STUB
 // FUNCTION: SHH360 0x82653228 ??0?$TScriptDefTemplate@UIAIHintRegion@@@@QAA@PBD0IH@Z
 // FUNCTION: SHH360 0x82653500 ?GetRTTI@IAIHintRegion@@SA?AUTTypeInfoPrim@@XZ
 // FUNCTION: SHH360 0x82653dc0 ??1TInstRenderDataAIRegionHandler@@UAA@XZ
+
+// FUNCTION: SHH360 0x83191a50 static ??__E__s_IAIHintRegionScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832df070 static ??__F__s_IAIHintRegionScriptDef@@YAXXZ

@@ -446,3 +446,14 @@ TStaticParams::~TStaticParams() // FUNCTION: SHH 0x10f6ab50 // FUNCTION: SHH360 
 // FUNCTION: SHH360 0x829f4878 ??0THavokUtilInterface@@QAA@XZ
 // FUNCTION: SHH360 0x829f48c8 ??_GTStaticParams@@QAAPAXI@Z
 // FUNCTION: SHH360 0x829f4b88 ??0THavokUtilInterfaceGame@@QAA@XZ
+
+// FUNCTION: SHH360 0x831957a0 static ??__E?m_unLoaders@TGameManager@@2UTGameLinkManager@@A@@YAXXZ
+// FUNCTION: SHH360 0x831957b0 static ??__E?m_tickers@TGameManager@@2UTGameLinkManager@@A@@YAXXZ
+// FUNCTION: SHH360 0x831957c0 static ??__E?m_parameters@TGameManager@@0U?$TArray@UTString@@@@A@@YAXXZ
+// FUNCTION: SHH360 0x83195830 static ??__E?m_constants@TGameManager@@0UTConstantContainer@@A@@YAXXZ
+// FUNCTION: SHH360 0x83195868 static ??__E?m_dCustomConstantCommand@TGameManager@@0U?$TArray@UTString@@@@A@@YAXXZ
+// FUNCTION: SHH360 0x832e0178 static ??__F?m_loaders@TGameManager@@2UTGameLinkManager@@A@@YAXXZ
+// FUNCTION: SHH360 0x832e01c0 static ??__F?m_unLoaders@TGameManager@@2UTGameLinkManager@@A@@YAXXZ
+// FUNCTION: SHH360 0x832e0208 static ??__F?m_tickers@TGameManager@@2UTGameLinkManager@@A@@YAXXZ
+// FUNCTION: SHH360 0x832e0260 static ??__F?m_parameters@TGameManager@@0U?$TArray@UTString@@@@A@@YAXXZ
+// FUNCTION: SHH360 0x832e0270 static ??__F?m_dCustomConstantCommand@TGameManager@@0U?$TArray@UTString@@@@A@@YAXXZ

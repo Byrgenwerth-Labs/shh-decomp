@@ -315,3 +315,6 @@ template bool TArray<IInstancePtr<IAIHint> >::Contains(IInstancePtr<IAIHint> con
 // FUNCTION: SHH360 0x82656818 ??$MoveOpt@PAUTHintSortInfo@@PAU1@@detail@opt@@YAXPAUTHintSortInfo@@00U?$IsPODTag@$0A@@01@@Z
 // FUNCTION: SHH360 0x82656c80 ??$UninitializedCopy@PAUTHintSortInfo@@PAU1@@opt@@YAXPAUTHintSortInfo@@00@Z
 // FUNCTION: SHH360 0x82656cc0 ??$Move@PAUTHintSortInfo@@PAU1@@opt@@YAXPAUTHintSortInfo@@00@Z
+
+// FUNCTION: SHH360 0x83191c10 static ??__E__s_IContainmentRegionScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832df0b0 static ??__F__s_IContainmentRegionScriptDef@@YAXXZ

@@ -453,3 +453,13 @@ template void TArray<StdAudioCue*>::Erase(StdAudioCue**, StdAudioCue**);
 // FUNCTION: SHH360 0x82babb80 ??$Move@PAPAUStdAudioItem@StdAudio@@PAPAU12@@opt@@YAXPAPAUStdAudioItem@StdAudio@@00@Z
 // FUNCTION: SHH360 0x82babc48 ??$Move@PAPAUStdAudioCue@StdAudio@@PAPAU12@@opt@@YAXPAPAUStdAudioCue@StdAudio@@00@Z
 // FUNCTION: SHH360 0x82bac868 ??$Move@PAUStdAudioCurvePoint@StdAudio@@PAU12@@opt@@YAXPAUStdAudioCurvePoint@StdAudio@@00@Z
+
+// FUNCTION: SHH360 0x83198920 static ??__ESA_NAME_DEFAULT_CONTEXT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x83198960 static ??__ESA_NAME_LOADING_CONTEXT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x831989a0 static ??__ESA_NAME_INPUT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x831989e0 static ??__ESA_NAME_OUTPUT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x83198a20 static ??__EcsafStereoDownmixLeft@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x832e0b48 static ??__FSA_NAME_DEFAULT_CONTEXT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x832e0b58 static ??__FSA_NAME_LOADING_CONTEXT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x832e0b68 static ??__FSA_NAME_INPUT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x832e0b78 static ??__FSA_NAME_OUTPUT@StdAudio@@YAXXZ

@@ -607,3 +607,12 @@ void StdAudio::StdAudioReverbFree::Render8Channel(unsigned int& nActualInputSamp
 #endif
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x10c5a0d0 ??_GStdAudioReverbFree@StdAudio@@UAEPAXI@Z // FUNCTION: SHH360 0x82bd50c8
+
+// FUNCTION: SHH360 0x8319cbd8 static ??__ESA_NAME_DEFAULT_CONTEXT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x8319cc18 static ??__ESA_NAME_LOADING_CONTEXT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x8319cc58 static ??__ESA_NAME_INPUT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x8319cc98 static ??__ESA_NAME_OUTPUT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x832e1518 static ??__FSA_NAME_DEFAULT_CONTEXT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x832e1528 static ??__FSA_NAME_LOADING_CONTEXT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x832e1538 static ??__FSA_NAME_INPUT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x832e1548 static ??__FSA_NAME_OUTPUT@StdAudio@@YAXXZ

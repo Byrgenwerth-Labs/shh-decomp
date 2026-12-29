@@ -606,3 +606,13 @@ template void StdAudio::LittleEndianToLocal(unsigned long&); // FUNCTION: SHH 0x
 template void StdAudio::LittleEndianToLocal(unsigned short&); // FUNCTION: SHH 0x10c36ac0 ??$LittleEndianToLocal@G@StdAudio@@YAXAAG@Z // FUNCTION: SHH360 0x82bbc998
 template void StdAudio::LittleEndianToLocal(short&); // FUNCTION: SHH 0x10c36ad0 ??$LittleEndianToLocal@F@StdAudio@@YAXAAF@Z // FUNCTION: SHH360 0x82bbc9b0
 template void StdAudio::LittleEndianToLocal(float&); // FUNCTION: SHH 0x10c36ae0 ??$LittleEndianToLocal@M@StdAudio@@YAXAAM@Z // FUNCTION: SHH360 0x82bbc9c8
+
+// FUNCTION: SHH360 0x83199750 static ??__ESA_NAME_DEFAULT_CONTEXT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x83199790 static ??__ESA_NAME_LOADING_CONTEXT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x831997d0 static ??__ESA_NAME_INPUT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x83199810 static ??__ESA_NAME_OUTPUT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x83199850 static ??__EcsafStereoDownmixLeft@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x832e0d48 static ??__FSA_NAME_DEFAULT_CONTEXT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x832e0d58 static ??__FSA_NAME_LOADING_CONTEXT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x832e0d68 static ??__FSA_NAME_INPUT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x832e0d78 static ??__FSA_NAME_OUTPUT@StdAudio@@YAXXZ

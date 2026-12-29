@@ -1486,3 +1486,16 @@ template void TSList<TGameNetDebugAttachedClient*>::Clear();
 // FUNCTION: SHH360 0x8230eb30 ??$Destroy@PAU?$IInstancePtr@UIObject@@@@@opt@@YAXPAU?$IInstancePtr@UIObject@@@@0@Z
 // FUNCTION: SHH360 0x8230f2c0 ??_GTGameNetDebugAttachedClient@@QAAPAXI@Z
 // FUNCTION: SHH360 0x82310ce0 ??_GTGameNetDebugServer@@IAAPAXI@Z
+
+// FUNCTION: SHH360 0x8318d238 static ??__ESA_NAME_DEFAULT_CONTEXT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x8318d278 static ??__ESA_NAME_LOADING_CONTEXT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x8318d2b8 static ??__ESA_NAME_INPUT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x8318d2f8 static ??__ESA_NAME_OUTPUT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x8318d338 static ??__EcsafStereoDownmixLeft@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x832dde68 static ??__FSA_NAME_DEFAULT_CONTEXT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x832dde78 static ??__FSA_NAME_LOADING_CONTEXT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x832dde88 static ??__FSA_NAME_INPUT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x832dde98 static ??__FSA_NAME_OUTPUT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x832ddeb8 static ??__FdFloatTokens@?BK@??ProcessInternalCommand@TGameNetDebugServer@@IAA_NPAUTGameNetDebugAttachedClient@@ABUTString@@@Z@YAXXZ
+// FUNCTION: SHH360 0x832ddec8 static ??__FdFloatTokens@?9??ProcessInternalCommand@TGameNetDebugServer@@IAA_NPAUTGameNetDebugAttachedClient@@ABUTString@@@Z@YAXXZ
+// FUNCTION: SHH360 0x832dded8 static ??__FdTokens@?1??ProcessInternalCommand@TGameNetDebugServer@@IAA_NPAUTGameNetDebugAttachedClient@@ABUTString@@@Z@YAXXZ

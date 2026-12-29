@@ -277,3 +277,13 @@ const char* const* StdAudio::StdAudioStateVariableFilter::GetFilterTypeNames() /
 
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x10c5f8f0 ??_EStdAudioStateVariableFilter@StdAudio@@UAEPAXI@Z // FUNCTION: SHH360 0x82bd8d50
+
+// FUNCTION: SHH360 0x8319d5f8 static ??__ESA_NAME_DEFAULT_CONTEXT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x8319d638 static ??__ESA_NAME_LOADING_CONTEXT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x8319d678 static ??__ESA_NAME_INPUT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x8319d6b8 static ??__ESA_NAME_OUTPUT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x8319d6f8 static ??__EcsafStereoDownmixLeft@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x832e1698 static ??__FSA_NAME_DEFAULT_CONTEXT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x832e16a8 static ??__FSA_NAME_LOADING_CONTEXT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x832e16b8 static ??__FSA_NAME_INPUT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x832e16c8 static ??__FSA_NAME_OUTPUT@StdAudio@@YAXXZ

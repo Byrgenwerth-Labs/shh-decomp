@@ -50,7 +50,7 @@ TConsoleWindow::~TConsoleWindow() // FUNCTION: SHH 0x10f61530 // FUNCTION: SHH36
 	m_lpDisplay = 0;
 }
 
-void TConsoleWindow::SetClientExtent(const TVector2& vExtent) // FUNCTION: SHH 0x10f615d0 // STUB: SHH360 0x829ee298
+void TConsoleWindow::SetClientExtent(const TVector2& vExtent) // FUNCTION: SHH 0x10f615d0 // FUNCTION: SHH360 0x829ee298
 {
 
 
@@ -59,14 +59,14 @@ void TConsoleWindow::SetClientExtent(const TVector2& vExtent) // FUNCTION: SHH 0
 
 
 
-
-
-
 	TVector2 vTmp;
+#ifdef _XBOX
+	vTmp.x = vExtent.x + 2.0f + 40.0f;
+	vTmp.y = vExtent.y + 24.0f + 2.0f + 40.0f;
+#else
 	vTmp.x = vExtent.x + 2.0 + 40.0;
 	vTmp.y = vExtent.y + 24.0 + 2.0 + 40.0;
-
-
+#endif
 	TVector2 vTitle;
 	vTitle.x = 40.0f;
 

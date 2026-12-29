@@ -82,14 +82,14 @@ void TFileRequest::Initialize(unsigned char priority, int requestId, int referen
 
 
 
-
-TFileRequest& TFileRequest::operator=(const TFileRequest& src) // FUNCTION: SHH 0x100b9890 // STUB: SHH360 0x82c12470
+TFileRequest& TFileRequest::operator=(const TFileRequest& src) // FUNCTION: SHH 0x100b9890 // FUNCTION: SHH360 0x82c12470
 {
-
-
+#ifdef _XBOX
+	ASSERTMSG(StrLen(src.m_filename)<MAX_FILENAME_LENGTH, "Filename to TFileRequest::operator=() is too long!");
+#else
 
 	ASSERTMSG(StrLen(src.m_filename)<MAX_FILENAME_LENGTH, "Filename to TFileRequest::operator=() is too long!");
-
+#endif
 	m_pNext = 0;
 	m_pPrev = 0;
 	m_opAction = src.m_opAction;

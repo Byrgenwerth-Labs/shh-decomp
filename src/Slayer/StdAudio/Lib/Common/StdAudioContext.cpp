@@ -1312,3 +1312,13 @@ template THashNodeMulti<int>* THashNodeMulti<int>::GetNextWithKey(unsigned int);
 // FUNCTION: SHH360 0x82bb6338 ?Purge@?$THashMulti@H@@QAAXXZ
 // FUNCTION: SHH360 0x82bb65c8 ?Remove@?$THashMulti@PAUStdAudioItem@StdAudio@@@@QAAXIPAUStdAudioItem@StdAudio@@@Z
 // FUNCTION: SHH360 0x82bb6640 ?Remove@?$THashMulti@H@@QAAXIH@Z
+
+// FUNCTION: SHH360 0x83198d30 static ??__ESA_NAME_DEFAULT_CONTEXT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x83198d70 static ??__ESA_NAME_LOADING_CONTEXT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x83198db0 static ??__ESA_NAME_INPUT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x83198df0 static ??__ESA_NAME_OUTPUT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x83198e30 static ??__EcsafStereoDownmixLeft@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x832e0bc8 static ??__FSA_NAME_DEFAULT_CONTEXT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x832e0bd8 static ??__FSA_NAME_LOADING_CONTEXT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x832e0be8 static ??__FSA_NAME_INPUT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x832e0bf8 static ??__FSA_NAME_OUTPUT@StdAudio@@YAXXZ

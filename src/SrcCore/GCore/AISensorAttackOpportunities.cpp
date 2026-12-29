@@ -114,3 +114,5 @@ bool TAISensorAttackOpportunities::UpdateSensor() // FUNCTION: SHH 0x1068c2d0 //
 // Inline and compiler-generated functions emitted in this object.
 // FUNCTION: SHH360 0x82636588 ?GetUsageFlags@IAttackOpportunity@@QAAIXZ
 // FUNCTION: SHH360 0x826365e0 ??1TAISensorAttackOpportunities@@UAA@XZ
+
+// FUNCTION: SHH360 0x832df000 static ??__FdAttackOps@?1??UpdateSensor@TAISensorAttackOpportunities@@UAA_NXZ@YAXXZ

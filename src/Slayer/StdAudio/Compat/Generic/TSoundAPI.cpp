@@ -2033,3 +2033,14 @@ template void TXMLPropertyFormatter::Deserialize<StdAudio::StdAudioHierarchy>(ch
 // FUNCTION: SHH360 0x82bf5668 ??$Serialize@UStdAudioHierarchy@StdAudio@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAUStdAudioHierarchy@StdAudio@@AAUTArchive@@@Z
 // FUNCTION: SHH360 0x82bf5670 ??$Deserialize@UStdAudioHierarchy@StdAudio@@@TXMLPropertyTextStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUStdAudioHierarchy@StdAudio@@PBUTXMLPropNodeLink@@@Z
 // FUNCTION: SHH360 0x82bf17d0 ?Back@?$TArray@UStdAudioHierarchy@StdAudio@@@@QAAAAUStdAudioHierarchy@StdAudio@@XZ
+
+// FUNCTION: SHH360 0x8319f508 static ??__ESA_NAME_DEFAULT_CONTEXT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x8319f548 static ??__ESA_NAME_LOADING_CONTEXT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x8319f588 static ??__ESA_NAME_INPUT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x8319f5c8 static ??__ESA_NAME_OUTPUT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x8319f608 static ??__EcsafStereoDownmixLeft@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x832e1b38 static ??__FSA_NAME_DEFAULT_CONTEXT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x832e1b48 static ??__FSA_NAME_LOADING_CONTEXT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x832e1b58 static ??__FSA_NAME_INPUT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x832e1b68 static ??__FSA_NAME_OUTPUT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x832e1b78 static ??__FgTSoundAPI@?1??GetSingleton@TSoundAPI@@SAPAU1@XZ@YAXXZ

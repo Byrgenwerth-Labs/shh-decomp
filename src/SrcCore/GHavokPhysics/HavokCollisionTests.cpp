@@ -120,26 +120,27 @@ void physics::tests::ActivateCylinderCaster(float radius, float height, unsigned
 	}
 	ASSERT(cylinderCaster);
 	cylinderCaster->UpdateProps(props);
-
 	cylinderShape->setRadius(0.0f);
 	cylinderShape->setCylinderRadius(ToHavokUnits(radius));
 	cylinderShape->setVertex(0, hkVector4(0.0f, 0.0f, 0.0f, 0.0f));
 	cylinderShape->setVertex(1, hkVector4(0.0f, ToHavokUnits(height), 0.0f, 0.0f));
 }
 namespace physics { namespace tests {
-void FillInfo(TWorldTraceOutput& info, const hkpWorldRayCastOutput& result, const TVector& from, const TVector& to) // FUNCTION: SHH 0x10f7dc80 // STUB: SHH360 0x829b2a88
+void FillInfo(TWorldTraceOutput& info, const hkpWorldRayCastOutput& result, const TVector& from, const TVector& to) // FUNCTION: SHH 0x10f7dc80 // FUNCTION: SHH360 0x829b2a88
 {
 	info.m_details.t = result.m_hitFraction;
 	info.m_details.normal = TVector(result.m_normal(0), result.m_normal(1), result.m_normal(2));
+#ifdef _XBOX
+	info.m_details.contactPoint = from * float(1.0f - result.m_hitFraction) + to * result.m_hitFraction;
+#else
 	info.m_details.contactPoint = from * float(1.0 - result.m_hitFraction) + to * result.m_hitFraction;
+#endif
 	info.m_details.boundPoint = info.m_details.contactPoint;
 	info.m_details.detected = true;
-
 	info.m_hitObject = GetOwner(result.m_rootCollidable);
 	info.m_rep = GetRep(result.m_rootCollidable);
 	if (!info.m_rep)
 		info.m_pRidigBody = hkGetRigidBody(result.m_rootCollidable);
-
 	const TBaseProperty* pMat = GetSurfaceMaterial(result.m_rootCollidable, GetLastShapeKeyFromHierarchy(result.m_shapeKeys));
 	if (!pMat && info.m_hitObject)
 	{
@@ -160,18 +161,21 @@ void FillInfo(TWorldTraceOutput& info, const hkpWorldRayCastOutput& result, cons
 	}
 	info.m_details.m_surfaceMaterialId = reinterpret_cast<unsigned int>(pMat);
 }
-void FillInfo(TWorldTraceOutput& info, const hkpRootCdPoint& result, const TVector& from, const TVector& to) // FUNCTION: SHH 0x10f7df40 // STUB: SHH360 0x829b2c98
+void FillInfo(TWorldTraceOutput& info, const hkpRootCdPoint& result, const TVector& from, const TVector& to) // FUNCTION: SHH 0x10f7df40 // FUNCTION: SHH360 0x829b2c98
 {
 	info.m_details.t = result.m_contact.getDistance();
 	info.m_details.normal = CastVector(result.m_contact.getNormal());
 	info.m_details.contactPoint = ToSlayerVector(result.m_contact.getPosition());
+#ifdef _XBOX
+	info.m_details.boundPoint = from * float(1.0f - info.m_details.t) + to * info.m_details.t;
+#else
 	info.m_details.boundPoint = from * float(1.0 - info.m_details.t) + to * info.m_details.t;
+#endif
 	const hkpShape* shape = result.m_rootCollidableB->getShape();
 	info.m_details.detected = true;
 	TCollisionRep* rep = GetRep(result.m_rootCollidableB);
 	info.m_hitObject = GetOwner(result.m_rootCollidableB);
 	info.m_rep = GetRep(result.m_rootCollidableB);
-
 	const TBaseProperty* pMat = GetSurfaceMaterial(result.m_rootCollidableB, result.m_shapeKeyB);
 	if (!pMat && info.m_hitObject)
 	{
@@ -201,7 +205,6 @@ bool ClampToBroadPhase(hkpWorld* world, TVector& from, TVector& to) // FUNCTION:
 	TVector bpMin = ToSlayerVector(world->m_broadPhaseExtents[0]) * 0.996f;
 	TVector bpMax = ToSlayerVector(world->m_broadPhaseExtents[1]) * 0.996f;
 #endif
-
 	if ((from.x > bpMax.x && to.x > bpMax.x) ||
 		(from.y > bpMax.y && to.y > bpMax.y) ||
 		(from.z > bpMax.z && to.z > bpMax.z) ||
@@ -211,14 +214,12 @@ bool ClampToBroadPhase(hkpWorld* world, TVector& from, TVector& to) // FUNCTION:
 	{
 		return false;
 	}
-
 	TPlane planeMaxX(TVector(-1.0f, 0.0f, 0.0f), bpMax.x);
 	TPlane planeMaxY(TVector(0.0f, -1.0f, 0.0f), bpMax.y);
 	TPlane planeMaxZ(TVector(0.0f, 0.0f, 1.0f), bpMax.z);
 	TPlane planeMinX(TVector(1.0f, 0.0f, 0.0f), bpMin.x);
 	TPlane planeMinY(TVector(0.0f, 1.0f, 0.0f), bpMin.y);
 	TPlane planeMinZ(TVector(0.0f, 0.0f, -1.0f), bpMin.z);
-
 	TVector dir = to - from;
 	if (to.x > bpMax.x) planeMaxX.IntersectLine(to, dir, from);
 	if (to.y > bpMax.y) planeMaxY.IntersectLine(to, dir, from);
@@ -226,7 +227,6 @@ bool ClampToBroadPhase(hkpWorld* world, TVector& from, TVector& to) // FUNCTION:
 	if (to.x < bpMin.x) planeMinX.IntersectLine(to, dir, from);
 	if (to.y < bpMin.y) planeMinY.IntersectLine(to, dir, from);
 	if (to.z < bpMin.z) planeMinZ.IntersectLine(to, dir, from);
-
 	dir = from - to;
 	if (from.x > bpMax.x) planeMaxX.IntersectLine(from, dir, to);
 	if (from.y > bpMax.y) planeMaxY.IntersectLine(from, dir, to);

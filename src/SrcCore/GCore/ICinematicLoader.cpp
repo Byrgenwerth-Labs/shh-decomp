@@ -359,3 +359,6 @@ template IStreamedCinematicManager** TArray<IStreamedCinematicManager*>::Allocat
 // STUB: SHH360 0x826c2ce8 ?IsAssetDataValid@IStreamedCinematicManager@@QBA_NXZ
 // FUNCTION: SHH360 0x826c2d60 ??$UninitializedCopy@PAPAUIStreamedCinematicManager@@PAPAU1@@opt@@YAXPAPAUIStreamedCinematicManager@@00@Z
 // FUNCTION: SHH360 0x826c2d88 ??$Move@PAPAUIStreamedCinematicManager@@PAPAU1@@opt@@YAXPAPAUIStreamedCinematicManager@@00@Z
+
+// FUNCTION: SHH360 0x83192ef0 static ??__E__s_ICinematicLoaderScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832df460 static ??__F__s_ICinematicLoaderScriptDef@@YAXXZ

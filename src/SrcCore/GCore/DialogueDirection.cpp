@@ -229,7 +229,7 @@ void TDialogueLine::TickDialogueLine(int index, float startTime, float currentTi
 
 
 
-void TAnimationDirection::Activate(TString& tag, TDialogueEngine& engine, float duration) const // FUNCTION: SHH 0x1011ed30 // STUB: SHH360 0x82266028
+void TAnimationDirection::Activate(TString& tag, TDialogueEngine& engine, float duration) const // FUNCTION: SHH 0x1011ed30 // FUNCTION: SHH360 0x82266028
 {
 	float boneAnimDuration = 0.0f;
 
@@ -257,10 +257,8 @@ void TAnimationDirection::Activate(TString& tag, TDialogueEngine& engine, float 
 			g_feedbackEngine.Add(TFeedbackEngine::E_FB_ERROR, "  ", TString((char*)"Animation '%s' does not exist on character '%s' [%s]", *m_animName, pCharacter->m_instanceName.ToCharPtr(), *pCharacter->m_SpeakerTag));
 		}
 	}
-
 	if (duration == 0.0f)
 		duration = (boneAnimDuration != 0.0f) ? boneAnimDuration : 1.0f;
-
 	if (pCharacter)
 	{
 		if (!pCharacter->GetFA().ShouldHeadTrackDuringGestures())
@@ -269,11 +267,14 @@ void TAnimationDirection::Activate(TString& tag, TDialogueEngine& engine, float 
 			TTC_DialogDirectorControl* pDDC = rtti_cast<TTC_DialogDirectorControl>(pTCB);
 			if (pDDC)
 			{
+#ifdef _XBOX
+				float fBlocktime = (duration > 2.0) ? (duration - 2.0f) : duration;
+#else
 				float fBlocktime = (duration > 2.0) ? (duration - 2.0) : duration;
+#endif
 				pDDC->DisableForExpressiveHeadMovement(true, fBlocktime);
 			}
 		}
-
 		for (int i = 0; i < 4; ++i)
 		{
 			const TMorphDirection& MD = m_morphs[i];
@@ -287,7 +288,6 @@ void TAnimationDirection::Activate(TString& tag, TDialogueEngine& engine, float 
 			pCharacter->GetFA().SetExpression(*engine.Expressions[m_expression - 1].Name, duration, tweenTime);
 	}
 }
-
 
 
 

@@ -285,7 +285,7 @@ TCollisionBound::TCollisionBound() // FUNCTION: SHH 0x1021e2f0 // FUNCTION: SHH3
 	m_pOwner = 0;
 	m_nMyClass = PHYSICS_CLASS_NONE;
 	m_handle = 0;
-}void TCollisionBound::Init(IObject* owner, PHYSICS_CLASS myClass, const TVector& offset) // FUNCTION: SHH 0x1021e370 // STUB: SHH360 0x8231fdb0
+}void TCollisionBound::Init(IObject* owner, PHYSICS_CLASS myClass, const TVector& offset) // FUNCTION: SHH 0x1021e370 // FUNCTION: SHH360 0x8231fdb0
 {
 	physics::InitPhysics(owner);
 	physics::TPhantomProps PhantomProps(myClass);
@@ -299,16 +299,16 @@ TCollisionBound::TCollisionBound() // FUNCTION: SHH 0x1021e2f0 // FUNCTION: SHH3
 		m_handle = physics::collision::CreatePhantom(owner, PhantomProps, physics::CreateShape(physics::TSphereProps(m_radius)));
 		break;
 	case TCollisionBound::CB_BOX:
+#ifdef _XBOX
+		m_handle = physics::collision::CreatePhantom(owner, PhantomProps, physics::CreateShape(physics::TBoxProps(TVector(m_length * 0.5f, m_width * 0.5f, m_height * 0.5f))));
+#else
 		m_handle = physics::collision::CreatePhantom(owner, PhantomProps, physics::CreateShape(physics::TBoxProps(TVector(m_length * 0.5, m_width * 0.5, m_height * 0.5))));
+#endif
 		break;
 	}
 	m_pOwner = owner;
 	m_nMyClass = myClass;
 }
-
-
-
-
 
 
 

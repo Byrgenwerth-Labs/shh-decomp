@@ -737,3 +737,17 @@ template void TMap<TAI*, TAIDebugMsg*>::ClearAt(TAI* const&);
 // FUNCTION: SHH360 0x82621c78 ??_G?$TMap@PAUTAI@@PAUTAIDebugMsg@@@@QAAPAXI@Z
 // FUNCTION: SHH360 0x82622048 ?Add@?$TMap@PAXPAUTAIObjectBase@@@@QAAXABQAXABQAUTAIObjectBase@@@Z
 // FUNCTION: SHH360 0x826221c8 ?Add@?$TMap@PAUTAI@@PAUTAIDebugMsg@@@@QAAXABQAUTAI@@ABQAUTAIDebugMsg@@@Z
+
+// FUNCTION: SHH360 0x831915a0 static ??__E?m_dDebugRenderObjects@TAIDebugMgr@@1U?$TMap@PAXPAUTAIObjectBase@@@@A@@YAXXZ
+// FUNCTION: SHH360 0x83191640 static ??__E?m_dDebugTextObjects@TAIDebugMgr@@1U?$TMap@PAXPAUTAIObjectBase@@@@A@@YAXXZ
+// FUNCTION: SHH360 0x831916e0 static ??__E?m_dPathCounts@TAIDebugMgr@@2U?$TMap@PAUTAI@@I@@A@@YAXXZ
+// FUNCTION: SHH360 0x83191780 static ??__E?m_dCloseNodeCounts@TAIDebugMgr@@2U?$TMap@PAUTAI@@I@@A@@YAXXZ
+// FUNCTION: SHH360 0x83191820 static ??__E?m_dPlanCounts@TAIDebugMgr@@2U?$TMap@PAUTAI@@I@@A@@YAXXZ
+// FUNCTION: SHH360 0x831918c0 static ??__E?m_dWalkableCounts@TAIDebugMgr@@2U?$TMap@PAUTAI@@I@@A@@YAXXZ
+// FUNCTION: SHH360 0x832ded90 static ??__F?m_dDebugTextObjects@TAIDebugMgr@@1U?$TMap@PAXPAUTAIObjectBase@@@@A@@YAXXZ
+// FUNCTION: SHH360 0x832dedd0 static ??__F?m_dCloseNodeCounts@TAIDebugMgr@@2U?$TMap@PAUTAI@@I@@A@@YAXXZ
+// FUNCTION: SHH360 0x832dee10 static ??__F?m_dPlanCounts@TAIDebugMgr@@2U?$TMap@PAUTAI@@I@@A@@YAXXZ
+// FUNCTION: SHH360 0x832dee50 static ??__F?m_dWalkableCounts@TAIDebugMgr@@2U?$TMap@PAUTAI@@I@@A@@YAXXZ
+// FUNCTION: SHH360 0x832dee90 static ??__F?m_dDebugRenderObjects@TAIDebugMgr@@1U?$TMap@PAXPAUTAIObjectBase@@@@A@@YAXXZ
+// FUNCTION: SHH360 0x832deed0 static ??__F?m_dPathCounts@TAIDebugMgr@@2U?$TMap@PAUTAI@@I@@A@@YAXXZ
+// FUNCTION: SHH360 0x832def10 static ??__FdHints@?4??Update@TAIDebugMgr@@SAXXZ@YAXXZ

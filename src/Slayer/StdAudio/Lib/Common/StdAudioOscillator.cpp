@@ -193,3 +193,13 @@ void StdAudio::StdAudioOscillator::XML_Serialize(TXMLPropertyFormatter& f) // FU
 
 // Xbox 360 inline and compiler-generated functions.
 // FUNCTION: SHH360 0x82bca1a0 ?Get@?$StdAudioKnobBase@M@StdAudio@@QAAMXZ
+
+// FUNCTION: SHH360 0x8319b438 static ??__ESA_NAME_DEFAULT_CONTEXT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x8319b478 static ??__ESA_NAME_LOADING_CONTEXT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x8319b4b8 static ??__ESA_NAME_INPUT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x8319b4f8 static ??__ESA_NAME_OUTPUT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x8319b538 static ??__EcsafStereoDownmixLeft@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x832e1198 static ??__FSA_NAME_DEFAULT_CONTEXT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x832e11a8 static ??__FSA_NAME_LOADING_CONTEXT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x832e11b8 static ??__FSA_NAME_INPUT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x832e11c8 static ??__FSA_NAME_OUTPUT@StdAudio@@YAXXZ

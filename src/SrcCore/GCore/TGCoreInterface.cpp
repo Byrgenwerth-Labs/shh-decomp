@@ -279,7 +279,7 @@ const char* TGCoreInterface::ConvertRankToString(int) // FUNCTION: SHH 0x1088410
 	return 0;
 }
 
-void TGCoreInterface::PrecacheCharacters() // FUNCTION: SHH 0x10884110 // STUB: SHH360 0x8279fe28
+void TGCoreInterface::PrecacheCharacters() // FUNCTION: SHH 0x10884110 // FUNCTION: SHH360 0x8279fe28
 {
 	if (bCachedCharacters)
 		return;
@@ -291,9 +291,9 @@ void TGCoreInterface::PrecacheCharacters() // FUNCTION: SHH 0x10884110 // STUB: 
 		TScriptDef* pDef = TInstanceManager::FindScriptDef(*dNames[i]);
 		ICharacter* pCharacter = rtti_cast<ICharacter>(pDef->CreateInstance());
 
-
-
-
+#ifdef _XBOX
+		ASSERTMSG(pCharacter, "Internal Error - Tell Nathan - Default instance could not be casted to a character.");
+#else
 
 
 
@@ -304,6 +304,7 @@ void TGCoreInterface::PrecacheCharacters() // FUNCTION: SHH 0x10884110 // STUB: 
 
 
 		ASSERTMSG(pCharacter, "Internal Error - Tell Nathan - Default instance could not be casted to a character.");
+#endif
 		if (pCharacter->pBaseInformation)
 		{
 			TScriptBindInstanceCounter* pCounter = TScriptBindSystem::GetSingleton()->GetInstanceCounter();
@@ -428,22 +429,22 @@ TAIConditionMgr* TGCoreInterface::AI_AllocateConditionManager() // FUNCTION: SHH
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-TAIStateBase* TGCoreInterface::AI_AllocateState(int eState, TIDString stateName) // FUNCTION: SHH 0x10886a30 // STUB: SHH360 0x82798d00
+TAIStateBase* TGCoreInterface::AI_AllocateState(int eState, TIDString stateName) // FUNCTION: SHH 0x10886a30 // FUNCTION: SHH360 0x82798d00
 {
+#ifdef _XBOX
 	ASSERTMSG(m_dStateCache.Length() == AI_GetNumberOfStates(), "State cache size is incorrect. Tell Graeme.");
+#else
+
+
+
+
+
+
+
+
+
+	ASSERTMSG(m_dStateCache.Length() == AI_GetNumberOfStates(), "State cache size is incorrect. Tell Graeme.");
+#endif
 	for (int i = 0; i < m_dStateCache[eState].Length(); i++)
 	{
 		if (m_dStateCache[eState][i]->m_sStateName == stateName)
@@ -456,7 +457,6 @@ TAIStateBase* TGCoreInterface::AI_AllocateState(int eState, TIDString stateName)
 	}
 	return 0;
 }
-
 
 #define PREALLOCATE_STATE(id, cls, name) { ASSERTMSG(id < AI_GetNumberOfStates(), "State out of range!"); TAIStateBase* pState = new cls; pState->m_eStateType = id; pState->m_sStateName = TIDStringLiteral(name); m_dStateCache.At(id).Add(pState); }
 

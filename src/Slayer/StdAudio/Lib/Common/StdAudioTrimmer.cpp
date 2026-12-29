@@ -226,3 +226,13 @@ long StdAudio::StdAudioTrimmer::GetProperties(char* pProperties, bool bSwapEndia
 
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x10c645f0 ??_EStdAudioTrimmer@StdAudio@@UAEPAXI@Z // FUNCTION: SHH360 0x82bdb870
+
+// FUNCTION: SHH360 0x8319dee0 static ??__ESA_NAME_DEFAULT_CONTEXT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x8319df20 static ??__ESA_NAME_LOADING_CONTEXT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x8319df60 static ??__ESA_NAME_INPUT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x8319dfa0 static ??__ESA_NAME_OUTPUT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x8319dfe0 static ??__EcsafStereoDownmixLeft@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x832e17e8 static ??__FSA_NAME_DEFAULT_CONTEXT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x832e17f8 static ??__FSA_NAME_LOADING_CONTEXT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x832e1808 static ??__FSA_NAME_INPUT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x832e1818 static ??__FSA_NAME_OUTPUT@StdAudio@@YAXXZ

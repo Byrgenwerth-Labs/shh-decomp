@@ -361,3 +361,13 @@ StdAudio::SA_ERROR StdAudio::StdAudioPositionerBase::SetLowFrequencyEffectChanne
 
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x10c52870 ??_EStdAudioPositionerBase@StdAudio@@UAEPAXI@Z // FUNCTION: SHH360 0x82bd0260
+
+// FUNCTION: SHH360 0x8319c368 static ??__ESA_NAME_DEFAULT_CONTEXT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x8319c3a8 static ??__ESA_NAME_LOADING_CONTEXT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x8319c3e8 static ??__ESA_NAME_INPUT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x8319c428 static ??__ESA_NAME_OUTPUT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x8319c468 static ??__EcsafStereoDownmixLeft@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x832e13d8 static ??__FSA_NAME_DEFAULT_CONTEXT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x832e13e8 static ??__FSA_NAME_LOADING_CONTEXT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x832e13f8 static ??__FSA_NAME_INPUT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x832e1408 static ??__FSA_NAME_OUTPUT@StdAudio@@YAXXZ

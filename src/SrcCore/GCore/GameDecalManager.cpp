@@ -1302,3 +1302,6 @@ template TRndMaterial* TResource<TRndMaterial>::operator->();
 // FUNCTION: SHH360 0x822d8710 ??$UninitializedCopyOpt@PAUTDecal@@PAU1@@detail@opt@@YAXPAUTDecal@@00U?$IsPODTag@$0A@@01@@Z
 // FUNCTION: SHH360 0x822d8760 ??$MoveOpt@PAUTDecal@@PAU1@@detail@opt@@YAXPAUTDecal@@00U?$IsPODTag@$0A@@01@@Z
 // FUNCTION: SHH360 0x822d94d8 ?Reserve@?$TArray@UTDecal@@@@QAAXH@Z
+
+// FUNCTION: SHH360 0x8318d190 static ??__E__s_IGameDecalManagerScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832ddd78 static ??__F__s_IGameDecalManagerScriptDef@@YAXXZ

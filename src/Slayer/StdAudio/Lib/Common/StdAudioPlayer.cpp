@@ -880,3 +880,13 @@ long StdAudioPlayer::GetProperties(char* pProperties, bool bSwapEndian) const //
 // FUNCTION: SHH360 0x82bcde90 ??$LockTurn@UStdAudioSource@StdAudio@@@StdAudioItem@StdAudio@@QAAPAUStdAudioSource@1@H@Z
 // FUNCTION: SHH360 0x82bcded8 ??$LockTurn@UStdAudioDecoder@StdAudio@@@StdAudioItem@StdAudio@@QAAPAUStdAudioDecoder@1@H@Z
 // FUNCTION: SHH360 0x82bcdf20 ??$LockTurn@UStdAudioSample@StdAudio@@@StdAudioItem@StdAudio@@QAAPAUStdAudioSample@1@H@Z
+
+// FUNCTION: SHH360 0x8319be58 static ??__ESA_NAME_DEFAULT_CONTEXT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x8319be98 static ??__ESA_NAME_LOADING_CONTEXT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x8319bed8 static ??__ESA_NAME_INPUT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x8319bf18 static ??__ESA_NAME_OUTPUT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x8319bf58 static ??__EcsafStereoDownmixLeft@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x832e1318 static ??__FSA_NAME_DEFAULT_CONTEXT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x832e1328 static ??__FSA_NAME_LOADING_CONTEXT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x832e1338 static ??__FSA_NAME_INPUT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x832e1348 static ??__FSA_NAME_OUTPUT@StdAudio@@YAXXZ

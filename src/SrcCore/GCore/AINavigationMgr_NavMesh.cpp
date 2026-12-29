@@ -704,7 +704,7 @@ bool TAINavigationMgr_NavMesh::StringPull_IntersectSegments(TLineSegment& E, TLi
 
 
 
-bool TAINavigationMgr_NavMesh::OptimizeCurrentPath() // FUNCTION: SHH 0x106a2270 // STUB: SHH360 0x826443b8
+bool TAINavigationMgr_NavMesh::OptimizeCurrentPath() // FUNCTION: SHH 0x106a2270 // FUNCTION: SHH360 0x826443b8
 {
 
 
@@ -725,11 +725,11 @@ bool TAINavigationMgr_NavMesh::OptimizeCurrentPath() // FUNCTION: SHH 0x106a2270
 	fVerticalDisregardDistSq *= fVerticalDisregardDistSq;
 
 	const TVector& vAtPos = m_pAI->GetPosition();
-
+#ifdef _XBOX
+	float fEdgeOffset = m_pAI->m_pCharacter->GetPrimaryBoundRadius() * 1.5f;
+#else
 	float fEdgeOffset = m_pAI->m_pCharacter->GetPrimaryBoundRadius() * 1.5;
-
-
-
+#endif
 	static TArray<unsigned int> dPathNodeIndices;
 	dPathNodeIndices.Reserve(3);
 

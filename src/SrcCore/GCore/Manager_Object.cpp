@@ -1934,7 +1934,7 @@ void TManager_Object::FixupInstancePointers() // FUNCTION: SHH 0x10244900 // FUN
 
 
 
-void TManager_Object::RenderWatches(unsigned int mode) // FUNCTION: SHH 0x10244f30 // STUB: SHH360 0x8233ea58
+void TManager_Object::RenderWatches(unsigned int mode) // FUNCTION: SHH 0x10244f30 // FUNCTION: SHH360 0x8233ea58
 {
 	TArray<IObject*>& dObjects = QueryGroup(0x80);
 	TArray<TWatchText> dText;
@@ -1960,7 +1960,11 @@ void TManager_Object::RenderWatches(unsigned int mode) // FUNCTION: SHH 0x10244f
 				int y = (int)pos.y - (dText.Length() * 20) / 2;
 				float w, h;
 				TRndDeviceManager::GetCanvasResolution(w, h, 0);
+#ifdef _XBOX
+				float scale = (float)(18.0f / TRndFont::GetHeight(0, 1.0f));
+#else
 				float scale = (float)(18.0 / TRndFont::GetHeight(0, 1.0f));
+#endif
 				for (int j = 0; j < dText.Length() && y < h; j++)
 				{
 					int halfW = (int)TRndFont::GetASCIIStringWidth(0, *dText[j].string, scale) >> 1;
@@ -1971,10 +1975,6 @@ void TManager_Object::RenderWatches(unsigned int mode) // FUNCTION: SHH 0x10244f
 		}
 	}
 }
-
-
-
-
 
 
 

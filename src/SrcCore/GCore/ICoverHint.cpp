@@ -634,7 +634,7 @@ bool ICoverHint::GetUsageParams(TAI* pAI, const THintUsageRequest& request, THin
 	return true;
 }
 
-void ICoverHint::CalculateCoverFlags() // FUNCTION: SHH 0x106c2820 // STUB: SHH360 0x82658368
+void ICoverHint::CalculateCoverFlags() // FUNCTION: SHH 0x106c2820 // FUNCTION: SHH360 0x82658368
 {
 	m_coverFlags = COVERFLAG_INVALID;
 	TCollision col;
@@ -646,24 +646,24 @@ void ICoverHint::CalculateCoverFlags() // FUNCTION: SHH 0x106c2820 // STUB: SHH3
 	float radius = 30.0f;
 	if (pPlayer)
 		radius = pPlayer->GetPrimaryBoundRadius();
+#ifdef _XBOX
+	float sideOffset = static_cast<float>(radius * 2.5f);
+#else
 	float sideOffset = static_cast<float>(radius * 2.5);
+#endif
 	TVector leftPos = basePos + right * -sideOffset;
 	TVector rightPos = basePos + right * sideOffset;
 	TVector overPos = basePos;
 	overPos.y += 40.0f;
-
 	if (!TGO::TestCollision_LineTrace(col, basePos, basePos + forward, 2.0f, 0xc, &pHit, 0))
 	{
 		m_coverFlags = COVERFLAG_NoWallhug | COVERFLAG_Over;
 		return;
 	}
-
 	if (!TGO::TestCollision_LineTrace(col, leftPos, leftPos + forward, 2.0f, 0xc, &pHit, 0))
 		m_coverFlags |= COVERFLAG_Left;
-
 	if (!TGO::TestCollision_LineTrace(col, rightPos, rightPos + forward, 2.0f, 0xc, &pHit, 0))
 		m_coverFlags |= COVERFLAG_Right;
-
 	if (!TGO::TestCollision_LineTrace(col, overPos, overPos + forward, 2.0f, 0xc, &pHit, 0))
 		m_coverFlags |= COVERFLAG_Over;
 
@@ -720,19 +720,19 @@ void ICoverHint::RenderDebug() // FUNCTION: SHH 0x106c2e30 // STUB: SHH360 0x826
 	TRnd3DPrim::Box(&world, box, TRGBA(0.4f, 0.5f, 0.5f, 1.0f), false, false, -1);
 }
 
-void ICoverHint::GetRenderBox(TBoundBox& box) // FUNCTION: SHH 0x106c3320 // The aligned vector temporaries await matching. // STUB: SHH360 0x82658868
+void ICoverHint::GetRenderBox(TBoundBox& box) // FUNCTION: SHH 0x106c3320 // The aligned vector temporaries await matching. // FUNCTION: SHH360 0x82658868
 {
 	float fHeight = (m_coverFlags & COVERFLAG_Standing) ? 80.0f : 32.0f;
-
-
+#ifdef _XBOX
+	TVector vMin(static_cast<float>(-m_fWidth * 0.5f), 0.0f, 24.0f);
+	TVector vMax(static_cast<float>(m_fWidth * 0.5f), fHeight, 28.0f);
+#else
 	TVector vMin(static_cast<float>(-m_fWidth * 0.5), 0.0f, 24.0f);
 	TVector vMax(static_cast<float>(m_fWidth * 0.5), fHeight, 28.0f);
+#endif
 	box.AddPoint(vMin);
 	box.AddPoint(vMax);
 }
-
-
-
 
 
 
@@ -796,3 +796,6 @@ const char* ICoverHint::SlayEd_QueryDrawSpriteID() // FUNCTION: SHH 0x106c3730 /
 // FUNCTION: SHH360 0x82657b88 ?GetOffset@IAIHint@@QBAMXZ
 // FUNCTION: SHH360 0x82657b90 ??1?$TScriptDefTemplate@UICoverHint@@@@UAA@XZ
 // FUNCTION: SHH360 0x82658030 ??0?$TScriptDefTemplate@UICoverHint@@@@QAA@PBD0IH@Z
+
+// FUNCTION: SHH360 0x83191c80 static ??__E__s_ICoverHintScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832df0c0 static ??__F__s_ICoverHintScriptDef@@YAXXZ

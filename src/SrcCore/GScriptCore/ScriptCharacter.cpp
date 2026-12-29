@@ -370,7 +370,6 @@ bool scripting::TScriptCharacter::LoadAnimations() // FUNCTION: SHH 0x11199970 /
 		if (pSequence->GetStyleData() && pSequence->GetStyleData()->GetMainAnimHandle().IsPtrValid())
 			continue;
 
-
 		pSequence->SetupStyle();
 		if (pSequence->GetStyleData()->GetMainAnimHandle().IsPtrValid())
 		{
@@ -381,7 +380,6 @@ bool scripting::TScriptCharacter::LoadAnimations() // FUNCTION: SHH 0x11199970 /
 			pSequence->Validate();
 		}
 	}
-
 
 	TStyle::ReportMissingAnims();
 
@@ -433,8 +431,7 @@ bool scripting::TScriptCharacter::LoadAnimations() // FUNCTION: SHH 0x11199970 /
 	return true;
 }
 
-
-void scripting::TScriptCharacter::FindDefaultSequence() // FUNCTION: SHH 0x1119a5c0 // STUB: SHH360 0x827f63c8
+void scripting::TScriptCharacter::FindDefaultSequence() // FUNCTION: SHH 0x1119a5c0 // FUNCTION: SHH360 0x827f63c8
 {
 	m_defaultSequence = FindSequence("idle");
 	if (!m_defaultSequence)
@@ -456,13 +453,16 @@ void scripting::TScriptCharacter::FindDefaultSequence() // FUNCTION: SHH 0x1119a
 				break;
 		}
 	}
+#ifdef _XBOX
+	ASSERTMSG(m_defaultSequence, TString("No valid default sequence could be found."));
+#else
 
 	ASSERTMSG(m_defaultSequence, TString("No valid default sequence could be found."));
+#endif
 }
 int scripting::TScriptCharacter::DefineCollisionCapsule(const char* name, unsigned int zone) { // FUNCTION: SHH 0x1119a7d0 // FUNCTION: SHH360 0x827f8178
 	return m_collision.Add(TCollisionDef(TIDStringLiteral(name), zone));
 }
-
 
 const scripting::TCollisionDef* scripting::TScriptCharacter::FindCollisionDef(const TIDString& name) const // FUNCTION: SHH 0x1119a880 // FUNCTION: SHH360 0x827f23b8
 {
@@ -482,16 +482,17 @@ const scripting::TCollisionDef* scripting::TScriptCharacter::FindCollisionDef(co
 
 
 
-int scripting::TScriptCharacter::DefineStickyCapsule(const char* name, float radius, float offset_x, float offset_y, float offset_z, float minTimeToLock, float maxTimeToLock, float minLockDist, float maxLockDist, bool precisionOnly) // FUNCTION: SHH 0x1119a900 // STUB: SHH360 0x827fa2c0
+int scripting::TScriptCharacter::DefineStickyCapsule(const char* name, float radius, float offset_x, float offset_y, float offset_z, float minTimeToLock, float maxTimeToLock, float minLockDist, float maxLockDist, bool precisionOnly) // FUNCTION: SHH 0x1119a900 // FUNCTION: SHH360 0x827fa2c0
 {
 	TStickyCapsule stickyToAdd;
 	if (!FindCollisionDef(TIDStringLiteral(name)))
 	{
-
-
-
+#ifdef _XBOX
+		ASSERT(FALSE);
+#else
 
 		ASSERT(FALSE);
+#endif
 	}
 	stickyToAdd.m_name = TIDStringLiteral(name);
 	stickyToAdd.radius = radius;
@@ -500,7 +501,6 @@ int scripting::TScriptCharacter::DefineStickyCapsule(const char* name, float rad
 	stickyToAdd.minDist = minLockDist; stickyToAdd.maxDist = maxLockDist; stickyToAdd.precisionOnly = precisionOnly;
 	return m_stickyCaps.Add(stickyToAdd);
 }
-
 
 const scripting::TStickyCapsule* scripting::TScriptCharacter::FindStickyCapDef(const TIDString& name) const // FUNCTION: SHH 0x1119ab10 // FUNCTION: SHH360 0x827f2508
 {
@@ -517,20 +517,20 @@ scripting::TStickyCapsule* scripting::TScriptCharacter::GetStickyCapDef(const TI
 			return &m_stickyCaps.At(i);
 	return 0;
 }
-void scripting::TScriptCharacter::DefineStickyHierarchy(const char* name, unsigned int direction, int targetIndex) // FUNCTION: SHH 0x1119ac10 // STUB: SHH360 0x827f81f8
+void scripting::TScriptCharacter::DefineStickyHierarchy(const char* name, unsigned int direction, int targetIndex) // FUNCTION: SHH 0x1119ac10 // FUNCTION: SHH360 0x827f81f8
 {
 
 	TStickyCapsule* pCapDef = GetStickyCapDef(TIDStringLiteral(name));
 
 	if (!pCapDef)
 	{
-
-
-
+#ifdef _XBOX
+		ASSERT(FALSE);
+#else
 
 		ASSERT(FALSE);
+#endif
 	}
-
 	TStickyCapHierDef hierDef;
 	hierDef.capIndex = targetIndex; hierDef.direction = direction;
 	pCapDef->m_capHierarchy.Add(hierDef);
@@ -916,16 +916,16 @@ short scripting::TScriptCharacter::GetOverriddenSeqIndex(scripting::TSequence* s
 
 
 
-
 	return mySeq->GetSeqIndex();
 }
-short scripting::TScriptCharacter::GetDefaultSeqIndex(scripting::TSequence* seqPtr) const // FUNCTION: SHH 0x1119bfa0 // STUB: SHH360 0x827f2a58
+short scripting::TScriptCharacter::GetDefaultSeqIndex(scripting::TSequence* seqPtr) const // FUNCTION: SHH 0x1119bfa0 // FUNCTION: SHH360 0x827f2a58
 {
-
-
+#ifdef _XBOX
+	TScopeTimer scopeTimer(__FILE__, __LINE__, "GetDefaultSeqIndex");
+#else
 
 	TScopeTimer scopeTimer(__FILE__, __LINE__, "GetDefaultSeqIndex");
-
+#endif
 
 
 	if (!seqPtr)
@@ -1031,16 +1031,16 @@ TResource<HavokAnimationAPI::THavokAnimData> scripting::TScriptCharacter::FindAn
 
 	return TResource<HavokAnimationAPI::THavokAnimData>();
 }
-
-void scripting::TScriptCharacter::NameAIState(EAIState eState, TIDString name) // FUNCTION: SHH 0x1119c5a0 // STUB: SHH360 0x827f05b8
+void scripting::TScriptCharacter::NameAIState(EAIState eState, TIDString name) // FUNCTION: SHH 0x1119c5a0 // FUNCTION: SHH360 0x827f05b8
 {
-
-
+#ifdef _XBOX
+	ASSERT(m_owner && m_owner->GetAI());
+#else
 
 	ASSERT(m_owner && m_owner->GetAI());
+#endif
 	m_owner->GetAI()->NameState(eState, name);
 }
-
 
 
 

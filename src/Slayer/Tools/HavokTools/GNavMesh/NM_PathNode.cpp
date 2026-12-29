@@ -260,3 +260,6 @@ template TNMArea& TArray<TNMArea>::At(int);
 // FUNCTION: SHH360 0x829d3cb0 ??$UninitializedCopyOpt@PAUTNM_PathNode@@PAU1@@detail@opt@@YAXPAUTNM_PathNode@@00U?$IsPODTag@$0A@@01@@Z
 // FUNCTION: SHH360 0x829d3d60 ??$MoveOpt@PAUTNM_PathNode@@PAU1@@detail@opt@@YAXPAUTNM_PathNode@@00U?$IsPODTag@$0A@@01@@Z
 // FUNCTION: SHH360 0x829d41d8 ?Reserve@?$TArray@UTNM_PathNode@@@@QAAXH@Z
+
+// FUNCTION: SHH360 0x83195708 static ??__E?s_dNodeList@TNMPathNodeManager@@1U?$TArray@UTNM_PathNode@@@@A@@YAXXZ
+// FUNCTION: SHH360 0x832e0168 static ??__F?s_dNodeList@TNMPathNodeManager@@1U?$TArray@UTNM_PathNode@@@@A@@YAXXZ

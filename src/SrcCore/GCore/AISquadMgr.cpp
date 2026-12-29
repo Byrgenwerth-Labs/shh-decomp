@@ -178,18 +178,18 @@ TAISquad* TAISquadMgr::FindSquad(unsigned int squadID) // FUNCTION: SHH 0x106e3d
 
 
 
-
-
-
-
-void TAISquadMgr::GenerateSquads() // FUNCTION: SHH 0x106e3e10 // STUB: SHH360 0x826703e0
+void TAISquadMgr::GenerateSquads() // FUNCTION: SHH 0x106e3e10 // FUNCTION: SHH360 0x826703e0
 {
 	float fSquadBoundWidth = TAIDatabaseMgr::GetInstance()->GetConstantsRecord()->fSquadBoundWidth;
 	float fSquadBoundHeight = TAIDatabaseMgr::GetInstance()->GetConstantsRecord()->fSquadBoundHeight;
-
 	TBoundBox aiSquadBound(
+#ifdef _XBOX
+		TVector(-fSquadBoundWidth * 0.5f, 0.0f, -fSquadBoundWidth * 0.5f),
+		TVector(fSquadBoundWidth * 0.5f, fSquadBoundHeight, fSquadBoundWidth * 0.5f)
+#else
 		TVector(-fSquadBoundWidth * 0.5, 0.0f, -fSquadBoundWidth * 0.5),
 		TVector(fSquadBoundWidth * 0.5, fSquadBoundHeight, fSquadBoundWidth * 0.5)
+#endif
 	);
 
 	TArray<IObject*> dCharacters;

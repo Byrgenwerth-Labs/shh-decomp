@@ -33,7 +33,7 @@ void TPoseSelector::SetPoseCounts_Perimiter(int nTop, int nRight, int nBottom, i
 	m_dPosesCounts[3] = nLeft;
 }
 
-void TPoseSelector::GetPoseSelector(TPoseResults& result, TPoseWeights& weights) // FUNCTION: SHH 0x10fd3010 // STUB: SHH360 0x82255dd8
+void TPoseSelector::GetPoseSelector(TPoseResults& result, TPoseWeights& weights) // FUNCTION: SHH 0x10fd3010 // FUNCTION: SHH360 0x82255dd8
 {
 	result.fFrame = 0.0f;
 	result.fWeight = 0.0f;
@@ -49,38 +49,38 @@ void TPoseSelector::GetPoseSelector(TPoseResults& result, TPoseWeights& weights)
 	{
 		if (weights.yWeight >= xMag)
 		{
+#ifdef _XBOX
+			result.fFrame = ((float)(m_dPosesCounts[0] - 1) * 0.5f) * ((weights.xWeight / yMag) + 1.0f);
 
-
+			result.fFrame += 1.0f;
+#else
 			result.fFrame = ((float)(m_dPosesCounts[0] - 1) * 0.5) * ((weights.xWeight / yMag) + 1.0);
 
 			result.fFrame += 1.0;
-
-
-
+#endif
 			result.fWeight = sqrtf(xMag * xMag + yMag * yMag);
 		}
 		else if (weights.xWeight >= yMag)
 		{
 
 
-
-
-
-
-
+#ifdef _XBOX
+			result.fFrame = ((float)(m_dPosesCounts[1] - 1) * 0.5f) * (2.0f - ((weights.yWeight / xMag) + 1.0f));
+#else
 			result.fFrame = ((float)(m_dPosesCounts[1] - 1) * 0.5) * (2.0 - ((weights.yWeight / xMag) + 1.0));
+#endif
 
 			result.fFrame += (float)m_dPosesCounts[0];
-
-
 
 			result.fWeight = sqrtf(xMag * xMag + yMag * yMag);
 		}
 		else if (weights.yWeight <= -xMag)
 		{
-
-
+#ifdef _XBOX
+			result.fFrame = ((float)(m_dPosesCounts[2] - 1) * 0.5f) * (2.0f - ((weights.xWeight / yMag) + 1.0f));
+#else
 			result.fFrame = ((float)(m_dPosesCounts[2] - 1) * 0.5) * (2.0 - ((weights.xWeight / yMag) + 1.0));
+#endif
 
 			result.fFrame += (float)(m_dPosesCounts[0] + m_dPosesCounts[1] - 1);
 			result.fWeight = sqrtf(xMag * xMag + yMag * yMag);
@@ -88,11 +88,11 @@ void TPoseSelector::GetPoseSelector(TPoseResults& result, TPoseWeights& weights)
 		}
 		else if (weights.xWeight <= -yMag)
 		{
-
-
-
-
+#ifdef _XBOX
+			result.fFrame = ((float)(m_dPosesCounts[3] - 1) * 0.5f) * ((weights.yWeight / xMag) + 1.0f);
+#else
 			result.fFrame = ((float)(m_dPosesCounts[3] - 1) * 0.5) * ((weights.yWeight / xMag) + 1.0);
+#endif
 
 			result.fFrame += (float)(m_dPosesCounts[0] + m_dPosesCounts[2] + m_dPosesCounts[1] - 2);
 

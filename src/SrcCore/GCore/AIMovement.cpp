@@ -1044,30 +1044,31 @@ bool TAIMovement::FaceUtils_IntersectFaceEdges(const TVector& vStart, const TVec
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-TNMFaceLocater TAIMovement::GetSharedFace(TNM_PathNode* pNode1, TNM_PathNode* pNode2) // FUNCTION: SHH 0x10699810 // STUB: SHH360 0x8263d288
+TNMFaceLocater TAIMovement::GetSharedFace(TNM_PathNode* pNode1, TNM_PathNode* pNode2) // FUNCTION: SHH 0x10699810 // FUNCTION: SHH360 0x8263d288
 {
+#ifdef _XBOX
 	ASSERT(pNode1);
 	ASSERT(pNode2);
+#else
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	ASSERT(pNode1);
+	ASSERT(pNode2);
+#endif
 	TNavMesh* pNavMesh = TNavMesh::GetInstance();
 	TNMEdge* pEdgeA = pNavMesh->GetEdge(pNode1->m_data);
 	TNMEdge* pEdgeB = pNavMesh->GetEdge(pNode2->m_data);
@@ -1082,7 +1083,6 @@ TNMFaceLocater TAIMovement::GetSharedFace(TNM_PathNode* pNode1, TNM_PathNode* pN
 	else if (EdgeAFace2 == EdgeBFace2 && EdgeAFace2.IsValid() && EdgeBFace2.IsValid()) result = EdgeAFace2;
 	return result;
 }
-
 void TAIMovement::SetupControllers() // FUNCTION: SHH 0x10699ae0 // FUNCTION: SHH360 0x8263ff98
 {
 	DeleteMovementControllers();

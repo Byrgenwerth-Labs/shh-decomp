@@ -116,7 +116,7 @@ bool IAttackOpportunity::Init() // FUNCTION: SHH 0x106bd6d0 // FUNCTION: SHH360 
 
 
 
-void IAttackOpportunity::InitInLevel() // FUNCTION: SHH 0x106bd7e0 // STUB: SHH360 0x826556d8
+void IAttackOpportunity::InitInLevel() // FUNCTION: SHH 0x106bd7e0 // FUNCTION: SHH360 0x826556d8
 {
 	Parent::InitInLevel();
 
@@ -129,13 +129,13 @@ void IAttackOpportunity::InitInLevel() // FUNCTION: SHH 0x106bd7e0 // STUB: SHH3
 	else
 	{
 		m_vVisibilityPos = Mtx_GetPosition();
+#ifdef _XBOX
+		m_vVisibilityPos.y += 36.0f;
+#else
 		m_vVisibilityPos.y += 36.0;
+#endif
 	}
 }
-
-
-
-
 
 
 
@@ -358,3 +358,6 @@ template TProperty* TScriptDef::Prop_AddInstPtr<IAIHintRegion>(const char*, IIns
 // FUNCTION: SHH360 0x82655270 ?GetRTTI@IAttackOpportunity@@SA?AUTTypeInfoPrim@@XZ
 // FUNCTION: SHH360 0x826555a0 ??B?$IInstancePtr@UIAIHintRegion@@@@QBAPAUIAIHintRegion@@XZ
 // FUNCTION: SHH360 0x826555a8 ??C?$IInstancePtr@UIAIHintRegion@@@@QBAPAUIAIHintRegion@@XZ
+
+// FUNCTION: SHH360 0x83191ba0 static ??__E__s_IAttackOpportunityScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832df0a0 static ??__F__s_IAttackOpportunityScriptDef@@YAXXZ

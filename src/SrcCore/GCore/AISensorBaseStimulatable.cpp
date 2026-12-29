@@ -143,7 +143,7 @@ bool TAISensorBaseStimulatable::UpdateSensor() // FUNCTION: SHH 0x1068cd90 // ST
 
 
 
-bool TAISensorBaseStimulatable::StimulateSensor(TAIStimulusRecord* pStimulusRecord) // FUNCTION: SHH 0x1068cf00 // STUB: SHH360 0x82637cc8
+bool TAISensorBaseStimulatable::StimulateSensor(TAIStimulusRecord* pStimulusRecord) // FUNCTION: SHH 0x1068cf00 // FUNCTION: SHH360 0x82637cc8
 {
 	if (!m_pAI)
 	{
@@ -164,28 +164,28 @@ bool TAISensorBaseStimulatable::StimulateSensor(TAIStimulusRecord* pStimulusReco
 	{
 		return false;
 	}
-
 	float fDistSq = (pStimulusRecord->m_vStimulusPos - m_pAI->GetPosition()).LengthSquared();
 	if (fDistSq > GetSenseDistSq(pStimulusRecord->m_fDistance))
 	{
 		return false;
 	}
-
 	IContainmentRegion* pRegion = m_pAI->GetBrain()->Get_ContainmentRegion();
 	if (pRegion && pRegion->ContainsSenses())
 	{
+#ifdef _XBOX
+		if (!pRegion->PointInRegion(pStimulusRecord->m_vStimulusPos, m_pAI->m_pCharacter->GetPrimaryBoundHeight() * 0.5f))
+#else
 		if (!pRegion->PointInRegion(pStimulusRecord->m_vStimulusPos, m_pAI->m_pCharacter->GetPrimaryBoundHeight() * 0.5))
+#endif
 		{
 			return false;
 		}
 	}
-
 	float fRateModifier = 1.0f;
 	if (!DoComplexCheck(pStimulusRecord, fRateModifier))
 	{
 		return false;
 	}
-
 	TAIWMFact* pFact = CreateWorkingMemoryFact(pStimulusRecord);
 	if (!pFact)
 	{
@@ -629,3 +629,5 @@ template void opt::Move<TAIStimulusRecordCreateStruct*, TAIStimulusRecordCreateS
 // FUNCTION: SHH360 0x82637340 ??$placement_new@UTAIStimulusRecordCreateStruct@@U1@@@YAPAUTAIStimulusRecordCreateStruct@@PAXABU0@@Z
 // FUNCTION: SHH360 0x826374d0 ??$UninitializedCopyOpt@PAUTAIStimulusRecordCreateStruct@@PAU1@@detail@opt@@YAXPAUTAIStimulusRecordCreateStruct@@00U?$IsPODTag@$0A@@01@@Z
 // FUNCTION: SHH360 0x82637520 ??$MoveOpt@PAUTAIStimulusRecordCreateStruct@@PAU1@@detail@opt@@YAXPAUTAIStimulusRecordCreateStruct@@00U?$IsPODTag@$0A@@01@@Z
+
+// FUNCTION: SHH360 0x832df010 static ??__Fs_UnstimulatedFacts@?7??DestimulateSensor@TAISensorBaseStimulatable@@MAAXXZ@YAXXZ

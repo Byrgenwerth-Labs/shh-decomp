@@ -734,3 +734,5 @@ template TAIAStarNodeNavMeshFace* TArray<TAIAStarNodeNavMeshFace>::Allocate(int)
 // FUNCTION: SHH360 0x825b8650 ??$UninitializedCopyOpt@PAUTAIAStarNodeNavMeshFace@@PAU1@@detail@opt@@YAXPAUTAIAStarNodeNavMeshFace@@00U?$IsPODTag@$0A@@01@@Z
 // FUNCTION: SHH360 0x825b86f0 ??$MoveOpt@PAUTAIAStarNodeNavMeshFace@@PAU1@@detail@opt@@YAXPAUTAIAStarNodeNavMeshFace@@00U?$IsPODTag@$0A@@01@@Z
 // FUNCTION: SHH360 0x825b9310 ??$UninitializedCopy@PAUTAIAStarNodeNavMeshFace@@PAU1@@opt@@YAXPAUTAIAStarNodeNavMeshFace@@00@Z
+
+// FUNCTION: SHH360 0x832ded00 static ??__FdEdgesAtVert@?CH@??GetAStarNeighbor@TAIAStarMapNavMeshFaceStraightPath@@QAAIPAUTAI@@PAUTAIAStarNodeNavMeshFace@@HPAUTAIAStarStorageNavMeshFace@@@Z@YAXXZ

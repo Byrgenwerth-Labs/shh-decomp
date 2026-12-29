@@ -92,23 +92,23 @@ TMessage::~TMessage() // FUNCTION: SHH 0x1020aaf0 // FUNCTION: SHH360 0x82313368
 {
 }
 
-
-int TMessage::Format() // FUNCTION: SHH 0x1020ab50 // STUB: SHH360 0x82313bc0
+int TMessage::Format() // FUNCTION: SHH 0x1020ab50 // FUNCTION: SHH360 0x82313bc0
 {
 	dDisplay.Clear();
-
 	float w, h;
 	TRndDeviceManager::GetCanvasResolution(w, h, NULL);
 	float scale = TRndFont::GetDesiredScaleX(NULL, 8);
+#ifdef _XBOX
+	int charsPerLine = static_cast<int>((w - 20.0f) / 8.0f);
+#else
 	int charsPerLine = static_cast<int>((w - 20.0) / 8.0);
-
+#endif
 	int len = StrLen(message);
 	if (len <= charsPerLine)
 	{
 		dDisplay.Add(message);
 		return 1;
 	}
-
 	char* pStart = message;
 	while (len > 0)
 	{
@@ -232,7 +232,6 @@ void TGameInterface::Reset() // FUNCTION: SHH 0x1020af50 // FUNCTION: SHH360 0x8
 
 
 
-
 void TGameInterface::Message_Timed(const char* message, float time, const TRGBA& color, bool treatAsGameplay) // FUNCTION: SHH 0x1020b0b0 // FUNCTION: SHH360 0x82313468
 {
 	if (gGame && IStandard->base.pIF->pDynamicParams && IStandard->base.pIF->pDynamicParams->showNoText && !treatAsGameplay)
@@ -247,45 +246,50 @@ void TGameInterface::Message_Timed(const char* message, float time, const TRGBA&
 	pTimed = pMsg;
 }
 
-
-
-
 void TGameInterface::Message_Warning(const char* message) // FUNCTION: SHH 0x1020b1d0 // FUNCTION: SHH360 0x82313548
 {
 	TRGBA color(1.0f, 1.0f, 0.0f, 0.0f);
 	Message_Timed(message, 5.0f, color, false);
 }
 
-
-
-void TGameInterface::DrawStatusBar(const char* label, int position, float current, float max, const TStatusBarColorSet& color) // FUNCTION: SHH 0x1020b230 // STUB: SHH360 0x823120b0
+void TGameInterface::DrawStatusBar(const char* label, int position, float current, float max, const TStatusBarColorSet& color) // FUNCTION: SHH 0x1020b230 // FUNCTION: SHH360 0x823120b0
 {
 	float w, h;
 	TRndDeviceManager::GetCanvasResolution(w, h, NULL);
 	int widthBlock = static_cast<int>(w * 0.2f);
 	int heightBlock = static_cast<int>(h * 0.025f);
 	int x1 = 16;
+#ifdef _XBOX
+	int y1 = static_cast<int>(h - 16.0f - static_cast<float>((heightBlock + 6) * (position + 2)));
+#else
 	int y1 = static_cast<int>(h - 16.0 - static_cast<float>((heightBlock + 6) * (position + 2)));
+#endif
 	int x2 = x1 + widthBlock;
 	int y2 = y1 + heightBlock;
 	if (y1 < 0)
 		return;
-
 	TRectangle rect;
 	rect.x = static_cast<float>(x1);
 	rect.y = static_cast<float>(y1);
 	rect.width = static_cast<float>(x2 - x1 + 1);
 	rect.height = static_cast<float>(y2 - y1 + 1);
 	TRnd2DPrim::Rectangle(rect, false, TColor(color.border), true, 0.0f, false, -1);
-
 	float scale = TRndFont::GetDesiredScaleX(NULL, 8);
+#ifdef _XBOX
+	TRndFont::DrawASCIIString(rect.x + rect.width + 10.0f, rect.y + (rect.height - 16.0f) / 2.0f, label, TColor(color.text), scale, scale, -1, -1);
+
+	rect.x += 2.0f;
+	rect.y += 2.0f;
+	rect.width -= 4.0f;
+	rect.height -= 4.0f;
+#else
 	TRndFont::DrawASCIIString(rect.x + rect.width + 10.0, rect.y + (rect.height - 16.0f) / 2.0f, label, TColor(color.text), scale, scale, -1, -1);
 
 	rect.x += 2.0;
 	rect.y += 2.0;
 	rect.width -= 4.0;
 	rect.height -= 4.0;
-
+#endif
 	if (current < 0.0)
 		current = 0.0f;
 	float percent = current / max;
@@ -300,9 +304,7 @@ void TGameInterface::DrawOverlayInfo() // FUNCTION: SHH 0x1020b4c0 // STUB: SHH3
 	TRndDeviceManager::GetCanvasResolution(overlay.w, overlay.h, NULL);
 	overlay.leftY = static_cast<float>(IStandard->base.pIF->pDynamicParams->drawBorderY + 30);
 	overlay.rightY = static_cast<float>(IStandard->base.pIF->pDynamicParams->drawBorderY + 30);
-
 	nScenePoly = GetPolyDrawnCount(profileInfo.scene);
-
 	float textureRatio[64];
 	for (int i = 0; i < profileInfo.texture.nTextureUnit; i++)
 	{
@@ -312,14 +314,12 @@ void TGameInterface::DrawOverlayInfo() // FUNCTION: SHH 0x1020b4c0 // STUB: SHH3
 		else
 			textureRatio[i] = 0.0f;
 	}
-
 	if (!IStandard->base.pIF->pDynamicParams->showNoText)
 	{
 		if (gGame->m_dDisplayGameInfo.Length() && IStandard->base.pIF->pDynamicParams->showGameplayInfo)
 		{
 			DrawOverlay_Gameplay(gGame->m_dDisplayGameInfo[0]->GetBufPtr(), overlay);
 		}
-
 		DrawOverlay_Misc(false, TRGBA(1.0f, 1.0f, 0.0f, 0.0f), overlay);
 	}
 }
@@ -562,8 +562,6 @@ void TGameInterface::AddReaction(const TReactionDesc& desc) // FUNCTION: SHH 0x1
 	}
 }
 
-
-
 bool TGameInterface::InsertWatch(const void* address, int type, const TString& desc) // FUNCTION: SHH 0x1020c2e0 // FUNCTION: SHH360 0x823123c0
 {
 	for (TWatch* pCur = pWatch; pCur; pCur = pCur->pNext)
@@ -575,11 +573,8 @@ bool TGameInterface::InsertWatch(const void* address, int type, const TString& d
 	pNew->pNext = pWatch;
 	pWatch = pNew;
 	return true;
-
-
-
 }
-void TGameInterface::Render_Messages(bool onlyGameplay) // FUNCTION: SHH 0x1020c3c0 // STUB: SHH360 0x82313f10
+void TGameInterface::Render_Messages(bool onlyGameplay) // FUNCTION: SHH 0x1020c3c0 // FUNCTION: SHH360 0x82313f10
 {
 	int nLinesTimed = 0;
 	int nLinesImmediate = 0;
@@ -588,15 +583,22 @@ void TGameInterface::Render_Messages(bool onlyGameplay) // FUNCTION: SHH 0x1020c
 		nLinesTimed += pScan->Format();
 	for (pScan = pImmediate; pScan; pScan = pScan->pNext)
 		nLinesImmediate += pScan->Format();
-
 	float w, h;
 	TRndDeviceManager::GetCanvasResolution(w, h, NULL);
+#ifdef _XBOX
+	int maximumRows = static_cast<int>((h - 20.0f) / 16.0f);
+#else
 	int maximumRows = static_cast<int>((h - 20.0) / 16.0);
+#endif
 	int iRow = nLinesTimed + nLinesImmediate;
 	if (iRow > maximumRows)
 		iRow = maximumRows;
 	int x = 10;
+#ifdef _XBOX
+	int y = static_cast<int>(h - 10.0f - static_cast<float>(iRow * 16));
+#else
 	int y = static_cast<int>(h - 10.0 - static_cast<float>(iRow * 16));
+#endif
 	float scale = TRndFont::GetDesiredScaleX(NULL, 8);
 	TArray<TMessage*> dMessage;
 	int j, i;
@@ -621,7 +623,6 @@ void TGameInterface::Render_Messages(bool onlyGameplay) // FUNCTION: SHH 0x1020c
 		}
 		dMessage.Clear();
 	}
-
 	for (pScan = pTimed; pScan; pScan = pScan->pNext)
 	{
 		if (!onlyGameplay || pScan->treatAsGameplayText)
@@ -648,29 +649,28 @@ void TGameInterface::Render_Messages(bool onlyGameplay) // FUNCTION: SHH 0x1020c
 
 
 
-
-
-
-
-
-
-
-
-
-
-
 }
-void TGameInterface::Render_Watches() // FUNCTION: SHH 0x1020ca90 // STUB: SHH360 0x82310fa0
+void TGameInterface::Render_Watches() // FUNCTION: SHH 0x1020ca90 // FUNCTION: SHH360 0x82310fa0
 {
 	TWatch* pW = pWatch;
 	float w, h;
 	TRndDeviceManager::GetCanvasResolution(w, h, NULL);
+#ifdef _XBOX
+	int y = static_cast<int>(h - 10.0f - 16.0f);
+	int x = static_cast<int>(w - 10.0f);
+#else
 	int y = static_cast<int>(h - 10.0 - 16.0);
 	int x = static_cast<int>(w - 10.0);
+#endif
 	int fontWidth = 8;
 	int charHeight = 14;
+#ifdef _XBOX
+	float scaleX = static_cast<float>(fontWidth) / 15.0f;
+	float scaleY = static_cast<float>(charHeight - 3) / 24.0f;
+#else
 	float scaleX = static_cast<float>(fontWidth) / 15.0;
 	float scaleY = static_cast<float>(charHeight - 3) / 24.0;
+#endif
 	while (pW && y > 10)
 	{
 		TString message("(%s) ", *pW->desc);
@@ -989,15 +989,19 @@ void TGameInterface::DrawBudgetWarnings() // FUNCTION: SHH 0x1020dbe0 // FUNCTIO
 	}
 }
 
-void TGameInterface::DrawOverlay_Gameplay(const char* string, TGameInterface::TOverlay& overlay) // FUNCTION: SHH 0x1020df10 // STUB: SHH360 0x82314548
+void TGameInterface::DrawOverlay_Gameplay(const char* string, TGameInterface::TOverlay& overlay) // FUNCTION: SHH 0x1020df10 // FUNCTION: SHH360 0x82314548
 {
 	float ScreenWidth, ScreenHeight;
 	TRndDeviceManager::GetCanvasResolution(ScreenWidth, ScreenHeight, 0);
-
 	const float ScaleX = 0.75f;
 	const float ScaleY = 0.75f;
+#ifdef _XBOX
+	const int charWidth = (int)(ScaleX * 15.0f);
+	const int charHeight = (int)(TRndFont::GetHeight(0, ScaleY) + 0.5f);
+#else
 	const int charWidth = (int)(ScaleX * 15.0);
 	const int charHeight = (int)(TRndFont::GetHeight(0, ScaleY) + 0.5);
+#endif
 	const int UpperLeftX = 0;
 	const int UpperLeftY = 20;
 	const int LineSpacing = 1;
@@ -1006,9 +1010,7 @@ void TGameInterface::DrawOverlay_Gameplay(const char* string, TGameInterface::TO
 	const int ScreenBorderHeight = 40;
 	const int WindowBorderWidth = 10;
 	const int WindowBorderHeight = 10;
-
 	TRectangle InfoWindowRect(UpperLeftX, UpperLeftY, overlay.w, overlay.h);
-
 	if (InfoWindowRect.x < ScreenBorderWidthL)
 		InfoWindowRect.x = ScreenBorderWidthL;
 	if (InfoWindowRect.y < ScreenBorderHeight)
@@ -1017,9 +1019,7 @@ void TGameInterface::DrawOverlay_Gameplay(const char* string, TGameInterface::TO
 		InfoWindowRect.width = ScreenWidth - ScreenBorderWidthR - InfoWindowRect.x;
 	if (InfoWindowRect.y + InfoWindowRect.height >= ScreenHeight - ScreenBorderHeight)
 		InfoWindowRect.height = ScreenHeight - ScreenBorderHeight - InfoWindowRect.y;
-
 	TRectangle InfoTextRect(InfoWindowRect.x + WindowBorderWidth, InfoWindowRect.y + WindowBorderHeight, InfoWindowRect.width - 2 * WindowBorderWidth, InfoWindowRect.height - 2 * WindowBorderHeight);
-
 	const int charsPerLine = (int)(InfoTextRect.width / (float)charWidth);
 	int MaxWidth = 0;
 	int Height = -LineSpacing;
@@ -1094,14 +1094,14 @@ void TGameInterface::DrawOverlay_Gameplay(const char* string, TGameInterface::TO
 	TColor textColor(255, 255, 255, 255);
 	for (int i = 0; i < dDisplay.Length(); i++)
 	{
+#ifdef _XBOX
+		TRndFont::DrawASCIIString(InfoTextRect.x, (float)TextY + 50.0f, dDisplay[i].GetBufPtr(), textColor, ScaleX, ScaleY, -1, -1);
+#else
 		TRndFont::DrawASCIIString(InfoTextRect.x, (float)TextY + 50.0, dDisplay[i].GetBufPtr(), textColor, ScaleX, ScaleY, -1, -1);
+#endif
 		TextY += charHeight + LineSpacing;
 	}
 }
-
-
-
-
 
 
 
@@ -1232,39 +1232,40 @@ void TGameInterface::DrawOverlay_Misc(bool left, const TRGBA& color, TGameInterf
 
 
 
-
-
-
-
-
-
-
-
-
-
-void TGameInterface::DrawOverlay_String(const char* value, const TRGBA& color, bool leftSide, TGameInterface::TOverlay& overlay, int indent, bool large) // FUNCTION: SHH 0x1020ec30 // STUB: SHH360 0x82312470
+void TGameInterface::DrawOverlay_String(const char* value, const TRGBA& color, bool leftSide, TGameInterface::TOverlay& overlay, int indent, bool large) // FUNCTION: SHH 0x1020ec30 // FUNCTION: SHH360 0x82312470
 {
 	float scale = IStandard->base.pIF->pDynamicParams->drawScreenText;
 	if (scale == 0.0)
 		return;
-
 	if (large)
 		scale *= 1.4f;
-
 	float yScale, xScale;
+#ifdef _XBOX
+	xScale = scale * 8.0f / 15.0f;
+	yScale = scale * 12.0f / 24.0f;
+#else
 	xScale = scale * 8.0 / 15.0;
 	yScale = scale * 12.0 / 24.0;
-
+#endif
 	if (leftSide)
 	{
 		TRndFont::DrawASCIIString(static_cast<float>(IStandard->base.pIF->pDynamicParams->drawBorderX + indent * 8 + 30), overlay.leftY, value, TColor(color), xScale, yScale, -1, -1);
+#ifdef _XBOX
+		overlay.leftY += static_cast<float>(static_cast<int>(scale * 16.0f));
+#else
 		overlay.leftY += static_cast<float>(static_cast<int>(scale * 16.0));
+#endif
 	}
 	else
 	{
 		int w = static_cast<int>(TRndFont::GetASCIIStringWidth(NULL, value, xScale));
+#ifdef _XBOX
+		TRndFont::DrawASCIIString(overlay.w - 30.0f - static_cast<float>(IStandard->base.pIF->pDynamicParams->drawBorderX) - static_cast<float>(w) - static_cast<float>(indent * 8), overlay.rightY, value, TColor(color), xScale, yScale, -1, -1);
+		overlay.rightY += static_cast<float>(static_cast<int>(scale * 16.0f));
+#else
 		TRndFont::DrawASCIIString(overlay.w - 30.0 - static_cast<float>(IStandard->base.pIF->pDynamicParams->drawBorderX) - static_cast<float>(w) - static_cast<float>(indent * 8), overlay.rightY, value, TColor(color), xScale, yScale, -1, -1);
 		overlay.rightY += static_cast<float>(static_cast<int>(scale * 16.0));
+#endif
 	}
 }
 
@@ -1285,7 +1286,6 @@ void TGameInterface::DrawOverlay_String(const char* value, const TRGBA& color, b
 // FUNCTION: SHH 0x10210e80 ?SetAllocLength@?$TArray@PAUTMessage@@@@QAEXH@Z // FUNCTION: SHH360 0x82312fc0
 // FUNCTION: SHH 0x10211030 ?Allocate@?$TArray@PAUTMessage@@@@CAPAPAUTMessage@@H@Z // FUNCTION: SHH360 0x82311fd0
 // FUNCTION: SHH 0x10211080 ?Erase@?$TArray@PAUTMessage@@@@QAEXPAPAUTMessage@@0@Z // FUNCTION: SHH360 0x823126f0
-
 template TArray<TMessage*>::~TArray();
 template void TArray<TMessage*>::Clear();
 template void TArray<TMessage*>::OnHeapSwitch();

@@ -640,3 +640,13 @@ long StdAudio::StdAudioPitchGain::GetProperties(char* pProperties, bool bSwapEnd
 // Xbox 360 inline and compiler-generated functions.
 // FUNCTION: SHH360 0x82bcaf68 ?SemitonesToRatio@StdAudioMath@StdAudio@@SAMM@Z
 // FUNCTION: SHH360 0x82bcae70 ?floor@@YAMM@Z
+
+// FUNCTION: SHH360 0x8319b948 static ??__ESA_NAME_DEFAULT_CONTEXT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x8319b988 static ??__ESA_NAME_LOADING_CONTEXT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x8319b9c8 static ??__ESA_NAME_INPUT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x8319ba08 static ??__ESA_NAME_OUTPUT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x8319ba48 static ??__EcsafStereoDownmixLeft@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x832e1258 static ??__FSA_NAME_DEFAULT_CONTEXT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x832e1268 static ??__FSA_NAME_LOADING_CONTEXT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x832e1278 static ??__FSA_NAME_INPUT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x832e1288 static ??__FSA_NAME_OUTPUT@StdAudio@@YAXXZ

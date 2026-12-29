@@ -297,25 +297,25 @@ static tagDEBUGINFO debugInfo;
 
 
 
-TIF_Input* Input_ConstructInterface() // STUB: SHH360 0x829dec30 // The interface allocation size includes the previous frame.
+TIF_Input* Input_ConstructInterface() // FUNCTION: SHH360 0x829dec30
 {
 	return new TIF_Input_Implement;
 }
 
 
-TIF_Input_Implement::TIF_Input_Implement() // STUB: SHH360 0x829de838 // The shared input base still includes the previous frame.
+TIF_Input_Implement::TIF_Input_Implement() // FUNCTION: SHH360 0x829de838
 {
 	m_bIsKeyboardOn = false;
 }
 
 
 
-TIF_Input_Implement::~TIF_Input_Implement() // STUB: SHH360 0x829de888 // The controller manager offset includes the previous frame.
+TIF_Input_Implement::~TIF_Input_Implement() // FUNCTION: SHH360 0x829de888
 {
 }
 
 
-bool TIF_Input_Implement::Init(void* lpvWindowHandle) // STUB: SHH360 0x829df2c8 // The controller and keyboard member offsets differ.
+bool TIF_Input_Implement::Init(void* lpvWindowHandle) // FUNCTION: SHH360 0x829df2c8
 {
 
 	m_rgdlpDevices[INPUT_DEVICE_KEYBOARD].SetLength(1, 0);
@@ -353,7 +353,7 @@ bool TIF_Input_Implement::Init(void* lpvWindowHandle) // STUB: SHH360 0x829df2c8
 }
 
 
-void TIF_Input_Implement::HandleDeviceChanges() // STUB: SHH360 0x829df4a8 // Device table offsets and the callback type differ.
+void TIF_Input_Implement::HandleDeviceChanges() // FUNCTION: SHH360 0x829df4a8
 {
 	m_XNAControllerManager.HandleDeviceChanges(m_rgdlpDevices[INPUT_DEVICE_CONTROLLER], this, m_pCallback);
 
@@ -390,14 +390,14 @@ void TIF_Input_Implement::HandleDeviceChanges() // STUB: SHH360 0x829df4a8 // De
 
 }
 
-void TIF_Input_Implement::GetControllerChanges(unsigned int* lpulInsertions, unsigned int* lpulRemovals) // STUB: SHH360 0x829de8d0 // The controller manager offset includes the previous frame.
+void TIF_Input_Implement::GetControllerChanges(unsigned int* lpulInsertions, unsigned int* lpulRemovals) // FUNCTION: SHH360 0x829de8d0
 {
 	ASSERT(lpulInsertions && lpulRemovals);
 	*lpulInsertions = m_XNAControllerManager.m_ulControllerInsertions;
 	*lpulRemovals = m_XNAControllerManager.m_ulControllerRemovals;
 }
 
-void TIF_Input_Implement::GetControllerState(unsigned int* lpulState) // STUB: SHH360 0x829df6b8 // The controller manager offset includes the previous frame.
+void TIF_Input_Implement::GetControllerState(unsigned int* lpulState) // FUNCTION: SHH360 0x829df6b8
 {
 	ASSERT(lpulState);
 
@@ -408,7 +408,7 @@ void TIF_Input_Implement::GetControllerState(unsigned int* lpulState) // STUB: S
 	*lpulState = m_XNAControllerManager.m_ulControllerState;
 }
 
-unsigned int TIF_Input_Implement::GetDebugKeys(unsigned char** lplpcKeys) // FUNCTION: SHH360 0x829de928 // MATCH-PENDING: R13, TIF_Input_Implement needs the Xbox INPUT_DEVICE virtual signatures.
+unsigned int TIF_Input_Implement::GetDebugKeys(unsigned char** lplpcKeys) // FUNCTION: SHH360 0x829de928
 {
 	ASSERT(lplpcKeys);
 
@@ -419,7 +419,7 @@ unsigned int TIF_Input_Implement::GetDebugKeys(unsigned char** lplpcKeys) // FUN
 }
 
 
-void TIF_Input_Implement::UpdateDebugKeys() // FUNCTION: SHH360 0x829ded20 // MATCH-PENDING: R13, TIF_Input_Implement needs the Xbox INPUT_DEVICE virtual signatures.
+void TIF_Input_Implement::UpdateDebugKeys() // FUNCTION: SHH360 0x829ded20
 {
 
 	debugInfo.ulKeys = debugInfo.cqKeys.GetItemCount();
@@ -434,27 +434,27 @@ void TIF_Input_Implement::UpdateDebugKeys() // FUNCTION: SHH360 0x829ded20 // MA
 	debugInfo.cqKeys.Clear(false);
 }
 
-void TIF_Input_Implement::Update(int lMinFrames) // FUNCTION: SHH360 0x829df720 // MATCH-PENDING: R13, TIF_Input_Implement needs the Xbox INPUT_DEVICE virtual signatures.
+void TIF_Input_Implement::Update(int lMinFrames) // FUNCTION: SHH360 0x829df720
 {
 	TIF_Input::Update(lMinFrames);
 	HandleDeviceChanges();
 	UpdateDebugKeys();
 }
 
-TIF_Input* ConstructInterface() // STUB: SHH360 0x829de990 // The interface allocation size includes the previous frame.
+TIF_Input* ConstructInterface() // FUNCTION: SHH360 0x829de990
 {
 	return new TIF_Input_Implement;
 }
 
 
 
-TInputDeviceKeyboard::TInputDeviceKeyboard(unsigned char bDevID, unsigned long dwPort, TIF_Input_Implement* lpInput) : TInputDevice_Xbox(INPUT_DEVICE_KEYBOARD, bDevID, lpInput) // STUB: SHH360 0x829df1f0 // The shared device type still uses byte storage.
+TInputDeviceKeyboard::TInputDeviceKeyboard(unsigned char bDevID, unsigned long dwPort, TIF_Input_Implement* lpInput) : TInputDevice_Xbox(INPUT_DEVICE_KEYBOARD, bDevID, lpInput) // FUNCTION: SHH360 0x829df1f0
 {
 	m_dStates.SetLength(MAX_NUM_KEYS, TObjectState());
 	MemSet(m_rgcState, 0, sizeof(m_rgcState));
 }
 
-void TInputDeviceKeyboard::UpdateState(TInputFrame* lpFrame) // STUB: SHH360 0x829deed8 // The shared keyboard state offset differs.
+void TInputDeviceKeyboard::UpdateState(TInputFrame* lpFrame) // FUNCTION: SHH360 0x829deed8
 {
 	for (int i = 0; i < m_dStates.Length(); ++i)
 	{
@@ -539,7 +539,7 @@ bool TInputDeviceKeyboard::Poll() // FUNCTION: SHH360 0x829deda0
 
 }
 
-bool TIF_Input_Implement::SetMotorSpeed(INPUT_DEVICE device, unsigned char bDevID, float rMotor1, float rMotor2) // STUB: SHH360 0x829df0a8 // The virtual signature needs the INPUT_DEVICE enum.
+bool TIF_Input_Implement::SetMotorSpeed(INPUT_DEVICE device, unsigned char bDevID, float rMotor1, float rMotor2) // FUNCTION: SHH360 0x829df0a8
 {
 
 
@@ -573,7 +573,7 @@ bool TIF_Input_Implement::SetMotorSpeed(INPUT_DEVICE device, unsigned char bDevI
 	lpController->m_vibrationInfo.wRightMotorSpeed = static_cast<WORD>(rMotor2 * 65535.0f);
 
 
-	return XInputSetState(lpController->GetID(), &lpController->m_vibrationInfo) == ERROR_SUCCESS;
+	return ERROR_SUCCESS == XInputSetState(lpController->GetID(), &lpController->m_vibrationInfo);
 
 
 
@@ -581,14 +581,14 @@ bool TIF_Input_Implement::SetMotorSpeed(INPUT_DEVICE device, unsigned char bDevI
 
 }
 
-void TIF_Input_Implement::PreInit() // FUNCTION: SHH360 0x829dea18 // MATCH-PENDING: R13, TIF_Input_Implement needs the Xbox INPUT_DEVICE virtual signatures.
+void TIF_Input_Implement::PreInit() // FUNCTION: SHH360 0x829dea18
 {
 }
 
 
 
 // FUNCTION: SHH360 0x829debd8 ??0tagDEBUGINFO@@QAA@XZ
-// STUB: SHH360 0x829decb8 // The deleting destructor uses a different controller manager offset.
+// FUNCTION: SHH360 0x829decb8
 // FUNCTION: SHH360 0x829df270 ??1TInputDeviceKeyboard@@UAA@XZ
 // FUNCTION: SHH360 0x829df278 ??_ETInputDeviceKeyboard@@UAAPAXI@Z
 #endif

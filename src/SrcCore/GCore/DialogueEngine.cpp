@@ -831,15 +831,16 @@ void TDialogueEngine::ClearTalkerData() // FUNCTION: SHH 0x10124850 // FUNCTION:
 }
 
 
-
-void TDialogueEngine::NoteActorDestroyed(IObject* Actor) // FUNCTION: SHH 0x101248c0 // STUB: SHH360 0x82276050
+void TDialogueEngine::NoteActorDestroyed(IObject* Actor) // FUNCTION: SHH 0x101248c0 // FUNCTION: SHH360 0x82276050
 {
-
-
+#ifdef _XBOX
+	ASSERTMSG(this, TErrorString("NoteActorDestroyed being called on a NULL dialogue engine!"));
+#else
 
 
 
 	ASSERTMSG(this, TErrorString("NoteActorDestroyed being called on a NULL dialogue engine!"));
+#endif
 	for (int i = 0; i < Playing.Length(); i++)
 	{
 		if (Playing[i].Actor == Actor)
@@ -872,7 +873,6 @@ void TDialogueEngine::QueueStoppedLine(int Index, float deltaTime) // FUNCTION: 
 	if (maxTime >= GetDialogueTime(IsHudType(Playing[Index].Thread)) - deltaTime)
 		Stopped.Add(TDialogueStopped(Playing[Index].Thread, Playing[Index].Index, Playing[Index].StartTime, maxTime));
 }
-
 void TDialogueEngine::StopLine(int Index, bool bForceStopSound) // FUNCTION: SHH 0x10124c10 // FUNCTION: SHH360 0x82278dd8
 {
 	if (Playing[Index].Actor && Playing[Index].Index == CurrentLineIndex)
@@ -4903,3 +4903,7 @@ template void TSList<TDialogueEvent>::Serialize(TArchive&);
 // FUNCTION: SHH360 0x82280310 ??$placement_new@UTTagList@@U1@@@YAPAUTTagList@@PAXABU0@@Z
 // FUNCTION: SHH360 0x822814f8 ??$UninitializedCopyOpt@PAUTTagList@@PAU1@@detail@opt@@YAXPAUTTagList@@00U?$IsPODTag@$0A@@01@@Z
 // FUNCTION: SHH360 0x82281c88 ??$Move@PAUTTagList@@PAU1@@opt@@YAXPAUTTagList@@00@Z
+
+// FUNCTION: SHH360 0x8318cdf0 static ??__Eg_feedbackEngine@@YAXXZ
+// FUNCTION: SHH360 0x832ddc68 static ??__Fsound@?1??PlayDialogAsUnmanagedSound@TDialogueEngine@@QAAXPBD@Z@YAXXZ
+// FUNCTION: SHH360 0x832ddc78 static ??__Fg_feedbackEngine@@YAXXZ

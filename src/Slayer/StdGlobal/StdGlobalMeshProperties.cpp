@@ -144,19 +144,22 @@ void TMeshBoundInfo::TMesh::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION:
 	TBound::XML_Serialize(f);
 }
 
-void TMeshBoundInfo::TMesh::Binary_Serialize(TArchive& archive) // FUNCTION: SHH 0x10efcb30 // STUB: SHH360 0x82a0b888
+void TMeshBoundInfo::TMesh::Binary_Serialize(TArchive& archive) // FUNCTION: SHH 0x10efcb30 // FUNCTION: SHH360 0x82a0b888
 {
 	TBound::Binary_Serialize(archive);
 	archive << m_vertices;
 	archive << m_indices;
-
 	const TVectorP* pVerts = reinterpret_cast<const TVectorP*>(m_vertices.Data());
 	for (int i = m_indices.Length() - 3; i >= 0; i -= 3)
 	{
 		const TVectorP& v1 = pVerts[m_indices[i]];
 		const TVectorP& v2 = pVerts[m_indices[i + 1]];
 		const TVectorP& v3 = pVerts[m_indices[i + 2]];
+#ifdef _XBOX
+		float area = TVector((v2 - v1) % (v2 - v3)).Length() / 2.0f;
+#else
 		float area = TVector((v2 - v1) % (v2 - v3)).Length() / 2.0;
+#endif
 		if (area < 0.5f)
 		{
 			m_indices.Remove(i);
@@ -166,9 +169,6 @@ void TMeshBoundInfo::TMesh::Binary_Serialize(TArchive& archive) // FUNCTION: SHH
 		}
 	}
 }
-
-
-
 
 
 
@@ -204,13 +204,14 @@ void TMeshBoundInfo::Binary_Serialize(TArchive& archive) // FUNCTION: SHH 0x10ef
 	archive << m_boundingMeshes;
 }
 
-
-
-
-void TMeshBoundInfo::TBox::QueryBoundBoxPoints(TVector dst[8], const TMatrix4* pAdditionalTransform) const // FUNCTION: SHH 0x10efd0d0 // STUB: SHH360 0x82a07708
+void TMeshBoundInfo::TBox::QueryBoundBoxPoints(TVector dst[8], const TMatrix4* pAdditionalTransform) const // FUNCTION: SHH 0x10efd0d0 // FUNCTION: SHH360 0x82a07708
 {
 	TVector src[8];
+#ifdef _XBOX
+	TVector minv(-m_dims.x * 0.5f, -m_dims.y * 0.5f, -m_dims.z * 0.5f);
+#else
 	TVector minv(-m_dims.x * 0.5, -m_dims.y * 0.5, -m_dims.z * 0.5);
+#endif
 	TVector maxv = minv + m_dims;
 	src[0].Set(minv.x, minv.y, minv.z);
 	src[1].Set(minv.x, minv.y, maxv.z);
@@ -231,7 +232,6 @@ void TMeshBoundInfo::TBox::QueryBoundBoxPoints(TVector dst[8], const TMatrix4* p
 	else
 		Matrix4TransformList(dst, &transform, src, 8, sizeof(TVector));
 }
-
 
 
 

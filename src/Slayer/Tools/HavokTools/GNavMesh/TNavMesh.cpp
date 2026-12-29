@@ -1143,3 +1143,5 @@ void TNavMesh::SaveToArchiveLatestVersion(TArchive& archive) // FUNCTION: SHH 0x
 // FUNCTION: SHH360 0x827b13f8 ??$placement_new@UTNMArea@@U1@@@YAPAUTNMArea@@PAXABU0@@Z
 // FUNCTION: SHH360 0x827b1410 ??$UninitializedCopyOpt@PAUTNMArea@@PAU1@@detail@opt@@YAXPAUTNMArea@@00U?$IsPODTag@$0A@@01@@Z
 // FUNCTION: SHH360 0x827b16b8 ??$Move@PAUTNMArea@@PAU1@@opt@@YAXPAUTNMArea@@00@Z
+
+// FUNCTION: SHH360 0x832df630 static ??__FdFaceIdxList@?1??GetNearestFace@TNavMesh@@QAAXABUTVector@@AAUTNMFaceLocater@@AAM0_N@Z@YAXXZ

@@ -472,5 +472,4 @@ bool TMatrix4::IsEqualTo(const TMatrix4& other, float threshold) // FUNCTION: SH
 // FUNCTION: SHH 0x10080fe0 ??DTMatrix3@@QBE?AUTVector@@ABU1@@Z // STUB: SHH360 0x822a0ed8
 // FUNCTION: SHH 0x10081010 ??0TMatrix4@@QAE@_N@Z // FUNCTION: SHH360 0x822d0958
 
-
-
+// FUNCTION: SHH360 0x83193938 static ??__E?IDENTITY@TMatrix3@@2U1@B@@YAXXZ

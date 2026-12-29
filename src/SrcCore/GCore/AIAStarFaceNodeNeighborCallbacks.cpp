@@ -312,3 +312,5 @@ unsigned int TFaceNode_FloodFill_FaceInAIRegion::TestFace(TAIAStarNavMeshFace* p
 // FUNCTION: SHH360 0x825bc2a8 ?GetAStar@TAINavMeshFaceFloodFiller@@QAAPAUTAIAStarNavMeshFace@@XZ
 // FUNCTION: SHH360 0x825bc2b8 ?GetAStarMap@?$TAStarBase@UTAIAStarMapNavMeshFace@@UTAIAStarGoalNavMeshFace@@UTAIAStarStorageNavMeshFace@@UTAIAStarNodeNavMeshFace@@@@QAAPAUTAIAStarMapNavMeshFace@@XZ
 // FUNCTION: SHH360 0x825bc2c0 ?GetAStarGoal@?$TAStarBase@UTAIAStarMapNavMeshFace@@UTAIAStarGoalNavMeshFace@@UTAIAStarStorageNavMeshFace@@UTAIAStarNodeNavMeshFace@@@@QAAPAUTAIAStarGoalNavMeshFace@@XZ
+
+// FUNCTION: SHH360 0x832ded10 static ??__FdVerts@?9??TestFace@TFaceNode_FloodFill_FaceInAIRegion@@QAAIPAUTAIAStarNavMeshFace@@PAUTNavMesh@@ABUTBoundBox@@ABUTNMFaceLocater@@@Z@YAXXZ

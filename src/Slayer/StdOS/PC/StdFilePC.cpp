@@ -1,3 +1,6 @@
+#ifdef _XBOX
+#include <xtl.h>
+#endif
 #include "StdFilePC.h"
 #include "../../Standard/StdFileDiscAccess.h"
 #include "../../Standard/StdFileHandle.h"
@@ -5,8 +8,6 @@
 #include "../../Standard/StdString.h"
 #include "../TExceptionHandlerBase.h"
 #ifdef _XBOX
-#include <xtl.h>
-#undef FindClose
 static const DWORD INVALID_FILE_ATTRIBUTES = (DWORD)-1;
 #else
 #include <windows.h>
@@ -34,7 +35,6 @@ bool IsDirtyDiscError(int error) // FUNCTION: SHH 0x10cbd230
 void DiskEjected() // FUNCTION: SHH 0x10cbd250
 {
 }
-
 
 
 
@@ -230,33 +230,33 @@ int TFileDiscAccess::Open(EStdFileAccess AccessMode, const char* pFilename, unsi
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-int TFileDiscAccess::Close(TAsyncFileData* pFileData) // FUNCTION: SHH 0x10cbd670 // STUB: SHH360 0x82c547e8
+int TFileDiscAccess::Close(TAsyncFileData* pFileData) // FUNCTION: SHH 0x10cbd670 // FUNCTION: SHH360 0x82c547e8
 {
 
 	int result;
+#ifdef _XBOX
 	ASSERTMSG(pFileData, "Invalid file data ptr!");
 	ASSERTMSG(pFileData->m_fileHandle, "Invalid file handle!");
+#else
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	ASSERTMSG(pFileData, "Invalid file data ptr!");
+	ASSERTMSG(pFileData->m_fileHandle, "Invalid file handle!");
+#endif
 	if (CloseHandle(pFileData->m_fileHandle))
 		result = 0;
 	else
@@ -561,12 +561,12 @@ int StdOSFile::GetFileLength(const char* pName) // FUNCTION: SHH 0x10cbe650 // S
 	}
 
 	int size = GetFileSize(fileHandle, 0);
+#ifdef _XBOX
+	::CloseHandle(fileHandle);
+#else
 	CloseHandle(fileHandle);
+#endif
 	return size;
-
-
-
-
 
 }
 
@@ -639,13 +639,13 @@ int StdOSFile::ReadFileIntoBuffer(const char* pName, void* pData, int size) // F
 			DWORD error = GetLastError();
 			result = -1;
 		}
+#ifdef _XBOX
+		::CloseHandle(fileHandle);
+#else
 		CloseHandle(fileHandle);
+#endif
 	}
 	return result;
-
-
-
-
 
 
 
@@ -738,13 +738,13 @@ void* StdOSFile::Open(EStdFileAccess AccessMode, const char* pName, bool bHdd) /
 
 
 
-
-
 void StdOSFile::Close(void* fileHandle) // FUNCTION: SHH 0x10cbe8b0 // STUB: SHH360 0x82c554d8
 {
+#ifdef _XBOX
+	::CloseHandle(fileHandle);
+#else
 	CloseHandle(fileHandle);
-
-
+#endif
 
 }
 
@@ -1097,7 +1097,7 @@ int StdOSFile::FindNext(int nHandle, _finddata64i32_t* pFindData) // FUNCTION: S
 
 
 
-int StdOSFile::FindClose(int nHandle) // FUNCTION: SHH 0x10cbee30
+int StdOSFile::FindClose(int nHandle) // FUNCTION: SHH 0x10cbee30 // FUNCTION: SHH360 0x82c55968
 {
 	bool enabled = TExceptionHandlerBase::IsExceptionHandlingEnabled();
 	TExceptionHandlerBase::EnableExceptionHandling(false);

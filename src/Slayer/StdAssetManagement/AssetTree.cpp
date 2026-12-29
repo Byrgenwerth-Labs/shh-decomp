@@ -954,7 +954,7 @@ bool TAssetTree::FindDuplicates(TScanContext& context, int typeIndex, TArray<TPa
 	return false;
 }
 
-bool TAssetTree::ConvertContext(TScanContext& context) // FUNCTION: SHH 0x10bd2d70 // STUB: SHH360 0x82eaaa90
+bool TAssetTree::ConvertContext(TScanContext& context) // FUNCTION: SHH 0x10bd2d70 // FUNCTION: SHH360 0x82eaaa90
 {
 
 	TDirectoryTree directoryTree;
@@ -1190,7 +1190,7 @@ bool TAssetTree::FoundDuplicates() const
 // FUNCTION: SHH 0x10bd63d0 ??1?$THashAllocator@PAUTDuplicateTracker@PackageSystem@@@@QAE@XZ // FUNCTION: SHH360 0x82ea3a78
 // FUNCTION: SHH 0x10bd6430 ?Allocate@?$THashAllocator@PAUTDuplicateTracker@PackageSystem@@@@QAEPAU?$THashNode@PAUTDuplicateTracker@PackageSystem@@@@XZ // FUNCTION: SHH360 0x82ea3ad0
 // FUNCTION: SHH 0x10bd64f0 ?Free@?$THashAllocator@PAUTDuplicateTracker@PackageSystem@@@@QAEPAU?$THashNode@PAUTDuplicateTracker@PackageSystem@@@@PAU2@@Z // FUNCTION: SHH360 0x82ea3b48
-// FUNCTION: SHH 0x10bd6570 ?Sort_CmpProc_LessThan@?$TArray@UTString@@@@SAHPBUTString@@0@Z // STUB: SHH360 0x82ea4da0
+// FUNCTION: SHH 0x10bd6570 ?Sort_CmpProc_LessThan@?$TArray@UTString@@@@SAHPBUTString@@0@Z // FUNCTION: SHH360 0x82ea4da0
 // FUNCTION: SHH 0x10bd6600 ??1?$TArray@UTPathFilePair@Helpers@PackageSystem@@@@UAE@XZ // FUNCTION: SHH360 0x82ea9f88
 // FUNCTION: SHH 0x10bd6700 ?OnHeapSwitch@?$TArray@UTPathFilePair@Helpers@PackageSystem@@@@UAEXXZ // FUNCTION: SHH360 0x82ea3c08
 // FUNCTION: SHH 0x10bd6740 ?OnHeapReset@?$TArray@UTPathFilePair@Helpers@PackageSystem@@@@UAEXXZ // FUNCTION: SHH360 0x82eaa030

@@ -2272,45 +2272,45 @@ void TConsole::RenderCursor(TRectangle rcArea) // FUNCTION: SHH 0x10f54530 // FU
 
 }
 
-void TConsole::RenderSeparator(TRectangle rcArea) // FUNCTION: SHH 0x10f545e0 // STUB: SHH360 0x829e3148
+void TConsole::RenderSeparator(TRectangle rcArea) // FUNCTION: SHH 0x10f545e0 // FUNCTION: SHH360 0x829e3148
 {
 	int iNumChars;
+#ifdef _XBOX
+	float rLineHeight = float(m_vTextExtent.y * 1.25f); // RULE-EXCEPTION: R17, the original computes this line height without using it.
+#else
 	float rLineHeight = float(m_vTextExtent.y * 1.25); // RULE-EXCEPTION: R17, the original computes this line height without using it.
-
-
-
-
+#endif
 	if (m_iHistOffset)
 	{
-
-
-
-
+#ifdef _XBOX
+		iNumChars = int(float(rcArea.width - 10.0f) / m_vTextExtent.x);
+#else
 		iNumChars = int(float(rcArea.width - 10.0) / m_vTextExtent.x);
+#endif
 		char szTmp[256];
 		int i;
 		for (i = 0; i < iNumChars; ++i)
 			szTmp[i] = (i & 3) ? ' ' : '^';
-
-
-
-
-
-
-
-
-
 		szTmp[i] = '\0';
-
+#ifdef _XBOX
+		TRndFont::DrawASCIIString(rcArea.x + 5.0f, rcArea.y + rcArea.height - m_vTextExtent.y * 1.5f,
+#else
 		TRndFont::DrawASCIIString(rcArea.x + 5.0, rcArea.y + rcArea.height - m_vTextExtent.y * 1.5,
+#endif
 			szTmp, TColor(TRGBA(1.0f, 1.0f, 1.0f, 1.0f)), m_vScale.x, m_vScale.y, -1, -1);
 	}
 	else
 	{
 		TRectangle rect;
+#ifdef _XBOX
+		rect.x = float(rcArea.x + 5.0f);
+		rect.y = float(int(rcArea.y + rcArea.height - m_vTextExtent.y - 1.0f));
+		rect.width = float(rcArea.width - 10.0f);
+#else
 		rect.x = float(rcArea.x + 5.0);
 		rect.y = float(int(rcArea.y + rcArea.height - m_vTextExtent.y - 1.0));
 		rect.width = float(rcArea.width - 10.0);
+#endif
 		rect.height = 1.0f;
 		TRnd2DPrim::Rectangle(rect, true, TColor(TRGBA(1.0f, 1.0f, 1.0f, 1.0f)), false, 0.0f, false, -1);
 	}
@@ -2353,7 +2353,7 @@ void TConsole::RenderHistory(TRectangle rcArea) // FUNCTION: SHH 0x10f54860 // F
 
 
 
-void TConsole::RenderWindows() // FUNCTION: SHH 0x10f54a20 // STUB: SHH360 0x829e6bc0
+void TConsole::RenderWindows() // FUNCTION: SHH 0x10f54a20 // FUNCTION: SHH360 0x829e6bc0
 {
 	TRectangle rect;
 	TConsoleWindow* lpWindow;
@@ -2418,11 +2418,7 @@ void TConsole::RenderWindows() // FUNCTION: SHH 0x10f54a20 // STUB: SHH360 0x829
 
 
 
-
-
-
-
-void TConsole::Render() // FUNCTION: SHH 0x10f54ff0 // STUB: SHH360 0x829e55e8
+void TConsole::Render() // FUNCTION: SHH 0x10f54ff0 // FUNCTION: SHH360 0x829e55e8
 {
 	if (!m_fMini)
 		TConsoleWindow::Render();
@@ -2433,7 +2429,11 @@ void TConsole::Render() // FUNCTION: SHH 0x10f54ff0 // STUB: SHH360 0x829e55e8
 	{
 		rcArea.height -= static_cast<int>(m_vTextExtent.y);
 		RenderSeparator(rcArea);
+#ifdef _XBOX
+		rcArea.height -= static_cast<int>(m_vTextExtent.y * 2.0f);
+#else
 		rcArea.height -= static_cast<int>(m_vTextExtent.y * 2.0);
+#endif
 		RenderHistory(rcArea);
 	}
 	else
@@ -2628,7 +2628,7 @@ void TConsole::SetStyle(void* hDbgWnd, unsigned int style) // FUNCTION: SHH 0x10
 	ASSERT(hDbgWnd);
 	static_cast<TConsoleWindow*>(hDbgWnd)->SetStyle(style);
 }
-void TConsole::PositionString(TDebugString* lpdbs, TConsoleWindow* lpWindow) // FUNCTION: SHH 0x10f55a40 // STUB: SHH360 0x829e0d48
+void TConsole::PositionString(TDebugString* lpdbs, TConsoleWindow* lpWindow) // FUNCTION: SHH 0x10f55a40 // FUNCTION: SHH360 0x829e0d48
 {
 	TRectangle rcArea; lpWindow->GetClientRect(&rcArea);
 	float x, y, w;
@@ -2639,7 +2639,11 @@ void TConsole::PositionString(TDebugString* lpdbs, TConsoleWindow* lpWindow) // 
 		break;
 	case DBGALIGN_CENTER:
 		w = TRndFont::GetASCIIStringWidth(0, lpdbs->string, m_vScale.x);
+#ifdef _XBOX
+		x = rcArea.x + lpdbs->vOffset.x + (rcArea.width + w) * 0.5f;
+#else
 		x = rcArea.x + lpdbs->vOffset.x + (rcArea.width + w) * 0.5;
+#endif
 		y = rcArea.y + lpdbs->vOffset.y;
 		break;
 	case DBGALIGN_RIGHT:
@@ -2658,10 +2662,6 @@ const TArray<TString>& TConsole::GetHistory() // FUNCTION: SHH 0x10f55c00 // FUN
 {
 	return m_dHistory;
 }
-
-
-
-
 
 void TConsole::DrawDebugString(void* hDbgWnd, const char* lpszBuf, const TVector2& vOffset, const TColor& color, DBGALIGN dbga) // FUNCTION: SHH 0x10f55c20 // FUNCTION: SHH360 0x829ebc50
 {

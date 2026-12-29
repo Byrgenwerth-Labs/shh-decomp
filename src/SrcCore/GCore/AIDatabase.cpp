@@ -3237,3 +3237,6 @@ inline void TAIXMLActivity::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION:
 // FUNCTION: SHH360 0x82614c58 ??$Deserialize@UTAIXMLSensorList@@@TXMLPropertyTextStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTAIXMLSensorList@@PBUTXMLPropNodeLink@@@Z
 
 // FUNCTION: SHH360 0x825ef2b0 static ValidateName
+
+// FUNCTION: SHH360 0x83191530 static ??__E?s_dNotifyOnRefresh@TAIDatabaseMgr@@1U?$TArray@PAUTAIObjectBase@@@@A@@YAXXZ
+// FUNCTION: SHH360 0x832ded80 static ??__F?s_dNotifyOnRefresh@TAIDatabaseMgr@@1U?$TArray@PAUTAIObjectBase@@@@A@@YAXXZ

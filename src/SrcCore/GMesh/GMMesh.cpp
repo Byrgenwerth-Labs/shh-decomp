@@ -1048,3 +1048,8 @@ template THashNode<TResource<TMeshCapsuleInfo> >* THashAllocator<TResource<TMesh
 // FUNCTION: SHH360 0x82e9fac0 ??$Move@PAU?$TResource@UTMeshCapsuleInfo@@@@PAU1@@opt@@YAXPAU?$TResource@UTMeshCapsuleInfo@@@@00@Z
 // FUNCTION: SHH360 0x82e9fb58 ??1?$TResourceCache@UTMeshCapsuleInfo@@$0BH@$0A@@@QAA@XZ
 // FUNCTION: SHH360 0x82e9fbc8 ??1?$TResourceCache@UTMeshCapsuleInfo@@$0CL@$0A@@@QAA@XZ
+
+// FUNCTION: SHH360 0x831e4ac0 static ??__Eg_capsuleInfoCache@@YAXXZ
+// FUNCTION: SHH360 0x831e4b18 static ??__Eg_binaryCapsuleInfoCache@@YAXXZ
+// FUNCTION: SHH360 0x833141e0 static ??__Fg_capsuleInfoCache@@YAXXZ
+// FUNCTION: SHH360 0x833141f0 static ??__Fg_binaryCapsuleInfoCache@@YAXXZ

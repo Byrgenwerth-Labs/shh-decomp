@@ -89,3 +89,6 @@ const char* IPatrolNode::SlayEd_QueryDrawSpriteID() // FUNCTION: SHH 0x106d0810 
 // FUNCTION: SHH360 0x82662190 ?GetRTTIName@IPatrolNode@@SAPBDXZ
 // FUNCTION: SHH360 0x82662238 ??0?$TScriptDefTemplate@UIPatrolNode@@@@QAA@PBD0IH@Z
 // FUNCTION: SHH360 0x826624c0 ?GetRTTI@IPatrolNode@@SA?AUTTypeInfoPrim@@XZ
+
+// FUNCTION: SHH360 0x83192080 static ??__E__s_IPatrolNodeScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832df160 static ??__F__s_IPatrolNodeScriptDef@@YAXXZ

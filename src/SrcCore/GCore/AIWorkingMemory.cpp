@@ -1853,3 +1853,5 @@ template void TSimplePool<TAIWMFact>::Reset();
 // FUNCTION: SHH360 0x825e3728 ??$UninitializedCopy@PAPAUTAIWMFact@@PAPAU1@@opt@@YAXPAPAUTAIWMFact@@00@Z
 // FUNCTION: SHH360 0x825e3750 ??$Move@PAPAUTAIWMFact@@PAPAU1@@opt@@YAXPAPAUTAIWMFact@@00@Z
 // FUNCTION: SHH360 0x825e4ec0 ??$placement_new@UTAIWMFact@@@@YAPAUTAIWMFact@@PAX@Z
+
+// FUNCTION: SHH360 0x832ded70 static ??__Fm_dPossibleFacts@?1??FindFactHintMax@TAIWorkingMemory@@QAAPAUTAIWMFact@@PAUTAI@@W4EAIHintType@@IW4EAITacticsStrictnessLevel@@PAUTAIHintFilterSpecifier@@@Z@YAXXZ

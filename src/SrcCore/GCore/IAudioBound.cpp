@@ -91,3 +91,6 @@ void IAudioBound::DisplayDebugInfo() // FUNCTION: SHH 0x104b5450 // FUNCTION: SH
 // FUNCTION: SHH360 0x824f0e78 ?SetOwner@TCollisionBound@@QAAXPAUIObject@@@Z
 // FUNCTION: SHH360 0x824f0e80 ??1?$TScriptDefTemplate@UIAudioBound@@@@UAA@XZ
 // FUNCTION: SHH360 0x824f10c0 ??0?$TScriptDefTemplate@UIAudioBound@@@@QAA@PBD0IH@Z
+
+// FUNCTION: SHH360 0x831904f8 static ??__E__s_IAudioBoundScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832dea10 static ??__F__s_IAudioBoundScriptDef@@YAXXZ

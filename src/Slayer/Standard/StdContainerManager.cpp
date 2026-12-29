@@ -288,15 +288,15 @@ void TStdContainerManager::UnRegister(TStdContainerManaged* pContainer) // FUNCT
 
 
 
-
-
-
 }
 
-void TStdContainerManager::AddItem(TStdContainerManaged* pContainer) // FUNCTION: SHH 0x100a6350 // STUB: SHH360 0x827cff00
+void TStdContainerManager::AddItem(TStdContainerManaged* pContainer) // FUNCTION: SHH 0x100a6350 // FUNCTION: SHH360 0x827cff00
 {
+#ifdef _XBOX
 	ASSERT(m_pCritSec);
-
+#else
+	ASSERT(m_pCritSec);
+#endif
 	TCriticalSectionLocker __lock(*m_pCritSec);
 	if (!m_dRegisteredItems.GetDivisor())
 	{

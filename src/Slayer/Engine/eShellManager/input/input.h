@@ -11,16 +11,21 @@
 enum { MAX_INPUT_FRAMES = 60 };
 enum { MAX_NUM_KEYS = 256 };
 
+#ifdef _XBOX
+enum INPUT_DEVICE
+{
+	INPUT_DEVICE_INVALID = -1,
+#else
 typedef unsigned char INPUT_DEVICE;
 enum
 {
 	INPUT_DEVICE_INVALID = 0xff,
+#endif
 	INPUT_DEVICE_KEYBOARD = 0,
 	INPUT_DEVICE_MOUSE = 1,
 	INPUT_DEVICE_CONTROLLER = 2,
 	INPUT_DEVICE_COUNT = 3
 };
-
 #ifdef _XBOX
 enum INPUT_OBJECT
 {
@@ -119,14 +124,14 @@ struct TInputFrame
 	TArray<TInputData> m_rgdEvents[INPUT_DEVICE_COUNT];
 };
 
-// Device code uses the input interface's base and its device implementations.
 struct TInputDevice;
-
 struct TIF_Input : public TIF_Standard
 {
 	int m_lFrames;
 	int m_lQueued;
+#ifndef _XBOX
 	TInputFrame m_previousFrame; // Name inferred from the frame copy in Update.
+#endif
 	TInputFrame m_rgFrames[MAX_INPUT_FRAMES];
 	TArray<TInputDevice*> m_rgdlpDevices[INPUT_DEVICE_COUNT];
 	void (*m_pCallback)(INPUT_DEVICE, unsigned char, bool);
@@ -148,12 +153,7 @@ struct TIF_Input : public TIF_Standard
 	virtual void BlockAllDevicesUntilRelease(INPUT_DEVICE device);
 	virtual void UnBlockAllDevices();
 	virtual void ClearControllers();
-	unsigned char GetPortCount(INPUT_DEVICE device)
-	{
-		if (device >= INPUT_DEVICE_COUNT)
-			return 0;
-		return m_rgdlpDevices[device].Length();
-	}
+	unsigned char GetPortCount(INPUT_DEVICE device);
 	int DebugKeyState(unsigned int key);
 };
 #ifdef _XBOX
@@ -420,13 +420,28 @@ inline void TInputData::SetKeyState(const unsigned char keyID, const bool onOff)
 #endif
 
 
-inline TInputDevice* TIF_Input::GetDevice(INPUT_DEVICE device, unsigned char bDevID) // FUNCTION: SHH 0x101138f0
+inline TInputDevice* TIF_Input::GetDevice(INPUT_DEVICE device, unsigned char bDevID) // FUNCTION: SHH 0x101138f0 // FUNCTION: SHH360 0x8225aaa8
 {
+#ifdef _XBOX
+	if (device < 0 || device >= INPUT_DEVICE_COUNT)
+#else
 	if (device >= INPUT_DEVICE_COUNT)
+#endif
 		return 0;
 	if ((unsigned int)m_rgdlpDevices[device].Length() <= bDevID)
 		return 0;
 	return m_rgdlpDevices[device].At(bDevID);
+}
+
+inline unsigned char TIF_Input::GetPortCount(INPUT_DEVICE device) // FUNCTION: SHH360 0x822590e0
+{
+#ifdef _XBOX
+	if (device < 0 || device >= INPUT_DEVICE_COUNT)
+#else
+	if (device >= INPUT_DEVICE_COUNT)
+#endif
+		return 0;
+	return m_rgdlpDevices[device].Length();
 }
 
 enum INPUT_DEVID

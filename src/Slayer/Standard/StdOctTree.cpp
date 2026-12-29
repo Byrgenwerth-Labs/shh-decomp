@@ -79,19 +79,22 @@ unsigned int L_IndexMapper(unsigned int xc, unsigned int yc, unsigned int zc) //
 
 
 
-
-
-
-
-TOctTreeNode* TOctTreeNode::CreateChild(TOctTreeNode* pNode, unsigned int indxX, unsigned int indxY, unsigned int indxZ, TOctTreeObjectAllocator* pAllocator) // FUNCTION: SHH 0x1009f070 // STUB: SHH360 0x82c06ee8
+TOctTreeNode* TOctTreeNode::CreateChild(TOctTreeNode* pNode, unsigned int indxX, unsigned int indxY, unsigned int indxZ, TOctTreeObjectAllocator* pAllocator) // FUNCTION: SHH 0x1009f070 // FUNCTION: SHH360 0x82c06ee8
 {
+#ifdef _XBOX
+	float offset = pNode->m_worldSize / (float)(2 << pNode->m_depth) / 2.0f;
+#else
 	float offset = pNode->m_worldSize / (float)(2 << pNode->m_depth) / 2.0;
+#endif
 	TVector center = pNode->m_cubeBound.GetCenter();
 	center.x += indxX == 0 ? -offset : offset;
 	center.y += indxY == 0 ? -offset : offset;
 	center.z += indxZ == 0 ? -offset : offset;
-
+#ifdef _XBOX
+	float halfWidth = pAllocator->LoosenedHalfWidth(pNode) / 2.0f;
+#else
 	float halfWidth = pAllocator->LoosenedHalfWidth(pNode) / 2.0;
+#endif
 	TVector halfExtent(halfWidth, halfWidth, halfWidth);
 	TBoundBox box(center - halfExtent, center + halfExtent);
 	unsigned int index = L_IndexMapper(indxX, indxY, indxZ);
@@ -99,9 +102,6 @@ TOctTreeNode* TOctTreeNode::CreateChild(TOctTreeNode* pNode, unsigned int indxX,
 		pNode->m_children[index] = new TOctTreeNode(pNode->m_depth + 1, box.GetCenter(), pNode->m_worldSize, pAllocator);
 	return pNode->m_children[index];
 }
-
-
-
 
 
 

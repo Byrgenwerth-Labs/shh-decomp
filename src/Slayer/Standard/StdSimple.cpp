@@ -1586,3 +1586,7 @@ unsigned int StdCreateUniqueId(const unsigned char* pInput, int nLength) // FUNC
 // FUNCTION: SHH 0x10099b30 ??_ETCrc32@@UAEPAXI@Z // FUNCTION: SHH360 0x827cd108
 // FUNCTION: SHH 0x10099c10 ??_GTCrcPathList@@UAEPAXI@Z // FUNCTION: SHH360 0x827cd208
 // FUNCTION: SHH 0x10099c40 ??_ETIF_Standard@@UAEPAXI@Z // FUNCTION: SHH360 0x827cd278
+
+// FUNCTION: SHH360 0x83193a60 static ??__EtfilenamePathList@@YAXXZ
+// FUNCTION: SHH360 0x832df640 static ??__FInstStandard@@YAXXZ
+// FUNCTION: SHH360 0x832df658 static ??__FtfilenamePathList@@YAXXZ

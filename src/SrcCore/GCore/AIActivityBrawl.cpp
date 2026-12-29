@@ -441,7 +441,7 @@ void TAIActivityBrawl::SetAllMembersAlert() // FUNCTION: SHH 0x106de020 // FUNCT
 
 
 
-bool TAIActivityBrawl::VerifyFightOwners() // FUNCTION: SHH 0x106de080 // STUB: SHH360 0x8266b598
+bool TAIActivityBrawl::VerifyFightOwners() // FUNCTION: SHH 0x106de080 // FUNCTION: SHH360 0x8266b598
 {
 	bool bValid = false;
 	for (unsigned int i = 0; i < 4; ++i)
@@ -466,14 +466,14 @@ bool TAIActivityBrawl::VerifyFightOwners() // FUNCTION: SHH 0x106de080 // STUB: 
 
 	if (TAITools::GetElapsedTime() > m_fNewFightOwnerTime)
 	{
+#ifdef _XBOX
+		m_fNewFightOwnerTime = TAITools::GetElapsedTime() + 3.0f;
+#else
 		m_fNewFightOwnerTime = TAITools::GetElapsedTime() + 3.0;
+#endif
 	}
 
 	return bValid;
-
-
-
-
 
 
 

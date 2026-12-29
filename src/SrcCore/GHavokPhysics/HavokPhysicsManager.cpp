@@ -171,13 +171,13 @@ void physics::TPhysicsManager::DumpObjectsToLog() const // FUNCTION: SHH 0x10f95
 	}
 }
 
-
-void physics::TPhysicsManager::PreStepSimulation(float elapsed) // FUNCTION: SHH 0x10f953a0 // STUB: SHH360 0x829c1b28
+void physics::TPhysicsManager::PreStepSimulation(float elapsed) // FUNCTION: SHH 0x10f953a0 // FUNCTION: SHH360 0x829c1b28
 {	if (elapsed == 0.0) return;
-
+#ifdef _XBOX
+	float invElapsed = (float)(1.0f / elapsed);
+#else
 	float invElapsed = (float)(1.0 / elapsed);
-
-
+#endif
 	HAVOK_PUSH_TIMER("PreStepSimulation");
 	for (TEntityNode<TObjectInterface>* pNode = m_entityList.GetNext(); pNode; pNode = pNode->GetNext())
 	{

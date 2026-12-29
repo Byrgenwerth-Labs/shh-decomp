@@ -3211,7 +3211,7 @@ void HavokAnimationAPI::THavokSkeletonInst::GetBoneModelSpaceScale(int boneID, T
 
 
 
-void HavokAnimationAPI::THavokSkeletonInst::GetFacialBlendWeights(int numBlendShapes, float* weights) // FUNCTION: SHH 0x10fc5100 // STUB: SHH360 0x822486c8
+void HavokAnimationAPI::THavokSkeletonInst::GetFacialBlendWeights(int numBlendShapes, float* weights) // FUNCTION: SHH 0x10fc5100 // FUNCTION: SHH360 0x822486c8
 {
 	const hkArray<hkQsTransform>& poses = m_pHKPose->getPoseLocalSpace();
 
@@ -3221,7 +3221,6 @@ void HavokAnimationAPI::THavokSkeletonInst::GetFacialBlendWeights(int numBlendSh
 
 	ASSERT(numMappedBlendShapes == numBlendShapes);
 	s_TempWeights.SetLength(numBlendShapes, 0.0f);
-
 	int weightIndex = 0;
 	int numFacialWeightBones = m_pSkeletonData->GetNumFacialWeightBones();
 	for (int i = 0; i < numFacialWeightBones; ++i)
@@ -3230,22 +3229,23 @@ void HavokAnimationAPI::THavokSkeletonInst::GetFacialBlendWeights(int numBlendSh
 		const hkVector4& T = poses[boneId].getTranslation();
 		const hkVector4& S = poses[boneId].getScale();
 		float Tx = -T(0);
+#ifdef _XBOX
+		float Sx = static_cast<float>(S(0) - 1.0f);
+		float Sy = static_cast<float>(S(1) - 1.0f);
+		float Sz = static_cast<float>(S(2) - 1.0f);
+#else
 		float Sx = static_cast<float>(S(0) - 1.0);
 		float Sy = static_cast<float>(S(1) - 1.0);
 		float Sz = static_cast<float>(S(2) - 1.0);
-
+#endif
 		hkQuaternion hkQ; hkQ = poses[boneId].getRotation();
 		TVector E; ExtractEulerFunc(kEulerRotationOrder_XYZ, hkQ, E);
-
 		s_TempWeights.At(weightIndex++) = (Tx < 0.0) ? 0.0f : ((Tx > 1.0) ? 1.0f : Tx);
 		s_TempWeights.At(weightIndex++) = (T(1) < 0.0) ? 0.0f : ((T(1) > 1.0) ? 1.0f : T(1));
 		s_TempWeights.At(weightIndex++) = (T(2) < 0.0) ? 0.0f : ((T(2) > 1.0) ? 1.0f : T(2));
 		s_TempWeights.At(weightIndex++) = (E.x < 0.0) ? 0.0f : ((E.x > 1.0) ? 1.0f : E.x);
 		s_TempWeights.At(weightIndex++) = (E.y < 0.0) ? 0.0f : ((E.y > 1.0) ? 1.0f : E.y);
 		s_TempWeights.At(weightIndex++) = (E.z < 0.0) ? 0.0f : ((E.z > 1.0) ? 1.0f : E.z);
-
-
-
 		s_TempWeights.At(weightIndex++) = (Sx < 0.0) ? 0.0f : ((Sx > 1.0) ? 1.0f : Sx);
 		s_TempWeights.At(weightIndex++) = (Sy < 0.0) ? 0.0f : ((Sy > 1.0) ? 1.0f : Sy);
 		s_TempWeights.At(weightIndex++) = (Sz < 0.0) ? 0.0f : ((Sz > 1.0) ? 1.0f : Sz);

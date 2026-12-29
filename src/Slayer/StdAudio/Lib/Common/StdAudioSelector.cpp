@@ -260,3 +260,13 @@ int StdAudio::StdAudioSelector::SelectSequential() // FUNCTION: SHH 0x10c5d370 /
 
 // Xbox 360 inline and compiler-generated functions.
 // FUNCTION: SHH360 0x82bd75c8 ?RandomUnsignedInt@StdAudioMath@StdAudio@@SAII@Z
+
+// FUNCTION: SHH360 0x8319d298 static ??__ESA_NAME_DEFAULT_CONTEXT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x8319d2d8 static ??__ESA_NAME_LOADING_CONTEXT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x8319d318 static ??__ESA_NAME_INPUT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x8319d358 static ??__ESA_NAME_OUTPUT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x8319d398 static ??__EcsafStereoDownmixLeft@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x832e1618 static ??__FSA_NAME_DEFAULT_CONTEXT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x832e1628 static ??__FSA_NAME_LOADING_CONTEXT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x832e1638 static ??__FSA_NAME_INPUT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x832e1648 static ??__FSA_NAME_OUTPUT@StdAudio@@YAXXZ

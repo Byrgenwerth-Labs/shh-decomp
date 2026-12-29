@@ -268,49 +268,6 @@ void TScriptBindSystem::FlagScriptBoundResources() // FUNCTION: SHH 0x1118f940
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 inline TAnimBind::TAnimBind()
 {
 	m_refCount = 0;
@@ -474,13 +431,57 @@ void TScriptBindSystem::LevelInitScriptBind(TScriptBind& rBind) // FUNCTION: SHH
 	rBind.m_bLoadSequence = bMatched ^ rBind.m_bExclude;
 }
 
-bool TScriptBindSystem::CheckScriptBind(scripting::TSequence* pSequence) // FUNCTION: SHH 0x11190670 // STUB: SHH360 0x827ea5b8
+bool TScriptBindSystem::CheckScriptBind(scripting::TSequence* pSequence) // FUNCTION: SHH 0x11190670 // FUNCTION: SHH360 0x827ea5b8
 {
 	bool bLoadSequence = true;
 	bool bHasSequenceBinds = false;
 	bool bHasNegativeBind = false;
 	bool bThisIsNegativeBind = false;
+#ifdef _XBOX
 	ASSERT(pSequence != NULL);
+#else
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	ASSERT(pSequence != NULL);
+#endif
 	if (pSequence)
 	{
 		const TArray<TString>& ScriptBinds = pSequence->GetScriptBinds();
@@ -488,7 +489,6 @@ bool TScriptBindSystem::CheckScriptBind(scripting::TSequence* pSequence) // FUNC
 		{
 			int a = 1; // QUIRK: Original debug breakpoint stub preserved under /Od.
 		}
-
 		const TString* itScriptBind = ScriptBinds.Begin();
 		const TString* itScriptBindEnd = ScriptBinds.End();
 		for (; itScriptBind != itScriptBindEnd; ++itScriptBind)
@@ -968,11 +968,11 @@ template void TXMLPropertyTextStreamWriter::XML_ElementList<TInteractiveMeshScri
 
 
 
-// FUNCTION: SHH 0x11194a80 ??$XML_DeserializeDelegate@UTInteractiveMeshScriptBindsXML@@@TXMLDataLoader@@SA_NPBDAAUTInteractiveMeshScriptBindsXML@@ABUTFileName@@IP6APAXAAUTArchive@@H2PAX@Z@Z // STUB: SHH360 0x827e9438
+// FUNCTION: SHH 0x11194a80 ??$XML_DeserializeDelegate@UTInteractiveMeshScriptBindsXML@@@TXMLDataLoader@@SA_NPBDAAUTInteractiveMeshScriptBindsXML@@ABUTFileName@@IP6APAXAAUTArchive@@H2PAX@Z@Z // FUNCTION: SHH360 0x827e9438
 template bool TXMLDataLoader::XML_DeserializeDelegate<TInteractiveMeshScriptBindsXML>(const char*, TInteractiveMeshScriptBindsXML&, const TFileName&, unsigned int, void* (*)(TArchive&, int, const TFileName&, void*));
 // FUNCTION: SHH 0x11194fc0 ??$XML_SerializeBinaryOnlyIfNeeded@UTInteractiveMeshScriptBindsXML@@@TXMLDataLoader@@SAXAAUTInteractiveMeshScriptBindsXML@@ABUTFileName@@I@Z // STUB: SHH360 0x827eeca0
 template void TXMLDataLoader::XML_SerializeBinaryOnlyIfNeeded<TInteractiveMeshScriptBindsXML>(TInteractiveMeshScriptBindsXML&, const TFileName&, unsigned int);
-// FUNCTION: SHH 0x111954d0 ??$XML_DeserializeDelegate@UTScriptBindSystem@@@TXMLDataLoader@@SA_NPBDAAUTScriptBindSystem@@ABUTFileName@@IP6APAXAAUTArchive@@H2PAX@Z@Z // STUB: SHH360 0x827e9598
+// FUNCTION: SHH 0x111954d0 ??$XML_DeserializeDelegate@UTScriptBindSystem@@@TXMLDataLoader@@SA_NPBDAAUTScriptBindSystem@@ABUTFileName@@IP6APAXAAUTArchive@@H2PAX@Z@Z // FUNCTION: SHH360 0x827e9598
 template bool TXMLDataLoader::XML_DeserializeDelegate<TScriptBindSystem>(const char*, TScriptBindSystem&, const TFileName&, unsigned int, void* (*)(TArchive&, int, const TFileName&, void*));
 // FUNCTION: SHH 0x11195a50 ??$XML_SerializeBinaryOnlyIfNeeded@UTScriptBindSystem@@@TXMLDataLoader@@SAXAAUTScriptBindSystem@@ABUTFileName@@I@Z // STUB: SHH360 0x827edbe0
 template void TXMLDataLoader::XML_SerializeBinaryOnlyIfNeeded<TScriptBindSystem>(TScriptBindSystem&, const TFileName&, unsigned int);

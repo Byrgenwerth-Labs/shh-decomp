@@ -331,3 +331,8 @@ template void TArray<TStandardPersistent::TPair>::OnHeapReset();
 // FUNCTION: SHH360 0x82336ad0 ??0TStandardPersistent@@QAA@XZ
 // FUNCTION: SHH360 0x82336cd8 ??1TStandardPersistent@@QAA@XZ
 // FUNCTION: SHH360 0x82336e10 ??_GTStandardPersistent@@QAAPAXI@Z
+
+// FUNCTION: SHH360 0x8318d548 static ??__Es_dTempObjects@@YAXXZ
+// FUNCTION: SHH360 0x832ddf90 static ??__FidCameraManager@?1??Create@TStandardPersistent@@QAAXXZ@YAXXZ
+// FUNCTION: SHH360 0x832ddfa0 static ??__FidPlayer1@?7??Create@TStandardPersistent@@QAAXABUTString@@H@Z@YAXXZ
+// FUNCTION: SHH360 0x832ddfb0 static ??__Fs_dTempObjects@@YAXXZ

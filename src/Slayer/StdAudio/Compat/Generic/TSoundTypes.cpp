@@ -184,3 +184,14 @@ void TSoundEmitterParams::Prop_Serialize(TPropertySystem* pPropSystem) // FUNCTI
 // Xbox 360 inline and compiler-generated functions.
 // FUNCTION: SHH360 0x82bf6af0 ??0TSoundListener_Base@@QAA@XZ
 // FUNCTION: SHH360 0x82bf6be8 ??0TSoundEmitter_Base@@QAA@XZ
+
+// FUNCTION: SHH360 0x8319f6b8 static ??__ESA_NAME_DEFAULT_CONTEXT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x8319f6f8 static ??__ESA_NAME_LOADING_CONTEXT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x8319f738 static ??__ESA_NAME_INPUT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x8319f778 static ??__ESA_NAME_OUTPUT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x8319f7b8 static ??__EcsafStereoDownmixLeft@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x8319f898 static ??__Eg_FourChannelEmitterAzimuths@@YAXXZ
+// FUNCTION: SHH360 0x832e1b88 static ??__FSA_NAME_DEFAULT_CONTEXT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x832e1b98 static ??__FSA_NAME_LOADING_CONTEXT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x832e1ba8 static ??__FSA_NAME_INPUT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x832e1bb8 static ??__FSA_NAME_OUTPUT@StdAudio@@YAXXZ

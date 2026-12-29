@@ -73,18 +73,18 @@ bool g_ShuttingDown;
 
 
 
-void GAMEMODULES::GameInitInput(float& elapse, unsigned int& flags) // FUNCTION: SHH 0x10f66d80 // STUB: SHH360 0x829f2040
+void GAMEMODULES::GameInitInput(float& elapse, unsigned int& flags) // FUNCTION: SHH 0x10f66d80 // FUNCTION: SHH360 0x829f2040
 {
 	IStandard->base.pIF->pInput = Input_ConstructInterface();
-
-
-
+#ifdef _XBOX
+	ASSERT(IStandard->base.pIF->pInput);
+#else
 
 
 	ASSERT(IStandard->base.pIF->pInput);
+#endif
 	IStandard->base.pIF->pInput->Init(TShellInterface::GetInterface()->GetWindowHandle());
 }
-
 
 
 

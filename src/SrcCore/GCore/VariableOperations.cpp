@@ -648,3 +648,8 @@ template IInstance* TScriptDefTemplate<IVariableUpdate>::CreateDefaultInstance()
 // FUNCTION: SHH360 0x823497d8 ??1IVariableUpdate@@UAA@XZ
 // FUNCTION: SHH360 0x82349f88 ??$Prop_Controller_Add_@UTUpdateVariableController@@@TScriptDef@@QAAPAUTProperty@@PBDAAUTUpdateVariableController@@0H@Z
 // FUNCTION: SHH360 0x82349fa8 ??$Prop_Controller_Add_@UTTestVariableController@@@TScriptDef@@QAAPAUTProperty@@PBDAAUTTestVariableController@@0H@Z
+
+// FUNCTION: SHH360 0x8318d5b8 static ??__E__s_IVariableTestScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x8318d628 static ??__E__s_IVariableUpdateScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832ddfc0 static ??__F__s_IVariableTestScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832ddfd0 static ??__F__s_IVariableUpdateScriptDef@@YAXXZ

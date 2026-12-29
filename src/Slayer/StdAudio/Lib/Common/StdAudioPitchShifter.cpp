@@ -327,3 +327,13 @@ long StdAudio::StdAudioPitchShifter::GetProperties(char* pProperties, bool bSwap
 
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x10c4dd30 ??_GStdAudioPitchShifter@StdAudio@@UAEPAXI@Z // FUNCTION: SHH360 0x82bcd320
+
+// FUNCTION: SHH360 0x8319bca8 static ??__ESA_NAME_DEFAULT_CONTEXT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x8319bce8 static ??__ESA_NAME_LOADING_CONTEXT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x8319bd28 static ??__ESA_NAME_INPUT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x8319bd68 static ??__ESA_NAME_OUTPUT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x8319bda8 static ??__EcsafStereoDownmixLeft@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x832e12d8 static ??__FSA_NAME_DEFAULT_CONTEXT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x832e12e8 static ??__FSA_NAME_LOADING_CONTEXT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x832e12f8 static ??__FSA_NAME_INPUT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x832e1308 static ??__FSA_NAME_OUTPUT@StdAudio@@YAXXZ

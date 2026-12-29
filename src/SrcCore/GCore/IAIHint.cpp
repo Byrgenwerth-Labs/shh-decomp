@@ -1764,3 +1764,6 @@ template void* TControllerItemInterface<TAIHintDependency::TAIHintDependencyInfo
 // FUNCTION: SHH360 0x82652268 ??$MoveOpt@PAUTAIHintDependency@@PAU1@@detail@opt@@YAXPAUTAIHintDependency@@00U?$IsPODTag@$0A@@01@@Z
 // FUNCTION: SHH360 0x82652330 ??$UninitializedCopy@PAUTAIHintDependency@@PAU1@@opt@@YAXPAUTAIHintDependency@@00@Z
 // FUNCTION: SHH360 0x82652b08 ??$Prop_AddGrpList_@UTAIHintDependency@@@TScriptDef@@QAAPAUTProperty@@PBDAAU?$TArray@UTAIHintDependency@@@@FG0H@Z
+
+// FUNCTION: SHH360 0x831919e0 static ??__E__s_IAIHintScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832df060 static ??__F__s_IAIHintScriptDef@@YAXXZ

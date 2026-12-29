@@ -222,3 +222,8 @@ template IInstancePtr<IAmbushHint>& TArray<IInstancePtr<IAmbushHint> >::At(int);
 // FUNCTION: SHH360 0x82654648 ?GetRTTI@IAmbushBound@@SA?AUTTypeInfoPrim@@XZ
 // FUNCTION: SHH360 0x82654680 ?GetRTTI@IAmbushHint@@SA?AUTTypeInfoPrim@@XZ
 // FUNCTION: SHH360 0x82654888 ??A?$TArray@U?$IInstancePtr@UIAmbushHint@@@@@@QAAAAU?$IInstancePtr@UIAmbushHint@@@@H@Z
+
+// FUNCTION: SHH360 0x83191ac0 static ??__E__s_IAmbushHintScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x83191b30 static ??__E__s_IAmbushBoundScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832df080 static ??__F__s_IAmbushHintScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832df090 static ??__F__s_IAmbushBoundScriptDef@@YAXXZ

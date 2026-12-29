@@ -397,3 +397,13 @@ StdAudio::SA_ERROR StdAudio::StdAudioPositioner::SetFalloffCurve(int falloffCurv
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x10c51910 ??_GStdAudioPositioner@StdAudio@@UAEPAXI@Z // FUNCTION: SHH360 0x82bcf518
 // FUNCTION: SHH 0x10c51950 ??1StdAudioPositionerBase@StdAudio@@UAE@XZ // FUNCTION: SHH360 0x82bcf0f8
+
+// FUNCTION: SHH360 0x8319c1b8 static ??__ESA_NAME_DEFAULT_CONTEXT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x8319c1f8 static ??__ESA_NAME_LOADING_CONTEXT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x8319c238 static ??__ESA_NAME_INPUT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x8319c278 static ??__ESA_NAME_OUTPUT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x8319c2b8 static ??__EcsafStereoDownmixLeft@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x832e1398 static ??__FSA_NAME_DEFAULT_CONTEXT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x832e13a8 static ??__FSA_NAME_LOADING_CONTEXT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x832e13b8 static ??__FSA_NAME_INPUT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x832e13c8 static ??__FSA_NAME_OUTPUT@StdAudio@@YAXXZ

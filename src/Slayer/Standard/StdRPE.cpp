@@ -392,3 +392,6 @@ template void opt::Destroy(TIndexEntry*, TIndexEntry*);
 // FUNCTION: SHH 0x10ca0b80 ?Add@?$TArray@PAUTRPEGroup@TResourcePack@@@@QAEHABQAUTRPEGroup@TResourcePack@@@Z // FUNCTION: SHH360 0x82c15ae0
 // FUNCTION: SHH 0x10ca0c70 ?Expand@?$TArray@UTIndexEntry@TResourcePack@@@@AAEXH@Z // FUNCTION: SHH360 0x82c15bc0
 // FUNCTION: SHH 0x10ca0f10 ?SetLength@?$TArray@UTIndexEntry@TResourcePack@@@@QAEXHABUTIndexEntry@TResourcePack@@@Z // FUNCTION: SHH360 0x82c15e28
+
+// FUNCTION: SHH360 0x8319fa68 static ??__E?s_dRPEGroup@TResourcePack@@2U?$TArray@PAUTRPEGroup@TResourcePack@@@@A@@YAXXZ
+// FUNCTION: SHH360 0x832e1c90 static ??__F?s_dRPEGroup@TResourcePack@@2U?$TArray@PAUTRPEGroup@TResourcePack@@@@A@@YAXXZ

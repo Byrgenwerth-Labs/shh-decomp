@@ -638,3 +638,13 @@ template void TXMLPropertyBinaryStreamWriter::XML_ChildValueList<int>(TXMLProper
 // Xbox 360 inline and compiler-generated functions.
 // FUNCTION: SHH360 0x82bc2b58 ??0?$StdAudioArray@H@StdAudio@@QAA@XZ
 // FUNCTION: SHH360 0x82bc2b70 ??1?$StdAudioArray@H@StdAudio@@QAA@XZ
+
+// FUNCTION: SHH360 0x8319a680 static ??__ESA_NAME_DEFAULT_CONTEXT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x8319a6c0 static ??__ESA_NAME_LOADING_CONTEXT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x8319a700 static ??__ESA_NAME_INPUT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x8319a740 static ??__ESA_NAME_OUTPUT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x8319a780 static ??__EcsafStereoDownmixLeft@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x832e0f88 static ??__FSA_NAME_DEFAULT_CONTEXT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x832e0f98 static ??__FSA_NAME_LOADING_CONTEXT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x832e0fa8 static ??__FSA_NAME_INPUT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x832e0fb8 static ??__FSA_NAME_OUTPUT@StdAudio@@YAXXZ

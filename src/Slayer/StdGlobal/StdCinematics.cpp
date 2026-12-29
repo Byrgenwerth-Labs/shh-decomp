@@ -483,16 +483,16 @@ void TAnimatedCinematicData::Resource_GetDependencies(TArchiveReadFile& archive,
 
 
 
-
-
-
-
-
-
-void TAnimatedCinematicData::IntegrateSequentialShot(TAnimatedCinematicData* pNextShot) // FUNCTION: SHH 0x10eed7d0 // STUB: SHH360 0x829fdde0
+void TAnimatedCinematicData::IntegrateSequentialShot(TAnimatedCinematicData* pNextShot) // FUNCTION: SHH 0x10eed7d0 // FUNCTION: SHH360 0x829fdde0
 {
+#ifdef _XBOX
 	ASSERTMSG((m_pCamera == NULL) == (pNextShot->m_pCamera == NULL), TErrorString("You have a chain of cinematics (%s), but some have cameras while others don't.  They must either all have cameras or none have cameras.", m_filename.GetFilePath(KEEP_EXT)));
+#else
 
+
+
+	ASSERTMSG((m_pCamera == NULL) == (pNextShot->m_pCamera == NULL), TErrorString("You have a chain of cinematics (%s), but some have cameras while others don't.  They must either all have cameras or none have cameras.", m_filename.GetFilePath(KEEP_EXT)));
+#endif
 	m_dShotNameList.Add(pNextShot->m_dShotNameList);
 	m_dShot.Add(pNextShot->m_dShot);
 	for (int i = 1; i < m_dShot.Length(); ++i)

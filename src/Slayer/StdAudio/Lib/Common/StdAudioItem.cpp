@@ -474,3 +474,13 @@ template StdAudioItem* StdAudioItem::Lock<StdAudioItem>(int);
 
 // Xbox 360 inline and compiler-generated functions.
 // FUNCTION: SHH360 0x82bc4d50 ?Length@?$THashMulti@PAUStdAudioItem@StdAudio@@@@QBAIXZ
+
+// FUNCTION: SHH360 0x8319aa18 static ??__ESA_NAME_DEFAULT_CONTEXT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x8319aa58 static ??__ESA_NAME_LOADING_CONTEXT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x8319aa98 static ??__ESA_NAME_INPUT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x8319aad8 static ??__ESA_NAME_OUTPUT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x8319ab18 static ??__EcsafStereoDownmixLeft@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x832e1018 static ??__FSA_NAME_DEFAULT_CONTEXT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x832e1028 static ??__FSA_NAME_LOADING_CONTEXT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x832e1038 static ??__FSA_NAME_INPUT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x832e1048 static ??__FSA_NAME_OUTPUT@StdAudio@@YAXXZ

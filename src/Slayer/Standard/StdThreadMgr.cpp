@@ -282,3 +282,7 @@ template void TArray<TThreadManagerNotifyCallback>::Erase(TThreadManagerNotifyCa
 // FUNCTION: SHH360 0x827e8120 ??$Destroy@PAP6AXABUTThreadInfo@@W4eThreadManagerNotifyType@@@Z@opt@@YAXPAP6AXABUTThreadInfo@@W4eThreadManagerNotifyType@@@Z2@Z
 // FUNCTION: SHH360 0x827e8128 ??$UninitializedCopy@PAP6AXABUTThreadInfo@@W4eThreadManagerNotifyType@@@ZPAP6AX01@Z@opt@@YAXPAP6AXABUTThreadInfo@@W4eThreadManagerNotifyType@@@Z22@Z
 // FUNCTION: SHH360 0x827e81f8 ??$Move@PAP6AXABUTThreadInfo@@W4eThreadManagerNotifyType@@@ZPAP6AX01@Z@opt@@YAXPAP6AXABUTThreadInfo@@W4eThreadManagerNotifyType@@@Z22@Z
+
+// FUNCTION: SHH360 0x83193b90 static ??__E?s_threads@TThreadManager@@0PAUTThreadInfo@@A@@YAXXZ
+// FUNCTION: SHH360 0x83193bc8 static ??__E?s_callbacks@TThreadManager@@0U?$TArray@P6AXABUTThreadInfo@@W4eThreadManagerNotifyType@@@Z@@A@@YAXXZ
+// FUNCTION: SHH360 0x832df7e0 static ??__F?s_callbacks@TThreadManager@@0U?$TArray@P6AXABUTThreadInfo@@W4eThreadManagerNotifyType@@@Z@@A@@YAXXZ

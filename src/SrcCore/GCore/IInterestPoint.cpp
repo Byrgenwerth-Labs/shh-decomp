@@ -91,3 +91,6 @@ const char* IInterestPoint::SlayEd_QueryDrawSpriteID() // FUNCTION: SHH 0x106c4f
 // FUNCTION: SHH360 0x82659c78 ?GetRTTIName@IInterestPoint@@SAPBDXZ
 // FUNCTION: SHH360 0x82659d70 ??0?$TScriptDefTemplate@UIInterestPoint@@@@QAA@PBD0IH@Z
 // FUNCTION: SHH360 0x82659ff8 ?GetRTTI@IInterestPoint@@SA?AUTTypeInfoPrim@@XZ
+
+// FUNCTION: SHH360 0x83191d60 static ??__E__s_IInterestPointScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832df0e0 static ??__F__s_IInterestPointScriptDef@@YAXXZ

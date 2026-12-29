@@ -477,3 +477,13 @@ StdAudio::SA_ERROR StdAudio::StdAudioEffect::BecomeBusProcess() // FUNCTION: SHH
 // FUNCTION: SHH360 0x82bbdb98 ??$LockTurn@UStdAudioGroup@StdAudio@@@StdAudioItem@StdAudio@@QAAPAUStdAudioGroup@1@H@Z
 // FUNCTION: SHH360 0x82bbdbe0 ??$LockTurn@UStdAudioPlug@StdAudio@@@StdAudioItem@StdAudio@@QAAPAUStdAudioPlug@1@H@Z
 // FUNCTION: SHH360 0x82bbdc28 ??$LockTurn@UStdAudioPatchFloat@StdAudio@@@StdAudioItem@StdAudio@@QAAPAUStdAudioPatchFloat@1@H@Z
+
+// FUNCTION: SHH360 0x83199900 static ??__ESA_NAME_DEFAULT_CONTEXT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x83199940 static ??__ESA_NAME_LOADING_CONTEXT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x83199980 static ??__ESA_NAME_INPUT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x831999c0 static ??__ESA_NAME_OUTPUT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x83199a00 static ??__EcsafStereoDownmixLeft@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x832e0d88 static ??__FSA_NAME_DEFAULT_CONTEXT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x832e0d98 static ??__FSA_NAME_LOADING_CONTEXT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x832e0da8 static ??__FSA_NAME_INPUT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x832e0db8 static ??__FSA_NAME_OUTPUT@StdAudio@@YAXXZ

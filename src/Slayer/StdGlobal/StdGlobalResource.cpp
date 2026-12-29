@@ -6124,3 +6124,6 @@ template void TArray<TResourceManager::TMemoryRefinement>::Reset();
 // FUNCTION: SHH360 0x82a1d250 ?Clear@?$TArray@UTFileName@@@@QAAXXZ
 // FUNCTION: SHH360 0x82a1d330 ?Expand@?$TArray@PAUTResource_Base@@@@AAAXH@Z
 // FUNCTION: SHH360 0x82a1da30 ?Add@?$TArray@PAUTResource_Base@@@@QAAHABQAUTResource_Base@@@Z
+
+// FUNCTION: SHH360 0x831958d8 static ??__Es_looseAssetOnlyFiles@@YAXXZ
+// FUNCTION: SHH360 0x832e0280 static ??__Fs_looseAssetOnlyFiles@@YAXXZ

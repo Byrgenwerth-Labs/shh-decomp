@@ -521,3 +521,12 @@ template IInstance* TScriptDefTemplate<INavMeshSwitch>::CreateDefaultInstance();
 // FUNCTION: SHH360 0x8265bfc0 ??$UninitializedCopyOpt@PAUTNavMeshSwitchEvent@INavMeshSwitch@@PAU12@@detail@opt@@YAXPAUTNavMeshSwitchEvent@INavMeshSwitch@@00U?$IsPODTag@$0A@@01@@Z
 // FUNCTION: SHH360 0x8265c120 ??$Move@PAUTNavMeshSwitchEvent@INavMeshSwitch@@PAU12@@opt@@YAXPAUTNavMeshSwitchEvent@INavMeshSwitch@@00@Z
 // FUNCTION: SHH360 0x8265c8c8 ??$Prop_AddGrpList_@UTNavMeshSwitchEvent@INavMeshSwitch@@@TScriptDef@@QAAPAUTProperty@@PBDAAU?$TArray@UTNavMeshSwitchEvent@INavMeshSwitch@@@@FG0H@Z
+
+// FUNCTION: SHH360 0x83191dd0 static ??__E__s_INavMeshSwitchScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x83191e40 static ??__EidsNone@@YAXXZ
+// FUNCTION: SHH360 0x83191e80 static ??__EidsEnabled@@YAXXZ
+// FUNCTION: SHH360 0x83191ec0 static ??__E?s_dFlagNames@INavMeshSwitch@@1U?$TArray@UTIDString@@@@A@@YAXXZ
+// FUNCTION: SHH360 0x832df0f0 static ??__FidsNone@@YAXXZ
+// FUNCTION: SHH360 0x832df100 static ??__FidsEnabled@@YAXXZ
+// FUNCTION: SHH360 0x832df110 static ??__F__s_INavMeshSwitchScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832df120 static ??__F?s_dFlagNames@INavMeshSwitch@@1U?$TArray@UTIDString@@@@A@@YAXXZ

@@ -773,7 +773,6 @@ TAI* TAITools::GetCharacterAI(unsigned int hObject) // FUNCTION: SHH 0x10612e90 
 	return 0;
 }
 
-
 ICharacter* TAITools::FastCharacterCast(unsigned int hObject) // FUNCTION: SHH 0x10612ef0 // FUNCTION: SHH360 0x825deec0
 {
 	IObject* pObject = TGO::GetObject(hObject, false);
@@ -791,14 +790,16 @@ ICharacter* TAITools::FastCharacterCast(IObject* pObject) // FUNCTION: SHH 0x106
 	return 0;
 }
 
-void TAITools::ApplyVerticalDisregardToPoint(TAI* pAI, TVector& vPos) // FUNCTION: SHH 0x10612f40 // STUB: SHH360 0x825def00
+void TAITools::ApplyVerticalDisregardToPoint(TAI* pAI, TVector& vPos) // FUNCTION: SHH 0x10612f40 // FUNCTION: SHH360 0x825def00
 {
-
-
+#ifdef _XBOX
+	ASSERT(pAI);
+#else
 
 
 
 	ASSERT(pAI);
+#endif
 	float fMax = pAI->GetAttributes()->Get_VerticalDisregardDistance();
 	if (fMax > 0.0f)
 	{
@@ -1337,7 +1338,7 @@ bool TAITools::ShouldAttack(TAI* pAI, unsigned int hObject, bool bCheckCinematic
 
 
 
-void TAITools::FindHints(TAI* pAI, EAIHintType eHintType, TArray<IInstancePtr<IAIHint> >& dHints, TAIHintValidatorStruct* pValidator, float fMaxDist) // FUNCTION: SHH 0x106143b0 // STUB: SHH360 0x825e0ef8
+void TAITools::FindHints(TAI* pAI, EAIHintType eHintType, TArray<IInstancePtr<IAIHint> >& dHints, TAIHintValidatorStruct* pValidator, float fMaxDist) // FUNCTION: SHH 0x106143b0 // FUNCTION: SHH360 0x825e0ef8
 {
 
 
@@ -1361,15 +1362,14 @@ void TAITools::FindHints(TAI* pAI, EAIHintType eHintType, TArray<IInstancePtr<IA
 
 
 
-
-
-
-
+#ifdef _XBOX
+	ASSERTMSG(pAI, "Invalid AI ptr passed to TAITools::FindHints().");
+#else
 
 
 
 	ASSERTMSG(pAI, "Invalid AI ptr passed to TAITools::FindHints().");
-
+#endif
 	if (eHintType == HINTTYPE_INVALID)
 	{
 		if (fMaxDist == 0.0)

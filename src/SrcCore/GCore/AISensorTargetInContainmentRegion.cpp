@@ -97,7 +97,7 @@ bool TAISensorTargetInContainmentRegion::UpdateSensor() // FUNCTION: SHH 0x10695
 
 
 
-bool TAISensorTargetInContainmentRegion::UpdateTarget() // FUNCTION: SHH 0x106952d0 // STUB: SHH360 0x8263c7b8
+bool TAISensorTargetInContainmentRegion::UpdateTarget() // FUNCTION: SHH 0x106952d0 // FUNCTION: SHH360 0x8263c7b8
 {
 	IContainmentRegion* pRegion = m_pAI->GetBrain()->Get_ContainmentRegion();
 	if (!m_pAI->GetBrain()->Get_TargetObject() || !m_pAI->GetBrain()->Get_ContainmentRegion())
@@ -122,13 +122,13 @@ bool TAISensorTargetInContainmentRegion::UpdateTarget() // FUNCTION: SHH 0x10695
 		m_pAI->GetBrain()->Set_TargetInContainmentRegion(true);
 		return false;
 	}
-
-
 	// Test the middle of the body rather than the feet.
 
+#ifdef _XBOX
+	vTargetPos += m_pAI->GetOrientationPlane().n * (m_pAI->m_pCharacter->GetPrimaryBoundRadius() * 0.5f);
+#else
 	vTargetPos += m_pAI->GetOrientationPlane().n * (m_pAI->m_pCharacter->GetPrimaryBoundRadius() * 0.5);
-
-
+#endif
 
 
 	bool bWasInRegion = m_pAI->GetBrain()->Get_TargetInContainmentRegion();

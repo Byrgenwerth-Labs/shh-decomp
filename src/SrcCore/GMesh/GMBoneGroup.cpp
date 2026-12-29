@@ -441,3 +441,7 @@ template void TXMLDataLoader::XML_SerializeBinaryOnlyIfNeeded<TBoneNameSerialize
 // FUNCTION: SHH360 0x82e9bf40 ??$Serialize@UTBoneGroupList@TBoneNameSerializer@@@TXMLPropertyBinaryStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTBoneGroupList@TBoneNameSerializer@@AAUTArchive@@@Z
 // FUNCTION: SHH360 0x82e9c020 ??$Serialize@UTBoneGroupList@TBoneNameSerializer@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTBoneGroupList@TBoneNameSerializer@@AAUTArchive@@@Z
 // FUNCTION: SHH360 0x82e9c028 ??$Deserialize@UTBoneGroupList@TBoneNameSerializer@@@TXMLPropertyTextStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTBoneGroupList@TBoneNameSerializer@@PBUTXMLPropNodeLink@@@Z
+
+// FUNCTION: SHH360 0x831e4a50 static ??__E?m_boneGroups@TGMBoneGroupFactory@@0U?$TArray@UTBoneGroupsEntry@TGMBoneGroupFactory@@@@A@@YAXXZ
+// FUNCTION: SHH360 0x83314178 static ??__FBONE_GROUP_NAMES@?1??BONE_GROUP_NAMES@@YAABUTIDString@@H@Z@YAXXZ
+// FUNCTION: SHH360 0x833141d0 static ??__F?m_boneGroups@TGMBoneGroupFactory@@0U?$TArray@UTBoneGroupsEntry@TGMBoneGroupFactory@@@@A@@YAXXZ

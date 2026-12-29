@@ -1,3 +1,6 @@
+#ifdef _XBOX
+#include <xtl.h>
+#endif
 #include "pcStdFile.h"
 #include "../../Standard/StdFile.h"
 #include "../../Standard/StdFileName.h"
@@ -6,9 +9,6 @@
 #include <io.h>
 #include <stdlib.h>
 // flags-x360: /GS-
-
-
-
 
 
 
@@ -213,7 +213,7 @@ bool Dir_Change(const TFileName& dir) // FUNCTION: SHH 0x10c15bb0 // FUNCTION: S
 
 
 
-bool Dir_Find(TArray<TRefFile *>& dDstList, const TFileName& filespec, bool getFiles, bool getDirs, bool getHidden) // FUNCTION: SHH 0x10c15bd0 // STUB: SHH360 0x82c53dc8
+bool Dir_Find(TArray<TRefFile *>& dDstList, const TFileName& filespec, bool getFiles, bool getDirs, bool getHidden) // FUNCTION: SHH 0x10c15bd0 // FUNCTION: SHH360 0x82c53dc8
 {
 	ClearAndDelete(dDstList);
 

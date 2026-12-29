@@ -81,3 +81,6 @@ void ITriggerExecuteScript::Trigger() // FUNCTION: SHH 0x1084c760 // FUNCTION: S
 // FUNCTION: SHH360 0x82771d88 ??0?$TScriptDefTemplate@UITriggerExecuteScript@@@@QAA@PBD0IH@Z
 // FUNCTION: SHH360 0x82771dd0 ?GetRTTIName@ITriggerExecuteScript@@SAPBDXZ
 // FUNCTION: SHH360 0x82771f08 ?GetRTTI@ITriggerExecuteScript@@SA?AUTTypeInfoPrim@@XZ
+
+// FUNCTION: SHH360 0x831937b0 static ??__E__s_ITriggerExecuteScriptScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832df5a0 static ??__F__s_ITriggerExecuteScriptScriptDef@@YAXXZ

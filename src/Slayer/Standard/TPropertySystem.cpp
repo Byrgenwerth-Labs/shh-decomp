@@ -3355,3 +3355,6 @@ template void opt::detail::MoveOpt(TMatrix4*, TMatrix4*, TMatrix4*, opt::detail:
 // FUNCTION: SHH360 0x82c29c48 ?GetRTTIName@TProperty_LongIDString@@SAPBDXZ
 // FUNCTION: SHH360 0x82c311a0 ?GetRTTIName@TProperty_Material@@SAPBDXZ
 // FUNCTION: SHH360 0x82c31ed8 ?GetRTTIName@TProperty_Image@@SAPBDXZ
+
+// FUNCTION: SHH360 0x832e1cf8 static ??__Fs_aNamespaceArray@?1??GetNamespaceArray@TPropertySystem@@MAAAAU?$TArray@PBD@@XZ@YAXXZ
+// FUNCTION: SHH360 0x832e1d08 static ??__Fs_aSortedArray@?4??GetDescription@TPropertySystem@@MAAPBDPBD@Z@YAXXZ

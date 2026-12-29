@@ -390,3 +390,5 @@ void _PhysicalMem_Free(void* pData) // FUNCTION: SHH360 0x827e0a48
 // FUNCTION: SHH360 0x827e11c0 ?Shutdown@?$TRndStructPool@UD3DSurface@@@@QAAXXZ
 // FUNCTION: SHH360 0x827e1200 ??1?$TRndStructPool@UD3DSurface@@@@QAA@XZ
 #endif
+
+// FUNCTION: SHH360 0x832df798 static ??__Fs_surfacePool@@YAXXZ

@@ -4,13 +4,13 @@
 
 
 
-TIF_Input::TIF_Input() : TIF_Standard(0x10000, "Input interface", 0, sizeof(TIF_Input)), m_lFrames(0), m_lQueued(0), m_pCallback(0) // FUNCTION: SHH 0x10f43c60 // STUB: SHH360 0x829dc498
+TIF_Input::TIF_Input() : TIF_Standard(0x10000, "Input interface", 0, sizeof(TIF_Input)), m_lFrames(0), m_lQueued(0), m_pCallback(0) // FUNCTION: SHH 0x10f43c60 // FUNCTION: SHH360 0x829dc498
 {
 
 
 }
 
-TIF_Input::~TIF_Input() // FUNCTION: SHH 0x10f43d50 // STUB: SHH360 0x829dc550
+TIF_Input::~TIF_Input() // FUNCTION: SHH 0x10f43d50 // FUNCTION: SHH360 0x829dc550
 {
 	for (int device = 0; device < INPUT_DEVICE_COUNT; ++device)
 		ClearAndDelete(m_rgdlpDevices[device]);
@@ -18,7 +18,7 @@ TIF_Input::~TIF_Input() // FUNCTION: SHH 0x10f43d50 // STUB: SHH360 0x829dc550
 
 }
 
-bool TIF_Input::Init(void* lpvWindowHandle) // FUNCTION: SHH 0x10f43e30 // STUB: SHH360 0x829dc840
+bool TIF_Input::Init(void* lpvWindowHandle) // FUNCTION: SHH 0x10f43e30 // FUNCTION: SHH360 0x829dc840
 {
 
 
@@ -66,7 +66,7 @@ bool TIF_Input::Init(void* lpvWindowHandle) // FUNCTION: SHH 0x10f43e30 // STUB:
 
 
 
-void TIF_Input::UnBlockAllDevices() // FUNCTION: SHH 0x10f440b0 // STUB: SHH360 0x829dafa8
+void TIF_Input::UnBlockAllDevices() // FUNCTION: SHH 0x10f440b0 // FUNCTION: SHH360 0x829dafa8
 {
 	for (int device = 0; device < INPUT_DEVICE_COUNT; ++device)
 	{
@@ -78,7 +78,7 @@ void TIF_Input::UnBlockAllDevices() // FUNCTION: SHH 0x10f440b0 // STUB: SHH360 
 	}
 }
 
-void TIF_Input::ClearControllers() // FUNCTION: SHH 0x10f44160 // STUB: SHH360 0x829db0d0
+void TIF_Input::ClearControllers() // FUNCTION: SHH 0x10f44160 // FUNCTION: SHH360 0x829db0d0
 {
 	for (int device = 0; device < INPUT_DEVICE_COUNT; ++device)
 	{
@@ -93,9 +93,11 @@ void TIF_Input::ClearControllers() // FUNCTION: SHH 0x10f44160 // STUB: SHH360 0
 	}
 }
 
-void TIF_Input::Update(int lMinFrames) // FUNCTION: SHH 0x10f44210 // STUB: SHH360 0x829db1e0
+void TIF_Input::Update(int lMinFrames) // FUNCTION: SHH 0x10f44210 // FUNCTION: SHH360 0x829db1e0
 {
+#ifndef _XBOX
 	m_previousFrame = m_rgFrames[0];
+#endif
 	if (lMinFrames < 1)
 		lMinFrames = 1;
 	if (lMinFrames > MAX_INPUT_FRAMES)
@@ -116,8 +118,6 @@ void TIF_Input::Update(int lMinFrames) // FUNCTION: SHH 0x10f44210 // STUB: SHH3
 			}
 
 
-
-
 			else if (device == INPUT_DEVICE_CONTROLLER)
 			{
 				for (int frame = 0; frame < m_lQueued; ++frame)
@@ -133,17 +133,17 @@ void TIF_Input::Update(int lMinFrames) // FUNCTION: SHH 0x10f44210 // STUB: SHH3
 	m_lFrames = m_lQueued;
 	m_lQueued = 0;
 }
-
-unsigned int TIF_Input::GetInput(TInputFrame** lplpFrame) // FUNCTION: SHH 0x10f44450 // STUB: SHH360 0x829da828
+unsigned int TIF_Input::GetInput(TInputFrame** lplpFrame) // FUNCTION: SHH 0x10f44450 // FUNCTION: SHH360 0x829da828
 {
-
-
+#ifdef _XBOX
+	ASSERT(lplpFrame);
+#else
 
 	ASSERT(lplpFrame);
+#endif
 	*lplpFrame = m_rgFrames;
 	return m_lFrames;
 }
-
 
 
 
@@ -165,7 +165,7 @@ unsigned int TIF_Input::GetDebugKeys(unsigned char** __formal) // FUNCTION: SHH 
 
 
 
-void TIF_Input::Poll() // FUNCTION: SHH 0x10f44550 // STUB: SHH360 0x829db600
+void TIF_Input::Poll() // FUNCTION: SHH 0x10f44550 // FUNCTION: SHH360 0x829db600
 {
 	if (m_lQueued < MAX_INPUT_FRAMES)
 		{
@@ -206,21 +206,22 @@ void TIF_Input::GetControllerState(unsigned int* lpulState) // FUNCTION: SHH 0x1
 
 
 
-TInputDevice::TInputDevice(INPUT_DEVICE device, unsigned char bDevID, TIF_Input* lpInput) // FUNCTION: SHH 0x10f44670
+TInputDevice::TInputDevice(INPUT_DEVICE device, unsigned char bDevID, TIF_Input* lpInput) // FUNCTION: SHH 0x10f44670 // FUNCTION: SHH360 0x829dc110
 	: m_lpInput(lpInput), m_device(device), m_bDevID(bDevID), m_lEvents(0), m_fDeadZone(0.0f), m_fSaturationZone(1.0f)
 {
 
-
+#ifndef _XBOX
 
 
 	ASSERT(m_lpInput);
+#endif
 	ClearEvents();
 	MemSet(m_rgEvents, 0, sizeof(m_rgEvents));
 }
 TInputDevice::~TInputDevice() // FUNCTION: SHH 0x10f44770 // FUNCTION: SHH360 0x829dc1c8
 {
 }
-void TInputDevice::ClearEvents() // FUNCTION: SHH 0x10f447a0 // STUB: SHH360 0x829da8b0
+void TInputDevice::ClearEvents() // FUNCTION: SHH 0x10f447a0 // FUNCTION: SHH360 0x829da8b0
 {
 	if (m_device == INPUT_DEVICE_CONTROLLER)
 	{
@@ -232,8 +233,7 @@ void TInputDevice::ClearEvents() // FUNCTION: SHH 0x10f447a0 // STUB: SHH360 0x8
 		MemSet(m_rgEvents, 0, sizeof(m_rgEvents));
 	}
 }
-
-void TInputDevice::ClearEvent(unsigned int event) // FUNCTION: SHH 0x10f44800 // STUB: SHH360 0x829da930
+void TInputDevice::ClearEvent(unsigned int event) // FUNCTION: SHH 0x10f44800 // FUNCTION: SHH360 0x829da930
 {
 	if (m_device == INPUT_DEVICE_CONTROLLER)
 		m_rgEvents[event].ClearController();
@@ -246,7 +246,7 @@ bool TInputDevice::CanUnblock(TInputData& data) // FUNCTION: SHH 0x10f44850 // F
 	return true;
 }
 
-void TInputDevice::Update() // FUNCTION: SHH 0x10f44860 // STUB: SHH360 0x829db748
+void TInputDevice::Update() // FUNCTION: SHH 0x10f44860 // FUNCTION: SHH360 0x829db748
 {
 
 
@@ -345,7 +345,7 @@ void TInputDevice::AdjustValueToZones(float& value) // FUNCTION: SHH 0x10f44b10 
 	value *= sign;
 }
 
-void TIF_Input::BlockAllDevicesUntilRelease(INPUT_DEVICE device) // FUNCTION: SHH 0x10f43f00
+void TIF_Input::BlockAllDevicesUntilRelease(INPUT_DEVICE device) // FUNCTION: SHH 0x10f43f00 // FUNCTION: SHH360 0x829dad70
 {
 	for (int device = 0; device < INPUT_DEVICE_COUNT; ++device)
 	{
@@ -374,7 +374,7 @@ void TIF_Input::BlockAllDevicesUntilRelease(INPUT_DEVICE device) // FUNCTION: SH
 	}
 }
 
-unsigned char TIF_Input::GetDeviceCount(INPUT_DEVICE device) // FUNCTION: SHH 0x10f444b0
+unsigned char TIF_Input::GetDeviceCount(INPUT_DEVICE device) // FUNCTION: SHH 0x10f444b0 // FUNCTION: SHH360 0x829db528
 {
 	unsigned char count = 0;
 	for (int id = 0; id < m_rgdlpDevices[device].Length(); ++id)
@@ -385,12 +385,12 @@ unsigned char TIF_Input::GetDeviceCount(INPUT_DEVICE device) // FUNCTION: SHH 0x
 	return count;
 }
 
-bool TIF_Input::SetMotorSpeed(INPUT_DEVICE device, unsigned char bDevID, float rMotor1, float rMotor2) // FUNCTION: SHH 0x10f44540
+bool TIF_Input::SetMotorSpeed(INPUT_DEVICE device, unsigned char bDevID, float rMotor1, float rMotor2) // FUNCTION: SHH 0x10f44540 // FUNCTION: SHH360 0x829da890
 {
 	return false;
 }
 
-void TIF_Input::SetDeviceChangeCallback(void (*pCallback)(INPUT_DEVICE, unsigned char, bool)) // FUNCTION: SHH 0x10f44650
+void TIF_Input::SetDeviceChangeCallback(void (*pCallback)(INPUT_DEVICE, unsigned char, bool)) // FUNCTION: SHH 0x10f44650 // FUNCTION: SHH360 0x829da8a8
 {
 	m_pCallback = pCallback;
 }

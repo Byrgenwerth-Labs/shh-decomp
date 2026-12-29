@@ -1813,23 +1813,24 @@ void TTimeScrubber::AddSequenceEvent(TCharEvent_Sequence* pParent, TCharEvent_Ti
 	}
 }
 
-
 void TTimeScrubber::Tick() // FUNCTION: SHH 0x10860740 // STUB: SHH360 0x8277ce70
 {
 	SortEvents();
-
 	UpdateSizeVars();
-
 	RenderScrubber();
 	RenderEvents();
 	RenderCursor();
 }
 
-void TTimeScrubber::RenderScrubber() // FUNCTION: SHH 0x108607a0 // STUB: SHH360 0x8277a088
+void TTimeScrubber::RenderScrubber() // FUNCTION: SHH 0x108607a0 // FUNCTION: SHH360 0x8277a088
 {
 	TRectangle rect(m_position.x, m_position.y, m_extents.x, m_extents.y);
 	TRnd2DPrim::Rectangle(rect, true, m_backgroundColor, true, 10.0f, false, TRndScene::GetDefaultScreenFXListID());
+#ifdef _XBOX
+	float fTickHeight = m_extents.y * 0.75f;
+#else
 	float fTickHeight = m_extents.y * 0.75;
+#endif
 	float tickSize = m_extents.x / m_numberOfFrames;
 	for (int i = 0; i < m_numberOfFrames; ++i)
 	{
@@ -1842,7 +1843,11 @@ void TTimeScrubber::RenderScrubber() // FUNCTION: SHH 0x108607a0 // STUB: SHH360
 		TVector2 bottom;
 		bottom.x = m_position.x + i * m_tickIncrement;
 		bottom.y = m_position.y + fTickHeight + m_extents.y - fTickHeight;
+#ifdef _XBOX
+		TRnd2DPrim::Line(top, bottom, m_tickIncrement * 0.25f, m_tickMarkColor, 9.0f, false, TRndScene::GetDefaultScreenFXListID(), RND2DCOORD_VIRTUAL);
+#else
 		TRnd2DPrim::Line(top, bottom, m_tickIncrement * 0.25, m_tickMarkColor, 9.0f, false, TRndScene::GetDefaultScreenFXListID(), RND2DCOORD_VIRTUAL);
+#endif
 		if (m_dMarkers.Contains(i))
 		{
 			TRectangle markerRect(m_position.x + m_tickIncrement * i, m_position.y, m_tickIncrement, m_extents.y);
@@ -1876,11 +1881,6 @@ void TTimeScrubber::RenderEvents() // FUNCTION: SHH 0x10860b50 // STUB: SHH360 0
 		}
 	}
 }
-
-
-
-
-
 
 
 

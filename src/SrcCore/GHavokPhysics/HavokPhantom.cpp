@@ -372,12 +372,26 @@ void physics::TPhantom::GenerateUnTouchEvent(TCollisionRep* rep, TCollisionRep* 
 
 
 
-void physics::TPhantom::UpdateTouchList() // FUNCTION: SHH 0x10f932b0 // STUB: SHH360 0x829c0888
+void physics::TPhantom::UpdateTouchList() // FUNCTION: SHH 0x10f932b0 // FUNCTION: SHH360 0x829c0888
 {
 	if (!m_props.m_generateTouchEvents)
 		return;
 	if (!m_phantom->getWorld())
 		return;
+#ifndef _XBOX
+	HAVOK_PUSH_TIMER("TPhantom_UpdateTouchList_GetPenetrations");
+	hkpAllCdBodyPairCollector collector;
+	m_phantom->getPenetrations(collector);
+	const hkArray<hkpRootCdBodyPair>& hits = collector.getHits();
+	static TArray<TCollisionRep*> currentTouches;
+	currentTouches.Clear();
+
+	HAVOK_POP_TIMER();
+
+	HAVOK_PUSH_TIMER("TPhantom_UpdateTouchList");
+#else
+
+
 
 	HAVOK_PUSH_TIMER("TPhantom_UpdateTouchList_GetPenetrations");
 	hkpAllCdBodyPairCollector collector;
@@ -389,6 +403,7 @@ void physics::TPhantom::UpdateTouchList() // FUNCTION: SHH 0x10f932b0 // STUB: S
 	HAVOK_POP_TIMER();
 
 	HAVOK_PUSH_TIMER("TPhantom_UpdateTouchList");
+#endif
 	for (int i = 0; i < hits.getSize(); ++i)
 	{
 		const hkpRootCdBodyPair& hit = hits[i];
@@ -397,20 +412,16 @@ void physics::TPhantom::UpdateTouchList() // FUNCTION: SHH 0x10f932b0 // STUB: S
 		IObject* otherOwner = otherRep->GetOwner();
 		if (owner == otherOwner || !owner || !otherOwner)
 			continue;
-
 		currentTouches.Add(otherRep);
 		if (!m_touchList.Contains(otherRep->GetID()))
 		{
 			m_touchList.Add(otherRep->GetID());
 			TPhantom* p = rtti_cast<TPhantom>(otherRep);
 			if (p && !p->m_touchList.Contains(GetID()))
-			{
 				p->m_touchList.Add(GetID());
-			}
 			GenerateTouchEvent(this, otherRep);
 		}
 	}
-
 	for (int i = m_touchList.Length() - 1; i >= 0; --i)
 	{
 		TCollisionRep* otherRep = TPhysicsManager::Instance()->GetInstance(m_touchList[i]);
@@ -431,6 +442,9 @@ void physics::TPhantom::UpdateTouchList() // FUNCTION: SHH 0x10f932b0 // STUB: S
 		}
 	}
 
+#ifndef _XBOX
+	HAVOK_POP_TIMER();
+#else
 
 
 
@@ -444,16 +458,8 @@ void physics::TPhantom::UpdateTouchList() // FUNCTION: SHH 0x10f932b0 // STUB: S
 
 
 	HAVOK_POP_TIMER();
+#endif
 }
-
-
-
-
-
-
-
-
-
 void physics::TPhantom::SetPassive() // FUNCTION: SHH 0x10f937c0 // FUNCTION: SHH360 0x829c0ce0
 {
 	if (m_bActiveListCount)
@@ -470,8 +476,6 @@ void physics::TPhantom::SetPassive() // FUNCTION: SHH 0x10f937c0 // FUNCTION: SH
 		}
 	}
 }
-
-
 void physics::TPhantom::SetActive() // FUNCTION: SHH 0x10f93840 // FUNCTION: SHH360 0x829bed58
 {
 	++m_bActiveListCount;
@@ -480,16 +484,12 @@ void physics::TPhantom::SetActive() // FUNCTION: SHH 0x10f93840 // FUNCTION: SHH
 		TPhysicsManager::Instance()->MoveToActiveList(this);
 	}
 }
-
-
-
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x10f93f00 ??_GTPhantom@physics@@UAEPAXI@Z // FUNCTION: SHH360 0x829c0df0
 // FUNCTION: SHH 0x10f93f40 ??_GhkpCdBodyPairCollector@@UAEPAXI@Z // FUNCTION: SHH360 0x829bf0d0
 // FUNCTION: SHH 0x10f94060 ??_GhkpAllCdBodyPairCollector@@UAEPAXI@Z // FUNCTION: SHH360 0x829c0318
 // FUNCTION: SHH 0x10f94760 ??_EhkpPhantomOverlapListener@@UAEPAXI@Z // FUNCTION: SHH360 0x829bead0
 // FUNCTION: SHH 0x10f94a10 ??_GTPhantomOverlapListener@physics@@UAEPAXI@Z // FUNCTION: SHH360 0x829bf188
-
 
 struct TOverlapData;
 namespace physics { struct TCollisionRep; }
@@ -563,3 +563,6 @@ template bool TArray<TOverlapData>::Contains(TOverlapData const&)const ;
 // FUNCTION: SHH360 0x829beab0 ?setCollisionFilterInfo@hkpTypedBroadPhaseHandle@@QAAXI@Z
 // FUNCTION: SHH360 0x829beb40 ??3hkpCdBodyPairCollector@@SAXPAX@Z
 // FUNCTION: SHH360 0x829bfe78 ??3hkpAllCdBodyPairCollector@@SAXPAX@Z
+
+// FUNCTION: SHH360 0x831956e8 static ??__Eg_PhantomOverlapListener@physics@@YAXXZ
+// FUNCTION: SHH360 0x832e0128 static ??__Fg_PhantomOverlapListener@physics@@YAXXZ

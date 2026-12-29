@@ -99,7 +99,7 @@ void physics::TCharacterProxyPointCollector::addCdPoint(const hkpCdPoint& event)
 	}
 }
 
-void physics::TCharacterProxyListener::processConstraintsCallback(const hkArray<hkpRootCdPoint>& manifold, hkpSimplexSolverInput& input) // FUNCTION: SHH 0x10f6db80 // STUB: SHH360 0x829a92d8
+void physics::TCharacterProxyListener::processConstraintsCallback(const hkArray<hkpRootCdPoint>& manifold, hkpSimplexSolverInput& input) // FUNCTION: SHH 0x10f6db80 // FUNCTION: SHH360 0x829a92d8
 {
 	m_owner->GetOwner()->Event_ProcessProxyConstraints(manifold, input);
 
@@ -122,9 +122,9 @@ void physics::TCharacterProxyListener::processConstraintsCallback(const hkArray<
 
 
 
-
-
-
+#ifdef _XBOX
+	ASSERTMSG(input.m_numConstraints <= TOTAL_CONSTRAINTS, TString("Too many constraints for proxy! (%d/%d) Object %s", input.m_numConstraints, TOTAL_CONSTRAINTS, *m_owner->GetOwner()->m_instanceName.ToString()));
+#else
 
 
 
@@ -132,6 +132,7 @@ void physics::TCharacterProxyListener::processConstraintsCallback(const hkArray<
 
 
 	ASSERTMSG(input.m_numConstraints <= TOTAL_CONSTRAINTS, TString("Too many constraints for proxy! (%d/%d) Object %s", input.m_numConstraints, TOTAL_CONSTRAINTS, *m_owner->GetOwner()->m_instanceName.ToString()));
+#endif
 }
 void physics::TCharacterProxyListener::objectInteractionCallback(hkpCharacterProxy* proxy, const hkpCharacterObjectInteractionEvent& input, hkpCharacterObjectInteractionResult& output) // FUNCTION: SHH 0x10f6dd80 // STUB: SHH360 0x829a80c0
 {
@@ -139,7 +140,6 @@ void physics::TCharacterProxyListener::objectInteractionCallback(hkpCharacterPro
 	{
 		IObject* self = GetOwner(proxy);
 		IObject* other;
-
 
 		ASSERT(self == m_owner->GetOwner());
 		other = GetOwner(input.m_body->getCollidable());
@@ -242,7 +242,7 @@ void physics::TBoundShapeSetupData::RemoveShapeReference() // FUNCTION: SHH 0x10
 	m_pShape = 0;
 }
 
-EBoundType physics::TBoundShapeSetupData::GetBoundType() // FUNCTION: SHH 0x10f6e3e0 // STUB: SHH360 0x829a9440
+EBoundType physics::TBoundShapeSetupData::GetBoundType() // FUNCTION: SHH 0x10f6e3e0 // FUNCTION: SHH360 0x829a9440
 {
 	if (IsTypeOf(TBoundCylinderSetupData::GetRTTI()))
 		return BOUND_TYPE_CYLINDER;
@@ -250,9 +250,9 @@ EBoundType physics::TBoundShapeSetupData::GetBoundType() // FUNCTION: SHH 0x10f6
 		return BOUND_TYPE_CAPSULE;
 	if (IsTypeOf(TBoundSphereSetupData::GetRTTI()))
 		return BOUND_TYPE_SPHERE;
-
-
-
+#ifdef _XBOX
+	ASSERTMSG(FALSE, TString("Get Bound Type FAILED you need to add to GetBoundType in struct TBoundShapeSetupData"));
+#else
 
 
 
@@ -260,9 +260,9 @@ EBoundType physics::TBoundShapeSetupData::GetBoundType() // FUNCTION: SHH 0x10f6
 
 
 	ASSERTMSG(FALSE, TString("Get Bound Type FAILED you need to add to GetBoundType in struct TBoundShapeSetupData"));
+#endif
 	return BOUND_TYPE_INVALID;
 }
-
 void physics::TBoundShape::RemoveBound() // FUNCTION: SHH 0x10f6e570 // STUB: SHH360 0x829a8600
 {
 	ASSERTMSG(((m_operationFlags != BOUNDSHAPE_FLAG_NONE)&&(m_operationFlags & BOUNDSHAPE_FLAG_VALID)), TString("USE OF PROTECTED FLAG IN BOUND SHAPE functionName"));
@@ -457,20 +457,21 @@ void physics::TBoundShapeManager::CreatePhantom() // FUNCTION: SHH 0x10f6f680 //
 
 
 
-
-
-
-
 }
 
-int physics::TBoundShapeManager::AddBoundShape(physics::TBoundShapeSetupData* pBoundShapeSetupData) // FUNCTION: SHH 0x10f6f7e0 // STUB: SHH360 0x829ae078
+int physics::TBoundShapeManager::AddBoundShape(physics::TBoundShapeSetupData* pBoundShapeSetupData) // FUNCTION: SHH 0x10f6f7e0 // FUNCTION: SHH360 0x829ae078
 {
+#ifdef _XBOX
+	ASSERTMSG(m_dBoundTransforms.Length() < MAXIMUM_STORED_CHARACTERPROXY_BOUNDS, TString("Too many stored bound shapes 20 maximum, this is a hack till I fix the problem this restriction will not stay around"));
+#else
+
 
 
 
 
 
 	ASSERTMSG(m_dBoundTransforms.Length() < MAXIMUM_STORED_CHARACTERPROXY_BOUNDS, TString("Too many stored bound shapes 20 maximum, this is a hack till I fix the problem this restriction will not stay around"));
+#endif
 	TBoundShape* pBoundShape = new TBoundShape();
 	pBoundShape->SetUpBound(pBoundShapeSetupData);
 	for (int i = m_dBoundTransforms.Length() - 1; i >= 0; --i)
@@ -487,7 +488,6 @@ int physics::TBoundShapeManager::AddBoundShape(physics::TBoundShapeSetupData* pB
 	m_dBoundTransforms[newHandle].SetUpBoundTransfom(pBoundShape);
 	return newHandle;
 }
-
 bool physics::TBoundShapeManager::AddBoundShapeToPhantom(int boundHandle) // FUNCTION: SHH 0x10f6fa00 // STUB: SHH360 0x829abc08
 {
 
@@ -590,8 +590,6 @@ void physics::TBoundShapeManager::UpdateBounds() // FUNCTION: SHH 0x10f701a0 // 
 
 
 
-
-
 }
 
 void physics::TBoundShapeManager::RemoveAllBounds() // FUNCTION: SHH 0x10f702a0 // FUNCTION: SHH360 0x829ad5e8
@@ -600,7 +598,6 @@ void physics::TBoundShapeManager::RemoveAllBounds() // FUNCTION: SHH 0x10f702a0 
 		m_dBoundTransforms.At(i).RemoveBoundTransform();
 	m_dBoundTransforms.Reset();
 	UpdatePhantomShape();
-
 
 }
 
@@ -616,10 +613,6 @@ void physics::TBoundShapeManager::UpdatePhantomShape() // FUNCTION: SHH 0x10f703
 		if (m_pPhantom)
 			m_pPhantom->setShape(pListShape);
 	}
-
-
-
-
 
 }
 
@@ -645,7 +638,6 @@ void physics::TBoundShapeManager::ChangeGroupFilterInfo(unsigned int groupID, PH
 			ChangeFilterInfo(i, myClass);
 	}
 
-
 }
 
 bool physics::TBoundShapeManager::GroupIDExists(unsigned int groupID) // FUNCTION: SHH 0x10f70460 // FUNCTION: SHH360 0x829aaff0
@@ -657,12 +649,21 @@ bool physics::TBoundShapeManager::GroupIDExists(unsigned int groupID) // FUNCTIO
 	}
 	return false;
 
-
 }
 
-void physics::TBoundShapeManager::CalculateGroupBound(unsigned int groupID, TBoundBox& bbox) const // FUNCTION: SHH 0x10f704c0 // STUB: SHH360 0x829ab0a0
+void physics::TBoundShapeManager::CalculateGroupBound(unsigned int groupID, TBoundBox& bbox) const // FUNCTION: SHH 0x10f704c0 // FUNCTION: SHH360 0x829ab0a0
 {
+#ifdef _XBOX
 	ASSERT(m_pListShape);
+#else
+
+
+
+
+
+
+	ASSERT(m_pListShape);
+#endif
 	bbox.Reset();
 	for (int i = m_dBoundTransforms.Length() - 1; i >= 0; --i)
 	{
@@ -674,7 +675,6 @@ void physics::TBoundShapeManager::CalculateGroupBound(unsigned int groupID, TBou
 			bbox.AddPoint(ToSlayerVector(aabb.m_max));
 		}
 	}
-
 
 
 }
@@ -797,8 +797,6 @@ hkpShape* physics::TBoundCapsuleCylinderSetupData::CreateShape() // FUNCTION: SH
 
 
 
-
-
 }
 
 physics::TCharacterProxy::TCharacterProxy(IObject* owner, const physics::TCharacterProxyProps& props) // FUNCTION: SHH 0x10f71210 // FUNCTION: SHH360 0x829adb50
@@ -834,30 +832,32 @@ void physics::TCharacterProxy::CreateHavokProxy() // FUNCTION: SHH 0x10f71470 //
 	m_disabledProps.m_myClass = (PHYSICS_CLASS)1;
 	ClearAllocationMark();
 
-
-
-
 }
 
-void physics::TCharacterProxy::DestroyHavokProxy() // FUNCTION: SHH 0x10f71730 // STUB: SHH360 0x829ad708
+void physics::TCharacterProxy::DestroyHavokProxy() // FUNCTION: SHH 0x10f71730 // FUNCTION: SHH360 0x829ad708
 {
-
-
-
-
 
 	TPhysicsManager::Instance()->UnregisterEntity(this);
 	RemoveFromWorld(m_boundShapeManager.GetOrCreatePhantom());
 	TPhysicsManager::Instance()->RemoveFromActiveList(this);
 	m_boundShapeManager.RemoveAllBounds();
 	m_boundShapeManager.DestroyPhantom();
+#ifdef _XBOX
 	ASSERT(m_proxy->m_referenceCount == 1);
+#else
+
+
+
+
+
+
+	ASSERT(m_proxy->m_referenceCount == 1);
+#endif
 	operator_new::Delete(m_pListener);
 	m_proxy->removeReference();
 	m_proxy = 0;
 	m_pListener = 0;
 }
-
 float physics::TCharacterProxy::GetVerticalOffset() const // FUNCTION: SHH 0x10f71880 // FUNCTION: SHH360 0x829a8b78
 {
 	return 2.0f;
@@ -996,7 +996,7 @@ void physics::TCharacterProxy::PreStep(float elapsed) // FUNCTION: SHH 0x10f71a4
 	m_proxy->integrateWithCollectors(si, gravity, castCollector, startCollector);
 }
 
-void physics::TCharacterProxy::PostStep(float elapsed) // FUNCTION: SHH 0x10f726c0 // STUB: SHH360 0x829acdf0
+void physics::TCharacterProxy::PostStep(float elapsed) // FUNCTION: SHH 0x10f726c0 // FUNCTION: SHH360 0x829acdf0
 {
 	if (!IsEnabled())
 		return;
@@ -1016,9 +1016,9 @@ void physics::TCharacterProxy::PostStep(float elapsed) // FUNCTION: SHH 0x10f726
 
 
 
-
-
-
+#ifdef _XBOX
+	ASSERT(rtti_cast<ICharacter>( m_owner ));
+#else
 
 
 
@@ -1026,8 +1026,8 @@ void physics::TCharacterProxy::PostStep(float elapsed) // FUNCTION: SHH 0x10f726
 
 
 	ASSERT(rtti_cast<ICharacter>( m_owner ));
+#endif
 	ICharacter* pCharacterOwner = static_cast<ICharacter*>(m_owner);
-
 	if (m_props.m_myClass == PHYSICS_CLASS_PLAYER && TGO::GetPlayer() == m_owner)
 	{
 		if (m_owner->m_enableGravity)
@@ -1083,14 +1083,14 @@ void physics::TCharacterProxy::PostStep(float elapsed) // FUNCTION: SHH 0x10f726
 	}
 
 
+#ifdef _XBOX
+	HAVOK_PUSH_TIMER("PostPhysics");
+	TEventParams_PostPhysics postPhysics;
+	m_owner->Event_PostPhysics(postPhysics);
+	m_boundShapeManager.UpdateBounds();
 
-
-
-
-
-
-
-
+	HAVOK_POP_TIMER();
+#else
 
 	HAVOK_PUSH_TIMER("PostPhysics");
 	TEventParams_PostPhysics postPhysics;
@@ -1098,8 +1098,8 @@ void physics::TCharacterProxy::PostStep(float elapsed) // FUNCTION: SHH 0x10f726
 	m_boundShapeManager.UpdateBounds();
 
 	HAVOK_POP_TIMER();
+#endif
 }
-
 
 void physics::TCharacterProxy::Init() // FUNCTION: SHH 0x10f72d80 // FUNCTION: SHH360 0x829a8b88
 {
@@ -1113,7 +1113,7 @@ void physics::TCharacterProxy::Enable() // FUNCTION: SHH 0x10f72d90 // FUNCTION:
 	AddToWorld(m_boundShapeManager.GetOrCreatePhantom());
 	TPhysicsManager::Instance()->MoveToActiveList(this);
 }
-void physics::TCharacterProxy::Disable() // FUNCTION: SHH 0x10f72e40 // STUB: SHH360 0x829ac6b0
+void physics::TCharacterProxy::Disable() // FUNCTION: SHH 0x10f72e40 // FUNCTION: SHH360 0x829ac6b0
 {
 	UpdateProps(m_disabledProps);
 	m_enabled = false;
@@ -1128,9 +1128,9 @@ void physics::TCharacterProxy::Disable() // FUNCTION: SHH 0x10f72e40 // STUB: SH
 
 
 
-
-
-
+#ifdef _XBOX
+	ASSERT(rtti_cast<ICharacter>( m_owner ));
+#else
 
 
 
@@ -1138,11 +1138,11 @@ void physics::TCharacterProxy::Disable() // FUNCTION: SHH 0x10f72e40 // STUB: SH
 
 
 	ASSERT(rtti_cast<ICharacter>( m_owner ));
+#endif
 	ICharacter* pChar = (ICharacter*)m_owner;
 	pChar->m_PhysicsOffset.y = 0.0f;
 	m_OffsetSmoothing = 0.0f;
 }
-
 void physics::TCharacterProxy::UpdatePosition(const TVector& position) // FUNCTION: SHH 0x10f72f40 // FUNCTION: SHH360 0x829a8b90
 {
 	m_proxy->setPosition(ToHavokVector(position));
@@ -1175,17 +1175,8 @@ void physics::TCharacterProxy::Teleport(const TVector& position) // FUNCTION: SH
 
 
 
-
-
-
-
-
-
-
-
 }
-
-physics::TProxyMoveCheckInfo::TSupportedState physics::ConvertState(hkpSurfaceInfo::SupportedState state) // FUNCTION: SHH 0x10f73100 // STUB: SHH360 0x829a8c08
+physics::TProxyMoveCheckInfo::TSupportedState physics::ConvertState(hkpSurfaceInfo::SupportedState state) // FUNCTION: SHH 0x10f73100 // FUNCTION: SHH360 0x829a8c08
 {
 	switch (state)
 	{
@@ -1196,10 +1187,19 @@ physics::TProxyMoveCheckInfo::TSupportedState physics::ConvertState(hkpSurfaceIn
 	case hkpSurfaceInfo::SUPPORTED:
 		return TProxyMoveCheckInfo::Supported;
 	}
+#ifdef _XBOX
 	ASSERT(FALSE);
+#else
+
+
+
+
+
+
+	ASSERT(FALSE);
+#endif
 	return TProxyMoveCheckInfo::Unsupported;
 }
-
 void physics::TCharacterProxy::CheckMovement(physics::TProxyMoveCheckInfo& output, const TVector& direction) const // FUNCTION: SHH 0x10f73170 // STUB: SHH360 0x829aa398
 {
 	hkpSurfaceInfo groundInfo;

@@ -175,3 +175,5 @@ void TAISensorNearbyWeapons::FilterWeapons(TArray<IObject *>& dList) // FUNCTION
 
 // Inline and compiler-generated functions emitted in this object.
 // FUNCTION: SHH360 0x8263a678 ?Erase@?$TArray@PAUIObject@@@@QAAXPAPAUIObject@@@Z
+
+// FUNCTION: SHH360 0x832df030 static ??__FdListTemp@?1??UpdateSensor@TAISensorNearbyWeapons@@UAA_NXZ@YAXXZ

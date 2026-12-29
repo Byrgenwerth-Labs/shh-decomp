@@ -1062,20 +1062,20 @@ void TGame::StartInitialStreamGroupLoading() // FUNCTION: SHH 0x101bfa90 // STUB
 				IStandard->base.pIF->pStreamMgr->Update(elapsedTime, flags);
 			}
 
-
 			Log(*TString("Stream group \"%s\" has been loaded.  Activation pending.", IStandard->base.pIF->pStreamMgr->GetStreamGroupNameFromIndex(numStreamGroups)));
 		}
 	}
 
 }
 
-
 // TGame::EndInitialStreamGroupLoading
-void TGame::EndInitialStreamGroupLoading() // FUNCTION: SHH 0x101bfce0 // STUB: SHH360 0x822e17f0
+void TGame::EndInitialStreamGroupLoading() // FUNCTION: SHH 0x101bfce0 // FUNCTION: SHH360 0x822e17f0
 {
-
+#ifdef _XBOX
 	ASSERTMSG(_UI::ILoadingScreenManager::LoadingScreen_IsGameLoading() == FALSE, "Loading thread is still active but we're about to activate stream groups!");
-
+#else
+	ASSERTMSG(_UI::ILoadingScreenManager::LoadingScreen_IsGameLoading() == FALSE, "Loading thread is still active but we're about to activate stream groups!");
+#endif
 
 	IStandard->base.pIF->pStreamMgr->SetAllowGroupActivation(true);
 
@@ -6721,3 +6721,5 @@ template bool TResource<TRndModel>::IsResourceValid() const;
 // FUNCTION: SHH360 0x822dd6a0 ??0TConsoleDebugDisplayCreateFile@@QAA@XZ
 // FUNCTION: SHH360 0x822dd8e8 ??1TConsoleDebugDisplayCreateFile@@UAA@XZ
 // FUNCTION: SHH360 0x822e2678 ??_GTConsoleDebugDisplayCreateFile@@UAAPAXI@Z
+
+// FUNCTION: SHH360 0x832dddb8 static ??__F__s_statName@?EC@??Render@TGame@@QAAX_N0M@Z@YAXXZ

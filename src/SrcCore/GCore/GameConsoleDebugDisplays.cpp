@@ -5146,7 +5146,7 @@ TConsoleDebugDisplayTrigger::TConsoleDebugDisplayTrigger() // FUNCTION: SHH 0x10
 
 
 
-void TConsoleDebugDisplayTrigger::DrawDebugInfo(const TRectangle& rcArea, const TVector2& vTextExtent) // FUNCTION: SHH 0x10173ba0 // STUB: SHH360 0x822a86f0
+void TConsoleDebugDisplayTrigger::DrawDebugInfo(const TRectangle& rcArea, const TVector2& vTextExtent) // FUNCTION: SHH 0x10173ba0 // FUNCTION: SHH360 0x822a86f0
 {
 	TVector2 vOffset(0.0f, 0.0f);
 	TRGBA useColor(0.8f, 1.0f, 1.0f, 1.0f);
@@ -7742,7 +7742,7 @@ void TConsoleDebugDisplayStreaming::AddSizeMeter(int index, float x, float y, fl
 
 
 }
-void TConsoleDebugDisplayStreaming::DrawDebugInfo(const TRectangle& rect, const TVector2& vTextExtent) // FUNCTION: SHH 0x1017f210 // STUB: SHH360 0x822bb590
+void TConsoleDebugDisplayStreaming::DrawDebugInfo(const TRectangle& rect, const TVector2& vTextExtent) // FUNCTION: SHH 0x1017f210 // FUNCTION: SHH360 0x822bb590
 {
 	TVector2 vOffset(0.0f, 0.0f);
 
@@ -7773,7 +7773,6 @@ void TConsoleDebugDisplayStreaming::DrawDebugInfo(const TRectangle& rect, const 
 		TArray<TString> dWarningStrings;
 		IStandard->base.pIF->pStreamMgr->QueryStreamInfo(s_groupFocus, s_bExpand, dString, dAttributes, dWarningStrings);
 
-
 		int numStrings = dString.Length();
 		if (dWarningStrings.Length() == 0)
 			numStrings--;
@@ -7783,15 +7782,16 @@ void TConsoleDebugDisplayStreaming::DrawDebugInfo(const TRectangle& rect, const 
 			IStandard->base.pIF->lpConsole->DrawDebugString(m_hDbgWnd, dString[i].GetBufPtr(), vOffset, TColor(dAttributes[i].color), DBGALIGN_LEFT);
 			if (dAttributes[i].percent >= 0.0)
 			{
-
-
-
+#ifdef _XBOX
+				AddSizeMeter(meterIndex++, (float)((rect.width - 40.0f) + rect.x), (float)(vOffset.y + rect.y + 2.0f), dAttributes[i].percent, false);
+				AddSizeMeter(meterIndex++, (float)((rect.width - 40.0f) + rect.x), (float)(vOffset.y + rect.y + 2.0f), 1.0f, true);
+#else
 				AddSizeMeter(meterIndex++, (float)((rect.width - 40.0) + rect.x), (float)(vOffset.y + rect.y + 2.0), dAttributes[i].percent, false);
 				AddSizeMeter(meterIndex++, (float)((rect.width - 40.0) + rect.x), (float)(vOffset.y + rect.y + 2.0), 1.0f, true);
+#endif
 			}
 			vOffset.y += vTextExtent.y;
 		}
-
 		for (int i = 0; i < dWarningStrings.Length(); i++)
 		{
 
@@ -12221,7 +12221,7 @@ template TAIPathNode const& TArray<TAIPathNode>::At(int) const;
 // FUNCTION: SHH360 0x822a7208 ?Get_DestinationHint@TAIBrain@@QBAPAUIAIHint@@XZ
 // FUNCTION: SHH360 0x822a7210 ?GetRemappedSequence@TScriptCharacter@scripting@@QAAPAUTStyle@2@F@Z
 // FUNCTION: SHH360 0x822a7240 ?GetCurrentState@TScriptCharacter@scripting@@QBAPAUTScriptState@2@XZ
-// STUB: SHH360 0x822a7288 ?DebugKeyState@TIF_Input@@QAAHI@Z
+// FUNCTION: SHH360 0x822a7288 ?DebugKeyState@TIF_Input@@QAAHI@Z
 // FUNCTION: SHH360 0x822a7310 ?GetSlotState@TGMAnimMesh@@QAAAAUTAnimSlot@@H@Z
 // FUNCTION: SHH360 0x822ace90 ??1?$TArray@PAUTEntry@TFunctionProfiler@@@@UAA@XZ
 // FUNCTION: SHH360 0x822acf50 ?OnHeapReset@?$TArray@PAUTEntry@TFunctionProfiler@@@@UAAXXZ
@@ -12281,3 +12281,24 @@ template TAIPathNode const& TArray<TAIPathNode>::At(int) const;
 // FUNCTION: SHH360 0x822cee18 ??1TExampleConsoleDisplay@@UAA@XZ
 // FUNCTION: SHH360 0x82297510 log10f
 // FUNCTION: SHH360 0x82298748 ??__G@YAXPAX0IHP6APAX00@Z@Z
+
+// FUNCTION: SHH360 0x8318ce78 static ??__Eg_dConsoleBars@@YAXXZ
+// FUNCTION: SHH360 0x8318cee8 static ??__Eg_dBarColors@@YAXXZ
+// FUNCTION: SHH360 0x8318cf58 static ??__E?m_dNetworkInfo@TConsoleDebugDisplayNetwork@@0U?$TArray@UTNetworkInfo@@@@A@@YAXXZ
+// FUNCTION: SHH360 0x8318cfc8 static ??__E?m_dTriggers@TConsoleDebugDisplayTrigger@@0U?$TArray@UTTriggerInfo@@@@A@@YAXXZ
+// FUNCTION: SHH360 0x8318d038 static ??__E?m_dInfo@TConsoleDebugDisplayDamage@@2U?$TArray@UTDamageInfo@TConsoleDebugDisplayDamage@@@@A@@YAXXZ
+// FUNCTION: SHH360 0x8318d0a8 static ??__E?dTrack@TConsoleDebugDisplayDialogLoad@@2PAUTTrackLine@1@A@@YAXXZ
+// FUNCTION: SHH360 0x8318d100 static ??__E?m_attempts@TConsoleDebugDisplayAnimatedCamera@@0PAUTAnimCamPlayAttempt@@A@@YAXXZ
+// FUNCTION: SHH360 0x832ddc88 static ??__Fbuf@?1??DrawDebugInfo@TConsoleDebugDisplayActiveCharacters@@UAAXABUTRectangle@@ABUTVector2@@@Z@YAXXZ
+// FUNCTION: SHH360 0x832ddc98 static ??__Fbuf@?BC@??DrawDebugInfo@TConsoleDebugDisplayActiveFX@@UAAXABUTRectangle@@ABUTVector2@@@Z@YAXXZ
+// FUNCTION: SHH360 0x832ddca8 static ??__Fstringy@?1??CreateElements@TExampleConsoleDisplay@@QAAXXZ@YAXXZ
+// FUNCTION: SHH360 0x832ddcb8 static ??__Fbuf@?1??DrawDebugInfo@TConsoleDebugDisplayGamma@@UAAXABUTRectangle@@ABUTVector2@@@Z@YAXXZ
+// FUNCTION: SHH360 0x832ddcc8 static ??__Fg_dConsoleBars@@YAXXZ
+// FUNCTION: SHH360 0x832ddcd8 static ??__Fg_dBarColors@@YAXXZ
+// FUNCTION: SHH360 0x832ddce8 static ??__FcharTypes@?3??DrawDebugInfo@TConsoleDebugDisplayActiveCharacters@@UAAXABUTRectangle@@ABUTVector2@@@Z@YAXXZ
+// FUNCTION: SHH360 0x832ddcf8 static ??__FsortedList@?1??DrawDebugInfo@TConsoleDebugDisplayActiveCharacters@@UAAXABUTRectangle@@ABUTVector2@@@Z@YAXXZ
+// FUNCTION: SHH360 0x832ddd08 static ??__Frecords@?1??DrawDebugInfo@TConsoleDebugDisplayActiveFX@@UAAXABUTRectangle@@ABUTVector2@@@Z@YAXXZ
+// FUNCTION: SHH360 0x832ddd18 static ??__F?m_dInfo@TConsoleDebugDisplayDamage@@2U?$TArray@UTDamageInfo@TConsoleDebugDisplayDamage@@@@A@@YAXXZ
+// FUNCTION: SHH360 0x832ddd28 static ??__FdMatch@?1??ShowGroup@TConsoleDebugDisplayStatistics@@QAAXW4EStatCategory@@AAUTVector2@@ABU3@@Z@YAXXZ
+// FUNCTION: SHH360 0x832ddd58 static ??__F?m_dNetworkInfo@TConsoleDebugDisplayNetwork@@0U?$TArray@UTNetworkInfo@@@@A@@YAXXZ
+// FUNCTION: SHH360 0x832ddd68 static ??__F?m_dTriggers@TConsoleDebugDisplayTrigger@@0U?$TArray@UTTriggerInfo@@@@A@@YAXXZ

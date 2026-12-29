@@ -57,17 +57,17 @@ float TAIAStarGoalManhattan::GetHeuristicDistance(TAIAStarNode2D* pNode) // FUNC
 
 
 
-
-float TAIAStarGoalManhattan::GetActualCost(TAI* pAI, TAIAStarNode2D* pNode, TAIAStarNode2D* pNeighbor) // FUNCTION: SHH 0x105d7a00 // STUB: SHH360 0x825b4f00
+float TAIAStarGoalManhattan::GetActualCost(TAI* pAI, TAIAStarNode2D* pNode, TAIAStarNode2D* pNeighbor) // FUNCTION: SHH 0x105d7a00 // FUNCTION: SHH360 0x825b4f00
 {
 	TAIAStarNode2D* pCur = m_pMap->GetNodeByID(pNode->m_AStarNodeID);
 	TAIAStarNode2D* pDest = m_pMap->GetNodeByID(pNeighbor->m_AStarNodeID);
 	float fCost = fabsf((TVector2(pCur->X, pCur->Y) - TVector2(pDest->X, pDest->Y)).Length());
+#ifdef _XBOX
+	return (float)((fCost / 2.0f) + pDest->cost);
+#else
 	return (float)((fCost / 2.0) + pDest->cost);
+#endif
 }
-
-
-
 
 bool TAIAStarGoalManhattan::IsSearchFinished(TAIAStarNode2D* pNode) // FUNCTION: SHH 0x105d7b10 // FUNCTION: SHH360 0x825b4350
 {

@@ -88,7 +88,7 @@ void TQuat::Normalize() // FUNCTION: SHH 0x10085cf0 // FUNCTION: SHH360 0x827c03
 
 
 
-void TQuat::Set(const TAxisAngle& aa) // FUNCTION: SHH 0x100870a0 // STUB: SHH360 0x827c0e30
+void TQuat::Set(const TAxisAngle& aa) // FUNCTION: SHH 0x100870a0 // FUNCTION: SHH360 0x827c0e30
 {
 	float angle = aa.w;
 	TVector4 axis(aa);
@@ -104,15 +104,15 @@ void TQuat::Set(const TAxisAngle& aa) // FUNCTION: SHH 0x100870a0 // STUB: SHH36
 		angle = -angle;
 		axis = -axis;
 	}
-
+#ifdef _XBOX
+	float omega = angle * 0.5f;
+#else
 	float omega = angle * 0.5;
+#endif
 	float s = sin(omega);
 
 	*this = TQuat(s * axis.x, s * axis.y, s * axis.z, cos(omega));
 }
-
-
-
 
 
 
@@ -276,16 +276,16 @@ void TQuat::Set(const TMatrix3& mat) // FUNCTION: SHH 0x100861a0 // FUNCTION: SH
 
 
 
-
-
-
-
-TQuat MQuatInverse(const TQuat& q) // FUNCTION: SHH 0x100878d0 // STUB: SHH360 0x827c11e0
+TQuat MQuatInverse(const TQuat& q) // FUNCTION: SHH 0x100878d0 // FUNCTION: SHH360 0x827c11e0
 {
 	float len = q.x * q.x + q.y * q.y + q.z * q.z + q.w * q.w;
 	if (len == 0.0f)
 		len = 1.0f;
+#ifdef _XBOX
+	float scale = 1.0f / len;
+#else
 	float scale = 1.0 / len;
+#endif
 	TQuat inverse;
 	inverse.x = -q.x * scale;
 	inverse.y = -q.y * scale;
@@ -1143,14 +1143,14 @@ TQuat MQuatCompA(const TQuat& qprev, const TQuat& q, const TQuat& qnext) // FUNC
 	return q * MQuatExp(r);
 }
 
-
-
-
-TQuat MQuatSquad(const TQuat& p, const TQuat& a, const TQuat& b, const TQuat& q, float t) // FUNCTION: SHH 0x10088d40 // STUB: SHH360 0x827c19c8
+TQuat MQuatSquad(const TQuat& p, const TQuat& a, const TQuat& b, const TQuat& q, float t) // FUNCTION: SHH 0x10088d40 // FUNCTION: SHH360 0x827c19c8
 {
+#ifdef _XBOX
+	return MQuatSlerp(MQuatSlerp(p, q, t, true), MQuatSlerp(a, b, t, true), 2.0f * (1.0f - t) * t, true);
+#else
 	return MQuatSlerp(MQuatSlerp(p, q, t, true), MQuatSlerp(a, b, t, true), 2.0 * (1.0 - t) * t, true);
+#endif
 }
-
 
 
 
@@ -1358,7 +1358,7 @@ void MMatrixFromRotTransMultiply(TMatrix4& out, const TQuat& q, const TVector& r
 }
 
 
-void MQuatScale(TQuat& out, const TQuat& q, float scale) // FUNCTION: SHH 0x10086b90 // STUB: SHH360 0x827c0bc0
+void MQuatScale(TQuat& out, const TQuat& q, float scale) // FUNCTION: SHH 0x10086b90 // FUNCTION: SHH360 0x827c0bc0
 {
 	if (scale == 1.0f)
 	{
@@ -1373,7 +1373,11 @@ void MQuatScale(TQuat& out, const TQuat& q, float scale) // FUNCTION: SHH 0x1008
 	}
 	float angle = MACos(q.w) * scale;
 	float cosine = cosf(angle);
+#ifdef _XBOX
+	float delta = 1.0f - cosine;
+#else
 	float delta = 1.0 - cosine;
+#endif
 	float squaredDelta = delta * delta;
 	float factor = sqrtf(squaredDelta / lengthSquared);
 	out.x = q.x * factor;
@@ -1381,10 +1385,6 @@ void MQuatScale(TQuat& out, const TQuat& q, float scale) // FUNCTION: SHH 0x1008
 	out.z = q.z * factor;
 	out.w = cosine;
 }
-
-
-
-
 
 
 

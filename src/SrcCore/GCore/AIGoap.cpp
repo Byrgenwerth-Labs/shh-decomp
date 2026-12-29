@@ -508,19 +508,19 @@ void TAI::TickGoap(float fElapsed) // FUNCTION: SHH 0x10600bd0 // FUNCTION: SHH3
 
 
 
-void TAI::UpdateOrientationPlane() // FUNCTION: SHH 0x10600ee0 // STUB: SHH360 0x825d1ef8
+void TAI::UpdateOrientationPlane() // FUNCTION: SHH 0x10600ee0 // FUNCTION: SHH360 0x825d1ef8
 {
-
-
 	const TMatrix4& unk1 = m_pCharacter->Mtx_GetWorld();
 	TVector unk2 = unk1.ry * unk1.rl;
 
 	float unk3 = unk2.Length();
+#ifdef _XBOX
+	if ((unk2.Normal() ^ unk1.ry) < 0.0f) unk3 *= -1.0f;
+#else
 	if ((unk2.Normal() ^ unk1.ry) < 0.0f) unk3 *= -1.0;
+#endif
 	m_orientationPlane.Set(unk1.ry, unk3);
 }
-
-
 
 
 
@@ -574,7 +574,7 @@ void TAI::UpdateConfidence(float fElapsed) // FUNCTION: SHH 0x10600fd0 // FUNCTI
 
 
 
-void TAI::PostInitValidate(ICharacter* pCharacter) // FUNCTION: SHH 0x106011b0 // STUB: SHH360 0x825d29a0
+void TAI::PostInitValidate(ICharacter* pCharacter) // FUNCTION: SHH 0x106011b0 // FUNCTION: SHH360 0x825d29a0
 {
 	m_pCharacter = pCharacter;
 	ASSERT(pCharacter);
@@ -631,11 +631,11 @@ void TAI::PostInitValidate(ICharacter* pCharacter) // FUNCTION: SHH 0x106011b0 /
 			GetBrain()->Set_AggressionLevel((EAIAggressionLevel)iDefaultAggr);
 		}
 	}
-
-
-
+#ifdef _XBOX
+	GetBrain()->Set_Confidence(GetAttributes()->Get_DefaultConfidence() + 100.0f);
+#else
 	GetBrain()->Set_Confidence(GetAttributes()->Get_DefaultConfidence() + 100.0);
-
+#endif
 
 
 	GetBrain()->Set_AlphaDrive(GetAttributes()->Get_InitialAlpha());

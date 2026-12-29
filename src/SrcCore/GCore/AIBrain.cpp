@@ -301,3 +301,5 @@ template void TArray<TAIBrain::TDebugLine>::OnHeapReset();
 // FUNCTION: SHH360 0x825c7ab0 ??$DestroyOpt@PAUTDebugLine@TAIBrain@@@detail@opt@@YAXPAUTDebugLine@TAIBrain@@0U?$IsPODTag@$0A@@01@@Z
 // FUNCTION: SHH360 0x825c7b00 ?End@?$TArray@UTDebugLine@TAIBrain@@@@QAAPAUTDebugLine@TAIBrain@@XZ
 // FUNCTION: SHH360 0x825c7b20 ??$Destroy@PAUTDebugLine@TAIBrain@@@opt@@YAXPAUTDebugLine@TAIBrain@@0@Z
+
+// FUNCTION: SHH360 0x832ded40 static ??__FEmptyString@?9??Get_AggressionLevelName@TAIBrain@@QAA?AUTIDString@@XZ@YAXXZ

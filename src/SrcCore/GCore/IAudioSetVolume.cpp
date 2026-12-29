@@ -133,3 +133,6 @@ void IAudioSetVolume::UnTrigger() // FUNCTION: SHH 0x104b8e40 // FUNCTION: SHH36
 // Inline and compiler-generated functions emitted in this object.
 // FUNCTION: SHH360 0x824f36e8 ??1?$TScriptDefTemplate@UIAudioSetVolume@@@@UAA@XZ
 // FUNCTION: SHH360 0x824f3848 ??0?$TScriptDefTemplate@UIAudioSetVolume@@@@QAA@PBD0IH@Z
+
+// FUNCTION: SHH360 0x831905d8 static ??__E__s_IAudioSetVolumeScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832dea30 static ??__F__s_IAudioSetVolumeScriptDef@@YAXXZ

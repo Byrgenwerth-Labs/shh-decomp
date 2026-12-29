@@ -1872,3 +1872,7 @@ void* __Mem_Allocate(unsigned int size, unsigned int alignment, const char* pFil
 	}
 	return pAlignedPtr;
 }
+
+// FUNCTION: SHH360 0x8319fb80 static ??__E?s_instance@TStdMem_CallstackHelper@@0U1@A@@YAXXZ
+// FUNCTION: SHH360 0x8319fbb8 static ??__Es_MemCategoryStats@@YAXXZ
+// FUNCTION: SHH360 0x832e1d18 static ??__F?s_instance@TStdMem_CallstackHelper@@0U1@A@@YAXXZ

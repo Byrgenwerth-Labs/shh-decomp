@@ -167,33 +167,33 @@ struct StdAudioTrimmer : public StdAudioEmitter
 
 
 
-
-
-
-
 const float csafStereoCoeffDirect = 1.0f;
 const float csafStereoCoeffCenter = 0.7071f;
 const float csafStereoCoeffRear = 0.8165f;
 const float csafStereoCoeffRearAlternate = 0.4472f;
 const float csafStereoDownmixScale = 1.0 / (csafStereoCoeffCenter + csafStereoCoeffDirect + csafStereoCoeffRear + csafStereoCoeffRearAlternate);
 
-
 const float csafStereoDownmixLeft[] =
 {
+#ifdef _XBOX
+	csafStereoCoeffCenter * csafStereoDownmixScale, csafStereoCoeffDirect * csafStereoDownmixScale, 0.0f * csafStereoDownmixScale,
+#else
 	csafStereoCoeffCenter * csafStereoDownmixScale, csafStereoCoeffDirect * csafStereoDownmixScale, 0.0 * csafStereoDownmixScale,
+#endif
 	-csafStereoCoeffRear * csafStereoDownmixScale,
 	-csafStereoCoeffRearAlternate * csafStereoDownmixScale, 0.0f
 
 };
 
-
-
 const float csafStereoDownmixRight[] =
 {
+#ifdef _XBOX
+	0.0f * csafStereoDownmixScale, csafStereoCoeffDirect * csafStereoDownmixScale, csafStereoCoeffCenter * csafStereoDownmixScale,
+#else
 	0.0 * csafStereoDownmixScale, csafStereoCoeffDirect * csafStereoDownmixScale, csafStereoCoeffCenter * csafStereoDownmixScale,
+#endif
 	-csafStereoCoeffRearAlternate * csafStereoDownmixScale,
 	-csafStereoCoeffRear * csafStereoDownmixScale, 0.0f
-
 
 };
 }

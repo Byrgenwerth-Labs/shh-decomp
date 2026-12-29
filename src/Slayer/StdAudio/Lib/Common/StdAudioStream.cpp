@@ -672,3 +672,15 @@ StdAudio::SA_ERROR StdAudio::StdAudioStream::CreatePlugs() // FUNCTION: SHH 0x10
 	}
 	return StdAudioEmitter::CreatePlugs();
 }
+
+// FUNCTION: SHH360 0x8319d7a8 static ??__ESA_NAME_DEFAULT_CONTEXT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x8319d7e8 static ??__ESA_NAME_LOADING_CONTEXT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x8319d828 static ??__ESA_NAME_INPUT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x8319d868 static ??__ESA_NAME_OUTPUT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x8319d8a8 static ??__EcsafStereoDownmixLeft@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x8319d958 static ??__Es_lStreamCount@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x832e16d8 static ??__FSA_NAME_DEFAULT_CONTEXT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x832e16e8 static ??__FSA_NAME_LOADING_CONTEXT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x832e16f8 static ??__FSA_NAME_INPUT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x832e1708 static ??__FSA_NAME_OUTPUT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x832e1718 static ??__Fs_lStreamCount@StdAudio@@YAXXZ

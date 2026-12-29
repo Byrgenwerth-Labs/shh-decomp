@@ -217,3 +217,6 @@ void TAIActionSearchFromCover::SetSearchTarget(TAI* pAI, unsigned int hTarget) /
 
 // Inline and compiler-generated functions emitted in this object.
 // FUNCTION: SHH360 0x8262e3f8 ?Get_LastHintUseTime@TAIBrain@@QBAMXZ
+
+// FUNCTION: SHH360 0x831919a0 static ??__E?PASSIVE_ID@TAIActionSearchFromCover@@2UTIDString@@A@@YAXXZ
+// FUNCTION: SHH360 0x832deff0 static ??__F?PASSIVE_ID@TAIActionSearchFromCover@@2UTIDString@@A@@YAXXZ

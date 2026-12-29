@@ -532,3 +532,13 @@ StdAudio::SA_ERROR StdAudio::StdAudioSpeaker360::Detach() // FUNCTION: SHH360 0x
 // Compiler-generated in this object:
 // FUNCTION: SHH360 0x82bee4a0 ??_EStdAudioSpeaker360@StdAudio@@UAAPAXI@Z
 #endif
+
+// FUNCTION: SHH360 0x8319f1a8 static ??__ESA_NAME_DEFAULT_CONTEXT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x8319f1e8 static ??__ESA_NAME_LOADING_CONTEXT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x8319f228 static ??__ESA_NAME_INPUT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x8319f268 static ??__ESA_NAME_OUTPUT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x8319f2a8 static ??__EcsafStereoDownmixLeft@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x832e1ab8 static ??__FSA_NAME_DEFAULT_CONTEXT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x832e1ac8 static ??__FSA_NAME_LOADING_CONTEXT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x832e1ad8 static ??__FSA_NAME_INPUT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x832e1ae8 static ??__FSA_NAME_OUTPUT@StdAudio@@YAXXZ

@@ -117,3 +117,13 @@ void StdAudio::StdAudioPitchGainStripped::XML_Serialize(TXMLPropertyFormatter& f
 
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x10c4c940 ??_GStdAudioPitchGainStripped@StdAudio@@UAEPAXI@Z // FUNCTION: SHH360 0x82bcc708
+
+// FUNCTION: SHH360 0x8319baf8 static ??__ESA_NAME_DEFAULT_CONTEXT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x8319bb38 static ??__ESA_NAME_LOADING_CONTEXT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x8319bb78 static ??__ESA_NAME_INPUT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x8319bbb8 static ??__ESA_NAME_OUTPUT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x8319bbf8 static ??__EcsafStereoDownmixLeft@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x832e1298 static ??__FSA_NAME_DEFAULT_CONTEXT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x832e12a8 static ??__FSA_NAME_LOADING_CONTEXT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x832e12b8 static ??__FSA_NAME_INPUT@StdAudio@@YAXXZ
+// FUNCTION: SHH360 0x832e12c8 static ??__FSA_NAME_OUTPUT@StdAudio@@YAXXZ

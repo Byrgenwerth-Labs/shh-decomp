@@ -473,16 +473,17 @@ void physics::TRigidBody::UpdateLinkedObject() // FUNCTION: SHH 0x10f9be90 // FU
 
 
 
-
-
-
-
-
-
-
-void physics::TRigidBody::GetAABB(TBoundBox& output) // FUNCTION: SHH 0x10f9bee0 // STUB: SHH360 0x829c6790
+void physics::TRigidBody::GetAABB(TBoundBox& output) // FUNCTION: SHH 0x10f9bee0 // FUNCTION: SHH360 0x829c6790
 {
+#ifdef _XBOX
 	ASSERT(m_shape);
+#else
+
+
+
+
+	ASSERT(m_shape);
+#endif
 	hkAabb aabb;
 	m_shape->getAabb(m_rigidBody->getTransform(), 0.0f, aabb);
 	output.m_vMin = ToSlayerVector(aabb.m_min);
@@ -514,7 +515,7 @@ void physics::TRigidBody::ApplyKeyframe(float invElapsed) // FUNCTION: SHH 0x10f
 	hkpKeyFrameUtility::applyHardKeyFrame(tm.getTranslation(), q, invElapsed, m_rigidBody);
 }
 
-void physics::TRigidBody::Construct(const hkpShape* shape, IObject* owner) // FUNCTION: SHH 0x10f9c170 // STUB: SHH360 0x829c76c0
+void physics::TRigidBody::Construct(const hkpShape* shape, IObject* owner) // FUNCTION: SHH 0x10f9c170 // FUNCTION: SHH360 0x829c76c0
 {
 	hkpRigidBodyCinfo info;
 	info.m_shape = shape;
@@ -525,7 +526,11 @@ void physics::TRigidBody::Construct(const hkpShape* shape, IObject* owner) // FU
 	info.m_maxLinearVelocity = ToHavokUnits(m_props.m_data.m_maxLinearVelocity);
 	if (m_props.IsKeyframed())
 		info.m_maxLinearVelocity = 5000.0f;
+#ifdef _XBOX
+	if (0.0f == m_props.m_data.m_mass)
+#else
 	if (0.0 == m_props.m_data.m_mass)
+#endif
 	{
 		info.m_mass = m_props.m_data.m_mass;
 	}
@@ -649,8 +654,6 @@ void physics::TRigidBody::SetLinearVelocity(const TVector& velocity) // FUNCTION
 void physics::TRigidBody::SetAngularVelocity(const TVector& velocity) // FUNCTION: SHH 0x10f9ca50 // Verify the Havok activation and angular-velocity call sites. // FUNCTION: SHH360 0x829c5c38
 {
 	m_rigidBody->setAngularVelocity(hkVector4(velocity.x, velocity.y, velocity.z, 0.0f));
-
-
 }
 
 void physics::TRigidBody::ApplyLinearImpulse(const TVector& impulse) // FUNCTION: SHH 0x10f9cb00 // FUNCTION: SHH360 0x829c5cb8
@@ -716,17 +719,7 @@ physics::TRigidBodyProps::TMotionType physics::TRigidBody::GetMotionType() // FU
 
 
 
-
-
-
-
-
-
-
-
-
-
-void physics::TRigidBody::SetMotionType(physics::TRigidBodyProps::TMotionType eMotionType) // FUNCTION: SHH 0x10f9ce20 // STUB: SHH360 0x829c7968
+void physics::TRigidBody::SetMotionType(physics::TRigidBodyProps::TMotionType eMotionType) // FUNCTION: SHH 0x10f9ce20 // FUNCTION: SHH360 0x829c7968
 {
 	switch (eMotionType)
 	{
@@ -748,13 +741,20 @@ void physics::TRigidBody::SetMotionType(physics::TRigidBodyProps::TMotionType eM
 		m_rigidBody->setMotionType(hkpMotion::MOTION_DYNAMIC, HK_ENTITY_ACTIVATION_DO_ACTIVATE, HK_UPDATE_FILTER_ON_ENTITY_FULL_CHECK);
 		break;
 	default:
+#ifdef _XBOX
 		ASSERTMSG(NULL, TString("Bad motion type for %s.", m_owner->m_instanceName.ToCharPtr()));
+#else
+
+
+
+
+		ASSERTMSG(NULL, TString("Bad motion type for %s.", m_owner->m_instanceName.ToCharPtr()));
+#endif
 		break;
 	}
 	m_props.m_motionType = eMotionType;
 	UpdateLists();
 }
-
 
 unsigned int physics::TRigidBody::GetActualPhysClass() const // FUNCTION: SHH 0x10f9d040 // FUNCTION: SHH360 0x829c6070
 {
@@ -843,3 +843,6 @@ void physics::TRigidBody::Deactivate() // FUNCTION: SHH 0x10f9d160
 // FUNCTION: SHH360 0x829c6160 ??4?$hkEnum@W4MotionType@hkpMotion@@C@@QAAXW4MotionType@hkpMotion@@@Z
 // FUNCTION: SHH360 0x829c6168 ??4?$hkEnum@W4hkpCollidableQualityType@@C@@QAAXW4hkpCollidableQualityType@@@Z
 // FUNCTION: SHH360 0x829c55f8 ??2ExtendedListeners@hkpEntity@@SAPAXI@Z
+
+// FUNCTION: SHH360 0x831956f8 static ??__Eg_EntityActivationListener@physics@@YAXXZ
+// FUNCTION: SHH360 0x832e0150 static ??__Fg_EntityActivationListener@physics@@YAXXZ
