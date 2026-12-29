@@ -169,25 +169,25 @@ SCRIPT_SEQUENCE_EVENTS(seq_FRL_R4_HeadF) // FUNCTION: SHH 0x10984c70 // FUNCTION
 
 	SCRIPT_SEQUENCE_EVENT(seq_FRL_R4_HeadF, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Enter),
 
-		c.bDoNotSetDeathAnimation = true;) // FUNCTION: SHH 0x10984eb0 // STUB: SHH360 0x82cf2230
+		c.bDoNotSetDeathAnimation = true;) // FUNCTION: SHH 0x10984eb0 // FUNCTION: SHH360 0x82cf2230
 	SCRIPT_SEQUENCE_EVENT(seq_FRL_R4_HeadF, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Exit),
 
 
 
 
-		c.bDoNotSetDeathAnimation = false;) // FUNCTION: SHH 0x10984ed0 // STUB: SHH360 0x82cf2240
-	SCRIPT_SEQUENCE_EVENT(seq_FRL_R4_HeadF, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), if (c.bPlayOnGroundDeath) { c.Blend(sq_idx_Feral_Rightside_Death, 0, 10, false); } else { c.Blend(sq_idx_FRL_RightSide_Ground, 0, 10, false); }) // FUNCTION: SHH 0x10984ef0 // STUB: SHH360 0x82cf2250
+		c.bDoNotSetDeathAnimation = false;) // FUNCTION: SHH 0x10984ed0 // FUNCTION: SHH360 0x82cf2240
+	SCRIPT_SEQUENCE_EVENT(seq_FRL_R4_HeadF, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), if (c.bPlayOnGroundDeath) { c.Blend(sq_idx_Feral_Rightside_Death, 0, 10, false); } else { c.Blend(sq_idx_FRL_RightSide_Ground, 0, 10, false); }) // FUNCTION: SHH 0x10984ef0 // FUNCTION: SHH360 0x82cf2250
 
 
 
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_FRL_R4_HeadF, char_script_Feral, TFrameRangeCondition condition(0, 4, -1), ) // FUNCTION: SHH 0x10984f50 // FUNCTION: SHH360 0x82cf2288
-	SCRIPT_SEQUENCE_EVENT(seq_FRL_R4_HeadF, char_script_Feral, TFrameRangeCondition condition(5, 5, 0), if (c.Health_GetPoints() <= 0.0f) { c.bPlayOnGroundDeath = true; }) // FUNCTION: SHH 0x10984f70 // STUB: SHH360 0x82cf2290
+	SCRIPT_SEQUENCE_EVENT(seq_FRL_R4_HeadF, char_script_Feral, TFrameRangeCondition condition(5, 5, 0), if (c.Health_GetPoints() <= 0.0f) { c.bPlayOnGroundDeath = true; }) // FUNCTION: SHH 0x10984f70 // FUNCTION: SHH360 0x82cf2290
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_FRL_R4_HeadF, char_script_Feral, TFrameRangeCondition condition(6, 28, -1), ) // FUNCTION: SHH 0x10984fa0 // FUNCTION: SHH360 0x82cf22d8
-	SCRIPT_SEQUENCE_EVENT(seq_FRL_R4_HeadF, char_script_Feral, TFrameRangeCondition condition(29, 29, 0), c.FX_SpawnTransient(c.fxBodyFall, TIDStringLiteral("IDS_FX_DUST_BODY_FALL-SM")); c.FX_AttachBone(c.fxBodyFall, TIDStringLiteral("spine1"), false, 0); c.FX_SendEvent(c.fxBodyFall, PEM_TRIGGER);) // FUNCTION: SHH 0x10984fc0 // STUB: SHH360 0x82cf22e0
+	SCRIPT_SEQUENCE_EVENT(seq_FRL_R4_HeadF, char_script_Feral, TFrameRangeCondition condition(29, 29, 0), c.FX_SpawnTransient(c.fxBodyFall, TIDStringLiteral("IDS_FX_DUST_BODY_FALL-SM")); c.FX_AttachBone(c.fxBodyFall, TIDStringLiteral("spine1"), false, 0); c.FX_SendEvent(c.fxBodyFall, PEM_TRIGGER);) // FUNCTION: SHH 0x10984fc0 // FUNCTION: SHH360 0x82cf22e0
 
 	SCRIPT_SEQUENCE_EVENT(seq_FRL_R4_HeadF, char_script_Feral, TFrameRangeCondition condition(30, -1, -1), ) // FUNCTION: SHH 0x109850a0 // FUNCTION: SHH360 0x82cf2380
 SCRIPT_SEQUENCE_TICK(seq_FRL_R4_HeadF, char_script_Feral) // FUNCTION: SHH 0x109850c0 // FUNCTION: SHH360 0x82cf2388
@@ -214,25 +214,25 @@ SCRIPT_SEQUENCE_EVENTS(seq_FRL_R4_HeadB) // FUNCTION: SHH 0x10985190 // FUNCTION
 
 	SCRIPT_SEQUENCE_EVENT(seq_FRL_R4_HeadB, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Enter),
 
-		c.bDoNotSetDeathAnimation = true;) // FUNCTION: SHH 0x109853d0 // STUB: SHH360 0x82cf23d0
+		c.bDoNotSetDeathAnimation = true;) // FUNCTION: SHH 0x109853d0 // FUNCTION: SHH360 0x82cf23d0
 	SCRIPT_SEQUENCE_EVENT(seq_FRL_R4_HeadB, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Exit),
 
 
 
 
-		c.bDoNotSetDeathAnimation = false;) // FUNCTION: SHH 0x109853f0 // STUB: SHH360 0x82cf23e0
-	SCRIPT_SEQUENCE_EVENT(seq_FRL_R4_HeadB, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), if (c.bPlayOnGroundDeath) { c.Blend(sq_idx_Feral_Rightside_Death, 0, 10, false); } else { c.Blend(sq_idx_FRL_RightSide_Ground, 0, 10, false); }) // FUNCTION: SHH 0x10985410 // STUB: SHH360 0x82cf23f0
+		c.bDoNotSetDeathAnimation = false;) // FUNCTION: SHH 0x109853f0 // FUNCTION: SHH360 0x82cf23e0
+	SCRIPT_SEQUENCE_EVENT(seq_FRL_R4_HeadB, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), if (c.bPlayOnGroundDeath) { c.Blend(sq_idx_Feral_Rightside_Death, 0, 10, false); } else { c.Blend(sq_idx_FRL_RightSide_Ground, 0, 10, false); }) // FUNCTION: SHH 0x10985410 // FUNCTION: SHH360 0x82cf23f0
 
 
 
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_FRL_R4_HeadB, char_script_Feral, TFrameRangeCondition condition(0, 4, -1), ) // FUNCTION: SHH 0x10985470 // FUNCTION: SHH360 0x82cf2428
-	SCRIPT_SEQUENCE_EVENT(seq_FRL_R4_HeadB, char_script_Feral, TFrameRangeCondition condition(5, 5, 0), if (c.Health_GetPoints() <= 0.0f) { c.bPlayOnGroundDeath = true; }) // FUNCTION: SHH 0x10985490 // STUB: SHH360 0x82cf2430
+	SCRIPT_SEQUENCE_EVENT(seq_FRL_R4_HeadB, char_script_Feral, TFrameRangeCondition condition(5, 5, 0), if (c.Health_GetPoints() <= 0.0f) { c.bPlayOnGroundDeath = true; }) // FUNCTION: SHH 0x10985490 // FUNCTION: SHH360 0x82cf2430
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_FRL_R4_HeadB, char_script_Feral, TFrameRangeCondition condition(6, 28, -1), ) // FUNCTION: SHH 0x109854c0 // FUNCTION: SHH360 0x82cf2478
-	SCRIPT_SEQUENCE_EVENT(seq_FRL_R4_HeadB, char_script_Feral, TFrameRangeCondition condition(29, 29, 0), c.FX_SpawnTransient(c.fxBodyFall, TIDStringLiteral("IDS_FX_DUST_BODY_FALL-SM")); c.FX_AttachBone(c.fxBodyFall, TIDStringLiteral("spine1"), false, 0); c.FX_SendEvent(c.fxBodyFall, PEM_TRIGGER);) // FUNCTION: SHH 0x109854e0 // STUB: SHH360 0x82cf2480
+	SCRIPT_SEQUENCE_EVENT(seq_FRL_R4_HeadB, char_script_Feral, TFrameRangeCondition condition(29, 29, 0), c.FX_SpawnTransient(c.fxBodyFall, TIDStringLiteral("IDS_FX_DUST_BODY_FALL-SM")); c.FX_AttachBone(c.fxBodyFall, TIDStringLiteral("spine1"), false, 0); c.FX_SendEvent(c.fxBodyFall, PEM_TRIGGER);) // FUNCTION: SHH 0x109854e0 // FUNCTION: SHH360 0x82cf2480
 
 	SCRIPT_SEQUENCE_EVENT(seq_FRL_R4_HeadB, char_script_Feral, TFrameRangeCondition condition(30, -1, -1), ) // FUNCTION: SHH 0x109855c0 // FUNCTION: SHH360 0x82cf2520
 SCRIPT_SEQUENCE_TICK(seq_FRL_R4_HeadB, char_script_Feral) // FUNCTION: SHH 0x109855e0 // FUNCTION: SHH360 0x82cf2528
@@ -258,25 +258,25 @@ SCRIPT_SEQUENCE_EVENTS(seq_FRL_R4_HeadL) // FUNCTION: SHH 0x109856a0 // FUNCTION
 
 	SCRIPT_SEQUENCE_EVENT(seq_FRL_R4_HeadL, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Enter),
 
-		c.bDoNotSetDeathAnimation = true;) // FUNCTION: SHH 0x109858e0 // STUB: SHH360 0x82cf2538
+		c.bDoNotSetDeathAnimation = true;) // FUNCTION: SHH 0x109858e0 // FUNCTION: SHH360 0x82cf2538
 	SCRIPT_SEQUENCE_EVENT(seq_FRL_R4_HeadL, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Exit),
 
 
 
 
-		c.bDoNotSetDeathAnimation = false;) // FUNCTION: SHH 0x10985900 // STUB: SHH360 0x82cf2548
-	SCRIPT_SEQUENCE_EVENT(seq_FRL_R4_HeadL, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), if (c.bPlayOnGroundDeath) { c.Blend(sq_idx_Feral_Rightside_Death, 0, 10, false); } else { c.Blend(sq_idx_FRL_RightSide_Ground, 0, 10, false); }) // FUNCTION: SHH 0x10985920 // STUB: SHH360 0x82cf2558
+		c.bDoNotSetDeathAnimation = false;) // FUNCTION: SHH 0x10985900 // FUNCTION: SHH360 0x82cf2548
+	SCRIPT_SEQUENCE_EVENT(seq_FRL_R4_HeadL, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), if (c.bPlayOnGroundDeath) { c.Blend(sq_idx_Feral_Rightside_Death, 0, 10, false); } else { c.Blend(sq_idx_FRL_RightSide_Ground, 0, 10, false); }) // FUNCTION: SHH 0x10985920 // FUNCTION: SHH360 0x82cf2558
 
 
 
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_FRL_R4_HeadL, char_script_Feral, TFrameRangeCondition condition(0, 4, -1), ) // FUNCTION: SHH 0x10985980 // FUNCTION: SHH360 0x82cf2590
-	SCRIPT_SEQUENCE_EVENT(seq_FRL_R4_HeadL, char_script_Feral, TFrameRangeCondition condition(5, 5, 0), if (c.Health_GetPoints() <= 0.0f) { c.bPlayOnGroundDeath = true; }) // FUNCTION: SHH 0x109859a0 // STUB: SHH360 0x82cf2598
+	SCRIPT_SEQUENCE_EVENT(seq_FRL_R4_HeadL, char_script_Feral, TFrameRangeCondition condition(5, 5, 0), if (c.Health_GetPoints() <= 0.0f) { c.bPlayOnGroundDeath = true; }) // FUNCTION: SHH 0x109859a0 // FUNCTION: SHH360 0x82cf2598
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_FRL_R4_HeadL, char_script_Feral, TFrameRangeCondition condition(6, 28, -1), ) // FUNCTION: SHH 0x109859d0 // FUNCTION: SHH360 0x82cf25e0
-	SCRIPT_SEQUENCE_EVENT(seq_FRL_R4_HeadL, char_script_Feral, TFrameRangeCondition condition(29, 29, 0), c.FX_SpawnTransient(c.fxBodyFall, TIDStringLiteral("IDS_FX_DUST_BODY_FALL-SM")); c.FX_AttachBone(c.fxBodyFall, TIDStringLiteral("spine1"), false, 0); c.FX_SendEvent(c.fxBodyFall, PEM_TRIGGER);) // FUNCTION: SHH 0x109859f0 // STUB: SHH360 0x82cf25e8
+	SCRIPT_SEQUENCE_EVENT(seq_FRL_R4_HeadL, char_script_Feral, TFrameRangeCondition condition(29, 29, 0), c.FX_SpawnTransient(c.fxBodyFall, TIDStringLiteral("IDS_FX_DUST_BODY_FALL-SM")); c.FX_AttachBone(c.fxBodyFall, TIDStringLiteral("spine1"), false, 0); c.FX_SendEvent(c.fxBodyFall, PEM_TRIGGER);) // FUNCTION: SHH 0x109859f0 // FUNCTION: SHH360 0x82cf25e8
 
 	SCRIPT_SEQUENCE_EVENT(seq_FRL_R4_HeadL, char_script_Feral, TFrameRangeCondition condition(30, -1, -1), ) // FUNCTION: SHH 0x10985ad0 // FUNCTION: SHH360 0x82cf2688
 SCRIPT_SEQUENCE_TICK(seq_FRL_R4_HeadL, char_script_Feral) // FUNCTION: SHH 0x10985af0 // FUNCTION: SHH360 0x82cf2690
@@ -302,25 +302,25 @@ SCRIPT_SEQUENCE_EVENTS(seq_FRL_R4_HeadR) // FUNCTION: SHH 0x10985bb0 // FUNCTION
 
 	SCRIPT_SEQUENCE_EVENT(seq_FRL_R4_HeadR, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Enter),
 
-		c.bDoNotSetDeathAnimation = true;) // FUNCTION: SHH 0x10985df0 // STUB: SHH360 0x82cf26a0
+		c.bDoNotSetDeathAnimation = true;) // FUNCTION: SHH 0x10985df0 // FUNCTION: SHH360 0x82cf26a0
 	SCRIPT_SEQUENCE_EVENT(seq_FRL_R4_HeadR, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Exit),
 
 
 
 
-		c.bDoNotSetDeathAnimation = false;) // FUNCTION: SHH 0x10985e10 // STUB: SHH360 0x82cf26b0
-	SCRIPT_SEQUENCE_EVENT(seq_FRL_R4_HeadR, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), if (c.bPlayOnGroundDeath) { c.Blend(sq_idx_Feral_Leftside_Death, 0, 10, false); } else { c.Blend(sq_idx_FRL_LeftSide_Ground, 0, 10, false); }) // FUNCTION: SHH 0x10985e30 // STUB: SHH360 0x82cf26c0
+		c.bDoNotSetDeathAnimation = false;) // FUNCTION: SHH 0x10985e10 // FUNCTION: SHH360 0x82cf26b0
+	SCRIPT_SEQUENCE_EVENT(seq_FRL_R4_HeadR, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), if (c.bPlayOnGroundDeath) { c.Blend(sq_idx_Feral_Leftside_Death, 0, 10, false); } else { c.Blend(sq_idx_FRL_LeftSide_Ground, 0, 10, false); }) // FUNCTION: SHH 0x10985e30 // FUNCTION: SHH360 0x82cf26c0
 
 
 
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_FRL_R4_HeadR, char_script_Feral, TFrameRangeCondition condition(0, 4, -1), ) // FUNCTION: SHH 0x10985e90 // FUNCTION: SHH360 0x82cf26f8
-	SCRIPT_SEQUENCE_EVENT(seq_FRL_R4_HeadR, char_script_Feral, TFrameRangeCondition condition(5, 5, 0), if (c.Health_GetPoints() <= 0.0f) { c.bPlayOnGroundDeath = true; }) // FUNCTION: SHH 0x10985eb0 // STUB: SHH360 0x82cf2700
+	SCRIPT_SEQUENCE_EVENT(seq_FRL_R4_HeadR, char_script_Feral, TFrameRangeCondition condition(5, 5, 0), if (c.Health_GetPoints() <= 0.0f) { c.bPlayOnGroundDeath = true; }) // FUNCTION: SHH 0x10985eb0 // FUNCTION: SHH360 0x82cf2700
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_FRL_R4_HeadR, char_script_Feral, TFrameRangeCondition condition(6, 28, -1), ) // FUNCTION: SHH 0x10985ee0 // FUNCTION: SHH360 0x82cf2748
-	SCRIPT_SEQUENCE_EVENT(seq_FRL_R4_HeadR, char_script_Feral, TFrameRangeCondition condition(29, 29, 0), c.FX_SpawnTransient(c.fxBodyFall, TIDStringLiteral("IDS_FX_DUST_BODY_FALL-SM")); c.FX_AttachBone(c.fxBodyFall, TIDStringLiteral("spine1"), false, 0); c.FX_SendEvent(c.fxBodyFall, PEM_TRIGGER);) // FUNCTION: SHH 0x10985f00 // STUB: SHH360 0x82cf2750
+	SCRIPT_SEQUENCE_EVENT(seq_FRL_R4_HeadR, char_script_Feral, TFrameRangeCondition condition(29, 29, 0), c.FX_SpawnTransient(c.fxBodyFall, TIDStringLiteral("IDS_FX_DUST_BODY_FALL-SM")); c.FX_AttachBone(c.fxBodyFall, TIDStringLiteral("spine1"), false, 0); c.FX_SendEvent(c.fxBodyFall, PEM_TRIGGER);) // FUNCTION: SHH 0x10985f00 // FUNCTION: SHH360 0x82cf2750
 
 	SCRIPT_SEQUENCE_EVENT(seq_FRL_R4_HeadR, char_script_Feral, TFrameRangeCondition condition(30, -1, -1), ) // FUNCTION: SHH 0x10985fe0 // FUNCTION: SHH360 0x82cf27f0
 SCRIPT_SEQUENCE_TICK(seq_FRL_R4_HeadR, char_script_Feral) // FUNCTION: SHH 0x10986000 // FUNCTION: SHH360 0x82cf27f8
@@ -346,25 +346,25 @@ SCRIPT_SEQUENCE_EVENTS(seq_FRL_R4_BodyF) // FUNCTION: SHH 0x109860c0 // FUNCTION
 
 	SCRIPT_SEQUENCE_EVENT(seq_FRL_R4_BodyF, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Enter),
 
-		c.bDoNotSetDeathAnimation = true;) // FUNCTION: SHH 0x10986300 // STUB: SHH360 0x82cf2808
+		c.bDoNotSetDeathAnimation = true;) // FUNCTION: SHH 0x10986300 // FUNCTION: SHH360 0x82cf2808
 	SCRIPT_SEQUENCE_EVENT(seq_FRL_R4_BodyF, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Exit),
 
 
 
 
-		c.bDoNotSetDeathAnimation = false;) // FUNCTION: SHH 0x10986320 // STUB: SHH360 0x82cf2818
-	SCRIPT_SEQUENCE_EVENT(seq_FRL_R4_BodyF, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), if (c.bPlayOnGroundDeath) { c.Blend(sq_idx_Feral_Rightside_Death, 0, 10, false); } else { c.Blend(sq_idx_FRL_RightSide_Ground, 0, 10, false); }) // FUNCTION: SHH 0x10986340 // STUB: SHH360 0x82cf2828
+		c.bDoNotSetDeathAnimation = false;) // FUNCTION: SHH 0x10986320 // FUNCTION: SHH360 0x82cf2818
+	SCRIPT_SEQUENCE_EVENT(seq_FRL_R4_BodyF, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), if (c.bPlayOnGroundDeath) { c.Blend(sq_idx_Feral_Rightside_Death, 0, 10, false); } else { c.Blend(sq_idx_FRL_RightSide_Ground, 0, 10, false); }) // FUNCTION: SHH 0x10986340 // FUNCTION: SHH360 0x82cf2828
 
 
 
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_FRL_R4_BodyF, char_script_Feral, TFrameRangeCondition condition(0, 4, -1), ) // FUNCTION: SHH 0x109863a0 // FUNCTION: SHH360 0x82cf2860
-	SCRIPT_SEQUENCE_EVENT(seq_FRL_R4_BodyF, char_script_Feral, TFrameRangeCondition condition(5, 5, 0), if (c.Health_GetPoints() <= 0.0f) { c.bPlayOnGroundDeath = true; }) // FUNCTION: SHH 0x109863c0 // STUB: SHH360 0x82cf2868
+	SCRIPT_SEQUENCE_EVENT(seq_FRL_R4_BodyF, char_script_Feral, TFrameRangeCondition condition(5, 5, 0), if (c.Health_GetPoints() <= 0.0f) { c.bPlayOnGroundDeath = true; }) // FUNCTION: SHH 0x109863c0 // FUNCTION: SHH360 0x82cf2868
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_FRL_R4_BodyF, char_script_Feral, TFrameRangeCondition condition(6, 53, -1), ) // FUNCTION: SHH 0x109863f0 // FUNCTION: SHH360 0x82cf28b0
-	SCRIPT_SEQUENCE_EVENT(seq_FRL_R4_BodyF, char_script_Feral, TFrameRangeCondition condition(54, 54, 0), c.FX_SpawnTransient(c.fxBodyFall, TIDStringLiteral("IDS_FX_DUST_BODY_FALL-SM")); c.FX_AttachBone(c.fxBodyFall, TIDStringLiteral("spine1"), false, 0); c.FX_SendEvent(c.fxBodyFall, PEM_TRIGGER);) // FUNCTION: SHH 0x10986410 // STUB: SHH360 0x82cf28b8
+	SCRIPT_SEQUENCE_EVENT(seq_FRL_R4_BodyF, char_script_Feral, TFrameRangeCondition condition(54, 54, 0), c.FX_SpawnTransient(c.fxBodyFall, TIDStringLiteral("IDS_FX_DUST_BODY_FALL-SM")); c.FX_AttachBone(c.fxBodyFall, TIDStringLiteral("spine1"), false, 0); c.FX_SendEvent(c.fxBodyFall, PEM_TRIGGER);) // FUNCTION: SHH 0x10986410 // FUNCTION: SHH360 0x82cf28b8
 
 	SCRIPT_SEQUENCE_EVENT(seq_FRL_R4_BodyF, char_script_Feral, TFrameRangeCondition condition(55, -1, -1), ) // FUNCTION: SHH 0x109864f0 // FUNCTION: SHH360 0x82cf2958
 SCRIPT_SEQUENCE_TICK(seq_FRL_R4_BodyF, char_script_Feral) // FUNCTION: SHH 0x10986510 // FUNCTION: SHH360 0x82cf2960
@@ -390,25 +390,25 @@ SCRIPT_SEQUENCE_EVENTS(seq_FRL_R4_BodyB) // FUNCTION: SHH 0x109865d0 // FUNCTION
 
 	SCRIPT_SEQUENCE_EVENT(seq_FRL_R4_BodyB, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Enter),
 
-		c.bDoNotSetDeathAnimation = true;) // FUNCTION: SHH 0x10986810 // STUB: SHH360 0x82cf2970
+		c.bDoNotSetDeathAnimation = true;) // FUNCTION: SHH 0x10986810 // FUNCTION: SHH360 0x82cf2970
 	SCRIPT_SEQUENCE_EVENT(seq_FRL_R4_BodyB, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Exit),
 
 
 
 
-		c.bDoNotSetDeathAnimation = false;) // FUNCTION: SHH 0x10986830 // STUB: SHH360 0x82cf2980
-	SCRIPT_SEQUENCE_EVENT(seq_FRL_R4_BodyB, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), if (c.bPlayOnGroundDeath) { c.Blend(sq_idx_Feral_Rightside_Death, 0, 10, false); } else { c.Blend(sq_idx_FRL_RightSide_Ground, 0, 10, false); }) // FUNCTION: SHH 0x10986850 // STUB: SHH360 0x82cf2990
+		c.bDoNotSetDeathAnimation = false;) // FUNCTION: SHH 0x10986830 // FUNCTION: SHH360 0x82cf2980
+	SCRIPT_SEQUENCE_EVENT(seq_FRL_R4_BodyB, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), if (c.bPlayOnGroundDeath) { c.Blend(sq_idx_Feral_Rightside_Death, 0, 10, false); } else { c.Blend(sq_idx_FRL_RightSide_Ground, 0, 10, false); }) // FUNCTION: SHH 0x10986850 // FUNCTION: SHH360 0x82cf2990
 
 
 
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_FRL_R4_BodyB, char_script_Feral, TFrameRangeCondition condition(0, 4, -1), ) // FUNCTION: SHH 0x109868b0 // FUNCTION: SHH360 0x82cf29c8
-	SCRIPT_SEQUENCE_EVENT(seq_FRL_R4_BodyB, char_script_Feral, TFrameRangeCondition condition(5, 5, 0), if (c.Health_GetPoints() <= 0.0f) { c.bPlayOnGroundDeath = true; }) // FUNCTION: SHH 0x109868d0 // STUB: SHH360 0x82cf29d0
+	SCRIPT_SEQUENCE_EVENT(seq_FRL_R4_BodyB, char_script_Feral, TFrameRangeCondition condition(5, 5, 0), if (c.Health_GetPoints() <= 0.0f) { c.bPlayOnGroundDeath = true; }) // FUNCTION: SHH 0x109868d0 // FUNCTION: SHH360 0x82cf29d0
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_FRL_R4_BodyB, char_script_Feral, TFrameRangeCondition condition(6, 81, -1), ) // FUNCTION: SHH 0x10986900 // FUNCTION: SHH360 0x82cf2a18
-	SCRIPT_SEQUENCE_EVENT(seq_FRL_R4_BodyB, char_script_Feral, TFrameRangeCondition condition(82, 82, 0), c.FX_SpawnTransient(c.fxBodyFall, TIDStringLiteral("IDS_FX_DUST_BODY_FALL-SM")); c.FX_AttachBone(c.fxBodyFall, TIDStringLiteral("spine1"), false, 0); c.FX_SendEvent(c.fxBodyFall, PEM_TRIGGER);) // FUNCTION: SHH 0x10986920 // STUB: SHH360 0x82cf2a20
+	SCRIPT_SEQUENCE_EVENT(seq_FRL_R4_BodyB, char_script_Feral, TFrameRangeCondition condition(82, 82, 0), c.FX_SpawnTransient(c.fxBodyFall, TIDStringLiteral("IDS_FX_DUST_BODY_FALL-SM")); c.FX_AttachBone(c.fxBodyFall, TIDStringLiteral("spine1"), false, 0); c.FX_SendEvent(c.fxBodyFall, PEM_TRIGGER);) // FUNCTION: SHH 0x10986920 // FUNCTION: SHH360 0x82cf2a20
 
 	SCRIPT_SEQUENCE_EVENT(seq_FRL_R4_BodyB, char_script_Feral, TFrameRangeCondition condition(83, -1, -1), ) // FUNCTION: SHH 0x10986a00 // FUNCTION: SHH360 0x82cf2ac0
 SCRIPT_SEQUENCE_TICK(seq_FRL_R4_BodyB, char_script_Feral) // FUNCTION: SHH 0x10986a20 // FUNCTION: SHH360 0x82cf2ac8
@@ -434,25 +434,25 @@ SCRIPT_SEQUENCE_EVENTS(seq_FRL_R4_BodyL) // FUNCTION: SHH 0x10986ae0 // FUNCTION
 
 	SCRIPT_SEQUENCE_EVENT(seq_FRL_R4_BodyL, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Enter),
 
-		c.bDoNotSetDeathAnimation = true;) // FUNCTION: SHH 0x10986d20 // STUB: SHH360 0x82cf2ad8
+		c.bDoNotSetDeathAnimation = true;) // FUNCTION: SHH 0x10986d20 // FUNCTION: SHH360 0x82cf2ad8
 	SCRIPT_SEQUENCE_EVENT(seq_FRL_R4_BodyL, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Exit),
 
 
 
 
-		c.bDoNotSetDeathAnimation = false;) // FUNCTION: SHH 0x10986d40 // STUB: SHH360 0x82cf2ae8
-	SCRIPT_SEQUENCE_EVENT(seq_FRL_R4_BodyL, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), if (c.bPlayOnGroundDeath) { c.Blend(sq_idx_Feral_Rightside_Death, 0, 10, false); } else { c.Blend(sq_idx_FRL_RightSide_Ground, 0, 10, false); }) // FUNCTION: SHH 0x10986d60 // STUB: SHH360 0x82cf2af8
+		c.bDoNotSetDeathAnimation = false;) // FUNCTION: SHH 0x10986d40 // FUNCTION: SHH360 0x82cf2ae8
+	SCRIPT_SEQUENCE_EVENT(seq_FRL_R4_BodyL, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), if (c.bPlayOnGroundDeath) { c.Blend(sq_idx_Feral_Rightside_Death, 0, 10, false); } else { c.Blend(sq_idx_FRL_RightSide_Ground, 0, 10, false); }) // FUNCTION: SHH 0x10986d60 // FUNCTION: SHH360 0x82cf2af8
 
 
 
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_FRL_R4_BodyL, char_script_Feral, TFrameRangeCondition condition(0, 4, -1), ) // FUNCTION: SHH 0x10986dc0 // FUNCTION: SHH360 0x82cf2b30
-	SCRIPT_SEQUENCE_EVENT(seq_FRL_R4_BodyL, char_script_Feral, TFrameRangeCondition condition(5, 5, 0), if (c.Health_GetPoints() <= 0.0f) { c.bPlayOnGroundDeath = true; }) // FUNCTION: SHH 0x10986de0 // STUB: SHH360 0x82cf2b38
+	SCRIPT_SEQUENCE_EVENT(seq_FRL_R4_BodyL, char_script_Feral, TFrameRangeCondition condition(5, 5, 0), if (c.Health_GetPoints() <= 0.0f) { c.bPlayOnGroundDeath = true; }) // FUNCTION: SHH 0x10986de0 // FUNCTION: SHH360 0x82cf2b38
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_FRL_R4_BodyL, char_script_Feral, TFrameRangeCondition condition(6, 41, -1), ) // FUNCTION: SHH 0x10986e10 // FUNCTION: SHH360 0x82cf2b80
-	SCRIPT_SEQUENCE_EVENT(seq_FRL_R4_BodyL, char_script_Feral, TFrameRangeCondition condition(42, 42, 0), c.FX_SpawnTransient(c.fxBodyFall, TIDStringLiteral("IDS_FX_DUST_BODY_FALL-SM")); c.FX_AttachBone(c.fxBodyFall, TIDStringLiteral("spine1"), false, 0); c.FX_SendEvent(c.fxBodyFall, PEM_TRIGGER);) // FUNCTION: SHH 0x10986e30 // STUB: SHH360 0x82cf2b88
+	SCRIPT_SEQUENCE_EVENT(seq_FRL_R4_BodyL, char_script_Feral, TFrameRangeCondition condition(42, 42, 0), c.FX_SpawnTransient(c.fxBodyFall, TIDStringLiteral("IDS_FX_DUST_BODY_FALL-SM")); c.FX_AttachBone(c.fxBodyFall, TIDStringLiteral("spine1"), false, 0); c.FX_SendEvent(c.fxBodyFall, PEM_TRIGGER);) // FUNCTION: SHH 0x10986e30 // FUNCTION: SHH360 0x82cf2b88
 
 	SCRIPT_SEQUENCE_EVENT(seq_FRL_R4_BodyL, char_script_Feral, TFrameRangeCondition condition(43, -1, -1), ) // FUNCTION: SHH 0x10986f10 // FUNCTION: SHH360 0x82cf2c28
 SCRIPT_SEQUENCE_TICK(seq_FRL_R4_BodyL, char_script_Feral) // FUNCTION: SHH 0x10986f30 // FUNCTION: SHH360 0x82cf2c30
@@ -478,25 +478,25 @@ SCRIPT_SEQUENCE_EVENTS(seq_FRL_R4_BodyR) // FUNCTION: SHH 0x10986ff0 // FUNCTION
 
 	SCRIPT_SEQUENCE_EVENT(seq_FRL_R4_BodyR, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Enter),
 
-		c.bDoNotSetDeathAnimation = true;) // FUNCTION: SHH 0x10987230 // STUB: SHH360 0x82cf2c40
+		c.bDoNotSetDeathAnimation = true;) // FUNCTION: SHH 0x10987230 // FUNCTION: SHH360 0x82cf2c40
 	SCRIPT_SEQUENCE_EVENT(seq_FRL_R4_BodyR, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Exit),
 
 
 
 
-		c.bDoNotSetDeathAnimation = false;) // FUNCTION: SHH 0x10987250 // STUB: SHH360 0x82cf2c50
-	SCRIPT_SEQUENCE_EVENT(seq_FRL_R4_BodyR, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), if (c.bPlayOnGroundDeath) { c.Blend(sq_idx_Feral_Leftside_Death, 0, 10, false); } else { c.Blend(sq_idx_FRL_LeftSide_Ground, 0, 10, false); }) // FUNCTION: SHH 0x10987270 // STUB: SHH360 0x82cf2c60
+		c.bDoNotSetDeathAnimation = false;) // FUNCTION: SHH 0x10987250 // FUNCTION: SHH360 0x82cf2c50
+	SCRIPT_SEQUENCE_EVENT(seq_FRL_R4_BodyR, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), if (c.bPlayOnGroundDeath) { c.Blend(sq_idx_Feral_Leftside_Death, 0, 10, false); } else { c.Blend(sq_idx_FRL_LeftSide_Ground, 0, 10, false); }) // FUNCTION: SHH 0x10987270 // FUNCTION: SHH360 0x82cf2c60
 
 
 
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_FRL_R4_BodyR, char_script_Feral, TFrameRangeCondition condition(0, 4, -1), ) // FUNCTION: SHH 0x109872d0 // FUNCTION: SHH360 0x82cf2c98
-	SCRIPT_SEQUENCE_EVENT(seq_FRL_R4_BodyR, char_script_Feral, TFrameRangeCondition condition(5, 5, 0), if (c.Health_GetPoints() <= 0.0f) { c.bPlayOnGroundDeath = true; }) // FUNCTION: SHH 0x109872f0 // STUB: SHH360 0x82cf2ca0
+	SCRIPT_SEQUENCE_EVENT(seq_FRL_R4_BodyR, char_script_Feral, TFrameRangeCondition condition(5, 5, 0), if (c.Health_GetPoints() <= 0.0f) { c.bPlayOnGroundDeath = true; }) // FUNCTION: SHH 0x109872f0 // FUNCTION: SHH360 0x82cf2ca0
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_FRL_R4_BodyR, char_script_Feral, TFrameRangeCondition condition(6, 41, -1), ) // FUNCTION: SHH 0x10987320 // FUNCTION: SHH360 0x82cf2ce8
-	SCRIPT_SEQUENCE_EVENT(seq_FRL_R4_BodyR, char_script_Feral, TFrameRangeCondition condition(42, 42, 0), c.FX_SpawnTransient(c.fxBodyFall, TIDStringLiteral("IDS_FX_DUST_BODY_FALL-SM")); c.FX_AttachBone(c.fxBodyFall, TIDStringLiteral("spine1"), false, 0); c.FX_SendEvent(c.fxBodyFall, PEM_TRIGGER);) // FUNCTION: SHH 0x10987340 // STUB: SHH360 0x82cf2cf0
+	SCRIPT_SEQUENCE_EVENT(seq_FRL_R4_BodyR, char_script_Feral, TFrameRangeCondition condition(42, 42, 0), c.FX_SpawnTransient(c.fxBodyFall, TIDStringLiteral("IDS_FX_DUST_BODY_FALL-SM")); c.FX_AttachBone(c.fxBodyFall, TIDStringLiteral("spine1"), false, 0); c.FX_SendEvent(c.fxBodyFall, PEM_TRIGGER);) // FUNCTION: SHH 0x10987340 // FUNCTION: SHH360 0x82cf2cf0
 
 	SCRIPT_SEQUENCE_EVENT(seq_FRL_R4_BodyR, char_script_Feral, TFrameRangeCondition condition(43, -1, -1), ) // FUNCTION: SHH 0x10987420 // FUNCTION: SHH360 0x82cf2d90
 SCRIPT_SEQUENCE_TICK(seq_FRL_R4_BodyR, char_script_Feral) // FUNCTION: SHH 0x10987440 // FUNCTION: SHH360 0x82cf2d98
@@ -749,14 +749,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_FRL_R4_InAir_Front) // FUNCTION: SHH 0x109889a0 // FU
 
 	SCRIPT_SEQUENCE_EVENT(seq_FRL_R4_InAir_Front, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Enter),
 
-		c.bDoNotSetDeathAnimation = true;) // FUNCTION: SHH 0x10988be0 // STUB: SHH360 0x82cf3160
+		c.bDoNotSetDeathAnimation = true;) // FUNCTION: SHH 0x10988be0 // FUNCTION: SHH360 0x82cf3160
 
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_FRL_R4_InAir_Front, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Exit),
 
-		c.bDoNotSetDeathAnimation = false;) // FUNCTION: SHH 0x10988c00 // STUB: SHH360 0x82cf3170
-	SCRIPT_SEQUENCE_EVENT(seq_FRL_R4_InAir_Front, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), if (c.bPlayOnGroundDeath) { c.Blend(sq_idx_Feral_Rightside_Death, 0, 10, false); } else { c.Blend(sq_idx_FRL_RightSide_Ground, 0, 10, false); }) // FUNCTION: SHH 0x10988c20 // STUB: SHH360 0x82cf3180
+		c.bDoNotSetDeathAnimation = false;) // FUNCTION: SHH 0x10988c00 // FUNCTION: SHH360 0x82cf3170
+	SCRIPT_SEQUENCE_EVENT(seq_FRL_R4_InAir_Front, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), if (c.bPlayOnGroundDeath) { c.Blend(sq_idx_Feral_Rightside_Death, 0, 10, false); } else { c.Blend(sq_idx_FRL_RightSide_Ground, 0, 10, false); }) // FUNCTION: SHH 0x10988c20 // FUNCTION: SHH360 0x82cf3180
 
 
 
@@ -764,7 +764,7 @@ SCRIPT_SEQUENCE_EVENTS(seq_FRL_R4_InAir_Front) // FUNCTION: SHH 0x109889a0 // FU
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_FRL_R4_InAir_Front, char_script_Feral, TFrameRangeCondition condition(0, 4, -1), ) // FUNCTION: SHH 0x10988c80 // FUNCTION: SHH360 0x82cf31b8
-	SCRIPT_SEQUENCE_EVENT(seq_FRL_R4_InAir_Front, char_script_Feral, TFrameRangeCondition condition(5, 5, 0), if (c.Health_GetPoints() <= 0.0f) { c.bPlayOnGroundDeath = true; }) // FUNCTION: SHH 0x10988ca0 // STUB: SHH360 0x82cf31c0
+	SCRIPT_SEQUENCE_EVENT(seq_FRL_R4_InAir_Front, char_script_Feral, TFrameRangeCondition condition(5, 5, 0), if (c.Health_GetPoints() <= 0.0f) { c.bPlayOnGroundDeath = true; }) // FUNCTION: SHH 0x10988ca0 // FUNCTION: SHH360 0x82cf31c0
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_FRL_R4_InAir_Front, char_script_Feral, TFrameRangeCondition condition(6, 32, -1), ) // FUNCTION: SHH 0x10988cd0 // FUNCTION: SHH360 0x82cf3208
@@ -797,21 +797,21 @@ SCRIPT_SEQUENCE_EVENTS(seq_FRL_R4_InAir_Knife_Ender) // FUNCTION: SHH 0x10988e10
 
 
 
-		c.bDoNotSetDeathAnimation = true;) // FUNCTION: SHH 0x10989050 // STUB: SHH360 0x82cf3278
+		c.bDoNotSetDeathAnimation = true;) // FUNCTION: SHH 0x10989050 // FUNCTION: SHH360 0x82cf3278
 	SCRIPT_SEQUENCE_EVENT(seq_FRL_R4_InAir_Knife_Ender, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Exit),
 
 
 
 
-		c.bDoNotSetDeathAnimation = false;) // FUNCTION: SHH 0x10989070 // STUB: SHH360 0x82cf3288
-	SCRIPT_SEQUENCE_EVENT(seq_FRL_R4_InAir_Knife_Ender, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), if (c.bPlayOnGroundDeath) { c.Blend(sq_idx_Feral_Rightside_Death, 0, 10, false); } else { c.Blend(sq_idx_FRL_RightSide_Ground, 0, 10, false); }) // FUNCTION: SHH 0x10989090 // STUB: SHH360 0x82cf3298
+		c.bDoNotSetDeathAnimation = false;) // FUNCTION: SHH 0x10989070 // FUNCTION: SHH360 0x82cf3288
+	SCRIPT_SEQUENCE_EVENT(seq_FRL_R4_InAir_Knife_Ender, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), if (c.bPlayOnGroundDeath) { c.Blend(sq_idx_Feral_Rightside_Death, 0, 10, false); } else { c.Blend(sq_idx_FRL_RightSide_Ground, 0, 10, false); }) // FUNCTION: SHH 0x10989090 // FUNCTION: SHH360 0x82cf3298
 
 
 
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_FRL_R4_InAir_Knife_Ender, char_script_Feral, TFrameRangeCondition condition(0, 4, -1), ) // FUNCTION: SHH 0x109890f0 // FUNCTION: SHH360 0x82cf32d0
-	SCRIPT_SEQUENCE_EVENT(seq_FRL_R4_InAir_Knife_Ender, char_script_Feral, TFrameRangeCondition condition(5, 5, 0), if (c.Health_GetPoints() <= 0.0f) { c.bPlayOnGroundDeath = true; }) // FUNCTION: SHH 0x10989110 // STUB: SHH360 0x82cf32d8
+	SCRIPT_SEQUENCE_EVENT(seq_FRL_R4_InAir_Knife_Ender, char_script_Feral, TFrameRangeCondition condition(5, 5, 0), if (c.Health_GetPoints() <= 0.0f) { c.bPlayOnGroundDeath = true; }) // FUNCTION: SHH 0x10989110 // FUNCTION: SHH360 0x82cf32d8
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_FRL_R4_InAir_Knife_Ender, char_script_Feral, TFrameRangeCondition condition(6, 21, -1), ) // FUNCTION: SHH 0x10989140 // FUNCTION: SHH360 0x82cf3320
@@ -841,21 +841,21 @@ SCRIPT_SEQUENCE_EVENTS(seq_FRL_R4_InAir_Front_Splat) // FUNCTION: SHH 0x10989280
 
 
 
-		c.bDoNotSetDeathAnimation = true;) // FUNCTION: SHH 0x10989420 // STUB: SHH360 0x82cf3390
+		c.bDoNotSetDeathAnimation = true;) // FUNCTION: SHH 0x10989420 // FUNCTION: SHH360 0x82cf3390
 	SCRIPT_SEQUENCE_EVENT(seq_FRL_R4_InAir_Front_Splat, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Exit),
 
 
 
 
-		c.bDoNotSetDeathAnimation = false;) // FUNCTION: SHH 0x10989440 // STUB: SHH360 0x82cf33a0
-	SCRIPT_SEQUENCE_EVENT(seq_FRL_R4_InAir_Front_Splat, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), if (c.bPlayOnGroundDeath) { c.Blend(sq_idx_Feral_Rightside_Death, 0, 10, false); } else { c.Blend(sq_idx_FRL_RightSide_Ground, 0, 10, false); }) // FUNCTION: SHH 0x10989460 // STUB: SHH360 0x82cf33b0
+		c.bDoNotSetDeathAnimation = false;) // FUNCTION: SHH 0x10989440 // FUNCTION: SHH360 0x82cf33a0
+	SCRIPT_SEQUENCE_EVENT(seq_FRL_R4_InAir_Front_Splat, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), if (c.bPlayOnGroundDeath) { c.Blend(sq_idx_Feral_Rightside_Death, 0, 10, false); } else { c.Blend(sq_idx_FRL_RightSide_Ground, 0, 10, false); }) // FUNCTION: SHH 0x10989460 // FUNCTION: SHH360 0x82cf33b0
 
 
 
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_FRL_R4_InAir_Front_Splat, char_script_Feral, TFrameRangeCondition condition(0, 10, -1), ) // FUNCTION: SHH 0x109894c0 // FUNCTION: SHH360 0x82cf33e8
-	SCRIPT_SEQUENCE_EVENT(seq_FRL_R4_InAir_Front_Splat, char_script_Feral, TFrameRangeCondition condition(11, 11, 0), if (c.Health_GetPoints() <= 0.0f) { c.bPlayOnGroundDeath = true; }) // FUNCTION: SHH 0x109894e0 // STUB: SHH360 0x82cf33f0
+	SCRIPT_SEQUENCE_EVENT(seq_FRL_R4_InAir_Front_Splat, char_script_Feral, TFrameRangeCondition condition(11, 11, 0), if (c.Health_GetPoints() <= 0.0f) { c.bPlayOnGroundDeath = true; }) // FUNCTION: SHH 0x109894e0 // FUNCTION: SHH360 0x82cf33f0
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_FRL_R4_InAir_Front_Splat, char_script_Feral, TFrameRangeCondition condition(12, -1, -1), ) // FUNCTION: SHH 0x10989510 // FUNCTION: SHH360 0x82cf3438
@@ -990,25 +990,25 @@ SCRIPT_SEQUENCE_EVENTS(seq_FRL_R4_InAir_Left) // FUNCTION: SHH 0x10989db0 // FUN
 
 
 
-		c.bDoNotSetDeathAnimation = true;) // FUNCTION: SHH 0x10989ff0 // STUB: SHH360 0x82cf36c0
+		c.bDoNotSetDeathAnimation = true;) // FUNCTION: SHH 0x10989ff0 // FUNCTION: SHH360 0x82cf36c0
 	SCRIPT_SEQUENCE_EVENT(seq_FRL_R4_InAir_Left, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Exit),
 
 
 
 
-		c.bDoNotSetDeathAnimation = false;) // FUNCTION: SHH 0x1098a010 // STUB: SHH360 0x82cf36d0
-	SCRIPT_SEQUENCE_EVENT(seq_FRL_R4_InAir_Left, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), if (c.bPlayOnGroundDeath) { c.Blend(sq_idx_Feral_Rightside_Death, 0, 10, false); } else { c.Blend(sq_idx_FRL_RightSide_Ground, 0, 10, false); }) // FUNCTION: SHH 0x1098a030 // STUB: SHH360 0x82cf36e0
+		c.bDoNotSetDeathAnimation = false;) // FUNCTION: SHH 0x1098a010 // FUNCTION: SHH360 0x82cf36d0
+	SCRIPT_SEQUENCE_EVENT(seq_FRL_R4_InAir_Left, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), if (c.bPlayOnGroundDeath) { c.Blend(sq_idx_Feral_Rightside_Death, 0, 10, false); } else { c.Blend(sq_idx_FRL_RightSide_Ground, 0, 10, false); }) // FUNCTION: SHH 0x1098a030 // FUNCTION: SHH360 0x82cf36e0
 
 
 
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_FRL_R4_InAir_Left, char_script_Feral, TFrameRangeCondition condition(0, 4, -1), ) // FUNCTION: SHH 0x1098a090 // FUNCTION: SHH360 0x82cf3718
-	SCRIPT_SEQUENCE_EVENT(seq_FRL_R4_InAir_Left, char_script_Feral, TFrameRangeCondition condition(5, 5, 0), if (c.Health_GetPoints() <= 0.0f) { c.bPlayOnGroundDeath = true; }) // FUNCTION: SHH 0x1098a0b0 // STUB: SHH360 0x82cf3720
+	SCRIPT_SEQUENCE_EVENT(seq_FRL_R4_InAir_Left, char_script_Feral, TFrameRangeCondition condition(5, 5, 0), if (c.Health_GetPoints() <= 0.0f) { c.bPlayOnGroundDeath = true; }) // FUNCTION: SHH 0x1098a0b0 // FUNCTION: SHH360 0x82cf3720
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_FRL_R4_InAir_Left, char_script_Feral, TFrameRangeCondition condition(6, 17, -1), ) // FUNCTION: SHH 0x1098a0e0 // FUNCTION: SHH360 0x82cf3768
-	SCRIPT_SEQUENCE_EVENT(seq_FRL_R4_InAir_Left, char_script_Feral, TFrameRangeCondition condition(18, 18, 0), c.FX_SpawnTransient(c.fxBodyFall, TIDStringLiteral("IDS_FX_DUST_BODY_FALL-SM")); c.FX_AttachBone(c.fxBodyFall, TIDStringLiteral("spine1"), false, 0); c.FX_SendEvent(c.fxBodyFall, PEM_TRIGGER);) // FUNCTION: SHH 0x1098a100 // STUB: SHH360 0x82cf3770
+	SCRIPT_SEQUENCE_EVENT(seq_FRL_R4_InAir_Left, char_script_Feral, TFrameRangeCondition condition(18, 18, 0), c.FX_SpawnTransient(c.fxBodyFall, TIDStringLiteral("IDS_FX_DUST_BODY_FALL-SM")); c.FX_AttachBone(c.fxBodyFall, TIDStringLiteral("spine1"), false, 0); c.FX_SendEvent(c.fxBodyFall, PEM_TRIGGER);) // FUNCTION: SHH 0x1098a100 // FUNCTION: SHH360 0x82cf3770
 
 	SCRIPT_SEQUENCE_EVENT(seq_FRL_R4_InAir_Left, char_script_Feral, TFrameRangeCondition condition(19, -1, -1), ) // FUNCTION: SHH 0x1098a1e0 // FUNCTION: SHH360 0x82cf3810
 SCRIPT_SEQUENCE_TICK(seq_FRL_R4_InAir_Left, char_script_Feral) // FUNCTION: SHH 0x1098a200 // FUNCTION: SHH360 0x82cf3818
@@ -1035,25 +1035,25 @@ SCRIPT_SEQUENCE_EVENTS(seq_FRL_R4_InAir_Right) // FUNCTION: SHH 0x1098a2d0 // FU
 
 
 
-		c.bDoNotSetDeathAnimation = true;) // FUNCTION: SHH 0x1098a510 // STUB: SHH360 0x82cf3860
+		c.bDoNotSetDeathAnimation = true;) // FUNCTION: SHH 0x1098a510 // FUNCTION: SHH360 0x82cf3860
 	SCRIPT_SEQUENCE_EVENT(seq_FRL_R4_InAir_Right, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Exit),
 
 
 
 
-		c.bDoNotSetDeathAnimation = false;) // FUNCTION: SHH 0x1098a530 // STUB: SHH360 0x82cf3870
-	SCRIPT_SEQUENCE_EVENT(seq_FRL_R4_InAir_Right, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), if (c.bPlayOnGroundDeath) { c.Blend(sq_idx_Feral_Leftside_Death, 0, 10, false); } else { c.Blend(sq_idx_FRL_LeftSide_Ground, 0, 10, false); }) // FUNCTION: SHH 0x1098a550 // STUB: SHH360 0x82cf3880
+		c.bDoNotSetDeathAnimation = false;) // FUNCTION: SHH 0x1098a530 // FUNCTION: SHH360 0x82cf3870
+	SCRIPT_SEQUENCE_EVENT(seq_FRL_R4_InAir_Right, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), if (c.bPlayOnGroundDeath) { c.Blend(sq_idx_Feral_Leftside_Death, 0, 10, false); } else { c.Blend(sq_idx_FRL_LeftSide_Ground, 0, 10, false); }) // FUNCTION: SHH 0x1098a550 // FUNCTION: SHH360 0x82cf3880
 
 
 
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_FRL_R4_InAir_Right, char_script_Feral, TFrameRangeCondition condition(0, 4, -1), ) // FUNCTION: SHH 0x1098a5b0 // FUNCTION: SHH360 0x82cf38b8
-	SCRIPT_SEQUENCE_EVENT(seq_FRL_R4_InAir_Right, char_script_Feral, TFrameRangeCondition condition(5, 5, 0), if (c.Health_GetPoints() <= 0.0f) { c.bPlayOnGroundDeath = true; }) // FUNCTION: SHH 0x1098a5d0 // STUB: SHH360 0x82cf38c0
+	SCRIPT_SEQUENCE_EVENT(seq_FRL_R4_InAir_Right, char_script_Feral, TFrameRangeCondition condition(5, 5, 0), if (c.Health_GetPoints() <= 0.0f) { c.bPlayOnGroundDeath = true; }) // FUNCTION: SHH 0x1098a5d0 // FUNCTION: SHH360 0x82cf38c0
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_FRL_R4_InAir_Right, char_script_Feral, TFrameRangeCondition condition(6, 13, -1), ) // FUNCTION: SHH 0x1098a600 // FUNCTION: SHH360 0x82cf3908
-	SCRIPT_SEQUENCE_EVENT(seq_FRL_R4_InAir_Right, char_script_Feral, TFrameRangeCondition condition(14, 14, 0), c.FX_SpawnTransient(c.fxBodyFall, TIDStringLiteral("IDS_FX_DUST_BODY_FALL-SM")); c.FX_AttachBone(c.fxBodyFall, TIDStringLiteral("spine1"), false, 0); c.FX_SendEvent(c.fxBodyFall, PEM_TRIGGER);) // FUNCTION: SHH 0x1098a620 // STUB: SHH360 0x82cf3910
+	SCRIPT_SEQUENCE_EVENT(seq_FRL_R4_InAir_Right, char_script_Feral, TFrameRangeCondition condition(14, 14, 0), c.FX_SpawnTransient(c.fxBodyFall, TIDStringLiteral("IDS_FX_DUST_BODY_FALL-SM")); c.FX_AttachBone(c.fxBodyFall, TIDStringLiteral("spine1"), false, 0); c.FX_SendEvent(c.fxBodyFall, PEM_TRIGGER);) // FUNCTION: SHH 0x1098a620 // FUNCTION: SHH360 0x82cf3910
 
 	SCRIPT_SEQUENCE_EVENT(seq_FRL_R4_InAir_Right, char_script_Feral, TFrameRangeCondition condition(15, -1, -1), ) // FUNCTION: SHH 0x1098a700 // FUNCTION: SHH360 0x82cf39b0
 SCRIPT_SEQUENCE_TICK(seq_FRL_R4_InAir_Right, char_script_Feral) // FUNCTION: SHH 0x1098a720 // FUNCTION: SHH360 0x82cf39b8
@@ -1129,8 +1129,8 @@ SCRIPT_SEQUENCE_EVENTS(seq_Feral_Leftside_Death) // FUNCTION: SHH 0x1098ac60 // 
 	SCRIPT_SEQUENCE_EVENT(seq_Feral_Leftside_Death, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Enter),
 		c.bPlayOnGroundDeath = false;
 
-		c.bDoNotSetDeathAnimation = true;) // FUNCTION: SHH 0x1098ad00 // STUB: SHH360 0x82cf3a70
-	SCRIPT_SEQUENCE_EVENT(seq_Feral_Leftside_Death, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Exit), c.bDoNotSetDeathAnimation = false;) // FUNCTION: SHH 0x1098ad30 // STUB: SHH360 0x82cf3a88
+		c.bDoNotSetDeathAnimation = true;) // FUNCTION: SHH 0x1098ad00 // FUNCTION: SHH360 0x82cf3a70
+	SCRIPT_SEQUENCE_EVENT(seq_Feral_Leftside_Death, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Exit), c.bDoNotSetDeathAnimation = false;) // FUNCTION: SHH 0x1098ad30 // FUNCTION: SHH360 0x82cf3a88
 SCRIPT_SEQUENCE_TICK(seq_Feral_Leftside_Death, char_script_Feral) // FUNCTION: SHH 0x1098ad50 // FUNCTION: SHH360 0x82cf3a98
 
 SCRIPT_SEQUENCE_INSTANCE(seq_Feral_Leftside_Death) // FUNCTION: SHH360 0x82cfbfc0
@@ -1151,8 +1151,8 @@ SCRIPT_SEQUENCE_EVENTS(seq_Feral_Rightside_Death) // FUNCTION: SHH 0x1098ae10 //
 	SCRIPT_SEQUENCE_EVENT(seq_Feral_Rightside_Death, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Enter),
 		c.bPlayOnGroundDeath = false;
 
-		c.bDoNotSetDeathAnimation = true;) // FUNCTION: SHH 0x1098aeb0 // STUB: SHH360 0x82cf3aa8
-	SCRIPT_SEQUENCE_EVENT(seq_Feral_Rightside_Death, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Exit), c.bDoNotSetDeathAnimation = false;) // FUNCTION: SHH 0x1098aee0 // STUB: SHH360 0x82cf3ac0
+		c.bDoNotSetDeathAnimation = true;) // FUNCTION: SHH 0x1098aeb0 // FUNCTION: SHH360 0x82cf3aa8
+	SCRIPT_SEQUENCE_EVENT(seq_Feral_Rightside_Death, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Exit), c.bDoNotSetDeathAnimation = false;) // FUNCTION: SHH 0x1098aee0 // FUNCTION: SHH360 0x82cf3ac0
 
 SCRIPT_SEQUENCE_TICK(seq_Feral_Rightside_Death, char_script_Feral) // FUNCTION: SHH 0x1098af00 // FUNCTION: SHH360 0x82cf3ad0
 
@@ -1174,24 +1174,24 @@ SCRIPT_SEQUENCE_EVENTS(seq_Feral_R4_FacePlant) // FUNCTION: SHH 0x1098afc0 // FU
 	SCRIPT_SEQUENCE_EVENT(seq_Feral_R4_FacePlant, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Enter),
 		c.Immunity(5, 0.0f, 0.0f, 0, false, 536870912);
 
-		c.bDoNotSetDeathAnimation = true;) // FUNCTION: SHH 0x1098b2b0 // STUB: SHH360 0x82cf3ae0
+		c.bDoNotSetDeathAnimation = true;) // FUNCTION: SHH 0x1098b2b0 // FUNCTION: SHH360 0x82cf3ae0
 	SCRIPT_SEQUENCE_EVENT(seq_Feral_R4_FacePlant, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Exit),
-		c.bDoNotSetDeathAnimation = false; c.ClearImmunity(0);) // FUNCTION: SHH 0x1098b2f0 // STUB: SHH360 0x82cf3b38
+		c.bDoNotSetDeathAnimation = false; c.ClearImmunity(0);) // FUNCTION: SHH 0x1098b2f0 // FUNCTION: SHH360 0x82cf3b38
 
 
 
-	SCRIPT_SEQUENCE_EVENT(seq_Feral_R4_FacePlant, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), if (c.bPlayOnGroundDeath) { c.Blend(sq_idx_Feral_Leftside_Death, 0, 10, false); } else { c.Blend(sq_idx_FRL_LeftSide_Ground, 0, 10, false); }) // FUNCTION: SHH 0x1098b320 // STUB: SHH360 0x82cf3b50
+	SCRIPT_SEQUENCE_EVENT(seq_Feral_R4_FacePlant, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), if (c.bPlayOnGroundDeath) { c.Blend(sq_idx_Feral_Leftside_Death, 0, 10, false); } else { c.Blend(sq_idx_FRL_LeftSide_Ground, 0, 10, false); }) // FUNCTION: SHH 0x1098b320 // FUNCTION: SHH360 0x82cf3b50
 
 
 
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_Feral_R4_FacePlant, char_script_Feral, TFrameRangeCondition condition(0, 4, -1), ) // FUNCTION: SHH 0x1098b380 // FUNCTION: SHH360 0x82cf3b88
-	SCRIPT_SEQUENCE_EVENT(seq_Feral_R4_FacePlant, char_script_Feral, TFrameRangeCondition condition(5, 5, 0), if (c.Health_GetPoints() <= 0.0f) { c.bPlayOnGroundDeath = true; }) // FUNCTION: SHH 0x1098b3a0 // STUB: SHH360 0x82cf3b90
+	SCRIPT_SEQUENCE_EVENT(seq_Feral_R4_FacePlant, char_script_Feral, TFrameRangeCondition condition(5, 5, 0), if (c.Health_GetPoints() <= 0.0f) { c.bPlayOnGroundDeath = true; }) // FUNCTION: SHH 0x1098b3a0 // FUNCTION: SHH360 0x82cf3b90
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_Feral_R4_FacePlant, char_script_Feral, TFrameRangeCondition condition(6, 28, -1), ) // FUNCTION: SHH 0x1098b3d0 // FUNCTION: SHH360 0x82cf3bd8
-	SCRIPT_SEQUENCE_EVENT(seq_Feral_R4_FacePlant, char_script_Feral, TFrameRangeCondition condition(29, 29, 0), c.FX_SpawnTransient(c.fxBodyFall, TIDStringLiteral("IDS_FX_DUST_BODY_FALL-SM")); c.FX_AttachBone(c.fxBodyFall, TIDStringLiteral("spine1"), false, 0); c.FX_SendEvent(c.fxBodyFall, PEM_TRIGGER);) // FUNCTION: SHH 0x1098b3f0 // STUB: SHH360 0x82cf3be0
+	SCRIPT_SEQUENCE_EVENT(seq_Feral_R4_FacePlant, char_script_Feral, TFrameRangeCondition condition(29, 29, 0), c.FX_SpawnTransient(c.fxBodyFall, TIDStringLiteral("IDS_FX_DUST_BODY_FALL-SM")); c.FX_AttachBone(c.fxBodyFall, TIDStringLiteral("spine1"), false, 0); c.FX_SendEvent(c.fxBodyFall, PEM_TRIGGER);) // FUNCTION: SHH 0x1098b3f0 // FUNCTION: SHH360 0x82cf3be0
 
 	SCRIPT_SEQUENCE_EVENT(seq_Feral_R4_FacePlant, char_script_Feral, TFrameRangeCondition condition(30, 39, -1), ) // FUNCTION: SHH 0x1098b4d0 // FUNCTION: SHH360 0x82cf3c80
 	SCRIPT_SEQUENCE_EVENT(seq_Feral_R4_FacePlant, char_script_Feral, TFrameRangeCondition condition(40, 40, 0), c.CurSequence_SetCategory(14, true, -1);) // FUNCTION: SHH 0x1098b4f0 // FUNCTION: SHH360 0x82cf3c88
@@ -1219,24 +1219,24 @@ SCRIPT_SEQUENCE_EVENTS(seq_Feral_R4_TumbleR) // FUNCTION: SHH 0x1098b610 // FUNC
 	SCRIPT_SEQUENCE_EVENT(seq_Feral_R4_TumbleR, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Enter),
 		c.Immunity(5, 0.0f, 0.0f, 0, false, 536870912);
 
-		c.bDoNotSetDeathAnimation = true;) // FUNCTION: SHH 0x1098b900 // STUB: SHH360 0x82cf3cf0
+		c.bDoNotSetDeathAnimation = true;) // FUNCTION: SHH 0x1098b900 // FUNCTION: SHH360 0x82cf3cf0
 	SCRIPT_SEQUENCE_EVENT(seq_Feral_R4_TumbleR, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Exit),
-		c.bDoNotSetDeathAnimation = false; c.ClearImmunity(0);) // FUNCTION: SHH 0x1098b940 // STUB: SHH360 0x82cf3d48
+		c.bDoNotSetDeathAnimation = false; c.ClearImmunity(0);) // FUNCTION: SHH 0x1098b940 // FUNCTION: SHH360 0x82cf3d48
 
 
 
-	SCRIPT_SEQUENCE_EVENT(seq_Feral_R4_TumbleR, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), if (c.bPlayOnGroundDeath) { c.Blend(sq_idx_Feral_Rightside_Death, 0, 10, false); } else { c.Blend(sq_idx_FRL_RightSide_Ground, 0, 10, false); }) // FUNCTION: SHH 0x1098b970 // STUB: SHH360 0x82cf3d60
+	SCRIPT_SEQUENCE_EVENT(seq_Feral_R4_TumbleR, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), if (c.bPlayOnGroundDeath) { c.Blend(sq_idx_Feral_Rightside_Death, 0, 10, false); } else { c.Blend(sq_idx_FRL_RightSide_Ground, 0, 10, false); }) // FUNCTION: SHH 0x1098b970 // FUNCTION: SHH360 0x82cf3d60
 
 
 
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_Feral_R4_TumbleR, char_script_Feral, TFrameRangeCondition condition(0, 4, -1), ) // FUNCTION: SHH 0x1098b9d0 // FUNCTION: SHH360 0x82cf3d98
-	SCRIPT_SEQUENCE_EVENT(seq_Feral_R4_TumbleR, char_script_Feral, TFrameRangeCondition condition(5, 5, 0), if (c.Health_GetPoints() <= 0.0f) { c.bPlayOnGroundDeath = true; }) // FUNCTION: SHH 0x1098b9f0 // STUB: SHH360 0x82cf3da0
+	SCRIPT_SEQUENCE_EVENT(seq_Feral_R4_TumbleR, char_script_Feral, TFrameRangeCondition condition(5, 5, 0), if (c.Health_GetPoints() <= 0.0f) { c.bPlayOnGroundDeath = true; }) // FUNCTION: SHH 0x1098b9f0 // FUNCTION: SHH360 0x82cf3da0
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_Feral_R4_TumbleR, char_script_Feral, TFrameRangeCondition condition(6, 28, -1), ) // FUNCTION: SHH 0x1098ba20 // FUNCTION: SHH360 0x82cf3de8
-	SCRIPT_SEQUENCE_EVENT(seq_Feral_R4_TumbleR, char_script_Feral, TFrameRangeCondition condition(29, 29, 0), c.FX_SpawnTransient(c.fxBodyFall, TIDStringLiteral("IDS_FX_DUST_BODY_FALL-SM")); c.FX_AttachBone(c.fxBodyFall, TIDStringLiteral("spine1"), false, 0); c.FX_SendEvent(c.fxBodyFall, PEM_TRIGGER);) // FUNCTION: SHH 0x1098ba40 // STUB: SHH360 0x82cf3df0
+	SCRIPT_SEQUENCE_EVENT(seq_Feral_R4_TumbleR, char_script_Feral, TFrameRangeCondition condition(29, 29, 0), c.FX_SpawnTransient(c.fxBodyFall, TIDStringLiteral("IDS_FX_DUST_BODY_FALL-SM")); c.FX_AttachBone(c.fxBodyFall, TIDStringLiteral("spine1"), false, 0); c.FX_SendEvent(c.fxBodyFall, PEM_TRIGGER);) // FUNCTION: SHH 0x1098ba40 // FUNCTION: SHH360 0x82cf3df0
 
 	SCRIPT_SEQUENCE_EVENT(seq_Feral_R4_TumbleR, char_script_Feral, TFrameRangeCondition condition(30, 39, -1), ) // FUNCTION: SHH 0x1098bb20 // FUNCTION: SHH360 0x82cf3e90
 	SCRIPT_SEQUENCE_EVENT(seq_Feral_R4_TumbleR, char_script_Feral, TFrameRangeCondition condition(40, 40, 0), c.CurSequence_SetCategory(17, true, -1);) // FUNCTION: SHH 0x1098bb40 // FUNCTION: SHH360 0x82cf3e98
@@ -1263,23 +1263,23 @@ SCRIPT_SEQUENCE_EVENTS(seq_Feral_R4_TumbleL) // FUNCTION: SHH 0x1098bc60 // FUNC
 	SCRIPT_SEQUENCE_EVENT(seq_Feral_R4_TumbleL, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Enter),
 		c.Immunity(5, 0.0f, 0.0f, 0, false, 536870912);
 
-		c.bDoNotSetDeathAnimation = true;) // FUNCTION: SHH 0x1098bf50 // STUB: SHH360 0x82cf3f00
+		c.bDoNotSetDeathAnimation = true;) // FUNCTION: SHH 0x1098bf50 // FUNCTION: SHH360 0x82cf3f00
 	SCRIPT_SEQUENCE_EVENT(seq_Feral_R4_TumbleL, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Exit),
-		c.bDoNotSetDeathAnimation = false; c.ClearImmunity(0);) // FUNCTION: SHH 0x1098bf90 // STUB: SHH360 0x82cf3f58
+		c.bDoNotSetDeathAnimation = false; c.ClearImmunity(0);) // FUNCTION: SHH 0x1098bf90 // FUNCTION: SHH360 0x82cf3f58
 
 
-	SCRIPT_SEQUENCE_EVENT(seq_Feral_R4_TumbleL, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), if (c.bPlayOnGroundDeath) { c.Blend(sq_idx_Feral_Leftside_Death, 0, 10, false); } else { c.Blend(sq_idx_FRL_LeftSide_Ground, 0, 10, false); }) // FUNCTION: SHH 0x1098bfc0 // STUB: SHH360 0x82cf3f70
+	SCRIPT_SEQUENCE_EVENT(seq_Feral_R4_TumbleL, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), if (c.bPlayOnGroundDeath) { c.Blend(sq_idx_Feral_Leftside_Death, 0, 10, false); } else { c.Blend(sq_idx_FRL_LeftSide_Ground, 0, 10, false); }) // FUNCTION: SHH 0x1098bfc0 // FUNCTION: SHH360 0x82cf3f70
 
 
 
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_Feral_R4_TumbleL, char_script_Feral, TFrameRangeCondition condition(0, 4, -1), ) // FUNCTION: SHH 0x1098c020 // FUNCTION: SHH360 0x82cf3fa8
-	SCRIPT_SEQUENCE_EVENT(seq_Feral_R4_TumbleL, char_script_Feral, TFrameRangeCondition condition(5, 5, 0), if (c.Health_GetPoints() <= 0.0f) { c.bPlayOnGroundDeath = true; }) // FUNCTION: SHH 0x1098c040 // STUB: SHH360 0x82cf3fb0
+	SCRIPT_SEQUENCE_EVENT(seq_Feral_R4_TumbleL, char_script_Feral, TFrameRangeCondition condition(5, 5, 0), if (c.Health_GetPoints() <= 0.0f) { c.bPlayOnGroundDeath = true; }) // FUNCTION: SHH 0x1098c040 // FUNCTION: SHH360 0x82cf3fb0
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_Feral_R4_TumbleL, char_script_Feral, TFrameRangeCondition condition(6, 28, -1), ) // FUNCTION: SHH 0x1098c070 // FUNCTION: SHH360 0x82cf3ff8
-	SCRIPT_SEQUENCE_EVENT(seq_Feral_R4_TumbleL, char_script_Feral, TFrameRangeCondition condition(29, 29, 0), c.FX_SpawnTransient(c.fxBodyFall, TIDStringLiteral("IDS_FX_DUST_BODY_FALL-SM")); c.FX_AttachBone(c.fxBodyFall, TIDStringLiteral("spine1"), false, 0); c.FX_SendEvent(c.fxBodyFall, PEM_TRIGGER);) // FUNCTION: SHH 0x1098c090 // STUB: SHH360 0x82cf4000
+	SCRIPT_SEQUENCE_EVENT(seq_Feral_R4_TumbleL, char_script_Feral, TFrameRangeCondition condition(29, 29, 0), c.FX_SpawnTransient(c.fxBodyFall, TIDStringLiteral("IDS_FX_DUST_BODY_FALL-SM")); c.FX_AttachBone(c.fxBodyFall, TIDStringLiteral("spine1"), false, 0); c.FX_SendEvent(c.fxBodyFall, PEM_TRIGGER);) // FUNCTION: SHH 0x1098c090 // FUNCTION: SHH360 0x82cf4000
 
 	SCRIPT_SEQUENCE_EVENT(seq_Feral_R4_TumbleL, char_script_Feral, TFrameRangeCondition condition(30, 39, -1), ) // FUNCTION: SHH 0x1098c170 // FUNCTION: SHH360 0x82cf40a0
 	SCRIPT_SEQUENCE_EVENT(seq_Feral_R4_TumbleL, char_script_Feral, TFrameRangeCondition condition(40, 40, 0), c.CurSequence_SetCategory(14, true, -1);) // FUNCTION: SHH 0x1098c190 // FUNCTION: SHH360 0x82cf40a8
@@ -1345,14 +1345,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_Feral_R4_ElectricFence) // FUNCTION: SHH 0x1098c510 /
 
 	SCRIPT_SEQUENCE_EVENT(seq_Feral_R4_ElectricFence, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Enter),
 
-		c.bDoNotSetDeathAnimation = true;) // FUNCTION: SHH 0x1098c800 // STUB: SHH360 0x82cf4270
+		c.bDoNotSetDeathAnimation = true;) // FUNCTION: SHH 0x1098c800 // FUNCTION: SHH360 0x82cf4270
 
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_Feral_R4_ElectricFence, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Exit),
 
-		c.bDoNotSetDeathAnimation = false;) // FUNCTION: SHH 0x1098c820 // STUB: SHH360 0x82cf4280
-	SCRIPT_SEQUENCE_EVENT(seq_Feral_R4_ElectricFence, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), if (c.bPlayOnGroundDeath) { c.Blend(sq_idx_Feral_Rightside_Death, 0, 10, false); } else { c.Blend(sq_idx_FRL_RightSide_Ground, 0, 10, false); }) // FUNCTION: SHH 0x1098c840 // STUB: SHH360 0x82cf4290
+		c.bDoNotSetDeathAnimation = false;) // FUNCTION: SHH 0x1098c820 // FUNCTION: SHH360 0x82cf4280
+	SCRIPT_SEQUENCE_EVENT(seq_Feral_R4_ElectricFence, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), if (c.bPlayOnGroundDeath) { c.Blend(sq_idx_Feral_Rightside_Death, 0, 10, false); } else { c.Blend(sq_idx_FRL_RightSide_Ground, 0, 10, false); }) // FUNCTION: SHH 0x1098c840 // FUNCTION: SHH360 0x82cf4290
 
 
 
@@ -1363,7 +1363,7 @@ SCRIPT_SEQUENCE_EVENTS(seq_Feral_R4_ElectricFence) // FUNCTION: SHH 0x1098c510 /
 	SCRIPT_SEQUENCE_EVENT(seq_Feral_R4_ElectricFence, char_script_Feral, TFrameRangeCondition condition(1, 1, 0), GetWoundManager()->WoundCharacter(c.GetOwner(), 0x80, TIDStringLiteral("ElectricFence"), TIDStringLiteral("spine4"));) // FUNCTION: SHH 0x1098c8c0 // FUNCTION: SHH360 0x82cf42d0
 
 	SCRIPT_SEQUENCE_EVENT(seq_Feral_R4_ElectricFence, char_script_Feral, TFrameRangeCondition condition(2, 4, -1), ) // FUNCTION: SHH 0x1098c9b0 // FUNCTION: SHH360 0x82cf4360
-	SCRIPT_SEQUENCE_EVENT(seq_Feral_R4_ElectricFence, char_script_Feral, TFrameRangeCondition condition(5, 5, 0), if (c.Health_GetPoints() <= 0.0f) { c.bPlayOnGroundDeath = true; }) // FUNCTION: SHH 0x1098c9d0 // STUB: SHH360 0x82cf4368
+	SCRIPT_SEQUENCE_EVENT(seq_Feral_R4_ElectricFence, char_script_Feral, TFrameRangeCondition condition(5, 5, 0), if (c.Health_GetPoints() <= 0.0f) { c.bPlayOnGroundDeath = true; }) // FUNCTION: SHH 0x1098c9d0 // FUNCTION: SHH360 0x82cf4368
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_Feral_R4_ElectricFence, char_script_Feral, TFrameRangeCondition condition(6, 32, -1), ) // FUNCTION: SHH 0x1098ca00 // FUNCTION: SHH360 0x82cf43b0

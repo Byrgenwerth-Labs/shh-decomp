@@ -7,7 +7,7 @@ struct char_script_AxeHead : public char_script_Nightmare
 {
 	SCRIPT_RTTI_DECLARE(char_script_AxeHead, char_script_Nightmare) // FUNCTION: SHH 0x10992ff0 // FUNCTION: SHH 0x10993020 // FUNCTION: SHH 0x109930a0 // FUNCTION: SHH 0x109930d0 // FUNCTION: SHH360 0x82cfd1e8 // FUNCTION: SHH360 0x82cfd220 // FUNCTION: SHH360 0x82cfd2b0 // FUNCTION: SHH360 0x82cfd028 // FUNCTION: SHH360 0x82cfd018 // FUNCTION: SHH360 0x82cfd1b0
 	typedef char_script_Nightmare parent;
-	char_script_AxeHead(scripting::TScriptCharacterDef* scriptDef) : parent(scriptDef) {} // FUNCTION: SHH 0x10992f20 // STUB: SHH360 0x82cfcfb8
+	char_script_AxeHead(scripting::TScriptCharacterDef* scriptDef) : parent(scriptDef) {} // FUNCTION: SHH 0x10992f20 // FUNCTION: SHH360 0x82cfcfb8
 	virtual const char* GetScriptName() const { return "AxeHead"; } // FUNCTION: SHH 0x109930f0 // FUNCTION: SHH360 0x82cfd038
 	virtual void GetHierarchyNames(TArray<char const *>& names) // FUNCTION: SHH 0x10993110 // FUNCTION: SHH360 0x82cfe9b8
 	{
@@ -41,7 +41,7 @@ names.Add("AxeHead"); names.Add("Nightmare"); names.Add("BaseCharacter"); names.
 	int iSoundVar;
 	int iGetHealth;
 	float rBrainDistToEnemy;
-	virtual void InitLocals() // FUNCTION: SHH 0x10993190 // STUB: SHH360 0x82cfd2e8
+	virtual void InitLocals() // FUNCTION: SHH 0x10993190 // FUNCTION: SHH360 0x82cfd2e8
 	{
 		parent::InitLocals();
 		tTauntTimer = 0x7fffffff;

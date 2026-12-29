@@ -18,9 +18,9 @@ SCRIPT_SEQUENCE_INIT(seq_Lurker_Scratch_Left) // FUNCTION: SHH 0x109b0f80 // FUN
 
 SCRIPT_SEQUENCE_EVENTS(seq_Lurker_Scratch_Left) // FUNCTION: SHH 0x109b0fc0 // FUNCTION: SHH360 0x82d14928
 	SCRIPT_SEQUENCE_EVENT(seq_Lurker_Scratch_Left, char_script_Lurker, TDummyCondition condition, ) // FUNCTION: SHH 0x109b1310 // FUNCTION: SHH360 0x82d136b8
-	SCRIPT_SEQUENCE_EVENT(seq_Lurker_Scratch_Left, char_script_Lurker, TAnimEventCondition condition(TAnimEventCondition::Enter), const char* seqName = c.CurSequence_Get(0)->GetName(); TString seqNameStr(seqName); if (c.InShallowLiquid()) { seqNameStr += "_Water"; c.CharEventManager_OverrideSequence(seqNameStr.GetBufPtr(), 0); } if (c.bLurkerHeadless) { seqNameStr += "_Headless"; c.CharEventManager_OverrideSequence(seqNameStr.GetBufPtr(), 0); } c.Nav_Reset();) // FUNCTION: SHH 0x109b1330 // STUB: SHH360 0x82d136c0
+	SCRIPT_SEQUENCE_EVENT(seq_Lurker_Scratch_Left, char_script_Lurker, TAnimEventCondition condition(TAnimEventCondition::Enter), const char* seqName = c.CurSequence_Get(0)->GetName(); TString seqNameStr(seqName); if (c.InShallowLiquid()) { seqNameStr += "_Water"; c.CharEventManager_OverrideSequence(seqNameStr.GetBufPtr(), 0); } if (c.bLurkerHeadless) { seqNameStr += "_Headless"; c.CharEventManager_OverrideSequence(seqNameStr.GetBufPtr(), 0); } c.Nav_Reset();) // FUNCTION: SHH 0x109b1330 // FUNCTION: SHH360 0x82d136c0
 
-	SCRIPT_SEQUENCE_EVENT(seq_Lurker_Scratch_Left, char_script_Lurker, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.tAttackTimer = 0; c.BlendFromCommittedState(-1, -1);) // FUNCTION: SHH 0x109b1430 // STUB: SHH360 0x82d137a0
+	SCRIPT_SEQUENCE_EVENT(seq_Lurker_Scratch_Left, char_script_Lurker, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.tAttackTimer = 0; c.BlendFromCommittedState(-1, -1);) // FUNCTION: SHH 0x109b1430 // FUNCTION: SHH360 0x82d137a0
 
 
 
@@ -34,11 +34,11 @@ SCRIPT_SEQUENCE_EVENTS(seq_Lurker_Scratch_Left) // FUNCTION: SHH 0x109b0fc0 // F
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_Lurker_Scratch_Left, char_script_Lurker, TFrameRangeCondition condition(14, 15, -1), ) // FUNCTION: SHH 0x109b1590 // FUNCTION: SHH360 0x82d138b0
-	SCRIPT_SEQUENCE_EVENT(seq_Lurker_Scratch_Left, char_script_Lurker, TFrameRangeCondition condition(16, 16, 0), c.Anim_SetSpeed(1.0f, 0); c.Coll_EnableOffensive(c.m_capsule_Dbind_leftHand, true); c.Coll_CapsuleScale(c.m_capsule_Dbind_leftHand, 1.5f, 1.0f);) // FUNCTION: SHH 0x109b15b0 // STUB: SHH360 0x82d138b8
+	SCRIPT_SEQUENCE_EVENT(seq_Lurker_Scratch_Left, char_script_Lurker, TFrameRangeCondition condition(16, 16, 0), c.Anim_SetSpeed(1.0f, 0); c.Coll_EnableOffensive(c.m_capsule_Dbind_leftHand, true); c.Coll_CapsuleScale(c.m_capsule_Dbind_leftHand, 1.5f, 1.0f);) // FUNCTION: SHH 0x109b15b0 // FUNCTION: SHH360 0x82d138b8
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_Lurker_Scratch_Left, char_script_Lurker, TFrameRangeCondition condition(17, 23, -1), ) // FUNCTION: SHH 0x109b1610 // FUNCTION: SHH360 0x82d13928
-	SCRIPT_SEQUENCE_EVENT(seq_Lurker_Scratch_Left, char_script_Lurker, TFrameRangeCondition condition(24, 24, 0), c.AI_BuddyBlend(0.0f, 135.0f, "Lurker_Scratch_Right", 0, 10, 1.0f, -1.0f); c.AI_BuddyBlend(90.0f, 135.0f, "Lurker_Scratch_Right", 0, 10, 1.0f, -1.0f); c.AI_BuddyBlend(-90.0f, 135.0f, "Lurker_Swipe_Left", 0, 10, 1.0f, -1.0f); c.Coll_EnableOffensive(c.m_capsule_Dbind_leftHand, false); c.Coll_CapsuleScaleReset(c.m_capsule_Dbind_leftHand); c.Phys_DisableMomentum();) // FUNCTION: SHH 0x109b1630 // STUB: SHH360 0x82d13930
+	SCRIPT_SEQUENCE_EVENT(seq_Lurker_Scratch_Left, char_script_Lurker, TFrameRangeCondition condition(24, 24, 0), c.AI_BuddyBlend(0.0f, 135.0f, "Lurker_Scratch_Right", 0, 10, 1.0f, -1.0f); c.AI_BuddyBlend(90.0f, 135.0f, "Lurker_Scratch_Right", 0, 10, 1.0f, -1.0f); c.AI_BuddyBlend(-90.0f, 135.0f, "Lurker_Swipe_Left", 0, 10, 1.0f, -1.0f); c.Coll_EnableOffensive(c.m_capsule_Dbind_leftHand, false); c.Coll_CapsuleScaleReset(c.m_capsule_Dbind_leftHand); c.Phys_DisableMomentum();) // FUNCTION: SHH 0x109b1630 // FUNCTION: SHH360 0x82d13930
 
 
 
@@ -64,9 +64,9 @@ SCRIPT_SEQUENCE_INIT(seq_Lurker_Scratch_Right) // FUNCTION: SHH 0x109b17c0 // FU
 
 SCRIPT_SEQUENCE_EVENTS(seq_Lurker_Scratch_Right) // FUNCTION: SHH 0x109b1800 // FUNCTION: SHH360 0x82d14c78
 	SCRIPT_SEQUENCE_EVENT(seq_Lurker_Scratch_Right, char_script_Lurker, TDummyCondition condition, ) // FUNCTION: SHH 0x109b1b50 // FUNCTION: SHH360 0x82d13a88
-	SCRIPT_SEQUENCE_EVENT(seq_Lurker_Scratch_Right, char_script_Lurker, TAnimEventCondition condition(TAnimEventCondition::Enter), const char* seqName = c.CurSequence_Get(0)->GetName(); TString seqNameStr(seqName); if (c.InShallowLiquid()) { seqNameStr += "_Water"; c.CharEventManager_OverrideSequence(seqNameStr.GetBufPtr(), 0); } if (c.bLurkerHeadless) { seqNameStr += "_Headless"; c.CharEventManager_OverrideSequence(seqNameStr.GetBufPtr(), 0); } c.Nav_Reset();) // FUNCTION: SHH 0x109b1b70 // STUB: SHH360 0x82d13a90
+	SCRIPT_SEQUENCE_EVENT(seq_Lurker_Scratch_Right, char_script_Lurker, TAnimEventCondition condition(TAnimEventCondition::Enter), const char* seqName = c.CurSequence_Get(0)->GetName(); TString seqNameStr(seqName); if (c.InShallowLiquid()) { seqNameStr += "_Water"; c.CharEventManager_OverrideSequence(seqNameStr.GetBufPtr(), 0); } if (c.bLurkerHeadless) { seqNameStr += "_Headless"; c.CharEventManager_OverrideSequence(seqNameStr.GetBufPtr(), 0); } c.Nav_Reset();) // FUNCTION: SHH 0x109b1b70 // FUNCTION: SHH360 0x82d13a90
 
-	SCRIPT_SEQUENCE_EVENT(seq_Lurker_Scratch_Right, char_script_Lurker, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.tAttackTimer = 0; c.BlendFromCommittedState(-1, -1);) // FUNCTION: SHH 0x109b1c70 // STUB: SHH360 0x82d13b70
+	SCRIPT_SEQUENCE_EVENT(seq_Lurker_Scratch_Right, char_script_Lurker, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.tAttackTimer = 0; c.BlendFromCommittedState(-1, -1);) // FUNCTION: SHH 0x109b1c70 // FUNCTION: SHH360 0x82d13b70
 
 
 
@@ -79,12 +79,12 @@ SCRIPT_SEQUENCE_EVENTS(seq_Lurker_Scratch_Right) // FUNCTION: SHH 0x109b1800 // 
 	SCRIPT_SEQUENCE_EVENT(seq_Lurker_Scratch_Right, char_script_Lurker, TFrameRangeCondition condition(13, 13, 0), c.Anim_SetSpeed(0.65f, 0);) // FUNCTION: SHH 0x109b1d40 // FUNCTION: SHH360 0x82d13c00
 
 	SCRIPT_SEQUENCE_EVENT(seq_Lurker_Scratch_Right, char_script_Lurker, TFrameRangeCondition condition(14, 15, -1), ) // FUNCTION: SHH 0x109b1d70 // FUNCTION: SHH360 0x82d13c18
-	SCRIPT_SEQUENCE_EVENT(seq_Lurker_Scratch_Right, char_script_Lurker, TFrameRangeCondition condition(16, 16, 0), c.LurkerSplashEffect(TString("bind_righthand"), TString("IDS_FX_LURKERSCRATCHLEFT"), false); c.Anim_SetSpeed(1.0f, 0); c.Coll_EnableOffensive(c.m_capsule_Dbind_rightHand, true); c.Coll_CapsuleScale(c.m_capsule_Dbind_rightHand, 1.5f, 1.0f);) // FUNCTION: SHH 0x109b1d90 // STUB: SHH360 0x82d13c20
+	SCRIPT_SEQUENCE_EVENT(seq_Lurker_Scratch_Right, char_script_Lurker, TFrameRangeCondition condition(16, 16, 0), c.LurkerSplashEffect(TString("bind_righthand"), TString("IDS_FX_LURKERSCRATCHLEFT"), false); c.Anim_SetSpeed(1.0f, 0); c.Coll_EnableOffensive(c.m_capsule_Dbind_rightHand, true); c.Coll_CapsuleScale(c.m_capsule_Dbind_rightHand, 1.5f, 1.0f);) // FUNCTION: SHH 0x109b1d90 // FUNCTION: SHH360 0x82d13c20
 
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_Lurker_Scratch_Right, char_script_Lurker, TFrameRangeCondition condition(17, 23, -1), ) // FUNCTION: SHH 0x109b1e50 // FUNCTION: SHH360 0x82d13cd0
-	SCRIPT_SEQUENCE_EVENT(seq_Lurker_Scratch_Right, char_script_Lurker, TFrameRangeCondition condition(24, 24, 0), c.AI_BuddyBlend(0.0f, 135.0f, "Lurker_Scratch_Left", 0, 10, 1.0f, -1.0f); c.AI_BuddyBlend(-90.0f, 135.0f, "Lurker_Scratch_Left", 0, 10, 1.0f, -1.0f); c.AI_BuddyBlend(90.0f, 135.0f, "Lurker_Swipe_Right", 0, 10, 1.0f, -1.0f); c.Coll_EnableOffensive(c.m_capsule_Dbind_leftHand, false); c.Coll_CapsuleScaleReset(c.m_capsule_Dbind_leftHand); c.Phys_DisableMomentum();) // FUNCTION: SHH 0x109b1e70 // STUB: SHH360 0x82d13cd8
+	SCRIPT_SEQUENCE_EVENT(seq_Lurker_Scratch_Right, char_script_Lurker, TFrameRangeCondition condition(24, 24, 0), c.AI_BuddyBlend(0.0f, 135.0f, "Lurker_Scratch_Left", 0, 10, 1.0f, -1.0f); c.AI_BuddyBlend(-90.0f, 135.0f, "Lurker_Scratch_Left", 0, 10, 1.0f, -1.0f); c.AI_BuddyBlend(90.0f, 135.0f, "Lurker_Swipe_Right", 0, 10, 1.0f, -1.0f); c.Coll_EnableOffensive(c.m_capsule_Dbind_leftHand, false); c.Coll_CapsuleScaleReset(c.m_capsule_Dbind_leftHand); c.Phys_DisableMomentum();) // FUNCTION: SHH 0x109b1e70 // FUNCTION: SHH360 0x82d13cd8
 
 
 
@@ -113,10 +113,10 @@ SCRIPT_SEQUENCE_INIT(seq_Lurker_Swipe_Left) // FUNCTION: SHH 0x109b2000 // FUNCT
 
 SCRIPT_SEQUENCE_EVENTS(seq_Lurker_Swipe_Left) // FUNCTION: SHH 0x109b2040 // FUNCTION: SHH360 0x82d14fc8
 	SCRIPT_SEQUENCE_EVENT(seq_Lurker_Swipe_Left, char_script_Lurker, TDummyCondition condition, ) // FUNCTION: SHH 0x109b23e0 // FUNCTION: SHH360 0x82d13e30
-	SCRIPT_SEQUENCE_EVENT(seq_Lurker_Swipe_Left, char_script_Lurker, TAnimEventCondition condition(TAnimEventCondition::Enter), const char* seqName = c.CurSequence_Get(0)->GetName(); TString seqNameStr(seqName); if (c.InShallowLiquid()) { seqNameStr += "_Water"; c.CharEventManager_OverrideSequence(seqNameStr.GetBufPtr(), 0); } if (c.bLurkerHeadless) { seqNameStr += "_Headless"; c.CharEventManager_OverrideSequence(seqNameStr.GetBufPtr(), 0); } c.Nav_Reset(); c.bShouldTaunt = false;) // FUNCTION: SHH 0x109b2400 // STUB: SHH360 0x82d13e38
+	SCRIPT_SEQUENCE_EVENT(seq_Lurker_Swipe_Left, char_script_Lurker, TAnimEventCondition condition(TAnimEventCondition::Enter), const char* seqName = c.CurSequence_Get(0)->GetName(); TString seqNameStr(seqName); if (c.InShallowLiquid()) { seqNameStr += "_Water"; c.CharEventManager_OverrideSequence(seqNameStr.GetBufPtr(), 0); } if (c.bLurkerHeadless) { seqNameStr += "_Headless"; c.CharEventManager_OverrideSequence(seqNameStr.GetBufPtr(), 0); } c.Nav_Reset(); c.bShouldTaunt = false;) // FUNCTION: SHH 0x109b2400 // FUNCTION: SHH360 0x82d13e38
 
 
-	SCRIPT_SEQUENCE_EVENT(seq_Lurker_Swipe_Left, char_script_Lurker, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.tAttackTimer = 0; c.BlendFromCommittedState(-1, -1);) // FUNCTION: SHH 0x109b2510 // STUB: SHH360 0x82d13f20
+	SCRIPT_SEQUENCE_EVENT(seq_Lurker_Swipe_Left, char_script_Lurker, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.tAttackTimer = 0; c.BlendFromCommittedState(-1, -1);) // FUNCTION: SHH 0x109b2510 // FUNCTION: SHH360 0x82d13f20
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_Lurker_Swipe_Left, char_script_Lurker, TFrameRangeCondition condition(0, 10, -1), c.Anim_SetSpeed(0.6f, 0);) // FUNCTION: SHH 0x109b2550 // FUNCTION: SHH360 0x82d13f68
@@ -127,11 +127,11 @@ SCRIPT_SEQUENCE_EVENTS(seq_Lurker_Swipe_Left) // FUNCTION: SHH 0x109b2040 // FUN
 
 	SCRIPT_SEQUENCE_EVENT(seq_Lurker_Swipe_Left, char_script_Lurker, TFrameRangeCondition condition(22, 22, 0), c.LurkerSplashEffect(TString("bind_lefthand"), TString("IDS_FX_LURKERSWIPELEFT"), false);) // FUNCTION: SHH 0x109b25e0 // FUNCTION: SHH360 0x82d13fb0
 
-	SCRIPT_SEQUENCE_EVENT(seq_Lurker_Swipe_Left, char_script_Lurker, TFrameRangeCondition condition(23, 23, 0), c.Anim_SetSpeed(1.0f, 0); c.Coll_EnableOffensive(c.m_capsule_Dbind_leftHand, true); c.Coll_CapsuleScale(c.m_capsule_Dbind_leftHand, 1.5f, 1.0f);) // FUNCTION: SHH 0x109b2660 // STUB: SHH360 0x82d14018
+	SCRIPT_SEQUENCE_EVENT(seq_Lurker_Swipe_Left, char_script_Lurker, TFrameRangeCondition condition(23, 23, 0), c.Anim_SetSpeed(1.0f, 0); c.Coll_EnableOffensive(c.m_capsule_Dbind_leftHand, true); c.Coll_CapsuleScale(c.m_capsule_Dbind_leftHand, 1.5f, 1.0f);) // FUNCTION: SHH 0x109b2660 // FUNCTION: SHH360 0x82d14018
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_Lurker_Swipe_Left, char_script_Lurker, TFrameRangeCondition condition(24, 27, -1), ) // FUNCTION: SHH 0x109b26c0 // FUNCTION: SHH360 0x82d14088
-	SCRIPT_SEQUENCE_EVENT(seq_Lurker_Swipe_Left, char_script_Lurker, TFrameRangeCondition condition(28, 28, 0), c.AI_BuddyBlend(90.0f, 135.0f, "Lurker_Leap", 0, 10, 1.0f, -1.0f); c.AI_BuddyBlend(-90.0f, 135.0f, "Lurker_Leap", 0, 10, 1.0f, -1.0f); c.Coll_EnableOffensive(c.m_capsule_Dbind_leftHand, false); c.Coll_CapsuleScaleReset(c.m_capsule_Dbind_leftHand); c.Phys_DisableMomentum();) // FUNCTION: SHH 0x109b26e0 // STUB: SHH360 0x82d14090
+	SCRIPT_SEQUENCE_EVENT(seq_Lurker_Swipe_Left, char_script_Lurker, TFrameRangeCondition condition(28, 28, 0), c.AI_BuddyBlend(90.0f, 135.0f, "Lurker_Leap", 0, 10, 1.0f, -1.0f); c.AI_BuddyBlend(-90.0f, 135.0f, "Lurker_Leap", 0, 10, 1.0f, -1.0f); c.Coll_EnableOffensive(c.m_capsule_Dbind_leftHand, false); c.Coll_CapsuleScaleReset(c.m_capsule_Dbind_leftHand); c.Phys_DisableMomentum();) // FUNCTION: SHH 0x109b26e0 // FUNCTION: SHH360 0x82d14090
 
 
 
@@ -160,26 +160,26 @@ SCRIPT_SEQUENCE_INIT(seq_Lurker_Swipe_Right) // FUNCTION: SHH 0x109b28b0 // FUNC
 
 SCRIPT_SEQUENCE_EVENTS(seq_Lurker_Swipe_Right) // FUNCTION: SHH 0x109b28f0 // FUNCTION: SHH360 0x82d15360
 	SCRIPT_SEQUENCE_EVENT(seq_Lurker_Swipe_Right, char_script_Lurker, TDummyCondition condition, ) // FUNCTION: SHH 0x109b2ba0 // FUNCTION: SHH360 0x82d14230
-	SCRIPT_SEQUENCE_EVENT(seq_Lurker_Swipe_Right, char_script_Lurker, TAnimEventCondition condition(TAnimEventCondition::Enter), const char* seqName = c.CurSequence_Get(0)->GetName(); TString seqNameStr(seqName); if (c.InShallowLiquid()) { seqNameStr += "_Water"; c.CharEventManager_OverrideSequence(seqNameStr.GetBufPtr(), 0); } if (c.bLurkerHeadless) { seqNameStr += "_Headless"; c.CharEventManager_OverrideSequence(seqNameStr.GetBufPtr(), 0); } c.tAttackTimer = 0; c.Nav_Reset(); c.bShouldTaunt = false;) // FUNCTION: SHH 0x109b2bc0 // STUB: SHH360 0x82d14238
+	SCRIPT_SEQUENCE_EVENT(seq_Lurker_Swipe_Right, char_script_Lurker, TAnimEventCondition condition(TAnimEventCondition::Enter), const char* seqName = c.CurSequence_Get(0)->GetName(); TString seqNameStr(seqName); if (c.InShallowLiquid()) { seqNameStr += "_Water"; c.CharEventManager_OverrideSequence(seqNameStr.GetBufPtr(), 0); } if (c.bLurkerHeadless) { seqNameStr += "_Headless"; c.CharEventManager_OverrideSequence(seqNameStr.GetBufPtr(), 0); } c.tAttackTimer = 0; c.Nav_Reset(); c.bShouldTaunt = false;) // FUNCTION: SHH 0x109b2bc0 // FUNCTION: SHH360 0x82d14238
 
 
 
-	SCRIPT_SEQUENCE_EVENT(seq_Lurker_Swipe_Right, char_script_Lurker, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), if (c.bShouldTaunt) { c.LurkerTauntAttempt(); } else { c.BlendFromCommittedState(-1, -1); }) // FUNCTION: SHH 0x109b2ce0 // STUB: SHH360 0x82d14330
+	SCRIPT_SEQUENCE_EVENT(seq_Lurker_Swipe_Right, char_script_Lurker, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), if (c.bShouldTaunt) { c.LurkerTauntAttempt(); } else { c.BlendFromCommittedState(-1, -1); }) // FUNCTION: SHH 0x109b2ce0 // FUNCTION: SHH360 0x82d14330
 
 
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_Lurker_Swipe_Right, char_script_Lurker, TFrameRangeCondition condition(0, 6, -1), ) // FUNCTION: SHH 0x109b2d20 // FUNCTION: SHH360 0x82d14350
-	SCRIPT_SEQUENCE_EVENT(seq_Lurker_Swipe_Right, char_script_Lurker, TFrameRangeCondition condition(7, 7, 0), c.LurkerSplashEffect(TString("bind_righthand"), TString("IDS_FX_LURKERSWIPERIGHT"), false); c.Coll_EnableOffensive(c.m_capsule_Dbind_rightHand, true); c.Coll_CapsuleScale(c.m_capsule_Dbind_rightHand, 1.5f, 1.0f);) // FUNCTION: SHH 0x109b2d40 // STUB: SHH360 0x82d14358
+	SCRIPT_SEQUENCE_EVENT(seq_Lurker_Swipe_Right, char_script_Lurker, TFrameRangeCondition condition(7, 7, 0), c.LurkerSplashEffect(TString("bind_righthand"), TString("IDS_FX_LURKERSWIPERIGHT"), false); c.Coll_EnableOffensive(c.m_capsule_Dbind_rightHand, true); c.Coll_CapsuleScale(c.m_capsule_Dbind_rightHand, 1.5f, 1.0f);) // FUNCTION: SHH 0x109b2d40 // FUNCTION: SHH360 0x82d14358
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_Lurker_Swipe_Right, char_script_Lurker, TFrameRangeCondition condition(8, 16, -1), ) // FUNCTION: SHH 0x109b2df0 // FUNCTION: SHH360 0x82d143f0
-	SCRIPT_SEQUENCE_EVENT(seq_Lurker_Swipe_Right, char_script_Lurker, TFrameRangeCondition condition(17, 17, 0), c.Coll_EnableOffensive(c.m_capsule_Dbind_rightHand, false); c.Coll_CapsuleScaleReset(c.m_capsule_Dbind_rightHand); c.Phys_DisableMomentum();) // FUNCTION: SHH 0x109b2e10 // STUB: SHH360 0x82d143f8
+	SCRIPT_SEQUENCE_EVENT(seq_Lurker_Swipe_Right, char_script_Lurker, TFrameRangeCondition condition(17, 17, 0), c.Coll_EnableOffensive(c.m_capsule_Dbind_rightHand, false); c.Coll_CapsuleScaleReset(c.m_capsule_Dbind_rightHand); c.Phys_DisableMomentum();) // FUNCTION: SHH 0x109b2e10 // FUNCTION: SHH360 0x82d143f8
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_Lurker_Swipe_Right, char_script_Lurker, TFrameRangeCondition condition(18, 29, -1), ) // FUNCTION: SHH 0x109b2e60 // FUNCTION: SHH360 0x82d14448
 	SCRIPT_SEQUENCE_EVENT(seq_Lurker_Swipe_Right, char_script_Lurker, TFrameRangeCondition condition(30, 30, 0), ) SCRIPT_SEQUENCE_EVENT(seq_Lurker_Swipe_Right, char_script_Lurker, TFrameRangeCondition condition(31, -1, -1), ) // FUNCTION: SHH 0x109b2e80 // FUNCTION: SHH 0x109b2ea0 // FUNCTION: SHH360 0x82d14450 // FUNCTION: SHH360 0x82d14458
-SCRIPT_SEQUENCE_TICK(seq_Lurker_Swipe_Right, char_script_Lurker) // FUNCTION: SHH 0x109b2ec0 // STUB: SHH360 0x82d14460
+SCRIPT_SEQUENCE_TICK(seq_Lurker_Swipe_Right, char_script_Lurker) // FUNCTION: SHH 0x109b2ec0 // FUNCTION: SHH360 0x82d14460
 	if (!c.bShouldTaunt)
 		c.bShouldTaunt = c.Target_IsSqCat(_sqcat_perfectDefense, -1) && !c.Health_Critical() && !c.bLurkerHeadless;
 	c.Melee_OfferPerfectDefense("Dodge_B", 11, 11, 10);
@@ -203,10 +203,10 @@ SCRIPT_SEQUENCE_INIT(seq_Lurker_Leap) // FUNCTION: SHH 0x109b2fb0 // FUNCTION: S
 
 SCRIPT_SEQUENCE_EVENTS(seq_Lurker_Leap) // FUNCTION: SHH 0x109b2ff0 // FUNCTION: SHH360 0x82d15618
 	SCRIPT_SEQUENCE_EVENT(seq_Lurker_Leap, char_script_Lurker, TDummyCondition condition, ) // FUNCTION: SHH 0x109b3340 // FUNCTION: SHH360 0x82d14500
-	SCRIPT_SEQUENCE_EVENT(seq_Lurker_Leap, char_script_Lurker, TAnimEventCondition condition(TAnimEventCondition::Enter), const char* seqName = c.CurSequence_Get(0)->GetName(); TString seqNameStr(seqName); if (c.InShallowLiquid()) { seqNameStr += "_Water"; c.CharEventManager_OverrideSequence(seqNameStr.GetBufPtr(), 0); } if (c.bLurkerHeadless) { seqNameStr += "_Headless"; c.CharEventManager_OverrideSequence(seqNameStr.GetBufPtr(), 0); } c.Nav_Reset(); c.Anim_SetSpeed(0.65f, 0);) // FUNCTION: SHH 0x109b3360 // STUB: SHH360 0x82d14508
+	SCRIPT_SEQUENCE_EVENT(seq_Lurker_Leap, char_script_Lurker, TAnimEventCondition condition(TAnimEventCondition::Enter), const char* seqName = c.CurSequence_Get(0)->GetName(); TString seqNameStr(seqName); if (c.InShallowLiquid()) { seqNameStr += "_Water"; c.CharEventManager_OverrideSequence(seqNameStr.GetBufPtr(), 0); } if (c.bLurkerHeadless) { seqNameStr += "_Headless"; c.CharEventManager_OverrideSequence(seqNameStr.GetBufPtr(), 0); } c.Nav_Reset(); c.Anim_SetSpeed(0.65f, 0);) // FUNCTION: SHH 0x109b3360 // FUNCTION: SHH360 0x82d14508
 
 
-	SCRIPT_SEQUENCE_EVENT(seq_Lurker_Leap, char_script_Lurker, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.tAttackTimer = 0; c.tLeapTimer = 0; if (c.Target_IsSqCat(_sqcat_reaction, -1)) { c.LurkerTauntAttempt(); } else { c.BlendFromCommittedState(-1, -1); }) // FUNCTION: SHH 0x109b3480 // STUB: SHH360 0x82d145f8
+	SCRIPT_SEQUENCE_EVENT(seq_Lurker_Leap, char_script_Lurker, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.tAttackTimer = 0; c.tLeapTimer = 0; if (c.Target_IsSqCat(_sqcat_reaction, -1)) { c.LurkerTauntAttempt(); } else { c.BlendFromCommittedState(-1, -1); }) // FUNCTION: SHH 0x109b3480 // FUNCTION: SHH360 0x82d145f8
 
 
 
@@ -220,12 +220,12 @@ SCRIPT_SEQUENCE_EVENTS(seq_Lurker_Leap) // FUNCTION: SHH 0x109b2ff0 // FUNCTION:
 	SCRIPT_SEQUENCE_EVENT(seq_Lurker_Leap, char_script_Lurker, TFrameRangeCondition condition(27, 27, 0), c.LurkerSplashEffect(TString("bind_head"), TString("IDS_FX_LURKERLEAP"), false);) // FUNCTION: SHH 0x109b3540 // FUNCTION: SHH360 0x82d146a8
 
 	SCRIPT_SEQUENCE_EVENT(seq_Lurker_Leap, char_script_Lurker, TFrameRangeCondition condition(28, 39, -1), ) // FUNCTION: SHH 0x109b35c0 // FUNCTION: SHH360 0x82d14710
-	SCRIPT_SEQUENCE_EVENT(seq_Lurker_Leap, char_script_Lurker, TFrameRangeCondition condition(40, 40, 0), c.Phys_AddVeloc(0.0f, 0.0f, 500.0f); c.Coll_EnableOffensive(c.m_capsule_Dbind_rightHand, true); c.Coll_CapsuleScale(c.m_capsule_Dbind_rightHand, 1.5f, 1.0f); c.tBoundIncreaseTimer = 150;) // FUNCTION: SHH 0x109b35e0 // STUB: SHH360 0x82d14718
+	SCRIPT_SEQUENCE_EVENT(seq_Lurker_Leap, char_script_Lurker, TFrameRangeCondition condition(40, 40, 0), c.Phys_AddVeloc(0.0f, 0.0f, 500.0f); c.Coll_EnableOffensive(c.m_capsule_Dbind_rightHand, true); c.Coll_CapsuleScale(c.m_capsule_Dbind_rightHand, 1.5f, 1.0f); c.tBoundIncreaseTimer = 150;) // FUNCTION: SHH 0x109b35e0 // FUNCTION: SHH360 0x82d14718
 
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_Lurker_Leap, char_script_Lurker, TFrameRangeCondition condition(41, 51, -1), ) // FUNCTION: SHH 0x109b3670 // FUNCTION: SHH360 0x82d14798
-	SCRIPT_SEQUENCE_EVENT(seq_Lurker_Leap, char_script_Lurker, TFrameRangeCondition condition(52, 52, 0), c.Coll_EnableOffensive(c.m_capsule_Dbind_rightHand, false); c.Coll_CapsuleScaleReset(c.m_capsule_Dbind_rightHand); c.Phys_DisableMomentum();) // FUNCTION: SHH 0x109b3690 // STUB: SHH360 0x82d147a0
+	SCRIPT_SEQUENCE_EVENT(seq_Lurker_Leap, char_script_Lurker, TFrameRangeCondition condition(52, 52, 0), c.Coll_EnableOffensive(c.m_capsule_Dbind_rightHand, false); c.Coll_CapsuleScaleReset(c.m_capsule_Dbind_rightHand); c.Phys_DisableMomentum();) // FUNCTION: SHH 0x109b3690 // FUNCTION: SHH360 0x82d147a0
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_Lurker_Leap, char_script_Lurker, TFrameRangeCondition condition(53, 53, 0), if (!c.LurkerSplashEffect(TString("bind_head"), TString("IDS_FX_LURKERLAND"), false)) { c.LurkerSplashEffect(TString("bind_hips"), TString("IDS_FX_LURKERGROUNDIMPACT"), true); }) // FUNCTION: SHH 0x109b36e0 // FUNCTION: SHH360 0x82d147f0

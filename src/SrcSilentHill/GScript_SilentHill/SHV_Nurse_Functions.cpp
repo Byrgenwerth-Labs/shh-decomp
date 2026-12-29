@@ -6,7 +6,7 @@
 
 
 
-void char_script_Nurse::TickStateManager(float elapsed) // FUNCTION: SHH 0x10a1b760 // STUB: SHH360 0x82d606e0
+void char_script_Nurse::TickStateManager(float elapsed) // FUNCTION: SHH 0x10a1b760 // FUNCTION: SHH360 0x82d606e0
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Nurse);
 	c.UpdateVariables(elapsed);
@@ -194,7 +194,7 @@ void char_script_Nurse::Nav_SelectIdleSequence(short& sTargetSequence, int& iSta
 
 
 
-bool char_script_Nurse::Idle_SelectCooldown(short& sequence, int& iStartFrame, int& iBlendFrames) // FUNCTION: SHH 0x10a1bb00 // STUB: SHH360 0x82d60ab8
+bool char_script_Nurse::Idle_SelectCooldown(short& sequence, int& iStartFrame, int& iBlendFrames) // FUNCTION: SHH 0x10a1bb00 // FUNCTION: SHH360 0x82d60ab8
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Nurse);
 	const short oldsequence = sequence;
@@ -253,7 +253,7 @@ bool char_script_Nurse::Idle_SelectCooldown(short& sequence, int& iStartFrame, i
 
 
 
-bool char_script_Nurse::Idle_SelectStartupPose(short& sequence) // FUNCTION: SHH 0x10a1bc40 // STUB: SHH360 0x82d60bd8
+bool char_script_Nurse::Idle_SelectStartupPose(short& sequence) // FUNCTION: SHH 0x10a1bc40 // FUNCTION: SHH360 0x82d60bd8
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Nurse);
 	if (!c.IsSqCat(1, -1) && c.bStartupPose)
@@ -333,7 +333,7 @@ bool char_script_Nurse::Idle_SelectStartupPose(short& sequence) // FUNCTION: SHH
 
 
 
-bool char_script_Nurse::Idle_SelectTwitch() // FUNCTION: SHH 0x10a1bd70 // STUB: SHH360 0x82d60d08
+bool char_script_Nurse::Idle_SelectTwitch() // FUNCTION: SHH 0x10a1bd70 // FUNCTION: SHH360 0x82d60d08
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Nurse);
 	if (!c.IsSqCat(1, -1))
@@ -366,7 +366,7 @@ bool char_script_Nurse::Idle_SelectTwitch() // FUNCTION: SHH 0x10a1bd70 // STUB:
 
 
 
-bool char_script_Nurse::Idle_SelectAlert() // FUNCTION: SHH 0x10a1be50 // STUB: SHH360 0x82d60dc8
+bool char_script_Nurse::Idle_SelectAlert() // FUNCTION: SHH 0x10a1be50 // FUNCTION: SHH360 0x82d60dc8
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Nurse);
 	if (!c.IsSqCat(1, -1))
@@ -491,7 +491,7 @@ void char_script_Nurse::Stalk_UpdateState() // FUNCTION: SHH 0x10a1bf30 // STUB:
 
 
 
-bool char_script_Nurse::Nurse_Idle_SelectTurnSequence(short& sequence) // FUNCTION: SHH 0x10a1c130 // STUB: SHH360 0x82d61018
+bool char_script_Nurse::Nurse_Idle_SelectTurnSequence(short& sequence) // FUNCTION: SHH 0x10a1c130 // FUNCTION: SHH360 0x82d61018
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Nurse);
 

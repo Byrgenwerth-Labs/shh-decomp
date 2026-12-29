@@ -4,7 +4,7 @@
 static scripting::TScriptCharacterDefImpl<char_script_Mayor> tmp_cs_Mayor_("Mayor"); // FUNCTION: SHH360 0x82cac388
 
 bool char_script_Mayor::m_unDeadStripped;
-// FUNCTION: SHH 0x109243b0 ?Construct@?$TScriptCharacterDefImpl@Uchar_script_Mayor@@@scripting@@UAEPAUTScriptCharacter@2@XZ // STUB: SHH360 0x82cac628
+// FUNCTION: SHH 0x109243b0 ?Construct@?$TScriptCharacterDefImpl@Uchar_script_Mayor@@@scripting@@UAEPAUTScriptCharacter@2@XZ // FUNCTION: SHH360 0x82cac628
 
 SCRIPT_CHARACTER_CLASS_INFO(char_script_Mayor) // FUNCTION: SHH 0x10923c20 // FUNCTION: SHH 0x10923ca0 // FUNCTION: SHH360 0x82cac3c8 // FUNCTION: SHH360 0x82cac790
 
@@ -50,7 +50,7 @@ void char_script_Mayor::AddStates() // FUNCTION: SHH 0x10923e00 // FUNCTION: SHH
 void char_script_Mayor::PreCache() // FUNCTION: SHH 0x10923e20 // FUNCTION: SHH360 0x82cac160
 { parent::PreCache(); SCRIPT_CHARACTER_CONTEXT(char_script_Mayor); }
 // InitScript
-void char_script_Mayor::InitScript() // FUNCTION: SHH 0x10923e40 // STUB: SHH360 0x82cac168
+void char_script_Mayor::InitScript() // FUNCTION: SHH 0x10923e40 // FUNCTION: SHH360 0x82cac168
 {
 	parent::InitScript();
 	SCRIPT_CHARACTER_CONTEXT(char_script_Mayor);
@@ -133,7 +133,7 @@ void char_script_Mayor::HandleWoundDamageType(bool& bHandled, EAICharClass& atta
 
 
 // TickStateManager
-void char_script_Mayor::TickStateManager(float elapsed) // FUNCTION: SHH 0x10924110 // STUB: SHH360 0x82cac2b0
+void char_script_Mayor::TickStateManager(float elapsed) // FUNCTION: SHH 0x10924110 // FUNCTION: SHH360 0x82cac2b0
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Mayor);
 
@@ -207,4 +207,4 @@ void char_script_Mayor::ExecuteConditionalScripts(float elapsed) // FUNCTION: SH
 
 
 // Deleting destructor frame differs around the inlined base destructors.
-// FUNCTION: SHH 0x10924630 ??_Gchar_script_Mayor@@UAEPAXI@Z // STUB: SHH360 0x82cac6a0
+// FUNCTION: SHH 0x10924630 ??_Gchar_script_Mayor@@UAEPAXI@Z // FUNCTION: SHH360 0x82cac6a0

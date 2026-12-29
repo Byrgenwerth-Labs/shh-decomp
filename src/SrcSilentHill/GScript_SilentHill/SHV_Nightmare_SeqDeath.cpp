@@ -19,10 +19,10 @@ SCRIPT_SEQUENCE_EVENTS(seq_Nightmare_Death) // FUNCTION: SHH 0x10bc7980 // FUNCT
 	SCRIPT_SEQUENCE_EVENT(seq_Nightmare_Death, char_script_Nightmare, TDummyCondition condition, ) // FUNCTION: SHH 0x10bc7b50 // FUNCTION: SHH360 0x82e89218
 	SCRIPT_SEQUENCE_EVENT(seq_Nightmare_Death, char_script_Nightmare, TAnimEventCondition condition(TAnimEventCondition::Enter),
 
-		c.bDoNotSetDeathAnimation = true;) // FUNCTION: SHH 0x10bc7b70 // STUB: SHH360 0x82e89220
+		c.bDoNotSetDeathAnimation = true;) // FUNCTION: SHH 0x10bc7b70 // FUNCTION: SHH360 0x82e89220
 	SCRIPT_SEQUENCE_EVENT(seq_Nightmare_Death, char_script_Nightmare, TAnimEventCondition condition(TAnimEventCondition::Exit),
 		c.bDoNotSetDeathAnimation = false;
-		c.CharacterBound_ResetParams();) // FUNCTION: SHH 0x10bc7b90 // STUB: SHH360 0x82e89230
+		c.CharacterBound_ResetParams();) // FUNCTION: SHH 0x10bc7b90 // FUNCTION: SHH360 0x82e89230
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_Nightmare_Death, char_script_Nightmare, TAnimEventCondition condition(TAnimEventCondition::AnimEnd),
@@ -67,10 +67,10 @@ SCRIPT_SEQUENCE_EVENTS(seq_Nightmare_DeathShort) // FUNCTION: SHH 0x10bc7d60 // 
 	SCRIPT_SEQUENCE_EVENT(seq_Nightmare_DeathShort, char_script_Nightmare, TDummyCondition condition, ) // FUNCTION: SHH 0x10bc7e40 // FUNCTION: SHH360 0x82e89310
 	SCRIPT_SEQUENCE_EVENT(seq_Nightmare_DeathShort, char_script_Nightmare, TAnimEventCondition condition(TAnimEventCondition::Enter),
 
-		c.bDoNotSetDeathAnimation = true;) // FUNCTION: SHH 0x10bc7e60 // STUB: SHH360 0x82e89318
+		c.bDoNotSetDeathAnimation = true;) // FUNCTION: SHH 0x10bc7e60 // FUNCTION: SHH360 0x82e89318
 	SCRIPT_SEQUENCE_EVENT(seq_Nightmare_DeathShort, char_script_Nightmare, TAnimEventCondition condition(TAnimEventCondition::Exit),
 		c.bDoNotSetDeathAnimation = false;
-		c.CharacterBound_ResetParams();) // FUNCTION: SHH 0x10bc7e80 // STUB: SHH360 0x82e89328
+		c.CharacterBound_ResetParams();) // FUNCTION: SHH 0x10bc7e80 // FUNCTION: SHH360 0x82e89328
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_Nightmare_DeathShort, char_script_Nightmare, TAnimEventCondition condition(TAnimEventCondition::AnimEnd),

@@ -139,7 +139,7 @@ SCRIPT_SEQUENCE_INIT(seq_Alex_Finisher_Feral_Axe_GR) // FUNCTION: SHH 0x10971180
 
 SCRIPT_SEQUENCE_EVENTS(seq_Alex_Finisher_Feral_Axe_GR) // FUNCTION: SHH 0x109711e0 // FUNCTION: SHH360 0x82ce53e0
 	SCRIPT_SEQUENCE_EVENT(seq_Alex_Finisher_Feral_Axe_GR, char_script_Feral, TDummyCondition condition, ) // FUNCTION: SHH 0x10971340 // FUNCTION: SHH360 0x82ce4908
-	SCRIPT_SEQUENCE_EVENT(seq_Alex_Finisher_Feral_Axe_GR, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Enter), TAnimatedCameraPotentialPathSet pathSet(c.GA_ALX_Axe_FRL_Finisher_Cam); c.AnimCam_FillInPathSetBasedOnQuadrant(pathSet, 0.1f, 0.0f, false, ITP_LINEAR); c.AnimCam_Play(pathSet); c.Immunity(99, 0.0f, 0.0f, 0, false, 0x20000000);) // FUNCTION: SHH 0x10971360 // STUB: SHH360 0x82ce5220
+	SCRIPT_SEQUENCE_EVENT(seq_Alex_Finisher_Feral_Axe_GR, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Enter), TAnimatedCameraPotentialPathSet pathSet(c.GA_ALX_Axe_FRL_Finisher_Cam); c.AnimCam_FillInPathSetBasedOnQuadrant(pathSet, 0.1f, 0.0f, false, ITP_LINEAR); c.AnimCam_Play(pathSet); c.Immunity(99, 0.0f, 0.0f, 0, false, 0x20000000);) // FUNCTION: SHH 0x10971360 // FUNCTION: SHH360 0x82ce5220
 
 
 

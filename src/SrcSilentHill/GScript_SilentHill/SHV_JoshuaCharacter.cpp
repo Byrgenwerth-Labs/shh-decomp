@@ -15,20 +15,20 @@ template const char* scripting::TScriptStateImpl<char_script_Joshua>::GetTypeNam
 // FUNCTION: SHH 0x10920b00 ??_G?$TScriptStateImpl@Uchar_script_Joshua@@@scripting@@UAEPAXI@Z // FUNCTION: SHH360 0x82ca8ca0
 template scripting::TScriptStateImpl<char_script_Joshua>::TScriptStateImpl(char_script_Joshua*, const char*, unsigned int, int);
 
-// FUNCTION: SHH 0x10920b40 ?Construct@?$TScriptCharacterDefImpl@Uchar_script_Joshua@@@scripting@@UAEPAUTScriptCharacter@2@XZ // STUB: SHH360 0x82ca99b8
+// FUNCTION: SHH 0x10920b40 ?Construct@?$TScriptCharacterDefImpl@Uchar_script_Joshua@@@scripting@@UAEPAUTScriptCharacter@2@XZ // FUNCTION: SHH360 0x82ca99b8
 template scripting::TScriptCharacter* scripting::TScriptCharacterDefImpl<char_script_Joshua>::Construct();
 
 // FUNCTION: SHH 0x1091fc70 ?Init@?$TScriptState_joshua_idle@Uchar_script_Joshua@@@@UAEXXZ // FUNCTION: SHH360 0x82ca8d98
 template void TScriptState_joshua_idle<char_script_Joshua>::Init();
-// FUNCTION: SHH 0x1091fc90 ?Enter@?$TScriptState_joshua_idle@Uchar_script_Joshua@@@@UAEXXZ // STUB: SHH360 0x82ca8da0
+// FUNCTION: SHH 0x1091fc90 ?Enter@?$TScriptState_joshua_idle@Uchar_script_Joshua@@@@UAEXXZ // FUNCTION: SHH360 0x82ca8da0
 template void TScriptState_joshua_idle<char_script_Joshua>::Enter();
 // FUNCTION: SHH 0x1091fcd0 ?Exit@?$TScriptState_joshua_idle@Uchar_script_Joshua@@@@UAEXXZ // FUNCTION: SHH360 0x82ca8db0
 template void TScriptState_joshua_idle<char_script_Joshua>::Exit();
-// FUNCTION: SHH 0x1091fcf0 ?SetAnim@?$TScriptState_joshua_idle@Uchar_script_Joshua@@@@UAEXXZ // STUB: SHH360 0x82ca8db8
+// FUNCTION: SHH 0x1091fcf0 ?SetAnim@?$TScriptState_joshua_idle@Uchar_script_Joshua@@@@UAEXXZ // FUNCTION: SHH360 0x82ca8db8
 template void TScriptState_joshua_idle<char_script_Joshua>::SetAnim();
 // FUNCTION: SHH 0x1091fd30 ?ScoreControl@?$TScriptState_joshua_idle@Uchar_script_Joshua@@@@UAE_NXZ // FUNCTION: SHH360 0x82ca8dd0
 template bool TScriptState_joshua_idle<char_script_Joshua>::ScoreControl();
-// FUNCTION: SHH 0x1091fd50 ?ExecuteNavigation@?$TScriptState_joshua_idle@Uchar_script_Joshua@@@@UAEXM@Z // STUB: SHH360 0x82ca91b0
+// FUNCTION: SHH 0x1091fd50 ?ExecuteNavigation@?$TScriptState_joshua_idle@Uchar_script_Joshua@@@@UAEXM@Z // FUNCTION: SHH360 0x82ca91b0
 template void TScriptState_joshua_idle<char_script_Joshua>::ExecuteNavigation(float);
 // FUNCTION: SHH 0x10920350 ?ExecuteMoves@?$TScriptState_joshua_idle@Uchar_script_Joshua@@@@UAEXM@Z // FUNCTION: SHH360 0x82ca8dd8
 template void TScriptState_joshua_idle<char_script_Joshua>::ExecuteMoves(float);
@@ -38,16 +38,16 @@ template void TScriptState_joshua_idle<char_script_Joshua>::DuringCommitted(floa
 template TScriptState_joshua_idle<char_script_Joshua>::TScriptState_joshua_idle(char_script_Joshua*);
 // FUNCTION: SHH 0x10920490 ?Init@?$TScriptState_joshua_nav@Uchar_script_Joshua@@@@UAEXXZ // FUNCTION: SHH360 0x82ca8e60
 template void TScriptState_joshua_nav<char_script_Joshua>::Init();
-// FUNCTION: SHH 0x109204b0 ?Enter@?$TScriptState_joshua_nav@Uchar_script_Joshua@@@@UAEXXZ // STUB: SHH360 0x82ca8e68
+// FUNCTION: SHH 0x109204b0 ?Enter@?$TScriptState_joshua_nav@Uchar_script_Joshua@@@@UAEXXZ // FUNCTION: SHH360 0x82ca8e68
 template void TScriptState_joshua_nav<char_script_Joshua>::Enter();
 // FUNCTION: SHH 0x109204e0 ?Exit@?$TScriptState_joshua_nav@Uchar_script_Joshua@@@@UAEXXZ // FUNCTION: SHH360 0x82ca8e78
 template void TScriptState_joshua_nav<char_script_Joshua>::Exit();
 // frame wall: retail reserves a 0x18-byte frame (this at [ebp-0x18]); ours is 0x14
-// FUNCTION: SHH 0x10920520 ?SetAnim@?$TScriptState_joshua_nav@Uchar_script_Joshua@@@@UAEXXZ // STUB: SHH360 0x82ca94b8
+// FUNCTION: SHH 0x10920520 ?SetAnim@?$TScriptState_joshua_nav@Uchar_script_Joshua@@@@UAEXXZ // FUNCTION: SHH360 0x82ca94b8
 template void TScriptState_joshua_nav<char_script_Joshua>::SetAnim();
-// FUNCTION: SHH 0x10920580 ?ScoreControl@?$TScriptState_joshua_nav@Uchar_script_Joshua@@@@UAE_NXZ // STUB: SHH360 0x82ca9520
+// FUNCTION: SHH 0x10920580 ?ScoreControl@?$TScriptState_joshua_nav@Uchar_script_Joshua@@@@UAE_NXZ // FUNCTION: SHH360 0x82ca9520
 template bool TScriptState_joshua_nav<char_script_Joshua>::ScoreControl();
-// FUNCTION: SHH 0x10920980 ?ExecuteMoves@?$TScriptState_joshua_nav@Uchar_script_Joshua@@@@UAEXM@Z // STUB: SHH360 0x82ca9680
+// FUNCTION: SHH 0x10920980 ?ExecuteMoves@?$TScriptState_joshua_nav@Uchar_script_Joshua@@@@UAEXM@Z // FUNCTION: SHH360 0x82ca9680
 template void TScriptState_joshua_nav<char_script_Joshua>::ExecuteMoves(float);
 // FUNCTION: SHH 0x10920950 ?ExecuteNavigation@?$TScriptState_joshua_nav@Uchar_script_Joshua@@@@UAEXM@Z // FUNCTION: SHH360 0x82ca8ec0
 template void TScriptState_joshua_nav<char_script_Joshua>::ExecuteNavigation(float);
@@ -74,7 +74,7 @@ void char_script_Joshua::AddStates() // FUNCTION: SHH 0x1091f390 // FUNCTION: SH
 	TScriptState_joshua_nav<char_script_Joshua>* new_state_joshua_nav = new TScriptState_joshua_nav<char_script_Joshua>(this); AddState(new_state_joshua_nav); // FUNCTION: SHH360 0x82ca8e30 // FUNCTION: SHH360 0x82ca8ed0
 }
 
-void char_script_Joshua::InitCollision() // FUNCTION: SHH 0x1091f4d0 // STUB: SHH360 0x82ca8938
+void char_script_Joshua::InitCollision() // FUNCTION: SHH 0x1091f4d0 // FUNCTION: SHH360 0x82ca8938
 {
 	parent::InitCollision();
 	SCRIPT_CHARACTER_CONTEXT(char_script_Joshua);
@@ -90,7 +90,7 @@ void char_script_Joshua::InitCollision() // FUNCTION: SHH 0x1091f4d0 // STUB: SH
 void char_script_Joshua::PreCache() // FUNCTION: SHH 0x1091f5a0 // FUNCTION: SHH360 0x82ca8a28
 { parent::PreCache(); SCRIPT_CHARACTER_CONTEXT(char_script_Joshua); }
 
-void char_script_Joshua::InitScript() // FUNCTION: SHH 0x1091f5c0 // STUB: SHH360 0x82ca8a30
+void char_script_Joshua::InitScript() // FUNCTION: SHH 0x1091f5c0 // FUNCTION: SHH360 0x82ca8a30
 {
 	parent::InitScript();
 	SCRIPT_CHARACTER_CONTEXT(char_script_Joshua);
@@ -152,7 +152,7 @@ void char_script_Joshua::HandleWoundDamageType(bool& bHandled, EAICharClass& att
 		parent::HandleWoundDamageType(bHandled, attackerCharacterClass, weaponName, hitLocation, damageType, boneIndex, impactPos, impactNormal, powerLevel);
 }
 
-void char_script_Joshua::TickStateManager(float elapsed) // FUNCTION: SHH 0x1091f8b0 // STUB: SHH360 0x82ca8b50
+void char_script_Joshua::TickStateManager(float elapsed) // FUNCTION: SHH 0x1091f8b0 // FUNCTION: SHH360 0x82ca8b50
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Joshua);
 	c.UpdateVariables(elapsed);
@@ -162,7 +162,7 @@ void char_script_Joshua::TickStateManager(float elapsed) // FUNCTION: SHH 0x1091
 	c.ExecuteConditionalScripts(elapsed);
 }
 
-void char_script_Joshua::UpdateVariables(float elapsed) // FUNCTION: SHH 0x1091f930 // STUB: SHH360 0x82ca9098
+void char_script_Joshua::UpdateVariables(float elapsed) // FUNCTION: SHH 0x1091f930 // FUNCTION: SHH360 0x82ca9098
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Joshua);
 	parent::UpdateVariables(elapsed);
@@ -171,7 +171,7 @@ void char_script_Joshua::UpdateVariables(float elapsed) // FUNCTION: SHH 0x1091f
 	c.Immunity(99, 0.0f, 0.0f, 0, false, 0x20000000);
 }
 
-void char_script_Joshua::InitLocals() // FUNCTION: SHH 0x10920da0 // STUB: SHH360 0x82ca98d8
+void char_script_Joshua::InitLocals() // FUNCTION: SHH 0x10920da0 // FUNCTION: SHH360 0x82ca98d8
 {
 	parent::InitLocals();
 	sIdle = sq_idx_Josh_Idle;
@@ -186,7 +186,7 @@ void char_script_Joshua::InitLocals() // FUNCTION: SHH 0x10920da0 // STUB: SHH36
 	Run_Anim_Speed_Max = 1.0f;
 }
 
-// FUNCTION: SHH 0x10920e90 ??_Gchar_script_Joshua@@UAEPAXI@Z // STUB: SHH360 0x82ca9a30
+// FUNCTION: SHH 0x10920e90 ??_Gchar_script_Joshua@@UAEPAXI@Z // FUNCTION: SHH360 0x82ca9a30
 
 void char_script_Joshua::ExecuteFirstScriptTick(float elapsed) // FUNCTION: SHH 0x1091fa00 // FUNCTION: SHH360 0x82ca8be0
 {

@@ -4,7 +4,7 @@
 static scripting::TScriptCharacterDefImpl<char_script_Judge> tmp_cs_Judge_("Judge"); // FUNCTION: SHH360 0x82cafad8
 #include "AutoGenCharSeq.h"
 bool char_script_Judge::m_unDeadStripped;
-// FUNCTION: SHH 0x10928710 ?Construct@?$TScriptCharacterDefImpl@Uchar_script_Judge@@@scripting@@UAEPAUTScriptCharacter@2@XZ // STUB: SHH360 0x82cafd78
+// FUNCTION: SHH 0x10928710 ?Construct@?$TScriptCharacterDefImpl@Uchar_script_Judge@@@scripting@@UAEPAUTScriptCharacter@2@XZ // FUNCTION: SHH360 0x82cafd78
 
 SCRIPT_CHARACTER_CLASS_INFO(char_script_Judge) // FUNCTION: SHH 0x10927e70 // FUNCTION: SHH 0x10927ef0 // FUNCTION: SHH360 0x82cafb18 // FUNCTION: SHH360 0x82cafee0
 
@@ -50,7 +50,7 @@ void char_script_Judge::AddStates() // FUNCTION: SHH 0x10928050 // FUNCTION: SHH
 void char_script_Judge::PreCache() // FUNCTION: SHH 0x10928070 // FUNCTION: SHH360 0x82caf820
 { parent::PreCache(); SCRIPT_CHARACTER_CONTEXT(char_script_Judge); }
 // InitScript
-void char_script_Judge::InitScript() // FUNCTION: SHH 0x10928090 // STUB: SHH360 0x82caf828
+void char_script_Judge::InitScript() // FUNCTION: SHH 0x10928090 // FUNCTION: SHH360 0x82caf828
 {
 	parent::InitScript();
 	SCRIPT_CHARACTER_CONTEXT(char_script_Judge);
@@ -153,7 +153,7 @@ void char_script_Judge::HandleWoundDamageType(bool& bHandled, EAICharClass& atta
 
 
 // TickStateManager
-void char_script_Judge::TickStateManager(float elapsed) // FUNCTION: SHH 0x10928440 // STUB: SHH360 0x82cafa00
+void char_script_Judge::TickStateManager(float elapsed) // FUNCTION: SHH 0x10928440 // FUNCTION: SHH360 0x82cafa00
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Judge);
 
@@ -227,4 +227,4 @@ void char_script_Judge::ExecuteConditionalScripts(float elapsed) // FUNCTION: SH
 
 
 // Deleting destructor frame differs around the inlined base destructors.
-// FUNCTION: SHH 0x10928990 ??_Gchar_script_Judge@@UAEPAXI@Z // STUB: SHH360 0x82cafdf0
+// FUNCTION: SHH 0x10928990 ??_Gchar_script_Judge@@UAEPAXI@Z // FUNCTION: SHH360 0x82cafdf0

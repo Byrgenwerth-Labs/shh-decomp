@@ -68,7 +68,7 @@ SCRIPT_SEQUENCE_EVENTS(seq_Gurney_Struggle_Idle) // FUNCTION: SHH 0x10bc9550 // 
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_Gurney_Struggle_Idle, char_script_Alex, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10bc9820 // FUNCTION: SHH360 0x82e8a770
-SCRIPT_SEQUENCE_TICK(seq_Gurney_Struggle_Idle, char_script_Alex) // FUNCTION: SHH 0x10bc9840 // STUB: SHH360 0x82e8a778
+SCRIPT_SEQUENCE_TICK(seq_Gurney_Struggle_Idle, char_script_Alex) // FUNCTION: SHH 0x10bc9840 // FUNCTION: SHH360 0x82e8a778
 	c.tTimeInIMSTimer++;
 	if (c.bGurneyIdleStartedOnce || c.tTimeInIMSTimer.time > 11.0)
 	{
@@ -146,7 +146,7 @@ SCRIPT_SEQUENCE_EVENTS(seq_Gurney_Struggle_Success) // FUNCTION: SHH 0x10bc9de0 
 
 	SCRIPT_SEQUENCE_EVENT(seq_Gurney_Struggle_Success, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::Exit),
 
-		c.FV.PlayerInputBlocked = false;) // FUNCTION: SHH 0x10bca090 // STUB: SHH360 0x82e8a910
+		c.FV.PlayerInputBlocked = false;) // FUNCTION: SHH 0x10bca090 // FUNCTION: SHH360 0x82e8a910
 	SCRIPT_SEQUENCE_EVENT(seq_Gurney_Struggle_Success, char_script_Alex, TFrameRangeCondition condition(0, 445, -1), ) // FUNCTION: SHH 0x10bca0b0 // FUNCTION: SHH360 0x82e8a920
 SCRIPT_SEQUENCE_TICK(seq_Gurney_Struggle_Success, char_script_Alex) // FUNCTION: SHH 0x10bca0d0 // FUNCTION: SHH360 0x82e8a928
 
@@ -201,7 +201,7 @@ SCRIPT_SEQUENCE_EVENTS(seq_IMS_Alex_Chair_Idle_GA) // FUNCTION: SHH 0x10bca1b0 /
 		c.Target_SetTarget(0x293c);
 		c.stalkTarget = 0x293c;
 		c.Target_Trans("IMS_Alex_Chair_Idle_GR", 0, c.Sequence_GetTick(0), false, c.stalkTarget, 0.0f, false, 0);
-		c.Grapple_Grab(false, false, false);) // FUNCTION: SHH 0x10bca290 // STUB: SHH360 0x82e8a938
+		c.Grapple_Grab(false, false, false);) // FUNCTION: SHH 0x10bca290 // FUNCTION: SHH360 0x82e8a938
 #endif
 
 
@@ -213,7 +213,7 @@ SCRIPT_SEQUENCE_EVENTS(seq_IMS_Alex_Chair_Idle_GA) // FUNCTION: SHH 0x10bca1b0 /
 #ifdef _XBOX
 	SCRIPT_SEQUENCE_EVENT(seq_IMS_Alex_Chair_Idle_GA, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::Exit), s_bChairEnter = true; s_bChairPrompt = true;
 		if (c.SoundIsPlaying(c.sfxTortureChairDrilling))
-			c.SoundStop(c.sfxTortureChairDrilling);) // STUB: SHH360 0x82e8aaa8
+			c.SoundStop(c.sfxTortureChairDrilling);) // FUNCTION: SHH360 0x82e8aaa8
 #else
 	SCRIPT_SEQUENCE_EVENT(seq_IMS_Alex_Chair_Idle_GA, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::Exit), s_bChairEnter = true; s_bChairPrompt = true;) // FUNCTION: SHH 0x10bca480
 #endif
@@ -225,7 +225,7 @@ SCRIPT_SEQUENCE_EVENTS(seq_IMS_Alex_Chair_Idle_GA) // FUNCTION: SHH 0x10bca1b0 /
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_IMS_Alex_Chair_Idle_GA, char_script_Alex, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10bca4b0 // FUNCTION: SHH360 0x82e8ab08
-SCRIPT_SEQUENCE_TICK(seq_IMS_Alex_Chair_Idle_GA, char_script_Alex) // FUNCTION: SHH 0x10bca4d0 // STUB: SHH360 0x82e8ab10
+SCRIPT_SEQUENCE_TICK(seq_IMS_Alex_Chair_Idle_GA, char_script_Alex) // FUNCTION: SHH 0x10bca4d0 // FUNCTION: SHH360 0x82e8ab10
 #ifdef _XBOX
 	if (!c.SoundIsPlaying(c.sfxTortureChairDrilling))
 		c.SoundPlay(c.sfxTortureChairDrilling, 1.0f);
@@ -284,7 +284,7 @@ SCRIPT_SEQUENCE_INIT(seq_IMS_Alex_Chair_Struggle_Straps_GA) // FUNCTION: SHH 0x1
 
 SCRIPT_SEQUENCE_EVENTS(seq_IMS_Alex_Chair_Struggle_Straps_GA) // FUNCTION: SHH 0x10bca750 // FUNCTION: SHH360 0x82e8c570
 	SCRIPT_SEQUENCE_EVENT(seq_IMS_Alex_Chair_Struggle_Straps_GA, char_script_Alex, TDummyCondition condition, ) // FUNCTION: SHH 0x10bca8d0 // FUNCTION: SHH360 0x82e8acc0
-	SCRIPT_SEQUENCE_EVENT(seq_IMS_Alex_Chair_Struggle_Straps_GA, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::Enter), c.AnimCam_StandardPlay(c.IMS_TortureChairS1_Struggle_Cam, 0.0f, 0.0f, false, ITP_NONE, true); c.Target_Trans("IMS_Alex_Chair_Struggle_Straps_GR", 0, 0, false, 0, 0.0f, false, 0);) // FUNCTION: SHH 0x10bca8f0 // STUB: SHH360 0x82e8acc8
+	SCRIPT_SEQUENCE_EVENT(seq_IMS_Alex_Chair_Struggle_Straps_GA, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::Enter), c.AnimCam_StandardPlay(c.IMS_TortureChairS1_Struggle_Cam, 0.0f, 0.0f, false, ITP_NONE, true); c.Target_Trans("IMS_Alex_Chair_Struggle_Straps_GR", 0, 0, false, 0, 0.0f, false, 0);) // FUNCTION: SHH 0x10bca8f0 // FUNCTION: SHH360 0x82e8acc8
 
 
 
@@ -295,7 +295,7 @@ SCRIPT_SEQUENCE_EVENTS(seq_IMS_Alex_Chair_Struggle_Straps_GA) // FUNCTION: SHH 0
 		c.Hud_UntriggerStrugglePrompt();
 		c.Grapple_Release();
 		c.Hud_DeactivateHealthBar();
-		c.IMS_SwitchState("AlexBreaksStraps", "attachmentPoint1", false);) // STUB: SHH360 0x82e8ad50
+		c.IMS_SwitchState("AlexBreaksStraps", "attachmentPoint1", false);) // FUNCTION: SHH360 0x82e8ad50
 #else
 	SCRIPT_SEQUENCE_EVENT(seq_IMS_Alex_Chair_Struggle_Straps_GA, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::AnimEnd),
 		c.FX_SendEvent(c.fxLegBlood, PEM_UNTRIGGER);
@@ -308,7 +308,7 @@ SCRIPT_SEQUENCE_EVENTS(seq_IMS_Alex_Chair_Struggle_Straps_GA) // FUNCTION: SHH 0
 #ifdef _XBOX
 	SCRIPT_SEQUENCE_EVENT(seq_IMS_Alex_Chair_Struggle_Straps_GA, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::Exit),
 		if (c.SoundIsPlaying(c.sfxTortureChairStanding))
-			c.SoundStop(c.sfxTortureChairStanding);) // STUB: SHH360 0x82e8adc0
+			c.SoundStop(c.sfxTortureChairStanding);) // FUNCTION: SHH360 0x82e8adc0
 #else
 	SCRIPT_SEQUENCE_EVENT(seq_IMS_Alex_Chair_Struggle_Straps_GA, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::Exit), ) // FUNCTION: SHH 0x10bca9c0
 #endif
@@ -319,10 +319,10 @@ SCRIPT_SEQUENCE_EVENTS(seq_IMS_Alex_Chair_Struggle_Straps_GA) // FUNCTION: SHH 0
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_IMS_Alex_Chair_Struggle_Straps_GA, char_script_Alex, TFrameRangeCondition condition(0, 264, -1), ) // FUNCTION: SHH 0x10bca9e0 // FUNCTION: SHH360 0x82e8ae10
-	SCRIPT_SEQUENCE_EVENT(seq_IMS_Alex_Chair_Struggle_Straps_GA, char_script_Alex, TFrameRangeCondition condition(265, 265, 0), c.FX_SendEvent(c.fxLegBlood, PEM_UNTRIGGER);) // FUNCTION: SHH 0x10bcaa00 // STUB: SHH360 0x82e8ae18
+	SCRIPT_SEQUENCE_EVENT(seq_IMS_Alex_Chair_Struggle_Straps_GA, char_script_Alex, TFrameRangeCondition condition(265, 265, 0), c.FX_SendEvent(c.fxLegBlood, PEM_UNTRIGGER);) // FUNCTION: SHH 0x10bcaa00 // FUNCTION: SHH360 0x82e8ae18
 
 	SCRIPT_SEQUENCE_EVENT(seq_IMS_Alex_Chair_Struggle_Straps_GA, char_script_Alex, TFrameRangeCondition condition(266, -1, -1), ) // FUNCTION: SHH 0x10bcaa30 // FUNCTION: SHH360 0x82e8ae28
-SCRIPT_SEQUENCE_TICK(seq_IMS_Alex_Chair_Struggle_Straps_GA, char_script_Alex) // FUNCTION: SHH 0x10bcaa50 // STUB: SHH360 0x82e8ae30
+SCRIPT_SEQUENCE_TICK(seq_IMS_Alex_Chair_Struggle_Straps_GA, char_script_Alex) // FUNCTION: SHH 0x10bcaa50 // FUNCTION: SHH360 0x82e8ae30
 #ifdef _XBOX
 	if (!c.SoundIsPlaying(c.sfxTortureChairStanding))
 		c.SoundPlay(c.sfxTortureChairStanding, 1.0f);
@@ -378,7 +378,7 @@ SCRIPT_SEQUENCE_INIT(seq_IMS_Alex_Chair_Straps_Reverse_GA) // FUNCTION: SHH 0x10
 	m_speed = 1.5f;
 SCRIPT_SEQUENCE_EVENTS(seq_IMS_Alex_Chair_Straps_Reverse_GA) // FUNCTION: SHH 0x10bcacb0 // FUNCTION: SHH360 0x82e8c720
 	SCRIPT_SEQUENCE_EVENT(seq_IMS_Alex_Chair_Straps_Reverse_GA, char_script_Alex, TDummyCondition condition, ) // FUNCTION: SHH 0x10bcad90 // FUNCTION: SHH360 0x82e8b008
-	SCRIPT_SEQUENCE_EVENT(seq_IMS_Alex_Chair_Straps_Reverse_GA, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::Enter), c.AnimCam_StandardPlay(c.IMS_TortureChairS1_Struggle_Cam, 0.0f, 0.0f, false, ITP_NONE, true); c.IMS_MeshAnimation("IMS_TortureChairS1_Struggle_Chair", true, c.Sequence_GetTick(0), -1, -1, 1.0f, 0.0f, true, false); c.Target_Trans("IMS_Alex_Chair_Straps_Reverse_GR", 0, c.Sequence_GetTick(0), false, 0, 0.0f, false, 0);) // FUNCTION: SHH 0x10bcadb0 // STUB: SHH360 0x82e8b010
+	SCRIPT_SEQUENCE_EVENT(seq_IMS_Alex_Chair_Straps_Reverse_GA, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::Enter), c.AnimCam_StandardPlay(c.IMS_TortureChairS1_Struggle_Cam, 0.0f, 0.0f, false, ITP_NONE, true); c.IMS_MeshAnimation("IMS_TortureChairS1_Struggle_Chair", true, c.Sequence_GetTick(0), -1, -1, 1.0f, 0.0f, true, false); c.Target_Trans("IMS_Alex_Chair_Straps_Reverse_GR", 0, c.Sequence_GetTick(0), false, 0, 0.0f, false, 0);) // FUNCTION: SHH 0x10bcadb0 // FUNCTION: SHH360 0x82e8b010
 
 
 
@@ -390,7 +390,7 @@ SCRIPT_SEQUENCE_EVENTS(seq_IMS_Alex_Chair_Straps_Reverse_GA) // FUNCTION: SHH 0x
 #ifdef _XBOX
 	SCRIPT_SEQUENCE_EVENT(seq_IMS_Alex_Chair_Straps_Reverse_GA, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::Exit),
 		if (c.SoundIsPlaying(c.sfxTortureChairStanding))
-			c.SoundStop(c.sfxTortureChairStanding);) // STUB: SHH360 0x82e8b120
+			c.SoundStop(c.sfxTortureChairStanding);) // FUNCTION: SHH360 0x82e8b120
 #else
 	SCRIPT_SEQUENCE_EVENT(seq_IMS_Alex_Chair_Straps_Reverse_GA, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::Exit), ) // FUNCTION: SHH 0x10bcae70
 #endif
@@ -400,7 +400,7 @@ SCRIPT_SEQUENCE_EVENTS(seq_IMS_Alex_Chair_Straps_Reverse_GA) // FUNCTION: SHH 0x
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_IMS_Alex_Chair_Straps_Reverse_GA, char_script_Alex, TFrameRangeCondition condition(-1, 0, -1), ) // FUNCTION: SHH 0x10bcae90 // FUNCTION: SHH360 0x82e8b170
-SCRIPT_SEQUENCE_TICK(seq_IMS_Alex_Chair_Straps_Reverse_GA, char_script_Alex) // FUNCTION: SHH 0x10bcaeb0 // STUB: SHH360 0x82e8b178
+SCRIPT_SEQUENCE_TICK(seq_IMS_Alex_Chair_Straps_Reverse_GA, char_script_Alex) // FUNCTION: SHH 0x10bcaeb0 // FUNCTION: SHH360 0x82e8b178
 #ifdef _XBOX
 	if (!c.SoundIsPlaying(c.sfxTortureChairStanding))
 		c.SoundPlay(c.sfxTortureChairStanding, 1.0f);
@@ -468,7 +468,7 @@ SCRIPT_SEQUENCE_EVENTS(seq_IMS_Alex_Losing_GA) // FUNCTION: SHH 0x10bcb030 // FU
 		c.Grapple_Grab(false, false, false);
 		c.Target_Trans("IMS_Alex_Losing_GR", 0, c.Sequence_GetTick(0), false, 0, 0.0f, false, 0);
 		c.IMS_MeshAnimation("IMS_TortureChairS2_Loose_Chair", false, c.Sequence_GetTick(0), -1, -1, 1.0f, 0.0f, true, false);
-		c.Hud_TriggerStrugglePrompt(4);) // FUNCTION: SHH 0x10bcb130 // STUB: SHH360 0x82e8b298
+		c.Hud_TriggerStrugglePrompt(4);) // FUNCTION: SHH 0x10bcb130 // FUNCTION: SHH360 0x82e8b298
 #endif
 
 	SCRIPT_SEQUENCE_EVENT(seq_IMS_Alex_Losing_GA, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::Exit), c.Hud_UntriggerStrugglePrompt(); c.iButtonPressCounter = 0;) // FUNCTION: SHH 0x10bcb220 // FUNCTION: SHH360 0x82e8b3b0
@@ -479,7 +479,7 @@ SCRIPT_SEQUENCE_EVENTS(seq_IMS_Alex_Losing_GA) // FUNCTION: SHH 0x10bcb030 // FU
 
 	SCRIPT_SEQUENCE_EVENT(seq_IMS_Alex_Losing_GA, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), ) // FUNCTION: SHH 0x10bcb250 // FUNCTION: SHH360 0x82e8b3e0
 	SCRIPT_SEQUENCE_EVENT(seq_IMS_Alex_Losing_GA, char_script_Alex, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10bcb270 // FUNCTION: SHH360 0x82e8b3e8
-SCRIPT_SEQUENCE_TICK(seq_IMS_Alex_Losing_GA, char_script_Alex) // FUNCTION: SHH 0x10bcb290 // STUB: SHH360 0x82e8b3f0
+SCRIPT_SEQUENCE_TICK(seq_IMS_Alex_Losing_GA, char_script_Alex) // FUNCTION: SHH 0x10bcb290 // FUNCTION: SHH360 0x82e8b3f0
 #ifdef _XBOX
 	if (!c.SoundIsPlaying(c.sfxTortureChairStanding))
 		c.SoundPlay(c.sfxTortureChairStanding, 1.0f);
@@ -570,7 +570,7 @@ SCRIPT_SEQUENCE_INIT(seq_IMS_Alex_Losing_Reverse_GA) // FUNCTION: SHH 0x10bcb510
 
 SCRIPT_SEQUENCE_EVENTS(seq_IMS_Alex_Losing_Reverse_GA) // FUNCTION: SHH 0x10bcb560 // FUNCTION: SHH360 0x82e8c978
 	SCRIPT_SEQUENCE_EVENT(seq_IMS_Alex_Losing_Reverse_GA, char_script_Alex, TDummyCondition condition, ) // FUNCTION: SHH 0x10bcb640 // FUNCTION: SHH360 0x82e8b638
-	SCRIPT_SEQUENCE_EVENT(seq_IMS_Alex_Losing_Reverse_GA, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::Enter), c.AnimCam_StandardPlay(c.IMS_TortureChairS2_Loose_Cam, 0.0f, 0.0f, false, ITP_NONE, true); c.Target_Trans("IMS_Alex_Losing_Reverse_GR", 0, c.Sequence_GetTick(0), false, 0, 0.0f, false, 0); c.IMS_MeshAnimation("IMS_TortureChairS2_Loose_Chair", true, c.Sequence_GetTick(0), -1, -1, 1.0f, 0.0f, true, false); c.Hud_TriggerStrugglePrompt(4);) // FUNCTION: SHH 0x10bcb660 // STUB: SHH360 0x82e8b640
+	SCRIPT_SEQUENCE_EVENT(seq_IMS_Alex_Losing_Reverse_GA, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::Enter), c.AnimCam_StandardPlay(c.IMS_TortureChairS2_Loose_Cam, 0.0f, 0.0f, false, ITP_NONE, true); c.Target_Trans("IMS_Alex_Losing_Reverse_GR", 0, c.Sequence_GetTick(0), false, 0, 0.0f, false, 0); c.IMS_MeshAnimation("IMS_TortureChairS2_Loose_Chair", true, c.Sequence_GetTick(0), -1, -1, 1.0f, 0.0f, true, false); c.Hud_TriggerStrugglePrompt(4);) // FUNCTION: SHH 0x10bcb660 // FUNCTION: SHH360 0x82e8b640
 
 
 
@@ -585,7 +585,7 @@ SCRIPT_SEQUENCE_EVENTS(seq_IMS_Alex_Losing_Reverse_GA) // FUNCTION: SHH 0x10bcb5
 
 	SCRIPT_SEQUENCE_EVENT(seq_IMS_Alex_Losing_Reverse_GA, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), ) // FUNCTION: SHH 0x10bcb720 // FUNCTION: SHH360 0x82e8b740
 	SCRIPT_SEQUENCE_EVENT(seq_IMS_Alex_Losing_Reverse_GA, char_script_Alex, TFrameRangeCondition condition(-1, 0, -1), ) // FUNCTION: SHH 0x10bcb740 // FUNCTION: SHH360 0x82e8b748
-SCRIPT_SEQUENCE_TICK(seq_IMS_Alex_Losing_Reverse_GA, char_script_Alex) // FUNCTION: SHH 0x10bcb760 // STUB: SHH360 0x82e8b750
+SCRIPT_SEQUENCE_TICK(seq_IMS_Alex_Losing_Reverse_GA, char_script_Alex) // FUNCTION: SHH 0x10bcb760 // FUNCTION: SHH360 0x82e8b750
 #ifdef _XBOX
 	if (!c.SoundIsPlaying(c.sfxTortureChairStanding))
 		c.SoundPlay(c.sfxTortureChairStanding, 1.0f);
@@ -646,7 +646,7 @@ SCRIPT_SEQUENCE_INIT(seq_IMS_Alex_Winning_GA) // FUNCTION: SHH 0x10bcb940 // FUN
 
 SCRIPT_SEQUENCE_EVENTS(seq_IMS_Alex_Winning_GA) // FUNCTION: SHH 0x10bcb990 // FUNCTION: SHH360 0x82e8caa8
 	SCRIPT_SEQUENCE_EVENT(seq_IMS_Alex_Winning_GA, char_script_Alex, TDummyCondition condition, ) // FUNCTION: SHH 0x10bcbbb0 // FUNCTION: SHH360 0x82e8b918
-	SCRIPT_SEQUENCE_EVENT(seq_IMS_Alex_Winning_GA, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::Enter), c.AnimCam_StandardPlay(c.IMS_TortureChairS2_Win_Cam, 0.0f, 0.0f, false, ITP_NONE, true); c.Target_Trans("IMS_Alex_Winning_GR", 0, c.Sequence_GetTick(0), false, 0, 0.0f, false, 0); c.IMS_MeshAnimation("IMS_TortureChairS2_Win_Chair", false, c.Sequence_GetTick(0), -1, -1, 1.0f, 0.0f, true, false); c.Hud_TriggerStrugglePrompt(4);) // FUNCTION: SHH 0x10bcbbd0 // STUB: SHH360 0x82e8b920
+	SCRIPT_SEQUENCE_EVENT(seq_IMS_Alex_Winning_GA, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::Enter), c.AnimCam_StandardPlay(c.IMS_TortureChairS2_Win_Cam, 0.0f, 0.0f, false, ITP_NONE, true); c.Target_Trans("IMS_Alex_Winning_GR", 0, c.Sequence_GetTick(0), false, 0, 0.0f, false, 0); c.IMS_MeshAnimation("IMS_TortureChairS2_Win_Chair", false, c.Sequence_GetTick(0), -1, -1, 1.0f, 0.0f, true, false); c.Hud_TriggerStrugglePrompt(4);) // FUNCTION: SHH 0x10bcbbd0 // FUNCTION: SHH360 0x82e8b920
 
 
 
@@ -661,7 +661,7 @@ SCRIPT_SEQUENCE_EVENTS(seq_IMS_Alex_Winning_GA) // FUNCTION: SHH 0x10bcb990 // F
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_IMS_Alex_Winning_GA, char_script_Alex, TFrameRangeCondition condition(0, 49, -1), ) // FUNCTION: SHH 0x10bcbcc0 // FUNCTION: SHH360 0x82e8ba40
-	SCRIPT_SEQUENCE_EVENT(seq_IMS_Alex_Winning_GA, char_script_Alex, TFrameRangeCondition condition(50, 50, 0), if (c.bFirstTimeWinning) { c.iForcedPushBack = 50; }) // FUNCTION: SHH 0x10bcbce0 // STUB: SHH360 0x82e8ba48
+	SCRIPT_SEQUENCE_EVENT(seq_IMS_Alex_Winning_GA, char_script_Alex, TFrameRangeCondition condition(50, 50, 0), if (c.bFirstTimeWinning) { c.iForcedPushBack = 50; }) // FUNCTION: SHH 0x10bcbce0 // FUNCTION: SHH360 0x82e8ba48
 
 
 
@@ -671,7 +671,7 @@ SCRIPT_SEQUENCE_EVENTS(seq_IMS_Alex_Winning_GA) // FUNCTION: SHH 0x10bcb990 // F
 	SCRIPT_SEQUENCE_EVENT(seq_IMS_Alex_Winning_GA, char_script_Alex, TFrameRangeCondition condition(100, 100, 0), c.Hud_UntriggerStrugglePrompt();) // FUNCTION: SHH 0x10bcbd40 // FUNCTION: SHH360 0x82e8ba68
 
 	SCRIPT_SEQUENCE_EVENT(seq_IMS_Alex_Winning_GA, char_script_Alex, TFrameRangeCondition condition(101, -1, -1), ) // FUNCTION: SHH 0x10bcbd60 // FUNCTION: SHH360 0x82e8ba70
-SCRIPT_SEQUENCE_TICK(seq_IMS_Alex_Winning_GA, char_script_Alex) // FUNCTION: SHH 0x10bcbd80 // STUB: SHH360 0x82e8ba78
+SCRIPT_SEQUENCE_TICK(seq_IMS_Alex_Winning_GA, char_script_Alex) // FUNCTION: SHH 0x10bcbd80 // FUNCTION: SHH360 0x82e8ba78
 #ifdef _XBOX
 	if (!c.SoundIsPlaying(c.sfxTortureChairStanding))
 		c.SoundPlay(c.sfxTortureChairStanding, 1.0f);
@@ -748,7 +748,7 @@ SCRIPT_SEQUENCE_INIT(seq_IMS_Alex_Winning_Reverse_GA) // FUNCTION: SHH 0x10bcbfb
 
 SCRIPT_SEQUENCE_EVENTS(seq_IMS_Alex_Winning_Reverse_GA) // FUNCTION: SHH 0x10bcc000 // FUNCTION: SHH360 0x82e8cce8
 	SCRIPT_SEQUENCE_EVENT(seq_IMS_Alex_Winning_Reverse_GA, char_script_Alex, TDummyCondition condition, ) // FUNCTION: SHH 0x10bcc0c0 // FUNCTION: SHH360 0x82e8bc88
-	SCRIPT_SEQUENCE_EVENT(seq_IMS_Alex_Winning_Reverse_GA, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::Enter), c.AnimCam_StandardPlay(c.IMS_TortureChairS2_Win_Cam, 0.0f, 0.0f, false, ITP_NONE, true); c.Target_Trans("IMS_Alex_Winning_Reverse_GR", 0, c.Sequence_GetTick(0), false, 0, 0.0f, false, 0); c.IMS_MeshAnimation("IMS_TortureChairS2_Win_Chair", true, c.Sequence_GetTick(0), -1, -1, 1.0f, 0.0f, true, false); c.Hud_TriggerStrugglePrompt(4);) // FUNCTION: SHH 0x10bcc0e0 // STUB: SHH360 0x82e8bc90
+	SCRIPT_SEQUENCE_EVENT(seq_IMS_Alex_Winning_Reverse_GA, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::Enter), c.AnimCam_StandardPlay(c.IMS_TortureChairS2_Win_Cam, 0.0f, 0.0f, false, ITP_NONE, true); c.Target_Trans("IMS_Alex_Winning_Reverse_GR", 0, c.Sequence_GetTick(0), false, 0, 0.0f, false, 0); c.IMS_MeshAnimation("IMS_TortureChairS2_Win_Chair", true, c.Sequence_GetTick(0), -1, -1, 1.0f, 0.0f, true, false); c.Hud_TriggerStrugglePrompt(4);) // FUNCTION: SHH 0x10bcc0e0 // FUNCTION: SHH360 0x82e8bc90
 
 
 
@@ -759,7 +759,7 @@ SCRIPT_SEQUENCE_EVENTS(seq_IMS_Alex_Winning_Reverse_GA) // FUNCTION: SHH 0x10bcc
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_IMS_Alex_Winning_Reverse_GA, char_script_Alex, TFrameRangeCondition condition(-1, 0, -1), ) // FUNCTION: SHH 0x10bcc1a0 // FUNCTION: SHH360 0x82e8bd90
-SCRIPT_SEQUENCE_TICK(seq_IMS_Alex_Winning_Reverse_GA, char_script_Alex) // FUNCTION: SHH 0x10bcc1c0 // STUB: SHH360 0x82e8bd98
+SCRIPT_SEQUENCE_TICK(seq_IMS_Alex_Winning_Reverse_GA, char_script_Alex) // FUNCTION: SHH 0x10bcc1c0 // FUNCTION: SHH360 0x82e8bd98
 #ifdef _XBOX
 	if (!c.SoundIsPlaying(c.sfxTortureChairStanding))
 		c.SoundPlay(c.sfxTortureChairStanding, 1.0f);

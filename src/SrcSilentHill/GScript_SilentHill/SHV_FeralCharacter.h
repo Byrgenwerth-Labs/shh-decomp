@@ -13,7 +13,7 @@ struct char_script_Feral : public char_script_Nightmare
 {
 	SCRIPT_RTTI_DECLARE(char_script_Feral, char_script_Nightmare) // FUNCTION: SHH 0x10963090 // FUNCTION: SHH 0x109630c0 // FUNCTION: SHH 0x10963140 // FUNCTION: SHH 0x10963170 // FUNCTION: SHH360 0x82cd8410 // FUNCTION: SHH360 0x82cd8448 // FUNCTION: SHH360 0x82cd84d8 // FUNCTION: SHH360 0x82cd8250 // FUNCTION: SHH360 0x82cd8240 // FUNCTION: SHH360 0x82cd83d8
 	typedef char_script_Nightmare parent;
-	char_script_Feral(scripting::TScriptCharacterDef* scriptDef) : parent(scriptDef) {} // FUNCTION: SHH 0x10962fc0 // STUB: SHH360 0x82cd81e0
+	char_script_Feral(scripting::TScriptCharacterDef* scriptDef) : parent(scriptDef) {} // FUNCTION: SHH 0x10962fc0 // FUNCTION: SHH360 0x82cd81e0
 	virtual const char* GetScriptName() const { return "Feral"; } // FUNCTION: SHH 0x10963190 // FUNCTION: SHH360 0x82cd8260
 	virtual void GetHierarchyNames(TArray<char const *>& names) // FUNCTION: SHH 0x109631b0 // FUNCTION: SHH360 0x82cd9f38
 	{
@@ -71,7 +71,7 @@ names.Add("Feral"); names.Add("Nightmare"); names.Add("BaseCharacter"); names.Ad
 	GSound* sfxFeralSprint;
 	GSound* sfxFeralRun;
 	GSound* sfxFeralWalk;
-	virtual void InitLocals() // FUNCTION: SHH 0x10963230 // STUB: SHH360 0x82cd8510
+	virtual void InitLocals() // FUNCTION: SHH 0x10963230 // FUNCTION: SHH360 0x82cd8510
 	{
 		parent::InitLocals();
 		combatBound = -1;

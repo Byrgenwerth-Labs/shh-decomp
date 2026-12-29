@@ -5,7 +5,7 @@
 #include "SHV_AxeHeadState_Stalk.h"
 #include "SHV_NightmareState_Death.h"
 #include "../../Slayer/Standard/StdDynArray.hpp"
-// FUNCTION: SHH 0x10992e80 ?Construct@?$TScriptCharacterDefImpl@Uchar_script_AxeHead@@@scripting@@UAEPAUTScriptCharacter@2@XZ // STUB: SHH360 0x82cfd080
+// FUNCTION: SHH 0x10992e80 ?Construct@?$TScriptCharacterDefImpl@Uchar_script_AxeHead@@@scripting@@UAEPAUTScriptCharacter@2@XZ // FUNCTION: SHH360 0x82cfd080
 static scripting::TScriptCharacterDefImpl<char_script_AxeHead> tmp_cs_AxeHead_("AxeHead"); bool char_script_AxeHead::m_unDeadStripped; SCRIPT_CHARACTER_CLASS_INFO(char_script_AxeHead) // FUNCTION: SHH 0x1098fa40 // FUNCTION: SHH 0x1098fac0 // FUNCTION: SHH360 0x82cfd460 // FUNCTION: SHH360 0x82cfea40 // FUNCTION: SHH360 0x82cfcf78
 	m_classInfo->m_attackTable.Add("a_Axehead");
 	m_classInfo->m_reactionTable.Add("r_Axehead");
@@ -46,7 +46,7 @@ void char_script_AxeHead::AddStates() // FUNCTION: SHH 0x1098fc50 // FUNCTION: S
 	TScriptState_axehead_stalk<char_script_AxeHead>* new_state_axehead_stalk = new TScriptState_axehead_stalk<char_script_AxeHead>(this); AddState(new_state_axehead_stalk); // FUNCTION: SHH360 0x82cfdbf8 // FUNCTION: SHH360 0x82cfde78
 	TScriptState_nightmare_death<char_script_AxeHead>* new_state_nightmare_death = new TScriptState_nightmare_death<char_script_AxeHead>(this); AddState(new_state_nightmare_death); // FUNCTION: SHH360 0x82cfde88 // FUNCTION: SHH360 0x82cfdf60
 }
-void char_script_AxeHead::InitCollision() // FUNCTION: SHH 0x1098ff50 // STUB: SHH360 0x82cfc4c8
+void char_script_AxeHead::InitCollision() // FUNCTION: SHH 0x1098ff50 // FUNCTION: SHH360 0x82cfc4c8
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_AxeHead);
 	m_capsule_Dbind_hips = DefineCollisionCapsule("Dbind_hips", 0x8000);
@@ -160,7 +160,7 @@ bool char_script_AxeHead::IsMoveConditionMet(unsigned int moveCondition, float d
 
 	return pass;
 }
-void char_script_AxeHead::ExecuteCommonMoves(float elapsed) // FUNCTION: SHH 0x10990530 // STUB: SHH360 0x82cfc788
+void char_script_AxeHead::ExecuteCommonMoves(float elapsed) // FUNCTION: SHH 0x10990530 // FUNCTION: SHH360 0x82cfc788
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_AxeHead);
 	parent::ExecuteCommonMoves(elapsed);
@@ -222,7 +222,7 @@ bool char_script_AxeHead::CheckActionPreconditions(EAIActionType action, TAIBrai
 	switch (action) { default: return parent::CheckActionPreconditions(action, Brain); }
 
 }
-void char_script_AxeHead::HandleAction(EAIActionType action, EAIScriptEvent event, float timeInAction, float elapsedFrame, TAIBrain& Brain, bool interrupted) // FUNCTION: SHH 0x10990a50 // STUB: SHH360 0x82cfd4d0
+void char_script_AxeHead::HandleAction(EAIActionType action, EAIScriptEvent event, float timeInAction, float elapsedFrame, TAIBrain& Brain, bool interrupted) // FUNCTION: SHH 0x10990a50 // FUNCTION: SHH360 0x82cfd4d0
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_AxeHead);
 	switch (action)
@@ -334,7 +334,7 @@ void char_script_AxeHead::HandleWoundDamageType(bool& bHandled, EAICharClass& at
 
 
 
-void char_script_AxeHead::TickStateManager(float elapsed) // FUNCTION: SHH 0x10990fc0 // STUB: SHH360 0x82cfcc38
+void char_script_AxeHead::TickStateManager(float elapsed) // FUNCTION: SHH 0x10990fc0 // FUNCTION: SHH360 0x82cfcc38
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_AxeHead);
 
@@ -351,7 +351,7 @@ void char_script_AxeHead::TickStateManager(float elapsed) // FUNCTION: SHH 0x109
 
 
 
-void char_script_AxeHead::UpdateVariables(float elapsed) // FUNCTION: SHH 0x10991040 // STUB: SHH360 0x82cfccc8
+void char_script_AxeHead::UpdateVariables(float elapsed) // FUNCTION: SHH 0x10991040 // FUNCTION: SHH360 0x82cfccc8
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_AxeHead);
 	parent::UpdateVariables(elapsed);
@@ -384,7 +384,7 @@ void char_script_AxeHead::ExecuteFirstScriptTick(float elapsed) // FUNCTION: SHH
 
 
 
-void char_script_AxeHead::ExecuteConditionalScripts(float elapsed) // FUNCTION: SHH 0x10991170 // STUB: SHH360 0x82cfcd98
+void char_script_AxeHead::ExecuteConditionalScripts(float elapsed) // FUNCTION: SHH 0x10991170 // FUNCTION: SHH360 0x82cfcd98
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_AxeHead);
 	parent::ExecuteConditionalScripts(elapsed);
@@ -474,7 +474,7 @@ void char_script_AxeHead::Bounds_Update() // FUNCTION: SHH 0x10991260 // FUNCTIO
 
 
 
-bool char_script_AxeHead::Nav_SelectWalkSequence(short& sequence) // FUNCTION: SHH 0x10991280 // STUB: SHH360 0x82cfce98
+bool char_script_AxeHead::Nav_SelectWalkSequence(short& sequence) // FUNCTION: SHH 0x10991280 // FUNCTION: SHH360 0x82cfce98
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_AxeHead);
 	if (!(c.replicatedControls.ctrlSpeed >= c.Walk_Stick_Min && c.replicatedControls.ctrlSpeed < c.Walk_Stick_Max))
@@ -507,34 +507,34 @@ bool char_script_AxeHead::Nav_SelectWalkSequence(short& sequence) // FUNCTION: S
 // FUNCTION: SHH 0x10991c70 ?GetParentTypeInfo@?$TScriptStateImpl@Uchar_script_AxeHead@@@scripting@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82cfda08
 // FUNCTION: SHH 0x10991ca0 ?GetTypeName@?$TScriptStateImpl@Uchar_script_AxeHead@@@scripting@@UAEPBDXZ // FUNCTION: SHH360 0x82cfd148
 // FUNCTION: SHH 0x10991cc0 ?Init@?$TScriptState_axehead_idle@Uchar_script_AxeHead@@@@UAEXXZ // FUNCTION: SHH360 0x82cfda70
-// FUNCTION: SHH 0x10991ce0 ?Enter@?$TScriptState_axehead_idle@Uchar_script_AxeHead@@@@UAEXXZ // STUB: SHH360 0x82cfda78
+// FUNCTION: SHH 0x10991ce0 ?Enter@?$TScriptState_axehead_idle@Uchar_script_AxeHead@@@@UAEXXZ // FUNCTION: SHH360 0x82cfda78
 // FUNCTION: SHH 0x10991d20 ?Exit@?$TScriptState_axehead_idle@Uchar_script_AxeHead@@@@UAEXXZ // FUNCTION: SHH360 0x82cfda88
-// FUNCTION: SHH 0x10991d40 ?SetAnim@?$TScriptState_axehead_idle@Uchar_script_AxeHead@@@@UAEXXZ // STUB: SHH360 0x82cfda90
+// FUNCTION: SHH 0x10991d40 ?SetAnim@?$TScriptState_axehead_idle@Uchar_script_AxeHead@@@@UAEXXZ // FUNCTION: SHH360 0x82cfda90
 // FUNCTION: SHH 0x10991d80 ?ScoreControl@?$TScriptState_axehead_idle@Uchar_script_AxeHead@@@@UAE_NXZ // FUNCTION: SHH360 0x82cfdaa8
-// FUNCTION: SHH 0x10991da0 ?ExecuteNavigation@?$TScriptState_axehead_idle@Uchar_script_AxeHead@@@@UAEXM@Z // STUB: SHH360 0x82cfe468
+// FUNCTION: SHH 0x10991da0 ?ExecuteNavigation@?$TScriptState_axehead_idle@Uchar_script_AxeHead@@@@UAEXM@Z // FUNCTION: SHH360 0x82cfe468
 // FUNCTION: SHH 0x10991e30 ?ExecuteMoves@?$TScriptState_axehead_idle@Uchar_script_AxeHead@@@@UAEXM@Z // FUNCTION: SHH360 0x82cfdab0
 // FUNCTION: SHH 0x10991e50 ?DuringCommitted@?$TScriptState_axehead_idle@Uchar_script_AxeHead@@@@UAEXM@Z // FUNCTION: SHH360 0x82cfdab8
 // FUNCTION: SHH 0x10991e70 ?Init@?$TScriptState_axehead_navigation@Uchar_script_AxeHead@@@@UAEXXZ // FUNCTION: SHH360 0x82cfdb00
-// FUNCTION: SHH 0x10991e90 ?Enter@?$TScriptState_axehead_navigation@Uchar_script_AxeHead@@@@UAEXXZ // STUB: SHH360 0x82cfdb08
-// FUNCTION: SHH 0x10991f10 ?Exit@?$TScriptState_axehead_navigation@Uchar_script_AxeHead@@@@UAEXXZ // STUB: SHH360 0x82cfdb78
+// FUNCTION: SHH 0x10991e90 ?Enter@?$TScriptState_axehead_navigation@Uchar_script_AxeHead@@@@UAEXXZ // FUNCTION: SHH360 0x82cfdb08
+// FUNCTION: SHH 0x10991f10 ?Exit@?$TScriptState_axehead_navigation@Uchar_script_AxeHead@@@@UAEXXZ // FUNCTION: SHH360 0x82cfdb78
 // FUNCTION: SHH 0x10991f80 ?SetAnim@?$TScriptState_axehead_navigation@Uchar_script_AxeHead@@@@UAEXXZ // FUNCTION: SHH360 0x82cfe508
-// FUNCTION: SHH 0x10992010 ?ScoreControl@?$TScriptState_axehead_navigation@Uchar_script_AxeHead@@@@UAE_NXZ // STUB: SHH360 0x82cfe5c8
+// FUNCTION: SHH 0x10992010 ?ScoreControl@?$TScriptState_axehead_navigation@Uchar_script_AxeHead@@@@UAE_NXZ // FUNCTION: SHH360 0x82cfe5c8
 // FUNCTION: SHH 0x109923e0 ?ExecuteNavigation@?$TScriptState_axehead_navigation@Uchar_script_AxeHead@@@@UAEXM@Z // STUB: SHH360 0x82cfe728
 // FUNCTION: SHH 0x109927f0 ?ExecuteMoves@?$TScriptState_axehead_navigation@Uchar_script_AxeHead@@@@UAEXM@Z // FUNCTION: SHH360 0x82cfdbd8
 // FUNCTION: SHH 0x10992810 ?DuringCommitted@?$TScriptState_axehead_navigation@Uchar_script_AxeHead@@@@UAEXM@Z // FUNCTION: SHH360 0x82cfdbe0
 // FUNCTION: SHH 0x10992830 ?Init@?$TScriptState_axehead_stalk@Uchar_script_AxeHead@@@@UAEXXZ // FUNCTION: SHH360 0x82cfdc28
-// FUNCTION: SHH 0x10992850 ?Enter@?$TScriptState_axehead_stalk@Uchar_script_AxeHead@@@@UAEXXZ // STUB: SHH360 0x82cfdc30
-// FUNCTION: SHH 0x109928d0 ?Exit@?$TScriptState_axehead_stalk@Uchar_script_AxeHead@@@@UAEXXZ // STUB: SHH360 0x82cfdc98
+// FUNCTION: SHH 0x10992850 ?Enter@?$TScriptState_axehead_stalk@Uchar_script_AxeHead@@@@UAEXXZ // FUNCTION: SHH360 0x82cfdc30
+// FUNCTION: SHH 0x109928d0 ?Exit@?$TScriptState_axehead_stalk@Uchar_script_AxeHead@@@@UAEXXZ // FUNCTION: SHH360 0x82cfdc98
 // FUNCTION: SHH 0x10992940 ?SetAnim@?$TScriptState_axehead_stalk@Uchar_script_AxeHead@@@@UAEXXZ // FUNCTION: SHH360 0x82cfdcf8
-// FUNCTION: SHH 0x10992980 ?ScoreControl@?$TScriptState_axehead_stalk@Uchar_script_AxeHead@@@@UAE_NXZ // STUB: SHH360 0x82cfdd18
+// FUNCTION: SHH 0x10992980 ?ScoreControl@?$TScriptState_axehead_stalk@Uchar_script_AxeHead@@@@UAE_NXZ // FUNCTION: SHH360 0x82cfdd18
 // FUNCTION: SHH 0x10992a20 ?ExecuteNavigation@?$TScriptState_axehead_stalk@Uchar_script_AxeHead@@@@UAEXM@Z // FUNCTION: SHH360 0x82cfddb0
-// FUNCTION: SHH 0x10992a60 ?ExecuteMoves@?$TScriptState_axehead_stalk@Uchar_script_AxeHead@@@@UAEXM@Z // STUB: SHH360 0x82cfddc8
+// FUNCTION: SHH 0x10992a60 ?ExecuteMoves@?$TScriptState_axehead_stalk@Uchar_script_AxeHead@@@@UAEXM@Z // FUNCTION: SHH360 0x82cfddc8
 // FUNCTION: SHH 0x10992b10 ?DuringCommitted@?$TScriptState_axehead_stalk@Uchar_script_AxeHead@@@@UAEXM@Z // FUNCTION: SHH360 0x82cfde60
 // FUNCTION: SHH 0x10992b50 ?Init@?$TScriptState_nightmare_death@Uchar_script_AxeHead@@@@UAEXXZ // FUNCTION: SHH360 0x82cfdeb8
 // FUNCTION: SHH 0x10992b70 ?Enter@?$TScriptState_nightmare_death@Uchar_script_AxeHead@@@@UAEXXZ // FUNCTION: SHH360 0x82cfdec0
 // FUNCTION: SHH 0x10992ba0 ?Exit@?$TScriptState_nightmare_death@Uchar_script_AxeHead@@@@UAEXXZ // FUNCTION: SHH360 0x82cfdec8
 // FUNCTION: SHH 0x10992bd0 ?SetAnim@?$TScriptState_nightmare_death@Uchar_script_AxeHead@@@@UAEXXZ // FUNCTION: SHH360 0x82cfded0
-// FUNCTION: SHH 0x10992c00 ?ScoreControl@?$TScriptState_nightmare_death@Uchar_script_AxeHead@@@@UAE_NXZ // STUB: SHH360 0x82cfded8
+// FUNCTION: SHH 0x10992c00 ?ScoreControl@?$TScriptState_nightmare_death@Uchar_script_AxeHead@@@@UAE_NXZ // FUNCTION: SHH360 0x82cfded8
 // FUNCTION: SHH 0x10992c80 ?ExecuteNavigation@?$TScriptState_nightmare_death@Uchar_script_AxeHead@@@@UAEXM@Z // FUNCTION: SHH360 0x82cfdf48
 // FUNCTION: SHH 0x10992ca0 ?ExecuteMoves@?$TScriptState_nightmare_death@Uchar_script_AxeHead@@@@UAEXM@Z // FUNCTION: SHH360 0x82cfdf50
 // FUNCTION: SHH 0x10992cd0 ?DuringCommitted@?$TScriptState_nightmare_death@Uchar_script_AxeHead@@@@UAEXM@Z // FUNCTION: SHH360 0x82cfdf58
@@ -544,7 +544,7 @@ bool char_script_AxeHead::Nav_SelectWalkSequence(short& sequence) // FUNCTION: S
 // FUNCTION: SHH 0x10992dc0 ??_G?$TScriptState_axehead_stalk@Uchar_script_AxeHead@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82cfe048
 // FUNCTION: SHH 0x10992e00 ??_G?$TScriptState_nightmare_death@Uchar_script_AxeHead@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82cfe090
 // FUNCTION: SHH 0x10992e40 ??_G?$TScriptStateImpl@Uchar_script_AxeHead@@@scripting@@UAEPAXI@Z // FUNCTION: SHH360 0x82cfd158
-// FUNCTION: SHH 0x10993370 ??_Echar_script_AxeHead@@UAEPAXI@Z // STUB: SHH360 0x82cfd400
+// FUNCTION: SHH 0x10993370 ??_Echar_script_AxeHead@@UAEPAXI@Z // FUNCTION: SHH360 0x82cfd400
 
 // FUNCTION: SHH360 0x82cfd118 ??1?$TScriptStateImpl@Uchar_script_AxeHead@@@scripting@@UAA@XZ
 // FUNCTION: SHH360 0x82cfd128 ??0?$TScriptStateImpl@Uchar_script_AxeHead@@@scripting@@QAA@PAUchar_script_AxeHead@@PBDIH@Z

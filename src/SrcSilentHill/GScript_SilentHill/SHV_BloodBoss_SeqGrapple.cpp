@@ -24,7 +24,7 @@ SCRIPT_SEQUENCE_EVENTS(seq_BloodBoss_Quad_CeilingGrab_Dive) // FUNCTION: SHH 0x1
 	SCRIPT_SEQUENCE_EVENT(seq_BloodBoss_Quad_CeilingGrab_Dive, char_script_BloodBoss, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Immunity(99, 0.0f, 0.0f, 0, false, 536870912);) // FUNCTION: SHH 0x1094cf60 // FUNCTION: SHH360 0x82cc9e50
 
 
-	SCRIPT_SEQUENCE_EVENT(seq_BloodBoss_Quad_CeilingGrab_Dive, char_script_BloodBoss, TAnimEventCondition condition(TAnimEventCondition::Exit), c.SetQuadOnCeiling(false); c.Phys_ScaleMyGravity(1.0f); c.Coll_EnableOffensive(c.m_capsule_Dbind_leftHand, false); c.Coll_EnableOffensive(c.m_capsule_Dbind_rightHand, false); c.Coll_CapsuleScaleReset(c.m_capsule_Dbind_leftHand); c.Coll_CapsuleScaleReset(c.m_capsule_Dbind_rightHand); c.ClearImmunity(0); c.bCamResetAlready = false;) // FUNCTION: SHH 0x1094cfa0 // STUB: SHH360 0x82cc9e78
+	SCRIPT_SEQUENCE_EVENT(seq_BloodBoss_Quad_CeilingGrab_Dive, char_script_BloodBoss, TAnimEventCondition condition(TAnimEventCondition::Exit), c.SetQuadOnCeiling(false); c.Phys_ScaleMyGravity(1.0f); c.Coll_EnableOffensive(c.m_capsule_Dbind_leftHand, false); c.Coll_EnableOffensive(c.m_capsule_Dbind_rightHand, false); c.Coll_CapsuleScaleReset(c.m_capsule_Dbind_leftHand); c.Coll_CapsuleScaleReset(c.m_capsule_Dbind_rightHand); c.ClearImmunity(0); c.bCamResetAlready = false;) // FUNCTION: SHH 0x1094cfa0 // FUNCTION: SHH360 0x82cc9e78
 
 
 
@@ -42,7 +42,7 @@ SCRIPT_SEQUENCE_EVENTS(seq_BloodBoss_Quad_CeilingGrab_Dive) // FUNCTION: SHH 0x1
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_BloodBoss_Quad_CeilingGrab_Dive, char_script_BloodBoss, TFrameRangeCondition condition(0, 49, -1), ) // FUNCTION: SHH 0x1094d070 // FUNCTION: SHH360 0x82cc9f30
-	SCRIPT_SEQUENCE_EVENT(seq_BloodBoss_Quad_CeilingGrab_Dive, char_script_BloodBoss, TFrameRangeCondition condition(50, 50, 0), c.FX_SpawnTransient(c.fxDustFall, TIDStringLiteral("IDS_FX_BB_CEILGRABDUST")); c.FX_AttachBone(c.fxDustFall, TIDStringLiteral("bind_hips"), false, 0); c.FX_SetOffset(c.fxDustFall, 0.0f, -305.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1); c.FX_SendEvent(c.fxDustFall, PEM_TRIGGER); c.SoundPlay(c.sfxCeilingBloodDrip, 1.0f);) // FUNCTION: SHH 0x1094d090 // STUB: SHH360 0x82cc9f38
+	SCRIPT_SEQUENCE_EVENT(seq_BloodBoss_Quad_CeilingGrab_Dive, char_script_BloodBoss, TFrameRangeCondition condition(50, 50, 0), c.FX_SpawnTransient(c.fxDustFall, TIDStringLiteral("IDS_FX_BB_CEILGRABDUST")); c.FX_AttachBone(c.fxDustFall, TIDStringLiteral("bind_hips"), false, 0); c.FX_SetOffset(c.fxDustFall, 0.0f, -305.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1); c.FX_SendEvent(c.fxDustFall, PEM_TRIGGER); c.SoundPlay(c.sfxCeilingBloodDrip, 1.0f);) // FUNCTION: SHH 0x1094d090 // FUNCTION: SHH360 0x82cc9f38
 
 
 
@@ -56,14 +56,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_BloodBoss_Quad_CeilingGrab_Dive) // FUNCTION: SHH 0x1
 	SCRIPT_SEQUENCE_EVENT(seq_BloodBoss_Quad_CeilingGrab_Dive, char_script_BloodBoss, TFrameRangeCondition condition(90, 90, 0), c.Phys_ScaleMyGravity(0.0f);) // FUNCTION: SHH 0x1094d220 // FUNCTION: SHH360 0x82cca078
 
 	SCRIPT_SEQUENCE_EVENT(seq_BloodBoss_Quad_CeilingGrab_Dive, char_script_BloodBoss, TFrameRangeCondition condition(91, 91, 0), ) // FUNCTION: SHH 0x1094d250 // FUNCTION: SHH360 0x82cca088
-	SCRIPT_SEQUENCE_EVENT(seq_BloodBoss_Quad_CeilingGrab_Dive, char_script_BloodBoss, TFrameRangeCondition condition(92, 92, 0), c.Anim_SetSpeed(0.6f, 0); c.Coll_EnableOffensive(c.m_capsule_Dbind_leftHand, true); c.Coll_EnableOffensive(c.m_capsule_Dbind_rightHand, true); c.Coll_CapsuleScale(c.m_capsule_Dbind_leftHand, 1.0f, 15.0f); c.Coll_CapsuleScale(c.m_capsule_Dbind_rightHand, 1.0f, 15.0f);) // FUNCTION: SHH 0x1094d270 // STUB: SHH360 0x82cca090
+	SCRIPT_SEQUENCE_EVENT(seq_BloodBoss_Quad_CeilingGrab_Dive, char_script_BloodBoss, TFrameRangeCondition condition(92, 92, 0), c.Anim_SetSpeed(0.6f, 0); c.Coll_EnableOffensive(c.m_capsule_Dbind_leftHand, true); c.Coll_EnableOffensive(c.m_capsule_Dbind_rightHand, true); c.Coll_CapsuleScale(c.m_capsule_Dbind_leftHand, 1.0f, 15.0f); c.Coll_CapsuleScale(c.m_capsule_Dbind_rightHand, 1.0f, 15.0f);) // FUNCTION: SHH 0x1094d270 // FUNCTION: SHH360 0x82cca090
 
 
 
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_BloodBoss_Quad_CeilingGrab_Dive, char_script_BloodBoss, TFrameRangeCondition condition(93, -1, -1), ) // FUNCTION: SHH 0x1094d310 // FUNCTION: SHH360 0x82cca138
-SCRIPT_SEQUENCE_TICK(seq_BloodBoss_Quad_CeilingGrab_Dive, char_script_BloodBoss) // FUNCTION: SHH 0x1094d330 // STUB: SHH360 0x82cca140
+SCRIPT_SEQUENCE_TICK(seq_BloodBoss_Quad_CeilingGrab_Dive, char_script_BloodBoss) // FUNCTION: SHH 0x1094d330 // FUNCTION: SHH360 0x82cca140
 	int t = c.Anim_GetTick(0);
 	if (t >= 82 || c.Target_IsSqCat(_sqcat_perfectDefense, -1))
 	{
@@ -136,7 +136,7 @@ SCRIPT_SEQUENCE_INIT(seq_BloodBoss_Quad_CeilingGrab_GA) // FUNCTION: SHH 0x1094d
 
 SCRIPT_SEQUENCE_EVENTS(seq_BloodBoss_Quad_CeilingGrab_GA) // FUNCTION: SHH 0x1094d810 // FUNCTION: SHH360 0x82ccb1e8
 	SCRIPT_SEQUENCE_EVENT(seq_BloodBoss_Quad_CeilingGrab_GA, char_script_BloodBoss, TDummyCondition condition, ) // FUNCTION: SHH 0x1094d8f0 // FUNCTION: SHH360 0x82cca3a8
-	SCRIPT_SEQUENCE_EVENT(seq_BloodBoss_Quad_CeilingGrab_GA, char_script_BloodBoss, TAnimEventCondition condition(TAnimEventCondition::Enter), TAnimatedCameraPotentialPathSet pathSet(c.GA_BB_StruggleInto_CAM); c.AnimCam_FillInPathSetBasedOnQuadrant(pathSet, 0.0f, 0.0f, false, ITP_LINEAR); c.AnimCam_Play(pathSet); c.Grapple_Grab(false, false, false); c.Grapple_FlipAttackerAndDefender(); c.Target_Trans("BloodBoss_Quad_CeilingGrab_GR", 0, 0, false, 0, 0.0f, false, 0); c.Phys_TurnOffAllCollisions(); c.GrowingBound_Enable(true, c.baseGrowingBoundSet, 0.05f);) // FUNCTION: SHH 0x1094d910 // STUB: SHH360 0x82ccad70
+	SCRIPT_SEQUENCE_EVENT(seq_BloodBoss_Quad_CeilingGrab_GA, char_script_BloodBoss, TAnimEventCondition condition(TAnimEventCondition::Enter), TAnimatedCameraPotentialPathSet pathSet(c.GA_BB_StruggleInto_CAM); c.AnimCam_FillInPathSetBasedOnQuadrant(pathSet, 0.0f, 0.0f, false, ITP_LINEAR); c.AnimCam_Play(pathSet); c.Grapple_Grab(false, false, false); c.Grapple_FlipAttackerAndDefender(); c.Target_Trans("BloodBoss_Quad_CeilingGrab_GR", 0, 0, false, 0, 0.0f, false, 0); c.Phys_TurnOffAllCollisions(); c.GrowingBound_Enable(true, c.baseGrowingBoundSet, 0.05f);) // FUNCTION: SHH 0x1094d910 // FUNCTION: SHH360 0x82ccad70
 
 
 
@@ -154,7 +154,7 @@ SCRIPT_SEQUENCE_EVENTS(seq_BloodBoss_Quad_CeilingGrab_GA) // FUNCTION: SHH 0x109
 		c.AnimCam_Stop();
 
 		c.GrowingBound_Enable(false, 0, 0.1f);) // FUNCTION: SHH 0x1094da30 // FUNCTION: SHH360 0x82cca3b0
-	SCRIPT_SEQUENCE_EVENT(seq_BloodBoss_Quad_CeilingGrab_GA, char_script_BloodBoss, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.Trans(sq_idx_BloodBoss_Quad_Struggle_GA, 0, 1, 0.0f, false); c.FX_SpawnTransient(c.fxMouthBloodDrip, TIDStringLiteral("IDS_FX_BB_MOUTHBLOODDRIP")); c.FX_AttachBone(c.fxMouthBloodDrip, TIDStringLiteral("bind_jaw"), false, 0); c.FX_SetOffset(c.fxMouthBloodDrip, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1); c.FX_SendEvent(c.fxMouthBloodDrip, PEM_TRIGGER); c.SendTriggerEvent(0, false); c.Hud_TriggerStrugglePrompt(5); c.SoundPlay(c.sfxStruggleGrunt, 1.0f);) // FUNCTION: SHH 0x1094da70 // STUB: SHH360 0x82cca3f8
+	SCRIPT_SEQUENCE_EVENT(seq_BloodBoss_Quad_CeilingGrab_GA, char_script_BloodBoss, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.Trans(sq_idx_BloodBoss_Quad_Struggle_GA, 0, 1, 0.0f, false); c.FX_SpawnTransient(c.fxMouthBloodDrip, TIDStringLiteral("IDS_FX_BB_MOUTHBLOODDRIP")); c.FX_AttachBone(c.fxMouthBloodDrip, TIDStringLiteral("bind_jaw"), false, 0); c.FX_SetOffset(c.fxMouthBloodDrip, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1); c.FX_SendEvent(c.fxMouthBloodDrip, PEM_TRIGGER); c.SendTriggerEvent(0, false); c.Hud_TriggerStrugglePrompt(5); c.SoundPlay(c.sfxStruggleGrunt, 1.0f);) // FUNCTION: SHH 0x1094da70 // FUNCTION: SHH360 0x82cca3f8
 
 
 
@@ -185,7 +185,7 @@ SCRIPT_SEQUENCE_INIT(seq_BloodBoss_Quad_Struggle_GA) // FUNCTION: SHH 0x1094dc70
 
 SCRIPT_SEQUENCE_EVENTS(seq_BloodBoss_Quad_Struggle_GA) // FUNCTION: SHH 0x1094dca0 // FUNCTION: SHH360 0x82ccb2d8
 	SCRIPT_SEQUENCE_EVENT(seq_BloodBoss_Quad_Struggle_GA, char_script_BloodBoss, TDummyCondition condition, ) // FUNCTION: SHH 0x1094dd80 // FUNCTION: SHH360 0x82cca530
-	SCRIPT_SEQUENCE_EVENT(seq_BloodBoss_Quad_Struggle_GA, char_script_BloodBoss, TAnimEventCondition condition(TAnimEventCondition::Enter), TAnimatedCameraPotentialPathSet pathSet(c.GA_BB_OnTopStruggle_CAM); c.AnimCam_FillInPathSetBasedOnQuadrant(pathSet, 0.0f, 0.0f, false, ITP_LINEAR); c.AnimCam_Play(pathSet); int t = c.Sequence_GetTick(0); c.Target_Trans("BloodBoss_Quad_Struggle_GR", 0, t, false, 0, 0.0f, false, 0);) // FUNCTION: SHH 0x1094dda0 // STUB: SHH360 0x82ccae70
+	SCRIPT_SEQUENCE_EVENT(seq_BloodBoss_Quad_Struggle_GA, char_script_BloodBoss, TAnimEventCondition condition(TAnimEventCondition::Enter), TAnimatedCameraPotentialPathSet pathSet(c.GA_BB_OnTopStruggle_CAM); c.AnimCam_FillInPathSetBasedOnQuadrant(pathSet, 0.0f, 0.0f, false, ITP_LINEAR); c.AnimCam_Play(pathSet); int t = c.Sequence_GetTick(0); c.Target_Trans("BloodBoss_Quad_Struggle_GR", 0, t, false, 0, 0.0f, false, 0);) // FUNCTION: SHH 0x1094dda0 // FUNCTION: SHH360 0x82ccae70
 
 
 
@@ -224,7 +224,7 @@ SCRIPT_SEQUENCE_INIT(seq_BloodBoss_Quad_ReverseStruggle_GA) // FUNCTION: SHH 0x1
 
 SCRIPT_SEQUENCE_EVENTS(seq_BloodBoss_Quad_ReverseStruggle_GA) // FUNCTION: SHH 0x1094e050 // FUNCTION: SHH360 0x82ccb3c8
 	SCRIPT_SEQUENCE_EVENT(seq_BloodBoss_Quad_ReverseStruggle_GA, char_script_BloodBoss, TDummyCondition condition, ) // FUNCTION: SHH 0x1094e130 // FUNCTION: SHH360 0x82cca658
-	SCRIPT_SEQUENCE_EVENT(seq_BloodBoss_Quad_ReverseStruggle_GA, char_script_BloodBoss, TAnimEventCondition condition(TAnimEventCondition::Enter), TAnimatedCameraPotentialPathSet pathSet(c.GA_BB_OnTopStruggle_CAM); c.AnimCam_FillInPathSetBasedOnQuadrant(pathSet, 0.0f, 0.0f, false, ITP_LINEAR); c.AnimCam_Play(pathSet); c.Target_Trans("BloodBoss_Quad_ReverseStruggle_GR", 0, c.Sequence_GetTick(0), false, 0, 0.0f, false, 0);) // FUNCTION: SHH 0x1094e150 // STUB: SHH360 0x82ccaf40
+	SCRIPT_SEQUENCE_EVENT(seq_BloodBoss_Quad_ReverseStruggle_GA, char_script_BloodBoss, TAnimEventCondition condition(TAnimEventCondition::Enter), TAnimatedCameraPotentialPathSet pathSet(c.GA_BB_OnTopStruggle_CAM); c.AnimCam_FillInPathSetBasedOnQuadrant(pathSet, 0.0f, 0.0f, false, ITP_LINEAR); c.AnimCam_Play(pathSet); c.Target_Trans("BloodBoss_Quad_ReverseStruggle_GR", 0, c.Sequence_GetTick(0), false, 0, 0.0f, false, 0);) // FUNCTION: SHH 0x1094e150 // FUNCTION: SHH360 0x82ccaf40
 
 
 
@@ -262,7 +262,7 @@ SCRIPT_SEQUENCE_INIT(seq_BloodBoss_Quad_StruggleFail_GA) // FUNCTION: SHH 0x1094
 
 SCRIPT_SEQUENCE_EVENTS(seq_BloodBoss_Quad_StruggleFail_GA) // FUNCTION: SHH 0x1094e3f0 // FUNCTION: SHH360 0x82ccb4b8
 	SCRIPT_SEQUENCE_EVENT(seq_BloodBoss_Quad_StruggleFail_GA, char_script_BloodBoss, TDummyCondition condition, ) // FUNCTION: SHH 0x1094e550 // FUNCTION: SHH360 0x82cca780
-	SCRIPT_SEQUENCE_EVENT(seq_BloodBoss_Quad_StruggleFail_GA, char_script_BloodBoss, TAnimEventCondition condition(TAnimEventCondition::Enter), TAnimatedCameraPotentialPathSet pathSet(c.GA_BB_StruggleFail_CAM); c.AnimCam_FillInPathSetBasedOnQuadrant(pathSet, 0.0f, 0.0f, false, ITP_LINEAR); c.AnimCam_Play(pathSet); c.FX_SendEvent(c.fxMouthBloodDrip, PEM_UNTRIGGER); c.SendTriggerEvent(0, true); c.Hud_UntriggerStrugglePrompt(); c.Target_Trans("BloodBoss_Quad_StruggleFail_GR", 0, 0, false, 0, 0.0f, false, 0); c.Phys_RestoreCollisions(); c.SoundStop(c.sfxStruggleGrunt);) // FUNCTION: SHH 0x1094e570 // STUB: SHH360 0x82ccb010
+	SCRIPT_SEQUENCE_EVENT(seq_BloodBoss_Quad_StruggleFail_GA, char_script_BloodBoss, TAnimEventCondition condition(TAnimEventCondition::Enter), TAnimatedCameraPotentialPathSet pathSet(c.GA_BB_StruggleFail_CAM); c.AnimCam_FillInPathSetBasedOnQuadrant(pathSet, 0.0f, 0.0f, false, ITP_LINEAR); c.AnimCam_Play(pathSet); c.FX_SendEvent(c.fxMouthBloodDrip, PEM_UNTRIGGER); c.SendTriggerEvent(0, true); c.Hud_UntriggerStrugglePrompt(); c.Target_Trans("BloodBoss_Quad_StruggleFail_GR", 0, 0, false, 0, 0.0f, false, 0); c.Phys_RestoreCollisions(); c.SoundStop(c.sfxStruggleGrunt);) // FUNCTION: SHH 0x1094e570 // FUNCTION: SHH360 0x82ccb010
 
 
 
@@ -299,7 +299,7 @@ SCRIPT_SEQUENCE_INIT(seq_BloodBoss_Quad_StruggleSucceed_GA) // FUNCTION: SHH 0x1
 
 SCRIPT_SEQUENCE_EVENTS(seq_BloodBoss_Quad_StruggleSucceed_GA) // FUNCTION: SHH 0x1094e8a0 // FUNCTION: SHH360 0x82ccb610
 	SCRIPT_SEQUENCE_EVENT(seq_BloodBoss_Quad_StruggleSucceed_GA, char_script_BloodBoss, TDummyCondition condition, ) // FUNCTION: SHH 0x1094e980 // FUNCTION: SHH360 0x82cca838
-	SCRIPT_SEQUENCE_EVENT(seq_BloodBoss_Quad_StruggleSucceed_GA, char_script_BloodBoss, TAnimEventCondition condition(TAnimEventCondition::Enter), TAnimatedCameraPotentialPathSet pathSet(c.GA_BB_StruggleSuc_CAM); c.AnimCam_FillInPathSetBasedOnQuadrant(pathSet, 0.0f, 0.0f, false, ITP_LINEAR); c.AnimCam_Play(pathSet); c.FX_SendEvent(c.fxMouthBloodDrip, PEM_UNTRIGGER); c.SendTriggerEvent(0, true); c.Hud_UntriggerStrugglePrompt(); c.Target_Trans("BloodBoss_Quad_StruggleSucceed_GR", 0, 0, false, 0, 0.0f, false, 0); c.Phys_RestoreCollisions(); c.SoundStop(c.sfxStruggleGrunt);) // FUNCTION: SHH 0x1094e9a0 // STUB: SHH360 0x82ccb110
+	SCRIPT_SEQUENCE_EVENT(seq_BloodBoss_Quad_StruggleSucceed_GA, char_script_BloodBoss, TAnimEventCondition condition(TAnimEventCondition::Enter), TAnimatedCameraPotentialPathSet pathSet(c.GA_BB_StruggleSuc_CAM); c.AnimCam_FillInPathSetBasedOnQuadrant(pathSet, 0.0f, 0.0f, false, ITP_LINEAR); c.AnimCam_Play(pathSet); c.FX_SendEvent(c.fxMouthBloodDrip, PEM_UNTRIGGER); c.SendTriggerEvent(0, true); c.Hud_UntriggerStrugglePrompt(); c.Target_Trans("BloodBoss_Quad_StruggleSucceed_GR", 0, 0, false, 0, 0.0f, false, 0); c.Phys_RestoreCollisions(); c.SoundStop(c.sfxStruggleGrunt);) // FUNCTION: SHH 0x1094e9a0 // FUNCTION: SHH360 0x82ccb110
 
 
 

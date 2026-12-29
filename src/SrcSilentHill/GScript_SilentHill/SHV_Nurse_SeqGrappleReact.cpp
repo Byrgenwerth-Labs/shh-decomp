@@ -19,7 +19,7 @@ SCRIPT_SEQUENCE_INIT(seq_Alex_Finisher_Nurse_Knife_GR) // FUNCTION: SHH 0x10a2a9
 
 SCRIPT_SEQUENCE_EVENTS(seq_Alex_Finisher_Nurse_Knife_GR) // FUNCTION: SHH 0x10a2a990 // FUNCTION: SHH360 0x82d6b870
 	SCRIPT_SEQUENCE_EVENT(seq_Alex_Finisher_Nurse_Knife_GR, char_script_Nurse, TDummyCondition condition, ) // FUNCTION: SHH 0x10a2ac60 // FUNCTION: SHH360 0x82d6aff8
-	SCRIPT_SEQUENCE_EVENT(seq_Alex_Finisher_Nurse_Knife_GR, char_script_Nurse, TAnimEventCondition condition(TAnimEventCondition::Enter), c.SnapFriction(); c.bDoNotSetDeathAnimation = true; c.GrowingBound_Enable(true, c.baseGrowingBoundSet, 1.0f); c.Immunity(100, 0.0f, 0.0f, 0, false, 0x20000000);) // FUNCTION: SHH 0x10a2ac80 // STUB: SHH360 0x82d6b000
+	SCRIPT_SEQUENCE_EVENT(seq_Alex_Finisher_Nurse_Knife_GR, char_script_Nurse, TAnimEventCondition condition(TAnimEventCondition::Enter), c.SnapFriction(); c.bDoNotSetDeathAnimation = true; c.GrowingBound_Enable(true, c.baseGrowingBoundSet, 1.0f); c.Immunity(100, 0.0f, 0.0f, 0, false, 0x20000000);) // FUNCTION: SHH 0x10a2ac80 // FUNCTION: SHH360 0x82d6b000
 
 
 
@@ -32,7 +32,7 @@ SCRIPT_SEQUENCE_EVENTS(seq_Alex_Finisher_Nurse_Knife_GR) // FUNCTION: SHH 0x10a2
 	SCRIPT_SEQUENCE_EVENT(seq_Alex_Finisher_Nurse_Knife_GR, char_script_Nurse, TAnimEventCondition condition(TAnimEventCondition::Exit),
 		c.GrowingBound_Enable(false, 0, 0.1f);
 
-		c.bDoNotSetDeathAnimation = false;) // FUNCTION: SHH 0x10a2ad20 // STUB: SHH360 0x82d6b0b8
+		c.bDoNotSetDeathAnimation = false;) // FUNCTION: SHH 0x10a2ad20 // FUNCTION: SHH360 0x82d6b0b8
 	SCRIPT_SEQUENCE_EVENT(seq_Alex_Finisher_Nurse_Knife_GR, char_script_Nurse, TFrameRangeCondition condition(0, 64, -1), ) // FUNCTION: SHH 0x10a2ad60 // FUNCTION: SHH360 0x82d6b100
 	SCRIPT_SEQUENCE_EVENT(seq_Alex_Finisher_Nurse_Knife_GR, char_script_Nurse, TFrameRangeCondition condition(65, 65, 0), c.PlayDialogLine("DIE", 0, true, true, 0); GetWoundManager()->WoundCharacter(c.GetOwner(), 0x1000, TIDStringLiteral("NeckBlood"), TIDStringLiteral("bind_neck"));) // FUNCTION: SHH 0x10a2ad80 // FUNCTION: SHH360 0x82d6b108
 
@@ -67,7 +67,7 @@ SCRIPT_SEQUENCE_INIT(seq_Alex_Finisher_Nurse_Pipe_GR) // FUNCTION: SHH 0x10a2b08
 
 SCRIPT_SEQUENCE_EVENTS(seq_Alex_Finisher_Nurse_Pipe_GR) // FUNCTION: SHH 0x10a2b0e0 // FUNCTION: SHH360 0x82d6bb58
 	SCRIPT_SEQUENCE_EVENT(seq_Alex_Finisher_Nurse_Pipe_GR, char_script_Nurse, TDummyCondition condition, ) // FUNCTION: SHH 0x10a2b3b0 // FUNCTION: SHH360 0x82d6b290
-	SCRIPT_SEQUENCE_EVENT(seq_Alex_Finisher_Nurse_Pipe_GR, char_script_Nurse, TAnimEventCondition condition(TAnimEventCondition::Enter), c.bDoNotSetDeathAnimation = true; c.GrowingBound_Enable(true, c.nurseGrowingR4BoundSet, 1.0f); c.Immunity(100, 0.0f, 0.0f, 0, false, 0x20000000);) // FUNCTION: SHH 0x10a2b3d0 // STUB: SHH360 0x82d6b298
+	SCRIPT_SEQUENCE_EVENT(seq_Alex_Finisher_Nurse_Pipe_GR, char_script_Nurse, TAnimEventCondition condition(TAnimEventCondition::Enter), c.bDoNotSetDeathAnimation = true; c.GrowingBound_Enable(true, c.nurseGrowingR4BoundSet, 1.0f); c.Immunity(100, 0.0f, 0.0f, 0, false, 0x20000000);) // FUNCTION: SHH 0x10a2b3d0 // FUNCTION: SHH360 0x82d6b298
 
 
 
@@ -78,7 +78,7 @@ SCRIPT_SEQUENCE_EVENTS(seq_Alex_Finisher_Nurse_Pipe_GR) // FUNCTION: SHH 0x10a2b
 
 		c.Death_KillCharacter(false);) // FUNCTION: SHH 0x10a2b430 // FUNCTION: SHH360 0x82d6b308
 	SCRIPT_SEQUENCE_EVENT(seq_Alex_Finisher_Nurse_Pipe_GR, char_script_Nurse, TAnimEventCondition condition(TAnimEventCondition::Exit),
-		c.bDoNotSetDeathAnimation = false; c.GrowingBound_Enable(false, 0, 0.1f);) // FUNCTION: SHH 0x10a2b460 // STUB: SHH360 0x82d6b348
+		c.bDoNotSetDeathAnimation = false; c.GrowingBound_Enable(false, 0, 0.1f);) // FUNCTION: SHH 0x10a2b460 // FUNCTION: SHH360 0x82d6b348
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_Alex_Finisher_Nurse_Pipe_GR, char_script_Nurse, TFrameRangeCondition condition(0, 52, -1), ) // FUNCTION: SHH 0x10a2b4a0 // FUNCTION: SHH360 0x82d6b368
@@ -114,7 +114,7 @@ SCRIPT_SEQUENCE_EVENTS(seq_Alex_Finisher_Nurse_Axe_GR) // FUNCTION: SHH 0x10a2b8
 	SCRIPT_SEQUENCE_EVENT(seq_Alex_Finisher_Nurse_Axe_GR, char_script_Nurse, TDummyCondition condition, ) // FUNCTION: SHH 0x10a2b980 // FUNCTION: SHH360 0x82d6b4b8
 
 
-	SCRIPT_SEQUENCE_EVENT(seq_Alex_Finisher_Nurse_Axe_GR, char_script_Nurse, TAnimEventCondition condition(TAnimEventCondition::Enter), c.bDoNotSetDeathAnimation = true; c.Immunity(100, 0.0f, 0.0f, 0, false, 536870912);) // FUNCTION: SHH 0x10a2b9a0 // STUB: SHH360 0x82d6b4c0
+	SCRIPT_SEQUENCE_EVENT(seq_Alex_Finisher_Nurse_Axe_GR, char_script_Nurse, TAnimEventCondition condition(TAnimEventCondition::Enter), c.bDoNotSetDeathAnimation = true; c.Immunity(100, 0.0f, 0.0f, 0, false, 536870912);) // FUNCTION: SHH 0x10a2b9a0 // FUNCTION: SHH360 0x82d6b4c0
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_Alex_Finisher_Nurse_Axe_GR, char_script_Nurse, TAnimEventCondition condition(TAnimEventCondition::AnimEnd),
@@ -123,7 +123,7 @@ SCRIPT_SEQUENCE_EVENTS(seq_Alex_Finisher_Nurse_Axe_GR) // FUNCTION: SHH 0x10a2b8
 		c.Death_KillCharacter(false);) // FUNCTION: SHH 0x10a2b9e0 // FUNCTION: SHH360 0x82d6b4f0
 	SCRIPT_SEQUENCE_EVENT(seq_Alex_Finisher_Nurse_Axe_GR, char_script_Nurse, TAnimEventCondition condition(TAnimEventCondition::Exit),
 
-		c.bDoNotSetDeathAnimation = false;) // FUNCTION: SHH 0x10a2ba10 // STUB: SHH360 0x82d6b530
+		c.bDoNotSetDeathAnimation = false;) // FUNCTION: SHH 0x10a2ba10 // FUNCTION: SHH360 0x82d6b530
 	SCRIPT_SEQUENCE_EVENT(seq_Alex_Finisher_Nurse_Axe_GR, char_script_Nurse, TFrameRangeCondition condition(0, 72, -1), ) // FUNCTION: SHH 0x10a2ba30 // FUNCTION: SHH360 0x82d6b540
 	SCRIPT_SEQUENCE_EVENT(seq_Alex_Finisher_Nurse_Axe_GR, char_script_Nurse, TFrameRangeCondition condition(73, 73, 0), GetWoundManager()->WoundCharacter(c.GetOwner(), 0x80, TIDStringLiteral("NurseDecapAxe"), TIDStringLiteral("bind_neck"));) // FUNCTION: SHH 0x10a2ba50 // FUNCTION: SHH360 0x82d6b548
 

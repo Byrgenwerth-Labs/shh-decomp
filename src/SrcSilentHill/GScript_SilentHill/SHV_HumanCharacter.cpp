@@ -26,18 +26,18 @@ template const char* scripting::TScriptStateImpl<char_script_Human>::GetTypeName
 // FUNCTION: SHH 0x10afd100 ??_G?$TScriptStateImpl@Uchar_script_Human@@@scripting@@UAEPAXI@Z // FUNCTION: SHH360 0x82de2b18
 template scripting::TScriptStateImpl<char_script_Human>::TScriptStateImpl(char_script_Human*, const char*, unsigned int, int);
 // FUNCTION: SHH 0x10afd140 ??$rtti_cast@Uchar_script_BloodBoss@@@@YAPAUchar_script_BloodBoss@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x82de49c8
-// FUNCTION: SHH 0x10afd1b0 ?Construct@?$TScriptCharacterDefImpl@Uchar_script_Human@@@scripting@@UAEPAUTScriptCharacter@2@XZ // STUB: SHH360 0x82de8900
+// FUNCTION: SHH 0x10afd1b0 ?Construct@?$TScriptCharacterDefImpl@Uchar_script_Human@@@scripting@@UAEPAUTScriptCharacter@2@XZ // FUNCTION: SHH360 0x82de8900
 
 template char_script_BloodBoss* rtti_cast<char_script_BloodBoss>(TRTTI*);
 template scripting::TScriptCharacter* scripting::TScriptCharacterDefImpl<char_script_Human>::Construct();
 
 // FUNCTION: SHH 0x10afa950 ?Init@?$TScriptState_idle@Uchar_script_Human@@@@UAEXXZ // FUNCTION: SHH360 0x82de42e8
 template void TScriptState_idle<char_script_Human>::Init();
-// FUNCTION: SHH 0x10afa970 ?Enter@?$TScriptState_idle@Uchar_script_Human@@@@UAEXXZ // STUB: SHH360 0x82de42f0
+// FUNCTION: SHH 0x10afa970 ?Enter@?$TScriptState_idle@Uchar_script_Human@@@@UAEXXZ // FUNCTION: SHH360 0x82de42f0
 template void TScriptState_idle<char_script_Human>::Enter();
 // FUNCTION: SHH 0x10afa9d0 ?Exit@?$TScriptState_idle@Uchar_script_Human@@@@UAEXXZ // FUNCTION: SHH360 0x82de4330
 template void TScriptState_idle<char_script_Human>::Exit();
-// FUNCTION: SHH 0x10afa9f0 ?SetAnim@?$TScriptState_idle@Uchar_script_Human@@@@UAEXXZ // STUB: SHH360 0x82de4338
+// FUNCTION: SHH 0x10afa9f0 ?SetAnim@?$TScriptState_idle@Uchar_script_Human@@@@UAEXXZ // FUNCTION: SHH360 0x82de4338
 template void TScriptState_idle<char_script_Human>::SetAnim();
 // FUNCTION: SHH 0x10afaa40 ?ScoreControl@?$TScriptState_idle@Uchar_script_Human@@@@UAE_NXZ // FUNCTION: SHH360 0x82de4388
 template bool TScriptState_idle<char_script_Human>::ScoreControl();
@@ -57,7 +57,7 @@ template void TScriptState_death<char_script_Human>::Enter();
 template void TScriptState_death<char_script_Human>::Exit();
 // FUNCTION: SHH 0x10afcef0 ?SetAnim@?$TScriptState_death@Uchar_script_Human@@@@UAEXXZ // FUNCTION: SHH360 0x82de47f0
 template void TScriptState_death<char_script_Human>::SetAnim();
-// FUNCTION: SHH 0x10afcf20 ?ScoreControl@?$TScriptState_death@Uchar_script_Human@@@@UAE_NXZ // STUB: SHH360 0x82de47f8
+// FUNCTION: SHH 0x10afcf20 ?ScoreControl@?$TScriptState_death@Uchar_script_Human@@@@UAE_NXZ // FUNCTION: SHH360 0x82de47f8
 template bool TScriptState_death<char_script_Human>::ScoreControl();
 // FUNCTION: SHH 0x10afcf80 ?ExecuteNavigation@?$TScriptState_death@Uchar_script_Human@@@@UAEXM@Z // FUNCTION: SHH360 0x82de4848
 template void TScriptState_death<char_script_Human>::ExecuteNavigation(float);
@@ -69,9 +69,9 @@ template void TScriptState_death<char_script_Human>::DuringCommitted(float);
 template TScriptState_death<char_script_Human>::TScriptState_death(char_script_Human*);
 // FUNCTION: SHH 0x10afabe0 ?Init@?$TScriptState_navigation@Uchar_script_Human@@@@UAEXXZ // FUNCTION: SHH360 0x82de4460
 template void TScriptState_navigation<char_script_Human>::Init();
-// FUNCTION: SHH 0x10afac00 ?Enter@?$TScriptState_navigation@Uchar_script_Human@@@@UAEXXZ // STUB: SHH360 0x82de4468
+// FUNCTION: SHH 0x10afac00 ?Enter@?$TScriptState_navigation@Uchar_script_Human@@@@UAEXXZ // FUNCTION: SHH360 0x82de4468
 template void TScriptState_navigation<char_script_Human>::Enter();
-// FUNCTION: SHH 0x10afac60 ?Exit@?$TScriptState_navigation@Uchar_script_Human@@@@UAEXXZ // STUB: SHH360 0x82de44b8
+// FUNCTION: SHH 0x10afac60 ?Exit@?$TScriptState_navigation@Uchar_script_Human@@@@UAEXXZ // FUNCTION: SHH360 0x82de44b8
 template void TScriptState_navigation<char_script_Human>::Exit();
 // FUNCTION: SHH 0x10afbd20 ?ExecuteMoves@?$TScriptState_navigation@Uchar_script_Human@@@@UAEXM@Z // FUNCTION: SHH360 0x82de4518
 template void TScriptState_navigation<char_script_Human>::ExecuteMoves(float);
@@ -85,17 +85,17 @@ template void TScriptState_navigation<char_script_Human>::SetAnim();
 template TScriptState_navigation<char_script_Human>::TScriptState_navigation(char_script_Human*);
 // FUNCTION: SHH 0x10afbdf0 ?Init@?$TScriptState_hurt_nav@Uchar_script_Human@@@@UAEXXZ // FUNCTION: SHH360 0x82de4560
 template void TScriptState_hurt_nav<char_script_Human>::Init();
-// FUNCTION: SHH 0x10afbe10 ?Enter@?$TScriptState_hurt_nav@Uchar_script_Human@@@@UAEXXZ // STUB: SHH360 0x82de4568
+// FUNCTION: SHH 0x10afbe10 ?Enter@?$TScriptState_hurt_nav@Uchar_script_Human@@@@UAEXXZ // FUNCTION: SHH360 0x82de4568
 template void TScriptState_hurt_nav<char_script_Human>::Enter();
-// FUNCTION: SHH 0x10afbe80 ?Exit@?$TScriptState_hurt_nav@Uchar_script_Human@@@@UAEXXZ // STUB: SHH360 0x82de4590
+// FUNCTION: SHH 0x10afbe80 ?Exit@?$TScriptState_hurt_nav@Uchar_script_Human@@@@UAEXXZ // FUNCTION: SHH360 0x82de4590
 template void TScriptState_hurt_nav<char_script_Human>::Exit();
-// FUNCTION: SHH 0x10afc240 ?ScoreControl@?$TScriptState_hurt_nav@Uchar_script_Human@@@@UAE_NXZ // STUB: SHH360 0x82de4720
+// FUNCTION: SHH 0x10afc240 ?ScoreControl@?$TScriptState_hurt_nav@Uchar_script_Human@@@@UAE_NXZ // FUNCTION: SHH360 0x82de4720
 template bool TScriptState_hurt_nav<char_script_Human>::ScoreControl();
 // FUNCTION: SHH 0x10afcd80 ?ExecuteMoves@?$TScriptState_hurt_nav@Uchar_script_Human@@@@UAEXM@Z // FUNCTION: SHH360 0x82de4748
 template void TScriptState_hurt_nav<char_script_Human>::ExecuteMoves(float);
 // FUNCTION: SHH 0x10afcda0 ?DuringCommitted@?$TScriptState_hurt_nav@Uchar_script_Human@@@@UAEXM@Z // STUB: SHH360 0x82de71e0
 template void TScriptState_hurt_nav<char_script_Human>::DuringCommitted(float);
-// FUNCTION: SHH 0x10afbf00 ?SetAnim@?$TScriptState_hurt_nav@Uchar_script_Human@@@@UAEXXZ // STUB: SHH360 0x82de45f0
+// FUNCTION: SHH 0x10afbf00 ?SetAnim@?$TScriptState_hurt_nav@Uchar_script_Human@@@@UAEXXZ // FUNCTION: SHH360 0x82de45f0
 template void TScriptState_hurt_nav<char_script_Human>::SetAnim();
 // FUNCTION: SHH 0x10afd080 ??_G?$TScriptState_hurt_nav@Uchar_script_Human@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82de4900
 template TScriptState_hurt_nav<char_script_Human>::TScriptState_hurt_nav(char_script_Human*);
@@ -123,25 +123,25 @@ void char_script_Human::TickStateManager(float elapsed) // FUNCTION: SHH 0x10ae4
 void char_script_Human::ExecuteFirstScriptTick(float elapsed) // FUNCTION: SHH 0x10ae5320 // FUNCTION: SHH360 0x82ddec40
 { SCRIPT_CHARACTER_CONTEXT(char_script_Human); parent::ExecuteFirstScriptTick(elapsed); }
 
-bool char_script_Human::Item_IsSelectedInHand() // FUNCTION: SHH 0x10af35b0 // STUB: SHH360 0x82de2540
+bool char_script_Human::Item_IsSelectedInHand() // FUNCTION: SHH 0x10af35b0 // FUNCTION: SHH360 0x82de2540
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Human);
 	return c.Inventory_GetPickupID(0) == c.IV.Selected_PickupID;
 }
 
-bool char_script_Human::Item_IsShotgunInHand() // FUNCTION: SHH 0x10af37e0 // STUB: SHH360 0x82de27a0
+bool char_script_Human::Item_IsShotgunInHand() // FUNCTION: SHH 0x10af37e0 // FUNCTION: SHH360 0x82de27a0
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Human);
 	return c.Inventory_GetPickupID(0) == c.IV.Shotgun_ID;
 }
 
-bool char_script_Human::Item_IsAnythingInHand() // FUNCTION: SHH 0x10af3560 // STUB: SHH360 0x82de24e0
+bool char_script_Human::Item_IsAnythingInHand() // FUNCTION: SHH 0x10af3560 // FUNCTION: SHH360 0x82de24e0
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Human);
 	return c.Inventory_GetPickupID(0) != -1 || c.Inventory_GetPickupID(0) == c.IV.BareHands_ID;
 }
 
-bool char_script_Human::Item_CanEquipSelected() // FUNCTION: SHH 0x10af0f60 // STUB: SHH360 0x82de19c8
+bool char_script_Human::Item_CanEquipSelected() // FUNCTION: SHH 0x10af0f60 // FUNCTION: SHH360 0x82de19c8
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Human);
 	if (!c.IV.IsEquipped && c.IV.Selected_PickupID != -1)
@@ -149,56 +149,56 @@ bool char_script_Human::Item_CanEquipSelected() // FUNCTION: SHH 0x10af0f60 // S
 	return false;
 }
 
-bool char_script_Human::Item_Is1HTempInHand() // FUNCTION: SHH 0x10af3660 // STUB: SHH360 0x82de25f0
+bool char_script_Human::Item_Is1HTempInHand() // FUNCTION: SHH 0x10af3660 // FUNCTION: SHH360 0x82de25f0
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Human);
 	int unk3 = c.Inventory_GetPickupID(0);
 	return c.IV.pMe->Weapon_GetEquipType(unk3) == 5;
 }
 
-bool char_script_Human::Item_Is2HTempInHand() // FUNCTION: SHH 0x10af36a0 // STUB: SHH360 0x82de2638
+bool char_script_Human::Item_Is2HTempInHand() // FUNCTION: SHH 0x10af36a0 // FUNCTION: SHH360 0x82de2638
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Human);
 	int unk3 = c.Inventory_GetPickupID(0);
 	return c.IV.pMe->Weapon_GetEquipType(unk3) == 6;
 }
 
-bool char_script_Human::Item_Is1HMeleeInHand() // FUNCTION: SHH 0x10af36e0 // STUB: SHH360 0x82de2680
+bool char_script_Human::Item_Is1HMeleeInHand() // FUNCTION: SHH 0x10af36e0 // FUNCTION: SHH360 0x82de2680
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Human);
 	int bUnk = c.Inventory_GetPickupID(0);
 	return c.IV.pMe->Weapon_GetEquipType(bUnk) == 1;
 }
 
-bool char_script_Human::Item_Is2HMeleeInHand() // FUNCTION: SHH 0x10af3720 // STUB: SHH360 0x82de26c8
+bool char_script_Human::Item_Is2HMeleeInHand() // FUNCTION: SHH 0x10af3720 // FUNCTION: SHH360 0x82de26c8
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Human);
 	int unk3 = c.Inventory_GetPickupID(0);
 	return c.IV.pMe->Weapon_GetEquipType(unk3) == 2;
 }
 
-bool char_script_Human::Item_Is1HRangedInHand() // FUNCTION: SHH 0x10af3760 // STUB: SHH360 0x82de2710
+bool char_script_Human::Item_Is1HRangedInHand() // FUNCTION: SHH 0x10af3760 // FUNCTION: SHH360 0x82de2710
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Human);
 	int unk3 = c.Inventory_GetPickupID(0);
 	return c.IV.pMe->Weapon_GetEquipType(unk3) == 3;
 }
 
-bool char_script_Human::Item_Is2HRangedInHand() // FUNCTION: SHH 0x10af37a0 // STUB: SHH360 0x82de2758
+bool char_script_Human::Item_Is2HRangedInHand() // FUNCTION: SHH 0x10af37a0 // FUNCTION: SHH360 0x82de2758
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Human);
 	int unk3 = c.Inventory_GetPickupID(0);
 	return c.IV.pMe->Weapon_GetEquipType(unk3) == 4;
 }
 
-void char_script_Human::Ranged_Reset() // FUNCTION: SHH 0x10aed7e0 // STUB: SHH360 0x82de1348
+void char_script_Human::Ranged_Reset() // FUNCTION: SHH 0x10aed7e0 // FUNCTION: SHH360 0x82de1348
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Human);
 	c.lastAimZ = 0.0f;
 	c.lastAimX = 0.0f;
 }
 
-bool char_script_Human::Interact_IsActionTypeSet() // FUNCTION: SHH 0x10afa8d0 // STUB: SHH360 0x82dddcd0
+bool char_script_Human::Interact_IsActionTypeSet() // FUNCTION: SHH 0x10afa8d0 // FUNCTION: SHH360 0x82dddcd0
 {
 	return bInteract_Pickup || bInteract_Investigation || bInteract_IMS || bInteract_Trigger || bInteract_DropTemporary;
 }
@@ -209,7 +209,7 @@ bool char_script_Human::Item_IsReloading() // FUNCTION: SHH 0x10af3500 // FUNCTI
 	return c.IsLayeredSequencePlaying(1, false, sq_idx_Pistol_Reload_3rd) || c.IsLayeredSequencePlaying(1, false, sq_idx_Pistol_Reload_1st);
 }
 
-bool char_script_Human::Item_IsAiming() // FUNCTION: SHH 0x10af3410 // STUB: SHH360 0x82de2348
+bool char_script_Human::Item_IsAiming() // FUNCTION: SHH 0x10af3410 // FUNCTION: SHH360 0x82de2348
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Human);
 	return c.IV.IsEquipped && !c.IV.Firing && c.IV.FireTimer == 0 && !c.IV.Equipping && !c.IV.Packing && !c.SlotIsTweening(0) && !c.SlotIsTweening(1) && !c.SlotIsTweening(7);
@@ -221,14 +221,14 @@ bool char_script_Human::Item_IsFiring() // FUNCTION: SHH 0x10af34b0 // FUNCTION:
 	return c.IsSqCat(_sqcat_recoil, -1) || c.IsSqCat(_sqcat_recoil, 1);
 }
 
-bool char_script_Human::Item_Is1HTempSelected() // FUNCTION: SHH 0x10af35e0 // STUB: SHH360 0x82de2580
+bool char_script_Human::Item_Is1HTempSelected() // FUNCTION: SHH 0x10af35e0 // FUNCTION: SHH360 0x82de2580
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Human);
 	int unk3 = c.IV.Selected_PickupID;
 	return c.IV.pMe->Weapon_GetEquipType(unk3) == 5;
 }
 
-bool char_script_Human::Item_Is2HTempSelected() // FUNCTION: SHH 0x10af3620 // STUB: SHH360 0x82de25b8
+bool char_script_Human::Item_Is2HTempSelected() // FUNCTION: SHH 0x10af3620 // FUNCTION: SHH360 0x82de25b8
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Human);
 	int unk3 = c.IV.Selected_PickupID;
@@ -260,7 +260,7 @@ void char_script_Human::Item_ProcessControls() // FUNCTION: SHH 0x10af1160 // FU
 	c.Item_UpdateWeaponState();
 }
 
-bool char_script_Human::Ranged_HandleWeaponFire() // FUNCTION: SHH 0x10aefab0 // STUB: SHH360 0x82de5950
+bool char_script_Human::Ranged_HandleWeaponFire() // FUNCTION: SHH 0x10aefab0 // FUNCTION: SHH360 0x82de5950
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Human);
 	bool bFired = false;
@@ -281,7 +281,7 @@ void char_script_Human::Ranged_IncrementInaccuracy(int& rAccuracyMod, int iIncre
 	rAccuracyMod = MClamp(rAccuracyMod + iIncrement, 0, 10);
 }
 
-void char_script_Human::Item_SwitchToBareHands() // FUNCTION: SHH 0x10af29b0 // STUB: SHH360 0x82de4240
+void char_script_Human::Item_SwitchToBareHands() // FUNCTION: SHH 0x10af29b0 // FUNCTION: SHH360 0x82de4240
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Human);
 	c.RestoreOverriddenSequence(sq_idx_Pistol_Equip);
@@ -292,7 +292,7 @@ void char_script_Human::Item_SwitchToBareHands() // FUNCTION: SHH 0x10af29b0 // 
 	c.Item_UpdateWeaponOverrides(5);
 }
 
-void char_script_Human::Ranged_Reload() // FUNCTION: SHH 0x10aefa20 // STUB: SHH360 0x82de1838
+void char_script_Human::Ranged_Reload() // FUNCTION: SHH 0x10aefa20 // FUNCTION: SHH360 0x82de1838
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Human);
 	c.IV.State = STATE_Reloading;
@@ -316,7 +316,7 @@ void char_script_Human::Ranged_HandleShotgunFire(float rCenterSpread, float rWil
 		c.Ranged_FireWithPlayerEffects();
 }
 
-void char_script_Human::Melee_ResetAimBlendData() // FUNCTION: SHH 0x10aed3a0 // STUB: SHH360 0x82de0f70
+void char_script_Human::Melee_ResetAimBlendData() // FUNCTION: SHH 0x10aed3a0 // FUNCTION: SHH360 0x82de0f70
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Human);
 	c.tTargetBoneTimer = 0;
@@ -337,7 +337,7 @@ void char_script_Human::IMS_LadderSpeedScaler(const float rBonusSpeedMax) // FUN
 	c.Anim_SetSpeed(rProgress * rBonusSpeedMax + 1.0, 0);
 }
 
-void char_script_Human::PlayBreathingSounds() // FUNCTION: SHH 0x10af3e80 // STUB: SHH360 0x82de29f0
+void char_script_Human::PlayBreathingSounds() // FUNCTION: SHH 0x10af3e80 // FUNCTION: SHH360 0x82de29f0
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Human);
 	if (c.Sequence_GetTick(0) >= 52 && c.Player_Controlled() && c.GetID() == c.GetPlayerID() && c.nav_State == RUNNING && !c.SoundIsPlaying(c.sfxAlexBreath_Run))
@@ -361,7 +361,7 @@ bool char_script_Human::CheckActionPreconditions(EAIActionType action, TAIBrain&
 	return parent::CheckActionPreconditions(action, Brain);
 }
 
-void char_script_Human::Item_UnequipSelected(bool bPlayAnimation) // FUNCTION: SHH 0x10af10c0 // STUB: SHH360 0x82de3be0
+void char_script_Human::Item_UnequipSelected(bool bPlayAnimation) // FUNCTION: SHH 0x10af10c0 // FUNCTION: SHH360 0x82de3be0
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Human);
 	if (!bPlayAnimation && c.Item_IsAnythingInHand())
@@ -377,7 +377,7 @@ void char_script_Human::Item_UnequipSelected(bool bPlayAnimation) // FUNCTION: S
 	c.IV.ForcePack = bPlayAnimation;
 }
 
-bool char_script_Human::Ranged_Fire() // FUNCTION: SHH 0x10aef890 // STUB: SHH360 0x82de8250
+bool char_script_Human::Ranged_Fire() // FUNCTION: SHH 0x10aef890 // FUNCTION: SHH360 0x82de8250
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Human);
 	if (c.IV.Aiming && c.IV.AimTimer == 0)
@@ -394,7 +394,7 @@ bool char_script_Human::Ranged_Fire() // FUNCTION: SHH 0x10aef890 // STUB: SHH36
 	return false;
 }
 
-bool char_script_Human::Item_IsPacking() // FUNCTION: SHH 0x10af3360 // STUB: SHH360 0x82de2290
+bool char_script_Human::Item_IsPacking() // FUNCTION: SHH 0x10af3360 // FUNCTION: SHH360 0x82de2290
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Human);
 	bool bPacking = c.IsCurSequence(c.IV.PackPtr);
@@ -415,7 +415,7 @@ bool char_script_Human::Item_IsPacking() // FUNCTION: SHH 0x10af3360 // STUB: SH
 	return bPacking;
 }
 
-void char_script_Human::UpdateSmokeReaction() // FUNCTION: SHH 0x10ae62c0 // STUB: SHH360 0x82ddec50
+void char_script_Human::UpdateSmokeReaction() // FUNCTION: SHH 0x10ae62c0 // FUNCTION: SHH360 0x82ddec50
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Human);
 	if (!c.IsSqCat(_sqcat_reaction, -1))
@@ -432,7 +432,7 @@ void char_script_Human::UpdateSmokeReaction() // FUNCTION: SHH 0x10ae62c0 // STU
 	}
 }
 
-void char_script_Human::Interact_DetectActionDoubleTap() // FUNCTION: SHH 0x10aefcd0 // STUB: SHH360 0x82de1910
+void char_script_Human::Interact_DetectActionDoubleTap() // FUNCTION: SHH 0x10aefcd0 // FUNCTION: SHH360 0x82de1910
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Human);
 	bool bActionTapped = c.gbCommand_WasOn(SCRIPT_COMMAND_ACTION, 0, 0, 2);
@@ -480,7 +480,7 @@ void char_script_Human::Item_UpdateEquipmentStatus() // FUNCTION: SHH 0x10af11b0
 	c.IV.UpdateAvailabilties();
 }
 
-void char_script_Human::Ranged_FireWithPlayerEffects() // FUNCTION: SHH 0x10aef940 // STUB: SHH360 0x82de1728
+void char_script_Human::Ranged_FireWithPlayerEffects() // FUNCTION: SHH 0x10aef940 // FUNCTION: SHH360 0x82de1728
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Human);
 	if (c.Weapon_IsNewWeapon())
@@ -496,7 +496,7 @@ void char_script_Human::Ranged_FireWithPlayerEffects() // FUNCTION: SHH 0x10aef9
 	}
 }
 
-void char_script_Human::DetermineWoundDamageType(bool& bHandled, EAICharClass& attackerCharacterClass, TIDString& weaponName, unsigned int& hitLocation, TIDString& damageType, short boneIndex, const TVector& impactPos, const TVector& impactNormal, int& powerLevel) // FUNCTION: SHH 0x10ae4cc0 // STUB: SHH360 0x82dde9f8
+void char_script_Human::DetermineWoundDamageType(bool& bHandled, EAICharClass& attackerCharacterClass, TIDString& weaponName, unsigned int& hitLocation, TIDString& damageType, short boneIndex, const TVector& impactPos, const TVector& impactNormal, int& powerLevel) // FUNCTION: SHH 0x10ae4cc0 // FUNCTION: SHH360 0x82dde9f8
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Human);
 	if (c.bImmunityOn && c.IsSqCat(_sqcat_block, -1))
@@ -505,7 +505,7 @@ void char_script_Human::DetermineWoundDamageType(bool& bHandled, EAICharClass& a
 		parent::DetermineWoundDamageType(bHandled, attackerCharacterClass, weaponName, hitLocation, damageType, boneIndex, impactPos, impactNormal, powerLevel);
 }
 
-void char_script_Human::Melee_DefenseRotateScaled(bool bDodgeRoll) // FUNCTION: SHH 0x10ae87a0 // STUB: SHH360 0x82ddff78
+void char_script_Human::Melee_DefenseRotateScaled(bool bDodgeRoll) // FUNCTION: SHH 0x10ae87a0 // FUNCTION: SHH360 0x82ddff78
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Human);
 	if (c.stalkTarget == 0)
@@ -533,7 +533,7 @@ void char_script_Human::Item_UpdateTarget() // FUNCTION: SHH 0x10af1440 // FUNCT
 	c.SetWeaponTarget(vTargetLoc);
 }
 
-bool char_script_Human::Melee_ValidateCharacterDefense() // FUNCTION: SHH 0x10aea720 // STUB: SHH360 0x82de7738
+bool char_script_Human::Melee_ValidateCharacterDefense() // FUNCTION: SHH 0x10aea720 // FUNCTION: SHH360 0x82de7738
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Human);
 	bool bReturn = false;
@@ -553,7 +553,7 @@ bool char_script_Human::Melee_ValidateCharacterDefense() // FUNCTION: SHH 0x10ae
 	return bReturn;
 }
 
-bool char_script_Human::Ranged_UpdateAIInput(TAIBrain& Brain) // FUNCTION: SHH 0x10aee2d0 // STUB: SHH360 0x82de53d8
+bool char_script_Human::Ranged_UpdateAIInput(TAIBrain& Brain) // FUNCTION: SHH 0x10aee2d0 // FUNCTION: SHH360 0x82de53d8
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Human);
 	const bool bTargetIsClose = c.Target_DistanceWithin(200.0f, -1);
@@ -633,7 +633,7 @@ bool char_script_Human::Ranged_UpdateAIInput(TAIBrain& Brain) // FUNCTION: SHH 0
 	return false;
 }
 
-void char_script_Human::Ranged_UpdateReticule() // FUNCTION: SHH 0x10aeec80 // STUB: SHH360 0x82de1360
+void char_script_Human::Ranged_UpdateReticule() // FUNCTION: SHH 0x10aeec80 // FUNCTION: SHH360 0x82de1360
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Human);
 	if (c.Player_Controlled() && c.GetID() == c.GetPlayerID() && c.IV.ReticuleEnabled)
@@ -652,7 +652,7 @@ void char_script_Human::Ranged_UpdateReticule() // FUNCTION: SHH 0x10aeec80 // S
 	}
 }
 
-bool char_script_Human::Melee_ValidatePipeOrderDefense() // FUNCTION: SHH 0x10aea830 // STUB: SHH360 0x82de7840
+bool char_script_Human::Melee_ValidatePipeOrderDefense() // FUNCTION: SHH 0x10aea830 // FUNCTION: SHH360 0x82de7840
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Human);
 	bool bReturnValue = false;
@@ -675,7 +675,7 @@ bool char_script_Human::Melee_ValidatePipeOrderDefense() // FUNCTION: SHH 0x10ae
 	return bReturnValue;
 }
 
-void char_script_Human::Ally_RegenerateHealth() // FUNCTION: SHH 0x10ae6d10 // STUB: SHH360 0x82de7460
+void char_script_Human::Ally_RegenerateHealth() // FUNCTION: SHH 0x10ae6d10 // FUNCTION: SHH360 0x82de7460
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Human);
 	if (c.IsSqCat(TBitField<96>(_sqcat_reaction, _sqcat_grabreact), 0))
@@ -699,7 +699,7 @@ void char_script_Human::Ally_RegenerateHealth() // FUNCTION: SHH 0x10ae6d10 // S
 	}
 }
 
-bool char_script_Human::Ranged_HandleAutomaticFire() // FUNCTION: SHH 0x10aefb90 // STUB: SHH360 0x82de37d0
+bool char_script_Human::Ranged_HandleAutomaticFire() // FUNCTION: SHH 0x10aefb90 // FUNCTION: SHH360 0x82de37d0
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Human);
 	bool bFired = false;
@@ -723,7 +723,7 @@ bool char_script_Human::Ranged_HandleAutomaticFire() // FUNCTION: SHH 0x10aefb90
 	return bFired;
 }
 
-void char_script_Human::Item_SwitchEquipTypeImmediate(int iPickupID) // FUNCTION: SHH 0x10af1c80 // STUB: SHH360 0x82de87f0
+void char_script_Human::Item_SwitchEquipTypeImmediate(int iPickupID) // FUNCTION: SHH 0x10af1c80 // FUNCTION: SHH360 0x82de87f0
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Human);
 	if (iPickupID == -1)
@@ -755,7 +755,7 @@ void char_script_Human::Item_SwitchEquipTypeImmediate(int iPickupID) // FUNCTION
 	c.IV.ResetEquipData();
 }
 
-void char_script_Human::Melee_UpdateAttackDelay() // FUNCTION: SHH 0x10ae7970 // STUB: SHH360 0x82ddf350
+void char_script_Human::Melee_UpdateAttackDelay() // FUNCTION: SHH 0x10ae7970 // FUNCTION: SHH360 0x82ddf350
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Human);
 	if (c.IsCharacterPipeOrder())
@@ -782,7 +782,7 @@ void char_script_Human::Melee_UpdateAttackDelay() // FUNCTION: SHH 0x10ae7970 //
 	}
 }
 
-void char_script_Human::InitCollision() // FUNCTION: SHH 0x10adab80 // STUB: SHH360 0x82dddd88
+void char_script_Human::InitCollision() // FUNCTION: SHH 0x10adab80 // FUNCTION: SHH360 0x82dddd88
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Human);
 	m_capsule_Dbind_hips = DefineCollisionCapsule("Dbind_hips", 0x8010);
@@ -802,7 +802,7 @@ void char_script_Human::InitCollision() // FUNCTION: SHH 0x10adab80 // STUB: SHH
 	m_capsule_Dbind_rightHand = DefineCollisionCapsule("Dbind_rightHand", 0x4000010);
 }
 
-bool char_script_Human::IsMoveConditionMet(unsigned int moveCondition, float damage, unsigned int hitLocation, int stun) // FUNCTION: SHH 0x10adde60 // STUB: SHH360 0x82dde858
+bool char_script_Human::IsMoveConditionMet(unsigned int moveCondition, float damage, unsigned int hitLocation, int stun) // FUNCTION: SHH 0x10adde60 // FUNCTION: SHH360 0x82dde858
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Human);
 	bool pass = true;
@@ -820,7 +820,7 @@ bool char_script_Human::IsMoveConditionMet(unsigned int moveCondition, float dam
 	return pass;
 }
 
-void char_script_Human::Melee_DefenseHandleExit() // FUNCTION: SHH 0x10aea150 // STUB: SHH360 0x82de0958
+void char_script_Human::Melee_DefenseHandleExit() // FUNCTION: SHH 0x10aea150 // FUNCTION: SHH360 0x82de0958
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Human);
 	bool bDirTrans = c.bDirTransFromOmniDodge;
@@ -845,7 +845,7 @@ void char_script_Human::Melee_DefenseHandleExit() // FUNCTION: SHH 0x10aea150 //
 	}
 }
 
-void char_script_Human::Head_UpdateTracking() // FUNCTION: SHH 0x10ae5d20 // STUB: SHH360 0x82de4bf0
+void char_script_Human::Head_UpdateTracking() // FUNCTION: SHH 0x10ae5d20 // FUNCTION: SHH360 0x82de4bf0
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Human);
 	bool bPlayerControlled = c.Player_Controlled();
@@ -867,7 +867,7 @@ void char_script_Human::Head_UpdateTracking() // FUNCTION: SHH 0x10ae5d20 // STU
 	c.bHeadTracking = c.HV.LastX != 0.0f || c.HV.LastZ != 0.0f;
 }
 
-void char_script_Human::Item_PlayEquipSFX() // FUNCTION: SHH 0x10af2080 // STUB: SHH360 0x82de19f0
+void char_script_Human::Item_PlayEquipSFX() // FUNCTION: SHH 0x10af2080 // FUNCTION: SHH360 0x82de19f0
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Human);
 	if (c.IsFirstFrame())
@@ -980,7 +980,7 @@ void char_script_Human::IMS_HandleAttachAttempt() // FUNCTION: SHH 0x10ae6f00 //
 		c.replicatedControls = c.IMSControls;
 }
 
-int char_script_Human::Melee_SelectDodgeDirection() // FUNCTION: SHH 0x10aeab10 // STUB: SHH360 0x82de0b38
+int char_script_Human::Melee_SelectDodgeDirection() // FUNCTION: SHH 0x10aeab10 // FUNCTION: SHH360 0x82de0b38
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Human);
 	int iDodgeDir = 0;
@@ -1073,7 +1073,7 @@ int char_script_Human::Melee_SelectDodgeDirection() // FUNCTION: SHH 0x10aeab10 
 	return iDodgeDir;
 }
 
-void char_script_Human::Item_UpdateWeaponOverrides(int iTweenFrames) // FUNCTION: SHH 0x10af2a30 // STUB: SHH360 0x82de1de0
+void char_script_Human::Item_UpdateWeaponOverrides(int iTweenFrames) // FUNCTION: SHH 0x10af2a30 // FUNCTION: SHH360 0x82de1de0
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Human);
 	short sBaseSeq = c.GetBaseSeqIndex();
@@ -1166,7 +1166,7 @@ void char_script_Human::Item_UpdateWeaponOverrides(int iTweenFrames) // FUNCTION
 	}
 }
 
-bool char_script_Human::Melee_ValidatePerfectDefense(int iDir1, int iDir2, int iDir3, int iDir4, bool bStalkNeeded) // FUNCTION: SHH 0x10aea250 // STUB: SHH360 0x82dea470
+bool char_script_Human::Melee_ValidatePerfectDefense(int iDir1, int iDir2, int iDir3, int iDir4, bool bStalkNeeded) // FUNCTION: SHH 0x10aea250 // FUNCTION: SHH360 0x82dea470
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Human);
 	bool bFront = iDir1 == 1 || iDir2 == 1 || iDir3 == 1 || iDir4 == 1 ? true : false;
@@ -1222,7 +1222,7 @@ bool char_script_Human::Melee_ValidatePerfectDefense(int iDir1, int iDir2, int i
 	return false;
 }
 
-void char_script_Human::Item_ProcessEquipControls() // FUNCTION: SHH 0x10af1580 // STUB: SHH360 0x82deac68
+void char_script_Human::Item_ProcessEquipControls() // FUNCTION: SHH 0x10af1580 // FUNCTION: SHH360 0x82deac68
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Human);
 	if (c.AI_GetCharClass() == CHARCLASS_Alex && c.Player_Controlled() && !c.IV.IsBusy() && c.tCoughTimer.time == 0.0f)
@@ -1368,7 +1368,7 @@ void char_script_Human::Ranged_UpdateAutomaticFireRate() // FUNCTION: SHH 0x10ae
 		c.IV.TicksUntilNextPoll--;
 }
 
-bool char_script_Human::Ranged_ProcessControls() // FUNCTION: SHH 0x10aee9b0 // STUB: SHH360 0x82dea8f0
+bool char_script_Human::Ranged_ProcessControls() // FUNCTION: SHH 0x10aee9b0 // FUNCTION: SHH360 0x82dea8f0
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Human);
 	bool bFullAuto = c.Item_IsFullAutoInHand();
@@ -1393,7 +1393,7 @@ bool char_script_Human::Ranged_ProcessControls() // FUNCTION: SHH 0x10aee9b0 // 
 	return false;
 }
 
-bool char_script_Human::Ranged_IsTryingToReload() // FUNCTION: SHH 0x10aef740 // STUB: SHH360 0x82de1548
+bool char_script_Human::Ranged_IsTryingToReload() // FUNCTION: SHH 0x10aef740 // FUNCTION: SHH360 0x82de1548
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Human);
 	if (!c.IV.IsEquipped || c.IV.IsBusy() || c.tCoughTimer.time != 0.0f || c.Item_IsMeleeInHand())
@@ -1404,7 +1404,7 @@ bool char_script_Human::Ranged_IsTryingToReload() // FUNCTION: SHH 0x10aef740 //
 	return bReloadPressed;
 }
 
-bool char_script_Human::Ranged_IsTryingToFire() // FUNCTION: SHH 0x10aef590 // STUB: SHH360 0x82de57f0
+bool char_script_Human::Ranged_IsTryingToFire() // FUNCTION: SHH 0x10aef590 // FUNCTION: SHH360 0x82de57f0
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Human);
 	const bool bNoTarget = c.IV.TargetState == 0;
@@ -1436,7 +1436,7 @@ bool char_script_Human::Interact_DetermineActionType() // FUNCTION: SHH 0x10aeff
 	return c.Interact_IsActionTypeSet();
 }
 
-bool char_script_Human::Melee_IsDodgeDirectionPerfect(int iTestDirection) // FUNCTION: SHH 0x10aea950 // STUB: SHH360 0x82de0a08
+bool char_script_Human::Melee_IsDodgeDirectionPerfect(int iTestDirection) // FUNCTION: SHH 0x10aea950 // FUNCTION: SHH360 0x82de0a08
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Human);
 	if (c.iPerfectDodgeDirs == 20)
@@ -1452,7 +1452,7 @@ bool char_script_Human::Melee_IsDodgeDirectionPerfect(int iTestDirection) // FUN
 	return false;
 }
 
-void char_script_Human::Item_UpdateWeaponState() // FUNCTION: SHH 0x10af12a0 // STUB: SHH360 0x82dee8c0
+void char_script_Human::Item_UpdateWeaponState() // FUNCTION: SHH 0x10af12a0 // FUNCTION: SHH360 0x82dee8c0
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Human);
 	if (c.Dialogue_IsActive())
@@ -1490,7 +1490,7 @@ void char_script_Human::Item_UpdateWeaponState() // FUNCTION: SHH 0x10af12a0 // 
 	}
 }
 
-void char_script_Human::Melee_HandleGetUpSpeed() // FUNCTION: SHH 0x10aed460 // STUB: SHH360 0x82de0fd8
+void char_script_Human::Melee_HandleGetUpSpeed() // FUNCTION: SHH 0x10aed460 // FUNCTION: SHH360 0x82de0fd8
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Human);
 	if (!c.Player_Controlled())
@@ -1501,7 +1501,7 @@ void char_script_Human::Melee_HandleGetUpSpeed() // FUNCTION: SHH 0x10aed460 // 
 		c.Anim_SetSpeed(c.rGetUp_AnimSpeed, 0);
 }
 
-void char_script_Human::Melee_HandleGetUpSpeedVsSiam() // FUNCTION: SHH 0x10aed620 // STUB: SHH360 0x82de1190
+void char_script_Human::Melee_HandleGetUpSpeedVsSiam() // FUNCTION: SHH 0x10aed620 // FUNCTION: SHH360 0x82de1190
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Human);
 	if (!c.Player_Controlled())
@@ -1512,7 +1512,7 @@ void char_script_Human::Melee_HandleGetUpSpeedVsSiam() // FUNCTION: SHH 0x10aed6
 		c.Anim_SetSpeed(c.rGetUp_AnimSpeed, 0);
 }
 
-void char_script_Human::Item_SwitchToMelee() // FUNCTION: SHH 0x10af2750 // STUB: SHH360 0x82de4060
+void char_script_Human::Item_SwitchToMelee() // FUNCTION: SHH 0x10af2750 // FUNCTION: SHH360 0x82de4060
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Human);
 	if (c.IV.Selected_PickupID == c.IV.LargeKnife_ID || c.IV.Selected_PickupID == c.IV.Dagger_ID)
@@ -1547,7 +1547,7 @@ void char_script_Human::Item_SwitchToMelee() // FUNCTION: SHH 0x10af2750 // STUB
 	c.Item_UpdateWeaponOverrides(5);
 }
 
-void char_script_Human::Item_EquipSelected(bool bPlayAnimation) // FUNCTION: SHH 0x10af0fa0 // STUB: SHH360 0x82de59c8
+void char_script_Human::Item_EquipSelected(bool bPlayAnimation) // FUNCTION: SHH 0x10af0fa0 // FUNCTION: SHH360 0x82de59c8
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Human);
 	if (!bPlayAnimation && !c.Item_IsSelectedInHand())
@@ -1571,7 +1571,7 @@ void char_script_Human::Item_EquipSelected(bool bPlayAnimation) // FUNCTION: SHH
 	c.IV.ForceEquip = bPlayAnimation;
 }
 
-bool char_script_Human::Melee_DefenseValid() // FUNCTION: SHH 0x10ae7d80 // STUB: SHH360 0x82de7580
+bool char_script_Human::Melee_DefenseValid() // FUNCTION: SHH 0x10ae7d80 // FUNCTION: SHH360 0x82de7580
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Human);
 	bool bTargetAttacking = c.Target_IsSqCat(_sqcat_attack, -1) && !c.Target_IsSqCat(TBitField<96>(_sqcat_dodge, _sqcat_block), -1) ? true : false;
@@ -1598,7 +1598,7 @@ bool char_script_Human::Interact_ValidateStatusAndInput() // FUNCTION: SHH 0x10a
 	return true;
 }
 
-bool char_script_Human::Item_IsWeaponInHand(int iWeaponType, int iTarget) // FUNCTION: SHH 0x10af3830 // STUB: SHH360 0x82de27e8
+bool char_script_Human::Item_IsWeaponInHand(int iWeaponType, int iTarget) // FUNCTION: SHH 0x10af3830 // FUNCTION: SHH360 0x82de27e8
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Human);
 	const bool bOtherTarget = iTarget > 0;
@@ -1645,7 +1645,7 @@ bool char_script_Human::Item_IsWeaponInHand(int iWeaponType, int iTarget) // FUN
 	return bWeaponInHand;
 }
 
-void char_script_Human::Item_SwitchToRanged() // FUNCTION: SHH 0x10af24a0 // STUB: SHH360 0x82de3e00
+void char_script_Human::Item_SwitchToRanged() // FUNCTION: SHH 0x10af24a0 // FUNCTION: SHH360 0x82de3e00
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Human);
 	if (c.IV.Selected_PickupID == c.IV.Shotgun_ID)
@@ -1767,7 +1767,7 @@ void char_script_Human::Valve_TurnStruggleReverse() // FUNCTION: SHH 0x10af3c50 
 	}
 }
 
-void char_script_Human::Melee_DefenseOfferEarlyExit(int iExitOverride) // FUNCTION: SHH 0x10ae9f30 // STUB: SHH360 0x82de5178
+void char_script_Human::Melee_DefenseOfferEarlyExit(int iExitOverride) // FUNCTION: SHH 0x10ae9f30 // FUNCTION: SHH360 0x82de5178
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Human);
 	bool bDodgeRoll = c.IsCurSequence(sq_idx_DodgeRoll_Forward) || c.IsCurSequence(sq_idx_DodgeRoll_Backward) || c.IsCurSequence(sq_idx_DodgeRoll_Left) || c.IsCurSequence(sq_idx_DodgeRoll_Right) || c.IsCurSequence(sq_idx_DodgeRoll_Omni) ? true : false;
@@ -1796,7 +1796,7 @@ bool char_script_Human::Item_IsEquipping() // FUNCTION: SHH 0x10af30d0 // FUNCTI
 	return bEquippingFromInventory || bEquippingFromWorld;
 }
 
-void char_script_Human::Interact_CheckReachForPickup() // FUNCTION: SHH 0x10af0990 // STUB: SHH360 0x82deaab8
+void char_script_Human::Interact_CheckReachForPickup() // FUNCTION: SHH 0x10af0990 // FUNCTION: SHH360 0x82deaab8
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Human);
 	if (c.IV.Grab_ObjectID == 0)
@@ -1840,7 +1840,7 @@ void char_script_Human::Interact_CheckReachForPickup() // FUNCTION: SHH 0x10af09
 	c.IV.ResetGrabData();
 }
 
-void char_script_Human::Item_SwitchEquipType(bool bPlayAnimation) // FUNCTION: SHH 0x10af1dd0 // STUB: SHH360 0x82de5ad0
+void char_script_Human::Item_SwitchEquipType(bool bPlayAnimation) // FUNCTION: SHH 0x10af1dd0 // FUNCTION: SHH360 0x82de5ad0
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Human);
 	if (!c.IV.IsEquipped)
@@ -1967,7 +1967,7 @@ void char_script_Human::Melee_OfferAttacks() // FUNCTION: SHH 0x10ae8260 // STUB
 	}
 }
 
-void char_script_Human::Melee_OfferGroundAttacks() // FUNCTION: SHH 0x10ae85f0 // STUB: SHH360 0x82ddfcd8
+void char_script_Human::Melee_OfferGroundAttacks() // FUNCTION: SHH 0x10ae85f0 // FUNCTION: SHH360 0x82ddfcd8
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Human);
 	if (c.Item_IsWeaponInHand(2, -1))
@@ -2112,7 +2112,7 @@ bool char_script_Human::Melee_IsMoveUnlocked(int iWeaponType, int iMove) // FUNC
 	return true;
 }
 
-bool char_script_Human::Melee_AttackValid() // FUNCTION: SHH 0x10ae7ab0 // STUB: SHH360 0x82de4ee0
+bool char_script_Human::Melee_AttackValid() // FUNCTION: SHH 0x10ae7ab0 // FUNCTION: SHH360 0x82de4ee0
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Human);
 	if (c.Player_Controlled() && c.GetID() == c.GetPlayerID() && c.AI_GetCharClass() == CHARCLASS_Alex && c.bReadyToUseIMS)
@@ -2127,7 +2127,7 @@ bool char_script_Human::Melee_AttackValid() // FUNCTION: SHH 0x10ae7ab0 // STUB:
 	return true;
 }
 
-void char_script_Human::UpdateVariables(float elapsed) // FUNCTION: SHH 0x10ae4fb0 // STUB: SHH360 0x82de2c40
+void char_script_Human::UpdateVariables(float elapsed) // FUNCTION: SHH 0x10ae4fb0 // FUNCTION: SHH360 0x82de2c40
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Human);
 	parent::UpdateVariables(elapsed);
@@ -2196,7 +2196,7 @@ void char_script_Human::UpdateVariables(float elapsed) // FUNCTION: SHH 0x10ae4f
 		c.Melee_UpdateAttackDelay();
 }
 
-void char_script_Human::InitInLevel() // FUNCTION: SHH 0x10add940 // STUB: SHH360 0x82dde2d8
+void char_script_Human::InitInLevel() // FUNCTION: SHH 0x10add940 // FUNCTION: SHH360 0x82dde2d8
 {
 	parent::InitInLevel();
 	SCRIPT_CHARACTER_CONTEXT(char_script_Human);
@@ -2296,7 +2296,7 @@ void char_script_Human::PreCache() // FUNCTION: SHH 0x10adad30 // FUNCTION: SHH3
 	c.FX_PreCache(TIDStringLiteral("IDS_FX_SPARKS_SAW01"));
 }
 
-void char_script_Human::Melee_StoreInput() // FUNCTION: SHH 0x10ae74d0 // STUB: SHH360 0x82ddf090
+void char_script_Human::Melee_StoreInput() // FUNCTION: SHH 0x10ae74d0 // FUNCTION: SHH360 0x82ddf090
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Human);
 	c.bLightAttack = c.gbCommand_WasOn(5, 10, 0, 2) && !(c.giCommand_On(10, 0) > 0);
@@ -2338,7 +2338,7 @@ void char_script_Human::Melee_StoreInput() // FUNCTION: SHH 0x10ae74d0 // STUB: 
 
 
 
-void char_script_Human::ExecuteConditionalScripts(float elapsed) // FUNCTION: SHH 0x10ae5350 // STUB: SHH360 0x82defb00
+void char_script_Human::ExecuteConditionalScripts(float elapsed) // FUNCTION: SHH 0x10ae5350 // FUNCTION: SHH360 0x82defb00
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Human);
 	parent::ExecuteConditionalScripts(elapsed);
@@ -2798,7 +2798,7 @@ void char_script_Human::Nav_DodgeRollControl() // FUNCTION: SHH 0x10ae6540 // ST
 
 
 
-void char_script_Human::InitScript() // FUNCTION: SHH 0x10adb140 // STUB: SHH360 0x82deeaa0
+void char_script_Human::InitScript() // FUNCTION: SHH 0x10adb140 // FUNCTION: SHH360 0x82deeaa0
 {
 	parent::InitScript();
 	SCRIPT_CHARACTER_CONTEXT(char_script_Human);
@@ -4196,7 +4196,7 @@ void char_script_Human::HandleAction(EAIActionType action, EAIScriptEvent event,
 
 
 
-void char_script_Human::Melee_SelectTargetBone(TVector& vSourcePos, TVector& vTargetPos, bool bAllowAnyBone) // FUNCTION: SHH 0x10aeb0d0 // STUB: SHH360 0x82de7968
+void char_script_Human::Melee_SelectTargetBone(TVector& vSourcePos, TVector& vTargetPos, bool bAllowAnyBone) // FUNCTION: SHH 0x10aeb0d0 // FUNCTION: SHH360 0x82de7968
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Human);
 	TVector vMyOriginPos = c.GetCharacterPosition(-1);
@@ -4666,7 +4666,7 @@ void char_script_Human::Melee_UpdateAimBlend() // FUNCTION: SHH 0x10aebb30 // ST
 
 
 
-void char_script_Human::Ranged_UpdateAimBlend() // FUNCTION: SHH 0x10aed820 // STUB: SHH360 0x82de3278
+void char_script_Human::Ranged_UpdateAimBlend() // FUNCTION: SHH 0x10aed820 // FUNCTION: SHH360 0x82de3278
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Human);
 	if (c.Player_Controlled() && c.GetID() == c.GetPlayerID())
@@ -4770,7 +4770,7 @@ void char_script_Human::Ranged_UpdateAimBlend() // FUNCTION: SHH 0x10aed820 // S
 		c.UpdateBlendRatio(1, 1.0f);
 	}
 }
-bool char_script_Human::Script_ExecuteScript(const TIDString& ScriptName, void* __pOptionalData) // FUNCTION: SHH 0x10adfd80 // STUB: SHH360 0x82deb128
+bool char_script_Human::Script_ExecuteScript(const TIDString& ScriptName, void* __pOptionalData) // FUNCTION: SHH 0x10adfd80 // FUNCTION: SHH360 0x82deb128
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Human);
 	if (ScriptName == TIDStringLiteral("PickupWorldItem"))
@@ -5725,9 +5725,9 @@ void char_script_Human::Interact_EquipPickupFromWorld() // FUNCTION: SHH 0x10af0
 	c.IV.ResetGrabData();
 }
 
-// FUNCTION: SHH 0x10afb360 ?ExecuteNavigation@?$TScriptState_navigation@Uchar_script_Human@@@@UAEXM@Z // STUB: SHH360 0x82de67b8
+// FUNCTION: SHH 0x10afb360 ?ExecuteNavigation@?$TScriptState_navigation@Uchar_script_Human@@@@UAEXM@Z // FUNCTION: SHH360 0x82de67b8
 template void TScriptState_navigation<char_script_Human>::ExecuteNavigation(float);
-// FUNCTION: SHH 0x10afc290 ?ExecuteNavigation@?$TScriptState_hurt_nav@Uchar_script_Human@@@@UAEXM@Z // code exact; frame 0xec vs 0xe8: the declined-inline reserve above the temps is 0x5c against 0x58 // STUB: SHH360 0x82de6d08
+// FUNCTION: SHH 0x10afc290 ?ExecuteNavigation@?$TScriptState_hurt_nav@Uchar_script_Human@@@@UAEXM@Z // code exact; frame 0xec vs 0xe8: the declined-inline reserve above the temps is 0x5c against 0x58 // FUNCTION: SHH360 0x82de6d08
 template void TScriptState_hurt_nav<char_script_Human>::ExecuteNavigation(float);
 
 // Inline and compiler-generated functions emitted by this object.

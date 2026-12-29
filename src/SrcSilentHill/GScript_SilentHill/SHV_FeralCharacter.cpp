@@ -8,7 +8,7 @@
 #include "../../SrcCore/GCore/AIBrain.h"
 #include "../../SrcCore/GCore/AIAttributes.h"
 #include "SHV_SequenceCategories.h"
-// FUNCTION: SHH 0x10962f20 ?Construct@?$TScriptCharacterDefImpl@Uchar_script_Feral@@@scripting@@UAEPAUTScriptCharacter@2@XZ // STUB: SHH360 0x82cd82a8
+// FUNCTION: SHH 0x10962f20 ?Construct@?$TScriptCharacterDefImpl@Uchar_script_Feral@@@scripting@@UAEPAUTScriptCharacter@2@XZ // FUNCTION: SHH360 0x82cd82a8
 static scripting::TScriptCharacterDefImpl<char_script_Feral> tmp_cs_Feral_("Feral"); bool char_script_Feral::m_unDeadStripped; SCRIPT_CHARACTER_CLASS_INFO(char_script_Feral) // FUNCTION: SHH 0x1095f680 // FUNCTION: SHH 0x1095f700 // FUNCTION: SHH360 0x82cd8768 // FUNCTION: SHH360 0x82cd9fc0 // FUNCTION: SHH360 0x82cd81a0
 	m_classInfo->m_attackTable.Add("a_Feral");
 	m_classInfo->m_reactionTable.Add("r_Feral");
@@ -32,7 +32,7 @@ void char_script_Feral::AddStates() // FUNCTION: SHH 0x1095f7c0 // FUNCTION: SHH
 	TScriptState_nightmare_death<char_script_Feral>* new_state_nightmare_death = new TScriptState_nightmare_death<char_script_Feral>(this); AddState(new_state_nightmare_death); // FUNCTION: SHH360 0x82cd8db0 // FUNCTION: SHH360 0x82cd8e88
 
 }
-void char_script_Feral::InitCollision() // FUNCTION: SHH 0x1095fac0 // STUB: SHH360 0x82cd7d50
+void char_script_Feral::InitCollision() // FUNCTION: SHH 0x1095fac0 // FUNCTION: SHH360 0x82cd7d50
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Feral);
 	m_capsule_Dhips = DefineCollisionCapsule("Dhips", 0xf040);
@@ -129,7 +129,7 @@ void char_script_Feral::TickScript(float elapsed) // FUNCTION: SHH 0x109603e0 //
 	else
 		c.AI_GetAttributes().Set_Nav_UseSplines(true);
 }
-bool char_script_Feral::IsMoveConditionMet(unsigned int moveCondition, float damage, unsigned int hitLocation, int stun) // FUNCTION: SHH 0x109604e0 // STUB: SHH360 0x82cd8028
+bool char_script_Feral::IsMoveConditionMet(unsigned int moveCondition, float damage, unsigned int hitLocation, int stun) // FUNCTION: SHH 0x109604e0 // FUNCTION: SHH360 0x82cd8028
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Feral);
 	bool pass = true;
@@ -216,7 +216,7 @@ void char_script_Feral::HandleWoundDamageType(bool& bHandled, EAICharClass& atta
 // FUNCTION: SHH 0x10961080 ?GetParentTypeInfo@?$TScriptStateImpl@Uchar_script_Feral@@@scripting@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82cd8a08
 // FUNCTION: SHH 0x109610b0 ?GetTypeName@?$TScriptStateImpl@Uchar_script_Feral@@@scripting@@UAEPBDXZ // FUNCTION: SHH360 0x82cd8370
 // FUNCTION: SHH 0x109610d0 ?Init@?$TScriptState_feral_idle@Uchar_script_Feral@@@@UAEXXZ // FUNCTION: SHH360 0x82cd8a70
-// FUNCTION: SHH 0x109610f0 ?Enter@?$TScriptState_feral_idle@Uchar_script_Feral@@@@UAEXXZ // STUB: SHH360 0x82cd8a78
+// FUNCTION: SHH 0x109610f0 ?Enter@?$TScriptState_feral_idle@Uchar_script_Feral@@@@UAEXXZ // FUNCTION: SHH360 0x82cd8a78
 // FUNCTION: SHH 0x10961150 ?Exit@?$TScriptState_feral_idle@Uchar_script_Feral@@@@UAEXXZ // FUNCTION: SHH360 0x82cd8ac0
 // FUNCTION: SHH 0x10961170 ?SetAnim@?$TScriptState_feral_idle@Uchar_script_Feral@@@@UAEXXZ // FUNCTION: SHH360 0x82cd8ac8
 // FUNCTION: SHH 0x109611b0 ?ScoreControl@?$TScriptState_feral_idle@Uchar_script_Feral@@@@UAE_NXZ // FUNCTION: SHH360 0x82cd8ae8
@@ -224,18 +224,18 @@ void char_script_Feral::HandleWoundDamageType(bool& bHandled, EAICharClass& atta
 // FUNCTION: SHH 0x10961e20 ?ExecuteMoves@?$TScriptState_feral_idle@Uchar_script_Feral@@@@UAEXM@Z // FUNCTION: SHH360 0x82cd8af0
 // FUNCTION: SHH 0x10961e40 ?DuringCommitted@?$TScriptState_feral_idle@Uchar_script_Feral@@@@UAEXM@Z // FUNCTION: SHH360 0x82cd8af8
 // FUNCTION: SHH 0x10961e60 ?Init@?$TScriptState_feral_navigation@Uchar_script_Feral@@@@UAEXXZ // FUNCTION: SHH360 0x82cd8b40
-// FUNCTION: SHH 0x10961e80 ?Enter@?$TScriptState_feral_navigation@Uchar_script_Feral@@@@UAEXXZ // STUB: SHH360 0x82cd8b48
+// FUNCTION: SHH 0x10961e80 ?Enter@?$TScriptState_feral_navigation@Uchar_script_Feral@@@@UAEXXZ // FUNCTION: SHH360 0x82cd8b48
 // FUNCTION: SHH 0x10961ec0 ?Exit@?$TScriptState_feral_navigation@Uchar_script_Feral@@@@UAEXXZ // FUNCTION: SHH360 0x82cd8b88
-// FUNCTION: SHH 0x10961f00 ?SetAnim@?$TScriptState_feral_navigation@Uchar_script_Feral@@@@UAEXXZ // STUB: SHH360 0x82cd9680
-// FUNCTION: SHH 0x10962130 ?ScoreControl@?$TScriptState_feral_navigation@Uchar_script_Feral@@@@UAE_NXZ // STUB: SHH360 0x82cd97b0
+// FUNCTION: SHH 0x10961f00 ?SetAnim@?$TScriptState_feral_navigation@Uchar_script_Feral@@@@UAEXXZ // FUNCTION: SHH360 0x82cd9680
+// FUNCTION: SHH 0x10962130 ?ScoreControl@?$TScriptState_feral_navigation@Uchar_script_Feral@@@@UAE_NXZ // FUNCTION: SHH360 0x82cd97b0
 // FUNCTION: SHH 0x10962420 ?ExecuteNavigation@?$TScriptState_feral_navigation@Uchar_script_Feral@@@@UAEXM@Z // STUB: SHH360 0x82cd9930
 // FUNCTION: SHH 0x109628d0 ?ExecuteMoves@?$TScriptState_feral_navigation@Uchar_script_Feral@@@@UAEXM@Z // FUNCTION: SHH360 0x82cd8bd0
 // FUNCTION: SHH 0x109628f0 ?DuringCommitted@?$TScriptState_feral_navigation@Uchar_script_Feral@@@@UAEXM@Z // FUNCTION: SHH360 0x82cd8bd8
 // FUNCTION: SHH 0x10962910 ?Init@?$TScriptState_feral_stalk@Uchar_script_Feral@@@@UAEXXZ // FUNCTION: SHH360 0x82cd8c20
-// FUNCTION: SHH 0x10962930 ?Enter@?$TScriptState_feral_stalk@Uchar_script_Feral@@@@UAEXXZ // STUB: SHH360 0x82cd8c28
+// FUNCTION: SHH 0x10962930 ?Enter@?$TScriptState_feral_stalk@Uchar_script_Feral@@@@UAEXXZ // FUNCTION: SHH360 0x82cd8c28
 // FUNCTION: SHH 0x10962970 ?Exit@?$TScriptState_feral_stalk@Uchar_script_Feral@@@@UAEXXZ // FUNCTION: SHH360 0x82cd8c60
 // FUNCTION: SHH 0x109629b0 ?SetAnim@?$TScriptState_feral_stalk@Uchar_script_Feral@@@@UAEXXZ // FUNCTION: SHH360 0x82cd9b98
-// FUNCTION: SHH 0x10962a30 ?ScoreControl@?$TScriptState_feral_stalk@Uchar_script_Feral@@@@UAE_NXZ // STUB: SHH360 0x82cd8ca8
+// FUNCTION: SHH 0x10962a30 ?ScoreControl@?$TScriptState_feral_stalk@Uchar_script_Feral@@@@UAE_NXZ // FUNCTION: SHH360 0x82cd8ca8
 // FUNCTION: SHH 0x10962b70 ?ExecuteNavigation@?$TScriptState_feral_stalk@Uchar_script_Feral@@@@UAEXM@Z // FUNCTION: SHH360 0x82cd8d78
 // FUNCTION: SHH 0x10962bb0 ?ExecuteMoves@?$TScriptState_feral_stalk@Uchar_script_Feral@@@@UAEXM@Z // FUNCTION: SHH360 0x82cd8d90
 // FUNCTION: SHH 0x10962bd0 ?DuringCommitted@?$TScriptState_feral_stalk@Uchar_script_Feral@@@@UAEXM@Z // FUNCTION: SHH360 0x82cd8d98
@@ -243,7 +243,7 @@ void char_script_Feral::HandleWoundDamageType(bool& bHandled, EAICharClass& atta
 // FUNCTION: SHH 0x10962c10 ?Enter@?$TScriptState_nightmare_death@Uchar_script_Feral@@@@UAEXXZ // FUNCTION: SHH360 0x82cd8de8
 // FUNCTION: SHH 0x10962c40 ?Exit@?$TScriptState_nightmare_death@Uchar_script_Feral@@@@UAEXXZ // FUNCTION: SHH360 0x82cd8df0
 // FUNCTION: SHH 0x10962c70 ?SetAnim@?$TScriptState_nightmare_death@Uchar_script_Feral@@@@UAEXXZ // FUNCTION: SHH360 0x82cd8df8
-// FUNCTION: SHH 0x10962ca0 ?ScoreControl@?$TScriptState_nightmare_death@Uchar_script_Feral@@@@UAE_NXZ // STUB: SHH360 0x82cd8e00
+// FUNCTION: SHH 0x10962ca0 ?ScoreControl@?$TScriptState_nightmare_death@Uchar_script_Feral@@@@UAE_NXZ // FUNCTION: SHH360 0x82cd8e00
 // FUNCTION: SHH 0x10962d20 ?ExecuteNavigation@?$TScriptState_nightmare_death@Uchar_script_Feral@@@@UAEXM@Z // FUNCTION: SHH360 0x82cd8e70
 // FUNCTION: SHH 0x10962d40 ?ExecuteMoves@?$TScriptState_nightmare_death@Uchar_script_Feral@@@@UAEXM@Z // FUNCTION: SHH360 0x82cd8e78
 // FUNCTION: SHH 0x10962d70 ?DuringCommitted@?$TScriptState_nightmare_death@Uchar_script_Feral@@@@UAEXM@Z // FUNCTION: SHH360 0x82cd8e80
@@ -255,7 +255,7 @@ void char_script_Feral::HandleWoundDamageType(bool& bHandled, EAICharClass& atta
 // FUNCTION: SHH 0x10962e60 ??_E?$TScriptState_feral_stalk@Uchar_script_Feral@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82cd8f70
 // FUNCTION: SHH 0x10962ea0 ??_G?$TScriptState_nightmare_death@Uchar_script_Feral@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82cd8fb8
 // FUNCTION: SHH 0x10962ee0 ??_G?$TScriptStateImpl@Uchar_script_Feral@@@scripting@@UAEPAXI@Z // FUNCTION: SHH360 0x82cd8380
-// FUNCTION: SHH 0x109637b0 ??_Echar_script_Feral@@UAEPAXI@Z // STUB: SHH360 0x82cd8708
+// FUNCTION: SHH 0x109637b0 ??_Echar_script_Feral@@UAEPAXI@Z // FUNCTION: SHH360 0x82cd8708
 
 // FUNCTION: SHH360 0x82cd8340 ??1?$TScriptStateImpl@Uchar_script_Feral@@@scripting@@UAA@XZ
 // FUNCTION: SHH360 0x82cd8350 ??0?$TScriptStateImpl@Uchar_script_Feral@@@scripting@@QAA@PAUchar_script_Feral@@PBDIH@Z

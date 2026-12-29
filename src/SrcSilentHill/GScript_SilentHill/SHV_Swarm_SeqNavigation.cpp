@@ -19,7 +19,7 @@ SCRIPT_SEQUENCE_INIT(seq_Swarm_Idle) // FUNCTION: SHH 0x109d6800 // FUNCTION: SH
 	m_animName = "Swm_Idle";
 SCRIPT_SEQUENCE_EVENTS(seq_Swarm_Idle) // FUNCTION: SHH 0x109d6840 // FUNCTION: SHH360 0x82d2f1d0
 	SCRIPT_SEQUENCE_EVENT(seq_Swarm_Idle, char_script_Swarm, TDummyCondition condition, ) // FUNCTION: SHH 0x109d68e0 // FUNCTION: SHH360 0x82d2eb38
-	SCRIPT_SEQUENCE_EVENT(seq_Swarm_Idle, char_script_Swarm, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), if (c.giRandom(0, 1)) { c.sIdle = sq_idx_Swarm_Idle_Sniff; } else { c.sIdle = sq_idx_Swarm_Idle; } c.Blend(c.sIdle, 0, 12, false);) // FUNCTION: SHH 0x109d6900 // STUB: SHH360 0x82d2eb40
+	SCRIPT_SEQUENCE_EVENT(seq_Swarm_Idle, char_script_Swarm, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), if (c.giRandom(0, 1)) { c.sIdle = sq_idx_Swarm_Idle_Sniff; } else { c.sIdle = sq_idx_Swarm_Idle; } c.Blend(c.sIdle, 0, 12, false);) // FUNCTION: SHH 0x109d6900 // FUNCTION: SHH360 0x82d2eb40
 
 
 
@@ -92,9 +92,9 @@ SCRIPT_SEQUENCE_INIT(seq_Swarm_OmniFlyF) // FUNCTION: SHH 0x109d6f90 // FUNCTION
 	m_style = 7;
 SCRIPT_SEQUENCE_EVENTS(seq_Swarm_OmniFlyF) // FUNCTION: SHH 0x109d6fd0 // FUNCTION: SHH360 0x82d2f5b0
 	SCRIPT_SEQUENCE_EVENT(seq_Swarm_OmniFlyF, char_script_Swarm, TDummyCondition condition, ) // FUNCTION: SHH 0x109d7070 // FUNCTION: SHH360 0x82d2ec90
-	SCRIPT_SEQUENCE_EVENT(seq_Swarm_OmniFlyF, char_script_Swarm, TAnimEventCondition condition(TAnimEventCondition::Enter), c.fTimeInFlight = 0.0f;) // FUNCTION: SHH 0x109d7090 // STUB: SHH360 0x82d2ec98
+	SCRIPT_SEQUENCE_EVENT(seq_Swarm_OmniFlyF, char_script_Swarm, TAnimEventCondition condition(TAnimEventCondition::Enter), c.fTimeInFlight = 0.0f;) // FUNCTION: SHH 0x109d7090 // FUNCTION: SHH360 0x82d2ec98
 	SCRIPT_SEQUENCE_EVENT(seq_Swarm_OmniFlyF, char_script_Swarm, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x109d70c0 // FUNCTION: SHH360 0x82d2ecc8
-SCRIPT_SEQUENCE_TICK(seq_Swarm_OmniFlyF, char_script_Swarm) // FUNCTION: SHH 0x109d70e0 // STUB: SHH360 0x82d2ecd0
+SCRIPT_SEQUENCE_TICK(seq_Swarm_OmniFlyF, char_script_Swarm) // FUNCTION: SHH 0x109d70e0 // FUNCTION: SHH360 0x82d2ecd0
 	if (c.fTimeInFlight > 420)
 	{
 		c.Blend(sq_idx_Swarm_Land, 0, 8, false);

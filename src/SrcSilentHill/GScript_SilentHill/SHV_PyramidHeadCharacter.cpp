@@ -5,7 +5,7 @@
 #include "SHV_PyrHeadState_Stalk.h"
 #include "SHV_NightmareState_Death.h"
 #include "../../Slayer/Standard/StdDynArray.hpp"
-// FUNCTION: SHH 0x10a60f20 ?Construct@?$TScriptCharacterDefImpl@Uchar_script_PyramidHead@@@scripting@@UAEPAUTScriptCharacter@2@XZ // STUB: SHH360 0x82d90908
+// FUNCTION: SHH 0x10a60f20 ?Construct@?$TScriptCharacterDefImpl@Uchar_script_PyramidHead@@@scripting@@UAEPAUTScriptCharacter@2@XZ // FUNCTION: SHH360 0x82d90908
 static scripting::TScriptCharacterDefImpl<char_script_PyramidHead> tmp_cs_PyramidHead_("PyramidHead"); bool char_script_PyramidHead::m_unDeadStripped; SCRIPT_CHARACTER_CLASS_INFO(char_script_PyramidHead) // FUNCTION: SHH 0x10a5f0d0 // FUNCTION: SHH 0x10a5f150 // FUNCTION: SHH360 0x82d90c30 // FUNCTION: SHH360 0x82d91bd0 // FUNCTION: SHH360 0x82d90820
 	m_classInfo->m_attackTable.Add("a_PyramidHead");
 	m_classInfo->m_reactionTable.Add("r_PyramidHead");
@@ -28,7 +28,7 @@ void char_script_PyramidHead::AddStates() // FUNCTION: SHH 0x10a5f200 // FUNCTIO
 	TScriptState_pyramidhead_stalk<char_script_PyramidHead>* new_state_pyramidhead_stalk = new TScriptState_pyramidhead_stalk<char_script_PyramidHead>(this); AddState(new_state_pyramidhead_stalk); // FUNCTION: SHH360 0x82d91078 // FUNCTION: SHH360 0x82d911a8
 	TScriptState_nightmare_death<char_script_PyramidHead>* new_state_nightmare_death = new TScriptState_nightmare_death<char_script_PyramidHead>(this); AddState(new_state_nightmare_death); // FUNCTION: SHH360 0x82d911b8 // FUNCTION: SHH360 0x82d91290
 }
-void char_script_PyramidHead::InitCollision() // FUNCTION: SHH 0x10a5f500 // STUB: SHH360 0x82d90348
+void char_script_PyramidHead::InitCollision() // FUNCTION: SHH 0x10a5f500 // FUNCTION: SHH360 0x82d90348
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_PyramidHead);
 
@@ -66,7 +66,7 @@ void char_script_PyramidHead::PreCache() // FUNCTION: SHH 0x10a5f680 // FUNCTION
 { parent::PreCache(); SCRIPT_CHARACTER_CONTEXT(char_script_PyramidHead);
 	c.SoundPreCache("pyramidhead");
 }
-void char_script_PyramidHead::InitScript() // FUNCTION: SHH 0x10a5f6b0 // STUB: SHH360 0x82d90548
+void char_script_PyramidHead::InitScript() // FUNCTION: SHH 0x10a5f6b0 // FUNCTION: SHH360 0x82d90548
 {
 	parent::InitScript(); SCRIPT_CHARACTER_CONTEXT(char_script_PyramidHead);
 	c.SoundCache("pyramidhead", -1);
@@ -116,7 +116,7 @@ void char_script_PyramidHead::HandleWoundDamageType(bool& bHandled, EAICharClass
 
 
 
-void char_script_PyramidHead::TickStateManager(float elapsed) // FUNCTION: SHH 0x10a5f980 // STUB: SHH360 0x82d90748
+void char_script_PyramidHead::TickStateManager(float elapsed) // FUNCTION: SHH 0x10a5f980 // FUNCTION: SHH360 0x82d90748
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_PyramidHead);
 	c.UpdateVariables(elapsed);
@@ -174,23 +174,23 @@ void char_script_PyramidHead::ExecuteConditionalScripts(float elapsed) // FUNCTI
 // FUNCTION: SHH 0x10a60010 ?GetParentTypeInfo@?$TScriptStateImpl@Uchar_script_PyramidHead@@@scripting@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82d90ed0
 // FUNCTION: SHH 0x10a60040 ?GetTypeName@?$TScriptStateImpl@Uchar_script_PyramidHead@@@scripting@@UAEPBDXZ // FUNCTION: SHH360 0x82d909b0
 // FUNCTION: SHH 0x10a60060 ?Init@?$TScriptState_pyramidhead_idle@Uchar_script_PyramidHead@@@@UAEXXZ // FUNCTION: SHH360 0x82d90f38
-// FUNCTION: SHH 0x10a60080 ?Enter@?$TScriptState_pyramidhead_idle@Uchar_script_PyramidHead@@@@UAEXXZ // STUB: SHH360 0x82d90f40
+// FUNCTION: SHH 0x10a60080 ?Enter@?$TScriptState_pyramidhead_idle@Uchar_script_PyramidHead@@@@UAEXXZ // FUNCTION: SHH360 0x82d90f40
 // FUNCTION: SHH 0x10a600c0 ?Exit@?$TScriptState_pyramidhead_idle@Uchar_script_PyramidHead@@@@UAEXXZ // FUNCTION: SHH360 0x82d90f50
-// FUNCTION: SHH 0x10a600e0 ?SetAnim@?$TScriptState_pyramidhead_idle@Uchar_script_PyramidHead@@@@UAEXXZ // STUB: SHH360 0x82d90f58
+// FUNCTION: SHH 0x10a600e0 ?SetAnim@?$TScriptState_pyramidhead_idle@Uchar_script_PyramidHead@@@@UAEXXZ // FUNCTION: SHH360 0x82d90f58
 // FUNCTION: SHH 0x10a60120 ?ScoreControl@?$TScriptState_pyramidhead_idle@Uchar_script_PyramidHead@@@@UAE_NXZ // FUNCTION: SHH360 0x82d90f70
-// FUNCTION: SHH 0x10a60140 ?ExecuteNavigation@?$TScriptState_pyramidhead_idle@Uchar_script_PyramidHead@@@@UAEXM@Z // STUB: SHH360 0x82d91728
+// FUNCTION: SHH 0x10a60140 ?ExecuteNavigation@?$TScriptState_pyramidhead_idle@Uchar_script_PyramidHead@@@@UAEXM@Z // FUNCTION: SHH360 0x82d91728
 // FUNCTION: SHH 0x10a602b0 ?ExecuteMoves@?$TScriptState_pyramidhead_idle@Uchar_script_PyramidHead@@@@UAEXM@Z // FUNCTION: SHH360 0x82d90f78
 // FUNCTION: SHH 0x10a602d0 ?DuringCommitted@?$TScriptState_pyramidhead_idle@Uchar_script_PyramidHead@@@@UAEXM@Z // FUNCTION: SHH360 0x82d90f80
 // FUNCTION: SHH 0x10a602f0 ?Init@?$TScriptState_pyramidhead_navigation@Uchar_script_PyramidHead@@@@UAEXXZ // FUNCTION: SHH360 0x82d90fc8
-// FUNCTION: SHH 0x10a60310 ?Enter@?$TScriptState_pyramidhead_navigation@Uchar_script_PyramidHead@@@@UAEXXZ // STUB: SHH360 0x82d90fd0
+// FUNCTION: SHH 0x10a60310 ?Enter@?$TScriptState_pyramidhead_navigation@Uchar_script_PyramidHead@@@@UAEXXZ // FUNCTION: SHH360 0x82d90fd0
 // FUNCTION: SHH 0x10a60350 ?Exit@?$TScriptState_pyramidhead_navigation@Uchar_script_PyramidHead@@@@UAEXXZ // FUNCTION: SHH360 0x82d91010
 // FUNCTION: SHH 0x10a60390 ?SetAnim@?$TScriptState_pyramidhead_navigation@Uchar_script_PyramidHead@@@@UAEXXZ // FUNCTION: SHH360 0x82d91860
-// FUNCTION: SHH 0x10a603f0 ?ScoreControl@?$TScriptState_pyramidhead_navigation@Uchar_script_PyramidHead@@@@UAE_NXZ // STUB: SHH360 0x82d918d0
-// FUNCTION: SHH 0x10a607c0 ?ExecuteNavigation@?$TScriptState_pyramidhead_navigation@Uchar_script_PyramidHead@@@@UAEXM@Z // STUB: SHH360 0x82d91a30
+// FUNCTION: SHH 0x10a603f0 ?ScoreControl@?$TScriptState_pyramidhead_navigation@Uchar_script_PyramidHead@@@@UAE_NXZ // FUNCTION: SHH360 0x82d918d0
+// FUNCTION: SHH 0x10a607c0 ?ExecuteNavigation@?$TScriptState_pyramidhead_navigation@Uchar_script_PyramidHead@@@@UAEXM@Z // FUNCTION: SHH360 0x82d91a30
 // FUNCTION: SHH 0x10a60940 ?ExecuteMoves@?$TScriptState_pyramidhead_navigation@Uchar_script_PyramidHead@@@@UAEXM@Z // FUNCTION: SHH360 0x82d91058
 // FUNCTION: SHH 0x10a60960 ?DuringCommitted@?$TScriptState_pyramidhead_navigation@Uchar_script_PyramidHead@@@@UAEXM@Z // FUNCTION: SHH360 0x82d91060
 // FUNCTION: SHH 0x10a60980 ?Init@?$TScriptState_pyramidhead_stalk@Uchar_script_PyramidHead@@@@UAEXXZ // FUNCTION: SHH360 0x82d910a8
-// FUNCTION: SHH 0x10a609a0 ?Enter@?$TScriptState_pyramidhead_stalk@Uchar_script_PyramidHead@@@@UAEXXZ // STUB: SHH360 0x82d910b0
+// FUNCTION: SHH 0x10a609a0 ?Enter@?$TScriptState_pyramidhead_stalk@Uchar_script_PyramidHead@@@@UAEXXZ // FUNCTION: SHH360 0x82d910b0
 // FUNCTION: SHH 0x10a609e0 ?Exit@?$TScriptState_pyramidhead_stalk@Uchar_script_PyramidHead@@@@UAEXXZ // FUNCTION: SHH360 0x82d910c0
 // FUNCTION: SHH 0x10a60a20 ?SetAnim@?$TScriptState_pyramidhead_stalk@Uchar_script_PyramidHead@@@@UAEXXZ // FUNCTION: SHH360 0x82d91108
 // FUNCTION: SHH 0x10a60a40 ?ScoreControl@?$TScriptState_pyramidhead_stalk@Uchar_script_PyramidHead@@@@UAE_NXZ // FUNCTION: SHH360 0x82d91110
@@ -201,7 +201,7 @@ void char_script_PyramidHead::ExecuteConditionalScripts(float elapsed) // FUNCTI
 // FUNCTION: SHH 0x10a60c10 ?Enter@?$TScriptState_nightmare_death@Uchar_script_PyramidHead@@@@UAEXXZ // FUNCTION: SHH360 0x82d911f0
 // FUNCTION: SHH 0x10a60c40 ?Exit@?$TScriptState_nightmare_death@Uchar_script_PyramidHead@@@@UAEXXZ // FUNCTION: SHH360 0x82d911f8
 // FUNCTION: SHH 0x10a60c70 ?SetAnim@?$TScriptState_nightmare_death@Uchar_script_PyramidHead@@@@UAEXXZ // FUNCTION: SHH360 0x82d91200
-// FUNCTION: SHH 0x10a60ca0 ?ScoreControl@?$TScriptState_nightmare_death@Uchar_script_PyramidHead@@@@UAE_NXZ // STUB: SHH360 0x82d91208
+// FUNCTION: SHH 0x10a60ca0 ?ScoreControl@?$TScriptState_nightmare_death@Uchar_script_PyramidHead@@@@UAE_NXZ // FUNCTION: SHH360 0x82d91208
 // FUNCTION: SHH 0x10a60d20 ?ExecuteNavigation@?$TScriptState_nightmare_death@Uchar_script_PyramidHead@@@@UAEXM@Z // FUNCTION: SHH360 0x82d91278
 // FUNCTION: SHH 0x10a60d40 ?ExecuteMoves@?$TScriptState_nightmare_death@Uchar_script_PyramidHead@@@@UAEXM@Z // FUNCTION: SHH360 0x82d91280
 // FUNCTION: SHH 0x10a60d70 ?DuringCommitted@?$TScriptState_nightmare_death@Uchar_script_PyramidHead@@@@UAEXM@Z // FUNCTION: SHH360 0x82d91288
@@ -211,7 +211,7 @@ void char_script_PyramidHead::ExecuteConditionalScripts(float elapsed) // FUNCTI
 // FUNCTION: SHH 0x10a60e60 ??_E?$TScriptState_pyramidhead_stalk@Uchar_script_PyramidHead@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82d91378
 // FUNCTION: SHH 0x10a60ea0 ??_E?$TScriptState_nightmare_death@Uchar_script_PyramidHead@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82d913c0
 // FUNCTION: SHH 0x10a60ee0 ??_G?$TScriptStateImpl@Uchar_script_PyramidHead@@@scripting@@UAEPAXI@Z // FUNCTION: SHH360 0x82d909c0
-// FUNCTION: SHH 0x10a61260 ??_Gchar_script_PyramidHead@@UAEPAXI@Z // STUB: SHH360 0x82d90bd0
+// FUNCTION: SHH 0x10a61260 ??_Gchar_script_PyramidHead@@UAEPAXI@Z // FUNCTION: SHH360 0x82d90bd0
 
 // FUNCTION: SHH360 0x82d90980 ??1?$TScriptStateImpl@Uchar_script_PyramidHead@@@scripting@@UAA@XZ
 // FUNCTION: SHH360 0x82d90990 ??0?$TScriptStateImpl@Uchar_script_PyramidHead@@@scripting@@QAA@PAUchar_script_PyramidHead@@PBDIH@Z

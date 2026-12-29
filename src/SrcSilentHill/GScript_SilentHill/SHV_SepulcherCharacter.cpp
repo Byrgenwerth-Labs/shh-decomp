@@ -25,7 +25,7 @@ void char_script_Sepulcher::AddStates() // FUNCTION: SHH 0x10a66800 // FUNCTION:
 	TScriptState_nightmare_death<char_script_Sepulcher>* new_state_nightmare_death = new TScriptState_nightmare_death<char_script_Sepulcher>(this); AddState(new_state_nightmare_death); // FUNCTION: SHH360 0x82d96dc0 // FUNCTION: SHH360 0x82d96e98
 }
 
-void char_script_Sepulcher::InitCollision() // FUNCTION: SHH 0x10a669d0 // STUB: SHH360 0x82d959d0
+void char_script_Sepulcher::InitCollision() // FUNCTION: SHH 0x10a669d0 // FUNCTION: SHH360 0x82d959d0
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Sepulcher);
 	m_capsule_Dbind_neck = DefineCollisionCapsule("Dbind_neck", 0x10);
@@ -59,7 +59,7 @@ void char_script_Sepulcher::PreCache() // FUNCTION: SHH 0x10a66ba0 // FUNCTION: 
 	c.FX_PreCache(TIDStringLiteral("IDS_FX_SEPUL_DUST_02"));
 }
 
-void char_script_Sepulcher::InitScript() // FUNCTION: SHH 0x10a66ca0 // STUB: SHH360 0x82d967d8
+void char_script_Sepulcher::InitScript() // FUNCTION: SHH 0x10a66ca0 // FUNCTION: SHH360 0x82d967d8
 {
 	parent::InitScript(); SCRIPT_CHARACTER_CONTEXT(char_script_Sepulcher);
 	c.SoundCache("sepulcher", -1);
@@ -114,7 +114,7 @@ void char_script_Sepulcher::StopFX() // FUNCTION: SHH 0x10a674f0 // FUNCTION: SH
 	SCRIPT_CHARACTER_CONTEXT(char_script_Sepulcher);
 }
 
-void char_script_Sepulcher::TickScript(float elapsed) // FUNCTION: SHH 0x10a67510 // STUB: SHH360 0x82d95cb0
+void char_script_Sepulcher::TickScript(float elapsed) // FUNCTION: SHH 0x10a67510 // FUNCTION: SHH360 0x82d95cb0
 {
 	parent::TickScript(elapsed); SCRIPT_CHARACTER_CONTEXT(char_script_Sepulcher);
 	if (c.Health_GetPoints() <= 100.0 || !c.bIsSuspended)
@@ -140,7 +140,7 @@ void char_script_Sepulcher::TickScript(float elapsed) // FUNCTION: SHH 0x10a6751
 	}
 }
 
-bool char_script_Sepulcher::IsMoveConditionMet(unsigned int moveCondition, float damage, unsigned int hitLocation, int stun) // FUNCTION: SHH 0x10a67660 // STUB: SHH360 0x82d97108
+bool char_script_Sepulcher::IsMoveConditionMet(unsigned int moveCondition, float damage, unsigned int hitLocation, int stun) // FUNCTION: SHH 0x10a67660 // FUNCTION: SHH360 0x82d97108
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Sepulcher);
 	bool pass = true;
@@ -160,7 +160,7 @@ bool char_script_Sepulcher::IsMoveConditionMet(unsigned int moveCondition, float
 	return pass;
 }
 
-void char_script_Sepulcher::ExecuteCommonMoves(float elapsed) // FUNCTION: SHH 0x10a67780 // STUB: SHH360 0x82d95dd8
+void char_script_Sepulcher::ExecuteCommonMoves(float elapsed) // FUNCTION: SHH 0x10a67780 // FUNCTION: SHH360 0x82d95dd8
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Sepulcher);
 	parent::ExecuteCommonMoves(elapsed);
@@ -318,7 +318,7 @@ void char_script_Sepulcher::HandleWoundDamageType(bool& bHandled, EAICharClass& 
 		parent::HandleWoundDamageType(bHandled, attackerCharacterClass, weaponName, hitLocation, damageType, boneIndex, impactPos, impactNormal, powerLevel);
 }
 
-void char_script_Sepulcher::TickStateManager(float elapsed) // FUNCTION: SHH 0x10a686c0 // STUB: SHH360 0x82d96250
+void char_script_Sepulcher::TickStateManager(float elapsed) // FUNCTION: SHH 0x10a686c0 // FUNCTION: SHH360 0x82d96250
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Sepulcher);
 	c.UpdateVariables(elapsed);
@@ -386,11 +386,11 @@ void char_script_Sepulcher::HandleSepulRotation() // FUNCTION: SHH 0x10a68a50 //
 
 // Header-owned and compiler-generated in this object:
 // FUNCTION: SHH 0x10a694d0 ?Init@?$TScriptState_sepulcher_idle@Uchar_script_Sepulcher@@@@UAEXXZ // FUNCTION: SHH360 0x82d96ca8
-// FUNCTION: SHH 0x10a694f0 ?Enter@?$TScriptState_sepulcher_idle@Uchar_script_Sepulcher@@@@UAEXXZ // STUB: SHH360 0x82d96cb0
+// FUNCTION: SHH 0x10a694f0 ?Enter@?$TScriptState_sepulcher_idle@Uchar_script_Sepulcher@@@@UAEXXZ // FUNCTION: SHH360 0x82d96cb0
 // FUNCTION: SHH 0x10a69520 ?Exit@?$TScriptState_sepulcher_idle@Uchar_script_Sepulcher@@@@UAEXXZ // FUNCTION: SHH360 0x82d96cc0
-// FUNCTION: SHH 0x10a69540 ?SetAnim@?$TScriptState_sepulcher_idle@Uchar_script_Sepulcher@@@@UAEXXZ // STUB: SHH360 0x82d96cc8
+// FUNCTION: SHH 0x10a69540 ?SetAnim@?$TScriptState_sepulcher_idle@Uchar_script_Sepulcher@@@@UAEXXZ // FUNCTION: SHH360 0x82d96cc8
 // FUNCTION: SHH 0x10a69580 ?ScoreControl@?$TScriptState_sepulcher_idle@Uchar_script_Sepulcher@@@@UAE_NXZ // FUNCTION: SHH360 0x82d96ce0
-// FUNCTION: SHH 0x10a695a0 ?ExecuteNavigation@?$TScriptState_sepulcher_idle@Uchar_script_Sepulcher@@@@UAEXM@Z // STUB: SHH360 0x82d97988
+// FUNCTION: SHH 0x10a695a0 ?ExecuteNavigation@?$TScriptState_sepulcher_idle@Uchar_script_Sepulcher@@@@UAEXM@Z // FUNCTION: SHH360 0x82d97988
 // FUNCTION: SHH 0x10a697c0 ?ExecuteMoves@?$TScriptState_sepulcher_idle@Uchar_script_Sepulcher@@@@UAEXM@Z // FUNCTION: SHH360 0x82d96ce8
 // FUNCTION: SHH 0x10a697e0 ?DuringCommitted@?$TScriptState_sepulcher_idle@Uchar_script_Sepulcher@@@@UAEXM@Z // FUNCTION: SHH360 0x82d96cf0
 // FUNCTION: SHH 0x10a69800 ?GetTypeInfo@?$TScriptStateImpl@Uchar_script_Sepulcher@@@scripting@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82d97a68
@@ -409,7 +409,7 @@ void char_script_Sepulcher::HandleSepulRotation() // FUNCTION: SHH 0x10a68a50 //
 // FUNCTION: SHH 0x10a69a20 ?Enter@?$TScriptState_nightmare_death@Uchar_script_Sepulcher@@@@UAEXXZ // FUNCTION: SHH360 0x82d96df8
 // FUNCTION: SHH 0x10a69a50 ?Exit@?$TScriptState_nightmare_death@Uchar_script_Sepulcher@@@@UAEXXZ // FUNCTION: SHH360 0x82d96e00
 // FUNCTION: SHH 0x10a69a80 ?SetAnim@?$TScriptState_nightmare_death@Uchar_script_Sepulcher@@@@UAEXXZ // FUNCTION: SHH360 0x82d96e08
-// FUNCTION: SHH 0x10a69ab0 ?ScoreControl@?$TScriptState_nightmare_death@Uchar_script_Sepulcher@@@@UAE_NXZ // STUB: SHH360 0x82d96e10
+// FUNCTION: SHH 0x10a69ab0 ?ScoreControl@?$TScriptState_nightmare_death@Uchar_script_Sepulcher@@@@UAE_NXZ // FUNCTION: SHH360 0x82d96e10
 // FUNCTION: SHH 0x10a69b30 ?ExecuteNavigation@?$TScriptState_nightmare_death@Uchar_script_Sepulcher@@@@UAEXM@Z // FUNCTION: SHH360 0x82d96e80
 // FUNCTION: SHH 0x10a69b50 ?ExecuteMoves@?$TScriptState_nightmare_death@Uchar_script_Sepulcher@@@@UAEXM@Z // FUNCTION: SHH360 0x82d96e88
 // FUNCTION: SHH 0x10a69b80 ?DuringCommitted@?$TScriptState_nightmare_death@Uchar_script_Sepulcher@@@@UAEXM@Z // FUNCTION: SHH360 0x82d96e90
@@ -417,8 +417,8 @@ void char_script_Sepulcher::HandleSepulRotation() // FUNCTION: SHH 0x10a68a50 //
 // FUNCTION: SHH 0x10a69bf0 ??_E?$TScriptState_sepulcher_navigation@Uchar_script_Sepulcher@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82d96ef0
 // FUNCTION: SHH 0x10a69c30 ??_E?$TScriptState_nightmare_death@Uchar_script_Sepulcher@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82d96f38
 // FUNCTION: SHH 0x10a69c70 ??_G?$TScriptStateImpl@Uchar_script_Sepulcher@@@scripting@@UAEPAXI@Z // FUNCTION: SHH360 0x82d964f0
-// FUNCTION: SHH 0x10a69cb0 ?Construct@?$TScriptCharacterDefImpl@Uchar_script_Sepulcher@@@scripting@@UAEPAUTScriptCharacter@2@XZ // STUB: SHH360 0x82d96418
-// FUNCTION: SHH 0x10a6a170 ??_Echar_script_Sepulcher@@UAEPAXI@Z // STUB: SHH360 0x82d96708
+// FUNCTION: SHH 0x10a69cb0 ?Construct@?$TScriptCharacterDefImpl@Uchar_script_Sepulcher@@@scripting@@UAEPAUTScriptCharacter@2@XZ // FUNCTION: SHH360 0x82d96418
+// FUNCTION: SHH 0x10a6a170 ??_Echar_script_Sepulcher@@UAEPAXI@Z // FUNCTION: SHH360 0x82d96708
 
 // FUNCTION: SHH360 0x82d964b0 ??1?$TScriptStateImpl@Uchar_script_Sepulcher@@@scripting@@UAA@XZ
 // FUNCTION: SHH360 0x82d964c0 ??0?$TScriptStateImpl@Uchar_script_Sepulcher@@@scripting@@QAA@PAUchar_script_Sepulcher@@PBDIH@Z

@@ -17,10 +17,10 @@ SCRIPT_SEQUENCE_INIT(seq_Smog_RibAttack) // FUNCTION: SHH 0x109dc910 // FUNCTION
 
 SCRIPT_SEQUENCE_EVENTS(seq_Smog_RibAttack) // FUNCTION: SHH 0x109dc940 // FUNCTION: SHH360 0x82d341e0
 	SCRIPT_SEQUENCE_EVENT(seq_Smog_RibAttack, char_script_Smog, TDummyCondition condition, ) // FUNCTION: SHH 0x109dcb60 // FUNCTION: SHH360 0x82d32fe0
-	SCRIPT_SEQUENCE_EVENT(seq_Smog_RibAttack, char_script_Smog, TAnimEventCondition condition(TAnimEventCondition::Enter), c.AddBoundToWorld(c.m_headBoundHandle);) // FUNCTION: SHH 0x109dcb80 // STUB: SHH360 0x82d32fe8
+	SCRIPT_SEQUENCE_EVENT(seq_Smog_RibAttack, char_script_Smog, TAnimEventCondition condition(TAnimEventCondition::Enter), c.AddBoundToWorld(c.m_headBoundHandle);) // FUNCTION: SHH 0x109dcb80 // FUNCTION: SHH360 0x82d32fe8
 
 
-	SCRIPT_SEQUENCE_EVENT(seq_Smog_RibAttack, char_script_Smog, TAnimEventCondition condition(TAnimEventCondition::Exit), c.RemoveBoundFromWorld(c.m_headBoundHandle); c.Coll_EnableOffensive(c.m_capsule_Dbind_leftMRib1, false); c.Coll_EnableOffensive(c.m_capsule_Dbind_rightMRib1, false); c.Coll_CapsuleScaleReset(c.m_capsule_Dbind_leftMRib1); c.Coll_CapsuleScaleReset(c.m_capsule_Dbind_rightMRib1);) // FUNCTION: SHH 0x109dcbb0 // STUB: SHH360 0x82d32ff8
+	SCRIPT_SEQUENCE_EVENT(seq_Smog_RibAttack, char_script_Smog, TAnimEventCondition condition(TAnimEventCondition::Exit), c.RemoveBoundFromWorld(c.m_headBoundHandle); c.Coll_EnableOffensive(c.m_capsule_Dbind_leftMRib1, false); c.Coll_EnableOffensive(c.m_capsule_Dbind_rightMRib1, false); c.Coll_CapsuleScaleReset(c.m_capsule_Dbind_leftMRib1); c.Coll_CapsuleScaleReset(c.m_capsule_Dbind_rightMRib1);) // FUNCTION: SHH 0x109dcbb0 // FUNCTION: SHH360 0x82d32ff8
 
 
 
@@ -28,11 +28,11 @@ SCRIPT_SEQUENCE_EVENTS(seq_Smog_RibAttack) // FUNCTION: SHH 0x109dc940 // FUNCTI
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_Smog_RibAttack, char_script_Smog, TFrameRangeCondition condition(0, 37, -1), ) // FUNCTION: SHH 0x109dcc60 // FUNCTION: SHH360 0x82d33078
-	SCRIPT_SEQUENCE_EVENT(seq_Smog_RibAttack, char_script_Smog, TFrameRangeCondition condition(38, 38, 0), c.Coll_EnableOffensive(c.m_capsule_Dbind_leftMRib1, true); c.Coll_EnableOffensive(c.m_capsule_Dbind_rightMRib1, true); c.Coll_CapsuleScale(c.m_capsule_Dbind_leftMRib1, 1.0f, 3.0f); c.Coll_CapsuleScale(c.m_capsule_Dbind_rightMRib1, 1.0f, 3.0f);) // FUNCTION: SHH 0x109dcc80 // STUB: SHH360 0x82d33080
+	SCRIPT_SEQUENCE_EVENT(seq_Smog_RibAttack, char_script_Smog, TFrameRangeCondition condition(38, 38, 0), c.Coll_EnableOffensive(c.m_capsule_Dbind_leftMRib1, true); c.Coll_EnableOffensive(c.m_capsule_Dbind_rightMRib1, true); c.Coll_CapsuleScale(c.m_capsule_Dbind_leftMRib1, 1.0f, 3.0f); c.Coll_CapsuleScale(c.m_capsule_Dbind_rightMRib1, 1.0f, 3.0f);) // FUNCTION: SHH 0x109dcc80 // FUNCTION: SHH360 0x82d33080
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_Smog_RibAttack, char_script_Smog, TFrameRangeCondition condition(39, 52, -1), ) // FUNCTION: SHH 0x109dcd10 // FUNCTION: SHH360 0x82d33110
-	SCRIPT_SEQUENCE_EVENT(seq_Smog_RibAttack, char_script_Smog, TFrameRangeCondition condition(53, 53, 0), c.Coll_EnableOffensive(c.m_capsule_Dbind_leftMRib1, false); c.Coll_EnableOffensive(c.m_capsule_Dbind_rightMRib1, false); c.Coll_CapsuleScaleReset(c.m_capsule_Dbind_leftMRib1); c.Coll_CapsuleScaleReset(c.m_capsule_Dbind_rightMRib1);) // FUNCTION: SHH 0x109dcd30 // STUB: SHH360 0x82d33118
+	SCRIPT_SEQUENCE_EVENT(seq_Smog_RibAttack, char_script_Smog, TFrameRangeCondition condition(53, 53, 0), c.Coll_EnableOffensive(c.m_capsule_Dbind_leftMRib1, false); c.Coll_EnableOffensive(c.m_capsule_Dbind_rightMRib1, false); c.Coll_CapsuleScaleReset(c.m_capsule_Dbind_leftMRib1); c.Coll_CapsuleScaleReset(c.m_capsule_Dbind_rightMRib1);) // FUNCTION: SHH 0x109dcd30 // FUNCTION: SHH360 0x82d33118
 
 	SCRIPT_SEQUENCE_EVENT(seq_Smog_RibAttack, char_script_Smog, TFrameRangeCondition condition(54, -1, -1), ) // FUNCTION: SHH 0x109dcda0 // FUNCTION: SHH360 0x82d33178
 SCRIPT_SEQUENCE_TICK(seq_Smog_RibAttack, char_script_Smog) // FUNCTION: SHH 0x109dcdc0 // FUNCTION: SHH360 0x82d33180
@@ -56,19 +56,19 @@ SCRIPT_SEQUENCE_INIT(seq_Smog_RibAttack_Desperation) // FUNCTION: SHH 0x109dce90
 
 SCRIPT_SEQUENCE_EVENTS(seq_Smog_RibAttack_Desperation) // FUNCTION: SHH 0x109dcec0 // FUNCTION: SHH360 0x82d34408
 	SCRIPT_SEQUENCE_EVENT(seq_Smog_RibAttack_Desperation, char_script_Smog, TDummyCondition condition, ) // FUNCTION: SHH 0x109dd170 // FUNCTION: SHH360 0x82d33208
-	SCRIPT_SEQUENCE_EVENT(seq_Smog_RibAttack_Desperation, char_script_Smog, TAnimEventCondition condition(TAnimEventCondition::Exit), c.Coll_EnableOffensive(c.m_capsule_Dbind_leftMRib1, false); c.Coll_EnableOffensive(c.m_capsule_Dbind_rightMRib1, false); c.Coll_CapsuleScaleReset(c.m_capsule_Dbind_leftMRib1); c.Coll_CapsuleScaleReset(c.m_capsule_Dbind_rightMRib1);) // FUNCTION: SHH 0x109dd190 // STUB: SHH360 0x82d33210
+	SCRIPT_SEQUENCE_EVENT(seq_Smog_RibAttack_Desperation, char_script_Smog, TAnimEventCondition condition(TAnimEventCondition::Exit), c.Coll_EnableOffensive(c.m_capsule_Dbind_leftMRib1, false); c.Coll_EnableOffensive(c.m_capsule_Dbind_rightMRib1, false); c.Coll_CapsuleScaleReset(c.m_capsule_Dbind_leftMRib1); c.Coll_CapsuleScaleReset(c.m_capsule_Dbind_rightMRib1);) // FUNCTION: SHH 0x109dd190 // FUNCTION: SHH360 0x82d33210
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_Smog_RibAttack_Desperation, char_script_Smog, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.BlendFromCommittedState(-1, -1);) // FUNCTION: SHH 0x109dd200 // FUNCTION: SHH360 0x82d33270
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_Smog_RibAttack_Desperation, char_script_Smog, TFrameRangeCondition condition(0, 42, -1), ) // FUNCTION: SHH 0x109dd230 // FUNCTION: SHH360 0x82d33280
-	SCRIPT_SEQUENCE_EVENT(seq_Smog_RibAttack_Desperation, char_script_Smog, TFrameRangeCondition condition(43, 43, 0), c.Coll_EnableOffensive(c.m_capsule_Dbind_leftMRib1, true); c.Coll_EnableOffensive(c.m_capsule_Dbind_rightMRib1, true); c.Coll_CapsuleScale(c.m_capsule_Dbind_leftMRib1, 1.0f, 3.0f); c.Coll_CapsuleScale(c.m_capsule_Dbind_rightMRib1, 1.0f, 3.0f);) // FUNCTION: SHH 0x109dd250 // STUB: SHH360 0x82d33288
+	SCRIPT_SEQUENCE_EVENT(seq_Smog_RibAttack_Desperation, char_script_Smog, TFrameRangeCondition condition(43, 43, 0), c.Coll_EnableOffensive(c.m_capsule_Dbind_leftMRib1, true); c.Coll_EnableOffensive(c.m_capsule_Dbind_rightMRib1, true); c.Coll_CapsuleScale(c.m_capsule_Dbind_leftMRib1, 1.0f, 3.0f); c.Coll_CapsuleScale(c.m_capsule_Dbind_rightMRib1, 1.0f, 3.0f);) // FUNCTION: SHH 0x109dd250 // FUNCTION: SHH360 0x82d33288
 
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_Smog_RibAttack_Desperation, char_script_Smog, TFrameRangeCondition condition(44, 47, -1), ) // FUNCTION: SHH 0x109dd2e0 // FUNCTION: SHH360 0x82d33318
-	SCRIPT_SEQUENCE_EVENT(seq_Smog_RibAttack_Desperation, char_script_Smog, TFrameRangeCondition condition(48, 48, 0), c.Anim_SetSpeed(0.2f, 0); c.Coll_EnableOffensive(c.m_capsule_Dbind_leftMRib1, false); c.Coll_EnableOffensive(c.m_capsule_Dbind_rightMRib1, false); c.Coll_CapsuleScaleReset(c.m_capsule_Dbind_leftMRib1); c.Coll_CapsuleScaleReset(c.m_capsule_Dbind_rightMRib1);) // FUNCTION: SHH 0x109dd300 // STUB: SHH360 0x82d33320
+	SCRIPT_SEQUENCE_EVENT(seq_Smog_RibAttack_Desperation, char_script_Smog, TFrameRangeCondition condition(48, 48, 0), c.Anim_SetSpeed(0.2f, 0); c.Coll_EnableOffensive(c.m_capsule_Dbind_leftMRib1, false); c.Coll_EnableOffensive(c.m_capsule_Dbind_rightMRib1, false); c.Coll_CapsuleScaleReset(c.m_capsule_Dbind_leftMRib1); c.Coll_CapsuleScaleReset(c.m_capsule_Dbind_rightMRib1);) // FUNCTION: SHH 0x109dd300 // FUNCTION: SHH360 0x82d33320
 
 
 
@@ -112,11 +112,11 @@ SCRIPT_SEQUENCE_INIT(seq_Smog_BellowAttack_In) // FUNCTION: SHH 0x109dd4c0 // FU
 
 SCRIPT_SEQUENCE_EVENTS(seq_Smog_BellowAttack_In) // FUNCTION: SHH 0x109dd500 // FUNCTION: SHH360 0x82d346c0
 	SCRIPT_SEQUENCE_EVENT(seq_Smog_BellowAttack_In, char_script_Smog, TDummyCondition condition, ) // FUNCTION: SHH 0x109dd780 // FUNCTION: SHH360 0x82d33448
-	SCRIPT_SEQUENCE_EVENT(seq_Smog_BellowAttack_In, char_script_Smog, TAnimEventCondition condition(TAnimEventCondition::Enter), c.AddBoundToWorld(c.m_headBoundHandle); if (!c.bTest_DisableSmogEffects) { c.FX_SpawnTransient(c.fxSmog_Suck, TIDStringLiteral("IDS_FX_SMOG_SUCK")); c.FX_AttachBone(c.fxSmog_Suck, TIDStringLiteral("bind_jaw"), false, 0); c.FX_SendEvent(c.fxSmog_Suck, PEM_TRIGGER); }) // FUNCTION: SHH 0x109dd7a0 // STUB: SHH360 0x82d33450
+	SCRIPT_SEQUENCE_EVENT(seq_Smog_BellowAttack_In, char_script_Smog, TAnimEventCondition condition(TAnimEventCondition::Enter), c.AddBoundToWorld(c.m_headBoundHandle); if (!c.bTest_DisableSmogEffects) { c.FX_SpawnTransient(c.fxSmog_Suck, TIDStringLiteral("IDS_FX_SMOG_SUCK")); c.FX_AttachBone(c.fxSmog_Suck, TIDStringLiteral("bind_jaw"), false, 0); c.FX_SendEvent(c.fxSmog_Suck, PEM_TRIGGER); }) // FUNCTION: SHH 0x109dd7a0 // FUNCTION: SHH360 0x82d33450
 
 
 
-	SCRIPT_SEQUENCE_EVENT(seq_Smog_BellowAttack_In, char_script_Smog, TAnimEventCondition condition(TAnimEventCondition::Exit), c.RemoveBoundFromWorld(c.m_headBoundHandle); if (!c.bTest_DisableSmogEffects) { c.FX_SendEvent(c.fxSmog_Suck, PEM_UNTRIGGER); } c.ResetIntendedFacingDir(); c.HackFunctionToStopCharEventSound("Smog_inhale");) // FUNCTION: SHH 0x109dd8a0 // STUB: SHH360 0x82d33508
+	SCRIPT_SEQUENCE_EVENT(seq_Smog_BellowAttack_In, char_script_Smog, TAnimEventCondition condition(TAnimEventCondition::Exit), c.RemoveBoundFromWorld(c.m_headBoundHandle); if (!c.bTest_DisableSmogEffects) { c.FX_SendEvent(c.fxSmog_Suck, PEM_UNTRIGGER); } c.ResetIntendedFacingDir(); c.HackFunctionToStopCharEventSound("Smog_inhale");) // FUNCTION: SHH 0x109dd8a0 // FUNCTION: SHH360 0x82d33508
 
 
 
@@ -153,7 +153,7 @@ SCRIPT_SEQUENCE_INIT(seq_Smog_BellowAttack) // FUNCTION: SHH 0x109ddac0 // FUNCT
 
 SCRIPT_SEQUENCE_EVENTS(seq_Smog_BellowAttack) // FUNCTION: SHH 0x109ddaf0 // FUNCTION: SHH360 0x82d34938
 	SCRIPT_SEQUENCE_EVENT(seq_Smog_BellowAttack, char_script_Smog, TDummyCondition condition, ) // FUNCTION: SHH 0x109ddbd0 // FUNCTION: SHH360 0x82d33618
-	SCRIPT_SEQUENCE_EVENT(seq_Smog_BellowAttack, char_script_Smog, TAnimEventCondition condition(TAnimEventCondition::Enter), c.tTicksSpentInSeq = 0; if (!c.bTest_DisableSmogEffects) { c.FX_SpawnTransient(c.fxSmog_Bellow, TIDStringLiteral("IDS_FX_SMOG_BELLOW")); c.FX_SetOffset(c.fxSmog_Bellow, 0.0f, 0.0f, 0.0f, 0.0f, 35.0f, 0.0f, 1); c.FX_AttachBone(c.fxSmog_Bellow, TIDStringLiteral("bind_jaw"), true, 0); c.FX_SendEvent(c.fxSmog_Bellow, PEM_TRIGGER); } if (c.IsLayeredSequencePlaying(7, true, -1)) { c.StopLayeredSequence(7, 10); } c.BlendLayer(sq_idx_Smog_BellowAttack_AimBlends, 7, 2, 10, 10, false);) // FUNCTION: SHH 0x109ddbf0 // STUB: SHH360 0x82d33620
+	SCRIPT_SEQUENCE_EVENT(seq_Smog_BellowAttack, char_script_Smog, TAnimEventCondition condition(TAnimEventCondition::Enter), c.tTicksSpentInSeq = 0; if (!c.bTest_DisableSmogEffects) { c.FX_SpawnTransient(c.fxSmog_Bellow, TIDStringLiteral("IDS_FX_SMOG_BELLOW")); c.FX_SetOffset(c.fxSmog_Bellow, 0.0f, 0.0f, 0.0f, 0.0f, 35.0f, 0.0f, 1); c.FX_AttachBone(c.fxSmog_Bellow, TIDStringLiteral("bind_jaw"), true, 0); c.FX_SendEvent(c.fxSmog_Bellow, PEM_TRIGGER); } if (c.IsLayeredSequencePlaying(7, true, -1)) { c.StopLayeredSequence(7, 10); } c.BlendLayer(sq_idx_Smog_BellowAttack_AimBlends, 7, 2, 10, 10, false);) // FUNCTION: SHH 0x109ddbf0 // FUNCTION: SHH360 0x82d33620
 
 
 
@@ -162,7 +162,7 @@ SCRIPT_SEQUENCE_EVENTS(seq_Smog_BellowAttack) // FUNCTION: SHH 0x109ddaf0 // FUN
 
 
 
-	SCRIPT_SEQUENCE_EVENT(seq_Smog_BellowAttack, char_script_Smog, TAnimEventCondition condition(TAnimEventCondition::Exit), if (!c.bTest_DisableSmogEffects) { c.FX_SendEvent(c.fxSmog_Bellow, PEM_UNTRIGGER); } c.HackFunctionToStopCharEventSound("Smog_Vocal18"); c.HackFunctionToStopCharEventSound("Smog_exhale"); if (c.IsLayeredSequencePlaying(7, true, -1)) { c.StopLayeredSequence(7, 2); }) // FUNCTION: SHH 0x109ddd70 // STUB: SHH360 0x82d33760
+	SCRIPT_SEQUENCE_EVENT(seq_Smog_BellowAttack, char_script_Smog, TAnimEventCondition condition(TAnimEventCondition::Exit), if (!c.bTest_DisableSmogEffects) { c.FX_SendEvent(c.fxSmog_Bellow, PEM_UNTRIGGER); } c.HackFunctionToStopCharEventSound("Smog_Vocal18"); c.HackFunctionToStopCharEventSound("Smog_exhale"); if (c.IsLayeredSequencePlaying(7, true, -1)) { c.StopLayeredSequence(7, 2); }) // FUNCTION: SHH 0x109ddd70 // FUNCTION: SHH360 0x82d33760
 
 
 
@@ -176,7 +176,7 @@ SCRIPT_SEQUENCE_EVENTS(seq_Smog_BellowAttack) // FUNCTION: SHH 0x109ddaf0 // FUN
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_Smog_BellowAttack, char_script_Smog, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x109dde20 // FUNCTION: SHH360 0x82d33818
-SCRIPT_SEQUENCE_TICK(seq_Smog_BellowAttack, char_script_Smog) // FUNCTION: SHH 0x109dde40 // STUB: SHH360 0x82d34a28
+SCRIPT_SEQUENCE_TICK(seq_Smog_BellowAttack, char_script_Smog) // FUNCTION: SHH 0x109dde40 // FUNCTION: SHH360 0x82d34a28
 	const bool bTargetInAttackArea = c.TargetInFOV(160.0f, 0, false, c.stalkTarget);
 	const bool bTargetIsStunned = c.Target_IsSqCat(_sqcat_stunned, -1);
 
@@ -216,10 +216,10 @@ SCRIPT_SEQUENCE_INIT(seq_Smog_BellowAttack_Out) // FUNCTION: SHH 0x109de170 // F
 
 SCRIPT_SEQUENCE_EVENTS(seq_Smog_BellowAttack_Out) // FUNCTION: SHH 0x109de1a0 // FUNCTION: SHH360 0x82d34c38
 	SCRIPT_SEQUENCE_EVENT(seq_Smog_BellowAttack_Out, char_script_Smog, TDummyCondition condition, ) // FUNCTION: SHH 0x109de320 // FUNCTION: SHH360 0x82d33820
-	SCRIPT_SEQUENCE_EVENT(seq_Smog_BellowAttack_Out, char_script_Smog, TAnimEventCondition condition(TAnimEventCondition::Enter), if (!c.bTest_DisableSmogEffects) { c.FX_SpawnTransient(c.fxSmog_Bellow, TIDStringLiteral("IDS_FX_SMOG_BELLOW")); c.FX_SetOffset(c.fxSmog_Bellow, 0.0f, 0.0f, 0.0f, 0.0f, 35.0f, 0.0f, 1); c.FX_AttachBone(c.fxSmog_Bellow, TIDStringLiteral("bind_jaw"), true, 0); c.FX_SendEvent(c.fxSmog_Bellow, PEM_TRIGGER); }) // FUNCTION: SHH 0x109de340 // STUB: SHH360 0x82d33828
+	SCRIPT_SEQUENCE_EVENT(seq_Smog_BellowAttack_Out, char_script_Smog, TAnimEventCondition condition(TAnimEventCondition::Enter), if (!c.bTest_DisableSmogEffects) { c.FX_SpawnTransient(c.fxSmog_Bellow, TIDStringLiteral("IDS_FX_SMOG_BELLOW")); c.FX_SetOffset(c.fxSmog_Bellow, 0.0f, 0.0f, 0.0f, 0.0f, 35.0f, 0.0f, 1); c.FX_AttachBone(c.fxSmog_Bellow, TIDStringLiteral("bind_jaw"), true, 0); c.FX_SendEvent(c.fxSmog_Bellow, PEM_TRIGGER); }) // FUNCTION: SHH 0x109de340 // FUNCTION: SHH360 0x82d33828
 
 
-	SCRIPT_SEQUENCE_EVENT(seq_Smog_BellowAttack_Out, char_script_Smog, TAnimEventCondition condition(TAnimEventCondition::Exit), c.HackFunctionToStopCharEventSound("Smog_Vocal18"); c.HackFunctionToStopCharEventSound("Smog_exhale"); if (!c.bTest_DisableSmogEffects) { c.FX_SendEvent(c.fxSmog_Bellow, PEM_UNTRIGGER); }) // FUNCTION: SHH 0x109de470 // STUB: SHH360 0x82d33908
+	SCRIPT_SEQUENCE_EVENT(seq_Smog_BellowAttack_Out, char_script_Smog, TAnimEventCondition condition(TAnimEventCondition::Exit), c.HackFunctionToStopCharEventSound("Smog_Vocal18"); c.HackFunctionToStopCharEventSound("Smog_exhale"); if (!c.bTest_DisableSmogEffects) { c.FX_SendEvent(c.fxSmog_Bellow, PEM_UNTRIGGER); }) // FUNCTION: SHH 0x109de470 // FUNCTION: SHH360 0x82d33908
 
 
 
@@ -228,7 +228,7 @@ SCRIPT_SEQUENCE_EVENTS(seq_Smog_BellowAttack_Out) // FUNCTION: SHH 0x109de1a0 //
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_Smog_BellowAttack_Out, char_script_Smog, TFrameRangeCondition condition(0, 4, -1), ) // FUNCTION: SHH 0x109de500 // FUNCTION: SHH360 0x82d33980
-	SCRIPT_SEQUENCE_EVENT(seq_Smog_BellowAttack_Out, char_script_Smog, TFrameRangeCondition condition(5, 5, 0), if (!c.bTest_DisableSmogEffects) { c.FX_SendEvent(c.fxSmog_Bellow, PEM_UNTRIGGER); } c.HackFunctionToStopCharEventSound("Smog_Vocal18"); c.HackFunctionToStopCharEventSound("Smog_exhale");) // FUNCTION: SHH 0x109de520 // STUB: SHH360 0x82d33988
+	SCRIPT_SEQUENCE_EVENT(seq_Smog_BellowAttack_Out, char_script_Smog, TFrameRangeCondition condition(5, 5, 0), if (!c.bTest_DisableSmogEffects) { c.FX_SendEvent(c.fxSmog_Bellow, PEM_UNTRIGGER); } c.HackFunctionToStopCharEventSound("Smog_Vocal18"); c.HackFunctionToStopCharEventSound("Smog_exhale");) // FUNCTION: SHH 0x109de520 // FUNCTION: SHH360 0x82d33988
 
 
 
@@ -253,9 +253,9 @@ SCRIPT_SEQUENCE_EVENTS(seq_Smog_BellowAttack_AimBlends) // FUNCTION: SHH 0x109de
 	SCRIPT_SEQUENCE_EVENT(seq_Smog_BellowAttack_AimBlends, char_script_Smog, TDummyCondition condition, ) // FUNCTION: SHH 0x109de700 // FUNCTION: SHH360 0x82d33a00
 	SCRIPT_SEQUENCE_EVENT(seq_Smog_BellowAttack_AimBlends, char_script_Smog, TAnimEventCondition condition(TAnimEventCondition::Enter),
 
-		c.rAimDirection = 0.0f;) // FUNCTION: SHH 0x109de720 // STUB: SHH360 0x82d33a08
+		c.rAimDirection = 0.0f;) // FUNCTION: SHH 0x109de720 // FUNCTION: SHH360 0x82d33a08
 	SCRIPT_SEQUENCE_EVENT(seq_Smog_BellowAttack_AimBlends, char_script_Smog, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x109de750 // FUNCTION: SHH360 0x82d33a18
-SCRIPT_SEQUENCE_TICK(seq_Smog_BellowAttack_AimBlends, char_script_Smog) // FUNCTION: SHH 0x109de770 // STUB: SHH360 0x82d33a20
+SCRIPT_SEQUENCE_TICK(seq_Smog_BellowAttack_AimBlends, char_script_Smog) // FUNCTION: SHH 0x109de770 // FUNCTION: SHH360 0x82d33a20
 	const float rTargetAngle = MClamp(c.Target_Angle(0), -90.0f, 90.0f);
 	const float rIntendedAimDir = rTargetAngle / 90.0f;
 	const float rAimDelta = MAbs(c.rAimDirection - rIntendedAimDir);
@@ -291,7 +291,7 @@ SCRIPT_SEQUENCE_INSTANCE(seq_Smog_BellowAttack_AimBlends) // FUNCTION: SHH360 0x
 
 
 short sq_idx_Smog_Taunt_Vomit;
-SCRIPT_SEQUENCE(seq_Smog_Taunt_Vomit, char_script_Smog, "Smog_Taunt_Vomit", sq_idx_Smog_Taunt_Vomit) SCRIPT_SEQUENCE_INIT(seq_Smog_Taunt_Vomit) m_defaultCategory.Set(_sqcat_attack); m_defaultCategory.Set(_sqcat_fullycommitted); m_animName = "Smog_RSaw"; m_speed = 1.4f; SCRIPT_SEQUENCE_EVENTS(seq_Smog_Taunt_Vomit) SCRIPT_SEQUENCE_EVENT(seq_Smog_Taunt_Vomit, char_script_Smog, TDummyCondition condition, ) SCRIPT_SEQUENCE_EVENT(seq_Smog_Taunt_Vomit, char_script_Smog, TAnimEventCondition condition(TAnimEventCondition::Enter), c.CurSequence_SetCategory(_sqcat_block, true, -1); c.tSmokeResidualTimer = 200;) SCRIPT_SEQUENCE_EVENT(seq_Smog_Taunt_Vomit, char_script_Smog, TAnimEventCondition condition(TAnimEventCondition::Exit), c.CurSequence_SetCategory(4, false, -1);) SCRIPT_SEQUENCE_EVENT(seq_Smog_Taunt_Vomit, char_script_Smog, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.Blend(sq_idx_Smog_VomitBlast, 0, 10, false);) SCRIPT_SEQUENCE_EVENT(seq_Smog_Taunt_Vomit, char_script_Smog, TFrameRangeCondition condition(0, -1, -1), ) SCRIPT_SEQUENCE_TICK(seq_Smog_Taunt_Vomit, char_script_Smog) SCRIPT_SEQUENCE_INSTANCE(seq_Smog_Taunt_Vomit) // FUNCTION: SHH 0x109dea00 // FUNCTION: SHH 0x109dea50 // FUNCTION: SHH 0x109dea90 // FUNCTION: SHH 0x109deb70 // FUNCTION: SHH 0x109deb90 // FUNCTION: SHH 0x109debd0 // FUNCTION: SHH 0x109dec00 // FUNCTION: SHH 0x109dec30 // FUNCTION: SHH 0x109dec50 // FUNCTION: SHH360 0x82d35ab0 // FUNCTION: SHH360 0x82d34e98 // FUNCTION: SHH360 0x82d34ed0 // FUNCTION: SHH360 0x82d33b80 // STUB: SHH360 0x82d33b88 // FUNCTION: SHH360 0x82d33bd8 // FUNCTION: SHH360 0x82d33bf0 // FUNCTION: SHH360 0x82d33c10 // FUNCTION: SHH360 0x82d33c18 // FUNCTION: SHH360 0x82d35b18
+SCRIPT_SEQUENCE(seq_Smog_Taunt_Vomit, char_script_Smog, "Smog_Taunt_Vomit", sq_idx_Smog_Taunt_Vomit) SCRIPT_SEQUENCE_INIT(seq_Smog_Taunt_Vomit) m_defaultCategory.Set(_sqcat_attack); m_defaultCategory.Set(_sqcat_fullycommitted); m_animName = "Smog_RSaw"; m_speed = 1.4f; SCRIPT_SEQUENCE_EVENTS(seq_Smog_Taunt_Vomit) SCRIPT_SEQUENCE_EVENT(seq_Smog_Taunt_Vomit, char_script_Smog, TDummyCondition condition, ) SCRIPT_SEQUENCE_EVENT(seq_Smog_Taunt_Vomit, char_script_Smog, TAnimEventCondition condition(TAnimEventCondition::Enter), c.CurSequence_SetCategory(_sqcat_block, true, -1); c.tSmokeResidualTimer = 200;) SCRIPT_SEQUENCE_EVENT(seq_Smog_Taunt_Vomit, char_script_Smog, TAnimEventCondition condition(TAnimEventCondition::Exit), c.CurSequence_SetCategory(4, false, -1);) SCRIPT_SEQUENCE_EVENT(seq_Smog_Taunt_Vomit, char_script_Smog, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.Blend(sq_idx_Smog_VomitBlast, 0, 10, false);) SCRIPT_SEQUENCE_EVENT(seq_Smog_Taunt_Vomit, char_script_Smog, TFrameRangeCondition condition(0, -1, -1), ) SCRIPT_SEQUENCE_TICK(seq_Smog_Taunt_Vomit, char_script_Smog) SCRIPT_SEQUENCE_INSTANCE(seq_Smog_Taunt_Vomit) // FUNCTION: SHH 0x109dea00 // FUNCTION: SHH 0x109dea50 // FUNCTION: SHH 0x109dea90 // FUNCTION: SHH 0x109deb70 // FUNCTION: SHH 0x109deb90 // FUNCTION: SHH 0x109debd0 // FUNCTION: SHH 0x109dec00 // FUNCTION: SHH 0x109dec30 // FUNCTION: SHH 0x109dec50 // FUNCTION: SHH360 0x82d35ab0 // FUNCTION: SHH360 0x82d34e98 // FUNCTION: SHH360 0x82d34ed0 // FUNCTION: SHH360 0x82d33b80 // FUNCTION: SHH360 0x82d33b88 // FUNCTION: SHH360 0x82d33bd8 // FUNCTION: SHH360 0x82d33bf0 // FUNCTION: SHH360 0x82d33c10 // FUNCTION: SHH360 0x82d33c18 // FUNCTION: SHH360 0x82d35b18
 
 
 
@@ -338,11 +338,11 @@ SCRIPT_SEQUENCE_EVENTS(seq_Smog_VomitBlast) // FUNCTION: SHH 0x109ded20 // FUNCT
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_Smog_VomitBlast, char_script_Smog, TFrameRangeCondition condition(11, 42, -1), ) // FUNCTION: SHH 0x109df000 // FUNCTION: SHH360 0x82d33c68
-	SCRIPT_SEQUENCE_EVENT(seq_Smog_VomitBlast, char_script_Smog, TFrameRangeCondition condition(43, 43, 0), c.FX_SpawnTransient(c.fxSmog_Spew, TIDStringLiteral("IDS_FX_AMN_HF_ACID")); c.FX_AttachBone(c.fxSmog_Spew, TIDStringLiteral("bind_spine2"), false, 0); c.FX_SetOffset(c.fxSmog_Spew, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, -45.0f, 1); c.FX_SendEvent(c.fxSmog_Spew, PEM_TRIGGER); c.Projectile(5, TProjectileInfo(TIDString("bind_spine2"), 0.0f, 0.0f, 0.0f), TProjectileInfo(0.0f, 0.0f), 0);) // FUNCTION: SHH 0x109df020 // STUB: SHH360 0x82d35008
+	SCRIPT_SEQUENCE_EVENT(seq_Smog_VomitBlast, char_script_Smog, TFrameRangeCondition condition(43, 43, 0), c.FX_SpawnTransient(c.fxSmog_Spew, TIDStringLiteral("IDS_FX_AMN_HF_ACID")); c.FX_AttachBone(c.fxSmog_Spew, TIDStringLiteral("bind_spine2"), false, 0); c.FX_SetOffset(c.fxSmog_Spew, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, -45.0f, 1); c.FX_SendEvent(c.fxSmog_Spew, PEM_TRIGGER); c.Projectile(5, TProjectileInfo(TIDString("bind_spine2"), 0.0f, 0.0f, 0.0f), TProjectileInfo(0.0f, 0.0f), 0);) // FUNCTION: SHH 0x109df020 // FUNCTION: SHH360 0x82d35008
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_Smog_VomitBlast, char_script_Smog, TFrameRangeCondition condition(44, 52, -1), ) // FUNCTION: SHH 0x109df2a0 // FUNCTION: SHH360 0x82d33c70
-	SCRIPT_SEQUENCE_EVENT(seq_Smog_VomitBlast, char_script_Smog, TFrameRangeCondition condition(53, 53, 0), c.FX_SendEvent(c.fxSmog_Spew, PEM_UNTRIGGER);) // FUNCTION: SHH 0x109df2c0 // STUB: SHH360 0x82d33c78
+	SCRIPT_SEQUENCE_EVENT(seq_Smog_VomitBlast, char_script_Smog, TFrameRangeCondition condition(53, 53, 0), c.FX_SendEvent(c.fxSmog_Spew, PEM_UNTRIGGER);) // FUNCTION: SHH 0x109df2c0 // FUNCTION: SHH360 0x82d33c78
 
 	SCRIPT_SEQUENCE_EVENT(seq_Smog_VomitBlast, char_script_Smog, TFrameRangeCondition condition(54, -1, -1), ) // FUNCTION: SHH 0x109df2f0 // FUNCTION: SHH360 0x82d33c88
 SCRIPT_SEQUENCE_TICK(seq_Smog_VomitBlast, char_script_Smog) // FUNCTION: SHH 0x109df310 // FUNCTION: SHH360 0x82d33c90
@@ -363,10 +363,10 @@ SCRIPT_SEQUENCE_INIT(seq_Smog_SmokeBurst) // FUNCTION: SHH 0x109df390 // FUNCTIO
 
 SCRIPT_SEQUENCE_EVENTS(seq_Smog_SmokeBurst) // FUNCTION: SHH 0x109df3d0 // FUNCTION: SHH360 0x82d35180
 	SCRIPT_SEQUENCE_EVENT(seq_Smog_SmokeBurst, char_script_Smog, TDummyCondition condition, ) // FUNCTION: SHH 0x109df740 // FUNCTION: SHH360 0x82d33c98
-	SCRIPT_SEQUENCE_EVENT(seq_Smog_SmokeBurst, char_script_Smog, TAnimEventCondition condition(TAnimEventCondition::Enter), c.tSmokeResidualTimer = 200;) // FUNCTION: SHH 0x109df760 // STUB: SHH360 0x82d33ca0
+	SCRIPT_SEQUENCE_EVENT(seq_Smog_SmokeBurst, char_script_Smog, TAnimEventCondition condition(TAnimEventCondition::Enter), c.tSmokeResidualTimer = 200;) // FUNCTION: SHH 0x109df760 // FUNCTION: SHH360 0x82d33ca0
 
 
-	SCRIPT_SEQUENCE_EVENT(seq_Smog_SmokeBurst, char_script_Smog, TAnimEventCondition condition(TAnimEventCondition::Exit), c.Coll_EnableOffensive(c.m_capsule_Dbind_leftUpLeg, false); c.Coll_EnableOffensive(c.m_capsule_Dbind_rightUpLeg, false); c.Coll_CapsuleScaleReset(c.m_capsule_Dbind_leftUpLeg); c.Coll_CapsuleScaleReset(c.m_capsule_Dbind_rightUpLeg); c.Coll_EnableOffensive(c.m_capsule_Dbind_leftMRib1, false); c.Coll_EnableOffensive(c.m_capsule_Dbind_rightMRib1, false); c.Coll_CapsuleScaleReset(c.m_capsule_Dbind_leftMRib1); c.Coll_CapsuleScaleReset(c.m_capsule_Dbind_rightMRib1);) // FUNCTION: SHH 0x109df790 // STUB: SHH360 0x82d33cd0
+	SCRIPT_SEQUENCE_EVENT(seq_Smog_SmokeBurst, char_script_Smog, TAnimEventCondition condition(TAnimEventCondition::Exit), c.Coll_EnableOffensive(c.m_capsule_Dbind_leftUpLeg, false); c.Coll_EnableOffensive(c.m_capsule_Dbind_rightUpLeg, false); c.Coll_CapsuleScaleReset(c.m_capsule_Dbind_leftUpLeg); c.Coll_CapsuleScaleReset(c.m_capsule_Dbind_rightUpLeg); c.Coll_EnableOffensive(c.m_capsule_Dbind_leftMRib1, false); c.Coll_EnableOffensive(c.m_capsule_Dbind_rightMRib1, false); c.Coll_CapsuleScaleReset(c.m_capsule_Dbind_leftMRib1); c.Coll_CapsuleScaleReset(c.m_capsule_Dbind_rightMRib1);) // FUNCTION: SHH 0x109df790 // FUNCTION: SHH360 0x82d33cd0
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_Smog_SmokeBurst, char_script_Smog, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.BlendFromCommittedState(-1, -1);) // FUNCTION: SHH 0x109df840 // FUNCTION: SHH360 0x82d33d68
@@ -374,18 +374,18 @@ SCRIPT_SEQUENCE_EVENTS(seq_Smog_SmokeBurst) // FUNCTION: SHH 0x109df3d0 // FUNCT
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_Smog_SmokeBurst, char_script_Smog, TFrameRangeCondition condition(0, 69, -1), ) // FUNCTION: SHH 0x109df870 // FUNCTION: SHH360 0x82d33d78
-	SCRIPT_SEQUENCE_EVENT(seq_Smog_SmokeBurst, char_script_Smog, TFrameRangeCondition condition(70, 70, 0), c.FX_SpawnTransient(c.fxSmog_Burst, TIDStringLiteral("IDS_FX_SMOG_CLEAROUT")); c.FX_AttachBone(c.fxSmog_Burst, TIDStringLiteral("bind_rightLeg2Blister"), false, 0); c.FX_SendEvent(c.fxSmog_Burst, PEM_TRIGGER); c.Coll_EnableOffensive(c.m_capsule_Dbind_leftUpLeg, true); c.Coll_EnableOffensive(c.m_capsule_Dbind_rightUpLeg, true); c.Coll_CapsuleScale(c.m_capsule_Dbind_leftUpLeg, 4.0f, 4.0f); c.Coll_CapsuleScale(c.m_capsule_Dbind_rightUpLeg, 4.0f, 4.0f); c.Coll_EnableOffensive(c.m_capsule_Dbind_leftMRib1, true); c.Coll_EnableOffensive(c.m_capsule_Dbind_rightMRib1, true); c.Coll_CapsuleScale(c.m_capsule_Dbind_leftMRib1, 1.0f, 3.0f); c.Coll_CapsuleScale(c.m_capsule_Dbind_rightMRib1, 1.0f, 3.0f); c.CurSequence_SetCategory(_sqcat_vulnerable, true, -1);) // FUNCTION: SHH 0x109df890 // STUB: SHH360 0x82d33d80
+	SCRIPT_SEQUENCE_EVENT(seq_Smog_SmokeBurst, char_script_Smog, TFrameRangeCondition condition(70, 70, 0), c.FX_SpawnTransient(c.fxSmog_Burst, TIDStringLiteral("IDS_FX_SMOG_CLEAROUT")); c.FX_AttachBone(c.fxSmog_Burst, TIDStringLiteral("bind_rightLeg2Blister"), false, 0); c.FX_SendEvent(c.fxSmog_Burst, PEM_TRIGGER); c.Coll_EnableOffensive(c.m_capsule_Dbind_leftUpLeg, true); c.Coll_EnableOffensive(c.m_capsule_Dbind_rightUpLeg, true); c.Coll_CapsuleScale(c.m_capsule_Dbind_leftUpLeg, 4.0f, 4.0f); c.Coll_CapsuleScale(c.m_capsule_Dbind_rightUpLeg, 4.0f, 4.0f); c.Coll_EnableOffensive(c.m_capsule_Dbind_leftMRib1, true); c.Coll_EnableOffensive(c.m_capsule_Dbind_rightMRib1, true); c.Coll_CapsuleScale(c.m_capsule_Dbind_leftMRib1, 1.0f, 3.0f); c.Coll_CapsuleScale(c.m_capsule_Dbind_rightMRib1, 1.0f, 3.0f); c.CurSequence_SetCategory(_sqcat_vulnerable, true, -1);) // FUNCTION: SHH 0x109df890 // FUNCTION: SHH360 0x82d33d80
 
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_Smog_SmokeBurst, char_script_Smog, TFrameRangeCondition condition(71, 83, -1), ) // FUNCTION: SHH 0x109dfa60 // FUNCTION: SHH360 0x82d33ee8
-	SCRIPT_SEQUENCE_EVENT(seq_Smog_SmokeBurst, char_script_Smog, TFrameRangeCondition condition(84, 84, 0), c.FX_SendEvent(c.fxSmog_Burst, PEM_UNTRIGGER);) // FUNCTION: SHH 0x109dfa80 // STUB: SHH360 0x82d33ef0
+	SCRIPT_SEQUENCE_EVENT(seq_Smog_SmokeBurst, char_script_Smog, TFrameRangeCondition condition(84, 84, 0), c.FX_SendEvent(c.fxSmog_Burst, PEM_UNTRIGGER);) // FUNCTION: SHH 0x109dfa80 // FUNCTION: SHH360 0x82d33ef0
 
 	SCRIPT_SEQUENCE_EVENT(seq_Smog_SmokeBurst, char_script_Smog, TFrameRangeCondition condition(85, 100, -1), ) // FUNCTION: SHH 0x109dfab0 // FUNCTION: SHH360 0x82d33f00
 	SCRIPT_SEQUENCE_EVENT(seq_Smog_SmokeBurst, char_script_Smog, TFrameRangeCondition condition(101, 101, 0), c.CurSequence_SetCategory(66, false, -1);) // FUNCTION: SHH 0x109dfad0 // FUNCTION: SHH360 0x82d33f08
 
 	SCRIPT_SEQUENCE_EVENT(seq_Smog_SmokeBurst, char_script_Smog, TFrameRangeCondition condition(102, 109, -1), ) // FUNCTION: SHH 0x109dfb00 // FUNCTION: SHH360 0x82d33f20
-	SCRIPT_SEQUENCE_EVENT(seq_Smog_SmokeBurst, char_script_Smog, TFrameRangeCondition condition(110, 110, 0), c.Coll_EnableOffensive(c.m_capsule_Dbind_leftUpLeg, false); c.Coll_EnableOffensive(c.m_capsule_Dbind_rightUpLeg, false); c.Coll_CapsuleScaleReset(c.m_capsule_Dbind_leftUpLeg); c.Coll_CapsuleScaleReset(c.m_capsule_Dbind_rightUpLeg); c.Coll_EnableOffensive(c.m_capsule_Dbind_leftMRib1, false); c.Coll_EnableOffensive(c.m_capsule_Dbind_rightMRib1, false); c.Coll_CapsuleScaleReset(c.m_capsule_Dbind_leftMRib1); c.Coll_CapsuleScaleReset(c.m_capsule_Dbind_rightMRib1);) // FUNCTION: SHH 0x109dfb20 // STUB: SHH360 0x82d33f28
+	SCRIPT_SEQUENCE_EVENT(seq_Smog_SmokeBurst, char_script_Smog, TFrameRangeCondition condition(110, 110, 0), c.Coll_EnableOffensive(c.m_capsule_Dbind_leftUpLeg, false); c.Coll_EnableOffensive(c.m_capsule_Dbind_rightUpLeg, false); c.Coll_CapsuleScaleReset(c.m_capsule_Dbind_leftUpLeg); c.Coll_CapsuleScaleReset(c.m_capsule_Dbind_rightUpLeg); c.Coll_EnableOffensive(c.m_capsule_Dbind_leftMRib1, false); c.Coll_EnableOffensive(c.m_capsule_Dbind_rightMRib1, false); c.Coll_CapsuleScaleReset(c.m_capsule_Dbind_leftMRib1); c.Coll_CapsuleScaleReset(c.m_capsule_Dbind_rightMRib1);) // FUNCTION: SHH 0x109dfb20 // FUNCTION: SHH360 0x82d33f28
 
 	SCRIPT_SEQUENCE_EVENT(seq_Smog_SmokeBurst, char_script_Smog, TFrameRangeCondition condition(111, -1, -1), ) // FUNCTION: SHH 0x109dfbd0 // FUNCTION: SHH360 0x82d33fc0
 SCRIPT_SEQUENCE_TICK(seq_Smog_SmokeBurst, char_script_Smog) // FUNCTION: SHH 0x109dfbf0 // FUNCTION: SHH360 0x82d33fc8

@@ -30,7 +30,7 @@ struct char_script_Human : public char_script_BaseCharacter
 	virtual const char* GetTypeName() { return "char_script_Human"; } // FUNCTION: SHH 0x108d2790 // FUNCTION: SHH360 0x82c6ba38
 	static const char_script_Human* CheckRTTI();
 	typedef char_script_BaseCharacter parent;
-	char_script_Human(scripting::TScriptCharacterDef* scriptDef) : parent(scriptDef) {} // FUNCTION: SHH 0x108cfc50 // STUB: SHH360 0x82c6b858
+	char_script_Human(scripting::TScriptCharacterDef* scriptDef) : parent(scriptDef) {} // FUNCTION: SHH 0x108cfc50 // FUNCTION: SHH360 0x82c6b858
 	virtual const char* GetScriptName() const { return "Human"; } // FUNCTION: SHH 0x108d27b0 // FUNCTION: SHH360 0x82c6ba48
 	virtual void GetHierarchyNames(TArray<char const *>& names) { names.Add("Human"); names.Add("BaseCharacter"); names.Add("base"); } // FUNCTION: SHH 0x108d27d0 // FUNCTION: SHH360 0x82c6e470
 	virtual void PreCache();

@@ -89,7 +89,7 @@ SCRIPT_SEQUENCE_EVENTS(seq_Elle_Scared_Fidget1) // FUNCTION: SHH 0x10912720 // F
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_Elle_Scared_Fidget1, char_script_Elle, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10912810 // FUNCTION: SHH360 0x82c9e1e8
-SCRIPT_SEQUENCE_TICK(seq_Elle_Scared_Fidget1, char_script_Elle) // FUNCTION: SHH 0x10912830 // STUB: SHH360 0x82c9e1f0
+SCRIPT_SEQUENCE_TICK(seq_Elle_Scared_Fidget1, char_script_Elle) // FUNCTION: SHH 0x10912830 // FUNCTION: SHH360 0x82c9e1f0
 	if (c.gbCommand_WasOn(SCRIPT_COMMAND_ACTION, 10, 0, 2) || c.gbCommand_WasOn(6, 10, 0, 2) || c.gbCommand_WasOn(5, 10, 0, 2) || c.gbCommand_WasOn(4, 10, 0, 2) || c.gbCommand_WasOn(24, 10, 0, 2) || c.gbCommand_WasOn(SCRIPT_COMMAND_RELOAD, 10, 0, 2) || c.gbCommand_WasOn(7, 10, 0, 2) || !(c.replicatedControls.ctrlSpeed < c.Walk_Stick_Min) || !(c.replicatedControls.ctrlCameraSpeed <= 0.1f)) { c.BlendFromCommittedState(-1, -1); }
 
 
@@ -111,7 +111,7 @@ SCRIPT_SEQUENCE_EVENTS(seq_Elle_Scared_Fidget2) // FUNCTION: SHH 0x10912a20 // F
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_Elle_Scared_Fidget2, char_script_Elle, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10912b10 // FUNCTION: SHH360 0x82c9e368
-SCRIPT_SEQUENCE_TICK(seq_Elle_Scared_Fidget2, char_script_Elle) // FUNCTION: SHH 0x10912b30 // STUB: SHH360 0x82c9e370
+SCRIPT_SEQUENCE_TICK(seq_Elle_Scared_Fidget2, char_script_Elle) // FUNCTION: SHH 0x10912b30 // FUNCTION: SHH360 0x82c9e370
 	if (c.gbCommand_WasOn(SCRIPT_COMMAND_ACTION, 10, 0, 2) || c.gbCommand_WasOn(6, 10, 0, 2) || c.gbCommand_WasOn(5, 10, 0, 2) || c.gbCommand_WasOn(4, 10, 0, 2) || c.gbCommand_WasOn(24, 10, 0, 2) || c.gbCommand_WasOn(SCRIPT_COMMAND_RELOAD, 10, 0, 2) || c.gbCommand_WasOn(7, 10, 0, 2) || !(c.replicatedControls.ctrlSpeed < c.Walk_Stick_Min) || !(c.replicatedControls.ctrlCameraSpeed <= 0.1f))
 	{
 		c.BlendFromCommittedState(-1, -1);
@@ -168,7 +168,7 @@ SCRIPT_SEQUENCE_EVENTS(seq_Elle_Scared_Look) // FUNCTION: SHH 0x10913020 // FUNC
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_Elle_Scared_Look, char_script_Elle, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10913110 // FUNCTION: SHH360 0x82c9e610
-SCRIPT_SEQUENCE_TICK(seq_Elle_Scared_Look, char_script_Elle) // FUNCTION: SHH 0x10913130 // STUB: SHH360 0x82c9e618
+SCRIPT_SEQUENCE_TICK(seq_Elle_Scared_Look, char_script_Elle) // FUNCTION: SHH 0x10913130 // FUNCTION: SHH360 0x82c9e618
 	if (c.gbCommand_WasOn(SCRIPT_COMMAND_ACTION, 10, 0, 2) || c.gbCommand_WasOn(6, 10, 0, 2) || c.gbCommand_WasOn(5, 10, 0, 2) || c.gbCommand_WasOn(4, 10, 0, 2) || c.gbCommand_WasOn(24, 10, 0, 2) || c.gbCommand_WasOn(SCRIPT_COMMAND_RELOAD, 10, 0, 2) || c.gbCommand_WasOn(7, 10, 0, 2) || !(c.replicatedControls.ctrlSpeed < c.Walk_Stick_Min) || !(c.replicatedControls.ctrlCameraSpeed <= 0.1f)) { c.BlendFromCommittedState(-1, -1); }
 
 

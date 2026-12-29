@@ -26,7 +26,7 @@ void char_script_Amnion::AddStates() // FUNCTION: SHH 0x10a896b0 // FUNCTION: SH
 	TScriptState_nightmare_death<char_script_Amnion>* new_state_nightmare_death = new TScriptState_nightmare_death<char_script_Amnion>(this); AddState(new_state_nightmare_death); // FUNCTION: SHH360 0x82dafeb8 // FUNCTION: SHH360 0x82daff90
 }
 
-void char_script_Amnion::InitCollision() // FUNCTION: SHH 0x10a89880 // STUB: SHH360 0x82dadcf8
+void char_script_Amnion::InitCollision() // FUNCTION: SHH 0x10a89880 // FUNCTION: SHH360 0x82dadcf8
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Amnion);
 	m_capsule_Dhead = DefineCollisionCapsule("Dhead", 0x80);
@@ -81,7 +81,7 @@ void char_script_Amnion::PreCache() // FUNCTION: SHH 0x10a89c00 // FUNCTION: SHH
 	c.FX_PreCache(TIDStringLiteral("IDS_FX_AMN_DROOL"));
 }
 
-void char_script_Amnion::InitScript() // FUNCTION: SHH 0x10a89f40 // STUB: SHH360 0x82daf5a0
+void char_script_Amnion::InitScript() // FUNCTION: SHH 0x10a89f40 // FUNCTION: SHH360 0x82daf5a0
 {
 	parent::InitScript();
 	SCRIPT_CHARACTER_CONTEXT(char_script_Amnion);
@@ -143,7 +143,7 @@ void char_script_Amnion::StopFX() // FUNCTION: SHH 0x10a8af80 // FUNCTION: SHH36
 	SCRIPT_CHARACTER_CONTEXT(char_script_Amnion);
 }
 
-void char_script_Amnion::TickScript(float elapsed) // FUNCTION: SHH 0x10a8afa0 // STUB: SHH360 0x82dae2b8
+void char_script_Amnion::TickScript(float elapsed) // FUNCTION: SHH 0x10a8afa0 // FUNCTION: SHH360 0x82dae2b8
 {
 	parent::TickScript(elapsed);
 	SCRIPT_CHARACTER_CONTEXT(char_script_Amnion);
@@ -267,7 +267,7 @@ bool char_script_Amnion::CheckActionPreconditions(EAIActionType action, TAIBrain
 	switch (action) { default: return parent::CheckActionPreconditions(action, Brain); }
 }
 
-bool char_script_Amnion::Script_ExecuteScript(const TIDString& ScriptName, void* __pOptionalData) // FUNCTION: SHH 0x10a8b970 // STUB: SHH360 0x82dae958
+bool char_script_Amnion::Script_ExecuteScript(const TIDString& ScriptName, void* __pOptionalData) // FUNCTION: SHH 0x10a8b970 // FUNCTION: SHH360 0x82dae958
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Amnion);
 	if (ScriptName == TIDStringLiteral("AmnionHasHit"))
@@ -337,7 +337,7 @@ void char_script_Amnion::HandleWoundDamageType(bool& bHandled, EAICharClass& att
 		parent::HandleWoundDamageType(bHandled, attackerCharacterClass, weaponName, hitLocation, damageType, boneIndex, impactPos, impactNormal, powerLevel);
 }
 
-void char_script_Amnion::TickStateManager(float elapsed) // FUNCTION: SHH 0x10a8bea0 // STUB: SHH360 0x82daecf0
+void char_script_Amnion::TickStateManager(float elapsed) // FUNCTION: SHH 0x10a8bea0 // FUNCTION: SHH360 0x82daecf0
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Amnion);
 	c.UpdateVariables(elapsed);
@@ -493,11 +493,11 @@ void char_script_Amnion::ExecuteConditionalScripts(float elapsed) // FUNCTION: S
 
 // Header-owned and compiler-generated in this object:
 // FUNCTION: SHH 0x10a8d300 ?Init@?$TScriptState_amnion_idle@Uchar_script_Amnion@@@@UAEXXZ // FUNCTION: SHH360 0x82dafc88
-// FUNCTION: SHH 0x10a8d320 ?Enter@?$TScriptState_amnion_idle@Uchar_script_Amnion@@@@UAEXXZ // STUB: SHH360 0x82dafc90
+// FUNCTION: SHH 0x10a8d320 ?Enter@?$TScriptState_amnion_idle@Uchar_script_Amnion@@@@UAEXXZ // FUNCTION: SHH360 0x82dafc90
 // FUNCTION: SHH 0x10a8d350 ?Exit@?$TScriptState_amnion_idle@Uchar_script_Amnion@@@@UAEXXZ // FUNCTION: SHH360 0x82dafca0
-// FUNCTION: SHH 0x10a8d370 ?SetAnim@?$TScriptState_amnion_idle@Uchar_script_Amnion@@@@UAEXXZ // STUB: SHH360 0x82dafca8
+// FUNCTION: SHH 0x10a8d370 ?SetAnim@?$TScriptState_amnion_idle@Uchar_script_Amnion@@@@UAEXXZ // FUNCTION: SHH360 0x82dafca8
 // FUNCTION: SHH 0x10a8d3b0 ?ScoreControl@?$TScriptState_amnion_idle@Uchar_script_Amnion@@@@UAE_NXZ // FUNCTION: SHH360 0x82dafcc0
-// FUNCTION: SHH 0x10a8d3d0 ?ExecuteNavigation@?$TScriptState_amnion_idle@Uchar_script_Amnion@@@@UAEXM@Z // STUB: SHH360 0x82db04c0
+// FUNCTION: SHH 0x10a8d3d0 ?ExecuteNavigation@?$TScriptState_amnion_idle@Uchar_script_Amnion@@@@UAEXM@Z // FUNCTION: SHH360 0x82db04c0
 // FUNCTION: SHH 0x10a8d450 ?ExecuteMoves@?$TScriptState_amnion_idle@Uchar_script_Amnion@@@@UAEXM@Z // FUNCTION: SHH360 0x82dafcc8
 // FUNCTION: SHH 0x10a8d470 ?DuringCommitted@?$TScriptState_amnion_idle@Uchar_script_Amnion@@@@UAEXM@Z // FUNCTION: SHH360 0x82dafcd0
 // FUNCTION: SHH 0x10a8d490 ?GetTypeInfo@?$TScriptStateImpl@Uchar_script_Amnion@@@scripting@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82db0538
@@ -507,16 +507,16 @@ void char_script_Amnion::ExecuteConditionalScripts(float elapsed) // FUNCTION: S
 // FUNCTION: SHH 0x10a8d590 ?Init@?$TScriptState_amnion_nav@Uchar_script_Amnion@@@@UAEXXZ // FUNCTION: SHH360 0x82dafd50
 // FUNCTION: SHH 0x10a8d5b0 ?Enter@?$TScriptState_amnion_nav@Uchar_script_Amnion@@@@UAEXXZ // FUNCTION: SHH360 0x82dafd58
 // FUNCTION: SHH 0x10a8d5d0 ?Exit@?$TScriptState_amnion_nav@Uchar_script_Amnion@@@@UAEXXZ // FUNCTION: SHH360 0x82dafd60
-// FUNCTION: SHH 0x10a8d5f0 ?SetAnim@?$TScriptState_amnion_nav@Uchar_script_Amnion@@@@UAEXXZ // STUB: SHH360 0x82dafd68
-// FUNCTION: SHH 0x10a8d710 ?ScoreControl@?$TScriptState_amnion_nav@Uchar_script_Amnion@@@@UAE_NXZ // STUB: SHH360 0x82dafde8
-// FUNCTION: SHH 0x10a8d8c0 ?ExecuteNavigation@?$TScriptState_amnion_nav@Uchar_script_Amnion@@@@UAEXM@Z // STUB: SHH360 0x82db0600
+// FUNCTION: SHH 0x10a8d5f0 ?SetAnim@?$TScriptState_amnion_nav@Uchar_script_Amnion@@@@UAEXXZ // FUNCTION: SHH360 0x82dafd68
+// FUNCTION: SHH 0x10a8d710 ?ScoreControl@?$TScriptState_amnion_nav@Uchar_script_Amnion@@@@UAE_NXZ // FUNCTION: SHH360 0x82dafde8
+// FUNCTION: SHH 0x10a8d8c0 ?ExecuteNavigation@?$TScriptState_amnion_nav@Uchar_script_Amnion@@@@UAEXM@Z // FUNCTION: SHH360 0x82db0600
 // FUNCTION: SHH 0x10a8db40 ?ExecuteMoves@?$TScriptState_amnion_nav@Uchar_script_Amnion@@@@UAEXM@Z // FUNCTION: SHH360 0x82dafe98
 // FUNCTION: SHH 0x10a8db60 ?DuringCommitted@?$TScriptState_amnion_nav@Uchar_script_Amnion@@@@UAEXM@Z // FUNCTION: SHH360 0x82dafea0
 // FUNCTION: SHH 0x10a8db80 ?Init@?$TScriptState_nightmare_death@Uchar_script_Amnion@@@@UAEXXZ // FUNCTION: SHH360 0x82dafee8
 // FUNCTION: SHH 0x10a8dba0 ?Enter@?$TScriptState_nightmare_death@Uchar_script_Amnion@@@@UAEXXZ // FUNCTION: SHH360 0x82dafef0
 // FUNCTION: SHH 0x10a8dbd0 ?Exit@?$TScriptState_nightmare_death@Uchar_script_Amnion@@@@UAEXXZ // FUNCTION: SHH360 0x82dafef8
 // FUNCTION: SHH 0x10a8dc00 ?SetAnim@?$TScriptState_nightmare_death@Uchar_script_Amnion@@@@UAEXXZ // FUNCTION: SHH360 0x82daff00
-// FUNCTION: SHH 0x10a8dc30 ?ScoreControl@?$TScriptState_nightmare_death@Uchar_script_Amnion@@@@UAE_NXZ // STUB: SHH360 0x82daff08
+// FUNCTION: SHH 0x10a8dc30 ?ScoreControl@?$TScriptState_nightmare_death@Uchar_script_Amnion@@@@UAE_NXZ // FUNCTION: SHH360 0x82daff08
 // FUNCTION: SHH 0x10a8dcb0 ?ExecuteNavigation@?$TScriptState_nightmare_death@Uchar_script_Amnion@@@@UAEXM@Z // FUNCTION: SHH360 0x82daff78
 // FUNCTION: SHH 0x10a8dcd0 ?ExecuteMoves@?$TScriptState_nightmare_death@Uchar_script_Amnion@@@@UAEXM@Z // FUNCTION: SHH360 0x82daff80
 // FUNCTION: SHH 0x10a8dd00 ?DuringCommitted@?$TScriptState_nightmare_death@Uchar_script_Amnion@@@@UAEXM@Z // FUNCTION: SHH360 0x82daff88
@@ -524,8 +524,8 @@ void char_script_Amnion::ExecuteConditionalScripts(float elapsed) // FUNCTION: S
 // FUNCTION: SHH 0x10a8dd70 ??_E?$TScriptState_amnion_nav@Uchar_script_Amnion@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82daffe8
 // FUNCTION: SHH 0x10a8ddb0 ??_E?$TScriptState_nightmare_death@Uchar_script_Amnion@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82db0030
 // FUNCTION: SHH 0x10a8ddf0 ??_E?$TScriptStateImpl@Uchar_script_Amnion@@@scripting@@UAEPAXI@Z // FUNCTION: SHH360 0x82daf1f8
-// FUNCTION: SHH 0x10a8de30 ?Construct@?$TScriptCharacterDefImpl@Uchar_script_Amnion@@@scripting@@UAEPAUTScriptCharacter@2@XZ // STUB: SHH360 0x82daf140
-// FUNCTION: SHH 0x10a8e3f0 ??_Gchar_script_Amnion@@UAEPAXI@Z // STUB: SHH360 0x82daf4d0
+// FUNCTION: SHH 0x10a8de30 ?Construct@?$TScriptCharacterDefImpl@Uchar_script_Amnion@@@scripting@@UAEPAUTScriptCharacter@2@XZ // FUNCTION: SHH360 0x82daf140
+// FUNCTION: SHH 0x10a8e3f0 ??_Gchar_script_Amnion@@UAEPAXI@Z // FUNCTION: SHH360 0x82daf4d0
 
 // FUNCTION: SHH360 0x82daf1b8 ??1?$TScriptStateImpl@Uchar_script_Amnion@@@scripting@@UAA@XZ
 // FUNCTION: SHH360 0x82daf1c8 ??0?$TScriptStateImpl@Uchar_script_Amnion@@@scripting@@QAA@PAUchar_script_Amnion@@PBDIH@Z

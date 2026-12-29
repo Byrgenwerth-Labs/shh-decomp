@@ -18,10 +18,10 @@ SCRIPT_SEQUENCE_INIT(seq_BloodBoss_Quad_CeilingGrab_GR) // FUNCTION: SHH 0x108f2
 
 SCRIPT_SEQUENCE_EVENTS(seq_BloodBoss_Quad_CeilingGrab_GR) // FUNCTION: SHH 0x108f20e0 // FUNCTION: SHH360 0x82c87410
 	SCRIPT_SEQUENCE_EVENT(seq_BloodBoss_Quad_CeilingGrab_GR, char_script_Alex, TDummyCondition condition, ) // FUNCTION: SHH 0x108f21a0 // FUNCTION: SHH360 0x82c861d8
-	SCRIPT_SEQUENCE_EVENT(seq_BloodBoss_Quad_CeilingGrab_GR, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::Enter), c.GrowingBound_Enable(true, c.baseGrowingBoundSet, 0.05f);) // FUNCTION: SHH 0x108f21c0 // STUB: SHH360 0x82c861e0
+	SCRIPT_SEQUENCE_EVENT(seq_BloodBoss_Quad_CeilingGrab_GR, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::Enter), c.GrowingBound_Enable(true, c.baseGrowingBoundSet, 0.05f);) // FUNCTION: SHH 0x108f21c0 // FUNCTION: SHH360 0x82c861e0
 
 
-	SCRIPT_SEQUENCE_EVENT(seq_BloodBoss_Quad_CeilingGrab_GR, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::Exit), c.iGrappleTimer = (int)TGO::GetTotalElapsedGameTime(); c.GrowingBound_Enable(false, 0, 0.1f);) // FUNCTION: SHH 0x108f2200 // STUB: SHH360 0x82c861f8
+	SCRIPT_SEQUENCE_EVENT(seq_BloodBoss_Quad_CeilingGrab_GR, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::Exit), c.iGrappleTimer = (int)TGO::GetTotalElapsedGameTime(); c.GrowingBound_Enable(false, 0, 0.1f);) // FUNCTION: SHH 0x108f2200 // FUNCTION: SHH360 0x82c861f8
 
 
 
@@ -51,7 +51,7 @@ SCRIPT_SEQUENCE_EVENTS(seq_BloodBoss_Quad_Struggle_GR) // FUNCTION: SHH 0x108f23
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_BloodBoss_Quad_Struggle_GR, char_script_Alex, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x108f24b0 // FUNCTION: SHH360 0x82c86288
-SCRIPT_SEQUENCE_TICK(seq_BloodBoss_Quad_Struggle_GR, char_script_Alex) // FUNCTION: SHH 0x108f24d0 // STUB: SHH360 0x82c86290
+SCRIPT_SEQUENCE_TICK(seq_BloodBoss_Quad_Struggle_GR, char_script_Alex) // FUNCTION: SHH 0x108f24d0 // FUNCTION: SHH360 0x82c86290
 	float t = TGO::GetTotalElapsedGameTime();
 	if (t - c.iGrappleTimer < 2.7f)
 		return;
@@ -443,7 +443,7 @@ SCRIPT_SEQUENCE_EVENTS(seq_GA_Sepul_GrappleFinisher) // FUNCTION: SHH 0x108f4f60
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_GA_Sepul_GrappleFinisher, char_script_Alex, TFrameRangeCondition condition(0, 49, -1), ) // FUNCTION: SHH 0x108f51d0 // FUNCTION: SHH360 0x82c87238
-	SCRIPT_SEQUENCE_EVENT(seq_GA_Sepul_GrappleFinisher, char_script_Alex, TFrameRangeCondition condition(50, 50, 0), c.FX_SpawnTransient(c.fxBodyFallDust, TIDStringLiteral("IDS_FX_DUST_HUMAN_BODY_FALL")); c.FX_AttachBone(c.fxBodyFallDust, TIDStringLiteral("bind_root"), false, 0); c.FX_SendEvent(c.fxBodyFallDust, PEM_TRIGGER); c.Damage(25.0f, 0);) // FUNCTION: SHH 0x108f51f0 // STUB: SHH360 0x82c87240
+	SCRIPT_SEQUENCE_EVENT(seq_GA_Sepul_GrappleFinisher, char_script_Alex, TFrameRangeCondition condition(50, 50, 0), c.FX_SpawnTransient(c.fxBodyFallDust, TIDStringLiteral("IDS_FX_DUST_HUMAN_BODY_FALL")); c.FX_AttachBone(c.fxBodyFallDust, TIDStringLiteral("bind_root"), false, 0); c.FX_SendEvent(c.fxBodyFallDust, PEM_TRIGGER); c.Damage(25.0f, 0);) // FUNCTION: SHH 0x108f51f0 // FUNCTION: SHH360 0x82c87240
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_GA_Sepul_GrappleFinisher, char_script_Alex, TFrameRangeCondition condition(51, 92, -1), ) // FUNCTION: SHH 0x108f52e0 // FUNCTION: SHH360 0x82c872f0

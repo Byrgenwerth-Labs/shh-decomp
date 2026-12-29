@@ -28,7 +28,7 @@ SCRIPT_SEQUENCE_EVENTS(seq_CINE_Doctor_SelfMutilate) // FUNCTION: SHH 0x10907840
 
 		c.Phys_SetWorldCollision(false, true);
 
-		c.Inventory_EquipID(c.IV.Scalpel_ID, true, 0, false);) // FUNCTION: SHH 0x10907920 // STUB: SHH360 0x82c96ed0
+		c.Inventory_EquipID(c.IV.Scalpel_ID, true, 0, false);) // FUNCTION: SHH 0x10907920 // FUNCTION: SHH360 0x82c96ed0
 	SCRIPT_SEQUENCE_EVENT(seq_CINE_Doctor_SelfMutilate, char_script_Doctor, TAnimEventCondition condition(TAnimEventCondition::Exit), c.Phys_SetWorldCollision(true, true);) // FUNCTION: SHH 0x10907960 // FUNCTION: SHH360 0x82c96f20
 
 

@@ -6,7 +6,7 @@
 #include "SHV_NeedlerState_OnElevator.h"
 #include "SHV_NightmareState_Death.h"
 #include "../../Slayer/Standard/StdDynArray.hpp"
-// FUNCTION: SHH 0x109f9130 ?Construct@?$TScriptCharacterDefImpl@Uchar_script_Needler@@@scripting@@UAEPAUTScriptCharacter@2@XZ // STUB: SHH360 0x82d460e8
+// FUNCTION: SHH 0x109f9130 ?Construct@?$TScriptCharacterDefImpl@Uchar_script_Needler@@@scripting@@UAEPAUTScriptCharacter@2@XZ // FUNCTION: SHH360 0x82d460e8
 static scripting::TScriptCharacterDefImpl<char_script_Needler> tmp_cs_Needler_("Needler"); bool char_script_Needler::m_unDeadStripped; SCRIPT_CHARACTER_CLASS_INFO(char_script_Needler) // FUNCTION: SHH 0x109f4580 // FUNCTION: SHH 0x109f4600 // FUNCTION: SHH360 0x82d46508 // FUNCTION: SHH360 0x82d48150 // FUNCTION: SHH360 0x82d45fd0
 	m_classInfo->m_attackTable.Add("a_Needler");
 	m_classInfo->m_reactionTable.Add("r_Needler");
@@ -42,7 +42,7 @@ void char_script_Needler::AddStates() // FUNCTION: SHH 0x109f4720 // FUNCTION: S
 	TScriptState_nightmare_death<char_script_Needler>* new_state_nightmare_death = new TScriptState_nightmare_death<char_script_Needler>(this); AddState(new_state_nightmare_death); // FUNCTION: SHH360 0x82d46d10 // FUNCTION: SHH360 0x82d46de8
 
 }
-void char_script_Needler::InitCollision() // FUNCTION: SHH 0x109f4ab0 // STUB: SHH360 0x82d454b0
+void char_script_Needler::InitCollision() // FUNCTION: SHH 0x109f4ab0 // FUNCTION: SHH360 0x82d454b0
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Needler);
 	m_capsule_Dbind_leftUpLeg = DefineCollisionCapsule("Dbind_leftUpLeg", 0x8000);
@@ -199,7 +199,7 @@ void char_script_Needler::StopFX() // FUNCTION: SHH 0x109f57f0 // FUNCTION: SHH3
 void char_script_Needler::TickScript(float elapsed) // FUNCTION: SHH 0x109f5810 // FUNCTION: SHH360 0x82d457b0
 { parent::TickScript(elapsed); SCRIPT_CHARACTER_CONTEXT(char_script_Needler); }
 
-bool char_script_Needler::IsMoveConditionMet(unsigned int moveCondition, float damage, unsigned int hitLocation, int stun) // FUNCTION: SHH 0x109f5840 // STUB: SHH360 0x82d457b8
+bool char_script_Needler::IsMoveConditionMet(unsigned int moveCondition, float damage, unsigned int hitLocation, int stun) // FUNCTION: SHH 0x109f5840 // FUNCTION: SHH360 0x82d457b8
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Needler); bool pass = true;
 	pass &= parent::IsMoveConditionMet(moveCondition, damage, hitLocation, stun);
@@ -218,7 +218,7 @@ bool char_script_Needler::IsMoveConditionMet(unsigned int moveCondition, float d
 
 
 }
-void char_script_Needler::ExecuteCommonMoves(float elapsed) // FUNCTION: SHH 0x109f5960 // STUB: SHH360 0x82d458b8
+void char_script_Needler::ExecuteCommonMoves(float elapsed) // FUNCTION: SHH 0x109f5960 // FUNCTION: SHH360 0x82d458b8
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Needler); parent::ExecuteCommonMoves(elapsed);
 	if (!c.bCylinderIsInverted)
@@ -324,7 +324,7 @@ void char_script_Needler::HandleAction(EAIActionType action, EAIScriptEvent even
 		break;
 	}
 }
-bool char_script_Needler::Script_ExecuteScript(const TIDString& ScriptName, void* __pOptionalData) // FUNCTION: SHH 0x109f6430 // STUB: SHH360 0x82d474c8
+bool char_script_Needler::Script_ExecuteScript(const TIDString& ScriptName, void* __pOptionalData) // FUNCTION: SHH 0x109f6430 // FUNCTION: SHH360 0x82d474c8
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Needler);
 	if (ScriptName == TIDStringLiteral("IsNeedler"))
@@ -409,46 +409,46 @@ void char_script_Needler::HandleWoundDamageType(bool& bHandled, EAICharClass& at
 
 // Header-owned state methods in this object:
 // FUNCTION: SHH 0x109f76d0 ?Init@?$TScriptState_needler_idle@Uchar_script_Needler@@@@UAEXXZ // FUNCTION: SHH360 0x82d465a8
-// FUNCTION: SHH 0x109f76f0 ?Enter@?$TScriptState_needler_idle@Uchar_script_Needler@@@@UAEXXZ // STUB: SHH360 0x82d465b0
+// FUNCTION: SHH 0x109f76f0 ?Enter@?$TScriptState_needler_idle@Uchar_script_Needler@@@@UAEXXZ // FUNCTION: SHH360 0x82d465b0
 // FUNCTION: SHH 0x109f7730 ?Exit@?$TScriptState_needler_idle@Uchar_script_Needler@@@@UAEXXZ // FUNCTION: SHH360 0x82d465c0
-// FUNCTION: SHH 0x109f7750 ?SetAnim@?$TScriptState_needler_idle@Uchar_script_Needler@@@@UAEXXZ // STUB: SHH360 0x82d465c8
+// FUNCTION: SHH 0x109f7750 ?SetAnim@?$TScriptState_needler_idle@Uchar_script_Needler@@@@UAEXXZ // FUNCTION: SHH360 0x82d465c8
 // FUNCTION: SHH 0x109f7790 ?ScoreControl@?$TScriptState_needler_idle@Uchar_script_Needler@@@@UAE_NXZ // FUNCTION: SHH360 0x82d465e0
-// FUNCTION: SHH 0x109f77b0 ?ExecuteNavigation@?$TScriptState_needler_idle@Uchar_script_Needler@@@@UAEXM@Z // STUB: SHH360 0x82d47840
-// FUNCTION: SHH 0x109f78a0 ?ExecuteMoves@?$TScriptState_needler_idle@Uchar_script_Needler@@@@UAEXM@Z // STUB: SHH360 0x82d465e8
+// FUNCTION: SHH 0x109f77b0 ?ExecuteNavigation@?$TScriptState_needler_idle@Uchar_script_Needler@@@@UAEXM@Z // FUNCTION: SHH360 0x82d47840
+// FUNCTION: SHH 0x109f78a0 ?ExecuteMoves@?$TScriptState_needler_idle@Uchar_script_Needler@@@@UAEXM@Z // FUNCTION: SHH360 0x82d465e8
 // FUNCTION: SHH 0x109f7920 ?DuringCommitted@?$TScriptState_needler_idle@Uchar_script_Needler@@@@UAEXM@Z // FUNCTION: SHH360 0x82d46660
 // FUNCTION: SHH 0x109f7950 ?GetTypeInfo@?$TScriptStateImpl@Uchar_script_Needler@@@scripting@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82d47910
 // FUNCTION: SHH 0x109f7980 ?IsTypeOf@?$TScriptStateImpl@Uchar_script_Needler@@@scripting@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x82d47948
 // FUNCTION: SHH 0x109f7a00 ?GetParentTypeInfo@?$TScriptStateImpl@Uchar_script_Needler@@@scripting@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82d46678
 // FUNCTION: SHH 0x109f7a30 ?GetTypeName@?$TScriptStateImpl@Uchar_script_Needler@@@scripting@@UAEPBDXZ // FUNCTION: SHH360 0x82d46180
 // FUNCTION: SHH 0x109f7a50 ?Init@?$TScriptState_needler_navigation@Uchar_script_Needler@@@@UAEXXZ // FUNCTION: SHH360 0x82d466e0
-// FUNCTION: SHH 0x109f7a70 ?Enter@?$TScriptState_needler_navigation@Uchar_script_Needler@@@@UAEXXZ // STUB: SHH360 0x82d466e8
+// FUNCTION: SHH 0x109f7a70 ?Enter@?$TScriptState_needler_navigation@Uchar_script_Needler@@@@UAEXXZ // FUNCTION: SHH360 0x82d466e8
 // FUNCTION: SHH 0x109f7ab0 ?Exit@?$TScriptState_needler_navigation@Uchar_script_Needler@@@@UAEXXZ // FUNCTION: SHH360 0x82d46728
-// FUNCTION: SHH 0x109f7af0 ?SetAnim@?$TScriptState_needler_navigation@Uchar_script_Needler@@@@UAEXXZ // STUB: SHH360 0x82d46770
-// FUNCTION: SHH 0x109f7bf0 ?ScoreControl@?$TScriptState_needler_navigation@Uchar_script_Needler@@@@UAE_NXZ // STUB: SHH360 0x82d479d8
+// FUNCTION: SHH 0x109f7af0 ?SetAnim@?$TScriptState_needler_navigation@Uchar_script_Needler@@@@UAEXXZ // FUNCTION: SHH360 0x82d46770
+// FUNCTION: SHH 0x109f7bf0 ?ScoreControl@?$TScriptState_needler_navigation@Uchar_script_Needler@@@@UAE_NXZ // FUNCTION: SHH360 0x82d479d8
 // FUNCTION: SHH 0x109f80a0 ?ExecuteNavigation@?$TScriptState_needler_navigation@Uchar_script_Needler@@@@UAEXM@Z // STUB: SHH360 0x82d47ef8
-// FUNCTION: SHH 0x109f83b0 ?ExecuteMoves@?$TScriptState_needler_navigation@Uchar_script_Needler@@@@UAEXM@Z // STUB: SHH360 0x82d467d8
+// FUNCTION: SHH 0x109f83b0 ?ExecuteMoves@?$TScriptState_needler_navigation@Uchar_script_Needler@@@@UAEXM@Z // FUNCTION: SHH360 0x82d467d8
 // FUNCTION: SHH 0x109f8430 ?DuringCommitted@?$TScriptState_needler_navigation@Uchar_script_Needler@@@@UAEXM@Z // FUNCTION: SHH360 0x82d46850
 // FUNCTION: SHH 0x109f8460 ?Init@?$TScriptState_needler_stalk@Uchar_script_Needler@@@@UAEXXZ // FUNCTION: SHH360 0x82d46898
-// FUNCTION: SHH 0x109f8480 ?Enter@?$TScriptState_needler_stalk@Uchar_script_Needler@@@@UAEXXZ // STUB: SHH360 0x82d468a0
+// FUNCTION: SHH 0x109f8480 ?Enter@?$TScriptState_needler_stalk@Uchar_script_Needler@@@@UAEXXZ // FUNCTION: SHH360 0x82d468a0
 // FUNCTION: SHH 0x109f84c0 ?Exit@?$TScriptState_needler_stalk@Uchar_script_Needler@@@@UAEXXZ // FUNCTION: SHH360 0x82d468b0
-// FUNCTION: SHH 0x109f8500 ?SetAnim@?$TScriptState_needler_stalk@Uchar_script_Needler@@@@UAEXXZ // STUB: SHH360 0x82d468f8
-// FUNCTION: SHH 0x109f8570 ?ScoreControl@?$TScriptState_needler_stalk@Uchar_script_Needler@@@@UAE_NXZ // STUB: SHH360 0x82d46930
+// FUNCTION: SHH 0x109f8500 ?SetAnim@?$TScriptState_needler_stalk@Uchar_script_Needler@@@@UAEXXZ // FUNCTION: SHH360 0x82d468f8
+// FUNCTION: SHH 0x109f8570 ?ScoreControl@?$TScriptState_needler_stalk@Uchar_script_Needler@@@@UAE_NXZ // FUNCTION: SHH360 0x82d46930
 // FUNCTION: SHH 0x109f8630 ?ExecuteNavigation@?$TScriptState_needler_stalk@Uchar_script_Needler@@@@UAEXM@Z // FUNCTION: SHH360 0x82d469d8
 // FUNCTION: SHH 0x109f8680 ?ExecuteMoves@?$TScriptState_needler_stalk@Uchar_script_Needler@@@@UAEXM@Z // FUNCTION: SHH360 0x82d46a28
 // FUNCTION: SHH 0x109f86a0 ?DuringCommitted@?$TScriptState_needler_stalk@Uchar_script_Needler@@@@UAEXM@Z // FUNCTION: SHH360 0x82d46a30
 // FUNCTION: SHH 0x109f86f0 ?Init@?$TScriptState_needler_fall@Uchar_script_Needler@@@@UAEXXZ // FUNCTION: SHH360 0x82d46ad8
 // FUNCTION: SHH 0x109f8710 ?Enter@?$TScriptState_needler_fall@Uchar_script_Needler@@@@UAEXXZ // FUNCTION: SHH360 0x82d46ae0
-// FUNCTION: SHH 0x109f8740 ?Exit@?$TScriptState_needler_fall@Uchar_script_Needler@@@@UAEXXZ // STUB: SHH360 0x82d46b10
-// FUNCTION: SHH 0x109f8790 ?SetAnim@?$TScriptState_needler_fall@Uchar_script_Needler@@@@UAEXXZ // STUB: SHH360 0x82d47b98
-// FUNCTION: SHH 0x109f8870 ?ScoreControl@?$TScriptState_needler_fall@Uchar_script_Needler@@@@UAE_NXZ // STUB: SHH360 0x82d46b58
+// FUNCTION: SHH 0x109f8740 ?Exit@?$TScriptState_needler_fall@Uchar_script_Needler@@@@UAEXXZ // FUNCTION: SHH360 0x82d46b10
+// FUNCTION: SHH 0x109f8790 ?SetAnim@?$TScriptState_needler_fall@Uchar_script_Needler@@@@UAEXXZ // FUNCTION: SHH360 0x82d47b98
+// FUNCTION: SHH 0x109f8870 ?ScoreControl@?$TScriptState_needler_fall@Uchar_script_Needler@@@@UAE_NXZ // FUNCTION: SHH360 0x82d46b58
 // FUNCTION: SHH 0x109f8900 ?ExecuteNavigation@?$TScriptState_needler_fall@Uchar_script_Needler@@@@UAEXM@Z // FUNCTION: SHH360 0x82d46bb0
 // FUNCTION: SHH 0x109f8930 ?ExecuteMoves@?$TScriptState_needler_fall@Uchar_script_Needler@@@@UAEXM@Z // FUNCTION: SHH360 0x82d46bc0
-// FUNCTION: SHH 0x109f8950 ?DuringCommitted@?$TScriptState_needler_fall@Uchar_script_Needler@@@@UAEXM@Z // STUB: SHH360 0x82d47c60
+// FUNCTION: SHH 0x109f8950 ?DuringCommitted@?$TScriptState_needler_fall@Uchar_script_Needler@@@@UAEXM@Z // FUNCTION: SHH360 0x82d47c60
 // FUNCTION: SHH 0x109f8b40 ?Init@?$TScriptState_needler_interaction@Uchar_script_Needler@@@@UAEXXZ // FUNCTION: SHH360 0x82d46c08
-// FUNCTION: SHH 0x109f8b60 ?Enter@?$TScriptState_needler_interaction@Uchar_script_Needler@@@@UAEXXZ // STUB: SHH360 0x82d46c10
-// FUNCTION: SHH 0x109f8bc0 ?Exit@?$TScriptState_needler_interaction@Uchar_script_Needler@@@@UAEXXZ // STUB: SHH360 0x82d46c68
+// FUNCTION: SHH 0x109f8b60 ?Enter@?$TScriptState_needler_interaction@Uchar_script_Needler@@@@UAEXXZ // FUNCTION: SHH360 0x82d46c10
+// FUNCTION: SHH 0x109f8bc0 ?Exit@?$TScriptState_needler_interaction@Uchar_script_Needler@@@@UAEXXZ // FUNCTION: SHH360 0x82d46c68
 // FUNCTION: SHH 0x109f8c50 ?SetAnim@?$TScriptState_needler_interaction@Uchar_script_Needler@@@@UAEXXZ // FUNCTION: SHH360 0x82d46ce0
-// FUNCTION: SHH 0x109f8c70 ?ScoreControl@?$TScriptState_needler_interaction@Uchar_script_Needler@@@@UAE_NXZ // STUB: SHH360 0x82d46ce8
+// FUNCTION: SHH 0x109f8c70 ?ScoreControl@?$TScriptState_needler_interaction@Uchar_script_Needler@@@@UAE_NXZ // FUNCTION: SHH360 0x82d46ce8
 // FUNCTION: SHH 0x109f8ca0 ?ExecuteNavigation@?$TScriptState_needler_interaction@Uchar_script_Needler@@@@UAEXM@Z // FUNCTION: SHH360 0x82d47dd8
 // FUNCTION: SHH 0x109f8d20 ?ExecuteMoves@?$TScriptState_needler_interaction@Uchar_script_Needler@@@@UAEXM@Z // FUNCTION: SHH360 0x82d46cf8
 // FUNCTION: SHH 0x109f8d40 ?DuringCommitted@?$TScriptState_needler_interaction@Uchar_script_Needler@@@@UAEXM@Z // FUNCTION: SHH360 0x82d47e68
@@ -456,7 +456,7 @@ void char_script_Needler::HandleWoundDamageType(bool& bHandled, EAICharClass& at
 // FUNCTION: SHH 0x109f8de0 ?Enter@?$TScriptState_nightmare_death@Uchar_script_Needler@@@@UAEXXZ // FUNCTION: SHH360 0x82d46d48
 // FUNCTION: SHH 0x109f8e10 ?Exit@?$TScriptState_nightmare_death@Uchar_script_Needler@@@@UAEXXZ // FUNCTION: SHH360 0x82d46d50
 // FUNCTION: SHH 0x109f8e40 ?SetAnim@?$TScriptState_nightmare_death@Uchar_script_Needler@@@@UAEXXZ // FUNCTION: SHH360 0x82d46d58
-// FUNCTION: SHH 0x109f8e70 ?ScoreControl@?$TScriptState_nightmare_death@Uchar_script_Needler@@@@UAE_NXZ // STUB: SHH360 0x82d46d60
+// FUNCTION: SHH 0x109f8e70 ?ScoreControl@?$TScriptState_nightmare_death@Uchar_script_Needler@@@@UAE_NXZ // FUNCTION: SHH360 0x82d46d60
 // FUNCTION: SHH 0x109f8ef0 ?ExecuteNavigation@?$TScriptState_nightmare_death@Uchar_script_Needler@@@@UAEXM@Z // FUNCTION: SHH360 0x82d46dd0
 // FUNCTION: SHH 0x109f8f10 ?ExecuteMoves@?$TScriptState_nightmare_death@Uchar_script_Needler@@@@UAEXM@Z // FUNCTION: SHH360 0x82d46dd8
 // FUNCTION: SHH 0x109f8f40 ?DuringCommitted@?$TScriptState_nightmare_death@Uchar_script_Needler@@@@UAEXM@Z // FUNCTION: SHH360 0x82d46de0
@@ -470,7 +470,7 @@ void char_script_Needler::HandleWoundDamageType(bool& bHandled, EAICharClass& at
 // FUNCTION: SHH 0x109f90b0 ??_E?$TScriptState_nightmare_death@Uchar_script_Needler@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82d46f60
 // FUNCTION: SHH 0x109f90f0 ??_E?$TScriptStateImpl@Uchar_script_Needler@@@scripting@@UAEPAXI@Z // FUNCTION: SHH360 0x82d46190
 // FUNCTION: SHH 0x109f92e0 ??1char_script_Nightmare@@UAE@XZ
-// FUNCTION: SHH 0x109f9800 ??_Echar_script_Needler@@UAEPAXI@Z // STUB: SHH360 0x82d464a0
+// FUNCTION: SHH 0x109f9800 ??_Echar_script_Needler@@UAEPAXI@Z // FUNCTION: SHH360 0x82d464a0
 
 // FUNCTION: SHH360 0x82d46150 ??1?$TScriptStateImpl@Uchar_script_Needler@@@scripting@@UAA@XZ
 // FUNCTION: SHH360 0x82d46160 ??0?$TScriptStateImpl@Uchar_script_Needler@@@scripting@@QAA@PAUchar_script_Needler@@PBDIH@Z

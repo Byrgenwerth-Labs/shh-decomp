@@ -44,7 +44,7 @@ SCRIPT_SEQUENCE_EVENTS(seq_Female_Look) // FUNCTION: SHH 0x10b88120 // FUNCTION:
 #else
 	SCRIPT_SEQUENCE_EVENT(seq_Female_Look, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Enter), c.bIdle_ForceLook = true; c.Anim_SetSpeed((float)c.giRandom(0, 3) * 0.1f + 0.5, 0);)
 #endif
-	SCRIPT_SEQUENCE_EVENT(seq_Female_Look, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Exit), c.bIdle_ForceLook = false;) SCRIPT_SEQUENCE_EVENT(seq_Female_Look, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.Blend(c.sIdle, 0, 10, false);) // FUNCTION: SHH 0x10b88200 // FUNCTION: SHH 0x10b88220 // FUNCTION: SHH 0x10b88280 // FUNCTION: SHH 0x10b882a0 // FUNCTION: SHH360 0x82e5bcc8 // STUB: SHH360 0x82e5bcd0 // STUB: SHH360 0x82e5bd48 // STUB: SHH360 0x82e5bd58
+	SCRIPT_SEQUENCE_EVENT(seq_Female_Look, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Exit), c.bIdle_ForceLook = false;) SCRIPT_SEQUENCE_EVENT(seq_Female_Look, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.Blend(c.sIdle, 0, 10, false);) // FUNCTION: SHH 0x10b88200 // FUNCTION: SHH 0x10b88220 // FUNCTION: SHH 0x10b88280 // FUNCTION: SHH 0x10b882a0 // FUNCTION: SHH360 0x82e5bcc8 // FUNCTION: SHH360 0x82e5bcd0 // FUNCTION: SHH360 0x82e5bd48 // FUNCTION: SHH360 0x82e5bd58
 	SCRIPT_SEQUENCE_EVENT(seq_Female_Look, char_script_Human, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10b882d0 // FUNCTION: SHH360 0x82e5bd70
 SCRIPT_SEQUENCE_TICK(seq_Female_Look, char_script_Human) // FUNCTION: SHH 0x10b882f0 // FUNCTION: SHH360 0x82e5bd78
 
@@ -169,10 +169,10 @@ SCRIPT_SEQUENCE_EVENTS(seq_Female_Death) // FUNCTION: SHH 0x10b88cf0 // FUNCTION
 	SCRIPT_SEQUENCE_EVENT(seq_Female_Death, char_script_Human, TDummyCondition condition, ) // FUNCTION: SHH 0x10b88df0 // FUNCTION: SHH360 0x82e5be40
 	SCRIPT_SEQUENCE_EVENT(seq_Female_Death, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Enter),
 
-		c.bDoNotSetDeathAnimation = true;) // FUNCTION: SHH 0x10b88e10 // STUB: SHH360 0x82e5be48
+		c.bDoNotSetDeathAnimation = true;) // FUNCTION: SHH 0x10b88e10 // FUNCTION: SHH360 0x82e5be48
 	SCRIPT_SEQUENCE_EVENT(seq_Female_Death, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Exit),
 
-		c.bDoNotSetDeathAnimation = false;) // FUNCTION: SHH 0x10b88e30 // STUB: SHH360 0x82e5be58
+		c.bDoNotSetDeathAnimation = false;) // FUNCTION: SHH 0x10b88e30 // FUNCTION: SHH360 0x82e5be58
 	SCRIPT_SEQUENCE_EVENT(seq_Female_Death, char_script_Human, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10b88e50 // FUNCTION: SHH360 0x82e5be68
 	SCRIPT_SEQUENCE_EVENT(seq_Female_Death, char_script_Human, TFrameRangeCondition condition(-1, -1, 0), c.Anim_SetSpeed(0.0f, 0);) // FUNCTION: SHH 0x10b88e70 // FUNCTION: SHH360 0x82e5be70
 
@@ -348,7 +348,7 @@ SCRIPT_SEQUENCE_INIT(seq_Female_Point) // FUNCTION: SHH 0x10b89d60 // FUNCTION: 
 
 SCRIPT_SEQUENCE_EVENTS(seq_Female_Point) // FUNCTION: SHH 0x10b89de0 // FUNCTION: SHH360 0x82e5cc50
 	SCRIPT_SEQUENCE_EVENT(seq_Female_Point, char_script_Human, TDummyCondition condition, ) // FUNCTION: SHH 0x10b89ea0 // FUNCTION: SHH360 0x82e5c040
-	SCRIPT_SEQUENCE_EVENT(seq_Female_Point, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Enter), int iSoundChoice = c.giRandom(1, 3); switch (iSoundChoice) { case 1: c.SoundPlay(c.sfxElleAngry01, 1.0f); break; case 2: c.SoundPlay(c.sfxElleAngry02, 1.0f); break; case 3: c.SoundPlay(c.sfxElleAngry03, 1.0f); break; }) // FUNCTION: SHH 0x10b89ec0 // STUB: SHH360 0x82e5c048
+	SCRIPT_SEQUENCE_EVENT(seq_Female_Point, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Enter), int iSoundChoice = c.giRandom(1, 3); switch (iSoundChoice) { case 1: c.SoundPlay(c.sfxElleAngry01, 1.0f); break; case 2: c.SoundPlay(c.sfxElleAngry02, 1.0f); break; case 3: c.SoundPlay(c.sfxElleAngry03, 1.0f); break; }) // FUNCTION: SHH 0x10b89ec0 // FUNCTION: SHH360 0x82e5c048
 
 	SCRIPT_SEQUENCE_EVENT(seq_Female_Point, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.BlendFromCommittedState(-1, -1);) // FUNCTION: SHH 0x10b89f50 // FUNCTION: SHH360 0x82e5c0c0
 

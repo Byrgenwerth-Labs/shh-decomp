@@ -26,7 +26,7 @@ SCRIPT_SEQUENCE_EVENTS(seq_Asph_Grab_Attempt) // FUNCTION: SHH 0x10a80350 // FUN
 	SCRIPT_SEQUENCE_EVENT(seq_Asph_Grab_Attempt, char_script_Asphyxia, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.BlendFromCommittedState(-1, -1);) // FUNCTION: SHH 0x10a80680 // FUNCTION: SHH360 0x82da7798
 
 
-	SCRIPT_SEQUENCE_EVENT(seq_Asph_Grab_Attempt, char_script_Asphyxia, TAnimEventCondition condition(TAnimEventCondition::Exit), c.ClearImmunity(0); c.Coll_EnableOffensive(c.m_capsule_DrightForearm_A, false); c.Coll_EnableOffensive(c.m_capsule_DleftForearm_A, false); c.Coll_CapsuleScale(c.m_capsule_DrightForearm_A, 1.0f, 1.0f); c.Coll_CapsuleScale(c.m_capsule_DleftForearm_A, 1.0f, 1.0f);) // FUNCTION: SHH 0x10a806b0 // STUB: SHH360 0x82da77a8
+	SCRIPT_SEQUENCE_EVENT(seq_Asph_Grab_Attempt, char_script_Asphyxia, TAnimEventCondition condition(TAnimEventCondition::Exit), c.ClearImmunity(0); c.Coll_EnableOffensive(c.m_capsule_DrightForearm_A, false); c.Coll_EnableOffensive(c.m_capsule_DleftForearm_A, false); c.Coll_CapsuleScale(c.m_capsule_DrightForearm_A, 1.0f, 1.0f); c.Coll_CapsuleScale(c.m_capsule_DleftForearm_A, 1.0f, 1.0f);) // FUNCTION: SHH 0x10a806b0 // FUNCTION: SHH360 0x82da77a8
 
 
 
@@ -34,7 +34,7 @@ SCRIPT_SEQUENCE_EVENTS(seq_Asph_Grab_Attempt) // FUNCTION: SHH 0x10a80350 // FUN
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_Asph_Grab_Attempt, char_script_Asphyxia, TFrameRangeCondition condition(0, 53, -1), ) // FUNCTION: SHH 0x10a80740 // FUNCTION: SHH360 0x82da7838
-	SCRIPT_SEQUENCE_EVENT(seq_Asph_Grab_Attempt, char_script_Asphyxia, TFrameRangeCondition condition(54, 54, 0), c.Coll_EnableOffensive(c.m_capsule_DrightForearm_A, true); c.Coll_EnableOffensive(c.m_capsule_DleftForearm_A, true); c.Coll_CapsuleScale(c.m_capsule_DrightForearm_A, 1.0f, 1.0f); c.Coll_CapsuleScale(c.m_capsule_DleftForearm_A, 1.0f, 1.0f);) // FUNCTION: SHH 0x10a80760 // STUB: SHH360 0x82da7840
+	SCRIPT_SEQUENCE_EVENT(seq_Asph_Grab_Attempt, char_script_Asphyxia, TFrameRangeCondition condition(54, 54, 0), c.Coll_EnableOffensive(c.m_capsule_DrightForearm_A, true); c.Coll_EnableOffensive(c.m_capsule_DleftForearm_A, true); c.Coll_CapsuleScale(c.m_capsule_DrightForearm_A, 1.0f, 1.0f); c.Coll_CapsuleScale(c.m_capsule_DleftForearm_A, 1.0f, 1.0f);) // FUNCTION: SHH 0x10a80760 // FUNCTION: SHH360 0x82da7840
 
 
 
@@ -43,7 +43,7 @@ SCRIPT_SEQUENCE_EVENTS(seq_Asph_Grab_Attempt) // FUNCTION: SHH 0x10a80350 // FUN
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_Asph_Grab_Attempt, char_script_Asphyxia, TFrameRangeCondition condition(59, 60, -1), ) // FUNCTION: SHH 0x10a80830 // FUNCTION: SHH360 0x82da78e0
-	SCRIPT_SEQUENCE_EVENT(seq_Asph_Grab_Attempt, char_script_Asphyxia, TFrameRangeCondition condition(61, 61, 0), c.Coll_EnableOffensive(c.m_capsule_DrightForearm_A, false); c.Coll_EnableOffensive(c.m_capsule_DleftForearm_A, false); c.Coll_CapsuleScale(c.m_capsule_DrightForearm_A, 1.0f, 1.0f); c.Coll_CapsuleScale(c.m_capsule_DleftForearm_A, 1.0f, 1.0f); c.FX_SpawnTransient(c.fxAsphAttackEvent, TIDStringLiteral("IDS_FX_ASPHYXIA_BODYFALL")); c.FX_AttachBone(c.fxAsphAttackEvent, TIDStringLiteral("jaw"), false, 0); c.FX_SetOffset(c.fxAsphAttackEvent, 0.0f, -15.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1); c.FX_SendEvent(c.fxAsphAttackEvent, PEM_TRIGGER); c.FX_CreateDecal("BloodDecal", TAttachmentInfo(c.GetMyID(), TIDString("jaw"), 0.0f, 0.0f, 0.0f), TXYZ(0.0f, -1.0f, 0.0f), 300.0f); c.ClearImmunity(0);) // FUNCTION: SHH 0x10a80850 // STUB: SHH360 0x82da7d68
+	SCRIPT_SEQUENCE_EVENT(seq_Asph_Grab_Attempt, char_script_Asphyxia, TFrameRangeCondition condition(61, 61, 0), c.Coll_EnableOffensive(c.m_capsule_DrightForearm_A, false); c.Coll_EnableOffensive(c.m_capsule_DleftForearm_A, false); c.Coll_CapsuleScale(c.m_capsule_DrightForearm_A, 1.0f, 1.0f); c.Coll_CapsuleScale(c.m_capsule_DleftForearm_A, 1.0f, 1.0f); c.FX_SpawnTransient(c.fxAsphAttackEvent, TIDStringLiteral("IDS_FX_ASPHYXIA_BODYFALL")); c.FX_AttachBone(c.fxAsphAttackEvent, TIDStringLiteral("jaw"), false, 0); c.FX_SetOffset(c.fxAsphAttackEvent, 0.0f, -15.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1); c.FX_SendEvent(c.fxAsphAttackEvent, PEM_TRIGGER); c.FX_CreateDecal("BloodDecal", TAttachmentInfo(c.GetMyID(), TIDString("jaw"), 0.0f, 0.0f, 0.0f), TXYZ(0.0f, -1.0f, 0.0f), 300.0f); c.ClearImmunity(0);) // FUNCTION: SHH 0x10a80850 // FUNCTION: SHH360 0x82da7d68
 
 
 
@@ -68,7 +68,7 @@ SCRIPT_SEQUENCE_INIT(seq_GA_Asph_Grapple) // FUNCTION: SHH 0x10a80c50 // FUNCTIO
 
 SCRIPT_SEQUENCE_EVENTS(seq_GA_Asph_Grapple) // FUNCTION: SHH 0x10a80c80 // FUNCTION: SHH360 0x82da7f40
 	SCRIPT_SEQUENCE_EVENT(seq_GA_Asph_Grapple, char_script_Asphyxia, TDummyCondition condition, ) // FUNCTION: SHH 0x10a80d40 // FUNCTION: SHH360 0x82da7938
-	SCRIPT_SEQUENCE_EVENT(seq_GA_Asph_Grapple, char_script_Asphyxia, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Grapple_Grab(true, false, false); c.DisplayButtonPressPrompt(true, -1); c.nLastCameraPath = c.AnimCam_RandomPlay(c.CAM_Asph_Strug, 0.0f, 0.0f, false, ITP_NONE, false);) // FUNCTION: SHH 0x10a80d60 // STUB: SHH360 0x82da7940
+	SCRIPT_SEQUENCE_EVENT(seq_GA_Asph_Grapple, char_script_Asphyxia, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Grapple_Grab(true, false, false); c.DisplayButtonPressPrompt(true, -1); c.nLastCameraPath = c.AnimCam_RandomPlay(c.CAM_Asph_Strug, 0.0f, 0.0f, false, ITP_NONE, false);) // FUNCTION: SHH 0x10a80d60 // FUNCTION: SHH360 0x82da7940
 
 
 
@@ -90,7 +90,7 @@ SCRIPT_SEQUENCE_INIT(seq_GA_Asph_GrappleP2) // FUNCTION: SHH 0x10a80e80 // FUNCT
 
 SCRIPT_SEQUENCE_EVENTS(seq_GA_Asph_GrappleP2) // FUNCTION: SHH 0x10a80eb0 // FUNCTION: SHH360 0x82da8040
 	SCRIPT_SEQUENCE_EVENT(seq_GA_Asph_GrappleP2, char_script_Asphyxia, TDummyCondition condition, ) // FUNCTION: SHH 0x10a80f70 // FUNCTION: SHH360 0x82da79d8
-	SCRIPT_SEQUENCE_EVENT(seq_GA_Asph_GrappleP2, char_script_Asphyxia, TAnimEventCondition condition(TAnimEventCondition::Enter), c.nLastCameraPath = c.AnimCam_RandomPlay(c.CAM_Asph_StrugP2, 0.0f, 0.0f, false, ITP_NONE, false);) // FUNCTION: SHH 0x10a80f90 // STUB: SHH360 0x82da79e0
+	SCRIPT_SEQUENCE_EVENT(seq_GA_Asph_GrappleP2, char_script_Asphyxia, TAnimEventCondition condition(TAnimEventCondition::Enter), c.nLastCameraPath = c.AnimCam_RandomPlay(c.CAM_Asph_StrugP2, 0.0f, 0.0f, false, ITP_NONE, false);) // FUNCTION: SHH 0x10a80f90 // FUNCTION: SHH360 0x82da79e0
 
 
 
@@ -118,7 +118,7 @@ SCRIPT_SEQUENCE_INIT(seq_GA_Asph_Strug_Lose) // FUNCTION: SHH 0x10a810a0 // FUNC
 
 SCRIPT_SEQUENCE_EVENTS(seq_GA_Asph_Strug_Lose) // FUNCTION: SHH 0x10a810d0 // FUNCTION: SHH360 0x82da8140
 	SCRIPT_SEQUENCE_EVENT(seq_GA_Asph_Strug_Lose, char_script_Asphyxia, TDummyCondition condition, ) // FUNCTION: SHH 0x10a812e0 // FUNCTION: SHH360 0x82da7a50
-	SCRIPT_SEQUENCE_EVENT(seq_GA_Asph_Strug_Lose, char_script_Asphyxia, TAnimEventCondition condition(TAnimEventCondition::Enter), c.DisplayButtonPressPrompt(false, -1); c.nLastCameraPath = c.AnimCam_PreferLastPath(c.CAM_Asph_Strug_Lose, c.nLastCameraPath, 0.0f, 0.0f, false, ITP_NONE, false);) // FUNCTION: SHH 0x10a81300 // STUB: SHH360 0x82da7a58
+	SCRIPT_SEQUENCE_EVENT(seq_GA_Asph_Strug_Lose, char_script_Asphyxia, TAnimEventCondition condition(TAnimEventCondition::Enter), c.DisplayButtonPressPrompt(false, -1); c.nLastCameraPath = c.AnimCam_PreferLastPath(c.CAM_Asph_Strug_Lose, c.nLastCameraPath, 0.0f, 0.0f, false, ITP_NONE, false);) // FUNCTION: SHH 0x10a81300 // FUNCTION: SHH360 0x82da7a58
 
 
 
@@ -133,10 +133,10 @@ SCRIPT_SEQUENCE_EVENTS(seq_GA_Asph_Strug_Lose) // FUNCTION: SHH 0x10a810d0 // FU
 
 		c.BlendFromCommittedState(-1, -1);) // FUNCTION: SHH 0x10a81360 // FUNCTION: SHH360 0x82da7ac0
 	SCRIPT_SEQUENCE_EVENT(seq_GA_Asph_Strug_Lose, char_script_Asphyxia, TFrameRangeCondition condition(0, 41, -1), ) // FUNCTION: SHH 0x10a81390 // FUNCTION: SHH360 0x82da7b00
-	SCRIPT_SEQUENCE_EVENT(seq_GA_Asph_Strug_Lose, char_script_Asphyxia, TFrameRangeCondition condition(42, 42, 0), c.FX_SpawnTransient(c.fxAsphAttackEvent, TIDStringLiteral("IDS_FX_ASPHYXIA_FACEHUG")); c.FX_AttachBone(c.fxAsphAttackEvent, TIDStringLiteral("jaw"), false, 0); c.FX_SendEvent(c.fxAsphAttackEvent, PEM_TRIGGER);) // FUNCTION: SHH 0x10a813b0 // STUB: SHH360 0x82da7b08
+	SCRIPT_SEQUENCE_EVENT(seq_GA_Asph_Strug_Lose, char_script_Asphyxia, TFrameRangeCondition condition(42, 42, 0), c.FX_SpawnTransient(c.fxAsphAttackEvent, TIDStringLiteral("IDS_FX_ASPHYXIA_FACEHUG")); c.FX_AttachBone(c.fxAsphAttackEvent, TIDStringLiteral("jaw"), false, 0); c.FX_SendEvent(c.fxAsphAttackEvent, PEM_TRIGGER);) // FUNCTION: SHH 0x10a813b0 // FUNCTION: SHH360 0x82da7b08
 
 	SCRIPT_SEQUENCE_EVENT(seq_GA_Asph_Strug_Lose, char_script_Asphyxia, TFrameRangeCondition condition(43, 179, -1), ) // FUNCTION: SHH 0x10a81490 // FUNCTION: SHH360 0x82da7ba8
-	SCRIPT_SEQUENCE_EVENT(seq_GA_Asph_Strug_Lose, char_script_Asphyxia, TFrameRangeCondition condition(180, 180, 0), c.FX_SendEvent(c.fxAsphAttackEvent, PEM_UNTRIGGER);) // FUNCTION: SHH 0x10a814b0 // STUB: SHH360 0x82da7bb0
+	SCRIPT_SEQUENCE_EVENT(seq_GA_Asph_Strug_Lose, char_script_Asphyxia, TFrameRangeCondition condition(180, 180, 0), c.FX_SendEvent(c.fxAsphAttackEvent, PEM_UNTRIGGER);) // FUNCTION: SHH 0x10a814b0 // FUNCTION: SHH360 0x82da7bb0
 
 	SCRIPT_SEQUENCE_EVENT(seq_GA_Asph_Strug_Lose, char_script_Asphyxia, TFrameRangeCondition condition(181, -1, -1), ) // FUNCTION: SHH 0x10a814e0 // FUNCTION: SHH360 0x82da7bc0
 SCRIPT_SEQUENCE_TICK(seq_GA_Asph_Strug_Lose, char_script_Asphyxia) // FUNCTION: SHH 0x10a81500 // FUNCTION: SHH360 0x82da7bc8
@@ -154,7 +154,7 @@ SCRIPT_SEQUENCE_INIT(seq_GA_Asph_Strug_Win) // FUNCTION: SHH 0x10a81580 // FUNCT
 
 SCRIPT_SEQUENCE_EVENTS(seq_GA_Asph_Strug_Win) // FUNCTION: SHH 0x10a815b0 // FUNCTION: SHH360 0x82da8350
 	SCRIPT_SEQUENCE_EVENT(seq_GA_Asph_Strug_Win, char_script_Asphyxia, TDummyCondition condition, ) // FUNCTION: SHH 0x10a81710 // FUNCTION: SHH360 0x82da7bd0
-	SCRIPT_SEQUENCE_EVENT(seq_GA_Asph_Strug_Win, char_script_Asphyxia, TAnimEventCondition condition(TAnimEventCondition::Enter), c.DisplayButtonPressPrompt(false, -1); c.nLastCameraPath = c.AnimCam_PreferLastPath(c.CAM_Asph_Strug_Win, c.nLastCameraPath, 0.0f, 0.0f, false, ITP_NONE, false);) // FUNCTION: SHH 0x10a81730 // STUB: SHH360 0x82da7bd8
+	SCRIPT_SEQUENCE_EVENT(seq_GA_Asph_Strug_Win, char_script_Asphyxia, TAnimEventCondition condition(TAnimEventCondition::Enter), c.DisplayButtonPressPrompt(false, -1); c.nLastCameraPath = c.AnimCam_PreferLastPath(c.CAM_Asph_Strug_Win, c.nLastCameraPath, 0.0f, 0.0f, false, ITP_NONE, false);) // FUNCTION: SHH 0x10a81730 // FUNCTION: SHH360 0x82da7bd8
 
 
 

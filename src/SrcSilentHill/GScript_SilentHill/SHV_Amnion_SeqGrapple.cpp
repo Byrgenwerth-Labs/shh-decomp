@@ -32,16 +32,16 @@ SCRIPT_SEQUENCE_EVENTS(seq_Amnion_BF_ThrowAttempt) // FUNCTION: SHH 0x10aa17a0 /
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_Amnion_BF_ThrowAttempt, char_script_Amnion, TFrameRangeCondition condition(0, 97, -1), ) // FUNCTION: SHH 0x10aa1b20 // FUNCTION: SHH360 0x82dbcc20
-	SCRIPT_SEQUENCE_EVENT(seq_Amnion_BF_ThrowAttempt, char_script_Amnion, TFrameRangeCondition condition(98, 98, 0), c.Coll_EnableOffensive(c.m_capsule_DleftBottomHand, true); c.Coll_EnableOffensive(c.m_capsule_DrightBottomHand, true); c.Coll_CapsuleScale(c.m_capsule_DrightBottomHand, 1.0f, 1.0f);) // FUNCTION: SHH 0x10aa1b40 // STUB: SHH360 0x82dbcc28
+	SCRIPT_SEQUENCE_EVENT(seq_Amnion_BF_ThrowAttempt, char_script_Amnion, TFrameRangeCondition condition(98, 98, 0), c.Coll_EnableOffensive(c.m_capsule_DleftBottomHand, true); c.Coll_EnableOffensive(c.m_capsule_DrightBottomHand, true); c.Coll_CapsuleScale(c.m_capsule_DrightBottomHand, 1.0f, 1.0f);) // FUNCTION: SHH 0x10aa1b40 // FUNCTION: SHH360 0x82dbcc28
 
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_Amnion_BF_ThrowAttempt, char_script_Amnion, TFrameRangeCondition condition(99, 101, -1), ) // FUNCTION: SHH 0x10aa1ba0 // FUNCTION: SHH360 0x82dbcc88
-	SCRIPT_SEQUENCE_EVENT(seq_Amnion_BF_ThrowAttempt, char_script_Amnion, TFrameRangeCondition condition(102, 102, 0), c.Coll_CapsuleScale(c.m_capsule_DleftBottomHand, 2.5f, 2.5f); c.Coll_CapsuleScale(c.m_capsule_DrightBottomHand, 2.5f, 2.5f);) // FUNCTION: SHH 0x10aa1bc0 // STUB: SHH360 0x82dbcc90
+	SCRIPT_SEQUENCE_EVENT(seq_Amnion_BF_ThrowAttempt, char_script_Amnion, TFrameRangeCondition condition(102, 102, 0), c.Coll_CapsuleScale(c.m_capsule_DleftBottomHand, 2.5f, 2.5f); c.Coll_CapsuleScale(c.m_capsule_DrightBottomHand, 2.5f, 2.5f);) // FUNCTION: SHH 0x10aa1bc0 // FUNCTION: SHH360 0x82dbcc90
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_Amnion_BF_ThrowAttempt, char_script_Amnion, TFrameRangeCondition condition(103, 107, -1), ) // FUNCTION: SHH 0x10aa1c30 // FUNCTION: SHH360 0x82dbccf0
-	SCRIPT_SEQUENCE_EVENT(seq_Amnion_BF_ThrowAttempt, char_script_Amnion, TFrameRangeCondition condition(108, 108, 0), c.Coll_EnableOffensive(c.m_capsule_DleftBottomHand, false); c.Coll_EnableOffensive(c.m_capsule_DrightBottomHand, false); c.Coll_CapsuleScaleReset(c.m_capsule_DleftBottomHand); c.Coll_CapsuleScaleReset(c.m_capsule_DrightBottomHand);) // FUNCTION: SHH 0x10aa1c50 // STUB: SHH360 0x82dbccf8
+	SCRIPT_SEQUENCE_EVENT(seq_Amnion_BF_ThrowAttempt, char_script_Amnion, TFrameRangeCondition condition(108, 108, 0), c.Coll_EnableOffensive(c.m_capsule_DleftBottomHand, false); c.Coll_EnableOffensive(c.m_capsule_DrightBottomHand, false); c.Coll_CapsuleScaleReset(c.m_capsule_DleftBottomHand); c.Coll_CapsuleScaleReset(c.m_capsule_DrightBottomHand);) // FUNCTION: SHH 0x10aa1c50 // FUNCTION: SHH360 0x82dbccf8
 
 
 
@@ -75,16 +75,16 @@ SCRIPT_SEQUENCE_EVENTS(seq_Amnion_BF_GroundThrowAttempt) // FUNCTION: SHH 0x10aa
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_Amnion_BF_GroundThrowAttempt, char_script_Amnion, TFrameRangeCondition condition(0, 97, -1), ) // FUNCTION: SHH 0x10aa2150 // FUNCTION: SHH360 0x82dbcdf8
-	SCRIPT_SEQUENCE_EVENT(seq_Amnion_BF_GroundThrowAttempt, char_script_Amnion, TFrameRangeCondition condition(98, 98, 0), c.Coll_EnableOffensive(c.m_capsule_DleftBottomHand, true); c.Coll_EnableOffensive(c.m_capsule_DrightBottomHand, true); c.Coll_CapsuleScale(c.m_capsule_DrightBottomHand, 1.0f, 1.0f);) // FUNCTION: SHH 0x10aa2170 // STUB: SHH360 0x82dbce00
+	SCRIPT_SEQUENCE_EVENT(seq_Amnion_BF_GroundThrowAttempt, char_script_Amnion, TFrameRangeCondition condition(98, 98, 0), c.Coll_EnableOffensive(c.m_capsule_DleftBottomHand, true); c.Coll_EnableOffensive(c.m_capsule_DrightBottomHand, true); c.Coll_CapsuleScale(c.m_capsule_DrightBottomHand, 1.0f, 1.0f);) // FUNCTION: SHH 0x10aa2170 // FUNCTION: SHH360 0x82dbce00
 
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_Amnion_BF_GroundThrowAttempt, char_script_Amnion, TFrameRangeCondition condition(99, 101, -1), ) // FUNCTION: SHH 0x10aa21d0 // FUNCTION: SHH360 0x82dbce60
-	SCRIPT_SEQUENCE_EVENT(seq_Amnion_BF_GroundThrowAttempt, char_script_Amnion, TFrameRangeCondition condition(102, 102, 0), c.Coll_CapsuleScale(c.m_capsule_DleftBottomHand, 3.0f, 3.0f); c.Coll_CapsuleScale(c.m_capsule_DrightBottomHand, 3.0f, 3.0f);) // FUNCTION: SHH 0x10aa21f0 // STUB: SHH360 0x82dbce68
+	SCRIPT_SEQUENCE_EVENT(seq_Amnion_BF_GroundThrowAttempt, char_script_Amnion, TFrameRangeCondition condition(102, 102, 0), c.Coll_CapsuleScale(c.m_capsule_DleftBottomHand, 3.0f, 3.0f); c.Coll_CapsuleScale(c.m_capsule_DrightBottomHand, 3.0f, 3.0f);) // FUNCTION: SHH 0x10aa21f0 // FUNCTION: SHH360 0x82dbce68
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_Amnion_BF_GroundThrowAttempt, char_script_Amnion, TFrameRangeCondition condition(103, 107, -1), ) // FUNCTION: SHH 0x10aa2260 // FUNCTION: SHH360 0x82dbcec8
-	SCRIPT_SEQUENCE_EVENT(seq_Amnion_BF_GroundThrowAttempt, char_script_Amnion, TFrameRangeCondition condition(108, 108, 0), c.Coll_EnableOffensive(c.m_capsule_DleftBottomHand, false); c.Coll_EnableOffensive(c.m_capsule_DrightBottomHand, false); c.Coll_CapsuleScaleReset(c.m_capsule_DleftBottomHand); c.Coll_CapsuleScaleReset(c.m_capsule_DrightBottomHand);) // FUNCTION: SHH 0x10aa2280 // STUB: SHH360 0x82dbced0
+	SCRIPT_SEQUENCE_EVENT(seq_Amnion_BF_GroundThrowAttempt, char_script_Amnion, TFrameRangeCondition condition(108, 108, 0), c.Coll_EnableOffensive(c.m_capsule_DleftBottomHand, false); c.Coll_EnableOffensive(c.m_capsule_DrightBottomHand, false); c.Coll_CapsuleScaleReset(c.m_capsule_DleftBottomHand); c.Coll_CapsuleScaleReset(c.m_capsule_DrightBottomHand);) // FUNCTION: SHH 0x10aa2280 // FUNCTION: SHH360 0x82dbced0
 
 
 
@@ -106,7 +106,7 @@ SCRIPT_SEQUENCE_INIT(seq_Amnion_BF_Throw_GA) // FUNCTION: SHH 0x10aa23a0 // FUNC
 SCRIPT_SEQUENCE_EVENTS(seq_Amnion_BF_Throw_GA) // FUNCTION: SHH 0x10aa23d0 // FUNCTION: SHH360 0x82dbd650
 	SCRIPT_SEQUENCE_EVENT(seq_Amnion_BF_Throw_GA, char_script_Amnion, TDummyCondition condition, ) // FUNCTION: SHH 0x10aa24b0 // FUNCTION: SHH360 0x82dbcf80
 #ifdef _XBOX
-	SCRIPT_SEQUENCE_EVENT(seq_Amnion_BF_Throw_GA, char_script_Amnion, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Grapple_Grab(true, false, false); c.nLastCameraPath = c.AnimCam_RandomPlay(c.GA_AMN_BFThrow_CAM, 0.0f, 0.0f, false, ITP_LINEAR, false);) // STUB: SHH360 0x82dbcf88
+	SCRIPT_SEQUENCE_EVENT(seq_Amnion_BF_Throw_GA, char_script_Amnion, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Grapple_Grab(true, false, false); c.nLastCameraPath = c.AnimCam_RandomPlay(c.GA_AMN_BFThrow_CAM, 0.0f, 0.0f, false, ITP_LINEAR, false);) // FUNCTION: SHH360 0x82dbcf88
 #else
 	SCRIPT_SEQUENCE_EVENT(seq_Amnion_BF_Throw_GA, char_script_Amnion, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Grapple_Grab(false, true, true); c.nLastCameraPath = c.AnimCam_RandomPlay(c.GA_AMN_BFThrow_CAM, 0.0f, 0.0f, false, ITP_LINEAR, false);) // FUNCTION: SHH 0x10aa24d0
 #endif
@@ -116,7 +116,7 @@ SCRIPT_SEQUENCE_EVENTS(seq_Amnion_BF_Throw_GA) // FUNCTION: SHH 0x10aa23d0 // FU
 	SCRIPT_SEQUENCE_EVENT(seq_Amnion_BF_Throw_GA, char_script_Amnion, TAnimEventCondition condition(TAnimEventCondition::Exit), c.Grapple_Release();) // FUNCTION: SHH 0x10aa2530 // FUNCTION: SHH360 0x82dbcff0
 
 
-	SCRIPT_SEQUENCE_EVENT(seq_Amnion_BF_Throw_GA, char_script_Amnion, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.rBFThrowHappenedTimer = TGO::GetTotalElapsedGameTime() + 10.0f; c.Blend(sq_idx_Amnion_BF_Taunt, 0, 10, false);) // FUNCTION: SHH 0x10aa2550 // STUB: SHH360 0x82dbcff8
+	SCRIPT_SEQUENCE_EVENT(seq_Amnion_BF_Throw_GA, char_script_Amnion, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.rBFThrowHappenedTimer = TGO::GetTotalElapsedGameTime() + 10.0f; c.Blend(sq_idx_Amnion_BF_Taunt, 0, 10, false);) // FUNCTION: SHH 0x10aa2550 // FUNCTION: SHH360 0x82dbcff8
 
 
 

@@ -469,10 +469,10 @@ SCRIPT_SEQUENCE_INIT(seq_Amnion_HF_RArmImpale_StuckIdle) // FUNCTION: SHH 0x10aa
 
 SCRIPT_SEQUENCE_EVENTS(seq_Amnion_HF_RArmImpale_StuckIdle) // FUNCTION: SHH 0x10aac1c0 // FUNCTION: SHH360 0x82dc6438
 	SCRIPT_SEQUENCE_EVENT(seq_Amnion_HF_RArmImpale_StuckIdle, char_script_Amnion, TDummyCondition condition, ) // FUNCTION: SHH 0x10aac420 // FUNCTION: SHH360 0x82dc0a08
-	SCRIPT_SEQUENCE_EVENT(seq_Amnion_HF_RArmImpale_StuckIdle, char_script_Amnion, TAnimEventCondition condition(TAnimEventCondition::Enter), c.RemoveBoundFromWorld(c.m_HFFrontRDLeg);) // FUNCTION: SHH 0x10aac440 // STUB: SHH360 0x82dc0a10
+	SCRIPT_SEQUENCE_EVENT(seq_Amnion_HF_RArmImpale_StuckIdle, char_script_Amnion, TAnimEventCondition condition(TAnimEventCondition::Enter), c.RemoveBoundFromWorld(c.m_HFFrontRDLeg);) // FUNCTION: SHH 0x10aac440 // FUNCTION: SHH360 0x82dc0a10
 
 
-	SCRIPT_SEQUENCE_EVENT(seq_Amnion_HF_RArmImpale_StuckIdle, char_script_Amnion, TAnimEventCondition condition(TAnimEventCondition::Exit), c.AddBoundToWorld(c.m_HFFrontRDLeg);) // FUNCTION: SHH 0x10aac470 // STUB: SHH360 0x82dc0a20
+	SCRIPT_SEQUENCE_EVENT(seq_Amnion_HF_RArmImpale_StuckIdle, char_script_Amnion, TAnimEventCondition condition(TAnimEventCondition::Exit), c.AddBoundToWorld(c.m_HFFrontRDLeg);) // FUNCTION: SHH 0x10aac470 // FUNCTION: SHH360 0x82dc0a20
 
 
 
@@ -485,7 +485,7 @@ SCRIPT_SEQUENCE_EVENTS(seq_Amnion_HF_RArmImpale_StuckIdle) // FUNCTION: SHH 0x10
 	SCRIPT_SEQUENCE_EVENT(seq_Amnion_HF_RArmImpale_StuckIdle, char_script_Amnion, TFrameRangeCondition condition(115, 115, 0), c.Anim_SetSpeed(0.5f, 0);) // FUNCTION: SHH 0x10aac540 // FUNCTION: SHH360 0x82dc0a70
 
 	SCRIPT_SEQUENCE_EVENT(seq_Amnion_HF_RArmImpale_StuckIdle, char_script_Amnion, TFrameRangeCondition condition(116, -1, -1), ) // FUNCTION: SHH 0x10aac570 // FUNCTION: SHH360 0x82dc0a88
-SCRIPT_SEQUENCE_TICK(seq_Amnion_HF_RArmImpale_StuckIdle, char_script_Amnion) // FUNCTION: SHH 0x10aac590 // STUB: SHH360 0x82dc0a90
+SCRIPT_SEQUENCE_TICK(seq_Amnion_HF_RArmImpale_StuckIdle, char_script_Amnion) // FUNCTION: SHH 0x10aac590 // FUNCTION: SHH360 0x82dc0a90
 	float rCurTime = TGO::GetTotalElapsedGameTime();
 	if (rCurTime > c.rStartStunTime + 10.0f)
 	{
@@ -530,7 +530,7 @@ SCRIPT_SEQUENCE_EVENTS(seq_Amnion_HF_RArmStuckToIdle) // FUNCTION: SHH 0x10aac81
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_Amnion_HF_RArmStuckToIdle, char_script_Amnion, TFrameRangeCondition condition(0, 17, -1), ) // FUNCTION: SHH 0x10aaca40 // FUNCTION: SHH360 0x82dc0b60
-	SCRIPT_SEQUENCE_EVENT(seq_Amnion_HF_RArmStuckToIdle, char_script_Amnion, TFrameRangeCondition condition(18, 18, 0), c.FX_SpawnTransient(c.fxAmnFootDust, TIDStringLiteral("IDS_FX_AMN_ARMIMPALE_PULLOUT")); c.FX_AttachBone(c.fxAmnFootDust, TIDStringLiteral("rightTopHand"), false, 0); c.FX_SendEvent(c.fxAmnFootDust, PEM_TRIGGER);) // FUNCTION: SHH 0x10aaca60 // STUB: SHH360 0x82dc0b68
+	SCRIPT_SEQUENCE_EVENT(seq_Amnion_HF_RArmStuckToIdle, char_script_Amnion, TFrameRangeCondition condition(18, 18, 0), c.FX_SpawnTransient(c.fxAmnFootDust, TIDStringLiteral("IDS_FX_AMN_ARMIMPALE_PULLOUT")); c.FX_AttachBone(c.fxAmnFootDust, TIDStringLiteral("rightTopHand"), false, 0); c.FX_SendEvent(c.fxAmnFootDust, PEM_TRIGGER);) // FUNCTION: SHH 0x10aaca60 // FUNCTION: SHH360 0x82dc0b68
 
 
 
@@ -925,13 +925,13 @@ SCRIPT_SEQUENCE_INIT(seq_Amnion_BF_TwoArmsStuck) // FUNCTION: SHH 0x10ab2ed0 // 
 
 SCRIPT_SEQUENCE_EVENTS(seq_Amnion_BF_TwoArmsStuck) // FUNCTION: SHH 0x10ab2f40 // FUNCTION: SHH360 0x82dc8d08
 	SCRIPT_SEQUENCE_EVENT(seq_Amnion_BF_TwoArmsStuck, char_script_Amnion, TDummyCondition condition, ) // FUNCTION: SHH 0x10ab2fe0 // FUNCTION: SHH360 0x82dc2a40
-	SCRIPT_SEQUENCE_EVENT(seq_Amnion_BF_TwoArmsStuck, char_script_Amnion, TAnimEventCondition condition(TAnimEventCondition::Enter), c.AddBoundToWorld(c.m_HFBackLDLeg); c.AddBoundToWorld(c.m_HFBackRDLeg);) // FUNCTION: SHH 0x10ab3000 // STUB: SHH360 0x82dc2a48
+	SCRIPT_SEQUENCE_EVENT(seq_Amnion_BF_TwoArmsStuck, char_script_Amnion, TAnimEventCondition condition(TAnimEventCondition::Enter), c.AddBoundToWorld(c.m_HFBackLDLeg); c.AddBoundToWorld(c.m_HFBackRDLeg);) // FUNCTION: SHH 0x10ab3000 // FUNCTION: SHH360 0x82dc2a48
 
 
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_Amnion_BF_TwoArmsStuck, char_script_Amnion, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10ab3040 // FUNCTION: SHH360 0x82dc2a88
-SCRIPT_SEQUENCE_TICK(seq_Amnion_BF_TwoArmsStuck, char_script_Amnion) // FUNCTION: SHH 0x10ab3060 // STUB: SHH360 0x82dc2a90
+SCRIPT_SEQUENCE_TICK(seq_Amnion_BF_TwoArmsStuck, char_script_Amnion) // FUNCTION: SHH 0x10ab3060 // FUNCTION: SHH360 0x82dc2a90
 	float rCurTime = TGO::GetTotalElapsedGameTime();
 	if (rCurTime > c.rStartStunTime + 10.0f)
 	{
@@ -957,7 +957,7 @@ SCRIPT_SEQUENCE_EVENTS(seq_Amnion_BF_TwoArmsStuckToIdle) // FUNCTION: SHH 0x10ab
 
 
 #ifdef _XBOX
-	SCRIPT_SEQUENCE_EVENT(seq_Amnion_BF_TwoArmsStuckToIdle, char_script_Amnion, TAnimEventCondition condition(TAnimEventCondition::Exit), c.rBFImpaleHappenedTimer = TGO::GetTotalElapsedGameTime() + 15.0f; c.RemoveBoundFromWorld(c.m_HFBackLDLeg); c.RemoveBoundFromWorld(c.m_HFBackRDLeg); c.ClearImmunity(0);) // STUB: SHH360 0x82dc2be0
+	SCRIPT_SEQUENCE_EVENT(seq_Amnion_BF_TwoArmsStuckToIdle, char_script_Amnion, TAnimEventCondition condition(TAnimEventCondition::Exit), c.rBFImpaleHappenedTimer = TGO::GetTotalElapsedGameTime() + 15.0f; c.RemoveBoundFromWorld(c.m_HFBackLDLeg); c.RemoveBoundFromWorld(c.m_HFBackRDLeg); c.ClearImmunity(0);) // FUNCTION: SHH360 0x82dc2be0
 #else
 	SCRIPT_SEQUENCE_EVENT(seq_Amnion_BF_TwoArmsStuckToIdle, char_script_Amnion, TAnimEventCondition condition(TAnimEventCondition::Exit), c.rBFImpaleHappenedTimer = TGO::GetTotalElapsedGameTime() + 15.0; c.RemoveBoundFromWorld(c.m_HFBackLDLeg); c.RemoveBoundFromWorld(c.m_HFBackRDLeg); c.ClearImmunity(0);) // FUNCTION: SHH 0x10ab3390
 #endif
@@ -984,12 +984,12 @@ SCRIPT_SEQUENCE_INIT(seq_Amnion_BF_Stunned) // FUNCTION: SHH 0x10ab34c0 // FUNCT
 
 SCRIPT_SEQUENCE_EVENTS(seq_Amnion_BF_Stunned) // FUNCTION: SHH 0x10ab3510 // FUNCTION: SHH360 0x82dc8f28
 	SCRIPT_SEQUENCE_EVENT(seq_Amnion_BF_Stunned, char_script_Amnion, TDummyCondition condition, ) // FUNCTION: SHH 0x10ab35b0 // FUNCTION: SHH360 0x82dc2c60
-	SCRIPT_SEQUENCE_EVENT(seq_Amnion_BF_Stunned, char_script_Amnion, TAnimEventCondition condition(TAnimEventCondition::Enter), c.AddBoundToWorld(c.m_HFBackLDLeg); c.AddBoundToWorld(c.m_HFBackRDLeg);) // FUNCTION: SHH 0x10ab35d0 // STUB: SHH360 0x82dc2c68
+	SCRIPT_SEQUENCE_EVENT(seq_Amnion_BF_Stunned, char_script_Amnion, TAnimEventCondition condition(TAnimEventCondition::Enter), c.AddBoundToWorld(c.m_HFBackLDLeg); c.AddBoundToWorld(c.m_HFBackRDLeg);) // FUNCTION: SHH 0x10ab35d0 // FUNCTION: SHH360 0x82dc2c68
 
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_Amnion_BF_Stunned, char_script_Amnion, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10ab3610 // FUNCTION: SHH360 0x82dc2ca8
-SCRIPT_SEQUENCE_TICK(seq_Amnion_BF_Stunned, char_script_Amnion) // FUNCTION: SHH 0x10ab3630 // STUB: SHH360 0x82dc2cb0
+SCRIPT_SEQUENCE_TICK(seq_Amnion_BF_Stunned, char_script_Amnion) // FUNCTION: SHH 0x10ab3630 // FUNCTION: SHH360 0x82dc2cb0
 	float rCurTime = TGO::GetTotalElapsedGameTime();
 	if (rCurTime > c.rStartStunTime + 10.0f)
 	{
@@ -1013,7 +1013,7 @@ SCRIPT_SEQUENCE_EVENTS(seq_Amnion_BF_StunToIdle) // FUNCTION: SHH 0x10ab3720 // 
 		c.Health_RestorePoints(50.0f);
 
 		c.Immunity(99, 0.0f, 0.0f, 0, false, 536870912);) // FUNCTION: SHH 0x10ab3820 // FUNCTION: SHH360 0x82dc2d20
-	SCRIPT_SEQUENCE_EVENT(seq_Amnion_BF_StunToIdle, char_script_Amnion, TAnimEventCondition condition(TAnimEventCondition::Exit), c.RemoveBoundFromWorld(c.m_HFBackLDLeg); c.RemoveBoundFromWorld(c.m_HFBackRDLeg); c.bAmnNearDeath = false; c.ClearImmunity(0);) // FUNCTION: SHH 0x10ab3870 // STUB: SHH360 0x82dc2d80
+	SCRIPT_SEQUENCE_EVENT(seq_Amnion_BF_StunToIdle, char_script_Amnion, TAnimEventCondition condition(TAnimEventCondition::Exit), c.RemoveBoundFromWorld(c.m_HFBackLDLeg); c.RemoveBoundFromWorld(c.m_HFBackRDLeg); c.bAmnNearDeath = false; c.ClearImmunity(0);) // FUNCTION: SHH 0x10ab3870 // FUNCTION: SHH360 0x82dc2d80
 
 
 

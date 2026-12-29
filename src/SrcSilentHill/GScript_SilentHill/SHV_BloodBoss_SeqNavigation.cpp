@@ -94,7 +94,7 @@ SCRIPT_SEQUENCE_EVENTS(seq_BloodBoss_Bi_TurnL180) // FUNCTION: SHH 0x109515e0 //
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_BloodBoss_Bi_TurnL180, char_script_BloodBoss, TFrameRangeCondition condition(0, 48, -1), ) // FUNCTION: SHH 0x109517f0 // FUNCTION: SHH360 0x82ccd068
-	SCRIPT_SEQUENCE_EVENT(seq_BloodBoss_Bi_TurnL180, char_script_BloodBoss, TFrameRangeCondition condition(49, 49, 0), int iRand = c.giRandom(0, 1); if (iRand != 0) { if (iRand != 0) { c.SoundPlay(c.sfxBipedTurn1, 1.0f); } else { c.SoundPlay(c.sfxBipedTurn2, 1.0f); } }) // FUNCTION: SHH 0x10951810 // STUB: SHH360 0x82ccd070
+	SCRIPT_SEQUENCE_EVENT(seq_BloodBoss_Bi_TurnL180, char_script_BloodBoss, TFrameRangeCondition condition(49, 49, 0), int iRand = c.giRandom(0, 1); if (iRand != 0) { if (iRand != 0) { c.SoundPlay(c.sfxBipedTurn1, 1.0f); } else { c.SoundPlay(c.sfxBipedTurn2, 1.0f); } }) // FUNCTION: SHH 0x10951810 // FUNCTION: SHH360 0x82ccd070
 
 
 
@@ -130,7 +130,7 @@ SCRIPT_SEQUENCE_EVENTS(seq_BloodBoss_Bi_TurnR180) // FUNCTION: SHH 0x10951950 //
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_BloodBoss_Bi_TurnR180, char_script_BloodBoss, TFrameRangeCondition condition(0, 48, -1), ) // FUNCTION: SHH 0x10951b60 // FUNCTION: SHH360 0x82ccd140
-	SCRIPT_SEQUENCE_EVENT(seq_BloodBoss_Bi_TurnR180, char_script_BloodBoss, TFrameRangeCondition condition(49, 49, 0), int iRand = c.giRandom(0, 1); if (iRand != 0) { if (iRand != 0) { c.SoundPlay(c.sfxBipedTurn1, 1.0f); } else { c.SoundPlay(c.sfxBipedTurn2, 1.0f); } }) // FUNCTION: SHH 0x10951b80 // STUB: SHH360 0x82ccd148
+	SCRIPT_SEQUENCE_EVENT(seq_BloodBoss_Bi_TurnR180, char_script_BloodBoss, TFrameRangeCondition condition(49, 49, 0), int iRand = c.giRandom(0, 1); if (iRand != 0) { if (iRand != 0) { c.SoundPlay(c.sfxBipedTurn1, 1.0f); } else { c.SoundPlay(c.sfxBipedTurn2, 1.0f); } }) // FUNCTION: SHH 0x10951b80 // FUNCTION: SHH360 0x82ccd148
 
 
 
@@ -163,11 +163,11 @@ SCRIPT_SEQUENCE_EVENTS(seq_BloodBoss_Bi_IdleToWalk_L) // FUNCTION: SHH 0x10951cc
 #else
 	SCRIPT_SEQUENCE_EVENT(seq_BloodBoss_Bi_IdleToWalk_L, char_script_BloodBoss, TAnimEventCondition condition(TAnimEventCondition::Enter), float rCurSpeed = c.Anim_GetSpeed(0); float rNewSpeed = rCurSpeed + (rCurSpeed * 0.2f); c.Anim_SetSpeed(rNewSpeed, 0);) // FUNCTION: SHH 0x10951e40
 #endif
-	SCRIPT_SEQUENCE_EVENT(seq_BloodBoss_Bi_IdleToWalk_L, char_script_BloodBoss, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.Blend(c.sOmni_Walk, 0, 3, true);) // FUNCTION: SHH 0x10951ea0 // STUB: SHH360 0x82ccd208
+	SCRIPT_SEQUENCE_EVENT(seq_BloodBoss_Bi_IdleToWalk_L, char_script_BloodBoss, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.Blend(c.sOmni_Walk, 0, 3, true);) // FUNCTION: SHH 0x10951ea0 // FUNCTION: SHH360 0x82ccd208
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_BloodBoss_Bi_IdleToWalk_L, char_script_BloodBoss, TFrameRangeCondition condition(0, 77, -1), ) // FUNCTION: SHH 0x10951ed0 // FUNCTION: SHH360 0x82ccd220
-	SCRIPT_SEQUENCE_EVENT(seq_BloodBoss_Bi_IdleToWalk_L, char_script_BloodBoss, TFrameRangeCondition condition(78, 78, 0), int iRand = c.giRandom(0, 1); if (iRand != 0) { if (iRand != 0) { c.SoundPlay(c.sfxBipedIdleToWalk1, 1.0f); } else { c.SoundPlay(c.sfxBipedIdleToWalk2, 1.0f); } }) // FUNCTION: SHH 0x10951ef0 // STUB: SHH360 0x82ccd228
+	SCRIPT_SEQUENCE_EVENT(seq_BloodBoss_Bi_IdleToWalk_L, char_script_BloodBoss, TFrameRangeCondition condition(78, 78, 0), int iRand = c.giRandom(0, 1); if (iRand != 0) { if (iRand != 0) { c.SoundPlay(c.sfxBipedIdleToWalk1, 1.0f); } else { c.SoundPlay(c.sfxBipedIdleToWalk2, 1.0f); } }) // FUNCTION: SHH 0x10951ef0 // FUNCTION: SHH360 0x82ccd228
 
 
 
@@ -200,11 +200,11 @@ SCRIPT_SEQUENCE_EVENTS(seq_BloodBoss_Bi_IdleToWalk_R) // FUNCTION: SHH 0x1095203
 #else
 	SCRIPT_SEQUENCE_EVENT(seq_BloodBoss_Bi_IdleToWalk_R, char_script_BloodBoss, TAnimEventCondition condition(TAnimEventCondition::Enter), float rCurSpeed = c.Anim_GetSpeed(0); float rNewSpeed = rCurSpeed + (rCurSpeed * 0.2f); c.Anim_SetSpeed(rNewSpeed, 0);) // FUNCTION: SHH 0x109521b0
 #endif
-	SCRIPT_SEQUENCE_EVENT(seq_BloodBoss_Bi_IdleToWalk_R, char_script_BloodBoss, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.Blend(c.sOmni_Walk, 102, 3, true);) // FUNCTION: SHH 0x10952210 // STUB: SHH360 0x82ccd2e8
+	SCRIPT_SEQUENCE_EVENT(seq_BloodBoss_Bi_IdleToWalk_R, char_script_BloodBoss, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.Blend(c.sOmni_Walk, 102, 3, true);) // FUNCTION: SHH 0x10952210 // FUNCTION: SHH360 0x82ccd2e8
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_BloodBoss_Bi_IdleToWalk_R, char_script_BloodBoss, TFrameRangeCondition condition(0, 77, -1), ) // FUNCTION: SHH 0x10952240 // FUNCTION: SHH360 0x82ccd300
-	SCRIPT_SEQUENCE_EVENT(seq_BloodBoss_Bi_IdleToWalk_R, char_script_BloodBoss, TFrameRangeCondition condition(78, 78, 0), int iRand = c.giRandom(0, 1); if (iRand != 0) { if (iRand != 0) { c.SoundPlay(c.sfxBipedIdleToWalk1, 1.0f); } else { c.SoundPlay(c.sfxBipedIdleToWalk2, 1.0f); } }) // FUNCTION: SHH 0x10952260 // STUB: SHH360 0x82ccd308
+	SCRIPT_SEQUENCE_EVENT(seq_BloodBoss_Bi_IdleToWalk_R, char_script_BloodBoss, TFrameRangeCondition condition(78, 78, 0), int iRand = c.giRandom(0, 1); if (iRand != 0) { if (iRand != 0) { c.SoundPlay(c.sfxBipedIdleToWalk1, 1.0f); } else { c.SoundPlay(c.sfxBipedIdleToWalk2, 1.0f); } }) // FUNCTION: SHH 0x10952260 // FUNCTION: SHH360 0x82ccd308
 
 
 
@@ -479,7 +479,7 @@ SCRIPT_SEQUENCE_EVENTS(seq_BloodBoss_Quad_IdleToRun) // FUNCTION: SHH 0x10953890
 
 
 
-	SCRIPT_SEQUENCE_EVENT(seq_BloodBoss_Quad_IdleToRun, char_script_BloodBoss, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.Blend(c.sOmni_Walk, 0, 3, false);) // FUNCTION: SHH 0x109539d0 // STUB: SHH360 0x82ccd6e0
+	SCRIPT_SEQUENCE_EVENT(seq_BloodBoss_Quad_IdleToRun, char_script_BloodBoss, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.Blend(c.sOmni_Walk, 0, 3, false);) // FUNCTION: SHH 0x109539d0 // FUNCTION: SHH360 0x82ccd6e0
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_BloodBoss_Quad_IdleToRun, char_script_BloodBoss, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10953a00 // FUNCTION: SHH360 0x82ccd6f8
@@ -543,7 +543,7 @@ SCRIPT_SEQUENCE_EVENTS(seq_BloodBoss_Quad_Ceiling_IdleToRun) // FUNCTION: SHH 0x
 
 
 
-	SCRIPT_SEQUENCE_EVENT(seq_BloodBoss_Quad_Ceiling_IdleToRun, char_script_BloodBoss, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.Blend(c.sOmni_Walk, 0, 0, false);) // FUNCTION: SHH 0x10953fa0 // STUB: SHH360 0x82ccd7e0
+	SCRIPT_SEQUENCE_EVENT(seq_BloodBoss_Quad_Ceiling_IdleToRun, char_script_BloodBoss, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.Blend(c.sOmni_Walk, 0, 0, false);) // FUNCTION: SHH 0x10953fa0 // FUNCTION: SHH360 0x82ccd7e0
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_BloodBoss_Quad_Ceiling_IdleToRun, char_script_BloodBoss, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10953fd0 // FUNCTION: SHH360 0x82ccd7f8
@@ -630,7 +630,7 @@ SCRIPT_SEQUENCE_EVENTS(seq_BloodBoss_Bi_TauntAfterKnockDown) // FUNCTION: SHH 0x
 	SCRIPT_SEQUENCE_EVENT(seq_BloodBoss_Bi_TauntAfterKnockDown, char_script_BloodBoss, TDummyCondition condition, ) // FUNCTION: SHH 0x10954b40 // FUNCTION: SHH360 0x82ccdae8
 	SCRIPT_SEQUENCE_EVENT(seq_BloodBoss_Bi_TauntAfterKnockDown, char_script_BloodBoss, TAnimEventCondition condition(TAnimEventCondition::Enter),
 
-		c.bForceTaunt = false;) // FUNCTION: SHH 0x10954b60 // STUB: SHH360 0x82ccdaf0
+		c.bForceTaunt = false;) // FUNCTION: SHH 0x10954b60 // FUNCTION: SHH360 0x82ccdaf0
 	SCRIPT_SEQUENCE_EVENT(seq_BloodBoss_Bi_TauntAfterKnockDown, char_script_BloodBoss, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.BlendFromCommittedState(-1, -1);) // FUNCTION: SHH 0x10954b80 // FUNCTION: SHH360 0x82ccdb00
 
 

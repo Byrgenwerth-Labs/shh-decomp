@@ -7,7 +7,7 @@
 #include "../../Slayer/Standard/StdMathTrig.h"
 // flags: /D GCORE_IMPORT
 #include "../../SrcCore/GCore/AIBrain.h"
-void char_script_Needler::TickStateManager(float elapsed) // FUNCTION: SHH 0x109f2870 // STUB: SHH360 0x82d443d8
+void char_script_Needler::TickStateManager(float elapsed) // FUNCTION: SHH 0x109f2870 // FUNCTION: SHH360 0x82d443d8
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Needler);
 	c.UpdateVariables(elapsed);
@@ -24,7 +24,7 @@ void char_script_Needler::TickStateManager(float elapsed) // FUNCTION: SHH 0x109
 
 
 // The ceiling and damage branches agree. The inline state checks leave a four-byte stack-frame difference.
-void char_script_Needler::UpdateVariables(float elapsed) // FUNCTION: SHH 0x109f28f0 // STUB: SHH360 0x82d44828
+void char_script_Needler::UpdateVariables(float elapsed) // FUNCTION: SHH 0x109f28f0 // FUNCTION: SHH360 0x82d44828
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Needler);
 	parent::UpdateVariables(elapsed);
@@ -125,7 +125,7 @@ void char_script_Needler::ExecuteFirstScriptTick(float elapsed) // FUNCTION: SHH
 
 
 
-void char_script_Needler::ExecuteConditionalScripts(float elapsed) // FUNCTION: SHH 0x109f2ae0 // STUB: SHH360 0x82d449e0
+void char_script_Needler::ExecuteConditionalScripts(float elapsed) // FUNCTION: SHH 0x109f2ae0 // FUNCTION: SHH360 0x82d449e0
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Needler);
 	parent::ExecuteConditionalScripts(elapsed);
@@ -196,7 +196,7 @@ void char_script_Needler::ExecuteConditionalScripts(float elapsed) // FUNCTION: 
 
 
 
-void char_script_Needler::Bounds_Update() // FUNCTION: SHH 0x109f3080 // STUB: SHH360 0x82d44d38
+void char_script_Needler::Bounds_Update() // FUNCTION: SHH 0x109f3080 // FUNCTION: SHH360 0x82d44d38
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Needler);
 	if (c.bAllowCeilingBoundToggle)
@@ -322,7 +322,7 @@ void char_script_Needler::Bounds_Update() // FUNCTION: SHH 0x109f3080 // STUB: S
 
 
 
-void char_script_Needler::Bounds_SetEndPoints(bool bInvertedYValue) // FUNCTION: SHH 0x109f32a0 // STUB: SHH360 0x82d44778
+void char_script_Needler::Bounds_SetEndPoints(bool bInvertedYValue) // FUNCTION: SHH 0x109f32a0 // FUNCTION: SHH360 0x82d44778
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Needler);
 	if (bInvertedYValue)
@@ -384,7 +384,7 @@ void char_script_Needler::Bounds_SetEndPoints(bool bInvertedYValue) // FUNCTION:
 
 
 
-void char_script_Needler::HandleNeedlerNavSeqs() // FUNCTION: SHH 0x109f33b0 // STUB: SHH360 0x82d44470
+void char_script_Needler::HandleNeedlerNavSeqs() // FUNCTION: SHH 0x109f33b0 // FUNCTION: SHH360 0x82d44470
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Needler);
 	if (c.bCylinderIsInverted)
@@ -417,7 +417,7 @@ void char_script_Needler::HandleNeedlerNavSeqs() // FUNCTION: SHH 0x109f33b0 // 
 
 
 
-void char_script_Needler::TauntFromCeiling() // FUNCTION: SHH 0x109f34f0 // STUB: SHH360 0x82d44538
+void char_script_Needler::TauntFromCeiling() // FUNCTION: SHH 0x109f34f0 // FUNCTION: SHH360 0x82d44538
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Needler);
 	IObject* pPlayer = TGO::GetPlayer();
@@ -438,7 +438,7 @@ void char_script_Needler::TauntFromCeiling() // FUNCTION: SHH 0x109f34f0 // STUB
 
 
 
-bool char_script_Needler::Nav_IsOnCeiling() // FUNCTION: SHH 0x109f35d0 // STUB: SHH360 0x82d445e8
+bool char_script_Needler::Nav_IsOnCeiling() // FUNCTION: SHH 0x109f35d0 // FUNCTION: SHH360 0x82d445e8
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Needler);
 	return c.bCylinderIsInverted;
@@ -448,7 +448,7 @@ bool char_script_Needler::Nav_IsOnCeiling() // FUNCTION: SHH 0x109f35d0 // STUB:
 
 
 
-bool char_script_Needler::Nav_PrefersCeiling() // FUNCTION: SHH 0x109f35f0 // STUB: SHH360 0x82d445f0
+bool char_script_Needler::Nav_PrefersCeiling() // FUNCTION: SHH 0x109f35f0 // FUNCTION: SHH360 0x82d445f0
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Needler);
 	if (c.Player_Controlled() && c.GetID() == c.GetPlayerID())
@@ -505,7 +505,7 @@ bool char_script_Needler::Nav_PrefersCeiling() // FUNCTION: SHH 0x109f35f0 // ST
 
 
 
-void char_script_Needler::Nav_DropFromCeiling() // FUNCTION: SHH 0x109f3790 // STUB: SHH360 0x82d44758
+void char_script_Needler::Nav_DropFromCeiling() // FUNCTION: SHH 0x109f3790 // FUNCTION: SHH360 0x82d44758
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Needler);
 	c.bCeilingNavIntended = false;
@@ -515,7 +515,7 @@ void char_script_Needler::Nav_DropFromCeiling() // FUNCTION: SHH 0x109f3790 // S
 
 
 
-void char_script_Needler::Nav_JumpToCeiling() // FUNCTION: SHH 0x109f37b0 // STUB: SHH360 0x82d44768
+void char_script_Needler::Nav_JumpToCeiling() // FUNCTION: SHH 0x109f37b0 // FUNCTION: SHH360 0x82d44768
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Needler);
 	c.bCeilingNavIntended = true;
@@ -525,7 +525,7 @@ void char_script_Needler::Nav_JumpToCeiling() // FUNCTION: SHH 0x109f37b0 // STU
 
 
 
-bool char_script_Needler::Nav_HandleCeilingTransition() // FUNCTION: SHH 0x109f37d0 // STUB: SHH360 0x82d44f20
+bool char_script_Needler::Nav_HandleCeilingTransition() // FUNCTION: SHH 0x109f37d0 // FUNCTION: SHH360 0x82d44f20
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Needler);
 	if (!Player_Controlled())

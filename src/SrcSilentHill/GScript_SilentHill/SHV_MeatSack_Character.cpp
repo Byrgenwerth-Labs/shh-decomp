@@ -6,11 +6,11 @@
 
 // FUNCTION: SHH 0x10abe8d0 ?Init@?$TScriptState_nightmare_idle@Uchar_script_Meatsack@@@@UAEXXZ // FUNCTION: SHH360 0x82dcf948
 template void TScriptState_nightmare_idle<char_script_Meatsack>::Init();
-// FUNCTION: SHH 0x10abe8f0 ?Enter@?$TScriptState_nightmare_idle@Uchar_script_Meatsack@@@@UAEXXZ // STUB: SHH360 0x82dcf950
+// FUNCTION: SHH 0x10abe8f0 ?Enter@?$TScriptState_nightmare_idle@Uchar_script_Meatsack@@@@UAEXXZ // FUNCTION: SHH360 0x82dcf950
 template void TScriptState_nightmare_idle<char_script_Meatsack>::Enter();
 // FUNCTION: SHH 0x10abe930 ?Exit@?$TScriptState_nightmare_idle@Uchar_script_Meatsack@@@@UAEXXZ // FUNCTION: SHH360 0x82dcf960
 template void TScriptState_nightmare_idle<char_script_Meatsack>::Exit();
-// FUNCTION: SHH 0x10abe950 ?SetAnim@?$TScriptState_nightmare_idle@Uchar_script_Meatsack@@@@UAEXXZ // STUB: SHH360 0x82dcf968
+// FUNCTION: SHH 0x10abe950 ?SetAnim@?$TScriptState_nightmare_idle@Uchar_script_Meatsack@@@@UAEXXZ // FUNCTION: SHH360 0x82dcf968
 template void TScriptState_nightmare_idle<char_script_Meatsack>::SetAnim();
 // FUNCTION: SHH 0x10abe990 ?ScoreControl@?$TScriptState_nightmare_idle@Uchar_script_Meatsack@@@@UAE_NXZ // FUNCTION: SHH360 0x82dcf980
 template bool TScriptState_nightmare_idle<char_script_Meatsack>::ScoreControl();
@@ -28,7 +28,7 @@ template void TScriptState_nightmare_death<char_script_Meatsack>::Enter();
 template void TScriptState_nightmare_death<char_script_Meatsack>::Exit();
 // FUNCTION: SHH 0x10abeba0 ?SetAnim@?$TScriptState_nightmare_death@Uchar_script_Meatsack@@@@UAEXXZ // FUNCTION: SHH360 0x82dcfa30
 template void TScriptState_nightmare_death<char_script_Meatsack>::SetAnim();
-// FUNCTION: SHH 0x10abebd0 ?ScoreControl@?$TScriptState_nightmare_death@Uchar_script_Meatsack@@@@UAE_NXZ // STUB: SHH360 0x82dcfa38
+// FUNCTION: SHH 0x10abebd0 ?ScoreControl@?$TScriptState_nightmare_death@Uchar_script_Meatsack@@@@UAE_NXZ // FUNCTION: SHH360 0x82dcfa38
 template bool TScriptState_nightmare_death<char_script_Meatsack>::ScoreControl();
 // FUNCTION: SHH 0x10abec50 ?ExecuteNavigation@?$TScriptState_nightmare_death@Uchar_script_Meatsack@@@@UAEXM@Z // FUNCTION: SHH360 0x82dcfaa8
 template void TScriptState_nightmare_death<char_script_Meatsack>::ExecuteNavigation(float);
@@ -49,7 +49,7 @@ template const char* scripting::TScriptStateImpl<char_script_Meatsack>::GetTypeN
 // FUNCTION: SHH 0x10abed50 ??_G?$TScriptStateImpl@Uchar_script_Meatsack@@@scripting@@UAEPAXI@Z // FUNCTION: SHH360 0x82dcf528
 template scripting::TScriptStateImpl<char_script_Meatsack>::TScriptStateImpl(char_script_Meatsack*, const char*, unsigned int, int);
 template TScriptState_nightmare_death<char_script_Meatsack>::TScriptState_nightmare_death(char_script_Meatsack*); // FUNCTION: SHH 0x10abed10 ??_E?$TScriptState_nightmare_death@Uchar_script_Meatsack@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82dcfb18
-// FUNCTION: SHH 0x10abed90 ?Construct@?$TScriptCharacterDefImpl@Uchar_script_Meatsack@@@scripting@@UAEPAUTScriptCharacter@2@XZ // STUB: SHH360 0x82dcf470
+// FUNCTION: SHH 0x10abed90 ?Construct@?$TScriptCharacterDefImpl@Uchar_script_Meatsack@@@scripting@@UAEPAUTScriptCharacter@2@XZ // FUNCTION: SHH360 0x82dcf470
 template scripting::TScriptCharacter* scripting::TScriptCharacterDefImpl<char_script_Meatsack>::Construct();
 static scripting::TScriptCharacterDefImpl<char_script_Meatsack> tmp_cs_Meatsack_("Meatsack"); bool char_script_Meatsack::m_unDeadStripped; // FUNCTION: SHH360 0x82dcf388
 SCRIPT_CHARACTER_CLASS_INFO(char_script_Meatsack) // FUNCTION: SHH 0x10abd540 // FUNCTION: SHH 0x10abd5c0 // FUNCTION: SHH360 0x82dcf760 // FUNCTION: SHH360 0x82dcfdf0
@@ -67,13 +67,13 @@ void char_script_Meatsack::AddStates() // FUNCTION: SHH 0x10abd630 // FUNCTION: 
 	TScriptState_nightmare_death<char_script_Meatsack>* new_state_nightmare_death = new TScriptState_nightmare_death<char_script_Meatsack>(this); AddState(new_state_nightmare_death); // FUNCTION: SHH360 0x82dcf9e8 // FUNCTION: SHH360 0x82dcfac0
 }
 
-void char_script_Meatsack::InitCollision() // FUNCTION: SHH 0x10abd770 // STUB: SHH360 0x82dcec90
+void char_script_Meatsack::InitCollision() // FUNCTION: SHH 0x10abd770 // FUNCTION: SHH360 0x82dcec90
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Meatsack);
 	m_capsule_Dmeetbag_root = DefineCollisionCapsule("Dmeetbag_root", 0x80);
 }
 
-void char_script_Meatsack::InitScript() // FUNCTION: SHH 0x10abd7d0 // STUB: SHH360 0x82dcf7d0
+void char_script_Meatsack::InitScript() // FUNCTION: SHH 0x10abd7d0 // FUNCTION: SHH360 0x82dcf7d0
 {
 	parent::InitScript();
 	SCRIPT_CHARACTER_CONTEXT(char_script_Meatsack);
@@ -168,7 +168,7 @@ void char_script_Meatsack::UpdateVariables(float elapsed) // FUNCTION: SHH 0x10a
 void char_script_Meatsack::HandleWoundDamageType(bool& bHandled, EAICharClass& attackerCharacterClass, TIDString& weaponName, unsigned int& hitLocation, TIDString& damageType, short boneIndex, const TVector& impactPos, const TVector& impactNormal, int& powerLevel) // FUNCTION: SHH 0x10abe350 // FUNCTION: SHH360 0x82dcf200
 { SCRIPT_CHARACTER_CONTEXT(char_script_Meatsack); if (!bHandled) parent::HandleWoundDamageType(bHandled, attackerCharacterClass, weaponName, hitLocation, damageType, boneIndex, impactPos, impactNormal, powerLevel); }
 
-void char_script_Meatsack::TickStateManager(float elapsed) // FUNCTION: SHH 0x10abe3a0 // STUB: SHH360 0x82dcf240
+void char_script_Meatsack::TickStateManager(float elapsed) // FUNCTION: SHH 0x10abe3a0 // FUNCTION: SHH360 0x82dcf240
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Meatsack);
 	c.UpdateVariables(elapsed);
@@ -178,7 +178,7 @@ void char_script_Meatsack::TickStateManager(float elapsed) // FUNCTION: SHH 0x10
 	c.ExecuteConditionalScripts(elapsed);
 }
 
-void char_script_Meatsack::ExecuteFirstScriptTick(float elapsed) // FUNCTION: SHH 0x10abe450 // STUB: SHH360 0x82dcf2d8
+void char_script_Meatsack::ExecuteFirstScriptTick(float elapsed) // FUNCTION: SHH 0x10abe450 // FUNCTION: SHH360 0x82dcf2d8
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Meatsack);
 	c.Blend(c.sIdle, c.giRandom(0, c.GetAnimationLastFrame(c.sIdle)), 10, false);
@@ -192,7 +192,7 @@ void char_script_Meatsack::ExecuteConditionalScripts(float elapsed) // FUNCTION:
 	if (c.Health_GetPoints() > 0.0f) { /* No character-specific script in this branch. */ }
 }
 
-void char_script_Meatsack::InitLocals() // FUNCTION: SHH 0x10abeff0 // STUB: SHH360 0x82dcf6b8
+void char_script_Meatsack::InitLocals() // FUNCTION: SHH 0x10abeff0 // FUNCTION: SHH360 0x82dcf6b8
 {
 	parent::InitLocals();
 	characterBound = 0;
@@ -200,7 +200,7 @@ void char_script_Meatsack::InitLocals() // FUNCTION: SHH 0x10abeff0 // STUB: SHH
 	sIdle = sq_idx_MeatSack_Idle;
 }
 
-// FUNCTION: SHH 0x10abf040 ??_Gchar_script_Meatsack@@UAEPAXI@Z // STUB: SHH360 0x82dcf700
+// FUNCTION: SHH 0x10abf040 ??_Gchar_script_Meatsack@@UAEPAXI@Z // FUNCTION: SHH360 0x82dcf700
 
 // FUNCTION: SHH360 0x82dcf4e8 ??1?$TScriptStateImpl@Uchar_script_Meatsack@@@scripting@@UAA@XZ
 // FUNCTION: SHH360 0x82dcf4f8 ??0?$TScriptStateImpl@Uchar_script_Meatsack@@@scripting@@QAA@PAUchar_script_Meatsack@@PBDIH@Z

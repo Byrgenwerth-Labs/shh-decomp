@@ -17,7 +17,7 @@ SCRIPT_SEQUENCE_INIT(seq_IMS_Alex_Chair_Idle_GR) // FUNCTION: SHH 0x10931830 // 
 
 SCRIPT_SEQUENCE_EVENTS(seq_IMS_Alex_Chair_Idle_GR) // FUNCTION: SHH 0x10931860 // FUNCTION: SHH360 0x82cb72e8
 	SCRIPT_SEQUENCE_EVENT(seq_IMS_Alex_Chair_Idle_GR, char_script_Judge, TDummyCondition condition, ) // FUNCTION: SHH 0x10931920 // FUNCTION: SHH360 0x82cb6f50
-	SCRIPT_SEQUENCE_EVENT(seq_IMS_Alex_Chair_Idle_GR, char_script_Judge, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Phys_TurnOffAllCollisions(); c.Inventory_EquipID(c.Weapon_GetID("powerdrill"), true, 0, false); c.Inventory_PlayAnimation("drill_rotate", c.IV.Current_PickupID, 0.0f, 0, true, 1.0f);) // FUNCTION: SHH 0x10931940 // STUB: SHH360 0x82cb6f58
+	SCRIPT_SEQUENCE_EVENT(seq_IMS_Alex_Chair_Idle_GR, char_script_Judge, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Phys_TurnOffAllCollisions(); c.Inventory_EquipID(c.Weapon_GetID("powerdrill"), true, 0, false); c.Inventory_PlayAnimation("drill_rotate", c.IV.Current_PickupID, 0.0f, 0, true, 1.0f);) // FUNCTION: SHH 0x10931940 // FUNCTION: SHH360 0x82cb6f58
 
 
 
@@ -45,7 +45,7 @@ SCRIPT_SEQUENCE_INIT(seq_IMS_Alex_Chair_Struggle_Straps_GR) // FUNCTION: SHH 0x1
 
 SCRIPT_SEQUENCE_EVENTS(seq_IMS_Alex_Chair_Struggle_Straps_GR) // FUNCTION: SHH 0x10931aa0 // FUNCTION: SHH360 0x82cb73e8
 	SCRIPT_SEQUENCE_EVENT(seq_IMS_Alex_Chair_Struggle_Straps_GR, char_script_Judge, TDummyCondition condition, ) // FUNCTION: SHH 0x10931b00 // FUNCTION: SHH360 0x82cb6ff8
-	SCRIPT_SEQUENCE_EVENT(seq_IMS_Alex_Chair_Struggle_Straps_GR, char_script_Judge, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Phys_TurnOffAllCollisions(); c.Inventory_PlayAnimation("drill_rotate", c.IV.Current_PickupID, 0.0f, 0, true, 1.0f);) // FUNCTION: SHH 0x10931b20 // STUB: SHH360 0x82cb7000
+	SCRIPT_SEQUENCE_EVENT(seq_IMS_Alex_Chair_Struggle_Straps_GR, char_script_Judge, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Phys_TurnOffAllCollisions(); c.Inventory_PlayAnimation("drill_rotate", c.IV.Current_PickupID, 0.0f, 0, true, 1.0f);) // FUNCTION: SHH 0x10931b20 // FUNCTION: SHH360 0x82cb7000
 
 
 SCRIPT_SEQUENCE_TICK(seq_IMS_Alex_Chair_Struggle_Straps_GR, char_script_Judge) // FUNCTION: SHH 0x10931b70 // FUNCTION: SHH360 0x82cb7060
@@ -69,7 +69,7 @@ SCRIPT_SEQUENCE_EVENTS(seq_IMS_Alex_Chair_Straps_Reverse_GR) // FUNCTION: SHH 0x
 	SCRIPT_SEQUENCE_EVENT(seq_IMS_Alex_Chair_Straps_Reverse_GR, char_script_Judge, TAnimEventCondition condition(TAnimEventCondition::Enter),
 		c.Inventory_PlayAnimation("drill_rotate", c.IV.Current_PickupID, 0.0f, 0, true, 1.0f);
 
-		c.Phys_TurnOffAllCollisions();) // FUNCTION: SHH 0x10931ce0 // STUB: SHH360 0x82cb7070
+		c.Phys_TurnOffAllCollisions();) // FUNCTION: SHH 0x10931ce0 // FUNCTION: SHH360 0x82cb7070
 	SCRIPT_SEQUENCE_EVENT(seq_IMS_Alex_Chair_Straps_Reverse_GR, char_script_Judge, TFrameRangeCondition condition(-1, 0, -1), ) // FUNCTION: SHH 0x10931d30 // FUNCTION: SHH360 0x82cb70d0
 SCRIPT_SEQUENCE_TICK(seq_IMS_Alex_Chair_Straps_Reverse_GR, char_script_Judge) // FUNCTION: SHH 0x10931d50 // FUNCTION: SHH360 0x82cb70d8
 
@@ -92,7 +92,7 @@ SCRIPT_SEQUENCE_EVENTS(seq_IMS_Alex_Losing_GR) // FUNCTION: SHH 0x10931e00 // FU
 	SCRIPT_SEQUENCE_EVENT(seq_IMS_Alex_Losing_GR, char_script_Judge, TAnimEventCondition condition(TAnimEventCondition::Enter),
 		c.Inventory_PlayAnimation("drill_rotate", c.IV.Current_PickupID, 0.0f, 0, true, 1.0f);
 
-		c.Phys_TurnOffAllCollisions();) // FUNCTION: SHH 0x10931ec0 // STUB: SHH360 0x82cb70e8
+		c.Phys_TurnOffAllCollisions();) // FUNCTION: SHH 0x10931ec0 // FUNCTION: SHH360 0x82cb70e8
 	SCRIPT_SEQUENCE_EVENT(seq_IMS_Alex_Losing_GR, char_script_Judge, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10931f10 // FUNCTION: SHH360 0x82cb7148
 SCRIPT_SEQUENCE_TICK(seq_IMS_Alex_Losing_GR, char_script_Judge) // FUNCTION: SHH 0x10931f30 // FUNCTION: SHH360 0x82cb7150
 
@@ -115,7 +115,7 @@ SCRIPT_SEQUENCE_EVENTS(seq_IMS_Alex_Losing_Reverse_GR) // FUNCTION: SHH 0x10931f
 	SCRIPT_SEQUENCE_EVENT(seq_IMS_Alex_Losing_Reverse_GR, char_script_Judge, TAnimEventCondition condition(TAnimEventCondition::Enter),
 		c.Inventory_PlayAnimation("drill_rotate", c.IV.Current_PickupID, 0.0f, 0, true, 1.0f);
 
-		c.Phys_TurnOffAllCollisions();) // FUNCTION: SHH 0x109320a0 // STUB: SHH360 0x82cb7160
+		c.Phys_TurnOffAllCollisions();) // FUNCTION: SHH 0x109320a0 // FUNCTION: SHH360 0x82cb7160
 	SCRIPT_SEQUENCE_EVENT(seq_IMS_Alex_Losing_Reverse_GR, char_script_Judge, TFrameRangeCondition condition(-1, 0, -1), ) // FUNCTION: SHH 0x109320f0 // FUNCTION: SHH360 0x82cb71c0
 SCRIPT_SEQUENCE_TICK(seq_IMS_Alex_Losing_Reverse_GR, char_script_Judge) // FUNCTION: SHH 0x10932110 // FUNCTION: SHH360 0x82cb71c8
 
@@ -138,7 +138,7 @@ SCRIPT_SEQUENCE_EVENTS(seq_IMS_Alex_Winning_GR) // FUNCTION: SHH 0x109321c0 // F
 	SCRIPT_SEQUENCE_EVENT(seq_IMS_Alex_Winning_GR, char_script_Judge, TAnimEventCondition condition(TAnimEventCondition::Enter),
 		c.Inventory_PlayAnimation("drill_rotate", c.IV.Current_PickupID, 0.0f, 0, true, 1.0f);
 
-		c.Phys_TurnOffAllCollisions();) // FUNCTION: SHH 0x10932280 // STUB: SHH360 0x82cb71d8
+		c.Phys_TurnOffAllCollisions();) // FUNCTION: SHH 0x10932280 // FUNCTION: SHH360 0x82cb71d8
 	SCRIPT_SEQUENCE_EVENT(seq_IMS_Alex_Winning_GR, char_script_Judge, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x109322d0 // FUNCTION: SHH360 0x82cb7238
 SCRIPT_SEQUENCE_TICK(seq_IMS_Alex_Winning_GR, char_script_Judge) // FUNCTION: SHH 0x109322f0 // FUNCTION: SHH360 0x82cb7240
 
@@ -161,7 +161,7 @@ SCRIPT_SEQUENCE_EVENTS(seq_IMS_Alex_Winning_Reverse_GR) // FUNCTION: SHH 0x10932
 	SCRIPT_SEQUENCE_EVENT(seq_IMS_Alex_Winning_Reverse_GR, char_script_Judge, TAnimEventCondition condition(TAnimEventCondition::Enter),
 		c.Inventory_PlayAnimation("drill_rotate", c.IV.Current_PickupID, 0.0f, 0, true, 1.0f);
 
-		c.Phys_TurnOffAllCollisions();) // FUNCTION: SHH 0x10932460 // STUB: SHH360 0x82cb7250
+		c.Phys_TurnOffAllCollisions();) // FUNCTION: SHH 0x10932460 // FUNCTION: SHH360 0x82cb7250
 	SCRIPT_SEQUENCE_EVENT(seq_IMS_Alex_Winning_Reverse_GR, char_script_Judge, TFrameRangeCondition condition(-1, 0, -1), ) // FUNCTION: SHH 0x109324b0 // FUNCTION: SHH360 0x82cb72b0
 SCRIPT_SEQUENCE_TICK(seq_IMS_Alex_Winning_Reverse_GR, char_script_Judge) // FUNCTION: SHH 0x109324d0 // FUNCTION: SHH360 0x82cb72b8
 

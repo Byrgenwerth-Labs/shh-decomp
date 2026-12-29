@@ -301,7 +301,7 @@ SCRIPT_SEQUENCE_INIT(seq_Nurse_WalkF_Attack) // FUNCTION: SHH 0x10a23e30 // FUNC
 
 SCRIPT_SEQUENCE_EVENTS(seq_Nurse_WalkF_Attack) // FUNCTION: SHH 0x10a23e70 // FUNCTION: SHH360 0x82d67f38
 	SCRIPT_SEQUENCE_EVENT(seq_Nurse_WalkF_Attack, char_script_Nurse, TDummyCondition condition, ) // FUNCTION: SHH 0x10a24090 // FUNCTION: SHH360 0x82d64c58
-	SCRIPT_SEQUENCE_EVENT(seq_Nurse_WalkF_Attack, char_script_Nurse, TAnimEventCondition condition(TAnimEventCondition::Enter), c.iBerserkerWalkHit = 0; c.ScriptOnHit(TIDString("NurseHits"), 0);) // FUNCTION: SHH 0x10a240b0 // STUB: SHH360 0x82d64c60
+	SCRIPT_SEQUENCE_EVENT(seq_Nurse_WalkF_Attack, char_script_Nurse, TAnimEventCondition condition(TAnimEventCondition::Enter), c.iBerserkerWalkHit = 0; c.ScriptOnHit(TIDString("NurseHits"), 0);) // FUNCTION: SHH 0x10a240b0 // FUNCTION: SHH360 0x82d64c60
 
 
 
@@ -425,7 +425,7 @@ SCRIPT_SEQUENCE_EVENTS(seq_Nurse_WalkF_Attack3) // FUNCTION: SHH 0x10a24b20 // F
 	SCRIPT_SEQUENCE_EVENT(seq_Nurse_WalkF_Attack3, char_script_Nurse, TAnimEventCondition condition(TAnimEventCondition::Enter), c.ScriptOnHit(TIDString("NurseHits"), 0);) // FUNCTION: SHH 0x10a24d60 // FUNCTION: SHH360 0x82d65228
 
 
-	SCRIPT_SEQUENCE_EVENT(seq_Nurse_WalkF_Attack3, char_script_Nurse, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), if (c.Target_DistanceWithin(40.0f, -1) || !c.TargetInFOV(180.0f, 0, false, c.stalkTarget)) { c.BlendFromCommittedState(-1, -1); } else { if (c.iBerserkerWalkHit >= 3) { c.BlendFromCommittedState(-1, -1); } else { c.Blend(sq_idx_Nurse_WalkF_Attack4, 50, 0, false); } }) // FUNCTION: SHH 0x10a24dd0 // STUB: SHH360 0x82d65278
+	SCRIPT_SEQUENCE_EVENT(seq_Nurse_WalkF_Attack3, char_script_Nurse, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), if (c.Target_DistanceWithin(40.0f, -1) || !c.TargetInFOV(180.0f, 0, false, c.stalkTarget)) { c.BlendFromCommittedState(-1, -1); } else { if (c.iBerserkerWalkHit >= 3) { c.BlendFromCommittedState(-1, -1); } else { c.Blend(sq_idx_Nurse_WalkF_Attack4, 50, 0, false); } }) // FUNCTION: SHH 0x10a24dd0 // FUNCTION: SHH360 0x82d65278
 
 
 
@@ -487,7 +487,7 @@ SCRIPT_SEQUENCE_EVENTS(seq_Nurse_WalkF_Attack4) // FUNCTION: SHH 0x10a25090 // F
 	SCRIPT_SEQUENCE_EVENT(seq_Nurse_WalkF_Attack4, char_script_Nurse, TAnimEventCondition condition(TAnimEventCondition::Enter), c.ScriptOnHit(TIDString("NurseHits"), 0);) // FUNCTION: SHH 0x10a25420 // FUNCTION: SHH360 0x82d654c8
 
 
-	SCRIPT_SEQUENCE_EVENT(seq_Nurse_WalkF_Attack4, char_script_Nurse, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), if (c.Target_DistanceWithin(40.0f, -1) || !c.TargetInFOV(180.0f, 0, false, c.stalkTarget)) { c.BlendFromCommittedState(-1, -1); } else { if (c.iBerserkerWalkHit >= 3) { c.BlendFromCommittedState(-1, -1); } else { c.Blend(sq_idx_Nurse_WalkF_Attack5, 0, 0, false); } }) // FUNCTION: SHH 0x10a25490 // STUB: SHH360 0x82d65518
+	SCRIPT_SEQUENCE_EVENT(seq_Nurse_WalkF_Attack4, char_script_Nurse, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), if (c.Target_DistanceWithin(40.0f, -1) || !c.TargetInFOV(180.0f, 0, false, c.stalkTarget)) { c.BlendFromCommittedState(-1, -1); } else { if (c.iBerserkerWalkHit >= 3) { c.BlendFromCommittedState(-1, -1); } else { c.Blend(sq_idx_Nurse_WalkF_Attack5, 0, 0, false); } }) // FUNCTION: SHH 0x10a25490 // FUNCTION: SHH360 0x82d65518
 
 
 
@@ -550,7 +550,7 @@ SCRIPT_SEQUENCE_EVENTS(seq_Nurse_WalkF_Attack5) // FUNCTION: SHH 0x10a25800 // F
 	SCRIPT_SEQUENCE_EVENT(seq_Nurse_WalkF_Attack5, char_script_Nurse, TAnimEventCondition condition(TAnimEventCondition::Enter), c.ScriptOnHit(TIDString("NurseHits"), 0);) // FUNCTION: SHH 0x10a25a40 // FUNCTION: SHH360 0x82d65808
 
 
-	SCRIPT_SEQUENCE_EVENT(seq_Nurse_WalkF_Attack5, char_script_Nurse, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), if (c.Target_DistanceWithin(40.0f, -1) || !c.TargetInFOV(180.0f, 0, false, c.stalkTarget)) { c.BlendFromCommittedState(-1, -1); } else { if (c.iBerserkerWalkHit >= 3) { c.BlendFromCommittedState(-1, -1); } else { c.Blend(sq_idx_Nurse_WalkF_Attack6, 50, 0, false); } }) // FUNCTION: SHH 0x10a25ab0 // STUB: SHH360 0x82d65858
+	SCRIPT_SEQUENCE_EVENT(seq_Nurse_WalkF_Attack5, char_script_Nurse, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), if (c.Target_DistanceWithin(40.0f, -1) || !c.TargetInFOV(180.0f, 0, false, c.stalkTarget)) { c.BlendFromCommittedState(-1, -1); } else { if (c.iBerserkerWalkHit >= 3) { c.BlendFromCommittedState(-1, -1); } else { c.Blend(sq_idx_Nurse_WalkF_Attack6, 50, 0, false); } }) // FUNCTION: SHH 0x10a25ab0 // FUNCTION: SHH360 0x82d65858
 
 
 

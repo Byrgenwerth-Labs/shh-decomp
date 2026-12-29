@@ -26,7 +26,7 @@ void char_script_Asphyxia::AddStates() // FUNCTION: SHH 0x10a7a270 // FUNCTION: 
 	TScriptState_nightmare_death<char_script_Asphyxia>* new_state_nightmare_death = new TScriptState_nightmare_death<char_script_Asphyxia>(this); AddState(new_state_nightmare_death); // FUNCTION: SHH360 0x82da4230 // FUNCTION: SHH360 0x82da4308
 }
 
-void char_script_Asphyxia::InitCollision() // FUNCTION: SHH 0x10a7a440 // STUB: SHH360 0x82da3368
+void char_script_Asphyxia::InitCollision() // FUNCTION: SHH 0x10a7a440 // FUNCTION: SHH360 0x82da3368
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Asphyxia);
 	m_capsule_DleftUpLeg = DefineCollisionCapsule("DleftUpLeg", 0x100000);
@@ -115,7 +115,7 @@ bool char_script_Asphyxia::IsMoveConditionMet(unsigned int moveCondition, float 
 	return pass;
 }
 
-void char_script_Asphyxia::ExecuteCommonMoves(float elapsed) // FUNCTION: SHH 0x10a7ab90 // STUB: SHH360 0x82da36e8
+void char_script_Asphyxia::ExecuteCommonMoves(float elapsed) // FUNCTION: SHH 0x10a7ab90 // FUNCTION: SHH360 0x82da36e8
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Asphyxia); parent::ExecuteCommonMoves(elapsed);
 	if (c.bStageMelee && c.iAttackDelay < 1)
@@ -137,7 +137,7 @@ bool char_script_Asphyxia::CheckActionPreconditions(EAIActionType action, TAIBra
 	switch (action) { default: return parent::CheckActionPreconditions(action, Brain); }
 }
 
-bool char_script_Asphyxia::Script_ExecuteScript(const TIDString& ScriptName, void* __pOptionalData) // FUNCTION: SHH 0x10a7acc0 // STUB: SHH360 0x82da4578
+bool char_script_Asphyxia::Script_ExecuteScript(const TIDString& ScriptName, void* __pOptionalData) // FUNCTION: SHH 0x10a7acc0 // FUNCTION: SHH360 0x82da4578
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Asphyxia);
 	if (ScriptName == TIDStringLiteral("ComboHit"))
@@ -180,7 +180,7 @@ void char_script_Asphyxia::HandleWoundDamageType(bool& bHandled, EAICharClass& a
 		parent::HandleWoundDamageType(bHandled, attackerCharacterClass, weaponName, hitLocation, damageType, boneIndex, impactPos, impactNormal, powerLevel);
 }
 
-void char_script_Asphyxia::TickStateManager(float elapsed) // FUNCTION: SHH 0x10a7b010 // STUB: SHH360 0x82da3838
+void char_script_Asphyxia::TickStateManager(float elapsed) // FUNCTION: SHH 0x10a7b010 // FUNCTION: SHH360 0x82da3838
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Asphyxia);
 	c.UpdateVariables(elapsed);
@@ -205,7 +205,7 @@ void char_script_Asphyxia::ExecuteFirstScriptTick(float elapsed) // FUNCTION: SH
 	parent::ExecuteFirstScriptTick(elapsed);
 }
 
-void char_script_Asphyxia::ExecuteConditionalScripts(float elapsed) // FUNCTION: SHH 0x10a7b120 // STUB: SHH360 0x82da4740
+void char_script_Asphyxia::ExecuteConditionalScripts(float elapsed) // FUNCTION: SHH 0x10a7b120 // FUNCTION: SHH360 0x82da4740
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Asphyxia);
 	parent::ExecuteConditionalScripts(elapsed);
@@ -270,9 +270,9 @@ void char_script_Asphyxia::ExecuteConditionalScripts(float elapsed) // FUNCTION:
 
 // Header-owned and compiler-generated in this object:
 // FUNCTION: SHH 0x10a7ba50 ?Init@?$TScriptState_asphyxia_idle@Uchar_script_Asphyxia@@@@UAEXXZ // FUNCTION: SHH360 0x82da3dc8
-// FUNCTION: SHH 0x10a7ba70 ?Enter@?$TScriptState_asphyxia_idle@Uchar_script_Asphyxia@@@@UAEXXZ // STUB: SHH360 0x82da3dd0
+// FUNCTION: SHH 0x10a7ba70 ?Enter@?$TScriptState_asphyxia_idle@Uchar_script_Asphyxia@@@@UAEXXZ // FUNCTION: SHH360 0x82da3dd0
 // FUNCTION: SHH 0x10a7baa0 ?Exit@?$TScriptState_asphyxia_idle@Uchar_script_Asphyxia@@@@UAEXXZ // FUNCTION: SHH360 0x82da3de0
-// FUNCTION: SHH 0x10a7bac0 ?SetAnim@?$TScriptState_asphyxia_idle@Uchar_script_Asphyxia@@@@UAEXXZ // STUB: SHH360 0x82da3de8
+// FUNCTION: SHH 0x10a7bac0 ?SetAnim@?$TScriptState_asphyxia_idle@Uchar_script_Asphyxia@@@@UAEXXZ // FUNCTION: SHH360 0x82da3de8
 // FUNCTION: SHH 0x10a7bb00 ?ScoreControl@?$TScriptState_asphyxia_idle@Uchar_script_Asphyxia@@@@UAE_NXZ // FUNCTION: SHH360 0x82da3e00
 // FUNCTION: SHH 0x10a7bb20 ?ExecuteNavigation@?$TScriptState_asphyxia_idle@Uchar_script_Asphyxia@@@@UAEXM@Z // FUNCTION: SHH360 0x82da3e08
 // FUNCTION: SHH 0x10a7bb40 ?ExecuteMoves@?$TScriptState_asphyxia_idle@Uchar_script_Asphyxia@@@@UAEXM@Z // FUNCTION: SHH360 0x82da3e10
@@ -284,16 +284,16 @@ void char_script_Asphyxia::ExecuteConditionalScripts(float elapsed) // FUNCTION:
 // FUNCTION: SHH 0x10a7bc80 ?Init@?$TScriptState_asphyxia_navigation@Uchar_script_Asphyxia@@@@UAEXXZ // FUNCTION: SHH360 0x82da3e98
 // FUNCTION: SHH 0x10a7bca0 ?Enter@?$TScriptState_asphyxia_navigation@Uchar_script_Asphyxia@@@@UAEXXZ // FUNCTION: SHH360 0x82da3ea0
 // FUNCTION: SHH 0x10a7bcc0 ?Exit@?$TScriptState_asphyxia_navigation@Uchar_script_Asphyxia@@@@UAEXXZ // FUNCTION: SHH360 0x82da3ea8
-// FUNCTION: SHH 0x10a7bce0 ?SetAnim@?$TScriptState_asphyxia_navigation@Uchar_script_Asphyxia@@@@UAEXXZ // STUB: SHH360 0x82da3eb0
-// FUNCTION: SHH 0x10a7bf10 ?ScoreControl@?$TScriptState_asphyxia_navigation@Uchar_script_Asphyxia@@@@UAE_NXZ // STUB: SHH360 0x82da3f98
-// FUNCTION: SHH 0x10a7c0c0 ?ExecuteNavigation@?$TScriptState_asphyxia_navigation@Uchar_script_Asphyxia@@@@UAEXM@Z // STUB: SHH360 0x82da4048
+// FUNCTION: SHH 0x10a7bce0 ?SetAnim@?$TScriptState_asphyxia_navigation@Uchar_script_Asphyxia@@@@UAEXXZ // FUNCTION: SHH360 0x82da3eb0
+// FUNCTION: SHH 0x10a7bf10 ?ScoreControl@?$TScriptState_asphyxia_navigation@Uchar_script_Asphyxia@@@@UAE_NXZ // FUNCTION: SHH360 0x82da3f98
+// FUNCTION: SHH 0x10a7c0c0 ?ExecuteNavigation@?$TScriptState_asphyxia_navigation@Uchar_script_Asphyxia@@@@UAEXM@Z // FUNCTION: SHH360 0x82da4048
 // FUNCTION: SHH 0x10a7c4d0 ?ExecuteMoves@?$TScriptState_asphyxia_navigation@Uchar_script_Asphyxia@@@@UAEXM@Z // FUNCTION: SHH360 0x82da4210
 // FUNCTION: SHH 0x10a7c4f0 ?DuringCommitted@?$TScriptState_asphyxia_navigation@Uchar_script_Asphyxia@@@@UAEXM@Z // FUNCTION: SHH360 0x82da4218
 // FUNCTION: SHH 0x10a7c560 ?Init@?$TScriptState_nightmare_death@Uchar_script_Asphyxia@@@@UAEXXZ // FUNCTION: SHH360 0x82da4260
 // FUNCTION: SHH 0x10a7c580 ?Enter@?$TScriptState_nightmare_death@Uchar_script_Asphyxia@@@@UAEXXZ // FUNCTION: SHH360 0x82da4268
 // FUNCTION: SHH 0x10a7c5b0 ?Exit@?$TScriptState_nightmare_death@Uchar_script_Asphyxia@@@@UAEXXZ // FUNCTION: SHH360 0x82da4270
 // FUNCTION: SHH 0x10a7c5e0 ?SetAnim@?$TScriptState_nightmare_death@Uchar_script_Asphyxia@@@@UAEXXZ // FUNCTION: SHH360 0x82da4278
-// FUNCTION: SHH 0x10a7c610 ?ScoreControl@?$TScriptState_nightmare_death@Uchar_script_Asphyxia@@@@UAE_NXZ // STUB: SHH360 0x82da4280
+// FUNCTION: SHH 0x10a7c610 ?ScoreControl@?$TScriptState_nightmare_death@Uchar_script_Asphyxia@@@@UAE_NXZ // FUNCTION: SHH360 0x82da4280
 // FUNCTION: SHH 0x10a7c690 ?ExecuteNavigation@?$TScriptState_nightmare_death@Uchar_script_Asphyxia@@@@UAEXM@Z // FUNCTION: SHH360 0x82da42f0
 // FUNCTION: SHH 0x10a7c6b0 ?ExecuteMoves@?$TScriptState_nightmare_death@Uchar_script_Asphyxia@@@@UAEXM@Z // FUNCTION: SHH360 0x82da42f8
 // FUNCTION: SHH 0x10a7c6e0 ?DuringCommitted@?$TScriptState_nightmare_death@Uchar_script_Asphyxia@@@@UAEXM@Z // FUNCTION: SHH360 0x82da4300
@@ -301,8 +301,8 @@ void char_script_Asphyxia::ExecuteConditionalScripts(float elapsed) // FUNCTION:
 // FUNCTION: SHH 0x10a7c750 ??_E?$TScriptState_asphyxia_navigation@Uchar_script_Asphyxia@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82da4360
 // FUNCTION: SHH 0x10a7c790 ??_E?$TScriptState_nightmare_death@Uchar_script_Asphyxia@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82da43a8
 // FUNCTION: SHH 0x10a7c7d0 ??_E?$TScriptStateImpl@Uchar_script_Asphyxia@@@scripting@@UAEPAXI@Z // FUNCTION: SHH360 0x82da3ab0
-// FUNCTION: SHH 0x10a7c810 ?Construct@?$TScriptCharacterDefImpl@Uchar_script_Asphyxia@@@scripting@@UAEPAUTScriptCharacter@2@XZ // STUB: SHH360 0x82da39f8
-// FUNCTION: SHH 0x10a7cb90 ??_Gchar_script_Asphyxia@@UAEPAXI@Z // STUB: SHH360 0x82da3cc8
+// FUNCTION: SHH 0x10a7c810 ?Construct@?$TScriptCharacterDefImpl@Uchar_script_Asphyxia@@@scripting@@UAEPAUTScriptCharacter@2@XZ // FUNCTION: SHH360 0x82da39f8
+// FUNCTION: SHH 0x10a7cb90 ??_Gchar_script_Asphyxia@@UAEPAXI@Z // FUNCTION: SHH360 0x82da3cc8
 
 // FUNCTION: SHH360 0x82da3a70 ??1?$TScriptStateImpl@Uchar_script_Asphyxia@@@scripting@@UAA@XZ
 // FUNCTION: SHH360 0x82da3a80 ??0?$TScriptStateImpl@Uchar_script_Asphyxia@@@scripting@@QAA@PAUchar_script_Asphyxia@@PBDIH@Z

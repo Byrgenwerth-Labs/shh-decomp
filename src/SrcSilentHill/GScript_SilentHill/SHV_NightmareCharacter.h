@@ -38,7 +38,7 @@ struct char_script_Nightmare : public char_script_BaseCharacter
 	bool bIsUsingGoto;
 	bool bNMareInTurnSeq;
 	float fTargetTint;
-	virtual void InitLocals() // FUNCTION: SHH 0x10942f80 // STUB: SHH360 0x82cc00b8
+	virtual void InitLocals() // FUNCTION: SHH 0x10942f80 // FUNCTION: SHH360 0x82cc00b8
 	{
 		parent::InitLocals();
 		bIsUsingGoto = false;

@@ -14,7 +14,7 @@ struct char_script_Lurker : public char_script_Nightmare
 {
 	SCRIPT_RTTI_DECLARE(char_script_Lurker, char_script_Nightmare) // FUNCTION: SHH 0x109b09a0 // FUNCTION: SHH 0x109b09d0 // FUNCTION: SHH 0x109b0a50 // FUNCTION: SHH 0x109b0a80 // FUNCTION: SHH360 0x82d11d48 // FUNCTION: SHH360 0x82d11d80 // FUNCTION: SHH360 0x82d11e10 // FUNCTION: SHH360 0x82d11b18 // FUNCTION: SHH360 0x82d11b08 // FUNCTION: SHH360 0x82d11d10
 	typedef char_script_Nightmare parent;
-	char_script_Lurker(scripting::TScriptCharacterDef* scriptDef) : parent(scriptDef) {} // FUNCTION: SHH 0x109b08b0 // STUB: SHH360 0x82d11aa0
+	char_script_Lurker(scripting::TScriptCharacterDef* scriptDef) : parent(scriptDef) {} // FUNCTION: SHH 0x109b08b0 // FUNCTION: SHH360 0x82d11aa0
 	virtual const char* GetScriptName() const { return "Lurker"; } // FUNCTION: SHH 0x109b0aa0 // FUNCTION: SHH360 0x82d11b28
 	virtual void GetHierarchyNames(TArray<char const *>& names) // FUNCTION: SHH 0x109b0ac0 // FUNCTION: SHH360 0x82d13250
 	{

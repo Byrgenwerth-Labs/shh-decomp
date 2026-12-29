@@ -84,7 +84,7 @@ SCRIPT_SEQUENCE_INIT(seq_Nurse_Pose1) // FUNCTION: SHH 0x10a2cbe0 // FUNCTION: S
 SCRIPT_SEQUENCE_EVENTS(seq_Nurse_Pose1) // FUNCTION: SHH 0x10a2cc10 // FUNCTION: SHH360 0x82d6d3b0
 	SCRIPT_SEQUENCE_EVENT(seq_Nurse_Pose1, char_script_Nurse, TDummyCondition condition, ) // FUNCTION: SHH 0x10a2ccb0 // FUNCTION: SHH360 0x82d6c420
 
-	SCRIPT_SEQUENCE_EVENT(seq_Nurse_Pose1, char_script_Nurse, TAnimEventCondition condition(TAnimEventCondition::Enter), c.bPose1 = true; c.bPose2 = false; c.bPose3 = false; c.bPose4 = false; c.bPose5 = false;) // FUNCTION: SHH 0x10a2ccd0 // STUB: SHH360 0x82d6c428
+	SCRIPT_SEQUENCE_EVENT(seq_Nurse_Pose1, char_script_Nurse, TAnimEventCondition condition(TAnimEventCondition::Enter), c.bPose1 = true; c.bPose2 = false; c.bPose3 = false; c.bPose4 = false; c.bPose5 = false;) // FUNCTION: SHH 0x10a2ccd0 // FUNCTION: SHH360 0x82d6c428
 
 
 
@@ -110,7 +110,7 @@ SCRIPT_SEQUENCE_INIT(seq_Nurse_Pose1_Twitch) // FUNCTION: SHH 0x10a2cdc0 // FUNC
 SCRIPT_SEQUENCE_EVENTS(seq_Nurse_Pose1_Twitch) // FUNCTION: SHH 0x10a2cdf0 // FUNCTION: SHH360 0x82d6d498
 	SCRIPT_SEQUENCE_EVENT(seq_Nurse_Pose1_Twitch, char_script_Nurse, TDummyCondition condition, ) // FUNCTION: SHH 0x10a2ceb0 // FUNCTION: SHH360 0x82d6c458
 
-	SCRIPT_SEQUENCE_EVENT(seq_Nurse_Pose1_Twitch, char_script_Nurse, TAnimEventCondition condition(TAnimEventCondition::Enter), c.bPose1 = true; c.bPose2 = false; c.bPose3 = false; c.bPose4 = false; c.bPose5 = false;) // FUNCTION: SHH 0x10a2ced0 // STUB: SHH360 0x82d6c460
+	SCRIPT_SEQUENCE_EVENT(seq_Nurse_Pose1_Twitch, char_script_Nurse, TAnimEventCondition condition(TAnimEventCondition::Enter), c.bPose1 = true; c.bPose2 = false; c.bPose3 = false; c.bPose4 = false; c.bPose5 = false;) // FUNCTION: SHH 0x10a2ced0 // FUNCTION: SHH360 0x82d6c460
 
 
 
@@ -138,7 +138,7 @@ SCRIPT_SEQUENCE_INIT(seq_Nurse_Pose1_Cooldown) // FUNCTION: SHH 0x10a2cff0 // FU
 SCRIPT_SEQUENCE_EVENTS(seq_Nurse_Pose1_Cooldown) // FUNCTION: SHH 0x10a2d020 // FUNCTION: SHH360 0x82d6d598
 	SCRIPT_SEQUENCE_EVENT(seq_Nurse_Pose1_Cooldown, char_script_Nurse, TDummyCondition condition, ) // FUNCTION: SHH 0x10a2d0e0 // FUNCTION: SHH360 0x82d6c4b0
 
-	SCRIPT_SEQUENCE_EVENT(seq_Nurse_Pose1_Cooldown, char_script_Nurse, TAnimEventCondition condition(TAnimEventCondition::Enter), c.bPose1 = true; c.bPose2 = false; c.bPose3 = false; c.bPose4 = false; c.bPose5 = false;) // FUNCTION: SHH 0x10a2d100 // STUB: SHH360 0x82d6c4b8
+	SCRIPT_SEQUENCE_EVENT(seq_Nurse_Pose1_Cooldown, char_script_Nurse, TAnimEventCondition condition(TAnimEventCondition::Enter), c.bPose1 = true; c.bPose2 = false; c.bPose3 = false; c.bPose4 = false; c.bPose5 = false;) // FUNCTION: SHH 0x10a2d100 // FUNCTION: SHH360 0x82d6c4b8
 
 
 
@@ -167,7 +167,7 @@ SCRIPT_SEQUENCE_INIT(seq_Nurse_Pose1_Alert) // FUNCTION: SHH 0x10a2d220 // FUNCT
 SCRIPT_SEQUENCE_EVENTS(seq_Nurse_Pose1_Alert) // FUNCTION: SHH 0x10a2d250 // FUNCTION: SHH360 0x82d6d698
 	SCRIPT_SEQUENCE_EVENT(seq_Nurse_Pose1_Alert, char_script_Nurse, TDummyCondition condition, ) // FUNCTION: SHH 0x10a2d310 // FUNCTION: SHH360 0x82d6c508
 
-	SCRIPT_SEQUENCE_EVENT(seq_Nurse_Pose1_Alert, char_script_Nurse, TAnimEventCondition condition(TAnimEventCondition::Enter), c.bPose1 = true; c.bPose2 = false; c.bPose3 = false; c.bPose4 = false; c.bPose5 = false;) // FUNCTION: SHH 0x10a2d330 // STUB: SHH360 0x82d6c510
+	SCRIPT_SEQUENCE_EVENT(seq_Nurse_Pose1_Alert, char_script_Nurse, TAnimEventCondition condition(TAnimEventCondition::Enter), c.bPose1 = true; c.bPose2 = false; c.bPose3 = false; c.bPose4 = false; c.bPose5 = false;) // FUNCTION: SHH 0x10a2d330 // FUNCTION: SHH360 0x82d6c510
 
 
 
@@ -194,7 +194,7 @@ SCRIPT_SEQUENCE_INIT(seq_Nurse_Pose2) // FUNCTION: SHH 0x10a2d450 // FUNCTION: S
 
 SCRIPT_SEQUENCE_EVENTS(seq_Nurse_Pose2) // FUNCTION: SHH 0x10a2d480 // FUNCTION: SHH360 0x82d6d798
 	SCRIPT_SEQUENCE_EVENT(seq_Nurse_Pose2, char_script_Nurse, TDummyCondition condition, ) // FUNCTION: SHH 0x10a2d520 // FUNCTION: SHH360 0x82d6c560
-	SCRIPT_SEQUENCE_EVENT(seq_Nurse_Pose2, char_script_Nurse, TAnimEventCondition condition(TAnimEventCondition::Enter), c.bPose1 = false; c.bPose2 = true; c.bPose3 = false; c.bPose4 = false; c.bPose5 = false;) // FUNCTION: SHH 0x10a2d540 // STUB: SHH360 0x82d6c568
+	SCRIPT_SEQUENCE_EVENT(seq_Nurse_Pose2, char_script_Nurse, TAnimEventCondition condition(TAnimEventCondition::Enter), c.bPose1 = false; c.bPose2 = true; c.bPose3 = false; c.bPose4 = false; c.bPose5 = false;) // FUNCTION: SHH 0x10a2d540 // FUNCTION: SHH360 0x82d6c568
 
 
 
@@ -220,7 +220,7 @@ SCRIPT_SEQUENCE_INIT(seq_Nurse_Pose2_Twitch) // FUNCTION: SHH 0x10a2d630 // FUNC
 
 SCRIPT_SEQUENCE_EVENTS(seq_Nurse_Pose2_Twitch) // FUNCTION: SHH 0x10a2d660 // FUNCTION: SHH360 0x82d6d880
 	SCRIPT_SEQUENCE_EVENT(seq_Nurse_Pose2_Twitch, char_script_Nurse, TDummyCondition condition, ) // FUNCTION: SHH 0x10a2d720 // FUNCTION: SHH360 0x82d6c598
-	SCRIPT_SEQUENCE_EVENT(seq_Nurse_Pose2_Twitch, char_script_Nurse, TAnimEventCondition condition(TAnimEventCondition::Enter), c.bPose1 = false; c.bPose2 = true; c.bPose3 = false; c.bPose4 = false; c.bPose5 = false;) // FUNCTION: SHH 0x10a2d740 // STUB: SHH360 0x82d6c5a0
+	SCRIPT_SEQUENCE_EVENT(seq_Nurse_Pose2_Twitch, char_script_Nurse, TAnimEventCondition condition(TAnimEventCondition::Enter), c.bPose1 = false; c.bPose2 = true; c.bPose3 = false; c.bPose4 = false; c.bPose5 = false;) // FUNCTION: SHH 0x10a2d740 // FUNCTION: SHH360 0x82d6c5a0
 
 
 
@@ -248,7 +248,7 @@ SCRIPT_SEQUENCE_INIT(seq_Nurse_Pose2_Cooldown) // FUNCTION: SHH 0x10a2d860 // FU
 
 SCRIPT_SEQUENCE_EVENTS(seq_Nurse_Pose2_Cooldown) // FUNCTION: SHH 0x10a2d890 // FUNCTION: SHH360 0x82d6d980
 	SCRIPT_SEQUENCE_EVENT(seq_Nurse_Pose2_Cooldown, char_script_Nurse, TDummyCondition condition, ) // FUNCTION: SHH 0x10a2d950 // FUNCTION: SHH360 0x82d6c5f0
-	SCRIPT_SEQUENCE_EVENT(seq_Nurse_Pose2_Cooldown, char_script_Nurse, TAnimEventCondition condition(TAnimEventCondition::Enter), c.bPose1 = false; c.bPose2 = true; c.bPose3 = false; c.bPose4 = false; c.bPose5 = false;) // FUNCTION: SHH 0x10a2d970 // STUB: SHH360 0x82d6c5f8
+	SCRIPT_SEQUENCE_EVENT(seq_Nurse_Pose2_Cooldown, char_script_Nurse, TAnimEventCondition condition(TAnimEventCondition::Enter), c.bPose1 = false; c.bPose2 = true; c.bPose3 = false; c.bPose4 = false; c.bPose5 = false;) // FUNCTION: SHH 0x10a2d970 // FUNCTION: SHH360 0x82d6c5f8
 
 
 
@@ -277,7 +277,7 @@ SCRIPT_SEQUENCE_INIT(seq_Nurse_Pose2_Alert) // FUNCTION: SHH 0x10a2da90 // FUNCT
 
 SCRIPT_SEQUENCE_EVENTS(seq_Nurse_Pose2_Alert) // FUNCTION: SHH 0x10a2dac0 // FUNCTION: SHH360 0x82d6da80
 	SCRIPT_SEQUENCE_EVENT(seq_Nurse_Pose2_Alert, char_script_Nurse, TDummyCondition condition, ) // FUNCTION: SHH 0x10a2db80 // FUNCTION: SHH360 0x82d6c648
-	SCRIPT_SEQUENCE_EVENT(seq_Nurse_Pose2_Alert, char_script_Nurse, TAnimEventCondition condition(TAnimEventCondition::Enter), c.bPose1 = false; c.bPose2 = true; c.bPose3 = false; c.bPose4 = false; c.bPose5 = false;) // FUNCTION: SHH 0x10a2dba0 // STUB: SHH360 0x82d6c650
+	SCRIPT_SEQUENCE_EVENT(seq_Nurse_Pose2_Alert, char_script_Nurse, TAnimEventCondition condition(TAnimEventCondition::Enter), c.bPose1 = false; c.bPose2 = true; c.bPose3 = false; c.bPose4 = false; c.bPose5 = false;) // FUNCTION: SHH 0x10a2dba0 // FUNCTION: SHH360 0x82d6c650
 
 
 
@@ -305,7 +305,7 @@ SCRIPT_SEQUENCE_INIT(seq_Nurse_Pose3) // FUNCTION: SHH 0x10a2dcc0 // FUNCTION: S
 
 SCRIPT_SEQUENCE_EVENTS(seq_Nurse_Pose3) // FUNCTION: SHH 0x10a2dcf0 // FUNCTION: SHH360 0x82d6db80
 	SCRIPT_SEQUENCE_EVENT(seq_Nurse_Pose3, char_script_Nurse, TDummyCondition condition, ) // FUNCTION: SHH 0x10a2dd90 // FUNCTION: SHH360 0x82d6c6a0
-	SCRIPT_SEQUENCE_EVENT(seq_Nurse_Pose3, char_script_Nurse, TAnimEventCondition condition(TAnimEventCondition::Enter), c.bPose1 = false; c.bPose2 = false; c.bPose3 = true; c.bPose4 = false; c.bPose5 = false;) // FUNCTION: SHH 0x10a2ddb0 // STUB: SHH360 0x82d6c6a8
+	SCRIPT_SEQUENCE_EVENT(seq_Nurse_Pose3, char_script_Nurse, TAnimEventCondition condition(TAnimEventCondition::Enter), c.bPose1 = false; c.bPose2 = false; c.bPose3 = true; c.bPose4 = false; c.bPose5 = false;) // FUNCTION: SHH 0x10a2ddb0 // FUNCTION: SHH360 0x82d6c6a8
 
 
 
@@ -332,7 +332,7 @@ SCRIPT_SEQUENCE_INIT(seq_Nurse_Pose3_Twitch) // FUNCTION: SHH 0x10a2dea0 // FUNC
 
 SCRIPT_SEQUENCE_EVENTS(seq_Nurse_Pose3_Twitch) // FUNCTION: SHH 0x10a2ded0 // FUNCTION: SHH360 0x82d6dc68
 	SCRIPT_SEQUENCE_EVENT(seq_Nurse_Pose3_Twitch, char_script_Nurse, TDummyCondition condition, ) // FUNCTION: SHH 0x10a2df90 // FUNCTION: SHH360 0x82d6c6d8
-	SCRIPT_SEQUENCE_EVENT(seq_Nurse_Pose3_Twitch, char_script_Nurse, TAnimEventCondition condition(TAnimEventCondition::Enter), c.bPose1 = false; c.bPose2 = false; c.bPose3 = true; c.bPose4 = false; c.bPose5 = false;) // FUNCTION: SHH 0x10a2dfb0 // STUB: SHH360 0x82d6c6e0
+	SCRIPT_SEQUENCE_EVENT(seq_Nurse_Pose3_Twitch, char_script_Nurse, TAnimEventCondition condition(TAnimEventCondition::Enter), c.bPose1 = false; c.bPose2 = false; c.bPose3 = true; c.bPose4 = false; c.bPose5 = false;) // FUNCTION: SHH 0x10a2dfb0 // FUNCTION: SHH360 0x82d6c6e0
 
 
 
@@ -360,7 +360,7 @@ SCRIPT_SEQUENCE_INIT(seq_Nurse_Pose3_Cooldown) // FUNCTION: SHH 0x10a2e0d0 // FU
 
 SCRIPT_SEQUENCE_EVENTS(seq_Nurse_Pose3_Cooldown) // FUNCTION: SHH 0x10a2e100 // FUNCTION: SHH360 0x82d6dd68
 	SCRIPT_SEQUENCE_EVENT(seq_Nurse_Pose3_Cooldown, char_script_Nurse, TDummyCondition condition, ) // FUNCTION: SHH 0x10a2e1c0 // FUNCTION: SHH360 0x82d6c730
-	SCRIPT_SEQUENCE_EVENT(seq_Nurse_Pose3_Cooldown, char_script_Nurse, TAnimEventCondition condition(TAnimEventCondition::Enter), c.bPose1 = false; c.bPose2 = false; c.bPose3 = true; c.bPose4 = false; c.bPose5 = false;) // FUNCTION: SHH 0x10a2e1e0 // STUB: SHH360 0x82d6c738
+	SCRIPT_SEQUENCE_EVENT(seq_Nurse_Pose3_Cooldown, char_script_Nurse, TAnimEventCondition condition(TAnimEventCondition::Enter), c.bPose1 = false; c.bPose2 = false; c.bPose3 = true; c.bPose4 = false; c.bPose5 = false;) // FUNCTION: SHH 0x10a2e1e0 // FUNCTION: SHH360 0x82d6c738
 
 
 
@@ -389,7 +389,7 @@ SCRIPT_SEQUENCE_INIT(seq_Nurse_Pose3_Alert) // FUNCTION: SHH 0x10a2e300 // FUNCT
 
 SCRIPT_SEQUENCE_EVENTS(seq_Nurse_Pose3_Alert) // FUNCTION: SHH 0x10a2e330 // FUNCTION: SHH360 0x82d6de68
 	SCRIPT_SEQUENCE_EVENT(seq_Nurse_Pose3_Alert, char_script_Nurse, TDummyCondition condition, ) // FUNCTION: SHH 0x10a2e3f0 // FUNCTION: SHH360 0x82d6c788
-	SCRIPT_SEQUENCE_EVENT(seq_Nurse_Pose3_Alert, char_script_Nurse, TAnimEventCondition condition(TAnimEventCondition::Enter), c.bPose1 = false; c.bPose2 = false; c.bPose3 = true; c.bPose4 = false; c.bPose5 = false;) // FUNCTION: SHH 0x10a2e410 // STUB: SHH360 0x82d6c790
+	SCRIPT_SEQUENCE_EVENT(seq_Nurse_Pose3_Alert, char_script_Nurse, TAnimEventCondition condition(TAnimEventCondition::Enter), c.bPose1 = false; c.bPose2 = false; c.bPose3 = true; c.bPose4 = false; c.bPose5 = false;) // FUNCTION: SHH 0x10a2e410 // FUNCTION: SHH360 0x82d6c790
 
 
 
@@ -417,7 +417,7 @@ SCRIPT_SEQUENCE_INIT(seq_Nurse_Pose4) // FUNCTION: SHH 0x10a2e530 // FUNCTION: S
 
 SCRIPT_SEQUENCE_EVENTS(seq_Nurse_Pose4) // FUNCTION: SHH 0x10a2e560 // FUNCTION: SHH360 0x82d6df68
 	SCRIPT_SEQUENCE_EVENT(seq_Nurse_Pose4, char_script_Nurse, TDummyCondition condition, ) // FUNCTION: SHH 0x10a2e600 // FUNCTION: SHH360 0x82d6c7e0
-	SCRIPT_SEQUENCE_EVENT(seq_Nurse_Pose4, char_script_Nurse, TAnimEventCondition condition(TAnimEventCondition::Enter), c.bPose1 = false; c.bPose2 = false; c.bPose3 = false; c.bPose4 = true; c.bPose5 = false;) // FUNCTION: SHH 0x10a2e620 // STUB: SHH360 0x82d6c7e8
+	SCRIPT_SEQUENCE_EVENT(seq_Nurse_Pose4, char_script_Nurse, TAnimEventCondition condition(TAnimEventCondition::Enter), c.bPose1 = false; c.bPose2 = false; c.bPose3 = false; c.bPose4 = true; c.bPose5 = false;) // FUNCTION: SHH 0x10a2e620 // FUNCTION: SHH360 0x82d6c7e8
 
 
 
@@ -443,7 +443,7 @@ SCRIPT_SEQUENCE_INIT(seq_Nurse_Pose4_Twitch) // FUNCTION: SHH 0x10a2e710 // FUNC
 
 SCRIPT_SEQUENCE_EVENTS(seq_Nurse_Pose4_Twitch) // FUNCTION: SHH 0x10a2e740 // FUNCTION: SHH360 0x82d6e050
 	SCRIPT_SEQUENCE_EVENT(seq_Nurse_Pose4_Twitch, char_script_Nurse, TDummyCondition condition, ) // FUNCTION: SHH 0x10a2e800 // FUNCTION: SHH360 0x82d6c818
-	SCRIPT_SEQUENCE_EVENT(seq_Nurse_Pose4_Twitch, char_script_Nurse, TAnimEventCondition condition(TAnimEventCondition::Enter), c.bPose1 = false; c.bPose2 = false; c.bPose3 = false; c.bPose4 = true; c.bPose5 = false;) // FUNCTION: SHH 0x10a2e820 // STUB: SHH360 0x82d6c820
+	SCRIPT_SEQUENCE_EVENT(seq_Nurse_Pose4_Twitch, char_script_Nurse, TAnimEventCondition condition(TAnimEventCondition::Enter), c.bPose1 = false; c.bPose2 = false; c.bPose3 = false; c.bPose4 = true; c.bPose5 = false;) // FUNCTION: SHH 0x10a2e820 // FUNCTION: SHH360 0x82d6c820
 
 
 
@@ -471,7 +471,7 @@ SCRIPT_SEQUENCE_INIT(seq_Nurse_Pose4_Cooldown) // FUNCTION: SHH 0x10a2e940 // FU
 
 SCRIPT_SEQUENCE_EVENTS(seq_Nurse_Pose4_Cooldown) // FUNCTION: SHH 0x10a2e970 // FUNCTION: SHH360 0x82d6e150
 	SCRIPT_SEQUENCE_EVENT(seq_Nurse_Pose4_Cooldown, char_script_Nurse, TDummyCondition condition, ) // FUNCTION: SHH 0x10a2ea30 // FUNCTION: SHH360 0x82d6c870
-	SCRIPT_SEQUENCE_EVENT(seq_Nurse_Pose4_Cooldown, char_script_Nurse, TAnimEventCondition condition(TAnimEventCondition::Enter), c.bPose1 = false; c.bPose2 = false; c.bPose3 = false; c.bPose4 = true; c.bPose5 = false;) // FUNCTION: SHH 0x10a2ea50 // STUB: SHH360 0x82d6c878
+	SCRIPT_SEQUENCE_EVENT(seq_Nurse_Pose4_Cooldown, char_script_Nurse, TAnimEventCondition condition(TAnimEventCondition::Enter), c.bPose1 = false; c.bPose2 = false; c.bPose3 = false; c.bPose4 = true; c.bPose5 = false;) // FUNCTION: SHH 0x10a2ea50 // FUNCTION: SHH360 0x82d6c878
 
 
 
@@ -500,7 +500,7 @@ SCRIPT_SEQUENCE_INIT(seq_Nurse_Pose4_Alert) // FUNCTION: SHH 0x10a2eb70 // FUNCT
 
 SCRIPT_SEQUENCE_EVENTS(seq_Nurse_Pose4_Alert) // FUNCTION: SHH 0x10a2eba0 // FUNCTION: SHH360 0x82d6e250
 	SCRIPT_SEQUENCE_EVENT(seq_Nurse_Pose4_Alert, char_script_Nurse, TDummyCondition condition, ) // FUNCTION: SHH 0x10a2ec60 // FUNCTION: SHH360 0x82d6c8c8
-	SCRIPT_SEQUENCE_EVENT(seq_Nurse_Pose4_Alert, char_script_Nurse, TAnimEventCondition condition(TAnimEventCondition::Enter), c.bPose1 = false; c.bPose2 = false; c.bPose3 = false; c.bPose4 = true; c.bPose5 = false;) // FUNCTION: SHH 0x10a2ec80 // STUB: SHH360 0x82d6c8d0
+	SCRIPT_SEQUENCE_EVENT(seq_Nurse_Pose4_Alert, char_script_Nurse, TAnimEventCondition condition(TAnimEventCondition::Enter), c.bPose1 = false; c.bPose2 = false; c.bPose3 = false; c.bPose4 = true; c.bPose5 = false;) // FUNCTION: SHH 0x10a2ec80 // FUNCTION: SHH360 0x82d6c8d0
 
 
 
@@ -528,7 +528,7 @@ SCRIPT_SEQUENCE_INIT(seq_Nurse_Pose5) // FUNCTION: SHH 0x10a2eda0 // FUNCTION: S
 
 SCRIPT_SEQUENCE_EVENTS(seq_Nurse_Pose5) // FUNCTION: SHH 0x10a2edd0 // FUNCTION: SHH360 0x82d6e350
 	SCRIPT_SEQUENCE_EVENT(seq_Nurse_Pose5, char_script_Nurse, TDummyCondition condition, ) // FUNCTION: SHH 0x10a2ee70 // FUNCTION: SHH360 0x82d6c920
-	SCRIPT_SEQUENCE_EVENT(seq_Nurse_Pose5, char_script_Nurse, TAnimEventCondition condition(TAnimEventCondition::Enter), c.bPose1 = false; c.bPose2 = false; c.bPose3 = false; c.bPose4 = false; c.bPose5 = true;) // FUNCTION: SHH 0x10a2ee90 // STUB: SHH360 0x82d6c928
+	SCRIPT_SEQUENCE_EVENT(seq_Nurse_Pose5, char_script_Nurse, TAnimEventCondition condition(TAnimEventCondition::Enter), c.bPose1 = false; c.bPose2 = false; c.bPose3 = false; c.bPose4 = false; c.bPose5 = true;) // FUNCTION: SHH 0x10a2ee90 // FUNCTION: SHH360 0x82d6c928
 
 
 
@@ -554,7 +554,7 @@ SCRIPT_SEQUENCE_INIT(seq_Nurse_Pose5_Twitch) // FUNCTION: SHH 0x10a2ef80 // FUNC
 
 SCRIPT_SEQUENCE_EVENTS(seq_Nurse_Pose5_Twitch) // FUNCTION: SHH 0x10a2efb0 // FUNCTION: SHH360 0x82d6e438
 	SCRIPT_SEQUENCE_EVENT(seq_Nurse_Pose5_Twitch, char_script_Nurse, TDummyCondition condition, ) // FUNCTION: SHH 0x10a2f070 // FUNCTION: SHH360 0x82d6c958
-	SCRIPT_SEQUENCE_EVENT(seq_Nurse_Pose5_Twitch, char_script_Nurse, TAnimEventCondition condition(TAnimEventCondition::Enter), c.bPose1 = false; c.bPose2 = false; c.bPose3 = false; c.bPose4 = false; c.bPose5 = true;) // FUNCTION: SHH 0x10a2f090 // STUB: SHH360 0x82d6c960
+	SCRIPT_SEQUENCE_EVENT(seq_Nurse_Pose5_Twitch, char_script_Nurse, TAnimEventCondition condition(TAnimEventCondition::Enter), c.bPose1 = false; c.bPose2 = false; c.bPose3 = false; c.bPose4 = false; c.bPose5 = true;) // FUNCTION: SHH 0x10a2f090 // FUNCTION: SHH360 0x82d6c960
 
 
 
@@ -582,7 +582,7 @@ SCRIPT_SEQUENCE_INIT(seq_Nurse_Pose5_Cooldown) // FUNCTION: SHH 0x10a2f1b0 // FU
 
 SCRIPT_SEQUENCE_EVENTS(seq_Nurse_Pose5_Cooldown) // FUNCTION: SHH 0x10a2f1e0 // FUNCTION: SHH360 0x82d6e538
 	SCRIPT_SEQUENCE_EVENT(seq_Nurse_Pose5_Cooldown, char_script_Nurse, TDummyCondition condition, ) // FUNCTION: SHH 0x10a2f2a0 // FUNCTION: SHH360 0x82d6c9b0
-	SCRIPT_SEQUENCE_EVENT(seq_Nurse_Pose5_Cooldown, char_script_Nurse, TAnimEventCondition condition(TAnimEventCondition::Enter), c.bPose1 = false; c.bPose2 = false; c.bPose3 = false; c.bPose4 = false; c.bPose5 = true;) // FUNCTION: SHH 0x10a2f2c0 // STUB: SHH360 0x82d6c9b8
+	SCRIPT_SEQUENCE_EVENT(seq_Nurse_Pose5_Cooldown, char_script_Nurse, TAnimEventCondition condition(TAnimEventCondition::Enter), c.bPose1 = false; c.bPose2 = false; c.bPose3 = false; c.bPose4 = false; c.bPose5 = true;) // FUNCTION: SHH 0x10a2f2c0 // FUNCTION: SHH360 0x82d6c9b8
 
 
 
@@ -611,7 +611,7 @@ SCRIPT_SEQUENCE_INIT(seq_Nurse_Pose5_Alert) // FUNCTION: SHH 0x10a2f3e0 // FUNCT
 
 SCRIPT_SEQUENCE_EVENTS(seq_Nurse_Pose5_Alert) // FUNCTION: SHH 0x10a2f410 // FUNCTION: SHH360 0x82d6e638
 	SCRIPT_SEQUENCE_EVENT(seq_Nurse_Pose5_Alert, char_script_Nurse, TDummyCondition condition, ) // FUNCTION: SHH 0x10a2f4d0 // FUNCTION: SHH360 0x82d6ca08
-	SCRIPT_SEQUENCE_EVENT(seq_Nurse_Pose5_Alert, char_script_Nurse, TAnimEventCondition condition(TAnimEventCondition::Enter), c.bPose1 = false; c.bPose2 = false; c.bPose3 = false; c.bPose4 = false; c.bPose5 = true;) // FUNCTION: SHH 0x10a2f4f0 // STUB: SHH360 0x82d6ca10
+	SCRIPT_SEQUENCE_EVENT(seq_Nurse_Pose5_Alert, char_script_Nurse, TAnimEventCondition condition(TAnimEventCondition::Enter), c.bPose1 = false; c.bPose2 = false; c.bPose3 = false; c.bPose4 = false; c.bPose5 = true;) // FUNCTION: SHH 0x10a2f4f0 // FUNCTION: SHH360 0x82d6ca10
 
 
 
@@ -643,7 +643,7 @@ SCRIPT_SEQUENCE_EVENTS(seq_Nurse_WalkF_1) // FUNCTION: SHH 0x10a2f650 // FUNCTIO
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_Nurse_WalkF_1, char_script_Nurse, TAnimEventCondition condition(TAnimEventCondition::Enter), ) // FUNCTION: SHH 0x10a2f730 // FUNCTION: SHH360 0x82d6ca68
-	SCRIPT_SEQUENCE_EVENT(seq_Nurse_WalkF_1, char_script_Nurse, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.bIdleSelected = false; short sTargetSequence = sq_idx_Nurse_WalkF_1; int iStartFrame = 0; int iBlendFrames = 10; c.Nav_SelectWalkSequence(sTargetSequence, iStartFrame, iBlendFrames);) // FUNCTION: SHH 0x10a2f750 // STUB: SHH360 0x82d6ca70
+	SCRIPT_SEQUENCE_EVENT(seq_Nurse_WalkF_1, char_script_Nurse, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.bIdleSelected = false; short sTargetSequence = sq_idx_Nurse_WalkF_1; int iStartFrame = 0; int iBlendFrames = 10; c.Nav_SelectWalkSequence(sTargetSequence, iStartFrame, iBlendFrames);) // FUNCTION: SHH 0x10a2f750 // FUNCTION: SHH360 0x82d6ca70
 
 
 
@@ -908,7 +908,7 @@ SCRIPT_SEQUENCE_INIT(seq_Nurse_TurnR_180) // FUNCTION: SHH 0x10a306d0 // FUNCTIO
 
 SCRIPT_SEQUENCE_EVENTS(seq_Nurse_TurnR_180) // FUNCTION: SHH 0x10a30700 // FUNCTION: SHH360 0x82d6ef98
 	SCRIPT_SEQUENCE_EVENT(seq_Nurse_TurnR_180, char_script_Nurse, TDummyCondition condition, ) // FUNCTION: SHH 0x10a30860 // FUNCTION: SHH360 0x82d6ccd8
-	SCRIPT_SEQUENCE_EVENT(seq_Nurse_TurnR_180, char_script_Nurse, TAnimEventCondition condition(TAnimEventCondition::Enter), c.bDisableAllRotation = true; c.Anim_Translate(true, false, true); c.Anim_Translate(true, false, false); bRotating = false;) // FUNCTION: SHH 0x10a30880 // STUB: SHH360 0x82d6cce0
+	SCRIPT_SEQUENCE_EVENT(seq_Nurse_TurnR_180, char_script_Nurse, TAnimEventCondition condition(TAnimEventCondition::Enter), c.bDisableAllRotation = true; c.Anim_Translate(true, false, true); c.Anim_Translate(true, false, false); bRotating = false;) // FUNCTION: SHH 0x10a30880 // FUNCTION: SHH360 0x82d6cce0
 
 
 
@@ -918,7 +918,7 @@ SCRIPT_SEQUENCE_EVENTS(seq_Nurse_TurnR_180) // FUNCTION: SHH 0x10a30700 // FUNCT
 	SCRIPT_SEQUENCE_EVENT(seq_Nurse_TurnR_180, char_script_Nurse, TAnimEventCondition condition(TAnimEventCondition::Exit),
 		c.bDisableAllRotation = false;
 		c.Anim_Translate(true, false, true);
-		c.Anim_Translate(true, false, false);) // FUNCTION: SHH 0x10a308d0 // STUB: SHH360 0x82d6cd48
+		c.Anim_Translate(true, false, false);) // FUNCTION: SHH 0x10a308d0 // FUNCTION: SHH360 0x82d6cd48
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_Nurse_TurnR_180, char_script_Nurse, TFrameRangeCondition condition(0, 54, -1), ) // FUNCTION: SHH 0x10a30910 // FUNCTION: SHH360 0x82d6cda0
@@ -957,7 +957,7 @@ SCRIPT_SEQUENCE_INIT(seq_Nurse_TurnL_180) // FUNCTION: SHH 0x10a30ae0 // FUNCTIO
 
 SCRIPT_SEQUENCE_EVENTS(seq_Nurse_TurnL_180) // FUNCTION: SHH 0x10a30b10 // FUNCTION: SHH360 0x82d6f1d8
 	SCRIPT_SEQUENCE_EVENT(seq_Nurse_TurnL_180, char_script_Nurse, TDummyCondition condition, ) // FUNCTION: SHH 0x10a30c70 // FUNCTION: SHH360 0x82d6cdc0
-	SCRIPT_SEQUENCE_EVENT(seq_Nurse_TurnL_180, char_script_Nurse, TAnimEventCondition condition(TAnimEventCondition::Enter), c.bDisableAllRotation = true; c.Anim_Translate(true, false, true); c.Anim_Translate(true, false, false); bRotating = false;) // FUNCTION: SHH 0x10a30c90 // STUB: SHH360 0x82d6cdc8
+	SCRIPT_SEQUENCE_EVENT(seq_Nurse_TurnL_180, char_script_Nurse, TAnimEventCondition condition(TAnimEventCondition::Enter), c.bDisableAllRotation = true; c.Anim_Translate(true, false, true); c.Anim_Translate(true, false, false); bRotating = false;) // FUNCTION: SHH 0x10a30c90 // FUNCTION: SHH360 0x82d6cdc8
 
 
 
@@ -967,7 +967,7 @@ SCRIPT_SEQUENCE_EVENTS(seq_Nurse_TurnL_180) // FUNCTION: SHH 0x10a30b10 // FUNCT
 	SCRIPT_SEQUENCE_EVENT(seq_Nurse_TurnL_180, char_script_Nurse, TAnimEventCondition condition(TAnimEventCondition::Exit),
 		c.bDisableAllRotation = false;
 		c.Anim_Translate(true, false, true);
-		c.Anim_Translate(true, false, false);) // FUNCTION: SHH 0x10a30ce0 // STUB: SHH360 0x82d6ce30
+		c.Anim_Translate(true, false, false);) // FUNCTION: SHH 0x10a30ce0 // FUNCTION: SHH360 0x82d6ce30
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_Nurse_TurnL_180, char_script_Nurse, TFrameRangeCondition condition(0, 54, -1), ) // FUNCTION: SHH 0x10a30d20 // FUNCTION: SHH360 0x82d6ce88

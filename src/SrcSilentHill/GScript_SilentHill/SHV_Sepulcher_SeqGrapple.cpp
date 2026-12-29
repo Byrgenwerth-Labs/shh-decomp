@@ -26,10 +26,10 @@ SCRIPT_SEQUENCE_EVENTS(seq_Sepul_Grapple_Attempt) // FUNCTION: SHH 0x10a74280 //
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_Sepul_Grapple_Attempt, char_script_Sepulcher, TFrameRangeCondition condition(0, 43, -1), ) // FUNCTION: SHH 0x10a744b0 // FUNCTION: SHH360 0x82d9ece8
-	SCRIPT_SEQUENCE_EVENT(seq_Sepul_Grapple_Attempt, char_script_Sepulcher, TFrameRangeCondition condition(44, 44, 0), c.Coll_EnableOffensive(c.m_capsule_Dbind_leftHand, true); c.Coll_EnableOffensive(c.m_capsule_Dbind_leftHandIndex1, true); c.Coll_EnableOffensive(c.m_capsule_Dbind_leftForearmRoll1, true); c.Coll_CapsuleScale(c.m_capsule_Dbind_leftHand, 2.0f, 1.0f); c.Coll_CapsuleScale(c.m_capsule_Dbind_leftHandIndex1, 2.0f, 1.0f); c.Coll_CapsuleScale(c.m_capsule_Dbind_leftForearmRoll1, 2.0f, 1.0f);) // FUNCTION: SHH 0x10a744d0 // STUB: SHH360 0x82d9ecf0
+	SCRIPT_SEQUENCE_EVENT(seq_Sepul_Grapple_Attempt, char_script_Sepulcher, TFrameRangeCondition condition(44, 44, 0), c.Coll_EnableOffensive(c.m_capsule_Dbind_leftHand, true); c.Coll_EnableOffensive(c.m_capsule_Dbind_leftHandIndex1, true); c.Coll_EnableOffensive(c.m_capsule_Dbind_leftForearmRoll1, true); c.Coll_CapsuleScale(c.m_capsule_Dbind_leftHand, 2.0f, 1.0f); c.Coll_CapsuleScale(c.m_capsule_Dbind_leftHandIndex1, 2.0f, 1.0f); c.Coll_CapsuleScale(c.m_capsule_Dbind_leftForearmRoll1, 2.0f, 1.0f);) // FUNCTION: SHH 0x10a744d0 // FUNCTION: SHH360 0x82d9ecf0
 
 	SCRIPT_SEQUENCE_EVENT(seq_Sepul_Grapple_Attempt, char_script_Sepulcher, TFrameRangeCondition condition(45, 50, -1), ) // FUNCTION: SHH 0x10a74590 // FUNCTION: SHH360 0x82d9eda8
-	SCRIPT_SEQUENCE_EVENT(seq_Sepul_Grapple_Attempt, char_script_Sepulcher, TFrameRangeCondition condition(51, 51, 0), c.Coll_EnableOffensive(c.m_capsule_Dbind_leftHand, false); c.Coll_EnableOffensive(c.m_capsule_Dbind_leftHandIndex1, false); c.Coll_EnableOffensive(c.m_capsule_Dbind_leftForearmRoll1, false);) // FUNCTION: SHH 0x10a745b0 // STUB: SHH360 0x82d9edb0
+	SCRIPT_SEQUENCE_EVENT(seq_Sepul_Grapple_Attempt, char_script_Sepulcher, TFrameRangeCondition condition(51, 51, 0), c.Coll_EnableOffensive(c.m_capsule_Dbind_leftHand, false); c.Coll_EnableOffensive(c.m_capsule_Dbind_leftHandIndex1, false); c.Coll_EnableOffensive(c.m_capsule_Dbind_leftForearmRoll1, false);) // FUNCTION: SHH 0x10a745b0 // FUNCTION: SHH360 0x82d9edb0
 
 	SCRIPT_SEQUENCE_EVENT(seq_Sepul_Grapple_Attempt, char_script_Sepulcher, TFrameRangeCondition condition(52, -1, -1), ) // FUNCTION: SHH 0x10a74610 // FUNCTION: SHH360 0x82d9ee08
 SCRIPT_SEQUENCE_TICK(seq_Sepul_Grapple_Attempt, char_script_Sepulcher) // FUNCTION: SHH 0x10a74630 // FUNCTION: SHH360 0x82d9ee10
@@ -48,7 +48,7 @@ SCRIPT_SEQUENCE_INIT(seq_GR_Sepul_GrappleLift) // FUNCTION: SHH 0x10a746c0 // FU
 
 SCRIPT_SEQUENCE_EVENTS(seq_GR_Sepul_GrappleLift) // FUNCTION: SHH 0x10a746f0 // FUNCTION: SHH360 0x82d9f200
 	SCRIPT_SEQUENCE_EVENT(seq_GR_Sepul_GrappleLift, char_script_Sepulcher, TDummyCondition condition, ) // FUNCTION: SHH 0x10a74790 // FUNCTION: SHH360 0x82d9ee58
-	SCRIPT_SEQUENCE_EVENT(seq_GR_Sepul_GrappleLift, char_script_Sepulcher, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Grapple_Grab(false, true, true); c.nLastCameraPath = c.AnimCam_RandomPlay(c.GA_SP_GrappleLift_CAM, 0.0f, 0.0f, false, ITP_LINEAR, false);) // FUNCTION: SHH 0x10a747b0 // STUB: SHH360 0x82d9ee60
+	SCRIPT_SEQUENCE_EVENT(seq_GR_Sepul_GrappleLift, char_script_Sepulcher, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Grapple_Grab(false, true, true); c.nLastCameraPath = c.AnimCam_RandomPlay(c.GA_SP_GrappleLift_CAM, 0.0f, 0.0f, false, ITP_LINEAR, false);) // FUNCTION: SHH 0x10a747b0 // FUNCTION: SHH360 0x82d9ee60
 
 
 
@@ -100,7 +100,7 @@ SCRIPT_SEQUENCE_EVENTS(seq_GR_Sepul_GrappleFinisher) // FUNCTION: SHH 0x10a74bd0
 
 
 
-	SCRIPT_SEQUENCE_EVENT(seq_GR_Sepul_GrappleFinisher, char_script_Sepulcher, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.Grapple_Release(); c.BlendFromCommittedState(-1, -1); c.tAttackTimer = 0;) // FUNCTION: SHH 0x10a74eb0 // STUB: SHH360 0x82d9eef8
+	SCRIPT_SEQUENCE_EVENT(seq_GR_Sepul_GrappleFinisher, char_script_Sepulcher, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.Grapple_Release(); c.BlendFromCommittedState(-1, -1); c.tAttackTimer = 0;) // FUNCTION: SHH 0x10a74eb0 // FUNCTION: SHH360 0x82d9eef8
 
 
 
@@ -134,7 +134,7 @@ SCRIPT_SEQUENCE_EVENTS(seq_GR_Sepul_GrappleRelease) // FUNCTION: SHH 0x10a75000 
 
 
 
-	SCRIPT_SEQUENCE_EVENT(seq_GR_Sepul_GrappleRelease, char_script_Sepulcher, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.Grapple_Release(); c.BlendFromCommittedState(-1, -1); c.tAttackTimer = 0;) // FUNCTION: SHH 0x10a75240 // STUB: SHH360 0x82d9ef70
+	SCRIPT_SEQUENCE_EVENT(seq_GR_Sepul_GrappleRelease, char_script_Sepulcher, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.Grapple_Release(); c.BlendFromCommittedState(-1, -1); c.tAttackTimer = 0;) // FUNCTION: SHH 0x10a75240 // FUNCTION: SHH360 0x82d9ef70
 
 
 

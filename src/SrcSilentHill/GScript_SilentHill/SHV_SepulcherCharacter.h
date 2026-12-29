@@ -14,7 +14,7 @@ struct char_script_Sepulcher : public char_script_Nightmare
 {
 	SCRIPT_RTTI_DECLARE(char_script_Sepulcher, char_script_Nightmare) // FUNCTION: SHH 0x10a69e20 // FUNCTION: SHH 0x10a69e50 // FUNCTION: SHH 0x10a69ed0 // FUNCTION: SHH 0x10a69f00 // FUNCTION: SHH360 0x82d96548 // FUNCTION: SHH360 0x82d96580 // FUNCTION: SHH360 0x82d96610 // FUNCTION: SHH360 0x82d963c0
 	typedef char_script_Nightmare parent;
-	char_script_Sepulcher(scripting::TScriptCharacterDef* scriptDef) : parent(scriptDef) {} // FUNCTION: SHH 0x10a69d50 // STUB: SHH360 0x82d96360
+	char_script_Sepulcher(scripting::TScriptCharacterDef* scriptDef) : parent(scriptDef) {} // FUNCTION: SHH 0x10a69d50 // FUNCTION: SHH360 0x82d96360
 	virtual const char* GetScriptName() const { return "Sepulcher"; } // FUNCTION: SHH 0x10a69f20 // FUNCTION: SHH360 0x82d963d0
 	virtual void GetHierarchyNames(TArray<char const *>& names) // FUNCTION: SHH 0x10a69f40 // FUNCTION: SHH360 0x82d97b30
 	{
@@ -65,7 +65,7 @@ struct char_script_Sepulcher : public char_script_Nightmare
 	int GA_SP_GrappleStruggleLoop_CAM;
 	int GA_SP_GrappleFinisher_CAM;
 	int GA_SP_GrappleRelease_CAM;
-	virtual void InitLocals() // FUNCTION: SHH 0x10a69fc0 // STUB: SHH360 0x82d96648
+	virtual void InitLocals() // FUNCTION: SHH 0x10a69fc0 // FUNCTION: SHH360 0x82d96648
 	{
 		parent::InitLocals();
 		tAttackTimer = 0;

@@ -88,7 +88,7 @@ struct char_script_Amnion : public char_script_Nightmare
 	unsigned int fxAmnHFAcid;
 	unsigned int fxAmnMouthDrool;
 	int GA_AMN_BFThrow_CAM;
-	virtual void InitLocals() // FUNCTION: SHH 0x10a8e090 // STUB: SHH360 0x82daf388
+	virtual void InitLocals() // FUNCTION: SHH 0x10a8e090 // FUNCTION: SHH360 0x82daf388
 	{
 		parent::InitLocals();
 		bAmnIsHF = true;

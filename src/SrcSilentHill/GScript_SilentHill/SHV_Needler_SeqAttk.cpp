@@ -24,7 +24,7 @@ SCRIPT_SEQUENCE_INIT(seq_Needler_LegL_Stab) // FUNCTION: SHH 0x109f9900 // FUNCT
 
 SCRIPT_SEQUENCE_EVENTS(seq_Needler_LegL_Stab) // FUNCTION: SHH 0x109f9940 // FUNCTION: SHH360 0x82d4ca18
 	SCRIPT_SEQUENCE_EVENT(seq_Needler_LegL_Stab, char_script_Needler, TDummyCondition condition, ) // FUNCTION: SHH 0x109f9da0 // FUNCTION: SHH360 0x82d48780
-	SCRIPT_SEQUENCE_EVENT(seq_Needler_LegL_Stab, char_script_Needler, TAnimEventCondition condition(TAnimEventCondition::Enter), c.tTicksSpentInSeq = 0;) // FUNCTION: SHH 0x109f9dc0 // STUB: SHH360 0x82d48788
+	SCRIPT_SEQUENCE_EVENT(seq_Needler_LegL_Stab, char_script_Needler, TAnimEventCondition condition(TAnimEventCondition::Enter), c.tTicksSpentInSeq = 0;) // FUNCTION: SHH 0x109f9dc0 // FUNCTION: SHH360 0x82d48788
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_Needler_LegL_Stab, char_script_Needler, TAnimEventCondition condition(TAnimEventCondition::Exit), c.Coll_EnableAllDefensive(true);) // FUNCTION: SHH 0x109f9df0 // FUNCTION: SHH360 0x82d487b8
@@ -41,16 +41,16 @@ SCRIPT_SEQUENCE_EVENTS(seq_Needler_LegL_Stab) // FUNCTION: SHH 0x109f9940 // FUN
 
 	SCRIPT_SEQUENCE_EVENT(seq_Needler_LegL_Stab, char_script_Needler, TFrameRangeCondition condition(26, 33, -1), c.Anim_SetSpeed(1.0f, 0);) // FUNCTION: SHH 0x109f9ed0 // FUNCTION: SHH360 0x82d48820
 
-	SCRIPT_SEQUENCE_EVENT(seq_Needler_LegL_Stab, char_script_Needler, TFrameRangeCondition condition(34, 34, 0), c.Coll_EnableOffensive(c.m_capsule_Dbind_leftFoot, true); c.Coll_EnableOffensive(c.m_capsule_Dbind_leftBlade, true); c.Coll_CapsuleScale(c.m_capsule_Dbind_leftFoot, 0.25f, 0.5f); c.Coll_CapsuleScale(c.m_capsule_Dbind_leftBlade, 0.25f, 0.5f); c.AI_GetBrain().Add_Confidence(10.0f);) // FUNCTION: SHH 0x109f9f00 // STUB: SHH360 0x82d48838
+	SCRIPT_SEQUENCE_EVENT(seq_Needler_LegL_Stab, char_script_Needler, TFrameRangeCondition condition(34, 34, 0), c.Coll_EnableOffensive(c.m_capsule_Dbind_leftFoot, true); c.Coll_EnableOffensive(c.m_capsule_Dbind_leftBlade, true); c.Coll_CapsuleScale(c.m_capsule_Dbind_leftFoot, 0.25f, 0.5f); c.Coll_CapsuleScale(c.m_capsule_Dbind_leftBlade, 0.25f, 0.5f); c.AI_GetBrain().Add_Confidence(10.0f);) // FUNCTION: SHH 0x109f9f00 // FUNCTION: SHH360 0x82d48838
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_Needler_LegL_Stab, char_script_Needler, TFrameRangeCondition condition(35, 39, -1), ) // FUNCTION: SHH 0x109f9fb0 // FUNCTION: SHH360 0x82d48918
-	SCRIPT_SEQUENCE_EVENT(seq_Needler_LegL_Stab, char_script_Needler, TFrameRangeCondition condition(40, 40, 0), c.Coll_EnableOffensive(c.m_capsule_Dbind_leftBlade, false); c.Coll_EnableOffensive(c.m_capsule_Dbind_leftFoot, false); c.Coll_CapsuleScaleReset(c.m_capsule_Dbind_leftBlade); c.Coll_CapsuleScaleReset(c.m_capsule_Dbind_leftFoot); c.FX_CreateDecal("NDL_GroundImpact", TAttachmentInfo(c.GetMyID(), TIDString("bind_leftBlade_end"), 0.0f, -30.0f, 0.0f), TXYZ(0.0f, -1.0f, 0.0f), 300.0f);) // FUNCTION: SHH 0x109f9fd0 // STUB: SHH360 0x82d4a3a8
+	SCRIPT_SEQUENCE_EVENT(seq_Needler_LegL_Stab, char_script_Needler, TFrameRangeCondition condition(40, 40, 0), c.Coll_EnableOffensive(c.m_capsule_Dbind_leftBlade, false); c.Coll_EnableOffensive(c.m_capsule_Dbind_leftFoot, false); c.Coll_CapsuleScaleReset(c.m_capsule_Dbind_leftBlade); c.Coll_CapsuleScaleReset(c.m_capsule_Dbind_leftFoot); c.FX_CreateDecal("NDL_GroundImpact", TAttachmentInfo(c.GetMyID(), TIDString("bind_leftBlade_end"), 0.0f, -30.0f, 0.0f), TXYZ(0.0f, -1.0f, 0.0f), 300.0f);) // FUNCTION: SHH 0x109f9fd0 // FUNCTION: SHH360 0x82d4a3a8
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_Needler_LegL_Stab, char_script_Needler, TFrameRangeCondition condition(41, 52, -1),
 		c.Coll_EnableDefensive(c.m_capsule_Dbind_leftFoot, false);
-		c.Anim_SetSpeed(0.5f, 0);) // FUNCTION: SHH 0x109fa1a0 // STUB: SHH360 0x82d48920
+		c.Anim_SetSpeed(0.5f, 0);) // FUNCTION: SHH 0x109fa1a0 // FUNCTION: SHH360 0x82d48920
 	SCRIPT_SEQUENCE_EVENT(seq_Needler_LegL_Stab, char_script_Needler, TFrameRangeCondition condition(53, 53, 0), c.Anim_SetSpeed(0.1f, 0);) // FUNCTION: SHH 0x109fa1e0 // FUNCTION: SHH360 0x82d48970
 
 	SCRIPT_SEQUENCE_EVENT(seq_Needler_LegL_Stab, char_script_Needler, TFrameRangeCondition condition(54, 55, -1), ) // FUNCTION: SHH 0x109fa210 // FUNCTION: SHH360 0x82d48988
@@ -58,7 +58,7 @@ SCRIPT_SEQUENCE_EVENTS(seq_Needler_LegL_Stab) // FUNCTION: SHH 0x109f9940 // FUN
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_Needler_LegL_Stab, char_script_Needler, TFrameRangeCondition condition(57, -1, -1), ) // FUNCTION: SHH 0x109fa260 // FUNCTION: SHH360 0x82d489a8
-SCRIPT_SEQUENCE_TICK(seq_Needler_LegL_Stab, char_script_Needler) // FUNCTION: SHH 0x109fa280 // STUB: SHH360 0x82d489b0
+SCRIPT_SEQUENCE_TICK(seq_Needler_LegL_Stab, char_script_Needler) // FUNCTION: SHH 0x109fa280 // FUNCTION: SHH360 0x82d489b0
 	c.Melee_OfferPerfectDefense("Dodge_R", 25, 25, 8);
 	if (c.Anim_GetTick(0) < 34)
 	{
@@ -79,7 +79,7 @@ SCRIPT_SEQUENCE_INIT(seq_Needler_LegR_Swipe) // FUNCTION: SHH 0x109fa330 // FUNC
 
 SCRIPT_SEQUENCE_EVENTS(seq_Needler_LegR_Swipe) // FUNCTION: SHH 0x109fa360 // FUNCTION: SHH360 0x82d4a4e8
 	SCRIPT_SEQUENCE_EVENT(seq_Needler_LegR_Swipe, char_script_Needler, TDummyCondition condition, ) // FUNCTION: SHH 0x109fa770 // FUNCTION: SHH360 0x82d48a20
-	SCRIPT_SEQUENCE_EVENT(seq_Needler_LegR_Swipe, char_script_Needler, TAnimEventCondition condition(TAnimEventCondition::Enter), c.tTicksSpentInSeq = 0; c.Anim_SetSpeed(0.8f, 0);) // FUNCTION: SHH 0x109fa790 // STUB: SHH360 0x82d48a28
+	SCRIPT_SEQUENCE_EVENT(seq_Needler_LegR_Swipe, char_script_Needler, TAnimEventCondition condition(TAnimEventCondition::Enter), c.tTicksSpentInSeq = 0; c.Anim_SetSpeed(0.8f, 0);) // FUNCTION: SHH 0x109fa790 // FUNCTION: SHH360 0x82d48a28
 
 
 
@@ -99,11 +99,11 @@ SCRIPT_SEQUENCE_EVENTS(seq_Needler_LegR_Swipe) // FUNCTION: SHH 0x109fa360 // FU
 	SCRIPT_SEQUENCE_EVENT(seq_Needler_LegR_Swipe, char_script_Needler, TFrameRangeCondition condition(20, 20, 0), c.Anim_SetSpeed(1.0f, 0);) // FUNCTION: SHH 0x109fa8e0 // FUNCTION: SHH360 0x82d48ae0
 
 	SCRIPT_SEQUENCE_EVENT(seq_Needler_LegR_Swipe, char_script_Needler, TFrameRangeCondition condition(21, 27, -1), ) // FUNCTION: SHH 0x109fa910 // FUNCTION: SHH360 0x82d48af8
-	SCRIPT_SEQUENCE_EVENT(seq_Needler_LegR_Swipe, char_script_Needler, TFrameRangeCondition condition(28, 28, 0), c.Coll_EnableOffensive(c.m_capsule_Dbind_rightFoot, true); c.Coll_EnableOffensive(c.m_capsule_Dbind_rightBlade, true); c.Coll_CapsuleScale(c.m_capsule_Dbind_rightFoot, 0.25f, 0.5f); c.Coll_CapsuleScale(c.m_capsule_Dbind_rightBlade, 0.25f, 0.5f); c.AI_GetBrain().Add_Confidence(10.0f);) // FUNCTION: SHH 0x109fa930 // STUB: SHH360 0x82d48b00
+	SCRIPT_SEQUENCE_EVENT(seq_Needler_LegR_Swipe, char_script_Needler, TFrameRangeCondition condition(28, 28, 0), c.Coll_EnableOffensive(c.m_capsule_Dbind_rightFoot, true); c.Coll_EnableOffensive(c.m_capsule_Dbind_rightBlade, true); c.Coll_CapsuleScale(c.m_capsule_Dbind_rightFoot, 0.25f, 0.5f); c.Coll_CapsuleScale(c.m_capsule_Dbind_rightBlade, 0.25f, 0.5f); c.AI_GetBrain().Add_Confidence(10.0f);) // FUNCTION: SHH 0x109fa930 // FUNCTION: SHH360 0x82d48b00
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_Needler_LegR_Swipe, char_script_Needler, TFrameRangeCondition condition(29, 38, -1), ) // FUNCTION: SHH 0x109fa9e0 // FUNCTION: SHH360 0x82d48be0
-	SCRIPT_SEQUENCE_EVENT(seq_Needler_LegR_Swipe, char_script_Needler, TFrameRangeCondition condition(39, 39, 0), c.Coll_EnableOffensive(c.m_capsule_Dbind_rightBlade, false); c.Coll_EnableOffensive(c.m_capsule_Dbind_rightFoot, false); c.Coll_CapsuleScaleReset(c.m_capsule_Dbind_rightBlade); c.Coll_CapsuleScaleReset(c.m_capsule_Dbind_rightFoot); c.Coll_EnableDefensive(c.m_capsule_Dbind_rightFoot, false); c.Coll_EnableDefensive(c.m_capsule_Dbind_rightBlade, false);) // FUNCTION: SHH 0x109faa00 // STUB: SHH360 0x82d48be8
+	SCRIPT_SEQUENCE_EVENT(seq_Needler_LegR_Swipe, char_script_Needler, TFrameRangeCondition condition(39, 39, 0), c.Coll_EnableOffensive(c.m_capsule_Dbind_rightBlade, false); c.Coll_EnableOffensive(c.m_capsule_Dbind_rightFoot, false); c.Coll_CapsuleScaleReset(c.m_capsule_Dbind_rightBlade); c.Coll_CapsuleScaleReset(c.m_capsule_Dbind_rightFoot); c.Coll_EnableDefensive(c.m_capsule_Dbind_rightFoot, false); c.Coll_EnableDefensive(c.m_capsule_Dbind_rightBlade, false);) // FUNCTION: SHH 0x109faa00 // FUNCTION: SHH360 0x82d48be8
 
 
 
@@ -112,7 +112,7 @@ SCRIPT_SEQUENCE_EVENTS(seq_Needler_LegR_Swipe) // FUNCTION: SHH 0x109fa360 // FU
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_Needler_LegR_Swipe, char_script_Needler, TFrameRangeCondition condition(40, -1, -1), ) // FUNCTION: SHH 0x109faa90 // FUNCTION: SHH360 0x82d48c68
-SCRIPT_SEQUENCE_TICK(seq_Needler_LegR_Swipe, char_script_Needler) // FUNCTION: SHH 0x109faab0 // STUB: SHH360 0x82d48c70
+SCRIPT_SEQUENCE_TICK(seq_Needler_LegR_Swipe, char_script_Needler) // FUNCTION: SHH 0x109faab0 // FUNCTION: SHH360 0x82d48c70
 	c.Melee_OfferPerfectDefense("Dodge_L", 18, 18, 15); if (c.Anim_GetTick(0) < 29) { c.tTicksSpentInSeq++; }
 
 
@@ -140,10 +140,10 @@ SCRIPT_SEQUENCE_EVENTS(seq_Needler_LegL_AttackL) // FUNCTION: SHH 0x109faba0 // 
 	SCRIPT_SEQUENCE_EVENT(seq_Needler_LegL_AttackL, char_script_Needler, TFrameRangeCondition condition(10, 10, 0), c.Anim_SetSpeed(0.75f, 0);) // FUNCTION: SHH 0x109faea0 // FUNCTION: SHH360 0x82d48d00
 
 	SCRIPT_SEQUENCE_EVENT(seq_Needler_LegL_AttackL, char_script_Needler, TFrameRangeCondition condition(11, 14, -1), ) // FUNCTION: SHH 0x109faed0 // FUNCTION: SHH360 0x82d48d18
-	SCRIPT_SEQUENCE_EVENT(seq_Needler_LegL_AttackL, char_script_Needler, TFrameRangeCondition condition(15, 15, 0), c.Coll_EnableOffensive(c.m_capsule_Dbind_leftFoot, true); c.Coll_EnableOffensive(c.m_capsule_Dbind_leftBlade, true); c.Coll_CapsuleScale(c.m_capsule_Dbind_leftFoot, 1.0f, 1.0f); c.Coll_CapsuleScale(c.m_capsule_Dbind_leftBlade, 1.0f, 1.0f);) // FUNCTION: SHH 0x109faef0 // STUB: SHH360 0x82d48d20
+	SCRIPT_SEQUENCE_EVENT(seq_Needler_LegL_AttackL, char_script_Needler, TFrameRangeCondition condition(15, 15, 0), c.Coll_EnableOffensive(c.m_capsule_Dbind_leftFoot, true); c.Coll_EnableOffensive(c.m_capsule_Dbind_leftBlade, true); c.Coll_CapsuleScale(c.m_capsule_Dbind_leftFoot, 1.0f, 1.0f); c.Coll_CapsuleScale(c.m_capsule_Dbind_leftBlade, 1.0f, 1.0f);) // FUNCTION: SHH 0x109faef0 // FUNCTION: SHH360 0x82d48d20
 
 	SCRIPT_SEQUENCE_EVENT(seq_Needler_LegL_AttackL, char_script_Needler, TFrameRangeCondition condition(16, 18, -1), ) // FUNCTION: SHH 0x109faf70 // FUNCTION: SHH360 0x82d48da0
-	SCRIPT_SEQUENCE_EVENT(seq_Needler_LegL_AttackL, char_script_Needler, TFrameRangeCondition condition(19, 19, 0), c.Coll_EnableOffensive(c.m_capsule_Dbind_leftBlade, false); c.Coll_EnableOffensive(c.m_capsule_Dbind_leftFoot, false); c.Coll_CapsuleScaleReset(c.m_capsule_Dbind_leftBlade); c.Coll_CapsuleScaleReset(c.m_capsule_Dbind_leftFoot);) // FUNCTION: SHH 0x109faf90 // STUB: SHH360 0x82d48da8
+	SCRIPT_SEQUENCE_EVENT(seq_Needler_LegL_AttackL, char_script_Needler, TFrameRangeCondition condition(19, 19, 0), c.Coll_EnableOffensive(c.m_capsule_Dbind_leftBlade, false); c.Coll_EnableOffensive(c.m_capsule_Dbind_leftFoot, false); c.Coll_CapsuleScaleReset(c.m_capsule_Dbind_leftBlade); c.Coll_CapsuleScaleReset(c.m_capsule_Dbind_leftFoot);) // FUNCTION: SHH 0x109faf90 // FUNCTION: SHH360 0x82d48da8
 
 	SCRIPT_SEQUENCE_EVENT(seq_Needler_LegL_AttackL, char_script_Needler, TFrameRangeCondition condition(20, -1, -1), ) // FUNCTION: SHH 0x109fb000 // FUNCTION: SHH360 0x82d48e08
 SCRIPT_SEQUENCE_TICK(seq_Needler_LegL_AttackL, char_script_Needler) // FUNCTION: SHH 0x109fb020 // FUNCTION: SHH360 0x82d48e10
@@ -172,10 +172,10 @@ SCRIPT_SEQUENCE_EVENTS(seq_Needler_LegR_AttackR) // FUNCTION: SHH 0x109fb0f0 // 
 	SCRIPT_SEQUENCE_EVENT(seq_Needler_LegR_AttackR, char_script_Needler, TFrameRangeCondition condition(10, 10, 0), c.Anim_SetSpeed(0.75f, 0);) // FUNCTION: SHH 0x109fb3f0 // FUNCTION: SHH360 0x82d48e78
 
 	SCRIPT_SEQUENCE_EVENT(seq_Needler_LegR_AttackR, char_script_Needler, TFrameRangeCondition condition(11, 14, -1), ) // FUNCTION: SHH 0x109fb420 // FUNCTION: SHH360 0x82d48e90
-	SCRIPT_SEQUENCE_EVENT(seq_Needler_LegR_AttackR, char_script_Needler, TFrameRangeCondition condition(15, 15, 0), c.Coll_EnableOffensive(c.m_capsule_Dbind_rightFoot, true); c.Coll_EnableOffensive(c.m_capsule_Dbind_rightBlade, true); c.Coll_CapsuleScale(c.m_capsule_Dbind_rightFoot, 1.0f, 1.0f); c.Coll_CapsuleScale(c.m_capsule_Dbind_rightBlade, 1.0f, 1.0f);) // FUNCTION: SHH 0x109fb440 // STUB: SHH360 0x82d48e98
+	SCRIPT_SEQUENCE_EVENT(seq_Needler_LegR_AttackR, char_script_Needler, TFrameRangeCondition condition(15, 15, 0), c.Coll_EnableOffensive(c.m_capsule_Dbind_rightFoot, true); c.Coll_EnableOffensive(c.m_capsule_Dbind_rightBlade, true); c.Coll_CapsuleScale(c.m_capsule_Dbind_rightFoot, 1.0f, 1.0f); c.Coll_CapsuleScale(c.m_capsule_Dbind_rightBlade, 1.0f, 1.0f);) // FUNCTION: SHH 0x109fb440 // FUNCTION: SHH360 0x82d48e98
 
 	SCRIPT_SEQUENCE_EVENT(seq_Needler_LegR_AttackR, char_script_Needler, TFrameRangeCondition condition(16, 19, -1), ) // FUNCTION: SHH 0x109fb4c0 // FUNCTION: SHH360 0x82d48f18
-	SCRIPT_SEQUENCE_EVENT(seq_Needler_LegR_AttackR, char_script_Needler, TFrameRangeCondition condition(19, 19, 0), c.Coll_EnableOffensive(c.m_capsule_Dbind_rightBlade, false); c.Coll_EnableOffensive(c.m_capsule_Dbind_rightFoot, false); c.Coll_CapsuleScaleReset(c.m_capsule_Dbind_rightBlade); c.Coll_CapsuleScaleReset(c.m_capsule_Dbind_rightFoot);) // FUNCTION: SHH 0x109fb4e0 // STUB: SHH360 0x82d48f20
+	SCRIPT_SEQUENCE_EVENT(seq_Needler_LegR_AttackR, char_script_Needler, TFrameRangeCondition condition(19, 19, 0), c.Coll_EnableOffensive(c.m_capsule_Dbind_rightBlade, false); c.Coll_EnableOffensive(c.m_capsule_Dbind_rightFoot, false); c.Coll_CapsuleScaleReset(c.m_capsule_Dbind_rightBlade); c.Coll_CapsuleScaleReset(c.m_capsule_Dbind_rightFoot);) // FUNCTION: SHH 0x109fb4e0 // FUNCTION: SHH360 0x82d48f20
 
 	SCRIPT_SEQUENCE_EVENT(seq_Needler_LegR_AttackR, char_script_Needler, TFrameRangeCondition condition(20, -1, -1), ) // FUNCTION: SHH 0x109fb550 // FUNCTION: SHH360 0x82d48f80
 SCRIPT_SEQUENCE_TICK(seq_Needler_LegR_AttackR, char_script_Needler) // FUNCTION: SHH 0x109fb570 // FUNCTION: SHH360 0x82d48f88
@@ -201,7 +201,7 @@ SCRIPT_SEQUENCE_EVENTS(seq_NDL_HeavyLegAtk_Start) // FUNCTION: SHH 0x109fb640 //
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_NDL_HeavyLegAtk_Start, char_script_Needler, TFrameRangeCondition condition(0, 44, -1), ) // FUNCTION: SHH 0x109fb7d0 // FUNCTION: SHH360 0x82d48ff8
-	SCRIPT_SEQUENCE_EVENT(seq_NDL_HeavyLegAtk_Start, char_script_Needler, TFrameRangeCondition condition(45, 45, 0), c.Coll_EnableDefensive(c.m_capsule_Dbind_leftBlade, false); c.Coll_EnableDefensive(c.m_capsule_Dbind_rightBlade, false);) // FUNCTION: SHH 0x109fb7f0 // STUB: SHH360 0x82d49000
+	SCRIPT_SEQUENCE_EVENT(seq_NDL_HeavyLegAtk_Start, char_script_Needler, TFrameRangeCondition condition(45, 45, 0), c.Coll_EnableDefensive(c.m_capsule_Dbind_leftBlade, false); c.Coll_EnableDefensive(c.m_capsule_Dbind_rightBlade, false);) // FUNCTION: SHH 0x109fb7f0 // FUNCTION: SHH360 0x82d49000
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_NDL_HeavyLegAtk_Start, char_script_Needler, TFrameRangeCondition condition(46, -1, -1), ) // FUNCTION: SHH 0x109fb830 // FUNCTION: SHH360 0x82d49048
@@ -245,13 +245,13 @@ SCRIPT_SEQUENCE_INIT(seq_NDL_HeavyLegAtk) // FUNCTION: SHH 0x109fbab0 // FUNCTIO
 
 SCRIPT_SEQUENCE_EVENTS(seq_NDL_HeavyLegAtk) // FUNCTION: SHH 0x109fbae0 // FUNCTION: SHH360 0x82d4ce28
 	SCRIPT_SEQUENCE_EVENT(seq_NDL_HeavyLegAtk, char_script_Needler, TDummyCondition condition, ) // FUNCTION: SHH 0x109fbf90 // FUNCTION: SHH360 0x82d490d0
-	SCRIPT_SEQUENCE_EVENT(seq_NDL_HeavyLegAtk, char_script_Needler, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Anim_SetSpeed(0.35f, 0); c.Coll_EnableDefensive(c.m_capsule_Dbind_leftBlade, false); c.Coll_EnableDefensive(c.m_capsule_Dbind_rightBlade, false); c.tTicksSpentInSeq = 0;) // FUNCTION: SHH 0x109fbfb0 // STUB: SHH360 0x82d490d8
+	SCRIPT_SEQUENCE_EVENT(seq_NDL_HeavyLegAtk, char_script_Needler, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Anim_SetSpeed(0.35f, 0); c.Coll_EnableDefensive(c.m_capsule_Dbind_leftBlade, false); c.Coll_EnableDefensive(c.m_capsule_Dbind_rightBlade, false); c.tTicksSpentInSeq = 0;) // FUNCTION: SHH 0x109fbfb0 // FUNCTION: SHH360 0x82d490d8
 
 
 
 
 
-	SCRIPT_SEQUENCE_EVENT(seq_NDL_HeavyLegAtk, char_script_Needler, TAnimEventCondition condition(TAnimEventCondition::Exit), c.Coll_EnableDefensive(c.m_capsule_Dbind_leftBlade, true); c.Coll_EnableDefensive(c.m_capsule_Dbind_rightBlade, true); c.AddBoundToWorld(c.m_leftBladeBoundHandle); c.AddBoundToWorld(c.m_rightBladeBoundHandle);) // FUNCTION: SHH 0x109fc020 // STUB: SHH360 0x82d49148
+	SCRIPT_SEQUENCE_EVENT(seq_NDL_HeavyLegAtk, char_script_Needler, TAnimEventCondition condition(TAnimEventCondition::Exit), c.Coll_EnableDefensive(c.m_capsule_Dbind_leftBlade, true); c.Coll_EnableDefensive(c.m_capsule_Dbind_rightBlade, true); c.AddBoundToWorld(c.m_leftBladeBoundHandle); c.AddBoundToWorld(c.m_rightBladeBoundHandle);) // FUNCTION: SHH 0x109fc020 // FUNCTION: SHH360 0x82d49148
 
 
 
@@ -264,24 +264,24 @@ SCRIPT_SEQUENCE_EVENTS(seq_NDL_HeavyLegAtk) // FUNCTION: SHH 0x109fbae0 // FUNCT
 	SCRIPT_SEQUENCE_EVENT(seq_NDL_HeavyLegAtk, char_script_Needler, TFrameRangeCondition condition(7, 7, 0), c.Anim_SetSpeed(1.0f, 0);) // FUNCTION: SHH 0x109fc0e0 // FUNCTION: SHH360 0x82d491c0
 
 	SCRIPT_SEQUENCE_EVENT(seq_NDL_HeavyLegAtk, char_script_Needler, TFrameRangeCondition condition(8, 16, -1), ) // FUNCTION: SHH 0x109fc110 // FUNCTION: SHH360 0x82d491d8
-	SCRIPT_SEQUENCE_EVENT(seq_NDL_HeavyLegAtk, char_script_Needler, TFrameRangeCondition condition(17, 17, 0), c.RemoveBoundFromWorld(c.m_leftBladeBoundHandle); c.RemoveBoundFromWorld(c.m_rightBladeBoundHandle); c.Coll_EnableDefensive(c.m_capsule_Dbind_rightBlade, true); c.Coll_EnableOffensive(c.m_capsule_Dbind_rightFoot, true); c.Coll_EnableOffensive(c.m_capsule_Dbind_rightBlade, true); c.Coll_CapsuleScale(c.m_capsule_Dbind_rightFoot, 0.25f, 0.5f); c.Coll_CapsuleScale(c.m_capsule_Dbind_rightBlade, 0.25f, 0.5f);) // FUNCTION: SHH 0x109fc130 // STUB: SHH360 0x82d491e0
+	SCRIPT_SEQUENCE_EVENT(seq_NDL_HeavyLegAtk, char_script_Needler, TFrameRangeCondition condition(17, 17, 0), c.RemoveBoundFromWorld(c.m_leftBladeBoundHandle); c.RemoveBoundFromWorld(c.m_rightBladeBoundHandle); c.Coll_EnableDefensive(c.m_capsule_Dbind_rightBlade, true); c.Coll_EnableOffensive(c.m_capsule_Dbind_rightFoot, true); c.Coll_EnableOffensive(c.m_capsule_Dbind_rightBlade, true); c.Coll_CapsuleScale(c.m_capsule_Dbind_rightFoot, 0.25f, 0.5f); c.Coll_CapsuleScale(c.m_capsule_Dbind_rightBlade, 0.25f, 0.5f);) // FUNCTION: SHH 0x109fc130 // FUNCTION: SHH360 0x82d491e0
 
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_NDL_HeavyLegAtk, char_script_Needler, TFrameRangeCondition condition(18, 19, -1), ) // FUNCTION: SHH 0x109fc200 // FUNCTION: SHH360 0x82d49298
 	SCRIPT_SEQUENCE_EVENT(seq_NDL_HeavyLegAtk, char_script_Needler, TFrameRangeCondition condition(20, 20, 0), c.FX_CreateDecal("NDL_GroundImpact", TAttachmentInfo(c.GetMyID(), TIDString("bind_rightBlade_end"), 0.0f, 30.0f, 0.0f), TXYZ(0.0f, -1.0f, 0.0f), 300.0f);) // FUNCTION: SHH 0x109fc220 // FUNCTION: SHH360 0x82d4b078
 
-	SCRIPT_SEQUENCE_EVENT(seq_NDL_HeavyLegAtk, char_script_Needler, TFrameRangeCondition condition(21, 21, 0), c.Coll_EnableOffensive(c.m_capsule_Dbind_rightBlade, false); c.Coll_EnableOffensive(c.m_capsule_Dbind_rightFoot, false); c.Coll_CapsuleScaleReset(c.m_capsule_Dbind_rightBlade); c.Coll_CapsuleScaleReset(c.m_capsule_Dbind_rightFoot); c.Coll_EnableDefensive(c.m_capsule_Dbind_leftBlade, true); c.Coll_EnableOffensive(c.m_capsule_Dbind_leftFoot, true); c.Coll_EnableOffensive(c.m_capsule_Dbind_leftBlade, true); c.Coll_CapsuleScale(c.m_capsule_Dbind_leftFoot, 0.25f, 0.5f); c.Coll_CapsuleScale(c.m_capsule_Dbind_leftBlade, 0.25f, 0.5f);) // FUNCTION: SHH 0x109fc390 // STUB: SHH360 0x82d492a0
+	SCRIPT_SEQUENCE_EVENT(seq_NDL_HeavyLegAtk, char_script_Needler, TFrameRangeCondition condition(21, 21, 0), c.Coll_EnableOffensive(c.m_capsule_Dbind_rightBlade, false); c.Coll_EnableOffensive(c.m_capsule_Dbind_rightFoot, false); c.Coll_CapsuleScaleReset(c.m_capsule_Dbind_rightBlade); c.Coll_CapsuleScaleReset(c.m_capsule_Dbind_rightFoot); c.Coll_EnableDefensive(c.m_capsule_Dbind_leftBlade, true); c.Coll_EnableOffensive(c.m_capsule_Dbind_leftFoot, true); c.Coll_EnableOffensive(c.m_capsule_Dbind_leftBlade, true); c.Coll_CapsuleScale(c.m_capsule_Dbind_leftFoot, 0.25f, 0.5f); c.Coll_CapsuleScale(c.m_capsule_Dbind_leftBlade, 0.25f, 0.5f);) // FUNCTION: SHH 0x109fc390 // FUNCTION: SHH360 0x82d492a0
 
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_NDL_HeavyLegAtk, char_script_Needler, TFrameRangeCondition condition(22, 23, -1), ) // FUNCTION: SHH 0x109fc480 // FUNCTION: SHH360 0x82d49378
 	SCRIPT_SEQUENCE_EVENT(seq_NDL_HeavyLegAtk, char_script_Needler, TFrameRangeCondition condition(24, 24, 0), c.FX_CreateDecal("NDL_GroundImpact", TAttachmentInfo(c.GetMyID(), TIDString("bind_leftBlade_end"), 0.0f, -30.0f, 0.0f), TXYZ(0.0f, -1.0f, 0.0f), 300.0f);) // FUNCTION: SHH 0x109fc4a0 // FUNCTION: SHH360 0x82d4b158
 
-	SCRIPT_SEQUENCE_EVENT(seq_NDL_HeavyLegAtk, char_script_Needler, TFrameRangeCondition condition(25, 25, 0), c.Coll_EnableOffensive(c.m_capsule_Dbind_leftBlade, false); c.Coll_EnableOffensive(c.m_capsule_Dbind_leftFoot, false); c.Coll_CapsuleScaleReset(c.m_capsule_Dbind_leftBlade); c.Coll_CapsuleScaleReset(c.m_capsule_Dbind_leftFoot);) // FUNCTION: SHH 0x109fc610 // STUB: SHH360 0x82d49380
+	SCRIPT_SEQUENCE_EVENT(seq_NDL_HeavyLegAtk, char_script_Needler, TFrameRangeCondition condition(25, 25, 0), c.Coll_EnableOffensive(c.m_capsule_Dbind_leftBlade, false); c.Coll_EnableOffensive(c.m_capsule_Dbind_leftFoot, false); c.Coll_CapsuleScaleReset(c.m_capsule_Dbind_leftBlade); c.Coll_CapsuleScaleReset(c.m_capsule_Dbind_leftFoot);) // FUNCTION: SHH 0x109fc610 // FUNCTION: SHH360 0x82d49380
 
 	SCRIPT_SEQUENCE_EVENT(seq_NDL_HeavyLegAtk, char_script_Needler, TFrameRangeCondition condition(26, 114, -1), ) // FUNCTION: SHH 0x109fc680 // FUNCTION: SHH360 0x82d493e0
-	SCRIPT_SEQUENCE_EVENT(seq_NDL_HeavyLegAtk, char_script_Needler, TFrameRangeCondition condition(115, 115, 0), c.AddBoundToWorld(c.m_leftBladeBoundHandle); c.AddBoundToWorld(c.m_rightBladeBoundHandle);) // FUNCTION: SHH 0x109fc6a0 // STUB: SHH360 0x82d493e8
+	SCRIPT_SEQUENCE_EVENT(seq_NDL_HeavyLegAtk, char_script_Needler, TFrameRangeCondition condition(115, 115, 0), c.AddBoundToWorld(c.m_leftBladeBoundHandle); c.AddBoundToWorld(c.m_rightBladeBoundHandle);) // FUNCTION: SHH 0x109fc6a0 // FUNCTION: SHH360 0x82d493e8
 
 	SCRIPT_SEQUENCE_EVENT(seq_NDL_HeavyLegAtk, char_script_Needler, TFrameRangeCondition condition(116, -1, -1), ) // FUNCTION: SHH 0x109fc6e0 // FUNCTION: SHH360 0x82d49428
 SCRIPT_SEQUENCE_TICK(seq_NDL_HeavyLegAtk, char_script_Needler) // FUNCTION: SHH 0x109fc700 // FUNCTION: SHH360 0x82d49430
@@ -395,17 +395,17 @@ SCRIPT_SEQUENCE_EVENTS(seq_NDL_BackLeg_Stab) // FUNCTION: SHH 0x109fce40 // FUNC
 	SCRIPT_SEQUENCE_EVENT(seq_NDL_BackLeg_Stab, char_script_Needler, TDummyCondition condition, ) // FUNCTION: SHH 0x109fd060 // FUNCTION: SHH360 0x82d496a0
 
 	SCRIPT_SEQUENCE_EVENT(seq_NDL_BackLeg_Stab, char_script_Needler, TAnimEventCondition condition(TAnimEventCondition::Enter), ) // FUNCTION: SHH 0x109fd080 // FUNCTION: SHH360 0x82d496a8
-	SCRIPT_SEQUENCE_EVENT(seq_NDL_BackLeg_Stab, char_script_Needler, TAnimEventCondition condition(TAnimEventCondition::Exit), c.Coll_EnableOffensive(c.m_capsule_Dbind_rightHand, false);) // FUNCTION: SHH 0x109fd0a0 // STUB: SHH360 0x82d496b0
+	SCRIPT_SEQUENCE_EVENT(seq_NDL_BackLeg_Stab, char_script_Needler, TAnimEventCondition condition(TAnimEventCondition::Exit), c.Coll_EnableOffensive(c.m_capsule_Dbind_rightHand, false);) // FUNCTION: SHH 0x109fd0a0 // FUNCTION: SHH360 0x82d496b0
 
 	SCRIPT_SEQUENCE_EVENT(seq_NDL_BackLeg_Stab, char_script_Needler, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.BlendFromCommittedState(-1, -1);) // FUNCTION: SHH 0x109fd0d0 // FUNCTION: SHH360 0x82d496c0
 
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_NDL_BackLeg_Stab, char_script_Needler, TFrameRangeCondition condition(0, 37, -1), ) // FUNCTION: SHH 0x109fd100 // FUNCTION: SHH360 0x82d496d0
-	SCRIPT_SEQUENCE_EVENT(seq_NDL_BackLeg_Stab, char_script_Needler, TFrameRangeCondition condition(38, 38, 0), c.Coll_EnableOffensive(c.m_capsule_Dbind_rightHand, true);) // FUNCTION: SHH 0x109fd120 // STUB: SHH360 0x82d496d8
+	SCRIPT_SEQUENCE_EVENT(seq_NDL_BackLeg_Stab, char_script_Needler, TFrameRangeCondition condition(38, 38, 0), c.Coll_EnableOffensive(c.m_capsule_Dbind_rightHand, true);) // FUNCTION: SHH 0x109fd120 // FUNCTION: SHH360 0x82d496d8
 
 	SCRIPT_SEQUENCE_EVENT(seq_NDL_BackLeg_Stab, char_script_Needler, TFrameRangeCondition condition(39, 45, -1), ) // FUNCTION: SHH 0x109fd150 // FUNCTION: SHH360 0x82d496e8
-	SCRIPT_SEQUENCE_EVENT(seq_NDL_BackLeg_Stab, char_script_Needler, TFrameRangeCondition condition(46, 46, 0), c.Coll_EnableOffensive(c.m_capsule_Dbind_rightHand, false);) // FUNCTION: SHH 0x109fd170 // STUB: SHH360 0x82d496f0
+	SCRIPT_SEQUENCE_EVENT(seq_NDL_BackLeg_Stab, char_script_Needler, TFrameRangeCondition condition(46, 46, 0), c.Coll_EnableOffensive(c.m_capsule_Dbind_rightHand, false);) // FUNCTION: SHH 0x109fd170 // FUNCTION: SHH360 0x82d496f0
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_NDL_BackLeg_Stab, char_script_Needler, TFrameRangeCondition condition(47, -1, -1), ) // FUNCTION: SHH 0x109fd1a0 // FUNCTION: SHH360 0x82d49700
@@ -455,7 +455,7 @@ SCRIPT_SEQUENCE_EVENTS(seq_NDL_LeapF_Attack) // FUNCTION: SHH 0x109fd460 // FUNC
 	SCRIPT_SEQUENCE_EVENT(seq_NDL_LeapF_Attack, char_script_Needler, TDummyCondition condition, ) // FUNCTION: SHH 0x109fd6e0 // FUNCTION: SHH360 0x82d49788
 
 	SCRIPT_SEQUENCE_EVENT(seq_NDL_LeapF_Attack, char_script_Needler, TAnimEventCondition condition(TAnimEventCondition::Enter), ) // FUNCTION: SHH 0x109fd700 // FUNCTION: SHH360 0x82d49790
-	SCRIPT_SEQUENCE_EVENT(seq_NDL_LeapF_Attack, char_script_Needler, TAnimEventCondition condition(TAnimEventCondition::Exit), c.Coll_EnableDefensive(c.m_capsule_Dbind_leftBlade, false); c.Coll_EnableDefensive(c.m_capsule_Dbind_rightBlade, false);) // FUNCTION: SHH 0x109fd720 // STUB: SHH360 0x82d49798
+	SCRIPT_SEQUENCE_EVENT(seq_NDL_LeapF_Attack, char_script_Needler, TAnimEventCondition condition(TAnimEventCondition::Exit), c.Coll_EnableDefensive(c.m_capsule_Dbind_leftBlade, false); c.Coll_EnableDefensive(c.m_capsule_Dbind_rightBlade, false);) // FUNCTION: SHH 0x109fd720 // FUNCTION: SHH360 0x82d49798
 
 
 
@@ -465,13 +465,13 @@ SCRIPT_SEQUENCE_EVENTS(seq_NDL_LeapF_Attack) // FUNCTION: SHH 0x109fd460 // FUNC
 
 	SCRIPT_SEQUENCE_EVENT(seq_NDL_LeapF_Attack, char_script_Needler, TFrameRangeCondition condition(0, 3, -1), c.Phys_Nudge(0.0f, 0.0f, 1.5f);) // FUNCTION: SHH 0x109fd790 // FUNCTION: SHH360 0x82d497f0
 
-	SCRIPT_SEQUENCE_EVENT(seq_NDL_LeapF_Attack, char_script_Needler, TFrameRangeCondition condition(4, 4, 0), c.Coll_EnableDefensive(c.m_capsule_Dbind_leftBlade, true); c.Coll_EnableDefensive(c.m_capsule_Dbind_rightBlade, true); c.Phys_Nudge(0.0f, 0.0f, 1.5f);) // FUNCTION: SHH 0x109fd7d0 // STUB: SHH360 0x82d49810
+	SCRIPT_SEQUENCE_EVENT(seq_NDL_LeapF_Attack, char_script_Needler, TFrameRangeCondition condition(4, 4, 0), c.Coll_EnableDefensive(c.m_capsule_Dbind_leftBlade, true); c.Coll_EnableDefensive(c.m_capsule_Dbind_rightBlade, true); c.Phys_Nudge(0.0f, 0.0f, 1.5f);) // FUNCTION: SHH 0x109fd7d0 // FUNCTION: SHH360 0x82d49810
 
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_NDL_LeapF_Attack, char_script_Needler, TFrameRangeCondition condition(5, 10, -1), c.Phys_Nudge(0.0f, 0.0f, 1.5f);) // FUNCTION: SHH 0x109fd830 // FUNCTION: SHH360 0x82d49878
 
-	SCRIPT_SEQUENCE_EVENT(seq_NDL_LeapF_Attack, char_script_Needler, TFrameRangeCondition condition(11, 11, 0), c.Coll_EnableDefensive(c.m_capsule_Dbind_leftBlade, false); c.Coll_EnableDefensive(c.m_capsule_Dbind_rightBlade, false); c.Phys_Nudge(0.0f, 0.0f, 1.5f);) // FUNCTION: SHH 0x109fd870 // STUB: SHH360 0x82d49898
+	SCRIPT_SEQUENCE_EVENT(seq_NDL_LeapF_Attack, char_script_Needler, TFrameRangeCondition condition(11, 11, 0), c.Coll_EnableDefensive(c.m_capsule_Dbind_leftBlade, false); c.Coll_EnableDefensive(c.m_capsule_Dbind_rightBlade, false); c.Phys_Nudge(0.0f, 0.0f, 1.5f);) // FUNCTION: SHH 0x109fd870 // FUNCTION: SHH360 0x82d49898
 
 
 
@@ -523,7 +523,7 @@ SCRIPT_SEQUENCE_EVENTS(seq_NDL_Kill_LeapF) // FUNCTION: SHH 0x109fdbd0 // FUNCTI
 	SCRIPT_SEQUENCE_EVENT(seq_NDL_Kill_LeapF, char_script_Needler, TDummyCondition condition, ) // FUNCTION: SHH 0x109fde50 // FUNCTION: SHH360 0x82d499a8
 
 	SCRIPT_SEQUENCE_EVENT(seq_NDL_Kill_LeapF, char_script_Needler, TAnimEventCondition condition(TAnimEventCondition::Enter), ) // FUNCTION: SHH 0x109fde70 // FUNCTION: SHH360 0x82d499b0
-	SCRIPT_SEQUENCE_EVENT(seq_NDL_Kill_LeapF, char_script_Needler, TAnimEventCondition condition(TAnimEventCondition::Exit), c.Coll_EnableDefensive(c.m_capsule_Dbind_leftBlade, false); c.Coll_EnableDefensive(c.m_capsule_Dbind_rightBlade, false);) // FUNCTION: SHH 0x109fde90 // STUB: SHH360 0x82d499b8
+	SCRIPT_SEQUENCE_EVENT(seq_NDL_Kill_LeapF, char_script_Needler, TAnimEventCondition condition(TAnimEventCondition::Exit), c.Coll_EnableDefensive(c.m_capsule_Dbind_leftBlade, false); c.Coll_EnableDefensive(c.m_capsule_Dbind_rightBlade, false);) // FUNCTION: SHH 0x109fde90 // FUNCTION: SHH360 0x82d499b8
 
 
 
@@ -532,13 +532,13 @@ SCRIPT_SEQUENCE_EVENTS(seq_NDL_Kill_LeapF) // FUNCTION: SHH 0x109fdbd0 // FUNCTI
 
 	SCRIPT_SEQUENCE_EVENT(seq_NDL_Kill_LeapF, char_script_Needler, TFrameRangeCondition condition(0, 3, -1), c.Phys_Nudge(0.0f, 0.0f, 1.5f);) // FUNCTION: SHH 0x109fdf00 // FUNCTION: SHH360 0x82d49a20
 
-	SCRIPT_SEQUENCE_EVENT(seq_NDL_Kill_LeapF, char_script_Needler, TFrameRangeCondition condition(4, 4, 0), c.Coll_EnableDefensive(c.m_capsule_Dbind_leftBlade, true); c.Coll_EnableDefensive(c.m_capsule_Dbind_rightBlade, true); c.Phys_Nudge(0.0f, 0.0f, 1.5f);) // FUNCTION: SHH 0x109fdf40 // STUB: SHH360 0x82d49a40
+	SCRIPT_SEQUENCE_EVENT(seq_NDL_Kill_LeapF, char_script_Needler, TFrameRangeCondition condition(4, 4, 0), c.Coll_EnableDefensive(c.m_capsule_Dbind_leftBlade, true); c.Coll_EnableDefensive(c.m_capsule_Dbind_rightBlade, true); c.Phys_Nudge(0.0f, 0.0f, 1.5f);) // FUNCTION: SHH 0x109fdf40 // FUNCTION: SHH360 0x82d49a40
 
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_NDL_Kill_LeapF, char_script_Needler, TFrameRangeCondition condition(5, 10, -1), c.Phys_Nudge(0.0f, 0.0f, 1.5f);) // FUNCTION: SHH 0x109fdfa0 // FUNCTION: SHH360 0x82d49aa8
 
-	SCRIPT_SEQUENCE_EVENT(seq_NDL_Kill_LeapF, char_script_Needler, TFrameRangeCondition condition(11, 11, 0), c.Coll_EnableDefensive(c.m_capsule_Dbind_leftBlade, false); c.Coll_EnableDefensive(c.m_capsule_Dbind_rightBlade, false); c.Phys_Nudge(0.0f, 0.0f, 1.5f);) // FUNCTION: SHH 0x109fdfe0 // STUB: SHH360 0x82d49ac8
+	SCRIPT_SEQUENCE_EVENT(seq_NDL_Kill_LeapF, char_script_Needler, TFrameRangeCondition condition(11, 11, 0), c.Coll_EnableDefensive(c.m_capsule_Dbind_leftBlade, false); c.Coll_EnableDefensive(c.m_capsule_Dbind_rightBlade, false); c.Phys_Nudge(0.0f, 0.0f, 1.5f);) // FUNCTION: SHH 0x109fdfe0 // FUNCTION: SHH360 0x82d49ac8
 
 
 
@@ -574,18 +574,18 @@ SCRIPT_SEQUENCE_EVENTS(seq_Needler_Ceil_Drop) // FUNCTION: SHH 0x109fe180 // FUN
 	SCRIPT_SEQUENCE_EVENT(seq_Needler_Ceil_Drop, char_script_Needler, TDummyCondition condition, ) // FUNCTION: SHH 0x109fe2e0 // FUNCTION: SHH360 0x82d49ba0
 	SCRIPT_SEQUENCE_EVENT(seq_Needler_Ceil_Drop, char_script_Needler, TAnimEventCondition condition(TAnimEventCondition::Exit),
 
-		c.bAllowCeilingBoundToggle = false;) // FUNCTION: SHH 0x109fe300 // STUB: SHH360 0x82d49ba8
+		c.bAllowCeilingBoundToggle = false;) // FUNCTION: SHH 0x109fe300 // FUNCTION: SHH360 0x82d49ba8
 	SCRIPT_SEQUENCE_EVENT(seq_Needler_Ceil_Drop, char_script_Needler, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.BlendFromCommittedState(-1, -1);) // FUNCTION: SHH 0x109fe320 // FUNCTION: SHH360 0x82d49bb8
 
 
-	SCRIPT_SEQUENCE_EVENT(seq_Needler_Ceil_Drop, char_script_Needler, TFrameRangeCondition condition(0, 22, -1), if (c.bCylinderIsInverted && c.giCommand_On(SCRIPT_COMMAND_ACTION, 0) <= 0) { c.Blend(sq_idx_Needler_Ceil_Idle, 0, 10, false); }) // FUNCTION: SHH 0x109fe350 // STUB: SHH360 0x82d49bc8
+	SCRIPT_SEQUENCE_EVENT(seq_Needler_Ceil_Drop, char_script_Needler, TFrameRangeCondition condition(0, 22, -1), if (c.bCylinderIsInverted && c.giCommand_On(SCRIPT_COMMAND_ACTION, 0) <= 0) { c.Blend(sq_idx_Needler_Ceil_Idle, 0, 10, false); }) // FUNCTION: SHH 0x109fe350 // FUNCTION: SHH360 0x82d49bc8
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_Needler_Ceil_Drop, char_script_Needler, TFrameRangeCondition condition(23, 23, 0),
 		c.EnableNormalGravity(true);
-		c.bInvertedGravityDebug = false;) // FUNCTION: SHH 0x109fe3a0 // STUB: SHH360 0x82d49c30
+		c.bInvertedGravityDebug = false;) // FUNCTION: SHH 0x109fe3a0 // FUNCTION: SHH360 0x82d49c30
 	SCRIPT_SEQUENCE_EVENT(seq_Needler_Ceil_Drop, char_script_Needler, TFrameRangeCondition condition(24, -1, -1), ) // FUNCTION: SHH 0x109fe3d0 // FUNCTION: SHH360 0x82d49c70
-SCRIPT_SEQUENCE_TICK(seq_Needler_Ceil_Drop, char_script_Needler) // FUNCTION: SHH 0x109fe3f0 // STUB: SHH360 0x82d49c78
+SCRIPT_SEQUENCE_TICK(seq_Needler_Ceil_Drop, char_script_Needler) // FUNCTION: SHH 0x109fe3f0 // FUNCTION: SHH360 0x82d49c78
 	if (c.bCylinderIsInverted) { c.bAllowCeilingBoundToggle = true; } else { c.bAllowCeilingBoundToggle = false; c.BlendFromCommittedState(-1, -1); }
 
 
@@ -621,23 +621,23 @@ SCRIPT_SEQUENCE_EVENTS(seq_Needler_Ceil_Attk) // FUNCTION: SHH 0x109fe4f0 // FUN
 	SCRIPT_SEQUENCE_EVENT(seq_Needler_Ceil_Attk, char_script_Needler, TAnimEventCondition condition(TAnimEventCondition::Exit), c.SetStickToGround(true);) // FUNCTION: SHH 0x109fe850 // FUNCTION: SHH360 0x82d49d50
 
 
-	SCRIPT_SEQUENCE_EVENT(seq_Needler_Ceil_Attk, char_script_Needler, TFrameRangeCondition condition(0, 13, -1), if (c.Player_Controlled() && c.giCommand_On(SCRIPT_COMMAND_ACTION, 0) <= 0 && c.bCylinderIsInverted) { c.Blend(sq_idx_Needler_Ceil_Idle, 0, 10, false); }) // FUNCTION: SHH 0x109fe870 // STUB: SHH360 0x82d49d60
+	SCRIPT_SEQUENCE_EVENT(seq_Needler_Ceil_Attk, char_script_Needler, TFrameRangeCondition condition(0, 13, -1), if (c.Player_Controlled() && c.giCommand_On(SCRIPT_COMMAND_ACTION, 0) <= 0 && c.bCylinderIsInverted) { c.Blend(sq_idx_Needler_Ceil_Idle, 0, 10, false); }) // FUNCTION: SHH 0x109fe870 // FUNCTION: SHH360 0x82d49d60
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_Needler_Ceil_Attk, char_script_Needler, TFrameRangeCondition condition(14, 14, 0),
 		c.EnableNormalGravity(true);
 		c.SetStickToGround(false);
-		c.bInvertedGravityDebug = false;) // FUNCTION: SHH 0x109fe8d0 // STUB: SHH360 0x82d49de0
+		c.bInvertedGravityDebug = false;) // FUNCTION: SHH 0x109fe8d0 // FUNCTION: SHH360 0x82d49de0
 	SCRIPT_SEQUENCE_EVENT(seq_Needler_Ceil_Attk, char_script_Needler, TFrameRangeCondition condition(15, 25, -1), ) // FUNCTION: SHH 0x109fe910 // FUNCTION: SHH360 0x82d49e28
-	SCRIPT_SEQUENCE_EVENT(seq_Needler_Ceil_Attk, char_script_Needler, TFrameRangeCondition condition(26, 26, 0), c.CurSequence_SetCategory(_sqcat_ceiling, false, -1); c.Coll_EnableOffensive(c.m_capsule_Dbind_rightFoot, true); c.Coll_EnableOffensive(c.m_capsule_Dbind_rightBlade, true); c.Coll_CapsuleScale(c.m_capsule_Dbind_rightFoot, 1.0f, 1.0f); c.Coll_CapsuleScale(c.m_capsule_Dbind_rightBlade, 1.0f, 1.0f);) // FUNCTION: SHH 0x109fe930 // STUB: SHH360 0x82d49e30
+	SCRIPT_SEQUENCE_EVENT(seq_Needler_Ceil_Attk, char_script_Needler, TFrameRangeCondition condition(26, 26, 0), c.CurSequence_SetCategory(_sqcat_ceiling, false, -1); c.Coll_EnableOffensive(c.m_capsule_Dbind_rightFoot, true); c.Coll_EnableOffensive(c.m_capsule_Dbind_rightBlade, true); c.Coll_CapsuleScale(c.m_capsule_Dbind_rightFoot, 1.0f, 1.0f); c.Coll_CapsuleScale(c.m_capsule_Dbind_rightBlade, 1.0f, 1.0f);) // FUNCTION: SHH 0x109fe930 // FUNCTION: SHH360 0x82d49e30
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_Needler_Ceil_Attk, char_script_Needler, TFrameRangeCondition condition(27, 33, -1), ) // FUNCTION: SHH 0x109fe9c0 // FUNCTION: SHH360 0x82d49ec8
-	SCRIPT_SEQUENCE_EVENT(seq_Needler_Ceil_Attk, char_script_Needler, TFrameRangeCondition condition(34, 34, 0), c.Coll_EnableOffensive(c.m_capsule_Dbind_rightBlade, false); c.Coll_EnableOffensive(c.m_capsule_Dbind_rightFoot, false); c.Coll_CapsuleScaleReset(c.m_capsule_Dbind_rightBlade); c.Coll_CapsuleScaleReset(c.m_capsule_Dbind_rightFoot);) // FUNCTION: SHH 0x109fe9e0 // STUB: SHH360 0x82d49ed0
+	SCRIPT_SEQUENCE_EVENT(seq_Needler_Ceil_Attk, char_script_Needler, TFrameRangeCondition condition(34, 34, 0), c.Coll_EnableOffensive(c.m_capsule_Dbind_rightBlade, false); c.Coll_EnableOffensive(c.m_capsule_Dbind_rightFoot, false); c.Coll_CapsuleScaleReset(c.m_capsule_Dbind_rightBlade); c.Coll_CapsuleScaleReset(c.m_capsule_Dbind_rightFoot);) // FUNCTION: SHH 0x109fe9e0 // FUNCTION: SHH360 0x82d49ed0
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_Needler_Ceil_Attk, char_script_Needler, TFrameRangeCondition condition(35, -1, -1), ) // FUNCTION: SHH 0x109fea50 // FUNCTION: SHH360 0x82d49f30
-SCRIPT_SEQUENCE_TICK(seq_Needler_Ceil_Attk, char_script_Needler) // FUNCTION: SHH 0x109fea70 // STUB: SHH360 0x82d49f38
+SCRIPT_SEQUENCE_TICK(seq_Needler_Ceil_Attk, char_script_Needler) // FUNCTION: SHH 0x109fea70 // FUNCTION: SHH360 0x82d49f38
 	c.Melee_OfferPerfectDefense("DodgeRoll_B", 18, -1, 15);
 	c.rNDLDistanceToGround = c.DistToGroundOffset(0.0f, 0.0f, -10.0f, 400.0f, false, 0);
 	int iCurTick = c.Anim_GetTick(0);
@@ -681,14 +681,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_NDL_Grab_Attempt) // FUNCTION: SHH 0x109febc0 // FUNC
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_NDL_Grab_Attempt, char_script_Needler, TFrameRangeCondition condition(0, 32, -1), ) // FUNCTION: SHH 0x109fedf0 // FUNCTION: SHH360 0x82d4a020
-	SCRIPT_SEQUENCE_EVENT(seq_NDL_Grab_Attempt, char_script_Needler, TFrameRangeCondition condition(33, 33, 0), c.Coll_EnableOffensive(c.m_capsule_Dbind_leftFoot, true); c.Coll_EnableOffensive(c.m_capsule_Dbind_leftBlade, true); c.Coll_CapsuleScale(c.m_capsule_Dbind_leftFoot, 1.0f, 1.0f); c.Coll_CapsuleScale(c.m_capsule_Dbind_leftBlade, 1.0f, 1.0f); c.AI_GetBrain().Set_AggressionLevel((EAIAggressionLevel)1); c.AI_GetBrain().Set_Confidence(100.0f);) // FUNCTION: SHH 0x109fee10 // STUB: SHH360 0x82d4a028
+	SCRIPT_SEQUENCE_EVENT(seq_NDL_Grab_Attempt, char_script_Needler, TFrameRangeCondition condition(33, 33, 0), c.Coll_EnableOffensive(c.m_capsule_Dbind_leftFoot, true); c.Coll_EnableOffensive(c.m_capsule_Dbind_leftBlade, true); c.Coll_CapsuleScale(c.m_capsule_Dbind_leftFoot, 1.0f, 1.0f); c.Coll_CapsuleScale(c.m_capsule_Dbind_leftBlade, 1.0f, 1.0f); c.AI_GetBrain().Set_AggressionLevel((EAIAggressionLevel)1); c.AI_GetBrain().Set_Confidence(100.0f);) // FUNCTION: SHH 0x109fee10 // FUNCTION: SHH360 0x82d4a028
 
 
 
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_NDL_Grab_Attempt, char_script_Needler, TFrameRangeCondition condition(34, 39, -1), ) // FUNCTION: SHH 0x109feec0 // FUNCTION: SHH360 0x82d4a0d0
-	SCRIPT_SEQUENCE_EVENT(seq_NDL_Grab_Attempt, char_script_Needler, TFrameRangeCondition condition(40, 40, 0), c.Coll_EnableOffensive(c.m_capsule_Dbind_leftBlade, false); c.Coll_EnableOffensive(c.m_capsule_Dbind_leftFoot, false); c.Coll_CapsuleScaleReset(c.m_capsule_Dbind_leftBlade); c.Coll_CapsuleScaleReset(c.m_capsule_Dbind_leftFoot);) // FUNCTION: SHH 0x109feee0 // STUB: SHH360 0x82d4a0d8
+	SCRIPT_SEQUENCE_EVENT(seq_NDL_Grab_Attempt, char_script_Needler, TFrameRangeCondition condition(40, 40, 0), c.Coll_EnableOffensive(c.m_capsule_Dbind_leftBlade, false); c.Coll_EnableOffensive(c.m_capsule_Dbind_leftFoot, false); c.Coll_CapsuleScaleReset(c.m_capsule_Dbind_leftBlade); c.Coll_CapsuleScaleReset(c.m_capsule_Dbind_leftFoot);) // FUNCTION: SHH 0x109feee0 // FUNCTION: SHH360 0x82d4a0d8
 
 	SCRIPT_SEQUENCE_EVENT(seq_NDL_Grab_Attempt, char_script_Needler, TFrameRangeCondition condition(41, -1, -1), ) // FUNCTION: SHH 0x109fef50 // FUNCTION: SHH360 0x82d4a138
 SCRIPT_SEQUENCE_TICK(seq_NDL_Grab_Attempt, char_script_Needler) // FUNCTION: SHH 0x109fef70 // FUNCTION: SHH360 0x82d4a140
@@ -759,7 +759,7 @@ SCRIPT_SEQUENCE_INIT(seq_GA_NDL_Grab_Fail) // FUNCTION: SHH 0x109ff420 // FUNCTI
 SCRIPT_SEQUENCE_EVENTS(seq_GA_NDL_Grab_Fail) // FUNCTION: SHH 0x109ff460 // FUNCTION: SHH360 0x82d4c718
 	SCRIPT_SEQUENCE_EVENT(seq_GA_NDL_Grab_Fail, char_script_Needler, TDummyCondition condition, ) // FUNCTION: SHH 0x109ff680 // FUNCTION: SHH360 0x82d4a2b0
 	SCRIPT_SEQUENCE_EVENT(seq_GA_NDL_Grab_Fail, char_script_Needler, TAnimEventCondition condition(TAnimEventCondition::Enter),
-		c.Coll_EnableDefensive(c.m_capsule_Dbind_rightFoot, false);) // FUNCTION: SHH 0x109ff6a0 // STUB: SHH360 0x82d4a2b8
+		c.Coll_EnableDefensive(c.m_capsule_Dbind_rightFoot, false);) // FUNCTION: SHH 0x109ff6a0 // FUNCTION: SHH360 0x82d4a2b8
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_GA_NDL_Grab_Fail, char_script_Needler, TAnimEventCondition condition(TAnimEventCondition::Exit), c.Coll_EnableAllDefensive(true);) // FUNCTION: SHH 0x109ff6d0 // FUNCTION: SHH360 0x82d4a2c8

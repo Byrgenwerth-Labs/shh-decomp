@@ -151,7 +151,7 @@ SCRIPT_SEQUENCE_INIT(seq_Female_R4_Hit_High_Front_Left) // FUNCTION: SHH 0x10bbc
 SCRIPT_SEQUENCE_EVENTS(seq_Female_R4_Hit_High_Front_Left) // FUNCTION: SHH 0x10bbc2c0 // FUNCTION: SHH360 0x82e82490
 	SCRIPT_SEQUENCE_EVENT(seq_Female_R4_Hit_High_Front_Left, char_script_Human, TDummyCondition condition, ) // FUNCTION: SHH 0x10bbc380 // FUNCTION: SHH360 0x82e80ff0
 	SCRIPT_SEQUENCE_EVENT(seq_Female_R4_Hit_High_Front_Left, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Enter),
-		c.bDoNotSetDeathAnimation = true; c.SnapFriction();) // FUNCTION: SHH 0x10bbc3a0 // STUB: SHH360 0x82e80ff8
+		c.bDoNotSetDeathAnimation = true; c.SnapFriction();) // FUNCTION: SHH 0x10bbc3a0 // FUNCTION: SHH360 0x82e80ff8
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_Female_R4_Hit_High_Front_Left, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.Blend(sq_idx_Female_OnBack_Idle, 0, 10, false);) // FUNCTION: SHH 0x10bbc3d0 // FUNCTION: SHH360 0x82e81008
@@ -179,7 +179,7 @@ SCRIPT_SEQUENCE_INIT(seq_Female_R4_Hit_High_Front_Right) // FUNCTION: SHH 0x10bb
 SCRIPT_SEQUENCE_EVENTS(seq_Female_R4_Hit_High_Front_Right) // FUNCTION: SHH 0x10bbc540 // FUNCTION: SHH360 0x82e82568
 	SCRIPT_SEQUENCE_EVENT(seq_Female_R4_Hit_High_Front_Right, char_script_Human, TDummyCondition condition, ) // FUNCTION: SHH 0x10bbc600 // FUNCTION: SHH360 0x82e81038
 	SCRIPT_SEQUENCE_EVENT(seq_Female_R4_Hit_High_Front_Right, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Enter),
-		c.bDoNotSetDeathAnimation = true; c.SnapFriction();) // FUNCTION: SHH 0x10bbc620 // STUB: SHH360 0x82e81040
+		c.bDoNotSetDeathAnimation = true; c.SnapFriction();) // FUNCTION: SHH 0x10bbc620 // FUNCTION: SHH360 0x82e81040
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_Female_R4_Hit_High_Front_Right, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.Blend(sq_idx_Female_OnBack_Idle, 0, 10, false);) // FUNCTION: SHH 0x10bbc650 // FUNCTION: SHH360 0x82e81050
@@ -237,7 +237,7 @@ SCRIPT_SEQUENCE_INIT(seq_Female_R4_Hit_High_Back_Left) // FUNCTION: SHH 0x10bbca
 SCRIPT_SEQUENCE_EVENTS(seq_Female_R4_Hit_High_Back_Left) // FUNCTION: SHH 0x10bbcb10 // FUNCTION: SHH360 0x82e82798
 	SCRIPT_SEQUENCE_EVENT(seq_Female_R4_Hit_High_Back_Left, char_script_Human, TDummyCondition condition, ) // FUNCTION: SHH 0x10bbcbd0 // FUNCTION: SHH360 0x82e810d8
 	SCRIPT_SEQUENCE_EVENT(seq_Female_R4_Hit_High_Back_Left, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Enter),
-		c.bDoNotSetDeathAnimation = true; c.SnapFriction();) // FUNCTION: SHH 0x10bbcbf0 // STUB: SHH360 0x82e810e0
+		c.bDoNotSetDeathAnimation = true; c.SnapFriction();) // FUNCTION: SHH 0x10bbcbf0 // FUNCTION: SHH360 0x82e810e0
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_Female_R4_Hit_High_Back_Left, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.Blend(sq_idx_Female_OnFront_Idle, 0, 10, false);) // FUNCTION: SHH 0x10bbcc20 // FUNCTION: SHH360 0x82e810f0
@@ -265,7 +265,7 @@ SCRIPT_SEQUENCE_INIT(seq_Female_R4_Hit_High_Back_Right) // FUNCTION: SHH 0x10bbc
 SCRIPT_SEQUENCE_EVENTS(seq_Female_R4_Hit_High_Back_Right) // FUNCTION: SHH 0x10bbcd90 // FUNCTION: SHH360 0x82e82870
 	SCRIPT_SEQUENCE_EVENT(seq_Female_R4_Hit_High_Back_Right, char_script_Human, TDummyCondition condition, ) // FUNCTION: SHH 0x10bbce50 // FUNCTION: SHH360 0x82e81120
 	SCRIPT_SEQUENCE_EVENT(seq_Female_R4_Hit_High_Back_Right, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Enter),
-		c.bDoNotSetDeathAnimation = true; c.SnapFriction();) // FUNCTION: SHH 0x10bbce70 // STUB: SHH360 0x82e81128
+		c.bDoNotSetDeathAnimation = true; c.SnapFriction();) // FUNCTION: SHH 0x10bbce70 // FUNCTION: SHH360 0x82e81128
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_Female_R4_Hit_High_Back_Right, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.Blend(sq_idx_Female_OnFront_Idle, 0, 10, false);) // FUNCTION: SHH 0x10bbcea0 // FUNCTION: SHH360 0x82e81138
@@ -312,7 +312,7 @@ SCRIPT_SEQUENCE_EVENTS(seq_Female_OnBack_Idle) // FUNCTION: SHH 0x10bbd000 // FU
 	SCRIPT_SEQUENCE_EVENT(seq_Female_OnBack_Idle, char_script_Human, TFrameRangeCondition condition(0, 0, 0), ) // FUNCTION: SHH 0x10bbd200 // FUNCTION: SHH360 0x82e811f8
 	SCRIPT_SEQUENCE_EVENT(seq_Female_OnBack_Idle, char_script_Human, TFrameRangeCondition condition(0, 1, 65), ) // FUNCTION: SHH 0x10bbd220 // FUNCTION: SHH360 0x82e81200
 	SCRIPT_SEQUENCE_EVENT(seq_Female_OnBack_Idle, char_script_Human, TFrameRangeCondition condition(1, 1, 0), ) // FUNCTION: SHH 0x10bbd240 // FUNCTION: SHH360 0x82e81208
-SCRIPT_SEQUENCE_TICK(seq_Female_OnBack_Idle, char_script_Human) // FUNCTION: SHH 0x10bbd260 // STUB: SHH360 0x82e81210
+SCRIPT_SEQUENCE_TICK(seq_Female_OnBack_Idle, char_script_Human) // FUNCTION: SHH 0x10bbd260 // FUNCTION: SHH360 0x82e81210
 	if (c.Player_Controlled()) { c.AI_Blend(c.gbCommand_WasOn(SCRIPT_COMMAND_ACTION, 10, 0, 2) || c.gbCommand_WasOn(6, 10, 0, 2) || c.gbCommand_WasOn(5, 10, 0, 2) || c.gbCommand_WasOn(4, 10, 0, 2) || c.gbCommand_WasOn(24, 10, 0, 2) || c.gbCommand_WasOn(SCRIPT_COMMAND_RELOAD, 10, 0, 2) || c.gbCommand_WasOn(7, 10, 0, 2) || !(c.replicatedControls.ctrlSpeed < c.Walk_Stick_Min), sq_idx_Female_OnBack_GetUp, 0, 10, false, 24); }
 
 
@@ -344,7 +344,7 @@ SCRIPT_SEQUENCE_EVENTS(seq_Female_OnFront_Idle) // FUNCTION: SHH 0x10bbd470 // F
 	SCRIPT_SEQUENCE_EVENT(seq_Female_OnFront_Idle, char_script_Human, TFrameRangeCondition condition(0, 0, 0), ) // FUNCTION: SHH 0x10bbd670 // FUNCTION: SHH360 0x82e81418
 	SCRIPT_SEQUENCE_EVENT(seq_Female_OnFront_Idle, char_script_Human, TFrameRangeCondition condition(0, 1, 65), ) // FUNCTION: SHH 0x10bbd690 // FUNCTION: SHH360 0x82e81420
 	SCRIPT_SEQUENCE_EVENT(seq_Female_OnFront_Idle, char_script_Human, TFrameRangeCondition condition(1, 1, 0), ) // FUNCTION: SHH 0x10bbd6b0 // FUNCTION: SHH360 0x82e81428
-SCRIPT_SEQUENCE_TICK(seq_Female_OnFront_Idle, char_script_Human) // FUNCTION: SHH 0x10bbd6d0 // STUB: SHH360 0x82e81430
+SCRIPT_SEQUENCE_TICK(seq_Female_OnFront_Idle, char_script_Human) // FUNCTION: SHH 0x10bbd6d0 // FUNCTION: SHH360 0x82e81430
 	if (c.Player_Controlled()) { c.AI_Blend(c.gbCommand_WasOn(SCRIPT_COMMAND_ACTION, 10, 0, 2) || c.gbCommand_WasOn(6, 10, 0, 2) || c.gbCommand_WasOn(5, 10, 0, 2) || c.gbCommand_WasOn(4, 10, 0, 2) || c.gbCommand_WasOn(24, 10, 0, 2) || c.gbCommand_WasOn(SCRIPT_COMMAND_RELOAD, 10, 0, 2) || c.gbCommand_WasOn(7, 10, 0, 2) || !(c.replicatedControls.ctrlSpeed < c.Walk_Stick_Min), sq_idx_Female_OnFront_GetUp, 0, 10, false, 24); }
 
 
@@ -371,10 +371,10 @@ SCRIPT_SEQUENCE_EVENTS(seq_Female_OnBack_Dead) // FUNCTION: SHH 0x10bbd8e0 // FU
 	SCRIPT_SEQUENCE_EVENT(seq_Female_OnBack_Dead, char_script_Human, TDummyCondition condition, ) // FUNCTION: SHH 0x10bbda40 // FUNCTION: SHH360 0x82e815a8
 	SCRIPT_SEQUENCE_EVENT(seq_Female_OnBack_Dead, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Enter),
 
-		c.bDoNotSetDeathAnimation = true;) // FUNCTION: SHH 0x10bbda60 // STUB: SHH360 0x82e815b0
+		c.bDoNotSetDeathAnimation = true;) // FUNCTION: SHH 0x10bbda60 // FUNCTION: SHH360 0x82e815b0
 	SCRIPT_SEQUENCE_EVENT(seq_Female_OnBack_Dead, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Exit),
 
-		c.bDoNotSetDeathAnimation = false;) // FUNCTION: SHH 0x10bbda80 // STUB: SHH360 0x82e815c0
+		c.bDoNotSetDeathAnimation = false;) // FUNCTION: SHH 0x10bbda80 // FUNCTION: SHH360 0x82e815c0
 	SCRIPT_SEQUENCE_EVENT(seq_Female_OnBack_Dead, char_script_Human, TFrameRangeCondition condition(0, 1, -1), ) // FUNCTION: SHH 0x10bbdaa0 // FUNCTION: SHH360 0x82e815d0
 	SCRIPT_SEQUENCE_EVENT(seq_Female_OnBack_Dead, char_script_Human, TFrameRangeCondition condition(1, 1, 120), ) // FUNCTION: SHH 0x10bbdac0 // FUNCTION: SHH360 0x82e815d8
 	SCRIPT_SEQUENCE_EVENT(seq_Female_OnBack_Dead, char_script_Human, TFrameRangeCondition condition(1, 1, 0), c.Anim_SetSpeed(0.0f, 0);) // FUNCTION: SHH 0x10bbdae0 // FUNCTION: SHH360 0x82e815e0
@@ -399,10 +399,10 @@ SCRIPT_SEQUENCE_EVENTS(seq_Female_OnFront_Dead) // FUNCTION: SHH 0x10bbdc20 // F
 	SCRIPT_SEQUENCE_EVENT(seq_Female_OnFront_Dead, char_script_Human, TDummyCondition condition, ) // FUNCTION: SHH 0x10bbdd80 // FUNCTION: SHH360 0x82e81600
 	SCRIPT_SEQUENCE_EVENT(seq_Female_OnFront_Dead, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Enter),
 
-		c.bDoNotSetDeathAnimation = true;) // FUNCTION: SHH 0x10bbdda0 // STUB: SHH360 0x82e81608
+		c.bDoNotSetDeathAnimation = true;) // FUNCTION: SHH 0x10bbdda0 // FUNCTION: SHH360 0x82e81608
 	SCRIPT_SEQUENCE_EVENT(seq_Female_OnFront_Dead, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Exit),
 
-		c.bDoNotSetDeathAnimation = false;) // FUNCTION: SHH 0x10bbddc0 // STUB: SHH360 0x82e81618
+		c.bDoNotSetDeathAnimation = false;) // FUNCTION: SHH 0x10bbddc0 // FUNCTION: SHH360 0x82e81618
 	SCRIPT_SEQUENCE_EVENT(seq_Female_OnFront_Dead, char_script_Human, TFrameRangeCondition condition(0, 1, -1), ) // FUNCTION: SHH 0x10bbdde0 // FUNCTION: SHH360 0x82e81628
 	SCRIPT_SEQUENCE_EVENT(seq_Female_OnFront_Dead, char_script_Human, TFrameRangeCondition condition(1, 1, 120), ) // FUNCTION: SHH 0x10bbde00 // FUNCTION: SHH360 0x82e81630
 	SCRIPT_SEQUENCE_EVENT(seq_Female_OnFront_Dead, char_script_Human, TFrameRangeCondition condition(1, 1, 0), c.Anim_SetSpeed(0.0f, 0);) // FUNCTION: SHH 0x10bbde20 // FUNCTION: SHH360 0x82e81638
@@ -585,7 +585,7 @@ SCRIPT_SEQUENCE_INIT(seq_Female_Cough_Layer) // FUNCTION: SHH 0x10bbed90 // FUNC
 
 SCRIPT_SEQUENCE_EVENTS(seq_Female_Cough_Layer) // FUNCTION: SHH 0x10bbee20 // FUNCTION: SHH360 0x82e83408
 	SCRIPT_SEQUENCE_EVENT(seq_Female_Cough_Layer, char_script_Human, TDummyCondition condition, ) // FUNCTION: SHH 0x10bbeea0 // FUNCTION: SHH360 0x82e81798
-	SCRIPT_SEQUENCE_EVENT(seq_Female_Cough_Layer, char_script_Human, TFrameRangeCondition condition(0, -1, -1), c.tCoughTimer = 30;) // FUNCTION: SHH 0x10bbeec0 // STUB: SHH360 0x82e817a0
+	SCRIPT_SEQUENCE_EVENT(seq_Female_Cough_Layer, char_script_Human, TFrameRangeCondition condition(0, -1, -1), c.tCoughTimer = 30;) // FUNCTION: SHH 0x10bbeec0 // FUNCTION: SHH360 0x82e817a0
 
 SCRIPT_SEQUENCE_TICK(seq_Female_Cough_Layer, char_script_Human) // FUNCTION: SHH 0x10bbeef0 // FUNCTION: SHH360 0x82e817d0
 

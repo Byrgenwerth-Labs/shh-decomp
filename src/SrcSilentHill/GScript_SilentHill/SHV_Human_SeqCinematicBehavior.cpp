@@ -90,14 +90,14 @@ SCRIPT_SEQUENCE_INIT(seq_Human_R3_Fear_Loop) // FUNCTION: SHH 0x10b078d0 // FUNC
 
 SCRIPT_SEQUENCE_EVENTS(seq_Human_R3_Fear_Loop) // FUNCTION: SHH 0x10b07900 // FUNCTION: SHH360 0x82df8270
 	SCRIPT_SEQUENCE_EVENT(seq_Human_R3_Fear_Loop, char_script_Human, TDummyCondition condition, ) // FUNCTION: SHH 0x10b079c0 // FUNCTION: SHH360 0x82df7c18
-	SCRIPT_SEQUENCE_EVENT(seq_Human_R3_Fear_Loop, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Enter), c.tTicksSpentInSeq = 0;) // FUNCTION: SHH 0x10b079e0 // STUB: SHH360 0x82df7c20
+	SCRIPT_SEQUENCE_EVENT(seq_Human_R3_Fear_Loop, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Enter), c.tTicksSpentInSeq = 0;) // FUNCTION: SHH 0x10b079e0 // FUNCTION: SHH360 0x82df7c20
 
 
-	SCRIPT_SEQUENCE_EVENT(seq_Human_R3_Fear_Loop, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Exit), c.tTicksSpentInSeq = 0;) // FUNCTION: SHH 0x10b07a10 // STUB: SHH360 0x82df7c50
+	SCRIPT_SEQUENCE_EVENT(seq_Human_R3_Fear_Loop, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Exit), c.tTicksSpentInSeq = 0;) // FUNCTION: SHH 0x10b07a10 // FUNCTION: SHH360 0x82df7c50
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_Human_R3_Fear_Loop, char_script_Human, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10b07a40 // FUNCTION: SHH360 0x82df7c80
-SCRIPT_SEQUENCE_TICK(seq_Human_R3_Fear_Loop, char_script_Human) // FUNCTION: SHH 0x10b07a60 // STUB: SHH360 0x82df7c88
+SCRIPT_SEQUENCE_TICK(seq_Human_R3_Fear_Loop, char_script_Human) // FUNCTION: SHH 0x10b07a60 // FUNCTION: SHH360 0x82df7c88
 	c.tTicksSpentInSeq++; if ((c.tTicksSpentInSeq <= 150)) { c.Blend(sq_idx_Human_R3_Fear_Out, 0, 10, false); }
 
 
@@ -163,14 +163,14 @@ SCRIPT_SEQUENCE_INIT(seq_Human_Cower_Loop) // FUNCTION: SHH 0x10b07ea0 // FUNCTI
 
 SCRIPT_SEQUENCE_EVENTS(seq_Human_Cower_Loop) // FUNCTION: SHH 0x10b07ed0 // FUNCTION: SHH360 0x82df8530
 	SCRIPT_SEQUENCE_EVENT(seq_Human_Cower_Loop, char_script_Human, TDummyCondition condition, ) // FUNCTION: SHH 0x10b07f90 // FUNCTION: SHH360 0x82df7d68
-	SCRIPT_SEQUENCE_EVENT(seq_Human_Cower_Loop, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Enter), c.tTicksSpentInSeq = 0;) // FUNCTION: SHH 0x10b07fb0 // STUB: SHH360 0x82df7d70
+	SCRIPT_SEQUENCE_EVENT(seq_Human_Cower_Loop, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Enter), c.tTicksSpentInSeq = 0;) // FUNCTION: SHH 0x10b07fb0 // FUNCTION: SHH360 0x82df7d70
 
 
-	SCRIPT_SEQUENCE_EVENT(seq_Human_Cower_Loop, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Exit), c.tTicksSpentInSeq = 0;) // FUNCTION: SHH 0x10b07fe0 // STUB: SHH360 0x82df7da0
+	SCRIPT_SEQUENCE_EVENT(seq_Human_Cower_Loop, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Exit), c.tTicksSpentInSeq = 0;) // FUNCTION: SHH 0x10b07fe0 // FUNCTION: SHH360 0x82df7da0
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_Human_Cower_Loop, char_script_Human, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10b08010 // FUNCTION: SHH360 0x82df7dd0
-SCRIPT_SEQUENCE_TICK(seq_Human_Cower_Loop, char_script_Human) // FUNCTION: SHH 0x10b08030 // STUB: SHH360 0x82df7dd8
+SCRIPT_SEQUENCE_TICK(seq_Human_Cower_Loop, char_script_Human) // FUNCTION: SHH 0x10b08030 // FUNCTION: SHH360 0x82df7dd8
 	c.tTicksSpentInSeq++; if ((c.tTicksSpentInSeq <= 150)) { c.Blend(sq_idx_Human_Cower_Out, 0, 10, false); }
 
 

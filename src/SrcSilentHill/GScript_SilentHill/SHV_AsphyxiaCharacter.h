@@ -55,7 +55,7 @@ struct char_script_Asphyxia : public char_script_Nightmare
 	unsigned int fxAsphScreamEvent;
 	int m_WBoundHandle;
 	int TailCapsuleHandle;
-	virtual void InitLocals() // FUNCTION: SHH 0x10a7ca70 // STUB: SHH360 0x82da3c40
+	virtual void InitLocals() // FUNCTION: SHH 0x10a7ca70 // FUNCTION: SHH360 0x82da3c40
 	{
 		parent::InitLocals();
 		fTurnOffset = 0.0f;

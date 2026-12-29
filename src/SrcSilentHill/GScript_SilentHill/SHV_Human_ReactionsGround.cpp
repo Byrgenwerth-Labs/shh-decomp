@@ -33,7 +33,7 @@ SCRIPT_SEQUENCE_EVENTS(seq_OnBack_Idle) // FUNCTION: SHH 0x10b9b8a0 // FUNCTION:
 
 	SCRIPT_SEQUENCE_EVENT(seq_OnBack_Idle, char_script_Human, TFrameRangeCondition condition(0, 0, 0), ) // FUNCTION: SHH 0x10b9baa0 // FUNCTION: SHH360 0x82e6a110
 	SCRIPT_SEQUENCE_EVENT(seq_OnBack_Idle, char_script_Human, TFrameRangeCondition condition(0, 1, 65), ) SCRIPT_SEQUENCE_EVENT(seq_OnBack_Idle, char_script_Human, TFrameRangeCondition condition(1, 1, 0), ) // FUNCTION: SHH 0x10b9bac0 // FUNCTION: SHH 0x10b9bae0 // FUNCTION: SHH360 0x82e6a118 // FUNCTION: SHH360 0x82e6a120
-SCRIPT_SEQUENCE_TICK(seq_OnBack_Idle, char_script_Human) // FUNCTION: SHH 0x10b9bb00 // STUB: SHH360 0x82e6a128
+SCRIPT_SEQUENCE_TICK(seq_OnBack_Idle, char_script_Human) // FUNCTION: SHH 0x10b9bb00 // FUNCTION: SHH360 0x82e6a128
 	c.Melee_HandleGetUpSpeed();
 	if (c.Player_Controlled()) { c.AI_Blend(c.gbCommand_WasOn(SCRIPT_COMMAND_ACTION, 10, 0, 2) || c.gbCommand_WasOn(6, 10, 0, 2) || c.gbCommand_WasOn(5, 10, 0, 2) || c.gbCommand_WasOn(4, 10, 0, 2) || c.gbCommand_WasOn(24, 10, 0, 2) || c.gbCommand_WasOn(SCRIPT_COMMAND_RELOAD, 10, 0, 2) || c.gbCommand_WasOn(7, 10, 0, 2) || !(c.replicatedControls.ctrlSpeed < c.Walk_Stick_Min), sq_idx_OnBack_GetUp, 0, 10, false, 24); }
 
@@ -59,7 +59,7 @@ SCRIPT_SEQUENCE_EVENTS(seq_OnFront_Idle) // FUNCTION: SHH 0x10b9bcb0 // FUNCTION
 
 	SCRIPT_SEQUENCE_EVENT(seq_OnFront_Idle, char_script_Human, TFrameRangeCondition condition(0, 0, 0), ) // FUNCTION: SHH 0x10b9beb0 // FUNCTION: SHH360 0x82e6a338
 	SCRIPT_SEQUENCE_EVENT(seq_OnFront_Idle, char_script_Human, TFrameRangeCondition condition(0, 1, 65), ) SCRIPT_SEQUENCE_EVENT(seq_OnFront_Idle, char_script_Human, TFrameRangeCondition condition(1, 1, 0), ) // FUNCTION: SHH 0x10b9bed0 // FUNCTION: SHH 0x10b9bef0 // FUNCTION: SHH360 0x82e6a340 // FUNCTION: SHH360 0x82e6a348
-SCRIPT_SEQUENCE_TICK(seq_OnFront_Idle, char_script_Human) // FUNCTION: SHH 0x10b9bf10 // STUB: SHH360 0x82e6a350
+SCRIPT_SEQUENCE_TICK(seq_OnFront_Idle, char_script_Human) // FUNCTION: SHH 0x10b9bf10 // FUNCTION: SHH360 0x82e6a350
 	c.Melee_HandleGetUpSpeed();
 	if (c.Player_Controlled()) { c.AI_Blend(c.gbCommand_WasOn(SCRIPT_COMMAND_ACTION, 10, 0, 2) || c.gbCommand_WasOn(6, 10, 0, 2) || c.gbCommand_WasOn(5, 10, 0, 2) || c.gbCommand_WasOn(4, 10, 0, 2) || c.gbCommand_WasOn(24, 10, 0, 2) || c.gbCommand_WasOn(SCRIPT_COMMAND_RELOAD, 10, 0, 2) || c.gbCommand_WasOn(7, 10, 0, 2) || !(c.replicatedControls.ctrlSpeed < c.Walk_Stick_Min), sq_idx_OnFront_GetUp, 0, 10, false, 24); }
 
@@ -82,7 +82,7 @@ SCRIPT_SEQUENCE_INIT(seq_OnBack_Death) // FUNCTION: SHH 0x10b9c090 // FUNCTION: 
 
 SCRIPT_SEQUENCE_EVENTS(seq_OnBack_Death) // FUNCTION: SHH 0x10b9c0c0 // FUNCTION: SHH360 0x82e6b630
 	SCRIPT_SEQUENCE_EVENT(seq_OnBack_Death, char_script_Human, TDummyCondition condition, ) // FUNCTION: SHH 0x10b9c220 // FUNCTION: SHH360 0x82e6a4d0
-	SCRIPT_SEQUENCE_EVENT(seq_OnBack_Death, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Enter), if (c.Item_IsWeaponInHand(6, -1)) { c.SoundPlay(c.sfxSawStall, 1.0f); } c.bDoNotSetDeathAnimation = true; if (c.GetCharacterClass(0) == 5 && !(c.Health_GetPoints() > 0.0f)) { if (c.nLastCameraID != c.ALX_OnBack_Death_CAM) { if (c.nLastCameraPath == 1) { c.nLastCameraPath = 0; } else { if (c.nLastCameraPath == 0) { c.nLastCameraPath = 1; } } } c.AnimCam_PreferLastPath(c.ALX_OnBack_Death_CAM, c.nLastCameraPath, 0.0f, 0.0f, false, ITP_NONE, false); }) // FUNCTION: SHH 0x10b9c240 // STUB: SHH360 0x82e6a4d8
+	SCRIPT_SEQUENCE_EVENT(seq_OnBack_Death, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Enter), if (c.Item_IsWeaponInHand(6, -1)) { c.SoundPlay(c.sfxSawStall, 1.0f); } c.bDoNotSetDeathAnimation = true; if (c.GetCharacterClass(0) == 5 && !(c.Health_GetPoints() > 0.0f)) { if (c.nLastCameraID != c.ALX_OnBack_Death_CAM) { if (c.nLastCameraPath == 1) { c.nLastCameraPath = 0; } else { if (c.nLastCameraPath == 0) { c.nLastCameraPath = 1; } } } c.AnimCam_PreferLastPath(c.ALX_OnBack_Death_CAM, c.nLastCameraPath, 0.0f, 0.0f, false, ITP_NONE, false); }) // FUNCTION: SHH 0x10b9c240 // FUNCTION: SHH360 0x82e6a4d8
 
 
 
@@ -103,7 +103,7 @@ SCRIPT_SEQUENCE_EVENTS(seq_OnBack_Death) // FUNCTION: SHH 0x10b9c0c0 // FUNCTION
 
 	SCRIPT_SEQUENCE_EVENT(seq_OnBack_Death, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Exit),
 
-		c.bDoNotSetDeathAnimation = false;) // FUNCTION: SHH 0x10b9c330 // STUB: SHH360 0x82e6a5c8
+		c.bDoNotSetDeathAnimation = false;) // FUNCTION: SHH 0x10b9c330 // FUNCTION: SHH360 0x82e6a5c8
 	SCRIPT_SEQUENCE_EVENT(seq_OnBack_Death, char_script_Human, TFrameRangeCondition condition(0, 70, -1), ) // FUNCTION: SHH 0x10b9c350 // FUNCTION: SHH360 0x82e6a5d8
 	SCRIPT_SEQUENCE_EVENT(seq_OnBack_Death, char_script_Human, TFrameRangeCondition condition(71, 71, 0), if (c.GetCharacterClass(0) == 5 && !(c.Health_GetPoints() > 0.0f)) { c.AnimCam_Stop(); }) // FUNCTION: SHH 0x10b9c370 // FUNCTION: SHH360 0x82e6a5e0
 
@@ -128,7 +128,7 @@ SCRIPT_SEQUENCE_INIT(seq_OnFront_Death) // FUNCTION: SHH 0x10b9c450 // FUNCTION:
 
 SCRIPT_SEQUENCE_EVENTS(seq_OnFront_Death) // FUNCTION: SHH 0x10b9c480 // FUNCTION: SHH360 0x82e6b7b0
 	SCRIPT_SEQUENCE_EVENT(seq_OnFront_Death, char_script_Human, TDummyCondition condition, ) // FUNCTION: SHH 0x10b9c5e0 // FUNCTION: SHH360 0x82e6a650
-	SCRIPT_SEQUENCE_EVENT(seq_OnFront_Death, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Enter), if (c.Item_IsWeaponInHand(6, -1)) { c.SoundPlay(c.sfxSawStall, 1.0f); } c.bDoNotSetDeathAnimation = true; if (c.GetCharacterClass(0) == 5 && !(c.Health_GetPoints() > 0.0f) && c.nLastCameraID != c.ALX_OnFront_Death_CAM) { if (c.nLastCameraPath == 1) { c.nLastCameraPath = 0; } else { if (c.nLastCameraPath == 0) { c.nLastCameraPath = 1; } } c.AnimCam_PreferLastPath(c.ALX_OnFront_Death_CAM, c.nLastCameraPath, 0.0f, 0.0f, false, ITP_NONE, false); }) // FUNCTION: SHH 0x10b9c600 // STUB: SHH360 0x82e6a658
+	SCRIPT_SEQUENCE_EVENT(seq_OnFront_Death, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Enter), if (c.Item_IsWeaponInHand(6, -1)) { c.SoundPlay(c.sfxSawStall, 1.0f); } c.bDoNotSetDeathAnimation = true; if (c.GetCharacterClass(0) == 5 && !(c.Health_GetPoints() > 0.0f) && c.nLastCameraID != c.ALX_OnFront_Death_CAM) { if (c.nLastCameraPath == 1) { c.nLastCameraPath = 0; } else { if (c.nLastCameraPath == 0) { c.nLastCameraPath = 1; } } c.AnimCam_PreferLastPath(c.ALX_OnFront_Death_CAM, c.nLastCameraPath, 0.0f, 0.0f, false, ITP_NONE, false); }) // FUNCTION: SHH 0x10b9c600 // FUNCTION: SHH360 0x82e6a658
 
 
 
@@ -147,7 +147,7 @@ SCRIPT_SEQUENCE_EVENTS(seq_OnFront_Death) // FUNCTION: SHH 0x10b9c480 // FUNCTIO
 
 	SCRIPT_SEQUENCE_EVENT(seq_OnFront_Death, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Exit),
 
-		c.bDoNotSetDeathAnimation = false;) // FUNCTION: SHH 0x10b9c6f0 // STUB: SHH360 0x82e6a748
+		c.bDoNotSetDeathAnimation = false;) // FUNCTION: SHH 0x10b9c6f0 // FUNCTION: SHH360 0x82e6a748
 	SCRIPT_SEQUENCE_EVENT(seq_OnFront_Death, char_script_Human, TFrameRangeCondition condition(0, 70, -1), ) // FUNCTION: SHH 0x10b9c710 // FUNCTION: SHH360 0x82e6a758
 	SCRIPT_SEQUENCE_EVENT(seq_OnFront_Death, char_script_Human, TFrameRangeCondition condition(71, 71, 0), if (c.GetCharacterClass(0) == 5 && !(c.Health_GetPoints() > 0.0f)) { c.AnimCam_Stop(); }) // FUNCTION: SHH 0x10b9c730 // FUNCTION: SHH360 0x82e6a760
 
@@ -179,10 +179,10 @@ SCRIPT_SEQUENCE_EVENTS(seq_OnBack_Dead) // FUNCTION: SHH 0x10b9c840 // FUNCTION:
 	SCRIPT_SEQUENCE_EVENT(seq_OnBack_Dead, char_script_Human, TDummyCondition condition, ) // FUNCTION: SHH 0x10b9c9a0 // FUNCTION: SHH360 0x82e6a7d0
 	SCRIPT_SEQUENCE_EVENT(seq_OnBack_Dead, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Enter),
 
-		c.bDoNotSetDeathAnimation = true;) // FUNCTION: SHH 0x10b9c9c0 // STUB: SHH360 0x82e6a7d8
+		c.bDoNotSetDeathAnimation = true;) // FUNCTION: SHH 0x10b9c9c0 // FUNCTION: SHH360 0x82e6a7d8
 	SCRIPT_SEQUENCE_EVENT(seq_OnBack_Dead, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Exit),
 
-		c.bDoNotSetDeathAnimation = false;) // FUNCTION: SHH 0x10b9c9e0 // STUB: SHH360 0x82e6a7e8
+		c.bDoNotSetDeathAnimation = false;) // FUNCTION: SHH 0x10b9c9e0 // FUNCTION: SHH360 0x82e6a7e8
 	SCRIPT_SEQUENCE_EVENT(seq_OnBack_Dead, char_script_Human, TFrameRangeCondition condition(0, 1, -1), ) // FUNCTION: SHH 0x10b9ca00 // FUNCTION: SHH360 0x82e6a7f8
 	SCRIPT_SEQUENCE_EVENT(seq_OnBack_Dead, char_script_Human, TFrameRangeCondition condition(1, 1, 120), ) // FUNCTION: SHH 0x10b9ca20 // FUNCTION: SHH360 0x82e6a800
 	SCRIPT_SEQUENCE_EVENT(seq_OnBack_Dead, char_script_Human, TFrameRangeCondition condition(1, 1, 0), c.Anim_SetSpeed(0.0f, 0);) // FUNCTION: SHH 0x10b9ca40 // FUNCTION: SHH360 0x82e6a808
@@ -206,10 +206,10 @@ SCRIPT_SEQUENCE_EVENTS(seq_OnFront_Dead) // FUNCTION: SHH 0x10b9cb20 // FUNCTION
 	SCRIPT_SEQUENCE_EVENT(seq_OnFront_Dead, char_script_Human, TDummyCondition condition, ) // FUNCTION: SHH 0x10b9cc80 // FUNCTION: SHH360 0x82e6a828
 	SCRIPT_SEQUENCE_EVENT(seq_OnFront_Dead, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Enter),
 
-		c.bDoNotSetDeathAnimation = true;) // FUNCTION: SHH 0x10b9cca0 // STUB: SHH360 0x82e6a830
+		c.bDoNotSetDeathAnimation = true;) // FUNCTION: SHH 0x10b9cca0 // FUNCTION: SHH360 0x82e6a830
 	SCRIPT_SEQUENCE_EVENT(seq_OnFront_Dead, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Exit),
 
-		c.bDoNotSetDeathAnimation = false;) // FUNCTION: SHH 0x10b9ccc0 // STUB: SHH360 0x82e6a840
+		c.bDoNotSetDeathAnimation = false;) // FUNCTION: SHH 0x10b9ccc0 // FUNCTION: SHH360 0x82e6a840
 	SCRIPT_SEQUENCE_EVENT(seq_OnFront_Dead, char_script_Human, TFrameRangeCondition condition(0, 1, -1), ) // FUNCTION: SHH 0x10b9cce0 // FUNCTION: SHH360 0x82e6a850
 	SCRIPT_SEQUENCE_EVENT(seq_OnFront_Dead, char_script_Human, TFrameRangeCondition condition(1, 1, 120), ) // FUNCTION: SHH 0x10b9cd00 // FUNCTION: SHH360 0x82e6a858
 	SCRIPT_SEQUENCE_EVENT(seq_OnFront_Dead, char_script_Human, TFrameRangeCondition condition(1, 1, 0), c.Anim_SetSpeed(0.0f, 0);) // FUNCTION: SHH 0x10b9cd20 // FUNCTION: SHH360 0x82e6a860
@@ -239,11 +239,11 @@ SCRIPT_SEQUENCE_INIT(seq_R_OnBack) // FUNCTION: SHH 0x10b9cdd0 // FUNCTION: SHH3
 SCRIPT_SEQUENCE_EVENTS(seq_R_OnBack) // FUNCTION: SHH 0x10b9ce20 // FUNCTION: SHH360 0x82e6bc38
 	SCRIPT_SEQUENCE_EVENT(seq_R_OnBack, char_script_Human, TDummyCondition condition, ) // FUNCTION: SHH 0x10b9d040 // FUNCTION: SHH360 0x82e6a880
 	SCRIPT_SEQUENCE_EVENT(seq_R_OnBack, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Enter),
-		c.bDoNotSetDeathAnimation = true;) // FUNCTION: SHH 0x10b9d060 // STUB: SHH360 0x82e6a888
+		c.bDoNotSetDeathAnimation = true;) // FUNCTION: SHH 0x10b9d060 // FUNCTION: SHH360 0x82e6a888
 
 	SCRIPT_SEQUENCE_EVENT(seq_R_OnBack, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Exit),
 
-		c.bDoNotSetDeathAnimation = false;) // FUNCTION: SHH 0x10b9d080 // STUB: SHH360 0x82e6a898
+		c.bDoNotSetDeathAnimation = false;) // FUNCTION: SHH 0x10b9d080 // FUNCTION: SHH360 0x82e6a898
 	SCRIPT_SEQUENCE_EVENT(seq_R_OnBack, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), if (c.AI_GetCharClass() == 11) { c.Blend(sq_idx_OnBack_GetUp, 0, 10, false); } else { c.Blend(sq_idx_OnBack_GetUp_Fast, 0, 10, false); }) // FUNCTION: SHH 0x10b9d0a0 // FUNCTION: SHH360 0x82e6a8a8
 
 
@@ -251,7 +251,7 @@ SCRIPT_SEQUENCE_EVENTS(seq_R_OnBack) // FUNCTION: SHH 0x10b9ce20 // FUNCTION: SH
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_R_OnBack, char_script_Human, TFrameRangeCondition condition(0, 10, -1), ) // FUNCTION: SHH 0x10b9d0f0 // FUNCTION: SHH360 0x82e6a908
-	SCRIPT_SEQUENCE_EVENT(seq_R_OnBack, char_script_Human, TFrameRangeCondition condition(11, 11, 0), if (c.GetCharacterClass(0) == 5 && !(c.Health_GetPoints() > 0.0f)) { int iCameraPath = 0; if (c.Target_Distance(-1, 0.0f, 0.0f, 0.0f) >= 130.0) { iCameraPath = 2; } c.nLastCameraPath = c.AnimCam_PreferLastPath(c.ALX_OnBack_Death_CAM, iCameraPath, 0.0f, 0.0f, false, ITP_NONE, false); c.nLastCameraID = c.ALX_OnBack_Death_CAM; }) // FUNCTION: SHH 0x10b9d110 // STUB: SHH360 0x82e6a910
+	SCRIPT_SEQUENCE_EVENT(seq_R_OnBack, char_script_Human, TFrameRangeCondition condition(11, 11, 0), if (c.GetCharacterClass(0) == 5 && !(c.Health_GetPoints() > 0.0f)) { int iCameraPath = 0; if (c.Target_Distance(-1, 0.0f, 0.0f, 0.0f) >= 130.0) { iCameraPath = 2; } c.nLastCameraPath = c.AnimCam_PreferLastPath(c.ALX_OnBack_Death_CAM, iCameraPath, 0.0f, 0.0f, false, ITP_NONE, false); c.nLastCameraID = c.ALX_OnBack_Death_CAM; }) // FUNCTION: SHH 0x10b9d110 // FUNCTION: SHH360 0x82e6a910
 
 
 
@@ -264,7 +264,7 @@ SCRIPT_SEQUENCE_EVENTS(seq_R_OnBack) // FUNCTION: SHH 0x10b9ce20 // FUNCTION: SH
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_R_OnBack, char_script_Human, TFrameRangeCondition condition(12, 40, -1), ) // FUNCTION: SHH 0x10b9d1d0 // FUNCTION: SHH360 0x82e6a9d8
-	SCRIPT_SEQUENCE_EVENT(seq_R_OnBack, char_script_Human, TFrameRangeCondition condition(41, 41, 0), if (!(c.Health_GetPoints() > 0.0f)) { c.bDoNotSetDeathAnimation = false; c.Blend(sq_idx_OnBack_Death, 0, 10, false); }) // FUNCTION: SHH 0x10b9d1f0 // STUB: SHH360 0x82e6a9e0
+	SCRIPT_SEQUENCE_EVENT(seq_R_OnBack, char_script_Human, TFrameRangeCondition condition(41, 41, 0), if (!(c.Health_GetPoints() > 0.0f)) { c.bDoNotSetDeathAnimation = false; c.Blend(sq_idx_OnBack_Death, 0, 10, false); }) // FUNCTION: SHH 0x10b9d1f0 // FUNCTION: SHH360 0x82e6a9e0
 
 
 
@@ -290,11 +290,11 @@ SCRIPT_SEQUENCE_INIT(seq_R_OnFront) // FUNCTION: SHH 0x10b9d2e0 // FUNCTION: SHH
 SCRIPT_SEQUENCE_EVENTS(seq_R_OnFront) // FUNCTION: SHH 0x10b9d320 // FUNCTION: SHH360 0x82e6be70
 	SCRIPT_SEQUENCE_EVENT(seq_R_OnFront, char_script_Human, TDummyCondition condition, ) // FUNCTION: SHH 0x10b9d540 // FUNCTION: SHH360 0x82e6aa58
 	SCRIPT_SEQUENCE_EVENT(seq_R_OnFront, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Enter),
-		c.bDoNotSetDeathAnimation = true;) // FUNCTION: SHH 0x10b9d560 // STUB: SHH360 0x82e6aa60
+		c.bDoNotSetDeathAnimation = true;) // FUNCTION: SHH 0x10b9d560 // FUNCTION: SHH360 0x82e6aa60
 
 	SCRIPT_SEQUENCE_EVENT(seq_R_OnFront, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Exit),
 
-		c.bDoNotSetDeathAnimation = false;) // FUNCTION: SHH 0x10b9d580 // STUB: SHH360 0x82e6aa70
+		c.bDoNotSetDeathAnimation = false;) // FUNCTION: SHH 0x10b9d580 // FUNCTION: SHH360 0x82e6aa70
 	SCRIPT_SEQUENCE_EVENT(seq_R_OnFront, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), if (c.AI_GetCharClass() == 11) { c.Blend(sq_idx_OnFront_GetUp, 0, 10, false); } else { c.Blend(sq_idx_OnFront_GetUp_Fast, 0, 10, false); }) // FUNCTION: SHH 0x10b9d5a0 // FUNCTION: SHH360 0x82e6aa80
 
 
@@ -302,7 +302,7 @@ SCRIPT_SEQUENCE_EVENTS(seq_R_OnFront) // FUNCTION: SHH 0x10b9d320 // FUNCTION: S
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_R_OnFront, char_script_Human, TFrameRangeCondition condition(0, 10, -1), ) // FUNCTION: SHH 0x10b9d5f0 // FUNCTION: SHH360 0x82e6aae0
-	SCRIPT_SEQUENCE_EVENT(seq_R_OnFront, char_script_Human, TFrameRangeCondition condition(11, 11, 0), if (c.GetCharacterClass(0) == 5 && !(c.Health_GetPoints() > 0.0f)) { c.nLastCameraPath = c.AnimCam_PreferLastPath(c.ALX_OnFront_Death_CAM, 0, 0.0f, 0.0f, false, ITP_NONE, false); c.nLastCameraID = c.ALX_OnFront_Death_CAM; }) // FUNCTION: SHH 0x10b9d610 // STUB: SHH360 0x82e6aae8
+	SCRIPT_SEQUENCE_EVENT(seq_R_OnFront, char_script_Human, TFrameRangeCondition condition(11, 11, 0), if (c.GetCharacterClass(0) == 5 && !(c.Health_GetPoints() > 0.0f)) { c.nLastCameraPath = c.AnimCam_PreferLastPath(c.ALX_OnFront_Death_CAM, 0, 0.0f, 0.0f, false, ITP_NONE, false); c.nLastCameraID = c.ALX_OnFront_Death_CAM; }) // FUNCTION: SHH 0x10b9d610 // FUNCTION: SHH360 0x82e6aae8
 
 
 
@@ -311,7 +311,7 @@ SCRIPT_SEQUENCE_EVENTS(seq_R_OnFront) // FUNCTION: SHH 0x10b9d320 // FUNCTION: S
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_R_OnFront, char_script_Human, TFrameRangeCondition condition(11, 40, -1), ) // FUNCTION: SHH 0x10b9d690 // FUNCTION: SHH360 0x82e6ab68
-	SCRIPT_SEQUENCE_EVENT(seq_R_OnFront, char_script_Human, TFrameRangeCondition condition(41, 41, 0), if (!(c.Health_GetPoints() > 0.0f)) { c.bDoNotSetDeathAnimation = false; c.Blend(sq_idx_OnFront_Death, 0, 10, false); }) // FUNCTION: SHH 0x10b9d6b0 // STUB: SHH360 0x82e6ab70
+	SCRIPT_SEQUENCE_EVENT(seq_R_OnFront, char_script_Human, TFrameRangeCondition condition(41, 41, 0), if (!(c.Health_GetPoints() > 0.0f)) { c.bDoNotSetDeathAnimation = false; c.Blend(sq_idx_OnFront_Death, 0, 10, false); }) // FUNCTION: SHH 0x10b9d6b0 // FUNCTION: SHH360 0x82e6ab70
 
 
 
@@ -340,7 +340,7 @@ SCRIPT_SEQUENCE_INIT(seq_OnBack_GetUp_180) // FUNCTION: SHH 0x10b9d7a0 // FUNCTI
 
 SCRIPT_SEQUENCE_EVENTS(seq_OnBack_GetUp_180) // FUNCTION: SHH 0x10b9d7d0 // FUNCTION: SHH360 0x82e6c098
 	SCRIPT_SEQUENCE_EVENT(seq_OnBack_GetUp_180, char_script_Human, TDummyCondition condition, ) // FUNCTION: SHH 0x10b9d8b0 // FUNCTION: SHH360 0x82e6abe8
-	SCRIPT_SEQUENCE_EVENT(seq_OnBack_GetUp_180, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Enter), if (c.Player_Controlled() && c.GetID() == c.GetPlayerID()) { c.AnimCam_PlayPath(c.CAM_ALX_OnBack_Recovery_180, 0, 0.5f, 0.0f, false, ITP_LINEAR); }) // FUNCTION: SHH 0x10b9d8d0 // STUB: SHH360 0x82e6abf0
+	SCRIPT_SEQUENCE_EVENT(seq_OnBack_GetUp_180, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Enter), if (c.Player_Controlled() && c.GetID() == c.GetPlayerID()) { c.AnimCam_PlayPath(c.CAM_ALX_OnBack_Recovery_180, 0, 0.5f, 0.0f, false, ITP_LINEAR); }) // FUNCTION: SHH 0x10b9d8d0 // FUNCTION: SHH360 0x82e6abf0
 
 
 
@@ -371,7 +371,7 @@ SCRIPT_SEQUENCE_INIT(seq_OnBack_GetUp) // FUNCTION: SHH 0x10b9da30 // FUNCTION: 
 SCRIPT_SEQUENCE_EVENTS(seq_OnBack_GetUp) // FUNCTION: SHH 0x10b9da60 // FUNCTION: SHH360 0x82e6c1b0
 
 	SCRIPT_SEQUENCE_EVENT(seq_OnBack_GetUp, char_script_Human, TDummyCondition condition, ) // FUNCTION: SHH 0x10b9dc30 // FUNCTION: SHH360 0x82e6aca0
-	SCRIPT_SEQUENCE_EVENT(seq_OnBack_GetUp, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Enter), if (!c.Player_Controlled() || c.GetID() != c.GetPlayerID()) { if (c.InReactionForAmountOfTime(0.5f)) { c.Immunity(99, 0.0f, 0.0f, 0, false, 0x20000000); } } if (c.Item_IsWeaponInHand(6, -1)) { c.SoundPlay(c.sfxSawStart, 1.0f); }) // FUNCTION: SHH 0x10b9dc50 // STUB: SHH360 0x82e6aca8
+	SCRIPT_SEQUENCE_EVENT(seq_OnBack_GetUp, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Enter), if (!c.Player_Controlled() || c.GetID() != c.GetPlayerID()) { if (c.InReactionForAmountOfTime(0.5f)) { c.Immunity(99, 0.0f, 0.0f, 0, false, 0x20000000); } } if (c.Item_IsWeaponInHand(6, -1)) { c.SoundPlay(c.sfxSawStart, 1.0f); }) // FUNCTION: SHH 0x10b9dc50 // FUNCTION: SHH360 0x82e6aca8
 
 
 
@@ -383,7 +383,7 @@ SCRIPT_SEQUENCE_EVENTS(seq_OnBack_GetUp) // FUNCTION: SHH 0x10b9da60 // FUNCTION
 
 		c.ClearImmunity(0);
 
-		c.rGetUp_AnimSpeed = 1.0f; c.GrowingBound_Enable(false, 0, 0.1f);) // FUNCTION: SHH 0x10b9dd00 // STUB: SHH360 0x82e6ad88
+		c.rGetUp_AnimSpeed = 1.0f; c.GrowingBound_Enable(false, 0, 0.1f);) // FUNCTION: SHH 0x10b9dd00 // FUNCTION: SHH360 0x82e6ad88
 	SCRIPT_SEQUENCE_EVENT(seq_OnBack_GetUp, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.BlendFromCommittedState(-1, -1);) // FUNCTION: SHH 0x10b9dd50 // FUNCTION: SHH360 0x82e6ade0
 
 
@@ -417,7 +417,7 @@ SCRIPT_SEQUENCE_INIT(seq_OnFront_GetUp) // FUNCTION: SHH 0x10b9def0 // FUNCTION:
 
 SCRIPT_SEQUENCE_EVENTS(seq_OnFront_GetUp) // FUNCTION: SHH 0x10b9df20 // FUNCTION: SHH360 0x82e6c390
 	SCRIPT_SEQUENCE_EVENT(seq_OnFront_GetUp, char_script_Human, TDummyCondition condition, ) // FUNCTION: SHH 0x10b9e0a0 // FUNCTION: SHH360 0x82e6aee8
-	SCRIPT_SEQUENCE_EVENT(seq_OnFront_GetUp, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Enter), if (!c.Player_Controlled() || c.GetID() != c.GetPlayerID()) { if (c.InReactionForAmountOfTime(2.0f)) { c.Immunity(99, 0.0f, 0.0f, 0, false, 0x20000000); } } if (c.Item_IsWeaponInHand(6, -1)) { c.SoundPlay(c.sfxSawStart, 1.0f); }) // FUNCTION: SHH 0x10b9e0c0 // STUB: SHH360 0x82e6aef0
+	SCRIPT_SEQUENCE_EVENT(seq_OnFront_GetUp, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Enter), if (!c.Player_Controlled() || c.GetID() != c.GetPlayerID()) { if (c.InReactionForAmountOfTime(2.0f)) { c.Immunity(99, 0.0f, 0.0f, 0, false, 0x20000000); } } if (c.Item_IsWeaponInHand(6, -1)) { c.SoundPlay(c.sfxSawStart, 1.0f); }) // FUNCTION: SHH 0x10b9e0c0 // FUNCTION: SHH360 0x82e6aef0
 
 
 
@@ -454,7 +454,7 @@ SCRIPT_SEQUENCE_INIT(seq_OnBack_GetUp_Fast) // FUNCTION: SHH 0x10b9e2b0 // FUNCT
 
 SCRIPT_SEQUENCE_EVENTS(seq_OnBack_GetUp_Fast) // FUNCTION: SHH 0x10b9e2f0 // FUNCTION: SHH360 0x82e6c538
 	SCRIPT_SEQUENCE_EVENT(seq_OnBack_GetUp_Fast, char_script_Human, TDummyCondition condition, ) // FUNCTION: SHH 0x10b9e470 // FUNCTION: SHH360 0x82e6b018
-	SCRIPT_SEQUENCE_EVENT(seq_OnBack_GetUp_Fast, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Enter), if (!c.Player_Controlled() || c.GetID() != c.GetPlayerID()) { if (c.InReactionForAmountOfTime(2.0f)) { c.Immunity(99, 0.0f, 0.0f, 0, false, 0x20000000); } } if (c.Item_IsWeaponInHand(6, -1)) { c.SoundPlay(c.sfxSawStart, 1.0f); }) // FUNCTION: SHH 0x10b9e490 // STUB: SHH360 0x82e6b020
+	SCRIPT_SEQUENCE_EVENT(seq_OnBack_GetUp_Fast, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Enter), if (!c.Player_Controlled() || c.GetID() != c.GetPlayerID()) { if (c.InReactionForAmountOfTime(2.0f)) { c.Immunity(99, 0.0f, 0.0f, 0, false, 0x20000000); } } if (c.Item_IsWeaponInHand(6, -1)) { c.SoundPlay(c.sfxSawStart, 1.0f); }) // FUNCTION: SHH 0x10b9e490 // FUNCTION: SHH360 0x82e6b020
 
 
 
@@ -490,7 +490,7 @@ SCRIPT_SEQUENCE_INIT(seq_OnFront_GetUp_Fast) // FUNCTION: SHH 0x10b9e680 // FUNC
 
 SCRIPT_SEQUENCE_EVENTS(seq_OnFront_GetUp_Fast) // FUNCTION: SHH 0x10b9e6c0 // FUNCTION: SHH360 0x82e6c6e0
 	SCRIPT_SEQUENCE_EVENT(seq_OnFront_GetUp_Fast, char_script_Human, TDummyCondition condition, ) // FUNCTION: SHH 0x10b9e840 // FUNCTION: SHH360 0x82e6b148
-	SCRIPT_SEQUENCE_EVENT(seq_OnFront_GetUp_Fast, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Enter), if (!c.Player_Controlled() || c.GetID() != c.GetPlayerID()) { if (c.InReactionForAmountOfTime(2.0f)) { c.Immunity(99, 0.0f, 0.0f, 0, false, 0x20000000); } } if (c.Item_IsWeaponInHand(6, -1)) { c.SoundPlay(c.sfxSawStart, 1.0f); }) // FUNCTION: SHH 0x10b9e860 // STUB: SHH360 0x82e6b150
+	SCRIPT_SEQUENCE_EVENT(seq_OnFront_GetUp_Fast, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Enter), if (!c.Player_Controlled() || c.GetID() != c.GetPlayerID()) { if (c.InReactionForAmountOfTime(2.0f)) { c.Immunity(99, 0.0f, 0.0f, 0, false, 0x20000000); } } if (c.Item_IsWeaponInHand(6, -1)) { c.SoundPlay(c.sfxSawStart, 1.0f); }) // FUNCTION: SHH 0x10b9e860 // FUNCTION: SHH360 0x82e6b150
 
 
 

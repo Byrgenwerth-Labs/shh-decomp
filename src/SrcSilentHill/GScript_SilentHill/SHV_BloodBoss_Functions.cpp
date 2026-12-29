@@ -16,7 +16,7 @@ static const int kBloodBossStunScore = 11;
 
 
 
-void char_script_BloodBoss::SwitchToBBQuadStance() // FUNCTION: SHH 0x10937c90 // STUB: SHH360 0x82cbbf30
+void char_script_BloodBoss::SwitchToBBQuadStance() // FUNCTION: SHH 0x10937c90 // FUNCTION: SHH360 0x82cbbf30
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_BloodBoss);
 	c.bIsBiped = false;
@@ -61,7 +61,7 @@ void char_script_BloodBoss::SwitchToBBQuadStance() // FUNCTION: SHH 0x10937c90 /
 
 
 
-void char_script_BloodBoss::BBQuadSetLevelSide() // FUNCTION: SHH 0x10937dc0 // STUB: SHH360 0x82cbc678
+void char_script_BloodBoss::BBQuadSetLevelSide() // FUNCTION: SHH 0x10937dc0 // FUNCTION: SHH360 0x82cbc678
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_BloodBoss);
 	if (!c.bIsBiped)
@@ -307,7 +307,7 @@ void char_script_BloodBoss::BBQuadStrafeBehavior() // FUNCTION: SHH 0x109388c0 /
 
 
 
-void char_script_BloodBoss::SetQuadOnCeiling(bool bOnCeiling) // FUNCTION: SHH 0x10938de0 // STUB: SHH360 0x82cbc030
+void char_script_BloodBoss::SetQuadOnCeiling(bool bOnCeiling) // FUNCTION: SHH 0x10938de0 // FUNCTION: SHH360 0x82cbc030
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_BloodBoss);
 	if (bOnCeiling)
@@ -457,7 +457,7 @@ void char_script_BloodBoss::TriggerAppropriateGoto() // FUNCTION: SHH 0x10938f50
 
 
 
-void char_script_BloodBoss::SetBBTargetBone() // FUNCTION: SHH 0x10939580 // STUB: SHH360 0x82cbd268
+void char_script_BloodBoss::SetBBTargetBone() // FUNCTION: SHH 0x10939580 // FUNCTION: SHH360 0x82cbd268
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_BloodBoss);
 	if (!c.GetCurrentState() || c.GetCurrentState()->GetScore() != kBloodBossStunScore)
@@ -531,7 +531,7 @@ void char_script_BloodBoss::SetBBTargetBone() // FUNCTION: SHH 0x10939580 // STU
 
 
 
-int char_script_BloodBoss::GetBBTargBoneSet() // FUNCTION: SHH 0x10939740 // STUB: SHH360 0x82cbd418
+int char_script_BloodBoss::GetBBTargBoneSet() // FUNCTION: SHH 0x10939740 // FUNCTION: SHH360 0x82cbd418
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_BloodBoss);
 	int iTargBoneSet = -1;

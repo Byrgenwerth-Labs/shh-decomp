@@ -36,7 +36,7 @@ names.Add("PyramidHead"); names.Add("Nightmare"); names.Add("BaseCharacter"); na
 	virtual void HandleWoundDamageType(bool& bHandled, EAICharClass& attackerCharacterClass, TIDString& weaponName, unsigned int& hitLocation, TIDString& damageType, short boneIndex, const TVector& impactPos, const TVector& impactNormal, int& powerLevel);
 	virtual void AddStates();
 	bool bPyramidHeadJog;
-	virtual void InitLocals() // FUNCTION: SHH 0x10a61180 // STUB: SHH360 0x82d90b50
+	virtual void InitLocals() // FUNCTION: SHH 0x10a61180 // FUNCTION: SHH360 0x82d90b50
 	{
 		parent::InitLocals();
 		sIdle = sq_idx_PH_Idle;

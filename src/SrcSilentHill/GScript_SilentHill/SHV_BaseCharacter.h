@@ -69,12 +69,12 @@ struct char_script_BaseCharacter : public scripting::TScriptCharacter
 	virtual TTypeInfoPrim GetTypeInfo() const { return GetRTTI(); } // FUNCTION: SHH 0x108d05c0 // FUNCTION: SHH360 0x82c66b50
 	typedef scripting::TScriptCharacter Parent;
 	virtual bool IsTypeOf(TTypeInfoPrim aTypeInfo) const { return GetRTTI() == aTypeInfo || Parent::IsTypeOf(aTypeInfo); } // FUNCTION: SHH 0x108d05f0 // FUNCTION: SHH360 0x82c66b88
-	virtual TTypeInfoPrim GetParentTypeInfo() const { return Parent::GetRTTI(); } // FUNCTION: SHH 0x108d0710 // STUB: SHH360 0x82c66c18
+	virtual TTypeInfoPrim GetParentTypeInfo() const { return Parent::GetRTTI(); } // FUNCTION: SHH 0x108d0710 // FUNCTION: SHH360 0x82c66c18
 	static const char* GetRTTIName();
 	virtual const char* GetTypeName() { return "char_script_BaseCharacter"; } // FUNCTION: SHH 0x108d0740 // FUNCTION: SHH360 0x82c66790
 	static const char_script_BaseCharacter* CheckRTTI();
 	typedef scripting::TScriptCharacter parent;
-	char_script_BaseCharacter(scripting::TScriptCharacterDef* scriptDef) : parent(scriptDef) {} // FUNCTION: SHH 0x108d00b0 // STUB: SHH360 0x82c66680
+	char_script_BaseCharacter(scripting::TScriptCharacterDef* scriptDef) : parent(scriptDef) {} // FUNCTION: SHH 0x108d00b0 // FUNCTION: SHH360 0x82c66680
 	virtual const char* GetScriptName() const { return "BaseCharacter"; } // FUNCTION: SHH 0x108d0760 // FUNCTION: SHH360 0x82c667a0
 	virtual void GetHierarchyNames(TArray<char const *>& names) { names.Add("BaseCharacter"); names.Add("base"); } // FUNCTION: SHH 0x108d0780 // FUNCTION: SHH360 0x82c6e418
 	virtual void PreCache();

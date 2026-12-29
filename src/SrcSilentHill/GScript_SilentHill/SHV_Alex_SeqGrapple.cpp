@@ -18,7 +18,7 @@ SCRIPT_SEQUENCE_INIT(seq_Alex_Finisher_Feral_Knife_GA) // FUNCTION: SHH 0x108e90
 
 SCRIPT_SEQUENCE_EVENTS(seq_Alex_Finisher_Feral_Knife_GA) // FUNCTION: SHH 0x108e90e0 // FUNCTION: SHH360 0x82c81658
 	SCRIPT_SEQUENCE_EVENT(seq_Alex_Finisher_Feral_Knife_GA, char_script_Alex, TDummyCondition condition, ) // FUNCTION: SHH 0x108e91c0 // FUNCTION: SHH360 0x82c7f0c8
-	SCRIPT_SEQUENCE_EVENT(seq_Alex_Finisher_Feral_Knife_GA, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Immunity(100, 0.0f, 0.0f, 0, false, 0x20000000); c.Grapple_Grab(true, false, false); c.AnimCam_RandomPlay(c.GA_ALX_Knife_FRL_Finisher_CAM, 0.0f, 0.0f, false, ITP_LINEAR, true);) // FUNCTION: SHH 0x108e91e0 // STUB: SHH360 0x82c7f0d0
+	SCRIPT_SEQUENCE_EVENT(seq_Alex_Finisher_Feral_Knife_GA, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Immunity(100, 0.0f, 0.0f, 0, false, 0x20000000); c.Grapple_Grab(true, false, false); c.AnimCam_RandomPlay(c.GA_ALX_Knife_FRL_Finisher_CAM, 0.0f, 0.0f, false, ITP_LINEAR, true);) // FUNCTION: SHH 0x108e91e0 // FUNCTION: SHH360 0x82c7f0d0
 
 
 
@@ -52,7 +52,7 @@ SCRIPT_SEQUENCE_INIT(seq_Alex_Finisher_Feral_Pipe_GA) // FUNCTION: SHH 0x108e935
 
 SCRIPT_SEQUENCE_EVENTS(seq_Alex_Finisher_Feral_Pipe_GA) // FUNCTION: SHH 0x108e9400 // FUNCTION: SHH360 0x82c81748
 	SCRIPT_SEQUENCE_EVENT(seq_Alex_Finisher_Feral_Pipe_GA, char_script_Alex, TDummyCondition condition, ) // FUNCTION: SHH 0x108e9580 // FUNCTION: SHH360 0x82c7f1f0
-	SCRIPT_SEQUENCE_EVENT(seq_Alex_Finisher_Feral_Pipe_GA, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Immunity(100, 0.0f, 0.0f, 0, false, 0x20000000); c.Grapple_Grab(true, false, false); c.AnimCam_RandomPlay(c.GA_ALX_Pipe_FRL_Finisher_CAM, 0.0f, 0.0f, false, ITP_LINEAR, true);) // FUNCTION: SHH 0x108e95a0 // STUB: SHH360 0x82c7f1f8
+	SCRIPT_SEQUENCE_EVENT(seq_Alex_Finisher_Feral_Pipe_GA, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Immunity(100, 0.0f, 0.0f, 0, false, 0x20000000); c.Grapple_Grab(true, false, false); c.AnimCam_RandomPlay(c.GA_ALX_Pipe_FRL_Finisher_CAM, 0.0f, 0.0f, false, ITP_LINEAR, true);) // FUNCTION: SHH 0x108e95a0 // FUNCTION: SHH360 0x82c7f1f8
 
 
 
@@ -120,7 +120,7 @@ SCRIPT_SEQUENCE_INIT(seq_Alex_Finisher_Feral_Axe_GA) // FUNCTION: SHH 0x108e9a40
 
 SCRIPT_SEQUENCE_EVENTS(seq_Alex_Finisher_Feral_Axe_GA) // FUNCTION: SHH 0x108e9af0 // FUNCTION: SHH360 0x82c819a8
 	SCRIPT_SEQUENCE_EVENT(seq_Alex_Finisher_Feral_Axe_GA, char_script_Alex, TDummyCondition condition, ) // FUNCTION: SHH 0x108e9bd0 // FUNCTION: SHH360 0x82c7f3f0
-	SCRIPT_SEQUENCE_EVENT(seq_Alex_Finisher_Feral_Axe_GA, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Immunity(100, 0.0f, 0.0f, 0, false, 0x20000000); c.Grapple_Grab(true, false, false); c.AnimCam_RandomPlay(c.GA_ALX_Axe_FRL_Finisher_Cam, 0.0f, 0.0f, false, ITP_LINEAR, true);) // FUNCTION: SHH 0x108e9bf0 // STUB: SHH360 0x82c7f3f8
+	SCRIPT_SEQUENCE_EVENT(seq_Alex_Finisher_Feral_Axe_GA, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Immunity(100, 0.0f, 0.0f, 0, false, 0x20000000); c.Grapple_Grab(true, false, false); c.AnimCam_RandomPlay(c.GA_ALX_Axe_FRL_Finisher_Cam, 0.0f, 0.0f, false, ITP_LINEAR, true);) // FUNCTION: SHH 0x108e9bf0 // FUNCTION: SHH360 0x82c7f3f8
 
 
 
@@ -154,7 +154,7 @@ SCRIPT_SEQUENCE_INIT(seq_Alex_Finisher_Axehead_Pipe_GA) // FUNCTION: SHH 0x108e9
 
 SCRIPT_SEQUENCE_EVENTS(seq_Alex_Finisher_Axehead_Pipe_GA) // FUNCTION: SHH 0x108e9e10 // FUNCTION: SHH360 0x82c81a98
 	SCRIPT_SEQUENCE_EVENT(seq_Alex_Finisher_Axehead_Pipe_GA, char_script_Alex, TDummyCondition condition, ) // FUNCTION: SHH 0x108ea0e0 // FUNCTION: SHH360 0x82c7f518
-	SCRIPT_SEQUENCE_EVENT(seq_Alex_Finisher_Axehead_Pipe_GA, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Immunity(100, 0.0f, 0.0f, 0, false, 0x20000000); c.Grapple_Grab(true, false, false); c.AnimCam_RandomPlay(c.GA_ALX_Pipe_AHD_Finisher_Cam, 0.0f, 0.0f, false, ITP_LINEAR, true);) // FUNCTION: SHH 0x108ea100 // STUB: SHH360 0x82c7f520
+	SCRIPT_SEQUENCE_EVENT(seq_Alex_Finisher_Axehead_Pipe_GA, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Immunity(100, 0.0f, 0.0f, 0, false, 0x20000000); c.Grapple_Grab(true, false, false); c.AnimCam_RandomPlay(c.GA_ALX_Pipe_AHD_Finisher_Cam, 0.0f, 0.0f, false, ITP_LINEAR, true);) // FUNCTION: SHH 0x108ea100 // FUNCTION: SHH360 0x82c7f520
 
 
 
@@ -176,7 +176,7 @@ SCRIPT_SEQUENCE_EVENTS(seq_Alex_Finisher_Axehead_Pipe_GA) // FUNCTION: SHH 0x108
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_Alex_Finisher_Axehead_Pipe_GA, char_script_Alex, TFrameRangeCondition condition(100, 170, -1), ) // FUNCTION: SHH 0x108ea2b0 // FUNCTION: SHH360 0x82c7f6a0
-	SCRIPT_SEQUENCE_EVENT(seq_Alex_Finisher_Axehead_Pipe_GA, char_script_Alex, TFrameRangeCondition condition(171, 171, 0), c.FX_ScreenShake(0, 0.4f, 5.0f, 20.0f, 0.2f); c.FX_SpawnTransient(c.fxGroundAttackDust, TIDStringLiteral("IDS_FX_DUST_BODY_FALL-LG")); c.FX_AttachBone(c.fxGroundAttackDust, TIDStringLiteral("bind_leftHand"), false, 0); c.FX_SendEvent(c.fxGroundAttackDust, PEM_TRIGGER);) // FUNCTION: SHH 0x108ea2d0 // STUB: SHH360 0x82c7f6a8
+	SCRIPT_SEQUENCE_EVENT(seq_Alex_Finisher_Axehead_Pipe_GA, char_script_Alex, TFrameRangeCondition condition(171, 171, 0), c.FX_ScreenShake(0, 0.4f, 5.0f, 20.0f, 0.2f); c.FX_SpawnTransient(c.fxGroundAttackDust, TIDStringLiteral("IDS_FX_DUST_BODY_FALL-LG")); c.FX_AttachBone(c.fxGroundAttackDust, TIDStringLiteral("bind_leftHand"), false, 0); c.FX_SendEvent(c.fxGroundAttackDust, PEM_TRIGGER);) // FUNCTION: SHH 0x108ea2d0 // FUNCTION: SHH360 0x82c7f6a8
 
 
 
@@ -202,7 +202,7 @@ SCRIPT_SEQUENCE_INIT(seq_Alex_Finisher_Axehead_Knife_GA) // FUNCTION: SHH 0x108e
 
 SCRIPT_SEQUENCE_EVENTS(seq_Alex_Finisher_Axehead_Knife_GA) // FUNCTION: SHH 0x108ea530 // FUNCTION: SHH360 0x82c81d30
 	SCRIPT_SEQUENCE_EVENT(seq_Alex_Finisher_Axehead_Knife_GA, char_script_Alex, TDummyCondition condition, ) // FUNCTION: SHH 0x108ea6b0 // FUNCTION: SHH360 0x82c7f780
-	SCRIPT_SEQUENCE_EVENT(seq_Alex_Finisher_Axehead_Knife_GA, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Immunity(100, 0.0f, 0.0f, 0, false, 0x20000000); c.Grapple_Grab(true, false, false); c.AnimCam_RandomPlay(c.GA_ALX_Knife_AHD_Finisher_CAM, 0.0f, 0.0f, false, ITP_LINEAR, true); bFlipped = false;) // FUNCTION: SHH 0x108ea6d0 // STUB: SHH360 0x82c7f788
+	SCRIPT_SEQUENCE_EVENT(seq_Alex_Finisher_Axehead_Knife_GA, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Immunity(100, 0.0f, 0.0f, 0, false, 0x20000000); c.Grapple_Grab(true, false, false); c.AnimCam_RandomPlay(c.GA_ALX_Knife_AHD_Finisher_CAM, 0.0f, 0.0f, false, ITP_LINEAR, true); bFlipped = false;) // FUNCTION: SHH 0x108ea6d0 // FUNCTION: SHH360 0x82c7f788
 
 
 
@@ -244,7 +244,7 @@ SCRIPT_SEQUENCE_INIT(seq_Alex_Finisher_Axehead_Axe_GA) // FUNCTION: SHH 0x108ea8
 
 SCRIPT_SEQUENCE_EVENTS(seq_Alex_Finisher_Axehead_Axe_GA) // FUNCTION: SHH 0x108ea940 // FUNCTION: SHH360 0x82c81ea0
 	SCRIPT_SEQUENCE_EVENT(seq_Alex_Finisher_Axehead_Axe_GA, char_script_Alex, TDummyCondition condition, ) // FUNCTION: SHH 0x108eab60 // FUNCTION: SHH360 0x82c7f900
-	SCRIPT_SEQUENCE_EVENT(seq_Alex_Finisher_Axehead_Axe_GA, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Immunity(100, 0.0f, 0.0f, 0, false, 0x20000000); c.Grapple_Grab(true, false, false); c.AnimCam_RandomPlay(c.GA_ALX_Axe_AHD_Finisher_CAM, 0.0f, 0.0f, false, ITP_LINEAR, true);) // FUNCTION: SHH 0x108eab80 // STUB: SHH360 0x82c7f908
+	SCRIPT_SEQUENCE_EVENT(seq_Alex_Finisher_Axehead_Axe_GA, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Immunity(100, 0.0f, 0.0f, 0, false, 0x20000000); c.Grapple_Grab(true, false, false); c.AnimCam_RandomPlay(c.GA_ALX_Axe_AHD_Finisher_CAM, 0.0f, 0.0f, false, ITP_LINEAR, true);) // FUNCTION: SHH 0x108eab80 // FUNCTION: SHH360 0x82c7f908
 
 
 
@@ -300,7 +300,7 @@ SCRIPT_SEQUENCE_INIT(seq_Alex_Finisher_Nurse_Knife_GA) // FUNCTION: SHH 0x108ead
 
 SCRIPT_SEQUENCE_EVENTS(seq_Alex_Finisher_Nurse_Knife_GA) // FUNCTION: SHH 0x108eaea0 // FUNCTION: SHH360 0x82c820a0
 	SCRIPT_SEQUENCE_EVENT(seq_Alex_Finisher_Nurse_Knife_GA, char_script_Alex, TDummyCondition condition, ) // FUNCTION: SHH 0x108eb0c0 // FUNCTION: SHH360 0x82c7fae8
-	SCRIPT_SEQUENCE_EVENT(seq_Alex_Finisher_Nurse_Knife_GA, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Immunity(100, 0.0f, 0.0f, 0, false, 0x20000000); c.AI_NotifySound(8192, 1.0f, false, 0, 0, false); c.Grapple_Grab(true, false, false); c.AnimCam_RandomPlay(c.Cam_alx_knife_nrs_finisher, 0.0f, 0.0f, false, ITP_LINEAR, true);) // FUNCTION: SHH 0x108eb0e0 // STUB: SHH360 0x82c7faf0
+	SCRIPT_SEQUENCE_EVENT(seq_Alex_Finisher_Nurse_Knife_GA, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Immunity(100, 0.0f, 0.0f, 0, false, 0x20000000); c.AI_NotifySound(8192, 1.0f, false, 0, 0, false); c.Grapple_Grab(true, false, false); c.AnimCam_RandomPlay(c.Cam_alx_knife_nrs_finisher, 0.0f, 0.0f, false, ITP_LINEAR, true);) // FUNCTION: SHH 0x108eb0e0 // FUNCTION: SHH360 0x82c7faf0
 
 
 
@@ -342,7 +342,7 @@ SCRIPT_SEQUENCE_INIT(seq_Alex_Finisher_Nurse_Pipe_GA) // FUNCTION: SHH 0x108eb37
 
 SCRIPT_SEQUENCE_EVENTS(seq_Alex_Finisher_Nurse_Pipe_GA) // FUNCTION: SHH 0x108eb420 // FUNCTION: SHH360 0x82c822a8
 	SCRIPT_SEQUENCE_EVENT(seq_Alex_Finisher_Nurse_Pipe_GA, char_script_Alex, TDummyCondition condition, ) // FUNCTION: SHH 0x108eb640 // FUNCTION: SHH360 0x82c7fcc0
-	SCRIPT_SEQUENCE_EVENT(seq_Alex_Finisher_Nurse_Pipe_GA, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Immunity(100, 0.0f, 0.0f, 0, false, 0x20000000); c.Grapple_Grab(true, false, false); c.AnimCam_RandomPlay(c.Cam_alx_pipe_nrs_finisher, 0.0f, 0.0f, false, ITP_LINEAR, true);) // FUNCTION: SHH 0x108eb660 // STUB: SHH360 0x82c7fcc8
+	SCRIPT_SEQUENCE_EVENT(seq_Alex_Finisher_Nurse_Pipe_GA, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Immunity(100, 0.0f, 0.0f, 0, false, 0x20000000); c.Grapple_Grab(true, false, false); c.AnimCam_RandomPlay(c.Cam_alx_pipe_nrs_finisher, 0.0f, 0.0f, false, ITP_LINEAR, true);) // FUNCTION: SHH 0x108eb660 // FUNCTION: SHH360 0x82c7fcc8
 
 
 
@@ -381,7 +381,7 @@ SCRIPT_SEQUENCE_INIT(seq_Alex_Finisher_Nurse_Axe_GA) // FUNCTION: SHH 0x108eb8b0
 
 SCRIPT_SEQUENCE_EVENTS(seq_Alex_Finisher_Nurse_Axe_GA) // FUNCTION: SHH 0x108eb960 // FUNCTION: SHH360 0x82c824b0
 	SCRIPT_SEQUENCE_EVENT(seq_Alex_Finisher_Nurse_Axe_GA, char_script_Alex, TDummyCondition condition, ) // FUNCTION: SHH 0x108ebb80 // FUNCTION: SHH360 0x82c7fe58
-	SCRIPT_SEQUENCE_EVENT(seq_Alex_Finisher_Nurse_Axe_GA, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Immunity(100, 0.0f, 0.0f, 0, false, 0x20000000); c.Grapple_Grab(true, false, false); c.AnimCam_RandomPlay(c.Cam_Axe_NRS_Finisher, 0.0f, 0.0f, false, ITP_LINEAR, true);) // FUNCTION: SHH 0x108ebba0 // STUB: SHH360 0x82c7fe60
+	SCRIPT_SEQUENCE_EVENT(seq_Alex_Finisher_Nurse_Axe_GA, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Immunity(100, 0.0f, 0.0f, 0, false, 0x20000000); c.Grapple_Grab(true, false, false); c.AnimCam_RandomPlay(c.Cam_Axe_NRS_Finisher, 0.0f, 0.0f, false, ITP_LINEAR, true);) // FUNCTION: SHH 0x108ebba0 // FUNCTION: SHH360 0x82c7fe60
 
 
 
@@ -420,7 +420,7 @@ SCRIPT_SEQUENCE_INIT(seq_Alex_Finisher_Nurse_Saw_GA) // FUNCTION: SHH 0x108ebdf0
 
 SCRIPT_SEQUENCE_EVENTS(seq_Alex_Finisher_Nurse_Saw_GA) // FUNCTION: SHH 0x108ebea0 // FUNCTION: SHH360 0x82c826b0
 	SCRIPT_SEQUENCE_EVENT(seq_Alex_Finisher_Nurse_Saw_GA, char_script_Alex, TDummyCondition condition, ) // FUNCTION: SHH 0x108ec0c0 // FUNCTION: SHH360 0x82c7fff0
-	SCRIPT_SEQUENCE_EVENT(seq_Alex_Finisher_Nurse_Saw_GA, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Immunity(100, 0.0f, 0.0f, 0, false, 0x20000000); c.Grapple_Grab(true, false, false); c.AnimCam_RandomPlay(c.Cam_alx_saw_nrs_finisher, 0.0f, 1.0f, false, ITP_LINEAR, true);) // FUNCTION: SHH 0x108ec0e0 // STUB: SHH360 0x82c7fff8
+	SCRIPT_SEQUENCE_EVENT(seq_Alex_Finisher_Nurse_Saw_GA, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Immunity(100, 0.0f, 0.0f, 0, false, 0x20000000); c.Grapple_Grab(true, false, false); c.AnimCam_RandomPlay(c.Cam_alx_saw_nrs_finisher, 0.0f, 1.0f, false, ITP_LINEAR, true);) // FUNCTION: SHH 0x108ec0e0 // FUNCTION: SHH360 0x82c7fff8
 
 
 
@@ -464,7 +464,7 @@ SCRIPT_SEQUENCE_INIT(seq_Alex_Finisher_Smog_Knife_GA) // FUNCTION: SHH 0x108ec33
 
 SCRIPT_SEQUENCE_EVENTS(seq_Alex_Finisher_Smog_Knife_GA) // FUNCTION: SHH 0x108ec3d0 // FUNCTION: SHH360 0x82c828b8
 	SCRIPT_SEQUENCE_EVENT(seq_Alex_Finisher_Smog_Knife_GA, char_script_Alex, TDummyCondition condition, ) // FUNCTION: SHH 0x108ec4b0 // FUNCTION: SHH360 0x82c80188
-	SCRIPT_SEQUENCE_EVENT(seq_Alex_Finisher_Smog_Knife_GA, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Immunity(100, 0.0f, 0.0f, 0, false, 0x20000000); c.Grapple_Grab(true, false, false); c.AnimCam_RandomPlay(c.GA_ALX_Knife_SMG_Finisher_CAM, 0.0f, 0.0f, false, ITP_LINEAR, true);) // FUNCTION: SHH 0x108ec4d0 // STUB: SHH360 0x82c80190
+	SCRIPT_SEQUENCE_EVENT(seq_Alex_Finisher_Smog_Knife_GA, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Immunity(100, 0.0f, 0.0f, 0, false, 0x20000000); c.Grapple_Grab(true, false, false); c.AnimCam_RandomPlay(c.GA_ALX_Knife_SMG_Finisher_CAM, 0.0f, 0.0f, false, ITP_LINEAR, true);) // FUNCTION: SHH 0x108ec4d0 // FUNCTION: SHH360 0x82c80190
 
 
 
@@ -497,7 +497,7 @@ SCRIPT_SEQUENCE_INIT(seq_Alex_Finisher_Smog_Pipe_GA) // FUNCTION: SHH 0x108ec640
 
 SCRIPT_SEQUENCE_EVENTS(seq_Alex_Finisher_Smog_Pipe_GA) // FUNCTION: SHH 0x108ec6e0 // FUNCTION: SHH360 0x82c829a8
 	SCRIPT_SEQUENCE_EVENT(seq_Alex_Finisher_Smog_Pipe_GA, char_script_Alex, TDummyCondition condition, ) // FUNCTION: SHH 0x108ec7c0 // FUNCTION: SHH360 0x82c802b0
-	SCRIPT_SEQUENCE_EVENT(seq_Alex_Finisher_Smog_Pipe_GA, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Immunity(100, 0.0f, 0.0f, 0, false, 0x20000000); c.Grapple_Grab(true, false, false); c.AnimCam_RandomPlay(c.GA_ALX_Pipe_SMG_Finisher_CAM, 0.0f, 0.0f, false, ITP_LINEAR, true);) // FUNCTION: SHH 0x108ec7e0 // STUB: SHH360 0x82c802b8
+	SCRIPT_SEQUENCE_EVENT(seq_Alex_Finisher_Smog_Pipe_GA, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Immunity(100, 0.0f, 0.0f, 0, false, 0x20000000); c.Grapple_Grab(true, false, false); c.AnimCam_RandomPlay(c.GA_ALX_Pipe_SMG_Finisher_CAM, 0.0f, 0.0f, false, ITP_LINEAR, true);) // FUNCTION: SHH 0x108ec7e0 // FUNCTION: SHH360 0x82c802b8
 
 
 
@@ -530,7 +530,7 @@ SCRIPT_SEQUENCE_INIT(seq_Alex_Finisher_Smog_Axe_GA) // FUNCTION: SHH 0x108ec950 
 
 SCRIPT_SEQUENCE_EVENTS(seq_Alex_Finisher_Smog_Axe_GA) // FUNCTION: SHH 0x108ec9f0 // FUNCTION: SHH360 0x82c82a98
 	SCRIPT_SEQUENCE_EVENT(seq_Alex_Finisher_Smog_Axe_GA, char_script_Alex, TDummyCondition condition, ) // FUNCTION: SHH 0x108ecad0 // FUNCTION: SHH360 0x82c803d8
-	SCRIPT_SEQUENCE_EVENT(seq_Alex_Finisher_Smog_Axe_GA, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Immunity(100, 0.0f, 0.0f, 0, false, 0x20000000); c.Grapple_Grab(true, false, false); c.AnimCam_RandomPlay(c.GA_ALX_Axe_SMG_Finisher_CAM, 0.0f, 0.0f, false, ITP_LINEAR, true);) // FUNCTION: SHH 0x108ecaf0 // STUB: SHH360 0x82c803e0
+	SCRIPT_SEQUENCE_EVENT(seq_Alex_Finisher_Smog_Axe_GA, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Immunity(100, 0.0f, 0.0f, 0, false, 0x20000000); c.Grapple_Grab(true, false, false); c.AnimCam_RandomPlay(c.GA_ALX_Axe_SMG_Finisher_CAM, 0.0f, 0.0f, false, ITP_LINEAR, true);) // FUNCTION: SHH 0x108ecaf0 // FUNCTION: SHH360 0x82c803e0
 
 
 
@@ -565,7 +565,7 @@ SCRIPT_SEQUENCE_INIT(seq_Alex_Sepulcher_Finisher_Attempt) // FUNCTION: SHH 0x108
 
 SCRIPT_SEQUENCE_EVENTS(seq_Alex_Sepulcher_Finisher_Attempt) // FUNCTION: SHH 0x108ecd40 // FUNCTION: SHH360 0x82c82b88
 	SCRIPT_SEQUENCE_EVENT(seq_Alex_Sepulcher_Finisher_Attempt, char_script_Alex, TDummyCondition condition, ) // FUNCTION: SHH 0x108ece00 // FUNCTION: SHH360 0x82c80500
-	SCRIPT_SEQUENCE_EVENT(seq_Alex_Sepulcher_Finisher_Attempt, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::Enter), c.FV.SetGrappleFLTarget(false); c.Sepulcher_Kill(c.stalkTarget); c.SendTriggerEvent(1, false);) // FUNCTION: SHH 0x108ece20 // STUB: SHH360 0x82c80508
+	SCRIPT_SEQUENCE_EVENT(seq_Alex_Sepulcher_Finisher_Attempt, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::Enter), c.FV.SetGrappleFLTarget(false); c.Sepulcher_Kill(c.stalkTarget); c.SendTriggerEvent(1, false);) // FUNCTION: SHH 0x108ece20 // FUNCTION: SHH360 0x82c80508
 
 
 
@@ -593,7 +593,7 @@ SCRIPT_SEQUENCE_INIT(seq_Alex_Pipe_BiPry_Into_GA) // FUNCTION: SHH 0x108ecf40 //
 
 SCRIPT_SEQUENCE_EVENTS(seq_Alex_Pipe_BiPry_Into_GA) // FUNCTION: SHH 0x108ecfe0 // FUNCTION: SHH360 0x82c82c60
 	SCRIPT_SEQUENCE_EVENT(seq_Alex_Pipe_BiPry_Into_GA, char_script_Alex, TDummyCondition condition, ) // FUNCTION: SHH 0x108ed1f0 // FUNCTION: SHH360 0x82c80578
-	SCRIPT_SEQUENCE_EVENT(seq_Alex_Pipe_BiPry_Into_GA, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::Enter), c.StopLayeredSequence(1, 0); c.IV.WeaponToRestore_ID = c.Inventory_GetPickupID(0); c.Inventory_EquipID(c.Weapon_GetID("pipe"), true, 0, false); c.Grapple_Grab(true, false, false); c.Target_Trans("BloodBoss_Pipe_BiPry_Into_GR", 0, 0, false, 0, 0.0f, false, 0);) // FUNCTION: SHH 0x108ed210 // STUB: SHH360 0x82c80580
+	SCRIPT_SEQUENCE_EVENT(seq_Alex_Pipe_BiPry_Into_GA, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::Enter), c.StopLayeredSequence(1, 0); c.IV.WeaponToRestore_ID = c.Inventory_GetPickupID(0); c.Inventory_EquipID(c.Weapon_GetID("pipe"), true, 0, false); c.Grapple_Grab(true, false, false); c.Target_Trans("BloodBoss_Pipe_BiPry_Into_GR", 0, 0, false, 0, 0.0f, false, 0);) // FUNCTION: SHH 0x108ed210 // FUNCTION: SHH360 0x82c80580
 
 
 
@@ -630,7 +630,7 @@ SCRIPT_SEQUENCE_INIT(seq_Alex_Pipe_BiPry_Struggle_GA) // FUNCTION: SHH 0x108ed40
 
 SCRIPT_SEQUENCE_EVENTS(seq_Alex_Pipe_BiPry_Struggle_GA) // FUNCTION: SHH 0x108ed490 // FUNCTION: SHH360 0x82c82e50
 	SCRIPT_SEQUENCE_EVENT(seq_Alex_Pipe_BiPry_Struggle_GA, char_script_Alex, TDummyCondition condition, ) // FUNCTION: SHH 0x108ed570 // FUNCTION: SHH360 0x82c806b0
-	SCRIPT_SEQUENCE_EVENT(seq_Alex_Pipe_BiPry_Struggle_GA, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::Enter), c.iButtonPressCounter = 0; c.rScarletPryTime = TGO::GetTotalElapsedGameTime(); c.Target_Trans("BloodBoss_Pipe_BiPry_Struggle_GR", 0, 0, false, 0, 0.0f, false, 0);) // FUNCTION: SHH 0x108ed590 // STUB: SHH360 0x82c806b8
+	SCRIPT_SEQUENCE_EVENT(seq_Alex_Pipe_BiPry_Struggle_GA, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::Enter), c.iButtonPressCounter = 0; c.rScarletPryTime = TGO::GetTotalElapsedGameTime(); c.Target_Trans("BloodBoss_Pipe_BiPry_Struggle_GR", 0, 0, false, 0, 0.0f, false, 0);) // FUNCTION: SHH 0x108ed590 // FUNCTION: SHH360 0x82c806b8
 
 
 
@@ -642,7 +642,7 @@ SCRIPT_SEQUENCE_EVENTS(seq_Alex_Pipe_BiPry_Struggle_GA) // FUNCTION: SHH 0x108ed
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_Alex_Pipe_BiPry_Struggle_GA, char_script_Alex, TFrameRangeCondition condition(121, -1, -1), ) // FUNCTION: SHH 0x108ed630 // FUNCTION: SHH360 0x82c80758
-SCRIPT_SEQUENCE_TICK(seq_Alex_Pipe_BiPry_Struggle_GA, char_script_Alex) // FUNCTION: SHH 0x108ed650 // STUB: SHH360 0x82c80760
+SCRIPT_SEQUENCE_TICK(seq_Alex_Pipe_BiPry_Struggle_GA, char_script_Alex) // FUNCTION: SHH 0x108ed650 // FUNCTION: SHH360 0x82c80760
 	if (c.Anim_GetTick(0) < 292)
 	{
 		if (c.gbCommand_WasOn(5, 0, 0, 2))
@@ -716,7 +716,7 @@ SCRIPT_SEQUENCE_EVENTS(seq_Alex_Pipe_BiPry_Fail_GA) // FUNCTION: SHH 0x108edb60 
 	SCRIPT_SEQUENCE_EVENT(seq_Alex_Pipe_BiPry_Fail_GA, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::Enter),
 
 		c.Target_Trans("BloodBoss_Pipe_BiPry_Fail_GR", 0, 0, false, 0, 0.0f, false, 0);) // FUNCTION: SHH 0x108edc60 // FUNCTION: SHH360 0x82c808c0
-	SCRIPT_SEQUENCE_EVENT(seq_Alex_Pipe_BiPry_Fail_GA, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::Exit), c.Inventory_EquipID(c.IV.WeaponToRestore_ID, true, 0, false); c.IV.WeaponToRestore_ID = 0; c.ResetCamera(1.0f);) // FUNCTION: SHH 0x108edca0 // STUB: SHH360 0x82c80910
+	SCRIPT_SEQUENCE_EVENT(seq_Alex_Pipe_BiPry_Fail_GA, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::Exit), c.Inventory_EquipID(c.IV.WeaponToRestore_ID, true, 0, false); c.IV.WeaponToRestore_ID = 0; c.ResetCamera(1.0f);) // FUNCTION: SHH 0x108edca0 // FUNCTION: SHH360 0x82c80910
 
 
 
@@ -745,7 +745,7 @@ SCRIPT_SEQUENCE_INIT(seq_Alex_Pipe_QuadStunStab_GA) // FUNCTION: SHH 0x108eddc0 
 
 SCRIPT_SEQUENCE_EVENTS(seq_Alex_Pipe_QuadStunStab_GA) // FUNCTION: SHH 0x108ede60 // FUNCTION: SHH360 0x82c83198
 	SCRIPT_SEQUENCE_EVENT(seq_Alex_Pipe_QuadStunStab_GA, char_script_Alex, TDummyCondition condition, ) // FUNCTION: SHH 0x108edf40 // FUNCTION: SHH360 0x82c80988
-	SCRIPT_SEQUENCE_EVENT(seq_Alex_Pipe_QuadStunStab_GA, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::Enter), c.StopLayeredSequence(1, 0); c.IV.WeaponToRestore_ID = c.Inventory_GetPickupID(0); c.Inventory_EquipID(c.Weapon_GetID("pipe"), true, 0, false); c.Grapple_Grab(true, false, false); c.Target_Trans("BloodBoss_Pipe_QuadStunStab_GR", 0, 0, false, 0, 0.0f, false, 0);) // FUNCTION: SHH 0x108edf60 // STUB: SHH360 0x82c80990
+	SCRIPT_SEQUENCE_EVENT(seq_Alex_Pipe_QuadStunStab_GA, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::Enter), c.StopLayeredSequence(1, 0); c.IV.WeaponToRestore_ID = c.Inventory_GetPickupID(0); c.Inventory_EquipID(c.Weapon_GetID("pipe"), true, 0, false); c.Grapple_Grab(true, false, false); c.Target_Trans("BloodBoss_Pipe_QuadStunStab_GR", 0, 0, false, 0, 0.0f, false, 0);) // FUNCTION: SHH 0x108edf60 // FUNCTION: SHH360 0x82c80990
 
 
 
@@ -754,7 +754,7 @@ SCRIPT_SEQUENCE_EVENTS(seq_Alex_Pipe_QuadStunStab_GA) // FUNCTION: SHH 0x108ede6
 
 
 
-	SCRIPT_SEQUENCE_EVENT(seq_Alex_Pipe_QuadStunStab_GA, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::Exit), if (c.TargetHealth_GetPoints(c.stalkTarget) != 0.0f) { c.Inventory_EquipID(c.IV.WeaponToRestore_ID, true, 0, false); } c.IV.WeaponToRestore_ID = 0; c.ResetCamera(1.0f);) // FUNCTION: SHH 0x108edfe0 // STUB: SHH360 0x82c80a50
+	SCRIPT_SEQUENCE_EVENT(seq_Alex_Pipe_QuadStunStab_GA, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::Exit), if (c.TargetHealth_GetPoints(c.stalkTarget) != 0.0f) { c.Inventory_EquipID(c.IV.WeaponToRestore_ID, true, 0, false); } c.IV.WeaponToRestore_ID = 0; c.ResetCamera(1.0f);) // FUNCTION: SHH 0x108edfe0 // FUNCTION: SHH360 0x82c80a50
 
 
 
@@ -791,7 +791,7 @@ SCRIPT_SEQUENCE_INIT(seq_GA_NDL_Knife_Finish) // FUNCTION: SHH 0x108ee120 // FUN
 
 SCRIPT_SEQUENCE_EVENTS(seq_GA_NDL_Knife_Finish) // FUNCTION: SHH 0x108ee1b0 // FUNCTION: SHH360 0x82c83288
 	SCRIPT_SEQUENCE_EVENT(seq_GA_NDL_Knife_Finish, char_script_Alex, TDummyCondition condition, ) // FUNCTION: SHH 0x108ee330 // FUNCTION: SHH360 0x82c80ae8
-	SCRIPT_SEQUENCE_EVENT(seq_GA_NDL_Knife_Finish, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Immunity(100, 0.0f, 0.0f, 0, false, 0x20000000); c.Grapple_Grab(true, false, false); c.Target_Trans("GR_NDL_Knife_Finish", 0, 0, false, 0, 0.0f, false, 0); c.AnimCam_RandomPlay(c.CAM_GA_NDL_Knife_Finisher, 0.0f, 0.0f, false, ITP_LINEAR, true);) // FUNCTION: SHH 0x108ee350 // STUB: SHH360 0x82c80af0
+	SCRIPT_SEQUENCE_EVENT(seq_GA_NDL_Knife_Finish, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Immunity(100, 0.0f, 0.0f, 0, false, 0x20000000); c.Grapple_Grab(true, false, false); c.Target_Trans("GR_NDL_Knife_Finish", 0, 0, false, 0, 0.0f, false, 0); c.AnimCam_RandomPlay(c.CAM_GA_NDL_Knife_Finisher, 0.0f, 0.0f, false, ITP_LINEAR, true);) // FUNCTION: SHH 0x108ee350 // FUNCTION: SHH360 0x82c80af0
 
 
 
@@ -825,7 +825,7 @@ SCRIPT_SEQUENCE_INIT(seq_GA_NDL_Pipe_Finish) // FUNCTION: SHH 0x108ee520 // FUNC
 
 SCRIPT_SEQUENCE_EVENTS(seq_GA_NDL_Pipe_Finish) // FUNCTION: SHH 0x108ee5b0 // FUNCTION: SHH360 0x82c833f8
 	SCRIPT_SEQUENCE_EVENT(seq_GA_NDL_Pipe_Finish, char_script_Alex, TDummyCondition condition, ) // FUNCTION: SHH 0x108ee730 // FUNCTION: SHH360 0x82c80c20
-	SCRIPT_SEQUENCE_EVENT(seq_GA_NDL_Pipe_Finish, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Immunity(100, 0.0f, 0.0f, 0, false, 0x20000000); c.Grapple_Grab(true, false, false); c.Target_Trans("GR_NDL_Pipe_Finish", 0, 0, false, 0, 0.0f, false, 0); c.AnimCam_RandomPlay(c.CAM_GA_NDL_Pipe_Finisher, 0.0f, 0.0f, false, ITP_LINEAR, true);) // FUNCTION: SHH 0x108ee750 // STUB: SHH360 0x82c80c28
+	SCRIPT_SEQUENCE_EVENT(seq_GA_NDL_Pipe_Finish, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Immunity(100, 0.0f, 0.0f, 0, false, 0x20000000); c.Grapple_Grab(true, false, false); c.Target_Trans("GR_NDL_Pipe_Finish", 0, 0, false, 0, 0.0f, false, 0); c.AnimCam_RandomPlay(c.CAM_GA_NDL_Pipe_Finisher, 0.0f, 0.0f, false, ITP_LINEAR, true);) // FUNCTION: SHH 0x108ee750 // FUNCTION: SHH360 0x82c80c28
 
 
 
@@ -859,7 +859,7 @@ SCRIPT_SEQUENCE_INIT(seq_GA_NDL_Axe_Finish) // FUNCTION: SHH 0x108ee920 // FUNCT
 
 SCRIPT_SEQUENCE_EVENTS(seq_GA_NDL_Axe_Finish) // FUNCTION: SHH 0x108ee9b0 // FUNCTION: SHH360 0x82c83568
 	SCRIPT_SEQUENCE_EVENT(seq_GA_NDL_Axe_Finish, char_script_Alex, TDummyCondition condition, ) // FUNCTION: SHH 0x108eeb30 // FUNCTION: SHH360 0x82c80d58
-	SCRIPT_SEQUENCE_EVENT(seq_GA_NDL_Axe_Finish, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Immunity(100, 0.0f, 0.0f, 0, false, 0x20000000); c.Grapple_Grab(true, false, false); c.Target_Trans("GR_NDL_Axe_Finish", 0, 0, false, 0, 0.0f, false, 0); c.AnimCam_RandomPlay(c.CAM_GA_NDL_Axe_Finisher, 0.0f, 0.0f, false, ITP_LINEAR, true);) // FUNCTION: SHH 0x108eeb50 // STUB: SHH360 0x82c80d60
+	SCRIPT_SEQUENCE_EVENT(seq_GA_NDL_Axe_Finish, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Immunity(100, 0.0f, 0.0f, 0, false, 0x20000000); c.Grapple_Grab(true, false, false); c.Target_Trans("GR_NDL_Axe_Finish", 0, 0, false, 0, 0.0f, false, 0); c.AnimCam_RandomPlay(c.CAM_GA_NDL_Axe_Finisher, 0.0f, 0.0f, false, ITP_LINEAR, true);) // FUNCTION: SHH 0x108eeb50 // FUNCTION: SHH360 0x82c80d60
 
 
 
@@ -924,9 +924,9 @@ SCRIPT_SEQUENCE_INSTANCE(seq_GA_NDL_Axe_Finish) // FUNCTION: SHH360 0x82c84dc8
 
 
 short sq_idx_GA_SAM_Knife_Finish;
-SCRIPT_SEQUENCE(seq_GA_SAM_Knife_Finish, char_script_Alex, "GA_SAM_Knife_Finish", sq_idx_GA_SAM_Knife_Finish) SCRIPT_SEQUENCE_INIT(seq_GA_SAM_Knife_Finish) m_ScriptBinds.Add(TString("charSiam")); m_defaultCategory.Set(_sqcat_grab); m_defaultCategory.Set(_sqcat_fullycommitted); m_animName = "GA_ALX_Knife_SAM_Finisher"; SCRIPT_SEQUENCE_EVENTS(seq_GA_SAM_Knife_Finish) SCRIPT_SEQUENCE_EVENT(seq_GA_SAM_Knife_Finish, char_script_Alex, TDummyCondition condition, ) SCRIPT_SEQUENCE_EVENT(seq_GA_SAM_Knife_Finish, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Immunity(100, 0.0f, 0.0f, 0, false, 0x20000000); c.Grapple_Grab(true, false, false); c.Target_Trans("GR_SAM_Knife_Finish", 0, 0, false, 0, 0.0f, false, 0); if (c.Player_Controlled() && c.GetID() == c.GetPlayerID()) { c.AnimCam_RandomPlay(c.GA_ALX_Knife_SAM_Finisher_CAM, 0.0f, 0.0f, false, ITP_LINEAR, true); }) SCRIPT_SEQUENCE_EVENT(seq_GA_SAM_Knife_Finish, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::Exit), c.ClearImmunity(0); c.AnimCam_StopFinisherCam();) SCRIPT_SEQUENCE_EVENT(seq_GA_SAM_Knife_Finish, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.BlendFromCommittedState(-1, -1);) SCRIPT_SEQUENCE_EVENT(seq_GA_SAM_Knife_Finish, char_script_Alex, TFrameRangeCondition condition(0, 238, -1), ) SCRIPT_SEQUENCE_EVENT(seq_GA_SAM_Knife_Finish, char_script_Alex, TFrameRangeCondition condition(239, 239, 0), c.Grapple_Release();) SCRIPT_SEQUENCE_EVENT(seq_GA_SAM_Knife_Finish, char_script_Alex, TFrameRangeCondition condition(240, -1, -1), ) SCRIPT_SEQUENCE_TICK(seq_GA_SAM_Knife_Finish, char_script_Alex) SCRIPT_SEQUENCE_INSTANCE(seq_GA_SAM_Knife_Finish) short sq_idx_GA_SAM_Pipe_Finish; // FUNCTION: SHH 0x108eecd0 // FUNCTION: SHH 0x108eed20 // FUNCTION: SHH 0x108eedb0 // FUNCTION: SHH 0x108eef30 // FUNCTION: SHH 0x108eef50 // FUNCTION: SHH 0x108ef000 // FUNCTION: SHH 0x108ef030 // FUNCTION: SHH 0x108ef060 // FUNCTION: SHH 0x108ef080 // FUNCTION: SHH 0x108ef0a0 // FUNCTION: SHH 0x108ef0c0 // FUNCTION: SHH360 0x82c84e18 // FUNCTION: SHH360 0x82c85e78 // FUNCTION: SHH360 0x82c836d8 // FUNCTION: SHH360 0x82c80e90 // STUB: SHH360 0x82c80e98 // FUNCTION: SHH360 0x82c80f90 // FUNCTION: SHH360 0x82c80fd0 // FUNCTION: SHH360 0x82c80fe0 // FUNCTION: SHH360 0x82c80fe8 // FUNCTION: SHH360 0x82c80ff0 // FUNCTION: SHH360 0x82c80ff8 // FUNCTION: SHH360 0x82c84e80
-SCRIPT_SEQUENCE(seq_GA_SAM_Pipe_Finish, char_script_Alex, "GA_SAM_Pipe_Finish", sq_idx_GA_SAM_Pipe_Finish) SCRIPT_SEQUENCE_INIT(seq_GA_SAM_Pipe_Finish) m_ScriptBinds.Add(TString("charSiam")); m_defaultCategory.Set(_sqcat_grab); m_defaultCategory.Set(_sqcat_fullycommitted); m_animName = "GA_ALX_Pipe_SAM_Finisher"; SCRIPT_SEQUENCE_EVENTS(seq_GA_SAM_Pipe_Finish) SCRIPT_SEQUENCE_EVENT(seq_GA_SAM_Pipe_Finish, char_script_Alex, TDummyCondition condition, ) SCRIPT_SEQUENCE_EVENT(seq_GA_SAM_Pipe_Finish, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Immunity(100, 0.0f, 0.0f, 0, false, 0x20000000); c.Grapple_Grab(true, false, false); c.Target_Trans("GR_SAM_Pipe_Finish", 0, 0, false, 0, 0.0f, false, 0); if (c.Player_Controlled() && c.GetID() == c.GetPlayerID()) { c.AnimCam_RandomPlay(c.GA_ALX_Pipe_SAM_Finisher_CAM, 0.0f, 0.0f, false, ITP_LINEAR, true); }) SCRIPT_SEQUENCE_EVENT(seq_GA_SAM_Pipe_Finish, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::Exit), c.ClearImmunity(0); c.AnimCam_StopFinisherCam();) SCRIPT_SEQUENCE_EVENT(seq_GA_SAM_Pipe_Finish, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.BlendFromCommittedState(-1, -1);) SCRIPT_SEQUENCE_EVENT(seq_GA_SAM_Pipe_Finish, char_script_Alex, TFrameRangeCondition condition(0, 265, -1), ) SCRIPT_SEQUENCE_EVENT(seq_GA_SAM_Pipe_Finish, char_script_Alex, TFrameRangeCondition condition(266, 266, 0), c.Grapple_Release();) SCRIPT_SEQUENCE_EVENT(seq_GA_SAM_Pipe_Finish, char_script_Alex, TFrameRangeCondition condition(267, -1, -1), ) SCRIPT_SEQUENCE_TICK(seq_GA_SAM_Pipe_Finish, char_script_Alex) SCRIPT_SEQUENCE_INSTANCE(seq_GA_SAM_Pipe_Finish) short sq_idx_GA_SAM_Axe_Finish; // FUNCTION: SHH 0x108ef0f0 // FUNCTION: SHH 0x108ef140 // FUNCTION: SHH 0x108ef1d0 // FUNCTION: SHH 0x108ef350 // FUNCTION: SHH 0x108ef370 // FUNCTION: SHH 0x108ef420 // FUNCTION: SHH 0x108ef450 // FUNCTION: SHH 0x108ef480 // FUNCTION: SHH 0x108ef4a0 // FUNCTION: SHH 0x108ef4c0 // FUNCTION: SHH 0x108ef4e0 // FUNCTION: SHH360 0x82c84ed0 // FUNCTION: SHH360 0x82c85ee8 // FUNCTION: SHH360 0x82c83848 // FUNCTION: SHH360 0x82c81000 // STUB: SHH360 0x82c81008 // FUNCTION: SHH360 0x82c81100 // FUNCTION: SHH360 0x82c81140 // FUNCTION: SHH360 0x82c81150 // FUNCTION: SHH360 0x82c81158 // FUNCTION: SHH360 0x82c81160 // FUNCTION: SHH360 0x82c81168 // FUNCTION: SHH360 0x82c84f38
-SCRIPT_SEQUENCE(seq_GA_SAM_Axe_Finish, char_script_Alex, "GA_SAM_Axe_Finish", sq_idx_GA_SAM_Axe_Finish) SCRIPT_SEQUENCE_INIT(seq_GA_SAM_Axe_Finish) m_ScriptBinds.Add(TString("charSiam")); m_defaultCategory.Set(_sqcat_grab); m_defaultCategory.Set(_sqcat_fullycommitted); m_animName = "GA_ALX_Axe_SAM_Finisher"; SCRIPT_SEQUENCE_EVENTS(seq_GA_SAM_Axe_Finish) SCRIPT_SEQUENCE_EVENT(seq_GA_SAM_Axe_Finish, char_script_Alex, TDummyCondition condition, ) SCRIPT_SEQUENCE_EVENT(seq_GA_SAM_Axe_Finish, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Immunity(100, 0.0f, 0.0f, 0, false, 0x20000000); c.Grapple_Grab(true, false, false); c.Target_Trans("GR_SAM_Axe_Finish", 0, 0, false, 0, 0.0f, false, 0); if (c.Player_Controlled() && c.GetID() == c.GetPlayerID()) { c.AnimCam_RandomPlay(c.GA_ALX_Axe_SAM_Finisher_CAM, 0.0f, 0.0f, false, ITP_LINEAR, true); }) SCRIPT_SEQUENCE_EVENT(seq_GA_SAM_Axe_Finish, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::Exit), c.ClearImmunity(0); c.AnimCam_StopFinisherCam();) SCRIPT_SEQUENCE_EVENT(seq_GA_SAM_Axe_Finish, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.BlendFromCommittedState(-1, -1);) SCRIPT_SEQUENCE_EVENT(seq_GA_SAM_Axe_Finish, char_script_Alex, TFrameRangeCondition condition(0, 133, -1), ) SCRIPT_SEQUENCE_EVENT(seq_GA_SAM_Axe_Finish, char_script_Alex, TFrameRangeCondition condition(134, 134, 0), c.Grapple_Release();) SCRIPT_SEQUENCE_EVENT(seq_GA_SAM_Axe_Finish, char_script_Alex, TFrameRangeCondition condition(135, -1, -1), ) SCRIPT_SEQUENCE_TICK(seq_GA_SAM_Axe_Finish, char_script_Alex) SCRIPT_SEQUENCE_INSTANCE(seq_GA_SAM_Axe_Finish) // FUNCTION: SHH 0x108ef510 // FUNCTION: SHH 0x108ef560 // FUNCTION: SHH 0x108ef5f0 // FUNCTION: SHH 0x108ef770 // FUNCTION: SHH 0x108ef790 // FUNCTION: SHH 0x108ef840 // FUNCTION: SHH 0x108ef870 // FUNCTION: SHH 0x108ef8a0 // FUNCTION: SHH 0x108ef8c0 // FUNCTION: SHH 0x108ef8e0 // FUNCTION: SHH 0x108ef900 // FUNCTION: SHH360 0x82c84f88 // FUNCTION: SHH360 0x82c85f58 // FUNCTION: SHH360 0x82c839b8 // FUNCTION: SHH360 0x82c81170 // STUB: SHH360 0x82c81178 // FUNCTION: SHH360 0x82c81270 // FUNCTION: SHH360 0x82c812b0 // FUNCTION: SHH360 0x82c812c0 // FUNCTION: SHH360 0x82c812c8 // FUNCTION: SHH360 0x82c812d0 // FUNCTION: SHH360 0x82c812d8 // FUNCTION: SHH360 0x82c84ff0
+SCRIPT_SEQUENCE(seq_GA_SAM_Knife_Finish, char_script_Alex, "GA_SAM_Knife_Finish", sq_idx_GA_SAM_Knife_Finish) SCRIPT_SEQUENCE_INIT(seq_GA_SAM_Knife_Finish) m_ScriptBinds.Add(TString("charSiam")); m_defaultCategory.Set(_sqcat_grab); m_defaultCategory.Set(_sqcat_fullycommitted); m_animName = "GA_ALX_Knife_SAM_Finisher"; SCRIPT_SEQUENCE_EVENTS(seq_GA_SAM_Knife_Finish) SCRIPT_SEQUENCE_EVENT(seq_GA_SAM_Knife_Finish, char_script_Alex, TDummyCondition condition, ) SCRIPT_SEQUENCE_EVENT(seq_GA_SAM_Knife_Finish, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Immunity(100, 0.0f, 0.0f, 0, false, 0x20000000); c.Grapple_Grab(true, false, false); c.Target_Trans("GR_SAM_Knife_Finish", 0, 0, false, 0, 0.0f, false, 0); if (c.Player_Controlled() && c.GetID() == c.GetPlayerID()) { c.AnimCam_RandomPlay(c.GA_ALX_Knife_SAM_Finisher_CAM, 0.0f, 0.0f, false, ITP_LINEAR, true); }) SCRIPT_SEQUENCE_EVENT(seq_GA_SAM_Knife_Finish, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::Exit), c.ClearImmunity(0); c.AnimCam_StopFinisherCam();) SCRIPT_SEQUENCE_EVENT(seq_GA_SAM_Knife_Finish, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.BlendFromCommittedState(-1, -1);) SCRIPT_SEQUENCE_EVENT(seq_GA_SAM_Knife_Finish, char_script_Alex, TFrameRangeCondition condition(0, 238, -1), ) SCRIPT_SEQUENCE_EVENT(seq_GA_SAM_Knife_Finish, char_script_Alex, TFrameRangeCondition condition(239, 239, 0), c.Grapple_Release();) SCRIPT_SEQUENCE_EVENT(seq_GA_SAM_Knife_Finish, char_script_Alex, TFrameRangeCondition condition(240, -1, -1), ) SCRIPT_SEQUENCE_TICK(seq_GA_SAM_Knife_Finish, char_script_Alex) SCRIPT_SEQUENCE_INSTANCE(seq_GA_SAM_Knife_Finish) short sq_idx_GA_SAM_Pipe_Finish; // FUNCTION: SHH 0x108eecd0 // FUNCTION: SHH 0x108eed20 // FUNCTION: SHH 0x108eedb0 // FUNCTION: SHH 0x108eef30 // FUNCTION: SHH 0x108eef50 // FUNCTION: SHH 0x108ef000 // FUNCTION: SHH 0x108ef030 // FUNCTION: SHH 0x108ef060 // FUNCTION: SHH 0x108ef080 // FUNCTION: SHH 0x108ef0a0 // FUNCTION: SHH 0x108ef0c0 // FUNCTION: SHH360 0x82c84e18 // FUNCTION: SHH360 0x82c85e78 // FUNCTION: SHH360 0x82c836d8 // FUNCTION: SHH360 0x82c80e90 // FUNCTION: SHH360 0x82c80e98 // FUNCTION: SHH360 0x82c80f90 // FUNCTION: SHH360 0x82c80fd0 // FUNCTION: SHH360 0x82c80fe0 // FUNCTION: SHH360 0x82c80fe8 // FUNCTION: SHH360 0x82c80ff0 // FUNCTION: SHH360 0x82c80ff8 // FUNCTION: SHH360 0x82c84e80
+SCRIPT_SEQUENCE(seq_GA_SAM_Pipe_Finish, char_script_Alex, "GA_SAM_Pipe_Finish", sq_idx_GA_SAM_Pipe_Finish) SCRIPT_SEQUENCE_INIT(seq_GA_SAM_Pipe_Finish) m_ScriptBinds.Add(TString("charSiam")); m_defaultCategory.Set(_sqcat_grab); m_defaultCategory.Set(_sqcat_fullycommitted); m_animName = "GA_ALX_Pipe_SAM_Finisher"; SCRIPT_SEQUENCE_EVENTS(seq_GA_SAM_Pipe_Finish) SCRIPT_SEQUENCE_EVENT(seq_GA_SAM_Pipe_Finish, char_script_Alex, TDummyCondition condition, ) SCRIPT_SEQUENCE_EVENT(seq_GA_SAM_Pipe_Finish, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Immunity(100, 0.0f, 0.0f, 0, false, 0x20000000); c.Grapple_Grab(true, false, false); c.Target_Trans("GR_SAM_Pipe_Finish", 0, 0, false, 0, 0.0f, false, 0); if (c.Player_Controlled() && c.GetID() == c.GetPlayerID()) { c.AnimCam_RandomPlay(c.GA_ALX_Pipe_SAM_Finisher_CAM, 0.0f, 0.0f, false, ITP_LINEAR, true); }) SCRIPT_SEQUENCE_EVENT(seq_GA_SAM_Pipe_Finish, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::Exit), c.ClearImmunity(0); c.AnimCam_StopFinisherCam();) SCRIPT_SEQUENCE_EVENT(seq_GA_SAM_Pipe_Finish, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.BlendFromCommittedState(-1, -1);) SCRIPT_SEQUENCE_EVENT(seq_GA_SAM_Pipe_Finish, char_script_Alex, TFrameRangeCondition condition(0, 265, -1), ) SCRIPT_SEQUENCE_EVENT(seq_GA_SAM_Pipe_Finish, char_script_Alex, TFrameRangeCondition condition(266, 266, 0), c.Grapple_Release();) SCRIPT_SEQUENCE_EVENT(seq_GA_SAM_Pipe_Finish, char_script_Alex, TFrameRangeCondition condition(267, -1, -1), ) SCRIPT_SEQUENCE_TICK(seq_GA_SAM_Pipe_Finish, char_script_Alex) SCRIPT_SEQUENCE_INSTANCE(seq_GA_SAM_Pipe_Finish) short sq_idx_GA_SAM_Axe_Finish; // FUNCTION: SHH 0x108ef0f0 // FUNCTION: SHH 0x108ef140 // FUNCTION: SHH 0x108ef1d0 // FUNCTION: SHH 0x108ef350 // FUNCTION: SHH 0x108ef370 // FUNCTION: SHH 0x108ef420 // FUNCTION: SHH 0x108ef450 // FUNCTION: SHH 0x108ef480 // FUNCTION: SHH 0x108ef4a0 // FUNCTION: SHH 0x108ef4c0 // FUNCTION: SHH 0x108ef4e0 // FUNCTION: SHH360 0x82c84ed0 // FUNCTION: SHH360 0x82c85ee8 // FUNCTION: SHH360 0x82c83848 // FUNCTION: SHH360 0x82c81000 // FUNCTION: SHH360 0x82c81008 // FUNCTION: SHH360 0x82c81100 // FUNCTION: SHH360 0x82c81140 // FUNCTION: SHH360 0x82c81150 // FUNCTION: SHH360 0x82c81158 // FUNCTION: SHH360 0x82c81160 // FUNCTION: SHH360 0x82c81168 // FUNCTION: SHH360 0x82c84f38
+SCRIPT_SEQUENCE(seq_GA_SAM_Axe_Finish, char_script_Alex, "GA_SAM_Axe_Finish", sq_idx_GA_SAM_Axe_Finish) SCRIPT_SEQUENCE_INIT(seq_GA_SAM_Axe_Finish) m_ScriptBinds.Add(TString("charSiam")); m_defaultCategory.Set(_sqcat_grab); m_defaultCategory.Set(_sqcat_fullycommitted); m_animName = "GA_ALX_Axe_SAM_Finisher"; SCRIPT_SEQUENCE_EVENTS(seq_GA_SAM_Axe_Finish) SCRIPT_SEQUENCE_EVENT(seq_GA_SAM_Axe_Finish, char_script_Alex, TDummyCondition condition, ) SCRIPT_SEQUENCE_EVENT(seq_GA_SAM_Axe_Finish, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Immunity(100, 0.0f, 0.0f, 0, false, 0x20000000); c.Grapple_Grab(true, false, false); c.Target_Trans("GR_SAM_Axe_Finish", 0, 0, false, 0, 0.0f, false, 0); if (c.Player_Controlled() && c.GetID() == c.GetPlayerID()) { c.AnimCam_RandomPlay(c.GA_ALX_Axe_SAM_Finisher_CAM, 0.0f, 0.0f, false, ITP_LINEAR, true); }) SCRIPT_SEQUENCE_EVENT(seq_GA_SAM_Axe_Finish, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::Exit), c.ClearImmunity(0); c.AnimCam_StopFinisherCam();) SCRIPT_SEQUENCE_EVENT(seq_GA_SAM_Axe_Finish, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.BlendFromCommittedState(-1, -1);) SCRIPT_SEQUENCE_EVENT(seq_GA_SAM_Axe_Finish, char_script_Alex, TFrameRangeCondition condition(0, 133, -1), ) SCRIPT_SEQUENCE_EVENT(seq_GA_SAM_Axe_Finish, char_script_Alex, TFrameRangeCondition condition(134, 134, 0), c.Grapple_Release();) SCRIPT_SEQUENCE_EVENT(seq_GA_SAM_Axe_Finish, char_script_Alex, TFrameRangeCondition condition(135, -1, -1), ) SCRIPT_SEQUENCE_TICK(seq_GA_SAM_Axe_Finish, char_script_Alex) SCRIPT_SEQUENCE_INSTANCE(seq_GA_SAM_Axe_Finish) // FUNCTION: SHH 0x108ef510 // FUNCTION: SHH 0x108ef560 // FUNCTION: SHH 0x108ef5f0 // FUNCTION: SHH 0x108ef770 // FUNCTION: SHH 0x108ef790 // FUNCTION: SHH 0x108ef840 // FUNCTION: SHH 0x108ef870 // FUNCTION: SHH 0x108ef8a0 // FUNCTION: SHH 0x108ef8c0 // FUNCTION: SHH 0x108ef8e0 // FUNCTION: SHH 0x108ef900 // FUNCTION: SHH360 0x82c84f88 // FUNCTION: SHH360 0x82c85f58 // FUNCTION: SHH360 0x82c839b8 // FUNCTION: SHH360 0x82c81170 // FUNCTION: SHH360 0x82c81178 // FUNCTION: SHH360 0x82c81270 // FUNCTION: SHH360 0x82c812b0 // FUNCTION: SHH360 0x82c812c0 // FUNCTION: SHH360 0x82c812c8 // FUNCTION: SHH360 0x82c812d0 // FUNCTION: SHH360 0x82c812d8 // FUNCTION: SHH360 0x82c84ff0
 
 
 
@@ -950,7 +950,7 @@ SCRIPT_SEQUENCE_INIT(seq_Alex_Finisher_Order_Knife_GA) // FUNCTION: SHH 0x108ef9
 
 SCRIPT_SEQUENCE_EVENTS(seq_Alex_Finisher_Order_Knife_GA) // FUNCTION: SHH 0x108efa60 // FUNCTION: SHH360 0x82c83b28
 	SCRIPT_SEQUENCE_EVENT(seq_Alex_Finisher_Order_Knife_GA, char_script_Alex, TDummyCondition condition, ) // FUNCTION: SHH 0x108efb40 // FUNCTION: SHH360 0x82c812e0
-	SCRIPT_SEQUENCE_EVENT(seq_Alex_Finisher_Order_Knife_GA, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Immunity(100, 0.0f, 0.0f, 0, false, 0x20000000); c.Grapple_Grab(true, false, false); c.AnimCam_RandomPlay(c.GA_ALX_Knife_ORD_Finisher_CAM, 0.0f, 0.0f, false, ITP_LINEAR, true);) // FUNCTION: SHH 0x108efb60 // STUB: SHH360 0x82c812e8
+	SCRIPT_SEQUENCE_EVENT(seq_Alex_Finisher_Order_Knife_GA, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Immunity(100, 0.0f, 0.0f, 0, false, 0x20000000); c.Grapple_Grab(true, false, false); c.AnimCam_RandomPlay(c.GA_ALX_Knife_ORD_Finisher_CAM, 0.0f, 0.0f, false, ITP_LINEAR, true);) // FUNCTION: SHH 0x108efb60 // FUNCTION: SHH360 0x82c812e8
 
 
 
@@ -984,7 +984,7 @@ SCRIPT_SEQUENCE_INIT(seq_Alex_Finisher_Order_Pipe_GA) // FUNCTION: SHH 0x108efcd
 
 SCRIPT_SEQUENCE_EVENTS(seq_Alex_Finisher_Order_Pipe_GA) // FUNCTION: SHH 0x108efdb0 // FUNCTION: SHH360 0x82c83c18
 	SCRIPT_SEQUENCE_EVENT(seq_Alex_Finisher_Order_Pipe_GA, char_script_Alex, TDummyCondition condition, ) // FUNCTION: SHH 0x108efe90 // FUNCTION: SHH360 0x82c81408
-	SCRIPT_SEQUENCE_EVENT(seq_Alex_Finisher_Order_Pipe_GA, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Immunity(100, 0.0f, 0.0f, 0, false, 0x20000000); c.Grapple_Grab(true, false, false); c.AnimCam_RandomPlay(c.GA_ALX_Pipe_ORD_Finisher_CAM, 0.0f, 0.0f, false, ITP_LINEAR, true);) // FUNCTION: SHH 0x108efeb0 // STUB: SHH360 0x82c81410
+	SCRIPT_SEQUENCE_EVENT(seq_Alex_Finisher_Order_Pipe_GA, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Immunity(100, 0.0f, 0.0f, 0, false, 0x20000000); c.Grapple_Grab(true, false, false); c.AnimCam_RandomPlay(c.GA_ALX_Pipe_ORD_Finisher_CAM, 0.0f, 0.0f, false, ITP_LINEAR, true);) // FUNCTION: SHH 0x108efeb0 // FUNCTION: SHH360 0x82c81410
 
 
 
@@ -1018,7 +1018,7 @@ SCRIPT_SEQUENCE_INIT(seq_Alex_Finisher_Order_Axe_GA) // FUNCTION: SHH 0x108f0020
 
 SCRIPT_SEQUENCE_EVENTS(seq_Alex_Finisher_Order_Axe_GA) // FUNCTION: SHH 0x108f0100 // FUNCTION: SHH360 0x82c83d08
 	SCRIPT_SEQUENCE_EVENT(seq_Alex_Finisher_Order_Axe_GA, char_script_Alex, TDummyCondition condition, ) // FUNCTION: SHH 0x108f01e0 // FUNCTION: SHH360 0x82c81530
-	SCRIPT_SEQUENCE_EVENT(seq_Alex_Finisher_Order_Axe_GA, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Immunity(100, 0.0f, 0.0f, 0, false, 0x20000000); c.Grapple_Grab(true, false, false); c.AnimCam_RandomPlay(c.GA_ALX_Axe_ORD_Finisher_CAM, 0.0f, 0.0f, false, ITP_LINEAR, true);) // FUNCTION: SHH 0x108f0200 // STUB: SHH360 0x82c81538
+	SCRIPT_SEQUENCE_EVENT(seq_Alex_Finisher_Order_Axe_GA, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Immunity(100, 0.0f, 0.0f, 0, false, 0x20000000); c.Grapple_Grab(true, false, false); c.AnimCam_RandomPlay(c.GA_ALX_Axe_ORD_Finisher_CAM, 0.0f, 0.0f, false, ITP_LINEAR, true);) // FUNCTION: SHH 0x108f0200 // FUNCTION: SHH360 0x82c81538
 
 
 

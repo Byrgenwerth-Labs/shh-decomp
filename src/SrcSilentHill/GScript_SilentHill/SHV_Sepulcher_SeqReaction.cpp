@@ -178,12 +178,12 @@ SCRIPT_SEQUENCE_INIT(seq_Sepul_Upr_R3_Collapse) // FUNCTION: SHH 0x10a77e00 // F
 
 SCRIPT_SEQUENCE_EVENTS(seq_Sepul_Upr_R3_Collapse) // FUNCTION: SHH 0x10a77e40 // FUNCTION: SHH360 0x82da1cb0
 	SCRIPT_SEQUENCE_EVENT(seq_Sepul_Upr_R3_Collapse, char_script_Sepulcher, TDummyCondition condition, ) // FUNCTION: SHH 0x10a77fa0 // FUNCTION: SHH360 0x82da1090
-	SCRIPT_SEQUENCE_EVENT(seq_Sepul_Upr_R3_Collapse, char_script_Sepulcher, TAnimEventCondition condition(TAnimEventCondition::Enter), c.bHitWhileArmStuck = false; c.nHitsWhileStunned = 0; c.tCollapseTimer = 4.0f;) // FUNCTION: SHH 0x10a77fc0 // STUB: SHH360 0x82da1098
+	SCRIPT_SEQUENCE_EVENT(seq_Sepul_Upr_R3_Collapse, char_script_Sepulcher, TAnimEventCondition condition(TAnimEventCondition::Enter), c.bHitWhileArmStuck = false; c.nHitsWhileStunned = 0; c.tCollapseTimer = 4.0f;) // FUNCTION: SHH 0x10a77fc0 // FUNCTION: SHH360 0x82da1098
 
 
 
 
-	SCRIPT_SEQUENCE_EVENT(seq_Sepul_Upr_R3_Collapse, char_script_Sepulcher, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), if (c.bIsFinishable) { c.Blend(sq_idx_Sepul_Upr_Finishable, 0, 10, false); } else { c.Blend(sq_idx_Sepul_Upr_Collapse_Loop, 0, 10, false); }) // FUNCTION: SHH 0x10a78010 // STUB: SHH360 0x82da10d8
+	SCRIPT_SEQUENCE_EVENT(seq_Sepul_Upr_R3_Collapse, char_script_Sepulcher, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), if (c.bIsFinishable) { c.Blend(sq_idx_Sepul_Upr_Finishable, 0, 10, false); } else { c.Blend(sq_idx_Sepul_Upr_Collapse_Loop, 0, 10, false); }) // FUNCTION: SHH 0x10a78010 // FUNCTION: SHH360 0x82da10d8
 
 
 
@@ -191,7 +191,7 @@ SCRIPT_SEQUENCE_EVENTS(seq_Sepul_Upr_R3_Collapse) // FUNCTION: SHH 0x10a77e40 //
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_Sepul_Upr_R3_Collapse, char_script_Sepulcher, TFrameRangeCondition condition(0, 51, -1), ) // FUNCTION: SHH 0x10a78070 // FUNCTION: SHH360 0x82da1110
-	SCRIPT_SEQUENCE_EVENT(seq_Sepul_Upr_R3_Collapse, char_script_Sepulcher, TFrameRangeCondition condition(52, 52, 0), GetWoundManager()->WoundCharacter(c.GetOwner(), 0x80, TIDStringLiteral("Collapsed"), TIDStringLiteral("bind_head")); c.SetTargetingBone("bind_head", -1); c.AddBoundToWorld(c.headBound);) // FUNCTION: SHH 0x10a78090 // STUB: SHH360 0x82da1118
+	SCRIPT_SEQUENCE_EVENT(seq_Sepul_Upr_R3_Collapse, char_script_Sepulcher, TFrameRangeCondition condition(52, 52, 0), GetWoundManager()->WoundCharacter(c.GetOwner(), 0x80, TIDStringLiteral("Collapsed"), TIDStringLiteral("bind_head")); c.SetTargetingBone("bind_head", -1); c.AddBoundToWorld(c.headBound);) // FUNCTION: SHH 0x10a78090 // FUNCTION: SHH360 0x82da1118
 
 
 
@@ -213,15 +213,15 @@ SCRIPT_SEQUENCE_INIT(seq_Sepul_Upr_Collapse_Loop) // FUNCTION: SHH 0x10a78240 //
 
 SCRIPT_SEQUENCE_EVENTS(seq_Sepul_Upr_Collapse_Loop) // FUNCTION: SHH 0x10a78290 // FUNCTION: SHH360 0x82da1e50
 	SCRIPT_SEQUENCE_EVENT(seq_Sepul_Upr_Collapse_Loop, char_script_Sepulcher, TDummyCondition condition, ) // FUNCTION: SHH 0x10a78350 // FUNCTION: SHH360 0x82da11d8
-	SCRIPT_SEQUENCE_EVENT(seq_Sepul_Upr_Collapse_Loop, char_script_Sepulcher, TAnimEventCondition condition(TAnimEventCondition::Enter), c.SoundPlay(c.sfxSepulStunLoop, 1.0f);) // FUNCTION: SHH 0x10a78370 // STUB: SHH360 0x82da11e0
+	SCRIPT_SEQUENCE_EVENT(seq_Sepul_Upr_Collapse_Loop, char_script_Sepulcher, TAnimEventCondition condition(TAnimEventCondition::Enter), c.SoundPlay(c.sfxSepulStunLoop, 1.0f);) // FUNCTION: SHH 0x10a78370 // FUNCTION: SHH360 0x82da11e0
 
 
-	SCRIPT_SEQUENCE_EVENT(seq_Sepul_Upr_Collapse_Loop, char_script_Sepulcher, TAnimEventCondition condition(TAnimEventCondition::Exit), c.SoundStop(c.sfxSepulStunLoop); c.SoundPlay(c.sfxSepulStunTail, 1.0f);) // FUNCTION: SHH 0x10a783a0 // STUB: SHH360 0x82da11f8
+	SCRIPT_SEQUENCE_EVENT(seq_Sepul_Upr_Collapse_Loop, char_script_Sepulcher, TAnimEventCondition condition(TAnimEventCondition::Exit), c.SoundStop(c.sfxSepulStunLoop); c.SoundPlay(c.sfxSepulStunTail, 1.0f);) // FUNCTION: SHH 0x10a783a0 // FUNCTION: SHH360 0x82da11f8
 
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_Sepul_Upr_Collapse_Loop, char_script_Sepulcher, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10a783e0 // FUNCTION: SHH360 0x82da1240
-SCRIPT_SEQUENCE_TICK(seq_Sepul_Upr_Collapse_Loop, char_script_Sepulcher) // FUNCTION: SHH 0x10a78400 // STUB: SHH360 0x82da1248
+SCRIPT_SEQUENCE_TICK(seq_Sepul_Upr_Collapse_Loop, char_script_Sepulcher) // FUNCTION: SHH 0x10a78400 // FUNCTION: SHH360 0x82da1248
 	c.tCollapseTimer--; if ((c.tCollapseTimer < 0)) { c.Blend(sq_idx_Sepul_Upr_Collapse_Recover, 0, 10, false); }
 
 
@@ -240,16 +240,16 @@ SCRIPT_SEQUENCE_INIT(seq_Sepul_Upr_Finishable) // FUNCTION: SHH 0x10a784c0 // FU
 
 SCRIPT_SEQUENCE_EVENTS(seq_Sepul_Upr_Finishable) // FUNCTION: SHH 0x10a78500 // FUNCTION: SHH360 0x82da1f60
 	SCRIPT_SEQUENCE_EVENT(seq_Sepul_Upr_Finishable, char_script_Sepulcher, TDummyCondition condition, ) // FUNCTION: SHH 0x10a785c0 // FUNCTION: SHH360 0x82da12c8
-	SCRIPT_SEQUENCE_EVENT(seq_Sepul_Upr_Finishable, char_script_Sepulcher, TAnimEventCondition condition(TAnimEventCondition::Enter), c.SoundPlay(c.sfxSepulStunLoop, 1.0f);) // FUNCTION: SHH 0x10a785e0 // STUB: SHH360 0x82da12d0
+	SCRIPT_SEQUENCE_EVENT(seq_Sepul_Upr_Finishable, char_script_Sepulcher, TAnimEventCondition condition(TAnimEventCondition::Enter), c.SoundPlay(c.sfxSepulStunLoop, 1.0f);) // FUNCTION: SHH 0x10a785e0 // FUNCTION: SHH360 0x82da12d0
 
 
-	SCRIPT_SEQUENCE_EVENT(seq_Sepul_Upr_Finishable, char_script_Sepulcher, TAnimEventCondition condition(TAnimEventCondition::Exit), c.SoundStop(c.sfxSepulStunLoop); c.SoundPlay(c.sfxSepulStunTail, 1.0f); c.Hud_UntriggerStrugglePrompt();) // FUNCTION: SHH 0x10a78610 // STUB: SHH360 0x82da12e8
+	SCRIPT_SEQUENCE_EVENT(seq_Sepul_Upr_Finishable, char_script_Sepulcher, TAnimEventCondition condition(TAnimEventCondition::Exit), c.SoundStop(c.sfxSepulStunLoop); c.SoundPlay(c.sfxSepulStunTail, 1.0f); c.Hud_UntriggerStrugglePrompt();) // FUNCTION: SHH 0x10a78610 // FUNCTION: SHH360 0x82da12e8
 
 
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_Sepul_Upr_Finishable, char_script_Sepulcher, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10a78660 // FUNCTION: SHH360 0x82da1338
-SCRIPT_SEQUENCE_TICK(seq_Sepul_Upr_Finishable, char_script_Sepulcher) // FUNCTION: SHH 0x10a78680 // STUB: SHH360 0x82da1340
+SCRIPT_SEQUENCE_TICK(seq_Sepul_Upr_Finishable, char_script_Sepulcher) // FUNCTION: SHH 0x10a78680 // FUNCTION: SHH360 0x82da1340
 	if (c.Target_DistanceWithin(220.0f, -1))
 	{
 		c.Hud_TriggerStrugglePrompt(4);
@@ -296,9 +296,9 @@ SCRIPT_SEQUENCE_INIT(seq_Sepul_Upr_Collapse_R1) // FUNCTION: SHH 0x10a78900 // F
 
 SCRIPT_SEQUENCE_EVENTS(seq_Sepul_Upr_Collapse_R1) // FUNCTION: SHH 0x10a78950 // FUNCTION: SHH360 0x82da2138
 	SCRIPT_SEQUENCE_EVENT(seq_Sepul_Upr_Collapse_R1, char_script_Sepulcher, TDummyCondition condition, ) // FUNCTION: SHH 0x10a78a10 // FUNCTION: SHH360 0x82da1420
-	SCRIPT_SEQUENCE_EVENT(seq_Sepul_Upr_Collapse_R1, char_script_Sepulcher, TAnimEventCondition condition(TAnimEventCondition::Enter), c.nHitsWhileStunned = c.nHitsWhileStunned + 1;) // FUNCTION: SHH 0x10a78a30 // STUB: SHH360 0x82da1428
+	SCRIPT_SEQUENCE_EVENT(seq_Sepul_Upr_Collapse_R1, char_script_Sepulcher, TAnimEventCondition condition(TAnimEventCondition::Enter), c.nHitsWhileStunned = c.nHitsWhileStunned + 1;) // FUNCTION: SHH 0x10a78a30 // FUNCTION: SHH360 0x82da1428
 
-	SCRIPT_SEQUENCE_EVENT(seq_Sepul_Upr_Collapse_R1, char_script_Sepulcher, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), if (c.bIsFinishable) { c.Blend(sq_idx_Sepul_Upr_Finishable, 0, 10, false); } else if (c.nHitsWhileStunned >= 4 || (c.nHitsWhileStunned >= 2 && c.GetLastReactionPowerLevel() > 2)) { c.Blend(sq_idx_Sepul_Upr_Collapse_Recover, 0, 10, false); } else { c.Blend(sq_idx_Sepul_Upr_Collapse_Loop, 0, 10, false); }) // FUNCTION: SHH 0x10a78a60 // STUB: SHH360 0x82da1438
+	SCRIPT_SEQUENCE_EVENT(seq_Sepul_Upr_Collapse_R1, char_script_Sepulcher, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), if (c.bIsFinishable) { c.Blend(sq_idx_Sepul_Upr_Finishable, 0, 10, false); } else if (c.nHitsWhileStunned >= 4 || (c.nHitsWhileStunned >= 2 && c.GetLastReactionPowerLevel() > 2)) { c.Blend(sq_idx_Sepul_Upr_Collapse_Recover, 0, 10, false); } else { c.Blend(sq_idx_Sepul_Upr_Collapse_Loop, 0, 10, false); }) // FUNCTION: SHH 0x10a78a60 // FUNCTION: SHH360 0x82da1438
 
 
 
@@ -327,11 +327,11 @@ SCRIPT_SEQUENCE_INIT(seq_Sepul_Upr_Collapse_R1_Gun) // FUNCTION: SHH 0x10a78b90 
 
 SCRIPT_SEQUENCE_EVENTS(seq_Sepul_Upr_Collapse_R1_Gun) // FUNCTION: SHH 0x10a78be0 // FUNCTION: SHH360 0x82da2258
 	SCRIPT_SEQUENCE_EVENT(seq_Sepul_Upr_Collapse_R1_Gun, char_script_Sepulcher, TDummyCondition condition, ) // FUNCTION: SHH 0x10a78ca0 // FUNCTION: SHH360 0x82da14d8
-	SCRIPT_SEQUENCE_EVENT(seq_Sepul_Upr_Collapse_R1_Gun, char_script_Sepulcher, TAnimEventCondition condition(TAnimEventCondition::Enter), c.nHitsWhileStunned = c.nHitsWhileStunned + 1; if (c.nHitsWhileStunned >= 2) { c.CurSequence_SetCategory(_sqcat_stunned, false, -1); }) // FUNCTION: SHH 0x10a78cc0 // STUB: SHH360 0x82da14e0
+	SCRIPT_SEQUENCE_EVENT(seq_Sepul_Upr_Collapse_R1_Gun, char_script_Sepulcher, TAnimEventCondition condition(TAnimEventCondition::Enter), c.nHitsWhileStunned = c.nHitsWhileStunned + 1; if (c.nHitsWhileStunned >= 2) { c.CurSequence_SetCategory(_sqcat_stunned, false, -1); }) // FUNCTION: SHH 0x10a78cc0 // FUNCTION: SHH360 0x82da14e0
 
 
 
-	SCRIPT_SEQUENCE_EVENT(seq_Sepul_Upr_Collapse_R1_Gun, char_script_Sepulcher, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), if (c.bIsFinishable) { c.Blend(sq_idx_Sepul_Upr_Finishable, 0, 10, false); } else { if (c.nHitsWhileStunned >= 2) { c.Blend(sq_idx_Sepul_Upr_Collapse_Recover, 0, 10, false); } else { c.Blend(sq_idx_Sepul_Upr_Collapse_Loop, 0, 10, false); } }) // FUNCTION: SHH 0x10a78d10 // STUB: SHH360 0x82da1510
+	SCRIPT_SEQUENCE_EVENT(seq_Sepul_Upr_Collapse_R1_Gun, char_script_Sepulcher, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), if (c.bIsFinishable) { c.Blend(sq_idx_Sepul_Upr_Finishable, 0, 10, false); } else { if (c.nHitsWhileStunned >= 2) { c.Blend(sq_idx_Sepul_Upr_Collapse_Recover, 0, 10, false); } else { c.Blend(sq_idx_Sepul_Upr_Collapse_Loop, 0, 10, false); } }) // FUNCTION: SHH 0x10a78d10 // FUNCTION: SHH360 0x82da1510
 
 
 
@@ -365,7 +365,7 @@ SCRIPT_SEQUENCE_EVENTS(seq_Sepul_Upr_Collapse_Recover) // FUNCTION: SHH 0x10a78e
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_Sepul_Upr_Collapse_Recover, char_script_Sepulcher, TFrameRangeCondition condition(0, 45, -1), ) // FUNCTION: SHH 0x10a79030 // FUNCTION: SHH360 0x82da1598
-	SCRIPT_SEQUENCE_EVENT(seq_Sepul_Upr_Collapse_Recover, char_script_Sepulcher, TFrameRangeCondition condition(46, 46, 0), c.RemoveBoundFromWorld(c.headBound);) // FUNCTION: SHH 0x10a79050 // STUB: SHH360 0x82da15a0
+	SCRIPT_SEQUENCE_EVENT(seq_Sepul_Upr_Collapse_Recover, char_script_Sepulcher, TFrameRangeCondition condition(46, 46, 0), c.RemoveBoundFromWorld(c.headBound);) // FUNCTION: SHH 0x10a79050 // FUNCTION: SHH360 0x82da15a0
 
 	SCRIPT_SEQUENCE_EVENT(seq_Sepul_Upr_Collapse_Recover, char_script_Sepulcher, TFrameRangeCondition condition(47, -1, -1), ) // FUNCTION: SHH 0x10a79080 // FUNCTION: SHH360 0x82da15b0
 SCRIPT_SEQUENCE_TICK(seq_Sepul_Upr_Collapse_Recover, char_script_Sepulcher) // FUNCTION: SHH 0x10a790a0 // FUNCTION: SHH360 0x82da15b8

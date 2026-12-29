@@ -4,7 +4,7 @@
 static scripting::TScriptCharacterDefImpl<char_script_Lillian> tmp_cs_Lillian_("Lillian"); // FUNCTION: SHH360 0x82cb80a8
 #include "AutoGenCharSeq.h"
 bool char_script_Lillian::m_unDeadStripped;
-// FUNCTION: SHH 0x109330e0 ?Construct@?$TScriptCharacterDefImpl@Uchar_script_Lillian@@@scripting@@UAEPAUTScriptCharacter@2@XZ // STUB: SHH360 0x82cb8348
+// FUNCTION: SHH 0x109330e0 ?Construct@?$TScriptCharacterDefImpl@Uchar_script_Lillian@@@scripting@@UAEPAUTScriptCharacter@2@XZ // FUNCTION: SHH360 0x82cb8348
 
 SCRIPT_CHARACTER_CLASS_INFO(char_script_Lillian) // FUNCTION: SHH 0x10932840 // FUNCTION: SHH 0x109328c0 // FUNCTION: SHH360 0x82cb80e8 // FUNCTION: SHH360 0x82cb84b0
 
@@ -50,7 +50,7 @@ void char_script_Lillian::AddStates() // FUNCTION: SHH 0x10932a20 // FUNCTION: S
 void char_script_Lillian::PreCache() // FUNCTION: SHH 0x10932a40 // FUNCTION: SHH360 0x82cb7df0
 { parent::PreCache(); SCRIPT_CHARACTER_CONTEXT(char_script_Lillian); }
 // InitScript
-void char_script_Lillian::InitScript() // FUNCTION: SHH 0x10932a60 // STUB: SHH360 0x82cb7df8
+void char_script_Lillian::InitScript() // FUNCTION: SHH 0x10932a60 // FUNCTION: SHH360 0x82cb7df8
 {
 	parent::InitScript();
 	SCRIPT_CHARACTER_CONTEXT(char_script_Lillian);
@@ -153,7 +153,7 @@ void char_script_Lillian::HandleWoundDamageType(bool& bHandled, EAICharClass& at
 
 
 // TickStateManager
-void char_script_Lillian::TickStateManager(float elapsed) // FUNCTION: SHH 0x10932e10 // STUB: SHH360 0x82cb7fd0
+void char_script_Lillian::TickStateManager(float elapsed) // FUNCTION: SHH 0x10932e10 // FUNCTION: SHH360 0x82cb7fd0
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Lillian);
 
@@ -227,4 +227,4 @@ void char_script_Lillian::ExecuteConditionalScripts(float elapsed) // FUNCTION: 
 
 
 // Deleting destructor frame differs around the inlined base destructors.
-// FUNCTION: SHH 0x10933360 ??_Gchar_script_Lillian@@UAEPAXI@Z // STUB: SHH360 0x82cb83c0
+// FUNCTION: SHH 0x10933360 ??_Gchar_script_Lillian@@UAEPAXI@Z // FUNCTION: SHH360 0x82cb83c0

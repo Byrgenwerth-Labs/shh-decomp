@@ -4,7 +4,7 @@
 static scripting::TScriptCharacterDefImpl<char_script_Adam> tmp_cs_Adam_("Adam"); // FUNCTION: SHH360 0x82cbb900
 
 bool char_script_Adam::m_unDeadStripped;
-// FUNCTION: SHH 0x10937970 ?Construct@?$TScriptCharacterDefImpl@Uchar_script_Adam@@@scripting@@UAEPAUTScriptCharacter@2@XZ // STUB: SHH360 0x82cbbba0
+// FUNCTION: SHH 0x10937970 ?Construct@?$TScriptCharacterDefImpl@Uchar_script_Adam@@@scripting@@UAEPAUTScriptCharacter@2@XZ // FUNCTION: SHH360 0x82cbbba0
 
 SCRIPT_CHARACTER_CLASS_INFO(char_script_Adam) // FUNCTION: SHH 0x10937190 // FUNCTION: SHH 0x10937210 // FUNCTION: SHH360 0x82cbb940 // FUNCTION: SHH360 0x82cbbd08
 
@@ -56,7 +56,7 @@ void char_script_Adam::PreCache() // FUNCTION: SHH 0x109373d0 // FUNCTION: SHH36
 { parent::PreCache(); SCRIPT_CHARACTER_CONTEXT(char_script_Adam); }
 
 
-void char_script_Adam::InitScript() // FUNCTION: SHH 0x109373f0 // STUB: SHH360 0x82cbb6e0
+void char_script_Adam::InitScript() // FUNCTION: SHH 0x109373f0 // FUNCTION: SHH360 0x82cbb6e0
 {
 	parent::InitScript();
 	SCRIPT_CHARACTER_CONTEXT(char_script_Adam);
@@ -141,7 +141,7 @@ void char_script_Adam::HandleWoundDamageType(bool& bHandled, EAICharClass& attac
 
 
 
-void char_script_Adam::TickStateManager(float elapsed) // FUNCTION: SHH 0x109376c0 // STUB: SHH360 0x82cbb828
+void char_script_Adam::TickStateManager(float elapsed) // FUNCTION: SHH 0x109376c0 // FUNCTION: SHH360 0x82cbb828
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Adam);
 
@@ -213,4 +213,4 @@ void char_script_Adam::ExecuteConditionalScripts(float elapsed) // FUNCTION: SHH
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x10937bf0 ??_Gchar_script_Adam@@UAEPAXI@Z // STUB: SHH360 0x82cbbc18
+// FUNCTION: SHH 0x10937bf0 ??_Gchar_script_Adam@@UAEPAXI@Z // FUNCTION: SHH360 0x82cbbc18

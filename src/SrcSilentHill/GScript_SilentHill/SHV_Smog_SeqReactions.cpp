@@ -210,9 +210,9 @@ SCRIPT_SEQUENCE_EVENTS(seq_Smog_Stunned) // FUNCTION: SHH 0x109ebeb0 // FUNCTION
 	SCRIPT_SEQUENCE_EVENT(seq_Smog_Stunned, char_script_Smog, TDummyCondition condition, ) // FUNCTION: SHH 0x109ebf50 // FUNCTION: SHH360 0x82d3b020
 	SCRIPT_SEQUENCE_EVENT(seq_Smog_Stunned, char_script_Smog, TAnimEventCondition condition(TAnimEventCondition::Enter),
 
-		c.iTimeSpentInSeq = 0;) // FUNCTION: SHH 0x109ebf70 // STUB: SHH360 0x82d3b028
+		c.iTimeSpentInSeq = 0;) // FUNCTION: SHH 0x109ebf70 // FUNCTION: SHH360 0x82d3b028
 	SCRIPT_SEQUENCE_EVENT(seq_Smog_Stunned, char_script_Smog, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x109ebfa0 // FUNCTION: SHH360 0x82d3b038
-SCRIPT_SEQUENCE_TICK(seq_Smog_Stunned, char_script_Smog) // FUNCTION: SHH 0x109ebfc0 // STUB: SHH360 0x82d3b040
+SCRIPT_SEQUENCE_TICK(seq_Smog_Stunned, char_script_Smog) // FUNCTION: SHH 0x109ebfc0 // FUNCTION: SHH360 0x82d3b040
 	c.iTimeSpentInSeq = c.iTimeSpentInSeq + 1;
 	if (c.iTimeSpentInSeq > 200)
 	{
@@ -242,14 +242,14 @@ SCRIPT_SEQUENCE_INIT(seq_Smog_OnFront) // FUNCTION: SHH 0x109ec080 // FUNCTION: 
 
 SCRIPT_SEQUENCE_EVENTS(seq_Smog_OnFront) // FUNCTION: SHH 0x109ec0b0 // FUNCTION: SHH360 0x82d3fb30
 	SCRIPT_SEQUENCE_EVENT(seq_Smog_OnFront, char_script_Smog, TDummyCondition condition, ) // FUNCTION: SHH 0x109ec150 // FUNCTION: SHH360 0x82d3b0a0
-	SCRIPT_SEQUENCE_EVENT(seq_Smog_OnFront, char_script_Smog, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), if (!(c.Health_GetPoints() > 0.0f)) { c.sDeath = sq_idx_Smog_Death_OnFront; c.Blend(sq_idx_Smog_Death_OnFront, 0, 10, false); } else { c.Blend(sq_idx_Smog_OnFront_Recover, 0, 10, false); }) // FUNCTION: SHH 0x109ec170 // STUB: SHH360 0x82d3b0a8
+	SCRIPT_SEQUENCE_EVENT(seq_Smog_OnFront, char_script_Smog, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), if (!(c.Health_GetPoints() > 0.0f)) { c.sDeath = sq_idx_Smog_Death_OnFront; c.Blend(sq_idx_Smog_Death_OnFront, 0, 10, false); } else { c.Blend(sq_idx_Smog_OnFront_Recover, 0, 10, false); }) // FUNCTION: SHH 0x109ec170 // FUNCTION: SHH360 0x82d3b0a8
 
 
 
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_Smog_OnFront, char_script_Smog, TFrameRangeCondition condition(0, 100, -1), ) // FUNCTION: SHH 0x109ec1e0 // FUNCTION: SHH360 0x82d3b118
-SCRIPT_SEQUENCE_TICK(seq_Smog_OnFront, char_script_Smog) // FUNCTION: SHH 0x109ec200 // STUB: SHH360 0x82d3b120
+SCRIPT_SEQUENCE_TICK(seq_Smog_OnFront, char_script_Smog) // FUNCTION: SHH 0x109ec200 // FUNCTION: SHH360 0x82d3b120
 	if (!(c.Health_GetPoints() > 0.0f)) { c.sDeath = sq_idx_Smog_Death_OnFront; c.Blend(sq_idx_Smog_Death_OnFront, 0, 10, false); }
 
 
@@ -268,14 +268,14 @@ SCRIPT_SEQUENCE_INIT(seq_Smog_OnBack) // FUNCTION: SHH 0x109ec2b0 // FUNCTION: S
 
 SCRIPT_SEQUENCE_EVENTS(seq_Smog_OnBack) // FUNCTION: SHH 0x109ec2e0 // FUNCTION: SHH360 0x82d3fc20
 	SCRIPT_SEQUENCE_EVENT(seq_Smog_OnBack, char_script_Smog, TDummyCondition condition, ) // FUNCTION: SHH 0x109ec380 // FUNCTION: SHH360 0x82d3b188
-	SCRIPT_SEQUENCE_EVENT(seq_Smog_OnBack, char_script_Smog, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), if (!(c.Health_GetPoints() > 0.0f)) { c.sDeath = sq_idx_Smog_Death_OnBack; c.Blend(sq_idx_Smog_Death_OnBack, 0, 10, false); } else { c.Blend(sq_idx_Smog_OnBack_Recover, 0, 10, false); }) // FUNCTION: SHH 0x109ec3a0 // STUB: SHH360 0x82d3b190
+	SCRIPT_SEQUENCE_EVENT(seq_Smog_OnBack, char_script_Smog, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), if (!(c.Health_GetPoints() > 0.0f)) { c.sDeath = sq_idx_Smog_Death_OnBack; c.Blend(sq_idx_Smog_Death_OnBack, 0, 10, false); } else { c.Blend(sq_idx_Smog_OnBack_Recover, 0, 10, false); }) // FUNCTION: SHH 0x109ec3a0 // FUNCTION: SHH360 0x82d3b190
 
 
 
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_Smog_OnBack, char_script_Smog, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x109ec410 // FUNCTION: SHH360 0x82d3b200
-SCRIPT_SEQUENCE_TICK(seq_Smog_OnBack, char_script_Smog) // FUNCTION: SHH 0x109ec430 // STUB: SHH360 0x82d3b208
+SCRIPT_SEQUENCE_TICK(seq_Smog_OnBack, char_script_Smog) // FUNCTION: SHH 0x109ec430 // FUNCTION: SHH360 0x82d3b208
 	if (!(c.Health_GetPoints() > 0.0f)) { c.sDeath = sq_idx_Smog_Death_OnBack; c.Blend(sq_idx_Smog_Death_OnBack, 0, 10, false); }
 
 
@@ -294,14 +294,14 @@ SCRIPT_SEQUENCE_INIT(seq_Smog_OnBack_Variant) // FUNCTION: SHH 0x109ec4e0 // FUN
 
 SCRIPT_SEQUENCE_EVENTS(seq_Smog_OnBack_Variant) // FUNCTION: SHH 0x109ec510 // FUNCTION: SHH360 0x82d3fd08
 	SCRIPT_SEQUENCE_EVENT(seq_Smog_OnBack_Variant, char_script_Smog, TDummyCondition condition, ) // FUNCTION: SHH 0x109ec5b0 // FUNCTION: SHH360 0x82d3b270
-	SCRIPT_SEQUENCE_EVENT(seq_Smog_OnBack_Variant, char_script_Smog, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), if (!(c.Health_GetPoints() > 0.0f)) { c.sDeath = sq_idx_Smog_Death_OnBack; c.Blend(sq_idx_Smog_Death_OnBack, 0, 10, false); } else { c.Blend(sq_idx_Smog_OnBack_Recover, 0, 10, false); }) // FUNCTION: SHH 0x109ec5d0 // STUB: SHH360 0x82d3b278
+	SCRIPT_SEQUENCE_EVENT(seq_Smog_OnBack_Variant, char_script_Smog, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), if (!(c.Health_GetPoints() > 0.0f)) { c.sDeath = sq_idx_Smog_Death_OnBack; c.Blend(sq_idx_Smog_Death_OnBack, 0, 10, false); } else { c.Blend(sq_idx_Smog_OnBack_Recover, 0, 10, false); }) // FUNCTION: SHH 0x109ec5d0 // FUNCTION: SHH360 0x82d3b278
 
 
 
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_Smog_OnBack_Variant, char_script_Smog, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x109ec640 // FUNCTION: SHH360 0x82d3b2e8
-SCRIPT_SEQUENCE_TICK(seq_Smog_OnBack_Variant, char_script_Smog) // FUNCTION: SHH 0x109ec660 // STUB: SHH360 0x82d3b2f0
+SCRIPT_SEQUENCE_TICK(seq_Smog_OnBack_Variant, char_script_Smog) // FUNCTION: SHH 0x109ec660 // FUNCTION: SHH360 0x82d3b2f0
 	if (!(c.Health_GetPoints() > 0.0f)) { c.sDeath = sq_idx_Smog_Death_OnFront; c.Blend(sq_idx_Smog_Death_OnFront, 0, 10, false); }
 
 
@@ -437,7 +437,7 @@ SCRIPT_SEQUENCE_INIT(seq_Smog_R_OnFront) // FUNCTION: SHH 0x109ed230 // FUNCTION
 
 SCRIPT_SEQUENCE_EVENTS(seq_Smog_R_OnFront) // FUNCTION: SHH 0x109ed280 // FUNCTION: SHH360 0x82d403c8
 	SCRIPT_SEQUENCE_EVENT(seq_Smog_R_OnFront, char_script_Smog, TDummyCondition condition, ) // FUNCTION: SHH 0x109ed320 // FUNCTION: SHH360 0x82d3b508
-	SCRIPT_SEQUENCE_EVENT(seq_Smog_R_OnFront, char_script_Smog, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), if (!(c.Health_GetPoints() > 0.0f)) { c.sDeath = sq_idx_Smog_Death_OnFront; c.Blend(sq_idx_Smog_Death_OnFront, 0, 10, false); } else { c.Blend(sq_idx_Smog_OnFront_RecoverFast, 0, 10, false); }) // FUNCTION: SHH 0x109ed340 // STUB: SHH360 0x82d3b510
+	SCRIPT_SEQUENCE_EVENT(seq_Smog_R_OnFront, char_script_Smog, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), if (!(c.Health_GetPoints() > 0.0f)) { c.sDeath = sq_idx_Smog_Death_OnFront; c.Blend(sq_idx_Smog_Death_OnFront, 0, 10, false); } else { c.Blend(sq_idx_Smog_OnFront_RecoverFast, 0, 10, false); }) // FUNCTION: SHH 0x109ed340 // FUNCTION: SHH360 0x82d3b510
 
 
 
@@ -463,10 +463,10 @@ SCRIPT_SEQUENCE_INIT(seq_Smog_R_OnBack) // FUNCTION: SHH 0x109ed450 // FUNCTION:
 
 SCRIPT_SEQUENCE_EVENTS(seq_Smog_R_OnBack) // FUNCTION: SHH 0x109ed4a0 // FUNCTION: SHH360 0x82d404c8
 	SCRIPT_SEQUENCE_EVENT(seq_Smog_R_OnBack, char_script_Smog, TDummyCondition condition, ) // FUNCTION: SHH 0x109ed560 // FUNCTION: SHH360 0x82d3b590
-	SCRIPT_SEQUENCE_EVENT(seq_Smog_R_OnBack, char_script_Smog, TAnimEventCondition condition(TAnimEventCondition::Enter), if (!(c.Health_GetPoints() > 0.0f)) { c.tSmokeDeathShutoffTimer = 100; }) // FUNCTION: SHH 0x109ed580 // STUB: SHH360 0x82d3b598
+	SCRIPT_SEQUENCE_EVENT(seq_Smog_R_OnBack, char_script_Smog, TAnimEventCondition condition(TAnimEventCondition::Enter), if (!(c.Health_GetPoints() > 0.0f)) { c.tSmokeDeathShutoffTimer = 100; }) // FUNCTION: SHH 0x109ed580 // FUNCTION: SHH360 0x82d3b598
 
 
-	SCRIPT_SEQUENCE_EVENT(seq_Smog_R_OnBack, char_script_Smog, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), if (!(c.Health_GetPoints() > 0.0f)) { c.sDeath = sq_idx_Smog_Death_OnBack; c.Blend(sq_idx_Smog_Death_OnBack, 0, 10, false); } else { c.Blend(sq_idx_Smog_OnBack_RecoverFast, 0, 10, false); }) // FUNCTION: SHH 0x109ed5c0 // STUB: SHH360 0x82d3b5e8
+	SCRIPT_SEQUENCE_EVENT(seq_Smog_R_OnBack, char_script_Smog, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), if (!(c.Health_GetPoints() > 0.0f)) { c.sDeath = sq_idx_Smog_Death_OnBack; c.Blend(sq_idx_Smog_Death_OnBack, 0, 10, false); } else { c.Blend(sq_idx_Smog_OnBack_RecoverFast, 0, 10, false); }) // FUNCTION: SHH 0x109ed5c0 // FUNCTION: SHH360 0x82d3b5e8
 
 
 
@@ -492,7 +492,7 @@ SCRIPT_SEQUENCE_INIT(seq_Smog_R_OnBack_Variant) // FUNCTION: SHH 0x109ed6d0 // F
 
 SCRIPT_SEQUENCE_EVENTS(seq_Smog_R_OnBack_Variant) // FUNCTION: SHH 0x109ed720 // FUNCTION: SHH360 0x82d405e8
 	SCRIPT_SEQUENCE_EVENT(seq_Smog_R_OnBack_Variant, char_script_Smog, TDummyCondition condition, ) // FUNCTION: SHH 0x109ed7c0 // FUNCTION: SHH360 0x82d3b668
-	SCRIPT_SEQUENCE_EVENT(seq_Smog_R_OnBack_Variant, char_script_Smog, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), if (!(c.Health_GetPoints() > 0.0f)) { c.sDeath = sq_idx_Smog_Death_OnBack; c.Blend(sq_idx_Smog_Death_OnBack, 0, 10, false); } else { c.Blend(sq_idx_Smog_OnBack_RecoverFast, 0, 10, false); }) // FUNCTION: SHH 0x109ed7e0 // STUB: SHH360 0x82d3b670
+	SCRIPT_SEQUENCE_EVENT(seq_Smog_R_OnBack_Variant, char_script_Smog, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), if (!(c.Health_GetPoints() > 0.0f)) { c.sDeath = sq_idx_Smog_Death_OnBack; c.Blend(sq_idx_Smog_Death_OnBack, 0, 10, false); } else { c.Blend(sq_idx_Smog_OnBack_RecoverFast, 0, 10, false); }) // FUNCTION: SHH 0x109ed7e0 // FUNCTION: SHH360 0x82d3b670
 
 
 
@@ -526,10 +526,10 @@ SCRIPT_SEQUENCE_EVENTS(seq_Smog_Death_OnFront) // FUNCTION: SHH 0x109ed930 // FU
 	SCRIPT_SEQUENCE_EVENT(seq_Smog_Death_OnFront, char_script_Smog, TDummyCondition condition, ) // FUNCTION: SHH 0x109eda10 // FUNCTION: SHH360 0x82d3b6f0
 	SCRIPT_SEQUENCE_EVENT(seq_Smog_Death_OnFront, char_script_Smog, TAnimEventCondition condition(TAnimEventCondition::Enter),
 
-		c.bDoNotSetDeathAnimation = true;) // FUNCTION: SHH 0x109eda30 // STUB: SHH360 0x82d3b6f8
+		c.bDoNotSetDeathAnimation = true;) // FUNCTION: SHH 0x109eda30 // FUNCTION: SHH360 0x82d3b6f8
 	SCRIPT_SEQUENCE_EVENT(seq_Smog_Death_OnFront, char_script_Smog, TAnimEventCondition condition(TAnimEventCondition::Exit),
 
-		c.bDoNotSetDeathAnimation = false;) // FUNCTION: SHH 0x109eda50 // STUB: SHH360 0x82d3b708
+		c.bDoNotSetDeathAnimation = false;) // FUNCTION: SHH 0x109eda50 // FUNCTION: SHH360 0x82d3b708
 	SCRIPT_SEQUENCE_EVENT(seq_Smog_Death_OnFront, char_script_Smog, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.Anim_SetSpeed(0.0f, 0);) // FUNCTION: SHH 0x109eda70 // FUNCTION: SHH360 0x82d3b718
 
 
@@ -554,10 +554,10 @@ SCRIPT_SEQUENCE_EVENTS(seq_Smog_Death_OnBack) // FUNCTION: SHH 0x109edb80 // FUN
 	SCRIPT_SEQUENCE_EVENT(seq_Smog_Death_OnBack, char_script_Smog, TDummyCondition condition, ) // FUNCTION: SHH 0x109edc60 // FUNCTION: SHH360 0x82d3b740
 	SCRIPT_SEQUENCE_EVENT(seq_Smog_Death_OnBack, char_script_Smog, TAnimEventCondition condition(TAnimEventCondition::Enter),
 
-		c.bDoNotSetDeathAnimation = true;) // FUNCTION: SHH 0x109edc80 // STUB: SHH360 0x82d3b748
+		c.bDoNotSetDeathAnimation = true;) // FUNCTION: SHH 0x109edc80 // FUNCTION: SHH360 0x82d3b748
 	SCRIPT_SEQUENCE_EVENT(seq_Smog_Death_OnBack, char_script_Smog, TAnimEventCondition condition(TAnimEventCondition::Exit),
 
-		c.bDoNotSetDeathAnimation = false;) // FUNCTION: SHH 0x109edca0 // STUB: SHH360 0x82d3b758
+		c.bDoNotSetDeathAnimation = false;) // FUNCTION: SHH 0x109edca0 // FUNCTION: SHH360 0x82d3b758
 	SCRIPT_SEQUENCE_EVENT(seq_Smog_Death_OnBack, char_script_Smog, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.Anim_SetSpeed(0.0f, 0);) // FUNCTION: SHH 0x109edcc0 // FUNCTION: SHH360 0x82d3b768
 
 
@@ -583,10 +583,10 @@ SCRIPT_SEQUENCE_EVENTS(seq_Smog_Death_FallBack) // FUNCTION: SHH 0x109eddd0 // F
 	SCRIPT_SEQUENCE_EVENT(seq_Smog_Death_FallBack, char_script_Smog, TDummyCondition condition, ) // FUNCTION: SHH 0x109ede90 // FUNCTION: SHH360 0x82d3b790
 	SCRIPT_SEQUENCE_EVENT(seq_Smog_Death_FallBack, char_script_Smog, TAnimEventCondition condition(TAnimEventCondition::Enter),
 
-		c.bDoNotSetDeathAnimation = true;) // FUNCTION: SHH 0x109edeb0 // STUB: SHH360 0x82d3b798
+		c.bDoNotSetDeathAnimation = true;) // FUNCTION: SHH 0x109edeb0 // FUNCTION: SHH360 0x82d3b798
 	SCRIPT_SEQUENCE_EVENT(seq_Smog_Death_FallBack, char_script_Smog, TAnimEventCondition condition(TAnimEventCondition::Exit),
 
-		c.bDoNotSetDeathAnimation = false;) // FUNCTION: SHH 0x109eded0 // STUB: SHH360 0x82d3b7a8
+		c.bDoNotSetDeathAnimation = false;) // FUNCTION: SHH 0x109eded0 // FUNCTION: SHH360 0x82d3b7a8
 	SCRIPT_SEQUENCE_EVENT(seq_Smog_Death_FallBack, char_script_Smog, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x109edef0 // FUNCTION: SHH360 0x82d3b7b8
 SCRIPT_SEQUENCE_TICK(seq_Smog_Death_FallBack, char_script_Smog) // FUNCTION: SHH 0x109edf10 // FUNCTION: SHH360 0x82d3b7c0
 
@@ -608,10 +608,10 @@ SCRIPT_SEQUENCE_EVENTS(seq_Smog_Death_FallForward) // FUNCTION: SHH 0x109edfd0 /
 	SCRIPT_SEQUENCE_EVENT(seq_Smog_Death_FallForward, char_script_Smog, TDummyCondition condition, ) // FUNCTION: SHH 0x109ee090 // FUNCTION: SHH360 0x82d3b7c8
 	SCRIPT_SEQUENCE_EVENT(seq_Smog_Death_FallForward, char_script_Smog, TAnimEventCondition condition(TAnimEventCondition::Enter),
 
-		c.bDoNotSetDeathAnimation = true;) // FUNCTION: SHH 0x109ee0b0 // STUB: SHH360 0x82d3b7d0
+		c.bDoNotSetDeathAnimation = true;) // FUNCTION: SHH 0x109ee0b0 // FUNCTION: SHH360 0x82d3b7d0
 	SCRIPT_SEQUENCE_EVENT(seq_Smog_Death_FallForward, char_script_Smog, TAnimEventCondition condition(TAnimEventCondition::Exit),
 
-		c.bDoNotSetDeathAnimation = false;) // FUNCTION: SHH 0x109ee0d0 // STUB: SHH360 0x82d3b7e0
+		c.bDoNotSetDeathAnimation = false;) // FUNCTION: SHH 0x109ee0d0 // FUNCTION: SHH360 0x82d3b7e0
 	SCRIPT_SEQUENCE_EVENT(seq_Smog_Death_FallForward, char_script_Smog, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x109ee0f0 // FUNCTION: SHH360 0x82d3b7f0
 SCRIPT_SEQUENCE_TICK(seq_Smog_Death_FallForward, char_script_Smog) // FUNCTION: SHH 0x109ee110 // FUNCTION: SHH360 0x82d3b7f8
 
@@ -642,7 +642,7 @@ SCRIPT_SEQUENCE_EVENTS(seq_Alex_Finisher_Smog_Knife_GR) // FUNCTION: SHH 0x109ee
 	SCRIPT_SEQUENCE_EVENT(seq_Alex_Finisher_Smog_Knife_GR, char_script_Smog, TAnimEventCondition condition(TAnimEventCondition::Enter),
 		c.GrowingBound_Enable(true, c.baseGrowingBoundSet, 1.0f);
 
-		c.Immunity(100, 0.0f, 0.0f, 0, false, 536870912);) // FUNCTION: SHH 0x109ee4e0 // STUB: SHH360 0x82d3b808
+		c.Immunity(100, 0.0f, 0.0f, 0, false, 536870912);) // FUNCTION: SHH 0x109ee4e0 // FUNCTION: SHH360 0x82d3b808
 	SCRIPT_SEQUENCE_EVENT(seq_Alex_Finisher_Smog_Knife_GR, char_script_Smog, TAnimEventCondition condition(TAnimEventCondition::Exit), c.GrowingBound_Enable(false, 0, 0.1f);) // FUNCTION: SHH 0x109ee530 // FUNCTION: SHH360 0x82d3b870
 
 
@@ -684,7 +684,7 @@ SCRIPT_SEQUENCE_EVENTS(seq_Alex_Finisher_Smog_Pipe_GR) // FUNCTION: SHH 0x109ee9
 	SCRIPT_SEQUENCE_EVENT(seq_Alex_Finisher_Smog_Pipe_GR, char_script_Smog, TAnimEventCondition condition(TAnimEventCondition::Enter),
 		c.Immunity(100, 0.0f, 0.0f, 0, false, 536870912);
 
-		c.GrowingBound_Enable(true, c.baseGrowingBoundSet, 1.0f);) // FUNCTION: SHH 0x109eecc0 // STUB: SHH360 0x82d3bac8
+		c.GrowingBound_Enable(true, c.baseGrowingBoundSet, 1.0f);) // FUNCTION: SHH 0x109eecc0 // FUNCTION: SHH360 0x82d3bac8
 	SCRIPT_SEQUENCE_EVENT(seq_Alex_Finisher_Smog_Pipe_GR, char_script_Smog, TAnimEventCondition condition(TAnimEventCondition::Exit), c.GrowingBound_Enable(false, 0, 0.1f);) // FUNCTION: SHH 0x109eed10 // FUNCTION: SHH360 0x82d3bb30
 
 
@@ -727,7 +727,7 @@ SCRIPT_SEQUENCE_EVENTS(seq_Alex_Finisher_Smog_Axe_GR) // FUNCTION: SHH 0x109ef1b
 	SCRIPT_SEQUENCE_EVENT(seq_Alex_Finisher_Smog_Axe_GR, char_script_Smog, TAnimEventCondition condition(TAnimEventCondition::Enter),
 		c.Immunity(100, 0.0f, 0.0f, 0, false, 536870912);
 
-		c.GrowingBound_Enable(true, c.baseGrowingBoundSet, 1.0f);) // FUNCTION: SHH 0x109ef3f0 // STUB: SHH360 0x82d3bd88
+		c.GrowingBound_Enable(true, c.baseGrowingBoundSet, 1.0f);) // FUNCTION: SHH 0x109ef3f0 // FUNCTION: SHH360 0x82d3bd88
 	SCRIPT_SEQUENCE_EVENT(seq_Alex_Finisher_Smog_Axe_GR, char_script_Smog, TAnimEventCondition condition(TAnimEventCondition::Exit), c.GrowingBound_Enable(false, 0, 0.1f);) // FUNCTION: SHH 0x109ef440 // FUNCTION: SHH360 0x82d3bdf0
 
 

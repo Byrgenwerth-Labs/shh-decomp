@@ -4,7 +4,7 @@
 static scripting::TScriptCharacterDefImpl<char_script_Doctor> tmp_cs_Doctor_("Doctor"); // FUNCTION: SHH360 0x82c9b3e8
 
 bool char_script_Doctor::m_unDeadStripped;
-// FUNCTION: SHH 0x1090cfc0 ?Construct@?$TScriptCharacterDefImpl@Uchar_script_Doctor@@@scripting@@UAEPAUTScriptCharacter@2@XZ // STUB: SHH360 0x82c9b640
+// FUNCTION: SHH 0x1090cfc0 ?Construct@?$TScriptCharacterDefImpl@Uchar_script_Doctor@@@scripting@@UAEPAUTScriptCharacter@2@XZ // FUNCTION: SHH360 0x82c9b640
 
 SCRIPT_CHARACTER_CLASS_INFO(char_script_Doctor) // FUNCTION: SHH 0x1090c7a0 // FUNCTION: SHH 0x1090c820 // FUNCTION: SHH360 0x82c9b428 // FUNCTION: SHH360 0x82c9b7a8
 
@@ -54,7 +54,7 @@ void char_script_Doctor::AddStates() // FUNCTION: SHH 0x1090c9b0 // FUNCTION: SH
 void char_script_Doctor::PreCache() // FUNCTION: SHH 0x1090c9d0 // FUNCTION: SHH360 0x82c9b150
 { parent::PreCache(); SCRIPT_CHARACTER_CONTEXT(char_script_Doctor); }
 // InitScript
-void char_script_Doctor::InitScript() // FUNCTION: SHH 0x1090c9f0 // STUB: SHH360 0x82c9b158
+void char_script_Doctor::InitScript() // FUNCTION: SHH 0x1090c9f0 // FUNCTION: SHH360 0x82c9b158
 {
 	parent::InitScript();
 	SCRIPT_CHARACTER_CONTEXT(char_script_Doctor);
@@ -141,7 +141,7 @@ void char_script_Doctor::HandleWoundDamageType(bool& bHandled, EAICharClass& att
 
 
 // TickStateManager
-void char_script_Doctor::TickStateManager(float elapsed) // FUNCTION: SHH 0x1090cd00 // STUB: SHH360 0x82c9b310
+void char_script_Doctor::TickStateManager(float elapsed) // FUNCTION: SHH 0x1090cd00 // FUNCTION: SHH360 0x82c9b310
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Doctor);
 
@@ -219,4 +219,4 @@ void char_script_Doctor::ExecuteConditionalScripts(float elapsed) // FUNCTION: S
 
 
 // Deleting destructor frame differs around the inlined base destructors.
-// FUNCTION: SHH 0x1090d240 ??_Echar_script_Doctor@@UAEPAXI@Z // STUB: SHH360 0x82c9b6b8
+// FUNCTION: SHH 0x1090d240 ??_Echar_script_Doctor@@UAEPAXI@Z // FUNCTION: SHH360 0x82c9b6b8

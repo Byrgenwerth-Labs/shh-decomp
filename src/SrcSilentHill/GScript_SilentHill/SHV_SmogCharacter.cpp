@@ -15,7 +15,7 @@ template void TScriptState_nightmare_death<char_script_Smog>::Enter();
 template void TScriptState_nightmare_death<char_script_Smog>::Exit();
 // FUNCTION: SHH 0x109db9b0 ?SetAnim@?$TScriptState_nightmare_death@Uchar_script_Smog@@@@UAEXXZ // FUNCTION: SHH360 0x82d31ec0
 template void TScriptState_nightmare_death<char_script_Smog>::SetAnim();
-// FUNCTION: SHH 0x109db9e0 ?ScoreControl@?$TScriptState_nightmare_death@Uchar_script_Smog@@@@UAE_NXZ // STUB: SHH360 0x82d31ec8
+// FUNCTION: SHH 0x109db9e0 ?ScoreControl@?$TScriptState_nightmare_death@Uchar_script_Smog@@@@UAE_NXZ // FUNCTION: SHH360 0x82d31ec8
 template bool TScriptState_nightmare_death<char_script_Smog>::ScoreControl();
 // FUNCTION: SHH 0x109dba60 ?ExecuteNavigation@?$TScriptState_nightmare_death@Uchar_script_Smog@@@@UAEXM@Z // FUNCTION: SHH360 0x82d31f38
 template void TScriptState_nightmare_death<char_script_Smog>::ExecuteNavigation(float);
@@ -68,7 +68,7 @@ void char_script_Smog::AddStates() // FUNCTION: SHH 0x109d89e0 // FUNCTION: SHH3
 
 
 
-void char_script_Smog::InitCollision() // FUNCTION: SHH 0x109d8bb0 // STUB: SHH360 0x82d30670
+void char_script_Smog::InitCollision() // FUNCTION: SHH 0x109d8bb0 // FUNCTION: SHH360 0x82d30670
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Smog);
 	m_capsule_Dbind_leftUpLeg = DefineCollisionCapsule("Dbind_leftUpLeg", 0x700020);
@@ -158,7 +158,7 @@ void char_script_Smog::StartFX() // FUNCTION: SHH 0x109d9510 // FUNCTION: SHH360
 
 
 
-void char_script_Smog::StopFX() // FUNCTION: SHH 0x109d9530 // STUB: SHH360 0x82d30998
+void char_script_Smog::StopFX() // FUNCTION: SHH 0x109d9530 // FUNCTION: SHH360 0x82d30998
 {
 	parent::StopFX(); SCRIPT_CHARACTER_CONTEXT(char_script_Smog);
 	if (c.fxSmog_Suck && !c.bTest_DisableSmogEffects)
@@ -181,7 +181,7 @@ void char_script_Smog::TickScript(float elapsed) // FUNCTION: SHH 0x109d95f0 // 
 
 
 
-bool char_script_Smog::IsMoveConditionMet(unsigned int moveCondition, float damage, unsigned int hitLocation, int stun) // FUNCTION: SHH 0x109d9620 // STUB: SHH360 0x82d30a58
+bool char_script_Smog::IsMoveConditionMet(unsigned int moveCondition, float damage, unsigned int hitLocation, int stun) // FUNCTION: SHH 0x109d9620 // FUNCTION: SHH360 0x82d30a58
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Smog); bool pass = true;
 	pass &= parent::IsMoveConditionMet(moveCondition, damage, hitLocation, stun);
@@ -191,7 +191,7 @@ bool char_script_Smog::IsMoveConditionMet(unsigned int moveCondition, float dama
 
 
 
-void char_script_Smog::ExecuteCommonMoves(float elapsed) // FUNCTION: SHH 0x109d9690 // STUB: SHH360 0x82d30ac0
+void char_script_Smog::ExecuteCommonMoves(float elapsed) // FUNCTION: SHH 0x109d9690 // FUNCTION: SHH360 0x82d30ac0
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Smog); parent::ExecuteCommonMoves(elapsed);
 	if (c.Target_IsSqCat(_sqcat_stunned, -1))
@@ -361,7 +361,7 @@ void char_script_Smog::HandleWoundDamageType(bool& bHandled, EAICharClass& attac
 
 
 
-void char_script_Smog::TickStateManager(float elapsed) // FUNCTION: SHH 0x109d9e90 // STUB: SHH360 0x82d30f68
+void char_script_Smog::TickStateManager(float elapsed) // FUNCTION: SHH 0x109d9e90 // FUNCTION: SHH360 0x82d30f68
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Smog);
 
@@ -378,7 +378,7 @@ void char_script_Smog::TickStateManager(float elapsed) // FUNCTION: SHH 0x109d9e
 
 
 
-void char_script_Smog::UpdateVariables(float elapsed) // FUNCTION: SHH 0x109d9f10 // STUB: SHH360 0x82d30ff8
+void char_script_Smog::UpdateVariables(float elapsed) // FUNCTION: SHH 0x109d9f10 // FUNCTION: SHH360 0x82d30ff8
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Smog);
 	parent::UpdateVariables(elapsed);
@@ -405,7 +405,7 @@ void char_script_Smog::ExecuteFirstScriptTick(float elapsed) // FUNCTION: SHH 0x
 
 
 
-void char_script_Smog::ExecuteConditionalScripts(float elapsed) // FUNCTION: SHH 0x109da020 // STUB: SHH360 0x82d32720
+void char_script_Smog::ExecuteConditionalScripts(float elapsed) // FUNCTION: SHH 0x109da020 // FUNCTION: SHH360 0x82d32720
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Smog);
 	parent::ExecuteConditionalScripts(elapsed);
@@ -494,7 +494,7 @@ void char_script_Smog::Bounds_Update() // FUNCTION: SHH 0x109da1d0 // FUNCTION: 
 
 
 
-void char_script_Smog::Anim_UpdateBlisters() // FUNCTION: SHH 0x109da1f0 // STUB: SHH360 0x82d325e0
+void char_script_Smog::Anim_UpdateBlisters() // FUNCTION: SHH 0x109da1f0 // FUNCTION: SHH360 0x82d325e0
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Smog);
 	const bool bIsDead = !(c.Health_GetPoints() > 0.0f);
@@ -517,7 +517,7 @@ void char_script_Smog::Anim_UpdateBlisters() // FUNCTION: SHH 0x109da1f0 // STUB
 
 
 
-void char_script_Smog::Effects_UpdateSmokeCloud() // FUNCTION: SHH 0x109da300 // STUB: SHH360 0x82d31108
+void char_script_Smog::Effects_UpdateSmokeCloud() // FUNCTION: SHH 0x109da300 // FUNCTION: SHH360 0x82d31108
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Smog);
 	const bool bNeedSmokeSpew = c.bSmokeBurstOn;
@@ -585,7 +585,7 @@ void char_script_Smog::Effects_UpdateSmokeCloud() // FUNCTION: SHH 0x109da300 //
 
 
 
-bool char_script_Smog::Damage_AreaEffect(float rAmount, float rRadius) // FUNCTION: SHH 0x109da750 // STUB: SHH360 0x82d328c0
+bool char_script_Smog::Damage_AreaEffect(float rAmount, float rRadius) // FUNCTION: SHH 0x109da750 // FUNCTION: SHH360 0x82d328c0
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Smog);
 	bool bDamagedACharacter = false;
@@ -627,15 +627,15 @@ template const char* scripting::TScriptStateImpl<char_script_Smog>::GetTypeName(
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x109db0e0 ?Init@?$TScriptState_smog_idle@Uchar_script_Smog@@@@UAEXXZ // FUNCTION: SHH360 0x82d31c40
 template void TScriptState_smog_idle<char_script_Smog>::Init();
-// FUNCTION: SHH 0x109db100 ?Enter@?$TScriptState_smog_idle@Uchar_script_Smog@@@@UAEXXZ // STUB: SHH360 0x82d31c48
+// FUNCTION: SHH 0x109db100 ?Enter@?$TScriptState_smog_idle@Uchar_script_Smog@@@@UAEXXZ // FUNCTION: SHH360 0x82d31c48
 template void TScriptState_smog_idle<char_script_Smog>::Enter();
 // FUNCTION: SHH 0x109db140 ?Exit@?$TScriptState_smog_idle@Uchar_script_Smog@@@@UAEXXZ // FUNCTION: SHH360 0x82d31c58
 template void TScriptState_smog_idle<char_script_Smog>::Exit();
-// FUNCTION: SHH 0x109db160 ?SetAnim@?$TScriptState_smog_idle@Uchar_script_Smog@@@@UAEXXZ // STUB: SHH360 0x82d31c60
+// FUNCTION: SHH 0x109db160 ?SetAnim@?$TScriptState_smog_idle@Uchar_script_Smog@@@@UAEXXZ // FUNCTION: SHH360 0x82d31c60
 template void TScriptState_smog_idle<char_script_Smog>::SetAnim();
 // FUNCTION: SHH 0x109db1c0 ?ScoreControl@?$TScriptState_smog_idle@Uchar_script_Smog@@@@UAE_NXZ // FUNCTION: SHH360 0x82d31cb0
 template bool TScriptState_smog_idle<char_script_Smog>::ScoreControl();
-// FUNCTION: SHH 0x109db1e0 ?ExecuteNavigation@?$TScriptState_smog_idle@Uchar_script_Smog@@@@UAEXM@Z // STUB: SHH360 0x82d321c8
+// FUNCTION: SHH 0x109db1e0 ?ExecuteNavigation@?$TScriptState_smog_idle@Uchar_script_Smog@@@@UAEXM@Z // FUNCTION: SHH360 0x82d321c8
 template void TScriptState_smog_idle<char_script_Smog>::ExecuteNavigation(float);
 // FUNCTION: SHH 0x109db2c0 ?ExecuteMoves@?$TScriptState_smog_idle@Uchar_script_Smog@@@@UAEXM@Z // FUNCTION: SHH360 0x82d31cb8
 template void TScriptState_smog_idle<char_script_Smog>::ExecuteMoves(float);
@@ -645,13 +645,13 @@ template void TScriptState_smog_idle<char_script_Smog>::DuringCommitted(float);
 template TScriptState_smog_idle<char_script_Smog>::TScriptState_smog_idle(char_script_Smog*);
 // FUNCTION: SHH 0x109db400 ?Init@?$TScriptState_smog_nav@Uchar_script_Smog@@@@UAEXXZ // FUNCTION: SHH360 0x82d31d40
 template void TScriptState_smog_nav<char_script_Smog>::Init();
-// FUNCTION: SHH 0x109db420 ?Enter@?$TScriptState_smog_nav@Uchar_script_Smog@@@@UAEXXZ // STUB: SHH360 0x82d31d48
+// FUNCTION: SHH 0x109db420 ?Enter@?$TScriptState_smog_nav@Uchar_script_Smog@@@@UAEXXZ // FUNCTION: SHH360 0x82d31d48
 template void TScriptState_smog_nav<char_script_Smog>::Enter();
 // FUNCTION: SHH 0x109db460 ?Exit@?$TScriptState_smog_nav@Uchar_script_Smog@@@@UAEXXZ // FUNCTION: SHH360 0x82d31d88
 template void TScriptState_smog_nav<char_script_Smog>::Exit();
 // FUNCTION: SHH 0x109db4a0 ?SetAnim@?$TScriptState_smog_nav@Uchar_script_Smog@@@@UAEXXZ // FUNCTION: SHH360 0x82d31dd0
 template void TScriptState_smog_nav<char_script_Smog>::SetAnim();
-// FUNCTION: SHH 0x109db4e0 ?ScoreControl@?$TScriptState_smog_nav@Uchar_script_Smog@@@@UAE_NXZ // STUB: SHH360 0x82d32350
+// FUNCTION: SHH 0x109db4e0 ?ScoreControl@?$TScriptState_smog_nav@Uchar_script_Smog@@@@UAE_NXZ // FUNCTION: SHH360 0x82d32350
 template bool TScriptState_smog_nav<char_script_Smog>::ScoreControl();
 // FUNCTION: SHH 0x109db8b0 ?ExecuteNavigation@?$TScriptState_smog_nav@Uchar_script_Smog@@@@UAEXM@Z // FUNCTION: SHH360 0x82d31e20
 template void TScriptState_smog_nav<char_script_Smog>::ExecuteNavigation(float);
@@ -665,7 +665,7 @@ template TScriptState_smog_nav<char_script_Smog>::TScriptState_smog_nav(char_scr
 // FUNCTION: SHH 0x109dbba0 ??_G?$TScriptStateImpl@Uchar_script_Smog@@@scripting@@UAEPAXI@Z // FUNCTION: SHH360 0x82d315b8
 template scripting::TScriptStateImpl<char_script_Smog>::TScriptStateImpl(char_script_Smog*, const char*, unsigned int, int);
 // FUNCTION: SHH 0x109dc070 ??_E?$TArray@PAUTScriptCharacter@scripting@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82d32590
-// FUNCTION: SHH 0x109dc840 ??_Gchar_script_Smog@@UAEPAXI@Z // STUB: SHH360 0x82d31958
+// FUNCTION: SHH 0x109dc840 ??_Gchar_script_Smog@@UAEPAXI@Z // FUNCTION: SHH360 0x82d31958
 
 struct TRTTI;
 
@@ -689,7 +689,7 @@ template scripting::TScriptCharacter*& TArray<scripting::TScriptCharacter*>::At(
 template void TArray<scripting::TScriptCharacter*>::Erase(scripting::TScriptCharacter**, scripting::TScriptCharacter**);
 template scripting::TScriptCharacter** TArray<scripting::TScriptCharacter*>::Allocate(int);
 
-// FUNCTION: SHH 0x109dc2d0 ?Construct@?$TScriptCharacterDefImpl@Uchar_script_Smog@@@scripting@@UAEPAUTScriptCharacter@2@XZ // STUB: SHH360 0x82d31510
+// FUNCTION: SHH 0x109dc2d0 ?Construct@?$TScriptCharacterDefImpl@Uchar_script_Smog@@@scripting@@UAEPAUTScriptCharacter@2@XZ // FUNCTION: SHH360 0x82d31510
 template scripting::TScriptCharacter* scripting::TScriptCharacterDefImpl<char_script_Smog>::Construct();
 template TScriptState_nightmare_death<char_script_Smog>::TScriptState_nightmare_death(char_script_Smog*);
 

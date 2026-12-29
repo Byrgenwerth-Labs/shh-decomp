@@ -155,13 +155,13 @@ SCRIPT_SEQUENCE_EVENTS(seq_PH_TurnR) // FUNCTION: SHH 0x10a63f80 // FUNCTION: SH
 	SCRIPT_SEQUENCE_EVENT(seq_PH_TurnR, char_script_PyramidHead, TAnimEventCondition condition(TAnimEventCondition::Enter),
 		c.bDisableAllRotation = true;
 		c.Anim_Translate(true, false, true);
-		c.Anim_Translate(true, false, false);) // FUNCTION: SHH 0x10a64120 // STUB: SHH360 0x82d93440
+		c.Anim_Translate(true, false, false);) // FUNCTION: SHH 0x10a64120 // FUNCTION: SHH360 0x82d93440
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_PH_TurnR, char_script_PyramidHead, TAnimEventCondition condition(TAnimEventCondition::Exit),
 		c.bDisableAllRotation = false;
 		c.Anim_Translate(true, false, true);
-		c.Anim_Translate(true, false, false);) // FUNCTION: SHH 0x10a64160 // STUB: SHH360 0x82d93498
+		c.Anim_Translate(true, false, false);) // FUNCTION: SHH 0x10a64160 // FUNCTION: SHH360 0x82d93498
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_PH_TurnR, char_script_PyramidHead, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.Blend(sq_idx_PH_Idle, 0, 20, false);) // FUNCTION: SHH 0x10a641a0 // FUNCTION: SHH360 0x82d934f0
@@ -193,13 +193,13 @@ SCRIPT_SEQUENCE_EVENTS(seq_PH_TurnL) // FUNCTION: SHH 0x10a64370 // FUNCTION: SH
 	SCRIPT_SEQUENCE_EVENT(seq_PH_TurnL, char_script_PyramidHead, TAnimEventCondition condition(TAnimEventCondition::Enter),
 		c.bDisableAllRotation = true;
 		c.Anim_Translate(true, false, true);
-		c.Anim_Translate(true, false, false);) // FUNCTION: SHH 0x10a64510 // STUB: SHH360 0x82d935d8
+		c.Anim_Translate(true, false, false);) // FUNCTION: SHH 0x10a64510 // FUNCTION: SHH360 0x82d935d8
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_PH_TurnL, char_script_PyramidHead, TAnimEventCondition condition(TAnimEventCondition::Exit),
 		c.bDisableAllRotation = false;
 		c.Anim_Translate(true, false, true);
-		c.Anim_Translate(true, false, false);) // FUNCTION: SHH 0x10a64550 // STUB: SHH360 0x82d93630
+		c.Anim_Translate(true, false, false);) // FUNCTION: SHH 0x10a64550 // FUNCTION: SHH360 0x82d93630
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_PH_TurnL, char_script_PyramidHead, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.Blend(sq_idx_PH_Idle, 0, 20, false);) // FUNCTION: SHH 0x10a64590 // FUNCTION: SHH360 0x82d93688

@@ -26,13 +26,13 @@ SCRIPT_SEQUENCE_EVENTS(seq_Melee_AimBlend) // FUNCTION: SHH 0x10afd300 // FUNCTI
 	SCRIPT_SEQUENCE_EVENT(seq_Melee_AimBlend, char_script_Human, TDummyCondition condition, ) // FUNCTION: SHH 0x10afd3c0 // FUNCTION: SHH360 0x82df03c8
 	SCRIPT_SEQUENCE_EVENT(seq_Melee_AimBlend, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Enter),
 
-		c.bTrackingTarget = false;) // FUNCTION: SHH 0x10afd3e0 // STUB: SHH360 0x82df03d0
+		c.bTrackingTarget = false;) // FUNCTION: SHH 0x10afd3e0 // FUNCTION: SHH360 0x82df03d0
 	SCRIPT_SEQUENCE_EVENT(seq_Melee_AimBlend, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Exit),
-		c.bTrackingTarget = false; c.Melee_ResetAimBlendData();) // FUNCTION: SHH 0x10afd400 // STUB: SHH360 0x82df03e0
+		c.bTrackingTarget = false; c.Melee_ResetAimBlendData();) // FUNCTION: SHH 0x10afd400 // FUNCTION: SHH360 0x82df03e0
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_Melee_AimBlend, char_script_Human, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10afd430 // FUNCTION: SHH360 0x82df03f0
-SCRIPT_SEQUENCE_TICK(seq_Melee_AimBlend, char_script_Human) // FUNCTION: SHH 0x10afd450 // STUB: SHH360 0x82df03f8
+SCRIPT_SEQUENCE_TICK(seq_Melee_AimBlend, char_script_Human) // FUNCTION: SHH 0x10afd450 // FUNCTION: SHH360 0x82df03f8
 	if (!c.IsSqCat(_sqcat_dodge, -1))
 	{
 		c.Melee_UpdateAimBlend();
@@ -66,7 +66,7 @@ SCRIPT_SEQUENCE_INIT(seq_Pistol_AimBlend) // FUNCTION: SHH 0x10afd500 // FUNCTIO
 SCRIPT_SEQUENCE_EVENTS(seq_Pistol_AimBlend) // FUNCTION: SHH 0x10afd540 // FUNCTION: SHH360 0x82df06b0
 	SCRIPT_SEQUENCE_EVENT(seq_Pistol_AimBlend, char_script_Human, TDummyCondition condition, ) // FUNCTION: SHH 0x10afd5e0 // FUNCTION: SHH360 0x82df0458
 	SCRIPT_SEQUENCE_EVENT(seq_Pistol_AimBlend, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Enter),
-		c.rAimDirection = sinf(c.Camera_LookDirection().y);) // FUNCTION: SHH 0x10afd600 // STUB: SHH360 0x82df0460
+		c.rAimDirection = sinf(c.Camera_LookDirection().y);) // FUNCTION: SHH 0x10afd600 // FUNCTION: SHH360 0x82df0460
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_Pistol_AimBlend, char_script_Human, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10afd640 // FUNCTION: SHH360 0x82df04a0
@@ -92,7 +92,7 @@ SCRIPT_SEQUENCE_INIT(seq_Shotgun_AimBlend) // FUNCTION: SHH 0x10afd6e0 // FUNCTI
 SCRIPT_SEQUENCE_EVENTS(seq_Shotgun_AimBlend) // FUNCTION: SHH 0x10afd7c0 // FUNCTION: SHH360 0x82df0770
 	SCRIPT_SEQUENCE_EVENT(seq_Shotgun_AimBlend, char_script_Human, TDummyCondition condition, ) // FUNCTION: SHH 0x10afd860 // FUNCTION: SHH360 0x82df04e0
 	SCRIPT_SEQUENCE_EVENT(seq_Shotgun_AimBlend, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Enter),
-		c.rAimDirection = sinf(c.Camera_LookDirection().y);) // FUNCTION: SHH 0x10afd880 // STUB: SHH360 0x82df04e8
+		c.rAimDirection = sinf(c.Camera_LookDirection().y);) // FUNCTION: SHH 0x10afd880 // FUNCTION: SHH360 0x82df04e8
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_Shotgun_AimBlend, char_script_Human, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10afd8c0 // FUNCTION: SHH360 0x82df0528

@@ -298,7 +298,7 @@ SCRIPT_SEQUENCE_EVENTS(seq_Swarm_Incubator_Leap) // FUNCTION: SHH 0x109d4cf0 // 
 	SCRIPT_SEQUENCE_EVENT(seq_Swarm_Incubator_Leap, char_script_Swarm, TDummyCondition condition, ) // FUNCTION: SHH 0x109d4db0 // FUNCTION: SHH360 0x82d2c220
 	SCRIPT_SEQUENCE_EVENT(seq_Swarm_Incubator_Leap, char_script_Swarm, TAnimEventCondition condition(TAnimEventCondition::Enter),
 
-		c.bIsFlyer = true;) // FUNCTION: SHH 0x109d4dd0 // STUB: SHH360 0x82d2c228
+		c.bIsFlyer = true;) // FUNCTION: SHH 0x109d4dd0 // FUNCTION: SHH360 0x82d2c228
 	SCRIPT_SEQUENCE_EVENT(seq_Swarm_Incubator_Leap, char_script_Swarm, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.Blend(sq_idx_Swarm_Hover, 0, 10, false);) // FUNCTION: SHH 0x109d4df0 // FUNCTION: SHH360 0x82d2c238
 
 
@@ -393,7 +393,7 @@ SCRIPT_SEQUENCE_EVENTS(seq_Swarm_OnBack_Getup) // FUNCTION: SHH 0x109d56e0 // FU
 	SCRIPT_SEQUENCE_EVENT(seq_Swarm_OnBack_Getup, char_script_Swarm, TDummyCondition condition, ) // FUNCTION: SHH 0x109d57a0 // FUNCTION: SHH360 0x82d2c368
 	SCRIPT_SEQUENCE_EVENT(seq_Swarm_OnBack_Getup, char_script_Swarm, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.BlendFromCommittedState(-1, -1);) // FUNCTION: SHH 0x109d57c0 // FUNCTION: SHH360 0x82d2c370
 
-	SCRIPT_SEQUENCE_EVENT(seq_Swarm_OnBack_Getup, char_script_Swarm, TAnimEventCondition condition(TAnimEventCondition::Exit), c.tAttackDelay = 1.0f;) // FUNCTION: SHH 0x109d57f0 // STUB: SHH360 0x82d2c380
+	SCRIPT_SEQUENCE_EVENT(seq_Swarm_OnBack_Getup, char_script_Swarm, TAnimEventCondition condition(TAnimEventCondition::Exit), c.tAttackDelay = 1.0f;) // FUNCTION: SHH 0x109d57f0 // FUNCTION: SHH360 0x82d2c380
 	SCRIPT_SEQUENCE_EVENT(seq_Swarm_OnBack_Getup, char_script_Swarm, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x109d5820 // FUNCTION: SHH360 0x82d2c3b0
 SCRIPT_SEQUENCE_TICK(seq_Swarm_OnBack_Getup, char_script_Swarm) // FUNCTION: SHH 0x109d5840 // FUNCTION: SHH360 0x82d2c3b8
 SCRIPT_SEQUENCE_INSTANCE(seq_Swarm_OnBack_Getup) // FUNCTION: SHH360 0x82d2e910

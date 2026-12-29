@@ -38,7 +38,7 @@ SCRIPT_SEQUENCE_INIT(seq_BareHands_Pack) // FUNCTION: SHH 0x10b07090 // FUNCTION
 	m_speed = 0.5f;
 
 SCRIPT_SEQUENCE_EVENTS(seq_BareHands_Pack) // FUNCTION: SHH 0x10b070d0 // FUNCTION: SHH360 0x82df7958
-	SCRIPT_SEQUENCE_EVENT(seq_BareHands_Pack, char_script_Human, TDummyCondition condition, ) SCRIPT_SEQUENCE_EVENT(seq_BareHands_Pack, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Exit), c.IV.PackTweenOut = true; c.bSawMotorIsOn = false; c.Item_UnequipSelected(false);) SCRIPT_SEQUENCE_EVENT(seq_BareHands_Pack, char_script_Human, TFrameRangeCondition condition(0, 5, -1), ) // FUNCTION: SHH 0x10b07170 // FUNCTION: SHH 0x10b07190 // FUNCTION: SHH 0x10b071d0 // FUNCTION: SHH360 0x82df7798 // STUB: SHH360 0x82df77a0 // FUNCTION: SHH360 0x82df77c0
+	SCRIPT_SEQUENCE_EVENT(seq_BareHands_Pack, char_script_Human, TDummyCondition condition, ) SCRIPT_SEQUENCE_EVENT(seq_BareHands_Pack, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Exit), c.IV.PackTweenOut = true; c.bSawMotorIsOn = false; c.Item_UnequipSelected(false);) SCRIPT_SEQUENCE_EVENT(seq_BareHands_Pack, char_script_Human, TFrameRangeCondition condition(0, 5, -1), ) // FUNCTION: SHH 0x10b07170 // FUNCTION: SHH 0x10b07190 // FUNCTION: SHH 0x10b071d0 // FUNCTION: SHH360 0x82df7798 // FUNCTION: SHH360 0x82df77a0 // FUNCTION: SHH360 0x82df77c0
 
 SCRIPT_SEQUENCE_TICK(seq_BareHands_Pack, char_script_Human) // FUNCTION: SHH 0x10b071f0 // FUNCTION: SHH360 0x82df77c8
 

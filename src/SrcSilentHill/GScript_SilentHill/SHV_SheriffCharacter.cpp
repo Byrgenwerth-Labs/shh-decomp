@@ -60,7 +60,7 @@ void char_script_Sheriff::AddStates() // FUNCTION: SHH 0x109146e0 // FUNCTION: S
 
 void char_script_Sheriff::PreCache() // FUNCTION: SHH 0x10914830 // FUNCTION: SHH360 0x82c9ffa0
 { parent::PreCache(); SCRIPT_CHARACTER_CONTEXT(char_script_Sheriff); }
-void char_script_Sheriff::InitScript() // FUNCTION: SHH 0x10914850 // STUB: SHH360 0x82c9ffa8
+void char_script_Sheriff::InitScript() // FUNCTION: SHH 0x10914850 // FUNCTION: SHH360 0x82c9ffa8
 {
 
 
@@ -226,7 +226,7 @@ void char_script_Sheriff::HandleWoundDamageType(bool& bHandled, EAICharClass& at
 
 
 
-void char_script_Sheriff::TickStateManager(float elapsed) // FUNCTION: SHH 0x10914e80 // STUB: SHH360 0x82ca0138
+void char_script_Sheriff::TickStateManager(float elapsed) // FUNCTION: SHH 0x10914e80 // FUNCTION: SHH360 0x82ca0138
 {
 
 	SCRIPT_CHARACTER_CONTEXT(char_script_Sheriff);
@@ -255,7 +255,7 @@ void char_script_Sheriff::UpdateVariables(float elapsed) // FUNCTION: SHH 0x1091
 
 
 
-void char_script_Sheriff::ExecuteFirstScriptTick(float elapsed) // FUNCTION: SHH 0x10914f30 // STUB: SHH360 0x82ca01d0
+void char_script_Sheriff::ExecuteFirstScriptTick(float elapsed) // FUNCTION: SHH 0x10914f30 // FUNCTION: SHH360 0x82ca01d0
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Sheriff);
 	int iMeleeWeaponID = -1;
@@ -331,8 +331,8 @@ void char_script_Sheriff::ExecuteConditionalScripts(float elapsed) // FUNCTION: 
 
 
 
-// FUNCTION: SHH 0x10916640 ??_Echar_script_Sheriff@@UAEPAXI@Z // STUB: SHH360 0x82ca1410
-// FUNCTION: SHH 0x109163b0 ?Construct@?$TScriptCharacterDefImpl@Uchar_script_Sheriff@@@scripting@@UAEPAUTScriptCharacter@2@XZ // STUB: SHH360 0x82ca0fc0
+// FUNCTION: SHH 0x10916640 ??_Echar_script_Sheriff@@UAEPAXI@Z // FUNCTION: SHH360 0x82ca1410
+// FUNCTION: SHH 0x109163b0 ?Construct@?$TScriptCharacterDefImpl@Uchar_script_Sheriff@@@scripting@@UAEPAUTScriptCharacter@2@XZ // FUNCTION: SHH360 0x82ca0fc0
 
 TTypeInfoPrim char_script_Sheriff::GetTypeInfo() const // FUNCTION: SHH 0x10916470 // FUNCTION: SHH360 0x82ca0e78
 {
@@ -384,15 +384,15 @@ void char_script_Sheriff::InitLocals() // FUNCTION: SHH 0x10916610 // FUNCTION: 
 
 // FUNCTION: SHH 0x109154c0 ?Init@?$TScriptState_wade_nav@Uchar_script_Sheriff@@@@UAEXXZ // FUNCTION: SHH360 0x82ca04c0
 template void TScriptState_wade_nav<char_script_Sheriff>::Init();
-// FUNCTION: SHH 0x109154e0 ?Enter@?$TScriptState_wade_nav@Uchar_script_Sheriff@@@@UAEXXZ // STUB: SHH360 0x82ca04c8
+// FUNCTION: SHH 0x109154e0 ?Enter@?$TScriptState_wade_nav@Uchar_script_Sheriff@@@@UAEXXZ // FUNCTION: SHH360 0x82ca04c8
 template void TScriptState_wade_nav<char_script_Sheriff>::Enter();
 // FUNCTION: SHH 0x10915530 ?Exit@?$TScriptState_wade_nav@Uchar_script_Sheriff@@@@UAEXXZ // FUNCTION: SHH360 0x82ca04e8
 template void TScriptState_wade_nav<char_script_Sheriff>::Exit();
-// FUNCTION: SHH 0x10915560 ?SetAnim@?$TScriptState_wade_nav@Uchar_script_Sheriff@@@@UAEXXZ // STUB: SHH360 0x82ca04f0
+// FUNCTION: SHH 0x10915560 ?SetAnim@?$TScriptState_wade_nav@Uchar_script_Sheriff@@@@UAEXXZ // FUNCTION: SHH360 0x82ca04f0
 template void TScriptState_wade_nav<char_script_Sheriff>::SetAnim();
-// FUNCTION: SHH 0x109155a0 ?ScoreControl@?$TScriptState_wade_nav@Uchar_script_Sheriff@@@@UAE_NXZ // STUB: SHH360 0x82ca0508
+// FUNCTION: SHH 0x109155a0 ?ScoreControl@?$TScriptState_wade_nav@Uchar_script_Sheriff@@@@UAE_NXZ // FUNCTION: SHH360 0x82ca0508
 template bool TScriptState_wade_nav<char_script_Sheriff>::ScoreControl();
-// FUNCTION: SHH 0x109155e0 ?ExecuteNavigation@?$TScriptState_wade_nav@Uchar_script_Sheriff@@@@UAEXM@Z // retail keeps c at [ebp-4] and the short at [ebp-8] // STUB: SHH360 0x82ca0a08
+// FUNCTION: SHH 0x109155e0 ?ExecuteNavigation@?$TScriptState_wade_nav@Uchar_script_Sheriff@@@@UAEXM@Z // retail keeps c at [ebp-4] and the short at [ebp-8] // FUNCTION: SHH360 0x82ca0a08
 template void TScriptState_wade_nav<char_script_Sheriff>::ExecuteNavigation(float);
 // FUNCTION: SHH 0x10915660 ?ExecuteMoves@?$TScriptState_wade_nav@Uchar_script_Sheriff@@@@UAEXM@Z // FUNCTION: SHH360 0x82ca0528
 template void TScriptState_wade_nav<char_script_Sheriff>::ExecuteMoves(float);
@@ -412,15 +412,15 @@ template const char* scripting::TScriptStateImpl<char_script_Sheriff>::GetTypeNa
 template scripting::TScriptStateImpl<char_script_Sheriff>::TScriptStateImpl(char_script_Sheriff*, const char*, unsigned int, int);
 // FUNCTION: SHH 0x109157a0 ?Init@?$TScriptState_precision@Uchar_script_Sheriff@@@@UAEXXZ // FUNCTION: SHH360 0x82ca05b0
 template void TScriptState_precision<char_script_Sheriff>::Init();
-// FUNCTION: SHH 0x109157c0 ?Enter@?$TScriptState_precision@Uchar_script_Sheriff@@@@UAEXXZ // STUB: SHH360 0x82ca05b8
+// FUNCTION: SHH 0x109157c0 ?Enter@?$TScriptState_precision@Uchar_script_Sheriff@@@@UAEXXZ // FUNCTION: SHH360 0x82ca05b8
 template void TScriptState_precision<char_script_Sheriff>::Enter();
-// FUNCTION: SHH 0x10915930 ?Exit@?$TScriptState_precision@Uchar_script_Sheriff@@@@UAEXXZ // STUB: SHH360 0x82ca06e0
+// FUNCTION: SHH 0x10915930 ?Exit@?$TScriptState_precision@Uchar_script_Sheriff@@@@UAEXXZ // FUNCTION: SHH360 0x82ca06e0
 template void TScriptState_precision<char_script_Sheriff>::Exit();
 // FUNCTION: SHH 0x10915a80 ?SetAnim@?$TScriptState_precision@Uchar_script_Sheriff@@@@UAEXXZ // FUNCTION: SHH360 0x82ca0800
 template void TScriptState_precision<char_script_Sheriff>::SetAnim();
-// FUNCTION: SHH 0x10915ac0 ?ScoreControl@?$TScriptState_precision@Uchar_script_Sheriff@@@@UAE_NXZ // STUB: SHH360 0x82ca1038
+// FUNCTION: SHH 0x10915ac0 ?ScoreControl@?$TScriptState_precision@Uchar_script_Sheriff@@@@UAE_NXZ // FUNCTION: SHH360 0x82ca1038
 template bool TScriptState_precision<char_script_Sheriff>::ScoreControl();
-// FUNCTION: SHH 0x10915ea0 ?ExecuteNavigation@?$TScriptState_precision@Uchar_script_Sheriff@@@@UAEXM@Z // STUB: SHH360 0x82ca0b70
+// FUNCTION: SHH 0x10915ea0 ?ExecuteNavigation@?$TScriptState_precision@Uchar_script_Sheriff@@@@UAEXM@Z // FUNCTION: SHH360 0x82ca0b70
 template void TScriptState_precision<char_script_Sheriff>::ExecuteNavigation(float);
 // FUNCTION: SHH 0x10916220 ?ExecuteMoves@?$TScriptState_precision@Uchar_script_Sheriff@@@@UAEXM@Z // FUNCTION: SHH360 0x82ca0820
 template void TScriptState_precision<char_script_Sheriff>::ExecuteMoves(float);

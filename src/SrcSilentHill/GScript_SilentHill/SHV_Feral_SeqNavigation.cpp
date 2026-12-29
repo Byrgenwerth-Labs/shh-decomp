@@ -22,11 +22,11 @@ SCRIPT_SEQUENCE_INIT(seq_Feral_Idle) // FUNCTION: SHH 0x10973a10 // FUNCTION: SH
 
 SCRIPT_SEQUENCE_EVENTS(seq_Feral_Idle) // FUNCTION: SHH 0x10973a40 // FUNCTION: SHH360 0x82cea9d8
 	SCRIPT_SEQUENCE_EVENT(seq_Feral_Idle, char_script_Feral, TDummyCondition condition, ) // FUNCTION: SHH 0x10973b00 // FUNCTION: SHH360 0x82ce7088
-	SCRIPT_SEQUENCE_EVENT(seq_Feral_Idle, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Enter), c.PlayDialogLine("EBL", 0, true, true, 0); c.FX_SpawnTransient(c.fxFeralDrool, TIDStringLiteral("IDS_FX_FERAL_DROOL01")); c.FX_AttachBone(c.fxFeralDrool, TIDStringLiteral("snarl"), false, 0); c.FX_SendEvent(c.fxFeralDrool, PEM_TRIGGER);) // FUNCTION: SHH 0x10973b20 // STUB: SHH360 0x82ce7090
+	SCRIPT_SEQUENCE_EVENT(seq_Feral_Idle, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Enter), c.PlayDialogLine("EBL", 0, true, true, 0); c.FX_SpawnTransient(c.fxFeralDrool, TIDStringLiteral("IDS_FX_FERAL_DROOL01")); c.FX_AttachBone(c.fxFeralDrool, TIDStringLiteral("snarl"), false, 0); c.FX_SendEvent(c.fxFeralDrool, PEM_TRIGGER);) // FUNCTION: SHH 0x10973b20 // FUNCTION: SHH360 0x82ce7090
 
 
 
-	SCRIPT_SEQUENCE_EVENT(seq_Feral_Idle, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Exit), c.FX_SendEvent(c.fxFeralDrool, PEM_UNTRIGGER);) // FUNCTION: SHH 0x10973c10 // STUB: SHH360 0x82ce7150
+	SCRIPT_SEQUENCE_EVENT(seq_Feral_Idle, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Exit), c.FX_SendEvent(c.fxFeralDrool, PEM_UNTRIGGER);) // FUNCTION: SHH 0x10973c10 // FUNCTION: SHH360 0x82ce7150
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_Feral_Idle, char_script_Feral, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10973c40 // FUNCTION: SHH360 0x82ce7160
@@ -48,11 +48,11 @@ SCRIPT_SEQUENCE_INIT(seq_Feral_Stalk_Idle) // FUNCTION: SHH 0x10973ce0 // FUNCTI
 
 SCRIPT_SEQUENCE_EVENTS(seq_Feral_Stalk_Idle) // FUNCTION: SHH 0x10973d20 // FUNCTION: SHH360 0x82ceaae8
 	SCRIPT_SEQUENCE_EVENT(seq_Feral_Stalk_Idle, char_script_Feral, TDummyCondition condition, ) // FUNCTION: SHH 0x10973de0 // FUNCTION: SHH360 0x82ce7170
-	SCRIPT_SEQUENCE_EVENT(seq_Feral_Stalk_Idle, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Enter), c.PlayDialogLine("EBL", 0, true, true, 0); c.FX_SpawnTransient(c.fxFeralDrool, TIDStringLiteral("IDS_FX_FERAL_DROOL01")); c.FX_AttachBone(c.fxFeralDrool, TIDStringLiteral("snarl"), false, 0); c.FX_SendEvent(c.fxFeralDrool, PEM_TRIGGER);) // FUNCTION: SHH 0x10973e00 // STUB: SHH360 0x82ce7178
+	SCRIPT_SEQUENCE_EVENT(seq_Feral_Stalk_Idle, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Enter), c.PlayDialogLine("EBL", 0, true, true, 0); c.FX_SpawnTransient(c.fxFeralDrool, TIDStringLiteral("IDS_FX_FERAL_DROOL01")); c.FX_AttachBone(c.fxFeralDrool, TIDStringLiteral("snarl"), false, 0); c.FX_SendEvent(c.fxFeralDrool, PEM_TRIGGER);) // FUNCTION: SHH 0x10973e00 // FUNCTION: SHH360 0x82ce7178
 
 
 
-	SCRIPT_SEQUENCE_EVENT(seq_Feral_Stalk_Idle, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Exit), c.FX_SendEvent(c.fxFeralDrool, PEM_UNTRIGGER);) // FUNCTION: SHH 0x10973ef0 // STUB: SHH360 0x82ce7238
+	SCRIPT_SEQUENCE_EVENT(seq_Feral_Stalk_Idle, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Exit), c.FX_SendEvent(c.fxFeralDrool, PEM_UNTRIGGER);) // FUNCTION: SHH 0x10973ef0 // FUNCTION: SHH360 0x82ce7238
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_Feral_Stalk_Idle, char_script_Feral, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10973f20 // FUNCTION: SHH360 0x82ce7248
@@ -75,11 +75,11 @@ SCRIPT_SEQUENCE_INIT(seq_Feral_IdleL) // FUNCTION: SHH 0x10973fc0 // FUNCTION: S
 
 SCRIPT_SEQUENCE_EVENTS(seq_Feral_IdleL) // FUNCTION: SHH 0x10974000 // FUNCTION: SHH360 0x82ceabf8
 	SCRIPT_SEQUENCE_EVENT(seq_Feral_IdleL, char_script_Feral, TDummyCondition condition, ) // FUNCTION: SHH 0x109740c0 // FUNCTION: SHH360 0x82ce7258
-	SCRIPT_SEQUENCE_EVENT(seq_Feral_IdleL, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Enter), c.PlayDialogLine("EBL", 0, true, true, 0); c.FX_SpawnTransient(c.fxFeralDrool, TIDStringLiteral("IDS_FX_FERAL_DROOL01")); c.FX_AttachBone(c.fxFeralDrool, TIDStringLiteral("snarl"), false, 0); c.FX_SendEvent(c.fxFeralDrool, PEM_TRIGGER);) // FUNCTION: SHH 0x109740e0 // STUB: SHH360 0x82ce7260
+	SCRIPT_SEQUENCE_EVENT(seq_Feral_IdleL, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Enter), c.PlayDialogLine("EBL", 0, true, true, 0); c.FX_SpawnTransient(c.fxFeralDrool, TIDStringLiteral("IDS_FX_FERAL_DROOL01")); c.FX_AttachBone(c.fxFeralDrool, TIDStringLiteral("snarl"), false, 0); c.FX_SendEvent(c.fxFeralDrool, PEM_TRIGGER);) // FUNCTION: SHH 0x109740e0 // FUNCTION: SHH360 0x82ce7260
 
 
 
-	SCRIPT_SEQUENCE_EVENT(seq_Feral_IdleL, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Exit), c.FX_SendEvent(c.fxFeralDrool, PEM_UNTRIGGER);) // FUNCTION: SHH 0x109741d0 // STUB: SHH360 0x82ce7320
+	SCRIPT_SEQUENCE_EVENT(seq_Feral_IdleL, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Exit), c.FX_SendEvent(c.fxFeralDrool, PEM_UNTRIGGER);) // FUNCTION: SHH 0x109741d0 // FUNCTION: SHH360 0x82ce7320
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_Feral_IdleL, char_script_Feral, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10974200 // FUNCTION: SHH360 0x82ce7330
@@ -102,12 +102,12 @@ SCRIPT_SEQUENCE_INIT(seq_Feral_IdleR) // FUNCTION: SHH 0x109742a0 // FUNCTION: S
 
 SCRIPT_SEQUENCE_EVENTS(seq_Feral_IdleR) // FUNCTION: SHH 0x109742e0 // FUNCTION: SHH360 0x82cead08
 	SCRIPT_SEQUENCE_EVENT(seq_Feral_IdleR, char_script_Feral, TDummyCondition condition, ) // FUNCTION: SHH 0x109743a0 // FUNCTION: SHH360 0x82ce7340
-	SCRIPT_SEQUENCE_EVENT(seq_Feral_IdleR, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Enter), c.PlayDialogLine("EBL", 0, true, true, 0); c.FX_SpawnTransient(c.fxFeralDrool, TIDStringLiteral("IDS_FX_FERAL_DROOL01")); c.FX_AttachBone(c.fxFeralDrool, TIDStringLiteral("snarl"), false, 0); c.FX_SendEvent(c.fxFeralDrool, PEM_TRIGGER);) // FUNCTION: SHH 0x109743c0 // STUB: SHH360 0x82ce7348
+	SCRIPT_SEQUENCE_EVENT(seq_Feral_IdleR, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Enter), c.PlayDialogLine("EBL", 0, true, true, 0); c.FX_SpawnTransient(c.fxFeralDrool, TIDStringLiteral("IDS_FX_FERAL_DROOL01")); c.FX_AttachBone(c.fxFeralDrool, TIDStringLiteral("snarl"), false, 0); c.FX_SendEvent(c.fxFeralDrool, PEM_TRIGGER);) // FUNCTION: SHH 0x109743c0 // FUNCTION: SHH360 0x82ce7348
 
 
 
 
-	SCRIPT_SEQUENCE_EVENT(seq_Feral_IdleR, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Exit), c.FX_SendEvent(c.fxFeralDrool, PEM_UNTRIGGER);) // FUNCTION: SHH 0x109744b0 // STUB: SHH360 0x82ce7408
+	SCRIPT_SEQUENCE_EVENT(seq_Feral_IdleR, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Exit), c.FX_SendEvent(c.fxFeralDrool, PEM_UNTRIGGER);) // FUNCTION: SHH 0x109744b0 // FUNCTION: SHH360 0x82ce7408
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_Feral_IdleR, char_script_Feral, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x109744e0 // FUNCTION: SHH360 0x82ce7418
@@ -130,17 +130,17 @@ SCRIPT_SEQUENCE_INIT(seq_Feral_Dazed_Idle) // FUNCTION: SHH 0x10974580 // FUNCTI
 
 SCRIPT_SEQUENCE_EVENTS(seq_Feral_Dazed_Idle) // FUNCTION: SHH 0x109745d0 // FUNCTION: SHH360 0x82ceebe0
 	SCRIPT_SEQUENCE_EVENT(seq_Feral_Dazed_Idle, char_script_Feral, TDummyCondition condition, ) // FUNCTION: SHH 0x109746b0 // FUNCTION: SHH360 0x82ce7428
-	SCRIPT_SEQUENCE_EVENT(seq_Feral_Dazed_Idle, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Enter), c.FX_SpawnTransient(c.fxFeralDrool, TIDStringLiteral("IDS_FX_FERAL_DROOL01")); c.FX_AttachBone(c.fxFeralDrool, TIDStringLiteral("snarl"), false, 0); c.FX_SendEvent(c.fxFeralDrool, PEM_TRIGGER);) // FUNCTION: SHH 0x109746d0 // STUB: SHH360 0x82ce7430
+	SCRIPT_SEQUENCE_EVENT(seq_Feral_Dazed_Idle, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Enter), c.FX_SpawnTransient(c.fxFeralDrool, TIDStringLiteral("IDS_FX_FERAL_DROOL01")); c.FX_AttachBone(c.fxFeralDrool, TIDStringLiteral("snarl"), false, 0); c.FX_SendEvent(c.fxFeralDrool, PEM_TRIGGER);) // FUNCTION: SHH 0x109746d0 // FUNCTION: SHH360 0x82ce7430
 
 
-	SCRIPT_SEQUENCE_EVENT(seq_Feral_Dazed_Idle, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Exit), c.FX_SendEvent(c.fxFeralDrool, PEM_UNTRIGGER); if (c.IsNextSequence(c.GetSeqPtr(sq_idx_Feral_Dazed_Idle))) { c.iTimeSpentInSeq++; } else { c.iTimeSpentInSeq = 0; }) // FUNCTION: SHH 0x109747b0 // STUB: SHH360 0x82ceeb50
-
-
-
+	SCRIPT_SEQUENCE_EVENT(seq_Feral_Dazed_Idle, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Exit), c.FX_SendEvent(c.fxFeralDrool, PEM_UNTRIGGER); if (c.IsNextSequence(c.GetSeqPtr(sq_idx_Feral_Dazed_Idle))) { c.iTimeSpentInSeq++; } else { c.iTimeSpentInSeq = 0; }) // FUNCTION: SHH 0x109747b0 // FUNCTION: SHH360 0x82ceeb50
 
 
 
-	SCRIPT_SEQUENCE_EVENT(seq_Feral_Dazed_Idle, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), if (c.iTimeSpentInSeq < 2) { c.Blend(sq_idx_Feral_Dazed_Idle, 0, 10, true); } else { c.BlendFromCommittedState(-1, -1); }) // FUNCTION: SHH 0x10974860 // STUB: SHH360 0x82ce74d0
+
+
+
+	SCRIPT_SEQUENCE_EVENT(seq_Feral_Dazed_Idle, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), if (c.iTimeSpentInSeq < 2) { c.Blend(sq_idx_Feral_Dazed_Idle, 0, 10, true); } else { c.BlendFromCommittedState(-1, -1); }) // FUNCTION: SHH 0x10974860 // FUNCTION: SHH360 0x82ce74d0
 
 
 
@@ -218,10 +218,10 @@ SCRIPT_SEQUENCE_INIT(seq_Feral_StalkF) // FUNCTION: SHH 0x10974d10 // FUNCTION: 
 
 SCRIPT_SEQUENCE_EVENTS(seq_Feral_StalkF) // FUNCTION: SHH 0x10974d40 // FUNCTION: SHH360 0x82ceb048
 	SCRIPT_SEQUENCE_EVENT(seq_Feral_StalkF, char_script_Feral, TDummyCondition condition, ) // FUNCTION: SHH 0x10974e20 // FUNCTION: SHH360 0x82ce7588
-	SCRIPT_SEQUENCE_EVENT(seq_Feral_StalkF, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Enter), c.FX_SpawnTransient(c.fxFeralDrool, TIDStringLiteral("IDS_FX_FERAL_DROOL01")); c.FX_AttachBone(c.fxFeralDrool, TIDStringLiteral("snarl"), false, 0); c.FX_SendEvent(c.fxFeralDrool, PEM_TRIGGER);) // FUNCTION: SHH 0x10974e40 // STUB: SHH360 0x82ce7590
+	SCRIPT_SEQUENCE_EVENT(seq_Feral_StalkF, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Enter), c.FX_SpawnTransient(c.fxFeralDrool, TIDStringLiteral("IDS_FX_FERAL_DROOL01")); c.FX_AttachBone(c.fxFeralDrool, TIDStringLiteral("snarl"), false, 0); c.FX_SendEvent(c.fxFeralDrool, PEM_TRIGGER);) // FUNCTION: SHH 0x10974e40 // FUNCTION: SHH360 0x82ce7590
 
 
-	SCRIPT_SEQUENCE_EVENT(seq_Feral_StalkF, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Exit), c.FX_SendEvent(c.fxFeralDrool, PEM_UNTRIGGER);) // FUNCTION: SHH 0x10974f20 // STUB: SHH360 0x82ce7630
+	SCRIPT_SEQUENCE_EVENT(seq_Feral_StalkF, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Exit), c.FX_SendEvent(c.fxFeralDrool, PEM_UNTRIGGER);) // FUNCTION: SHH 0x10974f20 // FUNCTION: SHH360 0x82ce7630
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_Feral_StalkF, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.PlayDialogLine("EBL", 0, true, true, 0);) // FUNCTION: SHH 0x10974f50 // FUNCTION: SHH360 0x82ce7640
@@ -245,10 +245,10 @@ SCRIPT_SEQUENCE_INIT(seq_Feral_StalkB) // FUNCTION: SHH 0x10975020 // FUNCTION: 
 
 SCRIPT_SEQUENCE_EVENTS(seq_Feral_StalkB) // FUNCTION: SHH 0x10975050 // FUNCTION: SHH360 0x82ceb160
 	SCRIPT_SEQUENCE_EVENT(seq_Feral_StalkB, char_script_Feral, TDummyCondition condition, ) // FUNCTION: SHH 0x10975130 // FUNCTION: SHH360 0x82ce7670
-	SCRIPT_SEQUENCE_EVENT(seq_Feral_StalkB, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Enter), c.FX_SpawnTransient(c.fxFeralDrool, TIDStringLiteral("IDS_FX_FERAL_DROOL01")); c.FX_AttachBone(c.fxFeralDrool, TIDStringLiteral("snarl"), false, 0); c.FX_SendEvent(c.fxFeralDrool, PEM_TRIGGER);) // FUNCTION: SHH 0x10975150 // STUB: SHH360 0x82ce7678
+	SCRIPT_SEQUENCE_EVENT(seq_Feral_StalkB, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Enter), c.FX_SpawnTransient(c.fxFeralDrool, TIDStringLiteral("IDS_FX_FERAL_DROOL01")); c.FX_AttachBone(c.fxFeralDrool, TIDStringLiteral("snarl"), false, 0); c.FX_SendEvent(c.fxFeralDrool, PEM_TRIGGER);) // FUNCTION: SHH 0x10975150 // FUNCTION: SHH360 0x82ce7678
 
 
-	SCRIPT_SEQUENCE_EVENT(seq_Feral_StalkB, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Exit), c.FX_SendEvent(c.fxFeralDrool, PEM_UNTRIGGER);) // FUNCTION: SHH 0x10975230 // STUB: SHH360 0x82ce7718
+	SCRIPT_SEQUENCE_EVENT(seq_Feral_StalkB, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Exit), c.FX_SendEvent(c.fxFeralDrool, PEM_UNTRIGGER);) // FUNCTION: SHH 0x10975230 // FUNCTION: SHH360 0x82ce7718
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_Feral_StalkB, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.PlayDialogLine("EBL", 0, true, true, 0);) // FUNCTION: SHH 0x10975260 // FUNCTION: SHH360 0x82ce7728
@@ -273,10 +273,10 @@ SCRIPT_SEQUENCE_INIT(seq_Feral_StalkL) // FUNCTION: SHH 0x10975330 // FUNCTION: 
 
 SCRIPT_SEQUENCE_EVENTS(seq_Feral_StalkL) // FUNCTION: SHH 0x10975370 // FUNCTION: SHH360 0x82ceb288
 	SCRIPT_SEQUENCE_EVENT(seq_Feral_StalkL, char_script_Feral, TDummyCondition condition, ) // FUNCTION: SHH 0x10975450 // FUNCTION: SHH360 0x82ce7758
-	SCRIPT_SEQUENCE_EVENT(seq_Feral_StalkL, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Enter), c.FX_SpawnTransient(c.fxFeralDrool, TIDStringLiteral("IDS_FX_FERAL_DROOL01")); c.FX_AttachBone(c.fxFeralDrool, TIDStringLiteral("snarl"), false, 0); c.FX_SendEvent(c.fxFeralDrool, PEM_TRIGGER);) // FUNCTION: SHH 0x10975470 // STUB: SHH360 0x82ce7760
+	SCRIPT_SEQUENCE_EVENT(seq_Feral_StalkL, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Enter), c.FX_SpawnTransient(c.fxFeralDrool, TIDStringLiteral("IDS_FX_FERAL_DROOL01")); c.FX_AttachBone(c.fxFeralDrool, TIDStringLiteral("snarl"), false, 0); c.FX_SendEvent(c.fxFeralDrool, PEM_TRIGGER);) // FUNCTION: SHH 0x10975470 // FUNCTION: SHH360 0x82ce7760
 
 
-	SCRIPT_SEQUENCE_EVENT(seq_Feral_StalkL, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Exit), c.FX_SendEvent(c.fxFeralDrool, PEM_UNTRIGGER);) // FUNCTION: SHH 0x10975550 // STUB: SHH360 0x82ce7800
+	SCRIPT_SEQUENCE_EVENT(seq_Feral_StalkL, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Exit), c.FX_SendEvent(c.fxFeralDrool, PEM_UNTRIGGER);) // FUNCTION: SHH 0x10975550 // FUNCTION: SHH360 0x82ce7800
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_Feral_StalkL, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.PlayDialogLine("EBL", 0, true, true, 0);) // FUNCTION: SHH 0x10975580 // FUNCTION: SHH360 0x82ce7810
@@ -301,10 +301,10 @@ SCRIPT_SEQUENCE_INIT(seq_Feral_StalkR) // FUNCTION: SHH 0x10975650 // FUNCTION: 
 
 SCRIPT_SEQUENCE_EVENTS(seq_Feral_StalkR) // FUNCTION: SHH 0x10975690 // FUNCTION: SHH360 0x82ceb3b0
 	SCRIPT_SEQUENCE_EVENT(seq_Feral_StalkR, char_script_Feral, TDummyCondition condition, ) // FUNCTION: SHH 0x10975770 // FUNCTION: SHH360 0x82ce7840
-	SCRIPT_SEQUENCE_EVENT(seq_Feral_StalkR, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Enter), c.FX_SpawnTransient(c.fxFeralDrool, TIDStringLiteral("IDS_FX_FERAL_DROOL01")); c.FX_AttachBone(c.fxFeralDrool, TIDStringLiteral("snarl"), false, 0); c.FX_SendEvent(c.fxFeralDrool, PEM_TRIGGER);) // FUNCTION: SHH 0x10975790 // STUB: SHH360 0x82ce7848
+	SCRIPT_SEQUENCE_EVENT(seq_Feral_StalkR, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Enter), c.FX_SpawnTransient(c.fxFeralDrool, TIDStringLiteral("IDS_FX_FERAL_DROOL01")); c.FX_AttachBone(c.fxFeralDrool, TIDStringLiteral("snarl"), false, 0); c.FX_SendEvent(c.fxFeralDrool, PEM_TRIGGER);) // FUNCTION: SHH 0x10975790 // FUNCTION: SHH360 0x82ce7848
 
 
-	SCRIPT_SEQUENCE_EVENT(seq_Feral_StalkR, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Exit), c.FX_SendEvent(c.fxFeralDrool, PEM_UNTRIGGER);) // FUNCTION: SHH 0x10975870 // STUB: SHH360 0x82ce78e8
+	SCRIPT_SEQUENCE_EVENT(seq_Feral_StalkR, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Exit), c.FX_SendEvent(c.fxFeralDrool, PEM_UNTRIGGER);) // FUNCTION: SHH 0x10975870 // FUNCTION: SHH360 0x82ce78e8
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_Feral_StalkR, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.PlayDialogLine("EBL", 0, true, true, 0);) // FUNCTION: SHH 0x109758a0 // FUNCTION: SHH360 0x82ce78f8
@@ -352,10 +352,10 @@ SCRIPT_SEQUENCE_INIT(seq_Feral_RunF) // FUNCTION: SHH 0x10975b40 // FUNCTION: SH
 
 SCRIPT_SEQUENCE_EVENTS(seq_Feral_RunF) // FUNCTION: SHH 0x10975b90 // FUNCTION: SHH360 0x82ceb5d0
 	SCRIPT_SEQUENCE_EVENT(seq_Feral_RunF, char_script_Feral, TDummyCondition condition, ) // FUNCTION: SHH 0x10975db0 // FUNCTION: SHH360 0x82ce7960
-	SCRIPT_SEQUENCE_EVENT(seq_Feral_RunF, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Enter), c.SoundPlay(c.sfxFeralRun, 1.0f);) // FUNCTION: SHH 0x10975dd0 // STUB: SHH360 0x82ce7968
+	SCRIPT_SEQUENCE_EVENT(seq_Feral_RunF, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Enter), c.SoundPlay(c.sfxFeralRun, 1.0f);) // FUNCTION: SHH 0x10975dd0 // FUNCTION: SHH360 0x82ce7968
 
 
-	SCRIPT_SEQUENCE_EVENT(seq_Feral_RunF, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Exit), c.SoundStop(c.sfxFeralRun);) // FUNCTION: SHH 0x10975e00 // STUB: SHH360 0x82ce7980
+	SCRIPT_SEQUENCE_EVENT(seq_Feral_RunF, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Exit), c.SoundStop(c.sfxFeralRun);) // FUNCTION: SHH 0x10975e00 // FUNCTION: SHH360 0x82ce7980
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_Feral_RunF, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.PlayDialogLine("EBL", 0, true, true, 0);) // FUNCTION: SHH 0x10975e30 // FUNCTION: SHH360 0x82ce7990
@@ -388,10 +388,10 @@ SCRIPT_SEQUENCE_INIT(seq_Feral_RunF_Nav) // FUNCTION: SHH 0x10975ff0 // FUNCTION
 
 SCRIPT_SEQUENCE_EVENTS(seq_Feral_RunF_Nav) // FUNCTION: SHH 0x10976020 // FUNCTION: SHH360 0x82ceb7f8
 	SCRIPT_SEQUENCE_EVENT(seq_Feral_RunF_Nav, char_script_Feral, TDummyCondition condition, ) // FUNCTION: SHH 0x10976100 // FUNCTION: SHH360 0x82ce7ab0
-	SCRIPT_SEQUENCE_EVENT(seq_Feral_RunF_Nav, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Enter), c.SoundPlay(c.sfxFeralRun, 1.0f);) // FUNCTION: SHH 0x10976120 // STUB: SHH360 0x82ce7ab8
+	SCRIPT_SEQUENCE_EVENT(seq_Feral_RunF_Nav, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Enter), c.SoundPlay(c.sfxFeralRun, 1.0f);) // FUNCTION: SHH 0x10976120 // FUNCTION: SHH360 0x82ce7ab8
 
 
-	SCRIPT_SEQUENCE_EVENT(seq_Feral_RunF_Nav, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Exit), c.SoundStop(c.sfxFeralRun);) // FUNCTION: SHH 0x10976150 // STUB: SHH360 0x82ce7ad0
+	SCRIPT_SEQUENCE_EVENT(seq_Feral_RunF_Nav, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Exit), c.SoundStop(c.sfxFeralRun);) // FUNCTION: SHH 0x10976150 // FUNCTION: SHH360 0x82ce7ad0
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_Feral_RunF_Nav, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.PlayDialogLine("EBL", 0, true, true, 0);) // FUNCTION: SHH 0x10976180 // FUNCTION: SHH360 0x82ce7ae0
@@ -415,12 +415,12 @@ SCRIPT_SEQUENCE_INIT(seq_Feral_WalkF) // FUNCTION: SHH 0x10976250 // FUNCTION: S
 
 SCRIPT_SEQUENCE_EVENTS(seq_Feral_WalkF) // FUNCTION: SHH 0x10976290 // FUNCTION: SHH360 0x82ceb920
 	SCRIPT_SEQUENCE_EVENT(seq_Feral_WalkF, char_script_Feral, TDummyCondition condition, ) // FUNCTION: SHH 0x10976350 // FUNCTION: SHH360 0x82ce7b10
-	SCRIPT_SEQUENCE_EVENT(seq_Feral_WalkF, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Enter), c.FX_SpawnTransient(c.fxFeralDrool, TIDStringLiteral("IDS_FX_FERAL_DROOL01")); c.FX_AttachBone(c.fxFeralDrool, TIDStringLiteral("snarl"), false, 0); c.FX_SendEvent(c.fxFeralDrool, PEM_TRIGGER); c.SoundPlay(c.sfxFeralWalk, 1.0f);) // FUNCTION: SHH 0x10976370 // STUB: SHH360 0x82ce7b18
+	SCRIPT_SEQUENCE_EVENT(seq_Feral_WalkF, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Enter), c.FX_SpawnTransient(c.fxFeralDrool, TIDStringLiteral("IDS_FX_FERAL_DROOL01")); c.FX_AttachBone(c.fxFeralDrool, TIDStringLiteral("snarl"), false, 0); c.FX_SendEvent(c.fxFeralDrool, PEM_TRIGGER); c.SoundPlay(c.sfxFeralWalk, 1.0f);) // FUNCTION: SHH 0x10976370 // FUNCTION: SHH360 0x82ce7b18
 
 
 
 
-	SCRIPT_SEQUENCE_EVENT(seq_Feral_WalkF, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Exit), c.FX_SendEvent(c.fxFeralDrool, PEM_UNTRIGGER); c.SoundStop(c.sfxFeralWalk);) // FUNCTION: SHH 0x10976460 // STUB: SHH360 0x82ce7bc8
+	SCRIPT_SEQUENCE_EVENT(seq_Feral_WalkF, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Exit), c.FX_SendEvent(c.fxFeralDrool, PEM_UNTRIGGER); c.SoundStop(c.sfxFeralWalk);) // FUNCTION: SHH 0x10976460 // FUNCTION: SHH360 0x82ce7bc8
 
 
 
@@ -453,11 +453,11 @@ SCRIPT_SEQUENCE_EVENTS(seq_Feral_TurnL) // FUNCTION: SHH 0x10976570 // FUNCTION:
 		c.bDisableAllRotation = true;
 		c.Anim_Translate(false, false, false);
 
-		c.Anim_Translate(true, false, true);) // FUNCTION: SHH 0x10976670 // STUB: SHH360 0x82ce7c28
+		c.Anim_Translate(true, false, true);) // FUNCTION: SHH 0x10976670 // FUNCTION: SHH360 0x82ce7c28
 	SCRIPT_SEQUENCE_EVENT(seq_Feral_TurnL, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Exit),
 		c.bDisableAllRotation = false;
 		c.Anim_Translate(true, false, false);
-		c.Anim_Translate(true, false, true);) // FUNCTION: SHH 0x109766b0 // STUB: SHH360 0x82ce7c80
+		c.Anim_Translate(true, false, true);) // FUNCTION: SHH 0x109766b0 // FUNCTION: SHH360 0x82ce7c80
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_Feral_TurnL, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::AnimEnd),
@@ -506,11 +506,11 @@ SCRIPT_SEQUENCE_EVENTS(seq_Feral_TurnR) // FUNCTION: SHH 0x109769b0 // FUNCTION:
 		c.bDisableAllRotation = true;
 		c.Anim_Translate(false, false, false);
 
-		c.Anim_Translate(true, false, true);) // FUNCTION: SHH 0x10976ab0 // STUB: SHH360 0x82ce7d50
+		c.Anim_Translate(true, false, true);) // FUNCTION: SHH 0x10976ab0 // FUNCTION: SHH360 0x82ce7d50
 	SCRIPT_SEQUENCE_EVENT(seq_Feral_TurnR, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Exit),
 		c.bDisableAllRotation = false;
 		c.Anim_Translate(true, false, false);
-		c.Anim_Translate(true, false, true);) // FUNCTION: SHH 0x10976af0 // STUB: SHH360 0x82ce7da8
+		c.Anim_Translate(true, false, true);) // FUNCTION: SHH 0x10976af0 // FUNCTION: SHH360 0x82ce7da8
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_Feral_TurnR, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::AnimEnd),
@@ -556,12 +556,12 @@ SCRIPT_SEQUENCE_INIT(seq_Feral_TurnL_Stalk) // FUNCTION: SHH 0x10976dc0 // FUNCT
 
 SCRIPT_SEQUENCE_EVENTS(seq_Feral_TurnL_Stalk) // FUNCTION: SHH 0x10976df0 // FUNCTION: SHH360 0x82cebed0
 	SCRIPT_SEQUENCE_EVENT(seq_Feral_TurnL_Stalk, char_script_Feral, TDummyCondition condition, ) // FUNCTION: SHH 0x10976ed0 // FUNCTION: SHH360 0x82ce7e70
-	SCRIPT_SEQUENCE_EVENT(seq_Feral_TurnL_Stalk, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Enter), c.bDisableAllRotation = true; c.Anim_Translate(false, false, false); c.FX_SpawnTransient(c.fxFeralDrool, TIDStringLiteral("IDS_FX_FERAL_DROOL01")); c.FX_AttachBone(c.fxFeralDrool, TIDStringLiteral("snarl"), false, 0); c.FX_SendEvent(c.fxFeralDrool, PEM_TRIGGER);) // FUNCTION: SHH 0x10976ef0 // STUB: SHH360 0x82ce7e78
+	SCRIPT_SEQUENCE_EVENT(seq_Feral_TurnL_Stalk, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Enter), c.bDisableAllRotation = true; c.Anim_Translate(false, false, false); c.FX_SpawnTransient(c.fxFeralDrool, TIDStringLiteral("IDS_FX_FERAL_DROOL01")); c.FX_AttachBone(c.fxFeralDrool, TIDStringLiteral("snarl"), false, 0); c.FX_SendEvent(c.fxFeralDrool, PEM_TRIGGER);) // FUNCTION: SHH 0x10976ef0 // FUNCTION: SHH360 0x82ce7e78
 
 
 
 
-	SCRIPT_SEQUENCE_EVENT(seq_Feral_TurnL_Stalk, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Exit), c.bDisableAllRotation = false; c.Anim_Translate(true, false, false); c.FX_SendEvent(c.fxFeralDrool, PEM_UNTRIGGER);) // FUNCTION: SHH 0x10976fe0 // STUB: SHH360 0x82ce7f30
+	SCRIPT_SEQUENCE_EVENT(seq_Feral_TurnL_Stalk, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Exit), c.bDisableAllRotation = false; c.Anim_Translate(true, false, false); c.FX_SendEvent(c.fxFeralDrool, PEM_UNTRIGGER);) // FUNCTION: SHH 0x10976fe0 // FUNCTION: SHH360 0x82ce7f30
 
 
 
@@ -594,12 +594,12 @@ SCRIPT_SEQUENCE_INIT(seq_Feral_TurnR_Stalk) // FUNCTION: SHH 0x109771a0 // FUNCT
 
 SCRIPT_SEQUENCE_EVENTS(seq_Feral_TurnR_Stalk) // FUNCTION: SHH 0x109771d0 // FUNCTION: SHH360 0x82cebfe8
 	SCRIPT_SEQUENCE_EVENT(seq_Feral_TurnR_Stalk, char_script_Feral, TDummyCondition condition, ) // FUNCTION: SHH 0x109772b0 // FUNCTION: SHH360 0x82ce8090
-	SCRIPT_SEQUENCE_EVENT(seq_Feral_TurnR_Stalk, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Enter), c.bDisableAllRotation = true; c.Anim_Translate(false, false, false); c.FX_SpawnTransient(c.fxFeralDrool, TIDStringLiteral("IDS_FX_FERAL_DROOL01")); c.FX_AttachBone(c.fxFeralDrool, TIDStringLiteral("snarl"), false, 0); c.FX_SendEvent(c.fxFeralDrool, PEM_TRIGGER);) // FUNCTION: SHH 0x109772d0 // STUB: SHH360 0x82ce8098
+	SCRIPT_SEQUENCE_EVENT(seq_Feral_TurnR_Stalk, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Enter), c.bDisableAllRotation = true; c.Anim_Translate(false, false, false); c.FX_SpawnTransient(c.fxFeralDrool, TIDStringLiteral("IDS_FX_FERAL_DROOL01")); c.FX_AttachBone(c.fxFeralDrool, TIDStringLiteral("snarl"), false, 0); c.FX_SendEvent(c.fxFeralDrool, PEM_TRIGGER);) // FUNCTION: SHH 0x109772d0 // FUNCTION: SHH360 0x82ce8098
 
 
 
 
-	SCRIPT_SEQUENCE_EVENT(seq_Feral_TurnR_Stalk, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Exit), c.bDisableAllRotation = false; c.Anim_Translate(true, false, false); c.FX_SendEvent(c.fxFeralDrool, PEM_UNTRIGGER);) // FUNCTION: SHH 0x109773c0 // STUB: SHH360 0x82ce8150
+	SCRIPT_SEQUENCE_EVENT(seq_Feral_TurnR_Stalk, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Exit), c.bDisableAllRotation = false; c.Anim_Translate(true, false, false); c.FX_SendEvent(c.fxFeralDrool, PEM_UNTRIGGER);) // FUNCTION: SHH 0x109773c0 // FUNCTION: SHH360 0x82ce8150
 
 
 
@@ -632,11 +632,11 @@ SCRIPT_SEQUENCE_INIT(seq_Feral_IdleL_Trans_IdleF) // FUNCTION: SHH 0x10977580 //
 
 SCRIPT_SEQUENCE_EVENTS(seq_Feral_IdleL_Trans_IdleF) // FUNCTION: SHH 0x109775b0 // FUNCTION: SHH360 0x82cec0f8
 	SCRIPT_SEQUENCE_EVENT(seq_Feral_IdleL_Trans_IdleF, char_script_Feral, TDummyCondition condition, ) // FUNCTION: SHH 0x10977690 // FUNCTION: SHH360 0x82ce82b0
-	SCRIPT_SEQUENCE_EVENT(seq_Feral_IdleL_Trans_IdleF, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Anim_Translate(false, false, false); c.FX_SpawnTransient(c.fxFeralDrool, TIDStringLiteral("IDS_FX_FERAL_DROOL01")); c.FX_AttachBone(c.fxFeralDrool, TIDStringLiteral("snarl"), false, 0); c.FX_SendEvent(c.fxFeralDrool, PEM_TRIGGER);) // FUNCTION: SHH 0x109776b0 // STUB: SHH360 0x82ce82b8
+	SCRIPT_SEQUENCE_EVENT(seq_Feral_IdleL_Trans_IdleF, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Anim_Translate(false, false, false); c.FX_SpawnTransient(c.fxFeralDrool, TIDStringLiteral("IDS_FX_FERAL_DROOL01")); c.FX_AttachBone(c.fxFeralDrool, TIDStringLiteral("snarl"), false, 0); c.FX_SendEvent(c.fxFeralDrool, PEM_TRIGGER);) // FUNCTION: SHH 0x109776b0 // FUNCTION: SHH360 0x82ce82b8
 
 
 
-	SCRIPT_SEQUENCE_EVENT(seq_Feral_IdleL_Trans_IdleF, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Exit), c.Anim_Translate(true, false, false); c.FX_SendEvent(c.fxFeralDrool, PEM_UNTRIGGER);) // FUNCTION: SHH 0x109777a0 // STUB: SHH360 0x82ce8368
+	SCRIPT_SEQUENCE_EVENT(seq_Feral_IdleL_Trans_IdleF, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Exit), c.Anim_Translate(true, false, false); c.FX_SendEvent(c.fxFeralDrool, PEM_UNTRIGGER);) // FUNCTION: SHH 0x109777a0 // FUNCTION: SHH360 0x82ce8368
 
 
 
@@ -661,11 +661,11 @@ SCRIPT_SEQUENCE_INIT(seq_Feral_IdleL_Trans_IdleR) // FUNCTION: SHH 0x109778d0 //
 
 SCRIPT_SEQUENCE_EVENTS(seq_Feral_IdleL_Trans_IdleR) // FUNCTION: SHH 0x10977900 // FUNCTION: SHH360 0x82cec208
 	SCRIPT_SEQUENCE_EVENT(seq_Feral_IdleL_Trans_IdleR, char_script_Feral, TDummyCondition condition, ) // FUNCTION: SHH 0x109779e0 // FUNCTION: SHH360 0x82ce8430
-	SCRIPT_SEQUENCE_EVENT(seq_Feral_IdleL_Trans_IdleR, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Anim_Translate(false, false, false); c.FX_SpawnTransient(c.fxFeralDrool, TIDStringLiteral("IDS_FX_FERAL_DROOL01")); c.FX_AttachBone(c.fxFeralDrool, TIDStringLiteral("snarl"), false, 0); c.FX_SendEvent(c.fxFeralDrool, PEM_TRIGGER);) // FUNCTION: SHH 0x10977a00 // STUB: SHH360 0x82ce8438
+	SCRIPT_SEQUENCE_EVENT(seq_Feral_IdleL_Trans_IdleR, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Anim_Translate(false, false, false); c.FX_SpawnTransient(c.fxFeralDrool, TIDStringLiteral("IDS_FX_FERAL_DROOL01")); c.FX_AttachBone(c.fxFeralDrool, TIDStringLiteral("snarl"), false, 0); c.FX_SendEvent(c.fxFeralDrool, PEM_TRIGGER);) // FUNCTION: SHH 0x10977a00 // FUNCTION: SHH360 0x82ce8438
 
 
 
-	SCRIPT_SEQUENCE_EVENT(seq_Feral_IdleL_Trans_IdleR, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Exit), c.Anim_Translate(true, false, false); c.FX_SendEvent(c.fxFeralDrool, PEM_UNTRIGGER);) // FUNCTION: SHH 0x10977af0 // STUB: SHH360 0x82ce84e8
+	SCRIPT_SEQUENCE_EVENT(seq_Feral_IdleL_Trans_IdleR, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Exit), c.Anim_Translate(true, false, false); c.FX_SendEvent(c.fxFeralDrool, PEM_UNTRIGGER);) // FUNCTION: SHH 0x10977af0 // FUNCTION: SHH360 0x82ce84e8
 
 
 
@@ -690,11 +690,11 @@ SCRIPT_SEQUENCE_INIT(seq_Feral_IdleL_Turn_IdleR) // FUNCTION: SHH 0x10977c20 // 
 
 SCRIPT_SEQUENCE_EVENTS(seq_Feral_IdleL_Turn_IdleR) // FUNCTION: SHH 0x10977c50 // FUNCTION: SHH360 0x82cec318
 	SCRIPT_SEQUENCE_EVENT(seq_Feral_IdleL_Turn_IdleR, char_script_Feral, TDummyCondition condition, ) // FUNCTION: SHH 0x10977d30 // FUNCTION: SHH360 0x82ce85b0
-	SCRIPT_SEQUENCE_EVENT(seq_Feral_IdleL_Turn_IdleR, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Anim_Translate(false, false, false); c.FX_SpawnTransient(c.fxFeralDrool, TIDStringLiteral("IDS_FX_FERAL_DROOL01")); c.FX_AttachBone(c.fxFeralDrool, TIDStringLiteral("snarl"), false, 0); c.FX_SendEvent(c.fxFeralDrool, PEM_TRIGGER);) // FUNCTION: SHH 0x10977d50 // STUB: SHH360 0x82ce85b8
+	SCRIPT_SEQUENCE_EVENT(seq_Feral_IdleL_Turn_IdleR, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Anim_Translate(false, false, false); c.FX_SpawnTransient(c.fxFeralDrool, TIDStringLiteral("IDS_FX_FERAL_DROOL01")); c.FX_AttachBone(c.fxFeralDrool, TIDStringLiteral("snarl"), false, 0); c.FX_SendEvent(c.fxFeralDrool, PEM_TRIGGER);) // FUNCTION: SHH 0x10977d50 // FUNCTION: SHH360 0x82ce85b8
 
 
 
-	SCRIPT_SEQUENCE_EVENT(seq_Feral_IdleL_Turn_IdleR, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Exit), c.Anim_Translate(true, false, false); c.FX_SendEvent(c.fxFeralDrool, PEM_UNTRIGGER);) // FUNCTION: SHH 0x10977e40 // STUB: SHH360 0x82ce8668
+	SCRIPT_SEQUENCE_EVENT(seq_Feral_IdleL_Turn_IdleR, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Exit), c.Anim_Translate(true, false, false); c.FX_SendEvent(c.fxFeralDrool, PEM_UNTRIGGER);) // FUNCTION: SHH 0x10977e40 // FUNCTION: SHH360 0x82ce8668
 
 
 
@@ -724,14 +724,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_Feral_IdleL_Trans_RunF) // FUNCTION: SHH 0x10977fa0 /
 	SCRIPT_SEQUENCE_EVENT(seq_Feral_IdleL_Trans_RunF, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Enter),
 		c.bDisableAllRotation = true;
 		c.Anim_Translate(true, false, true);
-		c.Anim_Translate(true, false, false);) // FUNCTION: SHH 0x109780a0 // STUB: SHH360 0x82ce8738
+		c.Anim_Translate(true, false, false);) // FUNCTION: SHH 0x109780a0 // FUNCTION: SHH360 0x82ce8738
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_Feral_IdleL_Trans_RunF, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Exit),
 		c.bDisableAllRotation = false;
 		c.Anim_Translate(true, false, true);
 		c.Anim_Translate(true, false, false);
-		c.SwitchState(8, false);) // FUNCTION: SHH 0x109780e0 // STUB: SHH360 0x82ce8790
+		c.SwitchState(8, false);) // FUNCTION: SHH 0x109780e0 // FUNCTION: SHH360 0x82ce8790
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_Feral_IdleL_Trans_RunF, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.Blend(sq_idx_Feral_RunF, 0, 10, false);) // FUNCTION: SHH 0x10978130 // FUNCTION: SHH360 0x82ce8808
@@ -761,11 +761,11 @@ SCRIPT_SEQUENCE_INIT(seq_Feral_IdleR_Trans_IdleF) // FUNCTION: SHH 0x10978250 //
 
 SCRIPT_SEQUENCE_EVENTS(seq_Feral_IdleR_Trans_IdleF) // FUNCTION: SHH 0x10978280 // FUNCTION: SHH360 0x82cec540
 	SCRIPT_SEQUENCE_EVENT(seq_Feral_IdleR_Trans_IdleF, char_script_Feral, TDummyCondition condition, ) // FUNCTION: SHH 0x10978360 // FUNCTION: SHH360 0x82ce88b0
-	SCRIPT_SEQUENCE_EVENT(seq_Feral_IdleR_Trans_IdleF, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Anim_Translate(false, false, false); c.FX_SpawnTransient(c.fxFeralDrool, TIDStringLiteral("IDS_FX_FERAL_DROOL01")); c.FX_AttachBone(c.fxFeralDrool, TIDStringLiteral("snarl"), false, 0); c.FX_SendEvent(c.fxFeralDrool, PEM_TRIGGER);) // FUNCTION: SHH 0x10978380 // STUB: SHH360 0x82ce88b8
+	SCRIPT_SEQUENCE_EVENT(seq_Feral_IdleR_Trans_IdleF, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Anim_Translate(false, false, false); c.FX_SpawnTransient(c.fxFeralDrool, TIDStringLiteral("IDS_FX_FERAL_DROOL01")); c.FX_AttachBone(c.fxFeralDrool, TIDStringLiteral("snarl"), false, 0); c.FX_SendEvent(c.fxFeralDrool, PEM_TRIGGER);) // FUNCTION: SHH 0x10978380 // FUNCTION: SHH360 0x82ce88b8
 
 
 
-	SCRIPT_SEQUENCE_EVENT(seq_Feral_IdleR_Trans_IdleF, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Exit), c.Anim_Translate(true, false, false); c.FX_SendEvent(c.fxFeralDrool, PEM_UNTRIGGER);) // FUNCTION: SHH 0x10978470 // STUB: SHH360 0x82ce8968
+	SCRIPT_SEQUENCE_EVENT(seq_Feral_IdleR_Trans_IdleF, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Exit), c.Anim_Translate(true, false, false); c.FX_SendEvent(c.fxFeralDrool, PEM_UNTRIGGER);) // FUNCTION: SHH 0x10978470 // FUNCTION: SHH360 0x82ce8968
 
 
 
@@ -791,12 +791,12 @@ SCRIPT_SEQUENCE_INIT(seq_Feral_IdleF_Trans_IdleR) // FUNCTION: SHH 0x109785a0 //
 
 SCRIPT_SEQUENCE_EVENTS(seq_Feral_IdleF_Trans_IdleR) // FUNCTION: SHH 0x109785d0 // FUNCTION: SHH360 0x82cec650
 	SCRIPT_SEQUENCE_EVENT(seq_Feral_IdleF_Trans_IdleR, char_script_Feral, TDummyCondition condition, ) // FUNCTION: SHH 0x109786b0 // FUNCTION: SHH360 0x82ce8a30
-	SCRIPT_SEQUENCE_EVENT(seq_Feral_IdleF_Trans_IdleR, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Anim_Translate(false, false, false); c.FX_SpawnTransient(c.fxFeralDrool, TIDStringLiteral("IDS_FX_FERAL_DROOL01")); c.FX_AttachBone(c.fxFeralDrool, TIDStringLiteral("snarl"), false, 0); c.FX_SendEvent(c.fxFeralDrool, PEM_TRIGGER);) // FUNCTION: SHH 0x109786d0 // STUB: SHH360 0x82ce8a38
+	SCRIPT_SEQUENCE_EVENT(seq_Feral_IdleF_Trans_IdleR, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Anim_Translate(false, false, false); c.FX_SpawnTransient(c.fxFeralDrool, TIDStringLiteral("IDS_FX_FERAL_DROOL01")); c.FX_AttachBone(c.fxFeralDrool, TIDStringLiteral("snarl"), false, 0); c.FX_SendEvent(c.fxFeralDrool, PEM_TRIGGER);) // FUNCTION: SHH 0x109786d0 // FUNCTION: SHH360 0x82ce8a38
 
 
 
 
-	SCRIPT_SEQUENCE_EVENT(seq_Feral_IdleF_Trans_IdleR, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Exit), c.Anim_Translate(true, false, false); c.FX_SendEvent(c.fxFeralDrool, PEM_UNTRIGGER);) // FUNCTION: SHH 0x109787c0 // STUB: SHH360 0x82ce8ae8
+	SCRIPT_SEQUENCE_EVENT(seq_Feral_IdleF_Trans_IdleR, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Exit), c.Anim_Translate(true, false, false); c.FX_SendEvent(c.fxFeralDrool, PEM_UNTRIGGER);) // FUNCTION: SHH 0x109787c0 // FUNCTION: SHH360 0x82ce8ae8
 
 
 
@@ -822,12 +822,12 @@ SCRIPT_SEQUENCE_INIT(seq_Feral_IdleF_Trans_IdleL) // FUNCTION: SHH 0x109788d0 //
 
 SCRIPT_SEQUENCE_EVENTS(seq_Feral_IdleF_Trans_IdleL) // FUNCTION: SHH 0x10978900 // FUNCTION: SHH360 0x82cec760
 	SCRIPT_SEQUENCE_EVENT(seq_Feral_IdleF_Trans_IdleL, char_script_Feral, TDummyCondition condition, ) // FUNCTION: SHH 0x10978a80 // FUNCTION: SHH360 0x82ce8b68
-	SCRIPT_SEQUENCE_EVENT(seq_Feral_IdleF_Trans_IdleL, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Anim_Translate(false, false, false); c.FX_SpawnTransient(c.fxFeralDrool, TIDStringLiteral("IDS_FX_FERAL_DROOL01")); c.FX_AttachBone(c.fxFeralDrool, TIDStringLiteral("snarl"), false, 0); c.FX_SendEvent(c.fxFeralDrool, PEM_TRIGGER);) // FUNCTION: SHH 0x10978aa0 // STUB: SHH360 0x82ce8b70
+	SCRIPT_SEQUENCE_EVENT(seq_Feral_IdleF_Trans_IdleL, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Anim_Translate(false, false, false); c.FX_SpawnTransient(c.fxFeralDrool, TIDStringLiteral("IDS_FX_FERAL_DROOL01")); c.FX_AttachBone(c.fxFeralDrool, TIDStringLiteral("snarl"), false, 0); c.FX_SendEvent(c.fxFeralDrool, PEM_TRIGGER);) // FUNCTION: SHH 0x10978aa0 // FUNCTION: SHH360 0x82ce8b70
 
 
 
 
-	SCRIPT_SEQUENCE_EVENT(seq_Feral_IdleF_Trans_IdleL, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Exit), c.Anim_Translate(true, false, false); c.FX_SendEvent(c.fxFeralDrool, PEM_UNTRIGGER);) // FUNCTION: SHH 0x10978b90 // STUB: SHH360 0x82ce8c20
+	SCRIPT_SEQUENCE_EVENT(seq_Feral_IdleF_Trans_IdleL, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Exit), c.Anim_Translate(true, false, false); c.FX_SendEvent(c.fxFeralDrool, PEM_UNTRIGGER);) // FUNCTION: SHH 0x10978b90 // FUNCTION: SHH360 0x82ce8c20
 
 
 
@@ -857,14 +857,14 @@ SCRIPT_SEQUENCE_INIT(seq_Feral_IdleF_Turn_IdleR) // FUNCTION: SHH 0x10978ce0 // 
 
 SCRIPT_SEQUENCE_EVENTS(seq_Feral_IdleF_Turn_IdleR) // FUNCTION: SHH 0x10978d10 // FUNCTION: SHH360 0x82cec8f8
 	SCRIPT_SEQUENCE_EVENT(seq_Feral_IdleF_Turn_IdleR, char_script_Feral, TDummyCondition condition, ) // FUNCTION: SHH 0x10978df0 // FUNCTION: SHH360 0x82ce8cb0
-	SCRIPT_SEQUENCE_EVENT(seq_Feral_IdleF_Turn_IdleR, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Enter), c.bDisableAllRotation = true; c.Anim_Translate(true, false, true); c.Anim_Translate(true, false, false); c.FX_SpawnTransient(c.fxFeralDrool, TIDStringLiteral("IDS_FX_FERAL_DROOL01")); c.FX_AttachBone(c.fxFeralDrool, TIDStringLiteral("snarl"), false, 0); c.FX_SendEvent(c.fxFeralDrool, PEM_TRIGGER);) // FUNCTION: SHH 0x10978e10 // STUB: SHH360 0x82ce8cb8
+	SCRIPT_SEQUENCE_EVENT(seq_Feral_IdleF_Turn_IdleR, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Enter), c.bDisableAllRotation = true; c.Anim_Translate(true, false, true); c.Anim_Translate(true, false, false); c.FX_SpawnTransient(c.fxFeralDrool, TIDStringLiteral("IDS_FX_FERAL_DROOL01")); c.FX_AttachBone(c.fxFeralDrool, TIDStringLiteral("snarl"), false, 0); c.FX_SendEvent(c.fxFeralDrool, PEM_TRIGGER);) // FUNCTION: SHH 0x10978e10 // FUNCTION: SHH360 0x82ce8cb8
 
 
 
 
 
 
-	SCRIPT_SEQUENCE_EVENT(seq_Feral_IdleF_Turn_IdleR, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Exit), c.bDisableAllRotation = false; c.Anim_Translate(true, false, true); c.Anim_Translate(true, false, false); c.SwitchState(8, false); c.FX_SendEvent(c.fxFeralDrool, PEM_UNTRIGGER);) // FUNCTION: SHH 0x10978f10 // STUB: SHH360 0x82ce8d88
+	SCRIPT_SEQUENCE_EVENT(seq_Feral_IdleF_Turn_IdleR, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Exit), c.bDisableAllRotation = false; c.Anim_Translate(true, false, true); c.Anim_Translate(true, false, false); c.SwitchState(8, false); c.FX_SendEvent(c.fxFeralDrool, PEM_UNTRIGGER);) // FUNCTION: SHH 0x10978f10 // FUNCTION: SHH360 0x82ce8d88
 
 
 
@@ -900,14 +900,14 @@ SCRIPT_SEQUENCE_INIT(seq_Feral_IdleF_Turn_IdleL) // FUNCTION: SHH 0x109790f0 // 
 
 SCRIPT_SEQUENCE_EVENTS(seq_Feral_IdleF_Turn_IdleL) // FUNCTION: SHH 0x10979120 // FUNCTION: SHH360 0x82ceca10
 	SCRIPT_SEQUENCE_EVENT(seq_Feral_IdleF_Turn_IdleL, char_script_Feral, TDummyCondition condition, ) // FUNCTION: SHH 0x10979200 // FUNCTION: SHH360 0x82ce8ee0
-	SCRIPT_SEQUENCE_EVENT(seq_Feral_IdleF_Turn_IdleL, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Enter), c.bDisableAllRotation = true; c.Anim_Translate(true, false, true); c.Anim_Translate(true, false, false); c.FX_SpawnTransient(c.fxFeralDrool, TIDStringLiteral("IDS_FX_FERAL_DROOL01")); c.FX_AttachBone(c.fxFeralDrool, TIDStringLiteral("snarl"), false, 0); c.FX_SendEvent(c.fxFeralDrool, PEM_TRIGGER);) // FUNCTION: SHH 0x10979220 // STUB: SHH360 0x82ce8ee8
+	SCRIPT_SEQUENCE_EVENT(seq_Feral_IdleF_Turn_IdleL, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Enter), c.bDisableAllRotation = true; c.Anim_Translate(true, false, true); c.Anim_Translate(true, false, false); c.FX_SpawnTransient(c.fxFeralDrool, TIDStringLiteral("IDS_FX_FERAL_DROOL01")); c.FX_AttachBone(c.fxFeralDrool, TIDStringLiteral("snarl"), false, 0); c.FX_SendEvent(c.fxFeralDrool, PEM_TRIGGER);) // FUNCTION: SHH 0x10979220 // FUNCTION: SHH360 0x82ce8ee8
 
 
 
 
 
 
-	SCRIPT_SEQUENCE_EVENT(seq_Feral_IdleF_Turn_IdleL, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Exit), c.bDisableAllRotation = false; c.Anim_Translate(true, false, true); c.Anim_Translate(true, false, false); c.SwitchState(8, false); c.FX_SendEvent(c.fxFeralDrool, PEM_UNTRIGGER);) // FUNCTION: SHH 0x10979320 // STUB: SHH360 0x82ce8fb8
+	SCRIPT_SEQUENCE_EVENT(seq_Feral_IdleF_Turn_IdleL, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Exit), c.bDisableAllRotation = false; c.Anim_Translate(true, false, true); c.Anim_Translate(true, false, false); c.SwitchState(8, false); c.FX_SendEvent(c.fxFeralDrool, PEM_UNTRIGGER);) // FUNCTION: SHH 0x10979320 // FUNCTION: SHH360 0x82ce8fb8
 
 
 
@@ -946,13 +946,13 @@ SCRIPT_SEQUENCE_EVENTS(seq_Feral_IdleR_Trans_RunF) // FUNCTION: SHH 0x10979530 /
 	SCRIPT_SEQUENCE_EVENT(seq_Feral_IdleR_Trans_RunF, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Enter),
 		c.bDisableAllRotation = true;
 		c.Anim_Translate(true, false, true);
-		c.Anim_Translate(true, false, false);) // FUNCTION: SHH 0x10979630 // STUB: SHH360 0x82ce9118
+		c.Anim_Translate(true, false, false);) // FUNCTION: SHH 0x10979630 // FUNCTION: SHH360 0x82ce9118
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_Feral_IdleR_Trans_RunF, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Exit),
 		c.bDisableAllRotation = false;
 		c.Anim_Translate(true, false, true);
-		c.Anim_Translate(true, false, false);) // FUNCTION: SHH 0x10979670 // STUB: SHH360 0x82ce9170
+		c.Anim_Translate(true, false, false);) // FUNCTION: SHH 0x10979670 // FUNCTION: SHH360 0x82ce9170
 
 
 
@@ -983,11 +983,11 @@ SCRIPT_SEQUENCE_INIT(seq_Feral_IdleR_Trans_IdleL) // FUNCTION: SHH 0x109797d0 //
 
 SCRIPT_SEQUENCE_EVENTS(seq_Feral_IdleR_Trans_IdleL) // FUNCTION: SHH 0x10979800 // FUNCTION: SHH360 0x82cecc38
 	SCRIPT_SEQUENCE_EVENT(seq_Feral_IdleR_Trans_IdleL, char_script_Feral, TDummyCondition condition, ) // FUNCTION: SHH 0x109798e0 // FUNCTION: SHH360 0x82ce9270
-	SCRIPT_SEQUENCE_EVENT(seq_Feral_IdleR_Trans_IdleL, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Anim_Translate(false, false, false); c.FX_SpawnTransient(c.fxFeralDrool, TIDStringLiteral("IDS_FX_FERAL_DROOL01")); c.FX_AttachBone(c.fxFeralDrool, TIDStringLiteral("snarl"), false, 0); c.FX_SendEvent(c.fxFeralDrool, PEM_TRIGGER);) // FUNCTION: SHH 0x10979900 // STUB: SHH360 0x82ce9278
+	SCRIPT_SEQUENCE_EVENT(seq_Feral_IdleR_Trans_IdleL, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Anim_Translate(false, false, false); c.FX_SpawnTransient(c.fxFeralDrool, TIDStringLiteral("IDS_FX_FERAL_DROOL01")); c.FX_AttachBone(c.fxFeralDrool, TIDStringLiteral("snarl"), false, 0); c.FX_SendEvent(c.fxFeralDrool, PEM_TRIGGER);) // FUNCTION: SHH 0x10979900 // FUNCTION: SHH360 0x82ce9278
 
 
 
-	SCRIPT_SEQUENCE_EVENT(seq_Feral_IdleR_Trans_IdleL, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Exit), c.Anim_Translate(true, false, false); c.FX_SendEvent(c.fxFeralDrool, PEM_UNTRIGGER);) // FUNCTION: SHH 0x109799f0 // STUB: SHH360 0x82ce9328
+	SCRIPT_SEQUENCE_EVENT(seq_Feral_IdleR_Trans_IdleL, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Exit), c.Anim_Translate(true, false, false); c.FX_SendEvent(c.fxFeralDrool, PEM_UNTRIGGER);) // FUNCTION: SHH 0x109799f0 // FUNCTION: SHH360 0x82ce9328
 
 
 
@@ -1012,11 +1012,11 @@ SCRIPT_SEQUENCE_INIT(seq_Feral_IdleR_Turn_IdleL) // FUNCTION: SHH 0x10979b20 // 
 
 SCRIPT_SEQUENCE_EVENTS(seq_Feral_IdleR_Turn_IdleL) // FUNCTION: SHH 0x10979b50 // FUNCTION: SHH360 0x82cecd48
 	SCRIPT_SEQUENCE_EVENT(seq_Feral_IdleR_Turn_IdleL, char_script_Feral, TDummyCondition condition, ) // FUNCTION: SHH 0x10979c30 // FUNCTION: SHH360 0x82ce93f0
-	SCRIPT_SEQUENCE_EVENT(seq_Feral_IdleR_Turn_IdleL, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Anim_Translate(false, false, false); c.FX_SpawnTransient(c.fxFeralDrool, TIDStringLiteral("IDS_FX_FERAL_DROOL01")); c.FX_AttachBone(c.fxFeralDrool, TIDStringLiteral("snarl"), false, 0); c.FX_SendEvent(c.fxFeralDrool, PEM_TRIGGER);) // FUNCTION: SHH 0x10979c50 // STUB: SHH360 0x82ce93f8
+	SCRIPT_SEQUENCE_EVENT(seq_Feral_IdleR_Turn_IdleL, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Anim_Translate(false, false, false); c.FX_SpawnTransient(c.fxFeralDrool, TIDStringLiteral("IDS_FX_FERAL_DROOL01")); c.FX_AttachBone(c.fxFeralDrool, TIDStringLiteral("snarl"), false, 0); c.FX_SendEvent(c.fxFeralDrool, PEM_TRIGGER);) // FUNCTION: SHH 0x10979c50 // FUNCTION: SHH360 0x82ce93f8
 
 
 
-	SCRIPT_SEQUENCE_EVENT(seq_Feral_IdleR_Turn_IdleL, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Exit), c.Anim_Translate(true, false, false); c.FX_SendEvent(c.fxFeralDrool, PEM_UNTRIGGER);) // FUNCTION: SHH 0x10979d40 // STUB: SHH360 0x82ce94a8
+	SCRIPT_SEQUENCE_EVENT(seq_Feral_IdleR_Turn_IdleL, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Exit), c.Anim_Translate(true, false, false); c.FX_SendEvent(c.fxFeralDrool, PEM_UNTRIGGER);) // FUNCTION: SHH 0x10979d40 // FUNCTION: SHH360 0x82ce94a8
 
 
 
@@ -1116,11 +1116,11 @@ SCRIPT_SEQUENCE_INIT(seq_Feral_TurnL_180) // FUNCTION: SHH 0x1097a4d0 // FUNCTIO
 SCRIPT_SEQUENCE_EVENTS(seq_Feral_TurnL_180) // FUNCTION: SHH 0x1097a500 // FUNCTION: SHH360 0x82ced130
 	SCRIPT_SEQUENCE_EVENT(seq_Feral_TurnL_180, char_script_Feral, TDummyCondition condition, ) // FUNCTION: SHH 0x1097a5e0 // FUNCTION: SHH360 0x82ce9790
 	SCRIPT_SEQUENCE_EVENT(seq_Feral_TurnL_180, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Enter),
-		c.bDisableAllRotation = true; c.Anim_Translate(false, false, false);) // FUNCTION: SHH 0x1097a600 // STUB: SHH360 0x82ce9798
+		c.bDisableAllRotation = true; c.Anim_Translate(false, false, false);) // FUNCTION: SHH 0x1097a600 // FUNCTION: SHH360 0x82ce9798
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_Feral_TurnL_180, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Exit),
-		c.bDisableAllRotation = false; c.Anim_Translate(true, false, false);) // FUNCTION: SHH 0x1097a630 // STUB: SHH360 0x82ce97b8
+		c.bDisableAllRotation = false; c.Anim_Translate(true, false, false);) // FUNCTION: SHH 0x1097a630 // FUNCTION: SHH360 0x82ce97b8
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_Feral_TurnL_180, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::AnimEnd),
@@ -1152,11 +1152,11 @@ SCRIPT_SEQUENCE_INIT(seq_Feral_TurnR_180_Nav) // FUNCTION: SHH 0x1097a7d0 // FUN
 SCRIPT_SEQUENCE_EVENTS(seq_Feral_TurnR_180_Nav) // FUNCTION: SHH 0x1097a800 // FUNCTION: SHH360 0x82ced248
 	SCRIPT_SEQUENCE_EVENT(seq_Feral_TurnR_180_Nav, char_script_Feral, TDummyCondition condition, ) // FUNCTION: SHH 0x1097a8e0 // FUNCTION: SHH360 0x82ce98e0
 	SCRIPT_SEQUENCE_EVENT(seq_Feral_TurnR_180_Nav, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Enter),
-		c.bDisableAllRotation = true; c.Anim_Translate(false, false, false);) // FUNCTION: SHH 0x1097a900 // STUB: SHH360 0x82ce98e8
+		c.bDisableAllRotation = true; c.Anim_Translate(false, false, false);) // FUNCTION: SHH 0x1097a900 // FUNCTION: SHH360 0x82ce98e8
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_Feral_TurnR_180_Nav, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Exit),
-		c.bDisableAllRotation = false; c.Anim_Translate(true, false, false);) // FUNCTION: SHH 0x1097a930 // STUB: SHH360 0x82ce9908
+		c.bDisableAllRotation = false; c.Anim_Translate(true, false, false);) // FUNCTION: SHH 0x1097a930 // FUNCTION: SHH360 0x82ce9908
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_Feral_TurnR_180_Nav, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::AnimEnd),
@@ -1202,11 +1202,11 @@ SCRIPT_SEQUENCE_INIT(seq_Feral_TurnL_180_Nav) // FUNCTION: SHH 0x1097abf0 // FUN
 SCRIPT_SEQUENCE_EVENTS(seq_Feral_TurnL_180_Nav) // FUNCTION: SHH 0x1097ac20 // FUNCTION: SHH360 0x82ced4a0
 	SCRIPT_SEQUENCE_EVENT(seq_Feral_TurnL_180_Nav, char_script_Feral, TDummyCondition condition, ) // FUNCTION: SHH 0x1097ad00 // FUNCTION: SHH360 0x82ce9998
 	SCRIPT_SEQUENCE_EVENT(seq_Feral_TurnL_180_Nav, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Enter),
-		c.bDisableAllRotation = true; c.Anim_Translate(false, false, false);) // FUNCTION: SHH 0x1097ad20 // STUB: SHH360 0x82ce99a0
+		c.bDisableAllRotation = true; c.Anim_Translate(false, false, false);) // FUNCTION: SHH 0x1097ad20 // FUNCTION: SHH360 0x82ce99a0
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_Feral_TurnL_180_Nav, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Exit),
-		c.bDisableAllRotation = false; c.Anim_Translate(true, false, false);) // FUNCTION: SHH 0x1097ad50 // STUB: SHH360 0x82ce99c0
+		c.bDisableAllRotation = false; c.Anim_Translate(true, false, false);) // FUNCTION: SHH 0x1097ad50 // FUNCTION: SHH360 0x82ce99c0
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_Feral_TurnL_180_Nav, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::AnimEnd),
@@ -1253,11 +1253,11 @@ SCRIPT_SEQUENCE_INIT(seq_Feral_TurnR_180) // FUNCTION: SHH 0x1097b010 // FUNCTIO
 SCRIPT_SEQUENCE_EVENTS(seq_Feral_TurnR_180) // FUNCTION: SHH 0x1097b040 // FUNCTION: SHH360 0x82ced6f8
 	SCRIPT_SEQUENCE_EVENT(seq_Feral_TurnR_180, char_script_Feral, TDummyCondition condition, ) // FUNCTION: SHH 0x1097b120 // FUNCTION: SHH360 0x82ce9a50
 	SCRIPT_SEQUENCE_EVENT(seq_Feral_TurnR_180, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Enter),
-		c.bDisableAllRotation = true; c.Anim_Translate(false, false, false);) // FUNCTION: SHH 0x1097b140 // STUB: SHH360 0x82ce9a58
+		c.bDisableAllRotation = true; c.Anim_Translate(false, false, false);) // FUNCTION: SHH 0x1097b140 // FUNCTION: SHH360 0x82ce9a58
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_Feral_TurnR_180, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Exit),
-		c.bDisableAllRotation = false; c.Anim_Translate(true, false, false);) // FUNCTION: SHH 0x1097b170 // STUB: SHH360 0x82ce9a78
+		c.bDisableAllRotation = false; c.Anim_Translate(true, false, false);) // FUNCTION: SHH 0x1097b170 // FUNCTION: SHH360 0x82ce9a78
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_Feral_TurnR_180, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::AnimEnd),
@@ -1290,11 +1290,11 @@ SCRIPT_SEQUENCE_EVENTS(seq_Feral_TurnR_180_Hop) // FUNCTION: SHH 0x1097b340 // F
 	SCRIPT_SEQUENCE_EVENT(seq_Feral_TurnR_180_Hop, char_script_Feral, TDummyCondition condition, ) // FUNCTION: SHH 0x1097b4c0 // FUNCTION: SHH360 0x82ce9ba0
 
 
-	SCRIPT_SEQUENCE_EVENT(seq_Feral_TurnR_180_Hop, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Enter), bRotating = false; c.bDisableAllRotation = true; c.Anim_Translate(false, false, false);) // FUNCTION: SHH 0x1097b4e0 // STUB: SHH360 0x82ce9ba8
+	SCRIPT_SEQUENCE_EVENT(seq_Feral_TurnR_180_Hop, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Enter), bRotating = false; c.bDisableAllRotation = true; c.Anim_Translate(false, false, false);) // FUNCTION: SHH 0x1097b4e0 // FUNCTION: SHH360 0x82ce9ba8
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_Feral_TurnR_180_Hop, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Exit),
-		c.bDisableAllRotation = false; c.Anim_Translate(true, false, false);) // FUNCTION: SHH 0x1097b520 // STUB: SHH360 0x82ce9bd0
+		c.bDisableAllRotation = false; c.Anim_Translate(true, false, false);) // FUNCTION: SHH 0x1097b520 // FUNCTION: SHH360 0x82ce9bd0
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_Feral_TurnR_180_Hop, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::AnimEnd),
@@ -1336,12 +1336,12 @@ SCRIPT_SEQUENCE_EVENTS(seq_Feral_TurnR_90_Hop) // FUNCTION: SHH 0x1097b740 // FU
 
 
 
-	SCRIPT_SEQUENCE_EVENT(seq_Feral_TurnR_90_Hop, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Enter), bRotating = false; c.bDisableAllRotation = true; c.Anim_Translate(false, false, false);) // FUNCTION: SHH 0x1097b8e0 // STUB: SHH360 0x82ce9d28
+	SCRIPT_SEQUENCE_EVENT(seq_Feral_TurnR_90_Hop, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Enter), bRotating = false; c.bDisableAllRotation = true; c.Anim_Translate(false, false, false);) // FUNCTION: SHH 0x1097b8e0 // FUNCTION: SHH360 0x82ce9d28
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_Feral_TurnR_90_Hop, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Exit),
 		c.bDisableAllRotation = false;
-		c.Anim_Translate(true, false, false);) // FUNCTION: SHH 0x1097b920 // STUB: SHH360 0x82ce9d50
+		c.Anim_Translate(true, false, false);) // FUNCTION: SHH 0x1097b920 // FUNCTION: SHH360 0x82ce9d50
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_Feral_TurnR_90_Hop, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::AnimEnd),
@@ -1417,9 +1417,9 @@ SCRIPT_SEQUENCE_EVENTS(seq_Feral_TurnL_90_Hop) // FUNCTION: SHH 0x1097be10 // FU
 	SCRIPT_SEQUENCE_EVENT(seq_Feral_TurnL_90_Hop, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Enter),
 		c.Anim_Translate(false, false, false);
 
-		c.bDisableAllRotation = true;) // FUNCTION: SHH 0x1097bfb0 // STUB: SHH360 0x82ce9f80
+		c.bDisableAllRotation = true;) // FUNCTION: SHH 0x1097bfb0 // FUNCTION: SHH360 0x82ce9f80
 	SCRIPT_SEQUENCE_EVENT(seq_Feral_TurnL_90_Hop, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Exit),
-		c.bDisableAllRotation = false; c.Anim_Translate(true, false, false);) // FUNCTION: SHH 0x1097bfe0 // STUB: SHH360 0x82ce9fc8
+		c.bDisableAllRotation = false; c.Anim_Translate(true, false, false);) // FUNCTION: SHH 0x1097bfe0 // FUNCTION: SHH360 0x82ce9fc8
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_Feral_TurnL_90_Hop, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::AnimEnd),
@@ -1544,7 +1544,7 @@ SCRIPT_SEQUENCE_EVENTS(seq_Feral_Jump_In_Air) // FUNCTION: SHH 0x1097c7e0 // FUN
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_Feral_Jump_In_Air, char_script_Feral, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x1097c8d0 // FUNCTION: SHH360 0x82cea210
-SCRIPT_SEQUENCE_TICK(seq_Feral_Jump_In_Air, char_script_Feral) // FUNCTION: SHH 0x1097c8f0 // STUB: SHH360 0x82cea218
+SCRIPT_SEQUENCE_TICK(seq_Feral_Jump_In_Air, char_script_Feral) // FUNCTION: SHH 0x1097c8f0 // FUNCTION: SHH360 0x82cea218
 	if (c.bOnSolidGround && c.Sequence_GetTick(0) > 10)
 	{
 		c.Blend(sq_idx_Feral_Jump_Landing, 0, 10, false);
@@ -1598,10 +1598,10 @@ SCRIPT_SEQUENCE_INIT(seq_Feral_Feasting) // FUNCTION: SHH 0x1097cb70 // FUNCTION
 SCRIPT_SEQUENCE_EVENTS(seq_Feral_Feasting) // FUNCTION: SHH 0x1097cbb0 // FUNCTION: SHH360 0x82cee2d0
 
 	SCRIPT_SEQUENCE_EVENT(seq_Feral_Feasting, char_script_Feral, TDummyCondition condition, ) // FUNCTION: SHH 0x1097cc70 // FUNCTION: SHH360 0x82cea2a8
-	SCRIPT_SEQUENCE_EVENT(seq_Feral_Feasting, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Enter), c.FX_SpawnTransient(c.fxFeralDrool, TIDStringLiteral("IDS_FX_FERAL_DROOL01")); c.FX_AttachBone(c.fxFeralDrool, TIDStringLiteral("snarl"), false, 0); c.FX_SendEvent(c.fxFeralDrool, PEM_TRIGGER);) // FUNCTION: SHH 0x1097cc90 // STUB: SHH360 0x82cea2b0
+	SCRIPT_SEQUENCE_EVENT(seq_Feral_Feasting, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Enter), c.FX_SpawnTransient(c.fxFeralDrool, TIDStringLiteral("IDS_FX_FERAL_DROOL01")); c.FX_AttachBone(c.fxFeralDrool, TIDStringLiteral("snarl"), false, 0); c.FX_SendEvent(c.fxFeralDrool, PEM_TRIGGER);) // FUNCTION: SHH 0x1097cc90 // FUNCTION: SHH360 0x82cea2b0
 
 
-	SCRIPT_SEQUENCE_EVENT(seq_Feral_Feasting, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Exit), c.FX_SendEvent(c.fxFeralDrool, PEM_UNTRIGGER);) // FUNCTION: SHH 0x1097cd70 // STUB: SHH360 0x82cea350
+	SCRIPT_SEQUENCE_EVENT(seq_Feral_Feasting, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Exit), c.FX_SendEvent(c.fxFeralDrool, PEM_UNTRIGGER);) // FUNCTION: SHH 0x1097cd70 // FUNCTION: SHH360 0x82cea350
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_Feral_Feasting, char_script_Feral, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x1097cda0 // FUNCTION: SHH360 0x82cea360
@@ -1643,10 +1643,10 @@ SCRIPT_SEQUENCE_INIT(seq_Feral_Feasting2) // FUNCTION: SHH 0x1097cf60 // FUNCTIO
 SCRIPT_SEQUENCE_EVENTS(seq_Feral_Feasting2) // FUNCTION: SHH 0x1097cfa0 // FUNCTION: SHH360 0x82cee3e0
 
 	SCRIPT_SEQUENCE_EVENT(seq_Feral_Feasting2, char_script_Feral, TDummyCondition condition, ) // FUNCTION: SHH 0x1097d060 // FUNCTION: SHH360 0x82cea4b8
-	SCRIPT_SEQUENCE_EVENT(seq_Feral_Feasting2, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Enter), c.FX_SpawnTransient(c.fxFeralDrool, TIDStringLiteral("IDS_FX_FERAL_DROOL01")); c.FX_AttachBone(c.fxFeralDrool, TIDStringLiteral("snarl"), false, 0); c.FX_SendEvent(c.fxFeralDrool, PEM_TRIGGER);) // FUNCTION: SHH 0x1097d080 // STUB: SHH360 0x82cea4c0
+	SCRIPT_SEQUENCE_EVENT(seq_Feral_Feasting2, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Enter), c.FX_SpawnTransient(c.fxFeralDrool, TIDStringLiteral("IDS_FX_FERAL_DROOL01")); c.FX_AttachBone(c.fxFeralDrool, TIDStringLiteral("snarl"), false, 0); c.FX_SendEvent(c.fxFeralDrool, PEM_TRIGGER);) // FUNCTION: SHH 0x1097d080 // FUNCTION: SHH360 0x82cea4c0
 
 
-	SCRIPT_SEQUENCE_EVENT(seq_Feral_Feasting2, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Exit), c.FX_SendEvent(c.fxFeralDrool, PEM_UNTRIGGER);) // FUNCTION: SHH 0x1097d160 // STUB: SHH360 0x82cea560
+	SCRIPT_SEQUENCE_EVENT(seq_Feral_Feasting2, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Exit), c.FX_SendEvent(c.fxFeralDrool, PEM_UNTRIGGER);) // FUNCTION: SHH 0x1097d160 // FUNCTION: SHH360 0x82cea560
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_Feral_Feasting2, char_script_Feral, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x1097d190 // FUNCTION: SHH360 0x82cea570
@@ -1687,10 +1687,10 @@ SCRIPT_SEQUENCE_INIT(seq_Feral_Feasting_AlertL) // FUNCTION: SHH 0x1097d350 // F
 
 SCRIPT_SEQUENCE_EVENTS(seq_Feral_Feasting_AlertL) // FUNCTION: SHH 0x1097d390 // FUNCTION: SHH360 0x82cee4e0
 	SCRIPT_SEQUENCE_EVENT(seq_Feral_Feasting_AlertL, char_script_Feral, TDummyCondition condition, ) // FUNCTION: SHH 0x1097d470 // FUNCTION: SHH360 0x82cea6c8
-	SCRIPT_SEQUENCE_EVENT(seq_Feral_Feasting_AlertL, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Enter), c.FX_SpawnTransient(c.fxFeralDrool, TIDStringLiteral("IDS_FX_FERAL_DROOL01")); c.FX_AttachBone(c.fxFeralDrool, TIDStringLiteral("snarl"), false, 0); c.FX_SendEvent(c.fxFeralDrool, PEM_TRIGGER);) // FUNCTION: SHH 0x1097d490 // STUB: SHH360 0x82cea6d0
+	SCRIPT_SEQUENCE_EVENT(seq_Feral_Feasting_AlertL, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Enter), c.FX_SpawnTransient(c.fxFeralDrool, TIDStringLiteral("IDS_FX_FERAL_DROOL01")); c.FX_AttachBone(c.fxFeralDrool, TIDStringLiteral("snarl"), false, 0); c.FX_SendEvent(c.fxFeralDrool, PEM_TRIGGER);) // FUNCTION: SHH 0x1097d490 // FUNCTION: SHH360 0x82cea6d0
 
 
-	SCRIPT_SEQUENCE_EVENT(seq_Feral_Feasting_AlertL, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Exit), c.FX_SendEvent(c.fxFeralDrool, PEM_UNTRIGGER);) // FUNCTION: SHH 0x1097d570 // STUB: SHH360 0x82cea770
+	SCRIPT_SEQUENCE_EVENT(seq_Feral_Feasting_AlertL, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Exit), c.FX_SendEvent(c.fxFeralDrool, PEM_UNTRIGGER);) // FUNCTION: SHH 0x1097d570 // FUNCTION: SHH360 0x82cea770
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_Feral_Feasting_AlertL, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.BlendFromCommittedState(-1, -1);) // FUNCTION: SHH 0x1097d5a0 // FUNCTION: SHH360 0x82cea780
@@ -1714,10 +1714,10 @@ SCRIPT_SEQUENCE_INIT(seq_Feral_Feasting_AlertR) // FUNCTION: SHH 0x1097d670 // F
 
 SCRIPT_SEQUENCE_EVENTS(seq_Feral_Feasting_AlertR) // FUNCTION: SHH 0x1097d6b0 // FUNCTION: SHH360 0x82cee5f8
 	SCRIPT_SEQUENCE_EVENT(seq_Feral_Feasting_AlertR, char_script_Feral, TDummyCondition condition, ) // FUNCTION: SHH 0x1097d790 // FUNCTION: SHH360 0x82cea7a0
-	SCRIPT_SEQUENCE_EVENT(seq_Feral_Feasting_AlertR, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Enter), c.FX_SpawnTransient(c.fxFeralDrool, TIDStringLiteral("IDS_FX_FERAL_DROOL01")); c.FX_AttachBone(c.fxFeralDrool, TIDStringLiteral("snarl"), false, 0); c.FX_SendEvent(c.fxFeralDrool, PEM_TRIGGER);) // FUNCTION: SHH 0x1097d7b0 // STUB: SHH360 0x82cea7a8
+	SCRIPT_SEQUENCE_EVENT(seq_Feral_Feasting_AlertR, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Enter), c.FX_SpawnTransient(c.fxFeralDrool, TIDStringLiteral("IDS_FX_FERAL_DROOL01")); c.FX_AttachBone(c.fxFeralDrool, TIDStringLiteral("snarl"), false, 0); c.FX_SendEvent(c.fxFeralDrool, PEM_TRIGGER);) // FUNCTION: SHH 0x1097d7b0 // FUNCTION: SHH360 0x82cea7a8
 
 
-	SCRIPT_SEQUENCE_EVENT(seq_Feral_Feasting_AlertR, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Exit), c.FX_SendEvent(c.fxFeralDrool, PEM_UNTRIGGER);) // FUNCTION: SHH 0x1097d890 // STUB: SHH360 0x82cea848
+	SCRIPT_SEQUENCE_EVENT(seq_Feral_Feasting_AlertR, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Exit), c.FX_SendEvent(c.fxFeralDrool, PEM_UNTRIGGER);) // FUNCTION: SHH 0x1097d890 // FUNCTION: SHH360 0x82cea848
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_Feral_Feasting_AlertR, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.BlendFromCommittedState(-1, -1);) // FUNCTION: SHH 0x1097d8c0 // FUNCTION: SHH360 0x82cea858
@@ -1741,10 +1741,10 @@ SCRIPT_SEQUENCE_INIT(seq_Feral_Feasting_AlertF) // FUNCTION: SHH 0x1097d990 // F
 
 SCRIPT_SEQUENCE_EVENTS(seq_Feral_Feasting_AlertF) // FUNCTION: SHH 0x1097d9d0 // FUNCTION: SHH360 0x82cee710
 	SCRIPT_SEQUENCE_EVENT(seq_Feral_Feasting_AlertF, char_script_Feral, TDummyCondition condition, ) // FUNCTION: SHH 0x1097dab0 // FUNCTION: SHH360 0x82cea878
-	SCRIPT_SEQUENCE_EVENT(seq_Feral_Feasting_AlertF, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Enter), c.FX_SpawnTransient(c.fxFeralDrool, TIDStringLiteral("IDS_FX_FERAL_DROOL01")); c.FX_AttachBone(c.fxFeralDrool, TIDStringLiteral("snarl"), false, 0); c.FX_SendEvent(c.fxFeralDrool, PEM_TRIGGER);) // FUNCTION: SHH 0x1097dad0 // STUB: SHH360 0x82cea880
+	SCRIPT_SEQUENCE_EVENT(seq_Feral_Feasting_AlertF, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Enter), c.FX_SpawnTransient(c.fxFeralDrool, TIDStringLiteral("IDS_FX_FERAL_DROOL01")); c.FX_AttachBone(c.fxFeralDrool, TIDStringLiteral("snarl"), false, 0); c.FX_SendEvent(c.fxFeralDrool, PEM_TRIGGER);) // FUNCTION: SHH 0x1097dad0 // FUNCTION: SHH360 0x82cea880
 
 
-	SCRIPT_SEQUENCE_EVENT(seq_Feral_Feasting_AlertF, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Exit), c.FX_SendEvent(c.fxFeralDrool, PEM_UNTRIGGER);) // FUNCTION: SHH 0x1097dbb0 // STUB: SHH360 0x82cea920
+	SCRIPT_SEQUENCE_EVENT(seq_Feral_Feasting_AlertF, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Exit), c.FX_SendEvent(c.fxFeralDrool, PEM_UNTRIGGER);) // FUNCTION: SHH 0x1097dbb0 // FUNCTION: SHH360 0x82cea920
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_Feral_Feasting_AlertF, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.BlendFromCommittedState(-1, -1);) // FUNCTION: SHH 0x1097dbe0 // FUNCTION: SHH360 0x82cea930
