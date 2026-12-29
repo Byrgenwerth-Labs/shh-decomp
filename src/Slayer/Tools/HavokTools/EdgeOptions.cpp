@@ -2,7 +2,7 @@
 #include "SurfaceMaterial.h"
 #include "../../Standard/StdSimple.h"
 #include "../../Standard/StdDynArray.hpp"
-
+#ifndef _XBOX
 TEdgeOptions::TEdgeOptions() // FUNCTION: SHH 0x108af5c0
 {
 	m_bScene = false;
@@ -166,3 +166,4 @@ void TEdgeOptions::GetNavMeshEdgeFlagNames(TArray<TIDString>& dNames) // FUNCTIO
 
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x108b0230 ??_GTEdgeOptions@@UAEPAXI@Z
+#endif

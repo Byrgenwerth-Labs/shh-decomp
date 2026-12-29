@@ -146,7 +146,7 @@ inline float ToSlayerScalar(float meters)
 	return meters * METER_TO_INCH;
 }
 
-void TVisualDebugger::EndFrame(float elapsed) // FUNCTION: SHH 0x10f872b0 // STUB: SHH360 0x829b8818
+void TVisualDebugger::EndFrame(float elapsed) // FUNCTION: SHH 0x10f872b0 // FUNCTION: SHH360 0x829b8818
 {
 	const TMatrix4& camMtx = TGO::GetCamera()->Mtx_GetWorld();
 	hkVector4 from = ToHavokVector(camMtx.rl);
@@ -341,7 +341,7 @@ void RenderShape(const TMatrix4& transform, const hkpShape* shape, const TRGBA& 
 }
 
 
-void TVisualDebugger::RenderCtrlF1Style() // FUNCTION: SHH 0x10f88720 // STUB: SHH360 0x829badf0
+void TVisualDebugger::RenderCtrlF1Style() // FUNCTION: SHH 0x10f88720 // FUNCTION: SHH360 0x829badf0
 {
 	const TMatrix4& cameraMatrix = TGO::GetCamera()->Mtx_GetWorld();
 
@@ -832,7 +832,7 @@ TConsoleDebugDisplay* CreateMemoryDebugDisplay() // FUNCTION: SHH 0x10f8a730 // 
 }
 
 
-// FUNCTION: SHH 0x10f8b5b0 ?ToSlayerTransform@physics@@YA?AUTMatrix4@@ABVhkTransform@@@Z // STUB: SHH360 0x829b8770
+// FUNCTION: SHH 0x10f8b5b0 ?ToSlayerTransform@physics@@YA?AUTMatrix4@@ABVhkTransform@@@Z // FUNCTION: SHH360 0x829b8770
 
 // FUNCTION: SHH 0x10f8bac0 ??0iterator@?$THash@PAUTCollisionRep@physics@@@@QAE@PBU1@@Z // Verify the iterator constructor and post-increment referent. // FUNCTION: SHH360 0x829b9480
 template THash<physics::TCollisionRep*>::iterator::iterator(const THash<physics::TCollisionRep*>*);
@@ -869,7 +869,7 @@ template void TArray<physics::TRenderPrim>::Erase(physics::TRenderPrim*, physics
 // FUNCTION: SHH 0x10f8c3f0 ??$rtti_cast@$$CBUTPhantom@physics@@@@YAPBUTPhantom@physics@@PBUTRTTI@@@Z // FUNCTION: SHH360 0x829b8f80
 template const physics::TPhantom* rtti_cast<const physics::TPhantom>(const TRTTI*);
 
-// FUNCTION: SHH 0x10f8b500 ?sub4@hkVector4@@QAEXABV1@@Z // STUB: SHH360 0x829b7b38
+// FUNCTION: SHH 0x10f8b500 ?sub4@hkVector4@@QAEXABV1@@Z // FUNCTION: SHH360 0x829b7b38
 
 
 
@@ -930,8 +930,8 @@ template hkArray<hkString>::~hkArray();
 template void hkArray<hkString>::releaseMemory();
 // FUNCTION: SHH 0x10f8d1c0 ?swap@?$hkArray@VhkString@@@@QAEXAAV1@@Z // FUNCTION: SHH360 0x829b85f8
 template void hkArray<hkString>::swap(hkArray<hkString>&);
-// FUNCTION: SHH 0x10f8ba60 ??_GNode@hkMonitorStreamAnalyzer@@QAEPAXI@Z // STUB: SHH360 0x829b7ee0
-// FUNCTION: SHH 0x10f8c740 ??_GhkString@@QAEPAXI@Z // STUB: SHH360 0x829b9688
+// FUNCTION: SHH 0x10f8ba60 ??_GNode@hkMonitorStreamAnalyzer@@QAEPAXI@Z // FUNCTION: SHH360 0x829b7ee0
+// FUNCTION: SHH 0x10f8c740 ??_GhkString@@QAEPAXI@Z // FUNCTION: SHH360 0x829b9688
 // FUNCTION: SHH 0x10f8c620 ??3hkString@@SAXPAX0@Z
 // FUNCTION: SHH 0x10f8c460 ??1?$hkObjectArray@VhkString@@@@QAE@XZ // FUNCTION: SHH360 0x829b9860
 // FUNCTION: SHH 0x10f8cb50 ?reserve@?$hkObjectArray@VhkString@@@@QAEXH@Z // STUB: SHH360 0x829b99c0
@@ -1020,3 +1020,9 @@ template void hkArray<hkString>::swap(hkArray<hkString>&);
 // FUNCTION: SHH360 0x829b9788 ??$Move@PAUTRenderPrim@physics@@PAU12@@opt@@YAXPAUTRenderPrim@physics@@00@Z
 // FUNCTION: SHH360 0x829b97d0 ?begin@?$THash@PAUTCollisionRep@physics@@@@QBA?AUiterator@1@XZ
 // FUNCTION: SHH360 0x829b9818 ?end@?$THash@PAUTCollisionRep@physics@@@@QBA?AUiterator@1@XZ
+// FUNCTION: SHH360 0x829b7b80 ?getInstance@hkMonitorStream@@SAAAV1@XZ
+// FUNCTION: SHH360 0x829b7c38 ??2hkpPhysicsContext@@SAPAXI@Z
+// FUNCTION: SHH360 0x829b7c80 ??2hkVisualDebugger@@SAPAXI@Z
+// FUNCTION: SHH360 0x829b7be0 ?getPosition@hkpMotion@@QBAABVhkVector4@@XZ
+// FUNCTION: SHH360 0x829b7b90 ??3Node@hkMonitorStreamAnalyzer@@SAXPAX@Z
+// FUNCTION: SHH360 0x829b8660 ??3hkString@@SAXPAX@Z

@@ -13,12 +13,16 @@ using namespace physics;
 // GLOBAL: SHH 0x11df5038
 TRagdollCollisionListener* TRagdollCollisionListener::ms_pInstance;
 
-TGlobalCollisionListener::TGlobalCollisionListener(TWorld* world) // FUNCTION: SHH 0x10f78780 // STUB: SHH360 0x829ae3d8
+TGlobalCollisionListener::TGlobalCollisionListener(TWorld* world) // FUNCTION: SHH 0x10f78780 // FUNCTION: SHH360 0x829ae3d8
 {
+#ifdef _XBOX
+	world->GetHavokWorld()->addCollisionListener(this);
+#else
 	m_world = world;
 	m_world->GetHavokWorld()->addCollisionListener(this);
+#endif
 }
-void TGlobalCollisionListener::contactPointAddedCallback(hkpContactPointAddedEvent& event) // FUNCTION: SHH 0x10f78870 // STUB: SHH360 0x829ae468
+void TGlobalCollisionListener::contactPointAddedCallback(hkpContactPointAddedEvent& event) // FUNCTION: SHH 0x10f78870 // FUNCTION: SHH360 0x829ae468
 {
 	const hkpCollidable* pCollidableA = event.m_bodyA->getRootCollidable();
 	const hkpCollidable* pCollidableB = event.m_bodyB->getRootCollidable();
@@ -27,10 +31,6 @@ void TGlobalCollisionListener::contactPointAddedCallback(hkpContactPointAddedEve
 
 	if (!pRigidBodyB || !pRigidBodyA)
 		return;
-
-
-
-
 
 
 
@@ -54,7 +54,11 @@ void TGlobalCollisionListener::contactPointAddedCallback(hkpContactPointAddedEve
 		BumpInOwnerA.m_pTouched = pRbOwnerB;
 		BumpInOwnerA.m_surfaceMaterialId = 0;
 
+#ifdef _XBOX
+		if (pRigidBodyB->GetUserData() == physics::Instance()->GetWorld())
+#else
 		if (pRigidBodyB->GetUserData() == TPhysicsManager::Instance()->GetWorld())
+#endif
 			BumpInOwnerA.m_surfaceMaterialId = reinterpret_cast<unsigned int>(GetSurfaceMaterial(pCollidableA, pCollidableA->getShapeKey()));
 
 		TEventOutput_Bump bumpOutOwnerA;
@@ -75,7 +79,11 @@ void TGlobalCollisionListener::contactPointAddedCallback(hkpContactPointAddedEve
 		BumpInOwnerB.m_pTouched = pRbOwnerA;
 		BumpInOwnerB.m_surfaceMaterialId = 0;
 
+#ifdef _XBOX
+		if (pRigidBodyA->GetUserData() == physics::Instance()->GetWorld())
+#else
 		if (pRigidBodyA->GetUserData() == TPhysicsManager::Instance()->GetWorld())
+#endif
 			BumpInOwnerB.m_surfaceMaterialId = reinterpret_cast<unsigned int>(GetSurfaceMaterial(pCollidableB, pCollidableB->getShapeKey()));
 
 		TEventOutput_Bump bumpOutOwnerB;
@@ -84,10 +92,6 @@ void TGlobalCollisionListener::contactPointAddedCallback(hkpContactPointAddedEve
 			event.m_status = HK_CONTACT_POINT_REJECT;
 	}
 }
-
-
-
-
 
 
 void TGlobalCollisionListener::contactPointRemovedCallback(hkpContactPointRemovedEvent& event) // FUNCTION: SHH 0x10f78e70 // FUNCTION: SHH360 0x829ae3c0
@@ -126,7 +130,7 @@ void TRagdollCollisionListener::contactPointAddedCallback(hkpContactPointAddedEv
 
 
 
-TRagdollCollisionListener* TRagdollCollisionListener::Instance(TWorld* world) // FUNCTION: SHH 0x10f78ec0 // STUB: SHH360 0x829ae830
+TRagdollCollisionListener* TRagdollCollisionListener::Instance(TWorld* world) // FUNCTION: SHH 0x10f78ec0 // FUNCTION: SHH360 0x829ae830
 {
 	if (!ms_pInstance)
 	{
@@ -134,14 +138,14 @@ TRagdollCollisionListener* TRagdollCollisionListener::Instance(TWorld* world) //
 	}
 	return ms_pInstance;
 }
-
-TGlobalCollisionListener::~TGlobalCollisionListener() // FUNCTION: SHH 0x10f78800 // STUB: SHH360 0x829ae3a0
+#ifndef _XBOX
+TGlobalCollisionListener::~TGlobalCollisionListener() // FUNCTION: SHH 0x10f78800 // FUNCTION: SHH360 0x829ae3a0
 {
 	m_world->GetHavokWorld()->removeCollisionListener(this);
 }
-
-// FUNCTION: SHH 0x10f791c0 // Compiler-generated global listener deleting destructor. // STUB: SHH360 0x829ae420
-// FUNCTION: SHH 0x10f79200 // Compiler-generated ragdoll listener deleting destructor. // STUB: SHH360 0x829ae7e8
+#endif
+// FUNCTION: SHH 0x10f791c0 // Compiler-generated global listener deleting destructor. // FUNCTION: SHH360 0x829ae420
+// FUNCTION: SHH 0x10f79200 // Compiler-generated ragdoll listener deleting destructor. // FUNCTION: SHH360 0x829ae7e8
 
 void hkpCollisionListener::contactProcessCallback(hkpContactProcessEvent& event) // FUNCTION: SHH 0x10f79150 // FUNCTION: SHH360 0x829ae350
 {
@@ -155,3 +159,5 @@ void hkpCollisionListener::contactProcessCallback(hkpContactProcessEvent& event)
 // FUNCTION: SHH360 0x829ae330 ?getLinearVelocity@hkpMotion@@QBAABVhkVector4@@XZ
 // FUNCTION: SHH360 0x829ae338 ?getLinearVelocity@hkpRigidBody@@QBAABVhkVector4@@XZ
 // FUNCTION: SHH360 0x829ae3b0 ??0hkpCollisionListener@@QAA@XZ
+// FUNCTION: SHH360 0x829ae780 ??0TRagdollCollisionListener@physics@@AAA@PAUTWorld@1@@Z
+// FUNCTION: SHH360 0x829ae7d8 ??1TRagdollCollisionListener@physics@@UAA@XZ

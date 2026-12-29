@@ -37,7 +37,7 @@ THavokIKLookAt::~THavokIKLookAt() // FUNCTION: SHH 0x10f90190 // FUNCTION: SHH36
 
 
 
-void THavokIKLookAt::SolveLookAtIK() // FUNCTION: SHH 0x10f901d0 // STUB: SHH360 0x829bda58
+void THavokIKLookAt::SolveLookAtIK() // FUNCTION: SHH 0x10f901d0 // FUNCTION: SHH360 0x829bda58
 {
 	THavokSkeletonInst* pInst = static_cast<THavokSkeletonInst*>(m_SkelInst);
 	ASSERT(pInst != NULL);
@@ -153,3 +153,4 @@ void THavokIKLookAt::Update(float Elapsed) // FUNCTION: SHH 0x10f904a0 // FUNCTI
 
 // Inline and compiler-generated functions emitted by this object.
 // FUNCTION: SHH360 0x829bd9b8 ??0TLookAtIKData@HavokAnimationAPI@@QAA@XZ
+// FUNCTION: SHH360 0x829bd9a0 ??0Setup@hkaLookAtIkSolver@@QAA@XZ

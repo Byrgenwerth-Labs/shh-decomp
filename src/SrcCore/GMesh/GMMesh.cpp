@@ -10,7 +10,7 @@
 #include "StdMem_Track.h"
 #include "StdMemory.h"
 #include "StdTime.h"
-#include "StdTimer.h"
+#include "../../Slayer/Tools/HavokTools/HavokTimers.h"
 #include "../../Slayer/Engine/eGraphics/Geometry/RndModel.hpp"
 #include "../../Slayer/Engine/eGraphics/Scene/RndScene.h"
 #include "../../Slayer/Engine/eGraphics/Helpers/Rnd3DPrim.h"
@@ -183,7 +183,7 @@ TGMMesh::~TGMMesh() // FUNCTION: SHH 0x10c069b0 // FUNCTION: SHH360 0x82ea0628
 
 
 
-bool TGMMesh::Load(const TGMMeshSpec& spec) // FUNCTION: SHH 0x10c06a90 // STUB: SHH360 0x82ea0ff0
+bool TGMMesh::Load(const TGMMeshSpec& spec) // FUNCTION: SHH 0x10c06a90 // FUNCTION: SHH360 0x82ea0ff0
 {
 	bool isLoaded; // R36: retail stores both flags but never reads them.
 	bool lowresMesh = false;
@@ -193,9 +193,9 @@ bool TGMMesh::Load(const TGMMeshSpec& spec) // FUNCTION: SHH 0x10c06a90 // STUB:
 	TFileName resName, Path;
 	spec.GetResourceLockName(resName);
 	IStandard->base.pIF->Res()->GetResource(pTemplate, resName, RESOURCETYPE_MODEL);
-	TTimerManager::PushTimer(__FILE__, __LINE__, "InitCharMeshLock");
+	HAVOK_PUSH_TIMER("InitCharMeshLock");
 	IStandard->base.pIF->Res()->Lock(pTemplate.m_pResBase, 0);
-	TTimerManager::PopTimer(__FILE__, __LINE__);
+	HAVOK_POP_TIMER();
 
 	if (!m_pModel.IsPtrValid())
 	{
@@ -204,7 +204,7 @@ bool TGMMesh::Load(const TGMMeshSpec& spec) // FUNCTION: SHH 0x10c06a90 // STUB:
 
 		if (pTemplate.IsPtrValid() || pTemplate.CanBeStreamed())
 		{
-			TTimerManager::PushTimer(__FILE__, __LINE__, "InitCharMeshAlloc");
+			HAVOK_PUSH_TIMER("InitCharMeshAlloc");
 			if (bDeducedCategory)
 				Mem_PushCategory("Mesh", MemGroup);
 
@@ -224,9 +224,9 @@ bool TGMMesh::Load(const TGMMeshSpec& spec) // FUNCTION: SHH 0x10c06a90 // STUB:
 			if (bDeducedCategory)
 				Mem_PopCategory("Mesh");
 
-			TTimerManager::PopTimer(__FILE__, __LINE__);
+			HAVOK_POP_TIMER();
 
-			TTimerManager::PushTimer(__FILE__, __LINE__, "InitCharMeshCopy");
+			HAVOK_PUSH_TIMER("InitCharMeshCopy");
 
 			if (pTemplate.CanBeStreamed())
 			{
@@ -245,7 +245,7 @@ bool TGMMesh::Load(const TGMMeshSpec& spec) // FUNCTION: SHH 0x10c06a90 // STUB:
 				*m_pModel.m_pResBase = TempResource;
 				m_pModel.m_pResBase->m_flags = newFlags;
 			}
-			TTimerManager::PopTimer(__FILE__, __LINE__);
+			HAVOK_POP_TIMER();
 
 
 
@@ -302,7 +302,7 @@ bool TGMMesh::Load(const TGMMeshSpec& spec) // FUNCTION: SHH 0x10c06a90 // STUB:
 
 	if (m_pModel.IsPtrValid())
 	{
-		TTimerManager::PushTimer(__FILE__, __LINE__, "InitMesh_Tables");
+		HAVOK_PUSH_TIMER("InitMesh_Tables");
 
 		LoadPhysics(spec);
 
@@ -311,7 +311,7 @@ bool TGMMesh::Load(const TGMMeshSpec& spec) // FUNCTION: SHH 0x10c06a90 // STUB:
 		if (LoadProperties(fileName.GetFilePath(REMOVE_EXT)))
 			InitProperties();
 
-		TTimerManager::PopTimer(__FILE__, __LINE__);
+		HAVOK_POP_TIMER();
 	}
 
 	return true;
@@ -812,15 +812,22 @@ void TGMMesh::UpdatePlayStateEntry(TAnimPlayStateEntry& entry, float elapsed, bo
 
 
 
-void TGMMesh::UpdateSlotAnimTime(int slot, float ticks, bool isTweening, float tweenWeight, float elapsed) // FUNCTION: SHH 0x10c08dd0 // STUB: SHH360 0x82ea1828
+void TGMMesh::UpdateSlotAnimTime(int slot, float ticks, bool isTweening, float tweenWeight, float elapsed) // FUNCTION: SHH 0x10c08dd0 // FUNCTION: SHH360 0x82ea1828
 {
 	float length = m_simplePlayState.m_entry.Length();
 	float curAnimTime = m_simplePlayState.m_entry.m_time;
 	elapsed = ticks * TTickTime::m_tickTime - curAnimTime;
+#ifdef _XBOX
+	if (elapsed > length * 0.5f)
+		elapsed -= length;
+	else if (elapsed < length * -0.5f)
+		elapsed += length;
+#else
 	if (length * 0.5 < elapsed)
 		elapsed -= length;
 	else if (length * -0.5 > elapsed)
 		elapsed += length;
+#endif
 	if (MAbs(elapsed) > 0.001f)
 		UpdatePlayStateEntry(m_simplePlayState.m_entry, elapsed, m_simplePlayState.m_bLooping, 1.0f);
 }
@@ -999,3 +1006,45 @@ template THashNode<TResource<TMeshCapsuleInfo> >* THashAllocator<TResource<TMesh
 // FUNCTION: SHH 0x10c09f70 ??1TResource_Base@@QAE@XZ
 // FUNCTION: SHH 0x10c0a9c0 ?Insert@?$THashString@U?$TResource@UTMeshCapsuleInfo@@@@$0CF@@@QAEXPBDU?$TResource@UTMeshCapsuleInfo@@@@@Z // FUNCTION: SHH360 0x82e9e8a0
 // FUNCTION: SHH 0x10c09fd0 ??4TResource_Base@@QAEAAU0@ABU0@@Z
+// FUNCTION: SHH360 0x82e9d3d0 ?IsPlayingBackwards@TAnimPlayStateEntry@@QAA_NXZ
+// FUNCTION: SHH360 0x82e9d3f0 ?SetScale@TGMAttachment@@QAAXM@Z
+// FUNCTION: SHH360 0x82e9d800 ??0?$TResource@$$CBUTMeshCollisionData@physics@@@@QAA@PAUTResource_Base@@@Z
+// FUNCTION: SHH360 0x82e9d808 ??0?$TResource@UTMeshAttachmentInfo@@@@QAA@PAUTResource_Base@@@Z
+// FUNCTION: SHH360 0x82e9d810 ?IsPtrValid@?$TResource@UTMeshAttachmentInfo@@@@QBA_NXZ
+// FUNCTION: SHH360 0x82e9d908 ??0?$THashString@U?$TResource@UTMeshCapsuleInfo@@@@$0CF@@@QAA@_NPAU?$THashAllocator@U?$TResource@UTMeshCapsuleInfo@@@@@@@Z
+// FUNCTION: SHH360 0x82e9d980 ?IsPtrValid@?$TResource@UTMeshCollisionData@physics@@@@QBA_NXZ
+// FUNCTION: SHH360 0x82e9d9a8 ?IsPtrValid@?$TResource@UTMeshCapsuleInfo@@@@QBA_NXZ
+// FUNCTION: SHH360 0x82e9daa0 ??0?$TResource@UTMeshCapsuleInfo@@@@QAA@PAUTResource_Base@@@Z
+// FUNCTION: SHH360 0x82e9dba0 ?Compare@?$THashString@U?$TResource@UTMeshCapsuleInfo@@@@$0CF@@@QBA_NPBD0@Z
+// FUNCTION: SHH360 0x82e9dc00 ??0?$THashNode@U?$TResource@UTMeshCapsuleInfo@@@@@@QAA@XZ
+// FUNCTION: SHH360 0x82e9de40 ?Length@?$TArray@U?$TResource@UTMeshCapsuleInfo@@@@@@QBAHXZ
+// FUNCTION: SHH360 0x82e9dec0 ??$Lock@UTMeshAttachmentInfo@@@TResourceManager@@QAA_NAAU?$TResource@UTMeshAttachmentInfo@@@@PAUTTextReaderParams@@@Z
+// FUNCTION: SHH360 0x82e9dee8 ??$Lock@UTMeshCapsuleInfo@@@TResourceManager@@QAA_NAAU?$TResource@UTMeshCapsuleInfo@@@@PAUTTextReaderParams@@@Z
+// FUNCTION: SHH360 0x82e9def0 ?IsPtrType@?$type_utils@U?$TResource@UTMeshCapsuleInfo@@@@@@SA_NXZ
+// FUNCTION: SHH360 0x82e9def8 ?IsInGlobalHeap@?$type_utils@U?$TResource@UTMeshCapsuleInfo@@@@@@SA_NABU?$TResource@UTMeshCapsuleInfo@@@@@Z
+// FUNCTION: SHH360 0x82e9df90 ?Begin@?$TArray@U?$TResource@UTMeshCapsuleInfo@@@@@@QAAPAU?$TResource@UTMeshCapsuleInfo@@@@XZ
+// FUNCTION: SHH360 0x82e9df98 ?End@?$TArray@U?$TResource@UTMeshCapsuleInfo@@@@@@QAAPAU?$TResource@UTMeshCapsuleInfo@@@@XZ
+// FUNCTION: SHH360 0x82e9e038 ?Begin@?$TArray@PBUTBaseConstraint@TMeshConstraintInfo@@@@QAAPAPBUTBaseConstraint@TMeshConstraintInfo@@XZ
+// FUNCTION: SHH360 0x82e9e040 ??$GetResource@UTMeshAttachmentInfo@@@TResourceManager@@QAAXAAU?$TResource@UTMeshAttachmentInfo@@@@ABUTIDString@@I@Z
+// FUNCTION: SHH360 0x82e9e078 ??$GetResource@UTMeshCapsuleInfo@@@TResourceManager@@QAAXAAU?$TResource@UTMeshCapsuleInfo@@@@ABUTIDString@@I@Z
+// FUNCTION: SHH360 0x82e9e0d8 ??$DestroyOpt@PAU?$TResource@UTMeshCapsuleInfo@@@@@detail@opt@@YAXPAU?$TResource@UTMeshCapsuleInfo@@@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82e9e0e0 ?Length@?$TArray@PBUTBaseConstraint@TMeshConstraintInfo@@@@QBAHXZ
+// FUNCTION: SHH360 0x82e9e0e8 ??$DestroyOpt@PAPBUTBaseConstraint@TMeshConstraintInfo@@@detail@opt@@YAXPAPBUTBaseConstraint@TMeshConstraintInfo@@0U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82e9e0f0 ??$placement_new@U?$TResource@UTMeshCapsuleInfo@@@@U1@@@YAPAU?$TResource@UTMeshCapsuleInfo@@@@PAXABU0@@Z
+// FUNCTION: SHH360 0x82e9e6d0 ??_G?$THashAllocator@U?$TResource@UTMeshCapsuleInfo@@@@@@QAAPAXI@Z
+// FUNCTION: SHH360 0x82e9eab8 ??A?$TArray@UTAccumulatedMatrixData@TGMMesh@@@@QAAAAUTAccumulatedMatrixData@TGMMesh@@H@Z
+// FUNCTION: SHH360 0x82e9eac0 ??A?$TArray@U?$TResource@UTMeshCapsuleInfo@@@@@@QAAAAU?$TResource@UTMeshCapsuleInfo@@@@H@Z
+// FUNCTION: SHH360 0x82e9eac8 ??$GetResource@UTMeshAttachmentInfo@@@TResourceManager@@QAAXAAU?$TResource@UTMeshAttachmentInfo@@@@ABUTFileName@@I@Z
+// FUNCTION: SHH360 0x82e9eb20 ??$GetResource@UTMeshCapsuleInfo@@@TResourceManager@@QAAXAAU?$TResource@UTMeshCapsuleInfo@@@@ABUTFileName@@I@Z
+// FUNCTION: SHH360 0x82e9eb78 ??$Destroy@PAU?$TResource@UTMeshCapsuleInfo@@@@@opt@@YAXPAU?$TResource@UTMeshCapsuleInfo@@@@0@Z
+// FUNCTION: SHH360 0x82e9eb80 ?End@?$TArray@PBUTBaseConstraint@TMeshConstraintInfo@@@@QAAPAPBUTBaseConstraint@TMeshConstraintInfo@@XZ
+// FUNCTION: SHH360 0x82e9eb98 ??$Destroy@PAPBUTBaseConstraint@TMeshConstraintInfo@@@opt@@YAXPAPBUTBaseConstraint@TMeshConstraintInfo@@0@Z
+// FUNCTION: SHH360 0x82e9ec48 ??$UninitializedCopyOpt@PAU?$TResource@UTMeshCapsuleInfo@@@@PAU1@@detail@opt@@YAXPAU?$TResource@UTMeshCapsuleInfo@@@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82e9ec78 ??$MoveOpt@PAU?$TResource@UTMeshCapsuleInfo@@@@PAU1@@detail@opt@@YAXPAU?$TResource@UTMeshCapsuleInfo@@@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82e9eca8 ??0TSimpleAnimPlayState@TGMMesh@@QAA@XZ
+// FUNCTION: SHH360 0x82e9f208 ?OnMapUnload@?$TResourceCache@UTMeshCapsuleInfo@@$0BH@$0A@@@QAAXXZ
+// FUNCTION: SHH360 0x82e9f3b0 ?OnMapUnload@?$TResourceCache@UTMeshCapsuleInfo@@$0CL@$0A@@@QAAXXZ
+// FUNCTION: SHH360 0x82e9fa90 ??$UninitializedCopy@PAU?$TResource@UTMeshCapsuleInfo@@@@PAU1@@opt@@YAXPAU?$TResource@UTMeshCapsuleInfo@@@@00@Z
+// FUNCTION: SHH360 0x82e9fac0 ??$Move@PAU?$TResource@UTMeshCapsuleInfo@@@@PAU1@@opt@@YAXPAU?$TResource@UTMeshCapsuleInfo@@@@00@Z
+// FUNCTION: SHH360 0x82e9fb58 ??1?$TResourceCache@UTMeshCapsuleInfo@@$0BH@$0A@@@QAA@XZ
+// FUNCTION: SHH360 0x82e9fbc8 ??1?$TResourceCache@UTMeshCapsuleInfo@@$0CL@$0A@@@QAA@XZ

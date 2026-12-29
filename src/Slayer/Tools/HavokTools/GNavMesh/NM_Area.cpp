@@ -709,8 +709,8 @@ void TNMArea::BuildArea(const unsigned char areaIdx, const TArray<TVector>& inVe
 // FUNCTION: SHH 0x108a43c0 ?SetAllocLength@?$TArray@U?$TArray@G@@@@QAEXH@Z
 // FUNCTION: SHH 0x108a4520 ?Expand@?$TArray@U?$TArray@G@@@@AAEXH@Z
 // FUNCTION: SHH 0x108a45c0 ?MoveToNewBuffer@?$TArray@U?$TArray@G@@@@AAEXXZ
-// FUNCTION: SHH 0x108a4640 ?At@?$TArray@UTSurfaceOptions@@@@QAEAAUTSurfaceOptions@@H@Z // STUB: SHH360 0x829cf148
-// FUNCTION: SHH 0x108a4740 ?At@?$TArray@UTEdgeOptions@@@@QAEAAUTEdgeOptions@@H@Z // STUB: SHH360 0x829cf1d0
+// FUNCTION: SHH 0x108a4640 ?At@?$TArray@UTSurfaceOptions@@@@QAEAAUTSurfaceOptions@@H@Z // FUNCTION: SHH360 0x829cf148
+// FUNCTION: SHH 0x108a4740 ?At@?$TArray@UTEdgeOptions@@@@QAEAAUTEdgeOptions@@H@Z // FUNCTION: SHH360 0x829cf1d0
 // FUNCTION: SHH 0x108a4830 ??4?$TArray@G@@QAEAAU0@ABU0@@Z // The shared array assignment emits different element copy or cleanup code.
 // FUNCTION: SHH 0x108a4910 ?SetAllocLength@?$TArray@UTBoundBox@@@@QAEXH@Z
 // FUNCTION: SHH 0x108a4b00 ?Allocate@?$TArray@UTBoundBox@@@@CAPAUTBoundBox@@H@Z
@@ -887,3 +887,4 @@ bool operator==(const TNMFaceAtr& fa1, const TNMFaceAtr& fa2)
 // FUNCTION: SHH360 0x829cf6e8 ??A?$TArray@UTSurfaceOptions@@@@QAAAAUTSurfaceOptions@@H@Z
 // FUNCTION: SHH360 0x829cf6f0 ??A?$TArray@UTEdgeOptions@@@@QAAAAUTEdgeOptions@@H@Z
 // FUNCTION: SHH360 0x829d06f0 ??0TNMFaceSector@@QAA@XZ
+// FUNCTION: SHH360 0x829cee10 ?IsNavMesh@TSurfaceOptions@@QAA_NXZ

@@ -898,3 +898,9 @@ template TArray<physics::TRigidBody*>::TArray(int);
 // FUNCTION: SHH360 0x829cd140 ??$Add@PBM@?$TArray@M@@QAAXPBM0@Z
 // FUNCTION: SHH360 0x829cdf00 ?Add@?$TArray@M@@QAAXABU1@@Z
 // FUNCTION: SHH360 0x829ce470 ??4?$TArray@M@@QAAAAU0@ABU0@@Z
+// FUNCTION: SHH360 0x829cb4b8 ??2hkpWorld@@SAPAXI@Z
+// FUNCTION: SHH360 0x829cb508 ??2hkpBroadPhaseBorder@@SAPAXI@Z
+// FUNCTION: SHH360 0x829cb550 ??2hkpCollisionFilter@@SAPAXI@Z
+// FUNCTION: SHH360 0x829cb5d8 ?GetPrimType@TRndImmGeometry@@QAAIXZ
+// FUNCTION: SHH360 0x829cb938 ??4?$hkEnum@W4BroadPhaseBorderBehaviour@hkpWorldCinfo@@C@@QAAXW4BroadPhaseBorderBehaviour@hkpWorldCinfo@@@Z
+// FUNCTION: SHH360 0x829cb940 ??4?$hkEnum@W4SimulationType@hkpWorldCinfo@@C@@QAAXW4SimulationType@hkpWorldCinfo@@@Z

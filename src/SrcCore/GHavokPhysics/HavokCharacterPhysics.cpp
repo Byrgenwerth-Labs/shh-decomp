@@ -696,7 +696,7 @@ hkpShape* physics::TBoundSphereSetupData::CreateShape() // FUNCTION: SHH 0x10f70
 	return pShape;
 }
 
-hkpShape* physics::TBoundCapsuleSetupData::CreateShape() // FUNCTION: SHH 0x10f708e0 // STUB: SHH360 0x829ab3b8
+hkpShape* physics::TBoundCapsuleSetupData::CreateShape() // FUNCTION: SHH 0x10f708e0 // FUNCTION: SHH360 0x829ab3b8
 {
 
 	if (!TBoundCapsuleCylinderSetupData::CreateShape())
@@ -710,7 +710,7 @@ hkpShape* physics::TBoundCapsuleSetupData::CreateShape() // FUNCTION: SHH 0x10f7
 	return pShape;
 }
 
-hkpShape* physics::TBoundCylinderSetupData::CreateShape() // FUNCTION: SHH 0x10f70980 // STUB: SHH360 0x829ab4b0
+hkpShape* physics::TBoundCylinderSetupData::CreateShape() // FUNCTION: SHH 0x10f70980 // FUNCTION: SHH360 0x829ab4b0
 {
 
 	if (!TBoundCapsuleCylinderSetupData::CreateShape())
@@ -813,7 +813,7 @@ physics::TCharacterProxy::~TCharacterProxy() // FUNCTION: SHH 0x10f713e0 // FUNC
 	DestroyHavokProxy();
 }
 
-void physics::TCharacterProxy::CreateHavokProxy() // FUNCTION: SHH 0x10f71470 // STUB: SHH360 0x829ac190
+void physics::TCharacterProxy::CreateHavokProxy() // FUNCTION: SHH 0x10f71470 // FUNCTION: SHH360 0x829ac190
 {
 	SetAllocationMark(12);
 	TPhysicsManager::Instance()->RegisterEntity(this);
@@ -1143,12 +1143,12 @@ void physics::TCharacterProxy::Disable() // FUNCTION: SHH 0x10f72e40 // STUB: SH
 	m_OffsetSmoothing = 0.0f;
 }
 
-void physics::TCharacterProxy::UpdatePosition(const TVector& position) // FUNCTION: SHH 0x10f72f40 // STUB: SHH360 0x829a8b90
+void physics::TCharacterProxy::UpdatePosition(const TVector& position) // FUNCTION: SHH 0x10f72f40 // FUNCTION: SHH360 0x829a8b90
 {
 	m_proxy->setPosition(ToHavokVector(position));
 }
 
-TVector physics::TCharacterProxy::GetPosition() const // FUNCTION: SHH 0x10f72f80 // STUB: SHH360 0x829aa328
+TVector physics::TCharacterProxy::GetPosition() const // FUNCTION: SHH 0x10f72f80 // FUNCTION: SHH360 0x829aa328
 {
 	return ToSlayerVector(m_proxy->getPosition());
 }
@@ -1158,7 +1158,7 @@ void physics::TCharacterProxy::UpdatePosition(const hkVector4& position) // FUNC
 	m_proxy->setPosition(position);
 }
 
-void physics::TCharacterProxy::Teleport(const TVector& position) // FUNCTION: SHH 0x10f72fd0 // STUB: SHH360 0x829ab5b0
+void physics::TCharacterProxy::Teleport(const TVector& position) // FUNCTION: SHH 0x10f72fd0 // FUNCTION: SHH360 0x829ab5b0
 {
 	m_proxy->setPosition(ToHavokVector(position));
 	m_proxy->setLinearVelocity(hkVector4(0.0f, 0.0f, 0.0f, 0.0f));
@@ -1212,12 +1212,12 @@ void physics::TCharacterProxy::CheckMovement(physics::TProxyMoveCheckInfo& outpu
 
 }
 
-TVector physics::TCharacterProxy::GetVelocity() const // FUNCTION: SHH 0x10f73290 // STUB: SHH360 0x829aa520
+TVector physics::TCharacterProxy::GetVelocity() const // FUNCTION: SHH 0x10f73290 // FUNCTION: SHH360 0x829aa520
 {
 	return ToSlayerVector(m_proxy->getLinearVelocity());
 }
 
-float physics::TCharacterProxy::GetSpeed() const // FUNCTION: SHH 0x10f732c0 // STUB: SHH360 0x829aa590
+float physics::TCharacterProxy::GetSpeed() const // FUNCTION: SHH 0x10f732c0 // FUNCTION: SHH360 0x829aa590
 {
 	return GetVelocity().Length();
 }
@@ -1248,7 +1248,7 @@ float physics::TCharacterProxy::GetBoundRadius(int boundHandle) // FUNCTION: SHH
 
 }
 
-void physics::TCharacterProxy::GetBoundEndPoint1(int boundHandle, TVector& ep1) // FUNCTION: SHH 0x10f73400 // STUB: SHH360 0x829ab7f0
+void physics::TCharacterProxy::GetBoundEndPoint1(int boundHandle, TVector& ep1) // FUNCTION: SHH 0x10f73400 // FUNCTION: SHH360 0x829ab7f0
 {
 	const hkpShape* pShape = m_boundShapeManager.GetBoundShape(boundHandle);
 	if (pShape->m_type == HK_SHAPE_SPHERE)
@@ -1276,7 +1276,7 @@ void physics::TCharacterProxy::GetBoundEndPoint1(int boundHandle, TVector& ep1) 
 
 }
 
-void physics::TCharacterProxy::GetBoundEndPoint2(int boundHandle, TVector& ep2) // FUNCTION: SHH 0x10f73580 // STUB: SHH360 0x829ab8e8
+void physics::TCharacterProxy::GetBoundEndPoint2(int boundHandle, TVector& ep2) // FUNCTION: SHH 0x10f73580 // FUNCTION: SHH360 0x829ab8e8
 {
 	const hkpShape* pShape = m_boundShapeManager.GetBoundShape(boundHandle);
 	if (pShape->m_type == HK_SHAPE_SPHERE)
@@ -1306,7 +1306,7 @@ void physics::TCharacterProxy::GetBoundEndPoint2(int boundHandle, TVector& ep2) 
 
 }
 
-TVector physics::TCharacterProxy::GetSlayerPosition() const // FUNCTION: SHH 0x10f73700 // STUB: SHH360 0x829aa5f0
+TVector physics::TCharacterProxy::GetSlayerPosition() const // FUNCTION: SHH 0x10f73700 // FUNCTION: SHH360 0x829aa5f0
 {
 	if (m_proxy)
 		return ToSlayerVector(m_proxy->getPosition());
@@ -1318,15 +1318,15 @@ TVector physics::TCharacterProxy::GetSlayerPosition() const // FUNCTION: SHH 0x1
 // FUNCTION: SHH 0x10f76350 ??1TCollisionRep@physics@@MAE@XZ
 // FUNCTION: SHH 0x10f766a0 ??_ETCharacterProxy@physics@@UAEPAXI@Z // FUNCTION: SHH360 0x829ae000
 // FUNCTION: SHH 0x10f766e0 ?lengthInverse3@hkVector4@@QBEMXZ
-// FUNCTION: SHH 0x10f769f0 ??_GhkpCdPointCollector@@UAEPAXI@Z // STUB: SHH360 0x829a9138
+// FUNCTION: SHH 0x10f769f0 ??_GhkpCdPointCollector@@UAEPAXI@Z // FUNCTION: SHH360 0x829a9138
 // FUNCTION: SHH 0x10f76a50 ?deallocateChunkConstSize@hkThreadMemory@@QAEXPAXHW4HK_MEMORY_CLASS@@@Z
 // FUNCTION: SHH 0x10f76af0 ?constSizeToRow@hkThreadMemory@@SAHH@Z
 // FUNCTION: SHH 0x10f76c90 ??1hkpCdPointCollector@@UAE@XZ // FUNCTION: SHH360 0x829a7020
 // FUNCTION: SHH 0x10f76cb0 ??0hkpAllCdPointCollector@@QAE@XZ // FUNCTION: SHH360 0x829ac048
-// FUNCTION: SHH 0x10f76d80 ??_GhkpAllCdPointCollector@@UAEPAXI@Z // STUB: SHH360 0x829ac910
+// FUNCTION: SHH 0x10f76d80 ??_GhkpAllCdPointCollector@@UAEPAXI@Z // FUNCTION: SHH360 0x829ac910
 // FUNCTION: SHH 0x10f76e40 ??0hkpSurfaceInfo@@QAE@XZ // STUB: SHH360 0x829a70b8
 // FUNCTION: SHH 0x10f77020 ??1TCharacterProxyPointCollector@physics@@UAE@XZ // FUNCTION: SHH360 0x829ac508
-// FUNCTION: SHH 0x10f770a0 ??_GTCharacterProxyPointCollector@physics@@UAEPAXI@Z // STUB: SHH360 0x829ac510
+// FUNCTION: SHH 0x10f770a0 ??_GTCharacterProxyPointCollector@physics@@UAEPAXI@Z // FUNCTION: SHH360 0x829ac510
 // FUNCTION: SHH 0x10f772c0 ??0?$TArray@UTBoundTransform@physics@@@@QAE@XZ // FUNCTION: SHH360 0x829a8cd8
 // FUNCTION: SHH 0x10f77340 ??1?$TArray@UTBoundTransform@physics@@@@UAE@XZ // FUNCTION: SHH360 0x829ad2b8
 // FUNCTION: SHH 0x10f77440 ?Reset@?$TArray@UTBoundTransform@physics@@@@QAEXXZ // FUNCTION: SHH360 0x829ad360
@@ -1450,3 +1450,15 @@ template void hkArray<hkpRootCdPoint>::releaseMemory();
 // FUNCTION: SHH360 0x829adaa0 ??0TBoundShapeManager@physics@@QAA@PAUIObject@@PAUTCharacterProxy@1@@Z
 // FUNCTION: SHH360 0x829add28 ?GetRTTIName@TCharacterProxy@physics@@SAPBDXZ
 // FUNCTION: SHH360 0x829add80 ?GetRTTI@TCharacterProxy@physics@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x829a6f58 ??2hkpPhantom@@SAPAXI@Z
+// FUNCTION: SHH360 0x829a7068 ??2hkpTransformShape@@SAPAXI@Z
+// FUNCTION: SHH360 0x829a7288 ??2hkpCharacterProxy@@SAPAXI@Z
+// FUNCTION: SHH360 0x829ab9e0 ??1?$hkArray@UhkpRootCdPoint@@@@QAA@XZ
+// FUNCTION: SHH360 0x829abfb8 ??1?$hkInplaceArray@UhkpRootCdPoint@@$07@@QAA@XZ
+// FUNCTION: SHH360 0x829ac0d8 ??1hkpAllCdPointCollector@@UAA@XZ
+// FUNCTION: SHH360 0x829a6e68 ?normalize3@hkVector4@@QAAXXZ
+// FUNCTION: SHH360 0x829a6ed8 ?getType@hkpTypedBroadPhaseHandle@@QBAHXZ
+// FUNCTION: SHH360 0x829a7038 ?getVertices@hkpCapsuleShape@@QBAPBVhkVector4@@XZ
+// FUNCTION: SHH360 0x829a7050 ?getVertices@hkpCylinderShape@@QBAPBVhkVector4@@XZ
+// FUNCTION: SHH360 0x829a6fd0 ??3hkpCdPointCollector@@SAXPAX@Z
+// FUNCTION: SHH360 0x829ac088 ??3hkpAllCdPointCollector@@SAXPAX@Z

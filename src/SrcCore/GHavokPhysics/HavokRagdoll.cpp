@@ -80,10 +80,6 @@ physics::TRagdoll::~TRagdoll() // FUNCTION: SHH 0x10f96d70 // FUNCTION: SHH360 0
 
 
 
-
-
-
-
 unsigned int physics::TRagdoll::GetNumRigidBodies() // FUNCTION: SHH 0x10f96e50 // FUNCTION: SHH360 0x829c2d88
 {
 	return m_RagdollInstance->getNumBones();
@@ -116,7 +112,7 @@ void physics::TRagdoll::GetAnimationPose(hkLocalBuffer<hkQsTransform>& localPose
 	hkaSkeletonUtils::transformLocalPoseToModelPose(pPose->getSkeleton()->m_numBones, pPose->getSkeleton()->m_parentIndices, localPose.begin(), modelPose.begin());
 }
 
-void physics::TRagdoll::ConvertPoseToMeters(hkLocalBuffer<hkQsTransform>& pose, unsigned int numBones) // FUNCTION: SHH 0x10f97000 // Verify the three inch-to-meter constant relocations. // STUB: SHH360 0x829c3640
+void physics::TRagdoll::ConvertPoseToMeters(hkLocalBuffer<hkQsTransform>& pose, unsigned int numBones) // FUNCTION: SHH 0x10f97000 // Verify the three inch-to-meter constant relocations. // FUNCTION: SHH360 0x829c3640
 {
 
 	for (unsigned int i = 0; i < numBones; ++i)
@@ -127,7 +123,7 @@ void physics::TRagdoll::ConvertPoseToMeters(hkLocalBuffer<hkQsTransform>& pose, 
 	}
 }
 
-void physics::TRagdoll::ConvertPoseToInches(hkLocalBuffer<hkQsTransform>& pose, unsigned int numBones) // FUNCTION: SHH 0x10f970f0 // Verify the three meter-to-inch constant relocations. // STUB: SHH360 0x829c37a0
+void physics::TRagdoll::ConvertPoseToInches(hkLocalBuffer<hkQsTransform>& pose, unsigned int numBones) // FUNCTION: SHH 0x10f970f0 // Verify the three meter-to-inch constant relocations. // FUNCTION: SHH360 0x829c37a0
 {
 
 	for (unsigned int i = 0; i < numBones; ++i)
@@ -224,8 +220,12 @@ void physics::TRagdoll::SetKeyframedBonesFromRagdoll(const TMatrix4& modelToWorl
 
 	hkArray<hkQsTransform> poseArray(animPose_ModelSpace.begin(), GetNumAnimBones(), GetNumAnimBones());
 	pSkelPose->setPoseModelSpace(poseArray);
+#ifdef _XBOX
+	pSkelPose->syncAll();
+#else
 	pSkelPose->syncLocalSpace();
 	pSkelPose->syncModelSpace();
+#endif
 
 	for (int i = 0; i < GetNumRagdollBones(); ++i)
 	{
@@ -375,10 +375,6 @@ void physics::TRagdoll::SetupRagdoll() // FUNCTION: SHH 0x10f97c50 // STUB: SHH3
 
 
 
-
-
-
-
 }
 
 void physics::TRagdoll::SetRagdollPosition(TMatrix4& worldTM) // FUNCTION: SHH 0x10f98940 // STUB: SHH360 0x829c4e18
@@ -445,8 +441,12 @@ void physics::TRagdoll::Tick(float elapsed, const TMatrix4& modelToWorld) // FUN
 
 	hkaPose* pSkelPose = m_hvkSkel->GetCurrentPose();
 	pSkelPose->setPoseModelSpace(poseArray);
+#ifdef _XBOX
+	pSkelPose->syncAll();
+#else
 	pSkelPose->syncLocalSpace();
 	pSkelPose->syncModelSpace();
+#endif
 }
 
 void physics::TRagdoll::StartRagdoll(float elapsed) // FUNCTION: SHH 0x10f990d0 // FUNCTION: SHH360 0x829c54c8
@@ -514,14 +514,14 @@ const TIDString& physics::TRagdoll::GetOwnerInstanceName() const // FUNCTION: SH
 	return m_Owner->m_instanceName;
 }
 
-TVector physics::TRagdoll::GetPositionOfRagdollBone(int bone) // FUNCTION: SHH 0x10f993e0 // STUB: SHH360 0x829c32d8
+TVector physics::TRagdoll::GetPositionOfRagdollBone(int bone) // FUNCTION: SHH 0x10f993e0 // FUNCTION: SHH360 0x829c32d8
 {
 	ASSERT(bone >= 0 && bone < m_RagdollInstance->m_skeleton->m_numBones);
 	return ToSlayerVector(m_RagdollInstance->m_rigidBodies[bone]->getTransform().getTranslation());
 
 }
 
-void physics::TRagdoll::SetTranslationOfFrozenRagdollBone(const TIDString& boneName, const TMatrix4& modelToWorld) // FUNCTION: SHH 0x10f99470 // STUB: SHH360 0x829c3900
+void physics::TRagdoll::SetTranslationOfFrozenRagdollBone(const TIDString& boneName, const TMatrix4& modelToWorld) // FUNCTION: SHH 0x10f99470 // FUNCTION: SHH360 0x829c3900
 {
 	hkpRigidBody* pRigidBody = GetRidigBodyByBoneName(boneName);
 	if (pRigidBody)
@@ -621,3 +621,6 @@ template void hkArray<hkpPositionConstraintMotor*>::releaseMemory();
 // FUNCTION: SHH360 0x829c3220 ?getWorld@hkaRagdollInstance@@QBAPAVhkpWorld@@XZ
 // FUNCTION: SHH360 0x829c3468 ??A?$hkFixedArray@VhkQsTransform@@@@QAAAAVhkQsTransform@@H@Z
 // FUNCTION: SHH360 0x829c3480 ?begin@?$hkFixedArray@VhkQsTransform@@@@QAAPAVhkQsTransform@@XZ
+// FUNCTION: SHH360 0x829c30e0 ??$hkAllocateStack@PAVhkpPositionConstraintMotor@@@@YAPAPAVhkpPositionConstraintMotor@@HPBD@Z
+// FUNCTION: SHH360 0x829c3b90 ??0?$hkLocalBuffer@VhkQsTransform@@@@QAA@HPBD@Z
+// FUNCTION: SHH360 0x829c2c88 ?syncAll@hkaPose@@QBAXXZ

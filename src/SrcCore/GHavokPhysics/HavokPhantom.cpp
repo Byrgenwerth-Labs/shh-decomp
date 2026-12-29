@@ -81,7 +81,7 @@ void physics::TPhantomOverlapListener::collidableRemovedCallback(const hkpCollid
 
 
 
-physics::TPhantom::TPhantom(IObject* owner, const TPhantomProps& props, hkpShape* shape) // FUNCTION: SHH 0x10f92450 // STUB: SHH360 0x829bf5e0
+physics::TPhantom::TPhantom(IObject* owner, const TPhantomProps& props, hkpShape* shape) // FUNCTION: SHH 0x10f92450 // FUNCTION: SHH360 0x829bf5e0
 	: TCollisionRep(owner), m_props(props), m_phantom(0), m_shape(shape), m_bActiveListCount(0)
 {
 	SetEntityNodeData(this);
@@ -153,7 +153,7 @@ physics::TPhantom::~TPhantom() // FUNCTION: SHH 0x10f92970 // FUNCTION: SHH360 0
 	m_phantom->removeReference();
 	m_phantom = 0;
 }
-TMatrix4 physics::TPhantom::GetWorldTransform() const // FUNCTION: SHH 0x10f92a50 // STUB: SHH360 0x829bf270
+TMatrix4 physics::TPhantom::GetWorldTransform() const // FUNCTION: SHH 0x10f92a50 // FUNCTION: SHH360 0x829bf270
 {
 	return ToSlayerTransform(m_phantom->getTransform());
 }
@@ -164,7 +164,7 @@ void physics::TPhantom::Init() // FUNCTION: SHH 0x10f92a90 // FUNCTION: SHH360 0
 		AddToWorld(m_phantom);
 }
 
-void physics::TPhantom::Teleport(const TMatrix4& transform, bool translation) // FUNCTION: SHH 0x10f92ad0 // STUB: SHH360 0x829c0e40
+void physics::TPhantom::Teleport(const TMatrix4& transform, bool translation) // FUNCTION: SHH 0x10f92ad0 // FUNCTION: SHH360 0x829c0e40
 {
 	if (IsOffset())
 		m_phantom->setTransform(ToHavokTransform(transform));
@@ -191,7 +191,7 @@ void physics::TPhantom::Teleport(const hkTransform& transform, bool translation)
 
 
 
-void physics::TPhantom::Enable() // FUNCTION: SHH 0x10f92be0 // STUB: SHH360 0x829c0f88
+void physics::TPhantom::Enable() // FUNCTION: SHH 0x10f92be0 // FUNCTION: SHH360 0x829c0f88
 {
 	const TMatrix4& transform = m_owner->Mtx_GetWorld();
 
@@ -485,8 +485,8 @@ void physics::TPhantom::SetActive() // FUNCTION: SHH 0x10f93840 // FUNCTION: SHH
 
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x10f93f00 ??_GTPhantom@physics@@UAEPAXI@Z // FUNCTION: SHH360 0x829c0df0
-// FUNCTION: SHH 0x10f93f40 ??_GhkpCdBodyPairCollector@@UAEPAXI@Z // STUB: SHH360 0x829bf0d0
-// FUNCTION: SHH 0x10f94060 ??_GhkpAllCdBodyPairCollector@@UAEPAXI@Z // STUB: SHH360 0x829c0318
+// FUNCTION: SHH 0x10f93f40 ??_GhkpCdBodyPairCollector@@UAEPAXI@Z // FUNCTION: SHH360 0x829bf0d0
+// FUNCTION: SHH 0x10f94060 ??_GhkpAllCdBodyPairCollector@@UAEPAXI@Z // FUNCTION: SHH360 0x829c0318
 // FUNCTION: SHH 0x10f94760 ??_EhkpPhantomOverlapListener@@UAEPAXI@Z // FUNCTION: SHH360 0x829bead0
 // FUNCTION: SHH 0x10f94a10 ??_GTPhantomOverlapListener@physics@@UAEPAXI@Z // FUNCTION: SHH360 0x829bf188
 
@@ -556,3 +556,10 @@ template bool TArray<TOverlapData>::Contains(TOverlapData const&)const ;
 // FUNCTION: SHH360 0x829bfcb8 ?SetAllocLength@?$TArray@UTOverlapData@@@@QAAXH@Z
 // FUNCTION: SHH360 0x829c0270 ?Expand@?$TArray@UTOverlapData@@@@AAAXH@Z
 // FUNCTION: SHH360 0x829c05b8 ?Add@?$TArray@UTOverlapData@@@@QAAHABUTOverlapData@@@Z
+// FUNCTION: SHH360 0x829beba0 ??2hkpConvexTranslateShape@@SAPAXI@Z
+// FUNCTION: SHH360 0x829bf3f0 ??1?$hkArray@UhkpRootCdBodyPair@@@@QAA@XZ
+// FUNCTION: SHH360 0x829bfb68 ??1?$hkInplaceArray@UhkpRootCdBodyPair@@$0BA@@@QAA@XZ
+// FUNCTION: SHH360 0x829bebe8 ??4hkTransform@@QAAAAV0@ABV0@@Z
+// FUNCTION: SHH360 0x829beab0 ?setCollisionFilterInfo@hkpTypedBroadPhaseHandle@@QAAXI@Z
+// FUNCTION: SHH360 0x829beb40 ??3hkpCdBodyPairCollector@@SAXPAX@Z
+// FUNCTION: SHH360 0x829bfe78 ??3hkpAllCdBodyPairCollector@@SAXPAX@Z

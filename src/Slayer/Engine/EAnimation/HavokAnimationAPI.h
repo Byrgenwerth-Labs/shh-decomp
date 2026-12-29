@@ -340,20 +340,6 @@ inline const hkaSkeletalAnimation* HavokAnimationAPI::THavokAnimData::GetHKAnima
 		return m_pHKAnimContainer->m_animations[m_facialAnimIndex];
 }
 
-template<class Enum, class Storage>
-class hkEnum
-{
-public:
-	hkEnum() {}
-	hkEnum(Enum value) : m_storage(static_cast<Storage>(value)) {}
-	operator Enum() const { return static_cast<Enum>(m_storage); }
-	hkBool operator==(Enum value) const { return m_storage == static_cast<Storage>(value); }
-	hkBool operator!=(Enum value) const;
-	void operator=(Enum e) { m_storage = static_cast<Storage>(e); }
-private:
-	Storage m_storage;
-};
-
 class hkFinishLoadedObjectFlag;
 class hkaChunkCache;
 class hkaAnimatedReferenceFrame;
@@ -460,7 +446,11 @@ public:
 class hkaAnimationBinding
 {
 public:
+#ifdef _XBOX
+	static HK_FORCE_INLINE void* operator new(unsigned int nbytes) { hkThreadMemory& mem = hkThreadMemory::getInstance(); return mem.allocateChunkConstSize(sizeof(hkaAnimationBinding), HK_MEMORY_CLASS_ANIM_RUNTIME); }
+#else
 	static void* operator new(unsigned int nbytes) { hkThreadMemory& mem = hkThreadMemory::getInstance(); return mem.allocateChunkConstSize(static_cast<int>(nbytes), HK_MEMORY_CLASS_ANIM_RUNTIME); }
+#endif
 	static void operator delete(void* p) { if (p) { hkThreadMemory& mem = hkThreadMemory::getInstance(); mem.deallocateChunkConstSize(p, sizeof(hkaAnimationBinding), HK_MEMORY_CLASS_ANIM_RUNTIME); } }
 	hkaAnimationBinding() : m_animation(0), m_animationTrackToBoneIndices(0), m_numAnimationTrackToBoneIndices(0), m_blendHint(0) {}
 	hkaSkeletalAnimation* m_animation;

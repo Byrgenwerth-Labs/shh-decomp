@@ -158,15 +158,15 @@ void ICollisionPrimitive::Prop_Serialize() // FUNCTION: SHH 0x102803a0 // STUB: 
 
 
 
-
-
 	pSD->Prop_AddDrpStr("Collision Filter Name", m_MyClassName, 0, g_CollisionFilterMapName, PHYSICS_CLASS_MAX)->SetHelpText("Refer to the wiki page http://wiki/index.php/CollisionFilters for info.");
+#ifndef _XBOX
 	if (TGO::RunningEditor())
 	{
 		TSurfaceEdgePropertyManager* pSurfaceManager = TSurfaceEdgePropertyManager::GetToolInstance();
 		pSD->Prop_AddDrpStr("Collision Material Name", m_SurfaceMaterialName, 0, pSurfaceManager->unk54);
 	}
 	else
+#endif
 		pSD->Prop_AddStr("Collision Material Name", m_SurfaceMaterialName, 0);
 	pSD->Prop_AddInstPtr("Trigger When Hit", m_pTriggerWhenHit, 0);
 	pSD->Prop_AddInstPtr("Trigger When Take Damage", m_pTriggerWhenTakeDamage, 0);

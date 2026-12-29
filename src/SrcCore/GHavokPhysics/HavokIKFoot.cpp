@@ -23,8 +23,12 @@ public:
 class hkaFootPlacementIkSolver : public hkReferencedObject
 {
 public:
+#ifdef _XBOX
+	HK_DECLARE_CLASS_ALLOCATOR(HK_MEMORY_CLASS_ANIM_RIG);
+#else
 	static void* operator new(unsigned int, void* p) { return p; }
 	static void operator delete(void*, void*) {} // FUNCTION: SHH 0x10f8fca0
+#endif
 	struct Setup
 	{
 		const hkaSkeleton* m_skeleton;
@@ -72,7 +76,7 @@ private:
 
 THavokIKFootRaycastInterface* THavokIKFoot::m_pHavokFootIKRaycastInterface = NULL;
 
-hkBool THavokIKFootRaycastInterface::castRay(const hkVector4& fromWS, const hkVector4& toWS, float& hitFractionOut, hkVector4& normalWSOut) // FUNCTION: SHH 0x10f8d8f0 // STUB: SHH360 0x829bca50
+hkBool THavokIKFootRaycastInterface::castRay(const hkVector4& fromWS, const hkVector4& toWS, float& hitFractionOut, hkVector4& normalWSOut) // FUNCTION: SHH 0x10f8d8f0 // FUNCTION: SHH360 0x829bca50
 {
 	hkpWorldRayCastInput input;
 	input.m_from = fromWS;
@@ -98,42 +102,38 @@ hkBool THavokIKFootRaycastInterface::castRay(const hkVector4& fromWS, const hkVe
 	return hit;
 }
 
+#ifdef _XBOX
+#include "../../Slayer/Tools/HavokTools/HavokFactory.h"
+#endif
 
 
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-THavokIKFoot::THavokIKFoot(void* skelInst) // FUNCTION: SHH 0x10f8dc70 // STUB: SHH360 0x829bcbb8
+THavokIKFoot::THavokIKFoot(void* skelInst) // FUNCTION: SHH 0x10f8dc70 // FUNCTION: SHH360 0x829bcbb8
 	: TAnimationCallback(skelInst), m_isOnGround(false), m_VerticalOffset(0.0f),
+#ifdef _XBOX
+	  m_leftSolver(0), m_rightSolver(0)
+#else
 	  m_leftSolver(0), m_rightSolver(0), unk7C(0), unk80(0)
+#endif
 {
 }
 
-THavokIKFoot::~THavokIKFoot() // FUNCTION: SHH 0x10f8dcf0 // STUB: SHH360 0x829bcbf0
+THavokIKFoot::~THavokIKFoot() // FUNCTION: SHH 0x10f8dcf0 // FUNCTION: SHH360 0x829bcbf0
 {
+#ifdef _XBOX
+	if (m_leftSolver)
+	{
+		delete m_leftSolver;
+		m_leftSolver = NULL;
+	}
+	if (m_rightSolver)
+	{
+		delete m_rightSolver;
+		m_rightSolver = NULL;
+	}
+#else
 	if (m_leftSolver)
 	{
 		if (unk7C)
@@ -154,6 +154,7 @@ THavokIKFoot::~THavokIKFoot() // FUNCTION: SHH 0x10f8dcf0 // STUB: SHH360 0x829b
 		delete[] reinterpret_cast<unsigned char*>(m_rightSolver);
 		m_rightSolver = NULL;
 	}
+#endif
 	if (m_pHavokFootIKRaycastInterface)
 	{
 		m_pHavokFootIKRaycastInterface->RemoveReference();
@@ -170,47 +171,46 @@ void THavokIKFoot::Update(float Elapsed) // FUNCTION: SHH 0x10f8de70 // FUNCTION
 	SolveFootPlacementIK(false);
 }
 
-void THavokIKFoot::SetupFootIKSolver() // FUNCTION: SHH 0x10f8de90 // STUB: SHH360 0x829bd080
+void THavokIKFoot::SetupFootIKSolver() // FUNCTION: SHH 0x10f8de90 // FUNCTION: SHH360 0x829bd080
 {
-	if (m_pHavokFootIKRaycastInterface)
+#ifdef _XBOX
+	THavokSkeletonInst* pInst = static_cast<THavokSkeletonInst*>(m_SkelInst);
+	ASSERT(pInst != NULL);
+
+	if (m_leftSolver)
 	{
-		m_pHavokFootIKRaycastInterface->AddReference();
+		delete m_leftSolver;
+		m_leftSolver = NULL;
 	}
+	if (m_rightSolver)
+	{
+		delete m_rightSolver;
+		m_rightSolver = NULL;
+	}
+#endif
+	if (m_pHavokFootIKRaycastInterface)
+		m_pHavokFootIKRaycastInterface->AddReference();
 	else
 	{
 		m_pHavokFootIKRaycastInterface = new THavokIKFootRaycastInterface(
+#ifdef _XBOX
+			physics::Instance()->GetWorld()->GetHavokWorld());
+#else
 			physics::TPhysicsManager::Instance()->GetWorld()->GetHavokWorld());
+#endif
 	}
+#ifndef _XBOX
 	if (!m_leftSolver)
-	{
 		m_leftSolver = reinterpret_cast<hkaFootPlacementIkSolver*>(new unsigned char[sizeof(hkaFootPlacementIkSolver)]);
-	}
 	if (!m_rightSolver)
-	{
 		m_rightSolver = reinterpret_cast<hkaFootPlacementIkSolver*>(new unsigned char[sizeof(hkaFootPlacementIkSolver)]);
-	}
 	CreateFootPlacementIkSolvers();
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 void THavokIKFoot::CreateFootPlacementIkSolvers() // FUNCTION: SHH 0x10f8e010
 {
 	THavokSkeletonInst* pInst = static_cast<THavokSkeletonInst*>(m_SkelInst);
 	ASSERT(pInst != NULL);
-
+#endif
 	hkaFootPlacementIkSolver::Setup setup[2];
 	for (int i = 0; i < 2; i++)
 	{
@@ -235,7 +235,7 @@ void THavokIKFoot::CreateFootPlacementIkSolvers() // FUNCTION: SHH 0x10f8e010
 		setup[i].m_raycastDistanceUp = m_footIKData.m_raycastDistanceUp;
 		setup[i].m_raycastDistanceDown = m_footIKData.m_raycastDistanceDown;
 	}
-
+#ifndef _XBOX
 	if (unk7C)
 	{
 		unk7C->~hkaFootPlacementIkSolver();
@@ -246,7 +246,7 @@ void THavokIKFoot::CreateFootPlacementIkSolvers() // FUNCTION: SHH 0x10f8e010
 		unk80->~hkaFootPlacementIkSolver();
 		unk80 = NULL;
 	}
-
+#endif
 	TMatrix4 footBallLocalTM;
 	pInst->GetBoneLocalTM(m_footIKData.m_leftBallBoneId, footBallLocalTM);
 	hkVector4 footLength;
@@ -255,7 +255,11 @@ void THavokIKFoot::CreateFootPlacementIkSolvers() // FUNCTION: SHH 0x10f8e010
 	setup[0].m_hipIndex = m_footIKData.m_leftHipBoneId;
 	setup[0].m_kneeIndex = m_footIKData.m_leftKneeBoneId;
 	setup[0].m_ankleIndex = m_footIKData.m_leftAnkleBoneId;
+#ifdef _XBOX
+	m_leftSolver = physics::factory::InstantiateHavokClass<hkaFootPlacementIkSolver>(setup[0]);
+#else
 	unk7C = new (m_leftSolver) hkaFootPlacementIkSolver(setup[0]);
+#endif
 
 	pInst->GetBoneLocalTM(m_footIKData.m_rightBallBoneId, footBallLocalTM);
 	hkVector4 rightFootLength;
@@ -270,16 +274,12 @@ void THavokIKFoot::CreateFootPlacementIkSolvers() // FUNCTION: SHH 0x10f8e010
 	setup[1].m_hipIndex = m_footIKData.m_rightHipBoneId;
 	setup[1].m_kneeIndex = m_footIKData.m_rightKneeBoneId;
 	setup[1].m_ankleIndex = m_footIKData.m_rightAnkleBoneId;
+#ifdef _XBOX
+	m_rightSolver = physics::factory::InstantiateHavokClass<hkaFootPlacementIkSolver>(setup[1]);
+#else
 	unk80 = new (m_rightSolver) hkaFootPlacementIkSolver(setup[1]);
+#endif
 }
-
-
-
-
-
-
-
-
 
 
 
@@ -329,7 +329,11 @@ void THavokIKFoot::SolveFootPlacementIK(bool ResetIK) // FUNCTION: SHH 0x10f8e88
 	THavokSkeletonInst* pInst = static_cast<THavokSkeletonInst*>(m_SkelInst);
 	ASSERT(pInst != NULL);
 
+#ifdef _XBOX
+	if (!m_leftSolver && !m_rightSolver)
+#else
 	if (!unk7C && !unk80)
+#endif
 		SetupFootIKSolver();
 
 	TTimerManager::SetTimer("HavokFootIK_SetupIO");
@@ -338,8 +342,12 @@ void THavokIKFoot::SolveFootPlacementIK(bool ResetIK) // FUNCTION: SHH 0x10f8e88
 	if (m_VerticalOffset < 19.0f && m_VerticalOffset > -19.0f)
 		actualModelToWorld.rl.y += m_VerticalOffset;
 
+#ifdef _XBOX
+	hkQsTransform worldFromModel(hkQsTransform::IDENTITY);
+#else
 	hkQsTransform worldFromModel;
 	worldFromModel.setIdentity();
+#endif
 	worldFromModel.set4x4ColumnMajor(&actualModelToWorld.rx.x);
 
 	bool leftHit = false;
@@ -370,12 +378,20 @@ void THavokIKFoot::SolveFootPlacementIK(bool ResetIK) // FUNCTION: SHH 0x10f8e88
 
 	FootIKInput.m_originalAnkleTransformMS = pInst->GetBonePoseModelSpace(m_footIKData.m_leftAnkleBoneId);
 	hkaFootPlacementIkSolver::Output footIKOutput;
+#ifdef _XBOX
+	m_leftSolver->doFootPlacement(FootIKInput, footIKOutput, *pInst->GetCurrentPose());
+#else
 	unk7C->doFootPlacement(FootIKInput, footIKOutput, *pInst->GetCurrentPose());
+#endif
 	float leftVerticalError = footIKOutput.m_verticalError;
 	leftHit = footIKOutput.m_hitSomething;
 
 	FootIKInput.m_originalAnkleTransformMS = pInst->GetBonePoseModelSpace(m_footIKData.m_rightAnkleBoneId);
+#ifdef _XBOX
+	m_rightSolver->doFootPlacement(FootIKInput, footIKOutput, *pInst->GetCurrentPose());
+#else
 	unk80->doFootPlacement(FootIKInput, footIKOutput, *pInst->GetCurrentPose());
+#endif
 	float rightVerticalError = footIKOutput.m_verticalError;
 	rightHit = footIKOutput.m_hitSomething;
 
@@ -383,22 +399,6 @@ void THavokIKFoot::SolveFootPlacementIK(bool ResetIK) // FUNCTION: SHH 0x10f8e88
 	{
 		m_VerticalOffset = 0.0f;
 		m_isOnGround = false;
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
@@ -428,14 +428,14 @@ void THavokIKFoot::SolveFootPlacementIK(bool ResetIK) // FUNCTION: SHH 0x10f8e88
 	HAVOK_POP_TIMER();
 }
 
-void THavokIKFoot::Teleport() // FUNCTION: SHH 0x10f8ecb0 // STUB: SHH360 0x829bd7d8
+void THavokIKFoot::Teleport() // FUNCTION: SHH 0x10f8ecb0 // FUNCTION: SHH360 0x829bd7d8
 {
+#ifdef _XBOX
+	SolveFootPlacementIK(true);
+#else
 	CreateFootPlacementIkSolvers();
+#endif
 }
-
-
-
-
 
 
 
@@ -550,3 +550,6 @@ template HavokAnimationAPI::THavokSkeletonData* TResource<HavokAnimationAPI::THa
 // FUNCTION: SHH360 0x829bccc0 ??0Output@hkaFootPlacementIkSolver@@QAA@XZ
 // FUNCTION: SHH360 0x829bcd80 ??0THavokIKFootRaycastInterface@HavokAnimationAPI@@QAA@PAVhkpWorld@@@Z
 // FUNCTION: SHH360 0x829bcda0 ??1THavokIKFootRaycastInterface@HavokAnimationAPI@@UAA@XZ
+// FUNCTION: SHH360 0x829bc830 ??0hkQsTransform@@QAA@W4IdentityInitializer@0@@Z
+// FUNCTION: SHH360 0x829bc9d0 ??2hkaFootPlacementIkSolver@@SAPAXI@Z
+// FUNCTION: SHH360 0x829bcce8 ??$InstantiateHavokClass@VhkaFootPlacementIkSolver@@USetup@1@@factory@physics@@YAPAVhkaFootPlacementIkSolver@@AAUSetup@2@@Z

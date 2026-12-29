@@ -87,7 +87,7 @@ void physics::tests::ActivateSphereCaster(float radius, unsigned int testAgainst
 	sphereShape->setRadius(ToHavokUnits(radius));
 }
 
-void physics::tests::ActivateCapsuleCaster(const TVector& endPoint1, const TVector& endPoint2, float radius, unsigned int testAgainstClass) // FUNCTION: SHH 0x10f7d570 // STUB: SHH360 0x829b2670
+void physics::tests::ActivateCapsuleCaster(const TVector& endPoint1, const TVector& endPoint2, float radius, unsigned int testAgainstClass) // FUNCTION: SHH 0x10f7d570 // FUNCTION: SHH360 0x829b2670
 {
 	Instance()->GetWorld()->SetWorldCollisionFilter(PHYSICS_CLASS_TEST, testAgainstClass);
 
@@ -106,7 +106,7 @@ void physics::tests::ActivateCapsuleCaster(const TVector& endPoint1, const TVect
 	capsuleShape->setRadius(ToHavokUnits(radius));
 }
 
-void physics::tests::ActivateCylinderCaster(float radius, float height, unsigned int testAgainstClass) // FUNCTION: SHH 0x10f7d8e0 // STUB: SHH360 0x829b28a0
+void physics::tests::ActivateCylinderCaster(float radius, float height, unsigned int testAgainstClass) // FUNCTION: SHH 0x10f7d8e0 // FUNCTION: SHH360 0x829b28a0
 {
 	Instance()->GetWorld()->SetWorldCollisionFilter(PHYSICS_CLASS_TEST, testAgainstClass);
 
@@ -192,10 +192,15 @@ void FillInfo(TWorldTraceOutput& info, const hkpRootCdPoint& result, const TVect
 	}
 	info.m_details.m_surfaceMaterialId = reinterpret_cast<unsigned int>(pMat);
 }
-bool ClampToBroadPhase(hkpWorld* world, TVector& from, TVector& to) // FUNCTION: SHH 0x10f7e270 // STUB: SHH360 0x829b2ea0
+bool ClampToBroadPhase(hkpWorld* world, TVector& from, TVector& to) // FUNCTION: SHH 0x10f7e270 // FUNCTION: SHH360 0x829b2ea0
 {
+#ifdef _XBOX
+	TVector bpMin = ToSlayerVector(world->m_broadPhaseExtents[0]) * 0.999f;
+	TVector bpMax = ToSlayerVector(world->m_broadPhaseExtents[1]) * 0.999f;
+#else
 	TVector bpMin = ToSlayerVector(world->m_broadPhaseExtents[0]) * 0.996f;
 	TVector bpMax = ToSlayerVector(world->m_broadPhaseExtents[1]) * 0.996f;
+#endif
 
 	if ((from.x > bpMax.x && to.x > bpMax.x) ||
 		(from.y > bpMax.y && to.y > bpMax.y) ||
@@ -233,11 +238,6 @@ bool ClampToBroadPhase(hkpWorld* world, TVector& from, TVector& to) // FUNCTION:
 	return true;
 }
 } }
-
-
-
-
-
 
 
 
@@ -479,7 +479,7 @@ bool physics::tests::ShapeTrace(TWorldTraceOutput& output, hkpShapePhantom* phan
 
 
 
-bool physics::tests::ShapeTrace(TArray<TWorldTraceOutput>& output, hkpShapePhantom* phantom, const TVector& from, const TVector& to, TArray<IObject*>* ignoreList) // FUNCTION: SHH 0x10f80250 // STUB: SHH360 0x829b5288
+bool physics::tests::ShapeTrace(TArray<TWorldTraceOutput>& output, hkpShapePhantom* phantom, const TVector& from, const TVector& to, TArray<IObject*>* ignoreList) // FUNCTION: SHH 0x10f80250 // FUNCTION: SHH360 0x829b5288
 {
 	hkpWorld* world = Instance()->GetWorld()->GetHavokWorld();
 	hkpLinearCastInput input;
@@ -610,7 +610,7 @@ bool physics::tests::CylinderTrace(TWorldTraceOutput& output, const TVector& fro
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x10f81e60 ??_GhkpRayHitCollector@@UAEPAXI@Z // FUNCTION: SHH360 0x829b1f38
 // FUNCTION: SHH 0x10f81f50 ??_EhkpAllRayHitCollector@@UAEPAXI@Z // FUNCTION: SHH360 0x829b4b08
-// FUNCTION: SHH 0x10f820c0 ??_GhkpClosestCdPointCollector@@UAEPAXI@Z // 81/81 (91.4%); frame size 0x8 vs 0x14 from failed inline of deallocateChunkConstSize. // STUB: SHH360 0x829b2480
+// FUNCTION: SHH 0x10f820c0 ??_GhkpClosestCdPointCollector@@UAEPAXI@Z // 81/81 (91.4%); frame size 0x8 vs 0x14 from failed inline of deallocateChunkConstSize. // FUNCTION: SHH360 0x829b2480
 // FUNCTION: SHH 0x10f82680 ??0TCollision@@QAE@ABU0@@Z // FUNCTION: SHH360 0x829b3328
 
 
@@ -672,3 +672,9 @@ template physics::tests::TWorldTraceOutput* placement_new<physics::tests::TWorld
 // FUNCTION: SHH360 0x829b3830 ??$MoveOpt@PAUTWorldTraceOutput@tests@physics@@PAU123@@detail@opt@@YAXPAUTWorldTraceOutput@tests@physics@@00U?$IsPODTag@$0A@@01@@Z
 // FUNCTION: SHH360 0x829b4aa8 ??$UninitializedCopy@PAUTWorldTraceOutput@tests@physics@@PAU123@@opt@@YAXPAUTWorldTraceOutput@tests@physics@@00@Z
 // FUNCTION: SHH360 0x829b4ad8 ??$Move@PAUTWorldTraceOutput@tests@physics@@PAU123@@opt@@YAXPAUTWorldTraceOutput@tests@physics@@00@Z
+// FUNCTION: SHH360 0x829b3470 ??1?$hkArray@UhkpWorldRayCastOutput@@@@QAA@XZ
+// FUNCTION: SHH360 0x829b3738 ??1?$hkInplaceArray@UhkpWorldRayCastOutput@@$07@@QAA@XZ
+// FUNCTION: SHH360 0x829b1e78 ?setVertex@hkpCapsuleShape@@QAAXHABVhkVector4@@@Z
+// FUNCTION: SHH360 0x829b1ea0 ?setVertex@hkpCylinderShape@@QAAXHABVhkVector4@@@Z
+// FUNCTION: SHH360 0x829b2008 ?getHits@hkpAllCdPointCollector@@QAAAAV?$hkArray@UhkpRootCdPoint@@@@XZ
+// FUNCTION: SHH360 0x829b2430 ??3hkpClosestCdPointCollector@@SAXPAX@Z

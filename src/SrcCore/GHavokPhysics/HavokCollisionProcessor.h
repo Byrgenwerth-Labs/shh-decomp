@@ -23,15 +23,19 @@ struct TWorld;
 struct TGlobalCollisionListener : public hkpCollisionListener
 {
 	TGlobalCollisionListener(TWorld* world);
+#ifndef _XBOX
 	virtual ~TGlobalCollisionListener();
+#endif
 	virtual void contactPointAddedCallback(hkpContactPointAddedEvent& event);
 	virtual void contactPointRemovedCallback(hkpContactPointRemovedEvent& event);
 	virtual void contactProcessCallback(hkpContactProcessEvent& event);
 	virtual void contactPointConfirmedCallback(hkpContactPointConfirmedEvent& event);
 
+#ifndef _XBOX
 private:
 	// The PC listener unregisters from its owning world on destruction.
 	TWorld* m_world;
+#endif
 };
 
 struct TRagdollCollisionListener : public TGlobalCollisionListener

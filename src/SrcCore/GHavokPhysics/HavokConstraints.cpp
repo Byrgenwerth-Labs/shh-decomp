@@ -25,7 +25,7 @@ using namespace physics; TRigidBody* physics::GetRigidBody(IObject* object) // F
 
 
 
-TConstraint* physics::constraints::CreateBallAndSocket(TRigidBody* ra, TRigidBody* rb, const TMatrix4& transformA, const TMatrix4& transformB, const TVector& pivot) // FUNCTION: SHH 0x10f82d80 // STUB: SHH360 0x829b60b8
+TConstraint* physics::constraints::CreateBallAndSocket(TRigidBody* ra, TRigidBody* rb, const TMatrix4& transformA, const TMatrix4& transformB, const TVector& pivot) // FUNCTION: SHH 0x10f82d80 // FUNCTION: SHH360 0x829b60b8
 {
 	ASSERTMSG(ra && rb, TString("Could not create constraint: Rigid bodies not found."));
 	if (ra && rb)
@@ -53,7 +53,7 @@ TConstraint* physics::constraints::CreateHinge(IObject* bodyA, IObject* bodyB, c
 	return CreateHinge(ra, rb, transformA, transformB, pivot, axis, breakThreshold);
 }
 
-TConstraint* physics::constraints::CreateHinge(TRigidBody* ra, TRigidBody* rb, const TMatrix4& transformA, const TMatrix4& transformB, const TVector& pivot, const TVector& axis, float breakThreshold) // FUNCTION: SHH 0x10f83060 // STUB: SHH360 0x829b62c8
+TConstraint* physics::constraints::CreateHinge(TRigidBody* ra, TRigidBody* rb, const TMatrix4& transformA, const TMatrix4& transformB, const TVector& pivot, const TVector& axis, float breakThreshold) // FUNCTION: SHH 0x10f83060 // FUNCTION: SHH360 0x829b62c8
 {
 	ASSERTMSG(ra && rb, TString("Could not create hinge constraint: Rigid bodies not found."));
 	if (ra && rb)
@@ -148,7 +148,7 @@ TConstraint* physics::constraints::CreateStiffSpring(IObject* bodyA, IObject* bo
 	return CreateStiffSpring(ra, rb, transformA, transformB, pivotA, pivotB);
 }
 
-TConstraint* physics::constraints::CreateStiffSpring(TRigidBody* ra, TRigidBody* rb, const TMatrix4& transformA, const TMatrix4& transformB, const TVector& pivotA, const TVector& pivotB) // FUNCTION: SHH 0x10f83a20 // STUB: SHH360 0x829b69f8
+TConstraint* physics::constraints::CreateStiffSpring(TRigidBody* ra, TRigidBody* rb, const TMatrix4& transformA, const TMatrix4& transformB, const TVector& pivotA, const TVector& pivotB) // FUNCTION: SHH 0x10f83a20 // FUNCTION: SHH360 0x829b69f8
 {
 	ASSERTMSG(ra && rb, TString("Could not create stiff spring constraint: Rigid bodies not found."));
 	if (ra && rb)
@@ -171,7 +171,7 @@ TConstraint* physics::constraints::CreatePrismatic(IObject* bodyA, IObject* body
 	return CreatePrismatic(ra, rb, transformA, transformB, pivot, axis, minLinearLimit, maxLinearLimit, breakThreshold);
 }
 
-TConstraint* physics::constraints::CreatePrismatic(TRigidBody* ra, TRigidBody* rb, const TMatrix4& transformA, const TMatrix4& transformB, const TVector& pivot, const TVector& axis, float minLinearLimit, float maxLinearLimit, float breakThreshold) // FUNCTION: SHH 0x10f83d40 // STUB: SHH360 0x829b6bf8
+TConstraint* physics::constraints::CreatePrismatic(TRigidBody* ra, TRigidBody* rb, const TMatrix4& transformA, const TMatrix4& transformB, const TVector& pivot, const TVector& axis, float minLinearLimit, float maxLinearLimit, float breakThreshold) // FUNCTION: SHH 0x10f83d40 // FUNCTION: SHH360 0x829b6bf8
 {
 	ASSERTMSG(ra && rb, TString("Could not create prismatic constraint: Rigid bodies not found."));
 	if (ra && rb)
@@ -382,7 +382,7 @@ void TConstraint::Disable() // FUNCTION: SHH 0x10f85ad0 // FUNCTION: SHH360 0x82
 	}
 }
 
-// FUNCTION: SHH 0x10f86760 ?setSub4@hkVector4@@QAEXABV1@0@Z // STUB: SHH360 0x829b5648
+// FUNCTION: SHH 0x10f86760 ?setSub4@hkVector4@@QAEXABV1@0@Z // FUNCTION: SHH360 0x829b5648
 
 
 
@@ -416,3 +416,6 @@ template hkpRagdollConstraintData* physics::factory::InstantiateHavokClass<hkpRa
 // FUNCTION: SHH360 0x829b57e0 ?setThreshold@hkpBreakableConstraintData@@QAAXM@Z
 // FUNCTION: SHH360 0x829b57e8 ?setRemoveWhenBroken@hkpBreakableConstraintData@@QAAXVhkBool@@@Z
 // FUNCTION: SHH360 0x829b5828 ?GetRigidBodies@TWorld@physics@@QAAAAU?$TArray@PAUTRigidBody@physics@@@@XZ
+// FUNCTION: SHH360 0x829b5698 ??2hkpConstraintData@@SAPAXI@Z
+// FUNCTION: SHH360 0x829b56e0 ??2hkpConstraintInstance@@SAPAXI@Z
+// FUNCTION: SHH360 0x829b5660 ?length3@hkVector4@@QBA?AVhkSimdReal@@XZ

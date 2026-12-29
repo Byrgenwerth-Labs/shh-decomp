@@ -3,7 +3,10 @@
 
 #include "../../Standard/TOptionsList.h"
 
-struct TSurfaceOptions : public TOptionsList
+struct TSurfaceOptions
+#ifndef _XBOX
+	: public TOptionsList
+#endif
 {
 	TSurfaceOptions();
 	void Init(bool);

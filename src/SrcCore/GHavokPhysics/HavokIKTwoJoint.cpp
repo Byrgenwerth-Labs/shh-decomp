@@ -14,30 +14,30 @@ public:
 		hkVector4 m_endTargetMS;
 		Setup() {
 			m_firstJointIdx = -1; m_secondJointIdx = -1; m_endBoneIdx = -1;
+#ifdef _XBOX
+			m_hingeAxisLS = hkVector4::getZero();
+			m_cosineMaxHingeAngle = -1.0f;
+			m_cosineMinHingeAngle = 1.0f;
+			m_firstJointIkGain = 1.0f;
+			m_secondJointIkGain = 1.0f;
+			m_endTargetMS = hkVector4::getZero();
+#else
 			{ const hkQuadReal& z = hkQuadReal0000; hkQuadReal* d = reinterpret_cast<hkQuadReal*>(&m_hingeAxisLS); d->x = z.x; d->y = z.y; d->z = z.z; d->w = z.w; }
 			m_cosineMaxHingeAngle = -1.0f; m_cosineMinHingeAngle = 1.0f; m_firstJointIkGain = 1.0f; m_secondJointIkGain = 1.0f;
 			{ const hkQuadReal& z = hkQuadReal0000; hkQuadReal* d = reinterpret_cast<hkQuadReal*>(&m_endTargetMS); d->x = z.x; d->y = z.y; d->z = z.z; d->w = z.w; }
+#endif
 		}
 	};
 	static hkBool __cdecl solve(const Setup& setup, hkaPose& poseInOut);
 };
 THavokIKTwoJoint::THavokIKTwoJoint(void* skelInst) : TAnimationCallback(skelInst) // FUNCTION: SHH 0x10f90db0 // FUNCTION: SHH360 0x829bdd58
-
 {
 }
-
-
-
-
 
 THavokIKTwoJoint::~THavokIKTwoJoint() // FUNCTION: SHH 0x10f90df0 // FUNCTION: SHH360 0x829bdc90
 {
 }
-
-
-
-
-void THavokIKTwoJoint::SolveTwoJointIK(const TTwoJointIKData& TwoJointIKData) // FUNCTION: SHH 0x10f90e30 // STUB: SHH360 0x829bddd0
+void THavokIKTwoJoint::SolveTwoJointIK(const TTwoJointIKData& TwoJointIKData) // FUNCTION: SHH 0x10f90e30 // FUNCTION: SHH360 0x829bddd0
 {
 	THavokSkeletonInst* pInst = static_cast<THavokSkeletonInst*>(m_SkelInst);
 	ASSERT(pInst != NULL);
@@ -81,3 +81,4 @@ void THavokIKTwoJoint::Update(float Elapsed) // FUNCTION: SHH 0x10f91030 // FUNC
 // Inline and compiler-generated functions emitted by this object.
 // FUNCTION: SHH360 0x829bdc88 ??0TTwoJointIKData@HavokAnimationAPI@@QAA@XZ
 // FUNCTION: SHH360 0x829bdcb0 ??0hkaTwoJointsIkSolver@@QAA@XZ
+// FUNCTION: SHH360 0x829bdc20 ?getZero@hkVector4@@SAABV1@XZ

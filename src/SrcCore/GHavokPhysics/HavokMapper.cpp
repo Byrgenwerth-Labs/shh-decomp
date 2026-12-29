@@ -26,7 +26,7 @@ int physics::boneNameStringCompare(const char* _strA, const char* _strB) // FUNC
 	}
 	return StrCmp(*strA, *strB);
 }
-TRagdollMapper::TRagdollMapper(hkaSkeleton* pSkeletonA, hkaSkeleton* pSkeletonB) // FUNCTION: SHH 0x10f914e0 // STUB: SHH360 0x829be720
+TRagdollMapper::TRagdollMapper(hkaSkeleton* pSkeletonA, hkaSkeleton* pSkeletonB) // FUNCTION: SHH 0x10f914e0 // FUNCTION: SHH360 0x829be720
 {
 	hkaSkeletonMapperUtils::Params params;
 	params.m_skeletonA = pSkeletonA;
@@ -60,7 +60,7 @@ TRagdollMapper::TRagdollMapper(hkaSkeleton* pSkeletonA, hkaSkeleton* pSkeletonB)
 	}
 }
 
-TRagdollMapper::~TRagdollMapper() // FUNCTION: SHH 0x10f91920 // STUB: SHH360 0x829bea30
+TRagdollMapper::~TRagdollMapper() // FUNCTION: SHH 0x10f91920 // FUNCTION: SHH360 0x829bea30
 {
 	if (m_pSkeletonMapperSkelToRag)
 		delete m_pSkeletonMapperSkelToRag;
@@ -118,15 +118,15 @@ template void hkArray<short>::releaseMemory();
 template void hkArray<hkaSkeletonMapperUtils::UserChain>::releaseMemory();
 // FUNCTION: SHH 0x10f923e0 ?releaseMemory@?$hkArray@UUserMapping@hkaSkeletonMapperUtils@@@@IAEXXZ // FUNCTION: SHH360 0x829be218
 template void hkArray<hkaSkeletonMapperUtils::UserMapping>::releaseMemory();
-// FUNCTION: SHH 0x10f91cb0 ??2hkaSkeletonMapperData@@SAPAXI@Z // STUB: SHH360 0x829bded8
+// FUNCTION: SHH 0x10f91cb0 ??2hkaSkeletonMapperData@@SAPAXI@Z // FUNCTION: SHH360 0x829bded8
 // FUNCTION: SHH 0x10f91ce0 ?allocateChunkConstSize@hkThreadMemory@@QAEPAXHW4HK_MEMORY_CLASS@@@Z
-// FUNCTION: SHH 0x10f91d80 ??3hkaSkeletonMapperData@@SAXPAX@Z // STUB: SHH360 0x829be028
+// FUNCTION: SHH 0x10f91d80 ??3hkaSkeletonMapperData@@SAXPAX@Z // FUNCTION: SHH360 0x829be028
 // FUNCTION: SHH 0x10f91dc0 ??0hkaSkeletonMapperData@@QAE@XZ // FUNCTION: SHH360 0x829be630
 // FUNCTION: SHH 0x10f91e90 ??0Params@hkaSkeletonMapperUtils@@QAE@XZ // FUNCTION: SHH360 0x829be488
 // FUNCTION: SHH 0x10f91f90 ??3hkaSkeletonMapper@@SAXPAX@Z
 // FUNCTION: SHH 0x10f91fe0 ??1hkaSkeletonMapperData@@QAE@XZ // FUNCTION: SHH360 0x829be670
 // FUNCTION: SHH 0x10f92060 ??1Params@hkaSkeletonMapperUtils@@QAE@XZ // FUNCTION: SHH360 0x829be4e8
-// FUNCTION: SHH 0x10f920e0 ??_GhkaSkeletonMapperData@@QAEPAXI@Z // STUB: SHH360 0x829be998
+// FUNCTION: SHH 0x10f920e0 ??_GhkaSkeletonMapperData@@QAEPAXI@Z // FUNCTION: SHH360 0x829be998
 
 // Inline and compiler-generated functions emitted by this object.
 // FUNCTION: SHH360 0x829be150 ??0?$hkArray@USimpleMapping@hkaSkeletonMapperData@@@@QAA@XZ
@@ -139,3 +139,5 @@ template void hkArray<hkaSkeletonMapperUtils::UserMapping>::releaseMemory();
 // FUNCTION: SHH360 0x829be248 ?getCapacity@?$hkArray@USimpleMapping@hkaSkeletonMapperData@@@@QBAHXZ
 // FUNCTION: SHH360 0x829be258 ?getCapacity@?$hkArray@UChainMapping@hkaSkeletonMapperData@@@@QBAHXZ
 // FUNCTION: SHH360 0x829be268 ?getCapacity@?$hkArray@F@@QBAHXZ
+// FUNCTION: SHH360 0x829be078 ??2hkaSkeletonMapper@@SAPAXI@Z
+// FUNCTION: SHH360 0x829be600 ??1?$hkArray@F@@QAA@XZ

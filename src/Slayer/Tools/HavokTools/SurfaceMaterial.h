@@ -173,7 +173,9 @@ struct TSurfaceEdgePropertyManager
 	TSurfaceEdgePropertyManager::TPropertyGroupList m_SurfaceMaterials;
 	TSurfaceEdgePropertyManager::TPropertyGroupList m_NavMeshProps;
 	TBaseProperty m_DefaultMaterial;
+#ifndef _XBOX
 	TArray<const char*> unk54;
+#endif
 	static TSurfaceEdgePropertyManager* GetInstance();
 	static TSurfaceEdgePropertyManager* GetToolInstance();
 	static void CreateInstance();

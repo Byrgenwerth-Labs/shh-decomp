@@ -10,7 +10,7 @@
 #include "GMAttachment.h"
 #include "StdAssert.h"
 #include "GMBoneGroup.h"
-#include "StdTimer.h"
+#include "../../Slayer/Tools/HavokTools/HavokTimers.h"
 #include "StdTime.h"
 TAnimPlayState& TAnimPlayState::operator=(const TAnimPlayState& in) // FUNCTION: SHH 0x10bed460 // FUNCTION: SHH360 0x82e8d9c0
 {
@@ -767,7 +767,7 @@ void TGMAnimMesh::Update_Base(const TMatrix4& modelToWorld, float elapsed, float
 	}
 
 	TTimerManager::PushGroup(__FILE__, __LINE__, TIMERCAT_ANIMENGINE);
-	TTimerManager::PushTimer(__FILE__, __LINE__, "HavokStateUpdate");
+	HAVOK_PUSH_TIMER("HavokStateUpdate");
 	Mem_PushCategory("GMAnimMeshTick", MEMORYGROUP_PROGRAMMING);
 
 	ASSERT(scale == 1.0f);
@@ -975,7 +975,7 @@ void TGMAnimMesh::Update_Base(const TMatrix4& modelToWorld, float elapsed, float
 	m_bAnimDirty = false;
 
 	Mem_PopCategory("GMAnimMeshTick");
-	TTimerManager::PopTimer(__FILE__, __LINE__);
+	HAVOK_POP_TIMER();
 	TTimerManager::PopGroup(TIMERCAT_ANIMENGINE);
 }
 
@@ -1223,7 +1223,7 @@ int TGMAnimMesh::AddAnimation(TAnimPlayState& playState, TResource<HavokAnimatio
 
 
 
-void TGMAnimMesh::TweenToAnimation(int slot, TResource<HavokAnimationAPI::THavokAnimData> anim, float tweenLength, float offsetTicks, float startTime, float endTime, bool looping, float speed) // FUNCTION: SHH 0x10bf2c80 // STUB: SHH360 0x82e94c90
+void TGMAnimMesh::TweenToAnimation(int slot, TResource<HavokAnimationAPI::THavokAnimData> anim, float tweenLength, float offsetTicks, float startTime, float endTime, bool looping, float speed) // FUNCTION: SHH 0x10bf2c80 // FUNCTION: SHH360 0x82e94c90
 {
 	m_validBoneanimState = true;
 	AllocateSlots(slot);
@@ -1250,7 +1250,7 @@ void TGMAnimMesh::TweenToAnimation(int slot, TResource<HavokAnimationAPI::THavok
 
 
 		TTimerManager::PushGroup(__FILE__, __LINE__, (ETimerGroup)8);
-		TTimerManager::PushTimer(__FILE__, __LINE__, "HavokAnimMgmt");
+		HAVOK_PUSH_TIMER("HavokAnimMgmt");
 		animSlot.FadeOutPlayingAnims(TTickTime::TicksToTime((int)tweenLength), m_fadeSpeedMod);
 		animSlot.m_active = true;
 		AddAnimation(animSlot.GetPlayState(), anim, 1.0f, offsetTicks, startTime, endTime, speed);
@@ -1270,7 +1270,7 @@ void TGMAnimMesh::TweenToAnimation(int slot, TResource<HavokAnimationAPI::THavok
 
 
 
-		TTimerManager::PopTimer(__FILE__, __LINE__);
+		HAVOK_POP_TIMER();
 		TTimerManager::PopGroup((ETimerGroup)8);
 	}
 }
@@ -1278,7 +1278,7 @@ void TGMAnimMesh::TweenToAnimation(int slot, TResource<HavokAnimationAPI::THavok
 
 
 
-void TGMAnimMesh::UpdatePlayState(TAnimPlayState& playState, float elapsed, float matrixDeltaWeight) // FUNCTION: SHH 0x10bf2f00 // STUB: SHH360 0x82e90220
+void TGMAnimMesh::UpdatePlayState(TAnimPlayState& playState, float elapsed, float matrixDeltaWeight) // FUNCTION: SHH 0x10bf2f00 // FUNCTION: SHH360 0x82e90220
 {
 	m_bAnimDirty = true;
 
@@ -1308,14 +1308,14 @@ void TGMAnimMesh::UpdatePlayState(TAnimPlayState& playState, float elapsed, floa
 					float animLength = playState.m_entries[i].Length();
 
 					ASSERT(animLength != 0.0f);
-
-					if (animLength * 0.5 < subSlotElapsed)
-						subSlotElapsed -= animLength;
-					else if (animLength * -0.5 > subSlotElapsed)
-						subSlotElapsed += animLength;
+#ifdef _XBOX
+					if (subSlotElapsed > animLength * 0.5f) subSlotElapsed -= animLength;
+					else if (subSlotElapsed < animLength * -0.5f) subSlotElapsed += animLength;
+#else
+					if (animLength * 0.5 < subSlotElapsed) subSlotElapsed -= animLength;
+					else if (animLength * -0.5 > subSlotElapsed) subSlotElapsed += animLength;
+#endif
 				}
-
-
 				ASSERT(playState.m_entries[i].m_speed != 0.0f);
 				subSlotElapsed /= playState.m_entries[i].m_speed;
 			}
@@ -2445,3 +2445,38 @@ bool TGMAnimMesh::InitFacialAnimation(const char* EyeBalls, const char* EyeBrows
 
 	return true;
 }
+// FUNCTION: SHH360 0x82e8d850 ?Set@TMatrix3@@QAAXABUTVector@@00@Z
+// FUNCTION: SHH360 0x82e8d890 ?Length@TAnimPlayStateEntry@@QAAMXZ
+// FUNCTION: SHH360 0x82e8d8a8 ?SetUpdateTrackMaskFlag@TAnimationRep@TAnimationAPI@@QAAX_N@Z
+// FUNCTION: SHH360 0x82e8d8b0 ?SetIsFacialFlag@TAnimationRep@TAnimationAPI@@QAAX_N@Z
+// FUNCTION: SHH360 0x82e8d8b8 ?SetTime@TAnimationRep@TAnimationAPI@@QAAXM@Z
+// FUNCTION: SHH360 0x82e8d8c8 ?SetWeight@TAnimationRep@TAnimationAPI@@QAAXM@Z
+// FUNCTION: SHH360 0x82e8d8d8 ?GetNumFacialAnimReps@TSkeletonState@TAnimationAPI@@QBAHXZ
+// FUNCTION: SHH360 0x82e8d8e0 ?IsActive@TAnimFadeOutEntry@@QAA_NXZ
+// FUNCTION: SHH360 0x82e8d910 ?GetBoneGroup@TAnimSlot@@QBAPAXXZ
+// FUNCTION: SHH360 0x82e8d918 ?GetFadeOutBuffer@TAnimSlot@@QAAAAUTAnimFadeOutBuffer@@XZ
+// FUNCTION: SHH360 0x82e8d940 ?GetBlendShapeWeights@TRndDynamicRenderable@@QAAPAMXZ
+// FUNCTION: SHH360 0x82e8dc60 ??_GTSkeletonState@TAnimationAPI@@QAAPAXI@Z
+// FUNCTION: SHH360 0x82e8dd80 ??0TAccumulatedMatrixData@TGMMesh@@QAA@XZ
+// FUNCTION: SHH360 0x82e8de70 ?CanBeStreamed@?$TResource@UTHavokAnimData@HavokAnimationAPI@@@@QBA_NXZ
+// FUNCTION: SHH360 0x82e8dea0 ?IsMemoryValid@?$TResource@UTHavokAnimData@HavokAnimationAPI@@@@IBA_NXZ
+// FUNCTION: SHH360 0x82e8dff0 ?IsPtrType@?$type_utils@UTAccumulatedMatrixData@TGMMesh@@@@SA_NXZ
+// FUNCTION: SHH360 0x82e8dff8 ?IsInGlobalHeap@?$type_utils@UTAccumulatedMatrixData@TGMMesh@@@@SA_NABUTAccumulatedMatrixData@TGMMesh@@@Z
+// FUNCTION: SHH360 0x82e8e090 ?Begin@?$TArray@UTAnimSlot@@@@QAAPAUTAnimSlot@@XZ
+// FUNCTION: SHH360 0x82e8e098 ?End@?$TArray@UTAnimSlot@@@@QAAPAUTAnimSlot@@XZ
+// FUNCTION: SHH360 0x82e8e1a8 ??$DestroyOpt@PAUTAnimSlot@@@detail@opt@@YAXPAUTAnimSlot@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82e8e1d8 ??$placement_new@UTAnimSlot@@U1@@@YAPAUTAnimSlot@@PAXABU0@@Z
+// FUNCTION: SHH360 0x82e8e230 ??0TAnimPlayStateEntry@@QAA@XZ
+// FUNCTION: SHH360 0x82e8eac8 ??A?$TArray@UTCBoneAnimTarget@@@@QBAABUTCBoneAnimTarget@@H@Z
+// FUNCTION: SHH360 0x82e8ead0 ??0TAccumulatedMatrixData@TGMMesh@@QAA@ABU01@@Z
+// FUNCTION: SHH360 0x82e8eb40 ??$Destroy@PAUTAnimSlot@@@opt@@YAXPAUTAnimSlot@@0@Z
+// FUNCTION: SHH360 0x82e8ec20 ??$placement_new@UTAccumulatedMatrixData@TGMMesh@@U12@@@YAPAUTAccumulatedMatrixData@TGMMesh@@PAXABU01@@Z
+// FUNCTION: SHH360 0x82e8eca0 ??$UninitializedCopyOpt@PAUTAnimSlot@@PAU1@@detail@opt@@YAXPAUTAnimSlot@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82e8ecf0 ??$MoveOpt@PAUTAnimSlot@@PAU1@@detail@opt@@YAXPAUTAnimSlot@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82e8fef0 ??$UninitializedCopyOpt@PAUTAccumulatedMatrixData@TGMMesh@@PAU12@@detail@opt@@YAXPAUTAccumulatedMatrixData@TGMMesh@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82e8ff90 ??$UninitializedCopy@PAUTAnimSlot@@PAU1@@opt@@YAXPAUTAnimSlot@@00@Z
+// FUNCTION: SHH360 0x82e8ffe0 ??$Move@PAUTAnimSlot@@PAU1@@opt@@YAXPAUTAnimSlot@@00@Z
+// FUNCTION: SHH360 0x82e90030 ??$MoveOpt@PAUTAccumulatedMatrixData@TGMMesh@@PAU12@@detail@opt@@YAXPAUTAccumulatedMatrixData@TGMMesh@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82e90838 ?RemoveAllReps@TSkeletonState@TAnimationAPI@@QAAXXZ
+// FUNCTION: SHH360 0x82e909f0 ?GetRTTIName@TGMMesh@@SAPBDXZ
+// FUNCTION: SHH360 0x82e90a38 ?GetRTTI@TGMMesh@@SA?AUTTypeInfoPrim@@XZ

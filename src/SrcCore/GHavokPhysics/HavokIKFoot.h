@@ -45,14 +45,18 @@ struct THavokIKFoot : public TAnimationAPI::TAnimationCallback
 	TFootIKData m_footIKData;
 	hkaFootPlacementIkSolver* m_leftSolver;
 	hkaFootPlacementIkSolver* m_rightSolver;
+#ifndef _XBOX
 	// The PC build keeps the constructed solvers alongside the backing allocations.
 	hkaFootPlacementIkSolver* unk7C;
 	hkaFootPlacementIkSolver* unk80;
+#endif
 
 	THavokIKFoot(void* skelInst);
 	virtual ~THavokIKFoot();
 	void SetupFootIKSolver();
+#ifndef _XBOX
 	void CreateFootPlacementIkSolvers();
+#endif
 	void SolveFootPlacementIK(bool ResetIK);
 	virtual void Update(float Elapsed);
 	virtual void Teleport();

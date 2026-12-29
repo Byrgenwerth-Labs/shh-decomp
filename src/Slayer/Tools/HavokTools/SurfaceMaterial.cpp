@@ -149,24 +149,24 @@ void TSurfaceEdgePropertyManager::TPropertyGroupList::XML_Serialize(TXMLProperty
 
 
 
-TSurfaceEdgePropertyManager::TSurfaceEdgePropertyManager() // FUNCTION: SHH 0x108b7c40 // STUB: SHH360 0x827b99e0
+TSurfaceEdgePropertyManager::TSurfaceEdgePropertyManager() // FUNCTION: SHH 0x108b7c40 // FUNCTION: SHH360 0x827b99e0
 {
 }
 
 
-TSurfaceEdgePropertyManager::~TSurfaceEdgePropertyManager() // FUNCTION: SHH 0x108b7cd0 // STUB: SHH360 0x827b9070
+TSurfaceEdgePropertyManager::~TSurfaceEdgePropertyManager() // FUNCTION: SHH 0x108b7cd0 // FUNCTION: SHH360 0x827b9070
 {
 }
 
 
-void TSurfaceEdgePropertyManager::CreateInstance() // FUNCTION: SHH 0x108b7d50 // STUB: SHH360 0x827b9a70
+void TSurfaceEdgePropertyManager::CreateInstance() // FUNCTION: SHH 0x108b7d50 // FUNCTION: SHH360 0x827b9a70
 {
 	ASSERT(!m_instance);
 	m_instance = new TSurfaceEdgePropertyManager;
 }
 
 
-void TSurfaceEdgePropertyManager::DeleteInstance() // FUNCTION: SHH 0x108b7e00 // STUB: SHH360 0x827b9b00
+void TSurfaceEdgePropertyManager::DeleteInstance() // FUNCTION: SHH 0x108b7e00 // FUNCTION: SHH360 0x827b9b00
 {
 	ASSERT(m_instance);
 	delete m_instance;
@@ -212,7 +212,7 @@ void SerializeXML(const char* szFilename, const char* szNodeName, TSurfaceEdgePr
 		TXMLDataLoader::XML_Deserialize(szNodeName, groupList, path, true);
 	}
 }
-bool TSurfaceEdgePropertyManager::Init() // FUNCTION: SHH 0x108b81b0 // Verify the fallback loops and array calls against retail. // STUB: SHH360 0x827bbb98
+bool TSurfaceEdgePropertyManager::Init() // FUNCTION: SHH 0x108b81b0 // Verify the fallback loops and array calls against retail. // FUNCTION: SHH360 0x827bbb98
 {
 	CRASH_TRACE();
 
@@ -279,7 +279,7 @@ bool TSurfaceEdgePropertyManager::Init() // FUNCTION: SHH 0x108b81b0 // Verify t
 			}
 		}
 	}
-
+#ifndef _XBOX
 	for (int iGroup = 0, GroupCount = m_SurfaceMaterials.m_dGroups.Length(); iGroup < GroupCount; ++iGroup)
 	{
 		const TBasePropertyGroup* pGroup = m_SurfaceMaterials.m_dGroups[iGroup];
@@ -298,7 +298,7 @@ bool TSurfaceEdgePropertyManager::Init() // FUNCTION: SHH 0x108b81b0 // Verify t
 		}
 	}
 
-
+#endif
 
 
 
@@ -493,3 +493,4 @@ template void TArray<TBaseProperty*>::Erase(TBaseProperty**, TBaseProperty**);
 // FUNCTION: SHH360 0x827ba678 ??$Serialize@UTPropertyGroupList@TSurfaceEdgePropertyManager@@@TXMLPropertyBinaryStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTPropertyGroupList@TSurfaceEdgePropertyManager@@AAUTArchive@@@Z
 // FUNCTION: SHH360 0x827ba7a8 ??$Serialize@UTPropertyGroupList@TSurfaceEdgePropertyManager@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTPropertyGroupList@TSurfaceEdgePropertyManager@@AAUTArchive@@@Z
 // FUNCTION: SHH360 0x827ba7e8 ??$Deserialize@UTPropertyGroupList@TSurfaceEdgePropertyManager@@@TXMLPropertyTextStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTPropertyGroupList@TSurfaceEdgePropertyManager@@PBUTXMLPropNodeLink@@@Z
+// FUNCTION: SHH360 0x827b90b0 ??_GTSurfaceEdgePropertyManager@@AAAPAXI@Z

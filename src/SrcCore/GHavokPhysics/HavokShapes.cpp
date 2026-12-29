@@ -27,7 +27,7 @@ physics::TShape physics::CreateShape(const physics::TSphereProps& sphere, const 
 }
 
 
-physics::TShape physics::CreateShape(const physics::TCylinderProps& cylinder, const physics::TShapeProps& props) // FUNCTION: SHH 0x10f9e320 // STUB: SHH360 0x829c8ed0
+physics::TShape physics::CreateShape(const physics::TCylinderProps& cylinder, const physics::TShapeProps& props) // FUNCTION: SHH 0x10f9e320 // FUNCTION: SHH360 0x829c8ed0
 {
 	hkVector4 ep1 = ToHavokVector(cylinder.GetEndPoint1());
 	hkVector4 ep2 = ToHavokVector(cylinder.GetEndPoint2());
@@ -37,7 +37,7 @@ physics::TShape physics::CreateShape(const physics::TCylinderProps& cylinder, co
 }
 
 
-physics::TShape physics::CreateShape(const physics::TBoxProps& box, const physics::TShapeProps& props) // FUNCTION: SHH 0x10f9e3c0 // STUB: SHH360 0x829c8fd8
+physics::TShape physics::CreateShape(const physics::TBoxProps& box, const physics::TShapeProps& props) // FUNCTION: SHH 0x10f9e3c0 // FUNCTION: SHH360 0x829c8fd8
 {
 	hkVector4 halfExtents = ToHavokVector(box.GetHalfExtents());
 	hkpBoxShape* shape = factory::InstantiateHavokClass<hkpBoxShape>(halfExtents);
@@ -46,7 +46,7 @@ physics::TShape physics::CreateShape(const physics::TBoxProps& box, const physic
 }
 
 
-physics::TShape physics::CreateShape(const physics::TSphereProps& sphere, const TVector& translation, const physics::TShapeProps& props) // FUNCTION: SHH 0x10f9e430 // STUB: SHH360 0x829c9098
+physics::TShape physics::CreateShape(const physics::TSphereProps& sphere, const TVector& translation, const physics::TShapeProps& props) // FUNCTION: SHH 0x10f9e430 // FUNCTION: SHH360 0x829c9098
 {
 	float radius = ToHavokUnits(sphere.GetRadius());
 	hkpSphereShape* sphereShape = factory::InstantiateHavokClass<hkpSphereShape>(radius);
@@ -55,7 +55,7 @@ physics::TShape physics::CreateShape(const physics::TSphereProps& sphere, const 
 	return TShape(shape);
 }
 
-physics::TShape physics::CreateShape(const physics::TCylinderProps& cylinder, const TVector& translation, const physics::TShapeProps& props) // FUNCTION: SHH 0x10f9e4d0 // STUB: SHH360 0x829c9170
+physics::TShape physics::CreateShape(const physics::TCylinderProps& cylinder, const TVector& translation, const physics::TShapeProps& props) // FUNCTION: SHH 0x10f9e4d0 // FUNCTION: SHH360 0x829c9170
 {
 	hkVector4 ep1 = ToHavokVector(cylinder.GetEndPoint1());
 	hkVector4 ep2 = ToHavokVector(cylinder.GetEndPoint2());
@@ -66,7 +66,7 @@ physics::TShape physics::CreateShape(const physics::TCylinderProps& cylinder, co
 	return TShape(shape);
 }
 
-physics::TShape physics::CreateShape(const physics::TBoxProps& box, const TVector& translation, const physics::TShapeProps& props) // FUNCTION: SHH 0x10f9e5a0 // STUB: SHH360 0x829c92d0
+physics::TShape physics::CreateShape(const physics::TBoxProps& box, const TVector& translation, const physics::TShapeProps& props) // FUNCTION: SHH 0x10f9e5a0 // FUNCTION: SHH360 0x829c92d0
 {
 	hkVector4 halfExtents = ToHavokVector(box.GetHalfExtents());
 	hkpBoxShape* boxShape = factory::InstantiateHavokClass<hkpBoxShape>(halfExtents);
@@ -78,7 +78,7 @@ physics::TShape physics::CreateShape(const physics::TBoxProps& box, const TVecto
 }
 
 
-physics::TShape physics::CreateShape(const physics::TCapsuleProps& capsule, const physics::TShapeProps& props) // FUNCTION: SHH 0x10f9e650 // STUB: SHH360 0x829c9418
+physics::TShape physics::CreateShape(const physics::TCapsuleProps& capsule, const physics::TShapeProps& props) // FUNCTION: SHH 0x10f9e650 // FUNCTION: SHH360 0x829c9418
 {
 	hkVector4 ep1 = ToHavokVector(capsule.GetEndPoint1());
 	hkVector4 ep2 = ToHavokVector(capsule.GetEndPoint2());
@@ -86,7 +86,7 @@ physics::TShape physics::CreateShape(const physics::TCapsuleProps& capsule, cons
 	hkpCapsuleShape* shape = factory::InstantiateHavokClass<hkpCapsuleShape>(ep1, ep2, radius);
 	return TShape(shape);
 }
-physics::TShape physics::CreateShape(const physics::TTriangleProps& triangle, const physics::TShapeProps& props) // FUNCTION: SHH 0x10f9e6f0 // STUB: SHH360 0x829c9b20
+physics::TShape physics::CreateShape(const physics::TTriangleProps& triangle, const physics::TShapeProps& props) // FUNCTION: SHH 0x10f9e6f0 // FUNCTION: SHH360 0x829c9b20
 {
 	hkVector4 v0 = ToHavokVector(triangle.GetVertices()[0]);
 	hkVector4 v1 = ToHavokVector(triangle.GetVertices()[1]);
@@ -95,7 +95,7 @@ physics::TShape physics::CreateShape(const physics::TTriangleProps& triangle, co
 	shape->setRadius(CONVEX_RADIUS);
 	return TShape(shape);
 }
-physics::TShape physics::CreateShape(const physics::TConvexPolygonProps& poly, const physics::TShapeProps& props) // FUNCTION: SHH 0x10f9e7a0 // STUB: SHH360 0x829ca548
+physics::TShape physics::CreateShape(const physics::TConvexPolygonProps& poly, const physics::TShapeProps& props) // FUNCTION: SHH 0x10f9e7a0 // FUNCTION: SHH360 0x829ca548
 {
 	hkArray<hkVector4> hkVerts;
 	const TArray<TVector>& verts = poly.GetVertices();
@@ -263,7 +263,7 @@ void physics::TShapeCreatorImpl::AddShape(const physics::TShape& shape, const TM
 
 template physics::TShapeCreatorImpl::TEntry& TArray<physics::TShapeCreatorImpl::TEntry>::At(int);
 
-// FUNCTION: SHH 0x10f9f860 ?pushBack@?$hkArray@VhkVector4@@@@QAEXABVhkVector4@@@Z // STUB: SHH360 0x829c9760
+// FUNCTION: SHH 0x10f9f860 ?pushBack@?$hkArray@VhkVector4@@@@QAEXABVhkVector4@@@Z // FUNCTION: SHH360 0x829c9760
 template void hkArray<hkVector4>::pushBack(const hkVector4&);
 
 // FUNCTION: SHH 0x10f9fe30 ??$InstantiateHavokClass@VhkpBoxShape@@VhkVector4@@@factory@physics@@YAPAVhkpBoxShape@@AAVhkVector4@@@Z // FUNCTION: SHH360 0x829c85c0
@@ -274,10 +274,10 @@ template void hkArray<hkVector4>::pushBack(const hkVector4&);
 // FUNCTION: SHH 0x10fa08f0 ??$InstantiateHavokClass@VhkpConvexTransformShape@@PAVhkpConvexShape@@VhkTransform@@@factory@physics@@YAPAVhkpConvexTransformShape@@AAPAVhkpConvexShape@@AAVhkTransform@@@Z // FUNCTION: SHH360 0x829c8850
 // FUNCTION: SHH 0x10fa09b0 ??3hkpConvexTransformShape@@SAXPAX@Z
 // FUNCTION: SHH 0x10f9f4d0 ??1hkGeometry@@QAE@XZ // FUNCTION: SHH360 0x829ca0f0
-// FUNCTION: SHH 0x10fa0130 ??$InstantiateHavokClass@VhkpTriangleShape@@VhkVector4@@V2@V2@@factory@physics@@YAPAVhkpTriangleShape@@AAVhkVector4@@00@Z // STUB: SHH360 0x829c97d8
+// FUNCTION: SHH 0x10fa0130 ??$InstantiateHavokClass@VhkpTriangleShape@@VhkVector4@@V2@V2@@factory@physics@@YAPAVhkpTriangleShape@@AAVhkVector4@@00@Z // FUNCTION: SHH360 0x829c97d8
 // FUNCTION: SHH 0x10fa0590 ??$InstantiateHavokClass@VhkpConvexVerticesShape@@UhkStridedVertices@@V?$hkArray@VhkVector4@@@@@factory@physics@@YAPAVhkpConvexVerticesShape@@AAUhkStridedVertices@@AAV?$hkArray@VhkVector4@@@@@Z // FUNCTION: SHH360 0x829c8738
 // FUNCTION: SHH 0x10fa0650 ??$InstantiateHavokClass@VhkpMeshShape@@@factory@physics@@YAPAVhkpMeshShape@@XZ // FUNCTION: SHH360 0x829c87a0
-// FUNCTION: SHH 0x10fa0710 ??$InstantiateHavokClass@UhkGeometry@@@factory@physics@@YAPAUhkGeometry@@XZ // STUB: SHH360 0x829ca450
+// FUNCTION: SHH 0x10fa0710 ??$InstantiateHavokClass@UhkGeometry@@@factory@physics@@YAPAUhkGeometry@@XZ // FUNCTION: SHH360 0x829ca450
 // FUNCTION: SHH 0x10fa0a40 ?releaseMemory@?$hkArray@UTriangle@hkGeometry@@@@IAEXXZ // FUNCTION: SHH360 0x829c9978
 // FUNCTION: SHH 0x10fa0430 ??_GhkpShape@@UAEPAXI@Z // FUNCTION: SHH360 0x829c8a78
 // FUNCTION: SHH 0x10fa0480 ??_EhkpSphereRepShape@@UAEPAXI@Z // FUNCTION: SHH360 0x829c8b00
@@ -327,3 +327,12 @@ template void hkArray<hkVector4>::pushBack(const hkVector4&);
 // FUNCTION: SHH360 0x829ca0c8 ??0hkGeometry@@QAA@XZ
 // FUNCTION: SHH360 0x829ca180 ??0TShapeCreatorImpl@physics@@QAA@XZ
 // FUNCTION: SHH360 0x829ca308 ??1TShapeCreatorImpl@physics@@UAA@XZ
+// FUNCTION: SHH360 0x829c83b0 ??2hkpConvexTransformShape@@SAPAXI@Z
+// FUNCTION: SHH360 0x829c88b0 ??0?$hkArray@PAVhkpShape@@@@QAA@H@Z
+// FUNCTION: SHH360 0x829c8a48 ??3hkpShape@@SAXPAX@Z
+// FUNCTION: SHH360 0x829c9e18 ??1?$hkArray@UTriangle@hkGeometry@@@@QAA@XZ
+// FUNCTION: SHH360 0x829c83a8 ?setWeldingInfo@hkpTriangleShape@@QAAXG@Z
+// FUNCTION: SHH360 0x829c8518 ??0?$hkEnum@W4WeldingType@hkpWeldingUtility@@E@@QAA@XZ
+// FUNCTION: SHH360 0x829c8520 ??4?$hkEnum@W4WeldingType@hkpWeldingUtility@@E@@QAAXW4WeldingType@hkpWeldingUtility@@@Z
+// FUNCTION: SHH360 0x829c8be8 ?setWeldingType@hkpTriangleShape@@QAAXW4WeldingType@hkpWeldingUtility@@@Z
+// FUNCTION: SHH360 0x829c8228 ??2hkGeometry@@SAPAXI@Z

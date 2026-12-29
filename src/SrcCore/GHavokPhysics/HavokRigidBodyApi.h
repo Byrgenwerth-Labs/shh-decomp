@@ -10,8 +10,54 @@ struct TVector;
 struct TRotation;
 class hkpWorld;
 
+#ifdef _XBOX
+class hkQuaternion
+{
+public:
+	hkQuaternion() {}
+	hkQuaternion(const class hkRotation& r) { set(r); }
+	hkQuaternion(float x, float y, float z, float w) { set(x, y, z, w); }
+	float getReal() const { return m_vec(3); }
+	const hkVector4& getImag() const { return m_vec; }
+	const float& operator()(int i) const { return m_vec(i); }
+	void set(const class hkRotation& r);
+	void set(float x, float y, float z, float w) { m_vec.set(x, y, z, w); }
+	void setIdentity() { m_vec.getQuad() = hkQuadReal0001; }
+	void setInverseMul(const hkQuaternion& q0, const hkQuaternion& q1)
+	{
+		m_vec.setCross(q1.m_vec, q0.m_vec);
+		m_vec.addMul4(q0.m_vec.getSimdAt(3), q1.m_vec);
+		m_vec.subMul4(q1.m_vec.getSimdAt(3), q0.m_vec);
+		m_vec(3) = q0.m_vec.dot4(q1.m_vec);
+	}
+	hkBool isOk() const;
+	void normalize() { m_vec.normalize4(); }
+	void setMul(const hkQuaternion& a, const hkQuaternion& b);
+	void operator=(const hkQuaternion& q) { m_vec = q.m_vec; }
+	hkVector4 m_vec;
+};
+
+inline void hkVector4::setRotatedDir(const hkQuaternion& quat, const hkVector4& direction)
+{
+	const hkVector4& imag = quat.getImag();
+	hkVector4 real;
+	real.setBroadcast(imag, 3);
+	hkVector4 q2minus1;
+	q2minus1.setAddMul4(hkQuadRealMinusHalf, real, real);
+	hkVector4 result;
+	result.setMul4(direction, q2minus1);
+	hkVector4 dot(imag.dot3(direction).getQuad());
+	dot.broadcast(0);
+	result.addMul4(dot, imag);
+	hkVector4 cross;
+	cross.setCross(imag, direction);
+	result.addMul4(cross, real);
+	setAdd4(result, result);
+}
+#else
 __declspec(align(16)) class hkQuaternion { public: hkQuaternion() {} hkQuaternion(const class hkRotation& r) { set(r); } float getReal() const { return m_vec(3); } const float& operator()(int i) const { return m_vec(i); } void set(const class hkRotation& r); inline void setInverseMul(const hkQuaternion& q0, const hkQuaternion& q1); hkBool isOk() const; void normalize() { m_vec.normalize4(); } void setMul(const hkQuaternion& a, const hkQuaternion& b); void operator=(const hkQuaternion& q) { m_vec = q.m_vec; } hkVector4 m_vec; }; inline void hkQuaternion::setInverseMul(const hkQuaternion& q0, const hkQuaternion& q1) { m_vec.setCross(q1.m_vec, q0.m_vec); m_vec.addMul4(q0.getReal(), q1.m_vec); m_vec.subMul4(q1.getReal(), q0.m_vec); m_vec(3) = q0.m_vec.dot4(q1.m_vec); }
 inline void hkVector4::setRotatedDir(const hkQuaternion& quat, const hkVector4& direction) { hkVector4 half; *reinterpret_cast<hkQuadReal*>(&half) = hkQuadRealMinusHalf; float r = quat.getReal(); hkVector4 qreal; qreal.set(r, r, r, r); hkVector4 q2minus1; q2minus1.setAddMul4(half, qreal, qreal); hkVector4 ret; ret.setMul4(direction, q2minus1); const float imagDotDir = quat.m_vec.dot3(direction); ret.addMul4(imagDotDir, quat.m_vec); hkVector4 imagCrossDir; imagCrossDir.setCross(quat.m_vec, direction); ret.addMul4(imagCrossDir, qreal); setAdd4(ret, ret); }
+#endif
 class hkRotation : public hkMatrix3
 {
 public:
@@ -25,7 +71,10 @@ extern float hkTransformIdentity[];
 __declspec(align(16)) class hkTransform
 {
 public:
-	hkTransform() {} hkTransform(const hkTransform& t); hkTransform(const hkQuaternion& q, const hkVector4& t) { m_translation = t; m_rotation.set(q); } void get4x4ColumnMajor(float* p) const; static const hkTransform& getIdentity() { return reinterpret_cast<const hkTransform&>(hkTransformIdentity); } // FUNCTION: SHH 0x10f9a750 ??0hkTransform@@QAE@ABVhkQuaternion@@ABVhkVector4@@@Z // STUB: SHH360 0x8223bb40
+	hkTransform() {} hkTransform(const hkTransform& t); hkTransform(const hkQuaternion& q, const hkVector4& t) { m_translation = t; m_rotation.set(q); } void get4x4ColumnMajor(float* p) const; static const hkTransform& getIdentity() { return reinterpret_cast<const hkTransform&>(hkTransformIdentity); } // FUNCTION: SHH 0x10f9a750 ??0hkTransform@@QAE@ABVhkQuaternion@@ABVhkVector4@@@Z // FUNCTION: SHH360 0x8223bb40
+#ifdef _XBOX
+	hkRotation& getRotation() { return m_rotation; } // FUNCTION: SHH360 0x829c5560
+#endif
 	hkVector4& getTranslation() { return m_translation; } const hkVector4& getTranslation() const { return m_translation; } const hkRotation& getRotation() const { return m_rotation; } const hkVector4& getColumn(int i) const { return reinterpret_cast<const hkVector4*>(this)[i]; }
 	hkVector4& getColumn(int i) { return reinterpret_cast<hkVector4*>(this)[i]; }
 	void setIdentity() { m_rotation.setIdentity(); m_translation.setZero4(); } void setRotation(const hkRotation& r) { m_rotation = r; } void setTranslation(const hkVector4& t) { m_translation = t; }
@@ -176,24 +225,59 @@ public:
 	const class hkpShape* getShape() const { return m_shape; } unsigned int getShapeKey() const { return m_shapeKey; } const class hkpCollidable* getRootCollidable() const { const hkpCdBody* body = this; while (body->m_parent != 0) { body = body->m_parent; } return reinterpret_cast<const hkpCollidable*>(body); }
 };
 
+#ifdef _XBOX
+class hkpBroadPhaseHandle
+{
+public:
+	unsigned int m_id;
+};
+
+class hkpTypedBroadPhaseHandle : public hkpBroadPhaseHandle
+{
+public:
+	int getType() const { return m_type; }
+	unsigned int getCollisionFilterInfo() const { return m_collisionFilterInfo; }
+	void setCollisionFilterInfo(unsigned int info) { m_collisionFilterInfo = info; }
+
+protected:
+	signed char m_type;
+	signed char m_ownerOffset;
+
+public:
+	unsigned short m_objectQualityType;
+	unsigned int m_collisionFilterInfo;
+};
+#endif
+
 class hkpCollidable : public hkpCdBody
 {
 public:
 	signed char m_ownerOffset; /* +0x010 */
 	unsigned char m_forceCollideOntoPpu; /* +0x011 */
 	unsigned short m_shapeSizeOnSpu; /* +0x012 */
+#ifdef _XBOX
+	hkpTypedBroadPhaseHandle m_broadPhaseHandle; /* +0x014 */
+#else
 	unsigned int m_broadPhaseHandleId; /* +0x014 */
 	signed char m_broadPhaseType; /* +0x018 */
 	signed char m_broadPhaseOwnerOffset; /* +0x019 */
 	unsigned short m_objectQualityType; /* +0x01A */
 	unsigned int m_collisionFilterInfo; /* +0x1C (entity +0x2C) */
+#endif
 	unsigned char m_padCollidable[0x28]; /* +0x20..+0x47 */
 	float m_allowedPenetrationDepth; /* +0x48 */
 	unsigned char m_padCollidable2[4]; /* +0x4C..+0x4F */
 
 	void* getOwner() const { return const_cast<char*>(reinterpret_cast<const char*>(this) + m_ownerOffset); }
+#ifdef _XBOX
+	hkpTypedBroadPhaseHandle* getBroadPhaseHandle() { return &m_broadPhaseHandle; }
+	const hkpTypedBroadPhaseHandle* getBroadPhaseHandle() const { return &m_broadPhaseHandle; }
+	int getType() const { return m_broadPhaseHandle.getType(); }
+	void setCollisionFilterInfo(unsigned int info) { m_broadPhaseHandle.setCollisionFilterInfo(info); }
+#else
 	int getType() const { return m_broadPhaseType; }
 	void setCollisionFilterInfo(unsigned int info) { m_collisionFilterInfo = info; }
+#endif
 	void setAllowedPenetrationDepth(float val) { m_allowedPenetrationDepth = val; }
 };
 
@@ -247,7 +331,11 @@ public:
 		MOTION_MAX_ID = 10
 	};
 
+#ifdef _XBOX
+	hkEnum<MotionType, unsigned char> m_type; /* +0x008 */
+#else
 	struct MotionTypeEnum { unsigned char m_storage; operator MotionType() const { return (MotionType)m_storage; } hkBool operator==(MotionType e) const { return m_storage == (unsigned char)e; } hkBool operator!=(MotionType e) const { return m_storage != (unsigned char)e; } MotionTypeEnum& operator=(MotionType e) { m_storage = (unsigned char)e; return *this; } } m_type; /* +0x008 */
+#endif
 	unsigned char m_padMotion0[0x07]; /* +0x009..+0x00F */
 	hkTransform m_transform; /* +0x010 */
 	unsigned char m_padMotion1a[0x64]; /* +0x050..+0x0B3 */
@@ -258,6 +346,11 @@ public:
 	hkVector4 m_angularVelocity; /* +0x0E0 */
 	unsigned char m_padMotion2[0x30]; /* +0x0F0..+0x11F */
 
+#ifdef _XBOX
+	const hkVector4& getPosition() const { return getTransform().getTranslation(); }
+	void setLinearDamping(float d) { m_linearDamping = d; }
+	void setAngularDamping(float d) { m_angularDamping = d; }
+#endif
 	MotionType getType() const { return (MotionType)m_type; }
 	float getMass() const;
 	const hkTransform& getTransform() const { return m_transform; }
@@ -356,7 +449,7 @@ public:
 	void activate();
 	void deactivate();
 	void addCollisionListener(class hkpCollisionListener* cl);
-	const hkSmallArray<hkpEntityActivationListener*>& getEntityActivationListeners() const // FUNCTION: SHH 0x10f9de30 // STUB: SHH360 0x829c7120
+	const hkSmallArray<hkpEntityActivationListener*>& getEntityActivationListeners() const // FUNCTION: SHH 0x10f9de30 // FUNCTION: SHH360 0x829c7120
 	{
 		if (!m_extendedListeners)
 			const_cast<hkpEntity*>(this)->m_extendedListeners = new ExtendedListeners;
@@ -372,12 +465,21 @@ public:
 	hkpRigidBody(const class hkpRigidBodyCinfo& info);
 	float getMass() const { return m_motion.getMass(); }
 	void setMass(float m);
+#ifdef _XBOX
+	void setLinearDamping(float d) { m_motion.setLinearDamping(d); }
+	void setAngularDamping(float d) { m_motion.setAngularDamping(d); }
+#else
 	void setLinearDamping(float d) { m_motion.m_linearDamping = d; }
 	void setAngularDamping(float d) { m_motion.m_angularDamping = d; }
+#endif
 	void setFriction(float f) { m_material.setFriction(f); }
 	void setRestitution(float r) { m_material.setRestitution(r); }
 	const hkTransform& getTransform() const { return m_motion.getTransform(); }
+#ifdef _XBOX
+	const hkVector4& getPosition() const { return m_motion.getPosition(); }
+#else
 	const hkVector4& getPosition() const { return getTransform().getTranslation(); }
+#endif
 	void setTransform(const hkTransform& transform);
 	void setPositionAndRotation(const hkVector4& position, const hkQuaternion& rotation);
 	const hkVector4& getLinearVelocity() const { return m_motion.getLinearVelocity(); }
@@ -392,9 +494,18 @@ public:
 	inline void applyTorque(const float deltaTime, const hkVector4& torque) { activate(); getMotion().applyTorque(deltaTime, torque); }
 	hkpMotion::MotionType getMotionType() const { return m_motion.getType(); }
 	void setMotionType(hkpMotion::MotionType newState, hkpEntityActivation preferredActivationState, hkpUpdateCollisionFilterOnEntityMode collisionFilterUpdateMode);
+#ifdef _XBOX
+	unsigned int getCollisionFilterInfo() const { return getCollidable()->getBroadPhaseHandle()->getCollisionFilterInfo(); }
+	void setCollisionFilterInfo(unsigned int info) { m_collidable.setCollisionFilterInfo(info); }
+#else
 	unsigned int getCollisionFilterInfo() const { return getCollidable()->m_collisionFilterInfo; } void setCollisionFilterInfo(unsigned int info) { m_collidable.m_collisionFilterInfo = info; }
+#endif
 	virtual hkpRigidBody* clone() const;
+#ifdef _XBOX
+	void setQualityType(hkpCollidableQualityType type) { getCollidableRw()->getBroadPhaseHandle()->m_objectQualityType = static_cast<unsigned short>(type); }
+#else
 	void setQualityType(hkpCollidableQualityType type) { m_collidable.m_objectQualityType = static_cast<unsigned short>(type); }
+#endif
 };
 
 inline hkpWorldObject* hkGetWorldObject(const hkpCollidable* collidable)
@@ -418,33 +529,105 @@ public:
 
 __declspec(align(16)) class hkQsTransform {
 public: // Transform export
-	hkQsTransform() {} hkQsTransform(const hkVector4& translation, const hkQuaternion& rotation) { m_translation = translation; m_rotation.m_vec = rotation.m_vec; m_scale.set(1.0f, 1.0f, 1.0f, 1.0f); } // FUNCTION: SHH 0x10f9a5e0 ??0hkQsTransform@@QAE@ABVhkVector4@@ABVhkQuaternion@@@Z // STUB: SHH360 0x829c2b80
-	inline hkQsTransform(const hkQsTransform& other) { m_translation = other.m_translation; m_rotation.m_vec = other.m_rotation.m_vec; m_scale = other.m_scale; } // FUNCTION: SHH 0x10f8fdd0 // STUB: SHH360 0x8223bc38
-	inline void setIdentity() { m_translation.setZero4(); m_rotation.m_vec.set(0.0f, 0.0f, 0.0f, 1.0f); m_scale.set(1.0f, 1.0f, 1.0f, 1.0f); } // FUNCTION: SHH 0x10f8fcb0 // STUB: SHH360 0x8223bb80
+#ifdef _XBOX
+	enum IdentityInitializer { IDENTITY };
+	hkQsTransform() {}
+	hkQsTransform(IdentityInitializer) { setIdentity(); }
+	hkQsTransform(const hkVector4& translation, const hkQuaternion& rotation) // FUNCTION: SHH360 0x829c2b80
+	{
+		m_translation = translation;
+		m_rotation = rotation;
+		m_scale.setAll(1.0f);
+	}
+#else
+	hkQsTransform() {} hkQsTransform(const hkVector4& translation, const hkQuaternion& rotation) { m_translation = translation; m_rotation.m_vec = rotation.m_vec; m_scale.set(1.0f, 1.0f, 1.0f, 1.0f); } // FUNCTION: SHH 0x10f9a5e0 ??0hkQsTransform@@QAE@ABVhkVector4@@ABVhkQuaternion@@@Z
+#endif
+	inline hkQsTransform(const hkQsTransform& other) { m_translation = other.m_translation; m_rotation.m_vec = other.m_rotation.m_vec; m_scale = other.m_scale; } // FUNCTION: SHH 0x10f8fdd0 // FUNCTION: SHH360 0x8223bc38
+#ifdef _XBOX
+	void setIdentity() // STUB: SHH360 0x8223bb80
+	{
+		m_translation.setZero4();
+		m_rotation.setIdentity();
+		m_scale.setAll(1.0f);
+	}
+#else
+	inline void setIdentity() { m_translation.setZero4(); m_rotation.m_vec.set(0.0f, 0.0f, 0.0f, 1.0f); m_scale.set(1.0f, 1.0f, 1.0f, 1.0f); } // FUNCTION: SHH 0x10f8fcb0
+#endif
 	inline void setZero() { m_translation.setZero4(); m_rotation.m_vec.setZero4(); m_scale.setZero4(); }
+#ifdef _XBOX
+	void setInterpolate4(const hkQsTransform& a, const hkQsTransform& b, const hkSimdReal& t) // STUB: SHH360 0x8223bc70
+	{
+		m_scale.setInterpolate4(a.m_scale, b.m_scale, t);
+		m_translation.setInterpolate4(a.m_translation, b.m_translation, t);
+		const float oneMinusT = 1.0f - t;
+		const float signedT = a.m_rotation.m_vec.dot4(b.m_rotation.m_vec) < 0.0f ? -t : t;
+		hkQuaternion out;
+		out.m_vec.setMul4(hkSimdReal::create(signedT), b.m_rotation.m_vec);
+		out.m_vec.addMul4(hkSimdReal::create(oneMinusT), a.m_rotation.m_vec);
+		out.normalize();
+		m_rotation = out;
+	}
+
+	void blendAddMul(const hkQsTransform& other, const hkSimdReal& weight) // FUNCTION: SHH360 0x8223bdb0
+	{
+		m_translation.addMul4(weight, other.m_translation);
+		m_scale.addMul4(weight, other.m_scale);
+		hkVector4 negRotation;
+		negRotation.setNeg4(other.m_rotation.m_vec);
+		hkVector4 dotVec;
+		dotVec.getQuad() = m_rotation.m_vec.dot4(other.m_rotation.m_vec).getQuad();
+		hkVector4Comparison mask = dotVec.compareLessThanZero4();
+		hkVector4 polarityRotation;
+		polarityRotation.select32(other.m_rotation.m_vec, negRotation, mask);
+		m_rotation.m_vec.addMul4(weight, polarityRotation);
+	}
+
+	void fastRenormalize(const hkSimdReal& weight)
+	{
+		hkSimdReal invWeight = hkSimdReal::create(1.0f) / weight;
+		m_translation.mul4(invWeight);
+		m_scale.mul4(invWeight);
+		m_rotation.normalize();
+	}
+#else
 	inline void setInterpolate4(const hkQsTransform& a, const hkQsTransform& b, float t) { m_scale.setInterpolate4(a.m_scale, b.m_scale, t); m_translation.setInterpolate4(a.m_translation, b.m_translation, t); const float oneMinusT = 1.0f - t; const float signedT = (a.m_rotation.m_vec.dot4(b.m_rotation.m_vec) < 0.0f) ? -t : t; hkVector4 v; v.setMul4(signedT, b.m_rotation.m_vec); v.addMul4(oneMinusT, a.m_rotation.m_vec); v.mul4(v.lengthInverse4()); m_rotation.m_vec = v; }
 	inline void blendAddMul(const hkQsTransform& other, float weight) { m_translation.addMul4(weight, other.m_translation); m_scale.addMul4(weight, other.m_scale); const float signedWeight = (m_rotation.m_vec.dot4(other.m_rotation.m_vec) < 0.0f) ? -weight : weight; m_rotation.m_vec.addMul4(signedWeight, other.m_rotation.m_vec); }
 	inline void fastRenormalize(float weight) { float invWeight = 1.0 / weight; m_translation.mul4(invWeight); m_scale.mul4(invWeight); m_rotation.m_vec.normalize4(); } // FUNCTION: SHH 0x10f9a6d0 ?fastRenormalize@hkQsTransform@@QAEXM@Z
-	void setInverse(const hkQsTransform& a); void setMulInverseMul(const hkQsTransform& a, const hkQsTransform& b) { hkQsTransform h; h.setInverse(a); setMul(h, b); } void setMul(const hkQsTransform& a, const hkQsTransform& b); void get4x4ColumnMajor(float* matrix) const; hkBool set4x4ColumnMajor(const float* p);
-	inline hkQsTransform& operator=(const hkQsTransform& transform) { m_translation = transform.m_translation; m_rotation.m_vec = transform.m_rotation.m_vec; m_scale = transform.m_scale; return *this; } // FUNCTION: SHH 0x10f8fec0 // STUB: SHH360 0x8223c9e0
+#endif
+	void setInverse(const hkQsTransform& a);
+	HK_FORCE_INLINE void setMulInverseMul(const hkQsTransform& a, const hkQsTransform& b) // FUNCTION: SHH360 0x8223bfb8
+	{
+		hkQsTransform h;
+		h.setInverse(a);
+		setMul(h, b);
+	}
+	void setMul(const hkQsTransform& a, const hkQsTransform& b);
+	void get4x4ColumnMajor(float* matrix) const;
+	hkBool set4x4ColumnMajor(const float* p);
+	inline hkQsTransform& operator=(const hkQsTransform& transform) { m_translation = transform.m_translation; m_rotation.m_vec = transform.m_rotation.m_vec; m_scale = transform.m_scale; return *this; } // FUNCTION: SHH 0x10f8fec0 // FUNCTION: SHH360 0x8223c9e0
 	void setTranslation(const hkVector4& t) { m_translation = t; } void setRotation(const hkVector4& r) { m_rotation.m_vec = r; } void setRotation(const hkQuaternion& r) { m_rotation = r; } void setScale(const hkVector4& s) { m_scale = s; } const hkVector4& getTranslation() const { return m_translation; } const hkQuaternion& getRotation() const { return m_rotation; } const hkVector4& getScale() const { return m_scale; }
 	hkVector4 m_translation; /* +0x000 */
 	hkQuaternion m_rotation; /* +0x010 */
 	hkVector4 m_scale; /* +0x020 */
 };
 
-inline void hkQuaternion::setMul(const hkQuaternion& a, const hkQuaternion& b) // FUNCTION: SHH 0x10f9a480 // STUB: SHH360 0x8223ba58
+inline void hkQuaternion::setMul(const hkQuaternion& a, const hkQuaternion& b) // FUNCTION: SHH 0x10f9a480 // FUNCTION: SHH360 0x8223ba58
 {
 	hkVector4 result;
 	result.setCross(a.m_vec, b.m_vec);
+#ifdef _XBOX
+	result.addMul4(a.m_vec.getSimdAt(3), b.m_vec);
+	result.addMul4(b.m_vec.getSimdAt(3), a.m_vec);
+#else
 	result.addMul4(a.getReal(), b.m_vec);
 	result.addMul4(b.getReal(), a.m_vec);
+#endif
 	const float real = a.getReal() * b.getReal() - a.m_vec.dot3(b.m_vec);
 	m_vec = result;
 	m_vec(3) = real;
 }
 
-inline void hkQsTransform::setMul(const hkQsTransform& a, const hkQsTransform& b) // FUNCTION: SHH 0x10f9a3f0 // STUB: SHH360 0x8223bed8
+HK_FORCE_INLINE void hkQsTransform::setMul(const hkQsTransform& a, const hkQsTransform& b) // FUNCTION: SHH 0x10f9a3f0 // FUNCTION: SHH360 0x8223bed8
 {
 	hkVector4 rotatedTranslation;
 	rotatedTranslation.setRotatedDir(a.m_rotation, b.m_translation);
@@ -503,8 +686,17 @@ public:
 	int m_numReferencePose; /* +0x018 */
 };
 class hkaPose {
-public: enum PoseSpace { MODEL_SPACE = 0, LOCAL_SPACE = 1 }; enum PropagateOrNot { DONT_PROPAGATE, PROPAGATE }; private: enum { F_BONE_LOCAL_DIRTY = 1, F_BONE_MODEL_DIRTY = 2, F_BONE_INTERNAL_FLAG1 = 4 }; int isFlagOn(int boneIdx, signed char flag) const; void setFlagOn(int boneIdx, signed char flag) const; void setFlagOff(int boneIdx, signed char flag) const; void makeAllChildrenLocalSpace(int boneIdx) const; void makeFirstChildrenModelSpace(int boneIdx) const; public:
-	hkaPose(const hkaSkeleton* skeleton); hkaPose(PoseSpace space, const hkaSkeleton* skeleton, const hkArray<hkQsTransform>& pose); void setPoseModelSpace(const hkArray<hkQsTransform>& poseModelSpace); static void* operator new(unsigned int nbytes) { hkThreadMemory& mem = hkThreadMemory::getInstance(); return mem.allocateChunkConstSize(static_cast<int>(nbytes), HK_MEMORY_CLASS_UTILITIES); } static void operator delete(void* p) { if (p) { hkThreadMemory& mem = hkThreadMemory::getInstance(); mem.deallocateChunkConstSize(p, sizeof(hkaPose), HK_MEMORY_CLASS_UTILITIES); } } void syncLocalSpace() const; const hkQsTransform& getBoneLocalSpace(int boneIdx) const; const hkQsTransform& getBoneModelSpace(int boneIdx) const; void setBoneLocalSpace(int boneIdx, const hkQsTransform& transform); void setBoneModelSpace(int boneIdx, const hkQsTransform& transform, PropagateOrNot propagateOrNot);
+public: enum PoseSpace { MODEL_SPACE = 0, LOCAL_SPACE = 1 }; enum PropagateOrNot { DONT_PROPAGATE, PROPAGATE }; private: enum { F_BONE_LOCAL_DIRTY = 1, F_BONE_MODEL_DIRTY = 2, F_BONE_INTERNAL_FLAG1 = 4 }; int isFlagOn(int boneIdx, signed char flag) const; void setFlag(int boneIdx, signed char flag) const; void clearFlag(int boneIdx, signed char flag) const; void makeAllChildrenLocalSpace(int boneIdx) const; void makeFirstChildrenModelSpace(int boneIdx) const; public:
+	hkaPose(const hkaSkeleton* skeleton); hkaPose(PoseSpace space, const hkaSkeleton* skeleton, const hkArray<hkQsTransform>& pose); void setPoseModelSpace(const hkArray<hkQsTransform>& poseModelSpace);
+#ifdef _XBOX
+	static HK_FORCE_INLINE void* operator new(unsigned int nbytes) { hkThreadMemory& mem = hkThreadMemory::getInstance(); return mem.allocateChunkConstSize(sizeof(hkaPose), HK_MEMORY_CLASS_UTILITIES); }
+#else
+	static void* operator new(unsigned int nbytes) { hkThreadMemory& mem = hkThreadMemory::getInstance(); return mem.allocateChunkConstSize(static_cast<int>(nbytes), HK_MEMORY_CLASS_UTILITIES); }
+#endif
+	static void operator delete(void* p) { if (p) { hkThreadMemory& mem = hkThreadMemory::getInstance(); mem.deallocateChunkConstSize(p, sizeof(hkaPose), HK_MEMORY_CLASS_UTILITIES); } } void syncLocalSpace() const; const hkQsTransform& getBoneLocalSpace(int boneIdx) const; const hkQsTransform& getBoneModelSpace(int boneIdx) const; void setBoneLocalSpace(int boneIdx, const hkQsTransform& transform); void setBoneModelSpace(int boneIdx, const hkQsTransform& transform, PropagateOrNot propagateOrNot);
+#ifdef _XBOX
+	void syncAll() const { syncLocalSpace(); syncModelSpace(); }
+#endif
 	void syncModelSpace() const; void setToReferencePose(); private: const hkQsTransform& calculateBoneModelSpace(int boneIdx) const; public:
 	const hkaSkeleton* m_skeleton; /* +0x000 */
 	const hkaSkeleton* getSkeleton() const { return m_skeleton; }
@@ -594,12 +786,12 @@ inline int hkaPose::isFlagOn(int boneIdx, signed char flag) const
 	return m_boneFlags[boneIdx] & flag;
 }
 
-inline void hkaPose::setFlagOn(int boneIdx, signed char flag) const
+inline void hkaPose::setFlag(int boneIdx, signed char flag) const
 {
 	m_boneFlags[boneIdx] |= flag;
 }
 
-inline void hkaPose::setFlagOff(int boneIdx, signed char flag) const
+inline void hkaPose::clearFlag(int boneIdx, signed char flag) const
 {
 	m_boneFlags[boneIdx] &= static_cast<signed char>(~flag);
 }
@@ -634,10 +826,18 @@ public:
 	float m_maxLinearVelocity; /* +0x0A4 */
 	float m_maxAngularVelocity; /* +0x0A8 */
 	float m_allowedPenetrationDepth; /* +0x0AC */
+#ifdef _XBOX
+	hkEnum<hkpMotion::MotionType, signed char> m_motionType; /* +0x0B0 */
+#else
 	signed char m_motionType; /* +0x0B0 */
+#endif
 	signed char m_rigidBodyDeactivatorType; /* +0x0B1 */
 	signed char m_solverDeactivation; /* +0x0B2 */
+#ifdef _XBOX
+	hkEnum<hkpCollidableQualityType, signed char> m_qualityType; /* +0x0B3 */
+#else
 	signed char m_qualityType; /* +0x0B3 */
+#endif
 	signed char m_autoRemoveLevel; /* +0x0B4 */
 	signed char m_numUserDatasInContactPointProperties; /* +0x0B5 */
 	hkBool m_forceCollideOntoPpu; /* +0x0B6 */

@@ -1,7 +1,7 @@
 #include "StdDynArray.hpp"
 #include "SceneBoneAnimAPI.h"
 #include "HavokAnimationAPI.h"
-#include "StdHashString.h"
+#include <Slayer\Standard\StdHashString.h>
 #include <stdio.h>
 #include "SceneFacialAnimation.h"
 namespace TAnimationAPI
@@ -9,7 +9,7 @@ namespace TAnimationAPI
 TAnimationRep::~TAnimationRep() // FUNCTION: SHH 0x10fcfd40 // FUNCTION: SHH360 0x82251c38
 {
 }
-// include: c:\slayer\PC\Slayer\Standard
+// include: c:\slayer\PC
 TAnimationRep& TAnimationRep::operator=(const TAnimationRep& other) // FUNCTION: SHH 0x10fcfd50 // FUNCTION: SHH360 0x82251c40
 {
 	m_animation = other.m_animation;
@@ -50,7 +50,7 @@ TSkeletonState::~TSkeletonState() // FUNCTION: SHH 0x10fcff20 // STUB: SHH360 0x
 	m_dAnimation.Clear();
 }
 
-int TSkeletonState::FindRep(TResource<HavokAnimationAPI::THavokAnimData> animation) // FUNCTION: SHH 0x10fcff90 // STUB: SHH360 0x82251e78
+int TSkeletonState::FindRep(TResource<HavokAnimationAPI::THavokAnimData> animation) // FUNCTION: SHH 0x10fcff90 // FUNCTION: SHH360 0x82251e78
 {
 	int count = m_dAnimation.Length();
 	for (int i = 0; i < count; ++i)
@@ -63,7 +63,7 @@ int TSkeletonState::FindRep(TResource<HavokAnimationAPI::THavokAnimData> animati
 	return -1;
 }
 
-void L_EliminateDuplicates(const TArray<const char*>& dSource, TArray<const char*>& dUnique) // FUNCTION: SHH 0x10fd0000 // STUB: SHH360 0x82251f40
+void L_EliminateDuplicates(const TArray<const char*>& dSource, TArray<const char*>& dUnique) // FUNCTION: SHH 0x10fd0000 // FUNCTION: SHH360 0x82251f40
 {
 	THashString<int, 101> hNames(false);
 	for (int i = 0; i < dSource.Length(); ++i)
@@ -323,7 +323,7 @@ void Resource_UnloadAnim(void* pData) // FUNCTION: SHH 0x10fd0620 // STUB: SHH36
 
 
 
-void LoadAnimations(const TArray<const char*>& packages, const TArray<const char*>& animNames, const TArray<bool>* pAnimNamesInUse, TArray<TResource<HavokAnimationAPI::THavokAnimData> >& handles, TArray<const char*>& noMatchesOut, bool) // FUNCTION: SHH 0x10fd0640 // STUB: SHH360 0x822526f8
+void LoadAnimations(const TArray<const char*>& packages, const TArray<const char*>& animNames, const TArray<bool>* pAnimNamesInUse, TArray<TResource<HavokAnimationAPI::THavokAnimData> >& handles, TArray<const char*>& noMatchesOut, bool) // FUNCTION: SHH 0x10fd0640 // FUNCTION: SHH360 0x822526f8
 {
 	HAVOK_PUSH_TIMER("GetAnims");
 	Mem_PushCategory("BoneAnims", MEMORYGROUP_SCRIPT_ANIMATION);
@@ -556,3 +556,4 @@ void* TAnimationAPI::Resource_LoadSkel(TArchive& archive, int bytes, const TFile
 // FUNCTION: SHH360 0x822551c8 ??$placement_new@U?$TResource@UTHavokAnimData@HavokAnimationAPI@@@@U1@@@YAPAU?$TResource@UTHavokAnimData@HavokAnimationAPI@@@@PAXABU0@@Z
 // FUNCTION: SHH360 0x822551e8 ??$MoveOpt@PAUTBoneAnimPackageRef@@@detail@opt@@YAXPAPAUTBoneAnimPackageRef@@00U?$IsPODTag@$00@01@@Z
 // FUNCTION: SHH360 0x82255208 ??$MoveOpt@PBD@detail@opt@@YAXPAPBD00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82254858 ?At@?$TArray@PBD@@QBAABQBDH@Z

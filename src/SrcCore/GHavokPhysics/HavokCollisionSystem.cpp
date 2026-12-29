@@ -107,7 +107,7 @@ bool physics::TObjectInterface::IsCollisionEnabled() const // FUNCTION: SHH 0x10
 }
 
 
-void physics::TObjectInterface::Teleport(const TMatrix4& transform, bool translation) // FUNCTION: SHH 0x10f798c0 // STUB: SHH360 0x829ae908
+void physics::TObjectInterface::Teleport(const TMatrix4& transform, bool translation) // FUNCTION: SHH 0x10f798c0 // FUNCTION: SHH360 0x829ae908
 {
 	if (m_updating)
 		return;
@@ -575,3 +575,5 @@ template void TArray<physics::TCollisionRep*>::Erase(physics::TCollisionRep**, p
 // FUNCTION: SHH360 0x829af3f0 ??$Move@PAPAUTConstraint@physics@@PAPAU12@@opt@@YAXPAPAUTConstraint@physics@@00@Z
 // FUNCTION: SHH360 0x829af4b8 ??$Move@PAPAUTCollisionRep@physics@@PAPAU12@@opt@@YAXPAPAUTCollisionRep@physics@@00@Z
 // FUNCTION: SHH360 0x829b1060 ?AddConstraint@TRigidBody@physics@@QAAXPAUTConstraint@2@@Z
+// FUNCTION: SHH360 0x829aeb70 ??B?$hkEnum@W4MotionType@hkpMotion@@E@@QBA?AW4MotionType@hkpMotion@@XZ
+// FUNCTION: SHH360 0x829aeb78 ??8?$hkEnum@W4MotionType@hkpMotion@@E@@QBA?AVhkBool@@W4MotionType@hkpMotion@@@Z

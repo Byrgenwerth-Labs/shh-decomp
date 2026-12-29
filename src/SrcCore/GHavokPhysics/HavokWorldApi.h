@@ -1,5 +1,6 @@
 #ifndef HAVOKWORLDAPI_H
 #define HAVOKWORLDAPI_H
+#include "HavokPhantomOverlapListener.h"
 #include "HavokRigidBodyApi.h"
 class hkpCollisionListener;
 class hkpEntity;
@@ -143,6 +144,9 @@ public:
 	virtual ~hkpAllCdPointCollector() {}
 	void sortHits();
 	inline void reset() { m_hits.clear(); hkpCdPointCollector::reset(); }
+#ifdef _XBOX
+	hkArray<hkpRootCdPoint>& getHits() { return m_hits; }
+#endif
 	inline const hkArray<hkpRootCdPoint>& getHits() const { return m_hits; }
 	hkInplaceArray<hkpRootCdPoint, 8> m_hits;
 protected:
@@ -208,13 +212,21 @@ public:
 	hkVector4 m_gravity; /* +0x010 */
 	int m_broadPhaseQuerySize; /* +0x020 */
 	float m_contactRestingVelocity; /* +0x024 */
+#ifdef _XBOX
+	hkEnum<BroadPhaseBorderBehaviour, signed char> m_broadPhaseBorderBehaviour; /* +0x028 */
+#else
 	signed char m_broadPhaseBorderBehaviour; /* +0x028 */
+#endif
 	unsigned char m_padAlign1[0x07]; /* +0x029..+0x02F */
 	hkAabb m_broadPhaseWorldAabb; /* +0x030 */
 	float m_collisionTolerance; /* +0x050 */
 	hkpCollisionFilter* m_collisionFilter; /* +0x054 */
 	unsigned char m_padRest[0x59]; /* +0x058..+0x0B0 */
+#ifdef _XBOX
+	hkEnum<SimulationType, signed char> m_simulationType; /* +0x0B1 */
+#else
 	signed char m_simulationType; /* +0x0B1 */
+#endif
 	unsigned char m_padEnd[0x0E]; /* +0x0B2..+0x0BF */
 };
 
@@ -224,20 +236,6 @@ public:
 	virtual ~hkpWorldDeletionListener() {}
 	virtual void worldDeletedCallback(hkpWorld* world) {}
 };
-
-struct hkpCollidableAddedEvent;
-struct hkpCollidableRemovedEvent;
-
-#ifndef HKP_PHANTOM_OVERLAP_LISTENER_DEFINED
-#define HKP_PHANTOM_OVERLAP_LISTENER_DEFINED
-class hkpPhantomOverlapListener
-{
-public:
-	virtual void collidableAddedCallback(const hkpCollidableAddedEvent& event) = 0;
-	virtual void collidableRemovedCallback(const hkpCollidableRemovedEvent& event) = 0;
-	virtual ~hkpPhantomOverlapListener() {}
-};
-#endif
 
 class hkpBroadPhaseBorder : public hkReferencedObject,
 	protected hkpWorldDeletionListener,

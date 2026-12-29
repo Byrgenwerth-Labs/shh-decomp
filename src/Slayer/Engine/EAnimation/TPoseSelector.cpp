@@ -8,9 +8,13 @@ TPoseSelector::TPoseSelector() : m_fFPSConversion(1.0f) // FUNCTION: SHH 0x10fd2
 	SetPoseCounts_2Axis(2, 2);
 }
 
-void TPoseSelector::SetFPS(int nFPS) // FUNCTION: SHH 0x10fd2f60 // STUB: SHH360 0x82255d80
+void TPoseSelector::SetFPS(int nFPS) // FUNCTION: SHH 0x10fd2f60 // FUNCTION: SHH360 0x82255d80
 {
+#ifdef _XBOX
+	m_fFPSConversion = static_cast<float>(nFPS) / 30.0f;
+#else
 	m_fFPSConversion = static_cast<float>(nFPS) / 30.0;
+#endif
 }
 
 void TPoseSelector::SetPoseCounts_2Axis(int nHoriz, int nVert) // FUNCTION: SHH 0x10fd2f90 // FUNCTION: SHH360 0x82255da8
@@ -57,10 +61,6 @@ void TPoseSelector::GetPoseSelector(TPoseResults& result, TPoseWeights& weights)
 		}
 		else if (weights.xWeight >= yMag)
 		{
-
-
-
-
 
 
 

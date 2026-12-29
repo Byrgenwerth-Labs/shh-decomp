@@ -497,7 +497,7 @@ void ReleaseBaseSystem() // FUNCTION: SHH 0x108b5ac0 // FUNCTION: SHH360 0x827b6
 
 
 
-void DebugDisplayCoordSystem(const hkMatrix3& coordsys, const hkVector4& pos) // FUNCTION: SHH 0x108b5bd0 // STUB: SHH360 0x827b6750
+void DebugDisplayCoordSystem(const hkMatrix3& coordsys, const hkVector4& pos) // FUNCTION: SHH 0x108b5bd0 // FUNCTION: SHH360 0x827b6750
 {
 	hkVector4 right, up, dir;
 	coordsys.getCols(right, up, dir);
@@ -594,7 +594,7 @@ int TErrorHandler::message(hkError::Message msg, int id, const char* description
 }
 
 // FUNCTION: SHH 0x108b61c0 ?removeReference@hkMemory@@QAEXXZ // FUNCTION: SHH360 0x827b5a98
-void hkMatrix3::getCols(hkVector4& r0, hkVector4& r1, hkVector4& r2) const // FUNCTION: SHH 0x108b6230 // STUB: SHH360 0x827b5858
+void hkMatrix3::getCols(hkVector4& r0, hkVector4& r1, hkVector4& r2) const // FUNCTION: SHH 0x108b6230 // FUNCTION: SHH360 0x827b5858
 {
 	r0 = getColumn(0);
 	r1 = getColumn(1);
@@ -1504,3 +1504,8 @@ hkVersionRegistry::ClassList hkVersionRegistry::StaticLinkedClassList[] =
 // FUNCTION: SHH360 0x827b5b20 ??0THavokMemoryManager@physics@@QAA@PAVhkMemoryBlockServer@@@Z
 // FUNCTION: SHH360 0x827b5bb8 ??1THavokMemoryManager@physics@@UAA@XZ
 // FUNCTION: SHH360 0x827b62b0 ??_ETHavokMemoryManager@physics@@WKBI@AAPAXI@Z
+// FUNCTION: SHH360 0x827b6210 ??$hkDeallocate@X@@YAXPAX@Z
+// FUNCTION: SHH360 0x827b6228 ??2?$hkSingleton@VhkError@@@@SAPAXI@Z
+// FUNCTION: SHH360 0x827b6978 ??1?$hkArray@H@@QAA@XZ
+// FUNCTION: SHH360 0x827b6c08 ??1hkDefaultError@@UAA@XZ
+// FUNCTION: SHH360 0x827b6ce8 ??1TErrorHandler@physics@@UAA@XZ

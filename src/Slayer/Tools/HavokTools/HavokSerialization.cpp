@@ -1089,3 +1089,6 @@ template void opt::detail::MoveOpt<physics::TFaceContainer::TFace*, physics::TFa
 // FUNCTION: SHH360 0x827b49c0 ??0TFaceContainer@physics@@QAA@XZ
 // FUNCTION: SHH360 0x827b4ae8 ??$UninitializedCopyOpt@PAUTFace@TFaceContainer@physics@@PAU123@@detail@opt@@YAXPAUTFace@TFaceContainer@physics@@00U?$IsPODTag@$0A@@01@@Z
 // FUNCTION: SHH360 0x827b4c90 ??$Move@PAUTFace@TFaceContainer@physics@@PAU123@@opt@@YAXPAUTFace@TFaceContainer@physics@@00@Z
+// FUNCTION: SHH360 0x827b24a0 ??2hkpShape@@SAPAXI@Z
+// FUNCTION: SHH360 0x827b24f8 ??2hkpMeshShape@@SAPAXI@Z
+// FUNCTION: SHH360 0x827b2548 ??_UhkpMeshMaterial@@SAPAXI@Z

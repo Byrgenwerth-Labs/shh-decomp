@@ -1,6 +1,7 @@
 #ifndef HAVOKPHANTOM_H
 #define HAVOKPHANTOM_H
 
+#include "HavokPhantomOverlapListener.h"
 #include "../GCore/GObjects/GPhysicsData.h"
 #include "../GCore/GOPhysics.h"
 #include "StdDynArray.h"
@@ -52,20 +53,6 @@ inline bool TPhantom::IsOffset() const
 	return offset.x != 0.0 || offset.y != 0.0 || offset.z != 0.0;
 }
 }
-
-struct hkpCollidableAddedEvent;
-struct hkpCollidableRemovedEvent;
-
-#ifndef HKP_PHANTOM_OVERLAP_LISTENER_DEFINED
-#define HKP_PHANTOM_OVERLAP_LISTENER_DEFINED
-class hkpPhantomOverlapListener
-{
-public:
-	virtual void collidableAddedCallback(const hkpCollidableAddedEvent& event) = 0;
-	virtual void collidableRemovedCallback(const hkpCollidableRemovedEvent& event) = 0;
-	virtual ~hkpPhantomOverlapListener() {}
-};
-#endif
 
 namespace physics
 {

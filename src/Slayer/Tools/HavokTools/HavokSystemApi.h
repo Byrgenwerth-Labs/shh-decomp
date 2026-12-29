@@ -4,11 +4,27 @@
 #include "HavokReflection.h"
 #ifdef _XBOX
 #include <xtl.h>
+#define HK_FORCE_INLINE __forceinline
 #else
 #include <xmmintrin.h>
+#define HK_FORCE_INLINE inline
 #include <windows.h>
 #endif
 #include <math.h>
+template<class Enum, class Storage>
+class hkEnum
+{
+public:
+	hkEnum() {}
+	hkEnum(Enum value) : m_storage(static_cast<Storage>(value)) {}
+	operator Enum() const { return static_cast<Enum>(m_storage); }
+	hkBool operator==(Enum value) const { return m_storage == static_cast<Storage>(value); }
+	hkBool operator!=(Enum value) const;
+	void operator=(Enum e) { m_storage = static_cast<Storage>(e); }
+private:
+	Storage m_storage;
+};
+
 enum hkResult
 {
 	HK_SUCCESS = 0,
@@ -213,7 +229,7 @@ public:
 	int m_large_size_to_row_lut[8];
 };
 
-inline int hkThreadMemory::constSizeToRow(int size)
+HK_FORCE_INLINE int hkThreadMemory::constSizeToRow(int size)
 {
 	if (size <= 8) { return 1; }
 	else if (size <= 16) { return 2; }
@@ -239,7 +255,7 @@ inline int hkThreadMemory::constSizeToRow(int size)
 	}
 }
 
-inline void* hkThreadMemory::allocateChunkConstSize(int nbytes, HK_MEMORY_CLASS cl)
+HK_FORCE_INLINE void* hkThreadMemory::allocateChunkConstSize(int nbytes, HK_MEMORY_CLASS cl)
 {
 	int rowIndex = constSizeToRow(nbytes);
 	void* ptr = m_free_list[rowIndex].get();
@@ -248,7 +264,7 @@ inline void* hkThreadMemory::allocateChunkConstSize(int nbytes, HK_MEMORY_CLASS 
 	return onRowEmpty(rowIndex);
 }
 
-inline void hkThreadMemory::deallocateChunkConstSize(void* p, int nbytes, HK_MEMORY_CLASS cl)
+HK_FORCE_INLINE void hkThreadMemory::deallocateChunkConstSize(void* p, int nbytes, HK_MEMORY_CLASS cl)
 {
 	int rowIndex = constSizeToRow(nbytes);
 	if (m_free_list[rowIndex].m_numElem >= m_maxNumElemsOnFreeList)
@@ -322,7 +338,7 @@ public: hkArray(); hkArray(int size) : m_data(static_cast<T*>(hkThreadMemory::ge
 		}
 		return -1;
 	}
-	const T& operator[](int i) const { return m_data[i]; } int getCapacity() const; void clear() { m_size = 0; } hkArray(T* ptr, int size, int capacity) : m_data(ptr), m_size(size), m_capacityAndFlags(capacity | DONT_DEALLOCATE_FLAG) {} protected: void releaseMemory(); static inline void copy(T* dst, const T* src, int n) { for (int i = 0; i < n; ++i) { dst[i] = src[i]; } } enum { CAPACITY_MASK = 0x3fffffff, LOCKED_FLAG = 0x40000000, DONT_DEALLOCATE_FLAG = 0x80000000 }; private: hkArray(const hkArray& other);
+	const T& operator[](int i) const { return m_data[i]; } int getCapacity() const; void clear() { m_size = 0; } hkArray(T* ptr, int size, int capacity) : m_data(ptr), m_size(size), m_capacityAndFlags(capacity | DONT_DEALLOCATE_FLAG) {} protected: void releaseMemory(); static HK_FORCE_INLINE void copy(T* dst, const T* src, int n) { for (int i = 0; i < n; ++i) { dst[i] = src[i]; } } enum { CAPACITY_MASK = 0x3fffffff, LOCKED_FLAG = 0x40000000, DONT_DEALLOCATE_FLAG = 0x80000000 }; private: hkArray(const hkArray& other);
 };
 
 class hkDefaultError : public hkError
@@ -401,6 +417,9 @@ public:
 // Havok 5.0 release build: asserts compile to nothing (hkError.h); the SDK inline bodies keep the statements.
 #define HK_ASSERT(id, a)
 #define HK_ASSERT2(id, a, TEXT)
+#ifdef _XBOX
+#include "HavokVectorVmx.h"
+#else
 struct hkQuadReal { float x; float y; float z; float w; }; extern const hkQuadReal hkQuadReal0000; extern const hkQuadReal hkQuadRealMinusHalf; __declspec(align(16)) class hkVector4
 {
 public: void mul4(float); void sub4(const hkVector4&); __forceinline void setZero4() { x = y = z = w = 0; } void setSub4(const hkVector4&, const hkVector4&);
@@ -416,6 +435,7 @@ public: void mul4(float); void sub4(const hkVector4&); __forceinline void setZer
 // hkVector4 inline bodies in the form of the Havok 5.0 SDK (FPU hkVector4.inl).
 inline float& hkVector4::operator()(int i) { HK_ASSERT(0x3d62369d, i >= 0 && i < 4); return (&x)[i]; }
 inline const float& hkVector4::operator()(int i) const { HK_ASSERT(0x269e424a, i >= 0 && i < 4); return (&x)[i]; }
+#endif
 class hkMatrix3
 {
 public:
@@ -426,8 +446,8 @@ protected:
 	hkVector4 m_col1;
 	hkVector4 m_col2;
 };
-inline void hkMatrix3::operator=(const hkMatrix3& other) { m_col0 = other.getColumn(0); m_col1 = other.getColumn(1); m_col2 = other.getColumn(2); } // FUNCTION: SHH 0x106189b0 ??4hkMatrix3@@QAEXABV0@@Z // STUB: SHH360 0x825dd1b0
-inline void hkMatrix3::setCols(const hkVector4& c0, const hkVector4& c1, const hkVector4& c2) { m_col0 = c0; m_col1 = c1; m_col2 = c2; } // FUNCTION: SHH 0x10618dc0 ?setCols@hkMatrix3@@QAEXABVhkVector4@@00@Z // STUB: SHH360 0x825dd188
+inline void hkMatrix3::operator=(const hkMatrix3& other) { m_col0 = other.getColumn(0); m_col1 = other.getColumn(1); m_col2 = other.getColumn(2); } // FUNCTION: SHH 0x106189b0 ??4hkMatrix3@@QAEXABV0@@Z // FUNCTION: SHH360 0x825dd1b0
+inline void hkMatrix3::setCols(const hkVector4& c0, const hkVector4& c1, const hkVector4& c2) { m_col0 = c0; m_col1 = c1; m_col2 = c2; } // FUNCTION: SHH 0x10618dc0 ?setCols@hkMatrix3@@QAEXABVhkVector4@@00@Z // FUNCTION: SHH360 0x825dd188
 class hkDebugDisplay : public hkSingleton<hkDebugDisplay>
 {
 public:
@@ -471,6 +491,7 @@ inline void hkThreadMemory::operator delete(void* p)
 	hkSystemFree(p);
 }
 namespace hkMath { inline float sqrt(float r) { return ::sqrtf(r); } inline float sqrtInverse(float r) { return 1.0f / hkMath::sqrt(r); } }
+#ifndef _XBOX
 inline float hkVector4::lengthInverse3() const { float l2 = (x * x) + (y * y) + (z * z); return l2 ? hkMath::sqrtInverse(l2) : 0; }
 inline float hkVector4::lengthInverse4() const { float l2 = (x * x) + (y * y) + (z * z) + (w * w); return l2 ? hkMath::sqrtInverse(l2) : 0; } // FUNCTION: SHH 0x10f9a300 ?lengthInverse4@hkVector4@@QBEMXZ
 inline float hkVector4::length3() const { return hkMath::sqrt((x * x) + (y * y) + (z * z)); } // FUNCTION: SHH 0x10f86810 ?length3@hkVector4@@QBEMXZ
@@ -580,6 +601,7 @@ inline float hkVector4::dot4(const hkVector4& a) const
 {
 	return (x * a.x) + (y * a.y) + (z * a.z) + (w * a.w);
 }
+#endif
 
 inline void hkMatrix3::setIdentity()
 {
@@ -660,6 +682,7 @@ inline void hkSingleton<T>::operator delete(void* p)
 	static void operator delete(void*, void*) {}
 #define HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(MEMORY_CLASS, THIS_CLASS) \
 	static inline void operator delete(void* p) { if (p) { hkThreadMemory& mem = hkThreadMemory::getInstance(); mem.deallocateChunkConstSize(p, sizeof(THIS_CLASS), MEMORY_CLASS); } }
+#ifndef _XBOX
 inline hkVector4::hkVector4(const hkVector4& v)
 {
 	*this = v;
@@ -672,6 +695,7 @@ inline void hkVector4::operator=(const hkVector4& v)
 	z = v.z;
 	w = v.w;
 }
+#endif
 
 
 template <class Key, class Value>
@@ -857,7 +881,9 @@ public:
 
 	T* m_localMemory;
 };
+#ifndef _XBOX
 inline void hkVector4::mul4(float rs) { float s = float(rs); x *= s; y *= s; z *= s; w *= s; }
+#endif
 template <class T, unsigned int N>
 class hkInplaceArray : public hkArray<T>
 {

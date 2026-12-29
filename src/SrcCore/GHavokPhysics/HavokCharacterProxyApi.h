@@ -234,7 +234,13 @@ public:
 	virtual void calcStatistics(hkStatisticsCollector*) const;
 #endif
 	virtual void getAabbImpl(const class hkTransform&, float, class hkAabb&) const;
-	virtual hkBool castRayImpl(const struct hkpShapeRayCastInput&, struct hkpShapeRayCastOutput&) const; hkpCapsuleShape(const hkVector4& vertexA, const hkVector4& vertexB, float radius); const hkVector4& getVertex(int i) const { return (&m_vertexA)[i]; }
+	virtual hkBool castRayImpl(const struct hkpShapeRayCastInput&, struct hkpShapeRayCastOutput&) const; hkpCapsuleShape(const hkVector4& vertexA, const hkVector4& vertexB, float radius);
+#ifdef _XBOX
+	const hkVector4* getVertices() const { return &m_vertexA; }
+	const hkVector4& getVertex(int i) const { return getVertices()[i]; }
+#else
+	const hkVector4& getVertex(int i) const { return (&m_vertexA)[i]; }
+#endif
 	void setVertex(int i, const hkVector4& position) { (&m_vertexA)[i] = position; (&m_vertexA)[i](3) = m_radius; }
 protected:
 	hkVector4 m_vertexA;
@@ -255,7 +261,13 @@ public:
 	virtual void calcStatistics(hkStatisticsCollector*) const;
 #endif
 	virtual void getAabbImpl(const class hkTransform&, float, class hkAabb&) const;
-	virtual hkBool castRayImpl(const struct hkpShapeRayCastInput&, struct hkpShapeRayCastOutput&) const; hkpCylinderShape(const hkVector4& vertexA, const hkVector4& vertexB, float cylinderRadius, float paddingRadius = hkConvexShapeDefaultRadius); float getCylinderRadius() const; void setCylinderRadius(float radius); const hkVector4& getVertex(int i) const { return (&m_vertexA)[i]; }
+	virtual hkBool castRayImpl(const struct hkpShapeRayCastInput&, struct hkpShapeRayCastOutput&) const; hkpCylinderShape(const hkVector4& vertexA, const hkVector4& vertexB, float cylinderRadius, float paddingRadius = hkConvexShapeDefaultRadius); float getCylinderRadius() const; void setCylinderRadius(float radius);
+#ifdef _XBOX
+	const hkVector4* getVertices() const { return &m_vertexA; }
+	const hkVector4& getVertex(int i) const { return getVertices()[i]; }
+#else
+	const hkVector4& getVertex(int i) const { return (&m_vertexA)[i]; }
+#endif
 	void setVertex(int i, const hkVector4& position) { (&m_vertexA)[i] = position; }
 protected:
 	float m_cylRadius; float m_cylBaseRadiusFactorForHeightFieldCollisions;

@@ -281,15 +281,15 @@ void IMesh::Prop_Serialize() // FUNCTION: SHH 0x10418960 // STUB: SHH360 0x8248e
 
 
 
-
-
 	pScriptDef->Prop_AddDrpStr("Collision Filter Name", m_MyClassName, 0, g_CollisionFilterMapName, PHYSICS_CLASS_MAX)->SetHelpText("Refer to the wiki page http://wiki/index.php/CollisionFilters for info.");
+#ifndef _XBOX
 	if (TGO::RunningEditor())
 	{
 		TSurfaceEdgePropertyManager* pSurfaceManager = TSurfaceEdgePropertyManager::GetToolInstance();
 		pScriptDef->Prop_AddDrpStr("Collision Material Name", m_SurfaceMaterialName, 0, pSurfaceManager->unk54);
 	}
 	else
+#endif
 		pScriptDef->Prop_AddStr("Collision Material Name", m_SurfaceMaterialName, 0);
 	pScriptDef->Prop_AddBool("Auto Generate Collision", m_AutoGenerateBounds, 0)->SetHelpText("If TRUE then the collision created will come from the meshes bounding box.");
 

@@ -90,3 +90,4 @@ void THavokIKCCD::Update(float Elapsed) // FUNCTION: SHH 0x10f8d460 // FUNCTION:
 // FUNCTION: SHH360 0x829bc398 ??A?$hkArray@UIkConstraint@hkaCcdIkSolver@@@@QAAAAUIkConstraint@hkaCcdIkSolver@@H@Z
 // FUNCTION: SHH360 0x829bc428 ?getCapacity@?$hkArray@UIkConstraint@hkaCcdIkSolver@@@@QBAHXZ
 // FUNCTION: SHH360 0x829bc540 ?setSize@?$hkArray@UIkConstraint@hkaCcdIkSolver@@@@QAAXH@Z
+// FUNCTION: SHH360 0x829bc3a8 ??$hkAllocateStack@UIkConstraint@hkaCcdIkSolver@@@@YAPAUIkConstraint@hkaCcdIkSolver@@HPBD@Z

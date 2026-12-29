@@ -3,7 +3,10 @@
 
 #include "../../Standard/TOptionsList.h"
 
-struct TEdgeOptions : public TOptionsList
+struct TEdgeOptions
+#ifndef _XBOX
+	: public TOptionsList
+#endif
 {
 	TEdgeOptions();
 	void Init(bool);
