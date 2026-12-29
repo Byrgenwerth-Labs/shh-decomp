@@ -191,7 +191,7 @@ void TCharEventTreeSerializer::GetFileNameList(TArray<TString>& dFileNames) // F
 	}
 }
 
-bool TCharEventTreeSerializer::SerializeTreeToXML(const TString& fileName) // FUNCTION: SHH 0x107158f0 // STUB: SHH360 0x8269afa8
+bool TCharEventTreeSerializer::SerializeTreeToXML(const TString& fileName) // FUNCTION: SHH 0x107158f0 // FUNCTION: SHH360 0x8269afa8
 {
 	for (int i = m_treeCache.Length() - 1; i >= 0; --i)
 	{

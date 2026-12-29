@@ -32,7 +32,7 @@ struct TInstRenderDataTriggerBoundHandler : public TInstRenderDataHandler { TIns
 #include "../../../Slayer/StdGlobal/EGInterface.h"
 #include "../../../Slayer/StdGlobal/StdGlobalParams.h"
 #include "ICharacterCapsules.h"
-
+#include "GCoreReal.h"
 
 
 void TTriggerObjectList::Prop_Serialize(const char* pszName, TScriptDef* pScriptDef) // FUNCTION: SHH 0x104de2e0 // STUB: SHH360 0x82512ae0
@@ -789,7 +789,7 @@ bool ITriggerBound::Init() // FUNCTION: SHH 0x104e0c20 // STUB: SHH360 0x82510df
 
 
 
-void BoundDescriptor::CreateBounds(IObject* pAttachedTo) // FUNCTION: SHH 0x104e0d30 // STUB: SHH360 0x8250e220
+void BoundDescriptor::CreateBounds(IObject* pAttachedTo) // FUNCTION: SHH 0x104e0d30 // FUNCTION: SHH360 0x8250e220
 {
 	switch (m_boundShape)
 	{
@@ -817,7 +817,7 @@ void BoundDescriptor::CreateBounds(IObject* pAttachedTo) // FUNCTION: SHH 0x104e
 		boundshape = physics::CreateShape(physics::TSphereProps(m_radius), physics::TShapeProps());
 		break;
 	case 2:
-		boundshape = physics::CreateShape(physics::TBoxProps(TVector(m_length * 0.5, m_height * 0.5, m_width * 0.5)), physics::TShapeProps());
+		boundshape = physics::CreateShape(physics::TBoxProps(TVector(m_length * GCORE_REAL(0.5), m_height * GCORE_REAL(0.5), m_width * GCORE_REAL(0.5))), physics::TShapeProps());
 		break;
 	}
 
@@ -835,7 +835,7 @@ void BoundDescriptor::CreateBounds(IObject* pAttachedTo) // FUNCTION: SHH 0x104e
 			break;
 		case 2:
 			PhantomProps.m_offset = m_offset;
-			PhantomProps.m_offset.y += m_height * 0.5;
+			PhantomProps.m_offset.y += m_height * GCORE_REAL(0.5);
 			break;
 		}
 		physics::collision::CreatePhantom(pAttachedTo, PhantomProps, boundshape);
@@ -856,7 +856,7 @@ void BoundDescriptor::CreateBounds(IObject* pAttachedTo) // FUNCTION: SHH 0x104e
 			break;
 		case 2:
 			RigidProps.m_offset = m_offset;
-			RigidProps.m_offset.y += m_height * 0.5;
+			RigidProps.m_offset.y += m_height * GCORE_REAL(0.5);
 			break;
 		}
 		physics::collision::CreateRigidBody(pAttachedTo, RigidProps, boundshape);
@@ -1195,17 +1195,17 @@ bool ITriggerBound::CanObjectCauseTrigger(IObject* pObject) // FUNCTION: SHH 0x1
 }
 
 
-float ITriggerBound::GetPointInBoundWeight(const TVector& point) // FUNCTION: SHH 0x104e20a0 // the parenthesised MathMax initialisers copy the result into each weight, as retail and the X360 _d build do // STUB: SHH360 0x8250e778
+float ITriggerBound::GetPointInBoundWeight(const TVector& point) // FUNCTION: SHH 0x104e20a0 // the parenthesised MathMax initialisers copy the result into each weight, as retail and the X360 _d build do // FUNCTION: SHH360 0x8250e778
 {
 	TVector center(Mtx_GetPosition());
 	switch (m_boundproperties.m_boundShape)
 	{
 	case 0:
 		{
-			center.y += m_boundproperties.m_height * 0.5;
+			center.y += m_boundproperties.m_height * GCORE_REAL(0.5);
 			TVector offset = point - center;
 			float radiusWeight = (MathMax(0.0f, 1.0f - offset.LengthHoriz() / m_boundproperties.m_radius));
-			float heightWeight = (MathMax(0.0f, (float)(1.0 - MathAbs(offset.y) / (m_boundproperties.m_height * 0.5))));
+			float heightWeight = (MathMax(0.0f, (float)(GCORE_REAL(1.0) - MathAbs(offset.y) / (m_boundproperties.m_height * GCORE_REAL(0.5)))));
 			return MathMin(radiusWeight, heightWeight);
 		}
 	case 1:
@@ -1216,11 +1216,11 @@ float ITriggerBound::GetPointInBoundWeight(const TVector& point) // FUNCTION: SH
 		}
 	case 2:
 		{
-			center.y += m_boundproperties.m_height * 0.5;
+			center.y += m_boundproperties.m_height * GCORE_REAL(0.5);
 			TVector offset = point - center;
-			float xWeight = (MathMax(0.0f, (float)(1.0 - MathAbs(offset.x) / (m_boundproperties.m_length * 0.5))));
-			float zWeight = (MathMax(0.0f, (float)(1.0 - MathAbs(offset.z) / (m_boundproperties.m_width * 0.5))));
-			float yWeight = (MathMax(0.0f, (float)(1.0 - MathAbs(offset.y) / (m_boundproperties.m_height * 0.5))));
+			float xWeight = (MathMax(0.0f, (float)(GCORE_REAL(1.0) - MathAbs(offset.x) / (m_boundproperties.m_length * GCORE_REAL(0.5)))));
+			float zWeight = (MathMax(0.0f, (float)(GCORE_REAL(1.0) - MathAbs(offset.z) / (m_boundproperties.m_width * GCORE_REAL(0.5)))));
+			float yWeight = (MathMax(0.0f, (float)(GCORE_REAL(1.0) - MathAbs(offset.y) / (m_boundproperties.m_height * GCORE_REAL(0.5)))));
 			return MathMin(xWeight, MathMin(zWeight, yWeight));
 		}
 	}
@@ -1683,7 +1683,7 @@ ITriggerMessage::ITriggerMessage() // FUNCTION: SHH 0x104e4870 // FUNCTION: SHH3
 {
 	m_additionalDisplayTime = 0.0f;
 }
-void ITriggerMessage::Trigger() // FUNCTION: SHH 0x104e48e0 // STUB: SHH360 0x8250f648
+void ITriggerMessage::Trigger() // FUNCTION: SHH 0x104e48e0 // FUNCTION: SHH360 0x8250f648
 {
 	Parent::Trigger();
 
@@ -1692,9 +1692,9 @@ void ITriggerMessage::Trigger() // FUNCTION: SHH 0x104e48e0 // STUB: SHH360 0x82
 	if (m_specialTag.Length())
 		special.Set(" (%s)", *m_specialTag);
 	TString display("(* Trigger Event *)%s, TRIGGER, triggered by object of type '%s', id 0x%08X", *special, pTOS->GetScriptName(), pTOS->id);
-	TGO::UIMessage(*display, false, m_additionalDisplayTime + 10.0, TRGBA(1.0f, 1.0f, 0.0f, 0.0f), false);
+	TGO::UIMessage(*display, false, m_additionalDisplayTime + GCORE_REAL(10.0), TRGBA(1.0f, 1.0f, 0.0f, 0.0f), false);
 }
-void ITriggerMessage::UnTrigger() // FUNCTION: SHH 0x104e4a20 // STUB: SHH360 0x8250f730
+void ITriggerMessage::UnTrigger() // FUNCTION: SHH 0x104e4a20 // FUNCTION: SHH360 0x8250f730
 {
 	Parent::UnTrigger();
 
@@ -1703,7 +1703,7 @@ void ITriggerMessage::UnTrigger() // FUNCTION: SHH 0x104e4a20 // STUB: SHH360 0x
 	if (m_specialTag.Length())
 		special.Set(" (%s)", *m_specialTag);
 	TString display("(* Trigger Event *)%s, UN-TRIGGER, triggered by object of type '%s', id 0x%08X", *special, pTOS->GetScriptName(), pTOS->id);
-	TGO::UIMessage(*display, false, m_additionalDisplayTime + 10.0, TRGBA(1.0f, 1.0f, 0.0f, 0.0f), false);
+	TGO::UIMessage(*display, false, m_additionalDisplayTime + GCORE_REAL(10.0), TRGBA(1.0f, 1.0f, 0.0f, 0.0f), false);
 }
 
 void ITriggerMessage::Prop_Serialize() // FUNCTION: SHH 0x104e4b60 // FUNCTION: SHH360 0x825149d8
@@ -2030,9 +2030,9 @@ template void TPropertyTemplateBase<TProperty_GroupList<TCinematicTriggerData>, 
 template void TPropertyTemplateBase<TProperty_GroupList<TCinematicTriggerData>, TCinematicTriggerData, TProperty_GroupInterface, TCinematicTriggerData*>::Serialize(TArchive&, void*, void*, short);
 // FUNCTION: SHH 0x104eb0c0 ?Constrain@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTCinematicTriggerData@@@@UTCinematicTriggerData@@UTProperty_GroupInterface@@PAU2@@@UAEXPAXF@Z // FUNCTION: SHH360 0x82510580
 template void TPropertyTemplateBase<TProperty_GroupList<TCinematicTriggerData>, TCinematicTriggerData, TProperty_GroupInterface, TCinematicTriggerData*>::Constrain(void*, short);
-// FUNCTION: SHH 0x104eb170 ?GetList@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTCinematicTriggerData@@@@UTCinematicTriggerData@@UTProperty_GroupInterface@@PAU2@@@MBEAAU?$TArray@UTCinematicTriggerData@@@@QAX@Z // STUB: SHH360 0x82510620
+// FUNCTION: SHH 0x104eb170 ?GetList@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTCinematicTriggerData@@@@UTCinematicTriggerData@@UTProperty_GroupInterface@@PAU2@@@MBEAAU?$TArray@UTCinematicTriggerData@@@@QAX@Z // FUNCTION: SHH360 0x82510620
 template TArray<TCinematicTriggerData>& TPropertyTemplateBase<TProperty_GroupList<TCinematicTriggerData>, TCinematicTriggerData, TProperty_GroupInterface, TCinematicTriggerData*>::GetList(void* const)const ;
-// FUNCTION: SHH 0x104eb1d0 ?GetData@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTCinematicTriggerData@@@@UTCinematicTriggerData@@UTProperty_GroupInterface@@PAU2@@@MBEAAUTCinematicTriggerData@@QAXF@Z // STUB: SHH360 0x825106a0
+// FUNCTION: SHH 0x104eb1d0 ?GetData@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTCinematicTriggerData@@@@UTCinematicTriggerData@@UTProperty_GroupInterface@@PAU2@@@MBEAAUTCinematicTriggerData@@QAXF@Z // FUNCTION: SHH360 0x825106a0
 template TCinematicTriggerData& TPropertyTemplateBase<TProperty_GroupList<TCinematicTriggerData>, TCinematicTriggerData, TProperty_GroupInterface, TCinematicTriggerData*>::GetData(void* const, short)const ;
 // FUNCTION: SHH 0x104eb290 ?IsEqualItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTCinematicTriggerData@@@@UTCinematicTriggerData@@UTProperty_GroupInterface@@PAU2@@@MAE_NPAXPAUTProperty@@00F@Z // FUNCTION: SHH360 0x825107c8
 template bool TPropertyTemplateBase<TProperty_GroupList<TCinematicTriggerData>, TCinematicTriggerData, TProperty_GroupInterface, TCinematicTriggerData*>::IsEqualItem(void*, TProperty*, void*, void*, short);

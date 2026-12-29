@@ -13,7 +13,7 @@
 #include "StdAssert.h"
 #include "StdDynArray.hpp"
 enum { MANAGERFLAG_UNK2000 = 0x2000, MANAGERFLAG_UNK80000 = 0x80000 };
-
+#include "GCoreReal.h"
 
 
 
@@ -150,14 +150,14 @@ void IScreenShake::Prop_Serialize(TScriptDef* pDef) // FUNCTION: SHH 0x104ab710 
 	pDef->Prop_AddBool("Disable Shaking", m_bDisableShake, 0)->SetHelpText("Setting this to true will prevent the screen from shaking.  Use this in combination with Rumble to cause vibration with no screen shaking");
 }
 
-void IScreenShake::Trigger() // FUNCTION: SHH 0x104abb00 // STUB: SHH360 0x824ebb10
+void IScreenShake::Trigger() // FUNCTION: SHH 0x104abb00 // FUNCTION: SHH360 0x824ebb10
 {
-	m_noiseRndSeed = TGO::Rand(1.0f) * 100.0;
+	m_noiseRndSeed = TGO::Rand(1.0f) * GCORE_REAL(100.0);
 	m_bPlaying = true;
 	m_fTick = 0.0f;
 	m_fRateTick = 0.0f;
 	m_fPlayRateTick = 0.0f;
-	m_fRadiusSquared = MSqr(m_fRadius * 12.0);
+	m_fRadiusSquared = MSqr(m_fRadius * GCORE_REAL(12.0));
 	m_fPlayMagnitude = m_fMagnitude;
 	m_fPrevRoll = 0.0f;
 	m_fDeltaRoll = 0.0f;
@@ -171,7 +171,7 @@ void IScreenShake::Trigger() // FUNCTION: SHH 0x104abb00 // STUB: SHH360 0x824eb
 
 	if (m_bRumble && IStandard->base.pIF->pStaticParams)
 	{
-		TGCoreInterface::GetGCoreInterface()->PlayGlobalRumble("ScreenShake", m_fDuration, 0.0f, m_fFallOff, false, GetID(), m_fRadius * 12.0);
+		TGCoreInterface::GetGCoreInterface()->PlayGlobalRumble("ScreenShake", m_fDuration, 0.0f, m_fFallOff, false, GetID(), m_fRadius * GCORE_REAL(12.0));
 	}
 
 
@@ -324,7 +324,7 @@ bool IScreenShake::UpdateCamera(TMatrix4& matrix) // FUNCTION: SHH 0x104ac290 //
 
 
 
-void IScreenShake::UpdatePlayMagnitude() // FUNCTION: SHH 0x104ac400 // STUB: SHH360 0x824eb530
+void IScreenShake::UpdatePlayMagnitude() // FUNCTION: SHH 0x104ac400 // FUNCTION: SHH360 0x824eb530
 {
 	m_fPlayMagnitude = m_fMagnitude;
 
@@ -334,7 +334,7 @@ void IScreenShake::UpdatePlayMagnitude() // FUNCTION: SHH 0x104ac400 // STUB: SH
 	{
 		float fall_off_fraction = fFallOffTick / m_fFallOff;
 		ASSERT(0 <= fall_off_fraction && fall_off_fraction <= 1);
-		m_fPlayMagnitude *= (1.0 - fall_off_fraction);
+		m_fPlayMagnitude *= (GCORE_REAL(1.0) - fall_off_fraction);
 	}
 
 
@@ -349,7 +349,7 @@ void IScreenShake::UpdatePlayMagnitude() // FUNCTION: SHH 0x104ac400 // STUB: SH
 
 		if (fDistanceSquared < m_fRadiusSquared)
 		{
-			m_fPlayMagnitude *= (1.0 - (fDistanceSquared / m_fRadiusSquared));
+			m_fPlayMagnitude *= (GCORE_REAL(1.0) - (fDistanceSquared / m_fRadiusSquared));
 		}
 		else
 		{

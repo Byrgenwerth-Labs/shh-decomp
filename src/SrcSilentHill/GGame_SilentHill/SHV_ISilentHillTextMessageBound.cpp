@@ -34,7 +34,7 @@ const char* g_TextMessageLocations[] = { "Middle", "Bottom" };
 #include "../../Slayer/Engine/eGraphics/Scene/RndConvexHull.h"
 #include "SHV_SHELL_GameScript.h"
 #include "../../Slayer/Engine/eGraphics/Helpers/Rnd3DPrim.h"
-
+#include "GCoreReal.h"
 
 
 
@@ -675,7 +675,7 @@ void ISilentHillTextMessageBound::HandleStickInput() // FUNCTION: SHH 0x10d5c860
 
 }
 
-bool ISilentHillTextMessageBound::CheckOrientation() // FUNCTION: SHH 0x10d5c910 // STUB: SHH360 0x82a9ec10
+bool ISilentHillTextMessageBound::CheckOrientation() // FUNCTION: SHH 0x10d5c910 // FUNCTION: SHH360 0x82a9ec10
 {
 	IObject* pPlayer = TGO::GetPlayer();
 
@@ -688,7 +688,7 @@ bool ISilentHillTextMessageBound::CheckOrientation() // FUNCTION: SHH 0x10d5c910
 	float angle = MACos((playerFacing ^ boundFacing) / (playerFacing.Length() * boundFacing.Length())) * 57.29578f;
 
 	if (angle > 180.0)
-		angle = 360.0 - angle;
+		angle = GCORE_REAL(360.0) - angle;
 
 	if (angle > m_acceptableAngle)
 		return false;
@@ -1548,7 +1548,7 @@ void TTextMessageBound::HandleStickInput() // FUNCTION: SHH 0x10d5f4f0 // STUB: 
 		IncrementCurrentIndex();
 }
 
-bool TTextMessageBound::CheckOrientation(const TMatrix4& playerMatrix) // FUNCTION: SHH 0x10d5f5a0 // STUB: SHH360 0x82a9ee00
+bool TTextMessageBound::CheckOrientation(const TMatrix4& playerMatrix) // FUNCTION: SHH 0x10d5f5a0 // FUNCTION: SHH360 0x82a9ee00
 {
 	TVector playerFacing = playerMatrix.rz;
 	TVector boundFacing = m_bound.m_matrix.rz;
@@ -1559,7 +1559,7 @@ bool TTextMessageBound::CheckOrientation(const TMatrix4& playerMatrix) // FUNCTI
 	float angle = MACos((playerFacing ^ boundFacing) / (playerFacing.Length() * boundFacing.Length())) * 57.29578f;
 
 	if (angle > 180.0)
-		angle = 360.0 - angle;
+		angle = GCORE_REAL(360.0) - angle;
 
 	if (angle > m_acceptableAngle)
 		return false;
@@ -1870,9 +1870,9 @@ template void TPropertyTemplateBase<TProperty_GroupList<TTextMessageBoundData>, 
 template void TPropertyTemplateBase<TProperty_GroupList<TTextMessageBoundData>, TTextMessageBoundData, TProperty_GroupInterface, TTextMessageBoundData*>::Serialize(TArchive&, void*, void*, short);
 // FUNCTION: SHH 0x10d65b20 ?Constrain@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTTextMessageBoundData@@@@UTTextMessageBoundData@@UTProperty_GroupInterface@@PAU2@@@UAEXPAXF@Z // FUNCTION: SHH360 0x82aa1b70
 template void TPropertyTemplateBase<TProperty_GroupList<TTextMessageBoundData>, TTextMessageBoundData, TProperty_GroupInterface, TTextMessageBoundData*>::Constrain(void*, short);
-// FUNCTION: SHH 0x10d65bd0 ?GetList@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTTextMessageBoundData@@@@UTTextMessageBoundData@@UTProperty_GroupInterface@@PAU2@@@MBEAAU?$TArray@UTTextMessageBoundData@@@@QAX@Z // STUB: SHH360 0x82aa1c10
+// FUNCTION: SHH 0x10d65bd0 ?GetList@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTTextMessageBoundData@@@@UTTextMessageBoundData@@UTProperty_GroupInterface@@PAU2@@@MBEAAU?$TArray@UTTextMessageBoundData@@@@QAX@Z // FUNCTION: SHH360 0x82aa1c10
 template TArray<TTextMessageBoundData>& TPropertyTemplateBase<TProperty_GroupList<TTextMessageBoundData>, TTextMessageBoundData, TProperty_GroupInterface, TTextMessageBoundData*>::GetList(void* const)const ;
-// FUNCTION: SHH 0x10d65c30 ?GetData@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTTextMessageBoundData@@@@UTTextMessageBoundData@@UTProperty_GroupInterface@@PAU2@@@MBEAAUTTextMessageBoundData@@QAXF@Z // STUB: SHH360 0x82aa1c90
+// FUNCTION: SHH 0x10d65c30 ?GetData@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTTextMessageBoundData@@@@UTTextMessageBoundData@@UTProperty_GroupInterface@@PAU2@@@MBEAAUTTextMessageBoundData@@QAXF@Z // FUNCTION: SHH360 0x82aa1c90
 template TTextMessageBoundData& TPropertyTemplateBase<TProperty_GroupList<TTextMessageBoundData>, TTextMessageBoundData, TProperty_GroupInterface, TTextMessageBoundData*>::GetData(void* const, short)const ;
 // FUNCTION: SHH 0x10d65cf0 ?IsEqualItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTTextMessageBoundData@@@@UTTextMessageBoundData@@UTProperty_GroupInterface@@PAU2@@@MAE_NPAXPAUTProperty@@00F@Z // FUNCTION: SHH360 0x82aa1db8
 template bool TPropertyTemplateBase<TProperty_GroupList<TTextMessageBoundData>, TTextMessageBoundData, TProperty_GroupInterface, TTextMessageBoundData*>::IsEqualItem(void*, TProperty*, void*, void*, short);
@@ -1912,9 +1912,9 @@ template void TPropertyTemplateBase<TProperty_GroupList<TTextMessageBoundSector>
 template void TPropertyTemplateBase<TProperty_GroupList<TTextMessageBoundSector>, TTextMessageBoundSector, TProperty_GroupInterface, TTextMessageBoundSector*>::Serialize(TArchive&, void*, void*, short);
 // FUNCTION: SHH 0x10d665b0 ?Constrain@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTTextMessageBoundSector@@@@UTTextMessageBoundSector@@UTProperty_GroupInterface@@PAU2@@@UAEXPAXF@Z // FUNCTION: SHH360 0x82aa1fd8
 template void TPropertyTemplateBase<TProperty_GroupList<TTextMessageBoundSector>, TTextMessageBoundSector, TProperty_GroupInterface, TTextMessageBoundSector*>::Constrain(void*, short);
-// FUNCTION: SHH 0x10d66660 ?GetList@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTTextMessageBoundSector@@@@UTTextMessageBoundSector@@UTProperty_GroupInterface@@PAU2@@@MBEAAU?$TArray@UTTextMessageBoundSector@@@@QAX@Z // STUB: SHH360 0x82aa2078
+// FUNCTION: SHH 0x10d66660 ?GetList@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTTextMessageBoundSector@@@@UTTextMessageBoundSector@@UTProperty_GroupInterface@@PAU2@@@MBEAAU?$TArray@UTTextMessageBoundSector@@@@QAX@Z // FUNCTION: SHH360 0x82aa2078
 template TArray<TTextMessageBoundSector>& TPropertyTemplateBase<TProperty_GroupList<TTextMessageBoundSector>, TTextMessageBoundSector, TProperty_GroupInterface, TTextMessageBoundSector*>::GetList(void* const)const ;
-// FUNCTION: SHH 0x10d666c0 ?GetData@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTTextMessageBoundSector@@@@UTTextMessageBoundSector@@UTProperty_GroupInterface@@PAU2@@@MBEAAUTTextMessageBoundSector@@QAXF@Z // STUB: SHH360 0x82aa20f8
+// FUNCTION: SHH 0x10d666c0 ?GetData@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTTextMessageBoundSector@@@@UTTextMessageBoundSector@@UTProperty_GroupInterface@@PAU2@@@MBEAAUTTextMessageBoundSector@@QAXF@Z // FUNCTION: SHH360 0x82aa20f8
 template TTextMessageBoundSector& TPropertyTemplateBase<TProperty_GroupList<TTextMessageBoundSector>, TTextMessageBoundSector, TProperty_GroupInterface, TTextMessageBoundSector*>::GetData(void* const, short)const ;
 // FUNCTION: SHH 0x10d66780 ?IsEqualItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTTextMessageBoundSector@@@@UTTextMessageBoundSector@@UTProperty_GroupInterface@@PAU2@@@MAE_NPAXPAUTProperty@@00F@Z // FUNCTION: SHH360 0x82aa2220
 template bool TPropertyTemplateBase<TProperty_GroupList<TTextMessageBoundSector>, TTextMessageBoundSector, TProperty_GroupInterface, TTextMessageBoundSector*>::IsEqualItem(void*, TProperty*, void*, void*, short);
@@ -1954,9 +1954,9 @@ template void TPropertyTemplateBase<TProperty_GroupList<TTextMessageBound>, TTex
 template void TPropertyTemplateBase<TProperty_GroupList<TTextMessageBound>, TTextMessageBound, TProperty_GroupInterface, TTextMessageBound*>::Serialize(TArchive&, void*, void*, short);
 // FUNCTION: SHH 0x10d67210 ?Constrain@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTTextMessageBound@@@@UTTextMessageBound@@UTProperty_GroupInterface@@PAU2@@@UAEXPAXF@Z // FUNCTION: SHH360 0x82aa23d8
 template void TPropertyTemplateBase<TProperty_GroupList<TTextMessageBound>, TTextMessageBound, TProperty_GroupInterface, TTextMessageBound*>::Constrain(void*, short);
-// FUNCTION: SHH 0x10d672c0 ?GetList@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTTextMessageBound@@@@UTTextMessageBound@@UTProperty_GroupInterface@@PAU2@@@MBEAAU?$TArray@UTTextMessageBound@@@@QAX@Z // STUB: SHH360 0x82aa2478
+// FUNCTION: SHH 0x10d672c0 ?GetList@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTTextMessageBound@@@@UTTextMessageBound@@UTProperty_GroupInterface@@PAU2@@@MBEAAU?$TArray@UTTextMessageBound@@@@QAX@Z // FUNCTION: SHH360 0x82aa2478
 template TArray<TTextMessageBound>& TPropertyTemplateBase<TProperty_GroupList<TTextMessageBound>, TTextMessageBound, TProperty_GroupInterface, TTextMessageBound*>::GetList(void* const)const ;
-// FUNCTION: SHH 0x10d67320 ?GetData@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTTextMessageBound@@@@UTTextMessageBound@@UTProperty_GroupInterface@@PAU2@@@MBEAAUTTextMessageBound@@QAXF@Z // STUB: SHH360 0x82aa24f8
+// FUNCTION: SHH 0x10d67320 ?GetData@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTTextMessageBound@@@@UTTextMessageBound@@UTProperty_GroupInterface@@PAU2@@@MBEAAUTTextMessageBound@@QAXF@Z // FUNCTION: SHH360 0x82aa24f8
 template TTextMessageBound& TPropertyTemplateBase<TProperty_GroupList<TTextMessageBound>, TTextMessageBound, TProperty_GroupInterface, TTextMessageBound*>::GetData(void* const, short)const ;
 // FUNCTION: SHH 0x10d673e0 ?IsEqualItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTTextMessageBound@@@@UTTextMessageBound@@UTProperty_GroupInterface@@PAU2@@@MAE_NPAXPAUTProperty@@00F@Z // FUNCTION: SHH360 0x82aa2620
 template bool TPropertyTemplateBase<TProperty_GroupList<TTextMessageBound>, TTextMessageBound, TProperty_GroupInterface, TTextMessageBound*>::IsEqualItem(void*, TProperty*, void*, void*, short);
@@ -1996,9 +1996,9 @@ template void TPropertyTemplateBase<TProperty_GroupList<TTextMessageBoundHull>, 
 template void TPropertyTemplateBase<TProperty_GroupList<TTextMessageBoundHull>, TTextMessageBoundHull, TProperty_GroupInterface, TTextMessageBoundHull*>::Serialize(TArchive&, void*, void*, short);
 // FUNCTION: SHH 0x10d67ca0 ?Constrain@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTTextMessageBoundHull@@@@UTTextMessageBoundHull@@UTProperty_GroupInterface@@PAU2@@@UAEXPAXF@Z // FUNCTION: SHH360 0x82aa27d8
 template void TPropertyTemplateBase<TProperty_GroupList<TTextMessageBoundHull>, TTextMessageBoundHull, TProperty_GroupInterface, TTextMessageBoundHull*>::Constrain(void*, short);
-// FUNCTION: SHH 0x10d67d50 ?GetList@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTTextMessageBoundHull@@@@UTTextMessageBoundHull@@UTProperty_GroupInterface@@PAU2@@@MBEAAU?$TArray@UTTextMessageBoundHull@@@@QAX@Z // STUB: SHH360 0x82aa2878
+// FUNCTION: SHH 0x10d67d50 ?GetList@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTTextMessageBoundHull@@@@UTTextMessageBoundHull@@UTProperty_GroupInterface@@PAU2@@@MBEAAU?$TArray@UTTextMessageBoundHull@@@@QAX@Z // FUNCTION: SHH360 0x82aa2878
 template TArray<TTextMessageBoundHull>& TPropertyTemplateBase<TProperty_GroupList<TTextMessageBoundHull>, TTextMessageBoundHull, TProperty_GroupInterface, TTextMessageBoundHull*>::GetList(void* const)const ;
-// FUNCTION: SHH 0x10d67db0 ?GetData@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTTextMessageBoundHull@@@@UTTextMessageBoundHull@@UTProperty_GroupInterface@@PAU2@@@MBEAAUTTextMessageBoundHull@@QAXF@Z // STUB: SHH360 0x82aa28f8
+// FUNCTION: SHH 0x10d67db0 ?GetData@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTTextMessageBoundHull@@@@UTTextMessageBoundHull@@UTProperty_GroupInterface@@PAU2@@@MBEAAUTTextMessageBoundHull@@QAXF@Z // FUNCTION: SHH360 0x82aa28f8
 template TTextMessageBoundHull& TPropertyTemplateBase<TProperty_GroupList<TTextMessageBoundHull>, TTextMessageBoundHull, TProperty_GroupInterface, TTextMessageBoundHull*>::GetData(void* const, short)const ;
 // FUNCTION: SHH 0x10d67e70 ?IsEqualItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTTextMessageBoundHull@@@@UTTextMessageBoundHull@@UTProperty_GroupInterface@@PAU2@@@MAE_NPAXPAUTProperty@@00F@Z // FUNCTION: SHH360 0x82aa2a20
 template bool TPropertyTemplateBase<TProperty_GroupList<TTextMessageBoundHull>, TTextMessageBoundHull, TProperty_GroupInterface, TTextMessageBoundHull*>::IsEqualItem(void*, TProperty*, void*, void*, short);

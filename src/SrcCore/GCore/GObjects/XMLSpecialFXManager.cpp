@@ -81,7 +81,7 @@ void TXMLSpecialFXManager::BeginSerialization() // FUNCTION: SHH 0x10818300 // F
 
 
 
-bool TXMLSpecialFXManager::MergeEffectSubGroups(const char* pGroupName, TXMLEffectsGroupManager& targetGroup, const TXMLEffectsGroupManager& sourceGroup) // FUNCTION: SHH 0x10818330 // STUB: SHH360 0x82757160
+bool TXMLSpecialFXManager::MergeEffectSubGroups(const char* pGroupName, TXMLEffectsGroupManager& targetGroup, const TXMLEffectsGroupManager& sourceGroup) // FUNCTION: SHH 0x10818330 // FUNCTION: SHH360 0x82757160
 {
 
 	int idx = GetEffectsGroup(pGroupName, sourceGroup);

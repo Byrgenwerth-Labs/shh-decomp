@@ -15,7 +15,7 @@
 #include "../../Slayer/StdGlobal/StdGlobalParams.h"
 #include "../../Slayer/Engine/eGraphics/system/rndDeviceManager.h"
 #include "../../Slayer/Engine/eGraphics/Helpers/Rnd2DPrim.h"
-
+#include "GCoreReal.h"
 
 
 
@@ -251,14 +251,14 @@ void TManager_SilentHill::Frame_Enter(float& elapsed) // FUNCTION: SHH 0x10dd967
 
 
 
-void TManager_SilentHill::Frame_PreRender() // FUNCTION: SHH 0x10dd9690 // STUB: SHH360 0x82aeffb8
+void TManager_SilentHill::Frame_PreRender() // FUNCTION: SHH 0x10dd9690 // FUNCTION: SHH360 0x82aeffb8
 {
 	if (IStandard->base.pIF->pStaticParams->useLetterbox)
 	{
 		float screenW, screenH;
 		TRndDeviceManager::GetDisplayResolution(screenW, screenH, 0);
-		int aspectH = (int)(screenW * 0.5625);
-		int barH = (int)((screenH - (float)aspectH) / 2.0);
+		int aspectH = (int)(screenW * GCORE_REAL(0.5625));
+		int barH = (int)((screenH - (float)aspectH) / GCORE_REAL(2.0));
 		if (barH > 2)
 		{
 			TRectangle rect1(0.0f, 0.0f, screenW, 1.0f);

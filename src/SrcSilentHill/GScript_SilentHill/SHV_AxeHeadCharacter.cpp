@@ -1,4 +1,5 @@
 #include "SHV_AxeHeadCharacter.h"
+#include "GCoreReal.h"
 #include "SHV_BaseState_Interaction.h"
 #include "SHV_AxeHeadState_Idle.h"
 #include "SHV_AxeHeadState_Nav.h"
@@ -28,7 +29,6 @@ static scripting::TScriptCharacterDefImpl<char_script_AxeHead> tmp_cs_AxeHead_("
 	RegisterBoneGroup(13, "face_mouth");
 	RegisterBoneGroup(14, "face_head");
 	FacialAnimation_Setup("", "", "", "", "");
-
 
 
 
@@ -90,7 +90,7 @@ void char_script_AxeHead::PreCache() // FUNCTION: SHH 0x10990150 // FUNCTION: SH
 	c.SoundPreCache("axehead_breath_long1");
 	c.FX_PreCache(TIDStringLiteral("IDS_FX_AXEHEADSMASH"));
 }
-void char_script_AxeHead::InitScript() // FUNCTION: SHH 0x109901f0 // STUB: SHH360 0x82cfec28
+void char_script_AxeHead::InitScript() // FUNCTION: SHH 0x109901f0 // FUNCTION: SHH360 0x82cfec28
 {
 	parent::InitScript(); SCRIPT_CHARACTER_CONTEXT(char_script_AxeHead);
 	c.SoundCache("axehead", -1);
@@ -121,7 +121,7 @@ void char_script_AxeHead::InitScript() // FUNCTION: SHH 0x109901f0 // STUB: SHH3
 	c.SetFrontHitAngle(60.0f);
 
 
-	c.baseGrowingBoundSet = c.GrowingBound_Create(c.CharacterBound_GetRadius() * 3.0, 0.0f, 6, 0.0f);
+	c.baseGrowingBoundSet = c.GrowingBound_Create(c.CharacterBound_GetRadius() * GCORE_REAL(3.0), 0.0f, 6, 0.0f);
 
 
 

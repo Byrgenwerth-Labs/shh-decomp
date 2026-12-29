@@ -801,7 +801,7 @@ void IObject::SerializeHierarchy(TArchive& aArchive) // FUNCTION: SHH 0x1033c500
 	}
 }
 
-void IObject::SerializeClass(TArchive& aArchive) // FUNCTION: SHH 0x1033c610 // STUB: SHH360 0x82409c68
+void IObject::SerializeClass(TArchive& aArchive) // FUNCTION: SHH 0x1033c610 // FUNCTION: SHH360 0x82409c68
 {
 	IInstance::SerializeClass(aArchive);
 	if (aArchive.version < 0x42002)
@@ -3295,9 +3295,9 @@ template void TPropertyTemplateBase<TProperty_GroupList<TLightEffectInfo>, TLigh
 template void TPropertyTemplateBase<TProperty_GroupList<TLightEffectInfo>, TLightEffectInfo, TProperty_GroupInterface, TLightEffectInfo*>::Serialize(TArchive&, void*, void*, short);
 // FUNCTION: SHH 0x1034a940 ?Constrain@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTLightEffectInfo@@@@UTLightEffectInfo@@UTProperty_GroupInterface@@PAU2@@@UAEXPAXF@Z // FUNCTION: SHH360 0x824067f0
 template void TPropertyTemplateBase<TProperty_GroupList<TLightEffectInfo>, TLightEffectInfo, TProperty_GroupInterface, TLightEffectInfo*>::Constrain(void*, short);
-// FUNCTION: SHH 0x1034a9f0 ?GetList@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTLightEffectInfo@@@@UTLightEffectInfo@@UTProperty_GroupInterface@@PAU2@@@MBEAAU?$TArray@UTLightEffectInfo@@@@QAX@Z // STUB: SHH360 0x82406890
+// FUNCTION: SHH 0x1034a9f0 ?GetList@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTLightEffectInfo@@@@UTLightEffectInfo@@UTProperty_GroupInterface@@PAU2@@@MBEAAU?$TArray@UTLightEffectInfo@@@@QAX@Z // FUNCTION: SHH360 0x82406890
 template TArray<TLightEffectInfo>& TPropertyTemplateBase<TProperty_GroupList<TLightEffectInfo>, TLightEffectInfo, TProperty_GroupInterface, TLightEffectInfo*>::GetList(void* const)const ;
-// FUNCTION: SHH 0x1034aa50 ?GetData@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTLightEffectInfo@@@@UTLightEffectInfo@@UTProperty_GroupInterface@@PAU2@@@MBEAAUTLightEffectInfo@@QAXF@Z // STUB: SHH360 0x82406910
+// FUNCTION: SHH 0x1034aa50 ?GetData@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTLightEffectInfo@@@@UTLightEffectInfo@@UTProperty_GroupInterface@@PAU2@@@MBEAAUTLightEffectInfo@@QAXF@Z // FUNCTION: SHH360 0x82406910
 template TLightEffectInfo& TPropertyTemplateBase<TProperty_GroupList<TLightEffectInfo>, TLightEffectInfo, TProperty_GroupInterface, TLightEffectInfo*>::GetData(void* const, short)const ;
 // FUNCTION: SHH 0x1034ab10 ?IsEqualItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTLightEffectInfo@@@@UTLightEffectInfo@@UTProperty_GroupInterface@@PAU2@@@MAE_NPAXPAUTProperty@@00F@Z // FUNCTION: SHH360 0x82406a38
 template bool TPropertyTemplateBase<TProperty_GroupList<TLightEffectInfo>, TLightEffectInfo, TProperty_GroupInterface, TLightEffectInfo*>::IsEqualItem(void*, TProperty*, void*, void*, short);
@@ -3351,8 +3351,8 @@ template THash<IInstance*>::iterator THash<IInstance*>::FindItem(unsigned int)co
 // FUNCTION: SHH 0x10348bb0 ?GetPropTypeName@?$TProperty_DataPtr@UTCinematics@@@@UBEPBDXZ // FUNCTION: SHH360 0x82401770
 // FUNCTION: SHH 0x10348bd0 ?SetString@?$TProperty_DataPtr@UTCinematics@@@@UAEXABUTString@@QAXF@Z // FUNCTION: SHH360 0x82401780
 // FUNCTION: SHH 0x10348cd0 ?GetString@?$TProperty_DataPtr@UTCinematics@@@@UBE?AUTString@@QAXF@Z // FUNCTION: SHH360 0x82401820
-// FUNCTION: SHH 0x10348d10 ?GetListLength@?$TProperty_DataPtr@UTCinematics@@@@UBEHQAX@Z // STUB: SHH360 0x82401858
-// FUNCTION: SHH 0x10348e20 ?GetValue@?$TProperty_DataPtr@UTCinematics@@@@MBEAAPAUTCinematics@@QAXF@Z // STUB: SHH360 0x824018e8
+// FUNCTION: SHH 0x10348d10 ?GetListLength@?$TProperty_DataPtr@UTCinematics@@@@UBEHQAX@Z // FUNCTION: SHH360 0x82401858
+// FUNCTION: SHH 0x10348e20 ?GetValue@?$TProperty_DataPtr@UTCinematics@@@@MBEAAPAUTCinematics@@QAXF@Z // FUNCTION: SHH360 0x824018e8
 // FUNCTION: SHH 0x10348f40 ?Serialize@?$TProperty_DataPtr@UTCinematics@@@@MAEXAAUTArchive@@PAX1F@Z // FUNCTION: SHH360 0x82401990
 // FUNCTION: SHH 0x10348fa0 ?Constrain@?$TProperty_DataPtr@UTCinematics@@@@MAEXPAXF@Z // FUNCTION: SHH360 0x82401a00
 // FUNCTION: SHH 0x10348fb0 ?UpdateRefLinks@?$TProperty_DataPtr@UTCinematics@@@@MAEXQAXAAU?$THash@PAE@@H@Z // FUNCTION: SHH360 0x82401a08

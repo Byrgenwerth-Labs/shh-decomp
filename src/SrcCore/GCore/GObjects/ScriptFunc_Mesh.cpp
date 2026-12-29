@@ -14,7 +14,7 @@ struct IDynamicMesh;
 static const int SCRIPT_INTERP_ALPHA = 0;
 static const int SCRIPT_INTERP_DIFFUSE = 1;
 #include "IDynamicMesh.h"
-
+#include "GCoreReal.h"
 
 
 
@@ -293,10 +293,10 @@ bool scripting::TScriptCharacter::IMS_AttemptNav(int idIMS, bool& bAutoStarting,
 	return pIMS->ReadyToUse(m_owner, bAutoStarting, bAlign, HorizontalDistToIMS, AngleToIMS, Controls, bHasReq, bHasFailSequence, FullSpeedDist, FullSpeedAngle);
 }
 
-void scripting::TScriptCharacter::IMS_ClearPath() // FUNCTION: SHH 0x105c5b30 // STUB: SHH360 0x825a9768
+void scripting::TScriptCharacter::IMS_ClearPath() // FUNCTION: SHH 0x105c5b30 // FUNCTION: SHH360 0x825a9768
 {
 	TArray<IDynamicMesh*> dDynamicMesh;
-	TProximity prox(m_owner->Mtx_GetPosition(), m_owner->GetPrimaryBoundRadius() + 10.0, m_owner->GetPrimaryBoundHeight());
+	TProximity prox(m_owner->Mtx_GetPosition(), m_owner->GetPrimaryBoundRadius() + GCORE_REAL(10.0), m_owner->GetPrimaryBoundHeight());
 	TGO::List_GetNearObject(reinterpret_cast<TArray<IObject*>&>(dDynamicMesh), prox, IDynamicMesh::GetClassScriptDef(), false, (unsigned int)-1, false);
 	for (unsigned int i = 0; i < dDynamicMesh.Length(); i++)
 	{

@@ -42,7 +42,7 @@ template scripting::TScriptCharacter* scripting::TScriptCharacterDefImpl<char_sc
 #include "../../SrcCore/GCore/MouseCursor.h"
 #include "../../Slayer/StdGlobal/StdGlobalParams.h"
 #include "../../Slayer/StdGlobal/EGInterface.h"
-
+#include "GCoreReal.h"
 static scripting::TScriptCharacterDefImpl<char_script_BaseCharacter> tmp_cs_BaseCharacter_("BaseCharacter");
 bool char_script_BaseCharacter::m_unDeadStripped;
 bool char_script_BaseCharacter::bKnife_Heavy = true; bool char_script_BaseCharacter::bKnife_Combo = true;
@@ -763,7 +763,7 @@ void char_script_BaseCharacter::HandleAction(EAIActionType action, EAIScriptEven
 	default: parent::HandleAction(action, event, timeInAction, elapsedFrame, Brain, interrupted); break;
 	}
 }
-bool char_script_BaseCharacter::Script_ExecuteScript(const TIDString& ScriptName, void* __pOptionalData) // FUNCTION: SHH 0x10ac2a90 // STUB: SHH360 0x82dd95d8
+bool char_script_BaseCharacter::Script_ExecuteScript(const TIDString& ScriptName, void* __pOptionalData) // FUNCTION: SHH 0x10ac2a90 // STUB: SHH360 0x82dd95d8 // Wall-hit debug vector addition differs in operand order.
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_BaseCharacter);
 	if (ScriptName == TIDStringLiteral("CallReturnFromCommittedState"))
@@ -834,7 +834,7 @@ bool char_script_BaseCharacter::Script_ExecuteScript(const TIDString& ScriptName
 		c.rStoredPreStunAnimSpeed = c.Anim_GetSpeed(0);
 		if (c.rStoredPreStunAnimSpeed > 0.0)
 		{
-			c.Anim_SetSpeed((float)(c.rStoredPreStunAnimSpeed * 0.5), 0);
+			c.Anim_SetSpeed((float)(c.rStoredPreStunAnimSpeed * GCORE_REAL(0.5)), 0);
 			c.tHitStunTimer = 15;
 		}
 		return true;
@@ -854,25 +854,25 @@ bool char_script_BaseCharacter::Script_ExecuteScript(const TIDString& ScriptName
 	}
 	else if (ScriptName == TIDStringLiteral("Deal10DmgAfterIMS"))
 	{
-		c.rDeferredDmgValue = (float)(c.rDeferredDmgValue + 10.0);
+		c.rDeferredDmgValue = (float)(c.rDeferredDmgValue + GCORE_REAL(10.0));
 		c.Script_ExecuteScript(TIDStringLiteral("HitDuringIMS"), NULL);
 		return true;
 	}
 	else if (ScriptName == TIDStringLiteral("Deal25DmgAfterIMS"))
 	{
-		c.rDeferredDmgValue = (float)(c.rDeferredDmgValue + 25.0);
+		c.rDeferredDmgValue = (float)(c.rDeferredDmgValue + GCORE_REAL(25.0));
 		c.Script_ExecuteScript(TIDStringLiteral("HitDuringIMS"), NULL);
 		return true;
 	}
 	else if (ScriptName == TIDStringLiteral("Deal45DmgAfterIMS"))
 	{
-		c.rDeferredDmgValue = (float)(c.rDeferredDmgValue + 45.0);
+		c.rDeferredDmgValue = (float)(c.rDeferredDmgValue + GCORE_REAL(45.0));
 		c.Script_ExecuteScript(TIDStringLiteral("HitDuringIMS"), NULL);
 		return true;
 	}
 	else if (ScriptName == TIDStringLiteral("Deal50DmgAfterIMS"))
 	{
-		c.rDeferredDmgValue = (float)(c.rDeferredDmgValue + 50.0);
+		c.rDeferredDmgValue = (float)(c.rDeferredDmgValue + GCORE_REAL(50.0));
 		c.Script_ExecuteScript(TIDStringLiteral("HitDuringIMS"), NULL);
 		return true;
 	}
@@ -885,7 +885,7 @@ bool char_script_BaseCharacter::Script_ExecuteScript(const TIDString& ScriptName
 	else if (ScriptName == TIDStringLiteral("ApplySmogReaction"))
 	{
 		if (c.rEnemyGrapplePower < 8.0)
-			c.rEnemyGrapplePower = (float)(c.rEnemyGrapplePower + 1.0);
+			c.rEnemyGrapplePower = (float)(c.rEnemyGrapplePower + GCORE_REAL(1.0));
 		return true;
 	}
 	else if (ScriptName == TIDStringLiteral("CurtisProjectileDeath"))
@@ -920,11 +920,11 @@ bool char_script_BaseCharacter::Script_ExecuteScript(const TIDString& ScriptName
 		TWallRecoilMessage* gamemessage = (TWallRecoilMessage*)__pOptionalData;
 		TVector vSurfaceNormal = gamemessage->m_Normal;
 		if (vSurfaceNormal.y < 0.0)
-			vSurfaceNormal.y = (float)(vSurfaceNormal.y * -1.0);
+			vSurfaceNormal.y = (float)(vSurfaceNormal.y * -GCORE_REAL(1.0));
 		if (vSurfaceNormal.x < 0.0)
-			vSurfaceNormal.x = (float)(vSurfaceNormal.x * -1.0);
+			vSurfaceNormal.x = (float)(vSurfaceNormal.x * -GCORE_REAL(1.0));
 		if (vSurfaceNormal.z < 0.0)
-			vSurfaceNormal.z = (float)(vSurfaceNormal.z * -1.0);
+			vSurfaceNormal.z = (float)(vSurfaceNormal.z * -GCORE_REAL(1.0));
 		if (bWallHitDisplayed)
 		{
 			TVector vFrom = gamemessage->m_ContactPoint;
@@ -946,7 +946,7 @@ bool char_script_BaseCharacter::Script_ExecuteScript(const TIDString& ScriptName
 			int iRow = iSector / 2;
 			if (iRow <= 8)
 			{
-				gamemessage->m_vCenter.Set((float)((float)iCol * 36.0 - 18.0), 0.0f, (float)((float)iRow * -36.0 - 18.0));
+				gamemessage->m_vCenter.Set((float)((float)iCol * GCORE_REAL(36.0) - GCORE_REAL(18.0)), 0.0f, (float)((float)iRow * -GCORE_REAL(36.0) - GCORE_REAL(18.0)));
 				gamemessage->m_fWidth = 36.0f;
 				gamemessage->m_fLength = 36.0f;
 				gamemessage->m_flags = 5;
@@ -958,9 +958,9 @@ bool char_script_BaseCharacter::Script_ExecuteScript(const TIDString& ScriptName
 			TVector vForward(0.0f, 0.0f, 64.0f);
 			if (gamemessage->m_nPositionID <= 8)
 			{
-				float fAngle = (float)((float)Ceil((float)(gamemessage->m_nPositionID * 0.5)) * 3.1415927f * 0.2f);
+				float fAngle = (float)((float)Ceil((float)(gamemessage->m_nPositionID * GCORE_REAL(0.5))) * 3.1415927f * 0.2f);
 				if (gamemessage->m_nPositionID % 2 == 0)
-					fAngle = (float)(fAngle * -1.0);
+					fAngle = (float)(fAngle * -GCORE_REAL(1.0));
 				vForward.RotateAroundVector(TVector::UNITY, fAngle);
 				gamemessage->m_vCenter = vForward;
 				gamemessage->m_fWidth = 48.0f;
@@ -2400,12 +2400,12 @@ void char_script_BaseCharacter::Nav_DetectObstructions() // FUNCTION: SHH 0x10ac
 
 
 
+// Reconstructed macro. A nudge covers at least one tick.
+#define BUMP_NUDGE_DISTANCE(elapsed) \
+	(TTickTime::m_tps * (elapsed) > 1.0f ? GCORE_REAL(2.0) * (TTickTime::m_tps * (elapsed)) : GCORE_REAL(2.0))
 
 
-
-
-
-void char_script_BaseCharacter::React_DetectObstructions() // FUNCTION: SHH 0x10acbc90 // STUB: SHH360 0x82ddb980
+void char_script_BaseCharacter::React_DetectObstructions() // FUNCTION: SHH 0x10acbc90 // FUNCTION: SHH360 0x82ddb980
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_BaseCharacter);
 	int iPowerLevel = 0;
@@ -2455,29 +2455,29 @@ void char_script_BaseCharacter::React_DetectObstructions() // FUNCTION: SHH 0x10
 	{
 		rTestDist = c.DistToWall(0.0f, c.rBump_TestHeight, rWallAllowance, bBumpDisplayed, 0);
 		if (rTestDist < rWallAllowance_2)
-			vNudgeDir.z += -(TTickTime::m_tps * c.GetElapsed() > 1.0f ? 2.0 * (TTickTime::m_tps * c.GetElapsed()) : 2.0);
+			vNudgeDir.z += -BUMP_NUDGE_DISTANCE(c.GetElapsed());
 	}
 	if (c.rBump_TestDirection == 180.0 || c.rBump_TestDirection > 1000.0)
 	{
 		rTestDist = c.DistToWall(180.0f, c.rBump_TestHeight, rWallAllowance, bBumpDisplayed, 0);
 		if (rTestDist < rWallAllowance_2)
-			vNudgeDir.z += (TTickTime::m_tps * c.GetElapsed() > 1.0f ? 2.0 * (TTickTime::m_tps * c.GetElapsed()) : 2.0);
+			vNudgeDir.z += BUMP_NUDGE_DISTANCE(c.GetElapsed());
 	}
 	if (c.rBump_TestDirection == -90.0 || c.rBump_TestDirection > 1000.0)
 	{
 		rTestDist = c.DistToWall(-90.0f, c.rBump_TestHeight, rWallAllowance, bBumpDisplayed, 0);
 		if (rTestDist < rWallAllowance_2)
-			vNudgeDir.x += (TTickTime::m_tps * c.GetElapsed() > 1.0f ? 2.0 * (TTickTime::m_tps * c.GetElapsed()) : 2.0);
+			vNudgeDir.x += BUMP_NUDGE_DISTANCE(c.GetElapsed());
 	}
 	if (c.rBump_TestDirection == 90.0 || c.rBump_TestDirection > 1000.0)
 	{
 		rTestDist = c.DistToWall(90.0f, c.rBump_TestHeight, rWallAllowance, bBumpDisplayed, 0);
 		if (rTestDist < rWallAllowance_2)
-			vNudgeDir.x += -(TTickTime::m_tps * c.GetElapsed() > 1.0f ? 2.0 * (TTickTime::m_tps * c.GetElapsed()) : 2.0);
+			vNudgeDir.x += -BUMP_NUDGE_DISTANCE(c.GetElapsed());
 	}
 	if (vNudgeDir.x != 0.0 || vNudgeDir.z != 0.0)
 	{
-		c.Nav_PushCharacters((TTickTime::m_tps * c.GetElapsed() > 1.0f ? 2.0 * (TTickTime::m_tps * c.GetElapsed()) : 2.0) + (TTickTime::m_tps * c.GetElapsed() > 1.0f ? 2.0 * (TTickTime::m_tps * c.GetElapsed()) : 2.0) * 0.5, 65.0f);
+		c.Nav_PushCharacters(BUMP_NUDGE_DISTANCE(c.GetElapsed()) + BUMP_NUDGE_DISTANCE(c.GetElapsed()) * GCORE_REAL(0.5), 65.0f);
 		c.Anim_Translate(false, false, false);
 		if (c.bNudgedLastFrame)
 		{
@@ -2486,7 +2486,7 @@ void char_script_BaseCharacter::React_DetectObstructions() // FUNCTION: SHH 0x10
 				|| (vNudgeDir.x != 0.0 && c.vLastNudgeDir.z != 0.0 && MathIsEqual(vNudgeDir.x * c.rBump_HarmonicDampener, -c.vLastNudgeDir.z, 1.5f))
 				|| (vNudgeDir.z != 0.0 && c.vLastNudgeDir.x != 0.0 && MathIsEqual(vNudgeDir.z * c.rBump_HarmonicDampener, -c.vLastNudgeDir.x, 1.5f)))
 			{
-				c.rBump_HarmonicDampener *= 0.5;
+				c.rBump_HarmonicDampener *= GCORE_REAL(0.5);
 			}
 		}
 		vNudgeDir *= c.rBump_HarmonicDampener;
@@ -2500,13 +2500,13 @@ void char_script_BaseCharacter::React_DetectObstructions() // FUNCTION: SHH 0x10
 	}
 	if (c.rBump_TestHeight == 40.0)
 		c.rBump_TestHeight = 15.0f;
-	else if (c.rBump_TestHeight == 15.0)
+	else if (c.rBump_TestHeight == GCORE_REAL(15.0))
 		c.rBump_TestHeight = 65.0f;
 	else
 		c.rBump_TestHeight = 40.0f;
 }
 
-
+#undef BUMP_NUDGE_DISTANCE
 
 
 

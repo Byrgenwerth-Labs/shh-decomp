@@ -3679,7 +3679,7 @@ void ANDORStrings(TArray<TString>& dBinds, TArray<TString>& dAllows) // FUNCTION
 
 
 
-void AddBinds(TInteractiveMeshScriptBindsXML& BindXML, TIDString& idsSequence, TArray<TString>& dBinds) // FUNCTION: SHH 0x10396080 // STUB: SHH360 0x8243ef80
+void AddBinds(TInteractiveMeshScriptBindsXML& BindXML, TIDString& idsSequence, TArray<TString>& dBinds) // FUNCTION: SHH 0x10396080 // FUNCTION: SHH360 0x8243ef80
 {
 	TInteractiveMeshScriptBind* pBind = BindXML.FindScriptBind(idsSequence);
 
@@ -6739,7 +6739,7 @@ bool IInteractiveMesh::ReadyToUse(ICharacter* pChar, bool& bAutoStarting, bool& 
 
 #include "CharacterInventory.h"
 
-bool IInteractiveMesh::IsRequirementsSatisfied() // FUNCTION: SHH 0x103a9760 // STUB: SHH360 0x824556e0
+bool IInteractiveMesh::IsRequirementsSatisfied() // FUNCTION: SHH 0x103a9760 // FUNCTION: SHH360 0x824556e0
 {
 	m_bShouldAttempt = true;
 	m_bHasRequiredItems = true;
@@ -12268,9 +12268,9 @@ template void TPropertyTemplateBase<TProperty_GroupList<TInteractiveRequiredItem
 template void TPropertyTemplateBase<TProperty_GroupList<TInteractiveRequiredItem>, TInteractiveRequiredItem, TProperty_GroupInterface, TInteractiveRequiredItem*>::Serialize(TArchive&, void*, void*, short);
 // FUNCTION: SHH 0x103f6740 ?Constrain@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTInteractiveRequiredItem@@@@UTInteractiveRequiredItem@@UTProperty_GroupInterface@@PAU2@@@UAEXPAXF@Z // FUNCTION: SHH360 0x82437f38
 template void TPropertyTemplateBase<TProperty_GroupList<TInteractiveRequiredItem>, TInteractiveRequiredItem, TProperty_GroupInterface, TInteractiveRequiredItem*>::Constrain(void*, short);
-// FUNCTION: SHH 0x103f67f0 ?GetList@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTInteractiveRequiredItem@@@@UTInteractiveRequiredItem@@UTProperty_GroupInterface@@PAU2@@@MBEAAU?$TArray@UTInteractiveRequiredItem@@@@QAX@Z // STUB: SHH360 0x82437fd8
+// FUNCTION: SHH 0x103f67f0 ?GetList@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTInteractiveRequiredItem@@@@UTInteractiveRequiredItem@@UTProperty_GroupInterface@@PAU2@@@MBEAAU?$TArray@UTInteractiveRequiredItem@@@@QAX@Z // FUNCTION: SHH360 0x82437fd8
 template TArray<TInteractiveRequiredItem>& TPropertyTemplateBase<TProperty_GroupList<TInteractiveRequiredItem>, TInteractiveRequiredItem, TProperty_GroupInterface, TInteractiveRequiredItem*>::GetList(void* const)const ;
-// FUNCTION: SHH 0x103f6850 ?GetData@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTInteractiveRequiredItem@@@@UTInteractiveRequiredItem@@UTProperty_GroupInterface@@PAU2@@@MBEAAUTInteractiveRequiredItem@@QAXF@Z // STUB: SHH360 0x82438058
+// FUNCTION: SHH 0x103f6850 ?GetData@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTInteractiveRequiredItem@@@@UTInteractiveRequiredItem@@UTProperty_GroupInterface@@PAU2@@@MBEAAUTInteractiveRequiredItem@@QAXF@Z // FUNCTION: SHH360 0x82438058
 template TInteractiveRequiredItem& TPropertyTemplateBase<TProperty_GroupList<TInteractiveRequiredItem>, TInteractiveRequiredItem, TProperty_GroupInterface, TInteractiveRequiredItem*>::GetData(void* const, short)const ;
 // FUNCTION: SHH 0x103f6910 ?IsEqualItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTInteractiveRequiredItem@@@@UTInteractiveRequiredItem@@UTProperty_GroupInterface@@PAU2@@@MAE_NPAXPAUTProperty@@00F@Z // FUNCTION: SHH360 0x82438180
 template bool TPropertyTemplateBase<TProperty_GroupList<TInteractiveRequiredItem>, TInteractiveRequiredItem, TProperty_GroupInterface, TInteractiveRequiredItem*>::IsEqualItem(void*, TProperty*, void*, void*, short);
@@ -12310,9 +12310,9 @@ template void TPropertyTemplateBase<TProperty_GroupList<TInteractiveItem>, TInte
 template void TPropertyTemplateBase<TProperty_GroupList<TInteractiveItem>, TInteractiveItem, TProperty_GroupInterface, TInteractiveItem*>::Serialize(TArchive&, void*, void*, short);
 // FUNCTION: SHH 0x103f7270 ?Constrain@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTInteractiveItem@@@@UTInteractiveItem@@UTProperty_GroupInterface@@PAU2@@@UAEXPAXF@Z // FUNCTION: SHH360 0x82438338
 template void TPropertyTemplateBase<TProperty_GroupList<TInteractiveItem>, TInteractiveItem, TProperty_GroupInterface, TInteractiveItem*>::Constrain(void*, short);
-// FUNCTION: SHH 0x103f7320 ?GetList@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTInteractiveItem@@@@UTInteractiveItem@@UTProperty_GroupInterface@@PAU2@@@MBEAAU?$TArray@UTInteractiveItem@@@@QAX@Z // STUB: SHH360 0x824383d8
+// FUNCTION: SHH 0x103f7320 ?GetList@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTInteractiveItem@@@@UTInteractiveItem@@UTProperty_GroupInterface@@PAU2@@@MBEAAU?$TArray@UTInteractiveItem@@@@QAX@Z // FUNCTION: SHH360 0x824383d8
 template TArray<TInteractiveItem>& TPropertyTemplateBase<TProperty_GroupList<TInteractiveItem>, TInteractiveItem, TProperty_GroupInterface, TInteractiveItem*>::GetList(void* const)const ;
-// FUNCTION: SHH 0x103f7380 ?GetData@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTInteractiveItem@@@@UTInteractiveItem@@UTProperty_GroupInterface@@PAU2@@@MBEAAUTInteractiveItem@@QAXF@Z // STUB: SHH360 0x82438458
+// FUNCTION: SHH 0x103f7380 ?GetData@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTInteractiveItem@@@@UTInteractiveItem@@UTProperty_GroupInterface@@PAU2@@@MBEAAUTInteractiveItem@@QAXF@Z // FUNCTION: SHH360 0x82438458
 template TInteractiveItem& TPropertyTemplateBase<TProperty_GroupList<TInteractiveItem>, TInteractiveItem, TProperty_GroupInterface, TInteractiveItem*>::GetData(void* const, short)const ;
 // FUNCTION: SHH 0x103f7440 ?IsEqualItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTInteractiveItem@@@@UTInteractiveItem@@UTProperty_GroupInterface@@PAU2@@@MAE_NPAXPAUTProperty@@00F@Z // FUNCTION: SHH360 0x82438580
 template bool TPropertyTemplateBase<TProperty_GroupList<TInteractiveItem>, TInteractiveItem, TProperty_GroupInterface, TInteractiveItem*>::IsEqualItem(void*, TProperty*, void*, void*, short);
@@ -12346,9 +12346,9 @@ template void TPropertyTemplateBase<TProperty_GroupList<TLinkedMeshMapEntry>, TL
 template void TPropertyTemplateBase<TProperty_GroupList<TLinkedMeshMapEntry>, TLinkedMeshMapEntry, TProperty_GroupInterface, TLinkedMeshMapEntry*>::Serialize(TArchive&, void*, void*, short);
 // FUNCTION: SHH 0x103f7d30 ?Constrain@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTLinkedMeshMapEntry@@@@UTLinkedMeshMapEntry@@UTProperty_GroupInterface@@PAU2@@@UAEXPAXF@Z // FUNCTION: SHH360 0x82438738
 template void TPropertyTemplateBase<TProperty_GroupList<TLinkedMeshMapEntry>, TLinkedMeshMapEntry, TProperty_GroupInterface, TLinkedMeshMapEntry*>::Constrain(void*, short);
-// FUNCTION: SHH 0x103f7de0 ?GetList@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTLinkedMeshMapEntry@@@@UTLinkedMeshMapEntry@@UTProperty_GroupInterface@@PAU2@@@MBEAAU?$TArray@UTLinkedMeshMapEntry@@@@QAX@Z // STUB: SHH360 0x824387d8
+// FUNCTION: SHH 0x103f7de0 ?GetList@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTLinkedMeshMapEntry@@@@UTLinkedMeshMapEntry@@UTProperty_GroupInterface@@PAU2@@@MBEAAU?$TArray@UTLinkedMeshMapEntry@@@@QAX@Z // FUNCTION: SHH360 0x824387d8
 template TArray<TLinkedMeshMapEntry>& TPropertyTemplateBase<TProperty_GroupList<TLinkedMeshMapEntry>, TLinkedMeshMapEntry, TProperty_GroupInterface, TLinkedMeshMapEntry*>::GetList(void* const)const ;
-// FUNCTION: SHH 0x103f7e40 ?GetData@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTLinkedMeshMapEntry@@@@UTLinkedMeshMapEntry@@UTProperty_GroupInterface@@PAU2@@@MBEAAUTLinkedMeshMapEntry@@QAXF@Z // STUB: SHH360 0x82438858
+// FUNCTION: SHH 0x103f7e40 ?GetData@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTLinkedMeshMapEntry@@@@UTLinkedMeshMapEntry@@UTProperty_GroupInterface@@PAU2@@@MBEAAUTLinkedMeshMapEntry@@QAXF@Z // FUNCTION: SHH360 0x82438858
 template TLinkedMeshMapEntry& TPropertyTemplateBase<TProperty_GroupList<TLinkedMeshMapEntry>, TLinkedMeshMapEntry, TProperty_GroupInterface, TLinkedMeshMapEntry*>::GetData(void* const, short)const ;
 // FUNCTION: SHH 0x103f7f00 ?IsEqualItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTLinkedMeshMapEntry@@@@UTLinkedMeshMapEntry@@UTProperty_GroupInterface@@PAU2@@@MAE_NPAXPAUTProperty@@00F@Z // FUNCTION: SHH360 0x82438980
 template bool TPropertyTemplateBase<TProperty_GroupList<TLinkedMeshMapEntry>, TLinkedMeshMapEntry, TProperty_GroupInterface, TLinkedMeshMapEntry*>::IsEqualItem(void*, TProperty*, void*, void*, short);
@@ -12382,9 +12382,9 @@ template void TPropertyTemplateBase<TProperty_GroupList<TInteractiveRequirements
 template void TPropertyTemplateBase<TProperty_GroupList<TInteractiveRequirements>, TInteractiveRequirements, TProperty_GroupInterface, TInteractiveRequirements*>::Serialize(TArchive&, void*, void*, short);
 // FUNCTION: SHH 0x103f8860 ?Constrain@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTInteractiveRequirements@@@@UTInteractiveRequirements@@UTProperty_GroupInterface@@PAU2@@@UAEXPAXF@Z // FUNCTION: SHH360 0x82438ba0
 template void TPropertyTemplateBase<TProperty_GroupList<TInteractiveRequirements>, TInteractiveRequirements, TProperty_GroupInterface, TInteractiveRequirements*>::Constrain(void*, short);
-// FUNCTION: SHH 0x103f8910 ?GetList@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTInteractiveRequirements@@@@UTInteractiveRequirements@@UTProperty_GroupInterface@@PAU2@@@MBEAAU?$TArray@UTInteractiveRequirements@@@@QAX@Z // STUB: SHH360 0x82438c40
+// FUNCTION: SHH 0x103f8910 ?GetList@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTInteractiveRequirements@@@@UTInteractiveRequirements@@UTProperty_GroupInterface@@PAU2@@@MBEAAU?$TArray@UTInteractiveRequirements@@@@QAX@Z // FUNCTION: SHH360 0x82438c40
 template TArray<TInteractiveRequirements>& TPropertyTemplateBase<TProperty_GroupList<TInteractiveRequirements>, TInteractiveRequirements, TProperty_GroupInterface, TInteractiveRequirements*>::GetList(void* const)const ;
-// FUNCTION: SHH 0x103f8970 ?GetData@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTInteractiveRequirements@@@@UTInteractiveRequirements@@UTProperty_GroupInterface@@PAU2@@@MBEAAUTInteractiveRequirements@@QAXF@Z // STUB: SHH360 0x82438cc0
+// FUNCTION: SHH 0x103f8970 ?GetData@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTInteractiveRequirements@@@@UTInteractiveRequirements@@UTProperty_GroupInterface@@PAU2@@@MBEAAUTInteractiveRequirements@@QAXF@Z // FUNCTION: SHH360 0x82438cc0
 template TInteractiveRequirements& TPropertyTemplateBase<TProperty_GroupList<TInteractiveRequirements>, TInteractiveRequirements, TProperty_GroupInterface, TInteractiveRequirements*>::GetData(void* const, short)const ;
 // FUNCTION: SHH 0x103f8a30 ?IsEqualItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTInteractiveRequirements@@@@UTInteractiveRequirements@@UTProperty_GroupInterface@@PAU2@@@MAE_NPAXPAUTProperty@@00F@Z // FUNCTION: SHH360 0x82438de8
 template bool TPropertyTemplateBase<TProperty_GroupList<TInteractiveRequirements>, TInteractiveRequirements, TProperty_GroupInterface, TInteractiveRequirements*>::IsEqualItem(void*, TProperty*, void*, void*, short);
@@ -12418,9 +12418,9 @@ template void TPropertyTemplateBase<TProperty_GroupList<TInteractiveAttachmentOv
 template void TPropertyTemplateBase<TProperty_GroupList<TInteractiveAttachmentOverrideBound>, TInteractiveAttachmentOverrideBound, TProperty_GroupInterface, TInteractiveAttachmentOverrideBound*>::Serialize(TArchive&, void*, void*, short);
 // FUNCTION: SHH 0x103f93e0 ?Constrain@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTInteractiveAttachmentOverrideBound@@@@UTInteractiveAttachmentOverrideBound@@UTProperty_GroupInterface@@PAU2@@@UAEXPAXF@Z // FUNCTION: SHH360 0x82438fa0
 template void TPropertyTemplateBase<TProperty_GroupList<TInteractiveAttachmentOverrideBound>, TInteractiveAttachmentOverrideBound, TProperty_GroupInterface, TInteractiveAttachmentOverrideBound*>::Constrain(void*, short);
-// FUNCTION: SHH 0x103f9490 ?GetList@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTInteractiveAttachmentOverrideBound@@@@UTInteractiveAttachmentOverrideBound@@UTProperty_GroupInterface@@PAU2@@@MBEAAU?$TArray@UTInteractiveAttachmentOverrideBound@@@@QAX@Z // STUB: SHH360 0x82439040
+// FUNCTION: SHH 0x103f9490 ?GetList@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTInteractiveAttachmentOverrideBound@@@@UTInteractiveAttachmentOverrideBound@@UTProperty_GroupInterface@@PAU2@@@MBEAAU?$TArray@UTInteractiveAttachmentOverrideBound@@@@QAX@Z // FUNCTION: SHH360 0x82439040
 template TArray<TInteractiveAttachmentOverrideBound>& TPropertyTemplateBase<TProperty_GroupList<TInteractiveAttachmentOverrideBound>, TInteractiveAttachmentOverrideBound, TProperty_GroupInterface, TInteractiveAttachmentOverrideBound*>::GetList(void* const)const ;
-// FUNCTION: SHH 0x103f94f0 ?GetData@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTInteractiveAttachmentOverrideBound@@@@UTInteractiveAttachmentOverrideBound@@UTProperty_GroupInterface@@PAU2@@@MBEAAUTInteractiveAttachmentOverrideBound@@QAXF@Z // STUB: SHH360 0x824390c0
+// FUNCTION: SHH 0x103f94f0 ?GetData@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTInteractiveAttachmentOverrideBound@@@@UTInteractiveAttachmentOverrideBound@@UTProperty_GroupInterface@@PAU2@@@MBEAAUTInteractiveAttachmentOverrideBound@@QAXF@Z // FUNCTION: SHH360 0x824390c0
 template TInteractiveAttachmentOverrideBound& TPropertyTemplateBase<TProperty_GroupList<TInteractiveAttachmentOverrideBound>, TInteractiveAttachmentOverrideBound, TProperty_GroupInterface, TInteractiveAttachmentOverrideBound*>::GetData(void* const, short)const ;
 // FUNCTION: SHH 0x103f95b0 ?IsEqualItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTInteractiveAttachmentOverrideBound@@@@UTInteractiveAttachmentOverrideBound@@UTProperty_GroupInterface@@PAU2@@@MAE_NPAXPAUTProperty@@00F@Z // FUNCTION: SHH360 0x824391e8
 template bool TPropertyTemplateBase<TProperty_GroupList<TInteractiveAttachmentOverrideBound>, TInteractiveAttachmentOverrideBound, TProperty_GroupInterface, TInteractiveAttachmentOverrideBound*>::IsEqualItem(void*, TProperty*, void*, void*, short);
@@ -12454,9 +12454,9 @@ template void TPropertyTemplateBase<TProperty_GroupList<TInteractiveAttachmentOv
 template void TPropertyTemplateBase<TProperty_GroupList<TInteractiveAttachmentOverrideFeedback>, TInteractiveAttachmentOverrideFeedback, TProperty_GroupInterface, TInteractiveAttachmentOverrideFeedback*>::Serialize(TArchive&, void*, void*, short);
 // FUNCTION: SHH 0x103f9f10 ?Constrain@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTInteractiveAttachmentOverrideFeedback@@@@UTInteractiveAttachmentOverrideFeedback@@UTProperty_GroupInterface@@PAU2@@@UAEXPAXF@Z // FUNCTION: SHH360 0x82439400
 template void TPropertyTemplateBase<TProperty_GroupList<TInteractiveAttachmentOverrideFeedback>, TInteractiveAttachmentOverrideFeedback, TProperty_GroupInterface, TInteractiveAttachmentOverrideFeedback*>::Constrain(void*, short);
-// FUNCTION: SHH 0x103f9fc0 ?GetList@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTInteractiveAttachmentOverrideFeedback@@@@UTInteractiveAttachmentOverrideFeedback@@UTProperty_GroupInterface@@PAU2@@@MBEAAU?$TArray@UTInteractiveAttachmentOverrideFeedback@@@@QAX@Z // STUB: SHH360 0x824394a0
+// FUNCTION: SHH 0x103f9fc0 ?GetList@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTInteractiveAttachmentOverrideFeedback@@@@UTInteractiveAttachmentOverrideFeedback@@UTProperty_GroupInterface@@PAU2@@@MBEAAU?$TArray@UTInteractiveAttachmentOverrideFeedback@@@@QAX@Z // FUNCTION: SHH360 0x824394a0
 template TArray<TInteractiveAttachmentOverrideFeedback>& TPropertyTemplateBase<TProperty_GroupList<TInteractiveAttachmentOverrideFeedback>, TInteractiveAttachmentOverrideFeedback, TProperty_GroupInterface, TInteractiveAttachmentOverrideFeedback*>::GetList(void* const)const ;
-// FUNCTION: SHH 0x103fa020 ?GetData@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTInteractiveAttachmentOverrideFeedback@@@@UTInteractiveAttachmentOverrideFeedback@@UTProperty_GroupInterface@@PAU2@@@MBEAAUTInteractiveAttachmentOverrideFeedback@@QAXF@Z // STUB: SHH360 0x82439520
+// FUNCTION: SHH 0x103fa020 ?GetData@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTInteractiveAttachmentOverrideFeedback@@@@UTInteractiveAttachmentOverrideFeedback@@UTProperty_GroupInterface@@PAU2@@@MBEAAUTInteractiveAttachmentOverrideFeedback@@QAXF@Z // FUNCTION: SHH360 0x82439520
 template TInteractiveAttachmentOverrideFeedback& TPropertyTemplateBase<TProperty_GroupList<TInteractiveAttachmentOverrideFeedback>, TInteractiveAttachmentOverrideFeedback, TProperty_GroupInterface, TInteractiveAttachmentOverrideFeedback*>::GetData(void* const, short)const ;
 // FUNCTION: SHH 0x103fa0e0 ?IsEqualItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTInteractiveAttachmentOverrideFeedback@@@@UTInteractiveAttachmentOverrideFeedback@@UTProperty_GroupInterface@@PAU2@@@MAE_NPAXPAUTProperty@@00F@Z // FUNCTION: SHH360 0x82439648
 template bool TPropertyTemplateBase<TProperty_GroupList<TInteractiveAttachmentOverrideFeedback>, TInteractiveAttachmentOverrideFeedback, TProperty_GroupInterface, TInteractiveAttachmentOverrideFeedback*>::IsEqualItem(void*, TProperty*, void*, void*, short);
@@ -12490,9 +12490,9 @@ template void TPropertyTemplateBase<TProperty_GroupList<TInteractiveTriggerList>
 template void TPropertyTemplateBase<TProperty_GroupList<TInteractiveTriggerList>, TInteractiveTriggerList, TProperty_GroupInterface, TInteractiveTriggerList*>::Serialize(TArchive&, void*, void*, short);
 // FUNCTION: SHH 0x103faa10 ?Constrain@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTInteractiveTriggerList@@@@UTInteractiveTriggerList@@UTProperty_GroupInterface@@PAU2@@@UAEXPAXF@Z // FUNCTION: SHH360 0x82439800
 template void TPropertyTemplateBase<TProperty_GroupList<TInteractiveTriggerList>, TInteractiveTriggerList, TProperty_GroupInterface, TInteractiveTriggerList*>::Constrain(void*, short);
-// FUNCTION: SHH 0x103faac0 ?GetList@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTInteractiveTriggerList@@@@UTInteractiveTriggerList@@UTProperty_GroupInterface@@PAU2@@@MBEAAU?$TArray@UTInteractiveTriggerList@@@@QAX@Z // STUB: SHH360 0x824398a0
+// FUNCTION: SHH 0x103faac0 ?GetList@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTInteractiveTriggerList@@@@UTInteractiveTriggerList@@UTProperty_GroupInterface@@PAU2@@@MBEAAU?$TArray@UTInteractiveTriggerList@@@@QAX@Z // FUNCTION: SHH360 0x824398a0
 template TArray<TInteractiveTriggerList>& TPropertyTemplateBase<TProperty_GroupList<TInteractiveTriggerList>, TInteractiveTriggerList, TProperty_GroupInterface, TInteractiveTriggerList*>::GetList(void* const)const ;
-// FUNCTION: SHH 0x103fab20 ?GetData@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTInteractiveTriggerList@@@@UTInteractiveTriggerList@@UTProperty_GroupInterface@@PAU2@@@MBEAAUTInteractiveTriggerList@@QAXF@Z // STUB: SHH360 0x82439920
+// FUNCTION: SHH 0x103fab20 ?GetData@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTInteractiveTriggerList@@@@UTInteractiveTriggerList@@UTProperty_GroupInterface@@PAU2@@@MBEAAUTInteractiveTriggerList@@QAXF@Z // FUNCTION: SHH360 0x82439920
 template TInteractiveTriggerList& TPropertyTemplateBase<TProperty_GroupList<TInteractiveTriggerList>, TInteractiveTriggerList, TProperty_GroupInterface, TInteractiveTriggerList*>::GetData(void* const, short)const ;
 // FUNCTION: SHH 0x103fabe0 ?IsEqualItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTInteractiveTriggerList@@@@UTInteractiveTriggerList@@UTProperty_GroupInterface@@PAU2@@@MAE_NPAXPAUTProperty@@00F@Z // FUNCTION: SHH360 0x82439a48
 template bool TPropertyTemplateBase<TProperty_GroupList<TInteractiveTriggerList>, TInteractiveTriggerList, TProperty_GroupInterface, TInteractiveTriggerList*>::IsEqualItem(void*, TProperty*, void*, void*, short);

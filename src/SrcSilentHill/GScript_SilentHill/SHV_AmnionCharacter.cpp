@@ -198,7 +198,7 @@ bool char_script_Amnion::IsMoveConditionMet(unsigned int moveCondition, float da
 	return pass;
 }
 
-void char_script_Amnion::ExecuteCommonMoves(float elapsed) // FUNCTION: SHH 0x10a8b2c0 // STUB: SHH360 0x82dae448
+void char_script_Amnion::ExecuteCommonMoves(float elapsed) // FUNCTION: SHH 0x10a8b2c0 // FUNCTION: SHH360 0x82dae448
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Amnion);
 	parent::ExecuteCommonMoves(elapsed);
@@ -246,14 +246,22 @@ void char_script_Amnion::ExecuteCommonMoves(float elapsed) // FUNCTION: SHH 0x10
 				c.AI_Blend(bBackAttack && bRightAttack, sq_idx_Amnion_BF_RArmSnap, 0, 10, false, 24);
 				c.AI_Blend(bHeavyAttack, sq_idx_Amnion_BF_AcidSpit, 0, 10, false, 24);
 			}
+#ifdef _XBOX
+			if (c.rBFThrowHappenedTimer < TGO::GetTotalElapsedGameTime())
+#else
 			if (TGO::GetTotalElapsedGameTime() > c.rBFThrowHappenedTimer)
+#endif
 			{
 				c.AI_Blend(bGrab, sq_idx_Amnion_BF_ThrowAttempt, 0, 10, false, 24);
 				c.AI_Blend(bGrab && bBackAttack, sq_idx_Amnion_BF_GroundThrowAttempt, 0, 10, false, 24);
 			}
 			if (c.bDoBFImpale)
 			{
+#ifdef _XBOX
+				if (c.rBFImpaleHappenedTimer < TGO::GetTotalElapsedGameTime())
+#else
 				if (TGO::GetTotalElapsedGameTime() > c.rBFImpaleHappenedTimer)
+#endif
 					c.AI_Blend(bHeavyAttack && bBackAttack, sq_idx_Amnion_BF_TwoArmSmash, 0, 10, false, 24);
 				c.AI_Blend(bHeavyAttack && bBackAttack, sq_idx_Amnion_BF_GroundTwoArmSmash, 0, 10, false, 24);
 			}
@@ -347,7 +355,7 @@ void char_script_Amnion::TickStateManager(float elapsed) // FUNCTION: SHH 0x10a8
 	c.ExecuteConditionalScripts(elapsed);
 }
 
-void char_script_Amnion::UpdateVariables(float elapsed) // FUNCTION: SHH 0x10a8bf20 // STUB: SHH360 0x82db0300
+void char_script_Amnion::UpdateVariables(float elapsed) // FUNCTION: SHH 0x10a8bf20 // FUNCTION: SHH360 0x82db0300
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Amnion);
 	parent::UpdateVariables(elapsed);
@@ -379,7 +387,11 @@ void char_script_Amnion::UpdateVariables(float elapsed) // FUNCTION: SHH 0x10a8b
 			if (c.iProjHitCtr >= 3)
 			{
 				c.bProjImmune = true;
+#ifdef _XBOX
+				c.rProjHitTimer = TGO::GetTotalElapsedGameTime() + 3.5f;
+#else
 				c.rProjHitTimer = TGO::GetTotalElapsedGameTime() + 3.5;
+#endif
 				c.iProjHitCtr = 0;
 			}
 		}
@@ -392,7 +404,9 @@ void char_script_Amnion::UpdateVariables(float elapsed) // FUNCTION: SHH 0x10a8b
 	{
 		c.bProjImmune = false;
 	}
+#ifndef _XBOX
 	c.Stun_Change(1000.0f);
+#endif
 }
 
 void char_script_Amnion::ExecuteFirstScriptTick(float elapsed) // FUNCTION: SHH 0x10a8c100 // FUNCTION: SHH360 0x82daed80

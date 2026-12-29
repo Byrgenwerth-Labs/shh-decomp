@@ -1,5 +1,6 @@
 // flags: /D GCORE_IMPORT
 #include "SHV_BloodBossCharacter.h"
+#include "GCoreReal.h"
 #include "StdRTTI.h"
 #include "SHV_HumanCharacter.h"
 #include "../../SrcCore/GScriptCore/Scripting.h"
@@ -27,7 +28,6 @@ template const char* scripting::TScriptStateImpl<char_script_Human>::GetTypeName
 template scripting::TScriptStateImpl<char_script_Human>::TScriptStateImpl(char_script_Human*, const char*, unsigned int, int);
 // FUNCTION: SHH 0x10afd140 ??$rtti_cast@Uchar_script_BloodBoss@@@@YAPAUchar_script_BloodBoss@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x82de49c8
 // FUNCTION: SHH 0x10afd1b0 ?Construct@?$TScriptCharacterDefImpl@Uchar_script_Human@@@scripting@@UAEPAUTScriptCharacter@2@XZ // FUNCTION: SHH360 0x82de8900
-
 template char_script_BloodBoss* rtti_cast<char_script_BloodBoss>(TRTTI*);
 template scripting::TScriptCharacter* scripting::TScriptCharacterDefImpl<char_script_Human>::Construct();
 
@@ -326,7 +326,7 @@ void char_script_Human::Melee_ResetAimBlendData() // FUNCTION: SHH 0x10aed3a0 //
 	c.vTarget_LastPos.Set(0.0f, 0.0f, 0.0f);
 }
 
-void char_script_Human::IMS_LadderSpeedScaler(const float rBonusSpeedMax) // FUNCTION: SHH 0x10ae6e50 // STUB: SHH360 0x82dded30
+void char_script_Human::IMS_LadderSpeedScaler(const float rBonusSpeedMax) // FUNCTION: SHH 0x10ae6e50 // FUNCTION: SHH360 0x82dded30
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Human);
 	int iHalfLength = (int)(c.Sequence_GetLength(0) * 0.5f);
@@ -334,7 +334,7 @@ void char_script_Human::IMS_LadderSpeedScaler(const float rBonusSpeedMax) // FUN
 	if (iCurTick > iHalfLength)
 		iCurTick = iHalfLength - (iCurTick - iHalfLength);
 	float rProgress = (float)iCurTick / (float)iHalfLength;
-	c.Anim_SetSpeed(rProgress * rBonusSpeedMax + 1.0, 0);
+	c.Anim_SetSpeed(rProgress * rBonusSpeedMax + GCORE_REAL(1.0), 0);
 }
 
 void char_script_Human::PlayBreathingSounds() // FUNCTION: SHH 0x10af3e80 // FUNCTION: SHH360 0x82de29f0
@@ -2680,7 +2680,7 @@ void char_script_Human::ExecuteConditionalScripts(float elapsed) // FUNCTION: SH
 
 
 
-void char_script_Human::Nav_DodgeRollControl() // FUNCTION: SHH 0x10ae6540 // STUB: SHH360 0x82de2ec8
+void char_script_Human::Nav_DodgeRollControl() // FUNCTION: SHH 0x10ae6540 // FUNCTION: SHH360 0x82de2ec8
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Human);
 	if (c.Player_Controlled() && c.GetID() == c.GetPlayerID() && c.AI_GetCharClass() == 1 && !(c.replicatedControls.ctrlSpeed < c.Walk_Stick_Min))
@@ -2695,7 +2695,7 @@ void char_script_Human::Nav_DodgeRollControl() // FUNCTION: SHH 0x10ae6540 // ST
 		bool bValidControl = !bStickIsNeutral;
 		if (c.IsSqCat(_sqcat_upAttack, -1))
 		{
-			bValidControl &= (MAbs(rCtrlAngle) > 25.0);
+			bValidControl &= (MAbs(rCtrlAngle) > GCORE_REAL(25.0));
 		}
 		else if (c.IsSqCat(_sqcat_rightAttack, -1))
 		{
@@ -2709,7 +2709,7 @@ void char_script_Human::Nav_DodgeRollControl() // FUNCTION: SHH 0x10ae6540 // ST
 		}
 		else
 		{
-			bValidControl &= (MAbs(rCtrlAngle) > 90.0 && MAbs(rCtrlAngle) < 155.0);
+			bValidControl &= (MAbs(rCtrlAngle) > GCORE_REAL(90.0) && MAbs(rCtrlAngle) < GCORE_REAL(155.0));
 			vDodgeControlDir.RotateAroundVector(TVector(0.0f, 1.0f, 0.0f), ((rCtrlAngle > 0.0) ? -180.0f : 180.0f) * 0.017453292f);
 		}
 		if (bValidControl)
@@ -2719,7 +2719,7 @@ void char_script_Human::Nav_DodgeRollControl() // FUNCTION: SHH 0x10ae6540 // ST
 			if (bFacingDisplayed)
 			{
 				TVector vFrom; vFrom = c.GetCharacterPosition(-1);
-				vFrom.y += 5.0;
+				vFrom.y += GCORE_REAL(5.0);
 				TVector vTo; vTo = vFrom + (c.IntendedFacingDir() * 100.0f);
 				c.ScriptDebug_Line(vFrom, vTo, 0.25f, TRGB(1.0f, 0.0f, 1.0f));
 			}
@@ -3335,7 +3335,7 @@ void char_script_Human::InitScript() // FUNCTION: SHH 0x10adb140 // FUNCTION: SH
 
 
 
-void char_script_Human::Melee_OfferDefenses() // FUNCTION: SHH 0x10ae88c0 // STUB: SHH360 0x82de96f8
+void char_script_Human::Melee_OfferDefenses() // FUNCTION: SHH 0x10ae88c0 // FUNCTION: SHH360 0x82de96f8
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Human);
 	const bool bBumpAllowNav = c.bBump_DetectionAllowed ? c.bBump_AllowNav : 1;
@@ -3345,8 +3345,10 @@ void char_script_Human::Melee_OfferDefenses() // FUNCTION: SHH 0x10ae88c0 // STU
 		return;
 	if (bCharIsOrder && !c.Melee_ValidatePipeOrderDefense())
 		return;
+#ifndef _XBOX
 	else if (bCharIsOrder && c.tTimeInReaction.ticks < 1)
 		c.tTimeInReaction = 600;
+#endif
 	if (c.Item_IsWeaponInHand(2, -1))
 	{
 		if (!c.Melee_IsMoveUnlocked(2, 5))
@@ -3456,8 +3458,6 @@ void char_script_Human::Melee_OfferDefenses() // FUNCTION: SHH 0x10ae88c0 // STU
 		}
 	}
 }
-
-
 
 
 
@@ -3639,7 +3639,7 @@ void char_script_Human::Melee_DefenseOfferAttacks(int iWindowStart, int iWindowE
 }
 
 
-void char_script_Human::HandleAction(EAIActionType action, EAIScriptEvent event, float timeInAction, float elapsedFrame, TAIBrain& Brain, bool interrupted) // FUNCTION: SHH 0x10ade0d0 // STUB: SHH360 0x82de89e0
+void char_script_Human::HandleAction(EAIActionType action, EAIScriptEvent event, float timeInAction, float elapsedFrame, TAIBrain& Brain, bool interrupted) // FUNCTION: SHH 0x10ade0d0 // FUNCTION: SHH360 0x82de89e0
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Human);
 	switch (action)
@@ -3654,7 +3654,7 @@ void char_script_Human::HandleAction(EAIActionType action, EAIScriptEvent event,
 	case ACTIONTYPE_FindSquadTarget:
 		switch (event)
 		{
-		break;
+		break; // R36: The PC build retains the leading breaks before event labels.
 		case SE_ActionTick:
 			c.AI_PressMovementWorld(Brain.Get_MovementDir(), UrgencyToMagnitude(Brain.Get_MoveUrgency()), false);
 			break;
@@ -3859,10 +3859,14 @@ void char_script_Human::HandleAction(EAIActionType action, EAIScriptEvent event,
 			float turnAngleDeg;
 			if (c.AI_GetFacingDirWorld(facingDir, &turnAngleDeg) && MAbs(turnAngleDeg) > 10.0)
 			{
+#ifdef _XBOX
+				c.Rotate_TowardsFacing(facingDir, 200.0f, false, false);
+#else
 				if (turnAngleDeg > 0.0)
 					c.AI_PressMovementLocal(TVector(1.0f, 0.0f, 0.0f), 0.5f, false);
 				else
 					c.AI_PressMovementLocal(TVector(-1.0f, 0.0f, 0.0f), 0.5f, false);
+#endif
 			}
 			else if (c.AI_HintTasksComplete())
 				c.AI_NotifyActionComplete();
@@ -3882,7 +3886,7 @@ void char_script_Human::HandleAction(EAIActionType action, EAIScriptEvent event,
 			if (c.AI_GetFacingDirWorld(facingDir, &turnAngleDeg) && MAbs(turnAngleDeg) > 10.0)
 			{
 				c.Rotate_TowardsFacing(facingDir, 200.0f, false, false);
-				float turnMag = (float)(MAbs(turnAngleDeg) / 90.0);
+				float turnMag = (float)(MAbs(turnAngleDeg) / GCORE_REAL(90.0));
 				if (turnAngleDeg > 0.0)
 					c.AI_PressMovementLocal(TVector(1.0f, 0.0f, 0.0f), MathMax(turnMag, 0.2f), false);
 				else
@@ -4001,10 +4005,14 @@ void char_script_Human::HandleAction(EAIActionType action, EAIScriptEvent event,
 			float turnAngleDeg;
 			if (c.AI_GetFacingDirWorld(facingDir, &turnAngleDeg) && MAbs(turnAngleDeg) > 10.0)
 			{
+#ifdef _XBOX
+				c.Rotate_TowardsFacing(facingDir, 800.0f, false, false);
+#else
 				if (turnAngleDeg > 0.0)
 					c.AI_PressMovementLocal(TVector(1.0f, 0.0f, 0.0f), 0.5f, false);
 				else
 					c.AI_PressMovementLocal(TVector(-1.0f, 0.0f, 0.0f), 0.5f, false);
+#endif
 				return;
 			}
 			c.AI_NotifyActionComplete();
@@ -4054,10 +4062,14 @@ void char_script_Human::HandleAction(EAIActionType action, EAIScriptEvent event,
 			float turnAngleDeg;
 			if (c.AI_GetFacingDirWorld(facingDir, &turnAngleDeg) && MAbs(turnAngleDeg) > 10.0)
 			{
+#ifdef _XBOX
+				c.Rotate_TowardsFacing(facingDir, 800.0f, false, false);
+#else
 				if (turnAngleDeg > 0.0)
 					c.AI_PressMovementLocal(TVector::UNITX, 0.5f, false);
 				else
 					c.AI_PressMovementLocal(-TVector::UNITX, 0.5f, false);
+#endif
 				return;
 			}
 			c.AI_NotifyActionComplete();
@@ -4168,18 +4180,6 @@ void char_script_Human::HandleAction(EAIActionType action, EAIScriptEvent event,
 		break;
 	}
 }
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 

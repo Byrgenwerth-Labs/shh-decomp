@@ -4776,7 +4776,7 @@ void ICharacter::Teleport_ToTargetPoint(float fDelayTime) // FUNCTION: SHH 0x105
 		m_dTeleportTarget[nIx]->TeleportCharacter(this, false);
 }
 
-bool ICharacter::GetSequenceByDescription(TString& output, const TString& input) // FUNCTION: SHH 0x10525d80 // STUB: SHH360 0x82545fe0
+bool ICharacter::GetSequenceByDescription(TString& output, const TString& input) // FUNCTION: SHH 0x10525d80 // FUNCTION: SHH360 0x82545fe0
 {
 	if (input.IsEmpty() || !pBaseInformation)
 		return false;
@@ -8466,9 +8466,9 @@ template void TPropertyTemplateBase<TProperty_GroupList<IModifyCharacter::TChara
 template void TPropertyTemplateBase<TProperty_GroupList<IModifyCharacter::TCharacterModification>, IModifyCharacter::TCharacterModification, TProperty_GroupInterface, IModifyCharacter::TCharacterModification*>::Serialize(TArchive&, void*, void*, short);
 // FUNCTION: SHH 0x10550680 ?Constrain@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTCharacterModification@IModifyCharacter@@@@UTCharacterModification@IModifyCharacter@@UTProperty_GroupInterface@@PAU23@@@UAEXPAXF@Z // FUNCTION: SHH360 0x825473b8
 template void TPropertyTemplateBase<TProperty_GroupList<IModifyCharacter::TCharacterModification>, IModifyCharacter::TCharacterModification, TProperty_GroupInterface, IModifyCharacter::TCharacterModification*>::Constrain(void*, short);
-// FUNCTION: SHH 0x10550730 ?GetList@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTCharacterModification@IModifyCharacter@@@@UTCharacterModification@IModifyCharacter@@UTProperty_GroupInterface@@PAU23@@@MBEAAU?$TArray@UTCharacterModification@IModifyCharacter@@@@QAX@Z // STUB: SHH360 0x82547458
+// FUNCTION: SHH 0x10550730 ?GetList@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTCharacterModification@IModifyCharacter@@@@UTCharacterModification@IModifyCharacter@@UTProperty_GroupInterface@@PAU23@@@MBEAAU?$TArray@UTCharacterModification@IModifyCharacter@@@@QAX@Z // FUNCTION: SHH360 0x82547458
 template TArray<IModifyCharacter::TCharacterModification>& TPropertyTemplateBase<TProperty_GroupList<IModifyCharacter::TCharacterModification>, IModifyCharacter::TCharacterModification, TProperty_GroupInterface, IModifyCharacter::TCharacterModification*>::GetList(void* const)const ;
-// FUNCTION: SHH 0x10550790 ?GetData@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTCharacterModification@IModifyCharacter@@@@UTCharacterModification@IModifyCharacter@@UTProperty_GroupInterface@@PAU23@@@MBEAAUTCharacterModification@IModifyCharacter@@QAXF@Z // STUB: SHH360 0x825474d8
+// FUNCTION: SHH 0x10550790 ?GetData@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTCharacterModification@IModifyCharacter@@@@UTCharacterModification@IModifyCharacter@@UTProperty_GroupInterface@@PAU23@@@MBEAAUTCharacterModification@IModifyCharacter@@QAXF@Z // FUNCTION: SHH360 0x825474d8
 template IModifyCharacter::TCharacterModification& TPropertyTemplateBase<TProperty_GroupList<IModifyCharacter::TCharacterModification>, IModifyCharacter::TCharacterModification, TProperty_GroupInterface, IModifyCharacter::TCharacterModification*>::GetData(void* const, short)const ;
 // FUNCTION: SHH 0x10550850 ?IsEqualItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTCharacterModification@IModifyCharacter@@@@UTCharacterModification@IModifyCharacter@@UTProperty_GroupInterface@@PAU23@@@MAE_NPAXPAUTProperty@@00F@Z // FUNCTION: SHH360 0x82547600
 template bool TPropertyTemplateBase<TProperty_GroupList<IModifyCharacter::TCharacterModification>, IModifyCharacter::TCharacterModification, TProperty_GroupInterface, IModifyCharacter::TCharacterModification*>::IsEqualItem(void*, TProperty*, void*, void*, short);

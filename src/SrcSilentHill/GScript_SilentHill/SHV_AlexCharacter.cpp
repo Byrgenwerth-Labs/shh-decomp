@@ -15,7 +15,7 @@
 #include "AutoGenCharSeq.h"
 struct TScrWatch;
 struct TRTTI;
-
+#include "GCoreReal.h"
 static TIDString Variable_elevatorBrokenL = TIDStringLiteral("ElevatorBrokenL");
 static TIDString Variable_elevatorBrokenR = TIDStringLiteral("ElevatorBrokenR");
 static TIDString Variable_elevatorBrokenF = TIDStringLiteral("ElevatorBrokenF");
@@ -267,7 +267,7 @@ void char_script_Alex::InitScript() // FUNCTION: SHH 0x108c3470 // STUB: SHH360 
 
 
 
-void char_script_Alex::InitLevelSpecific() // FUNCTION: SHH 0x108c4070 // STUB: SHH360 0x82c675b8
+void char_script_Alex::InitLevelSpecific() // FUNCTION: SHH 0x108c4070 // FUNCTION: SHH360 0x82c675b8
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Alex);
 
@@ -276,7 +276,7 @@ void char_script_Alex::InitLevelSpecific() // FUNCTION: SHH 0x108c4070 // STUB: 
 	precisionGunBound = c.CreateBoundToBoneCharacterProxyBoundSphere(true, 16.0f, TIDStringLiteral("bind_leftForearmRoll"), TVector::ZERO);
 	precisionRifleBound = c.CreateBoundToBoneCharacterProxyBoundSphere(true, 20.0f, TIDStringLiteral("bind_rightHandIndex3"), TVector(-1.0f, -5.0f, 0.0f));
 
-	c.baseGrowingBoundSet = c.GrowingBound_Create(c.CharacterBound_GetRadius() * 1.5, 0.0f, 6, 0.0f);
+	c.baseGrowingBoundSet = c.GrowingBound_Create(c.CharacterBound_GetRadius() * GCORE_REAL(1.5), 0.0f, 6, 0.0f);
 
 
 	if (c.IsMap("M13_Church"))

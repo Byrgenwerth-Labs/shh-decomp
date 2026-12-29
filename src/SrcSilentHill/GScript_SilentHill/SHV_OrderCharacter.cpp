@@ -7,7 +7,7 @@ bool char_script_Order::m_unDeadStripped;
 #include "SHV_HumanState_Stalk.h"
 #include "SHV_HumanState_Precision.h"
 SCRIPT_CHARACTER_CLASS_INFO(char_script_Order) // FUNCTION: SHH 0x108f9220 // FUNCTION: SHH 0x108f92a0 // FUNCTION: SHH360 0x82c8c018 // FUNCTION: SHH360 0x82c8daa8
-
+#include "GCoreReal.h"
 	m_classInfo->m_attackTable.Add("a_Human");
 	m_classInfo->m_reactionTable.Add("r_Human");
 	m_classInfo->m_reactionTable.Add("r_projectile");
@@ -58,7 +58,7 @@ void char_script_Order::PreCache() // FUNCTION: SHH 0x108f95d0 // FUNCTION: SHH3
 { parent::PreCache(); SCRIPT_CHARACTER_CONTEXT(char_script_Order); }
 
 
-void char_script_Order::InitScript() // FUNCTION: SHH 0x108f95f0 // STUB: SHH360 0x82c8dc40
+void char_script_Order::InitScript() // FUNCTION: SHH 0x108f95f0 // FUNCTION: SHH360 0x82c8dc40
 {
 	parent::InitScript();
 	SCRIPT_CHARACTER_CONTEXT(char_script_Order);
@@ -92,7 +92,7 @@ void char_script_Order::InitScript() // FUNCTION: SHH 0x108f95f0 // STUB: SHH360
 	TScrWatch::Internal_AddWatch(c.iCurrentWatch, this, c.iShotCounter, "c.iShotCounter", m_watchList);
 	c.iWatchSeparator = c.iCurrentWatch;
 	c.bLastWatchWasSeparator = false;
-	c.baseGrowingBoundSet = c.GrowingBound_Create(c.CharacterBound_GetRadius() * 3.0, 0.0f, 6, 0.0f);
+	c.baseGrowingBoundSet = c.GrowingBound_Create(c.CharacterBound_GetRadius() * GCORE_REAL(3.0), 0.0f, 6, 0.0f);
 
 
 

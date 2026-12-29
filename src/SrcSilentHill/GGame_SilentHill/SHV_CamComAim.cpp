@@ -14,7 +14,7 @@
 #include "../../Slayer/Engine/eGraphics/Helpers/Rnd3DPrim.h"
 #include <limits.h>
 // include: c:\slayer\PC
-
+#include "GCoreReal.h"
 
 
 
@@ -66,17 +66,17 @@ float GetInterpT(const TCamComAim::TSHVCamComAimPath& path, int index) // FUNCTI
 	return path.m_dPath[index + 1].m_locationInRange - path.m_dPath[index].m_locationInRange;
 }
 
-void SetUpInterp(TCameraInterpPRF& interp, const TCamComAim::TSHVCamComAimPath& path, const TArray<TCamComAim::TSHVCamComAimWaypoint> dWaypoints, int index) // FUNCTION: SHH 0x10ceebb0 // STUB: SHH360 0x82a53400
+void SetUpInterp(TCameraInterpPRF& interp, const TCamComAim::TSHVCamComAimPath& path, const TArray<TCamComAim::TSHVCamComAimWaypoint> dWaypoints, int index) // FUNCTION: SHH 0x10ceebb0 // FUNCTION: SHH360 0x82a53400
 {	TCameraPRF start;
 	TCameraPRF end;
 	TMatrix3 rotationMatrix;
 
 	start.m_pos = dWaypoints[path.m_dPath[index].m_waypointIndex].m_offset;
-	Matrix3Construct(rotationMatrix, (float)(dWaypoints[path.m_dPath[index].m_waypointIndex].m_pitch * -1.0), dWaypoints[path.m_dPath[index].m_waypointIndex].m_yaw, 0.0f);
+	Matrix3Construct(rotationMatrix, (float)(dWaypoints[path.m_dPath[index].m_waypointIndex].m_pitch * -GCORE_REAL(1.0)), dWaypoints[path.m_dPath[index].m_waypointIndex].m_yaw, 0.0f);
 	start.m_rot = MQuatFromMatrix3(rotationMatrix);
 
 	end.m_pos = dWaypoints[path.m_dPath[index + 1].m_waypointIndex].m_offset;
-	Matrix3Construct(rotationMatrix, (float)(dWaypoints[path.m_dPath[index + 1].m_waypointIndex].m_pitch * -1.0), dWaypoints[path.m_dPath[index + 1].m_waypointIndex].m_yaw, 0.0f);
+	Matrix3Construct(rotationMatrix, (float)(dWaypoints[path.m_dPath[index + 1].m_waypointIndex].m_pitch * -GCORE_REAL(1.0)), dWaypoints[path.m_dPath[index + 1].m_waypointIndex].m_yaw, 0.0f);
 	end.m_rot = MQuatFromMatrix3(rotationMatrix);
 
 	interp.Init(start, end, path.m_dPath[index].m_eInterpType, GetInterpT(path, index));
@@ -993,7 +993,7 @@ void TCamComAim::SwitchCameraSettings(const TIDString& SettingsName) // FUNCTION
 
 
 
-void TCamComAim::Init(ICameraControl* pOwner) // FUNCTION: SHH 0x10cf1e10 // STUB: SHH360 0x82a52bb8
+void TCamComAim::Init(ICameraControl* pOwner) // FUNCTION: SHH 0x10cf1e10 // FUNCTION: SHH360 0x82a52bb8
 {
 	TCameraControlComponentBase::Init(pOwner);
 	for (int i = m_dPaths.Length() - 1; i >= 0; --i)
@@ -1042,7 +1042,7 @@ TCamComAim::TSHVCamComAimPathPoint::TSHVCamComAimPathPoint() : m_waypointName(""
 }
 
 
-bool TCamComAim::TSHVCamComAimPathPoint::CheckPathPoint(TArray<TSHVCamComAimWaypoint>& dWaypoints) // FUNCTION: SHH 0x10cf2190 // STUB: SHH360 0x82a52198
+bool TCamComAim::TSHVCamComAimPathPoint::CheckPathPoint(TArray<TSHVCamComAimWaypoint>& dWaypoints) // FUNCTION: SHH 0x10cf2190 // FUNCTION: SHH360 0x82a52198
 {
 	if (m_bAlreadyChecked)
 		return true;

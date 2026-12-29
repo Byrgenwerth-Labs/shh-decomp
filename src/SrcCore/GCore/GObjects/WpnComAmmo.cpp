@@ -24,7 +24,7 @@ struct TWeaponFirePointQuestionInfo {
 #include "../../../Slayer/Standard/StdMathPlane.h"
 #include "CharacterInventory.h"
 #include "../../GMesh/GMAttachment.h"
-
+#include "GCoreReal.h"
 
 
 
@@ -408,7 +408,7 @@ void TWeaponComponentAmmo::InitInLevel() // FUNCTION: SHH 0x104582a0 // FUNCTION
 {
 }
 
-bool TWeaponComponentAmmo::Question(eWeaponQuestions questionAsked, void* questionData) // FUNCTION: SHH 0x104582b0 // STUB: SHH360 0x824b53f8
+bool TWeaponComponentAmmo::Question(eWeaponQuestions questionAsked, void* questionData) // FUNCTION: SHH 0x104582b0 // FUNCTION: SHH360 0x824b53f8
 {
 	switch (questionAsked)
 	{
@@ -463,9 +463,9 @@ bool TWeaponComponentAmmo::Question(eWeaponQuestions questionAsked, void* questi
 			if (pTemplate && pTemplate->m_SpreadEffect)
 			{
 				float accuracy = info->accuracy;
-				float spread = 1.0 - accuracy;
+				float spread = GCORE_REAL(1.0) - accuracy;
 				spread += pTemplate->m_MaxSpreadConeAngle;
-				accuracy = 1.0 - spread;
+				accuracy = GCORE_REAL(1.0) - spread;
 				info->accuracy = accuracy;
 			}
 			return true;

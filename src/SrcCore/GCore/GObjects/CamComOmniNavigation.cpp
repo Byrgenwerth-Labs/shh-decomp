@@ -16,7 +16,7 @@ template void TArray<IInstancePtr<ICharacter> >::Clear();
 #include "../../GScriptCore/ScriptCharacter.h"
 #include "PC/StdMathMatrix_pc.hpp"
 #include "ICameraControl.h"
-
+#include "GCoreReal.h"
 
 
 
@@ -1701,17 +1701,17 @@ bool TCamComOmniNavigation::IsTargetInvisible(IObject* pObj) // FUNCTION: SHH 0x
 
 
 
-TCosAccel::TCosAccel(float duration) // FUNCTION: SHH 0x10831210 // STUB: SHH360 0x8275d2c8
+TCosAccel::TCosAccel(float duration) // FUNCTION: SHH 0x10831210 // FUNCTION: SHH360 0x8275d2c8
 {
 	Init(duration);
 }
 
 
 
-void TCosAccel::Init(float duration) // FUNCTION: SHH 0x10831230 // STUB: SHH360 0x8275c140
+void TCosAccel::Init(float duration) // FUNCTION: SHH 0x10831230 // FUNCTION: SHH360 0x8275c140
 {
 	t = 0.0f;
-	durRecip = static_cast<float>(1.0 / duration);
+	durRecip = static_cast<float>(GCORE_REAL(1.0) / duration);
 }
 
 
@@ -1740,7 +1740,7 @@ bool TCosAccel::TweenOut(float elapsed) // FUNCTION: SHH 0x10831360 // FUNCTION:
 
 
 
-TEnemyFocus::TEnemyFocus(ICharacter* pCharacter, const TVector& hub, float trackSpeed) // FUNCTION: SHH 0x10831400 // STUB: SHH360 0x8275e160
+TEnemyFocus::TEnemyFocus(ICharacter* pCharacter, const TVector& hub, float trackSpeed) // FUNCTION: SHH 0x10831400 // FUNCTION: SHH360 0x8275e160
 	: charId(pCharacter->GetID()), bTracking(true)
 {
 
@@ -1876,7 +1876,7 @@ bool TEnemyFocus::ShouldCameraTrack(ICharacter* pPlayer, const TProximity& range
 
 
 
-void TEnemyArray::Init(float initSpeed, float _trackSpeed) // FUNCTION: SHH 0x10831b80 // STUB: SHH360 0x82760018
+void TEnemyArray::Init(float initSpeed, float _trackSpeed) // FUNCTION: SHH 0x10831b80 // FUNCTION: SHH360 0x82760018
 {
 	trackTimer = 0.0f;
 	trackSpeed = _trackSpeed;

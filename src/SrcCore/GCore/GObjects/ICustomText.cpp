@@ -725,7 +725,7 @@ bool ICustomTextManager::Init() // FUNCTION: SHH 0x10286de0 // FUNCTION: SHH360 
 }
 
 
-void ICustomTextManager::InitInLevel() // FUNCTION: SHH 0x10286e40 // STUB: SHH360 0x823748e8
+void ICustomTextManager::InitInLevel() // FUNCTION: SHH 0x10286e40 // FUNCTION: SHH360 0x823748e8
 {
 	for (int i = 0; i < m_fonts.Length(); ++i)
 	{
@@ -1111,9 +1111,9 @@ template void TPropertyTemplateBase<TProperty_GroupList<TCustomText>, TCustomTex
 template void TPropertyTemplateBase<TProperty_GroupList<TCustomText>, TCustomText, TProperty_GroupInterface, TCustomText*>::Serialize(TArchive&, void*, void*, short);
 // FUNCTION: SHH 0x1028e3d0 ?Constrain@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTCustomText@@@@UTCustomText@@UTProperty_GroupInterface@@PAU2@@@UAEXPAXF@Z // FUNCTION: SHH360 0x823727f8
 template void TPropertyTemplateBase<TProperty_GroupList<TCustomText>, TCustomText, TProperty_GroupInterface, TCustomText*>::Constrain(void*, short);
-// FUNCTION: SHH 0x1028e480 ?GetList@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTCustomText@@@@UTCustomText@@UTProperty_GroupInterface@@PAU2@@@MBEAAU?$TArray@UTCustomText@@@@QAX@Z // STUB: SHH360 0x82372898
+// FUNCTION: SHH 0x1028e480 ?GetList@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTCustomText@@@@UTCustomText@@UTProperty_GroupInterface@@PAU2@@@MBEAAU?$TArray@UTCustomText@@@@QAX@Z // FUNCTION: SHH360 0x82372898
 template TArray<TCustomText>& TPropertyTemplateBase<TProperty_GroupList<TCustomText>, TCustomText, TProperty_GroupInterface, TCustomText*>::GetList(void* const)const ;
-// FUNCTION: SHH 0x1028e4e0 ?GetData@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTCustomText@@@@UTCustomText@@UTProperty_GroupInterface@@PAU2@@@MBEAAUTCustomText@@QAXF@Z // STUB: SHH360 0x82372918
+// FUNCTION: SHH 0x1028e4e0 ?GetData@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTCustomText@@@@UTCustomText@@UTProperty_GroupInterface@@PAU2@@@MBEAAUTCustomText@@QAXF@Z // FUNCTION: SHH360 0x82372918
 template TCustomText& TPropertyTemplateBase<TProperty_GroupList<TCustomText>, TCustomText, TProperty_GroupInterface, TCustomText*>::GetData(void* const, short)const ;
 // FUNCTION: SHH 0x1028e5a0 ?IsEqualItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTCustomText@@@@UTCustomText@@UTProperty_GroupInterface@@PAU2@@@MAE_NPAXPAUTProperty@@00F@Z // FUNCTION: SHH360 0x82372a40
 template bool TPropertyTemplateBase<TProperty_GroupList<TCustomText>, TCustomText, TProperty_GroupInterface, TCustomText*>::IsEqualItem(void*, TProperty*, void*, void*, short);

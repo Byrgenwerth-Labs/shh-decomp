@@ -1,6 +1,6 @@
 #include "WpnComShootAuto.h"
 #include "TXMLPropertyFormatter.hpp"
-
+#include "GCoreReal.h"
 
 
 
@@ -41,7 +41,7 @@ TWeaponComponentShootAuto::~TWeaponComponentShootAuto() // FUNCTION: SHH 0x1046a
 
 
 
-bool TWeaponComponentShootAuto::BeginAction(const int actionToFulfill, void* actionData) // FUNCTION: SHH 0x1046a110 // STUB: SHH360 0x824bf570
+bool TWeaponComponentShootAuto::BeginAction(const int actionToFulfill, void* actionData) // FUNCTION: SHH 0x1046a110 // FUNCTION: SHH360 0x824bf570
 {
 	int fireGroup;
 	switch (actionToFulfill)
@@ -71,7 +71,7 @@ bool TWeaponComponentShootAuto::BeginAction(const int actionToFulfill, void* act
 				m_AutomaticInaccuracy += m_AutomaticFireAccuracyDecrementAmount;
 				if (m_AutomaticInaccuracy > m_AutomaticMaximumInaccuracy)
 					m_AutomaticInaccuracy = m_AutomaticMaximumInaccuracy;
-				accuracy *= 1.0 - m_AutomaticInaccuracy;
+				accuracy *= GCORE_REAL(1.0) - m_AutomaticInaccuracy;
 			}
 
 			m_AutomaticFireLastShotElapsed = 0.0f;
@@ -162,7 +162,7 @@ void TWeaponComponentShootAuto::InitInLevel() // FUNCTION: SHH 0x1046a4b0 // FUN
 	TWeaponComponentShoot::InitInLevel();
 }
 
-bool TWeaponComponentShootAuto::Question(eWeaponQuestions questionAsked, void* questionData) // FUNCTION: SHH 0x1046a4d0 // STUB: SHH360 0x824bf7f0
+bool TWeaponComponentShootAuto::Question(eWeaponQuestions questionAsked, void* questionData) // FUNCTION: SHH 0x1046a4d0 // FUNCTION: SHH360 0x824bf7f0
 {
 	switch (questionAsked)
 	{
@@ -172,7 +172,7 @@ bool TWeaponComponentShootAuto::Question(eWeaponQuestions questionAsked, void* q
 			TWeaponAccuracyQuestionInfo* pInfo = static_cast<TWeaponAccuracyQuestionInfo*>(questionData);
 			if (pInfo->group == GetFireGroup() && pInfo->mode == 3)
 			{
-				pInfo->accuracy *= 1.0 - m_AutomaticInaccuracy;
+				pInfo->accuracy *= GCORE_REAL(1.0) - m_AutomaticInaccuracy;
 				return TWeaponComponentShoot::Question(questionAsked, questionData);
 			}
 		}

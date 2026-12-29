@@ -15,7 +15,7 @@
 #include "../../SrcCore/GCore/AIStimulusMgr.h"
 #include "GO.h"
 #include "SHV_SequenceCategories.h"
-
+#include "GCoreReal.h"
 // FUNCTION: SHH 0x10a21250 ?Construct@?$TScriptCharacterDefImpl@Uchar_script_Nurse@@@scripting@@UAEPAUTScriptCharacter@2@XZ // FUNCTION: SHH360 0x82d62468
 static scripting::TScriptCharacterDefImpl<char_script_Nurse> tmp_cs_Nurse_("Nurse"); // FUNCTION: SHH360 0x82d62368
 bool char_script_Nurse::m_unDeadStripped;
@@ -63,7 +63,7 @@ void char_script_Nurse::PreCache() // FUNCTION: SHH 0x10a1d9c0 // FUNCTION: SHH3
 { parent::PreCache(); SCRIPT_CHARACTER_CONTEXT(char_script_Nurse);
 	c.SoundPreCache("nurse");
 }
-void char_script_Nurse::InitScript() // FUNCTION: SHH 0x10a1d9f0 // STUB: SHH360 0x82d63db0
+void char_script_Nurse::InitScript() // FUNCTION: SHH 0x10a1d9f0 // FUNCTION: SHH360 0x82d63db0
 {
 	parent::InitScript(); SCRIPT_CHARACTER_CONTEXT(char_script_Nurse);
 	c.SoundCache("nurse", -1);
@@ -111,7 +111,7 @@ void char_script_Nurse::InitScript() // FUNCTION: SHH 0x10a1d9f0 // STUB: SHH360
 	c.AI_GetEvents().AttachScript(AIEVENT_HeardNoise, TIDStringLiteral("NoiseHeard"));
 	c.AI_GetEvents().AttachScript(AIEVENT_NewThreatSpotted, TIDStringLiteral("ThreatSpotted"));
 
-	c.baseGrowingBoundSet = c.GrowingBound_Create(c.CharacterBound_GetRadius() * 1.5, 0.0f, 5, 0.0f);
+	c.baseGrowingBoundSet = c.GrowingBound_Create(c.CharacterBound_GetRadius() * GCORE_REAL(1.5), 0.0f, 5, 0.0f);
 	c.nurseGrowingR4BoundSet = c.GrowingBound_Create(c.CharacterBound_GetRadius() * 2.0f, 0.0f, 10, 0.0f);
 
 	c.iCurrentWatch = 5;

@@ -10,7 +10,7 @@
 #include "GO.h"
 #include "IObject.h"
 #include "SHV_SequenceCategories.h"
-
+#include "GCoreReal.h"
 
 
 // FUNCTION: SHH 0x10a43580 ?Construct@?$TScriptCharacterDefImpl@Uchar_script_Siam@@@scripting@@UAEPAUTScriptCharacter@2@XZ // FUNCTION: SHH360 0x82d7abc8
@@ -259,7 +259,7 @@ void char_script_Siam::TickStateManager(float elapsed) // FUNCTION: SHH 0x10a3fb
 
 
 
-void char_script_Siam::UpdateVariables(float elapsed) // FUNCTION: SHH 0x10a3fbb0 // STUB: SHH360 0x82d7bbd0
+void char_script_Siam::UpdateVariables(float elapsed) // FUNCTION: SHH 0x10a3fbb0 // FUNCTION: SHH360 0x82d7bbd0
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Siam);
 	parent::UpdateVariables(elapsed);
@@ -268,7 +268,7 @@ void char_script_Siam::UpdateVariables(float elapsed) // FUNCTION: SHH 0x10a3fbb
 	float rDegsToFacing = c.AI_GetAngleToFacing(vToTarget);
 	c.rDegToPlayerFacing = MAbs(rDegsToFacing);
 	TVector vIntendedFacing;
-	TVector vIntendedFacingDebug(vIntendedFacing.x, vIntendedFacing.y + 2.0, vIntendedFacing.z + 50.0);
+	TVector vIntendedFacingDebug(vIntendedFacing.x, vIntendedFacing.y + GCORE_REAL(2.0), vIntendedFacing.z + GCORE_REAL(50.0));
 	if (c.bRetreatingToResetArmor && c.Siam_CanRetreat(60.0f))
 	{
 		vIntendedFacing = c.Siam_GetRetreatDir();
@@ -357,7 +357,7 @@ void char_script_Siam::ExecuteConditionalScripts(float elapsed) // FUNCTION: SHH
 
 
 
-void char_script_Siam::UpdateSiamFacing() // FUNCTION: SHH 0x10a40260 // STUB: SHH360 0x82d7c088
+void char_script_Siam::UpdateSiamFacing() // FUNCTION: SHH 0x10a40260 // FUNCTION: SHH360 0x82d7c088
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Siam);
 	static TVector vOriginalFacing;
@@ -445,18 +445,18 @@ void char_script_Siam::UpdateSiamFacing() // FUNCTION: SHH 0x10a40260 // STUB: S
 		else if (bHasTarget)
 			fStartToDesAngle = c.AI_GetAngleBetweenFacings(vOriginalFacing, vToTarget);
 		if (c.IsCurSequence(c.sTurnR) && fStartToDesAngle < 0.0)
-			fStartToDesAngle += 360.0;
+			fStartToDesAngle += GCORE_REAL(360.0);
 		else if (c.IsCurSequence(c.sTurnL) && fStartToDesAngle > 0.0)
-			fStartToDesAngle += -360.0;
+			fStartToDesAngle += -GCORE_REAL(360.0);
 		if (MAbs(fStartToCurAngle) >= MAbs(fStartToDesAngle))
 			bTurningSameDir = false;
 		if (c.bNMareInTurnSeq && bTurningSameDir)
 		{
 			float fActualAngle = fStartToDesAngle;
 			if (rMult == -1.0 && fStartToDesAngle < 0.0)
-				fActualAngle = fStartToDesAngle + 360.0;
+				fActualAngle = fStartToDesAngle + GCORE_REAL(360.0);
 			else if (rMult == 1.0 && fStartToDesAngle > 0.0)
-				fActualAngle = fStartToDesAngle + -360.0;
+				fActualAngle = fStartToDesAngle + -GCORE_REAL(360.0);
 			float rPerc = c.GetRotationAnimAmountComplete(rTurnAmount);
 			float rAmtToRot = fActualAngle * rPerc;
 			TVector vUp(0.0f, 1.0f, 0.0f);

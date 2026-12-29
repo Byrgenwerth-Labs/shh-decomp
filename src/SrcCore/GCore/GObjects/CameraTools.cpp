@@ -9,7 +9,7 @@ static const double kTwoPi = 6.28318530717958647692f;
 static const double kNegativePi = -3.14159265358979323846f;
 static const double kControlDeadZone = 0.1f;
 static const double kControlInputRange = 0.8f;
-
+#include "GCoreReal.h"
 
 
 
@@ -398,24 +398,24 @@ float GetVectorAngleOnPlane(const TVector& _v1, const TVector& _v2, const TVecto
 
 
 
-void ApplyRotation(TMatrix4& aMatrix, const TVector& vAxis, float fRadians) // FUNCTION: SHH 0x10488cb0 // STUB: SHH360 0x824d4008
+void ApplyRotation(TMatrix4& aMatrix, const TVector& vAxis, float fRadians) // FUNCTION: SHH 0x10488cb0 // FUNCTION: SHH360 0x824d4008
 {
 	float S = MSin(fRadians);
 	float C = MCos(fRadians);
 
 	TMatrix4 aMatrixRotation(true);
 
-	aMatrixRotation.rx.x = vAxis.x * vAxis.x * (1.0 - C) + C;
-	aMatrixRotation.rx.y = vAxis.x * vAxis.y * (1.0 - C) - vAxis.z * S;
-	aMatrixRotation.rx.z = vAxis.x * vAxis.z * (1.0 - C) + vAxis.y * S;
+	aMatrixRotation.rx.x = vAxis.x * vAxis.x * (GCORE_REAL(1.0) - C) + C;
+	aMatrixRotation.rx.y = vAxis.x * vAxis.y * (GCORE_REAL(1.0) - C) - vAxis.z * S;
+	aMatrixRotation.rx.z = vAxis.x * vAxis.z * (GCORE_REAL(1.0) - C) + vAxis.y * S;
 
-	aMatrixRotation.ry.x = vAxis.x * vAxis.y * (1.0 - C) + vAxis.z * S;
-	aMatrixRotation.ry.y = vAxis.y * vAxis.y * (1.0 - C) + C;
-	aMatrixRotation.ry.z = vAxis.y * vAxis.z * (1.0 - C) - vAxis.x * S;
+	aMatrixRotation.ry.x = vAxis.x * vAxis.y * (GCORE_REAL(1.0) - C) + vAxis.z * S;
+	aMatrixRotation.ry.y = vAxis.y * vAxis.y * (GCORE_REAL(1.0) - C) + C;
+	aMatrixRotation.ry.z = vAxis.y * vAxis.z * (GCORE_REAL(1.0) - C) - vAxis.x * S;
 
-	aMatrixRotation.rz.x = vAxis.x * vAxis.z * (1.0 - C) - vAxis.y * S;
-	aMatrixRotation.rz.y = vAxis.y * vAxis.z * (1.0 - C) + vAxis.x * S;
-	aMatrixRotation.rz.z = vAxis.z * vAxis.z * (1.0 - C) + C;
+	aMatrixRotation.rz.x = vAxis.x * vAxis.z * (GCORE_REAL(1.0) - C) - vAxis.y * S;
+	aMatrixRotation.rz.y = vAxis.y * vAxis.z * (GCORE_REAL(1.0) - C) + vAxis.x * S;
+	aMatrixRotation.rz.z = vAxis.z * vAxis.z * (GCORE_REAL(1.0) - C) + C;
 
 	aMatrix *= aMatrixRotation;
 }

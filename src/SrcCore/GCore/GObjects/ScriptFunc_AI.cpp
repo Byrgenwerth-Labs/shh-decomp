@@ -31,7 +31,7 @@
 #include "../AIPathFinder.h"
 #include "../ICoverHint.h"
 #include "../AITarget.h"
-
+#include "GCoreReal.h"
 
 
 
@@ -516,7 +516,7 @@ void scripting::TScriptCharacter::AI_TriggerBestHint(int id1, int id2, const TVe
 
 
 
-void scripting::TScriptCharacter::AI_TriggerBestHint(int* hintIDArray, int numHints, const TVector& vAvoidPos, int* pOptionalCharacter) // FUNCTION: SHH 0x1059d1e0 // STUB: SHH360 0x8258dc90
+void scripting::TScriptCharacter::AI_TriggerBestHint(int* hintIDArray, int numHints, const TVector& vAvoidPos, int* pOptionalCharacter) // FUNCTION: SHH 0x1059d1e0 // FUNCTION: SHH360 0x8258dc90
 {
 	TVector vToAvoidPosNM = (vAvoidPos - m_owner->Mtx_GetPosition()).Normal();
 
@@ -538,7 +538,7 @@ void scripting::TScriptCharacter::AI_TriggerBestHint(int* hintIDArray, int numHi
 
 
 			float fDot = vToHintNM ^ vToAvoidPosNM;
-			float fRank = 1.0 - fDot;
+			float fRank = GCORE_REAL(1.0) - fDot;
 			if (fRank > fBestRank)
 			{
 				bestID = hintIDArray[iID];

@@ -12,7 +12,7 @@ void TGlow::PreCache() // FUNCTION: SHH 0x10738370 // FUNCTION: SHH360 0x826ad69
 {
 	if (!m_strTexture.IsEmpty())
 	{
-
+#include "GCoreReal.h"
 		IStandard->base.pIF->Res()->PreCache(static_cast<const TFileName&>(m_strTexture), RESOURCETYPE_TEXTURE, 0);
 	}
 }
@@ -29,7 +29,7 @@ bool TGlow::Init() // FUNCTION: SHH 0x10738420 // FUNCTION: SHH360 0x826aded0
 	}
 	return true;
 }
-void TGlow::InitParticle(TFXParticleBasic* pGlow) // FUNCTION: SHH 0x107385d0 // STUB: SHH360 0x826ad718
+void TGlow::InitParticle(TFXParticleBasic* pGlow) // FUNCTION: SHH 0x107385d0 // FUNCTION: SHH360 0x826ad718
 {
 	ASSERT(pGlow);
 
@@ -39,7 +39,7 @@ void TGlow::InitParticle(TFXParticleBasic* pGlow) // FUNCTION: SHH 0x107385d0 //
 	pGlow->wsAge = 0.0f;
 	pGlow->wsLifetime = 0.0f;
 	pGlow->wsColor.Set(m_rgbTint);
-	pGlow->wsColor.a = static_cast<unsigned char>(m_fAlpha * 255.0);
+	pGlow->wsColor.a = static_cast<unsigned char>(m_fAlpha * GCORE_REAL(255.0));
 	pGlow->wsFrame = 0;
 	pGlow->wsSize = m_fSize;
 	pGlow->wsVel.Set(0.0f, 0.0f, 0.0f);
@@ -240,7 +240,7 @@ void ILensGlow::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList) // FUNCTIO
 		dList.Add(new TInstRenderDataLensFlare(&m_aGlowData, m_nNumberOfGlows, m_fDistance, m_fEndAlpha, m_fEndSize, m_bShowDistanceMarker));
 	else
 		dList.Add(new TInstRenderDataLensFlare(&m_aGlowData, m_nNumberOfGlows, m_fDistance, m_bShowDistanceMarker));
-}void ILensGlow::Tick(const TGTickParams& params) // FUNCTION: SHH 0x10739750 // STUB: SHH360 0x826ae7e8
+}void ILensGlow::Tick(const TGTickParams& params) // FUNCTION: SHH 0x10739750 // FUNCTION: SHH360 0x826ae7e8
 {
 	IObject::Tick(params);
 	m_tmCamera = TGO::GetCamera()->Mtx_GetWorld();
@@ -262,10 +262,10 @@ void ILensGlow::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList) // FUNCTIO
 			else
 				pParticle->wsSize = InterpValues(MathMin(m_pParticleList->wsSize, m_fEndSize), MathMax(m_pParticleList->wsSize, m_fEndSize), 1.0f - value);
 
-			if (static_cast<unsigned char>(m_fEndAlpha * 255.0))
-				pParticle->wsColor.a = InterpValues(MMin(m_pParticleList->wsColor.a, static_cast<unsigned char>(m_fEndAlpha * 255.0)), MMax(m_pParticleList->wsColor.a, static_cast<unsigned char>(m_fEndAlpha * 255.0)), value);
+			if (static_cast<unsigned char>(m_fEndAlpha * GCORE_REAL(255.0)))
+				pParticle->wsColor.a = InterpValues(MMin(m_pParticleList->wsColor.a, static_cast<unsigned char>(m_fEndAlpha * GCORE_REAL(255.0))), MMax(m_pParticleList->wsColor.a, static_cast<unsigned char>(m_fEndAlpha * GCORE_REAL(255.0))), value);
 			else
-				pParticle->wsColor.a = InterpValues(MMin(m_pParticleList->wsColor.a, static_cast<unsigned char>(m_fEndAlpha * 255.0)), MMax(m_pParticleList->wsColor.a, static_cast<unsigned char>(m_fEndAlpha * 255.0)), 1.0f - value);
+				pParticle->wsColor.a = InterpValues(MMin(m_pParticleList->wsColor.a, static_cast<unsigned char>(m_fEndAlpha * GCORE_REAL(255.0))), MMax(m_pParticleList->wsColor.a, static_cast<unsigned char>(m_fEndAlpha * GCORE_REAL(255.0))), 1.0f - value);
 		}
 
 		pParticle = pParticle->Next();

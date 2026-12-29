@@ -6,7 +6,7 @@
 #include "SHV_NightmareState_Death.h"
 #include "SHV_SmogState_Idle.h"
 #include "SHV_SmogState_Nav.h"
-
+#include "GCoreReal.h"
 // FUNCTION: SHH 0x109db930 ?Init@?$TScriptState_nightmare_death@Uchar_script_Smog@@@@UAEXXZ // FUNCTION: SHH360 0x82d31ea8
 template void TScriptState_nightmare_death<char_script_Smog>::Init();
 // FUNCTION: SHH 0x109db950 ?Enter@?$TScriptState_nightmare_death@Uchar_script_Smog@@@@UAEXXZ // FUNCTION: SHH360 0x82d31eb0
@@ -108,7 +108,7 @@ void char_script_Smog::PreCache() // FUNCTION: SHH 0x109d8d60 // FUNCTION: SHH36
 
 
 
-void char_script_Smog::InitScript() // FUNCTION: SHH 0x109d8f40 // STUB: SHH360 0x82d32cf8
+void char_script_Smog::InitScript() // FUNCTION: SHH 0x109d8f40 // FUNCTION: SHH360 0x82d32cf8
 {
 	parent::InitScript(); SCRIPT_CHARACTER_CONTEXT(char_script_Smog);
 	c.SoundCache("smog", -1);
@@ -129,7 +129,7 @@ void char_script_Smog::InitScript() // FUNCTION: SHH 0x109d8f40 // STUB: SHH360 
 		c.Stun_SetRegenRate(1.5f);
 	}
 
-	c.baseGrowingBoundSet = c.GrowingBound_Create(c.CharacterBound_GetRadius() * 1.5, 0.0f, 5, 0.0f);
+	c.baseGrowingBoundSet = c.GrowingBound_Create(c.CharacterBound_GetRadius() * GCORE_REAL(1.5), 0.0f, 5, 0.0f);
 	c.RemoveCharacterBoundFromWorld();
 	m_basicBoundHandle = c.CreateBoundToOffsetCharacterProxyBoundCapsule(true, 17.0f, TVector(0.0f, 17.0f, 0.0f), TVector(0.0f, 55.0f, 0.0f), TVector::ZERO);
 	m_headBoundHandle = c.CreateBoundToBoneCharacterProxyBoundSphere(true, 20.0f, TIDStringLiteral("bind_spine2Front"), TVector(0.0f, 0.0f, 0.0f));

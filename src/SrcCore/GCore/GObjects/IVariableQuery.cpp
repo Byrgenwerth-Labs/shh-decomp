@@ -1075,7 +1075,7 @@ void IVariableQuery::TVariableQuery::Prop_Serialize_Random(TScriptDef* pScriptDe
 
 
 
-void IVariableQuery::TVariableQuery::Init(IVariableQuery* pOwner) // FUNCTION: SHH 0x1084fe10 // STUB: SHH360 0x827738b8
+void IVariableQuery::TVariableQuery::Init(IVariableQuery* pOwner) // FUNCTION: SHH 0x1084fe10 // FUNCTION: SHH360 0x827738b8
 {
 	m_pOwner = pOwner;
 	m_OperationType = -1;
@@ -1321,10 +1321,10 @@ template void TPropertyTemplateBase<TProperty_GroupList<IVariableQuery::TVariabl
 // FUNCTION: SHH 0x10852bd0 ?Constrain@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTVariableQuery@IVariableQuery@@@@UTVariableQuery@IVariableQuery@@UTProperty_GroupInterface@@PAU23@@@UAEXPAXF@Z // FUNCTION: SHH360 0x827743b0
 template void TPropertyTemplateBase<TProperty_GroupList<IVariableQuery::TVariableQuery>, IVariableQuery::TVariableQuery, TProperty_GroupInterface, IVariableQuery::TVariableQuery*>::Constrain(void*, short);
 
-// FUNCTION: SHH 0x10852c80 ?GetList@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTVariableQuery@IVariableQuery@@@@UTVariableQuery@IVariableQuery@@UTProperty_GroupInterface@@PAU23@@@MBEAAU?$TArray@UTVariableQuery@IVariableQuery@@@@QAX@Z // STUB: SHH360 0x82774450
+// FUNCTION: SHH 0x10852c80 ?GetList@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTVariableQuery@IVariableQuery@@@@UTVariableQuery@IVariableQuery@@UTProperty_GroupInterface@@PAU23@@@MBEAAU?$TArray@UTVariableQuery@IVariableQuery@@@@QAX@Z // FUNCTION: SHH360 0x82774450
 template TArray<IVariableQuery::TVariableQuery>& TPropertyTemplateBase<TProperty_GroupList<IVariableQuery::TVariableQuery>, IVariableQuery::TVariableQuery, TProperty_GroupInterface, IVariableQuery::TVariableQuery*>::GetList(void* const) const;
 
-// FUNCTION: SHH 0x10852ce0 ?GetData@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTVariableQuery@IVariableQuery@@@@UTVariableQuery@IVariableQuery@@UTProperty_GroupInterface@@PAU23@@@MBEAAUTVariableQuery@IVariableQuery@@QAXF@Z // STUB: SHH360 0x827744d0
+// FUNCTION: SHH 0x10852ce0 ?GetData@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTVariableQuery@IVariableQuery@@@@UTVariableQuery@IVariableQuery@@UTProperty_GroupInterface@@PAU23@@@MBEAAUTVariableQuery@IVariableQuery@@QAXF@Z // FUNCTION: SHH360 0x827744d0
 template IVariableQuery::TVariableQuery& TPropertyTemplateBase<TProperty_GroupList<IVariableQuery::TVariableQuery>, IVariableQuery::TVariableQuery, TProperty_GroupInterface, IVariableQuery::TVariableQuery*>::GetData(void* const, short) const;
 
 // FUNCTION: SHH 0x10852da0 ?IsEqualItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTVariableQuery@IVariableQuery@@@@UTVariableQuery@IVariableQuery@@UTProperty_GroupInterface@@PAU23@@@MAE_NPAXPAUTProperty@@00F@Z // FUNCTION: SHH360 0x827745f8

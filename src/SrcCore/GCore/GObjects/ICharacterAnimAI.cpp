@@ -13,7 +13,7 @@
 #include "../../GScriptCore/ScriptCharacter.h"
 #include "StdDynArray.hpp"
 #include "GOTypes.h"
-
+#include "GCoreReal.h"
 
 
 
@@ -105,7 +105,7 @@ float TSimpleADSR::GetValueAtTime(float time) // FUNCTION: SHH 0x1055e870 // FUN
 
 
 
-inline float TSimpleLFO::GetValueAtTime(float time) // FUNCTION: SHH 0x1055e9d0 // STUB: SHH360 0x82562588
+inline float TSimpleLFO::GetValueAtTime(float time) // FUNCTION: SHH 0x1055e9d0 // FUNCTION: SHH360 0x82562588
 {
 	if (m_type == LFO_NONE)
 	{
@@ -129,18 +129,18 @@ inline float TSimpleLFO::GetValueAtTime(float time) // FUNCTION: SHH 0x1055e9d0 
 				phase = -1.0f;
 			break;
 		case LFO_TRIANGLE:
-			int quadrant = static_cast<int>(phase * 4.0);
+			int quadrant = static_cast<int>(phase * GCORE_REAL(4.0));
 			switch (quadrant)
 			{
 			case 1:
 			case 2:
-				phase = 0.5 - phase;
+				phase = GCORE_REAL(0.5) - phase;
 				break;
 			case 3:
-				phase -= 1.0;
+				phase -= GCORE_REAL(1.0);
 				break;
 			}
-			phase /= 0.25;
+			phase /= GCORE_REAL(0.25);
 		}
 		return phase * m_amplitude + m_median;
 	}

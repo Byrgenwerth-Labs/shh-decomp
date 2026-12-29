@@ -40,7 +40,7 @@ bool ICinematicsManager::Init() // FUNCTION: SHH 0x10758ae0 // FUNCTION: SHH360 
 }
 #include "DialogueEngine.h"
 #include "../../../Slayer/StdAudio/Compat/TSoundAPI.h"
-
+#include "GCoreReal.h"
 
 
 
@@ -490,14 +490,14 @@ void ICinematicsManager::GetEventList(const TArray<TCineEventInfo>*& pdEvent) //
 	pdEvent = &m_dEvent;
 }
 
-void TFullScreenFade::Tick(float elapsed) // FUNCTION: SHH 0x1075a1c0 // STUB: SHH360 0x826c4b58
+void TFullScreenFade::Tick(float elapsed) // FUNCTION: SHH 0x1075a1c0 // FUNCTION: SHH360 0x826c4b58
 {
 	if (m_time >= m_fadeTime && m_fadeToColor.a == 0.0)
 		return;
 
 	float percent = m_time / m_fadeTime;
 	percent = MClamp(percent, 0.0f, 1.0f);
-	TRGBA color = m_fadeToColor * percent + m_fadeFromColor * (1.0 - percent);
+	TRGBA color = m_fadeToColor * percent + m_fadeFromColor * (GCORE_REAL(1.0) - percent);
 	TRnd2DPrim::FullScreenRectangle(color, true, 0.0f, false, TRndScene::GetDefaultUI2DListID());
 	m_time += elapsed;
 }

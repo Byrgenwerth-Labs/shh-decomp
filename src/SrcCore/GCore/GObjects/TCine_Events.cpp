@@ -1363,7 +1363,7 @@ bool TCine_AnimationTrigger::DoEvent(IObject* pOwner, float fBeginTime, float fE
 	return bReturn;
 }
 
-bool TCine_AnimationTrigger::UpdatePreview(IEntity* pOwner, float fBeginTime, float fEndTime) // FUNCTION: SHH 0x10779e10 // STUB: SHH360 0x826e0740
+bool TCine_AnimationTrigger::UpdatePreview(IEntity* pOwner, float fBeginTime, float fEndTime) // FUNCTION: SHH 0x10779e10 // FUNCTION: SHH360 0x826e0740
 {
 	bool bReturn = false;
 	if (TGO::RunningEditor())
@@ -2026,7 +2026,7 @@ bool TCine_Dialog::DoEvent(IObject* pOwner, float fBeginTime, float fEndTime) //
 
 	return false;
 }
-bool TCine_Dialog::IsEventDataEqual(TCine_Event* pEvent) // FUNCTION: SHH 0x1077bd00 // STUB: SHH360 0x826e15d8
+bool TCine_Dialog::IsEventDataEqual(TCine_Event* pEvent) // FUNCTION: SHH 0x1077bd00 // FUNCTION: SHH360 0x826e15d8
 {
 	TCine_Dialog* pCineDialog = rtti_cast<TCine_Dialog>(pEvent);
 	return pCineDialog ? m_strType == pCineDialog->m_strType && m_strSpeakerTag == pCineDialog->m_strSpeakerTag && m_strListenerTag == pCineDialog->m_strListenerTag && m_strLineTag == pCineDialog->m_strLineTag : false;

@@ -30,7 +30,7 @@
 #include "IStatic.h"
 #include "../../../Slayer/StdGlobal/EGInterface.h"
 #include "../../../Slayer/StdGlobal/StdGlobalParams.h"
-
+#include "GCoreReal.h"
 
 
 
@@ -102,18 +102,18 @@ void ICharacter::UpdateDistanceToGround() // FUNCTION: SHH 0x105669c0 // FUNCTIO
 
 
 
-bool ICharacter::Movement_Drop(TVector& Movement) // FUNCTION: SHH 0x10566a10 // STUB: SHH360 0x8256b2d8
+bool ICharacter::Movement_Drop(TVector& Movement) // FUNCTION: SHH 0x10566a10 // FUNCTION: SHH360 0x8256b2d8
 {
 	Movement.Set(0.0f, 0.0f, 0.0f);
 	const TMatrix4& world = Mtx_GetWorld();
-	float traceDist = m_characterParams.fMovement_Drop_Trace_Dist + 20.0;
+	float traceDist = m_characterParams.fMovement_Drop_Trace_Dist + GCORE_REAL(20.0);
 	TVector Start = world.rl + world.ry * 20.0f;
 	TVector End = world.rl + world.ry * -m_characterParams.fMovement_Drop_Trace_Dist;
 	TCollision CollisionInfo;
 	IObject* pHitObject = 0;
 	m_onSceneGeometryLastFrame = false;
 	pScriptData->flags &= ~0x1;
-	float radius = MClamp(static_cast<float>(GetPrimaryBoundRadius() - 4.0), 0.0f, 15.0f);
+	float radius = MClamp(static_cast<float>(GetPrimaryBoundRadius() - GCORE_REAL(4.0)), 0.0f, 15.0f);
 	unsigned int flags = 0xC;
 	if (!pScriptData->m_grappleManager->IsGrappling())
 		flags |= 0x20000;
@@ -1387,7 +1387,7 @@ float ICharacter::GetBoundRadius(int boundHandle) const // FUNCTION: SHH 0x1056c
 
 }
 
-float ICharacter::GetBoundHeight(int boundHandle) const // FUNCTION: SHH 0x1056c420 // STUB: SHH360 0x8256e088
+float ICharacter::GetBoundHeight(int boundHandle) const // FUNCTION: SHH 0x1056c420 // FUNCTION: SHH360 0x8256e088
 {
 	if (!BoundExists(boundHandle))
 		return 0.0f;
@@ -1396,7 +1396,7 @@ float ICharacter::GetBoundHeight(int boundHandle) const // FUNCTION: SHH 0x1056c
 	TVector ep2;
 	m_worldCollisionRep->GetBoundEndPoint2(boundHandle, ep2);
 	if (GetBoundType(boundHandle) == BOUND_TYPE_CAPSULE)
-		return (ep2 - ep1).Length() + 2.0 * GetBoundRadius(boundHandle);
+		return (ep2 - ep1).Length() + GCORE_REAL(2.0) * GetBoundRadius(boundHandle);
 	return (ep2 - ep1).Length();
 
 

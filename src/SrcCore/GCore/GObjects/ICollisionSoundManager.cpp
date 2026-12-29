@@ -15,7 +15,7 @@
 #include "../../../Slayer/StdGlobal/StdGlobalParams.h"
 #include "../../../Slayer/StdGlobal/EGInterface.h"
 #undef PlaySound // windows.h (TXMLPropertyFormatter.hpp) maps PlaySound to PlaySoundA; the member keeps its name
-
+#include "GCoreReal.h"
 INSTANCE_IMPLEMENT(ICollisionSoundManager, IEntity) // FUNCTION: SHH 0x1083b320 // FUNCTION: SHH 0x1083b330 // FUNCTION: SHH 0x1083b340 // FUNCTION: SHH 0x1083b350 // FUNCTION: SHH 0x1083b360 // FUNCTION: SHH360 0x82766010 // FUNCTION: SHH360 0x82766020 // FUNCTION: SHH360 0x82766030 // FUNCTION: SHH360 0x82766038 // FUNCTION: SHH360 0x82766048
 
 // GLOBAL: SHH 0x118e9298
@@ -286,9 +286,9 @@ void ICollisionSoundManager::DetermineSoundPosition(const TEventParams_Bump& par
 	matrix.rl = params.m_contactPoint;
 }
 
-void ICollisionSoundManager::DetermineSoundVolume(const TEventParams_Bump& params, float& volume) // FUNCTION: SHH 0x1083c330 // STUB: SHH360 0x827661d8
+void ICollisionSoundManager::DetermineSoundVolume(const TEventParams_Bump& params, float& volume) // FUNCTION: SHH 0x1083c330 // FUNCTION: SHH360 0x827661d8
 {
-	volume = params.m_incomingVelocity.Length() / 200.0;
+	volume = params.m_incomingVelocity.Length() / GCORE_REAL(200.0);
 }
 
 void ICollisionSoundManager::PlaySound(int objectID, const TEventParams_Bump& params, const TString& entryName) // FUNCTION: SHH 0x1083c360 // STUB: SHH360 0x82769288

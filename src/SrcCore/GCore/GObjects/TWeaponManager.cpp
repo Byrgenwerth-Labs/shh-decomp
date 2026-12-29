@@ -285,7 +285,7 @@ int TWeaponManager::GetWeaponEquipType(int idx) // FUNCTION: SHH 0x1044fa80 // F
 
 
 
-int TWeaponManager::GetWeaponIDAdd(const char* weaponName) // FUNCTION: SHH 0x1044fad0 // STUB: SHH360 0x824b0d48
+int TWeaponManager::GetWeaponIDAdd(const char* weaponName) // FUNCTION: SHH 0x1044fad0 // FUNCTION: SHH360 0x824b0d48
 {
 
 	if (StrLen(weaponName) == 0)
@@ -329,7 +329,7 @@ TIDString TWeaponManager::GetWeaponNameTIDString(int idx) // FUNCTION: SHH 0x104
 	return unk1;
 }
 
-int TWeaponManager::GetWeaponID(const char* weaponName) // FUNCTION: SHH 0x1044fea0 // STUB: SHH360 0x824af2d8
+int TWeaponManager::GetWeaponID(const char* weaponName) // FUNCTION: SHH 0x1044fea0 // FUNCTION: SHH360 0x824af2d8
 {
 
 	if (StrLen(weaponName) == 0)
@@ -438,7 +438,7 @@ int TWeaponManager::GetNumWeapons() const // FUNCTION: SHH 0x104503e0 // FUNCTIO
 	return m_CurrentLevelWeapons.Length();
 }
 
-bool TWeaponManager::ReInitialize() // FUNCTION: SHH 0x10450400 // STUB: SHH360 0x824b37a0
+bool TWeaponManager::ReInitialize() // FUNCTION: SHH 0x10450400 // FUNCTION: SHH360 0x824b37a0
 {
 	m_CurrentLevelWeapons.Reset();
 	Init();
@@ -488,7 +488,7 @@ bool TWeaponManager::ReInitialize() // FUNCTION: SHH 0x10450400 // STUB: SHH360 
 	return true;
 }
 
-bool TWeaponManager::ReloadWeaponXML(const char* weaponName) // FUNCTION: SHH 0x104506b0 // STUB: SHH360 0x824b3af0
+bool TWeaponManager::ReloadWeaponXML(const char* weaponName) // FUNCTION: SHH 0x104506b0 // FUNCTION: SHH360 0x824b3af0
 {
 	TString fileName(weaponName);
 	fileName.ToLower();

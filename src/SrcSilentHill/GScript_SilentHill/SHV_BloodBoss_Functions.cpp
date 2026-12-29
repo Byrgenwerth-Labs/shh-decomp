@@ -12,7 +12,7 @@ static const int kBloodBossStunScore = 11;
 #include "../../SrcCore/GCore/GObjects/IWoundManager.h"
 #include "../../SrcCore/GCore/GObjects/IObject.h"
 #include "StdMathTrig.h"
-
+#include "GCoreReal.h"
 
 
 
@@ -115,7 +115,7 @@ void char_script_BloodBoss::BBQuadSetLevelSide() // FUNCTION: SHH 0x10937dc0 // 
 
 
 
-void char_script_BloodBoss::UpdateBBFacing() // FUNCTION: SHH 0x10938300 // STUB: SHH360 0x82cbcbe0
+void char_script_BloodBoss::UpdateBBFacing() // FUNCTION: SHH 0x10938300 // FUNCTION: SHH360 0x82cbcbe0
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_BloodBoss);
 	if (c.AI_IsDisabled())
@@ -172,9 +172,9 @@ void char_script_BloodBoss::UpdateBBFacing() // FUNCTION: SHH 0x10938300 // STUB
 		float fStartToCurAngle = c.AI_GetAngleBetweenFacings(vOriginalFacing, c.grCharFacingDir(0));
 		float fStartToDesAngle = c.AI_GetAngleBetweenFacings(vOriginalFacing, vToTarget);
 		if (c.IsCurSequence(c.sTurnR) && fStartToDesAngle < 0.0)
-			fStartToDesAngle += 360.0;
+			fStartToDesAngle += GCORE_REAL(360.0);
 		else if (c.IsCurSequence(c.sTurnL) && fStartToDesAngle > 0.0)
-			fStartToDesAngle += -360.0;
+			fStartToDesAngle += -GCORE_REAL(360.0);
 		if (MAbs(fStartToCurAngle) >= MAbs(fStartToDesAngle))
 			bTurningSameDir = false;
 		bool bInTurnSeq = c.IsCurSequence(c.sTurnL) || c.IsCurSequence(c.sTurnR);
@@ -182,9 +182,9 @@ void char_script_BloodBoss::UpdateBBFacing() // FUNCTION: SHH 0x10938300 // STUB
 		{
 			float fActualAngle = fStartToDesAngle;
 			if (rMult == -1.0 && fStartToDesAngle < 0.0)
-				fActualAngle = fStartToDesAngle + 360.0;
+				fActualAngle = fStartToDesAngle + GCORE_REAL(360.0);
 			else if (rMult == 1.0 && fStartToDesAngle > 0.0)
-				fActualAngle = fStartToDesAngle + -360.0;
+				fActualAngle = fStartToDesAngle + -GCORE_REAL(360.0);
 			float rPerc = c.GetRotationAnimAmountComplete(rTurnAmount);
 			float rAmtToRot = fActualAngle * rPerc;
 			TVector vUp(0.0f, 1.0f, 0.0f);
@@ -379,7 +379,7 @@ void char_script_BloodBoss::SetQuadOnCeiling(bool bOnCeiling) // FUNCTION: SHH 0
 
 
 
-void char_script_BloodBoss::TriggerAppropriateGoto() // FUNCTION: SHH 0x10938f50 // STUB: SHH360 0x82cbc8d0
+void char_script_BloodBoss::TriggerAppropriateGoto() // FUNCTION: SHH 0x10938f50 // FUNCTION: SHH360 0x82cbc8d0
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_BloodBoss);
 	float rHealth = c.Health_GetPoints();
@@ -414,7 +414,11 @@ void char_script_BloodBoss::TriggerAppropriateGoto() // FUNCTION: SHH 0x10938f50
 		float rLength = (vGotoPos - vPlayerPos).Length();
 		iID = c.AI_GetObjectIDByName(TIDStringLiteral("ICharacterGoto_SideBGoto"));
 		c.AI_GetPositionOfObjectByID(iID, vGotoPos);
+#ifdef _XBOX
+		if (rLength < (vGotoPos - vPlayerPos).Length())
+#else
 		if ((vGotoPos - vPlayerPos).Length() > rLength)
+#endif
 		{
 			c.iCurIBoundID = 0x14;
 			c.AI_TriggerHint(c.AI_GetObjectIDByName(TIDStringLiteral("ICharacterGoto_SideBGoto")), c.Self());
@@ -426,10 +430,6 @@ void char_script_BloodBoss::TriggerAppropriateGoto() // FUNCTION: SHH 0x10938f50
 		}
 	}
 }
-
-
-
-
 
 
 
@@ -589,15 +589,15 @@ int char_script_BloodBoss::GetBBTargBoneSet() // FUNCTION: SHH 0x10939740 // FUN
 
 
 
-
-
-
-
-void char_script_BloodBoss::UpdateBBAmbientFX() // FUNCTION: SHH 0x109398d0 // STUB: SHH360 0x82cbc168
+void char_script_BloodBoss::UpdateBBAmbientFX() // FUNCTION: SHH 0x109398d0 // FUNCTION: SHH360 0x82cbc168
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_BloodBoss);
 	float rTime = TGO::GetTotalElapsedGameTime();
+#ifdef _XBOX
+	if ((c.rBloodDripFXNextSpawnTime + c.rBloodDripFXLastSpawn) < rTime)
+#else
 	if (rTime > c.rBloodDripFXLastSpawn + c.rBloodDripFXNextSpawnTime)
+#endif
 	{
 		int iBodyPart[9];
 		int iPartsBroken = 0;

@@ -2699,9 +2699,9 @@ template void TPropertyTemplateBase<TProperty_GroupList<TTriggerEvent>, TTrigger
 template void TPropertyTemplateBase<TProperty_GroupList<TTriggerEvent>, TTriggerEvent, TProperty_GroupInterface, TTriggerEvent*>::Serialize(TArchive&, void*, void*, short);
 // FUNCTION: SHH 0x10274190 ?Constrain@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTTriggerEvent@@@@UTTriggerEvent@@UTProperty_GroupInterface@@PAU2@@@UAEXPAXF@Z // FUNCTION: SHH360 0x8235b5a0
 template void TPropertyTemplateBase<TProperty_GroupList<TTriggerEvent>, TTriggerEvent, TProperty_GroupInterface, TTriggerEvent*>::Constrain(void*, short);
-// FUNCTION: SHH 0x10274240 ?GetList@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTTriggerEvent@@@@UTTriggerEvent@@UTProperty_GroupInterface@@PAU2@@@MBEAAU?$TArray@UTTriggerEvent@@@@QAX@Z // STUB: SHH360 0x8235b640
+// FUNCTION: SHH 0x10274240 ?GetList@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTTriggerEvent@@@@UTTriggerEvent@@UTProperty_GroupInterface@@PAU2@@@MBEAAU?$TArray@UTTriggerEvent@@@@QAX@Z // FUNCTION: SHH360 0x8235b640
 template TArray<TTriggerEvent>& TPropertyTemplateBase<TProperty_GroupList<TTriggerEvent>, TTriggerEvent, TProperty_GroupInterface, TTriggerEvent*>::GetList(void* const)const ;
-// FUNCTION: SHH 0x102742a0 ?GetData@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTTriggerEvent@@@@UTTriggerEvent@@UTProperty_GroupInterface@@PAU2@@@MBEAAUTTriggerEvent@@QAXF@Z // STUB: SHH360 0x8235b6c0
+// FUNCTION: SHH 0x102742a0 ?GetData@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTTriggerEvent@@@@UTTriggerEvent@@UTProperty_GroupInterface@@PAU2@@@MBEAAUTTriggerEvent@@QAXF@Z // FUNCTION: SHH360 0x8235b6c0
 template TTriggerEvent& TPropertyTemplateBase<TProperty_GroupList<TTriggerEvent>, TTriggerEvent, TProperty_GroupInterface, TTriggerEvent*>::GetData(void* const, short)const ;
 // FUNCTION: SHH 0x10274360 ?IsEqualItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTTriggerEvent@@@@UTTriggerEvent@@UTProperty_GroupInterface@@PAU2@@@MAE_NPAXPAUTProperty@@00F@Z // FUNCTION: SHH360 0x8235b7e8
 template bool TPropertyTemplateBase<TProperty_GroupList<TTriggerEvent>, TTriggerEvent, TProperty_GroupInterface, TTriggerEvent*>::IsEqualItem(void*, TProperty*, void*, void*, short);
@@ -2741,9 +2741,9 @@ template void TPropertyTemplateBase<TProperty_GroupList<TCharacterTemplate>, TCh
 template void TPropertyTemplateBase<TProperty_GroupList<TCharacterTemplate>, TCharacterTemplate, TProperty_GroupInterface, TCharacterTemplate*>::Serialize(TArchive&, void*, void*, short);
 // FUNCTION: SHH 0x10274cc0 ?Constrain@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTCharacterTemplate@@@@UTCharacterTemplate@@UTProperty_GroupInterface@@PAU2@@@UAEXPAXF@Z // FUNCTION: SHH360 0x8235b9a0
 template void TPropertyTemplateBase<TProperty_GroupList<TCharacterTemplate>, TCharacterTemplate, TProperty_GroupInterface, TCharacterTemplate*>::Constrain(void*, short);
-// FUNCTION: SHH 0x10274d70 ?GetList@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTCharacterTemplate@@@@UTCharacterTemplate@@UTProperty_GroupInterface@@PAU2@@@MBEAAU?$TArray@UTCharacterTemplate@@@@QAX@Z // STUB: SHH360 0x8235ba40
+// FUNCTION: SHH 0x10274d70 ?GetList@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTCharacterTemplate@@@@UTCharacterTemplate@@UTProperty_GroupInterface@@PAU2@@@MBEAAU?$TArray@UTCharacterTemplate@@@@QAX@Z // FUNCTION: SHH360 0x8235ba40
 template TArray<TCharacterTemplate>& TPropertyTemplateBase<TProperty_GroupList<TCharacterTemplate>, TCharacterTemplate, TProperty_GroupInterface, TCharacterTemplate*>::GetList(void* const)const ;
-// FUNCTION: SHH 0x10274dd0 ?GetData@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTCharacterTemplate@@@@UTCharacterTemplate@@UTProperty_GroupInterface@@PAU2@@@MBEAAUTCharacterTemplate@@QAXF@Z // STUB: SHH360 0x8235bac0
+// FUNCTION: SHH 0x10274dd0 ?GetData@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTCharacterTemplate@@@@UTCharacterTemplate@@UTProperty_GroupInterface@@PAU2@@@MBEAAUTCharacterTemplate@@QAXF@Z // FUNCTION: SHH360 0x8235bac0
 template TCharacterTemplate& TPropertyTemplateBase<TProperty_GroupList<TCharacterTemplate>, TCharacterTemplate, TProperty_GroupInterface, TCharacterTemplate*>::GetData(void* const, short)const ;
 // FUNCTION: SHH 0x10274e90 ?IsEqualItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTCharacterTemplate@@@@UTCharacterTemplate@@UTProperty_GroupInterface@@PAU2@@@MAE_NPAXPAUTProperty@@00F@Z // FUNCTION: SHH360 0x8235bbe8
 template bool TPropertyTemplateBase<TProperty_GroupList<TCharacterTemplate>, TCharacterTemplate, TProperty_GroupInterface, TCharacterTemplate*>::IsEqualItem(void*, TProperty*, void*, void*, short);
@@ -2783,9 +2783,9 @@ template void TPropertyTemplateBase<TProperty_GroupList<TSpawnEngine>, TSpawnEng
 template void TPropertyTemplateBase<TProperty_GroupList<TSpawnEngine>, TSpawnEngine, TProperty_GroupInterface, TSpawnEngine*>::Serialize(TArchive&, void*, void*, short);
 // FUNCTION: SHH 0x102757f0 ?Constrain@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTSpawnEngine@@@@UTSpawnEngine@@UTProperty_GroupInterface@@PAU2@@@UAEXPAXF@Z // FUNCTION: SHH360 0x8235bda0
 template void TPropertyTemplateBase<TProperty_GroupList<TSpawnEngine>, TSpawnEngine, TProperty_GroupInterface, TSpawnEngine*>::Constrain(void*, short);
-// FUNCTION: SHH 0x102758a0 ?GetList@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTSpawnEngine@@@@UTSpawnEngine@@UTProperty_GroupInterface@@PAU2@@@MBEAAU?$TArray@UTSpawnEngine@@@@QAX@Z // STUB: SHH360 0x8235be40
+// FUNCTION: SHH 0x102758a0 ?GetList@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTSpawnEngine@@@@UTSpawnEngine@@UTProperty_GroupInterface@@PAU2@@@MBEAAU?$TArray@UTSpawnEngine@@@@QAX@Z // FUNCTION: SHH360 0x8235be40
 template TArray<TSpawnEngine>& TPropertyTemplateBase<TProperty_GroupList<TSpawnEngine>, TSpawnEngine, TProperty_GroupInterface, TSpawnEngine*>::GetList(void* const)const ;
-// FUNCTION: SHH 0x10275900 ?GetData@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTSpawnEngine@@@@UTSpawnEngine@@UTProperty_GroupInterface@@PAU2@@@MBEAAUTSpawnEngine@@QAXF@Z // STUB: SHH360 0x8235bec0
+// FUNCTION: SHH 0x10275900 ?GetData@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTSpawnEngine@@@@UTSpawnEngine@@UTProperty_GroupInterface@@PAU2@@@MBEAAUTSpawnEngine@@QAXF@Z // FUNCTION: SHH360 0x8235bec0
 template TSpawnEngine& TPropertyTemplateBase<TProperty_GroupList<TSpawnEngine>, TSpawnEngine, TProperty_GroupInterface, TSpawnEngine*>::GetData(void* const, short)const ;
 // FUNCTION: SHH 0x102759c0 ?IsEqualItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTSpawnEngine@@@@UTSpawnEngine@@UTProperty_GroupInterface@@PAU2@@@MAE_NPAXPAUTProperty@@00F@Z // FUNCTION: SHH360 0x8235bfe8
 template bool TPropertyTemplateBase<TProperty_GroupList<TSpawnEngine>, TSpawnEngine, TProperty_GroupInterface, TSpawnEngine*>::IsEqualItem(void*, TProperty*, void*, void*, short);
@@ -2825,9 +2825,9 @@ template void TPropertyTemplateBase<TProperty_GroupList<TReceiveTriggerEvent>, T
 template void TPropertyTemplateBase<TProperty_GroupList<TReceiveTriggerEvent>, TReceiveTriggerEvent, TProperty_GroupInterface, TReceiveTriggerEvent*>::Serialize(TArchive&, void*, void*, short);
 // FUNCTION: SHH 0x10276290 ?Constrain@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTReceiveTriggerEvent@@@@UTReceiveTriggerEvent@@UTProperty_GroupInterface@@PAU2@@@UAEXPAXF@Z // FUNCTION: SHH360 0x8235c1a0
 template void TPropertyTemplateBase<TProperty_GroupList<TReceiveTriggerEvent>, TReceiveTriggerEvent, TProperty_GroupInterface, TReceiveTriggerEvent*>::Constrain(void*, short);
-// FUNCTION: SHH 0x10276340 ?GetList@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTReceiveTriggerEvent@@@@UTReceiveTriggerEvent@@UTProperty_GroupInterface@@PAU2@@@MBEAAU?$TArray@UTReceiveTriggerEvent@@@@QAX@Z // STUB: SHH360 0x8235c240
+// FUNCTION: SHH 0x10276340 ?GetList@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTReceiveTriggerEvent@@@@UTReceiveTriggerEvent@@UTProperty_GroupInterface@@PAU2@@@MBEAAU?$TArray@UTReceiveTriggerEvent@@@@QAX@Z // FUNCTION: SHH360 0x8235c240
 template TArray<TReceiveTriggerEvent>& TPropertyTemplateBase<TProperty_GroupList<TReceiveTriggerEvent>, TReceiveTriggerEvent, TProperty_GroupInterface, TReceiveTriggerEvent*>::GetList(void* const)const ;
-// FUNCTION: SHH 0x102763a0 ?GetData@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTReceiveTriggerEvent@@@@UTReceiveTriggerEvent@@UTProperty_GroupInterface@@PAU2@@@MBEAAUTReceiveTriggerEvent@@QAXF@Z // STUB: SHH360 0x8235c2c0
+// FUNCTION: SHH 0x102763a0 ?GetData@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTReceiveTriggerEvent@@@@UTReceiveTriggerEvent@@UTProperty_GroupInterface@@PAU2@@@MBEAAUTReceiveTriggerEvent@@QAXF@Z // FUNCTION: SHH360 0x8235c2c0
 template TReceiveTriggerEvent& TPropertyTemplateBase<TProperty_GroupList<TReceiveTriggerEvent>, TReceiveTriggerEvent, TProperty_GroupInterface, TReceiveTriggerEvent*>::GetData(void* const, short)const ;
 // FUNCTION: SHH 0x10276460 ?IsEqualItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTReceiveTriggerEvent@@@@UTReceiveTriggerEvent@@UTProperty_GroupInterface@@PAU2@@@MAE_NPAXPAUTProperty@@00F@Z // FUNCTION: SHH360 0x8235c3e8
 template bool TPropertyTemplateBase<TProperty_GroupList<TReceiveTriggerEvent>, TReceiveTriggerEvent, TProperty_GroupInterface, TReceiveTriggerEvent*>::IsEqualItem(void*, TProperty*, void*, void*, short);
@@ -2867,9 +2867,9 @@ template void TPropertyTemplateBase<TProperty_GroupList<TSpawnLocation>, TSpawnL
 template void TPropertyTemplateBase<TProperty_GroupList<TSpawnLocation>, TSpawnLocation, TProperty_GroupInterface, TSpawnLocation*>::Serialize(TArchive&, void*, void*, short);
 // FUNCTION: SHH 0x10276e10 ?Constrain@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTSpawnLocation@@@@UTSpawnLocation@@UTProperty_GroupInterface@@PAU2@@@UAEXPAXF@Z // FUNCTION: SHH360 0x8235c5a0
 template void TPropertyTemplateBase<TProperty_GroupList<TSpawnLocation>, TSpawnLocation, TProperty_GroupInterface, TSpawnLocation*>::Constrain(void*, short);
-// FUNCTION: SHH 0x10276ec0 ?GetList@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTSpawnLocation@@@@UTSpawnLocation@@UTProperty_GroupInterface@@PAU2@@@MBEAAU?$TArray@UTSpawnLocation@@@@QAX@Z // STUB: SHH360 0x8235c640
+// FUNCTION: SHH 0x10276ec0 ?GetList@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTSpawnLocation@@@@UTSpawnLocation@@UTProperty_GroupInterface@@PAU2@@@MBEAAU?$TArray@UTSpawnLocation@@@@QAX@Z // FUNCTION: SHH360 0x8235c640
 template TArray<TSpawnLocation>& TPropertyTemplateBase<TProperty_GroupList<TSpawnLocation>, TSpawnLocation, TProperty_GroupInterface, TSpawnLocation*>::GetList(void* const)const ;
-// FUNCTION: SHH 0x10276f20 ?GetData@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTSpawnLocation@@@@UTSpawnLocation@@UTProperty_GroupInterface@@PAU2@@@MBEAAUTSpawnLocation@@QAXF@Z // STUB: SHH360 0x8235c6c0
+// FUNCTION: SHH 0x10276f20 ?GetData@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTSpawnLocation@@@@UTSpawnLocation@@UTProperty_GroupInterface@@PAU2@@@MBEAAUTSpawnLocation@@QAXF@Z // FUNCTION: SHH360 0x8235c6c0
 template TSpawnLocation& TPropertyTemplateBase<TProperty_GroupList<TSpawnLocation>, TSpawnLocation, TProperty_GroupInterface, TSpawnLocation*>::GetData(void* const, short)const ;
 // FUNCTION: SHH 0x10276fe0 ?IsEqualItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTSpawnLocation@@@@UTSpawnLocation@@UTProperty_GroupInterface@@PAU2@@@MAE_NPAXPAUTProperty@@00F@Z // FUNCTION: SHH360 0x8235c7e8
 template bool TPropertyTemplateBase<TProperty_GroupList<TSpawnLocation>, TSpawnLocation, TProperty_GroupInterface, TSpawnLocation*>::IsEqualItem(void*, TProperty*, void*, void*, short);

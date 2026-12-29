@@ -384,7 +384,7 @@ void IAnimatedMesh::QueryMessages(TArray<TString>& dMessageList) // FUNCTION: SH
 }
 
 
-void IAnimatedMesh::PlaySequence(const TString& sequenceName) // FUNCTION: SHH 0x1034c5c0 // STUB: SHH360 0x8240dd78
+void IAnimatedMesh::PlaySequence(const TString& sequenceName) // FUNCTION: SHH 0x1034c5c0 // FUNCTION: SHH360 0x8240dd78
 {
 	for (int i = 0, listLength = m_SequenceManager.m_dSequences.Length(); i < listLength; ++i)
 	{
@@ -683,7 +683,7 @@ void TMesh_SequenceManager::Init(IAnimatedMesh* pOwner, TGMMesh* pMesh) // FUNCT
 }
 
 
-void TMesh_SequenceManager::InitStartingPosition() // FUNCTION: SHH 0x1034d530 // STUB: SHH360 0x8240cbb0
+void TMesh_SequenceManager::InitStartingPosition() // FUNCTION: SHH 0x1034d530 // FUNCTION: SHH360 0x8240cbb0
 {
 	TMesh_Sequence& LastSequence = m_dSequences[m_CurrentSequenceIndex - 1];
 
@@ -704,7 +704,7 @@ void TMesh_SequenceManager::InitStartingPosition() // FUNCTION: SHH 0x1034d530 /
 
 
 
-void TMesh_SequenceManager::Tick(float elapsed) // FUNCTION: SHH 0x1034d620 // STUB: SHH360 0x8240e118
+void TMesh_SequenceManager::Tick(float elapsed) // FUNCTION: SHH 0x1034d620 // FUNCTION: SHH360 0x8240e118
 {
 	if (!m_IsAnimating)
 		return;
@@ -839,7 +839,7 @@ void TMesh_SequenceManager::GetSequenceNames(TArray<TString>& dSequenceNameList)
 
 
 
-int TMesh_SequenceManager::GetIndexOfSequence(const TString& sequenceName) // FUNCTION: SHH 0x1034dbd0 // STUB: SHH360 0x8240cc70
+int TMesh_SequenceManager::GetIndexOfSequence(const TString& sequenceName) // FUNCTION: SHH 0x1034dbd0 // FUNCTION: SHH360 0x8240cc70
 {
 	for (int i = 0, nSequences = m_dSequences.Length(); i < nSequences; ++i)
 	{
@@ -985,9 +985,9 @@ template void TPropertyTemplateBase<TProperty_GroupList<TMesh_HitReaction>, TMes
 template void TPropertyTemplateBase<TProperty_GroupList<TMesh_HitReaction>, TMesh_HitReaction, TProperty_GroupInterface, TMesh_HitReaction*>::Serialize(TArchive&, void*, void*, short);
 // FUNCTION: SHH 0x103504a0 ?Constrain@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTMesh_HitReaction@@@@UTMesh_HitReaction@@UTProperty_GroupInterface@@PAU2@@@UAEXPAXF@Z // FUNCTION: SHH360 0x8240e588
 template void TPropertyTemplateBase<TProperty_GroupList<TMesh_HitReaction>, TMesh_HitReaction, TProperty_GroupInterface, TMesh_HitReaction*>::Constrain(void*, short);
-// FUNCTION: SHH 0x10350550 ?GetList@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTMesh_HitReaction@@@@UTMesh_HitReaction@@UTProperty_GroupInterface@@PAU2@@@MBEAAU?$TArray@UTMesh_HitReaction@@@@QAX@Z // STUB: SHH360 0x8240e628
+// FUNCTION: SHH 0x10350550 ?GetList@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTMesh_HitReaction@@@@UTMesh_HitReaction@@UTProperty_GroupInterface@@PAU2@@@MBEAAU?$TArray@UTMesh_HitReaction@@@@QAX@Z // FUNCTION: SHH360 0x8240e628
 template TArray<TMesh_HitReaction>& TPropertyTemplateBase<TProperty_GroupList<TMesh_HitReaction>, TMesh_HitReaction, TProperty_GroupInterface, TMesh_HitReaction*>::GetList(void* const)const ;
-// FUNCTION: SHH 0x103505b0 ?GetData@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTMesh_HitReaction@@@@UTMesh_HitReaction@@UTProperty_GroupInterface@@PAU2@@@MBEAAUTMesh_HitReaction@@QAXF@Z // STUB: SHH360 0x8240e6a8
+// FUNCTION: SHH 0x103505b0 ?GetData@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTMesh_HitReaction@@@@UTMesh_HitReaction@@UTProperty_GroupInterface@@PAU2@@@MBEAAUTMesh_HitReaction@@QAXF@Z // FUNCTION: SHH360 0x8240e6a8
 template TMesh_HitReaction& TPropertyTemplateBase<TProperty_GroupList<TMesh_HitReaction>, TMesh_HitReaction, TProperty_GroupInterface, TMesh_HitReaction*>::GetData(void* const, short)const ;
 // FUNCTION: SHH 0x10350670 ?IsEqualItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTMesh_HitReaction@@@@UTMesh_HitReaction@@UTProperty_GroupInterface@@PAU2@@@MAE_NPAXPAUTProperty@@00F@Z // FUNCTION: SHH360 0x8240e7d0
 template bool TPropertyTemplateBase<TProperty_GroupList<TMesh_HitReaction>, TMesh_HitReaction, TProperty_GroupInterface, TMesh_HitReaction*>::IsEqualItem(void*, TProperty*, void*, void*, short);
@@ -1027,9 +1027,9 @@ template void TPropertyTemplateBase<TProperty_GroupList<TMesh_Sequence>, TMesh_S
 template void TPropertyTemplateBase<TProperty_GroupList<TMesh_Sequence>, TMesh_Sequence, TProperty_GroupInterface, TMesh_Sequence*>::Serialize(TArchive&, void*, void*, short);
 // FUNCTION: SHH 0x10350f90 ?Constrain@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTMesh_Sequence@@@@UTMesh_Sequence@@UTProperty_GroupInterface@@PAU2@@@UAEXPAXF@Z // FUNCTION: SHH360 0x8240e9e8
 template void TPropertyTemplateBase<TProperty_GroupList<TMesh_Sequence>, TMesh_Sequence, TProperty_GroupInterface, TMesh_Sequence*>::Constrain(void*, short);
-// FUNCTION: SHH 0x10351040 ?GetList@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTMesh_Sequence@@@@UTMesh_Sequence@@UTProperty_GroupInterface@@PAU2@@@MBEAAU?$TArray@UTMesh_Sequence@@@@QAX@Z // STUB: SHH360 0x8240ea88
+// FUNCTION: SHH 0x10351040 ?GetList@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTMesh_Sequence@@@@UTMesh_Sequence@@UTProperty_GroupInterface@@PAU2@@@MBEAAU?$TArray@UTMesh_Sequence@@@@QAX@Z // FUNCTION: SHH360 0x8240ea88
 template TArray<TMesh_Sequence>& TPropertyTemplateBase<TProperty_GroupList<TMesh_Sequence>, TMesh_Sequence, TProperty_GroupInterface, TMesh_Sequence*>::GetList(void* const)const ;
-// FUNCTION: SHH 0x103510a0 ?GetData@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTMesh_Sequence@@@@UTMesh_Sequence@@UTProperty_GroupInterface@@PAU2@@@MBEAAUTMesh_Sequence@@QAXF@Z // STUB: SHH360 0x8240eb08
+// FUNCTION: SHH 0x103510a0 ?GetData@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTMesh_Sequence@@@@UTMesh_Sequence@@UTProperty_GroupInterface@@PAU2@@@MBEAAUTMesh_Sequence@@QAXF@Z // FUNCTION: SHH360 0x8240eb08
 template TMesh_Sequence& TPropertyTemplateBase<TProperty_GroupList<TMesh_Sequence>, TMesh_Sequence, TProperty_GroupInterface, TMesh_Sequence*>::GetData(void* const, short)const ;
 // FUNCTION: SHH 0x10351160 ?IsEqualItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTMesh_Sequence@@@@UTMesh_Sequence@@UTProperty_GroupInterface@@PAU2@@@MAE_NPAXPAUTProperty@@00F@Z // FUNCTION: SHH360 0x8240ec30
 template bool TPropertyTemplateBase<TProperty_GroupList<TMesh_Sequence>, TMesh_Sequence, TProperty_GroupInterface, TMesh_Sequence*>::IsEqualItem(void*, TProperty*, void*, void*, short);

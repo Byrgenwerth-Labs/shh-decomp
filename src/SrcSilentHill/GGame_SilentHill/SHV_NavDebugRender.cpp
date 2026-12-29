@@ -6,7 +6,7 @@
 #include "../../SrcCore/GCore/GObjects/GO.h"
 #include "../../SrcCore/GCore/GObjects/ICameraControl.h"
 #include <math.h>
-
+#include "GCoreReal.h"
 TVector NavDbg_Primitive::NearestWorldAxis(TVector& inputvec) // FUNCTION: SHH 0x10e16740 // FUNCTION: SHH360 0x82b19988
 {
 	TVector out;
@@ -52,7 +52,7 @@ TVector NavDbg_Primitive::NearestOtherAxis(TVector& inputvec) // FUNCTION: SHH 0
 
 
 
-void NavDbg_Line::Render() // FUNCTION: SHH 0x10e16b40 // STUB: SHH360 0x82b19b20
+void NavDbg_Line::Render() // FUNCTION: SHH 0x10e16b40 // FUNCTION: SHH360 0x82b19b20
 {
 
 
@@ -61,7 +61,7 @@ void NavDbg_Line::Render() // FUNCTION: SHH 0x10e16b40 // STUB: SHH360 0x82b19b2
 	{
 		const char* pBuffer = *szName;
 		TVector loc = vFrom + (vTo - vFrom) * 0.5f;
-		loc.y += 1.0;
+		loc.y += GCORE_REAL(1.0);
 
 		if (TGO::GetCamera())
 		{
@@ -170,7 +170,7 @@ void NavDbg_Cylinder::Render() // FUNCTION: SHH 0x10e17180 // FUNCTION: SHH360 0
 
 
 
-void NavDbg_Box::Render() // FUNCTION: SHH 0x10e172e0 // STUB: SHH360 0x82b1a118
+void NavDbg_Box::Render() // FUNCTION: SHH 0x10e172e0 // FUNCTION: SHH360 0x82b1a118
 {
 
 	if (bAxisAlign)
@@ -197,7 +197,7 @@ void NavDbg_Box::Render() // FUNCTION: SHH 0x10e172e0 // STUB: SHH360 0x82b1a118
 		{
 			ICameraControlManager* pCam = rtti_cast<ICameraControlManager>(TGO::GetCamera());
 			if (pCam && pCam->GetRenderCamera())
-				TRndFont::DebugText3D(pCam->GetRenderCamera(), 1, &pBuffer, mMat.rl + mMat.ry * (fWidth * 0.5), TRGBA(1.0f, 1.0f, 1.0f, 1.0f));
+				TRndFont::DebugText3D(pCam->GetRenderCamera(), 1, &pBuffer, mMat.rl + mMat.ry * (fWidth * GCORE_REAL(0.5)), TRGBA(1.0f, 1.0f, 1.0f, 1.0f));
 		}
 	}
 
@@ -224,7 +224,7 @@ void NavDbg_Group::Render() // FUNCTION: SHH 0x10e17640 // FUNCTION: SHH360 0x82
 	Render(nNameLine);
 }
 
-void NavDbg_Group::Render(int& nNameLine) // FUNCTION: SHH 0x10e17660 // STUB: SHH360 0x82b1a440
+void NavDbg_Group::Render(int& nNameLine) // FUNCTION: SHH 0x10e17660 // FUNCTION: SHH360 0x82b1a440
 {
 	bRendered = false;
 
@@ -238,7 +238,7 @@ void NavDbg_Group::Render(int& nNameLine) // FUNCTION: SHH 0x10e17660 // STUB: S
 		cColOut = TRGBA(1.0f, 0.4f, 0.4f, 0.4f);
 
 	TString buff("%d:%s", nNameLine, *szName);
-	float fY = (float)nNameLine * 15.0 + 10.0;
+	float fY = (float)nNameLine * GCORE_REAL(15.0) + GCORE_REAL(10.0);
 
 	TRndFont::DebugText(320.0f, fY, *buff, cColOut, 0.8f);
 	nNameLine++;

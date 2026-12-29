@@ -1,4 +1,5 @@
 #include "SHV_FeralCharacter.h"
+#include "GCoreReal.h"
 #include "SHV_BaseState_Interaction.h"
 #include "SHV_FeralState_Idle.h"
 #include "SHV_FeralState_Nav.h"
@@ -18,7 +19,6 @@ static scripting::TScriptCharacterDefImpl<char_script_Feral> tmp_cs_Feral_("Fera
 	m_classInfo->m_charType1 = "Nightmare";
 	m_classInfo->m_charType2 = "Feral";
 	m_classInfo->m_categories.Add("Feral");
-
 
 
 }
@@ -57,7 +57,7 @@ void char_script_Feral::PreCache() // FUNCTION: SHH 0x1095fc50 // FUNCTION: SHH3
 	c.FX_PreCache(TIDStringLiteral("IDS_FX_FERAL_DROOL01"));
 	c.FX_PreCache(TIDStringLiteral("IDS_FX_DUST_BODY_FALL-SM"));
 }
-void char_script_Feral::InitScript() // FUNCTION: SHH 0x1095fd10 // STUB: SHH360 0x82cda0a0
+void char_script_Feral::InitScript() // FUNCTION: SHH 0x1095fd10 // FUNCTION: SHH360 0x82cda0a0
 {
 	parent::InitScript(); SCRIPT_CHARACTER_CONTEXT(char_script_Feral);
 	c.SoundCache("feral", -1);
@@ -79,18 +79,18 @@ void char_script_Feral::InitScript() // FUNCTION: SHH 0x1095fd10 // STUB: SHH360
 
 	float CombatBoundHeight = c.CombatBound_GetHeight();
 	float CombatBoundRadius = c.CombatBound_GetRadius();
-	combatBound = c.CreateBoundToOffsetCharacterProxyBoundCapsule(false, CombatBoundRadius, TVector(0.0f, CombatBoundRadius, CombatBoundHeight * 0.5), TVector(0.0f, CombatBoundRadius, CombatBoundHeight * -0.5), TVector::ZERO);
-	combatBoundStalk = c.CreateBoundToOffsetCharacterProxyBoundCapsule(false, CombatBoundRadius, TVector(CombatBoundHeight * 0.5, CombatBoundRadius, 0.0f), TVector(CombatBoundHeight * -0.5, CombatBoundRadius, 0.0f), TVector::ZERO);
+	combatBound = c.CreateBoundToOffsetCharacterProxyBoundCapsule(false, CombatBoundRadius, TVector(0.0f, CombatBoundRadius, CombatBoundHeight * GCORE_REAL(0.5)), TVector(0.0f, CombatBoundRadius, CombatBoundHeight * -GCORE_REAL(0.5)), TVector::ZERO);
+	combatBoundStalk = c.CreateBoundToOffsetCharacterProxyBoundCapsule(false, CombatBoundRadius, TVector(CombatBoundHeight * GCORE_REAL(0.5), CombatBoundRadius, 0.0f), TVector(CombatBoundHeight * -GCORE_REAL(0.5), CombatBoundRadius, 0.0f), TVector::ZERO);
 	CombatBoundHeight *= 0.6f;
-	combatBoundGrapple = c.CreateBoundToOffsetCharacterProxyBoundCapsule(false, CombatBoundRadius, TVector(0.0f, CombatBoundRadius, CombatBoundHeight * 0.5), TVector(0.0f, CombatBoundRadius, CombatBoundHeight * -0.5), TVector::ZERO);
+	combatBoundGrapple = c.CreateBoundToOffsetCharacterProxyBoundCapsule(false, CombatBoundRadius, TVector(0.0f, CombatBoundRadius, CombatBoundHeight * GCORE_REAL(0.5)), TVector(0.0f, CombatBoundRadius, CombatBoundHeight * -GCORE_REAL(0.5)), TVector::ZERO);
 	c.AddBoundToWorld(combatBound);
 	c.RemoveCombatBoundFromWorld();
 
-	c.baseGrowingBoundSet = c.GrowingBound_Create(c.CharacterBound_GetRadius() * 0.75, 0.0f, 5, 0.0f);
+	c.baseGrowingBoundSet = c.GrowingBound_Create(c.CharacterBound_GetRadius() * GCORE_REAL(0.75), 0.0f, 5, 0.0f);
 
 	float CharacterBoundHeight = c.CharacterBound_GetHeight();
 	float CharacterBoundRadius = c.CharacterBound_GetRadius();
-	worldBound = c.CreateBoundToOffsetCharacterProxyBoundCapsule(true, CharacterBoundRadius, TVector(0.0f, CharacterBoundRadius, CharacterBoundHeight * 0.5), TVector(0.0f, CharacterBoundRadius, CharacterBoundHeight * -0.5), TVector::ZERO);
+	worldBound = c.CreateBoundToOffsetCharacterProxyBoundCapsule(true, CharacterBoundRadius, TVector(0.0f, CharacterBoundRadius, CharacterBoundHeight * GCORE_REAL(0.5)), TVector(0.0f, CharacterBoundRadius, CharacterBoundHeight * -GCORE_REAL(0.5)), TVector::ZERO);
 	c.RemoveCharacterBoundFromWorld();
 	c.AddBoundToWorld(worldBound);
 

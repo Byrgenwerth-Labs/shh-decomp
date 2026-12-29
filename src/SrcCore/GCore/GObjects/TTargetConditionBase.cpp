@@ -8,6 +8,7 @@
 #include "../TUtilityMatrix.h"
 #include "../../../Slayer/Engine/eGraphics/Helpers/RndFont.h"
 #include "../../GMesh/GMAnimMesh.h"
+#include "GCoreReal.h"
 
 
 
@@ -16,8 +17,7 @@
 
 
 
-
-void TTargetConditionBase::RenderDebug(int nDebugLine) // FUNCTION: SHH 0x106f0610 // STUB: SHH360 0x826779c0
+void TTargetConditionBase::RenderDebug(int nDebugLine) // FUNCTION: SHH 0x106f0610 // FUNCTION: SHH360 0x826779c0
 {
 	if (IsConditionGood())
 	{
@@ -26,10 +26,10 @@ void TTargetConditionBase::RenderDebug(int nDebugLine) // FUNCTION: SHH 0x106f06
 		float fY = TRndFont::GetHeight(0, 1.0f);
 		fY *= static_cast<float>(nDebugLine);
 		float fPosX = TRndFont::GetASCIIStringWidth(0, szText, 1.0f);
-		fPosX *= 0.5;
+		fPosX *= GCORE_REAL(0.5);
 		TColor c;
 		c.Set(color);
-		TRndFont::DrawASCIIString(fPosX + 15.0, fY + 15.0, szText, c, 1.0f, 1.0f, -1, -1);
+		TRndFont::DrawASCIIString(fPosX + GCORE_REAL(15.0), fY + GCORE_REAL(15.0), szText, c, 1.0f, 1.0f, -1, -1);
 	}
 }
 
@@ -289,7 +289,7 @@ void TTC_DialogTalkerListener::UpdateCondition(ICharacter* pChar, float elapsed)
 	}
 }
 
-void TTC_DialogTalkerListener::RenderDebug(int nDebugLine) // FUNCTION: SHH 0x106f10d0 // STUB: SHH360 0x82677de8
+void TTC_DialogTalkerListener::RenderDebug(int nDebugLine) // FUNCTION: SHH 0x106f10d0 // FUNCTION: SHH360 0x82677de8
 {
 	bool bDelayed = m_DelayReleaseTarget > 0.0f && m_lastState.m_bInvolvedInConversation;
 	bool bActive = m_state.m_bInvolvedInConversation || bDelayed;
@@ -305,8 +305,8 @@ void TTC_DialogTalkerListener::RenderDebug(int nDebugLine) // FUNCTION: SHH 0x10
 		float fY = TRndFont::GetHeight(0, 1.0f);
 		fY *= static_cast<float>(nDebugLine);
 		float fPosX = TRndFont::GetASCIIStringWidth(0, szText, 1.0f);
-		fPosX *= 0.5;
-		TRndFont::DrawASCIIString(fPosX + 15.0, fY + 15.0, szText, TColor(color), 1.0f, 1.0f, -1, -1);
+		fPosX *= GCORE_REAL(0.5);
+		TRndFont::DrawASCIIString(fPosX + GCORE_REAL(15.0), fY + GCORE_REAL(15.0), szText, TColor(color), 1.0f, 1.0f, -1, -1);
 
 		if (m_state.m_bCharIsTalker)
 			color.Set(g_colorGreen);
@@ -315,7 +315,7 @@ void TTC_DialogTalkerListener::RenderDebug(int nDebugLine) // FUNCTION: SHH 0x10
 
 		const char* pszChar = m_state.GetChar()->GetTypeName();
 		fPosX = TRndFont::GetASCIIStringWidth(0, pszChar, 1.0f);
-		TRndFont::DrawASCIIString(fPosX + 15.0, fY + 15.0, pszChar, TColor(color), 1.0f, 1.0f, -1, -1);
+		TRndFont::DrawASCIIString(fPosX + GCORE_REAL(15.0), fY + GCORE_REAL(15.0), pszChar, TColor(color), 1.0f, 1.0f, -1, -1);
 	}
 }
 

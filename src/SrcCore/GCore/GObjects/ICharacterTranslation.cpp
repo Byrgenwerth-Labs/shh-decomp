@@ -7,7 +7,7 @@
 #include "../../GHavokPhysics/HavokCharacterPhysics.h"
 #include "../../../Slayer/StdGlobal/EGInterface.h"
 #include "../../../Slayer/Engine/eShellManager/input/input.h"
-
+#include "GCoreReal.h"
 static inline TEInterface* IEngine() { return IStandard->base.pIF; }
 
 extern bool L_KeyboardDebugMode();
@@ -54,7 +54,7 @@ bool ICharacter::IsInputDebugMode() const // FUNCTION: SHH 0x105845b0 // FUNCTIO
 	return m_debugInputMode;
 }
 
-void ICharacter::ApplyAnimationDelta(TVector& translation, float& rotationAngle, float t) // FUNCTION: SHH 0x105845d0 // STUB: SHH360 0x82579758
+void ICharacter::ApplyAnimationDelta(TVector& translation, float& rotationAngle, float t) // FUNCTION: SHH 0x105845d0 // FUNCTION: SHH360 0x82579758
 {
 	if (m_nTickZeroTranslation)
 	{
@@ -74,17 +74,17 @@ void ICharacter::ApplyAnimationDelta(TVector& translation, float& rotationAngle,
 
 		TVector movement(0.0f, 0.0f, 0.0f);
 		if (L_Debug_Up())
-			movement.z += t * 200.0;
+			movement.z += t * GCORE_REAL(200.0);
 		if (L_Debug_Down())
-			movement.z -= t * 200.0;
+			movement.z -= t * GCORE_REAL(200.0);
 		if (L_Debug_FloatUp())
-			movement.y += t * 200.0;
+			movement.y += t * GCORE_REAL(200.0);
 		if (L_Debug_FloatDown())
-			movement.y -= t * 200.0;
+			movement.y -= t * GCORE_REAL(200.0);
 		if (L_Debug_Left())
-			movement.x -= t * 200.0;
+			movement.x -= t * GCORE_REAL(200.0);
 		if (L_Debug_Right())
-			movement.x += t * 200.0;
+			movement.x += t * GCORE_REAL(200.0);
 
 		TVector camZ = TGO::GetCamera()->Mtx_GetWorld().rz;
 		camZ.y = 0.0f;

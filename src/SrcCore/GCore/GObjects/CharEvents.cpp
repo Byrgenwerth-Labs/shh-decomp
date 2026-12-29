@@ -21,7 +21,7 @@ enum { TICK_EVENT_ENTER = 1, TICK_EVENT_EXIT = 2, TICK_EVENT_ALWAYS = 4 };
 #include "GO.h"
 #include "../../../Slayer/Standard/PC/StdMathMatrix_pc.hpp"
 #include "../../GScriptCore/ScriptMoveConditions.h"
-
+#include "GCoreReal.h"
 
 
 
@@ -342,7 +342,7 @@ void TCharEvent_TickEvent::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: 
 }
 
 
-void TCharEvent_PlaySound::Event_Trigger(TCharEventManager* pParent) // FUNCTION: SHH 0x10723e00 // STUB: SHH360 0x8269e180
+void TCharEvent_PlaySound::Event_Trigger(TCharEventManager* pParent) // FUNCTION: SHH 0x10723e00 // FUNCTION: SHH360 0x8269e180
 {
 	GSound* pSound = pParent->GetSound(*m_cueName);
 
@@ -354,7 +354,7 @@ void TCharEvent_PlaySound::Event_Trigger(TCharEventManager* pParent) // FUNCTION
 			pSound->Init();
 		}
 		pSound->LinkToObject(pParent->GetCharacter()->GetID());
-		pSound->Play(m_volume / 100.0);
+		pSound->Play(m_volume / GCORE_REAL(100.0));
 	}
 	else if (TInGameSequenceEditor::Instance()->GetVisible() && !m_cueName.IsEmpty())
 	{
@@ -499,7 +499,7 @@ TCharEvent_Footstep::TCharEvent_Footstep() : m_volume(100.0f), m_range(500.0f) /
 
 
 
-void TCharEvent_Footstep::Event_Trigger(TCharEventManager* pParent) // FUNCTION: SHH 0x10724560 // STUB: SHH360 0x8269e348
+void TCharEvent_Footstep::Event_Trigger(TCharEventManager* pParent) // FUNCTION: SHH 0x10724560 // FUNCTION: SHH360 0x8269e348
 {
 
 
@@ -523,7 +523,7 @@ void TCharEvent_Footstep::Event_Trigger(TCharEventManager* pParent) // FUNCTION:
 	if (m_pitchVariation != 0.0f)
 	{
 		float var = m_pitchVariation;
-		var *= 0.01f; pitch += var * 0.5; var = TGO::Rand(var); pitch -= var;
+		var *= 0.01f; pitch += var * GCORE_REAL(0.5); var = TGO::Rand(var); pitch -= var;
 	}
 
 	pParent->GetCharacter()->PlayFootstep(*m_type, *m_option, m_boneName, m_volume, m_range, pitch);

@@ -13,7 +13,7 @@
 #include "../../../Slayer/Engine/eGraphics/Helpers/RndFont.h"
 #include "GO.h"
 #include <stdio.h>
-
+#include "GCoreReal.h"
 
 
 
@@ -252,7 +252,7 @@ void TNavMeshRenderer::RenderSectors() // FUNCTION: SHH 0x10673980 // FUNCTION: 
 }
 
 
-void TNavMeshRenderer::RenderEdges() // FUNCTION: SHH 0x106740d0 // STUB: SHH360 0x82626858
+void TNavMeshRenderer::RenderEdges() // FUNCTION: SHH 0x106740d0 // FUNCTION: SHH360 0x82626858
 {
 	static TArray<TVector> dLineList;
 	dLineList.Reserve(500);
@@ -310,8 +310,8 @@ void TNavMeshRenderer::RenderEdges() // FUNCTION: SHH 0x106740d0 // STUB: SHH360
 
 					if ((!pFace1 || !pFace1Attr || !pFace1->IsEnabled() || pFace1Attr->m_Flags.IsSet(2)) && (!pFace2 || !pFace2Attr || !pFace2->IsEnabled() || pFace2Attr->m_Flags.IsSet(2)))
 					{
-						dGrayLineList.Add(TVector(end_a.x, end_a.y + 0.5, end_a.z));
-						dGrayLineList.Add(TVector(end_b.x, end_b.y + 0.5, end_b.z));
+						dGrayLineList.Add(TVector(end_a.x, end_a.y + GCORE_REAL(0.5), end_a.z));
+						dGrayLineList.Add(TVector(end_b.x, end_b.y + GCORE_REAL(0.5), end_b.z));
 					}
 					else
 					{
@@ -322,13 +322,13 @@ void TNavMeshRenderer::RenderEdges() // FUNCTION: SHH 0x106740d0 // STUB: SHH360
 
 						if (node.m_flags & 2)
 						{
-							dRedLineList.Add(TVector(end_a.x, end_a.y + 0.5, end_a.z));
-							dRedLineList.Add(TVector(end_b.x, end_b.y + 0.5, end_b.z));
+							dRedLineList.Add(TVector(end_a.x, end_a.y + GCORE_REAL(0.5), end_a.z));
+							dRedLineList.Add(TVector(end_b.x, end_b.y + GCORE_REAL(0.5), end_b.z));
 						}
 						else
 						{
-							dLineList.Add(TVector(end_a.x, end_a.y + 0.5, end_a.z));
-							dLineList.Add(TVector(end_b.x, end_b.y + 0.5, end_b.z));
+							dLineList.Add(TVector(end_a.x, end_a.y + GCORE_REAL(0.5), end_a.z));
+							dLineList.Add(TVector(end_b.x, end_b.y + GCORE_REAL(0.5), end_b.z));
 						}
 					}
 				}

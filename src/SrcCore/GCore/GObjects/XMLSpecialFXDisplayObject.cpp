@@ -1,7 +1,7 @@
 #include "XMLSpecialFXDisplayObject.h"
 #include "../../../Slayer/Engine/eGraphics/Components/rndWeatherMgr.h"
 #include "StdMemory.h"
-
+#include "GCoreReal.h"
 
 
 
@@ -40,15 +40,15 @@ void TXML_SFX_WeatherTexture_DisplayObj::PushNewState(const TXMLSpecialFX* pNewS
 
 
 
-void TXML_SFX_WeatherFog_DisplayObj::CopyParametersToFogManager(const TWeatherFogFX& data) // FUNCTION: SHH 0x10807fd0 // STUB: SHH360 0x82738b88
+void TXML_SFX_WeatherFog_DisplayObj::CopyParametersToFogManager(const TWeatherFogFX& data) // FUNCTION: SHH 0x10807fd0 // FUNCTION: SHH360 0x82738b88
 {
 	TRndWeatherFog& fog = g_pRndWeatherMgr->GetFogManager();
 
 	TRndWeatherFog::Settings settings(data.m_Settings);
-	settings.m_Color.r /= 255.0;
-	settings.m_Color.g /= 255.0;
-	settings.m_Color.b /= 255.0;
-	settings.m_Color.a /= 255.0;
+	settings.m_Color.r /= GCORE_REAL(255.0);
+	settings.m_Color.g /= GCORE_REAL(255.0);
+	settings.m_Color.b /= GCORE_REAL(255.0);
+	settings.m_Color.a /= GCORE_REAL(255.0);
 
 	fog.ReplaceSettings(settings);
 }

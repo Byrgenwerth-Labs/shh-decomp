@@ -816,9 +816,9 @@ template void TPropertyTemplateBase<TProperty_GroupList<TAnimationEvent>, TAnima
 template void TPropertyTemplateBase<TProperty_GroupList<TAnimationEvent>, TAnimationEvent, TProperty_GroupInterface, TAnimationEvent*>::Serialize(TArchive&, void*, void*, short);
 // FUNCTION: SHH 0x104fb490 ?Constrain@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTAnimationEvent@@@@UTAnimationEvent@@UTProperty_GroupInterface@@PAU2@@@UAEXPAXF@Z // FUNCTION: SHH360 0x8251c178
 template void TPropertyTemplateBase<TProperty_GroupList<TAnimationEvent>, TAnimationEvent, TProperty_GroupInterface, TAnimationEvent*>::Constrain(void*, short);
-// FUNCTION: SHH 0x104fb540 ?GetList@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTAnimationEvent@@@@UTAnimationEvent@@UTProperty_GroupInterface@@PAU2@@@MBEAAU?$TArray@UTAnimationEvent@@@@QAX@Z // STUB: SHH360 0x8251c218
+// FUNCTION: SHH 0x104fb540 ?GetList@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTAnimationEvent@@@@UTAnimationEvent@@UTProperty_GroupInterface@@PAU2@@@MBEAAU?$TArray@UTAnimationEvent@@@@QAX@Z // FUNCTION: SHH360 0x8251c218
 template TArray<TAnimationEvent>& TPropertyTemplateBase<TProperty_GroupList<TAnimationEvent>, TAnimationEvent, TProperty_GroupInterface, TAnimationEvent*>::GetList(void* const) const;
-// FUNCTION: SHH 0x104fb5a0 ?GetData@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTAnimationEvent@@@@UTAnimationEvent@@UTProperty_GroupInterface@@PAU2@@@MBEAAUTAnimationEvent@@QAXF@Z // STUB: SHH360 0x8251c298
+// FUNCTION: SHH 0x104fb5a0 ?GetData@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTAnimationEvent@@@@UTAnimationEvent@@UTProperty_GroupInterface@@PAU2@@@MBEAAUTAnimationEvent@@QAXF@Z // FUNCTION: SHH360 0x8251c298
 template TAnimationEvent& TPropertyTemplateBase<TProperty_GroupList<TAnimationEvent>, TAnimationEvent, TProperty_GroupInterface, TAnimationEvent*>::GetData(void* const, short) const;
 // FUNCTION: SHH 0x104fb660 ?IsEqualItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTAnimationEvent@@@@UTAnimationEvent@@UTProperty_GroupInterface@@PAU2@@@MAE_NPAXPAUTProperty@@00F@Z // FUNCTION: SHH360 0x8251c3c0
 template bool TPropertyTemplateBase<TProperty_GroupList<TAnimationEvent>, TAnimationEvent, TProperty_GroupInterface, TAnimationEvent*>::IsEqualItem(void*, TProperty*, void*, void*, short);

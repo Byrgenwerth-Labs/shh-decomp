@@ -10,7 +10,7 @@
 #include "../GGame_SilentHill/SHV_AIEnumValues.h"
 #include "../../Slayer/Standard/StdMathTrig.h"
 static scripting::TScriptCharacterDefImpl<char_script_Nightmare> tmp_cs_Nightmare_("Nightmare"); bool char_script_Nightmare::m_unDeadStripped; SCRIPT_CHARACTER_CLASS_INFO(char_script_Nightmare) // FUNCTION: SHH 0x10bc3850 // FUNCTION: SHH 0x10bc38d0 // FUNCTION: SHH360 0x82e878f8 // FUNCTION: SHH360 0x82e88e60 // FUNCTION: SHH360 0x82e877a8
-
+#include "GCoreReal.h"
 	m_classInfo->m_attackTable.Add("a_Human");
 	m_classInfo->m_reactionTable.Add("r_Human");
 	m_classInfo->m_reactionTable.Add("r_projectile");
@@ -111,7 +111,7 @@ bool char_script_Nightmare::CheckActionPreconditions(EAIActionType action, TAIBr
 	SCRIPT_CHARACTER_CONTEXT(char_script_Nightmare);
 	switch (action) { default: return parent::CheckActionPreconditions(action, Brain); }
 }
-void char_script_Nightmare::HandleAction(EAIActionType action, EAIScriptEvent event, float timeInAction, float elapsedFrame, TAIBrain& Brain, bool interrupted) // FUNCTION: SHH 0x10bc44d0 // STUB: SHH360 0x82e87968
+void char_script_Nightmare::HandleAction(EAIActionType action, EAIScriptEvent event, float timeInAction, float elapsedFrame, TAIBrain& Brain, bool interrupted) // FUNCTION: SHH 0x10bc44d0 // FUNCTION: SHH360 0x82e87968
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Nightmare);
 	float turnMag = 0.0f;
@@ -130,7 +130,7 @@ void char_script_Nightmare::HandleAction(EAIActionType action, EAIScriptEvent ev
 	case ACTIONTYPE_FindSquadTarget:
 		switch (event)
 		{
-		break;
+		break; // R36: The PC build retains the leading breaks before event labels.
 		case SE_ActionTick:
 			c.AI_PressMovementWorld(Brain.Get_MovementDir(), UrgencyToMagnitude(Brain.Get_MoveUrgency()), false);
 			break;
@@ -305,7 +305,7 @@ void char_script_Nightmare::HandleAction(EAIActionType action, EAIScriptEvent ev
 			if (c.AI_GetFacingDirWorld(facingDir, &turnAngleDeg) && MAbs(turnAngleDeg) > 10.0)
 			{
 				c.Rotate_TowardsFacing(facingDir, 200.0f, false, false);
-				turnMag = (float)(MAbs(turnAngleDeg) / 90.0);
+				turnMag = (float)(MAbs(turnAngleDeg) / GCORE_REAL(90.0));
 				if (turnAngleDeg > 0.0)
 					c.AI_PressMovementLocal(TVector(1.0f, 0.0f, 0.0f), MathMax(turnMag, 0.2f), false);
 				else
@@ -325,7 +325,7 @@ void char_script_Nightmare::HandleAction(EAIActionType action, EAIScriptEvent ev
 			if (c.AI_GetFacingDirWorld(facingDir, &turnAngleDeg) && MAbs(turnAngleDeg) > 10.0)
 			{
 				c.Rotate_TowardsFacing(facingDir, 200.0f, false, false);
-				turnMag = (float)(MAbs(turnAngleDeg) / 90.0);
+				turnMag = (float)(MAbs(turnAngleDeg) / GCORE_REAL(90.0));
 				if (turnAngleDeg > 0.0)
 					c.AI_PressMovementLocal(TVector(1.0f, 0.0f, 0.0f), MathMax(turnMag, 0.2f), false);
 				else
@@ -345,7 +345,7 @@ void char_script_Nightmare::HandleAction(EAIActionType action, EAIScriptEvent ev
 			if (c.AI_GetFacingDirWorld(facingDir, &turnAngleDeg) && MAbs(turnAngleDeg) > 10.0)
 			{
 				c.Rotate_TowardsFacing(facingDir, 200.0f, false, false);
-				turnMag = (float)(MAbs(turnAngleDeg) / 90.0);
+				turnMag = (float)(MAbs(turnAngleDeg) / GCORE_REAL(90.0));
 				if (turnAngleDeg > 0.0)
 					c.AI_PressMovementLocal(TVector(1.0f, 0.0f, 0.0f), MathMax(turnMag, 0.2f), false);
 				else

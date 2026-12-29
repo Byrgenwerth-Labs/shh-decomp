@@ -20,9 +20,9 @@ static const char* s_dSkipActionDesc[] =
 #include "TInstRenderData.h"
 #include "StdDynArray.hpp"
 #include "StdTime.h"
+#include "../GCoreTimers.h"
 INSTANCE_IMPLEMENT(ICharacterGoto, IAIHint) // FUNCTION: SHH 0x107541b0 // FUNCTION: SHH 0x107541c0 // FUNCTION: SHH 0x107541d0 // FUNCTION: SHH 0x107541e0 // FUNCTION: SHH 0x107541f0 // Script registration and instance size await matching. // FUNCTION: SHH360 0x826c0898 // FUNCTION: SHH360 0x826c08a8 // FUNCTION: SHH360 0x826c08b8 // FUNCTION: SHH360 0x826c08c0 // FUNCTION: SHH360 0x826c08d0
-
-
+#include "GCoreReal.h"
 
 
 
@@ -290,12 +290,12 @@ void ICharacterGoto::UnTrigger() // FUNCTION: SHH 0x10754fd0 // FUNCTION: SHH360
 }
 
 
-void ICharacterGoto::Tick(const TGTickParams& params) // FUNCTION: SHH 0x10755060 // STUB: SHH360 0x826c1150
+void ICharacterGoto::Tick(const TGTickParams& params) // FUNCTION: SHH 0x10755060 // FUNCTION: SHH360 0x826c1150
 {
 	if (params.elapsed == 0.0)
 		return;
 
-	TTimerManager::PushTimer(__FILE__, __LINE__, "ICharacterGotoTick");
+	GCORE_PUSH_TIMER("ICharacterGotoTick");
 
 	if (m_nSkipAction != SKIP_NONE && TGO::Cine_IsCutsceneSkipping())
 	{
@@ -322,7 +322,7 @@ void ICharacterGoto::Tick(const TGTickParams& params) // FUNCTION: SHH 0x1075506
 		}
 	}
 
-	TTimerManager::PopTimer(__FILE__, __LINE__);
+	GCORE_POP_TIMER();
 }
 
 TMatrix4 ICharacterGoto::SkipLocation(ICharacter* pCharacter) // FUNCTION: SHH 0x10755200 // FUNCTION: SHH360 0x826c0d78
@@ -417,7 +417,7 @@ void ICharacterGoto::HandleUseComplete(TAI* pAI) // FUNCTION: SHH 0x107555b0 // 
 
 
 
-void ICharacterGoto::OnReachedGoto(ICharacter* pCharacter) // FUNCTION: SHH 0x10755630 // STUB: SHH360 0x826c1e10
+void ICharacterGoto::OnReachedGoto(ICharacter* pCharacter) // FUNCTION: SHH 0x10755630 // FUNCTION: SHH360 0x826c1e10
 {
 	if (!pCharacter)
 		return;
@@ -441,7 +441,7 @@ void ICharacterGoto::OnReachedGoto(ICharacter* pCharacter) // FUNCTION: SHH 0x10
 
 			if (m_bKillOffScreen)
 			{
-				if (TGO::InViewFrustum(pCharacter->Mtx_GetPosition(), pCharacter->GetPrimaryBoundHeight() * 0.5))
+				if (TGO::InViewFrustum(pCharacter->Mtx_GetPosition(), pCharacter->GetPrimaryBoundHeight() * GCORE_REAL(0.5)))
 				{
 					bCanBeKilled = false;
 					m_bWaitingForKill = true;

@@ -7,7 +7,7 @@
 #include "../../SrcCore/GCore/GObjects/IObject.h"
 #include "../../SrcCore/GCore/GObjects/IWoundManager.h"
 #include "StdMathTrig.h"
-
+#include "GCoreReal.h"
 
 
 
@@ -53,7 +53,7 @@ void char_script_Amnion::SwitchToAmnBellyForward() // FUNCTION: SHH 0x10a87680 /
 
 
 
-bool char_script_Amnion::UpdateAmnionFacing() // FUNCTION: SHH 0x10a877b0 // STUB: SHH360 0x82dad0e0
+bool char_script_Amnion::UpdateAmnionFacing() // FUNCTION: SHH 0x10a877b0 // FUNCTION: SHH360 0x82dad0e0
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Amnion);
 	if (c.AI_IsDisabled())
@@ -119,9 +119,9 @@ bool char_script_Amnion::UpdateAmnionFacing() // FUNCTION: SHH 0x10a877b0 // STU
 		float fStartToCurAngle = c.AI_GetAngleBetweenFacings(vOriginalFacing, c.grCharFacingDir(0));
 		float fStartToDesAngle = c.AI_GetAngleBetweenFacings(vOriginalFacing, vToTarget);
 		if (c.IsCurSequence(c.sTurnR) && fStartToDesAngle < 0.0)
-			fStartToDesAngle += 360.0;
+			fStartToDesAngle += GCORE_REAL(360.0);
 		else if (c.IsCurSequence(c.sTurnL) && fStartToDesAngle > 0.0)
-			fStartToDesAngle += -360.0;
+			fStartToDesAngle += -GCORE_REAL(360.0);
 		if (MAbs(fStartToCurAngle) >= MAbs(fStartToDesAngle))
 			bTurningSameDir = false;
 		bool bInTurnSeq = c.IsCurSequence(c.sTurnL) || c.IsCurSequence(c.sTurnR);
@@ -131,9 +131,9 @@ bool char_script_Amnion::UpdateAmnionFacing() // FUNCTION: SHH 0x10a877b0 // STU
 				return bAmnDoingTurn;
 			float fActualAngle = fStartToDesAngle;
 			if (rMult == -1.0 && fStartToDesAngle < 0.0)
-				fActualAngle = fStartToDesAngle + 360.0;
+				fActualAngle = fStartToDesAngle + GCORE_REAL(360.0);
 			else if (rMult == 1.0 && fStartToDesAngle > 0.0)
-				fActualAngle = fStartToDesAngle + -360.0;
+				fActualAngle = fStartToDesAngle + -GCORE_REAL(360.0);
 			float rPerc = c.GetRotationAnimAmountComplete(rTurnAmount);
 			float rAmtToRot = fActualAngle * rPerc;
 			TVector vUp(0.0f, 1.0f, 0.0f);

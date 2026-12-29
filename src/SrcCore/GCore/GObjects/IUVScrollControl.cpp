@@ -651,9 +651,9 @@ template void TPropertyTemplateBase<TProperty_GroupList<TUVScrollMesh>, TUVScrol
 template void TPropertyTemplateBase<TProperty_GroupList<TUVScrollMesh>, TUVScrollMesh, TProperty_GroupInterface, TUVScrollMesh*>::Serialize(TArchive&, void*, void*, short);
 // FUNCTION: SHH 0x102bcb60 ?Constrain@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTUVScrollMesh@@@@UTUVScrollMesh@@UTProperty_GroupInterface@@PAU2@@@UAEXPAXF@Z // FUNCTION: SHH360 0x82398740
 template void TPropertyTemplateBase<TProperty_GroupList<TUVScrollMesh>, TUVScrollMesh, TProperty_GroupInterface, TUVScrollMesh*>::Constrain(void*, short);
-// FUNCTION: SHH 0x102bcc10 ?GetList@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTUVScrollMesh@@@@UTUVScrollMesh@@UTProperty_GroupInterface@@PAU2@@@MBEAAU?$TArray@UTUVScrollMesh@@@@QAX@Z // STUB: SHH360 0x823987e0
+// FUNCTION: SHH 0x102bcc10 ?GetList@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTUVScrollMesh@@@@UTUVScrollMesh@@UTProperty_GroupInterface@@PAU2@@@MBEAAU?$TArray@UTUVScrollMesh@@@@QAX@Z // FUNCTION: SHH360 0x823987e0
 template TArray<TUVScrollMesh>& TPropertyTemplateBase<TProperty_GroupList<TUVScrollMesh>, TUVScrollMesh, TProperty_GroupInterface, TUVScrollMesh*>::GetList(void* const)const ;
-// FUNCTION: SHH 0x102bcc70 ?GetData@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTUVScrollMesh@@@@UTUVScrollMesh@@UTProperty_GroupInterface@@PAU2@@@MBEAAUTUVScrollMesh@@QAXF@Z // STUB: SHH360 0x82398860
+// FUNCTION: SHH 0x102bcc70 ?GetData@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTUVScrollMesh@@@@UTUVScrollMesh@@UTProperty_GroupInterface@@PAU2@@@MBEAAUTUVScrollMesh@@QAXF@Z // FUNCTION: SHH360 0x82398860
 template TUVScrollMesh& TPropertyTemplateBase<TProperty_GroupList<TUVScrollMesh>, TUVScrollMesh, TProperty_GroupInterface, TUVScrollMesh*>::GetData(void* const, short)const ;
 // FUNCTION: SHH 0x102bcd30 ?IsEqualItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTUVScrollMesh@@@@UTUVScrollMesh@@UTProperty_GroupInterface@@PAU2@@@MAE_NPAXPAUTProperty@@00F@Z // FUNCTION: SHH360 0x82398988
 template bool TPropertyTemplateBase<TProperty_GroupList<TUVScrollMesh>, TUVScrollMesh, TProperty_GroupInterface, TUVScrollMesh*>::IsEqualItem(void*, TProperty*, void*, void*, short);

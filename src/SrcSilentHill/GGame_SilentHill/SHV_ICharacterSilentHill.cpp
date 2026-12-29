@@ -29,7 +29,7 @@
 #include "../../SrcCore/GCore/GObjects/GCharGrappling.h"
 #include "../../SrcCore/GCore/GObjects/CharScriptImplement.h"
 #include "../../SrcCore/GCore/GObjects/GameCharState.h"
-
+#include "GCoreReal.h"
 
 
 
@@ -673,7 +673,7 @@ void ICharacterSilentHill::Health_Change(float delta, bool overrideGodMode, IObj
 }
 
 
-void ICharacterSilentHill::Health_InitialSetup(float health, float Max) // FUNCTION: SHH 0x10cd40b0 // STUB: SHH360 0x82a3df40
+void ICharacterSilentHill::Health_InitialSetup(float health, float Max) // FUNCTION: SHH 0x10cd40b0 // FUNCTION: SHH360 0x82a3df40
 {
 	if (TGO::GetPlayer() != this)
 	{
@@ -687,7 +687,7 @@ void ICharacterSilentHill::Health_InitialSetup(float health, float Max) // FUNCT
 		return;
 	}
 	int nIncreases = variableDef.m_nValue;
-	float fIncrease = Max / 10.0;
+	float fIncrease = Max / GCORE_REAL(10.0);
 	Max += fIncrease * (float)nIncreases;
 	health = Max;
 	m_health.current = 0.0f;

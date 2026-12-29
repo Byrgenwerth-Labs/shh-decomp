@@ -738,7 +738,7 @@ template void TXMLPropertyFormatter::XML_ElementInstanceList(const TXMLSpecialFX
 // FUNCTION: SHH 0x10362460
 template void TXMLPropertyTextStreamReader::XML_ElementInstanceList(TXMLPropertyFormatter&, const TXMLSpecialFXGroupList&, TArray<TXMLSpecialFX*>&, int);
 
-void ILevelProperties::GetScriptDefNames(TArray<TString>& nameArray, TScriptDef* pScriptDef) // FUNCTION: SHH 0x1035dda0 // STUB: SHH360 0x824194a8
+void ILevelProperties::GetScriptDefNames(TArray<TString>& nameArray, TScriptDef* pScriptDef) // FUNCTION: SHH 0x1035dda0 // FUNCTION: SHH360 0x824194a8
 {
 	if (pScriptDef)
 	{

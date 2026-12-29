@@ -1,6 +1,6 @@
 #include "TKeyframe.h"
 #include "StdDynArray.hpp"
-
+#include "GCoreReal.h"
 
 
 
@@ -298,24 +298,24 @@ void TKeyframe::ApplyRotation(TMatrix4& aMatrix, const TVector& vAngle) // FUNCT
 }
 
 
-void TKeyframe::ApplyRotation(TMatrix4& aMatrix, const TVector& vAxis, float fDegrees) // FUNCTION: SHH 0x10329740 // STUB: SHH360 0x823f3b50
+void TKeyframe::ApplyRotation(TMatrix4& aMatrix, const TVector& vAxis, float fDegrees) // FUNCTION: SHH 0x10329740 // FUNCTION: SHH360 0x823f3b50
 {	float fRadians = fDegrees * 3.14159265358979323846f / 180.0f;
 	float fSin = MSin(fRadians);
 	float fCos = MCos(fRadians);
 
 	TMatrix4 aMatrixRotation(true);
 
-	aMatrixRotation.rx.x = vAxis.x * vAxis.x * (1.0 - fCos) + fCos;
-	aMatrixRotation.rx.y = vAxis.x * vAxis.y * (1.0 - fCos) - vAxis.z * fSin;
-	aMatrixRotation.rx.z = vAxis.x * vAxis.z * (1.0 - fCos) + vAxis.y * fSin;
+	aMatrixRotation.rx.x = vAxis.x * vAxis.x * (GCORE_REAL(1.0) - fCos) + fCos;
+	aMatrixRotation.rx.y = vAxis.x * vAxis.y * (GCORE_REAL(1.0) - fCos) - vAxis.z * fSin;
+	aMatrixRotation.rx.z = vAxis.x * vAxis.z * (GCORE_REAL(1.0) - fCos) + vAxis.y * fSin;
 
-	aMatrixRotation.ry.x = vAxis.x * vAxis.y * (1.0 - fCos) + vAxis.z * fSin;
-	aMatrixRotation.ry.y = vAxis.y * vAxis.y * (1.0 - fCos) + fCos;
-	aMatrixRotation.ry.z = vAxis.y * vAxis.z * (1.0 - fCos) - vAxis.x * fSin;
+	aMatrixRotation.ry.x = vAxis.x * vAxis.y * (GCORE_REAL(1.0) - fCos) + vAxis.z * fSin;
+	aMatrixRotation.ry.y = vAxis.y * vAxis.y * (GCORE_REAL(1.0) - fCos) + fCos;
+	aMatrixRotation.ry.z = vAxis.y * vAxis.z * (GCORE_REAL(1.0) - fCos) - vAxis.x * fSin;
 
-	aMatrixRotation.rz.x = vAxis.x * vAxis.z * (1.0 - fCos) - vAxis.y * fSin;
-	aMatrixRotation.rz.y = vAxis.y * vAxis.z * (1.0 - fCos) + vAxis.x * fSin;
-	aMatrixRotation.rz.z = vAxis.z * vAxis.z * (1.0 - fCos) + fCos;
+	aMatrixRotation.rz.x = vAxis.x * vAxis.z * (GCORE_REAL(1.0) - fCos) - vAxis.y * fSin;
+	aMatrixRotation.rz.y = vAxis.y * vAxis.z * (GCORE_REAL(1.0) - fCos) + vAxis.x * fSin;
+	aMatrixRotation.rz.z = vAxis.z * vAxis.z * (GCORE_REAL(1.0) - fCos) + fCos;
 
 	aMatrix *= aMatrixRotation;
 }

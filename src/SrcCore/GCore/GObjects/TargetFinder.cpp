@@ -15,7 +15,7 @@
 #ifdef GetObject
 #undef GetObject
 #endif
-
+#include "GCoreReal.h"
 
 
 
@@ -193,7 +193,7 @@ bool TTargetFinder::AddCharacterProspect(IObject* pObject, TGTargeterTransform& 
 }
 
 
-bool TTargetFinder::AddBreakableProspect(IObject* pObject, TGTargeterTransform& transform, TArray<TGTargetProspect>& prospectList) // FUNCTION: SHH 0x106ea8d0 // STUB: SHH360 0x826741a8
+bool TTargetFinder::AddBreakableProspect(IObject* pObject, TGTargeterTransform& transform, TArray<TGTargetProspect>& prospectList) // FUNCTION: SHH 0x106ea8d0 // FUNCTION: SHH360 0x826741a8
 {
 	if (pObject)
 	{
@@ -205,7 +205,7 @@ bool TTargetFinder::AddBreakableProspect(IObject* pObject, TGTargeterTransform& 
 			TCollision coll;
 			TVector target = pObject->Mtx_GetPosition();
 			TVector source = m_pMe->Mtx_GetPosition();
-			source.y += 24.0;
+			source.y += GCORE_REAL(24.0);
 			target.y = source.y;
 			if (!TGO::TestCollision_LineTrace(coll, source, target, 0.0f, 4, 0, 0))
 			{

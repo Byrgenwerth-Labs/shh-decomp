@@ -25,7 +25,7 @@
 #include "../TGameFacialAnimation.h"
 #include "../../GMesh/GMAnimMeshAHO.h"
 #include "../AIAttributes.h"
-
+#include "GCoreReal.h"
 #include "CharacterInventory.h"
 #include "IPickup.h"
 #undef GetObject
@@ -155,9 +155,9 @@ ICharacter* scripting::TScriptCharacter::L_Target() // FUNCTION: SHH 0x105a23a0 
 	return pTarget;
 }
 
-float scripting::TScriptCharacter::L_EnumToFacing(const int facing) // FUNCTION: SHH 0x105a2420 // STUB: SHH360 0x82590830
+float scripting::TScriptCharacter::L_EnumToFacing(const int facing) // FUNCTION: SHH 0x105a2420 // FUNCTION: SHH360 0x82590830
 {
-	return static_cast<float>(facing * 45.0);
+	return static_cast<float>(facing * GCORE_REAL(45.0));
 }
 
 bool scripting::TScriptCharacter::L_Target_IsInAngle(const TVector& targetDir, float angleCenter, float angleRange) // FUNCTION: SHH 0x105a2440 // STUB: SHH360 0x82590858
@@ -325,7 +325,7 @@ int scripting::TScriptCharacter::GetNearestHomingBone(int target) // FUNCTION: S
 
 
 
-bool scripting::TScriptCharacter::L_CheckAttack(TAITrans& trans, ICharacter* pChar, const TAttackEntry* pInfo, const TGTargetProspect* pProspect, float boostRange, float overrideMinRange, const TIDString& pTargetBone, int targetable) // FUNCTION: SHH 0x105a2e80 // STUB: SHH360 0x825998e8
+bool scripting::TScriptCharacter::L_CheckAttack(TAITrans& trans, ICharacter* pChar, const TAttackEntry* pInfo, const TGTargetProspect* pProspect, float boostRange, float overrideMinRange, const TIDString& pTargetBone, int targetable) // FUNCTION: SHH 0x105a2e80 // FUNCTION: SHH360 0x825998e8
 {
 
 
@@ -536,6 +536,18 @@ bool scripting::TScriptCharacter::L_CheckAttack(TAITrans& trans, ICharacter* pCh
 						if (bIsAI || bForceScoot || (pInfo->flags & 0x80000) || distHoriz > static_cast<float>(pInfo->aiTrans.homing.scootDistance))
 						{
 							trans.homing.distance = pInfo->aiTrans.homing.scootDistance;
+#ifdef _XBOX
+							const short maxScootMove = pInfo->aiTrans.homing.maxScootMove;
+							if (maxScootMove >= 0)
+							{
+								float delta = distHoriz - static_cast<float>(trans.homing.distance);
+								float excess = ((delta < 0.0f) ? -delta : delta) - static_cast<float>(maxScootMove);
+								if (delta > static_cast<float>(maxScootMove))
+									trans.homing.distance += static_cast<short>(excess);
+								else if (delta < static_cast<float>(-maxScootMove))
+									trans.homing.distance -= static_cast<short>(excess);
+							}
+#else
 							if (pInfo->aiTrans.homing.maxScootMove >= 0)
 							{
 								float delta = distHoriz - static_cast<float>(trans.homing.distance);
@@ -549,6 +561,7 @@ bool scripting::TScriptCharacter::L_CheckAttack(TAITrans& trans, ICharacter* pCh
 									trans.homing.distance -= static_cast<short>(excess);
 								}
 							}
+#endif
 						}
 					}
 
@@ -613,19 +626,6 @@ bool scripting::TScriptCharacter::L_CheckAttack(TAITrans& trans, ICharacter* pCh
 
 	return false;
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
@@ -2112,7 +2112,7 @@ void scripting::TScriptCharacter::Target_SetTarget(int id) // FUNCTION: SHH 0x10
 
 
 
-bool scripting::TScriptCharacter::TargetInFOV(float angleRange, int facing, bool bUseHeadAlignment, int iOptionalTargetID) // FUNCTION: SHH 0x105a8590 // STUB: SHH360 0x825916b8
+bool scripting::TScriptCharacter::TargetInFOV(float angleRange, int facing, bool bUseHeadAlignment, int iOptionalTargetID) // FUNCTION: SHH 0x105a8590 // FUNCTION: SHH360 0x825916b8
 {
 
 
@@ -2136,7 +2136,7 @@ bool scripting::TScriptCharacter::TargetInFOV(float angleRange, int facing, bool
 	return m_owner->ObjectInFOV(pObject, angleCenter, angleRange, bUseHeadAlignment);
 }
 
-bool scripting::TScriptCharacter::InTargetFOV(float angleRange, int facing, bool bUseHeadAlignment) // FUNCTION: SHH 0x105a8690 // STUB: SHH360 0x82596d70
+bool scripting::TScriptCharacter::InTargetFOV(float angleRange, int facing, bool bUseHeadAlignment) // FUNCTION: SHH 0x105a8690 // FUNCTION: SHH360 0x82596d70
 {
 
 
@@ -2151,7 +2151,7 @@ bool scripting::TScriptCharacter::InTargetFOV(float angleRange, int facing, bool
 	return pTarget->ObjectInFOV(m_owner, angleCenter, angleRange, bUseHeadAlignment);
 }
 
-bool scripting::TScriptCharacter::InPlayerFOV(float angleRange, int facing, bool bUseHeadAlignment) // FUNCTION: SHH 0x105a8760 // STUB: SHH360 0x82596e88
+bool scripting::TScriptCharacter::InPlayerFOV(float angleRange, int facing, bool bUseHeadAlignment) // FUNCTION: SHH 0x105a8760 // FUNCTION: SHH360 0x82596e88
 {
 
 
@@ -2327,7 +2327,7 @@ TVector scripting::TScriptCharacter::Target_DirLocal(int optionalTarget) // FUNC
 	return deltaLocal;
 }
 
-bool scripting::TScriptCharacter::Target_Behind(float angleRange, int optionalTarget) // FUNCTION: SHH 0x105a9160 // STUB: SHH360 0x82594610
+bool scripting::TScriptCharacter::Target_Behind(float angleRange, int optionalTarget) // FUNCTION: SHH 0x105a9160 // FUNCTION: SHH360 0x82594610
 {
 
 
@@ -2348,7 +2348,7 @@ bool scripting::TScriptCharacter::Target_Behind(float angleRange, int optionalTa
 		delta.y = 0.0f;
 		delta.Normalize();
 
-		float angle = MCos(angleRange * 0.5 * 0.017453292f);
+		float angle = MCos(angleRange * GCORE_REAL(0.5) * 0.017453292f);
 
 		if ((facing ^ delta) <= -angle)
 		{

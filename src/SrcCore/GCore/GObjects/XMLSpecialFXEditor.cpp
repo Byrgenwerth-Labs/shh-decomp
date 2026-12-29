@@ -24,7 +24,7 @@ TDbgXmlPropertyReader::TDbgField::TDbgField(const char* fieldName) : m_name(fiel
 
 }
 
-bool TDbgXmlPropertyReader::TDbgField::operator==(const TDbgXmlPropertyReader::TDbgField& other) // FUNCTION: SHH 0x1080afd0 // STUB: SHH360 0x8273a6f0
+bool TDbgXmlPropertyReader::TDbgField::operator==(const TDbgXmlPropertyReader::TDbgField& other) // FUNCTION: SHH 0x1080afd0 // FUNCTION: SHH360 0x8273a6f0
 {
 	return m_name == other.m_name;
 }
@@ -164,7 +164,7 @@ void TDbgXmlPropertyReader::TDbgFieldStr::SetDbgFieldValues(TSpecialFXFieldDbgDi
 	field->AddField(newField);
 }
 
-bool TDbgXmlPropertyReader::TDbgFieldStr::GetUpdated() // FUNCTION: SHH 0x1080b7b0 // STUB: SHH360 0x8273a770
+bool TDbgXmlPropertyReader::TDbgFieldStr::GetUpdated() // FUNCTION: SHH 0x1080b7b0 // FUNCTION: SHH360 0x8273a770
 {
 	return m_data != m_oldValue;
 }
@@ -276,7 +276,7 @@ void TDbgXmlPropertyReader::TDbgSpecialFX::AddClr(const char* fieldName, TRGB& d
 	}
 	m_dFields.Add(newField);
 }
-void TDbgXmlPropertyReader::TDbgSpecialFX::SetDbgFieldValues(TSpecialFXDbgDisplay* fx) // FUNCTION: SHH 0x1080c2f0 // STUB: SHH360 0x8273ade8
+void TDbgXmlPropertyReader::TDbgSpecialFX::SetDbgFieldValues(TSpecialFXDbgDisplay* fx) // FUNCTION: SHH 0x1080c2f0 // FUNCTION: SHH360 0x8273ade8
 {
 
 	TString excludedField("Name");
@@ -417,7 +417,7 @@ TDbgXmlPropertyReader::TDbgSpecialFXGroupList::~TDbgSpecialFXGroupList() // FUNC
 }
 
 
-void TDbgXmlPropertyReader::TDbgSpecialFXGroupList::SerializeGrpLst(TXMLEffectsGroup* grpLst, TDbgXmlPropertyReader& reader) // FUNCTION: SHH 0x1080cb50 // STUB: SHH360 0x82740918
+void TDbgXmlPropertyReader::TDbgSpecialFXGroupList::SerializeGrpLst(TXMLEffectsGroup* grpLst, TDbgXmlPropertyReader& reader) // FUNCTION: SHH 0x1080cb50 // FUNCTION: SHH360 0x82740918
 {
 	for (int i = grpLst->m_effects.Length() - 1; i >= 0; i--)
 	{
@@ -581,7 +581,7 @@ void TDbgXmlPropertyReader::Clear() // FUNCTION: SHH 0x1080d4b0 // FUNCTION: SHH
 }
 
 
-bool TDbgXmlPropertyReader::SetActiveFX(const TString& group, const TString& name, bool triggerable) // FUNCTION: SHH 0x1080d520 // STUB: SHH360 0x8273b318
+bool TDbgXmlPropertyReader::SetActiveFX(const TString& group, const TString& name, bool triggerable) // FUNCTION: SHH 0x1080d520 // FUNCTION: SHH360 0x8273b318
 {
 	TDbgSpecialFXGroup* grp = 0;
 	TDbgSpecialFXGroup* otherGrp = 0;
@@ -657,7 +657,7 @@ bool TDbgXmlPropertyReader::SetActiveFX(const TString& group, const TString& nam
 
 
 
-bool TDbgXmlPropertyReader::CreateFX(const TString& group, const TString& name, bool triggerable, TSpecialFXGroupDbgDisplay* consoleGrp) // FUNCTION: SHH 0x1080d8f0 // STUB: SHH360 0x82740c40
+bool TDbgXmlPropertyReader::CreateFX(const TString& group, const TString& name, bool triggerable, TSpecialFXGroupDbgDisplay* consoleGrp) // FUNCTION: SHH 0x1080d8f0 // FUNCTION: SHH360 0x82740c40
 {
 	int trig;
 	if (triggerable)
@@ -737,7 +737,7 @@ void TDbgXmlPropertyReader::XML_Serialize() // FUNCTION: SHH 0x1080dd30 // FUNCT
 	TXMLDataLoader::XML_Serialize("Temp_Triggerable_FX_Data", m_dEffects[0], TFileName("Temp_Triggerable_FX_Data.xml", LOWERCASE));
 }
 
-void TDbgXmlPropertyReader::XML_SerializeByName(const TString& group, const TString& name, bool triggerable) // FUNCTION: SHH 0x1080de10 // STUB: SHH360 0x8273fc40
+void TDbgXmlPropertyReader::XML_SerializeByName(const TString& group, const TString& name, bool triggerable) // FUNCTION: SHH 0x1080de10 // FUNCTION: SHH360 0x8273fc40
 {
 	TDbgSpecialFXGroup* grp; // Retail leaves grp uninitialized when no group name matches.
 	int idx;
@@ -877,7 +877,7 @@ void TSpecialFXConsoleDisplay::Hide() // FUNCTION: SHH 0x1080e8b0 // FUNCTION: S
 }
 
 
-void TSpecialFXConsoleDisplay::TriggerCurrentFX() // FUNCTION: SHH 0x1080e8d0 // STUB: SHH360 0x8273cfe8
+void TSpecialFXConsoleDisplay::TriggerCurrentFX() // FUNCTION: SHH 0x1080e8d0 // FUNCTION: SHH360 0x8273cfe8
 {
 	TSpecialFXGroupListDbgDisplay* grpList = rtti_cast<TSpecialFXGroupListDbgDisplay>(m_pMainGroup->GetFocusElement());
 	ASSERT(grpList);
@@ -918,7 +918,7 @@ void TSpecialFXConsoleDisplay::TriggerCurrentFX() // FUNCTION: SHH 0x1080e8d0 //
 
 
 
-void TSpecialFXConsoleDisplay::DrawDebugInfo(const TRectangle& rec, const TVector2& vec) // FUNCTION: SHH 0x1080eb70 // STUB: SHH360 0x82741100
+void TSpecialFXConsoleDisplay::DrawDebugInfo(const TRectangle& rec, const TVector2& vec) // FUNCTION: SHH 0x1080eb70 // FUNCTION: SHH360 0x82741100
 {
 	switch (m_eUserInputState)
 	{
@@ -1195,7 +1195,7 @@ TSpecialFXGroupDbgDisplay::TSpecialFXGroupDbgDisplay(TInteractiveConsoleDebugDis
 	SetCollapsable(true);
 }
 
-void TSpecialFXMainGroupDbgDisplay::SetColorForOtherGroup(bool triggerable, const TString& groupName, const TColor& color) // FUNCTION: SHH 0x1080fdb0 // STUB: SHH360 0x8273c4d8
+void TSpecialFXMainGroupDbgDisplay::SetColorForOtherGroup(bool triggerable, const TString& groupName, const TColor& color) // FUNCTION: SHH 0x1080fdb0 // FUNCTION: SHH360 0x8273c4d8
 {
 	if (m_dpElements[0]->GetText() == TString("Triggerable"))
 	{
@@ -1241,7 +1241,7 @@ void TSpecialFXMainGroupDbgDisplay::Tick() // FUNCTION: SHH 0x1080ffb0 // Verify
 	}
 }
 
-void TSpecialFXGroupListDbgDisplay::SetColorForXMLGroupByName(const TString& groupName, const TColor& color) // FUNCTION: SHH 0x10810070 // STUB: SHH360 0x8273bd00
+void TSpecialFXGroupListDbgDisplay::SetColorForXMLGroupByName(const TString& groupName, const TColor& color) // FUNCTION: SHH 0x10810070 // FUNCTION: SHH360 0x8273bd00
 {
 	for (int i = m_dpElements.Length() - 1; i >= 0; i--)
 	{

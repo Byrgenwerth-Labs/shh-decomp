@@ -16,7 +16,7 @@ static char g_szBuffer[1024];
 static TReactionTable* g_pReactionTableList;
 static inline TEInterface* IEngine() { return IStandard->base.pIF; }
 static inline bool EqualsI(const TString& str1, const char* str2) { return StrICmp(*str1, str2) == 0; }
-#include "StdTimer.h"
+#include "../GCoreTimers.h"
 #include "../TGCoreInterface.h"
 #include "IFXHandleManager.h"
 #include "HitLocations.h"
@@ -170,7 +170,7 @@ void TReactionTable::InitAfterLoad() // FUNCTION: SHH 0x10704c80 // FUNCTION: SH
 
 
 
-bool TReactionTable::Detect(const TAttackCollision& attackData, TReaction& dst, unsigned int& testHitLocation, const TBitField<96>& testCategory, const TBitField<96>* pAttackerCategory, TArray<TString>& dAttackerClass, const TArray<TString>& dDefenderClass, const TAttackInfo* attackInfo, const TGReactionConditionChecker& aCondChecker) // FUNCTION: SHH 0x10704d80 // STUB: SHH360 0x82689190
+bool TReactionTable::Detect(const TAttackCollision& attackData, TReaction& dst, unsigned int& testHitLocation, const TBitField<96>& testCategory, const TBitField<96>* pAttackerCategory, TArray<TString>& dAttackerClass, const TArray<TString>& dDefenderClass, const TAttackInfo* attackInfo, const TGReactionConditionChecker& aCondChecker) // FUNCTION: SHH 0x10704d80 // STUB: SHH360 0x82689190 // StdBitField.h assertion references a different include path.
 {
 	int i;
 	int j;
@@ -327,11 +327,11 @@ bool TReactionTable::Detect(const TAttackCollision& attackData, TReaction& dst, 
 
 
 				powerLevel = MClamp(powerLevel, 1, 255);
+#ifdef _XBOX
+				int powerLevelBit = 1 << powerLevel;
+#else
 				unsigned int powerLevelBit = 1 << powerLevel;
-
-
-
-
+#endif
 				if (!(pRule->flagAttackPowerLevel & powerLevelBit))
 					continue;
 
@@ -1147,7 +1147,7 @@ static void GetIntTriplet(int* x, int* y, int* z, const char* sourceIn) // FUNCT
 	}
 }
 
-void TReactionTable::GetSoundEntry(TSubtable_Rule* pRule, TReactionRule& rule, const TString& baseFileName, TCSVTable& csv, TCSVStringTable& soundTable) // FUNCTION: SHH 0x10707990 // STUB: SHH360 0x82685da8
+void TReactionTable::GetSoundEntry(TSubtable_Rule* pRule, TReactionRule& rule, const TString& baseFileName, TCSVTable& csv, TCSVStringTable& soundTable) // FUNCTION: SHH 0x10707990 // FUNCTION: SHH360 0x82685da8
 {
 	if (StrICmp(*pRule->sound, "None") == 0)
 		rule.tbl_sound = (unsigned short)-1;
@@ -1155,12 +1155,16 @@ void TReactionTable::GetSoundEntry(TSubtable_Rule* pRule, TReactionRule& rule, c
 		rule.tbl_sound = (unsigned short)-1;
 	else if (pRule->sound.Length())
 		rule.tbl_sound = soundTable.Insert(pRule->sound, true);
+#ifdef _XBOX
+	rule.tbl_soundVolume = (unsigned short)(pRule->soundVolume * 65535.0f);
+#else
 	rule.tbl_soundVolume = (unsigned short)(pRule->soundVolume * 65535.0);
+#endif
 	rule.tbl_pitch = pRule->pitch;
 	rule.tbl_pitchVariation = pRule->pitchVariation;
 }
 
-TReactionTable* TReactionTable::LoadReactions(const TString& baseFilename, int tableType) // FUNCTION: SHH 0x10707a70 // STUB: SHH360 0x8268b558
+TReactionTable* TReactionTable::LoadReactions(const TString& baseFilename, int tableType) // FUNCTION: SHH 0x10707a70 // STUB: SHH360 0x8268b558 // Stack frame and StdBitField.h assertion path differ.
 {
 
 
@@ -1173,11 +1177,7 @@ TReactionTable* TReactionTable::LoadReactions(const TString& baseFilename, int t
 
 
 
-
-
-
-
-	TTimerManager::PushTimer(__FILE__, __LINE__, "ReactionTableLoadReactions");
+	GCORE_PUSH_TIMER("ReactionTableLoadReactions");
 	TCSVTable csv;
 	TCSVStringTable stringTable;
 	TCSVStringTable soundTable;
@@ -1189,7 +1189,7 @@ TReactionTable* TReactionTable::LoadReactions(const TString& baseFilename, int t
 
 
 
-		TTimerManager::PopTimer(__FILE__, __LINE__);
+		GCORE_POP_TIMER();
 		return 0;
 	}
 	short dtbl_classes[64];
@@ -2305,7 +2305,7 @@ TReactionTable* TReactionTable::LoadReactions(const TString& baseFilename, int t
 
 
 
-	TTimerManager::PopTimer(__FILE__, __LINE__);
+	GCORE_POP_TIMER();
 	return pDst;
 }
 

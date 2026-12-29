@@ -1,4 +1,5 @@
 #include "SHV_NeedlerCharacter.h"
+#include "GCoreReal.h"
 #include "SHV_NeedlerState_Idle.h"
 #include "SHV_NeedlerState_Nav.h"
 #include "SHV_NeedlerState_Stalk.h"
@@ -24,7 +25,6 @@ static scripting::TScriptCharacterDefImpl<char_script_Needler> tmp_cs_Needler_("
 	RegisterBoneGroup(2, "lowerBody");
 	RegisterBoneGroup(7, "fullBody");
 // flags: /D GCORE_IMPORT
-
 
 
 
@@ -90,7 +90,7 @@ void char_script_Needler::PreCache() // FUNCTION: SHH 0x109f4c40 // FUNCTION: SH
 
 
 }
-void char_script_Needler::InitScript() // FUNCTION: SHH 0x109f4e10 // STUB: SHH360 0x82d482b8
+void char_script_Needler::InitScript() // FUNCTION: SHH 0x109f4e10 // FUNCTION: SHH360 0x82d482b8
 {
 	parent::InitScript(); SCRIPT_CHARACTER_CONTEXT(char_script_Needler);
 	c.SoundCache("axehead", -1);
@@ -98,7 +98,7 @@ void char_script_Needler::InitScript() // FUNCTION: SHH 0x109f4e10 // STUB: SHH3
 	c.sfxNDLVocal14 = c.SoundCache("Needler_Vocal14", -1);
 	c.sfxNDLVocal16 = c.SoundCache("Needler_Vocal16", -1);
 
-	c.baseGrowingBoundSet = c.GrowingBound_Create(c.CharacterBound_GetRadius() * 0.5, 0.0f, 3, 0.0f);
+	c.baseGrowingBoundSet = c.GrowingBound_Create(c.CharacterBound_GetRadius() * GCORE_REAL(0.5), 0.0f, 3, 0.0f);
 
 	if (c.GetCurrentDifficulty() == 1)
 	{

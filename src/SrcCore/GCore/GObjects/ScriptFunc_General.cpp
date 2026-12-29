@@ -18,7 +18,7 @@
 #include "TargetFinder.h"
 #include "TargetProspect.h"
 #include "../../../Slayer/Engine/eGraphics/Scene/RndCamera.hpp"
-
+#include "GCoreReal.h"
 
 
 
@@ -754,9 +754,9 @@ void scripting::TScriptCharacter::ScriptDebug_Line(const TVector& vFrom, const T
 
 
 
-void scripting::TScriptCharacter::ScriptDebug_Barbell(const TVector& vFrom, const TVector& vTo, float fRadius, const TRGBA& rgbFrom, const TRGBA& rgbTo, const TRGBA& rgbLine) // FUNCTION: SHH 0x105b99d0 // STUB: SHH360 0x8259ef68
+void scripting::TScriptCharacter::ScriptDebug_Barbell(const TVector& vFrom, const TVector& vTo, float fRadius, const TRGBA& rgbFrom, const TRGBA& rgbTo, const TRGBA& rgbLine) // FUNCTION: SHH 0x105b99d0 // FUNCTION: SHH360 0x8259ef68
 {
-	float fSphereRadius = fRadius * 2.0;
+	float fSphereRadius = fRadius * GCORE_REAL(2.0);
 	TRnd3DPrim::Sphere(vFrom, fSphereRadius, rgbFrom, 6, 6, false, false, -1);
 	TRnd3DPrim::Sphere(vTo, fSphereRadius, rgbTo, 6, 6, false, false, -1);
 	TRnd3DPrim::Line(vFrom, vTo, fRadius, rgbLine, false, -1);

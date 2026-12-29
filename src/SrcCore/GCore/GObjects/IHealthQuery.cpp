@@ -3,7 +3,7 @@
 #include "TInstRenderData.h"
 #include "ICharacter.h"
 #include "GO.h"
-
+#include "GCoreReal.h"
 const char* g_HealthQueryTypeString[] = // GLOBAL: SHH 0x118e92ec
 {
 	"Equals",
@@ -110,7 +110,7 @@ void IHealthQuery::Trigger() // FUNCTION: SHH 0x108452e0 // FUNCTION: SHH360 0x8
 	}
 }
 
-bool IHealthQuery::TestHealth() // FUNCTION: SHH 0x10845330 // STUB: SHH360 0x8276eca0
+bool IHealthQuery::TestHealth() // FUNCTION: SHH 0x10845330 // FUNCTION: SHH360 0x8276eca0
 {
 	if (m_pTarget.GetPtr() == 0)
 	{
@@ -123,7 +123,7 @@ bool IHealthQuery::TestHealth() // FUNCTION: SHH 0x10845330 // STUB: SHH360 0x82
 	switch (m_testAgainstType)
 	{
 	case 0:
-		currentNumber = (m_pTarget->m_health.current / m_pTarget->m_health.max) * 100.0;
+		currentNumber = (m_pTarget->m_health.current / m_pTarget->m_health.max) * GCORE_REAL(100.0);
 		break;
 	case 1:
 		currentNumber = m_pTarget->m_health.current;

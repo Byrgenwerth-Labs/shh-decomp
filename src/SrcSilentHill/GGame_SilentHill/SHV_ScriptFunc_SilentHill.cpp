@@ -67,7 +67,7 @@ enum { CAMERA_COMPONENT_GRAPPLE = 0x20, CAMERA_COMPONENT_ALIGNED_MELEE = 0x15 };
 #include "SHV_AIStateFeralStalk.h"
 #include "../../SrcCore/GCore/VariableSystem.h"
 #include "ICharacterCapsules.h"
-
+#include "GCoreReal.h"
 
 
 
@@ -1344,14 +1344,14 @@ void char_script_BaseCharacter::SetAccuracy(float accuracy) // FUNCTION: SHH 0x1
 			pWeapon->Weapon_SetAccuracyMod(accuracy, 0.0f);
 	}
 }
-void char_script_BaseCharacter::SetInaccuracy(float inaccuracy) // FUNCTION: SHH 0x10dde050 // STUB: SHH360 0x82af5368
+void char_script_BaseCharacter::SetInaccuracy(float inaccuracy) // FUNCTION: SHH 0x10dde050 // FUNCTION: SHH360 0x82af5368
 {
 	ICharacter* pCharacter = rtti_cast<ICharacter>(m_owner);
 	if (pCharacter && pCharacter->Inventory() && pCharacter->Inventory()->HeldItem())
 	{
 		IWeapon* pWeapon = rtti_cast<IWeapon>(pCharacter->Inventory()->HeldItem());
 		if (pWeapon)
-			pWeapon->Weapon_SetAccuracyMod(MClamp(1.0 - inaccuracy, 0.0f, 1.0f), 0.0f);
+			pWeapon->Weapon_SetAccuracyMod(MClamp(GCORE_REAL(1.0) - inaccuracy, 0.0f, 1.0f), 0.0f);
 	}
 }
 
@@ -1448,9 +1448,9 @@ const TVector& char_script_BaseCharacter::Camera_Position() // FUNCTION: SHH 0x1
 
 
 
-void char_script_BaseCharacter::SetScreenFilter(TRGBA color, int ticks_fadein, int ticks_hold, int ticks_fadeout) // FUNCTION: SHH 0x10dde3d0 // STUB: SHH360 0x82af15f8
+void char_script_BaseCharacter::SetScreenFilter(TRGBA color, int ticks_fadein, int ticks_hold, int ticks_fadeout) // FUNCTION: SHH 0x10dde3d0 // FUNCTION: SHH360 0x82af15f8
 {
-	static_cast<IScreenFilterMgr*>(IScreenFilterMgr::GetSingleton())->SetScreenFilter(color, (float)(ticks_fadein + ticks_hold + ticks_fadeout) / 60.0, (float)ticks_fadein / 60.0, (float)ticks_fadeout / 60.0);
+	static_cast<IScreenFilterMgr*>(IScreenFilterMgr::GetSingleton())->SetScreenFilter(color, (float)(ticks_fadein + ticks_hold + ticks_fadeout) / GCORE_REAL(60.0), (float)ticks_fadein / GCORE_REAL(60.0), (float)ticks_fadeout / GCORE_REAL(60.0));
 }
 
 void char_script_BaseCharacter::SetScreenFilter_off() // FUNCTION: SHH 0x10dde450 // FUNCTION: SHH360 0x82af16a8

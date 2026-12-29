@@ -12,7 +12,7 @@
 #include "../../../Slayer/Engine/eGraphics/Scene/RndScene.h"
 #include "ICameraControl.h"
 #include "ICinematicsManager.h"
-
+#include "GCoreReal.h"
 
 
 
@@ -448,7 +448,7 @@ void TCineInterpolatedEventList::AddEvent(TCine_Event* pEvent) // FUNCTION: SHH 
 
 
 
-bool TCineInterpolatedEventList::GetInterpolation(float fTime, TCineInterpolatedEventList::TEventInterp& aEventInterp) // FUNCTION: SHH 0x107a3d40 // STUB: SHH360 0x826ec318
+bool TCineInterpolatedEventList::GetInterpolation(float fTime, TCineInterpolatedEventList::TEventInterp& aEventInterp) // FUNCTION: SHH 0x107a3d40 // FUNCTION: SHH360 0x826ec318
 {
 	bool bReturn = false;
 	TCine_Event::AdjustTick(fTime, false);
@@ -471,7 +471,7 @@ bool TCineInterpolatedEventList::GetInterpolation(float fTime, TCineInterpolated
 		else
 		{
 			float fLinear = (fTime - aEventInterp.m_pInterpPrev->m_fTime) / (aEventInterp.m_pInterpNext->m_fTime - aEventInterp.m_pInterpPrev->m_fTime);
-			float fSmooth = (MSin((fLinear * 180.0 - 90.0) * 0.017453292f) + 1.0) * 0.5;
+			float fSmooth = (MSin((fLinear * GCORE_REAL(180.0) - GCORE_REAL(90.0)) * 0.017453292f) + GCORE_REAL(1.0)) * GCORE_REAL(0.5);
 			float fTimeInterp = (fLinear < 0.5) ? aEventInterp.m_pInterpPrev->m_fTimeInterp : aEventInterp.m_pInterpNext->m_fTimeInterp;
 			aEventInterp.m_fPercentage = fSmooth * fTimeInterp + fLinear * (1.0f - fTimeInterp);
 		}
@@ -525,7 +525,7 @@ void TCinePositionList::ApplyEvent(TCine_Event* pEvent) // FUNCTION: SHH 0x107a4
 	ResetSpline();
 }
 
-void TCinePositionList::ResetSpline() // FUNCTION: SHH 0x107a40e0 // STUB: SHH360 0x826ec5e8
+void TCinePositionList::ResetSpline() // FUNCTION: SHH 0x107a40e0 // FUNCTION: SHH360 0x826ec5e8
 {
 	if (m_bSplineResetEnabled)
 	{
@@ -533,19 +533,19 @@ void TCinePositionList::ResetSpline() // FUNCTION: SHH 0x107a40e0 // STUB: SHH36
 
 		float fTime = 0.0f;
 
-		for (iterator i = Begin(); i != End(); ++i, fTime += 1.0)
+		for (iterator i = Begin(); i != End(); ++i, fTime += GCORE_REAL(1.0))
 		{
 			InsertKeyframe(static_cast<TCine_Position*>(*i), fTime);
 		}
 	}
 }
 
-void TCinePositionList::InsertKeyframe(TCine_Position* pPosition, float fTime) // FUNCTION: SHH 0x107a41a0 // STUB: SHH360 0x826e8d58
+void TCinePositionList::InsertKeyframe(TCine_Position* pPosition, float fTime) // FUNCTION: SHH 0x107a41a0 // FUNCTION: SHH360 0x826e8d58
 {
 	TKBParameters aParameters;
 
 	aParameters.tension = 0.0f;
-	aParameters.continuity = pPosition->m_fContinuity - 1.0;
+	aParameters.continuity = pPosition->m_fContinuity - GCORE_REAL(1.0);
 	aParameters.bias = 0.0f;
 
 	m_aSpline.InsertKeyframe(fTime, pPosition->m_vPosition, &aParameters, false, 0);

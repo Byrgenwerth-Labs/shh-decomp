@@ -23,7 +23,7 @@ namespace
 #include "../../../Slayer/Engine/eGraphics/particles/RndParticleInterface.h"
 #include "../../../Slayer/Engine/eGraphics/particles/RndParticle.h"
 #include "../../../Slayer/Engine/eGraphics/Scene/RndScene.h"
-
+#include "GCoreReal.h"
 void TLens_GlowElement::Prop_Serialize(TPropertySystem* pPropertySystem) // FUNCTION: SHH 0x1072e230 // FUNCTION: SHH360 0x826a5738
 {
 	pPropertySystem->Prop_AddFlt("Alpha", m_fAlpha, 0, 0.0f, 1.0f)->SetHelpText("Rotation angle")->nSlayEdPropType = 3;
@@ -386,7 +386,7 @@ bool TLensFlare::Init_LensFlare() // FUNCTION: SHH 0x1072f830 // STUB: SHH360 0x
 
 
 
-bool TLensFlare::Init_PoolProperties() // FUNCTION: SHH 0x1072fad0 // STUB: SHH360 0x826a83a8
+bool TLensFlare::Init_PoolProperties() // FUNCTION: SHH 0x1072fad0 // FUNCTION: SHH360 0x826a83a8
 {
 	const float finvSpinConv = 65535.0f / 360.0f;
 	TFXParticleBasic* pGlow = m_pGlowList;
@@ -404,7 +404,7 @@ bool TLensFlare::Init_PoolProperties() // FUNCTION: SHH 0x1072fad0 // STUB: SHH3
 		pGlow->wsRotation = (unsigned short)(m_aGlow.m_dGlowElements[ii].m_fAngle * finvSpinConv);
 		pGlow->wsAspect = m_aGlow.m_dGlowElements[ii].m_fAspect;
 		pGlow->wsColor.Set(m_aGlow.m_dGlowElements[ii].m_rgbTint);
-		pGlow->wsColor.a = (unsigned char)(m_aGlow.m_dGlowElements[ii].m_fAlpha * 255.0);
+		pGlow->wsColor.a = (unsigned char)(m_aGlow.m_dGlowElements[ii].m_fAlpha * GCORE_REAL(255.0));
 		pGlow->wsFrame = (unsigned char)m_aGlow.m_dGlowElements[ii].m_nFrame;
 		pGlow->wsSize = m_aGlow.m_dGlowElements[ii].m_fSize;
 		pGlow->wsPt.Set(0.0f, 0.0f, 0.0f);
@@ -418,7 +418,7 @@ bool TLensFlare::Init_PoolProperties() // FUNCTION: SHH 0x1072fad0 // STUB: SHH3
 		pReflection->wsRotation = (unsigned short)(m_aReflect.m_dReflectElements[ii].m_fAngle * finvSpinConv);
 		pReflection->wsAspect = m_aReflect.m_dReflectElements[ii].m_fAspect;
 		pReflection->wsColor.Set(m_aReflect.m_dReflectElements[ii].m_rgbTint);
-		pReflection->wsColor.a = (unsigned char)(m_aReflect.m_dReflectElements[ii].m_fAlpha * 255.0);
+		pReflection->wsColor.a = (unsigned char)(m_aReflect.m_dReflectElements[ii].m_fAlpha * GCORE_REAL(255.0));
 		pReflection->wsFrame = (unsigned char)m_aReflect.m_dReflectElements[ii].m_nFrame;
 		pReflection->wsSize = m_aReflect.m_dReflectElements[ii].m_fSize;
 		pReflection->wsPt.Set(0.0f, 0.0f, 0.0f);
@@ -1452,9 +1452,9 @@ template void TPropertyTemplateBase<TProperty_GroupList<TLens_GlowElement>, TLen
 template void TPropertyTemplateBase<TProperty_GroupList<TLens_GlowElement>, TLens_GlowElement, TProperty_GroupInterface, TLens_GlowElement*>::Serialize(TArchive&, void*, void*, short);
 // FUNCTION: SHH 0x10736500 ?Constrain@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTLens_GlowElement@@@@UTLens_GlowElement@@UTProperty_GroupInterface@@PAU2@@@UAEXPAXF@Z // FUNCTION: SHH360 0x826aaaa8
 template void TPropertyTemplateBase<TProperty_GroupList<TLens_GlowElement>, TLens_GlowElement, TProperty_GroupInterface, TLens_GlowElement*>::Constrain(void*, short);
-// FUNCTION: SHH 0x107365b0 ?GetList@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTLens_GlowElement@@@@UTLens_GlowElement@@UTProperty_GroupInterface@@PAU2@@@MBEAAU?$TArray@UTLens_GlowElement@@@@QAX@Z // STUB: SHH360 0x826aab48
+// FUNCTION: SHH 0x107365b0 ?GetList@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTLens_GlowElement@@@@UTLens_GlowElement@@UTProperty_GroupInterface@@PAU2@@@MBEAAU?$TArray@UTLens_GlowElement@@@@QAX@Z // FUNCTION: SHH360 0x826aab48
 template TArray<TLens_GlowElement>& TPropertyTemplateBase<TProperty_GroupList<TLens_GlowElement>, TLens_GlowElement, TProperty_GroupInterface, TLens_GlowElement*>::GetList(void* const)const ;
-// FUNCTION: SHH 0x10736610 ?GetData@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTLens_GlowElement@@@@UTLens_GlowElement@@UTProperty_GroupInterface@@PAU2@@@MBEAAUTLens_GlowElement@@QAXF@Z // STUB: SHH360 0x826aabc8
+// FUNCTION: SHH 0x10736610 ?GetData@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTLens_GlowElement@@@@UTLens_GlowElement@@UTProperty_GroupInterface@@PAU2@@@MBEAAUTLens_GlowElement@@QAXF@Z // FUNCTION: SHH360 0x826aabc8
 template TLens_GlowElement& TPropertyTemplateBase<TProperty_GroupList<TLens_GlowElement>, TLens_GlowElement, TProperty_GroupInterface, TLens_GlowElement*>::GetData(void* const, short)const ;
 // FUNCTION: SHH 0x107366d0 ?IsEqualItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTLens_GlowElement@@@@UTLens_GlowElement@@UTProperty_GroupInterface@@PAU2@@@MAE_NPAXPAUTProperty@@00F@Z // FUNCTION: SHH360 0x826aacf0
 template bool TPropertyTemplateBase<TProperty_GroupList<TLens_GlowElement>, TLens_GlowElement, TProperty_GroupInterface, TLens_GlowElement*>::IsEqualItem(void*, TProperty*, void*, void*, short);
@@ -1494,9 +1494,9 @@ template void TPropertyTemplateBase<TProperty_GroupList<TLens_ReflectElement>, T
 template void TPropertyTemplateBase<TProperty_GroupList<TLens_ReflectElement>, TLens_ReflectElement, TProperty_GroupInterface, TLens_ReflectElement*>::Serialize(TArchive&, void*, void*, short);
 // FUNCTION: SHH 0x10736ee0 ?Constrain@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTLens_ReflectElement@@@@UTLens_ReflectElement@@UTProperty_GroupInterface@@PAU2@@@UAEXPAXF@Z // FUNCTION: SHH360 0x826aaf10
 template void TPropertyTemplateBase<TProperty_GroupList<TLens_ReflectElement>, TLens_ReflectElement, TProperty_GroupInterface, TLens_ReflectElement*>::Constrain(void*, short);
-// FUNCTION: SHH 0x10736f90 ?GetList@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTLens_ReflectElement@@@@UTLens_ReflectElement@@UTProperty_GroupInterface@@PAU2@@@MBEAAU?$TArray@UTLens_ReflectElement@@@@QAX@Z // STUB: SHH360 0x826aafb0
+// FUNCTION: SHH 0x10736f90 ?GetList@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTLens_ReflectElement@@@@UTLens_ReflectElement@@UTProperty_GroupInterface@@PAU2@@@MBEAAU?$TArray@UTLens_ReflectElement@@@@QAX@Z // FUNCTION: SHH360 0x826aafb0
 template TArray<TLens_ReflectElement>& TPropertyTemplateBase<TProperty_GroupList<TLens_ReflectElement>, TLens_ReflectElement, TProperty_GroupInterface, TLens_ReflectElement*>::GetList(void* const)const ;
-// FUNCTION: SHH 0x10736ff0 ?GetData@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTLens_ReflectElement@@@@UTLens_ReflectElement@@UTProperty_GroupInterface@@PAU2@@@MBEAAUTLens_ReflectElement@@QAXF@Z // STUB: SHH360 0x826ab030
+// FUNCTION: SHH 0x10736ff0 ?GetData@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTLens_ReflectElement@@@@UTLens_ReflectElement@@UTProperty_GroupInterface@@PAU2@@@MBEAAUTLens_ReflectElement@@QAXF@Z // FUNCTION: SHH360 0x826ab030
 template TLens_ReflectElement& TPropertyTemplateBase<TProperty_GroupList<TLens_ReflectElement>, TLens_ReflectElement, TProperty_GroupInterface, TLens_ReflectElement*>::GetData(void* const, short)const ;
 // FUNCTION: SHH 0x107370b0 ?IsEqualItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTLens_ReflectElement@@@@UTLens_ReflectElement@@UTProperty_GroupInterface@@PAU2@@@MAE_NPAXPAUTProperty@@00F@Z // FUNCTION: SHH360 0x826ab158
 template bool TPropertyTemplateBase<TProperty_GroupList<TLens_ReflectElement>, TLens_ReflectElement, TProperty_GroupInterface, TLens_ReflectElement*>::IsEqualItem(void*, TProperty*, void*, void*, short);

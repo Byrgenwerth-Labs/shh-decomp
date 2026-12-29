@@ -2,8 +2,8 @@
 #include "SHV_HumanRecordPlayerIMS.h"
 #include "SHV_BaseCharacter.h"
 #include "../../Slayer/Standard/StdMathTrig.h"
-
-void RecordPlayerVariables::UptateRotation(bool bGoingBackward) // FUNCTION: SHH 0x10bc2e20 // STUB: SHH360 0x82e870a0
+#include "GCoreReal.h"
+void RecordPlayerVariables::UptateRotation(bool bGoingBackward) // FUNCTION: SHH 0x10bc2e20 // FUNCTION: SHH360 0x82e870a0
 {
 	char_script_BaseCharacter* c = (char_script_BaseCharacter*)this; // RULE-EXCEPTION: R36, original casts this to script character to call grCtrlAngle
 
@@ -11,23 +11,23 @@ void RecordPlayerVariables::UptateRotation(bool bGoingBackward) // FUNCTION: SHH
 	{
 		Input_CurrAngle = c->grCtrlAngle(pMe->replicatedControls.ctrlX, pMe->replicatedControls.ctrlZ);
 		if (Input_CurrAngle < 0.0)
-			Input_CurrAngle += 360.0;
+			Input_CurrAngle += GCORE_REAL(360.0);
 
 		Input_AngleDiff = Input_LastAngle - Input_CurrAngle;
 		if (Input_AngleDiff > 180.0)
-			Input_AngleDiff -= 360.0;
-		else if (Input_AngleDiff < -180.0)
-			Input_AngleDiff += 360.0;
+			Input_AngleDiff -= GCORE_REAL(360.0);
+		else if (Input_AngleDiff < -GCORE_REAL(180.0))
+			Input_AngleDiff += GCORE_REAL(360.0);
 
 		Input_AngleDiff = MAbs(Input_AngleDiff);
 		Input_RotateDir = 0;
 
 		if (Input_AngleDiff > 15.0)
 		{
-			bool bNewNearLow = (Input_CurrAngle < 20.0) ? true : false;
-			bool bNewNearHigh = (Input_CurrAngle > 340.0) ? true : false;
-			bool bOldNearLow = (Input_LastAngle < 20.0) ? true : false;
-			bool bOldNearHigh = (Input_LastAngle > 340.0) ? true : false;
+			bool bNewNearLow = (Input_CurrAngle < GCORE_REAL(20.0)) ? true : false;
+			bool bNewNearHigh = (Input_CurrAngle > GCORE_REAL(340.0)) ? true : false;
+			bool bOldNearLow = (Input_LastAngle < GCORE_REAL(20.0)) ? true : false;
+			bool bOldNearHigh = (Input_LastAngle > GCORE_REAL(340.0)) ? true : false;
 			bool bNearZero = ((bNewNearLow || bNewNearHigh) && (bOldNearLow || bOldNearHigh)) ? true : false;
 			bool bCW = (bNewNearLow && bOldNearHigh) ? true : false;
 			bool bCCW = (bNewNearHigh && bOldNearLow) ? true : false;
@@ -48,13 +48,13 @@ void RecordPlayerVariables::UptateRotation(bool bGoingBackward) // FUNCTION: SHH
 		Input_RotateDir = 0;
 	}
 
-	float rSpeedDiff = MAbs(Input_Speed - Playback_Speed) / 2.0;
-	float rAccelSpeed = (rSpeedDiff + 1.0) * 1.5;
+	float rSpeedDiff = MAbs(Input_Speed - Playback_Speed) / GCORE_REAL(2.0);
+	float rAccelSpeed = (rSpeedDiff + GCORE_REAL(1.0)) * GCORE_REAL(1.5);
 
 	if (Input_RotateDir == 0)
 	{
 		if (MAbs(Input_Speed) > rAccelSpeed)
-			Input_Speed += (Input_Speed < 0.0) ? rAccelSpeed : -rAccelSpeed;
+			Input_Speed += (Input_Speed < GCORE_REAL(0.0)) ? rAccelSpeed : -rAccelSpeed;
 		else
 			Input_Speed = 0.0f;
 	}
@@ -93,11 +93,11 @@ void RecordPlayerVariables::UptateRotation(bool bGoingBackward) // FUNCTION: SHH
 
 	if (Input_RotateDir != 0)
 	{
-		bool bPlaybackStopped = (Playback_Speed == 0.0) ? true : false;
-		bool bPlaybackFwd = (Playback_Speed > 0.0) ? true : false;
-		bool bPlaybackBwd = (Playback_Speed < 0.0) ? true : false;
-		bool bStickFwd = (Input_Speed > 0.0) ? true : false;
-		bool bStickBwd = (Input_Speed < 0.0) ? true : false;
+		bool bPlaybackStopped = (Playback_Speed == GCORE_REAL(0.0)) ? true : false;
+		bool bPlaybackFwd = (Playback_Speed > GCORE_REAL(0.0)) ? true : false;
+		bool bPlaybackBwd = (Playback_Speed < GCORE_REAL(0.0)) ? true : false;
+		bool bStickFwd = (Input_Speed > GCORE_REAL(0.0)) ? true : false;
+		bool bStickBwd = (Input_Speed < GCORE_REAL(0.0)) ? true : false;
 		bool bChangeDirection = bGoingBackward ? (!bPlaybackFwd || (bPlaybackStopped && bStickFwd)) : (!bPlaybackBwd || (bPlaybackStopped && bStickBwd));
 	}
 }

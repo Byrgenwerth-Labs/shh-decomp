@@ -1,4 +1,5 @@
 #include "AttackTable.h"
+#include "GCoreReal.h"
 #include "StdDynArray.hpp"
 #include "../TGCoreInterface.h"
 #include "csvtable.h"
@@ -28,7 +29,6 @@ inline TTableField::TTableField(const TString& _fieldName) // FUNCTION: SHH 0x10
 {
 	fieldName = _fieldName;
 }
-
 // FUNCTION: SHH 0x106fe8d0 // FUNCTION: SHH360 0x8267e190
 inline TTableField::~TTableField()
 {
@@ -369,7 +369,7 @@ void TItemStandardFlags::Process(void* pAddress, const char* source)
 
 
 
-// FUNCTION: SHH 0x106fc480 // STUB: SHH360 0x82679d18
+// FUNCTION: SHH 0x106fc480 // FUNCTION: SHH360 0x82679d18
 // blocked: TItemRotationDir::Process 95.9% (537/537 bytes)
 void TItemRotationDir::Process(void* pAddress, const char* source)
 {
@@ -419,7 +419,7 @@ void TItemRotationDir::Process(void* pAddress, const char* source)
 		TString display("Your rotation angle must be a value from one of the following (case doesn't matter): ");
 		for (int i = 0; data[i].pDesc != 0; i++)
 		{
-			display.Append(TString("\t%s (angle %d)\n", data[i].pDesc, (int)((float)data[i].angle * 360.0 / 256.0)));
+			display.Append(TString("\t%s (angle %d)\n", data[i].pDesc, (int)((float)data[i].angle * GCORE_REAL(360.0) / GCORE_REAL(256.0))));
 		}
 		InvalidTableEntry(display);
 	}
@@ -440,7 +440,7 @@ void TItemRotationDir::Process(void* pAddress, const char* source)
 
 
 
-// FUNCTION: SHH 0x106fc760 // STUB: SHH360 0x82679fa8
+// FUNCTION: SHH 0x106fc760 // FUNCTION: SHH360 0x82679fa8
 // blocked: TItemReverseRotationDir::Process 95.9% (537/537 bytes)
 void TItemReverseRotationDir::Process(void* pAddress, const char* source)
 {
@@ -490,7 +490,7 @@ void TItemReverseRotationDir::Process(void* pAddress, const char* source)
 		TString display("Your rotation angle must be a value from one of the following (case doesn't matter): ");
 		for (int i = 0; data[i].pDesc != 0; i++)
 		{
-			display.Append(TString("\t%s (angle %d)\n", data[i].pDesc, (int)((float)data[i].angle * 360.0 / 256.0)));
+			display.Append(TString("\t%s (angle %d)\n", data[i].pDesc, (int)((float)data[i].angle * GCORE_REAL(360.0) / GCORE_REAL(256.0))));
 		}
 		InvalidTableEntry(display);
 	}

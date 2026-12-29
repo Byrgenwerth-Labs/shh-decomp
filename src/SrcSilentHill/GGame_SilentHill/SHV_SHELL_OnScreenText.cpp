@@ -22,7 +22,7 @@
 #include "SHV_WpncomSHVInfo.h"
 #include "CommandManager.h"
 #undef GetObject
-
+#include "GCoreReal.h"
 
 
 
@@ -1530,7 +1530,7 @@ bool _UI::TUIBurnInTextScript::Call(TIDString message) // FUNCTION: SHH 0x10da4f
 }
 
 
-void _UI::TUIBurnInTextScript::Activate(TIDString screenItemName) // FUNCTION: SHH 0x10da4f70 // STUB: SHH360 0x82ad4d08
+void _UI::TUIBurnInTextScript::Activate(TIDString screenItemName) // FUNCTION: SHH 0x10da4f70 // FUNCTION: SHH360 0x82ad4d08
 {
 	TUIScreenItem* pItem = GetSilentHillScriptInterface()->GetManager()->GetScreenList()->GetCurrentScreen()->GetScreenItem(screenItemName);
 	if (!pItem)
@@ -1552,16 +1552,16 @@ void _UI::TUIBurnInTextScript::Activate(TIDString screenItemName) // FUNCTION: S
 			switch (i)
 			{
 			case 0:
-				pText->SetBaseYCoordinate((float)(pText->GetBaseYCoordinate() - 5.0));
+				pText->SetBaseYCoordinate((float)(pText->GetBaseYCoordinate() - GCORE_REAL(5.0)));
 				break;
 			case 1:
-				pText->SetBaseYCoordinate((float)(pText->GetBaseYCoordinate() + 5.0));
+				pText->SetBaseYCoordinate((float)(pText->GetBaseYCoordinate() + GCORE_REAL(5.0)));
 				break;
 			case 2:
-				pText->SetBaseXCoordinate((float)(pText->GetBaseXCoordinate() - 5.0));
+				pText->SetBaseXCoordinate((float)(pText->GetBaseXCoordinate() - GCORE_REAL(5.0)));
 				break;
 			case 3:
-				pText->SetBaseXCoordinate((float)(pText->GetBaseXCoordinate() + 5.0));
+				pText->SetBaseXCoordinate((float)(pText->GetBaseXCoordinate() + GCORE_REAL(5.0)));
 				break;
 			}
 		}

@@ -15,7 +15,7 @@ using namespace ChunkSystem;
 #include "TInstRenderData.h"
 #include "../../GHavokPhysics/HavokRigidBody.h"
 #include "GO.h"
-
+#include "GCoreReal.h"
 
 
 
@@ -235,7 +235,7 @@ void TMultiStageBreakChunkTrait::SlayEd_QueryDrawInfo(IMesh* mesh, TArray<TInstR
 }
 
 
-float TMultiStageBreakChunkTrait::GetTotalHealthPercent() const // FUNCTION: SHH 0x104fd910 // STUB: SHH360 0x8251ff98
+float TMultiStageBreakChunkTrait::GetTotalHealthPercent() const // FUNCTION: SHH 0x104fd910 // FUNCTION: SHH360 0x8251ff98
 {
 	float maxHealth = static_cast<float>(m_chunks.Length()) * m_startingChunkHealth;
 	float health = 0.0f;
@@ -246,7 +246,7 @@ float TMultiStageBreakChunkTrait::GetTotalHealthPercent() const // FUNCTION: SHH
 		health += *chunkHealth;
 	}
 
-	return (health / maxHealth) * 100.0;
+	return (health / maxHealth) * GCORE_REAL(100.0);
 }
 
 
