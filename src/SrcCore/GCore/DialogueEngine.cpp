@@ -1105,7 +1105,7 @@ bool TDialogueEngine::HasCinematicElapsed(float time) // FUNCTION: SHH 0x101252c
 
 inline bool TDialogueEngine::IsPauseTimeAbsolute(float pause) { return pause >= 1000.0f; }
 
-void TDialogueEngine::TickDialog(float DeltaTime) // FUNCTION: SHH 0x10125350 // STUB: SHH360 0x822832b8
+void TDialogueEngine::TickDialog(float DeltaTime) // FUNCTION: SHH 0x10125350 // STUB: SHH360 0x822832b8 // GetTickCount reads m_iTime at +0x23c instead of the prototype layout at +0x230.
 {
 	if (!m_bEnabled)
 		return;
@@ -1296,7 +1296,11 @@ void TDialogueEngine::TickDialog(float DeltaTime) // FUNCTION: SHH 0x10125350 //
 			if (Queued[i].Actor == Playing[j].Actor && Playing[j].Actor != TGO::Interface_MasterCamera())
 				break;
 		}
+#ifdef _XBOX
+		if (j == Playing.Length() && (!IsPauseTimeAbsolute(Lines[Queued[i].Index].Pause) || HasCinematicElapsed(Lines[Queued[i].Index].Pause - 1000.0f)))
+#else
 		if (j == Playing.Length() && (!IsPauseTimeAbsolute(Lines[Queued[i].Index].Pause) || HasCinematicElapsed(Lines[Queued[i].Index].Pause - 1000.0)))
+#endif
 		{
 			int queuedCount = Queued.Length();
 			int result = StartLine(Queued[i].Actor, Queued[i].Index, -1, Queued[i].Thread, false);
@@ -1321,10 +1325,6 @@ void TDialogueEngine::TickDialog(float DeltaTime) // FUNCTION: SHH 0x10125350 //
 	}
 
 	DialogueInputTick(DeltaTime);
-
-
-
-
 
 
 	m_cameraAdaptor->UpdateAdaptor();

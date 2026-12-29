@@ -220,13 +220,13 @@ static int S_Get3DigitFloat(float f) // FUNCTION: SHH 0x10100450 static S_Get3Di
 }
 
 
-void TTrivialMemoryPool::MeasureMemory_Output(const TFileName& filename) // FUNCTION: SHH 0x100ffb00 // STUB: SHH360 0x82c4c058
+void TTrivialMemoryPool::MeasureMemory_Output(const TFileName& filename) // FUNCTION: SHH 0x100ffb00 // FUNCTION: SHH360 0x82c4c058
 {
-
-
-
-
-
+#ifdef _XBOX
+	enum { segmentOverhead = 32768 };
+#else
+	enum { segmentOverhead = 2048 };
+#endif
 
 	ASSERT(s_iMaxMeasureSegment >= 0);
 	TArray<TString> dOutput;
@@ -239,7 +239,7 @@ void TTrivialMemoryPool::MeasureMemory_Output(const TFileName& filename) // FUNC
 	TArray<float> dScale;
 	for (int i = 0; i <= s_iMaxMeasureSegment; i++)
 	{
-		unsigned int assumedBytes = s_dMeasureBytes[i] + 2048;
+		unsigned int assumedBytes = s_dMeasureBytes[i] + segmentOverhead;
 		float scale = static_cast<float>(assumedBytes) / static_cast<float>(s_iBytesForSingleSegmentAtScale1);
 		float megs = s_dMeasureBytes[i] / (1024.0f * 1024.0f);
 		dOutput.Add(TString("[%2d, s] { scale=%6.4f } %5.3f Megs | %4d kilobytes | %7d bytes", i, scale, megs, s_dMeasureBytes[i] / 1024, s_dMeasureBytes[i]));

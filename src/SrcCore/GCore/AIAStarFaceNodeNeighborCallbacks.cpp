@@ -110,7 +110,7 @@ unsigned int TFaceNode_FloodFill_FaceAABBToObjectAABB_Overlap::GetNeighbor(TAI* 
 	return TestFace(pAStarFace, pNavMesh, NeighborFaceNode);
 }
 
-unsigned int TFaceNode_FloodFill_FaceAABBToObjectAABB_Overlap::TestFace(TAIAStarNavMeshFace* pAStar, TNavMesh* pNavMesh, TNMFaceLocater& face) // FUNCTION: SHH 0x105e2ea0 // STUB: SHH360 0x825bc478
+unsigned int TFaceNode_FloodFill_FaceAABBToObjectAABB_Overlap::TestFace(TAIAStarNavMeshFace* pAStar, TNavMesh* pNavMesh, TNMFaceLocater& face) // FUNCTION: SHH 0x105e2ea0 // FUNCTION: SHH360 0x825bc478
 {
 	TBoundBox facebound;
 

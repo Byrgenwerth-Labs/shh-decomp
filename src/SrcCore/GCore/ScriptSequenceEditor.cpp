@@ -23,12 +23,12 @@ TInGameSequenceEditor* TInGameSequenceEditor::ms_pInstance;
 #include "GObjects/CameraTools.h"
 #include "../../Slayer/Engine/eGraphics/Helpers/Rnd3DPrim.h"
 
-
-
-
-
-
-
+// The sound picker and event editor share the same selection command.
+#ifdef _XBOX
+#define SEQUENCE_EDITOR_SELECT static_cast<COMMAND>(5)
+#else
+#define SEQUENCE_EDITOR_SELECT DIK_4
+#endif
 TInGameSequenceEditor::TInGameSequenceEditor() // FUNCTION: SHH 0x10853fc0 // FUNCTION: SHH360 0x82781228
 	: m_pSelectedCharacter(NULL)
 	, m_eState(PREINIT_STATE)
@@ -2237,7 +2237,7 @@ int TInGameSequenceEditorEventElement::SortElementsByTick(TI_C_D_D_Element* cons
 	return 0;
 }
 
-TInGameSoundListGroup::TInGameSoundListGroup(TInGameSequenceEditor* pMasterDisplay) // FUNCTION: SHH 0x10862370 // STUB: SHH360 0x82780180
+TInGameSoundListGroup::TInGameSoundListGroup(TInGameSequenceEditor* pMasterDisplay) // FUNCTION: SHH 0x10862370 // FUNCTION: SHH360 0x82780180
 	: TInGameSequenceEditorBaseGroup(pMasterDisplay), m_selectSoundCommand(0), m_bCreateNewLoadedSound(false), m_bSelectLoadedSound(false), m_bSelectSound(false), m_bLoad(true)
 {
 	m_pLoadedSoundList = new TI_C_D_D_ElementGroup(this, TString("Loaded Sounds"));
@@ -2257,7 +2257,7 @@ TInGameSoundListGroup::TInGameSoundListGroup(TInGameSequenceEditor* pMasterDispl
 	m_selectSoundCommand.SetMasterDisplay(this);
 	m_selectSoundCommand.AddCommand(DIK_RETURN);
 	m_selectSoundCommand.AddCommand(DIK_NUMPADENTER);
-	m_selectSoundCommand.AddCommand(DIK_4);
+	m_selectSoundCommand.AddCommand(SEQUENCE_EDITOR_SELECT);
 }
 TInGameSoundListGroup::~TInGameSoundListGroup() // FUNCTION: SHH 0x108628b0 // FUNCTION: SHH360 0x82777d88
 {
@@ -2953,12 +2953,12 @@ void TInGameSequenceEditorEventEditElement::Tick() // FUNCTION: SHH 0x10865560 /
 
 
 
-TInGameSequenceEditorEventEditElement::TInGameSequenceEditorEventEditElement(TInteractiveConsoleDebugDisplay* pMaster) : TI_C_D_D_ElementEdit(pMaster), m_bGettingString(false) // FUNCTION: SHH 0x108657b0 // STUB: SHH360 0x82780510
+TInGameSequenceEditorEventEditElement::TInGameSequenceEditorEventEditElement(TInteractiveConsoleDebugDisplay* pMaster) : TI_C_D_D_ElementEdit(pMaster), m_bGettingString(false) // FUNCTION: SHH 0x108657b0 // FUNCTION: SHH360 0x82780510
 {
-	AddStartCommand(DIK_4);
+	AddStartCommand(SEQUENCE_EDITOR_SELECT);
 }
 
-bool TI_C_D_D_Creator::CreateTI_C_D_D_Elements(TInGameSequenceEditorEventElement* pParentGroup, TCharEventNode* pEventNode) // FUNCTION: SHH 0x10865820 // STUB: SHH360 0x827806e8
+bool TI_C_D_D_Creator::CreateTI_C_D_D_Elements(TInGameSequenceEditorEventElement* pParentGroup, TCharEventNode* pEventNode) // FUNCTION: SHH 0x10865820 // FUNCTION: SHH360 0x827806e8
 {
 	TCharEvent_TickEvent* pTickEvent = rtti_cast<TCharEvent_TickEvent>(pEventNode);
 	if (pTickEvent)

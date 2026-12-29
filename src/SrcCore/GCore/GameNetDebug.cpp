@@ -645,7 +645,7 @@ bool TGameNetDebugServer::IsKillCommand(TString& cmd) const // FUNCTION: SHH 0x1
 #include "../../Slayer/StdAudio/Compat/TSoundAPI.h"
 #include "../../Slayer/StdAudio/Lib/Common/StdAudioReverbFree.h"
 
-bool TGameNetDebugServer::ProcessInternalCommand(TGameNetDebugAttachedClient* pClient, const TString& cmd) // FUNCTION: SHH 0x10207230 // MATCH-PENDING: R17, one code-free statement (line 852) at X360 _d lines 849-852 (no code there; owner ruling 2026-12-11) // STUB: SHH360 0x8230f590
+bool TGameNetDebugServer::ProcessInternalCommand(TGameNetDebugAttachedClient* pClient, const TString& cmd) // FUNCTION: SHH 0x10207230 // MATCH-PENDING: R17, one code-free statement (line 852) at X360 _d lines 849-852 (no code there; owner ruling 2026-12-11) // STUB: SHH360 0x8230f590 // The two mWorldNew locals share a stack slot here but have separate homes in the prototype.
 {
 	static TArray<TString> dTokens;
 
@@ -719,16 +719,16 @@ bool TGameNetDebugServer::ProcessInternalCommand(TGameNetDebugAttachedClient* pC
 		if (dTokens.Length() > 1)
 		{
 
+#ifdef _XBOX
+			if (AssetRequiresPreparation(dTokens[1]))
+				m_dAssetNamesForPrepare.Add(dTokens[1]);
+			else
+				m_dAssetNamesForDeferredReload.Add(dTokens[1]);
 
+			m_nWaitFrames = 5;
+#else
 			ReloadAsset(dTokens[1]);
-
-
-
-
-
-
-
-
+#endif
 
 			return true;
 		}
@@ -831,25 +831,26 @@ bool TGameNetDebugServer::ProcessInternalCommand(TGameNetDebugAttachedClient* pC
 								bOK = false;
 							}
 						}
-
-
-
 						if (bOK)
 						{
+#ifdef _XBOX
+							TMatrix4 mWorld;
+							mWorld.Identity();
+#else
 							TMatrix4 mWorld(true);
+#endif
 							if (IObject* pObj = rtti_cast<IObject>(pInstance))
 							{
 								IStandard->base.pIF->pRes->SetGameReinitializing(true);
-
 								bool bDebugLock = IStandard->base.pIF->pRes->IsDebugLockEnabled();
 								if (!bDebugLock) IStandard->base.pIF->pRes->BeginDebugLock();
 
 								mWorld = pObj->Mtx_GetWorld();
 								TGO::Object_SpawnEnd(pObj, 0, mWorld, true);
 
-
-
+#ifndef _XBOX
 								if (0) {}
+#endif
 								if (!bDebugLock) IStandard->base.pIF->pRes->EndDebugLock();
 
 								IStandard->base.pIF->pRes->SetGameReinitializing(false);
@@ -864,7 +865,6 @@ bool TGameNetDebugServer::ProcessInternalCommand(TGameNetDebugAttachedClient* pC
 				}
 			}
 		}
-
 
 
 

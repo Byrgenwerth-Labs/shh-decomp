@@ -15,7 +15,7 @@ void TNMPathNodeManager::CleanupList() // FUNCTION: SHH 0x10073f90 // FUNCTION: 
 
 
 
-void TNMPathNodeManager::GeneratePathNodeList() // FUNCTION: SHH 0x10073fb0 // STUB: SHH360 0x829d43c0
+void TNMPathNodeManager::GeneratePathNodeList() // FUNCTION: SHH 0x10073fb0 // FUNCTION: SHH360 0x829d43c0
 {
 	TNavMesh* pNavmesh = TNavMesh::GetSingleton();
 	if (!pNavmesh)
@@ -32,26 +32,26 @@ void TNMPathNodeManager::GeneratePathNodeList() // FUNCTION: SHH 0x10073fb0 // S
 	s_dNodeList.Reserve(nTotalPathNodes);
 	for (unsigned char areaidx = 0; areaidx < pNavmesh->m_AreaList.Length(); ++areaidx)
 	{
-		TNMArea* pArea = &pNavmesh->m_AreaList.At(areaidx);
+		TNMArea* pArea = &pNavmesh->m_AreaList[areaidx];
 
 		for (unsigned short edgeidx = 0; edgeidx < pArea->m_EdgeList.Length(); ++edgeidx)
 		{
-			TNMEdge* pEdge = &pArea->m_EdgeList.At(edgeidx);
+			TNMEdge* pEdge = &pArea->m_EdgeList[edgeidx];
 			unsigned short nEdgeAtrIdx = pEdge->GetAtrIdx();
-			TNMEdgeAtr* pEdgeAtr = &pArea->m_EdgeAtrList.At(nEdgeAtrIdx);
+			TNMEdgeAtr* pEdgeAtr = &pArea->m_EdgeAtrList[nEdgeAtrIdx];
 
 			unsigned int pnidx = s_dNodeList.Add(TNM_PathNode());
-			TNM_PathNode& pPN = s_dNodeList.At(pnidx);
-
-
+			TNM_PathNode& pPN = s_dNodeList[pnidx];
 			pPN.m_data.m_area = areaidx;
 			pPN.m_data.m_edge = edgeidx;
+#ifdef _XBOX
+			pPN.m_fCost = (float)(pEdgeAtr->m_Cost / 100.0f);
+#else
 			pPN.m_fCost = (float)(pEdgeAtr->m_Cost / 100.0);
+#endif
 			pPN.m_nNumConnections = 0;
 			pPN.m_fHeat = 0.0f;
 			pPN.m_flags = 0;
-
-
 			TVector& v1 = pArea->m_VertList[pEdge->m_nV[0]];
 			TVector& v2 = pArea->m_VertList[pEdge->m_nV[1]];
 			pPN.m_vLocation.Set(v1 + ((v2 - v1) * 0.5));
@@ -76,12 +76,12 @@ void TNMPathNodeManager::GeneratePathNodeList() // FUNCTION: SHH 0x10073fb0 // S
 
 	for (unsigned int pnidx = 0; pnidx < (unsigned int)s_dNodeList.Length(); ++pnidx)
 	{
-		TNM_PathNode* pPN = &s_dNodeList.At(pnidx);
+		TNM_PathNode* pPN = &s_dNodeList[pnidx];
 		unsigned char PathNodeEdgeAreaIdx = pPN->m_data.GetAreaIndex();
 		unsigned short PathNodeEdgeIdx = pPN->m_data.GetEdgeIndex();
 		TNMEdgeAtr* pPathNodeEdgeAttr = pNavmesh->GetEdgeAttribute(pPN->m_data);
-		TNMArea* pPathNodeArea = &pNavmesh->m_AreaList.At(PathNodeEdgeAreaIdx);
-		TNMEdge* pPathNodeEdge = &pPathNodeArea->m_EdgeList.At(PathNodeEdgeIdx);
+		TNMArea* pPathNodeArea = &pNavmesh->m_AreaList[PathNodeEdgeAreaIdx];
+		TNMEdge* pPathNodeEdge = &pPathNodeArea->m_EdgeList[PathNodeEdgeIdx];
 		unsigned short nEdgeAtrIdx = pPathNodeEdge->GetAtrIdx();
 		pPN->id = pnidx;
 

@@ -291,6 +291,11 @@ inline void TI_C_D_D_ElementEdit::AddUpCommand(const COMMAND& upCommand)
 	m_upCommands.AddCommand(upCommand);
 }
 
+inline void TI_C_D_D_ElementEdit::AddStartCommand(const COMMAND& startCommand) // FUNCTION: SHH360 0x8277ff28
+{
+	m_startEditCommands.AddCommand(startCommand);
+}
+
 inline void TI_C_D_D_ElementEdit::AddDownCommand(const COMMAND& downCommand)
 {
 	m_downCommands.AddCommand(downCommand);
@@ -366,11 +371,6 @@ inline void TI_C_D_D_ElementToggleEnum::AddDownCommand(const COMMAND& downComman
 	m_downCommand.AddCommand(downCommand);
 }
 #endif
-
-
-
-
-
 
 
 

@@ -779,7 +779,7 @@ TGameMapManager::~TGameMapManager() // FUNCTION: SHH 0x101f0700 // FUNCTION: SHH
 
 
 
-void TGameMapManager::ManageMap_SetInstances(TArray<IInstance *>& dInstance) // FUNCTION: SHH 0x101f07b0 // STUB: SHH360 0x82307ce0
+void TGameMapManager::ManageMap_SetInstances(TArray<IInstance *>& dInstance) // FUNCTION: SHH 0x101f07b0 // FUNCTION: SHH360 0x82307ce0
 {
 	int i = dInstance.Length();
 	while (i--)
@@ -829,8 +829,11 @@ void TGameMapManager::ManageMap_SetInstances(TArray<IInstance *>& dInstance) // 
 		if (TStandardPersistent::Get(false) && TStandardPersistent::Get(false)->pCharacter && TStandardPersistent::Get(false)->pCharacter->pBaseInformation)
 			pCounter->m_CharacterNames.AddName(TStandardPersistent::Get(false)->pCharacter->pBaseInformation->m_ScriptName);
 	}
+
+#ifndef _XBOX
 	if (IStandard->base.pIF->pStaticParams && !IStandard->base.pIF->pStaticParams->createPakMode.IsEmpty())
 		TScriptBindSystem::GetSingleton()->FlagScriptBoundResources();
+#endif
 	TScriptBindSystem::GetSingleton()->LevelInit();
 	TArray<IInteractiveMeshTrigger*> dList;
 	TGO::List_GetNearObject(reinterpret_cast<TArray<IObject*>&>(dList), TProximity(), IInteractiveMeshTrigger::GetClassScriptDef(), true, -1, false);
@@ -861,9 +864,6 @@ void TGameMapManager::ManageMap_SetInstances(TArray<IInstance *>& dInstance) // 
 		}
 	}
 }
-
-
-
 
 
 

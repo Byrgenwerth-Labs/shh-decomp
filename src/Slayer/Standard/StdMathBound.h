@@ -257,22 +257,38 @@ inline bool TBoundBox::IsValid() const // FUNCTION: SHH 0x106e2f10 // FUNCTION: 
 	return m_vMin.x <= m_vMax.x && m_vMin.y <= m_vMax.y && m_vMin.z <= m_vMax.z;
 }
 
-inline bool TBoundBox::CollidesWith2D_XZ(const TBoundBox& other, float fExtend) const // FUNCTION: SHH 0x105e38d0 // STUB: SHH360 0x825bc238
+inline bool TBoundBox::CollidesWith2D_XZ(const TBoundBox& other, float fExtend) const // FUNCTION: SHH 0x105e38d0 // FUNCTION: SHH360 0x825bc238
 {
+#ifdef _XBOX
+	return m_vMin.x <= other.m_vMax.x + fExtend
+		&& m_vMin.z <= other.m_vMax.z + fExtend
+		&& m_vMax.x >= other.m_vMin.x - fExtend
+		&& m_vMax.z >= other.m_vMin.z - fExtend;
+#else
 	return other.m_vMax.x + fExtend >= m_vMin.x
 		&& other.m_vMax.z + fExtend >= m_vMin.z
 		&& other.m_vMin.x - fExtend <= m_vMax.x
 		&& other.m_vMin.z - fExtend <= m_vMax.z;
+#endif
 }
 
-inline bool TBoundBox::CollidesWith(const TBoundBox& other, float fExtend) const // FUNCTION: SHH 0x106cda50 // STUB: SHH360 0x8265e058
+inline bool TBoundBox::CollidesWith(const TBoundBox& other, float fExtend) const // FUNCTION: SHH 0x106cda50 // FUNCTION: SHH360 0x8265e058
 {
+#ifdef _XBOX
+	return m_vMin.x <= other.m_vMax.x + fExtend
+		&& m_vMin.y <= other.m_vMax.y + fExtend
+		&& m_vMin.z <= other.m_vMax.z + fExtend
+		&& m_vMax.x >= other.m_vMin.x - fExtend
+		&& m_vMax.y >= other.m_vMin.y - fExtend
+		&& m_vMax.z >= other.m_vMin.z - fExtend;
+#else
 	return other.m_vMax.x + fExtend >= m_vMin.x
 		&& other.m_vMax.y + fExtend >= m_vMin.y
 		&& other.m_vMax.z + fExtend >= m_vMin.z
 		&& other.m_vMin.x - fExtend <= m_vMax.x
 		&& other.m_vMin.y - fExtend <= m_vMax.y
 		&& other.m_vMin.z - fExtend <= m_vMax.z;
+#endif
 }
 
 #endif

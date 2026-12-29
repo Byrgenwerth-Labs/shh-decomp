@@ -1401,17 +1401,17 @@ bool TGame::ReloadMap(TString& outputMessage, bool log) // FUNCTION: SHH 0x101c0
 	return false;
 }
 
-void TGame::DoMapUnload(const TString& newMapName) // FUNCTION: SHH 0x101c03e0 // STUB: SHH360 0x822f4e88
+void TGame::DoMapUnload(const TString& newMapName) // FUNCTION: SHH 0x101c03e0 // STUB: SHH360 0x822f4e88 // TPhysicsManager::Instance embeds a relative HavokPhysicsManager.h path in the prototype.
 {
 	IStandard->base.pIF->pRes->SetGameReinitializing(true);
 
 	float fDummy;
 	unsigned int nDummy;
-
-
-
-
-
+#ifdef _XBOX
+	MEMORYSTATUS status; // R36: Both unload logs pass the size in MB after the last format argument.
+	GlobalMemoryStatus(&status);
+	IStandard->base.pLog(TErrorString("Unload Start: Xbox System Memory Remaining: %d", status.dwAvailPhys, status.dwAvailPhys / 1048576.0f).GetBuffer());
+#endif
 	bool bWasEnabled = TGameLoadLog::m_enabled;
 	TGameLoadLog::Clear();
 	TGameLoadLog::SetEnabled(true);
@@ -1452,17 +1452,19 @@ void TGame::DoMapUnload(const TString& newMapName) // FUNCTION: SHH 0x101c03e0 /
 	IStandard->base.pIF->pStreamMgr->BeginShutDown();
 	while (!IStandard->base.pIF->pStreamMgr->IsShutdownComplete())
 	{
-
+#ifndef _XBOX
 		float elapse = 0.0f;
 		unsigned int flags = 0;
 		GAMEMODULES::GameUpdateStreaming(elapse, flags);
-
+#endif
 		PumpRendererForSynch(1);
 	}
 
 	TStdContainerManager::GetInstance()->Test();
 
+#ifndef _XBOX
 	TInteractiveMeshManager::GetSingleton()->Cleanup();
+#endif
 
 	unsigned int flags = 0;
 	if (m_bFirstLoad)
@@ -1665,10 +1667,6 @@ void TGame::DoMapUnload(const TString& newMapName) // FUNCTION: SHH 0x101c03e0 /
 
 
 
-
-
-
-
 	if (ILevelProperties::GetGlobalInstance())
 	{
 		delete ILevelProperties::GetGlobalInstance();
@@ -1703,9 +1701,11 @@ void TGame::DoMapUnload(const TString& newMapName) // FUNCTION: SHH 0x101c03e0 /
 #endif
 
 	TGameLoadLog::Message("\t\t... Unload complete.", false, false, TRGB(0.2f, 0.2f, 1.0f));
-
-
-
+#ifdef _XBOX
+	MEMORYSTATUS memStatus;
+	GlobalMemoryStatus(&memStatus);
+	IStandard->base.pLog(TErrorString("Unload End: Xbox System Memory Remaining: %d", memStatus.dwAvailPhys, memStatus.dwAvailPhys / 1048576.0f).GetBuffer());
+#endif
 }
 
 void TGame::Map_Clear() // FUNCTION: SHH 0x101c1400 // FUNCTION: SHH360 0x822f5d38

@@ -3955,7 +3955,7 @@ bool TStreamManager::IsStreamGroupLargest(int groupIndex) // FUNCTION: SHH 0x10f
 
 
 
-void TStreamManager::QueryStreamInfo(int bucketFocusIndex, bool bExpandAll, TArray<TString>& dString, TArray<StreamingStatusAttributes>& dAttributes, TArray<TString>& dWarningStrings) // FUNCTION: SHH 0x10f31f60 // STUB: SHH360 0x82a306b0
+void TStreamManager::QueryStreamInfo(int bucketFocusIndex, bool bExpandAll, TArray<TString>& dString, TArray<StreamingStatusAttributes>& dAttributes, TArray<TString>& dWarningStrings) // FUNCTION: SHH 0x10f31f60 // FUNCTION: SHH360 0x82a306b0
 {
 	StreamingStatusAttributes Attributes;
 	if (m_Buckets.Length() == 0)
@@ -4020,7 +4020,11 @@ void TStreamManager::QueryStreamInfo(int bucketFocusIndex, bool bExpandAll, TArr
 		}
 		TString SummaryBare;
 		TString Summary;
+#ifdef _XBOX
+		SummaryBare.Set(TString("Using %.2f of %.2f MB (%d pct)", (float)bytesUsed / (1024.0f * 1024.0f), (float)bytesAvail / (1024.0f * 1024.0f), (int)(((float)bytesUsed / (float)bytesAvail) * 100.0f)).GetBufPtr());
+#else
 		SummaryBare.Set(TString("Using %.2f of %.2f MB (%d pct)", (float)bytesUsed / (1024.0 * 1024.0), (float)bytesAvail / (1024.0 * 1024.0), (int)(((float)bytesUsed / (float)bytesAvail) * 100.0)).GetBufPtr());
+#endif
 		int PadLength = longestGroupNameSize + longestBucketNameSize + 21 - SummaryBare.Length();
 		if (PadLength > 0)
 		{
@@ -4058,7 +4062,11 @@ void TStreamManager::QueryStreamInfo(int bucketFocusIndex, bool bExpandAll, TArr
 				}
 				TString BucketSizeTemp;
 				TString BucketSizeString;
+#ifdef _XBOX
+				BucketSizeTemp.Set("%.2f MB", m_Buckets[iBucket].size / 1024.0f / 1024.0f);
+#else
 				BucketSizeTemp.Set("%.2f MB", m_Buckets[iBucket].size / 1024.0 / 1024.0);
+#endif
 				while (BucketSizeString.Length() < 9 - BucketSizeTemp.Length())
 				{
 					BucketSizeString.Append(" ");
@@ -4068,7 +4076,11 @@ void TStreamManager::QueryStreamInfo(int bucketFocusIndex, bool bExpandAll, TArr
 				Attributes.color.Set(1.0f, 1.0f, 1.0f, 1.0f);
 				if (pBucket->pBuffer == NULL)
 				{
+#ifdef _XBOX
+					Attributes.percent = (float)m_Groups[pBucket->occupyingGroupIndex].totalAssetSize / pBucket->size;
+#else
 					Attributes.percent = (float)((double)m_Groups[pBucket->occupyingGroupIndex].totalAssetSize / (double)pBucket->size);
+#endif
 				}
 				else
 				{
@@ -4099,11 +4111,19 @@ void TStreamManager::QueryStreamInfo(int bucketFocusIndex, bool bExpandAll, TArr
 					TString GroupSize;
 					if (m_bEmulateStreaming)
 					{
+#ifdef _XBOX
+						GroupSizeTemp.Set("%.2f", Group.totalAssetSize / 1024.0f / 1024.0f);
+#else
 						GroupSizeTemp.Set("%.2f", Group.totalAssetSize / 1024.0 / 1024.0);
+#endif
 					}
 					else
 					{
+#ifdef _XBOX
+						GroupSizeTemp.Set("%.2f", (Group.status == STREAM_UNLOADED || Group.status == STREAM_TRIGGERED) ? 0.0f : (pBucket->pBuffer->Query_BytesUsed() / (1024.0f * 1024.0f)));
+#else
 						GroupSizeTemp.Set("%.2f", (Group.status == STREAM_UNLOADED || Group.status == STREAM_TRIGGERED) ? 0.0 : (pBucket->pBuffer->Query_BytesUsed() / (1024.0 * 1024.0)));
+#endif
 					}
 					while (GroupSize.Length() < 6 - GroupSizeTemp.Length())
 					{
@@ -4121,7 +4141,11 @@ void TStreamManager::QueryStreamInfo(int bucketFocusIndex, bool bExpandAll, TArr
 							dWarningStrings.Add(TString("More than one group is loaded into Stream Bucket \"%s\"!", pBucket->name.ToCharPtr()));
 						}
 						LoadedCount++;
+#ifdef _XBOX
+						if (fGroupSize > pBucket->size)
+#else
 						if ((double)fGroupSize > (double)pBucket->size)
+#endif
 						{
 							dWarningStrings.Add(TString("Stream Group \"%s\" is larger than Stream Bucket \"%s\"!", Group.name.ToCharPtr(), pBucket->name.ToCharPtr()));
 						}
@@ -4168,30 +4192,6 @@ void TStreamManager::QueryStreamInfo(int bucketFocusIndex, bool bExpandAll, TArr
 		}
 	}
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
