@@ -391,3 +391,54 @@ template bool TMap<unsigned int, TAIConditionBase*>::Get(unsigned int const&, TA
 // FUNCTION: SHH 0x10626780 ??$Prop_Controller_Add__@UTAITrigger_Script@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAUTAITrigger_Script@@P6APAXXZP6AXPAX@Z0H@Z // FUNCTION: SHH360 0x825e8e08
 // FUNCTION: SHH 0x10626880 ??$Prop_Controller_Add__@UTAITrigger_Confidence@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAUTAITrigger_Confidence@@P6APAXXZP6AXPAX@Z0H@Z // FUNCTION: SHH360 0x825e8ed0
 // FUNCTION: SHH 0x10626980 ??$Prop_Controller_Add__@UTAITrigger_HintList@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAUTAITrigger_HintList@@P6APAXXZP6AXPAX@Z0H@Z // FUNCTION: SHH360 0x825e8f98
+
+// Inline and compiler-generated functions emitted in this object.
+// FUNCTION: SHH360 0x825e7438 ??0TAIConditionBase@@QAA@XZ
+// FUNCTION: SHH360 0x825e7478 ?GetName@TAIConditionBase@@QAAABUTIDString@@XZ
+// FUNCTION: SHH360 0x825e7480 ?GetType@TAIConditionBase@@QAA?AW4EAIConditionType@@XZ
+// FUNCTION: SHH360 0x825e7488 ?GetEvaluator@TAIConditionBase@@QAAPAXXZ
+// FUNCTION: SHH360 0x825e7888 ??_GTAIConditionBase@@QAAPAXI@Z
+// FUNCTION: SHH360 0x825e78d8 ?GetData@?$TControllerInterface@IUTAIConditionControllerBase@@@@QBAPAUTAIConditionControllerBase@@XZ
+// FUNCTION: SHH360 0x825e79d0 ?EnumerateKeys@?$TMap@IPAUTAIConditionBase@@@@QBAABU?$TArray@I@@XZ
+// FUNCTION: SHH360 0x825e7a78 ?Begin@?$TArray@UTAIConditionArg@TAIConditionControllerBase@@@@QAAPAUTAIConditionArg@TAIConditionControllerBase@@XZ
+// FUNCTION: SHH360 0x825e7a80 ?Begin@?$TArray@PAUTAIConditionBase@@@@QAAPAPAUTAIConditionBase@@XZ
+// FUNCTION: SHH360 0x825e7a88 ?IsPtrType@?$type_utils@PAUTAIConditionBase@@@@SA_NXZ
+// FUNCTION: SHH360 0x825e7a90 ?IsInGlobalHeap@?$type_utils@PAUTAIConditionBase@@@@SA_NPBUTAIConditionBase@@@Z
+// FUNCTION: SHH360 0x825e7a98 ?Length@?$TArray@UTAIConditionArg@TAIConditionControllerBase@@@@QBAHXZ
+// FUNCTION: SHH360 0x825e7aa0 ?Length@?$TArray@PAUTAIConditionBase@@@@QBAHXZ
+// FUNCTION: SHH360 0x825e7bb8 ??$DestroyOpt@PAPAUTAIConditionBase@@@detail@opt@@YAXPAPAUTAIConditionBase@@0U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x825e7bc0 ??1TAIConditionArg@TAIConditionControllerBase@@QAA@XZ
+// FUNCTION: SHH360 0x825e7bf0 ??$UninitializedCopyOpt@PAPAUTAIConditionBase@@PAPAU1@@detail@opt@@YAXPAPAUTAIConditionBase@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x825e7c18 ??$MoveOpt@PAUTAIConditionBase@@@detail@opt@@YAXPAPAUTAIConditionBase@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x825e8548 ?End@?$TArray@UTAIConditionArg@TAIConditionControllerBase@@@@QAAPAUTAIConditionArg@TAIConditionControllerBase@@XZ
+// FUNCTION: SHH360 0x825e8560 ?End@?$TArray@PAUTAIConditionBase@@@@QAAPAPAUTAIConditionBase@@XZ
+// FUNCTION: SHH360 0x825e8578 ??A?$TArray@PAUTAIConditionBase@@@@QAAAAPAUTAIConditionBase@@H@Z
+// FUNCTION: SHH360 0x825e8580 ??A?$TArray@PAUTAIConditionBase@@@@QBAABQAUTAIConditionBase@@H@Z
+// FUNCTION: SHH360 0x825e8588 ??$Destroy@PAPAUTAIConditionBase@@@opt@@YAXPAPAUTAIConditionBase@@0@Z
+// FUNCTION: SHH360 0x825e9060 ??_GTAIConditionArg@TAIConditionControllerBase@@QAAPAXI@Z
+// FUNCTION: SHH360 0x825e90b8 ??$UninitializedCopy@PAPAUTAIConditionBase@@PAPAU1@@opt@@YAXPAPAUTAIConditionBase@@00@Z
+// FUNCTION: SHH360 0x825e90e0 ??$Move@PAPAUTAIConditionBase@@PAPAU1@@opt@@YAXPAPAUTAIConditionBase@@00@Z
+// FUNCTION: SHH360 0x825e94e0 ??$DestroyOpt@PAUTAIConditionArg@TAIConditionControllerBase@@@detail@opt@@YAXPAUTAIConditionArg@TAIConditionControllerBase@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x825e9790 ??0?$TMap@IPAUTAIConditionBase@@@@QAA@XZ
+// FUNCTION: SHH360 0x825e9920 ??$Prop_Controller_Add_@UTAITrigger_Script@@@TScriptDef@@QAAPAUTProperty@@PBDAAUTAITrigger_Script@@0H@Z
+// FUNCTION: SHH360 0x825e9940 ??$Prop_Controller_Add_@UTAITrigger_Confidence@@@TScriptDef@@QAAPAUTProperty@@PBDAAUTAITrigger_Confidence@@0H@Z
+// FUNCTION: SHH360 0x825ea0a8 ??0TAIConditionControllerBase@@QAA@XZ
+// FUNCTION: SHH360 0x825ea750 ??_GTAIConditionController_Util_VarTest@@QAAPAXI@Z
+// FUNCTION: SHH360 0x825ea7b0 ??_GTAIConditionController_Util_RandPercent@@QAAPAXI@Z
+// FUNCTION: SHH360 0x825ea808 ??_GTAIConditionController_Inv_ItemInInventory@@QAAPAXI@Z
+// FUNCTION: SHH360 0x825ea860 ??_GTAIConditionController_Obj_CheckProximityToObject@@QAAPAXI@Z
+// FUNCTION: SHH360 0x825ea8b8 ??_GTAIConditionController_Obj_GetProximityToObject@@QAAPAXI@Z
+// FUNCTION: SHH360 0x825ea910 ??_GTAIConditionController_Tgt_IsCharacter@@QAAPAXI@Z
+// FUNCTION: SHH360 0x825ea968 ??_GTAIConditionController_Tgt_Distance@@QAAPAXI@Z
+// FUNCTION: SHH360 0x825ea9c0 ??_GTAIConditionController_Tgt_IsVisible@@QAAPAXI@Z
+// FUNCTION: SHH360 0x825eb120 ??$Prop_Controller_Add_@UTAITrigger_Standard@@@TScriptDef@@QAAPAUTProperty@@PBDAAUTAITrigger_Standard@@0H@Z
+// FUNCTION: SHH360 0x825eb140 ??$Prop_Controller_Add_@UTAITrigger_Ghosting@@@TScriptDef@@QAAPAUTProperty@@PBDAAUTAITrigger_Ghosting@@0H@Z
+// FUNCTION: SHH360 0x825eba90 ??$Prop_Controller_Add_@UTAIConditionController_Tgt_Distance@@@TScriptDef@@QAAPAUTProperty@@PBDAAUTAIConditionController_Tgt_Distance@@0H@Z
+// FUNCTION: SHH360 0x825ebab0 ??$Prop_Controller_Add_@UTAIConditionController_Obj_GetProximityToObject@@@TScriptDef@@QAAPAUTProperty@@PBDAAUTAIConditionController_Obj_GetProximityToObject@@0H@Z
+// FUNCTION: SHH360 0x825ebad0 ??$Prop_Controller_Add_@UTAITrigger_HintList@@@TScriptDef@@QAAPAUTProperty@@PBDAAUTAITrigger_HintList@@0H@Z
+// FUNCTION: SHH360 0x825ebed0 ??$Prop_Controller_Add_@UTAIConditionController_Tgt_IsCharacter@@@TScriptDef@@QAAPAUTProperty@@PBDAAUTAIConditionController_Tgt_IsCharacter@@0H@Z
+// FUNCTION: SHH360 0x825ebef0 ??$Prop_Controller_Add_@UTAIConditionController_Tgt_IsVisible@@@TScriptDef@@QAAPAUTProperty@@PBDAAUTAIConditionController_Tgt_IsVisible@@0H@Z
+// FUNCTION: SHH360 0x825ebf10 ??$Prop_Controller_Add_@UTAIConditionController_Util_VarTest@@@TScriptDef@@QAAPAUTProperty@@PBDAAUTAIConditionController_Util_VarTest@@0H@Z
+// FUNCTION: SHH360 0x825ebf30 ??$Prop_Controller_Add_@UTAIConditionController_Util_RandPercent@@@TScriptDef@@QAAPAUTProperty@@PBDAAUTAIConditionController_Util_RandPercent@@0H@Z
+// FUNCTION: SHH360 0x825ebf50 ??$Prop_Controller_Add_@UTAIConditionController_Inv_ItemInInventory@@@TScriptDef@@QAAPAUTProperty@@PBDAAUTAIConditionController_Inv_ItemInInventory@@0H@Z
+// FUNCTION: SHH360 0x825ebf70 ??$Prop_Controller_Add_@UTAIConditionController_Obj_CheckProximityToObject@@@TScriptDef@@QAAPAUTProperty@@PBDAAUTAIConditionController_Obj_CheckProximityToObject@@0H@Z

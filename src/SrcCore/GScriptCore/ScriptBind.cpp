@@ -139,7 +139,7 @@ void TScriptBindSystem::XML_Serialize(TXMLPropertyFormatter& formatter) // FUNCT
 
 
 
-void TScriptBindSystem::LevelInit() // FUNCTION: SHH 0x1118f8c0 // STUB: SHH360 0x827ea538
+void TScriptBindSystem::LevelInit() // FUNCTION: SHH 0x1118f8c0 // FUNCTION: SHH360 0x827ea538
 {
 	TScriptBind* pBind = m_BindList.m_Binds.Begin();
 	TScriptBind* pEnd = m_BindList.m_Binds.End();
@@ -1019,3 +1019,55 @@ template bool TXMLPropertyArchiveHandler::XML_DeserializeText<TScriptBindSystem>
 template bool TXMLPropertyArchiveHandler::XML_DeserializeText<TInteractiveMeshScriptBindsXML>(const char*, TInteractiveMeshScriptBindsXML&, TTextReader&, TSaxParserInterface*);
 // FUNCTION: SHH 0x11197d30 ??$XML_DeserializeText@UTScriptBindSystem@@@TXMLPropertyArchiveHandler@@QAE_NPBDAAUTScriptBindSystem@@AAUTTextReader@@PAUTSaxParserInterface@@@Z // FUNCTION: SHH360 0x827ed908
 template bool TXMLPropertyArchiveHandler::XML_DeserializeText<TScriptBindSystem>(const char*, TScriptBindSystem&, TTextReader&, TSaxParserInterface*);
+
+// Inline and compiler-generated functions emitted in this object.
+// FUNCTION: SHH360 0x827e9120 ?GetLastChar@TString@@QBADXZ
+// FUNCTION: SHH360 0x827e9228 ?GetScriptBinds@TSequence@scripting@@QAAABU?$TArray@UTString@@@@XZ
+// FUNCTION: SHH360 0x827e9290 ??0TAnimBind@@QAA@XZ
+// FUNCTION: SHH360 0x827e92d0 ?Begin@?$TArray@UTScriptBind@@@@QBAPBUTScriptBind@@XZ
+// FUNCTION: SHH360 0x827e9330 ??0?$TArray@UTAnimBind@@@@QAA@XZ
+// FUNCTION: SHH360 0x827e93a8 ?Length@?$TArray@UTAnimBind@@@@QBAHXZ
+// FUNCTION: SHH360 0x827e96f8 ?Begin@?$TArray@UTAnimBind@@@@QAAPAUTAnimBind@@XZ
+// FUNCTION: SHH360 0x827e9700 ?End@?$TArray@UTAnimBind@@@@QAAPAUTAnimBind@@XZ
+// FUNCTION: SHH360 0x827e97a0 ?IsPtrType@?$type_utils@UTInteractiveMeshScriptBind@@@@SA_NXZ
+// FUNCTION: SHH360 0x827e97a8 ?IsInGlobalHeap@?$type_utils@UTInteractiveMeshScriptBind@@@@SA_NABUTInteractiveMeshScriptBind@@@Z
+// FUNCTION: SHH360 0x827e97b0 ?IsPtrType@?$type_utils@UTAnimBind@@@@SA_NXZ
+// FUNCTION: SHH360 0x827e97b8 ?IsInGlobalHeap@?$type_utils@UTAnimBind@@@@SA_NABUTAnimBind@@@Z
+// FUNCTION: SHH360 0x827e97c0 ??_GTAnimBind@@QAAPAXI@Z
+// FUNCTION: SHH360 0x827e9838 ??$Serialize@UTScriptBindSystem@@@TXMLPropertyTextStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTScriptBindSystem@@AAUTArchive@@@Z
+// FUNCTION: SHH360 0x827e9878 ??4TAnimBind@@QAAAAU0@ABU0@@Z
+// FUNCTION: SHH360 0x827e98c0 ??$Deserialize@UTInteractiveMeshScriptBindsXML@@@TXMLPropertyBinaryStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTInteractiveMeshScriptBindsXML@@PBUTXMLPropNodeLink@@@Z
+// FUNCTION: SHH360 0x827e98d8 ??$Deserialize@UTInteractiveMeshScriptBindsXML@@@TXMLPropertyTextStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTInteractiveMeshScriptBindsXML@@PBUTXMLPropNodeLink@@@Z
+// FUNCTION: SHH360 0x827e98f0 ??$Deserialize@UTInteractiveMeshScriptBindsXML@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTInteractiveMeshScriptBindsXML@@PBUTXMLPropNodeLink@@@Z
+// FUNCTION: SHH360 0x827e9908 ??$Deserialize@UTScriptBindSystem@@@TXMLPropertyBinaryStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTScriptBindSystem@@PBUTXMLPropNodeLink@@@Z
+// FUNCTION: SHH360 0x827e9920 ??$Deserialize@UTScriptBindSystem@@@TXMLPropertyTextStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTScriptBindSystem@@PBUTXMLPropNodeLink@@@Z
+// FUNCTION: SHH360 0x827e9938 ??$Deserialize@UTScriptBindSystem@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTScriptBindSystem@@PBUTXMLPropNodeLink@@@Z
+// FUNCTION: SHH360 0x827e9950 ??$placement_new@UTAnimBind@@U1@@@YAPAUTAnimBind@@PAXABU0@@Z
+// FUNCTION: SHH360 0x827e99d8 ?End@?$TArray@UTScriptBind@@@@QBAPBUTScriptBind@@XZ
+// FUNCTION: SHH360 0x827e99f8 ??A?$TArray@UTInteractiveMeshScriptBind@@@@QAAAAUTInteractiveMeshScriptBind@@H@Z
+// FUNCTION: SHH360 0x827e9a00 ??A?$TArray@UTAnimBind@@@@QAAAAUTAnimBind@@H@Z
+// FUNCTION: SHH360 0x827e9a08 ?Back@?$TArray@UTInteractiveMeshScriptBind@@@@QAAAAUTInteractiveMeshScriptBind@@XZ
+// FUNCTION: SHH360 0x827e9a18 ?Back@?$TArray@UTAnimBind@@@@QAAAAUTAnimBind@@XZ
+// FUNCTION: SHH360 0x827e9a28 ??A?$TArray@UTScriptBind@@@@QAAAAUTScriptBind@@H@Z
+// FUNCTION: SHH360 0x827e9a30 ??$DestroyOpt@PAUTAnimBind@@@detail@opt@@YAXPAUTAnimBind@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x827e9a80 ??$UninitializedCopyOpt@PAUTAnimBind@@PAU1@@detail@opt@@YAXPAUTAnimBind@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x827e9ac8 ??$MoveOpt@PAUTAnimBind@@PAU1@@detail@opt@@YAXPAUTAnimBind@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x827e9d88 ??$UninitializedCopy@PAUTAnimBind@@PAU1@@opt@@YAXPAUTAnimBind@@00@Z
+// FUNCTION: SHH360 0x827eac58 ?Reserve@?$TArray@UTScriptBind@@@@QAAXH@Z
+// FUNCTION: SHH360 0x827eae30 ?AddUnique@?$TArray@UTIDString@@@@QAAHABUTIDString@@@Z
+// FUNCTION: SHH360 0x827eae88 ?AddAndGet@?$TArray@UTAnimBind@@@@QAAAAUTAnimBind@@ABU2@@Z
+// FUNCTION: SHH360 0x827eb860 ??$XML_SerializationDelegate@UTScriptBind@@@@YAXAAUTScriptBind@@AAUTXMLPropertyFormatter@@@Z
+// FUNCTION: SHH360 0x827eb868 ??$XML_SerializationDelegate@UTInteractiveMeshScriptBind@@@@YAXAAUTInteractiveMeshScriptBind@@AAUTXMLPropertyFormatter@@@Z
+// FUNCTION: SHH360 0x827eb8c8 ??4TInteractiveMeshScriptBind@@QAAAAU0@ABU0@@Z
+// FUNCTION: SHH360 0x827ebec8 ??$XML_ElementList@UTScriptBind@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTScriptBind@@@@H@Z
+// FUNCTION: SHH360 0x827ec208 ??$XML_ElementList@UTInteractiveMeshScriptBind@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTInteractiveMeshScriptBind@@@@H@Z
+// FUNCTION: SHH360 0x827ec3a0 ??0TInteractiveMeshScriptBind@@QAA@ABU0@@Z
+// FUNCTION: SHH360 0x827ec4f0 ??$placement_new@UTInteractiveMeshScriptBind@@U1@@@YAPAUTInteractiveMeshScriptBind@@PAXABU0@@Z
+// FUNCTION: SHH360 0x827ec5a8 ??$UninitializedCopyOpt@PAUTInteractiveMeshScriptBind@@PAU1@@detail@opt@@YAXPAUTInteractiveMeshScriptBind@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x827ec7c8 ??$Move@PAUTInteractiveMeshScriptBind@@PAU1@@opt@@YAXPAUTInteractiveMeshScriptBind@@00@Z
+// FUNCTION: SHH360 0x827ec980 ?Reserve@?$TArray@UTInteractiveMeshScriptBind@@@@QAAXH@Z
+// FUNCTION: SHH360 0x827ecbe0 ??$Serialize@UTScriptBindSystem@@@TXMLPropertyBinaryStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTScriptBindSystem@@AAUTArchive@@@Z
+// FUNCTION: SHH360 0x827eccf0 ??$Serialize@UTScriptBindSystem@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTScriptBindSystem@@AAUTArchive@@@Z
+// FUNCTION: SHH360 0x827ecd10 ??$Deserialize@UTScriptBindSystem@@@TXMLPropertyTextStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTScriptBindSystem@@PBUTXMLPropNodeLink@@@Z
+// FUNCTION: SHH360 0x827ecd88 ?AddAndGet@?$TArray@UTInteractiveMeshScriptBind@@@@QAAAAUTInteractiveMeshScriptBind@@ABU2@@Z
+// FUNCTION: SHH360 0x827edeb8 ??$Deserialize@UTInteractiveMeshScriptBindsXML@@@TXMLPropertyTextStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTInteractiveMeshScriptBindsXML@@PBUTXMLPropNodeLink@@@Z

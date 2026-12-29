@@ -23,7 +23,7 @@ struct ICoverHint : public IAIHint
 	virtual bool GetAllowAsFlank() { return m_bAllowAsFlank; }
 	virtual void Prop_Serialize();
 	virtual void SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList);
-	virtual const char* SlayEd_QueryDrawSpriteID();
+	const char* SlayEd_QueryDrawSpriteID();
 	virtual void RenderDebug();
 	virtual void XML_Serialize(InstanceTemplates::TXMLPropertyTemplate& t);
 	void GetRenderBox(TBoundBox& box);

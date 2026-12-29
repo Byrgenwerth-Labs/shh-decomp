@@ -110,7 +110,7 @@ void TAIActionMgr::TermAIActionMgr() // FUNCTION: SHH 0x105e5b20 // FUNCTION: SH
 
 
 
-TAIActionBase* TAIActionMgr::AllocateAction(EAIActionType eAction) // FUNCTION: SHH 0x105e5bb0 // STUB: SHH360 0x825bd820
+TAIActionBase* TAIActionMgr::AllocateAction(EAIActionType eAction) // FUNCTION: SHH 0x105e5bb0 // FUNCTION: SHH360 0x825bd820
 {
 	TAIActionBase* pAction = TGCoreInterface::GetGCoreInterface()->AI_AllocateAction(eAction);
 	if (!pAction)
@@ -205,3 +205,6 @@ bool TAIActionMgr::IsActionInAIActionSet(unsigned int actionSetID, EAIActionType
 
 template void TArray<TAIActionBase*>::Clear();
 template TAIActionBase*& TArray<TAIActionBase*>::At(int);
+
+// Inline and compiler-generated functions emitted in this object.
+// FUNCTION: SHH360 0x825bdac8 ??A?$TArray@PAUTAIActionBase@@@@QAAAAPAUTAIActionBase@@H@Z

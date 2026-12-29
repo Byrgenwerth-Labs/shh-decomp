@@ -203,3 +203,6 @@ bool TAISensorHearDisturbance::DoComplexCheck(TAIStimulusRecord* pRecord, float&
 
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x10690720 ??_ETAISensorHearDisturbance@@UAEPAXI@Z // FUNCTION: SHH360 0x82639340
+
+// Inline and compiler-generated functions emitted in this object.
+// FUNCTION: SHH360 0x82639038 ??1TAISensorHearDisturbance@@UAA@XZ

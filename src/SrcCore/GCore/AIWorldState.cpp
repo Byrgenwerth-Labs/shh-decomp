@@ -500,3 +500,17 @@ void TAIWorldState::DebugText(TString& text) // FUNCTION: SHH 0x1061ff70 // FUNC
 // FUNCTION: SHH 0x10620d30 ??$UninitializedCopy@PAUTAIWorldStateProperty@@PAU1@@opt@@YAXPAUTAIWorldStateProperty@@00@Z // FUNCTION: SHH360 0x825e6fc8
 // FUNCTION: SHH 0x10620db0 ??$Move@PAUTAIWorldStateProperty@@PAU1@@opt@@YAXPAUTAIWorldStateProperty@@00@Z // FUNCTION: SHH360 0x825e6ff8
 // FUNCTION: SHH 0x10620260 ?Set@?$TBitField@$0IA@@@QAEXI@Z // STUB: SHH360 0x825e5bf8
+
+// Inline and compiler-generated functions emitted in this object.
+// STUB: SHH360 0x825e5c58 ?Set@?$TBitField@$0IA@@@QAAXII@Z
+// FUNCTION: SHH360 0x825e5d70 ?Length@?$TArray@UTAIWorldStateProperty@@@@QBAHXZ
+// FUNCTION: SHH360 0x825e5d78 ?Begin@?$TArray@UTAIWorldStateProperty@@@@QAAPAUTAIWorldStateProperty@@XZ
+// FUNCTION: SHH360 0x825e5d80 ?End@?$TArray@UTAIWorldStateProperty@@@@QAAPAUTAIWorldStateProperty@@XZ
+// FUNCTION: SHH360 0x825e5ec0 ??$DestroyOpt@PAUTAIWorldStateProperty@@@detail@opt@@YAXPAUTAIWorldStateProperty@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x825e6060 ??0?$TBitField@$0IA@@@QAA@XZ
+// FUNCTION: SHH360 0x825e6098 ??A?$TArray@UTAIWorldStateProperty@@@@QAAAAUTAIWorldStateProperty@@H@Z
+// FUNCTION: SHH360 0x825e60a0 ??A?$TArray@UTAIWorldStateProperty@@@@QBAABUTAIWorldStateProperty@@H@Z
+// FUNCTION: SHH360 0x825e6110 ??$Destroy@PAUTAIWorldStateProperty@@@opt@@YAXPAUTAIWorldStateProperty@@0@Z
+// FUNCTION: SHH360 0x825e6140 ??$placement_new@UTAIWorldStateProperty@@U1@@@YAPAUTAIWorldStateProperty@@PAXABU0@@Z
+// FUNCTION: SHH360 0x825e6e38 ??$UninitializedCopyOpt@PAUTAIWorldStateProperty@@PAU1@@detail@opt@@YAXPAUTAIWorldStateProperty@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x825e6ec0 ??$MoveOpt@PAUTAIWorldStateProperty@@PAU1@@detail@opt@@YAXPAUTAIWorldStateProperty@@00U?$IsPODTag@$0A@@01@@Z

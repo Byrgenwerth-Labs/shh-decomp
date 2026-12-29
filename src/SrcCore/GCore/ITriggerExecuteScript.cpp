@@ -30,7 +30,7 @@ ITriggerExecuteScript::ITriggerExecuteScript() : m_pCharacter(0) // FUNCTION: SH
 
 
 
-void ITriggerExecuteScript::SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList) // FUNCTION: SHH 0x1084c550
+void ITriggerExecuteScript::SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList) // FUNCTION: SHH 0x1084c550 // FUNCTION: SHH360 0x82772310
 {
 	Parent::SlayEd_QueryDrawInfo(dList);
 
@@ -75,3 +75,9 @@ void ITriggerExecuteScript::Trigger() // FUNCTION: SHH 0x1084c760 // FUNCTION: S
 // FUNCTION: SHH 0x1084cb10 ?CreateInstance@?$TScriptDefTemplate@UITriggerExecuteScript@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x82771de0
 // FUNCTION: SHH 0x1084cc90 ?GetTypeInfo@?$TScriptDefTemplate@UITriggerExecuteScript@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x827720a8
 // FUNCTION: SHH 0x1084ccc0 ?CreateDefaultInstance@?$TScriptDefTemplate@UITriggerExecuteScript@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x827720e0
+
+// Inline and compiler-generated functions emitted in this object.
+// FUNCTION: SHH360 0x82771d18 ??1?$TScriptDefTemplate@UITriggerExecuteScript@@@@UAA@XZ
+// FUNCTION: SHH360 0x82771d88 ??0?$TScriptDefTemplate@UITriggerExecuteScript@@@@QAA@PBD0IH@Z
+// FUNCTION: SHH360 0x82771dd0 ?GetRTTIName@ITriggerExecuteScript@@SAPBDXZ
+// FUNCTION: SHH360 0x82771f08 ?GetRTTI@ITriggerExecuteScript@@SA?AUTTypeInfoPrim@@XZ

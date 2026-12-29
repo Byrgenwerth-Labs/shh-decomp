@@ -154,3 +154,9 @@ unsigned int TAIDialogMgr::FindEmptySlot() // FUNCTION: SHH 0x105f6950 // FUNCTI
 
 
 }
+
+// Inline and compiler-generated functions emitted in this object.
+// FUNCTION: SHH360 0x825c8c00 ??0TDialogRequest@TAIDialogMgr@@QAA@XZ
+// FUNCTION: SHH360 0x825c8c10 ?Set@TDialogRequest@TAIDialogMgr@@QAAXPBDMM@Z
+// FUNCTION: SHH360 0x825c8c78 ?UnSet@TDialogRequest@TAIDialogMgr@@QAAXXZ
+// FUNCTION: SHH360 0x825c8c88 ?GetElapsedTime@TAITimeMgr@@QBAMXZ

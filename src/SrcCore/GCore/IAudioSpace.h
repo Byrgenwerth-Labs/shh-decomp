@@ -21,7 +21,7 @@ struct IAudioSpace : public IEntity
 	INSTANCE_DECLARE(IAudioSpace, IEntity, true)
 
 	IAudioSpace();
-	virtual void SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList);
+	void SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList);
 	virtual void Prop_Serialize();
 	virtual void Trigger();
 

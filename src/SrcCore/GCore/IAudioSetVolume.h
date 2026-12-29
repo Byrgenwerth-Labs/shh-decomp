@@ -31,10 +31,10 @@ struct IAudioSetVolume : public IEntity
 	virtual bool Init();
 	virtual void Trigger();
 	virtual void UnTrigger();
-	virtual void SlayEd_Init();
-	virtual void SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList);
-	virtual bool SlayEd_IsLinkable() const { return true; }
-	virtual void SlayEd_Link(IInstance* pInstance);
+	void SlayEd_Init();
+	void SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList);
+	bool SlayEd_IsLinkable() const { return true; }
+	void SlayEd_Link(IInstance* pInstance);
 	virtual void Prop_Serialize();
 
 protected:

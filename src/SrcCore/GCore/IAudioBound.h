@@ -22,9 +22,9 @@ struct IAudioBound : public IEntity
 	IAudioBound();
 	virtual ~IAudioBound() {}
 	virtual bool Init();
-	virtual void SlayEd_Init();
-	virtual void SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList);
-	virtual bool SlayEd_IsLinkable() const { return true; }
+	void SlayEd_Init();
+	void SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList);
+	bool SlayEd_IsLinkable() const { return true; }
 	virtual void Prop_Serialize();
 	void DisplayDebugInfo();
 	TCollisionBound& GetBound() { return mBound; }

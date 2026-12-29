@@ -444,3 +444,10 @@ template void TMap<unsigned int, bool>::Set(const unsigned int&, const bool&);
 template bool TMap<unsigned int, float>::Get(const unsigned int&, float&) const;
 // FUNCTION: SHH 0x10693f50 ?Set@?$TMap@IM@@QAEXABIABM@Z // FUNCTION: SHH360 0x8263b440
 template void TMap<unsigned int, float>::Set(const unsigned int&, const float&);
+
+// Inline and compiler-generated functions emitted in this object.
+// FUNCTION: SHH360 0x8263aa08 ?IncrementRayCastCounter@TAITools@@SAXXZ
+// FUNCTION: SHH360 0x8263ad10 ??A?$TArray@_N@@QBAAB_NH@Z
+// FUNCTION: SHH360 0x8263aef0 ??1?$TMap@IM@@QAA@XZ
+// FUNCTION: SHH360 0x8263b0f0 ??0?$TMap@I_N@@QAA@XZ
+// FUNCTION: SHH360 0x8263b168 ??0?$TMap@IM@@QAA@XZ

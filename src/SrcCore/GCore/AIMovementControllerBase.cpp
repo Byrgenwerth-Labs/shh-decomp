@@ -114,3 +114,9 @@ template void TArray<TMovementControllerEntry>::SetLength(int, TMovementControll
 // FUNCTION: SHH 0x1069f5d0 ?At@?$TArray@UTMovementControllerEntry@@@@QAEAAUTMovementControllerEntry@@H@Z // FUNCTION: SHH360 0x82641498
 template TMovementControllerEntry& TArray<TMovementControllerEntry>::At(int);
 // FUNCTION: SHH 0x1069ea40 static ValidateName
+
+// Inline and compiler-generated functions emitted in this object.
+// FUNCTION: SHH360 0x82641488 ??$XML_SerializationDelegate@UTMovementControllerEntry@@@@YAXAAUTMovementControllerEntry@@AAUTXMLPropertyFormatter@@@Z
+// FUNCTION: SHH360 0x82641520 ??A?$TArray@UTMovementControllerEntry@@@@QAAAAUTMovementControllerEntry@@H@Z
+// FUNCTION: SHH360 0x82641528 ?Back@?$TArray@UTMovementControllerEntry@@@@QAAAAUTMovementControllerEntry@@XZ
+// FUNCTION: SHH360 0x82641be0 ?AddAndGet@?$TArray@UTMovementControllerEntry@@@@QAAAAUTMovementControllerEntry@@ABU2@@Z

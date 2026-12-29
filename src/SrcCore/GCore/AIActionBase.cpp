@@ -916,3 +916,13 @@ bool TAIActionBase::IsAggressionValid(TAI* pAI) // FUNCTION: SHH 0x10679be0 // F
 }
 
 // FUNCTION: SHH 0x1067a110 ??_GTAIActionBase@@UAEPAXI@Z // FUNCTION: SHH360 0x8262a358
+
+// Inline and compiler-generated functions emitted in this object.
+// FUNCTION: SHH360 0x826293f0 ??0THintUsageRequest@@QAA@XZ
+// FUNCTION: SHH360 0x82629408 ?Set_HeadTrackTarget@TAIBrain@@QAAX_N@Z
+// FUNCTION: SHH360 0x82629410 ?Set_FaceObject@TAIBrain@@QAAXI@Z
+// FUNCTION: SHH360 0x82629418 ?Set_FaceType@TAIBrain@@QAAXW4EAIFaceType@@@Z
+// FUNCTION: SHH360 0x82629420 ?Set_LastActionUpdateTime@TAIBrain@@QAAXM@Z
+// FUNCTION: SHH360 0x82629428 ?Get_LastActionChangeTime@TAIBrain@@QBAMXZ
+// FUNCTION: SHH360 0x82629430 ?Set_LastActionChangeTime@TAIBrain@@QAAXM@Z
+// FUNCTION: SHH360 0x82629438 ?Set_HintUsageInfo@TAIBrain@@QAAXAAUTHintUsageResponse@@@Z

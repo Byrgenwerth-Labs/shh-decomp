@@ -581,3 +581,6 @@ bool TAIStateGoto::AllowAttackMovement(IAIHint* pHint) const // FUNCTION: SHH 0x
 
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x106d6d90 ??_ETAIStateGoto@@UAEPAXI@Z // FUNCTION: SHH360 0x82665de8
+
+// Inline and compiler-generated functions emitted in this object.
+// FUNCTION: SHH360 0x82665b00 ?Set_DynamicRepathThreshold@TAIBrain@@QAAXM@Z

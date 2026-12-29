@@ -2072,3 +2072,44 @@ template TAIBranch*& TArray<TAIBranch*>::At(int);
 template float const& TArray<float>::At(int)const ;
 template void TArray<TAITrans const*>::SetAllocLength(int);
 template TAITrans const** TArray<TAITrans const*>::Allocate(int);
+
+// Inline and compiler-generated functions emitted in this object.
+// FUNCTION: SHH360 0x825bdf68 ?GetLastDelta@TAITimeMgr@@QBAMXZ
+// FUNCTION: SHH360 0x825bdfc8 ?Get_TargetFirstThreatSeenTime@TAIBrain@@QBAMXZ
+// FUNCTION: SHH360 0x825bdfd0 ?Get_TargetIsWalkable@TAIBrain@@QBA_NXZ
+// FUNCTION: SHH360 0x825bdfd8 ?Set_EnemyAttacksBlocked@TAIBrain@@QAAXI@Z
+// FUNCTION: SHH360 0x825be000 ?Set_IsBlocking@TAIBrain@@QAAX_N@Z
+// FUNCTION: SHH360 0x825be008 ?Set_HitsBlocked@TAIBrain@@QAAXH@Z
+// FUNCTION: SHH360 0x825be010 ?Set_HitCountBeforeBlocking@TAIBrain@@QAAXH@Z
+// FUNCTION: SHH360 0x825be018 ?Set_BlockCount@TAIBrain@@QAAXH@Z
+// FUNCTION: SHH360 0x825be020 ?Set_HitCountBeforeBlowback@TAIBrain@@QAAXH@Z
+// FUNCTION: SHH360 0x825be028 ?Get_CanAttackMelee@TAIBrain@@QBA_NXZ
+// FUNCTION: SHH360 0x825be030 ?Set_LastAttackTimeMelee@TAIBrain@@QAAXM@Z
+// FUNCTION: SHH360 0x825be038 ?Get_OuterAttackZoneRadius@TAIAttributes@@QAAMXZ
+// FUNCTION: SHH360 0x825be040 ?Get_InnerAttackZoneRadius@TAIAttributes@@QAAMXZ
+// FUNCTION: SHH360 0x825be048 ?Get_AttacksRequireWalkable@TAIAttributes@@QAA_NXZ
+// FUNCTION: SHH360 0x825be050 ?Get_BlockProbability@TAIAttributes@@QAAMXZ
+// FUNCTION: SHH360 0x825be058 ?Get_BlockMinCount@TAIAttributes@@QAAHXZ
+// FUNCTION: SHH360 0x825be060 ?Get_BlockMaxCount@TAIAttributes@@QAAHXZ
+// FUNCTION: SHH360 0x825be068 ?Get_HitCountBeforeBlowbackMin@TAIAttributes@@QAAMXZ
+// FUNCTION: SHH360 0x825be088 ?Get_HitCountBeforeBlowbackMax@TAIAttributes@@QAAMXZ
+// FUNCTION: SHH360 0x825be0a8 ?Get_BlockRange@TAIAttributes@@QAAMXZ
+// FUNCTION: SHH360 0x825be0b0 ?Get_OptimizeFlags@TAIAttributes@@QAAIXZ
+// FUNCTION: SHH360 0x825be0b8 ?Get_AllowRetreatRangeAttacks@TAIAttributes@@QAA_NXZ
+// FUNCTION: SHH360 0x825be0c0 ?Get_BiasBoost_Kill@TAIAttributes@@QAAMXZ
+// FUNCTION: SHH360 0x825be0c8 ?Get_InitialAttackDelay@TAIAttributes@@QAAMXZ
+// FUNCTION: SHH360 0x825be0d0 ?CanAttackDuringTask@IAIHint@@QBA_NXZ
+// FUNCTION: SHH360 0x825be720 ?Length@?$TArray@PBUTAITrans@@@@QBAHXZ
+// FUNCTION: SHH360 0x825be730 ?Begin@?$TArray@PBUTAITrans@@@@QAAPAPBUTAITrans@@XZ
+// FUNCTION: SHH360 0x825be738 ?End@?$TArray@PBUTAITrans@@@@QAAPAPBUTAITrans@@XZ
+// FUNCTION: SHH360 0x825be860 ??$DestroyOpt@PAPBUTAITrans@@@detail@opt@@YAXPAPBUTAITrans@@0U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x825be890 ??$UninitializedCopyOpt@PAPBUTAITrans@@PAPBU1@@detail@opt@@YAXPAPBUTAITrans@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x825be8b8 ??$MoveOpt@PBUTAITrans@@@detail@opt@@YAXPAPBUTAITrans@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x825bf270 ??A?$TArray@PBUTAITrans@@@@QAAAAPBUTAITrans@@H@Z
+// FUNCTION: SHH360 0x825bf278 ??A?$TArray@PAUTAIBranch@@@@QAAAAPAUTAIBranch@@H@Z
+// FUNCTION: SHH360 0x825bf280 ??$Destroy@PAPBUTAITrans@@@opt@@YAXPAPBUTAITrans@@0@Z
+// FUNCTION: SHH360 0x825bf288 ??$UninitializedCopy@PAPBUTAITrans@@PAPBU1@@opt@@YAXPAPBUTAITrans@@00@Z
+// FUNCTION: SHH360 0x825bf2b0 ??$Move@PAPBUTAITrans@@PAPBU1@@opt@@YAXPAPBUTAITrans@@00@Z
+// FUNCTION: SHH360 0x825c0168 ??0TDecisionGroup@TAIAttackMgr@@QAA@XZ
+// FUNCTION: SHH360 0x825c01e8 ??1?$TMap@FM@@QAA@XZ
+// FUNCTION: SHH360 0x825c1138 ??0?$TMap@FM@@QAA@XZ

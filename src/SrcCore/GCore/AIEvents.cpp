@@ -445,7 +445,7 @@ void TAIEventHandler::ExecuteIfValid(TAI* pAI) // FUNCTION: SHH 0x105f7610 // FU
 // FUNCTION: SHH 0x105f8a40 ??$Prop_AddGrpList__@UTAIEventHandler@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTAIEventHandler@@@@FG0H@Z // STUB: SHH360 0x825cf000
 // FUNCTION: SHH 0x105f8da0 ??$Prop_AddGrpList__@UTAIConditionProps@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTAIConditionProps@@@@FG0H@Z // STUB: SHH360 0x825cda60
 // FUNCTION: SHH 0x105f91a0 ??$Prop_AddGrpList__@UTAITriggerBase@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTAITriggerBase@@@@FG0H@Z // STUB: SHH360 0x825cdc88
-// FUNCTION: SHH 0x105f7ba0 ?GetInstance@TAIConditionMgr@@SAPAU1@XZ // STUB: SHH360 0x825c8e80
+// FUNCTION: SHH 0x105f7ba0 ?GetInstance@TAIConditionMgr@@SAPAU1@XZ // FUNCTION: SHH360 0x825c8e80
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x105f7b30 ??1TAIEventDef@@QAE@XZ // FUNCTION: SHH360 0x825c9ca0
 // FUNCTION: SHH 0x105f83e0 ??_G?$TArray@UTAIEventHandler@@@@UAEPAXI@Z // FUNCTION: SHH360 0x825cc638
@@ -710,3 +710,83 @@ template void TArray<TAIConditionProps>::Add<TAIConditionProps const*>(TAICondit
 // FUNCTION: SHH 0x105fdd80 ??$Move@PAUTAIConditionProps@@PAU1@@opt@@YAXPAUTAIConditionProps@@00@Z // FUNCTION: SHH360 0x825cab78
 // FUNCTION: SHH 0x105fde40 ??$MoveOpt@PAUTAIEventHandler@@PAU1@@detail@opt@@YAXPAUTAIEventHandler@@00U?$IsPODTag@$0A@@01@@Z // FUNCTION: SHH360 0x825cea88
 // FUNCTION: SHH 0x105fdf30 ??$placement_new@UTAITriggerBase@@U1@@@YAPAUTAITriggerBase@@PAXABU0@@Z // FUNCTION: SHH360 0x825c9b28
+
+// Inline and compiler-generated functions emitted in this object.
+// FUNCTION: SHH360 0x825c8e78 ?Get_EventConfidenceEffect@TAIAttributes@@QAAABUTEventConfidenceEffectList@@XZ
+// FUNCTION: SHH360 0x825c8f10 ?CancelIfAttacked@IAIHint@@QBA_NXZ
+// FUNCTION: SHH360 0x825c8f28 ?CancelIfEnemySpotted@IAIHint@@QBA_NXZ
+// FUNCTION: SHH360 0x825c8f40 ?CancelIfEnemyDetected@IAIHint@@QBA_NXZ
+// FUNCTION: SHH360 0x825c8f58 ?CancelIfSquadMemberDies@IAIHint@@QBA_NXZ
+// FUNCTION: SHH360 0x825c8f70 ?CancelIfEnemyHeard@IAIHint@@QBA_NXZ
+// FUNCTION: SHH360 0x825c91b0 ??0?$TControllerInterface@IUTAIConditionControllerBase@@@@QAA@XZ
+// FUNCTION: SHH360 0x825c91c8 ??1?$TControllerInterface@IUTAIConditionControllerBase@@@@QAA@XZ
+// FUNCTION: SHH360 0x825c91d0 ??0?$TControllerInterface@IUTAITriggerBase@@@@QAA@XZ
+// FUNCTION: SHH360 0x825c91e8 ??1?$TControllerInterface@IUTAITriggerBase@@@@QAA@XZ
+// FUNCTION: SHH360 0x825c91f0 ?GetData@?$TControllerInterface@IUTAITriggerBase@@@@QAAPAUTAITriggerBase@@XZ
+// FUNCTION: SHH360 0x825c9270 ?Length@?$TArray@UTAIEventHandler@@@@QBAHXZ
+// FUNCTION: SHH360 0x825c92f0 ?Length@?$TArray@UTAITriggerBase@@@@QBAHXZ
+// FUNCTION: SHH360 0x825c9370 ?Length@?$TArray@UTAIConditionProps@@@@QBAHXZ
+// FUNCTION: SHH360 0x825c9400 ?Begin@?$TArray@UTAIEventHandler@@@@QAAPAUTAIEventHandler@@XZ
+// FUNCTION: SHH360 0x825c9408 ?End@?$TArray@UTAIEventHandler@@@@QAAPAUTAIEventHandler@@XZ
+// FUNCTION: SHH360 0x825c94b8 ?Begin@?$TArray@UTAITriggerBase@@@@QAAPAUTAITriggerBase@@XZ
+// FUNCTION: SHH360 0x825c94c0 ?End@?$TArray@UTAITriggerBase@@@@QAAPAUTAITriggerBase@@XZ
+// FUNCTION: SHH360 0x825c9570 ?Begin@?$TArray@UTAIConditionProps@@@@QAAPAUTAIConditionProps@@XZ
+// FUNCTION: SHH360 0x825c9578 ?End@?$TArray@UTAIConditionProps@@@@QAAPAUTAIConditionProps@@XZ
+// FUNCTION: SHH360 0x825c9628 ??4TAIConditionProps@@QAAAAU0@ABU0@@Z
+// FUNCTION: SHH360 0x825c9650 ??4TAITriggerBase@@QAAAAU0@ABU0@@Z
+// FUNCTION: SHH360 0x825c97a0 ??$DestroyOpt@PAUTAITriggerBase@@@detail@opt@@YAXPAUTAITriggerBase@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x825c9888 ??$DestroyOpt@PAUTAIConditionProps@@@detail@opt@@YAXPAUTAIConditionProps@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x825c98e8 ??0TAITriggerBase@@QAA@ABU0@@Z
+// FUNCTION: SHH360 0x825c9988 ??0TAIConditionProps@@QAA@ABU0@@Z
+// FUNCTION: SHH360 0x825c9a10 ?GetData@?$TControllerInterface@IUTAIConditionControllerBase@@@@QAAPAUTAIConditionControllerBase@@XZ
+// FUNCTION: SHH360 0x825c9a18 ?IsPtrType@?$type_utils@UTAIEventHandler@@@@SA_NXZ
+// FUNCTION: SHH360 0x825c9a20 ?IsInGlobalHeap@?$type_utils@UTAIEventHandler@@@@SA_NABUTAIEventHandler@@@Z
+// FUNCTION: SHH360 0x825c9a28 ?IsPtrType@?$type_utils@UTAITriggerBase@@@@SA_NXZ
+// FUNCTION: SHH360 0x825c9a30 ?IsInGlobalHeap@?$type_utils@UTAITriggerBase@@@@SA_NABUTAITriggerBase@@@Z
+// FUNCTION: SHH360 0x825c9a38 ?IsPtrType@?$type_utils@UTAIConditionProps@@@@SA_NXZ
+// FUNCTION: SHH360 0x825c9a40 ?IsInGlobalHeap@?$type_utils@UTAIConditionProps@@@@SA_NABUTAIConditionProps@@@Z
+// FUNCTION: SHH360 0x825c9a48 ?Begin@?$TArray@UTAITriggerBase@@@@QBAPBUTAITriggerBase@@XZ
+// FUNCTION: SHH360 0x825c9a50 ?End@?$TArray@UTAITriggerBase@@@@QBAPBUTAITriggerBase@@XZ
+// FUNCTION: SHH360 0x825c9a70 ?Begin@?$TArray@UTAIConditionProps@@@@QBAPBUTAIConditionProps@@XZ
+// FUNCTION: SHH360 0x825c9a78 ?End@?$TArray@UTAIConditionProps@@@@QBAPBUTAIConditionProps@@XZ
+// FUNCTION: SHH360 0x825c9b88 ??$placement_new@UTAIConditionProps@@U1@@@YAPAUTAIConditionProps@@PAXABU0@@Z
+// FUNCTION: SHH360 0x825c9bd0 ??0TAIConditionProps@@QAA@XZ
+// FUNCTION: SHH360 0x825c9cd8 ??A?$TArray@UTEventConfidenceEffect@@@@QBAABUTEventConfidenceEffect@@H@Z
+// FUNCTION: SHH360 0x825c9ce0 ??A?$TArray@UTAIEventHandler@@@@QAAAAUTAIEventHandler@@H@Z
+// FUNCTION: SHH360 0x825c9ce8 ??A?$TArray@UTAITriggerBase@@@@QAAAAUTAITriggerBase@@H@Z
+// FUNCTION: SHH360 0x825c9cf0 ??A?$TArray@UTAIConditionProps@@@@QAAAAUTAIConditionProps@@H@Z
+// FUNCTION: SHH360 0x825c9cf8 ??$Destroy@PAUTAITriggerBase@@@opt@@YAXPAUTAITriggerBase@@0@Z
+// FUNCTION: SHH360 0x825c9d28 ??$Destroy@PAUTAIConditionProps@@@opt@@YAXPAUTAIConditionProps@@0@Z
+// FUNCTION: SHH360 0x825ca0c8 ??$UninitializedCopyOpt@PAUTAITriggerBase@@PAU1@@detail@opt@@YAXPAUTAITriggerBase@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x825ca138 ??$UninitializedCopyOpt@PAUTAIConditionProps@@PAU1@@detail@opt@@YAXPAUTAIConditionProps@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x825ca190 ??$MoveOpt@PAUTAITriggerBase@@PAU1@@detail@opt@@YAXPAUTAITriggerBase@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x825ca230 ??$MoveOpt@PAUTAIConditionProps@@PAU1@@detail@opt@@YAXPAUTAIConditionProps@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x825caa88 ??_GTAIEventHandler@@QAAPAXI@Z
+// FUNCTION: SHH360 0x825caae8 ??$UninitializedCopy@PAUTAITriggerBase@@PAU1@@opt@@YAXPAUTAITriggerBase@@00@Z
+// FUNCTION: SHH360 0x825cb018 ??$DestroyOpt@PAUTAIEventHandler@@@detail@opt@@YAXPAUTAIEventHandler@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x825cb420 ??1?$TPropertyTemplateBase@U?$TProperty_GroupList@UTAIEventHandler@@@@UTAIEventHandler@@UTProperty_GroupInterface@@PAU2@@@UAA@XZ
+// FUNCTION: SHH360 0x825cb478 ??1?$TPropertyTemplateBase@U?$TProperty_GroupList@UTAIConditionProps@@@@UTAIConditionProps@@UTProperty_GroupInterface@@PAU2@@@UAA@XZ
+// FUNCTION: SHH360 0x825cb4d0 ??1?$TPropertyTemplateBase@U?$TProperty_GroupList@UTAITriggerBase@@@@UTAITriggerBase@@UTProperty_GroupInterface@@PAU2@@@UAA@XZ
+// FUNCTION: SHH360 0x825cb528 ??0?$TPropertyTemplateBase@U?$TProperty_GroupList@UTAIEventHandler@@@@UTAIEventHandler@@UTProperty_GroupInterface@@PAU2@@@QAA@XZ
+// FUNCTION: SHH360 0x825cb740 ?GetRTTIName@?$TProperty_GroupList@UTAIEventHandler@@@@SAPBDXZ
+// FUNCTION: SHH360 0x825cb7d0 ?GetRTTI@?$TProperty_GroupList@UTAIEventHandler@@@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x825cb928 ??0?$TPropertyTemplateBase@U?$TProperty_GroupList@UTAIConditionProps@@@@UTAIConditionProps@@UTProperty_GroupInterface@@PAU2@@@QAA@XZ
+// FUNCTION: SHH360 0x825cbb40 ?GetRTTIName@?$TProperty_GroupList@UTAIConditionProps@@@@SAPBDXZ
+// FUNCTION: SHH360 0x825cbbd0 ?GetRTTI@?$TProperty_GroupList@UTAIConditionProps@@@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x825cbd90 ??0?$TPropertyTemplateBase@U?$TProperty_GroupList@UTAITriggerBase@@@@UTAITriggerBase@@UTProperty_GroupInterface@@PAU2@@@QAA@XZ
+// FUNCTION: SHH360 0x825cbfa8 ?GetRTTIName@?$TProperty_GroupList@UTAITriggerBase@@@@SAPBDXZ
+// FUNCTION: SHH360 0x825cc038 ?GetRTTI@?$TProperty_GroupList@UTAITriggerBase@@@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x825cc4c8 ?Reserve@?$TArray@UTAITriggerBase@@@@QAAXH@Z
+// FUNCTION: SHH360 0x825cc4e0 ?Reserve@?$TArray@UTAIConditionProps@@@@QAAXH@Z
+// FUNCTION: SHH360 0x825cc790 ??0?$TProperty_GroupList@UTAIEventHandler@@@@QAA@PBDH@Z
+// FUNCTION: SHH360 0x825ccab0 ??0?$TProperty_GroupList@UTAIConditionProps@@@@QAA@PBDH@Z
+// FUNCTION: SHH360 0x825cce70 ??0?$TProperty_GroupList@UTAITriggerBase@@@@QAA@PBDH@Z
+// FUNCTION: SHH360 0x825cd3d0 ??0?$TProperty_GroupList@UTAIEventHandler@@@@QAA@XZ
+// FUNCTION: SHH360 0x825cd410 ??0?$TProperty_GroupList@UTAIConditionProps@@@@QAA@XZ
+// FUNCTION: SHH360 0x825cd450 ??0?$TProperty_GroupList@UTAITriggerBase@@@@QAA@XZ
+// FUNCTION: SHH360 0x825ce438 ??$Prop_AddGrpList_@UTAIConditionProps@@@TScriptDef@@QAAPAUTProperty@@PBDAAU?$TArray@UTAIConditionProps@@@@FG0H@Z
+// FUNCTION: SHH360 0x825ce440 ??$Prop_AddGrpList_@UTAITriggerBase@@@TScriptDef@@QAAPAUTProperty@@PBDAAU?$TArray@UTAITriggerBase@@@@FG0H@Z
+// FUNCTION: SHH360 0x825ce910 ??$placement_new@UTAIEventHandler@@U1@@@YAPAUTAIEventHandler@@PAXABU0@@Z
+// FUNCTION: SHH360 0x825cea38 ??$UninitializedCopyOpt@PAUTAIEventHandler@@PAU1@@detail@opt@@YAXPAUTAIEventHandler@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x825ceba0 ??$Move@PAUTAIEventHandler@@PAU1@@opt@@YAXPAUTAIEventHandler@@00@Z
+// FUNCTION: SHH360 0x825cf3a8 ??$Prop_AddGrpList_@UTAIEventHandler@@@TScriptDef@@QAAPAUTProperty@@PBDAAU?$TArray@UTAIEventHandler@@@@FG0H@Z

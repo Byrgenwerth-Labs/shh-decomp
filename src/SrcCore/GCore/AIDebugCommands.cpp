@@ -520,3 +520,8 @@ bool TConsoleCommandAIDebug::ParsePosition(const TString& arg, TVector& vPos, in
 
 	return true;
 }
+
+// Inline and compiler-generated functions emitted in this object.
+// FUNCTION: SHH360 0x82623548 ??1TAIDebugPrim@TAIDebugCommandMgr@@QAA@XZ
+// FUNCTION: SHH360 0x82623570 ??_GTAIDebugPrim@TAIDebugCommandMgr@@QAAPAXI@Z
+// FUNCTION: SHH360 0x826238e8 ??0TAIDebugPrim_Sphere@TAIDebugCommandMgr@@QAA@XZ

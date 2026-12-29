@@ -1834,3 +1834,22 @@ template void TSimplePool<TAIWMFact>::Free(TAIWMFact*);
 template TSimplePool<TAIWMFact>::SimplePoolNode* TSimplePool<TAIWMFact>::GetMemory();
 // FUNCTION: SHH 0x1061f290 ?Reset@?$TSimplePool@UTAIWMFact@@@@QAEXXZ // FUNCTION: SHH360 0x825e2338
 template void TSimplePool<TAIWMFact>::Reset();
+
+// Inline and compiler-generated functions emitted in this object.
+// FUNCTION: SHH360 0x825e1ea0 ?GetStimulationDecreaseTime@TAIWMFact@@QBAMXZ
+// FUNCTION: SHH360 0x825e1ea8 ?GetUpdateTime@TAIWMFact@@QBANXZ
+// FUNCTION: SHH360 0x825e1eb0 ??0TAIWMFactData_Damage@@QAA@XZ
+// FUNCTION: SHH360 0x825e1f78 ?Clear@?$TBitField@$0BD@@@QAAXXZ
+// FUNCTION: SHH360 0x825e2000 ?Begin@?$TArray@PAUTAIWMFact@@@@QAAPAPAUTAIWMFact@@XZ
+// FUNCTION: SHH360 0x825e2008 ?End@?$TArray@PAUTAIWMFact@@@@QAAPAPAUTAIWMFact@@XZ
+// FUNCTION: SHH360 0x825e2130 ?IsPtrType@?$type_utils@PAUTAIWMFact@@@@SA_NXZ
+// FUNCTION: SHH360 0x825e2138 ?IsInGlobalHeap@?$type_utils@PAUTAIWMFact@@@@SA_NPBUTAIWMFact@@@Z
+// FUNCTION: SHH360 0x825e24b8 ??$DestroyOpt@PAPAUTAIWMFact@@@detail@opt@@YAXPAPAUTAIWMFact@@0U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x825e24c0 ??$UninitializedCopyOpt@PAPAUTAIWMFact@@PAPAU1@@detail@opt@@YAXPAPAUTAIWMFact@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x825e24e8 ??$MoveOpt@PAUTAIWMFact@@@detail@opt@@YAXPAPAUTAIWMFact@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x825e35d8 ??0?$TBitField@$0BD@@@QAA@XZ
+// FUNCTION: SHH360 0x825e3610 ??A?$TArray@PAUTAIWMFact@@@@QAAAAPAUTAIWMFact@@H@Z
+// FUNCTION: SHH360 0x825e3720 ??$Destroy@PAPAUTAIWMFact@@@opt@@YAXPAPAUTAIWMFact@@0@Z
+// FUNCTION: SHH360 0x825e3728 ??$UninitializedCopy@PAPAUTAIWMFact@@PAPAU1@@opt@@YAXPAPAUTAIWMFact@@00@Z
+// FUNCTION: SHH360 0x825e3750 ??$Move@PAPAUTAIWMFact@@PAPAU1@@opt@@YAXPAPAUTAIWMFact@@00@Z
+// FUNCTION: SHH360 0x825e4ec0 ??$placement_new@UTAIWMFact@@@@YAPAUTAIWMFact@@PAX@Z

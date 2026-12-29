@@ -358,3 +358,7 @@ void TCameraInterpMat::GetMat(TMatrix4& out) const // FUNCTION: SHH 0x10871fc0 /
 // FUNCTION: SHH 0x10872760 ??1TCameraPFF@@QAE@XZ
 // FUNCTION: SHH 0x10872770 ??1TCameraPFFR@@QAE@XZ
 // FUNCTION: SHH 0x10872780 ??1TCameraMat@@QAE@XZ // FUNCTION: SHH360 0x82788950
+
+// Inline and compiler-generated functions emitted in this object.
+// FUNCTION: SHH360 0x82788940 ??0TCameraMat@@QAA@XZ
+// FUNCTION: SHH360 0x82788958 ?GetMat@TCameraMat@@QBAXAAUTMatrix4@@@Z

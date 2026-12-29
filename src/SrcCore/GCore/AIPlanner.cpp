@@ -716,3 +716,26 @@ template TAIAStarNodePlanner* TAIAStarStorageLinkedList<TAIAStarNodePlanner, TAI
 // FUNCTION: SHH 0x106089c0 ??1TAIAStarStoragePlanner@@UAE@XZ // FUNCTION: SHH360 0x825d7e58
 // FUNCTION: SHH 0x10608a60 ??_GTAIAStarStoragePlanner@@UAEPAXI@Z // FUNCTION: SHH360 0x825d7ef0
 // FUNCTION: SHH 0x10608d50 ??1TAIWorldStateProperty@@UAE@XZ // FUNCTION: SHH360 0x825d6060
+
+// Inline and compiler-generated functions emitted in this object.
+// FUNCTION: SHH360 0x825d6028 ?Get_LastActionUpdateTime@TAIBrain@@QBAMXZ
+// FUNCTION: SHH360 0x825d6030 ?IsAStarNodePassable@TAIAStarGoalPlanner@@QAA_NI@Z
+// FUNCTION: SHH360 0x825d6038 ?SetupPotentialNeighbor@TAIAStarMapPlanner@@QAAXPAUTAIAStarNodeBase@@0@Z
+// FUNCTION: SHH360 0x825d6040 ?FinalizeNeighbor@TAIAStarMapPlanner@@QAAXPAUTAIAStarNodeBase@@@Z
+// FUNCTION: SHH360 0x825d6048 ?VisitedNode@TAIAStarMapPlanner@@QAAXPAUTAIAStarNodeBase@@@Z
+// FUNCTION: SHH360 0x825d6110 ?GetAStarNodeCur@?$TAStarBase@UTAIAStarMapPlanner@@UTAIAStarGoalPlanner@@UTAIAStarStoragePlanner@@UTAIAStarNodePlanner@@@@QAAPAUTAIAStarNodePlanner@@XZ
+// FUNCTION: SHH360 0x825d63e8 ??0?$TAIAStarStorageBase@UTAIAStarNodePlanner@@UTAIAStarMapPlanner@@@@QAA@XZ
+// FUNCTION: SHH360 0x825d64b8 ?IsPtrType@?$type_utils@PAUTAIPlanStep@@@@SA_NXZ
+// FUNCTION: SHH360 0x825d64c0 ?IsInGlobalHeap@?$type_utils@PAUTAIPlanStep@@@@SA_NPBUTAIPlanStep@@@Z
+// FUNCTION: SHH360 0x825d6530 ?Begin@?$TArray@PAUTAIPlanStep@@@@QAAPAPAUTAIPlanStep@@XZ
+// FUNCTION: SHH360 0x825d6538 ?End@?$TArray@PAUTAIPlanStep@@@@QAAPAPAUTAIPlanStep@@XZ
+// FUNCTION: SHH360 0x825d6610 ??$DestroyOpt@PAPAUTAIPlanStep@@@detail@opt@@YAXPAPAUTAIPlanStep@@0U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x825d6618 ??$UninitializedCopyOpt@PAPAUTAIPlanStep@@PAPAU1@@detail@opt@@YAXPAPAUTAIPlanStep@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x825d6640 ??$MoveOpt@PAUTAIPlanStep@@@detail@opt@@YAXPAPAUTAIPlanStep@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x825d6660 ??0TAIAStarPlanner@@QAA@XZ
+// FUNCTION: SHH360 0x825d6768 ??1TAIPlanStep@@UAA@XZ
+// FUNCTION: SHH360 0x825d6db8 ??$Destroy@PAPAUTAIPlanStep@@@opt@@YAXPAPAUTAIPlanStep@@0@Z
+// FUNCTION: SHH360 0x825d6e10 ??$UninitializedCopy@PAPAUTAIPlanStep@@PAPAU1@@opt@@YAXPAPAUTAIPlanStep@@00@Z
+// FUNCTION: SHH360 0x825d6ee0 ??$Move@PAPAUTAIPlanStep@@PAPAU1@@opt@@YAXPAPAUTAIPlanStep@@00@Z
+// FUNCTION: SHH360 0x825d7608 ??1?$TSimplePool@UTAIAStarNodePlanner@@@@UAA@XZ
+// FUNCTION: SHH360 0x825d7de0 ??0TAIAStarStoragePlanner@@QAA@XZ

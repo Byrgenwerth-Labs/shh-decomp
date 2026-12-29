@@ -249,7 +249,7 @@ void INavMeshSwitch::ApplySwitchEvents(bool bTriggered) // FUNCTION: SHH 0x106c5
 
 
 
-const char* INavMeshSwitch::SlayEd_QueryDrawSpriteID() // FUNCTION: SHH 0x106c5e80
+const char* INavMeshSwitch::SlayEd_QueryDrawSpriteID() // FUNCTION: SHH 0x106c5e80 // FUNCTION: SHH360 0x8265a338
 {
 	return "containment_region";
 }
@@ -262,9 +262,11 @@ const char* INavMeshSwitch::SlayEd_QueryDrawSpriteID() // FUNCTION: SHH 0x106c5e
 
 
 
-void INavMeshSwitch::SlayEd_Init() // FUNCTION: SHH 0x106c5e90
+void INavMeshSwitch::SlayEd_Init() // FUNCTION: SHH 0x106c5e90 // FUNCTION: SHH360 0x8265a348
 {
+#ifndef _XBOX
 	CacheNavMeshFlags();
+#endif
 }
 
 
@@ -276,7 +278,7 @@ void INavMeshSwitch::SlayEd_Init() // FUNCTION: SHH 0x106c5e90
 
 
 
-void INavMeshSwitch::CacheNavMeshFlags() // FUNCTION: SHH 0x106c5eb0 // STUB: SHH360 0x8265b7a8
+void INavMeshSwitch::CacheNavMeshFlags() // FUNCTION: SHH 0x106c5eb0 // FUNCTION: SHH360 0x8265b7a8
 {
 	if (s_dFlagNames.Length() <= 1)
 	{
@@ -326,7 +328,7 @@ INavMeshSwitch::TNavMeshSwitchEvent::TNavMeshSwitchEvent() : m_eOpOnTrigger(OP_D
 
 
 
-void INavMeshSwitch::TNavMeshSwitchEvent::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x106c5fd0 // STUB: SHH360 0x8265b4c0
+void INavMeshSwitch::TNavMeshSwitchEvent::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x106c5fd0 // FUNCTION: SHH360 0x8265b4c0
 {
 	if (m_dFlagNames.Length() == 0)
 		m_dFlagNames.Add(idsNone);
@@ -392,9 +394,9 @@ bool INavMeshSwitch::TNavMeshSwitchEvent::CacheFlagIndex(const INavMeshSwitch* p
 
 
 
-
-void INavMeshSwitch::TNavMeshSwitchEvent::Refresh() // FUNCTION: SHH 0x106c6300 // STUB: SHH360 0x8265a350
+void INavMeshSwitch::TNavMeshSwitchEvent::Refresh() // FUNCTION: SHH 0x106c6300 // FUNCTION: SHH360 0x8265a350
 {
+#ifndef _XBOX
 	if (TGO::RunningEditor() && m_dFlagNames.Length() <= 1)
 	{
 		for (unsigned int i = 0; i < (unsigned int)s_dFlagNames.Length(); i++)
@@ -402,8 +404,8 @@ void INavMeshSwitch::TNavMeshSwitchEvent::Refresh() // FUNCTION: SHH 0x106c6300 
 			m_dFlagNames.Add(s_dFlagNames.At(i));
 		}
 	}
+#endif
 }
-
 // Compiler-generated and template instances in this object:
 // FUNCTION: SHH 0x106c6810 ??_GINavMeshSwitch@@UAEPAXI@Z // The incomplete IAIHint base shifts the deleting destructor unwind references. // FUNCTION: SHH360 0x8265bbc0
 // FUNCTION: SHH 0x106c6a50 ??0?$TArray@UTNavMeshSwitchEvent@INavMeshSwitch@@@@QAE@XZ // FUNCTION: SHH360 0x8265a538
@@ -497,3 +499,25 @@ template TTypeInfoPrim TScriptDefTemplate<INavMeshSwitch>::GetTypeInfo();
 template IInstance* TScriptDefTemplate<INavMeshSwitch>::CreateDefaultInstance();
 // FUNCTION: SHH 0x106c8c60 ??_G?$TScriptDefTemplate@UINavMeshSwitch@@@@UAEPAXI@Z // FUNCTION: SHH360 0x8265a4e8
 // FUNCTION: SHH 0x106c69c0 ?Unset@?@@@@QAEXI@Z // STUB: SHH360 0x8265a358
+
+// Inline and compiler-generated functions emitted in this object.
+// FUNCTION: SHH360 0x8265a1d0 ??0TFaceNode_FloodFill_FaceInAIRegion@@QAA@PAX@Z
+// FUNCTION: SHH360 0x8265a208 ?SetRegion@TFaceNode_FloodFill_FaceInAIRegion@@QAAXPAUIAIHintRegion@@@Z
+// FUNCTION: SHH360 0x8265a210 ?SetEnabled@TNMFace@@QAAX_N@Z
+// FUNCTION: SHH360 0x8265a2c8 ??1?$TScriptDefTemplate@UINavMeshSwitch@@@@UAA@XZ
+// FUNCTION: SHH360 0x8265a3b8 ??0?$TScriptDefTemplate@UINavMeshSwitch@@@@QAA@PBD0IH@Z
+// FUNCTION: SHH360 0x8265a400 ?GetRTTIName@INavMeshSwitch@@SAPBDXZ
+// FUNCTION: SHH360 0x8265a6a0 ?IsPtrType@?$type_utils@UTNavMeshSwitchEvent@INavMeshSwitch@@@@SA_NXZ
+// FUNCTION: SHH360 0x8265a6a8 ?IsInGlobalHeap@?$type_utils@UTNavMeshSwitchEvent@INavMeshSwitch@@@@SA_NABUTNavMeshSwitchEvent@INavMeshSwitch@@@Z
+// FUNCTION: SHH360 0x8265a6d8 ?GetRTTI@INavMeshSwitch@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x8265a748 ??A?$TArray@UTNavMeshSwitchEvent@INavMeshSwitch@@@@QAAAAUTNavMeshSwitchEvent@INavMeshSwitch@@H@Z
+// FUNCTION: SHH360 0x8265abb0 ??1?$TPropertyTemplateBase@U?$TProperty_GroupList@UTNavMeshSwitchEvent@INavMeshSwitch@@@@UTNavMeshSwitchEvent@INavMeshSwitch@@UTProperty_GroupInterface@@PAU23@@@UAA@XZ
+// FUNCTION: SHH360 0x8265ac08 ??0?$TPropertyTemplateBase@U?$TProperty_GroupList@UTNavMeshSwitchEvent@INavMeshSwitch@@@@UTNavMeshSwitchEvent@INavMeshSwitch@@UTProperty_GroupInterface@@PAU23@@@QAA@XZ
+// FUNCTION: SHH360 0x8265ae20 ?GetRTTIName@?$TProperty_GroupList@UTNavMeshSwitchEvent@INavMeshSwitch@@@@SAPBDXZ
+// FUNCTION: SHH360 0x8265aeb0 ?GetRTTI@?$TProperty_GroupList@UTNavMeshSwitchEvent@INavMeshSwitch@@@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x8265b0e0 ??0?$TProperty_GroupList@UTNavMeshSwitchEvent@INavMeshSwitch@@@@QAA@PBDH@Z
+// FUNCTION: SHH360 0x8265b480 ??0?$TProperty_GroupList@UTNavMeshSwitchEvent@INavMeshSwitch@@@@QAA@XZ
+// FUNCTION: SHH360 0x8265bba8 ??$placement_new@UTNavMeshSwitchEvent@INavMeshSwitch@@U12@@@YAPAUTNavMeshSwitchEvent@INavMeshSwitch@@PAXABU01@@Z
+// FUNCTION: SHH360 0x8265bfc0 ??$UninitializedCopyOpt@PAUTNavMeshSwitchEvent@INavMeshSwitch@@PAU12@@detail@opt@@YAXPAUTNavMeshSwitchEvent@INavMeshSwitch@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x8265c120 ??$Move@PAUTNavMeshSwitchEvent@INavMeshSwitch@@PAU12@@opt@@YAXPAUTNavMeshSwitchEvent@INavMeshSwitch@@00@Z
+// FUNCTION: SHH360 0x8265c8c8 ??$Prop_AddGrpList_@UTNavMeshSwitchEvent@INavMeshSwitch@@@TScriptDef@@QAAPAUTProperty@@PBDAAU?$TArray@UTNavMeshSwitchEvent@INavMeshSwitch@@@@FG0H@Z

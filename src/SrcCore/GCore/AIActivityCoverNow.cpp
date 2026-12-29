@@ -737,3 +737,6 @@ bool TAIActivityCoverNow::IsCoverValid(TAI* pAI, unsigned int hNode, unsigned in
 
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x106e0700 ??_GTAIActivityCoverNow@@UAEPAXI@Z // FUNCTION: SHH360 0x8266c410
+
+// Inline and compiler-generated functions emitted in this object.
+// FUNCTION: SHH360 0x8266bce0 ?GetSquadID@TAISquad@@QBAIXZ

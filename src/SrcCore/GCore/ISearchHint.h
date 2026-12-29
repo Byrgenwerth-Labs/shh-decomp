@@ -40,7 +40,7 @@ struct ISearchHint : public IAIHint
 	virtual void HandleUseComplete(TAI* pAI);
 	virtual bool IsTacticallyValid(TAI* pAI, const THintUsageRequest* pRequest, THintUsageResponse* pResponse, EAITacticsStrictnessLevel eStrictness);
 	virtual void Prop_Serialize();
-	virtual void SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList);
+	void SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList);
 	float m_fLostTargetFOV;
 	float m_fLostTargetFOVDot;
 	float m_fTargetLostTimeCovered;

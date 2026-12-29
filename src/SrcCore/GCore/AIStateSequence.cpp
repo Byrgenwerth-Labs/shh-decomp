@@ -449,3 +449,21 @@ template TAIStateSequence::TStateSequenceTask* TArray<TAIStateSequence::TStateSe
 // FUNCTION: SHH 0x106d83b0 ?Erase@?$TArray@UTStateSequenceTask@TAIStateSequence@@@@QAEXPAUTStateSequenceTask@TAIStateSequence@@0@Z // FUNCTION: SHH360 0x82666a90
 template void TArray<TAIStateSequence::TStateSequenceTask>::Erase(TAIStateSequence::TStateSequenceTask*, TAIStateSequence::TStateSequenceTask*);
 // FUNCTION: SHH 0x106d7e50 ??_G?$TArray@UTStateSequenceTask@TAIStateSequence@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82666ea8
+
+// Inline and compiler-generated functions emitted in this object.
+// FUNCTION: SHH360 0x82666848 ?Get_SequenceStatus@TAIBrain@@QBA?AW4EAISeqStatus@@XZ
+// FUNCTION: SHH360 0x82666850 ??0TStateSequenceTask@TAIStateSequence@@QAA@XZ
+// FUNCTION: SHH360 0x82666860 ?IsValid@TSequenceMapping@scripting@@QBA_NXZ
+// FUNCTION: SHH360 0x82666938 ?Length@?$TArray@UTStateSequenceTask@TAIStateSequence@@@@QBAHXZ
+// FUNCTION: SHH360 0x82666940 ?IsPtrType@?$type_utils@UTStateSequenceTask@TAIStateSequence@@@@SA_NXZ
+// FUNCTION: SHH360 0x82666948 ?IsInGlobalHeap@?$type_utils@UTStateSequenceTask@TAIStateSequence@@@@SA_NABUTStateSequenceTask@TAIStateSequence@@@Z
+// FUNCTION: SHH360 0x82666950 ?Begin@?$TArray@UTStateSequenceTask@TAIStateSequence@@@@QAAPAUTStateSequenceTask@TAIStateSequence@@XZ
+// FUNCTION: SHH360 0x82666958 ?End@?$TArray@UTStateSequenceTask@TAIStateSequence@@@@QAAPAUTStateSequenceTask@TAIStateSequence@@XZ
+// FUNCTION: SHH360 0x82666a20 ??$DestroyOpt@PAUTStateSequenceTask@TAIStateSequence@@@detail@opt@@YAXPAUTStateSequenceTask@TAIStateSequence@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82666a28 ??$placement_new@UTStateSequenceTask@TAIStateSequence@@U12@@@YAPAUTStateSequenceTask@TAIStateSequence@@PAXABU01@@Z
+// FUNCTION: SHH360 0x82666a80 ??A?$TArray@UTStateSequenceTask@TAIStateSequence@@@@QAAAAUTStateSequenceTask@TAIStateSequence@@H@Z
+// FUNCTION: SHH360 0x82666a88 ??$Destroy@PAUTStateSequenceTask@TAIStateSequence@@@opt@@YAXPAUTStateSequenceTask@TAIStateSequence@@0@Z
+// FUNCTION: SHH360 0x82666b58 ??$UninitializedCopyOpt@PAUTStateSequenceTask@TAIStateSequence@@PAU12@@detail@opt@@YAXPAUTStateSequenceTask@TAIStateSequence@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82666ba0 ??$MoveOpt@PAUTStateSequenceTask@TAIStateSequence@@PAU12@@detail@opt@@YAXPAUTStateSequenceTask@TAIStateSequence@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82666ef8 ??$UninitializedCopy@PAUTStateSequenceTask@TAIStateSequence@@PAU12@@opt@@YAXPAUTStateSequenceTask@TAIStateSequence@@00@Z
+// FUNCTION: SHH360 0x82666f48 ??$Move@PAUTStateSequenceTask@TAIStateSequence@@PAU12@@opt@@YAXPAUTStateSequenceTask@TAIStateSequence@@00@Z

@@ -26,6 +26,7 @@
 #include "TGCoreInterface.h"
 #include "../GMesh/GMMesh.h"
 #include "../../Slayer/StdGlobal/EGInterface.h"
+// flags-x360: /D RND_EXTERNAL
 // flags: /D RND_EXTERNAL
 struct TRTTI; struct TMovieMesh;
 // GLOBAL: SHH 0x11a95aac
@@ -74,7 +75,6 @@ template void TArray<TMovieMesh>::SetAllocLength(int);
 // FUNCTION: SHH 0x1037a1d0 ?Allocate@?$TArray@UTMovieMesh@@@@CAPAUTMovieMesh@@H@Z // FUNCTION: SHH360 0x8241aac0
 template TMovieMesh* TArray<TMovieMesh>::Allocate(int);
 // FUNCTION: SHH 0x10378640 ??_E?$TArray@UTMovieMesh@@@@UAEPAXI@Z
-
 // FUNCTION: SHH 0x10378c50 ??1?$TProperty_GroupList@UTMovieMesh@@@@UAE@XZ // FUNCTION: SHH360 0x8241cbf0
 template TProperty_GroupList<TMovieMesh>::~TProperty_GroupList();
 // FUNCTION: SHH 0x10378d00 ?GetTypeInfo@?$TProperty_GroupList@UTMovieMesh@@@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x8241ce30
@@ -904,10 +904,10 @@ void IMovieTrigger::SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList) // FU
 }
 
 // FUNCTION: SHH 0x10377960 ??0TRndVisualHintP_Texture@@QAE@AAU?$TResource@UTRndTexture@@@@I_N@Z // FUNCTION: SHH360 0x8241ab20
-// FUNCTION: SHH 0x10377a60 ?Duplicate@TRndVisualHintP_Texture@@MAEPAUTRndVisualHint@@XZ // STUB: SHH360 0x8241abb8
+// FUNCTION: SHH 0x10377a60 ?Duplicate@TRndVisualHintP_Texture@@MAEPAUTRndVisualHint@@XZ // FUNCTION: SHH360 0x8241abb8
 // FUNCTION: SHH 0x10377b10 ??_GTRndVisualHintP_Texture@@UAEPAXI@Z // FUNCTION: SHH360 0x8241ab70
 // FUNCTION: SHH 0x10377b60 ??3TRndVisualHintT_Texture@@SAXPAX@Z // FUNCTION: SHH360 0x8241ace0
-// FUNCTION: SHH 0x10377b70 ?Duplicate@TRndVisualHintT_Texture@@MAEPAUTRndVisualHint@@XZ // STUB: SHH360 0x8241acf8
+// FUNCTION: SHH 0x10377b70 ?Duplicate@TRndVisualHintT_Texture@@MAEPAUTRndVisualHint@@XZ // FUNCTION: SHH360 0x8241acf8
 // FUNCTION: SHH 0x10377c30 ??_ETRndVisualHintT_Texture@@UAEPAXI@Z // FUNCTION: SHH360 0x8241ace8
 // FUNCTION: SHH 0x10377c70 ?Allocate@?$TResource@UTRndTexture@@@@QAE_NPAUTRndTexture@@W4RESOURCETYPE@@@Z // STUB: SHH360 0x8241b238
 
@@ -932,3 +932,38 @@ void IMovieTrigger::SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList) // FU
 // FUNCTION: SHH 0x1037a2e0 ??$MoveOpt@PAUTMovieMesh@@PAU1@@detail@opt@@YAXPAUTMovieMesh@@00U?$IsPODTag@$0A@@01@@Z // FUNCTION: SHH360 0x8241eaf8
 // FUNCTION: SHH 0x10377db0 ?Free@?$TResource@UTRndTexture@@@@QAE_N_N@Z // STUB: SHH360 0x8241b730
 template bool TResource<TRndTexture>::Free(bool);
+
+// Inline and compiler-generated functions emitted in this object.
+// FUNCTION: SHH360 0x8241a3e0 ?IsFullScreen@IMovieTrigger@@QBA_NXZ
+// FUNCTION: SHH360 0x8241a3e8 ?IsKeptInMemory@IMovieTrigger@@QBA_NXZ
+// FUNCTION: SHH360 0x8241a3f0 ?SetSoundEnabled@TRndPlaybackInterface@@QAAX_N@Z
+// FUNCTION: SHH360 0x8241a3f8 ??1TRndVisualHintP_Texture@@UAA@XZ
+// FUNCTION: SHH360 0x8241a408 ??2TRndVisualHintT_Texture@@SAPAXI@Z
+// FUNCTION: SHH360 0x8241a410 ?GetDefaultUI3DListID@TRndScene@@SAGXZ
+// FUNCTION: SHH360 0x8241a420 ?GetDefaultUI2DPost3DListID@TRndScene@@SAGXZ
+// FUNCTION: SHH360 0x8241a430 ?IsFading@TFullScreenFade@@QAA_NXZ
+// FUNCTION: SHH360 0x8241a450 ?GetFader@ICinematicsManager@@QAAAAUTFullScreenFade@@XZ
+// FUNCTION: SHH360 0x8241a458 ??1?$TScriptDefTemplate@UIMovieTrigger@@@@UAA@XZ
+// FUNCTION: SHH360 0x8241a6c8 ?SetPtr@?$TResource@UTRndTexture@@@@QAAXPAUTRndTexture@@@Z
+// FUNCTION: SHH360 0x8241a6d8 ??0?$TScriptDefTemplate@UIMovieTrigger@@@@QAA@PBD0IH@Z
+// FUNCTION: SHH360 0x8241a720 ?GetRTTIName@IMovieTrigger@@SAPBDXZ
+// FUNCTION: SHH360 0x8241a8b0 ??0?$IInstancePtr@UIMesh@@@@QAA@XZ
+// FUNCTION: SHH360 0x8241aab0 ?IsPtrType@?$type_utils@UTMovieMesh@@@@SA_NXZ
+// FUNCTION: SHH360 0x8241aab8 ?IsInGlobalHeap@?$type_utils@UTMovieMesh@@@@SA_NABUTMovieMesh@@@Z
+// FUNCTION: SHH360 0x8241aae8 ?GetRTTI@IMovieTrigger@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x8241ac68 ??0TRndVisualHintT_Texture@@QAA@AAU?$TResource@UTRndTexture@@@@I_N@Z
+// FUNCTION: SHH360 0x8241acd0 ??1TRndVisualHintT_Texture@@UAA@XZ
+// FUNCTION: SHH360 0x8241adb0 ?VisualHint_Texture@TRndRenderable@@QAAXAAU?$TResource@UTRndTexture@@@@ABU?$TResource@UTRndMaterial@@@@I_N@Z
+// FUNCTION: SHH360 0x8241b328 ??A?$TArray@UTLineEntry@TMovieSubtitleManager@@@@QAAAAUTLineEntry@TMovieSubtitleManager@@H@Z
+// FUNCTION: SHH360 0x8241b330 ??A?$TArray@UTMovieMesh@@@@QAAAAUTMovieMesh@@H@Z
+// FUNCTION: SHH360 0x8241b338 ?Black@TRGBA@@SA?BUTColor@@XZ
+// FUNCTION: SHH360 0x8241b990 ??1?$TPropertyTemplateBase@U?$TProperty_GroupList@UTMovieMesh@@@@UTMovieMesh@@UTProperty_GroupInterface@@PAU2@@@UAA@XZ
+// FUNCTION: SHH360 0x8241b9e8 ??0?$TPropertyTemplateBase@U?$TProperty_GroupList@UTMovieMesh@@@@UTMovieMesh@@UTProperty_GroupInterface@@PAU2@@@QAA@XZ
+// FUNCTION: SHH360 0x8241bc00 ?GetRTTIName@?$TProperty_GroupList@UTMovieMesh@@@@SAPBDXZ
+// FUNCTION: SHH360 0x8241bc90 ?GetRTTI@?$TProperty_GroupList@UTMovieMesh@@@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x8241cc48 ??0?$TProperty_GroupList@UTMovieMesh@@@@QAA@PBDH@Z
+// FUNCTION: SHH360 0x8241cfe8 ??0?$TProperty_GroupList@UTMovieMesh@@@@QAA@XZ
+// FUNCTION: SHH360 0x8241e990 ??$placement_new@UTMovieMesh@@U1@@@YAPAUTMovieMesh@@PAXABU0@@Z
+// FUNCTION: SHH360 0x8241eaa8 ??$UninitializedCopyOpt@PAUTMovieMesh@@PAU1@@detail@opt@@YAXPAUTMovieMesh@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x8241ec70 ??$Move@PAUTMovieMesh@@PAU1@@opt@@YAXPAUTMovieMesh@@00@Z
+// FUNCTION: SHH360 0x8241f440 ??$Prop_AddGrpList_@UTMovieMesh@@@TScriptDef@@QAAPAUTProperty@@PBDAAU?$TArray@UTMovieMesh@@@@FG0H@Z

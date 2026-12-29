@@ -372,3 +372,8 @@ void TAIMovementControllerAvoidCharacters::DebugText(TArray<TString>& text, TAI*
 
 template void TArray<ICharacter*>::Clear();
 template bool TArray<ICharacter*>::Contains(ICharacter* const&)const ;
+
+// Inline and compiler-generated functions emitted in this object.
+// FUNCTION: SHH360 0x826402e0 ?IsUnset@TAIMovement@@QBA_NXZ
+// FUNCTION: SHH360 0x826402f0 ?Get_Nav_CharAvoidanceDotCompare@TAIAttributes@@QAAMXZ
+// FUNCTION: SHH360 0x826402f8 ?GetDestObject@TAIStateGoto@@QBAIXZ

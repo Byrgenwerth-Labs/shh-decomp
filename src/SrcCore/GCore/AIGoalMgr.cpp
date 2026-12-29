@@ -194,7 +194,7 @@ void TAIGoalMgr::SetGoalSet(unsigned int nGoalSetID, bool bClearGoals) // FUNCTI
 
 
 
-TAIGoalBase* TAIGoalMgr::AllocateGoal(EAIGoalType eGoalType) // FUNCTION: SHH 0x105fe650 // STUB: SHH360 0x825cf4c0
+TAIGoalBase* TAIGoalMgr::AllocateGoal(EAIGoalType eGoalType) // FUNCTION: SHH 0x105fe650 // FUNCTION: SHH360 0x825cf4c0
 {
 	TAIGoalBase* pGoal = TGCoreInterface::GetGCoreInterface()->AI_AllocateGoal(eGoalType);
 
@@ -755,3 +755,29 @@ template void TArray<TAIGoalBase*>::Expand(int);
 template void TArray<TAIGoalBase*>::MoveToNewBuffer();
 template void TArray<TAIGoalBase*>::SetAllocLength(int);
 template TAIGoalBase** TArray<TAIGoalBase*>::Allocate(int);
+
+// Inline and compiler-generated functions emitted in this object.
+// FUNCTION: SHH360 0x825cf418 ?GetGoalRelevance@TAIGoalBase@@QBAMXZ
+// FUNCTION: SHH360 0x825cf420 ?ClearGoalRelevance@TAIGoalBase@@QAAXXZ
+// FUNCTION: SHH360 0x825cf430 ?IsPermanentGoal@TAIGoalBase@@QAA_NXZ
+// FUNCTION: SHH360 0x825cf438 ?Get_TaskStatus@TAIBrain@@QBA?AW4EAIMemoryFactTaskStatus@@XZ
+// FUNCTION: SHH360 0x825cf440 ?Get_SelectAction@TAIBrain@@QBA_NXZ
+// FUNCTION: SHH360 0x825cf448 ?Set_SelectAction@TAIBrain@@QAAX_N@Z
+// FUNCTION: SHH360 0x825cf450 ?Get_InvalidatePlan@TAIBrain@@QBA_NXZ
+// FUNCTION: SHH360 0x825cf458 ?Get_PlanningDisabled@TAIBrain@@QBA_NXZ
+// FUNCTION: SHH360 0x825cf460 ?Set_CurrentGoal@TAIBrain@@QAAXPAUTAIGoalBase@@@Z
+// FUNCTION: SHH360 0x825cf468 ?Set_LastGoalRelevanceCalcTime@TAIBrain@@QAAXM@Z
+// FUNCTION: SHH360 0x825cf470 ?Set_LastEvaluationTime@TAIBrain@@QAAXM@Z
+// FUNCTION: SHH360 0x825cf478 ?GetPlan@TAI@@QBAPAUTAIPlan@@XZ
+// FUNCTION: SHH360 0x825cf680 ?Length@?$TArray@PAUTAIGoalBase@@@@QBAHXZ
+// FUNCTION: SHH360 0x825cf688 ?Begin@?$TArray@PAUTAIGoalBase@@@@QAAPAPAUTAIGoalBase@@XZ
+// FUNCTION: SHH360 0x825cf690 ?End@?$TArray@PAUTAIGoalBase@@@@QAAPAPAUTAIGoalBase@@XZ
+// FUNCTION: SHH360 0x825cf6a8 ?IsPtrType@?$type_utils@PAUTAIGoalBase@@@@SA_NXZ
+// FUNCTION: SHH360 0x825cf6b0 ?IsInGlobalHeap@?$type_utils@PAUTAIGoalBase@@@@SA_NPBUTAIGoalBase@@@Z
+// FUNCTION: SHH360 0x825cf768 ??$DestroyOpt@PAPAUTAIGoalBase@@@detail@opt@@YAXPAPAUTAIGoalBase@@0U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x825cf770 ??$UninitializedCopyOpt@PAPAUTAIGoalBase@@PAPAU1@@detail@opt@@YAXPAPAUTAIGoalBase@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x825cf798 ??$MoveOpt@PAUTAIGoalBase@@@detail@opt@@YAXPAPAUTAIGoalBase@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x825cf7c0 ??A?$TArray@PAUTAIGoalBase@@@@QAAAAPAUTAIGoalBase@@H@Z
+// FUNCTION: SHH360 0x825cf7c8 ??$Destroy@PAPAUTAIGoalBase@@@opt@@YAXPAPAUTAIGoalBase@@0@Z
+// FUNCTION: SHH360 0x825cf7d0 ??$UninitializedCopy@PAPAUTAIGoalBase@@PAPAU1@@opt@@YAXPAPAUTAIGoalBase@@00@Z
+// FUNCTION: SHH360 0x825cf7f8 ??$Move@PAPAUTAIGoalBase@@PAPAU1@@opt@@YAXPAPAUTAIGoalBase@@00@Z

@@ -63,7 +63,7 @@ void TGCoreInterface::GlobalPreCache() // FUNCTION: SHH 0x10883050 // FUNCTION: 
 }
 
 
-void TGCoreInterface::Init() // FUNCTION: SHH 0x10883070 // STUB: SHH360 0x827a03d8
+void TGCoreInterface::Init() // FUNCTION: SHH 0x10883070 // FUNCTION: SHH360 0x827a03d8
 {
 	InitPropertyFiles();
 
@@ -123,7 +123,7 @@ void TGCoreInterface::DeInitPropertyFiles() // FUNCTION: SHH 0x10883230 // FUNCT
 }
 
 
-void TGCoreInterface::SlayEd_Init() // FUNCTION: SHH 0x10883240 // STUB: SHH360 0x827946b8
+void TGCoreInterface::SlayEd_Init() // FUNCTION: SHH 0x10883240 // FUNCTION: SHH360 0x827946b8
 {
 	InitPropertyFiles();
 
@@ -355,7 +355,7 @@ TGPropertyReader* TGCoreInterface::GetPropReader(int readerID) // FUNCTION: SHH 
 }
 
 
-void TGCoreInterface::QueryMemoryBudgets(float* pDst, bool forcePS2, bool forceXbox) // FUNCTION: SHH 0x108844f0 // STUB: SHH360 0x82794a60
+void TGCoreInterface::QueryMemoryBudgets(float* pDst, bool forcePS2, bool forceXbox) // FUNCTION: SHH 0x108844f0 // FUNCTION: SHH360 0x82794a60
 {
 	const float* pBudgets = QueryMemoryBudgets(forcePS2, forceXbox);
 	MemCpy(pDst, pBudgets, 11 * sizeof(float));
@@ -1134,3 +1134,158 @@ template void opt::Move<TCBoneAnimTarget*, TCBoneAnimTarget*>(TCBoneAnimTarget*,
 // FUNCTION: SHH 0x10893da0 ??$MoveOpt@PAUTAIEventDef@@PAU1@@detail@opt@@YAXPAUTAIEventDef@@00U?$IsPODTag@$0A@@01@@Z // Needs a recovered template body, its full element type or a retail caller to emit it. // FUNCTION: SHH360 0x82798bf0
 // FUNCTION: SHH 0x10894090 ??$MoveOpt@PAUTAIXMLAttributeSetStanceData@@PAU1@@detail@opt@@YAXPAUTAIXMLAttributeSetStanceData@@00U?$IsPODTag@$0A@@01@@Z // Needs a recovered template body, its full element type or a retail caller to emit it. // FUNCTION: SHH360 0x8279bbd8
 // FUNCTION: SHH 0x108941a0 ??$MoveOpt@PAUTAIDB_AttributeSetRecord@@PAU1@@detail@opt@@YAXPAUTAIDB_AttributeSetRecord@@00U?$IsPODTag@$0A@@01@@Z // Needs the retail record serializer or its remaining special-member expansion. // FUNCTION: SHH360 0x827a16a8
+
+// Inline and compiler-generated functions emitted in this object.
+// FUNCTION: SHH360 0x827944f8 ?SetCameraControlManager@ICameraControlManager@@SAXPAU1@@Z
+// FUNCTION: SHH360 0x82794508 ??0TAIActionLookAtDisturbance@@QAA@XZ
+// FUNCTION: SHH360 0x82794548 ??1TAIActionLookAtDisturbance@@UAA@XZ
+// FUNCTION: SHH360 0x827945b8 ??0TAISensorTargetWeaponDrawn@@QAA@XZ
+// FUNCTION: SHH360 0x827945f8 ??1TAISensorTargetWeaponDrawn@@UAA@XZ
+// FUNCTION: SHH360 0x82794ba8 ??0TAIActionObeyMoveOrder@@QAA@XZ
+// FUNCTION: SHH360 0x82794be8 ??0TAIActionAttackObject@@QAA@XZ
+// FUNCTION: SHH360 0x82794c28 ??1TAIActionObeyMoveOrder@@UAA@XZ
+// FUNCTION: SHH360 0x82794c30 ??1TAIActionAttackObject@@UAA@XZ
+// FUNCTION: SHH360 0x82794c38 ??0TAIGoalCover@@QAA@XZ
+// FUNCTION: SHH360 0x82794c78 ??0TAIGoalObeyMoveOrder@@QAA@XZ
+// FUNCTION: SHH360 0x82794cb8 ??1TAIGoalCover@@UAA@XZ
+// FUNCTION: SHH360 0x82794cc0 ??1TAIGoalObeyMoveOrder@@UAA@XZ
+// FUNCTION: SHH360 0x82794cc8 ??0TAISensorMeleeTargetStatus@@QAA@XZ
+// FUNCTION: SHH360 0x82794d08 ??0TAISensorInfoBounds@@QAA@XZ
+// FUNCTION: SHH360 0x82794d48 ??1TAISensorMeleeTargetStatus@@UAA@XZ
+// FUNCTION: SHH360 0x82794d50 ??1TAISensorInfoBounds@@UAA@XZ
+// FUNCTION: SHH360 0x82794e20 ??0TAIXMLAttributeSetList@@QAA@XZ
+// FUNCTION: SHH360 0x827957c8 ?Length@?$TArray@U?$TArray@PAUTAIStateBase@@@@@@QBAHXZ
+// FUNCTION: SHH360 0x82795950 ?Length@?$TArray@UTAIDB_AttributeSetRecord@@@@QBAHXZ
+// FUNCTION: SHH360 0x82795958 ??0TAIEventDef@@QAA@ABU0@@Z
+// FUNCTION: SHH360 0x827959b0 ?IsPtrType@?$type_utils@U?$TArray@PAUTAIStateBase@@@@@@SA_NXZ
+// FUNCTION: SHH360 0x827959b8 ?IsInGlobalHeap@?$type_utils@U?$TArray@PAUTAIStateBase@@@@@@SA_NABU?$TArray@PAUTAIStateBase@@@@@Z
+// FUNCTION: SHH360 0x827959c0 ?IsPtrType@?$type_utils@UTAIEventDef@@@@SA_NXZ
+// FUNCTION: SHH360 0x827959c8 ?IsInGlobalHeap@?$type_utils@UTAIEventDef@@@@SA_NABUTAIEventDef@@@Z
+// FUNCTION: SHH360 0x827959d0 ?Begin@?$TArray@U?$TArray@PAUTAIStateBase@@@@@@QAAPAU?$TArray@PAUTAIStateBase@@@@XZ
+// FUNCTION: SHH360 0x827959d8 ?End@?$TArray@U?$TArray@PAUTAIStateBase@@@@@@QAAPAU?$TArray@PAUTAIStateBase@@@@XZ
+// FUNCTION: SHH360 0x82795a78 ?Begin@?$TArray@UTAIDB_AttributeSetRecord@@@@QAAPAUTAIDB_AttributeSetRecord@@XZ
+// FUNCTION: SHH360 0x82795a80 ?End@?$TArray@UTAIDB_AttributeSetRecord@@@@QAAPAUTAIDB_AttributeSetRecord@@XZ
+// FUNCTION: SHH360 0x82795a98 ?Length@?$TArray@UTCBoneAnimTarget@@@@QBAHXZ
+// FUNCTION: SHH360 0x82795aa0 ?Begin@?$TArray@UTCBoneAnimTarget@@@@QAAPAUTCBoneAnimTarget@@XZ
+// FUNCTION: SHH360 0x82795aa8 ?End@?$TArray@UTCBoneAnimTarget@@@@QAAPAUTCBoneAnimTarget@@XZ
+// FUNCTION: SHH360 0x82795b58 ?Begin@?$TArray@UTAIEventDef@@@@QAAPAUTAIEventDef@@XZ
+// FUNCTION: SHH360 0x82795c10 ??$DestroyOpt@PAU?$TArray@PAUTAIStateBase@@@@@detail@opt@@YAXPAU?$TArray@PAUTAIStateBase@@@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82795c70 ?Length@?$TArray@UTAIEventDef@@@@QBAHXZ
+// FUNCTION: SHH360 0x82795ca0 ?Begin@?$TArray@PAUTAIStateBase@@@@QBAPBQAUTAIStateBase@@XZ
+// FUNCTION: SHH360 0x82795ca8 ?End@?$TArray@PAUTAIStateBase@@@@QBAPBQAUTAIStateBase@@XZ
+// FUNCTION: SHH360 0x82795cf0 ??$placement_new@UTAIEventDef@@U1@@@YAPAUTAIEventDef@@PAXABU0@@Z
+// FUNCTION: SHH360 0x82795d58 ??$placement_new@UTCBoneAnimTarget@@U1@@@YAPAUTCBoneAnimTarget@@PAXABU0@@Z
+// FUNCTION: SHH360 0x82798940 ??A?$TArray@U?$TArray@PAUTAIStateBase@@@@@@QAAAAU?$TArray@PAUTAIStateBase@@@@H@Z
+// FUNCTION: SHH360 0x82798958 ??$Destroy@PAU?$TArray@PAUTAIStateBase@@@@@opt@@YAXPAU?$TArray@PAUTAIStateBase@@@@0@Z
+// FUNCTION: SHH360 0x82798988 ?End@?$TArray@UTAIEventDef@@@@QAAPAUTAIEventDef@@XZ
+// FUNCTION: SHH360 0x827989a0 ??$DestroyOpt@PAUTCBoneAnimTarget@@@detail@opt@@YAXPAUTCBoneAnimTarget@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x827989f0 ??_GTAIEventDef@@QAAPAXI@Z
+// FUNCTION: SHH360 0x82798a50 ??$UninitializedCopyOpt@PAUTAIEventDef@@PAU1@@detail@opt@@YAXPAUTAIEventDef@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82798b30 ??$UninitializedCopyOpt@PAUTCBoneAnimTarget@@PAU1@@detail@opt@@YAXPAUTCBoneAnimTarget@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82798b80 ??$MoveOpt@PAUTCBoneAnimTarget@@PAU1@@detail@opt@@YAXPAUTCBoneAnimTarget@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x827991d0 ??$Destroy@PAUTCBoneAnimTarget@@@opt@@YAXPAUTCBoneAnimTarget@@0@Z
+// FUNCTION: SHH360 0x82799230 ??$DestroyOpt@PAUTAIEventDef@@@detail@opt@@YAXPAUTAIEventDef@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82799288 ?Reserve@?$TArray@PAUTAIStateBase@@@@QAAXH@Z
+// FUNCTION: SHH360 0x82799320 ??$Move@PAUTAIEventDef@@PAU1@@opt@@YAXPAUTAIEventDef@@00@Z
+// FUNCTION: SHH360 0x827994f8 ??0TAIActivityOrderlySearch@@QAA@XZ
+// FUNCTION: SHH360 0x82799570 ??1TAIActivityOrderlySearch@@UAA@XZ
+// FUNCTION: SHH360 0x82799978 ??0TAIXMLAttributeSetStanceList@@QAA@XZ
+// FUNCTION: SHH360 0x8279a120 ??0TDBInterestPointType@TAIDB_ConstantsRecord@@QAA@XZ
+// FUNCTION: SHH360 0x8279a160 ??0TDBAggressionLevel@TAIDB_ConstantsRecord@@QAA@XZ
+// FUNCTION: SHH360 0x8279a1a0 ??$XML_SerializationDelegate@UTDBInterestPointType@TAIDB_ConstantsRecord@@@@YAXAAUTDBInterestPointType@TAIDB_ConstantsRecord@@AAUTXMLPropertyFormatter@@@Z
+// FUNCTION: SHH360 0x8279a1b0 ??$XML_SerializationDelegate@UTDBAggressionLevel@TAIDB_ConstantsRecord@@@@YAXAAUTDBAggressionLevel@TAIDB_ConstantsRecord@@AAUTXMLPropertyFormatter@@@Z
+// FUNCTION: SHH360 0x8279a1c0 ??0TDBInterestPointType@TAIDB_ConstantsRecord@@QAA@ABU01@@Z
+// FUNCTION: SHH360 0x8279a1f0 ??0TDBAggressionLevel@TAIDB_ConstantsRecord@@QAA@ABU01@@Z
+// FUNCTION: SHH360 0x8279a220 ?Back@?$TArray@UTDBInterestPointType@TAIDB_ConstantsRecord@@@@QAAAAUTDBInterestPointType@TAIDB_ConstantsRecord@@XZ
+// FUNCTION: SHH360 0x8279a230 ?Back@?$TArray@UTDBAggressionLevel@TAIDB_ConstantsRecord@@@@QAAAAUTDBAggressionLevel@TAIDB_ConstantsRecord@@XZ
+// FUNCTION: SHH360 0x8279a240 ??4TDBInterestPointType@TAIDB_ConstantsRecord@@QAAAAU01@ABU01@@Z
+// FUNCTION: SHH360 0x8279a278 ??4TDBAggressionLevel@TAIDB_ConstantsRecord@@QAAAAU01@ABU01@@Z
+// FUNCTION: SHH360 0x8279a2b0 ?IsPtrType@?$type_utils@UTDBInterestPointType@TAIDB_ConstantsRecord@@@@SA_NXZ
+// FUNCTION: SHH360 0x8279a2b8 ?IsInGlobalHeap@?$type_utils@UTDBInterestPointType@TAIDB_ConstantsRecord@@@@SA_NABUTDBInterestPointType@TAIDB_ConstantsRecord@@@Z
+// FUNCTION: SHH360 0x8279a2c0 ?IsPtrType@?$type_utils@UTDBAggressionLevel@TAIDB_ConstantsRecord@@@@SA_NXZ
+// FUNCTION: SHH360 0x8279a2c8 ?IsInGlobalHeap@?$type_utils@UTDBAggressionLevel@TAIDB_ConstantsRecord@@@@SA_NABUTDBAggressionLevel@TAIDB_ConstantsRecord@@@Z
+// FUNCTION: SHH360 0x8279a2d0 ?Allocate@?$TArray@UTDBInterestPointType@TAIDB_ConstantsRecord@@@@CAPAUTDBInterestPointType@TAIDB_ConstantsRecord@@H@Z
+// FUNCTION: SHH360 0x8279a2f8 ?Allocate@?$TArray@UTDBAggressionLevel@TAIDB_ConstantsRecord@@@@CAPAUTDBAggressionLevel@TAIDB_ConstantsRecord@@H@Z
+// FUNCTION: SHH360 0x8279a320 ??$placement_new@UTDBInterestPointType@TAIDB_ConstantsRecord@@U12@@@YAPAUTDBInterestPointType@TAIDB_ConstantsRecord@@PAXABU01@@Z
+// FUNCTION: SHH360 0x8279a360 ??$placement_new@UTDBAggressionLevel@TAIDB_ConstantsRecord@@U12@@@YAPAUTDBAggressionLevel@TAIDB_ConstantsRecord@@PAXABU01@@Z
+// FUNCTION: SHH360 0x8279a3a0 ??A?$TArray@UTDBInterestPointType@TAIDB_ConstantsRecord@@@@QAAAAUTDBInterestPointType@TAIDB_ConstantsRecord@@H@Z
+// FUNCTION: SHH360 0x8279a3a8 ??A?$TArray@UTDBAggressionLevel@TAIDB_ConstantsRecord@@@@QAAAAUTDBAggressionLevel@TAIDB_ConstantsRecord@@H@Z
+// FUNCTION: SHH360 0x8279a580 ??$UninitializedCopyOpt@PAUTDBInterestPointType@TAIDB_ConstantsRecord@@PAU12@@detail@opt@@YAXPAUTDBInterestPointType@TAIDB_ConstantsRecord@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x8279a5d8 ??$MoveOpt@PAUTDBInterestPointType@TAIDB_ConstantsRecord@@PAU12@@detail@opt@@YAXPAUTDBInterestPointType@TAIDB_ConstantsRecord@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x8279a658 ??$UninitializedCopyOpt@PAUTDBAggressionLevel@TAIDB_ConstantsRecord@@PAU12@@detail@opt@@YAXPAUTDBAggressionLevel@TAIDB_ConstantsRecord@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x8279a6b0 ??$MoveOpt@PAUTDBAggressionLevel@TAIDB_ConstantsRecord@@PAU12@@detail@opt@@YAXPAUTDBAggressionLevel@TAIDB_ConstantsRecord@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x8279a730 ?Erase@?$TArray@UTDBInterestPointType@TAIDB_ConstantsRecord@@@@QAAXPAUTDBInterestPointType@TAIDB_ConstantsRecord@@0@Z
+// FUNCTION: SHH360 0x8279a7f8 ?Erase@?$TArray@UTDBAggressionLevel@TAIDB_ConstantsRecord@@@@QAAXPAUTDBAggressionLevel@TAIDB_ConstantsRecord@@0@Z
+// FUNCTION: SHH360 0x8279a8c0 ??$UninitializedCopy@PAUTDBInterestPointType@TAIDB_ConstantsRecord@@PAU12@@opt@@YAXPAUTDBInterestPointType@TAIDB_ConstantsRecord@@00@Z
+// FUNCTION: SHH360 0x8279a8f0 ??$Move@PAUTDBInterestPointType@TAIDB_ConstantsRecord@@PAU12@@opt@@YAXPAUTDBInterestPointType@TAIDB_ConstantsRecord@@00@Z
+// FUNCTION: SHH360 0x8279a920 ??$UninitializedCopy@PAUTDBAggressionLevel@TAIDB_ConstantsRecord@@PAU12@@opt@@YAXPAUTDBAggressionLevel@TAIDB_ConstantsRecord@@00@Z
+// FUNCTION: SHH360 0x8279a950 ??$Move@PAUTDBAggressionLevel@TAIDB_ConstantsRecord@@PAU12@@opt@@YAXPAUTDBAggressionLevel@TAIDB_ConstantsRecord@@00@Z
+// FUNCTION: SHH360 0x8279ad60 ?SetAllocLength@?$TArray@UTDBInterestPointType@TAIDB_ConstantsRecord@@@@QAAXH@Z
+// FUNCTION: SHH360 0x8279ae58 ?Expand@?$TArray@UTDBInterestPointType@TAIDB_ConstantsRecord@@@@AAAXH@Z
+// FUNCTION: SHH360 0x8279af00 ?SetAllocLength@?$TArray@UTDBAggressionLevel@TAIDB_ConstantsRecord@@@@QAAXH@Z
+// FUNCTION: SHH360 0x8279aff8 ?Expand@?$TArray@UTDBAggressionLevel@TAIDB_ConstantsRecord@@@@AAAXH@Z
+// FUNCTION: SHH360 0x8279b0a0 ?MoveToNewBuffer@?$TArray@UTDBInterestPointType@TAIDB_ConstantsRecord@@@@AAAXXZ
+// FUNCTION: SHH360 0x8279b130 ?MoveToNewBuffer@?$TArray@UTDBAggressionLevel@TAIDB_ConstantsRecord@@@@AAAXXZ
+// FUNCTION: SHH360 0x8279b290 ?Reserve@?$TArray@UTDBInterestPointType@TAIDB_ConstantsRecord@@@@QAAXH@Z
+// FUNCTION: SHH360 0x8279b378 ?Reserve@?$TArray@UTDBAggressionLevel@TAIDB_ConstantsRecord@@@@QAAXH@Z
+// FUNCTION: SHH360 0x8279b390 ?Add@?$TArray@UTDBInterestPointType@TAIDB_ConstantsRecord@@@@QAAHABUTDBInterestPointType@TAIDB_ConstantsRecord@@@Z
+// FUNCTION: SHH360 0x8279b4b8 ?Add@?$TArray@UTDBAggressionLevel@TAIDB_ConstantsRecord@@@@QAAHABUTDBAggressionLevel@TAIDB_ConstantsRecord@@@Z
+// FUNCTION: SHH360 0x8279b7d8 ??$XML_ChildValue@I@TXMLPropertyBinaryStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAI@Z
+// FUNCTION: SHH360 0x8279b7f0 ??$XML_ChildValue@I@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAI@Z
+// FUNCTION: SHH360 0x8279b808 ??0TAIXMLAttributeSetStanceData@@QAA@XZ
+// FUNCTION: SHH360 0x8279b840 ??$XML_SerializationDelegate@UTEventConfidenceEffectList@@@@YAXAAUTEventConfidenceEffectList@@AAUTXMLPropertyFormatter@@@Z
+// FUNCTION: SHH360 0x8279b850 ??$XML_SerializationDelegate@UTMovementControllerEntryList@@@@YAXAAUTMovementControllerEntryList@@AAUTXMLPropertyFormatter@@@Z
+// FUNCTION: SHH360 0x8279b860 ??0TAIXMLAttributeSetStanceData@@QAA@ABU0@@Z
+// FUNCTION: SHH360 0x8279b8a8 ?Back@?$TArray@UTAIXMLAttributeSetStanceData@@@@QAAAAUTAIXMLAttributeSetStanceData@@XZ
+// FUNCTION: SHH360 0x8279b8b8 ??4TAIXMLAttributeSetStanceData@@QAAAAU0@ABU0@@Z
+// FUNCTION: SHH360 0x8279b900 ?IsPtrType@?$type_utils@UTAIXMLAttributeSetStanceData@@@@SA_NXZ
+// FUNCTION: SHH360 0x8279b908 ?IsInGlobalHeap@?$type_utils@UTAIXMLAttributeSetStanceData@@@@SA_NABUTAIXMLAttributeSetStanceData@@@Z
+// FUNCTION: SHH360 0x8279b938 ??$placement_new@UTAIXMLAttributeSetStanceData@@U1@@@YAPAUTAIXMLAttributeSetStanceData@@PAXABU0@@Z
+// FUNCTION: SHH360 0x8279b990 ??A?$TArray@UTAIXMLAttributeSetStanceData@@@@QAAAAUTAIXMLAttributeSetStanceData@@H@Z
+// FUNCTION: SHH360 0x8279b998 ??A?$TArray@W4EAIStance@@@@QAAAAW4EAIStance@@H@Z
+// FUNCTION: SHH360 0x8279b9a0 ??$XML_Element@UTEventConfidenceEffectList@@@TXMLPropertyTextStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTEventConfidenceEffectList@@11@Z
+// FUNCTION: SHH360 0x8279ba00 ??$XML_Element@UTEventConfidenceEffectList@@@TXMLPropertyBinaryStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTEventConfidenceEffectList@@11@Z
+// FUNCTION: SHH360 0x8279ba18 ??$XML_Element@UTEventConfidenceEffectList@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTEventConfidenceEffectList@@11@Z
+// FUNCTION: SHH360 0x8279ba30 ??$XML_Element@UTMovementControllerEntryList@@@TXMLPropertyTextStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTMovementControllerEntryList@@11@Z
+// FUNCTION: SHH360 0x8279ba90 ??$XML_Element@UTMovementControllerEntryList@@@TXMLPropertyBinaryStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTMovementControllerEntryList@@11@Z
+// FUNCTION: SHH360 0x8279baa8 ??$XML_Element@UTMovementControllerEntryList@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTMovementControllerEntryList@@11@Z
+// FUNCTION: SHH360 0x8279bb80 ??$UninitializedCopyOpt@PAUTAIXMLAttributeSetStanceData@@PAU1@@detail@opt@@YAXPAUTAIXMLAttributeSetStanceData@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x8279bc48 ??$DeserializeValue@I@TXMLPropNodeLink@@QBA_NAAI@Z
+// FUNCTION: SHH360 0x8279bda0 ??$Move@PAUTAIXMLAttributeSetStanceData@@PAU1@@opt@@YAXPAUTAIXMLAttributeSetStanceData@@00@Z
+// FUNCTION: SHH360 0x8279bdd0 ??$XML_ChildValue@I@TXMLPropertyTextStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAI@Z
+// FUNCTION: SHH360 0x8279c320 ?Reserve@?$TArray@UTAIXMLAttributeSetStanceData@@@@QAAXH@Z
+// FUNCTION: SHH360 0x8279d190 ?AddAndGet@?$TArray@UTAIXMLAttributeSetStanceData@@@@QAAAAUTAIXMLAttributeSetStanceData@@ABU2@@Z
+// FUNCTION: SHH360 0x8279d1d0 ?AddAndGet@?$TArray@UTDBInterestPointType@TAIDB_ConstantsRecord@@@@QAAAAUTDBInterestPointType@TAIDB_ConstantsRecord@@ABU23@@Z
+// FUNCTION: SHH360 0x8279d210 ?AddAndGet@?$TArray@UTDBAggressionLevel@TAIDB_ConstantsRecord@@@@QAAAAUTDBAggressionLevel@TAIDB_ConstantsRecord@@ABU23@@Z
+// FUNCTION: SHH360 0x8279dfb8 ??$DestroyOpt@PAUTAIDB_AttributeSetRecord@@@detail@opt@@YAXPAUTAIDB_AttributeSetRecord@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x8279e150 ??$placement_new@U?$TArray@PAUTAIStateBase@@@@U1@@@YAPAU?$TArray@PAUTAIStateBase@@@@PAXABU0@@Z
+// FUNCTION: SHH360 0x8279e168 ?XML_Serialize@TAIXMLAttributeSetStanceData@@QAAXAAUTXMLPropertyFormatter@@@Z
+// FUNCTION: SHH360 0x8279e460 ??$XML_SerializationDelegate@UTAIXMLAttributeSetStanceData@@@@YAXAAUTAIXMLAttributeSetStanceData@@AAUTXMLPropertyFormatter@@@Z
+// FUNCTION: SHH360 0x8279e4c0 ??$UninitializedCopyOpt@PAU?$TArray@PAUTAIStateBase@@@@PAU1@@detail@opt@@YAXPAU?$TArray@PAUTAIStateBase@@@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x8279e578 ??$MoveOpt@PAU?$TArray@PAUTAIStateBase@@@@PAU1@@detail@opt@@YAXPAU?$TArray@PAUTAIStateBase@@@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x8279ee08 ??0?$TAIXMLAttributeSetListBase@UTAIDB_AttributeSetRecord@@@@QAA@XZ
+// FUNCTION: SHH360 0x8279ef08 ??$XML_SerializationDelegate@UTAIDB_AttributeSetRecord@@@@YAXAAUTAIDB_AttributeSetRecord@@AAUTXMLPropertyFormatter@@@Z
+// FUNCTION: SHH360 0x8279ef18 ?Back@?$TArray@UTAIDB_AttributeSetRecord@@@@QAAAAUTAIDB_AttributeSetRecord@@XZ
+// FUNCTION: SHH360 0x8279ef28 ??0?$IInstancePtr@UIAIHintRegion@@@@QAA@ABU0@@Z
+// FUNCTION: SHH360 0x8279ef38 ?IsPtrType@?$type_utils@UTAIDB_AttributeSetRecord@@@@SA_NXZ
+// FUNCTION: SHH360 0x8279ef40 ?IsInGlobalHeap@?$type_utils@UTAIDB_AttributeSetRecord@@@@SA_NABUTAIDB_AttributeSetRecord@@@Z
+// FUNCTION: SHH360 0x8279ef70 ?Begin@?$TArray@UTAIXMLAttributeSetStanceData@@@@QBAPBUTAIXMLAttributeSetStanceData@@XZ
+// FUNCTION: SHH360 0x8279ef78 ?End@?$TArray@UTAIXMLAttributeSetStanceData@@@@QBAPBUTAIXMLAttributeSetStanceData@@XZ
+// FUNCTION: SHH360 0x8279ef98 ??A?$TArray@UTAIDB_AttributeSetRecord@@@@QAAAAUTAIDB_AttributeSetRecord@@H@Z
+// FUNCTION: SHH360 0x8279f608 ??0TAIXMLAttributeSetStanceList@@QAA@ABU0@@Z
+// FUNCTION: SHH360 0x8279f678 ??0TEventConfidenceEffectList@@QAA@ABU0@@Z
+// FUNCTION: SHH360 0x8279f6e8 ??4TAIXMLAttributeSetStanceList@@QAAAAU0@ABU0@@Z
+// FUNCTION: SHH360 0x8279f718 ??1?$TAIXMLAttributeSetListBase@UTAIDB_AttributeSetRecord@@@@UAA@XZ
+// FUNCTION: SHH360 0x8279f9e0 ?XML_Serialize@TAIXMLAttributeSetStanceList@@QAAXAAUTXMLPropertyFormatter@@@Z
+// FUNCTION: SHH360 0x8279fc80 ??0TAIXMLAttributeSetListCore@TAIDatabaseMgr@@QAA@XZ
+// FUNCTION: SHH360 0x8279fcc0 ??1TAIXMLAttributeSetListCore@TAIDatabaseMgr@@UAA@XZ
+// FUNCTION: SHH360 0x8279fe08 ??$XML_SerializationDelegate@UTAIXMLAttributeSetStanceList@@@@YAXAAUTAIXMLAttributeSetStanceList@@AAUTXMLPropertyFormatter@@@Z
+// FUNCTION: SHH360 0x827a0170 ??$XML_Element@UTAIXMLAttributeSetStanceList@@@TXMLPropertyTextStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTAIXMLAttributeSetStanceList@@11@Z
+// FUNCTION: SHH360 0x827a01d8 ??$XML_Element@UTAIXMLAttributeSetStanceList@@@TXMLPropertyBinaryStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTAIXMLAttributeSetStanceList@@11@Z
+// FUNCTION: SHH360 0x827a03b8 ??$XML_Element@UTAIXMLAttributeSetStanceList@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTAIXMLAttributeSetStanceList@@11@Z
+// FUNCTION: SHH360 0x827a0e68 ??0TMovementControllerEntryList@@QAA@ABU0@@Z
+// FUNCTION: SHH360 0x827a14e8 ??$placement_new@UTAIDB_AttributeSetRecord@@U1@@@YAPAUTAIDB_AttributeSetRecord@@PAXABU0@@Z
+// FUNCTION: SHH360 0x827a1658 ??$UninitializedCopyOpt@PAUTAIDB_AttributeSetRecord@@PAU1@@detail@opt@@YAXPAUTAIDB_AttributeSetRecord@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x827a17e8 ??$Move@PAUTAIDB_AttributeSetRecord@@PAU1@@opt@@YAXPAUTAIDB_AttributeSetRecord@@00@Z
+// FUNCTION: SHH360 0x827a1b10 ?Reserve@?$TArray@UTAIDB_AttributeSetRecord@@@@QAAXH@Z
+// FUNCTION: SHH360 0x827a1d18 ?AddAndGet@?$TArray@UTAIDB_AttributeSetRecord@@@@QAAAAUTAIDB_AttributeSetRecord@@ABU2@@Z

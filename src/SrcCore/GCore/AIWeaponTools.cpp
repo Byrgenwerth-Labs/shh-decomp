@@ -417,3 +417,7 @@ int TAIWeaponTools::CompareWeapons(TAI* pAI, unsigned int hWeapon1, unsigned int
 		return 1;
 	return 0;
 }
+
+// Inline and compiler-generated functions emitted in this object.
+// FUNCTION: SHH360 0x825e1460 ?Get_CanAttackRanged@TAIBrain@@QBA_NXZ
+// FUNCTION: SHH360 0x825e1468 ?Get_CanAttackRanged@TAIAttributes@@QAA_NXZ

@@ -222,14 +222,14 @@ TDebugRender::TDebugRender(const TString& name) // FUNCTION: SHH 0x1023e230 // S
 
 
 
-TDebugRender::~TDebugRender() // FUNCTION: SHH 0x1023e3f0 // STUB: SHH360 0x82337658
+TDebugRender::~TDebugRender() // FUNCTION: SHH 0x1023e3f0 // FUNCTION: SHH360 0x82337658
 {
 }
 
 
 
 
-void TDebugRender::Render(IEntity* pEntity) // FUNCTION: SHH 0x1023e410 // STUB: SHH360 0x82337660
+void TDebugRender::Render(IEntity* pEntity) // FUNCTION: SHH 0x1023e410 // FUNCTION: SHH360 0x82337660
 {
 }
 
@@ -418,7 +418,7 @@ TManager_Object::TManager_Object(TGameStatus* pStatus) // FUNCTION: SHH 0x1023e4
 
 
 
-TManager_Object::~TManager_Object() // FUNCTION: SHH 0x1023ee80 // STUB: SHH360 0x8233c020
+TManager_Object::~TManager_Object() // FUNCTION: SHH 0x1023ee80 // FUNCTION: SHH360 0x8233c020
 {
 	ASSERT(m_dInitting.Length()== 0);
 	if (m_pListBySector)
@@ -478,7 +478,7 @@ TManager_Object::~TManager_Object() // FUNCTION: SHH 0x1023ee80 // STUB: SHH360 
 
 
 
-int __cdecl L_SortGroup(TClassType* const* p1, TClassType* const* p2) // FUNCTION: SHH 0x1023f3f0 // STUB: SHH360 0x823376c0
+int __cdecl L_SortGroup(TClassType* const* p1, TClassType* const* p2) // FUNCTION: SHH 0x1023f3f0 // FUNCTION: SHH360 0x823376c0
 {
 	int size1 = (*p1)->sizeTotal;
 	int size2 = (*p2)->sizeTotal;
@@ -488,7 +488,7 @@ int __cdecl L_SortGroup(TClassType* const* p1, TClassType* const* p2) // FUNCTIO
 		return 1;
 	return 0;
 }
-void TManager_Object::LogMemory() // FUNCTION: SHH 0x1023f430 // STUB: SHH360 0x8233f710
+void TManager_Object::LogMemory() // FUNCTION: SHH 0x1023f430 // FUNCTION: SHH360 0x8233f710
 {
 	THashString<TClassType*, 71> dHash;
 	for (int i = 0; i < dObject.dObject.Length(); i++)
@@ -679,7 +679,7 @@ void TManager_Object::LogMemory() // FUNCTION: SHH 0x1023f430 // STUB: SHH360 0x
 
 
 
-void TManager_Object::ReportInitFail(IObject* pObject) // FUNCTION: SHH 0x102407c0 // STUB: SHH360 0x823376f0
+void TManager_Object::ReportInitFail(IObject* pObject) // FUNCTION: SHH 0x102407c0 // FUNCTION: SHH360 0x823376f0
 {
 
 
@@ -699,7 +699,7 @@ void TManager_Object::ReportInitFail(IObject* pObject) // FUNCTION: SHH 0x102407
 }
 
 
-void TManager_Object::SetSectorCount(int count) // FUNCTION: SHH 0x102409a0 // STUB: SHH360 0x82338b40
+void TManager_Object::SetSectorCount(int count) // FUNCTION: SHH 0x102409a0 // FUNCTION: SHH360 0x82338b40
 {
 	m_nSector = count;
 
@@ -718,20 +718,20 @@ void TManager_Object::SetSectorCount(int count) // FUNCTION: SHH 0x102409a0 // S
 	MemSet(m_dSleepInfoPerSector, 0, count * sizeof(TSleepInfoPerSector));
 }
 
-void TManager_Object::Push_Initializing(IObject* pObject) // FUNCTION: SHH 0x10240bf0 // STUB: SHH360 0x8233d080
+void TManager_Object::Push_Initializing(IObject* pObject) // FUNCTION: SHH 0x10240bf0 // FUNCTION: SHH360 0x8233d080
 {
 	ASSERT(m_dInitStack.Length() < 8);
 	m_dInitStack.Add(pObject);
 }
-void TManager_Object::Pop_Initializing() // FUNCTION: SHH 0x10240c50 // STUB: SHH360 0x8233c7b0
+void TManager_Object::Pop_Initializing() // FUNCTION: SHH 0x10240c50 // FUNCTION: SHH360 0x8233c7b0
 {
 	ASSERT(m_dInitStack.Length());
 	m_dInitStack.Pop();
 }
-void TManager_Object::Startup(TStartupParameters& params) // FUNCTION: SHH 0x10240cb0 // STUB: SHH360 0x82337878
+void TManager_Object::Startup(TStartupParameters& params) // FUNCTION: SHH 0x10240cb0 // FUNCTION: SHH360 0x82337878
 {
 }
-void TManager_Object::Reset() // FUNCTION: SHH 0x10240cc0 // STUB: SHH360 0x82337880
+void TManager_Object::Reset() // FUNCTION: SHH 0x10240cc0 // FUNCTION: SHH360 0x82337880
 {
 	m_nextUniqueId = 0x40000000;
 	m_nextSingularId = 0x70000000;
@@ -752,7 +752,7 @@ void TManager_Object::Reset() // FUNCTION: SHH 0x10240cc0 // STUB: SHH360 0x8233
 
 }
 
-void TManager_Object::QueueAddObject(IObject* pObject, bool ShouldInitialize) // FUNCTION: SHH 0x10240dd0 // STUB: SHH360 0x823409d0
+void TManager_Object::QueueAddObject(IObject* pObject, bool ShouldInitialize) // FUNCTION: SHH 0x10240dd0 // FUNCTION: SHH360 0x823409d0
 {
 	AddToDirtySectorList(pObject);
 	ASSERT(pObject->id != -1);
@@ -933,7 +933,7 @@ void TManager_Object::SortPrioritizedObjects() // FUNCTION: SHH 0x102411d0 // ST
 	TTimerManager::PopTimer(__FILE__, __LINE__);
 }
 
-bool TManager_Object::ReAdd_Persistent(IObject* pObject) // FUNCTION: SHH 0x10241dd0 // STUB: SHH360 0x82342750
+bool TManager_Object::ReAdd_Persistent(IObject* pObject) // FUNCTION: SHH 0x10241dd0 // FUNCTION: SHH360 0x82342750
 {
 
 
@@ -951,7 +951,7 @@ bool TManager_Object::ReAdd_Persistent(IObject* pObject) // FUNCTION: SHH 0x1024
 
 
 
-bool TManager_Object::Add_Persistent(IObject* pObject, bool deleteOnFail, bool ShouldInitialize) // FUNCTION: SHH 0x10241e60 // STUB: SHH360 0x82340c50
+bool TManager_Object::Add_Persistent(IObject* pObject, bool deleteOnFail, bool ShouldInitialize) // FUNCTION: SHH 0x10241e60 // FUNCTION: SHH360 0x82340c50
 {
 	if (pObject->id == -1)
 		pObject->id = m_nextPersistentId++;
@@ -988,7 +988,7 @@ bool TManager_Object::Add_Persistent(IObject* pObject, bool deleteOnFail, bool S
 
 
 
-bool TManager_Object::Add_Static(IObject* pObject) // FUNCTION: SHH 0x10242020 // STUB: SHH360 0x82340e38
+bool TManager_Object::Add_Static(IObject* pObject) // FUNCTION: SHH 0x10242020 // FUNCTION: SHH360 0x82340e38
 {
 	ASSERT(pObject->id != -1);
 
@@ -1000,7 +1000,7 @@ bool TManager_Object::Add_Static(IObject* pObject) // FUNCTION: SHH 0x10242020 /
 	return true;
 }
 
-bool TManager_Object::Add_Dynamic(IObject* pObject, bool deleteOnFail, bool allowInitInLevel) // FUNCTION: SHH 0x10242090 // STUB: SHH360 0x82340ec0
+bool TManager_Object::Add_Dynamic(IObject* pObject, bool deleteOnFail, bool allowInitInLevel) // FUNCTION: SHH 0x10242090 // FUNCTION: SHH360 0x82340ec0
 {
 	if (!Mem_IsInLevelHeap())
 		return Add_Persistent(pObject, deleteOnFail, true);
@@ -1069,7 +1069,7 @@ bool TManager_Object::Add_Dynamic(IObject* pObject, bool deleteOnFail, bool allo
 
 
 
-bool TManager_Object::Add_Owned(IObject* pMe, IObject* pOwner) // FUNCTION: SHH 0x10242390 // STUB: SHH360 0x823411b8
+bool TManager_Object::Add_Owned(IObject* pMe, IObject* pOwner) // FUNCTION: SHH 0x10242390 // FUNCTION: SHH360 0x823411b8
 {
 	bool bDynamic = false;
 	if (pMe->id == -1)
@@ -1168,7 +1168,7 @@ bool TManager_Object::Add_Owned(IObject* pMe, IObject* pOwner) // FUNCTION: SHH 
 
 
 
-void TManager_Object::AddToDirtySectorList(IObject* pObject) // FUNCTION: SHH 0x102427e0 // STUB: SHH360 0x8233d0e0
+void TManager_Object::AddToDirtySectorList(IObject* pObject) // FUNCTION: SHH 0x102427e0 // FUNCTION: SHH360 0x8233d0e0
 {
 	if (!m_dDirtySector.Contains(pObject))
 	{
@@ -1186,7 +1186,7 @@ void TManager_Object::AddToDirtySectorList(IObject* pObject) // FUNCTION: SHH 0x
 		}
 	}
 }
-void TManager_Object::Sleep_SectorSleep(TSectorList& sectorList) // FUNCTION: SHH 0x102428b0 // STUB: SHH360 0x82337940
+void TManager_Object::Sleep_SectorSleep(TSectorList& sectorList) // FUNCTION: SHH 0x102428b0 // FUNCTION: SHH360 0x82337940
 {
 }
 
@@ -1211,7 +1211,7 @@ void TManager_Object::Sleep_SectorSleep(TSectorList& sectorList) // FUNCTION: SH
 
 
 
-void TManager_Object::Sleep_SectorWake(TSectorList& list) // FUNCTION: SHH 0x102428c0 // STUB: SHH360 0x8233d1b8
+void TManager_Object::Sleep_SectorWake(TSectorList& list) // FUNCTION: SHH 0x102428c0 // FUNCTION: SHH360 0x8233d1b8
 {
 	for (IObject* pObject = list.asleep.pTail; pObject; pObject = pObject->m_lInSector.pPrev)
 	{
@@ -1223,7 +1223,7 @@ void TManager_Object::Sleep_SectorWake(TSectorList& list) // FUNCTION: SHH 0x102
 		}
 	}
 }
-void TManager_Object::SetSectorOfCamera(int index) // FUNCTION: SHH 0x10242930 // STUB: SHH360 0x8233d220
+void TManager_Object::SetSectorOfCamera(int index) // FUNCTION: SHH 0x10242930 // FUNCTION: SHH360 0x8233d220
 {
 	if (index != m_lastCameraSector)
 	{
@@ -1357,7 +1357,7 @@ void TManager_Object::Sleep_QueryStats(TSleepStats& stats, bool bGetAwake) // FU
 		}
 	}
 }
-TCallbackTimer* TManager_Object::CreateObjectTimer(IObject* pObject, int handle, int milisecondDelay, bool continuallyRepeat) // FUNCTION: SHH 0x10242ed0 // STUB: SHH360 0x82338d28
+TCallbackTimer* TManager_Object::CreateObjectTimer(IObject* pObject, int handle, int milisecondDelay, bool continuallyRepeat) // FUNCTION: SHH 0x10242ed0 // FUNCTION: SHH360 0x82338d28
 {
 	for (TCallbackTimer* pTimer = gGame->m_pManagerObject->m_pAllCallbackTimer; pTimer; )
 	{
@@ -1385,12 +1385,12 @@ TCallbackTimer* TManager_Object::CreateObjectTimer(IObject* pObject, int handle,
 	pNewTimer->spacing = pNewTimer->remainingDelay = milisecondDelay * 0.001f;
 	return pNewTimer;
 }
-void TManager_Object::CreateDeathTimer(IObject* pObject, int milisecondDelay, const TGDamage& damage) // FUNCTION: SHH 0x10243060 // STUB: SHH360 0x82338e88
+void TManager_Object::CreateDeathTimer(IObject* pObject, int milisecondDelay, const TGDamage& damage) // FUNCTION: SHH 0x10243060 // FUNCTION: SHH360 0x82338e88
 {
 	TCallbackTimer* pTimer = CreateObjectTimer(pObject, -1, milisecondDelay, false);
 	pTimer->damage = damage;
 }
-bool TManager_Object::DestroyObjectTimer(IObject* pObject, int handle) // FUNCTION: SHH 0x102430a0 // STUB: SHH360 0x823379b8
+bool TManager_Object::DestroyObjectTimer(IObject* pObject, int handle) // FUNCTION: SHH 0x102430a0 // FUNCTION: SHH360 0x823379b8
 {
 	TCallbackTimer* pPrev = 0;
 	TCallbackTimer* pTimer = gGame->m_pManagerObject->m_pAllCallbackTimer;
@@ -1417,7 +1417,7 @@ bool TManager_Object::DestroyObjectTimer(IObject* pObject, int handle) // FUNCTI
 
 
 
-void TManager_Object::SerializeObjectReference(TArchive& archive, IObject*& pObject) // FUNCTION: SHH 0x10243140 // Awaiting comparison of the archive and ID lookup calls. // STUB: SHH360 0x82341990
+void TManager_Object::SerializeObjectReference(TArchive& archive, IObject*& pObject) // FUNCTION: SHH 0x10243140 // Awaiting comparison of the archive and ID lookup calls. // FUNCTION: SHH360 0x82341990
 {
 	if (archive.IsReading())
 	{
@@ -1431,7 +1431,7 @@ void TManager_Object::SerializeObjectReference(TArchive& archive, IObject*& pObj
 		archive << id;
 	}
 }
-void TManager_Object::SerializeObjectReferenceArray(TArchive& archive, TArray<IObject *>& dArray) // FUNCTION: SHH 0x102431c0 // STUB: SHH360 0x82341a38
+void TManager_Object::SerializeObjectReferenceArray(TArchive& archive, TArray<IObject *>& dArray) // FUNCTION: SHH 0x102431c0 // FUNCTION: SHH360 0x82341a38
 {
 	if (archive.IsReading())
 	{
@@ -1455,7 +1455,7 @@ void TManager_Object::SerializeObjectReferenceArray(TArchive& archive, TArray<IO
 	}
 }
 
-bool TManager_Object::DestroyObjectTimers(IObject* pObject) // FUNCTION: SHH 0x102433c0 // STUB: SHH360 0x82337a70
+bool TManager_Object::DestroyObjectTimers(IObject* pObject) // FUNCTION: SHH 0x102433c0 // FUNCTION: SHH360 0x82337a70
 {
 	TCallbackTimer* pPrev = 0;
 	TCallbackTimer* pTimer = gGame->m_pManagerObject->m_pAllCallbackTimer;
@@ -1478,7 +1478,7 @@ bool TManager_Object::DestroyObjectTimers(IObject* pObject) // FUNCTION: SHH 0x1
 
 	return false;
 }
-bool TManager_Object::FinalizeDelete(IObject* pObject) // FUNCTION: SHH 0x10243450 // STUB: SHH360 0x8233d4c0
+bool TManager_Object::FinalizeDelete(IObject* pObject) // FUNCTION: SHH 0x10243450 // FUNCTION: SHH360 0x8233d4c0
 {
 	int dirtyIdx = m_dDirtySector.Idx(pObject);
 	if (dirtyIdx >= 0)
@@ -1553,7 +1553,7 @@ bool TManager_Object::FinalizeDelete(IObject* pObject) // FUNCTION: SHH 0x102434
 
 
 
-bool TManager_Object::Delete(IObject* pObject) { // FUNCTION: SHH 0x102436f0 // STUB: SHH360 0x8233d768
+bool TManager_Object::Delete(IObject* pObject) { // FUNCTION: SHH 0x102436f0 // FUNCTION: SHH360 0x8233d768
 	ASSERT(pObject != TGO::GetPlayer());
 	pObject->SetWaitingForDeletion();
 	pObject->SetRenderEnabled(false);
@@ -1616,7 +1616,7 @@ bool TManager_Object::Delete(IObject* pObject) { // FUNCTION: SHH 0x102436f0 // 
 
 
 
-void TManager_Object::ResetSingleton(IObject* pObject) // FUNCTION: SHH 0x10243940 // STUB: SHH360 0x8233d980
+void TManager_Object::ResetSingleton(IObject* pObject) // FUNCTION: SHH 0x10243940 // FUNCTION: SHH360 0x8233d980
 {
 	if (pObject->managerFlags & MANAGERFLAG_SINGLETON)
 		pObject->CleanupSingleton();
@@ -1629,7 +1629,7 @@ void TManager_Object::ResetSingleton(IObject* pObject) // FUNCTION: SHH 0x102439
 	AddToDirtySectorList(pObject);
 	for (IObject* pScan = pObject->m_ownership.child; pScan; pScan = pScan->m_ownership.sibling) ResetSingleton(pScan);
 }
-void TManager_Object::DestroyAllOwned(IObject* pObject) // FUNCTION: SHH 0x10243a10 // STUB: SHH360 0x8233da38
+void TManager_Object::DestroyAllOwned(IObject* pObject) // FUNCTION: SHH 0x10243a10 // FUNCTION: SHH360 0x8233da38
 {
 	TArray<IObject *> dDelete;
 	for (IObject* pScan = pObject->m_ownership.child; pScan; pScan = pScan->m_ownership.sibling)
@@ -1641,7 +1641,7 @@ void TManager_Object::DestroyAllOwned(IObject* pObject) // FUNCTION: SHH 0x10243
 	pObject->m_ownership.child = 0;
 }
 
-bool TManager_Object::Delete_All(const TArray<IObject *>& dDoNotDelete) // FUNCTION: SHH 0x10243ab0 // STUB: SHH360 0x8233db18
+bool TManager_Object::Delete_All(const TArray<IObject *>& dDoNotDelete) // FUNCTION: SHH 0x10243ab0 // FUNCTION: SHH360 0x8233db18
 {
 	int i;
 	for (i = 0; i < 32; i++)
@@ -1725,7 +1725,7 @@ bool TManager_Object::Delete_All(const TArray<IObject *>& dDoNotDelete) // FUNCT
 
 
 
-void TManager_Object::OnHeapReset() // FUNCTION: SHH 0x10243f20 // STUB: SHH360 0x82341d68
+void TManager_Object::OnHeapReset() // FUNCTION: SHH 0x10243f20 // FUNCTION: SHH360 0x82341d68
 {
 	int i;
 	for (i = m_dDirtySector.Length() - 1; i >= 0; i--)
@@ -1752,7 +1752,7 @@ void TManager_Object::OnHeapReset() // FUNCTION: SHH 0x10243f20 // STUB: SHH360 
 
 
 
-void TManager_Object::AddQueuedInstances() // FUNCTION: SHH 0x10244060 // Awaiting comparison of the array access and queue call. // STUB: SHH360 0x82341e90
+void TManager_Object::AddQueuedInstances() // FUNCTION: SHH 0x10244060 // Awaiting comparison of the array access and queue call. // FUNCTION: SHH360 0x82341e90
 {
 	for (int i = 0; i < m_dAddable.Length(); ++i)
 	{
@@ -1761,7 +1761,7 @@ void TManager_Object::AddQueuedInstances() // FUNCTION: SHH 0x10244060 // Awaiti
 	m_dAddable.Clear();
 }
 
-bool TManager_Object::SetTickOrder(IObject* pFirst, IObject* pSecond) // FUNCTION: SHH 0x102440d0 // STUB: SHH360 0x82337b18
+bool TManager_Object::SetTickOrder(IObject* pFirst, IObject* pSecond) // FUNCTION: SHH 0x102440d0 // FUNCTION: SHH360 0x82337b18
 {
 	if (pFirst->m_lPrioritized_Tick.inList && pSecond->m_lPrioritized_Tick.inList)
 	{
@@ -1775,7 +1775,7 @@ bool TManager_Object::SetTickOrder(IObject* pFirst, IObject* pSecond) // FUNCTIO
 	return false;
 }
 
-void TManager_Object::ClearDeletableInstances() // FUNCTION: SHH 0x10244180 // STUB: SHH360 0x8233e0d8
+void TManager_Object::ClearDeletableInstances() // FUNCTION: SHH 0x10244180 // FUNCTION: SHH360 0x8233e0d8
 {
 	m_okayToDelete = true;
 	int count = 0;
@@ -1835,7 +1835,7 @@ void TManager_Object::ClearDeletableInstances() // FUNCTION: SHH 0x10244180 // S
 
 
 
-void TManager_Object::AdditionalGameObjectTick(float elapsed) // FUNCTION: SHH 0x102446b0 // STUB: SHH360 0x82339c08
+void TManager_Object::AdditionalGameObjectTick(float elapsed) // FUNCTION: SHH 0x102446b0 // FUNCTION: SHH360 0x82339c08
 {
 	if (elapsed == 0.0)
 		return;
@@ -1867,14 +1867,14 @@ void TManager_Object::AdditionalGameObjectTick(float elapsed) // FUNCTION: SHH 0
 
 
 
-TArray<IObject *>& TManager_Object::QueryGroup(unsigned int managerFlag) // FUNCTION: SHH 0x102448a0 // STUB: SHH360 0x82337bc8
+TArray<IObject *>& TManager_Object::QueryGroup(unsigned int managerFlag) // FUNCTION: SHH 0x102448a0 // FUNCTION: SHH360 0x82337bc8
 {
 	ASSERT(managerFlag);
 	return dGroupByManagerFlag[L_GetLowestBitIndex(managerFlag, 0)].dObject;
 }
 
 
-void TManager_Object::FixupInstancePointers() // FUNCTION: SHH 0x10244900 // STUB: SHH360 0x8233e540
+void TManager_Object::FixupInstancePointers() // FUNCTION: SHH 0x10244900 // FUNCTION: SHH360 0x8233e540
 {
 	dUncheckedInstanceLinks.Reset();
 	for (int i = 0; i < dObject.dObject.Length(); i++)
@@ -1979,8 +1979,9 @@ void TManager_Object::RenderWatches(unsigned int mode) // FUNCTION: SHH 0x10244f
 
 
 
-void TManager_Object::RenderEntities() // FUNCTION: SHH 0x102453d0 // STUB: SHH360 0x82337c58
+void TManager_Object::RenderEntities() // FUNCTION: SHH 0x102453d0 // FUNCTION: SHH360 0x82337c58
 {
+#ifndef _XBOX
 	for (int i = 0; i < dObject.dObject.Length(); i++)
 	{
 		IEntity* pEntity = rtti_cast<IEntity>(dObject.dObject[i]);
@@ -1990,14 +1991,13 @@ void TManager_Object::RenderEntities() // FUNCTION: SHH 0x102453d0 // STUB: SHH3
 			continue;
 		RenderSingleEntity(pEntity);
 	}
+#endif
 }
 
 
-
-
-
-void TManager_Object::RenderSingleEntity(IEntity* pEntity) // FUNCTION: SHH 0x10245460 // STUB: SHH360 0x82337c60
+void TManager_Object::RenderSingleEntity(IEntity* pEntity) // FUNCTION: SHH 0x10245460 // FUNCTION: SHH360 0x82337c60
 {
+#ifndef _XBOX
 	TResource<TRndTexture> texture;
 	TString textureName("");
 
@@ -2081,7 +2081,7 @@ void TManager_Object::RenderSingleEntity(IEntity* pEntity) // FUNCTION: SHH 0x10
 	}
 	if (!pVtx)
 		ASSERT(FALSE);
-
+#endif
 
 }
 
@@ -2196,7 +2196,7 @@ void TManager_Object::TickApply(float elapsed) { // FUNCTION: SHH 0x10245f40 // 
 
 
 
-void TManager_Object::Frame_Tick(float elapsed) // FUNCTION: SHH 0x10246230 // STUB: SHH360 0x82342e38
+void TManager_Object::Frame_Tick(float elapsed) // FUNCTION: SHH 0x10246230 // FUNCTION: SHH360 0x82342e38
 {
 	if (elapsed > 0)
 	{
@@ -2362,7 +2362,7 @@ void TManager_Object::CallAllTick(TObjectLinkedList* dListPrioritized, float ela
 
 
 		TTimerManager::PushGroup(__FILE__, __LINE__, TIMERCAT_HAVOK); physics::TPhysicsManager::Instance()->StepSimulation(elapsed); TTimerManager::PopGroup(TIMERCAT_HAVOK); } }
-void TManager_Object::ProcessObjectTimers(float elapsed) // FUNCTION: SHH 0x102469c0 // STUB: SHH360 0x8233eda8
+void TManager_Object::ProcessObjectTimers(float elapsed) // FUNCTION: SHH 0x102469c0 // FUNCTION: SHH360 0x8233eda8
 {
 	TCallbackTimer* pPrev = 0;
 	TCallbackTimer* pTimer = m_pAllCallbackTimer;
@@ -2412,7 +2412,7 @@ void TManager_Object::ProcessObjectTimers(float elapsed) // FUNCTION: SHH 0x1024
 		TGO::Object_Destroy(m_dFunctionTemp[i], 0, TGDamage(), false);
 }
 
-void TManager_Object::Physics_Init() // FUNCTION: SHH 0x10246bc0 // STUB: SHH360 0x82339e18
+void TManager_Object::Physics_Init() // FUNCTION: SHH 0x10246bc0 // FUNCTION: SHH360 0x82339e18
 {
 	TArray<IObject *>& dObjects = QueryGroup(MANAGERFLAG_UNK40);
 	for (int i = 0; i < dObjects.Length(); i++)
@@ -2423,7 +2423,7 @@ void TManager_Object::Physics_Init() // FUNCTION: SHH 0x10246bc0 // STUB: SHH360
 
 
 
-void TManager_Object::Physics_Term() // FUNCTION: SHH 0x10246c20 // STUB: SHH360 0x82339f30
+void TManager_Object::Physics_Term() // FUNCTION: SHH 0x10246c20 // FUNCTION: SHH360 0x82339f30
 {
 	TArray<IObject *>& dObjects = QueryGroup(MANAGERFLAG_UNK40);
 	for (int i = 0; i < dObjects.Length(); i++)
@@ -2465,11 +2465,11 @@ IObject* TManager_Object::ObjectById(int id, bool bIncludeDisabled) // FUNCTION:
 
 	return 0;
 }
-bool TManager_Object::IsObjectInDeleteList(IObject* pObject) // FUNCTION: SHH 0x10246e20 // STUB: SHH360 0x82338ee8
+bool TManager_Object::IsObjectInDeleteList(IObject* pObject) // FUNCTION: SHH 0x10246e20 // FUNCTION: SHH360 0x82338ee8
 {
 	return m_dDeletable.Contains(pObject);
 }
-bool TManager_Object::IsObjectPersistent(IObject* pObject) // FUNCTION: SHH 0x10246e40 // STUB: SHH360 0x82337c80
+bool TManager_Object::IsObjectPersistent(IObject* pObject) // FUNCTION: SHH 0x10246e40 // FUNCTION: SHH360 0x82337c80
 {
 	return pObject && pObject->id >= 0x70000000;
 }
@@ -2477,7 +2477,7 @@ bool TManager_Object::IsObjectPersistent(IObject* pObject) // FUNCTION: SHH 0x10
 
 
 
-void TManager_Object::Physics_GlobalReEnable(bool valid) // FUNCTION: SHH 0x10246e80 // STUB: SHH360 0x8233abf0
+void TManager_Object::Physics_GlobalReEnable(bool valid) // FUNCTION: SHH 0x10246e80 // FUNCTION: SHH360 0x8233abf0
 {
 	if (valid)
 		m_validPhysics = false;
@@ -2486,7 +2486,7 @@ void TManager_Object::Physics_GlobalReEnable(bool valid) // FUNCTION: SHH 0x1024
 
 
 
-void TManager_Object::Physics_GlobalEnable(bool valid) // FUNCTION: SHH 0x10246eb0 // STUB: SHH360 0x8233a028
+void TManager_Object::Physics_GlobalEnable(bool valid) // FUNCTION: SHH 0x10246eb0 // FUNCTION: SHH360 0x8233a028
 {
 	if (valid == m_validPhysics)
 		return;
@@ -2510,7 +2510,7 @@ void TManager_Object::Physics_GlobalEnable(bool valid) // FUNCTION: SHH 0x10246e
 #include "../GHavokPhysics/HavokCollisionSystem.h"
 #include "../GHavokPhysics/HavokRigidBodyApi.h"
 
-void TManager_Object::Physics_InitObject(IObject* pObject) // FUNCTION: SHH 0x10246f00 // STUB: SHH360 0x82337ca8
+void TManager_Object::Physics_InitObject(IObject* pObject) // FUNCTION: SHH 0x10246f00 // FUNCTION: SHH360 0x82337ca8
 {
 	if (!m_validPhysics)
 		return;
@@ -2529,7 +2529,7 @@ void TManager_Object::Physics_InitObject(IObject* pObject) // FUNCTION: SHH 0x10
 
 
 
-void TManager_Object::Physics_TermObject(IObject* pObject) // FUNCTION: SHH 0x10246f70 // STUB: SHH360 0x82338f28
+void TManager_Object::Physics_TermObject(IObject* pObject) // FUNCTION: SHH 0x10246f70 // FUNCTION: SHH360 0x82338f28
 {
 	delete pObject->GetPhysics();
 	pObject->m_physicsRep = 0;
@@ -2551,7 +2551,7 @@ void TManager_Object::Physics_TermObject(IObject* pObject) // FUNCTION: SHH 0x10
 
 
 
-void TManager_Object::UpdateInstanceManagerFlags(IObject* instance, bool bForceUpdate) // FUNCTION: SHH 0x10246fe0 // STUB: SHH360 0x82341f68
+void TManager_Object::UpdateInstanceManagerFlags(IObject* instance, bool bForceUpdate) // FUNCTION: SHH 0x10246fe0 // FUNCTION: SHH360 0x82341f68
 {
 	unsigned int newFlags = instance->managerFlags;
 	if (!dObject.Contains(instance))
@@ -2649,44 +2649,44 @@ TDebugRender* TManager_Object::GetCachedTexture(const TString& name) // FUNCTION
 
 
 
-// FUNCTION: SHH 0x1024a1d0 ?Free@?$THashAllocator@PAUTClassType@@@@QAEPAU?$THashNode@PAUTClassType@@@@PAU2@@Z // STUB: SHH360 0x82337f70
-// FUNCTION: SHH 0x10249bf0 ?Insert@?$THashString@PAUTClassType@@$0EH@@@QAEXPBDPAUTClassType@@@Z // STUB: SHH360 0x823390d8
-// FUNCTION: SHH 0x1024a250 ?Idx@?$TArray@PAUIObject@@@@QBEHABQAUIObject@@@Z // STUB: SHH360 0x82337fb8
-// FUNCTION: SHH 0x1024a2b0 ?Pop@?$TArray@PAUIObject@@@@QAEPAUIObject@@XZ // STUB: SHH360 0x8233ae10
-// FUNCTION: SHH 0x1024aaa0 ??1?$THash@PAUIObject@@@@QAE@XZ // STUB: SHH360 0x8233a120
-// FUNCTION: SHH 0x1024aaf0 ?SetDivisor@?$THash@PAUIObject@@@@QAEXI@Z // STUB: SHH360 0x82338030
-// FUNCTION: SHH 0x1024ae70 ?Remove@?$THash@PAUIObject@@@@QAE_NI@Z // STUB: SHH360 0x823395d8
-// FUNCTION: SHH 0x1024af30 ?Clear@?$THash@PAUIObject@@@@QAEXXZ // STUB: SHH360 0x82339698
-// FUNCTION: SHH 0x1024b450 ??$ClearAndDelete@U?$TArray@PAUIObject@@@@@@YAXAAU?$TArray@PAUIObject@@@@@Z // STUB: SHH360 0x8233a240
-// FUNCTION: SHH 0x1024b510 ??1?$TArray@PAUTClassType@@@@UAE@XZ // STUB: SHH360 0x8233a390
-// FUNCTION: SHH 0x1024b600 ?OnHeapSwitch@?$TArray@PAUTClassType@@@@UAEXXZ // STUB: SHH360 0x82338288
-// FUNCTION: SHH 0x1024b640 ?OnHeapReset@?$TArray@PAUTClassType@@@@UAEXXZ // STUB: SHH360 0x8233a408
-// FUNCTION: SHH 0x1024b700 ?Add@?$TArray@PAUTClassType@@@@QAEHABQAUTClassType@@@Z // STUB: SHH360 0x8233ca10
-// FUNCTION: SHH 0x1024b860 ?Sort@?$TArray@PAUTClassType@@@@QAEXP6AHPBQAUTClassType@@0@Z@Z // STUB: SHH360 0x82339770
-// FUNCTION: SHH 0x1024b9b0 ??1?$TArray@UTWatchText@@@@UAE@XZ // STUB: SHH360 0x8233cc40
-// FUNCTION: SHH 0x1024bab0 ?Clear@?$TArray@UTWatchText@@@@QAEXXZ // STUB: SHH360 0x8233cce0
-// FUNCTION: SHH 0x1024bb40 ?OnHeapSwitch@?$TArray@UTWatchText@@@@UAEXXZ // STUB: SHH360 0x82338310
-// FUNCTION: SHH 0x1024bb80 ?OnHeapReset@?$TArray@UTWatchText@@@@UAEXXZ // STUB: SHH360 0x8233cd68
+// FUNCTION: SHH 0x1024a1d0 ?Free@?$THashAllocator@PAUTClassType@@@@QAEPAU?$THashNode@PAUTClassType@@@@PAU2@@Z // FUNCTION: SHH360 0x82337f70
+// FUNCTION: SHH 0x10249bf0 ?Insert@?$THashString@PAUTClassType@@$0EH@@@QAEXPBDPAUTClassType@@@Z // FUNCTION: SHH360 0x823390d8
+// FUNCTION: SHH 0x1024a250 ?Idx@?$TArray@PAUIObject@@@@QBEHABQAUIObject@@@Z // FUNCTION: SHH360 0x82337fb8
+// FUNCTION: SHH 0x1024a2b0 ?Pop@?$TArray@PAUIObject@@@@QAEPAUIObject@@XZ // FUNCTION: SHH360 0x8233ae10
+// FUNCTION: SHH 0x1024aaa0 ??1?$THash@PAUIObject@@@@QAE@XZ // FUNCTION: SHH360 0x8233a120
+// FUNCTION: SHH 0x1024aaf0 ?SetDivisor@?$THash@PAUIObject@@@@QAEXI@Z // FUNCTION: SHH360 0x82338030
+// FUNCTION: SHH 0x1024ae70 ?Remove@?$THash@PAUIObject@@@@QAE_NI@Z // FUNCTION: SHH360 0x823395d8
+// FUNCTION: SHH 0x1024af30 ?Clear@?$THash@PAUIObject@@@@QAEXXZ // FUNCTION: SHH360 0x82339698
+// FUNCTION: SHH 0x1024b450 ??$ClearAndDelete@U?$TArray@PAUIObject@@@@@@YAXAAU?$TArray@PAUIObject@@@@@Z // FUNCTION: SHH360 0x8233a240
+// FUNCTION: SHH 0x1024b510 ??1?$TArray@PAUTClassType@@@@UAE@XZ // FUNCTION: SHH360 0x8233a390
+// FUNCTION: SHH 0x1024b600 ?OnHeapSwitch@?$TArray@PAUTClassType@@@@UAEXXZ // FUNCTION: SHH360 0x82338288
+// FUNCTION: SHH 0x1024b640 ?OnHeapReset@?$TArray@PAUTClassType@@@@UAEXXZ // FUNCTION: SHH360 0x8233a408
+// FUNCTION: SHH 0x1024b700 ?Add@?$TArray@PAUTClassType@@@@QAEHABQAUTClassType@@@Z // FUNCTION: SHH360 0x8233ca10
+// FUNCTION: SHH 0x1024b860 ?Sort@?$TArray@PAUTClassType@@@@QAEXP6AHPBQAUTClassType@@0@Z@Z // FUNCTION: SHH360 0x82339770
+// FUNCTION: SHH 0x1024b9b0 ??1?$TArray@UTWatchText@@@@UAE@XZ // FUNCTION: SHH360 0x8233cc40
+// FUNCTION: SHH 0x1024bab0 ?Clear@?$TArray@UTWatchText@@@@QAEXXZ // FUNCTION: SHH360 0x8233cce0
+// FUNCTION: SHH 0x1024bb40 ?OnHeapSwitch@?$TArray@UTWatchText@@@@UAEXXZ // FUNCTION: SHH360 0x82338310
+// FUNCTION: SHH 0x1024bb80 ?OnHeapReset@?$TArray@UTWatchText@@@@UAEXXZ // FUNCTION: SHH360 0x8233cd68
 // FUNCTION: SHH 0x1024bc50 ??$rtti_cast@UIEntity@@@@YAPAUIEntity@@PAUTRTTI@@@Z
 // FUNCTION: SHH 0x1024bcc0 ??$rtti_cast@UTInstRenderDataSprite@@@@YAPAUTInstRenderDataSprite@@PAUTRTTI@@@Z
-// FUNCTION: SHH 0x1024bd70 ??_G?$TArray@PAUTClassType@@@@UAEPAXI@Z // STUB: SHH360 0x8233a4c0
-// FUNCTION: SHH 0x1024bdb0 ??_G?$TArray@UTWatchText@@@@UAEPAXI@Z // STUB: SHH360 0x8233cdf8
-// FUNCTION: SHH 0x1024bdf0 ??0iterator@?$THash@PAUIObject@@@@QAE@PBU1@@Z // STUB: SHH360 0x8233a548
-// FUNCTION: SHH 0x1024be40 ??Eiterator@?$THash@PAUIObject@@@@QAE?AU01@H@Z // STUB: SHH360 0x82339790
-// FUNCTION: SHH 0x1024beb0 ??Eiterator@?$THash@PAUIObject@@@@QAEAAU01@XZ // STUB: SHH360 0x823383f8
-// FUNCTION: SHH 0x1024bf80 ?InsertAtIndex@?$TArray@PAUIObject@@@@QAEXHABQAUIObject@@@Z // STUB: SHH360 0x8233ce48
-// FUNCTION: SHH 0x1024c330 ?FreeNode@?$THash@PAUIObject@@@@IAEXPAUTHashNode@1@@Z // STUB: SHH360 0x823384d8
-// FUNCTION: SHH 0x1024c730 ?Clear@?$TArray@PAUTClassType@@@@QAEXXZ // STUB: SHH360 0x8233a640
-// FUNCTION: SHH 0x1024c7b0 ?At@?$TArray@PAUTClassType@@@@QAEAAPAUTClassType@@H@Z // STUB: SHH360 0x82338628
-// FUNCTION: SHH 0x1024c8a0 ?Sort@?$TArray@PAUTClassType@@@@QAEXHHP6AHPBQAUTClassType@@0@Z@Z // STUB: SHH360 0x823386b0
-// FUNCTION: SHH 0x1024c9b0 ?Expand@?$TArray@PAUTClassType@@@@AAEXH@Z // STUB: SHH360 0x8233b2c8
-// FUNCTION: SHH 0x1024ca50 ?MoveToNewBuffer@?$TArray@PAUTClassType@@@@AAEXXZ // STUB: SHH360 0x8233a688
-// FUNCTION: SHH 0x1024cb00 ?At@?$TArray@PAUTSectorStatus@@@@QAEAAPAUTSectorStatus@@H@Z // STUB: SHH360 0x82338760
-// FUNCTION: SHH 0x1024cbf0 ?At@?$TArray@UTWatchText@@@@QAEAAUTWatchText@@H@Z // STUB: SHH360 0x82338808
-// FUNCTION: SHH 0x1024cce0 ??$Destroy@PAUTWatchText@@@opt@@YAXPAUTWatchText@@0@Z // STUB: SHH360 0x8233b370
-// FUNCTION: SHH 0x1024d510 ?SetAllocLength@?$TArray@PAUTClassType@@@@QAEXH@Z // STUB: SHH360 0x8233a788
-// FUNCTION: SHH 0x1024d6c0 ?Allocate@?$TArray@PAUTClassType@@@@CAPAPAUTClassType@@H@Z // STUB: SHH360 0x82338900
-// FUNCTION: SHH 0x1024d800 ?Erase@?$TArray@PAUTClassType@@@@QAEXPAPAUTClassType@@0@Z // STUB: SHH360 0x82339a28
+// FUNCTION: SHH 0x1024bd70 ??_G?$TArray@PAUTClassType@@@@UAEPAXI@Z // FUNCTION: SHH360 0x8233a4c0
+// FUNCTION: SHH 0x1024bdb0 ??_G?$TArray@UTWatchText@@@@UAEPAXI@Z // FUNCTION: SHH360 0x8233cdf8
+// FUNCTION: SHH 0x1024bdf0 ??0iterator@?$THash@PAUIObject@@@@QAE@PBU1@@Z // FUNCTION: SHH360 0x8233a548
+// FUNCTION: SHH 0x1024be40 ??Eiterator@?$THash@PAUIObject@@@@QAE?AU01@H@Z // FUNCTION: SHH360 0x82339790
+// FUNCTION: SHH 0x1024beb0 ??Eiterator@?$THash@PAUIObject@@@@QAEAAU01@XZ // FUNCTION: SHH360 0x823383f8
+// FUNCTION: SHH 0x1024bf80 ?InsertAtIndex@?$TArray@PAUIObject@@@@QAEXHABQAUIObject@@@Z // FUNCTION: SHH360 0x8233ce48
+// FUNCTION: SHH 0x1024c330 ?FreeNode@?$THash@PAUIObject@@@@IAEXPAUTHashNode@1@@Z // FUNCTION: SHH360 0x823384d8
+// FUNCTION: SHH 0x1024c730 ?Clear@?$TArray@PAUTClassType@@@@QAEXXZ // FUNCTION: SHH360 0x8233a640
+// FUNCTION: SHH 0x1024c7b0 ?At@?$TArray@PAUTClassType@@@@QAEAAPAUTClassType@@H@Z // FUNCTION: SHH360 0x82338628
+// FUNCTION: SHH 0x1024c8a0 ?Sort@?$TArray@PAUTClassType@@@@QAEXHHP6AHPBQAUTClassType@@0@Z@Z // FUNCTION: SHH360 0x823386b0
+// FUNCTION: SHH 0x1024c9b0 ?Expand@?$TArray@PAUTClassType@@@@AAEXH@Z // FUNCTION: SHH360 0x8233b2c8
+// FUNCTION: SHH 0x1024ca50 ?MoveToNewBuffer@?$TArray@PAUTClassType@@@@AAEXXZ // FUNCTION: SHH360 0x8233a688
+// FUNCTION: SHH 0x1024cb00 ?At@?$TArray@PAUTSectorStatus@@@@QAEAAPAUTSectorStatus@@H@Z // FUNCTION: SHH360 0x82338760
+// FUNCTION: SHH 0x1024cbf0 ?At@?$TArray@UTWatchText@@@@QAEAAUTWatchText@@H@Z // FUNCTION: SHH360 0x82338808
+// FUNCTION: SHH 0x1024cce0 ??$Destroy@PAUTWatchText@@@opt@@YAXPAUTWatchText@@0@Z // FUNCTION: SHH360 0x8233b370
+// FUNCTION: SHH 0x1024d510 ?SetAllocLength@?$TArray@PAUTClassType@@@@QAEXH@Z // FUNCTION: SHH360 0x8233a788
+// FUNCTION: SHH 0x1024d6c0 ?Allocate@?$TArray@PAUTClassType@@@@CAPAPAUTClassType@@H@Z // FUNCTION: SHH360 0x82338900
+// FUNCTION: SHH 0x1024d800 ?Erase@?$TArray@PAUTClassType@@@@QAEXPAPAUTClassType@@0@Z // FUNCTION: SHH360 0x82339a28
 template THashNode<TClassType*>* THashAllocator<TClassType*>::Free(THashNode<TClassType*>*);
 template int TArray<IObject*>::Idx(IObject* const&)const ;
 template IObject* TArray<IObject*>::Pop();
@@ -2722,62 +2722,62 @@ template void opt::Destroy<TWatchText*>(TWatchText*, TWatchText*);
 template void TArray<TClassType*>::SetAllocLength(int);
 template TClassType** TArray<TClassType*>::Allocate(int);
 template void TArray<TClassType*>::Erase(TClassType**, TClassType**);
-// FUNCTION: SHH 0x1024a310 ?Clear@?$TArray@UTType@TSleepStats@@@@QAEXXZ // STUB: SHH360 0x8233ae58
+// FUNCTION: SHH 0x1024a310 ?Clear@?$TArray@UTType@TSleepStats@@@@QAEXXZ // FUNCTION: SHH360 0x8233ae58
 template void TArray<TSleepStats::TType>::Clear();
-// FUNCTION: SHH 0x1024a3a0 ?Add@?$TArray@UTType@TSleepStats@@@@QAEHABUTType@TSleepStats@@@Z // STUB: SHH360 0x8233f288
+// FUNCTION: SHH 0x1024a3a0 ?Add@?$TArray@UTType@TSleepStats@@@@QAEHABUTType@TSleepStats@@@Z // FUNCTION: SHH360 0x8233f288
 template int TArray<TSleepStats::TType>::Add(TSleepStats::TType const&);
-// FUNCTION: SHH 0x1024c080 ?Expand@?$TArray@UTType@TSleepStats@@@@AAEXH@Z // STUB: SHH360 0x8233cee0
+// FUNCTION: SHH 0x1024c080 ?Expand@?$TArray@UTType@TSleepStats@@@@AAEXH@Z // FUNCTION: SHH360 0x8233cee0
 template void TArray<TSleepStats::TType>::Expand(int);
-// FUNCTION: SHH 0x1024c120 ?MoveToNewBuffer@?$TArray@UTType@TSleepStats@@@@AAEXXZ // STUB: SHH360 0x8233b110
+// FUNCTION: SHH 0x1024c120 ?MoveToNewBuffer@?$TArray@UTType@TSleepStats@@@@AAEXXZ // FUNCTION: SHH360 0x8233b110
 template void TArray<TSleepStats::TType>::MoveToNewBuffer();
-// FUNCTION: SHH 0x1024d000 ?SetAllocLength@?$TArray@UTType@TSleepStats@@@@QAEXH@Z // STUB: SHH360 0x8233b500
+// FUNCTION: SHH 0x1024d000 ?SetAllocLength@?$TArray@UTType@TSleepStats@@@@QAEXH@Z // FUNCTION: SHH360 0x8233b500
 template void TArray<TSleepStats::TType>::SetAllocLength(int);
-// FUNCTION: SHH 0x1024d170 ?Allocate@?$TArray@UTType@TSleepStats@@@@CAPAUTType@TSleepStats@@H@Z // STUB: SHH360 0x823388a8
+// FUNCTION: SHH 0x1024d170 ?Allocate@?$TArray@UTType@TSleepStats@@@@CAPAUTType@TSleepStats@@H@Z // FUNCTION: SHH360 0x823388a8
 template TSleepStats::TType* TArray<TSleepStats::TType>::Allocate(int);
-// FUNCTION: SHH 0x1024d710 ?Erase@?$TArray@UTType@TSleepStats@@@@QAEXPAUTType@TSleepStats@@0@Z // STUB: SHH360 0x8233a8f0
+// FUNCTION: SHH 0x1024d710 ?Erase@?$TArray@UTType@TSleepStats@@@@QAEXPAUTType@TSleepStats@@0@Z // FUNCTION: SHH360 0x8233a8f0
 template void TArray<TSleepStats::TType>::Erase(TSleepStats::TType*, TSleepStats::TType*);
-// FUNCTION: SHH 0x10249a70 ??1?$THashString@PAUTClassType@@$0EH@@@UAE@XZ // STUB: SHH360 0x8233a050
+// FUNCTION: SHH 0x10249a70 ??1?$THashString@PAUTClassType@@$0EH@@@UAE@XZ // FUNCTION: SHH360 0x8233a050
 template THashString<TClassType*, 71>::~THashString();
-// FUNCTION: SHH 0x10249b30 ?Find@?$THashString@PAUTClassType@@$0EH@@@QBEPAUTClassType@@PBD@Z // STUB: SHH360 0x82339050
+// FUNCTION: SHH 0x10249b30 ?Find@?$THashString@PAUTClassType@@$0EH@@@QBEPAUTClassType@@PBD@Z // FUNCTION: SHH360 0x82339050
 template TClassType* THashString<TClassType*, 71>::Find(char const*)const ;
-// FUNCTION: SHH 0x10249e90 ?HashKey@?$THashString@PAUTClassType@@$0EH@@@QBEIPBD@Z // STUB: SHH360 0x82337d90
+// FUNCTION: SHH 0x10249e90 ?HashKey@?$THashString@PAUTClassType@@$0EH@@@QBEIPBD@Z // FUNCTION: SHH360 0x82337d90
 template unsigned int THashString<TClassType*, 71>::HashKey(char const*)const ;
-// FUNCTION: SHH 0x10249f60 ?Clear@?$THashString@PAUTClassType@@$0EH@@@QAEXXZ // STUB: SHH360 0x82339258
+// FUNCTION: SHH 0x10249f60 ?Clear@?$THashString@PAUTClassType@@$0EH@@@QAEXXZ // FUNCTION: SHH360 0x82339258
 template void THashString<TClassType*, 71>::Clear();
-// FUNCTION: SHH 0x1024a0b0 ??1?$THashAllocator@PAUTClassType@@@@QAE@XZ // STUB: SHH360 0x82337ea0
+// FUNCTION: SHH 0x1024a0b0 ??1?$THashAllocator@PAUTClassType@@@@QAE@XZ // FUNCTION: SHH360 0x82337ea0
 template THashAllocator<TClassType*>::~THashAllocator();
-// FUNCTION: SHH 0x1024acd0 ?Insert@?$THash@PAUIObject@@@@QAE_NIPAUIObject@@@Z // STUB: SHH360 0x82339528
+// FUNCTION: SHH 0x1024acd0 ?Insert@?$THash@PAUIObject@@@@QAE_NIPAUIObject@@@Z // FUNCTION: SHH360 0x82339528
 template bool THash<IObject*>::Insert(unsigned int, IObject*);
-// FUNCTION: SHH 0x1024afd0 ??0?$TArray@UTObjectInitting@TManager_Object@@@@QAE@XZ // STUB: SHH360 0x823381b0
+// FUNCTION: SHH 0x1024afd0 ??0?$TArray@UTObjectInitting@TManager_Object@@@@QAE@XZ // FUNCTION: SHH360 0x823381b0
 template TArray<TManager_Object::TObjectInitting>::TArray();
-// FUNCTION: SHH 0x1024b050 ??1?$TArray@UTObjectInitting@TManager_Object@@@@UAE@XZ // STUB: SHH360 0x8233a160
+// FUNCTION: SHH 0x1024b050 ??1?$TArray@UTObjectInitting@TManager_Object@@@@UAE@XZ // FUNCTION: SHH360 0x8233a160
 template TArray<TManager_Object::TObjectInitting>::~TArray();
-// FUNCTION: SHH 0x1024b160 ?OnHeapSwitch@?$TArray@UTObjectInitting@TManager_Object@@@@UAEXXZ // STUB: SHH360 0x82338208
+// FUNCTION: SHH 0x1024b160 ?OnHeapSwitch@?$TArray@UTObjectInitting@TManager_Object@@@@UAEXXZ // FUNCTION: SHH360 0x82338208
 template void TArray<TManager_Object::TObjectInitting>::OnHeapSwitch();
-// FUNCTION: SHH 0x1024b1a0 ?OnHeapReset@?$TArray@UTObjectInitting@TManager_Object@@@@UAEXXZ // STUB: SHH360 0x8233a1d8
+// FUNCTION: SHH 0x1024b1a0 ?OnHeapReset@?$TArray@UTObjectInitting@TManager_Object@@@@UAEXXZ // FUNCTION: SHH360 0x8233a1d8
 template void TArray<TManager_Object::TObjectInitting>::OnHeapReset();
-// FUNCTION: SHH 0x1024b280 ?Add@?$TArray@UTObjectInitting@TManager_Object@@@@QAEHABUTObjectInitting@TManager_Object@@@Z // STUB: SHH360 0x8233f430
+// FUNCTION: SHH 0x1024b280 ?Add@?$TArray@UTObjectInitting@TManager_Object@@@@QAEHABUTObjectInitting@TManager_Object@@@Z // FUNCTION: SHH360 0x8233f430
 template int TArray<TManager_Object::TObjectInitting>::Add(TManager_Object::TObjectInitting const&);
-// FUNCTION: SHH 0x1024b3e0 ?Remove@?$TArray@UTObjectInitting@TManager_Object@@@@QAE_NH@Z // STUB: SHH360 0x8233b008
+// FUNCTION: SHH 0x1024b3e0 ?Remove@?$TArray@UTObjectInitting@TManager_Object@@@@QAE_NH@Z // FUNCTION: SHH360 0x8233b008
 template bool TArray<TManager_Object::TObjectInitting>::Remove(int);
-// FUNCTION: SHH 0x1024b890 ??$ClearAndDelete@U?$TArray@PAUTClassType@@@@@@YAXAAU?$TArray@PAUTClassType@@@@@Z // STUB: SHH360 0x8233caf0
+// FUNCTION: SHH 0x1024b890 ??$ClearAndDelete@U?$TArray@PAUTClassType@@@@@@YAXAAU?$TArray@PAUTClassType@@@@@Z // FUNCTION: SHH360 0x8233caf0
 template void ClearAndDelete<TArray<TClassType*> >(TArray<TClassType*>&);
-// FUNCTION: SHH 0x1024c3c0 ?At@?$TArray@UTObjectInitting@TManager_Object@@@@QAEAAUTObjectInitting@TManager_Object@@H@Z // STUB: SHH360 0x82338580
+// FUNCTION: SHH 0x1024c3c0 ?At@?$TArray@UTObjectInitting@TManager_Object@@@@QAEAAUTObjectInitting@TManager_Object@@H@Z // FUNCTION: SHH360 0x82338580
 template TManager_Object::TObjectInitting& TArray<TManager_Object::TObjectInitting>::At(int);
-// FUNCTION: SHH 0x1024c4b0 ?Erase@?$TArray@UTObjectInitting@TManager_Object@@@@QAEXPAUTObjectInitting@TManager_Object@@0@Z // STUB: SHH360 0x8233a590
+// FUNCTION: SHH 0x1024c4b0 ?Erase@?$TArray@UTObjectInitting@TManager_Object@@@@QAEXPAUTObjectInitting@TManager_Object@@0@Z // FUNCTION: SHH360 0x8233a590
 template void TArray<TManager_Object::TObjectInitting>::Erase(TManager_Object::TObjectInitting*, TManager_Object::TObjectInitting*);
-// FUNCTION: SHH 0x1024c5b0 ?Expand@?$TArray@UTObjectInitting@TManager_Object@@@@AAEXH@Z // STUB: SHH360 0x8233cf88
+// FUNCTION: SHH 0x1024c5b0 ?Expand@?$TArray@UTObjectInitting@TManager_Object@@@@AAEXH@Z // FUNCTION: SHH360 0x8233cf88
 template void TArray<TManager_Object::TObjectInitting>::Expand(int);
-// FUNCTION: SHH 0x1024c650 ?MoveToNewBuffer@?$TArray@UTObjectInitting@TManager_Object@@@@AAEXXZ // STUB: SHH360 0x8233b228
+// FUNCTION: SHH 0x1024c650 ?MoveToNewBuffer@?$TArray@UTObjectInitting@TManager_Object@@@@AAEXXZ // FUNCTION: SHH360 0x8233b228
 template void TArray<TManager_Object::TObjectInitting>::MoveToNewBuffer();
-// FUNCTION: SHH 0x1024d290 ?SetAllocLength@?$TArray@UTObjectInitting@TManager_Object@@@@QAEXH@Z // STUB: SHH360 0x8233b5f8
+// FUNCTION: SHH 0x1024d290 ?SetAllocLength@?$TArray@UTObjectInitting@TManager_Object@@@@QAEXH@Z // FUNCTION: SHH360 0x8233b5f8
 template void TArray<TManager_Object::TObjectInitting>::SetAllocLength(int);
-// FUNCTION: SHH 0x1024d4c0 ?Allocate@?$TArray@UTObjectInitting@TManager_Object@@@@CAPAUTObjectInitting@TManager_Object@@H@Z // STUB: SHH360 0x823388d0
+// FUNCTION: SHH 0x1024d4c0 ?Allocate@?$TArray@UTObjectInitting@TManager_Object@@@@CAPAUTObjectInitting@TManager_Object@@H@Z // FUNCTION: SHH360 0x823388d0
 template TManager_Object::TObjectInitting* TArray<TManager_Object::TObjectInitting>::Allocate(int);
-// FUNCTION: SHH 0x10249e50 ??_E?$THashString@PAUTClassType@@$0EH@@@UAEPAXI@Z // STUB: SHH360 0x8233a0d0
-// FUNCTION: SHH 0x1024bd30 ??_E?$TArray@UTObjectInitting@TManager_Object@@@@UAEPAXI@Z // STUB: SHH360 0x8233a470
-// FUNCTION: SHH 0x1024d1c0 ??$UninitializedCopy@PAUTType@TSleepStats@@PAU12@@opt@@YAXPAUTType@TSleepStats@@00@Z // STUB: SHH360 0x8233a718
-// FUNCTION: SHH 0x1024d8e0 ??$MoveOpt@PAUTType@TSleepStats@@PAU12@@detail@opt@@YAXPAUTType@TSleepStats@@00U?$IsPODTag@$0A@@01@@Z // STUB: SHH360 0x82339af0
+// FUNCTION: SHH 0x10249e50 ??_E?$THashString@PAUTClassType@@$0EH@@@UAEPAXI@Z // FUNCTION: SHH360 0x8233a0d0
+// FUNCTION: SHH 0x1024bd30 ??_E?$TArray@UTObjectInitting@TManager_Object@@@@UAEPAXI@Z // FUNCTION: SHH360 0x8233a470
+// FUNCTION: SHH 0x1024d1c0 ??$UninitializedCopy@PAUTType@TSleepStats@@PAU12@@opt@@YAXPAUTType@TSleepStats@@00@Z // FUNCTION: SHH360 0x8233a718
+// FUNCTION: SHH 0x1024d8e0 ??$MoveOpt@PAUTType@TSleepStats@@PAU12@@detail@opt@@YAXPAUTType@TSleepStats@@00U?$IsPODTag@$0A@@01@@Z // FUNCTION: SHH360 0x82339af0
 template void T_TriSortList<IObject>::OnHeapSwitch();
 template void T_TriSortList<IObject>::OnHeapReset();
 template void T_TriSortList<IObject>::Add(IObject*);
@@ -2785,20 +2785,99 @@ template bool T_TriSortList<IObject>::Contains(IObject*);
 template void T_TriSortList<IObject>::RemoveAll(TArray<IObject*>*);
 // FUNCTION: SHH 0x1024a110 ?Allocate@?$THashAllocator@PAUTClassType@@@@QAEPAU?$THashNode@PAUTClassType@@@@XZ // STUB: SHH360 0x82337ef8
 template THashNode<TClassType*>* THashAllocator<TClassType*>::Allocate();
-// FUNCTION: SHH 0x1024ad60 ?Contains@?$THash@PAUIObject@@@@QAE_NI@Z // STUB: SHH360 0x8233c900
+// FUNCTION: SHH 0x1024ad60 ?Contains@?$THash@PAUIObject@@@@QAE_NI@Z // FUNCTION: SHH360 0x8233c900
 template bool THash<IObject*>::Contains(unsigned int);
-// FUNCTION: SHH 0x1024ade0 ?Find@?$THash@PAUIObject@@@@QAEPAUIObject@@I@Z // STUB: SHH360 0x8233c980
+// FUNCTION: SHH 0x1024ade0 ?Find@?$THash@PAUIObject@@@@QAEPAUIObject@@I@Z // FUNCTION: SHH360 0x8233c980
 template IObject* THash<IObject*>::Find(unsigned int);
-// FUNCTION: SHH 0x1024c1a0 ?FindItem@?$THash@PAUIObject@@@@QBE?AUiterator@1@I@Z // STUB: SHH360 0x8233b1a0
+// FUNCTION: SHH 0x1024c1a0 ?FindItem@?$THash@PAUIObject@@@@QBE?AUiterator@1@I@Z // FUNCTION: SHH360 0x8233b1a0
 template THash<IObject*>::iterator THash<IObject*>::FindItem(unsigned int) const;
-// FUNCTION: SHH 0x1024c2b0 ?AllocNode@?$THash@PAUIObject@@@@IAEPAUTHashNode@1@XZ // STUB: SHH360 0x82338490
+// FUNCTION: SHH 0x1024c2b0 ?AllocNode@?$THash@PAUIObject@@@@IAEPAUTHashNode@1@XZ // FUNCTION: SHH360 0x82338490
 template THash<IObject*>::THashNode* THash<IObject*>::AllocNode();
-// FUNCTION: SHH 0x1024cd40 ?Insert@?$TArray@PAUIObject@@@@QAEPAPAUIObject@@PAPAU2@ABQAU2@@Z // STUB: SHH360 0x8233b3a0
+// FUNCTION: SHH 0x1024cd40 ?Insert@?$TArray@PAUIObject@@@@QAEPAPAUIObject@@PAPAU2@ABQAU2@@Z // FUNCTION: SHH360 0x8233b3a0
 template IObject** TArray<IObject*>::Insert(IObject**, IObject* const&);
-// FUNCTION: SHH 0x10249810 ??_GTManager_Object@@UAEPAXI@Z // STUB: SHH360 0x8233d030
-// FUNCTION: SHH 0x10249850 ??_E?$TArray@PAUIObject@@@@UAEPAXI@Z // STUB: SHH360 0x8233aab0
-// FUNCTION: SHH 0x10249960 ??0?$T_TriSortList@UIObject@@@@QAE@XZ // STUB: SHH360 0x8233ac28
-// FUNCTION: SHH 0x102499f0 ??1?$T_TriSortList@UIObject@@@@UAE@XZ // STUB: SHH360 0x8233acc8
-// FUNCTION: SHH 0x10249db0 ??_E?$T_TriSortList@UIObject@@@@UAEPAXI@Z // STUB: SHH360 0x8233ad10
-// FUNCTION: SHH 0x1024c260 ?Purge@?$THash@PAUIObject@@@@QAEXXZ // STUB: SHH360 0x823397e0
+// FUNCTION: SHH 0x10249810 ??_GTManager_Object@@UAEPAXI@Z // FUNCTION: SHH360 0x8233d030
+// FUNCTION: SHH 0x10249850 ??_E?$TArray@PAUIObject@@@@UAEPAXI@Z // FUNCTION: SHH360 0x8233aab0
+// FUNCTION: SHH 0x10249960 ??0?$T_TriSortList@UIObject@@@@QAE@XZ // FUNCTION: SHH360 0x8233ac28
+// FUNCTION: SHH 0x102499f0 ??1?$T_TriSortList@UIObject@@@@UAE@XZ // FUNCTION: SHH360 0x8233acc8
+// FUNCTION: SHH 0x10249db0 ??_E?$T_TriSortList@UIObject@@@@UAEPAXI@Z // FUNCTION: SHH360 0x8233ad10
+// FUNCTION: SHH 0x1024c260 ?Purge@?$THash@PAUIObject@@@@QAEXXZ // FUNCTION: SHH360 0x823397e0
 template void THash<IObject*>::Purge();
+
+// Inline and compiler-generated functions emitted in this object.
+// FUNCTION: SHH360 0x82337278 ??0TGTickParams@@QAA@XZ
+// FUNCTION: SHH360 0x82337298 ?Reset@TDListFields@@QAAXXZ
+// FUNCTION: SHH360 0x82337668 ??_GTDebugRender@@QAAPAXI@Z
+// FUNCTION: SHH360 0x82337948 ??0TType@TSleepStats@@QAA@XZ
+// FUNCTION: SHH360 0x82337978 ??0TCallbackTimer@@QAA@XZ
+// FUNCTION: SHH360 0x82337d18 ??0?$THashString@PAUTClassType@@$0EH@@@QAA@_NPAU?$THashAllocator@PAUTClassType@@@@@Z
+// FUNCTION: SHH360 0x82337e28 ?Compare@?$THashString@PAUTClassType@@$0EH@@@QBA_NPBD0@Z
+// FUNCTION: SHH360 0x82337e88 ??0?$THashNode@PAUTClassType@@@@QAA@XZ
+// FUNCTION: SHH360 0x82337fb0 ?Capacity@?$TArray@PAUIObject@@@@QBAHXZ
+// FUNCTION: SHH360 0x82338000 ?GetInternalData@?$IInstancePtr@UIObject@@@@QAAHXZ
+// FUNCTION: SHH360 0x82338008 ??0?$THash@PAUIObject@@@@QAA@XZ
+// FUNCTION: SHH360 0x82338158 ?Contains@?$THash@PAUIObject@@@@QAA_NPAUIObject@@@Z
+// FUNCTION: SHH360 0x82338228 ?Length@?$TArray@UTObjectInitting@TManager_Object@@@@QBAHXZ
+// FUNCTION: SHH360 0x82338230 ??0?$TArray@PAUTClassType@@@@QAA@XZ
+// FUNCTION: SHH360 0x823382a8 ?Length@?$TArray@PAUTClassType@@@@QBAHXZ
+// FUNCTION: SHH360 0x823382b0 ?Length@?$TArray@PAUTSectorStatus@@@@QBAHXZ
+// FUNCTION: SHH360 0x823382b8 ??0?$TArray@UTWatchText@@@@QAA@XZ
+// FUNCTION: SHH360 0x82338330 ?Length@?$TArray@UTWatchText@@@@QBAHXZ
+// FUNCTION: SHH360 0x82338338 ?IsPtrType@?$type_utils@UTType@TSleepStats@@@@SA_NXZ
+// FUNCTION: SHH360 0x82338340 ?IsInGlobalHeap@?$type_utils@UTType@TSleepStats@@@@SA_NABUTType@TSleepStats@@@Z
+// FUNCTION: SHH360 0x82338348 ?second@iterator@?$THash@PAUIObject@@@@QBAAAPAUIObject@@XZ
+// FUNCTION: SHH360 0x82338358 ??8iterator@?$THash@PAUIObject@@@@QBA_NU01@@Z
+// FUNCTION: SHH360 0x82338388 ??9iterator@?$THash@PAUIObject@@@@QBA_NU01@@Z
+// FUNCTION: SHH360 0x823383b8 ?IsPtrType@?$type_utils@UTObjectInitting@TManager_Object@@@@SA_NXZ
+// FUNCTION: SHH360 0x823383c0 ?IsInGlobalHeap@?$type_utils@UTObjectInitting@TManager_Object@@@@SA_NABUTObjectInitting@TManager_Object@@@Z
+// FUNCTION: SHH360 0x823383c8 ?IsPtrType@?$type_utils@PAUTClassType@@@@SA_NXZ
+// FUNCTION: SHH360 0x823383d0 ?IsInGlobalHeap@?$type_utils@PAUTClassType@@@@SA_NPBUTClassType@@@Z
+// FUNCTION: SHH360 0x823383d8 ??0iterator@?$THash@PAUIObject@@@@QAA@ABU01@@Z
+// FUNCTION: SHH360 0x82338488 ?GetPtr@?$IInstancePtr@UISectorInfo@@@@QBAPAUISectorInfo@@XZ
+// FUNCTION: SHH360 0x82338560 ?Begin@?$TArray@UTObjectInitting@TManager_Object@@@@QAAPAUTObjectInitting@TManager_Object@@XZ
+// FUNCTION: SHH360 0x82338568 ?End@?$TArray@UTObjectInitting@TManager_Object@@@@QAAPAUTObjectInitting@TManager_Object@@XZ
+// FUNCTION: SHH360 0x82338608 ?Begin@?$TArray@PAUTClassType@@@@QAAPAPAUTClassType@@XZ
+// FUNCTION: SHH360 0x82338610 ?End@?$TArray@PAUTClassType@@@@QAAPAPAUTClassType@@XZ
+// FUNCTION: SHH360 0x823387e8 ?Begin@?$TArray@UTWatchText@@@@QAAPAUTWatchText@@XZ
+// FUNCTION: SHH360 0x823387f0 ?End@?$TArray@UTWatchText@@@@QAAPAUTWatchText@@XZ
+// FUNCTION: SHH360 0x82338890 ??0iterator@?$THash@PAUIObject@@@@QAA@PBU1@PAUTHashNode@1@H@Z
+// FUNCTION: SHH360 0x823388a0 ?Capacity@?$TArray@H@@QBAHXZ
+// FUNCTION: SHH360 0x823388f8 ??$DestroyOpt@PAUTObjectInitting@TManager_Object@@@detail@opt@@YAXPAUTObjectInitting@TManager_Object@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82338928 ??$DestroyOpt@PAPAUTClassType@@@detail@opt@@YAXPAPAUTClassType@@0U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82338930 ??1TWatchText@@QAA@XZ
+// FUNCTION: SHH360 0x82338938 ??$UninitializedCopyOpt@PAPAUTClassType@@PAPAU1@@detail@opt@@YAXPAPAUTClassType@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82338960 ??$MoveBackwardsOpt@PAUIObject@@@detail@opt@@YAXPAPAUIObject@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82338988 ??$placement_new@UTType@TSleepStats@@U12@@@YAPAUTType@TSleepStats@@PAXABU01@@Z
+// FUNCTION: SHH360 0x823389e0 ??$placement_new@UTObjectInitting@TManager_Object@@U12@@@YAPAUTObjectInitting@TManager_Object@@PAXABU01@@Z
+// FUNCTION: SHH360 0x82338a08 ??$MoveOpt@PAUTClassType@@@detail@opt@@YAXPAPAUTClassType@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x823391e0 ??_G?$THashAllocator@PAUTClassType@@@@QAAPAXI@Z
+// FUNCTION: SHH360 0x82339360 ?IsEmpty@?$TArray@I@@QBA_NXZ
+// STUB: SHH360 0x82339380 ??7?$IInstancePtr@UIObject@@@@QBA_NXZ
+// FUNCTION: SHH360 0x823393b0 ??B?$IInstancePtr@UISectorInfo@@@@QBAPAUISectorInfo@@XZ
+// FUNCTION: SHH360 0x823393b8 ??C?$IInstancePtr@UISectorInfo@@@@QBAPAUISectorInfo@@XZ
+// FUNCTION: SHH360 0x82339760 ??A?$TArray@UTObjectInitting@TManager_Object@@@@QAAAAUTObjectInitting@TManager_Object@@H@Z
+// FUNCTION: SHH360 0x82339768 ??A?$TArray@PAUTClassType@@@@QAAAAPAUTClassType@@H@Z
+// FUNCTION: SHH360 0x82339780 ??A?$TArray@PAUTSectorStatus@@@@QAAAAPAUTSectorStatus@@H@Z
+// FUNCTION: SHH360 0x82339788 ??A?$TArray@UTWatchText@@@@QAAAAUTWatchText@@H@Z
+// FUNCTION: SHH360 0x82339820 ??$Destroy@PAUTObjectInitting@TManager_Object@@@opt@@YAXPAUTObjectInitting@TManager_Object@@0@Z
+// FUNCTION: SHH360 0x82339828 ??$Destroy@PAPAUTClassType@@@opt@@YAXPAPAUTClassType@@0@Z
+// FUNCTION: SHH360 0x82339830 ??$WriteArrayHeader@H@detail@@YAXAAUTArchive@@ABU?$TArray@H@@@Z
+// FUNCTION: SHH360 0x823398f8 ??$UninitializedCopy@PAPAUTClassType@@PAPAU1@@opt@@YAXPAPAUTClassType@@00@Z
+// FUNCTION: SHH360 0x82339920 ??_GTWatchText@@QAAPAXI@Z
+// FUNCTION: SHH360 0x82339970 ??$MoveBackwards@PAPAUIObject@@PAPAU1@@opt@@YAXPAPAUIObject@@00@Z
+// FUNCTION: SHH360 0x82339998 ??$UninitializedCopyOpt@PAUTType@TSleepStats@@PAU12@@detail@opt@@YAXPAUTType@TSleepStats@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x823399f0 ??$UninitializedCopyOpt@PAUTObjectInitting@TManager_Object@@PAU12@@detail@opt@@YAXPAUTObjectInitting@TManager_Object@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82339ad0 ??$Move@PAPAUTClassType@@PAPAU1@@opt@@YAXPAPAUTClassType@@00@Z
+// FUNCTION: SHH360 0x82339b50 ??$MoveOpt@PAUTObjectInitting@TManager_Object@@PAU12@@detail@opt@@YAXPAUTObjectInitting@TManager_Object@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82339b88 ?Hier_GetParent@IObject@@QBAPAU1@XZ
+// FUNCTION: SHH360 0x8233a510 ??1TClassType@@QAA@XZ
+// FUNCTION: SHH360 0x8233a748 ??$UninitializedCopy@PAUTObjectInitting@TManager_Object@@PAU12@@opt@@YAXPAUTObjectInitting@TManager_Object@@00@Z
+// FUNCTION: SHH360 0x8233a8a0 ??$DestroyOpt@PAUTWatchText@@@detail@opt@@YAXPAUTWatchText@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x8233a9c0 ??$Move@PAUTType@TSleepStats@@PAU12@@opt@@YAXPAUTType@TSleepStats@@00@Z
+// FUNCTION: SHH360 0x8233a9f0 ??$Move@PAUTObjectInitting@TManager_Object@@PAU12@@opt@@YAXPAUTObjectInitting@TManager_Object@@00@Z
+// FUNCTION: SHH360 0x8233aa30 ??0TClassType@@QAA@XZ
+// FUNCTION: SHH360 0x8233ab98 ??0TBindSectorChild@@QAA@XZ
+// FUNCTION: SHH360 0x8233ad80 ?RemoveItem@?$TArray@PAUIObject@@@@QAA_NABQAUIObject@@@Z
+// FUNCTION: SHH360 0x8233b068 ??_GTClassType@@QAAPAXI@Z
+// FUNCTION: SHH360 0x8233b0c8 ?end@?$THash@PAUIObject@@@@QBA?AUiterator@1@XZ
+// FUNCTION: SHH360 0x8233f230 ?AccumulateData@?$THashString@PAUTClassType@@$0EH@@@QBAXAAU?$TArray@PAUTClassType@@@@@Z
+// FUNCTION: SHH360 0x8233f4f0 ??$?6H@@YAAAUTArchive@@AAU0@AAU?$TArray@H@@@Z

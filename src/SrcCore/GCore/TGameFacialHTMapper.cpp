@@ -100,3 +100,6 @@ void GetFrameAndWeight(TVector& LocalVecToTarget, float& fFrame, float& fWeight)
 	fFrame = 0.0f;
 	fWeight = 0.0f;
 }
+
+// Inline and compiler-generated functions emitted in this object.
+// FUNCTION: SHH360 0x82794088 ?GetLength@TLineSegment@@QAAMXZ

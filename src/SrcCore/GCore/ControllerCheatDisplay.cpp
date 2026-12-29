@@ -763,3 +763,66 @@ template ICameraControlManager* rtti_cast<ICameraControlManager>(TRTTI*);
 // FUNCTION: SHH 0x1011c310 ?SetIndent@TI_C_D_D_ElementEdit@@UAEXH@Z // FUNCTION: SHH360 0x82263e68
 // FUNCTION: SHH 0x1011c690 ?SetInputHasBeenUsed@TI_C_D_D_Base@@IBEX_N@Z // FUNCTION: SHH360 0x8225f900
 // FUNCTION: SHH 0x115bdbf0 ??__FsgManager@?1??GetSingleton@TGameInfoManager@@SAPAU1@XZ@YAXXZ // FUNCTION: SHH360 0x832ddc08
+
+// Inline and compiler-generated functions emitted in this object.
+// FUNCTION: SHH360 0x8225f8f0 ?GetRTTIName@TI_C_D_D_ElementToggleFlags@@SAPBDXZ
+// FUNCTION: SHH360 0x8225f970 ?SetEnabled@TI_C_D_D_CommandList@@QAAX_N@Z
+// FUNCTION: SHH360 0x8225f978 ?SetAndCommands@TI_C_D_D_CommandList@@QAAX_N@Z
+// FUNCTION: SHH360 0x8225f980 ?SetFocus@TI_C_D_D_Element@@QAAX_N@Z
+// FUNCTION: SHH360 0x8225f9a8 ?SetIndent@TI_C_D_D_Element@@QAAXH@Z
+// FUNCTION: SHH360 0x8225f9c8 ?SetMutuallyExclusive@TI_C_D_D_ElementToggleFlags@@QAAX_N@Z
+// FUNCTION: SHH360 0x8225f9d0 ?GetRTTIName@ICameraControlManager@@SAPBDXZ
+// FUNCTION: SHH360 0x8225fcd0 ??1TPhysicsCheatDisplay@@UAA@XZ
+// FUNCTION: SHH360 0x8225fde0 ??1TKillAllCheatDisplay@@UAA@XZ
+// FUNCTION: SHH360 0x8225fec0 ??1TKillNearestCheatDisplay@@UAA@XZ
+// FUNCTION: SHH360 0x8225ffd0 ??1TKillAllButNearestCheatDisplay@@UAA@XZ
+// FUNCTION: SHH360 0x822600e0 ??1TGodModeCheatDisplay@@UAA@XZ
+// FUNCTION: SHH360 0x82260200 ??1TPauseCheatDisplay@@UAA@XZ
+// FUNCTION: SHH360 0x822602f8 ?Length@?$TArray@PAUTI_C_D_D_Field@@@@QBAHXZ
+// FUNCTION: SHH360 0x82260378 ?Length@?$TArray@UTCheatDisplayEntryWithFlag@TControllerCheatDisplay@@@@QBAHXZ
+// FUNCTION: SHH360 0x82260380 ?Length@?$TArray@UTGlobalCue@@@@QBAHXZ
+// FUNCTION: SHH360 0x82260398 ?IsPtrType@?$type_utils@PAUTI_C_D_D_Field@@@@SA_NXZ
+// FUNCTION: SHH360 0x822603a0 ?IsInGlobalHeap@?$type_utils@PAUTI_C_D_D_Field@@@@SA_NPBUTI_C_D_D_Field@@@Z
+// FUNCTION: SHH360 0x822603b8 ?IsPtrType@?$type_utils@UTCheatDisplayEntryWithFlag@TControllerCheatDisplay@@@@SA_NXZ
+// FUNCTION: SHH360 0x822603c0 ?IsInGlobalHeap@?$type_utils@UTCheatDisplayEntryWithFlag@TControllerCheatDisplay@@@@SA_NABUTCheatDisplayEntryWithFlag@TControllerCheatDisplay@@@Z
+// FUNCTION: SHH360 0x822603d0 ?Begin@?$TArray@PAUTI_C_D_D_Field@@@@QAAPAPAUTI_C_D_D_Field@@XZ
+// FUNCTION: SHH360 0x822603d8 ?End@?$TArray@PAUTI_C_D_D_Field@@@@QAAPAPAUTI_C_D_D_Field@@XZ
+// FUNCTION: SHH360 0x82260480 ?Begin@?$TArray@UTCheatDisplayEntryWithFlag@TControllerCheatDisplay@@@@QAAPAUTCheatDisplayEntryWithFlag@TControllerCheatDisplay@@XZ
+// FUNCTION: SHH360 0x82260488 ?End@?$TArray@UTCheatDisplayEntryWithFlag@TControllerCheatDisplay@@@@QAAPAUTCheatDisplayEntryWithFlag@TControllerCheatDisplay@@XZ
+// FUNCTION: SHH360 0x82260538 ?Begin@?$TArray@UTGlobalCue@@@@QAAPAUTGlobalCue@@XZ
+// FUNCTION: SHH360 0x82260540 ?End@?$TArray@UTGlobalCue@@@@QAAPAUTGlobalCue@@XZ
+// FUNCTION: SHH360 0x822605b8 ??$DestroyOpt@PAPAUTI_C_D_D_Field@@@detail@opt@@YAXPAPAUTI_C_D_D_Field@@0U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82260628 ??$DestroyOpt@PAUTCheatDisplayEntryWithFlag@TControllerCheatDisplay@@@detail@opt@@YAXPAUTCheatDisplayEntryWithFlag@TControllerCheatDisplay@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82260630 ??1TGlobalCue@@QAA@XZ
+// FUNCTION: SHH360 0x82260668 ??$UninitializedCopyOpt@PAPAUTI_C_D_D_Field@@PAPAU1@@detail@opt@@YAXPAPAUTI_C_D_D_Field@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x822606b0 ??$MoveOpt@PAUTI_C_D_D_Field@@@detail@opt@@YAXPAPAUTI_C_D_D_Field@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x822606f0 ??$placement_new@UTCheatDisplayEntryWithFlag@TControllerCheatDisplay@@U12@@@YAPAUTCheatDisplayEntryWithFlag@TControllerCheatDisplay@@PAXABU01@@Z
+// FUNCTION: SHH360 0x82260720 ?GetRTTI@TI_C_D_D_ElementToggleFlags@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82260758 ?GetNumberOfFlags@TI_C_D_D_ElementToggleFlags@@QBAHXZ
+// FUNCTION: SHH360 0x82260760 ?GetRTTI@ICameraControlManager@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82260b68 ??A?$TArray@PAUTI_C_D_D_Field@@@@QAAAAPAUTI_C_D_D_Field@@H@Z
+// FUNCTION: SHH360 0x82260b70 ??A?$TArray@UTCheatDisplayEntryWithFlag@TControllerCheatDisplay@@@@QAAAAUTCheatDisplayEntryWithFlag@TControllerCheatDisplay@@H@Z
+// FUNCTION: SHH360 0x82260c78 ??$Destroy@PAPAUTI_C_D_D_Field@@@opt@@YAXPAPAUTI_C_D_D_Field@@0@Z
+// FUNCTION: SHH360 0x82260ca0 ??$Destroy@PAUTCheatDisplayEntryWithFlag@TControllerCheatDisplay@@@opt@@YAXPAUTCheatDisplayEntryWithFlag@TControllerCheatDisplay@@0@Z
+// FUNCTION: SHH360 0x82260d50 ??$UninitializedCopy@PAPAUTI_C_D_D_Field@@PAPAU1@@opt@@YAXPAPAUTI_C_D_D_Field@@00@Z
+// FUNCTION: SHH360 0x82260d78 ??_GTGlobalCue@@QAAPAXI@Z
+// FUNCTION: SHH360 0x82260eb0 ??$Move@PAPAUTI_C_D_D_Field@@PAPAU1@@opt@@YAXPAPAUTI_C_D_D_Field@@00@Z
+// FUNCTION: SHH360 0x82261070 ??$UninitializedCopyOpt@PAUTCheatDisplayEntryWithFlag@TControllerCheatDisplay@@PAU12@@detail@opt@@YAXPAUTCheatDisplayEntryWithFlag@TControllerCheatDisplay@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82261110 ??$MoveOpt@PAUTCheatDisplayEntryWithFlag@TControllerCheatDisplay@@PAU12@@detail@opt@@YAXPAUTCheatDisplayEntryWithFlag@TControllerCheatDisplay@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82261638 ??$UninitializedCopy@PAUTCheatDisplayEntryWithFlag@TControllerCheatDisplay@@PAU12@@opt@@YAXPAUTCheatDisplayEntryWithFlag@TControllerCheatDisplay@@00@Z
+// FUNCTION: SHH360 0x82261680 ??$DestroyOpt@PAUTGlobalCue@@@detail@opt@@YAXPAUTGlobalCue@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82261738 ??$Move@PAUTCheatDisplayEntryWithFlag@TControllerCheatDisplay@@PAU12@@opt@@YAXPAUTCheatDisplayEntryWithFlag@TControllerCheatDisplay@@00@Z
+// FUNCTION: SHH360 0x82261858 ?GetRTTIName@TInteractiveConsoleDebugDisplay@@SAPBDXZ
+// FUNCTION: SHH360 0x82261878 ?GetRTTIName@TControllerCheatDisplay@@SAPBDXZ
+// STUB: SHH360 0x82261898 ?GetRTTI@TConsoleDebugDisplay@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82261968 ?GetRTTI@TInteractiveConsoleDebugDisplay@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82261a30 ?GetRTTI@TControllerCheatDisplay@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82263d90 ?GetRTTIName@TI_C_D_D_Base@@SAPBDXZ
+// FUNCTION: SHH360 0x82263da0 ?GetRTTIName@TI_C_D_D_Element@@SAPBDXZ
+// FUNCTION: SHH360 0x82263db0 ?GetRTTIName@TI_C_D_D_ElementEdit@@SAPBDXZ
+// FUNCTION: SHH360 0x82263eb8 ?GetRTTIName@TCameraCheatDisplayEditElement@TCameraCheatDisplay@@SAPBDXZ
+// FUNCTION: SHH360 0x82263ed8 ??1TCameraCheatDisplayEditElement@TCameraCheatDisplay@@UAA@XZ
+// FUNCTION: SHH360 0x82263f18 ?GetRTTI@TI_C_D_D_Base@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82263fe8 ?GetRTTI@TI_C_D_D_Element@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x822640b0 ?GetRTTI@TI_C_D_D_ElementEdit@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82264178 ?GetRTTI@TCameraCheatDisplayEditElement@TCameraCheatDisplay@@SA?AUTTypeInfoPrim@@XZ

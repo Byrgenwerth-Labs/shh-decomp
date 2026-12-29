@@ -612,3 +612,30 @@ template TDialogueName& TArray<TDialogueName>::At(int);
 template TDialogueLine& TArray<TDialogueLine>::At(int);
 // FUNCTION: SHH 0x10121580 ?At@?$TArray@UTDialoguePlaying@@@@QAEAAUTDialoguePlaying@@H@Z // FUNCTION: SHH360 0x82265c88
 template TDialoguePlaying& TArray<TDialoguePlaying>::At(int);
+
+// Inline and compiler-generated functions emitted in this object.
+// STUB: SHH360 0x822652f8 ?GetStartTime@TPhonemeWord@@QAAMXZ
+// STUB: SHH360 0x82265320 ?GetFinishTime@TPhonemeWord@@QAAMXZ
+// FUNCTION: SHH360 0x82265348 ?GetWordCount@TPhonemeData@@QAAGXZ
+// FUNCTION: SHH360 0x82265370 ?ShouldHeadTrackDuringGestures@TGameFacialAnimation@@QBA_NXZ
+// FUNCTION: SHH360 0x82265378 ?GetDefaultSequenceCategory@TSequence@scripting@@QBAABU?$TBitField@$0GA@@@XZ
+// FUNCTION: SHH360 0x82265380 ?GetAnimDuration@TSequence@scripting@@QBAMXZ
+// FUNCTION: SHH360 0x822653f8 ?GetRTTIName@TTC_DialogDirectorControl@@SAPBDXZ
+// FUNCTION: SHH360 0x82265408 ?GetTargetSelector@TCharacterHeadTracker@@QAAAAUTTargetSelector@@XZ
+// STUB: SHH360 0x82265848 ?IsSet@?$TBitField@$0GA@@@QBA_NII@Z
+// FUNCTION: SHH360 0x822658e0 ??9iterator@?$TSList@UTDialogueEvent@@@@QBAHU01@@Z
+// FUNCTION: SHH360 0x82265900 ??0iterator@?$TSList@UTDialogueEvent@@@@QAA@ABU01@@Z
+// FUNCTION: SHH360 0x82265910 ??0iterator@?$TSList@UTDialogueEvent@@@@QAA@PAU?$TNodeS_@UTDialogueEvent@@@@@Z
+// FUNCTION: SHH360 0x82265918 ?Length@?$TArray@UTCameraDirection@@@@QBAHXZ
+// FUNCTION: SHH360 0x82265920 ?Length@?$TArray@UTAnimationDirection@@@@QBAHXZ
+// FUNCTION: SHH360 0x82265d18 ?GetRTTI@TTC_DialogDirectorControl@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82265db0 ?begin@?$TSList@UTDialogueEvent@@@@QBA?AUiterator@1@XZ
+// FUNCTION: SHH360 0x82265dc0 ?end@?$TSList@UTDialogueEvent@@@@QBA?AUiterator@1@XZ
+// FUNCTION: SHH360 0x82265dd0 ??Eiterator@?$TSList@UTDialogueEvent@@@@QAA?AU01@XZ
+// FUNCTION: SHH360 0x82265de8 ??A?$TArray@UTCameraDirection@@@@QAAAAUTCameraDirection@@H@Z
+// FUNCTION: SHH360 0x82265df0 ??A?$TArray@UTAnimationDirection@@@@QAAAAUTAnimationDirection@@H@Z
+// FUNCTION: SHH360 0x82265df8 ??A?$TArray@UTEventDirection@@@@QAAAAUTEventDirection@@H@Z
+// FUNCTION: SHH360 0x82265e00 ??A?$TArray@UTSoundDirection@@@@QAAAAUTSoundDirection@@H@Z
+// FUNCTION: SHH360 0x82265e08 ??A?$TArray@UTDialogueName@@@@QAAAAUTDialogueName@@H@Z
+// FUNCTION: SHH360 0x82265e10 ??A?$TArray@UTDialogueLine@@@@QAAAAUTDialogueLine@@H@Z
+// FUNCTION: SHH360 0x82265e18 ??A?$TArray@UTDialoguePlaying@@@@QAAAAUTDialoguePlaying@@H@Z

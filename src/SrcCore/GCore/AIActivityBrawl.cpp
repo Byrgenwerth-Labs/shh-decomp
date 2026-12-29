@@ -745,3 +745,8 @@ TAI* TAIActivityBrawl::GetOwner(unsigned int hTarget) // FUNCTION: SHH 0x106de7f
 
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x106deca0 ??_GTAIActivityBrawl@@UAEPAXI@Z // FUNCTION: SHH360 0x8266b660
+
+// Inline and compiler-generated functions emitted in this object.
+// FUNCTION: SHH360 0x8266aae8 ?EnableBuddyTransFlag@TCharState@@QAAX_N@Z
+// FUNCTION: SHH360 0x8266aaf0 ?Set_CanAttackMelee@TAIBrain@@QAAX_N@Z
+// FUNCTION: SHH360 0x8266aaf8 ?Get_DisallowBrawlOwnerUntil@TAIBrain@@QBAMXZ

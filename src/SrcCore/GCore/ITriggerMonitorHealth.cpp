@@ -66,7 +66,7 @@ void ITriggerMonitorHealth::Prop_Serialize() // FUNCTION: SHH 0x106d4bc0 // FUNC
 	GetClassScriptDef()->Prop_AddInstPtr("Monitor Character", m_pEnableCharacter, 0)->SetHelpText("The character whose health to monitor.");
 }
 
-void ITriggerMonitorHealth::SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList) // FUNCTION: SHH 0x106d4c00
+void ITriggerMonitorHealth::SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList) // FUNCTION: SHH 0x106d4c00 // FUNCTION: SHH360 0x82665688
 {
 	Parent::SlayEd_QueryDrawInfo(dList);
 
@@ -81,3 +81,9 @@ void ITriggerMonitorHealth::SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dLis
 // FUNCTION: SHH 0x106d5120 ?GetTypeInfo@?$TScriptDefTemplate@UITriggerMonitorHealth@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x826653f0
 // FUNCTION: SHH 0x106d5150 ?CreateDefaultInstance@?$TScriptDefTemplate@UITriggerMonitorHealth@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82665428
 // FUNCTION: SHH 0x106d52f0 ??_E?$TScriptDefTemplate@UITriggerMonitorHealth@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82665208
+
+// Inline and compiler-generated functions emitted in this object.
+// FUNCTION: SHH360 0x82665058 ??1?$TScriptDefTemplate@UITriggerMonitorHealth@@@@UAA@XZ
+// FUNCTION: SHH360 0x826650d8 ??0?$TScriptDefTemplate@UITriggerMonitorHealth@@@@QAA@PBD0IH@Z
+// FUNCTION: SHH360 0x82665120 ?GetRTTIName@ITriggerMonitorHealth@@SAPBDXZ
+// FUNCTION: SHH360 0x82665258 ?GetRTTI@ITriggerMonitorHealth@@SA?AUTTypeInfoPrim@@XZ

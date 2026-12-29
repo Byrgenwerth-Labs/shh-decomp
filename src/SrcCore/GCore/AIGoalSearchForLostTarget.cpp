@@ -222,3 +222,6 @@ bool TAIGoalSearchForLostTarget::ReplanRequired() // FUNCTION: SHH 0x1068a930 //
 
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x1068ab20 ??_GTAIGoalSearchForLostTarget@@UAEPAXI@Z // FUNCTION: SHH360 0x82635328
+
+// Inline and compiler-generated functions emitted in this object.
+// FUNCTION: SHH360 0x82635228 ??$?8UIAIHint@@@@YA_NABU?$IInstancePtr@UIAIHint@@@@PAUIAIHint@@@Z

@@ -719,3 +719,19 @@ template void TArray<TNetworkedSystem*>::Expand(int);
 template void TArray<TNetworkedSystem*>::MoveToNewBuffer();
 template void TArray<TNetworkedSystem*>::SetAllocLength(int);
 template TNetworkedSystem** TArray<TNetworkedSystem*>::Allocate(int);
+
+// Inline and compiler-generated functions emitted in this object.
+// FUNCTION: SHH360 0x823460c8 ??_GTNetworkedSystem@@QAAPAXI@Z
+// FUNCTION: SHH360 0x823462f8 ?Length@?$TArray@PAUTNetworkedSystem@@@@QBAHXZ
+// FUNCTION: SHH360 0x82346300 ?IsPtrType@?$type_utils@PAUTNetworkedSystem@@@@SA_NXZ
+// FUNCTION: SHH360 0x82346308 ?IsInGlobalHeap@?$type_utils@PAUTNetworkedSystem@@@@SA_NPBUTNetworkedSystem@@@Z
+// FUNCTION: SHH360 0x82346310 ?Begin@?$TArray@PAUTNetworkedSystem@@@@QAAPAPAUTNetworkedSystem@@XZ
+// FUNCTION: SHH360 0x82346318 ?End@?$TArray@PAUTNetworkedSystem@@@@QAAPAPAUTNetworkedSystem@@XZ
+// FUNCTION: SHH360 0x82346468 ??$DestroyOpt@PAPAUTNetworkedSystem@@@detail@opt@@YAXPAPAUTNetworkedSystem@@0U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82346470 ??$UninitializedCopyOpt@PAPAUTNetworkedSystem@@PAPAU1@@detail@opt@@YAXPAPAUTNetworkedSystem@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82346498 ??$MoveOpt@PAUTNetworkedSystem@@@detail@opt@@YAXPAPAUTNetworkedSystem@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82346708 ??A?$TArray@PAUTNetworkedSystem@@@@QAAAAPAUTNetworkedSystem@@H@Z
+// FUNCTION: SHH360 0x82346710 ??A?$TArray@PAUTNetworkedSystem@@@@QBAABQAUTNetworkedSystem@@H@Z
+// FUNCTION: SHH360 0x82346718 ??$Destroy@PAPAUTNetworkedSystem@@@opt@@YAXPAPAUTNetworkedSystem@@0@Z
+// FUNCTION: SHH360 0x82346720 ??$UninitializedCopy@PAPAUTNetworkedSystem@@PAPAU1@@opt@@YAXPAPAUTNetworkedSystem@@00@Z
+// FUNCTION: SHH360 0x82346748 ??$Move@PAPAUTNetworkedSystem@@PAPAU1@@opt@@YAXPAPAUTNetworkedSystem@@00@Z

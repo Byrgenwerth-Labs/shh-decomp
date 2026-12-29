@@ -19,8 +19,8 @@ struct INavMeshSwitch : public IAIHintRegion /* +0x0 */
 	virtual void UnTrigger(); // override, inavmeshswitch.cpp:70
 	virtual void InitInLevel(); // override, inavmeshswitch.cpp:84
 	virtual void Prop_Serialize(); // override, inavmeshswitch.cpp:169
-	virtual const char* SlayEd_QueryDrawSpriteID(); // override, inavmeshswitch.cpp:254
-	virtual void SlayEd_Init(); // override, inavmeshswitch.cpp:267
+	const char* SlayEd_QueryDrawSpriteID(); // override, inavmeshswitch.cpp:254
+	void SlayEd_Init(); // override, inavmeshswitch.cpp:267
 	void CacheNavMeshFlags(); // inavmeshswitch.cpp:282
 
 	struct TNavMeshSwitchEvent

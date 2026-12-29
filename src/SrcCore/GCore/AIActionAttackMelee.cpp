@@ -262,3 +262,9 @@ void TAIActionAttackMelee::DebugText(TArray<TString>& debugText, TAI* pAI) const
 
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x106780e0 ??_GTAIActionAttackMelee@@UAEPAXI@Z // FUNCTION: SHH360 0x82628cf8
+
+// Inline and compiler-generated functions emitted in this object.
+// FUNCTION: SHH360 0x82628988 ?Get_EncroachmentAggression@TAIAttributes@@QAAMXZ
+// FUNCTION: SHH360 0x82628990 ?SetApproachAggression@TAIStateStalk@@QAAXM@Z
+// FUNCTION: SHH360 0x82628998 ?SetInnerRadius@TAIStateStalk@@QAAXM@Z
+// FUNCTION: SHH360 0x826289a0 ?SetOuterRadius@TAIStateStalk@@QAAXM@Z

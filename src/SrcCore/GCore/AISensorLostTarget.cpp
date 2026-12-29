@@ -191,3 +191,9 @@ void TAISensorLostTarget::UpdateTargetStatus(bool bLost) // FUNCTION: SHH 0x1069
 
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x106919a0 ??_GTAISensorLostTarget@@UAEPAXI@Z // FUNCTION: SHH360 0x82639d60
+
+// Inline and compiler-generated functions emitted in this object.
+// FUNCTION: SHH360 0x82639cc8 ?Set_TargetLostPosition@TAIBrain@@QAAXABUTVector@@@Z
+// FUNCTION: SHH360 0x82639ce0 ?Set_TargetLostTime@TAIBrain@@QAAXM@Z
+// FUNCTION: SHH360 0x82639ce8 ?Get_TargetVisibilityConfidence@TAIBrain@@QBAMXZ
+// FUNCTION: SHH360 0x82639cf0 ?Get_TargetAudibilityConfidence@TAIBrain@@QBAMXZ

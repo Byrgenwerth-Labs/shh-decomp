@@ -224,7 +224,7 @@ TAISensorBase* TAISensorMgr::FindSensor(EAISensorType eSensorType) // FUNCTION: 
 
 
 
-TAISensorBase* TAISensorMgr::AllocateSensor(EAISensorType eSensorType) // FUNCTION: SHH 0x1060adc0 // STUB: SHH360 0x825d8b90
+TAISensorBase* TAISensorMgr::AllocateSensor(EAISensorType eSensorType) // FUNCTION: SHH 0x1060adc0 // FUNCTION: SHH360 0x825d8b90
 {
 	TAISensorBase* pSensor = TGCoreInterface::GetGCoreInterface()->AI_AllocateSensor(eSensorType);
 	if (!pSensor)
@@ -463,3 +463,24 @@ void TAISensorMgr::IncrementRayCastCount() // FUNCTION: SHH 0x1060b260 // FUNCTI
 
 
 // FUNCTION: SHH 0x1060b4e0 ??_ETAISensorMgr@@UAEPAXI@Z // FUNCTION: SHH360 0x825d9b28
+
+// Inline and compiler-generated functions emitted in this object.
+// FUNCTION: SHH360 0x825d8b30 ?GetNextSensorUpdateTime@TAISensorBase@@QBANXZ
+// FUNCTION: SHH360 0x825d8b38 ?SetNextSensorUpdateTime@TAISensorBase@@QAAXN@Z
+// FUNCTION: SHH360 0x825d8b40 ?IncrementSensorRefCount@TAISensorBase@@QAAXXZ
+// FUNCTION: SHH360 0x825d8b50 ?DecrementSensorRefCount@TAISensorBase@@QAAXXZ
+// FUNCTION: SHH360 0x825d8b60 ?GetSensorRefCount@TAISensorBase@@QAAHXZ
+// FUNCTION: SHH360 0x825d8b68 ?GetSensorType@TAISensorBase@@QBA?AW4EAISensorType@@XZ
+// FUNCTION: SHH360 0x825d8b70 ?Set_LastSensorUpdateTime@TAIBrain@@QAAXM@Z
+// FUNCTION: SHH360 0x825d8ce0 ?Length@?$TArray@PAUTAISensorBase@@@@QBAHXZ
+// FUNCTION: SHH360 0x825d8ce8 ?Begin@?$TArray@PAUTAISensorBase@@@@QAAPAPAUTAISensorBase@@XZ
+// FUNCTION: SHH360 0x825d8cf0 ?End@?$TArray@PAUTAISensorBase@@@@QAAPAPAUTAISensorBase@@XZ
+// FUNCTION: SHH360 0x825d8d08 ?IsPtrType@?$type_utils@PAUTAISensorBase@@@@SA_NXZ
+// FUNCTION: SHH360 0x825d8d10 ?IsInGlobalHeap@?$type_utils@PAUTAISensorBase@@@@SA_NPBUTAISensorBase@@@Z
+// FUNCTION: SHH360 0x825d8dc8 ??$DestroyOpt@PAPAUTAISensorBase@@@detail@opt@@YAXPAPAUTAISensorBase@@0U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x825d8dd0 ??$UninitializedCopyOpt@PAPAUTAISensorBase@@PAPAU1@@detail@opt@@YAXPAPAUTAISensorBase@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x825d8df8 ??$MoveOpt@PAUTAISensorBase@@@detail@opt@@YAXPAPAUTAISensorBase@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x825d8f30 ??A?$TArray@PAUTAISensorBase@@@@QAAAAPAUTAISensorBase@@H@Z
+// FUNCTION: SHH360 0x825d8f38 ??$Destroy@PAPAUTAISensorBase@@@opt@@YAXPAPAUTAISensorBase@@0@Z
+// FUNCTION: SHH360 0x825d8f40 ??$UninitializedCopy@PAPAUTAISensorBase@@PAPAU1@@opt@@YAXPAPAUTAISensorBase@@00@Z
+// FUNCTION: SHH360 0x825d8f68 ??$Move@PAPAUTAISensorBase@@PAPAU1@@opt@@YAXPAPAUTAISensorBase@@00@Z

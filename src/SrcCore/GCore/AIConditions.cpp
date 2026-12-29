@@ -201,3 +201,21 @@ template TAIConditionControllerBase::TAIConditionArg* TArray<TAIConditionControl
 
 // FUNCTION: SHH 0x10628a00 ??$UninitializedCopy@PAUTAIConditionArg@TAIConditionControllerBase@@PAU12@@opt@@YAXPAUTAIConditionArg@TAIConditionControllerBase@@00@Z // FUNCTION: SHH360 0x825ec900
 // FUNCTION: SHH 0x10628ac0 ??$MoveOpt@PAUTAIConditionArg@TAIConditionControllerBase@@PAU12@@detail@opt@@YAXPAUTAIConditionArg@TAIConditionControllerBase@@00U?$IsPODTag@$0A@@01@@Z // FUNCTION: SHH360 0x825ec820
+
+// Inline and compiler-generated functions emitted in this object.
+// FUNCTION: SHH360 0x825ec380 ?GetController@?$TControllerInterface@IUTAIConditionControllerBase@@@@QAAPAU?$TControllerInterface@HX@@XZ
+// FUNCTION: SHH360 0x825ec388 ?IsPtrType@?$type_utils@UTAIConditionArg@TAIConditionControllerBase@@@@SA_NXZ
+// FUNCTION: SHH360 0x825ec390 ?IsInGlobalHeap@?$type_utils@UTAIConditionArg@TAIConditionControllerBase@@@@SA_NABUTAIConditionArg@TAIConditionControllerBase@@@Z
+// FUNCTION: SHH360 0x825ec448 ??0TAIConditionArg@TAIConditionControllerBase@@QAA@XZ
+// FUNCTION: SHH360 0x825ec6a0 ??$placement_new@UTAIConditionArg@TAIConditionControllerBase@@U12@@@YAPAUTAIConditionArg@TAIConditionControllerBase@@PAXABU01@@Z
+// FUNCTION: SHH360 0x825ec7a8 ??$UninitializedCopyOpt@PAUTAIConditionArg@TAIConditionControllerBase@@PAU12@@detail@opt@@YAXPAUTAIConditionArg@TAIConditionControllerBase@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x825ec930 ??$Move@PAUTAIConditionArg@TAIConditionControllerBase@@PAU12@@opt@@YAXPAUTAIConditionArg@TAIConditionControllerBase@@00@Z
+// FUNCTION: SHH360 0x825ec960 ??_GTAIConditionControllerBase@@QAAPAXI@Z
+// FUNCTION: SHH360 0x825ec9b8 ??1?$TPropertyTemplateBase@U?$TProperty_GroupList@UTAIConditionArg@TAIConditionControllerBase@@@@UTAIConditionArg@TAIConditionControllerBase@@UTProperty_GroupInterface@@PAU23@@@UAA@XZ
+// FUNCTION: SHH360 0x825eca10 ??0?$TPropertyTemplateBase@U?$TProperty_GroupList@UTAIConditionArg@TAIConditionControllerBase@@@@UTAIConditionArg@TAIConditionControllerBase@@UTProperty_GroupInterface@@PAU23@@@QAA@XZ
+// FUNCTION: SHH360 0x825ecbf8 ?GetRTTIName@?$TProperty_GroupList@UTAIConditionArg@TAIConditionControllerBase@@@@SAPBDXZ
+// FUNCTION: SHH360 0x825ecc38 ?GetRTTI@?$TProperty_GroupList@UTAIConditionArg@TAIConditionControllerBase@@@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x825ecc70 ??A?$TArray@UTAIConditionArg@TAIConditionControllerBase@@@@QAAAAUTAIConditionArg@TAIConditionControllerBase@@H@Z
+// FUNCTION: SHH360 0x825ed140 ??0?$TProperty_GroupList@UTAIConditionArg@TAIConditionControllerBase@@@@QAA@PBDH@Z
+// FUNCTION: SHH360 0x825ed5a0 ??0?$TProperty_GroupList@UTAIConditionArg@TAIConditionControllerBase@@@@QAA@XZ
+// FUNCTION: SHH360 0x825eddf0 ??$Prop_AddGrpList_@UTAIConditionArg@TAIConditionControllerBase@@@TScriptDef@@QAAPAUTProperty@@PBDAAU?$TArray@UTAIConditionArg@TAIConditionControllerBase@@@@FG0H@Z

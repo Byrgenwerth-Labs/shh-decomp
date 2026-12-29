@@ -104,3 +104,6 @@ bool TAISensorCoverPoint::HintValidatorCallback(TAI* pAI, TAISensorHintBase* pSe
 
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x1068eef0 ??_GTAISensorCoverPoint@@UAEPAXI@Z // FUNCTION: SHH360 0x826381b0
+
+// Inline and compiler-generated functions emitted in this object.
+// FUNCTION: SHH360 0x82638198 ??1TAISensorCoverPoint@@UAA@XZ

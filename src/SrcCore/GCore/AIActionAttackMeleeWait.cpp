@@ -281,3 +281,6 @@ void TAIActionAttackMeleeWait::DebugText(TArray<TString>& debugText, TAI* pAI) c
 
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x10678700 ??_ETAIActionAttackMeleeWait@@UAEPAXI@Z // FUNCTION: SHH360 0x826290d0
+
+// Inline and compiler-generated functions emitted in this object.
+// FUNCTION: SHH360 0x82628d58 ?Get_InnerWaitRadius@TAIAttributes@@QAAMXZ

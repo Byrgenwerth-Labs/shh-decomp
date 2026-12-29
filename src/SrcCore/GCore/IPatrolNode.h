@@ -20,7 +20,7 @@ struct IPatrolNode : public IAIHint
 	virtual void HandleUseComplete(TAI* pAI); // override, ipatrolnode.cpp:56
 	virtual void Prop_Serialize(); // override, ipatrolnode.cpp:65
 	virtual void SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList); // vtbl slot 146, ipatrolnode.cpp:70
-	virtual const char* SlayEd_QueryDrawSpriteID(); // ipatrolnode.cpp:75
+	const char* SlayEd_QueryDrawSpriteID(); // ipatrolnode.cpp:75
 }; // sizeof 0x380
 
 #endif

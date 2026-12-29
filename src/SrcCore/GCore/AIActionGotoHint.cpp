@@ -377,3 +377,6 @@ void TAIActionGotoHint::DebugText(TArray<TString>& debugText, TAI* pAI) const //
 
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x1067c4f0 ??_GTAIActionGotoHint@@UAEPAXI@Z // FUNCTION: SHH360 0x8262bb68
+
+// Inline and compiler-generated functions emitted in this object.
+// FUNCTION: SHH360 0x8262b9b0 ?Set_SlideToFinalDest@TAIBrain@@QAAX_N@Z

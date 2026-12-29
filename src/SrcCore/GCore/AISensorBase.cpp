@@ -188,3 +188,6 @@ void TAISensorBase::NotifyDatabaseRefreshed() // FUNCTION: SHH 0x1068caf0 // FUN
 
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x1068cc20 ??_GTAISensorBase@@UAEPAXI@Z // FUNCTION: SHH360 0x82636ba0
+
+// Inline and compiler-generated functions emitted in this object.
+// FUNCTION: SHH360 0x826368a0 ?IsDoingHelplessAttack@TAIAttackMgr@@QAA_NXZ

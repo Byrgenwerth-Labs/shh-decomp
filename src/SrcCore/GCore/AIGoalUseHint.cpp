@@ -407,3 +407,11 @@ void TAIGoalUseHint::ClearTasks(bool bForceClear) // FUNCTION: SHH 0x1068bd00 //
 
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x1068c260 ??_ETAIGoalUseHint@@UAEPAXI@Z // FUNCTION: SHH360 0x82635bc8
+
+// Inline and compiler-generated functions emitted in this object.
+// FUNCTION: SHH360 0x826359c0 ?Set_TaskStatus@TAIBrain@@QAAXW4EAIMemoryFactTaskStatus@@@Z
+// FUNCTION: SHH360 0x826359c8 ?Set_ScriptedHint@TAIBrain@@QAAXH@Z
+// FUNCTION: SHH360 0x82635a18 ?Set_DestinationHint@TAIBrain@@QAAXPAUIAIHint@@@Z
+// FUNCTION: SHH360 0x82635b18 ??C?$IInstancePtr@UIAIHint@@@@QBAPAUIAIHint@@XZ
+// FUNCTION: SHH360 0x82635b20 ??$?9UIAIHint@@U0@@@YA_NABU?$IInstancePtr@UIAIHint@@@@0@Z
+// FUNCTION: SHH360 0x82635b78 ??$?8UIAIHint@@U0@@@YA_NABU?$IInstancePtr@UIAIHint@@@@0@Z

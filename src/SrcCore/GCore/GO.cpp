@@ -246,7 +246,7 @@ TDialogueEngine* TGO::Interface_DialogueEngine() // FUNCTION: SHH 0x10211490 // 
 
 
 
-const char* TGO::Interface_GetGameName() // FUNCTION: SHH 0x102114c0 // STUB: SHH360 0x823158d0
+const char* TGO::Interface_GetGameName() // FUNCTION: SHH 0x102114c0 // FUNCTION: SHH360 0x823158d0
 {
 	if (gGame && IStandard->base.pIF->pStaticParams)
 		return TGCoreInterface::GetGCoreInterface()->GetGameName();
@@ -256,7 +256,7 @@ const char* TGO::Interface_GetGameName() // FUNCTION: SHH 0x102114c0 // STUB: SH
 
 
 
-const char* TGO::Interface_GetVersionNumber() // FUNCTION: SHH 0x10211510 // STUB: SHH360 0x82315920
+const char* TGO::Interface_GetVersionNumber() // FUNCTION: SHH 0x10211510 // FUNCTION: SHH360 0x82315920
 {
 	if (gGame && IStandard->base.pIF->pStaticParams)
 		return TGCoreInterface::GetGCoreInterface()->GetVersionNumber();
@@ -2965,3 +2965,89 @@ template bool TArray<IInstancePtr<IObject> >::Contains(IInstancePtr<IObject> con
 // FUNCTION: SHH 0x1021d2c0 ?Idx@?$TArray@U?$IInstancePtr@UIObject@@@@@@QBEHABU?$IInstancePtr@UIObject@@@@@Z // FUNCTION: SHH360 0x82319968
 template int TArray<IInstancePtr<IObject> >::Idx(IInstancePtr<IObject> const&)const ;
 // FUNCTION: SHH 0x1021b730 ??8TRGBA@@QBE_NABU0@@Z
+
+// Inline and compiler-generated functions emitted in this object.
+// FUNCTION: SHH360 0x82315078 ??0TVectorP@@QAA@XZ
+// FUNCTION: SHH360 0x82315080 ??0TVectorP@@QAA@MMM@Z
+// FUNCTION: SHH360 0x82315090 ?LengthHorizSquared@TVector@@QBAMXZ
+// FUNCTION: SHH360 0x823152d8 ??0TAxisAngle@@QAA@ABUTVector@@M@Z
+// FUNCTION: SHH360 0x823152f8 ??0TRotation@@QAA@XZ
+// FUNCTION: SHH360 0x82315320 ??0TRotation@@QAA@ABU0@@Z
+// FUNCTION: SHH360 0x823154a0 ?Game@TEInterface@@QAAPAUTGameManager@@XZ
+// FUNCTION: SHH360 0x823154a8 ?SetPlayerTransform@IInstance@@SAXPBUTMatrix4@@@Z
+// FUNCTION: SHH360 0x823154b8 ?GetDetailedReaction@TGameInterface@@QAAAAUTReactionDescDetailed@@XZ
+// FUNCTION: SHH360 0x823154c0 ?Accum@TTimeProfile@TScriptDef@@QAAXMH@Z
+// FUNCTION: SHH360 0x823154f0 ??0SaveState@@QAA@_N000@Z
+// FUNCTION: SHH360 0x82315630 ??0TRFNormal@@QAA@XZ
+// FUNCTION: SHH360 0x82315650 ?SetNextIndex@TParticle@@QAAXG@Z
+// FUNCTION: SHH360 0x82315668 ?WasLastCutsceneSkipped@ICutscene@@SA_NXZ
+// FUNCTION: SHH360 0x82315678 ?GetTrueElapsed@TManager_Time@@QAAMXZ
+// FUNCTION: SHH360 0x82315680 ?GetModifiedElapsed@TManager_Time@@QAAMXZ
+// FUNCTION: SHH360 0x82315688 ?IsDebugTimeStepped@TManager_Time@@QAA_NXZ
+// FUNCTION: SHH360 0x82315690 ?TimeScaleSetOneTick@TManager_Time@@QAAXM@Z
+// FUNCTION: SHH360 0x823156a0 ?HashedInstances@TManager_Object@@QAAPAU?$THash@PAUIObject@@@@XZ
+// FUNCTION: SHH360 0x823156a8 ?GetCurrentParameterList@TGameManager@@SAAAU?$TArray@UTString@@@@XZ
+// FUNCTION: SHH360 0x823156b8 ??0TAttackCollisionBoneData@@QAA@XZ
+// FUNCTION: SHH360 0x823156c8 ?Set@TAttackCollisionBoneData@@QAAXPAUTRegisterCapsule@@0@Z
+// FUNCTION: SHH360 0x823156d8 ?SetNextIndex@TMatrix4Data@TMatrix4List@@QAAXH@Z
+// FUNCTION: SHH360 0x823156e0 ?GetPoolPointerMgr@TMatrix4List@@SAPAU?$TParticlePool@UTMatrix4Data@TMatrix4List@@@@XZ
+// FUNCTION: SHH360 0x82315850 ??_GTFontManager@@QAAPAXI@Z
+// FUNCTION: SHH360 0x823168c8 ??0TPropertyGroupInterface@@QAA@ABU0@@Z
+// FUNCTION: SHH360 0x823168d8 ??4TPropertyGroupInterface@@QAAAAU0@ABU0@@Z
+// FUNCTION: SHH360 0x82317b60 ??0TEventParams_HearNoise@@QAA@XZ
+// FUNCTION: SHH360 0x82317f38 ??0TFXParticleBasic@@QAA@XZ
+// FUNCTION: SHH360 0x82317f98 ??0TMatrix4Data@TMatrix4List@@QAA@XZ
+// FUNCTION: SHH360 0x82318078 ??0?$IInstancePtr@UIObject@@@@QAA@PAUIObject@@@Z
+// FUNCTION: SHH360 0x82318148 ?Length@?$TArray@USaveState@@@@QBAHXZ
+// FUNCTION: SHH360 0x82318150 ?End@?$TArray@USaveState@@@@QAAPAUSaveState@@XZ
+// FUNCTION: SHH360 0x82318168 ?Length@?$TArray@UTWorldTraceOutput@tests@physics@@@@QBAHXZ
+// FUNCTION: SHH360 0x82318170 ?IsPtrType@?$type_utils@PAUTString@@@@SA_NXZ
+// FUNCTION: SHH360 0x82318178 ?IsInGlobalHeap@?$type_utils@PAUTString@@@@SA_NPBUTString@@@Z
+// FUNCTION: SHH360 0x82318180 ?IsPtrType@?$type_utils@U?$IInstancePtr@UIObject@@@@@@SA_NXZ
+// FUNCTION: SHH360 0x82318188 ?IsInGlobalHeap@?$type_utils@U?$IInstancePtr@UIObject@@@@@@SA_NABU?$IInstancePtr@UIObject@@@@@Z
+// FUNCTION: SHH360 0x82318190 ?IsPtrType@?$type_utils@USaveState@@@@SA_NXZ
+// FUNCTION: SHH360 0x82318198 ?IsInGlobalHeap@?$type_utils@USaveState@@@@SA_NABUSaveState@@@Z
+// FUNCTION: SHH360 0x82318270 ??0?$IInstancePtr@UIObject@@@@QAA@ABU0@@Z
+// FUNCTION: SHH360 0x82318280 ??$?8UIObject@@U0@@@YA_NABU?$IInstancePtr@UIObject@@@@0@Z
+// FUNCTION: SHH360 0x823182d0 ?Begin@?$TArray@USaveState@@@@QAAPAUSaveState@@XZ
+// FUNCTION: SHH360 0x82318418 ?Allocate@?$TArray@U?$IInstancePtr@UIObject@@@@@@CAPAU?$IInstancePtr@UIObject@@@@H@Z
+// FUNCTION: SHH360 0x82318468 ??$DestroyOpt@PAUSaveState@@@detail@opt@@YAXPAUSaveState@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82318470 ??$UninitializedCopyOpt@PAPAUTString@@PAPAU1@@detail@opt@@YAXPAPAUTString@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82318498 ??4?$IInstancePtr@UIObject@@@@QAAAAU0@ABU0@@Z
+// FUNCTION: SHH360 0x823184a8 ??$MoveOpt@PAUTString@@@detail@opt@@YAXPAPAUTString@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x823184c8 ??$placement_new@U?$IInstancePtr@UIObject@@@@U1@@@YAPAU?$IInstancePtr@UIObject@@@@PAXABU0@@Z
+// FUNCTION: SHH360 0x823184e8 ??$placement_new@USaveState@@U1@@@YAPAUSaveState@@PAXABU0@@Z
+// FUNCTION: SHH360 0x82318548 ??0TWorldTraceOutput@tests@physics@@QAA@XZ
+// FUNCTION: SHH360 0x82318a88 ??0TGHealth@@QAA@ABU0@@Z
+// FUNCTION: SHH360 0x82318ab0 ??4TGHealth@@QAAAAU0@ABU0@@Z
+// FUNCTION: SHH360 0x82319680 ??1?$TParticlePool@UTFXParticleBasic@@@@QAA@XZ
+// FUNCTION: SHH360 0x82319880 ??A?$TArray@PAUIObject@@@@QBAABQAUIObject@@H@Z
+// FUNCTION: SHH360 0x82319900 ??B?$IInstancePtr@UIObject@@@@QBAPAUIObject@@XZ
+// FUNCTION: SHH360 0x82319908 ??C?$IInstancePtr@UIObject@@@@QBAPAUIObject@@XZ
+// FUNCTION: SHH360 0x82319910 ?Back@?$TArray@USaveState@@@@QAAAAUSaveState@@XZ
+// FUNCTION: SHH360 0x82319920 ??A?$TArray@UTWorldTraceOutput@tests@physics@@@@QAAAAUTWorldTraceOutput@tests@physics@@H@Z
+// FUNCTION: SHH360 0x82319928 ??$?8UIObject@@@@YA_NABU?$IInstancePtr@UIObject@@@@PAUIObject@@@Z
+// FUNCTION: SHH360 0x823199e0 ??$Destroy@PAUSaveState@@@opt@@YAXPAUSaveState@@0@Z
+// FUNCTION: SHH360 0x82319a90 ??$UninitializedCopy@PAPAUTString@@PAPAU1@@opt@@YAXPAPAUTString@@00@Z
+// FUNCTION: SHH360 0x82319ab8 ??$Move@PAPAUTString@@PAPAU1@@opt@@YAXPAPAUTString@@00@Z
+// FUNCTION: SHH360 0x82319ad8 ??$UninitializedCopyOpt@PAU?$IInstancePtr@UIObject@@@@PAU1@@detail@opt@@YAXPAU?$IInstancePtr@UIObject@@@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82319b08 ??$UninitializedCopyOpt@PAUSaveState@@PAU1@@detail@opt@@YAXPAUSaveState@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82319b50 ??$MoveOpt@PAU?$IInstancePtr@UIObject@@@@PAU1@@detail@opt@@YAXPAU?$IInstancePtr@UIObject@@@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82319b80 ??$MoveOpt@PAUSaveState@@PAU1@@detail@opt@@YAXPAUSaveState@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82319bc8 ?Normal@@YA?AUTVector@@ABU1@@Z
+// FUNCTION: SHH360 0x82319c28 ?InitPool@TMatrix4List@@SA_NG@Z
+// FUNCTION: SHH360 0x8231aab0 ??0?$TParticlePool@UTFXParticleBasic@@@@QAA@H@Z
+// FUNCTION: SHH360 0x8231aae8 ?Clear@?$TArray@UTVector@@@@QAAXXZ
+// FUNCTION: SHH360 0x8231af30 ?Erase@?$TArray@U?$IInstancePtr@UIObject@@@@@@QAAXPAU?$IInstancePtr@UIObject@@@@0@Z
+// FUNCTION: SHH360 0x8231afd8 ??$UninitializedCopy@PAU?$IInstancePtr@UIObject@@@@PAU1@@opt@@YAXPAU?$IInstancePtr@UIObject@@@@00@Z
+// FUNCTION: SHH360 0x8231b008 ??$UninitializedCopy@PAUSaveState@@PAU1@@opt@@YAXPAUSaveState@@00@Z
+// FUNCTION: SHH360 0x8231b058 ??$Move@PAU?$IInstancePtr@UIObject@@@@PAU1@@opt@@YAXPAU?$IInstancePtr@UIObject@@@@00@Z
+// FUNCTION: SHH360 0x8231b088 ??$Move@PAUSaveState@@PAU1@@opt@@YAXPAUSaveState@@00@Z
+// FUNCTION: SHH360 0x8231b338 ?RemoveItem@?$TArray@PAUTString@@@@QAA_NABQAUTString@@@Z
+// FUNCTION: SHH360 0x8231b3c8 ?Remove@?$TArray@H@@QAA_NH@Z
+// FUNCTION: SHH360 0x8231b470 ?Erase@?$TArray@USaveState@@@@QAAXPAUSaveState@@@Z
+// FUNCTION: SHH360 0x8231b5c8 ?MoveToNewBuffer@?$TArray@U?$IInstancePtr@UIObject@@@@@@AAAXXZ
+// FUNCTION: SHH360 0x8231b710 ?SetAllocLength@?$TArray@U?$IInstancePtr@UIObject@@@@@@QAAXH@Z
+// FUNCTION: SHH360 0x8231be08 ?RemoveItem@?$TArray@U?$IInstancePtr@UIObject@@@@@@QAA_NABU?$IInstancePtr@UIObject@@@@@Z
+// FUNCTION: SHH360 0x8231be80 ?Expand@?$TArray@U?$IInstancePtr@UIObject@@@@@@AAAXH@Z
+// FUNCTION: SHH360 0x8231dea0 ?Add@?$TArray@U?$IInstancePtr@UIObject@@@@@@QAAHABU?$IInstancePtr@UIObject@@@@@Z

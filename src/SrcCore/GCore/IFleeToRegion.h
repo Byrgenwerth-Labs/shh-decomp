@@ -25,7 +25,7 @@ struct IFleeToRegion : public IAIHintRegion
 	virtual bool GetUsageParams(TAI* pAI, const THintUsageRequest& request, THintUsageResponse& response); // override, ifleetoregion.cpp:136
 	virtual void Prop_Serialize(); // override, ifleetoregion.cpp:104
 	virtual void SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList); // override, ifleetoregion.cpp:167
-	virtual const char* SlayEd_QueryDrawSpriteID(); // ifleetoregion.cpp:172
+	const char* SlayEd_QueryDrawSpriteID(); // ifleetoregion.cpp:172
 protected:
 	bool GetRandomPosition(TVector& vPosition); // ifleetoregion.cpp:153
 }; // sizeof 0x3B0

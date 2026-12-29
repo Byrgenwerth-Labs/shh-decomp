@@ -64,3 +64,6 @@ bool TAISensorSquadAggression::UpdateSensor() // FUNCTION: SHH 0x10694120 // FUN
 
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x10694230 ??_GTAISensorSquadAggression@@UAEPAXI@Z // FUNCTION: SHH360 0x8263bc88
+
+// Inline and compiler-generated functions emitted in this object.
+// FUNCTION: SHH360 0x8263bbb0 ??1TAISensorSquadAggression@@UAA@XZ

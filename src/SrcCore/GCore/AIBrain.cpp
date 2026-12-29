@@ -289,3 +289,15 @@ template void TArray<TAIBrain::TDebugLine>::OnHeapSwitch();
 // FUNCTION: SHH 0x105f58e0 ?OnHeapReset@?$TArray@UTDebugLine@TAIBrain@@@@UAEXXZ // FUNCTION: SHH360 0x825c7ca0
 template void TArray<TAIBrain::TDebugLine>::OnHeapReset();
 // FUNCTION: SHH 0x105f59c0 ??_E?$TArray@UTDebugLine@TAIBrain@@@@UAEPAXI@Z // FUNCTION: SHH360 0x825c7d08
+
+// Inline and compiler-generated functions emitted in this object.
+// FUNCTION: SHH360 0x825c7938 ??0THintUsageResponse@@QAA@XZ
+// FUNCTION: SHH360 0x825c79e0 ??0?$IInstancePtr@UIAIHint@@@@QAA@H@Z
+// FUNCTION: SHH360 0x825c79e8 ??4?$IInstancePtr@UIAIHint@@@@QAAAAU0@PAUIAIHint@@@Z
+// FUNCTION: SHH360 0x825c7a40 ??0?$IInstancePtr@UIPatrolPath@@@@QAA@H@Z
+// FUNCTION: SHH360 0x825c7a48 ??1?$IInstancePtr@UIPatrolPath@@@@QAA@XZ
+// FUNCTION: SHH360 0x825c7a50 ??4?$IInstancePtr@UIPatrolPath@@@@QAAAAU0@PAUIPatrolPath@@@Z
+// FUNCTION: SHH360 0x825c7aa8 ?Begin@?$TArray@UTDebugLine@TAIBrain@@@@QAAPAUTDebugLine@TAIBrain@@XZ
+// FUNCTION: SHH360 0x825c7ab0 ??$DestroyOpt@PAUTDebugLine@TAIBrain@@@detail@opt@@YAXPAUTDebugLine@TAIBrain@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x825c7b00 ?End@?$TArray@UTDebugLine@TAIBrain@@@@QAAPAUTDebugLine@TAIBrain@@XZ
+// FUNCTION: SHH360 0x825c7b20 ??$Destroy@PAUTDebugLine@TAIBrain@@@opt@@YAXPAUTDebugLine@TAIBrain@@0@Z

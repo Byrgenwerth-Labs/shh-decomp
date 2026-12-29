@@ -712,7 +712,11 @@ struct IUIManager : public IEntity
 	UILanguage GetUILanguage() const;
 	UIPlatform GetUIPlatform() const;
 	UIAspectRatio GetUIAspectRatio() const;
+#ifdef _XBOX
+	virtual TUIElement* ConstructCustomElements(TXMLPropertyFormatter& f, const char* name, bool bSerialize);
+#else
 	virtual TUIElement* ConstructCustomElements(TXMLPropertyFormatter& f, const char* name, bool bSerialize, TUIScreen* pScreen);
+#endif
 	virtual TUIScreen* ConstructCustomScreens(TXMLPropertyFormatter& f, const char* name, TUIScreenList* pScreenList, bool bSerialize);
 	virtual TUIController* ConstructCustomControllers(TXMLPropertyFormatter& f, const char* name, TUIController* pParent, TUIScreen* pScreen, bool bSerialize);
 	virtual TUIScreenItem* ConstructCustomScreenItems(TXMLPropertyFormatter& f, const char* name, TUIScreenItem* pParent, TUIScreen* pScreen, bool bSerialize);
@@ -791,7 +795,9 @@ struct ILoadingScreenManager : public IUIManager
 	virtual void LoadingScreen_Disable();
 	virtual void LoadingScreen_Destroy();
 	virtual int Get2DRenderList(bool bPost3D);
+#ifndef _XBOX
 	virtual void CleanupSingleton();
+#endif
 protected:
 	virtual bool LoadingScreen_Init();
 private:

@@ -241,3 +241,8 @@ bool TAIGoalAttackOpportunity::OpportunityStillExists() // FUNCTION: SHH 0x10685
 // FUNCTION: SHH 0x10685880 ?HandleBuildPlanFailure@TAIGoalBase@@UAEXXZ
 // FUNCTION: SHH 0x106858b0 ?UpdateTaskStatus@TAIGoalBase@@UAEXXZ // FUNCTION: SHH360 0x82631b70
 // FUNCTION: SHH 0x10685900 ?GetAttackObject@IAttackOpportunity@@QAE?AU?$IInstancePtr@UIObject@@@@XZ // FUNCTION: SHH360 0x82631e18
+
+// Inline and compiler-generated functions emitted in this object.
+// FUNCTION: SHH360 0x82631b10 ?Set_ScriptedTargetObject@TAIBrain@@QAAXI@Z
+// FUNCTION: SHH360 0x82631b18 ?GetMode@IAttackOpportunity@@QAA?AW4EAIAttackOpMode@1@XZ
+// FUNCTION: SHH360 0x82631b78 ??1TAIGoalAttackOpportunity@@UAA@XZ

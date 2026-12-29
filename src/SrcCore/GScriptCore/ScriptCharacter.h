@@ -159,12 +159,12 @@ namespace scripting
 {
 struct TScriptCharacter : public TRTTI
 {
-	static TTypeInfoPrim GetRTTI() { return TTypeInfoPrim("TScriptCharacter", sizeof("TScriptCharacter"), 0); }
-	virtual TTypeInfoPrim GetTypeInfo() const { return GetRTTI(); } // FUNCTION: SHH 0x1119d5d0 // STUB: SHH360 0x827f8a30
-	typedef TRTTI Parent;
-	virtual bool IsTypeOf(TTypeInfoPrim aTypeInfo) const { return GetRTTI() == aTypeInfo || TRTTI::IsTypeOf(aTypeInfo); } // FUNCTION: SHH 0x108d0670 // STUB: SHH360 0x827f8a68
-	virtual TTypeInfoPrim GetParentTypeInfo() const { return Parent::GetRTTI(); } // FUNCTION: SHH 0x1119d600 // FUNCTION: SHH360 0x827f8b00
-	virtual const char* GetTypeName() { return "TScriptCharacter"; } // FUNCTION: SHH 0x1119d630 // FUNCTION: SHH360 0x827f8918
+	SCRIPT_RTTI_DECLARE(TScriptCharacter, TRTTI)
+	// FUNCTION: SHH360 0x827f8908
+	// FUNCTION: SHH 0x1119d5d0 // FUNCTION: SHH360 0x827f8a30
+	// FUNCTION: SHH 0x108d0670 // FUNCTION: SHH360 0x827f8a68
+	// FUNCTION: SHH 0x1119d600 // FUNCTION: SHH360 0x827f8b00
+	// FUNCTION: SHH 0x1119d630 // FUNCTION: SHH360 0x827f8918
 	virtual void InitLevelSpecific() {} // FUNCTION: SHH 0x108d0090 // FUNCTION: SHH360 0x827f8928
 	virtual void OnMapUnload();
 	virtual void InitInLevel();
@@ -313,7 +313,7 @@ public: TSequence* GetPrimarySequence() const { return m_sequences[0]; }
 	void Setup3AnimBlend(float ratio); void Setup4AnimAndCenterBlend(float movex, float movey, float& lastx, float& lasty, float innerRadius, float elapsed, float smoothness);
 	void SetIMSReturnSeq(short retSeq);
 	short GetIMSReturnSeq();
-	int GetAnimTick(int slot) const { return static_cast<int>(GetSeqPtrAtSlot(slot)->GetRemappedAnimationFrame(m_frameManagers[slot].GetFrame())); } // FUNCTION: SHH 0x10197cb0 // STUB: SHH360 0x822a12b8
+	int GetAnimTick(int slot) const { return static_cast<int>(GetSeqPtrAtSlot(slot)->GetRemappedAnimationFrame(m_frameManagers[slot].GetFrame())); } // FUNCTION: SHH 0x10197cb0 // FUNCTION: SHH360 0x822a12b8
 	int GetTweenTick(int slot) const { if (m_frameManagers[slot].IsTweening() && m_frameManagers[slot].GetTweenAnimSpeed() == 0.0f) return TTickTime::TimeToTicks(m_frameManagers[slot].GetTween() - m_frameManagers[slot].GetTweenLength()); else return static_cast<int>(m_frameManagers[slot].GetFrame()); } // FUNCTION: SHH 0x105b1e90 // FUNCTION: SHH360 0x825903e0
 	int Sequence_GetTweenTick(int slot);
 	float Sequence_GetTime(int slot);
@@ -600,8 +600,10 @@ public:
 	int wallSplat;
 	short imsReturnSeq;
 	scripting::TScriptCharacter::ReplicatedControls replicatedControls;
-	// Retail derived constructors place their first member at offset 0xB00.
+#ifndef _XBOX
+	// PC derived constructors place their first member at offset 0xB00.
 	unsigned char unkAFC[4];
+#endif
 	virtual void InitLocals();
 	bool GetVariable(const TIDString& varName, int& nValue);
 	bool SetVariable(const TIDString& varName, int nValue);

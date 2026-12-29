@@ -33,8 +33,9 @@ void TAnimatedCameraPotentialPathSet::AddPotentialPath(const TAnimatedCameraPote
 }
 #include "ScriptTimer.h"
 #include "../GCore/GObjects/GameCharState.h"
-
-
+#ifdef _XBOX
+#include "StdBitField.h"
+#endif
 namespace scripting
 {
 // GLOBAL: SHH 0x11eb36a0
@@ -43,7 +44,6 @@ TSequence** TSequenceTable::m_table;
 int TSequenceTable::m_numSequences;
 // GLOBAL: SHH 0x11eb36a8
 bool TSequenceTable::m_initted;
-
 
 void TSequenceTable::Init() // FUNCTION: SHH 0x111a52e0 // FUNCTION: SHH360 0x827fa858
 {
@@ -593,7 +593,7 @@ TSequence::TSequence(short& seqIndex, const TTypeInfoPrim& ownerType) // FUNCTIO
 	m_sequenceList = this;
 }
 
-void TSequence::Trans(TAnimFrameManager& frameManager, int tweenTicks, int skipTicks, int defaultTweenOutLength, float tweenAnimSpeed) // FUNCTION: SHH 0x111a6880 // STUB: SHH360 0x827fbb38
+void TSequence::Trans(TAnimFrameManager& frameManager, int tweenTicks, int skipTicks, int defaultTweenOutLength, float tweenAnimSpeed) // FUNCTION: SHH 0x111a6880 // FUNCTION: SHH360 0x827fbb38
 {
 	ASSERT(m_frameEvents.Length() > 0);
 
@@ -938,7 +938,7 @@ void TSequence::RunCharEventManagers(TScriptCharacter* c, int startFrame, int en
 }
 
 
-void TSequence::Tick(TScriptCharacter* c, int sequenceSlot, TAnimFrameManager& frameManager, float& elapsed) // FUNCTION: SHH 0x111a6dc0 // STUB: SHH360 0x827fe630
+void TSequence::Tick(TScriptCharacter* c, int sequenceSlot, TAnimFrameManager& frameManager, float& elapsed) // FUNCTION: SHH 0x111a6dc0 // FUNCTION: SHH360 0x827fe630
 {
 	if (GetSequenceDuration() <= 0.0)
 		elapsed = 0.0f;
@@ -1048,7 +1048,7 @@ void TSequence::Tick(TScriptCharacter* c, int sequenceSlot, TAnimFrameManager& f
 }
 
 
-void TSequence::SequenceEditorTick(TScriptCharacter* c, int sequenceSlot, TAnimFrameManager& frameManager, float& elapsed) // FUNCTION: SHH 0x111a7340 // STUB: SHH360 0x827fcaa0
+void TSequence::SequenceEditorTick(TScriptCharacter* c, int sequenceSlot, TAnimFrameManager& frameManager, float& elapsed) // FUNCTION: SHH 0x111a7340 // FUNCTION: SHH360 0x827fcaa0
 {
 	if (GetSequenceDuration() <= 0.0)
 		elapsed = 0.0f;
@@ -1165,7 +1165,7 @@ int TSequence::GetEventBlockAtAnimTime(float animTime) const // FUNCTION: SHH 0x
 
 
 
-void TSequence::RunSpecialEvents(int frame, int frameEventIndex, int sequenceSlot, TScriptCharacter* c) // FUNCTION: SHH 0x111a78a0 // STUB: SHH360 0x827fd9d8
+void TSequence::RunSpecialEvents(int frame, int frameEventIndex, int sequenceSlot, TScriptCharacter* c) // FUNCTION: SHH 0x111a78a0 // FUNCTION: SHH360 0x827fd9d8
 {
 	if (frame >= 0 && m_slot == sequenceSlot)
 	{
@@ -1572,3 +1572,91 @@ template void TArray<scripting::TSequenceEvent<scripting::TAnimEventCondition> >
 // FUNCTION: SHH 0x111ac160 ??$_Rotate@PAU?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@HU12@@std@@YAXPAU?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@00PAH0@Z // Verify the VC8 sort instantiation against retail. // FUNCTION: SHH360 0x827fb940
 // FUNCTION: SHH 0x111a9f60 ??$FindNextEventTime@U?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@@scripting@@YAHAAHABU?$TArray@U?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@@@M_N@Z // FUNCTION: SHH360 0x827fbec8
 template int scripting::FindNextEventTime<scripting::TSequenceEvent<scripting::TFrameRangeCondition> >(int&, const TArray<scripting::TSequenceEvent<scripting::TFrameRangeCondition> >&, float, bool);
+
+// Inline and compiler-generated functions emitted in this object.
+// FUNCTION: SHH360 0x827fa418 ??0TFrameRangeCondition@scripting@@QAA@HHH@Z
+// FUNCTION: SHH360 0x827fa440 ?IsMiniTween@TFrameRangeCondition@scripting@@QBA_NXZ
+// FUNCTION: SHH360 0x827fa450 ?IsLinker@TFrameRangeCondition@scripting@@QBA_NXZ
+// FUNCTION: SHH360 0x827fa560 ?GetDefaultTweenOutLength@TAnimFrameManager@scripting@@QBAMXZ
+// FUNCTION: SHH360 0x827fa568 ?IsLooping@TAnimFrameManager@scripting@@QBA_NXZ
+// FUNCTION: SHH360 0x827fa570 ?SetLooping@TAnimFrameManager@scripting@@QAAX_N@Z
+// FUNCTION: SHH360 0x827fa578 ?SetLastFrameEvent@TAnimFrameManager@scripting@@QAAXH@Z
+// FUNCTION: SHH360 0x827fa580 ?GetLastFrameEvent@TAnimFrameManager@scripting@@QAAHXZ
+// FUNCTION: SHH360 0x827fa588 ?GetSequenceDuration@TSequence@scripting@@QBAMXZ
+// FUNCTION: SHH360 0x827fa5c8 ?SetLengthModBegin@TSequence@scripting@@QAAXH@Z
+// FUNCTION: SHH360 0x827fa5e8 ?GetNextJumpDur@TSequence@scripting@@IAAHXZ
+// FUNCTION: SHH360 0x827fa5f0 ?GetLengthModSpeed@TScriptCharacter@scripting@@QAAMXZ
+// FUNCTION: SHH360 0x827fa5f8 ?GetCurrentlyEvaluatingSlot@TScriptCharacter@scripting@@SAHXZ
+// FUNCTION: SHH360 0x827fa608 ?ClearTransed@TScriptCharacter@scripting@@SAXXZ
+// FUNCTION: SHH360 0x827fb270 ??0?$TSequenceEvent@UTAnimEventCondition@scripting@@@scripting@@QAA@UTAnimEventCondition@1@P6AXPAUTSequence@1@PAUTScriptCharacter@1@@Z@Z
+// FUNCTION: SHH360 0x827fb280 ?Execute@?$TSequenceEvent@UTAnimEventCondition@scripting@@@scripting@@QBAXPAUTSequence@2@PAUTScriptCharacter@2@@Z
+// FUNCTION: SHH360 0x827fb2a8 ??0?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@QAA@UTFrameRangeCondition@1@P6AXPAUTSequence@1@PAUTScriptCharacter@1@@Z@Z
+// FUNCTION: SHH360 0x827fb308 ?Execute@?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@QBAXPAUTSequence@2@PAUTScriptCharacter@2@@Z
+// FUNCTION: SHH360 0x827fb388 ?OnHeapSwitch@?$TArray@U?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@@@UAAXXZ
+// FUNCTION: SHH360 0x827fb3a8 ?Length@?$TArray@U?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@@@QBAHXZ
+// FUNCTION: SHH360 0x827fb3b0 ?Begin@?$TArray@U?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@@@QAAPAU?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@XZ
+// FUNCTION: SHH360 0x827fb3b8 ?Begin@?$TArray@U?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@@@QBAPBU?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@XZ
+// FUNCTION: SHH360 0x827fb3c0 ?End@?$TArray@U?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@@@QAAPAU?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@XZ
+// FUNCTION: SHH360 0x827fb3d8 ?End@?$TArray@U?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@@@QBAPBU?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@XZ
+// FUNCTION: SHH360 0x827fb448 ?OnHeapSwitch@?$TArray@U?$TSequenceEvent@UTAnimEventCondition@scripting@@@scripting@@@@UAAXXZ
+// FUNCTION: SHH360 0x827fb468 ?Length@?$TArray@U?$TSequenceEvent@UTAnimEventCondition@scripting@@@scripting@@@@QBAHXZ
+// FUNCTION: SHH360 0x827fb4c8 ?OnHeapSwitch@?$TArray@UTLinkedSequence@scripting@@@@UAAXXZ
+// FUNCTION: SHH360 0x827fb4e8 ?Length@?$TArray@UTLinkedSequence@scripting@@@@QBAHXZ
+// FUNCTION: SHH360 0x827fb4f0 ?IsPtrType@?$type_utils@U?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@@@SA_NXZ
+// FUNCTION: SHH360 0x827fb4f8 ?IsInGlobalHeap@?$type_utils@U?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@@@SA_NABU?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@@Z
+// FUNCTION: SHH360 0x827fb500 ?IsPtrType@?$type_utils@U?$TSequenceEvent@UTAnimEventCondition@scripting@@@scripting@@@@SA_NXZ
+// FUNCTION: SHH360 0x827fb508 ?IsInGlobalHeap@?$type_utils@U?$TSequenceEvent@UTAnimEventCondition@scripting@@@scripting@@@@SA_NABU?$TSequenceEvent@UTAnimEventCondition@scripting@@@scripting@@@Z
+// FUNCTION: SHH360 0x827fb620 ?Begin@?$TArray@U?$TSequenceEvent@UTAnimEventCondition@scripting@@@scripting@@@@QAAPAU?$TSequenceEvent@UTAnimEventCondition@scripting@@@scripting@@XZ
+// FUNCTION: SHH360 0x827fb628 ?End@?$TArray@U?$TSequenceEvent@UTAnimEventCondition@scripting@@@scripting@@@@QAAPAU?$TSequenceEvent@UTAnimEventCondition@scripting@@@scripting@@XZ
+// FUNCTION: SHH360 0x827fb6c8 ?Begin@?$TArray@UTLinkedSequence@scripting@@@@QAAPAUTLinkedSequence@scripting@@XZ
+// FUNCTION: SHH360 0x827fb6d0 ?End@?$TArray@UTLinkedSequence@scripting@@@@QAAPAUTLinkedSequence@scripting@@XZ
+// FUNCTION: SHH360 0x827fb710 ??$DestroyOpt@PAU?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@@detail@opt@@YAXPAU?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x827fb740 ??$DestroyOpt@PAU?$TSequenceEvent@UTAnimEventCondition@scripting@@@scripting@@@detail@opt@@YAXPAU?$TSequenceEvent@UTAnimEventCondition@scripting@@@scripting@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x827fb748 ??$DestroyOpt@PAUTLinkedSequence@scripting@@@detail@opt@@YAXPAUTLinkedSequence@scripting@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x827fb750 ??$_Checked_base@PAU?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@@std@@YAPAU?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@AAPAU12@U_Unchanged_checked_iterator_base_type_tag@0@@Z
+// FUNCTION: SHH360 0x827fb758 ??R?$TSortEvents@U?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@@scripting@@QBA_NABU?$TSequenceEvent@UTFrameRangeCondition@scripting@@@1@0@Z
+// FUNCTION: SHH360 0x827fb778 ??0?$pair@PAU?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@PAU12@@std@@QAA@ABQAU?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@0@Z
+// FUNCTION: SHH360 0x827fb790 ??$placement_new@U?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@U12@@@YAPAU?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@PAXABU01@@Z
+// FUNCTION: SHH360 0x827fb7e8 ??$placement_new@U?$TSequenceEvent@UTAnimEventCondition@scripting@@@scripting@@U12@@@YAPAU?$TSequenceEvent@UTAnimEventCondition@scripting@@@scripting@@PAXABU01@@Z
+// FUNCTION: SHH360 0x827fb810 ??$_Dist_type@PAU?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@@std@@YAPAHPAU?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@@Z
+// FUNCTION: SHH360 0x827fb818 ??$_Val_type@PAU?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@@std@@YAPAU?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@PAU12@@Z
+// FUNCTION: SHH360 0x827fb820 ??$swap@U?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@@std@@YAXAAU?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@0@Z
+// FUNCTION: SHH360 0x827fb888 ??$_Iter_cat@PAU?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@@std@@YA?AUrandom_access_iterator_tag@0@ABQAU?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@@Z
+// FUNCTION: SHH360 0x827fb890 ??$_Push_heap@PAU?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@HU12@U?$TSortEvents@U?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@@2@@std@@YAXPAU?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@HHU12@U?$TSortEvents@U?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@@2@@Z
+// FUNCTION: SHH360 0x827fba58 ?IsLoopingByDefault@TSequence@scripting@@QBA_NXZ
+// FUNCTION: SHH360 0x827fbeb0 ??A?$TArray@U?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@@@QAAAAU?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@H@Z
+// FUNCTION: SHH360 0x827fbeb8 ??A?$TArray@U?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@@@QBAABU?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@H@Z
+// FUNCTION: SHH360 0x827fbec0 ??A?$TArray@U?$TSequenceEvent@UTAnimEventCondition@scripting@@@scripting@@@@QAAAAU?$TSequenceEvent@UTAnimEventCondition@scripting@@@scripting@@H@Z
+// FUNCTION: SHH360 0x827fc0e0 ??$Destroy@PAU?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@@opt@@YAXPAU?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@0@Z
+// FUNCTION: SHH360 0x827fc0e8 ??$Destroy@PAU?$TSequenceEvent@UTAnimEventCondition@scripting@@@scripting@@@opt@@YAXPAU?$TSequenceEvent@UTAnimEventCondition@scripting@@@scripting@@0@Z
+// FUNCTION: SHH360 0x827fc0f0 ??$Destroy@PAUTLinkedSequence@scripting@@@opt@@YAXPAUTLinkedSequence@scripting@@0@Z
+// FUNCTION: SHH360 0x827fc0f8 ??$_Checked_base@PAU?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@@std@@YAPAU?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@AAPAU12@@Z
+// FUNCTION: SHH360 0x827fc1a0 ??$UninitializedCopyOpt@PAU?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@PAU12@@detail@opt@@YAXPAU?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x827fc2a0 ??$UninitializedCopyOpt@PAU?$TSequenceEvent@UTAnimEventCondition@scripting@@@scripting@@PAU12@@detail@opt@@YAXPAU?$TSequenceEvent@UTAnimEventCondition@scripting@@@scripting@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x827fc2d8 ??$MoveOpt@PAU?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@PAU12@@detail@opt@@YAXPAU?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x827fc328 ??$MoveOpt@PAU?$TSequenceEvent@UTAnimEventCondition@scripting@@@scripting@@PAU12@@detail@opt@@YAXPAU?$TSequenceEvent@UTAnimEventCondition@scripting@@@scripting@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x827fc360 ??$iter_swap@PAU?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@PAU12@@std@@YAXPAU?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@0@Z
+// FUNCTION: SHH360 0x827fc3c8 ??$_Med3@PAU?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@U?$TSortEvents@U?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@@2@@std@@YAXPAU?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@00U?$TSortEvents@U?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@@2@@Z
+// FUNCTION: SHH360 0x827fc5e8 ??$_Rotate@PAU?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@@std@@YAXPAU?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@00Urandom_access_iterator_tag@0@@Z
+// FUNCTION: SHH360 0x827fc5f8 ??$_Pop_heap@PAU?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@HU12@U?$TSortEvents@U?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@@2@@std@@YAXPAU?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@00U12@U?$TSortEvents@U?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@@2@PAH@Z
+// FUNCTION: SHH360 0x827fd370 ??1?$TArray@U?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@@@UAA@XZ
+// FUNCTION: SHH360 0x827fd3e8 ?OnHeapReset@?$TArray@U?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@@@UAAXXZ
+// FUNCTION: SHH360 0x827fd450 ??1?$TArray@U?$TSequenceEvent@UTAnimEventCondition@scripting@@@scripting@@@@UAA@XZ
+// FUNCTION: SHH360 0x827fd4c8 ?OnHeapReset@?$TArray@U?$TSequenceEvent@UTAnimEventCondition@scripting@@@scripting@@@@UAAXXZ
+// FUNCTION: SHH360 0x827fd530 ??1?$TArray@UTLinkedSequence@scripting@@@@UAA@XZ
+// FUNCTION: SHH360 0x827fd5a8 ?OnHeapReset@?$TArray@UTLinkedSequence@scripting@@@@UAAXXZ
+// FUNCTION: SHH360 0x827fd610 ??_G?$TArray@U?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@@@UAAPAXI@Z
+// FUNCTION: SHH360 0x827fd660 ??_G?$TArray@U?$TSequenceEvent@UTAnimEventCondition@scripting@@@scripting@@@@UAAPAXI@Z
+// FUNCTION: SHH360 0x827fd6b0 ??_G?$TArray@UTLinkedSequence@scripting@@@@UAAPAXI@Z
+// FUNCTION: SHH360 0x827fd700 ??$UninitializedCopy@PAU?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@PAU12@@opt@@YAXPAU?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@00@Z
+// FUNCTION: SHH360 0x827fd750 ??$UninitializedCopy@PAU?$TSequenceEvent@UTAnimEventCondition@scripting@@@scripting@@PAU12@@opt@@YAXPAU?$TSequenceEvent@UTAnimEventCondition@scripting@@@scripting@@00@Z
+// FUNCTION: SHH360 0x827fd790 ??$Move@PAU?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@PAU12@@opt@@YAXPAU?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@00@Z
+// FUNCTION: SHH360 0x827fd7e0 ??$Move@PAU?$TSequenceEvent@UTAnimEventCondition@scripting@@@scripting@@PAU12@@opt@@YAXPAU?$TSequenceEvent@UTAnimEventCondition@scripting@@@scripting@@00@Z
+// FUNCTION: SHH360 0x827fd8d0 ??$_Make_heap@PAU?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@HU12@U?$TSortEvents@U?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@@2@@std@@YAXPAU?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@0U?$TSortEvents@U?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@@2@PAH0@Z
+// FUNCTION: SHH360 0x827fd960 ??$rotate@PAU?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@@std@@YAXPAU?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@00@Z
+// FUNCTION: SHH360 0x827fd980 ??$_Pop_heap_0@PAU?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@U12@U?$TSortEvents@U?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@@2@@std@@YAXPAU?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@0U?$TSortEvents@U?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@@2@0@Z
+// FUNCTION: SHH360 0x827fdc08 ??1TPoseBlendViewMapper@@QAA@XZ
+// FUNCTION: SHH360 0x827fe3e0 ??$pop_heap@PAU?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@U?$TSortEvents@U?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@@2@@std@@YAXPAU?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@0U?$TSortEvents@U?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@@2@@Z
+// FUNCTION: SHH360 0x827fe9c8 ??_GTPoseBlendViewMapper@@QAAPAXI@Z
+// FUNCTION: SHH360 0x827fefe0 ??$sort_heap@PAU?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@U?$TSortEvents@U?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@@2@@std@@YAXPAU?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@0U?$TSortEvents@U?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@@2@@Z
+// FUNCTION: SHH360 0x827ff4a0 ??$sort@PAU?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@U?$TSortEvents@U?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@@2@@std@@YAXPAU?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@0U?$TSortEvents@U?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@@2@@Z

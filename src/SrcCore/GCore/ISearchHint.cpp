@@ -215,7 +215,7 @@ void ISearchHint::Prop_Serialize() // FUNCTION: SHH 0x106d3050 // FUNCTION: SHH3
 	GetClassScriptDef()->Prop_AddFlt("Min. Travel Distance", m_fMinTravelDistance, 0, 0.0f, FLT_MAX)->SetHelpText("If non-zero, the AI will not select this search hint if he's already within this radius of it.");
 }
 
-void ISearchHint::SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList) // FUNCTION: SHH 0x106d3200
+void ISearchHint::SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList) // FUNCTION: SHH 0x106d3200 // STUB: SHH360 0x82664570
 {
 	Parent::SlayEd_QueryDrawInfo(dList);
 
@@ -237,3 +237,9 @@ void ISearchHint::SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList) // FUNC
 // FUNCTION: SHH 0x106d3820 ?GetTypeInfo@?$TScriptDefTemplate@UISearchHint@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82664538
 // FUNCTION: SHH 0x106d3850 ?CreateDefaultInstance@?$TScriptDefTemplate@UISearchHint@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82663fe0
 // FUNCTION: SHH 0x106d39f0 ??_E?$TScriptDefTemplate@UISearchHint@@@@UAEPAXI@Z // FUNCTION: SHH360 0x826640d8
+
+// Inline and compiler-generated functions emitted in this object.
+// FUNCTION: SHH360 0x82663b88 ??1?$TScriptDefTemplate@UISearchHint@@@@UAA@XZ
+// FUNCTION: SHH360 0x82663c88 ?GetRTTIName@ISearchHint@@SAPBDXZ
+// FUNCTION: SHH360 0x82663ec0 ??0?$TScriptDefTemplate@UISearchHint@@@@QAA@PBD0IH@Z
+// FUNCTION: SHH360 0x82664128 ?GetRTTI@ISearchHint@@SA?AUTTypeInfoPrim@@XZ

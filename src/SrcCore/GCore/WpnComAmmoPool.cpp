@@ -440,3 +440,12 @@ void TWeaponComponentAmmoPool::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTI
 // FUNCTION: SHH 0x1045ab70 ?IsTypeOf@TWeaponComponentAmmoPool@@UBE_NUTTypeInfoPrim@@@Z // Needs the corresponding declaration, inline body or caller. // FUNCTION: SHH360 0x824b60c0
 // FUNCTION: SHH 0x1045abf0 ?GetParentTypeInfo@TWeaponComponentAmmoPool@@UBE?AUTTypeInfoPrim@@XZ // Needs the corresponding declaration, inline body or caller. // FUNCTION: SHH360 0x824b6150
 // FUNCTION: SHH 0x1045ac20 ?GetTypeName@TWeaponComponentAmmoPool@@UAEPBDXZ // Needs the corresponding declaration, inline body or caller. // FUNCTION: SHH360 0x824b5930
+
+// Inline and compiler-generated functions emitted in this object.
+// FUNCTION: SHH360 0x824b5898 ?GetAmmoToReload@TWeaponComponentAmmo@@QAAHXZ
+// FUNCTION: SHH360 0x824b58a0 ?GetCurrentAmmoInClip@TWeaponComponentAmmo@@QAAHXZ
+// FUNCTION: SHH360 0x824b58a8 ?GetAmmoPerClip@TWeaponComponentAmmo@@QAAHXZ
+// FUNCTION: SHH360 0x824b58b0 ?GetUnloadedAmmo@TWeaponComponentAmmo@@QAAHXZ
+// FUNCTION: SHH360 0x824b58b8 ?SetCurrentAmmoInClip@TWeaponComponentAmmo@@QAAXH@Z
+// FUNCTION: SHH360 0x824b5920 ?GetRTTIName@TWeaponComponentAmmoPool@@SAPBDXZ
+// FUNCTION: SHH360 0x824b6050 ?GetRTTI@TWeaponComponentAmmoPool@@SA?AUTTypeInfoPrim@@XZ

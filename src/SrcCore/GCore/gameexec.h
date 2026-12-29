@@ -195,7 +195,9 @@ protected: friend struct TConsoleCommandKill; friend struct TConsoleCommandKillA
 	TConRenderOptions* m_renderOptionsDirty; /* +0x1C4 */
 	TArray<IObject *> m_dSingleton; /* +0x1C8 */
 private:
+#ifndef _XBOX
 	int unk1E8; /* +0x1E8, PC only: PostMapStart clears it */
+#endif
 	bool m_consoleFrozen; /* +0x1EC, X360 +0x1E8; ExecFrame and DoMapUnload use the PC offsets */
 	bool m_wasCameraLocked; /* +0x1ED, X360 +0x1E9 */
 }; // sizeof 0x1F0
@@ -238,7 +240,7 @@ struct TProfilePoly
 	TProfilePoly operator+(TProfilePoly& other); // stdglobal3dtypes.h:225
 };
 
-inline TProfilePoly TProfilePoly::operator+(TProfilePoly& other) // FUNCTION: SHH 0x10197d20 // STUB: SHH360 0x82298990
+inline TProfilePoly TProfilePoly::operator+(TProfilePoly& other) // FUNCTION: SHH 0x10197d20 // FUNCTION: SHH360 0x82298990
 {
 	TProfilePoly result;
 	result.nVertexBuffer = nVertexBuffer + other.nVertexBuffer;

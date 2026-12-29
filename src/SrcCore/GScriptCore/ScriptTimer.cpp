@@ -342,3 +342,7 @@ bool ScriptTimer::operator==(ScriptTimer t) // FUNCTION: SHH 0x111ad2d0 // FUNCT
 	return ticks == ScriptTimer(t.time).ticks;
 
 }
+
+// Inline and compiler-generated functions emitted in this object.
+// FUNCTION: SHH360 0x827ff528 ??0ScriptTimer@@QAA@H@Z
+// FUNCTION: SHH360 0x827ff588 ??0ScriptTimer@@QAA@M@Z

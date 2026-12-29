@@ -482,8 +482,8 @@ struct TConsoleDebugDisplaySound : public TConsoleDebugDisplay
 		// vfptr /* +0x000 */, 8-slot vtable
 		TSoundDebugTextElement(const char* lpszText);
 		virtual ~TSoundDebugTextElement() {}
-		virtual void OnIncrement() {} // FUNCTION: SHH 0x1019a500 // Verify the emitted default callback. // STUB: SHH360 0x82298ed0
-		virtual void OnDecrement() {} // FUNCTION: SHH 0x1019a510 // Verify the emitted default callback. // STUB: SHH360 0x82298ed8
+		virtual void OnIncrement() {} // FUNCTION: SHH 0x1019a500 // Verify the emitted default callback. // FUNCTION: SHH360 0x82298ed0
+		virtual void OnDecrement() {} // FUNCTION: SHH 0x1019a510 // Verify the emitted default callback. // FUNCTION: SHH360 0x82298ed8
 		virtual void OnSelected(bool bFromAbove); // vtbl slot 3
 		virtual void OnDeselected(); // vtbl slot 4
 		virtual void OnSelectedItemNotVisible(bool bIsAbove); // vtbl slot 5
@@ -503,7 +503,7 @@ struct TConsoleDebugDisplaySound : public TConsoleDebugDisplay
 		TSoundDebugListElement(const char* lpszText);
 		virtual ~TSoundDebugListElement() {}
 		virtual void Draw(bool bActive, const TVector2& vPosition, const TVector2& vTextExtents, int& nSkipLines, int& nMaxLines, int& nProcessedLines, TVector2& vDrawExtents); // override
-		virtual void GetList(TArray<TString>&) const {} // FUNCTION: SHH 0x1019a5b0 // Verify the emitted default callback. // STUB: SHH360 0x8229c2a0
+		virtual void GetList(TArray<TString>&) const {} // FUNCTION: SHH 0x1019a5b0 // Verify the emitted default callback. // FUNCTION: SHH360 0x8229c2a0
 
 	}; // sizeof 0x14
 	struct TSoundDebugGroupElement : public TConsoleDebugDisplaySound::TSoundDebugTextElement
@@ -858,9 +858,9 @@ struct TInteractiveConsoleDisplay : public TConsoleDebugDisplay
 	{
 		// vfptr /* +0x000 */, 3-slot vtable
 		TElement() : m_canHaveFocus(false) {}
-		virtual ~TElement() {} // FUNCTION: SHH 0x10198ed0 // STUB: SHH360 0x82298c70
+		virtual ~TElement() {} // FUNCTION: SHH 0x10198ed0 // FUNCTION: SHH360 0x82298c70
 		virtual void TickAndDraw(bool hasFocus); // vtbl slot 1
-		virtual void GainedFocus(bool fromTop) {} // FUNCTION: SHH 0x10198ef0 // STUB: SHH360 0x82298c80
+		virtual void GainedFocus(bool fromTop) {} // FUNCTION: SHH 0x10198ef0 // FUNCTION: SHH360 0x82298c80
 		void AddLine(const TString& line, const TColor& color, DBGALIGN align);
 		bool m_canHaveFocus; /* +0x004 */
 		static bool ms_curElementHasFocus;
@@ -1044,8 +1044,8 @@ struct TConsoleDebugDisplayAnimatedCamera : public TConsoleDebugDisplay
 	static void Tick(float elapsed);
 	static void LogPlayAttempt(const TString&);
 	static void SetNumAttempts(int n) { if (m_isForcingPlay) return; m_numAttempts = n; }
-	virtual void Show() { m_isShown = true; } // FUNCTION: SHH 0x10198e40 // Verify the emitted visibility setter. // STUB: SHH360 0x8229b738
-	virtual void Hide() { m_isShown = false; } // FUNCTION: SHH 0x10198e60 // Verify the emitted visibility setter. // STUB: SHH360 0x8229b748
+	virtual void Show() { m_isShown = true; } // FUNCTION: SHH 0x10198e40 // Verify the emitted visibility setter. // FUNCTION: SHH360 0x8229b738
+	virtual void Hide() { m_isShown = false; } // FUNCTION: SHH 0x10198e60 // Verify the emitted visibility setter. // FUNCTION: SHH360 0x8229b748
 	static void SetAttempt(int attempt, int path, float blendIn, float blendOut, bool bMoveWhileTweening,
 		TINTERPTYPE interpType, int startQuad, int endQuad, eAnimCamPlayAttemptResult r)
 	{

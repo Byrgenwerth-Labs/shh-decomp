@@ -901,7 +901,7 @@ inline void TAIDB_NavMeshFlagsRecord::XML_Serialize(TXMLPropertyFormatter& f) //
 
 
 
-inline TAIDB_ConstantsRecord* TAIDatabaseMgr::GetConstantsRecord() { ASSERTMSG(m_pConstantsRecord, "AIDatabase constants record has not been loaded or found."); return m_pConstantsRecord; } // FUNCTION: SHH 0x101978a0 // STUB: SHH360 0x82298828
+inline TAIDB_ConstantsRecord* TAIDatabaseMgr::GetConstantsRecord() { ASSERTMSG(m_pConstantsRecord, "AIDatabase constants record has not been loaded or found."); return m_pConstantsRecord; } // FUNCTION: SHH 0x101978a0 // FUNCTION: SHH360 0x82298828
 inline TAIDB_NavMeshFlagsRecord* TAIDatabaseMgr::GetNavMeshFlagsRecord() { ASSERTMSG(m_pNavMeshFlagsRecord, "AIDatabase navmesh record has not been loaded or found."); return m_pNavMeshFlagsRecord; } // FUNCTION: SHH 0x106c68f0 // FUNCTION: SHH360 0x8265a238
 
 

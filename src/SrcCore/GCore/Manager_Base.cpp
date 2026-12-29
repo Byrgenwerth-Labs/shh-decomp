@@ -55,7 +55,7 @@ void TStandardPersistent::Create() // FUNCTION: SHH 0x1023ca20 // FUNCTION: SHH3
 
 
 
-void TStandardPersistent::Create(const TString& playerClass, int playerMesh) // FUNCTION: SHH 0x1023cb10 // STUB: SHH360 0x823365d8
+void TStandardPersistent::Create(const TString& playerClass, int playerMesh) // FUNCTION: SHH 0x1023cb10 // FUNCTION: SHH360 0x823365d8
 {
 	Create();
 
@@ -311,3 +311,23 @@ template void TArray<TStandardPersistent::TPair>::OnHeapSwitch();
 // FUNCTION: SHH 0x1023dd70 ?OnHeapReset@?$TArray@UTPair@TStandardPersistent@@@@UAEXXZ // FUNCTION: SHH360 0x82336a10
 template void TArray<TStandardPersistent::TPair>::OnHeapReset();
 // FUNCTION: SHH 0x1023e0c0 ??_E?$TArray@UTPair@TStandardPersistent@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82336a78
+
+// Inline and compiler-generated functions emitted in this object.
+// FUNCTION: SHH360 0x82335fc0 ?SetCameraTransform@IInstance@@SAXPBUTMatrix4@@@Z
+// FUNCTION: SHH360 0x82335fd0 ?AllocSingularId@TManager_Object@@QAAHXZ
+// FUNCTION: SHH360 0x82336398 ??0?$TArray@UTFileName@@@@QAA@XZ
+// FUNCTION: SHH360 0x82336410 ?Length@?$TArray@UTFileName@@@@QBAHXZ
+// FUNCTION: SHH360 0x82336418 ?Begin@?$TArray@UTPair@TStandardPersistent@@@@QAAPAUTPair@TStandardPersistent@@XZ
+// FUNCTION: SHH360 0x82336420 ?Begin@?$TArray@UTFileName@@@@QAAPAUTFileName@@XZ
+// FUNCTION: SHH360 0x82336428 ?End@?$TArray@UTFileName@@@@QAAPAUTFileName@@XZ
+// FUNCTION: SHH360 0x823364c8 ?Length@?$TArray@UTPair@TStandardPersistent@@@@QBAHXZ
+// FUNCTION: SHH360 0x823364d0 ??$DestroyOpt@PAUTPair@TStandardPersistent@@@detail@opt@@YAXPAUTPair@TStandardPersistent@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x823364d8 ??_GTFileName@@QAAPAXI@Z
+// FUNCTION: SHH360 0x82336810 ??A?$TArray@UTFileName@@@@QAAAAUTFileName@@H@Z
+// FUNCTION: SHH360 0x82336818 ?End@?$TArray@UTPair@TStandardPersistent@@@@QAAPAUTPair@TStandardPersistent@@XZ
+// FUNCTION: SHH360 0x82336830 ??$Destroy@PAUTPair@TStandardPersistent@@@opt@@YAXPAUTPair@TStandardPersistent@@0@Z
+// FUNCTION: SHH360 0x82336838 ??$DestroyOpt@PAUTFileName@@@detail@opt@@YAXPAUTFileName@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82336ac8 ??$Destroy@PAUTFileName@@@opt@@YAXPAUTFileName@@0@Z
+// FUNCTION: SHH360 0x82336ad0 ??0TStandardPersistent@@QAA@XZ
+// FUNCTION: SHH360 0x82336cd8 ??1TStandardPersistent@@QAA@XZ
+// FUNCTION: SHH360 0x82336e10 ??_GTStandardPersistent@@QAAPAXI@Z

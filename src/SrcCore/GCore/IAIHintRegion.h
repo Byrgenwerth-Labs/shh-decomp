@@ -28,7 +28,7 @@ struct IAIHintRegion : public IAIHint /* +0x0 */ {
 	virtual void InitInLevel(); // override, iaihintregion.cpp:71
 	virtual const TVector& GetHintUsePosition(TAI* pAI); // override, iaihintregion.cpp:99
 	virtual void SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList); // vtbl slot 146, iaihintregion.cpp:137
-	virtual const char* SlayEd_QueryDrawSpriteID(); // iaihintregion.cpp:146
+	const char* SlayEd_QueryDrawSpriteID(); // iaihintregion.cpp:146
 	virtual void SerializeProperties(TArchive& aArchive); // override, iaihintregion.cpp:112
 	virtual void Prop_Serialize(); // override, iaihintregion.cpp:117
 	virtual void RenderDebug(); // override, iaihintregion.cpp:302
@@ -44,7 +44,7 @@ struct IAIHintRegion : public IAIHint /* +0x0 */ {
 	void SetDepth(float fDepth) { m_fDepth = fDepth; }
 	void GetAABB(TBoundBox& AABB); // iaihintregion.cpp:386
 	bool PointInRegion(const TVector& vPoint, float fBloat); // iaihintregion.cpp:331
-	virtual bool IsExportable() const { return true; } // FUNCTION: SHH 0x106bb5e0
+	bool IsExportable() const { return true; } // FUNCTION: SHH 0x106bb5e0
 protected:
 	EAIHintBoundType m_eBoundType; /* +0x380 */
 	float m_fWidth; /* +0x384 */

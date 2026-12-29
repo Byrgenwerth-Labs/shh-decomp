@@ -1,3 +1,5 @@
+// flags-x360: /D RND_EXTERNAL
+// flags: /D RND_EXTERNAL
 // include: c:\slayer\pc
 #include <slayer\stdglobal\StdGlobalResource.h>
 #include "../../Slayer/Engine/EAnimation/CineCameraNode.h"
@@ -37,7 +39,6 @@ TArray<TGMMesh*> IStreamedCinematicManager::s_dpMeshesToDelete; // GLOBAL: SHH 0
 #include "TGCoreInterface.h"
 #include "../../Slayer/StdGlobal/StdGlobalIDStringTable.h"
 #include "../../Slayer/StdGlobal/StdGlobalLocalizedText.h"
-// flags: /D RND_EXTERNAL
 #include "../GMesh/GMAnimMeshAHO.h"
 #include "IFXGroup.h"
 #include "../../Slayer/Engine/EAnimation/SceneBoneAnimAPI.h"
@@ -45,7 +46,6 @@ TArray<TGMMesh*> IStreamedCinematicManager::s_dpMeshesToDelete; // GLOBAL: SHH 0
 #include "../../Slayer/Engine/eGraphics/Geometry/RndModel.hpp"
 #include "../../Slayer/Engine/eGraphics/VisualHints/RndVisualHint_Texture.h"
 #include "../../Slayer/Standard/PC/StdMathMatrix_pc.hpp"
-
 int IStreamedCinematicManager::m_cameraControlledCineCount = 0;
 
 
@@ -2279,3 +2279,77 @@ void TCineMusic::AdjustElapsed(float time, float& elapsed, float& m_audioTimeEla
 	}
 }
 
+// Inline and compiler-generated functions emitted in this object.
+// FUNCTION: SHH360 0x826cf548 ??0TUnfoundObject@IStreamedCinematicManager@@QAA@HABUTString@@@Z
+// FUNCTION: SHH360 0x826cf588 ??0TFXRecord@@QAA@PBDPAUTFXHandle@@@Z
+// FUNCTION: SHH360 0x826cf5c8 ?ContainsCameraData@TAnimatedCinematicData@@QBA_NXZ
+// FUNCTION: SHH360 0x826cf5e0 ?Duration@TAnimatedCinematicData@@QBAMXZ
+// FUNCTION: SHH360 0x826cf5e8 ?SetCinematicRenderboundUpdateSkip@TGMAnimMesh@@QAAX_N@Z
+// FUNCTION: SHH360 0x826cf640 ??1?$TScriptDefTemplate@UIStreamedCinematicManager@@@@UAA@XZ
+// FUNCTION: SHH360 0x826cf6b0 ??_GTCinEventManager@@QAAPAXI@Z
+// FUNCTION: SHH360 0x826cff80 ??0?$TResource@UTAnimatedCinematicData@@@@QAA@PAUTResource_Base@@@Z
+// FUNCTION: SHH360 0x826d0058 ?GetResourceBase@?$TResource@UTAnimatedCinematicData@@@@QAAPAUTResource_Base@@XZ
+// FUNCTION: SHH360 0x826d0060 ??0?$TScriptDefTemplate@UIStreamedCinematicManager@@@@QAA@PBD0IH@Z
+// FUNCTION: SHH360 0x826d0210 ??4?$IInstancePtr@UIStreamGroup@@@@QAAAAU0@ABU0@@Z
+// FUNCTION: SHH360 0x826d0298 ?Length@?$TArray@UTUnfoundObject@IStreamedCinematicManager@@@@QBAHXZ
+// FUNCTION: SHH360 0x826d0318 ?Length@?$TArray@UTStreamedCinematicObject@@@@QBAHXZ
+// FUNCTION: SHH360 0x826d0410 ?Length@?$TArray@UTFXRecord@@@@QBAHXZ
+// FUNCTION: SHH360 0x826d0490 ?Length@?$TArray@UTShot@TAnimatedCinematicData@@@@QBAHXZ
+// FUNCTION: SHH360 0x826d0498 ?Length@?$TArray@PAUTCinematicObject@TAnimatedCinematicData@@@@QBAHXZ
+// FUNCTION: SHH360 0x826d0530 ??0TUnfoundObject@IStreamedCinematicManager@@QAA@ABU01@@Z
+// FUNCTION: SHH360 0x826d0570 ??0TFXRecord@@QAA@ABU0@@Z
+// FUNCTION: SHH360 0x826d05b8 ?IsPtrType@?$type_utils@UTUnfoundObject@IStreamedCinematicManager@@@@SA_NXZ
+// FUNCTION: SHH360 0x826d05c0 ?IsInGlobalHeap@?$type_utils@UTUnfoundObject@IStreamedCinematicManager@@@@SA_NABUTUnfoundObject@IStreamedCinematicManager@@@Z
+// FUNCTION: SHH360 0x826d05c8 ?IsPtrType@?$type_utils@UTStreamedCinematicObject@@@@SA_NXZ
+// FUNCTION: SHH360 0x826d05d0 ?IsInGlobalHeap@?$type_utils@UTStreamedCinematicObject@@@@SA_NABUTStreamedCinematicObject@@@Z
+// FUNCTION: SHH360 0x826d05d8 ?IsPtrType@?$type_utils@UTFXRecord@@@@SA_NXZ
+// FUNCTION: SHH360 0x826d05e0 ?IsInGlobalHeap@?$type_utils@UTFXRecord@@@@SA_NABUTFXRecord@@@Z
+// FUNCTION: SHH360 0x826d05e8 ?Begin@?$TArray@UTUnfoundObject@IStreamedCinematicManager@@@@QAAPAUTUnfoundObject@IStreamedCinematicManager@@XZ
+// FUNCTION: SHH360 0x826d05f0 ?End@?$TArray@UTUnfoundObject@IStreamedCinematicManager@@@@QAAPAUTUnfoundObject@IStreamedCinematicManager@@XZ
+// FUNCTION: SHH360 0x826d0690 ?Begin@?$TArray@UTStreamedCinematicObject@@@@QAAPAUTStreamedCinematicObject@@XZ
+// FUNCTION: SHH360 0x826d0698 ?End@?$TArray@UTStreamedCinematicObject@@@@QAAPAUTStreamedCinematicObject@@XZ
+// FUNCTION: SHH360 0x826d0848 ?Begin@?$TArray@UTFXRecord@@@@QAAPAUTFXRecord@@XZ
+// FUNCTION: SHH360 0x826d0850 ?End@?$TArray@UTFXRecord@@@@QAAPAUTFXRecord@@XZ
+// FUNCTION: SHH360 0x826d0a90 ??$PreCache@UTAnimatedCinematicData@@@TResourceManager@@QAAXAAU?$TResource@UTAnimatedCinematicData@@@@ABUTIDString@@II@Z
+// FUNCTION: SHH360 0x826d0ad0 ??$GetResource@UTAnimatedCinematicData@@@TResourceManager@@QAAXAAU?$TResource@UTAnimatedCinematicData@@@@ABUTIDString@@I@Z
+// FUNCTION: SHH360 0x826d0c08 ??_GTUnfoundObject@IStreamedCinematicManager@@QAAPAXI@Z
+// FUNCTION: SHH360 0x826d0c60 ??_GTFXRecord@@QAAPAXI@Z
+// FUNCTION: SHH360 0x826d0cb0 ?Begin@?$TArray@UTFXRecord@@@@QBAPBUTFXRecord@@XZ
+// FUNCTION: SHH360 0x826d0cb8 ?End@?$TArray@UTFXRecord@@@@QBAPBUTFXRecord@@XZ
+// FUNCTION: SHH360 0x826d0cd0 ?Begin@?$TArray@UTTextureHintRecord@@@@QBAPBUTTextureHintRecord@@XZ
+// FUNCTION: SHH360 0x826d0cd8 ?End@?$TArray@UTTextureHintRecord@@@@QBAPBUTTextureHintRecord@@XZ
+// FUNCTION: SHH360 0x826d0cf8 ??4TUnfoundObject@IStreamedCinematicManager@@QAAAAU01@ABU01@@Z
+// FUNCTION: SHH360 0x826d0d38 ??4TFXRecord@@QAAAAU0@ABU0@@Z
+// FUNCTION: SHH360 0x826d0d80 ??$placement_new@UTUnfoundObject@IStreamedCinematicManager@@U12@@@YAPAUTUnfoundObject@IStreamedCinematicManager@@PAXABU01@@Z
+// FUNCTION: SHH360 0x826d0de0 ??$placement_new@UTFXRecord@@U1@@@YAPAUTFXRecord@@PAXABU0@@Z
+// FUNCTION: SHH360 0x826d0e38 ?ObjectCount@TAnimatedCinematicData@@QBAHXZ
+// FUNCTION: SHH360 0x826d0e40 ?GetShotCount@TAnimatedCinematicData@@QBAHXZ
+// FUNCTION: SHH360 0x826d0e48 ?ValidCameraShot@TAnimatedCinematicData@@QBA_NH@Z
+// FUNCTION: SHH360 0x826d1490 ??A?$TArray@UTUnfoundObject@IStreamedCinematicManager@@@@QAAAAUTUnfoundObject@IStreamedCinematicManager@@H@Z
+// FUNCTION: SHH360 0x826d1498 ??A?$TArray@UTStreamedCinematicObject@@@@QAAAAUTStreamedCinematicObject@@H@Z
+// FUNCTION: SHH360 0x826d14a0 ??A?$TArray@UTStreamedCinematicObject@@@@QBAABUTStreamedCinematicObject@@H@Z
+// FUNCTION: SHH360 0x826d14b0 ??A?$TArray@UTFXRecord@@@@QAAAAUTFXRecord@@H@Z
+// FUNCTION: SHH360 0x826d14c0 ??A?$TArray@UTShot@TAnimatedCinematicData@@@@QBAABUTShot@TAnimatedCinematicData@@H@Z
+// FUNCTION: SHH360 0x826d14c8 ??A?$TArray@PAUTCinematicObject@TAnimatedCinematicData@@@@QBAABQAUTCinematicObject@TAnimatedCinematicData@@H@Z
+// FUNCTION: SHH360 0x826d14d0 ??$PreCache@UTAnimatedCinematicData@@@TResourceManager@@QAAXAAU?$TResource@UTAnimatedCinematicData@@@@ABUTFileName@@II@Z
+// FUNCTION: SHH360 0x826d1530 ??$GetResource@UTAnimatedCinematicData@@@TResourceManager@@QAAXAAU?$TResource@UTAnimatedCinematicData@@@@ABUTFileName@@I@Z
+// FUNCTION: SHH360 0x826d1590 ??A?$TArray@UTCinMeshRenderLink@@@@QBAABUTCinMeshRenderLink@@H@Z
+// FUNCTION: SHH360 0x826d1598 ??$DestroyOpt@PAUTUnfoundObject@IStreamedCinematicManager@@@detail@opt@@YAXPAUTUnfoundObject@IStreamedCinematicManager@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x826d15e8 ??$DestroyOpt@PAUTFXRecord@@@detail@opt@@YAXPAUTFXRecord@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x826d1638 ??$UninitializedCopyOpt@PAUTUnfoundObject@IStreamedCinematicManager@@PAU12@@detail@opt@@YAXPAUTUnfoundObject@IStreamedCinematicManager@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x826d1690 ??$UninitializedCopyOpt@PAUTFXRecord@@PAU1@@detail@opt@@YAXPAUTFXRecord@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x826d1818 ?ObjectName@TAnimatedCinematicData@@QBAPBDH@Z
+// FUNCTION: SHH360 0x826d1848 ?GetShotStartTime@TAnimatedCinematicData@@QBAMH@Z
+// FUNCTION: SHH360 0x826d1870 ?GetShotEndTime@TAnimatedCinematicData@@QBAMH@Z
+// FUNCTION: SHH360 0x826d1898 ?ValidObjectShot@TAnimatedCinematicData@@QBA_NHH@Z
+// FUNCTION: SHH360 0x826d1908 ?GetCameraAnim@TAnimatedCinematicData@@QBAAAU?$TResource@UTHavokAnimData@HavokAnimationAPI@@@@H@Z
+// FUNCTION: SHH360 0x826d1918 ?GetObjectAnim@TAnimatedCinematicData@@QBAAAU?$TResource@UTHavokAnimData@HavokAnimationAPI@@@@HH@Z
+// FUNCTION: SHH360 0x826d2928 ??$Move@PAUTUnfoundObject@IStreamedCinematicManager@@PAU12@@opt@@YAXPAUTUnfoundObject@IStreamedCinematicManager@@00@Z
+// FUNCTION: SHH360 0x826d2ab8 ??$Move@PAUTFXRecord@@PAU1@@opt@@YAXPAUTFXRecord@@00@Z
+// FUNCTION: SHH360 0x826d47e8 ?Reserve@?$TArray@UTFXRecord@@@@QAAXH@Z
+// FUNCTION: SHH360 0x826d4c98 ??_GTStreamedCinematicObject@@QAAPAXI@Z
+// FUNCTION: SHH360 0x826d4d00 ?Reserve@?$TArray@UTTextureHintRecord@@@@QAAXH@Z
+// FUNCTION: SHH360 0x826d50a0 ??$DestroyOpt@PAUTStreamedCinematicObject@@@detail@opt@@YAXPAUTStreamedCinematicObject@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x826d62d8 ??$placement_new@UTStreamedCinematicObject@@U1@@@YAPAUTStreamedCinematicObject@@PAXABU0@@Z
+// FUNCTION: SHH360 0x826d63c0 ??$UninitializedCopyOpt@PAUTStreamedCinematicObject@@PAU1@@detail@opt@@YAXPAUTStreamedCinematicObject@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x826d6578 ??$Move@PAUTStreamedCinematicObject@@PAU1@@opt@@YAXPAUTStreamedCinematicObject@@00@Z

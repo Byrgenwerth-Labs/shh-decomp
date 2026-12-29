@@ -222,3 +222,6 @@ bool TAISensorTargetInContainmentRegion::UpdateContainment() // FUNCTION: SHH 0x
 
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x10695a20 ??_ETAISensorTargetInContainmentRegion@@UAEPAXI@Z // FUNCTION: SHH360 0x8263c758
+
+// Inline and compiler-generated functions emitted in this object.
+// FUNCTION: SHH360 0x8263c548 ?Set_TargetInContainmentRegion@TAIBrain@@QAAX_N@Z

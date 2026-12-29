@@ -125,3 +125,6 @@ IAIHint* TAIGoalFlee::FindValidFleeHint() // FUNCTION: SHH 0x10687410 // FUNCTIO
 
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x10687550 ??_GTAIGoalFlee@@UAEPAXI@Z // FUNCTION: SHH360 0x826332e0
+
+// Inline and compiler-generated functions emitted in this object.
+// FUNCTION: SHH360 0x826330f8 ?GetMoveUrgency@IAIHint@@QBA?AW4EAIMoveUrgency@@XZ

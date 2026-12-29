@@ -328,3 +328,7 @@ void TAIActionApproachEnemy::DebugText(TArray<TString>& debugText, TAI* pAI) con
 // FUNCTION: SHH 0x106766e0 ?FailActionProbability@TAIActionBase@@UAEXPAUTAI@@@Z // FUNCTION: SHH360 0x82627530
 // FUNCTION: SHH 0x106766f0 ?SetDynPlanWSPreconditions@TAIActionBase@@UAEXPAUTAI@@AAUTAIWorldState@@@Z // FUNCTION: SHH360 0x82627968
 // FUNCTION: SHH 0x10676720 ?ApplyContextEffect@TAIActionBase@@UAEXPAUTAI@@PAUTAIWorldState@@1@Z // FUNCTION: SHH360 0x82627538
+
+// Inline and compiler-generated functions emitted in this object.
+// FUNCTION: SHH360 0x826274e0 ?Set_DestIsDynamic@TAIBrain@@QAAX_N@Z
+// FUNCTION: SHH360 0x826274e8 ?Set_MovementUrgency@TAIBrain@@QAAXW4EAIMoveUrgency@@@Z

@@ -342,3 +342,7 @@ bool TAIGoalAcquireWeapon::IsWeaponOwned(unsigned int hWeapon) // FUNCTION: SHH 
 // FUNCTION: SHH 0x10684ab0 ??_ETAIGoalAcquireWeapon@@UAEPAXI@Z // FUNCTION: SHH360 0x82631238
 
 // FUNCTION: SHH 0x10684a90 ?GetNextRecalcTime@TAIGoalBase@@UAEMXZ // FUNCTION: SHH360 0x826311c8
+
+// Inline and compiler-generated functions emitted in this object.
+// FUNCTION: SHH360 0x82630c70 ?Set_DestDistanceThreshold@TAIBrain@@QAAXM@Z
+// FUNCTION: SHH360 0x82631220 ?Reserve@?$TArray@PAUTAIWMFact@@@@QAAXH@Z

@@ -430,9 +430,31 @@ template physics::TRigidBody* const& TArray<physics::TRigidBody*>::At(int)const 
 
 // FUNCTION: SHH 0x102245a0 // STUB: SHH360 0x823207a0
 
-
-
-
-
-
-
+// Inline and compiler-generated functions emitted in this object.
+// FUNCTION: SHH360 0x82320758 ?GetOwner@TCollisionRep@physics@@QAAPAUIObject@@XZ
+// FUNCTION: SHH360 0x82320760 ?GetPhysics@IObject@@QBAPAUTObjectInterface@physics@@XZ
+// FUNCTION: SHH360 0x82320768 ?getColumn@hkMatrix3@@QAAAAVhkVector4@@H@Z
+// FUNCTION: SHH360 0x82320778 ?getColumn@hkMatrix3@@QBAABVhkVector4@@H@Z
+// FUNCTION: SHH360 0x82320788 ??RhkMatrix3@@QAAAAMHH@Z
+// STUB: SHH360 0x82320830 ?setIdentity@hkTransform@@QAAXXZ
+// FUNCTION: SHH360 0x82320878 ??0hkAabb@@QAA@XZ
+// FUNCTION: SHH360 0x82320880 ?getGravity@hkpWorld@@QBAABVhkVector4@@XZ
+// FUNCTION: SHH360 0x82320888 ?getAabb@hkpShape@@QBAXABVhkTransform@@MAAVhkAabb@@@Z
+// FUNCTION: SHH360 0x823208a0 ?getTransform@hkpMotion@@QBAABVhkTransform@@XZ
+// FUNCTION: SHH360 0x823208b0 ?getTransform@hkpRigidBody@@QBAABVhkTransform@@XZ
+// FUNCTION: SHH360 0x823208b8 ?GetWorld@TPhysicsManager@physics@@QAAPAUTWorld@2@XZ
+// FUNCTION: SHH360 0x823209e0 ?AllowInterEntityCollision@TObjectInterface@physics@@QAAX_N@Z
+// FUNCTION: SHH360 0x823209e8 ?GetRigidBodies@TObjectInterface@physics@@QAAAAU?$TArray@PAUTRigidBody@physics@@@@XZ
+// FUNCTION: SHH360 0x823209f0 ?GetCharacterProxy@TObjectInterface@physics@@QAAPAUTCharacterProxy@2@XZ
+// FUNCTION: SHH360 0x823209f8 ?GetProxy@TCharacterProxy@physics@@QBAPAVhkpCharacterProxy@@XZ
+// FUNCTION: SHH360 0x82320a00 ?GetBoundShapeManager@TCharacterProxy@physics@@QBAABUTBoundShapeManager@2@XZ
+// FUNCTION: SHH360 0x82320a08 ?GetRigidBody@TRigidBody@physics@@QAAPAVhkpRigidBody@@XZ
+// FUNCTION: SHH360 0x82320a10 ?GetShape@TRigidBody@physics@@QBAPBVhkpShape@@XZ
+// FUNCTION: SHH360 0x82320a18 ?GetHavokWorld@TWorld@physics@@QAAPAVhkpWorld@@XZ
+// FUNCTION: SHH360 0x82320a20 ?IsRagdollSetup@TRagdoll@physics@@QBA_NXZ
+// FUNCTION: SHH360 0x82320a28 ?GetRagdoll@THavokRagdollManager@@QBAPAUTRagdoll@physics@@XZ
+// FUNCTION: SHH360 0x82320aa8 ??_GTObjectInterface@physics@@QAAPAXI@Z
+// FUNCTION: SHH360 0x82320f90 ?Length@?$TArray@PAUTRigidBody@physics@@@@QBAHXZ
+// FUNCTION: SHH360 0x823210a8 ??0hkTransform@@QAA@XZ
+// FUNCTION: SHH360 0x823213d0 ??A?$TArray@PAUTRigidBody@physics@@@@QAAAAPAUTRigidBody@physics@@H@Z
+// FUNCTION: SHH360 0x823213d8 ??A?$TArray@PAUTRigidBody@physics@@@@QBAABQAUTRigidBody@physics@@H@Z

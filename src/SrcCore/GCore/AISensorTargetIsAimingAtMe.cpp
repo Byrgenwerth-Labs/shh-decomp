@@ -123,3 +123,7 @@ bool TAISensorTargetIsAimingAtMe::TargetIsAimingAtMe(ICharacter* pTargetChar) //
 
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x10695f80 ??_GTAISensorTargetIsAimingAtMe@@UAEPAXI@Z // FUNCTION: SHH360 0x8263ca10
+
+// Inline and compiler-generated functions emitted in this object.
+// FUNCTION: SHH360 0x8263c990 ?Get_ElapsedTargetAimingAtMe@TAIBrain@@QBAMXZ
+// FUNCTION: SHH360 0x8263c998 ?Set_ElapsedTargetAimingAtMe@TAIBrain@@QAAXM@Z

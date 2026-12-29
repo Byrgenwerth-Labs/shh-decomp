@@ -17,7 +17,7 @@ struct IInterestPoint : public IAIHint
 	virtual void HandleUseComplete(TAI* pAI); // override, iinterestpoint.cpp:50
 	virtual void Prop_Serialize(); // override, iinterestpoint.cpp:55
 	virtual void SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList); // vtbl slot 146, iinterestpoint.cpp:71
-	virtual const char* SlayEd_QueryDrawSpriteID(); // iinterestpoint.cpp:76
+	const char* SlayEd_QueryDrawSpriteID(); // iinterestpoint.cpp:76
 	void SetInterestPointType(const TIDString& type) { m_interestPointType = type; }
 	const TIDString& GetInterestPointType() const { return m_interestPointType; }
 protected:

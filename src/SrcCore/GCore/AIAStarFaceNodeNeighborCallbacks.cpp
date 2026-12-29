@@ -305,3 +305,10 @@ unsigned int TFaceNode_FloodFill_FaceInAIRegion::TestFace(TAIAStarNavMeshFace* p
 
 	return (unsigned int)-1;
 }
+
+// Inline and compiler-generated functions emitted in this object.
+// FUNCTION: SHH360 0x825bc298 ?GetFloodDistanceSq@TAIAStarGoalNavMeshFace@@QAAMXZ
+// FUNCTION: SHH360 0x825bc2a0 ?GetObj@TAIAStarMapNavMeshFace@@QAAPAUIObject@@XZ
+// FUNCTION: SHH360 0x825bc2a8 ?GetAStar@TAINavMeshFaceFloodFiller@@QAAPAUTAIAStarNavMeshFace@@XZ
+// FUNCTION: SHH360 0x825bc2b8 ?GetAStarMap@?$TAStarBase@UTAIAStarMapNavMeshFace@@UTAIAStarGoalNavMeshFace@@UTAIAStarStorageNavMeshFace@@UTAIAStarNodeNavMeshFace@@@@QAAPAUTAIAStarMapNavMeshFace@@XZ
+// FUNCTION: SHH360 0x825bc2c0 ?GetAStarGoal@?$TAStarBase@UTAIAStarMapNavMeshFace@@UTAIAStarGoalNavMeshFace@@UTAIAStarStorageNavMeshFace@@UTAIAStarNodeNavMeshFace@@@@QAAPAUTAIAStarGoalNavMeshFace@@XZ

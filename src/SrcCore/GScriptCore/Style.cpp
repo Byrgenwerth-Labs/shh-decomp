@@ -27,6 +27,11 @@ float scripting::TStyle::y_5Anim;
 #include "../GMesh/GMAnimMesh.h"
 #include "StdTime.h"
 
+#ifdef _XBOX
+#define FULL_WEIGHT 1.0f
+#else
+#define FULL_WEIGHT 1.0
+#endif
 
 
 void scripting::TStyle::Reset(bool clearrefs) // FUNCTION: SHH 0x111ad720 // FUNCTION: SHH360 0x82805a88
@@ -35,11 +40,6 @@ void scripting::TStyle::Reset(bool clearrefs) // FUNCTION: SHH 0x111ad720 // FUN
 		m_children.At(i).Reset(true);
 
 	m_children.Reset();
-
-
-
-
-
 	m_initialized = false;
 	m_additive = false;
 	m_animIndex = -1;
@@ -1048,15 +1048,16 @@ void scripting::TStyle::UpdateWeight1AnimAnd1Additive(TAnimPlayState* playstate,
 	m_children.At(1).UpdateWeight(playstate, 1.0f);
 }
 
-void scripting::TStyle::UpdateWeight2Pose(TAnimPlayState* playstate, float styleweight) // FUNCTION: SHH 0x111b1870 // STUB: SHH360 0x82802ef0
+void scripting::TStyle::UpdateWeight2Pose(TAnimPlayState* playstate, float styleweight) // FUNCTION: SHH 0x111b1870 // FUNCTION: SHH360 0x82802ef0
 {
 	ASSERT(m_type == SEQ_STYLE_2POSE);
-
-
-
 	if (x_3Anim < 0.0f)
 	{
+#ifdef _XBOX
+		SetTime(playstate, TTickTime::m_tickTime * 2.0f);
+#else
 		SetTime(playstate, TTickTime::m_tickTime * 2.0);
+#endif
 	}
 	else
 	{
@@ -1066,15 +1067,14 @@ void scripting::TStyle::UpdateWeight2Pose(TAnimPlayState* playstate, float style
 	playstate->m_entries[m_animIndex].m_weight = MAbs(x_3Anim);
 
 
-
 }
 
-void scripting::TStyle::UpdateWeight2Anim(TAnimPlayState* playstate, float styleweight) // FUNCTION: SHH 0x111b1970 // STUB: SHH360 0x82802f90
+void scripting::TStyle::UpdateWeight2Anim(TAnimPlayState* playstate, float styleweight) // FUNCTION: SHH 0x111b1970 // FUNCTION: SHH360 0x82802f90
 {
 	ASSERT(m_type == SEQ_STYLE_2ANIM || m_type == SEQ_STYLE_8ANIM || m_type == SEQ_STYLE_8ANIM_AND_CENTER || m_type == SEQ_STYLE_8ANIM_AND_CENTER_ADDITIVE || m_type == SEQ_STYLE_40ANIM_AND_CENTER);
 
 	float x = x_2Anim;
-	float invX = 1.0 - x;
+	float invX = FULL_WEIGHT - x;
 
 
 	m_children.At(0).UpdateWeight(playstate, styleweight * invX);
@@ -1093,7 +1093,7 @@ void scripting::TStyle::SetParams2Pose(float x) // FUNCTION: SHH 0x111b1ad0 // F
 	SetParams3Anim(x);
 }
 
-void scripting::TStyle::UpdateWeight3Anim(TAnimPlayState* playstate, float styleweight) // FUNCTION: SHH 0x111b1af0 // STUB: SHH360 0x828030e0
+void scripting::TStyle::UpdateWeight3Anim(TAnimPlayState* playstate, float styleweight) // FUNCTION: SHH 0x111b1af0 // FUNCTION: SHH360 0x828030e0
 {
 	ASSERT(m_type == SEQ_STYLE_3ANIM || m_type == SEQ_STYLE_15ANIM);
 
@@ -1109,12 +1109,12 @@ void scripting::TStyle::UpdateWeight3Anim(TAnimPlayState* playstate, float style
 		weightRight = 0.0f;
 
 
-		weightCenter = 1.0 - weightLeft;
+		weightCenter = FULL_WEIGHT - weightLeft;
 	}
 	else
 	{
 		weightLeft = 0.0f;
-		weightCenter = 1.0 - weightRight;
+		weightCenter = FULL_WEIGHT - weightRight;
 	}
 
 	m_children.At(0).UpdateWeight(playstate, styleweight * weightCenter);
@@ -1130,7 +1130,7 @@ void scripting::TStyle::SetParams4Anim(float angle) // FUNCTION: SHH 0x111b1c50 
 }
 
 
-void scripting::TStyle::UpdateWeight4Anim(TAnimPlayState* playstate, float styleweight) // FUNCTION: SHH 0x111b1ce0 // STUB: SHH360 0x82803288
+void scripting::TStyle::UpdateWeight4Anim(TAnimPlayState* playstate, float styleweight) // FUNCTION: SHH 0x111b1ce0 // FUNCTION: SHH360 0x82803288
 {
 	ASSERT(m_type == SEQ_STYLE_4ANIM || m_type == SEQ_STYLE_20ANIM);
 
@@ -1148,22 +1148,22 @@ void scripting::TStyle::UpdateWeight4Anim(TAnimPlayState* playstate, float style
 	if (angle_4Anim < -90.0f)
 	{
 		D = (angle_4Anim + 180.0f) / 90.0f;
-		C = 1.0 - D;
+		C = FULL_WEIGHT - D;
 	}
 	else if (angle_4Anim < 0.0f)
 	{
 		A = (angle_4Anim + 90.0f) / 90.0f;
-		D = 1.0 - A;
+		D = FULL_WEIGHT - A;
 	}
 	else if (angle_4Anim < 90.0f)
 	{
 		B = angle_4Anim / 90.0f;
-		A = 1.0 - B;
+		A = FULL_WEIGHT - B;
 	}
 	else
 	{
 		C = (angle_4Anim - 90.0f) / 90.0f;
-		B = 1.0 - C;
+		B = FULL_WEIGHT - C;
 	}
 
 	ASSERT(A + B + C + D == 1.0f);
@@ -1180,7 +1180,7 @@ void scripting::TStyle::SetParams4AnimAndCenter(float x, float y) // FUNCTION: S
 	y_4AnimAndCenter = MClamp(y, -1.0, 1.0);
 }
 
-void scripting::TStyle::UpdateWeight4AnimAndCenter(TAnimPlayState* playstate, float styleweight) // FUNCTION: SHH 0x111b2090 // STUB: SHH360 0x82803540
+void scripting::TStyle::UpdateWeight4AnimAndCenter(TAnimPlayState* playstate, float styleweight) // FUNCTION: SHH 0x111b2090 // FUNCTION: SHH360 0x82803540
 {
 	ASSERT(m_type == SEQ_STYLE_4ANIM_AND_CENTER || m_type == SEQ_STYLE_20ANIM_AND_CENTER || m_type == SEQ_STYLE_4ANIM_AND_CENTER_ADDITIVE);
 
@@ -1205,7 +1205,7 @@ void scripting::TStyle::UpdateWeight4AnimAndCenter(TAnimPlayState* playstate, fl
 	else
 		xNeg = 0.0f;
 
-	float center = 1.0 - (yPos + xPos + yNeg + xNeg);
+	float center = FULL_WEIGHT - (yPos + xPos + yNeg + xNeg);
 
 	m_children.At(0).UpdateWeight(playstate, styleweight * yPos);
 	m_children.At(1).UpdateWeight(playstate, styleweight * xPos);
@@ -1221,7 +1221,7 @@ void scripting::TStyle::SetParams5Anim(float x, float y) // FUNCTION: SHH 0x111b
 	y_5Anim = MClamp(y, -1.0, 1.0);
 }
 
-void scripting::TStyle::UpdateWeight5Anim(TAnimPlayState* playstate, float styleweight) // FUNCTION: SHH 0x111b2390 // STUB: SHH360 0x828037c0
+void scripting::TStyle::UpdateWeight5Anim(TAnimPlayState* playstate, float styleweight) // FUNCTION: SHH 0x111b2390 // FUNCTION: SHH360 0x828037c0
 {
 	ASSERT(m_type == SEQ_STYLE_5ANIM);
 
@@ -1229,20 +1229,20 @@ void scripting::TStyle::UpdateWeight5Anim(TAnimPlayState* playstate, float style
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+	// The neutral pose is frame zero. Xbox interpolates in single precision.
+#ifdef _XBOX
+#define HALF_FRAME 0.5f
+#define TOP_FRAME 1.0f
+#define RIGHT_FRAME 2.0f
+#define BOTTOM_FRAME 3.0f
+#define LEFT_FRAME 4.0f
+#else
+#define HALF_FRAME 0.5
+#define TOP_FRAME 1.0
+#define RIGHT_FRAME 2.0
+#define BOTTOM_FRAME 3.0
+#define LEFT_FRAME 4.0
+#endif
 
 	float w = 0.0f;
 	float t = 0.0f;
@@ -1258,26 +1258,26 @@ void scripting::TStyle::UpdateWeight5Anim(TAnimPlayState* playstate, float style
 	}
 	else if (x_5Anim >= ay)
 	{
-		t = 0.5 - y_5Anim * 0.5 / ax;
-		t += 2.0;
+		t = HALF_FRAME - y_5Anim * HALF_FRAME / ax;
+		t += RIGHT_FRAME;
 		w = ax;
 	}
 	else if (y_5Anim <= -ax)
 	{
-		t = 0.5 - x_5Anim * 0.5 / ay;
-		t += 3.0;
+		t = HALF_FRAME - x_5Anim * HALF_FRAME / ay;
+		t += BOTTOM_FRAME;
 		w = ay;
 	}
 	else if (x_5Anim <= -ay)
 	{
-		t = y_5Anim * 0.5 / ax + 0.5;
-		t += 4.0;
+		t = y_5Anim * HALF_FRAME / ax + HALF_FRAME;
+		t += LEFT_FRAME;
 		w = ax;
 	}
 	else if (y_5Anim >= ax)
 	{
-		t = x_5Anim * 0.5 / ay + 0.5;
-		t += 1.0;
+		t = x_5Anim * HALF_FRAME / ay + HALF_FRAME;
+		t += TOP_FRAME;
 		w = ay;
 	}
 	// statement
@@ -1530,3 +1530,25 @@ template void TArray<scripting::TStyle>::Add<scripting::TStyle const*>(scripting
 template void TArray<scripting::TStyle::TAnimRef>::Reset();
 // FUNCTION: SHH 0x111b5490 ??$UninitializedCopy@PAUTStyle@scripting@@PAU12@@opt@@YAXPAUTStyle@scripting@@00@Z // FUNCTION: SHH360 0x82800ec8
 // FUNCTION: SHH 0x111b5960 ??$MoveOpt@PAUTStyle@scripting@@PAU12@@detail@opt@@YAXPAUTStyle@scripting@@00U?$IsPODTag@$0A@@01@@Z // FUNCTION: SHH360 0x828050b0
+
+// Inline and compiler-generated functions emitted in this object.
+// FUNCTION: SHH360 0x82800c40 ?IsPtrType@?$type_utils@UTAnimRef@TStyle@scripting@@@@SA_NXZ
+// FUNCTION: SHH360 0x82800c48 ?IsInGlobalHeap@?$type_utils@UTAnimRef@TStyle@scripting@@@@SA_NABUTAnimRef@TStyle@scripting@@@Z
+// FUNCTION: SHH360 0x82800c50 ?IsPtrType@?$type_utils@UTStyle@scripting@@@@SA_NXZ
+// FUNCTION: SHH360 0x82800c58 ?IsInGlobalHeap@?$type_utils@UTStyle@scripting@@@@SA_NABUTStyle@scripting@@@Z
+// FUNCTION: SHH360 0x82800de8 ?Begin@?$TArray@UTAnimRef@TStyle@scripting@@@@QBAPBUTAnimRef@TStyle@scripting@@XZ
+// FUNCTION: SHH360 0x82800df0 ?End@?$TArray@UTAnimRef@TStyle@scripting@@@@QBAPBUTAnimRef@TStyle@scripting@@XZ
+// FUNCTION: SHH360 0x82800e10 ?Begin@?$TArray@UTStyle@scripting@@@@QBAPBUTStyle@scripting@@XZ
+// FUNCTION: SHH360 0x82800e18 ?End@?$TArray@UTStyle@scripting@@@@QBAPBUTStyle@scripting@@XZ
+// FUNCTION: SHH360 0x82800e30 ??$UninitializedCopyOpt@PAUTStyle@scripting@@PAU12@@detail@opt@@YAXPAUTStyle@scripting@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82800e80 ??$placement_new@UTAnimRef@TStyle@scripting@@U123@@@YAPAUTAnimRef@TStyle@scripting@@PAXABU012@@Z
+// FUNCTION: SHH360 0x82800eb0 ??0TAnimRef@TStyle@scripting@@QAA@XZ
+// FUNCTION: SHH360 0x82800ec0 ??A?$TArray@UTStyle@scripting@@@@QAAAAUTStyle@scripting@@H@Z
+// FUNCTION: SHH360 0x82800fe0 ??$UninitializedCopyOpt@PAUTAnimRef@TStyle@scripting@@PAU123@@detail@opt@@YAXPAUTAnimRef@TStyle@scripting@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82801088 ??$MoveOpt@PAUTAnimRef@TStyle@scripting@@PAU123@@detail@opt@@YAXPAUTAnimRef@TStyle@scripting@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82803b28 ??$UninitializedCopy@PAUTAnimRef@TStyle@scripting@@PAU123@@opt@@YAXPAUTAnimRef@TStyle@scripting@@00@Z
+// FUNCTION: SHH360 0x82803b70 ??$Move@PAUTAnimRef@TStyle@scripting@@PAU123@@opt@@YAXPAUTAnimRef@TStyle@scripting@@00@Z
+// FUNCTION: SHH360 0x82804be0 ?Reserve@?$TArray@UTAnimRef@TStyle@scripting@@@@QAAXH@Z
+// FUNCTION: SHH360 0x828052c0 ??$Move@PAUTStyle@scripting@@PAU12@@opt@@YAXPAUTStyle@scripting@@00@Z
+// FUNCTION: SHH360 0x82805e58 ?Reserve@?$TArray@UTStyle@scripting@@@@QAAXH@Z
+// FUNCTION: SHH360 0x82808b28 ??$placement_new@UTStyle@scripting@@U12@@@YAPAUTStyle@scripting@@PAXABU01@@Z

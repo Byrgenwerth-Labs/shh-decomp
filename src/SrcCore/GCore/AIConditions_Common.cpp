@@ -115,3 +115,8 @@ float TAICondition_Obj_GetProximityToObject::Evaluate(TAI* pAI, TAIConditionCont
 
 	return 0.0f;
 }
+
+// Inline and compiler-generated functions emitted in this object.
+// FUNCTION: SHH360 0x825edfd0 ?GetAsString@TAIConditionArg@TAIConditionControllerBase@@QAAABUTString@@XZ
+// FUNCTION: SHH360 0x825edfd8 ?GetAsFloat@TAIConditionArg@TAIConditionControllerBase@@QAAMXZ
+// FUNCTION: SHH360 0x825ee090 ?GetAsInstPtr@TAIConditionArg@TAIConditionControllerBase@@QAAPAUIObject@@XZ

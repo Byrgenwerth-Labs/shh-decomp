@@ -1204,3 +1204,22 @@ void TAINavigationMgr_NavMesh::ClearHeat(TAIPath& path) // FUNCTION: SHH 0x106a3
 	for (unsigned int i = 0; i < path.dPathNodes.Length(); ++i)
 		path.dPathNodes[i].pPathNode->m_fHeat = 0.0f;
 }
+
+// Inline and compiler-generated functions emitted in this object.
+// FUNCTION: SHH360 0x82642b20 ?GetStart@TLineSegment@@QAAABUTVector@@XZ
+// FUNCTION: SHH360 0x82642b28 ?GetDir@TLineSegment@@QAAABUTVector@@XZ
+// FUNCTION: SHH360 0x82642b30 ?GetLengthSquared@TLineSegment@@QAAMXZ
+// FUNCTION: SHH360 0x82642b38 ?GetBlockerStatusChangeTime@TNMFace@@QBAMXZ
+// FUNCTION: SHH360 0x82642b40 ?IsDone@TAIMovement@@QBA_NXZ
+// FUNCTION: SHH360 0x82642b58 ?IsInvalidated@TAIMovement@@QBA_NXZ
+// FUNCTION: SHH360 0x82642b60 ?Get_DestIsDynamic@TAIBrain@@QBA_NXZ
+// FUNCTION: SHH360 0x82642b68 ?Get_AdvancePath@TAIBrain@@QBA_NXZ
+// FUNCTION: SHH360 0x82642b70 ?Set_NavMode@TAIBrain@@QAAXW4EAINavMode@@@Z
+// FUNCTION: SHH360 0x82642b78 ?Get_DynamicRepathThreshold@TAIBrain@@QBAMXZ
+// FUNCTION: SHH360 0x82642b80 ?Get_DestDistanceThreshold@TAIBrain@@QBAMXZ
+// FUNCTION: SHH360 0x82642b88 ?Set_DistanceToDest@TAIBrain@@QAAXM@Z
+// FUNCTION: SHH360 0x82642b90 ?Get_Nav_StringPullIterations@TAIAttributes@@QAAIXZ
+// FUNCTION: SHH360 0x82642fe0 ?GetEnd@TLineSegment@@QAA?AUTVector@@XZ
+// FUNCTION: SHH360 0x82643040 ?IsComplete@TAIPath@@QBA_NXZ
+// FUNCTION: SHH360 0x82643068 ?CurrentNode@TAIPath@@QAAPAUTAIPathNode@@XZ
+// FUNCTION: SHH360 0x82643b00 ?Erase@?$TArray@UTAIPathNode@@@@QAAXPAUTAIPathNode@@@Z

@@ -815,3 +815,39 @@ template TAIAStarNodePlanner* TSimplePool<TAIAStarNodePlanner>::Alloc();
 template void TSimplePool<TAIAStarNodePlanner>::Free(TAIAStarNodePlanner*);
 // FUNCTION: SHH 0x105e1eb0 ?GetMemory@?$TSimplePool@UTAIAStarNodePlanner@@@@AAEPAUSimplePoolNode@1@XZ // STUB: SHH360 0x825ba0d8
 template TSimplePool<TAIAStarNodePlanner>::SimplePoolNode* TSimplePool<TAIAStarNodePlanner>::GetMemory();
+
+// Inline and compiler-generated functions emitted in this object.
+// FUNCTION: SHH360 0x825b9ae8 ?GetWSPropSetFlags@TAIWorldState@@QAAPAU?$TBitField@$0IA@@@XZ
+// FUNCTION: SHH360 0x825b9af0 ?GetActionRecord@TAIActionBase@@QAAPAUTAIDB_ActionRecord@@XZ
+// FUNCTION: SHH360 0x825b9af8 ?GetActionEffects@TAIActionBase@@QAAPAUTAIWorldState@@XZ
+// FUNCTION: SHH360 0x825b9b00 ?GetNumAIActions@TAIActionMgr@@QBAHXZ
+// FUNCTION: SHH360 0x825b9b08 ?GetPlanner@TAIMgr@@SAPAUTAIPlanner@@XZ
+// FUNCTION: SHH360 0x825b9cf8 ?Clear@?$TBitField@$0IA@@@QAAXXZ
+// FUNCTION: SHH360 0x825b9d08 ?GetAStarMap@?$TAStarBase@UTAIAStarMapPlanner@@UTAIAStarGoalPlanner@@UTAIAStarStoragePlanner@@UTAIAStarNodePlanner@@@@QAAPAUTAIAStarMapPlanner@@XZ
+// FUNCTION: SHH360 0x825b9d88 ?Length@?$TArray@W4EAIActionType@@@@QBAHXZ
+// FUNCTION: SHH360 0x825b9f68 ?Length@?$TArray@U?$TArray@W4EAIActionType@@@@@@QBAHXZ
+// FUNCTION: SHH360 0x825b9f70 ?IsPtrType@?$type_utils@W4EAIActionType@@@@SA_NXZ
+// FUNCTION: SHH360 0x825b9f78 ?IsInGlobalHeap@?$type_utils@W4EAIActionType@@@@SA_NABW4EAIActionType@@@Z
+// FUNCTION: SHH360 0x825b9f80 ?Begin@?$TArray@W4EAIActionType@@@@QAAPAW4EAIActionType@@XZ
+// FUNCTION: SHH360 0x825b9f88 ?End@?$TArray@W4EAIActionType@@@@QAAPAW4EAIActionType@@XZ
+// FUNCTION: SHH360 0x825ba198 ?Begin@?$TArray@U?$TArray@W4EAIActionType@@@@@@QAAPAU?$TArray@W4EAIActionType@@@@XZ
+// FUNCTION: SHH360 0x825ba1a0 ?End@?$TArray@U?$TArray@W4EAIActionType@@@@@@QAAPAU?$TArray@W4EAIActionType@@@@XZ
+// FUNCTION: SHH360 0x825ba268 ??$DestroyOpt@PAW4EAIActionType@@@detail@opt@@YAXPAW4EAIActionType@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x825ba270 ??$DestroyOpt@PAU?$TArray@W4EAIActionType@@@@@detail@opt@@YAXPAU?$TArray@W4EAIActionType@@@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x825ba2d0 ?Begin@?$TArray@W4EAIActionType@@@@QBAPBW4EAIActionType@@XZ
+// FUNCTION: SHH360 0x825ba2d8 ?End@?$TArray@W4EAIActionType@@@@QBAPBW4EAIActionType@@XZ
+// FUNCTION: SHH360 0x825ba318 ??$placement_new@W4EAIActionType@@W41@@@YAPAW4EAIActionType@@PAXABW40@@Z
+// FUNCTION: SHH360 0x825ba338 ?ResetWS@TAIWorldState@@QAAXXZ
+// FUNCTION: SHH360 0x825baa88 ??A?$TArray@W4EAIActionType@@@@QAAAAW4EAIActionType@@H@Z
+// FUNCTION: SHH360 0x825baaa0 ??A?$TArray@U?$TArray@W4EAIActionType@@@@@@QAAAAU?$TArray@W4EAIActionType@@@@H@Z
+// FUNCTION: SHH360 0x825baaa8 ??$Destroy@PAW4EAIActionType@@@opt@@YAXPAW4EAIActionType@@0@Z
+// FUNCTION: SHH360 0x825baab0 ??$Destroy@PAU?$TArray@W4EAIActionType@@@@@opt@@YAXPAU?$TArray@W4EAIActionType@@@@0@Z
+// FUNCTION: SHH360 0x825bac08 ??$UninitializedCopyOpt@PAW4EAIActionType@@PAW41@@detail@opt@@YAXPAW4EAIActionType@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x825bac38 ??$MoveOpt@PAW4EAIActionType@@PAW41@@detail@opt@@YAXPAW4EAIActionType@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x825bafe0 ??$placement_new@UTAIAStarNodePlanner@@@@YAPAUTAIAStarNodePlanner@@PAX@Z
+// FUNCTION: SHH360 0x825baff8 ??$UninitializedCopy@PAW4EAIActionType@@PAW41@@opt@@YAXPAW4EAIActionType@@00@Z
+// FUNCTION: SHH360 0x825bb028 ??$Move@PAW4EAIActionType@@PAW41@@opt@@YAXPAW4EAIActionType@@00@Z
+// FUNCTION: SHH360 0x825bb360 ?Reserve@?$TArray@W4EAIActionType@@@@QAAXH@Z
+// FUNCTION: SHH360 0x825bbbf0 ??$placement_new@U?$TArray@W4EAIActionType@@@@U1@@@YAPAU?$TArray@W4EAIActionType@@@@PAXABU0@@Z
+// FUNCTION: SHH360 0x825bbcd0 ??$UninitializedCopyOpt@PAU?$TArray@W4EAIActionType@@@@PAU1@@detail@opt@@YAXPAU?$TArray@W4EAIActionType@@@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x825bbd88 ??$MoveOpt@PAU?$TArray@W4EAIActionType@@@@PAU1@@detail@opt@@YAXPAU?$TArray@W4EAIActionType@@@@00U?$IsPODTag@$0A@@01@@Z

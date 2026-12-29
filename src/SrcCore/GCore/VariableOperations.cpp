@@ -612,3 +612,39 @@ template IInstance* TScriptDefTemplate<IVariableUpdate>::CreateInstance();
 template TTypeInfoPrim TScriptDefTemplate<IVariableUpdate>::GetTypeInfo();
 // FUNCTION: SHH 0x10257040 ?CreateDefaultInstance@?$TScriptDefTemplate@UIVariableUpdate@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82349838
 template IInstance* TScriptDefTemplate<IVariableUpdate>::CreateDefaultInstance();
+
+// Inline and compiler-generated functions emitted in this object.
+// FUNCTION: SHH360 0x82347c68 ??0TControllerHandler@@QAA@XZ
+// FUNCTION: SHH360 0x82347c78 ??0TControllerHandler@@QAA@P6APAXXZP6AXPAX@Z@Z
+// FUNCTION: SHH360 0x82347c88 ??1?$TScriptDefTemplate@UIVariableTest@@@@UAA@XZ
+// FUNCTION: SHH360 0x82347cf8 ??1?$TScriptDefTemplate@UIVariableUpdate@@@@UAA@XZ
+// FUNCTION: SHH360 0x82347d68 ??1TVariableDefinition@@QAA@XZ
+// FUNCTION: SHH360 0x82347db8 ??0?$TControllerInterface@IUTUpdateVariableController@@@@QAA@XZ
+// FUNCTION: SHH360 0x82347de0 ?GetTrait@?$TControllerInterface@IUTUpdateVariableController@@@@QAAIXZ
+// FUNCTION: SHH360 0x82347de8 ?GetData@?$TControllerInterface@IUTUpdateVariableController@@@@QAAPAUTUpdateVariableController@@XZ
+// FUNCTION: SHH360 0x82347df0 ??0?$TControllerInterface@IUTTestVariableController@@@@QAA@XZ
+// FUNCTION: SHH360 0x82347e18 ?GetTrait@?$TControllerInterface@IUTTestVariableController@@@@QAAIXZ
+// FUNCTION: SHH360 0x82347e20 ?GetData@?$TControllerInterface@IUTTestVariableController@@@@QAAPAUTTestVariableController@@XZ
+// FUNCTION: SHH360 0x82347e28 ??0?$TScriptDefTemplate@UIVariableTest@@@@QAA@PBD0IH@Z
+// FUNCTION: SHH360 0x82347e70 ?GetRTTIName@IVariableTest@@SAPBDXZ
+// FUNCTION: SHH360 0x82347f58 ??0?$TScriptDefTemplate@UIVariableUpdate@@@@QAA@PBD0IH@Z
+// FUNCTION: SHH360 0x82347fa0 ?GetRTTIName@IVariableUpdate@@SAPBDXZ
+// FUNCTION: SHH360 0x82348128 ?Length@?$TArray@UTVariableDefinition@@@@QBAHXZ
+// FUNCTION: SHH360 0x82348130 ??0?$IInstancePtr@UICharacter@@@@QAA@H@Z
+// FUNCTION: SHH360 0x82348140 ??4?$IInstancePtr@UICharacter@@@@QAAAAU0@PAUICharacter@@@Z
+// FUNCTION: SHH360 0x82348220 ?GetPtr@?$IInstancePtr@UICharacter@@@@QBAPAUICharacter@@XZ
+// FUNCTION: SHH360 0x82348228 ??0TControllerItemData@@QAA@XZ
+// FUNCTION: SHH360 0x82348290 ?GetRTTI@IVariableUpdate@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82348320 ?GetRTTI@IVariableTest@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82348580 ??0IVariableTest@@QAA@XZ
+// FUNCTION: SHH360 0x823486e8 ??1IVariableTest@@UAA@XZ
+// FUNCTION: SHH360 0x82348720 ??A?$TArray@UTVariableDefinition@@@@QBAABUTVariableDefinition@@H@Z
+// FUNCTION: SHH360 0x82348728 ??B?$IInstancePtr@UICharacter@@@@QBAPAUICharacter@@XZ
+// STUB: SHH360 0x82348730 ??7?$IInstancePtr@UICharacter@@@@QBA_NXZ
+// FUNCTION: SHH360 0x82348760 ??C?$IInstancePtr@UICharacter@@@@QBAPAUICharacter@@XZ
+// FUNCTION: SHH360 0x82348768 ??_GTTestVariableController@@QAAPAXI@Z
+// FUNCTION: SHH360 0x823488c8 ??_GTUpdateVariableController@@QAAPAXI@Z
+// FUNCTION: SHH360 0x82349670 ??0IVariableUpdate@@QAA@XZ
+// FUNCTION: SHH360 0x823497d8 ??1IVariableUpdate@@UAA@XZ
+// FUNCTION: SHH360 0x82349f88 ??$Prop_Controller_Add_@UTUpdateVariableController@@@TScriptDef@@QAAPAUTProperty@@PBDAAUTUpdateVariableController@@0H@Z
+// FUNCTION: SHH360 0x82349fa8 ??$Prop_Controller_Add_@UTTestVariableController@@@TScriptDef@@QAAPAUTProperty@@PBDAAUTTestVariableController@@0H@Z

@@ -28,7 +28,7 @@ struct IPartnerCheckpoint : public IContainmentRegion
 	IPartnerCheckpoint();
 	virtual bool Init();
 	virtual void SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList);
-	virtual const char* SlayEd_QueryDrawSpriteID();
+	const char* SlayEd_QueryDrawSpriteID();
 	virtual void Prop_Serialize();
 	virtual IAIHint* SelectDelegateHint(TAI* pAI, const TVector* pAttractPos, const TVector* pRepelPos, bool bClaimAutomatically);
 

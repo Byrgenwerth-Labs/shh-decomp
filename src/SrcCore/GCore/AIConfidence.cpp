@@ -119,3 +119,9 @@ template TEventConfidenceEffect& TArray<TEventConfidenceEffect>::At(int);
 // FUNCTION: SHH 0x105f5e50 ??$XML_ElementList@UTEventConfidenceEffect@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTEventConfidenceEffect@@@@H@Z // FUNCTION: SHH360 0x825c8b40
 #include "XMLDataLoader.hpp"
 template void TXMLPropertyFormatter::XML_ElementList<TEventConfidenceEffect>(char const*, TArray<TEventConfidenceEffect>&, int);
+
+// Inline and compiler-generated functions emitted in this object.
+// FUNCTION: SHH360 0x825c8320 ??$XML_SerializationDelegate@UTEventConfidenceEffect@@@@YAXAAUTEventConfidenceEffect@@AAUTXMLPropertyFormatter@@@Z
+// FUNCTION: SHH360 0x825c83b8 ??A?$TArray@UTEventConfidenceEffect@@@@QAAAAUTEventConfidenceEffect@@H@Z
+// FUNCTION: SHH360 0x825c83c0 ?Back@?$TArray@UTEventConfidenceEffect@@@@QAAAAUTEventConfidenceEffect@@XZ
+// FUNCTION: SHH360 0x825c88a0 ?AddAndGet@?$TArray@UTEventConfidenceEffect@@@@QAAAAUTEventConfidenceEffect@@ABU2@@Z

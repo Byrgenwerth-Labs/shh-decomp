@@ -304,3 +304,6 @@ bool TAITrigger_Script::Execute(TAI* pAI) // FUNCTION: SHH 0x1062a290 // FUNCTIO
 
 // FUNCTION: SHH 0x1062a6f0 ??1?$TControllerInterface@IUTAITriggerBase@@@@QAE@XZ
 template TControllerInterface<unsigned int, TAITriggerBase>::~TControllerInterface();
+
+// Inline and compiler-generated functions emitted in this object.
+// FUNCTION: SHH360 0x825ee848 ?GetController@?$TControllerInterface@IUTAITriggerBase@@@@QAAPAU?$TControllerInterface@HX@@XZ

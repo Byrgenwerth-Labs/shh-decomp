@@ -106,11 +106,11 @@ void IContainmentRegion::AssignCharacter(ICharacter* pCharacter) // FUNCTION: SH
 	if (!m_dCharactersUsingNode.Contains(hCharacter))
 		m_dCharactersUsingNode.Add(hCharacter);
 }
-
+#ifndef _XBOX
 void IContainmentRegion::UnclaimHint(TAI* pAI) // FUNCTION: SHH 0x106bf5f0
 {
 }
-
+#endif
 void IContainmentRegion::SetEnabledForCharacters(bool bEnabled) // FUNCTION: SHH 0x106bf600 // STUB: SHH360 0x82656850
 {
 	for (int i = m_dCharactersUsingNode.Length() - 1; i >= 0; i--)
@@ -232,13 +232,12 @@ void IContainmentRegion::Prop_Serialize() // FUNCTION: SHH 0x106bfbb0 // FUNCTIO
 	TProperty* pProp5 = GetClassScriptDef()->Prop_AddInstPtrList("Delegate Hints", m_dHintList, 256, 0);
 	pProp5->SetHelpText("A list of hints from which AIs will select randomly when entering the region.");
 	pProp5->nSlayEdPropType = 2;
-
 	TProperty* pProp6 = GetClassScriptDef()->Prop_AddBool("Contain Senses", m_bContainSenses, 0);
 	pProp6->SetHelpText("When Set, characters will be unaware of stimuli outside their current containment region.");
 }
-
-void IContainmentRegion::SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList) // FUNCTION: SHH 0x106bfd50 // STUB: SHH360 0x82656240
+void IContainmentRegion::SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList) // FUNCTION: SHH 0x106bfd50 // FUNCTION: SHH360 0x82656240
 {
+#ifndef _XBOX
 	for (unsigned int i = 0; i < m_dHintList.Length(); i++)
 	{
 		dList.Add(new TInstRenderDataLink(this, m_dHintList[i], TRGB(0.0f, 0.0f, 1.0f), true, 1.0f, false));
@@ -247,10 +246,11 @@ void IContainmentRegion::SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList) 
 	{
 		dList.Add(new TInstRenderDataLink(this, m_dAssignedChars[i], TRGB(1.0f, 1.0f, 0.0f), true, 1.0f, false));
 	}
+#endif
 	Parent::SlayEd_QueryDrawInfo(dList);
 }
 
-const char* IContainmentRegion::SlayEd_QueryDrawSpriteID() // FUNCTION: SHH 0x106c0090
+const char* IContainmentRegion::SlayEd_QueryDrawSpriteID() // FUNCTION: SHH 0x106c0090 // FUNCTION: SHH360 0x82656248
 {
 	return "containment_region";
 }
@@ -293,3 +293,25 @@ template void TArray<THintSortInfo>::Erase(THintSortInfo*, THintSortInfo*);
 
 // FUNCTION: SHH 0x106c0630 ?Contains@?$TArray@U?$IInstancePtr@UIAIHint@@@@@@QBE_NABU?$IInstancePtr@UIAIHint@@@@@Z // FUNCTION: SHH360 0x82656698
 template bool TArray<IInstancePtr<IAIHint> >::Contains(IInstancePtr<IAIHint> const&) const;
+
+// Inline and compiler-generated functions emitted in this object.
+// FUNCTION: SHH360 0x82656078 ?Set_ContainmentRegion@TAIBrain@@QAAXPAUIContainmentRegion@@@Z
+// FUNCTION: SHH360 0x82656080 ?Get_BreakFromRegionAfterCombat@TAIAttributes@@QAA_NXZ
+// FUNCTION: SHH360 0x82656088 ?IsEnabled@IAIHint@@QAA_NXZ
+// FUNCTION: SHH360 0x82656098 ?SelectHintRandomly@IContainmentRegion@@QBA_NXZ
+// FUNCTION: SHH360 0x826560a8 ??1?$TScriptDefTemplate@UIContainmentRegion@@@@UAA@XZ
+// FUNCTION: SHH360 0x82656258 ??0?$TScriptDefTemplate@UIContainmentRegion@@@@QAA@PBD0IH@Z
+// FUNCTION: SHH360 0x826563c8 ??0?$IInstancePtr@UIAIHint@@@@QAA@PAUIAIHint@@@Z
+// FUNCTION: SHH360 0x82656498 ?Length@?$TArray@UTHintSortInfo@@@@QBAHXZ
+// FUNCTION: SHH360 0x826564a0 ?IsPtrType@?$type_utils@UTHintSortInfo@@@@SA_NXZ
+// FUNCTION: SHH360 0x826564a8 ?IsInGlobalHeap@?$type_utils@UTHintSortInfo@@@@SA_NABUTHintSortInfo@@@Z
+// FUNCTION: SHH360 0x826564b0 ?Begin@?$TArray@UTHintSortInfo@@@@QAAPAUTHintSortInfo@@XZ
+// FUNCTION: SHH360 0x826564b8 ?End@?$TArray@UTHintSortInfo@@@@QAAPAUTHintSortInfo@@XZ
+// FUNCTION: SHH360 0x82656630 ??$DestroyOpt@PAUTHintSortInfo@@@detail@opt@@YAXPAUTHintSortInfo@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82656638 ??$placement_new@UTHintSortInfo@@U1@@@YAPAUTHintSortInfo@@PAXABU0@@Z
+// FUNCTION: SHH360 0x82656710 ??A?$TArray@UTHintSortInfo@@@@QAAAAUTHintSortInfo@@H@Z
+// FUNCTION: SHH360 0x82656728 ??$Destroy@PAUTHintSortInfo@@@opt@@YAXPAUTHintSortInfo@@0@Z
+// FUNCTION: SHH360 0x826567e0 ??$UninitializedCopyOpt@PAUTHintSortInfo@@PAU1@@detail@opt@@YAXPAUTHintSortInfo@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82656818 ??$MoveOpt@PAUTHintSortInfo@@PAU1@@detail@opt@@YAXPAUTHintSortInfo@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82656c80 ??$UninitializedCopy@PAUTHintSortInfo@@PAU1@@opt@@YAXPAUTHintSortInfo@@00@Z
+// FUNCTION: SHH360 0x82656cc0 ??$Move@PAUTHintSortInfo@@PAU1@@opt@@YAXPAUTHintSortInfo@@00@Z

@@ -37,7 +37,7 @@ struct IAttackOpportunity : public IAIHint
 	virtual bool IsTacticallyValid(TAI* pAI, const THintUsageRequest* pRequest, THintUsageResponse* pResponse, EAITacticsStrictnessLevel eStrictness); // override, iattackopportunity.cpp:150
 	virtual void Prop_Serialize(); // override, iattackopportunity.cpp:281
 	virtual void SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList); // vtbl slot 146, iattackopportunity.cpp:316
-	virtual const char* SlayEd_QueryDrawSpriteID(); // iattackopportunity.cpp:340
+	const char* SlayEd_QueryDrawSpriteID(); // iattackopportunity.cpp:340
 	unsigned int GetUsageFlags() { return m_usageFlags; }
 	IInstancePtr<IObject> GetAttackObject() { return m_pAttackObj; }
 	EAIAttackOpMode GetMode() { return (EAIAttackOpMode)m_eMode; }

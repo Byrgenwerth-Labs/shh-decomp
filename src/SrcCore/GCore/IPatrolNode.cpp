@@ -66,12 +66,12 @@ void IPatrolNode::Prop_Serialize() // FUNCTION: SHH 0x106d07d0 // FUNCTION: SHH3
 	Parent::Prop_Serialize();
 }
 
-void IPatrolNode::SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList) // FUNCTION: SHH 0x106d07f0 // STUB: SHH360 0x82662220
+void IPatrolNode::SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList) // FUNCTION: SHH 0x106d07f0 // FUNCTION: SHH360 0x82662220
 {
 	Parent::SlayEd_QueryDrawInfo(dList);
 }
 
-const char* IPatrolNode::SlayEd_QueryDrawSpriteID() // FUNCTION: SHH 0x106d0810
+const char* IPatrolNode::SlayEd_QueryDrawSpriteID() // FUNCTION: SHH 0x106d0810 // FUNCTION: SHH360 0x82662228
 {
 	return "patrol_node";
 }
@@ -83,3 +83,9 @@ const char* IPatrolNode::SlayEd_QueryDrawSpriteID() // FUNCTION: SHH 0x106d0810
 // FUNCTION: SHH 0x106d0a10 ?CreateInstance@?$TScriptDefTemplate@UIPatrolNode@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x82662280
 // FUNCTION: SHH 0x106d0b90 ?GetTypeInfo@?$TScriptDefTemplate@UIPatrolNode@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82662658
 // FUNCTION: SHH 0x106d0bc0 ?CreateDefaultInstance@?$TScriptDefTemplate@UIPatrolNode@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82662358
+
+// Inline and compiler-generated functions emitted in this object.
+// FUNCTION: SHH360 0x826620d0 ??1?$TScriptDefTemplate@UIPatrolNode@@@@UAA@XZ
+// FUNCTION: SHH360 0x82662190 ?GetRTTIName@IPatrolNode@@SAPBDXZ
+// FUNCTION: SHH360 0x82662238 ??0?$TScriptDefTemplate@UIPatrolNode@@@@QAA@PBD0IH@Z
+// FUNCTION: SHH360 0x826624c0 ?GetRTTI@IPatrolNode@@SA?AUTTypeInfoPrim@@XZ

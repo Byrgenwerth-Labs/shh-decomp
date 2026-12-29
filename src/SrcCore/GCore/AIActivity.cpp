@@ -304,7 +304,7 @@ bool TAIActivity::FindActivityParticipants() // FUNCTION: SHH 0x106dd310 // FUNC
 
 
 
-TAIActivity* TAIActivity::AllocateActivity(EAIActivityType eActivityType) // FUNCTION: SHH 0x106dd320 // STUB: SHH360 0x8266a398
+TAIActivity* TAIActivity::AllocateActivity(EAIActivityType eActivityType) // FUNCTION: SHH 0x106dd320 // FUNCTION: SHH360 0x8266a398
 {
 	TAIActivity* pActivity = TGCoreInterface::GetGCoreInterface()->AI_AllocateActivity(eActivityType);
 	if (!pActivity)

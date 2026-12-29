@@ -356,3 +356,6 @@ bool TAISensorSuppressed::DoComplexCheck(TAIStimulusRecord* pRecord, float& fRat
 
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x106951d0 ??_ETAISensorSuppressed@@UAEPAXI@Z // FUNCTION: SHH360 0x8263c288
+
+// Inline and compiler-generated functions emitted in this object.
+// FUNCTION: SHH360 0x8263bcd8 ?Set_LastTimeSuppressed@TAIBrain@@QAAXM@Z

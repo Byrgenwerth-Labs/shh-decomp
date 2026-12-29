@@ -75,3 +75,6 @@ void TWeaponComponentOmniLight::XML_Serialize(TXMLPropertyFormatter& f) // FUNCT
 	f.XML_Attr("OffsetY", m_offset.y);
 	f.XML_Attr("OffsetZ", m_offset.z);
 }
+
+// Inline and compiler-generated functions emitted in this object.
+// FUNCTION: SHH360 0x824bc470 ?GetFOV@TRndCameraBase@@QBAMXZ

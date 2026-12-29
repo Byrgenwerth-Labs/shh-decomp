@@ -308,3 +308,9 @@ void TAIActionFindSquadTarget::DeactivateAction(TAI* pAI) // FUNCTION: SHH 0x106
 
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x1067b3d0 ??_GTAIActionFindSquadTarget@@UAEPAXI@Z // FUNCTION: SHH360 0x8262b138
+
+// Inline and compiler-generated functions emitted in this object.
+// FUNCTION: SHH360 0x8262ae68 ?ForceFail@TAIStateBase@@QAAXXZ
+// FUNCTION: SHH360 0x8262ae78 ?SetForceNoCacheObject@TAISensorSeeCharacter@@QAAXI@Z
+// FUNCTION: SHH360 0x8262b118 ?Begin@?$TArray@PAUTAI@@@@QBAPBQAUTAI@@XZ
+// FUNCTION: SHH360 0x8262b120 ?End@?$TArray@PAUTAI@@@@QBAPBQAUTAI@@XZ

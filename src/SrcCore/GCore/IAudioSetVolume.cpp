@@ -41,13 +41,13 @@ bool IAudioSetVolume::Init() // FUNCTION: SHH 0x104b8690 // STUB: SHH360 0x824f3
 }
 
 
-void IAudioSetVolume::SlayEd_Init() // FUNCTION: SHH 0x104b88e0
+void IAudioSetVolume::SlayEd_Init() // FUNCTION: SHH 0x104b88e0 // FUNCTION: SHH360 0x824f3830
 {
 	Init();
 }
 
 
-void IAudioSetVolume::SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList) // FUNCTION: SHH 0x104b8900
+void IAudioSetVolume::SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList) // FUNCTION: SHH 0x104b8900 // STUB: SHH360 0x824f3d60
 {
 	dList.Add(new TInstRenderDataSprite("audio", 32.0f));
 	for (unsigned int i = 0; i < mSoundList.Length(); ++i)
@@ -75,8 +75,9 @@ void IAudioSetVolume::Prop_Serialize() // FUNCTION: SHH 0x104b8ba0 // FUNCTION: 
 }
 
 
-void IAudioSetVolume::SlayEd_Link(IInstance* pInstance) // FUNCTION: SHH 0x104b8cb0
+void IAudioSetVolume::SlayEd_Link(IInstance* pInstance) // FUNCTION: SHH 0x104b8cb0 // FUNCTION: SHH360 0x824f3840
 {
+#ifndef _XBOX
 	IAudio* pAudio = rtti_cast<IAudio>(pInstance);
 	if (pAudio)
 	{
@@ -86,6 +87,7 @@ void IAudioSetVolume::SlayEd_Link(IInstance* pInstance) // FUNCTION: SHH 0x104b8
 		}
 	}
 
+#endif
 }
 
 
@@ -127,3 +129,7 @@ void IAudioSetVolume::UnTrigger() // FUNCTION: SHH 0x104b8e40 // FUNCTION: SHH36
 // FUNCTION: SHH 0x104b95e0 ?GetParentTypeInfo@IAudioSetVolume@@UBE?AUTTypeInfoPrim@@XZ // Needs the corresponding declaration, inline body or caller.
 // FUNCTION: SHH 0x104b9610 ?GetTypeName@IAudioSetVolume@@UAEPBDXZ // Needs the corresponding declaration, inline body or caller.
 // FUNCTION: SHH 0x104b9630 ?IsEditorType@IAudioSetVolume@@UBE_NXZ // Needs the corresponding declaration, inline body or caller.
+
+// Inline and compiler-generated functions emitted in this object.
+// FUNCTION: SHH360 0x824f36e8 ??1?$TScriptDefTemplate@UIAudioSetVolume@@@@UAA@XZ
+// FUNCTION: SHH360 0x824f3848 ??0?$TScriptDefTemplate@UIAudioSetVolume@@@@QAA@PBD0IH@Z

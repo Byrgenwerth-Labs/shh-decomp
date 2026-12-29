@@ -309,3 +309,6 @@ bool TAISensorDamage::DoComplexCheck(TAIStimulusRecord* pRecord, float& fRateMod
 
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x1068f910 ??_GTAISensorDamage@@UAEPAXI@Z // FUNCTION: SHH360 0x82638838
+
+// Inline and compiler-generated functions emitted in this object.
+// FUNCTION: SHH360 0x82638498 ?Set_LastTimeAttacked@TAIBrain@@QAAXM@Z

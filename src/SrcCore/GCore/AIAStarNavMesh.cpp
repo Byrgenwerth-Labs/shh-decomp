@@ -687,3 +687,34 @@ template void opt::Move<TAIAStarNodeNavMesh*, TAIAStarNodeNavMesh*>(TAIAStarNode
 // FUNCTION: SHH 0x105db890 ??$placement_new@UTAIAStarNodeNavMesh@@U1@@@YAPAUTAIAStarNodeNavMesh@@PAXABU0@@Z // FUNCTION: SHH360 0x825b69d8
 template TAIAStarNodeNavMesh* placement_new<TAIAStarNodeNavMesh, TAIAStarNodeNavMesh>(void*, TAIAStarNodeNavMesh const&);
 // FUNCTION: SHH 0x105db0f0 ??_E?$TArray@UTAIAStarNodeNavMesh@@@@UAEPAXI@Z // FUNCTION: SHH360 0x825b68c0
+
+// Inline and compiler-generated functions emitted in this object.
+// FUNCTION: SHH360 0x825b5778 ?GetAreaIndex@TNMFaceLocater@@QBAEXZ
+// FUNCTION: SHH360 0x825b5890 ?GetDestNode@TAIAStarGoalNavMesh@@QAAIXZ
+// FUNCTION: SHH360 0x825b5898 ?GetPathType@TAIAStarMapNavMesh@@QAA?AW4EAIPathType@@XZ
+// FUNCTION: SHH360 0x825b58a0 ?GetNeighborCallback@TAIAStarMapNavMesh@@QAAPAUTAIAStarGetNeighborCallback@@XZ
+// FUNCTION: SHH360 0x825b58a8 ?GetNumVisited@TAIAStarMapNavMesh@@QAAIXZ
+// FUNCTION: SHH360 0x825b58b0 ?GetAStar@TAIAStarMapNavMesh@@QAAPAXXZ
+// FUNCTION: SHH360 0x825b58b8 ?GetCachedGoalFace@TAIAStarGoalNavMeshPathFind@@QAA?AUTNMFaceLocater@@XZ
+// FUNCTION: SHH360 0x825b58d0 ?IsEnabled@TNMFace@@QAA_NXZ
+// FUNCTION: SHH360 0x825b58e0 ?AlreadyGeneratedList@TNMPathNodeManager@@SA_NXZ
+// FUNCTION: SHH360 0x825b58f0 ?Get_MinBlockerWeight@TAIAttributes@@QAAMXZ
+// FUNCTION: SHH360 0x825b58f8 ?GetAreaFace1@TNMEdge@@QBA?AUTNMFaceLocater@@XZ
+// FUNCTION: SHH360 0x825b5910 ?GetAreaFace2@TNMEdge@@QBA?AUTNMFaceLocater@@XZ
+// FUNCTION: SHH360 0x825b5b48 ?GetAStarMap@?$TAStarBase@UTAIAStarMapNavMeshPathFind@@UTAIAStarGoalNavMeshPathFind@@UTAIAStarStorageNavMesh@@UTAIAStarNodeNavMesh@@@@QAAPAUTAIAStarMapNavMeshPathFind@@XZ
+// FUNCTION: SHH360 0x825b5b50 ?GetAStarGoal@?$TAStarBase@UTAIAStarMapNavMeshPathFind@@UTAIAStarGoalNavMeshPathFind@@UTAIAStarStorageNavMesh@@UTAIAStarNodeNavMesh@@@@QAAPAUTAIAStarGoalNavMeshPathFind@@XZ
+// FUNCTION: SHH360 0x825b5c38 ?Length@?$TArray@UTAIAStarNodeNavMesh@@@@QBAHXZ
+// FUNCTION: SHH360 0x825b5c40 ?Length@?$TArray@UTNM_PathNode@@@@QBAHXZ
+// FUNCTION: SHH360 0x825b5c48 ??0TAIObjectBase@@QAA@ABU0@@Z
+// FUNCTION: SHH360 0x825b5c58 ?Begin@?$TArray@UTAIAStarNodeNavMesh@@@@QAAPAUTAIAStarNodeNavMesh@@XZ
+// FUNCTION: SHH360 0x825b5c60 ?End@?$TArray@UTAIAStarNodeNavMesh@@@@QAAPAUTAIAStarNodeNavMesh@@XZ
+// FUNCTION: SHH360 0x825b5d88 ??4TAIObjectBase@@QAAAAU0@ABU0@@Z
+// FUNCTION: SHH360 0x825b5d90 ??$DestroyOpt@PAUTAIAStarNodeNavMesh@@@detail@opt@@YAXPAUTAIAStarNodeNavMesh@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x825b5ea0 ??A?$TArray@UTAIAStarNodeNavMesh@@@@QAAAAUTAIAStarNodeNavMesh@@H@Z
+// FUNCTION: SHH360 0x825b5ea8 ??A?$TArray@UTAIAStarNodeNavMesh@@@@QBAABUTAIAStarNodeNavMesh@@H@Z
+// FUNCTION: SHH360 0x825b5ef8 ??$Destroy@PAUTAIAStarNodeNavMesh@@@opt@@YAXPAUTAIAStarNodeNavMesh@@0@Z
+// FUNCTION: SHH360 0x825b6910 ??0TAIAStarNodeNavMesh@@QAA@ABU0@@Z
+// FUNCTION: SHH360 0x825b6980 ??4TAIAStarNodeNavMesh@@QAAAAU0@ABU0@@Z
+// FUNCTION: SHH360 0x825b6dc8 ??$UninitializedCopyOpt@PAUTAIAStarNodeNavMesh@@PAU1@@detail@opt@@YAXPAUTAIAStarNodeNavMesh@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x825b6e58 ??$MoveOpt@PAUTAIAStarNodeNavMesh@@PAU1@@detail@opt@@YAXPAUTAIAStarNodeNavMesh@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x825b6f60 ??$UninitializedCopy@PAUTAIAStarNodeNavMesh@@PAU1@@opt@@YAXPAUTAIAStarNodeNavMesh@@00@Z

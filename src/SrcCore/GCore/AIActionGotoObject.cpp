@@ -242,3 +242,6 @@ unsigned int TAIActionGotoObject::GetWorldStateObject(TAIWorldState& worldStateG
 
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x1067c950 ??_ETAIActionGotoObject@@UAEPAXI@Z // FUNCTION: SHH360 0x8262c0f0
+
+// Inline and compiler-generated functions emitted in this object.
+// FUNCTION: SHH360 0x8262bf38 ?GetWeapon@TAIGoalAcquireWeapon@@QBAIXZ

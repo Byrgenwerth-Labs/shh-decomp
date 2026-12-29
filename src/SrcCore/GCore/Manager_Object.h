@@ -371,7 +371,7 @@ protected:
 
 
 
-template <class T> inline void T_TriSortList<T>::Add(T* value) // FUNCTION: SHH 0x1024a590 // STUB: SHH360 0x8233f370
+template <class T> inline void T_TriSortList<T>::Add(T* value) // FUNCTION: SHH 0x1024a590 // FUNCTION: SHH360 0x8233f370
 {
 	Managed_Register();
 	switch (value->spawnCategory)
@@ -391,7 +391,7 @@ template <class T> inline void T_TriSortList<T>::Add(T* value) // FUNCTION: SHH 
 }
 
 
-template <class T> inline void T_TriSortList<T>::RemoveItem(T* value) // FUNCTION: SHH 0x1024a690 // STUB: SHH360 0x8233aee0
+template <class T> inline void T_TriSortList<T>::RemoveItem(T* value) // FUNCTION: SHH 0x1024a690 // FUNCTION: SHH360 0x8233aee0
 {
 	int i;
 	switch (value->spawnCategory)
@@ -438,7 +438,7 @@ template <class T> inline void T_TriSortList<T>::RemoveItem(T* value) // FUNCTIO
 
 
 
-template <class T> inline bool T_TriSortList<T>::Contains(T* value) // FUNCTION: SHH 0x1024a800 // STUB: SHH360 0x823393c0
+template <class T> inline bool T_TriSortList<T>::Contains(T* value) // FUNCTION: SHH 0x1024a800 // FUNCTION: SHH360 0x823393c0
 {
 	int i;
 	switch (value->spawnCategory)
@@ -474,7 +474,7 @@ template <class T> inline bool T_TriSortList<T>::Contains(T* value) // FUNCTION:
 	}
 }
 
-template <class T> inline void T_TriSortList<T>::RemoveAll(TArray<T*>* pArray) // FUNCTION: SHH 0x1024a9e0 // STUB: SHH360 0x8233c818
+template <class T> inline void T_TriSortList<T>::RemoveAll(TArray<T*>* pArray) // FUNCTION: SHH 0x1024a9e0 // FUNCTION: SHH360 0x8233c818
 {
 	if (pArray)
 	{
@@ -487,13 +487,13 @@ template <class T> inline void T_TriSortList<T>::RemoveAll(TArray<T*>* pArray) /
 
 
 template <class T>
-void T_TriSortList<T>::OnHeapSwitch() // FUNCTION: SHH 0x1024aa60 // STUB: SHH360 0x8233aca8
+void T_TriSortList<T>::OnHeapSwitch() // FUNCTION: SHH 0x1024aa60 // FUNCTION: SHH360 0x8233aca8
 {
 	nStatic_Persistent = nStatic;
 }
 
 template <class T>
-void T_TriSortList<T>::OnHeapReset() // FUNCTION: SHH 0x1024aa80 // STUB: SHH360 0x8233acb8
+void T_TriSortList<T>::OnHeapReset() // FUNCTION: SHH 0x1024aa80 // FUNCTION: SHH360 0x8233acb8
 {
 	nStatic = nStatic_Persistent;
 }

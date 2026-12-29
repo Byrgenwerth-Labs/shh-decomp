@@ -878,3 +878,12 @@ void TAIStateUseHint::DebugText(TArray<TString>& debugText, TAI* pAI) const // F
 template TAIConditionProps const& TArray<TAIConditionProps>::At(int)const ;
 // FUNCTION: SHH 0x106dcd30 ?At@?$TArray@UTAIHintDependency@@@@QBEABUTAIHintDependency@@H@Z // FUNCTION: SHH360 0x82668c18
 template TAIHintDependency const& TArray<TAIHintDependency>::At(int)const ;
+
+// Inline and compiler-generated functions emitted in this object.
+// FUNCTION: SHH360 0x82668a88 ?Set_OverrideAnims@TAIBrain@@QAAX_N@Z
+// FUNCTION: SHH360 0x82668a90 ?Set_LastHintUseTime@TAIBrain@@QAAXM@Z
+// FUNCTION: SHH360 0x82668a98 ?GetDependencies@IAIHint@@QAAABU?$TArray@UTAIHintDependency@@@@XZ
+// FUNCTION: SHH360 0x82668b78 ?GetTrait@?$TControllerInterface@W4EAIHintDependencyType@@UTAIHintDependencyInfo@@@@QBA?AW4EAIHintDependencyType@@XZ
+// FUNCTION: SHH360 0x82668b80 ?GetData@?$TControllerInterface@W4EAIHintDependencyType@@UTAIHintDependencyInfo@@@@QBAPAUTAIHintDependencyInfo@@XZ
+// STUB: SHH360 0x826691d0 ??7?$IInstancePtr@UIAIHint@@@@QBA_NXZ
+// FUNCTION: SHH360 0x82669208 ??A?$TArray@UTAIHintDependency@@@@QBAABUTAIHintDependency@@H@Z

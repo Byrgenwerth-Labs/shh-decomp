@@ -220,3 +220,7 @@ template void TArray<TInteractiveMeshEntry>::OnHeapSwitch();
 // FUNCTION: SHH 0x106a0500 ?OnHeapReset@?$TArray@UTInteractiveMeshEntry@@@@UAEXXZ // FUNCTION: SHH360 0x82642368
 template void TArray<TInteractiveMeshEntry>::OnHeapReset();
 // FUNCTION: SHH 0x106a05e0 ??_E?$TArray@UTInteractiveMeshEntry@@@@UAEPAXI@Z // FUNCTION: SHH360 0x826423d0
+
+// Inline and compiler-generated functions emitted in this object.
+// FUNCTION: SHH360 0x826422e8 ??A?$TArray@UTInteractiveMeshEntry@@@@QAAAAUTInteractiveMeshEntry@@H@Z
+// FUNCTION: SHH360 0x82642420 ??0TInteractiveMeshInfo@@QAA@XZ

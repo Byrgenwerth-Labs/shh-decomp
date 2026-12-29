@@ -23,17 +23,19 @@ bool IAudioBound::Init() // FUNCTION: SHH 0x104b5210 // FUNCTION: SHH360 0x824f0
 }
 
 
-void IAudioBound::SlayEd_Init() // FUNCTION: SHH 0x104b5230
+void IAudioBound::SlayEd_Init() // FUNCTION: SHH 0x104b5230 // FUNCTION: SHH360 0x824f0f00
 {
 	Init();
 }
 
 
-void IAudioBound::SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList) // FUNCTION: SHH 0x104b5250
+void IAudioBound::SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList) // FUNCTION: SHH 0x104b5250 // FUNCTION: SHH360 0x824f0f10
 {
+#ifndef _XBOX
 	dList.Add(new TInstRenderDataSprite("audio", 32.0f));
 	mBound.SlayEd_QueryDrawInfo(dList, 0);
 	IEntity::SlayEd_QueryDrawInfo(dList);
+#endif
 }
 
 
@@ -84,3 +86,8 @@ void IAudioBound::DisplayDebugInfo() // FUNCTION: SHH 0x104b5450 // FUNCTION: SH
 // FUNCTION: SHH 0x104b57a0 ?CreateInstance@?$TScriptDefTemplate@UIAudioBound@@@@UAEPAUIInstance@@XZ // Needs the corresponding declaration, inline body or caller. // STUB: SHH360 0x824f1108
 // FUNCTION: SHH 0x104b5920 ?GetTypeInfo@?$TScriptDefTemplate@UIAudioBound@@@@UAE?AUTTypeInfoPrim@@XZ // Needs the corresponding declaration, inline body or caller. // FUNCTION: SHH360 0x824f1328
 // FUNCTION: SHH 0x104b5950 ?CreateDefaultInstance@?$TScriptDefTemplate@UIAudioBound@@@@MAEPAUIInstance@@XZ // Needs the corresponding declaration, inline body or caller. // STUB: SHH360 0x824f11e0
+
+// Inline and compiler-generated functions emitted in this object.
+// FUNCTION: SHH360 0x824f0e78 ?SetOwner@TCollisionBound@@QAAXPAUIObject@@@Z
+// FUNCTION: SHH360 0x824f0e80 ??1?$TScriptDefTemplate@UIAudioBound@@@@UAA@XZ
+// FUNCTION: SHH360 0x824f10c0 ??0?$TScriptDefTemplate@UIAudioBound@@@@QAA@PBD0IH@Z

@@ -736,7 +736,7 @@ TIDString TAI::GetStateName(EAIState eState) // FUNCTION: SHH 0x10601820 // FUNC
 	return TIDStringLiteral("");
 }
 
-TAIStateBase* TAI::AllocateState(EAIState eState) // FUNCTION: SHH 0x106018b0 // STUB: SHH360 0x825d2d68
+TAIStateBase* TAI::AllocateState(EAIState eState) // FUNCTION: SHH 0x106018b0 // FUNCTION: SHH360 0x825d2d68
 {
 	if (eState < m_dInactiveStates.Length() && eState != STATE_INVALID)
 	{
@@ -1631,3 +1631,53 @@ template IAIHint* rtti_cast<IAIHint>(TRTTI*);
 
 // FUNCTION: SHH 0x10604e10 ?At@?$TArray@W4EAISensorType@@@@QBEABW4EAISensorType@@H@Z // FUNCTION: SHH360 0x825d1cf0
 template EAISensorType const& TArray<EAISensorType>::At(int) const;
+
+// Inline and compiler-generated functions emitted in this object.
+// FUNCTION: SHH360 0x825d0f48 ?GetNearestFace@IObject@@QAAABUTNMFaceLocater@@XZ
+// FUNCTION: SHH360 0x825d0f68 ?Set_ActionSetID@TAIBrain@@QAAXI@Z
+// FUNCTION: SHH360 0x825d0f70 ?Set_TargetSelectionActionSetID@TAIBrain@@QAAXI@Z
+// FUNCTION: SHH360 0x825d0f78 ?Set_GoalSetID@TAIBrain@@QAAXI@Z
+// FUNCTION: SHH360 0x825d0f80 ?Set_ActivitySetID@TAIBrain@@QAAXI@Z
+// FUNCTION: SHH360 0x825d0f88 ?Set_CurrentPlan@TAIBrain@@QAAXPAUTAIPlan@@@Z
+// FUNCTION: SHH360 0x825d0f90 ?Set_CurrentPlanStep@TAIBrain@@QAAXH@Z
+// FUNCTION: SHH360 0x825d0f98 ?Set_OptimizationDelayFactor@TAIBrain@@QAAXM@Z
+// FUNCTION: SHH360 0x825d0fa0 ?Set_AlphaDrive@TAIBrain@@QAAXM@Z
+// FUNCTION: SHH360 0x825d0fa8 ?Set_BetaDrive@TAIBrain@@QAAXM@Z
+// FUNCTION: SHH360 0x825d0fb0 ?Set_GammaDrive@TAIBrain@@QAAXM@Z
+// FUNCTION: SHH360 0x825d0fb8 ?Set_NavMeshFace@TAIBrain@@QAAXABUTNMFaceLocater@@@Z
+// FUNCTION: SHH360 0x825d1008 ?Set_AggressionLevel@TAIBrain@@QAAXW4EAIAggressionLevel@@@Z
+// FUNCTION: SHH360 0x825d1010 ?GetDefaultSensorList@TAIAttributes@@QAAABU?$TArray@W4EAISensorType@@@@XZ
+// FUNCTION: SHH360 0x825d1018 ?Get_GoalSetName@TAIAttributes@@QAAABUTString@@XZ
+// FUNCTION: SHH360 0x825d1020 ?Get_ActionSetName@TAIAttributes@@QAAABUTString@@XZ
+// FUNCTION: SHH360 0x825d1028 ?Get_TargetActionSetName@TAIAttributes@@QAAABUTString@@XZ
+// FUNCTION: SHH360 0x825d1030 ?Get_ActivitySetName@TAIAttributes@@QAAABUTString@@XZ
+// FUNCTION: SHH360 0x825d1038 ?Get_InitialAlpha@TAIAttributes@@QAAMXZ
+// FUNCTION: SHH360 0x825d1040 ?Get_InitialBeta@TAIAttributes@@QAAMXZ
+// FUNCTION: SHH360 0x825d1048 ?Get_InitialGamma@TAIAttributes@@QAAMXZ
+// FUNCTION: SHH360 0x825d1050 ?Set_VerticalDisregardDistance@TAIAttributes@@QAAXM@Z
+// FUNCTION: SHH360 0x825d1058 ?Get_DefaultAggressionLevel@TAIAttributes@@QAAABUTIDString@@XZ
+// FUNCTION: SHH360 0x825d1060 ?Get_DefaultConfidence@TAIAttributes@@QAAMXZ
+// FUNCTION: SHH360 0x825d1068 ?Get_SightRadius@TAIAttributes@@QAAMXZ
+// FUNCTION: SHH360 0x825d1070 ?Get_HearingRadius@TAIAttributes@@QAAMXZ
+// FUNCTION: SHH360 0x825d1078 ?Get_SenseUpdateRate@TAIAttributes@@QAAMXZ
+// FUNCTION: SHH360 0x825d1080 ?GetSensorMgr@TAI@@QBAPAUTAISensorMgr@@XZ
+// FUNCTION: SHH360 0x825d1088 ?GetDoneProcessingStimuli@TAISensorMgr@@QAA_NXZ
+// FUNCTION: SHH360 0x825d1090 ?SetDoneProcessingStimuli@TAISensorMgr@@QAAX_N@Z
+// FUNCTION: SHH360 0x825d1098 ?IsDeleted@TAIWMFact@@QAA_NXZ
+// FUNCTION: SHH360 0x825d10a0 ?GetWorkingMemoryCentral@TAIMgr@@SAPAUTAIWorkingMemory@@XZ
+// FUNCTION: SHH360 0x825d1638 ??_GTAIPathKnowledgeMgr@@QAAPAXI@Z
+// FUNCTION: SHH360 0x825d1688 ??_GTAITarget@@QAAPAXI@Z
+// FUNCTION: SHH360 0x825d16d8 ??_GTAIAttackMgr@@QAAPAXI@Z
+// FUNCTION: SHH360 0x825d1728 ??_GTAIWeaponMgr@@QAAPAXI@Z
+// FUNCTION: SHH360 0x825d1778 ??_GTAIDialogMgr@@QAAPAXI@Z
+// FUNCTION: SHH360 0x825d1cd8 ?Begin@?$TArray@PAUTAIWMFact@@@@QBAPBQAUTAIWMFact@@XZ
+// FUNCTION: SHH360 0x825d1ce0 ?IsPtrType@?$type_utils@PAUTAIStateBase@@@@SA_NXZ
+// FUNCTION: SHH360 0x825d1ce8 ?IsInGlobalHeap@?$type_utils@PAUTAIStateBase@@@@SA_NPBUTAIStateBase@@@Z
+// FUNCTION: SHH360 0x825d1eb0 ??$UninitializedCopyOpt@PAPAUTAIStateBase@@PAPAU1@@detail@opt@@YAXPAPAUTAIStateBase@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x825d1ed8 ??$MoveOpt@PAUTAIStateBase@@@detail@opt@@YAXPAPAUTAIStateBase@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x825d20f8 ??A?$TArray@W4EAISensorType@@@@QBAABW4EAISensorType@@H@Z
+// FUNCTION: SHH360 0x825d2100 ??A?$TArray@PAUTAIStateBase@@@@QAAAAPAUTAIStateBase@@H@Z
+// FUNCTION: SHH360 0x825d2108 ??A?$TArray@PAUTAIStateBase@@@@QBAABQAUTAIStateBase@@H@Z
+// FUNCTION: SHH360 0x825d2110 ?End@?$TArray@PAUTAIWMFact@@@@QBAPBQAUTAIWMFact@@XZ
+// FUNCTION: SHH360 0x825d2198 ??$UninitializedCopy@PAPAUTAIStateBase@@PAPAU1@@opt@@YAXPAPAUTAIStateBase@@00@Z
+// FUNCTION: SHH360 0x825d2268 ??$Move@PAPAUTAIStateBase@@PAPAU1@@opt@@YAXPAPAUTAIStateBase@@00@Z

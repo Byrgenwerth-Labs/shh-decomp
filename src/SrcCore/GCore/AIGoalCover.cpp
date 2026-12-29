@@ -162,3 +162,7 @@ unsigned int TAIGoalCover::FindValidCoverHint() // FUNCTION: SHH 0x10686a70 // F
 
 	return 0;
 }
+
+// Inline and compiler-generated functions emitted in this object.
+// FUNCTION: SHH360 0x82632ac0 ??$?8UIAIHint@@@@YA_NPAUIAIHint@@ABU?$IInstancePtr@UIAIHint@@@@@Z
+// FUNCTION: SHH360 0x82632b00 ??$?9UIAIHint@@@@YA_NPAUIAIHint@@ABU?$IInstancePtr@UIAIHint@@@@@Z

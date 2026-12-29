@@ -910,3 +910,25 @@ template void opt::UninitializedCopy<TTalker*, TTalker*>(TTalker*, TTalker*, TTa
 template void opt::Move<TTalker*, TTalker*>(TTalker*, TTalker*, TTalker*);
 
 // FUNCTION: SHH 0x10147cb0 ??0TCollision@@QAE@XZ // FUNCTION: SHH360 0x82286438
+
+// Inline and compiler-generated functions emitted in this object.
+// FUNCTION: SHH360 0x82285bd0 ?MACos@@YAMM@Z
+// FUNCTION: SHH360 0x82285c28 ??ZTVector@@QAAAAU0@ABU0@@Z
+// FUNCTION: SHH360 0x82285c60 ?GetVelocity@IObject@@QBAABUTVector@@XZ
+// FUNCTION: SHH360 0x82285c68 ?Ghosted@IObject@@QBA_NXZ
+// FUNCTION: SHH360 0x82285c70 ?IsDeathInitiated@IObject@@QAA_NXZ
+// FUNCTION: SHH360 0x82285c78 ?Get_Awareness@TAIBrain@@QBA?AW4EAIAwareness@@XZ
+// FUNCTION: SHH360 0x82285c80 ?CurCategoryWithOverrides@TCharState@@QBAABU?$TBitField@$0GA@@@XZ
+// FUNCTION: SHH360 0x82285c88 ?GetBrain@TAI@@QBAPAUTAIBrain@@XZ
+// FUNCTION: SHH360 0x82285c90 ?Enabled@TAI@@QBA_NXZ
+// FUNCTION: SHH360 0x82285ca0 ?GetCurrent@ICutscene@@SAPAU1@XZ
+// FUNCTION: SHH360 0x82286350 ??4?$TBitField@$0GA@@@QAAAAU0@ABU0@@Z
+// FUNCTION: SHH360 0x822863f8 ?IsPtrType@?$type_utils@UTTalker@@@@SA_NXZ
+// FUNCTION: SHH360 0x82286400 ?IsInGlobalHeap@?$type_utils@UTTalker@@@@SA_NABUTTalker@@@Z
+// FUNCTION: SHH360 0x82286408 ?Capacity@?$TArray@UTTalker@@@@QBAHXZ
+// FUNCTION: SHH360 0x82286a80 ??A?$TArray@UTTalker@@@@QAAAAUTTalker@@H@Z
+// FUNCTION: SHH360 0x82286ba8 ??$placement_new@UTTalker@@U1@@@YAPAUTTalker@@PAXABU0@@Z
+// FUNCTION: SHH360 0x82286c18 ??$MoveOpt@PAUTTalker@@PAU1@@detail@opt@@YAXPAUTTalker@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x822875f8 ??$MoveBackwardsOpt@PAUTTalker@@PAU1@@detail@opt@@YAXPAUTTalker@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x822876b8 ??$UninitializedCopyOpt@PAUTTalker@@PAU1@@detail@opt@@YAXPAUTTalker@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82285ba8 acosf

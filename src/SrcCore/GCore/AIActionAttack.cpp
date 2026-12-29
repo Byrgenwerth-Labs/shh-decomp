@@ -395,3 +395,7 @@ void TAIActionAttack::CreateDesireToMove(TAI* pAI) // FUNCTION: SHH 0x10676f70 /
 
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x10677210 ??_GTAIActionAttack@@UAEPAXI@Z // FUNCTION: SHH360 0x82627e28
+
+// Inline and compiler-generated functions emitted in this object.
+// FUNCTION: SHH360 0x82627be8 ?Get_CarefulFriendlyShootAngle@TAIAttributes@@QAAMXZ
+// FUNCTION: SHH360 0x82627bf0 ?Get_CarefulWithRangedAttacks@TAIAttributes@@QAA_NXZ

@@ -171,14 +171,14 @@ struct IAIHint : public IEntity /* +0x0 */ {
 	bool IsEnabled() { return m_bEnabled; } // iaihint.h:280
 	void Enable(bool bEnabled) { m_bEnabled = bEnabled; } // iaihint.h:281
 	static bool IsPointTacticallyValid(const IAIHint* pHint, float fSafetyRadius, float fHintFOV, TAI* pAI, const TVector& vPos, EAITacticsStrictnessLevel eStrictness); // iaihint.cpp:1051
-	virtual void SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList); // override on PC, iaihint.cpp:873
-	virtual const char* SlayEd_QueryDrawSpriteID(); // override on PC, iaihint.cpp:911
-	virtual void SlayEd_Init(); // override on PC, iaihint.cpp:807
-	virtual void SlayEd_Select(bool bSelected); // override on PC, iaihint.cpp:814
+	void SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList); // override on PC, iaihint.cpp:873
+	const char* SlayEd_QueryDrawSpriteID(); // override on PC, iaihint.cpp:911
+	void SlayEd_Init(); // override on PC, iaihint.cpp:807
+	void SlayEd_Select(bool bSelected); // override on PC, iaihint.cpp:814
 	virtual void SerializeProperties(TArchive& aArchive); // override, iaihint.cpp:711
 	virtual void Prop_Serialize(); // override, iaihint.cpp:716
 	virtual void Script_Setup(); // override, iaihint.cpp:780
-	virtual bool IsExportable() const { return true; } // override on PC // FUNCTION: SHH 0x106b4260
+	bool IsExportable() const { return true; } // override on PC // FUNCTION: SHH 0x106b4260
 	void SlayEdRefresh(); // iaihint.cpp:822
 protected:
 	bool VerifyLiveObjects(); // iaihint.cpp:297

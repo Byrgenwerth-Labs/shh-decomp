@@ -216,3 +216,6 @@ void TAISensorHintBase::CreateHintMemories(TArray<IInstancePtr<IAIHint> >& dVali
 
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x10690f70 ??_GTAISensorHintBase@@UAEPAXI@Z // FUNCTION: SHH360 0x82639840
+
+// Inline and compiler-generated functions emitted in this object.
+// FUNCTION: SHH360 0x82639390 ?CanUseAutonomously@IAIHint@@QBA_NXZ

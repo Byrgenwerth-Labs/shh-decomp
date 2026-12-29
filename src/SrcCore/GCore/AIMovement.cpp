@@ -1083,7 +1083,7 @@ TNMFaceLocater TAIMovement::GetSharedFace(TNM_PathNode* pNode1, TNM_PathNode* pN
 	return result;
 }
 
-void TAIMovement::SetupControllers() // FUNCTION: SHH 0x10699ae0 // STUB: SHH360 0x8263ff98
+void TAIMovement::SetupControllers() // FUNCTION: SHH 0x10699ae0 // FUNCTION: SHH360 0x8263ff98
 {
 	DeleteMovementControllers();
 	const TMovementControllerEntry* pEntry;
@@ -1260,3 +1260,37 @@ template void TArray<TAIMovementControllerBase*>::SetAllocLength(int);
 template TAIMovementControllerBase** TArray<TAIMovementControllerBase*>::Allocate(int);
 template void TArray<TAIMovementControllerBase*>::Erase(TAIMovementControllerBase**, TAIMovementControllerBase**);
 // FUNCTION: SHH 0x1069ae50 ??_ETAIMovement@@UAEPAXI@Z // FUNCTION: SHH360 0x8263fe18
+
+// Inline and compiler-generated functions emitted in this object.
+// FUNCTION: SHH360 0x8263cfb0 ??0TBezierCurve@@QAA@ABUTVector@@000@Z
+// FUNCTION: SHH360 0x8263cfe0 ?GetXmlData@TAIMovementControllerBase@@QAAAAUTMovementControllerEntry@@XZ
+// FUNCTION: SHH360 0x8263cfe8 ?IsOverriden@TAIMovement@@QBA_NXZ
+// FUNCTION: SHH360 0x8263d000 ?Get_FaceObject@TAIBrain@@QBAIXZ
+// FUNCTION: SHH360 0x8263d008 ?Set_MovementDir@TAIBrain@@QAAXABUTVector@@@Z
+// FUNCTION: SHH360 0x8263d020 ?Get_FaceType@TAIBrain@@QBA?AW4EAIFaceType@@XZ
+// FUNCTION: SHH360 0x8263d028 ?Set_AdvancePath@TAIBrain@@QAAX_N@Z
+// FUNCTION: SHH360 0x8263d030 ?Get_SplineGen_TanOffsetInchesPerFootPerSecond@TAIAttributes@@QAAMXZ
+// FUNCTION: SHH360 0x8263d038 ?Get_SplineGen_MaxTanDistance@TAIAttributes@@QAAMXZ
+// FUNCTION: SHH360 0x8263d040 ?Get_SplineGen_EndTangentLengthFraction@TAIAttributes@@QAAMXZ
+// FUNCTION: SHH360 0x8263d048 ?Get_SplineGen_StartTangentLengthFraction@TAIAttributes@@QAAMXZ
+// FUNCTION: SHH360 0x8263d050 ?Get_SplineNav_DotCompareForTBoost@TAIAttributes@@QAAMXZ
+// FUNCTION: SHH360 0x8263d058 ?Get_SplineNav_TBoostBySampleFactor@TAIAttributes@@QAAMXZ
+// FUNCTION: SHH360 0x8263d060 ?Get_SplineNav_SampleSizeInchesPerFoot@TAIAttributes@@QAAMXZ
+// FUNCTION: SHH360 0x8263d068 ?Get_Nav_UseSplines@TAIAttributes@@QAA_NXZ
+// FUNCTION: SHH360 0x8263d070 ?Get_Nav_AllowSplineElapsedMax@TAIAttributes@@QAAMXZ
+// FUNCTION: SHH360 0x8263d078 ?Get_MovementControllers@TAIAttributes@@QAAABUTMovementControllerEntryList@@XZ
+// FUNCTION: SHH360 0x8263d080 ?GetPreviousNodeIndex@TAINavigationMgr_NavMesh@@QAAHXZ
+// FUNCTION: SHH360 0x8263d5b8 ?Begin@?$TArray@PAUTAIMovementControllerBase@@@@QAAPAPAUTAIMovementControllerBase@@XZ
+// FUNCTION: SHH360 0x8263d5c0 ?Begin@?$TArray@PAUTAIMovementControllerBase@@@@QBAPBQAUTAIMovementControllerBase@@XZ
+// FUNCTION: SHH360 0x8263d5c8 ?IsPtrType@?$type_utils@PAUTAIMovementControllerBase@@@@SA_NXZ
+// FUNCTION: SHH360 0x8263d5d0 ?IsInGlobalHeap@?$type_utils@PAUTAIMovementControllerBase@@@@SA_NPBUTAIMovementControllerBase@@@Z
+// FUNCTION: SHH360 0x8263d5d8 ?Length@?$TArray@PAUTAIMovementControllerBase@@@@QBAHXZ
+// FUNCTION: SHH360 0x8263d608 ??$DestroyOpt@PAPAUTAIMovementControllerBase@@@detail@opt@@YAXPAPAUTAIMovementControllerBase@@0U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x8263d610 ??$UninitializedCopyOpt@PAPAUTAIMovementControllerBase@@PAPAU1@@detail@opt@@YAXPAPAUTAIMovementControllerBase@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x8263d638 ??$MoveOpt@PAUTAIMovementControllerBase@@@detail@opt@@YAXPAPAUTAIMovementControllerBase@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x8263e138 ?End@?$TArray@PAUTAIMovementControllerBase@@@@QAAPAPAUTAIMovementControllerBase@@XZ
+// FUNCTION: SHH360 0x8263e150 ?End@?$TArray@PAUTAIMovementControllerBase@@@@QBAPBQAUTAIMovementControllerBase@@XZ
+// FUNCTION: SHH360 0x8263e168 ??$Destroy@PAPAUTAIMovementControllerBase@@@opt@@YAXPAPAUTAIMovementControllerBase@@0@Z
+// FUNCTION: SHH360 0x8263e170 ??$UninitializedCopy@PAPAUTAIMovementControllerBase@@PAPAU1@@opt@@YAXPAPAUTAIMovementControllerBase@@00@Z
+// FUNCTION: SHH360 0x8263e240 ??$Move@PAPAUTAIMovementControllerBase@@PAPAU1@@opt@@YAXPAPAUTAIMovementControllerBase@@00@Z
+// FUNCTION: SHH360 0x8263ea80 ??0TPlane@@QAA@ABUTVector@@00@Z

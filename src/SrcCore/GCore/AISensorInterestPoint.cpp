@@ -79,3 +79,6 @@ bool TAISensorInterestPoint::HintValidatorCallback(TAI* pAI, TAISensorHintBase* 
 
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x106914c0 ??_ETAISensorInterestPoint@@UAEPAXI@Z // FUNCTION: SHH360 0x82639c18
+
+// Inline and compiler-generated functions emitted in this object.
+// FUNCTION: SHH360 0x82639bd0 ??1TAISensorInterestPoint@@UAA@XZ

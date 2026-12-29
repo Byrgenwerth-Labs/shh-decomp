@@ -10,7 +10,7 @@ inline void TI_C_D_D_Base::SetGoToNextElement(bool bGoToNextElement) const
 	m_pMaster->SetGoToNextElement(bGoToNextElement);
 }
 
-inline bool TI_C_D_D_Base::GoToNextElement() const // FUNCTION: SHH 0x102348e0 // STUB: SHH360 0x82327470
+inline bool TI_C_D_D_Base::GoToNextElement() const // FUNCTION: SHH 0x102348e0 // FUNCTION: SHH360 0x82327470
 {
 	ASSERT(m_pMaster);
 	return m_pMaster->GoToNextElement();
@@ -22,7 +22,7 @@ inline void TI_C_D_D_Base::SetGoToPreviousElement(bool bGoToPreviousElement) con
 	m_pMaster->SetGoToPreviousElement(bGoToPreviousElement);
 }
 
-inline bool TI_C_D_D_Base::GoToPreviousElement() const // FUNCTION: SHH 0x10234950 // STUB: SHH360 0x82327528
+inline bool TI_C_D_D_Base::GoToPreviousElement() const // FUNCTION: SHH 0x10234950 // FUNCTION: SHH360 0x82327528
 {
 	ASSERT(m_pMaster);
 	return m_pMaster->GoToPreviousElement();
@@ -34,7 +34,7 @@ inline const TArray<unsigned char>& TI_C_D_D_Base::GetInputStreams() const
 	return m_pMaster->GetInputStreams();
 }
 
-inline void TI_C_D_D_Base::SetMasterDisplay(TInteractiveConsoleDebugDisplay* pMaster) // FUNCTION: SHH 0x10232d60 // STUB: SHH360 0x82321a18
+inline void TI_C_D_D_Base::SetMasterDisplay(TInteractiveConsoleDebugDisplay* pMaster) // FUNCTION: SHH 0x10232d60 // FUNCTION: SHH360 0x82321a18
 {
 	m_pMaster = pMaster;
 }
@@ -50,7 +50,7 @@ inline void TI_C_D_D_Base::SetMasterDisplay(TInteractiveConsoleDebugDisplay* pMa
 
 
 
-inline void TI_C_D_D_Base::StartDisplayAll() // FUNCTION: SHH 0x10234a40 // STUB: SHH360 0x82328930
+inline void TI_C_D_D_Base::StartDisplayAll() // FUNCTION: SHH 0x10234a40 // FUNCTION: SHH360 0x82328930
 {
 	ASSERT(m_pMaster);
 	m_pMaster->StartDisplayAll();
@@ -80,7 +80,7 @@ inline bool TI_C_D_D_Base::HasInputBeenUsed() const {
 
 
 
-inline void TI_C_D_D_Base::SetIgnoreInput(const bool bIgnoreInput) // FUNCTION: SHH 0x102349c0 // STUB: SHH360 0x823275d8
+inline void TI_C_D_D_Base::SetIgnoreInput(const bool bIgnoreInput) // FUNCTION: SHH 0x102349c0 // FUNCTION: SHH360 0x823275d8
 {
 	ASSERT(m_pMaster);
 	m_pMaster->SetIgnoreInput(bIgnoreInput);
@@ -96,7 +96,7 @@ inline bool TInteractiveConsoleDebugDisplay::HasInputBeenUsed() const
 	return m_bInputUsed;
 }
 
-inline void TInteractiveConsoleDebugDisplay::AddElementToMainGroup(TI_C_D_D_Element* element) // FUNCTION: SHH 0x1086b8e0 // STUB: SHH360 0x82776660
+inline void TInteractiveConsoleDebugDisplay::AddElementToMainGroup(TI_C_D_D_Element* element) // FUNCTION: SHH 0x1086b8e0 // FUNCTION: SHH360 0x82776660
 {
 	if (!m_pMainGroup)
 		CreateMainGroup(0);
@@ -109,112 +109,112 @@ inline void TI_C_D_D_CommandList::AddCommand(const int key)
 	m_dKeys.AddUnique(key);
 }
 
-inline void TI_C_D_D_ElementEdit::AddUpCommand(const int upCommand) // FUNCTION: SHH 0x10234ab0 // STUB: SHH360 0x82330208
+inline void TI_C_D_D_ElementEdit::AddUpCommand(const int upCommand) // FUNCTION: SHH 0x10234ab0 // FUNCTION: SHH360 0x82330208
 {
 	m_upCommands.AddCommand(upCommand);
 }
 
-inline void TI_C_D_D_ElementEdit::AddDownCommand(const int downCommand) // FUNCTION: SHH 0x10234b10 // STUB: SHH360 0x82330210
+inline void TI_C_D_D_ElementEdit::AddDownCommand(const int downCommand) // FUNCTION: SHH 0x10234b10 // FUNCTION: SHH360 0x82330210
 {
 	m_downCommands.AddCommand(downCommand);
 }
 
-inline void TI_C_D_D_ElementEdit::AddStartCommand(const int startCommand) // FUNCTION: SHH 0x10234b70 // STUB: SHH360 0x823301f0
+inline void TI_C_D_D_ElementEdit::AddStartCommand(const int startCommand) // FUNCTION: SHH 0x10234b70 // FUNCTION: SHH360 0x823301f0
 {
 	m_startEditCommands.AddCommand(startCommand);
 }
 
-inline void TI_C_D_D_ElementEdit::AddEndCommand(const int endCommand) // FUNCTION: SHH 0x10234bd0 // STUB: SHH360 0x823301f8
+inline void TI_C_D_D_ElementEdit::AddEndCommand(const int endCommand) // FUNCTION: SHH 0x10234bd0 // FUNCTION: SHH360 0x823301f8
 {
 	m_endEditCommands.AddCommand(endCommand);
 }
 
-inline void TI_C_D_D_ElementEdit::AddCancelCommand(const int cancelCommand) // FUNCTION: SHH 0x10234c30 // STUB: SHH360 0x82330200
+inline void TI_C_D_D_ElementEdit::AddCancelCommand(const int cancelCommand) // FUNCTION: SHH 0x10234c30 // FUNCTION: SHH360 0x82330200
 {
 	m_cancelEditCommands.AddCommand(cancelCommand);
 }
 
-inline void TI_C_D_D_ElementEdit::AddScrollRightCommand(const int rightCommand) // FUNCTION: SHH 0x10234c90 // STUB: SHH360 0x82330218
+inline void TI_C_D_D_ElementEdit::AddScrollRightCommand(const int rightCommand) // FUNCTION: SHH 0x10234c90 // FUNCTION: SHH360 0x82330218
 {
 	m_inputScrollRightCommands.AddCommand(rightCommand);
 }
 
-inline void TI_C_D_D_ElementEdit::AddScrollLeftCommand(const int leftCommand) // FUNCTION: SHH 0x10234cf0 // STUB: SHH360 0x82330220
+inline void TI_C_D_D_ElementEdit::AddScrollLeftCommand(const int leftCommand) // FUNCTION: SHH 0x10234cf0 // FUNCTION: SHH360 0x82330220
 {
 	m_inputScrollLeftCommands.AddCommand(leftCommand);
 }
 
-inline void TI_C_D_D_ElementEdit::AddSelectInputCommand(const int selectInputCommand) // FUNCTION: SHH 0x10234d50 // STUB: SHH360 0x82330228
+inline void TI_C_D_D_ElementEdit::AddSelectInputCommand(const int selectInputCommand) // FUNCTION: SHH 0x10234d50 // FUNCTION: SHH360 0x82330228
 {
 	m_selectInputCommands.AddCommand(selectInputCommand);
 }
 
-inline void TI_C_D_D_ElementGroup::AddUpCommand(const int upCommand) // FUNCTION: SHH 0x102351a0 // STUB: SHH360 0x82330230
+inline void TI_C_D_D_ElementGroup::AddUpCommand(const int upCommand) // FUNCTION: SHH 0x102351a0 // FUNCTION: SHH360 0x82330230
 {
 	m_upCommands.AddCommand(upCommand);
 }
 
-inline void TI_C_D_D_ElementGroup::AddDownCommand(const int downCommand) // FUNCTION: SHH 0x10235200 // STUB: SHH360 0x82330238
+inline void TI_C_D_D_ElementGroup::AddDownCommand(const int downCommand) // FUNCTION: SHH 0x10235200 // FUNCTION: SHH360 0x82330238
 {
 	m_downCommands.AddCommand(downCommand);
 }
 
-inline void TI_C_D_D_ElementGroup::AddCollapseCommand(const int collapseCommand) // FUNCTION: SHH 0x10235260 // STUB: SHH360 0x82330240
+inline void TI_C_D_D_ElementGroup::AddCollapseCommand(const int collapseCommand) // FUNCTION: SHH 0x10235260 // FUNCTION: SHH360 0x82330240
 {
 	m_collapseCommands.AddCommand(collapseCommand);
 }
 
-inline void TI_C_D_D_ElementGroup::AddExpandCommand(const int expandCommand) // FUNCTION: SHH 0x102352c0 // STUB: SHH360 0x82330248
+inline void TI_C_D_D_ElementGroup::AddExpandCommand(const int expandCommand) // FUNCTION: SHH 0x102352c0 // FUNCTION: SHH360 0x82330248
 {
 	m_expandCommands.AddCommand(expandCommand);
 }
 
-inline void TI_C_D_D_ElementToggle::AddToggleCommand(const int toggleCommand) // FUNCTION: SHH 0x102354b0 // STUB: SHH360 0x82330250
+inline void TI_C_D_D_ElementToggle::AddToggleCommand(const int toggleCommand) // FUNCTION: SHH 0x102354b0 // FUNCTION: SHH360 0x82330250
 {
 	m_toggleCommand.AddCommand(toggleCommand);
 }
 
-inline void TI_C_D_D_ElementToggleFlags::AddToggleCommand(const int toggleCommand) // FUNCTION: SHH 0x10235700 // STUB: SHH360 0x82330258
+inline void TI_C_D_D_ElementToggleFlags::AddToggleCommand(const int toggleCommand) // FUNCTION: SHH 0x10235700 // FUNCTION: SHH360 0x82330258
 {
 	m_toggleCommand.AddCommand(toggleCommand);
 }
 
-inline void TI_C_D_D_ElementToggleFlags::AddUpCommand(const int upCommand) // FUNCTION: SHH 0x10235760 // STUB: SHH360 0x82330260
+inline void TI_C_D_D_ElementToggleFlags::AddUpCommand(const int upCommand) // FUNCTION: SHH 0x10235760 // FUNCTION: SHH360 0x82330260
 {
 	m_upCommand.AddCommand(upCommand);
 }
 
-inline void TI_C_D_D_ElementToggleFlags::AddDownCommand(const int downCommand) // FUNCTION: SHH 0x102357c0 // STUB: SHH360 0x82330268
+inline void TI_C_D_D_ElementToggleFlags::AddDownCommand(const int downCommand) // FUNCTION: SHH 0x102357c0 // FUNCTION: SHH360 0x82330268
 {
 	m_downCommand.AddCommand(downCommand);
 }
 
-inline void TI_C_D_D_ElementToggleFlagsByte::AddToggleCommand(const int toggleCommand) // FUNCTION: SHH 0x10235a10 // STUB: SHH360 0x82330270
+inline void TI_C_D_D_ElementToggleFlagsByte::AddToggleCommand(const int toggleCommand) // FUNCTION: SHH 0x10235a10 // FUNCTION: SHH360 0x82330270
 {
 	m_toggleCommand.AddCommand(toggleCommand);
 }
 
-inline void TI_C_D_D_ElementToggleFlagsByte::AddUpCommand(const int upCommand) // FUNCTION: SHH 0x10235a70 // STUB: SHH360 0x82330278
+inline void TI_C_D_D_ElementToggleFlagsByte::AddUpCommand(const int upCommand) // FUNCTION: SHH 0x10235a70 // FUNCTION: SHH360 0x82330278
 {
 	m_upCommand.AddCommand(upCommand);
 }
 
-inline void TI_C_D_D_ElementToggleFlagsByte::AddDownCommand(const int downCommand) // FUNCTION: SHH 0x10235ad0 // STUB: SHH360 0x82330280
+inline void TI_C_D_D_ElementToggleFlagsByte::AddDownCommand(const int downCommand) // FUNCTION: SHH 0x10235ad0 // FUNCTION: SHH360 0x82330280
 {
 	m_downCommand.AddCommand(downCommand);
 }
 
-inline void TI_C_D_D_ElementToggleEnum::AddToggleCommand(const int toggleCommand) // FUNCTION: SHH 0x10235d10 // STUB: SHH360 0x82330288
+inline void TI_C_D_D_ElementToggleEnum::AddToggleCommand(const int toggleCommand) // FUNCTION: SHH 0x10235d10 // FUNCTION: SHH360 0x82330288
 {
 	m_toggleCommand.AddCommand(toggleCommand);
 }
 
-inline void TI_C_D_D_ElementToggleEnum::AddUpCommand(const int upCommand) // FUNCTION: SHH 0x10235d70 // STUB: SHH360 0x82330290
+inline void TI_C_D_D_ElementToggleEnum::AddUpCommand(const int upCommand) // FUNCTION: SHH 0x10235d70 // FUNCTION: SHH360 0x82330290
 {
 	m_upCommand.AddCommand(upCommand);
 }
 
-inline void TI_C_D_D_ElementToggleEnum::AddDownCommand(const int downCommand) // FUNCTION: SHH 0x10235dd0 // STUB: SHH360 0x82330298
+inline void TI_C_D_D_ElementToggleEnum::AddDownCommand(const int downCommand) // FUNCTION: SHH 0x10235dd0 // FUNCTION: SHH360 0x82330298
 {
 	m_downCommand.AddCommand(downCommand);
 }
@@ -228,13 +228,13 @@ inline void TI_C_D_D_Element::SetDrawFocusPrefix(bool bDrawFocusPrefix)
 
 
 
-inline void TI_C_D_D_Element::DrawSameLine() const // FUNCTION: SHH 0x10234fa0 // STUB: SHH360 0x82327640
+inline void TI_C_D_D_Element::DrawSameLine() const // FUNCTION: SHH 0x10234fa0 // FUNCTION: SHH360 0x82327640
 {
 	ASSERT(m_pMaster);
 	m_pMaster->DrawSameLine();
 }
 
-inline void TI_C_D_D_Element::EndDrawSameLine() const // FUNCTION: SHH 0x10235010 // STUB: SHH360 0x82327698
+inline void TI_C_D_D_Element::EndDrawSameLine() const // FUNCTION: SHH 0x10235010 // FUNCTION: SHH360 0x82327698
 {
 	ASSERT(m_pMaster);
 	m_pMaster->EndDrawSameLine();
@@ -256,7 +256,7 @@ inline bool TI_C_D_D_Element::GetDrawThis() const
 
 
 
-inline int TI_C_D_D_Element::GetMaxNumberOfLines() // FUNCTION: SHH 0x10235080 // STUB: SHH360 0x823276f0
+inline int TI_C_D_D_Element::GetMaxNumberOfLines() // FUNCTION: SHH 0x10235080 // FUNCTION: SHH360 0x823276f0
 {
 	ASSERT(m_pMaster);
 	return m_pMaster->GetMaxNumberOfLines();
@@ -550,7 +550,7 @@ inline void TI_C_D_D_ElementEdit::ValueTickDownFocusElement() // FUNCTION: SHH 0
 
 
 
-inline void TI_C_D_D_ElementGroup::AddElement(TI_C_D_D_Element* element) // FUNCTION: SHH 0x10234eb0 // STUB: SHH360 0x8232fa60
+inline void TI_C_D_D_ElementGroup::AddElement(TI_C_D_D_Element* element) // FUNCTION: SHH 0x10234eb0 // FUNCTION: SHH360 0x8232fa60
 {
 	ASSERT(element);
 	element->SetIndent(m_elementIndent + m_indent);
@@ -566,7 +566,7 @@ inline void TI_C_D_D_ElementGroup::AddElement(TI_C_D_D_Element* element) // FUNC
 
 
 
-inline void TI_C_D_D_ElementGroup::SetElementIndent(int elementIndent) // FUNCTION: SHH 0x102350f0 // STUB: SHH360 0x82328988
+inline void TI_C_D_D_ElementGroup::SetElementIndent(int elementIndent) // FUNCTION: SHH 0x102350f0 // FUNCTION: SHH360 0x82328988
 {
 	m_elementIndent = elementIndent;
 	for (int i = m_dpElements.Length() - 1; i >= 0; --i)
@@ -946,7 +946,7 @@ inline void TI_C_D_D_ElementToggleFlags::AddFlag(const TString& flagName)
 
 
 
-inline void TI_C_D_D_ElementToggleFlagsByte::AddFlag(const TString& flagName) // FUNCTION: SHH 0x1086ce50 // STUB: SHH360 0x8277f9d8
+inline void TI_C_D_D_ElementToggleFlagsByte::AddFlag(const TString& flagName) // FUNCTION: SHH 0x1086ce50 // FUNCTION: SHH360 0x8277f9d8
 {
 	ASSERT(m_toggleNames.Length() < 8);
 	m_toggleNames.Add(flagName);

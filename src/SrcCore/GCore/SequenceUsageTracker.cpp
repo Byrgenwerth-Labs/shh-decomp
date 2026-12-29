@@ -197,3 +197,37 @@ template void ClearAndDelete<TArray<TSequenceUsageTracker::TSequenceUsageForMesh
 // FUNCTION: SHH 0x1024fc70 ??0TSequenceUsageForMesh@TSequenceUsageTracker@@QAE@XZ // FUNCTION: SHH360 0x82345290
 // FUNCTION: SHH 0x102500e0 ?Insert@?$THashString@PAUTSequenceUsageForMesh@TSequenceUsageTracker@@$0BB@@@QAEXPBDPAUTSequenceUsageForMesh@TSequenceUsageTracker@@@Z // FUNCTION: SHH360 0x82344520
 // FUNCTION: SHH 0x10250860 ?Allocate@?$THashAllocator@PAUTSequenceUsageForMesh@TSequenceUsageTracker@@@@QAEPAU?$THashNode@PAUTSequenceUsageForMesh@TSequenceUsageTracker@@@@XZ // STUB: SHH360 0x82343ff8
+
+// Inline and compiler-generated functions emitted in this object.
+// FUNCTION: SHH360 0x82343ca0 ??0?$THashString@I$0DF@@@QAA@_NPAU?$THashAllocator@I@@@Z
+// FUNCTION: SHH360 0x82343d18 ??0?$THashString@PAUTSequenceUsageForMesh@TSequenceUsageTracker@@$0BB@@@QAA@_NPAU?$THashAllocator@PAUTSequenceUsageForMesh@TSequenceUsageTracker@@@@@Z
+// FUNCTION: SHH360 0x82343e30 ?Compare@?$THashString@I$0DF@@@QBA_NPBD0@Z
+// FUNCTION: SHH360 0x82343f28 ?Compare@?$THashString@PAUTSequenceUsageForMesh@TSequenceUsageTracker@@$0BB@@@QBA_NPBD0@Z
+// FUNCTION: SHH360 0x82343f88 ??0?$THashNode@PAUTSequenceUsageForMesh@TSequenceUsageTracker@@@@QAA@XZ
+// FUNCTION: SHH360 0x82344128 ?Length@?$TArray@PAUTSequenceUsageForMesh@TSequenceUsageTracker@@@@QBAHXZ
+// FUNCTION: SHH360 0x82344130 ?IsPtrType@?$type_utils@PAUTSequenceUsageForMesh@TSequenceUsageTracker@@@@SA_NXZ
+// FUNCTION: SHH360 0x82344138 ?IsInGlobalHeap@?$type_utils@PAUTSequenceUsageForMesh@TSequenceUsageTracker@@@@SA_NPBUTSequenceUsageForMesh@TSequenceUsageTracker@@@Z
+// FUNCTION: SHH360 0x82344140 ?IsPtrType@?$type_utils@PAU?$THashString@I$0DF@@@@@SA_NXZ
+// FUNCTION: SHH360 0x82344148 ?IsInGlobalHeap@?$type_utils@PAU?$THashString@I$0DF@@@@@SA_NPBU?$THashString@I$0DF@@@@Z
+// FUNCTION: SHH360 0x82344150 ?Begin@?$TArray@PAUTSequenceUsageForMesh@TSequenceUsageTracker@@@@QAAPAPAUTSequenceUsageForMesh@TSequenceUsageTracker@@XZ
+// FUNCTION: SHH360 0x82344158 ?End@?$TArray@PAUTSequenceUsageForMesh@TSequenceUsageTracker@@@@QAAPAPAUTSequenceUsageForMesh@TSequenceUsageTracker@@XZ
+// FUNCTION: SHH360 0x823441f8 ?Begin@?$TArray@PAU?$THashString@I$0DF@@@@@QAAPAPAU?$THashString@I$0DF@@@XZ
+// FUNCTION: SHH360 0x82344228 ??$DestroyOpt@PAPAUTSequenceUsageForMesh@TSequenceUsageTracker@@@detail@opt@@YAXPAPAUTSequenceUsageForMesh@TSequenceUsageTracker@@0U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82344230 ?Length@?$TArray@PAU?$THashString@I$0DF@@@@@QBAHXZ
+// FUNCTION: SHH360 0x82344260 ??$DestroyOpt@PAPAU?$THashString@I$0DF@@@@detail@opt@@YAXPAPAU?$THashString@I$0DF@@@0U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82344268 ??$UninitializedCopyOpt@PAPAUTSequenceUsageForMesh@TSequenceUsageTracker@@PAPAU12@@detail@opt@@YAXPAPAUTSequenceUsageForMesh@TSequenceUsageTracker@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82344290 ??$UninitializedCopyOpt@PAPAU?$THashString@I$0DF@@@PAPAU1@@detail@opt@@YAXPAPAU?$THashString@I$0DF@@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x823442b8 ??$MoveOpt@PAUTSequenceUsageForMesh@TSequenceUsageTracker@@@detail@opt@@YAXPAPAUTSequenceUsageForMesh@TSequenceUsageTracker@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x823442d8 ??$MoveOpt@PAU?$THashString@I$0DF@@@@detail@opt@@YAXPAPAU?$THashString@I$0DF@@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82344628 ??_G?$THashAllocator@PAUTSequenceUsageForMesh@TSequenceUsageTracker@@@@QAAPAXI@Z
+// FUNCTION: SHH360 0x823448b0 ??A?$TArray@PAUTSequenceUsageForMesh@TSequenceUsageTracker@@@@QAAAAPAUTSequenceUsageForMesh@TSequenceUsageTracker@@H@Z
+// FUNCTION: SHH360 0x823448b8 ??$Destroy@PAPAUTSequenceUsageForMesh@TSequenceUsageTracker@@@opt@@YAXPAPAUTSequenceUsageForMesh@TSequenceUsageTracker@@0@Z
+// FUNCTION: SHH360 0x823448c0 ?End@?$TArray@PAU?$THashString@I$0DF@@@@@QAAPAPAU?$THashString@I$0DF@@@XZ
+// FUNCTION: SHH360 0x823448d8 ??$Destroy@PAPAU?$THashString@I$0DF@@@@opt@@YAXPAPAU?$THashString@I$0DF@@@0@Z
+// FUNCTION: SHH360 0x823448e0 ??$UninitializedCopy@PAPAUTSequenceUsageForMesh@TSequenceUsageTracker@@PAPAU12@@opt@@YAXPAPAUTSequenceUsageForMesh@TSequenceUsageTracker@@00@Z
+// FUNCTION: SHH360 0x82344908 ??$UninitializedCopy@PAPAU?$THashString@I$0DF@@@PAPAU1@@opt@@YAXPAPAU?$THashString@I$0DF@@@00@Z
+// FUNCTION: SHH360 0x823449d8 ??$Move@PAPAUTSequenceUsageForMesh@TSequenceUsageTracker@@PAPAU12@@opt@@YAXPAPAUTSequenceUsageForMesh@TSequenceUsageTracker@@00@Z
+// FUNCTION: SHH360 0x82344aa0 ??$Move@PAPAU?$THashString@I$0DF@@@PAPAU1@@opt@@YAXPAPAU?$THashString@I$0DF@@@00@Z
+// FUNCTION: SHH360 0x82344e90 ??1TSequenceUsageForMesh@TSequenceUsageTracker@@QAA@XZ
+// FUNCTION: SHH360 0x82345308 ??_GTSequenceUsageForMesh@TSequenceUsageTracker@@QAAPAXI@Z
+// FUNCTION: SHH360 0x82345928 ?AccumulateData@?$THashString@PAUTSequenceUsageForMesh@TSequenceUsageTracker@@$0BB@@@QBAXAAU?$TArray@PAUTSequenceUsageForMesh@TSequenceUsageTracker@@@@@Z

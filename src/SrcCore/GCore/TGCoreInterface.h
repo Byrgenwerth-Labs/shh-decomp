@@ -47,7 +47,9 @@ struct TGCoreInterface
 	virtual void DeInitPropertyFiles(); // tgcoreinterface.cpp:120
 	virtual void InstanceInit(); // tgcoreinterface.cpp:87
 	virtual void DeInit(); // tgcoreinterface.cpp:93
+#ifndef _XBOX
 	virtual void OnMapUnload() {} // FUNCTION: SHH 0x10dedd40
+#endif
 	virtual void SlayEd_Init(); // tgcoreinterface.cpp:125
 	virtual void SlayEd_Deinit(); // tgcoreinterface.cpp:137
 	virtual void ScriptAllocatorInit(TIF_Standard* pStandard, const TString& gameName); // tgcoreinterface.cpp:147

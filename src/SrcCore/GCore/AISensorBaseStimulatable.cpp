@@ -614,3 +614,18 @@ template void TArray<TAIStimulusRecordCreateStruct>::Erase(TAIStimulusRecordCrea
 // FUNCTION: SHH 0x1068eab0 ??$Move@PAUTAIStimulusRecordCreateStruct@@PAU1@@opt@@YAXPAUTAIStimulusRecordCreateStruct@@00@Z // FUNCTION: SHH360 0x826376d0
 template void opt::Move<TAIStimulusRecordCreateStruct*, TAIStimulusRecordCreateStruct*>(TAIStimulusRecordCreateStruct*, TAIStimulusRecordCreateStruct*, TAIStimulusRecordCreateStruct*);
 // FUNCTION: SHH 0x1068e3d0 ??_G?$TArray@UTAIStimulusRecordCreateStruct@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82637480
+
+// Inline and compiler-generated functions emitted in this object.
+// FUNCTION: SHH360 0x82636c20 ?Set_AlarmLevel@TAIBrain@@QAAXI@Z
+// FUNCTION: SHH360 0x82636c28 ?SetUpdateTime@TAIWMFact@@QAAXN@Z
+// FUNCTION: SHH360 0x82636c30 ?ContainsSenses@IContainmentRegion@@QBA_NXZ
+// FUNCTION: SHH360 0x82637020 ?Length@?$TArray@UTAIStimulusRecordCreateStruct@@@@QBAHXZ
+// FUNCTION: SHH360 0x82637028 ?Begin@?$TArray@UTAIStimulusRecordCreateStruct@@@@QAAPAUTAIStimulusRecordCreateStruct@@XZ
+// FUNCTION: SHH360 0x82637030 ?End@?$TArray@UTAIStimulusRecordCreateStruct@@@@QAAPAUTAIStimulusRecordCreateStruct@@XZ
+// FUNCTION: SHH360 0x82637050 ?IsPtrType@?$type_utils@UTAIStimulusRecordCreateStruct@@@@SA_NXZ
+// FUNCTION: SHH360 0x82637058 ?IsInGlobalHeap@?$type_utils@UTAIStimulusRecordCreateStruct@@@@SA_NABUTAIStimulusRecordCreateStruct@@@Z
+// FUNCTION: SHH360 0x82637090 ??$DestroyOpt@PAUTAIStimulusRecordCreateStruct@@@detail@opt@@YAXPAUTAIStimulusRecordCreateStruct@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82637290 ??$Destroy@PAUTAIStimulusRecordCreateStruct@@@opt@@YAXPAUTAIStimulusRecordCreateStruct@@0@Z
+// FUNCTION: SHH360 0x82637340 ??$placement_new@UTAIStimulusRecordCreateStruct@@U1@@@YAPAUTAIStimulusRecordCreateStruct@@PAXABU0@@Z
+// FUNCTION: SHH360 0x826374d0 ??$UninitializedCopyOpt@PAUTAIStimulusRecordCreateStruct@@PAU1@@detail@opt@@YAXPAUTAIStimulusRecordCreateStruct@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82637520 ??$MoveOpt@PAUTAIStimulusRecordCreateStruct@@PAU1@@detail@opt@@YAXPAUTAIStimulusRecordCreateStruct@@00U?$IsPODTag@$0A@@01@@Z

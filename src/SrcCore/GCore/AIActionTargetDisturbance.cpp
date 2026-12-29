@@ -260,3 +260,6 @@ bool TAIActionTargetDisturbance::ValidateAction(TAI* pAI) // FUNCTION: SHH 0x106
 
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x10682580 ??_GTAIActionTargetDisturbance@@UAEPAXI@Z // FUNCTION: SHH360 0x8262fa60
+
+// Inline and compiler-generated functions emitted in this object.
+// FUNCTION: SHH360 0x8262f928 ??1TAIActionTargetDisturbance@@UAA@XZ

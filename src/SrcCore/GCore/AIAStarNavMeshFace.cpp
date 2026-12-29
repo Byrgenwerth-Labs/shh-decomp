@@ -710,3 +710,27 @@ template TAIAStarNodeNavMeshFace* TArray<TAIAStarNodeNavMeshFace>::Allocate(int)
 // FUNCTION: SHH 0x105de4d0 ??_ETAIAStarNodeNavMeshFace@@UAEPAXI@Z // FUNCTION: SHH360 0x825b76f8
 // FUNCTION: SHH 0x105df460 ??$Move@PAUTAIAStarNodeNavMeshFace@@PAU1@@opt@@YAXPAUTAIAStarNodeNavMeshFace@@00@Z // FUNCTION: SHH360 0x825b9340
 // FUNCTION: SHH 0x105df4e0 ??$placement_new@UTAIAStarNodeNavMeshFace@@U1@@@YAPAUTAIAStarNodeNavMeshFace@@PAXABU0@@Z // FUNCTION: SHH360 0x825b8148
+
+// Inline and compiler-generated functions emitted in this object.
+// FUNCTION: SHH360 0x825b7608 ?sqrt@@YAMM@Z
+// FUNCTION: SHH360 0x825b7610 ?MMin@@YAEEE@Z
+// FUNCTION: SHH360 0x825b7628 ?MMax@@YAEEE@Z
+// FUNCTION: SHH360 0x825b7640 ?MClamp@@YAEEEE@Z
+// FUNCTION: SHH360 0x825b7740 ?GetStraightPathStart@TAIAStarGoalNavMeshFaceStraightPath@@QAAABUTVector@@XZ
+// FUNCTION: SHH360 0x825b7748 ?GetStraightPathEnd@TAIAStarGoalNavMeshFaceStraightPath@@QAAABUTVector@@XZ
+// FUNCTION: SHH360 0x825b7750 ?GetEdgeIdx@TNMFace@@QBAGE@Z
+// FUNCTION: SHH360 0x825b79f8 ?Length@?$TArray@UTAIAStarNodeNavMeshFace@@@@QBAHXZ
+// FUNCTION: SHH360 0x825b7a00 ?Length@?$TArray@UTNMFace@@@@QBAHXZ
+// FUNCTION: SHH360 0x825b7a08 ?Length@?$TArray@UTNMArea@@@@QBAHXZ
+// FUNCTION: SHH360 0x825b7a10 ?Begin@?$TArray@UTAIAStarNodeNavMeshFace@@@@QAAPAUTAIAStarNodeNavMeshFace@@XZ
+// FUNCTION: SHH360 0x825b7a18 ?End@?$TArray@UTAIAStarNodeNavMeshFace@@@@QAAPAUTAIAStarNodeNavMeshFace@@XZ
+// FUNCTION: SHH360 0x825b7b40 ??$DestroyOpt@PAUTAIAStarNodeNavMeshFace@@@detail@opt@@YAXPAUTAIAStarNodeNavMeshFace@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x825b7d18 ??A?$TArray@UTAIAStarNodeNavMeshFace@@@@QAAAAUTAIAStarNodeNavMeshFace@@H@Z
+// FUNCTION: SHH360 0x825b7d20 ??A?$TArray@UTAIAStarNodeNavMeshFace@@@@QBAABUTAIAStarNodeNavMeshFace@@H@Z
+// FUNCTION: SHH360 0x825b7d28 ??$Destroy@PAUTAIAStarNodeNavMeshFace@@@opt@@YAXPAUTAIAStarNodeNavMeshFace@@0@Z
+// FUNCTION: SHH360 0x825b7d58 ?GetEdge@TNMArea@@QAAPAUTNMEdge@@G@Z
+// FUNCTION: SHH360 0x825b8058 ??0TAIAStarNodeNavMeshFace@@QAA@ABU0@@Z
+// FUNCTION: SHH360 0x825b80e0 ??4TAIAStarNodeNavMeshFace@@QAAAAU0@ABU0@@Z
+// FUNCTION: SHH360 0x825b8650 ??$UninitializedCopyOpt@PAUTAIAStarNodeNavMeshFace@@PAU1@@detail@opt@@YAXPAUTAIAStarNodeNavMeshFace@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x825b86f0 ??$MoveOpt@PAUTAIAStarNodeNavMeshFace@@PAU1@@detail@opt@@YAXPAUTAIAStarNodeNavMeshFace@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x825b9310 ??$UninitializedCopy@PAUTAIAStarNodeNavMeshFace@@PAU1@@opt@@YAXPAUTAIAStarNodeNavMeshFace@@00@Z

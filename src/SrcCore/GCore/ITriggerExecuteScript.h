@@ -29,7 +29,7 @@ protected:
 
 public:
 	ITriggerExecuteScript();
-	virtual void SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList);
+	void SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList);
 	virtual void Prop_Serialize();
 	virtual void Trigger();
 };

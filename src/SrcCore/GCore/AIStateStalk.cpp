@@ -664,3 +664,17 @@ bool TAIStateStalk::IsStalkDirectionValid(const TVector& origin, const TVector& 
 
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x106da430 ??_GTAIStateStalk@@UAEPAXI@Z // FUNCTION: SHH360 0x82667e78
+
+// Inline and compiler-generated functions emitted in this object.
+// FUNCTION: SHH360 0x826677c8 ?Set_AttackZoneTarget@TAIBrain@@QAAXW4EAIAttackQuadrant@@H@Z
+// FUNCTION: SHH360 0x826677d8 ?Get_IgnoreQuadrantToAttack@TAIBrain@@QBA_NXZ
+// FUNCTION: SHH360 0x826677e0 ?Get_PreferredStalkQuadrant@TAIBrain@@QBA?AW4EAIAttackQuadrant@@XZ
+// FUNCTION: SHH360 0x826677e8 ?Get_StalkMode@TAIBrain@@QBA?AW4EAIStalkMode@@XZ
+// FUNCTION: SHH360 0x826677f0 ?Set_StalkMode@TAIBrain@@QAAXW4EAIStalkMode@@@Z
+// FUNCTION: SHH360 0x826677f8 ?Get_StalkMotionChangeTimeMin@TAIAttributes@@QAAMXZ
+// FUNCTION: SHH360 0x82667800 ?Get_StalkMotionChangeTimeMax@TAIAttributes@@QAAMXZ
+// FUNCTION: SHH360 0x82667808 ?Get_StalkIdlePercentage@TAIAttributes@@QAAMXZ
+// FUNCTION: SHH360 0x82667810 ?Get_StalkAttackIdlePercentage@TAIAttributes@@QAAMXZ
+// FUNCTION: SHH360 0x82667818 ?GetPlannedAttack@TAIAttackMgr@@QAAPBUTSequence@scripting@@XZ
+// FUNCTION: SHH360 0x82667820 ?GetAttackRangeMin@TAIAttackMgr@@QAAMXZ
+// FUNCTION: SHH360 0x82667828 ?GetAttackRangeMax@TAIAttackMgr@@QAAMXZ

@@ -264,3 +264,18 @@ template void TArray<TTrackScriptDef>::SetAllocLength(int);
 template TTrackScriptDef* TArray<TTrackScriptDef>::Allocate(int);
 // FUNCTION: SHH 0x10321fd0 ?Erase@?$TArray@UTTrackScriptDef@@@@QAEXPAUTTrackScriptDef@@0@Z // FUNCTION: SHH360 0x823e98e0
 template void TArray<TTrackScriptDef>::Erase(TTrackScriptDef*, TTrackScriptDef*);
+
+// Inline and compiler-generated functions emitted in this object.
+// FUNCTION: SHH360 0x823e9798 ?Length@?$TArray@UTTrackScriptDef@@@@QBAHXZ
+// FUNCTION: SHH360 0x823e97a0 ?IsPtrType@?$type_utils@UTTrackScriptDef@@@@SA_NXZ
+// FUNCTION: SHH360 0x823e97a8 ?IsInGlobalHeap@?$type_utils@UTTrackScriptDef@@@@SA_NABUTTrackScriptDef@@@Z
+// FUNCTION: SHH360 0x823e97b0 ?Begin@?$TArray@UTTrackScriptDef@@@@QAAPAUTTrackScriptDef@@XZ
+// FUNCTION: SHH360 0x823e97b8 ?End@?$TArray@UTTrackScriptDef@@@@QAAPAUTTrackScriptDef@@XZ
+// FUNCTION: SHH360 0x823e9898 ??$DestroyOpt@PAUTTrackScriptDef@@@detail@opt@@YAXPAUTTrackScriptDef@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x823e98a0 ??$placement_new@UTTrackScriptDef@@U1@@@YAPAUTTrackScriptDef@@PAXABU0@@Z
+// FUNCTION: SHH360 0x823e98d0 ??A?$TArray@UTTrackScriptDef@@@@QAAAAUTTrackScriptDef@@H@Z
+// FUNCTION: SHH360 0x823e98d8 ??$Destroy@PAUTTrackScriptDef@@@opt@@YAXPAUTTrackScriptDef@@0@Z
+// FUNCTION: SHH360 0x823e99a8 ??$UninitializedCopyOpt@PAUTTrackScriptDef@@PAU1@@detail@opt@@YAXPAUTTrackScriptDef@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x823e99e8 ??$MoveOpt@PAUTTrackScriptDef@@PAU1@@detail@opt@@YAXPAUTTrackScriptDef@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x823e9b58 ??$UninitializedCopy@PAUTTrackScriptDef@@PAU1@@opt@@YAXPAUTTrackScriptDef@@00@Z
+// FUNCTION: SHH360 0x823e9ba0 ??$Move@PAUTTrackScriptDef@@PAU1@@opt@@YAXPAUTTrackScriptDef@@00@Z

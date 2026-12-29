@@ -1451,3 +1451,38 @@ template TSList<TGameNetDebugAttachedClient*>::~TSList();
 template void TSList<TGameNetDebugAttachedClient*>::PushBack(TGameNetDebugAttachedClient* const&);
 // FUNCTION: SHH 0x1020aa00 ?Clear@?$TSList@PAUTGameNetDebugAttachedClient@@@@QAEXXZ // FUNCTION: SHH360 0x8230dda0
 template void TSList<TGameNetDebugAttachedClient*>::Clear();
+
+// Inline and compiler-generated functions emitted in this object.
+// FUNCTION: SHH360 0x8230d548 ?GetType@TResource_Base@@QBAGXZ
+// FUNCTION: SHH360 0x8230d560 ?IsDebugLockEnabled@TResourceManager@@QBA_NXZ
+// FUNCTION: SHH360 0x8230d570 ??0TInstanceDescriptor@TGameNetDebugAttachedClient@@QAA@XZ
+// FUNCTION: SHH360 0x8230d580 ?GetQueuedCommands@TGameNetDebugAttachedClient@@IAAAAU?$TSList@UTString@@@@XZ
+// FUNCTION: SHH360 0x8230d588 ??2TRndModel@@SAPAXI@Z
+// FUNCTION: SHH360 0x8230d5b8 ??_GTTCPListener@net_tools@@QAAPAXI@Z
+// FUNCTION: SHH360 0x8230db70 ??0iterator@?$TSList@PAUTGameNetDebugAttachedClient@@@@QAA@PAU?$TNodeS_@PAUTGameNetDebugAttachedClient@@@@@Z
+// FUNCTION: SHH360 0x8230db78 ??0iterator@?$TSList@UTString@@@@QAA@PAU?$TNodeS_@UTString@@@@@Z
+// FUNCTION: SHH360 0x8230db80 ??0?$TSList@UTString@@@@QAA@XZ
+// FUNCTION: SHH360 0x8230db90 ?GetHead@?$TSList@UTString@@@@QBAPAU?$TNodeS_@UTString@@@@XZ
+// FUNCTION: SHH360 0x8230db98 ??0?$TSList@PAUTGameNetDebugAttachedClient@@@@QAA@XZ
+// FUNCTION: SHH360 0x8230dba8 ?GetHead@?$TSList@PAUTGameNetDebugAttachedClient@@@@QBAPAU?$TNodeS_@PAUTGameNetDebugAttachedClient@@@@XZ
+// FUNCTION: SHH360 0x8230dca0 ??0?$TNodeS_@UTString@@@@QAA@XZ
+// FUNCTION: SHH360 0x8230dcd8 ??1?$TNodeS_@UTString@@@@QAA@XZ
+// FUNCTION: SHH360 0x8230dd00 ??0iterator@?$TSList@PAUTGameNetDebugAttachedClient@@@@QAA@ABU01@@Z
+// FUNCTION: SHH360 0x8230dd10 ??9iterator@?$TSList@PAUTGameNetDebugAttachedClient@@@@QBAHU01@@Z
+// FUNCTION: SHH360 0x8230dd30 ??0iterator@?$TSList@UTString@@@@QAA@ABU01@@Z
+// FUNCTION: SHH360 0x8230dd40 ??9iterator@?$TSList@UTString@@@@QBAHU01@@Z
+// FUNCTION: SHH360 0x8230dd60 ?GetNodeOfPrev@?$TSList@UTString@@@@QBAPAU?$TNodeS_@UTString@@@@PAU2@@Z
+// FUNCTION: SHH360 0x8230de08 ?GetNodeOfPrev@?$TSList@PAUTGameNetDebugAttachedClient@@@@QBAPAU?$TNodeS_@PAUTGameNetDebugAttachedClient@@@@PAU2@@Z
+// FUNCTION: SHH360 0x8230de48 ?Begin@?$TArray@U?$IInstancePtr@UIObject@@@@@@QAAPAU?$IInstancePtr@UIObject@@@@XZ
+// FUNCTION: SHH360 0x8230de50 ?End@?$TArray@U?$IInstancePtr@UIObject@@@@@@QAAPAU?$IInstancePtr@UIObject@@@@XZ
+// FUNCTION: SHH360 0x8230de68 ??$GetResource@UTRndModel@@@TResourceManager@@QAAXAAU?$TResource@UTRndModel@@@@ABUTIDString@@I@Z
+// FUNCTION: SHH360 0x8230dea0 ??_G?$IInstancePtr@UIObject@@@@QAAPAXI@Z
+// FUNCTION: SHH360 0x8230e360 ?GetPtr@?$TResource@UTRndModel@@@@QAAPAUTRndModel@@XZ
+// FUNCTION: SHH360 0x8230e4b8 ?GetPtr@?$TResource@UTRndSector@@@@QAAPAUTRndSector@@XZ
+// FUNCTION: SHH360 0x8230e4f8 ?GetPtr@?$TResource@UTRndWorld@@@@QAAPAUTRndWorld@@XZ
+// FUNCTION: SHH360 0x8230e6d0 ??$GetResource@UTRndModel@@@TResourceManager@@QAAXAAU?$TResource@UTRndModel@@@@ABUTFileName@@I@Z
+// FUNCTION: SHH360 0x8230e730 ??_G?$TNodeS_@UTString@@@@QAAPAXI@Z
+// FUNCTION: SHH360 0x8230e788 ??$DestroyOpt@PAU?$IInstancePtr@UIObject@@@@@detail@opt@@YAXPAU?$IInstancePtr@UIObject@@@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x8230eb30 ??$Destroy@PAU?$IInstancePtr@UIObject@@@@@opt@@YAXPAU?$IInstancePtr@UIObject@@@@0@Z
+// FUNCTION: SHH360 0x8230f2c0 ??_GTGameNetDebugAttachedClient@@QAAPAXI@Z
+// FUNCTION: SHH360 0x82310ce0 ??_GTGameNetDebugServer@@IAAPAXI@Z

@@ -3493,12 +3493,12 @@ void IToggleCharacterInputDisable::Prop_Serialize() // FUNCTION: SHH 0x10110ce0 
 
 }
 
-void IToggleCharacterInputDisable::SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList) // FUNCTION: SHH 0x10110dc0 // STUB: SHH360 0x82258360
+void IToggleCharacterInputDisable::SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList) // FUNCTION: SHH 0x10110dc0 // FUNCTION: SHH360 0x82258360
 {
+#ifndef _XBOX
 	IEntity::SlayEd_QueryDrawInfo(dList);
-
 	dList.Add(new TInstRenderDataLink(this, m_pTarget, TRGB(1.0f, 0.0f, 0.0f), true, 1.0f, false));
-
+#endif
 }
 // IToggleCharacterInputDisable::SlayEd_QueryDrawSpriteID
 const char* IToggleCharacterInputDisable::SlayEd_QueryDrawSpriteID() // FUNCTION: SHH 0x10110f20 // FUNCTION: SHH360 0x82258368
@@ -3735,3 +3735,101 @@ template void TArray<TCommandConfigRecord>::Erase(TCommandConfigRecord*, TComman
 
 
 // FUNCTION: SHH 0x101146b0 ??_GTInstRenderDataLink@@UAEPAXI@Z
+
+// Inline and compiler-generated functions emitted in this object.
+// STUB: SHH360 0x82256248 ?MATan@@YAMMM@Z
+// FUNCTION: SHH360 0x822562c0 ?Get_Matrix3@TMatrix4@@QBAPBUTMatrix3@@XZ
+// FUNCTION: SHH360 0x82256380 ?Input@TEInterface@@QAAPAUTIF_Input@@XZ
+// FUNCTION: SHH360 0x82256388 ?GetRTTIName@IObject@@SAPBDXZ
+// FUNCTION: SHH360 0x82256398 ?Mtx_GetPosition@IObject@@QBAABUTVector@@XZ
+// STUB: SHH360 0x822563a0 ?MapChar@TInputData@@SAME@Z
+// FUNCTION: SHH360 0x82256618 ?IsKeyDown@TInputData@@QBA_NE@Z
+// STUB: SHH360 0x82256648 ?SetDeadZone@TInputDevice@@QAAXM@Z
+// STUB: SHH360 0x82256650 ?SetSaturationZone@TInputDevice@@QAAXM@Z
+// STUB: SHH360 0x82256658 ?SetMotorScale@TIF_Input@@QAAXM@Z
+// STUB: SHH360 0x82256700 ?GetForce@TRumble@@QAAMXZ
+// FUNCTION: SHH360 0x82256898 ?GetRTTIName@ICharacter@@SAPBDXZ
+// FUNCTION: SHH360 0x822568a8 ??1?$TScriptDefTemplate@UTCommandManager@@@@UAA@XZ
+// STUB: SHH360 0x82256960 ??_GTRumble@@QAAPAXI@Z
+// FUNCTION: SHH360 0x822582f0 ??1?$TScriptDefTemplate@UIToggleCharacterInputDisable@@@@UAA@XZ
+// FUNCTION: SHH360 0x82258378 ??0?$TScriptDefTemplate@UTCommandManager@@@@QAA@PBD0IH@Z
+// FUNCTION: SHH360 0x822583c0 ?IsDefaultTemplateProperty@TPropertySystem@@UBA_NPBUTProperty@@@Z
+// FUNCTION: SHH360 0x822583c8 ?Prop_AddGrpEnd@TPropertySystem@@UAAXXZ
+// FUNCTION: SHH360 0x822584e8 ?GetRTTIName@TCommandManager@@SAPBDXZ
+// FUNCTION: SHH360 0x822585d0 ??0?$TScriptDefTemplate@UIToggleCharacterInputDisable@@@@QAA@PBD0IH@Z
+// FUNCTION: SHH360 0x82258618 ?GetRTTIName@IToggleCharacterInputDisable@@SAPBDXZ
+// FUNCTION: SHH360 0x822587a0 ??0?$IInstancePtr@UIObject@@@@QAA@XZ
+// FUNCTION: SHH360 0x822587b0 ??1?$IInstancePtr@UIObject@@@@QAA@XZ
+// FUNCTION: SHH360 0x822587b8 ??4?$IInstancePtr@UIObject@@@@QAAAAU0@PAUIObject@@@Z
+// FUNCTION: SHH360 0x82258810 ?GetPtr@?$IInstancePtr@UIObject@@@@QBAPAUIObject@@XZ
+// FUNCTION: SHH360 0x82258818 ?Length@?$TArray@PAUTInputDevice@@@@QBAHXZ
+// FUNCTION: SHH360 0x82258898 ?Length@?$TArray@UTCommandBinding@@@@QBAHXZ
+// FUNCTION: SHH360 0x822588a0 ?Begin@?$TArray@UTCommandBinding@@@@QAAPAUTCommandBinding@@XZ
+// STUB: SHH360 0x822588a8 ?End@?$TArray@UTCommandBinding@@@@QAAPAUTCommandBinding@@XZ
+// FUNCTION: SHH360 0x82258940 ?Length@?$TArray@PAUTRumble@@@@QBAHXZ
+// FUNCTION: SHH360 0x822589c0 ?Length@?$TArray@UTCommandConfigRecord@@@@QBAHXZ
+// FUNCTION: SHH360 0x822589d0 ?IsPtrType@?$type_utils@UTTypeInfoPrim@@@@SA_NXZ
+// FUNCTION: SHH360 0x822589d8 ?IsInGlobalHeap@?$type_utils@UTTypeInfoPrim@@@@SA_NABUTTypeInfoPrim@@@Z
+// FUNCTION: SHH360 0x822589e0 ?IsPtrType@?$type_utils@UTCommandBinding@@@@SA_NXZ
+// FUNCTION: SHH360 0x822589e8 ?IsInGlobalHeap@?$type_utils@UTCommandBinding@@@@SA_NABUTCommandBinding@@@Z
+// FUNCTION: SHH360 0x822589f0 ?IsPtrType@?$type_utils@PAUTRumble@@@@SA_NXZ
+// FUNCTION: SHH360 0x822589f8 ?IsInGlobalHeap@?$type_utils@PAUTRumble@@@@SA_NPBUTRumble@@@Z
+// FUNCTION: SHH360 0x82258a00 ?IsPtrType@?$type_utils@UTCommandConfigRecord@@@@SA_NXZ
+// FUNCTION: SHH360 0x82258a08 ?IsInGlobalHeap@?$type_utils@UTCommandConfigRecord@@@@SA_NABUTCommandConfigRecord@@@Z
+// FUNCTION: SHH360 0x82258a88 ?Begin@?$TArray@UTTypeInfoPrim@@@@QAAPAUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82258c30 ?Begin@?$TArray@PAUTRumble@@@@QAAPAPAUTRumble@@XZ
+// FUNCTION: SHH360 0x82258c38 ?End@?$TArray@PAUTRumble@@@@QAAPAPAUTRumble@@XZ
+// FUNCTION: SHH360 0x82258d88 ?Begin@?$TArray@UTCommandConfigRecord@@@@QAAPAUTCommandConfigRecord@@XZ
+// STUB: SHH360 0x82258d90 ?End@?$TArray@UTCommandConfigRecord@@@@QAAPAUTCommandConfigRecord@@XZ
+// FUNCTION: SHH360 0x82258e30 ?Length@?$TArray@UTTypeInfoPrim@@@@QBAHXZ
+// FUNCTION: SHH360 0x82258e60 ??$DestroyOpt@PAUTTypeInfoPrim@@@detail@opt@@YAXPAUTTypeInfoPrim@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82258e98 ??$DestroyOpt@PAUTCommandBinding@@@detail@opt@@YAXPAUTCommandBinding@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82258ec8 ??$DestroyOpt@PAPAUTRumble@@@detail@opt@@YAXPAPAUTRumble@@0U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82258ef8 ??$DestroyOpt@PAUTCommandConfigRecord@@@detail@opt@@YAXPAUTCommandConfigRecord@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82258f00 ??$UninitializedCopyOpt@PAPAUTRumble@@PAPAU1@@detail@opt@@YAXPAPAUTRumble@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82258fa8 ??$placement_new@UTTypeInfoPrim@@U1@@@YAPAUTTypeInfoPrim@@PAXABU0@@Z
+// STUB: SHH360 0x82258fc0 ??$placement_new@UTCommandBinding@@U1@@@YAPAUTCommandBinding@@PAXABU0@@Z
+// FUNCTION: SHH360 0x82259018 ??$MoveOpt@PAUTRumble@@@detail@opt@@YAXPAPAUTRumble@@00U?$IsPODTag@$00@01@@Z
+// STUB: SHH360 0x82259038 ??$placement_new@UTCommandConfigRecord@@U1@@@YAPAUTCommandConfigRecord@@PAXABU0@@Z
+// FUNCTION: SHH360 0x82259070 ??GTVector@@QBA?AU0@ABU0@@Z
+// FUNCTION: SHH360 0x822590a8 ?GetRTTI@IObject@@SA?AUTTypeInfoPrim@@XZ
+// STUB: SHH360 0x82259108 ??0TCommandState@@QAA@XZ
+// FUNCTION: SHH360 0x822591a8 ?GetRTTI@TCommandManager@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x822591e0 ?GetRTTI@IToggleCharacterInputDisable@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82259218 ?GetRTTI@ICharacter@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82259b88 ??0TRGBA@@QAA@MMMM@Z
+// FUNCTION: SHH360 0x82259bb0 ?GetRTTIName@TDataInterface@@SAPBDXZ
+// FUNCTION: SHH360 0x82259bc0 ?GetRTTIName@TPropertyHandler@@SAPBDXZ
+// FUNCTION: SHH360 0x82259bd0 ?GetRTTIName@IInstance@@SAPBDXZ
+// FUNCTION: SHH360 0x82259d78 ?GetRTTIName@IEntity@@SAPBDXZ
+// FUNCTION: SHH360 0x82259da8 ?GetRTTI@TRTTI@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82259de0 ?IsTypeOf@TRTTI@@UBA_NUTTypeInfoPrim@@@Z
+// FUNCTION: SHH360 0x82259e28 ?GetRTTI@TDataInterface@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82259ef8 ?GetRTTI@TPropertyHandler@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82259fc0 ?GetRTTI@IInstance@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x8225a118 ?GetRTTI@IEntity@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x8225a2e0 ??1IToggleCharacterInputDisable@@UAA@XZ
+// FUNCTION: SHH360 0x8225a4e0 ??A?$TArray@UTInputData@@@@QAAAAUTInputData@@H@Z
+// FUNCTION: SHH360 0x8225a4f0 ??A?$TArray@UTCommandBinding@@@@QAAAAUTCommandBinding@@H@Z
+// FUNCTION: SHH360 0x8225a4f8 ??A?$TArray@PAUTRumble@@@@QAAAAPAUTRumble@@H@Z
+// FUNCTION: SHH360 0x8225a510 ?IsEmpty@?$TArray@UTCommandConfigRecord@@@@QBA_NXZ
+// FUNCTION: SHH360 0x8225a5a8 ?End@?$TArray@UTTypeInfoPrim@@@@QAAPAUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x8225a5c0 ??$Destroy@PAUTTypeInfoPrim@@@opt@@YAXPAUTTypeInfoPrim@@0@Z
+// FUNCTION: SHH360 0x8225a5c8 ??$Destroy@PAUTCommandBinding@@@opt@@YAXPAUTCommandBinding@@0@Z
+// FUNCTION: SHH360 0x8225a5d0 ??$Destroy@PAPAUTRumble@@@opt@@YAXPAPAUTRumble@@0@Z
+// FUNCTION: SHH360 0x8225a5d8 ??$Destroy@PAUTCommandConfigRecord@@@opt@@YAXPAUTCommandConfigRecord@@0@Z
+// FUNCTION: SHH360 0x8225a5e0 ??$UninitializedCopy@PAPAUTRumble@@PAPAU1@@opt@@YAXPAPAUTRumble@@00@Z
+// FUNCTION: SHH360 0x8225a6b0 ??$UninitializedCopyOpt@PAUTTypeInfoPrim@@PAU1@@detail@opt@@YAXPAUTTypeInfoPrim@@00U?$IsPODTag@$0A@@01@@Z
+// STUB: SHH360 0x8225a840 ??$UninitializedCopyOpt@PAUTCommandBinding@@PAU1@@detail@opt@@YAXPAUTCommandBinding@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x8225a890 ??$Move@PAPAUTRumble@@PAPAU1@@opt@@YAXPAPAUTRumble@@00@Z
+// STUB: SHH360 0x8225a978 ??$UninitializedCopyOpt@PAUTCommandConfigRecord@@PAU1@@detail@opt@@YAXPAUTCommandConfigRecord@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x8225a9c0 ??$MoveOpt@PAUTTypeInfoPrim@@PAU1@@detail@opt@@YAXPAUTTypeInfoPrim@@00U?$IsPODTag@$0A@@01@@Z
+// STUB: SHH360 0x8225aa10 ??$MoveOpt@PAUTCommandBinding@@PAU1@@detail@opt@@YAXPAUTCommandBinding@@00U?$IsPODTag@$0A@@01@@Z
+// STUB: SHH360 0x8225aa60 ??$MoveOpt@PAUTCommandConfigRecord@@PAU1@@detail@opt@@YAXPAUTCommandConfigRecord@@00U?$IsPODTag@$0A@@01@@Z
+// STUB: SHH360 0x8225ab10 ??0TCommandStateContainer@@QAA@XZ
+// STUB: SHH360 0x8225c0a0 ??$UninitializedCopy@PAUTCommandBinding@@PAU1@@opt@@YAXPAUTCommandBinding@@00@Z
+// STUB: SHH360 0x8225c208 ??$UninitializedCopy@PAUTCommandConfigRecord@@PAU1@@opt@@YAXPAUTCommandConfigRecord@@00@Z
+// STUB: SHH360 0x8225c2a8 ??$Move@PAUTCommandBinding@@PAU1@@opt@@YAXPAUTCommandBinding@@00@Z
+// STUB: SHH360 0x8225c2f8 ??$Move@PAUTCommandConfigRecord@@PAU1@@opt@@YAXPAUTCommandConfigRecord@@00@Z
+// FUNCTION: SHH360 0x8225c698 ??1TInputStream@@QAA@XZ
+// FUNCTION: SHH360 0x8225d740 ??_GTInputStream@@QAAPAXI@Z

@@ -42,3 +42,6 @@ bool TGCoreInterface::CoreInterfaceDestroy() // FUNCTION: SHH 0x101bd810 // FUNC
 	delete gGame;
 	return true;
 }
+
+// Inline and compiler-generated functions emitted in this object.
+// FUNCTION: SHH360 0x822d9850 ??_GTGame@@QAAPAXI@Z

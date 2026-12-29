@@ -291,21 +291,21 @@ void TAIAttributes::LoadSet(const char* attribSetName) // FUNCTION: SHH 0x105eef
 
 
 
-void TAIAttributes::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList, ICharacter* pChar) // FUNCTION: SHH 0x105ef140 // STUB: SHH360 0x825c2f88
+void TAIAttributes::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList, ICharacter* pChar) // FUNCTION: SHH 0x105ef140 // FUNCTION: SHH360 0x825c2f88
 {
+#ifndef _XBOX
 	TInstRenderDataSphere* pSightSphere = new TInstRenderDataSphere(TVector(0.0f, 0.0f, 0.0f), m_Data.m_fSightRadius);
 	pSightSphere->m_nFilter = RENDER_BOUND;
 	pSightSphere->m_bUseOverrideColor = true;
 	pSightSphere->m_rgbColor.Set(0.0f, 0.0f, 1.0f);
 	dList.Add(pSightSphere);
-
 	TInstRenderDataSphere* pHearingSphere = new TInstRenderDataSphere(TVector(0.0f, 0.0f, 0.0f), m_Data.m_fHearingRadius);
 	pHearingSphere->m_nFilter = RENDER_BOUND;
 	pHearingSphere->m_bUseOverrideColor = true;
 	pHearingSphere->m_rgbColor.Set(0.0f, 1.0f, 0.0f);
 	dList.Add(pHearingSphere);
+#endif
 }
-
 // FUNCTION: SHH 0x105ef920 ??1TEventConfidenceEffectList@@QAE@XZ // FUNCTION: SHH360 0x825c55a0
 // FUNCTION: SHH 0x105ef940 ??1TMovementControllerEntryList@@QAE@XZ // FUNCTION: SHH360 0x825c6950
 // FUNCTION: SHH 0x105ef960 ??_ETAIAttributes@@UAEPAXI@Z // FUNCTION: SHH360 0x825c6fd0
@@ -504,3 +504,83 @@ template void opt::detail::MoveOpt<TMovementControllerEntry*, TMovementControlle
 // FUNCTION: SHH 0x105f2ae0 ??4TMovementControllerEntry@@QAEAAU0@ABU0@@Z // FUNCTION: SHH360 0x825c6800
 // FUNCTION: SHH 0x105f32b0 ??0TXMLCustomField@@QAE@ABU0@@Z // FUNCTION: SHH360 0x825c33a8
 // FUNCTION: SHH 0x105f46c0 ??4TXMLCustomField@@QAEAAU0@ABU0@@Z // FUNCTION: SHH360 0x825c3640
+
+// Inline and compiler-generated functions emitted in this object.
+// FUNCTION: SHH360 0x825c30c0 ?Length@?$TArray@UTXMLCustomField@@@@QBAHXZ
+// FUNCTION: SHH360 0x825c3230 ??0?$IInstancePtr@UIAIHintRegion@@@@QAA@H@Z
+// FUNCTION: SHH360 0x825c3240 ??4?$IInstancePtr@UIAIHintRegion@@@@QAAAAU0@ABU0@@Z
+// FUNCTION: SHH360 0x825c3250 ?IsPtrType@?$type_utils@W4EAIStance@@@@SA_NXZ
+// FUNCTION: SHH360 0x825c3258 ?IsInGlobalHeap@?$type_utils@W4EAIStance@@@@SA_NABW4EAIStance@@@Z
+// FUNCTION: SHH360 0x825c3260 ?IsPtrType@?$type_utils@W4EAISensorType@@@@SA_NXZ
+// FUNCTION: SHH360 0x825c3268 ?IsInGlobalHeap@?$type_utils@W4EAISensorType@@@@SA_NABW4EAISensorType@@@Z
+// FUNCTION: SHH360 0x825c3270 ?Begin@?$TArray@UTEventConfidenceEffect@@@@QAAPAUTEventConfidenceEffect@@XZ
+// FUNCTION: SHH360 0x825c3278 ?Begin@?$TArray@UTEventConfidenceEffect@@@@QBAPBUTEventConfidenceEffect@@XZ
+// FUNCTION: SHH360 0x825c3280 ?Begin@?$TArray@UTXMLCustomField@@@@QAAPAUTXMLCustomField@@XZ
+// FUNCTION: SHH360 0x825c3288 ?End@?$TArray@UTXMLCustomField@@@@QAAPAUTXMLCustomField@@XZ
+// FUNCTION: SHH360 0x825c32a0 ?Begin@?$TArray@UTMovementControllerEntry@@@@QAAPAUTMovementControllerEntry@@XZ
+// FUNCTION: SHH360 0x825c32a8 ?Begin@?$TArray@UTMovementControllerEntry@@@@QBAPBUTMovementControllerEntry@@XZ
+// FUNCTION: SHH360 0x825c32b0 ?Begin@?$TArray@W4EAIStance@@@@QAAPAW4EAIStance@@XZ
+// FUNCTION: SHH360 0x825c32b8 ?Begin@?$TArray@W4EAIStance@@@@QBAPBW4EAIStance@@XZ
+// FUNCTION: SHH360 0x825c32c0 ?Begin@?$TArray@W4EAISensorType@@@@QAAPAW4EAISensorType@@XZ
+// FUNCTION: SHH360 0x825c32c8 ?Begin@?$TArray@W4EAISensorType@@@@QBAPBW4EAISensorType@@XZ
+// FUNCTION: SHH360 0x825c3430 ?IsPtrType@?$type_utils@UTEventConfidenceEffect@@@@SA_NXZ
+// FUNCTION: SHH360 0x825c3438 ?IsInGlobalHeap@?$type_utils@UTEventConfidenceEffect@@@@SA_NABUTEventConfidenceEffect@@@Z
+// FUNCTION: SHH360 0x825c3440 ?IsPtrType@?$type_utils@UTXMLCustomField@@@@SA_NXZ
+// FUNCTION: SHH360 0x825c3448 ?IsInGlobalHeap@?$type_utils@UTXMLCustomField@@@@SA_NABUTXMLCustomField@@@Z
+// FUNCTION: SHH360 0x825c3450 ?IsPtrType@?$type_utils@UTMovementControllerEntry@@@@SA_NXZ
+// FUNCTION: SHH360 0x825c3458 ?IsInGlobalHeap@?$type_utils@UTMovementControllerEntry@@@@SA_NABUTMovementControllerEntry@@@Z
+// FUNCTION: SHH360 0x825c3460 ?Length@?$TArray@UTEventConfidenceEffect@@@@QBAHXZ
+// FUNCTION: SHH360 0x825c3468 ?Begin@?$TArray@UTXMLCustomField@@@@QBAPBUTXMLCustomField@@XZ
+// FUNCTION: SHH360 0x825c3470 ?End@?$TArray@UTXMLCustomField@@@@QBAPBUTXMLCustomField@@XZ
+// FUNCTION: SHH360 0x825c3488 ?Length@?$TArray@UTMovementControllerEntry@@@@QBAHXZ
+// FUNCTION: SHH360 0x825c3490 ?Length@?$TArray@W4EAIStance@@@@QBAHXZ
+// FUNCTION: SHH360 0x825c34c0 ??$DestroyOpt@PAW4EAIStance@@@detail@opt@@YAXPAW4EAIStance@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x825c34c8 ?Length@?$TArray@W4EAISensorType@@@@QBAHXZ
+// FUNCTION: SHH360 0x825c34f8 ??$DestroyOpt@PAW4EAISensorType@@@detail@opt@@YAXPAW4EAISensorType@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x825c3500 ??_GTEventConfidenceEffect@@QAAPAXI@Z
+// FUNCTION: SHH360 0x825c36b8 ??$placement_new@W4EAIStance@@W41@@@YAPAW4EAIStance@@PAXABW40@@Z
+// FUNCTION: SHH360 0x825c36d8 ??$placement_new@W4EAISensorType@@W41@@@YAPAW4EAISensorType@@PAXABW40@@Z
+// FUNCTION: SHH360 0x825c36f8 ??$placement_new@UTEventConfidenceEffect@@U1@@@YAPAUTEventConfidenceEffect@@PAXABU0@@Z
+// FUNCTION: SHH360 0x825c3710 ??$placement_new@UTXMLCustomField@@U1@@@YAPAUTXMLCustomField@@PAXABU0@@Z
+// FUNCTION: SHH360 0x825c3ca0 ?End@?$TArray@UTEventConfidenceEffect@@@@QAAPAUTEventConfidenceEffect@@XZ
+// FUNCTION: SHH360 0x825c3cb8 ?End@?$TArray@UTEventConfidenceEffect@@@@QBAPBUTEventConfidenceEffect@@XZ
+// FUNCTION: SHH360 0x825c3cd0 ?End@?$TArray@UTMovementControllerEntry@@@@QAAPAUTMovementControllerEntry@@XZ
+// FUNCTION: SHH360 0x825c3ce8 ?End@?$TArray@UTMovementControllerEntry@@@@QBAPBUTMovementControllerEntry@@XZ
+// FUNCTION: SHH360 0x825c3d00 ?End@?$TArray@W4EAIStance@@@@QAAPAW4EAIStance@@XZ
+// FUNCTION: SHH360 0x825c3d18 ?End@?$TArray@W4EAIStance@@@@QBAPBW4EAIStance@@XZ
+// FUNCTION: SHH360 0x825c3d30 ??$Destroy@PAW4EAIStance@@@opt@@YAXPAW4EAIStance@@0@Z
+// FUNCTION: SHH360 0x825c3d38 ?End@?$TArray@W4EAISensorType@@@@QAAPAW4EAISensorType@@XZ
+// FUNCTION: SHH360 0x825c3d50 ?End@?$TArray@W4EAISensorType@@@@QBAPBW4EAISensorType@@XZ
+// FUNCTION: SHH360 0x825c3d68 ??$Destroy@PAW4EAISensorType@@@opt@@YAXPAW4EAISensorType@@0@Z
+// FUNCTION: SHH360 0x825c3d70 ??$DestroyOpt@PAUTEventConfidenceEffect@@@detail@opt@@YAXPAUTEventConfidenceEffect@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x825c3dc8 ??$DestroyOpt@PAUTXMLCustomField@@@detail@opt@@YAXPAUTXMLCustomField@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x825c3e28 ??$UninitializedCopyOpt@PAW4EAIStance@@PAW41@@detail@opt@@YAXPAW4EAIStance@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x825c3e58 ??$UninitializedCopyOpt@PAW4EAISensorType@@PAW41@@detail@opt@@YAXPAW4EAISensorType@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x825c3e88 ??$UninitializedCopyOpt@PAUTEventConfidenceEffect@@PAU1@@detail@opt@@YAXPAUTEventConfidenceEffect@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x825c3f10 ??$UninitializedCopyOpt@PAUTXMLCustomField@@PAU1@@detail@opt@@YAXPAUTXMLCustomField@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x825c3fa0 ??$MoveOpt@PAW4EAIStance@@PAW41@@detail@opt@@YAXPAW4EAIStance@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x825c3fd0 ??$MoveOpt@PAW4EAISensorType@@PAW41@@detail@opt@@YAXPAW4EAISensorType@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x825c40a0 ??$MoveOpt@PAUTXMLCustomField@@PAU1@@detail@opt@@YAXPAUTXMLCustomField@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x825c43d8 ??$Destroy@PAUTXMLCustomField@@@opt@@YAXPAUTXMLCustomField@@0@Z
+// FUNCTION: SHH360 0x825c4628 ??$UninitializedCopy@PAW4EAIStance@@PAW41@@opt@@YAXPAW4EAIStance@@00@Z
+// FUNCTION: SHH360 0x825c4658 ??$UninitializedCopy@PAW4EAISensorType@@PAW41@@opt@@YAXPAW4EAISensorType@@00@Z
+// FUNCTION: SHH360 0x825c4880 ??$Move@PAW4EAIStance@@PAW41@@opt@@YAXPAW4EAIStance@@00@Z
+// FUNCTION: SHH360 0x825c48b0 ??$Move@PAW4EAISensorType@@PAW41@@opt@@YAXPAW4EAISensorType@@00@Z
+// FUNCTION: SHH360 0x825c48e0 ??$Move@PAUTEventConfidenceEffect@@PAU1@@opt@@YAXPAUTEventConfidenceEffect@@00@Z
+// FUNCTION: SHH360 0x825c54f0 ??1?$TMap@IUTXMLCustomField@@@@QAA@XZ
+// FUNCTION: SHH360 0x825c5528 ??0TEventConfidenceEffectList@@QAA@XZ
+// FUNCTION: SHH360 0x825c56f8 ?Reserve@?$TArray@UTEventConfidenceEffect@@@@QAAXH@Z
+// FUNCTION: SHH360 0x825c57b8 ?Reserve@?$TArray@UTXMLCustomField@@@@QAAXH@Z
+// FUNCTION: SHH360 0x825c5878 ?Reserve@?$TArray@W4EAIStance@@@@QAAXH@Z
+// FUNCTION: SHH360 0x825c5890 ?Reserve@?$TArray@W4EAISensorType@@@@QAAXH@Z
+// FUNCTION: SHH360 0x825c5d90 ??_GTMovementControllerEntry@@QAAPAXI@Z
+// FUNCTION: SHH360 0x825c60a0 ??$DestroyOpt@PAUTMovementControllerEntry@@@detail@opt@@YAXPAUTMovementControllerEntry@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x825c6438 ??0TXMLCustomFieldContainer@@QAA@ABU0@@Z
+// FUNCTION: SHH360 0x825c64b8 ??4TXMLCustomFieldContainer@@QAAAAU0@ABU0@@Z
+// FUNCTION: SHH360 0x825c6528 ??4TEventConfidenceEffectList@@QAAAAU0@ABU0@@Z
+// FUNCTION: SHH360 0x825c68c0 ??$placement_new@UTMovementControllerEntry@@U1@@@YAPAUTMovementControllerEntry@@PAXABU0@@Z
+// FUNCTION: SHH360 0x825c68d8 ??0TMovementControllerEntryList@@QAA@XZ
+// FUNCTION: SHH360 0x825c6b00 ??$UninitializedCopyOpt@PAUTMovementControllerEntry@@PAU1@@detail@opt@@YAXPAUTMovementControllerEntry@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x825c70a8 ??$Move@PAUTMovementControllerEntry@@PAU1@@opt@@YAXPAUTMovementControllerEntry@@00@Z
+// FUNCTION: SHH360 0x825c7280 ?Reserve@?$TArray@UTMovementControllerEntry@@@@QAAXH@Z
+// FUNCTION: SHH360 0x825c7548 ??4TMovementControllerEntryList@@QAAAAU0@ABU0@@Z

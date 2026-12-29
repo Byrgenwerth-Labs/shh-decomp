@@ -270,3 +270,7 @@ bool TAISensorMeleeTargetStatus::CharacterIsDown(ICharacter* pCharacter) // FUNC
 
 	return pCharacter->pState->IsCurCategory(0xe, 0x11);
 }
+
+// Inline and compiler-generated functions emitted in this object.
+// FUNCTION: SHH360 0x82639fc0 ?Set_MeleeTargetStatusFlags@TAIBrain@@QAAXI@Z
+// FUNCTION: SHH360 0x82639fc8 ?Get_EnemyRecoveryTime@TAIAttributes@@QAAMXZ

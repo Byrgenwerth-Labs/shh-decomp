@@ -37,7 +37,7 @@ struct ITriggerMonitorHealth : public IEntity
 	virtual void UnTrigger();
 	virtual void Prop_Serialize();
 	static int GetCharacterIDToMonitor() { return s_MonitorCharacterID; }
-	virtual void SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList);
+	void SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList);
 protected:
 	IInstancePtr<ICharacter> m_pEnableCharacter;
 	static int s_MonitorCharacterID;

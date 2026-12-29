@@ -154,7 +154,7 @@ void GSound::Prop_Serialize(TScriptDef* pScriptDef, unsigned short flags) // FUN
 }
 
 
-void GSound::SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& __formal) // FUNCTION: SHH 0x104b1b30
+void GSound::SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& __formal) // FUNCTION: SHH 0x104b1b30 // FUNCTION: SHH360 0x824ee4f0
 {
 }
 
@@ -616,3 +616,8 @@ void TSoundFadeCtrl::CalcFadeOutVolume(float fFadeAmount) // FUNCTION: SHH 0x104
 
 
 }
+
+// Inline and compiler-generated functions emitted in this object.
+// FUNCTION: SHH360 0x824ee2e8 ?Is3D@GSound@@QBA_NXZ
+// FUNCTION: SHH360 0x824ee2f0 ?GetState@TSoundFadeCtrl@@QAA?AW4FadeCtrlState@1@XZ
+// FUNCTION: SHH360 0x824ee2f8 ?GetVolume@TSoundFadeCtrl@@QAAMXZ

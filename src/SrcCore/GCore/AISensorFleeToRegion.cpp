@@ -83,3 +83,6 @@ bool TAISensorFleeToRegion::HintValidatorCallback(TAI* pAI, TAISensorHintBase* p
 
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x1068fa50 ??_ETAISensorFleeToRegion@@UAEPAXI@Z // FUNCTION: SHH360 0x82638b00
+
+// Inline and compiler-generated functions emitted in this object.
+// FUNCTION: SHH360 0x82638a80 ??1TAISensorFleeToRegion@@UAA@XZ

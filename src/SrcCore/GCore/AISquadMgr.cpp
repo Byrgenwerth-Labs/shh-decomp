@@ -549,3 +549,23 @@ template void TArray<TAISquad*>::SetAllocLength(int);
 template TAISquad** TArray<TAISquad*>::Allocate(int);
 // FUNCTION: SHH 0x106e56a0 ?Erase@?$TArray@PAUTAISquad@@@@QAEXPAPAUTAISquad@@0@Z // FUNCTION: SHH360 0x8266fa88
 template void TArray<TAISquad*>::Erase(TAISquad**, TAISquad**);
+
+// Inline and compiler-generated functions emitted in this object.
+// FUNCTION: SHH360 0x8266f728 ?Get_CanJoinSquads@TAIAttributes@@QAA_NXZ
+// FUNCTION: SHH360 0x8266f730 ?GetCharClass@TAISquad@@QBA?AW4EAICharClass@@XZ
+// FUNCTION: SHH360 0x8266f738 ?SquadCompletedUpdate@TAISquad@@QBA_NXZ
+// FUNCTION: SHH360 0x8266f7c0 ?Get_ActivitySetID@TAIBrain@@QBAIXZ
+// FUNCTION: SHH360 0x8266f7c8 ?Get_SensesOn@TAIBrain@@QBA_NXZ
+// FUNCTION: SHH360 0x8266f848 ?Length@?$TArray@PAUTAISquad@@@@QBAHXZ
+// FUNCTION: SHH360 0x8266f850 ?Begin@?$TArray@PAUTAISquad@@@@QAAPAPAUTAISquad@@XZ
+// FUNCTION: SHH360 0x8266f858 ?End@?$TArray@PAUTAISquad@@@@QAAPAPAUTAISquad@@XZ
+// FUNCTION: SHH360 0x8266f870 ?IsPtrType@?$type_utils@PAUTAISquad@@@@SA_NXZ
+// FUNCTION: SHH360 0x8266f878 ?IsInGlobalHeap@?$type_utils@PAUTAISquad@@@@SA_NPBUTAISquad@@@Z
+// FUNCTION: SHH360 0x8266f9b8 ??$DestroyOpt@PAPAUTAISquad@@@detail@opt@@YAXPAPAUTAISquad@@0U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x8266f9c0 ??$UninitializedCopyOpt@PAPAUTAISquad@@PAPAU1@@detail@opt@@YAXPAPAUTAISquad@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x8266f9e8 ??$MoveOpt@PAUTAISquad@@@detail@opt@@YAXPAPAUTAISquad@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x8266fa08 ?IsSquadMember@TAISquad@@QAA_NPAUTAI@@@Z
+// FUNCTION: SHH360 0x8266fa48 ??A?$TArray@PAUTAISquad@@@@QAAAAPAUTAISquad@@H@Z
+// FUNCTION: SHH360 0x8266fa58 ??$Destroy@PAPAUTAISquad@@@opt@@YAXPAPAUTAISquad@@0@Z
+// FUNCTION: SHH360 0x8266fa60 ??$UninitializedCopy@PAPAUTAISquad@@PAPAU1@@opt@@YAXPAPAUTAISquad@@00@Z
+// FUNCTION: SHH360 0x8266fb30 ??$Move@PAPAUTAISquad@@PAPAU1@@opt@@YAXPAPAUTAISquad@@00@Z

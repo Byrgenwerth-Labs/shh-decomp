@@ -32,7 +32,7 @@ struct IPartnerManager : public IEntity
 	virtual void Tick(const TGTickParams& params);
 	virtual void Prop_Serialize();
 	virtual void SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList);
-	virtual const char* SlayEd_QueryDrawSpriteID();
+	const char* SlayEd_QueryDrawSpriteID();
 protected:
 	void TickCheckpoints();
 	void UpdateLeaderCheckpointIndex();

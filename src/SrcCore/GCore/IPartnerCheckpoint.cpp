@@ -78,7 +78,7 @@ void IPartnerCheckpoint::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList) /
 	Parent::SlayEd_QueryDrawInfo(dList);
 }
 
-const char* IPartnerCheckpoint::SlayEd_QueryDrawSpriteID() // FUNCTION: SHH 0x106c8ee0
+const char* IPartnerCheckpoint::SlayEd_QueryDrawSpriteID() // FUNCTION: SHH 0x106c8ee0 // FUNCTION: SHH360 0x8265cb88
 {
 	return "containment_region";
 }
@@ -140,3 +140,22 @@ IAIHint* IPartnerCheckpoint::SelectDelegateHint(TAI* pAI, const TVector* pAttrac
 // FUNCTION: SHH 0x106cadb0 ?GetTypeInfo@?$TScriptDefTemplate@UIPartnerCheckpoint@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x8265d0f8
 // FUNCTION: SHH 0x106cade0 ?CreateDefaultInstance@?$TScriptDefTemplate@UIPartnerCheckpoint@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x8265ccb8
 // FUNCTION: SHH 0x106caf80 ??_E?$TScriptDefTemplate@UIPartnerCheckpoint@@@@UAEPAXI@Z // FUNCTION: SHH360 0x8265cdd8
+
+// Inline and compiler-generated functions emitted in this object.
+// FUNCTION: SHH360 0x8265c960 ?SelectClosestHint@IPartnerCheckpoint@@QBA_NXZ
+// FUNCTION: SHH360 0x8265c968 ??1?$TScriptDefTemplate@UIPartnerCheckpoint@@@@UAA@XZ
+// FUNCTION: SHH360 0x8265ca38 ?GetRTTIName@IPartnerCheckpoint@@SAPBDXZ
+// FUNCTION: SHH360 0x8265cb98 ??0?$TScriptDefTemplate@UIPartnerCheckpoint@@@@QAA@PBD0IH@Z
+// FUNCTION: SHH360 0x8265ce28 ??$_Checked_base@PAU?$IInstancePtr@UIAIHint@@@@@std@@YAPAU?$IInstancePtr@UIAIHint@@@@AAPAU1@U_Unchanged_checked_iterator_base_type_tag@0@@Z
+// FUNCTION: SHH360 0x8265ce30 ??0?$pair@PAU?$IInstancePtr@UIAIHint@@@@PAU1@@std@@QAA@ABQAU?$IInstancePtr@UIAIHint@@@@0@Z
+// FUNCTION: SHH360 0x8265ce48 ??$_Dist_type@PAU?$IInstancePtr@UIAIHint@@@@@std@@YAPAHPAU?$IInstancePtr@UIAIHint@@@@@Z
+// FUNCTION: SHH360 0x8265ce50 ??$_Val_type@PAU?$IInstancePtr@UIAIHint@@@@@std@@YAPAU?$IInstancePtr@UIAIHint@@@@PAU1@@Z
+// FUNCTION: SHH360 0x8265ce58 ??$_Iter_cat@PAU?$IInstancePtr@UIAIHint@@@@@std@@YA?AUrandom_access_iterator_tag@0@ABQAU?$IInstancePtr@UIAIHint@@@@@Z
+// FUNCTION: SHH360 0x8265cf50 ?GetRTTI@IPartnerCheckpoint@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x8265d088 ??0TSortHintsDistance@@QAA@PAUTAI@@ABUTVector@@@Z
+// FUNCTION: SHH360 0x8265d130 ??0TSortHintsDistance@@QAA@ABU0@@Z
+// FUNCTION: SHH360 0x8265d158 ??$_Checked_base@PAU?$IInstancePtr@UIAIHint@@@@@std@@YAPAU?$IInstancePtr@UIAIHint@@@@AAPAU1@@Z
+// FUNCTION: SHH360 0x8265d178 ??$_Rotate@PAU?$IInstancePtr@UIAIHint@@@@@std@@YAXPAU?$IInstancePtr@UIAIHint@@@@00Urandom_access_iterator_tag@0@@Z
+// FUNCTION: SHH360 0x8265d290 ??$iter_swap@PAU?$IInstancePtr@UIAIHint@@@@PAU1@@std@@YAXPAU?$IInstancePtr@UIAIHint@@@@0@Z
+// FUNCTION: SHH360 0x8265d2a8 ??$rotate@PAU?$IInstancePtr@UIAIHint@@@@@std@@YAXPAU?$IInstancePtr@UIAIHint@@@@00@Z
+// FUNCTION: SHH360 0x8265d370 ??$_Push_heap@PAU?$IInstancePtr@UIAIHint@@@@HU1@UTSortHintsDistance@@@std@@YAXPAU?$IInstancePtr@UIAIHint@@@@HHU1@UTSortHintsDistance@@@Z

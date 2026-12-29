@@ -267,3 +267,7 @@ bool TAIActionAttackExposed::TooCloseToDestination(TAI* pAI) // FUNCTION: SHH 0x
 
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x10677690 ??_GTAIActionAttackExposed@@UAEPAXI@Z // FUNCTION: SHH360 0x82628440
+
+// Inline and compiler-generated functions emitted in this object.
+// FUNCTION: SHH360 0x82628250 ?Set_LastAttackTimeRanged@TAIBrain@@QAAXM@Z
+// FUNCTION: SHH360 0x82628258 ?Get_MinDistForRangedAttacks@TAIAttributes@@QAAMXZ

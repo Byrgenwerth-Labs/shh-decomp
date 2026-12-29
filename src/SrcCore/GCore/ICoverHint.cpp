@@ -758,20 +758,20 @@ void ICoverHint::GetRenderBox(TBoundBox& box) // FUNCTION: SHH 0x106c3320 // The
 
 
 
-
-
-void ICoverHint::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList) // FUNCTION: SHH 0x106c3420 // STUB: SHH360 0x82658018
+void ICoverHint::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList) // FUNCTION: SHH 0x106c3420 // FUNCTION: SHH360 0x82658018
 {
+#ifndef _XBOX
 	dList.Add(new TInstRenderDataFOV(m_fFOV, 36.0f, 0.0f));
 	TBoundBox box;
 	GetRenderBox(box);
 	dList.Add(new TInstRenderDataBox(TVector(box.GetXLength(), box.GetYLength(), box.GetZLength()), true, TVector(0.0f, -12.0f, box.m_vMin.z)));
 	if (m_bAllowStanding)
 		m_coverFlags |= COVERFLAG_Standing;
+#endif
 	IAIHint::SlayEd_QueryDrawInfo(dList);
 }
 
-const char* ICoverHint::SlayEd_QueryDrawSpriteID() // FUNCTION: SHH 0x106c3730 // The sprite string referent awaits matching.
+const char* ICoverHint::SlayEd_QueryDrawSpriteID() // FUNCTION: SHH 0x106c3730 // The sprite string referent awaits matching. // FUNCTION: SHH360 0x82658020
 {
 	return "Cover";
 }
@@ -791,3 +791,8 @@ const char* ICoverHint::SlayEd_QueryDrawSpriteID() // FUNCTION: SHH 0x106c3730 /
 // FUNCTION: SHH 0x106c4330 ?GetTypeInfo@?$TScriptDefTemplate@UICoverHint@@@@UAE?AUTTypeInfoPrim@@XZ // The hint behavior, property bindings or generated body needs retail verification. // FUNCTION: SHH360 0x82658918
 // FUNCTION: SHH 0x106c4360 ?CreateDefaultInstance@?$TScriptDefTemplate@UICoverHint@@@@MAEPAUIInstance@@XZ // The hint behavior, property bindings or generated body needs retail verification. // STUB: SHH360 0x82658150
 // FUNCTION: SHH 0x106c4500 ??_E?$TScriptDefTemplate@UICoverHint@@@@UAEPAXI@Z // The hint behavior, property bindings or generated body needs retail verification. // FUNCTION: SHH360 0x82658248
+
+// Inline and compiler-generated functions emitted in this object.
+// FUNCTION: SHH360 0x82657b88 ?GetOffset@IAIHint@@QBAMXZ
+// FUNCTION: SHH360 0x82657b90 ??1?$TScriptDefTemplate@UICoverHint@@@@UAA@XZ
+// FUNCTION: SHH360 0x82658030 ??0?$TScriptDefTemplate@UICoverHint@@@@QAA@PBD0IH@Z

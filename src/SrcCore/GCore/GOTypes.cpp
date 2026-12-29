@@ -717,3 +717,19 @@ template physics::TPhantom* rtti_cast<physics::TPhantom>(TRTTI*);
 // FUNCTION: SHH 0x1021ff40 ??_ETInstRenderDataCylinder@@UAEPAXI@Z
 // FUNCTION: SHH 0x10222690 ??$rtti_cast@UTInstHandleDataPosition@@@@YAPAUTInstHandleDataPosition@@PAUTRTTI@@@Z
 template TInstHandleDataPosition* rtti_cast<TInstHandleDataPosition>(TRTTI*);
+
+// Inline and compiler-generated functions emitted in this object.
+// FUNCTION: SHH360 0x8231f420 ??0TObjectParams@physics@@QAA@XZ
+// FUNCTION: SHH360 0x8231f430 ??0TShapeProps@physics@@QAA@XZ
+// FUNCTION: SHH360 0x8231f440 ??0TSphereProps@physics@@QAA@M@Z
+// FUNCTION: SHH360 0x8231f448 ?GetRTTIName@TPhantom@physics@@SAPBDXZ
+// FUNCTION: SHH360 0x8231fb58 ??$Prop_AddInstPtrList@UIObject@@@TScriptDef@@QAAPAUTProperty@@PBDAAU?$TArray@U?$IInstancePtr@UIObject@@@@@@FGABU?$TArray@UTTypeInfoPrim@@@@@Z
+// FUNCTION: SHH360 0x8231fc88 ?Begin@?$TArray@UTTypeInfoPrim@@@@QBAPBUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x8231fc90 ?End@?$TArray@UTTypeInfoPrim@@@@QBAPBUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x8231fd30 ??0TCylinderProps@physics@@QAA@MM@Z
+// FUNCTION: SHH360 0x8231fd58 ??0TBoxProps@physics@@QAA@ABUTVector@@@Z
+// FUNCTION: SHH360 0x8231fd78 ?GetRTTI@TPhantom@physics@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x823200b8 ??A?$TArray@U?$IInstancePtr@UIObject@@@@@@QBAABU?$IInstancePtr@UIObject@@@@H@Z
+// FUNCTION: SHH360 0x823200c0 ??A?$TArray@UTTypeInfoPrim@@@@QBAABUTTypeInfoPrim@@H@Z
+// FUNCTION: SHH360 0x82320138 ??$?8UIObject@@@@YA_NPAUIObject@@ABU?$IInstancePtr@UIObject@@@@@Z
+// FUNCTION: SHH360 0x823204a0 ?Reserve@?$TArray@UTTypeInfoPrim@@@@QAAXH@Z

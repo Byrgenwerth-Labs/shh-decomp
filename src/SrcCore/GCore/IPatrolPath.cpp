@@ -138,7 +138,7 @@ void IPatrolPath::SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList) // FUNC
 	IEntity::SlayEd_QueryDrawInfo(dList);
 }
 
-const char* IPatrolPath::SlayEd_QueryDrawSpriteID() // FUNCTION: SHH 0x106d1b40
+const char* IPatrolPath::SlayEd_QueryDrawSpriteID() // FUNCTION: SHH 0x106d1b40 // FUNCTION: SHH360 0x82662700
 {
 	return "patrol_path";
 }
@@ -167,3 +167,25 @@ template void TArray<IInstancePtr<IPatrolNode> >::Erase(IInstancePtr<IPatrolNode
 template IInstancePtr<IPatrolNode>* TArray<IInstancePtr<IPatrolNode> >::Allocate(int);
 // FUNCTION: SHH 0x106d2690 ??$Move@PAU?$IInstancePtr@UIPatrolNode@@@@PAU1@@opt@@YAXPAU?$IInstancePtr@UIPatrolNode@@@@00@Z // FUNCTION: SHH360 0x82663030
 template void opt::Move<IInstancePtr<IPatrolNode>*, IInstancePtr<IPatrolNode>*>(IInstancePtr<IPatrolNode>*, IInstancePtr<IPatrolNode>*, IInstancePtr<IPatrolNode>*);
+
+// Inline and compiler-generated functions emitted in this object.
+// FUNCTION: SHH360 0x82662690 ??1?$TScriptDefTemplate@UIPatrolPath@@@@UAA@XZ
+// FUNCTION: SHH360 0x82662710 ??0?$TScriptDefTemplate@UIPatrolPath@@@@QAA@PBD0IH@Z
+// FUNCTION: SHH360 0x82662758 ?GetRTTIName@IPatrolPath@@SAPBDXZ
+// FUNCTION: SHH360 0x82662908 ??$Prop_AddInstPtrList@UIPatrolNode@@@TScriptDef@@QAAPAUTProperty@@PBDAAU?$TArray@U?$IInstancePtr@UIPatrolNode@@@@@@FGABU?$TArray@UTTypeInfoPrim@@@@@Z
+// FUNCTION: SHH360 0x82662928 ??$?0UIPatrolNode@@@?$IInstancePtr@UIInstance@@@@QAA@ABU?$IInstancePtr@UIPatrolNode@@@@@Z
+// FUNCTION: SHH360 0x82662938 ??$?0UICharacter@@@?$IInstancePtr@UIInstance@@@@QAA@ABU?$IInstancePtr@UICharacter@@@@@Z
+// FUNCTION: SHH360 0x82662948 ?Begin@?$TArray@U?$IInstancePtr@UIPatrolNode@@@@@@QAAPAU?$IInstancePtr@UIPatrolNode@@@@XZ
+// FUNCTION: SHH360 0x82662950 ?End@?$TArray@U?$IInstancePtr@UIPatrolNode@@@@@@QAAPAU?$IInstancePtr@UIPatrolNode@@@@XZ
+// FUNCTION: SHH360 0x82662990 ??1?$IInstancePtr@UIPatrolNode@@@@QAA@XZ
+// FUNCTION: SHH360 0x82662998 ??4?$IInstancePtr@UIPatrolNode@@@@QAAAAU0@ABU0@@Z
+// FUNCTION: SHH360 0x826629a8 ??0?$IInstancePtr@UIPatrolNode@@@@QAA@ABU0@@Z
+// FUNCTION: SHH360 0x826629b8 ?GetRTTI@IPatrolPath@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82662cc8 ??_G?$IInstancePtr@UIPatrolNode@@@@QAAPAXI@Z
+// FUNCTION: SHH360 0x82662d08 ??$placement_new@U?$IInstancePtr@UIPatrolNode@@@@U1@@@YAPAU?$IInstancePtr@UIPatrolNode@@@@PAXABU0@@Z
+// FUNCTION: SHH360 0x82662ee8 ??$DestroyOpt@PAU?$IInstancePtr@UIPatrolNode@@@@@detail@opt@@YAXPAU?$IInstancePtr@UIPatrolNode@@@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82662ef0 ??$UninitializedCopyOpt@PAU?$IInstancePtr@UIPatrolNode@@@@PAU1@@detail@opt@@YAXPAU?$IInstancePtr@UIPatrolNode@@@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82662f20 ??$MoveOpt@PAU?$IInstancePtr@UIPatrolNode@@@@PAU1@@detail@opt@@YAXPAU?$IInstancePtr@UIPatrolNode@@@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82662f50 ??$Destroy@PAU?$IInstancePtr@UIPatrolNode@@@@@opt@@YAXPAU?$IInstancePtr@UIPatrolNode@@@@0@Z
+// FUNCTION: SHH360 0x82663000 ??$UninitializedCopy@PAU?$IInstancePtr@UIPatrolNode@@@@PAU1@@opt@@YAXPAU?$IInstancePtr@UIPatrolNode@@@@00@Z
+// FUNCTION: SHH360 0x82663820 ?Reserve@?$TArray@U?$IInstancePtr@UIPatrolNode@@@@@@QAAXH@Z

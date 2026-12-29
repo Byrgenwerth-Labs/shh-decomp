@@ -176,3 +176,35 @@ template void TXMLPropertyFormatter::Deserialize<TGameInfoManager>(char const*, 
 // FUNCTION: SHH 0x10839210 ??$XML_SerializeBinaryOnlyIfNeeded@UTGameInfoManager@@@TXMLDataLoader@@SAXAAUTGameInfoManager@@ABUTFileName@@I@Z // STUB: SHH360 0x82765190
 // FUNCTION: SHH 0x10839b40 ??4TGameInfoManager@@QAEAAU0@ABU0@@Z
 // FUNCTION: SHH 0x1083b210 ??$MoveOpt@PAUTGlobalCue@@PAU1@@detail@opt@@YAXPAUTGlobalCue@@00U?$IsPODTag@$0A@@01@@Z // FUNCTION: SHH360 0x82763038
+
+// Inline and compiler-generated functions emitted in this object.
+// FUNCTION: SHH360 0x82762c40 ??0TGlobalAudioInfo@@QAA@XZ
+// FUNCTION: SHH360 0x82762e50 ??0TGlobalCue@@QAA@ABU0@@Z
+// FUNCTION: SHH360 0x82762e98 ?Back@?$TArray@UTGlobalCue@@@@QAAAAUTGlobalCue@@XZ
+// FUNCTION: SHH360 0x82762ea8 ??4TGlobalCue@@QAAAAU0@ABU0@@Z
+// FUNCTION: SHH360 0x82762ef0 ?IsPtrType@?$type_utils@UTGlobalCue@@@@SA_NXZ
+// FUNCTION: SHH360 0x82762ef8 ?IsInGlobalHeap@?$type_utils@UTGlobalCue@@@@SA_NABUTGlobalCue@@@Z
+// FUNCTION: SHH360 0x82762f28 ??$Serialize@UTGameInfoManager@@@TXMLPropertyTextStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTGameInfoManager@@AAUTArchive@@@Z
+// FUNCTION: SHH360 0x82762f40 ??$Deserialize@UTGameInfoManager@@@TXMLPropertyBinaryStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTGameInfoManager@@PBUTXMLPropNodeLink@@@Z
+// FUNCTION: SHH360 0x82762f58 ??$Deserialize@UTGameInfoManager@@@TXMLPropertyTextStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTGameInfoManager@@PBUTXMLPropNodeLink@@@Z
+// FUNCTION: SHH360 0x82762f70 ??$Deserialize@UTGameInfoManager@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTGameInfoManager@@PBUTXMLPropNodeLink@@@Z
+// FUNCTION: SHH360 0x82762f88 ??$placement_new@UTGlobalCue@@U1@@@YAPAUTGlobalCue@@PAXABU0@@Z
+// FUNCTION: SHH360 0x82762fe0 ??$UninitializedCopyOpt@PAUTGlobalCue@@PAU1@@detail@opt@@YAXPAUTGlobalCue@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x827631b0 ??$Move@PAUTGlobalCue@@PAU1@@opt@@YAXPAUTGlobalCue@@00@Z
+// FUNCTION: SHH360 0x82763410 ??0TGlobalAudioCues@@QAA@XZ
+// FUNCTION: SHH360 0x82763550 ?Reserve@?$TArray@UTGlobalCue@@@@QAAXH@Z
+// FUNCTION: SHH360 0x82763660 ?AddAndGet@?$TArray@UTGlobalCue@@@@QAAAAUTGlobalCue@@ABU2@@Z
+// FUNCTION: SHH360 0x827636a0 ?XML_Serialize@TGlobalAudioInfo@@QAAXAAUTXMLPropertyFormatter@@@Z
+// FUNCTION: SHH360 0x82763760 ??$XML_SerializationDelegate@UTGlobalCue@@@@YAXAAUTGlobalCue@@AAUTXMLPropertyFormatter@@@Z
+// FUNCTION: SHH360 0x827637c0 ??$XML_SerializationDelegate@UTGlobalAudioInfo@@@@YAXAAUTGlobalAudioInfo@@AAUTXMLPropertyFormatter@@@Z
+// FUNCTION: SHH360 0x82763d40 ??$XML_ElementList@UTGlobalCue@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTGlobalCue@@@@H@Z
+// FUNCTION: SHH360 0x82763e40 ??$XML_Element@UTGlobalAudioInfo@@@TXMLPropertyTextStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTGlobalAudioInfo@@11@Z
+// FUNCTION: SHH360 0x82763eb0 ??$XML_Element@UTGlobalAudioInfo@@@TXMLPropertyBinaryStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTGlobalAudioInfo@@11@Z
+// FUNCTION: SHH360 0x827640d8 ??$XML_Element@UTGlobalAudioInfo@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTGlobalAudioInfo@@11@Z
+// FUNCTION: SHH360 0x827642a8 ??$XML_SerializationDelegate@UTGlobalAudioCues@@@@YAXAAUTGlobalAudioCues@@AAUTXMLPropertyFormatter@@@Z
+// FUNCTION: SHH360 0x827642c8 ??$XML_Element@UTGlobalAudioCues@@@TXMLPropertyTextStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTGlobalAudioCues@@11@Z
+// FUNCTION: SHH360 0x82764330 ??$XML_Element@UTGlobalAudioCues@@@TXMLPropertyBinaryStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTGlobalAudioCues@@11@Z
+// FUNCTION: SHH360 0x82764510 ??$XML_Element@UTGlobalAudioCues@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTGlobalAudioCues@@11@Z
+// FUNCTION: SHH360 0x82764a50 ??$Serialize@UTGameInfoManager@@@TXMLPropertyBinaryStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTGameInfoManager@@AAUTArchive@@@Z
+// FUNCTION: SHH360 0x82764b30 ??$Serialize@UTGameInfoManager@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTGameInfoManager@@AAUTArchive@@@Z
+// FUNCTION: SHH360 0x82764b38 ??$Deserialize@UTGameInfoManager@@@TXMLPropertyTextStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTGameInfoManager@@PBUTXMLPropNodeLink@@@Z

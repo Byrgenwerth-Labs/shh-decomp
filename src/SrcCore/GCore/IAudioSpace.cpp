@@ -27,8 +27,9 @@ IAudioSpace::IAudioSpace() // FUNCTION: SHH 0x104b97b0 // STUB: SHH360 0x824f415
 	m_dReverbPresets.Add(TIDString());
 }
 
-void IAudioSpace::SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList) // FUNCTION: SHH 0x104b9880
+void IAudioSpace::SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList) // FUNCTION: SHH 0x104b9880 // FUNCTION: SHH360 0x824f41d0
 {
+#ifndef _XBOX
 	dList.Add(new TInstRenderDataSprite("reverbsource", 32.0f));
 	IEntity::SlayEd_QueryDrawInfo(dList);
 	if (!unk24C)
@@ -43,6 +44,7 @@ void IAudioSpace::SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList) // FUNC
 		else
 			m_dReverbPresets.Add(TIDString());
 	}
+#endif
 }
 
 void IAudioSpace::Prop_Serialize() // FUNCTION: SHH 0x104b9a70 // STUB: SHH360 0x824f41d8
@@ -75,3 +77,9 @@ void IAudioSpace::Trigger() // FUNCTION: SHH 0x104b9ad0 // FUNCTION: SHH360 0x82
 // FUNCTION: SHH 0x104b9db0 ?CreateInstance@?$TScriptDefTemplate@UIAudioSpace@@@@UAEPAUIInstance@@XZ // Needs the corresponding declaration, inline body or caller. // STUB: SHH360 0x824f42b8
 // FUNCTION: SHH 0x104b9f30 ?GetTypeInfo@?$TScriptDefTemplate@UIAudioSpace@@@@UAE?AUTTypeInfoPrim@@XZ // Needs the corresponding declaration, inline body or caller. // FUNCTION: SHH360 0x824f4688
 // FUNCTION: SHH 0x104b9f60 ?CreateDefaultInstance@?$TScriptDefTemplate@UIAudioSpace@@@@MAEPAUIInstance@@XZ // Needs the corresponding declaration, inline body or caller. // STUB: SHH360 0x824f4390
+
+// Inline and compiler-generated functions emitted in this object.
+// FUNCTION: SHH360 0x824f40e8 ??1?$TScriptDefTemplate@UIAudioSpace@@@@UAA@XZ
+// FUNCTION: SHH360 0x824f41a8 ?GetRTTIName@IAudioSpace@@SAPBDXZ
+// FUNCTION: SHH360 0x824f4270 ??0?$TScriptDefTemplate@UIAudioSpace@@@@QAA@PBD0IH@Z
+// FUNCTION: SHH360 0x824f44f0 ?GetRTTI@IAudioSpace@@SA?AUTTypeInfoPrim@@XZ

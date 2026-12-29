@@ -28,7 +28,7 @@ struct IPatrolPath : public IEntity /* +0x0 */ {
 	virtual void NotifyEndPatrol(ICharacter* pCharacter);
 	virtual void Prop_Serialize();
 	virtual void SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList);
-	virtual const char* SlayEd_QueryDrawSpriteID();
+	const char* SlayEd_QueryDrawSpriteID();
 
 	int GetRecentNode() { return m_iRecentNode; }
 	ICharacter* GetCurrentPatroller() { return m_pCurrentPatroller; }

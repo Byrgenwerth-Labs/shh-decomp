@@ -382,3 +382,8 @@ bool TAIFaceValidator_ValidForPathing::Validate(TAI* pAI, const TNMFaceLocater& 
 
 	return true;
 }
+
+// Inline and compiler-generated functions emitted in this object.
+// FUNCTION: SHH360 0x825bcdd8 ??9@YA_NABUTNMFaceLocater@@0@Z
+// FUNCTION: SHH360 0x825bce10 ?GetCenter@TNMFace@@QAAABUTVector@@XZ
+// FUNCTION: SHH360 0x825bce18 ?Get_VerticalDisregardDistance@TAIAttributes@@QAAMXZ

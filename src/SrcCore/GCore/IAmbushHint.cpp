@@ -64,14 +64,14 @@ void IAmbushBound::XML_Serialize(InstanceTemplates::TXMLPropertyTemplate& t) // 
 
 
 
-
-void IAmbushBound::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList) // FUNCTION: SHH 0x106bbc80 // STUB: SHH360 0x82653f10
+void IAmbushBound::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList) // FUNCTION: SHH 0x106bbc80 // FUNCTION: SHH360 0x82653f10
 {
+#ifndef _XBOX
 	for (unsigned int i = 0; i < static_cast<unsigned int>(m_dAmbushHints.Length()); i++)
 	{
 		dList.Add(new TInstRenderDataLink(this, m_dAmbushHints[i], TRGB(0.0f, 1.0f, 0.0f), true, 1.0f, false));
 	}
-
+#endif
 	Parent::SlayEd_QueryDrawInfo(dList);
 }
 
@@ -208,3 +208,17 @@ template IInstancePtr<IAmbushHint>& TArray<IInstancePtr<IAmbushHint> >::At(int);
 // FUNCTION: SHH 0x106bd300 ?GetTypeInfo@?$TScriptDefTemplate@UIAmbushBound@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82654850
 // FUNCTION: SHH 0x106bd330 ?CreateDefaultInstance@?$TScriptDefTemplate@UIAmbushBound@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82654df8
 // FUNCTION: SHH 0x106bd4d0 ??_E?$TScriptDefTemplate@UIAmbushBound@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82654448
+
+// Inline and compiler-generated functions emitted in this object.
+// FUNCTION: SHH360 0x82653e18 ?GetRTTIName@IAmbushHint@@SAPBDXZ
+// FUNCTION: SHH360 0x82653e28 ??1?$TScriptDefTemplate@UIAmbushHint@@@@UAA@XZ
+// FUNCTION: SHH360 0x82653e98 ??1?$TScriptDefTemplate@UIAmbushBound@@@@UAA@XZ
+// FUNCTION: SHH360 0x82653f90 ?GetRTTIName@ICoverHint@@SAPBDXZ
+// FUNCTION: SHH360 0x826540b0 ??0?$TScriptDefTemplate@UIAmbushHint@@@@QAA@PBD0IH@Z
+// FUNCTION: SHH360 0x826542c8 ??0?$TScriptDefTemplate@UIAmbushBound@@@@QAA@PBD0IH@Z
+// FUNCTION: SHH360 0x82654310 ?GetRTTIName@IAmbushBound@@SAPBDXZ
+// FUNCTION: SHH360 0x82654578 ?GetPtr@?$IInstancePtr@UIAmbushHint@@@@QBAPAUIAmbushHint@@XZ
+// FUNCTION: SHH360 0x82654580 ?GetRTTI@ICoverHint@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82654648 ?GetRTTI@IAmbushBound@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82654680 ?GetRTTI@IAmbushHint@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82654888 ??A?$TArray@U?$IInstancePtr@UIAmbushHint@@@@@@QAAAAU?$IInstancePtr@UIAmbushHint@@@@H@Z

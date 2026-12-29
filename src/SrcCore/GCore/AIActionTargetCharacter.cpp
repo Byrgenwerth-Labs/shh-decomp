@@ -343,3 +343,9 @@ bool TAIActionTargetCharacter::ValidateAction(TAI* pAI) // FUNCTION: SHH 0x10681
 
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x10681f30 ??_GTAIActionTargetCharacter@@UAEPAXI@Z // FUNCTION: SHH360 0x8262f5b8
+
+// Inline and compiler-generated functions emitted in this object.
+// FUNCTION: SHH360 0x8262f2c0 ?Get_TargetFirstThreatTime@TAIBrain@@QBAMXZ
+// FUNCTION: SHH360 0x8262f2c8 ?Set_TargetFirstThreatTime@TAIBrain@@QAAXM@Z
+// FUNCTION: SHH360 0x8262f2d0 ?Set_TargetTrackFlags@TAIBrain@@QAAXI@Z
+// FUNCTION: SHH360 0x8262f320 ??1TAIActionTargetCharacter@@UAA@XZ

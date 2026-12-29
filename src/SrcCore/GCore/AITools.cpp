@@ -134,7 +134,7 @@ float TAITools::GetLastDelta() // FUNCTION: SHH 0x10612160 // FUNCTION: SHH360 0
 
 
 
-EAIActionType TAITools::ActionNameToEnum(const char* string) // FUNCTION: SHH 0x10612190 // STUB: SHH360 0x825dd450
+EAIActionType TAITools::ActionNameToEnum(const char* string) // FUNCTION: SHH 0x10612190 // FUNCTION: SHH360 0x825dd450
 {
 	int i = 0;
 
@@ -151,7 +151,7 @@ EAIActionType TAITools::ActionNameToEnum(const char* string) // FUNCTION: SHH 0x
 
 
 
-const char* TAITools::ActionNameFromEnum(EAIActionType eAction) // FUNCTION: SHH 0x10612200 // STUB: SHH360 0x825dd4d8
+const char* TAITools::ActionNameFromEnum(EAIActionType eAction) // FUNCTION: SHH 0x10612200 // FUNCTION: SHH360 0x825dd4d8
 {
 	if (eAction >= 0 && eAction < ACTIONTYPE_MAX_CORE) return s_actionTypeNames[eAction];
 
@@ -165,7 +165,7 @@ const char* TAITools::ActionNameFromEnum(EAIActionType eAction) // FUNCTION: SHH
 
 
 
-EAIGoalType TAITools::GoalTypeNameToEnum(const char* string) // FUNCTION: SHH 0x10612240 // STUB: SHH360 0x825dd518
+EAIGoalType TAITools::GoalTypeNameToEnum(const char* string) // FUNCTION: SHH 0x10612240 // FUNCTION: SHH360 0x825dd518
 {
 	int i = 0;
 
@@ -182,7 +182,7 @@ EAIGoalType TAITools::GoalTypeNameToEnum(const char* string) // FUNCTION: SHH 0x
 
 
 
-const char* TAITools::GoalTypeNameFromEnum(EAIGoalType eGoal) // FUNCTION: SHH 0x106122b0 // STUB: SHH360 0x825dd5a0
+const char* TAITools::GoalTypeNameFromEnum(EAIGoalType eGoal) // FUNCTION: SHH 0x106122b0 // FUNCTION: SHH360 0x825dd5a0
 {
 	if (eGoal >= 0 && eGoal < GOALTYPE_MAX_CORE) return s_goalTypeNames[eGoal];
 
@@ -229,7 +229,7 @@ const char* TAITools::AwarenessNameFromEnum(EAIAwareness eAwareness) // FUNCTION
 
 
 
-EAISensorType TAITools::SensorTypeNameToEnum(const char* string) // FUNCTION: SHH 0x10612370 // STUB: SHH360 0x825dd680
+EAISensorType TAITools::SensorTypeNameToEnum(const char* string) // FUNCTION: SHH 0x10612370 // FUNCTION: SHH360 0x825dd680
 {
 	int i = 0;
 
@@ -247,7 +247,7 @@ EAISensorType TAITools::SensorTypeNameToEnum(const char* string) // FUNCTION: SH
 
 
 
-const char* TAITools::SensorTypeNameFromEnum(EAISensorType eSensor) // FUNCTION: SHH 0x106123e0 // STUB: SHH360 0x825dd708
+const char* TAITools::SensorTypeNameFromEnum(EAISensorType eSensor) // FUNCTION: SHH 0x106123e0 // FUNCTION: SHH360 0x825dd708
 {
 	if (eSensor >= 0 && eSensor < SENSORTYPE_MAX_CORE) return s_sensorTypeNames[eSensor];
 
@@ -295,7 +295,7 @@ const char* TAITools::StateStatusNameFromEnum(EAIStateStatus eStateStatus) // FU
 
 
 
-EAIState TAITools::StateNameToEnum(const char* string) // FUNCTION: SHH 0x106124a0 // STUB: SHH360 0x825dd7e0
+EAIState TAITools::StateNameToEnum(const char* string) // FUNCTION: SHH 0x106124a0 // FUNCTION: SHH360 0x825dd7e0
 {
 	int i = 0;
 
@@ -313,7 +313,7 @@ EAIState TAITools::StateNameToEnum(const char* string) // FUNCTION: SHH 0x106124
 
 
 
-const char* TAITools::StateNameFromEnum(EAIState eState) // FUNCTION: SHH 0x10612510 // STUB: SHH360 0x825dd868
+const char* TAITools::StateNameFromEnum(EAIState eState) // FUNCTION: SHH 0x10612510 // FUNCTION: SHH360 0x825dd868
 {
 	if (eState >= 0 && eState < STATE_MAX_CORE) return s_stateNames[eState];
 
@@ -399,7 +399,7 @@ const char* TAITools::SenseTypeFromEnum(EAISenseType eSenseType) // FUNCTION: SH
 
 
 
-EAIStimulusType TAITools::StimulusNameToEnum(const char* string) // FUNCTION: SHH 0x106126b0 // STUB: SHH360 0x825dda48
+EAIStimulusType TAITools::StimulusNameToEnum(const char* string) // FUNCTION: SHH 0x106126b0 // FUNCTION: SHH360 0x825dda48
 {
 	int i = 0;
 
@@ -412,7 +412,7 @@ EAIStimulusType TAITools::StimulusNameToEnum(const char* string) // FUNCTION: SH
 	return TGCoreInterface::GetGCoreInterface()->AI_StimulusStringToEnum(string);
 }
 
-const char* TAITools::StimulusNameFromEnum(EAIStimulusType eStimType) // FUNCTION: SHH 0x10612720 // STUB: SHH360 0x825ddad8
+const char* TAITools::StimulusNameFromEnum(EAIStimulusType eStimType) // FUNCTION: SHH 0x10612720 // FUNCTION: SHH360 0x825ddad8
 {
 	int i = 0;
 
@@ -526,7 +526,7 @@ const char* TAITools::StanceNameFromEnum(EAIStance eStance) // FUNCTION: SHH 0x1
 
 
 
-EAICharClass TAITools::CharClassNameToEnum(const char* characterClassName) // FUNCTION: SHH 0x10612910 // STUB: SHH360 0x825ddd18
+EAICharClass TAITools::CharClassNameToEnum(const char* characterClassName) // FUNCTION: SHH 0x10612910 // FUNCTION: SHH360 0x825ddd18
 {
 
 	unsigned int i = 0;
@@ -543,7 +543,7 @@ EAICharClass TAITools::CharClassNameToEnum(const char* characterClassName) // FU
 
 
 
-const char* TAITools::CharClassNameFromEnum(EAICharClass eCharClass) // FUNCTION: SHH 0x10612980 // STUB: SHH360 0x825ddd38
+const char* TAITools::CharClassNameFromEnum(EAICharClass eCharClass) // FUNCTION: SHH 0x10612980 // FUNCTION: SHH360 0x825ddd38
 {
 
 	unsigned int i = 0;
@@ -560,7 +560,7 @@ const char* TAITools::CharClassNameFromEnum(EAICharClass eCharClass) // FUNCTION
 
 
 
-EAIActivityType TAITools::ActivityNameToEnum(const char* string) // FUNCTION: SHH 0x106129e0 // STUB: SHH360 0x825ddd58
+EAIActivityType TAITools::ActivityNameToEnum(const char* string) // FUNCTION: SHH 0x106129e0 // FUNCTION: SHH360 0x825ddd58
 {
 	int i = 0;
 
@@ -577,7 +577,7 @@ EAIActivityType TAITools::ActivityNameToEnum(const char* string) // FUNCTION: SH
 
 
 
-const char* TAITools::ActivityNameFromEnum(EAIActivityType eActivity) // FUNCTION: SHH 0x10612a50 // STUB: SHH360 0x825ddde0
+const char* TAITools::ActivityNameFromEnum(EAIActivityType eActivity) // FUNCTION: SHH 0x10612a50 // FUNCTION: SHH360 0x825ddde0
 {
 	if (eActivity >= 0 && eActivity < ACTIVITYTYPE_MAX_CORE) return s_activityTypeNames[eActivity];
 
@@ -671,7 +671,7 @@ const char* TAITools::QuadrantTypeFromEnum(EAIAttackQuadrant eQuadrant) // FUNCT
 	return "";
 }
 
-EAIMovementController TAITools::MovementControllerNameToEnum(const char* string) // FUNCTION: SHH 0x10612c80 // STUB: SHH360 0x825de070
+EAIMovementController TAITools::MovementControllerNameToEnum(const char* string) // FUNCTION: SHH 0x10612c80 // FUNCTION: SHH360 0x825de070
 {
 	int i = 0;
 
@@ -684,7 +684,7 @@ EAIMovementController TAITools::MovementControllerNameToEnum(const char* string)
 	return TGCoreInterface::GetGCoreInterface()->AI_MovementControllerStringToEnum(string);
 }
 
-const char* TAITools::MovementControllerNameFromEnum(EAIMovementController eController) // FUNCTION: SHH 0x10612cf0 // STUB: SHH360 0x825de0f8
+const char* TAITools::MovementControllerNameFromEnum(EAIMovementController eController) // FUNCTION: SHH 0x10612cf0 // FUNCTION: SHH360 0x825de0f8
 {
 	int i = 0;
 
@@ -1453,17 +1453,17 @@ int TAITools::GetNumCharacterClasses() // FUNCTION: SHH 0x10614a10 // FUNCTION: 
 	return TAIDatabaseMgr::GetInstance()->GetNumCharClasses();
 }
 
-int TAITools::GetNumStates() // FUNCTION: SHH 0x10614a30 // STUB: SHH360 0x825de650
+int TAITools::GetNumStates() // FUNCTION: SHH 0x10614a30 // FUNCTION: SHH360 0x825de650
 {
 	return TGCoreInterface::GetGCoreInterface()->AI_GetNumberOfStates();
 }
 
-int TAITools::GetNumActivities() // FUNCTION: SHH 0x10614a50 // STUB: SHH360 0x825de668
+int TAITools::GetNumActivities() // FUNCTION: SHH 0x10614a50 // FUNCTION: SHH360 0x825de668
 {
 	return TGCoreInterface::GetGCoreInterface()->AI_GetNumberOfActivities();
 }
 
-int TAITools::GetNumWorldStateProps() // FUNCTION: SHH 0x10614a70 // STUB: SHH360 0x825de680
+int TAITools::GetNumWorldStateProps() // FUNCTION: SHH 0x10614a70 // FUNCTION: SHH360 0x825de680
 {
 	if (m_nNumWorldStateProps == 0)
 	{
@@ -2284,3 +2284,24 @@ bool TAITools::CanMoveTo(TAI* pAI, const TVector& vLocation, float fBloat) // FU
 }
 
 // FUNCTION: SHH 0x10618cd0 ??0hkMatrix3@@QAE@ABV0@@Z // STUB: SHH360 0x825dd160
+
+// Inline and compiler-generated functions emitted in this object.
+// FUNCTION: SHH360 0x825dd0f0 ?Get_ScriptedTargetObject@TAIBrain@@QBAIXZ
+// FUNCTION: SHH360 0x825dd0f8 ?Get_TargetInContainmentRegion@TAIBrain@@QBA_NXZ
+// FUNCTION: SHH360 0x825dd100 ?Get_AttackZoneTarget@TAIBrain@@QBAHW4EAIAttackQuadrant@@@Z
+// FUNCTION: SHH360 0x825dd118 ?Get_Leader@TAIBrain@@QBAIXZ
+// FUNCTION: SHH360 0x825dd120 ?Get_AlwaysSeeEnemy@TAIAttributes@@QAA_NXZ
+// FUNCTION: SHH360 0x825dd128 ?Get_HintSenseDistance_Other@TAIAttributes@@QAAMXZ
+// FUNCTION: SHH360 0x825dd130 ?Get_HintSenseDistance_Cover@TAIAttributes@@QAAMXZ
+// FUNCTION: SHH360 0x825dd138 ?Get_HintSenseDistance_InterestPoints@TAIAttributes@@QAAMXZ
+// FUNCTION: SHH360 0x825dd140 ?GetNumActions@TAIDatabaseMgr@@QAAHXZ
+// FUNCTION: SHH360 0x825dd148 ?GetNumSensors@TAIDatabaseMgr@@QAAHXZ
+// FUNCTION: SHH360 0x825dd150 ?GetNumGoals@TAIDatabaseMgr@@QAAHXZ
+// FUNCTION: SHH360 0x825dd158 ?GetNumCharClasses@TAIDatabaseMgr@@QAAHXZ
+// STUB: SHH360 0x825dd1d8 ?setTranslation@hkTransform@@QAAXABVhkVector4@@@Z
+// STUB: SHH360 0x825dd1e8 ??4hkRotation@@QAAAAV0@ABV0@@Z
+// STUB: SHH360 0x825dd210 ??0hkRotation@@QAA@ABV0@@Z
+// FUNCTION: SHH360 0x825dd318 ?IsCurrentAllowCombat@ICutscene@@SA_NXZ
+// STUB: SHH360 0x825decd8 ?setRotation@hkTransform@@QAAXABVhkRotation@@@Z
+// FUNCTION: SHH360 0x825e00c8 ?GetHint@TAIStateUseHint@@QAAPAUIAIHint@@XZ
+// FUNCTION: SHH360 0x825e0ef0 ?Erase@?$TArray@U?$IInstancePtr@UIAIHint@@@@@@QAAXPAU?$IInstancePtr@UIAIHint@@@@@Z

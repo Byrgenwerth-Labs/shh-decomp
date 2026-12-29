@@ -9,7 +9,7 @@
 #include "StdIDString.hpp"
 #include "StdMathTrig.h"
 #include <limits.h>
-#include <dinput.h>
+#include "DebugKeys.h"
 #include "../../Slayer/Engine/eShellManager/console/consolewindows.h"
 #include "GObjects/IObject.h"
 template <class T> struct IInstancePtr;
@@ -194,7 +194,7 @@ static char s_dikToCharShifted[84] =
 };
 
 
-void AddIndent(TString& text, int indent) // FUNCTION: SHH 0x10224c50 // STUB: SHH360 0x82321c90
+void AddIndent(TString& text, int indent) // FUNCTION: SHH 0x10224c50 // FUNCTION: SHH360 0x82321c90
 {
 	for (int i = 0; i < indent; ++i)
 		text.Append(' ');
@@ -202,7 +202,7 @@ void AddIndent(TString& text, int indent) // FUNCTION: SHH 0x10224c50 // STUB: S
 
 
 
-void Indent(TString& text, int indent) // FUNCTION: SHH 0x10224c80 // STUB: SHH360 0x82321ce8
+void Indent(TString& text, int indent) // FUNCTION: SHH 0x10224c80 // FUNCTION: SHH360 0x82321ce8
 {
 	TString tempText(text);
 	text.Empty();
@@ -216,28 +216,28 @@ void Indent(TString& text, int indent) // FUNCTION: SHH 0x10224c80 // STUB: SHH3
 
 
 
-TI_C_D_D_Base::TI_C_D_D_Base(TInteractiveConsoleDebugDisplay* pMaster) : m_pMaster(pMaster), m_bAllreadyAddedToGroup(false) // FUNCTION: SHH 0x10224d10 // STUB: SHH360 0x82321d68
+TI_C_D_D_Base::TI_C_D_D_Base(TInteractiveConsoleDebugDisplay* pMaster) : m_pMaster(pMaster), m_bAllreadyAddedToGroup(false) // FUNCTION: SHH 0x10224d10 // FUNCTION: SHH360 0x82321d68
 {
 
 }
 
-TI_C_D_D_Base::TI_C_D_D_Base(TI_C_D_D_Base& other) // FUNCTION: SHH 0x10224d50 // STUB: SHH360 0x823277a0
+TI_C_D_D_Base::TI_C_D_D_Base(TI_C_D_D_Base& other) // FUNCTION: SHH 0x10224d50 // FUNCTION: SHH360 0x823277a0
 {
 	CopyThis(&other);
 }
 
-TI_C_D_D_Base::~TI_C_D_D_Base() // FUNCTION: SHH 0x10224db0 // STUB: SHH360 0x82321d98
+TI_C_D_D_Base::~TI_C_D_D_Base() // FUNCTION: SHH 0x10224db0 // FUNCTION: SHH360 0x82321d98
 {
 
 }
 
-TI_C_D_D_Base& TI_C_D_D_Base::operator=(TI_C_D_D_Base& other) // FUNCTION: SHH 0x10224dd0 // STUB: SHH360 0x82321da8
+TI_C_D_D_Base& TI_C_D_D_Base::operator=(TI_C_D_D_Base& other) // FUNCTION: SHH 0x10224dd0 // FUNCTION: SHH360 0x82321da8
 {
 	CopyThis(&other);
 	return *this;
 }
 
-void TI_C_D_D_Base::CopyThis(TI_C_D_D_Base* other) // FUNCTION: SHH 0x10224e00 // STUB: SHH360 0x82321de8
+void TI_C_D_D_Base::CopyThis(TI_C_D_D_Base* other) // FUNCTION: SHH 0x10224e00 // FUNCTION: SHH360 0x82321de8
 {
 	TI_C_D_D_Base::SetMasterDisplay(other->GetMasterDisplay());
 	m_bAllreadyAddedToGroup = other->m_bAllreadyAddedToGroup;
@@ -387,7 +387,7 @@ TI_C_D_D_CommandList::~TI_C_D_D_CommandList() // FUNCTION: SHH 0x10224f60 // STU
 
 
 
-TI_C_D_D_CommandList& TI_C_D_D_CommandList::operator=(TI_C_D_D_CommandList& other) // FUNCTION: SHH 0x10225670 // STUB: SHH360 0x82321e00
+TI_C_D_D_CommandList& TI_C_D_D_CommandList::operator=(TI_C_D_D_CommandList& other) // FUNCTION: SHH 0x10225670 // FUNCTION: SHH360 0x82321e00
 {
 	CopyThis(&other);
 	return *this;
@@ -420,29 +420,29 @@ void TI_C_D_D_CommandList::CopyThis(TI_C_D_D_Base* other) // FUNCTION: SHH 0x102
 
 
 
-TI_C_D_D_KeyboardInput::TI_C_D_D_KeyboardInput(TInteractiveConsoleDebugDisplay* pMaster) : TI_C_D_D_Base(pMaster) // FUNCTION: SHH 0x102257b0 // STUB: SHH360 0x8232ca08
+TI_C_D_D_KeyboardInput::TI_C_D_D_KeyboardInput(TInteractiveConsoleDebugDisplay* pMaster) : TI_C_D_D_Base(pMaster) // FUNCTION: SHH 0x102257b0 // FUNCTION: SHH360 0x8232ca08
 {
 	m_dExcludedKeys.Clear();
 }
 
 
-TI_C_D_D_KeyboardInput::TI_C_D_D_KeyboardInput(TI_C_D_D_KeyboardInput& other) : TI_C_D_D_Base(other.m_pMaster) // FUNCTION: SHH 0x10225820 // STUB: SHH360 0x82330478
+TI_C_D_D_KeyboardInput::TI_C_D_D_KeyboardInput(TI_C_D_D_KeyboardInput& other) : TI_C_D_D_Base(other.m_pMaster) // FUNCTION: SHH 0x10225820 // FUNCTION: SHH360 0x82330478
 {
 	CopyThis(&other);
 }
 
-TI_C_D_D_KeyboardInput& TI_C_D_D_KeyboardInput::operator=(TI_C_D_D_KeyboardInput& other) // FUNCTION: SHH 0x10225890 // STUB: SHH360 0x82321e40
+TI_C_D_D_KeyboardInput& TI_C_D_D_KeyboardInput::operator=(TI_C_D_D_KeyboardInput& other) // FUNCTION: SHH 0x10225890 // FUNCTION: SHH360 0x82321e40
 {
 	CopyThis(&other);
 	return *this;
 }
 
-TI_C_D_D_KeyboardInput::~TI_C_D_D_KeyboardInput() // FUNCTION: SHH 0x102258c0 // STUB: SHH360 0x8232cb98
+TI_C_D_D_KeyboardInput::~TI_C_D_D_KeyboardInput() // FUNCTION: SHH 0x102258c0 // FUNCTION: SHH360 0x8232cb98
 {
 
 }
 
-void TI_C_D_D_KeyboardInput::CopyThis(TI_C_D_D_Base* other) // FUNCTION: SHH 0x10225920 // STUB: SHH360 0x8232fb18
+void TI_C_D_D_KeyboardInput::CopyThis(TI_C_D_D_Base* other) // FUNCTION: SHH 0x10225920 // FUNCTION: SHH360 0x8232fb18
 {
 	TI_C_D_D_Base::CopyThis(other);
 	m_dExcludedKeys.Clear();
@@ -452,7 +452,7 @@ void TI_C_D_D_KeyboardInput::CopyThis(TI_C_D_D_Base* other) // FUNCTION: SHH 0x1
 	for (int i = otr->m_dExcludedKeys.Length() - 1; i >= 0; --i)
 		m_dExcludedKeys.Add(otr->m_dExcludedKeys[i]);
 }
-bool TI_C_D_D_KeyboardInput::GetInput(TString& input, int inputPlacement, bool bUseInput) // FUNCTION: SHH 0x102259d0 // STUB: SHH360 0x82329258
+bool TI_C_D_D_KeyboardInput::GetInput(TString& input, int inputPlacement, bool bUseInput) // FUNCTION: SHH 0x102259d0 // FUNCTION: SHH360 0x82329258
 {
 	if (HasInputBeenUsed())
 		return false;
@@ -524,7 +524,7 @@ bool TI_C_D_D_KeyboardInput::GetInput(TString& input, int inputPlacement, bool b
 
 
 
-void TI_C_D_D_KeyboardInput::ExcludeKey(char key) // FUNCTION: SHH 0x10225dc0 // STUB: SHH360 0x823304f0
+void TI_C_D_D_KeyboardInput::ExcludeKey(char key) // FUNCTION: SHH 0x10225dc0 // FUNCTION: SHH360 0x823304f0
 {
 
 	for (int i = 0; i < sizeof(s_dikToChar); i++)
@@ -535,7 +535,7 @@ void TI_C_D_D_KeyboardInput::ExcludeKey(char key) // FUNCTION: SHH 0x10225dc0 //
 		}
 	}
 }
-void TI_C_D_D_KeyboardInput::Reset() // FUNCTION: SHH 0x10225e50 // STUB: SHH360 0x8232cbe0
+void TI_C_D_D_KeyboardInput::Reset() // FUNCTION: SHH 0x10225e50 // FUNCTION: SHH360 0x8232cbe0
 {
 	m_dExcludedKeys.Clear();
 }
@@ -545,29 +545,29 @@ void TI_C_D_D_KeyboardInput::Reset() // FUNCTION: SHH 0x10225e50 // STUB: SHH360
 
 
 
-TI_C_D_D_Element::TI_C_D_D_Element(TInteractiveConsoleDebugDisplay* pMaster) : TI_C_D_D_Base(pMaster), m_indent(0), m_bCanHaveFocus(false), m_bFocus(false), 	  m_text(""), m_color(255, 255, 255, 255), m_bDrawFocusPrefix(true), m_bDrawThis(true) // FUNCTION: SHH 0x10225e70 // STUB: SHH360 0x82321e80
+TI_C_D_D_Element::TI_C_D_D_Element(TInteractiveConsoleDebugDisplay* pMaster) : TI_C_D_D_Base(pMaster), m_indent(0), m_bCanHaveFocus(false), m_bFocus(false), 	  m_text(""), m_color(255, 255, 255, 255), m_bDrawFocusPrefix(true), m_bDrawThis(true) // FUNCTION: SHH 0x10225e70 // FUNCTION: SHH360 0x82321e80
 {
 
 }
 
 
-TI_C_D_D_Element::TI_C_D_D_Element(TI_C_D_D_Element& other) : TI_C_D_D_Base(other.m_pMaster) // FUNCTION: SHH 0x10225f30 // STUB: SHH360 0x8232cc28
+TI_C_D_D_Element::TI_C_D_D_Element(TI_C_D_D_Element& other) : TI_C_D_D_Base(other.m_pMaster) // FUNCTION: SHH 0x10225f30 // FUNCTION: SHH360 0x8232cc28
 {
 	CopyThis(&other);
 }
 
-TI_C_D_D_Element& TI_C_D_D_Element::operator=(TI_C_D_D_Element& other) // FUNCTION: SHH 0x10225fb0 // STUB: SHH360 0x82321f18
+TI_C_D_D_Element& TI_C_D_D_Element::operator=(TI_C_D_D_Element& other) // FUNCTION: SHH 0x10225fb0 // FUNCTION: SHH360 0x82321f18
 {
 	CopyThis(&other);
 	return *this;
 }
 
-TI_C_D_D_Element::~TI_C_D_D_Element() // FUNCTION: SHH 0x10225fe0 // STUB: SHH360 0x82321f58
+TI_C_D_D_Element::~TI_C_D_D_Element() // FUNCTION: SHH 0x10225fe0 // FUNCTION: SHH360 0x82321f58
 {
 
 }
 
-void TI_C_D_D_Element::CopyThis(TI_C_D_D_Base* other) // FUNCTION: SHH 0x10226050 // STUB: SHH360 0x823294b8
+void TI_C_D_D_Element::CopyThis(TI_C_D_D_Base* other) // FUNCTION: SHH 0x10226050 // FUNCTION: SHH360 0x823294b8
 {
 	TI_C_D_D_Base::CopyThis(other);
 	TI_C_D_D_Element* otr = rtti_cast<TI_C_D_D_Element>(other);
@@ -582,13 +582,13 @@ void TI_C_D_D_Element::CopyThis(TI_C_D_D_Base* other) // FUNCTION: SHH 0x1022605
 }
 
 
-bool TI_C_D_D_Element::Init() // FUNCTION: SHH 0x10226100 // STUB: SHH360 0x82321fa8
+bool TI_C_D_D_Element::Init() // FUNCTION: SHH 0x10226100 // FUNCTION: SHH360 0x82321fa8
 {
 	return true;
 }
 
 
-void TI_C_D_D_Element::Tick() // FUNCTION: SHH 0x10226110 // STUB: SHH360 0x82333420
+void TI_C_D_D_Element::Tick() // FUNCTION: SHH 0x10226110 // FUNCTION: SHH360 0x82333420
 {
 	if (GetDrawThis())
 	{
@@ -612,7 +612,7 @@ void TI_C_D_D_Element::Tick() // FUNCTION: SHH 0x10226110 // STUB: SHH360 0x8233
 
 
 
-int TI_C_D_D_Element::GetNumberOfLines() const // FUNCTION: SHH 0x10226320 // STUB: SHH360 0x82322000
+int TI_C_D_D_Element::GetNumberOfLines() const // FUNCTION: SHH 0x10226320 // FUNCTION: SHH360 0x82322000
 {
 	if (m_text.Length() > 0)
 		return 1;
@@ -624,17 +624,17 @@ int TI_C_D_D_Element::GetNumberOfLines() const // FUNCTION: SHH 0x10226320 // ST
 
 
 
-TI_C_D_D_Element* TI_C_D_D_Element::GetFocusElement() // FUNCTION: SHH 0x10226350 // STUB: SHH360 0x82322038
+TI_C_D_D_Element* TI_C_D_D_Element::GetFocusElement() // FUNCTION: SHH 0x10226350 // FUNCTION: SHH360 0x82322038
 {
 	return this;
 }
 
-void TI_C_D_D_Element::SetStandardKeyboardInput(TI_C_D_D_Element* group) // FUNCTION: SHH 0x10226360 // STUB: SHH360 0x82322040
+void TI_C_D_D_Element::SetStandardKeyboardInput(TI_C_D_D_Element* group) // FUNCTION: SHH 0x10226360 // FUNCTION: SHH360 0x82322040
 {
 
 }
 
-void TI_C_D_D_Element::SetStandardControllerInput(TI_C_D_D_Element* group) // FUNCTION: SHH 0x10226370 // STUB: SHH360 0x82322048
+void TI_C_D_D_Element::SetStandardControllerInput(TI_C_D_D_Element* group) // FUNCTION: SHH 0x10226370 // FUNCTION: SHH360 0x82322048
 {
 
 }
@@ -646,7 +646,7 @@ void TI_C_D_D_Element::SetStandardControllerInput(TI_C_D_D_Element* group) // FU
 
 
 
-void TI_C_D_D_Element::SetStandard(TI_C_D_D_Element* group, bool bUseController) // FUNCTION: SHH 0x10226410 // STUB: SHH360 0x823220d8
+void TI_C_D_D_Element::SetStandard(TI_C_D_D_Element* group, bool bUseController) // FUNCTION: SHH 0x10226410 // FUNCTION: SHH360 0x823220d8
 {
 	if (bUseController)
 		SetStandardControllerInput(group);
@@ -659,29 +659,29 @@ void TI_C_D_D_Element::SetStandard(TI_C_D_D_Element* group, bool bUseController)
 
 
 
-TI_C_D_D_Field::TI_C_D_D_Field(TInteractiveConsoleDebugDisplay* pMaster, const TString& fieldName) : TI_C_D_D_Base(pMaster), m_fieldName(fieldName) // FUNCTION: SHH 0x10226450 // STUB: SHH360 0x823220e0
+TI_C_D_D_Field::TI_C_D_D_Field(TInteractiveConsoleDebugDisplay* pMaster, const TString& fieldName) : TI_C_D_D_Base(pMaster), m_fieldName(fieldName) // FUNCTION: SHH 0x10226450 // FUNCTION: SHH360 0x823220e0
 {
 
 }
 
 
-TI_C_D_D_Field::TI_C_D_D_Field(TI_C_D_D_Field& other) : TI_C_D_D_Base(other.m_pMaster) // FUNCTION: SHH 0x102264c0 // STUB: SHH360 0x8232cc98
+TI_C_D_D_Field::TI_C_D_D_Field(TI_C_D_D_Field& other) : TI_C_D_D_Base(other.m_pMaster) // FUNCTION: SHH 0x102264c0 // FUNCTION: SHH360 0x8232cc98
 {
 	CopyThis(&other);
 }
 
-TI_C_D_D_Field& TI_C_D_D_Field::operator=(TI_C_D_D_Field& other) // FUNCTION: SHH 0x10226530 // STUB: SHH360 0x82322148
+TI_C_D_D_Field& TI_C_D_D_Field::operator=(TI_C_D_D_Field& other) // FUNCTION: SHH 0x10226530 // FUNCTION: SHH360 0x82322148
 {
 	CopyThis(&other);
 	return *this;
 }
 
-TI_C_D_D_Field::~TI_C_D_D_Field() // FUNCTION: SHH 0x10226560 // STUB: SHH360 0x82322188
+TI_C_D_D_Field::~TI_C_D_D_Field() // FUNCTION: SHH 0x10226560 // FUNCTION: SHH360 0x82322188
 {
 
 }
 
-void TI_C_D_D_Field::CopyThis(TI_C_D_D_Base* other) // FUNCTION: SHH 0x102265c0 // STUB: SHH360 0x823295a0
+void TI_C_D_D_Field::CopyThis(TI_C_D_D_Base* other) // FUNCTION: SHH 0x102265c0 // FUNCTION: SHH360 0x823295a0
 {
 	TI_C_D_D_Base::CopyThis(other);
 	TI_C_D_D_Field* otr = rtti_cast<TI_C_D_D_Field>(other);
@@ -690,7 +690,7 @@ void TI_C_D_D_Field::CopyThis(TI_C_D_D_Base* other) // FUNCTION: SHH 0x102265c0 
 }
 
 
-void TI_C_D_D_Field::RemoveTrailingZeros(TString& number) // FUNCTION: SHH 0x10226630 // STUB: SHH360 0x823221d0
+void TI_C_D_D_Field::RemoveTrailingZeros(TString& number) // FUNCTION: SHH 0x10226630 // FUNCTION: SHH360 0x823221d0
 {
 	// Trailing zeros go. After a point, one zero stays, as the original kept it.
 	int i;
@@ -708,43 +708,43 @@ void TI_C_D_D_Field::RemoveTrailingZeros(TString& number) // FUNCTION: SHH 0x102
 	number.Remove(i + 1, number.Length() - i - 1);
 }
 
-void TI_C_D_D_Field::ValueTickUp() // FUNCTION: SHH 0x102266b0 // STUB: SHH360 0x82322260
+void TI_C_D_D_Field::ValueTickUp() // FUNCTION: SHH 0x102266b0 // FUNCTION: SHH360 0x82322260
 {
 
 }
 
-void TI_C_D_D_Field::ValueTickDown() // FUNCTION: SHH 0x102266c0 // STUB: SHH360 0x82322268
-{
-
-}
-
-
-
-
-
-TI_C_D_D_FieldByte::TI_C_D_D_FieldByte(TInteractiveConsoleDebugDisplay* pMaster, const TString& fieldName, unsigned char& field, unsigned char valueTick) : TI_C_D_D_Field(pMaster, fieldName), m_field(field), m_valueTick(valueTick) // FUNCTION: SHH 0x102266d0 // STUB: SHH360 0x82322270
+void TI_C_D_D_Field::ValueTickDown() // FUNCTION: SHH 0x102266c0 // FUNCTION: SHH360 0x82322268
 {
 
 }
 
 
-TI_C_D_D_FieldByte::TI_C_D_D_FieldByte(TI_C_D_D_FieldByte& other) : TI_C_D_D_Field(other.m_pMaster, other.m_fieldName), m_field(other.m_field) // FUNCTION: SHH 0x10226710 // STUB: SHH360 0x8232cd00
+
+
+
+TI_C_D_D_FieldByte::TI_C_D_D_FieldByte(TInteractiveConsoleDebugDisplay* pMaster, const TString& fieldName, unsigned char& field, unsigned char valueTick) : TI_C_D_D_Field(pMaster, fieldName), m_field(field), m_valueTick(valueTick) // FUNCTION: SHH 0x102266d0 // FUNCTION: SHH360 0x82322270
+{
+
+}
+
+
+TI_C_D_D_FieldByte::TI_C_D_D_FieldByte(TI_C_D_D_FieldByte& other) : TI_C_D_D_Field(other.m_pMaster, other.m_fieldName), m_field(other.m_field) // FUNCTION: SHH 0x10226710 // FUNCTION: SHH360 0x8232cd00
 {
 	CopyThis(&other);
 }
 
-TI_C_D_D_FieldByte::~TI_C_D_D_FieldByte() // FUNCTION: SHH 0x10226790 // STUB: SHH360 0x823222e0
+TI_C_D_D_FieldByte::~TI_C_D_D_FieldByte() // FUNCTION: SHH 0x10226790 // FUNCTION: SHH360 0x823222e0
 {
 
 }
 
-TI_C_D_D_FieldByte& TI_C_D_D_FieldByte::operator=(TI_C_D_D_FieldByte& other) // FUNCTION: SHH 0x102267b0 // STUB: SHH360 0x82322328
+TI_C_D_D_FieldByte& TI_C_D_D_FieldByte::operator=(TI_C_D_D_FieldByte& other) // FUNCTION: SHH 0x102267b0 // FUNCTION: SHH360 0x82322328
 {
 	CopyThis(&other);
 	return *this;
 }
 
-void TI_C_D_D_FieldByte::CopyThis(TI_C_D_D_Base* other) // FUNCTION: SHH 0x102267e0 // STUB: SHH360 0x82329640
+void TI_C_D_D_FieldByte::CopyThis(TI_C_D_D_Base* other) // FUNCTION: SHH 0x102267e0 // FUNCTION: SHH360 0x82329640
 {
 	TI_C_D_D_Field::CopyThis(other);
 	TI_C_D_D_FieldByte* otr = rtti_cast<TI_C_D_D_FieldByte>(other);
@@ -753,22 +753,22 @@ void TI_C_D_D_FieldByte::CopyThis(TI_C_D_D_Base* other) // FUNCTION: SHH 0x10226
 	m_valueTick = otr->m_valueTick;
 }
 
-void TI_C_D_D_FieldByte::GetFieldToString(TString& fieldValue) const // FUNCTION: SHH 0x10226860 // STUB: SHH360 0x82322368
+void TI_C_D_D_FieldByte::GetFieldToString(TString& fieldValue) const // FUNCTION: SHH 0x10226860 // FUNCTION: SHH360 0x82322368
 {
 	fieldValue = TString("%i", m_field);
 }
 
-void TI_C_D_D_FieldByte::SetField(const TString& fieldValue) // FUNCTION: SHH 0x102268e0 // STUB: SHH360 0x823223c0
+void TI_C_D_D_FieldByte::SetField(const TString& fieldValue) // FUNCTION: SHH 0x102268e0 // FUNCTION: SHH360 0x823223c0
 {
 	m_field = fieldValue.ToInt();
 }
 
-void TI_C_D_D_FieldByte::ValueTickUp() // FUNCTION: SHH 0x10226900 // STUB: SHH360 0x823223f8
+void TI_C_D_D_FieldByte::ValueTickUp() // FUNCTION: SHH 0x10226900 // FUNCTION: SHH360 0x823223f8
 {
 	m_field += m_valueTick;
 }
 
-void TI_C_D_D_FieldByte::ValueTickDown() // FUNCTION: SHH 0x10226930 // STUB: SHH360 0x82322410
+void TI_C_D_D_FieldByte::ValueTickDown() // FUNCTION: SHH 0x10226930 // FUNCTION: SHH360 0x82322410
 {
 	m_field -= m_valueTick;
 }
@@ -777,28 +777,28 @@ void TI_C_D_D_FieldByte::ValueTickDown() // FUNCTION: SHH 0x10226930 // STUB: SH
 
 
 
-TI_C_D_D_FieldChar::TI_C_D_D_FieldChar(TInteractiveConsoleDebugDisplay* pMaster, const TString& fieldName, signed char& field) : TI_C_D_D_Field(pMaster, fieldName), m_field(field) // FUNCTION: SHH 0x10226960 // STUB: SHH360 0x82322428
+TI_C_D_D_FieldChar::TI_C_D_D_FieldChar(TInteractiveConsoleDebugDisplay* pMaster, const TString& fieldName, signed char& field) : TI_C_D_D_Field(pMaster, fieldName), m_field(field) // FUNCTION: SHH 0x10226960 // FUNCTION: SHH360 0x82322428
 {
 
 }
 
 
-TI_C_D_D_FieldChar::TI_C_D_D_FieldChar(TI_C_D_D_FieldChar& other) : TI_C_D_D_Field(other.m_pMaster, other.m_fieldName), m_field(other.m_field) // FUNCTION: SHH 0x102269a0 // STUB: SHH360 0x8232cd80
+TI_C_D_D_FieldChar::TI_C_D_D_FieldChar(TI_C_D_D_FieldChar& other) : TI_C_D_D_Field(other.m_pMaster, other.m_fieldName), m_field(other.m_field) // FUNCTION: SHH 0x102269a0 // FUNCTION: SHH360 0x8232cd80
 {
 	CopyThis(&other);
 }
 
-TI_C_D_D_FieldChar::~TI_C_D_D_FieldChar() // FUNCTION: SHH 0x10226a20 // STUB: SHH360 0x823224a8
+TI_C_D_D_FieldChar::~TI_C_D_D_FieldChar() // FUNCTION: SHH 0x10226a20 // FUNCTION: SHH360 0x823224a8
 {
 
 }
 
-void TI_C_D_D_FieldChar::GetFieldToString(TString& fieldValue) const // FUNCTION: SHH 0x10226a40 // STUB: SHH360 0x823224f0
+void TI_C_D_D_FieldChar::GetFieldToString(TString& fieldValue) const // FUNCTION: SHH 0x10226a40 // FUNCTION: SHH360 0x823224f0
 {
 	fieldValue.Set("%c", m_field);
 }
 
-void TI_C_D_D_FieldChar::SetField(const TString& fieldValue) // FUNCTION: SHH 0x10226a70 // STUB: SHH360 0x82322510
+void TI_C_D_D_FieldChar::SetField(const TString& fieldValue) // FUNCTION: SHH 0x10226a70 // FUNCTION: SHH360 0x82322510
 {
 	if (fieldValue.Length() > 0)
 		m_field = fieldValue[0];
@@ -806,13 +806,13 @@ void TI_C_D_D_FieldChar::SetField(const TString& fieldValue) // FUNCTION: SHH 0x
 
 }
 
-TI_C_D_D_FieldChar& TI_C_D_D_FieldChar::operator=(TI_C_D_D_FieldChar& other) // FUNCTION: SHH 0x10226aa0 // STUB: SHH360 0x82322568
+TI_C_D_D_FieldChar& TI_C_D_D_FieldChar::operator=(TI_C_D_D_FieldChar& other) // FUNCTION: SHH 0x10226aa0 // FUNCTION: SHH360 0x82322568
 {
 	CopyThis(&other);
 	return *this;
 }
 
-void TI_C_D_D_FieldChar::CopyThis(TI_C_D_D_Base* other) // FUNCTION: SHH 0x10226ad0 // STUB: SHH360 0x823296e8
+void TI_C_D_D_FieldChar::CopyThis(TI_C_D_D_Base* other) // FUNCTION: SHH 0x10226ad0 // FUNCTION: SHH360 0x823296e8
 {
 	TI_C_D_D_Field::CopyThis(other);
 	TI_C_D_D_FieldChar* otr = rtti_cast<TI_C_D_D_FieldChar>(other);
@@ -824,28 +824,28 @@ void TI_C_D_D_FieldChar::CopyThis(TI_C_D_D_Base* other) // FUNCTION: SHH 0x10226
 
 
 
-TI_C_D_D_FieldUshort::TI_C_D_D_FieldUshort(TInteractiveConsoleDebugDisplay* pMaster, const TString& fieldName, unsigned short& field, unsigned short valueTick) : TI_C_D_D_Field(pMaster, fieldName), m_field(field), m_valueTick(valueTick) // FUNCTION: SHH 0x10226b40 // STUB: SHH360 0x823225a8
+TI_C_D_D_FieldUshort::TI_C_D_D_FieldUshort(TInteractiveConsoleDebugDisplay* pMaster, const TString& fieldName, unsigned short& field, unsigned short valueTick) : TI_C_D_D_Field(pMaster, fieldName), m_field(field), m_valueTick(valueTick) // FUNCTION: SHH 0x10226b40 // FUNCTION: SHH360 0x823225a8
 {
 
 }
 
 
-TI_C_D_D_FieldUshort::TI_C_D_D_FieldUshort(TI_C_D_D_FieldUshort& other) : TI_C_D_D_Field(other.m_pMaster, other.m_fieldName), m_field(other.m_field) // FUNCTION: SHH 0x10226b80 // STUB: SHH360 0x8232ce00
+TI_C_D_D_FieldUshort::TI_C_D_D_FieldUshort(TI_C_D_D_FieldUshort& other) : TI_C_D_D_Field(other.m_pMaster, other.m_fieldName), m_field(other.m_field) // FUNCTION: SHH 0x10226b80 // FUNCTION: SHH360 0x8232ce00
 {
 	CopyThis(&other);
 }
 
-TI_C_D_D_FieldUshort::~TI_C_D_D_FieldUshort() // FUNCTION: SHH 0x10226c00 // STUB: SHH360 0x82322618
+TI_C_D_D_FieldUshort::~TI_C_D_D_FieldUshort() // FUNCTION: SHH 0x10226c00 // FUNCTION: SHH360 0x82322618
 {
 
 }
 
-void TI_C_D_D_FieldUshort::GetFieldToString(TString& fieldValue) const // FUNCTION: SHH 0x10226c20 // STUB: SHH360 0x82322660
+void TI_C_D_D_FieldUshort::GetFieldToString(TString& fieldValue) const // FUNCTION: SHH 0x10226c20 // FUNCTION: SHH360 0x82322660
 {
 	fieldValue.Set("%i", m_field);
 }
 
-void TI_C_D_D_FieldUshort::SetField(const TString& fieldValue) // FUNCTION: SHH 0x10226c50 // STUB: SHH360 0x82322680
+void TI_C_D_D_FieldUshort::SetField(const TString& fieldValue) // FUNCTION: SHH 0x10226c50 // FUNCTION: SHH360 0x82322680
 {
 	int value = fieldValue.ToInt();
 	if (value < 0)
@@ -856,12 +856,12 @@ void TI_C_D_D_FieldUshort::SetField(const TString& fieldValue) // FUNCTION: SHH 
 
 
 }
-TI_C_D_D_FieldUshort& TI_C_D_D_FieldUshort::operator=(TI_C_D_D_FieldUshort& other) // FUNCTION: SHH 0x10226c90 // STUB: SHH360 0x823226c8
+TI_C_D_D_FieldUshort& TI_C_D_D_FieldUshort::operator=(TI_C_D_D_FieldUshort& other) // FUNCTION: SHH 0x10226c90 // FUNCTION: SHH360 0x823226c8
 {
 	CopyThis(&other);
 	return *this;
 }
-void TI_C_D_D_FieldUshort::CopyThis(TI_C_D_D_Base* other) // FUNCTION: SHH 0x10226cc0 // STUB: SHH360 0x82329788
+void TI_C_D_D_FieldUshort::CopyThis(TI_C_D_D_Base* other) // FUNCTION: SHH 0x10226cc0 // FUNCTION: SHH360 0x82329788
 {
 	TI_C_D_D_Field::CopyThis(other);
 	TI_C_D_D_FieldUshort* otr = rtti_cast<TI_C_D_D_FieldUshort>(other);
@@ -870,12 +870,12 @@ void TI_C_D_D_FieldUshort::CopyThis(TI_C_D_D_Base* other) // FUNCTION: SHH 0x102
 	m_valueTick = otr->m_valueTick;
 }
 
-void TI_C_D_D_FieldUshort::ValueTickDown() // FUNCTION: SHH 0x10226d40 // STUB: SHH360 0x82322708
+void TI_C_D_D_FieldUshort::ValueTickDown() // FUNCTION: SHH 0x10226d40 // FUNCTION: SHH360 0x82322708
 {
 	m_field -= m_valueTick;
 }
 
-void TI_C_D_D_FieldUshort::ValueTickUp() // FUNCTION: SHH 0x10226d70 // STUB: SHH360 0x82322720
+void TI_C_D_D_FieldUshort::ValueTickUp() // FUNCTION: SHH 0x10226d70 // FUNCTION: SHH360 0x82322720
 {
 	m_field += m_valueTick;
 }
@@ -884,38 +884,38 @@ void TI_C_D_D_FieldUshort::ValueTickUp() // FUNCTION: SHH 0x10226d70 // STUB: SH
 
 
 
-TI_C_D_D_FieldSshort::TI_C_D_D_FieldSshort(TInteractiveConsoleDebugDisplay* pMaster, const TString& fieldName, short& field, short valueTick) : TI_C_D_D_Field(pMaster, fieldName), m_field(field), m_valueTick(valueTick) // FUNCTION: SHH 0x10226da0 // STUB: SHH360 0x82322738
+TI_C_D_D_FieldSshort::TI_C_D_D_FieldSshort(TInteractiveConsoleDebugDisplay* pMaster, const TString& fieldName, short& field, short valueTick) : TI_C_D_D_Field(pMaster, fieldName), m_field(field), m_valueTick(valueTick) // FUNCTION: SHH 0x10226da0 // FUNCTION: SHH360 0x82322738
 {
 
 }
 
 
-TI_C_D_D_FieldSshort::TI_C_D_D_FieldSshort(TI_C_D_D_FieldSshort& other) : TI_C_D_D_Field(other.m_pMaster, other.m_fieldName), m_field(other.m_field) // FUNCTION: SHH 0x10226de0 // STUB: SHH360 0x8232ce80
+TI_C_D_D_FieldSshort::TI_C_D_D_FieldSshort(TI_C_D_D_FieldSshort& other) : TI_C_D_D_Field(other.m_pMaster, other.m_fieldName), m_field(other.m_field) // FUNCTION: SHH 0x10226de0 // FUNCTION: SHH360 0x8232ce80
 {
 	CopyThis(&other);
 }
-void TI_C_D_D_FieldSshort::GetFieldToString(TString& fieldValue) const // FUNCTION: SHH 0x10226e60 // STUB: SHH360 0x823227a8
+void TI_C_D_D_FieldSshort::GetFieldToString(TString& fieldValue) const // FUNCTION: SHH 0x10226e60 // FUNCTION: SHH360 0x823227a8
 {
 	fieldValue.Set("%i", m_field);
 }
 
-TI_C_D_D_FieldSshort::~TI_C_D_D_FieldSshort() // FUNCTION: SHH 0x10226e90 // STUB: SHH360 0x823227c8
+TI_C_D_D_FieldSshort::~TI_C_D_D_FieldSshort() // FUNCTION: SHH 0x10226e90 // FUNCTION: SHH360 0x823227c8
 {
 
 }
 
-void TI_C_D_D_FieldSshort::SetField(const TString& fieldValue) // FUNCTION: SHH 0x10226eb0 // STUB: SHH360 0x82322810
+void TI_C_D_D_FieldSshort::SetField(const TString& fieldValue) // FUNCTION: SHH 0x10226eb0 // FUNCTION: SHH360 0x82322810
 {
 	m_field = fieldValue.ToInt();
 }
 
-TI_C_D_D_FieldSshort& TI_C_D_D_FieldSshort::operator=(TI_C_D_D_FieldSshort& other) // FUNCTION: SHH 0x10226ed0 // STUB: SHH360 0x82322848
+TI_C_D_D_FieldSshort& TI_C_D_D_FieldSshort::operator=(TI_C_D_D_FieldSshort& other) // FUNCTION: SHH 0x10226ed0 // FUNCTION: SHH360 0x82322848
 {
 	CopyThis(&other);
 	return *this;
 }
 
-void TI_C_D_D_FieldSshort::CopyThis(TI_C_D_D_Base* other) // FUNCTION: SHH 0x10226f00 // STUB: SHH360 0x82329830
+void TI_C_D_D_FieldSshort::CopyThis(TI_C_D_D_Base* other) // FUNCTION: SHH 0x10226f00 // FUNCTION: SHH360 0x82329830
 {
 	TI_C_D_D_Field::CopyThis(other);
 	TI_C_D_D_FieldSshort* otr = rtti_cast<TI_C_D_D_FieldSshort>(other);
@@ -924,12 +924,12 @@ void TI_C_D_D_FieldSshort::CopyThis(TI_C_D_D_Base* other) // FUNCTION: SHH 0x102
 	m_valueTick = otr->m_valueTick;
 }
 
-void TI_C_D_D_FieldSshort::ValueTickUp() // FUNCTION: SHH 0x10226f80 // STUB: SHH360 0x82322888
+void TI_C_D_D_FieldSshort::ValueTickUp() // FUNCTION: SHH 0x10226f80 // FUNCTION: SHH360 0x82322888
 {
 	m_field += m_valueTick;
 }
 
-void TI_C_D_D_FieldSshort::ValueTickDown() // FUNCTION: SHH 0x10226fb0 // STUB: SHH360 0x823228a0
+void TI_C_D_D_FieldSshort::ValueTickDown() // FUNCTION: SHH 0x10226fb0 // FUNCTION: SHH360 0x823228a0
 {
 	m_field -= m_valueTick;
 }
@@ -938,39 +938,39 @@ void TI_C_D_D_FieldSshort::ValueTickDown() // FUNCTION: SHH 0x10226fb0 // STUB: 
 
 
 
-TI_C_D_D_FieldUlong::TI_C_D_D_FieldUlong(TInteractiveConsoleDebugDisplay* pMaster, const TString& fieldName, unsigned int& field, unsigned int valueTick) : TI_C_D_D_Field(pMaster, fieldName), m_field(field), m_valueTick(valueTick) // FUNCTION: SHH 0x10226fe0 // STUB: SHH360 0x823228b8
+TI_C_D_D_FieldUlong::TI_C_D_D_FieldUlong(TInteractiveConsoleDebugDisplay* pMaster, const TString& fieldName, unsigned int& field, unsigned int valueTick) : TI_C_D_D_Field(pMaster, fieldName), m_field(field), m_valueTick(valueTick) // FUNCTION: SHH 0x10226fe0 // FUNCTION: SHH360 0x823228b8
 {
 
 }
 
 
-TI_C_D_D_FieldUlong::TI_C_D_D_FieldUlong(TI_C_D_D_FieldUlong& other) : TI_C_D_D_Field(other.m_pMaster, other.m_fieldName), m_field(other.m_field) // FUNCTION: SHH 0x10227020 // STUB: SHH360 0x8232cf00
+TI_C_D_D_FieldUlong::TI_C_D_D_FieldUlong(TI_C_D_D_FieldUlong& other) : TI_C_D_D_Field(other.m_pMaster, other.m_fieldName), m_field(other.m_field) // FUNCTION: SHH 0x10227020 // FUNCTION: SHH360 0x8232cf00
 {
 	CopyThis(&other);
 }
 
-TI_C_D_D_FieldUlong::~TI_C_D_D_FieldUlong() // FUNCTION: SHH 0x102270a0 // STUB: SHH360 0x82322928
+TI_C_D_D_FieldUlong::~TI_C_D_D_FieldUlong() // FUNCTION: SHH 0x102270a0 // FUNCTION: SHH360 0x82322928
 {
 
 }
 
-void TI_C_D_D_FieldUlong::GetFieldToString(TString& fieldValue) const // FUNCTION: SHH 0x102270c0 // STUB: SHH360 0x82322970
+void TI_C_D_D_FieldUlong::GetFieldToString(TString& fieldValue) const // FUNCTION: SHH 0x102270c0 // FUNCTION: SHH360 0x82322970
 {
 	fieldValue.Set("%u", m_field);
 }
 
-void TI_C_D_D_FieldUlong::SetField(const TString& fieldValue) // FUNCTION: SHH 0x102270f0 // STUB: SHH360 0x82322990
+void TI_C_D_D_FieldUlong::SetField(const TString& fieldValue) // FUNCTION: SHH 0x102270f0 // FUNCTION: SHH360 0x82322990
 {
 	m_field = fieldValue.ToInt();
 }
 
-TI_C_D_D_FieldUlong& TI_C_D_D_FieldUlong::operator=(TI_C_D_D_FieldUlong& other) // FUNCTION: SHH 0x10227110 // STUB: SHH360 0x823229c8
+TI_C_D_D_FieldUlong& TI_C_D_D_FieldUlong::operator=(TI_C_D_D_FieldUlong& other) // FUNCTION: SHH 0x10227110 // FUNCTION: SHH360 0x823229c8
 {
 	CopyThis(&other);
 	return *this;
 }
 
-void TI_C_D_D_FieldUlong::CopyThis(TI_C_D_D_Base* other) // FUNCTION: SHH 0x10227140 // STUB: SHH360 0x823298d8
+void TI_C_D_D_FieldUlong::CopyThis(TI_C_D_D_Base* other) // FUNCTION: SHH 0x10227140 // FUNCTION: SHH360 0x823298d8
 {
 	TI_C_D_D_Field::CopyThis(other);
 	TI_C_D_D_FieldUlong* otr = rtti_cast<TI_C_D_D_FieldUlong>(other);
@@ -979,12 +979,12 @@ void TI_C_D_D_FieldUlong::CopyThis(TI_C_D_D_Base* other) // FUNCTION: SHH 0x1022
 	m_valueTick = otr->m_valueTick;
 }
 
-void TI_C_D_D_FieldUlong::ValueTickDown() // FUNCTION: SHH 0x102271c0 // STUB: SHH360 0x82322a08
+void TI_C_D_D_FieldUlong::ValueTickDown() // FUNCTION: SHH 0x102271c0 // FUNCTION: SHH360 0x82322a08
 {
 	m_field -= m_valueTick;
 }
 
-void TI_C_D_D_FieldUlong::ValueTickUp() // FUNCTION: SHH 0x102271f0 // STUB: SHH360 0x82322a20
+void TI_C_D_D_FieldUlong::ValueTickUp() // FUNCTION: SHH 0x102271f0 // FUNCTION: SHH360 0x82322a20
 {
 	m_field += m_valueTick;
 }
@@ -993,39 +993,39 @@ void TI_C_D_D_FieldUlong::ValueTickUp() // FUNCTION: SHH 0x102271f0 // STUB: SHH
 
 
 
-TI_C_D_D_FieldSlong::TI_C_D_D_FieldSlong(TInteractiveConsoleDebugDisplay* pMaster, const TString& fieldName, int& field, int valueTick) : TI_C_D_D_Field(pMaster, fieldName), m_field(field), m_valueTick(valueTick) // FUNCTION: SHH 0x10227220 // STUB: SHH360 0x82322a38
+TI_C_D_D_FieldSlong::TI_C_D_D_FieldSlong(TInteractiveConsoleDebugDisplay* pMaster, const TString& fieldName, int& field, int valueTick) : TI_C_D_D_Field(pMaster, fieldName), m_field(field), m_valueTick(valueTick) // FUNCTION: SHH 0x10227220 // FUNCTION: SHH360 0x82322a38
 {
 
 }
 
 
-TI_C_D_D_FieldSlong::TI_C_D_D_FieldSlong(TI_C_D_D_FieldSlong& other) : TI_C_D_D_Field(other.m_pMaster, other.m_fieldName), m_field(other.m_field) // FUNCTION: SHH 0x10227260 // STUB: SHH360 0x8232cf80
+TI_C_D_D_FieldSlong::TI_C_D_D_FieldSlong(TI_C_D_D_FieldSlong& other) : TI_C_D_D_Field(other.m_pMaster, other.m_fieldName), m_field(other.m_field) // FUNCTION: SHH 0x10227260 // FUNCTION: SHH360 0x8232cf80
 {
 	CopyThis(&other);
 }
 
-TI_C_D_D_FieldSlong::~TI_C_D_D_FieldSlong() // FUNCTION: SHH 0x102272e0 // STUB: SHH360 0x82322aa8
+TI_C_D_D_FieldSlong::~TI_C_D_D_FieldSlong() // FUNCTION: SHH 0x102272e0 // FUNCTION: SHH360 0x82322aa8
 {
 
 }
 
-void TI_C_D_D_FieldSlong::GetFieldToString(TString& fieldValue) const // FUNCTION: SHH 0x10227300 // STUB: SHH360 0x82322af0
+void TI_C_D_D_FieldSlong::GetFieldToString(TString& fieldValue) const // FUNCTION: SHH 0x10227300 // FUNCTION: SHH360 0x82322af0
 {
 	fieldValue.Set("%i", m_field);
 }
 
-void TI_C_D_D_FieldSlong::SetField(const TString& fieldValue) // FUNCTION: SHH 0x10227330 // STUB: SHH360 0x82322b10
+void TI_C_D_D_FieldSlong::SetField(const TString& fieldValue) // FUNCTION: SHH 0x10227330 // FUNCTION: SHH360 0x82322b10
 {
 	m_field = fieldValue.ToInt();
 }
 
-TI_C_D_D_FieldSlong& TI_C_D_D_FieldSlong::operator=(TI_C_D_D_FieldSlong& other) // FUNCTION: SHH 0x10227350 // STUB: SHH360 0x82322b48
+TI_C_D_D_FieldSlong& TI_C_D_D_FieldSlong::operator=(TI_C_D_D_FieldSlong& other) // FUNCTION: SHH 0x10227350 // FUNCTION: SHH360 0x82322b48
 {
 	CopyThis(&other);
 	return *this;
 }
 
-void TI_C_D_D_FieldSlong::CopyThis(TI_C_D_D_Base* other) // FUNCTION: SHH 0x10227380 // STUB: SHH360 0x82329980
+void TI_C_D_D_FieldSlong::CopyThis(TI_C_D_D_Base* other) // FUNCTION: SHH 0x10227380 // FUNCTION: SHH360 0x82329980
 {
 	TI_C_D_D_Field::CopyThis(other);
 	TI_C_D_D_FieldSlong* otr = rtti_cast<TI_C_D_D_FieldSlong>(other);
@@ -1034,12 +1034,12 @@ void TI_C_D_D_FieldSlong::CopyThis(TI_C_D_D_Base* other) // FUNCTION: SHH 0x1022
 	m_valueTick = otr->m_valueTick;
 }
 
-void TI_C_D_D_FieldSlong::ValueTickUp() // FUNCTION: SHH 0x10227400 // STUB: SHH360 0x82322b88
+void TI_C_D_D_FieldSlong::ValueTickUp() // FUNCTION: SHH 0x10227400 // FUNCTION: SHH360 0x82322b88
 {
 	m_field += m_valueTick;
 }
 
-void TI_C_D_D_FieldSlong::ValueTickDown() // FUNCTION: SHH 0x10227430 // STUB: SHH360 0x82322ba0
+void TI_C_D_D_FieldSlong::ValueTickDown() // FUNCTION: SHH 0x10227430 // FUNCTION: SHH360 0x82322ba0
 {
 	m_field -= m_valueTick;
 }
@@ -1048,39 +1048,39 @@ void TI_C_D_D_FieldSlong::ValueTickDown() // FUNCTION: SHH 0x10227430 // STUB: S
 
 
 
-TI_C_D_D_FieldUint::TI_C_D_D_FieldUint(TInteractiveConsoleDebugDisplay* pMaster, const TString& fieldName, unsigned int& field, unsigned int valueTick) : TI_C_D_D_Field(pMaster, fieldName), m_field(field), m_valueTick(valueTick) // FUNCTION: SHH 0x10227460 // STUB: SHH360 0x82322bb8
+TI_C_D_D_FieldUint::TI_C_D_D_FieldUint(TInteractiveConsoleDebugDisplay* pMaster, const TString& fieldName, unsigned int& field, unsigned int valueTick) : TI_C_D_D_Field(pMaster, fieldName), m_field(field), m_valueTick(valueTick) // FUNCTION: SHH 0x10227460 // FUNCTION: SHH360 0x82322bb8
 {
 
 }
 
 
-TI_C_D_D_FieldUint::TI_C_D_D_FieldUint(TI_C_D_D_FieldUint& other) : TI_C_D_D_Field(other.m_pMaster, other.m_fieldName), m_field(other.m_field) // FUNCTION: SHH 0x102274a0 // STUB: SHH360 0x8232d000
+TI_C_D_D_FieldUint::TI_C_D_D_FieldUint(TI_C_D_D_FieldUint& other) : TI_C_D_D_Field(other.m_pMaster, other.m_fieldName), m_field(other.m_field) // FUNCTION: SHH 0x102274a0 // FUNCTION: SHH360 0x8232d000
 {
 	CopyThis(&other);
 }
 
-TI_C_D_D_FieldUint::~TI_C_D_D_FieldUint() // FUNCTION: SHH 0x10227520 // STUB: SHH360 0x82322c28
+TI_C_D_D_FieldUint::~TI_C_D_D_FieldUint() // FUNCTION: SHH 0x10227520 // FUNCTION: SHH360 0x82322c28
 {
 
 }
 
-void TI_C_D_D_FieldUint::GetFieldToString(TString& fieldValue) const // FUNCTION: SHH 0x10227540 // STUB: SHH360 0x82322c70
+void TI_C_D_D_FieldUint::GetFieldToString(TString& fieldValue) const // FUNCTION: SHH 0x10227540 // FUNCTION: SHH360 0x82322c70
 {
 	fieldValue.Set("%u", m_field);
 }
 
-void TI_C_D_D_FieldUint::SetField(const TString& fieldValue) // FUNCTION: SHH 0x10227570 // STUB: SHH360 0x82322c90
+void TI_C_D_D_FieldUint::SetField(const TString& fieldValue) // FUNCTION: SHH 0x10227570 // FUNCTION: SHH360 0x82322c90
 {
 	m_field = fieldValue.ToInt();
 }
 
-TI_C_D_D_FieldUint& TI_C_D_D_FieldUint::operator=(TI_C_D_D_FieldUint& other) // FUNCTION: SHH 0x10227590 // STUB: SHH360 0x82322cc8
+TI_C_D_D_FieldUint& TI_C_D_D_FieldUint::operator=(TI_C_D_D_FieldUint& other) // FUNCTION: SHH 0x10227590 // FUNCTION: SHH360 0x82322cc8
 {
 	CopyThis(&other);
 	return *this;
 }
 
-void TI_C_D_D_FieldUint::CopyThis(TI_C_D_D_Base* other) // FUNCTION: SHH 0x102275c0 // STUB: SHH360 0x82329a28
+void TI_C_D_D_FieldUint::CopyThis(TI_C_D_D_Base* other) // FUNCTION: SHH 0x102275c0 // FUNCTION: SHH360 0x82329a28
 {
 	TI_C_D_D_Field::CopyThis(other);
 	TI_C_D_D_FieldUint* otr = rtti_cast<TI_C_D_D_FieldUint>(other);
@@ -1089,12 +1089,12 @@ void TI_C_D_D_FieldUint::CopyThis(TI_C_D_D_Base* other) // FUNCTION: SHH 0x10227
 	m_valueTick = otr->m_valueTick;
 }
 
-void TI_C_D_D_FieldUint::ValueTickUp() // FUNCTION: SHH 0x10227640 // STUB: SHH360 0x82322d08
+void TI_C_D_D_FieldUint::ValueTickUp() // FUNCTION: SHH 0x10227640 // FUNCTION: SHH360 0x82322d08
 {
 	m_field += m_valueTick;
 }
 
-void TI_C_D_D_FieldUint::ValueTickDown() // FUNCTION: SHH 0x10227670 // STUB: SHH360 0x82322d20
+void TI_C_D_D_FieldUint::ValueTickDown() // FUNCTION: SHH 0x10227670 // FUNCTION: SHH360 0x82322d20
 {
 	m_field -= m_valueTick;
 }
@@ -1103,33 +1103,33 @@ void TI_C_D_D_FieldUint::ValueTickDown() // FUNCTION: SHH 0x10227670 // STUB: SH
 
 
 
-TI_C_D_D_FieldSint::TI_C_D_D_FieldSint(TInteractiveConsoleDebugDisplay* pMaster, const TString& fieldName, int& field, int valueTick) : TI_C_D_D_Field(pMaster, fieldName), m_field(field), m_valueTick(valueTick) // FUNCTION: SHH 0x102276a0 // STUB: SHH360 0x82322d38
+TI_C_D_D_FieldSint::TI_C_D_D_FieldSint(TInteractiveConsoleDebugDisplay* pMaster, const TString& fieldName, int& field, int valueTick) : TI_C_D_D_Field(pMaster, fieldName), m_field(field), m_valueTick(valueTick) // FUNCTION: SHH 0x102276a0 // FUNCTION: SHH360 0x82322d38
 {
 
 }
 
 
-TI_C_D_D_FieldSint::TI_C_D_D_FieldSint(TI_C_D_D_FieldSint& other) : TI_C_D_D_Field(other.m_pMaster, other.m_fieldName), m_field(other.m_field) // FUNCTION: SHH 0x102276e0 // STUB: SHH360 0x8232d080
+TI_C_D_D_FieldSint::TI_C_D_D_FieldSint(TI_C_D_D_FieldSint& other) : TI_C_D_D_Field(other.m_pMaster, other.m_fieldName), m_field(other.m_field) // FUNCTION: SHH 0x102276e0 // FUNCTION: SHH360 0x8232d080
 {
 	CopyThis(&other);
 }
-void TI_C_D_D_FieldSint::GetFieldToString(TString& fieldValue) const // FUNCTION: SHH 0x10227760 // STUB: SHH360 0x82322da8
+void TI_C_D_D_FieldSint::GetFieldToString(TString& fieldValue) const // FUNCTION: SHH 0x10227760 // FUNCTION: SHH360 0x82322da8
 {
 	fieldValue.Set("%i", m_field);
 }
 
-void TI_C_D_D_FieldSint::SetField(const TString& fieldValue) // FUNCTION: SHH 0x10227790 // STUB: SHH360 0x82322dc8
+void TI_C_D_D_FieldSint::SetField(const TString& fieldValue) // FUNCTION: SHH 0x10227790 // FUNCTION: SHH360 0x82322dc8
 {
 	m_field = fieldValue.ToInt();
 }
 
-TI_C_D_D_FieldSint& TI_C_D_D_FieldSint::operator=(TI_C_D_D_FieldSint& other) // FUNCTION: SHH 0x102277b0 // STUB: SHH360 0x82322e00
+TI_C_D_D_FieldSint& TI_C_D_D_FieldSint::operator=(TI_C_D_D_FieldSint& other) // FUNCTION: SHH 0x102277b0 // FUNCTION: SHH360 0x82322e00
 {
 	CopyThis(&other);
 	return *this;
 }
 
-void TI_C_D_D_FieldSint::CopyThis(TI_C_D_D_Base* other) // FUNCTION: SHH 0x102277e0 // STUB: SHH360 0x82329ad0
+void TI_C_D_D_FieldSint::CopyThis(TI_C_D_D_Base* other) // FUNCTION: SHH 0x102277e0 // FUNCTION: SHH360 0x82329ad0
 {
 	TI_C_D_D_Field::CopyThis(other);
 	TI_C_D_D_FieldSint* otr = rtti_cast<TI_C_D_D_FieldSint>(other);
@@ -1138,12 +1138,12 @@ void TI_C_D_D_FieldSint::CopyThis(TI_C_D_D_Base* other) // FUNCTION: SHH 0x10227
 	m_valueTick = otr->m_valueTick;
 }
 
-void TI_C_D_D_FieldSint::ValueTickUp() // FUNCTION: SHH 0x10227860 // STUB: SHH360 0x82322e40
+void TI_C_D_D_FieldSint::ValueTickUp() // FUNCTION: SHH 0x10227860 // FUNCTION: SHH360 0x82322e40
 {
 	m_field += m_valueTick;
 }
 
-void TI_C_D_D_FieldSint::ValueTickDown() // FUNCTION: SHH 0x10227890 // STUB: SHH360 0x82322e58
+void TI_C_D_D_FieldSint::ValueTickDown() // FUNCTION: SHH 0x10227890 // FUNCTION: SHH360 0x82322e58
 {
 	m_field -= m_valueTick;
 }
@@ -1152,34 +1152,34 @@ void TI_C_D_D_FieldSint::ValueTickDown() // FUNCTION: SHH 0x10227890 // STUB: SH
 
 
 
-TI_C_D_D_FieldInt::TI_C_D_D_FieldInt(TInteractiveConsoleDebugDisplay* pMaster, const TString& fieldName, int& field, int valueTick) : TI_C_D_D_Field(pMaster, fieldName), m_field(field), m_valueTick(valueTick) // FUNCTION: SHH 0x102278c0 // STUB: SHH360 0x82322e70
+TI_C_D_D_FieldInt::TI_C_D_D_FieldInt(TInteractiveConsoleDebugDisplay* pMaster, const TString& fieldName, int& field, int valueTick) : TI_C_D_D_Field(pMaster, fieldName), m_field(field), m_valueTick(valueTick) // FUNCTION: SHH 0x102278c0 // FUNCTION: SHH360 0x82322e70
 {
 
 }
 
 
-TI_C_D_D_FieldInt::TI_C_D_D_FieldInt(TI_C_D_D_FieldInt& other) : TI_C_D_D_Field(other.m_pMaster, other.m_fieldName), m_field(other.m_field) // FUNCTION: SHH 0x10227900 // STUB: SHH360 0x8232d100
+TI_C_D_D_FieldInt::TI_C_D_D_FieldInt(TI_C_D_D_FieldInt& other) : TI_C_D_D_Field(other.m_pMaster, other.m_fieldName), m_field(other.m_field) // FUNCTION: SHH 0x10227900 // FUNCTION: SHH360 0x8232d100
 {
 	CopyThis(&other);
 }
 
-void TI_C_D_D_FieldInt::GetFieldToString(TString& fieldValue) const // FUNCTION: SHH 0x10227980 // STUB: SHH360 0x82322ee0
+void TI_C_D_D_FieldInt::GetFieldToString(TString& fieldValue) const // FUNCTION: SHH 0x10227980 // FUNCTION: SHH360 0x82322ee0
 {
 	fieldValue.Set("%i", m_field);
 }
 
-void TI_C_D_D_FieldInt::SetField(const TString& fieldValue) // FUNCTION: SHH 0x102279b0 // STUB: SHH360 0x82322f00
+void TI_C_D_D_FieldInt::SetField(const TString& fieldValue) // FUNCTION: SHH 0x102279b0 // FUNCTION: SHH360 0x82322f00
 {
 	m_field = fieldValue.ToInt();
 }
 
-TI_C_D_D_FieldInt& TI_C_D_D_FieldInt::operator=(TI_C_D_D_FieldInt& other) // FUNCTION: SHH 0x102279d0 // STUB: SHH360 0x82322f38
+TI_C_D_D_FieldInt& TI_C_D_D_FieldInt::operator=(TI_C_D_D_FieldInt& other) // FUNCTION: SHH 0x102279d0 // FUNCTION: SHH360 0x82322f38
 {
 	CopyThis(&other);
 	return *this;
 }
 
-void TI_C_D_D_FieldInt::CopyThis(TI_C_D_D_Base* other) // FUNCTION: SHH 0x10227a00 // STUB: SHH360 0x82329b78
+void TI_C_D_D_FieldInt::CopyThis(TI_C_D_D_Base* other) // FUNCTION: SHH 0x10227a00 // FUNCTION: SHH360 0x82329b78
 {
 	TI_C_D_D_Field::CopyThis(other);
 	TI_C_D_D_FieldInt* otr = rtti_cast<TI_C_D_D_FieldInt>(other);
@@ -1188,12 +1188,12 @@ void TI_C_D_D_FieldInt::CopyThis(TI_C_D_D_Base* other) // FUNCTION: SHH 0x10227a
 	m_valueTick = otr->m_valueTick;
 }
 
-void TI_C_D_D_FieldInt::ValueTickUp() // FUNCTION: SHH 0x10227a80 // STUB: SHH360 0x82322f78
+void TI_C_D_D_FieldInt::ValueTickUp() // FUNCTION: SHH 0x10227a80 // FUNCTION: SHH360 0x82322f78
 {
 	m_field += m_valueTick;
 }
 
-void TI_C_D_D_FieldInt::ValueTickDown() // FUNCTION: SHH 0x10227ab0 // STUB: SHH360 0x82322f90
+void TI_C_D_D_FieldInt::ValueTickDown() // FUNCTION: SHH 0x10227ab0 // FUNCTION: SHH360 0x82322f90
 {
 	m_field -= m_valueTick;
 }
@@ -1202,33 +1202,33 @@ void TI_C_D_D_FieldInt::ValueTickDown() // FUNCTION: SHH 0x10227ab0 // STUB: SHH
 
 
 
-TI_C_D_D_FieldTFlags::TI_C_D_D_FieldTFlags(TInteractiveConsoleDebugDisplay* pMaster, const TString& fieldName, unsigned int& field) : TI_C_D_D_Field(pMaster, fieldName), m_field(field) // FUNCTION: SHH 0x10227ae0 // STUB: SHH360 0x82322fa8
+TI_C_D_D_FieldTFlags::TI_C_D_D_FieldTFlags(TInteractiveConsoleDebugDisplay* pMaster, const TString& fieldName, unsigned int& field) : TI_C_D_D_Field(pMaster, fieldName), m_field(field) // FUNCTION: SHH 0x10227ae0 // FUNCTION: SHH360 0x82322fa8
 {
 
 }
 
 
-TI_C_D_D_FieldTFlags::TI_C_D_D_FieldTFlags(TI_C_D_D_FieldTFlags& other) : TI_C_D_D_Field(other.m_pMaster, other.m_fieldName), m_field(other.m_field) // FUNCTION: SHH 0x10227b20 // STUB: SHH360 0x8232d180
+TI_C_D_D_FieldTFlags::TI_C_D_D_FieldTFlags(TI_C_D_D_FieldTFlags& other) : TI_C_D_D_Field(other.m_pMaster, other.m_fieldName), m_field(other.m_field) // FUNCTION: SHH 0x10227b20 // FUNCTION: SHH360 0x8232d180
 {
 	CopyThis(&other);
 }
-void TI_C_D_D_FieldTFlags::GetFieldToString(TString& fieldValue) const // FUNCTION: SHH 0x10227ba0 // STUB: SHH360 0x82323028
+void TI_C_D_D_FieldTFlags::GetFieldToString(TString& fieldValue) const // FUNCTION: SHH 0x10227ba0 // FUNCTION: SHH360 0x82323028
 {
 	fieldValue.Set("%X", m_field);
 }
 
-void TI_C_D_D_FieldTFlags::SetField(const TString& fieldValue) // FUNCTION: SHH 0x10227bd0 // STUB: SHH360 0x82323048
+void TI_C_D_D_FieldTFlags::SetField(const TString& fieldValue) // FUNCTION: SHH 0x10227bd0 // FUNCTION: SHH360 0x82323048
 {
 
 }
 
-TI_C_D_D_FieldTFlags& TI_C_D_D_FieldTFlags::operator=(TI_C_D_D_FieldTFlags& other) // FUNCTION: SHH 0x10227be0 // STUB: SHH360 0x82323050
+TI_C_D_D_FieldTFlags& TI_C_D_D_FieldTFlags::operator=(TI_C_D_D_FieldTFlags& other) // FUNCTION: SHH 0x10227be0 // FUNCTION: SHH360 0x82323050
 {
 	CopyThis(&other);
 	return *this;
 }
 
-void TI_C_D_D_FieldTFlags::CopyThis(TI_C_D_D_Base* other) // FUNCTION: SHH 0x10227c10 // STUB: SHH360 0x82329c20
+void TI_C_D_D_FieldTFlags::CopyThis(TI_C_D_D_Base* other) // FUNCTION: SHH 0x10227c10 // FUNCTION: SHH360 0x82329c20
 {
 	TI_C_D_D_Field::CopyThis(other);
 	TI_C_D_D_FieldTFlags* otr = rtti_cast<TI_C_D_D_FieldTFlags>(other);
@@ -1240,34 +1240,34 @@ void TI_C_D_D_FieldTFlags::CopyThis(TI_C_D_D_Base* other) // FUNCTION: SHH 0x102
 
 
 
-TI_C_D_D_FieldPlong::TI_C_D_D_FieldPlong(TInteractiveConsoleDebugDisplay* pMaster, const TString& fieldName, unsigned char*& field) : TI_C_D_D_Field(pMaster, fieldName), m_field(field) // FUNCTION: SHH 0x10227c80 // STUB: SHH360 0x82323090
+TI_C_D_D_FieldPlong::TI_C_D_D_FieldPlong(TInteractiveConsoleDebugDisplay* pMaster, const TString& fieldName, unsigned char*& field) : TI_C_D_D_Field(pMaster, fieldName), m_field(field) // FUNCTION: SHH 0x10227c80 // FUNCTION: SHH360 0x82323090
 {
 
 }
 
 
-TI_C_D_D_FieldPlong::TI_C_D_D_FieldPlong(TI_C_D_D_FieldPlong& other) : TI_C_D_D_Field(other.m_pMaster, other.m_fieldName), m_field(other.m_field) // FUNCTION: SHH 0x10227cc0 // STUB: SHH360 0x8232d200
+TI_C_D_D_FieldPlong::TI_C_D_D_FieldPlong(TI_C_D_D_FieldPlong& other) : TI_C_D_D_Field(other.m_pMaster, other.m_fieldName), m_field(other.m_field) // FUNCTION: SHH 0x10227cc0 // FUNCTION: SHH360 0x8232d200
 {
 	CopyThis(&other);
 }
 
-void TI_C_D_D_FieldPlong::GetFieldToString(TString& fieldValue) const // FUNCTION: SHH 0x10227d40 // STUB: SHH360 0x82323110
+void TI_C_D_D_FieldPlong::GetFieldToString(TString& fieldValue) const // FUNCTION: SHH 0x10227d40 // FUNCTION: SHH360 0x82323110
 {
 	fieldValue.Set("%i", m_field);
 }
 
-void TI_C_D_D_FieldPlong::SetField(const TString& fieldValue) // FUNCTION: SHH 0x10227d70 // STUB: SHH360 0x82323130
+void TI_C_D_D_FieldPlong::SetField(const TString& fieldValue) // FUNCTION: SHH 0x10227d70 // FUNCTION: SHH360 0x82323130
 {
 
 }
 
-TI_C_D_D_FieldPlong& TI_C_D_D_FieldPlong::operator=(TI_C_D_D_FieldPlong& other) // FUNCTION: SHH 0x10227d80 // STUB: SHH360 0x82323138
+TI_C_D_D_FieldPlong& TI_C_D_D_FieldPlong::operator=(TI_C_D_D_FieldPlong& other) // FUNCTION: SHH 0x10227d80 // FUNCTION: SHH360 0x82323138
 {
 	CopyThis(&other);
 	return *this;
 }
 
-void TI_C_D_D_FieldPlong::CopyThis(TI_C_D_D_Base* other) // FUNCTION: SHH 0x10227db0 // STUB: SHH360 0x82329cc0
+void TI_C_D_D_FieldPlong::CopyThis(TI_C_D_D_Base* other) // FUNCTION: SHH 0x10227db0 // FUNCTION: SHH360 0x82329cc0
 {
 	TI_C_D_D_Field::CopyThis(other);
 	TI_C_D_D_FieldPlong* otr = rtti_cast<TI_C_D_D_FieldPlong>(other);
@@ -1279,36 +1279,36 @@ void TI_C_D_D_FieldPlong::CopyThis(TI_C_D_D_Base* other) // FUNCTION: SHH 0x1022
 
 
 
-TI_C_D_D_FieldFloat::TI_C_D_D_FieldFloat(TInteractiveConsoleDebugDisplay* pMaster, const TString& fieldName, float& field, float valueTick) : TI_C_D_D_Field(pMaster, fieldName), m_field(field), m_valueTick(valueTick) // FUNCTION: SHH 0x10227e20 // STUB: SHH360 0x82323178
+TI_C_D_D_FieldFloat::TI_C_D_D_FieldFloat(TInteractiveConsoleDebugDisplay* pMaster, const TString& fieldName, float& field, float valueTick) : TI_C_D_D_Field(pMaster, fieldName), m_field(field), m_valueTick(valueTick) // FUNCTION: SHH 0x10227e20 // FUNCTION: SHH360 0x82323178
 {
 
 }
 
 
-TI_C_D_D_FieldFloat::TI_C_D_D_FieldFloat(TI_C_D_D_FieldFloat& other) : TI_C_D_D_Field(other.m_pMaster, other.m_fieldName), m_field(other.m_field) // FUNCTION: SHH 0x10227e60 // STUB: SHH360 0x8232d280
+TI_C_D_D_FieldFloat::TI_C_D_D_FieldFloat(TI_C_D_D_FieldFloat& other) : TI_C_D_D_Field(other.m_pMaster, other.m_fieldName), m_field(other.m_field) // FUNCTION: SHH 0x10227e60 // FUNCTION: SHH360 0x8232d280
 {
 	CopyThis(&other);
 }
 
-void TI_C_D_D_FieldFloat::GetFieldToString(TString& fieldValue) const // FUNCTION: SHH 0x10227ee0 // STUB: SHH360 0x82323208
+void TI_C_D_D_FieldFloat::GetFieldToString(TString& fieldValue) const // FUNCTION: SHH 0x10227ee0 // FUNCTION: SHH360 0x82323208
 {
 	fieldValue.Set("%f", m_field);
 	RemoveTrailingZeros(fieldValue);
 }
 
-void TI_C_D_D_FieldFloat::SetField(const TString& fieldValue) // FUNCTION: SHH 0x10227f20 // STUB: SHH360 0x82323258
+void TI_C_D_D_FieldFloat::SetField(const TString& fieldValue) // FUNCTION: SHH 0x10227f20 // FUNCTION: SHH360 0x82323258
 {
 	m_field = fieldValue.ToFloat();
 	sm_fieldUpdated = true;
 
 }
-TI_C_D_D_FieldFloat& TI_C_D_D_FieldFloat::operator=(TI_C_D_D_FieldFloat& other) // FUNCTION: SHH 0x10227f50 // STUB: SHH360 0x823232a0
+TI_C_D_D_FieldFloat& TI_C_D_D_FieldFloat::operator=(TI_C_D_D_FieldFloat& other) // FUNCTION: SHH 0x10227f50 // FUNCTION: SHH360 0x823232a0
 {
 	CopyThis(&other);
 	return *this;
 }
 
-void TI_C_D_D_FieldFloat::CopyThis(TI_C_D_D_Base* other) // FUNCTION: SHH 0x10227f80 // STUB: SHH360 0x82329d60
+void TI_C_D_D_FieldFloat::CopyThis(TI_C_D_D_Base* other) // FUNCTION: SHH 0x10227f80 // FUNCTION: SHH360 0x82329d60
 {
 	TI_C_D_D_Field::CopyThis(other);
 	TI_C_D_D_FieldFloat* otr = rtti_cast<TI_C_D_D_FieldFloat>(other);
@@ -1317,12 +1317,12 @@ void TI_C_D_D_FieldFloat::CopyThis(TI_C_D_D_Base* other) // FUNCTION: SHH 0x1022
 	m_valueTick = otr->m_valueTick;
 }
 
-void TI_C_D_D_FieldFloat::ValueTickUp() // FUNCTION: SHH 0x10228000 // STUB: SHH360 0x823232e0
+void TI_C_D_D_FieldFloat::ValueTickUp() // FUNCTION: SHH 0x10228000 // FUNCTION: SHH360 0x823232e0
 {
 	m_field += m_valueTick;
 }
 
-void TI_C_D_D_FieldFloat::ValueTickDown() // FUNCTION: SHH 0x10228030 // STUB: SHH360 0x823232f8
+void TI_C_D_D_FieldFloat::ValueTickDown() // FUNCTION: SHH 0x10228030 // FUNCTION: SHH360 0x823232f8
 {
 	m_field -= m_valueTick;
 }
@@ -1331,34 +1331,34 @@ void TI_C_D_D_FieldFloat::ValueTickDown() // FUNCTION: SHH 0x10228030 // STUB: S
 
 
 
-TI_C_D_D_FieldDouble::TI_C_D_D_FieldDouble(TInteractiveConsoleDebugDisplay* pMaster, const TString& fieldName, double& field, double valueTick) : TI_C_D_D_Field(pMaster, fieldName), m_field(field), m_valueTick(valueTick) // FUNCTION: SHH 0x10228060 // STUB: SHH360 0x82323310
+TI_C_D_D_FieldDouble::TI_C_D_D_FieldDouble(TInteractiveConsoleDebugDisplay* pMaster, const TString& fieldName, double& field, double valueTick) : TI_C_D_D_Field(pMaster, fieldName), m_field(field), m_valueTick(valueTick) // FUNCTION: SHH 0x10228060 // FUNCTION: SHH360 0x82323310
 {
 
 }
 
 
-TI_C_D_D_FieldDouble::TI_C_D_D_FieldDouble(TI_C_D_D_FieldDouble& other) : TI_C_D_D_Field(other.m_pMaster, other.m_fieldName), m_field(other.m_field) // FUNCTION: SHH 0x102280a0 // STUB: SHH360 0x8232d300
+TI_C_D_D_FieldDouble::TI_C_D_D_FieldDouble(TI_C_D_D_FieldDouble& other) : TI_C_D_D_Field(other.m_pMaster, other.m_fieldName), m_field(other.m_field) // FUNCTION: SHH 0x102280a0 // FUNCTION: SHH360 0x8232d300
 {
 	CopyThis(&other);
 }
-void TI_C_D_D_FieldDouble::GetFieldToString(TString& fieldValue) const // FUNCTION: SHH 0x10228120 // STUB: SHH360 0x823233a0
+void TI_C_D_D_FieldDouble::GetFieldToString(TString& fieldValue) const // FUNCTION: SHH 0x10228120 // FUNCTION: SHH360 0x823233a0
 {
 	fieldValue.Set("%G", m_field);
 	RemoveTrailingZeros(fieldValue);
 }
 
-void TI_C_D_D_FieldDouble::SetField(const TString& fieldValue) // FUNCTION: SHH 0x10228160 // STUB: SHH360 0x823233f0
+void TI_C_D_D_FieldDouble::SetField(const TString& fieldValue) // FUNCTION: SHH 0x10228160 // FUNCTION: SHH360 0x823233f0
 {
 
 }
 
-TI_C_D_D_FieldDouble& TI_C_D_D_FieldDouble::operator=(TI_C_D_D_FieldDouble& other) // FUNCTION: SHH 0x10228170 // STUB: SHH360 0x823233f8
+TI_C_D_D_FieldDouble& TI_C_D_D_FieldDouble::operator=(TI_C_D_D_FieldDouble& other) // FUNCTION: SHH 0x10228170 // FUNCTION: SHH360 0x823233f8
 {
 	CopyThis(&other);
 	return *this;
 }
 
-void TI_C_D_D_FieldDouble::CopyThis(TI_C_D_D_Base* other) // FUNCTION: SHH 0x102281a0 // STUB: SHH360 0x82329e08
+void TI_C_D_D_FieldDouble::CopyThis(TI_C_D_D_Base* other) // FUNCTION: SHH 0x102281a0 // FUNCTION: SHH360 0x82329e08
 {
 	TI_C_D_D_Field::CopyThis(other);
 	TI_C_D_D_FieldDouble* otr = rtti_cast<TI_C_D_D_FieldDouble>(other);
@@ -1367,12 +1367,12 @@ void TI_C_D_D_FieldDouble::CopyThis(TI_C_D_D_Base* other) // FUNCTION: SHH 0x102
 	m_valueTick = otr->m_valueTick;
 }
 
-void TI_C_D_D_FieldDouble::ValueTickUp() // FUNCTION: SHH 0x10228220 // STUB: SHH360 0x82323438
+void TI_C_D_D_FieldDouble::ValueTickUp() // FUNCTION: SHH 0x10228220 // FUNCTION: SHH360 0x82323438
 {
 	m_field += m_valueTick;
 }
 
-void TI_C_D_D_FieldDouble::ValueTickDown() // FUNCTION: SHH 0x10228250 // STUB: SHH360 0x82323450
+void TI_C_D_D_FieldDouble::ValueTickDown() // FUNCTION: SHH 0x10228250 // FUNCTION: SHH360 0x82323450
 {
 	m_field -= m_valueTick;
 }
@@ -1381,35 +1381,35 @@ void TI_C_D_D_FieldDouble::ValueTickDown() // FUNCTION: SHH 0x10228250 // STUB: 
 
 
 
-TI_C_D_D_FieldUnit::TI_C_D_D_FieldUnit(TInteractiveConsoleDebugDisplay* pMaster, const TString& fieldName, float& field, float valueTick) : TI_C_D_D_Field(pMaster, fieldName), m_field(field), m_valueTick(valueTick) // FUNCTION: SHH 0x10228280 // STUB: SHH360 0x82323468
+TI_C_D_D_FieldUnit::TI_C_D_D_FieldUnit(TInteractiveConsoleDebugDisplay* pMaster, const TString& fieldName, float& field, float valueTick) : TI_C_D_D_Field(pMaster, fieldName), m_field(field), m_valueTick(valueTick) // FUNCTION: SHH 0x10228280 // FUNCTION: SHH360 0x82323468
 {
 
 }
 
 
-TI_C_D_D_FieldUnit::TI_C_D_D_FieldUnit(TI_C_D_D_FieldUnit& other) : TI_C_D_D_Field(other.m_pMaster, other.m_fieldName), m_field(other.m_field) // FUNCTION: SHH 0x102282c0 // STUB: SHH360 0x8232d380
+TI_C_D_D_FieldUnit::TI_C_D_D_FieldUnit(TI_C_D_D_FieldUnit& other) : TI_C_D_D_Field(other.m_pMaster, other.m_fieldName), m_field(other.m_field) // FUNCTION: SHH 0x102282c0 // FUNCTION: SHH360 0x8232d380
 {
 	CopyThis(&other);
 }
-void TI_C_D_D_FieldUnit::GetFieldToString(TString& fieldValue) const // FUNCTION: SHH 0x10228340 // STUB: SHH360 0x823234f8
+void TI_C_D_D_FieldUnit::GetFieldToString(TString& fieldValue) const // FUNCTION: SHH 0x10228340 // FUNCTION: SHH360 0x823234f8
 {
 	fieldValue.Set("%f", m_field);
 	RemoveTrailingZeros(fieldValue);
 }
 
-void TI_C_D_D_FieldUnit::SetField(const TString& fieldValue) // FUNCTION: SHH 0x10228380 // STUB: SHH360 0x82323548
+void TI_C_D_D_FieldUnit::SetField(const TString& fieldValue) // FUNCTION: SHH 0x10228380 // FUNCTION: SHH360 0x82323548
 {
 	m_field = fieldValue.ToFloat();
 	m_field = MClamp(m_field, 0.0f, 1.0f);
 }
 
-TI_C_D_D_FieldUnit& TI_C_D_D_FieldUnit::operator=(TI_C_D_D_FieldUnit& other) // FUNCTION: SHH 0x10228420 // STUB: SHH360 0x823235b8
+TI_C_D_D_FieldUnit& TI_C_D_D_FieldUnit::operator=(TI_C_D_D_FieldUnit& other) // FUNCTION: SHH 0x10228420 // FUNCTION: SHH360 0x823235b8
 {
 	CopyThis(&other);
 	return *this;
 }
 
-void TI_C_D_D_FieldUnit::CopyThis(TI_C_D_D_Base* other) // FUNCTION: SHH 0x10228450 // STUB: SHH360 0x82329eb0
+void TI_C_D_D_FieldUnit::CopyThis(TI_C_D_D_Base* other) // FUNCTION: SHH 0x10228450 // FUNCTION: SHH360 0x82329eb0
 {
 	TI_C_D_D_Field::CopyThis(other);
 	TI_C_D_D_FieldUnit* otr = rtti_cast<TI_C_D_D_FieldUnit>(other);
@@ -1434,18 +1434,18 @@ void TI_C_D_D_FieldUnit::CopyThis(TI_C_D_D_Base* other) // FUNCTION: SHH 0x10228
 
 
 
-TI_C_D_D_FieldBool::TI_C_D_D_FieldBool(TInteractiveConsoleDebugDisplay* pMaster, const TString& fieldName, bool& field) : TI_C_D_D_Field(pMaster, fieldName), m_field(field) // FUNCTION: SHH 0x10228630 // STUB: SHH360 0x823236b8
+TI_C_D_D_FieldBool::TI_C_D_D_FieldBool(TInteractiveConsoleDebugDisplay* pMaster, const TString& fieldName, bool& field) : TI_C_D_D_Field(pMaster, fieldName), m_field(field) // FUNCTION: SHH 0x10228630 // FUNCTION: SHH360 0x823236b8
 {
 
 }
 
 
-TI_C_D_D_FieldBool::TI_C_D_D_FieldBool(TI_C_D_D_FieldBool& other) : TI_C_D_D_Field(other.m_pMaster, other.m_fieldName), m_field(other.m_field) // FUNCTION: SHH 0x10228670 // STUB: SHH360 0x8232d400
+TI_C_D_D_FieldBool::TI_C_D_D_FieldBool(TI_C_D_D_FieldBool& other) : TI_C_D_D_Field(other.m_pMaster, other.m_fieldName), m_field(other.m_field) // FUNCTION: SHH 0x10228670 // FUNCTION: SHH360 0x8232d400
 {
 	CopyThis(&other);
 }
 
-void TI_C_D_D_FieldBool::GetFieldToString(TString& fieldValue) const // FUNCTION: SHH 0x102286f0 // STUB: SHH360 0x82323738
+void TI_C_D_D_FieldBool::GetFieldToString(TString& fieldValue) const // FUNCTION: SHH 0x102286f0 // FUNCTION: SHH360 0x82323738
 {
 	if (m_field)
 		fieldValue.Set("TRUE");
@@ -1457,7 +1457,7 @@ void TI_C_D_D_FieldBool::GetFieldToString(TString& fieldValue) const // FUNCTION
 
 
 
-void TI_C_D_D_FieldBool::SetField(const TString& fieldValue) // FUNCTION: SHH 0x10228730 // STUB: SHH360 0x82323768
+void TI_C_D_D_FieldBool::SetField(const TString& fieldValue) // FUNCTION: SHH 0x10228730 // FUNCTION: SHH360 0x82323768
 {
 	if (fieldValue.Length() > 0 && (fieldValue[0] == 't' || fieldValue[0] == 'T'))
 		m_field = true;
@@ -1470,12 +1470,12 @@ void TI_C_D_D_FieldBool::SetField(const TString& fieldValue) // FUNCTION: SHH 0x
 
 
 }
-TI_C_D_D_FieldBool& TI_C_D_D_FieldBool::operator=(TI_C_D_D_FieldBool& other) // FUNCTION: SHH 0x10228790 // STUB: SHH360 0x823237e0
+TI_C_D_D_FieldBool& TI_C_D_D_FieldBool::operator=(TI_C_D_D_FieldBool& other) // FUNCTION: SHH 0x10228790 // FUNCTION: SHH360 0x823237e0
 {
 	CopyThis(&other);
 	return *this;
 }
-void TI_C_D_D_FieldBool::CopyThis(TI_C_D_D_Base* other) // FUNCTION: SHH 0x102287c0 // STUB: SHH360 0x82329f58
+void TI_C_D_D_FieldBool::CopyThis(TI_C_D_D_Base* other) // FUNCTION: SHH 0x102287c0 // FUNCTION: SHH360 0x82329f58
 {
 	TI_C_D_D_Field::CopyThis(other);
 	TI_C_D_D_FieldBool* otr = rtti_cast<TI_C_D_D_FieldBool>(other);
@@ -1487,17 +1487,17 @@ void TI_C_D_D_FieldBool::CopyThis(TI_C_D_D_Base* other) // FUNCTION: SHH 0x10228
 
 
 
-TI_C_D_D_FieldTString::TI_C_D_D_FieldTString(TInteractiveConsoleDebugDisplay* pMaster, const TString& fieldName, TString& field) : TI_C_D_D_Field(pMaster, fieldName), m_field(field) // FUNCTION: SHH 0x10228830 // STUB: SHH360 0x82323820
+TI_C_D_D_FieldTString::TI_C_D_D_FieldTString(TInteractiveConsoleDebugDisplay* pMaster, const TString& fieldName, TString& field) : TI_C_D_D_Field(pMaster, fieldName), m_field(field) // FUNCTION: SHH 0x10228830 // FUNCTION: SHH360 0x82323820
 {
 
 }
 
 
-TI_C_D_D_FieldTString::TI_C_D_D_FieldTString(TI_C_D_D_FieldTString& other) : TI_C_D_D_Field(other.m_pMaster, other.m_fieldName), m_field(other.m_field) // FUNCTION: SHH 0x10228870 // STUB: SHH360 0x8232d480
+TI_C_D_D_FieldTString::TI_C_D_D_FieldTString(TI_C_D_D_FieldTString& other) : TI_C_D_D_Field(other.m_pMaster, other.m_fieldName), m_field(other.m_field) // FUNCTION: SHH 0x10228870 // FUNCTION: SHH360 0x8232d480
 {
 	CopyThis(&other);
 }
-void TI_C_D_D_FieldTString::GetFieldToString(TString& fieldValue) const // FUNCTION: SHH 0x102288f0 // STUB: SHH360 0x823238a0
+void TI_C_D_D_FieldTString::GetFieldToString(TString& fieldValue) const // FUNCTION: SHH 0x102288f0 // FUNCTION: SHH360 0x823238a0
 {
 	if (!m_field.IsEmpty())
 		fieldValue = m_field;
@@ -1509,18 +1509,18 @@ void TI_C_D_D_FieldTString::GetFieldToString(TString& fieldValue) const // FUNCT
 
 }
 
-void TI_C_D_D_FieldTString::SetField(const TString& fieldValue) // FUNCTION: SHH 0x10228960 // STUB: SHH360 0x82323918
+void TI_C_D_D_FieldTString::SetField(const TString& fieldValue) // FUNCTION: SHH 0x10228960 // FUNCTION: SHH360 0x82323918
 {
 	m_field = fieldValue;
 }
 
-TI_C_D_D_FieldTString& TI_C_D_D_FieldTString::operator=(TI_C_D_D_FieldTString& other) // FUNCTION: SHH 0x10228980 // STUB: SHH360 0x82323920
+TI_C_D_D_FieldTString& TI_C_D_D_FieldTString::operator=(TI_C_D_D_FieldTString& other) // FUNCTION: SHH 0x10228980 // FUNCTION: SHH360 0x82323920
 {
 	CopyThis(&other);
 	return *this;
 }
 
-void TI_C_D_D_FieldTString::CopyThis(TI_C_D_D_Base* other) // FUNCTION: SHH 0x102289b0 // STUB: SHH360 0x82329ff8
+void TI_C_D_D_FieldTString::CopyThis(TI_C_D_D_Base* other) // FUNCTION: SHH 0x102289b0 // FUNCTION: SHH360 0x82329ff8
 {
 	TI_C_D_D_Field::CopyThis(other);
 	TI_C_D_D_FieldTString* otr = rtti_cast<TI_C_D_D_FieldTString>(other);
@@ -1532,17 +1532,17 @@ void TI_C_D_D_FieldTString::CopyThis(TI_C_D_D_Base* other) // FUNCTION: SHH 0x10
 
 
 
-TI_C_D_D_FieldTIDString::TI_C_D_D_FieldTIDString(TInteractiveConsoleDebugDisplay* pMaster, const TString& fieldName, TIDString& field) : TI_C_D_D_Field(pMaster, fieldName), m_field(field) // FUNCTION: SHH 0x10228a20 // STUB: SHH360 0x82323960
+TI_C_D_D_FieldTIDString::TI_C_D_D_FieldTIDString(TInteractiveConsoleDebugDisplay* pMaster, const TString& fieldName, TIDString& field) : TI_C_D_D_Field(pMaster, fieldName), m_field(field) // FUNCTION: SHH 0x10228a20 // FUNCTION: SHH360 0x82323960
 {
 
 }
 
 
-TI_C_D_D_FieldTIDString::TI_C_D_D_FieldTIDString(TI_C_D_D_FieldTIDString& other) : TI_C_D_D_Field(other.m_pMaster, other.m_fieldName), m_field(other.m_field) // FUNCTION: SHH 0x10228a60 // STUB: SHH360 0x8232d500
+TI_C_D_D_FieldTIDString::TI_C_D_D_FieldTIDString(TI_C_D_D_FieldTIDString& other) : TI_C_D_D_Field(other.m_pMaster, other.m_fieldName), m_field(other.m_field) // FUNCTION: SHH 0x10228a60 // FUNCTION: SHH360 0x8232d500
 {
 	CopyThis(&other);
 }
-void TI_C_D_D_FieldTIDString::GetFieldToString(TString& fieldValue) const // FUNCTION: SHH 0x10228ae0 // STUB: SHH360 0x823239e0
+void TI_C_D_D_FieldTIDString::GetFieldToString(TString& fieldValue) const // FUNCTION: SHH 0x10228ae0 // FUNCTION: SHH360 0x823239e0
 {
 	if (!m_field.IsEmpty())
 		fieldValue = m_field.ToString();
@@ -1554,18 +1554,18 @@ void TI_C_D_D_FieldTIDString::GetFieldToString(TString& fieldValue) const // FUN
 
 }
 
-void TI_C_D_D_FieldTIDString::SetField(const TString& fieldValue) // FUNCTION: SHH 0x10228b90 // STUB: SHH360 0x82323a70
+void TI_C_D_D_FieldTIDString::SetField(const TString& fieldValue) // FUNCTION: SHH 0x10228b90 // FUNCTION: SHH360 0x82323a70
 {
 	m_field = TIDString(fieldValue);
 }
 
-TI_C_D_D_FieldTIDString& TI_C_D_D_FieldTIDString::operator=(TI_C_D_D_FieldTIDString& other) // FUNCTION: SHH 0x10228c00 // STUB: SHH360 0x82323ab8
+TI_C_D_D_FieldTIDString& TI_C_D_D_FieldTIDString::operator=(TI_C_D_D_FieldTIDString& other) // FUNCTION: SHH 0x10228c00 // FUNCTION: SHH360 0x82323ab8
 {
 	CopyThis(&other);
 	return *this;
 }
 
-void TI_C_D_D_FieldTIDString::CopyThis(TI_C_D_D_Base* other) // FUNCTION: SHH 0x10228c30 // STUB: SHH360 0x8232a098
+void TI_C_D_D_FieldTIDString::CopyThis(TI_C_D_D_Base* other) // FUNCTION: SHH 0x10228c30 // FUNCTION: SHH360 0x8232a098
 {
 	TI_C_D_D_Field::CopyThis(other);
 	TI_C_D_D_FieldTIDString* otr = rtti_cast<TI_C_D_D_FieldTIDString>(other);
@@ -1581,7 +1581,7 @@ TI_C_D_D_ElementEdit::TI_C_D_D_ElementEdit(TInteractiveConsoleDebugDisplay* pMas
 	  m_inputScrollRightCommands(pMaster), m_inputScrollLeftCommands(pMaster), m_selectInputCommands(pMaster),
 	  m_keyboard(pMaster), m_spacing(0), m_focus(0), m_editColor(255, 255, 255, 255), m_editPrefix(""),
 	  m_cursor(""), m_cursorPosition(0), m_beginningOfUserSelection(0), m_bUserSelectedText(false),
-	  m_backspace(pMaster), m_bDrawParent(true) // FUNCTION: SHH 0x10228ca0 // STUB: SHH360 0x823305c0
+	  m_backspace(pMaster), m_bDrawParent(true) // FUNCTION: SHH 0x10228ca0 // FUNCTION: SHH360 0x823305c0
 {
 	m_bCanHaveFocus = true;
 	m_dUserFields.Clear();
@@ -1593,7 +1593,7 @@ TI_C_D_D_ElementEdit::TI_C_D_D_ElementEdit(TInteractiveConsoleDebugDisplay* pMas
 
 
 
-TI_C_D_D_ElementEdit::TI_C_D_D_ElementEdit(TI_C_D_D_ElementEdit& other) : TI_C_D_D_Element(other.m_pMaster), m_startEditCommands(other.m_pMaster), m_endEditCommands(other.m_pMaster), m_cancelEditCommands(other.m_pMaster), m_upCommands(other.m_pMaster), m_downCommands(other.m_pMaster), m_inputScrollRightCommands(other.m_pMaster), m_inputScrollLeftCommands(other.m_pMaster), m_selectInputCommands(other.m_pMaster), m_keyboard(other.m_pMaster), m_backspace(other.m_pMaster) // FUNCTION: SHH 0x10228ef0 // STUB: SHH360 0x82330728
+TI_C_D_D_ElementEdit::TI_C_D_D_ElementEdit(TI_C_D_D_ElementEdit& other) : TI_C_D_D_Element(other.m_pMaster), m_startEditCommands(other.m_pMaster), m_endEditCommands(other.m_pMaster), m_cancelEditCommands(other.m_pMaster), m_upCommands(other.m_pMaster), m_downCommands(other.m_pMaster), m_inputScrollRightCommands(other.m_pMaster), m_inputScrollLeftCommands(other.m_pMaster), m_selectInputCommands(other.m_pMaster), m_keyboard(other.m_pMaster), m_backspace(other.m_pMaster) // FUNCTION: SHH 0x10228ef0 // FUNCTION: SHH360 0x82330728
 {	CopyThis(&other);
 	m_backspace.AddCommand(DIK_BACK);
 }
@@ -1604,7 +1604,7 @@ TI_C_D_D_ElementEdit::~TI_C_D_D_ElementEdit() // FUNCTION: SHH 0x102290d0 // STU
 }
 
 
-void TI_C_D_D_ElementEdit::TickDoInput() // FUNCTION: SHH 0x10229220 // STUB: SHH360 0x8232a138
+void TI_C_D_D_ElementEdit::TickDoInput() // FUNCTION: SHH 0x10229220 // FUNCTION: SHH360 0x8232a138
 {	ASSERTMSG(!m_bEditing || (m_bFocus && m_bEditing), TErrorString("TI_C_D_D_ElementEdit was editing and now doesn't have focus this should not happen"));
 	ASSERT(!(m_bEditing && GoToNextElement()));
 
@@ -1787,7 +1787,7 @@ void TI_C_D_D_ElementEdit::TickDoInput() // FUNCTION: SHH 0x10229220 // STUB: SH
 	ASSERT(!(m_bEditing && GoToNextElement()));
 }
 
-void TI_C_D_D_ElementEdit::TickDrawFields() // FUNCTION: SHH 0x10229d70 // STUB: SHH360 0x82333538
+void TI_C_D_D_ElementEdit::TickDrawFields() // FUNCTION: SHH 0x10229d70 // FUNCTION: SHH360 0x82333538
 {
 	if (!GetDrawThis())
 		return;
@@ -1913,7 +1913,7 @@ void TI_C_D_D_ElementEdit::TickDrawFields() // FUNCTION: SHH 0x10229d70 // STUB:
 
 
 
-void TI_C_D_D_ElementEdit::Tick() // FUNCTION: SHH 0x1022a700 // STUB: SHH360 0x82323af8
+void TI_C_D_D_ElementEdit::Tick() // FUNCTION: SHH 0x1022a700 // FUNCTION: SHH360 0x82323af8
 {
 	if (!m_bDrawThis)
 		return;
@@ -1985,7 +1985,7 @@ void TI_C_D_D_ElementEdit::SetStandardControllerInput(TI_C_D_D_ElementEdit* grou
 	group->AddDownCommand(STANDARD_CONTROLLER_DOWN);
 }
 
-void TI_C_D_D_ElementEdit::SetStandardKeyboardInput(TI_C_D_D_ElementEdit* group) // FUNCTION: SHH 0x1022aaf0 // STUB: SHH360 0x82330840
+void TI_C_D_D_ElementEdit::SetStandardKeyboardInput(TI_C_D_D_ElementEdit* group) // FUNCTION: SHH 0x1022aaf0 // FUNCTION: SHH360 0x82330840
 {
 	group->AddCancelCommand(DIK_ESCAPE);
 	group->AddEndCommand(DIK_RETURN);
@@ -2005,7 +2005,7 @@ void TI_C_D_D_ElementEdit::SetStandardKeyboardInput(TI_C_D_D_ElementEdit* group)
 
 
 
-void TI_C_D_D_ElementEdit::EnableEdit(bool enable) // FUNCTION: SHH 0x1022abf0 // STUB: SHH360 0x82323cd0
+void TI_C_D_D_ElementEdit::EnableEdit(bool enable) // FUNCTION: SHH 0x1022abf0 // FUNCTION: SHH360 0x82323cd0
 {
 	m_upCommands.SetEnabled(enable);
 	m_downCommands.SetEnabled(enable);
@@ -2016,7 +2016,7 @@ void TI_C_D_D_ElementEdit::EnableEdit(bool enable) // FUNCTION: SHH 0x1022abf0 /
 	m_inputScrollLeftCommands.SetEnabled(enable);
 }
 
-void TI_C_D_D_ElementEdit::SetMasterDisplay(TInteractiveConsoleDebugDisplay* pMaster) // FUNCTION: SHH 0x1022ac60 // STUB: SHH360 0x8232a708
+void TI_C_D_D_ElementEdit::SetMasterDisplay(TInteractiveConsoleDebugDisplay* pMaster) // FUNCTION: SHH 0x1022ac60 // FUNCTION: SHH360 0x8232a708
 {
 	ASSERT(!m_bEditing);
 	m_pMaster = pMaster;
@@ -2030,12 +2030,12 @@ void TI_C_D_D_ElementEdit::SetMasterDisplay(TInteractiveConsoleDebugDisplay* pMa
 }
 
 
-int TI_C_D_D_ElementEdit::GetNumberOfLines() const // FUNCTION: SHH 0x1022ad80 // STUB: SHH360 0x82327bb8
+int TI_C_D_D_ElementEdit::GetNumberOfLines() const // FUNCTION: SHH 0x1022ad80 // FUNCTION: SHH360 0x82327bb8
 {
 	return m_dUserFields.Length() + TI_C_D_D_Element::GetNumberOfLines();
 }
 
-TI_C_D_D_ElementEdit& TI_C_D_D_ElementEdit::operator=(TI_C_D_D_ElementEdit& other) // FUNCTION: SHH 0x1022adb0 // STUB: SHH360 0x82323cf0
+TI_C_D_D_ElementEdit& TI_C_D_D_ElementEdit::operator=(TI_C_D_D_ElementEdit& other) // FUNCTION: SHH 0x1022adb0 // FUNCTION: SHH360 0x82323cf0
 {
 	CopyThis(&other);
 	return *this;
@@ -2043,7 +2043,7 @@ TI_C_D_D_ElementEdit& TI_C_D_D_ElementEdit::operator=(TI_C_D_D_ElementEdit& othe
 
 
 
-void TI_C_D_D_ElementEdit::CopyThis(TI_C_D_D_Base* other) // FUNCTION: SHH 0x1022ade0 // STUB: SHH360 0x8232d660
+void TI_C_D_D_ElementEdit::CopyThis(TI_C_D_D_Base* other) // FUNCTION: SHH 0x1022ade0 // FUNCTION: SHH360 0x8232d660
 {	TI_C_D_D_Element::CopyThis(other);
 	DeleteAllFields();
 	TI_C_D_D_ElementEdit* otr = rtti_cast<TI_C_D_D_ElementEdit>(other);
@@ -2075,7 +2075,7 @@ TI_C_D_D_ElementGroup::TI_C_D_D_ElementGroup(TInteractiveConsoleDebugDisplay* pM
 	: TI_C_D_D_Element(pMaster), m_focus(0),
 	  m_upCommands(pMaster), m_downCommands(pMaster), m_collapseCommands(pMaster), m_expandCommands(pMaster),
 	  m_elementIndent(0), m_collapsedPrefix(""), m_expandedPrefix(""), m_bCollapsable(false),
-	  m_bCollapsed(true), m_bDrawParent(true), m_pFilterByStringFunction(0), m_pFilterByFunction(0), m_keyboard(m_pMaster) // FUNCTION: SHH 0x1022aff0 // STUB: SHH360 0x8232d858
+	  m_bCollapsed(true), m_bDrawParent(true), m_pFilterByStringFunction(0), m_pFilterByFunction(0), m_keyboard(m_pMaster) // FUNCTION: SHH 0x1022aff0 // FUNCTION: SHH360 0x8232d858
 {
 	m_dpElements.Clear();
 	m_bCanHaveFocus = true;
@@ -2084,7 +2084,7 @@ TI_C_D_D_ElementGroup::TI_C_D_D_ElementGroup(TInteractiveConsoleDebugDisplay* pM
 
 TI_C_D_D_ElementGroup::TI_C_D_D_ElementGroup(TI_C_D_D_ElementGroup& other)
 	: TI_C_D_D_Element(other.m_pMaster), m_upCommands(other.m_pMaster), m_downCommands(other.m_pMaster),
-	  m_collapseCommands(other.m_pMaster), m_expandCommands(other.m_pMaster), m_keyboard(other.m_pMaster) // FUNCTION: SHH 0x1022b180 // STUB: SHH360 0x82331ba8
+	  m_collapseCommands(other.m_pMaster), m_expandCommands(other.m_pMaster), m_keyboard(other.m_pMaster) // FUNCTION: SHH 0x1022b180 // FUNCTION: SHH360 0x82331ba8
 {
 	CopyThis(&other);
 }
@@ -2094,7 +2094,7 @@ TI_C_D_D_ElementGroup::~TI_C_D_D_ElementGroup() // FUNCTION: SHH 0x1022b2a0 // S
 	DeleteAllElements();
 }
 
-bool TI_C_D_D_ElementGroup::Init() // FUNCTION: SHH 0x1022b390 // STUB: SHH360 0x8232a860
+bool TI_C_D_D_ElementGroup::Init() // FUNCTION: SHH 0x1022b390 // FUNCTION: SHH360 0x8232a860
 {
 	for (int i = m_dpElements.Length() - 1; i >= 0; --i)
 	{
@@ -2106,7 +2106,7 @@ bool TI_C_D_D_ElementGroup::Init() // FUNCTION: SHH 0x1022b390 // STUB: SHH360 0
 
 
 
-void TI_C_D_D_ElementGroup::DeleteAllElements() // FUNCTION: SHH 0x1022b400 // STUB: SHH360 0x8232da80
+void TI_C_D_D_ElementGroup::DeleteAllElements() // FUNCTION: SHH 0x1022b400 // FUNCTION: SHH360 0x8232da80
 {
 	for (int i = m_dpElements.Length() - 1; i >= 0; --i)
 		delete m_dpElements[i];
@@ -2241,7 +2241,7 @@ void TI_C_D_D_ElementGroup::DeleteAllElements() // FUNCTION: SHH 0x1022b400 // S
 
 
 
-void TI_C_D_D_ElementGroup::TickDoInput() // FUNCTION: SHH 0x1022baf0 // STUB: SHH360 0x8232a930
+void TI_C_D_D_ElementGroup::TickDoInput() // FUNCTION: SHH 0x1022baf0 // FUNCTION: SHH360 0x8232a930
 {
 	if (m_bFocus)
 	{
@@ -2321,7 +2321,7 @@ void TI_C_D_D_ElementGroup::TickDoInput() // FUNCTION: SHH 0x1022baf0 // STUB: S
 
 
 
-void TI_C_D_D_ElementGroup::TickDoFilter() // FUNCTION: SHH 0x1022bf60 // STUB: SHH360 0x8232ad10
+void TI_C_D_D_ElementGroup::TickDoFilter() // FUNCTION: SHH 0x1022bf60 // FUNCTION: SHH360 0x8232ad10
 {	if (m_pFilterByStringFunction)
 	{
 		if (m_bFocus)
@@ -2357,7 +2357,7 @@ void TI_C_D_D_ElementGroup::TickDoFilter() // FUNCTION: SHH 0x1022bf60 // STUB: 
 	}
 }
 
-void TI_C_D_D_ElementGroup::Tick() // FUNCTION: SHH 0x1022c120 // STUB: SHH360 0x82323d30
+void TI_C_D_D_ElementGroup::Tick() // FUNCTION: SHH 0x1022c120 // FUNCTION: SHH360 0x82323d30
 {
 	if (!m_bDrawThis || TickCollapsedOrNoElementsInput())
 		return;
@@ -2395,7 +2395,7 @@ void TI_C_D_D_ElementGroup::SetStandardControllerInput(TI_C_D_D_ElementGroup* gr
 	group->AddCollapseCommand(STANDARD_CONTROLLER_LEFT);
 }
 
-void TI_C_D_D_ElementGroup::SetStandardKeyboardInput(TI_C_D_D_ElementGroup* group) // FUNCTION: SHH 0x1022c330 // STUB: SHH360 0x823308f0
+void TI_C_D_D_ElementGroup::SetStandardKeyboardInput(TI_C_D_D_ElementGroup* group) // FUNCTION: SHH 0x1022c330 // FUNCTION: SHH360 0x823308f0
 {
 	group->AddUpCommand(DIK_UP);
 	group->AddDownCommand(DIK_DOWN);
@@ -2464,12 +2464,12 @@ void TI_C_D_D_ElementGroup::SetStandardKeyboardInput(TI_C_D_D_ElementGroup* grou
 
 
 
-int TI_C_D_D_ElementGroup::GetNumberOfLines() const // FUNCTION: SHH 0x1022c6e0 // STUB: SHH360 0x82327c00
+int TI_C_D_D_ElementGroup::GetNumberOfLines() const // FUNCTION: SHH 0x1022c6e0 // FUNCTION: SHH360 0x82327c00
 {
 	return m_dpElements.Length() + TI_C_D_D_Element::GetNumberOfLines();
 }
 
-TI_C_D_D_ElementGroup& TI_C_D_D_ElementGroup::operator=(TI_C_D_D_ElementGroup& other) // FUNCTION: SHH 0x1022c710 // STUB: SHH360 0x82323dc0
+TI_C_D_D_ElementGroup& TI_C_D_D_ElementGroup::operator=(TI_C_D_D_ElementGroup& other) // FUNCTION: SHH 0x1022c710 // FUNCTION: SHH360 0x82323dc0
 {
 	CopyThis(&other);
 	return *this;
@@ -2477,7 +2477,7 @@ TI_C_D_D_ElementGroup& TI_C_D_D_ElementGroup::operator=(TI_C_D_D_ElementGroup& o
 
 
 
-void TI_C_D_D_ElementGroup::CopyThis(TI_C_D_D_Base* other) // FUNCTION: SHH 0x1022c740 // STUB: SHH360 0x82331028
+void TI_C_D_D_ElementGroup::CopyThis(TI_C_D_D_Base* other) // FUNCTION: SHH 0x1022c740 // FUNCTION: SHH360 0x82331028
 {	TI_C_D_D_Element::CopyThis(other);
 	DeleteAllElements();
 	TI_C_D_D_ElementGroup* otr = rtti_cast<TI_C_D_D_ElementGroup>(other);
@@ -2500,7 +2500,7 @@ void TI_C_D_D_ElementGroup::CopyThis(TI_C_D_D_Base* other) // FUNCTION: SHH 0x10
 	m_keyboard = otr->m_keyboard;
 }
 
-TI_C_D_D_Element* TI_C_D_D_ElementGroup::GetFocusElement() // FUNCTION: SHH 0x1022c8e0 // STUB: SHH360 0x8232b5a8
+TI_C_D_D_Element* TI_C_D_D_ElementGroup::GetFocusElement() // FUNCTION: SHH 0x1022c8e0 // FUNCTION: SHH360 0x8232b5a8
 {
 	if (m_dpElements.Length() > 0 && ((m_bCollapsable && !m_bCollapsed) || !m_bCollapsable))
 		return m_dpElements[m_focus];
@@ -2508,7 +2508,7 @@ TI_C_D_D_Element* TI_C_D_D_ElementGroup::GetFocusElement() // FUNCTION: SHH 0x10
 	return 0;
 }
 
-void TI_C_D_D_ElementGroup::SetFocusElement(const TI_C_D_D_Element* pElement) // FUNCTION: SHH 0x1022c950 // STUB: SHH360 0x8232b618
+void TI_C_D_D_ElementGroup::SetFocusElement(const TI_C_D_D_Element* pElement) // FUNCTION: SHH 0x1022c950 // FUNCTION: SHH360 0x8232b618
 {
 	for (int i = m_dpElements.Length() - 1; i >= 0; --i)
 	{
@@ -2519,17 +2519,17 @@ void TI_C_D_D_ElementGroup::SetFocusElement(const TI_C_D_D_Element* pElement) //
 
 
 
-void TI_C_D_D_ElementGroup::SortElements(int (*pComparisionFunction)(TI_C_D_D_Element* const*, TI_C_D_D_Element* const*)) // FUNCTION: SHH 0x1022c9b0 // STUB: SHH360 0x8232b6c8
+void TI_C_D_D_ElementGroup::SortElements(int (*pComparisionFunction)(TI_C_D_D_Element* const*, TI_C_D_D_Element* const*)) // FUNCTION: SHH 0x1022c9b0 // FUNCTION: SHH360 0x8232b6c8
 {
 	m_dpElements.Sort(pComparisionFunction);
 }
 
-int TI_C_D_D_ElementGroup::SortElementsByTextField(TI_C_D_D_Element* const* e1, TI_C_D_D_Element* const* e2) // FUNCTION: SHH 0x1022c9d0 // STUB: SHH360 0x82323e00
+int TI_C_D_D_ElementGroup::SortElementsByTextField(TI_C_D_D_Element* const* e1, TI_C_D_D_Element* const* e2) // FUNCTION: SHH 0x1022c9d0 // FUNCTION: SHH360 0x82323e00
 {
 	return StrICmp(*(*e1)->GetText(), *(*e2)->GetText());
 }
 
-bool TI_C_D_D_ElementGroup::FilterElementsByTextField(TI_C_D_D_Element* pElement, const TString& partialString) // FUNCTION: SHH 0x1022ca10 // STUB: SHH360 0x82323e18
+bool TI_C_D_D_ElementGroup::FilterElementsByTextField(TI_C_D_D_Element* pElement, const TString& partialString) // FUNCTION: SHH 0x1022ca10 // FUNCTION: SHH360 0x82323e18
 {
 	if (pElement->GetText().Length() >= partialString.Length())
 	{
@@ -2542,7 +2542,7 @@ bool TI_C_D_D_ElementGroup::FilterElementsByTextField(TI_C_D_D_Element* pElement
 
 
 TI_C_D_D_ElementToggle::TI_C_D_D_ElementToggle(TInteractiveConsoleDebugDisplay* pMaster, const TString& name, bool& toggle)
-	: TI_C_D_D_Element(pMaster), m_toggleCommand(pMaster), m_on(toggle), m_bDisplayFieldValue(true) // FUNCTION: SHH 0x1022ca50 // STUB: SHH360 0x8232db68
+	: TI_C_D_D_Element(pMaster), m_toggleCommand(pMaster), m_on(toggle), m_bDisplayFieldValue(true) // FUNCTION: SHH 0x1022ca50 // FUNCTION: SHH360 0x8232db68
 {
 	m_text = name;
 	m_bCanHaveFocus = true;
@@ -2550,7 +2550,7 @@ TI_C_D_D_ElementToggle::TI_C_D_D_ElementToggle(TInteractiveConsoleDebugDisplay* 
 
 
 
-void TI_C_D_D_ElementToggle::Tick() // FUNCTION: SHH 0x1022cae0 // STUB: SHH360 0x82334128
+void TI_C_D_D_ElementToggle::Tick() // FUNCTION: SHH 0x1022cae0 // FUNCTION: SHH360 0x82334128
 {	if (!m_bDrawThis)
 		return;
 
@@ -2572,7 +2572,7 @@ void TI_C_D_D_ElementToggle::Tick() // FUNCTION: SHH 0x1022cae0 // STUB: SHH360 
 
 	EndDrawSameLine();
 }
-void TI_C_D_D_ElementToggle::SetStandardKeyboardInput(TI_C_D_D_ElementToggle* toggle) // FUNCTION: SHH 0x1022cca0 // STUB: SHH360 0x82330948
+void TI_C_D_D_ElementToggle::SetStandardKeyboardInput(TI_C_D_D_ElementToggle* toggle) // FUNCTION: SHH 0x1022cca0 // FUNCTION: SHH360 0x82330948
 {
 	toggle->AddToggleCommand(DIK_RETURN);
 	toggle->AddToggleCommand(DIK_NUMPADENTER);
@@ -2599,7 +2599,7 @@ void TI_C_D_D_ElementToggle::SetStandard(TI_C_D_D_ElementToggle* toggle, bool bU
 }
 
 
-void TI_C_D_D_ElementToggle::SetMasterDisplay(TInteractiveConsoleDebugDisplay* pMaster) // FUNCTION: SHH 0x1022cdb0 // STUB: SHH360 0x82323f00
+void TI_C_D_D_ElementToggle::SetMasterDisplay(TInteractiveConsoleDebugDisplay* pMaster) // FUNCTION: SHH 0x1022cdb0 // FUNCTION: SHH360 0x82323f00
 {
 	TI_C_D_D_Element::SetMasterDisplay(pMaster);
 	m_toggleCommand.SetMasterDisplay(pMaster);
@@ -2610,13 +2610,13 @@ void TI_C_D_D_ElementToggle::SetMasterDisplay(TInteractiveConsoleDebugDisplay* p
 
 TI_C_D_D_ElementToggleFlags::TI_C_D_D_ElementToggleFlags(TInteractiveConsoleDebugDisplay* pMaster, const TString& toggleGroupName, unsigned int& flags)
 	: TI_C_D_D_Element(pMaster), m_toggleCommand(pMaster), m_upCommand(pMaster), m_downCommand(pMaster),
-	  m_flags(flags), m_focus(0), m_flagIndent(0), m_bMutuallyExclusive(false), m_bDisplayFieldValue(true) // FUNCTION: SHH 0x1022cde0 // STUB: SHH360 0x8232f100
+	  m_flags(flags), m_focus(0), m_flagIndent(0), m_bMutuallyExclusive(false), m_bDisplayFieldValue(true) // FUNCTION: SHH 0x1022cde0 // FUNCTION: SHH360 0x8232f100
 {
 	m_bCanHaveFocus = true;
 	m_text = toggleGroupName;
 }
 
-void TI_C_D_D_ElementToggleFlags::Tick() // FUNCTION: SHH 0x1022ced0 // STUB: SHH360 0x82334260
+void TI_C_D_D_ElementToggleFlags::Tick() // FUNCTION: SHH 0x1022ced0 // FUNCTION: SHH360 0x82334260
 {
 	if (!m_bDrawThis)
 		return;
@@ -2694,7 +2694,7 @@ void TI_C_D_D_ElementToggleFlags::Tick() // FUNCTION: SHH 0x1022ced0 // STUB: SH
 
 
 
-void TI_C_D_D_ElementToggleFlags::SetStandardKeyboardInput(TI_C_D_D_ElementToggleFlags* toggle) // FUNCTION: SHH 0x1022d380 // STUB: SHH360 0x82330988
+void TI_C_D_D_ElementToggleFlags::SetStandardKeyboardInput(TI_C_D_D_ElementToggleFlags* toggle) // FUNCTION: SHH 0x1022d380 // FUNCTION: SHH360 0x82330988
 {
 	toggle->AddDownCommand(DIK_DOWN);
 	toggle->AddUpCommand(DIK_UP);
@@ -2727,7 +2727,7 @@ void TI_C_D_D_ElementToggleFlags::SetStandard(TI_C_D_D_ElementToggleFlags* toggl
 
 
 
-void TI_C_D_D_ElementToggleFlags::SetMasterDisplay(TInteractiveConsoleDebugDisplay* pMaster) // FUNCTION: SHH 0x1022d4c0 // STUB: SHH360 0x82323fa8
+void TI_C_D_D_ElementToggleFlags::SetMasterDisplay(TInteractiveConsoleDebugDisplay* pMaster) // FUNCTION: SHH 0x1022d4c0 // FUNCTION: SHH360 0x82323fa8
 {
 	TI_C_D_D_Element::SetMasterDisplay(pMaster);
 	m_downCommand.SetMasterDisplay(pMaster);
@@ -2740,13 +2740,13 @@ void TI_C_D_D_ElementToggleFlags::SetMasterDisplay(TInteractiveConsoleDebugDispl
 
 TI_C_D_D_ElementToggleFlagsByte::TI_C_D_D_ElementToggleFlagsByte(TInteractiveConsoleDebugDisplay* pMaster, const TString& toggleGroupName, unsigned char& flags)
 	: TI_C_D_D_Element(pMaster), m_toggleCommand(pMaster), m_upCommand(pMaster), m_downCommand(pMaster),
-	  m_flags(flags), m_focus(0), m_flagIndent(0), m_bMutuallyExclusive(false), m_bDisplayFieldValue(true) // FUNCTION: SHH 0x1022d520 // STUB: SHH360 0x8232f3c8
+	  m_flags(flags), m_focus(0), m_flagIndent(0), m_bMutuallyExclusive(false), m_bDisplayFieldValue(true) // FUNCTION: SHH 0x1022d520 // FUNCTION: SHH360 0x8232f3c8
 {
 	m_bCanHaveFocus = true;
 	m_text = toggleGroupName;
 }
 
-void TI_C_D_D_ElementToggleFlagsByte::Tick() // FUNCTION: SHH 0x1022d610 // STUB: SHH360 0x82334590
+void TI_C_D_D_ElementToggleFlagsByte::Tick() // FUNCTION: SHH 0x1022d610 // FUNCTION: SHH360 0x82334590
 {
 	if (!m_bDrawThis)
 		return;
@@ -2824,7 +2824,7 @@ void TI_C_D_D_ElementToggleFlagsByte::Tick() // FUNCTION: SHH 0x1022d610 // STUB
 
 
 
-void TI_C_D_D_ElementToggleFlagsByte::SetStandardKeyboardInput(TI_C_D_D_ElementToggleFlagsByte* toggle) // FUNCTION: SHH 0x1022dad0 // STUB: SHH360 0x823309e8
+void TI_C_D_D_ElementToggleFlagsByte::SetStandardKeyboardInput(TI_C_D_D_ElementToggleFlagsByte* toggle) // FUNCTION: SHH 0x1022dad0 // FUNCTION: SHH360 0x823309e8
 {
 	toggle->AddDownCommand(DIK_DOWN);
 	toggle->AddUpCommand(DIK_UP);
@@ -2857,7 +2857,7 @@ void TI_C_D_D_ElementToggleFlagsByte::SetStandard(TI_C_D_D_ElementToggleFlagsByt
 
 
 
-void TI_C_D_D_ElementToggleFlagsByte::SetMasterDisplay(TInteractiveConsoleDebugDisplay* pMaster) // FUNCTION: SHH 0x1022dc10 // STUB: SHH360 0x823240b0
+void TI_C_D_D_ElementToggleFlagsByte::SetMasterDisplay(TInteractiveConsoleDebugDisplay* pMaster) // FUNCTION: SHH 0x1022dc10 // FUNCTION: SHH360 0x823240b0
 {
 	TI_C_D_D_Element::SetMasterDisplay(pMaster);
 	m_downCommand.SetMasterDisplay(pMaster);
@@ -2871,7 +2871,7 @@ void TI_C_D_D_ElementToggleFlagsByte::SetMasterDisplay(TInteractiveConsoleDebugD
 TI_C_D_D_ElementToggleEnum::TI_C_D_D_ElementToggleEnum(TInteractiveConsoleDebugDisplay* pMaster, const TString& toggleGroupName, unsigned int& flags, const char** enumNames, unsigned int enumBase)
 	: TI_C_D_D_Element(pMaster), m_toggleCommand(pMaster), m_upCommand(pMaster), m_downCommand(pMaster),
 	  m_enum(flags), m_enumBase(enumBase), m_enumNames(enumNames), m_focus(0),
-	  m_enumIndent(0), m_selectedColor(255, 255, 255, 255) // FUNCTION: SHH 0x1022dc70 // STUB: SHH360 0x8232dd20
+	  m_enumIndent(0), m_selectedColor(255, 255, 255, 255) // FUNCTION: SHH 0x1022dc70 // FUNCTION: SHH360 0x8232dd20
 {
 	ASSERT(m_enumNames);
 	m_bCanHaveFocus = true;
@@ -2881,7 +2881,7 @@ TI_C_D_D_ElementToggleEnum::TI_C_D_D_ElementToggleEnum(TInteractiveConsoleDebugD
 	}
 }
 
-void TI_C_D_D_ElementToggleEnum::Tick() // FUNCTION: SHH 0x1022ddf0 // STUB: SHH360 0x823348c0
+void TI_C_D_D_ElementToggleEnum::Tick() // FUNCTION: SHH 0x1022ddf0 // FUNCTION: SHH360 0x823348c0
 {
 	if (!m_bDrawThis)
 		return;
@@ -2951,7 +2951,7 @@ void TI_C_D_D_ElementToggleEnum::Tick() // FUNCTION: SHH 0x1022ddf0 // STUB: SHH
 
 
 
-void TI_C_D_D_ElementToggleEnum::SetStandardKeyboardInput(TI_C_D_D_ElementToggleEnum* toggle) // FUNCTION: SHH 0x1022e270 // STUB: SHH360 0x82330a48
+void TI_C_D_D_ElementToggleEnum::SetStandardKeyboardInput(TI_C_D_D_ElementToggleEnum* toggle) // FUNCTION: SHH 0x1022e270 // FUNCTION: SHH360 0x82330a48
 {
 	toggle->AddDownCommand(DIK_DOWN);
 	toggle->AddUpCommand(DIK_UP);
@@ -2985,7 +2985,7 @@ void TI_C_D_D_ElementToggleEnum::SetStandard(TI_C_D_D_ElementToggleEnum* toggle,
 
 
 
-void TI_C_D_D_ElementToggleEnum::SetMasterDisplay(TInteractiveConsoleDebugDisplay* pMaster) // FUNCTION: SHH 0x1022e3d0 // STUB: SHH360 0x823241b8
+void TI_C_D_D_ElementToggleEnum::SetMasterDisplay(TInteractiveConsoleDebugDisplay* pMaster) // FUNCTION: SHH 0x1022e3d0 // FUNCTION: SHH360 0x823241b8
 {
 	TI_C_D_D_Element::SetMasterDisplay(pMaster);
 	m_downCommand.SetMasterDisplay(pMaster);
@@ -3067,7 +3067,7 @@ TInteractiveConsoleDebugDisplay::TInteractiveConsoleDebugDisplay() : m_pMainGrou
 }
 
 
-bool TInteractiveConsoleDebugDisplay::DrawLine(const TString& text, const int indent, const TColor& color, bool bDrawSameLine) // FUNCTION: SHH 0x1022e920 // STUB: SHH360 0x823332d0
+bool TInteractiveConsoleDebugDisplay::DrawLine(const TString& text, const int indent, const TColor& color, bool bDrawSameLine) // FUNCTION: SHH 0x1022e920 // FUNCTION: SHH360 0x823332d0
 {
 	TI_C_D_D_LineEntry newEntry;
 	newEntry.m_text = text;
@@ -3092,7 +3092,7 @@ bool TInteractiveConsoleDebugDisplay::DrawLine(const TString& text, const int in
 }
 
 
-void TInteractiveConsoleDebugDisplay::CreateMainGroup(TI_C_D_D_ElementGroup* pMainGroup) // FUNCTION: SHH 0x1022ea30 // STUB: SHH360 0x82331f98
+void TInteractiveConsoleDebugDisplay::CreateMainGroup(TI_C_D_D_ElementGroup* pMainGroup) // FUNCTION: SHH 0x1022ea30 // FUNCTION: SHH360 0x82331f98
 {	ASSERTMSG(!m_pMainGroup, TErrorString("Error TInteractiveConsoleDebugDisplay trying to create a main group when one is already created"));
 
 	m_pMainGroup = pMainGroup;
@@ -3125,7 +3125,7 @@ bool TInteractiveConsoleDebugDisplay::Init() // FUNCTION: SHH 0x1022ec30 // STUB
 	return true;
 }
 
-void TInteractiveConsoleDebugDisplay::ErrorMessage(const TString& errorMessage, int numberOfTicks) // FUNCTION: SHH 0x1022ec90 // STUB: SHH360 0x82330b28
+void TInteractiveConsoleDebugDisplay::ErrorMessage(const TString& errorMessage, int numberOfTicks) // FUNCTION: SHH 0x1022ec90 // FUNCTION: SHH360 0x82330b28
 {
 	TI_C_D_D_ErrorMessage newError;
 	newError.m_counter = 0;
@@ -3147,7 +3147,7 @@ void TInteractiveConsoleDebugDisplay::DrawDebugInfoResizeThis(const TRectangle& 
 }
 
 
-void TInteractiveConsoleDebugDisplay::DrawDebugInfoResetParams() // FUNCTION: SHH 0x1022ee30 // STUB: SHH360 0x823320e8
+void TInteractiveConsoleDebugDisplay::DrawDebugInfoResetParams() // FUNCTION: SHH 0x1022ee30 // FUNCTION: SHH360 0x823320e8
 {	ASSERT(!m_bDrawSameLine);
 	m_bInputUsed = false || m_bIgnoreInput; // R36: retail tests a constant false ahead of m_bIgnoreInput
 	m_bGoToNextElement = false;
@@ -3155,7 +3155,7 @@ void TInteractiveConsoleDebugDisplay::DrawDebugInfoResetParams() // FUNCTION: SH
 	m_startScroll = 0;
 	m_dLines.Clear();
 }
-void TInteractiveConsoleDebugDisplay::DrawDebugInfoLines(const TRectangle& rectangle, const TVector2& textExtent) // FUNCTION: SHH 0x1022eed0 // STUB: SHH360 0x8232b6e0
+void TInteractiveConsoleDebugDisplay::DrawDebugInfoLines(const TRectangle& rectangle, const TVector2& textExtent) // FUNCTION: SHH 0x1022eed0 // FUNCTION: SHH360 0x8232b6e0
 {
 	int numberOfLinesPrinted = 0;
 	if (!m_secondaryTitle.m_text.IsEmpty() && m_bDrawSecondaryTitle != false)
@@ -3213,7 +3213,7 @@ void TInteractiveConsoleDebugDisplay::DrawDebugInfoLines(const TRectangle& recta
 
 
 
-void TInteractiveConsoleDebugDisplay::DrawDebugInfoTickMainGroup() // FUNCTION: SHH 0x1022f3c0 // STUB: SHH360 0x82324428
+void TInteractiveConsoleDebugDisplay::DrawDebugInfoTickMainGroup() // FUNCTION: SHH 0x1022f3c0 // FUNCTION: SHH360 0x82324428
 {
 	if (m_pMainGroup)
 		m_pMainGroup->Tick();
@@ -3222,7 +3222,7 @@ void TInteractiveConsoleDebugDisplay::DrawDebugInfoTickMainGroup() // FUNCTION: 
 
 
 
-void TInteractiveConsoleDebugDisplay::DrawDebugInfoErrorMessages(const TRectangle& rectangle, const TVector2& textExtent) // FUNCTION: SHH 0x1022f3f0 // STUB: SHH360 0x8232fce8
+void TInteractiveConsoleDebugDisplay::DrawDebugInfoErrorMessages(const TRectangle& rectangle, const TVector2& textExtent) // FUNCTION: SHH 0x1022f3f0 // FUNCTION: SHH360 0x8232fce8
 {	if (!m_bDrawText)
 		return;
 
@@ -3242,7 +3242,7 @@ void TInteractiveConsoleDebugDisplay::DrawDebugInfoErrorMessages(const TRectangl
 		}
 	}
 }
-void TInteractiveConsoleDebugDisplay::DrawDebugInfo(const TRectangle& rectangle, const TVector2& textExtent) // FUNCTION: SHH 0x1022f5b0 // STUB: SHH360 0x82324450
+void TInteractiveConsoleDebugDisplay::DrawDebugInfo(const TRectangle& rectangle, const TVector2& textExtent) // FUNCTION: SHH 0x1022f5b0 // FUNCTION: SHH360 0x82324450
 {
 	if (!m_pMainGroup)
 		return;
@@ -3259,7 +3259,7 @@ void TInteractiveConsoleDebugDisplay::DrawDebugInfo(const TRectangle& rectangle,
 
 
 
-void TInteractiveConsoleDebugDisplay::Reset() // FUNCTION: SHH 0x1022f630 // STUB: SHH360 0x82332160
+void TInteractiveConsoleDebugDisplay::Reset() // FUNCTION: SHH 0x1022f630 // FUNCTION: SHH360 0x82332160
 {	if (m_pMainGroup)
 	{
 		delete m_pMainGroup;
@@ -3276,7 +3276,7 @@ void TInteractiveConsoleDebugDisplay::Reset() // FUNCTION: SHH 0x1022f630 // STU
 }
 
 
-void TInteractiveConsoleDebugDisplay::SetWindowPosition(const TVector2& windowPosition) // FUNCTION: SHH 0x1022f700 // STUB: SHH360 0x823244f0
+void TInteractiveConsoleDebugDisplay::SetWindowPosition(const TVector2& windowPosition) // FUNCTION: SHH 0x1022f700 // FUNCTION: SHH360 0x823244f0
 {	m_position = windowPosition;
 	m_position.x = MMax(m_position.x, 0.0);
 	m_position.y = MMax(m_position.y, 0.0);
@@ -3284,37 +3284,37 @@ void TInteractiveConsoleDebugDisplay::SetWindowPosition(const TVector2& windowPo
 	pWindow->ResizeWindow((int)m_position.x, (int)m_position.y, (int)pWindow->GetExtent().x, (int)pWindow->GetExtent().y);
 }
 
-const TString& TInteractiveConsoleDebugDisplay::GetDisplayName() // FUNCTION: SHH 0x1022f800 // STUB: SHH360 0x823245e0
+const TString& TInteractiveConsoleDebugDisplay::GetDisplayName() // FUNCTION: SHH 0x1022f800 // FUNCTION: SHH360 0x823245e0
 {
 	TConsoleWindow* pWindow = static_cast<TConsoleWindow*>(m_hDbgWnd);
 	return pWindow->GetDisplayName();
 }
 
-void TInteractiveConsoleDebugDisplay::SetDisplayName(const TString& name) // FUNCTION: SHH 0x1022f820 // STUB: SHH360 0x823245f0
+void TInteractiveConsoleDebugDisplay::SetDisplayName(const TString& name) // FUNCTION: SHH 0x1022f820 // FUNCTION: SHH360 0x823245f0
 {
 	static_cast<TConsoleWindow*>(m_hDbgWnd)->SetDisplayName(name);
 }
 
 
-void TInteractiveConsoleDebugDisplay::AddSecondaryTitle(const TString& secondaryTitle, const TColor& color) // FUNCTION: SHH 0x1022f850 // STUB: SHH360 0x82324600
+void TInteractiveConsoleDebugDisplay::AddSecondaryTitle(const TString& secondaryTitle, const TColor& color) // FUNCTION: SHH 0x1022f850 // FUNCTION: SHH360 0x82324600
 {
 	m_secondaryTitle.m_text = secondaryTitle;
 	m_secondaryTitle.m_color = color;
 }
 
-const TString& TInteractiveConsoleDebugDisplay::GetSecondaryTitle() // FUNCTION: SHH 0x1022f880 // STUB: SHH360 0x82324660
+const TString& TInteractiveConsoleDebugDisplay::GetSecondaryTitle() // FUNCTION: SHH 0x1022f880 // FUNCTION: SHH360 0x82324660
 {
 	return m_secondaryTitle.m_text;
 }
 
-void TInteractiveConsoleDebugDisplay::SetStyle(unsigned int ulStyle) // FUNCTION: SHH 0x1022f8a0 // STUB: SHH360 0x82324668
+void TInteractiveConsoleDebugDisplay::SetStyle(unsigned int ulStyle) // FUNCTION: SHH 0x1022f8a0 // FUNCTION: SHH360 0x82324668
 {
 	TConsoleWindow* pWindow = static_cast<TConsoleWindow*>(m_hDbgWnd);
 	pWindow->SetStyle(ulStyle);
 }
 
 
-void TInteractiveConsoleDebugDisplay::SetFocus(bool bFocus) // FUNCTION: SHH 0x1022f8d0 // STUB: SHH360 0x82324680
+void TInteractiveConsoleDebugDisplay::SetFocus(bool bFocus) // FUNCTION: SHH 0x1022f8d0 // FUNCTION: SHH360 0x82324680
 {
 	m_pMainGroup->SetFocus(bFocus);
 }
@@ -3371,7 +3371,7 @@ bool TTestDisplay::Init() // FUNCTION: SHH 0x1022fd50 // STUB: SHH360 0x82331698
 }
 
 
-void TTestDisplay::DrawDebugInfo(const TRectangle& rectangle, const TVector2& textExtent) // FUNCTION: SHH 0x1022ff80 // STUB: SHH360 0x823246b0
+void TTestDisplay::DrawDebugInfo(const TRectangle& rectangle, const TVector2& textExtent) // FUNCTION: SHH 0x1022ff80 // FUNCTION: SHH360 0x823246b0
 {	bool oldFlag = m_flag; unsigned int oldFlags = m_flags; TInteractiveConsoleDebugDisplay::DrawDebugInfo(rectangle, textExtent);
 	if (oldFlag != m_flag) { int breakHere = 54; breakHere++; } // R36: test display, a place for a breakpoint
 	if (oldFlags != m_flags) { int breakHere = 54; breakHere++; }
@@ -3393,31 +3393,31 @@ struct TI_C_D_D_Field;
 struct TI_C_D_D_Element;
 
 // FUNCTION: SHH 0x10235f50 ?Clear@?$TArray@E@@QAEXXZ
-// FUNCTION: SHH 0x10235fd0 ??0?$TArray@PAUTI_C_D_D_Field@@@@QAE@XZ // STUB: SHH360 0x82324730
-// FUNCTION: SHH 0x10236050 ??1?$TArray@PAUTI_C_D_D_Field@@@@UAE@XZ // STUB: SHH360 0x8232bda8
-// FUNCTION: SHH 0x10236140 ?Clear@?$TArray@PAUTI_C_D_D_Field@@@@QAEXXZ // STUB: SHH360 0x8232be20
-// FUNCTION: SHH 0x102361c0 ?OnHeapSwitch@?$TArray@PAUTI_C_D_D_Field@@@@UAEXXZ // STUB: SHH360 0x82324788
-// FUNCTION: SHH 0x10236200 ?OnHeapReset@?$TArray@PAUTI_C_D_D_Field@@@@UAEXXZ // STUB: SHH360 0x8232be68
-// FUNCTION: SHH 0x102362c0 ?Remove@?$TArray@PAUTI_C_D_D_Field@@@@QAE_NH@Z // STUB: SHH360 0x8232df78
-// FUNCTION: SHH 0x10236330 ??0?$TArray@PAUTI_C_D_D_Element@@@@QAE@XZ // STUB: SHH360 0x823247a8
-// FUNCTION: SHH 0x102363b0 ??1?$TArray@PAUTI_C_D_D_Element@@@@UAE@XZ // STUB: SHH360 0x8232bed0
-// FUNCTION: SHH 0x10236580 ?Clear@?$TArray@PAUTI_C_D_D_Element@@@@QAEXXZ // STUB: SHH360 0x8232bf48
-// FUNCTION: SHH 0x10236600 ?OnHeapSwitch@?$TArray@PAUTI_C_D_D_Element@@@@UAEXXZ // STUB: SHH360 0x82324800
-// FUNCTION: SHH 0x10236640 ?OnHeapReset@?$TArray@PAUTI_C_D_D_Element@@@@UAEXXZ // STUB: SHH360 0x8232bf90
-// FUNCTION: SHH 0x10236700 ?Add@?$TArray@PAUTI_C_D_D_Element@@@@QAEHABQAUTI_C_D_D_Element@@@Z // STUB: SHH360 0x8232f738
-// FUNCTION: SHH 0x10236860 ?Sort@?$TArray@PAUTI_C_D_D_Element@@@@QAEXP6AHPBQAUTI_C_D_D_Element@@0@Z@Z // STUB: SHH360 0x82327c68
-// FUNCTION: SHH 0x10238410 ??_G?$TArray@PAUTI_C_D_D_Field@@@@UAEPAXI@Z // STUB: SHH360 0x8232c170
-// FUNCTION: SHH 0x10238450 ??_G?$TArray@PAUTI_C_D_D_Element@@@@UAEPAXI@Z // STUB: SHH360 0x8232c1c0
+// FUNCTION: SHH 0x10235fd0 ??0?$TArray@PAUTI_C_D_D_Field@@@@QAE@XZ // FUNCTION: SHH360 0x82324730
+// FUNCTION: SHH 0x10236050 ??1?$TArray@PAUTI_C_D_D_Field@@@@UAE@XZ // FUNCTION: SHH360 0x8232bda8
+// FUNCTION: SHH 0x10236140 ?Clear@?$TArray@PAUTI_C_D_D_Field@@@@QAEXXZ // FUNCTION: SHH360 0x8232be20
+// FUNCTION: SHH 0x102361c0 ?OnHeapSwitch@?$TArray@PAUTI_C_D_D_Field@@@@UAEXXZ // FUNCTION: SHH360 0x82324788
+// FUNCTION: SHH 0x10236200 ?OnHeapReset@?$TArray@PAUTI_C_D_D_Field@@@@UAEXXZ // FUNCTION: SHH360 0x8232be68
+// FUNCTION: SHH 0x102362c0 ?Remove@?$TArray@PAUTI_C_D_D_Field@@@@QAE_NH@Z // FUNCTION: SHH360 0x8232df78
+// FUNCTION: SHH 0x10236330 ??0?$TArray@PAUTI_C_D_D_Element@@@@QAE@XZ // FUNCTION: SHH360 0x823247a8
+// FUNCTION: SHH 0x102363b0 ??1?$TArray@PAUTI_C_D_D_Element@@@@UAE@XZ // FUNCTION: SHH360 0x8232bed0
+// FUNCTION: SHH 0x10236580 ?Clear@?$TArray@PAUTI_C_D_D_Element@@@@QAEXXZ // FUNCTION: SHH360 0x8232bf48
+// FUNCTION: SHH 0x10236600 ?OnHeapSwitch@?$TArray@PAUTI_C_D_D_Element@@@@UAEXXZ // FUNCTION: SHH360 0x82324800
+// FUNCTION: SHH 0x10236640 ?OnHeapReset@?$TArray@PAUTI_C_D_D_Element@@@@UAEXXZ // FUNCTION: SHH360 0x8232bf90
+// FUNCTION: SHH 0x10236700 ?Add@?$TArray@PAUTI_C_D_D_Element@@@@QAEHABQAUTI_C_D_D_Element@@@Z // FUNCTION: SHH360 0x8232f738
+// FUNCTION: SHH 0x10236860 ?Sort@?$TArray@PAUTI_C_D_D_Element@@@@QAEXP6AHPBQAUTI_C_D_D_Element@@0@Z@Z // FUNCTION: SHH360 0x82327c68
+// FUNCTION: SHH 0x10238410 ??_G?$TArray@PAUTI_C_D_D_Field@@@@UAEPAXI@Z // FUNCTION: SHH360 0x8232c170
+// FUNCTION: SHH 0x10238450 ??_G?$TArray@PAUTI_C_D_D_Element@@@@UAEPAXI@Z // FUNCTION: SHH360 0x8232c1c0
 // FUNCTION: SHH 0x10238590 ?At@?$TArray@E@@QBEABEH@Z
-// FUNCTION: SHH 0x10238680 ?Reset@?$TArray@PAUTI_C_D_D_Element@@@@QAEXXZ // STUB: SHH360 0x8232c260
-// FUNCTION: SHH 0x10238730 ?At@?$TArray@PAUTI_C_D_D_Element@@@@QAEAAPAUTI_C_D_D_Element@@H@Z // STUB: SHH360 0x82324d48
-// FUNCTION: SHH 0x102388b0 ?Erase@?$TArray@PAUTI_C_D_D_Element@@@@QAEXPAPAUTI_C_D_D_Element@@0@Z // STUB: SHH360 0x8232c2c8
-// FUNCTION: SHH 0x10238990 ?Sort@?$TArray@PAUTI_C_D_D_Element@@@@QAEXHHP6AHPBQAUTI_C_D_D_Element@@0@Z@Z // STUB: SHH360 0x82324dd0
-// FUNCTION: SHH 0x10238aa0 ?Expand@?$TArray@PAUTI_C_D_D_Element@@@@AAEXH@Z // STUB: SHH360 0x8232e378
-// FUNCTION: SHH 0x10238b40 ?MoveToNewBuffer@?$TArray@PAUTI_C_D_D_Element@@@@AAEXXZ // STUB: SHH360 0x8232c370
-// FUNCTION: SHH 0x10239e60 ?SetAllocLength@?$TArray@PAUTI_C_D_D_Element@@@@QAEXH@Z // STUB: SHH360 0x8232c460
-// FUNCTION: SHH 0x1023a010 ?Allocate@?$TArray@PAUTI_C_D_D_Element@@@@CAPAPAUTI_C_D_D_Element@@H@Z // STUB: SHH360 0x82325278
-// FUNCTION: SHH 0x1023a060 ??$Add@PBQAUTI_C_D_D_Element@@@?$TArray@PAUTI_C_D_D_Element@@@@QAEXPBQAUTI_C_D_D_Element@@0@Z // STUB: SHH360 0x8232f9d0
+// FUNCTION: SHH 0x10238680 ?Reset@?$TArray@PAUTI_C_D_D_Element@@@@QAEXXZ // FUNCTION: SHH360 0x8232c260
+// FUNCTION: SHH 0x10238730 ?At@?$TArray@PAUTI_C_D_D_Element@@@@QAEAAPAUTI_C_D_D_Element@@H@Z // FUNCTION: SHH360 0x82324d48
+// FUNCTION: SHH 0x102388b0 ?Erase@?$TArray@PAUTI_C_D_D_Element@@@@QAEXPAPAUTI_C_D_D_Element@@0@Z // FUNCTION: SHH360 0x8232c2c8
+// FUNCTION: SHH 0x10238990 ?Sort@?$TArray@PAUTI_C_D_D_Element@@@@QAEXHHP6AHPBQAUTI_C_D_D_Element@@0@Z@Z // FUNCTION: SHH360 0x82324dd0
+// FUNCTION: SHH 0x10238aa0 ?Expand@?$TArray@PAUTI_C_D_D_Element@@@@AAEXH@Z // FUNCTION: SHH360 0x8232e378
+// FUNCTION: SHH 0x10238b40 ?MoveToNewBuffer@?$TArray@PAUTI_C_D_D_Element@@@@AAEXXZ // FUNCTION: SHH360 0x8232c370
+// FUNCTION: SHH 0x10239e60 ?SetAllocLength@?$TArray@PAUTI_C_D_D_Element@@@@QAEXH@Z // FUNCTION: SHH360 0x8232c460
+// FUNCTION: SHH 0x1023a010 ?Allocate@?$TArray@PAUTI_C_D_D_Element@@@@CAPAPAUTI_C_D_D_Element@@H@Z // FUNCTION: SHH360 0x82325278
+// FUNCTION: SHH 0x1023a060 ??$Add@PBQAUTI_C_D_D_Element@@@?$TArray@PAUTI_C_D_D_Element@@@@QAEXPBQAUTI_C_D_D_Element@@0@Z // FUNCTION: SHH360 0x8232f9d0
 
 template void TArray<unsigned char>::Clear();
 template TArray<TI_C_D_D_Field*>::TArray();
@@ -3443,130 +3443,130 @@ template void TArray<TI_C_D_D_Element*>::MoveToNewBuffer();
 template void TArray<TI_C_D_D_Element*>::SetAllocLength(int);
 template TI_C_D_D_Element** TArray<TI_C_D_D_Element*>::Allocate(int);
 template void TArray<TI_C_D_D_Element*>::Add<TI_C_D_D_Element* const*>(TI_C_D_D_Element* const*, TI_C_D_D_Element* const*);
-// FUNCTION: SHH 0x10238820 ?Add@?$TArray@PAUTI_C_D_D_Element@@@@QAEXABU1@@Z // STUB: SHH360 0x82330080
+// FUNCTION: SHH 0x10238820 ?Add@?$TArray@PAUTI_C_D_D_Element@@@@QAEXABU1@@Z // FUNCTION: SHH360 0x82330080
 template void TArray<TI_C_D_D_Element*>::Add(TArray<TI_C_D_D_Element*> const&);
-// FUNCTION: SHH 0x102364a0 ??4?$TArray@PAUTI_C_D_D_Element@@@@QAEAAU0@ABU0@@Z // STUB: SHH360 0x82330b80
+// FUNCTION: SHH 0x102364a0 ??4?$TArray@PAUTI_C_D_D_Element@@@@QAEAAU0@ABU0@@Z // FUNCTION: SHH360 0x82330b80
 template TArray<TI_C_D_D_Element*>& TArray<TI_C_D_D_Element*>::operator=(TArray<TI_C_D_D_Element*> const&);
 
-// FUNCTION: SHH 0x10236890 ??0?$TArray@UTI_C_D_D_LineEntry@TInteractiveConsoleDebugDisplay@@@@QAE@XZ // STUB: SHH360 0x82324828
+// FUNCTION: SHH 0x10236890 ??0?$TArray@UTI_C_D_D_LineEntry@TInteractiveConsoleDebugDisplay@@@@QAE@XZ // FUNCTION: SHH360 0x82324828
 template TArray<TInteractiveConsoleDebugDisplay::TI_C_D_D_LineEntry>::TArray();
-// FUNCTION: SHH 0x10236910 ??1?$TArray@UTI_C_D_D_LineEntry@TInteractiveConsoleDebugDisplay@@@@UAE@XZ // STUB: SHH360 0x8232dfd8
+// FUNCTION: SHH 0x10236910 ??1?$TArray@UTI_C_D_D_LineEntry@TInteractiveConsoleDebugDisplay@@@@UAE@XZ // FUNCTION: SHH360 0x8232dfd8
 template TArray<TInteractiveConsoleDebugDisplay::TI_C_D_D_LineEntry>::~TArray();
-// FUNCTION: SHH 0x10236a10 ?OnHeapSwitch@?$TArray@UTI_C_D_D_LineEntry@TInteractiveConsoleDebugDisplay@@@@UAEXXZ // STUB: SHH360 0x82324880
+// FUNCTION: SHH 0x10236a10 ?OnHeapSwitch@?$TArray@UTI_C_D_D_LineEntry@TInteractiveConsoleDebugDisplay@@@@UAEXXZ // FUNCTION: SHH360 0x82324880
 template void TArray<TInteractiveConsoleDebugDisplay::TI_C_D_D_LineEntry>::OnHeapSwitch();
-// FUNCTION: SHH 0x10236a50 ?OnHeapReset@?$TArray@UTI_C_D_D_LineEntry@TInteractiveConsoleDebugDisplay@@@@UAEXXZ // STUB: SHH360 0x8232e078
+// FUNCTION: SHH 0x10236a50 ?OnHeapReset@?$TArray@UTI_C_D_D_LineEntry@TInteractiveConsoleDebugDisplay@@@@UAEXXZ // FUNCTION: SHH360 0x8232e078
 template void TArray<TInteractiveConsoleDebugDisplay::TI_C_D_D_LineEntry>::OnHeapReset();
-// FUNCTION: SHH 0x10236b20 ?Add@?$TArray@UTI_C_D_D_LineEntry@TInteractiveConsoleDebugDisplay@@@@QAEHABUTI_C_D_D_LineEntry@TInteractiveConsoleDebugDisplay@@@Z // STUB: SHH360 0x8232fe80
+// FUNCTION: SHH 0x10236b20 ?Add@?$TArray@UTI_C_D_D_LineEntry@TInteractiveConsoleDebugDisplay@@@@QAEHABUTI_C_D_D_LineEntry@TInteractiveConsoleDebugDisplay@@@Z // FUNCTION: SHH360 0x8232fe80
 template int TArray<TInteractiveConsoleDebugDisplay::TI_C_D_D_LineEntry>::Add(TInteractiveConsoleDebugDisplay::TI_C_D_D_LineEntry const&);
-// FUNCTION: SHH 0x10236d50 ??0?$TArray@UTI_C_D_D_ErrorMessage@TInteractiveConsoleDebugDisplay@@@@QAE@XZ // STUB: SHH360 0x823248a8
+// FUNCTION: SHH 0x10236d50 ??0?$TArray@UTI_C_D_D_ErrorMessage@TInteractiveConsoleDebugDisplay@@@@QAE@XZ // FUNCTION: SHH360 0x823248a8
 template TArray<TInteractiveConsoleDebugDisplay::TI_C_D_D_ErrorMessage>::TArray();
-// FUNCTION: SHH 0x10236dd0 ??1?$TArray@UTI_C_D_D_ErrorMessage@TInteractiveConsoleDebugDisplay@@@@UAE@XZ // STUB: SHH360 0x8232e108
+// FUNCTION: SHH 0x10236dd0 ??1?$TArray@UTI_C_D_D_ErrorMessage@TInteractiveConsoleDebugDisplay@@@@UAE@XZ // FUNCTION: SHH360 0x8232e108
 template TArray<TInteractiveConsoleDebugDisplay::TI_C_D_D_ErrorMessage>::~TArray();
-// FUNCTION: SHH 0x10236ed0 ?Clear@?$TArray@UTI_C_D_D_ErrorMessage@TInteractiveConsoleDebugDisplay@@@@QAEXXZ // STUB: SHH360 0x8232e1b0
+// FUNCTION: SHH 0x10236ed0 ?Clear@?$TArray@UTI_C_D_D_ErrorMessage@TInteractiveConsoleDebugDisplay@@@@QAEXXZ // FUNCTION: SHH360 0x8232e1b0
 template void TArray<TInteractiveConsoleDebugDisplay::TI_C_D_D_ErrorMessage>::Clear();
-// FUNCTION: SHH 0x10236f60 ?OnHeapSwitch@?$TArray@UTI_C_D_D_ErrorMessage@TInteractiveConsoleDebugDisplay@@@@UAEXXZ // STUB: SHH360 0x82324900
+// FUNCTION: SHH 0x10236f60 ?OnHeapSwitch@?$TArray@UTI_C_D_D_ErrorMessage@TInteractiveConsoleDebugDisplay@@@@UAEXXZ // FUNCTION: SHH360 0x82324900
 template void TArray<TInteractiveConsoleDebugDisplay::TI_C_D_D_ErrorMessage>::OnHeapSwitch();
-// FUNCTION: SHH 0x10236fa0 ?OnHeapReset@?$TArray@UTI_C_D_D_ErrorMessage@TInteractiveConsoleDebugDisplay@@@@UAEXXZ // STUB: SHH360 0x8232e240
+// FUNCTION: SHH 0x10236fa0 ?OnHeapReset@?$TArray@UTI_C_D_D_ErrorMessage@TInteractiveConsoleDebugDisplay@@@@UAEXXZ // FUNCTION: SHH360 0x8232e240
 template void TArray<TInteractiveConsoleDebugDisplay::TI_C_D_D_ErrorMessage>::OnHeapReset();
-// FUNCTION: SHH 0x10237070 ?Add@?$TArray@UTI_C_D_D_ErrorMessage@TInteractiveConsoleDebugDisplay@@@@QAEHABUTI_C_D_D_ErrorMessage@TInteractiveConsoleDebugDisplay@@@Z // STUB: SHH360 0x8232ff68
+// FUNCTION: SHH 0x10237070 ?Add@?$TArray@UTI_C_D_D_ErrorMessage@TInteractiveConsoleDebugDisplay@@@@QAEHABUTI_C_D_D_ErrorMessage@TInteractiveConsoleDebugDisplay@@@Z // FUNCTION: SHH360 0x8232ff68
 template int TArray<TInteractiveConsoleDebugDisplay::TI_C_D_D_ErrorMessage>::Add(TInteractiveConsoleDebugDisplay::TI_C_D_D_ErrorMessage const&);
-// FUNCTION: SHH 0x10237290 ?Remove@?$TArray@UTI_C_D_D_ErrorMessage@TInteractiveConsoleDebugDisplay@@@@QAE_NH@Z // STUB: SHH360 0x8232f818
+// FUNCTION: SHH 0x10237290 ?Remove@?$TArray@UTI_C_D_D_ErrorMessage@TInteractiveConsoleDebugDisplay@@@@QAE_NH@Z // FUNCTION: SHH360 0x8232f818
 template bool TArray<TInteractiveConsoleDebugDisplay::TI_C_D_D_ErrorMessage>::Remove(int);
-// FUNCTION: SHH 0x10237300 ??0?$TArray@UTI_C_D_D_Line@TInteractiveConsoleDebugDisplay@@@@QAE@XZ // STUB: SHH360 0x82324928
+// FUNCTION: SHH 0x10237300 ??0?$TArray@UTI_C_D_D_Line@TInteractiveConsoleDebugDisplay@@@@QAE@XZ // FUNCTION: SHH360 0x82324928
 template TArray<TInteractiveConsoleDebugDisplay::TI_C_D_D_Line>::TArray();
-// FUNCTION: SHH 0x10237380 ??1?$TArray@UTI_C_D_D_Line@TInteractiveConsoleDebugDisplay@@@@UAE@XZ // STUB: SHH360 0x82331890
+// FUNCTION: SHH 0x10237380 ??1?$TArray@UTI_C_D_D_Line@TInteractiveConsoleDebugDisplay@@@@UAE@XZ // FUNCTION: SHH360 0x82331890
 template TArray<TInteractiveConsoleDebugDisplay::TI_C_D_D_Line>::~TArray();
-// FUNCTION: SHH 0x10237480 ?Clear@?$TArray@UTI_C_D_D_Line@TInteractiveConsoleDebugDisplay@@@@QAEXXZ // STUB: SHH360 0x82331930
+// FUNCTION: SHH 0x10237480 ?Clear@?$TArray@UTI_C_D_D_Line@TInteractiveConsoleDebugDisplay@@@@QAEXXZ // FUNCTION: SHH360 0x82331930
 template void TArray<TInteractiveConsoleDebugDisplay::TI_C_D_D_Line>::Clear();
-// FUNCTION: SHH 0x10237510 ?OnHeapSwitch@?$TArray@UTI_C_D_D_Line@TInteractiveConsoleDebugDisplay@@@@UAEXXZ // STUB: SHH360 0x82324980
+// FUNCTION: SHH 0x10237510 ?OnHeapSwitch@?$TArray@UTI_C_D_D_Line@TInteractiveConsoleDebugDisplay@@@@UAEXXZ // FUNCTION: SHH360 0x82324980
 template void TArray<TInteractiveConsoleDebugDisplay::TI_C_D_D_Line>::OnHeapSwitch();
-// FUNCTION: SHH 0x10237550 ?OnHeapReset@?$TArray@UTI_C_D_D_Line@TInteractiveConsoleDebugDisplay@@@@UAEXXZ // STUB: SHH360 0x823319b8
+// FUNCTION: SHH 0x10237550 ?OnHeapReset@?$TArray@UTI_C_D_D_Line@TInteractiveConsoleDebugDisplay@@@@UAEXXZ // FUNCTION: SHH360 0x823319b8
 template void TArray<TInteractiveConsoleDebugDisplay::TI_C_D_D_Line>::OnHeapReset();
-// FUNCTION: SHH 0x10237620 ?Add@?$TArray@UTI_C_D_D_Line@TInteractiveConsoleDebugDisplay@@@@QAEHABUTI_C_D_D_Line@TInteractiveConsoleDebugDisplay@@@Z // STUB: SHH360 0x82333200
+// FUNCTION: SHH 0x10237620 ?Add@?$TArray@UTI_C_D_D_Line@TInteractiveConsoleDebugDisplay@@@@QAEHABUTI_C_D_D_Line@TInteractiveConsoleDebugDisplay@@@Z // FUNCTION: SHH360 0x82333200
 template int TArray<TInteractiveConsoleDebugDisplay::TI_C_D_D_Line>::Add(TInteractiveConsoleDebugDisplay::TI_C_D_D_Line const&);
-// FUNCTION: SHH 0x102377f0 ??$rtti_cast@UTI_C_D_D_CommandList@@@@YAPAUTI_C_D_D_CommandList@@PAUTRTTI@@@Z // STUB: SHH360 0x82327ca8
+// FUNCTION: SHH 0x102377f0 ??$rtti_cast@UTI_C_D_D_CommandList@@@@YAPAUTI_C_D_D_CommandList@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x82327ca8
 template TI_C_D_D_CommandList* rtti_cast<TI_C_D_D_CommandList>(TRTTI*);
-// FUNCTION: SHH 0x10237860 ??$rtti_cast@UTI_C_D_D_KeyboardInput@@@@YAPAUTI_C_D_D_KeyboardInput@@PAUTRTTI@@@Z // STUB: SHH360 0x82327d18
+// FUNCTION: SHH 0x10237860 ??$rtti_cast@UTI_C_D_D_KeyboardInput@@@@YAPAUTI_C_D_D_KeyboardInput@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x82327d18
 template TI_C_D_D_KeyboardInput* rtti_cast<TI_C_D_D_KeyboardInput>(TRTTI*);
-// FUNCTION: SHH 0x102378d0 ??$rtti_cast@UTI_C_D_D_Element@@@@YAPAUTI_C_D_D_Element@@PAUTRTTI@@@Z // STUB: SHH360 0x82327d88
+// FUNCTION: SHH 0x102378d0 ??$rtti_cast@UTI_C_D_D_Element@@@@YAPAUTI_C_D_D_Element@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x82327d88
 template TI_C_D_D_Element* rtti_cast<TI_C_D_D_Element>(TRTTI*);
-// FUNCTION: SHH 0x10237940 ??$rtti_cast@UTI_C_D_D_Field@@@@YAPAUTI_C_D_D_Field@@PAUTRTTI@@@Z // STUB: SHH360 0x82327df8
+// FUNCTION: SHH 0x10237940 ??$rtti_cast@UTI_C_D_D_Field@@@@YAPAUTI_C_D_D_Field@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x82327df8
 template TI_C_D_D_Field* rtti_cast<TI_C_D_D_Field>(TRTTI*);
-// FUNCTION: SHH 0x102379b0 ??$rtti_cast@UTI_C_D_D_FieldByte@@@@YAPAUTI_C_D_D_FieldByte@@PAUTRTTI@@@Z // STUB: SHH360 0x82327e68
+// FUNCTION: SHH 0x102379b0 ??$rtti_cast@UTI_C_D_D_FieldByte@@@@YAPAUTI_C_D_D_FieldByte@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x82327e68
 template TI_C_D_D_FieldByte* rtti_cast<TI_C_D_D_FieldByte>(TRTTI*);
-// FUNCTION: SHH 0x10237a20 ??$rtti_cast@UTI_C_D_D_FieldChar@@@@YAPAUTI_C_D_D_FieldChar@@PAUTRTTI@@@Z // STUB: SHH360 0x82327ed8
+// FUNCTION: SHH 0x10237a20 ??$rtti_cast@UTI_C_D_D_FieldChar@@@@YAPAUTI_C_D_D_FieldChar@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x82327ed8
 template TI_C_D_D_FieldChar* rtti_cast<TI_C_D_D_FieldChar>(TRTTI*);
-// FUNCTION: SHH 0x10237a90 ??$rtti_cast@UTI_C_D_D_FieldUshort@@@@YAPAUTI_C_D_D_FieldUshort@@PAUTRTTI@@@Z // STUB: SHH360 0x82327f48
+// FUNCTION: SHH 0x10237a90 ??$rtti_cast@UTI_C_D_D_FieldUshort@@@@YAPAUTI_C_D_D_FieldUshort@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x82327f48
 template TI_C_D_D_FieldUshort* rtti_cast<TI_C_D_D_FieldUshort>(TRTTI*);
-// FUNCTION: SHH 0x10237b00 ??$rtti_cast@UTI_C_D_D_FieldSshort@@@@YAPAUTI_C_D_D_FieldSshort@@PAUTRTTI@@@Z // STUB: SHH360 0x82327fb8
+// FUNCTION: SHH 0x10237b00 ??$rtti_cast@UTI_C_D_D_FieldSshort@@@@YAPAUTI_C_D_D_FieldSshort@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x82327fb8
 template TI_C_D_D_FieldSshort* rtti_cast<TI_C_D_D_FieldSshort>(TRTTI*);
-// FUNCTION: SHH 0x10237b70 ??$rtti_cast@UTI_C_D_D_FieldUlong@@@@YAPAUTI_C_D_D_FieldUlong@@PAUTRTTI@@@Z // STUB: SHH360 0x82328028
+// FUNCTION: SHH 0x10237b70 ??$rtti_cast@UTI_C_D_D_FieldUlong@@@@YAPAUTI_C_D_D_FieldUlong@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x82328028
 template TI_C_D_D_FieldUlong* rtti_cast<TI_C_D_D_FieldUlong>(TRTTI*);
-// FUNCTION: SHH 0x10237be0 ??$rtti_cast@UTI_C_D_D_FieldSlong@@@@YAPAUTI_C_D_D_FieldSlong@@PAUTRTTI@@@Z // STUB: SHH360 0x82328098
+// FUNCTION: SHH 0x10237be0 ??$rtti_cast@UTI_C_D_D_FieldSlong@@@@YAPAUTI_C_D_D_FieldSlong@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x82328098
 template TI_C_D_D_FieldSlong* rtti_cast<TI_C_D_D_FieldSlong>(TRTTI*);
-// FUNCTION: SHH 0x10237c50 ??$rtti_cast@UTI_C_D_D_FieldUint@@@@YAPAUTI_C_D_D_FieldUint@@PAUTRTTI@@@Z // STUB: SHH360 0x82328108
+// FUNCTION: SHH 0x10237c50 ??$rtti_cast@UTI_C_D_D_FieldUint@@@@YAPAUTI_C_D_D_FieldUint@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x82328108
 template TI_C_D_D_FieldUint* rtti_cast<TI_C_D_D_FieldUint>(TRTTI*);
-// FUNCTION: SHH 0x10237cc0 ??$rtti_cast@UTI_C_D_D_FieldSint@@@@YAPAUTI_C_D_D_FieldSint@@PAUTRTTI@@@Z // STUB: SHH360 0x82328178
+// FUNCTION: SHH 0x10237cc0 ??$rtti_cast@UTI_C_D_D_FieldSint@@@@YAPAUTI_C_D_D_FieldSint@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x82328178
 template TI_C_D_D_FieldSint* rtti_cast<TI_C_D_D_FieldSint>(TRTTI*);
-// FUNCTION: SHH 0x10237d30 ??$rtti_cast@UTI_C_D_D_FieldInt@@@@YAPAUTI_C_D_D_FieldInt@@PAUTRTTI@@@Z // STUB: SHH360 0x823281e8
+// FUNCTION: SHH 0x10237d30 ??$rtti_cast@UTI_C_D_D_FieldInt@@@@YAPAUTI_C_D_D_FieldInt@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x823281e8
 template TI_C_D_D_FieldInt* rtti_cast<TI_C_D_D_FieldInt>(TRTTI*);
-// FUNCTION: SHH 0x10237da0 ??$rtti_cast@UTI_C_D_D_FieldTFlags@@@@YAPAUTI_C_D_D_FieldTFlags@@PAUTRTTI@@@Z // STUB: SHH360 0x82328258
+// FUNCTION: SHH 0x10237da0 ??$rtti_cast@UTI_C_D_D_FieldTFlags@@@@YAPAUTI_C_D_D_FieldTFlags@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x82328258
 template TI_C_D_D_FieldTFlags* rtti_cast<TI_C_D_D_FieldTFlags>(TRTTI*);
-// FUNCTION: SHH 0x10237e10 ??$rtti_cast@UTI_C_D_D_FieldPlong@@@@YAPAUTI_C_D_D_FieldPlong@@PAUTRTTI@@@Z // STUB: SHH360 0x823282c8
+// FUNCTION: SHH 0x10237e10 ??$rtti_cast@UTI_C_D_D_FieldPlong@@@@YAPAUTI_C_D_D_FieldPlong@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x823282c8
 template TI_C_D_D_FieldPlong* rtti_cast<TI_C_D_D_FieldPlong>(TRTTI*);
-// FUNCTION: SHH 0x10237e80 ??$rtti_cast@UTI_C_D_D_FieldFloat@@@@YAPAUTI_C_D_D_FieldFloat@@PAUTRTTI@@@Z // STUB: SHH360 0x82328338
+// FUNCTION: SHH 0x10237e80 ??$rtti_cast@UTI_C_D_D_FieldFloat@@@@YAPAUTI_C_D_D_FieldFloat@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x82328338
 template TI_C_D_D_FieldFloat* rtti_cast<TI_C_D_D_FieldFloat>(TRTTI*);
-// FUNCTION: SHH 0x10237ef0 ??$rtti_cast@UTI_C_D_D_FieldDouble@@@@YAPAUTI_C_D_D_FieldDouble@@PAUTRTTI@@@Z // STUB: SHH360 0x823283a8
+// FUNCTION: SHH 0x10237ef0 ??$rtti_cast@UTI_C_D_D_FieldDouble@@@@YAPAUTI_C_D_D_FieldDouble@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x823283a8
 template TI_C_D_D_FieldDouble* rtti_cast<TI_C_D_D_FieldDouble>(TRTTI*);
-// FUNCTION: SHH 0x10237f60 ??$rtti_cast@UTI_C_D_D_FieldUnit@@@@YAPAUTI_C_D_D_FieldUnit@@PAUTRTTI@@@Z // STUB: SHH360 0x82328418
+// FUNCTION: SHH 0x10237f60 ??$rtti_cast@UTI_C_D_D_FieldUnit@@@@YAPAUTI_C_D_D_FieldUnit@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x82328418
 template TI_C_D_D_FieldUnit* rtti_cast<TI_C_D_D_FieldUnit>(TRTTI*);
-// FUNCTION: SHH 0x10237fd0 ??$rtti_cast@UTI_C_D_D_FieldBool@@@@YAPAUTI_C_D_D_FieldBool@@PAUTRTTI@@@Z // STUB: SHH360 0x82328488
+// FUNCTION: SHH 0x10237fd0 ??$rtti_cast@UTI_C_D_D_FieldBool@@@@YAPAUTI_C_D_D_FieldBool@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x82328488
 template TI_C_D_D_FieldBool* rtti_cast<TI_C_D_D_FieldBool>(TRTTI*);
-// FUNCTION: SHH 0x10238040 ??$rtti_cast@UTI_C_D_D_FieldTString@@@@YAPAUTI_C_D_D_FieldTString@@PAUTRTTI@@@Z // STUB: SHH360 0x823284f8
+// FUNCTION: SHH 0x10238040 ??$rtti_cast@UTI_C_D_D_FieldTString@@@@YAPAUTI_C_D_D_FieldTString@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x823284f8
 template TI_C_D_D_FieldTString* rtti_cast<TI_C_D_D_FieldTString>(TRTTI*);
-// FUNCTION: SHH 0x102380b0 ??$rtti_cast@UTI_C_D_D_FieldTIDString@@@@YAPAUTI_C_D_D_FieldTIDString@@PAUTRTTI@@@Z // STUB: SHH360 0x82328568
+// FUNCTION: SHH 0x102380b0 ??$rtti_cast@UTI_C_D_D_FieldTIDString@@@@YAPAUTI_C_D_D_FieldTIDString@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x82328568
 template TI_C_D_D_FieldTIDString* rtti_cast<TI_C_D_D_FieldTIDString>(TRTTI*);
-// FUNCTION: SHH 0x10238120 ??$rtti_cast@UTI_C_D_D_ElementEdit@@@@YAPAUTI_C_D_D_ElementEdit@@PAUTRTTI@@@Z // STUB: SHH360 0x823285d8
+// FUNCTION: SHH 0x10238120 ??$rtti_cast@UTI_C_D_D_ElementEdit@@@@YAPAUTI_C_D_D_ElementEdit@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x823285d8
 template TI_C_D_D_ElementEdit* rtti_cast<TI_C_D_D_ElementEdit>(TRTTI*);
-// FUNCTION: SHH 0x10238190 ??$rtti_cast@UTI_C_D_D_ElementGroup@@@@YAPAUTI_C_D_D_ElementGroup@@PAUTRTTI@@@Z // STUB: SHH360 0x82328648
+// FUNCTION: SHH 0x10238190 ??$rtti_cast@UTI_C_D_D_ElementGroup@@@@YAPAUTI_C_D_D_ElementGroup@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x82328648
 template TI_C_D_D_ElementGroup* rtti_cast<TI_C_D_D_ElementGroup>(TRTTI*);
-// FUNCTION: SHH 0x10238200 ??1?$TArray@UTSkeletonBoneGroupsDebugInfo@@@@UAE@XZ // STUB: SHH360 0x823326b0
+// FUNCTION: SHH 0x10238200 ??1?$TArray@UTSkeletonBoneGroupsDebugInfo@@@@UAE@XZ // FUNCTION: SHH360 0x823326b0
 template TArray<TSkeletonBoneGroupsDebugInfo>::~TArray();
-// FUNCTION: SHH 0x10238300 ?OnHeapSwitch@?$TArray@UTSkeletonBoneGroupsDebugInfo@@@@UAEXXZ // STUB: SHH360 0x82324a78
+// FUNCTION: SHH 0x10238300 ?OnHeapSwitch@?$TArray@UTSkeletonBoneGroupsDebugInfo@@@@UAEXXZ // FUNCTION: SHH360 0x82324a78
 template void TArray<TSkeletonBoneGroupsDebugInfo>::OnHeapSwitch();
-// FUNCTION: SHH 0x10238340 ?OnHeapReset@?$TArray@UTSkeletonBoneGroupsDebugInfo@@@@UAEXXZ // STUB: SHH360 0x82332758
+// FUNCTION: SHH 0x10238340 ?OnHeapReset@?$TArray@UTSkeletonBoneGroupsDebugInfo@@@@UAEXXZ // FUNCTION: SHH360 0x82332758
 template void TArray<TSkeletonBoneGroupsDebugInfo>::OnHeapReset();
-// FUNCTION: SHH 0x10238bf0 ??0?$TArray@UTI_C_D_D_LineEntry@TInteractiveConsoleDebugDisplay@@@@QAE@ABU0@@Z // STUB: SHH360 0x82331a98
+// FUNCTION: SHH 0x10238bf0 ??0?$TArray@UTI_C_D_D_LineEntry@TInteractiveConsoleDebugDisplay@@@@QAE@ABU0@@Z // FUNCTION: SHH360 0x82331a98
 template TArray<TInteractiveConsoleDebugDisplay::TI_C_D_D_LineEntry>::TArray(TArray<TInteractiveConsoleDebugDisplay::TI_C_D_D_LineEntry> const&);
-// FUNCTION: SHH 0x10238cc0 ?At@?$TArray@UTI_C_D_D_LineEntry@TInteractiveConsoleDebugDisplay@@@@QAEAAUTI_C_D_D_LineEntry@TInteractiveConsoleDebugDisplay@@H@Z // STUB: SHH360 0x82324ea0
+// FUNCTION: SHH 0x10238cc0 ?At@?$TArray@UTI_C_D_D_LineEntry@TInteractiveConsoleDebugDisplay@@@@QAEAAUTI_C_D_D_LineEntry@TInteractiveConsoleDebugDisplay@@H@Z // FUNCTION: SHH360 0x82324ea0
 template TInteractiveConsoleDebugDisplay::TI_C_D_D_LineEntry& TArray<TInteractiveConsoleDebugDisplay::TI_C_D_D_LineEntry>::At(int);
-// FUNCTION: SHH 0x10238db0 ?Expand@?$TArray@UTI_C_D_D_LineEntry@TInteractiveConsoleDebugDisplay@@@@AAEXH@Z // STUB: SHH360 0x8232f880
+// FUNCTION: SHH 0x10238db0 ?Expand@?$TArray@UTI_C_D_D_LineEntry@TInteractiveConsoleDebugDisplay@@@@AAEXH@Z // FUNCTION: SHH360 0x8232f880
 template void TArray<TInteractiveConsoleDebugDisplay::TI_C_D_D_LineEntry>::Expand(int);
-// FUNCTION: SHH 0x10238e50 ?MoveToNewBuffer@?$TArray@UTI_C_D_D_LineEntry@TInteractiveConsoleDebugDisplay@@@@AAEXXZ // STUB: SHH360 0x8232e420
+// FUNCTION: SHH 0x10238e50 ?MoveToNewBuffer@?$TArray@UTI_C_D_D_LineEntry@TInteractiveConsoleDebugDisplay@@@@AAEXXZ // FUNCTION: SHH360 0x8232e420
 template void TArray<TInteractiveConsoleDebugDisplay::TI_C_D_D_LineEntry>::MoveToNewBuffer();
-// FUNCTION: SHH 0x10238ed0 ??$Destroy@PAUTI_C_D_D_LineEntry@TInteractiveConsoleDebugDisplay@@@opt@@YAXPAUTI_C_D_D_LineEntry@TInteractiveConsoleDebugDisplay@@0@Z // STUB: SHH360 0x8232c400
+// FUNCTION: SHH 0x10238ed0 ??$Destroy@PAUTI_C_D_D_LineEntry@TInteractiveConsoleDebugDisplay@@@opt@@YAXPAUTI_C_D_D_LineEntry@TInteractiveConsoleDebugDisplay@@0@Z // FUNCTION: SHH360 0x8232c400
 template void opt::Destroy<TInteractiveConsoleDebugDisplay::TI_C_D_D_LineEntry*>(TInteractiveConsoleDebugDisplay::TI_C_D_D_LineEntry*, TInteractiveConsoleDebugDisplay::TI_C_D_D_LineEntry*);
-// FUNCTION: SHH 0x10238f30 ?At@?$TArray@UTI_C_D_D_ErrorMessage@TInteractiveConsoleDebugDisplay@@@@QAEAAUTI_C_D_D_ErrorMessage@TInteractiveConsoleDebugDisplay@@H@Z // STUB: SHH360 0x82324f50
+// FUNCTION: SHH 0x10238f30 ?At@?$TArray@UTI_C_D_D_ErrorMessage@TInteractiveConsoleDebugDisplay@@@@QAEAAUTI_C_D_D_ErrorMessage@TInteractiveConsoleDebugDisplay@@H@Z // FUNCTION: SHH360 0x82324f50
 template TInteractiveConsoleDebugDisplay::TI_C_D_D_ErrorMessage& TArray<TInteractiveConsoleDebugDisplay::TI_C_D_D_ErrorMessage>::At(int);
-// FUNCTION: SHH 0x10239020 ?Erase@?$TArray@UTI_C_D_D_ErrorMessage@TInteractiveConsoleDebugDisplay@@@@QAEXPAUTI_C_D_D_ErrorMessage@TInteractiveConsoleDebugDisplay@@0@Z // STUB: SHH360 0x8232e4b0
+// FUNCTION: SHH 0x10239020 ?Erase@?$TArray@UTI_C_D_D_ErrorMessage@TInteractiveConsoleDebugDisplay@@@@QAEXPAUTI_C_D_D_ErrorMessage@TInteractiveConsoleDebugDisplay@@0@Z // FUNCTION: SHH360 0x8232e4b0
 template void TArray<TInteractiveConsoleDebugDisplay::TI_C_D_D_ErrorMessage>::Erase(TInteractiveConsoleDebugDisplay::TI_C_D_D_ErrorMessage*, TInteractiveConsoleDebugDisplay::TI_C_D_D_ErrorMessage*);
-// FUNCTION: SHH 0x10239130 ?Expand@?$TArray@UTI_C_D_D_ErrorMessage@TInteractiveConsoleDebugDisplay@@@@AAEXH@Z // STUB: SHH360 0x8232f928
+// FUNCTION: SHH 0x10239130 ?Expand@?$TArray@UTI_C_D_D_ErrorMessage@TInteractiveConsoleDebugDisplay@@@@AAEXH@Z // FUNCTION: SHH360 0x8232f928
 template void TArray<TInteractiveConsoleDebugDisplay::TI_C_D_D_ErrorMessage>::Expand(int);
-// FUNCTION: SHH 0x102391d0 ?MoveToNewBuffer@?$TArray@UTI_C_D_D_ErrorMessage@TInteractiveConsoleDebugDisplay@@@@AAEXXZ // STUB: SHH360 0x8232e5a8
+// FUNCTION: SHH 0x102391d0 ?MoveToNewBuffer@?$TArray@UTI_C_D_D_ErrorMessage@TInteractiveConsoleDebugDisplay@@@@AAEXXZ // FUNCTION: SHH360 0x8232e5a8
 template void TArray<TInteractiveConsoleDebugDisplay::TI_C_D_D_ErrorMessage>::MoveToNewBuffer();
-// FUNCTION: SHH 0x10239250 ??$Destroy@PAUTI_C_D_D_ErrorMessage@TInteractiveConsoleDebugDisplay@@@opt@@YAXPAUTI_C_D_D_ErrorMessage@TInteractiveConsoleDebugDisplay@@0@Z // STUB: SHH360 0x8232c430
+// FUNCTION: SHH 0x10239250 ??$Destroy@PAUTI_C_D_D_ErrorMessage@TInteractiveConsoleDebugDisplay@@@opt@@YAXPAUTI_C_D_D_ErrorMessage@TInteractiveConsoleDebugDisplay@@0@Z // FUNCTION: SHH360 0x8232c430
 template void opt::Destroy<TInteractiveConsoleDebugDisplay::TI_C_D_D_ErrorMessage*>(TInteractiveConsoleDebugDisplay::TI_C_D_D_ErrorMessage*, TInteractiveConsoleDebugDisplay::TI_C_D_D_ErrorMessage*);
-// FUNCTION: SHH 0x102392c0 ?At@?$TArray@UTI_C_D_D_Line@TInteractiveConsoleDebugDisplay@@@@QAEAAUTI_C_D_D_Line@TInteractiveConsoleDebugDisplay@@H@Z // STUB: SHH360 0x82325000
+// FUNCTION: SHH 0x102392c0 ?At@?$TArray@UTI_C_D_D_Line@TInteractiveConsoleDebugDisplay@@@@QAEAAUTI_C_D_D_Line@TInteractiveConsoleDebugDisplay@@H@Z // FUNCTION: SHH360 0x82325000
 template TInteractiveConsoleDebugDisplay::TI_C_D_D_Line& TArray<TInteractiveConsoleDebugDisplay::TI_C_D_D_Line>::At(int);
-// FUNCTION: SHH 0x102393b0 ?Expand@?$TArray@UTI_C_D_D_Line@TInteractiveConsoleDebugDisplay@@@@AAEXH@Z // STUB: SHH360 0x82332840
+// FUNCTION: SHH 0x102393b0 ?Expand@?$TArray@UTI_C_D_D_Line@TInteractiveConsoleDebugDisplay@@@@AAEXH@Z // FUNCTION: SHH360 0x82332840
 template void TArray<TInteractiveConsoleDebugDisplay::TI_C_D_D_Line>::Expand(int);
-// FUNCTION: SHH 0x10239450 ?MoveToNewBuffer@?$TArray@UTI_C_D_D_Line@TInteractiveConsoleDebugDisplay@@@@AAEXXZ // STUB: SHH360 0x82332528
+// FUNCTION: SHH 0x10239450 ?MoveToNewBuffer@?$TArray@UTI_C_D_D_Line@TInteractiveConsoleDebugDisplay@@@@AAEXXZ // FUNCTION: SHH360 0x82332528
 template void TArray<TInteractiveConsoleDebugDisplay::TI_C_D_D_Line>::MoveToNewBuffer();
-// FUNCTION: SHH 0x102394d0 ??$Destroy@PAUTI_C_D_D_Line@TInteractiveConsoleDebugDisplay@@@opt@@YAXPAUTI_C_D_D_Line@TInteractiveConsoleDebugDisplay@@0@Z // STUB: SHH360 0x82330c10
+// FUNCTION: SHH 0x102394d0 ??$Destroy@PAUTI_C_D_D_Line@TInteractiveConsoleDebugDisplay@@@opt@@YAXPAUTI_C_D_D_Line@TInteractiveConsoleDebugDisplay@@0@Z // FUNCTION: SHH360 0x82330c10
 template void opt::Destroy<TInteractiveConsoleDebugDisplay::TI_C_D_D_Line*>(TInteractiveConsoleDebugDisplay::TI_C_D_D_Line*, TInteractiveConsoleDebugDisplay::TI_C_D_D_Line*);
-// FUNCTION: SHH 0x10239530 ?At@?$TArray@UTBoneDebugInfo@@@@QAEAAUTBoneDebugInfo@@H@Z // STUB: SHH360 0x82325110
+// FUNCTION: SHH 0x10239530 ?At@?$TArray@UTBoneDebugInfo@@@@QAEAAUTBoneDebugInfo@@H@Z // FUNCTION: SHH360 0x82325110
 template TBoneDebugInfo& TArray<TBoneDebugInfo>::At(int);
-// FUNCTION: SHH 0x10239620 ?At@?$TArray@UTBoneGroupDebugInfo@@@@QAEAAUTBoneGroupDebugInfo@@H@Z // STUB: SHH360 0x82325198
+// FUNCTION: SHH 0x10239620 ?At@?$TArray@UTBoneGroupDebugInfo@@@@QAEAAUTBoneGroupDebugInfo@@H@Z // FUNCTION: SHH360 0x82325198
 template TBoneGroupDebugInfo& TArray<TBoneGroupDebugInfo>::At(int);
 // FUNCTION: SHH 0x10239710 ?At@?$TArray@UTSkeletonBoneGroupsDebugInfo@@@@QAEAAUTSkeletonBoneGroupsDebugInfo@@H@Z
 template TSkeletonBoneGroupsDebugInfo& TArray<TSkeletonBoneGroupsDebugInfo>::At(int);
@@ -3588,34 +3588,34 @@ template void TArray<TBoneDebugInfo>::OnHeapSwitch();
 template void TArray<TBoneDebugInfo>::OnHeapReset();
 // FUNCTION: SHH 0x10239e00 ??$Destroy@PAUTBoneDebugInfo@@@opt@@YAXPAUTBoneDebugInfo@@0@Z
 template void opt::Destroy<TBoneDebugInfo*>(TBoneDebugInfo*, TBoneDebugInfo*);
-// FUNCTION: SHH 0x1023a0a0 ?Add@?$TArray@UTI_C_D_D_LineEntry@TInteractiveConsoleDebugDisplay@@@@QAEXABU1@@Z // STUB: SHH360 0x82330c40
+// FUNCTION: SHH 0x1023a0a0 ?Add@?$TArray@UTI_C_D_D_LineEntry@TInteractiveConsoleDebugDisplay@@@@QAEXABU1@@Z // FUNCTION: SHH360 0x82330c40
 template void TArray<TInteractiveConsoleDebugDisplay::TI_C_D_D_LineEntry>::Add(TArray<TInteractiveConsoleDebugDisplay::TI_C_D_D_LineEntry> const&);
-// FUNCTION: SHH 0x1023a130 ?SetAllocLength@?$TArray@UTI_C_D_D_LineEntry@TInteractiveConsoleDebugDisplay@@@@QAEXH@Z // STUB: SHH360 0x8232e660
+// FUNCTION: SHH 0x1023a130 ?SetAllocLength@?$TArray@UTI_C_D_D_LineEntry@TInteractiveConsoleDebugDisplay@@@@QAEXH@Z // FUNCTION: SHH360 0x8232e660
 template void TArray<TInteractiveConsoleDebugDisplay::TI_C_D_D_LineEntry>::SetAllocLength(int);
-// FUNCTION: SHH 0x1023a2a0 ?Allocate@?$TArray@UTI_C_D_D_LineEntry@TInteractiveConsoleDebugDisplay@@@@CAPAUTI_C_D_D_LineEntry@TInteractiveConsoleDebugDisplay@@H@Z // STUB: SHH360 0x823252a8
+// FUNCTION: SHH 0x1023a2a0 ?Allocate@?$TArray@UTI_C_D_D_LineEntry@TInteractiveConsoleDebugDisplay@@@@CAPAUTI_C_D_D_LineEntry@TInteractiveConsoleDebugDisplay@@H@Z // FUNCTION: SHH360 0x823252a8
 template TInteractiveConsoleDebugDisplay::TI_C_D_D_LineEntry* TArray<TInteractiveConsoleDebugDisplay::TI_C_D_D_LineEntry>::Allocate(int);
-// FUNCTION: SHH 0x1023a3d0 ?SetAllocLength@?$TArray@UTI_C_D_D_ErrorMessage@TInteractiveConsoleDebugDisplay@@@@QAEXH@Z // STUB: SHH360 0x8232e758
+// FUNCTION: SHH 0x1023a3d0 ?SetAllocLength@?$TArray@UTI_C_D_D_ErrorMessage@TInteractiveConsoleDebugDisplay@@@@QAEXH@Z // FUNCTION: SHH360 0x8232e758
 template void TArray<TInteractiveConsoleDebugDisplay::TI_C_D_D_ErrorMessage>::SetAllocLength(int);
-// FUNCTION: SHH 0x1023a540 ?Allocate@?$TArray@UTI_C_D_D_ErrorMessage@TInteractiveConsoleDebugDisplay@@@@CAPAUTI_C_D_D_ErrorMessage@TInteractiveConsoleDebugDisplay@@H@Z // STUB: SHH360 0x823252d0
+// FUNCTION: SHH 0x1023a540 ?Allocate@?$TArray@UTI_C_D_D_ErrorMessage@TInteractiveConsoleDebugDisplay@@@@CAPAUTI_C_D_D_ErrorMessage@TInteractiveConsoleDebugDisplay@@H@Z // FUNCTION: SHH360 0x823252d0
 template TInteractiveConsoleDebugDisplay::TI_C_D_D_ErrorMessage* TArray<TInteractiveConsoleDebugDisplay::TI_C_D_D_ErrorMessage>::Allocate(int);
-// FUNCTION: SHH 0x1023a680 ?SetAllocLength@?$TArray@UTI_C_D_D_Line@TInteractiveConsoleDebugDisplay@@@@QAEXH@Z // STUB: SHH360 0x823325b8
+// FUNCTION: SHH 0x1023a680 ?SetAllocLength@?$TArray@UTI_C_D_D_Line@TInteractiveConsoleDebugDisplay@@@@QAEXH@Z // FUNCTION: SHH360 0x823325b8
 template void TArray<TInteractiveConsoleDebugDisplay::TI_C_D_D_Line>::SetAllocLength(int);
-// FUNCTION: SHH 0x1023a7f0 ?Allocate@?$TArray@UTI_C_D_D_Line@TInteractiveConsoleDebugDisplay@@@@CAPAUTI_C_D_D_Line@TInteractiveConsoleDebugDisplay@@H@Z // STUB: SHH360 0x82325300
+// FUNCTION: SHH 0x1023a7f0 ?Allocate@?$TArray@UTI_C_D_D_Line@TInteractiveConsoleDebugDisplay@@@@CAPAUTI_C_D_D_Line@TInteractiveConsoleDebugDisplay@@H@Z // FUNCTION: SHH360 0x82325300
 template TInteractiveConsoleDebugDisplay::TI_C_D_D_Line* TArray<TInteractiveConsoleDebugDisplay::TI_C_D_D_Line>::Allocate(int);
-// FUNCTION: SHH 0x1023a900 ?Erase@?$TArray@UTI_C_D_D_LineEntry@TInteractiveConsoleDebugDisplay@@@@QAEXPAUTI_C_D_D_LineEntry@TInteractiveConsoleDebugDisplay@@0@Z // STUB: SHH360 0x8232c5d8
+// FUNCTION: SHH 0x1023a900 ?Erase@?$TArray@UTI_C_D_D_LineEntry@TInteractiveConsoleDebugDisplay@@@@QAEXPAUTI_C_D_D_LineEntry@TInteractiveConsoleDebugDisplay@@0@Z // FUNCTION: SHH360 0x8232c5d8
 template void TArray<TInteractiveConsoleDebugDisplay::TI_C_D_D_LineEntry>::Erase(TInteractiveConsoleDebugDisplay::TI_C_D_D_LineEntry*, TInteractiveConsoleDebugDisplay::TI_C_D_D_LineEntry*);
-// FUNCTION: SHH 0x1023a9f0 ??$Add@PBUTI_C_D_D_LineEntry@TInteractiveConsoleDebugDisplay@@@?$TArray@UTI_C_D_D_LineEntry@TInteractiveConsoleDebugDisplay@@@@QAEXPBUTI_C_D_D_LineEntry@TInteractiveConsoleDebugDisplay@@0@Z // STUB: SHH360 0x82330138
+// FUNCTION: SHH 0x1023a9f0 ??$Add@PBUTI_C_D_D_LineEntry@TInteractiveConsoleDebugDisplay@@@?$TArray@UTI_C_D_D_LineEntry@TInteractiveConsoleDebugDisplay@@@@QAEXPBUTI_C_D_D_LineEntry@TInteractiveConsoleDebugDisplay@@0@Z // FUNCTION: SHH360 0x82330138
 template void TArray<TInteractiveConsoleDebugDisplay::TI_C_D_D_LineEntry>::Add<TInteractiveConsoleDebugDisplay::TI_C_D_D_LineEntry const*>(TInteractiveConsoleDebugDisplay::TI_C_D_D_LineEntry const*, TInteractiveConsoleDebugDisplay::TI_C_D_D_LineEntry const*);
-// FUNCTION: SHH 0x1023aa30 ?Erase@?$TArray@UTI_C_D_D_Line@TInteractiveConsoleDebugDisplay@@@@QAEXPAUTI_C_D_D_Line@TInteractiveConsoleDebugDisplay@@0@Z // STUB: SHH360 0x82332270
+// FUNCTION: SHH 0x1023aa30 ?Erase@?$TArray@UTI_C_D_D_Line@TInteractiveConsoleDebugDisplay@@@@QAEXPAUTI_C_D_D_Line@TInteractiveConsoleDebugDisplay@@0@Z // FUNCTION: SHH360 0x82332270
 template void TArray<TInteractiveConsoleDebugDisplay::TI_C_D_D_Line>::Erase(TInteractiveConsoleDebugDisplay::TI_C_D_D_Line*, TInteractiveConsoleDebugDisplay::TI_C_D_D_Line*);
-// FUNCTION: SHH 0x1023ab10 ??4?$TArray@UTI_C_D_D_LineEntry@TInteractiveConsoleDebugDisplay@@@@QAEAAU0@ABU0@@Z // STUB: SHH360 0x82330ca8
+// FUNCTION: SHH 0x1023ab10 ??4?$TArray@UTI_C_D_D_LineEntry@TInteractiveConsoleDebugDisplay@@@@QAEAAU0@ABU0@@Z // FUNCTION: SHH360 0x82330ca8
 template TArray<TInteractiveConsoleDebugDisplay::TI_C_D_D_LineEntry>& TArray<TInteractiveConsoleDebugDisplay::TI_C_D_D_LineEntry>::operator=(TArray<TInteractiveConsoleDebugDisplay::TI_C_D_D_LineEntry> const&);
-// FUNCTION: SHH 0x1023aea0 ?Reset@?$TArray@UTI_C_D_D_LineEntry@TInteractiveConsoleDebugDisplay@@@@QAEXXZ // STUB: SHH360 0x8232c738
+// FUNCTION: SHH 0x1023aea0 ?Reset@?$TArray@UTI_C_D_D_LineEntry@TInteractiveConsoleDebugDisplay@@@@QAEXXZ // FUNCTION: SHH360 0x8232c738
 template void TArray<TInteractiveConsoleDebugDisplay::TI_C_D_D_LineEntry>::Reset();
-// FUNCTION: SHH 0x10238490 ??_G?$TArray@UTI_C_D_D_LineEntry@TInteractiveConsoleDebugDisplay@@@@UAEPAXI@Z // STUB: SHH360 0x8232e2d8
-// FUNCTION: SHH 0x102384d0 ??_G?$TArray@UTI_C_D_D_ErrorMessage@TInteractiveConsoleDebugDisplay@@@@UAEPAXI@Z // STUB: SHH360 0x8232e328
-// FUNCTION: SHH 0x10238510 ??_E?$TArray@UTI_C_D_D_Line@TInteractiveConsoleDebugDisplay@@@@UAEPAXI@Z // STUB: SHH360 0x82331a48
-// FUNCTION: SHH 0x10238550 ??_G?$TArray@UTSkeletonBoneGroupsDebugInfo@@@@UAEPAXI@Z // STUB: SHH360 0x823327f0
+// FUNCTION: SHH 0x10238490 ??_G?$TArray@UTI_C_D_D_LineEntry@TInteractiveConsoleDebugDisplay@@@@UAEPAXI@Z // FUNCTION: SHH360 0x8232e2d8
+// FUNCTION: SHH 0x102384d0 ??_G?$TArray@UTI_C_D_D_ErrorMessage@TInteractiveConsoleDebugDisplay@@@@UAEPAXI@Z // FUNCTION: SHH360 0x8232e328
+// FUNCTION: SHH 0x10238510 ??_E?$TArray@UTI_C_D_D_Line@TInteractiveConsoleDebugDisplay@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82331a48
+// FUNCTION: SHH 0x10238550 ??_G?$TArray@UTSkeletonBoneGroupsDebugInfo@@@@UAEPAXI@Z // FUNCTION: SHH360 0x823327f0
 // FUNCTION: SHH 0x10239ac0 ??_G?$TArray@UTBoneGroupDebugInfo@@@@UAEPAXI@Z
 // FUNCTION: SHH 0x10239dc0 ??_E?$TArray@UTBoneDebugInfo@@@@UAEPAXI@Z
 
@@ -3739,13 +3739,13 @@ bool TI_C_D_D_CommandList::Held(bool bInputUsed) // FUNCTION: SHH 0x102252e0 // 
 	return false;
 }
 
-void TI_C_D_D_Element::UpdateIndent() // FUNCTION: SHH 0x102262d0 // STUB: SHH360 0x82321fb0
+void TI_C_D_D_Element::UpdateIndent() // FUNCTION: SHH 0x102262d0 // FUNCTION: SHH360 0x82321fb0
 {
 	if (m_bDrawFocusPrefix)
 		m_indent = MMax(m_indent, m_focusPrefix.Length());
 }
 
-void TI_C_D_D_Element::SetStandardPrefixAndColor(TI_C_D_D_Element* group) // FUNCTION: SHH 0x10226380 // STUB: SHH360 0x82322050
+void TI_C_D_D_Element::SetStandardPrefixAndColor(TI_C_D_D_Element* group) // FUNCTION: SHH 0x10226380 // FUNCTION: SHH360 0x82322050
 {
 	group->SetFocusPrefix(TString("->"));
 	group->SetCanHaveFocus(true);
@@ -3755,12 +3755,12 @@ void TI_C_D_D_Element::SetStandardPrefixAndColor(TI_C_D_D_Element* group) // FUN
 
 
 
-void TI_C_D_D_FieldUnit::ValueTickUp() // FUNCTION: SHH 0x102284d0 // STUB: SHH360 0x823235f8
+void TI_C_D_D_FieldUnit::ValueTickUp() // FUNCTION: SHH 0x102284d0 // FUNCTION: SHH360 0x823235f8
 {
 	m_field += m_valueTick;
 	m_field = MClamp(m_field, 0.0f, 1.0f);
 }
-void TI_C_D_D_FieldUnit::ValueTickDown() // FUNCTION: SHH 0x10228580 // STUB: SHH360 0x82323658
+void TI_C_D_D_FieldUnit::ValueTickDown() // FUNCTION: SHH 0x10228580 // FUNCTION: SHH360 0x82323658
 {
 	m_field -= m_valueTick;
 	m_field = MClamp(m_field, 0.0f, 1.0f);
@@ -3778,7 +3778,7 @@ void TI_C_D_D_ElementEdit::DeleteField(const TString& fieldName) // FUNCTION: SH
 		}
 	}
 }
-void TI_C_D_D_ElementEdit::DeleteField(TI_C_D_D_Field* field) // FUNCTION: SHH 0x1022a830 // STUB: SHH360 0x8232eea8
+void TI_C_D_D_ElementEdit::DeleteField(TI_C_D_D_Field* field) // FUNCTION: SHH 0x1022a830 // FUNCTION: SHH360 0x8232eea8
 {
 	for (int i = m_dUserFields.Length() - 1; i >= 0; --i)
 	{
@@ -3790,7 +3790,7 @@ void TI_C_D_D_ElementEdit::DeleteField(TI_C_D_D_Field* field) // FUNCTION: SHH 0
 		}
 	}
 }
-void TI_C_D_D_ElementEdit::DeleteAllFields() // FUNCTION: SHH 0x1022a8d0 // STUB: SHH360 0x8232d580
+void TI_C_D_D_ElementEdit::DeleteAllFields() // FUNCTION: SHH 0x1022a8d0 // FUNCTION: SHH360 0x8232d580
 {
 	for (int i = m_dUserFields.Length() - 1; i >= 0; --i)
 	{
@@ -3799,7 +3799,7 @@ void TI_C_D_D_ElementEdit::DeleteAllFields() // FUNCTION: SHH 0x1022a8d0 // STUB
 	m_dUserFields.Clear();
 }
 
-void TI_C_D_D_ElementEdit::SetStandardPrefixAndColor(TI_C_D_D_ElementEdit* group) // FUNCTION: SHH 0x1022a990 // STUB: SHH360 0x82323b50
+void TI_C_D_D_ElementEdit::SetStandardPrefixAndColor(TI_C_D_D_ElementEdit* group) // FUNCTION: SHH 0x1022a990 // FUNCTION: SHH360 0x82323b50
 {
 	group->SetColor(TColor(255, 255, 255, 255));
 	group->SetEditColor(TColor(255, 255, 0, 0));
@@ -3810,14 +3810,14 @@ void TI_C_D_D_ElementEdit::SetStandardPrefixAndColor(TI_C_D_D_ElementEdit* group
 	group->SetCursor(TString("_"));
 }
 
-void TI_C_D_D_ElementEdit::UpdateIndent() // FUNCTION: SHH 0x1022ab70 // STUB: SHH360 0x82323c68
+void TI_C_D_D_ElementEdit::UpdateIndent() // FUNCTION: SHH 0x1022ab70 // FUNCTION: SHH360 0x82323c68
 {
 	m_indent = MMax(m_focusPrefix.Length(), m_indent);
 	m_indent = MMax(m_editPrefix.Length(), m_indent);
 }
 
 
-bool TI_C_D_D_ElementGroup::TickCollapsedOrNoElementsInput() // FUNCTION: SHH 0x1022b490 // STUB: SHH360 0x82333b70
+bool TI_C_D_D_ElementGroup::TickCollapsedOrNoElementsInput() // FUNCTION: SHH 0x1022b490 // FUNCTION: SHH360 0x82333b70
 {
 	if (m_dpElements.Length() == 0 || (m_bCollapsed && m_bCollapsable))
 	{
@@ -3871,7 +3871,7 @@ bool TI_C_D_D_ElementGroup::TickCollapsedOrNoElementsInput() // FUNCTION: SHH 0x
 	return false;
 }
 
-void TI_C_D_D_ElementGroup::TickDrawElements() // FUNCTION: SHH 0x1022b820 // STUB: SHH360 0x82333e68
+void TI_C_D_D_ElementGroup::TickDrawElements() // FUNCTION: SHH 0x1022b820 // FUNCTION: SHH360 0x82333e68
 {
 	TString prefix;
 	prefix.Empty();
@@ -3910,7 +3910,7 @@ void TI_C_D_D_ElementGroup::TickDrawElements() // FUNCTION: SHH 0x1022b820 // ST
 
 
 
-void TI_C_D_D_ElementGroup::SetStandardPrefixAndColor(TI_C_D_D_ElementGroup* group) // FUNCTION: SHH 0x1022c1c0 // STUB: SHH360 0x8232af58
+void TI_C_D_D_ElementGroup::SetStandardPrefixAndColor(TI_C_D_D_ElementGroup* group) // FUNCTION: SHH 0x1022c1c0 // FUNCTION: SHH360 0x8232af58
 {
 	group->SetUseFocusPrefixForAll(true);
 	group->SetFocusPrefix(TString("->"));
@@ -3920,7 +3920,7 @@ void TI_C_D_D_ElementGroup::SetStandardPrefixAndColor(TI_C_D_D_ElementGroup* gro
 	group->SetElementIndent(5);
 }
 
-void TI_C_D_D_ElementGroup::UpdateIndent() // FUNCTION: SHH 0x1022c370 // STUB: SHH360 0x8232b058
+void TI_C_D_D_ElementGroup::UpdateIndent() // FUNCTION: SHH 0x1022c370 // FUNCTION: SHH360 0x8232b058
 {
 	if (m_bCollapsable)
 	{
@@ -3938,7 +3938,7 @@ void TI_C_D_D_ElementGroup::UpdateIndent() // FUNCTION: SHH 0x1022c370 // STUB: 
 			m_dpElements[i]->SetFocusPrefix(m_focusPrefix);
 	}
 }
-void TI_C_D_D_ElementGroup::SetMasterDisplay(TInteractiveConsoleDebugDisplay* pMaster) // FUNCTION: SHH 0x1022c4e0 // STUB: SHH360 0x8232b218
+void TI_C_D_D_ElementGroup::SetMasterDisplay(TInteractiveConsoleDebugDisplay* pMaster) // FUNCTION: SHH 0x1022c4e0 // FUNCTION: SHH360 0x8232b218
 {
 	m_pMaster = pMaster;
 	m_upCommands.SetMasterDisplay(pMaster);
@@ -3949,7 +3949,7 @@ void TI_C_D_D_ElementGroup::SetMasterDisplay(TInteractiveConsoleDebugDisplay* pM
 	for (int i = m_dpElements.Length() - 1; i >= 0; --i)
 		m_dpElements[i]->SetMasterDisplay(pMaster);
 }
-void TI_C_D_D_ElementGroup::SetColorForAllElement(const TColor& color) // FUNCTION: SHH 0x1022c5d0 // STUB: SHH360 0x8232b348
+void TI_C_D_D_ElementGroup::SetColorForAllElement(const TColor& color) // FUNCTION: SHH 0x1022c5d0 // FUNCTION: SHH360 0x8232b348
 {
 	SetColor(color);
 	for (int i = m_dpElements.Length() - 1; i >= 0; --i)
@@ -3961,7 +3961,7 @@ void TI_C_D_D_ElementGroup::SetColorForAllElement(const TColor& color) // FUNCTI
 			m_dpElements[i]->SetColor(color);
 	}
 }
-void TI_C_D_D_ElementGroup::SetFocusPrefixForAll(const TString& focusPrefix) // FUNCTION: SHH 0x1022c670 // STUB: SHH360 0x8232b4e0
+void TI_C_D_D_ElementGroup::SetFocusPrefixForAll(const TString& focusPrefix) // FUNCTION: SHH 0x1022c670 // FUNCTION: SHH360 0x8232b4e0
 {
 	SetFocusPrefix(focusPrefix);
 	for (int i = m_dpElements.Length() - 1; i >= 0; --i)
@@ -3978,7 +3978,7 @@ void TI_C_D_D_ElementGroup::SetFocusPrefixForAll(const TString& focusPrefix) // 
 
 
 
-void TI_C_D_D_ElementToggle::SetStandardPrefixAndColor(TI_C_D_D_ElementToggle* toggle) // FUNCTION: SHH 0x1022ccf0 // STUB: SHH360 0x82323e80
+void TI_C_D_D_ElementToggle::SetStandardPrefixAndColor(TI_C_D_D_ElementToggle* toggle) // FUNCTION: SHH 0x1022ccf0 // FUNCTION: SHH360 0x82323e80
 {
 	toggle->SetColor(TColor(255, 255, 255, 255));
 	toggle->SetFocusPrefix(TString("->"));
@@ -3988,18 +3988,7 @@ void TI_C_D_D_ElementToggle::SetStandardPrefixAndColor(TI_C_D_D_ElementToggle* t
 
 
 
-void TI_C_D_D_ElementToggleFlags::SetStandardPrefixAndColor(TI_C_D_D_ElementToggleFlags* toggle) // FUNCTION: SHH 0x1022d3f0 // STUB: SHH360 0x82323f20
-{
-	toggle->SetColor(TColor(255, 255, 255, 255));
-	toggle->SetFlagIndent(5);
-	toggle->SetFocusPrefix(TString("->"));
-}
-
-
-
-
-
-void TI_C_D_D_ElementToggleFlagsByte::SetStandardPrefixAndColor(TI_C_D_D_ElementToggleFlagsByte* toggle) // FUNCTION: SHH 0x1022db40 // STUB: SHH360 0x82324028
+void TI_C_D_D_ElementToggleFlags::SetStandardPrefixAndColor(TI_C_D_D_ElementToggleFlags* toggle) // FUNCTION: SHH 0x1022d3f0 // FUNCTION: SHH360 0x82323f20
 {
 	toggle->SetColor(TColor(255, 255, 255, 255));
 	toggle->SetFlagIndent(5);
@@ -4009,7 +3998,18 @@ void TI_C_D_D_ElementToggleFlagsByte::SetStandardPrefixAndColor(TI_C_D_D_Element
 
 
 
-void TI_C_D_D_ElementToggleEnum::SetStandardPrefixAndColor(TI_C_D_D_ElementToggleEnum* toggle) // FUNCTION: SHH 0x1022e2e0 // STUB: SHH360 0x82324130
+
+void TI_C_D_D_ElementToggleFlagsByte::SetStandardPrefixAndColor(TI_C_D_D_ElementToggleFlagsByte* toggle) // FUNCTION: SHH 0x1022db40 // FUNCTION: SHH360 0x82324028
+{
+	toggle->SetColor(TColor(255, 255, 255, 255));
+	toggle->SetFlagIndent(5);
+	toggle->SetFocusPrefix(TString("->"));
+}
+
+
+
+
+void TI_C_D_D_ElementToggleEnum::SetStandardPrefixAndColor(TI_C_D_D_ElementToggleEnum* toggle) // FUNCTION: SHH 0x1022e2e0 // FUNCTION: SHH360 0x82324130
 {
 	toggle->SetColor(TColor(255, 255, 255, 255));
 	toggle->SetEnumIndent(5);
@@ -4020,7 +4020,7 @@ void TI_C_D_D_ElementToggleEnum::SetStandardPrefixAndColor(TI_C_D_D_ElementToggl
 
 
 
-void TBoneGroupConsoleDisplay::Show() // FUNCTION: SHH 0x1022f920 // STUB: SHH360 0x823328e8
+void TBoneGroupConsoleDisplay::Show() // FUNCTION: SHH 0x1022f920 // FUNCTION: SHH360 0x823328e8
 {
 	TInteractiveConsoleDebugDisplay::Show();
 	if (!m_pMainGroup)
@@ -4051,157 +4051,322 @@ void TBoneGroupConsoleDisplay::Show() // FUNCTION: SHH 0x1022f920 // STUB: SHH36
 		m_pMainGroup->AddElement(pSkelGroup);
 	}
 }
-// FUNCTION: SHH 0x10232ce0 ?GetTypeInfo@TI_C_D_D_Base@@UBE?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x82325568
-// FUNCTION: SHH 0x10232d10 ?GetParentTypeInfo@TI_C_D_D_Base@@UBE?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x823255a0
-// FUNCTION: SHH 0x10232d40 ?GetTypeName@TI_C_D_D_Base@@UAEPBDXZ // STUB: SHH360 0x82321d88
-// FUNCTION: SHH 0x10232d80 ??_ETI_C_D_D_Base@@UAEPAXI@Z // STUB: SHH360 0x82327758
-// FUNCTION: SHH 0x10232dc0 ?GetTypeInfo@TI_C_D_D_CommandList@@UBE?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x8232c8b8
-// FUNCTION: SHH 0x10232df0 ?IsTypeOf@TI_C_D_D_CommandList@@UBE_NUTTypeInfoPrim@@@Z // STUB: SHH360 0x8232c8f0
-// FUNCTION: SHH 0x10232e70 ?GetParentTypeInfo@TI_C_D_D_CommandList@@UBE?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x8232c980
-// FUNCTION: SHH 0x10232ea0 ?GetTypeName@TI_C_D_D_CommandList@@UAEPBDXZ // STUB: SHH360 0x8232c8a8
+// FUNCTION: SHH 0x10232ce0 ?GetTypeInfo@TI_C_D_D_Base@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82325568
+// FUNCTION: SHH 0x10232d10 ?GetParentTypeInfo@TI_C_D_D_Base@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x823255a0
+// FUNCTION: SHH 0x10232d40 ?GetTypeName@TI_C_D_D_Base@@UAEPBDXZ // FUNCTION: SHH360 0x82321d88
+// FUNCTION: SHH 0x10232d80 ??_ETI_C_D_D_Base@@UAEPAXI@Z // FUNCTION: SHH360 0x82327758
+// FUNCTION: SHH 0x10232dc0 ?GetTypeInfo@TI_C_D_D_CommandList@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x8232c8b8
+// FUNCTION: SHH 0x10232df0 ?IsTypeOf@TI_C_D_D_CommandList@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x8232c8f0
+// FUNCTION: SHH 0x10232e70 ?GetParentTypeInfo@TI_C_D_D_CommandList@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x8232c980
+// FUNCTION: SHH 0x10232ea0 ?GetTypeName@TI_C_D_D_CommandList@@UAEPBDXZ // FUNCTION: SHH360 0x8232c8a8
 // FUNCTION: SHH 0x10232ec0 ??_GTI_C_D_D_CommandList@@UAEPAXI@Z // STUB: SHH360 0x8232ea48
-// FUNCTION: SHH 0x10232f00 ?GetTypeInfo@TI_C_D_D_KeyboardInput@@UBE?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x8232ca98
-// FUNCTION: SHH 0x10232f30 ?IsTypeOf@TI_C_D_D_KeyboardInput@@UBE_NUTTypeInfoPrim@@@Z // STUB: SHH360 0x8232cad0
-// FUNCTION: SHH 0x10232fb0 ?GetParentTypeInfo@TI_C_D_D_KeyboardInput@@UBE?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x8232cb60
-// FUNCTION: SHH 0x10232fe0 ?GetTypeName@TI_C_D_D_KeyboardInput@@UAEPBDXZ // STUB: SHH360 0x8232ca88
-// FUNCTION: SHH 0x10233000 ??_GTI_C_D_D_KeyboardInput@@UAEPAXI@Z // STUB: SHH360 0x8232eac0
-// FUNCTION: SHH 0x10233040 ?GetTypeInfo@TI_C_D_D_Element@@UBE?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x82325648
-// FUNCTION: SHH 0x10233070 ?GetParentTypeInfo@TI_C_D_D_Element@@UBE?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x82325680
-// FUNCTION: SHH 0x102330a0 ?GetTypeName@TI_C_D_D_Element@@UAEPBDXZ // STUB: SHH360 0x82321f08
-// FUNCTION: SHH 0x102330c0 ??_ETI_C_D_D_Element@@UAEPAXI@Z // STUB: SHH360 0x823277c0
-// FUNCTION: SHH 0x10233100 ?GetTypeInfo@TI_C_D_D_Field@@UBE?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x823256f0
-// FUNCTION: SHH 0x10233130 ?IsTypeOf@TI_C_D_D_Field@@UBE_NUTTypeInfoPrim@@@Z // STUB: SHH360 0x82325728
-// FUNCTION: SHH 0x102331b0 ?GetParentTypeInfo@TI_C_D_D_Field@@UBE?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x823257b8
-// FUNCTION: SHH 0x102331e0 ?GetTypeName@TI_C_D_D_Field@@UAEPBDXZ // STUB: SHH360 0x82322138
-// FUNCTION: SHH 0x10233200 ??_ETI_C_D_D_Field@@UAEPAXI@Z // STUB: SHH360 0x82327838
-// FUNCTION: SHH 0x10233240 ?GetTypeInfo@TI_C_D_D_FieldByte@@UBE?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x82325828
-// FUNCTION: SHH 0x10233270 ?IsTypeOf@TI_C_D_D_FieldByte@@UBE_NUTTypeInfoPrim@@@Z // STUB: SHH360 0x82325860
-// FUNCTION: SHH 0x102332f0 ?GetParentTypeInfo@TI_C_D_D_FieldByte@@UBE?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x823258f0
-// FUNCTION: SHH 0x10233320 ?GetTypeName@TI_C_D_D_FieldByte@@UAEPBDXZ // STUB: SHH360 0x823222d0
-// FUNCTION: SHH 0x10233340 ??_GTI_C_D_D_FieldByte@@UAEPAXI@Z // STUB: SHH360 0x823278a8
-// FUNCTION: SHH 0x10233380 ?GetTypeInfo@TI_C_D_D_FieldChar@@UBE?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x82325960
-// FUNCTION: SHH 0x102333b0 ?IsTypeOf@TI_C_D_D_FieldChar@@UBE_NUTTypeInfoPrim@@@Z // STUB: SHH360 0x82325998
-// FUNCTION: SHH 0x10233430 ?GetParentTypeInfo@TI_C_D_D_FieldChar@@UBE?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x82325a28
-// FUNCTION: SHH 0x10233460 ?GetTypeName@TI_C_D_D_FieldChar@@UAEPBDXZ // STUB: SHH360 0x82322498
-// FUNCTION: SHH 0x10233480 ??_ETI_C_D_D_FieldChar@@UAEPAXI@Z // STUB: SHH360 0x82327918
-// FUNCTION: SHH 0x102334c0 ?GetTypeInfo@TI_C_D_D_FieldUshort@@UBE?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x82325a98
-// FUNCTION: SHH 0x102334f0 ?IsTypeOf@TI_C_D_D_FieldUshort@@UBE_NUTTypeInfoPrim@@@Z // STUB: SHH360 0x82325ad0
-// FUNCTION: SHH 0x10233570 ?GetParentTypeInfo@TI_C_D_D_FieldUshort@@UBE?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x82325b60
-// FUNCTION: SHH 0x102335a0 ?GetTypeName@TI_C_D_D_FieldUshort@@UAEPBDXZ // STUB: SHH360 0x82322608
-// FUNCTION: SHH 0x102335c0 ??_GTI_C_D_D_FieldUshort@@UAEPAXI@Z // STUB: SHH360 0x82327988
-// FUNCTION: SHH 0x10233600 ?GetTypeInfo@TI_C_D_D_FieldSshort@@UBE?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x82325bd0
-// FUNCTION: SHH 0x10233630 ?IsTypeOf@TI_C_D_D_FieldSshort@@UBE_NUTTypeInfoPrim@@@Z // STUB: SHH360 0x82325c08
-// FUNCTION: SHH 0x102336b0 ?GetParentTypeInfo@TI_C_D_D_FieldSshort@@UBE?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x82325c98
-// FUNCTION: SHH 0x102336e0 ?GetTypeName@TI_C_D_D_FieldSshort@@UAEPBDXZ // STUB: SHH360 0x82322798
-// FUNCTION: SHH 0x10233700 ??_GTI_C_D_D_FieldSshort@@UAEPAXI@Z // STUB: SHH360 0x823279f8
-// FUNCTION: SHH 0x10233740 ?GetTypeInfo@TI_C_D_D_FieldUlong@@UBE?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x82325d08
-// FUNCTION: SHH 0x10233770 ?IsTypeOf@TI_C_D_D_FieldUlong@@UBE_NUTTypeInfoPrim@@@Z // STUB: SHH360 0x82325d40
-// FUNCTION: SHH 0x102337f0 ?GetParentTypeInfo@TI_C_D_D_FieldUlong@@UBE?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x82325dd0
-// FUNCTION: SHH 0x10233820 ?GetTypeName@TI_C_D_D_FieldUlong@@UAEPBDXZ // STUB: SHH360 0x82322918
-// FUNCTION: SHH 0x10233840 ??_ETI_C_D_D_FieldUlong@@UAEPAXI@Z // STUB: SHH360 0x82327a68
-// FUNCTION: SHH 0x10233880 ?GetTypeInfo@TI_C_D_D_FieldSlong@@UBE?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x82325e40
-// FUNCTION: SHH 0x102338b0 ?IsTypeOf@TI_C_D_D_FieldSlong@@UBE_NUTTypeInfoPrim@@@Z // STUB: SHH360 0x82325e78
-// FUNCTION: SHH 0x10233930 ?GetParentTypeInfo@TI_C_D_D_FieldSlong@@UBE?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x82325f08
-// FUNCTION: SHH 0x10233960 ?GetTypeName@TI_C_D_D_FieldSlong@@UAEPBDXZ // STUB: SHH360 0x82322a98
-// FUNCTION: SHH 0x10233980 ??_ETI_C_D_D_FieldSlong@@UAEPAXI@Z // STUB: SHH360 0x82327ad8
-// FUNCTION: SHH 0x102339c0 ?GetTypeInfo@TI_C_D_D_FieldUint@@UBE?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x82325f78
-// FUNCTION: SHH 0x102339f0 ?IsTypeOf@TI_C_D_D_FieldUint@@UBE_NUTTypeInfoPrim@@@Z // STUB: SHH360 0x82325fb0
-// FUNCTION: SHH 0x10233a70 ?GetParentTypeInfo@TI_C_D_D_FieldUint@@UBE?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x82326040
-// FUNCTION: SHH 0x10233aa0 ?GetTypeName@TI_C_D_D_FieldUint@@UAEPBDXZ // STUB: SHH360 0x82322c18
-// FUNCTION: SHH 0x10233ac0 ??_GTI_C_D_D_FieldUint@@UAEPAXI@Z // STUB: SHH360 0x82327b48
-// FUNCTION: SHH 0x10233b00 ?GetTypeInfo@TI_C_D_D_FieldSint@@UBE?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x823260b0
-// FUNCTION: SHH 0x10233b30 ?IsTypeOf@TI_C_D_D_FieldSint@@UBE_NUTTypeInfoPrim@@@Z // STUB: SHH360 0x823260e8
-// FUNCTION: SHH 0x10233bb0 ?GetParentTypeInfo@TI_C_D_D_FieldSint@@UBE?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x82326178
-// FUNCTION: SHH 0x10233be0 ?GetTypeName@TI_C_D_D_FieldSint@@UAEPBDXZ // STUB: SHH360 0x82322d98
-// FUNCTION: SHH 0x10233c00 ??_ETI_C_D_D_FieldSint@@UAEPAXI@Z // STUB: SHH360 0x823261f8
-// FUNCTION: SHH 0x10233c50 ?GetTypeInfo@TI_C_D_D_FieldInt@@UBE?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x823262a0
-// FUNCTION: SHH 0x10233c80 ?IsTypeOf@TI_C_D_D_FieldInt@@UBE_NUTTypeInfoPrim@@@Z // STUB: SHH360 0x823262d8
-// FUNCTION: SHH 0x10233d00 ?GetParentTypeInfo@TI_C_D_D_FieldInt@@UBE?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x82326368
-// FUNCTION: SHH 0x10233d30 ?GetTypeName@TI_C_D_D_FieldInt@@UAEPBDXZ // STUB: SHH360 0x82322ed0
-// FUNCTION: SHH 0x10233d50 ??_GTI_C_D_D_FieldInt@@UAEPAXI@Z // STUB: SHH360 0x823263e8
-// FUNCTION: SHH 0x10233da0 ?GetTypeInfo@TI_C_D_D_FieldTFlags@@UBE?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x82326490
-// FUNCTION: SHH 0x10233dd0 ?IsTypeOf@TI_C_D_D_FieldTFlags@@UBE_NUTTypeInfoPrim@@@Z // STUB: SHH360 0x823264c8
-// FUNCTION: SHH 0x10233e50 ?GetParentTypeInfo@TI_C_D_D_FieldTFlags@@UBE?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x82326558
-// FUNCTION: SHH 0x10233e80 ?GetTypeName@TI_C_D_D_FieldTFlags@@UAEPBDXZ // STUB: SHH360 0x82323018
-// FUNCTION: SHH 0x10233ea0 ??_GTI_C_D_D_FieldTFlags@@UAEPAXI@Z // STUB: SHH360 0x823265d8
-// FUNCTION: SHH 0x10233ef0 ?GetTypeInfo@TI_C_D_D_FieldPlong@@UBE?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x82326680
-// FUNCTION: SHH 0x10233f20 ?IsTypeOf@TI_C_D_D_FieldPlong@@UBE_NUTTypeInfoPrim@@@Z // STUB: SHH360 0x823266b8
-// FUNCTION: SHH 0x10233fa0 ?GetParentTypeInfo@TI_C_D_D_FieldPlong@@UBE?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x82326748
-// FUNCTION: SHH 0x10233fd0 ?GetTypeName@TI_C_D_D_FieldPlong@@UAEPBDXZ // STUB: SHH360 0x82323100
-// FUNCTION: SHH 0x10233ff0 ??_GTI_C_D_D_FieldPlong@@UAEPAXI@Z // STUB: SHH360 0x823267c8
-// FUNCTION: SHH 0x10234040 ?GetTypeInfo@TI_C_D_D_FieldFloat@@UBE?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x82326870
-// FUNCTION: SHH 0x10234070 ?IsTypeOf@TI_C_D_D_FieldFloat@@UBE_NUTTypeInfoPrim@@@Z // STUB: SHH360 0x823268a8
-// FUNCTION: SHH 0x102340f0 ?GetParentTypeInfo@TI_C_D_D_FieldFloat@@UBE?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x82326938
-// FUNCTION: SHH 0x10234120 ?GetTypeName@TI_C_D_D_FieldFloat@@UAEPBDXZ // STUB: SHH360 0x823231f8
-// FUNCTION: SHH 0x10234140 ??_GTI_C_D_D_FieldFloat@@UAEPAXI@Z // STUB: SHH360 0x823269b8
-// FUNCTION: SHH 0x10234190 ?GetTypeInfo@TI_C_D_D_FieldDouble@@UBE?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x82326a60
-// FUNCTION: SHH 0x102341c0 ?IsTypeOf@TI_C_D_D_FieldDouble@@UBE_NUTTypeInfoPrim@@@Z // STUB: SHH360 0x82326a98
-// FUNCTION: SHH 0x10234240 ?GetParentTypeInfo@TI_C_D_D_FieldDouble@@UBE?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x82326b28
-// FUNCTION: SHH 0x10234270 ?GetTypeName@TI_C_D_D_FieldDouble@@UAEPBDXZ // STUB: SHH360 0x82323390
-// FUNCTION: SHH 0x10234290 ??_GTI_C_D_D_FieldDouble@@UAEPAXI@Z // STUB: SHH360 0x82326ba8
-// FUNCTION: SHH 0x102342e0 ?GetTypeInfo@TI_C_D_D_FieldUnit@@UBE?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x82326c50
-// FUNCTION: SHH 0x10234310 ?IsTypeOf@TI_C_D_D_FieldUnit@@UBE_NUTTypeInfoPrim@@@Z // STUB: SHH360 0x82326c88
-// FUNCTION: SHH 0x10234390 ?GetParentTypeInfo@TI_C_D_D_FieldUnit@@UBE?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x82326d18
-// FUNCTION: SHH 0x102343c0 ?GetTypeName@TI_C_D_D_FieldUnit@@UAEPBDXZ // STUB: SHH360 0x823234e8
-// FUNCTION: SHH 0x102343e0 ??_GTI_C_D_D_FieldUnit@@UAEPAXI@Z // STUB: SHH360 0x82326d98
-// FUNCTION: SHH 0x10234430 ?GetTypeInfo@TI_C_D_D_FieldBool@@UBE?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x82326e40
-// FUNCTION: SHH 0x10234460 ?IsTypeOf@TI_C_D_D_FieldBool@@UBE_NUTTypeInfoPrim@@@Z // STUB: SHH360 0x82326e78
-// FUNCTION: SHH 0x102344e0 ?GetParentTypeInfo@TI_C_D_D_FieldBool@@UBE?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x82326f08
-// FUNCTION: SHH 0x10234510 ?GetTypeName@TI_C_D_D_FieldBool@@UAEPBDXZ // STUB: SHH360 0x82323728
-// FUNCTION: SHH 0x10234530 ??_GTI_C_D_D_FieldBool@@UAEPAXI@Z // STUB: SHH360 0x82326f88
-// FUNCTION: SHH 0x10234580 ?GetTypeInfo@TI_C_D_D_FieldTString@@UBE?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x82327030
-// FUNCTION: SHH 0x102345b0 ?IsTypeOf@TI_C_D_D_FieldTString@@UBE_NUTTypeInfoPrim@@@Z // STUB: SHH360 0x82327068
-// FUNCTION: SHH 0x10234630 ?GetParentTypeInfo@TI_C_D_D_FieldTString@@UBE?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x823270f8
-// FUNCTION: SHH 0x10234660 ?GetTypeName@TI_C_D_D_FieldTString@@UAEPBDXZ // STUB: SHH360 0x82323890
-// FUNCTION: SHH 0x10234680 ??_ETI_C_D_D_FieldTString@@UAEPAXI@Z // STUB: SHH360 0x82327178
-// FUNCTION: SHH 0x102346d0 ?GetTypeInfo@TI_C_D_D_FieldTIDString@@UBE?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x82327220
-// FUNCTION: SHH 0x10234700 ?IsTypeOf@TI_C_D_D_FieldTIDString@@UBE_NUTTypeInfoPrim@@@Z // STUB: SHH360 0x82327258
-// FUNCTION: SHH 0x10234780 ?GetParentTypeInfo@TI_C_D_D_FieldTIDString@@UBE?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x823272e8
-// FUNCTION: SHH 0x102347b0 ?GetTypeName@TI_C_D_D_FieldTIDString@@UAEPBDXZ // STUB: SHH360 0x823239d0
-// FUNCTION: SHH 0x102347d0 ??_ETI_C_D_D_FieldTIDString@@UAEPAXI@Z // STUB: SHH360 0x82327368
-// FUNCTION: SHH 0x10234820 ?GetTypeInfo@TI_C_D_D_ElementEdit@@UBE?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x8232ecd0
-// FUNCTION: SHH 0x10234850 ?GetParentTypeInfo@TI_C_D_D_ElementEdit@@UBE?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x8232ed08
-// FUNCTION: SHH 0x10234880 ?GetTypeName@TI_C_D_D_ElementEdit@@UAEPBDXZ // STUB: SHH360 0x8232ecc0
-// FUNCTION: SHH 0x102348a0 ??_GTI_C_D_D_ElementEdit@@UAEPAXI@Z // STUB: SHH360 0x8232fc48
-// FUNCTION: SHH 0x10234db0 ?GetTypeInfo@TI_C_D_D_ElementGroup@@UBE?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x8232d980
-// FUNCTION: SHH 0x10234de0 ?IsTypeOf@TI_C_D_D_ElementGroup@@UBE_NUTTypeInfoPrim@@@Z // STUB: SHH360 0x8232d9b8
-// FUNCTION: SHH 0x10234e60 ?GetParentTypeInfo@TI_C_D_D_ElementGroup@@UBE?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x8232da48
-// FUNCTION: SHH 0x10234e90 ?GetTypeName@TI_C_D_D_ElementGroup@@UAEPBDXZ // STUB: SHH360 0x8232d970
-// FUNCTION: SHH 0x10234f60 ??_GTI_C_D_D_ElementGroup@@UAEPAXI@Z // STUB: SHH360 0x8232fc98
-// FUNCTION: SHH 0x10235320 ?GetTypeInfo@TI_C_D_D_ElementToggle@@UBE?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x8232dc20
-// FUNCTION: SHH 0x10235350 ?IsTypeOf@TI_C_D_D_ElementToggle@@UBE_NUTTypeInfoPrim@@@Z // STUB: SHH360 0x8232dc58
-// FUNCTION: SHH 0x102353d0 ?GetParentTypeInfo@TI_C_D_D_ElementToggle@@UBE?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x8232dce8
-// FUNCTION: SHH 0x10235400 ?GetTypeName@TI_C_D_D_ElementToggle@@UAEPBDXZ // STUB: SHH360 0x8232dbd8
-// FUNCTION: SHH 0x10235420 ??_ETI_C_D_D_ElementToggle@@UAEPAXI@Z // STUB: SHH360 0x8232e900
-// FUNCTION: SHH 0x10235510 ?GetTypeInfo@TI_C_D_D_ElementToggleFlags@@UBE?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x8232f1c8
-// FUNCTION: SHH 0x10235540 ?IsTypeOf@TI_C_D_D_ElementToggleFlags@@UBE_NUTTypeInfoPrim@@@Z // STUB: SHH360 0x8232f200
-// FUNCTION: SHH 0x102355c0 ?GetParentTypeInfo@TI_C_D_D_ElementToggleFlags@@UBE?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x8232f290
-// FUNCTION: SHH 0x102355f0 ?GetTypeName@TI_C_D_D_ElementToggleFlags@@UAEPBDXZ // STUB: SHH360 0x8232f1b8
-// FUNCTION: SHH 0x10235610 ??_GTI_C_D_D_ElementToggleFlags@@UAEPAXI@Z // STUB: SHH360 0x8232f378
+// FUNCTION: SHH 0x10232f00 ?GetTypeInfo@TI_C_D_D_KeyboardInput@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x8232ca98
+// FUNCTION: SHH 0x10232f30 ?IsTypeOf@TI_C_D_D_KeyboardInput@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x8232cad0
+// FUNCTION: SHH 0x10232fb0 ?GetParentTypeInfo@TI_C_D_D_KeyboardInput@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x8232cb60
+// FUNCTION: SHH 0x10232fe0 ?GetTypeName@TI_C_D_D_KeyboardInput@@UAEPBDXZ // FUNCTION: SHH360 0x8232ca88
+// FUNCTION: SHH 0x10233000 ??_GTI_C_D_D_KeyboardInput@@UAEPAXI@Z // FUNCTION: SHH360 0x8232eac0
+// FUNCTION: SHH 0x10233040 ?GetTypeInfo@TI_C_D_D_Element@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82325648
+// FUNCTION: SHH 0x10233070 ?GetParentTypeInfo@TI_C_D_D_Element@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82325680
+// FUNCTION: SHH 0x102330a0 ?GetTypeName@TI_C_D_D_Element@@UAEPBDXZ // FUNCTION: SHH360 0x82321f08
+// FUNCTION: SHH 0x102330c0 ??_ETI_C_D_D_Element@@UAEPAXI@Z // FUNCTION: SHH360 0x823277c0
+// FUNCTION: SHH 0x10233100 ?GetTypeInfo@TI_C_D_D_Field@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x823256f0
+// FUNCTION: SHH 0x10233130 ?IsTypeOf@TI_C_D_D_Field@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x82325728
+// FUNCTION: SHH 0x102331b0 ?GetParentTypeInfo@TI_C_D_D_Field@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x823257b8
+// FUNCTION: SHH 0x102331e0 ?GetTypeName@TI_C_D_D_Field@@UAEPBDXZ // FUNCTION: SHH360 0x82322138
+// FUNCTION: SHH 0x10233200 ??_ETI_C_D_D_Field@@UAEPAXI@Z // FUNCTION: SHH360 0x82327838
+// FUNCTION: SHH 0x10233240 ?GetTypeInfo@TI_C_D_D_FieldByte@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82325828
+// FUNCTION: SHH 0x10233270 ?IsTypeOf@TI_C_D_D_FieldByte@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x82325860
+// FUNCTION: SHH 0x102332f0 ?GetParentTypeInfo@TI_C_D_D_FieldByte@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x823258f0
+// FUNCTION: SHH 0x10233320 ?GetTypeName@TI_C_D_D_FieldByte@@UAEPBDXZ // FUNCTION: SHH360 0x823222d0
+// FUNCTION: SHH 0x10233340 ??_GTI_C_D_D_FieldByte@@UAEPAXI@Z // FUNCTION: SHH360 0x823278a8
+// FUNCTION: SHH 0x10233380 ?GetTypeInfo@TI_C_D_D_FieldChar@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82325960
+// FUNCTION: SHH 0x102333b0 ?IsTypeOf@TI_C_D_D_FieldChar@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x82325998
+// FUNCTION: SHH 0x10233430 ?GetParentTypeInfo@TI_C_D_D_FieldChar@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82325a28
+// FUNCTION: SHH 0x10233460 ?GetTypeName@TI_C_D_D_FieldChar@@UAEPBDXZ // FUNCTION: SHH360 0x82322498
+// FUNCTION: SHH 0x10233480 ??_ETI_C_D_D_FieldChar@@UAEPAXI@Z // FUNCTION: SHH360 0x82327918
+// FUNCTION: SHH 0x102334c0 ?GetTypeInfo@TI_C_D_D_FieldUshort@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82325a98
+// FUNCTION: SHH 0x102334f0 ?IsTypeOf@TI_C_D_D_FieldUshort@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x82325ad0
+// FUNCTION: SHH 0x10233570 ?GetParentTypeInfo@TI_C_D_D_FieldUshort@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82325b60
+// FUNCTION: SHH 0x102335a0 ?GetTypeName@TI_C_D_D_FieldUshort@@UAEPBDXZ // FUNCTION: SHH360 0x82322608
+// FUNCTION: SHH 0x102335c0 ??_GTI_C_D_D_FieldUshort@@UAEPAXI@Z // FUNCTION: SHH360 0x82327988
+// FUNCTION: SHH 0x10233600 ?GetTypeInfo@TI_C_D_D_FieldSshort@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82325bd0
+// FUNCTION: SHH 0x10233630 ?IsTypeOf@TI_C_D_D_FieldSshort@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x82325c08
+// FUNCTION: SHH 0x102336b0 ?GetParentTypeInfo@TI_C_D_D_FieldSshort@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82325c98
+// FUNCTION: SHH 0x102336e0 ?GetTypeName@TI_C_D_D_FieldSshort@@UAEPBDXZ // FUNCTION: SHH360 0x82322798
+// FUNCTION: SHH 0x10233700 ??_GTI_C_D_D_FieldSshort@@UAEPAXI@Z // FUNCTION: SHH360 0x823279f8
+// FUNCTION: SHH 0x10233740 ?GetTypeInfo@TI_C_D_D_FieldUlong@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82325d08
+// FUNCTION: SHH 0x10233770 ?IsTypeOf@TI_C_D_D_FieldUlong@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x82325d40
+// FUNCTION: SHH 0x102337f0 ?GetParentTypeInfo@TI_C_D_D_FieldUlong@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82325dd0
+// FUNCTION: SHH 0x10233820 ?GetTypeName@TI_C_D_D_FieldUlong@@UAEPBDXZ // FUNCTION: SHH360 0x82322918
+// FUNCTION: SHH 0x10233840 ??_ETI_C_D_D_FieldUlong@@UAEPAXI@Z // FUNCTION: SHH360 0x82327a68
+// FUNCTION: SHH 0x10233880 ?GetTypeInfo@TI_C_D_D_FieldSlong@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82325e40
+// FUNCTION: SHH 0x102338b0 ?IsTypeOf@TI_C_D_D_FieldSlong@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x82325e78
+// FUNCTION: SHH 0x10233930 ?GetParentTypeInfo@TI_C_D_D_FieldSlong@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82325f08
+// FUNCTION: SHH 0x10233960 ?GetTypeName@TI_C_D_D_FieldSlong@@UAEPBDXZ // FUNCTION: SHH360 0x82322a98
+// FUNCTION: SHH 0x10233980 ??_ETI_C_D_D_FieldSlong@@UAEPAXI@Z // FUNCTION: SHH360 0x82327ad8
+// FUNCTION: SHH 0x102339c0 ?GetTypeInfo@TI_C_D_D_FieldUint@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82325f78
+// FUNCTION: SHH 0x102339f0 ?IsTypeOf@TI_C_D_D_FieldUint@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x82325fb0
+// FUNCTION: SHH 0x10233a70 ?GetParentTypeInfo@TI_C_D_D_FieldUint@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82326040
+// FUNCTION: SHH 0x10233aa0 ?GetTypeName@TI_C_D_D_FieldUint@@UAEPBDXZ // FUNCTION: SHH360 0x82322c18
+// FUNCTION: SHH 0x10233ac0 ??_GTI_C_D_D_FieldUint@@UAEPAXI@Z // FUNCTION: SHH360 0x82327b48
+// FUNCTION: SHH 0x10233b00 ?GetTypeInfo@TI_C_D_D_FieldSint@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x823260b0
+// FUNCTION: SHH 0x10233b30 ?IsTypeOf@TI_C_D_D_FieldSint@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x823260e8
+// FUNCTION: SHH 0x10233bb0 ?GetParentTypeInfo@TI_C_D_D_FieldSint@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82326178
+// FUNCTION: SHH 0x10233be0 ?GetTypeName@TI_C_D_D_FieldSint@@UAEPBDXZ // FUNCTION: SHH360 0x82322d98
+// FUNCTION: SHH 0x10233c00 ??_ETI_C_D_D_FieldSint@@UAEPAXI@Z // FUNCTION: SHH360 0x823261f8
+// FUNCTION: SHH 0x10233c50 ?GetTypeInfo@TI_C_D_D_FieldInt@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x823262a0
+// FUNCTION: SHH 0x10233c80 ?IsTypeOf@TI_C_D_D_FieldInt@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x823262d8
+// FUNCTION: SHH 0x10233d00 ?GetParentTypeInfo@TI_C_D_D_FieldInt@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82326368
+// FUNCTION: SHH 0x10233d30 ?GetTypeName@TI_C_D_D_FieldInt@@UAEPBDXZ // FUNCTION: SHH360 0x82322ed0
+// FUNCTION: SHH 0x10233d50 ??_GTI_C_D_D_FieldInt@@UAEPAXI@Z // FUNCTION: SHH360 0x823263e8
+// FUNCTION: SHH 0x10233da0 ?GetTypeInfo@TI_C_D_D_FieldTFlags@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82326490
+// FUNCTION: SHH 0x10233dd0 ?IsTypeOf@TI_C_D_D_FieldTFlags@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x823264c8
+// FUNCTION: SHH 0x10233e50 ?GetParentTypeInfo@TI_C_D_D_FieldTFlags@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82326558
+// FUNCTION: SHH 0x10233e80 ?GetTypeName@TI_C_D_D_FieldTFlags@@UAEPBDXZ // FUNCTION: SHH360 0x82323018
+// FUNCTION: SHH 0x10233ea0 ??_GTI_C_D_D_FieldTFlags@@UAEPAXI@Z // FUNCTION: SHH360 0x823265d8
+// FUNCTION: SHH 0x10233ef0 ?GetTypeInfo@TI_C_D_D_FieldPlong@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82326680
+// FUNCTION: SHH 0x10233f20 ?IsTypeOf@TI_C_D_D_FieldPlong@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x823266b8
+// FUNCTION: SHH 0x10233fa0 ?GetParentTypeInfo@TI_C_D_D_FieldPlong@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82326748
+// FUNCTION: SHH 0x10233fd0 ?GetTypeName@TI_C_D_D_FieldPlong@@UAEPBDXZ // FUNCTION: SHH360 0x82323100
+// FUNCTION: SHH 0x10233ff0 ??_GTI_C_D_D_FieldPlong@@UAEPAXI@Z // FUNCTION: SHH360 0x823267c8
+// FUNCTION: SHH 0x10234040 ?GetTypeInfo@TI_C_D_D_FieldFloat@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82326870
+// FUNCTION: SHH 0x10234070 ?IsTypeOf@TI_C_D_D_FieldFloat@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x823268a8
+// FUNCTION: SHH 0x102340f0 ?GetParentTypeInfo@TI_C_D_D_FieldFloat@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82326938
+// FUNCTION: SHH 0x10234120 ?GetTypeName@TI_C_D_D_FieldFloat@@UAEPBDXZ // FUNCTION: SHH360 0x823231f8
+// FUNCTION: SHH 0x10234140 ??_GTI_C_D_D_FieldFloat@@UAEPAXI@Z // FUNCTION: SHH360 0x823269b8
+// FUNCTION: SHH 0x10234190 ?GetTypeInfo@TI_C_D_D_FieldDouble@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82326a60
+// FUNCTION: SHH 0x102341c0 ?IsTypeOf@TI_C_D_D_FieldDouble@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x82326a98
+// FUNCTION: SHH 0x10234240 ?GetParentTypeInfo@TI_C_D_D_FieldDouble@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82326b28
+// FUNCTION: SHH 0x10234270 ?GetTypeName@TI_C_D_D_FieldDouble@@UAEPBDXZ // FUNCTION: SHH360 0x82323390
+// FUNCTION: SHH 0x10234290 ??_GTI_C_D_D_FieldDouble@@UAEPAXI@Z // FUNCTION: SHH360 0x82326ba8
+// FUNCTION: SHH 0x102342e0 ?GetTypeInfo@TI_C_D_D_FieldUnit@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82326c50
+// FUNCTION: SHH 0x10234310 ?IsTypeOf@TI_C_D_D_FieldUnit@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x82326c88
+// FUNCTION: SHH 0x10234390 ?GetParentTypeInfo@TI_C_D_D_FieldUnit@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82326d18
+// FUNCTION: SHH 0x102343c0 ?GetTypeName@TI_C_D_D_FieldUnit@@UAEPBDXZ // FUNCTION: SHH360 0x823234e8
+// FUNCTION: SHH 0x102343e0 ??_GTI_C_D_D_FieldUnit@@UAEPAXI@Z // FUNCTION: SHH360 0x82326d98
+// FUNCTION: SHH 0x10234430 ?GetTypeInfo@TI_C_D_D_FieldBool@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82326e40
+// FUNCTION: SHH 0x10234460 ?IsTypeOf@TI_C_D_D_FieldBool@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x82326e78
+// FUNCTION: SHH 0x102344e0 ?GetParentTypeInfo@TI_C_D_D_FieldBool@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82326f08
+// FUNCTION: SHH 0x10234510 ?GetTypeName@TI_C_D_D_FieldBool@@UAEPBDXZ // FUNCTION: SHH360 0x82323728
+// FUNCTION: SHH 0x10234530 ??_GTI_C_D_D_FieldBool@@UAEPAXI@Z // FUNCTION: SHH360 0x82326f88
+// FUNCTION: SHH 0x10234580 ?GetTypeInfo@TI_C_D_D_FieldTString@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82327030
+// FUNCTION: SHH 0x102345b0 ?IsTypeOf@TI_C_D_D_FieldTString@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x82327068
+// FUNCTION: SHH 0x10234630 ?GetParentTypeInfo@TI_C_D_D_FieldTString@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x823270f8
+// FUNCTION: SHH 0x10234660 ?GetTypeName@TI_C_D_D_FieldTString@@UAEPBDXZ // FUNCTION: SHH360 0x82323890
+// FUNCTION: SHH 0x10234680 ??_ETI_C_D_D_FieldTString@@UAEPAXI@Z // FUNCTION: SHH360 0x82327178
+// FUNCTION: SHH 0x102346d0 ?GetTypeInfo@TI_C_D_D_FieldTIDString@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82327220
+// FUNCTION: SHH 0x10234700 ?IsTypeOf@TI_C_D_D_FieldTIDString@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x82327258
+// FUNCTION: SHH 0x10234780 ?GetParentTypeInfo@TI_C_D_D_FieldTIDString@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x823272e8
+// FUNCTION: SHH 0x102347b0 ?GetTypeName@TI_C_D_D_FieldTIDString@@UAEPBDXZ // FUNCTION: SHH360 0x823239d0
+// FUNCTION: SHH 0x102347d0 ??_ETI_C_D_D_FieldTIDString@@UAEPAXI@Z // FUNCTION: SHH360 0x82327368
+// FUNCTION: SHH 0x10234820 ?GetTypeInfo@TI_C_D_D_ElementEdit@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x8232ecd0
+// FUNCTION: SHH 0x10234850 ?GetParentTypeInfo@TI_C_D_D_ElementEdit@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x8232ed08
+// FUNCTION: SHH 0x10234880 ?GetTypeName@TI_C_D_D_ElementEdit@@UAEPBDXZ // FUNCTION: SHH360 0x8232ecc0
+// FUNCTION: SHH 0x102348a0 ??_GTI_C_D_D_ElementEdit@@UAEPAXI@Z // FUNCTION: SHH360 0x8232fc48
+// FUNCTION: SHH 0x10234db0 ?GetTypeInfo@TI_C_D_D_ElementGroup@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x8232d980
+// FUNCTION: SHH 0x10234de0 ?IsTypeOf@TI_C_D_D_ElementGroup@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x8232d9b8
+// FUNCTION: SHH 0x10234e60 ?GetParentTypeInfo@TI_C_D_D_ElementGroup@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x8232da48
+// FUNCTION: SHH 0x10234e90 ?GetTypeName@TI_C_D_D_ElementGroup@@UAEPBDXZ // FUNCTION: SHH360 0x8232d970
+// FUNCTION: SHH 0x10234f60 ??_GTI_C_D_D_ElementGroup@@UAEPAXI@Z // FUNCTION: SHH360 0x8232fc98
+// FUNCTION: SHH 0x10235320 ?GetTypeInfo@TI_C_D_D_ElementToggle@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x8232dc20
+// FUNCTION: SHH 0x10235350 ?IsTypeOf@TI_C_D_D_ElementToggle@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x8232dc58
+// FUNCTION: SHH 0x102353d0 ?GetParentTypeInfo@TI_C_D_D_ElementToggle@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x8232dce8
+// FUNCTION: SHH 0x10235400 ?GetTypeName@TI_C_D_D_ElementToggle@@UAEPBDXZ // FUNCTION: SHH360 0x8232dbd8
+// FUNCTION: SHH 0x10235420 ??_ETI_C_D_D_ElementToggle@@UAEPAXI@Z // FUNCTION: SHH360 0x8232e900
+// FUNCTION: SHH 0x10235510 ?GetTypeInfo@TI_C_D_D_ElementToggleFlags@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x8232f1c8
+// FUNCTION: SHH 0x10235540 ?IsTypeOf@TI_C_D_D_ElementToggleFlags@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x8232f200
+// FUNCTION: SHH 0x102355c0 ?GetParentTypeInfo@TI_C_D_D_ElementToggleFlags@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x8232f290
+// FUNCTION: SHH 0x102355f0 ?GetTypeName@TI_C_D_D_ElementToggleFlags@@UAEPBDXZ // FUNCTION: SHH360 0x8232f1b8
+// FUNCTION: SHH 0x10235610 ??_GTI_C_D_D_ElementToggleFlags@@UAEPAXI@Z // FUNCTION: SHH360 0x8232f378
 // FUNCTION: SHH 0x10235650 ??1TI_C_D_D_ElementToggleFlags@@UAE@XZ // STUB: SHH360 0x8232f2c8
-// FUNCTION: SHH 0x10235820 ?GetTypeInfo@TI_C_D_D_ElementToggleFlagsByte@@UBE?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x8232f4d8
-// FUNCTION: SHH 0x10235850 ?IsTypeOf@TI_C_D_D_ElementToggleFlagsByte@@UBE_NUTTypeInfoPrim@@@Z // STUB: SHH360 0x8232f510
-// FUNCTION: SHH 0x102358d0 ?GetParentTypeInfo@TI_C_D_D_ElementToggleFlagsByte@@UBE?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x8232f5a0
-// FUNCTION: SHH 0x10235900 ?GetTypeName@TI_C_D_D_ElementToggleFlagsByte@@UAEPBDXZ // STUB: SHH360 0x8232f490
-// FUNCTION: SHH 0x10235920 ??_GTI_C_D_D_ElementToggleFlagsByte@@UAEPAXI@Z // STUB: SHH360 0x8232f688
+// FUNCTION: SHH 0x10235820 ?GetTypeInfo@TI_C_D_D_ElementToggleFlagsByte@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x8232f4d8
+// FUNCTION: SHH 0x10235850 ?IsTypeOf@TI_C_D_D_ElementToggleFlagsByte@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x8232f510
+// FUNCTION: SHH 0x102358d0 ?GetParentTypeInfo@TI_C_D_D_ElementToggleFlagsByte@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x8232f5a0
+// FUNCTION: SHH 0x10235900 ?GetTypeName@TI_C_D_D_ElementToggleFlagsByte@@UAEPBDXZ // FUNCTION: SHH360 0x8232f490
+// FUNCTION: SHH 0x10235920 ??_GTI_C_D_D_ElementToggleFlagsByte@@UAEPAXI@Z // FUNCTION: SHH360 0x8232f688
 // FUNCTION: SHH 0x10235960 ??1TI_C_D_D_ElementToggleFlagsByte@@UAE@XZ // STUB: SHH360 0x8232f5d8
-// FUNCTION: SHH 0x10235b30 ?GetTypeInfo@TI_C_D_D_ElementToggleEnum@@UBE?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x8232de78
-// FUNCTION: SHH 0x10235b60 ?IsTypeOf@TI_C_D_D_ElementToggleEnum@@UBE_NUTTypeInfoPrim@@@Z // STUB: SHH360 0x8232deb0
-// FUNCTION: SHH 0x10235be0 ?GetParentTypeInfo@TI_C_D_D_ElementToggleEnum@@UBE?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x8232df40
-// FUNCTION: SHH 0x10235c10 ?GetTypeName@TI_C_D_D_ElementToggleEnum@@UAEPBDXZ // STUB: SHH360 0x8232de30
-// FUNCTION: SHH 0x10235c30 ??_GTI_C_D_D_ElementToggleEnum@@UAEPAXI@Z // STUB: SHH360 0x8232e9f8
+// FUNCTION: SHH 0x10235b30 ?GetTypeInfo@TI_C_D_D_ElementToggleEnum@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x8232de78
+// FUNCTION: SHH 0x10235b60 ?IsTypeOf@TI_C_D_D_ElementToggleEnum@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x8232deb0
+// FUNCTION: SHH 0x10235be0 ?GetParentTypeInfo@TI_C_D_D_ElementToggleEnum@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x8232df40
+// FUNCTION: SHH 0x10235c10 ?GetTypeName@TI_C_D_D_ElementToggleEnum@@UAEPBDXZ // FUNCTION: SHH360 0x8232de30
+// FUNCTION: SHH 0x10235c30 ??_GTI_C_D_D_ElementToggleEnum@@UAEPAXI@Z // FUNCTION: SHH360 0x8232e9f8
 // FUNCTION: SHH 0x10235c70 ??1TI_C_D_D_ElementToggleEnum@@UAE@XZ // STUB: SHH360 0x8232e950
-// FUNCTION: SHH 0x10235e30 ?GetTypeInfo@TInteractiveConsoleDebugDisplay@@UBE?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x82331d78
+// FUNCTION: SHH 0x10235e30 ?GetTypeInfo@TInteractiveConsoleDebugDisplay@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82331d78
 // FUNCTION: SHH 0x10235e60 ?GetParentTypeInfo@TInteractiveConsoleDebugDisplay@@UBE?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x82331db0
-// FUNCTION: SHH 0x10235e90 ?GetTypeName@TInteractiveConsoleDebugDisplay@@UAEPBDXZ // STUB: SHH360 0x82331d68
-// FUNCTION: SHH 0x10235eb0 ??_GTInteractiveConsoleDebugDisplay@@UAEPAXI@Z // STUB: SHH360 0x82331de8
-// FUNCTION: SHH 0x10235ef0 ??1TI_C_D_D_LineEntry@TInteractiveConsoleDebugDisplay@@QAE@XZ // STUB: SHH360 0x82324238
-// FUNCTION: SHH 0x10235f10 ??1TI_C_D_D_Line@TInteractiveConsoleDebugDisplay@@QAE@XZ // STUB: SHH360 0x8232f730
-// FUNCTION: SHH 0x10235f30 ??1TI_C_D_D_ErrorMessage@TInteractiveConsoleDebugDisplay@@QAE@XZ // STUB: SHH360 0x82324308
+// FUNCTION: SHH 0x10235e90 ?GetTypeName@TInteractiveConsoleDebugDisplay@@UAEPBDXZ // FUNCTION: SHH360 0x82331d68
+// FUNCTION: SHH 0x10235eb0 ??_GTInteractiveConsoleDebugDisplay@@UAEPAXI@Z // FUNCTION: SHH360 0x82331de8
+// FUNCTION: SHH 0x10235ef0 ??1TI_C_D_D_LineEntry@TInteractiveConsoleDebugDisplay@@QAE@XZ // FUNCTION: SHH360 0x82324238
+// FUNCTION: SHH 0x10235f10 ??1TI_C_D_D_Line@TInteractiveConsoleDebugDisplay@@QAE@XZ // FUNCTION: SHH360 0x8232f730
+// FUNCTION: SHH 0x10235f30 ??1TI_C_D_D_ErrorMessage@TInteractiveConsoleDebugDisplay@@QAE@XZ // FUNCTION: SHH360 0x82324308
 
-// FUNCTION: SHH 0x1023a2f0 ??$UninitializedCopy@PAUTI_C_D_D_LineEntry@TInteractiveConsoleDebugDisplay@@PAU12@@opt@@YAXPAUTI_C_D_D_LineEntry@TInteractiveConsoleDebugDisplay@@00@Z // STUB: SHH360 0x8232c578
-// FUNCTION: SHH 0x1023a590 ??$UninitializedCopy@PAUTI_C_D_D_ErrorMessage@TInteractiveConsoleDebugDisplay@@PAU12@@opt@@YAXPAUTI_C_D_D_ErrorMessage@TInteractiveConsoleDebugDisplay@@00@Z // STUB: SHH360 0x8232c5a8
-// FUNCTION: SHH 0x1023a840 ??$UninitializedCopy@PAUTI_C_D_D_Line@TInteractiveConsoleDebugDisplay@@PAU12@@opt@@YAXPAUTI_C_D_D_Line@TInteractiveConsoleDebugDisplay@@00@Z // STUB: SHH360 0x823324c8
-// FUNCTION: SHH 0x1023abf0 ??$MoveOpt@PAUTI_C_D_D_LineEntry@TInteractiveConsoleDebugDisplay@@PAU12@@detail@opt@@YAXPAUTI_C_D_D_LineEntry@TInteractiveConsoleDebugDisplay@@00U?$IsPODTag@$0A@@01@@Z // STUB: SHH360 0x82328860
-// FUNCTION: SHH 0x1023ace0 ??$MoveOpt@PAUTI_C_D_D_ErrorMessage@TInteractiveConsoleDebugDisplay@@PAU12@@detail@opt@@YAXPAUTI_C_D_D_ErrorMessage@TInteractiveConsoleDebugDisplay@@00U?$IsPODTag@$0A@@01@@Z // STUB: SHH360 0x823288c0
-// FUNCTION: SHH 0x1023add0 ??$MoveOpt@PAUTI_C_D_D_Line@TInteractiveConsoleDebugDisplay@@PAU12@@detail@opt@@YAXPAUTI_C_D_D_Line@TInteractiveConsoleDebugDisplay@@00U?$IsPODTag@$0A@@01@@Z // STUB: SHH360 0x82332408
+// FUNCTION: SHH 0x1023a2f0 ??$UninitializedCopy@PAUTI_C_D_D_LineEntry@TInteractiveConsoleDebugDisplay@@PAU12@@opt@@YAXPAUTI_C_D_D_LineEntry@TInteractiveConsoleDebugDisplay@@00@Z // FUNCTION: SHH360 0x8232c578
+// FUNCTION: SHH 0x1023a590 ??$UninitializedCopy@PAUTI_C_D_D_ErrorMessage@TInteractiveConsoleDebugDisplay@@PAU12@@opt@@YAXPAUTI_C_D_D_ErrorMessage@TInteractiveConsoleDebugDisplay@@00@Z // FUNCTION: SHH360 0x8232c5a8
+// FUNCTION: SHH 0x1023a840 ??$UninitializedCopy@PAUTI_C_D_D_Line@TInteractiveConsoleDebugDisplay@@PAU12@@opt@@YAXPAUTI_C_D_D_Line@TInteractiveConsoleDebugDisplay@@00@Z // FUNCTION: SHH360 0x823324c8
+// FUNCTION: SHH 0x1023abf0 ??$MoveOpt@PAUTI_C_D_D_LineEntry@TInteractiveConsoleDebugDisplay@@PAU12@@detail@opt@@YAXPAUTI_C_D_D_LineEntry@TInteractiveConsoleDebugDisplay@@00U?$IsPODTag@$0A@@01@@Z // FUNCTION: SHH360 0x82328860
+// FUNCTION: SHH 0x1023ace0 ??$MoveOpt@PAUTI_C_D_D_ErrorMessage@TInteractiveConsoleDebugDisplay@@PAU12@@detail@opt@@YAXPAUTI_C_D_D_ErrorMessage@TInteractiveConsoleDebugDisplay@@00U?$IsPODTag@$0A@@01@@Z // FUNCTION: SHH360 0x823288c0
+// FUNCTION: SHH 0x1023add0 ??$MoveOpt@PAUTI_C_D_D_Line@TInteractiveConsoleDebugDisplay@@PAU12@@detail@opt@@YAXPAUTI_C_D_D_Line@TInteractiveConsoleDebugDisplay@@00U?$IsPODTag@$0A@@01@@Z // FUNCTION: SHH360 0x82332408
+
+// Inline and compiler-generated functions emitted in this object.
+// FUNCTION: SHH360 0x823218c0 ?GetRTTIName@TI_C_D_D_CommandList@@SAPBDXZ
+// FUNCTION: SHH360 0x823218d0 ?GetRTTIName@TI_C_D_D_KeyboardInput@@SAPBDXZ
+// FUNCTION: SHH360 0x823218e0 ?GetRTTIName@TI_C_D_D_Field@@SAPBDXZ
+// FUNCTION: SHH360 0x823218f0 ?GetRTTIName@TI_C_D_D_FieldByte@@SAPBDXZ
+// FUNCTION: SHH360 0x82321900 ?GetRTTIName@TI_C_D_D_FieldChar@@SAPBDXZ
+// FUNCTION: SHH360 0x82321910 ?GetRTTIName@TI_C_D_D_FieldUshort@@SAPBDXZ
+// FUNCTION: SHH360 0x82321920 ?GetRTTIName@TI_C_D_D_FieldSshort@@SAPBDXZ
+// FUNCTION: SHH360 0x82321930 ?GetRTTIName@TI_C_D_D_FieldUlong@@SAPBDXZ
+// FUNCTION: SHH360 0x82321940 ?GetRTTIName@TI_C_D_D_FieldSlong@@SAPBDXZ
+// FUNCTION: SHH360 0x82321950 ?GetRTTIName@TI_C_D_D_FieldUint@@SAPBDXZ
+// FUNCTION: SHH360 0x82321960 ?GetRTTIName@TI_C_D_D_FieldSint@@SAPBDXZ
+// FUNCTION: SHH360 0x82321970 ?GetRTTIName@TI_C_D_D_FieldInt@@SAPBDXZ
+// FUNCTION: SHH360 0x82321980 ?GetRTTIName@TI_C_D_D_FieldTFlags@@SAPBDXZ
+// FUNCTION: SHH360 0x82321990 ?GetRTTIName@TI_C_D_D_FieldPlong@@SAPBDXZ
+// FUNCTION: SHH360 0x823219a0 ?GetRTTIName@TI_C_D_D_FieldFloat@@SAPBDXZ
+// FUNCTION: SHH360 0x823219b0 ?GetRTTIName@TI_C_D_D_FieldDouble@@SAPBDXZ
+// FUNCTION: SHH360 0x823219c0 ?GetRTTIName@TI_C_D_D_FieldUnit@@SAPBDXZ
+// FUNCTION: SHH360 0x823219d0 ?GetRTTIName@TI_C_D_D_FieldBool@@SAPBDXZ
+// FUNCTION: SHH360 0x823219e0 ?GetRTTIName@TI_C_D_D_FieldTString@@SAPBDXZ
+// FUNCTION: SHH360 0x823219f0 ?GetRTTIName@TI_C_D_D_FieldTIDString@@SAPBDXZ
+// FUNCTION: SHH360 0x82321a00 ?GetRTTIName@TI_C_D_D_ElementGroup@@SAPBDXZ
+// FUNCTION: SHH360 0x82321a10 ?GetMasterDisplay@TI_C_D_D_Base@@QBAPAUTInteractiveConsoleDebugDisplay@@XZ
+// FUNCTION: SHH360 0x82321a20 ?SetText@TI_C_D_D_Element@@QAAXABUTString@@@Z
+// FUNCTION: SHH360 0x82321a28 ?GetText@TI_C_D_D_Element@@QBAABUTString@@XZ
+// FUNCTION: SHH360 0x82321a30 ?SetColor@TI_C_D_D_Element@@QAAXABUTColor@@@Z
+// FUNCTION: SHH360 0x82321a58 ?SetDrawFocusPrefix@TI_C_D_D_Element@@QAAX_N@Z
+// FUNCTION: SHH360 0x82321a60 ?GetCanHaveFocus@TI_C_D_D_Element@@QBA_NXZ
+// FUNCTION: SHH360 0x82321a68 ?SetCanHaveFocus@TI_C_D_D_Element@@QAAX_N@Z
+// FUNCTION: SHH360 0x82321a70 ?GetDrawThis@TI_C_D_D_Element@@QBA_NXZ
+// FUNCTION: SHH360 0x82321a78 ?SetDrawThis@TI_C_D_D_Element@@QAAX_N@Z
+// FUNCTION: SHH360 0x82321a80 ?GetFieldName@TI_C_D_D_Field@@QBAABUTString@@XZ
+// FUNCTION: SHH360 0x82321a88 ?SetSpacing@TI_C_D_D_ElementEdit@@QAAXH@Z
+// FUNCTION: SHH360 0x82321a90 ?SetEditColor@TI_C_D_D_ElementEdit@@QAAXABUTColor@@@Z
+// FUNCTION: SHH360 0x82321ab8 ?SetEditPrefix@TI_C_D_D_ElementEdit@@QAAXABUTString@@@Z
+// FUNCTION: SHH360 0x82321b00 ?SetCursor@TI_C_D_D_ElementEdit@@QAAXABUTString@@@Z
+// FUNCTION: SHH360 0x82321b08 ?SetCollapsedPrefix@TI_C_D_D_ElementGroup@@QAAXABUTString@@@Z
+// FUNCTION: SHH360 0x82321b50 ?SetExpandedPrefix@TI_C_D_D_ElementGroup@@QAAXABUTString@@@Z
+// FUNCTION: SHH360 0x82321b98 ?SetCollapsable@TI_C_D_D_ElementGroup@@QAAX_N@Z
+// FUNCTION: SHH360 0x82321bb0 ?SetUseFocusPrefixForAll@TI_C_D_D_ElementGroup@@QAAX_N@Z
+// FUNCTION: SHH360 0x82321bb8 ?DrawTitle@TI_C_D_D_ElementGroup@@QAAX_N@Z
+// FUNCTION: SHH360 0x82321bc0 ?SetFlagIndent@TI_C_D_D_ElementToggleFlags@@QAAXH@Z
+// FUNCTION: SHH360 0x82321bc8 ?SetFlagIndent@TI_C_D_D_ElementToggleFlagsByte@@QAAXH@Z
+// FUNCTION: SHH360 0x82321bd0 ?SetEnumIndent@TI_C_D_D_ElementToggleEnum@@QAAXH@Z
+// FUNCTION: SHH360 0x82321bd8 ?SetSelectedColor@TI_C_D_D_ElementToggleEnum@@QAAXABUTColor@@@Z
+// FUNCTION: SHH360 0x82321c00 ?DrawSameLine@TInteractiveConsoleDebugDisplay@@IAAXXZ
+// FUNCTION: SHH360 0x82321c10 ?EndDrawSameLine@TInteractiveConsoleDebugDisplay@@IAAXXZ
+// FUNCTION: SHH360 0x82321c20 ?GoToNextElement@TInteractiveConsoleDebugDisplay@@IBA_NXZ
+// FUNCTION: SHH360 0x82321c28 ?SetGoToNextElement@TInteractiveConsoleDebugDisplay@@IAAX_N@Z
+// FUNCTION: SHH360 0x82321c30 ?SetGoToPreviousElement@TInteractiveConsoleDebugDisplay@@IAAX_N@Z
+// FUNCTION: SHH360 0x82321c38 ?GoToPreviousElement@TInteractiveConsoleDebugDisplay@@IBA_NXZ
+// FUNCTION: SHH360 0x82321c40 ?GetMaxNumberOfLines@TInteractiveConsoleDebugDisplay@@QBAHXZ
+// FUNCTION: SHH360 0x82321c68 ?SetIgnoreInput@TInteractiveConsoleDebugDisplay@@IAAX_N@Z
+// FUNCTION: SHH360 0x82321c78 ?SetManagerEnabled@IUIManager@_UI@@QAAX_N@Z
+// FUNCTION: SHH360 0x82321c80 ?GetDisplayName@TConsoleWindow@@QAAABUTString@@XZ
+// FUNCTION: SHH360 0x82321c88 ?SetDisplayName@TConsoleWindow@@QAAXABUTString@@@Z
+// FUNCTION: SHH360 0x823242a0 ??0TI_C_D_D_LineEntry@TInteractiveConsoleDebugDisplay@@QAA@XZ
+// FUNCTION: SHH360 0x823242d0 ??0TI_C_D_D_ErrorMessage@TInteractiveConsoleDebugDisplay@@QAA@XZ
+// FUNCTION: SHH360 0x82324820 ?Length@?$TArray@PAUTI_C_D_D_Element@@@@QBAHXZ
+// FUNCTION: SHH360 0x823248a0 ?Length@?$TArray@UTI_C_D_D_LineEntry@TInteractiveConsoleDebugDisplay@@@@QBAHXZ
+// FUNCTION: SHH360 0x82324920 ?Length@?$TArray@UTI_C_D_D_ErrorMessage@TInteractiveConsoleDebugDisplay@@@@QBAHXZ
+// FUNCTION: SHH360 0x823249a0 ?Length@?$TArray@UTI_C_D_D_Line@TInteractiveConsoleDebugDisplay@@@@QBAHXZ
+// FUNCTION: SHH360 0x82324a20 ??0?$TArray@UTSkeletonBoneGroupsDebugInfo@@@@QAA@XZ
+// FUNCTION: SHH360 0x82324a98 ??0TI_C_D_D_LineEntry@TInteractiveConsoleDebugDisplay@@QAA@ABU01@@Z
+// FUNCTION: SHH360 0x82324ae0 ??0TI_C_D_D_ErrorMessage@TInteractiveConsoleDebugDisplay@@QAA@ABU01@@Z
+// FUNCTION: SHH360 0x82324b30 ?IsPtrType@?$type_utils@PAUTI_C_D_D_Element@@@@SA_NXZ
+// FUNCTION: SHH360 0x82324b38 ?IsInGlobalHeap@?$type_utils@PAUTI_C_D_D_Element@@@@SA_NPBUTI_C_D_D_Element@@@Z
+// FUNCTION: SHH360 0x82324b40 ?IsPtrType@?$type_utils@UTI_C_D_D_LineEntry@TInteractiveConsoleDebugDisplay@@@@SA_NXZ
+// FUNCTION: SHH360 0x82324b48 ?IsInGlobalHeap@?$type_utils@UTI_C_D_D_LineEntry@TInteractiveConsoleDebugDisplay@@@@SA_NABUTI_C_D_D_LineEntry@TInteractiveConsoleDebugDisplay@@@Z
+// FUNCTION: SHH360 0x82324b50 ?IsPtrType@?$type_utils@UTI_C_D_D_ErrorMessage@TInteractiveConsoleDebugDisplay@@@@SA_NXZ
+// FUNCTION: SHH360 0x82324b58 ?IsInGlobalHeap@?$type_utils@UTI_C_D_D_ErrorMessage@TInteractiveConsoleDebugDisplay@@@@SA_NABUTI_C_D_D_ErrorMessage@TInteractiveConsoleDebugDisplay@@@Z
+// FUNCTION: SHH360 0x82324b60 ?IsPtrType@?$type_utils@UTI_C_D_D_Line@TInteractiveConsoleDebugDisplay@@@@SA_NXZ
+// FUNCTION: SHH360 0x82324b68 ?IsInGlobalHeap@?$type_utils@UTI_C_D_D_Line@TInteractiveConsoleDebugDisplay@@@@SA_NABUTI_C_D_D_Line@TInteractiveConsoleDebugDisplay@@@Z
+// FUNCTION: SHH360 0x82324c80 ?At@?$TArray@H@@QBAABHH@Z
+// FUNCTION: SHH360 0x82324d08 ?Begin@?$TArray@PAUTI_C_D_D_Element@@@@QAAPAPAUTI_C_D_D_Element@@XZ
+// FUNCTION: SHH360 0x82324d10 ?Begin@?$TArray@PAUTI_C_D_D_Element@@@@QBAPBQAUTI_C_D_D_Element@@XZ
+// FUNCTION: SHH360 0x82324d18 ?End@?$TArray@PAUTI_C_D_D_Element@@@@QAAPAPAUTI_C_D_D_Element@@XZ
+// FUNCTION: SHH360 0x82324d30 ?End@?$TArray@PAUTI_C_D_D_Element@@@@QBAPBQAUTI_C_D_D_Element@@XZ
+// FUNCTION: SHH360 0x82324e80 ?Begin@?$TArray@UTI_C_D_D_LineEntry@TInteractiveConsoleDebugDisplay@@@@QAAPAUTI_C_D_D_LineEntry@TInteractiveConsoleDebugDisplay@@XZ
+// FUNCTION: SHH360 0x82324e88 ?End@?$TArray@UTI_C_D_D_LineEntry@TInteractiveConsoleDebugDisplay@@@@QAAPAUTI_C_D_D_LineEntry@TInteractiveConsoleDebugDisplay@@XZ
+// FUNCTION: SHH360 0x82324f28 ?Begin@?$TArray@UTI_C_D_D_ErrorMessage@TInteractiveConsoleDebugDisplay@@@@QAAPAUTI_C_D_D_ErrorMessage@TInteractiveConsoleDebugDisplay@@XZ
+// FUNCTION: SHH360 0x82324f30 ?End@?$TArray@UTI_C_D_D_ErrorMessage@TInteractiveConsoleDebugDisplay@@@@QAAPAUTI_C_D_D_ErrorMessage@TInteractiveConsoleDebugDisplay@@XZ
+// FUNCTION: SHH360 0x82324fe0 ?Begin@?$TArray@UTI_C_D_D_Line@TInteractiveConsoleDebugDisplay@@@@QAAPAUTI_C_D_D_Line@TInteractiveConsoleDebugDisplay@@XZ
+// FUNCTION: SHH360 0x82324fe8 ?End@?$TArray@UTI_C_D_D_Line@TInteractiveConsoleDebugDisplay@@@@QAAPAUTI_C_D_D_Line@TInteractiveConsoleDebugDisplay@@XZ
+// FUNCTION: SHH360 0x82325228 ??4TI_C_D_D_ErrorMessage@TInteractiveConsoleDebugDisplay@@QAAAAU01@ABU01@@Z
+// FUNCTION: SHH360 0x823252a0 ??$DestroyOpt@PAPAUTI_C_D_D_Element@@@detail@opt@@YAXPAPAUTI_C_D_D_Element@@0U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82325328 ??_GTI_C_D_D_LineEntry@TInteractiveConsoleDebugDisplay@@QAAPAXI@Z
+// FUNCTION: SHH360 0x82325378 ??_GTI_C_D_D_ErrorMessage@TInteractiveConsoleDebugDisplay@@QAAPAXI@Z
+// FUNCTION: SHH360 0x823253d0 ??$UninitializedCopyOpt@PAPAUTI_C_D_D_Element@@PAPAU1@@detail@opt@@YAXPAPAUTI_C_D_D_Element@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x823253f8 ?Begin@?$TArray@UTI_C_D_D_LineEntry@TInteractiveConsoleDebugDisplay@@@@QBAPBUTI_C_D_D_LineEntry@TInteractiveConsoleDebugDisplay@@XZ
+// FUNCTION: SHH360 0x82325400 ?End@?$TArray@UTI_C_D_D_LineEntry@TInteractiveConsoleDebugDisplay@@@@QBAPBUTI_C_D_D_LineEntry@TInteractiveConsoleDebugDisplay@@XZ
+// FUNCTION: SHH360 0x82325418 ??4TI_C_D_D_LineEntry@TInteractiveConsoleDebugDisplay@@QAAAAU01@ABU01@@Z
+// FUNCTION: SHH360 0x82325480 ??$MoveOpt@PAUTI_C_D_D_Element@@@detail@opt@@YAXPAPAUTI_C_D_D_Element@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x823254a0 ??$placement_new@UTI_C_D_D_LineEntry@TInteractiveConsoleDebugDisplay@@U12@@@YAPAUTI_C_D_D_LineEntry@TInteractiveConsoleDebugDisplay@@PAXABU01@@Z
+// FUNCTION: SHH360 0x823254f8 ??$placement_new@UTI_C_D_D_ErrorMessage@TInteractiveConsoleDebugDisplay@@U12@@@YAPAUTI_C_D_D_ErrorMessage@TInteractiveConsoleDebugDisplay@@PAXABU01@@Z
+// FUNCTION: SHH360 0x823255d8 ?GetRTTI@TI_C_D_D_CommandList@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82325610 ?GetRTTI@TI_C_D_D_KeyboardInput@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x823256b8 ?GetRTTI@TI_C_D_D_Field@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x823257f0 ?GetRTTI@TI_C_D_D_FieldByte@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82325928 ?GetRTTI@TI_C_D_D_FieldChar@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82325a60 ?GetRTTI@TI_C_D_D_FieldUshort@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82325b98 ?GetRTTI@TI_C_D_D_FieldSshort@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82325cd0 ?GetRTTI@TI_C_D_D_FieldUlong@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82325e08 ?GetRTTI@TI_C_D_D_FieldSlong@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82325f40 ?GetRTTI@TI_C_D_D_FieldUint@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82326078 ?GetRTTI@TI_C_D_D_FieldSint@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x823261b0 ??1TI_C_D_D_FieldSint@@UAA@XZ
+// FUNCTION: SHH360 0x82326268 ?GetRTTI@TI_C_D_D_FieldInt@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x823263a0 ??1TI_C_D_D_FieldInt@@UAA@XZ
+// FUNCTION: SHH360 0x82326458 ?GetRTTI@TI_C_D_D_FieldTFlags@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82326590 ??1TI_C_D_D_FieldTFlags@@UAA@XZ
+// FUNCTION: SHH360 0x82326648 ?GetRTTI@TI_C_D_D_FieldPlong@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82326780 ??1TI_C_D_D_FieldPlong@@UAA@XZ
+// FUNCTION: SHH360 0x82326838 ?GetRTTI@TI_C_D_D_FieldFloat@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82326970 ??1TI_C_D_D_FieldFloat@@UAA@XZ
+// FUNCTION: SHH360 0x82326a28 ?GetRTTI@TI_C_D_D_FieldDouble@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82326b60 ??1TI_C_D_D_FieldDouble@@UAA@XZ
+// FUNCTION: SHH360 0x82326c18 ?GetRTTI@TI_C_D_D_FieldUnit@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82326d50 ??1TI_C_D_D_FieldUnit@@UAA@XZ
+// FUNCTION: SHH360 0x82326e08 ?GetRTTI@TI_C_D_D_FieldBool@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82326f40 ??1TI_C_D_D_FieldBool@@UAA@XZ
+// FUNCTION: SHH360 0x82326ff8 ?GetRTTI@TI_C_D_D_FieldTString@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82327130 ??1TI_C_D_D_FieldTString@@UAA@XZ
+// FUNCTION: SHH360 0x823271e8 ?GetRTTI@TI_C_D_D_FieldTIDString@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82327320 ??1TI_C_D_D_FieldTIDString@@UAA@XZ
+// FUNCTION: SHH360 0x823273d8 ?GetRTTI@TI_C_D_D_ElementGroup@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82327410 ?SetGoToNextElement@TI_C_D_D_Base@@IBAX_N@Z
+// FUNCTION: SHH360 0x823274c8 ?SetGoToPreviousElement@TI_C_D_D_Base@@IBAX_N@Z
+// FUNCTION: SHH360 0x82327748 ?StartDisplayAll@TInteractiveConsoleDebugDisplay@@IAAXXZ
+// FUNCTION: SHH360 0x82327c58 ??A?$TArray@H@@QBAABHH@Z
+// FUNCTION: SHH360 0x82327c60 ??A?$TArray@PAUTI_C_D_D_Element@@@@QAAAAPAUTI_C_D_D_Element@@H@Z
+// FUNCTION: SHH360 0x82327c78 ??A?$TArray@UTI_C_D_D_LineEntry@TInteractiveConsoleDebugDisplay@@@@QAAAAUTI_C_D_D_LineEntry@TInteractiveConsoleDebugDisplay@@H@Z
+// FUNCTION: SHH360 0x82327c80 ??A?$TArray@UTI_C_D_D_ErrorMessage@TInteractiveConsoleDebugDisplay@@@@QAAAAUTI_C_D_D_ErrorMessage@TInteractiveConsoleDebugDisplay@@H@Z
+// FUNCTION: SHH360 0x82327c88 ??A?$TArray@UTI_C_D_D_Line@TInteractiveConsoleDebugDisplay@@@@QAAAAUTI_C_D_D_Line@TInteractiveConsoleDebugDisplay@@H@Z
+// FUNCTION: SHH360 0x82327c98 ??A?$TArray@UTBoneDebugInfo@@@@QAAAAUTBoneDebugInfo@@H@Z
+// FUNCTION: SHH360 0x82327ca0 ??A?$TArray@UTBoneGroupDebugInfo@@@@QAAAAUTBoneGroupDebugInfo@@H@Z
+// FUNCTION: SHH360 0x823286b8 ??$Destroy@PAPAUTI_C_D_D_Element@@@opt@@YAXPAPAUTI_C_D_D_Element@@0@Z
+// FUNCTION: SHH360 0x823286c0 ??$UninitializedCopy@PAPAUTI_C_D_D_Element@@PAPAU1@@opt@@YAXPAPAUTI_C_D_D_Element@@00@Z
+// FUNCTION: SHH360 0x823286e8 ??$DestroyOpt@PAUTI_C_D_D_LineEntry@TInteractiveConsoleDebugDisplay@@@detail@opt@@YAXPAUTI_C_D_D_LineEntry@TInteractiveConsoleDebugDisplay@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82328738 ??$DestroyOpt@PAUTI_C_D_D_ErrorMessage@TInteractiveConsoleDebugDisplay@@@detail@opt@@YAXPAUTI_C_D_D_ErrorMessage@TInteractiveConsoleDebugDisplay@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82328788 ??$Move@PAPAUTI_C_D_D_Element@@PAPAU1@@opt@@YAXPAPAUTI_C_D_D_Element@@00@Z
+// FUNCTION: SHH360 0x823287a8 ??$UninitializedCopyOpt@PAUTI_C_D_D_LineEntry@TInteractiveConsoleDebugDisplay@@PAU12@@detail@opt@@YAXPAUTI_C_D_D_LineEntry@TInteractiveConsoleDebugDisplay@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82328800 ??$UninitializedCopyOpt@PAUTI_C_D_D_ErrorMessage@TInteractiveConsoleDebugDisplay@@PAU12@@detail@opt@@YAXPAUTI_C_D_D_ErrorMessage@TInteractiveConsoleDebugDisplay@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x8232c6d8 ??$Move@PAUTI_C_D_D_LineEntry@TInteractiveConsoleDebugDisplay@@PAU12@@opt@@YAXPAUTI_C_D_D_LineEntry@TInteractiveConsoleDebugDisplay@@00@Z
+// FUNCTION: SHH360 0x8232c708 ??$Move@PAUTI_C_D_D_ErrorMessage@TInteractiveConsoleDebugDisplay@@PAU12@@opt@@YAXPAUTI_C_D_D_ErrorMessage@TInteractiveConsoleDebugDisplay@@00@Z
+// FUNCTION: SHH360 0x8232dbc8 ?GetRTTIName@TI_C_D_D_ElementToggle@@SAPBDXZ
+// FUNCTION: SHH360 0x8232dbe8 ?GetRTTI@TI_C_D_D_ElementToggle@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x8232de20 ?GetRTTIName@TI_C_D_D_ElementToggleEnum@@SAPBDXZ
+// FUNCTION: SHH360 0x8232de40 ?GetRTTI@TI_C_D_D_ElementToggleEnum@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x8232e648 ?Reserve@?$TArray@PAUTI_C_D_D_Element@@@@QAAXH@Z
+// FUNCTION: SHH360 0x8232e878 ?Reserve@?$TArray@UTI_C_D_D_LineEntry@TInteractiveConsoleDebugDisplay@@@@QAAXH@Z
+// STUB: SHH360 0x8232e890 ??1TI_C_D_D_ElementToggle@@UAA@XZ
+// FUNCTION: SHH360 0x8232f480 ?GetRTTIName@TI_C_D_D_ElementToggleFlagsByte@@SAPBDXZ
+// FUNCTION: SHH360 0x8232f4a0 ?GetRTTI@TI_C_D_D_ElementToggleFlagsByte@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x8232f6d8 ??0TI_C_D_D_Line@TInteractiveConsoleDebugDisplay@@QAA@XZ
+// FUNCTION: SHH360 0x8232fa10 ??_GTI_C_D_D_Line@TInteractiveConsoleDebugDisplay@@QAAPAXI@Z
+// FUNCTION: SHH360 0x823300e8 ??$DestroyOpt@PAUTI_C_D_D_Line@TInteractiveConsoleDebugDisplay@@@detail@opt@@YAXPAUTI_C_D_D_Line@TInteractiveConsoleDebugDisplay@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82330178 ?AddCommand@TI_C_D_D_CommandList@@QAAXH@Z
+// FUNCTION: SHH360 0x82331b08 ??4TI_C_D_D_Line@TInteractiveConsoleDebugDisplay@@QAAAAU01@ABU01@@Z
+// FUNCTION: SHH360 0x82332200 ??0TI_C_D_D_Line@TInteractiveConsoleDebugDisplay@@QAA@ABU01@@Z
+// FUNCTION: SHH360 0x82332338 ??$placement_new@UTI_C_D_D_Line@TInteractiveConsoleDebugDisplay@@U12@@@YAPAUTI_C_D_D_Line@TInteractiveConsoleDebugDisplay@@PAXABU01@@Z
+// FUNCTION: SHH360 0x82332350 ??$UninitializedCopyOpt@PAUTI_C_D_D_Line@TInteractiveConsoleDebugDisplay@@PAU12@@detail@opt@@YAXPAUTI_C_D_D_Line@TInteractiveConsoleDebugDisplay@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x823324f8 ??$Move@PAUTI_C_D_D_Line@TInteractiveConsoleDebugDisplay@@PAU12@@opt@@YAXPAUTI_C_D_D_Line@TInteractiveConsoleDebugDisplay@@00@Z
+// FUNCTION: SHH360 0x823333b8 ?DrawLine@TI_C_D_D_Element@@IAA_NABUTString@@HABUTColor@@_N@Z

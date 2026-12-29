@@ -67,12 +67,12 @@ void IInterestPoint::Prop_Serialize() // FUNCTION: SHH 0x106c4f50 // FUNCTION: S
 
 
 
-void IInterestPoint::SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList) // FUNCTION: SHH 0x106c4fb0 // STUB: SHH360 0x82659d58
+void IInterestPoint::SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList) // FUNCTION: SHH 0x106c4fb0 // FUNCTION: SHH360 0x82659d58
 {
 	Parent::SlayEd_QueryDrawInfo(dList);
 }
 
-const char* IInterestPoint::SlayEd_QueryDrawSpriteID() // FUNCTION: SHH 0x106c4fd0
+const char* IInterestPoint::SlayEd_QueryDrawSpriteID() // FUNCTION: SHH 0x106c4fd0 // FUNCTION: SHH360 0x82659d60
 {
 	return "InterestPoints";
 }
@@ -84,3 +84,10 @@ const char* IInterestPoint::SlayEd_QueryDrawSpriteID() // FUNCTION: SHH 0x106c4f
 // FUNCTION: SHH 0x106c51e0 ?CreateInstance@?$TScriptDefTemplate@UIInterestPoint@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x82659db8
 // FUNCTION: SHH 0x106c5360 ?GetTypeInfo@?$TScriptDefTemplate@UIInterestPoint@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x8265a198
 // FUNCTION: SHH 0x106c5390 ?CreateDefaultInstance@?$TScriptDefTemplate@UIInterestPoint@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82659e90
+
+// Inline and compiler-generated functions emitted in this object.
+// FUNCTION: SHH360 0x82659bb0 ?GetInterestPointTypes@TAIDB_ConstantsRecord@@QAAABU?$TArray@UTIDString@@@@XZ
+// FUNCTION: SHH360 0x82659bb8 ??1?$TScriptDefTemplate@UIInterestPoint@@@@UAA@XZ
+// FUNCTION: SHH360 0x82659c78 ?GetRTTIName@IInterestPoint@@SAPBDXZ
+// FUNCTION: SHH360 0x82659d70 ??0?$TScriptDefTemplate@UIInterestPoint@@@@QAA@PBD0IH@Z
+// FUNCTION: SHH360 0x82659ff8 ?GetRTTI@IInterestPoint@@SA?AUTTypeInfoPrim@@XZ

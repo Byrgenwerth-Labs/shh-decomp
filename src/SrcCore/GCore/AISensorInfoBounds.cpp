@@ -78,3 +78,6 @@ bool TAISensorInfoBounds::UpdateSensor() // FUNCTION: SHH 0x10690fb0 // FUNCTION
 
 	return true;
 }
+
+// Inline and compiler-generated functions emitted in this object.
+// FUNCTION: SHH360 0x826398a8 ?GetType@IInfoBound@@QAAIXZ

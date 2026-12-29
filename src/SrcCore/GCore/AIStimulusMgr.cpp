@@ -1090,10 +1090,9 @@ template void TSimplePool<TAIStimulusRecord>::Reset();
 // FUNCTION: SHH 0x1060ebc0 ?GetMemory@?$TSimplePool@UTAIStimulusRecord@@@@AAEPAUSimplePoolNode@1@XZ // STUB: SHH360 0x825da098
 template TSimplePool<TAIStimulusRecord>::SimplePoolNode* TSimplePool<TAIStimulusRecord>::GetMemory();
 
-
-
-
-
-
-
-
+// Inline and compiler-generated functions emitted in this object.
+// FUNCTION: SHH360 0x825d9cb8 ?GetRayCastCounter@TAITools@@SAIXZ
+// FUNCTION: SHH360 0x825d9cc8 ?GetSenseFlags@TAI@@QBAIXZ
+// FUNCTION: SHH360 0x825d9cd0 ?GetSenseUpdateRate@TAI@@QAAMXZ
+// FUNCTION: SHH360 0x825d9cd8 ?GetNextSenseUpdate@TAI@@QAAMXZ
+// FUNCTION: SHH360 0x825db3c8 ??$placement_new@UTAIStimulusRecord@@@@YAPAUTAIStimulusRecord@@PAX@Z

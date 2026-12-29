@@ -539,7 +539,7 @@ void IPartnerManager::AssignLeader(ICharacter* pLeader) // FUNCTION: SHH 0x106cc
 	}
 }
 
-const char* IPartnerManager::SlayEd_QueryDrawSpriteID() // FUNCTION: SHH 0x106cd0a0
+const char* IPartnerManager::SlayEd_QueryDrawSpriteID() // FUNCTION: SHH 0x106cd0a0 // FUNCTION: SHH360 0x8265e1c8
 {
 	return "PartnerManager";
 }
@@ -681,3 +681,56 @@ template void TArray<TPartnerCheckpointInfo>::SetAllocLength(int);
 template TProperty* TScriptDef::Prop_AddInstPtr<IPartnerCheckpoint>(const char*, IInstancePtr<IPartnerCheckpoint>&, unsigned short);
 // FUNCTION: SHH 0x106ce6f0 ??$Prop_AddGrpList__@UTPartnerCheckpointInfo@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTPartnerCheckpointInfo@@@@FG0H@Z // STUB: SHH360 0x82661c60
 template TProperty* TPropertySystem::Prop_AddGrpList__<TPartnerCheckpointInfo, TScriptDef>(const char*, TArray<TPartnerCheckpointInfo>&, short, unsigned short, const char*, int);
+
+// Inline and compiler-generated functions emitted in this object.
+// FUNCTION: SHH360 0x8265e0e0 ?GetWidth@IAIHintRegion@@QBAMXZ
+// FUNCTION: SHH360 0x8265e0e8 ?GetHeight@IAIHintRegion@@QBAMXZ
+// FUNCTION: SHH360 0x8265e0f0 ?GetDepth@IAIHintRegion@@QBAMXZ
+// FUNCTION: SHH360 0x8265e0f8 ?AllowRetreat@IPartnerCheckpoint@@QBA_NXZ
+// FUNCTION: SHH360 0x8265e100 ?ForcesContainment@IPartnerCheckpoint@@QBA_NXZ
+// FUNCTION: SHH360 0x8265e108 ?Set_Leader@TAIBrain@@QAAXI@Z
+// FUNCTION: SHH360 0x8265e110 ?Set_PrimaryPartner@TAIBrain@@QAAXI@Z
+// FUNCTION: SHH360 0x8265e118 ??1?$TScriptDefTemplate@UIPartnerManager@@@@UAA@XZ
+// FUNCTION: SHH360 0x8265e1d8 ??0?$TScriptDefTemplate@UIPartnerManager@@@@QAA@PBD0IH@Z
+// FUNCTION: SHH360 0x8265e220 ?GetRTTIName@IPartnerManager@@SAPBDXZ
+// FUNCTION: SHH360 0x8265e358 ??0?$IInstancePtr@UIPartnerCheckpoint@@@@QAA@H@Z
+// FUNCTION: SHH360 0x8265e360 ??1?$IInstancePtr@UIPartnerCheckpoint@@@@QAA@XZ
+// FUNCTION: SHH360 0x8265e3e0 ?Length@?$TArray@UTPartnerCheckpointInfo@@@@QBAHXZ
+// FUNCTION: SHH360 0x8265e4b8 ??$?0UIAIHint@@@?$IInstancePtr@UIInstance@@@@QAA@ABU?$IInstancePtr@UIAIHint@@@@@Z
+// FUNCTION: SHH360 0x8265e4c8 ?IsPtrType@?$type_utils@PAUIPartnerManager@@@@SA_NXZ
+// FUNCTION: SHH360 0x8265e4d0 ?IsInGlobalHeap@?$type_utils@PAUIPartnerManager@@@@SA_NPBUIPartnerManager@@@Z
+// FUNCTION: SHH360 0x8265e4d8 ?GetPtr@?$IInstancePtr@UIPartnerCheckpoint@@@@QBAPAUIPartnerCheckpoint@@XZ
+// FUNCTION: SHH360 0x8265e4e0 ?Begin@?$TArray@UTPartnerCheckpointInfo@@@@QAAPAUTPartnerCheckpointInfo@@XZ
+// FUNCTION: SHH360 0x8265e4e8 ?End@?$TArray@UTPartnerCheckpointInfo@@@@QAAPAUTPartnerCheckpointInfo@@XZ
+// FUNCTION: SHH360 0x8265e588 ?Begin@?$TArray@PAUIPartnerManager@@@@QAAPAPAUIPartnerManager@@XZ
+// FUNCTION: SHH360 0x8265e618 ??4?$IInstancePtr@UIPartnerCheckpoint@@@@QAAAAU0@ABU0@@Z
+// FUNCTION: SHH360 0x8265e6d8 ??$DestroyOpt@PAPAUIPartnerManager@@@detail@opt@@YAXPAPAUIPartnerManager@@0U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x8265e6e0 ?IsPtrType@?$type_utils@UTPartnerCheckpointInfo@@@@SA_NXZ
+// FUNCTION: SHH360 0x8265e6e8 ?IsInGlobalHeap@?$type_utils@UTPartnerCheckpointInfo@@@@SA_NABUTPartnerCheckpointInfo@@@Z
+// FUNCTION: SHH360 0x8265e6f0 ??0?$IInstancePtr@UIPartnerCheckpoint@@@@QAA@ABU0@@Z
+// FUNCTION: SHH360 0x8265e700 ??$UninitializedCopyOpt@PAPAUIPartnerManager@@PAPAU1@@detail@opt@@YAXPAPAUIPartnerManager@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x8265e750 ??$MoveOpt@PAUIPartnerManager@@@detail@opt@@YAXPAPAUIPartnerManager@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x8265e770 ?GetRTTI@IPartnerManager@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x8265e7f8 ??B?$IInstancePtr@UIPartnerCheckpoint@@@@QBAPAUIPartnerCheckpoint@@XZ
+// FUNCTION: SHH360 0x8265e800 ??C?$IInstancePtr@UIPartnerCheckpoint@@@@QBAPAUIPartnerCheckpoint@@XZ
+// FUNCTION: SHH360 0x8265e808 ??A?$TArray@UTPartnerCheckpointInfo@@@@QAAAAUTPartnerCheckpointInfo@@H@Z
+// FUNCTION: SHH360 0x8265e810 ??A?$TArray@U?$IInstancePtr@UIAIHint@@@@@@QBAABU?$IInstancePtr@UIAIHint@@@@H@Z
+// FUNCTION: SHH360 0x8265e818 ?End@?$TArray@PAUIPartnerManager@@@@QAAPAPAUIPartnerManager@@XZ
+// FUNCTION: SHH360 0x8265e830 ??$Destroy@PAPAUIPartnerManager@@@opt@@YAXPAPAUIPartnerManager@@0@Z
+// FUNCTION: SHH360 0x8265e838 ??4TPartnerCheckpointInfo@@QAAAAU0@ABU0@@Z
+// FUNCTION: SHH360 0x8265e848 ??$UninitializedCopy@PAPAUIPartnerManager@@PAPAU1@@opt@@YAXPAPAUIPartnerManager@@00@Z
+// FUNCTION: SHH360 0x8265e870 ??0TPartnerCheckpointInfo@@QAA@ABU0@@Z
+// FUNCTION: SHH360 0x8265e880 ??_GTPartnerCheckpointInfo@@QAAPAXI@Z
+// FUNCTION: SHH360 0x8265e8c0 ??$Move@PAPAUIPartnerManager@@PAPAU1@@opt@@YAXPAPAUIPartnerManager@@00@Z
+// FUNCTION: SHH360 0x8265e8e0 ??$placement_new@UTPartnerCheckpointInfo@@U1@@@YAPAUTPartnerCheckpointInfo@@PAXABU0@@Z
+// FUNCTION: SHH360 0x8265f128 ??$DestroyOpt@PAUTPartnerCheckpointInfo@@@detail@opt@@YAXPAUTPartnerCheckpointInfo@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x8265f248 ??$UninitializedCopyOpt@PAUTPartnerCheckpointInfo@@PAU1@@detail@opt@@YAXPAUTPartnerCheckpointInfo@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x8265f278 ??$MoveOpt@PAUTPartnerCheckpointInfo@@PAU1@@detail@opt@@YAXPAUTPartnerCheckpointInfo@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82660198 ??$UninitializedCopy@PAUTPartnerCheckpointInfo@@PAU1@@opt@@YAXPAUTPartnerCheckpointInfo@@00@Z
+// FUNCTION: SHH360 0x826604c8 ??1?$TPropertyTemplateBase@U?$TProperty_GroupList@UTPartnerCheckpointInfo@@@@UTPartnerCheckpointInfo@@UTProperty_GroupInterface@@PAU2@@@UAA@XZ
+// FUNCTION: SHH360 0x82660520 ??0?$TPropertyTemplateBase@U?$TProperty_GroupList@UTPartnerCheckpointInfo@@@@UTPartnerCheckpointInfo@@UTProperty_GroupInterface@@PAU2@@@QAA@XZ
+// FUNCTION: SHH360 0x82660738 ?GetRTTIName@?$TProperty_GroupList@UTPartnerCheckpointInfo@@@@SAPBDXZ
+// FUNCTION: SHH360 0x826607c8 ?GetRTTI@?$TProperty_GroupList@UTPartnerCheckpointInfo@@@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x826614d0 ??0?$TProperty_GroupList@UTPartnerCheckpointInfo@@@@QAA@PBDH@Z
+// FUNCTION: SHH360 0x82661938 ??0?$TProperty_GroupList@UTPartnerCheckpointInfo@@@@QAA@XZ
+// FUNCTION: SHH360 0x82661fd0 ??$Prop_AddGrpList_@UTPartnerCheckpointInfo@@@TScriptDef@@QAAPAUTProperty@@PBDAAU?$TArray@UTPartnerCheckpointInfo@@@@FG0H@Z

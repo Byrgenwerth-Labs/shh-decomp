@@ -160,7 +160,7 @@ inline bool TConsoleDebugDisplay::IsTypeOf(TTypeInfoPrim aTypeInfo) const
 	return GetRTTI() == aTypeInfo || Parent::IsTypeOf(aTypeInfo);
 }
 
-inline TTypeInfoPrim TConsoleDebugDisplay::GetParentTypeInfo() const // FUNCTION: SHH 0x10197360 // STUB: SHH360 0x822a14f8
+inline TTypeInfoPrim TConsoleDebugDisplay::GetParentTypeInfo() const // FUNCTION: SHH 0x10197360 // FUNCTION: SHH360 0x822a14f8
 {
 	return Parent::GetRTTI();
 }
@@ -170,29 +170,29 @@ inline const char* TConsoleDebugDisplay::GetRTTIName()
 	return "TConsoleDebugDisplay";
 }
 
-inline const char* TConsoleDebugDisplay::GetTypeName() // FUNCTION: SHH 0x10197390 // STUB: SHH360 0x82298a38
+inline const char* TConsoleDebugDisplay::GetTypeName() // FUNCTION: SHH 0x10197390 // FUNCTION: SHH360 0x82298a38
 {
 	return GetRTTIName();
 }
 
-inline TConsoleDebugDisplay::~TConsoleDebugDisplay() // FUNCTION: SHH 0x10197e10 // STUB: SHH360 0x82298a48
+inline TConsoleDebugDisplay::~TConsoleDebugDisplay() // FUNCTION: SHH 0x10197e10 // FUNCTION: SHH360 0x82298a48
 {
 }
 
-inline void TConsoleDebugDisplay::Show() // FUNCTION: SHH 0x101973b0 // STUB: SHH360 0x82298a58
+inline void TConsoleDebugDisplay::Show() // FUNCTION: SHH 0x101973b0 // FUNCTION: SHH360 0x82298a58
 {
 }
 
-inline void TConsoleDebugDisplay::Hide() // FUNCTION: SHH 0x101973c0 // STUB: SHH360 0x82298a60
+inline void TConsoleDebugDisplay::Hide() // FUNCTION: SHH 0x101973c0 // FUNCTION: SHH360 0x82298a60
 {
 }
 
-inline bool TConsoleDebugDisplay::CanDisplay() // FUNCTION: SHH 0x101973d0 // STUB: SHH360 0x82298a68
+inline bool TConsoleDebugDisplay::CanDisplay() // FUNCTION: SHH 0x101973d0 // FUNCTION: SHH360 0x82298a68
 {
 	return true;
 }
 
-inline void TConsoleDebugDisplay::DrawDebugInfo(const TRectangle&, const TVector2&) // FUNCTION: SHH 0x101973e0 // STUB: SHH360 0x82298a70
+inline void TConsoleDebugDisplay::DrawDebugInfo(const TRectangle&, const TVector2&) // FUNCTION: SHH 0x101973e0 // FUNCTION: SHH360 0x82298a70
 {
 }
 

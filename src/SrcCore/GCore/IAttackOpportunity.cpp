@@ -312,7 +312,7 @@ void IAttackOpportunity::Prop_Serialize() // FUNCTION: SHH 0x106bdde0 // FUNCTIO
 
 }
 
-void IAttackOpportunity::SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList) // FUNCTION: SHH 0x106be1b0 // STUB: SHH360 0x82655b58
+void IAttackOpportunity::SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList) // FUNCTION: SHH 0x106be1b0 // FUNCTION: SHH360 0x82655b58
 {
 	Parent::SlayEd_QueryDrawInfo(dList);
 
@@ -332,7 +332,7 @@ void IAttackOpportunity::SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList) 
 	}
 }
 
-const char* IAttackOpportunity::SlayEd_QueryDrawSpriteID() // FUNCTION: SHH 0x106be600
+const char* IAttackOpportunity::SlayEd_QueryDrawSpriteID() // FUNCTION: SHH 0x106be600 // FUNCTION: SHH360 0x826550c8
 {
 	return "ai_attackopportunity";
 }
@@ -347,3 +347,14 @@ const char* IAttackOpportunity::SlayEd_QueryDrawSpriteID() // FUNCTION: SHH 0x10
 
 // FUNCTION: SHH 0x106bebc0 ??$Prop_AddInstPtr@UIAIHintRegion@@@TScriptDef@@QAEPAUTProperty@@PBDAAU?$IInstancePtr@UIAIHintRegion@@@@G@Z // FUNCTION: SHH360 0x82655d50
 template TProperty* TScriptDef::Prop_AddInstPtr<IAIHintRegion>(const char*, IInstancePtr<IAIHintRegion>&, unsigned short);
+
+// Inline and compiler-generated functions emitted in this object.
+// FUNCTION: SHH360 0x82655050 ?GetPrimaryTarget@TAIGoalAttackOpportunity@@QAAIXZ
+// FUNCTION: SHH360 0x82655058 ??1?$TScriptDefTemplate@UIAttackOpportunity@@@@UAA@XZ
+// FUNCTION: SHH360 0x826550d8 ??0?$TScriptDefTemplate@UIAttackOpportunity@@@@QAA@PBD0IH@Z
+// FUNCTION: SHH360 0x82655120 ?GetRTTIName@IAttackOpportunity@@SAPBDXZ
+// FUNCTION: SHH360 0x82655258 ??$?0UIAIHintRegion@@@?$IInstancePtr@UIInstance@@@@QAA@ABU?$IInstancePtr@UIAIHintRegion@@@@@Z
+// FUNCTION: SHH360 0x82655268 ?GetPtr@?$IInstancePtr@UIAIHintRegion@@@@QBAPAUIAIHintRegion@@XZ
+// FUNCTION: SHH360 0x82655270 ?GetRTTI@IAttackOpportunity@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x826555a0 ??B?$IInstancePtr@UIAIHintRegion@@@@QBAPAUIAIHintRegion@@XZ
+// FUNCTION: SHH360 0x826555a8 ??C?$IInstancePtr@UIAIHintRegion@@@@QBAPAUIAIHintRegion@@XZ

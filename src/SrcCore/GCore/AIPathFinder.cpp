@@ -897,3 +897,33 @@ template void TAStarBase<TAIAStarMapNavMeshFaceStraightPath, TAIAStarGoalNavMesh
 template void TAStarBase<TAIAStarMapNavMeshFaceStraightPath, TAIAStarGoalNavMeshFaceStraightPath, TAIAStarStorageNavMeshFace, TAIAStarNodeNavMeshFace>::RunAStar(TAI*);
 // FUNCTION: SHH 0x106ac190 ??_G?$TAStarBase@UTAIAStarMapNavMeshPathFind@@UTAIAStarGoalNavMeshPathFind@@UTAIAStarStorageNavMesh@@UTAIAStarNodeNavMesh@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82648408
 // FUNCTION: SHH 0x106ac1d0 ??_G?$TAStarBase@UTAIAStarMapNavMeshFaceStraightPath@@UTAIAStarGoalNavMeshFaceStraightPath@@UTAIAStarStorageNavMeshFace@@UTAIAStarNodeNavMeshFace@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82648470
+
+// Inline and compiler-generated functions emitted in this object.
+// FUNCTION: SHH360 0x82647db8 ?ResetVisited@TAIAStarMapNavMesh@@QAAXXZ
+// FUNCTION: SHH360 0x82647dc8 ??0TAIAStarMapNavMeshPathFind@@QAA@XZ
+// FUNCTION: SHH360 0x82647e10 ?SetAStar@TAIAStarMapNavMeshPathFind@@QAAXPAUTAIAStarNavMeshPathFind@@@Z
+// FUNCTION: SHH360 0x82647e20 ??0TAIAStarGoalNavMeshPathFind@@QAA@XZ
+// FUNCTION: SHH360 0x82647e70 ?SetCachedGoalFace@TAIAStarGoalNavMeshPathFind@@QAAXABUTNMFaceLocater@@@Z
+// FUNCTION: SHH360 0x82647ef8 ?Initialize@TAIAStarGoalNavMeshFaceStraightPath@@QAAXPAUTAIAStarMapNavMeshFace@@ABUTVector@@1HH@Z
+// FUNCTION: SHH360 0x82647f38 ?GetCachedPath@TAIPathKnowledgeMgr@@QAAAAUTAIPath@@XZ
+// FUNCTION: SHH360 0x82647f40 ?GetCachedPathInfo@TAIPathKnowledgeMgr@@QAAXAAH0@Z
+// FUNCTION: SHH360 0x82647f58 ??0TAIAStarMapNavMeshFaceStraightPath@@QAA@XZ
+// FUNCTION: SHH360 0x82647ff0 ??0TAIPathNode@@QAA@XZ
+// FUNCTION: SHH360 0x82647ff8 ?GetAStarNodeCur@?$TAStarBase@UTAIAStarMapNavMeshPathFind@@UTAIAStarGoalNavMeshPathFind@@UTAIAStarStorageNavMesh@@UTAIAStarNodeNavMesh@@@@QAAPAUTAIAStarNodeNavMesh@@XZ
+// FUNCTION: SHH360 0x82648000 ?GetAStarNodeCur@?$TAStarBase@UTAIAStarMapNavMeshFaceStraightPath@@UTAIAStarGoalNavMeshFaceStraightPath@@UTAIAStarStorageNavMeshFace@@UTAIAStarNodeNavMeshFace@@@@QAAPAUTAIAStarNodeNavMeshFace@@XZ
+// FUNCTION: SHH360 0x826484d8 ?Begin@?$TArray@UTAIPathNode@@@@QBAPBUTAIPathNode@@XZ
+// FUNCTION: SHH360 0x826484e0 ?End@?$TArray@UTAIPathNode@@@@QBAPBUTAIPathNode@@XZ
+// FUNCTION: SHH360 0x826484f8 ?IsPtrType@?$type_utils@UTAIPathNode@@@@SA_NXZ
+// FUNCTION: SHH360 0x82648500 ?IsInGlobalHeap@?$type_utils@UTAIPathNode@@@@SA_NABUTAIPathNode@@@Z
+// FUNCTION: SHH360 0x82648508 ?Capacity@?$TArray@UTAIPathNode@@@@QBAHXZ
+// FUNCTION: SHH360 0x82648538 ??0TAIAStarNavMeshPathFind@@QAA@XZ
+// FUNCTION: SHH360 0x826486d8 ??0TAIAStarNavMeshFaceStraightPath@@QAA@XZ
+// FUNCTION: SHH360 0x82648a48 ??0TAIPathNode@@QAA@ABU0@@Z
+// FUNCTION: SHH360 0x82648f58 ??$MoveBackwardsOpt@PAUTAIPathNode@@PAU1@@detail@opt@@YAXPAUTAIPathNode@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82648fb0 ??$UninitializedCopyOpt@PAUTAIPathNode@@PAU1@@detail@opt@@YAXPAUTAIPathNode@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82649008 ??$MoveOpt@PAUTAIPathNode@@PAU1@@detail@opt@@YAXPAUTAIPathNode@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82649ad0 ??$UninitializedCopy@PAUTAIPathNode@@PAU1@@opt@@YAXPAUTAIPathNode@@00@Z
+// FUNCTION: SHH360 0x82649b00 ??$Move@PAUTAIPathNode@@PAU1@@opt@@YAXPAUTAIPathNode@@00@Z
+// FUNCTION: SHH360 0x8264a4f8 ?Reserve@?$TArray@UTAIPathNode@@@@QAAXH@Z
+// FUNCTION: SHH360 0x8264a970 ??4TAIPath@@QAAAAU0@ABU0@@Z
+// FUNCTION: SHH360 0x8264a9f8 ?SetCachedPath@TAIPathKnowledgeMgr@@QAAXAAUTAIPath@@HH@Z

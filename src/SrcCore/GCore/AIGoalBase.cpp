@@ -454,3 +454,8 @@ void TAIGoalBase::OnMapUnload() // FUNCTION: SHH 0x10686110 // FUNCTION: SHH360 
 
 // FUNCTION: SHH 0x106863b0 ?At@?$TArray@W4EAISensorType@@@@QAEAAW4EAISensorType@@H@Z // FUNCTION: SHH360 0x82632638
 template EAISensorType& TArray<EAISensorType>::At(int);
+
+// Inline and compiler-generated functions emitted in this object.
+// FUNCTION: SHH360 0x826320d8 ?Set_LastPlanTime@TAIBrain@@QAAXM@Z
+// FUNCTION: SHH360 0x826320e0 ?Set_PathType@TAIBrain@@QAAXW4EAIPathType@@@Z
+// FUNCTION: SHH360 0x82632730 ??A?$TArray@W4EAISensorType@@@@QAAAAW4EAISensorType@@H@Z

@@ -135,3 +135,7 @@ void TAIStateBase::OnMapUnload() // FUNCTION: SHH 0x106d5590 // FUNCTION: SHH360
 
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x106d5640 ??_ETAIStateBase@@UAEPAXI@Z // FUNCTION: SHH360 0x82665858
+
+// Inline and compiler-generated functions emitted in this object.
+// FUNCTION: SHH360 0x826657a0 ?Set_SequenceStatus@TAIBrain@@QAAXW4EAISeqStatus@@@Z
+// FUNCTION: SHH360 0x82665810 ??1TAIStateBase@@UAA@XZ

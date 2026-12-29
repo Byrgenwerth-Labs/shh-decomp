@@ -257,9 +257,13 @@ _UI::TUITextColorSerializer::TUITextColorSerializer(IUIManager* pManager) // FUN
 {
 }
 
-_UI::TUITextColor* _UI::TUITextColorSerializer::operator()(TXMLPropertyFormatter& f, const char* name) const // FUNCTION: SHH 0x107cc1c0 // STUB: SHH360 0x8270e5c8
+_UI::TUITextColor* _UI::TUITextColorSerializer::operator()(TXMLPropertyFormatter& f, const char* name) const // FUNCTION: SHH 0x107cc1c0 // FUNCTION: SHH360 0x8270e5c8
 {
+#ifdef _XBOX
+	TUIElement* pElement = m_pManager->ConstructCustomElements(f, name, true);
+#else
 	TUIElement* pElement = m_pManager->ConstructCustomElements(f, name, true, 0);
+#endif
 	TUITextColor* pTextColor = rtti_cast<TUITextColor>(pElement);
 	if (pTextColor)
 	{
@@ -277,9 +281,13 @@ _UI::TUIFontSerializer::TUIFontSerializer(IUIManager* pManager) // FUNCTION: SHH
 {
 }
 
-_UI::TUIFont* _UI::TUIFontSerializer::operator()(TXMLPropertyFormatter& f, const char* name) const // FUNCTION: SHH 0x107cc260 // STUB: SHH360 0x8270e660
+_UI::TUIFont* _UI::TUIFontSerializer::operator()(TXMLPropertyFormatter& f, const char* name) const // FUNCTION: SHH 0x107cc260 // FUNCTION: SHH360 0x8270e660
 {
+#ifdef _XBOX
+	TUIElement* pElement = m_pManager->ConstructCustomElements(f, name, true);
+#else
 	TUIElement* pElement = m_pManager->ConstructCustomElements(f, name, true, 0);
+#endif
 	TUIFont* pFont = rtti_cast<TUIFont>(pElement);
 	if (pFont)
 	{
@@ -346,9 +354,13 @@ _UI::TUIInputTriggerSerializer::TUIInputTriggerSerializer(TUIScreen* pScreen, IU
 }
 
 
-_UI::TUIInputTrigger* _UI::TUIInputTriggerSerializer::operator()(TXMLPropertyFormatter& f, const char* name) const // FUNCTION: SHH 0x107cc460 // STUB: SHH360 0x8270e6f8
+_UI::TUIInputTrigger* _UI::TUIInputTriggerSerializer::operator()(TXMLPropertyFormatter& f, const char* name) const // FUNCTION: SHH 0x107cc460 // FUNCTION: SHH360 0x8270e6f8
 {
+#ifdef _XBOX
+	TUIElement* pElement = m_pManager->ConstructCustomElements(f, name, true);
+#else
 	TUIElement* pElement = m_pManager->ConstructCustomElements(f, name, true, m_pScreen);
+#endif
 	TUIInputTrigger* pInputTrigger = rtti_cast<TUIInputTrigger>(pElement);
 	if (pInputTrigger)
 	{
@@ -1563,18 +1575,18 @@ _UI::UILanguage _UI::IUIManager::GetUILanguage() const // FUNCTION: SHH 0x107cfc
 }
 
 
-_UI::UIPlatform _UI::IUIManager::GetUIPlatform() const // FUNCTION: SHH 0x107cfd10 // STUB: SHH360 0x82708b18
+_UI::UIPlatform _UI::IUIManager::GetUIPlatform() const // FUNCTION: SHH 0x107cfd10 // FUNCTION: SHH360 0x82708b18
 {
+#ifdef _XBOX
+	return UIPlatform_Xbox_360;
+#else
 	if (StrICmp(IStandard->base.pIF->pStaticParams->createPakMode.GetBufPtr(), "x360") == 0)
 		return UIPlatform_Xbox_360;
 	else if (StrICmp(IStandard->base.pIF->pStaticParams->createPakMode.GetBufPtr(), "ps3") == 0)
 		return UIPlatform_Playstation_3;
 	return UIPlatform_PC;
+#endif
 }
-
-
-
-
 
 
 
@@ -1589,7 +1601,11 @@ _UI::UIAspectRatio _UI::IUIManager::GetUIAspectRatio() const // FUNCTION: SHH 0x
 
 
 
+#ifdef _XBOX
+_UI::TUIElement* _UI::IUIManager::ConstructCustomElements(TXMLPropertyFormatter& f, const char* name, bool bSerialize) // FUNCTION: SHH360 0x82708b28
+#else
 _UI::TUIElement* _UI::IUIManager::ConstructCustomElements(TXMLPropertyFormatter& f, const char* name, bool bSerialize, _UI::TUIScreen* pScreen) // FUNCTION: SHH 0x107cfda0
+#endif
 {
 	if (StrICmp(name, "TextColor") == 0) { TUITextColor* p = new TUITextColor(); if (bSerialize) p->XML_Serialize(f); return p; }
 	if (StrICmp(name, "Font") == 0) { TUIFont* p = new TUIFont(); if (bSerialize) p->XML_Serialize(f); return p; }
@@ -2133,7 +2149,7 @@ _UI::ILoadingScreenManager::~ILoadingScreenManager() // FUNCTION: SHH 0x107d2d10
 	s_pLoadingThreadSync = 0;
 }
 
-void _UI::ILoadingScreenManager::LoadingScreen_Start() // FUNCTION: SHH 0x107d2e00 // STUB: SHH360 0x82709f40
+void _UI::ILoadingScreenManager::LoadingScreen_Start() // FUNCTION: SHH 0x107d2e00 // FUNCTION: SHH360 0x82709f40
 {
 	if (!m_spInstance)
 	{
@@ -2257,6 +2273,7 @@ void _UI::ILoadingScreenManager::LoadingScreen_Disable() // FUNCTION: SHH 0x107d
 	CleanupSingleton();
 }
 
+#ifndef _XBOX
 void _UI::ILoadingScreenManager::CleanupSingleton() // FUNCTION: SHH 0x107d3340
 {
 	IUIManager::CleanupSingleton();
@@ -2265,6 +2282,7 @@ void _UI::ILoadingScreenManager::CleanupSingleton() // FUNCTION: SHH 0x107d3340
 		TriggerScript(TIDStringLiteral("LoadingScreenScript"), TIDStringLiteral("CleanupTips"));
 	}
 }
+#endif
 
 void _UI::ILoadingScreenManager::LoadingScreen_Destroy() // FUNCTION: SHH 0x107d34a0 // FUNCTION: SHH360 0x8270d890
 {
@@ -2627,9 +2645,9 @@ template void TArray<_UI::TUIFont*>::Add(TArray<_UI::TUIFont*> const&);
 // FUNCTION: SHH 0x107dad20 ??$XML_ElementInstanceList@UTUIController@_UI@@UTUIControllerSerializer@2@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@ABUTUIControllerSerializer@_UI@@AAU?$TArray@PAUTUIController@_UI@@@@H@Z // FUNCTION: SHH360 0x82713e38
 // FUNCTION: SHH 0x107dae10 ??$XML_ElementInstanceList@UTUIController@_UI@@UTUIControllerSerializer@2@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@ABUTUIControllerSerializer@_UI@@AAU?$TArray@PAUTUIController@_UI@@@@H@Z // FUNCTION: SHH360 0x82713f00
 // FUNCTION: SHH 0x107db260 ??$XML_ElementInstanceList@UTUITextColor@_UI@@UTUITextColorSerializer@2@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@ABUTUITextColorSerializer@_UI@@AAU?$TArray@PAUTUITextColor@_UI@@@@H@Z // FUNCTION: SHH360 0x82713fd0
-// FUNCTION: SHH 0x107db350 ??$XML_ElementInstanceList@UTUITextColor@_UI@@UTUITextColorSerializer@2@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@ABUTUITextColorSerializer@_UI@@AAU?$TArray@PAUTUITextColor@_UI@@@@H@Z // STUB: SHH360 0x82714080
+// FUNCTION: SHH 0x107db350 ??$XML_ElementInstanceList@UTUITextColor@_UI@@UTUITextColorSerializer@2@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@ABUTUITextColorSerializer@_UI@@AAU?$TArray@PAUTUITextColor@_UI@@@@H@Z // FUNCTION: SHH360 0x82714080
 // FUNCTION: SHH 0x107db7a0 ??$XML_ElementInstanceList@UTUIFont@_UI@@UTUIFontSerializer@2@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@ABUTUIFontSerializer@_UI@@AAU?$TArray@PAUTUIFont@_UI@@@@H@Z // FUNCTION: SHH360 0x827141b0
-// FUNCTION: SHH 0x107db890 ??$XML_ElementInstanceList@UTUIFont@_UI@@UTUIFontSerializer@2@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@ABUTUIFontSerializer@_UI@@AAU?$TArray@PAUTUIFont@_UI@@@@H@Z // STUB: SHH360 0x82714260
+// FUNCTION: SHH 0x107db890 ??$XML_ElementInstanceList@UTUIFont@_UI@@UTUIFontSerializer@2@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@ABUTUIFontSerializer@_UI@@AAU?$TArray@PAUTUIFont@_UI@@@@H@Z // FUNCTION: SHH360 0x82714260
 // FUNCTION: SHH 0x107d7420 ??$XML_ElementInstanceList@UTUIScreenItem@_UI@@UTUIScreenItemSerializer@2@@TXMLPropertyFormatter@@QAEXABUTUIScreenItemSerializer@_UI@@AAU?$TArray@PAUTUIScreenItem@_UI@@@@H@Z // FUNCTION: SHH360 0x82714718
 #include "XMLDataLoader.hpp"
 template void TXMLPropertyFormatter::XML_ElementInstanceList<_UI::TUIScreenItem, _UI::TUIScreenItemSerializer>(_UI::TUIScreenItemSerializer const&, TArray<_UI::TUIScreenItem*>&, int);
@@ -2695,3 +2713,121 @@ template void TXMLPropertyFormatter::Deserialize<_UI::TUIScreenList>(char const*
 // FUNCTION: SHH 0x107dcdf0 ??$XML_SerializeBinaryOnlyIfNeeded@UTUIScreenList@_UI@@@TXMLDataLoader@@SAXAAUTUIScreenList@_UI@@ABUTFileName@@I@Z // STUB: SHH360 0x82716350
 // FUNCTION: SHH 0x107dd160 ??4TUIScreen@_UI@@QAEAAU01@ABU01@@Z
 // FUNCTION: SHH 0x107dd200 ??4TUIScreenList@_UI@@QAEAAU01@ABU01@@Z
+
+// Inline and compiler-generated functions emitted in this object.
+// FUNCTION: SHH360 0x82706ec0 ?XML_GetName@TUITextColor@_UI@@SAPBDXZ
+// FUNCTION: SHH360 0x82706ed0 ?GetRTTIName@TUITextColor@_UI@@SAPBDXZ
+// FUNCTION: SHH360 0x82706ee0 ?XML_GetName@TUIFont@_UI@@SAPBDXZ
+// FUNCTION: SHH360 0x82706ef0 ?GetRTTIName@TUIFont@_UI@@SAPBDXZ
+// FUNCTION: SHH360 0x82706f00 ?XML_GetName@TUIScreen@_UI@@SAPBDXZ
+// FUNCTION: SHH360 0x82706f30 ?GetManager@TUIScreenList@_UI@@QBAPAUIUIManager@2@XZ
+// FUNCTION: SHH360 0x82706f38 ?LoadingScreen_ShutdownRequested@ILoadingScreenManager@_UI@@SA_NXZ
+// FUNCTION: SHH360 0x82706f58 ?GetRTTIName@TUIInputTrigger@_UI@@SAPBDXZ
+// FUNCTION: SHH360 0x82706f78 ?GetRTTIName@TUIController@_UI@@SAPBDXZ
+// FUNCTION: SHH360 0x82707128 ?GetRTTIName@TUIControllerInputListener@_UI@@SAPBDXZ
+// FUNCTION: SHH360 0x82707228 ?SetViewport@TRndCamera@@QAAXHHHH@Z
+// FUNCTION: SHH360 0x827072c0 ?GetDefault2DCamera@TRndDisplayManager@@SAPAUTRndCamera@@XZ
+// FUNCTION: SHH360 0x82707390 ?GetLoadingScreenListID@TRndScene@@SAGXZ
+// FUNCTION: SHH360 0x827073b0 ?GetRTTIName@TUIScreenItem@_UI@@SAPBDXZ
+// FUNCTION: SHH360 0x82707430 ?GetFontManager@TGO@@SAPAUTFontManager@@XZ
+// FUNCTION: SHH360 0x82707be0 ?XML_GetName@TUIElement@_UI@@SAPBDXZ
+// FUNCTION: SHH360 0x82707c00 ?GetRTTIName@TUIElement@_UI@@SAPBDXZ
+// FUNCTION: SHH360 0x82707f18 ??1TUIFont@_UI@@UAA@XZ
+// FUNCTION: SHH360 0x82708128 ??1?$TScriptDefTemplate@UIUIManager@_UI@@@@UAA@XZ
+// FUNCTION: SHH360 0x82708228 ?GetRTTIName@IUIManager@_UI@@SAPBDXZ
+// FUNCTION: SHH360 0x82709e58 ??1?$TScriptDefTemplate@UILoadingScreenManager@_UI@@@@UAA@XZ
+// FUNCTION: SHH360 0x82709f18 ?GetRTTIName@ILoadingScreenManager@_UI@@SAPBDXZ
+// FUNCTION: SHH360 0x8270a130 ??_GTThread@@QAAPAXI@Z
+// FUNCTION: SHH360 0x8270a190 ??0?$TScriptDefTemplate@UIUIManager@_UI@@@@QAA@PBD0IH@Z
+// FUNCTION: SHH360 0x8270a3a8 ??0?$TScriptDefTemplate@UILoadingScreenManager@_UI@@@@QAA@PBD0IH@Z
+// FUNCTION: SHH360 0x8270a6f8 ?Length@?$TArray@PAUTUIController@_UI@@@@QBAHXZ
+// FUNCTION: SHH360 0x8270a778 ?Length@?$TArray@PAUTUIScreenItem@_UI@@@@QBAHXZ
+// FUNCTION: SHH360 0x8270a7f8 ?Length@?$TArray@PAUTUIScreen@_UI@@@@QBAHXZ
+// FUNCTION: SHH360 0x8270a878 ?Length@?$TArray@PAUTUITextColor@_UI@@@@QBAHXZ
+// FUNCTION: SHH360 0x8270a8f8 ?Length@?$TArray@PAUTUIFont@_UI@@@@QBAHXZ
+// FUNCTION: SHH360 0x8270a900 ?IsPtrType@?$type_utils@PAUTUIScreen@_UI@@@@SA_NXZ
+// FUNCTION: SHH360 0x8270a908 ?IsInGlobalHeap@?$type_utils@PAUTUIScreen@_UI@@@@SA_NPBUTUIScreen@_UI@@@Z
+// FUNCTION: SHH360 0x8270a910 ?Begin@?$TArray@PAUTUIController@_UI@@@@QAAPAPAUTUIController@_UI@@XZ
+// FUNCTION: SHH360 0x8270a918 ?End@?$TArray@PAUTUIController@_UI@@@@QAAPAPAUTUIController@_UI@@XZ
+// FUNCTION: SHH360 0x8270aa40 ?Begin@?$TArray@PAUTUIScreenItem@_UI@@@@QAAPAPAUTUIScreenItem@_UI@@XZ
+// FUNCTION: SHH360 0x8270aa48 ?End@?$TArray@PAUTUIScreenItem@_UI@@@@QAAPAPAUTUIScreenItem@_UI@@XZ
+// FUNCTION: SHH360 0x8270ab70 ?Begin@?$TArray@PAUTUIScreen@_UI@@@@QAAPAPAUTUIScreen@_UI@@XZ
+// FUNCTION: SHH360 0x8270ab78 ?End@?$TArray@PAUTUIScreen@_UI@@@@QAAPAPAUTUIScreen@_UI@@XZ
+// FUNCTION: SHH360 0x8270aca0 ?Begin@?$TArray@PAUTUITextColor@_UI@@@@QAAPAPAUTUITextColor@_UI@@XZ
+// FUNCTION: SHH360 0x8270aca8 ?End@?$TArray@PAUTUITextColor@_UI@@@@QAAPAPAUTUITextColor@_UI@@XZ
+// FUNCTION: SHH360 0x8270ad48 ?Begin@?$TArray@PAUTUIFont@_UI@@@@QAAPAPAUTUIFont@_UI@@XZ
+// FUNCTION: SHH360 0x8270ad50 ?End@?$TArray@PAUTUIFont@_UI@@@@QAAPAPAUTUIFont@_UI@@XZ
+// FUNCTION: SHH360 0x8270b0b0 ??$DestroyOpt@PAPAUTUIController@_UI@@@detail@opt@@YAXPAPAUTUIController@_UI@@0U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x8270b0b8 ??$DestroyOpt@PAPAUTUIScreenItem@_UI@@@detail@opt@@YAXPAPAUTUIScreenItem@_UI@@0U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x8270b0e8 ??$DestroyOpt@PAPAUTUIScreen@_UI@@@detail@opt@@YAXPAPAUTUIScreen@_UI@@0U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x8270b178 ??$DestroyOpt@PAPAUTUITextColor@_UI@@@detail@opt@@YAXPAPAUTUITextColor@_UI@@0U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x8270b180 ??$DestroyOpt@PAPAUTUIFont@_UI@@@detail@opt@@YAXPAPAUTUIFont@_UI@@0U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x8270b188 ?IsPtrType@?$type_utils@PAUTUIController@_UI@@@@SA_NXZ
+// FUNCTION: SHH360 0x8270b190 ?IsInGlobalHeap@?$type_utils@PAUTUIController@_UI@@@@SA_NPBUTUIController@_UI@@@Z
+// FUNCTION: SHH360 0x8270b198 ?IsPtrType@?$type_utils@PAUTUIScreenItem@_UI@@@@SA_NXZ
+// FUNCTION: SHH360 0x8270b1a0 ?IsInGlobalHeap@?$type_utils@PAUTUIScreenItem@_UI@@@@SA_NPBUTUIScreenItem@_UI@@@Z
+// FUNCTION: SHH360 0x8270b1a8 ?IsPtrType@?$type_utils@PAUTUITextColor@_UI@@@@SA_NXZ
+// FUNCTION: SHH360 0x8270b1b0 ?IsInGlobalHeap@?$type_utils@PAUTUITextColor@_UI@@@@SA_NPBUTUITextColor@_UI@@@Z
+// FUNCTION: SHH360 0x8270b1b8 ?IsPtrType@?$type_utils@PAUTUIFont@_UI@@@@SA_NXZ
+// FUNCTION: SHH360 0x8270b1c0 ?IsInGlobalHeap@?$type_utils@PAUTUIFont@_UI@@@@SA_NPBUTUIFont@_UI@@@Z
+// FUNCTION: SHH360 0x8270b1c8 ??$UninitializedCopyOpt@PAPAUTUIScreen@_UI@@PAPAU12@@detail@opt@@YAXPAPAUTUIScreen@_UI@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x8270b240 ??$MoveOpt@PAUTUIScreen@_UI@@@detail@opt@@YAXPAPAUTUIScreen@_UI@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x8270b2b0 ??$Serialize@UTUIScreen@_UI@@@TXMLPropertyTextStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTUIScreen@_UI@@AAUTArchive@@@Z
+// FUNCTION: SHH360 0x8270b2c8 ??$Serialize@UTUIScreen@_UI@@@TXMLPropertyBinaryStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTUIScreen@_UI@@AAUTArchive@@@Z
+// FUNCTION: SHH360 0x8270b2e0 ??$Serialize@UTUIScreen@_UI@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTUIScreen@_UI@@AAUTArchive@@@Z
+// FUNCTION: SHH360 0x8270b2f8 ??$Serialize@UTUIScreenList@_UI@@@TXMLPropertyTextStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTUIScreenList@_UI@@AAUTArchive@@@Z
+// FUNCTION: SHH360 0x8270b310 ??$UninitializedCopyOpt@PAPAUTUIController@_UI@@PAPAU12@@detail@opt@@YAXPAPAUTUIController@_UI@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x8270b338 ??$UninitializedCopyOpt@PAPAUTUIScreenItem@_UI@@PAPAU12@@detail@opt@@YAXPAPAUTUIScreenItem@_UI@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x8270b360 ??$UninitializedCopyOpt@PAPAUTUITextColor@_UI@@PAPAU12@@detail@opt@@YAXPAPAUTUITextColor@_UI@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x8270b388 ??$UninitializedCopyOpt@PAPAUTUIFont@_UI@@PAPAU12@@detail@opt@@YAXPAPAUTUIFont@_UI@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x8270b3b0 ??$Deserialize@UTUIScreen@_UI@@@TXMLPropertyBinaryStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTUIScreen@_UI@@PBUTXMLPropNodeLink@@@Z
+// FUNCTION: SHH360 0x8270b3c8 ??$Deserialize@UTUIScreen@_UI@@@TXMLPropertyTextStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTUIScreen@_UI@@PBUTXMLPropNodeLink@@@Z
+// FUNCTION: SHH360 0x8270b3e0 ??$Deserialize@UTUIScreen@_UI@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTUIScreen@_UI@@PBUTXMLPropNodeLink@@@Z
+// FUNCTION: SHH360 0x8270b3f8 ??$Deserialize@UTUIScreenList@_UI@@@TXMLPropertyBinaryStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTUIScreenList@_UI@@PBUTXMLPropNodeLink@@@Z
+// FUNCTION: SHH360 0x8270b410 ??$Deserialize@UTUIScreenList@_UI@@@TXMLPropertyTextStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTUIScreenList@_UI@@PBUTXMLPropNodeLink@@@Z
+// FUNCTION: SHH360 0x8270b428 ??$Deserialize@UTUIScreenList@_UI@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTUIScreenList@_UI@@PBUTXMLPropNodeLink@@@Z
+// FUNCTION: SHH360 0x8270b440 ??$MoveOpt@PAUTUIController@_UI@@@detail@opt@@YAXPAPAUTUIController@_UI@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x8270b460 ??$MoveOpt@PAUTUIScreenItem@_UI@@@detail@opt@@YAXPAPAUTUIScreenItem@_UI@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x8270b480 ??$MoveOpt@PAUTUITextColor@_UI@@@detail@opt@@YAXPAPAUTUITextColor@_UI@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x8270b4a0 ??$MoveOpt@PAUTUIFont@_UI@@@detail@opt@@YAXPAPAUTUIFont@_UI@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x8270b4c0 ?GetRTTI@TUIElement@_UI@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x8270b600 ?GetRTTI@TUITextColor@_UI@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x8270b738 ?GetRTTI@TUIFont@_UI@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x8270b870 ?GetFontName@TUIFont@_UI@@QBAPBDXZ
+// FUNCTION: SHH360 0x8270b878 ?GetRTTI@IUIManager@_UI@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x8270b9b0 ?GetRTTI@ILoadingScreenManager@_UI@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x8270bae8 ?GetRTTI@TUIInputTrigger@_UI@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x8270bb20 ?GetRTTI@TUIController@_UI@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x8270bb58 ?GetRTTI@TUIControllerInputListener@_UI@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x8270bc50 ?GetRTTI@TUIScreenItem@_UI@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x8270d9d0 ??A?$TArray@PAUTUIController@_UI@@@@QAAAAPAUTUIController@_UI@@H@Z
+// FUNCTION: SHH360 0x8270d9d8 ??A?$TArray@PAUTUIController@_UI@@@@QBAABQAUTUIController@_UI@@H@Z
+// FUNCTION: SHH360 0x8270d9e0 ??A?$TArray@PAUTUIScreenItem@_UI@@@@QAAAAPAUTUIScreenItem@_UI@@H@Z
+// FUNCTION: SHH360 0x8270d9e8 ??A?$TArray@PAUTUIScreenItem@_UI@@@@QBAABQAUTUIScreenItem@_UI@@H@Z
+// FUNCTION: SHH360 0x8270d9f0 ??A?$TArray@PAUTUIScreen@_UI@@@@QAAAAPAUTUIScreen@_UI@@H@Z
+// FUNCTION: SHH360 0x8270d9f8 ??A?$TArray@PAUTUIScreen@_UI@@@@QBAABQAUTUIScreen@_UI@@H@Z
+// FUNCTION: SHH360 0x8270da00 ??A?$TArray@PAUTUITextColor@_UI@@@@QBAABQAUTUITextColor@_UI@@H@Z
+// FUNCTION: SHH360 0x8270da08 ??A?$TArray@PAUTUIFont@_UI@@@@QAAAAPAUTUIFont@_UI@@H@Z
+// FUNCTION: SHH360 0x8270dcb0 ??$Destroy@PAPAUTUIController@_UI@@@opt@@YAXPAPAUTUIController@_UI@@0@Z
+// FUNCTION: SHH360 0x8270dcb8 ??$Destroy@PAPAUTUIScreenItem@_UI@@@opt@@YAXPAPAUTUIScreenItem@_UI@@0@Z
+// FUNCTION: SHH360 0x8270dcc0 ??$Destroy@PAPAUTUIScreen@_UI@@@opt@@YAXPAPAUTUIScreen@_UI@@0@Z
+// FUNCTION: SHH360 0x8270dcc8 ??A?$TArray@PAUTUITextColor@_UI@@@@QAAAAPAUTUITextColor@_UI@@H@Z
+// FUNCTION: SHH360 0x8270dcd0 ??$Destroy@PAPAUTUITextColor@_UI@@@opt@@YAXPAPAUTUITextColor@_UI@@0@Z
+// FUNCTION: SHH360 0x8270dcd8 ??$Destroy@PAPAUTUIFont@_UI@@@opt@@YAXPAPAUTUIFont@_UI@@0@Z
+// FUNCTION: SHH360 0x8270e2a0 ??$UninitializedCopy@PAPAUTUIScreen@_UI@@PAPAU12@@opt@@YAXPAPAUTUIScreen@_UI@@00@Z
+// FUNCTION: SHH360 0x8270e2c8 ??$Move@PAPAUTUIScreen@_UI@@PAPAU12@@opt@@YAXPAPAUTUIScreen@_UI@@00@Z
+// FUNCTION: SHH360 0x8270e2e8 ??$UninitializedCopy@PAPAUTUIController@_UI@@PAPAU12@@opt@@YAXPAPAUTUIController@_UI@@00@Z
+// FUNCTION: SHH360 0x8270e310 ??$UninitializedCopy@PAPAUTUIScreenItem@_UI@@PAPAU12@@opt@@YAXPAPAUTUIScreenItem@_UI@@00@Z
+// FUNCTION: SHH360 0x8270e338 ??$UninitializedCopy@PAPAUTUITextColor@_UI@@PAPAU12@@opt@@YAXPAPAUTUITextColor@_UI@@00@Z
+// FUNCTION: SHH360 0x8270e360 ??$UninitializedCopy@PAPAUTUIFont@_UI@@PAPAU12@@opt@@YAXPAPAUTUIFont@_UI@@00@Z
+// FUNCTION: SHH360 0x8270e388 ??$Move@PAPAUTUIController@_UI@@PAPAU12@@opt@@YAXPAPAUTUIController@_UI@@00@Z
+// FUNCTION: SHH360 0x8270e3a8 ??$Move@PAPAUTUIScreenItem@_UI@@PAPAU12@@opt@@YAXPAPAUTUIScreenItem@_UI@@00@Z
+// FUNCTION: SHH360 0x8270e470 ??$Move@PAPAUTUITextColor@_UI@@PAPAU12@@opt@@YAXPAPAUTUITextColor@_UI@@00@Z
+// FUNCTION: SHH360 0x8270e538 ??$Move@PAPAUTUIFont@_UI@@PAPAU12@@opt@@YAXPAPAUTUIFont@_UI@@00@Z
+// FUNCTION: SHH360 0x8270e558 ??$Deserialize@UTUIScreen@_UI@@@TXMLPropertyTextStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTUIScreen@_UI@@PBUTXMLPropNodeLink@@@Z
+// FUNCTION: SHH360 0x82711500 ?GetRTTIName@TUIScreen@_UI@@SAPBDXZ
+// FUNCTION: SHH360 0x82711520 ?GetRTTI@TUIScreen@_UI@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x827132e0 ?XML_GetName@TUIScreenList@_UI@@SAPBDXZ
+// FUNCTION: SHH360 0x82715710 ??$Serialize@UTUIScreenList@_UI@@@TXMLPropertyBinaryStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTUIScreenList@_UI@@AAUTArchive@@@Z
+// FUNCTION: SHH360 0x827157f0 ??$Serialize@UTUIScreenList@_UI@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTUIScreenList@_UI@@AAUTArchive@@@Z
+// FUNCTION: SHH360 0x827157f8 ??$Deserialize@UTUIScreenList@_UI@@@TXMLPropertyTextStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTUIScreenList@_UI@@PBUTXMLPropNodeLink@@@Z

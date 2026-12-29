@@ -90,3 +90,6 @@ bool TAISensorCoverRegion::SetupValidator(TAIHintValidatorStruct& validator) // 
 
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x1068f020 ??_GTAISensorCoverRegion@@UAEPAXI@Z // FUNCTION: SHH360 0x82638448
+
+// Inline and compiler-generated functions emitted in this object.
+// FUNCTION: SHH360 0x826383a8 ??1TAISensorCoverRegion@@UAA@XZ

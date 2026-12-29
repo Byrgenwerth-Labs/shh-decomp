@@ -161,3 +161,21 @@ template bool TMap<unsigned int, EAIPathResult>::Get(const unsigned int&, EAIPat
 // FUNCTION: SHH 0x106ad990 ?SetAllocLength@?$TArray@W4EAIPathResult@@@@QAEXH@Z // FUNCTION: SHH360 0x8264b9e0
 // FUNCTION: SHH 0x106adbb0 ?Allocate@?$TArray@W4EAIPathResult@@@@CAPAW4EAIPathResult@@H@Z // FUNCTION: SHH360 0x8264b360
 // FUNCTION: SHH 0x106adc00 ?Erase@?$TArray@W4EAIPathResult@@@@QAEXPAW4EAIPathResult@@0@Z // FUNCTION: SHH360 0x8264b3d8
+
+// Inline and compiler-generated functions emitted in this object.
+// FUNCTION: SHH360 0x8264b228 ?Begin@?$TArray@W4EAIPathResult@@@@QAAPAW4EAIPathResult@@XZ
+// FUNCTION: SHH360 0x8264b230 ?IsPtrType@?$type_utils@W4EAIPathResult@@@@SA_NXZ
+// FUNCTION: SHH360 0x8264b238 ?IsInGlobalHeap@?$type_utils@W4EAIPathResult@@@@SA_NABW4EAIPathResult@@@Z
+// FUNCTION: SHH360 0x8264b240 ?Length@?$TArray@W4EAIPathResult@@@@QBAHXZ
+// FUNCTION: SHH360 0x8264b358 ??$DestroyOpt@PAW4EAIPathResult@@@detail@opt@@YAXPAW4EAIPathResult@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x8264b388 ??$placement_new@W4EAIPathResult@@W41@@@YAPAW4EAIPathResult@@PAXABW40@@Z
+// FUNCTION: SHH360 0x8264b3a8 ?End@?$TArray@W4EAIPathResult@@@@QAAPAW4EAIPathResult@@XZ
+// FUNCTION: SHH360 0x8264b3c0 ??A?$TArray@W4EAIPathResult@@@@QAAAAW4EAIPathResult@@H@Z
+// FUNCTION: SHH360 0x8264b3c8 ??A?$TArray@W4EAIPathResult@@@@QBAABW4EAIPathResult@@H@Z
+// FUNCTION: SHH360 0x8264b3d0 ??$Destroy@PAW4EAIPathResult@@@opt@@YAXPAW4EAIPathResult@@0@Z
+// FUNCTION: SHH360 0x8264b480 ??$UninitializedCopyOpt@PAW4EAIPathResult@@PAW41@@detail@opt@@YAXPAW4EAIPathResult@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x8264b4b0 ??$MoveOpt@PAW4EAIPathResult@@PAW41@@detail@opt@@YAXPAW4EAIPathResult@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x8264b728 ??$UninitializedCopy@PAW4EAIPathResult@@PAW41@@opt@@YAXPAW4EAIPathResult@@00@Z
+// FUNCTION: SHH360 0x8264b758 ??$Move@PAW4EAIPathResult@@PAW41@@opt@@YAXPAW4EAIPathResult@@00@Z
+// FUNCTION: SHH360 0x8264b860 ??0?$TMap@IW4EAIPathResult@@@@QAA@XZ
+// FUNCTION: SHH360 0x8264b8d8 ?Clear@?$TMap@IW4EAIPathResult@@@@QAAXXZ

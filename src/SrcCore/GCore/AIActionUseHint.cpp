@@ -262,3 +262,8 @@ void TAIActionUseHint::DebugText(TArray<TString>& debugText, TAI* pAI) const // 
 
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x10683ba0 ??_ETAIActionUseHint@@UAEPAXI@Z // FUNCTION: SHH360 0x826308e8
+
+// Inline and compiler-generated functions emitted in this object.
+// FUNCTION: SHH360 0x826304b8 ?Set_NavStatus@TAIBrain@@QAAXW4EAINavStatus@@@Z
+// FUNCTION: SHH360 0x826304c0 ?RequiresArmedWeapon@IAIHint@@QBA_NXZ
+// FUNCTION: SHH360 0x826304c8 ?MustObeyFacing@IAIHint@@QBA_NXZ

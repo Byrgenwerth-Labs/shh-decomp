@@ -214,3 +214,6 @@ void TAIActionSearchFromCover::SetSearchTarget(TAI* pAI, unsigned int hTarget) /
 
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x106801c0 ??_ETAIActionSearchFromCover@@UAEPAXI@Z // FUNCTION: SHH360 0x8262e750
+
+// Inline and compiler-generated functions emitted in this object.
+// FUNCTION: SHH360 0x8262e3f8 ?Get_LastHintUseTime@TAIBrain@@QBAMXZ

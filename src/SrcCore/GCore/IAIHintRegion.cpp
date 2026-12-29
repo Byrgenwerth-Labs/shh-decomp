@@ -153,14 +153,14 @@ public:
 	TInstRenderDataAIRegionHandler(IAIHintRegion* pRegion);
 	virtual bool OnHandleUpdate(TInstHandleData* pInstHandleData);
 };
-
-void IAIHintRegion::SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList) // FUNCTION: SHH 0x106b8fa0 // STUB: SHH360 0x82653208
+void IAIHintRegion::SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList) // FUNCTION: SHH 0x106b8fa0 // FUNCTION: SHH360 0x82653208
 {
+#ifndef _XBOX
 	dList.Add(new TInstRenderDataAIRegionHandler(this));
 	Parent::SlayEd_QueryDrawInfo(dList);
+#endif
 }
-
-const char* IAIHintRegion::SlayEd_QueryDrawSpriteID() // FUNCTION: SHH 0x106b9040
+const char* IAIHintRegion::SlayEd_QueryDrawSpriteID() // FUNCTION: SHH 0x106b9040 // FUNCTION: SHH360 0x82653210
 {
 	return "AIRegion";
 }
@@ -450,3 +450,10 @@ void IAIHintRegion::GetAABB(TBoundBox& AABB) // FUNCTION: SHH 0x106ba7e0 // STUB
 // FUNCTION: SHH 0x106bb670 ?CreateInstance@?$TScriptDefTemplate@UIAIHintRegion@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x82653270
 // FUNCTION: SHH 0x106bb7f0 ?GetTypeInfo@?$TScriptDefTemplate@UIAIHintRegion@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82653be0
 // FUNCTION: SHH 0x106bb820 ?CreateDefaultInstance@?$TScriptDefTemplate@UIAIHintRegion@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82653348
+
+// Inline and compiler-generated functions emitted in this object.
+// FUNCTION: SHH360 0x82652f68 ??1?$TScriptDefTemplate@UIAIHintRegion@@@@UAA@XZ
+// FUNCTION: SHH360 0x82653070 ?GetRTTIName@IAIHintRegion@@SAPBDXZ
+// FUNCTION: SHH360 0x82653228 ??0?$TScriptDefTemplate@UIAIHintRegion@@@@QAA@PBD0IH@Z
+// FUNCTION: SHH360 0x82653500 ?GetRTTI@IAIHintRegion@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82653dc0 ??1TInstRenderDataAIRegionHandler@@UAA@XZ

@@ -151,3 +151,16 @@ template bool TXMLPropertyTextStreamReader::XML_Attr<int>(TXMLPropertyFormatter&
 // FUNCTION: SHH 0x10253a50 ??$GetIntValue@H@@YAXAAHABUTString@@@Z // Needs the GetIntValue template declaration and definition. // FUNCTION: SHH360 0x82347438
 // FUNCTION: SHH 0x10253ae0 ??$SerializeAttribute@M@TXMLPropNodeLink@@QAEXPBDABM@Z // Needs the XML node attribute serialization template. // FUNCTION: SHH360 0x82347628
 // FUNCTION: SHH 0x10253c90 ??$SerializeAttribute@H@TXMLPropNodeLink@@QAEXPBDABH@Z // Needs the XML node attribute serialization template. // FUNCTION: SHH360 0x82347728
+
+// Inline and compiler-generated functions emitted in this object.
+// FUNCTION: SHH360 0x823470e8 ?ToUlong@TIDString@@QBA_KXZ
+// FUNCTION: SHH360 0x823471d0 ?XML_SerializationDelegate@@YAXAAUTString@@H@Z
+// FUNCTION: SHH360 0x82347300 ??$XML_Attr@M@TXMLPropertyBinaryStreamReader@@QAA_NAAUTXMLPropertyFormatter@@PBDAAM@Z
+// FUNCTION: SHH360 0x82347338 ??$XML_Attr@M@TXMLPropertyBinaryStreamWriter@@QAA_NAAUTXMLPropertyFormatter@@PBDAAM@Z
+// FUNCTION: SHH360 0x82347370 ??$XML_Attr@H@TXMLPropertyBinaryStreamReader@@QAA_NAAUTXMLPropertyFormatter@@PBDAAH@Z
+// FUNCTION: SHH360 0x823473a8 ??$XML_Attr@H@TXMLPropertyBinaryStreamWriter@@QAA_NAAUTXMLPropertyFormatter@@PBDAAH@Z
+// FUNCTION: SHH360 0x823473e0 ??$DeserializeAttribute@M@TXMLPropNodeLink@@QBA_NPBDAAM@Z
+// FUNCTION: SHH360 0x82347540 ?XML_DeserializationDelegate@@YAXAAHABUTString@@@Z
+// FUNCTION: SHH360 0x82347548 ??$DeserializeAttribute@H@TXMLPropNodeLink@@QBA_NPBDAAH@Z
+// FUNCTION: SHH360 0x82347820 ??$XML_Attr@M@TXMLPropertyTextStreamWriter@@QAA_NAAUTXMLPropertyFormatter@@PBDAAM@Z
+// FUNCTION: SHH360 0x82347878 ??$XML_Attr@H@TXMLPropertyTextStreamWriter@@QAA_NAAUTXMLPropertyFormatter@@PBDAAH@Z

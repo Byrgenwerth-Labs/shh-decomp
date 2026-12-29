@@ -32,7 +32,9 @@ struct IContainmentRegion : public IAIHintRegion /* +0x0 */ {
 	virtual void UnTriggerCharacter(ICharacter* pCharacter); // override, icontainmentregion.cpp:183
 	virtual void Trigger(); // override, icontainmentregion.cpp:160
 	virtual void UnTrigger(); // override, icontainmentregion.cpp:171
+#ifndef _XBOX
 	virtual void UnclaimHint(TAI* pAI); // PC only
+#endif
 	virtual void InitInLevel(); // override, icontainmentregion.cpp:122
 	virtual bool SerializePersistentData(TArchive& aArchive); // override, icontainmentregion.cpp:140
 	virtual void Prop_Serialize(); // override, icontainmentregion.cpp:482

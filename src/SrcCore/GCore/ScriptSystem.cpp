@@ -37,3 +37,7 @@ void scripting::GetCharacterTypeNames(TArray<char const *>& dCharacterNames) // 
 {
 	TScriptCharacterDef::GetAllNames(dCharacterNames);
 }
+
+// Inline and compiler-generated functions emitted in this object.
+// FUNCTION: SHH360 0x82343b50 ?GetSequences@TSequenceTable@scripting@@SAPAPAUTSequence@2@XZ
+// FUNCTION: SHH360 0x82343b60 ?GetNumSequences@TSequenceTable@scripting@@SAHXZ

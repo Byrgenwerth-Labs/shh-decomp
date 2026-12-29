@@ -950,7 +950,7 @@ void TGameInterface::DrawSpikeWarnings() // FUNCTION: SHH 0x1020ce00 // STUB: SH
 }
 
 
-void TGameInterface::DrawBudgetWarnings() // FUNCTION: SHH 0x1020dbe0 // STUB: SHH360 0x82311be0
+void TGameInterface::DrawBudgetWarnings() // FUNCTION: SHH 0x1020dbe0 // FUNCTION: SHH360 0x82311be0
 {
 	enum { MaxMemCategoryNum = 256 };
 	const TMemoryCategory* dCategory[MaxMemCategoryNum];
@@ -1302,3 +1302,29 @@ template void TArray<TMessage*>::Erase(TMessage**, TMessage**);
 #include "TargetFinder.h"
 // FUNCTION: SHH 0x10210b50 ?At@?$TArray@UTGTargetProspect@@@@QBEABUTGTargetProspect@@H@Z // FUNCTION: SHH360 0x82311e98
 template TGTargetProspect const& TArray<TGTargetProspect>::At(int)const ;
+
+// Inline and compiler-generated functions emitted in this object.
+// FUNCTION: SHH360 0x82310ef0 ??8TRGBA@@QBA_NABU0@@Z
+// FUNCTION: SHH360 0x82310f40 ?PlayerOnly@TGO@@SA_NXZ
+// FUNCTION: SHH360 0x82310f58 ??1TWatch@TGameInterface@@QAA@XZ
+// FUNCTION: SHH360 0x82310f60 ??0TStatusBarColorSet@@QAA@XZ
+// FUNCTION: SHH360 0x82310f68 ??0TWatch@TGameInterface@@QAA@XZ
+// FUNCTION: SHH360 0x82311d78 ?Length@?$TArray@UTGTargetProspect@@@@QBAHXZ
+// FUNCTION: SHH360 0x82311d80 ??0?$TArray@PAUTMessage@@@@QAA@XZ
+// FUNCTION: SHH360 0x82311df8 ?Length@?$TArray@PAUTMessage@@@@QBAHXZ
+// FUNCTION: SHH360 0x82311e00 ?IsPtrType@?$type_utils@PAUTMessage@@@@SA_NXZ
+// FUNCTION: SHH360 0x82311e08 ?IsInGlobalHeap@?$type_utils@PAUTMessage@@@@SA_NPBUTMessage@@@Z
+// FUNCTION: SHH360 0x82311f28 ?Begin@?$TArray@PAUTMessage@@@@QAAPAPAUTMessage@@XZ
+// FUNCTION: SHH360 0x82311f30 ?End@?$TArray@PAUTMessage@@@@QAAPAPAUTMessage@@XZ
+// FUNCTION: SHH360 0x82311ff8 ??$DestroyOpt@PAPAUTMessage@@@detail@opt@@YAXPAPAUTMessage@@0U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82312000 ??$UninitializedCopyOpt@PAPAUTMessage@@PAPAU1@@detail@opt@@YAXPAPAUTMessage@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82312028 ??$MoveOpt@PAUTMessage@@@detail@opt@@YAXPAPAUTMessage@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82312048 ?NumProspects@TTargetFinder@@QBAHI@Z
+// FUNCTION: SHH360 0x82312058 ??_GTWatch@TGameInterface@@QAAPAXI@Z
+// FUNCTION: SHH360 0x823126a8 ??A?$TArray@PAUTString@@@@QAAAAPAUTString@@H@Z
+// FUNCTION: SHH360 0x823126b8 ??A?$TArray@PAUTMessage@@@@QAAAAPAUTMessage@@H@Z
+// FUNCTION: SHH360 0x823126c0 ??$Destroy@PAPAUTMessage@@@opt@@YAXPAPAUTMessage@@0@Z
+// FUNCTION: SHH360 0x823126c8 ??$UninitializedCopy@PAPAUTMessage@@PAPAU1@@opt@@YAXPAPAUTMessage@@00@Z
+// FUNCTION: SHH360 0x82312798 ??$Move@PAPAUTMessage@@PAPAU1@@opt@@YAXPAPAUTMessage@@00@Z
+// FUNCTION: SHH360 0x823127b8 ?GetProspectId@TTargetFinder@@QBAHIH@Z
+// FUNCTION: SHH360 0x82313598 ??_GTMessage@@QAAPAXI@Z

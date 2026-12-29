@@ -959,3 +959,35 @@ void TAITarget::DebugText(TArray<TString>& text, TAI* pAI) const // FUNCTION: SH
 		text.Add("Target Tracking: None");
 	}
 }
+
+// Inline and compiler-generated functions emitted in this object.
+// FUNCTION: SHH360 0x825db9c0 ?Get_TargetSelectionActionSetID@TAIBrain@@QBAIXZ
+// FUNCTION: SHH360 0x825db9c8 ?Set_Awareness@TAIBrain@@QAAXW4EAIAwareness@@@Z
+// FUNCTION: SHH360 0x825db9d0 ?Get_InvalidateTarget@TAIBrain@@QBA_NXZ
+// FUNCTION: SHH360 0x825db9d8 ?Get_SelectTarget@TAIBrain@@QBA_NXZ
+// FUNCTION: SHH360 0x825db9e0 ?Set_SelectTarget@TAIBrain@@QAAX_N@Z
+// FUNCTION: SHH360 0x825db9e8 ?Set_TargetObject@TAIBrain@@QAAXI@Z
+// FUNCTION: SHH360 0x825db9f0 ?Set_PreviousTargetObject@TAIBrain@@QAAXI@Z
+// FUNCTION: SHH360 0x825db9f8 ?Set_TargetPosition@TAIBrain@@QAAXABUTVector@@@Z
+// FUNCTION: SHH360 0x825dba10 ?Set_ShotsFiredAtTarget@TAIBrain@@QAAXI@Z
+// FUNCTION: SHH360 0x825dba18 ?Set_TargetType@TAIBrain@@QAAXW4EAITargetType@@@Z
+// FUNCTION: SHH360 0x825dba20 ?Get_TargetChangeTime@TAIBrain@@QBAMXZ
+// FUNCTION: SHH360 0x825dba28 ?Set_TargetChangeTime@TAIBrain@@QAAXM@Z
+// FUNCTION: SHH360 0x825dba30 ?Set_TargetPosUpdateTime@TAIBrain@@QAAXM@Z
+// FUNCTION: SHH360 0x825dba38 ?Set_TargetFirstThreatSeenTime@TAIBrain@@QAAXM@Z
+// FUNCTION: SHH360 0x825dba40 ?Set_TargetVisibleFromEye@TAIBrain@@QAAX_N@Z
+// FUNCTION: SHH360 0x825dba48 ?Set_TargetLastVisiblePosition@TAIBrain@@QAAXAAUTVector@@@Z
+// FUNCTION: SHH360 0x825dba60 ?Set_TargetVisibilityConfidence@TAIBrain@@QAAXM@Z
+// FUNCTION: SHH360 0x825dba68 ?Set_TargetAudibilityConfidence@TAIBrain@@QAAXM@Z
+// FUNCTION: SHH360 0x825dba70 ?Get_TargetVisibleFromWeapon@TAIBrain@@QBA_NXZ
+// FUNCTION: SHH360 0x825dba78 ?Set_TargetVisibleFromWeapon@TAIBrain@@QAAX_N@Z
+// FUNCTION: SHH360 0x825dba80 ?Set_TargetLastVisibleTime@TAIBrain@@QAAXM@Z
+// FUNCTION: SHH360 0x825dba88 ?Get_TargetTrackFlags@TAIBrain@@QBAIXZ
+// FUNCTION: SHH360 0x825dba90 ?Get_TargetVisibleRecently@TAIBrain@@QBA_NXZ
+// FUNCTION: SHH360 0x825dba98 ?Set_TargetVisibleRecently@TAIBrain@@QAAX_N@Z
+// FUNCTION: SHH360 0x825dbaa0 ?Set_TargetIsWalkable@TAIBrain@@QAAX_N@Z
+// FUNCTION: SHH360 0x825dbaa8 ?Set_DistanceToEnemy@TAIBrain@@QAAXM@Z
+// FUNCTION: SHH360 0x825dbab0 ?Get_TargetRecentlyVisibleTime@TAIAttributes@@QAAMXZ
+// FUNCTION: SHH360 0x825dbab8 ?Get_AutoDecayAwareness@TAIAttributes@@QAA_NXZ
+// FUNCTION: SHH360 0x825dbac0 ?Get_AwarenessDecayTimeWhenAlert@TAIAttributes@@QAAMXZ
+// FUNCTION: SHH360 0x825dbac8 ?Get_AwarenessDecayTimeWhenSuspicious@TAIAttributes@@QAAMXZ

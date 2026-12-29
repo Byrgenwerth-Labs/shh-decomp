@@ -328,3 +328,30 @@ template void TArray<IAudio*>::SetAllocLength(int);
 template IAudio** TArray<IAudio*>::Allocate(int);
 template void TArray<GSound*>::SetAllocLength(int);
 template GSound** TArray<GSound*>::Allocate(int);
+
+// Inline and compiler-generated functions emitted in this object.
+// FUNCTION: SHH360 0x824f1ce0 ?GetBound@IAudioBound@@QAAAAUTCollisionBound@@XZ
+// FUNCTION: SHH360 0x824f1e10 ?Length@?$TArray@PAUIAudio@@@@QBAHXZ
+// FUNCTION: SHH360 0x824f1ee8 ?Length@?$TArray@PAUGSound@@@@QBAHXZ
+// FUNCTION: SHH360 0x824f1f48 ?IsPtrType@?$type_utils@PAUIAudio@@@@SA_NXZ
+// FUNCTION: SHH360 0x824f1f50 ?IsInGlobalHeap@?$type_utils@PAUIAudio@@@@SA_NPBUIAudio@@@Z
+// FUNCTION: SHH360 0x824f1f58 ?IsPtrType@?$type_utils@PAUGSound@@@@SA_NXZ
+// FUNCTION: SHH360 0x824f1f60 ?IsInGlobalHeap@?$type_utils@PAUGSound@@@@SA_NPBUGSound@@@Z
+// FUNCTION: SHH360 0x824f1f68 ?Begin@?$TArray@PAUIAudio@@@@QAAPAPAUIAudio@@XZ
+// FUNCTION: SHH360 0x824f1f70 ?End@?$TArray@PAUIAudio@@@@QAAPAPAUIAudio@@XZ
+// FUNCTION: SHH360 0x824f2010 ?Begin@?$TArray@PAUGSound@@@@QAAPAPAUGSound@@XZ
+// FUNCTION: SHH360 0x824f2018 ?End@?$TArray@PAUGSound@@@@QAAPAPAUGSound@@XZ
+// FUNCTION: SHH360 0x824f20e0 ??$DestroyOpt@PAPAUIAudio@@@detail@opt@@YAXPAPAUIAudio@@0U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x824f2110 ??$DestroyOpt@PAPAUGSound@@@detail@opt@@YAXPAPAUGSound@@0U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x824f2118 ??$UninitializedCopyOpt@PAPAUIAudio@@PAPAU1@@detail@opt@@YAXPAPAUIAudio@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x824f2140 ??$UninitializedCopyOpt@PAPAUGSound@@PAPAU1@@detail@opt@@YAXPAPAUGSound@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x824f2168 ??$MoveOpt@PAUIAudio@@@detail@opt@@YAXPAPAUIAudio@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x824f2188 ??$MoveOpt@PAUGSound@@@detail@opt@@YAXPAPAUGSound@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x824f2208 ??A?$TArray@PAUIAudio@@@@QAAAAPAUIAudio@@H@Z
+// FUNCTION: SHH360 0x824f2210 ??A?$TArray@PAUGSound@@@@QAAAAPAUGSound@@H@Z
+// FUNCTION: SHH360 0x824f2218 ??$Destroy@PAPAUIAudio@@@opt@@YAXPAPAUIAudio@@0@Z
+// FUNCTION: SHH360 0x824f2220 ??$Destroy@PAPAUGSound@@@opt@@YAXPAPAUGSound@@0@Z
+// FUNCTION: SHH360 0x824f2228 ??$UninitializedCopy@PAPAUIAudio@@PAPAU1@@opt@@YAXPAPAUIAudio@@00@Z
+// FUNCTION: SHH360 0x824f2250 ??$UninitializedCopy@PAPAUGSound@@PAPAU1@@opt@@YAXPAPAUGSound@@00@Z
+// FUNCTION: SHH360 0x824f2278 ??$Move@PAPAUIAudio@@PAPAU1@@opt@@YAXPAPAUIAudio@@00@Z
+// FUNCTION: SHH360 0x824f2298 ??$Move@PAPAUGSound@@PAPAU1@@opt@@YAXPAPAUGSound@@00@Z

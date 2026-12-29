@@ -191,3 +191,8 @@ void TGameLoadLog::Render() // FUNCTION: SHH 0x101ec870 // STUB: SHH360 0x822fb5
 // FUNCTION: SHH 0x101ed240 ?InsertRawString@TStrTable@@IAEGPBD_N@Z // STUB: SHH360 0x822fbe08
 // FUNCTION: SHH 0x101ed3d0 ?Find@TStrTable@@QBE_NPBDAAG@Z // FUNCTION: SHH360 0x822fb4e0
 // FUNCTION: SHH 0x101ed490 ?Resize@TStrTable@@IAEXXZ // FUNCTION: SHH360 0x822fb398
+
+// Inline and compiler-generated functions emitted in this object.
+// FUNCTION: SHH360 0x822fb340 ??0TRGB@@QAA@XZ
+// FUNCTION: SHH360 0x822fb358 ??9TRGB@@QBA_NABU0@@Z
+// FUNCTION: SHH360 0x822fbb30 ?Reserve@?$TArray@I@@QAAXH@Z

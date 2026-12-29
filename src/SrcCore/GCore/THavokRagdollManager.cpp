@@ -142,3 +142,8 @@ bool THavokRagdollManager::NoRagdollOrAtRest() const // FUNCTION: SHH 0x10894820
 }
 
 // FUNCTION: SHH 0x10894a00 ??C?$TResource@UTHavokSkeletonData@HavokAnimationAPI@@@@QBEPBUTHavokSkeletonData@HavokAnimationAPI@@XZ
+
+// Inline and compiler-generated functions emitted in this object.
+// FUNCTION: SHH360 0x827a1ff0 ?GetOwner@TRagdoll@physics@@QBAPAUIObject@@XZ
+// FUNCTION: SHH360 0x827a1ff8 ?GetActive@TRagdoll@physics@@QAA_NXZ
+// FUNCTION: SHH360 0x827a2000 ??_GTRagdollMapper@physics@@QAAPAXI@Z

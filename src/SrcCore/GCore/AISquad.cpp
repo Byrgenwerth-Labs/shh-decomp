@@ -603,3 +603,23 @@ template void TArray<TAIActivity*>::MoveToNewBuffer();
 template void TArray<TAIActivity*>::SetAllocLength(int);
 template TAIActivity** TArray<TAIActivity*>::Allocate(int);
 template void TArray<TAIActivity*>::Erase(TAIActivity**, TAIActivity**);
+
+// Inline and compiler-generated functions emitted in this object.
+// FUNCTION: SHH360 0x8266dce0 ?Get_CanLeadSquads@TAIAttributes@@QAA_NXZ
+// FUNCTION: SHH360 0x8266dce8 ?SetParentSquad@TAIActivity@@QAAXPAUTAISquad@@@Z
+// FUNCTION: SHH360 0x8266dcf0 ?GetPriority@TAIActivity@@QBAHXZ
+// FUNCTION: SHH360 0x8266dd00 ?GetNextUpdateTime@TAIActivity@@QBAMXZ
+// FUNCTION: SHH360 0x8266dd10 ?ClearSquadLeader@TAISquad@@QAAXXZ
+// FUNCTION: SHH360 0x8266de50 ?Length@?$TArray@PAUTAIActivity@@@@QBAHXZ
+// FUNCTION: SHH360 0x8266de58 ?Begin@?$TArray@PAUTAIActivity@@@@QAAPAPAUTAIActivity@@XZ
+// FUNCTION: SHH360 0x8266de60 ?End@?$TArray@PAUTAIActivity@@@@QAAPAPAUTAIActivity@@XZ
+// FUNCTION: SHH360 0x8266de78 ?IsPtrType@?$type_utils@PAUTAIActivity@@@@SA_NXZ
+// FUNCTION: SHH360 0x8266de80 ?IsInGlobalHeap@?$type_utils@PAUTAIActivity@@@@SA_NPBUTAIActivity@@@Z
+// FUNCTION: SHH360 0x8266dfe8 ??$DestroyOpt@PAPAUTAIActivity@@@detail@opt@@YAXPAPAUTAIActivity@@0U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x8266dff0 ??$UninitializedCopyOpt@PAPAUTAIActivity@@PAPAU1@@detail@opt@@YAXPAPAUTAIActivity@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x8266e018 ??$MoveOpt@PAUTAIActivity@@@detail@opt@@YAXPAPAUTAIActivity@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x8266e038 ?GetNumPotentialParticipants@TAIActivity@@QBAIXZ
+// FUNCTION: SHH360 0x8266e040 ??A?$TArray@PAUTAIActivity@@@@QAAAAPAUTAIActivity@@H@Z
+// FUNCTION: SHH360 0x8266e058 ??$Destroy@PAPAUTAIActivity@@@opt@@YAXPAPAUTAIActivity@@0@Z
+// FUNCTION: SHH360 0x8266e060 ??$UninitializedCopy@PAPAUTAIActivity@@PAPAU1@@opt@@YAXPAPAUTAIActivity@@00@Z
+// FUNCTION: SHH360 0x8266e130 ??$Move@PAPAUTAIActivity@@PAPAU1@@opt@@YAXPAPAUTAIActivity@@00@Z

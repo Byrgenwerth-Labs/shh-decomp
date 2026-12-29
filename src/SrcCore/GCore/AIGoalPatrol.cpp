@@ -409,3 +409,17 @@ struct IPatrolNode;
 
 // FUNCTION: SHH 0x106890f0 ?At@?$TArray@U?$IInstancePtr@UIPatrolNode@@@@@@QAEAAU?$IInstancePtr@UIPatrolNode@@@@H@Z // FUNCTION: SHH360 0x82633e70
 template IInstancePtr<IPatrolNode>& TArray<IInstancePtr<IPatrolNode> >::At(int);
+
+// Inline and compiler-generated functions emitted in this object.
+// FUNCTION: SHH360 0x82633d00 ?GetRecentNode@IPatrolPath@@QAAHXZ
+// FUNCTION: SHH360 0x82633d08 ?GetOnCompleteAction@IPatrolPath@@QAA?AW4ECompleteAction@1@XZ
+// FUNCTION: SHH360 0x82633e08 ?Length@?$TArray@U?$IInstancePtr@UIPatrolNode@@@@@@QBAHXZ
+// FUNCTION: SHH360 0x82633e10 ??$?4UIPatrolNode@@@?$IInstancePtr@UIAIHint@@@@QAAAAU0@PAUIPatrolNode@@@Z
+// FUNCTION: SHH360 0x82633e68 ?GetPtr@?$IInstancePtr@UIPatrolPath@@@@QBAPAUIPatrolPath@@XZ
+// FUNCTION: SHH360 0x82633ef8 ?GetPtr@?$IInstancePtr@UIPatrolNode@@@@QBAPAUIPatrolNode@@XZ
+// FUNCTION: SHH360 0x82633f00 ?Set_PatrolPath@TAIBrain@@QAAXPAUIPatrolPath@@@Z
+// FUNCTION: SHH360 0x82633f68 ?GetNumNodes@IPatrolPath@@QAAIXZ
+// FUNCTION: SHH360 0x82633fd0 ??B?$IInstancePtr@UIPatrolPath@@@@QBAPAUIPatrolPath@@XZ
+// FUNCTION: SHH360 0x82633fe0 ??B?$IInstancePtr@UIPatrolNode@@@@QBAPAUIPatrolNode@@XZ
+// FUNCTION: SHH360 0x82633ff0 ?GetCurrentPatroller@IPatrolPath@@QAAPAUICharacter@@XZ
+// FUNCTION: SHH360 0x82633ff8 ?GetNodeAtIndex@IPatrolPath@@QAAPAUIPatrolNode@@I@Z
