@@ -1565,7 +1565,7 @@ TRndPortalHull* TRndPortalAgent::GetAntiHullBase(int& hullCount) // FUNCTION: SH
 }
 
 
-TRndPortalHull* TRndPortalAgent::ConstructPortalHull(TRndPortal* pParentPortal, TVector* pInPoints, const int numInPoints, const TRndPortalHull& ourEyeHull, const TRndPortalCachedEyeData& eyeData) // FUNCTION: SHH 0x11111d80 // STUB: SHH360 0x82938bd0
+TRndPortalHull* TRndPortalAgent::ConstructPortalHull(TRndPortal* pParentPortal, TVector* pInPoints, const int numInPoints, const TRndPortalHull& ourEyeHull, const TRndPortalCachedEyeData& eyeData) // FUNCTION: SHH 0x11111d80 // FUNCTION: SHH360 0x82938bd0
 {
 
 	if (m_hullIndex >= MAX_PORTAL_HULLS - 1)
@@ -2252,7 +2252,7 @@ void TRndPortalAgent::GatherAntiPortalsAndPortalHulls(TRndCameraBase* pCamera, c
 }
 
 
-void TRndPortalAgent::CreateMeshVolume(TRndCameraBase* pCamera, const TBoundBox& box, TRndConvexHull& hull) // FUNCTION: SHH 0x11114240 // STUB: SHH360 0x82939a38
+void TRndPortalAgent::CreateMeshVolume(TRndCameraBase* pCamera, const TBoundBox& box, TRndConvexHull& hull) // FUNCTION: SHH 0x11114240 // FUNCTION: SHH360 0x82939a38
 {
 
 	const TMatrix4& viewMatrix = pCamera->GetViewMatrix();
@@ -2833,7 +2833,7 @@ void TRndPortalAgent::SplitModelsIntoMeshesAndAddToOutputRenderLists(TRndSceneLi
 }
 
 
-void CalcProjectorLOD(TRndProjectorLight* pProjectorLight) // FUNCTION: SHH 0x11117300 // STUB: SHH360 0x82936008
+void CalcProjectorLOD(TRndProjectorLight* pProjectorLight) // FUNCTION: SHH 0x11117300 // FUNCTION: SHH360 0x82936008
 {
 
 	TRndCamera* pCamera = TRndCameraState::GetCurrent();

@@ -67,7 +67,7 @@ inline TRndPortal::TRndPortal() // FUNCTION: SHH 0x110fdf70 // FUNCTION: SHH360 
 		m_bIsEnabled[i] = true;
 }
 
-inline void TRndPortal::LoadFromArchive(TArchive& archive) // FUNCTION: SHH 0x110fd430 // STUB: SHH360 0x8291f968
+inline void TRndPortal::LoadFromArchive(TArchive& archive) // FUNCTION: SHH 0x110fd430 // FUNCTION: SHH360 0x8291f968
 {
 	if (archive.version > 0xb0001)
 	{
