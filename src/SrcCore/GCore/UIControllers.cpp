@@ -2894,7 +2894,7 @@ template void TArray<_UI::TUIInputTrigger*>::Erase(_UI::TUIInputTrigger**, _UI::
 // FUNCTION: SHH 0x107fa050 ??$XML_ElementInstanceList@UTUIInputTrigger@_UI@@UTUIInputTriggerSerializer@2@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@ABUTUIInputTriggerSerializer@_UI@@AAU?$TArray@PAUTUIInputTrigger@_UI@@@@H@Z // FUNCTION: SHH360 0x82723e70
 // FUNCTION: SHH 0x107fa250 ??$XML_ElementInstanceList@UTUIInputTrigger@_UI@@UTUIInputTriggerSerializer@2@@TXMLPropertyBinaryStreamWriter@@QAEXAAUTXMLPropertyFormatter@@ABUTUIInputTriggerSerializer@_UI@@AAU?$TArray@PAUTUIInputTrigger@_UI@@@@H@Z // FUNCTION: SHH360 0x82720778
 
-// FUNCTION: SHH 0x107f1940 static ValidateName // XML-name validation helper from TXMLPropertyFormatter.h.
+// FUNCTION: SHH 0x107f1940 static ValidateName // FUNCTION: SHH360 0x8271ce20 static ValidateName // XML-name validation helper from TXMLPropertyFormatter.h.
 
 // Inline and compiler-generated functions emitted in this object.
 // FUNCTION: SHH360 0x8271cda8 logf

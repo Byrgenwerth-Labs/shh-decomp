@@ -3827,3 +3827,5 @@ lookbehind_overrun:
 
 // FUNCTION: SHH360 0x82c0b178 lzo_version_string
 // FUNCTION: SHH360 0x82c0b188 lzo_version_date
+
+// FUNCTION: SHH360 0x82c0b460 static _lzo1x_1_do_compress

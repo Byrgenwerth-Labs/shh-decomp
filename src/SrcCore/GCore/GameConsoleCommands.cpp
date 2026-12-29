@@ -1599,7 +1599,7 @@ bool TConsoleCommandReportMem::Execute(const TArray<TString>& dArgs) // FUNCTION
 	return true;
 }
 
-static void L_FindScriptDefs(TArray<TString>& dString, TScriptDef* pRoot, int indent) // FUNCTION: SHH 0x10150920 static L_FindScriptDefs
+static void L_FindScriptDefs(TArray<TString>& dString, TScriptDef* pRoot, int indent) // FUNCTION: SHH 0x10150920 static L_FindScriptDefs // FUNCTION: SHH360 0x82296c28 static L_FindScriptDefs
 {
 	if (!pRoot)
 		return;

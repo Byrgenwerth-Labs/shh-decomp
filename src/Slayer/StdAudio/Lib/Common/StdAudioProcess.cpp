@@ -1144,7 +1144,7 @@ template void TXMLPropertyFormatter::XML_Element<StdAudio::StdAudioPossessions>(
 template void TXMLPropertyTextStreamWriter::XML_Element<StdAudio::StdAudioPossessions>(TXMLPropertyFormatter&, char const*, StdAudio::StdAudioPossessions&, char const*, char const*);
 // Needs the XML text-writer element template.
 
-// FUNCTION: SHH 0x10c55c50 static ValidateName
+// FUNCTION: SHH 0x10c55c50 static ValidateName // FUNCTION: SHH360 0x82bd1250 static ValidateName
 // Needs the Standard XML name validator at its original header path.
 
 // Xbox 360 inline and compiler-generated functions.

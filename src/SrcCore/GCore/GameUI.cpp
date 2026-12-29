@@ -26,7 +26,7 @@ struct TStatusBarColorSet
 	TRGBA inner[2];
 };
 
-static int GetPolyDrawnCount(TProfilePoly& poly) // FUNCTION: SHH 0x1020b6d0 static GetPolyDrawnCount
+static int GetPolyDrawnCount(TProfilePoly& poly) // FUNCTION: SHH 0x1020b6d0 static GetPolyDrawnCount // FUNCTION: SHH360 0x82310f50 static GetPolyDrawnCount
 {
 	return 0;
 }

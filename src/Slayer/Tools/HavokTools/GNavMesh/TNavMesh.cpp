@@ -417,7 +417,7 @@ void TNavMesh::CondenseAttributes() // FUNCTION: SHH 0x108a7c10 // FUNCTION: SHH
 
 
 
-void TNavMesh::CondenseFaceAttributes() // FUNCTION: SHH 0x108a7c30 // STUB: SHH360 0x827af298
+void TNavMesh::CondenseFaceAttributes() // FUNCTION: SHH 0x108a7c30 // FUNCTION: SHH360 0x827af298
 {
 	for (unsigned char areaidx = 0; areaidx < m_AreaList.Length(); ++areaidx)
 	{
@@ -459,7 +459,7 @@ void TNavMesh::CondenseFaceAttributes() // FUNCTION: SHH 0x108a7c30 // STUB: SHH
 
 
 
-void TNavMesh::CondenseEdgeAttributes() // FUNCTION: SHH 0x108a8050 // STUB: SHH360 0x827af9c0
+void TNavMesh::CondenseEdgeAttributes() // FUNCTION: SHH 0x108a8050 // FUNCTION: SHH360 0x827af9c0
 {
 	for (unsigned char areaidx = 0; areaidx < m_AreaList.Length(); ++areaidx)
 	{
@@ -1017,6 +1017,8 @@ void TNavMesh::SaveToArchiveLatestVersion(TArchive& archive) // FUNCTION: SHH 0x
 // FUNCTION: SHH360 0x827a6728 ??$placement_new@UTNMEdge@@U1@@@YAPAUTNMEdge@@PAXABU0@@Z
 // FUNCTION: SHH360 0x827a6760 ?Begin@?$TArray@G@@QBAPBGXZ
 // FUNCTION: SHH360 0x827a6768 ?End@?$TArray@G@@QBAPBGXZ
+// FUNCTION: SHH360 0x827a6780 ??8@YA_NABUTNMEdgeAtr@@0@Z
+// FUNCTION: SHH360 0x827a67d8 ??8@YA_NABUTNMFaceAtr@@0@Z
 // FUNCTION: SHH360 0x827a6980 ??0TNMFaceAtr@@QAA@ABU0@@Z
 // FUNCTION: SHH360 0x827a69e8 ??0TNMEdgeAtr@@QAA@ABU0@@Z
 // FUNCTION: SHH360 0x827a6a90 ??A?$TArray@UTNMFaceAtr@@@@QAAAAUTNMFaceAtr@@H@Z

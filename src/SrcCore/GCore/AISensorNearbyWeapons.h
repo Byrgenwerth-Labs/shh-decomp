@@ -14,7 +14,9 @@ struct TAISensorNearbyWeapons : public TAISensorBase
 protected:
 	void CreateWeaponMemoryFacts(const TArray<IObject *>& dList); // aisensornearbyweapons.cpp:83
 	void FilterWeapons(TArray<IObject *>& dList); // aisensornearbyweapons.cpp:129
-	TArray<IObject*> m_dNearbyWeapons; // PC stores the nearby-object query results on the sensor.
-}; // sizeof 0x40
+#ifndef _XBOX
+	TArray<IObject*> m_dNearbyWeapons;
+#endif
+};
 
 #endif

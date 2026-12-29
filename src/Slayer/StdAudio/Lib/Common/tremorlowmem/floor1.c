@@ -45,7 +45,7 @@ void floor1_free_info(vorbis_info_floor *i){ // FUNCTION: SHH 0x10c690d0 // FUNC
   }
 }
 
-static int ilog(unsigned int v){
+static int ilog(unsigned int v){ // FUNCTION: SHH360 0x82bdf110 static ilog
   int ret=0;
   while(v){
     ret++;
@@ -54,7 +54,7 @@ static int ilog(unsigned int v){
   return(ret);
 }
 
-static void mergesort(char *index,ogg_uint16_t *vals,ogg_uint16_t n){
+static void mergesort(char *index,ogg_uint16_t *vals,ogg_uint16_t n){ // FUNCTION: SHH360 0x82bdf138 static mergesort
   ogg_uint16_t i,j;
   char *temp,*A=index,*B=_ogg_malloc(n*sizeof(*B));
 
@@ -181,7 +181,7 @@ vorbis_info_floor *floor1_info_unpack (vorbis_info *vi,oggpack_buffer *opb){ // 
   return(NULL);
 }
 
-static int render_point(int x0,int x1,int y0,int y1,int x){
+static int render_point(int x0,int x1,int y0,int y1,int x){ // FUNCTION: SHH360 0x82bdf728 static render_point
   y0&=0x7fff; /* mask off flag */
   y1&=0x7fff;
     
@@ -197,7 +197,7 @@ static int render_point(int x0,int x1,int y0,int y1,int x){
   }
 }
 
-static void render_line(int x0,int x1,int y0,int y1,ogg_int32_t *d){
+static void render_line(int x0,int x1,int y0,int y1,ogg_int32_t *d){ // FUNCTION: SHH360 0x82bdf780 static render_line
   int dy=y1-y0;
   int adx=x1-x0;
   int ady=abs(dy);
@@ -349,3 +349,5 @@ int floor1_inverse2(vorbis_dsp_state *vd,vorbis_info_floor *in, // FUNCTION: SHH
   memset(out,0,sizeof(*out)*n);
   return(0);
 }
+
+// FUNCTION: SHH360 0x82bdf048 static MULT31_SHIFT15

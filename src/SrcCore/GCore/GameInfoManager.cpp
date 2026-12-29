@@ -208,3 +208,5 @@ template void TXMLPropertyFormatter::Deserialize<TGameInfoManager>(char const*, 
 // FUNCTION: SHH360 0x82764a50 ??$Serialize@UTGameInfoManager@@@TXMLPropertyBinaryStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTGameInfoManager@@AAUTArchive@@@Z
 // FUNCTION: SHH360 0x82764b30 ??$Serialize@UTGameInfoManager@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTGameInfoManager@@AAUTArchive@@@Z
 // FUNCTION: SHH360 0x82764b38 ??$Deserialize@UTGameInfoManager@@@TXMLPropertyTextStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTGameInfoManager@@PBUTXMLPropNodeLink@@@Z
+
+// FUNCTION: SHH360 0x82762b20 static ValidateName

@@ -376,7 +376,7 @@ float StdAudioCurvePoint::__InterpFunction_Falloff(float fX1, float fY1, float f
 
 
 
-// FUNCTION: SHH 0x10c30b00 static ValidateName
+// FUNCTION: SHH 0x10c30b00 static ValidateName // FUNCTION: SHH360 0x82bb83a0 static ValidateName
 
 
 

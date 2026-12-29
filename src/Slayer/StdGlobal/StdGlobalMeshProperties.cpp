@@ -385,7 +385,7 @@ void TMeshBoundInfo::TMesh::BuildMeshBound(TMesh& output, const TArray<TVector>&
 template void TArray<float>::Clear();
 template bool TArray<unsigned short>::Remove(int index);
 
-// FUNCTION: SHH 0x10efe390 static ValidateName
+// FUNCTION: SHH 0x10efe390 static ValidateName // FUNCTION: SHH360 0x82a06478 static ValidateName
 
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x10efedd0 ??1TFaceInformation@TMeshBoundInfo@@QAE@XZ // FUNCTION: SHH360 0x82a09780

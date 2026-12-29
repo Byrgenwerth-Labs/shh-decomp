@@ -4,9 +4,9 @@
 #include "GObjects/ICharacter.h"
 #include "../GScriptCore/Scripting.h"
 #include "AIAttackMgr.h"
-
-
-
+#ifdef _XBOX
+#include "StdBitField.h"
+#endif
 
 
 
@@ -161,7 +161,7 @@ bool TAISensorBase::StimulateSensor(TAIStimulusRecord* pStimulusRecord) // FUNCT
 
 
 
-bool TAISensorBase::IsCharacterFullyCommitted(ICharacter* pCharacter) // FUNCTION: SHH 0x1068ca90 // STUB: SHH360 0x82636c10
+bool TAISensorBase::IsCharacterFullyCommitted(ICharacter* pCharacter) // FUNCTION: SHH 0x1068ca90 // FUNCTION: SHH360 0x82636c10
 {
 	return pCharacter->pState->IsCurCategory(_sqcat_fullycommitted);
 }

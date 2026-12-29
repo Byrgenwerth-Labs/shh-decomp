@@ -1214,11 +1214,11 @@ static const unsigned long T[][16] =
 
 
 
-
-
-
-
+#ifdef _XBOX
+static void Permute(unsigned long ABCD[4], const unsigned char block[64]) // FUNCTION: SHH360 0x827cca20 static STD_UNIQUEID_MD5::Permute
+#else
 static void Permute(unsigned long* ABCD, const unsigned char* block) // FUNCTION: SHH 0x100994e0 static STD_UNIQUEID_MD5::Permute
+#endif
 {
 	int round;
 	int i, j;

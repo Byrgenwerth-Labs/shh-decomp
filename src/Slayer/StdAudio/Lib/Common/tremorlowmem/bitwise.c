@@ -39,7 +39,7 @@ static unsigned long mask[]=
    of the buffer, leaves headend at zero.  If we've read past the end,
    halt the decode process. */
 
-static void _span(oggpack_buffer *b){
+static void _span(oggpack_buffer *b){ // FUNCTION: SHH360 0x82bdbba0 static _span
   while(b->headend-(b->headbit>>3)<1){
     b->headend-=b->headbit>>3;
     b->headbit&=0x7;

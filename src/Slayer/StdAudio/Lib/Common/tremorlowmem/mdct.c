@@ -488,3 +488,17 @@ void mdct_unroll_lap(int n0,int n1, // FUNCTION: SHH 0x10c6fcb0 // FUNCTION: SHH
   }
 }
 
+// FUNCTION: SHH360 0x82be3588 static MULT32
+// FUNCTION: SHH360 0x82be3598 static MULT31
+// FUNCTION: SHH360 0x82be35a8 static XPROD31
+// FUNCTION: SHH360 0x82be35d8 static XNPROD31
+// FUNCTION: SHH360 0x82be3608 static CLIP_TO_15
+// FUNCTION: SHH360 0x82be3638 static presymmetry
+// FUNCTION: SHH360 0x82be3790 static mdct_butterfly_8
+// FUNCTION: SHH360 0x82be3828 static mdct_butterfly_16
+// FUNCTION: SHH360 0x82be3a10 static mdct_butterfly_32
+// FUNCTION: SHH360 0x82be3c68 static mdct_butterfly_generic
+// FUNCTION: SHH360 0x82be3e28 static mdct_butterflies
+// FUNCTION: SHH360 0x82be3ee0 static bitrev12
+// FUNCTION: SHH360 0x82be3fa8 static mdct_step7
+// FUNCTION: SHH360 0x82be40f0 static mdct_step8

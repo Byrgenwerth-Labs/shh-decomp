@@ -44,7 +44,21 @@ struct TNMEdgeAtr
 	void Binary_Serialize(TArchive& archive);
 };
 
+#ifdef _XBOX
+inline bool operator==(const TNMFaceAtr& fa1, const TNMFaceAtr& fa2)
+{
+	bool bEqual = false;
+	bEqual = (fa1.m_vertspace == fa2.m_vertspace);
+	bEqual &= (fa1.m_Flags == fa2.m_Flags);
+	bEqual &= (fa1.m_DisallowCharFlags == fa2.m_DisallowCharFlags);
+	bEqual &= (fa1.m_windforce == fa2.m_windforce);
+	bEqual &= (fa1.m_surfaceforce == fa2.m_surfaceforce);
+	bEqual &= (fa1.m_pAdvNavObj == fa2.m_pAdvNavObj);
+	return bEqual;
+}
+#else
 bool operator==(const TNMFaceAtr& fa1, const TNMFaceAtr& fa2);
+#endif
 inline bool operator==(const TNMEdgeAtr& ea1, const TNMEdgeAtr& ea2)
 {
 	bool bEqual = false;

@@ -27,7 +27,7 @@
 
 
 
-void TGameManager::AddConstants() // FUNCTION: SHH 0x10f62850 // STUB: SHH360 0x829ef6a0
+void TGameManager::AddConstants() // FUNCTION: SHH 0x10f62850 // FUNCTION: SHH360 0x829ef6a0
 {
 #ifndef _XBOX
 	SET_GAME_CONSTANT(Static, relaunch, "relaunch", false);
@@ -64,9 +64,9 @@ void TGameManager::AddConstants() // FUNCTION: SHH 0x10f62850 // STUB: SHH360 0x
 
 
 
-
-
-
+#ifdef _XBOX
+	SET_GAME_CONSTANT_RANGE(Static, vidRes, "res", 1280, INT_MIN + 2, INT_MAX);
+#endif
 
 
 
@@ -125,9 +125,9 @@ void TGameManager::AddConstants() // FUNCTION: SHH 0x10f62850 // STUB: SHH360 0x
 
 
 
-
-
-
+#ifdef _XBOX
+	SET_GAME_CONSTANT_RANGE(Static, autoDownResTextures, "autoDownResTextures", 0, INT_MIN + 2, INT_MAX);
+#endif
 
 
 
@@ -372,11 +372,11 @@ void TGameManager::AddConstants() // FUNCTION: SHH 0x10f62850 // STUB: SHH360 0x
 
 
 
-
+#ifdef _XBOX
+	SET_GAME_CONSTANT(Static, soundCompensation, "soundCompensation", false);
+#else
 	SET_GAME_CONSTANT(Static, soundCompensation, "soundCompensation", true);
-
-
-
+#endif
 
 	SET_GAME_CONSTANT(Static, logAnims, "loganims", false);
 
@@ -712,11 +712,11 @@ void TGameManager::AddConstants() // FUNCTION: SHH 0x10f62850 // STUB: SHH360 0x
 
 
 
-
+#ifdef _XBOX
+	SET_GAME_CONSTANT(Static, forceVolumeTextures, "forcevolumetextures", true);
+#else
 	SET_GAME_CONSTANT(Static, forceVolumeTextures, "forcevolumetextures", false);
-
-
-
+#endif
 
 	SET_GAME_CONSTANT(Static, dumpData, "dumpData", true);
 

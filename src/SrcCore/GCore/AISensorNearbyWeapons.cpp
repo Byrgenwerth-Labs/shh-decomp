@@ -27,12 +27,12 @@
 
 
 
-TAISensorNearbyWeapons::TAISensorNearbyWeapons() // FUNCTION: SHH 0x10692050 // STUB: SHH360 0x8263a3a0
+TAISensorNearbyWeapons::TAISensorNearbyWeapons() // FUNCTION: SHH 0x10692050 // FUNCTION: SHH360 0x8263a3a0
 {
 
 }
 
-TAISensorNearbyWeapons::~TAISensorNearbyWeapons() // FUNCTION: SHH 0x106920b0 // STUB: SHH360 0x8263a3e0
+TAISensorNearbyWeapons::~TAISensorNearbyWeapons() // FUNCTION: SHH 0x106920b0 // FUNCTION: SHH360 0x8263a3e0
 {
 
 }
@@ -45,34 +45,34 @@ TAISensorNearbyWeapons::~TAISensorNearbyWeapons() // FUNCTION: SHH 0x106920b0 //
 
 
 
-bool TAISensorNearbyWeapons::UpdateSensor() // FUNCTION: SHH 0x10692110 // STUB: SHH360 0x8263a878
+bool TAISensorNearbyWeapons::UpdateSensor() // FUNCTION: SHH 0x10692110 // FUNCTION: SHH360 0x8263a878
 {
+#ifdef _XBOX
+	static TArray<IObject*> dListTemp;
+	dListTemp.Reserve(8);
+#else
 	m_dNearbyWeapons.Reserve(8);
+#endif
 	TAIWMFact factQuery;
-
-	// Forget every weapon fact; the ones still in sight are recreated below.
-
 	factQuery.SetFactType(FACT_Knowledge, 1.0f);
 	factQuery.SetKnowledgeType(KNOWLEDGE_WeaponItem, 1.0f);
 	m_pAI->GetWorkingMemory()->ClearWMFacts(factQuery);
 	TProximity sightProximity(m_pAI->GetPosition(), m_pAI->GetAttributes()->Get_SightRadius());
-
-
-
+#ifdef _XBOX
+	TGO::List_GetNearObject(dListTemp, sightProximity, IWeapon::GetClassScriptDef(), true, (unsigned int)-1, false);
+	FilterWeapons(dListTemp);
+	CreateWeaponMemoryFacts(dListTemp);
+	dListTemp.Clear();
+#else
 	TGO::List_GetNearObject(m_dNearbyWeapons, sightProximity, IWeapon::GetClassScriptDef(), true, (unsigned int)-1, false);
 	FilterWeapons(m_dNearbyWeapons);
 	CreateWeaponMemoryFacts(m_dNearbyWeapons);
-
-
 	m_dNearbyWeapons.Clear();
-
+#endif
 	return true;
 
 
 }
-
-
-
 
 
 
@@ -125,7 +125,7 @@ void TAISensorNearbyWeapons::CreateWeaponMemoryFacts(const TArray<IObject *>& dL
 
 
 
-void TAISensorNearbyWeapons::FilterWeapons(TArray<IObject *>& dList) // FUNCTION: SHH 0x106924a0 // STUB: SHH360 0x8263a680
+void TAISensorNearbyWeapons::FilterWeapons(TArray<IObject *>& dList) // FUNCTION: SHH 0x106924a0 // FUNCTION: SHH360 0x8263a680
 {
 	IWeapon* pWeapon = 0;
 
@@ -157,11 +157,11 @@ void TAISensorNearbyWeapons::FilterWeapons(TArray<IObject *>& dList) // FUNCTION
 		if ((vToGunActual.Normal() ^ vToGunProjected.Normal()) < 0.8f)
 			continue;
 
-
-
-
-
+#ifdef _XBOX
+		if (!TAITools::CanMoveTo(m_pAI, pWeapon->Mtx_GetPosition()))
+#else
 		if (!TAITools::CanMoveTo(m_pAI, pWeapon->Mtx_GetPosition(), 6.0f))
+#endif
 		{
 			dList.Erase(it--);
 			continue;
@@ -171,7 +171,7 @@ void TAISensorNearbyWeapons::FilterWeapons(TArray<IObject *>& dList) // FUNCTION
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x106928c0 ??_ETAISensorNearbyWeapons@@UAEPAXI@Z // STUB: SHH360 0x8263a3f0
+// FUNCTION: SHH 0x106928c0 ??_ETAISensorNearbyWeapons@@UAEPAXI@Z // FUNCTION: SHH360 0x8263a3f0
 
 // Inline and compiler-generated functions emitted in this object.
 // FUNCTION: SHH360 0x8263a678 ?Erase@?$TArray@PAUIObject@@@@QAAXPAPAUIObject@@@Z

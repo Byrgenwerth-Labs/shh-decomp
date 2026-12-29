@@ -244,7 +244,7 @@ void (*TGame::EngineWarning)(TWarningCategory, const char*);
 
 
 
-static inline void SetScreenCaptureName(TString& dst) // FUNCTION: SHH 0x101ca050 static SetScreenCaptureName
+static inline void SetScreenCaptureName(TString& dst) // FUNCTION: SHH 0x101ca050 static SetScreenCaptureName // FUNCTION: SHH360 0x822da3f8 static SetScreenCaptureName
 {
 	TString baseName("Cap_%s_", IStandard->base.pIF->pStaticParams->strLevelName.GetBufPtr());
 
@@ -258,7 +258,7 @@ static inline void SetScreenCaptureName(TString& dst) // FUNCTION: SHH 0x101ca05
 
 }
 
-static inline void SetScreenCaptureNameHighRez(TString& dst) // FUNCTION: SHH 0x101ca110 static SetScreenCaptureNameHighRez
+static inline void SetScreenCaptureNameHighRez(TString& dst) // FUNCTION: SHH 0x101ca110 static SetScreenCaptureNameHighRez // FUNCTION: SHH360 0x822da4a8 static SetScreenCaptureNameHighRez
 {
 	TString baseName("Cap_%s_highrez_", IStandard->base.pIF->pStaticParams->strLevelName.GetBufPtr());
 

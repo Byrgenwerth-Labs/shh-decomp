@@ -71,7 +71,7 @@ void TAIActionGotoObject::InitAction(TAIDB_ActionRecord* pActionRecord) // FUNCT
 
 
 
-bool TAIActionGotoObject::ValidateContextPreconditions(TAI* pAI, TAIWorldState& worldStateGoal, bool bIsPlanning) // FUNCTION: SHH 0x1067c5a0 // STUB: SHH360 0x8262c150
+bool TAIActionGotoObject::ValidateContextPreconditions(TAI* pAI, TAIWorldState& worldStateGoal, bool bIsPlanning) // FUNCTION: SHH 0x1067c5a0 // FUNCTION: SHH360 0x8262c150
 {
 
 
@@ -93,14 +93,14 @@ bool TAIActionGotoObject::ValidateContextPreconditions(TAI* pAI, TAIWorldState& 
 		{
 			return false;
 		}
-
-
-
+#ifdef _XBOX
+		if (!TAITools::CanMoveTo(pAI, vObjectPos))
+#else
 		if (!TAITools::CanMoveTo(pAI, vObjectPos, 6.0f))
+#endif
 		{
 			return false;
 		}
-
 
 
 

@@ -33,7 +33,7 @@ static void* Hash_Allocate(int nSize) // FUNCTION: SHH 0x10c29680 static StdAudi
 	void* pData = StdAudioMemory::Malloc(nSize);
 	return pData;
 }
-static void Hash_Deallocate(void* pData, int nSize) // FUNCTION: SHH 0x10c296a0 static StdAudio::Hash_Deallocate
+static void Hash_Deallocate(void* pData, int nSize) // FUNCTION: SHH 0x10c296a0 static StdAudio::Hash_Deallocate // FUNCTION: SHH360 0x82bb3940 static StdAudio::Hash_Deallocate
 {
 	StdAudioMemory::Free(pData);
 }

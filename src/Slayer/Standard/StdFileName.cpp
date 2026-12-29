@@ -53,7 +53,7 @@
 
 static char s_threadPathBuffer[MAX_THREAD_BULLSHIT][272];
 
-static char* GetThreadPathBuffer()
+static char* GetThreadPathBuffer() // FUNCTION: SHH360 0x827d4d50 static GetThreadPathBuffer
 {
 	int threadIndex = Threading_GetCurrentThreadIndex();
 

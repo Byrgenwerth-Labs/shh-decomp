@@ -273,7 +273,7 @@ bool ClampToBroadPhase(hkpWorld* world, TVector& from, TVector& to) // FUNCTION:
 
 
 
-bool physics::tests::LineTrace(TWorldTraceOutput& output, const TVector& from, const TVector& to, unsigned int testAgainstClass, TArray<IObject*>* ignoreList) // FUNCTION: SHH 0x10f7eac0 // STUB: SHH360 0x829b3aa0
+bool physics::tests::LineTrace(TWorldTraceOutput& output, const TVector& from, const TVector& to, unsigned int testAgainstClass, TArray<IObject*>* ignoreList) // FUNCTION: SHH 0x10f7eac0 // FUNCTION: SHH360 0x829b3aa0
 {	TScopeTimer timer(__FILE__, __LINE__, "LineTrace");
 	hkpWorld* world = Instance()->GetWorld()->GetHavokWorld();
 	TVector clampedFrom(from);
@@ -529,7 +529,7 @@ bool physics::tests::ShapeTrace(TArray<TWorldTraceOutput>& output, hkpShapePhant
 
 
 
-bool physics::tests::SphereTrace(TWorldTraceOutput& output, const TVector& from, const TVector& to, float radius, unsigned int testAgainstClass, TArray<IObject*>* ignoreList) // FUNCTION: SHH 0x10f805e0 // STUB: SHH360 0x829b45c8
+bool physics::tests::SphereTrace(TWorldTraceOutput& output, const TVector& from, const TVector& to, float radius, unsigned int testAgainstClass, TArray<IObject*>* ignoreList) // FUNCTION: SHH 0x10f805e0 // FUNCTION: SHH360 0x829b45c8
 {
 	TScopeTimer timer(__FILE__, __LINE__, "SphereTrace");
 	ActivateSphereCaster(radius, testAgainstClass);
@@ -538,7 +538,7 @@ bool physics::tests::SphereTrace(TWorldTraceOutput& output, const TVector& from,
 }
 
 
-bool physics::tests::SphereTrace(TArray<TWorldTraceOutput>& output, const TVector& from, const TVector& to, float radius, unsigned int testAgainstClass, TArray<IObject*>* ignoreList) // FUNCTION: SHH 0x10f806a0 // STUB: SHH360 0x829b55b0
+bool physics::tests::SphereTrace(TArray<TWorldTraceOutput>& output, const TVector& from, const TVector& to, float radius, unsigned int testAgainstClass, TArray<IObject*>* ignoreList) // FUNCTION: SHH 0x10f806a0 // FUNCTION: SHH360 0x829b55b0
 {
 	TScopeTimer timer(__FILE__, __LINE__, "SphereTrace");
 	ActivateSphereCaster(radius, testAgainstClass);
@@ -548,7 +548,7 @@ bool physics::tests::SphereTrace(TArray<TWorldTraceOutput>& output, const TVecto
 
 
 
-bool physics::tests::SphereTrace(TWorldTraceOutput& output, IObject* testAgainst, const TVector& from, const TVector& to, float radius, unsigned int testAgainstClass, bool collideIfGhosted) // FUNCTION: SHH 0x10f80760 // STUB: SHH360 0x829b4658
+bool physics::tests::SphereTrace(TWorldTraceOutput& output, IObject* testAgainst, const TVector& from, const TVector& to, float radius, unsigned int testAgainstClass, bool collideIfGhosted) // FUNCTION: SHH 0x10f80760 // FUNCTION: SHH360 0x829b4658
 {	TScopeTimer timer(__FILE__, __LINE__, "SphereTrace_Against");
 	if (!testAgainst->m_physicsRep)
 	{
@@ -586,14 +586,14 @@ bool physics::tests::SphereTrace(TWorldTraceOutput& output, IObject* testAgainst
 
 
 
-bool physics::tests::CapsuleTrace(TWorldTraceOutput& output, const TVector& from, const TVector& to, const TVector& endPoint1, const TVector& endPoint2, float radius, unsigned int testAgainstClass, TArray<IObject*>* ignoreList) // FUNCTION: SHH 0x10f80bf0 // STUB: SHH360 0x829b4968
+bool physics::tests::CapsuleTrace(TWorldTraceOutput& output, const TVector& from, const TVector& to, const TVector& endPoint1, const TVector& endPoint2, float radius, unsigned int testAgainstClass, TArray<IObject*>* ignoreList) // FUNCTION: SHH 0x10f80bf0 // FUNCTION: SHH360 0x829b4968
 {
 	TScopeTimer timer(__FILE__, __LINE__, "CapsuleTrace");
 	ActivateCapsuleCaster(endPoint1, endPoint2, radius, testAgainstClass);
 	bool hit = ShapeTrace(output, capsuleCaster->GetPhantom(), from, to, ignoreList);
 	return hit;
 }
-bool physics::tests::CylinderTrace(TWorldTraceOutput& output, const TVector& from, const TVector& to, float radius, float height, unsigned int testAgainstClass, TArray<IObject*>* ignoreList) // FUNCTION: SHH 0x10f80cb0 // STUB: SHH360 0x829b4a08
+bool physics::tests::CylinderTrace(TWorldTraceOutput& output, const TVector& from, const TVector& to, float radius, float height, unsigned int testAgainstClass, TArray<IObject*>* ignoreList) // FUNCTION: SHH 0x10f80cb0 // FUNCTION: SHH360 0x829b4a08
 {
 	TScopeTimer timer(__FILE__, __LINE__, "CylinderTrace");
 	ActivateCylinderCaster(radius, height, testAgainstClass);

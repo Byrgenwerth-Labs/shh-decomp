@@ -8,9 +8,9 @@
 #include "AIMgr.h"
 #include "AIPathFinder.h"
 #include "StdAssert.h"
-
-
-
+#ifdef _XBOX
+#include "StdBitField.h"
+#endif
 
 
 
@@ -80,7 +80,7 @@ void TAIActionGotoHint::InitAction(TAIDB_ActionRecord* pActionRecord) // FUNCTIO
 
 
 
-void TAIActionGotoHint::ActivateAction(TAI* pAI, TAIWorldState& worldState) // FUNCTION: SHH 0x1067be40 // STUB: SHH360 0x8262bbc8
+void TAIActionGotoHint::ActivateAction(TAI* pAI, TAIWorldState& worldState) // FUNCTION: SHH 0x1067be40 // FUNCTION: SHH360 0x8262bbc8
 {
 	TAIWorldStateProperty* pProp = worldState.GetWSProp(WSK_AtNode);
 	if (pProp)

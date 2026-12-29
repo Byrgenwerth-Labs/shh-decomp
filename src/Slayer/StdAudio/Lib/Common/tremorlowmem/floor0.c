@@ -38,7 +38,7 @@
    returns in m.8 format */
 
 static long ADJUST_SQRT2[2]={8192,5792};
-static inline ogg_int32_t vorbis_invsqlook_i(long a,long e){
+static inline ogg_int32_t vorbis_invsqlook_i(long a,long e){ // FUNCTION: SHH360 0x82bde498 static vorbis_invsqlook_i
   long i=(a&0x7fff)>>(INVSQ_LOOKUP_I_SHIFT-1); 
   long d=a&INVSQ_LOOKUP_I_MASK;                              /*  0.10 */
   long val=INVSQ_LOOKUP_I[i]-                                /*  1.16 */
@@ -75,7 +75,7 @@ static inline ogg_int32_t vorbis_coslook_i(long a){
 
 /* interpolated half-wave lookup based cos function */
 /* a is in 0.16 format, where 0==0, 2^^16==PI, return .LSP_FRACBITS */
-static inline ogg_int32_t vorbis_coslook2_i(long a){
+static inline ogg_int32_t vorbis_coslook2_i(long a){ // FUNCTION: SHH360 0x82bde570 static vorbis_coslook2_i
   int i=a>>COS_LOOKUP_I_SHIFT;
   int d=a&COS_LOOKUP_I_MASK;
   return ((COS_LOOKUP_I[i]<<COS_LOOKUP_I_SHIFT)-

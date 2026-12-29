@@ -3385,3 +3385,5 @@ template bool TXMLPropertyArchiveHandler::XML_DeserializeText<TInGameSequenceEdi
 // FUNCTION: SHH360 0x827811b8 ??$Serialize@UTInGameSequenceEditorXMLUserOptions@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTInGameSequenceEditorXMLUserOptions@@AAUTArchive@@@Z
 // FUNCTION: SHH360 0x827811c0 ??$Deserialize@UTInGameSequenceEditorXMLUserOptions@@@TXMLPropertyTextStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTInGameSequenceEditorXMLUserOptions@@PBUTXMLPropNodeLink@@@Z
 // FUNCTION: SHH360 0x827837b0 ??$XML_SerializeText@UTInGameSequenceEditorXMLUserOptions@@@TXMLPropertyArchiveHandler@@QAA_NPBDAAUTInGameSequenceEditorXMLUserOptions@@ABUTFileName@@PAUTSaxParserInterface@@@Z
+
+// FUNCTION: SHH360 0x82776738 static ValidateName

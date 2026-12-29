@@ -125,3 +125,5 @@ template void TXMLPropertyFormatter::XML_ElementList<TEventConfidenceEffect>(cha
 // FUNCTION: SHH360 0x825c83b8 ??A?$TArray@UTEventConfidenceEffect@@@@QAAAAUTEventConfidenceEffect@@H@Z
 // FUNCTION: SHH360 0x825c83c0 ?Back@?$TArray@UTEventConfidenceEffect@@@@QAAAAUTEventConfidenceEffect@@XZ
 // FUNCTION: SHH360 0x825c88a0 ?AddAndGet@?$TArray@UTEventConfidenceEffect@@@@QAAAAUTEventConfidenceEffect@@ABU2@@Z
+
+// FUNCTION: SHH360 0x825c80a8 static ValidateName

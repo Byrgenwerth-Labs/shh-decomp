@@ -57,9 +57,9 @@ TDialogueInputFuncTable TDialogueEngine::TypeFuncTable[] = // GLOBAL: SHH 0x118e
 	{ -1, "EBL", TDialogueEngine::NoDialog },
 	{ -1, "EBH", TDialogueEngine::NoDialog },
 };
-
-
-
+#ifdef _XBOX
+#include "StdBitField.h"
+#endif
 
 
 
@@ -670,7 +670,7 @@ bool TDialogueEngine::DIE(ICharacter* p) // FUNCTION: SHH 0x10146d80 // FUNCTION
 
 
 
-bool TDialogueEngine::VCM(ICharacter* p) // FUNCTION: SHH 0x10146d90 // STUB: SHH360 0x82286690
+bool TDialogueEngine::VCM(ICharacter* p) // FUNCTION: SHH 0x10146d90 // FUNCTION: SHH360 0x82286690
 {
 	ICharacter* pEnemy = p->GetEnemy(false);
 	return pEnemy && TGO::Rand(100.0f) <= 20.0 && !TAITools::ShouldAttack(p->GetAI(), TGO::GetPlayer()->GetID(), true) && pEnemy->DLG.m_lastCategory.IsSet(7) && !pEnemy->pState->IsCurCategory(7);
@@ -729,7 +729,7 @@ bool TDialogueEngine::FHE(ICharacter* p) // FUNCTION: SHH 0x10146f70 // FUNCTION
 
 
 
-bool TDialogueEngine::BAT(ICharacter* p) // FUNCTION: SHH 0x10146f80 // STUB: SHH360 0x82286760
+bool TDialogueEngine::BAT(ICharacter* p) // FUNCTION: SHH 0x10146f80 // FUNCTION: SHH360 0x82286760
 {
 	// The flag name is inferred from the battle dialogue transition.
 	enum { BATTLE_CATEGORY = 7 };
@@ -805,7 +805,7 @@ bool TDialogueEngine::KIL(ICharacter* p) // FUNCTION: SHH 0x101470b0 // FUNCTION
 
 
 
-bool TDialogueEngine::EJP(ICharacter* p) // FUNCTION: SHH 0x10147130 // STUB: SHH360 0x822867d8
+bool TDialogueEngine::EJP(ICharacter* p) // FUNCTION: SHH 0x10147130 // FUNCTION: SHH360 0x822867d8
 {
 	if (TGO::Rand(1.0f) < 0.4f)
 		return false;
@@ -848,7 +848,7 @@ bool TDialogueEngine::EBL(ICharacter* p) // FUNCTION: SHH 0x10147240 // FUNCTION
 
 
 
-bool TDialogueEngine::EBH(ICharacter* p) // FUNCTION: SHH 0x10147250 // STUB: SHH360 0x82286880
+bool TDialogueEngine::EBH(ICharacter* p) // FUNCTION: SHH 0x10147250 // FUNCTION: SHH360 0x82286880
 {
 	if (TGO::Rand(1.0f) < 0.2f)
 		return false;

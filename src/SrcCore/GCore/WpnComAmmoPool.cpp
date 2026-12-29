@@ -449,3 +449,5 @@ void TWeaponComponentAmmoPool::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTI
 // FUNCTION: SHH360 0x824b58b8 ?SetCurrentAmmoInClip@TWeaponComponentAmmo@@QAAXH@Z
 // FUNCTION: SHH360 0x824b5920 ?GetRTTIName@TWeaponComponentAmmoPool@@SAPBDXZ
 // FUNCTION: SHH360 0x824b6050 ?GetRTTI@TWeaponComponentAmmoPool@@SA?AUTTypeInfoPrim@@XZ
+
+// FUNCTION: SHH360 0x824b57c8 static ValidateName

@@ -7,9 +7,9 @@
 #include "AISquad.h"
 #include "AITriggers.h"
 #include "AIEvents.h"
-
-
-
+#ifdef _XBOX
+#include "StdBitField.h"
+#endif
 
 
 
@@ -116,7 +116,7 @@ void TAIActionTargetDisturbance::ActivateAction(TAI* pAI, TAIWorldState& worldSt
 
 
 
-TAIWMFact* TAIActionTargetDisturbance::FindValidTarget(TAI* pAI) // FUNCTION: SHH 0x10682060 // STUB: SHH360 0x8262fb20
+TAIWMFact* TAIActionTargetDisturbance::FindValidTarget(TAI* pAI) // FUNCTION: SHH 0x10682060 // FUNCTION: SHH360 0x8262fb20
 {
 
 
@@ -209,7 +209,7 @@ void TAIActionTargetDisturbance::TargetDisturbance(TAI* pAI, TAIWMFact* pFact) /
 
 
 
-bool TAIActionTargetDisturbance::ValidateAction(TAI* pAI) // FUNCTION: SHH 0x10682270 // STUB: SHH360 0x8262fba8
+bool TAIActionTargetDisturbance::ValidateAction(TAI* pAI) // FUNCTION: SHH 0x10682270 // FUNCTION: SHH360 0x8262fba8
 {
 
 

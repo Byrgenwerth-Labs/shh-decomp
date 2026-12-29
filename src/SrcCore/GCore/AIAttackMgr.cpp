@@ -28,9 +28,9 @@ TArray<int> TAIAttackMgr::TDecisionGroup::s_dRetreat;
 #include "GObjects/GCharGrappling.h"
 
 #define LOG_TRANS_INFO(msg) if (IStandard->base.pIF->pDynamicParams->logTransInfo) Log(msg)
-
-
-
+#ifdef _XBOX
+#include "StdBitField.h"
+#endif
 
 
 
@@ -146,7 +146,7 @@ ICharacter* TAIAttackMgr::GetPreviousEnemy() // FUNCTION: SHH 0x105e64b0 // FUNC
 }
 
 
-bool TAIAttackMgr::UpdateBlock(float fElapsed) // FUNCTION: SHH 0x105e64f0 // STUB: SHH360 0x825bf338
+bool TAIAttackMgr::UpdateBlock(float fElapsed) // FUNCTION: SHH 0x105e64f0 // FUNCTION: SHH360 0x825bf338
 {
 	if (m_bPlanningBlock)
 	{
@@ -522,7 +522,7 @@ void TAIAttackMgr::AcceptTrans(int iTrans) // FUNCTION: SHH 0x105e7340 // Verify
 	m_pAI->m_pCharacter->pState->AcceptTrans(iTrans);
 }
 
-bool TAIAttackMgr::IsFullyCommitted() // FUNCTION: SHH 0x105e7370 // Compare the inlined category test. // STUB: SHH360 0x825be9b0
+bool TAIAttackMgr::IsFullyCommitted() // FUNCTION: SHH 0x105e7370 // Compare the inlined category test. // FUNCTION: SHH360 0x825be9b0
 {
 	return m_pAI->m_pCharacter->pState->IsCurCategory(_sqcat_fullycommitted);
 }
@@ -1144,17 +1144,17 @@ bool TAIAttackMgr::PrepareWeapon(const TString& weaponName) // FUNCTION: SHH 0x1
 	return m_pAI->m_pCharacter->pState->IsCurCategory(seq);
 }
 
-bool TAIAttackMgr::IsMySequence(unsigned int seq, unsigned int seq2) // FUNCTION: SHH 0x105e95e0 // Compare the two-category inline accessor. // STUB: SHH360 0x825bea38
+bool TAIAttackMgr::IsMySequence(unsigned int seq, unsigned int seq2) // FUNCTION: SHH 0x105e95e0 // Compare the two-category inline accessor. // FUNCTION: SHH360 0x825bea38
 {
 	return m_pAI->m_pCharacter->pState->IsCurCategory(seq, seq2);
 }
 
-bool TAIAttackMgr::IsMySequence(unsigned int seq, unsigned int seq2, unsigned int seq3) // FUNCTION: SHH 0x105e9650 // Verify the three-category call. // STUB: SHH360 0x825bea48
+bool TAIAttackMgr::IsMySequence(unsigned int seq, unsigned int seq2, unsigned int seq3) // FUNCTION: SHH 0x105e9650 // Verify the three-category call. // FUNCTION: SHH360 0x825bea48
 {
 	return m_pAI->m_pCharacter->pState->IsCurCategory(seq, seq2, seq3);
 }
 
-bool TAIAttackMgr::IsEnemySequence(unsigned int seq) // FUNCTION: SHH 0x105e9680 // Compare the conditional category test. // STUB: SHH360 0x825bea58
+bool TAIAttackMgr::IsEnemySequence(unsigned int seq) // FUNCTION: SHH 0x105e9680 // Compare the conditional category test. // FUNCTION: SHH360 0x825bea58
 {
 	ICharacter* pEnemy = m_pAI->Enemy();
 
@@ -1374,7 +1374,7 @@ void TAIAttackMgr::ClearAttack() // FUNCTION: SHH 0x105e9fa0 // FUNCTION: SHH360
 	}
 }
 
-bool TAIAttackMgr::DoGrabs(bool bLog) // FUNCTION: SHH 0x105e9fd0 // STUB: SHH360 0x825beb80
+bool TAIAttackMgr::DoGrabs(bool bLog) // FUNCTION: SHH 0x105e9fd0 // FUNCTION: SHH360 0x825beb80
 {
 
 
@@ -1611,7 +1611,7 @@ bool TAIAttackMgr::IsBlocking() // FUNCTION: SHH 0x105ea7b0 // FUNCTION: SHH360 
 	return m_bPlanningBlock || m_pAI->GetBrain()->Get_IsBlocking();
 }
 
-void TAIAttackMgr::SelectAttack() // FUNCTION: SHH 0x105ea800 // STUB: SHH360 0x825c1f88
+void TAIAttackMgr::SelectAttack() // FUNCTION: SHH 0x105ea800 // FUNCTION: SHH360 0x825c1f88
 {
 	ICharacter* pEnemy = GetCurrentEnemy();
 	float fMinRange = m_pAI->GetAttributes()->Get_InnerAttackZoneRadius();

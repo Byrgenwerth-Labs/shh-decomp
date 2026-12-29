@@ -25,7 +25,7 @@ namespace physics { namespace sim { bool GetCharacterProxyVelocity(IObject* pObj
 
 
 
-static bool SimpleSceneRayTrace(const TVector& from, const TVector& to) // FUNCTION: SHH 0x102233b0 static SimpleSceneRayTrace
+static bool SimpleSceneRayTrace(const TVector& from, const TVector& to) // FUNCTION: SHH 0x102233b0 static SimpleSceneRayTrace // FUNCTION: SHH360 0x82321110 static SimpleSceneRayTrace
 {
 	physics::tests::TWorldTraceOutput output;
 	return physics::tests::LineTrace(output, from, to, 1 << PHYSICS_CLASS_SCENE, 0);

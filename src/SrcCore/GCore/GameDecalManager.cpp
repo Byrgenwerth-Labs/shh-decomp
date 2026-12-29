@@ -730,7 +730,7 @@ void IGameDecalManager::RepositionDecalsOnObject(IObject* pObject) // FUNCTION: 
 }
 
 
-unsigned int IGameDecalManager::CreateDecal(TIDString templateName, const TVector& worldPos, const TVector& normal, unsigned int surfaceMaterialId, IObject* owner, const TVector& bulletTrajectory) // FUNCTION: SHH 0x101af8a0 // STUB: SHH360 0x822d3228
+unsigned int IGameDecalManager::CreateDecal(TIDString templateName, const TVector& worldPos, const TVector& normal, unsigned int surfaceMaterialId, IObject* owner, const TVector& bulletTrajectory) // FUNCTION: SHH 0x101af8a0 // FUNCTION: SHH360 0x822d3228
 {
 	TScopeTimer scopeTimer(__FILE__, __LINE__, "CreateDecal");
 
@@ -1103,7 +1103,7 @@ template IInstance* TScriptDefTemplate<IGameDecalManager>::CreateDefaultInstance
 
 // Emitted template and inline instances in GameDecalManager.obj:
 // FUNCTION: SHH 0x101b11c0 ?Normalize@TMatrix4@@QAEXXZ // FUNCTION: SHH360 0x822d1748
-// FUNCTION: SHH 0x101b1920 ??1TScopeTimer@@QAE@XZ // STUB: SHH360 0x822cf498
+// FUNCTION: SHH 0x101b1920 ??1TScopeTimer@@QAE@XZ // FUNCTION: SHH360 0x822cf498
 // FUNCTION: SHH 0x101b2ae0 ??$XML_Attr@_N@TXMLPropertyFormatter@@QAE_NPBDAA_N@Z // FUNCTION: SHH360 0x822d7190
 // FUNCTION: SHH 0x101b2cc0 ??$XML_ChildValue@M@TXMLPropertyFormatter@@QAEXPBDAAM@Z // FUNCTION: SHH360 0x822d5be8
 // FUNCTION: SHH 0x101b2f00 ??$XML_ChildValue@_N@TXMLPropertyFormatter@@QAEXPBDAA_N@Z // FUNCTION: SHH360 0x822d5cf0
@@ -1168,7 +1168,7 @@ template bool TXMLPropertyArchiveHandler::XML_DeserializeText<IGameDecalManager>
 template void TXMLPropertyTextStreamWriter::Serialize<IGameDecalManager>(TXMLPropertyFormatter&, char const*, IGameDecalManager&, TArchive&);
 // FUNCTION: SHH 0x101bcb60 ??$Deserialize@UIGameDecalManager@@@TXMLPropertyFormatter@@AAEXPBDAAUIGameDecalManager@@PBUTXMLPropNodeLink@@@Z // FUNCTION: SHH360 0x822d45a8
 template void TXMLPropertyFormatter::Deserialize<IGameDecalManager>(char const*, IGameDecalManager&, TXMLPropNodeLink const*);
-// FUNCTION: SHH 0x101b0000 static ValidateName
+// FUNCTION: SHH 0x101b0000 static ValidateName // FUNCTION: SHH360 0x822cf4b0 static ValidateName
 // FUNCTION: SHH 0x101bd180 ??$UninitializedCopy@PAUTLightEffectInfo@@PAU1@@opt@@YAXPAUTLightEffectInfo@@00@Z
 // FUNCTION: SHH 0x101bd320 ??$Move@PAUTLightEffectInfo@@PAU1@@opt@@YAXPAUTLightEffectInfo@@00@Z
 
@@ -1183,7 +1183,7 @@ template TRndMaterial* TResource<TRndMaterial>::operator->();
 // FUNCTION: SHH360 0x822cf410 ??0TAxisAngle@@QAA@XZ
 // FUNCTION: SHH360 0x822cf418 ??0TRotation@@QAA@ABUTVector@@M@Z
 // FUNCTION: SHH360 0x822cf430 ??0TBoundSphere@@QAA@ABUTVector@@M@Z
-// STUB: SHH360 0x822cf450 ??0TScopeTimer@@QAA@PADHPBD@Z
+// FUNCTION: SHH360 0x822cf450 ??0TScopeTimer@@QAA@PADHPBD@Z
 // FUNCTION: SHH360 0x822cf4a8 ?GetChild@TXMLPropNodeLink@@QAAPAU1@XZ
 // FUNCTION: SHH360 0x822cf580 ?XML_SerializationDelegate@@YAXAAUTString@@_N@Z
 // FUNCTION: SHH360 0x822cf5a8 ?XML_SerializationDelegate@@YAXAAUTString@@M@Z

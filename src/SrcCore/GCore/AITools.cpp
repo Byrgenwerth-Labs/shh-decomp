@@ -2267,7 +2267,11 @@ bool TAITools::CanMoveToHint(TAI* pAI, IAIHint* pHint, float fRadius) // FUNCTIO
 	return true;
 }
 
+#ifdef _XBOX
+bool TAITools::CanMoveTo(TAI* pAI, const TVector& vLocation) // FUNCTION: SHH360 0x825deb30
+#else
 bool TAITools::CanMoveTo(TAI* pAI, const TVector& vLocation, float fBloat) // FUNCTION: SHH 0x10616620
+#endif
 {
 	TAIStateUseHint* pUseHint = (TAIStateUseHint*)pAI->GetActiveState(STATE_UseHint);
 	if (pUseHint && pUseHint->IsPaused())
@@ -2276,7 +2280,11 @@ bool TAITools::CanMoveTo(TAI* pAI, const TVector& vLocation, float fBloat) // FU
 	if (pAI->GetBrain()->Get_ContainmentRegion())
 	{
 		IContainmentRegion* pRegion = pAI->GetBrain()->Get_ContainmentRegion();
+#ifdef _XBOX
+		if (!pRegion->PointInRegion(vLocation, 6.0f))
+#else
 		if (!pRegion->PointInRegion(vLocation, fBloat))
+#endif
 			return false;
 	}
 

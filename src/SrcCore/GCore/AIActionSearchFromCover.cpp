@@ -77,7 +77,7 @@ void TAIActionSearchFromCover::InitAction(TAIDB_ActionRecord* pActionRecord) // 
 
 
 
-bool TAIActionSearchFromCover::ValidateContextPreconditions(TAI* pAI, TAIWorldState& worldStateGoal, bool bIsPlanning) // FUNCTION: SHH 0x1067fc90 // STUB: SHH360 0x8262e498
+bool TAIActionSearchFromCover::ValidateContextPreconditions(TAI* pAI, TAIWorldState& worldStateGoal, bool bIsPlanning) // FUNCTION: SHH 0x1067fc90 // FUNCTION: SHH360 0x8262e498
 {
 
 
@@ -90,14 +90,14 @@ bool TAIActionSearchFromCover::ValidateContextPreconditions(TAI* pAI, TAIWorldSt
 
 
 	bool bAggressive = (pAI->GetBrain()->Get_AggressionLevelName() != PASSIVE_ID);
-
-
-
+#ifdef _XBOX
+	if (bAggressive && !pAI->GetBrain()->Get_TargetVisibleRecently() && TAITools::GetElapsedTime() - pAI->GetBrain()->Get_LastHintUseTime() > 2.0 && TAITools::CanMoveTo(pAI, pAI->GetBrain()->Get_TargetPosition()))
+#else
 	if (bAggressive && !pAI->GetBrain()->Get_TargetVisibleRecently() && TAITools::GetElapsedTime() - pAI->GetBrain()->Get_LastHintUseTime() > 2.0 && TAITools::CanMoveTo(pAI, pAI->GetBrain()->Get_TargetPosition(), 6.0f))
+#endif
 	{
 		return false;
 	}
-
 
 
 
@@ -110,7 +110,7 @@ bool TAIActionSearchFromCover::ValidateContextPreconditions(TAI* pAI, TAIWorldSt
 
 }
 
-bool TAIActionSearchFromCover::ValidateAction(TAI* pAI) // FUNCTION: SHH 0x1067fe10 // STUB: SHH360 0x8262e5b0
+bool TAIActionSearchFromCover::ValidateAction(TAI* pAI) // FUNCTION: SHH 0x1067fe10 // FUNCTION: SHH360 0x8262e5b0
 {
 
 
@@ -123,14 +123,14 @@ bool TAIActionSearchFromCover::ValidateAction(TAI* pAI) // FUNCTION: SHH 0x1067f
 
 
 	bool bAggressive = (pAI->GetBrain()->Get_AggressionLevelName() != PASSIVE_ID);
-
-
-
+#ifdef _XBOX
+	if (bAggressive && !pAI->GetBrain()->Get_TargetVisibleRecently() && TAITools::GetElapsedTime() - pAI->GetBrain()->Get_LastHintUseTime() > 2.0 && TAITools::CanMoveTo(pAI, pAI->GetBrain()->Get_TargetPosition()))
+#else
 	if (bAggressive && !pAI->GetBrain()->Get_TargetVisibleRecently() && TAITools::GetElapsedTime() - pAI->GetBrain()->Get_LastHintUseTime() > 2.0 && TAITools::CanMoveTo(pAI, pAI->GetBrain()->Get_TargetPosition(), 6.0f))
+#endif
 	{
 		return false;
 	}
-
 
 
 

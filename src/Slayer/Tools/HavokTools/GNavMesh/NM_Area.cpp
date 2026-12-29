@@ -521,7 +521,7 @@ unsigned short TNMArea::FindOrAddFaceAttribute(TSurfaceOptions& faceopt) // FUNC
 
 
 
-unsigned short TNMArea::FindOrAddEdgeAttribute(TEdgeOptions& edgeopt) // FUNCTION: SHH 0x1089ed80 // STUB: SHH360 0x829d1698
+unsigned short TNMArea::FindOrAddEdgeAttribute(TEdgeOptions& edgeopt) // FUNCTION: SHH 0x1089ed80 // FUNCTION: SHH360 0x829d1698
 {
 	TNMEdgeAtr attrib(edgeopt);
 
@@ -862,6 +862,7 @@ template TSurfaceOptions& TArray<TSurfaceOptions>::At(int _idx);
 template TEdgeOptions& TArray<TEdgeOptions>::At(int _idx);
 
 
+#ifndef _XBOX
 bool operator==(const TNMFaceAtr& fa1, const TNMFaceAtr& fa2)
 {
 	bool bEqual = false;
@@ -873,6 +874,7 @@ bool operator==(const TNMFaceAtr& fa1, const TNMFaceAtr& fa2)
 	bEqual &= (fa1.m_pAdvNavObj == fa2.m_pAdvNavObj);
 	return bEqual;
 }
+#endif
 
 // Inline and compiler-generated functions emitted by this object.
 // FUNCTION: SHH360 0x829ceac8 ??8TVectorP@@QBA_NABU0@@Z

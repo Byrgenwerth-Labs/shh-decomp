@@ -6,9 +6,9 @@
 #include "AIDatabase.h"
 #include "AIWorkingMemory.h"
 #include "GObjects/ICharacter.h"
-
-
-
+#ifdef _XBOX
+#include "StdBitField.h"
+#endif
 
 
 
@@ -93,7 +93,7 @@ void TAIGoalInvestigate::CalculateGoalRelevance() // FUNCTION: SHH 0x10687720 //
 
 
 
-bool TAIGoalInvestigate::ReplanRequired() // FUNCTION: SHH 0x10687780 // STUB: SHH360 0x82633700
+bool TAIGoalInvestigate::ReplanRequired() // FUNCTION: SHH 0x10687780 // FUNCTION: SHH360 0x82633700
 {
 
 
@@ -136,7 +136,7 @@ bool TAIGoalInvestigate::ReplanRequired() // FUNCTION: SHH 0x10687780 // STUB: S
 
 
 
-void TAIGoalInvestigate::ActivateGoal() // FUNCTION: SHH 0x10687a80 // STUB: SHH360 0x82633870
+void TAIGoalInvestigate::ActivateGoal() // FUNCTION: SHH 0x10687a80 // FUNCTION: SHH360 0x82633870
 {
 	Parent::ActivateGoal();
 

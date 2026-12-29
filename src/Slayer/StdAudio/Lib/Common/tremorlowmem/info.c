@@ -31,7 +31,7 @@
 #include "os.h"
 
 /* helpers */
-static void _v_readstring(oggpack_buffer *o,char *buf,int bytes){
+static void _v_readstring(oggpack_buffer *o,char *buf,int bytes){ // FUNCTION: SHH360 0x82be1fc0 static _v_readstring
   while(bytes--){
     *buf++=oggpack_read(o,8);
   }
@@ -43,7 +43,7 @@ void vorbis_comment_init(vorbis_comment *vc){ // FUNCTION: SHH 0x10c6c8d0 // FUN
 
 /* This is more or less the same as strncasecmp - but that doesn't exist
  * everywhere, and this is a fairly trivial function, so we include it */
-static int tagcompare(const char *s1, const char *s2, int n){
+static int tagcompare(const char *s1, const char *s2, int n){ // FUNCTION: SHH360 0x82be2020 static tagcompare
   int c=0;
   while(c < n){
     if(toupper(s1[c]) != toupper(s2[c]))
@@ -195,7 +195,7 @@ static int _vorbis_unpack_info(vorbis_info *vi,oggpack_buffer *opb){
   return(OV_EBADHEADER);
 }
 
-static int _vorbis_unpack_comment(vorbis_comment *vc,oggpack_buffer *opb){
+static int _vorbis_unpack_comment(vorbis_comment *vc,oggpack_buffer *opb){ // FUNCTION: SHH360 0x82be2710 static _vorbis_unpack_comment
   int i;
   int vendorlen=oggpack_read(opb,32);
   if(vendorlen<0)goto err_out;
@@ -223,7 +223,7 @@ static int _vorbis_unpack_comment(vorbis_comment *vc,oggpack_buffer *opb){
 
 /* all of the real encoding details are here.  The modes, books,
    everything */
-static int _vorbis_unpack_books(vorbis_info *vi,oggpack_buffer *opb){
+static int _vorbis_unpack_books(vorbis_info *vi,oggpack_buffer *opb){ // FUNCTION: SHH360 0x82be2878 static _vorbis_unpack_books
   codec_setup_info     *ci=(codec_setup_info *)vi->codec_setup;
   int i;
   if(!ci)return(OV_EFAULT);

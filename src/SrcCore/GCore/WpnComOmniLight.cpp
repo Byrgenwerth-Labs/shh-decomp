@@ -78,3 +78,5 @@ void TWeaponComponentOmniLight::XML_Serialize(TXMLPropertyFormatter& f) // FUNCT
 
 // Inline and compiler-generated functions emitted in this object.
 // FUNCTION: SHH360 0x824bc470 ?GetFOV@TRndCameraBase@@QBAMXZ
+
+// FUNCTION: SHH360 0x824bc3a0 static ValidateName

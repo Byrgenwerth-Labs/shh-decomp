@@ -182,7 +182,7 @@ int CompareWeaponConfidence(TAIWMFact* const* ppFact1, TAIWMFact* const* ppFact2
 	return 1;
 }
 
-TAIWMFact* TAIGoalAcquireWeapon::FindBetterWeapon() // FUNCTION: SHH 0x106844b0 // STUB: SHH360 0x826312a0
+TAIWMFact* TAIGoalAcquireWeapon::FindBetterWeapon() // FUNCTION: SHH 0x106844b0 // FUNCTION: SHH360 0x826312a0
 {
 
 
@@ -253,12 +253,12 @@ TAIWMFact* TAIGoalAcquireWeapon::FindBetterWeapon() // FUNCTION: SHH 0x106844b0 
 
 
 
-
-
-
+#ifdef _XBOX
+			if (!TAITools::CanMoveTo(m_pAI, pFact->GetPos()))
+#else
 			if (!TAITools::CanMoveTo(m_pAI, pFact->GetPos(), 6.0f))
+#endif
 			{
-
 
 				continue;
 			}

@@ -113,7 +113,7 @@ template void TXMLPropertyBinaryStreamWriter::XML_ElementList<TMovementControlle
 template void TArray<TMovementControllerEntry>::SetLength(int, TMovementControllerEntry const&);
 // FUNCTION: SHH 0x1069f5d0 ?At@?$TArray@UTMovementControllerEntry@@@@QAEAAUTMovementControllerEntry@@H@Z // FUNCTION: SHH360 0x82641498
 template TMovementControllerEntry& TArray<TMovementControllerEntry>::At(int);
-// FUNCTION: SHH 0x1069ea40 static ValidateName
+// FUNCTION: SHH 0x1069ea40 static ValidateName // FUNCTION: SHH360 0x826413b8 static ValidateName
 
 // Inline and compiler-generated functions emitted in this object.
 // FUNCTION: SHH360 0x82641488 ??$XML_SerializationDelegate@UTMovementControllerEntry@@@@YAXAAUTMovementControllerEntry@@AAUTXMLPropertyFormatter@@@Z

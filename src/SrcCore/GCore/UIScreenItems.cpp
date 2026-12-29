@@ -2427,3 +2427,5 @@ template bool TXMLPropertyTextStreamWriter::XML_EnumAttr<unsigned int>(TXMLPrope
 // FUNCTION: SHH360 0x82733660 ?Erase@?$TArray@PAUTUIControllerComponent@_UI@@@@QAAXPAPAUTUIControllerComponent@_UI@@@Z
 // FUNCTION: SHH360 0x82734060 ??1TUINonLocalizedTextScreenItem@_UI@@UAA@XZ
 // FUNCTION: SHH360 0x82734a40 ??1TUIHeavyTextureScreenItem@_UI@@UAA@XZ
+
+// FUNCTION: SHH360 0x8272d480 static ValidateName

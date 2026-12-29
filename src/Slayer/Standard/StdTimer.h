@@ -381,10 +381,6 @@ private:
 
 
 
-
-
-
-
 struct TScopeTimer
 {
 	char* FILE; /* +0x000 */
@@ -394,16 +390,20 @@ struct TScopeTimer
 		FILE = pFile;
 		LINE = line;
 
+#ifdef _XBOX
+		TTimerManager::XboxPushTimer(FILE, LINE, pValue);
+#else
 		TTimerManager::PushTimer(FILE, LINE, pValue);
-
-
-
-
+#endif
 	}
 
 	~TScopeTimer() // emitted out of line at 0x101b1920 (GameDecalManager.obj)
 	{
+#ifdef _XBOX
+		TTimerManager::XboxPopTimer(FILE, LINE);
+#else
 		TTimerManager::PopTimer(FILE, LINE);
+#endif
 	}
 }; // sizeof 0x8
 

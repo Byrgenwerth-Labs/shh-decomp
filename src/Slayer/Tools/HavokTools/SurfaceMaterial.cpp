@@ -431,7 +431,7 @@ template void TXMLPropertyTextStreamWriter::Serialize<TSurfaceEdgePropertyManage
 template void TXMLPropertyFormatter::Deserialize<TSurfaceEdgePropertyManager::TPropertyGroupList>(char const*, TSurfaceEdgePropertyManager::TPropertyGroupList&, TXMLPropNodeLink const*);
 // FUNCTION: SHH 0x108bdcc0 ?Erase@?$TArray@PAUTBaseProperty@@@@QAEXPAPAUTBaseProperty@@0@Z // FUNCTION: SHH360 0x827b8668
 template void TArray<TBaseProperty*>::Erase(TBaseProperty**, TBaseProperty**);
-// FUNCTION: SHH 0x108b8c80 static ValidateName
+// FUNCTION: SHH 0x108b8c80 static ValidateName // FUNCTION: SHH360 0x827b71d0 static ValidateName
 
 // Inline and compiler-generated functions emitted by this object.
 // FUNCTION: SHH360 0x827b7300 ?XML_GetName@TBaseEdgeProperty@@SAPBDXZ

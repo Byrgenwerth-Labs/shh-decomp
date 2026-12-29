@@ -3235,3 +3235,5 @@ inline void TAIXMLActivity::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION:
 // FUNCTION: SHH360 0x82614b68 ??$Deserialize@UTAIXMLGoalSetList@@@TXMLPropertyTextStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTAIXMLGoalSetList@@PBUTXMLPropNodeLink@@@Z
 // FUNCTION: SHH360 0x82614be0 ??$Deserialize@UTAIXMLGoalList@@@TXMLPropertyTextStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTAIXMLGoalList@@PBUTXMLPropNodeLink@@@Z
 // FUNCTION: SHH360 0x82614c58 ??$Deserialize@UTAIXMLSensorList@@@TXMLPropertyTextStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTAIXMLSensorList@@PBUTXMLPropNodeLink@@@Z
+
+// FUNCTION: SHH360 0x825ef2b0 static ValidateName

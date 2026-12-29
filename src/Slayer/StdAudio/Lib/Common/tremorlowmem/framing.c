@@ -34,7 +34,7 @@
    are both recycled.  Buffers are passed around and consumed in
    reference form. */
 
-static ogg_buffer_state *ogg_buffer_create(void){
+static ogg_buffer_state *ogg_buffer_create(void){ // FUNCTION: SHH360 0x82bdfcd0 static ogg_buffer_create
   ogg_buffer_state *bs=_ogg_calloc(1,sizeof(*bs));
   return bs;
 }
@@ -80,7 +80,7 @@ static void ogg_buffer_destroy(ogg_buffer_state *bs){
   _ogg_buffer_destroy(bs);
 }
 
-static ogg_buffer *_fetch_buffer(ogg_buffer_state *bs,long bytes){
+static ogg_buffer *_fetch_buffer(ogg_buffer_state *bs,long bytes){ // FUNCTION: SHH360 0x82bdfd88 static _fetch_buffer
   ogg_buffer    *ob;
   bs->outstanding++;
 
@@ -106,7 +106,7 @@ static ogg_buffer *_fetch_buffer(ogg_buffer_state *bs,long bytes){
   return ob;
 }
 
-static ogg_reference *_fetch_ref(ogg_buffer_state *bs){
+static ogg_reference *_fetch_ref(ogg_buffer_state *bs){ // FUNCTION: SHH360 0x82bdfe18 static _fetch_ref
   ogg_reference *or;
   bs->outstanding++;
 
@@ -127,7 +127,7 @@ static ogg_reference *_fetch_ref(ogg_buffer_state *bs){
 
 /* fetch a reference pointing to a fresh, initially continguous buffer
    of at least [bytes] length */
-static ogg_reference *ogg_buffer_alloc(ogg_buffer_state *bs,long bytes){
+static ogg_reference *ogg_buffer_alloc(ogg_buffer_state *bs,long bytes){ // FUNCTION: SHH360 0x82bdfe78 static ogg_buffer_alloc
   ogg_buffer    *ob=_fetch_buffer(bs,bytes);
   ogg_reference *or=_fetch_ref(bs);
   or->buffer=ob;
@@ -135,7 +135,7 @@ static ogg_reference *ogg_buffer_alloc(ogg_buffer_state *bs,long bytes){
 }
 
 /* enlarge the data buffer in the current link */
-static void ogg_buffer_realloc(ogg_reference *or,long bytes){
+static void ogg_buffer_realloc(ogg_reference *or,long bytes){ // FUNCTION: SHH360 0x82bdff40 static ogg_buffer_realloc
   ogg_buffer    *ob=or->buffer;
   
   /* if the unused buffer is too small, grow it */
@@ -150,7 +150,7 @@ static void _ogg_buffer_mark_one(ogg_reference *or){
 }
 
 /* increase the refcount of the buffers to which the reference points */
-static void ogg_buffer_mark(ogg_reference *or){
+static void ogg_buffer_mark(ogg_reference *or){ // FUNCTION: SHH360 0x82bdffa8 static ogg_buffer_mark
   while(or){
     _ogg_buffer_mark_one(or);
     or=or->next;
@@ -160,7 +160,7 @@ static void ogg_buffer_mark(ogg_reference *or){
 /* duplicate a reference (pointing to the same actual buffer memory)
    and increment buffer refcount.  If the desired segment is zero
    length, a zero length ref is returned. */
-static ogg_reference *ogg_buffer_sub(ogg_reference *or,long length){
+static ogg_reference *ogg_buffer_sub(ogg_reference *or,long length){ // FUNCTION: SHH360 0x82bdffd0 static ogg_buffer_sub
   ogg_reference *ret=0,*head=0;
   
   /* duplicate the reference chain; increment refcounts */
@@ -209,7 +209,7 @@ ogg_reference *ogg_buffer_dup(ogg_reference *or){ // FUNCTION: SHH 0x10c6a3f0 //
    the buffer preceeding pos and 'head'/'tail' are the buffer past the
    split.  If pos is at or past the end of the passed in segment,
    'head/tail' are NULL */
-static ogg_reference *ogg_buffer_split(ogg_reference **tail,
+static ogg_reference *ogg_buffer_split(ogg_reference **tail, // FUNCTION: SHH360 0x82be01a0 static ogg_buffer_split
                                 ogg_reference **head,long pos){
 
   /* walk past any preceeding fragments to one of:
@@ -290,7 +290,7 @@ static void ogg_buffer_release_one(ogg_reference *or){
 
 /* release the references, decrease the refcounts of buffers to which
    they point, release any buffers with a refcount that drops to zero */
-static void ogg_buffer_release(ogg_reference *or){
+static void ogg_buffer_release(ogg_reference *or){ // FUNCTION: SHH360 0x82be0318 static ogg_buffer_release
   while(or){
     ogg_reference *next=or->next;
     ogg_buffer_release_one(or);
@@ -298,7 +298,7 @@ static void ogg_buffer_release(ogg_reference *or){
   }
 }
 
-static ogg_reference *ogg_buffer_pretruncate(ogg_reference *or,long pos){
+static ogg_reference *ogg_buffer_pretruncate(ogg_reference *or,long pos){ // FUNCTION: SHH360 0x82be03a8 static ogg_buffer_pretruncate
   /* release preceeding fragments we don't want */
   while(or && pos>=or->length){
     ogg_reference *next=or->next;
@@ -323,7 +323,7 @@ static ogg_reference *ogg_buffer_walk(ogg_reference *or){
 
 /* *head is appended to the front end (head) of *tail; both continue to
    be valid pointers, with *tail at the tail and *head at the head */
-static ogg_reference *ogg_buffer_cat(ogg_reference *tail, ogg_reference *head){
+static ogg_reference *ogg_buffer_cat(ogg_reference *tail, ogg_reference *head){ // FUNCTION: SHH360 0x82be04a0 static ogg_buffer_cat
   if(!tail)return head;
 
   while(tail->next){
@@ -343,7 +343,7 @@ static void _positionB(oggbyte_buffer *b,int pos){
   }
 }
 
-static void _positionF(oggbyte_buffer *b,int pos){
+static void _positionF(oggbyte_buffer *b,int pos){ // FUNCTION: SHH360 0x82be0548 static _positionF
   /* scan forward for position */
   while(pos>=b->end){
     /* just seek forward */
@@ -354,7 +354,7 @@ static void _positionF(oggbyte_buffer *b,int pos){
   }
 }
 
-static int oggbyte_init(oggbyte_buffer *b,ogg_reference *or){
+static int oggbyte_init(oggbyte_buffer *b,ogg_reference *or){ // FUNCTION: SHH360 0x82be05b8 static oggbyte_init
   memset(b,0,sizeof(*b));
   if(or){
     b->ref=b->baseref=or;
@@ -366,7 +366,7 @@ static int oggbyte_init(oggbyte_buffer *b,ogg_reference *or){
     return -1;
 }
 
-static void oggbyte_set4(oggbyte_buffer *b,ogg_uint32_t val,int pos){
+static void oggbyte_set4(oggbyte_buffer *b,ogg_uint32_t val,int pos){ // FUNCTION: SHH360 0x82be0618 static oggbyte_set4
   int i;
   _positionB(b,pos);
   for(i=0;i<4;i++){
@@ -377,13 +377,13 @@ static void oggbyte_set4(oggbyte_buffer *b,ogg_uint32_t val,int pos){
   }
 }
  
-static unsigned char oggbyte_read1(oggbyte_buffer *b,int pos){
+static unsigned char oggbyte_read1(oggbyte_buffer *b,int pos){ // FUNCTION: SHH360 0x82be06b0 static oggbyte_read1
   _positionB(b,pos);
   _positionF(b,pos);
   return b->ptr[pos-b->pos];
 }
 
-static ogg_uint32_t oggbyte_read4(oggbyte_buffer *b,int pos){
+static ogg_uint32_t oggbyte_read4(oggbyte_buffer *b,int pos){ // FUNCTION: SHH360 0x82be0718 static oggbyte_read4
   ogg_uint32_t ret;
   _positionB(b,pos);
   _positionF(b,pos);
@@ -397,7 +397,7 @@ static ogg_uint32_t oggbyte_read4(oggbyte_buffer *b,int pos){
   return ret;
 }
 
-static ogg_int64_t oggbyte_read8(oggbyte_buffer *b,int pos){
+static ogg_int64_t oggbyte_read8(oggbyte_buffer *b,int pos){ // FUNCTION: SHH360 0x82be07e0 static oggbyte_read8
   ogg_int64_t ret;
   unsigned char t[7];
   int i;
@@ -835,7 +835,7 @@ int ogg_stream_destroy(ogg_stream_state *os){ // FUNCTION: SHH 0x10c6b6f0 // FUN
 #define FINFLAG 0x80000000UL
 #define FINMASK 0x7fffffffUL
 
-static void _next_lace(oggbyte_buffer *ob,ogg_stream_state *os){
+static void _next_lace(oggbyte_buffer *ob,ogg_stream_state *os){ // FUNCTION: SHH360 0x82be10e8 static _next_lace
   /* search ahead one lace */
   os->body_fill_next=0;
   while(os->laceptr<os->lacing_fill){
@@ -849,7 +849,7 @@ static void _next_lace(oggbyte_buffer *ob,ogg_stream_state *os){
   }
 }
 
-static void _span_queued_page(ogg_stream_state *os){ 
+static void _span_queued_page(ogg_stream_state *os){  // FUNCTION: SHH360 0x82be11c0 static _span_queued_page
   while( !(os->body_fill&FINFLAG) ){
     
     if(!os->header_tail)break;
@@ -1007,7 +1007,7 @@ int ogg_stream_reset_serialno(ogg_stream_state *os,int serialno){ // FUNCTION: S
   return OGG_SUCCESS;
 }
 
-static int _packetout(ogg_stream_state *os,ogg_packet *op,int adv){
+static int _packetout(ogg_stream_state *os,ogg_packet *op,int adv){ // FUNCTION: SHH360 0x82be1d98 static _packetout
 
   ogg_packet_release(op);
   _span_queued_page(os);

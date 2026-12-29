@@ -202,7 +202,7 @@ void ThreadNotifyCallback(const TThreadInfo& info, eThreadManagerNotifyType type
 
 
 
-static TThreadMemCategoryStat* GetThreadMemCategoryStatsPtr() // FUNCTION: SHH 0x100fd170 static GetThreadMemCategoryStatsPtr
+static TThreadMemCategoryStat* GetThreadMemCategoryStatsPtr() // FUNCTION: SHH 0x100fd170 static GetThreadMemCategoryStatsPtr // FUNCTION: SHH360 0x82c47f98 static GetThreadMemCategoryStatsPtr
 {
 	TCriticalSectionLocker __aStdCriticalSectionLocker__(TCriticalSection::StdCriticalSection(STD_CRITSEC_MEMORYMANAGER));
 	unsigned int ThreadId = Threading_GetCurrentThreadId();

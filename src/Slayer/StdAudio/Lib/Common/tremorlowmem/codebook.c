@@ -37,7 +37,7 @@ int _ilog(unsigned int v){ // FUNCTION: SHH 0x10c64d50 // FUNCTION: SHH360 0x82b
   return(ret);
 }
 
-static ogg_uint32_t decpack(long entry,long used_entry,long quantvals,
+static ogg_uint32_t decpack(long entry,long used_entry,long quantvals, // FUNCTION: SHH360 0x82bdc0b0 static decpack
 			    codebook *b,oggpack_buffer *opb,int maptype){
   ogg_uint32_t ret=0;
   int j;
@@ -80,7 +80,7 @@ static ogg_uint32_t decpack(long entry,long used_entry,long quantvals,
    biased exponent) : neeeeeee eeemmmmm mmmmmmmm mmmmmmmm 
    Why not IEEE?  It's just not that important here. */
 
-static ogg_int32_t _float32_unpack(long val,int *point){
+static ogg_int32_t _float32_unpack(long val,int *point){ // FUNCTION: SHH360 0x82bdc250 static _float32_unpack
   long   mant=val&0x1fffff;
   int    sign=val&0x80000000;
   
@@ -100,7 +100,7 @@ static ogg_int32_t _float32_unpack(long val,int *point){
 
 /* choose the smallest supported node size that fits our decode table.
    Legal bytewidths are 1/1 1/2 2/2 2/4 4/4 */
-static int _determine_node_bytes(long used, int leafwidth){
+static int _determine_node_bytes(long used, int leafwidth){ // FUNCTION: SHH360 0x82bdc2b8 static _determine_node_bytes
 
   /* special case small books to size 4 to avoid multiple special
      cases in repack */
@@ -122,7 +122,7 @@ static int _determine_leaf_words(int nodeb, int leafwidth){
 
 /* given a list of word lengths, number of used entries, and byte
    width of a leaf, generate the decode table */
-static int _make_words(char *l,long n,ogg_uint32_t *r,long quantvals,
+static int _make_words(char *l,long n,ogg_uint32_t *r,long quantvals, // FUNCTION: SHH360 0x82bdc348 static _make_words
 		       codebook *b, oggpack_buffer *opb,int maptype){
   long i,j,count=0;
   long top=0;
@@ -188,7 +188,7 @@ static int _make_words(char *l,long n,ogg_uint32_t *r,long quantvals,
   return 0;
 }
 
-static int _make_decode_table(codebook *s,char *lengthlist,long quantvals,
+static int _make_decode_table(codebook *s,char *lengthlist,long quantvals, // FUNCTION: SHH360 0x82bdc590 static _make_decode_table
 			      oggpack_buffer *opb,int maptype){
   int i;
   ogg_uint32_t *work;
@@ -551,7 +551,7 @@ int vorbis_book_unpack(oggpack_buffer *opb,codebook *s){ // FUNCTION: SHH 0x10c6
   return -1;
 }
 
-static inline ogg_uint32_t decode_packed_entry_number(codebook *book, 
+static inline ogg_uint32_t decode_packed_entry_number(codebook *book,  // FUNCTION: SHH360 0x82bdd338 static decode_packed_entry_number
 						      oggpack_buffer *b){
   ogg_uint32_t chase=0;
   int  read=book->dec_maxlength;

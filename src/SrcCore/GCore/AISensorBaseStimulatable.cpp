@@ -13,9 +13,9 @@
 #include "AIBrain.h"
 #include "GObjects/ICharacter.h"
 #include "GO.h"
-
-
-
+#ifdef _XBOX
+#include "StdBitField.h"
+#endif
 
 
 
@@ -395,7 +395,7 @@ void TAISensorBaseStimulatable::SetFactTargetObject(TAIWMFact* pFact, TAIStimulu
 
 
 
-void TAISensorBaseStimulatable::DestimulateSensor() // FUNCTION: SHH 0x1068d400 // STUB: SHH360 0x826378f8
+void TAISensorBaseStimulatable::DestimulateSensor() // FUNCTION: SHH 0x1068d400 // FUNCTION: SHH360 0x826378f8
 {
 
 

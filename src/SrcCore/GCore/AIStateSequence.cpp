@@ -9,9 +9,9 @@
 #include "../GScriptCore/Scripting.h"
 #include "StdAssert.h"
 #include "StdMem_Track.h"
-
-
-
+#ifdef _XBOX
+#include "StdBitField.h"
+#endif
 
 
 
@@ -419,7 +419,7 @@ void TAIStateSequence::AddSequenceTask(short seqIndex, float fTweenTime, unsigne
 
 
 
-bool TAIStateSequence::IsCommitted() // FUNCTION: SHH 0x106d7710 // STUB: SHH360 0x82666a60
+bool TAIStateSequence::IsCommitted() // FUNCTION: SHH 0x106d7710 // FUNCTION: SHH360 0x82666a60
 {
 	return m_pAI->m_pCharacter->m_script->m_scriptData->pState->IsCurCategory(_sqcat_fullycommitted);
 }

@@ -8,6 +8,9 @@
 #include "AIAttributes.h"
 #include "AIDatabase.h"
 #include "GObjects/GO.h"
+#ifdef _XBOX
+#include "StdBitField.h"
+#endif
 
 
 
@@ -22,10 +25,7 @@
 
 
 
-
-
-
-void TAIGoalCover::CalculateGoalRelevance() // FUNCTION: SHH 0x106864a0 // STUB: SHH360 0x82632b40
+void TAIGoalCover::CalculateGoalRelevance() // FUNCTION: SHH 0x106864a0 // FUNCTION: SHH360 0x82632b40
 {
 
 

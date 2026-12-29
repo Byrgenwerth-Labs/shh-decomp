@@ -10,9 +10,9 @@
 #include "AIMgr.h"
 #include "AIPathFinder.h"
 #include "AIStateGoto.h"
-
-
-
+#ifdef _XBOX
+#include "StdBitField.h"
+#endif
 
 
 
@@ -103,7 +103,7 @@ void TAIActionSearch::SetDynPlanWSPreconditions(TAI* pAI, TAIWorldState& worldSt
 
 
 
-void TAIActionSearch::ActivateAction(TAI* pAI, TAIWorldState& worldState) // FUNCTION: SHH 0x1067f210 // STUB: SHH360 0x8262e010
+void TAIActionSearch::ActivateAction(TAI* pAI, TAIWorldState& worldState) // FUNCTION: SHH 0x1067f210 // FUNCTION: SHH360 0x8262e010
 {
 	Parent::ActivateAction(pAI, worldState);
 
@@ -163,7 +163,7 @@ void TAIActionSearch::ActivateAction(TAI* pAI, TAIWorldState& worldState) // FUN
 
 
 
-bool TAIActionSearch::ValidateContextPreconditions(TAI* pAI, TAIWorldState& worldStateGoal, bool bIsPlanning) // FUNCTION: SHH 0x1067f460 // STUB: SHH360 0x8262e180
+bool TAIActionSearch::ValidateContextPreconditions(TAI* pAI, TAIWorldState& worldStateGoal, bool bIsPlanning) // FUNCTION: SHH 0x1067f460 // FUNCTION: SHH360 0x8262e180
 {
 
 
@@ -207,16 +207,16 @@ bool TAIActionSearch::ValidateContextPreconditions(TAI* pAI, TAIWorldState& worl
 	{
 		return false;
 	}
-
-
-
+#ifdef _XBOX
+	if (TAITools::CanMoveTo(pAI, vDestPos) && TAIMgr::GetPathFinder()->HasPath(pAI, vDestPos, PATHTYPE_INVALID))
+#else
 	if (TAITools::CanMoveTo(pAI, vDestPos, 6.0f) && TAIMgr::GetPathFinder()->HasPath(pAI, vDestPos, PATHTYPE_INVALID))
+#endif
 	{
 		return true;
 	}
 	if (pFact)
 	{
-
 
 
 

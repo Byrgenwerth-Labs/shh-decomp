@@ -37,9 +37,9 @@ static const char* s_playModeValues[] = {
 	"Once",
 	"Until Notified By Script"
 };
-
-
-
+#ifdef _XBOX
+#include "StdBitField.h"
+#endif
 
 
 
@@ -595,7 +595,7 @@ bool IAIHint::DisatisfiesVariables(TAI* pAI) // FUNCTION: SHH 0x106af610 // FUNC
 
 
 
-bool IAIHint::ValidForCharacter(ICharacter* pCharacter) // FUNCTION: SHH 0x106af630 // STUB: SHH360 0x8264f6b8
+bool IAIHint::ValidForCharacter(ICharacter* pCharacter) // FUNCTION: SHH 0x106af630 // FUNCTION: SHH360 0x8264f6b8
 {
 
 

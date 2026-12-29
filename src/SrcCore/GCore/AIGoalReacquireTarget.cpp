@@ -5,9 +5,9 @@
 #include "AIWorkingMemory.h"
 #include "AIBrain.h"
 #include "AIDatabase.h"
-
-
-
+#ifdef _XBOX
+#include "StdBitField.h"
+#endif
 
 
 
@@ -51,7 +51,7 @@ TAIGoalReacquireTarget::~TAIGoalReacquireTarget() // FUNCTION: SHH 0x10689210 //
 
 
 
-void TAIGoalReacquireTarget::CalculateGoalRelevance() // FUNCTION: SHH 0x10689230 // STUB: SHH360 0x826348b8
+void TAIGoalReacquireTarget::CalculateGoalRelevance() // FUNCTION: SHH 0x10689230 // FUNCTION: SHH360 0x826348b8
 {
 
 

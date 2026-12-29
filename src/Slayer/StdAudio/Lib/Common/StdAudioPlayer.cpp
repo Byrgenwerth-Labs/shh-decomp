@@ -873,7 +873,7 @@ long StdAudioPlayer::GetProperties(char* pProperties, bool bSwapEndian) const //
 // FUNCTION: SHH 0x10c506d0 ??_GStdAudioPlayer@StdAudio@@UAEPAXI@Z // FUNCTION: SHH360 0x82bcdf68
 // Verify the compiler-generated deleting destructor with the player vtable.
 
-// FUNCTION: SHH 0x10c4fd30 static ValidateName
+// FUNCTION: SHH 0x10c4fd30 static ValidateName // FUNCTION: SHH360 0x82bcd500 static ValidateName
 // Needs the Standard XML name validator at its original header path.
 
 // Xbox 360 inline and compiler-generated functions.

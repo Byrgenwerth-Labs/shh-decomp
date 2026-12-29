@@ -730,7 +730,7 @@ const char* TTimerManager::CategoryEnumName(ETimerGroup group) // FUNCTION: SHH 
 	Abort("Name not defined!!!");
 	return "";
 }
-static unsigned int L_HashKey(const char* lpszKey) // FUNCTION: SHH 0x10c192e0 static L_HashKey
+static unsigned int L_HashKey(const char* lpszKey) // FUNCTION: SHH 0x10c192e0 static L_HashKey // FUNCTION: SHH360 0x82c5d120 static L_HashKey
 {
 	const unsigned char* lpszTmp = reinterpret_cast<const unsigned char*>(lpszKey);
 	unsigned int iHash = 0;

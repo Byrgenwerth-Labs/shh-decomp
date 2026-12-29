@@ -25,7 +25,7 @@ static const TCompressionMethod methods[NUM_COMP_TYPES] =
 	{ { "NUL" }, COMP_NONE },
 	{ { "LZO" }, COMP_LZO }
 };
-static ECompressionMethod GetMethod(char* name) // FUNCTION: SHH 0x100a73d0 static GetMethod
+static ECompressionMethod GetMethod(char* name) // FUNCTION: SHH 0x100a73d0 static GetMethod // FUNCTION: SHH360 0x827d0288 static GetMethod
 {
 	ECompressionMethod CompressionType = COMP_NONE;
 	unsigned int Index = NUM_COMP_TYPES;

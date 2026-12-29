@@ -32,7 +32,7 @@ TXMLPropNodeLink::~TXMLPropNodeLink() // FUNCTION: SHH 0x10cb3320 // FUNCTION: S
 	m_attrList.Clear();
 }
 
-static void L_WriteString(TArchive& archive, const char* str) // FUNCTION: SHH 0x10cb3890 static L_WriteString
+static void L_WriteString(TArchive& archive, const char* str) // FUNCTION: SHH 0x10cb3890 static L_WriteString // FUNCTION: SHH360 0x827dc630 static L_WriteString
 {
 	for (const char* p = str; *p; ++p)
 	{

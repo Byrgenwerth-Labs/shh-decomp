@@ -632,7 +632,7 @@ template void TXMLPropertyTextStreamWriter::XML_ChildValueList<int>(TXMLProperty
 template void TXMLPropertyBinaryStreamWriter::XML_ChildValueList<int>(TXMLPropertyFormatter&, char const*, TArray<int>&);
 // Needs the XML binary-writer value-list template.
 
-// FUNCTION: SHH 0x10c3faa0 static ValidateName
+// FUNCTION: SHH 0x10c3faa0 static ValidateName // FUNCTION: SHH360 0x82bc2348 static ValidateName
 // Needs the Standard XML name validator at its original header path.
 
 // Xbox 360 inline and compiler-generated functions.

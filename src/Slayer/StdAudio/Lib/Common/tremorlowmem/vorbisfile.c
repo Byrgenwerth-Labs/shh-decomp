@@ -68,7 +68,7 @@
 
 
 /* read a little more data from the file/pipe into the ogg_sync framer */
-static long _get_data(OggVorbis_File *vf){
+static long _get_data(OggVorbis_File *vf){ // FUNCTION: SHH360 0x82be5248 static _get_data
   errno=0;
   if(vf->datasource){
     unsigned char *buffer=ogg_sync_bufferin(vf->oy,CHUNKSIZE);
@@ -81,7 +81,7 @@ static long _get_data(OggVorbis_File *vf){
 }
 
 /* save a tiny smidge of verbosity to make the code more readable */
-static void _seek_helper(OggVorbis_File *vf,ogg_int64_t offset){
+static void _seek_helper(OggVorbis_File *vf,ogg_int64_t offset){ // FUNCTION: SHH360 0x82be52f8 static _seek_helper
   if(vf->datasource){ 
     (vf->callbacks.seek_func)(vf->datasource, offset, SEEK_SET);
     vf->offset=offset;
@@ -107,7 +107,7 @@ static void _seek_helper(OggVorbis_File *vf,ogg_int64_t offset){
 
               produces a refcounted page */
 
-static ogg_int64_t _get_next_page(OggVorbis_File *vf,ogg_page *og,
+static ogg_int64_t _get_next_page(OggVorbis_File *vf,ogg_page *og, // FUNCTION: SHH360 0x82be5358 static _get_next_page
 				  ogg_int64_t boundary){
   if(boundary>0)boundary+=vf->offset;
   while(1){
@@ -146,7 +146,7 @@ static ogg_int64_t _get_next_page(OggVorbis_File *vf,ogg_page *og,
    read. */
 /* returns offset or OV_EREAD, OV_FAULT and produces a refcounted page */
 
-static ogg_int64_t _get_prev_page(OggVorbis_File *vf,ogg_page *og){
+static ogg_int64_t _get_prev_page(OggVorbis_File *vf,ogg_page *og){ // FUNCTION: SHH360 0x82be5480 static _get_prev_page
   ogg_int64_t begin=vf->offset;
   ogg_int64_t end=begin;
   ogg_int64_t ret;
@@ -182,7 +182,7 @@ static ogg_int64_t _get_prev_page(OggVorbis_File *vf,ogg_page *og){
    (has to begin by knowing the offset of the lb's initial page).
    Recurses for each link so it can alloc the link storage after
    finding them all, then unroll and fill the cache at the same time */
-static int _bisect_forward_serialno(OggVorbis_File *vf,
+static int _bisect_forward_serialno(OggVorbis_File *vf, // FUNCTION: SHH360 0x82be5588 static _bisect_forward_serialno
 				    ogg_int64_t begin,
 				    ogg_int64_t searched,
 				    ogg_int64_t end,
@@ -238,7 +238,7 @@ static int _bisect_forward_serialno(OggVorbis_File *vf,
   return 0;
 }
 
-static int _decode_clear(OggVorbis_File *vf){
+static int _decode_clear(OggVorbis_File *vf){ // FUNCTION: SHH360 0x82be5798 static _decode_clear
   if(vf->ready_state==INITSET){
     vorbis_dsp_destroy(vf->vd);
     vf->vd=0;
@@ -258,7 +258,7 @@ static int _decode_clear(OggVorbis_File *vf){
 /* consumes the page that's passed in (if any) */
 /* state is LINKSET upon successful return */
 
-static int _fetch_headers(OggVorbis_File *vf,
+static int _fetch_headers(OggVorbis_File *vf, // FUNCTION: SHH360 0x82be5810 static _fetch_headers
 			  vorbis_info *vi,
 			  vorbis_comment *vc,
 			  ogg_uint32_t *serialno,
@@ -325,7 +325,7 @@ static int _fetch_headers(OggVorbis_File *vf,
 /* we no longer preload all vorbis_info (and the associated
    codec_setup) structs.  Call this to seek and fetch the info from
    the bitstream, if needed */
-static int _set_link_number(OggVorbis_File *vf,int link){
+static int _set_link_number(OggVorbis_File *vf,int link){ // FUNCTION: SHH360 0x82be59b8 static _set_link_number
   if(link != vf->current_link) _decode_clear(vf);
   if(vf->ready_state<STREAMSET){
     _seek_helper(vf,vf->offsets[link]);
@@ -337,7 +337,7 @@ static int _set_link_number(OggVorbis_File *vf,int link){
   return 0;
 }
 
-static int _set_link_number_preserve_pos(OggVorbis_File *vf,int link){
+static int _set_link_number_preserve_pos(OggVorbis_File *vf,int link){ // FUNCTION: SHH360 0x82be5a70 static _set_link_number_preserve_pos
   ogg_int64_t pos=vf->offset;
   int ret=_set_link_number(vf,link);
   if(ret)return ret;
@@ -356,7 +356,7 @@ static int _set_link_number_preserve_pos(OggVorbis_File *vf,int link){
    able to open and use damaged bitstreams as well as we can.  Just
    watch out for missing information for links in the OggVorbis_File
    struct */
-static void _prefetch_all_offsets(OggVorbis_File *vf, ogg_int64_t dataoffset){
+static void _prefetch_all_offsets(OggVorbis_File *vf, ogg_int64_t dataoffset){ // FUNCTION: SHH360 0x82be5af8 static _prefetch_all_offsets
   ogg_page og={0,0,0,0};
   int i;
   ogg_int64_t ret;
@@ -456,7 +456,7 @@ static void _prefetch_all_offsets(OggVorbis_File *vf, ogg_int64_t dataoffset){
   ogg_page_release(&og);
 }
 
-static int _make_decode_ready(OggVorbis_File *vf){
+static int _make_decode_ready(OggVorbis_File *vf){ // FUNCTION: SHH360 0x82be5e20 static _make_decode_ready
   int i;
   switch(vf->ready_state){
   case OPENED:
@@ -480,7 +480,7 @@ static int _make_decode_ready(OggVorbis_File *vf){
   
 }
 
-static int _open_seekable2(OggVorbis_File *vf){
+static int _open_seekable2(OggVorbis_File *vf){ // FUNCTION: SHH360 0x82be75f0 static _open_seekable2
   ogg_uint32_t serialno=vf->current_serialno;
   ogg_uint32_t tempserialno;
   ogg_int64_t dataoffset=vf->offset, end;
@@ -530,7 +530,7 @@ static int _open_seekable2(OggVorbis_File *vf){
 	    1) got a packet 
 */
 
-static int _fetch_and_process_packet(OggVorbis_File *vf,
+static int _fetch_and_process_packet(OggVorbis_File *vf, // FUNCTION: SHH360 0x82be5f08 static _fetch_and_process_packet
 				     int readp,
 				     int spanp){
   ogg_page og={0,0,0,0};
@@ -691,12 +691,12 @@ static int _fetch_and_process_packet(OggVorbis_File *vf,
 
 /* if, eg, 64 bit stdio is configured by default, this will build with
    fseek64 */
-static int _fseek64_wrap(FILE *f,ogg_int64_t off,int whence){
+static int _fseek64_wrap(FILE *f,ogg_int64_t off,int whence){ // FUNCTION: SHH360 0x82be61f0 static _fseek64_wrap
   if(f==NULL)return -1;
   return fseek(f,off,whence);
 }
 
-static int _ov_open1(void *f,OggVorbis_File *vf,char *initial,
+static int _ov_open1(void *f,OggVorbis_File *vf,char *initial, // FUNCTION: SHH360 0x82be76f0 static _ov_open1
 		     long ibytes, ov_callbacks callbacks){
   int offsettest=(f?callbacks.seek_func(f,0,SEEK_CUR):-1);
   int ret;
@@ -740,7 +740,7 @@ static int _ov_open1(void *f,OggVorbis_File *vf,char *initial,
   return ret;
 }
 
-static int _ov_open2(OggVorbis_File *vf){
+static int _ov_open2(OggVorbis_File *vf){ // FUNCTION: SHH360 0x82be7828 static _ov_open2
   if(vf->ready_state < OPENED)
     vf->ready_state=OPENED;
   if(vf->seekable){

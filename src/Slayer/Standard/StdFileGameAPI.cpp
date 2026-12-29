@@ -498,7 +498,7 @@ void StdFile::CloseCompressed(TStdFileHandle* pFileHandle) // FUNCTION: SHH 0x10
 
 
 
-bool StdFile::OpenForRead(TStdFileHandle* pWorkHandle, EStdFileAccess fileAccess, bool bHdd) // FUNCTION: SHH 0x100b09d0 static StdFile::OpenForRead
+bool StdFile::OpenForRead(TStdFileHandle* pWorkHandle, EStdFileAccess fileAccess, bool bHdd) // FUNCTION: SHH 0x100b09d0 static StdFile::OpenForRead // FUNCTION: SHH360 0x82c0ea08 static StdFile::OpenForRead
 {
 	pWorkHandle->m_pSyncHandle = StdOSFile::Open(fileAccess, pWorkHandle->m_syncFullPath, bHdd);
 	if (pWorkHandle->m_pSyncHandle)

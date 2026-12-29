@@ -9,9 +9,9 @@
 #include "AIMgr.h"
 #include "AIPathFinder.h"
 #include "IAIHint.h"
-
-
-
+#ifdef _XBOX
+#include "StdBitField.h"
+#endif
 
 
 
@@ -158,7 +158,7 @@ void TAIActionGotoDisturbance::DeactivateAction(TAI* pAI) // FUNCTION: SHH 0x106
 
 
 
-bool TAIActionGotoDisturbance::ValidateContextPreconditions(TAI* pAI, TAIWorldState& worldStateGoal, bool bIsPlanning) // FUNCTION: SHH 0x1067b760 // STUB: SHH360 0x8262b820
+bool TAIActionGotoDisturbance::ValidateContextPreconditions(TAI* pAI, TAIWorldState& worldStateGoal, bool bIsPlanning) // FUNCTION: SHH 0x1067b760 // FUNCTION: SHH360 0x8262b820
 {
 
 
@@ -202,14 +202,14 @@ bool TAIActionGotoDisturbance::ValidateContextPreconditions(TAI* pAI, TAIWorldSt
 	{
 		return false;
 	}
-
-
-
+#ifdef _XBOX
+	if (!TAITools::CanMoveTo(pAI, pAI->GetBrain()->Get_TargetPosition()))
+#else
 	if (!TAITools::CanMoveTo(pAI, pAI->GetBrain()->Get_TargetPosition(), 6.0f))
+#endif
 	{
 		return false;
 	}
-
 
 
 

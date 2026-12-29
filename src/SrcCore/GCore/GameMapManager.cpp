@@ -1751,7 +1751,7 @@ void TGameMapManager::PreCacheLevelSpecialCases(TString mapName) // FUNCTION: SH
 
 
 
-void TGameMapManager::PreCacheGlobalSpecialCases() // FUNCTION: SHH 0x101f3150 // STUB: SHH360 0x8230d170
+void TGameMapManager::PreCacheGlobalSpecialCases() // FUNCTION: SHH 0x101f3150 // FUNCTION: SHH360 0x8230d170
 {
 	if (IStandard->base.pIF->pRes->IsPackMode())
 		return;
@@ -1818,23 +1818,23 @@ void TGameMapManager::PreCacheGlobalSpecialCases() // FUNCTION: SHH 0x101f3150 /
 
 
 
-
-
-
-
-
+#ifdef _XBOX
+	TTimerManager::XboxPushTimer(__FILE__, __LINE__, "Weather_System_Precache");
+	g_pRndWeatherMgr->PreCache();
+	TTimerManager::XboxPopTimer(__FILE__, __LINE__);
+#else
 
 
 	TTimerManager::PushTimer(__FILE__, __LINE__, "Weather_System_Precache");
 	g_pRndWeatherMgr->PreCache();
 	TTimerManager::PopTimer(__FILE__, __LINE__);
+#endif
 }
 // FUNCTION: SHH 0x101f36f0 static ValidateName
 #include "ISectorInfo.h"
 #include "StdRTTI.h"
 #include "IStreamGroup.h"
 #include "IStreamBucket.h"
-
 struct ISectorInfo;
 struct IInstance;
 struct IStreamGroup;

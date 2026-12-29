@@ -7,9 +7,9 @@
 #include "AIMgr.h"
 #include "AIPathFinder.h"
 #include "AITools.h"
-
-
-
+#ifdef _XBOX
+#include "StdBitField.h"
+#endif
 
 
 
@@ -133,7 +133,7 @@ bool TAIActionObeyMoveOrder::ValidateContextPreconditions(TAI* pAI, TAIWorldStat
 
 
 
-void TAIActionObeyMoveOrder::ActivateAction(TAI* pAI, TAIWorldState& worldState) // FUNCTION: SHH 0x1067dcc0 // STUB: SHH360 0x8262d238
+void TAIActionObeyMoveOrder::ActivateAction(TAI* pAI, TAIWorldState& worldState) // FUNCTION: SHH 0x1067dcc0 // FUNCTION: SHH360 0x8262d238
 {
 	Parent::ActivateAction(pAI, worldState);
 

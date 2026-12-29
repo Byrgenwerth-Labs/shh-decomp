@@ -17,7 +17,7 @@ int TAnimatedCinematicData::s_iLoadStack;
 
 
 
-static bool S_IsNext(const TFileName& filename, const char* pValue, TTextReader& reader, int& index) // FUNCTION: SHH 0x10eec980 static S_IsNext
+static bool S_IsNext(const TFileName& filename, const char* pValue, TTextReader& reader, int& index) // FUNCTION: SHH 0x10eec980 static S_IsNext // FUNCTION: SHH360 0x829f92c0 static S_IsNext
 {
 	if (static_cast<unsigned int>(index) >= reader.nStrings)
 		return false;
@@ -28,7 +28,7 @@ static bool S_IsNext(const TFileName& filename, const char* pValue, TTextReader&
 	}
 	return false;
 }
-static void S_GetNext(const TFileName& filename, const char* pValue, TTextReader& reader, int& index) // FUNCTION: SHH 0x10eec9d0 static S_GetNext
+static void S_GetNext(const TFileName& filename, const char* pValue, TTextReader& reader, int& index) // FUNCTION: SHH 0x10eec9d0 static S_GetNext // FUNCTION: SHH360 0x829f9338 static S_GetNext
 {
 	if (static_cast<unsigned int>(index) >= reader.nStrings)
 		Abort(TErrorString("Cinematic '%s', was expecting token %s, but found end of file!", filename.GetFilePath(KEEP_EXT), pValue));
@@ -41,21 +41,21 @@ static void S_GetNext(const TFileName& filename, const char* pValue, TTextReader
 	}
 	++index;
 }
-static int S_GetNext_Int(const TFileName& filename, TTextReader& reader, int& index) // FUNCTION: SHH 0x10eecb80 static S_GetNext_Int
+static int S_GetNext_Int(const TFileName& filename, TTextReader& reader, int& index) // FUNCTION: SHH 0x10eecb80 static S_GetNext_Int // FUNCTION: SHH360 0x829f9498 static S_GetNext_Int
 {
 	if (static_cast<unsigned int>(index) >= reader.nStrings)
 		Abort(TErrorString("Cinematic '%s', was expecting an int, but found end of file!", filename.GetFilePath(KEEP_EXT)));
 	return atoi(reader.GetString(index++));
 }
 
-static float S_GetNext_Float(const TFileName& filename, TTextReader& reader, int& index) // FUNCTION: SHH 0x10eecc40 static S_GetNext_Float
+static float S_GetNext_Float(const TFileName& filename, TTextReader& reader, int& index) // FUNCTION: SHH 0x10eecc40 static S_GetNext_Float // FUNCTION: SHH360 0x829f9530 static S_GetNext_Float
 {
 	if (static_cast<unsigned int>(index) >= reader.nStrings)
 		Abort(TErrorString("Cinematic '%s', was expecting a float, but found end of file!", filename.GetFilePath(KEEP_EXT)));
 	return TOpCharArray::ToFloat(reader.GetString(index++));
 }
 
-static const char* S_GetNext_String(const TFileName& filename, TTextReader& reader, int& index) // FUNCTION: SHH 0x10eecd00 static S_GetNext_String
+static const char* S_GetNext_String(const TFileName& filename, TTextReader& reader, int& index) // FUNCTION: SHH 0x10eecd00 static S_GetNext_String // FUNCTION: SHH360 0x829f95c8 static S_GetNext_String
 {
 	if (static_cast<unsigned int>(index) >= reader.nStrings)
 		Abort(TErrorString("Cinematic '%s', was expecting a string, but found end of file!", filename.GetFilePath(KEEP_EXT)));

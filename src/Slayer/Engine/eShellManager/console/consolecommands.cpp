@@ -18,7 +18,7 @@
 
 
 
-static int L_StringSort(const TString* p1, const TString* p2) // FUNCTION: SHH 0x10f5fda0 static L_StringSort
+static int L_StringSort(const TString* p1, const TString* p2) // FUNCTION: SHH 0x10f5fda0 static L_StringSort // FUNCTION: SHH360 0x829ecc20 static L_StringSort
 {
 	return StrICmp(**p1, **p2);
 }

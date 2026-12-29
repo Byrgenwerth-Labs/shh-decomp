@@ -18,7 +18,7 @@
 
 
 
-static bool IsNewItem(const char* pBuffer) // FUNCTION: SHH 0x10f40230 static IsNewItem
+static bool IsNewItem(const char* pBuffer) // FUNCTION: SHH 0x10f40230 static IsNewItem // FUNCTION: SHH360 0x82a349b0 static IsNewItem
 {
 	return StrICmp(pBuffer, "Exec") == 0 || StrICmp(pBuffer, "Special") == 0 || StrICmp(pBuffer, "Shell") == 0;
 }

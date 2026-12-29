@@ -15,9 +15,9 @@
 #include "GObjects/CharScriptImplement.h"
 
 #include "GObjects/IInteractiveMesh.h"
-
-
-
+#ifdef _XBOX
+#include "StdBitField.h"
+#endif
 
 
 
@@ -326,7 +326,7 @@ void TAIStateUseHint::SetHint(IAIHint* pHint) // FUNCTION: SHH 0x106dab20 // FUN
 
 
 
-bool TAIStateUseHint::IsCommitted() // FUNCTION: SHH 0x106dac10 // STUB: SHH360 0x82668f18
+bool TAIStateUseHint::IsCommitted() // FUNCTION: SHH 0x106dac10 // FUNCTION: SHH360 0x82668f18
 {
 	return m_pAI->m_pCharacter->m_script->m_scriptData->pState->IsCurCategory(_sqcat_fullycommitted);
 }

@@ -52,9 +52,9 @@ static inline TEInterface* IEngine() { return IStandard->base.pIF; }
 #include "IPickup.h"
 #include "TargetFinder.h"
 #include "TGCoreInterface.h"
-
-
-
+#ifdef _XBOX
+#include "StdBitField.h"
+#endif
 
 
 
@@ -1887,7 +1887,7 @@ int TDialogueEngine::GetNextThread(int idx) // FUNCTION: SHH 0x101284c0 // FUNCT
 	return thread;
 }
 
-int TDialogueEngine::StartLine(IObject* Actor, int Index, int ExistingSlot, int ExistingThread, bool bForceOverride) // FUNCTION: SHH 0x10128550 // STUB: SHH360 0x8227bd90
+int TDialogueEngine::StartLine(IObject* Actor, int Index, int ExistingSlot, int ExistingThread, bool bForceOverride) // FUNCTION: SHH 0x10128550 // FUNCTION: SHH360 0x8227bd90
 {
 	lastLocalizedText = Lines[Index].GetLocalizedText();
 
@@ -2012,7 +2012,6 @@ int TDialogueEngine::StartLine(IObject* Actor, int Index, int ExistingSlot, int 
 				int diff = Lines[Playing[i].Index].Priority - Lines[Index].Priority;
 				if ((diff < 0 && !type.m_bCanQueue) || (diff == 0 && !type.m_bCanOverride && !type.m_bCanQueue))
 				{
-
 					g_feedbackEngine.Add(TFeedbackEngine::E_FB_WARNING, "  ", TString("Already playing line '%s' that blocks '%s'", *Lines[Playing[i].Index].Name, *Lines[Index].Name));
 					return 0;
 				}
@@ -2033,13 +2032,14 @@ int TDialogueEngine::StartLine(IObject* Actor, int Index, int ExistingSlot, int 
 			}
 		}
 	}
-
-
 	float pause = Lines[Index].Pause;
+#ifdef _XBOX
+	if (IsPauseTimeAbsolute(pause) && !HasCinematicElapsed(pause - 1000.0f))
+#else
 	if (IsPauseTimeAbsolute(pause) && !HasCinematicElapsed(pause - 1000.0))
+#endif
 		bQueue = true;
 	int thread;
-
 	if (bQueue || m_playedThisTick >= 1)
 	{
 		if (!IsPauseTimeAbsolute(pause) && (!type.m_bCanQueue || ExistingThread != 0))
@@ -2290,16 +2290,16 @@ int TDialogueEngine::StartLine(IObject* Actor, int Index, int ExistingSlot, int 
 
 
 
-
-
 				TTargetConditionBase* pCondition = pCharacter->m_headtrackmgr.GetTargetSelector().GetConditionWithName("TTC_DialogDirectorControl");
 				TTC_DialogDirectorControl* pDirector = rtti_cast<TTC_DialogDirectorControl>(pCondition);
 				if (pDirector)
 				{
 					pDirector->TurnOn(pListener);
 					pDirector->DisableForExpressiveHeadMovement(false, 1.0e38f);
+#ifndef _XBOX
 					if (Lines[Index].SoundName == TString("ELE710"))
 						pDirector->DisableForExpressiveHeadMovement(true, 1.0e38f);
+#endif
 				}
 			}
 		}
@@ -3379,7 +3379,7 @@ int TDialogueEngine::IsObjectTypeOf(unsigned int id, char* pName) // FUNCTION: S
 
 
 
-int TDialogueEngine::TestCondition(IObject* pObject, TArray<const char*>& dCondition, TDialogueType* pType) // FUNCTION: SHH 0x1012e1f0 // STUB: SHH360 0x8227eb90
+int TDialogueEngine::TestCondition(IObject* pObject, TArray<const char*>& dCondition, TDialogueType* pType) // FUNCTION: SHH 0x1012e1f0 // FUNCTION: SHH360 0x8227eb90
 {
 
 

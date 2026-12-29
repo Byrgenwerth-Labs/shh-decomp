@@ -82,7 +82,7 @@ static int L_GetLowestBitIndex(unsigned int v, int startAtIndex) // FUNCTION: SH
 
 
 
-static bool L_ListIn(IObject* pObject, TDListFields* pObjectDList, TObjectLinkedList& fullList) // FUNCTION: SHH 0x10241b50 static L_ListIn
+static bool L_ListIn(IObject* pObject, TDListFields* pObjectDList, TObjectLinkedList& fullList) // FUNCTION: SHH 0x10241b50 static L_ListIn // FUNCTION: SHH360 0x82337300 static L_ListIn
 {
 	int offsetAddress = (char*)pObjectDList - (char*)pObject;
 	ASSERT(offsetAddress >= 0 && offsetAddress < sizeof(IObject));
@@ -98,7 +98,7 @@ static bool L_ListIn(IObject* pObject, TDListFields* pObjectDList, TObjectLinked
 }
 
 
-static void L_ListAdd(IObject* pObject, TDListFields* pObjectDList, TObjectLinkedList& fullList, bool addToTail) // FUNCTION: SHH 0x10241990 static L_ListAdd
+static void L_ListAdd(IObject* pObject, TDListFields* pObjectDList, TObjectLinkedList& fullList, bool addToTail) // FUNCTION: SHH 0x10241990 static L_ListAdd // FUNCTION: SHH360 0x82337378 static L_ListAdd
 {
 	int offsetAddress = (char*)pObjectDList - (char*)pObject;
 	ASSERT(offsetAddress >= 0 && offsetAddress < sizeof(IObject));
@@ -137,7 +137,7 @@ static void L_ListAdd(IObject* pObject, TDListFields* pObjectDList, TObjectLinke
 
 	ASSERT(L_ListIn(pObject, pObjectDList, fullList));
 }
-static void L_ListRemove(IObject* pObject, TDListFields* pObjectDList, TObjectLinkedList& fullList) // FUNCTION: SHH 0x10241bd0 static L_ListRemove
+static void L_ListRemove(IObject* pObject, TDListFields* pObjectDList, TObjectLinkedList& fullList) // FUNCTION: SHH 0x10241bd0 static L_ListRemove // FUNCTION: SHH360 0x823374e0 static L_ListRemove
 {
 	int offsetAddress = (char*)pObjectDList - (char*)pObject;
 	ASSERT(offsetAddress >= 0 && offsetAddress < sizeof(IObject));

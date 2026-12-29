@@ -1491,7 +1491,7 @@ void TGameFacialAnimation::HeadTrackingTempDisable(float seconds) // FUNCTION: S
 	m_fTargetOutOfViewTween = 1.0f;
 }
 
-// FUNCTION: SHH 0x10877e40 static ValidateName
+// FUNCTION: SHH 0x10877e40 static ValidateName // FUNCTION: SHH360 0x82789d70 static ValidateName
 
 // FUNCTION: SHH 0x10879d90 ??0?$TArray@UTEmotionSystem_Expression@@@@QAE@XZ // FUNCTION: SHH360 0x8278b020
 // FUNCTION: SHH 0x1087a100 ?Get@?$TMap@UTIDString@@G@@QBE_NABUTIDString@@AAG@Z // FUNCTION: SHH360 0x8278d580

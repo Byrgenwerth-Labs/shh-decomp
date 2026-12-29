@@ -31,13 +31,13 @@ static inline TEInterface* IEngine() { return IStandard->base.pIF; }
 
 
 
-static bool L_ClearProfileRender(TScriptDef* pDef, int depth, void* pAppData)
+static bool L_ClearProfileRender(TScriptDef* pDef, int depth, void* pAppData) // FUNCTION: SHH360 0x82342fa8 static L_ClearProfileRender
 {
 	pDef->m_renderProfile.Reset();
 	return true;
 }
 
-static bool L_ClearProfileTick(TScriptDef* pDef, int depth, void* pAppData)
+static bool L_ClearProfileTick(TScriptDef* pDef, int depth, void* pAppData) // FUNCTION: SHH360 0x82342fd8 static L_ClearProfileTick
 {
 	pDef->m_tickProfile.Reset();
 	return true;

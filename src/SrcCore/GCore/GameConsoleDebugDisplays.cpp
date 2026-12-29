@@ -141,13 +141,13 @@ static inline const char* GetBudgetMemoryGroupName(TMemoryGroup group)
 
 
 
-static int L_CompareScriptTimer(const TScriptTimer* t1, const TScriptTimer* t2) // FUNCTION: SHH 0x10177e30 static L_CompareScriptTimer
+static int L_CompareScriptTimer(const TScriptTimer* t1, const TScriptTimer* t2) // FUNCTION: SHH 0x10177e30 static L_CompareScriptTimer // FUNCTION: SHH360 0x82298ff0 static L_CompareScriptTimer
 { return StrICmp(t1->pName, t2->pName); }
 
 
 
 
-static void L_WriteProfilers(TArray<TProfiler*>& dAllProfiler, TArray<TProfiler*>& dPlayerProfiler, void* m_hDbgWnd, int objectCount, const TVector2& vTextExtent, float accumTime, float averageAccumCount) // FUNCTION: SHH 0x101775f0 static L_WriteProfilers
+static void L_WriteProfilers(TArray<TProfiler*>& dAllProfiler, TArray<TProfiler*>& dPlayerProfiler, void* m_hDbgWnd, int objectCount, const TVector2& vTextExtent, float accumTime, float averageAccumCount) // FUNCTION: SHH 0x101775f0 static L_WriteProfilers // FUNCTION: SHH360 0x822c24b0 static L_WriteProfilers
 {
 	TArray<TScriptTimer> dTimer;
 	for (int listIdx = 0; listIdx < 2; listIdx++)
@@ -199,7 +199,11 @@ static void L_WriteProfilers(TArray<TProfiler*>& dAllProfiler, TArray<TProfiler*
 	TVector2 vOffset(0.0f, 0.0f);
 	if (accumTime != 0.0)
 	{
+#ifdef _XBOX
+		IStandard->base.pIF->lpConsole->DrawDebugString(m_hDbgWnd, TString("Total microseconds: %8.2f   Total miliseconds: %8.4f  (%.2f)", accumTime, accumTime / 1000.0f, averageAccumCount).GetBufPtr(), vOffset, useColor, DBGALIGN_LEFT);
+#else
 		IStandard->base.pIF->lpConsole->DrawDebugString(m_hDbgWnd, TString("Total microseconds: %8.2f   Total miliseconds: %8.4f  (%.2f)", accumTime, accumTime / 1000.0, averageAccumCount).GetBufPtr(), vOffset, useColor, DBGALIGN_LEFT);
+#endif
 		vOffset.y += vTextExtent.y;
 	}
 	IStandard->base.pIF->lpConsole->DrawDebugString(m_hDbgWnd, TString("%-23s  Cnt(%2d)  Player  Num\t   High", "Script (microseconds)", objectCount).GetBufPtr(), vOffset, useColor, DBGALIGN_LEFT);
@@ -250,10 +254,6 @@ static void L_WriteProfilers(TArray<TProfiler*>& dAllProfiler, TArray<TProfiler*
 #include "AIWorkingMemory.h"
 #include "../GMesh/GMAnimMeshAHO.h"
 #include "../../Slayer/Tools/HavokTools/GNavMesh/nm_pathnode.h"
-
-
-
-
 
 
 
@@ -632,7 +632,7 @@ TArray<TRectangle> g_dConsoleBars; // GLOBAL: SHH 0x11a732a0
 TArray<TColor> g_dBarColors; // GLOBAL: SHH 0x11a73540
 
 
-static void DrawBar(int x, int y, int height, float vLow, float vHigh, const TRGBA& color, bool bSolid, bool bAlpha) // FUNCTION: SHH 0x1016be70 static DrawBar
+static void DrawBar(int x, int y, int height, float vLow, float vHigh, const TRGBA& color, bool bSolid, bool bAlpha) // FUNCTION: SHH 0x1016be70 static DrawBar // FUNCTION: SHH360 0x822c30c0 static DrawBar
 {
 	TVector2 vCanvasExtent;
 	TRectangle rect;
@@ -3131,20 +3131,15 @@ void TConsoleDebugDisplayTimer::AccumulateTimerValue(TTimer* pMgr, TArray<float>
 {
 	if (!pMgr->enabled)
 		return;
-
 	pMgr->results.displayTime = pMgr->results.displayTime * 0.9f + pMgr->results.aveTime * 0.1f;
 	dTime.Add(pMgr->results.displayTime);
-
 	for (TTimer* pChild = pMgr->pChild; pChild; pChild = pChild->pSibling)
 	{
 		AccumulateTimerValue(pChild, dTime);
 	}
 }
-void AdjustPeak(float time, float& peakTime, float& peakFallOff) // FUNCTION: SHH 0x10198020 // STUB: SHH360 0x82299c08
+void AdjustPeak(float time, float& peakTime, float& peakFallOff) // FUNCTION: SHH 0x10198020 // FUNCTION: SHH360 0x82299c08
 {
-
-
-
 	if (time > peakTime)
 	{
 		peakTime = time;
@@ -3152,19 +3147,29 @@ void AdjustPeak(float time, float& peakTime, float& peakFallOff) // FUNCTION: SH
 	}
 	else if (time < peakTime)
 	{
+#ifdef _XBOX
+		peakFallOff += 2.0f / gGame->m_pUI->frameQueueDisplay_Full;
+		if (peakFallOff > 2.0f)
+		{
+			peakTime -= peakFallOff - 2.0f;
+#else
 		peakFallOff += 2.0 / gGame->m_pUI->frameQueueDisplay_Full;
 		if (peakFallOff > 2.0)
 		{
 			peakTime -= peakFallOff - 2.0;
+#endif
 			if (peakTime < time)
 				peakTime = time;
 		}
 	}
 }
-
-void FastTimerString(char* buffer, float time, int count, const char* string, bool displayCounts) // FUNCTION: SHH 0x1016a780 // STUB: SHH360 0x82299c80
+void FastTimerString(char* buffer, float time, int count, const char* string, bool displayCounts) // FUNCTION: SHH 0x1016a780 // FUNCTION: SHH360 0x82299c80
 {
+#ifdef _XBOX
+	int adjTime = (int)(time * 100.0f + 0.5f);
+#else
 	int adjTime = (int)(time * 100.0 + 0.5);
+#endif
 	int len = 4;
 	if (adjTime > 9999)
 	{
@@ -3172,11 +3177,6 @@ void FastTimerString(char* buffer, float time, int count, const char* string, bo
 		if (adjTime > 99999)
 			len++;
 	}
-
-
-
-
-
 	buffer[len] = '0' + adjTime % 10;
 	adjTime /= 10;
 	buffer[len - 1] = '0' + adjTime % 10;
@@ -3195,7 +3195,6 @@ void FastTimerString(char* buffer, float time, int count, const char* string, bo
 				buffer[len - 6] = '0' + adjTime / 10;
 		}
 	}
-
 	if (buffer[0] == '0')
 		buffer[0] = ' ';
 	buffer += len + 1;
@@ -3203,7 +3202,11 @@ void FastTimerString(char* buffer, float time, int count, const char* string, bo
 	if (displayCounts)
 	{
 		int value = count;
+#ifdef _XBOX
+		len = value >= 100 ? 2 : 1;
+#else
 		len = (value >= 100) + 1;
+#endif
 		for (int i = len; i >= 0; i--)
 		{
 			if (i == 3 || value)
@@ -3215,15 +3218,12 @@ void FastTimerString(char* buffer, float time, int count, const char* string, bo
 		buffer += len + 1;
 		*buffer++ = ' ';
 	}
-
 	StrCpy(buffer, string);
 
 }
 
 void TConsoleDebugDisplayTimer::PostRender() // FUNCTION: SHH 0x1016a980 // Verify the bar renderer arguments and array accessor expansion. // FUNCTION: SHH360 0x822b08a8
 {
-
-
 	for (int i = 0; i < m_dBarRect.Length(); ++i)
 	{
 		TRnd2DPrim::Rectangle(m_dBarRect[i], true, m_dBarColor[i], true, 0.0f, true, -1);
@@ -3506,7 +3506,7 @@ void TConsoleDebugDisplayTimer::LoadBudgets() // FUNCTION: SHH 0x1016bfd0 // FUN
 
 
 
-void TConsoleDebugDisplayTimer::DrawDebugInfo(const TRectangle& rcArea, const TVector2& vTextExtent) // FUNCTION: SHH 0x1016c330 // STUB: SHH360 0x822c9818
+void TConsoleDebugDisplayTimer::DrawDebugInfo(const TRectangle& rcArea, const TVector2& vTextExtent) // FUNCTION: SHH 0x1016c330 // FUNCTION: SHH360 0x822c9818
 {
 	if (!m_budgetLoaded)
 		LoadBudgets();
@@ -3544,7 +3544,11 @@ void TConsoleDebugDisplayTimer::DrawDebugInfo(const TRectangle& rcArea, const TV
 	DrawTimer(rcArea, vOffset, 0, &pTimer->root, vTextExtent, -1.0f, 1, m_showSub ? &pTimer->dGroup[m_expandIndex] : NULL);
 	if (m_showSub)
 	{
+#ifdef _XBOX
+		m_lastDisplayTime = TGO::GetTotalElapsedGameTime() + 0.25f;
+#else
 		m_lastDisplayTime = TGO::GetTotalElapsedGameTime() + 0.25;
+#endif
 		TArray<float> dTime;
 		AccumulateTimerValue(&pTimer->dGroup[m_expandIndex], dTime);
 		float minTime = 0.0f;
@@ -3575,10 +3579,6 @@ void TConsoleDebugDisplayTimer::DrawDebugInfo(const TRectangle& rcArea, const TV
 		Log("-----------------------------------------------------------");
 	s_bLogNextFrame = false;
 }
-
-
-
-
 
 
 
@@ -6066,12 +6066,12 @@ TConsoleDebugDisplayGenericFuncTime::TConsoleDebugDisplayGenericFuncTime() // FU
 }
 
 
-static bool L_Gather(TScriptDef* pDef, int depth, void* pData) // FUNCTION: SHH 0x10178db0 static L_Gather
+static bool L_Gather(TScriptDef* pDef, int depth, void* pData) // FUNCTION: SHH 0x10178db0 static L_Gather // FUNCTION: SHH360 0x822be068 static L_Gather
 {
 	((TArray<TScriptDef*>*)pData)->Add(pDef);
 	return true;
 }
-static bool L_Accumulate(TScriptDef* pDef, int depth, void* pData) // FUNCTION: SHH 0x10178dd0 static L_Accumulate
+static bool L_Accumulate(TScriptDef* pDef, int depth, void* pData) // FUNCTION: SHH 0x10178dd0 static L_Accumulate // FUNCTION: SHH360 0x822cb3f8 static L_Accumulate
 {
 	TRTTI* pDisplay = (TRTTI*)pData;
 	TConsoleDebugDisplayRenderTime* pRenderDisplay = rtti_cast<TConsoleDebugDisplayRenderTime>(pDisplay);

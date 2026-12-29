@@ -131,7 +131,7 @@ void TAIActionTargetCharacter::ActivateAction(TAI* pAI, TAIWorldState& worldStat
 
 
 
-TAIWMFact* TAIActionTargetCharacter::FindValidTarget(TAI* pAI) // FUNCTION: SHH 0x106816b0 // STUB: SHH360 0x8262f708
+TAIWMFact* TAIActionTargetCharacter::FindValidTarget(TAI* pAI) // FUNCTION: SHH 0x106816b0 // FUNCTION: SHH360 0x8262f708
 {
 
 
@@ -168,17 +168,17 @@ TAIWMFact* TAIActionTargetCharacter::FindValidTarget(TAI* pAI) // FUNCTION: SHH 
 
 		if (TAITools::ObjectIsDead(hObject))
 			continue;
-
 		if (!TAITools::ShouldAttack(pAI, hObject, false))
 			continue;
-
+#ifdef _XBOX
+		if (!TAIWeaponTools::CanShoot(pAI) && !TAITools::CanMoveTo(pAI, vObjectPos))
+#else
 		if (!TAIWeaponTools::CanShoot(pAI) && !TAITools::CanMoveTo(pAI, vObjectPos, 6.0f))
+#endif
 			continue;
-
 		float fConf = pFact->GetConfidence(TAIWMFact::FACTMASK_Stimulus);
 		if (fConf <= 0.1f)
 			continue;
-
 		float fDistSqr = (vObjectPos - pAI->GetPosition()).LengthSquared();
 		if (fDistSqr < fClosestDistSqr)
 		{

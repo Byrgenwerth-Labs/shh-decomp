@@ -43,9 +43,9 @@ static inline TEInterface* IEngine()
 #include "AIMovementControllerAvoidCharacters.h"
 #include "AIMovementControllerIMSInteract.h"
 #include "GObjects/InstanceManager.h"
-
-
-
+#ifdef _XBOX
+#include "StdBitField.h"
+#endif
 
 
 // GLOBAL: SHH 0x11aa5024
@@ -666,7 +666,7 @@ unsigned int TGCoreInterface::SequenceCategoryToBit(const char* pCategoryName) /
 
 
 
-TString TGCoreInterface::BitsToSequenceCategoryString(TBitField<96> cats) // FUNCTION: SHH 0x10887e90 // STUB: SHH360 0x82797c30
+TString TGCoreInterface::BitsToSequenceCategoryString(TBitField<96> cats) // FUNCTION: SHH 0x10887e90 // FUNCTION: SHH360 0x82797c30
 {
 	TString str;
 
@@ -857,7 +857,7 @@ TAIGoalBase* TGCoreInterface::AI_AllocateGoal(int eGoal) // FUNCTION: SHH 0x1088
 	return 0;
 }
 
-TAISensorBase* TGCoreInterface::AI_AllocateSensor(int eSensor) // FUNCTION: SHH 0x10886130 // STUB: SHH360 0x82797400
+TAISensorBase* TGCoreInterface::AI_AllocateSensor(int eSensor) // FUNCTION: SHH 0x10886130 // FUNCTION: SHH360 0x82797400
 {
 	switch (eSensor)
 	{
