@@ -422,7 +422,7 @@ void TRndRadianceAgent::FactorInBeautyLightTint(TRndRenderable* pRenderable, TRG
 
 
 
-void TRndRadianceAgent::Execute() // FUNCTION: SHH 0x111232b0 // STUB: SHH360 0x82943230
+void TRndRadianceAgent::Execute() // FUNCTION: SHH 0x111232b0 // FUNCTION: SHH360 0x82943230
 {
 	TRndSceneList* pList = m_pInputLists[1];
 	TRndSMData visMask(0);
@@ -459,7 +459,11 @@ void TRndRadianceAgent::Execute() // FUNCTION: SHH 0x111232b0 // STUB: SHH360 0x
 							TRndRadiance* pRadiance = pSector->m_pRadianceData;
 							if (pRadiance)
 							{
+#ifdef _XBOX
+								const TBoundSphere& boundSphere = pDynamic->m_boundSphere[RndOutBufferIndex];
+#else
 								const TBoundSphere& boundSphere = pDynamic->m_boundSphere[0];
+#endif
 								TRndRadianceNodeHiRes radianceNode;
 								float sunlightIntensity;
 								if (pRadiance->GetNode(boundSphere.GetCenter(), radianceNode, sunlightIntensity, beautyLit))

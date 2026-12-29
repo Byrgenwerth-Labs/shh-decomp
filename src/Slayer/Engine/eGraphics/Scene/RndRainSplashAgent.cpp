@@ -129,7 +129,7 @@ bool TRndRainSplashAgent::SetupRainSplashDepthTexture(TRndSceneList* pSceneList)
 
 
 
-void TRndRainSplashAgent::Execute() // FUNCTION: SHH 0x11124320 // STUB: SHH360 0x82943c68
+void TRndRainSplashAgent::Execute() // FUNCTION: SHH 0x11124320 // FUNCTION: SHH360 0x82943c68
 {
 	static TRndVisualHintT_WeatherData* s_pCeilingHint[8];
 	unsigned int numHints = 0;
@@ -146,7 +146,11 @@ void TRndRainSplashAgent::Execute() // FUNCTION: SHH 0x11124320 // STUB: SHH360 
 				TRndRenderable* pTemplateRenderable = pRenderable;
 				if (renderableType == RND_RENDERABLE_INSTANCEDIMMBATCH)
 					pTemplateRenderable = ((TRndInstancedImmGeometry*)pRenderable)->m_pTemplateGeometry;
+#ifdef _XBOX
+				TRndVisualHint* pHint = pTemplateRenderable->m_visualHints[RndThreadIndex()].GetFirstHintOfType(RND_VISUALHINT_WEATHER_DATA, RND_VISUALHINTLIFE_TEMPORARY);
+#else
 				TRndVisualHint* pHint = pTemplateRenderable->m_visualHints[0].GetFirstHintOfType(RND_VISUALHINT_WEATHER_DATA, RND_VISUALHINTLIFE_TEMPORARY);
+#endif
 				if (pHint)
 				{
 					TRndVisualHintT_WeatherData* pSplashHint = (TRndVisualHintT_WeatherData*)pHint;

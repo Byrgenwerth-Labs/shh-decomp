@@ -505,30 +505,27 @@ void TRndWeatherRain::TurnOff() // FUNCTION: SHH 0x11183d70 // FUNCTION: SHH360 
 
 }
 
-
-
-
-
-void TRndWeatherRain::OnMapUnload() // FUNCTION: SHH 0x11183d90 // STUB: SHH360 0x829a1568
+void TRndWeatherRain::OnMapUnload() // FUNCTION: SHH 0x11183d90 // FUNCTION: SHH360 0x829a1568
 {
 	m_splash.OnMapUnload();
-
 	if (m_pParticleMaterial->m_pRenderable)
 	{
 		m_pParticleMaterial->m_pRenderable->MarkForDeletion();
 		m_pParticleMaterial->m_pRenderable = 0;
+#ifndef _XBOX
 		m_pParticleMaterial->Enable(false);
+#endif
 	}
-
 	m_pOcclusionHint = 0;
-
 }
-
-
-void TRndWeatherRain::OnMapLoad() // FUNCTION: SHH 0x11183e00 // STUB: SHH360 0x829a2518
+void TRndWeatherRain::OnMapLoad() // FUNCTION: SHH 0x11183e00 // FUNCTION: SHH360 0x829a2518
 {
 	TRndParticleGeom* pRenderable = TRndParticleGeom::Create(m_pMaterial, false, false);
+#ifdef _XBOX
+	pRenderable->SetParticleCount(704);
+#else
 	pRenderable->GetStream(IMMSTREAM_CONTROL).SetElementCount(704);
+#endif
 	pRenderable->SetBrightness(1.2f);
 	pRenderable->SetRefractionScale(4.0f);
 	pRenderable->SetTexture(m_rainDropDiffuseTexture);
@@ -539,10 +536,13 @@ void TRndWeatherRain::OnMapLoad() // FUNCTION: SHH 0x11183e00 // STUB: SHH360 0x
 
 	m_pOcclusionHint = static_cast<TRndVisualHintP_WeatherData*>(pRenderable->m_visualHints[RndThreadIndex()].GetFirstHintOfType(RND_VISUALHINT_WEATHER_DATA, RND_VISUALHINTLIFE_PERSISTENT));
 
+#ifndef _XBOX
 	s_pRainParticleSystem->Reset();
+#endif
 	m_pParticleMaterial->SetRenderable(pRenderable);
 
 	m_splash.OnMapLoad();
+
 
 
 

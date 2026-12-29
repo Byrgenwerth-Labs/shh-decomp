@@ -83,7 +83,7 @@ void TSplashParticleSystem::Reset() // FUNCTION: SHH 0x11184ef0 // FUNCTION: SHH
 	pParticle->m_vNext = 0;
 }
 
-void TSplashParticleSystem::Update(const float elapsedTime) // FUNCTION: SHH 0x11184f90 // STUB: SHH360 0x829a3010
+void TSplashParticleSystem::Update(const float elapsedTime) // FUNCTION: SHH 0x11184f90 // FUNCTION: SHH360 0x829a3010
 {
 	TSimpleParticleMaterial* pMaterialGroup = m_pMaterials;
 	while (pMaterialGroup)
@@ -184,27 +184,32 @@ void TRndRainSplash::Release() // FUNCTION: SHH 0x11185530 // FUNCTION: SHH360 0
 }
 
 
-void TRndRainSplash::OnMapUnload() // FUNCTION: SHH 0x11185630 // STUB: SHH360 0x829a2a30
+void TRndRainSplash::OnMapUnload() // FUNCTION: SHH 0x11185630 // FUNCTION: SHH360 0x829a2a30
 {
 	if (m_pParticleMaterial->m_pRenderable)
 	{
 		m_pParticleMaterial->m_pRenderable->MarkForDeletion();
 		m_pParticleMaterial->m_pRenderable = 0;
+#ifndef _XBOX
 		m_pParticleMaterial->Enable(false);
+#endif
 	}
 	m_pOcclusionHint = 0;
 
 }
 
 
-void TRndRainSplash::OnMapLoad() // FUNCTION: SHH 0x11185690 // STUB: SHH360 0x829a3ab0
+void TRndRainSplash::OnMapLoad() // FUNCTION: SHH 0x11185690 // FUNCTION: SHH360 0x829a3ab0
 {
 	TRndImmGeometry* pRenderable = TRndImmGeometry::Create(4, MAX_SPLASH_PARTICLES, 2, 3, static_cast<eRndCoordSystem>(0));
 	pRenderable->VisualHintPersist_WeatherData(TVector(0.0f, 0.0f, 0.0f), TVector2(0.0f, 0.0f));
 	pRenderable->SetRenderPassHint_Particles();
 	pRenderable->SetAsParticle();
+#ifndef _XBOX
 	s_pSplashParticleSystem->Reset();
+#endif
 	m_pParticleMaterial->SetRenderable(pRenderable);
+#ifndef _XBOX
 	for (unsigned int i = 0; i < MAX_SPLASH_PARTICLES; ++i)
 	{
 		TSplashParticle* pParticle = static_cast<TSplashParticle*>(m_pParticleMaterial->SpawnNewParticle());
@@ -225,17 +230,40 @@ void TRndRainSplash::OnMapLoad() // FUNCTION: SHH 0x11185690 // STUB: SHH360 0x8
 			pParticle->m_vSizeEnd = TRndWeatherManager::RandInRange(m_rainSplashSizeEndMin, m_rainSplashSizeEndMax);
 		}
 	}
+#endif
 	m_pOcclusionHint = static_cast<TRndVisualHintP_WeatherData*>(pRenderable->m_visualHints[RndThreadIndex()].GetFirstHintOfType(RND_VISUALHINT_WEATHER_DATA, RND_VISUALHINTLIFE_PERSISTENT));
 }
 
 
-bool TRndRainSplash::Init() // FUNCTION: SHH 0x11185900 // STUB: SHH360 0x829a3c10
+bool TRndRainSplash::Init() // FUNCTION: SHH 0x11185900 // FUNCTION: SHH360 0x829a3c10
 {
 	enum { SPLASH_BIAS_BUCKETS = 1024 };
 	s_pSplashParticleSystem = new TSplashParticleSystem(MAX_SPLASH_PARTICLES);
 	m_pMaterial = TRndMaterial_Particle::GetMaterial(RND_MATERIAL_PARTICLE_RAINSPLASH,
 		RND_PARTICLE_DEPTH_ENABLED, RND_PARTICLE_BLEND_ADD, RND_PARTICLE_SHADER_NORMAL);
 	m_pParticleMaterial = s_pSplashParticleSystem->RegisterMaterial(m_pMaterial, 0, TRndScene::GetDefaultWorldListID());
+#ifdef _XBOX
+	for (unsigned int i = 0; i < MAX_SPLASH_PARTICLES; ++i)
+	{
+		TSplashParticle* pParticle = static_cast<TSplashParticle*>(m_pParticleMaterial->SpawnNewParticle());
+		if (pParticle)
+		{
+			float lifetime = GetRandomLifetime();
+			s_SplashParticlePool[i] = pParticle;
+			pParticle->m_vRecipTotalLife = 1.0f / lifetime;
+			pParticle->m_vLifeLeft = lifetime;
+			pParticle->m_vPosition.x = -99999.0f;
+			pParticle->m_vPosition.y = -99999.0f;
+			pParticle->m_vPosition.z = -99999.0f;
+			pParticle->m_vRotation = 0;
+			pParticle->m_vColorStart.Set(static_cast<unsigned char>(m_rainSplashOpacity), 255, 255, 255);
+			pParticle->m_vColorEnd.Set(0, 255, 255, 255);
+			pParticle->m_vSize = 320;
+			pParticle->m_vSizeStart = m_rainSplashSizeStart;
+			pParticle->m_vSizeEnd = TRndWeatherManager::RandInRange(m_rainSplashSizeEndMin, m_rainSplashSizeEndMax);
+		}
+	}
+#endif
 	m_rainSplashBiasModels.Clear();
 	m_rainSplashBiasModels.SetDivisor(SPLASH_BIAS_BUCKETS);
 	return true;
@@ -358,7 +386,7 @@ bool TRndRainSplash::GetModelBiasedSpawnPoint(float& dx, float& dz) // FUNCTION:
 
 }
 
-bool TRndRainSplash::Tick(const TMatrix4& cameraMatrix, float elapsedTime) // FUNCTION: SHH 0x11186530 // STUB: SHH360 0x829a4510
+bool TRndRainSplash::Tick(const TMatrix4& cameraMatrix, float elapsedTime) // FUNCTION: SHH 0x11186530 // FUNCTION: SHH360 0x829a4510
 {
 
 	if (!m_texHandle.IsPtrValid() || !m_pParticleMaterial)
@@ -375,80 +403,53 @@ bool TRndRainSplash::Tick(const TMatrix4& cameraMatrix, float elapsedTime) // FU
 	TVector2 center(cameraMatrix.rl.x, cameraMatrix.rl.z);
 
 
-
 	float minX = center.x - gridRadiusW;
 	float minZ = center.y - gridRadiusH;
 	float maxX = center.x + gridRadiusW;
 	float maxZ = center.y + gridRadiusH;
-
-
 	s_prevGridArea = s_gridArea;
-
-
 	s_gridArea.x = minX;
 	s_gridArea.y = minZ;
 	s_gridArea.z = maxX;
 	s_gridArea.w = maxZ;
-
-
 	m_pOcclusionHint->SetGridCenter(cameraMatrix.rl);
 	m_pOcclusionHint->SetBlockableFlags(m_bBlockableByGeometry ? 0xd : 0);
-
-
 	unsigned int numFree = 0;
 	for (unsigned short i = 0; i < MAX_SPLASH_PARTICLES; ++i)
 	{
-
 		if (!s_SplashParticlePool[i] || s_SplashParticlePool[i]->m_vLifeLeft < 0.0f)
 		{
-
 			s_FreeParticleIndices[numFree++] = i;
 		}
 	}
-
-
-
-
-
 	for (unsigned int i = 0; i < numFree; ++i)
 	{
-
 		unsigned int freeParticleIndex = s_FreeParticleIndices[i];
-
-
 		TVectorP* pPoint = &s_SplashPointsArray[freeParticleIndex];
-
 		float spawnX = TRndWeatherManager::RandInRange(minX, maxX);
 		float spawnY = 0.0f;
 		float spawnZ = TRndWeatherManager::RandInRange(minZ, maxZ);
-
-
 		float randFloat = TRndWeatherManager::RandInRange(0.0f, 1.0f);
 		if (randFloat <= m_rainSplashSpawningCharacterBias)
 		{
 			GetModelBiasedSpawnPoint(spawnX, spawnZ);
 		}
-
-
 		pPoint->x = spawnX;
 		pPoint->y = spawnY;
 		pPoint->z = spawnZ;
 	}
-
-
-
 	for (unsigned int i = 0; i < numFree; ++i)
 	{
-
 		if (!ShouldWeSpawn())
 			continue;
-
-
 		TSplashParticle* simpleParticle = static_cast<TSplashParticle*>(m_pParticleMaterial->SpawnNewParticle());
 		if (!simpleParticle)
 		{
-
+#ifdef _XBOX
 			ASSERTMSG(FALSE, "We should have had some free particles here!");
+#else
+			ASSERTMSG(FALSE, "We should have had some free particles here!");
+#endif
 			break;
 		}
 
@@ -464,7 +465,11 @@ bool TRndRainSplash::Tick(const TMatrix4& cameraMatrix, float elapsedTime) // FU
 		float totalLife = GetRandomLifetime();
 
 
+#ifdef _XBOX
+		simpleParticle->m_vRecipTotalLife = 1.0f / totalLife;
+#else
 		simpleParticle->m_vRecipTotalLife = 1.0 / totalLife;
+#endif
 		simpleParticle->m_vLifeLeft = totalLife;
 		simpleParticle->m_vPosition = s_SplashPointsArray[freeParticleIndex];
 		simpleParticle->m_vPosition.y += 1.0f;
@@ -476,7 +481,11 @@ bool TRndRainSplash::Tick(const TMatrix4& cameraMatrix, float elapsedTime) // FU
 			dist = 1.0f;
 		else
 		{
+#ifdef _XBOX
+			dist = 1.0 - (dist - 300.0f) / 200.0f;
+#else
 			dist = 1.0f - (dist - 300.0f) / 200.0f;
+#endif
 
 			if (dist < 0.0f)
 				dist = 0.0f;

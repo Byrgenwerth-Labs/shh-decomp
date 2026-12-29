@@ -287,12 +287,18 @@ TSnowParticleSystem::TSnowParticleSystem(const unsigned short availableParticles
 
 
 
-void TSnowParticleSystem::Update(const float elapsedTime) // FUNCTION: SHH 0x11188850 // STUB: SHH360 0x829a4d18
+void TSnowParticleSystem::Update(const float elapsedTime) // FUNCTION: SHH 0x11188850 // FUNCTION: SHH360 0x829a4d18
 {
 	signed char (&motionTable)[64][64][2] = s_perlinTable;
+#ifdef _XBOX
+	float subWindSpeed = elapsedTime * 0.15625f;
+	float yVarSpeed = elapsedTime * 0.26953125f;
+	float windSpeed = elapsedTime * 230.0f;
+#else
 	float subWindSpeed = elapsedTime * 0.15625;
 	float yVarSpeed = elapsedTime * 0.26953125;
 	float windSpeed = elapsedTime * 230.0;
+#endif
 	{
 		TSimpleParticleMaterial* pMaterialGroup = m_pMaterials;
 		while (pMaterialGroup)
@@ -328,7 +334,11 @@ void TSnowParticleSystem::Update(const float elapsedTime) // FUNCTION: SHH 0x111
 								pParticle->m_vPosition.x = x + subWindSpeed * sinom + wx;
 								pParticle->m_vPosition.z = z + subWindSpeed * cosom + wz;
 								pParticle->m_vPosition.y += yVarSpeed * sinom + wy;
+#ifdef _XBOX
+								vertices.SetPointSprite(pParticle->m_vPosition, pParticle->m_vColor, pParticle->m_vSize / 32.0f);
+#else
 								vertices.SetPointSprite(pParticle->m_vPosition, pParticle->m_vColor, pParticle->m_vSize / 32.0);
+#endif
 								vertices.Next();
 							}
 						}
@@ -562,28 +572,33 @@ TRndWeatherSnow::~TRndWeatherSnow() // FUNCTION: SHH 0x111895c0 // FUNCTION: SHH
 }
 
 
-void TRndWeatherSnow::OnMapUnload() // FUNCTION: SHH 0x11189620 // STUB: SHH360 0x829a4be0
+void TRndWeatherSnow::OnMapUnload() // FUNCTION: SHH 0x11189620 // FUNCTION: SHH360 0x829a4be0
 {
 	if (m_pParticleMaterial->m_pRenderable)
 	{
 	    m_pParticleMaterial->m_pRenderable->MarkForDeletion();
 	    m_pParticleMaterial->m_pRenderable = 0;
+#ifndef _XBOX
 	    m_pParticleMaterial->Enable(false);
+#endif
 	}
 	m_pOcclusionHint = 0;
 
 }
 
 
-void TRndWeatherSnow::OnMapLoad() // FUNCTION: SHH 0x11189680 // STUB: SHH360 0x829a5d88
+void TRndWeatherSnow::OnMapLoad() // FUNCTION: SHH 0x11189680 // FUNCTION: SHH360 0x829a5d88
 {
 	TRndImmGeometry* pGeometry = TRndImmGeometry::Create(4, 1000, 2, 3, static_cast<eRndCoordSystem>(0));
 	pGeometry->VisualHintPersist_WeatherData(TVector(0.0f, 0.0f, 0.0f), TVector2(0.0f, 0.0f));
 	pGeometry->SetRenderPassHint_Particles();
 	pGeometry->SetAsParticle();
+#ifndef _XBOX
 	g_pSnowParticleSystem->Reset();
+#endif
 	m_pParticleMaterial->SetRenderable(pGeometry);
 
+#ifndef _XBOX
 	for (unsigned int i = 0; i < 1000; ++i)
 	{
 		TSimpleParticle* pParticle = m_pParticleMaterial->SpawnNewParticle();
@@ -595,6 +610,7 @@ void TRndWeatherSnow::OnMapLoad() // FUNCTION: SHH 0x11189680 // STUB: SHH360 0x
 			pParticle->m_vSize = static_cast<unsigned int>(GetSnowSize());
 		}
 	}
+#endif
 	m_pOcclusionHint = static_cast<TRndVisualHintP_WeatherData*>(pGeometry->m_visualHints[RndThreadIndex()].GetFirstHintOfType(RND_VISUALHINT_WEATHER_DATA, RND_VISUALHINTLIFE_PERSISTENT));
 }
 
@@ -615,7 +631,7 @@ void TRndWeatherSnow::Release() // FUNCTION: SHH 0x11189870 // FUNCTION: SHH360 
 }
 
 
-bool TRndWeatherSnow::Init() // FUNCTION: SHH 0x11189930 // STUB: SHH360 0x829a65c8
+bool TRndWeatherSnow::Init() // FUNCTION: SHH 0x11189930 // FUNCTION: SHH360 0x829a65c8
 {
 	enum { MAX_SNOW_PARTICLES = 1000 };
 
@@ -624,6 +640,19 @@ bool TRndWeatherSnow::Init() // FUNCTION: SHH 0x11189930 // STUB: SHH360 0x829a6
 	m_pMaterial = TRndMaterial_Particle::GetMaterial(RND_MATERIAL_PARTICLE_SNOW,
 		RND_PARTICLE_DEPTH_ENABLED, RND_PARTICLE_BLEND_AVERAGE, RND_PARTICLE_SHADER_NORMAL);
 	m_pParticleMaterial = g_pSnowParticleSystem->RegisterMaterial(m_pMaterial, 0, TRndScene::GetDefaultWorldListID());
+#ifdef _XBOX
+	for (unsigned int i = 0; i < MAX_SNOW_PARTICLES; ++i)
+	{
+		TSimpleParticle* pParticle = m_pParticleMaterial->SpawnNewParticle();
+		if (pParticle)
+		{
+			pParticle->m_vLifeLeft = 0.0f;
+			pParticle->m_vPosition.Set(-99999.0f, -99999.0f, -99999.0f);
+			pParticle->m_vColor.Set(130, 255, 255, 255);
+			pParticle->m_vSize = static_cast<unsigned int>(GetSnowSize());
+		}
+	}
+#endif
 	return true;
 
 
@@ -674,7 +703,7 @@ inline float TRndWeatherSnow::GetSnowSize() const // FUNCTION: SHH 0x1118a8f0 //
 
 inline float TRndWeatherSnow::GetSnowGravity() const
 {
-	return TRndWeatherManager::RandInRange(m_snowGravityMin, m_snowGravityMax) * 40.0;
+	return TRndWeatherManager::RandInRange(m_snowGravityMin, m_snowGravityMax) * TRndScalar(40.0);
 }
 
 inline float TRndWeatherSnow::GetSnowDensity() const
@@ -712,8 +741,8 @@ bool TRndWeatherSnow::Tick(const TMatrix4& cameraMatrix, float elapsedTime) // F
 		length = minLength;
 	const float minLifeTime = m_snowLifeSpanMin;
 	const float maxLifeTime = m_snowLifeSpanMax;
-	const float maxParticlesPerFrame = 1000.0 / ((maxLifeTime + minLifeTime) * 30.0 * 0.5);
-	const float spawnBalance = maxParticlesPerFrame * 30.0;
+	const float maxParticlesPerFrame = TRndScalar(1000.0) / ((maxLifeTime + minLifeTime) * TRndScalar(30.0) * TRndScalar(0.5));
+	const float spawnBalance = maxParticlesPerFrame * TRndScalar(30.0);
 	m_pOcclusionHint->SetGridCenter(cameraMatrix.rl);
 	m_pOcclusionHint->SetBlockableFlags(m_bBlockableByGeometry ? 1 : 0);
 	m_numToLaunch += elapsedTime * spawnBalance * GetSnowDensity();

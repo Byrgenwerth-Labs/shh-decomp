@@ -339,7 +339,7 @@ TRndFont::~TRndFont() // FUNCTION: SHH 0x10fdcbb0 // FUNCTION: SHH360 0x8281f2e0
 
 
 
-inline void TRndFont::CreateFontMaterial() // FUNCTION: SHH 0x10fdf830 // FUNCTION: SHH360 0x8281c520
+RND_FORCEINLINE void TRndFont::CreateFontMaterial() // FUNCTION: SHH 0x10fdf830 // FUNCTION: SHH360 0x8281c520
 {
 	if (!s_pMaterial.IsPtrValid())
 	{
@@ -391,7 +391,7 @@ void TRndFont::ShutDown() // FUNCTION: SHH 0x10fdcdc0 // FUNCTION: SHH360 0x8281
 }
 
 
-TRndFont::TRndFont(TResource<TRndTexture>& pTexture, float kerning, float masterScale, int numChars, int charWidth, int charHeight, int numCharsPerLine) // FUNCTION: SHH 0x10fdce90 // Font construction needs the retail material helper and initializer frame. // STUB: SHH360 0x82824c78
+TRndFont::TRndFont(TResource<TRndTexture>& pTexture, float kerning, float masterScale, int numChars, int charWidth, int charHeight, int numCharsPerLine) // FUNCTION: SHH 0x10fdce90 // FUNCTION: SHH360 0x82824c78
 {
 	CreateFontMaterial();
 	Set(pTexture, kerning, masterScale, s_fonts.Length(), numChars, charWidth, charHeight, numCharsPerLine);
@@ -399,7 +399,7 @@ TRndFont::TRndFont(TResource<TRndTexture>& pTexture, float kerning, float master
 }
 
 
-TRndFont::TRndFont(TResource<TRndTexture>& pTexture, const char* pFilename, float masterScale) // FUNCTION: SHH 0x10fdcf40 // STUB: SHH360 0x82824ee0
+TRndFont::TRndFont(TResource<TRndTexture>& pTexture, const char* pFilename, float masterScale) // FUNCTION: SHH 0x10fdcf40 // FUNCTION: SHH360 0x82824ee0
 {
 
 	TTextReaderParams textparams(" ", "", " ", "");

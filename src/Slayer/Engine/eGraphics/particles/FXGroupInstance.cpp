@@ -292,7 +292,7 @@ bool TFXGroupInstance::SetupMatrixSeries() // FUNCTION: SHH 0x10fef0e0 // FUNCTI
 }
 
 
-void TFXGroupInstance::RenderSetup(bool bDrawBoundSphere, const TMatrix4& tmCamera, const TMatrix4& tmObject, bool bRenderParticleAxis, float fParticleAxisSize) // FUNCTION: SHH 0x10fef140 // STUB: SHH360 0x8282ef68
+void TFXGroupInstance::RenderSetup(bool bDrawBoundSphere, const TMatrix4& tmCamera, const TMatrix4& tmObject, bool bRenderParticleAxis, float fParticleAxisSize) // FUNCTION: SHH 0x10fef140 // FUNCTION: SHH360 0x8282ef68
 {
 	if (IEngine()->pDynamicParams && !IEngine()->pDynamicParams->conRenderOptions.particleSynth)
 		return;
@@ -302,16 +302,16 @@ void TFXGroupInstance::RenderSetup(bool bDrawBoundSphere, const TMatrix4& tmCame
 
 		if (bDrawBoundSphere && m_boundSphere.m_radius != 0.0f)
 		{
+#ifdef _XBOX
+			TMatrix4 tmPosition;
+			tmPosition.Identity();
+#else
 			TMatrix4 tmPosition(true);
+#endif
 			tmPosition.rl = TVector(m_boundSphere.m_center);
 			TRnd3DPrim::Sphere(tmPosition, m_boundSphere.m_radius, TRGBA(1.0f, 0.0f, 1.0f, 0.0f), 5, 5, true, false, -1);
 		}
-
-
 		TParticleRenderAttributes aRenderAttribs; // The original constructs the attributes without using them.
-
-
-
 
 		float fCameraDistanceFade = 1.0f;
 		float fCameraAngleFade = 1.0f;
@@ -398,12 +398,12 @@ void TFXGroupInstance::RenderSetup(bool bDrawBoundSphere, const TMatrix4& tmCame
 
 		fCameraDistanceFade *= fCameraAngleFade;
 		fCameraDistanceFade = fCameraDistanceFade * m_fGroupAlphaMultiplier + m_fGroupAlphaAdd;
-
-
-
+#ifdef _XBOX
+		ASSERTMSG((fCameraDistanceFade >= 0.0f) && (fCameraDistanceFade <= 1.0f), TString("0.0f < fFade < 1.0f"));
+#else
 
 		ASSERTMSG((fCameraDistanceFade >= 0.0f) && (fCameraDistanceFade <= 1.0f), TString("0.0f < fFade < 1.0f"));
-
+#endif
 		if (fCameraDistanceFade <= 0.0f)
 			return;
 
@@ -452,20 +452,20 @@ void TFXGroupInstance::RenderSetup(bool bDrawBoundSphere, const TMatrix4& tmCame
 
 		if (!m_pFxGroup->m_renderListFlags.Flags())
 		{
+#ifdef _XBOX
+			if (m_pFxGroup->GetNumParticles() && !m_paGroup->UseUIList())
+				m_pFxGroup->AddToRenderList(TRndScene::GetDefaultWorldListID());
+			else if (m_pFxGroup->GetNumParticles() && m_paGroup->UseUIList())
+				m_pFxGroup->AddToRenderList(TRndScene::GetDefaultScreenFXListID());
+#else
 			if (m_pFxGroup->m_particle[0].Length() && !m_paGroup->UseUIList())
 				m_pFxGroup->AddToRenderList(TRndScene::GetDefaultWorldListID());
 			else if (m_pFxGroup->m_particle[0].Length() && m_paGroup->UseUIList())
 				m_pFxGroup->AddToRenderList(TRndScene::GetDefaultScreenFXListID());
+#endif
 		}
 		TParticleSynthSlayerInterface::SetParticleGroup(0);
 		TParticleSynthInterface::GetInterface()->SetMatrixSeries(0, 0);
-
-
-
-
-
-
-
 
 
 
@@ -656,7 +656,7 @@ void TFXGroupInstance::ActivateParticleInstance(int iInstance, TFXEventMapper* p
 	{
 		m_dInstanceArray[iInstance]->ChangeState(TFXInstance::FXACTIVATE, pEventMapper->m_Start.m_fTime);
 	}
-}void TFXGroupInstance::SendEvent(const TFXEvent& aEvent) // FUNCTION: SHH 0x10ff0b10 // STUB: SHH360 0x8282fcb0
+}void TFXGroupInstance::SendEvent(const TFXEvent& aEvent) // FUNCTION: SHH 0x10ff0b10 // FUNCTION: SHH360 0x8282fcb0
 {
 	bool bCreated = false;
 	m_aState = aEvent.m_msg;
@@ -723,7 +723,11 @@ void TFXGroupInstance::ActivateParticleInstance(int iInstance, TFXEventMapper* p
 
 						if (m_aState == pEventMap->m_Drop.m_nMsg)
 						{
+#ifdef _XBOX
+							TMatrix4 tmIdentity;
+#else
 							TMatrix4 tmIdentity(false);
+#endif
 							m_dInstanceArray[i]->Reset(tmIdentity);
 							m_dInstanceArray[i]->SetLockInstanceTime(pEventMap->m_Drop.m_fTime);
 						}
@@ -746,10 +750,6 @@ void TFXGroupInstance::ActivateParticleInstance(int iInstance, TFXEventMapper* p
 			break;
 	}
 }
-
-
-
-
 
 
 

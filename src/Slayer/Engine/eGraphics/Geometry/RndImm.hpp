@@ -473,7 +473,7 @@ RND_FORCEINLINE void TRndImmStreamAPI::SetAttribute(TRndVtxAttributeUsage usage,
 
 
 
-inline void TRndImmStreamAPI::SetPointSprite(const TVectorP& pos, const TColor& color, float size)
+RND_FORCEINLINE void TRndImmStreamAPI::SetPointSprite(const TVectorP& pos, const TColor& color, float size)
 {
 	ASSERT(m_pBuffer);
 	SetPosition(pos.x, pos.y, pos.z);

@@ -21,9 +21,9 @@ enum { HULL_IS_SPHERE = 0x4 };
 
 
 
-
-
-
+#ifdef _XBOX
+__forceinline
+#endif
 ePlaneClipTest TRndConvexHull::TestSphere(const TVector& centre, const float radius, unsigned char& coherencyTest) const // FUNCTION: SHH 0x110e7910 // FUNCTION: SHH360 0x829105c8
 {
 	ePlaneClipTest visibility = VISIBILITY_FULL;
@@ -89,7 +89,7 @@ ePlaneClipTest TRndConvexHull::TestSphere(const TVector& centre, const float rad
 
 
 
-inline ePlaneClipTest TRndConvexHull::TestPointsWithPlane(const TVector* pCorner, const int numPoints, TPlane& plane) const
+RND_FORCEINLINE ePlaneClipTest TRndConvexHull::TestPointsWithPlane(const TVector* pCorner, const int numPoints, TPlane& plane) const
 {
 	int outsideCount = 0;
 	int remaining = numPoints;
@@ -110,7 +110,7 @@ inline ePlaneClipTest TRndConvexHull::TestPointsWithPlane(const TVector* pCorner
 
 
 
-ePlaneClipTest TRndConvexHull::TestPoints(const TVector* pPoints, const int numPoints, unsigned char& coherencyTest) const // FUNCTION: SHH 0x110e4dc0 // STUB: SHH360 0x829107b0
+ePlaneClipTest TRndConvexHull::TestPoints(const TVector* pPoints, const int numPoints, unsigned char& coherencyTest) const // FUNCTION: SHH 0x110e4dc0 // FUNCTION: SHH360 0x829107b0
 {
 	ePlaneClipTest result = VISIBILITY_FULL;
 	TPlane* pPlane = m_pPlanes;
@@ -153,7 +153,7 @@ ePlaneClipTest TRndConvexHull::TestPoints(const TVector* pPoints, const int numP
 
 
 
-ePlaneClipTest TRndConvexHull::TestBox(TVector* pTestBox, unsigned char& coherencyTest) const // FUNCTION: SHH 0x110e4f80 // STUB: SHH360 0x82910910
+ePlaneClipTest TRndConvexHull::TestBox(TVector* pTestBox, unsigned char& coherencyTest) const // FUNCTION: SHH 0x110e4f80 // FUNCTION: SHH360 0x82910910
 {
 	ePlaneClipTest result = VISIBILITY_FULL;
 	TPlane* pPlane = m_pPlanes;
@@ -196,7 +196,7 @@ ePlaneClipTest TRndConvexHull::TestBox(TVector* pTestBox, unsigned char& coheren
 
 
 
-ePlaneClipTest TRndConvexHull::TestBox(const TBoundBox& box, unsigned char& coherencyTest) const // FUNCTION: SHH 0x110e5140 // STUB: SHH360 0x829115b0
+ePlaneClipTest TRndConvexHull::TestBox(const TBoundBox& box, unsigned char& coherencyTest) const // FUNCTION: SHH 0x110e5140 // FUNCTION: SHH360 0x829115b0
 {
 	if (m_planeFlags & HULL_IS_SPHERE)
 	{
@@ -260,7 +260,7 @@ ePlaneClipTest TRndConvexHull::TestBox(const TBoundBox& box, unsigned char& cohe
 
 
 
-ePlaneClipTest TRndConvexHull::TestLocalBox(const TMatrix4& worldMatrix, const TBoundBox& box, unsigned char& coherencyTest) const // FUNCTION: SHH 0x110e5710 // STUB: SHH360 0x829117a8
+ePlaneClipTest TRndConvexHull::TestLocalBox(const TMatrix4& worldMatrix, const TBoundBox& box, unsigned char& coherencyTest) const // FUNCTION: SHH 0x110e5710 // FUNCTION: SHH360 0x829117a8
 {
 	if (m_planeFlags & HULL_IS_SPHERE)
 	{
@@ -330,11 +330,16 @@ ePlaneClipTest TRndConvexHull::TestSphere(const TBoundSphere& sphere, unsigned c
 }
 
 
-ePlaneClipTest TRndConvexHull::TestLocalSphere(const TMatrix4& worldMatrix, const TBoundSphere& sphere, unsigned char& coherencyTest) const // FUNCTION: SHH 0x110e5f70 // STUB: SHH360 0x82910bc0
+ePlaneClipTest TRndConvexHull::TestLocalSphere(const TMatrix4& worldMatrix, const TBoundSphere& sphere, unsigned char& coherencyTest) const // FUNCTION: SHH 0x110e5f70 // FUNCTION: SHH360 0x82910bc0
 {
 	TVector worldCenter;
+#ifdef _XBOX
+	Matrix4Transform(&worldCenter, &worldMatrix, &sphere.GetCenter());
+	return TestSphere(worldCenter, sphere.m_radius, coherencyTest);
+#else
 	Matrix4Transform(&worldCenter, &worldMatrix, &TVector(sphere.m_center));
 	return TestSphere(TVector(worldCenter), sphere.m_radius, coherencyTest);
+#endif
 }
 
 

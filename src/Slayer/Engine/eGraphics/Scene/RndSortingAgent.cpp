@@ -1481,7 +1481,7 @@ void TRndSortingAgent::AssignLightBatch(TRndStaticRenderable* pRenderable) // FU
 }
 
 
-inline TRndLight* TRndSortingAgent::CalculateModelLightValidity(TRndDynamicRenderable* pParent, TRndLight* pValidLight, TRndLight* pDefaultCurrentLight, unsigned int lightExclusionFlags, const TRndSMData& zeroMask, float& sunStrength, unsigned int& shadowCasterExclusion) // FUNCTION: SHH 0x1113f5e0 // STUB: SHH360 0x829577f8
+inline TRndLight* TRndSortingAgent::CalculateModelLightValidity(TRndDynamicRenderable* pParent, TRndLight* pValidLight, TRndLight* pDefaultCurrentLight, unsigned int lightExclusionFlags, const TRndSMData& zeroMask, float& sunStrength, unsigned int& shadowCasterExclusion) // FUNCTION: SHH 0x1113f5e0 // FUNCTION: SHH360 0x829577f8
 {
 	const TRndSMData* pLightReceiverExclusionFlags = pParent->GetLightReceiverExclusionFlags();
 	const TRndSMData* pShadowCasterExclusionFlags = pParent->GetShadowCasterExclusionFlags();
@@ -1507,7 +1507,11 @@ inline TRndLight* TRndSortingAgent::CalculateModelLightValidity(TRndDynamicRende
 	}
 	if (pDefaultCurrentLight)
 	{
+#ifdef _XBOX
+		const unsigned int stateFlags = pParent->m_stateFlags.m_flags[RndThreadIndex()].m_sumFlags;
+#else
 		const unsigned int stateFlags = pParent->m_stateFlags.m_flags[0].m_sumFlags;
+#endif
 		if (!(stateFlags & s_defaultLightingFlags) || (stateFlags & lightExclusionFlags))
 		{
 			pDefaultCurrentLight = 0;

@@ -587,7 +587,7 @@ inline TRndVisualHintP_AddLight* TRndRenderable::VisualHintPersist_Light(const T
 	m_visualHints[RndThreadIndex()].Add(pHint);
 	return pHint;
 }
-inline TRndVisualHintP_AddLight* TRndDynamicRenderable::GetRadianceHint()
+RND_FORCEINLINE TRndVisualHintP_AddLight* TRndDynamicRenderable::GetRadianceHint()
 {
 	TRndVisualHintQueue& queue = m_visualHints[RndThreadIndex()].GetQueue(RND_VISUALHINTLIFE_PERSISTENT);
 	TRndVisualHint* pHint = queue.m_pNext;

@@ -25,9 +25,9 @@ THashMulti<TRndClothMeshInterface::TRndClothSharedResource> TRndClothMeshInterfa
 #include "RndGeometry.h"
 #include "RndMesh.h"
 #include "rndModel.h"
-
-
-
+#ifdef _XBOX
+#include "RndModel.hpp"
+#endif
 
 
 
@@ -2417,7 +2417,7 @@ template void TArray<TRndClothMeshData_Capsule*>::Erase(TRndClothMeshData_Capsul
 
 
 
-void TRndClothMesh::UpdateExternalCollisionLists(TRndClothDeferredJob* pRootJob, TRndCapsuleContainer* pCapsules) // FUNCTION: SHH 0x11038690 // STUB: SHH360 0x828561e0
+void TRndClothMesh::UpdateExternalCollisionLists(TRndClothDeferredJob* pRootJob, TRndCapsuleContainer* pCapsules) // FUNCTION: SHH 0x11038690 // FUNCTION: SHH360 0x828561e0
 {
 	TRndCapsuleContainer* pCurrentCapsule = pCapsules;
 	while (pCurrentCapsule)
@@ -2475,7 +2475,11 @@ void TRndClothMesh::UpdateExternalCollisionLists(TRndClothDeferredJob* pRootJob,
 		{
 			TRndModel* pCurrentModel = pCurrentCapsule->m_pModel;
 			TBoundBox modelBoundBox;
+#ifdef _XBOX
+			pCurrentModel->GetBoundBox(modelBoundBox);
+#else
 			modelBoundBox = *pCurrentModel->GetBoundingBox();
+#endif
 			modelBoundBox.SetOrigin(pCurrentModel->GetWorldTransform().rl);
 			TBoundBox clothGeometryBoundBox = pCurrentJob->m_pGeometry->m_boundData.m_boundBox;
 			clothGeometryBoundBox.SetOrigin(pCurrentJob->m_pParentRenderable->GetWorldTransform().rl);

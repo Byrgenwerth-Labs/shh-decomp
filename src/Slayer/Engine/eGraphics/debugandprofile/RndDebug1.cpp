@@ -14,7 +14,7 @@
 #include "../../../Standard/StdMathTrig.h"
 #include "../Helpers/RndFont.h"
 #include <stdio.h>
-void TRndDebug::DrawLightFrustum(TRndLight* pLight, const TRGBA& debugCol) // FUNCTION: SHH 0x11027da0 // STUB: SHH360 0x82851128
+void TRndDebug::DrawLightFrustum(TRndLight* pLight, const TRGBA& debugCol) // FUNCTION: SHH 0x11027da0 // FUNCTION: SHH360 0x82851128
 {
 	if (pLight->m_technique == RND_LIGHT_TECHNIQUE_PROJECTOR)
 	{
@@ -56,7 +56,11 @@ void TRndDebug::DrawLightFrustum(TRndLight* pLight, const TRGBA& debugCol) // FU
 	else
 	{
 		TRndPixelLight* pPixelLight = static_cast<TRndPixelLight*>(pLight);
+#ifdef _XBOX
+		const TRndColor& lightCol = pPixelLight->m_color[RndOutBufferIndex];
+#else
 		const TRndColor& lightCol = pPixelLight->GetColor();
+#endif
 		bool bIsCharacterOnly = ((pPixelLight->m_flags & RND_LIGHT_FLAG_AFFECTSCHARACTERS) == RND_LIGHT_FLAG_AFFECTSCHARACTERS) ? 1 : 0;
 		TRGBA colSpot;
 		TRGBA colOmni;
@@ -75,9 +79,15 @@ void TRndDebug::DrawLightFrustum(TRndLight* pLight, const TRGBA& debugCol) // FU
 		if (pPixelLight->m_type == RND_LIGHT_SPOT)
 		{
 			TRGBA rgbaInner(1.0f, colSpot.r, colSpot.g, colSpot.b);
+#ifdef _XBOX
+			TRGBA rgbaOuter(1.0f, colSpot.r * 0.5f, colSpot.g * 0.5f, colSpot.b * 0.5f);
+			DrawSpotVertexLight(reinterpret_cast<const TRndVertexLight*>(pPixelLight), pPixelLight->m_innerAngle * 57.29578f, rgbaInner);
+			DrawSpotVertexLight(reinterpret_cast<const TRndVertexLight*>(pPixelLight), pPixelLight->GetFOV() * 57.29578f, rgbaOuter);
+#else
 			TRGBA rgbaOuter(1.0f, colSpot.r * 0.5, colSpot.g * 0.5, colSpot.b * 0.5);
 			DrawSpotVertexLight(reinterpret_cast<const TRndVertexLight*>(pPixelLight), pPixelLight->m_innerAngle * double(float(180.0 / 3.14159265358979323846)), rgbaInner);
 			DrawSpotVertexLight(reinterpret_cast<const TRndVertexLight*>(pPixelLight), pPixelLight->GetFOV() * double(float(180.0 / 3.14159265358979323846)), rgbaOuter);
+#endif
 		}
 	}
 
@@ -101,7 +111,11 @@ void TRndDebug::DrawLightFrustum(TRndLight* pLight, const TRGBA& debugCol) // FU
 
 void TRndDebug::DrawLightName(TRndCamera* pCamera, TRndLight* pLight, const TRGBA& debugCol) // FUNCTION: SHH 0x11028450 // STUB: SHH360 0x8284e5e8
 {
+#ifdef _XBOX
+	const TRndColor& lightCol = pLight->m_color[RndOutBufferIndex];
+#else
 	const TRndColor& lightCol = pLight->GetColor();
+#endif
 	TVector position;
 	TRGBA col;
 
@@ -281,16 +295,24 @@ void TRndDebug::GetLookAtMatrix(const TVector& vPos, const TVector& vDir, TMatri
 
 
 
-void TRndDebug::DrawSpotVertexLight(const TRndVertexLight* pRndVertexLight) // FUNCTION: SHH 0x11028f30 // STUB: SHH360 0x82851520
+void TRndDebug::DrawSpotVertexLight(const TRndVertexLight* pRndVertexLight) // FUNCTION: SHH 0x11028f30 // FUNCTION: SHH360 0x82851520
 {
+#ifdef _XBOX
+	const TRndColor& rgbLight = pRndVertexLight->m_color[RndOutBufferIndex];
+#else
 	const TRndColor& rgbLight = pRndVertexLight->GetColor();
+#endif
 	TRGBA rgbaInner(1.0f, rgbLight.r, rgbLight.g, rgbLight.b);
+#ifdef _XBOX
+	TRGBA rgbaOuter(1.0f, rgbLight.r * 0.5f, rgbLight.g * 0.5f, rgbLight.b * 0.5f);
+#else
 	TRGBA rgbaOuter(1.0f, static_cast<float>(rgbLight.r * 0.5), static_cast<float>(rgbLight.g * 0.5), static_cast<float>(rgbLight.b * 0.5));
+#endif
 	DrawSpotVertexLight(pRndVertexLight, pRndVertexLight->m_innerAngle, rgbaInner);
 	DrawSpotVertexLight(pRndVertexLight, const_cast<TRndVertexLight*>(pRndVertexLight)->GetOuter(), rgbaOuter);
 }
 
-void TRndDebug::DrawSpotVertexLight(const TRndVertexLight* pRndVertexLight, float fAngle, const TRGBA& rgbaColor) // FUNCTION: SHH 0x11029050 // STUB: SHH360 0x828502d0
+void TRndDebug::DrawSpotVertexLight(const TRndVertexLight* pRndVertexLight, float fAngle, const TRGBA& rgbaColor) // FUNCTION: SHH 0x11029050 // FUNCTION: SHH360 0x828502d0
 {
 	float fRange = pRndVertexLight->GetFarClip();
 	TVector m_vCirclePosList[32];
@@ -356,7 +378,11 @@ void TRndDebug::DrawSpotVertexLight(const TRndVertexLight* pRndVertexLight, floa
 		dPoint.Add(vPos2);
 	}
 
+#ifdef _XBOX
+	for (int ii = 0, nTotal = MathRange(5, (fAngle / 3.1415927f) * 32.0f, 32.0f); ii < nTotal; ii++)
+#else
 	for (int ii = 0, nTotal = MathRange(5, fAngle / 3.1415927f * 32, 32.0f); ii < nTotal; ii++)
+#endif
 	{
 		float fArc1 = fAngle * ii / nTotal - fHalfAngle;
 		float fArc2 = fAngle * (ii + 1) / nTotal - fHalfAngle;
