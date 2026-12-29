@@ -9,7 +9,7 @@
 #include "../../SrcCore/GCore/AIAttributes.h"
 #include "SHV_SequenceCategories.h"
 // FUNCTION: SHH 0x10962f20 ?Construct@?$TScriptCharacterDefImpl@Uchar_script_Feral@@@scripting@@UAEPAUTScriptCharacter@2@XZ // STUB: SHH360 0x82cd82a8
-static scripting::TScriptCharacterDefImpl<char_script_Feral> tmp_cs_Feral_("Feral"); bool char_script_Feral::m_unDeadStripped; SCRIPT_CHARACTER_CLASS_INFO(char_script_Feral) // FUNCTION: SHH 0x1095f680 // FUNCTION: SHH 0x1095f700 // FUNCTION: SHH360 0x82cd8768 // FUNCTION: SHH360 0x82cd9fc0
+static scripting::TScriptCharacterDefImpl<char_script_Feral> tmp_cs_Feral_("Feral"); bool char_script_Feral::m_unDeadStripped; SCRIPT_CHARACTER_CLASS_INFO(char_script_Feral) // FUNCTION: SHH 0x1095f680 // FUNCTION: SHH 0x1095f700 // FUNCTION: SHH360 0x82cd8768 // FUNCTION: SHH360 0x82cd9fc0 // FUNCTION: SHH360 0x82cd81a0
 	m_classInfo->m_attackTable.Add("a_Feral");
 	m_classInfo->m_reactionTable.Add("r_Feral");
 	m_classInfo->m_dodgeTable.Add("d_Feral");
@@ -25,11 +25,11 @@ static scripting::TScriptCharacterDefImpl<char_script_Feral> tmp_cs_Feral_("Fera
 void char_script_Feral::AddStates() // FUNCTION: SHH 0x1095f7c0 // FUNCTION: SHH360 0x82cd9038
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Feral);
-	TScriptState_interaction<char_script_Feral>* new_state_interaction = new TScriptState_interaction<char_script_Feral>(this); AddState(new_state_interaction);
-	TScriptState_feral_idle<char_script_Feral>* new_state_feral_idle = new TScriptState_feral_idle<char_script_Feral>(this); AddState(new_state_feral_idle);
-	TScriptState_feral_navigation<char_script_Feral>* new_state_feral_navigation = new TScriptState_feral_navigation<char_script_Feral>(this); AddState(new_state_feral_navigation);
-	TScriptState_feral_stalk<char_script_Feral>* new_state_feral_stalk = new TScriptState_feral_stalk<char_script_Feral>(this); AddState(new_state_feral_stalk);
-	TScriptState_nightmare_death<char_script_Feral>* new_state_nightmare_death = new TScriptState_nightmare_death<char_script_Feral>(this); AddState(new_state_nightmare_death);
+	TScriptState_interaction<char_script_Feral>* new_state_interaction = new TScriptState_interaction<char_script_Feral>(this); AddState(new_state_interaction); // FUNCTION: SHH360 0x82cd87d8 // FUNCTION: SHH360 0x82cd89f8
+	TScriptState_feral_idle<char_script_Feral>* new_state_feral_idle = new TScriptState_feral_idle<char_script_Feral>(this); AddState(new_state_feral_idle); // FUNCTION: SHH360 0x82cd8a40 // FUNCTION: SHH360 0x82cd8b00
+	TScriptState_feral_navigation<char_script_Feral>* new_state_feral_navigation = new TScriptState_feral_navigation<char_script_Feral>(this); AddState(new_state_feral_navigation); // FUNCTION: SHH360 0x82cd8b10 // FUNCTION: SHH360 0x82cd8be0
+	TScriptState_feral_stalk<char_script_Feral>* new_state_feral_stalk = new TScriptState_feral_stalk<char_script_Feral>(this); AddState(new_state_feral_stalk); // FUNCTION: SHH360 0x82cd8bf0 // FUNCTION: SHH360 0x82cd8da0
+	TScriptState_nightmare_death<char_script_Feral>* new_state_nightmare_death = new TScriptState_nightmare_death<char_script_Feral>(this); AddState(new_state_nightmare_death); // FUNCTION: SHH360 0x82cd8db0 // FUNCTION: SHH360 0x82cd8e88
 
 }
 void char_script_Feral::InitCollision() // FUNCTION: SHH 0x1095fac0 // STUB: SHH360 0x82cd7d50
@@ -116,7 +116,7 @@ void char_script_Feral::StartFX() // FUNCTION: SHH 0x109603a0 // FUNCTION: SHH36
 void char_script_Feral::StopFX() // FUNCTION: SHH 0x109603c0 // FUNCTION: SHH360 0x82cd8020
 { parent::StopFX(); SCRIPT_CHARACTER_CONTEXT(char_script_Feral); }
 
-void char_script_Feral::TickScript(float elapsed) // FUNCTION: SHH 0x109603e0 // STUB: SHH360 0x82cd9c30
+void char_script_Feral::TickScript(float elapsed) // FUNCTION: SHH 0x109603e0 // FUNCTION: SHH360 0x82cd9c30
 {
 	parent::TickScript(elapsed); SCRIPT_CHARACTER_CONTEXT(char_script_Feral);
 	if (c.IsSqCat(TBitField<96>(_sqcat_knockedfacedown, _sqcat_knockdown), -1))
@@ -256,3 +256,8 @@ void char_script_Feral::HandleWoundDamageType(bool& bHandled, EAICharClass& atta
 // FUNCTION: SHH 0x10962ea0 ??_G?$TScriptState_nightmare_death@Uchar_script_Feral@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82cd8fb8
 // FUNCTION: SHH 0x10962ee0 ??_G?$TScriptStateImpl@Uchar_script_Feral@@@scripting@@UAEPAXI@Z // FUNCTION: SHH360 0x82cd8380
 // FUNCTION: SHH 0x109637b0 ??_Echar_script_Feral@@UAEPAXI@Z // STUB: SHH360 0x82cd8708
+
+// FUNCTION: SHH360 0x82cd8340 ??1?$TScriptStateImpl@Uchar_script_Feral@@@scripting@@UAA@XZ
+// FUNCTION: SHH360 0x82cd8350 ??0?$TScriptStateImpl@Uchar_script_Feral@@@scripting@@QAA@PAUchar_script_Feral@@PBDIH@Z
+// FUNCTION: SHH360 0x82cd83c8 ?GetRTTIName@?$TScriptStateImpl@Uchar_script_Feral@@@scripting@@SAPBDXZ
+// FUNCTION: SHH360 0x82cd9000 ?GetRTTI@?$TScriptStateImpl@Uchar_script_Feral@@@scripting@@SA?AUTTypeInfoPrim@@XZ

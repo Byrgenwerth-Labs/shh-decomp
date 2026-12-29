@@ -6,7 +6,7 @@
 #include "SHV_NightmareState_Death.h"
 #include "../../Slayer/Standard/StdDynArray.hpp"
 // FUNCTION: SHH 0x10992e80 ?Construct@?$TScriptCharacterDefImpl@Uchar_script_AxeHead@@@scripting@@UAEPAUTScriptCharacter@2@XZ // STUB: SHH360 0x82cfd080
-static scripting::TScriptCharacterDefImpl<char_script_AxeHead> tmp_cs_AxeHead_("AxeHead"); bool char_script_AxeHead::m_unDeadStripped; SCRIPT_CHARACTER_CLASS_INFO(char_script_AxeHead) // FUNCTION: SHH 0x1098fa40 // FUNCTION: SHH 0x1098fac0 // FUNCTION: SHH360 0x82cfd460 // FUNCTION: SHH360 0x82cfea40
+static scripting::TScriptCharacterDefImpl<char_script_AxeHead> tmp_cs_AxeHead_("AxeHead"); bool char_script_AxeHead::m_unDeadStripped; SCRIPT_CHARACTER_CLASS_INFO(char_script_AxeHead) // FUNCTION: SHH 0x1098fa40 // FUNCTION: SHH 0x1098fac0 // FUNCTION: SHH360 0x82cfd460 // FUNCTION: SHH360 0x82cfea40 // FUNCTION: SHH360 0x82cfcf78
 	m_classInfo->m_attackTable.Add("a_Axehead");
 	m_classInfo->m_reactionTable.Add("r_Axehead");
 	m_classInfo->m_bodyTable = "b_Axehead";
@@ -40,11 +40,11 @@ void char_script_AxeHead::AddStates() // FUNCTION: SHH 0x1098fc50 // FUNCTION: S
 {
 
 	SCRIPT_CHARACTER_CONTEXT(char_script_AxeHead);
-	TScriptState_interaction<char_script_AxeHead>* new_state_interaction = new TScriptState_interaction<char_script_AxeHead>(this); AddState(new_state_interaction);
-	TScriptState_axehead_idle<char_script_AxeHead>* new_state_axehead_idle = new TScriptState_axehead_idle<char_script_AxeHead>(this); AddState(new_state_axehead_idle);
-	TScriptState_axehead_navigation<char_script_AxeHead>* new_state_axehead_navigation = new TScriptState_axehead_navigation<char_script_AxeHead>(this); AddState(new_state_axehead_navigation);
-	TScriptState_axehead_stalk<char_script_AxeHead>* new_state_axehead_stalk = new TScriptState_axehead_stalk<char_script_AxeHead>(this); AddState(new_state_axehead_stalk);
-	TScriptState_nightmare_death<char_script_AxeHead>* new_state_nightmare_death = new TScriptState_nightmare_death<char_script_AxeHead>(this); AddState(new_state_nightmare_death);
+	TScriptState_interaction<char_script_AxeHead>* new_state_interaction = new TScriptState_interaction<char_script_AxeHead>(this); AddState(new_state_interaction); // FUNCTION: SHH360 0x82cfd7d8 // FUNCTION: SHH360 0x82cfd9f8
+	TScriptState_axehead_idle<char_script_AxeHead>* new_state_axehead_idle = new TScriptState_axehead_idle<char_script_AxeHead>(this); AddState(new_state_axehead_idle); // FUNCTION: SHH360 0x82cfda40 // FUNCTION: SHH360 0x82cfdac0
+	TScriptState_axehead_navigation<char_script_AxeHead>* new_state_axehead_navigation = new TScriptState_axehead_navigation<char_script_AxeHead>(this); AddState(new_state_axehead_navigation); // FUNCTION: SHH360 0x82cfdad0 // FUNCTION: SHH360 0x82cfdbe8
+	TScriptState_axehead_stalk<char_script_AxeHead>* new_state_axehead_stalk = new TScriptState_axehead_stalk<char_script_AxeHead>(this); AddState(new_state_axehead_stalk); // FUNCTION: SHH360 0x82cfdbf8 // FUNCTION: SHH360 0x82cfde78
+	TScriptState_nightmare_death<char_script_AxeHead>* new_state_nightmare_death = new TScriptState_nightmare_death<char_script_AxeHead>(this); AddState(new_state_nightmare_death); // FUNCTION: SHH360 0x82cfde88 // FUNCTION: SHH360 0x82cfdf60
 }
 void char_script_AxeHead::InitCollision() // FUNCTION: SHH 0x1098ff50 // STUB: SHH360 0x82cfc4c8
 {
@@ -545,3 +545,8 @@ bool char_script_AxeHead::Nav_SelectWalkSequence(short& sequence) // FUNCTION: S
 // FUNCTION: SHH 0x10992e00 ??_G?$TScriptState_nightmare_death@Uchar_script_AxeHead@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82cfe090
 // FUNCTION: SHH 0x10992e40 ??_G?$TScriptStateImpl@Uchar_script_AxeHead@@@scripting@@UAEPAXI@Z // FUNCTION: SHH360 0x82cfd158
 // FUNCTION: SHH 0x10993370 ??_Echar_script_AxeHead@@UAEPAXI@Z // STUB: SHH360 0x82cfd400
+
+// FUNCTION: SHH360 0x82cfd118 ??1?$TScriptStateImpl@Uchar_script_AxeHead@@@scripting@@UAA@XZ
+// FUNCTION: SHH360 0x82cfd128 ??0?$TScriptStateImpl@Uchar_script_AxeHead@@@scripting@@QAA@PAUchar_script_AxeHead@@PBDIH@Z
+// FUNCTION: SHH360 0x82cfd1a0 ?GetRTTIName@?$TScriptStateImpl@Uchar_script_AxeHead@@@scripting@@SAPBDXZ
+// FUNCTION: SHH360 0x82cfe0d8 ?GetRTTI@?$TScriptStateImpl@Uchar_script_AxeHead@@@scripting@@SA?AUTTypeInfoPrim@@XZ

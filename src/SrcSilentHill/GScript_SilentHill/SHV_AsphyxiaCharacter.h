@@ -11,9 +11,9 @@ struct TIDString;
 struct TVector;
 struct char_script_Asphyxia : public char_script_Nightmare
 {
-	SCRIPT_RTTI_DECLARE(char_script_Asphyxia, char_script_Nightmare) // FUNCTION: SHH 0x10a7c8d0 // FUNCTION: SHH 0x10a7c900 // FUNCTION: SHH 0x10a7c980 // FUNCTION: SHH 0x10a7c9b0 // FUNCTION: SHH360 0x82da3b40 // FUNCTION: SHH360 0x82da3b78 // FUNCTION: SHH360 0x82da3c08 // FUNCTION: SHH360 0x82da39a0
+	SCRIPT_RTTI_DECLARE(char_script_Asphyxia, char_script_Nightmare) // FUNCTION: SHH 0x10a7c8d0 // FUNCTION: SHH 0x10a7c900 // FUNCTION: SHH 0x10a7c980 // FUNCTION: SHH 0x10a7c9b0 // FUNCTION: SHH360 0x82da3b40 // FUNCTION: SHH360 0x82da3b78 // FUNCTION: SHH360 0x82da3c08 // FUNCTION: SHH360 0x82da39a0 // FUNCTION: SHH360 0x82da3990 // FUNCTION: SHH360 0x82da3b08
 	typedef char_script_Nightmare parent;
-	char_script_Asphyxia(scripting::TScriptCharacterDef* scriptDef) : parent(scriptDef) {}
+	char_script_Asphyxia(scripting::TScriptCharacterDef* scriptDef) : parent(scriptDef) {} // FUNCTION: SHH360 0x82da3950
 	virtual const char* GetScriptName() const { return "Asphyxia"; } // FUNCTION: SHH 0x10a7c9d0 // FUNCTION: SHH360 0x82da39b0
 	virtual void GetHierarchyNames(TArray<char const *>& names) // FUNCTION: SHH 0x10a7c9f0 // FUNCTION: SHH360 0x82da4b78
 	{

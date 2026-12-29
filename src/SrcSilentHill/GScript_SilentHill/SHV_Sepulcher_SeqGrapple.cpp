@@ -14,7 +14,7 @@
 short sq_idx_Sepul_Grapple_Attempt;
 SCRIPT_SEQUENCE(seq_Sepul_Grapple_Attempt, char_script_Sepulcher, "Sepul_Grapple_Attempt", sq_idx_Sepul_Grapple_Attempt) // FUNCTION: SHH 0x10a741f0 // FUNCTION: SHH360 0x82d9fb68
 
-SCRIPT_SEQUENCE_INIT(seq_Sepul_Grapple_Attempt) // FUNCTION: SHH 0x10a74240 // STUB: SHH360 0x82d9efd0
+SCRIPT_SEQUENCE_INIT(seq_Sepul_Grapple_Attempt) // FUNCTION: SHH 0x10a74240 // FUNCTION: SHH360 0x82d9efd0
 	m_defaultCategory.Set(_sqcat_attack);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 	m_defaultCategory.Set(_sqcat_blockBreaker);
@@ -35,13 +35,13 @@ SCRIPT_SEQUENCE_EVENTS(seq_Sepul_Grapple_Attempt) // FUNCTION: SHH 0x10a74280 //
 SCRIPT_SEQUENCE_TICK(seq_Sepul_Grapple_Attempt, char_script_Sepulcher) // FUNCTION: SHH 0x10a74630 // FUNCTION: SHH360 0x82d9ee10
 	c.Melee_OfferPerfectDefense("DodgeRoll_BLR", 38, 39, 20);
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Sepul_Grapple_Attempt)
+SCRIPT_SEQUENCE_INSTANCE(seq_Sepul_Grapple_Attempt) // FUNCTION: SHH360 0x82d9f838
 
 
 
 short sq_idx_GR_Sepul_GrappleLift;
 SCRIPT_SEQUENCE(seq_GR_Sepul_GrappleLift, char_script_Sepulcher, "GR_Sepul_GrappleLift", sq_idx_GR_Sepul_GrappleLift) // FUNCTION: SHH 0x10a74670 // FUNCTION: SHH360 0x82d9f888
-SCRIPT_SEQUENCE_INIT(seq_GR_Sepul_GrappleLift) // FUNCTION: SHH 0x10a746c0 // STUB: SHH360 0x82d9f1d8
+SCRIPT_SEQUENCE_INIT(seq_GR_Sepul_GrappleLift) // FUNCTION: SHH 0x10a746c0 // FUNCTION: SHH360 0x82d9f1d8
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 	m_defaultCategory.Set(_sqcat_grab);
 	m_animName = "ga_sp_grapplelift";
@@ -55,13 +55,13 @@ SCRIPT_SEQUENCE_EVENTS(seq_GR_Sepul_GrappleLift) // FUNCTION: SHH 0x10a746f0 // 
 	SCRIPT_SEQUENCE_EVENT(seq_GR_Sepul_GrappleLift, char_script_Sepulcher, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10a74810 // FUNCTION: SHH360 0x82d9eec8
 SCRIPT_SEQUENCE_TICK(seq_GR_Sepul_GrappleLift, char_script_Sepulcher) // FUNCTION: SHH 0x10a74830 // FUNCTION: SHH360 0x82d9eed0
 
-SCRIPT_SEQUENCE_INSTANCE(seq_GR_Sepul_GrappleLift)
+SCRIPT_SEQUENCE_INSTANCE(seq_GR_Sepul_GrappleLift) // FUNCTION: SHH360 0x82d9f8f0
 
 
 
 short sq_idx_GR_Sepul_GrappleStruggleLoop;
 SCRIPT_SEQUENCE(seq_GR_Sepul_GrappleStruggleLoop, char_script_Sepulcher, "GR_Sepul_GrappleStruggleLoop", sq_idx_GR_Sepul_GrappleStruggleLoop) // FUNCTION: SHH 0x10a74860 // FUNCTION: SHH360 0x82d9f940
-SCRIPT_SEQUENCE_INIT(seq_GR_Sepul_GrappleStruggleLoop) // FUNCTION: SHH 0x10a748b0 // STUB: SHH360 0x82d9f2c0
+SCRIPT_SEQUENCE_INIT(seq_GR_Sepul_GrappleStruggleLoop) // FUNCTION: SHH 0x10a748b0 // FUNCTION: SHH360 0x82d9f2c0
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 	m_defaultCategory.Set(_sqcat_grab);
 	m_animName = "ga_sp_grapplestruggleloop";
@@ -79,13 +79,13 @@ SCRIPT_SEQUENCE_EVENTS(seq_GR_Sepul_GrappleStruggleLoop) // FUNCTION: SHH 0x10a7
 	SCRIPT_SEQUENCE_EVENT(seq_GR_Sepul_GrappleStruggleLoop, char_script_Sepulcher, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10a74b00 // FUNCTION: SHH360 0x82d9eee0
 SCRIPT_SEQUENCE_TICK(seq_GR_Sepul_GrappleStruggleLoop, char_script_Sepulcher) // FUNCTION: SHH 0x10a74b20 // FUNCTION: SHH360 0x82d9eee8
 
-SCRIPT_SEQUENCE_INSTANCE(seq_GR_Sepul_GrappleStruggleLoop)
+SCRIPT_SEQUENCE_INSTANCE(seq_GR_Sepul_GrappleStruggleLoop) // FUNCTION: SHH360 0x82d9f9a8
 
 
 
 short sq_idx_GR_Sepul_GrappleFinisher;
 SCRIPT_SEQUENCE(seq_GR_Sepul_GrappleFinisher, char_script_Sepulcher, "GR_Sepul_GrappleFinisher", sq_idx_GR_Sepul_GrappleFinisher) // FUNCTION: SHH 0x10a74b50 // FUNCTION: SHH360 0x82d9f9f8
-SCRIPT_SEQUENCE_INIT(seq_GR_Sepul_GrappleFinisher) // FUNCTION: SHH 0x10a74ba0 // STUB: SHH360 0x82d9f398
+SCRIPT_SEQUENCE_INIT(seq_GR_Sepul_GrappleFinisher) // FUNCTION: SHH 0x10a74ba0 // FUNCTION: SHH360 0x82d9f398
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 	m_defaultCategory.Set(_sqcat_grab);
 	m_animName = "ga_sp_grapplefinisher";
@@ -113,13 +113,13 @@ SCRIPT_SEQUENCE_EVENTS(seq_GR_Sepul_GrappleFinisher) // FUNCTION: SHH 0x10a74bd0
 	SCRIPT_SEQUENCE_EVENT(seq_GR_Sepul_GrappleFinisher, char_script_Sepulcher, TFrameRangeCondition condition(51, -1, -1), ) // FUNCTION: SHH 0x10a74f30 // FUNCTION: SHH360 0x82d9ef58
 SCRIPT_SEQUENCE_TICK(seq_GR_Sepul_GrappleFinisher, char_script_Sepulcher) // FUNCTION: SHH 0x10a74f50 // FUNCTION: SHH360 0x82d9ef60
 
-SCRIPT_SEQUENCE_INSTANCE(seq_GR_Sepul_GrappleFinisher)
+SCRIPT_SEQUENCE_INSTANCE(seq_GR_Sepul_GrappleFinisher) // FUNCTION: SHH360 0x82d9fa60
 
 
 
 short sq_idx_GR_Sepul_GrappleRelease;
 SCRIPT_SEQUENCE(seq_GR_Sepul_GrappleRelease, char_script_Sepulcher, "GR_Sepul_GrappleRelease", sq_idx_GR_Sepul_GrappleRelease) // FUNCTION: SHH 0x10a74f80 // FUNCTION: SHH360 0x82d9fab0
-SCRIPT_SEQUENCE_INIT(seq_GR_Sepul_GrappleRelease) // FUNCTION: SHH 0x10a74fd0 // STUB: SHH360 0x82d9f470
+SCRIPT_SEQUENCE_INIT(seq_GR_Sepul_GrappleRelease) // FUNCTION: SHH 0x10a74fd0 // FUNCTION: SHH360 0x82d9f470
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 	m_defaultCategory.Set(_sqcat_grab);
 	m_animName = "ga_sp_grapplerelease";
@@ -142,4 +142,4 @@ SCRIPT_SEQUENCE_EVENTS(seq_GR_Sepul_GrappleRelease) // FUNCTION: SHH 0x10a75000 
 	SCRIPT_SEQUENCE_EVENT(seq_GR_Sepul_GrappleRelease, char_script_Sepulcher, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10a75280 // FUNCTION: SHH360 0x82d9efc0
 SCRIPT_SEQUENCE_TICK(seq_GR_Sepul_GrappleRelease, char_script_Sepulcher) // FUNCTION: SHH 0x10a752a0 // FUNCTION: SHH360 0x82d9efc8
 
-SCRIPT_SEQUENCE_INSTANCE(seq_GR_Sepul_GrappleRelease)
+SCRIPT_SEQUENCE_INSTANCE(seq_GR_Sepul_GrappleRelease) // FUNCTION: SHH360 0x82d9fb18

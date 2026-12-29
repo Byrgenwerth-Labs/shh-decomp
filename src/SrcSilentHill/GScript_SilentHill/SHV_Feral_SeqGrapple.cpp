@@ -16,7 +16,7 @@
 short sq_idx_Feral_ArmMaul_Takedown_GA;
 SCRIPT_SEQUENCE(seq_Feral_ArmMaul_Takedown_GA, char_script_Feral, "Feral_ArmMaul_Takedown_GA", sq_idx_Feral_ArmMaul_Takedown_GA) // FUNCTION: SHH 0x1096ac00 // FUNCTION: SHH360 0x82ce4438
 
-SCRIPT_SEQUENCE_INIT(seq_Feral_ArmMaul_Takedown_GA) // FUNCTION: SHH 0x1096ac50 // STUB: SHH360 0x82ce1cf8
+SCRIPT_SEQUENCE_INIT(seq_Feral_ArmMaul_Takedown_GA) // FUNCTION: SHH 0x1096ac50 // FUNCTION: SHH360 0x82ce1cf8
 	m_defaultCategory.Set(_sqcat_attack);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 	m_defaultCategory.Set(_sqcat_grab);
@@ -48,14 +48,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_Feral_ArmMaul_Takedown_GA) // FUNCTION: SHH 0x1096aca
 	SCRIPT_SEQUENCE_EVENT(seq_Feral_ArmMaul_Takedown_GA, char_script_Feral, TFrameRangeCondition condition(11, 51, -1), ) // FUNCTION: SHH 0x1096b030 // FUNCTION: SHH360 0x82cdfd60
 SCRIPT_SEQUENCE_TICK(seq_Feral_ArmMaul_Takedown_GA, char_script_Feral) // FUNCTION: SHH 0x1096b050 // FUNCTION: SHH360 0x82cdfd68
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Feral_ArmMaul_Takedown_GA)
+SCRIPT_SEQUENCE_INSTANCE(seq_Feral_ArmMaul_Takedown_GA) // FUNCTION: SHH360 0x82ce36f8
 
 
 
 short sq_idx_Feral_ArmMaul_Shake_GA;
 SCRIPT_SEQUENCE(seq_Feral_ArmMaul_Shake_GA, char_script_Feral, "Feral_ArmMaul_Shake_GA", sq_idx_Feral_ArmMaul_Shake_GA) // FUNCTION: SHH 0x1096b080 // FUNCTION: SHH360 0x82ce3748
 
-SCRIPT_SEQUENCE_INIT(seq_Feral_ArmMaul_Shake_GA) // FUNCTION: SHH 0x1096b0d0 // STUB: SHH360 0x82ce1f40
+SCRIPT_SEQUENCE_INIT(seq_Feral_ArmMaul_Shake_GA) // FUNCTION: SHH 0x1096b0d0 // FUNCTION: SHH360 0x82ce1f40
 	m_defaultCategory.Set(_sqcat_attack);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 	m_defaultCategory.Set(_sqcat_grab);
@@ -83,14 +83,14 @@ SCRIPT_SEQUENCE_TICK(seq_Feral_ArmMaul_Shake_GA, char_script_Feral) // FUNCTION:
 
 
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Feral_ArmMaul_Shake_GA)
+SCRIPT_SEQUENCE_INSTANCE(seq_Feral_ArmMaul_Shake_GA) // FUNCTION: SHH360 0x82ce37b0
 
 
 
 short sq_idx_Feral_ArmMaul_Shake2_GA;
 SCRIPT_SEQUENCE(seq_Feral_ArmMaul_Shake2_GA, char_script_Feral, "Feral_ArmMaul_Shake2_GA", sq_idx_Feral_ArmMaul_Shake2_GA) // FUNCTION: SHH 0x1096b380 // FUNCTION: SHH360 0x82ce3800
 
-SCRIPT_SEQUENCE_INIT(seq_Feral_ArmMaul_Shake2_GA) // FUNCTION: SHH 0x1096b3d0 // STUB: SHH360 0x82ce2080
+SCRIPT_SEQUENCE_INIT(seq_Feral_ArmMaul_Shake2_GA) // FUNCTION: SHH 0x1096b3d0 // FUNCTION: SHH360 0x82ce2080
 	m_defaultCategory.Set(_sqcat_attack);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 	m_defaultCategory.Set(_sqcat_grab);
@@ -114,14 +114,14 @@ SCRIPT_SEQUENCE_TICK(seq_Feral_ArmMaul_Shake2_GA, char_script_Feral) // FUNCTION
 	{
 		c.Blend(sq_idx_Feral_ArmMaul_Finisher_GA, 0, 0, false);
 	}
-SCRIPT_SEQUENCE_INSTANCE(seq_Feral_ArmMaul_Shake2_GA)
+SCRIPT_SEQUENCE_INSTANCE(seq_Feral_ArmMaul_Shake2_GA) // FUNCTION: SHH360 0x82ce3868
 
 
 
 short sq_idx_Feral_ArmMaul_React_GA;
 SCRIPT_SEQUENCE(seq_Feral_ArmMaul_React_GA, char_script_Feral, "Feral_ArmMaul_React_GA", sq_idx_Feral_ArmMaul_React_GA) // FUNCTION: SHH 0x1096b630 // FUNCTION: SHH360 0x82ce38b8
 
-SCRIPT_SEQUENCE_INIT(seq_Feral_ArmMaul_React_GA) // FUNCTION: SHH 0x1096b680 // STUB: SHH360 0x82ce2198
+SCRIPT_SEQUENCE_INIT(seq_Feral_ArmMaul_React_GA) // FUNCTION: SHH 0x1096b680 // FUNCTION: SHH360 0x82ce2198
 	m_defaultCategory.Set(_sqcat_attack);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 	m_defaultCategory.Set(_sqcat_grab);
@@ -172,7 +172,7 @@ SCRIPT_SEQUENCE_TICK(seq_Feral_ArmMaul_React_GA, char_script_Feral) // FUNCTION:
 	{
 		c.Blend(sq_idx_Feral_ArmMaul_Finisher_GA, 0, 0, false);
 	}
-SCRIPT_SEQUENCE_INSTANCE(seq_Feral_ArmMaul_React_GA)
+SCRIPT_SEQUENCE_INSTANCE(seq_Feral_ArmMaul_React_GA) // FUNCTION: SHH360 0x82ce3920
 
 
 
@@ -180,7 +180,7 @@ SCRIPT_SEQUENCE_INSTANCE(seq_Feral_ArmMaul_React_GA)
 short sq_idx_Feral_ArmMaul_React2_GA;
 SCRIPT_SEQUENCE(seq_Feral_ArmMaul_React2_GA, char_script_Feral, "Feral_ArmMaul_React2_GA", sq_idx_Feral_ArmMaul_React2_GA) // FUNCTION: SHH 0x1096bcd0 // FUNCTION: SHH360 0x82ce3970
 
-SCRIPT_SEQUENCE_INIT(seq_Feral_ArmMaul_React2_GA) // FUNCTION: SHH 0x1096bd20 // STUB: SHH360 0x82ce2330
+SCRIPT_SEQUENCE_INIT(seq_Feral_ArmMaul_React2_GA) // FUNCTION: SHH 0x1096bd20 // FUNCTION: SHH360 0x82ce2330
 	m_defaultCategory.Set(_sqcat_attack);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 	m_defaultCategory.Set(_sqcat_grab);
@@ -230,14 +230,14 @@ SCRIPT_SEQUENCE_TICK(seq_Feral_ArmMaul_React2_GA, char_script_Feral) // FUNCTION
 	{
 		c.Blend(sq_idx_Feral_ArmMaul_Finisher_GA, 0, 0, false);
 	}
-SCRIPT_SEQUENCE_INSTANCE(seq_Feral_ArmMaul_React2_GA)
+SCRIPT_SEQUENCE_INSTANCE(seq_Feral_ArmMaul_React2_GA) // FUNCTION: SHH360 0x82ce39d8
 
 
 
 short sq_idx_Feral_ArmMaul_React3_GA;
 SCRIPT_SEQUENCE(seq_Feral_ArmMaul_React3_GA, char_script_Feral, "Feral_ArmMaul_React3_GA", sq_idx_Feral_ArmMaul_React3_GA) // FUNCTION: SHH 0x1096c290 // FUNCTION: SHH360 0x82ce3a28
 
-SCRIPT_SEQUENCE_INIT(seq_Feral_ArmMaul_React3_GA) // FUNCTION: SHH 0x1096c2e0 // STUB: SHH360 0x82ce24c8
+SCRIPT_SEQUENCE_INIT(seq_Feral_ArmMaul_React3_GA) // FUNCTION: SHH 0x1096c2e0 // FUNCTION: SHH360 0x82ce24c8
 	m_defaultCategory.Set(_sqcat_attack);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 	m_defaultCategory.Set(_sqcat_grab);
@@ -286,14 +286,14 @@ SCRIPT_SEQUENCE_TICK(seq_Feral_ArmMaul_React3_GA, char_script_Feral) // FUNCTION
 	{
 		c.Blend(sq_idx_Feral_ArmMaul_Finisher_GA, 0, 0, false);
 	}
-SCRIPT_SEQUENCE_INSTANCE(seq_Feral_ArmMaul_React3_GA)
+SCRIPT_SEQUENCE_INSTANCE(seq_Feral_ArmMaul_React3_GA) // FUNCTION: SHH360 0x82ce3a90
 
 
 
 short sq_idx_Feral_ArmMaul_Knockoff_GA;
 SCRIPT_SEQUENCE(seq_Feral_ArmMaul_Knockoff_GA, char_script_Feral, "Feral_ArmMaul_Knockoff_GA", sq_idx_Feral_ArmMaul_Knockoff_GA) // FUNCTION: SHH 0x1096c900 // FUNCTION: SHH360 0x82ce3ae0
 
-SCRIPT_SEQUENCE_INIT(seq_Feral_ArmMaul_Knockoff_GA) // FUNCTION: SHH 0x1096c950 // STUB: SHH360 0x82ce2660
+SCRIPT_SEQUENCE_INIT(seq_Feral_ArmMaul_Knockoff_GA) // FUNCTION: SHH 0x1096c950 // FUNCTION: SHH360 0x82ce2660
 	m_defaultCategory.Set(_sqcat_reaction);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 	m_defaultCategory.Set(_sqcat_grabreact);
@@ -323,14 +323,14 @@ SCRIPT_SEQUENCE_TICK(seq_Feral_ArmMaul_Knockoff_GA, char_script_Feral) // FUNCTI
 	c.Anim_Translate(true, false, true);
 	c.Anim_Translate(true, false, false);
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Feral_ArmMaul_Knockoff_GA)
+SCRIPT_SEQUENCE_INSTANCE(seq_Feral_ArmMaul_Knockoff_GA) // FUNCTION: SHH360 0x82ce3b48
 
 
 
 short sq_idx_Feral_ArmMaul_Finisher_GA;
 SCRIPT_SEQUENCE(seq_Feral_ArmMaul_Finisher_GA, char_script_Feral, "Feral_ArmMaul_Finisher_GA", sq_idx_Feral_ArmMaul_Finisher_GA) // FUNCTION: SHH 0x1096cc30 // FUNCTION: SHH360 0x82ce3b98
 
-SCRIPT_SEQUENCE_INIT(seq_Feral_ArmMaul_Finisher_GA) // FUNCTION: SHH 0x1096cc80 // STUB: SHH360 0x82ce27a0
+SCRIPT_SEQUENCE_INIT(seq_Feral_ArmMaul_Finisher_GA) // FUNCTION: SHH 0x1096cc80 // FUNCTION: SHH360 0x82ce27a0
 	m_defaultCategory.Set(_sqcat_attack);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 	m_defaultCategory.Set(_sqcat_grab);
@@ -355,14 +355,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_Feral_ArmMaul_Finisher_GA) // FUNCTION: SHH 0x1096ccd
 	SCRIPT_SEQUENCE_EVENT(seq_Feral_ArmMaul_Finisher_GA, char_script_Feral, TFrameRangeCondition condition(62, 125, -1), ) // FUNCTION: SHH 0x1096cf40 // FUNCTION: SHH360 0x82ce0dc0
 SCRIPT_SEQUENCE_TICK(seq_Feral_ArmMaul_Finisher_GA, char_script_Feral) // FUNCTION: SHH 0x1096cf60 // FUNCTION: SHH360 0x82ce0dc8
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Feral_ArmMaul_Finisher_GA)
+SCRIPT_SEQUENCE_INSTANCE(seq_Feral_ArmMaul_Finisher_GA) // FUNCTION: SHH360 0x82ce3c00
 
 
 
 short sq_idx_Feral_ArmMaul_Death_Idle_GA;
 SCRIPT_SEQUENCE(seq_Feral_ArmMaul_Death_Idle_GA, char_script_Feral, "Feral_ArmMaul_Death_Idle_GA", sq_idx_Feral_ArmMaul_Death_Idle_GA) // FUNCTION: SHH 0x1096cf90 // FUNCTION: SHH360 0x82ce3c50
 
-SCRIPT_SEQUENCE_INIT(seq_Feral_ArmMaul_Death_Idle_GA) // FUNCTION: SHH 0x1096cfe0 // STUB: SHH360 0x82ce2938
+SCRIPT_SEQUENCE_INIT(seq_Feral_ArmMaul_Death_Idle_GA) // FUNCTION: SHH 0x1096cfe0 // FUNCTION: SHH360 0x82ce2938
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 	m_defaultCategory.Set(_sqcat_looped);
 
@@ -379,7 +379,7 @@ SCRIPT_SEQUENCE_EVENTS(seq_Feral_ArmMaul_Death_Idle_GA) // FUNCTION: SHH 0x1096d
 	SCRIPT_SEQUENCE_EVENT(seq_Feral_ArmMaul_Death_Idle_GA, char_script_Feral, TFrameRangeCondition condition(1, 69, -1), ) // FUNCTION: SHH 0x1096d1a0 // FUNCTION: SHH360 0x82ce0e38
 SCRIPT_SEQUENCE_TICK(seq_Feral_ArmMaul_Death_Idle_GA, char_script_Feral) // FUNCTION: SHH 0x1096d1c0 // FUNCTION: SHH360 0x82ce0e40
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Feral_ArmMaul_Death_Idle_GA)
+SCRIPT_SEQUENCE_INSTANCE(seq_Feral_ArmMaul_Death_Idle_GA) // FUNCTION: SHH360 0x82ce3cb8
 
 
 
@@ -394,7 +394,7 @@ SCRIPT_SEQUENCE_INSTANCE(seq_Feral_ArmMaul_Death_Idle_GA)
 short sq_idx_Feral_FaceMaul_Takedown_GA;
 SCRIPT_SEQUENCE(seq_Feral_FaceMaul_Takedown_GA, char_script_Feral, "Feral_FaceMaul_Takedown_GA", sq_idx_Feral_FaceMaul_Takedown_GA) // FUNCTION: SHH 0x1096d1f0 // FUNCTION: SHH360 0x82ce3d08
 
-SCRIPT_SEQUENCE_INIT(seq_Feral_FaceMaul_Takedown_GA) // FUNCTION: SHH 0x1096d240 // STUB: SHH360 0x82ce2a60
+SCRIPT_SEQUENCE_INIT(seq_Feral_FaceMaul_Takedown_GA) // FUNCTION: SHH 0x1096d240 // FUNCTION: SHH360 0x82ce2a60
 	m_defaultCategory.Set(_sqcat_attack);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 	m_defaultCategory.Set(_sqcat_grab);
@@ -420,14 +420,14 @@ SCRIPT_SEQUENCE_TICK(seq_Feral_FaceMaul_Takedown_GA, char_script_Feral) // FUNCT
 	if (c.iButtonPressCounter >= 8) { c.Blend(sq_idx_Feral_ArmMaul_Knockoff_GA, 0, 0, false); }
 
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Feral_FaceMaul_Takedown_GA)
+SCRIPT_SEQUENCE_INSTANCE(seq_Feral_FaceMaul_Takedown_GA) // FUNCTION: SHH360 0x82ce3d70
 
 
 
 short sq_idx_Feral_FaceMaul_Shake_GA;
 SCRIPT_SEQUENCE(seq_Feral_FaceMaul_Shake_GA, char_script_Feral, "Feral_FaceMaul_Shake_GA", sq_idx_Feral_FaceMaul_Shake_GA) // FUNCTION: SHH 0x1096d490 // FUNCTION: SHH360 0x82ce3dc0
 
-SCRIPT_SEQUENCE_INIT(seq_Feral_FaceMaul_Shake_GA) // FUNCTION: SHH 0x1096d4e0 // STUB: SHH360 0x82ce2b78
+SCRIPT_SEQUENCE_INIT(seq_Feral_FaceMaul_Shake_GA) // FUNCTION: SHH 0x1096d4e0 // FUNCTION: SHH360 0x82ce2b78
 	m_defaultCategory.Set(_sqcat_attack);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 	m_defaultCategory.Set(_sqcat_grab);
@@ -506,14 +506,14 @@ SCRIPT_SEQUENCE_TICK(seq_Feral_FaceMaul_Shake_GA, char_script_Feral) // FUNCTION
 
 
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Feral_FaceMaul_Shake_GA)
+SCRIPT_SEQUENCE_INSTANCE(seq_Feral_FaceMaul_Shake_GA) // FUNCTION: SHH360 0x82ce3e28
 
 
 
 short sq_idx_Feral_FaceMaul_Knockoff_GA;
 SCRIPT_SEQUENCE(seq_Feral_FaceMaul_Knockoff_GA, char_script_Feral, "Feral_FaceMaul_Knockoff_GA", sq_idx_Feral_FaceMaul_Knockoff_GA) // FUNCTION: SHH 0x1096daf0 // FUNCTION: SHH360 0x82ce3e78
 
-SCRIPT_SEQUENCE_INIT(seq_Feral_FaceMaul_Knockoff_GA) // FUNCTION: SHH 0x1096db40 // STUB: SHH360 0x82ce2cd0
+SCRIPT_SEQUENCE_INIT(seq_Feral_FaceMaul_Knockoff_GA) // FUNCTION: SHH 0x1096db40 // FUNCTION: SHH360 0x82ce2cd0
 	m_defaultCategory.Set(_sqcat_reaction);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 	m_defaultCategory.Set(_sqcat_grabreact);
@@ -541,14 +541,14 @@ SCRIPT_SEQUENCE_TICK(seq_Feral_FaceMaul_Knockoff_GA, char_script_Feral) // FUNCT
 	c.Anim_Translate(true, false, true);
 	c.Anim_Translate(true, false, false);
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Feral_FaceMaul_Knockoff_GA)
+SCRIPT_SEQUENCE_INSTANCE(seq_Feral_FaceMaul_Knockoff_GA) // FUNCTION: SHH360 0x82ce3ee0
 
 
 
 short sq_idx_Feral_FaceMaul_Finisher_GA;
 SCRIPT_SEQUENCE(seq_Feral_FaceMaul_Finisher_GA, char_script_Feral, "Feral_FaceMaul_Finisher_GA", sq_idx_Feral_FaceMaul_Finisher_GA) // FUNCTION: SHH 0x1096dde0 // FUNCTION: SHH360 0x82ce3f30
 
-SCRIPT_SEQUENCE_INIT(seq_Feral_FaceMaul_Finisher_GA) // FUNCTION: SHH 0x1096de30 // STUB: SHH360 0x82ce2e10
+SCRIPT_SEQUENCE_INIT(seq_Feral_FaceMaul_Finisher_GA) // FUNCTION: SHH 0x1096de30 // FUNCTION: SHH360 0x82ce2e10
 	m_defaultCategory.Set(_sqcat_attack);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 	m_defaultCategory.Set(_sqcat_grab);
@@ -589,7 +589,7 @@ SCRIPT_SEQUENCE_EVENTS(seq_Feral_FaceMaul_Finisher_GA) // FUNCTION: SHH 0x1096de
 	SCRIPT_SEQUENCE_EVENT(seq_Feral_FaceMaul_Finisher_GA, char_script_Feral, TFrameRangeCondition condition(0, 127, -1), ) // FUNCTION: SHH 0x1096e170 // FUNCTION: SHH360 0x82ce1830
 SCRIPT_SEQUENCE_TICK(seq_Feral_FaceMaul_Finisher_GA, char_script_Feral) // FUNCTION: SHH 0x1096e190 // FUNCTION: SHH360 0x82ce1838
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Feral_FaceMaul_Finisher_GA)
+SCRIPT_SEQUENCE_INSTANCE(seq_Feral_FaceMaul_Finisher_GA) // FUNCTION: SHH360 0x82ce3f98
 
 
 
@@ -597,7 +597,7 @@ SCRIPT_SEQUENCE_INSTANCE(seq_Feral_FaceMaul_Finisher_GA)
 short sq_idx_Feral_FaceMaul_Death_Idle_GA;
 SCRIPT_SEQUENCE(seq_Feral_FaceMaul_Death_Idle_GA, char_script_Feral, "Feral_FaceMaul_Death_Idle_GA", sq_idx_Feral_FaceMaul_Death_Idle_GA) // FUNCTION: SHH 0x1096e1c0 // FUNCTION: SHH360 0x82ce3fe8
 
-SCRIPT_SEQUENCE_INIT(seq_Feral_FaceMaul_Death_Idle_GA) // FUNCTION: SHH 0x1096e210 // STUB: SHH360 0x82ce2f48
+SCRIPT_SEQUENCE_INIT(seq_Feral_FaceMaul_Death_Idle_GA) // FUNCTION: SHH 0x1096e210 // FUNCTION: SHH360 0x82ce2f48
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 	m_defaultCategory.Set(_sqcat_looped);
 
@@ -614,7 +614,7 @@ SCRIPT_SEQUENCE_EVENTS(seq_Feral_FaceMaul_Death_Idle_GA) // FUNCTION: SHH 0x1096
 	SCRIPT_SEQUENCE_EVENT(seq_Feral_FaceMaul_Death_Idle_GA, char_script_Feral, TFrameRangeCondition condition(1, -1, -1), ) // FUNCTION: SHH 0x1096e3d0 // FUNCTION: SHH360 0x82ce18a8
 SCRIPT_SEQUENCE_TICK(seq_Feral_FaceMaul_Death_Idle_GA, char_script_Feral) // FUNCTION: SHH 0x1096e3f0 // FUNCTION: SHH360 0x82ce18b0
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Feral_FaceMaul_Death_Idle_GA)
+SCRIPT_SEQUENCE_INSTANCE(seq_Feral_FaceMaul_Death_Idle_GA) // FUNCTION: SHH360 0x82ce4050
 
 
 
@@ -630,7 +630,7 @@ SCRIPT_SEQUENCE_INSTANCE(seq_Feral_FaceMaul_Death_Idle_GA)
 short sq_idx_Feral_Back_Takedown_GA;
 SCRIPT_SEQUENCE(seq_Feral_Back_Takedown_GA, char_script_Feral, "Feral_Back_Takedown_GA", sq_idx_Feral_Back_Takedown_GA) // FUNCTION: SHH 0x1096e420 // FUNCTION: SHH360 0x82ce40a0
 
-SCRIPT_SEQUENCE_INIT(seq_Feral_Back_Takedown_GA) // FUNCTION: SHH 0x1096e470 // STUB: SHH360 0x82ce3070
+SCRIPT_SEQUENCE_INIT(seq_Feral_Back_Takedown_GA) // FUNCTION: SHH 0x1096e470 // FUNCTION: SHH360 0x82ce3070
 	m_defaultCategory.Set(_sqcat_attack);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 	m_defaultCategory.Set(_sqcat_grab);
@@ -654,7 +654,7 @@ SCRIPT_SEQUENCE_EVENTS(seq_Feral_Back_Takedown_GA) // FUNCTION: SHH 0x1096e4c0 /
 	SCRIPT_SEQUENCE_EVENT(seq_Feral_Back_Takedown_GA, char_script_Feral, TFrameRangeCondition condition(11, -1, -1), ) // FUNCTION: SHH 0x1096e720 // FUNCTION: SHH360 0x82ce1968
 SCRIPT_SEQUENCE_TICK(seq_Feral_Back_Takedown_GA, char_script_Feral) // FUNCTION: SHH 0x1096e740 // FUNCTION: SHH360 0x82ce1970
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Feral_Back_Takedown_GA)
+SCRIPT_SEQUENCE_INSTANCE(seq_Feral_Back_Takedown_GA) // FUNCTION: SHH360 0x82ce4108
 
 
 
@@ -662,7 +662,7 @@ SCRIPT_SEQUENCE_INSTANCE(seq_Feral_Back_Takedown_GA)
 short sq_idx_Feral_Back_Shake_GA;
 SCRIPT_SEQUENCE(seq_Feral_Back_Shake_GA, char_script_Feral, "Feral_Back_Shake_GA", sq_idx_Feral_Back_Shake_GA) // FUNCTION: SHH 0x1096e770 // FUNCTION: SHH360 0x82ce4158
 
-SCRIPT_SEQUENCE_INIT(seq_Feral_Back_Shake_GA) // FUNCTION: SHH 0x1096e7c0 // STUB: SHH360 0x82ce3208
+SCRIPT_SEQUENCE_INIT(seq_Feral_Back_Shake_GA) // FUNCTION: SHH 0x1096e7c0 // FUNCTION: SHH360 0x82ce3208
 	m_defaultCategory.Set(_sqcat_attack);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 	m_defaultCategory.Set(_sqcat_grab);
@@ -685,14 +685,14 @@ SCRIPT_SEQUENCE_TICK(seq_Feral_Back_Shake_GA, char_script_Feral) // FUNCTION: SH
 	{
 		c.Blend(sq_idx_Feral_Back_Finish_GA, 0, 0, false);
 	}
-SCRIPT_SEQUENCE_INSTANCE(seq_Feral_Back_Shake_GA)
+SCRIPT_SEQUENCE_INSTANCE(seq_Feral_Back_Shake_GA) // FUNCTION: SHH360 0x82ce41c0
 
 
 
 short sq_idx_Feral_Back_Dismount_GA;
 SCRIPT_SEQUENCE(seq_Feral_Back_Dismount_GA, char_script_Feral, "Feral_Back_Dismount_GA", sq_idx_Feral_Back_Dismount_GA) // FUNCTION: SHH 0x1096ea20 // FUNCTION: SHH360 0x82ce4210
 
-SCRIPT_SEQUENCE_INIT(seq_Feral_Back_Dismount_GA) // FUNCTION: SHH 0x1096ea70 // STUB: SHH360 0x82ce3320
+SCRIPT_SEQUENCE_INIT(seq_Feral_Back_Dismount_GA) // FUNCTION: SHH 0x1096ea70 // FUNCTION: SHH360 0x82ce3320
 	m_defaultCategory.Set(_sqcat_attack);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 	m_defaultCategory.Set(_sqcat_grab);
@@ -715,14 +715,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_Feral_Back_Dismount_GA) // FUNCTION: SHH 0x1096eac0 /
 	SCRIPT_SEQUENCE_EVENT(seq_Feral_Back_Dismount_GA, char_script_Feral, TFrameRangeCondition condition(53, -1, -1), ) // FUNCTION: SHH 0x1096ed20 // FUNCTION: SHH360 0x82ce1b98
 SCRIPT_SEQUENCE_TICK(seq_Feral_Back_Dismount_GA, char_script_Feral) // FUNCTION: SHH 0x1096ed40 // FUNCTION: SHH360 0x82ce1ba0
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Feral_Back_Dismount_GA)
+SCRIPT_SEQUENCE_INSTANCE(seq_Feral_Back_Dismount_GA) // FUNCTION: SHH360 0x82ce4278
 
 
 
 short sq_idx_Feral_Back_Finish_GA;
 SCRIPT_SEQUENCE(seq_Feral_Back_Finish_GA, char_script_Feral, "Feral_Back_Finish_GA", sq_idx_Feral_Back_Finish_GA) // FUNCTION: SHH 0x1096ed70 // FUNCTION: SHH360 0x82ce42c8
 
-SCRIPT_SEQUENCE_INIT(seq_Feral_Back_Finish_GA) // FUNCTION: SHH 0x1096edc0 // STUB: SHH360 0x82ce34b8
+SCRIPT_SEQUENCE_INIT(seq_Feral_Back_Finish_GA) // FUNCTION: SHH 0x1096edc0 // FUNCTION: SHH360 0x82ce34b8
 	m_defaultCategory.Set(_sqcat_attack);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 	m_defaultCategory.Set(_sqcat_grab);
@@ -737,20 +737,20 @@ SCRIPT_SEQUENCE_EVENTS(seq_Feral_Back_Finish_GA) // FUNCTION: SHH 0x1096ee10 // 
 
 
 
-	SCRIPT_SEQUENCE_EVENT(seq_Feral_Back_Finish_GA, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.Grapple_Release(); c.Blend(sq_idx_Feral_BackMaul_Death_Idle_GA, 0, 0, false);) // FUNCTION: SHH 0x1096ef60 // STUB: SHH360 0x82ce1c50
-
-
+#ifdef _XBOX
+	SCRIPT_SEQUENCE_EVENT(seq_Feral_Back_Finish_GA, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.Blend(sq_idx_Feral_BackMaul_Death_Idle_GA, 0, 0, false);) // FUNCTION: SHH360 0x82ce1c50
+#else
+	SCRIPT_SEQUENCE_EVENT(seq_Feral_Back_Finish_GA, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.Grapple_Release(); c.Blend(sq_idx_Feral_BackMaul_Death_Idle_GA, 0, 0, false);) // FUNCTION: SHH 0x1096ef60
+#endif
 	SCRIPT_SEQUENCE_EVENT(seq_Feral_Back_Finish_GA, char_script_Feral, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x1096efa0 // FUNCTION: SHH360 0x82ce1c70
 SCRIPT_SEQUENCE_TICK(seq_Feral_Back_Finish_GA, char_script_Feral) // FUNCTION: SHH 0x1096efc0 // FUNCTION: SHH360 0x82ce1c78
-
-SCRIPT_SEQUENCE_INSTANCE(seq_Feral_Back_Finish_GA)
-
+SCRIPT_SEQUENCE_INSTANCE(seq_Feral_Back_Finish_GA) // FUNCTION: SHH360 0x82ce4330
 
 
 short sq_idx_Feral_BackMaul_Death_Idle_GA;
 SCRIPT_SEQUENCE(seq_Feral_BackMaul_Death_Idle_GA, char_script_Feral, "Feral_BackMaul_Death_Idle_GA", sq_idx_Feral_BackMaul_Death_Idle_GA) // FUNCTION: SHH 0x1096eff0 // FUNCTION: SHH360 0x82ce4380
 
-SCRIPT_SEQUENCE_INIT(seq_Feral_BackMaul_Death_Idle_GA) // FUNCTION: SHH 0x1096f040 // STUB: SHH360 0x82ce35d0
+SCRIPT_SEQUENCE_INIT(seq_Feral_BackMaul_Death_Idle_GA) // FUNCTION: SHH 0x1096f040 // FUNCTION: SHH360 0x82ce35d0
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 	m_defaultCategory.Set(_sqcat_looped);
 
@@ -767,4 +767,4 @@ SCRIPT_SEQUENCE_EVENTS(seq_Feral_BackMaul_Death_Idle_GA) // FUNCTION: SHH 0x1096
 	SCRIPT_SEQUENCE_EVENT(seq_Feral_BackMaul_Death_Idle_GA, char_script_Feral, TFrameRangeCondition condition(1, -1, -1), ) // FUNCTION: SHH 0x1096f200 // FUNCTION: SHH360 0x82ce1ce8
 SCRIPT_SEQUENCE_TICK(seq_Feral_BackMaul_Death_Idle_GA, char_script_Feral) // FUNCTION: SHH 0x1096f220 // FUNCTION: SHH360 0x82ce1cf0
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Feral_BackMaul_Death_Idle_GA)
+SCRIPT_SEQUENCE_INSTANCE(seq_Feral_BackMaul_Death_Idle_GA) // FUNCTION: SHH360 0x82ce43e8

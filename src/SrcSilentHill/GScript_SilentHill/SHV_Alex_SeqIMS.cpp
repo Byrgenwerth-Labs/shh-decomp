@@ -10,7 +10,7 @@ static bool s_bChairEnter = true; static bool s_bChairPrompt = true;
 short sq_idx_Gurney_Struggle_Pre_Idle;
 SCRIPT_SEQUENCE(seq_Gurney_Struggle_Pre_Idle, char_script_Alex, "Gurney_Struggle_Pre_Idle", sq_idx_Gurney_Struggle_Pre_Idle) // FUNCTION: SHH 0x10bc9300 // FUNCTION: SHH360 0x82e8d7e8
 
-SCRIPT_SEQUENCE_INIT(seq_Gurney_Struggle_Pre_Idle) // FUNCTION: SHH 0x10bc9350 // STUB: SHH360 0x82e8bfb0
+SCRIPT_SEQUENCE_INIT(seq_Gurney_Struggle_Pre_Idle) // FUNCTION: SHH 0x10bc9350 // FUNCTION: SHH360 0x82e8bfb0
 	m_defaultCategory.Set(_sqcat_looped);
 	m_defaultCategory.Set(_sqcat_suspended);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
@@ -35,7 +35,7 @@ SCRIPT_SEQUENCE(seq_Gurney_Struggle_Idle, char_script_Alex, "Gurney_Struggle_Idl
 
 
 
-SCRIPT_SEQUENCE_INIT(seq_Gurney_Struggle_Idle) // FUNCTION: SHH 0x10bc9510 // STUB: SHH360 0x82e8c0a8
+SCRIPT_SEQUENCE_INIT(seq_Gurney_Struggle_Idle) // FUNCTION: SHH 0x10bc9510 // FUNCTION: SHH360 0x82e8c0a8
 	m_defaultCategory.Set(_sqcat_looped);
 	m_defaultCategory.Set(_sqcat_suspended);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
@@ -75,10 +75,10 @@ SCRIPT_SEQUENCE_TICK(seq_Gurney_Struggle_Idle, char_script_Alex) // FUNCTION: SH
 		c.bGurneyIdleStartedOnce = true;
 		if (s_bGurneyPrompt)
 		{
-			c.Hud_TriggerStrugglePrompt((static_cast<unsigned char>(IStandard->base.pIF->pDynamicParams->inputstream) && !static_cast<IMouseCursor*>(IMouseCursor::GetSingleton())->IsCursorEnabled()) ? 5 : 0x4f);
+			c.Hud_TriggerStrugglePrompt(STRUGGLE_COMMAND(5));
 			s_bGurneyPrompt = false;
 		}
-		if (c.gbCommand_WasOn((static_cast<unsigned char>(IStandard->base.pIF->pDynamicParams->inputstream) && !static_cast<IMouseCursor*>(IMouseCursor::GetSingleton())->IsCursorEnabled()) ? 5 : 0x4f, 5, 0, 2))
+		if (c.gbCommand_WasOn(STRUGGLE_COMMAND(5), 5, 0, 2))
 			c.IMS_SwitchState("Struggle", "attachmentPoint1", false);
 	}
 
@@ -90,7 +90,7 @@ SCRIPT_SEQUENCE_INSTANCE(seq_Gurney_Struggle_Idle)
 short sq_idx_Gurney_Struggle;
 SCRIPT_SEQUENCE(seq_Gurney_Struggle, char_script_Alex, "Gurney_Struggle", sq_idx_Gurney_Struggle) // FUNCTION: SHH 0x10bc9980 // FUNCTION: SHH360 0x82e8d170
 
-SCRIPT_SEQUENCE_INIT(seq_Gurney_Struggle) // FUNCTION: SHH 0x10bc99d0 // STUB: SHH360 0x82e8c1e8
+SCRIPT_SEQUENCE_INIT(seq_Gurney_Struggle) // FUNCTION: SHH 0x10bc99d0 // FUNCTION: SHH360 0x82e8c1e8
 	m_defaultCategory.Set(_sqcat_suspended);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 	m_animName = "IMS_ALX_Gurney_Struggle";
@@ -111,8 +111,8 @@ SCRIPT_SEQUENCE_EVENTS(seq_Gurney_Struggle) // FUNCTION: SHH 0x10bc9a00 // FUNCT
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_Gurney_Struggle, char_script_Alex, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10bc9c90 // FUNCTION: SHH360 0x82e8a870
-SCRIPT_SEQUENCE_TICK(seq_Gurney_Struggle, char_script_Alex) // FUNCTION: SHH 0x10bc9cb0 // STUB: SHH360 0x82e8a878
-	if (c.Sequence_GetTick(0) > 15 && !c.gbCommand_WasOn((static_cast<unsigned char>(IStandard->base.pIF->pDynamicParams->inputstream) && !static_cast<IMouseCursor*>(IMouseCursor::GetSingleton())->IsCursorEnabled()) ? 5 : 0x4f, 15, 0, 2))
+SCRIPT_SEQUENCE_TICK(seq_Gurney_Struggle, char_script_Alex) // FUNCTION: SHH 0x10bc9cb0 // FUNCTION: SHH360 0x82e8a878
+	if (c.Sequence_GetTick(0) > 15 && !c.gbCommand_WasOn(STRUGGLE_COMMAND(5), 15, 0, 2))
 		c.IMS_SwitchState("Idle", "attachmentPoint1", false);
 
 SCRIPT_SEQUENCE_INSTANCE(seq_Gurney_Struggle)
@@ -122,7 +122,7 @@ SCRIPT_SEQUENCE_INSTANCE(seq_Gurney_Struggle)
 short sq_idx_Gurney_Struggle_Success;
 SCRIPT_SEQUENCE(seq_Gurney_Struggle_Success, char_script_Alex, "Gurney_Struggle_Success", sq_idx_Gurney_Struggle_Success) // FUNCTION: SHH 0x10bc9d60 // FUNCTION: SHH360 0x82e8d228
 
-SCRIPT_SEQUENCE_INIT(seq_Gurney_Struggle_Success) // FUNCTION: SHH 0x10bc9db0 // STUB: SHH360 0x82e8c2f8
+SCRIPT_SEQUENCE_INIT(seq_Gurney_Struggle_Success) // FUNCTION: SHH 0x10bc9db0 // FUNCTION: SHH360 0x82e8c2f8
 	m_defaultCategory.Set(_sqcat_suspended);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 	m_animName = "ims_alx_gurney_struggle_suc";
@@ -167,7 +167,7 @@ SCRIPT_SEQUENCE(seq_IMS_Alex_Chair_Idle_GA, char_script_Alex, "IMS_Alex_Chair_Id
 
 
 
-SCRIPT_SEQUENCE_INIT(seq_IMS_Alex_Chair_Idle_GA) // FUNCTION: SHH 0x10bca150 // STUB: SHH360 0x82e8c410
+SCRIPT_SEQUENCE_INIT(seq_IMS_Alex_Chair_Idle_GA) // FUNCTION: SHH 0x10bca150 // FUNCTION: SHH360 0x82e8c410
 	m_defaultCategory.Set(_sqcat_suspended);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 	m_defaultCategory.Set(_sqcat_grab);
@@ -210,7 +210,13 @@ SCRIPT_SEQUENCE_EVENTS(seq_IMS_Alex_Chair_Idle_GA) // FUNCTION: SHH 0x10bca1b0 /
 
 
 
-	SCRIPT_SEQUENCE_EVENT(seq_IMS_Alex_Chair_Idle_GA, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::Exit), s_bChairEnter = true; s_bChairPrompt = true;) // FUNCTION: SHH 0x10bca480 // STUB: SHH360 0x82e8aaa8
+#ifdef _XBOX
+	SCRIPT_SEQUENCE_EVENT(seq_IMS_Alex_Chair_Idle_GA, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::Exit), s_bChairEnter = true; s_bChairPrompt = true;
+		if (c.SoundIsPlaying(c.sfxTortureChairDrilling))
+			c.SoundStop(c.sfxTortureChairDrilling);) // STUB: SHH360 0x82e8aaa8
+#else
+	SCRIPT_SEQUENCE_EVENT(seq_IMS_Alex_Chair_Idle_GA, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::Exit), s_bChairEnter = true; s_bChairPrompt = true;) // FUNCTION: SHH 0x10bca480
+#endif
 
 
 
@@ -220,6 +226,10 @@ SCRIPT_SEQUENCE_EVENTS(seq_IMS_Alex_Chair_Idle_GA) // FUNCTION: SHH 0x10bca1b0 /
 
 	SCRIPT_SEQUENCE_EVENT(seq_IMS_Alex_Chair_Idle_GA, char_script_Alex, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10bca4b0 // FUNCTION: SHH360 0x82e8ab08
 SCRIPT_SEQUENCE_TICK(seq_IMS_Alex_Chair_Idle_GA, char_script_Alex) // FUNCTION: SHH 0x10bca4d0 // STUB: SHH360 0x82e8ab10
+#ifdef _XBOX
+	if (!c.SoundIsPlaying(c.sfxTortureChairDrilling))
+		c.SoundPlay(c.sfxTortureChairDrilling, 1.0f);
+#endif
 	c.Damage(0.25f, 0);
 	c.tTimeInIMSTimer++;
 	if (c.Health_GetPoints() <= 2.0f)
@@ -227,8 +237,13 @@ SCRIPT_SEQUENCE_TICK(seq_IMS_Alex_Chair_Idle_GA, char_script_Alex) // FUNCTION: 
 		c.FX_SendEvent(c.fxLegBlood, PEM_UNTRIGGER);
 		c.Damage_Target(10000.0f, 0, 0x293c);
 		c.Health_SetAmount(2.0f);
+#ifdef _XBOX
+		c.IMS_SwitchState("AlexDiesStage1", "attachmentPoint1", false);
+		c.SoundStop(c.sfxTortureChairStanding);
+#else
 		c.SoundStop(c.sfxTortureChairDrilling);
 		c.IMS_SwitchState("AlexDiesStage1", "attachmentPoint1", false);
+#endif
 		c.Hud_DeactivateHealthBar();
 		c.Hud_UntriggerStrugglePrompt();
 		c.Phys_TurnOffAllCollisions();
@@ -240,10 +255,10 @@ SCRIPT_SEQUENCE_TICK(seq_IMS_Alex_Chair_Idle_GA, char_script_Alex) // FUNCTION: 
 	{
 		if (s_bChairPrompt)
 		{
-			c.Hud_TriggerStrugglePrompt((static_cast<unsigned char>(IStandard->base.pIF->pDynamicParams->inputstream) && !static_cast<IMouseCursor*>(IMouseCursor::GetSingleton())->IsCursorEnabled()) ? 5 : 0x4f);
+			c.Hud_TriggerStrugglePrompt(STRUGGLE_COMMAND(5));
 			s_bChairPrompt = false;
 		}
-		if (c.gbCommand_WasOn((static_cast<unsigned char>(IStandard->base.pIF->pDynamicParams->inputstream) && !static_cast<IMouseCursor*>(IMouseCursor::GetSingleton())->IsCursorEnabled()) ? 5 : 0x4f, 5, 0, 2))
+		if (c.gbCommand_WasOn(STRUGGLE_COMMAND(5), 5, 0, 2))
 			c.IMS_SwitchState("Struggle", "attachmentPoint1", false);
 	}
 
@@ -260,7 +275,7 @@ SCRIPT_SEQUENCE_INSTANCE(seq_IMS_Alex_Chair_Idle_GA)
 short sq_idx_IMS_Alex_Chair_Struggle_Straps_GA;
 SCRIPT_SEQUENCE(seq_IMS_Alex_Chair_Struggle_Straps_GA, char_script_Alex, "IMS_Alex_Chair_Struggle_Straps_GA", sq_idx_IMS_Alex_Chair_Struggle_Straps_GA) // FUNCTION: SHH 0x10bca6c0 // FUNCTION: SHH360 0x82e8d398
 
-SCRIPT_SEQUENCE_INIT(seq_IMS_Alex_Chair_Struggle_Straps_GA) // FUNCTION: SHH 0x10bca710 // STUB: SHH360 0x82e8c538
+SCRIPT_SEQUENCE_INIT(seq_IMS_Alex_Chair_Struggle_Straps_GA) // FUNCTION: SHH 0x10bca710 // FUNCTION: SHH360 0x82e8c538
 	m_defaultCategory.Set(_sqcat_suspended);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 	m_defaultCategory.Set(_sqcat_grab);
@@ -274,14 +289,29 @@ SCRIPT_SEQUENCE_EVENTS(seq_IMS_Alex_Chair_Struggle_Straps_GA) // FUNCTION: SHH 0
 
 
 
+#ifdef _XBOX
+	SCRIPT_SEQUENCE_EVENT(seq_IMS_Alex_Chair_Struggle_Straps_GA, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::AnimEnd),
+		c.FX_SendEvent(c.fxLegBlood, PEM_UNTRIGGER);
+		c.Hud_UntriggerStrugglePrompt();
+		c.Grapple_Release();
+		c.Hud_DeactivateHealthBar();
+		c.IMS_SwitchState("AlexBreaksStraps", "attachmentPoint1", false);) // STUB: SHH360 0x82e8ad50
+#else
 	SCRIPT_SEQUENCE_EVENT(seq_IMS_Alex_Chair_Struggle_Straps_GA, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::AnimEnd),
 		c.FX_SendEvent(c.fxLegBlood, PEM_UNTRIGGER);
 		c.Hud_UntriggerStrugglePrompt();
 		c.Grapple_Release();
 		c.Hud_DeactivateHealthBar();
 		c.SoundStop(c.sfxTortureChairDrilling);
-		c.IMS_SwitchState("AlexBreaksStraps", "attachmentPoint1", false);) // FUNCTION: SHH 0x10bca950 // STUB: SHH360 0x82e8ad50
-	SCRIPT_SEQUENCE_EVENT(seq_IMS_Alex_Chair_Struggle_Straps_GA, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::Exit), ) // FUNCTION: SHH 0x10bca9c0 // STUB: SHH360 0x82e8adc0
+		c.IMS_SwitchState("AlexBreaksStraps", "attachmentPoint1", false);) // FUNCTION: SHH 0x10bca950
+#endif
+#ifdef _XBOX
+	SCRIPT_SEQUENCE_EVENT(seq_IMS_Alex_Chair_Struggle_Straps_GA, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::Exit),
+		if (c.SoundIsPlaying(c.sfxTortureChairStanding))
+			c.SoundStop(c.sfxTortureChairStanding);) // STUB: SHH360 0x82e8adc0
+#else
+	SCRIPT_SEQUENCE_EVENT(seq_IMS_Alex_Chair_Struggle_Straps_GA, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::Exit), ) // FUNCTION: SHH 0x10bca9c0
+#endif
 
 
 
@@ -293,6 +323,10 @@ SCRIPT_SEQUENCE_EVENTS(seq_IMS_Alex_Chair_Struggle_Straps_GA) // FUNCTION: SHH 0
 
 	SCRIPT_SEQUENCE_EVENT(seq_IMS_Alex_Chair_Struggle_Straps_GA, char_script_Alex, TFrameRangeCondition condition(266, -1, -1), ) // FUNCTION: SHH 0x10bcaa30 // FUNCTION: SHH360 0x82e8ae28
 SCRIPT_SEQUENCE_TICK(seq_IMS_Alex_Chair_Struggle_Straps_GA, char_script_Alex) // FUNCTION: SHH 0x10bcaa50 // STUB: SHH360 0x82e8ae30
+#ifdef _XBOX
+	if (!c.SoundIsPlaying(c.sfxTortureChairStanding))
+		c.SoundPlay(c.sfxTortureChairStanding, 1.0f);
+#endif
 	if (c.Anim_GetTick(0) < 220)
 		c.Damage(0.05f, 0);
 	if (c.Health_GetPoints() <= 2.0f)
@@ -300,8 +334,13 @@ SCRIPT_SEQUENCE_TICK(seq_IMS_Alex_Chair_Struggle_Straps_GA, char_script_Alex) //
 		c.FX_SendEvent(c.fxLegBlood, PEM_UNTRIGGER);
 		c.Damage_Target(10000.0f, 0, 0x293c);
 		c.Health_SetAmount(2.0f);
+#ifdef _XBOX
+		c.IMS_SwitchState("AlexDiesStage1", "attachmentPoint1", false);
+		c.SoundStop(c.sfxTortureChairStanding);
+#else
 		c.SoundStop(c.sfxTortureChairDrilling);
 		c.IMS_SwitchState("AlexDiesStage1", "attachmentPoint1", false);
+#endif
 		c.Hud_DeactivateHealthBar();
 		c.Hud_UntriggerStrugglePrompt();
 		c.Phys_TurnOffAllCollisions();
@@ -309,7 +348,7 @@ SCRIPT_SEQUENCE_TICK(seq_IMS_Alex_Chair_Struggle_Straps_GA, char_script_Alex) //
 		c.Damage_Kill();
 		c.Death_Begin(15);
 	}
-	if (c.Sequence_GetTick(0) > 15 && !c.gbCommand_WasOn((static_cast<unsigned char>(IStandard->base.pIF->pDynamicParams->inputstream) && !static_cast<IMouseCursor*>(IMouseCursor::GetSingleton())->IsCursorEnabled()) ? 5 : 0x4f, 15, 0, 2) && c.Anim_GetTick(0) < 265)
+	if (c.Sequence_GetTick(0) > 15 && !c.gbCommand_WasOn(STRUGGLE_COMMAND(5), 15, 0, 2) && c.Anim_GetTick(0) < 265)
 	{
 		c.Trans(sq_idx_IMS_Alex_Chair_Straps_Reverse_GA, 0, c.Sequence_GetLength(0) - c.Sequence_GetTick(0), 0.0f, false);
 		c.IMS_NotifyTrans(sq_idx_IMS_Alex_Chair_Straps_Reverse_GA);
@@ -330,7 +369,7 @@ SCRIPT_SEQUENCE_INSTANCE(seq_IMS_Alex_Chair_Struggle_Straps_GA)
 short sq_idx_IMS_Alex_Chair_Straps_Reverse_GA;
 SCRIPT_SEQUENCE(seq_IMS_Alex_Chair_Straps_Reverse_GA, char_script_Alex, "IMS_Alex_Chair_Straps_Reverse_GA", sq_idx_IMS_Alex_Chair_Straps_Reverse_GA) // FUNCTION: SHH 0x10bcac10 // FUNCTION: SHH360 0x82e8d450
 
-SCRIPT_SEQUENCE_INIT(seq_IMS_Alex_Chair_Straps_Reverse_GA) // FUNCTION: SHH 0x10bcac60 // STUB: SHH360 0x82e8c6e0
+SCRIPT_SEQUENCE_INIT(seq_IMS_Alex_Chair_Straps_Reverse_GA) // FUNCTION: SHH 0x10bcac60 // FUNCTION: SHH360 0x82e8c6e0
 	m_defaultCategory.Set(_sqcat_suspended);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 	m_defaultCategory.Set(_sqcat_grab);
@@ -348,7 +387,13 @@ SCRIPT_SEQUENCE_EVENTS(seq_IMS_Alex_Chair_Straps_Reverse_GA) // FUNCTION: SHH 0x
 	SCRIPT_SEQUENCE_EVENT(seq_IMS_Alex_Chair_Straps_Reverse_GA, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.IMS_SwitchState("Idle", "attachmentPoint1", false);) // FUNCTION: SHH 0x10bcae40 // FUNCTION: SHH360 0x82e8b100
 
 
-	SCRIPT_SEQUENCE_EVENT(seq_IMS_Alex_Chair_Straps_Reverse_GA, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::Exit), ) // FUNCTION: SHH 0x10bcae70 // STUB: SHH360 0x82e8b120
+#ifdef _XBOX
+	SCRIPT_SEQUENCE_EVENT(seq_IMS_Alex_Chair_Straps_Reverse_GA, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::Exit),
+		if (c.SoundIsPlaying(c.sfxTortureChairStanding))
+			c.SoundStop(c.sfxTortureChairStanding);) // STUB: SHH360 0x82e8b120
+#else
+	SCRIPT_SEQUENCE_EVENT(seq_IMS_Alex_Chair_Straps_Reverse_GA, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::Exit), ) // FUNCTION: SHH 0x10bcae70
+#endif
 
 
 
@@ -356,6 +401,10 @@ SCRIPT_SEQUENCE_EVENTS(seq_IMS_Alex_Chair_Straps_Reverse_GA) // FUNCTION: SHH 0x
 
 	SCRIPT_SEQUENCE_EVENT(seq_IMS_Alex_Chair_Straps_Reverse_GA, char_script_Alex, TFrameRangeCondition condition(-1, 0, -1), ) // FUNCTION: SHH 0x10bcae90 // FUNCTION: SHH360 0x82e8b170
 SCRIPT_SEQUENCE_TICK(seq_IMS_Alex_Chair_Straps_Reverse_GA, char_script_Alex) // FUNCTION: SHH 0x10bcaeb0 // STUB: SHH360 0x82e8b178
+#ifdef _XBOX
+	if (!c.SoundIsPlaying(c.sfxTortureChairStanding))
+		c.SoundPlay(c.sfxTortureChairStanding, 1.0f);
+#endif
 	c.Damage(0.05f, 0);
 	if (c.Health_GetPoints() <= 2.0f)
 	{
@@ -363,8 +412,13 @@ SCRIPT_SEQUENCE_TICK(seq_IMS_Alex_Chair_Straps_Reverse_GA, char_script_Alex) // 
 		c.FX_SendEvent(c.fxLegBlood, PEM_UNTRIGGER);
 		c.Health_SetAmount(2.0f);
 		c.Hud_DeactivateHealthBar();
+#ifdef _XBOX
+		c.IMS_SwitchState("AlexDiesStage1", "attachmentPoint1", false);
+		c.SoundStop(c.sfxTortureChairStanding);
+#else
 		c.SoundStop(c.sfxTortureChairDrilling);
 		c.IMS_SwitchState("AlexDiesStage1", "attachmentPoint1", false);
+#endif
 		c.Hud_UntriggerStrugglePrompt();
 		c.IMS_ClearIMS();
 		c.Damage_Kill();
@@ -387,7 +441,7 @@ SCRIPT_SEQUENCE_INSTANCE(seq_IMS_Alex_Chair_Straps_Reverse_GA)
 short sq_idx_IMS_Alex_Losing_GA;
 SCRIPT_SEQUENCE(seq_IMS_Alex_Losing_GA, char_script_Alex, "IMS_Alex_Losing_GA", sq_idx_IMS_Alex_Losing_GA) // FUNCTION: SHH 0x10bcafa0 // FUNCTION: SHH360 0x82e8d508
 
-SCRIPT_SEQUENCE_INIT(seq_IMS_Alex_Losing_GA) // FUNCTION: SHH 0x10bcaff0 // STUB: SHH360 0x82e8c810
+SCRIPT_SEQUENCE_INIT(seq_IMS_Alex_Losing_GA) // FUNCTION: SHH 0x10bcaff0 // FUNCTION: SHH360 0x82e8c810
 	m_defaultCategory.Set(_sqcat_suspended);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 	m_defaultCategory.Set(_sqcat_grab);
@@ -426,6 +480,10 @@ SCRIPT_SEQUENCE_EVENTS(seq_IMS_Alex_Losing_GA) // FUNCTION: SHH 0x10bcb030 // FU
 	SCRIPT_SEQUENCE_EVENT(seq_IMS_Alex_Losing_GA, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), ) // FUNCTION: SHH 0x10bcb250 // FUNCTION: SHH360 0x82e8b3e0
 	SCRIPT_SEQUENCE_EVENT(seq_IMS_Alex_Losing_GA, char_script_Alex, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10bcb270 // FUNCTION: SHH360 0x82e8b3e8
 SCRIPT_SEQUENCE_TICK(seq_IMS_Alex_Losing_GA, char_script_Alex) // FUNCTION: SHH 0x10bcb290 // STUB: SHH360 0x82e8b3f0
+#ifdef _XBOX
+	if (!c.SoundIsPlaying(c.sfxTortureChairStanding))
+		c.SoundPlay(c.sfxTortureChairStanding, 1.0f);
+#endif
 	if (c.bFirstTimeLosing) { c.Anim_SetSpeed(0.1f, 0); c.bFirstTimeLosing = false; }
 	float fAnimSpeed = c.Anim_GetSpeed(0);
 	if (c.iForcedPushBack > 0) { c.bFirstTimeWinning = false; fAnimSpeed += 0.5f; c.iForcedPushBack--; }
@@ -444,8 +502,13 @@ SCRIPT_SEQUENCE_TICK(seq_IMS_Alex_Losing_GA, char_script_Alex) // FUNCTION: SHH 
 	{
 		c.bDoNotSetDeathAnimation = true;
 		c.Hud_UntriggerStrugglePrompt();
+#ifdef _XBOX
+		c.IMS_SwitchState("AlexDiesStage2", "attachmentPoint1", false);
+		c.SoundStop(c.sfxTortureChairStanding);
+#else
 		c.SoundStop(c.sfxTortureChairStanding);
 		c.IMS_SwitchState("AlexDiesStage2", "attachmentPoint1", false);
+#endif
 		c.IMS_ClearIMS();
 		c.Damage_Kill();
 		c.Death_Begin(1);
@@ -497,7 +560,7 @@ SCRIPT_SEQUENCE_INSTANCE(seq_IMS_Alex_Losing_GA)
 short sq_idx_IMS_Alex_Losing_Reverse_GA;
 SCRIPT_SEQUENCE(seq_IMS_Alex_Losing_Reverse_GA, char_script_Alex, "IMS_Alex_Losing_Reverse_GA", sq_idx_IMS_Alex_Losing_Reverse_GA) // FUNCTION: SHH 0x10bcb4c0 // FUNCTION: SHH360 0x82e8d5c0
 
-SCRIPT_SEQUENCE_INIT(seq_IMS_Alex_Losing_Reverse_GA) // FUNCTION: SHH 0x10bcb510 // STUB: SHH360 0x82e8c938
+SCRIPT_SEQUENCE_INIT(seq_IMS_Alex_Losing_Reverse_GA) // FUNCTION: SHH 0x10bcb510 // FUNCTION: SHH360 0x82e8c938
 	m_defaultCategory.Set(_sqcat_suspended);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 	m_defaultCategory.Set(_sqcat_grab);
@@ -523,6 +586,10 @@ SCRIPT_SEQUENCE_EVENTS(seq_IMS_Alex_Losing_Reverse_GA) // FUNCTION: SHH 0x10bcb5
 	SCRIPT_SEQUENCE_EVENT(seq_IMS_Alex_Losing_Reverse_GA, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), ) // FUNCTION: SHH 0x10bcb720 // FUNCTION: SHH360 0x82e8b740
 	SCRIPT_SEQUENCE_EVENT(seq_IMS_Alex_Losing_Reverse_GA, char_script_Alex, TFrameRangeCondition condition(-1, 0, -1), ) // FUNCTION: SHH 0x10bcb740 // FUNCTION: SHH360 0x82e8b748
 SCRIPT_SEQUENCE_TICK(seq_IMS_Alex_Losing_Reverse_GA, char_script_Alex) // FUNCTION: SHH 0x10bcb760 // STUB: SHH360 0x82e8b750
+#ifdef _XBOX
+	if (!c.SoundIsPlaying(c.sfxTortureChairStanding))
+		c.SoundPlay(c.sfxTortureChairStanding, 1.0f);
+#endif
 	float rSpeed = c.Anim_GetSpeed(0);
 
 	if (!c.gbCommand_WasOn(4, 10, 0, 2))
@@ -569,7 +636,7 @@ SCRIPT_SEQUENCE_INSTANCE(seq_IMS_Alex_Losing_Reverse_GA)
 short sq_idx_IMS_Alex_Winning_GA;
 SCRIPT_SEQUENCE(seq_IMS_Alex_Winning_GA, char_script_Alex, "IMS_Alex_Winning_GA", sq_idx_IMS_Alex_Winning_GA) // FUNCTION: SHH 0x10bcb8f0 // FUNCTION: SHH360 0x82e8d678
 
-SCRIPT_SEQUENCE_INIT(seq_IMS_Alex_Winning_GA) // FUNCTION: SHH 0x10bcb940 // STUB: SHH360 0x82e8ca68
+SCRIPT_SEQUENCE_INIT(seq_IMS_Alex_Winning_GA) // FUNCTION: SHH 0x10bcb940 // FUNCTION: SHH360 0x82e8ca68
 	m_defaultCategory.Set(_sqcat_suspended);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 	m_defaultCategory.Set(_sqcat_grab);
@@ -605,6 +672,10 @@ SCRIPT_SEQUENCE_EVENTS(seq_IMS_Alex_Winning_GA) // FUNCTION: SHH 0x10bcb990 // F
 
 	SCRIPT_SEQUENCE_EVENT(seq_IMS_Alex_Winning_GA, char_script_Alex, TFrameRangeCondition condition(101, -1, -1), ) // FUNCTION: SHH 0x10bcbd60 // FUNCTION: SHH360 0x82e8ba70
 SCRIPT_SEQUENCE_TICK(seq_IMS_Alex_Winning_GA, char_script_Alex) // FUNCTION: SHH 0x10bcbd80 // STUB: SHH360 0x82e8ba78
+#ifdef _XBOX
+	if (!c.SoundIsPlaying(c.sfxTortureChairStanding))
+		c.SoundPlay(c.sfxTortureChairStanding, 1.0f);
+#endif
 	float fAnimSpeed = c.Anim_GetSpeed(0);
 	if (c.iForcedPushBack > 0) { fAnimSpeed -= 0.125f; c.iForcedPushBack--; }
 	else if (!c.gbCommand_WasOn(4, 10, 0, 2)) fAnimSpeed -= 0.1f;
@@ -620,8 +691,13 @@ SCRIPT_SEQUENCE_TICK(seq_IMS_Alex_Winning_GA, char_script_Alex) // FUNCTION: SHH
 	else if (c.Anim_GetTick(0) >= 100)
 	{
 		c.Hud_UntriggerStrugglePrompt();
+#ifdef _XBOX
+		c.IMS_SwitchState("JudgeDies", "attachmentPoint1", false);
+		c.SoundStop(c.sfxTortureChairStanding);
+#else
 		c.SoundStop(c.sfxTortureChairStanding);
 		c.IMS_SwitchState("JudgeDies", "attachmentPoint1", false);
+#endif
 		c.FV.PlayerInputBlocked = false;
 		c.BlendFromCommittedState(-1, -1);
 	}
@@ -662,7 +738,7 @@ SCRIPT_SEQUENCE_INSTANCE(seq_IMS_Alex_Winning_GA)
 short sq_idx_IMS_Alex_Winning_Reverse_GA;
 SCRIPT_SEQUENCE(seq_IMS_Alex_Winning_Reverse_GA, char_script_Alex, "IMS_Alex_Winning_Reverse_GA", sq_idx_IMS_Alex_Winning_Reverse_GA) // FUNCTION: SHH 0x10bcbf60 // FUNCTION: SHH360 0x82e8d730
 
-SCRIPT_SEQUENCE_INIT(seq_IMS_Alex_Winning_Reverse_GA) // FUNCTION: SHH 0x10bcbfb0 // STUB: SHH360 0x82e8cca8
+SCRIPT_SEQUENCE_INIT(seq_IMS_Alex_Winning_Reverse_GA) // FUNCTION: SHH 0x10bcbfb0 // FUNCTION: SHH360 0x82e8cca8
 	m_defaultCategory.Set(_sqcat_suspended);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 	m_defaultCategory.Set(_sqcat_grab);
@@ -684,6 +760,10 @@ SCRIPT_SEQUENCE_EVENTS(seq_IMS_Alex_Winning_Reverse_GA) // FUNCTION: SHH 0x10bcc
 
 	SCRIPT_SEQUENCE_EVENT(seq_IMS_Alex_Winning_Reverse_GA, char_script_Alex, TFrameRangeCondition condition(-1, 0, -1), ) // FUNCTION: SHH 0x10bcc1a0 // FUNCTION: SHH360 0x82e8bd90
 SCRIPT_SEQUENCE_TICK(seq_IMS_Alex_Winning_Reverse_GA, char_script_Alex) // FUNCTION: SHH 0x10bcc1c0 // STUB: SHH360 0x82e8bd98
+#ifdef _XBOX
+	if (!c.SoundIsPlaying(c.sfxTortureChairStanding))
+		c.SoundPlay(c.sfxTortureChairStanding, 1.0f);
+#endif
 	float rSpeed = c.Anim_GetSpeed(0);
 
 	if (c.bFirstTimeWinning)

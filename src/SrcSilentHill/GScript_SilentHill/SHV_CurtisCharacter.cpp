@@ -33,7 +33,7 @@ template void TScriptState_stalk<char_script_Curtis>::SetAnim();
 // FUNCTION: SHH 0x108fe190 ?ExecuteNavigation@?$TScriptState_stalk@Uchar_script_Curtis@@@@UAEXM@Z // STUB: SHH360 0x82c8f400
 template void TScriptState_stalk<char_script_Curtis>::ExecuteNavigation(float);
 
-static scripting::TScriptCharacterDefImpl<char_script_Curtis> tmp_cs_Curtis_("Curtis");
+static scripting::TScriptCharacterDefImpl<char_script_Curtis> tmp_cs_Curtis_("Curtis"); // FUNCTION: SHH360 0x82c8e620
 bool char_script_Curtis::m_unDeadStripped;
 
 SCRIPT_CHARACTER_CLASS_INFO(char_script_Curtis) // FUNCTION: SHH 0x108fc4c0 // FUNCTION: SHH 0x108fc540 // FUNCTION: SHH360 0x82c8e6f8 // FUNCTION: SHH360 0x82c8f618
@@ -63,7 +63,7 @@ SCRIPT_CHARACTER_CLASS_INFO(char_script_Curtis) // FUNCTION: SHH 0x108fc4c0 // F
 void char_script_Curtis::AddStates() // FUNCTION: SHH 0x108fc6e0 // FUNCTION: SHH360 0x82c8eba8
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Curtis); parent::AddStates();
-	TScriptState_stalk<char_script_Curtis>* new_state_stalk = new TScriptState_stalk<char_script_Curtis>(this); AddState(new_state_stalk);
+	TScriptState_stalk<char_script_Curtis>* new_state_stalk = new TScriptState_stalk<char_script_Curtis>(this); AddState(new_state_stalk); // FUNCTION: SHH360 0x82c8e768 // FUNCTION: SHH360 0x82c8eae0
 }
 
 void char_script_Curtis::PreCache() // FUNCTION: SHH 0x108fc790 // FUNCTION: SHH360 0x82c8de30
@@ -261,3 +261,8 @@ void char_script_Curtis::ExecuteConditionalScripts(float elapsed) // FUNCTION: S
 template bool TScriptState_stalk<char_script_Curtis>::ScoreControl();
 // FUNCTION: SHH 0x108fe2b0 ?ExecuteMoves@?$TScriptState_stalk@Uchar_script_Curtis@@@@UAEXM@Z // STUB: SHH360 0x82c8e930
 template void TScriptState_stalk<char_script_Curtis>::ExecuteMoves(float);
+
+// FUNCTION: SHH360 0x82c8e660 ??1?$TScriptStateImpl@Uchar_script_Curtis@@@scripting@@UAA@XZ
+// FUNCTION: SHH360 0x82c8e670 ??0?$TScriptStateImpl@Uchar_script_Curtis@@@scripting@@QAA@PAUchar_script_Curtis@@PBDIH@Z
+// FUNCTION: SHH360 0x82c8e6e8 ?GetRTTIName@?$TScriptStateImpl@Uchar_script_Curtis@@@scripting@@SAPBDXZ
+// FUNCTION: SHH360 0x82c8eb70 ?GetRTTI@?$TScriptStateImpl@Uchar_script_Curtis@@@scripting@@SA?AUTTypeInfoPrim@@XZ

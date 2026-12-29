@@ -55,7 +55,7 @@ template void TScriptState_joshua_nav<char_script_Joshua>::ExecuteNavigation(flo
 template void TScriptState_joshua_nav<char_script_Joshua>::DuringCommitted(float);
 // FUNCTION: SHH 0x10920ac0 ??_G?$TScriptState_joshua_nav@Uchar_script_Joshua@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82ca8f28
 template TScriptState_joshua_nav<char_script_Joshua>::TScriptState_joshua_nav(char_script_Joshua*);
-static scripting::TScriptCharacterDefImpl<char_script_Joshua> tmp_cs_Joshua_("Joshua"); bool char_script_Joshua::m_unDeadStripped;
+static scripting::TScriptCharacterDefImpl<char_script_Joshua> tmp_cs_Joshua_("Joshua"); bool char_script_Joshua::m_unDeadStripped; // FUNCTION: SHH360 0x82ca8c20
 SCRIPT_CHARACTER_CLASS_INFO(char_script_Joshua) // FUNCTION: SHH 0x1091f250 // FUNCTION: SHH 0x1091f2d0 // FUNCTION: SHH360 0x82ca8cf8 // FUNCTION: SHH360 0x82ca9b20
 
 	m_classInfo->m_reactionTable.Add("r_Human");
@@ -70,8 +70,8 @@ SCRIPT_CHARACTER_CLASS_INFO(char_script_Joshua) // FUNCTION: SHH 0x1091f250 // F
 void char_script_Joshua::AddStates() // FUNCTION: SHH 0x1091f390 // FUNCTION: SHH360 0x82ca8fa8
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Joshua);
-	TScriptState_joshua_idle<char_script_Joshua>* new_state_joshua_idle = new TScriptState_joshua_idle<char_script_Joshua>(this); AddState(new_state_joshua_idle);
-	TScriptState_joshua_nav<char_script_Joshua>* new_state_joshua_nav = new TScriptState_joshua_nav<char_script_Joshua>(this); AddState(new_state_joshua_nav);
+	TScriptState_joshua_idle<char_script_Joshua>* new_state_joshua_idle = new TScriptState_joshua_idle<char_script_Joshua>(this); AddState(new_state_joshua_idle); // FUNCTION: SHH360 0x82ca8d68 // FUNCTION: SHH360 0x82ca8de8
+	TScriptState_joshua_nav<char_script_Joshua>* new_state_joshua_nav = new TScriptState_joshua_nav<char_script_Joshua>(this); AddState(new_state_joshua_nav); // FUNCTION: SHH360 0x82ca8e30 // FUNCTION: SHH360 0x82ca8ed0
 }
 
 void char_script_Joshua::InitCollision() // FUNCTION: SHH 0x1091f4d0 // STUB: SHH360 0x82ca8938
@@ -200,3 +200,8 @@ void char_script_Joshua::ExecuteConditionalScripts(float elapsed) // FUNCTION: S
 	parent::ExecuteConditionalScripts(elapsed);
 	if (c.Health_GetPoints() > 0.0f) { /* No character-specific script in this branch. */ }
 }
+
+// FUNCTION: SHH360 0x82ca8c60 ??1?$TScriptStateImpl@Uchar_script_Joshua@@@scripting@@UAA@XZ
+// FUNCTION: SHH360 0x82ca8c70 ??0?$TScriptStateImpl@Uchar_script_Joshua@@@scripting@@QAA@PAUchar_script_Joshua@@PBDIH@Z
+// FUNCTION: SHH360 0x82ca8ce8 ?GetRTTIName@?$TScriptStateImpl@Uchar_script_Joshua@@@scripting@@SAPBDXZ
+// FUNCTION: SHH360 0x82ca8f70 ?GetRTTI@?$TScriptStateImpl@Uchar_script_Joshua@@@scripting@@SA?AUTTypeInfoPrim@@XZ

@@ -9,7 +9,7 @@
 #include "../../SrcCore/GCore/AIBrain.h"
 #include "../GGame_SilentHill/SHV_AIEnumValues.h"
 #include "../../Slayer/Standard/StdMathTrig.h"
-static scripting::TScriptCharacterDefImpl<char_script_Nightmare> tmp_cs_Nightmare_("Nightmare"); bool char_script_Nightmare::m_unDeadStripped; SCRIPT_CHARACTER_CLASS_INFO(char_script_Nightmare) // FUNCTION: SHH 0x10bc3850 // FUNCTION: SHH 0x10bc38d0 // FUNCTION: SHH360 0x82e878f8 // FUNCTION: SHH360 0x82e88e60
+static scripting::TScriptCharacterDefImpl<char_script_Nightmare> tmp_cs_Nightmare_("Nightmare"); bool char_script_Nightmare::m_unDeadStripped; SCRIPT_CHARACTER_CLASS_INFO(char_script_Nightmare) // FUNCTION: SHH 0x10bc3850 // FUNCTION: SHH 0x10bc38d0 // FUNCTION: SHH360 0x82e878f8 // FUNCTION: SHH360 0x82e88e60 // FUNCTION: SHH360 0x82e877a8
 
 	m_classInfo->m_attackTable.Add("a_Human");
 	m_classInfo->m_reactionTable.Add("r_Human");
@@ -26,10 +26,10 @@ void char_script_Nightmare::AddStates() // FUNCTION: SHH 0x10bc3960 // FUNCTION:
 	SCRIPT_CHARACTER_CONTEXT(char_script_Nightmare);
 	parent::AddStates();
 
-	TScriptState_nightmare_idle<char_script_Nightmare>* new_state_nightmare_idle = new TScriptState_nightmare_idle<char_script_Nightmare>(this); AddState(new_state_nightmare_idle);
-	TScriptState_nightmare_navigation<char_script_Nightmare>* new_state_nightmare_navigation = new TScriptState_nightmare_navigation<char_script_Nightmare>(this); AddState(new_state_nightmare_navigation);
-	TScriptState_nightmare_stalk<char_script_Nightmare>* new_state_nightmare_stalk = new TScriptState_nightmare_stalk<char_script_Nightmare>(this); AddState(new_state_nightmare_stalk);
-	TScriptState_nightmare_death<char_script_Nightmare>* new_state_nightmare_death = new TScriptState_nightmare_death<char_script_Nightmare>(this); AddState(new_state_nightmare_death);
+	TScriptState_nightmare_idle<char_script_Nightmare>* new_state_nightmare_idle = new TScriptState_nightmare_idle<char_script_Nightmare>(this); AddState(new_state_nightmare_idle); // FUNCTION: SHH360 0x82e881f8 // FUNCTION: SHH360 0x82e88280
+	TScriptState_nightmare_navigation<char_script_Nightmare>* new_state_nightmare_navigation = new TScriptState_nightmare_navigation<char_script_Nightmare>(this); AddState(new_state_nightmare_navigation); // FUNCTION: SHH360 0x82e882c8 // FUNCTION: SHH360 0x82e88388
+	TScriptState_nightmare_stalk<char_script_Nightmare>* new_state_nightmare_stalk = new TScriptState_nightmare_stalk<char_script_Nightmare>(this); AddState(new_state_nightmare_stalk); // FUNCTION: SHH360 0x82e88398 // FUNCTION: SHH360 0x82e88540
+	TScriptState_nightmare_death<char_script_Nightmare>* new_state_nightmare_death = new TScriptState_nightmare_death<char_script_Nightmare>(this); AddState(new_state_nightmare_death); // FUNCTION: SHH360 0x82e88550 // FUNCTION: SHH360 0x82e88628
 
 }
 void char_script_Nightmare::PreCache() // FUNCTION: SHH 0x10bc3bd0 // FUNCTION: SHH360 0x82e87460
@@ -97,14 +97,14 @@ bool char_script_Nightmare::IsMoveConditionMet(unsigned int moveCondition, float
 		pass &= Health_Critical();
 	return pass;
 }
-void char_script_Nightmare::ExecuteCommonMoves(float elapsed) // FUNCTION: SHH 0x10bc4400 // STUB: SHH360 0x82e874f0
+void char_script_Nightmare::ExecuteCommonMoves(float elapsed) // FUNCTION: SHH 0x10bc4400 // FUNCTION: SHH360 0x82e874f0
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Nightmare);
 	int iTrash1;
 	int iTrash2 = 0;
 	float rTrash = 0.0f;
 	if (!c.SlotIsTweening(0))
-		c.ProcessUse(c.gbCommand_WasOn(0x22, 10, 0, 2) || c.giCommand_On(0x22, 0) > 0, iTrash1, iTrash2, rTrash, false, 500.0f, false);
+		c.ProcessUse(c.gbCommand_WasOn(SCRIPT_COMMAND_ACTION, 10, 0, 2) || c.giCommand_On(SCRIPT_COMMAND_ACTION, 0) > 0, iTrash1, iTrash2, rTrash, false, 500.0f, false);
 }
 bool char_script_Nightmare::CheckActionPreconditions(EAIActionType action, TAIBrain& Brain) // FUNCTION: SHH 0x10bc44a0 // FUNCTION: SHH360 0x82e875a8
 {
@@ -601,3 +601,8 @@ void char_script_Nightmare::ExecuteConditionalScripts(float elapsed) // FUNCTION
 // FUNCTION: SHH 0x10bc7790 ??_E?$TScriptStateImpl@Uchar_script_Nightmare@@@scripting@@UAEPAXI@Z // FUNCTION: SHH360 0x82e878a0
 // FUNCTION: SHH 0x10bc77d0 ??$rtti_cast@Uchar_script_Alex@@@@YAPAUchar_script_Alex@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x82e88790
 // FUNCTION: SHH 0x10bc7840 ?Construct@?$TScriptCharacterDefImpl@Uchar_script_Nightmare@@@scripting@@UAEPAUTScriptCharacter@2@XZ // STUB: SHH360 0x82e877e8
+
+// FUNCTION: SHH360 0x82e87860 ??1?$TScriptStateImpl@Uchar_script_Nightmare@@@scripting@@UAA@XZ
+// FUNCTION: SHH360 0x82e87870 ??0?$TScriptStateImpl@Uchar_script_Nightmare@@@scripting@@QAA@PAUchar_script_Nightmare@@PBDIH@Z
+// FUNCTION: SHH360 0x82e878e8 ?GetRTTIName@?$TScriptStateImpl@Uchar_script_Nightmare@@@scripting@@SAPBDXZ
+// FUNCTION: SHH360 0x82e88758 ?GetRTTI@?$TScriptStateImpl@Uchar_script_Nightmare@@@scripting@@SA?AUTTypeInfoPrim@@XZ

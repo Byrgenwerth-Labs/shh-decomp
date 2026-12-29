@@ -17,7 +17,7 @@
 #include "SHV_SequenceCategories.h"
 
 // FUNCTION: SHH 0x10a21250 ?Construct@?$TScriptCharacterDefImpl@Uchar_script_Nurse@@@scripting@@UAEPAUTScriptCharacter@2@XZ // STUB: SHH360 0x82d62468
-static scripting::TScriptCharacterDefImpl<char_script_Nurse> tmp_cs_Nurse_("Nurse");
+static scripting::TScriptCharacterDefImpl<char_script_Nurse> tmp_cs_Nurse_("Nurse"); // FUNCTION: SHH360 0x82d62368
 bool char_script_Nurse::m_unDeadStripped;
 int char_script_Nurse::iRandomPose;
 int char_script_Nurse::iRandomCooldown;
@@ -37,11 +37,11 @@ SCRIPT_CHARACTER_CLASS_INFO(char_script_Nurse) // FUNCTION: SHH 0x10a1d450 // FU
 void char_script_Nurse::AddStates() // FUNCTION: SHH 0x10a1d580 // FUNCTION: SHH360 0x82d63290
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Nurse);
-	TScriptState_interaction<char_script_Nurse>* new_state_interaction = new TScriptState_interaction<char_script_Nurse>(this); AddState(new_state_interaction);
-	TScriptState_nurse_idle<char_script_Nurse>* new_state_nurse_idle = new TScriptState_nurse_idle<char_script_Nurse>(this); AddState(new_state_nurse_idle);
-	TScriptState_nurse_navigation<char_script_Nurse>* new_state_nurse_navigation = new TScriptState_nurse_navigation<char_script_Nurse>(this); AddState(new_state_nurse_navigation);
-	TScriptState_nurse_stalk<char_script_Nurse>* new_state_nurse_stalk = new TScriptState_nurse_stalk<char_script_Nurse>(this); AddState(new_state_nurse_stalk);
-	TScriptState_nightmare_death<char_script_Nurse>* new_state_nightmare_death = new TScriptState_nightmare_death<char_script_Nurse>(this); AddState(new_state_nightmare_death);
+	TScriptState_interaction<char_script_Nurse>* new_state_interaction = new TScriptState_interaction<char_script_Nurse>(this); AddState(new_state_interaction); // FUNCTION: SHH360 0x82d628f8 // FUNCTION: SHH360 0x82d62b18
+	TScriptState_nurse_idle<char_script_Nurse>* new_state_nurse_idle = new TScriptState_nurse_idle<char_script_Nurse>(this); AddState(new_state_nurse_idle); // FUNCTION: SHH360 0x82d62b60 // FUNCTION: SHH360 0x82d62c40
+	TScriptState_nurse_navigation<char_script_Nurse>* new_state_nurse_navigation = new TScriptState_nurse_navigation<char_script_Nurse>(this); AddState(new_state_nurse_navigation); // FUNCTION: SHH360 0x82d62c50 // FUNCTION: SHH360 0x82d62e58
+	TScriptState_nurse_stalk<char_script_Nurse>* new_state_nurse_stalk = new TScriptState_nurse_stalk<char_script_Nurse>(this); AddState(new_state_nurse_stalk); // FUNCTION: SHH360 0x82d62e68 // FUNCTION: SHH360 0x82d62ff8
+	TScriptState_nightmare_death<char_script_Nurse>* new_state_nightmare_death = new TScriptState_nightmare_death<char_script_Nurse>(this); AddState(new_state_nightmare_death); // FUNCTION: SHH360 0x82d63008 // FUNCTION: SHH360 0x82d630e0
 
 }
 void char_script_Nurse::InitCollision() // FUNCTION: SHH 0x10a1d880 // STUB: SHH360 0x82d616c8
@@ -437,3 +437,8 @@ bool char_script_Nurse::Stalk_UpdateAIInput(TAIBrain& Brain) // FUNCTION: SHH 0x
 // FUNCTION: SHH 0x10a211d0 ??_E?$TScriptState_nightmare_death@Uchar_script_Nurse@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82d63210
 // FUNCTION: SHH 0x10a21210 ??_E?$TScriptStateImpl@Uchar_script_Nurse@@@scripting@@UAEPAXI@Z // FUNCTION: SHH360 0x82d62538
 // FUNCTION: SHH 0x10a21810 ??_Echar_script_Nurse@@UAEPAXI@Z // STUB: SHH360 0x82d62828
+
+// FUNCTION: SHH360 0x82d624f8 ??1?$TScriptStateImpl@Uchar_script_Nurse@@@scripting@@UAA@XZ
+// FUNCTION: SHH360 0x82d62508 ??0?$TScriptStateImpl@Uchar_script_Nurse@@@scripting@@QAA@PAUchar_script_Nurse@@PBDIH@Z
+// FUNCTION: SHH360 0x82d62580 ?GetRTTIName@?$TScriptStateImpl@Uchar_script_Nurse@@@scripting@@SAPBDXZ
+// FUNCTION: SHH360 0x82d63258 ?GetRTTI@?$TScriptStateImpl@Uchar_script_Nurse@@@scripting@@SA?AUTTypeInfoPrim@@XZ

@@ -14,7 +14,7 @@
 short sq_idx_CINE_Doctor_SelfMutilate;
 SCRIPT_SEQUENCE(seq_CINE_Doctor_SelfMutilate, char_script_Doctor, "CINE_Doctor_SelfMutilate", sq_idx_CINE_Doctor_SelfMutilate) // FUNCTION: SHH 0x109077a0 // FUNCTION: SHH360 0x82c97700
 
-SCRIPT_SEQUENCE_INIT(seq_CINE_Doctor_SelfMutilate) // FUNCTION: SHH 0x109077f0 // STUB: SHH360 0x82c97020
+SCRIPT_SEQUENCE_INIT(seq_CINE_Doctor_SelfMutilate) // FUNCTION: SHH 0x109077f0 // FUNCTION: SHH360 0x82c97020
 	m_defaultCategory.Set(_sqcat_idle);
 	m_defaultCategory.Set(_sqcat_looped);
 	m_defaultCategory.Set(_sqcat_suspended);
@@ -35,14 +35,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_CINE_Doctor_SelfMutilate) // FUNCTION: SHH 0x10907840
 	SCRIPT_SEQUENCE_EVENT(seq_CINE_Doctor_SelfMutilate, char_script_Doctor, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10907990 // FUNCTION: SHH360 0x82c96f30
 SCRIPT_SEQUENCE_TICK(seq_CINE_Doctor_SelfMutilate, char_script_Doctor) // FUNCTION: SHH 0x109079b0 // FUNCTION: SHH360 0x82c96f38
 
-SCRIPT_SEQUENCE_INSTANCE(seq_CINE_Doctor_SelfMutilate)
+SCRIPT_SEQUENCE_INSTANCE(seq_CINE_Doctor_SelfMutilate) // FUNCTION: SHH360 0x82c97488
 
 
 
 short sq_idx_CINE_Doctor_Grieving_01;
 SCRIPT_SEQUENCE(seq_CINE_Doctor_Grieving_01, char_script_Doctor, "CINE_Doctor_Grieving_01", sq_idx_CINE_Doctor_Grieving_01) // FUNCTION: SHH 0x109079e0 // FUNCTION: SHH360 0x82c974d8
 
-SCRIPT_SEQUENCE_INIT(seq_CINE_Doctor_Grieving_01) // FUNCTION: SHH 0x10907a30 // STUB: SHH360 0x82c97138
+SCRIPT_SEQUENCE_INIT(seq_CINE_Doctor_Grieving_01) // FUNCTION: SHH 0x10907a30 // FUNCTION: SHH360 0x82c97138
 	m_defaultCategory.Set(_sqcat_idle);
 	m_defaultCategory.Set(_sqcat_looped);
 	m_defaultCategory.Set(_sqcat_suspended);
@@ -61,14 +61,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_CINE_Doctor_Grieving_01) // FUNCTION: SHH 0x10907a80 
 	SCRIPT_SEQUENCE_EVENT(seq_CINE_Doctor_Grieving_01, char_script_Doctor, TFrameRangeCondition condition(0, 120, -1), ) // FUNCTION: SHH 0x10907bc0 // FUNCTION: SHH360 0x82c96f68
 SCRIPT_SEQUENCE_TICK(seq_CINE_Doctor_Grieving_01, char_script_Doctor) // FUNCTION: SHH 0x10907be0 // FUNCTION: SHH360 0x82c96f70
 
-SCRIPT_SEQUENCE_INSTANCE(seq_CINE_Doctor_Grieving_01)
+SCRIPT_SEQUENCE_INSTANCE(seq_CINE_Doctor_Grieving_01) // FUNCTION: SHH360 0x82c97540
 
 
 
 short sq_idx_CINE_Doctor_Grieving_02;
 SCRIPT_SEQUENCE(seq_CINE_Doctor_Grieving_02, char_script_Doctor, "CINE_Doctor_Grieving_02", sq_idx_CINE_Doctor_Grieving_02) // FUNCTION: SHH 0x10907c10 // FUNCTION: SHH360 0x82c97590
 
-SCRIPT_SEQUENCE_INIT(seq_CINE_Doctor_Grieving_02) // FUNCTION: SHH 0x10907c60 // STUB: SHH360 0x82c97258
+SCRIPT_SEQUENCE_INIT(seq_CINE_Doctor_Grieving_02) // FUNCTION: SHH 0x10907c60 // FUNCTION: SHH360 0x82c97258
 	m_defaultCategory.Set(_sqcat_idle);
 	m_defaultCategory.Set(_sqcat_looped);
 	m_defaultCategory.Set(_sqcat_suspended);
@@ -87,14 +87,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_CINE_Doctor_Grieving_02) // FUNCTION: SHH 0x10907cb0 
 	SCRIPT_SEQUENCE_EVENT(seq_CINE_Doctor_Grieving_02, char_script_Doctor, TFrameRangeCondition condition(120, -1, -1), ) // FUNCTION: SHH 0x10907df0 // FUNCTION: SHH360 0x82c96fa0
 SCRIPT_SEQUENCE_TICK(seq_CINE_Doctor_Grieving_02, char_script_Doctor) // FUNCTION: SHH 0x10907e10 // FUNCTION: SHH360 0x82c96fa8
 
-SCRIPT_SEQUENCE_INSTANCE(seq_CINE_Doctor_Grieving_02)
+SCRIPT_SEQUENCE_INSTANCE(seq_CINE_Doctor_Grieving_02) // FUNCTION: SHH360 0x82c975f8
 
 
 
 short sq_idx_CINE_Doctor_Grieving_Dismissal;
 SCRIPT_SEQUENCE(seq_CINE_Doctor_Grieving_Dismissal, char_script_Doctor, "CINE_Doctor_Grieving_Dismissal", sq_idx_CINE_Doctor_Grieving_Dismissal) // FUNCTION: SHH 0x10907e40 // FUNCTION: SHH360 0x82c97648
 
-SCRIPT_SEQUENCE_INIT(seq_CINE_Doctor_Grieving_Dismissal) // FUNCTION: SHH 0x10907e90 // STUB: SHH360 0x82c97378
+SCRIPT_SEQUENCE_INIT(seq_CINE_Doctor_Grieving_Dismissal) // FUNCTION: SHH 0x10907e90 // FUNCTION: SHH360 0x82c97378
 	m_defaultCategory.Set(_sqcat_idle);
 	m_defaultCategory.Set(_sqcat_suspended);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
@@ -112,4 +112,4 @@ SCRIPT_SEQUENCE_EVENTS(seq_CINE_Doctor_Grieving_Dismissal) // FUNCTION: SHH 0x10
 	SCRIPT_SEQUENCE_EVENT(seq_CINE_Doctor_Grieving_Dismissal, char_script_Doctor, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10908010 // FUNCTION: SHH360 0x82c96fd8
 SCRIPT_SEQUENCE_TICK(seq_CINE_Doctor_Grieving_Dismissal, char_script_Doctor) // FUNCTION: SHH 0x10908030 // FUNCTION: SHH360 0x82c96fe0
 
-SCRIPT_SEQUENCE_INSTANCE(seq_CINE_Doctor_Grieving_Dismissal)
+SCRIPT_SEQUENCE_INSTANCE(seq_CINE_Doctor_Grieving_Dismissal) // FUNCTION: SHH360 0x82c976b0

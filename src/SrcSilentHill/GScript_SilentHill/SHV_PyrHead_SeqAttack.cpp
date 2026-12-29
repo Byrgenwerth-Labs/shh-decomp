@@ -7,7 +7,7 @@
 short sq_idx_PH_StabUp;
 SCRIPT_SEQUENCE(seq_PH_StabUp, char_script_PyramidHead, "PH_StabUp", sq_idx_PH_StabUp) // FUNCTION: SHH 0x10a614b0 // FUNCTION: SHH360 0x82d93060
 
-SCRIPT_SEQUENCE_INIT(seq_PH_StabUp) // FUNCTION: SHH 0x10a61500 // STUB: SHH360 0x82d92128
+SCRIPT_SEQUENCE_INIT(seq_PH_StabUp) // FUNCTION: SHH 0x10a61500 // FUNCTION: SHH360 0x82d92128
 	m_defaultCategory.Set(_sqcat_attack);
 	m_defaultCategory.Set(_sqcat_leftAttack);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
@@ -35,14 +35,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_PH_StabUp) // FUNCTION: SHH 0x10a61550 // FUNCTION: S
 SCRIPT_SEQUENCE_TICK(seq_PH_StabUp, char_script_PyramidHead) // FUNCTION: SHH 0x10a618d0 // FUNCTION: SHH360 0x82d91e18
 
 
-SCRIPT_SEQUENCE_INSTANCE(seq_PH_StabUp)
+SCRIPT_SEQUENCE_INSTANCE(seq_PH_StabUp) // FUNCTION: SHH360 0x82d92d30
 
 
 
 short sq_idx_PH_StabForward;
 SCRIPT_SEQUENCE(seq_PH_StabForward, char_script_PyramidHead, "PH_StabForward", sq_idx_PH_StabForward) // FUNCTION: SHH 0x10a61900 // FUNCTION: SHH360 0x82d92d80
 
-SCRIPT_SEQUENCE_INIT(seq_PH_StabForward) // FUNCTION: SHH 0x10a61950 // STUB: SHH360 0x82d92370
+SCRIPT_SEQUENCE_INIT(seq_PH_StabForward) // FUNCTION: SHH 0x10a61950 // FUNCTION: SHH360 0x82d92370
 	m_defaultCategory.Set(_sqcat_attack);
 	m_defaultCategory.Set(_sqcat_leftAttack);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
@@ -71,14 +71,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_PH_StabForward) // FUNCTION: SHH 0x10a619a0 // FUNCTI
 SCRIPT_SEQUENCE_TICK(seq_PH_StabForward, char_script_PyramidHead) // FUNCTION: SHH 0x10a61d20 // FUNCTION: SHH360 0x82d91e88
 	c.Melee_OfferPerfectDefense("DodgeRoll_R", 25, 35, 5);
 
-SCRIPT_SEQUENCE_INSTANCE(seq_PH_StabForward)
+SCRIPT_SEQUENCE_INSTANCE(seq_PH_StabForward) // FUNCTION: SHH360 0x82d92de8
 
 
 
 short sq_idx_PH_Smash;
 SCRIPT_SEQUENCE(seq_PH_Smash, char_script_PyramidHead, "PH_Smash", sq_idx_PH_Smash) // FUNCTION: SHH 0x10a61d60 // FUNCTION: SHH360 0x82d92e38
 
-SCRIPT_SEQUENCE_INIT(seq_PH_Smash) // FUNCTION: SHH 0x10a61db0 // STUB: SHH360 0x82d925b8
+SCRIPT_SEQUENCE_INIT(seq_PH_Smash) // FUNCTION: SHH 0x10a61db0 // FUNCTION: SHH360 0x82d925b8
 	m_defaultCategory.Set(_sqcat_attack);
 	m_defaultCategory.Set(_sqcat_leftAttack);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
@@ -107,14 +107,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_PH_Smash) // FUNCTION: SHH 0x10a61e00 // FUNCTION: SH
 SCRIPT_SEQUENCE_TICK(seq_PH_Smash, char_script_PyramidHead) // FUNCTION: SHH 0x10a62180 // FUNCTION: SHH360 0x82d91f48
 	c.Melee_OfferPerfectDefense("DodgeRoll_R", 60, 75, 5);
 
-SCRIPT_SEQUENCE_INSTANCE(seq_PH_Smash)
+SCRIPT_SEQUENCE_INSTANCE(seq_PH_Smash) // FUNCTION: SHH360 0x82d92ea0
 
 
 
 short sq_idx_PH_Slice_Left;
 SCRIPT_SEQUENCE(seq_PH_Slice_Left, char_script_PyramidHead, "PH_Slice_Left", sq_idx_PH_Slice_Left) // FUNCTION: SHH 0x10a621c0 // FUNCTION: SHH360 0x82d92ef0
 
-SCRIPT_SEQUENCE_INIT(seq_PH_Slice_Left) // FUNCTION: SHH 0x10a62210 // STUB: SHH360 0x82d92800
+SCRIPT_SEQUENCE_INIT(seq_PH_Slice_Left) // FUNCTION: SHH 0x10a62210 // FUNCTION: SHH360 0x82d92800
 	m_defaultCategory.Set(_sqcat_attack);
 	m_defaultCategory.Set(_sqcat_leftAttack);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
@@ -142,14 +142,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_PH_Slice_Left) // FUNCTION: SHH 0x10a62260 // FUNCTIO
 SCRIPT_SEQUENCE_TICK(seq_PH_Slice_Left, char_script_PyramidHead) // FUNCTION: SHH 0x10a625f0 // FUNCTION: SHH360 0x82d92010
 	c.Melee_OfferPerfectDefense("DodgeRoll_L", 23, 43, 5);
 
-SCRIPT_SEQUENCE_INSTANCE(seq_PH_Slice_Left)
+SCRIPT_SEQUENCE_INSTANCE(seq_PH_Slice_Left) // FUNCTION: SHH360 0x82d92f58
 
 
 
 short sq_idx_PH_Slice_Right;
 SCRIPT_SEQUENCE(seq_PH_Slice_Right, char_script_PyramidHead, "PH_Slice_Right", sq_idx_PH_Slice_Right) // FUNCTION: SHH 0x10a62630 // FUNCTION: SHH360 0x82d92fa8
 
-SCRIPT_SEQUENCE_INIT(seq_PH_Slice_Right) // FUNCTION: SHH 0x10a62680 // STUB: SHH360 0x82d92a50
+SCRIPT_SEQUENCE_INIT(seq_PH_Slice_Right) // FUNCTION: SHH 0x10a62680 // FUNCTION: SHH360 0x82d92a50
 	m_defaultCategory.Set(_sqcat_attack);
 	m_defaultCategory.Set(_sqcat_leftAttack);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
@@ -180,4 +180,4 @@ SCRIPT_SEQUENCE_EVENTS(seq_PH_Slice_Right) // FUNCTION: SHH 0x10a626d0 // FUNCTI
 SCRIPT_SEQUENCE_TICK(seq_PH_Slice_Right, char_script_PyramidHead) // FUNCTION: SHH 0x10a62b50 // FUNCTION: SHH360 0x82d920e0
 	c.Melee_OfferPerfectDefense("DodgeRoll_R", 100, 104, 5);
 
-SCRIPT_SEQUENCE_INSTANCE(seq_PH_Slice_Right)
+SCRIPT_SEQUENCE_INSTANCE(seq_PH_Slice_Right) // FUNCTION: SHH360 0x82d93010

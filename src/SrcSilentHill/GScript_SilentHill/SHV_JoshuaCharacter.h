@@ -5,9 +5,9 @@
 
 struct char_script_Joshua : public char_script_Human
 {
-	SCRIPT_RTTI_DECLARE(char_script_Joshua, char_script_Human) // FUNCTION: SHH 0x10920c00 // FUNCTION: SHH 0x10920c30 // FUNCTION: SHH 0x10920cb0 // FUNCTION: SHH 0x10920ce0 // FUNCTION: SHH360 0x82ca97d8 // FUNCTION: SHH360 0x82ca9810 // STUB: SHH360 0x82ca98a0 // FUNCTION: SHH360 0x82ca9780
+	SCRIPT_RTTI_DECLARE(char_script_Joshua, char_script_Human) // FUNCTION: SHH 0x10920c00 // FUNCTION: SHH 0x10920c30 // FUNCTION: SHH 0x10920cb0 // FUNCTION: SHH 0x10920ce0 // FUNCTION: SHH360 0x82ca97d8 // FUNCTION: SHH360 0x82ca9810 // FUNCTION: SHH360 0x82ca98a0 // FUNCTION: SHH360 0x82ca9780 // FUNCTION: SHH360 0x82ca9770 // FUNCTION: SHH360 0x82ca97a0
 	typedef char_script_Human parent;
-	char_script_Joshua(scripting::TScriptCharacterDef* scriptDef) : parent(scriptDef) {}
+	char_script_Joshua(scripting::TScriptCharacterDef* scriptDef) : parent(scriptDef) {} // FUNCTION: SHH360 0x82ca9730
 	virtual const char* GetScriptName() const { return "Joshua"; } // FUNCTION: SHH 0x10920d00 // FUNCTION: SHH360 0x82ca9790
 	virtual void GetHierarchyNames(TArray<const char*>& names) // FUNCTION: SHH 0x10920d20 // FUNCTION: SHH360 0x82ca9a98
 	{

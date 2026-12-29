@@ -5,7 +5,7 @@
 
 struct char_script_Siam : public char_script_Nightmare
 {
-	SCRIPT_RTTI_DECLARE(char_script_Siam, char_script_Nightmare) // FUNCTION: SHH 0x10a436f0 // FUNCTION: SHH 0x10a43720 // FUNCTION: SHH 0x10a437a0 // FUNCTION: SHH 0x10a437d0 // FUNCTION: SHH360 0x82d7ad30 // FUNCTION: SHH360 0x82d7ad68 // FUNCTION: SHH360 0x82d7adf8 // FUNCTION: SHH360 0x82d7ab70
+	SCRIPT_RTTI_DECLARE(char_script_Siam, char_script_Nightmare) // FUNCTION: SHH 0x10a436f0 // FUNCTION: SHH 0x10a43720 // FUNCTION: SHH 0x10a437a0 // FUNCTION: SHH 0x10a437d0 // FUNCTION: SHH360 0x82d7ad30 // FUNCTION: SHH360 0x82d7ad68 // FUNCTION: SHH360 0x82d7adf8 // FUNCTION: SHH360 0x82d7ab70 // FUNCTION: SHH360 0x82d7ab60 // FUNCTION: SHH360 0x82d7acf8
 	typedef char_script_Nightmare parent;
 	char_script_Siam(scripting::TScriptCharacterDef* scriptDef) : parent(scriptDef) {} // FUNCTION: SHH 0x10a43620 // STUB: SHH360 0x82d7ab00
 	virtual const char* GetScriptName() const { return "Siam"; } // FUNCTION: SHH 0x10a437f0 // FUNCTION: SHH360 0x82d7ab80

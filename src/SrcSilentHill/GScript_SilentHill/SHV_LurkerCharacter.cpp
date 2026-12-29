@@ -31,7 +31,7 @@ template void TScriptState_nightmare_death<char_script_Lurker>::DuringCommitted(
 
 // FUNCTION: SHH 0x109b0810 ?Construct@?$TScriptCharacterDefImpl@Uchar_script_Lurker@@@scripting@@UAEPAUTScriptCharacter@2@XZ // STUB: SHH360 0x82d11b70
 template scripting::TScriptCharacter* scripting::TScriptCharacterDefImpl<char_script_Lurker>::Construct();
-static scripting::TScriptCharacterDefImpl<char_script_Lurker> tmp_cs_Lurker_("Lurker");
+static scripting::TScriptCharacterDefImpl<char_script_Lurker> tmp_cs_Lurker_("Lurker"); // FUNCTION: SHH360 0x82d11a60
 bool char_script_Lurker::m_unDeadStripped;
 
 SCRIPT_CHARACTER_CLASS_INFO(char_script_Lurker) // FUNCTION: SHH 0x109aa9b0 // FUNCTION: SHH 0x109aaa30 // FUNCTION: SHH360 0x82d12068 // FUNCTION: SHH360 0x82d132d8
@@ -49,9 +49,9 @@ SCRIPT_CHARACTER_CLASS_INFO(char_script_Lurker) // FUNCTION: SHH 0x109aa9b0 // F
 void char_script_Lurker::AddStates() // FUNCTION: SHH 0x109aaae0 // FUNCTION: SHH360 0x82d12978
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Lurker);
-	TScriptState_lurker_idle<char_script_Lurker>* new_state_lurker_idle = new TScriptState_lurker_idle<char_script_Lurker>(this); AddState(new_state_lurker_idle);
-	TScriptState_lurker_navigation<char_script_Lurker>* new_state_lurker_navigation = new TScriptState_lurker_navigation<char_script_Lurker>(this); AddState(new_state_lurker_navigation);
-	TScriptState_nightmare_death<char_script_Lurker>* new_state_nightmare_death = new TScriptState_nightmare_death<char_script_Lurker>(this); AddState(new_state_nightmare_death);
+	TScriptState_lurker_idle<char_script_Lurker>* new_state_lurker_idle = new TScriptState_lurker_idle<char_script_Lurker>(this); AddState(new_state_lurker_idle); // FUNCTION: SHH360 0x82d125a8 // FUNCTION: SHH360 0x82d12620
+	TScriptState_lurker_navigation<char_script_Lurker>* new_state_lurker_navigation = new TScriptState_lurker_navigation<char_script_Lurker>(this); AddState(new_state_lurker_navigation); // FUNCTION: SHH360 0x82d12668 // FUNCTION: SHH360 0x82d12770
+	TScriptState_nightmare_death<char_script_Lurker>* new_state_nightmare_death = new TScriptState_nightmare_death<char_script_Lurker>(this); AddState(new_state_nightmare_death); // FUNCTION: SHH360 0x82d12780 // FUNCTION: SHH360 0x82d12858
 }
 void char_script_Lurker::InitCollision() // FUNCTION: SHH 0x109aacb0 // STUB: SHH360 0x82d100d8
 {
@@ -707,3 +707,8 @@ template void TScriptState_lurker_idle<char_script_Lurker>::ExecuteNavigation(fl
 template bool TScriptState_lurker_navigation<char_script_Lurker>::ScoreControl();
 // FUNCTION: SHH 0x109b00e0 ?ExecuteNavigation@?$TScriptState_lurker_navigation@Uchar_script_Lurker@@@@UAEXM@Z // STUB: SHH360 0x82d12f70
 template void TScriptState_lurker_navigation<char_script_Lurker>::ExecuteNavigation(float);
+
+// FUNCTION: SHH360 0x82d11bd8 ??1?$TScriptStateImpl@Uchar_script_Lurker@@@scripting@@UAA@XZ
+// FUNCTION: SHH360 0x82d11be8 ??0?$TScriptStateImpl@Uchar_script_Lurker@@@scripting@@QAA@PAUchar_script_Lurker@@PBDIH@Z
+// FUNCTION: SHH360 0x82d11c60 ?GetRTTIName@?$TScriptStateImpl@Uchar_script_Lurker@@@scripting@@SAPBDXZ
+// FUNCTION: SHH360 0x82d12940 ?GetRTTI@?$TScriptStateImpl@Uchar_script_Lurker@@@scripting@@SA?AUTTypeInfoPrim@@XZ

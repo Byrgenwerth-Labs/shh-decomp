@@ -31,8 +31,8 @@ struct char_script_Mayor : public char_script_Human
 
 
 	// These methods come from the generated script declaration.
-	SCRIPT_RTTI_DECLARE(char_script_Mayor, char_script_Human) // FUNCTION: SHH 0x10924470 // FUNCTION: SHH 0x109244a0 // FUNCTION: SHH 0x10924520 // FUNCTION: SHH 0x10924550 // FUNCTION: SHH360 0x82cac4e0 // FUNCTION: SHH360 0x82cac518 // STUB: SHH360 0x82cac5a8 // FUNCTION: SHH360 0x82cac488
-	char_script_Mayor(scripting::TScriptCharacterDef* scriptDef) : parent(scriptDef) {}
+	SCRIPT_RTTI_DECLARE(char_script_Mayor, char_script_Human) // FUNCTION: SHH 0x10924470 // FUNCTION: SHH 0x109244a0 // FUNCTION: SHH 0x10924520 // FUNCTION: SHH 0x10924550 // FUNCTION: SHH360 0x82cac4e0 // FUNCTION: SHH360 0x82cac518 // FUNCTION: SHH360 0x82cac5a8 // FUNCTION: SHH360 0x82cac488 // FUNCTION: SHH360 0x82cac478 // FUNCTION: SHH360 0x82cac4a8
+	char_script_Mayor(scripting::TScriptCharacterDef* scriptDef) : parent(scriptDef) {} // FUNCTION: SHH360 0x82cac438
 	virtual const char* GetScriptName() const { return "Mayor"; } // FUNCTION: SHH 0x10924570 // FUNCTION: SHH360 0x82cac498
 	virtual void GetHierarchyNames(TArray<const char*>& names) // FUNCTION: SHH 0x10924590 // FUNCTION: SHH360 0x82cac708
 	{

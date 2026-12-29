@@ -10,7 +10,7 @@ short sq_idx_PH_Grapple;
 
 SCRIPT_SEQUENCE(seq_PH_Grapple, char_script_PyramidHead, "PH_Grapple", sq_idx_PH_Grapple) // FUNCTION: SHH 0x10a63150 ??0seq_PH_Grapple@seq_PH_Grapple_namespace@@QAE@XZ // FUNCTION: SHH360 0x82d93290
 
-SCRIPT_SEQUENCE_INIT(seq_PH_Grapple) // FUNCTION: SHH 0x10a631a0 ?Init@seq_PH_Grapple@seq_PH_Grapple_namespace@@UAEXXZ // STUB: SHH360 0x82d93108
+SCRIPT_SEQUENCE_INIT(seq_PH_Grapple) // FUNCTION: SHH 0x10a631a0 ?Init@seq_PH_Grapple@seq_PH_Grapple_namespace@@UAEXXZ // FUNCTION: SHH360 0x82d93108
 	m_defaultCategory.Set(_sqcat_attack);
 	m_defaultCategory.Set(_sqcat_leftAttack);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
@@ -32,4 +32,4 @@ SCRIPT_SEQUENCE_EVENTS(seq_PH_Grapple) // FUNCTION: SHH 0x10a631f0 ?InitEvents@s
 	SCRIPT_SEQUENCE_EVENT(seq_PH_Grapple, char_script_PyramidHead, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10a63370 ?func@functor@?N@??InitEvents@seq_PH_Grapple@seq_PH_Grapple_namespace@@UAEXXZ@SAXPAUTSequence@scripting@@PAUTScriptCharacter@6@@Z // FUNCTION: SHH360 0x82d930f8
 SCRIPT_SEQUENCE_TICK(seq_PH_Grapple, char_script_PyramidHead) // FUNCTION: SHH 0x10a63390 ?InternalTick@seq_PH_Grapple@seq_PH_Grapple_namespace@@UAEXPAUTScriptCharacter@scripting@@M@Z // FUNCTION: SHH360 0x82d93100
 
-SCRIPT_SEQUENCE_INSTANCE(seq_PH_Grapple)
+SCRIPT_SEQUENCE_INSTANCE(seq_PH_Grapple) // FUNCTION: SHH360 0x82d93240

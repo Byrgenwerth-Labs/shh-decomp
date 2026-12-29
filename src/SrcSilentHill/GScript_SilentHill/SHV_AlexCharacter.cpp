@@ -541,7 +541,11 @@ bool char_script_Alex::Script_ExecuteScript(const TIDString& ScriptName, void* _
 	}
 	else if (ScriptName == TIDStringLiteral("SwitchToIdle"))
 	{
+#ifdef _XBOX
+		c.Tween(c.sIdle, 0, 0, true);
+#else
 		c.Tween(c.sIdle, 0, 13, true);
+#endif
 		c.SwitchState(0, false);
 		c.Phys_SetWorldCollision(true, true);
 		c.Phys_ScaleMyGravity(1.0f);
@@ -858,7 +862,7 @@ bool char_script_Alex::ScriptReactToNavigationResults() // FUNCTION: SHH 0x108c6
 
 
 
-bool char_script_Alex::SetNavigationTestsFromScriptRequests() // FUNCTION: SHH 0x108c6840 // STUB: SHH360 0x82c6c7b0
+bool char_script_Alex::SetNavigationTestsFromScriptRequests() // FUNCTION: SHH 0x108c6840 // FUNCTION: SHH360 0x82c6c7b0
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Alex);
 
@@ -2170,9 +2174,9 @@ template void TScriptState_precision<char_script_Alex>::ExecuteMoves(float);
 template TScriptState_precision<char_script_Alex>::TScriptState_precision(char_script_Alex*);
 // FUNCTION: SHH 0x108cdfa0 ?Init@?$TScriptState_investigation@Uchar_script_Alex@@@@UAEXXZ // FUNCTION: SHH360 0x82c681d8
 template void TScriptState_investigation<char_script_Alex>::Init();
-// FUNCTION: SHH 0x108cdfc0 ?Enter@?$TScriptState_investigation@Uchar_script_Alex@@@@UAEXXZ // STUB: SHH360 0x82c681e0
+// FUNCTION: SHH 0x108cdfc0 ?Enter@?$TScriptState_investigation@Uchar_script_Alex@@@@UAEXXZ // FUNCTION: SHH360 0x82c681e0
 template void TScriptState_investigation<char_script_Alex>::Enter();
-// FUNCTION: SHH 0x108ce0a0 ?Exit@?$TScriptState_investigation@Uchar_script_Alex@@@@UAEXXZ // STUB: SHH360 0x82c68278
+// FUNCTION: SHH 0x108ce0a0 ?Exit@?$TScriptState_investigation@Uchar_script_Alex@@@@UAEXXZ // FUNCTION: SHH360 0x82c68278
 template void TScriptState_investigation<char_script_Alex>::Exit();
 // FUNCTION: SHH 0x108ce180 ?SetAnim@?$TScriptState_investigation@Uchar_script_Alex@@@@UAEXXZ // STUB: SHH360 0x82c6b158
 template void TScriptState_investigation<char_script_Alex>::SetAnim();
@@ -2255,7 +2259,7 @@ inline void RecordPlayerVariables::Init(char_script_BaseCharacter* pChar) // FUN
 }
 
 // X360 home shv_humaninventory.h:143. char_script_Human::InitLocals calls it out of line; the PC map gives its copy to this object.
-inline void HumanInventoryVariables::Init(char_script_BaseCharacter* pChar) // FUNCTION: SHH 0x108d3900 // STUB: SHH360 0x82c6bcb0
+inline void HumanInventoryVariables::Init(char_script_BaseCharacter* pChar) // FUNCTION: SHH 0x108d3900 // FUNCTION: SHH360 0x82c6bcb0
 {
 	pMe = pChar;
 	State = STATE_Ready;
@@ -2318,6 +2322,10 @@ inline void HumanInventoryVariables::Init(char_script_BaseCharacter* pChar) // F
 	Laser_Owned = false;
 	WalkieTalkie_MeshHidden = false;
 	LargeKnife_MeshHidden = false;
+#ifdef _XBOX
+	Pistol_MeshHidden = false;
+	BareHands_FadedDown = false;
+#endif
 	Inventory_MeleeTotal = 1;
 	Inventory_RangedTotal = 11;
 	InventoryTimer = 23;

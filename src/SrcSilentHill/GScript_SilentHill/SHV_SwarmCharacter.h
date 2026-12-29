@@ -5,7 +5,7 @@
 
 struct char_script_Swarm : public char_script_Nightmare
 {
-	SCRIPT_RTTI_DECLARE(char_script_Swarm, char_script_Nightmare) // FUNCTION: SHH 0x109c9df0 // FUNCTION: SHH 0x109c9e20 // FUNCTION: SHH 0x109c9ea0 // FUNCTION: SHH 0x109c9ed0 // FUNCTION: SHH360 0x82d23ef0 // FUNCTION: SHH360 0x82d23f28 // FUNCTION: SHH360 0x82d23fb8 // FUNCTION: SHH360 0x82d23d38
+	SCRIPT_RTTI_DECLARE(char_script_Swarm, char_script_Nightmare) // FUNCTION: SHH 0x109c9df0 // FUNCTION: SHH 0x109c9e20 // FUNCTION: SHH 0x109c9ea0 // FUNCTION: SHH 0x109c9ed0 // FUNCTION: SHH360 0x82d23ef0 // FUNCTION: SHH360 0x82d23f28 // FUNCTION: SHH360 0x82d23fb8 // FUNCTION: SHH360 0x82d23d38 // FUNCTION: SHH360 0x82d23d28 // FUNCTION: SHH360 0x82d23eb8
 	typedef char_script_Nightmare parent;
 	char_script_Swarm(scripting::TScriptCharacterDef* scriptDef) : parent(scriptDef) {} // FUNCTION: SHH 0x109c9d50 // STUB: SHH360 0x82d23cd0
 	virtual const char* GetScriptName() const { return "Swarm"; } // FUNCTION: SHH 0x109c9ef0 // FUNCTION: SHH360 0x82d23d48

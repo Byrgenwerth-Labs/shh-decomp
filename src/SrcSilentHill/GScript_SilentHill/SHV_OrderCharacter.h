@@ -8,9 +8,9 @@
 
 struct char_script_Order : public char_script_Human
 {
-	SCRIPT_RTTI_DECLARE(char_script_Order, char_script_Human) // FUNCTION: SHH 0x108fc250 // FUNCTION: SHH 0x108fc280 // FUNCTION: SHH 0x108fc300 // FUNCTION: SHH 0x108fc330 // FUNCTION: SHH360 0x82c8d2c8 // FUNCTION: SHH360 0x82c8d300 // STUB: SHH360 0x82c8d390 // FUNCTION: SHH360 0x82c8d270
+	SCRIPT_RTTI_DECLARE(char_script_Order, char_script_Human) // FUNCTION: SHH 0x108fc250 // FUNCTION: SHH 0x108fc280 // FUNCTION: SHH 0x108fc300 // FUNCTION: SHH 0x108fc330 // FUNCTION: SHH360 0x82c8d2c8 // FUNCTION: SHH360 0x82c8d300 // FUNCTION: SHH360 0x82c8d390 // FUNCTION: SHH360 0x82c8d270 // FUNCTION: SHH360 0x82c8d260 // FUNCTION: SHH360 0x82c8d290
 	typedef char_script_Human parent;
-	char_script_Order(scripting::TScriptCharacterDef* scriptDef) : parent(scriptDef) {}
+	char_script_Order(scripting::TScriptCharacterDef* scriptDef) : parent(scriptDef) {} // FUNCTION: SHH360 0x82c8d220
 	virtual const char* GetScriptName() const { return "Order"; } // FUNCTION: SHH 0x108fc350 // FUNCTION: SHH360 0x82c8d280
 	virtual void GetHierarchyNames(TArray<const char*>& names) // FUNCTION: SHH 0x108fc370 // FUNCTION: SHH360 0x82c8da20
 	{

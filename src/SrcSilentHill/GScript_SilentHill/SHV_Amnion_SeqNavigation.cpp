@@ -15,7 +15,7 @@
 short sq_idx_Amnion_HF_Idle;
 SCRIPT_SEQUENCE(seq_Amnion_HF_Idle, char_script_Amnion, "Amnion_HF_Idle", sq_idx_Amnion_HF_Idle) // FUNCTION: SHH 0x10aa2990 // FUNCTION: SHH360 0x82dcad58
 
-SCRIPT_SEQUENCE_INIT(seq_Amnion_HF_Idle) // FUNCTION: SHH 0x10aa29e0 // STUB: SHH360 0x82dc2e88
+SCRIPT_SEQUENCE_INIT(seq_Amnion_HF_Idle) // FUNCTION: SHH 0x10aa29e0 // FUNCTION: SHH360 0x82dc2e88
 	m_defaultCategory.Set(_sqcat_idle);
 	m_defaultCategory.Set(_sqcat_looped);
 	m_animName = "AMN_HF_Idle";
@@ -25,12 +25,12 @@ SCRIPT_SEQUENCE_EVENTS(seq_Amnion_HF_Idle) // FUNCTION: SHH 0x10aa2a10 // FUNCTI
 	SCRIPT_SEQUENCE_EVENT(seq_Amnion_HF_Idle, char_script_Amnion, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10aa2ab0 // FUNCTION: SHH360 0x82dbd970
 SCRIPT_SEQUENCE_TICK(seq_Amnion_HF_Idle, char_script_Amnion) // FUNCTION: SHH 0x10aa2ad0 // FUNCTION: SHH360 0x82dbd978
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Amnion_HF_Idle)
+SCRIPT_SEQUENCE_INSTANCE(seq_Amnion_HF_Idle) // FUNCTION: SHH360 0x82dc9498
 
 short sq_idx_Amnion_HF_IdleToWalkF;
 SCRIPT_SEQUENCE(seq_Amnion_HF_IdleToWalkF, char_script_Amnion, "Amnion_HF_IdleToWalkF", sq_idx_Amnion_HF_IdleToWalkF) // FUNCTION: SHH 0x10aa2b00 // FUNCTION: SHH360 0x82dc94e8
 
-SCRIPT_SEQUENCE_INIT(seq_Amnion_HF_IdleToWalkF) // FUNCTION: SHH 0x10aa2b50 // STUB: SHH360 0x82dc2f58
+SCRIPT_SEQUENCE_INIT(seq_Amnion_HF_IdleToWalkF) // FUNCTION: SHH 0x10aa2b50 // FUNCTION: SHH360 0x82dc2f58
 	m_defaultCategory.Set(_sqcat_walk);
 	m_animName = "AMN_HF_IdleTransToWalkF";
 
@@ -52,12 +52,12 @@ SCRIPT_SEQUENCE_EVENTS(seq_Amnion_HF_IdleToWalkF) // FUNCTION: SHH 0x10aa2b80 //
 	SCRIPT_SEQUENCE_EVENT(seq_Amnion_HF_IdleToWalkF, char_script_Amnion, TFrameRangeCondition condition(48, -1, -1), ) // FUNCTION: SHH 0x10aa3190 // FUNCTION: SHH360 0x82dbdb70
 SCRIPT_SEQUENCE_TICK(seq_Amnion_HF_IdleToWalkF, char_script_Amnion) // FUNCTION: SHH 0x10aa31b0 // FUNCTION: SHH360 0x82dbdb78
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Amnion_HF_IdleToWalkF)
+SCRIPT_SEQUENCE_INSTANCE(seq_Amnion_HF_IdleToWalkF) // FUNCTION: SHH360 0x82dc9550
 
 short sq_idx_Amnion_HF_IdleToWalkB;
 SCRIPT_SEQUENCE(seq_Amnion_HF_IdleToWalkB, char_script_Amnion, "Amnion_HF_IdleToWalkB", sq_idx_Amnion_HF_IdleToWalkB) // FUNCTION: SHH 0x10aa31e0 // FUNCTION: SHH360 0x82dc95a0
 
-SCRIPT_SEQUENCE_INIT(seq_Amnion_HF_IdleToWalkB) // FUNCTION: SHH 0x10aa3230 // STUB: SHH360 0x82dc31e0
+SCRIPT_SEQUENCE_INIT(seq_Amnion_HF_IdleToWalkB) // FUNCTION: SHH 0x10aa3230 // FUNCTION: SHH360 0x82dc31e0
 	m_defaultCategory.Set(_sqcat_walk);
 	m_animName = "AMN_HF_IdleTransToWalkB";
 	m_speed = 1.25f;
@@ -70,12 +70,12 @@ SCRIPT_SEQUENCE_EVENTS(seq_Amnion_HF_IdleToWalkB) // FUNCTION: SHH 0x10aa3270 //
 	SCRIPT_SEQUENCE_EVENT(seq_Amnion_HF_IdleToWalkB, char_script_Amnion, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10aa3360 // FUNCTION: SHH360 0x82dbdba8
 SCRIPT_SEQUENCE_TICK(seq_Amnion_HF_IdleToWalkB, char_script_Amnion) // FUNCTION: SHH 0x10aa3380 // FUNCTION: SHH360 0x82dbdbb0
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Amnion_HF_IdleToWalkB)
+SCRIPT_SEQUENCE_INSTANCE(seq_Amnion_HF_IdleToWalkB) // FUNCTION: SHH360 0x82dc9608
 
 short sq_idx_Amnion_HF_IdleToWalkL;
 SCRIPT_SEQUENCE(seq_Amnion_HF_IdleToWalkL, char_script_Amnion, "Amnion_HF_IdleToWalkL", sq_idx_Amnion_HF_IdleToWalkL) // FUNCTION: SHH 0x10aa33b0 // FUNCTION: SHH360 0x82dc9658
 
-SCRIPT_SEQUENCE_INIT(seq_Amnion_HF_IdleToWalkL) // FUNCTION: SHH 0x10aa3400 // STUB: SHH360 0x82dc32c8
+SCRIPT_SEQUENCE_INIT(seq_Amnion_HF_IdleToWalkL) // FUNCTION: SHH 0x10aa3400 // FUNCTION: SHH360 0x82dc32c8
 	m_defaultCategory.Set(_sqcat_walk);
 
 	m_animName = "AMN_HF_Idle";
@@ -85,12 +85,12 @@ SCRIPT_SEQUENCE_EVENTS(seq_Amnion_HF_IdleToWalkL) // FUNCTION: SHH 0x10aa3430 //
 	SCRIPT_SEQUENCE_EVENT(seq_Amnion_HF_IdleToWalkL, char_script_Amnion, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10aa34d0 // FUNCTION: SHH360 0x82dbdbc0
 SCRIPT_SEQUENCE_TICK(seq_Amnion_HF_IdleToWalkL, char_script_Amnion) // FUNCTION: SHH 0x10aa34f0 // FUNCTION: SHH360 0x82dbdbc8
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Amnion_HF_IdleToWalkL)
+SCRIPT_SEQUENCE_INSTANCE(seq_Amnion_HF_IdleToWalkL) // FUNCTION: SHH360 0x82dc96c0
 
 short sq_idx_Amnion_HF_IdleToWalkR;
 SCRIPT_SEQUENCE(seq_Amnion_HF_IdleToWalkR, char_script_Amnion, "Amnion_HF_IdleToWalkR", sq_idx_Amnion_HF_IdleToWalkR) // FUNCTION: SHH 0x10aa3520 // FUNCTION: SHH360 0x82dc9710
 
-SCRIPT_SEQUENCE_INIT(seq_Amnion_HF_IdleToWalkR) // FUNCTION: SHH 0x10aa3570 // STUB: SHH360 0x82dc3390
+SCRIPT_SEQUENCE_INIT(seq_Amnion_HF_IdleToWalkR) // FUNCTION: SHH 0x10aa3570 // FUNCTION: SHH360 0x82dc3390
 	m_defaultCategory.Set(_sqcat_walk);
 
 	m_animName = "AMN_HF_Idle";
@@ -100,12 +100,12 @@ SCRIPT_SEQUENCE_EVENTS(seq_Amnion_HF_IdleToWalkR) // FUNCTION: SHH 0x10aa35a0 //
 	SCRIPT_SEQUENCE_EVENT(seq_Amnion_HF_IdleToWalkR, char_script_Amnion, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10aa3640 // FUNCTION: SHH360 0x82dbdbd8
 SCRIPT_SEQUENCE_TICK(seq_Amnion_HF_IdleToWalkR, char_script_Amnion) // FUNCTION: SHH 0x10aa3660 // FUNCTION: SHH360 0x82dbdbe0
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Amnion_HF_IdleToWalkR)
+SCRIPT_SEQUENCE_INSTANCE(seq_Amnion_HF_IdleToWalkR) // FUNCTION: SHH360 0x82dc9778
 
 short sq_idx_Amnion_HF_WalkF;
 SCRIPT_SEQUENCE(seq_Amnion_HF_WalkF, char_script_Amnion, "Amnion_HF_WalkF", sq_idx_Amnion_HF_WalkF) // FUNCTION: SHH 0x10aa3690 // FUNCTION: SHH360 0x82dc97c8
 
-SCRIPT_SEQUENCE_INIT(seq_Amnion_HF_WalkF) // FUNCTION: SHH 0x10aa36e0 // STUB: SHH360 0x82dc3458
+SCRIPT_SEQUENCE_INIT(seq_Amnion_HF_WalkF) // FUNCTION: SHH 0x10aa36e0 // FUNCTION: SHH360 0x82dc3458
 	m_defaultCategory.Set(_sqcat_walk);
 	m_defaultCategory.Set(_sqcat_looped);
 	m_animName = "AMN_HF_WalkF";
@@ -133,12 +133,12 @@ SCRIPT_SEQUENCE_EVENTS(seq_Amnion_HF_WalkF) // FUNCTION: SHH 0x10aa3710 // FUNCT
 	SCRIPT_SEQUENCE_EVENT(seq_Amnion_HF_WalkF, char_script_Amnion, TFrameRangeCondition condition(83, -1, -1), ) // FUNCTION: SHH 0x10aa41e0 // FUNCTION: SHH360 0x82dbdf80
 SCRIPT_SEQUENCE_TICK(seq_Amnion_HF_WalkF, char_script_Amnion) // FUNCTION: SHH 0x10aa4200 // FUNCTION: SHH360 0x82dbdf88
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Amnion_HF_WalkF)
+SCRIPT_SEQUENCE_INSTANCE(seq_Amnion_HF_WalkF) // FUNCTION: SHH360 0x82dc9830
 
 short sq_idx_Amnion_HF_WalkB;
 SCRIPT_SEQUENCE(seq_Amnion_HF_WalkB, char_script_Amnion, "Amnion_HF_WalkB", sq_idx_Amnion_HF_WalkB) // FUNCTION: SHH 0x10aa4230 // FUNCTION: SHH360 0x82dc9880
 
-SCRIPT_SEQUENCE_INIT(seq_Amnion_HF_WalkB) // FUNCTION: SHH 0x10aa4280 // STUB: SHH360 0x82dc3888
+SCRIPT_SEQUENCE_INIT(seq_Amnion_HF_WalkB) // FUNCTION: SHH 0x10aa4280 // FUNCTION: SHH360 0x82dc3888
 	m_defaultCategory.Set(_sqcat_walk);
 	m_defaultCategory.Set(_sqcat_looped);
 	m_animName = "AMN_HF_WalkB";
@@ -149,12 +149,12 @@ SCRIPT_SEQUENCE_EVENTS(seq_Amnion_HF_WalkB) // FUNCTION: SHH 0x10aa42c0 // FUNCT
 	SCRIPT_SEQUENCE_EVENT(seq_Amnion_HF_WalkB, char_script_Amnion, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10aa4360 // FUNCTION: SHH360 0x82dbdf98
 SCRIPT_SEQUENCE_TICK(seq_Amnion_HF_WalkB, char_script_Amnion) // FUNCTION: SHH 0x10aa4380 // FUNCTION: SHH360 0x82dbdfa0
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Amnion_HF_WalkB)
+SCRIPT_SEQUENCE_INSTANCE(seq_Amnion_HF_WalkB) // FUNCTION: SHH360 0x82dc98e8
 
 short sq_idx_Amnion_HF_WalkL;
 SCRIPT_SEQUENCE(seq_Amnion_HF_WalkL, char_script_Amnion, "Amnion_HF_WalkL", sq_idx_Amnion_HF_WalkL) // FUNCTION: SHH 0x10aa43b0 // FUNCTION: SHH360 0x82dc9938
 
-SCRIPT_SEQUENCE_INIT(seq_Amnion_HF_WalkL) // FUNCTION: SHH 0x10aa4400 // STUB: SHH360 0x82dc3968
+SCRIPT_SEQUENCE_INIT(seq_Amnion_HF_WalkL) // FUNCTION: SHH 0x10aa4400 // FUNCTION: SHH360 0x82dc3968
 	m_defaultCategory.Set(_sqcat_walk);
 
 	m_animName = "AMN_HF_Idle";
@@ -164,12 +164,12 @@ SCRIPT_SEQUENCE_EVENTS(seq_Amnion_HF_WalkL) // FUNCTION: SHH 0x10aa4430 // FUNCT
 	SCRIPT_SEQUENCE_EVENT(seq_Amnion_HF_WalkL, char_script_Amnion, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10aa44d0 // FUNCTION: SHH360 0x82dbdfb0
 SCRIPT_SEQUENCE_TICK(seq_Amnion_HF_WalkL, char_script_Amnion) // FUNCTION: SHH 0x10aa44f0 // FUNCTION: SHH360 0x82dbdfb8
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Amnion_HF_WalkL)
+SCRIPT_SEQUENCE_INSTANCE(seq_Amnion_HF_WalkL) // FUNCTION: SHH360 0x82dc99a0
 
 short sq_idx_Amnion_HF_WalkR;
 SCRIPT_SEQUENCE(seq_Amnion_HF_WalkR, char_script_Amnion, "Amnion_HF_WalkR", sq_idx_Amnion_HF_WalkR) // FUNCTION: SHH 0x10aa4520 // FUNCTION: SHH360 0x82dc99f0
 
-SCRIPT_SEQUENCE_INIT(seq_Amnion_HF_WalkR) // FUNCTION: SHH 0x10aa4570 // STUB: SHH360 0x82dc3a30
+SCRIPT_SEQUENCE_INIT(seq_Amnion_HF_WalkR) // FUNCTION: SHH 0x10aa4570 // FUNCTION: SHH360 0x82dc3a30
 	m_defaultCategory.Set(_sqcat_walk);
 
 	m_animName = "AMN_HF_Idle";
@@ -179,12 +179,12 @@ SCRIPT_SEQUENCE_EVENTS(seq_Amnion_HF_WalkR) // FUNCTION: SHH 0x10aa45a0 // FUNCT
 	SCRIPT_SEQUENCE_EVENT(seq_Amnion_HF_WalkR, char_script_Amnion, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10aa4640 // FUNCTION: SHH360 0x82dbdfc8
 SCRIPT_SEQUENCE_TICK(seq_Amnion_HF_WalkR, char_script_Amnion) // FUNCTION: SHH 0x10aa4660 // FUNCTION: SHH360 0x82dbdfd0
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Amnion_HF_WalkR)
+SCRIPT_SEQUENCE_INSTANCE(seq_Amnion_HF_WalkR) // FUNCTION: SHH360 0x82dc9a58
 
 short sq_idx_Amnion_HF_TurnL90;
 SCRIPT_SEQUENCE(seq_Amnion_HF_TurnL90, char_script_Amnion, "Amnion_HF_TurnL90", sq_idx_Amnion_HF_TurnL90) // FUNCTION: SHH 0x10aa4690 // FUNCTION: SHH360 0x82dc9aa8
 
-SCRIPT_SEQUENCE_INIT(seq_Amnion_HF_TurnL90) // FUNCTION: SHH 0x10aa46e0 // STUB: SHH360 0x82dc3af8
+SCRIPT_SEQUENCE_INIT(seq_Amnion_HF_TurnL90) // FUNCTION: SHH 0x10aa46e0 // FUNCTION: SHH360 0x82dc3af8
 	m_defaultCategory.Set(_sqcat_notmoving);
 	m_animName = "AMN_HF_TurnL90";
 
@@ -234,12 +234,12 @@ SCRIPT_SEQUENCE_EVENTS(seq_Amnion_HF_TurnL90) // FUNCTION: SHH 0x10aa4710 // FUN
 	SCRIPT_SEQUENCE_EVENT(seq_Amnion_HF_TurnL90, char_script_Amnion, TFrameRangeCondition condition(148, -1, -1), ) // FUNCTION: SHH 0x10aa5d20 // FUNCTION: SHH360 0x82dbe788
 SCRIPT_SEQUENCE_TICK(seq_Amnion_HF_TurnL90, char_script_Amnion) // FUNCTION: SHH 0x10aa5d40 // FUNCTION: SHH360 0x82dbe790
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Amnion_HF_TurnL90)
+SCRIPT_SEQUENCE_INSTANCE(seq_Amnion_HF_TurnL90) // FUNCTION: SHH360 0x82dc9b10
 
 short sq_idx_Amnion_HF_TurnR90;
 SCRIPT_SEQUENCE(seq_Amnion_HF_TurnR90, char_script_Amnion, "Amnion_HF_TurnR90", sq_idx_Amnion_HF_TurnR90) // FUNCTION: SHH 0x10aa5d70 // FUNCTION: SHH360 0x82dc9b60
 
-SCRIPT_SEQUENCE_INIT(seq_Amnion_HF_TurnR90) // FUNCTION: SHH 0x10aa5dc0 // STUB: SHH360 0x82dc42b0
+SCRIPT_SEQUENCE_INIT(seq_Amnion_HF_TurnR90) // FUNCTION: SHH 0x10aa5dc0 // FUNCTION: SHH360 0x82dc42b0
 	m_defaultCategory.Set(_sqcat_notmoving);
 	m_animName = "AMN_HF_TurnR90";
 
@@ -286,12 +286,12 @@ SCRIPT_SEQUENCE_EVENTS(seq_Amnion_HF_TurnR90) // FUNCTION: SHH 0x10aa5df0 // FUN
 	SCRIPT_SEQUENCE_EVENT(seq_Amnion_HF_TurnR90, char_script_Amnion, TFrameRangeCondition condition(145, -1, -1), ) // FUNCTION: SHH 0x10aa7250 // FUNCTION: SHH360 0x82dbeeb0
 SCRIPT_SEQUENCE_TICK(seq_Amnion_HF_TurnR90, char_script_Amnion) // FUNCTION: SHH 0x10aa7270 // FUNCTION: SHH360 0x82dbeeb8
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Amnion_HF_TurnR90)
+SCRIPT_SEQUENCE_INSTANCE(seq_Amnion_HF_TurnR90) // FUNCTION: SHH360 0x82dc9bc8
 
 short sq_idx_Amnion_HF_TurnL180;
 SCRIPT_SEQUENCE(seq_Amnion_HF_TurnL180, char_script_Amnion, "Amnion_HF_TurnL180", sq_idx_Amnion_HF_TurnL180) // FUNCTION: SHH 0x10aa72a0 // FUNCTION: SHH360 0x82dc9c18
 
-SCRIPT_SEQUENCE_INIT(seq_Amnion_HF_TurnL180) // FUNCTION: SHH 0x10aa72f0 // STUB: SHH360 0x82dc49d0
+SCRIPT_SEQUENCE_INIT(seq_Amnion_HF_TurnL180) // FUNCTION: SHH 0x10aa72f0 // FUNCTION: SHH360 0x82dc49d0
 	m_defaultCategory.Set(_sqcat_notmoving);
 	m_animName = "AMN_HF_TurnL180";
 
@@ -369,12 +369,12 @@ SCRIPT_SEQUENCE_EVENTS(seq_Amnion_HF_TurnL180) // FUNCTION: SHH 0x10aa7320 // FU
 	SCRIPT_SEQUENCE_EVENT(seq_Amnion_HF_TurnL180, char_script_Amnion, TFrameRangeCondition condition(172, -1, -1), ) // FUNCTION: SHH 0x10aa9930 // FUNCTION: SHH360 0x82dbfc40
 SCRIPT_SEQUENCE_TICK(seq_Amnion_HF_TurnL180, char_script_Amnion) // FUNCTION: SHH 0x10aa9950 // FUNCTION: SHH360 0x82dbfc48
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Amnion_HF_TurnL180)
+SCRIPT_SEQUENCE_INSTANCE(seq_Amnion_HF_TurnL180) // FUNCTION: SHH360 0x82dc9c80
 
 short sq_idx_Amnion_HF_TurnR180;
 SCRIPT_SEQUENCE(seq_Amnion_HF_TurnR180, char_script_Amnion, "Amnion_HF_TurnR180", sq_idx_Amnion_HF_TurnR180) // FUNCTION: SHH 0x10aa9980 // FUNCTION: SHH360 0x82dc9cd0
 
-SCRIPT_SEQUENCE_INIT(seq_Amnion_HF_TurnR180) // FUNCTION: SHH 0x10aa99d0 // STUB: SHH360 0x82dc56b8
+SCRIPT_SEQUENCE_INIT(seq_Amnion_HF_TurnR180) // FUNCTION: SHH 0x10aa99d0 // FUNCTION: SHH360 0x82dc56b8
 	m_defaultCategory.Set(_sqcat_notmoving);
 	m_animName = "AMN_HF_TurnR180";
 
@@ -453,12 +453,12 @@ SCRIPT_SEQUENCE_EVENTS(seq_Amnion_HF_TurnR180) // FUNCTION: SHH 0x10aa9a00 // FU
 	SCRIPT_SEQUENCE_EVENT(seq_Amnion_HF_TurnR180, char_script_Amnion, TFrameRangeCondition condition(170, -1, -1), ) // FUNCTION: SHH 0x10aac0c0 // FUNCTION: SHH360 0x82dc09f8
 SCRIPT_SEQUENCE_TICK(seq_Amnion_HF_TurnR180, char_script_Amnion) // FUNCTION: SHH 0x10aac0e0 // FUNCTION: SHH360 0x82dc0a00
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Amnion_HF_TurnR180)
+SCRIPT_SEQUENCE_INSTANCE(seq_Amnion_HF_TurnR180) // FUNCTION: SHH360 0x82dc9d38
 
 short sq_idx_Amnion_HF_RArmImpale_StuckIdle;
 SCRIPT_SEQUENCE(seq_Amnion_HF_RArmImpale_StuckIdle, char_script_Amnion, "Amnion_HF_RArmImpale_StuckIdle", sq_idx_Amnion_HF_RArmImpale_StuckIdle) // FUNCTION: SHH 0x10aac110 // FUNCTION: SHH360 0x82dc9d88
 
-SCRIPT_SEQUENCE_INIT(seq_Amnion_HF_RArmImpale_StuckIdle) // FUNCTION: SHH 0x10aac160 // STUB: SHH360 0x82dc63e8
+SCRIPT_SEQUENCE_INIT(seq_Amnion_HF_RArmImpale_StuckIdle) // FUNCTION: SHH 0x10aac160 // FUNCTION: SHH360 0x82dc63e8
 	m_defaultCategory.Set(_sqcat_looped);
 	m_defaultCategory.Set(_sqcat_stunned);
 	m_defaultCategory.Set(_sqcat_notmoving);
@@ -492,12 +492,12 @@ SCRIPT_SEQUENCE_TICK(seq_Amnion_HF_RArmImpale_StuckIdle, char_script_Amnion) // 
 		c.Blend(sq_idx_Amnion_HF_RArmStuckToIdle, 0, 10, false);
 	}
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Amnion_HF_RArmImpale_StuckIdle)
+SCRIPT_SEQUENCE_INSTANCE(seq_Amnion_HF_RArmImpale_StuckIdle) // FUNCTION: SHH360 0x82dc9df0
 
 short sq_idx_Amnion_HF_RArmImpale_StuckFlurry;
 SCRIPT_SEQUENCE(seq_Amnion_HF_RArmImpale_StuckFlurry, char_script_Amnion, "Amnion_HF_RArmImpale_StuckFlurry", sq_idx_Amnion_HF_RArmImpale_StuckFlurry) // FUNCTION: SHH 0x10aac600 // FUNCTION: SHH360 0x82dc9e40
 
-SCRIPT_SEQUENCE_INIT(seq_Amnion_HF_RArmImpale_StuckFlurry) // FUNCTION: SHH 0x10aac650 // STUB: SHH360 0x82dc6668
+SCRIPT_SEQUENCE_INIT(seq_Amnion_HF_RArmImpale_StuckFlurry) // FUNCTION: SHH 0x10aac650 // FUNCTION: SHH360 0x82dc6668
 	m_defaultCategory.Set(_sqcat_idle);
 	m_defaultCategory.Set(_sqcat_looped);
 	m_defaultCategory.Set(_sqcat_stunned);
@@ -509,12 +509,12 @@ SCRIPT_SEQUENCE_EVENTS(seq_Amnion_HF_RArmImpale_StuckFlurry) // FUNCTION: SHH 0x
 	SCRIPT_SEQUENCE_EVENT(seq_Amnion_HF_RArmImpale_StuckFlurry, char_script_Amnion, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10aac740 // FUNCTION: SHH360 0x82dc0b00
 SCRIPT_SEQUENCE_TICK(seq_Amnion_HF_RArmImpale_StuckFlurry, char_script_Amnion) // FUNCTION: SHH 0x10aac760 // FUNCTION: SHH360 0x82dc0b08
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Amnion_HF_RArmImpale_StuckFlurry)
+SCRIPT_SEQUENCE_INSTANCE(seq_Amnion_HF_RArmImpale_StuckFlurry) // FUNCTION: SHH360 0x82dc9ea8
 
 short sq_idx_Amnion_HF_RArmStuckToIdle;
 SCRIPT_SEQUENCE(seq_Amnion_HF_RArmStuckToIdle, char_script_Amnion, "Amnion_HF_RArmStuckToIdle", sq_idx_Amnion_HF_RArmStuckToIdle) // FUNCTION: SHH 0x10aac790 // FUNCTION: SHH360 0x82dc9ef8
 
-SCRIPT_SEQUENCE_INIT(seq_Amnion_HF_RArmStuckToIdle) // FUNCTION: SHH 0x10aac7e0 // STUB: SHH360 0x82dc6758
+SCRIPT_SEQUENCE_INIT(seq_Amnion_HF_RArmStuckToIdle) // FUNCTION: SHH 0x10aac7e0 // FUNCTION: SHH360 0x82dc6758
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 	m_animName = "AMN_HF_RArmStuckToIdleN";
 
@@ -537,7 +537,7 @@ SCRIPT_SEQUENCE_EVENTS(seq_Amnion_HF_RArmStuckToIdle) // FUNCTION: SHH 0x10aac81
 	SCRIPT_SEQUENCE_EVENT(seq_Amnion_HF_RArmStuckToIdle, char_script_Amnion, TFrameRangeCondition condition(19, -1, -1), ) // FUNCTION: SHH 0x10aacb40 // FUNCTION: SHH360 0x82dc0c08
 SCRIPT_SEQUENCE_TICK(seq_Amnion_HF_RArmStuckToIdle, char_script_Amnion) // FUNCTION: SHH 0x10aacb60 // FUNCTION: SHH360 0x82dc0c10
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Amnion_HF_RArmStuckToIdle)
+SCRIPT_SEQUENCE_INSTANCE(seq_Amnion_HF_RArmStuckToIdle) // FUNCTION: SHH360 0x82dc9f60
 
 
 
@@ -545,7 +545,7 @@ SCRIPT_SEQUENCE_INSTANCE(seq_Amnion_HF_RArmStuckToIdle)
 short sq_idx_Amnion_BF_Idle;
 SCRIPT_SEQUENCE(seq_Amnion_BF_Idle, char_script_Amnion, "Amnion_BF_Idle", sq_idx_Amnion_BF_Idle) // FUNCTION: SHH 0x10aacb90 // FUNCTION: SHH360 0x82dc9fb0
 
-SCRIPT_SEQUENCE_INIT(seq_Amnion_BF_Idle) // FUNCTION: SHH 0x10aacbe0 // STUB: SHH360 0x82dc68e8
+SCRIPT_SEQUENCE_INIT(seq_Amnion_BF_Idle) // FUNCTION: SHH 0x10aacbe0 // FUNCTION: SHH360 0x82dc68e8
 	m_defaultCategory.Set(_sqcat_amnBF);
 	m_defaultCategory.Set(_sqcat_idle);
 	m_defaultCategory.Set(_sqcat_looped);
@@ -562,12 +562,12 @@ SCRIPT_SEQUENCE_EVENTS(seq_Amnion_BF_Idle) // FUNCTION: SHH 0x10aacc20 // FUNCTI
 	SCRIPT_SEQUENCE_EVENT(seq_Amnion_BF_Idle, char_script_Amnion, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10aaccc0 // FUNCTION: SHH360 0x82dc0c20
 SCRIPT_SEQUENCE_TICK(seq_Amnion_BF_Idle, char_script_Amnion) // FUNCTION: SHH 0x10aacce0 // FUNCTION: SHH360 0x82dc0c28
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Amnion_BF_Idle)
+SCRIPT_SEQUENCE_INSTANCE(seq_Amnion_BF_Idle) // FUNCTION: SHH360 0x82dca018
 
 short sq_idx_Amnion_BF_IdleToWalkF;
 SCRIPT_SEQUENCE(seq_Amnion_BF_IdleToWalkF, char_script_Amnion, "Amnion_BF_IdleToWalkF", sq_idx_Amnion_BF_IdleToWalkF) // FUNCTION: SHH 0x10aacd10 // FUNCTION: SHH360 0x82dca068
 
-SCRIPT_SEQUENCE_INIT(seq_Amnion_BF_IdleToWalkF) // FUNCTION: SHH 0x10aacd60 // STUB: SHH360 0x82dc69c8
+SCRIPT_SEQUENCE_INIT(seq_Amnion_BF_IdleToWalkF) // FUNCTION: SHH 0x10aacd60 // FUNCTION: SHH360 0x82dc69c8
 	m_defaultCategory.Set(_sqcat_amnBF);
 	m_defaultCategory.Set(_sqcat_walk);
 	m_animName = "AMN_BF_IdleTransToWalkF";
@@ -589,12 +589,12 @@ SCRIPT_SEQUENCE_EVENTS(seq_Amnion_BF_IdleToWalkF) // FUNCTION: SHH 0x10aacd90 //
 	SCRIPT_SEQUENCE_EVENT(seq_Amnion_BF_IdleToWalkF, char_script_Amnion, TFrameRangeCondition condition(65, -1, -1), ) // FUNCTION: SHH 0x10aad3a0 // FUNCTION: SHH360 0x82dc0e20
 SCRIPT_SEQUENCE_TICK(seq_Amnion_BF_IdleToWalkF, char_script_Amnion) // FUNCTION: SHH 0x10aad3c0 // FUNCTION: SHH360 0x82dc0e28
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Amnion_BF_IdleToWalkF)
+SCRIPT_SEQUENCE_INSTANCE(seq_Amnion_BF_IdleToWalkF) // FUNCTION: SHH360 0x82dca0d0
 
 short sq_idx_Amnion_BF_IdleToWalkB;
 SCRIPT_SEQUENCE(seq_Amnion_BF_IdleToWalkB, char_script_Amnion, "Amnion_BF_IdleToWalkB", sq_idx_Amnion_BF_IdleToWalkB) // FUNCTION: SHH 0x10aad3f0 // FUNCTION: SHH360 0x82dca120
 
-SCRIPT_SEQUENCE_INIT(seq_Amnion_BF_IdleToWalkB) // FUNCTION: SHH 0x10aad440 // STUB: SHH360 0x82dc6c58
+SCRIPT_SEQUENCE_INIT(seq_Amnion_BF_IdleToWalkB) // FUNCTION: SHH 0x10aad440 // FUNCTION: SHH360 0x82dc6c58
 	m_defaultCategory.Set(_sqcat_amnBF);
 	m_defaultCategory.Set(_sqcat_walk);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
@@ -608,12 +608,12 @@ SCRIPT_SEQUENCE_EVENTS(seq_Amnion_BF_IdleToWalkB) // FUNCTION: SHH 0x10aad480 //
 	SCRIPT_SEQUENCE_EVENT(seq_Amnion_BF_IdleToWalkB, char_script_Amnion, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10aad570 // FUNCTION: SHH360 0x82dc0e58
 SCRIPT_SEQUENCE_TICK(seq_Amnion_BF_IdleToWalkB, char_script_Amnion) // FUNCTION: SHH 0x10aad590 // FUNCTION: SHH360 0x82dc0e60
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Amnion_BF_IdleToWalkB)
+SCRIPT_SEQUENCE_INSTANCE(seq_Amnion_BF_IdleToWalkB) // FUNCTION: SHH360 0x82dca188
 
 short sq_idx_Amnion_BF_IdleToWalkL;
 SCRIPT_SEQUENCE(seq_Amnion_BF_IdleToWalkL, char_script_Amnion, "Amnion_BF_IdleToWalkL", sq_idx_Amnion_BF_IdleToWalkL) // FUNCTION: SHH 0x10aad5c0 // FUNCTION: SHH360 0x82dca1d8
 
-SCRIPT_SEQUENCE_INIT(seq_Amnion_BF_IdleToWalkL) // FUNCTION: SHH 0x10aad610 // STUB: SHH360 0x82dc6d50
+SCRIPT_SEQUENCE_INIT(seq_Amnion_BF_IdleToWalkL) // FUNCTION: SHH 0x10aad610 // FUNCTION: SHH360 0x82dc6d50
 	m_defaultCategory.Set(_sqcat_amnBF);
 	m_defaultCategory.Set(_sqcat_walk);
 
@@ -624,12 +624,12 @@ SCRIPT_SEQUENCE_EVENTS(seq_Amnion_BF_IdleToWalkL) // FUNCTION: SHH 0x10aad640 //
 	SCRIPT_SEQUENCE_EVENT(seq_Amnion_BF_IdleToWalkL, char_script_Amnion, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10aad6e0 // FUNCTION: SHH360 0x82dc0e70
 SCRIPT_SEQUENCE_TICK(seq_Amnion_BF_IdleToWalkL, char_script_Amnion) // FUNCTION: SHH 0x10aad700 // FUNCTION: SHH360 0x82dc0e78
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Amnion_BF_IdleToWalkL)
+SCRIPT_SEQUENCE_INSTANCE(seq_Amnion_BF_IdleToWalkL) // FUNCTION: SHH360 0x82dca240
 
 short sq_idx_Amnion_BF_IdleToWalkR;
 SCRIPT_SEQUENCE(seq_Amnion_BF_IdleToWalkR, char_script_Amnion, "Amnion_BF_IdleToWalkR", sq_idx_Amnion_BF_IdleToWalkR) // FUNCTION: SHH 0x10aad730 // FUNCTION: SHH360 0x82dca290
 
-SCRIPT_SEQUENCE_INIT(seq_Amnion_BF_IdleToWalkR) // FUNCTION: SHH 0x10aad780 // STUB: SHH360 0x82dc6e20
+SCRIPT_SEQUENCE_INIT(seq_Amnion_BF_IdleToWalkR) // FUNCTION: SHH 0x10aad780 // FUNCTION: SHH360 0x82dc6e20
 	m_defaultCategory.Set(_sqcat_amnBF);
 	m_defaultCategory.Set(_sqcat_walk);
 
@@ -640,12 +640,12 @@ SCRIPT_SEQUENCE_EVENTS(seq_Amnion_BF_IdleToWalkR) // FUNCTION: SHH 0x10aad7b0 //
 	SCRIPT_SEQUENCE_EVENT(seq_Amnion_BF_IdleToWalkR, char_script_Amnion, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10aad850 // FUNCTION: SHH360 0x82dc0e88
 SCRIPT_SEQUENCE_TICK(seq_Amnion_BF_IdleToWalkR, char_script_Amnion) // FUNCTION: SHH 0x10aad870 // FUNCTION: SHH360 0x82dc0e90
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Amnion_BF_IdleToWalkR)
+SCRIPT_SEQUENCE_INSTANCE(seq_Amnion_BF_IdleToWalkR) // FUNCTION: SHH360 0x82dca2f8
 
 short sq_idx_Amnion_BF_WalkF;
 SCRIPT_SEQUENCE(seq_Amnion_BF_WalkF, char_script_Amnion, "Amnion_BF_WalkF", sq_idx_Amnion_BF_WalkF) // FUNCTION: SHH 0x10aad8a0 // FUNCTION: SHH360 0x82dca348
 
-SCRIPT_SEQUENCE_INIT(seq_Amnion_BF_WalkF) // FUNCTION: SHH 0x10aad8f0 // STUB: SHH360 0x82dc6ef0
+SCRIPT_SEQUENCE_INIT(seq_Amnion_BF_WalkF) // FUNCTION: SHH 0x10aad8f0 // FUNCTION: SHH360 0x82dc6ef0
 	m_defaultCategory.Set(_sqcat_amnBF);
 	m_defaultCategory.Set(_sqcat_walk);
 	m_defaultCategory.Set(_sqcat_looped);
@@ -668,12 +668,12 @@ SCRIPT_SEQUENCE_EVENTS(seq_Amnion_BF_WalkF) // FUNCTION: SHH 0x10aad930 // FUNCT
 	SCRIPT_SEQUENCE_EVENT(seq_Amnion_BF_WalkF, char_script_Amnion, TFrameRangeCondition condition(75, -1, -1), ) // FUNCTION: SHH 0x10aae0a0 // FUNCTION: SHH360 0x82dc1100
 SCRIPT_SEQUENCE_TICK(seq_Amnion_BF_WalkF, char_script_Amnion) // FUNCTION: SHH 0x10aae0c0 // FUNCTION: SHH360 0x82dc1108
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Amnion_BF_WalkF)
+SCRIPT_SEQUENCE_INSTANCE(seq_Amnion_BF_WalkF) // FUNCTION: SHH360 0x82dca3b0
 
 short sq_idx_Amnion_BF_WalkB;
 SCRIPT_SEQUENCE(seq_Amnion_BF_WalkB, char_script_Amnion, "Amnion_BF_WalkB", sq_idx_Amnion_BF_WalkB) // FUNCTION: SHH 0x10aae0f0 // FUNCTION: SHH360 0x82dca400
 
-SCRIPT_SEQUENCE_INIT(seq_Amnion_BF_WalkB) // FUNCTION: SHH 0x10aae140 // STUB: SHH360 0x82dc7208
+SCRIPT_SEQUENCE_INIT(seq_Amnion_BF_WalkB) // FUNCTION: SHH 0x10aae140 // FUNCTION: SHH360 0x82dc7208
 	m_defaultCategory.Set(_sqcat_amnBF);
 	m_defaultCategory.Set(_sqcat_walk);
 	m_defaultCategory.Set(_sqcat_looped);
@@ -683,7 +683,7 @@ SCRIPT_SEQUENCE_INIT(seq_Amnion_BF_WalkB) // FUNCTION: SHH 0x10aae140 // STUB: S
 SCRIPT_SEQUENCE_EVENTS(seq_Amnion_BF_WalkB) // FUNCTION: SHH 0x10aae190 // FUNCTION: SHH360 0x82dc7248
 	SCRIPT_SEQUENCE_EVENT(seq_Amnion_BF_WalkB, char_script_Amnion, TDummyCondition condition, ) // FUNCTION: SHH 0x10aae210 // FUNCTION: SHH360 0x82dc1110
 	SCRIPT_SEQUENCE_EVENT(seq_Amnion_BF_WalkB, char_script_Amnion, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10aae230 // FUNCTION: SHH360 0x82dc1118
-SCRIPT_SEQUENCE_TICK(seq_Amnion_BF_WalkB, char_script_Amnion) // FUNCTION: SHH 0x10aae250 // STUB: SHH360 0x82dc93f8
+SCRIPT_SEQUENCE_TICK(seq_Amnion_BF_WalkB, char_script_Amnion) // FUNCTION: SHH 0x10aae250 // FUNCTION: SHH360 0x82dc93f8
 	if (!c.Target_IsSqCat(TBitField<96>(_sqcat_knockdown, _sqcat_knockedfacedown), 0)) { c.Blend(sq_idx_Amnion_BF_Taunt, 0, 10, false); } c.Rotate_FacePlayer(350.0f, 0, 0.0f);
 
 
@@ -691,12 +691,12 @@ SCRIPT_SEQUENCE_TICK(seq_Amnion_BF_WalkB, char_script_Amnion) // FUNCTION: SHH 0
 
 
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Amnion_BF_WalkB)
+SCRIPT_SEQUENCE_INSTANCE(seq_Amnion_BF_WalkB) // FUNCTION: SHH360 0x82dca468
 
 short sq_idx_Amnion_BF_WalkL;
 SCRIPT_SEQUENCE(seq_Amnion_BF_WalkL, char_script_Amnion, "Amnion_BF_WalkL", sq_idx_Amnion_BF_WalkL) // FUNCTION: SHH 0x10aae2f0 // FUNCTION: SHH360 0x82dca4b8
 
-SCRIPT_SEQUENCE_INIT(seq_Amnion_BF_WalkL) // FUNCTION: SHH 0x10aae340 // STUB: SHH360 0x82dc72f0
+SCRIPT_SEQUENCE_INIT(seq_Amnion_BF_WalkL) // FUNCTION: SHH 0x10aae340 // FUNCTION: SHH360 0x82dc72f0
 	m_defaultCategory.Set(_sqcat_amnBF);
 	m_defaultCategory.Set(_sqcat_walk);
 
@@ -707,12 +707,12 @@ SCRIPT_SEQUENCE_EVENTS(seq_Amnion_BF_WalkL) // FUNCTION: SHH 0x10aae370 // FUNCT
 	SCRIPT_SEQUENCE_EVENT(seq_Amnion_BF_WalkL, char_script_Amnion, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10aae410 // FUNCTION: SHH360 0x82dc1128
 SCRIPT_SEQUENCE_TICK(seq_Amnion_BF_WalkL, char_script_Amnion) // FUNCTION: SHH 0x10aae430 // FUNCTION: SHH360 0x82dc1130
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Amnion_BF_WalkL)
+SCRIPT_SEQUENCE_INSTANCE(seq_Amnion_BF_WalkL) // FUNCTION: SHH360 0x82dca520
 
 short sq_idx_Amnion_BF_WalkR;
 SCRIPT_SEQUENCE(seq_Amnion_BF_WalkR, char_script_Amnion, "Amnion_BF_WalkR", sq_idx_Amnion_BF_WalkR) // FUNCTION: SHH 0x10aae460 // FUNCTION: SHH360 0x82dca570
 
-SCRIPT_SEQUENCE_INIT(seq_Amnion_BF_WalkR) // FUNCTION: SHH 0x10aae4b0 // STUB: SHH360 0x82dc73c0
+SCRIPT_SEQUENCE_INIT(seq_Amnion_BF_WalkR) // FUNCTION: SHH 0x10aae4b0 // FUNCTION: SHH360 0x82dc73c0
 	m_defaultCategory.Set(_sqcat_amnBF);
 	m_defaultCategory.Set(_sqcat_walk);
 
@@ -723,12 +723,12 @@ SCRIPT_SEQUENCE_EVENTS(seq_Amnion_BF_WalkR) // FUNCTION: SHH 0x10aae4e0 // FUNCT
 	SCRIPT_SEQUENCE_EVENT(seq_Amnion_BF_WalkR, char_script_Amnion, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10aae580 // FUNCTION: SHH360 0x82dc1140
 SCRIPT_SEQUENCE_TICK(seq_Amnion_BF_WalkR, char_script_Amnion) // FUNCTION: SHH 0x10aae5a0 // FUNCTION: SHH360 0x82dc1148
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Amnion_BF_WalkR)
+SCRIPT_SEQUENCE_INSTANCE(seq_Amnion_BF_WalkR) // FUNCTION: SHH360 0x82dca5d8
 
 short sq_idx_Amnion_BF_TurnL90;
 SCRIPT_SEQUENCE(seq_Amnion_BF_TurnL90, char_script_Amnion, "Amnion_BF_TurnL90", sq_idx_Amnion_BF_TurnL90) // FUNCTION: SHH 0x10aae5d0 // FUNCTION: SHH360 0x82dca628
 
-SCRIPT_SEQUENCE_INIT(seq_Amnion_BF_TurnL90) // FUNCTION: SHH 0x10aae620 // STUB: SHH360 0x82dc7490
+SCRIPT_SEQUENCE_INIT(seq_Amnion_BF_TurnL90) // FUNCTION: SHH 0x10aae620 // FUNCTION: SHH360 0x82dc7490
 	m_defaultCategory.Set(_sqcat_amnBF);
 	m_defaultCategory.Set(_sqcat_notmoving);
 	m_animName = "AMN_BF_TurnL90";
@@ -760,12 +760,12 @@ SCRIPT_SEQUENCE_EVENTS(seq_Amnion_BF_TurnL90) // FUNCTION: SHH 0x10aae650 // FUN
 	SCRIPT_SEQUENCE_EVENT(seq_Amnion_BF_TurnL90, char_script_Amnion, TFrameRangeCondition condition(101, -1, -1), ) // FUNCTION: SHH 0x10aaf220 // FUNCTION: SHH360 0x82dc1570
 SCRIPT_SEQUENCE_TICK(seq_Amnion_BF_TurnL90, char_script_Amnion) // FUNCTION: SHH 0x10aaf240 // FUNCTION: SHH360 0x82dc1578
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Amnion_BF_TurnL90)
+SCRIPT_SEQUENCE_INSTANCE(seq_Amnion_BF_TurnL90) // FUNCTION: SHH360 0x82dca690
 
 short sq_idx_Amnion_BF_TurnR90;
 SCRIPT_SEQUENCE(seq_Amnion_BF_TurnR90, char_script_Amnion, "Amnion_BF_TurnR90", sq_idx_Amnion_BF_TurnR90) // FUNCTION: SHH 0x10aaf270 // FUNCTION: SHH360 0x82dca6e0
 
-SCRIPT_SEQUENCE_INIT(seq_Amnion_BF_TurnR90) // FUNCTION: SHH 0x10aaf2c0 // STUB: SHH360 0x82dc78d8
+SCRIPT_SEQUENCE_INIT(seq_Amnion_BF_TurnR90) // FUNCTION: SHH 0x10aaf2c0 // FUNCTION: SHH360 0x82dc78d8
 	m_defaultCategory.Set(_sqcat_amnBF);
 	m_defaultCategory.Set(_sqcat_notmoving);
 	m_animName = "AMN_BF_TurnR90";
@@ -798,12 +798,12 @@ SCRIPT_SEQUENCE_EVENTS(seq_Amnion_BF_TurnR90) // FUNCTION: SHH 0x10aaf2f0 // FUN
 
 SCRIPT_SEQUENCE_TICK(seq_Amnion_BF_TurnR90, char_script_Amnion) // FUNCTION: SHH 0x10aaff80 // FUNCTION: SHH360 0x82dc19c0
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Amnion_BF_TurnR90)
+SCRIPT_SEQUENCE_INSTANCE(seq_Amnion_BF_TurnR90) // FUNCTION: SHH360 0x82dca748
 
 short sq_idx_Amnion_BF_TurnL180;
 SCRIPT_SEQUENCE(seq_Amnion_BF_TurnL180, char_script_Amnion, "Amnion_BF_TurnL180", sq_idx_Amnion_BF_TurnL180) // FUNCTION: SHH 0x10aaffb0 // FUNCTION: SHH360 0x82dca798
 
-SCRIPT_SEQUENCE_INIT(seq_Amnion_BF_TurnL180) // FUNCTION: SHH 0x10ab0000 // STUB: SHH360 0x82dc7d70
+SCRIPT_SEQUENCE_INIT(seq_Amnion_BF_TurnL180) // FUNCTION: SHH 0x10ab0000 // FUNCTION: SHH360 0x82dc7d70
 	m_defaultCategory.Set(_sqcat_amnBF);
 	m_defaultCategory.Set(_sqcat_notmoving);
 	m_animName = "AMN_BF_TurnL180";
@@ -854,12 +854,12 @@ SCRIPT_SEQUENCE_EVENTS(seq_Amnion_BF_TurnL180) // FUNCTION: SHH 0x10ab0030 // FU
 
 SCRIPT_SEQUENCE_TICK(seq_Amnion_BF_TurnL180, char_script_Amnion) // FUNCTION: SHH 0x10ab1730 // FUNCTION: SHH360 0x82dc2208
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Amnion_BF_TurnL180)
+SCRIPT_SEQUENCE_INSTANCE(seq_Amnion_BF_TurnL180) // FUNCTION: SHH360 0x82dca800
 
 short sq_idx_Amnion_BF_TurnR180;
 SCRIPT_SEQUENCE(seq_Amnion_BF_TurnR180, char_script_Amnion, "Amnion_BF_TurnR180", sq_idx_Amnion_BF_TurnR180) // FUNCTION: SHH 0x10ab1760 // FUNCTION: SHH360 0x82dca850
 
-SCRIPT_SEQUENCE_INIT(seq_Amnion_BF_TurnR180) // FUNCTION: SHH 0x10ab17b0 // STUB: SHH360 0x82dc8530
+SCRIPT_SEQUENCE_INIT(seq_Amnion_BF_TurnR180) // FUNCTION: SHH 0x10ab17b0 // FUNCTION: SHH360 0x82dc8530
 	m_defaultCategory.Set(_sqcat_amnBF);
 	m_defaultCategory.Set(_sqcat_notmoving);
 	m_animName = "AMN_BF_TurnR180";
@@ -909,12 +909,12 @@ SCRIPT_SEQUENCE_EVENTS(seq_Amnion_BF_TurnR180) // FUNCTION: SHH 0x10ab17e0 // FU
 
 SCRIPT_SEQUENCE_TICK(seq_Amnion_BF_TurnR180, char_script_Amnion) // FUNCTION: SHH 0x10ab2e50 // FUNCTION: SHH360 0x82dc2a38
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Amnion_BF_TurnR180)
+SCRIPT_SEQUENCE_INSTANCE(seq_Amnion_BF_TurnR180) // FUNCTION: SHH360 0x82dca8b8
 
 short sq_idx_Amnion_BF_TwoArmsStuck;
 SCRIPT_SEQUENCE(seq_Amnion_BF_TwoArmsStuck, char_script_Amnion, "Amnion_BF_TwoArmsStuck", sq_idx_Amnion_BF_TwoArmsStuck) // FUNCTION: SHH 0x10ab2e80 // FUNCTION: SHH360 0x82dca908
 
-SCRIPT_SEQUENCE_INIT(seq_Amnion_BF_TwoArmsStuck) // FUNCTION: SHH 0x10ab2ed0 // STUB: SHH360 0x82dc8ca8
+SCRIPT_SEQUENCE_INIT(seq_Amnion_BF_TwoArmsStuck) // FUNCTION: SHH 0x10ab2ed0 // FUNCTION: SHH360 0x82dc8ca8
 	m_defaultCategory.Set(_sqcat_amnBF);
 	m_defaultCategory.Set(_sqcat_looped);
 	m_defaultCategory.Set(_sqcat_stunned);
@@ -938,13 +938,13 @@ SCRIPT_SEQUENCE_TICK(seq_Amnion_BF_TwoArmsStuck, char_script_Amnion) // FUNCTION
 		c.Blend(sq_idx_Amnion_BF_TwoArmsStuck_Breakout, 0, 10, false);
 	}
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Amnion_BF_TwoArmsStuck)
+SCRIPT_SEQUENCE_INSTANCE(seq_Amnion_BF_TwoArmsStuck) // FUNCTION: SHH360 0x82dca970
 
 
 short sq_idx_Amnion_BF_TwoArmsStuckToIdle;
 SCRIPT_SEQUENCE(seq_Amnion_BF_TwoArmsStuckToIdle, char_script_Amnion, "Amnion_BF_TwoArmsStuckToIdle", sq_idx_Amnion_BF_TwoArmsStuckToIdle) // FUNCTION: SHH 0x10ab30d0 // FUNCTION: SHH360 0x82dca9c0
 
-SCRIPT_SEQUENCE_INIT(seq_Amnion_BF_TwoArmsStuckToIdle) // FUNCTION: SHH 0x10ab3120 // STUB: SHH360 0x82dc8dc8
+SCRIPT_SEQUENCE_INIT(seq_Amnion_BF_TwoArmsStuckToIdle) // FUNCTION: SHH 0x10ab3120 // FUNCTION: SHH360 0x82dc8dc8
 	m_defaultCategory.Set(_sqcat_amnBF);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 	m_animName = "AMN_BF_TwoArmsStuckToIdleNorm";
@@ -956,11 +956,11 @@ SCRIPT_SEQUENCE_EVENTS(seq_Amnion_BF_TwoArmsStuckToIdle) // FUNCTION: SHH 0x10ab
 
 
 
-	SCRIPT_SEQUENCE_EVENT(seq_Amnion_BF_TwoArmsStuckToIdle, char_script_Amnion, TAnimEventCondition condition(TAnimEventCondition::Exit), c.rBFImpaleHappenedTimer = TGO::GetTotalElapsedGameTime() + 15.0; c.RemoveBoundFromWorld(c.m_HFBackLDLeg); c.RemoveBoundFromWorld(c.m_HFBackRDLeg); c.ClearImmunity(0);) // FUNCTION: SHH 0x10ab3390 // STUB: SHH360 0x82dc2be0
-
-
-
-
+#ifdef _XBOX
+	SCRIPT_SEQUENCE_EVENT(seq_Amnion_BF_TwoArmsStuckToIdle, char_script_Amnion, TAnimEventCondition condition(TAnimEventCondition::Exit), c.rBFImpaleHappenedTimer = TGO::GetTotalElapsedGameTime() + 15.0f; c.RemoveBoundFromWorld(c.m_HFBackLDLeg); c.RemoveBoundFromWorld(c.m_HFBackRDLeg); c.ClearImmunity(0);) // STUB: SHH360 0x82dc2be0
+#else
+	SCRIPT_SEQUENCE_EVENT(seq_Amnion_BF_TwoArmsStuckToIdle, char_script_Amnion, TAnimEventCondition condition(TAnimEventCondition::Exit), c.rBFImpaleHappenedTimer = TGO::GetTotalElapsedGameTime() + 15.0; c.RemoveBoundFromWorld(c.m_HFBackLDLeg); c.RemoveBoundFromWorld(c.m_HFBackRDLeg); c.ClearImmunity(0);) // FUNCTION: SHH 0x10ab3390
+#endif
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_Amnion_BF_TwoArmsStuckToIdle, char_script_Amnion, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.BlendFromCommittedState(-1, -1);) // FUNCTION: SHH 0x10ab33f0 // FUNCTION: SHH360 0x82dc2c40
@@ -969,12 +969,12 @@ SCRIPT_SEQUENCE_EVENTS(seq_Amnion_BF_TwoArmsStuckToIdle) // FUNCTION: SHH 0x10ab
 	SCRIPT_SEQUENCE_EVENT(seq_Amnion_BF_TwoArmsStuckToIdle, char_script_Amnion, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10ab3420 // FUNCTION: SHH360 0x82dc2c50
 SCRIPT_SEQUENCE_TICK(seq_Amnion_BF_TwoArmsStuckToIdle, char_script_Amnion) // FUNCTION: SHH 0x10ab3440 // FUNCTION: SHH360 0x82dc2c58
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Amnion_BF_TwoArmsStuckToIdle)
+SCRIPT_SEQUENCE_INSTANCE(seq_Amnion_BF_TwoArmsStuckToIdle) // FUNCTION: SHH360 0x82dcaa28
 
 short sq_idx_Amnion_BF_Stunned;
 SCRIPT_SEQUENCE(seq_Amnion_BF_Stunned, char_script_Amnion, "Amnion_BF_Stunned", sq_idx_Amnion_BF_Stunned) // FUNCTION: SHH 0x10ab3470 // FUNCTION: SHH360 0x82dcaa78
 
-SCRIPT_SEQUENCE_INIT(seq_Amnion_BF_Stunned) // FUNCTION: SHH 0x10ab34c0 // STUB: SHH360 0x82dc8ee0
+SCRIPT_SEQUENCE_INIT(seq_Amnion_BF_Stunned) // FUNCTION: SHH 0x10ab34c0 // FUNCTION: SHH360 0x82dc8ee0
 	m_defaultCategory.Set(_sqcat_amnBF);
 	m_defaultCategory.Set(_sqcat_looped);
 	m_defaultCategory.Set(_sqcat_stunned);
@@ -996,12 +996,12 @@ SCRIPT_SEQUENCE_TICK(seq_Amnion_BF_Stunned, char_script_Amnion) // FUNCTION: SHH
 		c.Blend(sq_idx_Amnion_BF_StunToIdle, 0, 10, false);
 	}
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Amnion_BF_Stunned)
+SCRIPT_SEQUENCE_INSTANCE(seq_Amnion_BF_Stunned) // FUNCTION: SHH360 0x82dcaae0
 
 short sq_idx_Amnion_BF_StunToIdle;
 SCRIPT_SEQUENCE(seq_Amnion_BF_StunToIdle, char_script_Amnion, "Amnion_BF_StunToIdle", sq_idx_Amnion_BF_StunToIdle) // FUNCTION: SHH 0x10ab36a0 // FUNCTION: SHH360 0x82dcab30
 
-SCRIPT_SEQUENCE_INIT(seq_Amnion_BF_StunToIdle) // FUNCTION: SHH 0x10ab36f0 // STUB: SHH360 0x82dc8fe8
+SCRIPT_SEQUENCE_INIT(seq_Amnion_BF_StunToIdle) // FUNCTION: SHH 0x10ab36f0 // FUNCTION: SHH360 0x82dc8fe8
 	m_defaultCategory.Set(_sqcat_amnBF);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 	m_animName = "AMN_BF_Stun_Recovery";
@@ -1026,7 +1026,7 @@ SCRIPT_SEQUENCE_EVENTS(seq_Amnion_BF_StunToIdle) // FUNCTION: SHH 0x10ab3720 // 
 	SCRIPT_SEQUENCE_EVENT(seq_Amnion_BF_StunToIdle, char_script_Amnion, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10ab38f0 // FUNCTION: SHH360 0x82dc2de8
 SCRIPT_SEQUENCE_TICK(seq_Amnion_BF_StunToIdle, char_script_Amnion) // FUNCTION: SHH 0x10ab3910 // FUNCTION: SHH360 0x82dc2df0
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Amnion_BF_StunToIdle)
+SCRIPT_SEQUENCE_INSTANCE(seq_Amnion_BF_StunToIdle) // FUNCTION: SHH360 0x82dcab98
 
 
 
@@ -1034,7 +1034,7 @@ SCRIPT_SEQUENCE_INSTANCE(seq_Amnion_BF_StunToIdle)
 short sq_idx_Amnion_HF_Taunt;
 SCRIPT_SEQUENCE(seq_Amnion_HF_Taunt, char_script_Amnion, "Amnion_HF_Taunt", sq_idx_Amnion_HF_Taunt) // FUNCTION: SHH 0x10ab3940 // FUNCTION: SHH360 0x82dcabe8
 
-SCRIPT_SEQUENCE_INIT(seq_Amnion_HF_Taunt) // FUNCTION: SHH 0x10ab3990 // STUB: SHH360 0x82dc9100
+SCRIPT_SEQUENCE_INIT(seq_Amnion_HF_Taunt) // FUNCTION: SHH 0x10ab3990 // FUNCTION: SHH360 0x82dc9100
 	m_defaultCategory.Set(_sqcat_idle);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 	m_animName = "AMN_HF_FidgetA";
@@ -1047,12 +1047,12 @@ SCRIPT_SEQUENCE_EVENTS(seq_Amnion_HF_Taunt) // FUNCTION: SHH 0x10ab39c0 // FUNCT
 	SCRIPT_SEQUENCE_EVENT(seq_Amnion_HF_Taunt, char_script_Amnion, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10ab3ab0 // FUNCTION: SHH360 0x82dc2e10
 SCRIPT_SEQUENCE_TICK(seq_Amnion_HF_Taunt, char_script_Amnion) // FUNCTION: SHH 0x10ab3ad0 // FUNCTION: SHH360 0x82dc2e18
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Amnion_HF_Taunt)
+SCRIPT_SEQUENCE_INSTANCE(seq_Amnion_HF_Taunt) // FUNCTION: SHH360 0x82dcac50
 
 short sq_idx_Amnion_BF_Taunt;
 SCRIPT_SEQUENCE(seq_Amnion_BF_Taunt, char_script_Amnion, "Amnion_BF_Taunt", sq_idx_Amnion_BF_Taunt) // FUNCTION: SHH 0x10ab3b00 // FUNCTION: SHH360 0x82dcaca0
 
-SCRIPT_SEQUENCE_INIT(seq_Amnion_BF_Taunt) // FUNCTION: SHH 0x10ab3b50 // STUB: SHH360 0x82dc91e8
+SCRIPT_SEQUENCE_INIT(seq_Amnion_BF_Taunt) // FUNCTION: SHH 0x10ab3b50 // FUNCTION: SHH360 0x82dc91e8
 	m_defaultCategory.Set(_sqcat_amnBF);
 	m_defaultCategory.Set(_sqcat_idle);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
@@ -1073,4 +1073,4 @@ SCRIPT_SEQUENCE_EVENTS(seq_Amnion_BF_Taunt) // FUNCTION: SHH 0x10ab3ba0 // FUNCT
 	SCRIPT_SEQUENCE_EVENT(seq_Amnion_BF_Taunt, char_script_Amnion, TFrameRangeCondition condition(60, -1, -1), ) // FUNCTION: SHH 0x10ab3e70 // FUNCTION: SHH360 0x82dc2e78
 SCRIPT_SEQUENCE_TICK(seq_Amnion_BF_Taunt, char_script_Amnion) // FUNCTION: SHH 0x10ab3e90 // FUNCTION: SHH360 0x82dc2e80
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Amnion_BF_Taunt)
+SCRIPT_SEQUENCE_INSTANCE(seq_Amnion_BF_Taunt) // FUNCTION: SHH360 0x82dcad08

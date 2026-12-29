@@ -1,7 +1,7 @@
 #include "SHV_OrderCharacter.h"
 #include "../../Slayer/Standard/StdDynArray.hpp"
 #include "AutoGenCharSeq.h"
-static scripting::TScriptCharacterDefImpl<char_script_Order> tmp_cs_Order_("Order");
+static scripting::TScriptCharacterDefImpl<char_script_Order> tmp_cs_Order_("Order"); // FUNCTION: SHH360 0x82c8bf40
 bool char_script_Order::m_unDeadStripped;
 #include "SHV_HumanState_Wade.h"
 #include "SHV_HumanState_Stalk.h"
@@ -46,9 +46,9 @@ void char_script_Order::AddStates() // FUNCTION: SHH 0x108f93f0 // FUNCTION: SHH
 
 	SCRIPT_CHARACTER_CONTEXT(char_script_Order); parent::AddStates();
 
-	TScriptState_wade_nav<char_script_Order>* new_state_wade_nav = new TScriptState_wade_nav<char_script_Order>(this); AddState(new_state_wade_nav);
-	TScriptState_stalk<char_script_Order>* new_state_stalk = new TScriptState_stalk<char_script_Order>(this); AddState(new_state_stalk);
-	TScriptState_precision<char_script_Order>* new_state_precision = new TScriptState_precision<char_script_Order>(this); AddState(new_state_precision);
+	TScriptState_wade_nav<char_script_Order>* new_state_wade_nav = new TScriptState_wade_nav<char_script_Order>(this); AddState(new_state_wade_nav); // FUNCTION: SHH360 0x82c8c088 // FUNCTION: SHH360 0x82c8c130
+	TScriptState_stalk<char_script_Order>* new_state_stalk = new TScriptState_stalk<char_script_Order>(this); AddState(new_state_stalk); // FUNCTION: SHH360 0x82c8c178 // FUNCTION: SHH360 0x82c8c4f0
+	TScriptState_precision<char_script_Order>* new_state_precision = new TScriptState_precision<char_script_Order>(this); AddState(new_state_precision); // FUNCTION: SHH360 0x82c8c500 // FUNCTION: SHH360 0x82c8c7a8
 
 }
 
@@ -248,7 +248,7 @@ void char_script_Order::HandleAction(EAIActionType action, EAIScriptEvent event,
 		case SE_ActionTick:
 			if (!Order_WeaponIsRifle())
 				c.AI_NotifyActionComplete();
-			c.PressButton(63);
+			c.PressButton(SCRIPT_COMMAND_RELOAD);
 			if (c.Weapon_HasAmmo())
 				c.AI_NotifyActionComplete();
 			break;
@@ -597,3 +597,8 @@ template void TScriptState_precision<char_script_Order>::ExecuteMoves(float);
 template void TScriptState_precision<char_script_Order>::DuringCommitted(float);
 // FUNCTION: SHH 0x108fc110 ??_G?$TScriptState_precision@Uchar_script_Order@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82c8c848
 template TScriptState_precision<char_script_Order>::TScriptState_precision(char_script_Order*);
+
+// FUNCTION: SHH360 0x82c8bf80 ??1?$TScriptStateImpl@Uchar_script_Order@@@scripting@@UAA@XZ
+// FUNCTION: SHH360 0x82c8bf90 ??0?$TScriptStateImpl@Uchar_script_Order@@@scripting@@QAA@PAUchar_script_Order@@PBDIH@Z
+// FUNCTION: SHH360 0x82c8c008 ?GetRTTIName@?$TScriptStateImpl@Uchar_script_Order@@@scripting@@SAPBDXZ
+// FUNCTION: SHH360 0x82c8c890 ?GetRTTI@?$TScriptStateImpl@Uchar_script_Order@@@scripting@@SA?AUTTypeInfoPrim@@XZ

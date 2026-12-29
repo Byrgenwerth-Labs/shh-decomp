@@ -20,9 +20,9 @@
 
 
 short sq_idx_One_Handed_Pickup_Ground;
-SCRIPT_SEQUENCE(seq_One_Handed_Pickup_Ground, char_script_Human, "One_Handed_Pickup_Ground", sq_idx_One_Handed_Pickup_Ground) // FUNCTION: SHH 0x10b45db0 // STUB: SHH360 0x82e29c70
+SCRIPT_SEQUENCE(seq_One_Handed_Pickup_Ground, char_script_Human, "One_Handed_Pickup_Ground", sq_idx_One_Handed_Pickup_Ground) // FUNCTION: SHH 0x10b45db0 // FUNCTION: SHH360 0x82e29c70
 
-SCRIPT_SEQUENCE_INIT(seq_One_Handed_Pickup_Ground) // FUNCTION: SHH 0x10b45e00 // STUB: SHH360 0x82e28f18
+SCRIPT_SEQUENCE_INIT(seq_One_Handed_Pickup_Ground) // FUNCTION: SHH 0x10b45e00 // FUNCTION: SHH360 0x82e28f18
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 
 
@@ -47,14 +47,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_One_Handed_Pickup_Ground) // FUNCTION: SHH 0x10b45e30
 	SCRIPT_SEQUENCE_EVENT(seq_One_Handed_Pickup_Ground, char_script_Human, TFrameRangeCondition condition(0, 15, -1), ) // FUNCTION: SHH 0x10b45f60 // FUNCTION: SHH360 0x82e28d98
 SCRIPT_SEQUENCE_TICK(seq_One_Handed_Pickup_Ground, char_script_Human) // FUNCTION: SHH 0x10b45f80 // FUNCTION: SHH360 0x82e28da0
 
-SCRIPT_SEQUENCE_INSTANCE(seq_One_Handed_Pickup_Ground)
+SCRIPT_SEQUENCE_INSTANCE(seq_One_Handed_Pickup_Ground) // FUNCTION: SHH360 0x82e29718
 
 
 
 short sq_idx_One_Handed_Pickup_High;
-SCRIPT_SEQUENCE(seq_One_Handed_Pickup_High, char_script_Human, "One_Handed_Pickup_High", sq_idx_One_Handed_Pickup_High) // FUNCTION: SHH 0x10b45fb0 // STUB: SHH360 0x82e29768
+SCRIPT_SEQUENCE(seq_One_Handed_Pickup_High, char_script_Human, "One_Handed_Pickup_High", sq_idx_One_Handed_Pickup_High) // FUNCTION: SHH 0x10b45fb0 // FUNCTION: SHH360 0x82e29768
 
-SCRIPT_SEQUENCE_INIT(seq_One_Handed_Pickup_High) // FUNCTION: SHH 0x10b46000 // STUB: SHH360 0x82e29018
+SCRIPT_SEQUENCE_INIT(seq_One_Handed_Pickup_High) // FUNCTION: SHH 0x10b46000 // FUNCTION: SHH360 0x82e29018
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 
 
@@ -79,14 +79,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_One_Handed_Pickup_High) // FUNCTION: SHH 0x10b46030 /
 	SCRIPT_SEQUENCE_EVENT(seq_One_Handed_Pickup_High, char_script_Human, TFrameRangeCondition condition(0, 15, -1), ) // FUNCTION: SHH 0x10b46160 // FUNCTION: SHH360 0x82e28dc8
 SCRIPT_SEQUENCE_TICK(seq_One_Handed_Pickup_High, char_script_Human) // FUNCTION: SHH 0x10b46180 // FUNCTION: SHH360 0x82e28dd0
 
-SCRIPT_SEQUENCE_INSTANCE(seq_One_Handed_Pickup_High)
+SCRIPT_SEQUENCE_INSTANCE(seq_One_Handed_Pickup_High) // FUNCTION: SHH360 0x82e297d0
 
 
 
 short sq_idx_One_Handed_Pickup_Table;
-SCRIPT_SEQUENCE(seq_One_Handed_Pickup_Table, char_script_Human, "One_Handed_Pickup_Table", sq_idx_One_Handed_Pickup_Table) // FUNCTION: SHH 0x10b461b0 // STUB: SHH360 0x82e29820
+SCRIPT_SEQUENCE(seq_One_Handed_Pickup_Table, char_script_Human, "One_Handed_Pickup_Table", sq_idx_One_Handed_Pickup_Table) // FUNCTION: SHH 0x10b461b0 // FUNCTION: SHH360 0x82e29820
 
-SCRIPT_SEQUENCE_INIT(seq_One_Handed_Pickup_Table) // FUNCTION: SHH 0x10b46200 // STUB: SHH360 0x82e29118
+SCRIPT_SEQUENCE_INIT(seq_One_Handed_Pickup_Table) // FUNCTION: SHH 0x10b46200 // FUNCTION: SHH360 0x82e29118
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 
 
@@ -111,14 +111,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_One_Handed_Pickup_Table) // FUNCTION: SHH 0x10b46230 
 	SCRIPT_SEQUENCE_EVENT(seq_One_Handed_Pickup_Table, char_script_Human, TFrameRangeCondition condition(0, 15, -1), ) // FUNCTION: SHH 0x10b46360 // FUNCTION: SHH360 0x82e28df8
 SCRIPT_SEQUENCE_TICK(seq_One_Handed_Pickup_Table, char_script_Human) // FUNCTION: SHH 0x10b46380 // FUNCTION: SHH360 0x82e28e00
 
-SCRIPT_SEQUENCE_INSTANCE(seq_One_Handed_Pickup_Table)
+SCRIPT_SEQUENCE_INSTANCE(seq_One_Handed_Pickup_Table) // FUNCTION: SHH360 0x82e29888
 
 
 
 short sq_idx_One_Handed_Drop;
-SCRIPT_SEQUENCE(seq_One_Handed_Drop, char_script_Human, "One_Handed_Drop", sq_idx_One_Handed_Drop) // FUNCTION: SHH 0x10b463b0 // STUB: SHH360 0x82e298d8
+SCRIPT_SEQUENCE(seq_One_Handed_Drop, char_script_Human, "One_Handed_Drop", sq_idx_One_Handed_Drop) // FUNCTION: SHH 0x10b463b0 // FUNCTION: SHH360 0x82e298d8
 
-SCRIPT_SEQUENCE_INIT(seq_One_Handed_Drop) // FUNCTION: SHH 0x10b46400 // STUB: SHH360 0x82e29218
+SCRIPT_SEQUENCE_INIT(seq_One_Handed_Drop) // FUNCTION: SHH 0x10b46400 // FUNCTION: SHH360 0x82e29218
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 
 
@@ -147,7 +147,7 @@ SCRIPT_SEQUENCE_EVENTS(seq_One_Handed_Drop) // FUNCTION: SHH 0x10b46430 // FUNCT
 	SCRIPT_SEQUENCE_EVENT(seq_One_Handed_Drop, char_script_Human, TFrameRangeCondition condition(0, 15, -1), ) // FUNCTION: SHH 0x10b46570 // FUNCTION: SHH360 0x82e28e38
 SCRIPT_SEQUENCE_TICK(seq_One_Handed_Drop, char_script_Human) // FUNCTION: SHH 0x10b46590 // FUNCTION: SHH360 0x82e28e40
 
-SCRIPT_SEQUENCE_INSTANCE(seq_One_Handed_Drop)
+SCRIPT_SEQUENCE_INSTANCE(seq_One_Handed_Drop) // FUNCTION: SHH360 0x82e29940
 
 
 
@@ -158,9 +158,9 @@ SCRIPT_SEQUENCE_INSTANCE(seq_One_Handed_Drop)
 
 
 short sq_idx_Two_Handed_Pickup_Ground;
-SCRIPT_SEQUENCE(seq_Two_Handed_Pickup_Ground, char_script_Human, "Two_Handed_Pickup_Ground", sq_idx_Two_Handed_Pickup_Ground) // FUNCTION: SHH 0x10b465c0 // STUB: SHH360 0x82e29990
+SCRIPT_SEQUENCE(seq_Two_Handed_Pickup_Ground, char_script_Human, "Two_Handed_Pickup_Ground", sq_idx_Two_Handed_Pickup_Ground) // FUNCTION: SHH 0x10b465c0 // FUNCTION: SHH360 0x82e29990
 
-SCRIPT_SEQUENCE_INIT(seq_Two_Handed_Pickup_Ground) // FUNCTION: SHH 0x10b46610 // STUB: SHH360 0x82e29318
+SCRIPT_SEQUENCE_INIT(seq_Two_Handed_Pickup_Ground) // FUNCTION: SHH 0x10b46610 // FUNCTION: SHH360 0x82e29318
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 
 
@@ -185,14 +185,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_Two_Handed_Pickup_Ground) // FUNCTION: SHH 0x10b46640
 	SCRIPT_SEQUENCE_EVENT(seq_Two_Handed_Pickup_Ground, char_script_Human, TFrameRangeCondition condition(0, 15, -1), ) // FUNCTION: SHH 0x10b46770 // FUNCTION: SHH360 0x82e28e68
 SCRIPT_SEQUENCE_TICK(seq_Two_Handed_Pickup_Ground, char_script_Human) // FUNCTION: SHH 0x10b46790 // FUNCTION: SHH360 0x82e28e70
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Two_Handed_Pickup_Ground)
+SCRIPT_SEQUENCE_INSTANCE(seq_Two_Handed_Pickup_Ground) // FUNCTION: SHH360 0x82e299f8
 
 
 
 short sq_idx_Two_Handed_Pickup_High;
-SCRIPT_SEQUENCE(seq_Two_Handed_Pickup_High, char_script_Human, "Two_Handed_Pickup_High", sq_idx_Two_Handed_Pickup_High) // FUNCTION: SHH 0x10b467c0 // STUB: SHH360 0x82e29a48
+SCRIPT_SEQUENCE(seq_Two_Handed_Pickup_High, char_script_Human, "Two_Handed_Pickup_High", sq_idx_Two_Handed_Pickup_High) // FUNCTION: SHH 0x10b467c0 // FUNCTION: SHH360 0x82e29a48
 
-SCRIPT_SEQUENCE_INIT(seq_Two_Handed_Pickup_High) // FUNCTION: SHH 0x10b46810 // STUB: SHH360 0x82e29418
+SCRIPT_SEQUENCE_INIT(seq_Two_Handed_Pickup_High) // FUNCTION: SHH 0x10b46810 // FUNCTION: SHH360 0x82e29418
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 
 
@@ -217,14 +217,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_Two_Handed_Pickup_High) // FUNCTION: SHH 0x10b46840 /
 	SCRIPT_SEQUENCE_EVENT(seq_Two_Handed_Pickup_High, char_script_Human, TFrameRangeCondition condition(0, 15, -1), ) // FUNCTION: SHH 0x10b46970 // FUNCTION: SHH360 0x82e28e98
 SCRIPT_SEQUENCE_TICK(seq_Two_Handed_Pickup_High, char_script_Human) // FUNCTION: SHH 0x10b46990 // FUNCTION: SHH360 0x82e28ea0
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Two_Handed_Pickup_High)
+SCRIPT_SEQUENCE_INSTANCE(seq_Two_Handed_Pickup_High) // FUNCTION: SHH360 0x82e29ab0
 
 
 
 short sq_idx_Two_Handed_Pickup_Table;
-SCRIPT_SEQUENCE(seq_Two_Handed_Pickup_Table, char_script_Human, "Two_Handed_Pickup_Table", sq_idx_Two_Handed_Pickup_Table) // FUNCTION: SHH 0x10b469c0 // STUB: SHH360 0x82e29b00
+SCRIPT_SEQUENCE(seq_Two_Handed_Pickup_Table, char_script_Human, "Two_Handed_Pickup_Table", sq_idx_Two_Handed_Pickup_Table) // FUNCTION: SHH 0x10b469c0 // FUNCTION: SHH360 0x82e29b00
 
-SCRIPT_SEQUENCE_INIT(seq_Two_Handed_Pickup_Table) // FUNCTION: SHH 0x10b46a10 // STUB: SHH360 0x82e29518
+SCRIPT_SEQUENCE_INIT(seq_Two_Handed_Pickup_Table) // FUNCTION: SHH 0x10b46a10 // FUNCTION: SHH360 0x82e29518
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 
 
@@ -249,14 +249,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_Two_Handed_Pickup_Table) // FUNCTION: SHH 0x10b46a40 
 	SCRIPT_SEQUENCE_EVENT(seq_Two_Handed_Pickup_Table, char_script_Human, TFrameRangeCondition condition(0, 15, -1), ) // FUNCTION: SHH 0x10b46b70 // FUNCTION: SHH360 0x82e28ec8
 SCRIPT_SEQUENCE_TICK(seq_Two_Handed_Pickup_Table, char_script_Human) // FUNCTION: SHH 0x10b46b90 // FUNCTION: SHH360 0x82e28ed0
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Two_Handed_Pickup_Table)
+SCRIPT_SEQUENCE_INSTANCE(seq_Two_Handed_Pickup_Table) // FUNCTION: SHH360 0x82e29b68
 
 
 
 short sq_idx_Two_Handed_Drop;
-SCRIPT_SEQUENCE(seq_Two_Handed_Drop, char_script_Human, "Two_Handed_Drop", sq_idx_Two_Handed_Drop) // FUNCTION: SHH 0x10b46bc0 // STUB: SHH360 0x82e29bb8
+SCRIPT_SEQUENCE(seq_Two_Handed_Drop, char_script_Human, "Two_Handed_Drop", sq_idx_Two_Handed_Drop) // FUNCTION: SHH 0x10b46bc0 // FUNCTION: SHH360 0x82e29bb8
 
-SCRIPT_SEQUENCE_INIT(seq_Two_Handed_Drop) // FUNCTION: SHH 0x10b46c10 // STUB: SHH360 0x82e29618
+SCRIPT_SEQUENCE_INIT(seq_Two_Handed_Drop) // FUNCTION: SHH 0x10b46c10 // FUNCTION: SHH360 0x82e29618
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 
 
@@ -285,4 +285,4 @@ SCRIPT_SEQUENCE_EVENTS(seq_Two_Handed_Drop) // FUNCTION: SHH 0x10b46c40 // FUNCT
 	SCRIPT_SEQUENCE_EVENT(seq_Two_Handed_Drop, char_script_Human, TFrameRangeCondition condition(0, 15, -1), ) // FUNCTION: SHH 0x10b46d80 // FUNCTION: SHH360 0x82e28f08
 SCRIPT_SEQUENCE_TICK(seq_Two_Handed_Drop, char_script_Human) // FUNCTION: SHH 0x10b46da0 // FUNCTION: SHH360 0x82e28f10
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Two_Handed_Drop)
+SCRIPT_SEQUENCE_INSTANCE(seq_Two_Handed_Drop) // FUNCTION: SHH360 0x82e29c20

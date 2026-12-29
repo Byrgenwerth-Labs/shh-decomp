@@ -2,6 +2,7 @@
 #include "AutoGenCharSeq.h"
 #include "../../SrcCore/GScriptCore/Scripting.h"
 
+#ifndef _XBOX
 static const char* s_AlexSequences[] =
 {
 	"Alex_Pipe_Finish_Axehead_Attempt",
@@ -1742,8 +1743,11 @@ static const char* s_SwarmSequences[] =
 	0,
 };
 
+#endif
+
 static scripting::TScriptCharacterSequenceInfo s_AutoGenCharSeqInfo[] =
 {
+#ifndef _XBOX
 	{ "Alex", s_AlexSequences },
 	{ "Amnion", s_AmnionSequences },
 	{ "Asphyxia", s_AsphyxiaSequences },
@@ -1769,6 +1773,7 @@ static scripting::TScriptCharacterSequenceInfo s_AutoGenCharSeqInfo[] =
 	{ "Siam", s_SiamSequences },
 	{ "Smog", s_SmogSequences },
 	{ "Swarm", s_SwarmSequences },
+#endif
 	{ 0, 0 },
 };
 
@@ -1872,12 +1877,7 @@ static scripting::TScriptCharacterSequenceInfo s_AutoGenCharSeqInfo[] =
 
 
 
-
-
-
-
-
-scripting::TScriptCharacterSequenceInfo* GetScriptCharacterSequenceInfo() // FUNCTION: SHH 0x10ed9b40 // STUB: SHH360 0x82b9e058
+scripting::TScriptCharacterSequenceInfo* GetScriptCharacterSequenceInfo() // FUNCTION: SHH 0x10ed9b40 // FUNCTION: SHH360 0x82b9e058
 {
 	return s_AutoGenCharSeqInfo;
 }

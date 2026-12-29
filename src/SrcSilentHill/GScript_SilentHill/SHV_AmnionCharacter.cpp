@@ -8,7 +8,7 @@
 #include "SHV_SequenceCategories.h"
 #include "GO.h"
 
-static scripting::TScriptCharacterDefImpl<char_script_Amnion> tmp_cs_Amnion_("Amnion"); bool char_script_Amnion::m_unDeadStripped; SCRIPT_CHARACTER_CLASS_INFO(char_script_Amnion) // FUNCTION: SHH 0x10a89580 // FUNCTION: SHH 0x10a89600 // FUNCTION: SHH360 0x82daf530 // FUNCTION: SHH360 0x82db0828
+static scripting::TScriptCharacterDefImpl<char_script_Amnion> tmp_cs_Amnion_("Amnion"); bool char_script_Amnion::m_unDeadStripped; SCRIPT_CHARACTER_CLASS_INFO(char_script_Amnion) // FUNCTION: SHH 0x10a89580 // FUNCTION: SHH 0x10a89600 // FUNCTION: SHH360 0x82daf530 // FUNCTION: SHH360 0x82db0828 // FUNCTION: SHH360 0x82daf058
 	m_classInfo->m_attackTable.Add("a_Amnion");
 	m_classInfo->m_reactionTable.Add("r_Amnion");
 	m_classInfo->m_bodyTable = "b_Amnion";
@@ -21,9 +21,9 @@ static scripting::TScriptCharacterDefImpl<char_script_Amnion> tmp_cs_Amnion_("Am
 void char_script_Amnion::AddStates() // FUNCTION: SHH 0x10a896b0 // FUNCTION: SHH360 0x82db00b0
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Amnion);
-	TScriptState_amnion_idle<char_script_Amnion>* new_state_amnion_idle = new TScriptState_amnion_idle<char_script_Amnion>(this); AddState(new_state_amnion_idle);
-	TScriptState_amnion_nav<char_script_Amnion>* new_state_amnion_nav = new TScriptState_amnion_nav<char_script_Amnion>(this); AddState(new_state_amnion_nav);
-	TScriptState_nightmare_death<char_script_Amnion>* new_state_nightmare_death = new TScriptState_nightmare_death<char_script_Amnion>(this); AddState(new_state_nightmare_death);
+	TScriptState_amnion_idle<char_script_Amnion>* new_state_amnion_idle = new TScriptState_amnion_idle<char_script_Amnion>(this); AddState(new_state_amnion_idle); // FUNCTION: SHH360 0x82dafc58 // FUNCTION: SHH360 0x82dafcd8
+	TScriptState_amnion_nav<char_script_Amnion>* new_state_amnion_nav = new TScriptState_amnion_nav<char_script_Amnion>(this); AddState(new_state_amnion_nav); // FUNCTION: SHH360 0x82dafd20 // FUNCTION: SHH360 0x82dafea8
+	TScriptState_nightmare_death<char_script_Amnion>* new_state_nightmare_death = new TScriptState_nightmare_death<char_script_Amnion>(this); AddState(new_state_nightmare_death); // FUNCTION: SHH360 0x82dafeb8 // FUNCTION: SHH360 0x82daff90
 }
 
 void char_script_Amnion::InitCollision() // FUNCTION: SHH 0x10a89880 // STUB: SHH360 0x82dadcf8
@@ -229,7 +229,11 @@ void char_script_Amnion::ExecuteCommonMoves(float elapsed) // FUNCTION: SHH 0x10
 		if (c.bDoBFSmashOnly)
 		{
 			c.AI_Blend(bHeavyAttack && bBackAttack, sq_idx_Amnion_BF_TwoArmSmash, 0, 10, false, 24);
+#ifdef _XBOX
+			if (TGO::GetTotalElapsedGameTime() > c.rDoBFSmashOnlyTimer + 10.0f)
+#else
 			if (TGO::GetTotalElapsedGameTime() > c.rDoBFSmashOnlyTimer + 10.0)
+#endif
 				c.bDoBFSmashOnly = false;
 		}
 		else
@@ -522,3 +526,8 @@ void char_script_Amnion::ExecuteConditionalScripts(float elapsed) // FUNCTION: S
 // FUNCTION: SHH 0x10a8ddf0 ??_E?$TScriptStateImpl@Uchar_script_Amnion@@@scripting@@UAEPAXI@Z // FUNCTION: SHH360 0x82daf1f8
 // FUNCTION: SHH 0x10a8de30 ?Construct@?$TScriptCharacterDefImpl@Uchar_script_Amnion@@@scripting@@UAEPAUTScriptCharacter@2@XZ // STUB: SHH360 0x82daf140
 // FUNCTION: SHH 0x10a8e3f0 ??_Gchar_script_Amnion@@UAEPAXI@Z // STUB: SHH360 0x82daf4d0
+
+// FUNCTION: SHH360 0x82daf1b8 ??1?$TScriptStateImpl@Uchar_script_Amnion@@@scripting@@UAA@XZ
+// FUNCTION: SHH360 0x82daf1c8 ??0?$TScriptStateImpl@Uchar_script_Amnion@@@scripting@@QAA@PAUchar_script_Amnion@@PBDIH@Z
+// FUNCTION: SHH360 0x82daf240 ?GetRTTIName@?$TScriptStateImpl@Uchar_script_Amnion@@@scripting@@SAPBDXZ
+// FUNCTION: SHH360 0x82db0078 ?GetRTTI@?$TScriptStateImpl@Uchar_script_Amnion@@@scripting@@SA?AUTTypeInfoPrim@@XZ

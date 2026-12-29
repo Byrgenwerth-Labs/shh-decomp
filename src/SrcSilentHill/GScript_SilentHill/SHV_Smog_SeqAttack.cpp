@@ -9,7 +9,7 @@
 short sq_idx_Smog_RibAttack;
 SCRIPT_SEQUENCE(seq_Smog_RibAttack, char_script_Smog, "Smog_RibAttack", sq_idx_Smog_RibAttack) // FUNCTION: SHH 0x109dc8c0 // FUNCTION: SHH360 0x82d35cd8
 
-SCRIPT_SEQUENCE_INIT(seq_Smog_RibAttack) // FUNCTION: SHH 0x109dc910 // STUB: SHH360 0x82d341b8
+SCRIPT_SEQUENCE_INIT(seq_Smog_RibAttack) // FUNCTION: SHH 0x109dc910 // FUNCTION: SHH360 0x82d341b8
 	m_defaultCategory.Set(_sqcat_attack);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 
@@ -41,14 +41,14 @@ SCRIPT_SEQUENCE_TICK(seq_Smog_RibAttack, char_script_Smog) // FUNCTION: SHH 0x10
 	{
 		c.Rotate_FaceTarget(c.stalkTarget, 400.0f, 0, 0.0f);
 	}
-SCRIPT_SEQUENCE_INSTANCE(seq_Smog_RibAttack)
+SCRIPT_SEQUENCE_INSTANCE(seq_Smog_RibAttack) // FUNCTION: SHH360 0x82d356c8
 
 
 
 short sq_idx_Smog_RibAttack_Desperation;
 SCRIPT_SEQUENCE(seq_Smog_RibAttack_Desperation, char_script_Smog, "Smog_RibAttack_Desperation", sq_idx_Smog_RibAttack_Desperation) // FUNCTION: SHH 0x109dce40 // FUNCTION: SHH360 0x82d35718
 
-SCRIPT_SEQUENCE_INIT(seq_Smog_RibAttack_Desperation) // FUNCTION: SHH 0x109dce90 // STUB: SHH360 0x82d343e0
+SCRIPT_SEQUENCE_INIT(seq_Smog_RibAttack_Desperation) // FUNCTION: SHH 0x109dce90 // FUNCTION: SHH360 0x82d343e0
 	m_defaultCategory.Set(_sqcat_attack);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 
@@ -83,7 +83,7 @@ SCRIPT_SEQUENCE_TICK(seq_Smog_RibAttack_Desperation, char_script_Smog) // FUNCTI
 	{
 		c.Rotate_FaceTarget(c.stalkTarget, 400.0f, 0, 0.0f);
 	}
-SCRIPT_SEQUENCE_INSTANCE(seq_Smog_RibAttack_Desperation)
+SCRIPT_SEQUENCE_INSTANCE(seq_Smog_RibAttack_Desperation) // FUNCTION: SHH360 0x82d35780
 
 
 
@@ -103,7 +103,7 @@ SCRIPT_SEQUENCE_INSTANCE(seq_Smog_RibAttack_Desperation)
 short sq_idx_Smog_BellowAttack_In;
 SCRIPT_SEQUENCE(seq_Smog_BellowAttack_In, char_script_Smog, "Smog_BellowAttack_In", sq_idx_Smog_BellowAttack_In) // FUNCTION: SHH 0x109dd470 // FUNCTION: SHH360 0x82d357d0
 
-SCRIPT_SEQUENCE_INIT(seq_Smog_BellowAttack_In) // FUNCTION: SHH 0x109dd4c0 // STUB: SHH360 0x82d34688
+SCRIPT_SEQUENCE_INIT(seq_Smog_BellowAttack_In) // FUNCTION: SHH 0x109dd4c0 // FUNCTION: SHH360 0x82d34688
 	m_defaultCategory.Set(_sqcat_attack);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 
@@ -138,14 +138,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_Smog_BellowAttack_In) // FUNCTION: SHH 0x109dd500 // 
 
 SCRIPT_SEQUENCE_TICK(seq_Smog_BellowAttack_In, char_script_Smog) // FUNCTION: SHH 0x109dda40 // FUNCTION: SHH360 0x82d33610
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Smog_BellowAttack_In)
+SCRIPT_SEQUENCE_INSTANCE(seq_Smog_BellowAttack_In) // FUNCTION: SHH360 0x82d35838
 
 
 
 short sq_idx_Smog_BellowAttack;
 SCRIPT_SEQUENCE(seq_Smog_BellowAttack, char_script_Smog, "Smog_BellowAttack", sq_idx_Smog_BellowAttack) // FUNCTION: SHH 0x109dda70 // FUNCTION: SHH360 0x82d35888
 
-SCRIPT_SEQUENCE_INIT(seq_Smog_BellowAttack) // FUNCTION: SHH 0x109ddac0 // STUB: SHH360 0x82d34910
+SCRIPT_SEQUENCE_INIT(seq_Smog_BellowAttack) // FUNCTION: SHH 0x109ddac0 // FUNCTION: SHH360 0x82d34910
 	m_defaultCategory.Set(_sqcat_attack);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 
@@ -201,14 +201,14 @@ SCRIPT_SEQUENCE_TICK(seq_Smog_BellowAttack, char_script_Smog) // FUNCTION: SHH 0
 
 
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Smog_BellowAttack)
+SCRIPT_SEQUENCE_INSTANCE(seq_Smog_BellowAttack) // FUNCTION: SHH360 0x82d358f0
 
 
 
 short sq_idx_Smog_BellowAttack_Out;
 SCRIPT_SEQUENCE(seq_Smog_BellowAttack_Out, char_script_Smog, "Smog_BellowAttack_Out", sq_idx_Smog_BellowAttack_Out) // FUNCTION: SHH 0x109de120 // FUNCTION: SHH360 0x82d35940
 
-SCRIPT_SEQUENCE_INIT(seq_Smog_BellowAttack_Out) // FUNCTION: SHH 0x109de170 // STUB: SHH360 0x82d34c10
+SCRIPT_SEQUENCE_INIT(seq_Smog_BellowAttack_Out) // FUNCTION: SHH 0x109de170 // FUNCTION: SHH360 0x82d34c10
 	m_defaultCategory.Set(_sqcat_attack);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 
@@ -235,14 +235,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_Smog_BellowAttack_Out) // FUNCTION: SHH 0x109de1a0 //
 	SCRIPT_SEQUENCE_EVENT(seq_Smog_BellowAttack_Out, char_script_Smog, TFrameRangeCondition condition(6, -1, -1), ) // FUNCTION: SHH 0x109de580 // FUNCTION: SHH360 0x82d339f0
 SCRIPT_SEQUENCE_TICK(seq_Smog_BellowAttack_Out, char_script_Smog) // FUNCTION: SHH 0x109de5a0 // FUNCTION: SHH360 0x82d339f8
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Smog_BellowAttack_Out)
+SCRIPT_SEQUENCE_INSTANCE(seq_Smog_BellowAttack_Out) // FUNCTION: SHH360 0x82d359a8
 
 
 
 short sq_idx_Smog_BellowAttack_AimBlends;
 SCRIPT_SEQUENCE(seq_Smog_BellowAttack_AimBlends, char_script_Smog, "Smog_BellowAttack_AimBlends", sq_idx_Smog_BellowAttack_AimBlends) // FUNCTION: SHH 0x109de5d0 // FUNCTION: SHH360 0x82d359f8
 
-SCRIPT_SEQUENCE_INIT(seq_Smog_BellowAttack_AimBlends) // FUNCTION: SHH 0x109de620 // STUB: SHH360 0x82d34da8
+SCRIPT_SEQUENCE_INIT(seq_Smog_BellowAttack_AimBlends) // FUNCTION: SHH 0x109de620 // FUNCTION: SHH360 0x82d34da8
 	m_defaultCategory.Set(_sqcat_looped);
 
 	m_animName = "Smog_Atk_Below_Blends";
@@ -270,7 +270,7 @@ SCRIPT_SEQUENCE_TICK(seq_Smog_BellowAttack_AimBlends, char_script_Smog) // FUNCT
 	c.UpdateBlendRatio(7, 1.0f);
 
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Smog_BellowAttack_AimBlends)
+SCRIPT_SEQUENCE_INSTANCE(seq_Smog_BellowAttack_AimBlends) // FUNCTION: SHH360 0x82d35a60
 
 
 
@@ -291,7 +291,7 @@ SCRIPT_SEQUENCE_INSTANCE(seq_Smog_BellowAttack_AimBlends)
 
 
 short sq_idx_Smog_Taunt_Vomit;
-SCRIPT_SEQUENCE(seq_Smog_Taunt_Vomit, char_script_Smog, "Smog_Taunt_Vomit", sq_idx_Smog_Taunt_Vomit) SCRIPT_SEQUENCE_INIT(seq_Smog_Taunt_Vomit) m_defaultCategory.Set(_sqcat_attack); m_defaultCategory.Set(_sqcat_fullycommitted); m_animName = "Smog_RSaw"; m_speed = 1.4f; SCRIPT_SEQUENCE_EVENTS(seq_Smog_Taunt_Vomit) SCRIPT_SEQUENCE_EVENT(seq_Smog_Taunt_Vomit, char_script_Smog, TDummyCondition condition, ) SCRIPT_SEQUENCE_EVENT(seq_Smog_Taunt_Vomit, char_script_Smog, TAnimEventCondition condition(TAnimEventCondition::Enter), c.CurSequence_SetCategory(_sqcat_block, true, -1); c.tSmokeResidualTimer = 200;) SCRIPT_SEQUENCE_EVENT(seq_Smog_Taunt_Vomit, char_script_Smog, TAnimEventCondition condition(TAnimEventCondition::Exit), c.CurSequence_SetCategory(4, false, -1);) SCRIPT_SEQUENCE_EVENT(seq_Smog_Taunt_Vomit, char_script_Smog, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.Blend(sq_idx_Smog_VomitBlast, 0, 10, false);) SCRIPT_SEQUENCE_EVENT(seq_Smog_Taunt_Vomit, char_script_Smog, TFrameRangeCondition condition(0, -1, -1), ) SCRIPT_SEQUENCE_TICK(seq_Smog_Taunt_Vomit, char_script_Smog) SCRIPT_SEQUENCE_INSTANCE(seq_Smog_Taunt_Vomit) // FUNCTION: SHH 0x109dea00 // FUNCTION: SHH 0x109dea50 // FUNCTION: SHH 0x109dea90 // FUNCTION: SHH 0x109deb70 // FUNCTION: SHH 0x109deb90 // FUNCTION: SHH 0x109debd0 // FUNCTION: SHH 0x109dec00 // FUNCTION: SHH 0x109dec30 // FUNCTION: SHH 0x109dec50 // FUNCTION: SHH360 0x82d35ab0 // STUB: SHH360 0x82d34e98 // FUNCTION: SHH360 0x82d34ed0 // FUNCTION: SHH360 0x82d33b80 // STUB: SHH360 0x82d33b88 // FUNCTION: SHH360 0x82d33bd8 // FUNCTION: SHH360 0x82d33bf0 // FUNCTION: SHH360 0x82d33c10 // FUNCTION: SHH360 0x82d33c18
+SCRIPT_SEQUENCE(seq_Smog_Taunt_Vomit, char_script_Smog, "Smog_Taunt_Vomit", sq_idx_Smog_Taunt_Vomit) SCRIPT_SEQUENCE_INIT(seq_Smog_Taunt_Vomit) m_defaultCategory.Set(_sqcat_attack); m_defaultCategory.Set(_sqcat_fullycommitted); m_animName = "Smog_RSaw"; m_speed = 1.4f; SCRIPT_SEQUENCE_EVENTS(seq_Smog_Taunt_Vomit) SCRIPT_SEQUENCE_EVENT(seq_Smog_Taunt_Vomit, char_script_Smog, TDummyCondition condition, ) SCRIPT_SEQUENCE_EVENT(seq_Smog_Taunt_Vomit, char_script_Smog, TAnimEventCondition condition(TAnimEventCondition::Enter), c.CurSequence_SetCategory(_sqcat_block, true, -1); c.tSmokeResidualTimer = 200;) SCRIPT_SEQUENCE_EVENT(seq_Smog_Taunt_Vomit, char_script_Smog, TAnimEventCondition condition(TAnimEventCondition::Exit), c.CurSequence_SetCategory(4, false, -1);) SCRIPT_SEQUENCE_EVENT(seq_Smog_Taunt_Vomit, char_script_Smog, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.Blend(sq_idx_Smog_VomitBlast, 0, 10, false);) SCRIPT_SEQUENCE_EVENT(seq_Smog_Taunt_Vomit, char_script_Smog, TFrameRangeCondition condition(0, -1, -1), ) SCRIPT_SEQUENCE_TICK(seq_Smog_Taunt_Vomit, char_script_Smog) SCRIPT_SEQUENCE_INSTANCE(seq_Smog_Taunt_Vomit) // FUNCTION: SHH 0x109dea00 // FUNCTION: SHH 0x109dea50 // FUNCTION: SHH 0x109dea90 // FUNCTION: SHH 0x109deb70 // FUNCTION: SHH 0x109deb90 // FUNCTION: SHH 0x109debd0 // FUNCTION: SHH 0x109dec00 // FUNCTION: SHH 0x109dec30 // FUNCTION: SHH 0x109dec50 // FUNCTION: SHH360 0x82d35ab0 // FUNCTION: SHH360 0x82d34e98 // FUNCTION: SHH360 0x82d34ed0 // FUNCTION: SHH360 0x82d33b80 // STUB: SHH360 0x82d33b88 // FUNCTION: SHH360 0x82d33bd8 // FUNCTION: SHH360 0x82d33bf0 // FUNCTION: SHH360 0x82d33c10 // FUNCTION: SHH360 0x82d33c18 // FUNCTION: SHH360 0x82d35b18
 
 
 
@@ -322,7 +322,7 @@ SCRIPT_SEQUENCE(seq_Smog_Taunt_Vomit, char_script_Smog, "Smog_Taunt_Vomit", sq_i
 short sq_idx_Smog_VomitBlast;
 SCRIPT_SEQUENCE(seq_Smog_VomitBlast, char_script_Smog, "Smog_VomitBlast", sq_idx_Smog_VomitBlast) // FUNCTION: SHH 0x109dec80 // FUNCTION: SHH360 0x82d35b68
 
-SCRIPT_SEQUENCE_INIT(seq_Smog_VomitBlast) // FUNCTION: SHH 0x109decd0 // STUB: SHH360 0x82d34fc0
+SCRIPT_SEQUENCE_INIT(seq_Smog_VomitBlast) // FUNCTION: SHH 0x109decd0 // FUNCTION: SHH360 0x82d34fc0
 	m_defaultCategory.Set(_sqcat_attack);
 	m_defaultCategory.Set(_sqcat_blockBreaker);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
@@ -347,7 +347,7 @@ SCRIPT_SEQUENCE_EVENTS(seq_Smog_VomitBlast) // FUNCTION: SHH 0x109ded20 // FUNCT
 	SCRIPT_SEQUENCE_EVENT(seq_Smog_VomitBlast, char_script_Smog, TFrameRangeCondition condition(54, -1, -1), ) // FUNCTION: SHH 0x109df2f0 // FUNCTION: SHH360 0x82d33c88
 SCRIPT_SEQUENCE_TICK(seq_Smog_VomitBlast, char_script_Smog) // FUNCTION: SHH 0x109df310 // FUNCTION: SHH360 0x82d33c90
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Smog_VomitBlast)
+SCRIPT_SEQUENCE_INSTANCE(seq_Smog_VomitBlast) // FUNCTION: SHH360 0x82d35bd0
 
 
 
@@ -355,7 +355,7 @@ SCRIPT_SEQUENCE_INSTANCE(seq_Smog_VomitBlast)
 short sq_idx_Smog_SmokeBurst;
 SCRIPT_SEQUENCE(seq_Smog_SmokeBurst, char_script_Smog, "Smog_SmokeBurst", sq_idx_Smog_SmokeBurst) // FUNCTION: SHH 0x109df340 // FUNCTION: SHH360 0x82d35c20
 
-SCRIPT_SEQUENCE_INIT(seq_Smog_SmokeBurst) // FUNCTION: SHH 0x109df390 // STUB: SHH360 0x82d35148
+SCRIPT_SEQUENCE_INIT(seq_Smog_SmokeBurst) // FUNCTION: SHH 0x109df390 // FUNCTION: SHH360 0x82d35148
 	m_defaultCategory.Set(_sqcat_block);
 	m_defaultCategory.Set(_sqcat_attack);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
@@ -391,4 +391,4 @@ SCRIPT_SEQUENCE_EVENTS(seq_Smog_SmokeBurst) // FUNCTION: SHH 0x109df3d0 // FUNCT
 SCRIPT_SEQUENCE_TICK(seq_Smog_SmokeBurst, char_script_Smog) // FUNCTION: SHH 0x109dfbf0 // FUNCTION: SHH360 0x82d33fc8
 	c.Melee_OfferPerfectDefense("DodgeRoll_B", 62, 62, 47);
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Smog_SmokeBurst)
+SCRIPT_SEQUENCE_INSTANCE(seq_Smog_SmokeBurst) // FUNCTION: SHH360 0x82d35c88

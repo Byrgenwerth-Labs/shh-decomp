@@ -8,7 +8,7 @@
 short sq_idx_Alex_Finisher_Nurse_Knife_GR;
 SCRIPT_SEQUENCE(seq_Alex_Finisher_Nurse_Knife_GR, char_script_Nurse, "Alex_Finisher_Nurse_Knife_GR", sq_idx_Alex_Finisher_Nurse_Knife_GR) // FUNCTION: SHH 0x10a2a8e0 // FUNCTION: SHH360 0x82d6c358
 
-SCRIPT_SEQUENCE_INIT(seq_Alex_Finisher_Nurse_Knife_GR) // FUNCTION: SHH 0x10a2a930 // STUB: SHH360 0x82d6b820
+SCRIPT_SEQUENCE_INIT(seq_Alex_Finisher_Nurse_Knife_GR) // FUNCTION: SHH 0x10a2a930 // FUNCTION: SHH360 0x82d6b820
 	m_defaultCategory.Set(_sqcat_reaction);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 	m_defaultCategory.Set(_sqcat_grabreact);
@@ -47,7 +47,7 @@ SCRIPT_SEQUENCE_EVENTS(seq_Alex_Finisher_Nurse_Knife_GR) // FUNCTION: SHH 0x10a2
 	SCRIPT_SEQUENCE_EVENT(seq_Alex_Finisher_Nurse_Knife_GR, char_script_Nurse, TFrameRangeCondition condition(158, 238, -1), ) // FUNCTION: SHH 0x10a2afe0 // FUNCTION: SHH360 0x82d6b280
 SCRIPT_SEQUENCE_TICK(seq_Alex_Finisher_Nurse_Knife_GR, char_script_Nurse) // FUNCTION: SHH 0x10a2b000 // FUNCTION: SHH360 0x82d6b288
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Alex_Finisher_Nurse_Knife_GR)
+SCRIPT_SEQUENCE_INSTANCE(seq_Alex_Finisher_Nurse_Knife_GR) // FUNCTION: SHH360 0x82d6c0e0
 
 
 
@@ -56,7 +56,7 @@ SCRIPT_SEQUENCE_INSTANCE(seq_Alex_Finisher_Nurse_Knife_GR)
 short sq_idx_Alex_Finisher_Nurse_Pipe_GR;
 SCRIPT_SEQUENCE(seq_Alex_Finisher_Nurse_Pipe_GR, char_script_Nurse, "Alex_Finisher_Nurse_Pipe_GR", sq_idx_Alex_Finisher_Nurse_Pipe_GR) // FUNCTION: SHH 0x10a2b030 // FUNCTION: SHH360 0x82d6c130
 
-SCRIPT_SEQUENCE_INIT(seq_Alex_Finisher_Nurse_Pipe_GR) // FUNCTION: SHH 0x10a2b080 // STUB: SHH360 0x82d6bb08
+SCRIPT_SEQUENCE_INIT(seq_Alex_Finisher_Nurse_Pipe_GR) // FUNCTION: SHH 0x10a2b080 // FUNCTION: SHH360 0x82d6bb08
 	m_defaultCategory.Set(_sqcat_reaction);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 	m_defaultCategory.Set(_sqcat_grabreact);
@@ -93,7 +93,7 @@ SCRIPT_SEQUENCE_EVENTS(seq_Alex_Finisher_Nurse_Pipe_GR) // FUNCTION: SHH 0x10a2b
 	SCRIPT_SEQUENCE_EVENT(seq_Alex_Finisher_Nurse_Pipe_GR, char_script_Nurse, TFrameRangeCondition condition(167, 238, -1), ) // FUNCTION: SHH 0x10a2b700 // FUNCTION: SHH360 0x82d6b4a8
 SCRIPT_SEQUENCE_TICK(seq_Alex_Finisher_Nurse_Pipe_GR, char_script_Nurse) // FUNCTION: SHH 0x10a2b720 // FUNCTION: SHH360 0x82d6b4b0
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Alex_Finisher_Nurse_Pipe_GR)
+SCRIPT_SEQUENCE_INSTANCE(seq_Alex_Finisher_Nurse_Pipe_GR) // FUNCTION: SHH360 0x82d6c198
 
 
 
@@ -101,7 +101,7 @@ SCRIPT_SEQUENCE_INSTANCE(seq_Alex_Finisher_Nurse_Pipe_GR)
 short sq_idx_Alex_Finisher_Nurse_Axe_GR;
 SCRIPT_SEQUENCE(seq_Alex_Finisher_Nurse_Axe_GR, char_script_Nurse, "Alex_Finisher_Nurse_Axe_GR", sq_idx_Alex_Finisher_Nurse_Axe_GR) // FUNCTION: SHH 0x10a2b750 // FUNCTION: SHH360 0x82d6c1e8
 
-SCRIPT_SEQUENCE_INIT(seq_Alex_Finisher_Nurse_Axe_GR) // FUNCTION: SHH 0x10a2b7a0 // STUB: SHH360 0x82d6bdf0
+SCRIPT_SEQUENCE_INIT(seq_Alex_Finisher_Nurse_Axe_GR) // FUNCTION: SHH 0x10a2b7a0 // FUNCTION: SHH360 0x82d6bdf0
 	m_defaultCategory.Set(_sqcat_reaction);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 	m_defaultCategory.Set(_sqcat_grabreact);
@@ -130,14 +130,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_Alex_Finisher_Nurse_Axe_GR) // FUNCTION: SHH 0x10a2b8
 	SCRIPT_SEQUENCE_EVENT(seq_Alex_Finisher_Nurse_Axe_GR, char_script_Nurse, TFrameRangeCondition condition(74, -1, -1), ) // FUNCTION: SHH 0x10a2bb40 // FUNCTION: SHH360 0x82d6b5d8
 SCRIPT_SEQUENCE_TICK(seq_Alex_Finisher_Nurse_Axe_GR, char_script_Nurse) // FUNCTION: SHH 0x10a2bb60 // FUNCTION: SHH360 0x82d6b5e0
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Alex_Finisher_Nurse_Axe_GR)
+SCRIPT_SEQUENCE_INSTANCE(seq_Alex_Finisher_Nurse_Axe_GR) // FUNCTION: SHH360 0x82d6c250
 
 
 
 short sq_idx_Saw_HeavyEnder_Nurse_GR;
 SCRIPT_SEQUENCE(seq_Saw_HeavyEnder_Nurse_GR, char_script_Nurse, "Saw_HeavyEnder_Nurse_GR", sq_idx_Saw_HeavyEnder_Nurse_GR) // FUNCTION: SHH 0x10a2bb90 // FUNCTION: SHH360 0x82d6c2a0
 
-SCRIPT_SEQUENCE_INIT(seq_Saw_HeavyEnder_Nurse_GR) // FUNCTION: SHH 0x10a2bbe0 // STUB: SHH360 0x82d6bfb0
+SCRIPT_SEQUENCE_INIT(seq_Saw_HeavyEnder_Nurse_GR) // FUNCTION: SHH 0x10a2bbe0 // FUNCTION: SHH360 0x82d6bfb0
 	m_defaultCategory.Set(_sqcat_reaction);
 	m_defaultCategory.Set(_sqcat_grabreact);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
@@ -168,4 +168,4 @@ SCRIPT_SEQUENCE_EVENTS(seq_Saw_HeavyEnder_Nurse_GR) // FUNCTION: SHH 0x10a2bc30 
 	SCRIPT_SEQUENCE_EVENT(seq_Saw_HeavyEnder_Nurse_GR, char_script_Nurse, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10a2c040 // FUNCTION: SHH360 0x82d6b810
 SCRIPT_SEQUENCE_TICK(seq_Saw_HeavyEnder_Nurse_GR, char_script_Nurse) // FUNCTION: SHH 0x10a2c060 // FUNCTION: SHH360 0x82d6b818
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Saw_HeavyEnder_Nurse_GR)
+SCRIPT_SEQUENCE_INSTANCE(seq_Saw_HeavyEnder_Nurse_GR) // FUNCTION: SHH360 0x82d6c308

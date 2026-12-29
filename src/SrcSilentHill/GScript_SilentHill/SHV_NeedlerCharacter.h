@@ -11,7 +11,7 @@ struct TVector;
 struct GSound;
 struct char_script_Needler : public char_script_Nightmare
 {
-	SCRIPT_RTTI_DECLARE(char_script_Needler, char_script_Nightmare) // FUNCTION: SHH 0x109f9350 // FUNCTION: SHH 0x109f9380 // FUNCTION: SHH 0x109f9400 // FUNCTION: SHH 0x109f9430 // FUNCTION: SHH360 0x82d46220 // FUNCTION: SHH360 0x82d46258 // FUNCTION: SHH360 0x82d462e8 // FUNCTION: SHH360 0x82d46088
+	SCRIPT_RTTI_DECLARE(char_script_Needler, char_script_Nightmare) // FUNCTION: SHH 0x109f9350 // FUNCTION: SHH 0x109f9380 // FUNCTION: SHH 0x109f9400 // FUNCTION: SHH 0x109f9430 // FUNCTION: SHH360 0x82d46220 // FUNCTION: SHH360 0x82d46258 // FUNCTION: SHH360 0x82d462e8 // FUNCTION: SHH360 0x82d46088 // FUNCTION: SHH360 0x82d46078 // FUNCTION: SHH360 0x82d461e8
 	typedef char_script_Nightmare parent;
 	char_script_Needler(scripting::TScriptCharacterDef* scriptDef) : parent(scriptDef) {} // FUNCTION: SHH 0x109f91d0 // STUB: SHH360 0x82d46010
 	virtual const char* GetScriptName() const { return "Needler"; } // FUNCTION: SHH 0x109f9450 // FUNCTION: SHH360 0x82d46098

@@ -47,7 +47,7 @@ template void TScriptState_death<char_script_Elle>::DuringCommitted(float);
 
 // FUNCTION: SHH 0x10911cf0 ?Construct@?$TScriptCharacterDefImpl@Uchar_script_Elle@@@scripting@@UAEPAUTScriptCharacter@2@XZ // STUB: SHH360 0x82c9dcd8
 template scripting::TScriptCharacter* scripting::TScriptCharacterDefImpl<char_script_Elle>::Construct();
-static scripting::TScriptCharacterDefImpl<char_script_Elle> tmp_cs_Elle_("Elle");
+static scripting::TScriptCharacterDefImpl<char_script_Elle> tmp_cs_Elle_("Elle"); // FUNCTION: SHH360 0x82c9c518
 bool char_script_Elle::m_unDeadStripped;
 
 SCRIPT_CHARACTER_CLASS_INFO(char_script_Elle) // FUNCTION: SHH 0x1090d2e0 // FUNCTION: SHH 0x1090d360 // FUNCTION: SHH360 0x82c9c5f0 // FUNCTION: SHH360 0x82c9df70
@@ -92,10 +92,10 @@ SCRIPT_CHARACTER_CLASS_INFO(char_script_Elle) // FUNCTION: SHH 0x1090d2e0 // FUN
 void char_script_Elle::AddStates() // FUNCTION: SHH 0x1090d4e0 // FUNCTION: SHH360 0x82c9cd70
 {
 
-	SCRIPT_CHARACTER_CONTEXT(char_script_Elle); TScriptState_interaction<char_script_Elle>* new_state_interaction = new TScriptState_interaction<char_script_Elle>(this); AddState(new_state_interaction);
-	TScriptState_elle_idle<char_script_Elle>* new_state_elle_idle = new TScriptState_elle_idle<char_script_Elle>(this); AddState(new_state_elle_idle);
-	TScriptState_elle_navigation<char_script_Elle>* new_state_elle_navigation = new TScriptState_elle_navigation<char_script_Elle>(this); AddState(new_state_elle_navigation);
-	TScriptState_death<char_script_Elle>* new_state_death = new TScriptState_death<char_script_Elle>(this); AddState(new_state_death);
+	SCRIPT_CHARACTER_CONTEXT(char_script_Elle); TScriptState_interaction<char_script_Elle>* new_state_interaction = new TScriptState_interaction<char_script_Elle>(this); AddState(new_state_interaction); // FUNCTION: SHH360 0x82c9c660 // FUNCTION: SHH360 0x82c9c880
+	TScriptState_elle_idle<char_script_Elle>* new_state_elle_idle = new TScriptState_elle_idle<char_script_Elle>(this); AddState(new_state_elle_idle); // FUNCTION: SHH360 0x82c9c8c8 // FUNCTION: SHH360 0x82c9c950
+	TScriptState_elle_navigation<char_script_Elle>* new_state_elle_navigation = new TScriptState_elle_navigation<char_script_Elle>(this); AddState(new_state_elle_navigation); // FUNCTION: SHH360 0x82c9c960 // FUNCTION: SHH360 0x82c9caf8
+	TScriptState_death<char_script_Elle>* new_state_death = new TScriptState_death<char_script_Elle>(this); AddState(new_state_death); // FUNCTION: SHH360 0x82c9cb08 // FUNCTION: SHH360 0x82c9cc08
 
 }
 void char_script_Elle::InitCollision() // FUNCTION: SHH 0x1090d740 // STUB: SHH360 0x82c9b9b0
@@ -599,3 +599,8 @@ void char_script_Elle::InitLocals() // FUNCTION: SHH 0x10911f50 // STUB: SHH360 
 template void TScriptState_elle_idle<char_script_Elle>::ExecuteNavigation(float);
 // FUNCTION: SHH 0x10910910 ?ExecuteNavigation@?$TScriptState_elle_navigation@Uchar_script_Elle@@@@UAEXM@Z // STUB: SHH360 0x82c9d528
 template void TScriptState_elle_navigation<char_script_Elle>::ExecuteNavigation(float);
+
+// FUNCTION: SHH360 0x82c9c558 ??1?$TScriptStateImpl@Uchar_script_Elle@@@scripting@@UAA@XZ
+// FUNCTION: SHH360 0x82c9c568 ??0?$TScriptStateImpl@Uchar_script_Elle@@@scripting@@QAA@PAUchar_script_Elle@@PBDIH@Z
+// FUNCTION: SHH360 0x82c9c5e0 ?GetRTTIName@?$TScriptStateImpl@Uchar_script_Elle@@@scripting@@SAPBDXZ
+// FUNCTION: SHH360 0x82c9cd38 ?GetRTTI@?$TScriptStateImpl@Uchar_script_Elle@@@scripting@@SA?AUTTypeInfoPrim@@XZ

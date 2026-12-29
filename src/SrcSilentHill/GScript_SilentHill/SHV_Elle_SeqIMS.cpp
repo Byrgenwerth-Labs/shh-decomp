@@ -16,7 +16,7 @@
 short sq_idx_Elle_Chair_Stand_Idle;
 SCRIPT_SEQUENCE(seq_Elle_Chair_Stand_Idle, char_script_Elle, "Elle_Chair_Stand_Idle", sq_idx_Elle_Chair_Stand_Idle) // FUNCTION: SHH 0x109136c0 // FUNCTION: SHH360 0x82c9ff38
 
-SCRIPT_SEQUENCE_INIT(seq_Elle_Chair_Stand_Idle) // FUNCTION: SHH 0x10913710 // STUB: SHH360 0x82c9f568
+SCRIPT_SEQUENCE_INIT(seq_Elle_Chair_Stand_Idle) // FUNCTION: SHH 0x10913710 // FUNCTION: SHH360 0x82c9f568
 	m_defaultCategory.Set(_sqcat_suspended);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 
@@ -42,14 +42,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_Elle_Chair_Stand_Idle) // FUNCTION: SHH 0x10913740 //
 	SCRIPT_SEQUENCE_EVENT(seq_Elle_Chair_Stand_Idle, char_script_Elle, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10913970 // FUNCTION: SHH360 0x82c9f498
 SCRIPT_SEQUENCE_TICK(seq_Elle_Chair_Stand_Idle, char_script_Elle) // FUNCTION: SHH 0x10913990 // FUNCTION: SHH360 0x82c9f4a0
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Elle_Chair_Stand_Idle)
+SCRIPT_SEQUENCE_INSTANCE(seq_Elle_Chair_Stand_Idle) // FUNCTION: SHH360 0x82c9fcc0
 
 
 
 short sq_idx_Elle_Chair_Stand_Look;
 SCRIPT_SEQUENCE(seq_Elle_Chair_Stand_Look, char_script_Elle, "Elle_Chair_Stand_Look", sq_idx_Elle_Chair_Stand_Look) // FUNCTION: SHH 0x109139c0 // FUNCTION: SHH360 0x82c9fd10
 
-SCRIPT_SEQUENCE_INIT(seq_Elle_Chair_Stand_Look) // FUNCTION: SHH 0x10913a10 // STUB: SHH360 0x82c9f690
+SCRIPT_SEQUENCE_INIT(seq_Elle_Chair_Stand_Look) // FUNCTION: SHH 0x10913a10 // FUNCTION: SHH360 0x82c9f690
 	m_defaultCategory.Set(_sqcat_suspended);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 
@@ -75,14 +75,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_Elle_Chair_Stand_Look) // FUNCTION: SHH 0x10913a40 //
 	SCRIPT_SEQUENCE_EVENT(seq_Elle_Chair_Stand_Look, char_script_Elle, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10913c70 // FUNCTION: SHH360 0x82c9f4d0
 SCRIPT_SEQUENCE_TICK(seq_Elle_Chair_Stand_Look, char_script_Elle) // FUNCTION: SHH 0x10913c90 // FUNCTION: SHH360 0x82c9f4d8
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Elle_Chair_Stand_Look)
+SCRIPT_SEQUENCE_INSTANCE(seq_Elle_Chair_Stand_Look) // FUNCTION: SHH360 0x82c9fd78
 
 
 
 short sq_idx_Elle_Chair_Stand_HeadShake;
 SCRIPT_SEQUENCE(seq_Elle_Chair_Stand_HeadShake, char_script_Elle, "Elle_Chair_Stand_HeadShake", sq_idx_Elle_Chair_Stand_HeadShake) // FUNCTION: SHH 0x10913cc0 // FUNCTION: SHH360 0x82c9fdc8
 
-SCRIPT_SEQUENCE_INIT(seq_Elle_Chair_Stand_HeadShake) // FUNCTION: SHH 0x10913d10 // STUB: SHH360 0x82c9f7b8
+SCRIPT_SEQUENCE_INIT(seq_Elle_Chair_Stand_HeadShake) // FUNCTION: SHH 0x10913d10 // FUNCTION: SHH360 0x82c9f7b8
 	m_defaultCategory.Set(_sqcat_suspended);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 
@@ -108,14 +108,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_Elle_Chair_Stand_HeadShake) // FUNCTION: SHH 0x10913d
 	SCRIPT_SEQUENCE_EVENT(seq_Elle_Chair_Stand_HeadShake, char_script_Elle, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10913f70 // FUNCTION: SHH360 0x82c9f508
 SCRIPT_SEQUENCE_TICK(seq_Elle_Chair_Stand_HeadShake, char_script_Elle) // FUNCTION: SHH 0x10913f90 // FUNCTION: SHH360 0x82c9f510
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Elle_Chair_Stand_HeadShake)
+SCRIPT_SEQUENCE_INSTANCE(seq_Elle_Chair_Stand_HeadShake) // FUNCTION: SHH360 0x82c9fe30
 
 
 
 short sq_idx_IMS_Elle_Car_UpsideDown;
 SCRIPT_SEQUENCE(seq_IMS_Elle_Car_UpsideDown, char_script_Elle, "IMS_Elle_Car_UpsideDown", sq_idx_IMS_Elle_Car_UpsideDown) // FUNCTION: SHH 0x10913fc0 // FUNCTION: SHH360 0x82c9fe80
 
-SCRIPT_SEQUENCE_INIT(seq_IMS_Elle_Car_UpsideDown) // FUNCTION: SHH 0x10914010 // STUB: SHH360 0x82c9f8e0
+SCRIPT_SEQUENCE_INIT(seq_IMS_Elle_Car_UpsideDown) // FUNCTION: SHH 0x10914010 // FUNCTION: SHH360 0x82c9f8e0
 	m_defaultCategory.Set(_sqcat_suspended);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 	m_defaultCategory.Set(_sqcat_looped);
@@ -132,4 +132,4 @@ SCRIPT_SEQUENCE_EVENTS(seq_IMS_Elle_Car_UpsideDown) // FUNCTION: SHH 0x10914050 
 	SCRIPT_SEQUENCE_EVENT(seq_IMS_Elle_Car_UpsideDown, char_script_Elle, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10914190 // FUNCTION: SHH360 0x82c9f558
 SCRIPT_SEQUENCE_TICK(seq_IMS_Elle_Car_UpsideDown, char_script_Elle) // FUNCTION: SHH 0x109141b0 // FUNCTION: SHH360 0x82c9f560
 
-SCRIPT_SEQUENCE_INSTANCE(seq_IMS_Elle_Car_UpsideDown)
+SCRIPT_SEQUENCE_INSTANCE(seq_IMS_Elle_Car_UpsideDown) // FUNCTION: SHH360 0x82c9fee8

@@ -7,7 +7,7 @@
 #include "../../SrcCore/GScriptCore/ScriptAPIDefs.h"
 #include "SHV_SequenceCategories.h"
 
-static scripting::TScriptCharacterDefImpl<char_script_Sepulcher> tmp_cs_Sepulcher_("Sepulcher"); bool char_script_Sepulcher::m_unDeadStripped; SCRIPT_CHARACTER_CLASS_INFO(char_script_Sepulcher) // FUNCTION: SHH 0x10a666d0 // FUNCTION: SHH 0x10a66750 // FUNCTION: SHH360 0x82d96768 // FUNCTION: SHH360 0x82d97bb8
+static scripting::TScriptCharacterDefImpl<char_script_Sepulcher> tmp_cs_Sepulcher_("Sepulcher"); bool char_script_Sepulcher::m_unDeadStripped; SCRIPT_CHARACTER_CLASS_INFO(char_script_Sepulcher) // FUNCTION: SHH 0x10a666d0 // FUNCTION: SHH 0x10a66750 // FUNCTION: SHH360 0x82d96768 // FUNCTION: SHH360 0x82d97bb8 // FUNCTION: SHH360 0x82d96320
 	m_classInfo->m_attackTable.Add("a_Sepulcher");
 	m_classInfo->m_reactionTable.Add("r_Sepulcher");
 	m_classInfo->m_bodyTable = "b_Sepulcher";
@@ -20,9 +20,9 @@ static scripting::TScriptCharacterDefImpl<char_script_Sepulcher> tmp_cs_Sepulche
 void char_script_Sepulcher::AddStates() // FUNCTION: SHH 0x10a66800 // FUNCTION: SHH360 0x82d96fb8
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Sepulcher);
-	TScriptState_sepulcher_idle<char_script_Sepulcher>* new_state_sepulcher_idle = new TScriptState_sepulcher_idle<char_script_Sepulcher>(this); AddState(new_state_sepulcher_idle);
-	TScriptState_sepulcher_navigation<char_script_Sepulcher>* new_state_sepulcher_navigation = new TScriptState_sepulcher_navigation<char_script_Sepulcher>(this); AddState(new_state_sepulcher_navigation);
-	TScriptState_nightmare_death<char_script_Sepulcher>* new_state_nightmare_death = new TScriptState_nightmare_death<char_script_Sepulcher>(this); AddState(new_state_nightmare_death);
+	TScriptState_sepulcher_idle<char_script_Sepulcher>* new_state_sepulcher_idle = new TScriptState_sepulcher_idle<char_script_Sepulcher>(this); AddState(new_state_sepulcher_idle); // FUNCTION: SHH360 0x82d96c78 // FUNCTION: SHH360 0x82d96cf8
+	TScriptState_sepulcher_navigation<char_script_Sepulcher>* new_state_sepulcher_navigation = new TScriptState_sepulcher_navigation<char_script_Sepulcher>(this); AddState(new_state_sepulcher_navigation); // FUNCTION: SHH360 0x82d96d40 // FUNCTION: SHH360 0x82d96db0
+	TScriptState_nightmare_death<char_script_Sepulcher>* new_state_nightmare_death = new TScriptState_nightmare_death<char_script_Sepulcher>(this); AddState(new_state_nightmare_death); // FUNCTION: SHH360 0x82d96dc0 // FUNCTION: SHH360 0x82d96e98
 }
 
 void char_script_Sepulcher::InitCollision() // FUNCTION: SHH 0x10a669d0 // STUB: SHH360 0x82d959d0
@@ -419,3 +419,8 @@ void char_script_Sepulcher::HandleSepulRotation() // FUNCTION: SHH 0x10a68a50 //
 // FUNCTION: SHH 0x10a69c70 ??_G?$TScriptStateImpl@Uchar_script_Sepulcher@@@scripting@@UAEPAXI@Z // FUNCTION: SHH360 0x82d964f0
 // FUNCTION: SHH 0x10a69cb0 ?Construct@?$TScriptCharacterDefImpl@Uchar_script_Sepulcher@@@scripting@@UAEPAUTScriptCharacter@2@XZ // STUB: SHH360 0x82d96418
 // FUNCTION: SHH 0x10a6a170 ??_Echar_script_Sepulcher@@UAEPAXI@Z // STUB: SHH360 0x82d96708
+
+// FUNCTION: SHH360 0x82d964b0 ??1?$TScriptStateImpl@Uchar_script_Sepulcher@@@scripting@@UAA@XZ
+// FUNCTION: SHH360 0x82d964c0 ??0?$TScriptStateImpl@Uchar_script_Sepulcher@@@scripting@@QAA@PAUchar_script_Sepulcher@@PBDIH@Z
+// FUNCTION: SHH360 0x82d96538 ?GetRTTIName@?$TScriptStateImpl@Uchar_script_Sepulcher@@@scripting@@SAPBDXZ
+// FUNCTION: SHH360 0x82d96f80 ?GetRTTI@?$TScriptStateImpl@Uchar_script_Sepulcher@@@scripting@@SA?AUTTypeInfoPrim@@XZ

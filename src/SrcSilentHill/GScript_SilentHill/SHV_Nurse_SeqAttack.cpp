@@ -7,7 +7,7 @@
 short sq_idx_Nurse_SliceLeft;
 SCRIPT_SEQUENCE(seq_Nurse_SliceLeft, char_script_Nurse, "Nurse_SliceLeft", sq_idx_Nurse_SliceLeft) // FUNCTION: SHH 0x10a21890 // FUNCTION: SHH360 0x82d6ad50
 
-SCRIPT_SEQUENCE_INIT(seq_Nurse_SliceLeft) // FUNCTION: SHH 0x10a218e0 // STUB: SHH360 0x82d66cd8
+SCRIPT_SEQUENCE_INIT(seq_Nurse_SliceLeft) // FUNCTION: SHH 0x10a218e0 // FUNCTION: SHH360 0x82d66cd8
 	m_defaultCategory.Set(_sqcat_attack);
 	m_defaultCategory.Set(_sqcat_leftAttack);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
@@ -46,14 +46,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_Nurse_SliceLeft) // FUNCTION: SHH 0x10a21930 // FUNCT
 SCRIPT_SEQUENCE_TICK(seq_Nurse_SliceLeft, char_script_Nurse) // FUNCTION: SHH 0x10a21e50 // FUNCTION: SHH360 0x82d64348
 	c.Melee_OfferPerfectDefense("Dodge_L", 24, 36, 5);
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Nurse_SliceLeft)
+SCRIPT_SEQUENCE_INSTANCE(seq_Nurse_SliceLeft) // FUNCTION: SHH360 0x82d6a010
 
 
 
 short sq_idx_Nurse_SliceLeft_Trans;
 SCRIPT_SEQUENCE(seq_Nurse_SliceLeft_Trans, char_script_Nurse, "Nurse_SliceLeft_Trans", sq_idx_Nurse_SliceLeft_Trans) // FUNCTION: SHH 0x10a21e90 // FUNCTION: SHH360 0x82d6a060
 
-SCRIPT_SEQUENCE_INIT(seq_Nurse_SliceLeft_Trans) // FUNCTION: SHH 0x10a21ee0 // STUB: SHH360 0x82d66fa0
+SCRIPT_SEQUENCE_INIT(seq_Nurse_SliceLeft_Trans) // FUNCTION: SHH 0x10a21ee0 // FUNCTION: SHH360 0x82d66fa0
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 
 
@@ -69,13 +69,13 @@ SCRIPT_SEQUENCE_EVENTS(seq_Nurse_SliceLeft_Trans) // FUNCTION: SHH 0x10a21f20 //
 	SCRIPT_SEQUENCE_EVENT(seq_Nurse_SliceLeft_Trans, char_script_Nurse, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10a22010 // FUNCTION: SHH360 0x82d643a8
 SCRIPT_SEQUENCE_TICK(seq_Nurse_SliceLeft_Trans, char_script_Nurse) // FUNCTION: SHH 0x10a22030 // FUNCTION: SHH360 0x82d643b0
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Nurse_SliceLeft_Trans)
+SCRIPT_SEQUENCE_INSTANCE(seq_Nurse_SliceLeft_Trans) // FUNCTION: SHH360 0x82d6a0c8
 
 
 short sq_idx_Nurse_SliceLeft_Step;
 SCRIPT_SEQUENCE(seq_Nurse_SliceLeft_Step, char_script_Nurse, "Nurse_SliceLeft_Step", sq_idx_Nurse_SliceLeft_Step) // FUNCTION: SHH 0x10a22060 // FUNCTION: SHH360 0x82d6a118
 
-SCRIPT_SEQUENCE_INIT(seq_Nurse_SliceLeft_Step) // FUNCTION: SHH 0x10a220b0 // STUB: SHH360 0x82d67088
+SCRIPT_SEQUENCE_INIT(seq_Nurse_SliceLeft_Step) // FUNCTION: SHH 0x10a220b0 // FUNCTION: SHH360 0x82d67088
 	m_defaultCategory.Set(_sqcat_attack);
 	m_defaultCategory.Set(_sqcat_leftAttack);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
@@ -121,14 +121,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_Nurse_SliceLeft_Step) // FUNCTION: SHH 0x10a22100 // 
 SCRIPT_SEQUENCE_TICK(seq_Nurse_SliceLeft_Step, char_script_Nurse) // FUNCTION: SHH 0x10a22790 // FUNCTION: SHH360 0x82d645d8
 	c.Melee_OfferPerfectDefense("Dodge_L", 5, 16, 5);
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Nurse_SliceLeft_Step)
+SCRIPT_SEQUENCE_INSTANCE(seq_Nurse_SliceLeft_Step) // FUNCTION: SHH360 0x82d6a180
 
 
 
 short sq_idx_Nurse_SliceLeft_Rotate;
 SCRIPT_SEQUENCE(seq_Nurse_SliceLeft_Rotate, char_script_Nurse, "Nurse_SliceLeft_Rotate", sq_idx_Nurse_SliceLeft_Rotate) // FUNCTION: SHH 0x10a227d0 // FUNCTION: SHH360 0x82d6a1d0
 
-SCRIPT_SEQUENCE_INIT(seq_Nurse_SliceLeft_Rotate) // FUNCTION: SHH 0x10a22820 // STUB: SHH360 0x82d67430
+SCRIPT_SEQUENCE_INIT(seq_Nurse_SliceLeft_Rotate) // FUNCTION: SHH 0x10a22820 // FUNCTION: SHH360 0x82d67430
 	m_defaultCategory.Set(_sqcat_attack);
 	m_defaultCategory.Set(_sqcat_leftAttack);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
@@ -167,14 +167,14 @@ SCRIPT_SEQUENCE_TICK(seq_Nurse_SliceLeft_Rotate, char_script_Nurse) // FUNCTION:
 
 	c.Melee_OfferPerfectDefense("Dodge_L", 24, 36, 5);
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Nurse_SliceLeft_Rotate)
+SCRIPT_SEQUENCE_INSTANCE(seq_Nurse_SliceLeft_Rotate) // FUNCTION: SHH360 0x82d6a238
 
 
 
 short sq_idx_Nurse_SliceRight;
 SCRIPT_SEQUENCE(seq_Nurse_SliceRight, char_script_Nurse, "Nurse_SliceRight", sq_idx_Nurse_SliceRight) // FUNCTION: SHH 0x10a22e60 // FUNCTION: SHH360 0x82d6a288
 
-SCRIPT_SEQUENCE_INIT(seq_Nurse_SliceRight) // FUNCTION: SHH 0x10a22eb0 // STUB: SHH360 0x82d67740
+SCRIPT_SEQUENCE_INIT(seq_Nurse_SliceRight) // FUNCTION: SHH 0x10a22eb0 // FUNCTION: SHH360 0x82d67740
 	m_defaultCategory.Set(_sqcat_attack);
 	m_defaultCategory.Set(_sqcat_rightAttack);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
@@ -209,14 +209,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_Nurse_SliceRight) // FUNCTION: SHH 0x10a22f00 // FUNC
 SCRIPT_SEQUENCE_TICK(seq_Nurse_SliceRight, char_script_Nurse) // FUNCTION: SHH 0x10a23400 // FUNCTION: SHH360 0x82d64a08
 	c.Melee_OfferPerfectDefense("Dodge_R", 7, 17, 5);
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Nurse_SliceRight)
+SCRIPT_SEQUENCE_INSTANCE(seq_Nurse_SliceRight) // FUNCTION: SHH360 0x82d6a2f0
 
 
 
 short sq_idx_Nurse_SliceRight_Step;
 SCRIPT_SEQUENCE(seq_Nurse_SliceRight_Step, char_script_Nurse, "Nurse_SliceRight_Step", sq_idx_Nurse_SliceRight_Step) // FUNCTION: SHH 0x10a23440 // FUNCTION: SHH360 0x82d6a340
 
-SCRIPT_SEQUENCE_INIT(seq_Nurse_SliceRight_Step) // FUNCTION: SHH 0x10a23490 // STUB: SHH360 0x82d67a08
+SCRIPT_SEQUENCE_INIT(seq_Nurse_SliceRight_Step) // FUNCTION: SHH 0x10a23490 // FUNCTION: SHH360 0x82d67a08
 	m_defaultCategory.Set(_sqcat_attack);
 	m_defaultCategory.Set(_sqcat_rightAttack);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
@@ -250,13 +250,13 @@ SCRIPT_SEQUENCE_EVENTS(seq_Nurse_SliceRight_Step) // FUNCTION: SHH 0x10a234e0 //
 SCRIPT_SEQUENCE_TICK(seq_Nurse_SliceRight_Step, char_script_Nurse) // FUNCTION: SHH 0x10a23970 // FUNCTION: SHH360 0x82d64b68
 	c.Melee_OfferPerfectDefense("Dodge_L", 24, 34, 5);
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Nurse_SliceRight_Step)
+SCRIPT_SEQUENCE_INSTANCE(seq_Nurse_SliceRight_Step) // FUNCTION: SHH360 0x82d6a3a8
 
 
 short sq_idx_Nurse_Lunge;
 SCRIPT_SEQUENCE(seq_Nurse_Lunge, char_script_Nurse, "Nurse_Lunge", sq_idx_Nurse_Lunge) // FUNCTION: SHH 0x10a239b0 // FUNCTION: SHH360 0x82d6a3f8
 
-SCRIPT_SEQUENCE_INIT(seq_Nurse_Lunge) // FUNCTION: SHH 0x10a23a00 // STUB: SHH360 0x82d67cd0
+SCRIPT_SEQUENCE_INIT(seq_Nurse_Lunge) // FUNCTION: SHH 0x10a23a00 // FUNCTION: SHH360 0x82d67cd0
 	m_defaultCategory.Set(_sqcat_attack);
 	m_defaultCategory.Set(_sqcat_rightAttack);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
@@ -284,14 +284,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_Nurse_Lunge) // FUNCTION: SHH 0x10a23a50 // FUNCTION:
 SCRIPT_SEQUENCE_TICK(seq_Nurse_Lunge, char_script_Nurse) // FUNCTION: SHH 0x10a23da0 // FUNCTION: SHH360 0x82d64c10
 	c.Melee_OfferPerfectDefense("Dodge_L", 29, 39, 5);
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Nurse_Lunge)
+SCRIPT_SEQUENCE_INSTANCE(seq_Nurse_Lunge) // FUNCTION: SHH360 0x82d6a460
 
 
 
 short sq_idx_Nurse_WalkF_Attack;
 SCRIPT_SEQUENCE(seq_Nurse_WalkF_Attack, char_script_Nurse, "Nurse_WalkF_Attack", sq_idx_Nurse_WalkF_Attack) // FUNCTION: SHH 0x10a23de0 // FUNCTION: SHH360 0x82d6a4b0
 
-SCRIPT_SEQUENCE_INIT(seq_Nurse_WalkF_Attack) // FUNCTION: SHH 0x10a23e30 // STUB: SHH360 0x82d67f00
+SCRIPT_SEQUENCE_INIT(seq_Nurse_WalkF_Attack) // FUNCTION: SHH 0x10a23e30 // FUNCTION: SHH360 0x82d67f00
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 	m_defaultCategory.Set(_sqcat_attack);
 
@@ -345,13 +345,13 @@ SCRIPT_SEQUENCE_TICK(seq_Nurse_WalkF_Attack, char_script_Nurse) // FUNCTION: SHH
 
 
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Nurse_WalkF_Attack)
+SCRIPT_SEQUENCE_INSTANCE(seq_Nurse_WalkF_Attack) // FUNCTION: SHH360 0x82d6a518
 
 
 short sq_idx_Nurse_WalkF_Attack2;
 SCRIPT_SEQUENCE(seq_Nurse_WalkF_Attack2, char_script_Nurse, "Nurse_WalkF_Attack2", sq_idx_Nurse_WalkF_Attack2) // FUNCTION: SHH 0x10a24340 // FUNCTION: SHH360 0x82d6a568
 
-SCRIPT_SEQUENCE_INIT(seq_Nurse_WalkF_Attack2) // FUNCTION: SHH 0x10a24390 // STUB: SHH360 0x82d68140
+SCRIPT_SEQUENCE_INIT(seq_Nurse_WalkF_Attack2) // FUNCTION: SHH 0x10a24390 // FUNCTION: SHH360 0x82d68140
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 	m_defaultCategory.Set(_sqcat_attack);
 
@@ -406,13 +406,13 @@ SCRIPT_SEQUENCE_TICK(seq_Nurse_WalkF_Attack2, char_script_Nurse) // FUNCTION: SH
 
 
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Nurse_WalkF_Attack2)
+SCRIPT_SEQUENCE_INSTANCE(seq_Nurse_WalkF_Attack2) // FUNCTION: SHH360 0x82d6a5d0
 
 
 short sq_idx_Nurse_WalkF_Attack3;
 SCRIPT_SEQUENCE(seq_Nurse_WalkF_Attack3, char_script_Nurse, "Nurse_WalkF_Attack3", sq_idx_Nurse_WalkF_Attack3) // FUNCTION: SHH 0x10a24a90 // FUNCTION: SHH360 0x82d6a620
 
-SCRIPT_SEQUENCE_INIT(seq_Nurse_WalkF_Attack3) // FUNCTION: SHH 0x10a24ae0 // STUB: SHH360 0x82d684a0
+SCRIPT_SEQUENCE_INIT(seq_Nurse_WalkF_Attack3) // FUNCTION: SHH 0x10a24ae0 // FUNCTION: SHH360 0x82d684a0
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 	m_defaultCategory.Set(_sqcat_attack);
 
@@ -468,13 +468,13 @@ SCRIPT_SEQUENCE_TICK(seq_Nurse_WalkF_Attack3, char_script_Nurse) // FUNCTION: SH
 
 
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Nurse_WalkF_Attack3)
+SCRIPT_SEQUENCE_INSTANCE(seq_Nurse_WalkF_Attack3) // FUNCTION: SHH360 0x82d6a688
 
 
 short sq_idx_Nurse_WalkF_Attack4;
 SCRIPT_SEQUENCE(seq_Nurse_WalkF_Attack4, char_script_Nurse, "Nurse_WalkF_Attack4", sq_idx_Nurse_WalkF_Attack4) // FUNCTION: SHH 0x10a25000 // FUNCTION: SHH360 0x82d6a6d8
 
-SCRIPT_SEQUENCE_INIT(seq_Nurse_WalkF_Attack4) // FUNCTION: SHH 0x10a25050 // STUB: SHH360 0x82d686e0
+SCRIPT_SEQUENCE_INIT(seq_Nurse_WalkF_Attack4) // FUNCTION: SHH 0x10a25050 // FUNCTION: SHH360 0x82d686e0
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 	m_defaultCategory.Set(_sqcat_attack);
 
@@ -531,13 +531,13 @@ SCRIPT_SEQUENCE_TICK(seq_Nurse_WalkF_Attack4, char_script_Nurse) // FUNCTION: SH
 
 
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Nurse_WalkF_Attack4)
+SCRIPT_SEQUENCE_INSTANCE(seq_Nurse_WalkF_Attack4) // FUNCTION: SHH360 0x82d6a740
 
 
 short sq_idx_Nurse_WalkF_Attack5;
 SCRIPT_SEQUENCE(seq_Nurse_WalkF_Attack5, char_script_Nurse, "Nurse_WalkF_Attack5", sq_idx_Nurse_WalkF_Attack5) // FUNCTION: SHH 0x10a25770 // FUNCTION: SHH360 0x82d6a790
 
-SCRIPT_SEQUENCE_INIT(seq_Nurse_WalkF_Attack5) // FUNCTION: SHH 0x10a257c0 // STUB: SHH360 0x82d68a40
+SCRIPT_SEQUENCE_INIT(seq_Nurse_WalkF_Attack5) // FUNCTION: SHH 0x10a257c0 // FUNCTION: SHH360 0x82d68a40
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 	m_defaultCategory.Set(_sqcat_attack);
 
@@ -592,13 +592,13 @@ SCRIPT_SEQUENCE_TICK(seq_Nurse_WalkF_Attack5, char_script_Nurse) // FUNCTION: SH
 
 
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Nurse_WalkF_Attack5)
+SCRIPT_SEQUENCE_INSTANCE(seq_Nurse_WalkF_Attack5) // FUNCTION: SHH360 0x82d6a7f8
 
 
 short sq_idx_Nurse_WalkF_Attack6;
 SCRIPT_SEQUENCE(seq_Nurse_WalkF_Attack6, char_script_Nurse, "Nurse_WalkF_Attack6", sq_idx_Nurse_WalkF_Attack6) // FUNCTION: SHH 0x10a25ce0 // FUNCTION: SHH360 0x82d6a848
 
-SCRIPT_SEQUENCE_INIT(seq_Nurse_WalkF_Attack6) // FUNCTION: SHH 0x10a25d30 // STUB: SHH360 0x82d68c80
+SCRIPT_SEQUENCE_INIT(seq_Nurse_WalkF_Attack6) // FUNCTION: SHH 0x10a25d30 // FUNCTION: SHH360 0x82d68c80
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 	m_defaultCategory.Set(_sqcat_attack);
 
@@ -650,13 +650,13 @@ SCRIPT_SEQUENCE_TICK(seq_Nurse_WalkF_Attack6, char_script_Nurse) // FUNCTION: SH
 
 
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Nurse_WalkF_Attack6)
+SCRIPT_SEQUENCE_INSTANCE(seq_Nurse_WalkF_Attack6) // FUNCTION: SHH360 0x82d6a8b0
 
 
 short sq_idx_Nurse_Grapple_Attempt;
 SCRIPT_SEQUENCE(seq_Nurse_Grapple_Attempt, char_script_Nurse, "Nurse_Grapple_Attempt", sq_idx_Nurse_Grapple_Attempt) // FUNCTION: SHH 0x10a26350 // FUNCTION: SHH360 0x82d6a900
 
-SCRIPT_SEQUENCE_INIT(seq_Nurse_Grapple_Attempt) // FUNCTION: SHH 0x10a263a0 // STUB: SHH360 0x82d68fc8
+SCRIPT_SEQUENCE_INIT(seq_Nurse_Grapple_Attempt) // FUNCTION: SHH 0x10a263a0 // FUNCTION: SHH360 0x82d68fc8
 	m_defaultCategory.Set(_sqcat_attack);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 
@@ -683,7 +683,7 @@ SCRIPT_SEQUENCE_TICK(seq_Nurse_Grapple_Attempt, char_script_Nurse) // FUNCTION: 
 
 
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Nurse_Grapple_Attempt)
+SCRIPT_SEQUENCE_INSTANCE(seq_Nurse_Grapple_Attempt) // FUNCTION: SHH360 0x82d6a968
 
 
 
@@ -691,7 +691,7 @@ SCRIPT_SEQUENCE_INSTANCE(seq_Nurse_Grapple_Attempt)
 short sq_idx_Nurse_SliceLeftM13;
 SCRIPT_SEQUENCE(seq_Nurse_SliceLeftM13, char_script_Nurse, "Nurse_SliceLeftM13", sq_idx_Nurse_SliceLeftM13) // FUNCTION: SHH 0x10a267a0 // FUNCTION: SHH360 0x82d6a9b8
 
-SCRIPT_SEQUENCE_INIT(seq_Nurse_SliceLeftM13) // FUNCTION: SHH 0x10a267f0 // STUB: SHH360 0x82d691e8
+SCRIPT_SEQUENCE_INIT(seq_Nurse_SliceLeftM13) // FUNCTION: SHH 0x10a267f0 // FUNCTION: SHH360 0x82d691e8
 	m_defaultCategory.Set(_sqcat_attack);
 	m_defaultCategory.Set(_sqcat_leftAttack);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
@@ -741,14 +741,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_Nurse_SliceLeftM13) // FUNCTION: SHH 0x10a26840 // FU
 SCRIPT_SEQUENCE_TICK(seq_Nurse_SliceLeftM13, char_script_Nurse) // FUNCTION: SHH 0x10a26ec0 // FUNCTION: SHH360 0x82d660f8
 	c.Melee_OfferPerfectDefense("Dodge_L", 24, 36, 5);
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Nurse_SliceLeftM13)
+SCRIPT_SEQUENCE_INSTANCE(seq_Nurse_SliceLeftM13) // FUNCTION: SHH360 0x82d6aa20
 
 
 
 short sq_idx_Nurse_SliceLeftM13_Step;
 SCRIPT_SEQUENCE(seq_Nurse_SliceLeftM13_Step, char_script_Nurse, "Nurse_SliceLeftM13_Step", sq_idx_Nurse_SliceLeftM13_Step) // FUNCTION: SHH 0x10a26f00 // FUNCTION: SHH360 0x82d6aa70
 
-SCRIPT_SEQUENCE_INIT(seq_Nurse_SliceLeftM13_Step) // FUNCTION: SHH 0x10a26f50 // STUB: SHH360 0x82d694b0
+SCRIPT_SEQUENCE_INIT(seq_Nurse_SliceLeftM13_Step) // FUNCTION: SHH 0x10a26f50 // FUNCTION: SHH360 0x82d694b0
 	m_defaultCategory.Set(_sqcat_attack);
 	m_defaultCategory.Set(_sqcat_leftAttack);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
@@ -804,13 +804,13 @@ SCRIPT_SEQUENCE_EVENTS(seq_Nurse_SliceLeftM13_Step) // FUNCTION: SHH 0x10a26fa0 
 SCRIPT_SEQUENCE_TICK(seq_Nurse_SliceLeftM13_Step, char_script_Nurse) // FUNCTION: SHH 0x10a277f0 // FUNCTION: SHH360 0x82d664d8
 	c.Melee_OfferPerfectDefense("Dodge_L", 5, 16, 5);
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Nurse_SliceLeftM13_Step)
+SCRIPT_SEQUENCE_INSTANCE(seq_Nurse_SliceLeftM13_Step) // FUNCTION: SHH360 0x82d6aad8
 
 
 short sq_idx_Nurse_SliceRightM13;
 SCRIPT_SEQUENCE(seq_Nurse_SliceRightM13, char_script_Nurse, "Nurse_SliceRightM13", sq_idx_Nurse_SliceRightM13) // FUNCTION: SHH 0x10a27830 // FUNCTION: SHH360 0x82d6ab28
 
-SCRIPT_SEQUENCE_INIT(seq_Nurse_SliceRightM13) // FUNCTION: SHH 0x10a27880 // STUB: SHH360 0x82d69858
+SCRIPT_SEQUENCE_INIT(seq_Nurse_SliceRightM13) // FUNCTION: SHH 0x10a27880 // FUNCTION: SHH360 0x82d69858
 	m_defaultCategory.Set(_sqcat_attack);
 	m_defaultCategory.Set(_sqcat_rightAttack);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
@@ -852,14 +852,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_Nurse_SliceRightM13) // FUNCTION: SHH 0x10a278d0 // F
 SCRIPT_SEQUENCE_TICK(seq_Nurse_SliceRightM13, char_script_Nurse) // FUNCTION: SHH 0x10a27ed0 // FUNCTION: SHH360 0x82d66848
 	c.Melee_OfferPerfectDefense("Dodge_R", 7, 17, 5);
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Nurse_SliceRightM13)
+SCRIPT_SEQUENCE_INSTANCE(seq_Nurse_SliceRightM13) // FUNCTION: SHH360 0x82d6ab90
 
 
 
 short sq_idx_Nurse_SliceRightM13_Step;
 SCRIPT_SEQUENCE(seq_Nurse_SliceRightM13_Step, char_script_Nurse, "Nurse_SliceRightM13_Step", sq_idx_Nurse_SliceRightM13_Step) // FUNCTION: SHH 0x10a27f10 // FUNCTION: SHH360 0x82d6abe0
 
-SCRIPT_SEQUENCE_INIT(seq_Nurse_SliceRightM13_Step) // FUNCTION: SHH 0x10a27f60 // STUB: SHH360 0x82d69b20
+SCRIPT_SEQUENCE_INIT(seq_Nurse_SliceRightM13_Step) // FUNCTION: SHH 0x10a27f60 // FUNCTION: SHH360 0x82d69b20
 	m_defaultCategory.Set(_sqcat_attack);
 	m_defaultCategory.Set(_sqcat_rightAttack);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
@@ -900,13 +900,13 @@ SCRIPT_SEQUENCE_EVENTS(seq_Nurse_SliceRightM13_Step) // FUNCTION: SHH 0x10a27fb0
 SCRIPT_SEQUENCE_TICK(seq_Nurse_SliceRightM13_Step, char_script_Nurse) // FUNCTION: SHH 0x10a28540 // FUNCTION: SHH360 0x82d66b68
 	c.Melee_OfferPerfectDefense("Dodge_L", 24, 34, 5);
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Nurse_SliceRightM13_Step)
+SCRIPT_SEQUENCE_INSTANCE(seq_Nurse_SliceRightM13_Step) // FUNCTION: SHH360 0x82d6ac48
 
 
 short sq_idx_Nurse_LungeM13;
 SCRIPT_SEQUENCE(seq_Nurse_LungeM13, char_script_Nurse, "Nurse_LungeM13", sq_idx_Nurse_LungeM13) // FUNCTION: SHH 0x10a28580 // FUNCTION: SHH360 0x82d6ac98
 
-SCRIPT_SEQUENCE_INIT(seq_Nurse_LungeM13) // FUNCTION: SHH 0x10a285d0 // STUB: SHH360 0x82d69de0
+SCRIPT_SEQUENCE_INIT(seq_Nurse_LungeM13) // FUNCTION: SHH 0x10a285d0 // FUNCTION: SHH360 0x82d69de0
 	m_defaultCategory.Set(_sqcat_attack);
 	m_defaultCategory.Set(_sqcat_rightAttack);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
@@ -936,4 +936,4 @@ SCRIPT_SEQUENCE_EVENTS(seq_Nurse_LungeM13) // FUNCTION: SHH 0x10a28620 // FUNCTI
 SCRIPT_SEQUENCE_TICK(seq_Nurse_LungeM13, char_script_Nurse) // FUNCTION: SHH 0x10a28990 // FUNCTION: SHH360 0x82d66c90
 	c.Melee_OfferPerfectDefense("Dodge_L", 29, 39, 5);
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Nurse_LungeM13)
+SCRIPT_SEQUENCE_INSTANCE(seq_Nurse_LungeM13) // FUNCTION: SHH360 0x82d6ad00

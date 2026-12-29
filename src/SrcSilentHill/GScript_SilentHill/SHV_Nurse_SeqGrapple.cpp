@@ -7,7 +7,7 @@ short sq_idx_Nurse_Grapple_GA;
 
 SCRIPT_SEQUENCE(seq_Nurse_Grapple_GA, char_script_Nurse, "Nurse_Grapple_GA", sq_idx_Nurse_Grapple_GA) // FUNCTION: SHH 0x10a2a620 ??0seq_Nurse_Grapple_GA@seq_Nurse_Grapple_GA_namespace@@QAE@XZ // FUNCTION: SHH360 0x82d6af90
 
-SCRIPT_SEQUENCE_INIT(seq_Nurse_Grapple_GA) // FUNCTION: SHH 0x10a2a670 ?Init@seq_Nurse_Grapple_GA@seq_Nurse_Grapple_GA_namespace@@UAEXXZ // STUB: SHH360 0x82d6ae28
+SCRIPT_SEQUENCE_INIT(seq_Nurse_Grapple_GA) // FUNCTION: SHH 0x10a2a670 ?Init@seq_Nurse_Grapple_GA@seq_Nurse_Grapple_GA_namespace@@UAEXXZ // FUNCTION: SHH360 0x82d6ae28
 	m_defaultCategory.Set(_sqcat_attack);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 	m_defaultCategory.Set(_sqcat_grab);
@@ -27,4 +27,4 @@ SCRIPT_SEQUENCE_EVENTS(seq_Nurse_Grapple_GA) // FUNCTION: SHH 0x10a2a6c0 ?InitEv
 	SCRIPT_SEQUENCE_EVENT(seq_Nurse_Grapple_GA, char_script_Nurse, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10a2a800 ?func@functor@?L@??InitEvents@seq_Nurse_Grapple_GA@seq_Nurse_Grapple_GA_namespace@@UAEXXZ@SAXPAUTSequence@scripting@@PAUTScriptCharacter@6@@Z // FUNCTION: SHH360 0x82d6ae18
 SCRIPT_SEQUENCE_TICK(seq_Nurse_Grapple_GA, char_script_Nurse) // FUNCTION: SHH 0x10a2a820 ?InternalTick@seq_Nurse_Grapple_GA@seq_Nurse_Grapple_GA_namespace@@UAEXPAUTScriptCharacter@scripting@@M@Z // FUNCTION: SHH360 0x82d6ae20
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Nurse_Grapple_GA)
+SCRIPT_SEQUENCE_INSTANCE(seq_Nurse_Grapple_GA) // FUNCTION: SHH360 0x82d6af40

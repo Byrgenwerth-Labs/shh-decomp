@@ -14,7 +14,7 @@
 short sq_idx_Feral_Idle;
 SCRIPT_SEQUENCE(seq_Feral_Idle, char_script_Feral, "Feral_Idle", sq_idx_Feral_Idle) // FUNCTION: SHH 0x109739c0 // FUNCTION: SHH360 0x82cf14a8
 
-SCRIPT_SEQUENCE_INIT(seq_Feral_Idle) // FUNCTION: SHH 0x10973a10 // STUB: SHH360 0x82cea9b0
+SCRIPT_SEQUENCE_INIT(seq_Feral_Idle) // FUNCTION: SHH 0x10973a10 // FUNCTION: SHH360 0x82cea9b0
 	m_defaultCategory.Set(_sqcat_idle);
 	m_defaultCategory.Set(_sqcat_looped);
 
@@ -32,14 +32,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_Feral_Idle) // FUNCTION: SHH 0x10973a40 // FUNCTION: 
 	SCRIPT_SEQUENCE_EVENT(seq_Feral_Idle, char_script_Feral, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10973c40 // FUNCTION: SHH360 0x82ce7160
 SCRIPT_SEQUENCE_TICK(seq_Feral_Idle, char_script_Feral) // FUNCTION: SHH 0x10973c60 // FUNCTION: SHH360 0x82ce7168
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Feral_Idle)
+SCRIPT_SEQUENCE_INSTANCE(seq_Feral_Idle) // FUNCTION: SHH360 0x82ceecd0
 
 
 
 short sq_idx_Feral_Stalk_Idle;
 SCRIPT_SEQUENCE(seq_Feral_Stalk_Idle, char_script_Feral, "Feral_Stalk_Idle", sq_idx_Feral_Stalk_Idle) // FUNCTION: SHH 0x10973c90 // FUNCTION: SHH360 0x82ceed20
 
-SCRIPT_SEQUENCE_INIT(seq_Feral_Stalk_Idle) // FUNCTION: SHH 0x10973ce0 // STUB: SHH360 0x82ceaab0
+SCRIPT_SEQUENCE_INIT(seq_Feral_Stalk_Idle) // FUNCTION: SHH 0x10973ce0 // FUNCTION: SHH360 0x82ceaab0
 	m_defaultCategory.Set(_sqcat_idle);
 	m_defaultCategory.Set(_sqcat_looped);
 	m_defaultCategory.Set(_sqcat_stalk);
@@ -58,14 +58,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_Feral_Stalk_Idle) // FUNCTION: SHH 0x10973d20 // FUNC
 	SCRIPT_SEQUENCE_EVENT(seq_Feral_Stalk_Idle, char_script_Feral, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10973f20 // FUNCTION: SHH360 0x82ce7248
 SCRIPT_SEQUENCE_TICK(seq_Feral_Stalk_Idle, char_script_Feral) // FUNCTION: SHH 0x10973f40 // FUNCTION: SHH360 0x82ce7250
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Feral_Stalk_Idle)
+SCRIPT_SEQUENCE_INSTANCE(seq_Feral_Stalk_Idle) // FUNCTION: SHH360 0x82ceed88
 
 
 
 short sq_idx_Feral_IdleL;
 SCRIPT_SEQUENCE(seq_Feral_IdleL, char_script_Feral, "Feral_IdleL", sq_idx_Feral_IdleL) // FUNCTION: SHH 0x10973f70 // FUNCTION: SHH360 0x82ceedd8
 
-SCRIPT_SEQUENCE_INIT(seq_Feral_IdleL) // FUNCTION: SHH 0x10973fc0 // STUB: SHH360 0x82ceabc0
+SCRIPT_SEQUENCE_INIT(seq_Feral_IdleL) // FUNCTION: SHH 0x10973fc0 // FUNCTION: SHH360 0x82ceabc0
 	m_defaultCategory.Set(_sqcat_idle);
 	m_defaultCategory.Set(_sqcat_looped);
 	m_defaultCategory.Set(_sqcat_Stalk_Right);
@@ -85,14 +85,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_Feral_IdleL) // FUNCTION: SHH 0x10974000 // FUNCTION:
 	SCRIPT_SEQUENCE_EVENT(seq_Feral_IdleL, char_script_Feral, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10974200 // FUNCTION: SHH360 0x82ce7330
 SCRIPT_SEQUENCE_TICK(seq_Feral_IdleL, char_script_Feral) // FUNCTION: SHH 0x10974220 // FUNCTION: SHH360 0x82ce7338
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Feral_IdleL)
+SCRIPT_SEQUENCE_INSTANCE(seq_Feral_IdleL) // FUNCTION: SHH360 0x82ceee40
 
 
 
 short sq_idx_Feral_IdleR;
 SCRIPT_SEQUENCE(seq_Feral_IdleR, char_script_Feral, "Feral_IdleR", sq_idx_Feral_IdleR) // FUNCTION: SHH 0x10974250 // FUNCTION: SHH360 0x82ceee90
 
-SCRIPT_SEQUENCE_INIT(seq_Feral_IdleR) // FUNCTION: SHH 0x109742a0 // STUB: SHH360 0x82ceacd0
+SCRIPT_SEQUENCE_INIT(seq_Feral_IdleR) // FUNCTION: SHH 0x109742a0 // FUNCTION: SHH360 0x82ceacd0
 	m_defaultCategory.Set(_sqcat_idle);
 	m_defaultCategory.Set(_sqcat_looped);
 	m_defaultCategory.Set(_sqcat_Stalk_Left);
@@ -113,14 +113,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_Feral_IdleR) // FUNCTION: SHH 0x109742e0 // FUNCTION:
 	SCRIPT_SEQUENCE_EVENT(seq_Feral_IdleR, char_script_Feral, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x109744e0 // FUNCTION: SHH360 0x82ce7418
 SCRIPT_SEQUENCE_TICK(seq_Feral_IdleR, char_script_Feral) // FUNCTION: SHH 0x10974500 // FUNCTION: SHH360 0x82ce7420
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Feral_IdleR)
+SCRIPT_SEQUENCE_INSTANCE(seq_Feral_IdleR) // FUNCTION: SHH360 0x82ceeef8
 
 
 
 short sq_idx_Feral_Dazed_Idle;
 SCRIPT_SEQUENCE(seq_Feral_Dazed_Idle, char_script_Feral, "Feral_Dazed_Idle", sq_idx_Feral_Dazed_Idle) // FUNCTION: SHH 0x10974530 // FUNCTION: SHH360 0x82ceef48
 
-SCRIPT_SEQUENCE_INIT(seq_Feral_Dazed_Idle) // FUNCTION: SHH 0x10974580 // STUB: SHH360 0x82ceade0
+SCRIPT_SEQUENCE_INIT(seq_Feral_Dazed_Idle) // FUNCTION: SHH 0x10974580 // FUNCTION: SHH360 0x82ceade0
 	m_defaultCategory.Set(_sqcat_idle);
 	m_defaultCategory.Set(_sqcat_looped);
 	m_defaultCategory.Set(_sqcat_reaction);
@@ -149,7 +149,7 @@ SCRIPT_SEQUENCE_EVENTS(seq_Feral_Dazed_Idle) // FUNCTION: SHH 0x109745d0 // FUNC
 	SCRIPT_SEQUENCE_EVENT(seq_Feral_Dazed_Idle, char_script_Feral, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x109748b0 // FUNCTION: SHH360 0x82ce7508
 SCRIPT_SEQUENCE_TICK(seq_Feral_Dazed_Idle, char_script_Feral) // FUNCTION: SHH 0x109748d0 // FUNCTION: SHH360 0x82ce7510
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Feral_Dazed_Idle)
+SCRIPT_SEQUENCE_INSTANCE(seq_Feral_Dazed_Idle) // FUNCTION: SHH360 0x82ceefb0
 
 
 
@@ -163,7 +163,7 @@ SCRIPT_SEQUENCE_INSTANCE(seq_Feral_Dazed_Idle)
 short sq_idx_Feral_Omni_Walk;
 SCRIPT_SEQUENCE(seq_Feral_Omni_Walk, char_script_Feral, "Feral_Omni_Walk", sq_idx_Feral_Omni_Walk) // FUNCTION: SHH 0x10974900 // FUNCTION: SHH360 0x82cef000
 
-SCRIPT_SEQUENCE_INIT(seq_Feral_Omni_Walk) // FUNCTION: SHH 0x10974950 // STUB: SHH360 0x82ceae20
+SCRIPT_SEQUENCE_INIT(seq_Feral_Omni_Walk) // FUNCTION: SHH 0x10974950 // FUNCTION: SHH360 0x82ceae20
 	m_defaultCategory.Set(_sqcat_walk);
 	m_defaultCategory.Set(_sqcat_looped);
 	m_defaultCategory.Set(_sqcat_smoothinterp);
@@ -179,14 +179,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_Feral_Omni_Walk) // FUNCTION: SHH 0x109749a0 // FUNCT
 	SCRIPT_SEQUENCE_EVENT(seq_Feral_Omni_Walk, char_script_Feral, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10974a90 // FUNCTION: SHH360 0x82ce7540
 SCRIPT_SEQUENCE_TICK(seq_Feral_Omni_Walk, char_script_Feral) // FUNCTION: SHH 0x10974ab0 // FUNCTION: SHH360 0x82ce7548
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Feral_Omni_Walk)
+SCRIPT_SEQUENCE_INSTANCE(seq_Feral_Omni_Walk) // FUNCTION: SHH360 0x82cef068
 
 
 
 short sq_idx_Feral_Omni_Run;
 SCRIPT_SEQUENCE(seq_Feral_Omni_Run, char_script_Feral, "Feral_Omni_Run", sq_idx_Feral_Omni_Run) // FUNCTION: SHH 0x10974ae0 // FUNCTION: SHH360 0x82cef0b8
 
-SCRIPT_SEQUENCE_INIT(seq_Feral_Omni_Run) // FUNCTION: SHH 0x10974b30 // STUB: SHH360 0x82ceaf20
+SCRIPT_SEQUENCE_INIT(seq_Feral_Omni_Run) // FUNCTION: SHH 0x10974b30 // FUNCTION: SHH360 0x82ceaf20
 	m_defaultCategory.Set(_sqcat_run);
 	m_defaultCategory.Set(_sqcat_looped);
 	m_defaultCategory.Set(_sqcat_smoothinterp);
@@ -202,7 +202,7 @@ SCRIPT_SEQUENCE_EVENTS(seq_Feral_Omni_Run) // FUNCTION: SHH 0x10974b80 // FUNCTI
 	SCRIPT_SEQUENCE_EVENT(seq_Feral_Omni_Run, char_script_Feral, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10974c70 // FUNCTION: SHH360 0x82ce7578
 SCRIPT_SEQUENCE_TICK(seq_Feral_Omni_Run, char_script_Feral) // FUNCTION: SHH 0x10974c90 // FUNCTION: SHH360 0x82ce7580
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Feral_Omni_Run)
+SCRIPT_SEQUENCE_INSTANCE(seq_Feral_Omni_Run) // FUNCTION: SHH360 0x82cef120
 
 
 
@@ -210,7 +210,7 @@ SCRIPT_SEQUENCE_INSTANCE(seq_Feral_Omni_Run)
 short sq_idx_Feral_StalkF;
 SCRIPT_SEQUENCE(seq_Feral_StalkF, char_script_Feral, "Feral_StalkF", sq_idx_Feral_StalkF) // FUNCTION: SHH 0x10974cc0 // FUNCTION: SHH360 0x82cef170
 
-SCRIPT_SEQUENCE_INIT(seq_Feral_StalkF) // FUNCTION: SHH 0x10974d10 // STUB: SHH360 0x82ceb020
+SCRIPT_SEQUENCE_INIT(seq_Feral_StalkF) // FUNCTION: SHH 0x10974d10 // FUNCTION: SHH360 0x82ceb020
 	m_defaultCategory.Set(_sqcat_looped);
 	m_defaultCategory.Set(_sqcat_stalk);
 
@@ -230,14 +230,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_Feral_StalkF) // FUNCTION: SHH 0x10974d40 // FUNCTION
 	SCRIPT_SEQUENCE_EVENT(seq_Feral_StalkF, char_script_Feral, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10974f80 // FUNCTION: SHH360 0x82ce7660
 SCRIPT_SEQUENCE_TICK(seq_Feral_StalkF, char_script_Feral) // FUNCTION: SHH 0x10974fa0 // FUNCTION: SHH360 0x82ce7668
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Feral_StalkF)
+SCRIPT_SEQUENCE_INSTANCE(seq_Feral_StalkF) // FUNCTION: SHH360 0x82cef1d8
 
 
 
 short sq_idx_Feral_StalkB;
 SCRIPT_SEQUENCE(seq_Feral_StalkB, char_script_Feral, "Feral_StalkB", sq_idx_Feral_StalkB) // FUNCTION: SHH 0x10974fd0 // FUNCTION: SHH360 0x82cef228
 
-SCRIPT_SEQUENCE_INIT(seq_Feral_StalkB) // FUNCTION: SHH 0x10975020 // STUB: SHH360 0x82ceb138
+SCRIPT_SEQUENCE_INIT(seq_Feral_StalkB) // FUNCTION: SHH 0x10975020 // FUNCTION: SHH360 0x82ceb138
 	m_defaultCategory.Set(_sqcat_looped);
 	m_defaultCategory.Set(_sqcat_stalk);
 
@@ -257,14 +257,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_Feral_StalkB) // FUNCTION: SHH 0x10975050 // FUNCTION
 	SCRIPT_SEQUENCE_EVENT(seq_Feral_StalkB, char_script_Feral, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10975290 // FUNCTION: SHH360 0x82ce7748
 SCRIPT_SEQUENCE_TICK(seq_Feral_StalkB, char_script_Feral) // FUNCTION: SHH 0x109752b0 // FUNCTION: SHH360 0x82ce7750
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Feral_StalkB)
+SCRIPT_SEQUENCE_INSTANCE(seq_Feral_StalkB) // FUNCTION: SHH360 0x82cef290
 
 
 
 short sq_idx_Feral_StalkL;
 SCRIPT_SEQUENCE(seq_Feral_StalkL, char_script_Feral, "Feral_StalkL", sq_idx_Feral_StalkL) // FUNCTION: SHH 0x109752e0 // FUNCTION: SHH360 0x82cef2e0
 
-SCRIPT_SEQUENCE_INIT(seq_Feral_StalkL) // FUNCTION: SHH 0x10975330 // STUB: SHH360 0x82ceb250
+SCRIPT_SEQUENCE_INIT(seq_Feral_StalkL) // FUNCTION: SHH 0x10975330 // FUNCTION: SHH360 0x82ceb250
 	m_defaultCategory.Set(_sqcat_looped);
 	m_defaultCategory.Set(_sqcat_stalk);
 	m_defaultCategory.Set(_sqcat_Stalk_Left);
@@ -285,14 +285,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_Feral_StalkL) // FUNCTION: SHH 0x10975370 // FUNCTION
 	SCRIPT_SEQUENCE_EVENT(seq_Feral_StalkL, char_script_Feral, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x109755b0 // FUNCTION: SHH360 0x82ce7830
 SCRIPT_SEQUENCE_TICK(seq_Feral_StalkL, char_script_Feral) // FUNCTION: SHH 0x109755d0 // FUNCTION: SHH360 0x82ce7838
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Feral_StalkL)
+SCRIPT_SEQUENCE_INSTANCE(seq_Feral_StalkL) // FUNCTION: SHH360 0x82cef348
 
 
 
 short sq_idx_Feral_StalkR;
 SCRIPT_SEQUENCE(seq_Feral_StalkR, char_script_Feral, "Feral_StalkR", sq_idx_Feral_StalkR) // FUNCTION: SHH 0x10975600 // FUNCTION: SHH360 0x82cef398
 
-SCRIPT_SEQUENCE_INIT(seq_Feral_StalkR) // FUNCTION: SHH 0x10975650 // STUB: SHH360 0x82ceb378
+SCRIPT_SEQUENCE_INIT(seq_Feral_StalkR) // FUNCTION: SHH 0x10975650 // FUNCTION: SHH360 0x82ceb378
 	m_defaultCategory.Set(_sqcat_looped);
 	m_defaultCategory.Set(_sqcat_stalk);
 	m_defaultCategory.Set(_sqcat_Stalk_Right);
@@ -313,14 +313,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_Feral_StalkR) // FUNCTION: SHH 0x10975690 // FUNCTION
 	SCRIPT_SEQUENCE_EVENT(seq_Feral_StalkR, char_script_Feral, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x109758d0 // FUNCTION: SHH360 0x82ce7918
 SCRIPT_SEQUENCE_TICK(seq_Feral_StalkR, char_script_Feral) // FUNCTION: SHH 0x109758f0 // FUNCTION: SHH360 0x82ce7920
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Feral_StalkR)
+SCRIPT_SEQUENCE_INSTANCE(seq_Feral_StalkR) // FUNCTION: SHH360 0x82cef400
 
 
 
 short sq_idx_Feral_Omni_Stalk;
 SCRIPT_SEQUENCE(seq_Feral_Omni_Stalk, char_script_Feral, "Feral_Omni_Stalk", sq_idx_Feral_Omni_Stalk) // FUNCTION: SHH 0x10975920 // FUNCTION: SHH360 0x82cef450
 
-SCRIPT_SEQUENCE_INIT(seq_Feral_Omni_Stalk) // FUNCTION: SHH 0x10975970 // STUB: SHH360 0x82ceb4a0
+SCRIPT_SEQUENCE_INIT(seq_Feral_Omni_Stalk) // FUNCTION: SHH 0x10975970 // FUNCTION: SHH360 0x82ceb4a0
 	m_defaultCategory.Set(_sqcat_looped);
 	m_defaultCategory.Set(_sqcat_stalk);
 
@@ -335,14 +335,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_Feral_Omni_Stalk) // FUNCTION: SHH 0x109759b0 // FUNC
 	SCRIPT_SEQUENCE_EVENT(seq_Feral_Omni_Stalk, char_script_Feral, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10975aa0 // FUNCTION: SHH360 0x82ce7950
 SCRIPT_SEQUENCE_TICK(seq_Feral_Omni_Stalk, char_script_Feral) // FUNCTION: SHH 0x10975ac0 // FUNCTION: SHH360 0x82ce7958
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Feral_Omni_Stalk)
+SCRIPT_SEQUENCE_INSTANCE(seq_Feral_Omni_Stalk) // FUNCTION: SHH360 0x82cef4b8
 
 
 
 short sq_idx_Feral_RunF;
 SCRIPT_SEQUENCE(seq_Feral_RunF, char_script_Feral, "Feral_RunF", sq_idx_Feral_RunF) // FUNCTION: SHH 0x10975af0 // FUNCTION: SHH360 0x82cef508
 
-SCRIPT_SEQUENCE_INIT(seq_Feral_RunF) // FUNCTION: SHH 0x10975b40 // STUB: SHH360 0x82ceb590
+SCRIPT_SEQUENCE_INIT(seq_Feral_RunF) // FUNCTION: SHH 0x10975b40 // FUNCTION: SHH360 0x82ceb590
 	m_defaultCategory.Set(_sqcat_run);
 	m_defaultCategory.Set(_sqcat_looped);
 	m_defaultCategory.Set(_sqcat_smoothinterp);
@@ -373,14 +373,14 @@ SCRIPT_SEQUENCE_TICK(seq_Feral_RunF, char_script_Feral) // FUNCTION: SHH 0x10975
 	c.AI_Blend(c.gbCommand_WasOn(4, 10, 0, 2), sq_idx_Feral_ClawSwipe, 0, 10, true, 24);
 	c.AI_Blend(c.gbCommand_WasOn(4, 10, 0, 2), sq_idx_Feral_QuickBite, 0, 10, true, 24);
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Feral_RunF)
+SCRIPT_SEQUENCE_INSTANCE(seq_Feral_RunF) // FUNCTION: SHH360 0x82cef570
 
 
 
 short sq_idx_Feral_RunF_Nav;
 SCRIPT_SEQUENCE(seq_Feral_RunF_Nav, char_script_Feral, "Feral_RunF_Nav", sq_idx_Feral_RunF_Nav) // FUNCTION: SHH 0x10975fa0 // FUNCTION: SHH360 0x82cef5c0
 
-SCRIPT_SEQUENCE_INIT(seq_Feral_RunF_Nav) // FUNCTION: SHH 0x10975ff0 // STUB: SHH360 0x82ceb7d0
+SCRIPT_SEQUENCE_INIT(seq_Feral_RunF_Nav) // FUNCTION: SHH 0x10975ff0 // FUNCTION: SHH360 0x82ceb7d0
 	m_defaultCategory.Set(_sqcat_run);
 	m_defaultCategory.Set(_sqcat_looped);
 
@@ -400,13 +400,13 @@ SCRIPT_SEQUENCE_EVENTS(seq_Feral_RunF_Nav) // FUNCTION: SHH 0x10976020 // FUNCTI
 	SCRIPT_SEQUENCE_EVENT(seq_Feral_RunF_Nav, char_script_Feral, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x109761b0 // FUNCTION: SHH360 0x82ce7b00
 SCRIPT_SEQUENCE_TICK(seq_Feral_RunF_Nav, char_script_Feral) // FUNCTION: SHH 0x109761d0 // FUNCTION: SHH360 0x82ce7b08
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Feral_RunF_Nav)
+SCRIPT_SEQUENCE_INSTANCE(seq_Feral_RunF_Nav) // FUNCTION: SHH360 0x82cef628
 
 
 short sq_idx_Feral_WalkF;
 SCRIPT_SEQUENCE(seq_Feral_WalkF, char_script_Feral, "Feral_WalkF", sq_idx_Feral_WalkF) // FUNCTION: SHH 0x10976200 // FUNCTION: SHH360 0x82cef678
 
-SCRIPT_SEQUENCE_INIT(seq_Feral_WalkF) // FUNCTION: SHH 0x10976250 // STUB: SHH360 0x82ceb8e8
+SCRIPT_SEQUENCE_INIT(seq_Feral_WalkF) // FUNCTION: SHH 0x10976250 // FUNCTION: SHH360 0x82ceb8e8
 	m_defaultCategory.Set(_sqcat_run);
 	m_defaultCategory.Set(_sqcat_looped);
 	m_defaultCategory.Set(_sqcat_smoothinterp);
@@ -427,7 +427,7 @@ SCRIPT_SEQUENCE_EVENTS(seq_Feral_WalkF) // FUNCTION: SHH 0x10976290 // FUNCTION:
 	SCRIPT_SEQUENCE_EVENT(seq_Feral_WalkF, char_script_Feral, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x109764a0 // FUNCTION: SHH360 0x82ce7c10
 SCRIPT_SEQUENCE_TICK(seq_Feral_WalkF, char_script_Feral) // FUNCTION: SHH 0x109764c0 // FUNCTION: SHH360 0x82ce7c18
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Feral_WalkF)
+SCRIPT_SEQUENCE_INSTANCE(seq_Feral_WalkF) // FUNCTION: SHH360 0x82cef6e0
 
 
 
@@ -440,7 +440,7 @@ SCRIPT_SEQUENCE_INSTANCE(seq_Feral_WalkF)
 short sq_idx_Feral_TurnL;
 SCRIPT_SEQUENCE(seq_Feral_TurnL, char_script_Feral, "Feral_TurnL", sq_idx_Feral_TurnL) // FUNCTION: SHH 0x109764f0 // FUNCTION: SHH360 0x82cef730
 
-SCRIPT_SEQUENCE_INIT(seq_Feral_TurnL) // FUNCTION: SHH 0x10976540 // STUB: SHH360 0x82ceb9f8
+SCRIPT_SEQUENCE_INIT(seq_Feral_TurnL) // FUNCTION: SHH 0x10976540 // FUNCTION: SHH360 0x82ceb9f8
 	m_defaultCategory.Set(_sqcat_looped);
 	m_defaultCategory.Set(_sqcat_smoothinterp);
 
@@ -486,14 +486,14 @@ SCRIPT_SEQUENCE_TICK(seq_Feral_TurnL, char_script_Feral) // FUNCTION: SHH 0x1097
 
 
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Feral_TurnL)
+SCRIPT_SEQUENCE_INSTANCE(seq_Feral_TurnL) // FUNCTION: SHH360 0x82cef798
 
 
 
 short sq_idx_Feral_TurnR;
 SCRIPT_SEQUENCE(seq_Feral_TurnR, char_script_Feral, "Feral_TurnR", sq_idx_Feral_TurnR) // FUNCTION: SHH 0x10976930 // FUNCTION: SHH360 0x82cef7e8
 
-SCRIPT_SEQUENCE_INIT(seq_Feral_TurnR) // FUNCTION: SHH 0x10976980 // STUB: SHH360 0x82cebc50
+SCRIPT_SEQUENCE_INIT(seq_Feral_TurnR) // FUNCTION: SHH 0x10976980 // FUNCTION: SHH360 0x82cebc50
 	m_defaultCategory.Set(_sqcat_looped);
 	m_defaultCategory.Set(_sqcat_smoothinterp);
 
@@ -541,14 +541,14 @@ SCRIPT_SEQUENCE_TICK(seq_Feral_TurnR, char_script_Feral) // FUNCTION: SHH 0x1097
 
 
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Feral_TurnR)
+SCRIPT_SEQUENCE_INSTANCE(seq_Feral_TurnR) // FUNCTION: SHH360 0x82cef850
 
 
 
 short sq_idx_Feral_TurnL_Stalk;
 SCRIPT_SEQUENCE(seq_Feral_TurnL_Stalk, char_script_Feral, "Feral_TurnL_Stalk", sq_idx_Feral_TurnL_Stalk) // FUNCTION: SHH 0x10976d70 // FUNCTION: SHH360 0x82cef8a0
 
-SCRIPT_SEQUENCE_INIT(seq_Feral_TurnL_Stalk) // FUNCTION: SHH 0x10976dc0 // STUB: SHH360 0x82cebea8
+SCRIPT_SEQUENCE_INIT(seq_Feral_TurnL_Stalk) // FUNCTION: SHH 0x10976dc0 // FUNCTION: SHH360 0x82cebea8
 	m_defaultCategory.Set(_sqcat_looped);
 	m_defaultCategory.Set(_sqcat_smoothinterp);
 
@@ -579,14 +579,14 @@ SCRIPT_SEQUENCE_TICK(seq_Feral_TurnL_Stalk, char_script_Feral) // FUNCTION: SHH 
 
 
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Feral_TurnL_Stalk)
+SCRIPT_SEQUENCE_INSTANCE(seq_Feral_TurnL_Stalk) // FUNCTION: SHH360 0x82cef908
 
 
 
 short sq_idx_Feral_TurnR_Stalk;
 SCRIPT_SEQUENCE(seq_Feral_TurnR_Stalk, char_script_Feral, "Feral_TurnR_Stalk", sq_idx_Feral_TurnR_Stalk) // FUNCTION: SHH 0x10977150 // FUNCTION: SHH360 0x82cef958
 
-SCRIPT_SEQUENCE_INIT(seq_Feral_TurnR_Stalk) // FUNCTION: SHH 0x109771a0 // STUB: SHH360 0x82cebfc0
+SCRIPT_SEQUENCE_INIT(seq_Feral_TurnR_Stalk) // FUNCTION: SHH 0x109771a0 // FUNCTION: SHH360 0x82cebfc0
 	m_defaultCategory.Set(_sqcat_looped);
 	m_defaultCategory.Set(_sqcat_smoothinterp);
 
@@ -617,7 +617,7 @@ SCRIPT_SEQUENCE_TICK(seq_Feral_TurnR_Stalk, char_script_Feral) // FUNCTION: SHH 
 
 
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Feral_TurnR_Stalk)
+SCRIPT_SEQUENCE_INSTANCE(seq_Feral_TurnR_Stalk) // FUNCTION: SHH360 0x82cef9c0
 
 
 
@@ -625,7 +625,7 @@ SCRIPT_SEQUENCE_INSTANCE(seq_Feral_TurnR_Stalk)
 short sq_idx_Feral_IdleL_Trans_IdleF;
 SCRIPT_SEQUENCE(seq_Feral_IdleL_Trans_IdleF, char_script_Feral, "Feral_IdleL_Trans_IdleF", sq_idx_Feral_IdleL_Trans_IdleF) // FUNCTION: SHH 0x10977530 // FUNCTION: SHH360 0x82cefa10
 
-SCRIPT_SEQUENCE_INIT(seq_Feral_IdleL_Trans_IdleF) // FUNCTION: SHH 0x10977580 // STUB: SHH360 0x82cec0d8
+SCRIPT_SEQUENCE_INIT(seq_Feral_IdleL_Trans_IdleF) // FUNCTION: SHH 0x10977580 // FUNCTION: SHH360 0x82cec0d8
 	m_defaultCategory.Set(_sqcat_smoothinterp);
 
 	m_animName = "FRL_IdleRToF_Trans";
@@ -647,14 +647,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_Feral_IdleL_Trans_IdleF) // FUNCTION: SHH 0x109775b0 
 	SCRIPT_SEQUENCE_EVENT(seq_Feral_IdleL_Trans_IdleF, char_script_Feral, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10977830 // FUNCTION: SHH360 0x82ce8420
 SCRIPT_SEQUENCE_TICK(seq_Feral_IdleL_Trans_IdleF, char_script_Feral) // FUNCTION: SHH 0x10977850 // FUNCTION: SHH360 0x82ce8428
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Feral_IdleL_Trans_IdleF)
+SCRIPT_SEQUENCE_INSTANCE(seq_Feral_IdleL_Trans_IdleF) // FUNCTION: SHH360 0x82cefa78
 
 
 
 short sq_idx_Feral_IdleL_Trans_IdleR;
 SCRIPT_SEQUENCE(seq_Feral_IdleL_Trans_IdleR, char_script_Feral, "Feral_IdleL_Trans_IdleR", sq_idx_Feral_IdleL_Trans_IdleR) // FUNCTION: SHH 0x10977880 // FUNCTION: SHH360 0x82cefac8
 
-SCRIPT_SEQUENCE_INIT(seq_Feral_IdleL_Trans_IdleR) // FUNCTION: SHH 0x109778d0 // STUB: SHH360 0x82cec1e8
+SCRIPT_SEQUENCE_INIT(seq_Feral_IdleL_Trans_IdleR) // FUNCTION: SHH 0x109778d0 // FUNCTION: SHH360 0x82cec1e8
 	m_defaultCategory.Set(_sqcat_smoothinterp);
 
 	m_animName = "FRL_IdleRToL_Trans";
@@ -676,14 +676,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_Feral_IdleL_Trans_IdleR) // FUNCTION: SHH 0x10977900 
 	SCRIPT_SEQUENCE_EVENT(seq_Feral_IdleL_Trans_IdleR, char_script_Feral, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10977b80 // FUNCTION: SHH360 0x82ce85a0
 SCRIPT_SEQUENCE_TICK(seq_Feral_IdleL_Trans_IdleR, char_script_Feral) // FUNCTION: SHH 0x10977ba0 // FUNCTION: SHH360 0x82ce85a8
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Feral_IdleL_Trans_IdleR)
+SCRIPT_SEQUENCE_INSTANCE(seq_Feral_IdleL_Trans_IdleR) // FUNCTION: SHH360 0x82cefb30
 
 
 
 short sq_idx_Feral_IdleL_Turn_IdleR;
 SCRIPT_SEQUENCE(seq_Feral_IdleL_Turn_IdleR, char_script_Feral, "Feral_IdleL_Turn_IdleR", sq_idx_Feral_IdleL_Turn_IdleR) // FUNCTION: SHH 0x10977bd0 // FUNCTION: SHH360 0x82cefb80
 
-SCRIPT_SEQUENCE_INIT(seq_Feral_IdleL_Turn_IdleR) // FUNCTION: SHH 0x10977c20 // STUB: SHH360 0x82cec2f8
+SCRIPT_SEQUENCE_INIT(seq_Feral_IdleL_Turn_IdleR) // FUNCTION: SHH 0x10977c20 // FUNCTION: SHH360 0x82cec2f8
 	m_defaultCategory.Set(_sqcat_smoothinterp);
 
 	m_animName = "FRL_IdleRToL_Turn";
@@ -706,14 +706,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_Feral_IdleL_Turn_IdleR) // FUNCTION: SHH 0x10977c50 /
 SCRIPT_SEQUENCE_TICK(seq_Feral_IdleL_Turn_IdleR, char_script_Feral) // FUNCTION: SHH 0x10977ef0 // FUNCTION: SHH360 0x82ce8728
 
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Feral_IdleL_Turn_IdleR)
+SCRIPT_SEQUENCE_INSTANCE(seq_Feral_IdleL_Turn_IdleR) // FUNCTION: SHH360 0x82cefbe8
 
 
 
 short sq_idx_Feral_IdleL_Trans_RunF;
 SCRIPT_SEQUENCE(seq_Feral_IdleL_Trans_RunF, char_script_Feral, "Feral_IdleL_Trans_RunF", sq_idx_Feral_IdleL_Trans_RunF) // FUNCTION: SHH 0x10977f20 // FUNCTION: SHH360 0x82cefc38
 
-SCRIPT_SEQUENCE_INIT(seq_Feral_IdleL_Trans_RunF) // FUNCTION: SHH 0x10977f70 // STUB: SHH360 0x82cec408
+SCRIPT_SEQUENCE_INIT(seq_Feral_IdleL_Trans_RunF) // FUNCTION: SHH 0x10977f70 // FUNCTION: SHH360 0x82cec408
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 	m_defaultCategory.Set(_sqcat_smoothinterp);
 
@@ -747,14 +747,14 @@ SCRIPT_SEQUENCE_TICK(seq_Feral_IdleL_Trans_RunF, char_script_Feral) // FUNCTION:
 
 
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Feral_IdleL_Trans_RunF)
+SCRIPT_SEQUENCE_INSTANCE(seq_Feral_IdleL_Trans_RunF) // FUNCTION: SHH360 0x82cefca0
 
 
 
 short sq_idx_Feral_IdleR_Trans_IdleF;
 SCRIPT_SEQUENCE(seq_Feral_IdleR_Trans_IdleF, char_script_Feral, "Feral_IdleR_Trans_IdleF", sq_idx_Feral_IdleR_Trans_IdleF) // FUNCTION: SHH 0x10978200 // FUNCTION: SHH360 0x82cefcf0
 
-SCRIPT_SEQUENCE_INIT(seq_Feral_IdleR_Trans_IdleF) // FUNCTION: SHH 0x10978250 // STUB: SHH360 0x82cec520
+SCRIPT_SEQUENCE_INIT(seq_Feral_IdleR_Trans_IdleF) // FUNCTION: SHH 0x10978250 // FUNCTION: SHH360 0x82cec520
 	m_defaultCategory.Set(_sqcat_smoothinterp);
 
 	m_animName = "FRL_IdleLToF_Trans";
@@ -776,14 +776,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_Feral_IdleR_Trans_IdleF) // FUNCTION: SHH 0x10978280 
 	SCRIPT_SEQUENCE_EVENT(seq_Feral_IdleR_Trans_IdleF, char_script_Feral, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10978500 // FUNCTION: SHH360 0x82ce8a20
 SCRIPT_SEQUENCE_TICK(seq_Feral_IdleR_Trans_IdleF, char_script_Feral) // FUNCTION: SHH 0x10978520 // FUNCTION: SHH360 0x82ce8a28
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Feral_IdleR_Trans_IdleF)
+SCRIPT_SEQUENCE_INSTANCE(seq_Feral_IdleR_Trans_IdleF) // FUNCTION: SHH360 0x82cefd58
 
 
 
 short sq_idx_Feral_IdleF_Trans_IdleR;
 SCRIPT_SEQUENCE(seq_Feral_IdleF_Trans_IdleR, char_script_Feral, "Feral_IdleF_Trans_IdleR", sq_idx_Feral_IdleF_Trans_IdleR) // FUNCTION: SHH 0x10978550 // FUNCTION: SHH360 0x82cefda8
 
-SCRIPT_SEQUENCE_INIT(seq_Feral_IdleF_Trans_IdleR) // FUNCTION: SHH 0x109785a0 // STUB: SHH360 0x82cec630
+SCRIPT_SEQUENCE_INIT(seq_Feral_IdleF_Trans_IdleR) // FUNCTION: SHH 0x109785a0 // FUNCTION: SHH360 0x82cec630
 	m_defaultCategory.Set(_sqcat_smoothinterp);
 
 
@@ -807,14 +807,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_Feral_IdleF_Trans_IdleR) // FUNCTION: SHH 0x109785d0 
 	SCRIPT_SEQUENCE_EVENT(seq_Feral_IdleF_Trans_IdleR, char_script_Feral, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10978830 // FUNCTION: SHH360 0x82ce8b58
 SCRIPT_SEQUENCE_TICK(seq_Feral_IdleF_Trans_IdleR, char_script_Feral) // FUNCTION: SHH 0x10978850 // FUNCTION: SHH360 0x82ce8b60
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Feral_IdleF_Trans_IdleR)
+SCRIPT_SEQUENCE_INSTANCE(seq_Feral_IdleF_Trans_IdleR) // FUNCTION: SHH360 0x82cefe10
 
 
 
 short sq_idx_Feral_IdleF_Trans_IdleL;
 SCRIPT_SEQUENCE(seq_Feral_IdleF_Trans_IdleL, char_script_Feral, "Feral_IdleF_Trans_IdleL", sq_idx_Feral_IdleF_Trans_IdleL) // FUNCTION: SHH 0x10978880 // FUNCTION: SHH360 0x82cefe60
 
-SCRIPT_SEQUENCE_INIT(seq_Feral_IdleF_Trans_IdleL) // FUNCTION: SHH 0x109788d0 // STUB: SHH360 0x82cec740
+SCRIPT_SEQUENCE_INIT(seq_Feral_IdleF_Trans_IdleL) // FUNCTION: SHH 0x109788d0 // FUNCTION: SHH360 0x82cec740
 	m_defaultCategory.Set(_sqcat_smoothinterp);
 
 
@@ -841,14 +841,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_Feral_IdleF_Trans_IdleL) // FUNCTION: SHH 0x10978900 
 	SCRIPT_SEQUENCE_EVENT(seq_Feral_IdleF_Trans_IdleL, char_script_Feral, TFrameRangeCondition condition(17, -1, -1), ) // FUNCTION: SHH 0x10978c40 // FUNCTION: SHH360 0x82ce8ca0
 SCRIPT_SEQUENCE_TICK(seq_Feral_IdleF_Trans_IdleL, char_script_Feral) // FUNCTION: SHH 0x10978c60 // FUNCTION: SHH360 0x82ce8ca8
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Feral_IdleF_Trans_IdleL)
+SCRIPT_SEQUENCE_INSTANCE(seq_Feral_IdleF_Trans_IdleL) // FUNCTION: SHH360 0x82cefec8
 
 
 
 short sq_idx_Feral_IdleF_Turn_IdleR;
 SCRIPT_SEQUENCE(seq_Feral_IdleF_Turn_IdleR, char_script_Feral, "Feral_IdleF_Turn_IdleR", sq_idx_Feral_IdleF_Turn_IdleR) // FUNCTION: SHH 0x10978c90 // FUNCTION: SHH360 0x82ceff18
 
-SCRIPT_SEQUENCE_INIT(seq_Feral_IdleF_Turn_IdleR) // FUNCTION: SHH 0x10978ce0 // STUB: SHH360 0x82cec8d0
+SCRIPT_SEQUENCE_INIT(seq_Feral_IdleF_Turn_IdleR) // FUNCTION: SHH 0x10978ce0 // FUNCTION: SHH360 0x82cec8d0
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 	m_defaultCategory.Set(_sqcat_smoothinterp);
 
@@ -884,14 +884,14 @@ SCRIPT_SEQUENCE_TICK(seq_Feral_IdleF_Turn_IdleR, char_script_Feral) // FUNCTION:
 	}
 
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Feral_IdleF_Turn_IdleR)
+SCRIPT_SEQUENCE_INSTANCE(seq_Feral_IdleF_Turn_IdleR) // FUNCTION: SHH360 0x82ceff80
 
 
 
 short sq_idx_Feral_IdleF_Turn_IdleL;
 SCRIPT_SEQUENCE(seq_Feral_IdleF_Turn_IdleL, char_script_Feral, "Feral_IdleF_Turn_IdleL", sq_idx_Feral_IdleF_Turn_IdleL) // FUNCTION: SHH 0x109790a0 // FUNCTION: SHH360 0x82ceffd0
 
-SCRIPT_SEQUENCE_INIT(seq_Feral_IdleF_Turn_IdleL) // FUNCTION: SHH 0x109790f0 // STUB: SHH360 0x82cec9e8
+SCRIPT_SEQUENCE_INIT(seq_Feral_IdleF_Turn_IdleL) // FUNCTION: SHH 0x109790f0 // FUNCTION: SHH360 0x82cec9e8
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 	m_defaultCategory.Set(_sqcat_smoothinterp);
 
@@ -927,14 +927,14 @@ SCRIPT_SEQUENCE_TICK(seq_Feral_IdleF_Turn_IdleL, char_script_Feral) // FUNCTION:
 	}
 
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Feral_IdleF_Turn_IdleL)
+SCRIPT_SEQUENCE_INSTANCE(seq_Feral_IdleF_Turn_IdleL) // FUNCTION: SHH360 0x82cf0038
 
 
 
 short sq_idx_Feral_IdleR_Trans_RunF;
 SCRIPT_SEQUENCE(seq_Feral_IdleR_Trans_RunF, char_script_Feral, "Feral_IdleR_Trans_RunF", sq_idx_Feral_IdleR_Trans_RunF) // FUNCTION: SHH 0x109794b0 // FUNCTION: SHH360 0x82cf0088
 
-SCRIPT_SEQUENCE_INIT(seq_Feral_IdleR_Trans_RunF) // FUNCTION: SHH 0x10979500 // STUB: SHH360 0x82cecb00
+SCRIPT_SEQUENCE_INIT(seq_Feral_IdleR_Trans_RunF) // FUNCTION: SHH 0x10979500 // FUNCTION: SHH360 0x82cecb00
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 	m_defaultCategory.Set(_sqcat_smoothinterp);
 
@@ -969,14 +969,14 @@ SCRIPT_SEQUENCE_TICK(seq_Feral_IdleR_Trans_RunF, char_script_Feral) // FUNCTION:
 
 
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Feral_IdleR_Trans_RunF)
+SCRIPT_SEQUENCE_INSTANCE(seq_Feral_IdleR_Trans_RunF) // FUNCTION: SHH360 0x82cf00f0
 
 
 
 short sq_idx_Feral_IdleR_Trans_IdleL;
 SCRIPT_SEQUENCE(seq_Feral_IdleR_Trans_IdleL, char_script_Feral, "Feral_IdleR_Trans_IdleL", sq_idx_Feral_IdleR_Trans_IdleL) // FUNCTION: SHH 0x10979780 // FUNCTION: SHH360 0x82cf0140
 
-SCRIPT_SEQUENCE_INIT(seq_Feral_IdleR_Trans_IdleL) // FUNCTION: SHH 0x109797d0 // STUB: SHH360 0x82cecc18
+SCRIPT_SEQUENCE_INIT(seq_Feral_IdleR_Trans_IdleL) // FUNCTION: SHH 0x109797d0 // FUNCTION: SHH360 0x82cecc18
 	m_defaultCategory.Set(_sqcat_smoothinterp);
 
 	m_animName = "FRL_IdleLToR_Trans";
@@ -998,14 +998,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_Feral_IdleR_Trans_IdleL) // FUNCTION: SHH 0x10979800 
 	SCRIPT_SEQUENCE_EVENT(seq_Feral_IdleR_Trans_IdleL, char_script_Feral, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10979a80 // FUNCTION: SHH360 0x82ce93e0
 SCRIPT_SEQUENCE_TICK(seq_Feral_IdleR_Trans_IdleL, char_script_Feral) // FUNCTION: SHH 0x10979aa0 // FUNCTION: SHH360 0x82ce93e8
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Feral_IdleR_Trans_IdleL)
+SCRIPT_SEQUENCE_INSTANCE(seq_Feral_IdleR_Trans_IdleL) // FUNCTION: SHH360 0x82cf01a8
 
 
 
 short sq_idx_Feral_IdleR_Turn_IdleL;
 SCRIPT_SEQUENCE(seq_Feral_IdleR_Turn_IdleL, char_script_Feral, "Feral_IdleR_Turn_IdleL", sq_idx_Feral_IdleR_Turn_IdleL) // FUNCTION: SHH 0x10979ad0 // FUNCTION: SHH360 0x82cf01f8
 
-SCRIPT_SEQUENCE_INIT(seq_Feral_IdleR_Turn_IdleL) // FUNCTION: SHH 0x10979b20 // STUB: SHH360 0x82cecd28
+SCRIPT_SEQUENCE_INIT(seq_Feral_IdleR_Turn_IdleL) // FUNCTION: SHH 0x10979b20 // FUNCTION: SHH360 0x82cecd28
 	m_defaultCategory.Set(_sqcat_smoothinterp);
 
 	m_animName = "FRL_IdleLToR_Turn";
@@ -1027,7 +1027,7 @@ SCRIPT_SEQUENCE_EVENTS(seq_Feral_IdleR_Turn_IdleL) // FUNCTION: SHH 0x10979b50 /
 	SCRIPT_SEQUENCE_EVENT(seq_Feral_IdleR_Turn_IdleL, char_script_Feral, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10979dd0 // FUNCTION: SHH360 0x82ce9560
 SCRIPT_SEQUENCE_TICK(seq_Feral_IdleR_Turn_IdleL, char_script_Feral) // FUNCTION: SHH 0x10979df0 // FUNCTION: SHH360 0x82ce9568
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Feral_IdleR_Turn_IdleL)
+SCRIPT_SEQUENCE_INSTANCE(seq_Feral_IdleR_Turn_IdleL) // FUNCTION: SHH360 0x82cf0260
 
 
 
@@ -1035,7 +1035,7 @@ SCRIPT_SEQUENCE_INSTANCE(seq_Feral_IdleR_Turn_IdleL)
 short sq_idx_Feral_IdleF_Trans_RunF;
 SCRIPT_SEQUENCE(seq_Feral_IdleF_Trans_RunF, char_script_Feral, "Feral_IdleF_Trans_RunF", sq_idx_Feral_IdleF_Trans_RunF) // FUNCTION: SHH 0x10979e20 // FUNCTION: SHH360 0x82cf02b0
 
-SCRIPT_SEQUENCE_INIT(seq_Feral_IdleF_Trans_RunF) // FUNCTION: SHH 0x10979e70 // STUB: SHH360 0x82cece38
+SCRIPT_SEQUENCE_INIT(seq_Feral_IdleF_Trans_RunF) // FUNCTION: SHH 0x10979e70 // FUNCTION: SHH360 0x82cece38
 	m_defaultCategory.Set(_sqcat_smoothinterp);
 
 	m_animName = "FRL_IdleFToRunF_Trans";
@@ -1055,14 +1055,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_Feral_IdleF_Trans_RunF) // FUNCTION: SHH 0x10979ea0 /
 	SCRIPT_SEQUENCE_EVENT(seq_Feral_IdleF_Trans_RunF, char_script_Feral, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x1097a050 // FUNCTION: SHH360 0x82ce9610
 SCRIPT_SEQUENCE_TICK(seq_Feral_IdleF_Trans_RunF, char_script_Feral) // FUNCTION: SHH 0x1097a070 // FUNCTION: SHH360 0x82ce9618
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Feral_IdleF_Trans_RunF)
+SCRIPT_SEQUENCE_INSTANCE(seq_Feral_IdleF_Trans_RunF) // FUNCTION: SHH360 0x82cf0318
 
 
 
 short sq_idx_Feral_Run_TurnL90;
 SCRIPT_SEQUENCE(seq_Feral_Run_TurnL90, char_script_Feral, "Feral_Run_TurnL90", sq_idx_Feral_Run_TurnL90) // FUNCTION: SHH 0x1097a0a0 // FUNCTION: SHH360 0x82cf0368
 
-SCRIPT_SEQUENCE_INIT(seq_Feral_Run_TurnL90) // FUNCTION: SHH 0x1097a0f0 // STUB: SHH360 0x82cecf48
+SCRIPT_SEQUENCE_INIT(seq_Feral_Run_TurnL90) // FUNCTION: SHH 0x1097a0f0 // FUNCTION: SHH360 0x82cecf48
 	m_defaultCategory.Set(_sqcat_smoothinterp);
 
 	m_animName = "FRL_Run_TurnL90";
@@ -1077,14 +1077,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_Feral_Run_TurnL90) // FUNCTION: SHH 0x1097a120 // FUN
 SCRIPT_SEQUENCE_TICK(seq_Feral_Run_TurnL90, char_script_Feral) // FUNCTION: SHH 0x1097a250 // FUNCTION: SHH360 0x82ce9698
 	c.Anim_Translate(true, false, true);
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Feral_Run_TurnL90)
+SCRIPT_SEQUENCE_INSTANCE(seq_Feral_Run_TurnL90) // FUNCTION: SHH360 0x82cf03d0
 
 
 
 short sq_idx_Feral_Run_TurnR90;
 SCRIPT_SEQUENCE(seq_Feral_Run_TurnR90, char_script_Feral, "Feral_Run_TurnR90", sq_idx_Feral_Run_TurnR90) // FUNCTION: SHH 0x1097a290 // FUNCTION: SHH360 0x82cf0420
 
-SCRIPT_SEQUENCE_INIT(seq_Feral_Run_TurnR90) // FUNCTION: SHH 0x1097a2e0 // STUB: SHH360 0x82ced028
+SCRIPT_SEQUENCE_INIT(seq_Feral_Run_TurnR90) // FUNCTION: SHH 0x1097a2e0 // FUNCTION: SHH360 0x82ced028
 	m_defaultCategory.Set(_sqcat_smoothinterp);
 
 
@@ -1100,14 +1100,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_Feral_Run_TurnR90) // FUNCTION: SHH 0x1097a310 // FUN
 SCRIPT_SEQUENCE_TICK(seq_Feral_Run_TurnR90, char_script_Feral) // FUNCTION: SHH 0x1097a440 // FUNCTION: SHH360 0x82ce9750
 	c.Anim_Translate(true, false, true);
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Feral_Run_TurnR90)
+SCRIPT_SEQUENCE_INSTANCE(seq_Feral_Run_TurnR90) // FUNCTION: SHH360 0x82cf0488
 
 
 
 short sq_idx_Feral_TurnL_180;
 SCRIPT_SEQUENCE(seq_Feral_TurnL_180, char_script_Feral, "Feral_TurnL_180", sq_idx_Feral_TurnL_180) // FUNCTION: SHH 0x1097a480 // FUNCTION: SHH360 0x82cf04d8
 
-SCRIPT_SEQUENCE_INIT(seq_Feral_TurnL_180) // FUNCTION: SHH 0x1097a4d0 // STUB: SHH360 0x82ced108
+SCRIPT_SEQUENCE_INIT(seq_Feral_TurnL_180) // FUNCTION: SHH 0x1097a4d0 // FUNCTION: SHH360 0x82ced108
 	m_defaultCategory.Set(_sqcat_looped);
 	m_defaultCategory.Set(_sqcat_smoothinterp);
 
@@ -1136,14 +1136,14 @@ SCRIPT_SEQUENCE_TICK(seq_Feral_TurnL_180, char_script_Feral) // FUNCTION: SHH 0x
 
 
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Feral_TurnL_180)
+SCRIPT_SEQUENCE_INSTANCE(seq_Feral_TurnL_180) // FUNCTION: SHH360 0x82cf0540
 
 
 
 short sq_idx_Feral_TurnR_180_Nav;
 SCRIPT_SEQUENCE(seq_Feral_TurnR_180_Nav, char_script_Feral, "Feral_TurnR_180_Nav", sq_idx_Feral_TurnR_180_Nav) // FUNCTION: SHH 0x1097a780 // FUNCTION: SHH360 0x82cf0590
 
-SCRIPT_SEQUENCE_INIT(seq_Feral_TurnR_180_Nav) // FUNCTION: SHH 0x1097a7d0 // STUB: SHH360 0x82ced220
+SCRIPT_SEQUENCE_INIT(seq_Feral_TurnR_180_Nav) // FUNCTION: SHH 0x1097a7d0 // FUNCTION: SHH360 0x82ced220
 	m_defaultCategory.Set(_sqcat_looped);
 	m_defaultCategory.Set(_sqcat_smoothinterp);
 
@@ -1186,14 +1186,14 @@ SCRIPT_SEQUENCE_TICK(seq_Feral_TurnR_180_Nav, char_script_Feral) // FUNCTION: SH
 
 
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Feral_TurnR_180_Nav)
+SCRIPT_SEQUENCE_INSTANCE(seq_Feral_TurnR_180_Nav) // FUNCTION: SHH360 0x82cf05f8
 
 
 
 short sq_idx_Feral_TurnL_180_Nav;
 SCRIPT_SEQUENCE(seq_Feral_TurnL_180_Nav, char_script_Feral, "Feral_TurnL_180_Nav", sq_idx_Feral_TurnL_180_Nav) // FUNCTION: SHH 0x1097aba0 // FUNCTION: SHH360 0x82cf0648
 
-SCRIPT_SEQUENCE_INIT(seq_Feral_TurnL_180_Nav) // FUNCTION: SHH 0x1097abf0 // STUB: SHH360 0x82ced478
+SCRIPT_SEQUENCE_INIT(seq_Feral_TurnL_180_Nav) // FUNCTION: SHH 0x1097abf0 // FUNCTION: SHH360 0x82ced478
 	m_defaultCategory.Set(_sqcat_looped);
 	m_defaultCategory.Set(_sqcat_smoothinterp);
 
@@ -1237,14 +1237,14 @@ SCRIPT_SEQUENCE_TICK(seq_Feral_TurnL_180_Nav, char_script_Feral) // FUNCTION: SH
 
 
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Feral_TurnL_180_Nav)
+SCRIPT_SEQUENCE_INSTANCE(seq_Feral_TurnL_180_Nav) // FUNCTION: SHH360 0x82cf06b0
 
 
 
 short sq_idx_Feral_TurnR_180;
 SCRIPT_SEQUENCE(seq_Feral_TurnR_180, char_script_Feral, "Feral_TurnR_180", sq_idx_Feral_TurnR_180) // FUNCTION: SHH 0x1097afc0 // FUNCTION: SHH360 0x82cf0700
 
-SCRIPT_SEQUENCE_INIT(seq_Feral_TurnR_180) // FUNCTION: SHH 0x1097b010 // STUB: SHH360 0x82ced6d0
+SCRIPT_SEQUENCE_INIT(seq_Feral_TurnR_180) // FUNCTION: SHH 0x1097b010 // FUNCTION: SHH360 0x82ced6d0
 	m_defaultCategory.Set(_sqcat_looped);
 	m_defaultCategory.Set(_sqcat_smoothinterp);
 
@@ -1273,14 +1273,14 @@ SCRIPT_SEQUENCE_TICK(seq_Feral_TurnR_180, char_script_Feral) // FUNCTION: SHH 0x
 
 
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Feral_TurnR_180)
+SCRIPT_SEQUENCE_INSTANCE(seq_Feral_TurnR_180) // FUNCTION: SHH360 0x82cf0768
 
 
 short sq_idx_Feral_TurnR_180_Hop;
 SCRIPT_SEQUENCE(seq_Feral_TurnR_180_Hop, char_script_Feral, "Feral_TurnR_180_Hop", sq_idx_Feral_TurnR_180_Hop) // FUNCTION: SHH 0x1097b2c0 // FUNCTION: SHH360 0x82cf07b8
 bool bRotating;
 
-SCRIPT_SEQUENCE_INIT(seq_Feral_TurnR_180_Hop) // FUNCTION: SHH 0x1097b310 // STUB: SHH360 0x82ced7e8
+SCRIPT_SEQUENCE_INIT(seq_Feral_TurnR_180_Hop) // FUNCTION: SHH 0x1097b310 // FUNCTION: SHH360 0x82ced7e8
 	m_defaultCategory.Set(_sqcat_looped);
 	m_defaultCategory.Set(_sqcat_smoothinterp);
 
@@ -1317,7 +1317,7 @@ SCRIPT_SEQUENCE_TICK(seq_Feral_TurnR_180_Hop, char_script_Feral) // FUNCTION: SH
 
 
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Feral_TurnR_180_Hop)
+SCRIPT_SEQUENCE_INSTANCE(seq_Feral_TurnR_180_Hop) // FUNCTION: SHH360 0x82cf0820
 
 
 
@@ -1326,7 +1326,7 @@ SCRIPT_SEQUENCE(seq_Feral_TurnR_90_Hop, char_script_Feral, "Feral_TurnR_90_Hop",
 bool bRotating;
 
 
-SCRIPT_SEQUENCE_INIT(seq_Feral_TurnR_90_Hop) // FUNCTION: SHH 0x1097b710 // STUB: SHH360 0x82ced980
+SCRIPT_SEQUENCE_INIT(seq_Feral_TurnR_90_Hop) // FUNCTION: SHH 0x1097b710 // FUNCTION: SHH360 0x82ced980
 	m_defaultCategory.Set(_sqcat_smoothinterp);
 
 	m_animName = "FRL_Hop_TurnR90";
@@ -1368,7 +1368,7 @@ SCRIPT_SEQUENCE_TICK(seq_Feral_TurnR_90_Hop, char_script_Feral) // FUNCTION: SHH
 
 
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Feral_TurnR_90_Hop)
+SCRIPT_SEQUENCE_INSTANCE(seq_Feral_TurnR_90_Hop) // FUNCTION: SHH360 0x82cf08d8
 
 
 
@@ -1376,7 +1376,7 @@ SCRIPT_SEQUENCE_INSTANCE(seq_Feral_TurnR_90_Hop)
 short sq_idx_Feral_TurnL_180_Hop;
 SCRIPT_SEQUENCE(seq_Feral_TurnL_180_Hop, char_script_Feral, "Feral_TurnL_180_Hop", sq_idx_Feral_TurnL_180_Hop) // FUNCTION: SHH 0x1097bb10 // FUNCTION: SHH360 0x82cf0928
 
-SCRIPT_SEQUENCE_INIT(seq_Feral_TurnL_180_Hop) // FUNCTION: SHH 0x1097bb60 // STUB: SHH360 0x82cedb10
+SCRIPT_SEQUENCE_INIT(seq_Feral_TurnL_180_Hop) // FUNCTION: SHH 0x1097bb60 // FUNCTION: SHH360 0x82cedb10
 	m_defaultCategory.Set(_sqcat_looped);
 	m_defaultCategory.Set(_sqcat_smoothinterp);
 
@@ -1397,7 +1397,7 @@ SCRIPT_SEQUENCE_EVENTS(seq_Feral_TurnL_180_Hop) // FUNCTION: SHH 0x1097bb90 // F
 	SCRIPT_SEQUENCE_EVENT(seq_Feral_TurnL_180_Hop, char_script_Feral, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x1097bd40 // FUNCTION: SHH360 0x82ce9f68
 SCRIPT_SEQUENCE_TICK(seq_Feral_TurnL_180_Hop, char_script_Feral) // FUNCTION: SHH 0x1097bd60 // FUNCTION: SHH360 0x82ce9f70
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Feral_TurnL_180_Hop)
+SCRIPT_SEQUENCE_INSTANCE(seq_Feral_TurnL_180_Hop) // FUNCTION: SHH360 0x82cf0990
 
 
 
@@ -1406,7 +1406,7 @@ SCRIPT_SEQUENCE(seq_Feral_TurnL_90_Hop, char_script_Feral, "Feral_TurnL_90_Hop",
 bool bRotating;
 
 
-SCRIPT_SEQUENCE_INIT(seq_Feral_TurnL_90_Hop) // FUNCTION: SHH 0x1097bde0 // STUB: SHH360 0x82cedc28
+SCRIPT_SEQUENCE_INIT(seq_Feral_TurnL_90_Hop) // FUNCTION: SHH 0x1097bde0 // FUNCTION: SHH360 0x82cedc28
 	m_defaultCategory.Set(_sqcat_looped);
 	m_defaultCategory.Set(_sqcat_smoothinterp);
 
@@ -1443,7 +1443,7 @@ SCRIPT_SEQUENCE_TICK(seq_Feral_TurnL_90_Hop, char_script_Feral) // FUNCTION: SHH
 
 
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Feral_TurnL_90_Hop)
+SCRIPT_SEQUENCE_INSTANCE(seq_Feral_TurnL_90_Hop) // FUNCTION: SHH360 0x82cf0a48
 
 
 
@@ -1457,7 +1457,7 @@ SCRIPT_SEQUENCE_INSTANCE(seq_Feral_TurnL_90_Hop)
 short sq_idx_Feral_Stride_Left;
 SCRIPT_SEQUENCE(seq_Feral_Stride_Left, char_script_Feral, "Feral_Stride_Left", sq_idx_Feral_Stride_Left) // FUNCTION: SHH 0x1097c1d0 // FUNCTION: SHH360 0x82cf0a98
 
-SCRIPT_SEQUENCE_INIT(seq_Feral_Stride_Left) // FUNCTION: SHH 0x1097c220 // STUB: SHH360 0x82ceddc0
+SCRIPT_SEQUENCE_INIT(seq_Feral_Stride_Left) // FUNCTION: SHH 0x1097c220 // FUNCTION: SHH360 0x82ceddc0
 	m_defaultCategory.Set(_sqcat_attack);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 
@@ -1472,14 +1472,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_Feral_Stride_Left) // FUNCTION: SHH 0x1097c260 // FUN
 	SCRIPT_SEQUENCE_EVENT(seq_Feral_Stride_Left, char_script_Feral, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x1097c350 // FUNCTION: SHH360 0x82cea168
 SCRIPT_SEQUENCE_TICK(seq_Feral_Stride_Left, char_script_Feral) // FUNCTION: SHH 0x1097c370 // FUNCTION: SHH360 0x82cea170
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Feral_Stride_Left)
+SCRIPT_SEQUENCE_INSTANCE(seq_Feral_Stride_Left) // FUNCTION: SHH360 0x82cf0b00
 
 
 
 short sq_idx_Feral_Stride_Right;
 SCRIPT_SEQUENCE(seq_Feral_Stride_Right, char_script_Feral, "Feral_Stride_Right", sq_idx_Feral_Stride_Right) // FUNCTION: SHH 0x1097c3a0 // FUNCTION: SHH360 0x82cf0b50
 
-SCRIPT_SEQUENCE_INIT(seq_Feral_Stride_Right) // FUNCTION: SHH 0x1097c3f0 // STUB: SHH360 0x82cedeb8
+SCRIPT_SEQUENCE_INIT(seq_Feral_Stride_Right) // FUNCTION: SHH 0x1097c3f0 // FUNCTION: SHH360 0x82cedeb8
 	m_defaultCategory.Set(_sqcat_attack);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 
@@ -1494,7 +1494,7 @@ SCRIPT_SEQUENCE_EVENTS(seq_Feral_Stride_Right) // FUNCTION: SHH 0x1097c430 // FU
 	SCRIPT_SEQUENCE_EVENT(seq_Feral_Stride_Right, char_script_Feral, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x1097c520 // FUNCTION: SHH360 0x82cea1a0
 SCRIPT_SEQUENCE_TICK(seq_Feral_Stride_Right, char_script_Feral) // FUNCTION: SHH 0x1097c540 // FUNCTION: SHH360 0x82cea1a8
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Feral_Stride_Right)
+SCRIPT_SEQUENCE_INSTANCE(seq_Feral_Stride_Right) // FUNCTION: SHH360 0x82cf0bb8
 
 
 
@@ -1508,7 +1508,7 @@ SCRIPT_SEQUENCE_INSTANCE(seq_Feral_Stride_Right)
 short sq_idx_Feral_Jump_Launch;
 SCRIPT_SEQUENCE(seq_Feral_Jump_Launch, char_script_Feral, "Feral_Jump_Launch", sq_idx_Feral_Jump_Launch) // FUNCTION: SHH 0x1097c570 // FUNCTION: SHH360 0x82cf0c08
 
-SCRIPT_SEQUENCE_INIT(seq_Feral_Jump_Launch) // FUNCTION: SHH 0x1097c5c0 // STUB: SHH360 0x82cedfb0
+SCRIPT_SEQUENCE_INIT(seq_Feral_Jump_Launch) // FUNCTION: SHH 0x1097c5c0 // FUNCTION: SHH360 0x82cedfb0
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 	m_defaultCategory.Set(_sqcat_attack);
 
@@ -1523,14 +1523,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_Feral_Jump_Launch) // FUNCTION: SHH 0x1097c600 // FUN
 	SCRIPT_SEQUENCE_EVENT(seq_Feral_Jump_Launch, char_script_Feral, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x1097c6f0 // FUNCTION: SHH360 0x82cea1d8
 SCRIPT_SEQUENCE_TICK(seq_Feral_Jump_Launch, char_script_Feral) // FUNCTION: SHH 0x1097c710 // FUNCTION: SHH360 0x82cea1e0
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Feral_Jump_Launch)
+SCRIPT_SEQUENCE_INSTANCE(seq_Feral_Jump_Launch) // FUNCTION: SHH360 0x82cf0c70
 
 
 
 short sq_idx_Feral_Jump_In_Air;
 SCRIPT_SEQUENCE(seq_Feral_Jump_In_Air, char_script_Feral, "Feral_Jump_In_Air", sq_idx_Feral_Jump_In_Air) // FUNCTION: SHH 0x1097c740 // FUNCTION: SHH360 0x82cf0cc0
 
-SCRIPT_SEQUENCE_INIT(seq_Feral_Jump_In_Air) // FUNCTION: SHH 0x1097c790 // STUB: SHH360 0x82cee0a8
+SCRIPT_SEQUENCE_INIT(seq_Feral_Jump_In_Air) // FUNCTION: SHH 0x1097c790 // FUNCTION: SHH360 0x82cee0a8
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 	m_defaultCategory.Set(_sqcat_attack);
 	m_defaultCategory.Set(_sqcat_inair);
@@ -1551,14 +1551,14 @@ SCRIPT_SEQUENCE_TICK(seq_Feral_Jump_In_Air, char_script_Feral) // FUNCTION: SHH 
 	}
 
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Feral_Jump_In_Air)
+SCRIPT_SEQUENCE_INSTANCE(seq_Feral_Jump_In_Air) // FUNCTION: SHH360 0x82cf0d28
 
 
 
 short sq_idx_Feral_Jump_Landing;
 SCRIPT_SEQUENCE(seq_Feral_Jump_Landing, char_script_Feral, "Feral_Jump_Landing", sq_idx_Feral_Jump_Landing) // FUNCTION: SHH 0x1097c950 // FUNCTION: SHH360 0x82cf0d78
 
-SCRIPT_SEQUENCE_INIT(seq_Feral_Jump_Landing) // FUNCTION: SHH 0x1097c9a0 // STUB: SHH360 0x82cee1a8
+SCRIPT_SEQUENCE_INIT(seq_Feral_Jump_Landing) // FUNCTION: SHH 0x1097c9a0 // FUNCTION: SHH360 0x82cee1a8
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 
 	m_animName = "FRL_Jump_Land";
@@ -1574,7 +1574,7 @@ SCRIPT_SEQUENCE_EVENTS(seq_Feral_Jump_Landing) // FUNCTION: SHH 0x1097c9e0 // FU
 	SCRIPT_SEQUENCE_EVENT(seq_Feral_Jump_Landing, char_script_Feral, TFrameRangeCondition condition(0, 17, -1), ) // FUNCTION: SHH 0x1097cad0 // FUNCTION: SHH360 0x82cea298
 SCRIPT_SEQUENCE_TICK(seq_Feral_Jump_Landing, char_script_Feral) // FUNCTION: SHH 0x1097caf0 // FUNCTION: SHH360 0x82cea2a0
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Feral_Jump_Landing)
+SCRIPT_SEQUENCE_INSTANCE(seq_Feral_Jump_Landing) // FUNCTION: SHH360 0x82cf0de0
 
 
 
@@ -1588,7 +1588,7 @@ SCRIPT_SEQUENCE_INSTANCE(seq_Feral_Jump_Landing)
 short sq_idx_Feral_Feasting;
 SCRIPT_SEQUENCE(seq_Feral_Feasting, char_script_Feral, "Feral_Feasting", sq_idx_Feral_Feasting) // FUNCTION: SHH 0x1097cb20 // FUNCTION: SHH360 0x82cf0e30
 
-SCRIPT_SEQUENCE_INIT(seq_Feral_Feasting) // FUNCTION: SHH 0x1097cb70 // STUB: SHH360 0x82cee298
+SCRIPT_SEQUENCE_INIT(seq_Feral_Feasting) // FUNCTION: SHH 0x1097cb70 // FUNCTION: SHH360 0x82cee298
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 	m_defaultCategory.Set(_sqcat_looped);
 
@@ -1626,14 +1626,14 @@ SCRIPT_SEQUENCE_TICK(seq_Feral_Feasting, char_script_Feral) // FUNCTION: SHH 0x1
 
 
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Feral_Feasting)
+SCRIPT_SEQUENCE_INSTANCE(seq_Feral_Feasting) // FUNCTION: SHH360 0x82cf0e98
 
 
 
 short sq_idx_Feral_Feasting2;
 SCRIPT_SEQUENCE(seq_Feral_Feasting2, char_script_Feral, "Feral_Feasting2", sq_idx_Feral_Feasting2) // FUNCTION: SHH 0x1097cf10 // FUNCTION: SHH360 0x82cf0ee8
 
-SCRIPT_SEQUENCE_INIT(seq_Feral_Feasting2) // FUNCTION: SHH 0x1097cf60 // STUB: SHH360 0x82cee3a8
+SCRIPT_SEQUENCE_INIT(seq_Feral_Feasting2) // FUNCTION: SHH 0x1097cf60 // FUNCTION: SHH360 0x82cee3a8
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 	m_defaultCategory.Set(_sqcat_looped);
 
@@ -1672,14 +1672,14 @@ SCRIPT_SEQUENCE_TICK(seq_Feral_Feasting2, char_script_Feral) // FUNCTION: SHH 0x
 
 
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Feral_Feasting2)
+SCRIPT_SEQUENCE_INSTANCE(seq_Feral_Feasting2) // FUNCTION: SHH360 0x82cf0f50
 
 
 
 short sq_idx_Feral_Feasting_AlertL;
 SCRIPT_SEQUENCE(seq_Feral_Feasting_AlertL, char_script_Feral, "Feral_Feasting_AlertL", sq_idx_Feral_Feasting_AlertL) // FUNCTION: SHH 0x1097d300 // FUNCTION: SHH360 0x82cf0fa0
 
-SCRIPT_SEQUENCE_INIT(seq_Feral_Feasting_AlertL) // FUNCTION: SHH 0x1097d350 // STUB: SHH360 0x82cee4b8
+SCRIPT_SEQUENCE_INIT(seq_Feral_Feasting_AlertL) // FUNCTION: SHH 0x1097d350 // FUNCTION: SHH360 0x82cee4b8
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 
 	m_animName = "FRL_Feeding_AlertL";
@@ -1699,14 +1699,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_Feral_Feasting_AlertL) // FUNCTION: SHH 0x1097d390 //
 	SCRIPT_SEQUENCE_EVENT(seq_Feral_Feasting_AlertL, char_script_Feral, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x1097d5d0 // FUNCTION: SHH360 0x82cea790
 SCRIPT_SEQUENCE_TICK(seq_Feral_Feasting_AlertL, char_script_Feral) // FUNCTION: SHH 0x1097d5f0 // FUNCTION: SHH360 0x82cea798
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Feral_Feasting_AlertL)
+SCRIPT_SEQUENCE_INSTANCE(seq_Feral_Feasting_AlertL) // FUNCTION: SHH360 0x82cf1008
 
 
 
 short sq_idx_Feral_Feasting_AlertR;
 SCRIPT_SEQUENCE(seq_Feral_Feasting_AlertR, char_script_Feral, "Feral_Feasting_AlertR", sq_idx_Feral_Feasting_AlertR) // FUNCTION: SHH 0x1097d620 // FUNCTION: SHH360 0x82cf1058
 
-SCRIPT_SEQUENCE_INIT(seq_Feral_Feasting_AlertR) // FUNCTION: SHH 0x1097d670 // STUB: SHH360 0x82cee5d0
+SCRIPT_SEQUENCE_INIT(seq_Feral_Feasting_AlertR) // FUNCTION: SHH 0x1097d670 // FUNCTION: SHH360 0x82cee5d0
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 
 	m_animName = "FRL_Feeding_AlertR";
@@ -1726,14 +1726,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_Feral_Feasting_AlertR) // FUNCTION: SHH 0x1097d6b0 //
 	SCRIPT_SEQUENCE_EVENT(seq_Feral_Feasting_AlertR, char_script_Feral, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x1097d8f0 // FUNCTION: SHH360 0x82cea868
 SCRIPT_SEQUENCE_TICK(seq_Feral_Feasting_AlertR, char_script_Feral) // FUNCTION: SHH 0x1097d910 // FUNCTION: SHH360 0x82cea870
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Feral_Feasting_AlertR)
+SCRIPT_SEQUENCE_INSTANCE(seq_Feral_Feasting_AlertR) // FUNCTION: SHH360 0x82cf10c0
 
 
 
 short sq_idx_Feral_Feasting_AlertF;
 SCRIPT_SEQUENCE(seq_Feral_Feasting_AlertF, char_script_Feral, "Feral_Feasting_AlertF", sq_idx_Feral_Feasting_AlertF) // FUNCTION: SHH 0x1097d940 // FUNCTION: SHH360 0x82cf1110
 
-SCRIPT_SEQUENCE_INIT(seq_Feral_Feasting_AlertF) // FUNCTION: SHH 0x1097d990 // STUB: SHH360 0x82cee6e8
+SCRIPT_SEQUENCE_INIT(seq_Feral_Feasting_AlertF) // FUNCTION: SHH 0x1097d990 // FUNCTION: SHH360 0x82cee6e8
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 
 	m_animName = "FRL_Feeding_AlertF";
@@ -1753,7 +1753,7 @@ SCRIPT_SEQUENCE_EVENTS(seq_Feral_Feasting_AlertF) // FUNCTION: SHH 0x1097d9d0 //
 	SCRIPT_SEQUENCE_EVENT(seq_Feral_Feasting_AlertF, char_script_Feral, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x1097dc10 // FUNCTION: SHH360 0x82cea940
 SCRIPT_SEQUENCE_TICK(seq_Feral_Feasting_AlertF, char_script_Feral) // FUNCTION: SHH 0x1097dc30 // FUNCTION: SHH360 0x82cea948
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Feral_Feasting_AlertF)
+SCRIPT_SEQUENCE_INSTANCE(seq_Feral_Feasting_AlertF) // FUNCTION: SHH360 0x82cf1178
 
 
 
@@ -1767,7 +1767,7 @@ SCRIPT_SEQUENCE_INSTANCE(seq_Feral_Feasting_AlertF)
 short sq_idx_Feral_Shake;
 SCRIPT_SEQUENCE(seq_Feral_Shake, char_script_Feral, "Feral_Shake", sq_idx_Feral_Shake) // FUNCTION: SHH 0x1097dc60 // FUNCTION: SHH360 0x82cf11c8
 
-SCRIPT_SEQUENCE_INIT(seq_Feral_Shake) // FUNCTION: SHH 0x1097dcb0 // STUB: SHH360 0x82cee800
+SCRIPT_SEQUENCE_INIT(seq_Feral_Shake) // FUNCTION: SHH 0x1097dcb0 // FUNCTION: SHH360 0x82cee800
 	m_defaultCategory.Set(_sqcat_looped);
 
 	m_animName = "FRL_Idle_Tremor";
@@ -1778,14 +1778,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_Feral_Shake) // FUNCTION: SHH 0x1097dce0 // FUNCTION:
 	SCRIPT_SEQUENCE_EVENT(seq_Feral_Shake, char_script_Feral, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x1097dd80 // FUNCTION: SHH360 0x82cea958
 SCRIPT_SEQUENCE_TICK(seq_Feral_Shake, char_script_Feral) // FUNCTION: SHH 0x1097dda0 // FUNCTION: SHH360 0x82cea960
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Feral_Shake)
+SCRIPT_SEQUENCE_INSTANCE(seq_Feral_Shake) // FUNCTION: SHH360 0x82cf1230
 
 
 
 short sq_idx_Feral_Shake_IdleR;
 SCRIPT_SEQUENCE(seq_Feral_Shake_IdleR, char_script_Feral, "Feral_Shake_IdleR", sq_idx_Feral_Shake_IdleR) // FUNCTION: SHH 0x1097ddd0 // FUNCTION: SHH360 0x82cf1280
 
-SCRIPT_SEQUENCE_INIT(seq_Feral_Shake_IdleR) // FUNCTION: SHH 0x1097de20 // STUB: SHH360 0x82cee8c8
+SCRIPT_SEQUENCE_INIT(seq_Feral_Shake_IdleR) // FUNCTION: SHH 0x1097de20 // FUNCTION: SHH360 0x82cee8c8
 	m_defaultCategory.Set(_sqcat_looped);
 
 	m_animName = "FRL_IdleR_HeadShake";
@@ -1797,14 +1797,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_Feral_Shake_IdleR) // FUNCTION: SHH 0x1097de60 // FUN
 	SCRIPT_SEQUENCE_EVENT(seq_Feral_Shake_IdleR, char_script_Feral, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x1097df00 // FUNCTION: SHH360 0x82cea970
 SCRIPT_SEQUENCE_TICK(seq_Feral_Shake_IdleR, char_script_Feral) // FUNCTION: SHH 0x1097df20 // FUNCTION: SHH360 0x82cea978
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Feral_Shake_IdleR)
+SCRIPT_SEQUENCE_INSTANCE(seq_Feral_Shake_IdleR) // FUNCTION: SHH360 0x82cf12e8
 
 
 
 short sq_idx_Feral_Shake_IdleL;
 SCRIPT_SEQUENCE(seq_Feral_Shake_IdleL, char_script_Feral, "Feral_Shake_IdleL", sq_idx_Feral_Shake_IdleL) // FUNCTION: SHH 0x1097df50 // FUNCTION: SHH360 0x82cf1338
 
-SCRIPT_SEQUENCE_INIT(seq_Feral_Shake_IdleL) // FUNCTION: SHH 0x1097dfa0 // STUB: SHH360 0x82cee9a0
+SCRIPT_SEQUENCE_INIT(seq_Feral_Shake_IdleL) // FUNCTION: SHH 0x1097dfa0 // FUNCTION: SHH360 0x82cee9a0
 	m_defaultCategory.Set(_sqcat_looped);
 
 	m_animName = "FRL_IdleL_HeadShake";
@@ -1816,14 +1816,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_Feral_Shake_IdleL) // FUNCTION: SHH 0x1097dfe0 // FUN
 	SCRIPT_SEQUENCE_EVENT(seq_Feral_Shake_IdleL, char_script_Feral, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x1097e080 // FUNCTION: SHH360 0x82cea988
 SCRIPT_SEQUENCE_TICK(seq_Feral_Shake_IdleL, char_script_Feral) // FUNCTION: SHH 0x1097e0a0 // FUNCTION: SHH360 0x82cea990
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Feral_Shake_IdleL)
+SCRIPT_SEQUENCE_INSTANCE(seq_Feral_Shake_IdleL) // FUNCTION: SHH360 0x82cf13a0
 
 
 
 short sq_idx_Feral_Walk_L;
 SCRIPT_SEQUENCE(seq_Feral_Walk_L, char_script_Feral, "Feral_Walk_L", sq_idx_Feral_Walk_L) // FUNCTION: SHH 0x1097e0d0 // FUNCTION: SHH360 0x82cf13f0
 
-SCRIPT_SEQUENCE_INIT(seq_Feral_Walk_L) // FUNCTION: SHH 0x1097e120 // STUB: SHH360 0x82ceea78
+SCRIPT_SEQUENCE_INIT(seq_Feral_Walk_L) // FUNCTION: SHH 0x1097e120 // FUNCTION: SHH360 0x82ceea78
 	m_defaultCategory.Set(_sqcat_looped);
 
 	m_animName = "FRL_L_WalkF_HeadL";
@@ -1835,4 +1835,4 @@ SCRIPT_SEQUENCE_EVENTS(seq_Feral_Walk_L) // FUNCTION: SHH 0x1097e160 // FUNCTION
 	SCRIPT_SEQUENCE_EVENT(seq_Feral_Walk_L, char_script_Feral, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x1097e200 // FUNCTION: SHH360 0x82cea9a0
 SCRIPT_SEQUENCE_TICK(seq_Feral_Walk_L, char_script_Feral) // FUNCTION: SHH 0x1097e220 // FUNCTION: SHH360 0x82cea9a8
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Feral_Walk_L)
+SCRIPT_SEQUENCE_INSTANCE(seq_Feral_Walk_L) // FUNCTION: SHH360 0x82cf1458

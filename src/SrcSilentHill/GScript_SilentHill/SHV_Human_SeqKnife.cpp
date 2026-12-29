@@ -23,9 +23,9 @@
 
 
 short sq_idx_Knife_Idle;
-SCRIPT_SEQUENCE(seq_Knife_Idle, char_script_Human, "Knife_Idle", sq_idx_Knife_Idle) // FUNCTION: SHH 0x10b34da0 // STUB: SHH360 0x82e24578
+SCRIPT_SEQUENCE(seq_Knife_Idle, char_script_Human, "Knife_Idle", sq_idx_Knife_Idle) // FUNCTION: SHH 0x10b34da0 // FUNCTION: SHH360 0x82e24578
 
-SCRIPT_SEQUENCE_INIT(seq_Knife_Idle) // FUNCTION: SHH 0x10b34df0 // STUB: SHH360 0x82e1e750
+SCRIPT_SEQUENCE_INIT(seq_Knife_Idle) // FUNCTION: SHH 0x10b34df0 // FUNCTION: SHH360 0x82e1e750
 	m_defaultCategory.Set(_sqcat_idle);
 	m_defaultCategory.Set(_sqcat_looped);
 
@@ -36,14 +36,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_Knife_Idle) // FUNCTION: SHH 0x10b34e20 // FUNCTION: 
 	SCRIPT_SEQUENCE_EVENT(seq_Knife_Idle, char_script_Human, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10b34ec0 // FUNCTION: SHH360 0x82e1b540
 SCRIPT_SEQUENCE_TICK(seq_Knife_Idle, char_script_Human) // FUNCTION: SHH 0x10b34ee0 // FUNCTION: SHH360 0x82e1b548
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Knife_Idle)
+SCRIPT_SEQUENCE_INSTANCE(seq_Knife_Idle) // FUNCTION: SHH360 0x82e22cb8
 
 
 
 short sq_idx_Knife_Idle_Look;
-SCRIPT_SEQUENCE(seq_Knife_Idle_Look, char_script_Human, "Knife_Idle_Look", sq_idx_Knife_Idle_Look) // FUNCTION: SHH 0x10b34f10 // STUB: SHH360 0x82e22d08
+SCRIPT_SEQUENCE(seq_Knife_Idle_Look, char_script_Human, "Knife_Idle_Look", sq_idx_Knife_Idle_Look) // FUNCTION: SHH 0x10b34f10 // FUNCTION: SHH360 0x82e22d08
 
-SCRIPT_SEQUENCE_INIT(seq_Knife_Idle_Look) // FUNCTION: SHH 0x10b34f60 // STUB: SHH360 0x82e1e820
+SCRIPT_SEQUENCE_INIT(seq_Knife_Idle_Look) // FUNCTION: SHH 0x10b34f60 // FUNCTION: SHH360 0x82e1e820
 	m_defaultCategory.Set(_sqcat_idle);
 
 	m_animName = "ALX_Knife_Look";
@@ -53,15 +53,15 @@ SCRIPT_SEQUENCE_EVENTS(seq_Knife_Idle_Look) // FUNCTION: SHH 0x10b34f90 // FUNCT
 	SCRIPT_SEQUENCE_EVENT(seq_Knife_Idle_Look, char_script_Human, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10b35140 // FUNCTION: SHH360 0x82e1b5f8
 SCRIPT_SEQUENCE_TICK(seq_Knife_Idle_Look, char_script_Human) // FUNCTION: SHH 0x10b35160 // FUNCTION: SHH360 0x82e1b600
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Knife_Idle_Look)
+SCRIPT_SEQUENCE_INSTANCE(seq_Knife_Idle_Look) // FUNCTION: SHH360 0x82e22d70
 
 
 
 
 short sq_idx_Knife_Idle_ToStalk;
-SCRIPT_SEQUENCE(seq_Knife_Idle_ToStalk, char_script_Human, "Knife_Idle_ToStalk", sq_idx_Knife_Idle_ToStalk) // FUNCTION: SHH 0x10b35190 // STUB: SHH360 0x82e22dc0
+SCRIPT_SEQUENCE(seq_Knife_Idle_ToStalk, char_script_Human, "Knife_Idle_ToStalk", sq_idx_Knife_Idle_ToStalk) // FUNCTION: SHH 0x10b35190 // FUNCTION: SHH360 0x82e22dc0
 
-SCRIPT_SEQUENCE_INIT(seq_Knife_Idle_ToStalk) // FUNCTION: SHH 0x10b351e0 // STUB: SHH360 0x82e1e930
+SCRIPT_SEQUENCE_INIT(seq_Knife_Idle_ToStalk) // FUNCTION: SHH 0x10b351e0 // FUNCTION: SHH360 0x82e1e930
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 
 	m_animName = "ALX_Knife_IdleToStalk";
@@ -72,14 +72,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_Knife_Idle_ToStalk) // FUNCTION: SHH 0x10b35220 // FU
 	SCRIPT_SEQUENCE_EVENT(seq_Knife_Idle_ToStalk, char_script_Human, TFrameRangeCondition condition(0, -1, -1), if (c.stalkTarget != 0 && c.GetTurnSpeed() > 0.0f) { c.Rotate_FaceTarget(c.stalkTarget, c.GetTurnSpeed(), 0, 0.0f); }) // FUNCTION: SHH 0x10b353a0 // FUNCTION: SHH360 0x82e1b678
 SCRIPT_SEQUENCE_TICK(seq_Knife_Idle_ToStalk, char_script_Human) // FUNCTION: SHH 0x10b35400 // FUNCTION: SHH360 0x82e1b6e8
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Knife_Idle_ToStalk)
+SCRIPT_SEQUENCE_INSTANCE(seq_Knife_Idle_ToStalk) // FUNCTION: SHH360 0x82e22e28
 
 
 
 short sq_idx_Knife_Idle_FromStalk;
-SCRIPT_SEQUENCE(seq_Knife_Idle_FromStalk, char_script_Human, "Knife_Idle_FromStalk", sq_idx_Knife_Idle_FromStalk) // FUNCTION: SHH 0x10b35430 // STUB: SHH360 0x82e22e78
+SCRIPT_SEQUENCE(seq_Knife_Idle_FromStalk, char_script_Human, "Knife_Idle_FromStalk", sq_idx_Knife_Idle_FromStalk) // FUNCTION: SHH 0x10b35430 // FUNCTION: SHH360 0x82e22e78
 
-SCRIPT_SEQUENCE_INIT(seq_Knife_Idle_FromStalk) // FUNCTION: SHH 0x10b35480 // STUB: SHH360 0x82e1ea48
+SCRIPT_SEQUENCE_INIT(seq_Knife_Idle_FromStalk) // FUNCTION: SHH 0x10b35480 // FUNCTION: SHH360 0x82e1ea48
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 
 	m_animName = "ALX_Knife_StalkToIdle";
@@ -90,15 +90,15 @@ SCRIPT_SEQUENCE_EVENTS(seq_Knife_Idle_FromStalk) // FUNCTION: SHH 0x10b354c0 // 
 	SCRIPT_SEQUENCE_EVENT(seq_Knife_Idle_FromStalk, char_script_Human, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10b35630 // FUNCTION: SHH360 0x82e1b730
 SCRIPT_SEQUENCE_TICK(seq_Knife_Idle_FromStalk, char_script_Human) // FUNCTION: SHH 0x10b35650 // FUNCTION: SHH360 0x82e1b738
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Knife_Idle_FromStalk)
+SCRIPT_SEQUENCE_INSTANCE(seq_Knife_Idle_FromStalk) // FUNCTION: SHH360 0x82e22ee0
 
 
 
 
 short sq_idx_Knife_OmniNavF;
-SCRIPT_SEQUENCE(seq_Knife_OmniNavF, char_script_Human, "Knife_OmniNavF", sq_idx_Knife_OmniNavF) // FUNCTION: SHH 0x10b35680 // STUB: SHH360 0x82e22f30
+SCRIPT_SEQUENCE(seq_Knife_OmniNavF, char_script_Human, "Knife_OmniNavF", sq_idx_Knife_OmniNavF) // FUNCTION: SHH 0x10b35680 // FUNCTION: SHH360 0x82e22f30
 
-SCRIPT_SEQUENCE_INIT(seq_Knife_OmniNavF) // FUNCTION: SHH 0x10b356d0 // STUB: SHH360 0x82e1eb60
+SCRIPT_SEQUENCE_INIT(seq_Knife_OmniNavF) // FUNCTION: SHH 0x10b356d0 // FUNCTION: SHH360 0x82e1eb60
 	m_defaultCategory.Set(_sqcat_walk);
 	m_defaultCategory.Set(_sqcat_looped);
 	m_defaultCategory.Set(_sqcat_smoothinterp);
@@ -113,14 +113,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_Knife_OmniNavF) // FUNCTION: SHH 0x10b35720 // FUNCTI
 SCRIPT_SEQUENCE_TICK(seq_Knife_OmniNavF, char_script_Human) // FUNCTION: SHH 0x10b357e0 // FUNCTION: SHH360 0x82e1b750
 	c.PlayBreathingSounds();
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Knife_OmniNavF)
+SCRIPT_SEQUENCE_INSTANCE(seq_Knife_OmniNavF) // FUNCTION: SHH360 0x82e22f98
 
 
 
 short sq_idx_Knife_OmniNavB;
-SCRIPT_SEQUENCE(seq_Knife_OmniNavB, char_script_Human, "Knife_OmniNavB", sq_idx_Knife_OmniNavB) // FUNCTION: SHH 0x10b35810 // STUB: SHH360 0x82e22fe8
+SCRIPT_SEQUENCE(seq_Knife_OmniNavB, char_script_Human, "Knife_OmniNavB", sq_idx_Knife_OmniNavB) // FUNCTION: SHH 0x10b35810 // FUNCTION: SHH360 0x82e22fe8
 
-SCRIPT_SEQUENCE_INIT(seq_Knife_OmniNavB) // FUNCTION: SHH 0x10b35860 // STUB: SHH360 0x82e1ec48
+SCRIPT_SEQUENCE_INIT(seq_Knife_OmniNavB) // FUNCTION: SHH 0x10b35860 // FUNCTION: SHH360 0x82e1ec48
 	m_defaultCategory.Set(_sqcat_walk);
 	m_defaultCategory.Set(_sqcat_looped);
 	m_defaultCategory.Set(_sqcat_smoothinterp);
@@ -134,15 +134,15 @@ SCRIPT_SEQUENCE_EVENTS(seq_Knife_OmniNavB) // FUNCTION: SHH 0x10b358b0 // FUNCTI
 	SCRIPT_SEQUENCE_EVENT(seq_Knife_OmniNavB, char_script_Human, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10b35950 // FUNCTION: SHH360 0x82e1b790
 SCRIPT_SEQUENCE_TICK(seq_Knife_OmniNavB, char_script_Human) // FUNCTION: SHH 0x10b35970 // FUNCTION: SHH360 0x82e1b798
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Knife_OmniNavB)
+SCRIPT_SEQUENCE_INSTANCE(seq_Knife_OmniNavB) // FUNCTION: SHH360 0x82e23050
 
 
 
 
 short sq_idx_Knife_TurnL;
-SCRIPT_SEQUENCE(seq_Knife_TurnL, char_script_Human, "Knife_TurnL", sq_idx_Knife_TurnL) // FUNCTION: SHH 0x10b359a0 // STUB: SHH360 0x82e230a0
+SCRIPT_SEQUENCE(seq_Knife_TurnL, char_script_Human, "Knife_TurnL", sq_idx_Knife_TurnL) // FUNCTION: SHH 0x10b359a0 // FUNCTION: SHH360 0x82e230a0
 
-SCRIPT_SEQUENCE_INIT(seq_Knife_TurnL) // FUNCTION: SHH 0x10b359f0 // STUB: SHH360 0x82e1ed30
+SCRIPT_SEQUENCE_INIT(seq_Knife_TurnL) // FUNCTION: SHH 0x10b359f0 // FUNCTION: SHH360 0x82e1ed30
 	m_defaultCategory.Set(_sqcat_idle);
 	m_defaultCategory.Set(_sqcat_looped);
 	m_defaultCategory.Set(_sqcat_smoothinterp);
@@ -160,14 +160,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_Knife_TurnL) // FUNCTION: SHH 0x10b35a30 // FUNCTION:
 	SCRIPT_SEQUENCE_EVENT(seq_Knife_TurnL, char_script_Human, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10b35b70 // FUNCTION: SHH360 0x82e1b7d8
 SCRIPT_SEQUENCE_TICK(seq_Knife_TurnL, char_script_Human) // FUNCTION: SHH 0x10b35b90 // FUNCTION: SHH360 0x82e1b7e0
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Knife_TurnL)
+SCRIPT_SEQUENCE_INSTANCE(seq_Knife_TurnL) // FUNCTION: SHH360 0x82e23108
 
 
 
 short sq_idx_Knife_TurnR;
-SCRIPT_SEQUENCE(seq_Knife_TurnR, char_script_Human, "Knife_TurnR", sq_idx_Knife_TurnR) // FUNCTION: SHH 0x10b35bc0 // STUB: SHH360 0x82e23158
+SCRIPT_SEQUENCE(seq_Knife_TurnR, char_script_Human, "Knife_TurnR", sq_idx_Knife_TurnR) // FUNCTION: SHH 0x10b35bc0 // FUNCTION: SHH360 0x82e23158
 
-SCRIPT_SEQUENCE_INIT(seq_Knife_TurnR) // FUNCTION: SHH 0x10b35c10 // STUB: SHH360 0x82e1ee40
+SCRIPT_SEQUENCE_INIT(seq_Knife_TurnR) // FUNCTION: SHH 0x10b35c10 // FUNCTION: SHH360 0x82e1ee40
 	m_defaultCategory.Set(_sqcat_idle);
 	m_defaultCategory.Set(_sqcat_looped);
 	m_defaultCategory.Set(_sqcat_smoothinterp);
@@ -185,15 +185,15 @@ SCRIPT_SEQUENCE_EVENTS(seq_Knife_TurnR) // FUNCTION: SHH 0x10b35c50 // FUNCTION:
 	SCRIPT_SEQUENCE_EVENT(seq_Knife_TurnR, char_script_Human, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10b35d90 // FUNCTION: SHH360 0x82e1b820
 SCRIPT_SEQUENCE_TICK(seq_Knife_TurnR, char_script_Human) // FUNCTION: SHH 0x10b35db0 // FUNCTION: SHH360 0x82e1b828
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Knife_TurnR)
+SCRIPT_SEQUENCE_INSTANCE(seq_Knife_TurnR) // FUNCTION: SHH360 0x82e231c0
 
 
 
 
 short sq_idx_Knife_Omni_Stalk;
-SCRIPT_SEQUENCE(seq_Knife_Omni_Stalk, char_script_Human, "Knife_Omni_Stalk", sq_idx_Knife_Omni_Stalk) // FUNCTION: SHH 0x10b35de0 // STUB: SHH360 0x82e23210
+SCRIPT_SEQUENCE(seq_Knife_Omni_Stalk, char_script_Human, "Knife_Omni_Stalk", sq_idx_Knife_Omni_Stalk) // FUNCTION: SHH 0x10b35de0 // FUNCTION: SHH360 0x82e23210
 
-SCRIPT_SEQUENCE_INIT(seq_Knife_Omni_Stalk) // FUNCTION: SHH 0x10b35e30 // STUB: SHH360 0x82e1ef50
+SCRIPT_SEQUENCE_INIT(seq_Knife_Omni_Stalk) // FUNCTION: SHH 0x10b35e30 // FUNCTION: SHH360 0x82e1ef50
 	m_defaultCategory.Set(_sqcat_stalk);
 	m_defaultCategory.Set(_sqcat_looped);
 
@@ -205,15 +205,15 @@ SCRIPT_SEQUENCE_EVENTS(seq_Knife_Omni_Stalk) // FUNCTION: SHH 0x10b35e70 // FUNC
 	SCRIPT_SEQUENCE_EVENT(seq_Knife_Omni_Stalk, char_script_Human, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10b35f10 // FUNCTION: SHH360 0x82e1b838
 SCRIPT_SEQUENCE_TICK(seq_Knife_Omni_Stalk, char_script_Human) // FUNCTION: SHH 0x10b35f30 // FUNCTION: SHH360 0x82e1b840
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Knife_Omni_Stalk)
+SCRIPT_SEQUENCE_INSTANCE(seq_Knife_Omni_Stalk) // FUNCTION: SHH360 0x82e23278
 
 
 
 
 short sq_idx_Knife_TurnL_Stalk;
-SCRIPT_SEQUENCE(seq_Knife_TurnL_Stalk, char_script_Human, "Knife_TurnL_Stalk", sq_idx_Knife_TurnL_Stalk) // FUNCTION: SHH 0x10b35f60 // STUB: SHH360 0x82e232c8
+SCRIPT_SEQUENCE(seq_Knife_TurnL_Stalk, char_script_Human, "Knife_TurnL_Stalk", sq_idx_Knife_TurnL_Stalk) // FUNCTION: SHH 0x10b35f60 // FUNCTION: SHH360 0x82e232c8
 
-SCRIPT_SEQUENCE_INIT(seq_Knife_TurnL_Stalk) // FUNCTION: SHH 0x10b35fb0 // STUB: SHH360 0x82e1f028
+SCRIPT_SEQUENCE_INIT(seq_Knife_TurnL_Stalk) // FUNCTION: SHH 0x10b35fb0 // FUNCTION: SHH360 0x82e1f028
 	m_defaultCategory.Set(_sqcat_idle);
 	m_defaultCategory.Set(_sqcat_looped);
 	m_defaultCategory.Set(_sqcat_smoothinterp);
@@ -231,14 +231,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_Knife_TurnL_Stalk) // FUNCTION: SHH 0x10b35ff0 // FUN
 	SCRIPT_SEQUENCE_EVENT(seq_Knife_TurnL_Stalk, char_script_Human, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10b36130 // FUNCTION: SHH360 0x82e1b880
 SCRIPT_SEQUENCE_TICK(seq_Knife_TurnL_Stalk, char_script_Human) // FUNCTION: SHH 0x10b36150 // FUNCTION: SHH360 0x82e1b888
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Knife_TurnL_Stalk)
+SCRIPT_SEQUENCE_INSTANCE(seq_Knife_TurnL_Stalk) // FUNCTION: SHH360 0x82e23330
 
 
 
 short sq_idx_Knife_TurnR_Stalk;
-SCRIPT_SEQUENCE(seq_Knife_TurnR_Stalk, char_script_Human, "Knife_TurnR_Stalk", sq_idx_Knife_TurnR_Stalk) // FUNCTION: SHH 0x10b36180 // STUB: SHH360 0x82e23380
+SCRIPT_SEQUENCE(seq_Knife_TurnR_Stalk, char_script_Human, "Knife_TurnR_Stalk", sq_idx_Knife_TurnR_Stalk) // FUNCTION: SHH 0x10b36180 // FUNCTION: SHH360 0x82e23380
 
-SCRIPT_SEQUENCE_INIT(seq_Knife_TurnR_Stalk) // FUNCTION: SHH 0x10b361d0 // STUB: SHH360 0x82e1f138
+SCRIPT_SEQUENCE_INIT(seq_Knife_TurnR_Stalk) // FUNCTION: SHH 0x10b361d0 // FUNCTION: SHH360 0x82e1f138
 	m_defaultCategory.Set(_sqcat_idle);
 	m_defaultCategory.Set(_sqcat_looped);
 	m_defaultCategory.Set(_sqcat_smoothinterp);
@@ -256,7 +256,7 @@ SCRIPT_SEQUENCE_EVENTS(seq_Knife_TurnR_Stalk) // FUNCTION: SHH 0x10b36210 // FUN
 	SCRIPT_SEQUENCE_EVENT(seq_Knife_TurnR_Stalk, char_script_Human, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10b36350 // FUNCTION: SHH360 0x82e1b8c8
 SCRIPT_SEQUENCE_TICK(seq_Knife_TurnR_Stalk, char_script_Human) // FUNCTION: SHH 0x10b36370 // FUNCTION: SHH360 0x82e1b8d0
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Knife_TurnR_Stalk)
+SCRIPT_SEQUENCE_INSTANCE(seq_Knife_TurnR_Stalk) // FUNCTION: SHH360 0x82e233e8
 
 
 
@@ -267,9 +267,9 @@ SCRIPT_SEQUENCE_INSTANCE(seq_Knife_TurnR_Stalk)
 
 
 short sq_idx_Knife_Equip;
-SCRIPT_SEQUENCE(seq_Knife_Equip, char_script_Human, "Knife_Equip", sq_idx_Knife_Equip) // FUNCTION: SHH 0x10b363a0 // STUB: SHH360 0x82e23438
+SCRIPT_SEQUENCE(seq_Knife_Equip, char_script_Human, "Knife_Equip", sq_idx_Knife_Equip) // FUNCTION: SHH 0x10b363a0 // FUNCTION: SHH360 0x82e23438
 
-SCRIPT_SEQUENCE_INIT(seq_Knife_Equip) // FUNCTION: SHH 0x10b363f0 // STUB: SHH360 0x82e1f248
+SCRIPT_SEQUENCE_INIT(seq_Knife_Equip) // FUNCTION: SHH 0x10b363f0 // FUNCTION: SHH360 0x82e1f248
 	m_defaultCategory.Set(_sqcat_idle);
 
 	m_animName = "ALX_Knife_Draw";
@@ -280,14 +280,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_Knife_Equip) // FUNCTION: SHH 0x10b36430 // FUNCTION:
 	SCRIPT_SEQUENCE_EVENT(seq_Knife_Equip, char_script_Human, TFrameRangeCondition condition(2, 5, -1), ) // FUNCTION: SHH 0x10b365f0 // FUNCTION: SHH360 0x82e1b908
 SCRIPT_SEQUENCE_TICK(seq_Knife_Equip, char_script_Human) // FUNCTION: SHH 0x10b36610 // FUNCTION: SHH360 0x82e1b910
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Knife_Equip)
+SCRIPT_SEQUENCE_INSTANCE(seq_Knife_Equip) // FUNCTION: SHH360 0x82e234a0
 
 
 
 short sq_idx_Knife_Pack;
-SCRIPT_SEQUENCE(seq_Knife_Pack, char_script_Human, "Knife_Pack", sq_idx_Knife_Pack) // FUNCTION: SHH 0x10b36640 // STUB: SHH360 0x82e234f0
+SCRIPT_SEQUENCE(seq_Knife_Pack, char_script_Human, "Knife_Pack", sq_idx_Knife_Pack) // FUNCTION: SHH 0x10b36640 // FUNCTION: SHH360 0x82e234f0
 
-SCRIPT_SEQUENCE_INIT(seq_Knife_Pack) // FUNCTION: SHH 0x10b36690 // STUB: SHH360 0x82e1f3a8
+SCRIPT_SEQUENCE_INIT(seq_Knife_Pack) // FUNCTION: SHH 0x10b36690 // FUNCTION: SHH360 0x82e1f3a8
 	m_defaultCategory.Set(_sqcat_idle);
 
 	m_animName = "ALX_Knife_Stow";
@@ -298,7 +298,7 @@ SCRIPT_SEQUENCE_EVENTS(seq_Knife_Pack) // FUNCTION: SHH 0x10b366d0 // FUNCTION: 
 	SCRIPT_SEQUENCE_EVENT(seq_Knife_Pack, char_script_Human, TFrameRangeCondition condition(0, 5, -1), ) // FUNCTION: SHH 0x10b367d0 // FUNCTION: SHH360 0x82e1b940
 SCRIPT_SEQUENCE_TICK(seq_Knife_Pack, char_script_Human) // FUNCTION: SHH 0x10b367f0 // FUNCTION: SHH360 0x82e1b948
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Knife_Pack)
+SCRIPT_SEQUENCE_INSTANCE(seq_Knife_Pack) // FUNCTION: SHH360 0x82e23558
 
 
 
@@ -309,9 +309,9 @@ SCRIPT_SEQUENCE_INSTANCE(seq_Knife_Pack)
 
 
 short sq_idx_Knife_Ground_Slash;
-SCRIPT_SEQUENCE(seq_Knife_Ground_Slash, char_script_Human, "Knife_Ground_Slash", sq_idx_Knife_Ground_Slash) // FUNCTION: SHH 0x10b36820 // STUB: SHH360 0x82e235a8
+SCRIPT_SEQUENCE(seq_Knife_Ground_Slash, char_script_Human, "Knife_Ground_Slash", sq_idx_Knife_Ground_Slash) // FUNCTION: SHH 0x10b36820 // FUNCTION: SHH360 0x82e235a8
 
-SCRIPT_SEQUENCE_INIT(seq_Knife_Ground_Slash) // FUNCTION: SHH 0x10b36870 // STUB: SHH360 0x82e1f498
+SCRIPT_SEQUENCE_INIT(seq_Knife_Ground_Slash) // FUNCTION: SHH 0x10b36870 // FUNCTION: SHH360 0x82e1f498
 	m_defaultCategory.Set(_sqcat_attack);
 	m_defaultCategory.Set(_sqcat_lightAttack);
 	m_defaultCategory.Set(_sqcat_groundAttack);
@@ -342,14 +342,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_Knife_Ground_Slash) // FUNCTION: SHH 0x10b368d0 // FU
 	SCRIPT_SEQUENCE_EVENT(seq_Knife_Ground_Slash, char_script_Human, TFrameRangeCondition condition(19, -1, -1), ) // FUNCTION: SHH 0x10b36ce0 // FUNCTION: SHH360 0x82e1b9b8
 SCRIPT_SEQUENCE_TICK(seq_Knife_Ground_Slash, char_script_Human) // FUNCTION: SHH 0x10b36d00 // FUNCTION: SHH360 0x82e1b9c0
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Knife_Ground_Slash)
+SCRIPT_SEQUENCE_INSTANCE(seq_Knife_Ground_Slash) // FUNCTION: SHH360 0x82e23610
 
 
 
 short sq_idx_Knife_Ground_Slash_Heavy;
-SCRIPT_SEQUENCE(seq_Knife_Ground_Slash_Heavy, char_script_Human, "Knife_Ground_Slash_Heavy", sq_idx_Knife_Ground_Slash_Heavy) // FUNCTION: SHH 0x10b36d30 // STUB: SHH360 0x82e23660
+SCRIPT_SEQUENCE(seq_Knife_Ground_Slash_Heavy, char_script_Human, "Knife_Ground_Slash_Heavy", sq_idx_Knife_Ground_Slash_Heavy) // FUNCTION: SHH 0x10b36d30 // FUNCTION: SHH360 0x82e23660
 
-SCRIPT_SEQUENCE_INIT(seq_Knife_Ground_Slash_Heavy) // FUNCTION: SHH 0x10b36d80 // STUB: SHH360 0x82e1f768
+SCRIPT_SEQUENCE_INIT(seq_Knife_Ground_Slash_Heavy) // FUNCTION: SHH 0x10b36d80 // FUNCTION: SHH360 0x82e1f768
 	m_defaultCategory.Set(_sqcat_attack);
 	m_defaultCategory.Set(_sqcat_heavyAttack);
 	m_defaultCategory.Set(_sqcat_groundAttack);
@@ -392,15 +392,15 @@ SCRIPT_SEQUENCE_TICK(seq_Knife_Ground_Slash_Heavy, char_script_Human) // FUNCTIO
 	}
 
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Knife_Ground_Slash_Heavy)
+SCRIPT_SEQUENCE_INSTANCE(seq_Knife_Ground_Slash_Heavy) // FUNCTION: SHH360 0x82e236c8
 
 
 
 
 short sq_idx_Knife_Tail_Slash;
-SCRIPT_SEQUENCE(seq_Knife_Tail_Slash, char_script_Human, "Knife_Tail_Slash", sq_idx_Knife_Tail_Slash) // FUNCTION: SHH 0x10b370f0 // STUB: SHH360 0x82e23718
+SCRIPT_SEQUENCE(seq_Knife_Tail_Slash, char_script_Human, "Knife_Tail_Slash", sq_idx_Knife_Tail_Slash) // FUNCTION: SHH 0x10b370f0 // FUNCTION: SHH360 0x82e23718
 
-SCRIPT_SEQUENCE_INIT(seq_Knife_Tail_Slash) // FUNCTION: SHH 0x10b37140 // STUB: SHH360 0x82e1f8e0
+SCRIPT_SEQUENCE_INIT(seq_Knife_Tail_Slash) // FUNCTION: SHH 0x10b37140 // FUNCTION: SHH360 0x82e1f8e0
 	m_defaultCategory.Set(_sqcat_attack);
 	m_defaultCategory.Set(_sqcat_lightAttack);
 	m_defaultCategory.Set(_sqcat_groundAttack);
@@ -431,14 +431,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_Knife_Tail_Slash) // FUNCTION: SHH 0x10b371a0 // FUNC
 	SCRIPT_SEQUENCE_EVENT(seq_Knife_Tail_Slash, char_script_Human, TFrameRangeCondition condition(19, -1, -1), ) // FUNCTION: SHH 0x10b375d0 // FUNCTION: SHH360 0x82e1bcf8
 SCRIPT_SEQUENCE_TICK(seq_Knife_Tail_Slash, char_script_Human) // FUNCTION: SHH 0x10b375f0 // FUNCTION: SHH360 0x82e1bd00
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Knife_Tail_Slash)
+SCRIPT_SEQUENCE_INSTANCE(seq_Knife_Tail_Slash) // FUNCTION: SHH360 0x82e23780
 
 
 
 short sq_idx_Knife_Tail_Slash_Heavy;
-SCRIPT_SEQUENCE(seq_Knife_Tail_Slash_Heavy, char_script_Human, "Knife_Tail_Slash_Heavy", sq_idx_Knife_Tail_Slash_Heavy) // FUNCTION: SHH 0x10b37620 // STUB: SHH360 0x82e237d0
+SCRIPT_SEQUENCE(seq_Knife_Tail_Slash_Heavy, char_script_Human, "Knife_Tail_Slash_Heavy", sq_idx_Knife_Tail_Slash_Heavy) // FUNCTION: SHH 0x10b37620 // FUNCTION: SHH360 0x82e237d0
 
-SCRIPT_SEQUENCE_INIT(seq_Knife_Tail_Slash_Heavy) // FUNCTION: SHH 0x10b37670 // STUB: SHH360 0x82e1fbb0
+SCRIPT_SEQUENCE_INIT(seq_Knife_Tail_Slash_Heavy) // FUNCTION: SHH 0x10b37670 // FUNCTION: SHH360 0x82e1fbb0
 	m_defaultCategory.Set(_sqcat_attack);
 	m_defaultCategory.Set(_sqcat_heavyAttack);
 	m_defaultCategory.Set(_sqcat_groundAttack);
@@ -481,7 +481,7 @@ SCRIPT_SEQUENCE_TICK(seq_Knife_Tail_Slash_Heavy, char_script_Human) // FUNCTION:
 	}
 
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Knife_Tail_Slash_Heavy)
+SCRIPT_SEQUENCE_INSTANCE(seq_Knife_Tail_Slash_Heavy) // FUNCTION: SHH360 0x82e23838
 
 
 
@@ -489,9 +489,9 @@ SCRIPT_SEQUENCE_INSTANCE(seq_Knife_Tail_Slash_Heavy)
 
 
 short sq_idx_Knife_GroundStomp;
-SCRIPT_SEQUENCE(seq_Knife_GroundStomp, char_script_Human, "Knife_GroundStomp", sq_idx_Knife_GroundStomp) // FUNCTION: SHH 0x10b379e0 // STUB: SHH360 0x82e23888
+SCRIPT_SEQUENCE(seq_Knife_GroundStomp, char_script_Human, "Knife_GroundStomp", sq_idx_Knife_GroundStomp) // FUNCTION: SHH 0x10b379e0 // FUNCTION: SHH360 0x82e23888
 
-SCRIPT_SEQUENCE_INIT(seq_Knife_GroundStomp) // FUNCTION: SHH 0x10b37a30 // STUB: SHH360 0x82e1fd28
+SCRIPT_SEQUENCE_INIT(seq_Knife_GroundStomp) // FUNCTION: SHH 0x10b37a30 // FUNCTION: SHH360 0x82e1fd28
 	m_defaultCategory.Set(_sqcat_attack);
 	m_defaultCategory.Set(_sqcat_groundAttack);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
@@ -520,7 +520,7 @@ SCRIPT_SEQUENCE_EVENTS(seq_Knife_GroundStomp) // FUNCTION: SHH 0x10b37a70 // FUN
 	SCRIPT_SEQUENCE_EVENT(seq_Knife_GroundStomp, char_script_Human, TFrameRangeCondition condition(27, -1, -1), ) // FUNCTION: SHH 0x10b37f00 // FUNCTION: SHH360 0x82e1c0f8
 SCRIPT_SEQUENCE_TICK(seq_Knife_GroundStomp, char_script_Human) // FUNCTION: SHH 0x10b37f20 // FUNCTION: SHH360 0x82e1c100
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Knife_GroundStomp)
+SCRIPT_SEQUENCE_INSTANCE(seq_Knife_GroundStomp) // FUNCTION: SHH360 0x82e238f0
 
 
 
@@ -528,9 +528,9 @@ SCRIPT_SEQUENCE_INSTANCE(seq_Knife_GroundStomp)
 
 
 short sq_idx_Knife_Opener;
-SCRIPT_SEQUENCE(seq_Knife_Opener, char_script_Human, "Knife_Opener", sq_idx_Knife_Opener) // FUNCTION: SHH 0x10b37f50 // STUB: SHH360 0x82e23940
+SCRIPT_SEQUENCE(seq_Knife_Opener, char_script_Human, "Knife_Opener", sq_idx_Knife_Opener) // FUNCTION: SHH 0x10b37f50 // FUNCTION: SHH360 0x82e23940
 
-SCRIPT_SEQUENCE_INIT(seq_Knife_Opener) // FUNCTION: SHH 0x10b37fa0 // STUB: SHH360 0x82e1ffe0
+SCRIPT_SEQUENCE_INIT(seq_Knife_Opener) // FUNCTION: SHH 0x10b37fa0 // FUNCTION: SHH360 0x82e1ffe0
 	m_defaultCategory.Set(_sqcat_attack);
 	m_defaultCategory.Set(_sqcat_leftAttack);
 	m_defaultCategory.Set(_sqcat_lightAttack);
@@ -582,14 +582,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_Knife_Opener) // FUNCTION: SHH 0x10b38010 // FUNCTION
 SCRIPT_SEQUENCE_TICK(seq_Knife_Opener, char_script_Human) // FUNCTION: SHH 0x10b386a0 // FUNCTION: SHH360 0x82e1c400
 	c.Melee_OfferPerfectDefense("Dodge_L", 14, -1, 15);
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Knife_Opener)
+SCRIPT_SEQUENCE_INSTANCE(seq_Knife_Opener) // FUNCTION: SHH360 0x82e239a8
 
 
 
 short sq_idx_Knife_Combo2;
-SCRIPT_SEQUENCE(seq_Knife_Combo2, char_script_Human, "Knife_Combo2", sq_idx_Knife_Combo2) // FUNCTION: SHH 0x10b386e0 // STUB: SHH360 0x82e239f8
+SCRIPT_SEQUENCE(seq_Knife_Combo2, char_script_Human, "Knife_Combo2", sq_idx_Knife_Combo2) // FUNCTION: SHH 0x10b386e0 // FUNCTION: SHH360 0x82e239f8
 
-SCRIPT_SEQUENCE_INIT(seq_Knife_Combo2) // FUNCTION: SHH 0x10b38730 // STUB: SHH360 0x82e20368
+SCRIPT_SEQUENCE_INIT(seq_Knife_Combo2) // FUNCTION: SHH 0x10b38730 // FUNCTION: SHH360 0x82e20368
 	m_defaultCategory.Set(_sqcat_attack);
 	m_defaultCategory.Set(_sqcat_rightAttack);
 	m_defaultCategory.Set(_sqcat_lightAttack);
@@ -641,14 +641,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_Knife_Combo2) // FUNCTION: SHH 0x10b38790 // FUNCTION
 SCRIPT_SEQUENCE_TICK(seq_Knife_Combo2, char_script_Human) // FUNCTION: SHH 0x10b38eb0 // FUNCTION: SHH360 0x82e1c768
 	c.Melee_OfferPerfectDefense("Dodge_R", 14, -1, 15);
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Knife_Combo2)
+SCRIPT_SEQUENCE_INSTANCE(seq_Knife_Combo2) // FUNCTION: SHH360 0x82e23a60
 
 
 
 short sq_idx_Knife_Combo3;
-SCRIPT_SEQUENCE(seq_Knife_Combo3, char_script_Human, "Knife_Combo3", sq_idx_Knife_Combo3) // FUNCTION: SHH 0x10b38ef0 // STUB: SHH360 0x82e23ab0
+SCRIPT_SEQUENCE(seq_Knife_Combo3, char_script_Human, "Knife_Combo3", sq_idx_Knife_Combo3) // FUNCTION: SHH 0x10b38ef0 // FUNCTION: SHH360 0x82e23ab0
 
-SCRIPT_SEQUENCE_INIT(seq_Knife_Combo3) // FUNCTION: SHH 0x10b38f40 // STUB: SHH360 0x82e20730
+SCRIPT_SEQUENCE_INIT(seq_Knife_Combo3) // FUNCTION: SHH 0x10b38f40 // FUNCTION: SHH360 0x82e20730
 	m_defaultCategory.Set(_sqcat_attack);
 	m_defaultCategory.Set(_sqcat_downAttack);
 	m_defaultCategory.Set(_sqcat_lightAttack);
@@ -696,14 +696,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_Knife_Combo3) // FUNCTION: SHH 0x10b38fa0 // FUNCTION
 SCRIPT_SEQUENCE_TICK(seq_Knife_Combo3, char_script_Human) // FUNCTION: SHH 0x10b39680 // FUNCTION: SHH360 0x82e1ca70
 	c.Melee_OfferPerfectDefense("Dodge_L", 14, -1, 15);
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Knife_Combo3)
+SCRIPT_SEQUENCE_INSTANCE(seq_Knife_Combo3) // FUNCTION: SHH360 0x82e23b18
 
 
 
 short sq_idx_Knife_Ender1;
-SCRIPT_SEQUENCE(seq_Knife_Ender1, char_script_Human, "Knife_Ender1", sq_idx_Knife_Ender1) // FUNCTION: SHH 0x10b396c0 // STUB: SHH360 0x82e23b68
+SCRIPT_SEQUENCE(seq_Knife_Ender1, char_script_Human, "Knife_Ender1", sq_idx_Knife_Ender1) // FUNCTION: SHH 0x10b396c0 // FUNCTION: SHH360 0x82e23b68
 
-SCRIPT_SEQUENCE_INIT(seq_Knife_Ender1) // FUNCTION: SHH 0x10b39710 // STUB: SHH360 0x82e20af0
+SCRIPT_SEQUENCE_INIT(seq_Knife_Ender1) // FUNCTION: SHH 0x10b39710 // FUNCTION: SHH360 0x82e20af0
 	m_defaultCategory.Set(_sqcat_attack);
 	m_defaultCategory.Set(_sqcat_heavyAttack);
 	m_defaultCategory.Set(_sqcat_openerAttack);
@@ -752,14 +752,14 @@ SCRIPT_SEQUENCE_TICK(seq_Knife_Ender1, char_script_Human) // FUNCTION: SHH 0x10b
 	}
 
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Knife_Ender1)
+SCRIPT_SEQUENCE_INSTANCE(seq_Knife_Ender1) // FUNCTION: SHH360 0x82e23bd0
 
 
 
 short sq_idx_Knife_Ender2;
-SCRIPT_SEQUENCE(seq_Knife_Ender2, char_script_Human, "Knife_Ender2", sq_idx_Knife_Ender2) // FUNCTION: SHH 0x10b39ac0 // STUB: SHH360 0x82e23c20
+SCRIPT_SEQUENCE(seq_Knife_Ender2, char_script_Human, "Knife_Ender2", sq_idx_Knife_Ender2) // FUNCTION: SHH 0x10b39ac0 // FUNCTION: SHH360 0x82e23c20
 
-SCRIPT_SEQUENCE_INIT(seq_Knife_Ender2) // FUNCTION: SHH 0x10b39b10 // STUB: SHH360 0x82e20c18
+SCRIPT_SEQUENCE_INIT(seq_Knife_Ender2) // FUNCTION: SHH 0x10b39b10 // FUNCTION: SHH360 0x82e20c18
 	m_defaultCategory.Set(_sqcat_attack);
 	m_defaultCategory.Set(_sqcat_downAttack);
 	m_defaultCategory.Set(_sqcat_heavyAttack);
@@ -803,14 +803,14 @@ SCRIPT_SEQUENCE_TICK(seq_Knife_Ender2, char_script_Human) // FUNCTION: SHH 0x10b
 	}
 
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Knife_Ender2)
+SCRIPT_SEQUENCE_INSTANCE(seq_Knife_Ender2) // FUNCTION: SHH360 0x82e23c88
 
 
 
 short sq_idx_Knife_Ender3;
-SCRIPT_SEQUENCE(seq_Knife_Ender3, char_script_Human, "Knife_Ender3", sq_idx_Knife_Ender3) // FUNCTION: SHH 0x10b39e80 // STUB: SHH360 0x82e23cd8
+SCRIPT_SEQUENCE(seq_Knife_Ender3, char_script_Human, "Knife_Ender3", sq_idx_Knife_Ender3) // FUNCTION: SHH 0x10b39e80 // FUNCTION: SHH360 0x82e23cd8
 
-SCRIPT_SEQUENCE_INIT(seq_Knife_Ender3) // FUNCTION: SHH 0x10b39ed0 // STUB: SHH360 0x82e20d40
+SCRIPT_SEQUENCE_INIT(seq_Knife_Ender3) // FUNCTION: SHH 0x10b39ed0 // FUNCTION: SHH360 0x82e20d40
 	m_defaultCategory.Set(_sqcat_attack);
 	m_defaultCategory.Set(_sqcat_upAttack);
 	m_defaultCategory.Set(_sqcat_heavyAttack);
@@ -854,14 +854,14 @@ SCRIPT_SEQUENCE_TICK(seq_Knife_Ender3, char_script_Human) // FUNCTION: SHH 0x10b
 	}
 
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Knife_Ender3)
+SCRIPT_SEQUENCE_INSTANCE(seq_Knife_Ender3) // FUNCTION: SHH360 0x82e23d40
 
 
 
 short sq_idx_Knife_Ender4;
-SCRIPT_SEQUENCE(seq_Knife_Ender4, char_script_Human, "Knife_Ender4", sq_idx_Knife_Ender4) // FUNCTION: SHH 0x10b3a240 // STUB: SHH360 0x82e23d90
+SCRIPT_SEQUENCE(seq_Knife_Ender4, char_script_Human, "Knife_Ender4", sq_idx_Knife_Ender4) // FUNCTION: SHH 0x10b3a240 // FUNCTION: SHH360 0x82e23d90
 
-SCRIPT_SEQUENCE_INIT(seq_Knife_Ender4) // FUNCTION: SHH 0x10b3a290 // STUB: SHH360 0x82e20e68
+SCRIPT_SEQUENCE_INIT(seq_Knife_Ender4) // FUNCTION: SHH 0x10b3a290 // FUNCTION: SHH360 0x82e20e68
 	m_defaultCategory.Set(_sqcat_attack);
 	m_defaultCategory.Set(_sqcat_rightAttack);
 	m_defaultCategory.Set(_sqcat_heavyAttack);
@@ -905,7 +905,7 @@ SCRIPT_SEQUENCE_TICK(seq_Knife_Ender4, char_script_Human) // FUNCTION: SHH 0x10b
 	}
 
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Knife_Ender4)
+SCRIPT_SEQUENCE_INSTANCE(seq_Knife_Ender4) // FUNCTION: SHH360 0x82e23df8
 
 
 
@@ -925,9 +925,9 @@ SCRIPT_SEQUENCE_INSTANCE(seq_Knife_Ender4)
 
 
 short sq_idx_Knife_Dodge_Duck;
-SCRIPT_SEQUENCE(seq_Knife_Dodge_Duck, char_script_Human, "Knife_Dodge_Duck", sq_idx_Knife_Dodge_Duck) // FUNCTION: SHH 0x10b3a600 // STUB: SHH360 0x82e23e48
+SCRIPT_SEQUENCE(seq_Knife_Dodge_Duck, char_script_Human, "Knife_Dodge_Duck", sq_idx_Knife_Dodge_Duck) // FUNCTION: SHH 0x10b3a600 // FUNCTION: SHH360 0x82e23e48
 
-SCRIPT_SEQUENCE_INIT(seq_Knife_Dodge_Duck) // FUNCTION: SHH 0x10b3a650 // STUB: SHH360 0x82e20f90
+SCRIPT_SEQUENCE_INIT(seq_Knife_Dodge_Duck) // FUNCTION: SHH 0x10b3a650 // FUNCTION: SHH360 0x82e20f90
 	m_defaultCategory.Set(_sqcat_dodge);
 	m_defaultCategory.Set(_sqcat_attack);
 	m_defaultCategory.Set(_sqcat_upAttack);
@@ -965,14 +965,14 @@ SCRIPT_SEQUENCE_TICK(seq_Knife_Dodge_Duck, char_script_Human) // FUNCTION: SHH 0
 	{
 		c.Rotate_FaceTarget(c.stalkTarget, 1000.0f, 0, 0.0f);
 	}
-SCRIPT_SEQUENCE_INSTANCE(seq_Knife_Dodge_Duck)
+SCRIPT_SEQUENCE_INSTANCE(seq_Knife_Dodge_Duck) // FUNCTION: SHH360 0x82e23eb0
 
 
 
 short sq_idx_Knife_Dodge_Omni;
-SCRIPT_SEQUENCE(seq_Knife_Dodge_Omni, char_script_Human, "Knife_Dodge_Omni", sq_idx_Knife_Dodge_Omni) // FUNCTION: SHH 0x10b3ac30 // STUB: SHH360 0x82e23f00
+SCRIPT_SEQUENCE(seq_Knife_Dodge_Omni, char_script_Human, "Knife_Dodge_Omni", sq_idx_Knife_Dodge_Omni) // FUNCTION: SHH 0x10b3ac30 // FUNCTION: SHH360 0x82e23f00
 
-SCRIPT_SEQUENCE_INIT(seq_Knife_Dodge_Omni) // FUNCTION: SHH 0x10b3ac80 // STUB: SHH360 0x82e20fe0
+SCRIPT_SEQUENCE_INIT(seq_Knife_Dodge_Omni) // FUNCTION: SHH 0x10b3ac80 // FUNCTION: SHH360 0x82e20fe0
 	m_defaultCategory.Set(_sqcat_dodge);
 	m_defaultCategory.Set(_sqcat_attack);
 	m_defaultCategory.Set(_sqcat_upAttack);
@@ -1006,24 +1006,24 @@ SCRIPT_SEQUENCE_EVENTS(seq_Knife_Dodge_Omni) // FUNCTION: SHH 0x10b3ace0 // FUNC
 	SCRIPT_SEQUENCE_EVENT(seq_Knife_Dodge_Omni, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.BlendFromCommittedState(-1, -1);) // FUNCTION: SHH 0x10b3af10 // FUNCTION: SHH360 0x82e1d6f8
 
 
-	SCRIPT_SEQUENCE_EVENT(seq_Knife_Dodge_Omni, char_script_Human, TFrameRangeCondition condition(0, 9, -1), c.Phys_Nudge(0.0f, 0.0f, (((c.stalkTarget != 0 && c.giCommand_On(7, 0) > 0) ? 1.0f : 0.0f) + 1.0));) // FUNCTION: SHH 0x10b3af40 // STUB: SHH360 0x82e1d708
-
-
+#ifdef _XBOX
+	SCRIPT_SEQUENCE_EVENT(seq_Knife_Dodge_Omni, char_script_Human, TFrameRangeCondition condition(0, 9, -1), c.Phys_Nudge(0.0f, 0.0f, (((c.stalkTarget != 0 && c.giCommand_On(7, 0) > 0) ? 1.0f : 0.0f) + 1.0f));) // FUNCTION: SHH360 0x82e1d708
+#else
+	SCRIPT_SEQUENCE_EVENT(seq_Knife_Dodge_Omni, char_script_Human, TFrameRangeCondition condition(0, 9, -1), c.Phys_Nudge(0.0f, 0.0f, (((c.stalkTarget != 0 && c.giCommand_On(7, 0) > 0) ? 1.0f : 0.0f) + 1.0));) // FUNCTION: SHH 0x10b3af40
+#endif
 	SCRIPT_SEQUENCE_EVENT(seq_Knife_Dodge_Omni, char_script_Human, TFrameRangeCondition condition(10, -1, -1), ) // FUNCTION: SHH 0x10b3afc0 // FUNCTION: SHH360 0x82e1d798
 SCRIPT_SEQUENCE_TICK(seq_Knife_Dodge_Omni, char_script_Human) // FUNCTION: SHH 0x10b3afe0 // FUNCTION: SHH360 0x82e1d7a0
 	c.Melee_DefenseOfferAttacks(15, 45, 4);
 	c.Melee_DefenseOfferEarlyExit(-1);
 	c.Melee_DefenseRotateScaled(false);
-
-SCRIPT_SEQUENCE_INSTANCE(seq_Knife_Dodge_Omni)
-
+SCRIPT_SEQUENCE_INSTANCE(seq_Knife_Dodge_Omni) // FUNCTION: SHH360 0x82e23f68
 
 
 
 short sq_idx_Knife_Dodge_Left;
-SCRIPT_SEQUENCE(seq_Knife_Dodge_Left, char_script_Human, "Knife_Dodge_Left", sq_idx_Knife_Dodge_Left) // FUNCTION: SHH 0x10b3b030 // STUB: SHH360 0x82e23fb8
+SCRIPT_SEQUENCE(seq_Knife_Dodge_Left, char_script_Human, "Knife_Dodge_Left", sq_idx_Knife_Dodge_Left) // FUNCTION: SHH 0x10b3b030 // FUNCTION: SHH360 0x82e23fb8
 
-SCRIPT_SEQUENCE_INIT(seq_Knife_Dodge_Left) // FUNCTION: SHH 0x10b3b080 // STUB: SHH360 0x82e21158
+SCRIPT_SEQUENCE_INIT(seq_Knife_Dodge_Left) // FUNCTION: SHH 0x10b3b080 // FUNCTION: SHH360 0x82e21158
 	m_defaultCategory.Set(_sqcat_dodge);
 	m_defaultCategory.Set(_sqcat_attack);
 	m_defaultCategory.Set(_sqcat_leftAttack);
@@ -1047,27 +1047,27 @@ SCRIPT_SEQUENCE_EVENTS(seq_Knife_Dodge_Left) // FUNCTION: SHH 0x10b3b0e0 // FUNC
 	SCRIPT_SEQUENCE_EVENT(seq_Knife_Dodge_Left, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.BlendFromCommittedState(-1, -1);) // FUNCTION: SHH 0x10b3b3c0 // FUNCTION: SHH360 0x82e1d880
 
 
-	SCRIPT_SEQUENCE_EVENT(seq_Knife_Dodge_Left, char_script_Human, TFrameRangeCondition condition(0, 15, -1), c.Phys_Nudge(-((((c.stalkTarget != 0 && c.giCommand_On(7, 0) > 0) ? 1.0f : 0.0f) + 1.0)), 0.0f, (((c.stalkTarget != 0 && c.giCommand_On(7, 0) > 0 && 1) ? 1.0f : 0.0f) + 0.0));) // FUNCTION: SHH 0x10b3b3f0 // STUB: SHH360 0x82e1d890
-
+#ifdef _XBOX
+	SCRIPT_SEQUENCE_EVENT(seq_Knife_Dodge_Left, char_script_Human, TFrameRangeCondition condition(0, 15, -1), c.Phys_Nudge(-((((c.stalkTarget != 0 && c.giCommand_On(7, 0) > 0) ? 1.0f : 0.0f) + 1.0f)), 0.0f, (((c.stalkTarget != 0 && c.giCommand_On(7, 0) > 0) ? 1.0f : 0.0f) + 0.0f));) // FUNCTION: SHH360 0x82e1d890
+#else
+	SCRIPT_SEQUENCE_EVENT(seq_Knife_Dodge_Left, char_script_Human, TFrameRangeCondition condition(0, 15, -1), c.Phys_Nudge(-((((c.stalkTarget != 0 && c.giCommand_On(7, 0) > 0) ? 1.0f : 0.0f) + 1.0)), 0.0f, (((c.stalkTarget != 0 && c.giCommand_On(7, 0) > 0 && 1) ? 1.0f : 0.0f) + 0.0));) // FUNCTION: SHH 0x10b3b3f0
+#endif
 	SCRIPT_SEQUENCE_EVENT(seq_Knife_Dodge_Left, char_script_Human, TFrameRangeCondition condition(16, 16, 0), c.CurSequence_SetCategory(4, false, -1);) // FUNCTION: SHH 0x10b3b4d0 // FUNCTION: SHH360 0x82e1d958
-
 	SCRIPT_SEQUENCE_EVENT(seq_Knife_Dodge_Left, char_script_Human, TFrameRangeCondition condition(17, 30, -1), ) // FUNCTION: SHH 0x10b3b500 // FUNCTION: SHH360 0x82e1d970
 	SCRIPT_SEQUENCE_EVENT(seq_Knife_Dodge_Left, char_script_Human, TFrameRangeCondition condition(31, 31, 0), c.CurSequence_SetCategory(37, false, -1);) // FUNCTION: SHH 0x10b3b520 // FUNCTION: SHH360 0x82e1d978
-
 	SCRIPT_SEQUENCE_EVENT(seq_Knife_Dodge_Left, char_script_Human, TFrameRangeCondition condition(32, -1, -1), ) // FUNCTION: SHH 0x10b3b550 // FUNCTION: SHH360 0x82e1d990
 SCRIPT_SEQUENCE_TICK(seq_Knife_Dodge_Left, char_script_Human) // FUNCTION: SHH 0x10b3b570 // FUNCTION: SHH360 0x82e1d998
 	c.Melee_DefenseOfferAttacks(15, 45, 4);
 	c.Melee_DefenseOfferEarlyExit(-1);
 	c.Melee_DefenseRotateScaled(false);
-
-SCRIPT_SEQUENCE_INSTANCE(seq_Knife_Dodge_Left)
+SCRIPT_SEQUENCE_INSTANCE(seq_Knife_Dodge_Left) // FUNCTION: SHH360 0x82e24020
 
 
 
 short sq_idx_Knife_Dodge_Right;
-SCRIPT_SEQUENCE(seq_Knife_Dodge_Right, char_script_Human, "Knife_Dodge_Right", sq_idx_Knife_Dodge_Right) // FUNCTION: SHH 0x10b3b5c0 // STUB: SHH360 0x82e24070
+SCRIPT_SEQUENCE(seq_Knife_Dodge_Right, char_script_Human, "Knife_Dodge_Right", sq_idx_Knife_Dodge_Right) // FUNCTION: SHH 0x10b3b5c0 // FUNCTION: SHH360 0x82e24070
 
-SCRIPT_SEQUENCE_INIT(seq_Knife_Dodge_Right) // FUNCTION: SHH 0x10b3b610 // STUB: SHH360 0x82e213a8
+SCRIPT_SEQUENCE_INIT(seq_Knife_Dodge_Right) // FUNCTION: SHH 0x10b3b610 // FUNCTION: SHH360 0x82e213a8
 	m_defaultCategory.Set(_sqcat_dodge);
 	m_defaultCategory.Set(_sqcat_attack);
 	m_defaultCategory.Set(_sqcat_rightAttack);
@@ -1091,27 +1091,27 @@ SCRIPT_SEQUENCE_EVENTS(seq_Knife_Dodge_Right) // FUNCTION: SHH 0x10b3b670 // FUN
 	SCRIPT_SEQUENCE_EVENT(seq_Knife_Dodge_Right, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.BlendFromCommittedState(-1, -1);) // FUNCTION: SHH 0x10b3b950 // FUNCTION: SHH360 0x82e1da78
 
 
-	SCRIPT_SEQUENCE_EVENT(seq_Knife_Dodge_Right, char_script_Human, TFrameRangeCondition condition(0, 15, -1), c.Phys_Nudge((((c.stalkTarget != 0 && c.giCommand_On(7, 0) > 0) ? 1.0f : 0.0f) + 1.0), 0.0f, (((c.stalkTarget != 0 && c.giCommand_On(7, 0) > 0 && 1) ? 1.0f : 0.0f) + 0.0));) // FUNCTION: SHH 0x10b3b980 // STUB: SHH360 0x82e1da88
-
+#ifdef _XBOX
+	SCRIPT_SEQUENCE_EVENT(seq_Knife_Dodge_Right, char_script_Human, TFrameRangeCondition condition(0, 15, -1), c.Phys_Nudge((((c.stalkTarget != 0 && c.giCommand_On(7, 0) > 0) ? 1.0f : 0.0f) + 1.0f), 0.0f, (((c.stalkTarget != 0 && c.giCommand_On(7, 0) > 0) ? 1.0f : 0.0f) + 0.0f));) // FUNCTION: SHH360 0x82e1da88
+#else
+	SCRIPT_SEQUENCE_EVENT(seq_Knife_Dodge_Right, char_script_Human, TFrameRangeCondition condition(0, 15, -1), c.Phys_Nudge((((c.stalkTarget != 0 && c.giCommand_On(7, 0) > 0) ? 1.0f : 0.0f) + 1.0), 0.0f, (((c.stalkTarget != 0 && c.giCommand_On(7, 0) > 0 && 1) ? 1.0f : 0.0f) + 0.0));) // FUNCTION: SHH 0x10b3b980
+#endif
 	SCRIPT_SEQUENCE_EVENT(seq_Knife_Dodge_Right, char_script_Human, TFrameRangeCondition condition(16, 16, 0), c.CurSequence_SetCategory(4, false, -1);) // FUNCTION: SHH 0x10b3ba50 // FUNCTION: SHH360 0x82e1db50
-
 	SCRIPT_SEQUENCE_EVENT(seq_Knife_Dodge_Right, char_script_Human, TFrameRangeCondition condition(17, 29, -1), ) // FUNCTION: SHH 0x10b3ba80 // FUNCTION: SHH360 0x82e1db68
 	SCRIPT_SEQUENCE_EVENT(seq_Knife_Dodge_Right, char_script_Human, TFrameRangeCondition condition(30, 30, 0), c.CurSequence_SetCategory(37, false, -1);) // FUNCTION: SHH 0x10b3baa0 // FUNCTION: SHH360 0x82e1db70
-
 	SCRIPT_SEQUENCE_EVENT(seq_Knife_Dodge_Right, char_script_Human, TFrameRangeCondition condition(31, -1, -1), ) // FUNCTION: SHH 0x10b3bad0 // FUNCTION: SHH360 0x82e1db88
 SCRIPT_SEQUENCE_TICK(seq_Knife_Dodge_Right, char_script_Human) // FUNCTION: SHH 0x10b3baf0 // FUNCTION: SHH360 0x82e1db90
 	c.Melee_DefenseOfferAttacks(15, 45, 4);
 	c.Melee_DefenseOfferEarlyExit(-1);
 	c.Melee_DefenseRotateScaled(false);
-
-SCRIPT_SEQUENCE_INSTANCE(seq_Knife_Dodge_Right)
+SCRIPT_SEQUENCE_INSTANCE(seq_Knife_Dodge_Right) // FUNCTION: SHH360 0x82e240d8
 
 
 
 short sq_idx_Knife_Dodge_Forward;
-SCRIPT_SEQUENCE(seq_Knife_Dodge_Forward, char_script_Human, "Knife_Dodge_Forward", sq_idx_Knife_Dodge_Forward) // FUNCTION: SHH 0x10b3bb40 // STUB: SHH360 0x82e24128
+SCRIPT_SEQUENCE(seq_Knife_Dodge_Forward, char_script_Human, "Knife_Dodge_Forward", sq_idx_Knife_Dodge_Forward) // FUNCTION: SHH 0x10b3bb40 // FUNCTION: SHH360 0x82e24128
 
-SCRIPT_SEQUENCE_INIT(seq_Knife_Dodge_Forward) // FUNCTION: SHH 0x10b3bb90 // STUB: SHH360 0x82e215f8
+SCRIPT_SEQUENCE_INIT(seq_Knife_Dodge_Forward) // FUNCTION: SHH 0x10b3bb90 // FUNCTION: SHH360 0x82e215f8
 	m_defaultCategory.Set(_sqcat_dodge);
 	m_defaultCategory.Set(_sqcat_attack);
 	m_defaultCategory.Set(_sqcat_upAttack);
@@ -1136,28 +1136,28 @@ SCRIPT_SEQUENCE_EVENTS(seq_Knife_Dodge_Forward) // FUNCTION: SHH 0x10b3bbf0 // F
 	SCRIPT_SEQUENCE_EVENT(seq_Knife_Dodge_Forward, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.BlendFromCommittedState(-1, -1);) // FUNCTION: SHH 0x10b3bf30 // FUNCTION: SHH360 0x82e1dc70
 
 
-	SCRIPT_SEQUENCE_EVENT(seq_Knife_Dodge_Forward, char_script_Human, TFrameRangeCondition condition(0, 9, -1), c.Phys_Nudge(0.0f, 0.0f, (((c.stalkTarget != 0 && c.giCommand_On(7, 0) > 0) ? 1.0f : 0.0f) + 1.0));) // FUNCTION: SHH 0x10b3bf60 // STUB: SHH360 0x82e1dc80
-
+#ifdef _XBOX
+	SCRIPT_SEQUENCE_EVENT(seq_Knife_Dodge_Forward, char_script_Human, TFrameRangeCondition condition(0, 9, -1), c.Phys_Nudge(0.0f, 0.0f, (((c.stalkTarget != 0 && c.giCommand_On(7, 0) > 0) ? 1.0f : 0.0f) + 1.0f));) // FUNCTION: SHH360 0x82e1dc80
+#else
+	SCRIPT_SEQUENCE_EVENT(seq_Knife_Dodge_Forward, char_script_Human, TFrameRangeCondition condition(0, 9, -1), c.Phys_Nudge(0.0f, 0.0f, (((c.stalkTarget != 0 && c.giCommand_On(7, 0) > 0) ? 1.0f : 0.0f) + 1.0));) // FUNCTION: SHH 0x10b3bf60
+#endif
 	SCRIPT_SEQUENCE_EVENT(seq_Knife_Dodge_Forward, char_script_Human, TFrameRangeCondition condition(10, 15, -1), ) // FUNCTION: SHH 0x10b3bfe0 // FUNCTION: SHH360 0x82e1dd10
 	SCRIPT_SEQUENCE_EVENT(seq_Knife_Dodge_Forward, char_script_Human, TFrameRangeCondition condition(16, 16, 0), c.CurSequence_SetCategory(4, false, -1);) // FUNCTION: SHH 0x10b3c000 // FUNCTION: SHH360 0x82e1dd18
-
 	SCRIPT_SEQUENCE_EVENT(seq_Knife_Dodge_Forward, char_script_Human, TFrameRangeCondition condition(17, 27, -1), ) // FUNCTION: SHH 0x10b3c030 // FUNCTION: SHH360 0x82e1dd30
 	SCRIPT_SEQUENCE_EVENT(seq_Knife_Dodge_Forward, char_script_Human, TFrameRangeCondition condition(28, 28, 0), c.CurSequence_SetCategory(37, false, -1);) // FUNCTION: SHH 0x10b3c050 // FUNCTION: SHH360 0x82e1dd38
-
 	SCRIPT_SEQUENCE_EVENT(seq_Knife_Dodge_Forward, char_script_Human, TFrameRangeCondition condition(29, -1, -1), ) // FUNCTION: SHH 0x10b3c080 // FUNCTION: SHH360 0x82e1dd50
 SCRIPT_SEQUENCE_TICK(seq_Knife_Dodge_Forward, char_script_Human) // FUNCTION: SHH 0x10b3c0a0 // FUNCTION: SHH360 0x82e1dd58
 	c.Melee_DefenseOfferAttacks(15, 45, 4);
 	c.Melee_DefenseOfferEarlyExit(-1);
 	c.Melee_DefenseRotateScaled(false);
-
-SCRIPT_SEQUENCE_INSTANCE(seq_Knife_Dodge_Forward)
+SCRIPT_SEQUENCE_INSTANCE(seq_Knife_Dodge_Forward) // FUNCTION: SHH360 0x82e24190
 
 
 
 short sq_idx_Knife_Dodge_Back;
-SCRIPT_SEQUENCE(seq_Knife_Dodge_Back, char_script_Human, "Knife_Dodge_Back", sq_idx_Knife_Dodge_Back) // FUNCTION: SHH 0x10b3c0f0 // STUB: SHH360 0x82e241e0
+SCRIPT_SEQUENCE(seq_Knife_Dodge_Back, char_script_Human, "Knife_Dodge_Back", sq_idx_Knife_Dodge_Back) // FUNCTION: SHH 0x10b3c0f0 // FUNCTION: SHH360 0x82e241e0
 
-SCRIPT_SEQUENCE_INIT(seq_Knife_Dodge_Back) // FUNCTION: SHH 0x10b3c140 // STUB: SHH360 0x82e21898
+SCRIPT_SEQUENCE_INIT(seq_Knife_Dodge_Back) // FUNCTION: SHH 0x10b3c140 // FUNCTION: SHH360 0x82e21898
 	m_defaultCategory.Set(_sqcat_dodge);
 	m_defaultCategory.Set(_sqcat_attack);
 	m_defaultCategory.Set(_sqcat_downAttack);
@@ -1181,20 +1181,20 @@ SCRIPT_SEQUENCE_EVENTS(seq_Knife_Dodge_Back) // FUNCTION: SHH 0x10b3c1a0 // FUNC
 	SCRIPT_SEQUENCE_EVENT(seq_Knife_Dodge_Back, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.BlendFromCommittedState(-1, -1);) // FUNCTION: SHH 0x10b3c480 // FUNCTION: SHH360 0x82e1de38
 
 
-	SCRIPT_SEQUENCE_EVENT(seq_Knife_Dodge_Back, char_script_Human, TFrameRangeCondition condition(0, 15, -1), c.Phys_Nudge(0.0f, 0.0f, -((((c.stalkTarget != 0 && c.giCommand_On(7, 0) > 0) ? 1.0f : 0.0f) + 1.0)));) // FUNCTION: SHH 0x10b3c4b0 // STUB: SHH360 0x82e1de48
-
+#ifdef _XBOX
+	SCRIPT_SEQUENCE_EVENT(seq_Knife_Dodge_Back, char_script_Human, TFrameRangeCondition condition(0, 15, -1), c.Phys_Nudge(0.0f, 0.0f, -((((c.stalkTarget != 0 && c.giCommand_On(7, 0) > 0) ? 1.0f : 0.0f) + 1.0f)));) // FUNCTION: SHH360 0x82e1de48
+#else
+	SCRIPT_SEQUENCE_EVENT(seq_Knife_Dodge_Back, char_script_Human, TFrameRangeCondition condition(0, 15, -1), c.Phys_Nudge(0.0f, 0.0f, -((((c.stalkTarget != 0 && c.giCommand_On(7, 0) > 0) ? 1.0f : 0.0f) + 1.0)));) // FUNCTION: SHH 0x10b3c4b0
+#endif
 	SCRIPT_SEQUENCE_EVENT(seq_Knife_Dodge_Back, char_script_Human, TFrameRangeCondition condition(16, 16, 0), c.CurSequence_SetCategory(4, false, -1);) // FUNCTION: SHH 0x10b3c540 // FUNCTION: SHH360 0x82e1ded8
-
 	SCRIPT_SEQUENCE_EVENT(seq_Knife_Dodge_Back, char_script_Human, TFrameRangeCondition condition(17, 29, -1), ) // FUNCTION: SHH 0x10b3c570 // FUNCTION: SHH360 0x82e1def0
 	SCRIPT_SEQUENCE_EVENT(seq_Knife_Dodge_Back, char_script_Human, TFrameRangeCondition condition(30, 30, 0), c.CurSequence_SetCategory(37, false, -1);) // FUNCTION: SHH 0x10b3c590 // FUNCTION: SHH360 0x82e1def8
-
 	SCRIPT_SEQUENCE_EVENT(seq_Knife_Dodge_Back, char_script_Human, TFrameRangeCondition condition(31, -1, -1), ) // FUNCTION: SHH 0x10b3c5c0 // FUNCTION: SHH360 0x82e1df10
 SCRIPT_SEQUENCE_TICK(seq_Knife_Dodge_Back, char_script_Human) // FUNCTION: SHH 0x10b3c5e0 // FUNCTION: SHH360 0x82e1df18
 	c.Melee_DefenseOfferAttacks(15, 45, 4);
 	c.Melee_DefenseOfferEarlyExit(-1);
 	c.Melee_DefenseRotateScaled(false);
-
-SCRIPT_SEQUENCE_INSTANCE(seq_Knife_Dodge_Back)
+SCRIPT_SEQUENCE_INSTANCE(seq_Knife_Dodge_Back) // FUNCTION: SHH360 0x82e24248
 
 
 
@@ -1205,9 +1205,9 @@ SCRIPT_SEQUENCE_INSTANCE(seq_Knife_Dodge_Back)
 
 
 short sq_idx_Knife_Counter_Up;
-SCRIPT_SEQUENCE(seq_Knife_Counter_Up, char_script_Human, "Knife_Counter_Up", sq_idx_Knife_Counter_Up) // FUNCTION: SHH 0x10b3c630 // STUB: SHH360 0x82e24298
+SCRIPT_SEQUENCE(seq_Knife_Counter_Up, char_script_Human, "Knife_Counter_Up", sq_idx_Knife_Counter_Up) // FUNCTION: SHH 0x10b3c630 // FUNCTION: SHH360 0x82e24298
 
-SCRIPT_SEQUENCE_INIT(seq_Knife_Counter_Up) // FUNCTION: SHH 0x10b3c680 // STUB: SHH360 0x82e21ae8
+SCRIPT_SEQUENCE_INIT(seq_Knife_Counter_Up) // FUNCTION: SHH 0x10b3c680 // FUNCTION: SHH360 0x82e21ae8
 	m_defaultCategory.Set(_sqcat_attack);
 	m_defaultCategory.Set(_sqcat_upAttack);
 	m_defaultCategory.Set(_sqcat_dodgeAttack);
@@ -1245,14 +1245,14 @@ SCRIPT_SEQUENCE_TICK(seq_Knife_Counter_Up, char_script_Human) // FUNCTION: SHH 0
 	if (c.stalkTarget != 0 && c.Sequence_GetTick(0) >= 10) { c.Rotate_FaceTarget(c.stalkTarget, 2000.0f, 0, 0.0f); }
 
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Knife_Counter_Up)
+SCRIPT_SEQUENCE_INSTANCE(seq_Knife_Counter_Up) // FUNCTION: SHH360 0x82e24300
 
 
 
 short sq_idx_Knife_Counter_Down;
-SCRIPT_SEQUENCE(seq_Knife_Counter_Down, char_script_Human, "Knife_Counter_Down", sq_idx_Knife_Counter_Down) // FUNCTION: SHH 0x10b3cc90 // STUB: SHH360 0x82e24350
+SCRIPT_SEQUENCE(seq_Knife_Counter_Down, char_script_Human, "Knife_Counter_Down", sq_idx_Knife_Counter_Down) // FUNCTION: SHH 0x10b3cc90 // FUNCTION: SHH360 0x82e24350
 
-SCRIPT_SEQUENCE_INIT(seq_Knife_Counter_Down) // FUNCTION: SHH 0x10b3cce0 // STUB: SHH360 0x82e21b38
+SCRIPT_SEQUENCE_INIT(seq_Knife_Counter_Down) // FUNCTION: SHH 0x10b3cce0 // FUNCTION: SHH360 0x82e21b38
 	m_defaultCategory.Set(_sqcat_attack);
 	m_defaultCategory.Set(_sqcat_downAttack);
 	m_defaultCategory.Set(_sqcat_dodgeAttack);
@@ -1290,14 +1290,14 @@ SCRIPT_SEQUENCE_TICK(seq_Knife_Counter_Down, char_script_Human) // FUNCTION: SHH
 	if (c.stalkTarget != 0 && c.Sequence_GetTick(0) >= 10) { c.Rotate_FaceTarget(c.stalkTarget, 2000.0f, 0, 0.0f); }
 
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Knife_Counter_Down)
+SCRIPT_SEQUENCE_INSTANCE(seq_Knife_Counter_Down) // FUNCTION: SHH360 0x82e243b8
 
 
 
 short sq_idx_Knife_Counter_Left;
-SCRIPT_SEQUENCE(seq_Knife_Counter_Left, char_script_Human, "Knife_Counter_Left", sq_idx_Knife_Counter_Left) // FUNCTION: SHH 0x10b3d2f0 // STUB: SHH360 0x82e24408
+SCRIPT_SEQUENCE(seq_Knife_Counter_Left, char_script_Human, "Knife_Counter_Left", sq_idx_Knife_Counter_Left) // FUNCTION: SHH 0x10b3d2f0 // FUNCTION: SHH360 0x82e24408
 
-SCRIPT_SEQUENCE_INIT(seq_Knife_Counter_Left) // FUNCTION: SHH 0x10b3d340 // STUB: SHH360 0x82e21b88
+SCRIPT_SEQUENCE_INIT(seq_Knife_Counter_Left) // FUNCTION: SHH 0x10b3d340 // FUNCTION: SHH360 0x82e21b88
 	m_defaultCategory.Set(_sqcat_attack);
 	m_defaultCategory.Set(_sqcat_leftAttack);
 	m_defaultCategory.Set(_sqcat_dodgeAttack);
@@ -1335,14 +1335,14 @@ SCRIPT_SEQUENCE_TICK(seq_Knife_Counter_Left, char_script_Human) // FUNCTION: SHH
 	if (c.stalkTarget != 0 && c.Sequence_GetTick(0) >= 10) { c.Rotate_FaceTarget(c.stalkTarget, 2000.0f, 0, 0.0f); }
 
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Knife_Counter_Left)
+SCRIPT_SEQUENCE_INSTANCE(seq_Knife_Counter_Left) // FUNCTION: SHH360 0x82e24470
 
 
 
 short sq_idx_Knife_Counter_Right;
-SCRIPT_SEQUENCE(seq_Knife_Counter_Right, char_script_Human, "Knife_Counter_Right", sq_idx_Knife_Counter_Right) // FUNCTION: SHH 0x10b3d950 // STUB: SHH360 0x82e244c0
+SCRIPT_SEQUENCE(seq_Knife_Counter_Right, char_script_Human, "Knife_Counter_Right", sq_idx_Knife_Counter_Right) // FUNCTION: SHH 0x10b3d950 // FUNCTION: SHH360 0x82e244c0
 
-SCRIPT_SEQUENCE_INIT(seq_Knife_Counter_Right) // FUNCTION: SHH 0x10b3d9a0 // STUB: SHH360 0x82e21bd8
+SCRIPT_SEQUENCE_INIT(seq_Knife_Counter_Right) // FUNCTION: SHH 0x10b3d9a0 // FUNCTION: SHH360 0x82e21bd8
 	m_defaultCategory.Set(_sqcat_attack);
 	m_defaultCategory.Set(_sqcat_rightAttack);
 	m_defaultCategory.Set(_sqcat_dodgeAttack);
@@ -1379,4 +1379,4 @@ SCRIPT_SEQUENCE_TICK(seq_Knife_Counter_Right, char_script_Human) // FUNCTION: SH
 	if (c.stalkTarget != 0 && c.Sequence_GetTick(0) >= 10) { c.Rotate_FaceTarget(c.stalkTarget, 2000.0f, 0, 0.0f); }
 
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Knife_Counter_Right)
+SCRIPT_SEQUENCE_INSTANCE(seq_Knife_Counter_Right) // FUNCTION: SHH360 0x82e24528

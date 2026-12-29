@@ -8,7 +8,7 @@
 short sq_idx_IMS_Alex_Chair_Idle_GR;
 SCRIPT_SEQUENCE(seq_IMS_Alex_Chair_Idle_GR, char_script_Judge, "IMS_Alex_Chair_Idle_GR", sq_idx_IMS_Alex_Chair_Idle_GR) // FUNCTION: SHH 0x109317e0 // FUNCTION: SHH360 0x82cb7d80
 
-SCRIPT_SEQUENCE_INIT(seq_IMS_Alex_Chair_Idle_GR) // FUNCTION: SHH 0x10931830 // STUB: SHH360 0x82cb72c0
+SCRIPT_SEQUENCE_INIT(seq_IMS_Alex_Chair_Idle_GR) // FUNCTION: SHH 0x10931830 // FUNCTION: SHH360 0x82cb72c0
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 	m_defaultCategory.Set(_sqcat_grabreact);
 
@@ -29,14 +29,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_IMS_Alex_Chair_Idle_GR) // FUNCTION: SHH 0x10931860 /
 	SCRIPT_SEQUENCE_EVENT(seq_IMS_Alex_Chair_Idle_GR, char_script_Judge, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x109319d0 // FUNCTION: SHH360 0x82cb6fe8
 SCRIPT_SEQUENCE_TICK(seq_IMS_Alex_Chair_Idle_GR, char_script_Judge) // FUNCTION: SHH 0x109319f0 // FUNCTION: SHH360 0x82cb6ff0
 
-SCRIPT_SEQUENCE_INSTANCE(seq_IMS_Alex_Chair_Idle_GR)
+SCRIPT_SEQUENCE_INSTANCE(seq_IMS_Alex_Chair_Idle_GR) // FUNCTION: SHH360 0x82cb78e0
 
 
 
 short sq_idx_IMS_Alex_Chair_Struggle_Straps_GR;
 SCRIPT_SEQUENCE(seq_IMS_Alex_Chair_Struggle_Straps_GR, char_script_Judge, "IMS_Alex_Chair_Struggle_Straps_GR", sq_idx_IMS_Alex_Chair_Struggle_Straps_GR) // FUNCTION: SHH 0x10931a20 // FUNCTION: SHH360 0x82cb7930
 
-SCRIPT_SEQUENCE_INIT(seq_IMS_Alex_Chair_Struggle_Straps_GR) // FUNCTION: SHH 0x10931a70 // STUB: SHH360 0x82cb73c0
+SCRIPT_SEQUENCE_INIT(seq_IMS_Alex_Chair_Struggle_Straps_GR) // FUNCTION: SHH 0x10931a70 // FUNCTION: SHH360 0x82cb73c0
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 	m_defaultCategory.Set(_sqcat_grabreact);
 
@@ -50,14 +50,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_IMS_Alex_Chair_Struggle_Straps_GR) // FUNCTION: SHH 0
 
 SCRIPT_SEQUENCE_TICK(seq_IMS_Alex_Chair_Struggle_Straps_GR, char_script_Judge) // FUNCTION: SHH 0x10931b70 // FUNCTION: SHH360 0x82cb7060
 
-SCRIPT_SEQUENCE_INSTANCE(seq_IMS_Alex_Chair_Struggle_Straps_GR)
+SCRIPT_SEQUENCE_INSTANCE(seq_IMS_Alex_Chair_Struggle_Straps_GR) // FUNCTION: SHH360 0x82cb7998
 
 
 
 short sq_idx_IMS_Alex_Chair_Straps_Reverse_GR;
 SCRIPT_SEQUENCE(seq_IMS_Alex_Chair_Straps_Reverse_GR, char_script_Judge, "IMS_Alex_Chair_Straps_Reverse_GR", sq_idx_IMS_Alex_Chair_Straps_Reverse_GR) // FUNCTION: SHH 0x10931ba0 // FUNCTION: SHH360 0x82cb79e8
 
-SCRIPT_SEQUENCE_INIT(seq_IMS_Alex_Chair_Straps_Reverse_GR) // FUNCTION: SHH 0x10931bf0 // STUB: SHH360 0x82cb7458
+SCRIPT_SEQUENCE_INIT(seq_IMS_Alex_Chair_Straps_Reverse_GR) // FUNCTION: SHH 0x10931bf0 // FUNCTION: SHH360 0x82cb7458
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 	m_defaultCategory.Set(_sqcat_grabreact);
 
@@ -73,14 +73,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_IMS_Alex_Chair_Straps_Reverse_GR) // FUNCTION: SHH 0x
 	SCRIPT_SEQUENCE_EVENT(seq_IMS_Alex_Chair_Straps_Reverse_GR, char_script_Judge, TFrameRangeCondition condition(-1, 0, -1), ) // FUNCTION: SHH 0x10931d30 // FUNCTION: SHH360 0x82cb70d0
 SCRIPT_SEQUENCE_TICK(seq_IMS_Alex_Chair_Straps_Reverse_GR, char_script_Judge) // FUNCTION: SHH 0x10931d50 // FUNCTION: SHH360 0x82cb70d8
 
-SCRIPT_SEQUENCE_INSTANCE(seq_IMS_Alex_Chair_Straps_Reverse_GR)
+SCRIPT_SEQUENCE_INSTANCE(seq_IMS_Alex_Chair_Straps_Reverse_GR) // FUNCTION: SHH360 0x82cb7a50
 
 
 
 short sq_idx_IMS_Alex_Losing_GR;
 SCRIPT_SEQUENCE(seq_IMS_Alex_Losing_GR, char_script_Judge, "IMS_Alex_Losing_GR", sq_idx_IMS_Alex_Losing_GR) // FUNCTION: SHH 0x10931d80 // FUNCTION: SHH360 0x82cb7aa0
 
-SCRIPT_SEQUENCE_INIT(seq_IMS_Alex_Losing_GR) // FUNCTION: SHH 0x10931dd0 // STUB: SHH360 0x82cb7540
+SCRIPT_SEQUENCE_INIT(seq_IMS_Alex_Losing_GR) // FUNCTION: SHH 0x10931dd0 // FUNCTION: SHH360 0x82cb7540
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 	m_defaultCategory.Set(_sqcat_grabreact);
 
@@ -96,14 +96,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_IMS_Alex_Losing_GR) // FUNCTION: SHH 0x10931e00 // FU
 	SCRIPT_SEQUENCE_EVENT(seq_IMS_Alex_Losing_GR, char_script_Judge, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10931f10 // FUNCTION: SHH360 0x82cb7148
 SCRIPT_SEQUENCE_TICK(seq_IMS_Alex_Losing_GR, char_script_Judge) // FUNCTION: SHH 0x10931f30 // FUNCTION: SHH360 0x82cb7150
 
-SCRIPT_SEQUENCE_INSTANCE(seq_IMS_Alex_Losing_GR)
+SCRIPT_SEQUENCE_INSTANCE(seq_IMS_Alex_Losing_GR) // FUNCTION: SHH360 0x82cb7b08
 
 
 
 short sq_idx_IMS_Alex_Losing_Reverse_GR;
 SCRIPT_SEQUENCE(seq_IMS_Alex_Losing_Reverse_GR, char_script_Judge, "IMS_Alex_Losing_Reverse_GR", sq_idx_IMS_Alex_Losing_Reverse_GR) // FUNCTION: SHH 0x10931f60 // FUNCTION: SHH360 0x82cb7b58
 
-SCRIPT_SEQUENCE_INIT(seq_IMS_Alex_Losing_Reverse_GR) // FUNCTION: SHH 0x10931fb0 // STUB: SHH360 0x82cb7628
+SCRIPT_SEQUENCE_INIT(seq_IMS_Alex_Losing_Reverse_GR) // FUNCTION: SHH 0x10931fb0 // FUNCTION: SHH360 0x82cb7628
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 	m_defaultCategory.Set(_sqcat_grabreact);
 
@@ -119,14 +119,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_IMS_Alex_Losing_Reverse_GR) // FUNCTION: SHH 0x10931f
 	SCRIPT_SEQUENCE_EVENT(seq_IMS_Alex_Losing_Reverse_GR, char_script_Judge, TFrameRangeCondition condition(-1, 0, -1), ) // FUNCTION: SHH 0x109320f0 // FUNCTION: SHH360 0x82cb71c0
 SCRIPT_SEQUENCE_TICK(seq_IMS_Alex_Losing_Reverse_GR, char_script_Judge) // FUNCTION: SHH 0x10932110 // FUNCTION: SHH360 0x82cb71c8
 
-SCRIPT_SEQUENCE_INSTANCE(seq_IMS_Alex_Losing_Reverse_GR)
+SCRIPT_SEQUENCE_INSTANCE(seq_IMS_Alex_Losing_Reverse_GR) // FUNCTION: SHH360 0x82cb7bc0
 
 
 
 short sq_idx_IMS_Alex_Winning_GR;
 SCRIPT_SEQUENCE(seq_IMS_Alex_Winning_GR, char_script_Judge, "IMS_Alex_Winning_GR", sq_idx_IMS_Alex_Winning_GR) // FUNCTION: SHH 0x10932140 // FUNCTION: SHH360 0x82cb7c10
 
-SCRIPT_SEQUENCE_INIT(seq_IMS_Alex_Winning_GR) // FUNCTION: SHH 0x10932190 // STUB: SHH360 0x82cb7710
+SCRIPT_SEQUENCE_INIT(seq_IMS_Alex_Winning_GR) // FUNCTION: SHH 0x10932190 // FUNCTION: SHH360 0x82cb7710
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 	m_defaultCategory.Set(_sqcat_grabreact);
 
@@ -142,14 +142,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_IMS_Alex_Winning_GR) // FUNCTION: SHH 0x109321c0 // F
 	SCRIPT_SEQUENCE_EVENT(seq_IMS_Alex_Winning_GR, char_script_Judge, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x109322d0 // FUNCTION: SHH360 0x82cb7238
 SCRIPT_SEQUENCE_TICK(seq_IMS_Alex_Winning_GR, char_script_Judge) // FUNCTION: SHH 0x109322f0 // FUNCTION: SHH360 0x82cb7240
 
-SCRIPT_SEQUENCE_INSTANCE(seq_IMS_Alex_Winning_GR)
+SCRIPT_SEQUENCE_INSTANCE(seq_IMS_Alex_Winning_GR) // FUNCTION: SHH360 0x82cb7c78
 
 
 
 short sq_idx_IMS_Alex_Winning_Reverse_GR;
 SCRIPT_SEQUENCE(seq_IMS_Alex_Winning_Reverse_GR, char_script_Judge, "IMS_Alex_Winning_Reverse_GR", sq_idx_IMS_Alex_Winning_Reverse_GR) // FUNCTION: SHH 0x10932320 // FUNCTION: SHH360 0x82cb7cc8
 
-SCRIPT_SEQUENCE_INIT(seq_IMS_Alex_Winning_Reverse_GR) // FUNCTION: SHH 0x10932370 // STUB: SHH360 0x82cb77f8
+SCRIPT_SEQUENCE_INIT(seq_IMS_Alex_Winning_Reverse_GR) // FUNCTION: SHH 0x10932370 // FUNCTION: SHH360 0x82cb77f8
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 	m_defaultCategory.Set(_sqcat_grabreact);
 
@@ -165,4 +165,4 @@ SCRIPT_SEQUENCE_EVENTS(seq_IMS_Alex_Winning_Reverse_GR) // FUNCTION: SHH 0x10932
 	SCRIPT_SEQUENCE_EVENT(seq_IMS_Alex_Winning_Reverse_GR, char_script_Judge, TFrameRangeCondition condition(-1, 0, -1), ) // FUNCTION: SHH 0x109324b0 // FUNCTION: SHH360 0x82cb72b0
 SCRIPT_SEQUENCE_TICK(seq_IMS_Alex_Winning_Reverse_GR, char_script_Judge) // FUNCTION: SHH 0x109324d0 // FUNCTION: SHH360 0x82cb72b8
 
-SCRIPT_SEQUENCE_INSTANCE(seq_IMS_Alex_Winning_Reverse_GR)
+SCRIPT_SEQUENCE_INSTANCE(seq_IMS_Alex_Winning_Reverse_GR) // FUNCTION: SHH360 0x82cb7d30

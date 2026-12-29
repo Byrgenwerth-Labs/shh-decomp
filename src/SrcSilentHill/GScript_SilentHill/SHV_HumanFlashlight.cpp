@@ -9,7 +9,7 @@
 
 
 
-void AlexFlashlightVariables::Init(char_script_Alex* pChar) // FUNCTION: SHH 0x10bc02f0 // STUB: SHH360 0x82e853f8
+void AlexFlashlightVariables::Init(char_script_Alex* pChar) // FUNCTION: SHH 0x10bc02f0 // FUNCTION: SHH360 0x82e853f8
 {
 	pMe = pChar;
 	TargetState = 0;
@@ -18,7 +18,11 @@ void AlexFlashlightVariables::Init(char_script_Alex* pChar) // FUNCTION: SHH 0x1
 	TargetLoc = TVector(0.0f, 0.0f, 0.0f);
 	TargetOldLoc = TVector(0.0f, 0.0f, 0.0f);
 	HasBeenSetUp = false;
+#ifdef _XBOX
+	IsOn = false;
+#else
 	IsOn = pMe->Flashlight_IsOn();
+#endif
 	IsSuspended = false;
 	IsLocked = false;
 	IsInFlicker = false;
@@ -62,7 +66,7 @@ void AlexFlashlightVariables::SetInitialStatus() // FUNCTION: SHH 0x10bc0480 // 
 
 
 
-void AlexFlashlightVariables::UpdateStatus(bool bFlashlightToggle) // FUNCTION: SHH 0x10bc04b0 // STUB: SHH360 0x82e852d8
+void AlexFlashlightVariables::UpdateStatus(bool bFlashlightToggle) // FUNCTION: SHH 0x10bc04b0 // FUNCTION: SHH360 0x82e852d8
 {
 	pMe->Flashlight_EnableDebug(char_script_BaseCharacter::bFlashDisplayed);
 	if (pMe->IsInInfoBound(30, 0, 0, 0))
@@ -74,12 +78,16 @@ void AlexFlashlightVariables::UpdateStatus(bool bFlashlightToggle) // FUNCTION: 
 		IsOn = !IsOn;
 		pMe->SoundPlay(SwitchSound, 1.0f);
 	}
+#ifdef _XBOX
+	pMe->Flashlight_Enable(IsOn);
+#else
 	// The retail code computes the opposite state before comparing the current states.
 	bool bResetFlicker = !IsOn;
 	if (IsOn != pMe->Flashlight_IsOn())
 	{
 		pMe->Flashlight_Enable(IsOn);
 	}
+#endif
 
 
 

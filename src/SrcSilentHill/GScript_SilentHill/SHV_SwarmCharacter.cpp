@@ -12,7 +12,7 @@
 #include "../GGame_SilentHill/SHV_AIEnumValues.h"
 #include "IWoundManager.h"
 // FUNCTION: SHH 0x109c9cb0 ?Construct@?$TScriptCharacterDefImpl@Uchar_script_Swarm@@@scripting@@UAEPAUTScriptCharacter@2@XZ // STUB: SHH360 0x82d23d90
-static scripting::TScriptCharacterDefImpl<char_script_Swarm> tmp_cs_Swarm_("Swarm"); bool char_script_Swarm::m_unDeadStripped; SCRIPT_CHARACTER_CLASS_INFO(char_script_Swarm) // FUNCTION: SHH 0x109c48b0 // FUNCTION: SHH 0x109c4930 // FUNCTION: SHH360 0x82d24110 // FUNCTION: SHH360 0x82d25310
+static scripting::TScriptCharacterDefImpl<char_script_Swarm> tmp_cs_Swarm_("Swarm"); bool char_script_Swarm::m_unDeadStripped; SCRIPT_CHARACTER_CLASS_INFO(char_script_Swarm) // FUNCTION: SHH 0x109c48b0 // FUNCTION: SHH 0x109c4930 // FUNCTION: SHH360 0x82d24110 // FUNCTION: SHH360 0x82d25310 // FUNCTION: SHH360 0x82d23c90
 	m_classInfo->m_attackTable.Add("a_Swarm");
 	m_classInfo->m_reactionTable.Add("r_human");
 	m_classInfo->m_bodyTable = "b_swarm";
@@ -27,12 +27,12 @@ static scripting::TScriptCharacterDefImpl<char_script_Swarm> tmp_cs_Swarm_("Swar
 void char_script_Swarm::AddStates() // FUNCTION: SHH 0x109c49e0 // FUNCTION: SHH360 0x82d24d98
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Swarm);
-	TScriptState_interaction<char_script_Swarm>* new_state_interaction = new TScriptState_interaction<char_script_Swarm>(this); AddState(new_state_interaction);
-	TScriptState_swarm_idle<char_script_Swarm>* new_state_swarm_idle = new TScriptState_swarm_idle<char_script_Swarm>(this); AddState(new_state_swarm_idle);
-	TScriptState_swarm_nav<char_script_Swarm>* new_state_swarm_nav = new TScriptState_swarm_nav<char_script_Swarm>(this); AddState(new_state_swarm_nav);
-	TScriptState_swarm_fly<char_script_Swarm>* new_state_swarm_fly = new TScriptState_swarm_fly<char_script_Swarm>(this); AddState(new_state_swarm_fly);
-	TScriptState_swarm_fall<char_script_Swarm>* new_state_swarm_fall = new TScriptState_swarm_fall<char_script_Swarm>(this); AddState(new_state_swarm_fall);
-	TScriptState_swarm_death<char_script_Swarm>* new_state_swarm_death = new TScriptState_swarm_death<char_script_Swarm>(this); AddState(new_state_swarm_death);
+	TScriptState_interaction<char_script_Swarm>* new_state_interaction = new TScriptState_interaction<char_script_Swarm>(this); AddState(new_state_interaction); // FUNCTION: SHH360 0x82d24180 // FUNCTION: SHH360 0x82d243a0
+	TScriptState_swarm_idle<char_script_Swarm>* new_state_swarm_idle = new TScriptState_swarm_idle<char_script_Swarm>(this); AddState(new_state_swarm_idle); // FUNCTION: SHH360 0x82d243e8 // FUNCTION: SHH360 0x82d244d0
+	TScriptState_swarm_nav<char_script_Swarm>* new_state_swarm_nav = new TScriptState_swarm_nav<char_script_Swarm>(this); AddState(new_state_swarm_nav); // FUNCTION: SHH360 0x82d244e0 // FUNCTION: SHH360 0x82d24638
+	TScriptState_swarm_fly<char_script_Swarm>* new_state_swarm_fly = new TScriptState_swarm_fly<char_script_Swarm>(this); AddState(new_state_swarm_fly); // FUNCTION: SHH360 0x82d24648 // FUNCTION: SHH360 0x82d247e8
+	TScriptState_swarm_fall<char_script_Swarm>* new_state_swarm_fall = new TScriptState_swarm_fall<char_script_Swarm>(this); AddState(new_state_swarm_fall); // FUNCTION: SHH360 0x82d247f8 // FUNCTION: SHH360 0x82d249b8
+	TScriptState_swarm_death<char_script_Swarm>* new_state_swarm_death = new TScriptState_swarm_death<char_script_Swarm>(this); AddState(new_state_swarm_death); // FUNCTION: SHH360 0x82d249c8 // FUNCTION: SHH360 0x82d24ba0
 
 }
 void char_script_Swarm::InitCollision() // FUNCTION: SHH 0x109c4d80 // STUB: SHH360 0x82d220d8
@@ -457,3 +457,8 @@ void char_script_Swarm::Swarm_Death_UpdateState() // FUNCTION: SHH 0x109c7f00 //
 // FUNCTION: SHH 0x109c9c30 ??_E?$TScriptState_swarm_death@Uchar_script_Swarm@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82d24d18
 // FUNCTION: SHH 0x109c9c70 ??_E?$TScriptStateImpl@Uchar_script_Swarm@@@scripting@@UAEPAXI@Z // FUNCTION: SHH360 0x82d23e60
 // FUNCTION: SHH 0x109ca0c0 ??_Echar_script_Swarm@@UAEPAXI@Z // STUB: SHH360 0x82d240b0
+
+// FUNCTION: SHH360 0x82d23e20 ??1?$TScriptStateImpl@Uchar_script_Swarm@@@scripting@@UAA@XZ
+// FUNCTION: SHH360 0x82d23e30 ??0?$TScriptStateImpl@Uchar_script_Swarm@@@scripting@@QAA@PAUchar_script_Swarm@@PBDIH@Z
+// FUNCTION: SHH360 0x82d23ea8 ?GetRTTIName@?$TScriptStateImpl@Uchar_script_Swarm@@@scripting@@SAPBDXZ
+// FUNCTION: SHH360 0x82d24d60 ?GetRTTI@?$TScriptStateImpl@Uchar_script_Swarm@@@scripting@@SA?AUTTypeInfoPrim@@XZ

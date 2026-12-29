@@ -10,9 +10,9 @@ struct TAIBrain;
 struct TIDString;
 struct char_script_Amnion : public char_script_Nightmare
 {
-	SCRIPT_RTTI_DECLARE(char_script_Amnion, char_script_Nightmare) // FUNCTION: SHH 0x10a8def0 // FUNCTION: SHH 0x10a8df20 // FUNCTION: SHH 0x10a8dfa0 // FUNCTION: SHH 0x10a8dfd0 // FUNCTION: SHH360 0x82daf288 // FUNCTION: SHH360 0x82daf2c0 // FUNCTION: SHH360 0x82daf350 // FUNCTION: SHH360 0x82daf0e8
+	SCRIPT_RTTI_DECLARE(char_script_Amnion, char_script_Nightmare) // FUNCTION: SHH 0x10a8def0 // FUNCTION: SHH 0x10a8df20 // FUNCTION: SHH 0x10a8dfa0 // FUNCTION: SHH 0x10a8dfd0 // FUNCTION: SHH360 0x82daf288 // FUNCTION: SHH360 0x82daf2c0 // FUNCTION: SHH360 0x82daf350 // FUNCTION: SHH360 0x82daf0e8 // FUNCTION: SHH360 0x82daf0d8 // FUNCTION: SHH360 0x82daf250
 	typedef char_script_Nightmare parent;
-	char_script_Amnion(scripting::TScriptCharacterDef* scriptDef) : parent(scriptDef) {}
+	char_script_Amnion(scripting::TScriptCharacterDef* scriptDef) : parent(scriptDef) {} // FUNCTION: SHH360 0x82daf098
 	virtual const char* GetScriptName() const { return "Amnion"; } // FUNCTION: SHH 0x10a8dff0 // FUNCTION: SHH360 0x82daf0f8
 	virtual void GetHierarchyNames(TArray<char const *>& names) // FUNCTION: SHH 0x10a8e010 // FUNCTION: SHH360 0x82db07a0
 	{

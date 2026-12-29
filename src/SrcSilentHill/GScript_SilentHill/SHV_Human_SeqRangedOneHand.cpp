@@ -11,9 +11,9 @@
 
 
 short sq_idx_Pistol_Idle;
-SCRIPT_SEQUENCE(seq_Pistol_Idle, char_script_Human, "Pistol_Idle", sq_idx_Pistol_Idle) // FUNCTION: SHH 0x10b55d00 // STUB: SHH360 0x82e375f8
+SCRIPT_SEQUENCE(seq_Pistol_Idle, char_script_Human, "Pistol_Idle", sq_idx_Pistol_Idle) // FUNCTION: SHH 0x10b55d00 // FUNCTION: SHH360 0x82e375f8
 
-SCRIPT_SEQUENCE_INIT(seq_Pistol_Idle) // FUNCTION: SHH 0x10b55d50 // STUB: SHH360 0x82e35350
+SCRIPT_SEQUENCE_INIT(seq_Pistol_Idle) // FUNCTION: SHH 0x10b55d50 // FUNCTION: SHH360 0x82e35350
 	m_defaultCategory.Set(_sqcat_idle);
 	m_defaultCategory.Set(_sqcat_looped);
 
@@ -25,14 +25,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_Pistol_Idle) // FUNCTION: SHH 0x10b55d80 // FUNCTION:
 	SCRIPT_SEQUENCE_EVENT(seq_Pistol_Idle, char_script_Human, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10b55e20 // FUNCTION: SHH360 0x82e34bf8
 SCRIPT_SEQUENCE_TICK(seq_Pistol_Idle, char_script_Human) // FUNCTION: SHH 0x10b55e40 // FUNCTION: SHH360 0x82e34c00
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Pistol_Idle)
+SCRIPT_SEQUENCE_INSTANCE(seq_Pistol_Idle) // FUNCTION: SHH360 0x82e36970
 
 
 
 short sq_idx_Pistol_Idle_Look;
-SCRIPT_SEQUENCE(seq_Pistol_Idle_Look, char_script_Human, "Pistol_Idle_Look", sq_idx_Pistol_Idle_Look) // FUNCTION: SHH 0x10b55e70 // STUB: SHH360 0x82e369c0
+SCRIPT_SEQUENCE(seq_Pistol_Idle_Look, char_script_Human, "Pistol_Idle_Look", sq_idx_Pistol_Idle_Look) // FUNCTION: SHH 0x10b55e70 // FUNCTION: SHH360 0x82e369c0
 
-SCRIPT_SEQUENCE_INIT(seq_Pistol_Idle_Look) // FUNCTION: SHH 0x10b55ec0 // STUB: SHH360 0x82e35420
+SCRIPT_SEQUENCE_INIT(seq_Pistol_Idle_Look) // FUNCTION: SHH 0x10b55ec0 // FUNCTION: SHH360 0x82e35420
 	m_defaultCategory.Set(_sqcat_idle);
 
 
@@ -43,15 +43,15 @@ SCRIPT_SEQUENCE_EVENTS(seq_Pistol_Idle_Look) // FUNCTION: SHH 0x10b55ef0 // FUNC
 	SCRIPT_SEQUENCE_EVENT(seq_Pistol_Idle_Look, char_script_Human, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10b560a0 // FUNCTION: SHH360 0x82e34cb0
 SCRIPT_SEQUENCE_TICK(seq_Pistol_Idle_Look, char_script_Human) // FUNCTION: SHH 0x10b560c0 // FUNCTION: SHH360 0x82e34cb8
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Pistol_Idle_Look)
+SCRIPT_SEQUENCE_INSTANCE(seq_Pistol_Idle_Look) // FUNCTION: SHH360 0x82e36a28
 
 
 
 
 short sq_idx_Pistol_Idle_ToStalk;
-SCRIPT_SEQUENCE(seq_Pistol_Idle_ToStalk, char_script_Human, "Pistol_Idle_ToStalk", sq_idx_Pistol_Idle_ToStalk) // FUNCTION: SHH 0x10b560f0 // STUB: SHH360 0x82e36a78
+SCRIPT_SEQUENCE(seq_Pistol_Idle_ToStalk, char_script_Human, "Pistol_Idle_ToStalk", sq_idx_Pistol_Idle_ToStalk) // FUNCTION: SHH 0x10b560f0 // FUNCTION: SHH360 0x82e36a78
 
-SCRIPT_SEQUENCE_INIT(seq_Pistol_Idle_ToStalk) // FUNCTION: SHH 0x10b56140 // STUB: SHH360 0x82e35530
+SCRIPT_SEQUENCE_INIT(seq_Pistol_Idle_ToStalk) // FUNCTION: SHH 0x10b56140 // FUNCTION: SHH360 0x82e35530
 	m_defaultCategory.Set(_sqcat_idle);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 
@@ -64,14 +64,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_Pistol_Idle_ToStalk) // FUNCTION: SHH 0x10b56180 // F
 	SCRIPT_SEQUENCE_EVENT(seq_Pistol_Idle_ToStalk, char_script_Human, TFrameRangeCondition condition(0, -1, -1), if (c.stalkTarget != 0 && c.GetTurnSpeed() > 0.0f) { c.Rotate_FaceTarget(c.stalkTarget, c.GetTurnSpeed(), 0, 0.0f); }) // FUNCTION: SHH 0x10b56300 // FUNCTION: SHH360 0x82e34d30
 SCRIPT_SEQUENCE_TICK(seq_Pistol_Idle_ToStalk, char_script_Human) // FUNCTION: SHH 0x10b56360 // FUNCTION: SHH360 0x82e34da0
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Pistol_Idle_ToStalk)
+SCRIPT_SEQUENCE_INSTANCE(seq_Pistol_Idle_ToStalk) // FUNCTION: SHH360 0x82e36ae0
 
 
 
 short sq_idx_Pistol_Idle_FromStalk;
-SCRIPT_SEQUENCE(seq_Pistol_Idle_FromStalk, char_script_Human, "Pistol_Idle_FromStalk", sq_idx_Pistol_Idle_FromStalk) // FUNCTION: SHH 0x10b56390 // STUB: SHH360 0x82e36b30
+SCRIPT_SEQUENCE(seq_Pistol_Idle_FromStalk, char_script_Human, "Pistol_Idle_FromStalk", sq_idx_Pistol_Idle_FromStalk) // FUNCTION: SHH 0x10b56390 // FUNCTION: SHH360 0x82e36b30
 
-SCRIPT_SEQUENCE_INIT(seq_Pistol_Idle_FromStalk) // FUNCTION: SHH 0x10b563e0 // STUB: SHH360 0x82e35658
+SCRIPT_SEQUENCE_INIT(seq_Pistol_Idle_FromStalk) // FUNCTION: SHH 0x10b563e0 // FUNCTION: SHH360 0x82e35658
 	m_defaultCategory.Set(_sqcat_idle);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 
@@ -84,15 +84,15 @@ SCRIPT_SEQUENCE_EVENTS(seq_Pistol_Idle_FromStalk) // FUNCTION: SHH 0x10b56420 //
 	SCRIPT_SEQUENCE_EVENT(seq_Pistol_Idle_FromStalk, char_script_Human, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10b56590 // FUNCTION: SHH360 0x82e34de8
 SCRIPT_SEQUENCE_TICK(seq_Pistol_Idle_FromStalk, char_script_Human) // FUNCTION: SHH 0x10b565b0 // FUNCTION: SHH360 0x82e34df0
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Pistol_Idle_FromStalk)
+SCRIPT_SEQUENCE_INSTANCE(seq_Pistol_Idle_FromStalk) // FUNCTION: SHH360 0x82e36b98
 
 
 
 
 short sq_idx_Pistol_OmniNavF;
-SCRIPT_SEQUENCE(seq_Pistol_OmniNavF, char_script_Human, "Pistol_OmniNavF", sq_idx_Pistol_OmniNavF) // FUNCTION: SHH 0x10b565e0 // STUB: SHH360 0x82e36be8
+SCRIPT_SEQUENCE(seq_Pistol_OmniNavF, char_script_Human, "Pistol_OmniNavF", sq_idx_Pistol_OmniNavF) // FUNCTION: SHH 0x10b565e0 // FUNCTION: SHH360 0x82e36be8
 
-SCRIPT_SEQUENCE_INIT(seq_Pistol_OmniNavF) // FUNCTION: SHH 0x10b56630 // STUB: SHH360 0x82e35780
+SCRIPT_SEQUENCE_INIT(seq_Pistol_OmniNavF) // FUNCTION: SHH 0x10b56630 // FUNCTION: SHH360 0x82e35780
 	m_defaultCategory.Set(_sqcat_walk);
 	m_defaultCategory.Set(_sqcat_looped);
 	m_defaultCategory.Set(_sqcat_smoothinterp);
@@ -107,14 +107,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_Pistol_OmniNavF) // FUNCTION: SHH 0x10b56680 // FUNCT
 	SCRIPT_SEQUENCE_EVENT(seq_Pistol_OmniNavF, char_script_Human, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10b56720 // FUNCTION: SHH360 0x82e34e00
 SCRIPT_SEQUENCE_TICK(seq_Pistol_OmniNavF, char_script_Human) // FUNCTION: SHH 0x10b56740 // FUNCTION: SHH360 0x82e34e08
 	c.PlayBreathingSounds();
-SCRIPT_SEQUENCE_INSTANCE(seq_Pistol_OmniNavF)
+SCRIPT_SEQUENCE_INSTANCE(seq_Pistol_OmniNavF) // FUNCTION: SHH360 0x82e36c50
 
 
 
 short sq_idx_Pistol_OmniNavB;
-SCRIPT_SEQUENCE(seq_Pistol_OmniNavB, char_script_Human, "Pistol_OmniNavB", sq_idx_Pistol_OmniNavB) // FUNCTION: SHH 0x10b56770 // STUB: SHH360 0x82e36ca0
+SCRIPT_SEQUENCE(seq_Pistol_OmniNavB, char_script_Human, "Pistol_OmniNavB", sq_idx_Pistol_OmniNavB) // FUNCTION: SHH 0x10b56770 // FUNCTION: SHH360 0x82e36ca0
 
-SCRIPT_SEQUENCE_INIT(seq_Pistol_OmniNavB) // FUNCTION: SHH 0x10b567c0 // STUB: SHH360 0x82e35868
+SCRIPT_SEQUENCE_INIT(seq_Pistol_OmniNavB) // FUNCTION: SHH 0x10b567c0 // FUNCTION: SHH360 0x82e35868
 	m_defaultCategory.Set(_sqcat_walk);
 	m_defaultCategory.Set(_sqcat_looped);
 	m_defaultCategory.Set(_sqcat_smoothinterp);
@@ -129,15 +129,15 @@ SCRIPT_SEQUENCE_EVENTS(seq_Pistol_OmniNavB) // FUNCTION: SHH 0x10b56810 // FUNCT
 	SCRIPT_SEQUENCE_EVENT(seq_Pistol_OmniNavB, char_script_Human, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10b568b0 // FUNCTION: SHH360 0x82e34e48
 SCRIPT_SEQUENCE_TICK(seq_Pistol_OmniNavB, char_script_Human) // FUNCTION: SHH 0x10b568d0 // FUNCTION: SHH360 0x82e34e50
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Pistol_OmniNavB)
+SCRIPT_SEQUENCE_INSTANCE(seq_Pistol_OmniNavB) // FUNCTION: SHH360 0x82e36d08
 
 
 
 
 short sq_idx_Pistol_TurnL;
-SCRIPT_SEQUENCE(seq_Pistol_TurnL, char_script_Human, "Pistol_TurnL", sq_idx_Pistol_TurnL) // FUNCTION: SHH 0x10b56900 // STUB: SHH360 0x82e36d58
+SCRIPT_SEQUENCE(seq_Pistol_TurnL, char_script_Human, "Pistol_TurnL", sq_idx_Pistol_TurnL) // FUNCTION: SHH 0x10b56900 // FUNCTION: SHH360 0x82e36d58
 
-SCRIPT_SEQUENCE_INIT(seq_Pistol_TurnL) // FUNCTION: SHH 0x10b56950 // STUB: SHH360 0x82e35950
+SCRIPT_SEQUENCE_INIT(seq_Pistol_TurnL) // FUNCTION: SHH 0x10b56950 // FUNCTION: SHH360 0x82e35950
 	m_defaultCategory.Set(_sqcat_idle);
 	m_defaultCategory.Set(_sqcat_looped);
 	m_defaultCategory.Set(_sqcat_smoothinterp);
@@ -156,14 +156,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_Pistol_TurnL) // FUNCTION: SHH 0x10b56990 // FUNCTION
 	SCRIPT_SEQUENCE_EVENT(seq_Pistol_TurnL, char_script_Human, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10b56ad0 // FUNCTION: SHH360 0x82e34e90
 SCRIPT_SEQUENCE_TICK(seq_Pistol_TurnL, char_script_Human) // FUNCTION: SHH 0x10b56af0 // FUNCTION: SHH360 0x82e34e98
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Pistol_TurnL)
+SCRIPT_SEQUENCE_INSTANCE(seq_Pistol_TurnL) // FUNCTION: SHH360 0x82e36dc0
 
 
 
 short sq_idx_Pistol_TurnR;
-SCRIPT_SEQUENCE(seq_Pistol_TurnR, char_script_Human, "Pistol_TurnR", sq_idx_Pistol_TurnR) // FUNCTION: SHH 0x10b56b20 // STUB: SHH360 0x82e36e10
+SCRIPT_SEQUENCE(seq_Pistol_TurnR, char_script_Human, "Pistol_TurnR", sq_idx_Pistol_TurnR) // FUNCTION: SHH 0x10b56b20 // FUNCTION: SHH360 0x82e36e10
 
-SCRIPT_SEQUENCE_INIT(seq_Pistol_TurnR) // FUNCTION: SHH 0x10b56b70 // STUB: SHH360 0x82e35a60
+SCRIPT_SEQUENCE_INIT(seq_Pistol_TurnR) // FUNCTION: SHH 0x10b56b70 // FUNCTION: SHH360 0x82e35a60
 	m_defaultCategory.Set(_sqcat_idle);
 	m_defaultCategory.Set(_sqcat_looped);
 	m_defaultCategory.Set(_sqcat_smoothinterp);
@@ -182,7 +182,7 @@ SCRIPT_SEQUENCE_EVENTS(seq_Pistol_TurnR) // FUNCTION: SHH 0x10b56bb0 // FUNCTION
 	SCRIPT_SEQUENCE_EVENT(seq_Pistol_TurnR, char_script_Human, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10b56cf0 // FUNCTION: SHH360 0x82e34ed8
 SCRIPT_SEQUENCE_TICK(seq_Pistol_TurnR, char_script_Human) // FUNCTION: SHH 0x10b56d10 // FUNCTION: SHH360 0x82e34ee0
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Pistol_TurnR)
+SCRIPT_SEQUENCE_INSTANCE(seq_Pistol_TurnR) // FUNCTION: SHH360 0x82e36e78
 
 
 
@@ -193,9 +193,9 @@ SCRIPT_SEQUENCE_INSTANCE(seq_Pistol_TurnR)
 
 
 short sq_idx_Pistol_Whip;
-SCRIPT_SEQUENCE(seq_Pistol_Whip, char_script_Human, "Pistol_Whip", sq_idx_Pistol_Whip) // FUNCTION: SHH 0x10b56d40 // STUB: SHH360 0x82e36ec8
+SCRIPT_SEQUENCE(seq_Pistol_Whip, char_script_Human, "Pistol_Whip", sq_idx_Pistol_Whip) // FUNCTION: SHH 0x10b56d40 // FUNCTION: SHH360 0x82e36ec8
 
-SCRIPT_SEQUENCE_INIT(seq_Pistol_Whip) // FUNCTION: SHH 0x10b56d90 // STUB: SHH360 0x82e35b70
+SCRIPT_SEQUENCE_INIT(seq_Pistol_Whip) // FUNCTION: SHH 0x10b56d90 // FUNCTION: SHH360 0x82e35b70
 	m_defaultCategory.Set(_sqcat_attack);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 	m_defaultCategory.Set(_sqcat_lightAttack);
@@ -228,7 +228,7 @@ SCRIPT_SEQUENCE_EVENTS(seq_Pistol_Whip) // FUNCTION: SHH 0x10b56dd0 // FUNCTION:
 	SCRIPT_SEQUENCE_EVENT(seq_Pistol_Whip, char_script_Human, TFrameRangeCondition condition(42, 60, -1), ) // FUNCTION: SHH 0x10b57210 // FUNCTION: SHH360 0x82e34fb0
 SCRIPT_SEQUENCE_TICK(seq_Pistol_Whip, char_script_Human) // FUNCTION: SHH 0x10b57230 // FUNCTION: SHH360 0x82e34fb8
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Pistol_Whip)
+SCRIPT_SEQUENCE_INSTANCE(seq_Pistol_Whip) // FUNCTION: SHH360 0x82e36f30
 
 
 
@@ -239,9 +239,9 @@ SCRIPT_SEQUENCE_INSTANCE(seq_Pistol_Whip)
 
 
 short sq_idx_Pistol_Aim_OmniNav;
-SCRIPT_SEQUENCE(seq_Pistol_Aim_OmniNav, char_script_Human, "Pistol_Aim_OmniNav", sq_idx_Pistol_Aim_OmniNav) // FUNCTION: SHH 0x10b57260 // STUB: SHH360 0x82e36f80
+SCRIPT_SEQUENCE(seq_Pistol_Aim_OmniNav, char_script_Human, "Pistol_Aim_OmniNav", sq_idx_Pistol_Aim_OmniNav) // FUNCTION: SHH 0x10b57260 // FUNCTION: SHH360 0x82e36f80
 
-SCRIPT_SEQUENCE_INIT(seq_Pistol_Aim_OmniNav) // FUNCTION: SHH 0x10b572b0 // STUB: SHH360 0x82e35e30
+SCRIPT_SEQUENCE_INIT(seq_Pistol_Aim_OmniNav) // FUNCTION: SHH 0x10b572b0 // FUNCTION: SHH360 0x82e35e30
 	m_defaultCategory.Set(_sqcat_walk);
 	m_defaultCategory.Set(_sqcat_looped);
 	m_defaultCategory.Set(_sqcat_smoothinterp);
@@ -255,26 +255,26 @@ SCRIPT_SEQUENCE_EVENTS(seq_Pistol_Aim_OmniNav) // FUNCTION: SHH 0x10b57300 // FU
 	SCRIPT_SEQUENCE_EVENT(seq_Pistol_Aim_OmniNav, char_script_Human, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10b573a0 // FUNCTION: SHH360 0x82e34fc8
 SCRIPT_SEQUENCE_TICK(seq_Pistol_Aim_OmniNav, char_script_Human) // FUNCTION: SHH 0x10b573c0 // FUNCTION: SHH360 0x82e34fd0
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Pistol_Aim_OmniNav)
+SCRIPT_SEQUENCE_INSTANCE(seq_Pistol_Aim_OmniNav) // FUNCTION: SHH360 0x82e36fe8
 
 short sq_idx_Pistol_Idle_Hack;
-SCRIPT_SEQUENCE(seq_Pistol_Idle_Hack, char_script_Human, "Pistol_Idle_Hack", sq_idx_Pistol_Idle_Hack) // FUNCTION: SHH 0x10b573f0 // STUB: SHH360 0x82e37038
-SCRIPT_SEQUENCE_INIT(seq_Pistol_Idle_Hack) // FUNCTION: SHH 0x10b57440 // STUB: SHH360 0x82e35f18
+SCRIPT_SEQUENCE(seq_Pistol_Idle_Hack, char_script_Human, "Pistol_Idle_Hack", sq_idx_Pistol_Idle_Hack) // FUNCTION: SHH 0x10b573f0 // FUNCTION: SHH360 0x82e37038
+SCRIPT_SEQUENCE_INIT(seq_Pistol_Idle_Hack) // FUNCTION: SHH 0x10b57440 // FUNCTION: SHH360 0x82e35f18
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 	m_defaultCategory.Set(_sqcat_looped);
 	m_animName = "ALX_Pistol_stalk_Idle";
 SCRIPT_SEQUENCE_EVENTS(seq_Pistol_Idle_Hack) // FUNCTION: SHH 0x10b57470 // FUNCTION: SHH360 0x82e35f40
 	SCRIPT_SEQUENCE_EVENT(seq_Pistol_Idle_Hack, char_script_Human, TDummyCondition condition, ) SCRIPT_SEQUENCE_EVENT(seq_Pistol_Idle_Hack, char_script_Human, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10b574f0 // FUNCTION: SHH 0x10b57510 // FUNCTION: SHH360 0x82e34fd8 // FUNCTION: SHH360 0x82e34fe0
 SCRIPT_SEQUENCE_TICK(seq_Pistol_Idle_Hack, char_script_Human) // FUNCTION: SHH 0x10b57530 // FUNCTION: SHH360 0x82e34fe8
-SCRIPT_SEQUENCE_INSTANCE(seq_Pistol_Idle_Hack)
+SCRIPT_SEQUENCE_INSTANCE(seq_Pistol_Idle_Hack) // FUNCTION: SHH360 0x82e370a0
 
 
 
 
 short sq_idx_Pistol_Aim_TurnL;
-SCRIPT_SEQUENCE(seq_Pistol_Aim_TurnL, char_script_Human, "Pistol_Aim_TurnL", sq_idx_Pistol_Aim_TurnL) // FUNCTION: SHH 0x10b57560 // STUB: SHH360 0x82e370f0
+SCRIPT_SEQUENCE(seq_Pistol_Aim_TurnL, char_script_Human, "Pistol_Aim_TurnL", sq_idx_Pistol_Aim_TurnL) // FUNCTION: SHH 0x10b57560 // FUNCTION: SHH360 0x82e370f0
 
-SCRIPT_SEQUENCE_INIT(seq_Pistol_Aim_TurnL) // FUNCTION: SHH 0x10b575b0 // STUB: SHH360 0x82e35fe8
+SCRIPT_SEQUENCE_INIT(seq_Pistol_Aim_TurnL) // FUNCTION: SHH 0x10b575b0 // FUNCTION: SHH360 0x82e35fe8
 	m_defaultCategory.Set(_sqcat_walk);
 	m_defaultCategory.Set(_sqcat_looped);
 	m_defaultCategory.Set(_sqcat_smoothinterp);
@@ -295,14 +295,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_Pistol_Aim_TurnL) // FUNCTION: SHH 0x10b575f0 // FUNC
 	SCRIPT_SEQUENCE_EVENT(seq_Pistol_Aim_TurnL, char_script_Human, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10b57750 // FUNCTION: SHH360 0x82e35098
 SCRIPT_SEQUENCE_TICK(seq_Pistol_Aim_TurnL, char_script_Human) // FUNCTION: SHH 0x10b57770 // FUNCTION: SHH360 0x82e350a0
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Pistol_Aim_TurnL)
+SCRIPT_SEQUENCE_INSTANCE(seq_Pistol_Aim_TurnL) // FUNCTION: SHH360 0x82e37158
 
 
 
 short sq_idx_Pistol_Aim_TurnR;
-SCRIPT_SEQUENCE(seq_Pistol_Aim_TurnR, char_script_Human, "Pistol_Aim_TurnR", sq_idx_Pistol_Aim_TurnR) // FUNCTION: SHH 0x10b577a0 // STUB: SHH360 0x82e371a8
+SCRIPT_SEQUENCE(seq_Pistol_Aim_TurnR, char_script_Human, "Pistol_Aim_TurnR", sq_idx_Pistol_Aim_TurnR) // FUNCTION: SHH 0x10b577a0 // FUNCTION: SHH360 0x82e371a8
 
-SCRIPT_SEQUENCE_INIT(seq_Pistol_Aim_TurnR) // FUNCTION: SHH 0x10b577f0 // STUB: SHH360 0x82e360f8
+SCRIPT_SEQUENCE_INIT(seq_Pistol_Aim_TurnR) // FUNCTION: SHH 0x10b577f0 // FUNCTION: SHH360 0x82e360f8
 	m_defaultCategory.Set(_sqcat_walk);
 	m_defaultCategory.Set(_sqcat_looped);
 	m_defaultCategory.Set(_sqcat_smoothinterp);
@@ -323,7 +323,7 @@ SCRIPT_SEQUENCE_EVENTS(seq_Pistol_Aim_TurnR) // FUNCTION: SHH 0x10b57830 // FUNC
 	SCRIPT_SEQUENCE_EVENT(seq_Pistol_Aim_TurnR, char_script_Human, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10b57990 // FUNCTION: SHH360 0x82e35150
 SCRIPT_SEQUENCE_TICK(seq_Pistol_Aim_TurnR, char_script_Human) // FUNCTION: SHH 0x10b579b0 // FUNCTION: SHH360 0x82e35158
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Pistol_Aim_TurnR)
+SCRIPT_SEQUENCE_INSTANCE(seq_Pistol_Aim_TurnR) // FUNCTION: SHH360 0x82e37210
 
 
 
@@ -331,9 +331,9 @@ SCRIPT_SEQUENCE_INSTANCE(seq_Pistol_Aim_TurnR)
 
 
 short sq_idx_Pistol_Fire;
-SCRIPT_SEQUENCE(seq_Pistol_Fire, char_script_Human, "Pistol_Fire", sq_idx_Pistol_Fire) // FUNCTION: SHH 0x10b579e0 // STUB: SHH360 0x82e37260
+SCRIPT_SEQUENCE(seq_Pistol_Fire, char_script_Human, "Pistol_Fire", sq_idx_Pistol_Fire) // FUNCTION: SHH 0x10b579e0 // FUNCTION: SHH360 0x82e37260
 
-SCRIPT_SEQUENCE_INIT(seq_Pistol_Fire) // FUNCTION: SHH 0x10b57a30 // STUB: SHH360 0x82e36208
+SCRIPT_SEQUENCE_INIT(seq_Pistol_Fire) // FUNCTION: SHH 0x10b57a30 // FUNCTION: SHH360 0x82e36208
 	m_defaultCategory.Set(_sqcat_recoil);
 
 
@@ -349,7 +349,7 @@ SCRIPT_SEQUENCE_EVENTS(seq_Pistol_Fire) // FUNCTION: SHH 0x10b57a70 // FUNCTION:
 	SCRIPT_SEQUENCE_EVENT(seq_Pistol_Fire, char_script_Human, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10b57b70 // FUNCTION: SHH360 0x82e35198
 SCRIPT_SEQUENCE_TICK(seq_Pistol_Fire, char_script_Human) // FUNCTION: SHH 0x10b57b90 // FUNCTION: SHH360 0x82e351a0
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Pistol_Fire)
+SCRIPT_SEQUENCE_INSTANCE(seq_Pistol_Fire) // FUNCTION: SHH360 0x82e372c8
 
 
 
@@ -360,9 +360,9 @@ SCRIPT_SEQUENCE_INSTANCE(seq_Pistol_Fire)
 
 
 short sq_idx_Pistol_Equip;
-SCRIPT_SEQUENCE(seq_Pistol_Equip, char_script_Human, "Pistol_Equip", sq_idx_Pistol_Equip) // FUNCTION: SHH 0x10b57bc0 // STUB: SHH360 0x82e37318
+SCRIPT_SEQUENCE(seq_Pistol_Equip, char_script_Human, "Pistol_Equip", sq_idx_Pistol_Equip) // FUNCTION: SHH 0x10b57bc0 // FUNCTION: SHH360 0x82e37318
 
-SCRIPT_SEQUENCE_INIT(seq_Pistol_Equip) // FUNCTION: SHH 0x10b57c10 // STUB: SHH360 0x82e362f8
+SCRIPT_SEQUENCE_INIT(seq_Pistol_Equip) // FUNCTION: SHH 0x10b57c10 // FUNCTION: SHH360 0x82e362f8
 	m_defaultCategory.Set(_sqcat_idle);
 
 
@@ -374,14 +374,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_Pistol_Equip) // FUNCTION: SHH 0x10b57c50 // FUNCTION
 	SCRIPT_SEQUENCE_EVENT(seq_Pistol_Equip, char_script_Human, TFrameRangeCondition condition(2, 5, -1), ) // FUNCTION: SHH 0x10b57e10 // FUNCTION: SHH360 0x82e351d8
 SCRIPT_SEQUENCE_TICK(seq_Pistol_Equip, char_script_Human) // FUNCTION: SHH 0x10b57e30 // FUNCTION: SHH360 0x82e351e0
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Pistol_Equip)
+SCRIPT_SEQUENCE_INSTANCE(seq_Pistol_Equip) // FUNCTION: SHH360 0x82e37380
 
 
 
 short sq_idx_Pistol_Pack;
-SCRIPT_SEQUENCE(seq_Pistol_Pack, char_script_Human, "Pistol_Pack", sq_idx_Pistol_Pack) // FUNCTION: SHH 0x10b57e60 // STUB: SHH360 0x82e373d0
+SCRIPT_SEQUENCE(seq_Pistol_Pack, char_script_Human, "Pistol_Pack", sq_idx_Pistol_Pack) // FUNCTION: SHH 0x10b57e60 // FUNCTION: SHH360 0x82e373d0
 
-SCRIPT_SEQUENCE_INIT(seq_Pistol_Pack) // FUNCTION: SHH 0x10b57eb0 // STUB: SHH360 0x82e36458
+SCRIPT_SEQUENCE_INIT(seq_Pistol_Pack) // FUNCTION: SHH 0x10b57eb0 // FUNCTION: SHH360 0x82e36458
 	m_defaultCategory.Set(_sqcat_idle);
 
 
@@ -393,14 +393,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_Pistol_Pack) // FUNCTION: SHH 0x10b57ef0 // FUNCTION:
 	SCRIPT_SEQUENCE_EVENT(seq_Pistol_Pack, char_script_Human, TFrameRangeCondition condition(0, 5, -1), ) // FUNCTION: SHH 0x10b57ff0 // FUNCTION: SHH360 0x82e35210
 SCRIPT_SEQUENCE_TICK(seq_Pistol_Pack, char_script_Human) // FUNCTION: SHH 0x10b58010 // FUNCTION: SHH360 0x82e35218
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Pistol_Pack)
+SCRIPT_SEQUENCE_INSTANCE(seq_Pistol_Pack) // FUNCTION: SHH360 0x82e37438
 
 
 
 short sq_idx_Pistol_Reload_3rd;
-SCRIPT_SEQUENCE(seq_Pistol_Reload_3rd, char_script_Human, "Pistol_Reload_3rd", sq_idx_Pistol_Reload_3rd) // FUNCTION: SHH 0x10b58040 // STUB: SHH360 0x82e37488
+SCRIPT_SEQUENCE(seq_Pistol_Reload_3rd, char_script_Human, "Pistol_Reload_3rd", sq_idx_Pistol_Reload_3rd) // FUNCTION: SHH 0x10b58040 // FUNCTION: SHH360 0x82e37488
 
-SCRIPT_SEQUENCE_INIT(seq_Pistol_Reload_3rd) // FUNCTION: SHH 0x10b58090 // STUB: SHH360 0x82e36548
+SCRIPT_SEQUENCE_INIT(seq_Pistol_Reload_3rd) // FUNCTION: SHH 0x10b58090 // FUNCTION: SHH360 0x82e36548
 	m_defaultCategory.Set(_sqcat_idle);
 
 	m_animName = "ALX_Pistol_Idle_Reload";
@@ -425,15 +425,15 @@ SCRIPT_SEQUENCE_EVENTS(seq_Pistol_Reload_3rd) // FUNCTION: SHH 0x10b580d0 // FUN
 	SCRIPT_SEQUENCE_EVENT(seq_Pistol_Reload_3rd, char_script_Human, TFrameRangeCondition condition(51, -1, -1), ) // FUNCTION: SHH 0x10b58390 // FUNCTION: SHH360 0x82e352a8
 SCRIPT_SEQUENCE_TICK(seq_Pistol_Reload_3rd, char_script_Human) // FUNCTION: SHH 0x10b583b0 // FUNCTION: SHH360 0x82e352b0
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Pistol_Reload_3rd)
+SCRIPT_SEQUENCE_INSTANCE(seq_Pistol_Reload_3rd) // FUNCTION: SHH360 0x82e374f0
 
 
 
 
 short sq_idx_Pistol_Reload_1st;
-SCRIPT_SEQUENCE(seq_Pistol_Reload_1st, char_script_Human, "Pistol_Reload_1st", sq_idx_Pistol_Reload_1st) // FUNCTION: SHH 0x10b583e0 // STUB: SHH360 0x82e37540
+SCRIPT_SEQUENCE(seq_Pistol_Reload_1st, char_script_Human, "Pistol_Reload_1st", sq_idx_Pistol_Reload_1st) // FUNCTION: SHH 0x10b583e0 // FUNCTION: SHH360 0x82e37540
 
-SCRIPT_SEQUENCE_INIT(seq_Pistol_Reload_1st) // FUNCTION: SHH 0x10b58430 // STUB: SHH360 0x82e36578
+SCRIPT_SEQUENCE_INIT(seq_Pistol_Reload_1st) // FUNCTION: SHH 0x10b58430 // FUNCTION: SHH360 0x82e36578
 	m_defaultCategory.Set(_sqcat_idle);
 
 
@@ -457,4 +457,4 @@ SCRIPT_SEQUENCE_EVENTS(seq_Pistol_Reload_1st) // FUNCTION: SHH 0x10b58470 // FUN
 	SCRIPT_SEQUENCE_EVENT(seq_Pistol_Reload_1st, char_script_Human, TFrameRangeCondition condition(51, -1, -1), ) // FUNCTION: SHH 0x10b58730 // FUNCTION: SHH360 0x82e35340
 SCRIPT_SEQUENCE_TICK(seq_Pistol_Reload_1st, char_script_Human) // FUNCTION: SHH 0x10b58750 // FUNCTION: SHH360 0x82e35348
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Pistol_Reload_1st)
+SCRIPT_SEQUENCE_INSTANCE(seq_Pistol_Reload_1st) // FUNCTION: SHH360 0x82e375a8

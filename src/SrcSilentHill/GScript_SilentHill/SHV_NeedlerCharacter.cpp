@@ -7,7 +7,7 @@
 #include "SHV_NightmareState_Death.h"
 #include "../../Slayer/Standard/StdDynArray.hpp"
 // FUNCTION: SHH 0x109f9130 ?Construct@?$TScriptCharacterDefImpl@Uchar_script_Needler@@@scripting@@UAEPAUTScriptCharacter@2@XZ // STUB: SHH360 0x82d460e8
-static scripting::TScriptCharacterDefImpl<char_script_Needler> tmp_cs_Needler_("Needler"); bool char_script_Needler::m_unDeadStripped; SCRIPT_CHARACTER_CLASS_INFO(char_script_Needler) // FUNCTION: SHH 0x109f4580 // FUNCTION: SHH 0x109f4600 // FUNCTION: SHH360 0x82d46508 // FUNCTION: SHH360 0x82d48150
+static scripting::TScriptCharacterDefImpl<char_script_Needler> tmp_cs_Needler_("Needler"); bool char_script_Needler::m_unDeadStripped; SCRIPT_CHARACTER_CLASS_INFO(char_script_Needler) // FUNCTION: SHH 0x109f4580 // FUNCTION: SHH 0x109f4600 // FUNCTION: SHH360 0x82d46508 // FUNCTION: SHH360 0x82d48150 // FUNCTION: SHH360 0x82d45fd0
 	m_classInfo->m_attackTable.Add("a_Needler");
 	m_classInfo->m_reactionTable.Add("r_Needler");
 	m_classInfo->m_bodyTable = "b_Needler";
@@ -34,12 +34,12 @@ void char_script_Needler::AddStates() // FUNCTION: SHH 0x109f4720 // FUNCTION: S
 
 
 	SCRIPT_CHARACTER_CONTEXT(char_script_Needler);
-	TScriptState_needler_idle<char_script_Needler>* new_state_needler_idle = new TScriptState_needler_idle<char_script_Needler>(this); AddState(new_state_needler_idle);
-	TScriptState_needler_navigation<char_script_Needler>* new_state_needler_navigation = new TScriptState_needler_navigation<char_script_Needler>(this); AddState(new_state_needler_navigation);
-	TScriptState_needler_stalk<char_script_Needler>* new_state_needler_stalk = new TScriptState_needler_stalk<char_script_Needler>(this); AddState(new_state_needler_stalk);
-	TScriptState_needler_fall<char_script_Needler>* new_state_needler_fall = new TScriptState_needler_fall<char_script_Needler>(this); AddState(new_state_needler_fall);
-	TScriptState_needler_interaction<char_script_Needler>* new_state_needler_interaction = new TScriptState_needler_interaction<char_script_Needler>(this); AddState(new_state_needler_interaction);
-	TScriptState_nightmare_death<char_script_Needler>* new_state_nightmare_death = new TScriptState_nightmare_death<char_script_Needler>(this); AddState(new_state_nightmare_death);
+	TScriptState_needler_idle<char_script_Needler>* new_state_needler_idle = new TScriptState_needler_idle<char_script_Needler>(this); AddState(new_state_needler_idle); // FUNCTION: SHH360 0x82d46578 // FUNCTION: SHH360 0x82d46668
+	TScriptState_needler_navigation<char_script_Needler>* new_state_needler_navigation = new TScriptState_needler_navigation<char_script_Needler>(this); AddState(new_state_needler_navigation); // FUNCTION: SHH360 0x82d466b0 // FUNCTION: SHH360 0x82d46858
+	TScriptState_needler_stalk<char_script_Needler>* new_state_needler_stalk = new TScriptState_needler_stalk<char_script_Needler>(this); AddState(new_state_needler_stalk); // FUNCTION: SHH360 0x82d46868 // FUNCTION: SHH360 0x82d46a80
+	TScriptState_needler_fall<char_script_Needler>* new_state_needler_fall = new TScriptState_needler_fall<char_script_Needler>(this); AddState(new_state_needler_fall); // FUNCTION: SHH360 0x82d46a90 // FUNCTION: SHH360 0x82d46bc8
+	TScriptState_needler_interaction<char_script_Needler>* new_state_needler_interaction = new TScriptState_needler_interaction<char_script_Needler>(this); AddState(new_state_needler_interaction); // FUNCTION: SHH360 0x82d46bd8 // FUNCTION: SHH360 0x82d46d00
+	TScriptState_nightmare_death<char_script_Needler>* new_state_nightmare_death = new TScriptState_nightmare_death<char_script_Needler>(this); AddState(new_state_nightmare_death); // FUNCTION: SHH360 0x82d46d10 // FUNCTION: SHH360 0x82d46de8
 
 }
 void char_script_Needler::InitCollision() // FUNCTION: SHH 0x109f4ab0 // STUB: SHH360 0x82d454b0
@@ -204,7 +204,11 @@ bool char_script_Needler::IsMoveConditionMet(unsigned int moveCondition, float d
 	SCRIPT_CHARACTER_CONTEXT(char_script_Needler); bool pass = true;
 	pass &= parent::IsMoveConditionMet(moveCondition, damage, hitLocation, stun);
 	if (moveCondition & 0x100000)
+#ifdef _XBOX
+		pass &= (Health_GetPoints() <= Health_GetMax() / 2.0f);
+#else
 		pass &= (Health_GetPoints() <= Health_GetMax() / 2.0);
+#endif
 	if (moveCondition & 0x200000)
 		pass &= (c.GetCharacterClass(c.stalkTarget) == 1 && c.TargetInFOV(100.0f, 0, false, c.stalkTarget));
 	if (moveCondition & 0x1000000)
@@ -241,7 +245,7 @@ void char_script_Needler::ExecuteCommonMoves(float elapsed) // FUNCTION: SHH 0x1
 	}
 	else
 	{
-		c.AI_Blend(c.gbCommand_WasOn(34, 0, 0, 2), sq_idx_Needler_Ceil_Attk, 0, 10, false, 24);
+		c.AI_Blend(c.gbCommand_WasOn(SCRIPT_COMMAND_ACTION, 0, 0, 2), sq_idx_Needler_Ceil_Attk, 0, 10, false, 24);
 	}
 
 
@@ -467,3 +471,8 @@ void char_script_Needler::HandleWoundDamageType(bool& bHandled, EAICharClass& at
 // FUNCTION: SHH 0x109f90f0 ??_E?$TScriptStateImpl@Uchar_script_Needler@@@scripting@@UAEPAXI@Z // FUNCTION: SHH360 0x82d46190
 // FUNCTION: SHH 0x109f92e0 ??1char_script_Nightmare@@UAE@XZ
 // FUNCTION: SHH 0x109f9800 ??_Echar_script_Needler@@UAEPAXI@Z // STUB: SHH360 0x82d464a0
+
+// FUNCTION: SHH360 0x82d46150 ??1?$TScriptStateImpl@Uchar_script_Needler@@@scripting@@UAA@XZ
+// FUNCTION: SHH360 0x82d46160 ??0?$TScriptStateImpl@Uchar_script_Needler@@@scripting@@QAA@PAUchar_script_Needler@@PBDIH@Z
+// FUNCTION: SHH360 0x82d461d8 ?GetRTTIName@?$TScriptStateImpl@Uchar_script_Needler@@@scripting@@SAPBDXZ
+// FUNCTION: SHH360 0x82d46fa8 ?GetRTTI@?$TScriptStateImpl@Uchar_script_Needler@@@scripting@@SA?AUTTypeInfoPrim@@XZ

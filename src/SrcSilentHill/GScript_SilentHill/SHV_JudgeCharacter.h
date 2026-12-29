@@ -82,8 +82,8 @@ struct char_script_Judge : public char_script_Human
 
 
 	// These methods come from the generated script declaration.
-	SCRIPT_RTTI_DECLARE(char_script_Judge, char_script_Human) // FUNCTION: SHH 0x109287d0 // FUNCTION: SHH 0x10928800 // FUNCTION: SHH 0x10928880 // FUNCTION: SHH 0x109288b0 // FUNCTION: SHH360 0x82cafc30 // FUNCTION: SHH360 0x82cafc68 // STUB: SHH360 0x82cafcf8 // FUNCTION: SHH360 0x82cafbd8
-	char_script_Judge(scripting::TScriptCharacterDef* scriptDef) : parent(scriptDef) {}
+	SCRIPT_RTTI_DECLARE(char_script_Judge, char_script_Human) // FUNCTION: SHH 0x109287d0 // FUNCTION: SHH 0x10928800 // FUNCTION: SHH 0x10928880 // FUNCTION: SHH 0x109288b0 // FUNCTION: SHH360 0x82cafc30 // FUNCTION: SHH360 0x82cafc68 // FUNCTION: SHH360 0x82cafcf8 // FUNCTION: SHH360 0x82cafbd8 // FUNCTION: SHH360 0x82cafbc8 // FUNCTION: SHH360 0x82cafbf8
+	char_script_Judge(scripting::TScriptCharacterDef* scriptDef) : parent(scriptDef) {} // FUNCTION: SHH360 0x82cafb88
 	virtual const char* GetScriptName() const { return "Judge"; } // FUNCTION: SHH 0x109288d0 // FUNCTION: SHH360 0x82cafbe8
 	virtual void GetHierarchyNames(TArray<const char*>& names) // FUNCTION: SHH 0x109288f0 // FUNCTION: SHH360 0x82cafe58
 	{

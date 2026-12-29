@@ -231,7 +231,9 @@ extern short sq_idx_NDL_Kill_LeapF;
 extern short sq_idx_NDL_Kill_Order_Walk;
 extern short sq_idx_NDL_Kill_Order_Walk2;
 extern short sq_idx_NDL_LeapF_Attack;
+#ifndef _XBOX
 extern short sq_idx_NDL_OnBack_GetUp_Fast;
+#endif
 extern short sq_idx_NDL_OnBack_Loop;
 extern short sq_idx_NDL_OnFront_GetUp;
 extern short sq_idx_NDL_OnFront_Loop;

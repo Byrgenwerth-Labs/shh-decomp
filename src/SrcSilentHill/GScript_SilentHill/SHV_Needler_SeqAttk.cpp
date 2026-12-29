@@ -15,7 +15,7 @@
 short sq_idx_Needler_LegL_Stab;
 SCRIPT_SEQUENCE(seq_Needler_LegL_Stab, char_script_Needler, "Needler_LegL_Stab", sq_idx_Needler_LegL_Stab) // FUNCTION: SHH 0x109f98b0 // FUNCTION: SHH360 0x82d4e1e0
 
-SCRIPT_SEQUENCE_INIT(seq_Needler_LegL_Stab) // FUNCTION: SHH 0x109f9900 // STUB: SHH360 0x82d4a370
+SCRIPT_SEQUENCE_INIT(seq_Needler_LegL_Stab) // FUNCTION: SHH 0x109f9900 // FUNCTION: SHH360 0x82d4a370
 	m_defaultCategory.Set(_sqcat_attack);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 
@@ -64,14 +64,14 @@ SCRIPT_SEQUENCE_TICK(seq_Needler_LegL_Stab, char_script_Needler) // FUNCTION: SH
 	{
 		c.tTicksSpentInSeq++;
 	}
-SCRIPT_SEQUENCE_INSTANCE(seq_Needler_LegL_Stab)
+SCRIPT_SEQUENCE_INSTANCE(seq_Needler_LegL_Stab) // FUNCTION: SHH360 0x82d4d278
 
 
 
 short sq_idx_Needler_LegR_Swipe;
 SCRIPT_SEQUENCE(seq_Needler_LegR_Swipe, char_script_Needler, "Needler_LegR_Swipe", sq_idx_Needler_LegR_Swipe) // FUNCTION: SHH 0x109fa2e0 // FUNCTION: SHH360 0x82d4d2c8
 
-SCRIPT_SEQUENCE_INIT(seq_Needler_LegR_Swipe) // FUNCTION: SHH 0x109fa330 // STUB: SHH360 0x82d4a4c0
+SCRIPT_SEQUENCE_INIT(seq_Needler_LegR_Swipe) // FUNCTION: SHH 0x109fa330 // FUNCTION: SHH360 0x82d4a4c0
 	m_defaultCategory.Set(_sqcat_attack);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 
@@ -117,14 +117,14 @@ SCRIPT_SEQUENCE_TICK(seq_Needler_LegR_Swipe, char_script_Needler) // FUNCTION: S
 
 
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Needler_LegR_Swipe)
+SCRIPT_SEQUENCE_INSTANCE(seq_Needler_LegR_Swipe) // FUNCTION: SHH360 0x82d4d330
 
 
 
 short sq_idx_Needler_LegL_AttackL;
 SCRIPT_SEQUENCE(seq_Needler_LegL_AttackL, char_script_Needler, "Needler_LegL_AttackL", sq_idx_Needler_LegL_AttackL) // FUNCTION: SHH 0x109fab10 // FUNCTION: SHH360 0x82d4d380
 
-SCRIPT_SEQUENCE_INIT(seq_Needler_LegL_AttackL) // FUNCTION: SHH 0x109fab60 // STUB: SHH360 0x82d4a8a8
+SCRIPT_SEQUENCE_INIT(seq_Needler_LegL_AttackL) // FUNCTION: SHH 0x109fab60 // FUNCTION: SHH360 0x82d4a8a8
 	m_defaultCategory.Set(_sqcat_attack);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 
@@ -149,14 +149,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_Needler_LegL_AttackL) // FUNCTION: SHH 0x109faba0 // 
 SCRIPT_SEQUENCE_TICK(seq_Needler_LegL_AttackL, char_script_Needler) // FUNCTION: SHH 0x109fb020 // FUNCTION: SHH360 0x82d48e10
 	c.Melee_OfferPerfectDefense("Dodge_B", 10, 10, 10);
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Needler_LegL_AttackL)
+SCRIPT_SEQUENCE_INSTANCE(seq_Needler_LegL_AttackL) // FUNCTION: SHH360 0x82d4d3e8
 
 
 
 short sq_idx_Needler_LegR_AttackR;
 SCRIPT_SEQUENCE(seq_Needler_LegR_AttackR, char_script_Needler, "Needler_LegR_AttackR", sq_idx_Needler_LegR_AttackR) // FUNCTION: SHH 0x109fb060 // FUNCTION: SHH360 0x82d4d438
 
-SCRIPT_SEQUENCE_INIT(seq_Needler_LegR_AttackR) // FUNCTION: SHH 0x109fb0b0 // STUB: SHH360 0x82d4ab48
+SCRIPT_SEQUENCE_INIT(seq_Needler_LegR_AttackR) // FUNCTION: SHH 0x109fb0b0 // FUNCTION: SHH360 0x82d4ab48
 	m_defaultCategory.Set(_sqcat_attack);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 
@@ -181,14 +181,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_Needler_LegR_AttackR) // FUNCTION: SHH 0x109fb0f0 // 
 SCRIPT_SEQUENCE_TICK(seq_Needler_LegR_AttackR, char_script_Needler) // FUNCTION: SHH 0x109fb570 // FUNCTION: SHH360 0x82d48f88
 	c.Melee_OfferPerfectDefense("Dodge_B", 10, 10, 10);
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Needler_LegR_AttackR)
+SCRIPT_SEQUENCE_INSTANCE(seq_Needler_LegR_AttackR) // FUNCTION: SHH360 0x82d4d4a0
 
 
 
 short sq_idx_NDL_HeavyLegAtk_Start;
 SCRIPT_SEQUENCE(seq_NDL_HeavyLegAtk_Start, char_script_Needler, "NDL_HeavyLegAtk_Start", sq_idx_NDL_HeavyLegAtk_Start) // FUNCTION: SHH 0x109fb5b0 // FUNCTION: SHH360 0x82d4d4f0
 
-SCRIPT_SEQUENCE_INIT(seq_NDL_HeavyLegAtk_Start) // FUNCTION: SHH 0x109fb600 // STUB: SHH360 0x82d4ade0
+SCRIPT_SEQUENCE_INIT(seq_NDL_HeavyLegAtk_Start) // FUNCTION: SHH 0x109fb600 // FUNCTION: SHH360 0x82d4ade0
 	m_defaultCategory.Set(_sqcat_attack);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 
@@ -208,14 +208,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_NDL_HeavyLegAtk_Start) // FUNCTION: SHH 0x109fb640 //
 SCRIPT_SEQUENCE_TICK(seq_NDL_HeavyLegAtk_Start, char_script_Needler) // FUNCTION: SHH 0x109fb850 // FUNCTION: SHH360 0x82d49050
 	c.Melee_OfferPerfectDefense("DodgeRoll_R", 47, -1, 15);
 
-SCRIPT_SEQUENCE_INSTANCE(seq_NDL_HeavyLegAtk_Start)
+SCRIPT_SEQUENCE_INSTANCE(seq_NDL_HeavyLegAtk_Start) // FUNCTION: SHH360 0x82d4d558
 
 
 
 short sq_idx_NDL_HeavyLegAtk_Walk;
 SCRIPT_SEQUENCE(seq_NDL_HeavyLegAtk_Walk, char_script_Needler, "NDL_HeavyLegAtk_Walk", sq_idx_NDL_HeavyLegAtk_Walk) // FUNCTION: SHH 0x109fb890 // FUNCTION: SHH360 0x82d4d5a8
 
-SCRIPT_SEQUENCE_INIT(seq_NDL_HeavyLegAtk_Walk) // FUNCTION: SHH 0x109fb8e0 // STUB: SHH360 0x82d4af58
+SCRIPT_SEQUENCE_INIT(seq_NDL_HeavyLegAtk_Walk) // FUNCTION: SHH 0x109fb8e0 // FUNCTION: SHH360 0x82d4af58
 	m_defaultCategory.Set(_sqcat_attack);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 
@@ -230,14 +230,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_NDL_HeavyLegAtk_Walk) // FUNCTION: SHH 0x109fb920 // 
 	SCRIPT_SEQUENCE_EVENT(seq_NDL_HeavyLegAtk_Walk, char_script_Needler, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x109fba10 // FUNCTION: SHH360 0x82d490c0
 SCRIPT_SEQUENCE_TICK(seq_NDL_HeavyLegAtk_Walk, char_script_Needler) // FUNCTION: SHH 0x109fba30 // FUNCTION: SHH360 0x82d490c8
 
-SCRIPT_SEQUENCE_INSTANCE(seq_NDL_HeavyLegAtk_Walk)
+SCRIPT_SEQUENCE_INSTANCE(seq_NDL_HeavyLegAtk_Walk) // FUNCTION: SHH360 0x82d4d610
 
 
 
 short sq_idx_NDL_HeavyLegAtk;
 SCRIPT_SEQUENCE(seq_NDL_HeavyLegAtk, char_script_Needler, "NDL_HeavyLegAtk", sq_idx_NDL_HeavyLegAtk) // FUNCTION: SHH 0x109fba60 // FUNCTION: SHH360 0x82d4d660
 
-SCRIPT_SEQUENCE_INIT(seq_NDL_HeavyLegAtk) // FUNCTION: SHH 0x109fbab0 // STUB: SHH360 0x82d4b050
+SCRIPT_SEQUENCE_INIT(seq_NDL_HeavyLegAtk) // FUNCTION: SHH 0x109fbab0 // FUNCTION: SHH360 0x82d4b050
 	m_defaultCategory.Set(_sqcat_attack);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 
@@ -289,7 +289,7 @@ SCRIPT_SEQUENCE_TICK(seq_NDL_HeavyLegAtk, char_script_Needler) // FUNCTION: SHH 
 
 
 
-SCRIPT_SEQUENCE_INSTANCE(seq_NDL_HeavyLegAtk)
+SCRIPT_SEQUENCE_INSTANCE(seq_NDL_HeavyLegAtk) // FUNCTION: SHH360 0x82d4d6c8
 
 
 
@@ -301,7 +301,7 @@ SCRIPT_SEQUENCE_INSTANCE(seq_NDL_HeavyLegAtk)
 short sq_idx_NDL_RaiseUp;
 SCRIPT_SEQUENCE(seq_NDL_RaiseUp, char_script_Needler, "NDL_RaiseUp", sq_idx_NDL_RaiseUp) // FUNCTION: SHH 0x109fc740 // FUNCTION: SHH360 0x82d4d718
 
-SCRIPT_SEQUENCE_INIT(seq_NDL_RaiseUp) // FUNCTION: SHH 0x109fc790 // STUB: SHH360 0x82d4b238
+SCRIPT_SEQUENCE_INIT(seq_NDL_RaiseUp) // FUNCTION: SHH 0x109fc790 // FUNCTION: SHH360 0x82d4b238
 	m_defaultCategory.Set(_sqcat_attack);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 
@@ -317,14 +317,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_NDL_RaiseUp) // FUNCTION: SHH 0x109fc7d0 // FUNCTION:
 SCRIPT_SEQUENCE_TICK(seq_NDL_RaiseUp, char_script_Needler) // FUNCTION: SHH 0x109fc8e0 // FUNCTION: SHH360 0x82d494a8
 
 
-SCRIPT_SEQUENCE_INSTANCE(seq_NDL_RaiseUp)
+SCRIPT_SEQUENCE_INSTANCE(seq_NDL_RaiseUp) // FUNCTION: SHH360 0x82d4d780
 
 
 
 short sq_idx_NDL_Kill_Order_Walk;
 SCRIPT_SEQUENCE(seq_NDL_Kill_Order_Walk, char_script_Needler, "NDL_Kill_Order_Walk", sq_idx_NDL_Kill_Order_Walk) // FUNCTION: SHH 0x109fc910 // FUNCTION: SHH360 0x82d4d7d0
 
-SCRIPT_SEQUENCE_INIT(seq_NDL_Kill_Order_Walk) // FUNCTION: SHH 0x109fc960 // STUB: SHH360 0x82d4b330
+SCRIPT_SEQUENCE_INIT(seq_NDL_Kill_Order_Walk) // FUNCTION: SHH 0x109fc960 // FUNCTION: SHH360 0x82d4b330
 	m_defaultCategory.Set(_sqcat_attack);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 	m_defaultCategory.Set(_sqcat_run);
@@ -347,14 +347,14 @@ SCRIPT_SEQUENCE_TICK(seq_NDL_Kill_Order_Walk, char_script_Needler) // FUNCTION: 
 
 
 
-SCRIPT_SEQUENCE_INSTANCE(seq_NDL_Kill_Order_Walk)
+SCRIPT_SEQUENCE_INSTANCE(seq_NDL_Kill_Order_Walk) // FUNCTION: SHH360 0x82d4d838
 
 
 
 short sq_idx_NDL_Kill_Order_Walk2;
 SCRIPT_SEQUENCE(seq_NDL_Kill_Order_Walk2, char_script_Needler, "NDL_Kill_Order_Walk2", sq_idx_NDL_Kill_Order_Walk2) // FUNCTION: SHH 0x109fcb60 // FUNCTION: SHH360 0x82d4d888
 
-SCRIPT_SEQUENCE_INIT(seq_NDL_Kill_Order_Walk2) // FUNCTION: SHH 0x109fcbb0 // STUB: SHH360 0x82d4b430
+SCRIPT_SEQUENCE_INIT(seq_NDL_Kill_Order_Walk2) // FUNCTION: SHH 0x109fcbb0 // FUNCTION: SHH360 0x82d4b430
 	m_defaultCategory.Set(_sqcat_attack);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 	m_defaultCategory.Set(_sqcat_run);
@@ -377,14 +377,14 @@ SCRIPT_SEQUENCE_TICK(seq_NDL_Kill_Order_Walk2, char_script_Needler) // FUNCTION:
 
 
 
-SCRIPT_SEQUENCE_INSTANCE(seq_NDL_Kill_Order_Walk2)
+SCRIPT_SEQUENCE_INSTANCE(seq_NDL_Kill_Order_Walk2) // FUNCTION: SHH360 0x82d4d8f0
 
 
 
 short sq_idx_NDL_BackLeg_Stab;
 SCRIPT_SEQUENCE(seq_NDL_BackLeg_Stab, char_script_Needler, "NDL_BackLeg_Stab", sq_idx_NDL_BackLeg_Stab) // FUNCTION: SHH 0x109fcdb0 // FUNCTION: SHH360 0x82d4d940
 
-SCRIPT_SEQUENCE_INIT(seq_NDL_BackLeg_Stab) // FUNCTION: SHH 0x109fce00 // STUB: SHH360 0x82d4b530
+SCRIPT_SEQUENCE_INIT(seq_NDL_BackLeg_Stab) // FUNCTION: SHH 0x109fce00 // FUNCTION: SHH360 0x82d4b530
 	m_defaultCategory.Set(_sqcat_attack);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 
@@ -414,7 +414,7 @@ SCRIPT_SEQUENCE_TICK(seq_NDL_BackLeg_Stab, char_script_Needler) // FUNCTION: SHH
 
 
 
-SCRIPT_SEQUENCE_INSTANCE(seq_NDL_BackLeg_Stab)
+SCRIPT_SEQUENCE_INSTANCE(seq_NDL_BackLeg_Stab) // FUNCTION: SHH360 0x82d4d9a8
 
 
 
@@ -422,7 +422,7 @@ SCRIPT_SEQUENCE_INSTANCE(seq_NDL_BackLeg_Stab)
 short sq_idx_NDL_LeapF_Start;
 SCRIPT_SEQUENCE(seq_NDL_LeapF_Start, char_script_Needler, "NDL_LeapF_Start", sq_idx_NDL_LeapF_Start) // FUNCTION: SHH 0x109fd200 // FUNCTION: SHH360 0x82d4d9f8
 
-SCRIPT_SEQUENCE_INIT(seq_NDL_LeapF_Start) // FUNCTION: SHH 0x109fd250 // STUB: SHH360 0x82d4b768
+SCRIPT_SEQUENCE_INIT(seq_NDL_LeapF_Start) // FUNCTION: SHH 0x109fd250 // FUNCTION: SHH360 0x82d4b768
 	m_defaultCategory.Set(_sqcat_attack);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 
@@ -438,13 +438,13 @@ SCRIPT_SEQUENCE_EVENTS(seq_NDL_LeapF_Start) // FUNCTION: SHH 0x109fd290 // FUNCT
 SCRIPT_SEQUENCE_TICK(seq_NDL_LeapF_Start, char_script_Needler) // FUNCTION: SHH 0x109fd3a0 // FUNCTION: SHH360 0x82d49780
 
 
-SCRIPT_SEQUENCE_INSTANCE(seq_NDL_LeapF_Start)
+SCRIPT_SEQUENCE_INSTANCE(seq_NDL_LeapF_Start) // FUNCTION: SHH360 0x82d4da60
 
 
 short sq_idx_NDL_LeapF_Attack;
 SCRIPT_SEQUENCE(seq_NDL_LeapF_Attack, char_script_Needler, "NDL_LeapF_Attack", sq_idx_NDL_LeapF_Attack) // FUNCTION: SHH 0x109fd3d0 // FUNCTION: SHH360 0x82d4dab0
 
-SCRIPT_SEQUENCE_INIT(seq_NDL_LeapF_Attack) // FUNCTION: SHH 0x109fd420 // STUB: SHH360 0x82d4b860
+SCRIPT_SEQUENCE_INIT(seq_NDL_LeapF_Attack) // FUNCTION: SHH 0x109fd420 // FUNCTION: SHH360 0x82d4b860
 	m_defaultCategory.Set(_sqcat_attack);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 
@@ -483,14 +483,14 @@ SCRIPT_SEQUENCE_TICK(seq_NDL_LeapF_Attack, char_script_Needler) // FUNCTION: SHH
 
 
 
-SCRIPT_SEQUENCE_INSTANCE(seq_NDL_LeapF_Attack)
+SCRIPT_SEQUENCE_INSTANCE(seq_NDL_LeapF_Attack) // FUNCTION: SHH360 0x82d4db18
 
 
 
 short sq_idx_NDL_Kill_Start;
 SCRIPT_SEQUENCE(seq_NDL_Kill_Start, char_script_Needler, "NDL_Kill_Start", sq_idx_NDL_Kill_Start) // FUNCTION: SHH 0x109fd970 // FUNCTION: SHH360 0x82d4db68
 
-SCRIPT_SEQUENCE_INIT(seq_NDL_Kill_Start) // FUNCTION: SHH 0x109fd9c0 // STUB: SHH360 0x82d4bae8
+SCRIPT_SEQUENCE_INIT(seq_NDL_Kill_Start) // FUNCTION: SHH 0x109fd9c0 // FUNCTION: SHH360 0x82d4bae8
 	m_defaultCategory.Set(_sqcat_attack);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 
@@ -506,13 +506,13 @@ SCRIPT_SEQUENCE_EVENTS(seq_NDL_Kill_Start) // FUNCTION: SHH 0x109fda00 // FUNCTI
 SCRIPT_SEQUENCE_TICK(seq_NDL_Kill_Start, char_script_Needler) // FUNCTION: SHH 0x109fdb10 // FUNCTION: SHH360 0x82d499a0
 
 
-SCRIPT_SEQUENCE_INSTANCE(seq_NDL_Kill_Start)
+SCRIPT_SEQUENCE_INSTANCE(seq_NDL_Kill_Start) // FUNCTION: SHH360 0x82d4dbd0
 
 
 short sq_idx_NDL_Kill_LeapF;
 SCRIPT_SEQUENCE(seq_NDL_Kill_LeapF, char_script_Needler, "NDL_Kill_LeapF", sq_idx_NDL_Kill_LeapF) // FUNCTION: SHH 0x109fdb40 // FUNCTION: SHH360 0x82d4dc20
 
-SCRIPT_SEQUENCE_INIT(seq_NDL_Kill_LeapF) // FUNCTION: SHH 0x109fdb90 // STUB: SHH360 0x82d4bbe0
+SCRIPT_SEQUENCE_INIT(seq_NDL_Kill_LeapF) // FUNCTION: SHH 0x109fdb90 // FUNCTION: SHH360 0x82d4bbe0
 	m_defaultCategory.Set(_sqcat_attack);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 
@@ -550,7 +550,7 @@ SCRIPT_SEQUENCE_TICK(seq_NDL_Kill_LeapF, char_script_Needler) // FUNCTION: SHH 0
 
 
 
-SCRIPT_SEQUENCE_INSTANCE(seq_NDL_Kill_LeapF)
+SCRIPT_SEQUENCE_INSTANCE(seq_NDL_Kill_LeapF) // FUNCTION: SHH360 0x82d4dc88
 
 
 
@@ -562,7 +562,7 @@ SCRIPT_SEQUENCE_INSTANCE(seq_NDL_Kill_LeapF)
 short sq_idx_Needler_Ceil_Drop;
 SCRIPT_SEQUENCE(seq_Needler_Ceil_Drop, char_script_Needler, "Needler_Ceil_Drop", sq_idx_Needler_Ceil_Drop) // FUNCTION: SHH 0x109fe0e0 // FUNCTION: SHH360 0x82d4dcd8
 
-SCRIPT_SEQUENCE_INIT(seq_Needler_Ceil_Drop) // FUNCTION: SHH 0x109fe130 // STUB: SHH360 0x82d4be68
+SCRIPT_SEQUENCE_INIT(seq_Needler_Ceil_Drop) // FUNCTION: SHH 0x109fe130 // FUNCTION: SHH360 0x82d4be68
 	m_defaultCategory.Set(_sqcat_attack);
 	m_defaultCategory.Set(_sqcat_looped);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
@@ -578,7 +578,7 @@ SCRIPT_SEQUENCE_EVENTS(seq_Needler_Ceil_Drop) // FUNCTION: SHH 0x109fe180 // FUN
 	SCRIPT_SEQUENCE_EVENT(seq_Needler_Ceil_Drop, char_script_Needler, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.BlendFromCommittedState(-1, -1);) // FUNCTION: SHH 0x109fe320 // FUNCTION: SHH360 0x82d49bb8
 
 
-	SCRIPT_SEQUENCE_EVENT(seq_Needler_Ceil_Drop, char_script_Needler, TFrameRangeCondition condition(0, 22, -1), if (c.bCylinderIsInverted && c.giCommand_On(34, 0) <= 0) { c.Blend(sq_idx_Needler_Ceil_Idle, 0, 10, false); }) // FUNCTION: SHH 0x109fe350 // STUB: SHH360 0x82d49bc8
+	SCRIPT_SEQUENCE_EVENT(seq_Needler_Ceil_Drop, char_script_Needler, TFrameRangeCondition condition(0, 22, -1), if (c.bCylinderIsInverted && c.giCommand_On(SCRIPT_COMMAND_ACTION, 0) <= 0) { c.Blend(sq_idx_Needler_Ceil_Idle, 0, 10, false); }) // FUNCTION: SHH 0x109fe350 // STUB: SHH360 0x82d49bc8
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_Needler_Ceil_Drop, char_script_Needler, TFrameRangeCondition condition(23, 23, 0),
@@ -594,14 +594,14 @@ SCRIPT_SEQUENCE_TICK(seq_Needler_Ceil_Drop, char_script_Needler) // FUNCTION: SH
 
 
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Needler_Ceil_Drop)
+SCRIPT_SEQUENCE_INSTANCE(seq_Needler_Ceil_Drop) // FUNCTION: SHH360 0x82d4dd40
 
 
 
 short sq_idx_Needler_Ceil_Attk;
 SCRIPT_SEQUENCE(seq_Needler_Ceil_Attk, char_script_Needler, "Needler_Ceil_Attk", sq_idx_Needler_Ceil_Attk) // FUNCTION: SHH 0x109fe450 // FUNCTION: SHH360 0x82d4dd90
 
-SCRIPT_SEQUENCE_INIT(seq_Needler_Ceil_Attk) // FUNCTION: SHH 0x109fe4a0 // STUB: SHH360 0x82d4c000
+SCRIPT_SEQUENCE_INIT(seq_Needler_Ceil_Attk) // FUNCTION: SHH 0x109fe4a0 // FUNCTION: SHH360 0x82d4c000
 	m_defaultCategory.Set(_sqcat_attack);
 	m_defaultCategory.Set(_sqcat_ceiling);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
@@ -621,7 +621,7 @@ SCRIPT_SEQUENCE_EVENTS(seq_Needler_Ceil_Attk) // FUNCTION: SHH 0x109fe4f0 // FUN
 	SCRIPT_SEQUENCE_EVENT(seq_Needler_Ceil_Attk, char_script_Needler, TAnimEventCondition condition(TAnimEventCondition::Exit), c.SetStickToGround(true);) // FUNCTION: SHH 0x109fe850 // FUNCTION: SHH360 0x82d49d50
 
 
-	SCRIPT_SEQUENCE_EVENT(seq_Needler_Ceil_Attk, char_script_Needler, TFrameRangeCondition condition(0, 13, -1), if (c.Player_Controlled() && c.giCommand_On(34, 0) <= 0 && c.bCylinderIsInverted) { c.Blend(sq_idx_Needler_Ceil_Idle, 0, 10, false); }) // FUNCTION: SHH 0x109fe870 // STUB: SHH360 0x82d49d60
+	SCRIPT_SEQUENCE_EVENT(seq_Needler_Ceil_Attk, char_script_Needler, TFrameRangeCondition condition(0, 13, -1), if (c.Player_Controlled() && c.giCommand_On(SCRIPT_COMMAND_ACTION, 0) <= 0 && c.bCylinderIsInverted) { c.Blend(sq_idx_Needler_Ceil_Idle, 0, 10, false); }) // FUNCTION: SHH 0x109fe870 // STUB: SHH360 0x82d49d60
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_Needler_Ceil_Attk, char_script_Needler, TFrameRangeCondition condition(14, 14, 0),
@@ -656,7 +656,7 @@ SCRIPT_SEQUENCE_TICK(seq_Needler_Ceil_Attk, char_script_Needler) // FUNCTION: SH
 
 
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Needler_Ceil_Attk)
+SCRIPT_SEQUENCE_INSTANCE(seq_Needler_Ceil_Attk) // FUNCTION: SHH360 0x82d4ddf8
 
 
 
@@ -668,7 +668,7 @@ SCRIPT_SEQUENCE_INSTANCE(seq_Needler_Ceil_Attk)
 short sq_idx_NDL_Grab_Attempt;
 SCRIPT_SEQUENCE(seq_NDL_Grab_Attempt, char_script_Needler, "NDL_Grab_Attempt", sq_idx_NDL_Grab_Attempt) // FUNCTION: SHH 0x109feb30 // FUNCTION: SHH360 0x82d4de48
 
-SCRIPT_SEQUENCE_INIT(seq_NDL_Grab_Attempt) // FUNCTION: SHH 0x109feb80 // STUB: SHH360 0x82d4c2e0
+SCRIPT_SEQUENCE_INIT(seq_NDL_Grab_Attempt) // FUNCTION: SHH 0x109feb80 // FUNCTION: SHH360 0x82d4c2e0
 	m_defaultCategory.Set(_sqcat_attack);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 
@@ -694,13 +694,13 @@ SCRIPT_SEQUENCE_EVENTS(seq_NDL_Grab_Attempt) // FUNCTION: SHH 0x109febc0 // FUNC
 SCRIPT_SEQUENCE_TICK(seq_NDL_Grab_Attempt, char_script_Needler) // FUNCTION: SHH 0x109fef70 // FUNCTION: SHH360 0x82d4a140
 	c.Melee_OfferPerfectDefense("Dodge_L", 23, -1, 15);
 
-SCRIPT_SEQUENCE_INSTANCE(seq_NDL_Grab_Attempt)
+SCRIPT_SEQUENCE_INSTANCE(seq_NDL_Grab_Attempt) // FUNCTION: SHH360 0x82d4deb0
 
 
 
 short sq_idx_GA_NDL_Grab_Connect;
 SCRIPT_SEQUENCE(seq_GA_NDL_Grab_Connect, char_script_Needler, "GA_NDL_Grab_Connect", sq_idx_GA_NDL_Grab_Connect) // FUNCTION: SHH 0x109fefb0 // FUNCTION: SHH360 0x82d4df00
-SCRIPT_SEQUENCE_INIT(seq_GA_NDL_Grab_Connect) // FUNCTION: SHH 0x109ff000 // STUB: SHH360 0x82d4c4e8
+SCRIPT_SEQUENCE_INIT(seq_GA_NDL_Grab_Connect) // FUNCTION: SHH 0x109ff000 // FUNCTION: SHH360 0x82d4c4e8
 	m_defaultCategory.Set(_sqcat_grab);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 
@@ -720,13 +720,13 @@ SCRIPT_SEQUENCE_EVENTS(seq_GA_NDL_Grab_Connect) // FUNCTION: SHH 0x109ff030 // F
 	SCRIPT_SEQUENCE_EVENT(seq_GA_NDL_Grab_Connect, char_script_Needler, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x109ff1b0 // FUNCTION: SHH360 0x82d4a278
 SCRIPT_SEQUENCE_TICK(seq_GA_NDL_Grab_Connect, char_script_Needler) // FUNCTION: SHH 0x109ff1d0 // FUNCTION: SHH360 0x82d4a280
 
-SCRIPT_SEQUENCE_INSTANCE(seq_GA_NDL_Grab_Connect)
+SCRIPT_SEQUENCE_INSTANCE(seq_GA_NDL_Grab_Connect) // FUNCTION: SHH360 0x82d4df68
 
 
 
 short sq_idx_GA_NDL_Grab_Struggle;
 SCRIPT_SEQUENCE(seq_GA_NDL_Grab_Struggle, char_script_Needler, "GA_NDL_Grab_Struggle", sq_idx_GA_NDL_Grab_Struggle) // FUNCTION: SHH 0x109ff200 // FUNCTION: SHH360 0x82d4dfb8
-SCRIPT_SEQUENCE_INIT(seq_GA_NDL_Grab_Struggle) // FUNCTION: SHH 0x109ff250 // STUB: SHH360 0x82d4c5e8
+SCRIPT_SEQUENCE_INIT(seq_GA_NDL_Grab_Struggle) // FUNCTION: SHH 0x109ff250 // FUNCTION: SHH360 0x82d4c5e8
 	m_defaultCategory.Set(_sqcat_grab);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 
@@ -743,13 +743,13 @@ SCRIPT_SEQUENCE_EVENTS(seq_GA_NDL_Grab_Struggle) // FUNCTION: SHH 0x109ff290 // 
 	SCRIPT_SEQUENCE_EVENT(seq_GA_NDL_Grab_Struggle, char_script_Needler, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x109ff380 // FUNCTION: SHH360 0x82d4a2a0
 SCRIPT_SEQUENCE_TICK(seq_GA_NDL_Grab_Struggle, char_script_Needler) // FUNCTION: SHH 0x109ff3a0 // FUNCTION: SHH360 0x82d4a2a8
 
-SCRIPT_SEQUENCE_INSTANCE(seq_GA_NDL_Grab_Struggle)
+SCRIPT_SEQUENCE_INSTANCE(seq_GA_NDL_Grab_Struggle) // FUNCTION: SHH360 0x82d4e020
 
 
 
 short sq_idx_GA_NDL_Grab_Fail;
 SCRIPT_SEQUENCE(seq_GA_NDL_Grab_Fail, char_script_Needler, "GA_NDL_Grab_Fail", sq_idx_GA_NDL_Grab_Fail) // FUNCTION: SHH 0x109ff3d0 // FUNCTION: SHH360 0x82d4e070
-SCRIPT_SEQUENCE_INIT(seq_GA_NDL_Grab_Fail) // FUNCTION: SHH 0x109ff420 // STUB: SHH360 0x82d4c6e0
+SCRIPT_SEQUENCE_INIT(seq_GA_NDL_Grab_Fail) // FUNCTION: SHH 0x109ff420 // FUNCTION: SHH360 0x82d4c6e0
 	m_defaultCategory.Set(_sqcat_reaction);
 	m_defaultCategory.Set(_sqcat_grabreact);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
@@ -777,14 +777,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_GA_NDL_Grab_Fail) // FUNCTION: SHH 0x109ff460 // FUNC
 	SCRIPT_SEQUENCE_EVENT(seq_GA_NDL_Grab_Fail, char_script_Needler, TFrameRangeCondition condition(81, -1, -1), ) // FUNCTION: SHH 0x109ff7c0 // FUNCTION: SHH360 0x82d4a338
 SCRIPT_SEQUENCE_TICK(seq_GA_NDL_Grab_Fail, char_script_Needler) // FUNCTION: SHH 0x109ff7e0 // FUNCTION: SHH360 0x82d4a340
 
-SCRIPT_SEQUENCE_INSTANCE(seq_GA_NDL_Grab_Fail)
+SCRIPT_SEQUENCE_INSTANCE(seq_GA_NDL_Grab_Fail) // FUNCTION: SHH360 0x82d4e0d8
 
 
 
 short sq_idx_GA_NDL_Grab_Win;
 SCRIPT_SEQUENCE(seq_GA_NDL_Grab_Win, char_script_Needler, "GA_NDL_Grab_Win", sq_idx_GA_NDL_Grab_Win) // FUNCTION: SHH 0x109ff810 // FUNCTION: SHH360 0x82d4e128
 
-SCRIPT_SEQUENCE_INIT(seq_GA_NDL_Grab_Win) // FUNCTION: SHH 0x109ff860 // STUB: SHH360 0x82d4c918
+SCRIPT_SEQUENCE_INIT(seq_GA_NDL_Grab_Win) // FUNCTION: SHH 0x109ff860 // FUNCTION: SHH360 0x82d4c918
 	m_defaultCategory.Set(_sqcat_reaction);
 	m_defaultCategory.Set(_sqcat_grabreact);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
@@ -800,4 +800,4 @@ SCRIPT_SEQUENCE_EVENTS(seq_GA_NDL_Grab_Win) // FUNCTION: SHH 0x109ff8b0 // FUNCT
 	SCRIPT_SEQUENCE_EVENT(seq_GA_NDL_Grab_Win, char_script_Needler, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x109ff9a0 // FUNCTION: SHH360 0x82d4a360
 SCRIPT_SEQUENCE_TICK(seq_GA_NDL_Grab_Win, char_script_Needler) // FUNCTION: SHH 0x109ff9c0 // FUNCTION: SHH360 0x82d4a368
 
-SCRIPT_SEQUENCE_INSTANCE(seq_GA_NDL_Grab_Win)
+SCRIPT_SEQUENCE_INSTANCE(seq_GA_NDL_Grab_Win) // FUNCTION: SHH360 0x82d4e190

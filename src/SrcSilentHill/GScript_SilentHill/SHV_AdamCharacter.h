@@ -12,8 +12,8 @@ struct char_script_Adam : public char_script_Human
 
 
 	// These methods come from the generated script declaration.
-	SCRIPT_RTTI_DECLARE(char_script_Adam, char_script_Human) // FUNCTION: SHH 0x10937a30 // FUNCTION: SHH 0x10937a60 // FUNCTION: SHH 0x10937ae0 // FUNCTION: SHH 0x10937b10 // FUNCTION: SHH360 0x82cbba58 // FUNCTION: SHH360 0x82cbba90 // STUB: SHH360 0x82cbbb20 // FUNCTION: SHH360 0x82cbba00
-	char_script_Adam(scripting::TScriptCharacterDef* scriptDef) : parent(scriptDef) {}
+	SCRIPT_RTTI_DECLARE(char_script_Adam, char_script_Human) // FUNCTION: SHH 0x10937a30 // FUNCTION: SHH 0x10937a60 // FUNCTION: SHH 0x10937ae0 // FUNCTION: SHH 0x10937b10 // FUNCTION: SHH360 0x82cbba58 // FUNCTION: SHH360 0x82cbba90 // FUNCTION: SHH360 0x82cbbb20 // FUNCTION: SHH360 0x82cbba00 // FUNCTION: SHH360 0x82cbb9f0 // FUNCTION: SHH360 0x82cbba20
+	char_script_Adam(scripting::TScriptCharacterDef* scriptDef) : parent(scriptDef) {} // FUNCTION: SHH360 0x82cbb9b0
 	virtual const char* GetScriptName() const { return "Adam"; } // FUNCTION: SHH 0x10937b30 // FUNCTION: SHH360 0x82cbba10
 	virtual void GetHierarchyNames(TArray<const char*>& names) // FUNCTION: SHH 0x10937b50 // FUNCTION: SHH360 0x82cbbc80
 	{

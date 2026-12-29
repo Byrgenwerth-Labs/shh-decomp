@@ -14,7 +14,7 @@
 short sq_idx_Asph_Grab_Attempt;
 SCRIPT_SEQUENCE(seq_Asph_Grab_Attempt, char_script_Asphyxia, "Asph_Grab_Attempt", sq_idx_Asph_Grab_Attempt) // FUNCTION: SHH 0x10a802d0 // FUNCTION: SHH360 0x82da8a70
 
-SCRIPT_SEQUENCE_INIT(seq_Asph_Grab_Attempt) // FUNCTION: SHH 0x10a80320 // STUB: SHH360 0x82da7d40
+SCRIPT_SEQUENCE_INIT(seq_Asph_Grab_Attempt) // FUNCTION: SHH 0x10a80320 // FUNCTION: SHH360 0x82da7d40
 	m_defaultCategory.Set(_sqcat_attack);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 	m_animName = "Asph_Grab_Attempt";
@@ -55,13 +55,13 @@ SCRIPT_SEQUENCE_EVENTS(seq_Asph_Grab_Attempt) // FUNCTION: SHH 0x10a80350 // FUN
 SCRIPT_SEQUENCE_TICK(seq_Asph_Grab_Attempt, char_script_Asphyxia) // FUNCTION: SHH 0x10a80bc0 // FUNCTION: SHH360 0x82da78f0
 	c.Melee_OfferPerfectDefense("DodgeRoll_L", 35, 45, 10);
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Asph_Grab_Attempt)
+SCRIPT_SEQUENCE_INSTANCE(seq_Asph_Grab_Attempt) // FUNCTION: SHH360 0x82da8740
 
 
 
 short sq_idx_GA_Asph_Grapple;
 SCRIPT_SEQUENCE(seq_GA_Asph_Grapple, char_script_Asphyxia, "GA_Asph_Grapple", sq_idx_GA_Asph_Grapple) // FUNCTION: SHH 0x10a80c00 // FUNCTION: SHH360 0x82da8790
-SCRIPT_SEQUENCE_INIT(seq_GA_Asph_Grapple) // FUNCTION: SHH 0x10a80c50 // STUB: SHH360 0x82da7f18
+SCRIPT_SEQUENCE_INIT(seq_GA_Asph_Grapple) // FUNCTION: SHH 0x10a80c50 // FUNCTION: SHH360 0x82da7f18
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 	m_defaultCategory.Set(_sqcat_grab);
 	m_animName = "GA_Asph_Strug";
@@ -77,13 +77,13 @@ SCRIPT_SEQUENCE_EVENTS(seq_GA_Asph_Grapple) // FUNCTION: SHH 0x10a80c80 // FUNCT
 	SCRIPT_SEQUENCE_EVENT(seq_GA_Asph_Grapple, char_script_Asphyxia, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10a80de0 // FUNCTION: SHH360 0x82da79c8
 SCRIPT_SEQUENCE_TICK(seq_GA_Asph_Grapple, char_script_Asphyxia) // FUNCTION: SHH 0x10a80e00 // FUNCTION: SHH360 0x82da79d0
 
-SCRIPT_SEQUENCE_INSTANCE(seq_GA_Asph_Grapple)
+SCRIPT_SEQUENCE_INSTANCE(seq_GA_Asph_Grapple) // FUNCTION: SHH360 0x82da87f8
 
 
 
 short sq_idx_GA_Asph_GrappleP2;
 SCRIPT_SEQUENCE(seq_GA_Asph_GrappleP2, char_script_Asphyxia, "GA_Asph_GrappleP2", sq_idx_GA_Asph_GrappleP2) // FUNCTION: SHH 0x10a80e30 // FUNCTION: SHH360 0x82da8848
-SCRIPT_SEQUENCE_INIT(seq_GA_Asph_GrappleP2) // FUNCTION: SHH 0x10a80e80 // STUB: SHH360 0x82da8018
+SCRIPT_SEQUENCE_INIT(seq_GA_Asph_GrappleP2) // FUNCTION: SHH 0x10a80e80 // FUNCTION: SHH360 0x82da8018
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 	m_defaultCategory.Set(_sqcat_grab);
 	m_animName = "GA_Asph_Strug_P2";
@@ -105,13 +105,13 @@ SCRIPT_SEQUENCE_EVENTS(seq_GA_Asph_GrappleP2) // FUNCTION: SHH 0x10a80eb0 // FUN
 	SCRIPT_SEQUENCE_EVENT(seq_GA_Asph_GrappleP2, char_script_Asphyxia, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10a81000 // FUNCTION: SHH360 0x82da7a40
 SCRIPT_SEQUENCE_TICK(seq_GA_Asph_GrappleP2, char_script_Asphyxia) // FUNCTION: SHH 0x10a81020 // FUNCTION: SHH360 0x82da7a48
 
-SCRIPT_SEQUENCE_INSTANCE(seq_GA_Asph_GrappleP2)
+SCRIPT_SEQUENCE_INSTANCE(seq_GA_Asph_GrappleP2) // FUNCTION: SHH360 0x82da88b0
 
 
 
 short sq_idx_GA_Asph_Strug_Lose;
 SCRIPT_SEQUENCE(seq_GA_Asph_Strug_Lose, char_script_Asphyxia, "GA_Asph_Strug_Lose", sq_idx_GA_Asph_Strug_Lose) // FUNCTION: SHH 0x10a81050 // FUNCTION: SHH360 0x82da8900
-SCRIPT_SEQUENCE_INIT(seq_GA_Asph_Strug_Lose) // FUNCTION: SHH 0x10a810a0 // STUB: SHH360 0x82da8118
+SCRIPT_SEQUENCE_INIT(seq_GA_Asph_Strug_Lose) // FUNCTION: SHH 0x10a810a0 // FUNCTION: SHH360 0x82da8118
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 	m_defaultCategory.Set(_sqcat_grab);
 	m_animName = "GA_Asph_Strug_Lose";
@@ -141,13 +141,13 @@ SCRIPT_SEQUENCE_EVENTS(seq_GA_Asph_Strug_Lose) // FUNCTION: SHH 0x10a810d0 // FU
 	SCRIPT_SEQUENCE_EVENT(seq_GA_Asph_Strug_Lose, char_script_Asphyxia, TFrameRangeCondition condition(181, -1, -1), ) // FUNCTION: SHH 0x10a814e0 // FUNCTION: SHH360 0x82da7bc0
 SCRIPT_SEQUENCE_TICK(seq_GA_Asph_Strug_Lose, char_script_Asphyxia) // FUNCTION: SHH 0x10a81500 // FUNCTION: SHH360 0x82da7bc8
 
-SCRIPT_SEQUENCE_INSTANCE(seq_GA_Asph_Strug_Lose)
+SCRIPT_SEQUENCE_INSTANCE(seq_GA_Asph_Strug_Lose) // FUNCTION: SHH360 0x82da8968
 
 
 
 short sq_idx_GA_Asph_Strug_Win;
 SCRIPT_SEQUENCE(seq_GA_Asph_Strug_Win, char_script_Asphyxia, "GA_Asph_Strug_Win", sq_idx_GA_Asph_Strug_Win) // FUNCTION: SHH 0x10a81530 // FUNCTION: SHH360 0x82da89b8
-SCRIPT_SEQUENCE_INIT(seq_GA_Asph_Strug_Win) // FUNCTION: SHH 0x10a81580 // STUB: SHH360 0x82da8328
+SCRIPT_SEQUENCE_INIT(seq_GA_Asph_Strug_Win) // FUNCTION: SHH 0x10a81580 // FUNCTION: SHH360 0x82da8328
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 	m_defaultCategory.Set(_sqcat_grab);
 	m_animName = "GA_Asph_Strug_Win";
@@ -174,4 +174,4 @@ SCRIPT_SEQUENCE_EVENTS(seq_GA_Asph_Strug_Win) // FUNCTION: SHH 0x10a815b0 // FUN
 	SCRIPT_SEQUENCE_EVENT(seq_GA_Asph_Strug_Win, char_script_Asphyxia, TFrameRangeCondition condition(20, -1, -1), ) // FUNCTION: SHH 0x10a818e0 // FUNCTION: SHH360 0x82da7d30
 SCRIPT_SEQUENCE_TICK(seq_GA_Asph_Strug_Win, char_script_Asphyxia) // FUNCTION: SHH 0x10a81900 // FUNCTION: SHH360 0x82da7d38
 
-SCRIPT_SEQUENCE_INSTANCE(seq_GA_Asph_Strug_Win)
+SCRIPT_SEQUENCE_INSTANCE(seq_GA_Asph_Strug_Win) // FUNCTION: SHH360 0x82da8a20

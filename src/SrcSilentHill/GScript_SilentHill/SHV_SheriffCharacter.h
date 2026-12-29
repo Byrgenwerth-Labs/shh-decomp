@@ -13,7 +13,11 @@ struct TIDString;
 struct TVector;
 struct char_script_Sheriff : public char_script_Human
 {
+#ifdef _XBOX
+	static TTypeInfoPrim GetRTTI() { return TTypeInfoPrim((unsigned char*)"char_script_Sheriff"); } // FUNCTION: SHH360 0x82ca0e40
+#else
 	static TTypeInfoPrim GetRTTI() { return TTypeInfoPrim("char_script_Sheriff", sizeof("char_script_Sheriff"), 0); }
+#endif
 	virtual TTypeInfoPrim GetTypeInfo() const;
 	typedef char_script_Human Parent;
 	virtual bool IsTypeOf(TTypeInfoPrim) const;
@@ -22,7 +26,7 @@ struct char_script_Sheriff : public char_script_Human
 	virtual const char* GetTypeName();
 	static const char_script_Sheriff* CheckRTTI();
 	typedef char_script_Human parent;
-	char_script_Sheriff(scripting::TScriptCharacterDef* scriptDef) : parent(scriptDef) {}
+	char_script_Sheriff(scripting::TScriptCharacterDef* scriptDef) : parent(scriptDef) {} // FUNCTION: SHH360 0x82ca0dd0
 	virtual const char* GetScriptName() const;
 	virtual void GetHierarchyNames(TArray<char const *>& names);
 	virtual void PreCache();
@@ -47,7 +51,9 @@ struct char_script_Sheriff : public char_script_Human
 	virtual void ExecuteConditionalScripts(float elapsed);
 	virtual bool Script_ExecuteScript(const TIDString& ScriptName, void* __pOptionalData);
 	static bool m_unDeadStripped;
+#ifndef _XBOX
 	bool m_bFacePlayerWithoutTarget;
+#endif
 };
 
 #endif

@@ -44,7 +44,7 @@
 
 
 
-void ScriptUnDeadStrip(bool pass) // FUNCTION: SHH 0x108bdda0 // MATCH-PENDING: R1, AutoGen.h redeclares each sequence struct (SCRIPT_SEQUENCE defines it inside its own .cpp) // STUB: SHH360 0x82c60c48
+void ScriptUnDeadStrip(bool pass) // FUNCTION: SHH 0x108bdda0 // MATCH-PENDING: R1, AutoGen.h redeclares each sequence struct (SCRIPT_SEQUENCE defines it inside its own .cpp) // FUNCTION: SHH360 0x82c60c48 // MATCH-PENDING: R1, AutoGen.h redeclares the sequence classes defined by SCRIPT_SEQUENCE
 {
 	char_script_Adam::m_unDeadStripped = true;
 	char_script_Alex::m_unDeadStripped = true;
@@ -569,6 +569,15 @@ void ScriptUnDeadStrip(bool pass) // FUNCTION: SHH 0x108bdda0 // MATCH-PENDING: 
 	seq_BloodBoss_HeartBeat_Layer_namespace::seq_BloodBoss_HeartBeat_Layer::m_unDeadStripped = false;
 	seq_BloodBoss_HeartBeatStop_Layer_namespace::seq_BloodBoss_HeartBeatStop_Layer::m_unDeadStripped = false;
 	char_script_Curtis::m_unDeadStripped = true;
+#ifdef _XBOX
+	seq_IMS_Elle_AdmireSaw1_GR_namespace::seq_IMS_Elle_AdmireSaw1_GR::m_unDeadStripped = false;
+	seq_IMS_Elle_AdmireSaw2_GR_namespace::seq_IMS_Elle_AdmireSaw2_GR::m_unDeadStripped = false;
+	seq_IMS_Elle_Taunt1_GR_namespace::seq_IMS_Elle_Taunt1_GR::m_unDeadStripped = false;
+	seq_IMS_Elle_Taunt2_GR_namespace::seq_IMS_Elle_Taunt2_GR::m_unDeadStripped = false;
+	seq_IMS_Elle_Taunt3_GR_namespace::seq_IMS_Elle_Taunt3_GR::m_unDeadStripped = false;
+	seq_IMS_Elle_Facegrab_GR_namespace::seq_IMS_Elle_Facegrab_GR::m_unDeadStripped = false;
+	seq_IMS_Elle_Finisher_GR_namespace::seq_IMS_Elle_Finisher_GR::m_unDeadStripped = false;
+#endif
 	seq_Curt_SawTaunt1_namespace::seq_Curt_SawTaunt1::m_unDeadStripped = false;
 	seq_Curt_SawTaunt2_namespace::seq_Curt_SawTaunt2::m_unDeadStripped = false;
 	seq_Curt_SawTaunt3_namespace::seq_Curt_SawTaunt3::m_unDeadStripped = false;
@@ -1196,6 +1205,15 @@ void ScriptUnDeadStrip(bool pass) // FUNCTION: SHH 0x108bdda0 // MATCH-PENDING: 
 	seq_IMS_Elle_Chair_Thrash_namespace::seq_IMS_Elle_Chair_Thrash::m_unDeadStripped = false;
 	seq_IMS_Elle_Chair_Squirm_namespace::seq_IMS_Elle_Chair_Squirm::m_unDeadStripped = false;
 	seq_IMS_Elle_Chair_HeadShake_namespace::seq_IMS_Elle_Chair_HeadShake::m_unDeadStripped = false;
+#ifdef _XBOX
+	seq_IMS_Elle_AdmireSaw1_GA_namespace::seq_IMS_Elle_AdmireSaw1_GA::m_unDeadStripped = false;
+	seq_IMS_Elle_AdmireSaw2_GA_namespace::seq_IMS_Elle_AdmireSaw2_GA::m_unDeadStripped = false;
+	seq_IMS_Elle_Taunt1_GA_namespace::seq_IMS_Elle_Taunt1_GA::m_unDeadStripped = false;
+	seq_IMS_Elle_Taunt2_GA_namespace::seq_IMS_Elle_Taunt2_GA::m_unDeadStripped = false;
+	seq_IMS_Elle_Taunt3_GA_namespace::seq_IMS_Elle_Taunt3_GA::m_unDeadStripped = false;
+	seq_IMS_Elle_Facegrab_GA_namespace::seq_IMS_Elle_Facegrab_GA::m_unDeadStripped = false;
+	seq_IMS_Elle_Finisher_GA_namespace::seq_IMS_Elle_Finisher_GA::m_unDeadStripped = false;
+#endif
 	seq_BareHands_Equip_namespace::seq_BareHands_Equip::m_unDeadStripped = false;
 	seq_BareHands_Pack_namespace::seq_BareHands_Pack::m_unDeadStripped = false;
 	seq_Knife_Idle_namespace::seq_Knife_Idle::m_unDeadStripped = false;
@@ -1882,11 +1900,15 @@ void ScriptUnDeadStrip(bool pass) // FUNCTION: SHH 0x108bdda0 // MATCH-PENDING: 
 	seq_NDL_Death_namespace::seq_NDL_Death::m_unDeadStripped = false;
 	seq_NDL_OnBack_Loop_namespace::seq_NDL_OnBack_Loop::m_unDeadStripped = false;
 	seq_NDL_OnBack_GetUp_namespace::seq_NDL_OnBack_GetUp::m_unDeadStripped = false;
+#ifndef _XBOX
 	seq_NDL_OnBack_GetUp_Fast_namespace::seq_NDL_OnBack_GetUp_Fast::m_unDeadStripped = false;
+#endif
 	seq_NDL_OnBack_React_namespace::seq_NDL_OnBack_React::m_unDeadStripped = false;
 	seq_NDL_OnFront_Loop_namespace::seq_NDL_OnFront_Loop::m_unDeadStripped = false;
 	seq_NDL_OnFront_GetUp_namespace::seq_NDL_OnFront_GetUp::m_unDeadStripped = false;
+#ifndef _XBOX
 	seq_NDL_OnFront_GetUp_Fast_namespace::seq_NDL_OnFront_GetUp_Fast::m_unDeadStripped = false;
+#endif
 	seq_NDL_OnFront_React_namespace::seq_NDL_OnFront_React::m_unDeadStripped = false;
 	seq_NDL_Stunned_Loop_namespace::seq_NDL_Stunned_Loop::m_unDeadStripped = false;
 	seq_NDL_Stunned_Fidget_namespace::seq_NDL_Stunned_Fidget::m_unDeadStripped = false;

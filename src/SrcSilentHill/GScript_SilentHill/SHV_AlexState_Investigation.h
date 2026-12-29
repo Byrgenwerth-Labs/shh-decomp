@@ -2,10 +2,12 @@
 #define SHV_ALEXSTATE_INVESTIGATION_H
 
 #include "../../SrcCore/GScriptCore/Scripting.h"
+#ifndef _XBOX
 #include "../../SrcCore/GCore/IUIManager.h"
 #include "../../SrcCore/GCore/MouseCursor.h"
 #include "../../Slayer/StdGlobal/EGInterface.h"
 #include "../../Slayer/StdGlobal/StdGlobalParams.h"
+#endif
 
 template <class T>
 struct TScriptState_investigation : public scripting::TScriptStateImpl<T>
@@ -35,8 +37,10 @@ struct TScriptState_investigation : public scripting::TScriptStateImpl<T>
 		c.Nav_Reset();
 		c.Phys_TurnOffAllCollisions();
 		c.Flashlight_EnableParticleFogHighlighting(false, 0.5f);
+#ifndef _XBOX
 		if (!static_cast<unsigned char>(IStandard->base.pIF->pDynamicParams->inputstream) || static_cast<IMouseCursor*>(IMouseCursor::GetSingleton())->IsCursorEnabled())
 			_UI::IUIManager::Instance()->EnableCursor();
+#endif
 	}
 
 	virtual void Exit()
@@ -48,8 +52,10 @@ struct TScriptState_investigation : public scripting::TScriptStateImpl<T>
 		c.FootLeveling_Enable(true);
 		c.Phys_RestoreCollisions();
 		c.Flashlight_EnableParticleFogHighlighting(true, 0.3f);
+#ifndef _XBOX
 		if (!static_cast<unsigned char>(IStandard->base.pIF->pDynamicParams->inputstream) || static_cast<IMouseCursor*>(IMouseCursor::GetSingleton())->IsCursorEnabled())
 			_UI::IUIManager::Instance()->DisableCursor();
+#endif
 	}
 
 	virtual void SetAnim()
@@ -108,6 +114,7 @@ struct TScriptState_investigation : public scripting::TScriptStateImpl<T>
 					}
 				}
 
+#ifndef _XBOX
 				if (!static_cast<unsigned char>(IStandard->base.pIF->pDynamicParams->inputstream) || static_cast<IMouseCursor*>(IMouseCursor::GetSingleton())->IsCursorEnabled())
 				{
 					if (c.gbCommand_WasOn(49, 0, 0, 2))
@@ -121,6 +128,7 @@ struct TScriptState_investigation : public scripting::TScriptStateImpl<T>
 					c.InvestigationInput(0, 0);
 					return;
 				}
+#endif
 
 				bool LS_U = STICK_IS_ACTIVE(c, true) && c.Control_DetermineStickInput(true, 0.0f, 90.0f);
 				bool LS_D = STICK_IS_ACTIVE(c, true) && c.Control_DetermineStickInput(true, 180.0f, 90.0f);
@@ -142,9 +150,9 @@ struct TScriptState_investigation : public scripting::TScriptStateImpl<T>
 					| (c.gbCommand_WasOn(28, 0, 0, 2) ? 0x20 : 0)
 					| (c.gbCommand_WasOn(29, 0, 0, 2) ? 0x10 : 0);
 
-				if (c.gbCommand_WasOn(34, 0, 0, 2))
+				if (c.gbCommand_WasOn(SCRIPT_COMMAND_ACTION, 0, 0, 2))
 				{
-					c.Command_IgnoreUntilReleased(34);
+					c.Command_IgnoreUntilReleased(SCRIPT_COMMAND_ACTION);
 					c.InvestigationAction();
 				}
 				else if (c.gbCommand_WasOn(4, 0, 0, 2))
@@ -156,7 +164,7 @@ struct TScriptState_investigation : public scripting::TScriptStateImpl<T>
 				{
 					c.Command_FlushStream();
 					c.EatButtonInput(6);
-					c.EatButtonInput(34);
+					c.EatButtonInput(SCRIPT_COMMAND_ACTION);
 					c.tExitInvestigationTimer = 60;
 					c.InvestigationBack();
 				}

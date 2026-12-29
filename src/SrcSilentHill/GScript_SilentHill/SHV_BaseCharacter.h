@@ -2,10 +2,28 @@
 #define SHV_BASECHARACTER_H
 
 #include "../../SrcCore/GScriptCore/ScriptCharacter.h"
+#ifdef _XBOX
+#include "../../Slayer/Standard/StdBitField.h"
+#endif
 #include "../../SrcCore/GScriptCore/ScriptTimer.h"
 #include "../../SrcCore/GCore/TCameraInterp.h"
 #define STICK_IS_ACTIVE(c, bLeftStick) \
 	((bLeftStick) ? !((c).replicatedControls.ctrlSpeed < (c).Walk_Stick_Min) : !((c).replicatedControls.ctrlCameraSpeed <= 0.1f))
+
+// The action and reload commands share buttons with attacks on the Xbox controller.
+#ifdef _XBOX
+enum { SCRIPT_COMMAND_ACTION = 5, SCRIPT_COMMAND_RELOAD = 4 };
+#else
+enum { SCRIPT_COMMAND_ACTION = 34, SCRIPT_COMMAND_RELOAD = 63 };
+#endif
+
+#ifdef _XBOX
+#define STRUGGLE_COMMAND(button) (button)
+#else
+#define STRUGGLE_COMMAND(button) \
+	((static_cast<unsigned char>(IStandard->base.pIF->pDynamicParams->inputstream) && \
+	  !static_cast<IMouseCursor*>(IMouseCursor::GetSingleton())->IsCursorEnabled()) ? (button) : 0x4f)
+#endif
 
 enum NAV_ANIM_STATE
 {
@@ -43,10 +61,14 @@ struct TAttachmentInfo;
 struct TScriptMessage;
 struct char_script_BaseCharacter : public scripting::TScriptCharacter
 {
+#ifdef _XBOX
+	static TTypeInfoPrim GetRTTI() { return TTypeInfoPrim((unsigned char*)"char_script_BaseCharacter"); }
+#else
 	static TTypeInfoPrim GetRTTI() { return TTypeInfoPrim("char_script_BaseCharacter", sizeof("char_script_BaseCharacter"), 0); }
-	virtual TTypeInfoPrim GetTypeInfo() const { return GetRTTI(); } // FUNCTION: SHH 0x108d05c0 // STUB: SHH360 0x82c66b50
+#endif
+	virtual TTypeInfoPrim GetTypeInfo() const { return GetRTTI(); } // FUNCTION: SHH 0x108d05c0 // FUNCTION: SHH360 0x82c66b50
 	typedef scripting::TScriptCharacter Parent;
-	virtual bool IsTypeOf(TTypeInfoPrim aTypeInfo) const { return GetRTTI() == aTypeInfo || Parent::IsTypeOf(aTypeInfo); } // FUNCTION: SHH 0x108d05f0 // STUB: SHH360 0x82c66b88
+	virtual bool IsTypeOf(TTypeInfoPrim aTypeInfo) const { return GetRTTI() == aTypeInfo || Parent::IsTypeOf(aTypeInfo); } // FUNCTION: SHH 0x108d05f0 // FUNCTION: SHH360 0x82c66b88
 	virtual TTypeInfoPrim GetParentTypeInfo() const { return Parent::GetRTTI(); } // FUNCTION: SHH 0x108d0710 // STUB: SHH360 0x82c66c18
 	static const char* GetRTTIName();
 	virtual const char* GetTypeName() { return "char_script_BaseCharacter"; } // FUNCTION: SHH 0x108d0740 // FUNCTION: SHH360 0x82c66790
@@ -524,8 +546,8 @@ struct char_script_BaseCharacter : public scripting::TScriptCharacter
 	bool BlendTarget(const char* sSequenceName, int iStartFrame, int iBlendFrames, int iOptionalTarget, bool bTargetMustTargetUs, bool bAllowTransToSelf);
 	bool TweenTargetLayer(const char* sSequenceName, int iSlot, int iStartFrame, int iTweenFrames, int iOptionalTarget, bool bTargetMustTargetUs, bool bAllowTransToSelf);
 	bool BlendTargetLayer(const char* sSequenceName, int iSlot, int iStartFrame, int iBlendFrames, int iOptionalTarget, bool bTargetMustTargetUs, bool bAllowTransToSelf);
-	void Anim_EnableTranslation(bool bEnable) { Anim_Translate(bEnable, false, false); }
-	void Anim_EnableRotation(bool bEnable) { Anim_Translate(bEnable, false, true); }
+	void Anim_EnableTranslation(bool bEnable) { Anim_Translate(bEnable, false, false); } // FUNCTION: SHH360 0x82c7f0a8
+	void Anim_EnableRotation(bool bEnable) { Anim_Translate(bEnable, false, true); } // FUNCTION: SHH360 0x82c7f0b8
 	void DetermineState(bool setAnim);
 	virtual void SwitchState(int score, bool setAnim);
 	virtual void SetState(int nextState, bool setAnim);

@@ -1,7 +1,7 @@
 // SHV_JudgeCharacter.cpp -- Judge character script
 #include "SHV_JudgeCharacter.h"
 #include "../../Slayer/Standard/StdDynArray.hpp"
-static scripting::TScriptCharacterDefImpl<char_script_Judge> tmp_cs_Judge_("Judge");
+static scripting::TScriptCharacterDefImpl<char_script_Judge> tmp_cs_Judge_("Judge"); // FUNCTION: SHH360 0x82cafad8
 #include "AutoGenCharSeq.h"
 bool char_script_Judge::m_unDeadStripped;
 // FUNCTION: SHH 0x10928710 ?Construct@?$TScriptCharacterDefImpl@Uchar_script_Judge@@@scripting@@UAEPAUTScriptCharacter@2@XZ // STUB: SHH360 0x82cafd78

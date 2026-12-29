@@ -13,7 +13,7 @@
 short sq_idx_Nurse_Idle;
 SCRIPT_SEQUENCE(seq_Nurse_Idle, char_script_Nurse, "Nurse_Idle", sq_idx_Nurse_Idle) // FUNCTION: SHH 0x10a2c680 // FUNCTION: SHH360 0x82d71960
 
-SCRIPT_SEQUENCE_INIT(seq_Nurse_Idle) // FUNCTION: SHH 0x10a2c6d0 // STUB: SHH360 0x82d6d0d0
+SCRIPT_SEQUENCE_INIT(seq_Nurse_Idle) // FUNCTION: SHH 0x10a2c6d0 // FUNCTION: SHH360 0x82d6d0d0
 	m_defaultCategory.Set(_sqcat_idle);
 	m_defaultCategory.Set(_sqcat_looped);
 
@@ -27,14 +27,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_Nurse_Idle) // FUNCTION: SHH 0x10a2c700 // FUNCTION: 
 	SCRIPT_SEQUENCE_EVENT(seq_Nurse_Idle, char_script_Nurse, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10a2c7e0 // FUNCTION: SHH360 0x82d6c3d0
 SCRIPT_SEQUENCE_TICK(seq_Nurse_Idle, char_script_Nurse) // FUNCTION: SHH 0x10a2c800 // FUNCTION: SHH360 0x82d6c3d8
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Nurse_Idle)
+SCRIPT_SEQUENCE_INSTANCE(seq_Nurse_Idle) // FUNCTION: SHH360 0x82d6fc50
 
 
 
 short sq_idx_Nurse_Idle1;
 SCRIPT_SEQUENCE(seq_Nurse_Idle1, char_script_Nurse, "Nurse_Idle1", sq_idx_Nurse_Idle1) // FUNCTION: SHH 0x10a2c830 // FUNCTION: SHH360 0x82d6fca0
 
-SCRIPT_SEQUENCE_INIT(seq_Nurse_Idle1) // FUNCTION: SHH 0x10a2c880 // STUB: SHH360 0x82d6d1b8
+SCRIPT_SEQUENCE_INIT(seq_Nurse_Idle1) // FUNCTION: SHH 0x10a2c880 // FUNCTION: SHH360 0x82d6d1b8
 	m_defaultCategory.Set(_sqcat_idle);
 	m_defaultCategory.Set(_sqcat_looped);
 
@@ -48,14 +48,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_Nurse_Idle1) // FUNCTION: SHH 0x10a2c8b0 // FUNCTION:
 	SCRIPT_SEQUENCE_EVENT(seq_Nurse_Idle1, char_script_Nurse, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10a2c990 // FUNCTION: SHH360 0x82d6c3f0
 SCRIPT_SEQUENCE_TICK(seq_Nurse_Idle1, char_script_Nurse) // FUNCTION: SHH 0x10a2c9b0 // FUNCTION: SHH360 0x82d6c3f8
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Nurse_Idle1)
+SCRIPT_SEQUENCE_INSTANCE(seq_Nurse_Idle1) // FUNCTION: SHH360 0x82d6fd08
 
 
 
 short sq_idx_Nurse_Idle2;
 SCRIPT_SEQUENCE(seq_Nurse_Idle2, char_script_Nurse, "Nurse_Idle2", sq_idx_Nurse_Idle2) // FUNCTION: SHH 0x10a2c9e0 // FUNCTION: SHH360 0x82d6fd58
 
-SCRIPT_SEQUENCE_INIT(seq_Nurse_Idle2) // FUNCTION: SHH 0x10a2ca30 // STUB: SHH360 0x82d6d2a0
+SCRIPT_SEQUENCE_INIT(seq_Nurse_Idle2) // FUNCTION: SHH 0x10a2ca30 // FUNCTION: SHH360 0x82d6d2a0
 	m_defaultCategory.Set(_sqcat_idle);
 	m_defaultCategory.Set(_sqcat_looped);
 
@@ -69,13 +69,13 @@ SCRIPT_SEQUENCE_EVENTS(seq_Nurse_Idle2) // FUNCTION: SHH 0x10a2ca60 // FUNCTION:
 	SCRIPT_SEQUENCE_EVENT(seq_Nurse_Idle2, char_script_Nurse, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10a2cb40 // FUNCTION: SHH360 0x82d6c410
 SCRIPT_SEQUENCE_TICK(seq_Nurse_Idle2, char_script_Nurse) // FUNCTION: SHH 0x10a2cb60 // FUNCTION: SHH360 0x82d6c418
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Nurse_Idle2)
+SCRIPT_SEQUENCE_INSTANCE(seq_Nurse_Idle2) // FUNCTION: SHH360 0x82d6fdc0
 
 
 short sq_idx_Nurse_Pose1;
 SCRIPT_SEQUENCE(seq_Nurse_Pose1, char_script_Nurse, "Nurse_Pose1", sq_idx_Nurse_Pose1) // FUNCTION: SHH 0x10a2cb90 // FUNCTION: SHH360 0x82d6fe10
 
-SCRIPT_SEQUENCE_INIT(seq_Nurse_Pose1) // FUNCTION: SHH 0x10a2cbe0 // STUB: SHH360 0x82d6d388
+SCRIPT_SEQUENCE_INIT(seq_Nurse_Pose1) // FUNCTION: SHH 0x10a2cbe0 // FUNCTION: SHH360 0x82d6d388
 	m_defaultCategory.Set(_sqcat_idle);
 	m_defaultCategory.Set(_sqcat_looped);
 
@@ -93,14 +93,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_Nurse_Pose1) // FUNCTION: SHH 0x10a2cc10 // FUNCTION:
 	SCRIPT_SEQUENCE_EVENT(seq_Nurse_Pose1, char_script_Nurse, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10a2cd20 // FUNCTION: SHH360 0x82d6c448
 SCRIPT_SEQUENCE_TICK(seq_Nurse_Pose1, char_script_Nurse) // FUNCTION: SHH 0x10a2cd40 // FUNCTION: SHH360 0x82d6c450
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Nurse_Pose1)
+SCRIPT_SEQUENCE_INSTANCE(seq_Nurse_Pose1) // FUNCTION: SHH360 0x82d6fe78
 
 
 
 short sq_idx_Nurse_Pose1_Twitch;
 SCRIPT_SEQUENCE(seq_Nurse_Pose1_Twitch, char_script_Nurse, "Nurse_Pose1_Twitch", sq_idx_Nurse_Pose1_Twitch) // FUNCTION: SHH 0x10a2cd70 // FUNCTION: SHH360 0x82d6fec8
 
-SCRIPT_SEQUENCE_INIT(seq_Nurse_Pose1_Twitch) // FUNCTION: SHH 0x10a2cdc0 // STUB: SHH360 0x82d6d470
+SCRIPT_SEQUENCE_INIT(seq_Nurse_Pose1_Twitch) // FUNCTION: SHH 0x10a2cdc0 // FUNCTION: SHH360 0x82d6d470
 	m_defaultCategory.Set(_sqcat_idle);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 
@@ -122,13 +122,13 @@ SCRIPT_SEQUENCE_EVENTS(seq_Nurse_Pose1_Twitch) // FUNCTION: SHH 0x10a2cdf0 // FU
 	SCRIPT_SEQUENCE_EVENT(seq_Nurse_Pose1_Twitch, char_script_Nurse, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10a2cf50 // FUNCTION: SHH360 0x82d6c4a0
 SCRIPT_SEQUENCE_TICK(seq_Nurse_Pose1_Twitch, char_script_Nurse) // FUNCTION: SHH 0x10a2cf70 // FUNCTION: SHH360 0x82d6c4a8
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Nurse_Pose1_Twitch)
+SCRIPT_SEQUENCE_INSTANCE(seq_Nurse_Pose1_Twitch) // FUNCTION: SHH360 0x82d6ff30
 
 
 short sq_idx_Nurse_Pose1_Cooldown;
 SCRIPT_SEQUENCE(seq_Nurse_Pose1_Cooldown, char_script_Nurse, "Nurse_Pose1_Cooldown", sq_idx_Nurse_Pose1_Cooldown) // FUNCTION: SHH 0x10a2cfa0 // FUNCTION: SHH360 0x82d6ff80
 
-SCRIPT_SEQUENCE_INIT(seq_Nurse_Pose1_Cooldown) // FUNCTION: SHH 0x10a2cff0 // STUB: SHH360 0x82d6d570
+SCRIPT_SEQUENCE_INIT(seq_Nurse_Pose1_Cooldown) // FUNCTION: SHH 0x10a2cff0 // FUNCTION: SHH360 0x82d6d570
 	m_defaultCategory.Set(_sqcat_idle);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 
@@ -150,14 +150,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_Nurse_Pose1_Cooldown) // FUNCTION: SHH 0x10a2d020 // 
 	SCRIPT_SEQUENCE_EVENT(seq_Nurse_Pose1_Cooldown, char_script_Nurse, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10a2d180 // FUNCTION: SHH360 0x82d6c4f8
 SCRIPT_SEQUENCE_TICK(seq_Nurse_Pose1_Cooldown, char_script_Nurse) // FUNCTION: SHH 0x10a2d1a0 // FUNCTION: SHH360 0x82d6c500
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Nurse_Pose1_Cooldown)
+SCRIPT_SEQUENCE_INSTANCE(seq_Nurse_Pose1_Cooldown) // FUNCTION: SHH360 0x82d6ffe8
 
 
 
 short sq_idx_Nurse_Pose1_Alert;
 SCRIPT_SEQUENCE(seq_Nurse_Pose1_Alert, char_script_Nurse, "Nurse_Pose1_Alert", sq_idx_Nurse_Pose1_Alert) // FUNCTION: SHH 0x10a2d1d0 // FUNCTION: SHH360 0x82d70038
 
-SCRIPT_SEQUENCE_INIT(seq_Nurse_Pose1_Alert) // FUNCTION: SHH 0x10a2d220 // STUB: SHH360 0x82d6d670
+SCRIPT_SEQUENCE_INIT(seq_Nurse_Pose1_Alert) // FUNCTION: SHH 0x10a2d220 // FUNCTION: SHH360 0x82d6d670
 	m_defaultCategory.Set(_sqcat_idle);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 
@@ -179,14 +179,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_Nurse_Pose1_Alert) // FUNCTION: SHH 0x10a2d250 // FUN
 	SCRIPT_SEQUENCE_EVENT(seq_Nurse_Pose1_Alert, char_script_Nurse, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10a2d3b0 // FUNCTION: SHH360 0x82d6c550
 SCRIPT_SEQUENCE_TICK(seq_Nurse_Pose1_Alert, char_script_Nurse) // FUNCTION: SHH 0x10a2d3d0 // FUNCTION: SHH360 0x82d6c558
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Nurse_Pose1_Alert)
+SCRIPT_SEQUENCE_INSTANCE(seq_Nurse_Pose1_Alert) // FUNCTION: SHH360 0x82d700a0
 
 
 
 short sq_idx_Nurse_Pose2;
 SCRIPT_SEQUENCE(seq_Nurse_Pose2, char_script_Nurse, "Nurse_Pose2", sq_idx_Nurse_Pose2) // FUNCTION: SHH 0x10a2d400 // FUNCTION: SHH360 0x82d700f0
 
-SCRIPT_SEQUENCE_INIT(seq_Nurse_Pose2) // FUNCTION: SHH 0x10a2d450 // STUB: SHH360 0x82d6d770
+SCRIPT_SEQUENCE_INIT(seq_Nurse_Pose2) // FUNCTION: SHH 0x10a2d450 // FUNCTION: SHH360 0x82d6d770
 	m_defaultCategory.Set(_sqcat_idle);
 	m_defaultCategory.Set(_sqcat_looped);
 
@@ -204,14 +204,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_Nurse_Pose2) // FUNCTION: SHH 0x10a2d480 // FUNCTION:
 	SCRIPT_SEQUENCE_EVENT(seq_Nurse_Pose2, char_script_Nurse, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10a2d590 // FUNCTION: SHH360 0x82d6c588
 SCRIPT_SEQUENCE_TICK(seq_Nurse_Pose2, char_script_Nurse) // FUNCTION: SHH 0x10a2d5b0 // FUNCTION: SHH360 0x82d6c590
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Nurse_Pose2)
+SCRIPT_SEQUENCE_INSTANCE(seq_Nurse_Pose2) // FUNCTION: SHH360 0x82d70158
 
 
 
 short sq_idx_Nurse_Pose2_Twitch;
 SCRIPT_SEQUENCE(seq_Nurse_Pose2_Twitch, char_script_Nurse, "Nurse_Pose2_Twitch", sq_idx_Nurse_Pose2_Twitch) // FUNCTION: SHH 0x10a2d5e0 // FUNCTION: SHH360 0x82d701a8
 
-SCRIPT_SEQUENCE_INIT(seq_Nurse_Pose2_Twitch) // FUNCTION: SHH 0x10a2d630 // STUB: SHH360 0x82d6d858
+SCRIPT_SEQUENCE_INIT(seq_Nurse_Pose2_Twitch) // FUNCTION: SHH 0x10a2d630 // FUNCTION: SHH360 0x82d6d858
 	m_defaultCategory.Set(_sqcat_idle);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 
@@ -233,13 +233,13 @@ SCRIPT_SEQUENCE_EVENTS(seq_Nurse_Pose2_Twitch) // FUNCTION: SHH 0x10a2d660 // FU
 	SCRIPT_SEQUENCE_EVENT(seq_Nurse_Pose2_Twitch, char_script_Nurse, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10a2d7c0 // FUNCTION: SHH360 0x82d6c5e0
 SCRIPT_SEQUENCE_TICK(seq_Nurse_Pose2_Twitch, char_script_Nurse) // FUNCTION: SHH 0x10a2d7e0 // FUNCTION: SHH360 0x82d6c5e8
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Nurse_Pose2_Twitch)
+SCRIPT_SEQUENCE_INSTANCE(seq_Nurse_Pose2_Twitch) // FUNCTION: SHH360 0x82d70210
 
 
 short sq_idx_Nurse_Pose2_Cooldown;
 SCRIPT_SEQUENCE(seq_Nurse_Pose2_Cooldown, char_script_Nurse, "Nurse_Pose2_Cooldown", sq_idx_Nurse_Pose2_Cooldown) // FUNCTION: SHH 0x10a2d810 // FUNCTION: SHH360 0x82d70260
 
-SCRIPT_SEQUENCE_INIT(seq_Nurse_Pose2_Cooldown) // FUNCTION: SHH 0x10a2d860 // STUB: SHH360 0x82d6d958
+SCRIPT_SEQUENCE_INIT(seq_Nurse_Pose2_Cooldown) // FUNCTION: SHH 0x10a2d860 // FUNCTION: SHH360 0x82d6d958
 	m_defaultCategory.Set(_sqcat_idle);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 
@@ -261,14 +261,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_Nurse_Pose2_Cooldown) // FUNCTION: SHH 0x10a2d890 // 
 	SCRIPT_SEQUENCE_EVENT(seq_Nurse_Pose2_Cooldown, char_script_Nurse, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10a2d9f0 // FUNCTION: SHH360 0x82d6c638
 SCRIPT_SEQUENCE_TICK(seq_Nurse_Pose2_Cooldown, char_script_Nurse) // FUNCTION: SHH 0x10a2da10 // FUNCTION: SHH360 0x82d6c640
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Nurse_Pose2_Cooldown)
+SCRIPT_SEQUENCE_INSTANCE(seq_Nurse_Pose2_Cooldown) // FUNCTION: SHH360 0x82d702c8
 
 
 
 short sq_idx_Nurse_Pose2_Alert;
 SCRIPT_SEQUENCE(seq_Nurse_Pose2_Alert, char_script_Nurse, "Nurse_Pose2_Alert", sq_idx_Nurse_Pose2_Alert) // FUNCTION: SHH 0x10a2da40 // FUNCTION: SHH360 0x82d70318
 
-SCRIPT_SEQUENCE_INIT(seq_Nurse_Pose2_Alert) // FUNCTION: SHH 0x10a2da90 // STUB: SHH360 0x82d6da58
+SCRIPT_SEQUENCE_INIT(seq_Nurse_Pose2_Alert) // FUNCTION: SHH 0x10a2da90 // FUNCTION: SHH360 0x82d6da58
 	m_defaultCategory.Set(_sqcat_idle);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 
@@ -290,14 +290,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_Nurse_Pose2_Alert) // FUNCTION: SHH 0x10a2dac0 // FUN
 	SCRIPT_SEQUENCE_EVENT(seq_Nurse_Pose2_Alert, char_script_Nurse, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10a2dc20 // FUNCTION: SHH360 0x82d6c690
 SCRIPT_SEQUENCE_TICK(seq_Nurse_Pose2_Alert, char_script_Nurse) // FUNCTION: SHH 0x10a2dc40 // FUNCTION: SHH360 0x82d6c698
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Nurse_Pose2_Alert)
+SCRIPT_SEQUENCE_INSTANCE(seq_Nurse_Pose2_Alert) // FUNCTION: SHH360 0x82d70380
 
 
 
 short sq_idx_Nurse_Pose3;
 SCRIPT_SEQUENCE(seq_Nurse_Pose3, char_script_Nurse, "Nurse_Pose3", sq_idx_Nurse_Pose3) // FUNCTION: SHH 0x10a2dc70 // FUNCTION: SHH360 0x82d703d0
 
-SCRIPT_SEQUENCE_INIT(seq_Nurse_Pose3) // FUNCTION: SHH 0x10a2dcc0 // STUB: SHH360 0x82d6db58
+SCRIPT_SEQUENCE_INIT(seq_Nurse_Pose3) // FUNCTION: SHH 0x10a2dcc0 // FUNCTION: SHH360 0x82d6db58
 	m_defaultCategory.Set(_sqcat_idle);
 	m_defaultCategory.Set(_sqcat_looped);
 
@@ -316,14 +316,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_Nurse_Pose3) // FUNCTION: SHH 0x10a2dcf0 // FUNCTION:
 SCRIPT_SEQUENCE_TICK(seq_Nurse_Pose3, char_script_Nurse) // FUNCTION: SHH 0x10a2de20 // FUNCTION: SHH360 0x82d6c6d0
 
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Nurse_Pose3)
+SCRIPT_SEQUENCE_INSTANCE(seq_Nurse_Pose3) // FUNCTION: SHH360 0x82d70438
 
 
 
 short sq_idx_Nurse_Pose3_Twitch;
 SCRIPT_SEQUENCE(seq_Nurse_Pose3_Twitch, char_script_Nurse, "Nurse_Pose3_Twitch", sq_idx_Nurse_Pose3_Twitch) // FUNCTION: SHH 0x10a2de50 // FUNCTION: SHH360 0x82d70488
 
-SCRIPT_SEQUENCE_INIT(seq_Nurse_Pose3_Twitch) // FUNCTION: SHH 0x10a2dea0 // STUB: SHH360 0x82d6dc40
+SCRIPT_SEQUENCE_INIT(seq_Nurse_Pose3_Twitch) // FUNCTION: SHH 0x10a2dea0 // FUNCTION: SHH360 0x82d6dc40
 	m_defaultCategory.Set(_sqcat_idle);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 
@@ -345,13 +345,13 @@ SCRIPT_SEQUENCE_EVENTS(seq_Nurse_Pose3_Twitch) // FUNCTION: SHH 0x10a2ded0 // FU
 	SCRIPT_SEQUENCE_EVENT(seq_Nurse_Pose3_Twitch, char_script_Nurse, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10a2e030 // FUNCTION: SHH360 0x82d6c720
 SCRIPT_SEQUENCE_TICK(seq_Nurse_Pose3_Twitch, char_script_Nurse) // FUNCTION: SHH 0x10a2e050 // FUNCTION: SHH360 0x82d6c728
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Nurse_Pose3_Twitch)
+SCRIPT_SEQUENCE_INSTANCE(seq_Nurse_Pose3_Twitch) // FUNCTION: SHH360 0x82d704f0
 
 
 short sq_idx_Nurse_Pose3_Cooldown;
 SCRIPT_SEQUENCE(seq_Nurse_Pose3_Cooldown, char_script_Nurse, "Nurse_Pose3_Cooldown", sq_idx_Nurse_Pose3_Cooldown) // FUNCTION: SHH 0x10a2e080 // FUNCTION: SHH360 0x82d70540
 
-SCRIPT_SEQUENCE_INIT(seq_Nurse_Pose3_Cooldown) // FUNCTION: SHH 0x10a2e0d0 // STUB: SHH360 0x82d6dd40
+SCRIPT_SEQUENCE_INIT(seq_Nurse_Pose3_Cooldown) // FUNCTION: SHH 0x10a2e0d0 // FUNCTION: SHH360 0x82d6dd40
 	m_defaultCategory.Set(_sqcat_idle);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 
@@ -373,14 +373,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_Nurse_Pose3_Cooldown) // FUNCTION: SHH 0x10a2e100 // 
 	SCRIPT_SEQUENCE_EVENT(seq_Nurse_Pose3_Cooldown, char_script_Nurse, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10a2e260 // FUNCTION: SHH360 0x82d6c778
 SCRIPT_SEQUENCE_TICK(seq_Nurse_Pose3_Cooldown, char_script_Nurse) // FUNCTION: SHH 0x10a2e280 // FUNCTION: SHH360 0x82d6c780
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Nurse_Pose3_Cooldown)
+SCRIPT_SEQUENCE_INSTANCE(seq_Nurse_Pose3_Cooldown) // FUNCTION: SHH360 0x82d705a8
 
 
 
 short sq_idx_Nurse_Pose3_Alert;
 SCRIPT_SEQUENCE(seq_Nurse_Pose3_Alert, char_script_Nurse, "Nurse_Pose3_Alert", sq_idx_Nurse_Pose3_Alert) // FUNCTION: SHH 0x10a2e2b0 // FUNCTION: SHH360 0x82d705f8
 
-SCRIPT_SEQUENCE_INIT(seq_Nurse_Pose3_Alert) // FUNCTION: SHH 0x10a2e300 // STUB: SHH360 0x82d6de40
+SCRIPT_SEQUENCE_INIT(seq_Nurse_Pose3_Alert) // FUNCTION: SHH 0x10a2e300 // FUNCTION: SHH360 0x82d6de40
 	m_defaultCategory.Set(_sqcat_idle);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 
@@ -402,14 +402,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_Nurse_Pose3_Alert) // FUNCTION: SHH 0x10a2e330 // FUN
 	SCRIPT_SEQUENCE_EVENT(seq_Nurse_Pose3_Alert, char_script_Nurse, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10a2e490 // FUNCTION: SHH360 0x82d6c7d0
 SCRIPT_SEQUENCE_TICK(seq_Nurse_Pose3_Alert, char_script_Nurse) // FUNCTION: SHH 0x10a2e4b0 // FUNCTION: SHH360 0x82d6c7d8
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Nurse_Pose3_Alert)
+SCRIPT_SEQUENCE_INSTANCE(seq_Nurse_Pose3_Alert) // FUNCTION: SHH360 0x82d70660
 
 
 
 short sq_idx_Nurse_Pose4;
 SCRIPT_SEQUENCE(seq_Nurse_Pose4, char_script_Nurse, "Nurse_Pose4", sq_idx_Nurse_Pose4) // FUNCTION: SHH 0x10a2e4e0 // FUNCTION: SHH360 0x82d706b0
 
-SCRIPT_SEQUENCE_INIT(seq_Nurse_Pose4) // FUNCTION: SHH 0x10a2e530 // STUB: SHH360 0x82d6df40
+SCRIPT_SEQUENCE_INIT(seq_Nurse_Pose4) // FUNCTION: SHH 0x10a2e530 // FUNCTION: SHH360 0x82d6df40
 	m_defaultCategory.Set(_sqcat_idle);
 	m_defaultCategory.Set(_sqcat_looped);
 
@@ -427,14 +427,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_Nurse_Pose4) // FUNCTION: SHH 0x10a2e560 // FUNCTION:
 	SCRIPT_SEQUENCE_EVENT(seq_Nurse_Pose4, char_script_Nurse, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10a2e670 // FUNCTION: SHH360 0x82d6c808
 SCRIPT_SEQUENCE_TICK(seq_Nurse_Pose4, char_script_Nurse) // FUNCTION: SHH 0x10a2e690 // FUNCTION: SHH360 0x82d6c810
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Nurse_Pose4)
+SCRIPT_SEQUENCE_INSTANCE(seq_Nurse_Pose4) // FUNCTION: SHH360 0x82d70718
 
 
 
 short sq_idx_Nurse_Pose4_Twitch;
 SCRIPT_SEQUENCE(seq_Nurse_Pose4_Twitch, char_script_Nurse, "Nurse_Pose4_Twitch", sq_idx_Nurse_Pose4_Twitch) // FUNCTION: SHH 0x10a2e6c0 // FUNCTION: SHH360 0x82d70768
 
-SCRIPT_SEQUENCE_INIT(seq_Nurse_Pose4_Twitch) // FUNCTION: SHH 0x10a2e710 // STUB: SHH360 0x82d6e028
+SCRIPT_SEQUENCE_INIT(seq_Nurse_Pose4_Twitch) // FUNCTION: SHH 0x10a2e710 // FUNCTION: SHH360 0x82d6e028
 	m_defaultCategory.Set(_sqcat_idle);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 
@@ -456,13 +456,13 @@ SCRIPT_SEQUENCE_EVENTS(seq_Nurse_Pose4_Twitch) // FUNCTION: SHH 0x10a2e740 // FU
 	SCRIPT_SEQUENCE_EVENT(seq_Nurse_Pose4_Twitch, char_script_Nurse, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10a2e8a0 // FUNCTION: SHH360 0x82d6c860
 SCRIPT_SEQUENCE_TICK(seq_Nurse_Pose4_Twitch, char_script_Nurse) // FUNCTION: SHH 0x10a2e8c0 // FUNCTION: SHH360 0x82d6c868
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Nurse_Pose4_Twitch)
+SCRIPT_SEQUENCE_INSTANCE(seq_Nurse_Pose4_Twitch) // FUNCTION: SHH360 0x82d707d0
 
 
 short sq_idx_Nurse_Pose4_Cooldown;
 SCRIPT_SEQUENCE(seq_Nurse_Pose4_Cooldown, char_script_Nurse, "Nurse_Pose4_Cooldown", sq_idx_Nurse_Pose4_Cooldown) // FUNCTION: SHH 0x10a2e8f0 // FUNCTION: SHH360 0x82d70820
 
-SCRIPT_SEQUENCE_INIT(seq_Nurse_Pose4_Cooldown) // FUNCTION: SHH 0x10a2e940 // STUB: SHH360 0x82d6e128
+SCRIPT_SEQUENCE_INIT(seq_Nurse_Pose4_Cooldown) // FUNCTION: SHH 0x10a2e940 // FUNCTION: SHH360 0x82d6e128
 	m_defaultCategory.Set(_sqcat_idle);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 
@@ -484,14 +484,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_Nurse_Pose4_Cooldown) // FUNCTION: SHH 0x10a2e970 // 
 	SCRIPT_SEQUENCE_EVENT(seq_Nurse_Pose4_Cooldown, char_script_Nurse, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10a2ead0 // FUNCTION: SHH360 0x82d6c8b8
 SCRIPT_SEQUENCE_TICK(seq_Nurse_Pose4_Cooldown, char_script_Nurse) // FUNCTION: SHH 0x10a2eaf0 // FUNCTION: SHH360 0x82d6c8c0
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Nurse_Pose4_Cooldown)
+SCRIPT_SEQUENCE_INSTANCE(seq_Nurse_Pose4_Cooldown) // FUNCTION: SHH360 0x82d70888
 
 
 
 short sq_idx_Nurse_Pose4_Alert;
 SCRIPT_SEQUENCE(seq_Nurse_Pose4_Alert, char_script_Nurse, "Nurse_Pose4_Alert", sq_idx_Nurse_Pose4_Alert) // FUNCTION: SHH 0x10a2eb20 // FUNCTION: SHH360 0x82d708d8
 
-SCRIPT_SEQUENCE_INIT(seq_Nurse_Pose4_Alert) // FUNCTION: SHH 0x10a2eb70 // STUB: SHH360 0x82d6e228
+SCRIPT_SEQUENCE_INIT(seq_Nurse_Pose4_Alert) // FUNCTION: SHH 0x10a2eb70 // FUNCTION: SHH360 0x82d6e228
 	m_defaultCategory.Set(_sqcat_idle);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 
@@ -513,14 +513,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_Nurse_Pose4_Alert) // FUNCTION: SHH 0x10a2eba0 // FUN
 	SCRIPT_SEQUENCE_EVENT(seq_Nurse_Pose4_Alert, char_script_Nurse, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10a2ed00 // FUNCTION: SHH360 0x82d6c910
 SCRIPT_SEQUENCE_TICK(seq_Nurse_Pose4_Alert, char_script_Nurse) // FUNCTION: SHH 0x10a2ed20 // FUNCTION: SHH360 0x82d6c918
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Nurse_Pose4_Alert)
+SCRIPT_SEQUENCE_INSTANCE(seq_Nurse_Pose4_Alert) // FUNCTION: SHH360 0x82d70940
 
 
 
 short sq_idx_Nurse_Pose5;
 SCRIPT_SEQUENCE(seq_Nurse_Pose5, char_script_Nurse, "Nurse_Pose5", sq_idx_Nurse_Pose5) // FUNCTION: SHH 0x10a2ed50 // FUNCTION: SHH360 0x82d70990
 
-SCRIPT_SEQUENCE_INIT(seq_Nurse_Pose5) // FUNCTION: SHH 0x10a2eda0 // STUB: SHH360 0x82d6e328
+SCRIPT_SEQUENCE_INIT(seq_Nurse_Pose5) // FUNCTION: SHH 0x10a2eda0 // FUNCTION: SHH360 0x82d6e328
 	m_defaultCategory.Set(_sqcat_idle);
 	m_defaultCategory.Set(_sqcat_looped);
 
@@ -538,14 +538,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_Nurse_Pose5) // FUNCTION: SHH 0x10a2edd0 // FUNCTION:
 	SCRIPT_SEQUENCE_EVENT(seq_Nurse_Pose5, char_script_Nurse, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10a2eee0 // FUNCTION: SHH360 0x82d6c948
 SCRIPT_SEQUENCE_TICK(seq_Nurse_Pose5, char_script_Nurse) // FUNCTION: SHH 0x10a2ef00 // FUNCTION: SHH360 0x82d6c950
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Nurse_Pose5)
+SCRIPT_SEQUENCE_INSTANCE(seq_Nurse_Pose5) // FUNCTION: SHH360 0x82d709f8
 
 
 
 short sq_idx_Nurse_Pose5_Twitch;
 SCRIPT_SEQUENCE(seq_Nurse_Pose5_Twitch, char_script_Nurse, "Nurse_Pose5_Twitch", sq_idx_Nurse_Pose5_Twitch) // FUNCTION: SHH 0x10a2ef30 // FUNCTION: SHH360 0x82d70a48
 
-SCRIPT_SEQUENCE_INIT(seq_Nurse_Pose5_Twitch) // FUNCTION: SHH 0x10a2ef80 // STUB: SHH360 0x82d6e410
+SCRIPT_SEQUENCE_INIT(seq_Nurse_Pose5_Twitch) // FUNCTION: SHH 0x10a2ef80 // FUNCTION: SHH360 0x82d6e410
 	m_defaultCategory.Set(_sqcat_idle);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 
@@ -567,13 +567,13 @@ SCRIPT_SEQUENCE_EVENTS(seq_Nurse_Pose5_Twitch) // FUNCTION: SHH 0x10a2efb0 // FU
 	SCRIPT_SEQUENCE_EVENT(seq_Nurse_Pose5_Twitch, char_script_Nurse, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10a2f110 // FUNCTION: SHH360 0x82d6c9a0
 SCRIPT_SEQUENCE_TICK(seq_Nurse_Pose5_Twitch, char_script_Nurse) // FUNCTION: SHH 0x10a2f130 // FUNCTION: SHH360 0x82d6c9a8
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Nurse_Pose5_Twitch)
+SCRIPT_SEQUENCE_INSTANCE(seq_Nurse_Pose5_Twitch) // FUNCTION: SHH360 0x82d70ab0
 
 
 short sq_idx_Nurse_Pose5_Cooldown;
 SCRIPT_SEQUENCE(seq_Nurse_Pose5_Cooldown, char_script_Nurse, "Nurse_Pose5_Cooldown", sq_idx_Nurse_Pose5_Cooldown) // FUNCTION: SHH 0x10a2f160 // FUNCTION: SHH360 0x82d70b00
 
-SCRIPT_SEQUENCE_INIT(seq_Nurse_Pose5_Cooldown) // FUNCTION: SHH 0x10a2f1b0 // STUB: SHH360 0x82d6e510
+SCRIPT_SEQUENCE_INIT(seq_Nurse_Pose5_Cooldown) // FUNCTION: SHH 0x10a2f1b0 // FUNCTION: SHH360 0x82d6e510
 	m_defaultCategory.Set(_sqcat_idle);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 
@@ -595,14 +595,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_Nurse_Pose5_Cooldown) // FUNCTION: SHH 0x10a2f1e0 // 
 	SCRIPT_SEQUENCE_EVENT(seq_Nurse_Pose5_Cooldown, char_script_Nurse, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10a2f340 // FUNCTION: SHH360 0x82d6c9f8
 SCRIPT_SEQUENCE_TICK(seq_Nurse_Pose5_Cooldown, char_script_Nurse) // FUNCTION: SHH 0x10a2f360 // FUNCTION: SHH360 0x82d6ca00
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Nurse_Pose5_Cooldown)
+SCRIPT_SEQUENCE_INSTANCE(seq_Nurse_Pose5_Cooldown) // FUNCTION: SHH360 0x82d70b68
 
 
 
 short sq_idx_Nurse_Pose5_Alert;
 SCRIPT_SEQUENCE(seq_Nurse_Pose5_Alert, char_script_Nurse, "Nurse_Pose5_Alert", sq_idx_Nurse_Pose5_Alert) // FUNCTION: SHH 0x10a2f390 // FUNCTION: SHH360 0x82d70bb8
 
-SCRIPT_SEQUENCE_INIT(seq_Nurse_Pose5_Alert) // FUNCTION: SHH 0x10a2f3e0 // STUB: SHH360 0x82d6e610
+SCRIPT_SEQUENCE_INIT(seq_Nurse_Pose5_Alert) // FUNCTION: SHH 0x10a2f3e0 // FUNCTION: SHH360 0x82d6e610
 	m_defaultCategory.Set(_sqcat_idle);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 
@@ -624,14 +624,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_Nurse_Pose5_Alert) // FUNCTION: SHH 0x10a2f410 // FUN
 	SCRIPT_SEQUENCE_EVENT(seq_Nurse_Pose5_Alert, char_script_Nurse, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10a2f570 // FUNCTION: SHH360 0x82d6ca50
 SCRIPT_SEQUENCE_TICK(seq_Nurse_Pose5_Alert, char_script_Nurse) // FUNCTION: SHH 0x10a2f590 // FUNCTION: SHH360 0x82d6ca58
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Nurse_Pose5_Alert)
+SCRIPT_SEQUENCE_INSTANCE(seq_Nurse_Pose5_Alert) // FUNCTION: SHH360 0x82d70c20
 
 
 
 short sq_idx_Nurse_WalkF_1;
 SCRIPT_SEQUENCE(seq_Nurse_WalkF_1, char_script_Nurse, "Nurse_WalkF_1", sq_idx_Nurse_WalkF_1) // FUNCTION: SHH 0x10a2f5c0 // FUNCTION: SHH360 0x82d70c70
 
-SCRIPT_SEQUENCE_INIT(seq_Nurse_WalkF_1) // FUNCTION: SHH 0x10a2f610 // STUB: SHH360 0x82d6e710
+SCRIPT_SEQUENCE_INIT(seq_Nurse_WalkF_1) // FUNCTION: SHH 0x10a2f610 // FUNCTION: SHH360 0x82d6e710
 	m_defaultCategory.Set(_sqcat_walk);
 	m_defaultCategory.Set(_sqcat_looped);
 	m_defaultCategory.Set(_sqcat_smoothinterp);
@@ -658,14 +658,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_Nurse_WalkF_1) // FUNCTION: SHH 0x10a2f650 // FUNCTIO
 	SCRIPT_SEQUENCE_EVENT(seq_Nurse_WalkF_1, char_script_Nurse, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10a2f7b0 // FUNCTION: SHH360 0x82d6cad0
 SCRIPT_SEQUENCE_TICK(seq_Nurse_WalkF_1, char_script_Nurse) // FUNCTION: SHH 0x10a2f7d0 // FUNCTION: SHH360 0x82d6cad8
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Nurse_WalkF_1)
+SCRIPT_SEQUENCE_INSTANCE(seq_Nurse_WalkF_1) // FUNCTION: SHH360 0x82d70cd8
 
 
 
 short sq_idx_Nurse_WalkL;
 SCRIPT_SEQUENCE(seq_Nurse_WalkL, char_script_Nurse, "Nurse_WalkL", sq_idx_Nurse_WalkL) // FUNCTION: SHH 0x10a2f800 // FUNCTION: SHH360 0x82d70d28
 
-SCRIPT_SEQUENCE_INIT(seq_Nurse_WalkL) // FUNCTION: SHH 0x10a2f850 // STUB: SHH360 0x82d6e820
+SCRIPT_SEQUENCE_INIT(seq_Nurse_WalkL) // FUNCTION: SHH 0x10a2f850 // FUNCTION: SHH360 0x82d6e820
 	m_defaultCategory.Set(_sqcat_walk);
 	m_defaultCategory.Set(_sqcat_looped);
 	m_defaultCategory.Set(_sqcat_smoothinterp);
@@ -692,14 +692,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_Nurse_WalkL) // FUNCTION: SHH 0x10a2f890 // FUNCTION:
 	SCRIPT_SEQUENCE_EVENT(seq_Nurse_WalkL, char_script_Nurse, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10a2f9b0 // FUNCTION: SHH360 0x82d6caf8
 SCRIPT_SEQUENCE_TICK(seq_Nurse_WalkL, char_script_Nurse) // FUNCTION: SHH 0x10a2f9d0 // FUNCTION: SHH360 0x82d6cb00
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Nurse_WalkL)
+SCRIPT_SEQUENCE_INSTANCE(seq_Nurse_WalkL) // FUNCTION: SHH360 0x82d70d90
 
 
 
 short sq_idx_Nurse_WalkR;
 SCRIPT_SEQUENCE(seq_Nurse_WalkR, char_script_Nurse, "Nurse_WalkR", sq_idx_Nurse_WalkR) // FUNCTION: SHH 0x10a2fa00 // FUNCTION: SHH360 0x82d70de0
 
-SCRIPT_SEQUENCE_INIT(seq_Nurse_WalkR) // FUNCTION: SHH 0x10a2fa50 // STUB: SHH360 0x82d6e930
+SCRIPT_SEQUENCE_INIT(seq_Nurse_WalkR) // FUNCTION: SHH 0x10a2fa50 // FUNCTION: SHH360 0x82d6e930
 	m_defaultCategory.Set(_sqcat_walk);
 	m_defaultCategory.Set(_sqcat_looped);
 	m_defaultCategory.Set(_sqcat_smoothinterp);
@@ -726,13 +726,13 @@ SCRIPT_SEQUENCE_EVENTS(seq_Nurse_WalkR) // FUNCTION: SHH 0x10a2fa90 // FUNCTION:
 	SCRIPT_SEQUENCE_EVENT(seq_Nurse_WalkR, char_script_Nurse, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10a2fbb0 // FUNCTION: SHH360 0x82d6cb20
 SCRIPT_SEQUENCE_TICK(seq_Nurse_WalkR, char_script_Nurse) // FUNCTION: SHH 0x10a2fbd0 // FUNCTION: SHH360 0x82d6cb28
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Nurse_WalkR)
+SCRIPT_SEQUENCE_INSTANCE(seq_Nurse_WalkR) // FUNCTION: SHH360 0x82d70e48
 
 
 short sq_idx_Nurse_WalkB;
 SCRIPT_SEQUENCE(seq_Nurse_WalkB, char_script_Nurse, "Nurse_WalkB", sq_idx_Nurse_WalkB) // FUNCTION: SHH 0x10a2fc00 // FUNCTION: SHH360 0x82d70e98
 
-SCRIPT_SEQUENCE_INIT(seq_Nurse_WalkB) // FUNCTION: SHH 0x10a2fc50 // STUB: SHH360 0x82d6ea40
+SCRIPT_SEQUENCE_INIT(seq_Nurse_WalkB) // FUNCTION: SHH 0x10a2fc50 // FUNCTION: SHH360 0x82d6ea40
 	m_defaultCategory.Set(_sqcat_walk);
 	m_defaultCategory.Set(_sqcat_looped);
 	m_defaultCategory.Set(_sqcat_smoothinterp);
@@ -759,13 +759,13 @@ SCRIPT_SEQUENCE_EVENTS(seq_Nurse_WalkB) // FUNCTION: SHH 0x10a2fc90 // FUNCTION:
 	SCRIPT_SEQUENCE_EVENT(seq_Nurse_WalkB, char_script_Nurse, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10a2fdb0 // FUNCTION: SHH360 0x82d6cb48
 SCRIPT_SEQUENCE_TICK(seq_Nurse_WalkB, char_script_Nurse) // FUNCTION: SHH 0x10a2fdd0 // FUNCTION: SHH360 0x82d6cb50
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Nurse_WalkB)
+SCRIPT_SEQUENCE_INSTANCE(seq_Nurse_WalkB) // FUNCTION: SHH360 0x82d70f00
 
 
 short sq_idx_Nurse_WalkF_2;
 SCRIPT_SEQUENCE(seq_Nurse_WalkF_2, char_script_Nurse, "Nurse_WalkF_2", sq_idx_Nurse_WalkF_2) // FUNCTION: SHH 0x10a2fe00 // FUNCTION: SHH360 0x82d70f50
 
-SCRIPT_SEQUENCE_INIT(seq_Nurse_WalkF_2) // FUNCTION: SHH 0x10a2fe50 // STUB: SHH360 0x82d6eb50
+SCRIPT_SEQUENCE_INIT(seq_Nurse_WalkF_2) // FUNCTION: SHH 0x10a2fe50 // FUNCTION: SHH360 0x82d6eb50
 	m_defaultCategory.Set(_sqcat_walk);
 	m_defaultCategory.Set(_sqcat_looped);
 	m_defaultCategory.Set(_sqcat_smoothinterp);
@@ -790,14 +790,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_Nurse_WalkF_2) // FUNCTION: SHH 0x10a2fe90 // FUNCTIO
 	SCRIPT_SEQUENCE_EVENT(seq_Nurse_WalkF_2, char_script_Nurse, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10a2ffe0 // FUNCTION: SHH360 0x82d6cbc0
 SCRIPT_SEQUENCE_TICK(seq_Nurse_WalkF_2, char_script_Nurse) // FUNCTION: SHH 0x10a30000 // FUNCTION: SHH360 0x82d6cbc8
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Nurse_WalkF_2)
+SCRIPT_SEQUENCE_INSTANCE(seq_Nurse_WalkF_2) // FUNCTION: SHH360 0x82d70fb8
 
 
 
 short sq_idx_Nurse_WalkF_3;
 SCRIPT_SEQUENCE(seq_Nurse_WalkF_3, char_script_Nurse, "Nurse_WalkF_3", sq_idx_Nurse_WalkF_3) // FUNCTION: SHH 0x10a30030 // FUNCTION: SHH360 0x82d71008
 
-SCRIPT_SEQUENCE_INIT(seq_Nurse_WalkF_3) // FUNCTION: SHH 0x10a30080 // STUB: SHH360 0x82d6ec60
+SCRIPT_SEQUENCE_INIT(seq_Nurse_WalkF_3) // FUNCTION: SHH 0x10a30080 // FUNCTION: SHH360 0x82d6ec60
 	m_defaultCategory.Set(_sqcat_walk);
 	m_defaultCategory.Set(_sqcat_looped);
 	m_defaultCategory.Set(_sqcat_smoothinterp);
@@ -822,14 +822,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_Nurse_WalkF_3) // FUNCTION: SHH 0x10a300c0 // FUNCTIO
 	SCRIPT_SEQUENCE_EVENT(seq_Nurse_WalkF_3, char_script_Nurse, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10a30210 // FUNCTION: SHH360 0x82d6cc38
 SCRIPT_SEQUENCE_TICK(seq_Nurse_WalkF_3, char_script_Nurse) // FUNCTION: SHH 0x10a30230 // FUNCTION: SHH360 0x82d6cc40
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Nurse_WalkF_3)
+SCRIPT_SEQUENCE_INSTANCE(seq_Nurse_WalkF_3) // FUNCTION: SHH360 0x82d71070
 
 
 
 short sq_idx_Nurse_TurnR;
 SCRIPT_SEQUENCE(seq_Nurse_TurnR, char_script_Nurse, "Nurse_TurnR", sq_idx_Nurse_TurnR) // FUNCTION: SHH 0x10a30260 // FUNCTION: SHH360 0x82d710c0
 
-SCRIPT_SEQUENCE_INIT(seq_Nurse_TurnR) // FUNCTION: SHH 0x10a302b0 // STUB: SHH360 0x82d6ed70
+SCRIPT_SEQUENCE_INIT(seq_Nurse_TurnR) // FUNCTION: SHH 0x10a302b0 // FUNCTION: SHH360 0x82d6ed70
 	m_defaultCategory.Set(_sqcat_idle);
 	m_defaultCategory.Set(_sqcat_looped);
 
@@ -857,13 +857,13 @@ SCRIPT_SEQUENCE_TICK(seq_Nurse_TurnR, char_script_Nurse) // FUNCTION: SHH 0x10a3
 
 
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Nurse_TurnR)
+SCRIPT_SEQUENCE_INSTANCE(seq_Nurse_TurnR) // FUNCTION: SHH360 0x82d71128
 
 
 short sq_idx_Nurse_TurnL;
 SCRIPT_SEQUENCE(seq_Nurse_TurnL, char_script_Nurse, "Nurse_TurnL", sq_idx_Nurse_TurnL) // FUNCTION: SHH 0x10a30470 // FUNCTION: SHH360 0x82d71178
 
-SCRIPT_SEQUENCE_INIT(seq_Nurse_TurnL) // FUNCTION: SHH 0x10a304c0 // STUB: SHH360 0x82d6ee70
+SCRIPT_SEQUENCE_INIT(seq_Nurse_TurnL) // FUNCTION: SHH 0x10a304c0 // FUNCTION: SHH360 0x82d6ee70
 	m_defaultCategory.Set(_sqcat_idle);
 	m_defaultCategory.Set(_sqcat_looped);
 
@@ -892,7 +892,7 @@ SCRIPT_SEQUENCE_TICK(seq_Nurse_TurnL, char_script_Nurse) // FUNCTION: SHH 0x10a3
 
 
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Nurse_TurnL)
+SCRIPT_SEQUENCE_INSTANCE(seq_Nurse_TurnL) // FUNCTION: SHH360 0x82d711e0
 
 
 
@@ -900,7 +900,7 @@ short sq_idx_Nurse_TurnR_180;
 SCRIPT_SEQUENCE(seq_Nurse_TurnR_180, char_script_Nurse, "Nurse_TurnR_180", sq_idx_Nurse_TurnR_180) // FUNCTION: SHH 0x10a30680 // FUNCTION: SHH360 0x82d71230
 bool bRotating;
 
-SCRIPT_SEQUENCE_INIT(seq_Nurse_TurnR_180) // FUNCTION: SHH 0x10a306d0 // STUB: SHH360 0x82d6ef70
+SCRIPT_SEQUENCE_INIT(seq_Nurse_TurnR_180) // FUNCTION: SHH 0x10a306d0 // FUNCTION: SHH360 0x82d6ef70
 	m_defaultCategory.Set(_sqcat_idle);
 	m_defaultCategory.Set(_sqcat_looped);
 
@@ -942,14 +942,14 @@ SCRIPT_SEQUENCE_TICK(seq_Nurse_TurnR_180, char_script_Nurse) // FUNCTION: SHH 0x
 
 
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Nurse_TurnR_180)
+SCRIPT_SEQUENCE_INSTANCE(seq_Nurse_TurnR_180) // FUNCTION: SHH360 0x82d71298
 
 
 short sq_idx_Nurse_TurnL_180;
 SCRIPT_SEQUENCE(seq_Nurse_TurnL_180, char_script_Nurse, "Nurse_TurnL_180", sq_idx_Nurse_TurnL_180) // FUNCTION: SHH 0x10a30a90 // FUNCTION: SHH360 0x82d712e8
 bool bRotating;
 
-SCRIPT_SEQUENCE_INIT(seq_Nurse_TurnL_180) // FUNCTION: SHH 0x10a30ae0 // STUB: SHH360 0x82d6f1b0
+SCRIPT_SEQUENCE_INIT(seq_Nurse_TurnL_180) // FUNCTION: SHH 0x10a30ae0 // FUNCTION: SHH360 0x82d6f1b0
 	m_defaultCategory.Set(_sqcat_idle);
 	m_defaultCategory.Set(_sqcat_looped);
 
@@ -990,14 +990,14 @@ SCRIPT_SEQUENCE_TICK(seq_Nurse_TurnL_180, char_script_Nurse) // FUNCTION: SHH 0x
 
 
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Nurse_TurnL_180)
+SCRIPT_SEQUENCE_INSTANCE(seq_Nurse_TurnL_180) // FUNCTION: SHH360 0x82d71350
 
 
 
 short sq_idx_Nurse_RunF;
 SCRIPT_SEQUENCE(seq_Nurse_RunF, char_script_Nurse, "Nurse_RunF", sq_idx_Nurse_RunF) // FUNCTION: SHH 0x10a30ea0 // FUNCTION: SHH360 0x82d713a0
 
-SCRIPT_SEQUENCE_INIT(seq_Nurse_RunF) // FUNCTION: SHH 0x10a30ef0 // STUB: SHH360 0x82d6f3f0
+SCRIPT_SEQUENCE_INIT(seq_Nurse_RunF) // FUNCTION: SHH 0x10a30ef0 // FUNCTION: SHH360 0x82d6f3f0
 	m_defaultCategory.Set(_sqcat_walk);
 	m_defaultCategory.Set(_sqcat_looped);
 	m_defaultCategory.Set(_sqcat_smoothinterp);
@@ -1012,7 +1012,7 @@ SCRIPT_SEQUENCE_EVENTS(seq_Nurse_RunF) // FUNCTION: SHH 0x10a30f30 // FUNCTION: 
 	SCRIPT_SEQUENCE_EVENT(seq_Nurse_RunF, char_script_Nurse, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10a31010 // FUNCTION: SHH360 0x82d6ceb8
 SCRIPT_SEQUENCE_TICK(seq_Nurse_RunF, char_script_Nurse) // FUNCTION: SHH 0x10a31030 // FUNCTION: SHH360 0x82d6cec0
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Nurse_RunF)
+SCRIPT_SEQUENCE_INSTANCE(seq_Nurse_RunF) // FUNCTION: SHH360 0x82d71408
 
 
 
@@ -1020,7 +1020,7 @@ SCRIPT_SEQUENCE_INSTANCE(seq_Nurse_RunF)
 short sq_idx_Nurse_Omni_Walk;
 SCRIPT_SEQUENCE(seq_Nurse_Omni_Walk, char_script_Nurse, "Nurse_Omni_Walk", sq_idx_Nurse_Omni_Walk) // FUNCTION: SHH 0x10a31060 // FUNCTION: SHH360 0x82d71458
 
-SCRIPT_SEQUENCE_INIT(seq_Nurse_Omni_Walk) // FUNCTION: SHH 0x10a310b0 // STUB: SHH360 0x82d6f4e8
+SCRIPT_SEQUENCE_INIT(seq_Nurse_Omni_Walk) // FUNCTION: SHH 0x10a310b0 // FUNCTION: SHH360 0x82d6f4e8
 	m_defaultCategory.Set(_sqcat_walk);
 	m_defaultCategory.Set(_sqcat_looped);
 	m_defaultCategory.Set(_sqcat_smoothinterp);
@@ -1037,14 +1037,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_Nurse_Omni_Walk) // FUNCTION: SHH 0x10a31100 // FUNCT
 	SCRIPT_SEQUENCE_EVENT(seq_Nurse_Omni_Walk, char_script_Nurse, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10a311e0 // FUNCTION: SHH360 0x82d6ced8
 SCRIPT_SEQUENCE_TICK(seq_Nurse_Omni_Walk, char_script_Nurse) // FUNCTION: SHH 0x10a31200 // FUNCTION: SHH360 0x82d6cee0
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Nurse_Omni_Walk)
+SCRIPT_SEQUENCE_INSTANCE(seq_Nurse_Omni_Walk) // FUNCTION: SHH360 0x82d714c0
 
 
 
 short sq_idx_Nurse_Omni_Run;
 SCRIPT_SEQUENCE(seq_Nurse_Omni_Run, char_script_Nurse, "Nurse_Omni_Run", sq_idx_Nurse_Omni_Run) // FUNCTION: SHH 0x10a31230 // FUNCTION: SHH360 0x82d71510
 
-SCRIPT_SEQUENCE_INIT(seq_Nurse_Omni_Run) // FUNCTION: SHH 0x10a31280 // STUB: SHH360 0x82d6f5e8
+SCRIPT_SEQUENCE_INIT(seq_Nurse_Omni_Run) // FUNCTION: SHH 0x10a31280 // FUNCTION: SHH360 0x82d6f5e8
 	m_defaultCategory.Set(_sqcat_walk);
 	m_defaultCategory.Set(_sqcat_looped);
 	m_defaultCategory.Set(_sqcat_smoothinterp);
@@ -1061,14 +1061,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_Nurse_Omni_Run) // FUNCTION: SHH 0x10a312d0 // FUNCTI
 	SCRIPT_SEQUENCE_EVENT(seq_Nurse_Omni_Run, char_script_Nurse, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10a313f0 // FUNCTION: SHH360 0x82d6cf00
 SCRIPT_SEQUENCE_TICK(seq_Nurse_Omni_Run, char_script_Nurse) // FUNCTION: SHH 0x10a31410 // FUNCTION: SHH360 0x82d6cf08
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Nurse_Omni_Run)
+SCRIPT_SEQUENCE_INSTANCE(seq_Nurse_Omni_Run) // FUNCTION: SHH360 0x82d71578
 
 
 
 short sq_idx_Nurse_Omni_Stalk;
 SCRIPT_SEQUENCE(seq_Nurse_Omni_Stalk, char_script_Nurse, "Nurse_Omni_Stalk", sq_idx_Nurse_Omni_Stalk) // FUNCTION: SHH 0x10a31440 // FUNCTION: SHH360 0x82d715c8
 
-SCRIPT_SEQUENCE_INIT(seq_Nurse_Omni_Stalk) // FUNCTION: SHH 0x10a31490 // STUB: SHH360 0x82d6f700
+SCRIPT_SEQUENCE_INIT(seq_Nurse_Omni_Stalk) // FUNCTION: SHH 0x10a31490 // FUNCTION: SHH360 0x82d6f700
 	m_defaultCategory.Set(_sqcat_looped);
 	m_defaultCategory.Set(_sqcat_stalk);
 
@@ -1084,14 +1084,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_Nurse_Omni_Stalk) // FUNCTION: SHH 0x10a314d0 // FUNC
 	SCRIPT_SEQUENCE_EVENT(seq_Nurse_Omni_Stalk, char_script_Nurse, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10a315b0 // FUNCTION: SHH360 0x82d6cf20
 SCRIPT_SEQUENCE_TICK(seq_Nurse_Omni_Stalk, char_script_Nurse) // FUNCTION: SHH 0x10a315d0 // FUNCTION: SHH360 0x82d6cf28
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Nurse_Omni_Stalk)
+SCRIPT_SEQUENCE_INSTANCE(seq_Nurse_Omni_Stalk) // FUNCTION: SHH360 0x82d71630
 
 
 
 short sq_idx_Nurse_IMS_Door_Open;
 SCRIPT_SEQUENCE(seq_Nurse_IMS_Door_Open, char_script_Nurse, "Nurse_IMS_Door_Open", sq_idx_Nurse_IMS_Door_Open) // FUNCTION: SHH 0x10a31600 // FUNCTION: SHH360 0x82d71680
 
-SCRIPT_SEQUENCE_INIT(seq_Nurse_IMS_Door_Open) // FUNCTION: SHH 0x10a31650 // STUB: SHH360 0x82d6f7f0
+SCRIPT_SEQUENCE_INIT(seq_Nurse_IMS_Door_Open) // FUNCTION: SHH 0x10a31650 // FUNCTION: SHH360 0x82d6f7f0
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 	m_defaultCategory.Set(_sqcat_suspended);
 	m_animName = "ims_nrs_doorl_slash";
@@ -1111,14 +1111,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_Nurse_IMS_Door_Open) // FUNCTION: SHH 0x10a31680 // F
 	SCRIPT_SEQUENCE_EVENT(seq_Nurse_IMS_Door_Open, char_script_Nurse, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10a31800 // FUNCTION: SHH360 0x82d6cf88
 SCRIPT_SEQUENCE_TICK(seq_Nurse_IMS_Door_Open, char_script_Nurse) // FUNCTION: SHH 0x10a31820 // FUNCTION: SHH360 0x82d6cf90
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Nurse_IMS_Door_Open)
+SCRIPT_SEQUENCE_INSTANCE(seq_Nurse_IMS_Door_Open) // FUNCTION: SHH360 0x82d716e8
 
 
 
 short sq_idx_Nurse_IMS_Door_Open_Bash_Right;
 SCRIPT_SEQUENCE(seq_Nurse_IMS_Door_Open_Bash_Right, char_script_Nurse, "Nurse_IMS_Door_Open_Bash_Right", sq_idx_Nurse_IMS_Door_Open_Bash_Right) // FUNCTION: SHH 0x10a31850 // FUNCTION: SHH360 0x82d71738
 
-SCRIPT_SEQUENCE_INIT(seq_Nurse_IMS_Door_Open_Bash_Right) // FUNCTION: SHH 0x10a318a0 // STUB: SHH360 0x82d6f908
+SCRIPT_SEQUENCE_INIT(seq_Nurse_IMS_Door_Open_Bash_Right) // FUNCTION: SHH 0x10a318a0 // FUNCTION: SHH360 0x82d6f908
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 	m_defaultCategory.Set(_sqcat_suspended);
 	m_animName = "ims_nrs_doorl_slash_x2";
@@ -1138,14 +1138,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_Nurse_IMS_Door_Open_Bash_Right) // FUNCTION: SHH 0x10
 	SCRIPT_SEQUENCE_EVENT(seq_Nurse_IMS_Door_Open_Bash_Right, char_script_Nurse, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10a31a50 // FUNCTION: SHH360 0x82d6cff0
 SCRIPT_SEQUENCE_TICK(seq_Nurse_IMS_Door_Open_Bash_Right, char_script_Nurse) // FUNCTION: SHH 0x10a31a70 // FUNCTION: SHH360 0x82d6cff8
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Nurse_IMS_Door_Open_Bash_Right)
+SCRIPT_SEQUENCE_INSTANCE(seq_Nurse_IMS_Door_Open_Bash_Right) // FUNCTION: SHH360 0x82d717a0
 
 
 
 short sq_idx_Nurse_IMS_Door_Open_Right;
 SCRIPT_SEQUENCE(seq_Nurse_IMS_Door_Open_Right, char_script_Nurse, "Nurse_IMS_Door_Open_Right", sq_idx_Nurse_IMS_Door_Open_Right) // FUNCTION: SHH 0x10a31aa0 // FUNCTION: SHH360 0x82d717f0
 
-SCRIPT_SEQUENCE_INIT(seq_Nurse_IMS_Door_Open_Right) // FUNCTION: SHH 0x10a31af0 // STUB: SHH360 0x82d6fa20
+SCRIPT_SEQUENCE_INIT(seq_Nurse_IMS_Door_Open_Right) // FUNCTION: SHH 0x10a31af0 // FUNCTION: SHH360 0x82d6fa20
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 	m_defaultCategory.Set(_sqcat_suspended);
 	m_animName = "ims_nrs_doorl_slash";
@@ -1165,14 +1165,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_Nurse_IMS_Door_Open_Right) // FUNCTION: SHH 0x10a31b2
 	SCRIPT_SEQUENCE_EVENT(seq_Nurse_IMS_Door_Open_Right, char_script_Nurse, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10a31ca0 // FUNCTION: SHH360 0x82d6d058
 SCRIPT_SEQUENCE_TICK(seq_Nurse_IMS_Door_Open_Right, char_script_Nurse) // FUNCTION: SHH 0x10a31cc0 // FUNCTION: SHH360 0x82d6d060
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Nurse_IMS_Door_Open_Right)
+SCRIPT_SEQUENCE_INSTANCE(seq_Nurse_IMS_Door_Open_Right) // FUNCTION: SHH360 0x82d71858
 
 
 
 short sq_idx_Nurse_IMS_Door_Open_Bash;
 SCRIPT_SEQUENCE(seq_Nurse_IMS_Door_Open_Bash, char_script_Nurse, "Nurse_IMS_Door_Open_Bash", sq_idx_Nurse_IMS_Door_Open_Bash) // FUNCTION: SHH 0x10a31cf0 // FUNCTION: SHH360 0x82d718a8
 
-SCRIPT_SEQUENCE_INIT(seq_Nurse_IMS_Door_Open_Bash) // FUNCTION: SHH 0x10a31d40 // STUB: SHH360 0x82d6fb38
+SCRIPT_SEQUENCE_INIT(seq_Nurse_IMS_Door_Open_Bash) // FUNCTION: SHH 0x10a31d40 // FUNCTION: SHH360 0x82d6fb38
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 	m_defaultCategory.Set(_sqcat_suspended);
 	m_animName = "ims_nrs_doorl_slash_x2";
@@ -1192,4 +1192,4 @@ SCRIPT_SEQUENCE_EVENTS(seq_Nurse_IMS_Door_Open_Bash) // FUNCTION: SHH 0x10a31d70
 	SCRIPT_SEQUENCE_EVENT(seq_Nurse_IMS_Door_Open_Bash, char_script_Nurse, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10a31ef0 // FUNCTION: SHH360 0x82d6d0c0
 SCRIPT_SEQUENCE_TICK(seq_Nurse_IMS_Door_Open_Bash, char_script_Nurse) // FUNCTION: SHH 0x10a31f10 // FUNCTION: SHH360 0x82d6d0c8
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Nurse_IMS_Door_Open_Bash)
+SCRIPT_SEQUENCE_INSTANCE(seq_Nurse_IMS_Door_Open_Bash) // FUNCTION: SHH360 0x82d71910

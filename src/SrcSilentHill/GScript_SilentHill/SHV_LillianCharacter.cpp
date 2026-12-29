@@ -1,7 +1,7 @@
 // SHV_LillianCharacter.cpp -- Lillian character script
 #include "SHV_LillianCharacter.h"
 #include "../../Slayer/Standard/StdDynArray.hpp"
-static scripting::TScriptCharacterDefImpl<char_script_Lillian> tmp_cs_Lillian_("Lillian");
+static scripting::TScriptCharacterDefImpl<char_script_Lillian> tmp_cs_Lillian_("Lillian"); // FUNCTION: SHH360 0x82cb80a8
 #include "AutoGenCharSeq.h"
 bool char_script_Lillian::m_unDeadStripped;
 // FUNCTION: SHH 0x109330e0 ?Construct@?$TScriptCharacterDefImpl@Uchar_script_Lillian@@@scripting@@UAEPAUTScriptCharacter@2@XZ // STUB: SHH360 0x82cb8348

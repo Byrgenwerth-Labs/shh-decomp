@@ -26,7 +26,7 @@ template void TScriptState_nightmare_death<char_script_Smog>::DuringCommitted(fl
 
 #include "../../SrcCore/GCore/AIBrain.h"
 namespace scripting { struct TScriptCharacter; }
-static scripting::TScriptCharacterDefImpl<char_script_Smog> tmp_cs_Smog_("Smog"); bool char_script_Smog::m_unDeadStripped;
+static scripting::TScriptCharacterDefImpl<char_script_Smog> tmp_cs_Smog_("Smog"); bool char_script_Smog::m_unDeadStripped; // FUNCTION: SHH360 0x82d313f0
 SCRIPT_CHARACTER_CLASS_INFO(char_script_Smog) // FUNCTION: SHH 0x109d8830 // FUNCTION: SHH 0x109d88b0 // FUNCTION: SHH360 0x82d319b8 // FUNCTION: SHH360 0x82d32b80
 	m_classInfo->m_attackTable.Add("a_Smog");
 	m_classInfo->m_reactionTable.Add("r_Smog");
@@ -60,9 +60,9 @@ SCRIPT_CHARACTER_CLASS_INFO(char_script_Smog) // FUNCTION: SHH 0x109d8830 // FUN
 void char_script_Smog::AddStates() // FUNCTION: SHH 0x109d89e0 // FUNCTION: SHH360 0x82d32078
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Smog);
-	TScriptState_smog_idle<char_script_Smog>* new_state_smog_idle = new TScriptState_smog_idle<char_script_Smog>(this); AddState(new_state_smog_idle);
-	TScriptState_smog_nav<char_script_Smog>* new_state_smog_nav = new TScriptState_smog_nav<char_script_Smog>(this); AddState(new_state_smog_nav);
-	TScriptState_nightmare_death<char_script_Smog>* new_state_nightmare_death = new TScriptState_nightmare_death<char_script_Smog>(this); AddState(new_state_nightmare_death);
+	TScriptState_smog_idle<char_script_Smog>* new_state_smog_idle = new TScriptState_smog_idle<char_script_Smog>(this); AddState(new_state_smog_idle); // FUNCTION: SHH360 0x82d31c10 // FUNCTION: SHH360 0x82d31cc8
+	TScriptState_smog_nav<char_script_Smog>* new_state_smog_nav = new TScriptState_smog_nav<char_script_Smog>(this); AddState(new_state_smog_nav); // FUNCTION: SHH360 0x82d31d10 // FUNCTION: SHH360 0x82d31e68
+	TScriptState_nightmare_death<char_script_Smog>* new_state_nightmare_death = new TScriptState_nightmare_death<char_script_Smog>(this); AddState(new_state_nightmare_death); // FUNCTION: SHH360 0x82d31e78 // FUNCTION: SHH360 0x82d31f50
 }
 
 
@@ -692,3 +692,8 @@ template scripting::TScriptCharacter** TArray<scripting::TScriptCharacter*>::All
 // FUNCTION: SHH 0x109dc2d0 ?Construct@?$TScriptCharacterDefImpl@Uchar_script_Smog@@@scripting@@UAEPAUTScriptCharacter@2@XZ // STUB: SHH360 0x82d31510
 template scripting::TScriptCharacter* scripting::TScriptCharacterDefImpl<char_script_Smog>::Construct();
 template TScriptState_nightmare_death<char_script_Smog>::TScriptState_nightmare_death(char_script_Smog*);
+
+// FUNCTION: SHH360 0x82d31578 ??1?$TScriptStateImpl@Uchar_script_Smog@@@scripting@@UAA@XZ
+// FUNCTION: SHH360 0x82d31588 ??0?$TScriptStateImpl@Uchar_script_Smog@@@scripting@@QAA@PAUchar_script_Smog@@PBDIH@Z
+// FUNCTION: SHH360 0x82d31600 ?GetRTTIName@?$TScriptStateImpl@Uchar_script_Smog@@@scripting@@SAPBDXZ
+// FUNCTION: SHH360 0x82d32038 ?GetRTTI@?$TScriptStateImpl@Uchar_script_Smog@@@scripting@@SA?AUTTypeInfoPrim@@XZ

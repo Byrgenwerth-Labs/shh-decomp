@@ -13,7 +13,7 @@
 #include "../../SrcCore/GCore/GObjects/IWoundManager.h"
 // flags: /D GCORE_IMPORT
 // FUNCTION: SHH 0x10942d40 ?Construct@?$TScriptCharacterDefImpl@Uchar_script_BloodBoss@@@scripting@@UAEPAUTScriptCharacter@2@XZ // STUB: SHH360 0x82cbfe70
-static scripting::TScriptCharacterDefImpl<char_script_BloodBoss> tmp_cs_BloodBoss_("BloodBoss");
+static scripting::TScriptCharacterDefImpl<char_script_BloodBoss> tmp_cs_BloodBoss_("BloodBoss"); // FUNCTION: SHH360 0x82cbfce0
 bool char_script_BloodBoss::m_unDeadStripped;
 
 
@@ -44,12 +44,12 @@ SCRIPT_CHARACTER_CLASS_INFO(char_script_BloodBoss) // FUNCTION: SHH 0x1093a8a0 /
 void char_script_BloodBoss::AddStates() // FUNCTION: SHH 0x1093a9f0 // FUNCTION: SHH360 0x82cc1788
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_BloodBoss);
-	TScriptState_interaction<char_script_BloodBoss>* new_state_interaction = new TScriptState_interaction<char_script_BloodBoss>(this); AddState(new_state_interaction);
-	TScriptState_bloodboss_idle<char_script_BloodBoss>* new_state_bloodboss_idle = new TScriptState_bloodboss_idle<char_script_BloodBoss>(this); AddState(new_state_bloodboss_idle);
-	TScriptState_bloodboss_nav<char_script_BloodBoss>* new_state_bloodboss_nav = new TScriptState_bloodboss_nav<char_script_BloodBoss>(this); AddState(new_state_bloodboss_nav);
-	TScriptState_bloodboss_stalk<char_script_BloodBoss>* new_state_bloodboss_stalk = new TScriptState_bloodboss_stalk<char_script_BloodBoss>(this); AddState(new_state_bloodboss_stalk);
-	TScriptState_bloodboss_stun<char_script_BloodBoss>* new_state_bloodboss_stun = new TScriptState_bloodboss_stun<char_script_BloodBoss>(this); AddState(new_state_bloodboss_stun);
-	TScriptState_nightmare_death<char_script_BloodBoss>* new_state_nightmare_death = new TScriptState_nightmare_death<char_script_BloodBoss>(this); AddState(new_state_nightmare_death);
+	TScriptState_interaction<char_script_BloodBoss>* new_state_interaction = new TScriptState_interaction<char_script_BloodBoss>(this); AddState(new_state_interaction); // FUNCTION: SHH360 0x82cc0a98 // FUNCTION: SHH360 0x82cc0cb8
+	TScriptState_bloodboss_idle<char_script_BloodBoss>* new_state_bloodboss_idle = new TScriptState_bloodboss_idle<char_script_BloodBoss>(this); AddState(new_state_bloodboss_idle); // FUNCTION: SHH360 0x82cc0d00 // FUNCTION: SHH360 0x82cc0d98
+	TScriptState_bloodboss_nav<char_script_BloodBoss>* new_state_bloodboss_nav = new TScriptState_bloodboss_nav<char_script_BloodBoss>(this); AddState(new_state_bloodboss_nav); // FUNCTION: SHH360 0x82cc0da8 // FUNCTION: SHH360 0x82cc0ea8
+	TScriptState_bloodboss_stalk<char_script_BloodBoss>* new_state_bloodboss_stalk = new TScriptState_bloodboss_stalk<char_script_BloodBoss>(this); AddState(new_state_bloodboss_stalk); // FUNCTION: SHH360 0x82cc0eb8 // FUNCTION: SHH360 0x82cc1060
+	TScriptState_bloodboss_stun<char_script_BloodBoss>* new_state_bloodboss_stun = new TScriptState_bloodboss_stun<char_script_BloodBoss>(this); AddState(new_state_bloodboss_stun); // FUNCTION: SHH360 0x82cc1070 // FUNCTION: SHH360 0x82cc14a8
+	TScriptState_nightmare_death<char_script_BloodBoss>* new_state_nightmare_death = new TScriptState_nightmare_death<char_script_BloodBoss>(this); AddState(new_state_nightmare_death); // FUNCTION: SHH360 0x82cc14b8 // FUNCTION: SHH360 0x82cc1590
 
 }
 void char_script_BloodBoss::InitCollision() // FUNCTION: SHH 0x1093ad60 // STUB: SHH360 0x82cbd560
@@ -1024,3 +1024,8 @@ void char_script_BloodBoss::ExecuteConditionalScripts(float elapsed) // FUNCTION
 // FUNCTION: SHH 0x10942d00 ??_E?$TScriptStateImpl@Uchar_script_BloodBoss@@@scripting@@UAEPAXI@Z // FUNCTION: SHH360 0x82cbff28
 // FUNCTION: SHH 0x10943080 ??_Echar_script_Nightmare@@UAEPAXI@Z // STUB: SHH360 0x82cc0168
 // FUNCTION: SHH 0x109436f0 ??_Gchar_script_BloodBoss@@UAEPAXI@Z // STUB: SHH360 0x82cc0488
+
+// FUNCTION: SHH360 0x82cbfee8 ??1?$TScriptStateImpl@Uchar_script_BloodBoss@@@scripting@@UAA@XZ
+// FUNCTION: SHH360 0x82cbfef8 ??0?$TScriptStateImpl@Uchar_script_BloodBoss@@@scripting@@QAA@PAUchar_script_BloodBoss@@PBDIH@Z
+// FUNCTION: SHH360 0x82cbff70 ?GetRTTIName@?$TScriptStateImpl@Uchar_script_BloodBoss@@@scripting@@SAPBDXZ
+// FUNCTION: SHH360 0x82cc1750 ?GetRTTI@?$TScriptStateImpl@Uchar_script_BloodBoss@@@scripting@@SA?AUTTypeInfoPrim@@XZ

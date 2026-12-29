@@ -4,7 +4,7 @@
 #include "SHV_NightmareState_Death.h"
 #include "../../Slayer/Standard/StdDynArray.hpp"
 
-static scripting::TScriptCharacterDefImpl<char_script_Asphyxia> tmp_cs_Asphyxia_("Asphyxia"); bool char_script_Asphyxia::m_unDeadStripped; SCRIPT_CHARACTER_CLASS_INFO(char_script_Asphyxia) // FUNCTION: SHH 0x10a7a100 // FUNCTION: SHH 0x10a7a180 // FUNCTION: SHH360 0x82da3d28 // FUNCTION: SHH360 0x82da4c00
+static scripting::TScriptCharacterDefImpl<char_script_Asphyxia> tmp_cs_Asphyxia_("Asphyxia"); bool char_script_Asphyxia::m_unDeadStripped; SCRIPT_CHARACTER_CLASS_INFO(char_script_Asphyxia) // FUNCTION: SHH 0x10a7a100 // FUNCTION: SHH 0x10a7a180 // FUNCTION: SHH360 0x82da3d28 // FUNCTION: SHH360 0x82da4c00 // FUNCTION: SHH360 0x82da3910
 	m_classInfo->m_attackTable.Add("a_Asphyxia");
 	m_classInfo->m_reactionTable.Add("r_Asphyxia");
 	m_classInfo->m_bodyTable = "b_Asphyxia";
@@ -21,9 +21,9 @@ static scripting::TScriptCharacterDefImpl<char_script_Asphyxia> tmp_cs_Asphyxia_
 void char_script_Asphyxia::AddStates() // FUNCTION: SHH 0x10a7a270 // FUNCTION: SHH360 0x82da4428
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Asphyxia);
-	TScriptState_asphyxia_idle<char_script_Asphyxia>* new_state_asphyxia_idle = new TScriptState_asphyxia_idle<char_script_Asphyxia>(this); AddState(new_state_asphyxia_idle);
-	TScriptState_asphyxia_navigation<char_script_Asphyxia>* new_state_asphyxia_navigation = new TScriptState_asphyxia_navigation<char_script_Asphyxia>(this); AddState(new_state_asphyxia_navigation);
-	TScriptState_nightmare_death<char_script_Asphyxia>* new_state_nightmare_death = new TScriptState_nightmare_death<char_script_Asphyxia>(this); AddState(new_state_nightmare_death);
+	TScriptState_asphyxia_idle<char_script_Asphyxia>* new_state_asphyxia_idle = new TScriptState_asphyxia_idle<char_script_Asphyxia>(this); AddState(new_state_asphyxia_idle); // FUNCTION: SHH360 0x82da3d98 // FUNCTION: SHH360 0x82da3e20
+	TScriptState_asphyxia_navigation<char_script_Asphyxia>* new_state_asphyxia_navigation = new TScriptState_asphyxia_navigation<char_script_Asphyxia>(this); AddState(new_state_asphyxia_navigation); // FUNCTION: SHH360 0x82da3e68 // FUNCTION: SHH360 0x82da4220
+	TScriptState_nightmare_death<char_script_Asphyxia>* new_state_nightmare_death = new TScriptState_nightmare_death<char_script_Asphyxia>(this); AddState(new_state_nightmare_death); // FUNCTION: SHH360 0x82da4230 // FUNCTION: SHH360 0x82da4308
 }
 
 void char_script_Asphyxia::InitCollision() // FUNCTION: SHH 0x10a7a440 // STUB: SHH360 0x82da3368
@@ -288,7 +288,7 @@ void char_script_Asphyxia::ExecuteConditionalScripts(float elapsed) // FUNCTION:
 // FUNCTION: SHH 0x10a7bf10 ?ScoreControl@?$TScriptState_asphyxia_navigation@Uchar_script_Asphyxia@@@@UAE_NXZ // STUB: SHH360 0x82da3f98
 // FUNCTION: SHH 0x10a7c0c0 ?ExecuteNavigation@?$TScriptState_asphyxia_navigation@Uchar_script_Asphyxia@@@@UAEXM@Z // STUB: SHH360 0x82da4048
 // FUNCTION: SHH 0x10a7c4d0 ?ExecuteMoves@?$TScriptState_asphyxia_navigation@Uchar_script_Asphyxia@@@@UAEXM@Z // FUNCTION: SHH360 0x82da4210
-// FUNCTION: SHH 0x10a7c4f0 ?DuringCommitted@?$TScriptState_asphyxia_navigation@Uchar_script_Asphyxia@@@@UAEXM@Z // STUB: SHH360 0x82da4218
+// FUNCTION: SHH 0x10a7c4f0 ?DuringCommitted@?$TScriptState_asphyxia_navigation@Uchar_script_Asphyxia@@@@UAEXM@Z // FUNCTION: SHH360 0x82da4218
 // FUNCTION: SHH 0x10a7c560 ?Init@?$TScriptState_nightmare_death@Uchar_script_Asphyxia@@@@UAEXXZ // FUNCTION: SHH360 0x82da4260
 // FUNCTION: SHH 0x10a7c580 ?Enter@?$TScriptState_nightmare_death@Uchar_script_Asphyxia@@@@UAEXXZ // FUNCTION: SHH360 0x82da4268
 // FUNCTION: SHH 0x10a7c5b0 ?Exit@?$TScriptState_nightmare_death@Uchar_script_Asphyxia@@@@UAEXXZ // FUNCTION: SHH360 0x82da4270
@@ -303,3 +303,8 @@ void char_script_Asphyxia::ExecuteConditionalScripts(float elapsed) // FUNCTION:
 // FUNCTION: SHH 0x10a7c7d0 ??_E?$TScriptStateImpl@Uchar_script_Asphyxia@@@scripting@@UAEPAXI@Z // FUNCTION: SHH360 0x82da3ab0
 // FUNCTION: SHH 0x10a7c810 ?Construct@?$TScriptCharacterDefImpl@Uchar_script_Asphyxia@@@scripting@@UAEPAUTScriptCharacter@2@XZ // STUB: SHH360 0x82da39f8
 // FUNCTION: SHH 0x10a7cb90 ??_Gchar_script_Asphyxia@@UAEPAXI@Z // STUB: SHH360 0x82da3cc8
+
+// FUNCTION: SHH360 0x82da3a70 ??1?$TScriptStateImpl@Uchar_script_Asphyxia@@@scripting@@UAA@XZ
+// FUNCTION: SHH360 0x82da3a80 ??0?$TScriptStateImpl@Uchar_script_Asphyxia@@@scripting@@QAA@PAUchar_script_Asphyxia@@PBDIH@Z
+// FUNCTION: SHH360 0x82da3af8 ?GetRTTIName@?$TScriptStateImpl@Uchar_script_Asphyxia@@@scripting@@SAPBDXZ
+// FUNCTION: SHH360 0x82da43f0 ?GetRTTI@?$TScriptStateImpl@Uchar_script_Asphyxia@@@scripting@@SA?AUTTypeInfoPrim@@XZ

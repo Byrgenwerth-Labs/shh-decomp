@@ -452,7 +452,7 @@ bool char_script_Needler::Nav_PrefersCeiling() // FUNCTION: SHH 0x109f35f0 // ST
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Needler);
 	if (c.Player_Controlled() && c.GetID() == c.GetPlayerID())
-		return c.giCommand_On(34, 0) > 0;
+		return c.giCommand_On(SCRIPT_COMMAND_ACTION, 0) > 0;
 	if (!Nav_IsOnCeiling())
 	{
 		if (c.AI_GetBrain().Get_DistanceToEnemy() > 144.0f && c.AI_GetBrain().Get_AggressionLevel() == 0)
@@ -551,7 +551,7 @@ bool char_script_Needler::Nav_HandleCeilingTransition() // FUNCTION: SHH 0x109f3
 	}
 	if (sTransitionSeq > 0)
 	{
-		c.PressButton(34);
+		c.PressButton(SCRIPT_COMMAND_ACTION);
 		if (!c.IsCurSequence(sTransitionSeq) && !c.IsSqCat(1, -1))
 			c.Blend(sTransitionSeq, 0, 15, false);
 		return true;

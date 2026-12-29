@@ -11,7 +11,7 @@ struct TIDString;
 struct TVector;
 struct char_script_Nurse : public char_script_Nightmare
 {
-	SCRIPT_RTTI_DECLARE(char_script_Nurse, char_script_Nightmare) // FUNCTION: SHH 0x10a21390 // FUNCTION: SHH 0x10a213c0 // FUNCTION: SHH 0x10a21440 // FUNCTION: SHH 0x10a21470 // FUNCTION: SHH360 0x82d625c8 // FUNCTION: SHH360 0x82d62600 // FUNCTION: SHH360 0x82d62690 // FUNCTION: SHH360 0x82d62410
+	SCRIPT_RTTI_DECLARE(char_script_Nurse, char_script_Nightmare) // FUNCTION: SHH 0x10a21390 // FUNCTION: SHH 0x10a213c0 // FUNCTION: SHH 0x10a21440 // FUNCTION: SHH 0x10a21470 // FUNCTION: SHH360 0x82d625c8 // FUNCTION: SHH360 0x82d62600 // FUNCTION: SHH360 0x82d62690 // FUNCTION: SHH360 0x82d62410 // FUNCTION: SHH360 0x82d62400 // FUNCTION: SHH360 0x82d62590
 	typedef char_script_Nightmare parent;
 	char_script_Nurse(scripting::TScriptCharacterDef* scriptDef) : parent(scriptDef) {} // FUNCTION: SHH 0x10a212f0 // STUB: SHH360 0x82d623a8
 	virtual const char* GetScriptName() const { return "Nurse"; } // FUNCTION: SHH 0x10a21490 // FUNCTION: SHH360 0x82d62420

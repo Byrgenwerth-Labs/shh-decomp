@@ -3,7 +3,7 @@
 #include "../../Slayer/Standard/StdDynArray.hpp"
 #include "../../SrcCore/GCore/GObjects/GO.h"
 
-static scripting::TScriptCharacterDefImpl<char_script_Sheriff> tmp_cs_Sheriff_("Sheriff");
+static scripting::TScriptCharacterDefImpl<char_script_Sheriff> tmp_cs_Sheriff_("Sheriff"); // FUNCTION: SHH360 0x82ca0348
 bool char_script_Sheriff::m_unDeadStripped;
 #include "SHV_HumanState_Wade.h"
 #include "SHV_HumanState_Precision.h"
@@ -53,8 +53,8 @@ void char_script_Sheriff::AddStates() // FUNCTION: SHH 0x109146e0 // FUNCTION: S
 
 	SCRIPT_CHARACTER_CONTEXT(char_script_Sheriff); parent::AddStates();
 
-	TScriptState_wade_nav<char_script_Sheriff>* new_state_wade_nav = new TScriptState_wade_nav<char_script_Sheriff>(this); AddState(new_state_wade_nav);
-	TScriptState_precision<char_script_Sheriff>* new_state_precision = new TScriptState_precision<char_script_Sheriff>(this); AddState(new_state_precision);
+	TScriptState_wade_nav<char_script_Sheriff>* new_state_wade_nav = new TScriptState_wade_nav<char_script_Sheriff>(this); AddState(new_state_wade_nav); // FUNCTION: SHH360 0x82ca0490 // FUNCTION: SHH360 0x82ca0538
+	TScriptState_precision<char_script_Sheriff>* new_state_precision = new TScriptState_precision<char_script_Sheriff>(this); AddState(new_state_precision); // FUNCTION: SHH360 0x82ca0580 // FUNCTION: SHH360 0x82ca0828
 
 }
 
@@ -126,7 +126,7 @@ bool char_script_Sheriff::CheckActionPreconditions(EAIActionType action, TAIBrai
 
 }
 
-void char_script_Sheriff::HandleAction(EAIActionType action, EAIScriptEvent event, float timeInAction, float elapsedFrame, TAIBrain& Brain, bool interrupted) // FUNCTION: SHH 0x109149f0 // STUB: SHH360 0x82ca0058
+void char_script_Sheriff::HandleAction(EAIActionType action, EAIScriptEvent event, float timeInAction, float elapsedFrame, TAIBrain& Brain, bool interrupted) // FUNCTION: SHH 0x109149f0 // FUNCTION: SHH360 0x82ca0058
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Sheriff);
 	switch (action)
@@ -134,6 +134,7 @@ void char_script_Sheriff::HandleAction(EAIActionType action, EAIScriptEvent even
 	case ACTIONTYPE_INVALID:
 		switch (event) { default: break; }
 		break;
+#ifndef _XBOX
 	case ACTIONTYPE_Idle:
 		switch (event)
 		{
@@ -160,6 +161,7 @@ void char_script_Sheriff::HandleAction(EAIActionType action, EAIScriptEvent even
 		}
 		}
 		break;
+#endif
 	case ACTIONTYPE_ObeyMoveOrder:
 		switch (event)
 		{
@@ -172,6 +174,7 @@ void char_script_Sheriff::HandleAction(EAIActionType action, EAIScriptEvent even
 			break;
 		}
 		break;
+#ifndef _XBOX
 	case ACTIONTYPE_Follow:
 		switch (event)
 		{
@@ -195,6 +198,7 @@ void char_script_Sheriff::HandleAction(EAIActionType action, EAIScriptEvent even
 		}
 		}
 		break;
+#endif
 	default:
 		parent::HandleAction(action, event, timeInAction, elapsedFrame, Brain, interrupted);
 		break;
@@ -218,10 +222,6 @@ void char_script_Sheriff::HandleWoundDamageType(bool& bHandled, EAICharClass& at
 	if (!bHandled)
 		parent::HandleWoundDamageType(bHandled, attackerCharacterClass, weaponName, hitLocation, damageType, boneIndex, impactPos, impactNormal, powerLevel);
 }
-
-
-
-
 
 
 
@@ -334,22 +334,22 @@ void char_script_Sheriff::ExecuteConditionalScripts(float elapsed) // FUNCTION: 
 // FUNCTION: SHH 0x10916640 ??_Echar_script_Sheriff@@UAEPAXI@Z // STUB: SHH360 0x82ca1410
 // FUNCTION: SHH 0x109163b0 ?Construct@?$TScriptCharacterDefImpl@Uchar_script_Sheriff@@@scripting@@UAEPAUTScriptCharacter@2@XZ // STUB: SHH360 0x82ca0fc0
 
-TTypeInfoPrim char_script_Sheriff::GetTypeInfo() const // FUNCTION: SHH 0x10916470 // STUB: SHH360 0x82ca0e78
+TTypeInfoPrim char_script_Sheriff::GetTypeInfo() const // FUNCTION: SHH 0x10916470 // FUNCTION: SHH360 0x82ca0e78
 {
 	return GetRTTI();
 }
 
-bool char_script_Sheriff::IsTypeOf(TTypeInfoPrim aTypeInfo) const // FUNCTION: SHH 0x109164a0 // STUB: SHH360 0x82ca0eb0
+bool char_script_Sheriff::IsTypeOf(TTypeInfoPrim aTypeInfo) const // FUNCTION: SHH 0x109164a0 // FUNCTION: SHH360 0x82ca0eb0
 {
 	return GetRTTI() == aTypeInfo || Parent::IsTypeOf(aTypeInfo);
 }
 
-TTypeInfoPrim char_script_Sheriff::GetParentTypeInfo() const // FUNCTION: SHH 0x10916520 // STUB: SHH360 0x82ca0f40
+TTypeInfoPrim char_script_Sheriff::GetParentTypeInfo() const // FUNCTION: SHH 0x10916520 // FUNCTION: SHH360 0x82ca0f40
 {
 	return Parent::GetRTTI();
 }
 
-inline const char* char_script_Sheriff::GetRTTIName()
+inline const char* char_script_Sheriff::GetRTTIName() // FUNCTION: SHH360 0x82ca0e10
 {
 	return "char_script_Sheriff";
 }
@@ -374,10 +374,12 @@ void char_script_Sheriff::GetHierarchyNames(TArray<const char*>& names) // FUNCT
 	names.Add("base");
 }
 
-void char_script_Sheriff::InitLocals() // FUNCTION: SHH 0x10916610 // STUB: SHH360 0x82ca0f78
+void char_script_Sheriff::InitLocals() // FUNCTION: SHH 0x10916610 // FUNCTION: SHH360 0x82ca0f78
 {
 	parent::InitLocals();
+#ifndef _XBOX
 	m_bFacePlayerWithoutTarget = false;
+#endif
 }
 
 // FUNCTION: SHH 0x109154c0 ?Init@?$TScriptState_wade_nav@Uchar_script_Sheriff@@@@UAEXXZ // FUNCTION: SHH360 0x82ca04c0
@@ -426,3 +428,8 @@ template void TScriptState_precision<char_script_Sheriff>::ExecuteMoves(float);
 template void TScriptState_precision<char_script_Sheriff>::DuringCommitted(float);
 // FUNCTION: SHH 0x10916330 ??_G?$TScriptState_precision@Uchar_script_Sheriff@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82ca0880
 template TScriptState_precision<char_script_Sheriff>::TScriptState_precision(char_script_Sheriff*);
+
+// FUNCTION: SHH360 0x82ca0388 ??1?$TScriptStateImpl@Uchar_script_Sheriff@@@scripting@@UAA@XZ
+// FUNCTION: SHH360 0x82ca0398 ??0?$TScriptStateImpl@Uchar_script_Sheriff@@@scripting@@QAA@PAUchar_script_Sheriff@@PBDIH@Z
+// FUNCTION: SHH360 0x82ca0410 ?GetRTTIName@?$TScriptStateImpl@Uchar_script_Sheriff@@@scripting@@SAPBDXZ
+// FUNCTION: SHH360 0x82ca08c8 ?GetRTTI@?$TScriptStateImpl@Uchar_script_Sheriff@@@scripting@@SA?AUTTypeInfoPrim@@XZ

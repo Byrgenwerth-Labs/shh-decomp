@@ -85,8 +85,10 @@ struct TScriptState_asphyxia_navigation : public scripting::TScriptStateImpl<T>
 	virtual void DuringCommitted(float elapsed)
 	{
 		T& c = *this->m_character;
+#ifndef _XBOX
 		if (c.AI_GetTargetCharClass() == -1 || c.Target_Dead(-1) || c.AI_IsDisabled())
 			c.SwitchState(0, true);
+#endif
 	}
 };
 

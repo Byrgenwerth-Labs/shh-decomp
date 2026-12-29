@@ -51,7 +51,7 @@ template scripting::TScriptStateImpl<char_script_Meatsack>::TScriptStateImpl(cha
 template TScriptState_nightmare_death<char_script_Meatsack>::TScriptState_nightmare_death(char_script_Meatsack*); // FUNCTION: SHH 0x10abed10 ??_E?$TScriptState_nightmare_death@Uchar_script_Meatsack@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82dcfb18
 // FUNCTION: SHH 0x10abed90 ?Construct@?$TScriptCharacterDefImpl@Uchar_script_Meatsack@@@scripting@@UAEPAUTScriptCharacter@2@XZ // STUB: SHH360 0x82dcf470
 template scripting::TScriptCharacter* scripting::TScriptCharacterDefImpl<char_script_Meatsack>::Construct();
-static scripting::TScriptCharacterDefImpl<char_script_Meatsack> tmp_cs_Meatsack_("Meatsack"); bool char_script_Meatsack::m_unDeadStripped;
+static scripting::TScriptCharacterDefImpl<char_script_Meatsack> tmp_cs_Meatsack_("Meatsack"); bool char_script_Meatsack::m_unDeadStripped; // FUNCTION: SHH360 0x82dcf388
 SCRIPT_CHARACTER_CLASS_INFO(char_script_Meatsack) // FUNCTION: SHH 0x10abd540 // FUNCTION: SHH 0x10abd5c0 // FUNCTION: SHH360 0x82dcf760 // FUNCTION: SHH360 0x82dcfdf0
 
 	m_classInfo->m_bodyTable = "b_Meatsack";
@@ -63,8 +63,8 @@ SCRIPT_CHARACTER_CLASS_INFO(char_script_Meatsack) // FUNCTION: SHH 0x10abd540 //
 void char_script_Meatsack::AddStates() // FUNCTION: SHH 0x10abd630 // FUNCTION: SHH360 0x82dcfb98
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Meatsack);
-	TScriptState_nightmare_idle<char_script_Meatsack>* new_state_nightmare_idle = new TScriptState_nightmare_idle<char_script_Meatsack>(this); AddState(new_state_nightmare_idle);
-	TScriptState_nightmare_death<char_script_Meatsack>* new_state_nightmare_death = new TScriptState_nightmare_death<char_script_Meatsack>(this); AddState(new_state_nightmare_death);
+	TScriptState_nightmare_idle<char_script_Meatsack>* new_state_nightmare_idle = new TScriptState_nightmare_idle<char_script_Meatsack>(this); AddState(new_state_nightmare_idle); // FUNCTION: SHH360 0x82dcf918 // FUNCTION: SHH360 0x82dcf9a0
+	TScriptState_nightmare_death<char_script_Meatsack>* new_state_nightmare_death = new TScriptState_nightmare_death<char_script_Meatsack>(this); AddState(new_state_nightmare_death); // FUNCTION: SHH360 0x82dcf9e8 // FUNCTION: SHH360 0x82dcfac0
 }
 
 void char_script_Meatsack::InitCollision() // FUNCTION: SHH 0x10abd770 // STUB: SHH360 0x82dcec90
@@ -201,3 +201,8 @@ void char_script_Meatsack::InitLocals() // FUNCTION: SHH 0x10abeff0 // STUB: SHH
 }
 
 // FUNCTION: SHH 0x10abf040 ??_Gchar_script_Meatsack@@UAEPAXI@Z // STUB: SHH360 0x82dcf700
+
+// FUNCTION: SHH360 0x82dcf4e8 ??1?$TScriptStateImpl@Uchar_script_Meatsack@@@scripting@@UAA@XZ
+// FUNCTION: SHH360 0x82dcf4f8 ??0?$TScriptStateImpl@Uchar_script_Meatsack@@@scripting@@QAA@PAUchar_script_Meatsack@@PBDIH@Z
+// FUNCTION: SHH360 0x82dcf570 ?GetRTTIName@?$TScriptStateImpl@Uchar_script_Meatsack@@@scripting@@SAPBDXZ
+// FUNCTION: SHH360 0x82dcfb60 ?GetRTTI@?$TScriptStateImpl@Uchar_script_Meatsack@@@scripting@@SA?AUTTypeInfoPrim@@XZ

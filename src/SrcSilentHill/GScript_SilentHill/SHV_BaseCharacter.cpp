@@ -26,7 +26,7 @@ template void TScriptState_interaction<char_script_BaseCharacter>::DuringCommitt
 #include "../../SrcCore/GScriptCore/ScriptAPIDefs.h"
 // FUNCTION: SHH 0x10ada280 ?FindState@TScriptCharacter@scripting@@QBEHH@Z // FUNCTION: SHH360 0x82dd6bd8
 // FUNCTION: SHH 0x10ada6d0 ??$rtti_cast@Uchar_script_Swarm@@@@YAPAUchar_script_Swarm@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x82dd6ad0
-// FUNCTION: SHH 0x10ada740 ??$rtti_cast@Uchar_script_Human@@@@YAPAUchar_script_Human@@PAUTRTTI@@@Z // STUB: SHH360 0x82dd6b40
+// FUNCTION: SHH 0x10ada740 ??$rtti_cast@Uchar_script_Human@@@@YAPAUchar_script_Human@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x82dd6b40
 // FUNCTION: SHH 0x10ada7b0 ?Construct@?$TScriptCharacterDefImpl@Uchar_script_BaseCharacter@@@scripting@@UAEPAUTScriptCharacter@2@XZ // STUB: SHH360 0x82dd46d8
 #include "StdDynArray.hpp"
 template char_script_Swarm* rtti_cast<char_script_Swarm>(TRTTI*);
@@ -2215,16 +2215,16 @@ float char_script_BaseCharacter::SetTurnSpeed(float rTurnSpeed) // FUNCTION: SHH
 
 
 
+#ifdef _XBOX
+float char_script_BaseCharacter::SetTurnScale(float rTurnScale) // STUB: SHH360 0x82dd1b20
+{
+	SCRIPT_CHARACTER_CONTEXT(char_script_BaseCharacter);
 
-
-
-
-
-
-
-
-
-
+	ASSERT(rTurnScale >= 0.0f);
+	c.turnScale = rTurnScale;
+	return rTurnScale;
+}
+#endif
 
 
 
@@ -2245,8 +2245,8 @@ float char_script_BaseCharacter::GetTurnSpeed() // FUNCTION: SHH 0x10acacf0 // F
 
 
 
-
-float char_script_BaseCharacter::SetTurnScale(float rTurnScale) // FUNCTION: SHH 0x10acad10 // STUB: SHH360 0x82dd1b20
+#ifndef _XBOX
+float char_script_BaseCharacter::SetTurnScale(float rTurnScale) // FUNCTION: SHH 0x10acad10
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_BaseCharacter);
 	if (rTurnScale < 0.0)
@@ -2256,7 +2256,7 @@ float char_script_BaseCharacter::SetTurnScale(float rTurnScale) // FUNCTION: SHH
 	c.turnScale = rTurnScale;
 	return rTurnScale;
 }
-
+#endif
 
 
 
@@ -2888,7 +2888,9 @@ float char_script_BaseCharacter::Nav_UpdateAccel(float rCurNav, float rLastNav) 
 
 
 
+#ifndef _XBOX
 static float s_fMouseTurnScale = 2800.0f;
+#endif
 static float s_fMouseHorizScale = -80.0f;
 void char_script_BaseCharacter::Nav_UpdateRotation() // FUNCTION: SHH 0x10acdc70 // STUB: SHH360 0x82dd7f78
 {
@@ -2917,15 +2919,25 @@ void char_script_BaseCharacter::Nav_UpdateRotation() // FUNCTION: SHH 0x10acdc70
 			else
 				c.fStickyTimer = 0.25f;
 		}
+#ifdef _XBOX
+		if (!(c.replicatedControls.ctrlCameraSpeed <= 0.1f) && (c.replicatedControls.ctrlCameraX * c.replicatedControls.ctrlCameraX) > 0.01f)
+#else
 		if ((!(c.replicatedControls.ctrlCameraSpeed <= 0.1f) && (c.replicatedControls.ctrlCameraX * c.replicatedControls.ctrlCameraX) > 0.01f) || (!IStandard->base.pIF->pDynamicParams->inputstream || static_cast<IMouseCursor*>(IMouseCursor::GetSingleton())->IsCursorEnabled()))
+#endif
 		{
 			float inputRotation;
+#ifndef _XBOX
 			if (!IStandard->base.pIF->pDynamicParams->inputstream || static_cast<IMouseCursor*>(IMouseCursor::GetSingleton())->IsCursorEnabled())
 				inputRotation = c.replicatedControls.ctrlCameraX * 0.5f;
 			else
+#endif
 				inputRotation = MMax(c.replicatedControls.ctrlCameraX * c.replicatedControls.ctrlCameraX, 0.01f);
 			float targetScale = 1.0f;
+#ifdef _XBOX
+			if (c.fStickyTimer > 0.0f)
+#else
 			if (c.fStickyTimer > 0.0f && (IStandard->base.pIF->pDynamicParams->inputstream && !static_cast<IMouseCursor*>(IMouseCursor::GetSingleton())->IsCursorEnabled()))
+#endif
 			{
 				if (c.rangedTarget != 0)
 				{
@@ -2940,11 +2952,13 @@ void char_script_BaseCharacter::Nav_UpdateRotation() // FUNCTION: SHH 0x10acdc70
 			}
 			c.fHorizPrevInput = c.SmoothInput(c.fHorizPrevInput * targetScale, inputRotation * targetScale, c.fHorizStickVelocity, 0.3f, inputRotation * targetScale);
 			float rotationScale;
+#ifndef _XBOX
 			if (!IStandard->base.pIF->pDynamicParams->inputstream || static_cast<IMouseCursor*>(IMouseCursor::GetSingleton())->IsCursorEnabled())
 			{
 				rotationScale = c.replicatedControls.ctrlCameraX * s_fMouseHorizScale;
 			}
 			else
+#endif
 			{
 				rotationScale = c.GetElapsed() * c.fHorizPrevInput * ((c.replicatedControls.ctrlCameraX > 0.0f) ? -100.0f : 100.0f);
 			}
@@ -3007,11 +3021,17 @@ void char_script_BaseCharacter::Nav_UpdateRotation() // FUNCTION: SHH 0x10acdc70
 		if (bNeedCamRel)
 		{
 			float rTurnScale;
+#ifndef _XBOX
 			if ((!IStandard->base.pIF->pDynamicParams->inputstream || static_cast<IMouseCursor*>(IMouseCursor::GetSingleton())->IsCursorEnabled()) && !c.bIMS_AttemptingToAttach)
 				rTurnScale = MAbs(rCtrlX);
 			else
+#endif
 				rTurnScale = (MAbs(rCtrlX) >= c.Default_Stick_Min) ? rCtrlSpeed : 0.0f;
+#ifdef _XBOX
+			if (rTurnScale != 0.0f)
+#else
 			if (rTurnScale != 0.0f && ((IStandard->base.pIF->pDynamicParams->inputstream && !static_cast<IMouseCursor*>(IMouseCursor::GetSingleton())->IsCursorEnabled()) || c.bIMS_AttemptingToAttach))
+#endif
 			{
 				float rAnglePeak = MAbs(c.replicatedControls.ctrlCameraAngle);
 				if (rAnglePeak > 90.0f)
@@ -3025,7 +3045,11 @@ void char_script_BaseCharacter::Nav_UpdateRotation() // FUNCTION: SHH 0x10acdc70
 					c.Turn_Duration++;
 				}
 			}
+#ifdef _XBOX
+			if (c.Player_Controlled() && c.GetID() == c.GetPlayerID() && c.Turn_Duration.time > 0.0f)
+#else
 			if (c.Player_Controlled() && c.GetID() == c.GetPlayerID() && c.Turn_Duration.time > 0.0f && ((IStandard->base.pIF->pDynamicParams->inputstream && !static_cast<IMouseCursor*>(IMouseCursor::GetSingleton())->IsCursorEnabled()) || c.bIMS_AttemptingToAttach))
+#endif
 			{
 				float timeScale = (c.Turn_Duration.time / 1.3f) + 0.5f;
 				timeScale = MClamp(timeScale, 0.5f, 1.1f);
@@ -3066,12 +3090,14 @@ void char_script_BaseCharacter::Nav_UpdateRotation() // FUNCTION: SHH 0x10acdc70
 			}
 		}
 		float rTurnSpeed;
+#ifndef _XBOX
 		if ((!IStandard->base.pIF->pDynamicParams->inputstream || static_cast<IMouseCursor*>(IMouseCursor::GetSingleton())->IsCursorEnabled()) && !c.bIMS_AttemptingToAttach && bPlayerControlled)
 		{
 			rTurnSpeed = c.GetTurnScale() * s_fMouseTurnScale;
 			c.SetTurnScale((rTurnSpeed - rSpeedMin) / rSpeedRange);
 		}
 		else
+#endif
 		{
 			rTurnSpeed = c.GetTurnScale() * rSpeedRange + rSpeedMin;
 		}
@@ -3116,31 +3142,6 @@ void char_script_BaseCharacter::Nav_UpdateRotation() // FUNCTION: SHH 0x10acdc70
 	}
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 void char_script_BaseCharacter::Nav_UpdateBlendRatio() // FUNCTION: SHH 0x10acf860 // STUB: SHH360 0x82dd7370
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_BaseCharacter);
@@ -3171,7 +3172,6 @@ void char_script_BaseCharacter::Nav_UpdateBlendRatio() // FUNCTION: SHH 0x10acf8
 	c.rCurNavX = bStickInIdle ? c.Nav_UpdateDecel(c.rLastNavX) : c.Nav_UpdateAccel(rNavX, c.rLastNavX);
 	c.rCurNavZ = bStickInIdle ? c.Nav_UpdateDecel(c.rLastNavZ) : c.Nav_UpdateAccel(rNavZ, c.rLastNavZ);
 	c.Nav_UpdateOmniBlend();
-
 
 
 
@@ -3515,6 +3515,7 @@ bool char_script_BaseCharacter::Idle_SelectTurnSequence(short& sequence) // FUNC
 	}
 	else if (c.Player_Controlled() && !bCameraLocked)
 	{
+#ifndef _XBOX
 		if (!IStandard->base.pIF->pDynamicParams->inputstream || static_cast<IMouseCursor*>(IMouseCursor::GetSingleton())->IsCursorEnabled())
 		{
 			// PC mouse turning: each counter decays by one a tick and gains two while the mouse moves its way.
@@ -3538,6 +3539,7 @@ bool char_script_BaseCharacter::Idle_SelectTurnSequence(short& sequence) // FUNC
 			}
 		}
 		else
+#endif
 		{
 			rTurnAngle = MAbs(c.replicatedControls.ctrlCameraAngle);
 			bAllowTurnAnim = c.replicatedControls.ctrlSpeed < c.Walk_Stick_Min && c.replicatedControls.ctrlCameraSpeed > 0.21f
@@ -3575,8 +3577,6 @@ bool char_script_BaseCharacter::Idle_SelectTurnSequence(short& sequence) // FUNC
 }
 
 
-
-
 bool char_script_BaseCharacter::Idle_SelectIdleSequence(short& sequence) // FUNCTION: SHH 0x10ad2240 // STUB: SHH360 0x82dd2b50
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_BaseCharacter);
@@ -3589,9 +3589,9 @@ bool char_script_BaseCharacter::Idle_SelectIdleSequence(short& sequence) // FUNC
 	const short sIdle = bUsingHurtNav ? c.sIdle_Hurt : c.sIdle;
 	const short sIdle_Look = bUsingHurtNav ? c.sIdle_Hurt : c.sIdle_Look;
 	bool currSeqIsIdleLook = c.GetBaseSeqIndex() == c.sIdle_Look;
-	if (!c.bHeadTracking && c.giCommand_On(7, 0) <= 0 && !c.gbCommand_WasOn(0x22, 0, 0, 2) && !c.gbCommand_WasOn(6, 0, 0, 2)
+	if (!c.bHeadTracking && c.giCommand_On(7, 0) <= 0 && !c.gbCommand_WasOn(SCRIPT_COMMAND_ACTION, 0, 0, 2) && !c.gbCommand_WasOn(6, 0, 0, 2)
 		&& !c.gbCommand_WasOn(5, 0, 0, 2) && !c.gbCommand_WasOn(4, 0, 0, 2) && !c.gbCommand_WasOn(0x18, 0, 0, 2)
-		&& !c.gbCommand_WasOn(0x3f, 0, 0, 2) && !c.gbCommand_WasOn(7, 0, 0, 2)
+		&& !c.gbCommand_WasOn(SCRIPT_COMMAND_RELOAD, 0, 0, 2) && !c.gbCommand_WasOn(7, 0, 0, 2)
 		&& c.replicatedControls.ctrlSpeed < c.Walk_Stick_Min && c.replicatedControls.ctrlCameraSpeed <= 0.1f
 		&& (currSeqIsIdleLook || (c.giRandom(0, 2) == 0 && c.tTimeInIdle.ticks > 0 && c.tTimeInIdle.ticks % 900 == 0)))
 	{
@@ -3707,7 +3707,9 @@ void char_script_BaseCharacter::Stalk_UpdateState() // FUNCTION: SHH 0x10ad2880 
 	else if (bPlayingFromStalk)
 		sTargetSequence = sStalkToIdle;
 
+#ifndef _XBOX
 	if (IStandard->base.pIF->pDynamicParams->inputstream && !static_cast<IMouseCursor*>(IMouseCursor::GetSingleton())->IsCursorEnabled())
+#endif
 		c.Idle_SelectTurnSequence(sTargetSequence);
 
 	int iBlendFrames = 10;
@@ -3721,8 +3723,6 @@ void char_script_BaseCharacter::Stalk_UpdateState() // FUNCTION: SHH 0x10ad2880 
 		c.Blend(sTargetSequence, 0, iBlendFrames, false);
 	c.Nav_UpdateStickControl();
 }
-
-
 
 
 
@@ -4256,14 +4256,16 @@ void char_script_BaseCharacter::UpdateReactionTimer() // FUNCTION: SHH 0x10ad3e6
 bool char_script_BaseCharacter::InReactionForAmountOfTime(float rTime) // FUNCTION: SHH 0x10ad3fa0 // STUB: SHH360 0x82dd3b90
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_BaseCharacter);
+#ifdef _XBOX
+	if (tTimeInReaction.time >= rTime)
+#else
 	if (tReactionBuffer.time >= rTime)
+#endif
 		return true;
 	else
 		return false;
 
-
 }
-
 
 float char_script_BaseCharacter::UrgencyToMagnitude(EAIMoveUrgency eUrgency) // FUNCTION: SHH 0x10ad3fe0 // FUNCTION: SHH360 0x82dd3ba8
 {
@@ -4277,8 +4279,6 @@ float char_script_BaseCharacter::UrgencyToMagnitude(EAIMoveUrgency eUrgency) // 
 	default: return 0.5f;
 	}
 }
-
-
 
 
 
@@ -4326,11 +4326,12 @@ bool char_script_BaseCharacter::Control_DetermineStickInput(bool bStick, float r
 	return false;
 }
 
-void char_script_BaseCharacter::DisplayButtonPressPrompt(bool bTrigger, int iButtonID) // FUNCTION: SHH 0x10ad4290 // STUB: SHH360 0x82dd3d90
+void char_script_BaseCharacter::DisplayButtonPressPrompt(bool bTrigger, int iButtonID) // FUNCTION: SHH 0x10ad4290 // FUNCTION: SHH360 0x82dd3d90
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_BaseCharacter);
 	if (bTrigger)
 	{
+#ifndef _XBOX
 		if (!IStandard->base.pIF->pDynamicParams->inputstream || static_cast<IMouseCursor*>(IMouseCursor::GetSingleton())->IsCursorEnabled())
 		{
 			if (iButtonID < 0 || iButtonID > 3) iButtonID = c.giRandom(0, 1);
@@ -4341,6 +4342,7 @@ void char_script_BaseCharacter::DisplayButtonPressPrompt(bool bTrigger, int iBut
 			}
 		}
 		else
+#endif
 		{
 			if (iButtonID < 0 || iButtonID > 3) { iButtonID = c.giRandom(0, 2); if (iButtonID > 0) iButtonID++; }
 			switch (iButtonID) {
@@ -4367,8 +4369,6 @@ void char_script_BaseCharacter::DisplayButtonPressPrompt(bool bTrigger, int iBut
 	}
 	return false;
 }
-
-
 
 
 bool char_script_BaseCharacter::IsCharacterPipeOrder() // FUNCTION: SHH 0x10ad4420 // FUNCTION: SHH360 0x82dd3e60

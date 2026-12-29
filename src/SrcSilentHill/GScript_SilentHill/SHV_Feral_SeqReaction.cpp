@@ -89,39 +89,39 @@
 
 
 short sq_idx_FRL_R1_HeadF;
-SCRIPT_SEQUENCE(seq_FRL_R1_HeadF, char_script_Feral, "FRL_R1_HeadF", sq_idx_FRL_R1_HeadF) SCRIPT_SEQUENCE_INIT(seq_FRL_R1_HeadF) m_defaultCategory.Set(_sqcat_reaction); m_defaultCategory.Set(_sqcat_fullycommitted); m_animName = "FRL_R1_Head_Up"; m_speed = 1.15f; SCRIPT_SEQUENCE_EVENTS(seq_FRL_R1_HeadF) SCRIPT_SEQUENCE_EVENT(seq_FRL_R1_HeadF, char_script_Feral, TDummyCondition condition, ) SCRIPT_SEQUENCE_EVENT(seq_FRL_R1_HeadF, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Phys_EnableMomentumDistance(true, false, 7, 3.0f, 1.0f);) SCRIPT_SEQUENCE_EVENT(seq_FRL_R1_HeadF, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Exit), c.Phys_DisableMomentum();) SCRIPT_SEQUENCE_EVENT(seq_FRL_R1_HeadF, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.BlendFromCommittedState(-1, -1);) SCRIPT_SEQUENCE_EVENT(seq_FRL_R1_HeadF, char_script_Feral, TFrameRangeCondition condition(0, -1, -1), ) SCRIPT_SEQUENCE_TICK(seq_FRL_R1_HeadF, char_script_Feral) SCRIPT_SEQUENCE_INSTANCE(seq_FRL_R1_HeadF) short sq_idx_FRL_R1_HeadB; // FUNCTION: SHH 0x10980c70 // FUNCTION: SHH 0x10980cc0 // FUNCTION: SHH 0x10980d00 // FUNCTION: SHH 0x10980de0 // FUNCTION: SHH 0x10980e00 // FUNCTION: SHH 0x10980e40 // FUNCTION: SHH 0x10980e60 // FUNCTION: SHH 0x10980e90 // FUNCTION: SHH 0x10980eb0 // FUNCTION: SHH360 0x82cfc460 // STUB: SHH360 0x82cf4418 // FUNCTION: SHH360 0x82cf4450 // FUNCTION: SHH360 0x82cf1510 // FUNCTION: SHH360 0x82cf1518 // FUNCTION: SHH360 0x82cf1540 // FUNCTION: SHH360 0x82cf1548 // FUNCTION: SHH360 0x82cf1558 // FUNCTION: SHH360 0x82cf1560
-SCRIPT_SEQUENCE(seq_FRL_R1_HeadB, char_script_Feral, "FRL_R1_HeadB", sq_idx_FRL_R1_HeadB) SCRIPT_SEQUENCE_INIT(seq_FRL_R1_HeadB) m_defaultCategory.Set(_sqcat_reaction); m_defaultCategory.Set(_sqcat_fullycommitted); m_animName = "FRL_R1_Head_Down"; m_speed = 1.15f; SCRIPT_SEQUENCE_EVENTS(seq_FRL_R1_HeadB) SCRIPT_SEQUENCE_EVENT(seq_FRL_R1_HeadB, char_script_Feral, TDummyCondition condition, ) SCRIPT_SEQUENCE_EVENT(seq_FRL_R1_HeadB, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Phys_EnableMomentumDistance(true, false, 7, 3.0f, 1.0f);) SCRIPT_SEQUENCE_EVENT(seq_FRL_R1_HeadB, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Exit), c.Phys_DisableMomentum();) SCRIPT_SEQUENCE_EVENT(seq_FRL_R1_HeadB, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.BlendFromCommittedState(-1, -1);) SCRIPT_SEQUENCE_EVENT(seq_FRL_R1_HeadB, char_script_Feral, TFrameRangeCondition condition(0, -1, -1), ) SCRIPT_SEQUENCE_TICK(seq_FRL_R1_HeadB, char_script_Feral) SCRIPT_SEQUENCE_INSTANCE(seq_FRL_R1_HeadB) short sq_idx_FRL_R1_HeadL; // FUNCTION: SHH 0x10980ee0 // FUNCTION: SHH 0x10980f30 // FUNCTION: SHH 0x10980f70 // FUNCTION: SHH 0x10981050 // FUNCTION: SHH 0x10981070 // FUNCTION: SHH 0x109810b0 // FUNCTION: SHH 0x109810d0 // FUNCTION: SHH 0x10981100 // FUNCTION: SHH 0x10981120 // FUNCTION: SHH360 0x82cf9b68 // STUB: SHH360 0x82cf4540 // FUNCTION: SHH360 0x82cf4578 // FUNCTION: SHH360 0x82cf1568 // FUNCTION: SHH360 0x82cf1570 // FUNCTION: SHH360 0x82cf1598 // FUNCTION: SHH360 0x82cf15a0 // FUNCTION: SHH360 0x82cf15b0 // FUNCTION: SHH360 0x82cf15b8
-SCRIPT_SEQUENCE(seq_FRL_R1_HeadL, char_script_Feral, "FRL_R1_HeadL", sq_idx_FRL_R1_HeadL) SCRIPT_SEQUENCE_INIT(seq_FRL_R1_HeadL) m_defaultCategory.Set(_sqcat_reaction); m_defaultCategory.Set(_sqcat_fullycommitted); m_animName = "FRL_R1_Head_Right"; m_speed = 1.15f; SCRIPT_SEQUENCE_EVENTS(seq_FRL_R1_HeadL) SCRIPT_SEQUENCE_EVENT(seq_FRL_R1_HeadL, char_script_Feral, TDummyCondition condition, ) SCRIPT_SEQUENCE_EVENT(seq_FRL_R1_HeadL, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Phys_EnableMomentumDistance(true, false, 7, 3.0f, 1.0f);) SCRIPT_SEQUENCE_EVENT(seq_FRL_R1_HeadL, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Exit), c.Phys_DisableMomentum();) SCRIPT_SEQUENCE_EVENT(seq_FRL_R1_HeadL, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.BlendFromCommittedState(-1, -1);) SCRIPT_SEQUENCE_EVENT(seq_FRL_R1_HeadL, char_script_Feral, TFrameRangeCondition condition(0, -1, -1), ) SCRIPT_SEQUENCE_TICK(seq_FRL_R1_HeadL, char_script_Feral) SCRIPT_SEQUENCE_INSTANCE(seq_FRL_R1_HeadL) short sq_idx_FRL_R1_HeadR; // FUNCTION: SHH 0x10981150 // FUNCTION: SHH 0x109811a0 // FUNCTION: SHH 0x109811e0 // FUNCTION: SHH 0x109812c0 // FUNCTION: SHH 0x109812e0 // FUNCTION: SHH 0x10981320 // FUNCTION: SHH 0x10981340 // FUNCTION: SHH 0x10981370 // FUNCTION: SHH 0x10981390 // FUNCTION: SHH360 0x82cf9c20 // STUB: SHH360 0x82cf4668 // FUNCTION: SHH360 0x82cf46a0 // FUNCTION: SHH360 0x82cf15c0 // FUNCTION: SHH360 0x82cf15c8 // FUNCTION: SHH360 0x82cf15f0 // FUNCTION: SHH360 0x82cf15f8 // FUNCTION: SHH360 0x82cf1608 // FUNCTION: SHH360 0x82cf1610
-SCRIPT_SEQUENCE(seq_FRL_R1_HeadR, char_script_Feral, "FRL_R1_HeadR", sq_idx_FRL_R1_HeadR) SCRIPT_SEQUENCE_INIT(seq_FRL_R1_HeadR) m_defaultCategory.Set(_sqcat_reaction); m_defaultCategory.Set(_sqcat_fullycommitted); m_animName = "FRL_R1_Head_Left"; m_speed = 1.15f; SCRIPT_SEQUENCE_EVENTS(seq_FRL_R1_HeadR) SCRIPT_SEQUENCE_EVENT(seq_FRL_R1_HeadR, char_script_Feral, TDummyCondition condition, ) SCRIPT_SEQUENCE_EVENT(seq_FRL_R1_HeadR, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Phys_EnableMomentumDistance(true, false, 7, 3.0f, 1.0f);) SCRIPT_SEQUENCE_EVENT(seq_FRL_R1_HeadR, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Exit), c.Phys_DisableMomentum();) SCRIPT_SEQUENCE_EVENT(seq_FRL_R1_HeadR, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.BlendFromCommittedState(-1, -1);) SCRIPT_SEQUENCE_EVENT(seq_FRL_R1_HeadR, char_script_Feral, TFrameRangeCondition condition(0, -1, -1), ) SCRIPT_SEQUENCE_TICK(seq_FRL_R1_HeadR, char_script_Feral) SCRIPT_SEQUENCE_INSTANCE(seq_FRL_R1_HeadR) short sq_idx_FRL_R1_BodyF; // FUNCTION: SHH 0x109813c0 // FUNCTION: SHH 0x10981410 // FUNCTION: SHH 0x10981450 // FUNCTION: SHH 0x10981530 // FUNCTION: SHH 0x10981550 // FUNCTION: SHH 0x10981590 // FUNCTION: SHH 0x109815b0 // FUNCTION: SHH 0x109815e0 // FUNCTION: SHH 0x10981600 // FUNCTION: SHH360 0x82cf9cd8 // STUB: SHH360 0x82cf4790 // FUNCTION: SHH360 0x82cf47c8 // FUNCTION: SHH360 0x82cf1618 // FUNCTION: SHH360 0x82cf1620 // FUNCTION: SHH360 0x82cf1648 // FUNCTION: SHH360 0x82cf1650 // FUNCTION: SHH360 0x82cf1660 // FUNCTION: SHH360 0x82cf1668
-SCRIPT_SEQUENCE(seq_FRL_R1_BodyF, char_script_Feral, "FRL_R1_BodyF", sq_idx_FRL_R1_BodyF) SCRIPT_SEQUENCE_INIT(seq_FRL_R1_BodyF) m_defaultCategory.Set(_sqcat_reaction); m_defaultCategory.Set(_sqcat_fullycommitted); m_animName = "FRL_R1_Butt_Up"; m_speed = 1.15f; SCRIPT_SEQUENCE_EVENTS(seq_FRL_R1_BodyF) SCRIPT_SEQUENCE_EVENT(seq_FRL_R1_BodyF, char_script_Feral, TDummyCondition condition, ) SCRIPT_SEQUENCE_EVENT(seq_FRL_R1_BodyF, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Phys_EnableMomentumDistance(true, false, 7, 3.0f, 1.0f);) SCRIPT_SEQUENCE_EVENT(seq_FRL_R1_BodyF, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Exit), c.Phys_DisableMomentum();) SCRIPT_SEQUENCE_EVENT(seq_FRL_R1_BodyF, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.BlendFromCommittedState(-1, -1);) SCRIPT_SEQUENCE_EVENT(seq_FRL_R1_BodyF, char_script_Feral, TFrameRangeCondition condition(0, -1, -1), ) SCRIPT_SEQUENCE_TICK(seq_FRL_R1_BodyF, char_script_Feral) SCRIPT_SEQUENCE_INSTANCE(seq_FRL_R1_BodyF) short sq_idx_FRL_R1_BodyB; // FUNCTION: SHH 0x10981630 // FUNCTION: SHH 0x10981680 // FUNCTION: SHH 0x109816c0 // FUNCTION: SHH 0x109817a0 // FUNCTION: SHH 0x109817c0 // FUNCTION: SHH 0x10981800 // FUNCTION: SHH 0x10981820 // FUNCTION: SHH 0x10981850 // FUNCTION: SHH 0x10981870 // FUNCTION: SHH360 0x82cf9d90 // STUB: SHH360 0x82cf48b8 // FUNCTION: SHH360 0x82cf48f0 // FUNCTION: SHH360 0x82cf1670 // FUNCTION: SHH360 0x82cf1678 // FUNCTION: SHH360 0x82cf16a0 // FUNCTION: SHH360 0x82cf16a8 // FUNCTION: SHH360 0x82cf16b8 // FUNCTION: SHH360 0x82cf16c0
-SCRIPT_SEQUENCE(seq_FRL_R1_BodyB, char_script_Feral, "FRL_R1_BodyB", sq_idx_FRL_R1_BodyB) SCRIPT_SEQUENCE_INIT(seq_FRL_R1_BodyB) m_defaultCategory.Set(_sqcat_reaction); m_defaultCategory.Set(_sqcat_fullycommitted); m_animName = "FRL_R1_Mid_Down"; m_speed = 1.15f; SCRIPT_SEQUENCE_EVENTS(seq_FRL_R1_BodyB) SCRIPT_SEQUENCE_EVENT(seq_FRL_R1_BodyB, char_script_Feral, TDummyCondition condition, ) SCRIPT_SEQUENCE_EVENT(seq_FRL_R1_BodyB, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Phys_EnableMomentumDistance(true, false, 7, 3.0f, 1.0f);) SCRIPT_SEQUENCE_EVENT(seq_FRL_R1_BodyB, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Exit), c.Phys_DisableMomentum();) SCRIPT_SEQUENCE_EVENT(seq_FRL_R1_BodyB, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.BlendFromCommittedState(-1, -1);) SCRIPT_SEQUENCE_EVENT(seq_FRL_R1_BodyB, char_script_Feral, TFrameRangeCondition condition(0, -1, -1), ) SCRIPT_SEQUENCE_TICK(seq_FRL_R1_BodyB, char_script_Feral) SCRIPT_SEQUENCE_INSTANCE(seq_FRL_R1_BodyB) short sq_idx_FRL_R1_BodyL; // FUNCTION: SHH 0x109818a0 // FUNCTION: SHH 0x109818f0 // FUNCTION: SHH 0x10981930 // FUNCTION: SHH 0x10981a10 // FUNCTION: SHH 0x10981a30 // FUNCTION: SHH 0x10981a70 // FUNCTION: SHH 0x10981a90 // FUNCTION: SHH 0x10981ac0 // FUNCTION: SHH 0x10981ae0 // FUNCTION: SHH360 0x82cf9e48 // STUB: SHH360 0x82cf49e0 // FUNCTION: SHH360 0x82cf4a18 // FUNCTION: SHH360 0x82cf16c8 // FUNCTION: SHH360 0x82cf16d0 // FUNCTION: SHH360 0x82cf16f8 // FUNCTION: SHH360 0x82cf1700 // FUNCTION: SHH360 0x82cf1710 // FUNCTION: SHH360 0x82cf1718
-SCRIPT_SEQUENCE(seq_FRL_R1_BodyL, char_script_Feral, "FRL_R1_BodyL", sq_idx_FRL_R1_BodyL) SCRIPT_SEQUENCE_INIT(seq_FRL_R1_BodyL) m_defaultCategory.Set(_sqcat_reaction); m_defaultCategory.Set(_sqcat_fullycommitted); m_animName = "FRL_R1_Mid_Right"; m_speed = 1.15f; SCRIPT_SEQUENCE_EVENTS(seq_FRL_R1_BodyL) SCRIPT_SEQUENCE_EVENT(seq_FRL_R1_BodyL, char_script_Feral, TDummyCondition condition, ) SCRIPT_SEQUENCE_EVENT(seq_FRL_R1_BodyL, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Phys_EnableMomentumDistance(true, false, 7, 3.0f, 1.0f);) SCRIPT_SEQUENCE_EVENT(seq_FRL_R1_BodyL, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Exit), c.Phys_DisableMomentum();) SCRIPT_SEQUENCE_EVENT(seq_FRL_R1_BodyL, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.BlendFromCommittedState(-1, -1);) SCRIPT_SEQUENCE_EVENT(seq_FRL_R1_BodyL, char_script_Feral, TFrameRangeCondition condition(0, -1, -1), ) SCRIPT_SEQUENCE_TICK(seq_FRL_R1_BodyL, char_script_Feral) SCRIPT_SEQUENCE_INSTANCE(seq_FRL_R1_BodyL) short sq_idx_FRL_R1_BodyR; // FUNCTION: SHH 0x10981b10 // FUNCTION: SHH 0x10981b60 // FUNCTION: SHH 0x10981ba0 // FUNCTION: SHH 0x10981c80 // FUNCTION: SHH 0x10981ca0 // FUNCTION: SHH 0x10981ce0 // FUNCTION: SHH 0x10981d00 // FUNCTION: SHH 0x10981d30 // FUNCTION: SHH 0x10981d50 // FUNCTION: SHH360 0x82cf9f00 // STUB: SHH360 0x82cf4b08 // FUNCTION: SHH360 0x82cf4b40 // FUNCTION: SHH360 0x82cf1720 // FUNCTION: SHH360 0x82cf1728 // FUNCTION: SHH360 0x82cf1750 // FUNCTION: SHH360 0x82cf1758 // FUNCTION: SHH360 0x82cf1768 // FUNCTION: SHH360 0x82cf1770
-SCRIPT_SEQUENCE(seq_FRL_R1_BodyR, char_script_Feral, "FRL_R1_BodyR", sq_idx_FRL_R1_BodyR) SCRIPT_SEQUENCE_INIT(seq_FRL_R1_BodyR) m_defaultCategory.Set(_sqcat_reaction); m_defaultCategory.Set(_sqcat_fullycommitted); m_animName = "FRL_R1_Mid_Left"; m_speed = 1.15f; SCRIPT_SEQUENCE_EVENTS(seq_FRL_R1_BodyR) SCRIPT_SEQUENCE_EVENT(seq_FRL_R1_BodyR, char_script_Feral, TDummyCondition condition, ) SCRIPT_SEQUENCE_EVENT(seq_FRL_R1_BodyR, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Phys_EnableMomentumDistance(true, false, 7, 3.0f, 1.0f);) SCRIPT_SEQUENCE_EVENT(seq_FRL_R1_BodyR, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Exit), c.Phys_DisableMomentum();) SCRIPT_SEQUENCE_EVENT(seq_FRL_R1_BodyR, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.BlendFromCommittedState(-1, -1);) SCRIPT_SEQUENCE_EVENT(seq_FRL_R1_BodyR, char_script_Feral, TFrameRangeCondition condition(0, -1, -1), ) SCRIPT_SEQUENCE_TICK(seq_FRL_R1_BodyR, char_script_Feral) SCRIPT_SEQUENCE_INSTANCE(seq_FRL_R1_BodyR) // FUNCTION: SHH 0x10981d80 // FUNCTION: SHH 0x10981dd0 // FUNCTION: SHH 0x10981e10 // FUNCTION: SHH 0x10981ef0 // FUNCTION: SHH 0x10981f10 // FUNCTION: SHH 0x10981f50 // FUNCTION: SHH 0x10981f70 // FUNCTION: SHH 0x10981fa0 // FUNCTION: SHH 0x10981fc0 // FUNCTION: SHH360 0x82cf9fb8 // STUB: SHH360 0x82cf4c30 // FUNCTION: SHH360 0x82cf4c68 // FUNCTION: SHH360 0x82cf1778 // FUNCTION: SHH360 0x82cf1780 // FUNCTION: SHH360 0x82cf17a8 // FUNCTION: SHH360 0x82cf17b0 // FUNCTION: SHH360 0x82cf17c0 // FUNCTION: SHH360 0x82cf17c8
+SCRIPT_SEQUENCE(seq_FRL_R1_HeadF, char_script_Feral, "FRL_R1_HeadF", sq_idx_FRL_R1_HeadF) SCRIPT_SEQUENCE_INIT(seq_FRL_R1_HeadF) m_defaultCategory.Set(_sqcat_reaction); m_defaultCategory.Set(_sqcat_fullycommitted); m_animName = "FRL_R1_Head_Up"; m_speed = 1.15f; SCRIPT_SEQUENCE_EVENTS(seq_FRL_R1_HeadF) SCRIPT_SEQUENCE_EVENT(seq_FRL_R1_HeadF, char_script_Feral, TDummyCondition condition, ) SCRIPT_SEQUENCE_EVENT(seq_FRL_R1_HeadF, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Phys_EnableMomentumDistance(true, false, 7, 3.0f, 1.0f);) SCRIPT_SEQUENCE_EVENT(seq_FRL_R1_HeadF, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Exit), c.Phys_DisableMomentum();) SCRIPT_SEQUENCE_EVENT(seq_FRL_R1_HeadF, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.BlendFromCommittedState(-1, -1);) SCRIPT_SEQUENCE_EVENT(seq_FRL_R1_HeadF, char_script_Feral, TFrameRangeCondition condition(0, -1, -1), ) SCRIPT_SEQUENCE_TICK(seq_FRL_R1_HeadF, char_script_Feral) SCRIPT_SEQUENCE_INSTANCE(seq_FRL_R1_HeadF) short sq_idx_FRL_R1_HeadB; // FUNCTION: SHH 0x10980c70 // FUNCTION: SHH 0x10980cc0 // FUNCTION: SHH 0x10980d00 // FUNCTION: SHH 0x10980de0 // FUNCTION: SHH 0x10980e00 // FUNCTION: SHH 0x10980e40 // FUNCTION: SHH 0x10980e60 // FUNCTION: SHH 0x10980e90 // FUNCTION: SHH 0x10980eb0 // FUNCTION: SHH360 0x82cfc460 // FUNCTION: SHH360 0x82cf4418 // FUNCTION: SHH360 0x82cf4450 // FUNCTION: SHH360 0x82cf1510 // FUNCTION: SHH360 0x82cf1518 // FUNCTION: SHH360 0x82cf1540 // FUNCTION: SHH360 0x82cf1548 // FUNCTION: SHH360 0x82cf1558 // FUNCTION: SHH360 0x82cf1560 // FUNCTION: SHH360 0x82cf9b18
+SCRIPT_SEQUENCE(seq_FRL_R1_HeadB, char_script_Feral, "FRL_R1_HeadB", sq_idx_FRL_R1_HeadB) SCRIPT_SEQUENCE_INIT(seq_FRL_R1_HeadB) m_defaultCategory.Set(_sqcat_reaction); m_defaultCategory.Set(_sqcat_fullycommitted); m_animName = "FRL_R1_Head_Down"; m_speed = 1.15f; SCRIPT_SEQUENCE_EVENTS(seq_FRL_R1_HeadB) SCRIPT_SEQUENCE_EVENT(seq_FRL_R1_HeadB, char_script_Feral, TDummyCondition condition, ) SCRIPT_SEQUENCE_EVENT(seq_FRL_R1_HeadB, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Phys_EnableMomentumDistance(true, false, 7, 3.0f, 1.0f);) SCRIPT_SEQUENCE_EVENT(seq_FRL_R1_HeadB, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Exit), c.Phys_DisableMomentum();) SCRIPT_SEQUENCE_EVENT(seq_FRL_R1_HeadB, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.BlendFromCommittedState(-1, -1);) SCRIPT_SEQUENCE_EVENT(seq_FRL_R1_HeadB, char_script_Feral, TFrameRangeCondition condition(0, -1, -1), ) SCRIPT_SEQUENCE_TICK(seq_FRL_R1_HeadB, char_script_Feral) SCRIPT_SEQUENCE_INSTANCE(seq_FRL_R1_HeadB) short sq_idx_FRL_R1_HeadL; // FUNCTION: SHH 0x10980ee0 // FUNCTION: SHH 0x10980f30 // FUNCTION: SHH 0x10980f70 // FUNCTION: SHH 0x10981050 // FUNCTION: SHH 0x10981070 // FUNCTION: SHH 0x109810b0 // FUNCTION: SHH 0x109810d0 // FUNCTION: SHH 0x10981100 // FUNCTION: SHH 0x10981120 // FUNCTION: SHH360 0x82cf9b68 // FUNCTION: SHH360 0x82cf4540 // FUNCTION: SHH360 0x82cf4578 // FUNCTION: SHH360 0x82cf1568 // FUNCTION: SHH360 0x82cf1570 // FUNCTION: SHH360 0x82cf1598 // FUNCTION: SHH360 0x82cf15a0 // FUNCTION: SHH360 0x82cf15b0 // FUNCTION: SHH360 0x82cf15b8 // FUNCTION: SHH360 0x82cf9bd0
+SCRIPT_SEQUENCE(seq_FRL_R1_HeadL, char_script_Feral, "FRL_R1_HeadL", sq_idx_FRL_R1_HeadL) SCRIPT_SEQUENCE_INIT(seq_FRL_R1_HeadL) m_defaultCategory.Set(_sqcat_reaction); m_defaultCategory.Set(_sqcat_fullycommitted); m_animName = "FRL_R1_Head_Right"; m_speed = 1.15f; SCRIPT_SEQUENCE_EVENTS(seq_FRL_R1_HeadL) SCRIPT_SEQUENCE_EVENT(seq_FRL_R1_HeadL, char_script_Feral, TDummyCondition condition, ) SCRIPT_SEQUENCE_EVENT(seq_FRL_R1_HeadL, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Phys_EnableMomentumDistance(true, false, 7, 3.0f, 1.0f);) SCRIPT_SEQUENCE_EVENT(seq_FRL_R1_HeadL, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Exit), c.Phys_DisableMomentum();) SCRIPT_SEQUENCE_EVENT(seq_FRL_R1_HeadL, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.BlendFromCommittedState(-1, -1);) SCRIPT_SEQUENCE_EVENT(seq_FRL_R1_HeadL, char_script_Feral, TFrameRangeCondition condition(0, -1, -1), ) SCRIPT_SEQUENCE_TICK(seq_FRL_R1_HeadL, char_script_Feral) SCRIPT_SEQUENCE_INSTANCE(seq_FRL_R1_HeadL) short sq_idx_FRL_R1_HeadR; // FUNCTION: SHH 0x10981150 // FUNCTION: SHH 0x109811a0 // FUNCTION: SHH 0x109811e0 // FUNCTION: SHH 0x109812c0 // FUNCTION: SHH 0x109812e0 // FUNCTION: SHH 0x10981320 // FUNCTION: SHH 0x10981340 // FUNCTION: SHH 0x10981370 // FUNCTION: SHH 0x10981390 // FUNCTION: SHH360 0x82cf9c20 // FUNCTION: SHH360 0x82cf4668 // FUNCTION: SHH360 0x82cf46a0 // FUNCTION: SHH360 0x82cf15c0 // FUNCTION: SHH360 0x82cf15c8 // FUNCTION: SHH360 0x82cf15f0 // FUNCTION: SHH360 0x82cf15f8 // FUNCTION: SHH360 0x82cf1608 // FUNCTION: SHH360 0x82cf1610 // FUNCTION: SHH360 0x82cf9c88
+SCRIPT_SEQUENCE(seq_FRL_R1_HeadR, char_script_Feral, "FRL_R1_HeadR", sq_idx_FRL_R1_HeadR) SCRIPT_SEQUENCE_INIT(seq_FRL_R1_HeadR) m_defaultCategory.Set(_sqcat_reaction); m_defaultCategory.Set(_sqcat_fullycommitted); m_animName = "FRL_R1_Head_Left"; m_speed = 1.15f; SCRIPT_SEQUENCE_EVENTS(seq_FRL_R1_HeadR) SCRIPT_SEQUENCE_EVENT(seq_FRL_R1_HeadR, char_script_Feral, TDummyCondition condition, ) SCRIPT_SEQUENCE_EVENT(seq_FRL_R1_HeadR, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Phys_EnableMomentumDistance(true, false, 7, 3.0f, 1.0f);) SCRIPT_SEQUENCE_EVENT(seq_FRL_R1_HeadR, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Exit), c.Phys_DisableMomentum();) SCRIPT_SEQUENCE_EVENT(seq_FRL_R1_HeadR, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.BlendFromCommittedState(-1, -1);) SCRIPT_SEQUENCE_EVENT(seq_FRL_R1_HeadR, char_script_Feral, TFrameRangeCondition condition(0, -1, -1), ) SCRIPT_SEQUENCE_TICK(seq_FRL_R1_HeadR, char_script_Feral) SCRIPT_SEQUENCE_INSTANCE(seq_FRL_R1_HeadR) short sq_idx_FRL_R1_BodyF; // FUNCTION: SHH 0x109813c0 // FUNCTION: SHH 0x10981410 // FUNCTION: SHH 0x10981450 // FUNCTION: SHH 0x10981530 // FUNCTION: SHH 0x10981550 // FUNCTION: SHH 0x10981590 // FUNCTION: SHH 0x109815b0 // FUNCTION: SHH 0x109815e0 // FUNCTION: SHH 0x10981600 // FUNCTION: SHH360 0x82cf9cd8 // FUNCTION: SHH360 0x82cf4790 // FUNCTION: SHH360 0x82cf47c8 // FUNCTION: SHH360 0x82cf1618 // FUNCTION: SHH360 0x82cf1620 // FUNCTION: SHH360 0x82cf1648 // FUNCTION: SHH360 0x82cf1650 // FUNCTION: SHH360 0x82cf1660 // FUNCTION: SHH360 0x82cf1668 // FUNCTION: SHH360 0x82cf9d40
+SCRIPT_SEQUENCE(seq_FRL_R1_BodyF, char_script_Feral, "FRL_R1_BodyF", sq_idx_FRL_R1_BodyF) SCRIPT_SEQUENCE_INIT(seq_FRL_R1_BodyF) m_defaultCategory.Set(_sqcat_reaction); m_defaultCategory.Set(_sqcat_fullycommitted); m_animName = "FRL_R1_Butt_Up"; m_speed = 1.15f; SCRIPT_SEQUENCE_EVENTS(seq_FRL_R1_BodyF) SCRIPT_SEQUENCE_EVENT(seq_FRL_R1_BodyF, char_script_Feral, TDummyCondition condition, ) SCRIPT_SEQUENCE_EVENT(seq_FRL_R1_BodyF, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Phys_EnableMomentumDistance(true, false, 7, 3.0f, 1.0f);) SCRIPT_SEQUENCE_EVENT(seq_FRL_R1_BodyF, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Exit), c.Phys_DisableMomentum();) SCRIPT_SEQUENCE_EVENT(seq_FRL_R1_BodyF, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.BlendFromCommittedState(-1, -1);) SCRIPT_SEQUENCE_EVENT(seq_FRL_R1_BodyF, char_script_Feral, TFrameRangeCondition condition(0, -1, -1), ) SCRIPT_SEQUENCE_TICK(seq_FRL_R1_BodyF, char_script_Feral) SCRIPT_SEQUENCE_INSTANCE(seq_FRL_R1_BodyF) short sq_idx_FRL_R1_BodyB; // FUNCTION: SHH 0x10981630 // FUNCTION: SHH 0x10981680 // FUNCTION: SHH 0x109816c0 // FUNCTION: SHH 0x109817a0 // FUNCTION: SHH 0x109817c0 // FUNCTION: SHH 0x10981800 // FUNCTION: SHH 0x10981820 // FUNCTION: SHH 0x10981850 // FUNCTION: SHH 0x10981870 // FUNCTION: SHH360 0x82cf9d90 // FUNCTION: SHH360 0x82cf48b8 // FUNCTION: SHH360 0x82cf48f0 // FUNCTION: SHH360 0x82cf1670 // FUNCTION: SHH360 0x82cf1678 // FUNCTION: SHH360 0x82cf16a0 // FUNCTION: SHH360 0x82cf16a8 // FUNCTION: SHH360 0x82cf16b8 // FUNCTION: SHH360 0x82cf16c0 // FUNCTION: SHH360 0x82cf9df8
+SCRIPT_SEQUENCE(seq_FRL_R1_BodyB, char_script_Feral, "FRL_R1_BodyB", sq_idx_FRL_R1_BodyB) SCRIPT_SEQUENCE_INIT(seq_FRL_R1_BodyB) m_defaultCategory.Set(_sqcat_reaction); m_defaultCategory.Set(_sqcat_fullycommitted); m_animName = "FRL_R1_Mid_Down"; m_speed = 1.15f; SCRIPT_SEQUENCE_EVENTS(seq_FRL_R1_BodyB) SCRIPT_SEQUENCE_EVENT(seq_FRL_R1_BodyB, char_script_Feral, TDummyCondition condition, ) SCRIPT_SEQUENCE_EVENT(seq_FRL_R1_BodyB, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Phys_EnableMomentumDistance(true, false, 7, 3.0f, 1.0f);) SCRIPT_SEQUENCE_EVENT(seq_FRL_R1_BodyB, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Exit), c.Phys_DisableMomentum();) SCRIPT_SEQUENCE_EVENT(seq_FRL_R1_BodyB, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.BlendFromCommittedState(-1, -1);) SCRIPT_SEQUENCE_EVENT(seq_FRL_R1_BodyB, char_script_Feral, TFrameRangeCondition condition(0, -1, -1), ) SCRIPT_SEQUENCE_TICK(seq_FRL_R1_BodyB, char_script_Feral) SCRIPT_SEQUENCE_INSTANCE(seq_FRL_R1_BodyB) short sq_idx_FRL_R1_BodyL; // FUNCTION: SHH 0x109818a0 // FUNCTION: SHH 0x109818f0 // FUNCTION: SHH 0x10981930 // FUNCTION: SHH 0x10981a10 // FUNCTION: SHH 0x10981a30 // FUNCTION: SHH 0x10981a70 // FUNCTION: SHH 0x10981a90 // FUNCTION: SHH 0x10981ac0 // FUNCTION: SHH 0x10981ae0 // FUNCTION: SHH360 0x82cf9e48 // FUNCTION: SHH360 0x82cf49e0 // FUNCTION: SHH360 0x82cf4a18 // FUNCTION: SHH360 0x82cf16c8 // FUNCTION: SHH360 0x82cf16d0 // FUNCTION: SHH360 0x82cf16f8 // FUNCTION: SHH360 0x82cf1700 // FUNCTION: SHH360 0x82cf1710 // FUNCTION: SHH360 0x82cf1718 // FUNCTION: SHH360 0x82cf9eb0
+SCRIPT_SEQUENCE(seq_FRL_R1_BodyL, char_script_Feral, "FRL_R1_BodyL", sq_idx_FRL_R1_BodyL) SCRIPT_SEQUENCE_INIT(seq_FRL_R1_BodyL) m_defaultCategory.Set(_sqcat_reaction); m_defaultCategory.Set(_sqcat_fullycommitted); m_animName = "FRL_R1_Mid_Right"; m_speed = 1.15f; SCRIPT_SEQUENCE_EVENTS(seq_FRL_R1_BodyL) SCRIPT_SEQUENCE_EVENT(seq_FRL_R1_BodyL, char_script_Feral, TDummyCondition condition, ) SCRIPT_SEQUENCE_EVENT(seq_FRL_R1_BodyL, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Phys_EnableMomentumDistance(true, false, 7, 3.0f, 1.0f);) SCRIPT_SEQUENCE_EVENT(seq_FRL_R1_BodyL, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Exit), c.Phys_DisableMomentum();) SCRIPT_SEQUENCE_EVENT(seq_FRL_R1_BodyL, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.BlendFromCommittedState(-1, -1);) SCRIPT_SEQUENCE_EVENT(seq_FRL_R1_BodyL, char_script_Feral, TFrameRangeCondition condition(0, -1, -1), ) SCRIPT_SEQUENCE_TICK(seq_FRL_R1_BodyL, char_script_Feral) SCRIPT_SEQUENCE_INSTANCE(seq_FRL_R1_BodyL) short sq_idx_FRL_R1_BodyR; // FUNCTION: SHH 0x10981b10 // FUNCTION: SHH 0x10981b60 // FUNCTION: SHH 0x10981ba0 // FUNCTION: SHH 0x10981c80 // FUNCTION: SHH 0x10981ca0 // FUNCTION: SHH 0x10981ce0 // FUNCTION: SHH 0x10981d00 // FUNCTION: SHH 0x10981d30 // FUNCTION: SHH 0x10981d50 // FUNCTION: SHH360 0x82cf9f00 // FUNCTION: SHH360 0x82cf4b08 // FUNCTION: SHH360 0x82cf4b40 // FUNCTION: SHH360 0x82cf1720 // FUNCTION: SHH360 0x82cf1728 // FUNCTION: SHH360 0x82cf1750 // FUNCTION: SHH360 0x82cf1758 // FUNCTION: SHH360 0x82cf1768 // FUNCTION: SHH360 0x82cf1770 // FUNCTION: SHH360 0x82cf9f68
+SCRIPT_SEQUENCE(seq_FRL_R1_BodyR, char_script_Feral, "FRL_R1_BodyR", sq_idx_FRL_R1_BodyR) SCRIPT_SEQUENCE_INIT(seq_FRL_R1_BodyR) m_defaultCategory.Set(_sqcat_reaction); m_defaultCategory.Set(_sqcat_fullycommitted); m_animName = "FRL_R1_Mid_Left"; m_speed = 1.15f; SCRIPT_SEQUENCE_EVENTS(seq_FRL_R1_BodyR) SCRIPT_SEQUENCE_EVENT(seq_FRL_R1_BodyR, char_script_Feral, TDummyCondition condition, ) SCRIPT_SEQUENCE_EVENT(seq_FRL_R1_BodyR, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Phys_EnableMomentumDistance(true, false, 7, 3.0f, 1.0f);) SCRIPT_SEQUENCE_EVENT(seq_FRL_R1_BodyR, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Exit), c.Phys_DisableMomentum();) SCRIPT_SEQUENCE_EVENT(seq_FRL_R1_BodyR, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.BlendFromCommittedState(-1, -1);) SCRIPT_SEQUENCE_EVENT(seq_FRL_R1_BodyR, char_script_Feral, TFrameRangeCondition condition(0, -1, -1), ) SCRIPT_SEQUENCE_TICK(seq_FRL_R1_BodyR, char_script_Feral) SCRIPT_SEQUENCE_INSTANCE(seq_FRL_R1_BodyR) // FUNCTION: SHH 0x10981d80 // FUNCTION: SHH 0x10981dd0 // FUNCTION: SHH 0x10981e10 // FUNCTION: SHH 0x10981ef0 // FUNCTION: SHH 0x10981f10 // FUNCTION: SHH 0x10981f50 // FUNCTION: SHH 0x10981f70 // FUNCTION: SHH 0x10981fa0 // FUNCTION: SHH 0x10981fc0 // FUNCTION: SHH360 0x82cf9fb8 // FUNCTION: SHH360 0x82cf4c30 // FUNCTION: SHH360 0x82cf4c68 // FUNCTION: SHH360 0x82cf1778 // FUNCTION: SHH360 0x82cf1780 // FUNCTION: SHH360 0x82cf17a8 // FUNCTION: SHH360 0x82cf17b0 // FUNCTION: SHH360 0x82cf17c0 // FUNCTION: SHH360 0x82cf17c8 // FUNCTION: SHH360 0x82cfa020
 short sq_idx_FRL_R2_BodyB;
-SCRIPT_SEQUENCE(seq_FRL_R2_BodyB, char_script_Feral, "FRL_R2_BodyB", sq_idx_FRL_R2_BodyB) SCRIPT_SEQUENCE_INIT(seq_FRL_R2_BodyB) m_defaultCategory.Set(_sqcat_reaction); m_defaultCategory.Set(_sqcat_fullycommitted); m_animName = "FRL_R2_Mid_Down"; m_speed = 1.15f; SCRIPT_SEQUENCE_EVENTS(seq_FRL_R2_BodyB) SCRIPT_SEQUENCE_EVENT(seq_FRL_R2_BodyB, char_script_Feral, TDummyCondition condition, ) SCRIPT_SEQUENCE_EVENT(seq_FRL_R2_BodyB, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Phys_EnableMomentumDistance(true, false, 7, 3.0f, 1.0f);) SCRIPT_SEQUENCE_EVENT(seq_FRL_R2_BodyB, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Exit), c.Phys_DisableMomentum();) SCRIPT_SEQUENCE_EVENT(seq_FRL_R2_BodyB, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.BlendFromCommittedState(-1, -1);) SCRIPT_SEQUENCE_EVENT(seq_FRL_R2_BodyB, char_script_Feral, TFrameRangeCondition condition(0, -1, -1), ) SCRIPT_SEQUENCE_TICK(seq_FRL_R2_BodyB, char_script_Feral) SCRIPT_SEQUENCE_INSTANCE(seq_FRL_R2_BodyB) short sq_idx_FRL_R2_BodyL; // FUNCTION: SHH 0x10981ff0 // FUNCTION: SHH 0x10982040 // FUNCTION: SHH 0x10982080 // FUNCTION: SHH 0x10982160 // FUNCTION: SHH 0x10982180 // FUNCTION: SHH 0x109821c0 // FUNCTION: SHH 0x109821e0 // FUNCTION: SHH 0x10982210 // FUNCTION: SHH 0x10982230 // FUNCTION: SHH360 0x82cfa070 // STUB: SHH360 0x82cf4d58 // FUNCTION: SHH360 0x82cf4d90 // FUNCTION: SHH360 0x82cf17d0 // FUNCTION: SHH360 0x82cf17d8 // FUNCTION: SHH360 0x82cf1800 // FUNCTION: SHH360 0x82cf1808 // FUNCTION: SHH360 0x82cf1818 // FUNCTION: SHH360 0x82cf1820
-SCRIPT_SEQUENCE(seq_FRL_R2_BodyL, char_script_Feral, "FRL_R2_BodyL", sq_idx_FRL_R2_BodyL) SCRIPT_SEQUENCE_INIT(seq_FRL_R2_BodyL) m_defaultCategory.Set(_sqcat_reaction); m_defaultCategory.Set(_sqcat_fullycommitted); m_animName = "FRL_R2_Mid_Left"; m_speed = 1.15f; SCRIPT_SEQUENCE_EVENTS(seq_FRL_R2_BodyL) SCRIPT_SEQUENCE_EVENT(seq_FRL_R2_BodyL, char_script_Feral, TDummyCondition condition, ) SCRIPT_SEQUENCE_EVENT(seq_FRL_R2_BodyL, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Phys_EnableMomentumDistance(true, false, 7, 3.0f, 1.0f);) SCRIPT_SEQUENCE_EVENT(seq_FRL_R2_BodyL, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Exit), c.Phys_DisableMomentum();) SCRIPT_SEQUENCE_EVENT(seq_FRL_R2_BodyL, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.BlendFromCommittedState(-1, -1);) SCRIPT_SEQUENCE_EVENT(seq_FRL_R2_BodyL, char_script_Feral, TFrameRangeCondition condition(0, -1, -1), ) SCRIPT_SEQUENCE_TICK(seq_FRL_R2_BodyL, char_script_Feral) SCRIPT_SEQUENCE_INSTANCE(seq_FRL_R2_BodyL) short sq_idx_FRL_R2_BodyR; // FUNCTION: SHH 0x10982260 // FUNCTION: SHH 0x109822b0 // FUNCTION: SHH 0x109822f0 // FUNCTION: SHH 0x109823d0 // FUNCTION: SHH 0x109823f0 // FUNCTION: SHH 0x10982430 // FUNCTION: SHH 0x10982450 // FUNCTION: SHH 0x10982480 // FUNCTION: SHH 0x109824a0 // FUNCTION: SHH360 0x82cfa128 // STUB: SHH360 0x82cf4e80 // FUNCTION: SHH360 0x82cf4eb8 // FUNCTION: SHH360 0x82cf1828 // FUNCTION: SHH360 0x82cf1830 // FUNCTION: SHH360 0x82cf1858 // FUNCTION: SHH360 0x82cf1860 // FUNCTION: SHH360 0x82cf1870 // FUNCTION: SHH360 0x82cf1878
-SCRIPT_SEQUENCE(seq_FRL_R2_BodyR, char_script_Feral, "FRL_R2_BodyR", sq_idx_FRL_R2_BodyR) SCRIPT_SEQUENCE_INIT(seq_FRL_R2_BodyR) m_defaultCategory.Set(_sqcat_reaction); m_defaultCategory.Set(_sqcat_fullycommitted); m_animName = "FRL_R2_Mid_Right"; m_speed = 1.15f; SCRIPT_SEQUENCE_EVENTS(seq_FRL_R2_BodyR) SCRIPT_SEQUENCE_EVENT(seq_FRL_R2_BodyR, char_script_Feral, TDummyCondition condition, ) SCRIPT_SEQUENCE_EVENT(seq_FRL_R2_BodyR, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Phys_EnableMomentumDistance(true, false, 7, 3.0f, 1.0f);) SCRIPT_SEQUENCE_EVENT(seq_FRL_R2_BodyR, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Exit), c.Phys_DisableMomentum();) SCRIPT_SEQUENCE_EVENT(seq_FRL_R2_BodyR, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.BlendFromCommittedState(-1, -1);) SCRIPT_SEQUENCE_EVENT(seq_FRL_R2_BodyR, char_script_Feral, TFrameRangeCondition condition(0, -1, -1), ) SCRIPT_SEQUENCE_TICK(seq_FRL_R2_BodyR, char_script_Feral) SCRIPT_SEQUENCE_INSTANCE(seq_FRL_R2_BodyR) short sq_idx_FRL_R2_BodyF; // FUNCTION: SHH 0x109824d0 // FUNCTION: SHH 0x10982520 // FUNCTION: SHH 0x10982560 // FUNCTION: SHH 0x10982640 // FUNCTION: SHH 0x10982660 // FUNCTION: SHH 0x109826a0 // FUNCTION: SHH 0x109826c0 // FUNCTION: SHH 0x109826f0 // FUNCTION: SHH 0x10982710 // FUNCTION: SHH360 0x82cfa1e0 // STUB: SHH360 0x82cf4fa8 // FUNCTION: SHH360 0x82cf4fe0 // FUNCTION: SHH360 0x82cf1880 // FUNCTION: SHH360 0x82cf1888 // FUNCTION: SHH360 0x82cf18b0 // FUNCTION: SHH360 0x82cf18b8 // FUNCTION: SHH360 0x82cf18c8 // FUNCTION: SHH360 0x82cf18d0
-SCRIPT_SEQUENCE(seq_FRL_R2_BodyF, char_script_Feral, "FRL_R2_BodyF", sq_idx_FRL_R2_BodyF) SCRIPT_SEQUENCE_INIT(seq_FRL_R2_BodyF) m_defaultCategory.Set(_sqcat_reaction); m_defaultCategory.Set(_sqcat_fullycommitted); m_animName = "FRL_R2_Butt_Up"; m_speed = 1.15f; SCRIPT_SEQUENCE_EVENTS(seq_FRL_R2_BodyF) SCRIPT_SEQUENCE_EVENT(seq_FRL_R2_BodyF, char_script_Feral, TDummyCondition condition, ) SCRIPT_SEQUENCE_EVENT(seq_FRL_R2_BodyF, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Phys_EnableMomentumDistance(true, false, 7, 3.0f, 1.0f);) SCRIPT_SEQUENCE_EVENT(seq_FRL_R2_BodyF, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Exit), c.Phys_DisableMomentum();) SCRIPT_SEQUENCE_EVENT(seq_FRL_R2_BodyF, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.BlendFromCommittedState(-1, -1);) SCRIPT_SEQUENCE_EVENT(seq_FRL_R2_BodyF, char_script_Feral, TFrameRangeCondition condition(0, -1, -1), ) SCRIPT_SEQUENCE_TICK(seq_FRL_R2_BodyF, char_script_Feral) SCRIPT_SEQUENCE_INSTANCE(seq_FRL_R2_BodyF) short sq_idx_FRL_R2_HeadF; // FUNCTION: SHH 0x10982740 // FUNCTION: SHH 0x10982790 // FUNCTION: SHH 0x109827d0 // FUNCTION: SHH 0x109828b0 // FUNCTION: SHH 0x109828d0 // FUNCTION: SHH 0x10982910 // FUNCTION: SHH 0x10982930 // FUNCTION: SHH 0x10982960 // FUNCTION: SHH 0x10982980 // FUNCTION: SHH360 0x82cfa298 // STUB: SHH360 0x82cf50d0 // FUNCTION: SHH360 0x82cf5108 // FUNCTION: SHH360 0x82cf18d8 // FUNCTION: SHH360 0x82cf18e0 // FUNCTION: SHH360 0x82cf1908 // FUNCTION: SHH360 0x82cf1910 // FUNCTION: SHH360 0x82cf1920 // FUNCTION: SHH360 0x82cf1928
-SCRIPT_SEQUENCE(seq_FRL_R2_HeadF, char_script_Feral, "FRL_R2_HeadF", sq_idx_FRL_R2_HeadF) SCRIPT_SEQUENCE_INIT(seq_FRL_R2_HeadF) m_defaultCategory.Set(_sqcat_reaction); m_defaultCategory.Set(_sqcat_fullycommitted); m_animName = "FRL_R2_Head_Up"; m_speed = 1.15f; SCRIPT_SEQUENCE_EVENTS(seq_FRL_R2_HeadF) SCRIPT_SEQUENCE_EVENT(seq_FRL_R2_HeadF, char_script_Feral, TDummyCondition condition, ) SCRIPT_SEQUENCE_EVENT(seq_FRL_R2_HeadF, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Phys_EnableMomentumDistance(true, false, 7, 3.0f, 1.0f);) SCRIPT_SEQUENCE_EVENT(seq_FRL_R2_HeadF, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Exit), c.Phys_DisableMomentum();) SCRIPT_SEQUENCE_EVENT(seq_FRL_R2_HeadF, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.BlendFromCommittedState(-1, -1);) SCRIPT_SEQUENCE_EVENT(seq_FRL_R2_HeadF, char_script_Feral, TFrameRangeCondition condition(0, -1, -1), ) SCRIPT_SEQUENCE_TICK(seq_FRL_R2_HeadF, char_script_Feral) SCRIPT_SEQUENCE_INSTANCE(seq_FRL_R2_HeadF) short sq_idx_FRL_R2_HeadB; // FUNCTION: SHH 0x109829b0 // FUNCTION: SHH 0x10982a00 // FUNCTION: SHH 0x10982a40 // FUNCTION: SHH 0x10982b20 // FUNCTION: SHH 0x10982b40 // FUNCTION: SHH 0x10982b80 // FUNCTION: SHH 0x10982ba0 // FUNCTION: SHH 0x10982bd0 // FUNCTION: SHH 0x10982bf0 // FUNCTION: SHH360 0x82cfa350 // STUB: SHH360 0x82cf51f8 // FUNCTION: SHH360 0x82cf5230 // FUNCTION: SHH360 0x82cf1930 // FUNCTION: SHH360 0x82cf1938 // FUNCTION: SHH360 0x82cf1960 // FUNCTION: SHH360 0x82cf1968 // FUNCTION: SHH360 0x82cf1978 // FUNCTION: SHH360 0x82cf1980
-SCRIPT_SEQUENCE(seq_FRL_R2_HeadB, char_script_Feral, "FRL_R2_HeadB", sq_idx_FRL_R2_HeadB) SCRIPT_SEQUENCE_INIT(seq_FRL_R2_HeadB) m_defaultCategory.Set(_sqcat_reaction); m_defaultCategory.Set(_sqcat_fullycommitted); m_animName = "FRL_R2_Head_Down"; m_speed = 1.15f; SCRIPT_SEQUENCE_EVENTS(seq_FRL_R2_HeadB) SCRIPT_SEQUENCE_EVENT(seq_FRL_R2_HeadB, char_script_Feral, TDummyCondition condition, ) SCRIPT_SEQUENCE_EVENT(seq_FRL_R2_HeadB, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Phys_EnableMomentumDistance(true, false, 7, 3.0f, 1.0f);) SCRIPT_SEQUENCE_EVENT(seq_FRL_R2_HeadB, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Exit), c.Phys_DisableMomentum();) SCRIPT_SEQUENCE_EVENT(seq_FRL_R2_HeadB, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.BlendFromCommittedState(-1, -1);) SCRIPT_SEQUENCE_EVENT(seq_FRL_R2_HeadB, char_script_Feral, TFrameRangeCondition condition(0, -1, -1), ) SCRIPT_SEQUENCE_TICK(seq_FRL_R2_HeadB, char_script_Feral) SCRIPT_SEQUENCE_INSTANCE(seq_FRL_R2_HeadB) short sq_idx_FRL_R2_HeadL; // FUNCTION: SHH 0x10982c20 // FUNCTION: SHH 0x10982c70 // FUNCTION: SHH 0x10982cb0 // FUNCTION: SHH 0x10982d90 // FUNCTION: SHH 0x10982db0 // FUNCTION: SHH 0x10982df0 // FUNCTION: SHH 0x10982e10 // FUNCTION: SHH 0x10982e40 // FUNCTION: SHH 0x10982e60 // FUNCTION: SHH360 0x82cfa408 // STUB: SHH360 0x82cf5320 // FUNCTION: SHH360 0x82cf5358 // FUNCTION: SHH360 0x82cf1988 // FUNCTION: SHH360 0x82cf1990 // FUNCTION: SHH360 0x82cf19b8 // FUNCTION: SHH360 0x82cf19c0 // FUNCTION: SHH360 0x82cf19d0 // FUNCTION: SHH360 0x82cf19d8
-SCRIPT_SEQUENCE(seq_FRL_R2_HeadL, char_script_Feral, "FRL_R2_HeadL", sq_idx_FRL_R2_HeadL) SCRIPT_SEQUENCE_INIT(seq_FRL_R2_HeadL) m_defaultCategory.Set(_sqcat_reaction); m_defaultCategory.Set(_sqcat_fullycommitted); m_animName = "FRL_R2_Head_Right"; m_speed = 1.15f; SCRIPT_SEQUENCE_EVENTS(seq_FRL_R2_HeadL) SCRIPT_SEQUENCE_EVENT(seq_FRL_R2_HeadL, char_script_Feral, TDummyCondition condition, ) SCRIPT_SEQUENCE_EVENT(seq_FRL_R2_HeadL, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Phys_EnableMomentumDistance(true, false, 7, 3.0f, 1.0f);) SCRIPT_SEQUENCE_EVENT(seq_FRL_R2_HeadL, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Exit), c.Phys_DisableMomentum();) SCRIPT_SEQUENCE_EVENT(seq_FRL_R2_HeadL, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.BlendFromCommittedState(-1, -1);) SCRIPT_SEQUENCE_EVENT(seq_FRL_R2_HeadL, char_script_Feral, TFrameRangeCondition condition(0, -1, -1), ) SCRIPT_SEQUENCE_TICK(seq_FRL_R2_HeadL, char_script_Feral) SCRIPT_SEQUENCE_INSTANCE(seq_FRL_R2_HeadL) short sq_idx_FRL_R2_HeadR; // FUNCTION: SHH 0x10982e90 // FUNCTION: SHH 0x10982ee0 // FUNCTION: SHH 0x10982f20 // FUNCTION: SHH 0x10983000 // FUNCTION: SHH 0x10983020 // FUNCTION: SHH 0x10983060 // FUNCTION: SHH 0x10983080 // FUNCTION: SHH 0x109830b0 // FUNCTION: SHH 0x109830d0 // FUNCTION: SHH360 0x82cfa4c0 // STUB: SHH360 0x82cf5448 // FUNCTION: SHH360 0x82cf5480 // FUNCTION: SHH360 0x82cf19e0 // FUNCTION: SHH360 0x82cf19e8 // FUNCTION: SHH360 0x82cf1a10 // FUNCTION: SHH360 0x82cf1a18 // FUNCTION: SHH360 0x82cf1a28 // FUNCTION: SHH360 0x82cf1a30
-SCRIPT_SEQUENCE(seq_FRL_R2_HeadR, char_script_Feral, "FRL_R2_HeadR", sq_idx_FRL_R2_HeadR) SCRIPT_SEQUENCE_INIT(seq_FRL_R2_HeadR) m_defaultCategory.Set(_sqcat_reaction); m_defaultCategory.Set(_sqcat_fullycommitted); m_animName = "FRL_R2_Head_Left"; m_speed = 1.15f; SCRIPT_SEQUENCE_EVENTS(seq_FRL_R2_HeadR) SCRIPT_SEQUENCE_EVENT(seq_FRL_R2_HeadR, char_script_Feral, TDummyCondition condition, ) SCRIPT_SEQUENCE_EVENT(seq_FRL_R2_HeadR, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Phys_EnableMomentumDistance(true, false, 7, 3.0f, 1.0f);) SCRIPT_SEQUENCE_EVENT(seq_FRL_R2_HeadR, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Exit), c.Phys_DisableMomentum();) SCRIPT_SEQUENCE_EVENT(seq_FRL_R2_HeadR, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.BlendFromCommittedState(-1, -1);) SCRIPT_SEQUENCE_EVENT(seq_FRL_R2_HeadR, char_script_Feral, TFrameRangeCondition condition(0, -1, -1), ) SCRIPT_SEQUENCE_TICK(seq_FRL_R2_HeadR, char_script_Feral) SCRIPT_SEQUENCE_INSTANCE(seq_FRL_R2_HeadR) // FUNCTION: SHH 0x10983100 // FUNCTION: SHH 0x10983150 // FUNCTION: SHH 0x10983190 // FUNCTION: SHH 0x10983270 // FUNCTION: SHH 0x10983290 // FUNCTION: SHH 0x109832d0 // FUNCTION: SHH 0x109832f0 // FUNCTION: SHH 0x10983320 // FUNCTION: SHH 0x10983340 // FUNCTION: SHH360 0x82cfa578 // STUB: SHH360 0x82cf5570 // FUNCTION: SHH360 0x82cf55a8 // FUNCTION: SHH360 0x82cf1a38 // FUNCTION: SHH360 0x82cf1a40 // FUNCTION: SHH360 0x82cf1a68 // FUNCTION: SHH360 0x82cf1a70 // FUNCTION: SHH360 0x82cf1a80 // FUNCTION: SHH360 0x82cf1a88
+SCRIPT_SEQUENCE(seq_FRL_R2_BodyB, char_script_Feral, "FRL_R2_BodyB", sq_idx_FRL_R2_BodyB) SCRIPT_SEQUENCE_INIT(seq_FRL_R2_BodyB) m_defaultCategory.Set(_sqcat_reaction); m_defaultCategory.Set(_sqcat_fullycommitted); m_animName = "FRL_R2_Mid_Down"; m_speed = 1.15f; SCRIPT_SEQUENCE_EVENTS(seq_FRL_R2_BodyB) SCRIPT_SEQUENCE_EVENT(seq_FRL_R2_BodyB, char_script_Feral, TDummyCondition condition, ) SCRIPT_SEQUENCE_EVENT(seq_FRL_R2_BodyB, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Phys_EnableMomentumDistance(true, false, 7, 3.0f, 1.0f);) SCRIPT_SEQUENCE_EVENT(seq_FRL_R2_BodyB, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Exit), c.Phys_DisableMomentum();) SCRIPT_SEQUENCE_EVENT(seq_FRL_R2_BodyB, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.BlendFromCommittedState(-1, -1);) SCRIPT_SEQUENCE_EVENT(seq_FRL_R2_BodyB, char_script_Feral, TFrameRangeCondition condition(0, -1, -1), ) SCRIPT_SEQUENCE_TICK(seq_FRL_R2_BodyB, char_script_Feral) SCRIPT_SEQUENCE_INSTANCE(seq_FRL_R2_BodyB) short sq_idx_FRL_R2_BodyL; // FUNCTION: SHH 0x10981ff0 // FUNCTION: SHH 0x10982040 // FUNCTION: SHH 0x10982080 // FUNCTION: SHH 0x10982160 // FUNCTION: SHH 0x10982180 // FUNCTION: SHH 0x109821c0 // FUNCTION: SHH 0x109821e0 // FUNCTION: SHH 0x10982210 // FUNCTION: SHH 0x10982230 // FUNCTION: SHH360 0x82cfa070 // FUNCTION: SHH360 0x82cf4d58 // FUNCTION: SHH360 0x82cf4d90 // FUNCTION: SHH360 0x82cf17d0 // FUNCTION: SHH360 0x82cf17d8 // FUNCTION: SHH360 0x82cf1800 // FUNCTION: SHH360 0x82cf1808 // FUNCTION: SHH360 0x82cf1818 // FUNCTION: SHH360 0x82cf1820 // FUNCTION: SHH360 0x82cfa0d8
+SCRIPT_SEQUENCE(seq_FRL_R2_BodyL, char_script_Feral, "FRL_R2_BodyL", sq_idx_FRL_R2_BodyL) SCRIPT_SEQUENCE_INIT(seq_FRL_R2_BodyL) m_defaultCategory.Set(_sqcat_reaction); m_defaultCategory.Set(_sqcat_fullycommitted); m_animName = "FRL_R2_Mid_Left"; m_speed = 1.15f; SCRIPT_SEQUENCE_EVENTS(seq_FRL_R2_BodyL) SCRIPT_SEQUENCE_EVENT(seq_FRL_R2_BodyL, char_script_Feral, TDummyCondition condition, ) SCRIPT_SEQUENCE_EVENT(seq_FRL_R2_BodyL, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Phys_EnableMomentumDistance(true, false, 7, 3.0f, 1.0f);) SCRIPT_SEQUENCE_EVENT(seq_FRL_R2_BodyL, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Exit), c.Phys_DisableMomentum();) SCRIPT_SEQUENCE_EVENT(seq_FRL_R2_BodyL, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.BlendFromCommittedState(-1, -1);) SCRIPT_SEQUENCE_EVENT(seq_FRL_R2_BodyL, char_script_Feral, TFrameRangeCondition condition(0, -1, -1), ) SCRIPT_SEQUENCE_TICK(seq_FRL_R2_BodyL, char_script_Feral) SCRIPT_SEQUENCE_INSTANCE(seq_FRL_R2_BodyL) short sq_idx_FRL_R2_BodyR; // FUNCTION: SHH 0x10982260 // FUNCTION: SHH 0x109822b0 // FUNCTION: SHH 0x109822f0 // FUNCTION: SHH 0x109823d0 // FUNCTION: SHH 0x109823f0 // FUNCTION: SHH 0x10982430 // FUNCTION: SHH 0x10982450 // FUNCTION: SHH 0x10982480 // FUNCTION: SHH 0x109824a0 // FUNCTION: SHH360 0x82cfa128 // FUNCTION: SHH360 0x82cf4e80 // FUNCTION: SHH360 0x82cf4eb8 // FUNCTION: SHH360 0x82cf1828 // FUNCTION: SHH360 0x82cf1830 // FUNCTION: SHH360 0x82cf1858 // FUNCTION: SHH360 0x82cf1860 // FUNCTION: SHH360 0x82cf1870 // FUNCTION: SHH360 0x82cf1878 // FUNCTION: SHH360 0x82cfa190
+SCRIPT_SEQUENCE(seq_FRL_R2_BodyR, char_script_Feral, "FRL_R2_BodyR", sq_idx_FRL_R2_BodyR) SCRIPT_SEQUENCE_INIT(seq_FRL_R2_BodyR) m_defaultCategory.Set(_sqcat_reaction); m_defaultCategory.Set(_sqcat_fullycommitted); m_animName = "FRL_R2_Mid_Right"; m_speed = 1.15f; SCRIPT_SEQUENCE_EVENTS(seq_FRL_R2_BodyR) SCRIPT_SEQUENCE_EVENT(seq_FRL_R2_BodyR, char_script_Feral, TDummyCondition condition, ) SCRIPT_SEQUENCE_EVENT(seq_FRL_R2_BodyR, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Phys_EnableMomentumDistance(true, false, 7, 3.0f, 1.0f);) SCRIPT_SEQUENCE_EVENT(seq_FRL_R2_BodyR, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Exit), c.Phys_DisableMomentum();) SCRIPT_SEQUENCE_EVENT(seq_FRL_R2_BodyR, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.BlendFromCommittedState(-1, -1);) SCRIPT_SEQUENCE_EVENT(seq_FRL_R2_BodyR, char_script_Feral, TFrameRangeCondition condition(0, -1, -1), ) SCRIPT_SEQUENCE_TICK(seq_FRL_R2_BodyR, char_script_Feral) SCRIPT_SEQUENCE_INSTANCE(seq_FRL_R2_BodyR) short sq_idx_FRL_R2_BodyF; // FUNCTION: SHH 0x109824d0 // FUNCTION: SHH 0x10982520 // FUNCTION: SHH 0x10982560 // FUNCTION: SHH 0x10982640 // FUNCTION: SHH 0x10982660 // FUNCTION: SHH 0x109826a0 // FUNCTION: SHH 0x109826c0 // FUNCTION: SHH 0x109826f0 // FUNCTION: SHH 0x10982710 // FUNCTION: SHH360 0x82cfa1e0 // FUNCTION: SHH360 0x82cf4fa8 // FUNCTION: SHH360 0x82cf4fe0 // FUNCTION: SHH360 0x82cf1880 // FUNCTION: SHH360 0x82cf1888 // FUNCTION: SHH360 0x82cf18b0 // FUNCTION: SHH360 0x82cf18b8 // FUNCTION: SHH360 0x82cf18c8 // FUNCTION: SHH360 0x82cf18d0 // FUNCTION: SHH360 0x82cfa248
+SCRIPT_SEQUENCE(seq_FRL_R2_BodyF, char_script_Feral, "FRL_R2_BodyF", sq_idx_FRL_R2_BodyF) SCRIPT_SEQUENCE_INIT(seq_FRL_R2_BodyF) m_defaultCategory.Set(_sqcat_reaction); m_defaultCategory.Set(_sqcat_fullycommitted); m_animName = "FRL_R2_Butt_Up"; m_speed = 1.15f; SCRIPT_SEQUENCE_EVENTS(seq_FRL_R2_BodyF) SCRIPT_SEQUENCE_EVENT(seq_FRL_R2_BodyF, char_script_Feral, TDummyCondition condition, ) SCRIPT_SEQUENCE_EVENT(seq_FRL_R2_BodyF, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Phys_EnableMomentumDistance(true, false, 7, 3.0f, 1.0f);) SCRIPT_SEQUENCE_EVENT(seq_FRL_R2_BodyF, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Exit), c.Phys_DisableMomentum();) SCRIPT_SEQUENCE_EVENT(seq_FRL_R2_BodyF, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.BlendFromCommittedState(-1, -1);) SCRIPT_SEQUENCE_EVENT(seq_FRL_R2_BodyF, char_script_Feral, TFrameRangeCondition condition(0, -1, -1), ) SCRIPT_SEQUENCE_TICK(seq_FRL_R2_BodyF, char_script_Feral) SCRIPT_SEQUENCE_INSTANCE(seq_FRL_R2_BodyF) short sq_idx_FRL_R2_HeadF; // FUNCTION: SHH 0x10982740 // FUNCTION: SHH 0x10982790 // FUNCTION: SHH 0x109827d0 // FUNCTION: SHH 0x109828b0 // FUNCTION: SHH 0x109828d0 // FUNCTION: SHH 0x10982910 // FUNCTION: SHH 0x10982930 // FUNCTION: SHH 0x10982960 // FUNCTION: SHH 0x10982980 // FUNCTION: SHH360 0x82cfa298 // FUNCTION: SHH360 0x82cf50d0 // FUNCTION: SHH360 0x82cf5108 // FUNCTION: SHH360 0x82cf18d8 // FUNCTION: SHH360 0x82cf18e0 // FUNCTION: SHH360 0x82cf1908 // FUNCTION: SHH360 0x82cf1910 // FUNCTION: SHH360 0x82cf1920 // FUNCTION: SHH360 0x82cf1928 // FUNCTION: SHH360 0x82cfa300
+SCRIPT_SEQUENCE(seq_FRL_R2_HeadF, char_script_Feral, "FRL_R2_HeadF", sq_idx_FRL_R2_HeadF) SCRIPT_SEQUENCE_INIT(seq_FRL_R2_HeadF) m_defaultCategory.Set(_sqcat_reaction); m_defaultCategory.Set(_sqcat_fullycommitted); m_animName = "FRL_R2_Head_Up"; m_speed = 1.15f; SCRIPT_SEQUENCE_EVENTS(seq_FRL_R2_HeadF) SCRIPT_SEQUENCE_EVENT(seq_FRL_R2_HeadF, char_script_Feral, TDummyCondition condition, ) SCRIPT_SEQUENCE_EVENT(seq_FRL_R2_HeadF, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Phys_EnableMomentumDistance(true, false, 7, 3.0f, 1.0f);) SCRIPT_SEQUENCE_EVENT(seq_FRL_R2_HeadF, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Exit), c.Phys_DisableMomentum();) SCRIPT_SEQUENCE_EVENT(seq_FRL_R2_HeadF, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.BlendFromCommittedState(-1, -1);) SCRIPT_SEQUENCE_EVENT(seq_FRL_R2_HeadF, char_script_Feral, TFrameRangeCondition condition(0, -1, -1), ) SCRIPT_SEQUENCE_TICK(seq_FRL_R2_HeadF, char_script_Feral) SCRIPT_SEQUENCE_INSTANCE(seq_FRL_R2_HeadF) short sq_idx_FRL_R2_HeadB; // FUNCTION: SHH 0x109829b0 // FUNCTION: SHH 0x10982a00 // FUNCTION: SHH 0x10982a40 // FUNCTION: SHH 0x10982b20 // FUNCTION: SHH 0x10982b40 // FUNCTION: SHH 0x10982b80 // FUNCTION: SHH 0x10982ba0 // FUNCTION: SHH 0x10982bd0 // FUNCTION: SHH 0x10982bf0 // FUNCTION: SHH360 0x82cfa350 // FUNCTION: SHH360 0x82cf51f8 // FUNCTION: SHH360 0x82cf5230 // FUNCTION: SHH360 0x82cf1930 // FUNCTION: SHH360 0x82cf1938 // FUNCTION: SHH360 0x82cf1960 // FUNCTION: SHH360 0x82cf1968 // FUNCTION: SHH360 0x82cf1978 // FUNCTION: SHH360 0x82cf1980 // FUNCTION: SHH360 0x82cfa3b8
+SCRIPT_SEQUENCE(seq_FRL_R2_HeadB, char_script_Feral, "FRL_R2_HeadB", sq_idx_FRL_R2_HeadB) SCRIPT_SEQUENCE_INIT(seq_FRL_R2_HeadB) m_defaultCategory.Set(_sqcat_reaction); m_defaultCategory.Set(_sqcat_fullycommitted); m_animName = "FRL_R2_Head_Down"; m_speed = 1.15f; SCRIPT_SEQUENCE_EVENTS(seq_FRL_R2_HeadB) SCRIPT_SEQUENCE_EVENT(seq_FRL_R2_HeadB, char_script_Feral, TDummyCondition condition, ) SCRIPT_SEQUENCE_EVENT(seq_FRL_R2_HeadB, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Phys_EnableMomentumDistance(true, false, 7, 3.0f, 1.0f);) SCRIPT_SEQUENCE_EVENT(seq_FRL_R2_HeadB, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Exit), c.Phys_DisableMomentum();) SCRIPT_SEQUENCE_EVENT(seq_FRL_R2_HeadB, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.BlendFromCommittedState(-1, -1);) SCRIPT_SEQUENCE_EVENT(seq_FRL_R2_HeadB, char_script_Feral, TFrameRangeCondition condition(0, -1, -1), ) SCRIPT_SEQUENCE_TICK(seq_FRL_R2_HeadB, char_script_Feral) SCRIPT_SEQUENCE_INSTANCE(seq_FRL_R2_HeadB) short sq_idx_FRL_R2_HeadL; // FUNCTION: SHH 0x10982c20 // FUNCTION: SHH 0x10982c70 // FUNCTION: SHH 0x10982cb0 // FUNCTION: SHH 0x10982d90 // FUNCTION: SHH 0x10982db0 // FUNCTION: SHH 0x10982df0 // FUNCTION: SHH 0x10982e10 // FUNCTION: SHH 0x10982e40 // FUNCTION: SHH 0x10982e60 // FUNCTION: SHH360 0x82cfa408 // FUNCTION: SHH360 0x82cf5320 // FUNCTION: SHH360 0x82cf5358 // FUNCTION: SHH360 0x82cf1988 // FUNCTION: SHH360 0x82cf1990 // FUNCTION: SHH360 0x82cf19b8 // FUNCTION: SHH360 0x82cf19c0 // FUNCTION: SHH360 0x82cf19d0 // FUNCTION: SHH360 0x82cf19d8 // FUNCTION: SHH360 0x82cfa470
+SCRIPT_SEQUENCE(seq_FRL_R2_HeadL, char_script_Feral, "FRL_R2_HeadL", sq_idx_FRL_R2_HeadL) SCRIPT_SEQUENCE_INIT(seq_FRL_R2_HeadL) m_defaultCategory.Set(_sqcat_reaction); m_defaultCategory.Set(_sqcat_fullycommitted); m_animName = "FRL_R2_Head_Right"; m_speed = 1.15f; SCRIPT_SEQUENCE_EVENTS(seq_FRL_R2_HeadL) SCRIPT_SEQUENCE_EVENT(seq_FRL_R2_HeadL, char_script_Feral, TDummyCondition condition, ) SCRIPT_SEQUENCE_EVENT(seq_FRL_R2_HeadL, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Phys_EnableMomentumDistance(true, false, 7, 3.0f, 1.0f);) SCRIPT_SEQUENCE_EVENT(seq_FRL_R2_HeadL, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Exit), c.Phys_DisableMomentum();) SCRIPT_SEQUENCE_EVENT(seq_FRL_R2_HeadL, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.BlendFromCommittedState(-1, -1);) SCRIPT_SEQUENCE_EVENT(seq_FRL_R2_HeadL, char_script_Feral, TFrameRangeCondition condition(0, -1, -1), ) SCRIPT_SEQUENCE_TICK(seq_FRL_R2_HeadL, char_script_Feral) SCRIPT_SEQUENCE_INSTANCE(seq_FRL_R2_HeadL) short sq_idx_FRL_R2_HeadR; // FUNCTION: SHH 0x10982e90 // FUNCTION: SHH 0x10982ee0 // FUNCTION: SHH 0x10982f20 // FUNCTION: SHH 0x10983000 // FUNCTION: SHH 0x10983020 // FUNCTION: SHH 0x10983060 // FUNCTION: SHH 0x10983080 // FUNCTION: SHH 0x109830b0 // FUNCTION: SHH 0x109830d0 // FUNCTION: SHH360 0x82cfa4c0 // FUNCTION: SHH360 0x82cf5448 // FUNCTION: SHH360 0x82cf5480 // FUNCTION: SHH360 0x82cf19e0 // FUNCTION: SHH360 0x82cf19e8 // FUNCTION: SHH360 0x82cf1a10 // FUNCTION: SHH360 0x82cf1a18 // FUNCTION: SHH360 0x82cf1a28 // FUNCTION: SHH360 0x82cf1a30 // FUNCTION: SHH360 0x82cfa528
+SCRIPT_SEQUENCE(seq_FRL_R2_HeadR, char_script_Feral, "FRL_R2_HeadR", sq_idx_FRL_R2_HeadR) SCRIPT_SEQUENCE_INIT(seq_FRL_R2_HeadR) m_defaultCategory.Set(_sqcat_reaction); m_defaultCategory.Set(_sqcat_fullycommitted); m_animName = "FRL_R2_Head_Left"; m_speed = 1.15f; SCRIPT_SEQUENCE_EVENTS(seq_FRL_R2_HeadR) SCRIPT_SEQUENCE_EVENT(seq_FRL_R2_HeadR, char_script_Feral, TDummyCondition condition, ) SCRIPT_SEQUENCE_EVENT(seq_FRL_R2_HeadR, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Phys_EnableMomentumDistance(true, false, 7, 3.0f, 1.0f);) SCRIPT_SEQUENCE_EVENT(seq_FRL_R2_HeadR, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Exit), c.Phys_DisableMomentum();) SCRIPT_SEQUENCE_EVENT(seq_FRL_R2_HeadR, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.BlendFromCommittedState(-1, -1);) SCRIPT_SEQUENCE_EVENT(seq_FRL_R2_HeadR, char_script_Feral, TFrameRangeCondition condition(0, -1, -1), ) SCRIPT_SEQUENCE_TICK(seq_FRL_R2_HeadR, char_script_Feral) SCRIPT_SEQUENCE_INSTANCE(seq_FRL_R2_HeadR) // FUNCTION: SHH 0x10983100 // FUNCTION: SHH 0x10983150 // FUNCTION: SHH 0x10983190 // FUNCTION: SHH 0x10983270 // FUNCTION: SHH 0x10983290 // FUNCTION: SHH 0x109832d0 // FUNCTION: SHH 0x109832f0 // FUNCTION: SHH 0x10983320 // FUNCTION: SHH 0x10983340 // FUNCTION: SHH360 0x82cfa578 // FUNCTION: SHH360 0x82cf5570 // FUNCTION: SHH360 0x82cf55a8 // FUNCTION: SHH360 0x82cf1a38 // FUNCTION: SHH360 0x82cf1a40 // FUNCTION: SHH360 0x82cf1a68 // FUNCTION: SHH360 0x82cf1a70 // FUNCTION: SHH360 0x82cf1a80 // FUNCTION: SHH360 0x82cf1a88 // FUNCTION: SHH360 0x82cfa5e0
 short sq_idx_FRL_R3_HeadF;
-SCRIPT_SEQUENCE(seq_FRL_R3_HeadF, char_script_Feral, "FRL_R3_HeadF", sq_idx_FRL_R3_HeadF) SCRIPT_SEQUENCE_INIT(seq_FRL_R3_HeadF) m_defaultCategory.Set(_sqcat_reaction); m_defaultCategory.Set(_sqcat_fullycommitted); m_animName = "FRL_R3_Head_Up"; m_speed = 1.15f; SCRIPT_SEQUENCE_EVENTS(seq_FRL_R3_HeadF) SCRIPT_SEQUENCE_EVENT(seq_FRL_R3_HeadF, char_script_Feral, TDummyCondition condition, ) SCRIPT_SEQUENCE_EVENT(seq_FRL_R3_HeadF, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Phys_EnableMomentumDistance(true, false, 7, 3.0f, 1.0f);) SCRIPT_SEQUENCE_EVENT(seq_FRL_R3_HeadF, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Exit), c.Phys_DisableMomentum();) SCRIPT_SEQUENCE_EVENT(seq_FRL_R3_HeadF, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.BlendFromCommittedState(-1, -1);) SCRIPT_SEQUENCE_EVENT(seq_FRL_R3_HeadF, char_script_Feral, TFrameRangeCondition condition(0, -1, -1), ) SCRIPT_SEQUENCE_TICK(seq_FRL_R3_HeadF, char_script_Feral) if (c.Sequence_GetTick(0) > 25 && c.InReactionForAmountOfTime(1.5f) && c.Target_IsSqCat(_sqcat_dodgeAttack, -1)) { c.Blend(sq_idx_Feral_ClawSwipe, 0, 10, false); } SCRIPT_SEQUENCE_INSTANCE(seq_FRL_R3_HeadF) short sq_idx_FRL_R3_HeadB; // FUNCTION: SHH 0x10983370 // FUNCTION: SHH 0x109833c0 // FUNCTION: SHH 0x10983400 // FUNCTION: SHH 0x109834e0 // FUNCTION: SHH 0x10983500 // FUNCTION: SHH 0x10983540 // FUNCTION: SHH 0x10983560 // FUNCTION: SHH 0x10983590 // FUNCTION: SHH 0x109835b0 // FUNCTION: SHH360 0x82cfa630 // STUB: SHH360 0x82cf5698 // FUNCTION: SHH360 0x82cf56d0 // FUNCTION: SHH360 0x82cf1a90 // FUNCTION: SHH360 0x82cf1a98 // FUNCTION: SHH360 0x82cf1ac0 // FUNCTION: SHH360 0x82cf1ac8 // FUNCTION: SHH360 0x82cf1ad8 // FUNCTION: SHH360 0x82cf1ae0
-SCRIPT_SEQUENCE(seq_FRL_R3_HeadB, char_script_Feral, "FRL_R3_HeadB", sq_idx_FRL_R3_HeadB) SCRIPT_SEQUENCE_INIT(seq_FRL_R3_HeadB) m_defaultCategory.Set(_sqcat_reaction); m_defaultCategory.Set(_sqcat_fullycommitted); m_animName = "FRL_R3_Head_Down"; m_speed = 1.15f; SCRIPT_SEQUENCE_EVENTS(seq_FRL_R3_HeadB) SCRIPT_SEQUENCE_EVENT(seq_FRL_R3_HeadB, char_script_Feral, TDummyCondition condition, ) SCRIPT_SEQUENCE_EVENT(seq_FRL_R3_HeadB, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Phys_EnableMomentumDistance(true, false, 7, 3.0f, 1.0f);) SCRIPT_SEQUENCE_EVENT(seq_FRL_R3_HeadB, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Exit), c.Phys_DisableMomentum();) SCRIPT_SEQUENCE_EVENT(seq_FRL_R3_HeadB, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.BlendFromCommittedState(-1, -1);) SCRIPT_SEQUENCE_EVENT(seq_FRL_R3_HeadB, char_script_Feral, TFrameRangeCondition condition(0, -1, -1), ) SCRIPT_SEQUENCE_TICK(seq_FRL_R3_HeadB, char_script_Feral) if (c.Sequence_GetTick(0) > 25 && c.InReactionForAmountOfTime(1.5f) && c.Target_IsSqCat(_sqcat_dodgeAttack, -1)) { c.Blend(sq_idx_Feral_ClawSwipe, 0, 10, false); } SCRIPT_SEQUENCE_INSTANCE(seq_FRL_R3_HeadB) short sq_idx_FRL_R3_HeadL; // FUNCTION: SHH 0x10983630 // FUNCTION: SHH 0x10983680 // FUNCTION: SHH 0x109836c0 // FUNCTION: SHH 0x109837a0 // FUNCTION: SHH 0x109837c0 // FUNCTION: SHH 0x10983800 // FUNCTION: SHH 0x10983820 // FUNCTION: SHH 0x10983850 // FUNCTION: SHH 0x10983870 // FUNCTION: SHH360 0x82cfa6e8 // STUB: SHH360 0x82cf57c0 // FUNCTION: SHH360 0x82cf57f8 // FUNCTION: SHH360 0x82cf1b78 // FUNCTION: SHH360 0x82cf1b80 // FUNCTION: SHH360 0x82cf1ba8 // FUNCTION: SHH360 0x82cf1bb0 // FUNCTION: SHH360 0x82cf1bc0 // FUNCTION: SHH360 0x82cf1bc8
-SCRIPT_SEQUENCE(seq_FRL_R3_HeadL, char_script_Feral, "FRL_R3_HeadL", sq_idx_FRL_R3_HeadL) SCRIPT_SEQUENCE_INIT(seq_FRL_R3_HeadL) m_defaultCategory.Set(_sqcat_reaction); m_defaultCategory.Set(_sqcat_fullycommitted); m_animName = "FRL_R3_Head_Right"; m_speed = 1.15f; SCRIPT_SEQUENCE_EVENTS(seq_FRL_R3_HeadL) SCRIPT_SEQUENCE_EVENT(seq_FRL_R3_HeadL, char_script_Feral, TDummyCondition condition, ) SCRIPT_SEQUENCE_EVENT(seq_FRL_R3_HeadL, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Phys_EnableMomentumDistance(true, false, 7, 3.0f, 1.0f);) SCRIPT_SEQUENCE_EVENT(seq_FRL_R3_HeadL, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Exit), c.Phys_DisableMomentum();) SCRIPT_SEQUENCE_EVENT(seq_FRL_R3_HeadL, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.BlendFromCommittedState(-1, -1);) SCRIPT_SEQUENCE_EVENT(seq_FRL_R3_HeadL, char_script_Feral, TFrameRangeCondition condition(0, -1, -1), ) SCRIPT_SEQUENCE_TICK(seq_FRL_R3_HeadL, char_script_Feral) if (c.Sequence_GetTick(0) > 25 && c.InReactionForAmountOfTime(1.5f) && c.Target_IsSqCat(_sqcat_dodgeAttack, -1)) { c.Blend(sq_idx_Feral_ClawSwipe, 0, 10, false); } SCRIPT_SEQUENCE_INSTANCE(seq_FRL_R3_HeadL) short sq_idx_FRL_R3_HeadR; // FUNCTION: SHH 0x109838f0 // FUNCTION: SHH 0x10983940 // FUNCTION: SHH 0x10983980 // FUNCTION: SHH 0x10983a60 // FUNCTION: SHH 0x10983a80 // FUNCTION: SHH 0x10983ac0 // FUNCTION: SHH 0x10983ae0 // FUNCTION: SHH 0x10983b10 // FUNCTION: SHH 0x10983b30 // FUNCTION: SHH360 0x82cfa7a0 // STUB: SHH360 0x82cf58e8 // FUNCTION: SHH360 0x82cf5920 // FUNCTION: SHH360 0x82cf1c60 // FUNCTION: SHH360 0x82cf1c68 // FUNCTION: SHH360 0x82cf1c90 // FUNCTION: SHH360 0x82cf1c98 // FUNCTION: SHH360 0x82cf1ca8 // FUNCTION: SHH360 0x82cf1cb0
-SCRIPT_SEQUENCE(seq_FRL_R3_HeadR, char_script_Feral, "FRL_R3_HeadR", sq_idx_FRL_R3_HeadR) SCRIPT_SEQUENCE_INIT(seq_FRL_R3_HeadR) m_defaultCategory.Set(_sqcat_reaction); m_defaultCategory.Set(_sqcat_fullycommitted); m_animName = "FRL_R3_Head_Left"; m_speed = 1.15f; SCRIPT_SEQUENCE_EVENTS(seq_FRL_R3_HeadR) SCRIPT_SEQUENCE_EVENT(seq_FRL_R3_HeadR, char_script_Feral, TDummyCondition condition, ) SCRIPT_SEQUENCE_EVENT(seq_FRL_R3_HeadR, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Phys_EnableMomentumDistance(true, false, 7, 3.0f, 1.0f);) SCRIPT_SEQUENCE_EVENT(seq_FRL_R3_HeadR, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Exit), c.Phys_DisableMomentum();) SCRIPT_SEQUENCE_EVENT(seq_FRL_R3_HeadR, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.BlendFromCommittedState(-1, -1);) SCRIPT_SEQUENCE_EVENT(seq_FRL_R3_HeadR, char_script_Feral, TFrameRangeCondition condition(0, -1, -1), ) SCRIPT_SEQUENCE_TICK(seq_FRL_R3_HeadR, char_script_Feral) if (c.Sequence_GetTick(0) > 25 && c.InReactionForAmountOfTime(1.5f) && c.Target_IsSqCat(_sqcat_dodgeAttack, -1)) { c.Blend(sq_idx_Feral_ClawSwipe, 0, 10, false); } SCRIPT_SEQUENCE_INSTANCE(seq_FRL_R3_HeadR) short sq_idx_FRL_R3_HitR_Stunned; // FUNCTION: SHH 0x10983bb0 // FUNCTION: SHH 0x10983c00 // FUNCTION: SHH 0x10983c40 // FUNCTION: SHH 0x10983d20 // FUNCTION: SHH 0x10983d40 // FUNCTION: SHH 0x10983d80 // FUNCTION: SHH 0x10983da0 // FUNCTION: SHH 0x10983dd0 // FUNCTION: SHH 0x10983df0 // FUNCTION: SHH360 0x82cfa858 // STUB: SHH360 0x82cf5a10 // FUNCTION: SHH360 0x82cf5a48 // FUNCTION: SHH360 0x82cf1d48 // FUNCTION: SHH360 0x82cf1d50 // FUNCTION: SHH360 0x82cf1d78 // FUNCTION: SHH360 0x82cf1d80 // FUNCTION: SHH360 0x82cf1d90 // FUNCTION: SHH360 0x82cf1d98
-SCRIPT_SEQUENCE(seq_FRL_R3_HitR_Stunned, char_script_Feral, "FRL_R3_HitR_Stunned", sq_idx_FRL_R3_HitR_Stunned) SCRIPT_SEQUENCE_INIT(seq_FRL_R3_HitR_Stunned) m_defaultCategory.Set(_sqcat_reaction); m_defaultCategory.Set(_sqcat_fullycommitted); m_animName = "FRL_R3_Head_Left"; m_speed = 1.15f; SCRIPT_SEQUENCE_EVENTS(seq_FRL_R3_HitR_Stunned) SCRIPT_SEQUENCE_EVENT(seq_FRL_R3_HitR_Stunned, char_script_Feral, TDummyCondition condition, ) SCRIPT_SEQUENCE_EVENT(seq_FRL_R3_HitR_Stunned, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Phys_EnableMomentumDistance(true, false, 7, 3.0f, 1.0f);) SCRIPT_SEQUENCE_EVENT(seq_FRL_R3_HitR_Stunned, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Exit), c.Phys_DisableMomentum();) SCRIPT_SEQUENCE_EVENT(seq_FRL_R3_HitR_Stunned, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.BlendFromCommittedState(-1, -1);) SCRIPT_SEQUENCE_EVENT(seq_FRL_R3_HitR_Stunned, char_script_Feral, TFrameRangeCondition condition(0, -1, -1), ) SCRIPT_SEQUENCE_TICK(seq_FRL_R3_HitR_Stunned, char_script_Feral) if (c.Sequence_GetTick(0) > 25 && c.InReactionForAmountOfTime(1.5f) && c.Target_IsSqCat(_sqcat_dodgeAttack, -1)) { c.Blend(sq_idx_Feral_ClawSwipe, 0, 10, false); } SCRIPT_SEQUENCE_INSTANCE(seq_FRL_R3_HitR_Stunned) short sq_idx_FRL_R3_BodyB; // FUNCTION: SHH 0x10983e70 // FUNCTION: SHH 0x10983ec0 // FUNCTION: SHH 0x10983f00 // FUNCTION: SHH 0x10983fe0 // FUNCTION: SHH 0x10984000 // FUNCTION: SHH 0x10984040 // FUNCTION: SHH 0x10984060 // FUNCTION: SHH 0x10984090 // FUNCTION: SHH 0x109840b0 // FUNCTION: SHH360 0x82cfa910 // STUB: SHH360 0x82cf5b38 // FUNCTION: SHH360 0x82cf5b70 // FUNCTION: SHH360 0x82cf1e30 // FUNCTION: SHH360 0x82cf1e38 // FUNCTION: SHH360 0x82cf1e60 // FUNCTION: SHH360 0x82cf1e68 // FUNCTION: SHH360 0x82cf1e78 // FUNCTION: SHH360 0x82cf1e80
-SCRIPT_SEQUENCE(seq_FRL_R3_BodyB, char_script_Feral, "FRL_R3_BodyB", sq_idx_FRL_R3_BodyB) SCRIPT_SEQUENCE_INIT(seq_FRL_R3_BodyB) m_defaultCategory.Set(_sqcat_reaction); m_defaultCategory.Set(_sqcat_fullycommitted); m_animName = "FRL_R3_Mid_Down"; m_speed = 1.15f; SCRIPT_SEQUENCE_EVENTS(seq_FRL_R3_BodyB) SCRIPT_SEQUENCE_EVENT(seq_FRL_R3_BodyB, char_script_Feral, TDummyCondition condition, ) SCRIPT_SEQUENCE_EVENT(seq_FRL_R3_BodyB, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Phys_EnableMomentumDistance(true, false, 7, 3.0f, 1.0f);) SCRIPT_SEQUENCE_EVENT(seq_FRL_R3_BodyB, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Exit), c.Phys_DisableMomentum();) SCRIPT_SEQUENCE_EVENT(seq_FRL_R3_BodyB, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.BlendFromCommittedState(-1, -1);) SCRIPT_SEQUENCE_EVENT(seq_FRL_R3_BodyB, char_script_Feral, TFrameRangeCondition condition(0, -1, -1), ) SCRIPT_SEQUENCE_TICK(seq_FRL_R3_BodyB, char_script_Feral) if (c.Sequence_GetTick(0) > 25 && c.InReactionForAmountOfTime(1.5f) && c.Target_IsSqCat(_sqcat_dodgeAttack, -1)) { c.Blend(sq_idx_Feral_ClawSwipe, 0, 10, false); } SCRIPT_SEQUENCE_INSTANCE(seq_FRL_R3_BodyB) short sq_idx_FRL_R3_BodyL; // FUNCTION: SHH 0x10984130 // FUNCTION: SHH 0x10984180 // FUNCTION: SHH 0x109841c0 // FUNCTION: SHH 0x109842a0 // FUNCTION: SHH 0x109842c0 // FUNCTION: SHH 0x10984300 // FUNCTION: SHH 0x10984320 // FUNCTION: SHH 0x10984350 // FUNCTION: SHH 0x10984370 // FUNCTION: SHH360 0x82cfa9c8 // STUB: SHH360 0x82cf5c60 // FUNCTION: SHH360 0x82cf5c98 // FUNCTION: SHH360 0x82cf1f18 // FUNCTION: SHH360 0x82cf1f20 // FUNCTION: SHH360 0x82cf1f48 // FUNCTION: SHH360 0x82cf1f50 // FUNCTION: SHH360 0x82cf1f60 // FUNCTION: SHH360 0x82cf1f68
-SCRIPT_SEQUENCE(seq_FRL_R3_BodyL, char_script_Feral, "FRL_R3_BodyL", sq_idx_FRL_R3_BodyL) SCRIPT_SEQUENCE_INIT(seq_FRL_R3_BodyL) m_defaultCategory.Set(_sqcat_reaction); m_defaultCategory.Set(_sqcat_fullycommitted); m_animName = "FRL_R3_Mid_Left"; m_speed = 1.15f; SCRIPT_SEQUENCE_EVENTS(seq_FRL_R3_BodyL) SCRIPT_SEQUENCE_EVENT(seq_FRL_R3_BodyL, char_script_Feral, TDummyCondition condition, ) SCRIPT_SEQUENCE_EVENT(seq_FRL_R3_BodyL, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Phys_EnableMomentumDistance(true, false, 7, 3.0f, 1.0f);) SCRIPT_SEQUENCE_EVENT(seq_FRL_R3_BodyL, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Exit), c.Phys_DisableMomentum();) SCRIPT_SEQUENCE_EVENT(seq_FRL_R3_BodyL, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.BlendFromCommittedState(-1, -1);) SCRIPT_SEQUENCE_EVENT(seq_FRL_R3_BodyL, char_script_Feral, TFrameRangeCondition condition(0, -1, -1), ) SCRIPT_SEQUENCE_TICK(seq_FRL_R3_BodyL, char_script_Feral) if (c.Sequence_GetTick(0) > 25 && c.InReactionForAmountOfTime(1.5f) && c.Target_IsSqCat(_sqcat_dodgeAttack, -1)) { c.Blend(sq_idx_Feral_ClawSwipe, 0, 10, false); } SCRIPT_SEQUENCE_INSTANCE(seq_FRL_R3_BodyL) short sq_idx_FRL_R3_BodyR; // FUNCTION: SHH 0x109843f0 // FUNCTION: SHH 0x10984440 // FUNCTION: SHH 0x10984480 // FUNCTION: SHH 0x10984560 // FUNCTION: SHH 0x10984580 // FUNCTION: SHH 0x109845c0 // FUNCTION: SHH 0x109845e0 // FUNCTION: SHH 0x10984610 // FUNCTION: SHH 0x10984630 // FUNCTION: SHH360 0x82cfaa80 // STUB: SHH360 0x82cf5d88 // FUNCTION: SHH360 0x82cf5dc0 // FUNCTION: SHH360 0x82cf2000 // FUNCTION: SHH360 0x82cf2008 // FUNCTION: SHH360 0x82cf2030 // FUNCTION: SHH360 0x82cf2038 // FUNCTION: SHH360 0x82cf2048 // FUNCTION: SHH360 0x82cf2050
-SCRIPT_SEQUENCE(seq_FRL_R3_BodyR, char_script_Feral, "FRL_R3_BodyR", sq_idx_FRL_R3_BodyR) SCRIPT_SEQUENCE_INIT(seq_FRL_R3_BodyR) m_defaultCategory.Set(_sqcat_reaction); m_defaultCategory.Set(_sqcat_fullycommitted); m_animName = "FRL_R3_Mid_Right"; m_speed = 1.15f; SCRIPT_SEQUENCE_EVENTS(seq_FRL_R3_BodyR) SCRIPT_SEQUENCE_EVENT(seq_FRL_R3_BodyR, char_script_Feral, TDummyCondition condition, ) SCRIPT_SEQUENCE_EVENT(seq_FRL_R3_BodyR, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Phys_EnableMomentumDistance(true, false, 7, 3.0f, 1.0f);) SCRIPT_SEQUENCE_EVENT(seq_FRL_R3_BodyR, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Exit), c.Phys_DisableMomentum();) SCRIPT_SEQUENCE_EVENT(seq_FRL_R3_BodyR, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.BlendFromCommittedState(-1, -1);) SCRIPT_SEQUENCE_EVENT(seq_FRL_R3_BodyR, char_script_Feral, TFrameRangeCondition condition(0, -1, -1), ) SCRIPT_SEQUENCE_TICK(seq_FRL_R3_BodyR, char_script_Feral) if (c.Sequence_GetTick(0) > 25 && c.InReactionForAmountOfTime(1.5f) && c.Target_IsSqCat(_sqcat_dodgeAttack, -1)) { c.Blend(sq_idx_Feral_ClawSwipe, 0, 10, false); } SCRIPT_SEQUENCE_INSTANCE(seq_FRL_R3_BodyR) // FUNCTION: SHH 0x109846b0 // FUNCTION: SHH 0x10984700 // FUNCTION: SHH 0x10984740 // FUNCTION: SHH 0x10984820 // FUNCTION: SHH 0x10984840 // FUNCTION: SHH 0x10984880 // FUNCTION: SHH 0x109848a0 // FUNCTION: SHH 0x109848d0 // FUNCTION: SHH 0x109848f0 // FUNCTION: SHH360 0x82cfab38 // STUB: SHH360 0x82cf5eb0 // FUNCTION: SHH360 0x82cf5ee8 // FUNCTION: SHH360 0x82cf20e8 // FUNCTION: SHH360 0x82cf20f0 // FUNCTION: SHH360 0x82cf2118 // FUNCTION: SHH360 0x82cf2120 // FUNCTION: SHH360 0x82cf2130 // FUNCTION: SHH360 0x82cf2138
+SCRIPT_SEQUENCE(seq_FRL_R3_HeadF, char_script_Feral, "FRL_R3_HeadF", sq_idx_FRL_R3_HeadF) SCRIPT_SEQUENCE_INIT(seq_FRL_R3_HeadF) m_defaultCategory.Set(_sqcat_reaction); m_defaultCategory.Set(_sqcat_fullycommitted); m_animName = "FRL_R3_Head_Up"; m_speed = 1.15f; SCRIPT_SEQUENCE_EVENTS(seq_FRL_R3_HeadF) SCRIPT_SEQUENCE_EVENT(seq_FRL_R3_HeadF, char_script_Feral, TDummyCondition condition, ) SCRIPT_SEQUENCE_EVENT(seq_FRL_R3_HeadF, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Phys_EnableMomentumDistance(true, false, 7, 3.0f, 1.0f);) SCRIPT_SEQUENCE_EVENT(seq_FRL_R3_HeadF, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Exit), c.Phys_DisableMomentum();) SCRIPT_SEQUENCE_EVENT(seq_FRL_R3_HeadF, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.BlendFromCommittedState(-1, -1);) SCRIPT_SEQUENCE_EVENT(seq_FRL_R3_HeadF, char_script_Feral, TFrameRangeCondition condition(0, -1, -1), ) SCRIPT_SEQUENCE_TICK(seq_FRL_R3_HeadF, char_script_Feral) if (c.Sequence_GetTick(0) > 25 && c.InReactionForAmountOfTime(1.5f) && c.Target_IsSqCat(_sqcat_dodgeAttack, -1)) { c.Blend(sq_idx_Feral_ClawSwipe, 0, 10, false); } SCRIPT_SEQUENCE_INSTANCE(seq_FRL_R3_HeadF) short sq_idx_FRL_R3_HeadB; // FUNCTION: SHH 0x10983370 // FUNCTION: SHH 0x109833c0 // FUNCTION: SHH 0x10983400 // FUNCTION: SHH 0x109834e0 // FUNCTION: SHH 0x10983500 // FUNCTION: SHH 0x10983540 // FUNCTION: SHH 0x10983560 // FUNCTION: SHH 0x10983590 // FUNCTION: SHH 0x109835b0 // FUNCTION: SHH360 0x82cfa630 // FUNCTION: SHH360 0x82cf5698 // FUNCTION: SHH360 0x82cf56d0 // FUNCTION: SHH360 0x82cf1a90 // FUNCTION: SHH360 0x82cf1a98 // FUNCTION: SHH360 0x82cf1ac0 // FUNCTION: SHH360 0x82cf1ac8 // FUNCTION: SHH360 0x82cf1ad8 // FUNCTION: SHH360 0x82cf1ae0 // FUNCTION: SHH360 0x82cfa698
+SCRIPT_SEQUENCE(seq_FRL_R3_HeadB, char_script_Feral, "FRL_R3_HeadB", sq_idx_FRL_R3_HeadB) SCRIPT_SEQUENCE_INIT(seq_FRL_R3_HeadB) m_defaultCategory.Set(_sqcat_reaction); m_defaultCategory.Set(_sqcat_fullycommitted); m_animName = "FRL_R3_Head_Down"; m_speed = 1.15f; SCRIPT_SEQUENCE_EVENTS(seq_FRL_R3_HeadB) SCRIPT_SEQUENCE_EVENT(seq_FRL_R3_HeadB, char_script_Feral, TDummyCondition condition, ) SCRIPT_SEQUENCE_EVENT(seq_FRL_R3_HeadB, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Phys_EnableMomentumDistance(true, false, 7, 3.0f, 1.0f);) SCRIPT_SEQUENCE_EVENT(seq_FRL_R3_HeadB, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Exit), c.Phys_DisableMomentum();) SCRIPT_SEQUENCE_EVENT(seq_FRL_R3_HeadB, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.BlendFromCommittedState(-1, -1);) SCRIPT_SEQUENCE_EVENT(seq_FRL_R3_HeadB, char_script_Feral, TFrameRangeCondition condition(0, -1, -1), ) SCRIPT_SEQUENCE_TICK(seq_FRL_R3_HeadB, char_script_Feral) if (c.Sequence_GetTick(0) > 25 && c.InReactionForAmountOfTime(1.5f) && c.Target_IsSqCat(_sqcat_dodgeAttack, -1)) { c.Blend(sq_idx_Feral_ClawSwipe, 0, 10, false); } SCRIPT_SEQUENCE_INSTANCE(seq_FRL_R3_HeadB) short sq_idx_FRL_R3_HeadL; // FUNCTION: SHH 0x10983630 // FUNCTION: SHH 0x10983680 // FUNCTION: SHH 0x109836c0 // FUNCTION: SHH 0x109837a0 // FUNCTION: SHH 0x109837c0 // FUNCTION: SHH 0x10983800 // FUNCTION: SHH 0x10983820 // FUNCTION: SHH 0x10983850 // FUNCTION: SHH 0x10983870 // FUNCTION: SHH360 0x82cfa6e8 // FUNCTION: SHH360 0x82cf57c0 // FUNCTION: SHH360 0x82cf57f8 // FUNCTION: SHH360 0x82cf1b78 // FUNCTION: SHH360 0x82cf1b80 // FUNCTION: SHH360 0x82cf1ba8 // FUNCTION: SHH360 0x82cf1bb0 // FUNCTION: SHH360 0x82cf1bc0 // FUNCTION: SHH360 0x82cf1bc8 // FUNCTION: SHH360 0x82cfa750
+SCRIPT_SEQUENCE(seq_FRL_R3_HeadL, char_script_Feral, "FRL_R3_HeadL", sq_idx_FRL_R3_HeadL) SCRIPT_SEQUENCE_INIT(seq_FRL_R3_HeadL) m_defaultCategory.Set(_sqcat_reaction); m_defaultCategory.Set(_sqcat_fullycommitted); m_animName = "FRL_R3_Head_Right"; m_speed = 1.15f; SCRIPT_SEQUENCE_EVENTS(seq_FRL_R3_HeadL) SCRIPT_SEQUENCE_EVENT(seq_FRL_R3_HeadL, char_script_Feral, TDummyCondition condition, ) SCRIPT_SEQUENCE_EVENT(seq_FRL_R3_HeadL, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Phys_EnableMomentumDistance(true, false, 7, 3.0f, 1.0f);) SCRIPT_SEQUENCE_EVENT(seq_FRL_R3_HeadL, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Exit), c.Phys_DisableMomentum();) SCRIPT_SEQUENCE_EVENT(seq_FRL_R3_HeadL, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.BlendFromCommittedState(-1, -1);) SCRIPT_SEQUENCE_EVENT(seq_FRL_R3_HeadL, char_script_Feral, TFrameRangeCondition condition(0, -1, -1), ) SCRIPT_SEQUENCE_TICK(seq_FRL_R3_HeadL, char_script_Feral) if (c.Sequence_GetTick(0) > 25 && c.InReactionForAmountOfTime(1.5f) && c.Target_IsSqCat(_sqcat_dodgeAttack, -1)) { c.Blend(sq_idx_Feral_ClawSwipe, 0, 10, false); } SCRIPT_SEQUENCE_INSTANCE(seq_FRL_R3_HeadL) short sq_idx_FRL_R3_HeadR; // FUNCTION: SHH 0x109838f0 // FUNCTION: SHH 0x10983940 // FUNCTION: SHH 0x10983980 // FUNCTION: SHH 0x10983a60 // FUNCTION: SHH 0x10983a80 // FUNCTION: SHH 0x10983ac0 // FUNCTION: SHH 0x10983ae0 // FUNCTION: SHH 0x10983b10 // FUNCTION: SHH 0x10983b30 // FUNCTION: SHH360 0x82cfa7a0 // FUNCTION: SHH360 0x82cf58e8 // FUNCTION: SHH360 0x82cf5920 // FUNCTION: SHH360 0x82cf1c60 // FUNCTION: SHH360 0x82cf1c68 // FUNCTION: SHH360 0x82cf1c90 // FUNCTION: SHH360 0x82cf1c98 // FUNCTION: SHH360 0x82cf1ca8 // FUNCTION: SHH360 0x82cf1cb0 // FUNCTION: SHH360 0x82cfa808
+SCRIPT_SEQUENCE(seq_FRL_R3_HeadR, char_script_Feral, "FRL_R3_HeadR", sq_idx_FRL_R3_HeadR) SCRIPT_SEQUENCE_INIT(seq_FRL_R3_HeadR) m_defaultCategory.Set(_sqcat_reaction); m_defaultCategory.Set(_sqcat_fullycommitted); m_animName = "FRL_R3_Head_Left"; m_speed = 1.15f; SCRIPT_SEQUENCE_EVENTS(seq_FRL_R3_HeadR) SCRIPT_SEQUENCE_EVENT(seq_FRL_R3_HeadR, char_script_Feral, TDummyCondition condition, ) SCRIPT_SEQUENCE_EVENT(seq_FRL_R3_HeadR, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Phys_EnableMomentumDistance(true, false, 7, 3.0f, 1.0f);) SCRIPT_SEQUENCE_EVENT(seq_FRL_R3_HeadR, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Exit), c.Phys_DisableMomentum();) SCRIPT_SEQUENCE_EVENT(seq_FRL_R3_HeadR, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.BlendFromCommittedState(-1, -1);) SCRIPT_SEQUENCE_EVENT(seq_FRL_R3_HeadR, char_script_Feral, TFrameRangeCondition condition(0, -1, -1), ) SCRIPT_SEQUENCE_TICK(seq_FRL_R3_HeadR, char_script_Feral) if (c.Sequence_GetTick(0) > 25 && c.InReactionForAmountOfTime(1.5f) && c.Target_IsSqCat(_sqcat_dodgeAttack, -1)) { c.Blend(sq_idx_Feral_ClawSwipe, 0, 10, false); } SCRIPT_SEQUENCE_INSTANCE(seq_FRL_R3_HeadR) short sq_idx_FRL_R3_HitR_Stunned; // FUNCTION: SHH 0x10983bb0 // FUNCTION: SHH 0x10983c00 // FUNCTION: SHH 0x10983c40 // FUNCTION: SHH 0x10983d20 // FUNCTION: SHH 0x10983d40 // FUNCTION: SHH 0x10983d80 // FUNCTION: SHH 0x10983da0 // FUNCTION: SHH 0x10983dd0 // FUNCTION: SHH 0x10983df0 // FUNCTION: SHH360 0x82cfa858 // FUNCTION: SHH360 0x82cf5a10 // FUNCTION: SHH360 0x82cf5a48 // FUNCTION: SHH360 0x82cf1d48 // FUNCTION: SHH360 0x82cf1d50 // FUNCTION: SHH360 0x82cf1d78 // FUNCTION: SHH360 0x82cf1d80 // FUNCTION: SHH360 0x82cf1d90 // FUNCTION: SHH360 0x82cf1d98 // FUNCTION: SHH360 0x82cfa8c0
+SCRIPT_SEQUENCE(seq_FRL_R3_HitR_Stunned, char_script_Feral, "FRL_R3_HitR_Stunned", sq_idx_FRL_R3_HitR_Stunned) SCRIPT_SEQUENCE_INIT(seq_FRL_R3_HitR_Stunned) m_defaultCategory.Set(_sqcat_reaction); m_defaultCategory.Set(_sqcat_fullycommitted); m_animName = "FRL_R3_Head_Left"; m_speed = 1.15f; SCRIPT_SEQUENCE_EVENTS(seq_FRL_R3_HitR_Stunned) SCRIPT_SEQUENCE_EVENT(seq_FRL_R3_HitR_Stunned, char_script_Feral, TDummyCondition condition, ) SCRIPT_SEQUENCE_EVENT(seq_FRL_R3_HitR_Stunned, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Phys_EnableMomentumDistance(true, false, 7, 3.0f, 1.0f);) SCRIPT_SEQUENCE_EVENT(seq_FRL_R3_HitR_Stunned, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Exit), c.Phys_DisableMomentum();) SCRIPT_SEQUENCE_EVENT(seq_FRL_R3_HitR_Stunned, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.BlendFromCommittedState(-1, -1);) SCRIPT_SEQUENCE_EVENT(seq_FRL_R3_HitR_Stunned, char_script_Feral, TFrameRangeCondition condition(0, -1, -1), ) SCRIPT_SEQUENCE_TICK(seq_FRL_R3_HitR_Stunned, char_script_Feral) if (c.Sequence_GetTick(0) > 25 && c.InReactionForAmountOfTime(1.5f) && c.Target_IsSqCat(_sqcat_dodgeAttack, -1)) { c.Blend(sq_idx_Feral_ClawSwipe, 0, 10, false); } SCRIPT_SEQUENCE_INSTANCE(seq_FRL_R3_HitR_Stunned) short sq_idx_FRL_R3_BodyB; // FUNCTION: SHH 0x10983e70 // FUNCTION: SHH 0x10983ec0 // FUNCTION: SHH 0x10983f00 // FUNCTION: SHH 0x10983fe0 // FUNCTION: SHH 0x10984000 // FUNCTION: SHH 0x10984040 // FUNCTION: SHH 0x10984060 // FUNCTION: SHH 0x10984090 // FUNCTION: SHH 0x109840b0 // FUNCTION: SHH360 0x82cfa910 // FUNCTION: SHH360 0x82cf5b38 // FUNCTION: SHH360 0x82cf5b70 // FUNCTION: SHH360 0x82cf1e30 // FUNCTION: SHH360 0x82cf1e38 // FUNCTION: SHH360 0x82cf1e60 // FUNCTION: SHH360 0x82cf1e68 // FUNCTION: SHH360 0x82cf1e78 // FUNCTION: SHH360 0x82cf1e80 // FUNCTION: SHH360 0x82cfa978
+SCRIPT_SEQUENCE(seq_FRL_R3_BodyB, char_script_Feral, "FRL_R3_BodyB", sq_idx_FRL_R3_BodyB) SCRIPT_SEQUENCE_INIT(seq_FRL_R3_BodyB) m_defaultCategory.Set(_sqcat_reaction); m_defaultCategory.Set(_sqcat_fullycommitted); m_animName = "FRL_R3_Mid_Down"; m_speed = 1.15f; SCRIPT_SEQUENCE_EVENTS(seq_FRL_R3_BodyB) SCRIPT_SEQUENCE_EVENT(seq_FRL_R3_BodyB, char_script_Feral, TDummyCondition condition, ) SCRIPT_SEQUENCE_EVENT(seq_FRL_R3_BodyB, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Phys_EnableMomentumDistance(true, false, 7, 3.0f, 1.0f);) SCRIPT_SEQUENCE_EVENT(seq_FRL_R3_BodyB, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Exit), c.Phys_DisableMomentum();) SCRIPT_SEQUENCE_EVENT(seq_FRL_R3_BodyB, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.BlendFromCommittedState(-1, -1);) SCRIPT_SEQUENCE_EVENT(seq_FRL_R3_BodyB, char_script_Feral, TFrameRangeCondition condition(0, -1, -1), ) SCRIPT_SEQUENCE_TICK(seq_FRL_R3_BodyB, char_script_Feral) if (c.Sequence_GetTick(0) > 25 && c.InReactionForAmountOfTime(1.5f) && c.Target_IsSqCat(_sqcat_dodgeAttack, -1)) { c.Blend(sq_idx_Feral_ClawSwipe, 0, 10, false); } SCRIPT_SEQUENCE_INSTANCE(seq_FRL_R3_BodyB) short sq_idx_FRL_R3_BodyL; // FUNCTION: SHH 0x10984130 // FUNCTION: SHH 0x10984180 // FUNCTION: SHH 0x109841c0 // FUNCTION: SHH 0x109842a0 // FUNCTION: SHH 0x109842c0 // FUNCTION: SHH 0x10984300 // FUNCTION: SHH 0x10984320 // FUNCTION: SHH 0x10984350 // FUNCTION: SHH 0x10984370 // FUNCTION: SHH360 0x82cfa9c8 // FUNCTION: SHH360 0x82cf5c60 // FUNCTION: SHH360 0x82cf5c98 // FUNCTION: SHH360 0x82cf1f18 // FUNCTION: SHH360 0x82cf1f20 // FUNCTION: SHH360 0x82cf1f48 // FUNCTION: SHH360 0x82cf1f50 // FUNCTION: SHH360 0x82cf1f60 // FUNCTION: SHH360 0x82cf1f68 // FUNCTION: SHH360 0x82cfaa30
+SCRIPT_SEQUENCE(seq_FRL_R3_BodyL, char_script_Feral, "FRL_R3_BodyL", sq_idx_FRL_R3_BodyL) SCRIPT_SEQUENCE_INIT(seq_FRL_R3_BodyL) m_defaultCategory.Set(_sqcat_reaction); m_defaultCategory.Set(_sqcat_fullycommitted); m_animName = "FRL_R3_Mid_Left"; m_speed = 1.15f; SCRIPT_SEQUENCE_EVENTS(seq_FRL_R3_BodyL) SCRIPT_SEQUENCE_EVENT(seq_FRL_R3_BodyL, char_script_Feral, TDummyCondition condition, ) SCRIPT_SEQUENCE_EVENT(seq_FRL_R3_BodyL, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Phys_EnableMomentumDistance(true, false, 7, 3.0f, 1.0f);) SCRIPT_SEQUENCE_EVENT(seq_FRL_R3_BodyL, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Exit), c.Phys_DisableMomentum();) SCRIPT_SEQUENCE_EVENT(seq_FRL_R3_BodyL, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.BlendFromCommittedState(-1, -1);) SCRIPT_SEQUENCE_EVENT(seq_FRL_R3_BodyL, char_script_Feral, TFrameRangeCondition condition(0, -1, -1), ) SCRIPT_SEQUENCE_TICK(seq_FRL_R3_BodyL, char_script_Feral) if (c.Sequence_GetTick(0) > 25 && c.InReactionForAmountOfTime(1.5f) && c.Target_IsSqCat(_sqcat_dodgeAttack, -1)) { c.Blend(sq_idx_Feral_ClawSwipe, 0, 10, false); } SCRIPT_SEQUENCE_INSTANCE(seq_FRL_R3_BodyL) short sq_idx_FRL_R3_BodyR; // FUNCTION: SHH 0x109843f0 // FUNCTION: SHH 0x10984440 // FUNCTION: SHH 0x10984480 // FUNCTION: SHH 0x10984560 // FUNCTION: SHH 0x10984580 // FUNCTION: SHH 0x109845c0 // FUNCTION: SHH 0x109845e0 // FUNCTION: SHH 0x10984610 // FUNCTION: SHH 0x10984630 // FUNCTION: SHH360 0x82cfaa80 // FUNCTION: SHH360 0x82cf5d88 // FUNCTION: SHH360 0x82cf5dc0 // FUNCTION: SHH360 0x82cf2000 // FUNCTION: SHH360 0x82cf2008 // FUNCTION: SHH360 0x82cf2030 // FUNCTION: SHH360 0x82cf2038 // FUNCTION: SHH360 0x82cf2048 // FUNCTION: SHH360 0x82cf2050 // FUNCTION: SHH360 0x82cfaae8
+SCRIPT_SEQUENCE(seq_FRL_R3_BodyR, char_script_Feral, "FRL_R3_BodyR", sq_idx_FRL_R3_BodyR) SCRIPT_SEQUENCE_INIT(seq_FRL_R3_BodyR) m_defaultCategory.Set(_sqcat_reaction); m_defaultCategory.Set(_sqcat_fullycommitted); m_animName = "FRL_R3_Mid_Right"; m_speed = 1.15f; SCRIPT_SEQUENCE_EVENTS(seq_FRL_R3_BodyR) SCRIPT_SEQUENCE_EVENT(seq_FRL_R3_BodyR, char_script_Feral, TDummyCondition condition, ) SCRIPT_SEQUENCE_EVENT(seq_FRL_R3_BodyR, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Phys_EnableMomentumDistance(true, false, 7, 3.0f, 1.0f);) SCRIPT_SEQUENCE_EVENT(seq_FRL_R3_BodyR, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Exit), c.Phys_DisableMomentum();) SCRIPT_SEQUENCE_EVENT(seq_FRL_R3_BodyR, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.BlendFromCommittedState(-1, -1);) SCRIPT_SEQUENCE_EVENT(seq_FRL_R3_BodyR, char_script_Feral, TFrameRangeCondition condition(0, -1, -1), ) SCRIPT_SEQUENCE_TICK(seq_FRL_R3_BodyR, char_script_Feral) if (c.Sequence_GetTick(0) > 25 && c.InReactionForAmountOfTime(1.5f) && c.Target_IsSqCat(_sqcat_dodgeAttack, -1)) { c.Blend(sq_idx_Feral_ClawSwipe, 0, 10, false); } SCRIPT_SEQUENCE_INSTANCE(seq_FRL_R3_BodyR) // FUNCTION: SHH 0x109846b0 // FUNCTION: SHH 0x10984700 // FUNCTION: SHH 0x10984740 // FUNCTION: SHH 0x10984820 // FUNCTION: SHH 0x10984840 // FUNCTION: SHH 0x10984880 // FUNCTION: SHH 0x109848a0 // FUNCTION: SHH 0x109848d0 // FUNCTION: SHH 0x109848f0 // FUNCTION: SHH360 0x82cfab38 // FUNCTION: SHH360 0x82cf5eb0 // FUNCTION: SHH360 0x82cf5ee8 // FUNCTION: SHH360 0x82cf20e8 // FUNCTION: SHH360 0x82cf20f0 // FUNCTION: SHH360 0x82cf2118 // FUNCTION: SHH360 0x82cf2120 // FUNCTION: SHH360 0x82cf2130 // FUNCTION: SHH360 0x82cf2138 // FUNCTION: SHH360 0x82cfaba0
 
 
 
 short sq_idx_FRL_R3_BodyF;
 SCRIPT_SEQUENCE(seq_FRL_R3_BodyF, char_script_Feral, "FRL_R3_BodyF", sq_idx_FRL_R3_BodyF) // FUNCTION: SHH 0x10984970 // FUNCTION: SHH360 0x82cfabf0
 
-SCRIPT_SEQUENCE_INIT(seq_FRL_R3_BodyF) // FUNCTION: SHH 0x109849c0 // STUB: SHH360 0x82cf5fd8
+SCRIPT_SEQUENCE_INIT(seq_FRL_R3_BodyF) // FUNCTION: SHH 0x109849c0 // FUNCTION: SHH360 0x82cf5fd8
 	m_defaultCategory.Set(_sqcat_reaction);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 
@@ -148,14 +148,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_FRL_R3_BodyF) // FUNCTION: SHH 0x10984a00 // FUNCTION
 	SCRIPT_SEQUENCE_EVENT(seq_FRL_R3_BodyF, char_script_Feral, TFrameRangeCondition condition(0, 35, -1), ) // FUNCTION: SHH 0x10984b90 // FUNCTION: SHH360 0x82cf2218
 SCRIPT_SEQUENCE_TICK(seq_FRL_R3_BodyF, char_script_Feral) // FUNCTION: SHH 0x10984bb0 // FUNCTION: SHH360 0x82cf2220
 
-SCRIPT_SEQUENCE_INSTANCE(seq_FRL_R3_BodyF)
+SCRIPT_SEQUENCE_INSTANCE(seq_FRL_R3_BodyF) // FUNCTION: SHH360 0x82cfac58
 
 
 
 short sq_idx_FRL_R4_HeadF;
 SCRIPT_SEQUENCE(seq_FRL_R4_HeadF, char_script_Feral, "FRL_R4_HeadF", sq_idx_FRL_R4_HeadF) // FUNCTION: SHH 0x10984be0 // FUNCTION: SHH360 0x82cfaca8
 
-SCRIPT_SEQUENCE_INIT(seq_FRL_R4_HeadF) // FUNCTION: SHH 0x10984c30 // STUB: SHH360 0x82cf6108
+SCRIPT_SEQUENCE_INIT(seq_FRL_R4_HeadF) // FUNCTION: SHH 0x10984c30 // FUNCTION: SHH360 0x82cf6108
 	m_defaultCategory.Set(_sqcat_reaction);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 
@@ -193,14 +193,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_FRL_R4_HeadF) // FUNCTION: SHH 0x10984c70 // FUNCTION
 SCRIPT_SEQUENCE_TICK(seq_FRL_R4_HeadF, char_script_Feral) // FUNCTION: SHH 0x109850c0 // FUNCTION: SHH360 0x82cf2388
 	c.Anim_Translate(true, false, true);
 
-SCRIPT_SEQUENCE_INSTANCE(seq_FRL_R4_HeadF)
+SCRIPT_SEQUENCE_INSTANCE(seq_FRL_R4_HeadF) // FUNCTION: SHH360 0x82cfad10
 
 
 
 short sq_idx_FRL_R4_HeadB;
 SCRIPT_SEQUENCE(seq_FRL_R4_HeadB, char_script_Feral, "FRL_R4_HeadB", sq_idx_FRL_R4_HeadB) // FUNCTION: SHH 0x10985100 // FUNCTION: SHH360 0x82cfad60
 
-SCRIPT_SEQUENCE_INIT(seq_FRL_R4_HeadB) // FUNCTION: SHH 0x10985150 // STUB: SHH360 0x82cf6340
+SCRIPT_SEQUENCE_INIT(seq_FRL_R4_HeadB) // FUNCTION: SHH 0x10985150 // FUNCTION: SHH360 0x82cf6340
 	m_defaultCategory.Set(_sqcat_reaction);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 
@@ -237,14 +237,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_FRL_R4_HeadB) // FUNCTION: SHH 0x10985190 // FUNCTION
 	SCRIPT_SEQUENCE_EVENT(seq_FRL_R4_HeadB, char_script_Feral, TFrameRangeCondition condition(30, -1, -1), ) // FUNCTION: SHH 0x109855c0 // FUNCTION: SHH360 0x82cf2520
 SCRIPT_SEQUENCE_TICK(seq_FRL_R4_HeadB, char_script_Feral) // FUNCTION: SHH 0x109855e0 // FUNCTION: SHH360 0x82cf2528
 
-SCRIPT_SEQUENCE_INSTANCE(seq_FRL_R4_HeadB)
+SCRIPT_SEQUENCE_INSTANCE(seq_FRL_R4_HeadB) // FUNCTION: SHH360 0x82cfadc8
 
 
 
 short sq_idx_FRL_R4_HeadL;
 SCRIPT_SEQUENCE(seq_FRL_R4_HeadL, char_script_Feral, "FRL_R4_HeadL", sq_idx_FRL_R4_HeadL) // FUNCTION: SHH 0x10985610 // FUNCTION: SHH360 0x82cfae18
 
-SCRIPT_SEQUENCE_INIT(seq_FRL_R4_HeadL) // FUNCTION: SHH 0x10985660 // STUB: SHH360 0x82cf6578
+SCRIPT_SEQUENCE_INIT(seq_FRL_R4_HeadL) // FUNCTION: SHH 0x10985660 // FUNCTION: SHH360 0x82cf6578
 	m_defaultCategory.Set(_sqcat_reaction);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 
@@ -281,14 +281,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_FRL_R4_HeadL) // FUNCTION: SHH 0x109856a0 // FUNCTION
 	SCRIPT_SEQUENCE_EVENT(seq_FRL_R4_HeadL, char_script_Feral, TFrameRangeCondition condition(30, -1, -1), ) // FUNCTION: SHH 0x10985ad0 // FUNCTION: SHH360 0x82cf2688
 SCRIPT_SEQUENCE_TICK(seq_FRL_R4_HeadL, char_script_Feral) // FUNCTION: SHH 0x10985af0 // FUNCTION: SHH360 0x82cf2690
 
-SCRIPT_SEQUENCE_INSTANCE(seq_FRL_R4_HeadL)
+SCRIPT_SEQUENCE_INSTANCE(seq_FRL_R4_HeadL) // FUNCTION: SHH360 0x82cfae80
 
 
 
 short sq_idx_FRL_R4_HeadR;
 SCRIPT_SEQUENCE(seq_FRL_R4_HeadR, char_script_Feral, "FRL_R4_HeadR", sq_idx_FRL_R4_HeadR) // FUNCTION: SHH 0x10985b20 // FUNCTION: SHH360 0x82cfaed0
 
-SCRIPT_SEQUENCE_INIT(seq_FRL_R4_HeadR) // FUNCTION: SHH 0x10985b70 // STUB: SHH360 0x82cf67b0
+SCRIPT_SEQUENCE_INIT(seq_FRL_R4_HeadR) // FUNCTION: SHH 0x10985b70 // FUNCTION: SHH360 0x82cf67b0
 	m_defaultCategory.Set(_sqcat_reaction);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 
@@ -325,14 +325,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_FRL_R4_HeadR) // FUNCTION: SHH 0x10985bb0 // FUNCTION
 	SCRIPT_SEQUENCE_EVENT(seq_FRL_R4_HeadR, char_script_Feral, TFrameRangeCondition condition(30, -1, -1), ) // FUNCTION: SHH 0x10985fe0 // FUNCTION: SHH360 0x82cf27f0
 SCRIPT_SEQUENCE_TICK(seq_FRL_R4_HeadR, char_script_Feral) // FUNCTION: SHH 0x10986000 // FUNCTION: SHH360 0x82cf27f8
 
-SCRIPT_SEQUENCE_INSTANCE(seq_FRL_R4_HeadR)
+SCRIPT_SEQUENCE_INSTANCE(seq_FRL_R4_HeadR) // FUNCTION: SHH360 0x82cfaf38
 
 
 
 short sq_idx_FRL_R4_BodyF;
 SCRIPT_SEQUENCE(seq_FRL_R4_BodyF, char_script_Feral, "FRL_R4_BodyF", sq_idx_FRL_R4_BodyF) // FUNCTION: SHH 0x10986030 // FUNCTION: SHH360 0x82cfaf88
 
-SCRIPT_SEQUENCE_INIT(seq_FRL_R4_BodyF) // FUNCTION: SHH 0x10986080 // STUB: SHH360 0x82cf69e8
+SCRIPT_SEQUENCE_INIT(seq_FRL_R4_BodyF) // FUNCTION: SHH 0x10986080 // FUNCTION: SHH360 0x82cf69e8
 	m_defaultCategory.Set(_sqcat_reaction);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 
@@ -369,14 +369,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_FRL_R4_BodyF) // FUNCTION: SHH 0x109860c0 // FUNCTION
 	SCRIPT_SEQUENCE_EVENT(seq_FRL_R4_BodyF, char_script_Feral, TFrameRangeCondition condition(55, -1, -1), ) // FUNCTION: SHH 0x109864f0 // FUNCTION: SHH360 0x82cf2958
 SCRIPT_SEQUENCE_TICK(seq_FRL_R4_BodyF, char_script_Feral) // FUNCTION: SHH 0x10986510 // FUNCTION: SHH360 0x82cf2960
 
-SCRIPT_SEQUENCE_INSTANCE(seq_FRL_R4_BodyF)
+SCRIPT_SEQUENCE_INSTANCE(seq_FRL_R4_BodyF) // FUNCTION: SHH360 0x82cfaff0
 
 
 
 short sq_idx_FRL_R4_BodyB;
 SCRIPT_SEQUENCE(seq_FRL_R4_BodyB, char_script_Feral, "FRL_R4_BodyB", sq_idx_FRL_R4_BodyB) // FUNCTION: SHH 0x10986540 // FUNCTION: SHH360 0x82cfb040
 
-SCRIPT_SEQUENCE_INIT(seq_FRL_R4_BodyB) // FUNCTION: SHH 0x10986590 // STUB: SHH360 0x82cf6c20
+SCRIPT_SEQUENCE_INIT(seq_FRL_R4_BodyB) // FUNCTION: SHH 0x10986590 // FUNCTION: SHH360 0x82cf6c20
 	m_defaultCategory.Set(_sqcat_reaction);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 
@@ -413,14 +413,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_FRL_R4_BodyB) // FUNCTION: SHH 0x109865d0 // FUNCTION
 	SCRIPT_SEQUENCE_EVENT(seq_FRL_R4_BodyB, char_script_Feral, TFrameRangeCondition condition(83, -1, -1), ) // FUNCTION: SHH 0x10986a00 // FUNCTION: SHH360 0x82cf2ac0
 SCRIPT_SEQUENCE_TICK(seq_FRL_R4_BodyB, char_script_Feral) // FUNCTION: SHH 0x10986a20 // FUNCTION: SHH360 0x82cf2ac8
 
-SCRIPT_SEQUENCE_INSTANCE(seq_FRL_R4_BodyB)
+SCRIPT_SEQUENCE_INSTANCE(seq_FRL_R4_BodyB) // FUNCTION: SHH360 0x82cfb0a8
 
 
 
 short sq_idx_FRL_R4_BodyL;
 SCRIPT_SEQUENCE(seq_FRL_R4_BodyL, char_script_Feral, "FRL_R4_BodyL", sq_idx_FRL_R4_BodyL) // FUNCTION: SHH 0x10986a50 // FUNCTION: SHH360 0x82cfb0f8
 
-SCRIPT_SEQUENCE_INIT(seq_FRL_R4_BodyL) // FUNCTION: SHH 0x10986aa0 // STUB: SHH360 0x82cf6e58
+SCRIPT_SEQUENCE_INIT(seq_FRL_R4_BodyL) // FUNCTION: SHH 0x10986aa0 // FUNCTION: SHH360 0x82cf6e58
 	m_defaultCategory.Set(_sqcat_reaction);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 
@@ -457,14 +457,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_FRL_R4_BodyL) // FUNCTION: SHH 0x10986ae0 // FUNCTION
 	SCRIPT_SEQUENCE_EVENT(seq_FRL_R4_BodyL, char_script_Feral, TFrameRangeCondition condition(43, -1, -1), ) // FUNCTION: SHH 0x10986f10 // FUNCTION: SHH360 0x82cf2c28
 SCRIPT_SEQUENCE_TICK(seq_FRL_R4_BodyL, char_script_Feral) // FUNCTION: SHH 0x10986f30 // FUNCTION: SHH360 0x82cf2c30
 
-SCRIPT_SEQUENCE_INSTANCE(seq_FRL_R4_BodyL)
+SCRIPT_SEQUENCE_INSTANCE(seq_FRL_R4_BodyL) // FUNCTION: SHH360 0x82cfb160
 
 
 
 short sq_idx_FRL_R4_BodyR;
 SCRIPT_SEQUENCE(seq_FRL_R4_BodyR, char_script_Feral, "FRL_R4_BodyR", sq_idx_FRL_R4_BodyR) // FUNCTION: SHH 0x10986f60 // FUNCTION: SHH360 0x82cfb1b0
 
-SCRIPT_SEQUENCE_INIT(seq_FRL_R4_BodyR) // FUNCTION: SHH 0x10986fb0 // STUB: SHH360 0x82cf7090
+SCRIPT_SEQUENCE_INIT(seq_FRL_R4_BodyR) // FUNCTION: SHH 0x10986fb0 // FUNCTION: SHH360 0x82cf7090
 	m_defaultCategory.Set(_sqcat_reaction);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 
@@ -501,14 +501,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_FRL_R4_BodyR) // FUNCTION: SHH 0x10986ff0 // FUNCTION
 	SCRIPT_SEQUENCE_EVENT(seq_FRL_R4_BodyR, char_script_Feral, TFrameRangeCondition condition(43, -1, -1), ) // FUNCTION: SHH 0x10987420 // FUNCTION: SHH360 0x82cf2d90
 SCRIPT_SEQUENCE_TICK(seq_FRL_R4_BodyR, char_script_Feral) // FUNCTION: SHH 0x10987440 // FUNCTION: SHH360 0x82cf2d98
 
-SCRIPT_SEQUENCE_INSTANCE(seq_FRL_R4_BodyR)
+SCRIPT_SEQUENCE_INSTANCE(seq_FRL_R4_BodyR) // FUNCTION: SHH360 0x82cfb218
 
 
 
 short sq_idx_FRL_R4_OnGround_Left;
 SCRIPT_SEQUENCE(seq_FRL_R4_OnGround_Left, char_script_Feral, "FRL_R4_OnGround_Left", sq_idx_FRL_R4_OnGround_Left) // FUNCTION: SHH 0x10987470 // FUNCTION: SHH360 0x82cfb268
 
-SCRIPT_SEQUENCE_INIT(seq_FRL_R4_OnGround_Left) // FUNCTION: SHH 0x109874c0 // STUB: SHH360 0x82cf72c8
+SCRIPT_SEQUENCE_INIT(seq_FRL_R4_OnGround_Left) // FUNCTION: SHH 0x109874c0 // FUNCTION: SHH360 0x82cf72c8
 	m_defaultCategory.Set(_sqcat_reaction);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 	m_defaultCategory.Set(_sqcat_knockdown);
@@ -528,14 +528,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_FRL_R4_OnGround_Left) // FUNCTION: SHH 0x10987510 // 
 	SCRIPT_SEQUENCE_EVENT(seq_FRL_R4_OnGround_Left, char_script_Feral, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10987680 // FUNCTION: SHH360 0x82cf2dd8
 SCRIPT_SEQUENCE_TICK(seq_FRL_R4_OnGround_Left, char_script_Feral) // FUNCTION: SHH 0x109876a0 // FUNCTION: SHH360 0x82cf2de0
 
-SCRIPT_SEQUENCE_INSTANCE(seq_FRL_R4_OnGround_Left)
+SCRIPT_SEQUENCE_INSTANCE(seq_FRL_R4_OnGround_Left) // FUNCTION: SHH360 0x82cfb2d0
 
 
 
 short sq_idx_FRL_R4_OnGround_Right;
 SCRIPT_SEQUENCE(seq_FRL_R4_OnGround_Right, char_script_Feral, "FRL_R4_OnGround_Right", sq_idx_FRL_R4_OnGround_Right) // FUNCTION: SHH 0x109876d0 // FUNCTION: SHH360 0x82cfb320
 
-SCRIPT_SEQUENCE_INIT(seq_FRL_R4_OnGround_Right) // FUNCTION: SHH 0x10987720 // STUB: SHH360 0x82cf73f8
+SCRIPT_SEQUENCE_INIT(seq_FRL_R4_OnGround_Right) // FUNCTION: SHH 0x10987720 // FUNCTION: SHH360 0x82cf73f8
 	m_defaultCategory.Set(_sqcat_reaction);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 	m_defaultCategory.Set(_sqcat_knockedfacedown);
@@ -556,13 +556,13 @@ SCRIPT_SEQUENCE_EVENTS(seq_FRL_R4_OnGround_Right) // FUNCTION: SHH 0x10987770 //
 SCRIPT_SEQUENCE_TICK(seq_FRL_R4_OnGround_Right, char_script_Feral) // FUNCTION: SHH 0x10987900 // FUNCTION: SHH360 0x82cf2e28
 
 
-SCRIPT_SEQUENCE_INSTANCE(seq_FRL_R4_OnGround_Right)
+SCRIPT_SEQUENCE_INSTANCE(seq_FRL_R4_OnGround_Right) // FUNCTION: SHH360 0x82cfb388
 
 
 short sq_idx_FRL_LeftSide_Ground;
 SCRIPT_SEQUENCE(seq_FRL_LeftSide_Ground, char_script_Feral, "FRL_LeftSide_Ground", sq_idx_FRL_LeftSide_Ground) // FUNCTION: SHH 0x10987930 // FUNCTION: SHH360 0x82cfb3d8
 
-SCRIPT_SEQUENCE_INIT(seq_FRL_LeftSide_Ground) // FUNCTION: SHH 0x10987980 // STUB: SHH360 0x82cf7528
+SCRIPT_SEQUENCE_INIT(seq_FRL_LeftSide_Ground) // FUNCTION: SHH 0x10987980 // FUNCTION: SHH360 0x82cf7528
 	m_defaultCategory.Set(_sqcat_reaction);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 	m_defaultCategory.Set(_sqcat_knockdown);
@@ -579,14 +579,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_FRL_LeftSide_Ground) // FUNCTION: SHH 0x109879e0 // F
 	SCRIPT_SEQUENCE_EVENT(seq_FRL_LeftSide_Ground, char_script_Feral, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10987ad0 // FUNCTION: SHH360 0x82cf2e58
 SCRIPT_SEQUENCE_TICK(seq_FRL_LeftSide_Ground, char_script_Feral) // FUNCTION: SHH 0x10987af0 // FUNCTION: SHH360 0x82cf2e60
 
-SCRIPT_SEQUENCE_INSTANCE(seq_FRL_LeftSide_Ground)
+SCRIPT_SEQUENCE_INSTANCE(seq_FRL_LeftSide_Ground) // FUNCTION: SHH360 0x82cfb440
 
 
 
 short sq_idx_FRL_LeftSide_Ground_Stunned;
 SCRIPT_SEQUENCE(seq_FRL_LeftSide_Ground_Stunned, char_script_Feral, "FRL_LeftSide_Ground_Stunned", sq_idx_FRL_LeftSide_Ground_Stunned) // FUNCTION: SHH 0x10987b20 // FUNCTION: SHH360 0x82cfb490
 
-SCRIPT_SEQUENCE_INIT(seq_FRL_LeftSide_Ground_Stunned) // FUNCTION: SHH 0x10987b70 // STUB: SHH360 0x82cf7638
+SCRIPT_SEQUENCE_INIT(seq_FRL_LeftSide_Ground_Stunned) // FUNCTION: SHH 0x10987b70 // FUNCTION: SHH360 0x82cf7638
 	m_defaultCategory.Set(_sqcat_reaction);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 	m_defaultCategory.Set(_sqcat_knockdown);
@@ -610,13 +610,13 @@ SCRIPT_SEQUENCE_EVENTS(seq_FRL_LeftSide_Ground_Stunned) // FUNCTION: SHH 0x10987
 	SCRIPT_SEQUENCE_EVENT(seq_FRL_LeftSide_Ground_Stunned, char_script_Feral, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10987d70 // FUNCTION: SHH360 0x82cf2f30
 SCRIPT_SEQUENCE_TICK(seq_FRL_LeftSide_Ground_Stunned, char_script_Feral) // FUNCTION: SHH 0x10987d90 // FUNCTION: SHH360 0x82cf2f38
 
-SCRIPT_SEQUENCE_INSTANCE(seq_FRL_LeftSide_Ground_Stunned)
+SCRIPT_SEQUENCE_INSTANCE(seq_FRL_LeftSide_Ground_Stunned) // FUNCTION: SHH360 0x82cfb4f8
 
 
 short sq_idx_FRL_LeftSide_Recovery;
 SCRIPT_SEQUENCE(seq_FRL_LeftSide_Recovery, char_script_Feral, "FRL_LeftSide_Recovery", sq_idx_FRL_LeftSide_Recovery) // FUNCTION: SHH 0x10987dc0 // FUNCTION: SHH360 0x82cfb548
 
-SCRIPT_SEQUENCE_INIT(seq_FRL_LeftSide_Recovery) // FUNCTION: SHH 0x10987e10 // STUB: SHH360 0x82cf7778
+SCRIPT_SEQUENCE_INIT(seq_FRL_LeftSide_Recovery) // FUNCTION: SHH 0x10987e10 // FUNCTION: SHH360 0x82cf7778
 	m_defaultCategory.Set(_sqcat_knockdown);
 	m_defaultCategory.Set(_sqcat_reaction);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
@@ -640,14 +640,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_FRL_LeftSide_Recovery) // FUNCTION: SHH 0x10987e60 //
 	SCRIPT_SEQUENCE_EVENT(seq_FRL_LeftSide_Recovery, char_script_Feral, TFrameRangeCondition condition(31, 62, -1), ) // FUNCTION: SHH 0x109880c0 // FUNCTION: SHH360 0x82cf2f88
 SCRIPT_SEQUENCE_TICK(seq_FRL_LeftSide_Recovery, char_script_Feral) // FUNCTION: SHH 0x109880e0 // FUNCTION: SHH360 0x82cf2f90
 
-SCRIPT_SEQUENCE_INSTANCE(seq_FRL_LeftSide_Recovery)
+SCRIPT_SEQUENCE_INSTANCE(seq_FRL_LeftSide_Recovery) // FUNCTION: SHH360 0x82cfb5b0
 
 
 
 short sq_idx_FRL_RightSide_Ground;
 SCRIPT_SEQUENCE(seq_FRL_RightSide_Ground, char_script_Feral, "FRL_RightSide_Ground", sq_idx_FRL_RightSide_Ground) // FUNCTION: SHH 0x10988110 // FUNCTION: SHH360 0x82cfb600
 
-SCRIPT_SEQUENCE_INIT(seq_FRL_RightSide_Ground) // FUNCTION: SHH 0x10988160 // STUB: SHH360 0x82cf7928
+SCRIPT_SEQUENCE_INIT(seq_FRL_RightSide_Ground) // FUNCTION: SHH 0x10988160 // FUNCTION: SHH360 0x82cf7928
 	m_defaultCategory.Set(_sqcat_reaction);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 	m_defaultCategory.Set(_sqcat_knockedfacedown);
@@ -670,14 +670,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_FRL_RightSide_Ground) // FUNCTION: SHH 0x109881c0 // 
 	SCRIPT_SEQUENCE_EVENT(seq_FRL_RightSide_Ground, char_script_Feral, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10988350 // FUNCTION: SHH360 0x82cf3028
 SCRIPT_SEQUENCE_TICK(seq_FRL_RightSide_Ground, char_script_Feral) // FUNCTION: SHH 0x10988370 // FUNCTION: SHH360 0x82cf3030
 
-SCRIPT_SEQUENCE_INSTANCE(seq_FRL_RightSide_Ground)
+SCRIPT_SEQUENCE_INSTANCE(seq_FRL_RightSide_Ground) // FUNCTION: SHH360 0x82cfb668
 
 
 
 short sq_idx_FRL_RightSide_Ground_Stunned;
 SCRIPT_SEQUENCE(seq_FRL_RightSide_Ground_Stunned, char_script_Feral, "FRL_RightSide_Ground_Stunned", sq_idx_FRL_RightSide_Ground_Stunned) // FUNCTION: SHH 0x109883a0 // FUNCTION: SHH360 0x82cfb6b8
 
-SCRIPT_SEQUENCE_INIT(seq_FRL_RightSide_Ground_Stunned) // FUNCTION: SHH 0x109883f0 // STUB: SHH360 0x82cf7a68
+SCRIPT_SEQUENCE_INIT(seq_FRL_RightSide_Ground_Stunned) // FUNCTION: SHH 0x109883f0 // FUNCTION: SHH360 0x82cf7a68
 	m_defaultCategory.Set(_sqcat_reaction);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 	m_defaultCategory.Set(_sqcat_knockedfacedown);
@@ -701,13 +701,13 @@ SCRIPT_SEQUENCE_EVENTS(seq_FRL_RightSide_Ground_Stunned) // FUNCTION: SHH 0x1098
 	SCRIPT_SEQUENCE_EVENT(seq_FRL_RightSide_Ground_Stunned, char_script_Feral, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x109885f0 // FUNCTION: SHH360 0x82cf3100
 SCRIPT_SEQUENCE_TICK(seq_FRL_RightSide_Ground_Stunned, char_script_Feral) // FUNCTION: SHH 0x10988610 // FUNCTION: SHH360 0x82cf3108
 
-SCRIPT_SEQUENCE_INSTANCE(seq_FRL_RightSide_Ground_Stunned)
+SCRIPT_SEQUENCE_INSTANCE(seq_FRL_RightSide_Ground_Stunned) // FUNCTION: SHH360 0x82cfb720
 
 
 short sq_idx_FRL_RightSide_Recovery;
 SCRIPT_SEQUENCE(seq_FRL_RightSide_Recovery, char_script_Feral, "FRL_RightSide_Recovery", sq_idx_FRL_RightSide_Recovery) // FUNCTION: SHH 0x10988640 // FUNCTION: SHH360 0x82cfb770
 
-SCRIPT_SEQUENCE_INIT(seq_FRL_RightSide_Recovery) // FUNCTION: SHH 0x10988690 // STUB: SHH360 0x82cf7ba8
+SCRIPT_SEQUENCE_INIT(seq_FRL_RightSide_Recovery) // FUNCTION: SHH 0x10988690 // FUNCTION: SHH360 0x82cf7ba8
 	m_defaultCategory.Set(_sqcat_reaction);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 	m_defaultCategory.Set(_sqcat_knockedfacedown);
@@ -727,14 +727,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_FRL_RightSide_Recovery) // FUNCTION: SHH 0x109886e0 /
 	SCRIPT_SEQUENCE_EVENT(seq_FRL_RightSide_Recovery, char_script_Feral, TFrameRangeCondition condition(31, 62, -1), ) // FUNCTION: SHH 0x109888c0 // FUNCTION: SHH360 0x82cf3148
 SCRIPT_SEQUENCE_TICK(seq_FRL_RightSide_Recovery, char_script_Feral) // FUNCTION: SHH 0x109888e0 // FUNCTION: SHH360 0x82cf3150
 
-SCRIPT_SEQUENCE_INSTANCE(seq_FRL_RightSide_Recovery)
+SCRIPT_SEQUENCE_INSTANCE(seq_FRL_RightSide_Recovery) // FUNCTION: SHH360 0x82cfb7d8
 
 
 
 short sq_idx_FRL_R4_InAir_Front;
 SCRIPT_SEQUENCE(seq_FRL_R4_InAir_Front, char_script_Feral, "FRL_R4_InAir_Front", sq_idx_FRL_R4_InAir_Front) // FUNCTION: SHH 0x10988910 // FUNCTION: SHH360 0x82cfb828
 
-SCRIPT_SEQUENCE_INIT(seq_FRL_R4_InAir_Front) // FUNCTION: SHH 0x10988960 // STUB: SHH360 0x82cf7d28
+SCRIPT_SEQUENCE_INIT(seq_FRL_R4_InAir_Front) // FUNCTION: SHH 0x10988960 // FUNCTION: SHH360 0x82cf7d28
 	m_defaultCategory.Set(_sqcat_reaction);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 
@@ -775,7 +775,7 @@ SCRIPT_SEQUENCE_EVENTS(seq_FRL_R4_InAir_Front) // FUNCTION: SHH 0x109889a0 // FU
 SCRIPT_SEQUENCE_TICK(seq_FRL_R4_InAir_Front, char_script_Feral) // FUNCTION: SHH 0x10988d40 // FUNCTION: SHH360 0x82cf3230
 	c.Anim_Translate(true, false, true);
 
-SCRIPT_SEQUENCE_INSTANCE(seq_FRL_R4_InAir_Front)
+SCRIPT_SEQUENCE_INSTANCE(seq_FRL_R4_InAir_Front) // FUNCTION: SHH360 0x82cfb890
 
 
 
@@ -783,7 +783,7 @@ SCRIPT_SEQUENCE_INSTANCE(seq_FRL_R4_InAir_Front)
 short sq_idx_FRL_R4_InAir_Knife_Ender;
 SCRIPT_SEQUENCE(seq_FRL_R4_InAir_Knife_Ender, char_script_Feral, "FRL_R4_InAir_Knife_Ender", sq_idx_FRL_R4_InAir_Knife_Ender) // FUNCTION: SHH 0x10988d80 // FUNCTION: SHH360 0x82cfb8e0
 
-SCRIPT_SEQUENCE_INIT(seq_FRL_R4_InAir_Knife_Ender) // FUNCTION: SHH 0x10988dd0 // STUB: SHH360 0x82cf7f60
+SCRIPT_SEQUENCE_INIT(seq_FRL_R4_InAir_Knife_Ender) // FUNCTION: SHH 0x10988dd0 // FUNCTION: SHH360 0x82cf7f60
 	m_defaultCategory.Set(_sqcat_reaction);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 
@@ -821,13 +821,13 @@ SCRIPT_SEQUENCE_EVENTS(seq_FRL_R4_InAir_Knife_Ender) // FUNCTION: SHH 0x10988e10
 SCRIPT_SEQUENCE_TICK(seq_FRL_R4_InAir_Knife_Ender, char_script_Feral) // FUNCTION: SHH 0x109891b0 // FUNCTION: SHH360 0x82cf3348
 	c.Anim_Translate(true, false, true);
 
-SCRIPT_SEQUENCE_INSTANCE(seq_FRL_R4_InAir_Knife_Ender)
+SCRIPT_SEQUENCE_INSTANCE(seq_FRL_R4_InAir_Knife_Ender) // FUNCTION: SHH360 0x82cfb948
 
 
 short sq_idx_FRL_R4_InAir_Front_Splat;
 SCRIPT_SEQUENCE(seq_FRL_R4_InAir_Front_Splat, char_script_Feral, "FRL_R4_InAir_Front_Splat", sq_idx_FRL_R4_InAir_Front_Splat) // FUNCTION: SHH 0x109891f0 // FUNCTION: SHH360 0x82cfb998
 
-SCRIPT_SEQUENCE_INIT(seq_FRL_R4_InAir_Front_Splat) // FUNCTION: SHH 0x10989240 // STUB: SHH360 0x82cf8198
+SCRIPT_SEQUENCE_INIT(seq_FRL_R4_InAir_Front_Splat) // FUNCTION: SHH 0x10989240 // FUNCTION: SHH360 0x82cf8198
 	m_defaultCategory.Set(_sqcat_reaction);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 
@@ -862,14 +862,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_FRL_R4_InAir_Front_Splat) // FUNCTION: SHH 0x10989280
 SCRIPT_SEQUENCE_TICK(seq_FRL_R4_InAir_Front_Splat, char_script_Feral) // FUNCTION: SHH 0x10989530 // FUNCTION: SHH360 0x82cf3440
 	c.Anim_Translate(true, false, true);
 
-SCRIPT_SEQUENCE_INSTANCE(seq_FRL_R4_InAir_Front_Splat)
+SCRIPT_SEQUENCE_INSTANCE(seq_FRL_R4_InAir_Front_Splat) // FUNCTION: SHH360 0x82cfba00
 
 
 
 short sq_idx_FRL_R2_InAir_Front;
 SCRIPT_SEQUENCE(seq_FRL_R2_InAir_Front, char_script_Feral, "FRL_R2_InAir_Front", sq_idx_FRL_R2_InAir_Front) // FUNCTION: SHH 0x10989570 // FUNCTION: SHH360 0x82cfba50
 
-SCRIPT_SEQUENCE_INIT(seq_FRL_R2_InAir_Front) // FUNCTION: SHH 0x109895c0 // STUB: SHH360 0x82cf8340
+SCRIPT_SEQUENCE_INIT(seq_FRL_R2_InAir_Front) // FUNCTION: SHH 0x109895c0 // FUNCTION: SHH360 0x82cf8340
 	m_defaultCategory.Set(_sqcat_reaction);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 
@@ -899,13 +899,13 @@ SCRIPT_SEQUENCE_EVENTS(seq_FRL_R2_InAir_Front) // FUNCTION: SHH 0x10989600 // FU
 SCRIPT_SEQUENCE_TICK(seq_FRL_R2_InAir_Front, char_script_Feral) // FUNCTION: SHH 0x109897d0 // FUNCTION: SHH360 0x82cf3540
 	c.Anim_Translate(true, false, true);
 
-SCRIPT_SEQUENCE_INSTANCE(seq_FRL_R2_InAir_Front)
+SCRIPT_SEQUENCE_INSTANCE(seq_FRL_R2_InAir_Front) // FUNCTION: SHH360 0x82cfbab8
 
 
 short sq_idx_FRL_R2_InAir_Left;
 SCRIPT_SEQUENCE(seq_FRL_R2_InAir_Left, char_script_Feral, "FRL_R2_InAir_Left", sq_idx_FRL_R2_InAir_Left) // FUNCTION: SHH 0x10989810 // FUNCTION: SHH360 0x82cfbb08
 
-SCRIPT_SEQUENCE_INIT(seq_FRL_R2_InAir_Left) // FUNCTION: SHH 0x10989860 // STUB: SHH360 0x82cf8470
+SCRIPT_SEQUENCE_INIT(seq_FRL_R2_InAir_Left) // FUNCTION: SHH 0x10989860 // FUNCTION: SHH360 0x82cf8470
 	m_defaultCategory.Set(_sqcat_reaction);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 
@@ -933,14 +933,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_FRL_R2_InAir_Left) // FUNCTION: SHH 0x109898a0 // FUN
 SCRIPT_SEQUENCE_TICK(seq_FRL_R2_InAir_Left, char_script_Feral) // FUNCTION: SHH 0x10989a50 // FUNCTION: SHH360 0x82cf35d0
 	c.Anim_Translate(true, false, true);
 
-SCRIPT_SEQUENCE_INSTANCE(seq_FRL_R2_InAir_Left)
+SCRIPT_SEQUENCE_INSTANCE(seq_FRL_R2_InAir_Left) // FUNCTION: SHH360 0x82cfbb70
 
 
 
 short sq_idx_FRL_R2_InAir_Right;
 SCRIPT_SEQUENCE(seq_FRL_R2_InAir_Right, char_script_Feral, "FRL_R2_InAir_Right", sq_idx_FRL_R2_InAir_Right) // FUNCTION: SHH 0x10989a90 // FUNCTION: SHH360 0x82cfbbc0
 
-SCRIPT_SEQUENCE_INIT(seq_FRL_R2_InAir_Right) // FUNCTION: SHH 0x10989ae0 // STUB: SHH360 0x82cf85a0
+SCRIPT_SEQUENCE_INIT(seq_FRL_R2_InAir_Right) // FUNCTION: SHH 0x10989ae0 // FUNCTION: SHH360 0x82cf85a0
 	m_defaultCategory.Set(_sqcat_reaction);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 
@@ -969,14 +969,14 @@ SCRIPT_SEQUENCE_TICK(seq_FRL_R2_InAir_Right, char_script_Feral) // FUNCTION: SHH
 	c.Anim_Translate(true, false, true);
 	c.Anim_Translate(true, false, false);
 
-SCRIPT_SEQUENCE_INSTANCE(seq_FRL_R2_InAir_Right)
+SCRIPT_SEQUENCE_INSTANCE(seq_FRL_R2_InAir_Right) // FUNCTION: SHH360 0x82cfbc28
 
 
 
 short sq_idx_FRL_R4_InAir_Left;
 SCRIPT_SEQUENCE(seq_FRL_R4_InAir_Left, char_script_Feral, "FRL_R4_InAir_Left", sq_idx_FRL_R4_InAir_Left) // FUNCTION: SHH 0x10989d20 // FUNCTION: SHH360 0x82cfbc78
 
-SCRIPT_SEQUENCE_INIT(seq_FRL_R4_InAir_Left) // FUNCTION: SHH 0x10989d70 // STUB: SHH360 0x82cf86d0
+SCRIPT_SEQUENCE_INIT(seq_FRL_R4_InAir_Left) // FUNCTION: SHH 0x10989d70 // FUNCTION: SHH360 0x82cf86d0
 	m_defaultCategory.Set(_sqcat_reaction);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 
@@ -1014,14 +1014,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_FRL_R4_InAir_Left) // FUNCTION: SHH 0x10989db0 // FUN
 SCRIPT_SEQUENCE_TICK(seq_FRL_R4_InAir_Left, char_script_Feral) // FUNCTION: SHH 0x1098a200 // FUNCTION: SHH360 0x82cf3818
 	c.Anim_Translate(true, false, true);
 
-SCRIPT_SEQUENCE_INSTANCE(seq_FRL_R4_InAir_Left)
+SCRIPT_SEQUENCE_INSTANCE(seq_FRL_R4_InAir_Left) // FUNCTION: SHH360 0x82cfbce0
 
 
 
 short sq_idx_FRL_R4_InAir_Right;
 SCRIPT_SEQUENCE(seq_FRL_R4_InAir_Right, char_script_Feral, "FRL_R4_InAir_Right", sq_idx_FRL_R4_InAir_Right) // FUNCTION: SHH 0x1098a240 // FUNCTION: SHH360 0x82cfbd30
 
-SCRIPT_SEQUENCE_INIT(seq_FRL_R4_InAir_Right) // FUNCTION: SHH 0x1098a290 // STUB: SHH360 0x82cf8908
+SCRIPT_SEQUENCE_INIT(seq_FRL_R4_InAir_Right) // FUNCTION: SHH 0x1098a290 // FUNCTION: SHH360 0x82cf8908
 	m_defaultCategory.Set(_sqcat_reaction);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 
@@ -1059,7 +1059,7 @@ SCRIPT_SEQUENCE_EVENTS(seq_FRL_R4_InAir_Right) // FUNCTION: SHH 0x1098a2d0 // FU
 SCRIPT_SEQUENCE_TICK(seq_FRL_R4_InAir_Right, char_script_Feral) // FUNCTION: SHH 0x1098a720 // FUNCTION: SHH360 0x82cf39b8
 	c.Anim_Translate(true, false, true);
 
-SCRIPT_SEQUENCE_INSTANCE(seq_FRL_R4_InAir_Right)
+SCRIPT_SEQUENCE_INSTANCE(seq_FRL_R4_InAir_Right) // FUNCTION: SHH360 0x82cfbd98
 
 
 
@@ -1067,7 +1067,7 @@ SCRIPT_SEQUENCE_INSTANCE(seq_FRL_R4_InAir_Right)
 short sq_idx_Feral_Death;
 SCRIPT_SEQUENCE(seq_Feral_Death, char_script_Feral, "Feral_Death", sq_idx_Feral_Death) // FUNCTION: SHH 0x1098a760 // FUNCTION: SHH360 0x82cfbde8
 
-SCRIPT_SEQUENCE_INIT(seq_Feral_Death) // FUNCTION: SHH 0x1098a7b0 // STUB: SHH360 0x82cf8b40
+SCRIPT_SEQUENCE_INIT(seq_Feral_Death) // FUNCTION: SHH 0x1098a7b0 // FUNCTION: SHH360 0x82cf8b40
 	m_defaultCategory.Set(_sqcat_reaction);
 	m_defaultCategory.Set(_sqcat_knockdown);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
@@ -1092,14 +1092,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_Feral_Death) // FUNCTION: SHH 0x1098a800 // FUNCTION:
 	SCRIPT_SEQUENCE_EVENT(seq_Feral_Death, char_script_Feral, TFrameRangeCondition condition(19, -1, -1), ) // FUNCTION: SHH 0x1098aa60 // FUNCTION: SHH360 0x82cf3a48
 SCRIPT_SEQUENCE_TICK(seq_Feral_Death, char_script_Feral) // FUNCTION: SHH 0x1098aa80 // FUNCTION: SHH360 0x82cf3a50
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Feral_Death)
+SCRIPT_SEQUENCE_INSTANCE(seq_Feral_Death) // FUNCTION: SHH360 0x82cfbe50
 
 
 
 short sq_idx_Feral_DefaultDeath;
 SCRIPT_SEQUENCE(seq_Feral_DefaultDeath, char_script_Feral, "Feral_DefaultDeath", sq_idx_Feral_DefaultDeath) // FUNCTION: SHH 0x1098aab0 // FUNCTION: SHH360 0x82cfbea0
 
-SCRIPT_SEQUENCE_INIT(seq_Feral_DefaultDeath) // FUNCTION: SHH 0x1098ab00 // STUB: SHH360 0x82cf8cf0
+SCRIPT_SEQUENCE_INIT(seq_Feral_DefaultDeath) // FUNCTION: SHH 0x1098ab00 // FUNCTION: SHH360 0x82cf8cf0
 	m_defaultCategory.Set(_sqcat_reaction);
 	m_defaultCategory.Set(_sqcat_knockdown);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
@@ -1110,14 +1110,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_Feral_DefaultDeath) // FUNCTION: SHH 0x1098ab40 // FU
 	SCRIPT_SEQUENCE_EVENT(seq_Feral_DefaultDeath, char_script_Feral, TDummyCondition condition, ) // FUNCTION: SHH 0x1098ab80 // FUNCTION: SHH360 0x82cf3a58
 SCRIPT_SEQUENCE_TICK(seq_Feral_DefaultDeath, char_script_Feral) // FUNCTION: SHH 0x1098aba0 // FUNCTION: SHH360 0x82cf3a60
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Feral_DefaultDeath)
+SCRIPT_SEQUENCE_INSTANCE(seq_Feral_DefaultDeath) // FUNCTION: SHH360 0x82cfbf08
 
 
 
 short sq_idx_Feral_Leftside_Death;
 SCRIPT_SEQUENCE(seq_Feral_Leftside_Death, char_script_Feral, "Feral_Leftside_Death", sq_idx_Feral_Leftside_Death) // FUNCTION: SHH 0x1098abd0 // FUNCTION: SHH360 0x82cfbf58
 
-SCRIPT_SEQUENCE_INIT(seq_Feral_Leftside_Death) // FUNCTION: SHH 0x1098ac20 // STUB: SHH360 0x82cf8d78
+SCRIPT_SEQUENCE_INIT(seq_Feral_Leftside_Death) // FUNCTION: SHH 0x1098ac20 // FUNCTION: SHH360 0x82cf8d78
 	m_defaultCategory.Set(_sqcat_reaction);
 	m_defaultCategory.Set(_sqcat_knockdown);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
@@ -1133,13 +1133,13 @@ SCRIPT_SEQUENCE_EVENTS(seq_Feral_Leftside_Death) // FUNCTION: SHH 0x1098ac60 // 
 	SCRIPT_SEQUENCE_EVENT(seq_Feral_Leftside_Death, char_script_Feral, TAnimEventCondition condition(TAnimEventCondition::Exit), c.bDoNotSetDeathAnimation = false;) // FUNCTION: SHH 0x1098ad30 // STUB: SHH360 0x82cf3a88
 SCRIPT_SEQUENCE_TICK(seq_Feral_Leftside_Death, char_script_Feral) // FUNCTION: SHH 0x1098ad50 // FUNCTION: SHH360 0x82cf3a98
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Feral_Leftside_Death)
+SCRIPT_SEQUENCE_INSTANCE(seq_Feral_Leftside_Death) // FUNCTION: SHH360 0x82cfbfc0
 
 
 short sq_idx_Feral_Rightside_Death;
 SCRIPT_SEQUENCE(seq_Feral_Rightside_Death, char_script_Feral, "Feral_Rightside_Death", sq_idx_Feral_Rightside_Death) // FUNCTION: SHH 0x1098ad80 // FUNCTION: SHH360 0x82cfc010
 
-SCRIPT_SEQUENCE_INIT(seq_Feral_Rightside_Death) // FUNCTION: SHH 0x1098add0 // STUB: SHH360 0x82cf8e38
+SCRIPT_SEQUENCE_INIT(seq_Feral_Rightside_Death) // FUNCTION: SHH 0x1098add0 // FUNCTION: SHH360 0x82cf8e38
 	m_defaultCategory.Set(_sqcat_reaction);
 	m_defaultCategory.Set(_sqcat_knockedfacedown);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
@@ -1156,13 +1156,13 @@ SCRIPT_SEQUENCE_EVENTS(seq_Feral_Rightside_Death) // FUNCTION: SHH 0x1098ae10 //
 
 SCRIPT_SEQUENCE_TICK(seq_Feral_Rightside_Death, char_script_Feral) // FUNCTION: SHH 0x1098af00 // FUNCTION: SHH360 0x82cf3ad0
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Feral_Rightside_Death)
+SCRIPT_SEQUENCE_INSTANCE(seq_Feral_Rightside_Death) // FUNCTION: SHH360 0x82cfc078
 
 
 short sq_idx_Feral_R4_FacePlant;
 SCRIPT_SEQUENCE(seq_Feral_R4_FacePlant, char_script_Feral, "Feral_R4_FacePlant", sq_idx_Feral_R4_FacePlant) // FUNCTION: SHH 0x1098af30 // FUNCTION: SHH360 0x82cfc0c8
 
-SCRIPT_SEQUENCE_INIT(seq_Feral_R4_FacePlant) // FUNCTION: SHH 0x1098af80 // STUB: SHH360 0x82cf8ef8
+SCRIPT_SEQUENCE_INIT(seq_Feral_R4_FacePlant) // FUNCTION: SHH 0x1098af80 // FUNCTION: SHH360 0x82cf8ef8
 	m_defaultCategory.Set(_sqcat_reaction);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 
@@ -1200,14 +1200,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_Feral_R4_FacePlant) // FUNCTION: SHH 0x1098afc0 // FU
 SCRIPT_SEQUENCE_TICK(seq_Feral_R4_FacePlant, char_script_Feral) // FUNCTION: SHH 0x1098b540 // FUNCTION: SHH360 0x82cf3ca8
 	c.Anim_Translate(true, false, true);
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Feral_R4_FacePlant)
+SCRIPT_SEQUENCE_INSTANCE(seq_Feral_R4_FacePlant) // FUNCTION: SHH360 0x82cfc130
 
 
 
 short sq_idx_Feral_R4_TumbleR;
 SCRIPT_SEQUENCE(seq_Feral_R4_TumbleR, char_script_Feral, "Feral_R4_TumbleR", sq_idx_Feral_R4_TumbleR) // FUNCTION: SHH 0x1098b580 // FUNCTION: SHH360 0x82cfc180
 
-SCRIPT_SEQUENCE_INIT(seq_Feral_R4_TumbleR) // FUNCTION: SHH 0x1098b5d0 // STUB: SHH360 0x82cf91c8
+SCRIPT_SEQUENCE_INIT(seq_Feral_R4_TumbleR) // FUNCTION: SHH 0x1098b5d0 // FUNCTION: SHH360 0x82cf91c8
 	m_defaultCategory.Set(_sqcat_reaction);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 
@@ -1245,13 +1245,13 @@ SCRIPT_SEQUENCE_EVENTS(seq_Feral_R4_TumbleR) // FUNCTION: SHH 0x1098b610 // FUNC
 SCRIPT_SEQUENCE_TICK(seq_Feral_R4_TumbleR, char_script_Feral) // FUNCTION: SHH 0x1098bb90 // FUNCTION: SHH360 0x82cf3eb8
 	c.Anim_Translate(true, false, true);
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Feral_R4_TumbleR)
+SCRIPT_SEQUENCE_INSTANCE(seq_Feral_R4_TumbleR) // FUNCTION: SHH360 0x82cfc1e8
 
 
 short sq_idx_Feral_R4_TumbleL;
 SCRIPT_SEQUENCE(seq_Feral_R4_TumbleL, char_script_Feral, "Feral_R4_TumbleL", sq_idx_Feral_R4_TumbleL) // FUNCTION: SHH 0x1098bbd0 // FUNCTION: SHH360 0x82cfc238
 
-SCRIPT_SEQUENCE_INIT(seq_Feral_R4_TumbleL) // FUNCTION: SHH 0x1098bc20 // STUB: SHH360 0x82cf9498
+SCRIPT_SEQUENCE_INIT(seq_Feral_R4_TumbleL) // FUNCTION: SHH 0x1098bc20 // FUNCTION: SHH360 0x82cf9498
 	m_defaultCategory.Set(_sqcat_reaction);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 
@@ -1288,14 +1288,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_Feral_R4_TumbleL) // FUNCTION: SHH 0x1098bc60 // FUNC
 SCRIPT_SEQUENCE_TICK(seq_Feral_R4_TumbleL, char_script_Feral) // FUNCTION: SHH 0x1098c1e0 // FUNCTION: SHH360 0x82cf40c8
 	c.Anim_Translate(true, false, true);
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Feral_R4_TumbleL)
+SCRIPT_SEQUENCE_INSTANCE(seq_Feral_R4_TumbleL) // FUNCTION: SHH360 0x82cfc2a0
 
 
 
 short sq_idx_Feral_Saw_React;
 SCRIPT_SEQUENCE(seq_Feral_Saw_React, char_script_Feral, "Feral_Saw_React", sq_idx_Feral_Saw_React) // FUNCTION: SHH 0x1098c220 // FUNCTION: SHH360 0x82cfc2f0
 
-SCRIPT_SEQUENCE_INIT(seq_Feral_Saw_React) // FUNCTION: SHH 0x1098c270 // STUB: SHH360 0x82cf9768
+SCRIPT_SEQUENCE_INIT(seq_Feral_Saw_React) // FUNCTION: SHH 0x1098c270 // FUNCTION: SHH360 0x82cf9768
 	m_defaultCategory.Set(_sqcat_looped);
 	m_defaultCategory.Set(_sqcat_reaction);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
@@ -1319,7 +1319,7 @@ SCRIPT_SEQUENCE_TICK(seq_Feral_Saw_React, char_script_Feral) // FUNCTION: SHH 0x
 
 
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Feral_Saw_React)
+SCRIPT_SEQUENCE_INSTANCE(seq_Feral_Saw_React) // FUNCTION: SHH360 0x82cfc358
 
 
 
@@ -1330,7 +1330,7 @@ SCRIPT_SEQUENCE_INSTANCE(seq_Feral_Saw_React)
 short sq_idx_Feral_R4_ElectricFence;
 SCRIPT_SEQUENCE(seq_Feral_R4_ElectricFence, char_script_Feral, "Feral_R4_ElectricFence", sq_idx_Feral_R4_ElectricFence) // FUNCTION: SHH 0x1098c480 // FUNCTION: SHH360 0x82cfc3a8
 
-SCRIPT_SEQUENCE_INIT(seq_Feral_R4_ElectricFence) // FUNCTION: SHH 0x1098c4d0 // STUB: SHH360 0x82cf9850
+SCRIPT_SEQUENCE_INIT(seq_Feral_R4_ElectricFence) // FUNCTION: SHH 0x1098c4d0 // FUNCTION: SHH360 0x82cf9850
 	m_defaultCategory.Set(_sqcat_reaction);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 
@@ -1374,4 +1374,4 @@ SCRIPT_SEQUENCE_EVENTS(seq_Feral_R4_ElectricFence) // FUNCTION: SHH 0x1098c510 /
 SCRIPT_SEQUENCE_TICK(seq_Feral_R4_ElectricFence, char_script_Feral) // FUNCTION: SHH 0x1098ca70 // FUNCTION: SHH360 0x82cf43d8
 	c.Anim_Translate(true, false, true);
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Feral_R4_ElectricFence)
+SCRIPT_SEQUENCE_INSTANCE(seq_Feral_R4_ElectricFence) // FUNCTION: SHH360 0x82cfc410

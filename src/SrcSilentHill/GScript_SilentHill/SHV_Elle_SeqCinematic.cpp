@@ -15,7 +15,7 @@
 short sq_idx_Elle_Help;
 SCRIPT_SEQUENCE(seq_Elle_Help, char_script_Elle, "Elle_Help", sq_idx_Elle_Help) // FUNCTION: SHH 0x10912070 // FUNCTION: SHH360 0x82c9f190
 
-SCRIPT_SEQUENCE_INIT(seq_Elle_Help) // FUNCTION: SHH 0x109120c0 // STUB: SHH360 0x82c9f1f8
+SCRIPT_SEQUENCE_INIT(seq_Elle_Help) // FUNCTION: SHH 0x109120c0 // FUNCTION: SHH360 0x82c9f1f8
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 	m_ScriptBinds.Add(TString("charElle"));
 	m_animName = "ELL_Guesture_Help";
@@ -30,14 +30,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_Elle_Help) // FUNCTION: SHH 0x10912140 // FUNCTION: S
 	SCRIPT_SEQUENCE_EVENT(seq_Elle_Help, char_script_Elle, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10912230 // FUNCTION: SHH360 0x82c9e170
 SCRIPT_SEQUENCE_TICK(seq_Elle_Help, char_script_Elle) // FUNCTION: SHH 0x10912250 // FUNCTION: SHH360 0x82c9e178
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Elle_Help)
+SCRIPT_SEQUENCE_INSTANCE(seq_Elle_Help) // FUNCTION: SHH360 0x82c9ecf0
 
 
 
 short sq_idx_Elle_Point;
 SCRIPT_SEQUENCE(seq_Elle_Point, char_script_Elle, "Elle_Point", sq_idx_Elle_Point) // FUNCTION: SHH 0x10912280 // FUNCTION: SHH360 0x82c9ed40
 
-SCRIPT_SEQUENCE_INIT(seq_Elle_Point) // FUNCTION: SHH 0x109122d0 // STUB: SHH360 0x82c9f260
+SCRIPT_SEQUENCE_INIT(seq_Elle_Point) // FUNCTION: SHH 0x109122d0 // FUNCTION: SHH360 0x82c9f260
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 	m_ScriptBinds.Add(TString("charElle"));
 	m_animName = "ELL_Guesture_Point";
@@ -51,14 +51,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_Elle_Point) // FUNCTION: SHH 0x10912350 // FUNCTION: 
 	SCRIPT_SEQUENCE_EVENT(seq_Elle_Point, char_script_Elle, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10912440 // FUNCTION: SHH360 0x82c9e198
 SCRIPT_SEQUENCE_TICK(seq_Elle_Point, char_script_Elle) // FUNCTION: SHH 0x10912460 // FUNCTION: SHH360 0x82c9e1a0
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Elle_Point)
+SCRIPT_SEQUENCE_INSTANCE(seq_Elle_Point) // FUNCTION: SHH360 0x82c9eda8
 
 
 
 short sq_idx_Elle_Look_Around;
 SCRIPT_SEQUENCE(seq_Elle_Look_Around, char_script_Elle, "Elle_Look_Around", sq_idx_Elle_Look_Around) // FUNCTION: SHH 0x10912490 // FUNCTION: SHH360 0x82c9edf8
 
-SCRIPT_SEQUENCE_INIT(seq_Elle_Look_Around) // FUNCTION: SHH 0x109124e0 // STUB: SHH360 0x82c9e8f8
+SCRIPT_SEQUENCE_INIT(seq_Elle_Look_Around) // FUNCTION: SHH 0x109124e0 // FUNCTION: SHH360 0x82c9e8f8
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 
 	m_animName = "ell_look";
@@ -71,14 +71,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_Elle_Look_Around) // FUNCTION: SHH 0x10912510 // FUNC
 	SCRIPT_SEQUENCE_EVENT(seq_Elle_Look_Around, char_script_Elle, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10912600 // FUNCTION: SHH360 0x82c9e1c0
 SCRIPT_SEQUENCE_TICK(seq_Elle_Look_Around, char_script_Elle) // FUNCTION: SHH 0x10912620 // FUNCTION: SHH360 0x82c9e1c8
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Elle_Look_Around)
+SCRIPT_SEQUENCE_INSTANCE(seq_Elle_Look_Around) // FUNCTION: SHH360 0x82c9ee60
 
 
 
 short sq_idx_Elle_Scared_Fidget1;
 SCRIPT_SEQUENCE(seq_Elle_Scared_Fidget1, char_script_Elle, "Elle_Scared_Fidget1", sq_idx_Elle_Scared_Fidget1) // FUNCTION: SHH 0x10912650 // FUNCTION: SHH360 0x82c9eeb0
 
-SCRIPT_SEQUENCE_INIT(seq_Elle_Scared_Fidget1) // FUNCTION: SHH 0x109126a0 // STUB: SHH360 0x82c9f2c8
+SCRIPT_SEQUENCE_INIT(seq_Elle_Scared_Fidget1) // FUNCTION: SHH 0x109126a0 // FUNCTION: SHH360 0x82c9f2c8
 	m_ScriptBinds.Add(TString("charElle"));
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 	m_animName = "ell_scared_fidget1";
@@ -90,17 +90,17 @@ SCRIPT_SEQUENCE_EVENTS(seq_Elle_Scared_Fidget1) // FUNCTION: SHH 0x10912720 // F
 
 	SCRIPT_SEQUENCE_EVENT(seq_Elle_Scared_Fidget1, char_script_Elle, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10912810 // FUNCTION: SHH360 0x82c9e1e8
 SCRIPT_SEQUENCE_TICK(seq_Elle_Scared_Fidget1, char_script_Elle) // FUNCTION: SHH 0x10912830 // STUB: SHH360 0x82c9e1f0
-	if (c.gbCommand_WasOn(34, 10, 0, 2) || c.gbCommand_WasOn(6, 10, 0, 2) || c.gbCommand_WasOn(5, 10, 0, 2) || c.gbCommand_WasOn(4, 10, 0, 2) || c.gbCommand_WasOn(24, 10, 0, 2) || c.gbCommand_WasOn(63, 10, 0, 2) || c.gbCommand_WasOn(7, 10, 0, 2) || !(c.replicatedControls.ctrlSpeed < c.Walk_Stick_Min) || !(c.replicatedControls.ctrlCameraSpeed <= 0.1f)) { c.BlendFromCommittedState(-1, -1); }
+	if (c.gbCommand_WasOn(SCRIPT_COMMAND_ACTION, 10, 0, 2) || c.gbCommand_WasOn(6, 10, 0, 2) || c.gbCommand_WasOn(5, 10, 0, 2) || c.gbCommand_WasOn(4, 10, 0, 2) || c.gbCommand_WasOn(24, 10, 0, 2) || c.gbCommand_WasOn(SCRIPT_COMMAND_RELOAD, 10, 0, 2) || c.gbCommand_WasOn(7, 10, 0, 2) || !(c.replicatedControls.ctrlSpeed < c.Walk_Stick_Min) || !(c.replicatedControls.ctrlCameraSpeed <= 0.1f)) { c.BlendFromCommittedState(-1, -1); }
 
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Elle_Scared_Fidget1)
+SCRIPT_SEQUENCE_INSTANCE(seq_Elle_Scared_Fidget1) // FUNCTION: SHH360 0x82c9ef18
 
 
 
 short sq_idx_Elle_Scared_Fidget2;
 SCRIPT_SEQUENCE(seq_Elle_Scared_Fidget2, char_script_Elle, "Elle_Scared_Fidget2", sq_idx_Elle_Scared_Fidget2) // FUNCTION: SHH 0x10912950 // FUNCTION: SHH360 0x82c9ef68
 
-SCRIPT_SEQUENCE_INIT(seq_Elle_Scared_Fidget2) // FUNCTION: SHH 0x109129a0 // STUB: SHH360 0x82c9f330
+SCRIPT_SEQUENCE_INIT(seq_Elle_Scared_Fidget2) // FUNCTION: SHH 0x109129a0 // FUNCTION: SHH360 0x82c9f330
 	m_ScriptBinds.Add(TString("charElle"));
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 	m_animName = "ell_scared_fidget2";
@@ -112,18 +112,18 @@ SCRIPT_SEQUENCE_EVENTS(seq_Elle_Scared_Fidget2) // FUNCTION: SHH 0x10912a20 // F
 
 	SCRIPT_SEQUENCE_EVENT(seq_Elle_Scared_Fidget2, char_script_Elle, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10912b10 // FUNCTION: SHH360 0x82c9e368
 SCRIPT_SEQUENCE_TICK(seq_Elle_Scared_Fidget2, char_script_Elle) // FUNCTION: SHH 0x10912b30 // STUB: SHH360 0x82c9e370
-	if (c.gbCommand_WasOn(34, 10, 0, 2) || c.gbCommand_WasOn(6, 10, 0, 2) || c.gbCommand_WasOn(5, 10, 0, 2) || c.gbCommand_WasOn(4, 10, 0, 2) || c.gbCommand_WasOn(24, 10, 0, 2) || c.gbCommand_WasOn(63, 10, 0, 2) || c.gbCommand_WasOn(7, 10, 0, 2) || !(c.replicatedControls.ctrlSpeed < c.Walk_Stick_Min) || !(c.replicatedControls.ctrlCameraSpeed <= 0.1f))
+	if (c.gbCommand_WasOn(SCRIPT_COMMAND_ACTION, 10, 0, 2) || c.gbCommand_WasOn(6, 10, 0, 2) || c.gbCommand_WasOn(5, 10, 0, 2) || c.gbCommand_WasOn(4, 10, 0, 2) || c.gbCommand_WasOn(24, 10, 0, 2) || c.gbCommand_WasOn(SCRIPT_COMMAND_RELOAD, 10, 0, 2) || c.gbCommand_WasOn(7, 10, 0, 2) || !(c.replicatedControls.ctrlSpeed < c.Walk_Stick_Min) || !(c.replicatedControls.ctrlCameraSpeed <= 0.1f))
 	{
 		c.BlendFromCommittedState(-1, -1);
 	}
-SCRIPT_SEQUENCE_INSTANCE(seq_Elle_Scared_Fidget2)
+SCRIPT_SEQUENCE_INSTANCE(seq_Elle_Scared_Fidget2) // FUNCTION: SHH360 0x82c9efd0
 
 
 
 short sq_idx_Elle_Scared_Idle;
 SCRIPT_SEQUENCE(seq_Elle_Scared_Idle, char_script_Elle, "Elle_Scared_Idle", sq_idx_Elle_Scared_Idle) // FUNCTION: SHH 0x10912c50 // FUNCTION: SHH360 0x82c9f020
 
-SCRIPT_SEQUENCE_INIT(seq_Elle_Scared_Idle) // FUNCTION: SHH 0x10912ca0 // STUB: SHH360 0x82c9f398
+SCRIPT_SEQUENCE_INIT(seq_Elle_Scared_Idle) // FUNCTION: SHH 0x10912ca0 // FUNCTION: SHH360 0x82c9f398
 	m_ScriptBinds.Add(TString("charElle"));
 	m_defaultCategory.Set(_sqcat_idle);
 	m_defaultCategory.Set(_sqcat_looped);
@@ -150,14 +150,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_Elle_Scared_Idle) // FUNCTION: SHH 0x10912d30 // FUNC
 	SCRIPT_SEQUENCE_EVENT(seq_Elle_Scared_Idle, char_script_Elle, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10912f00 // FUNCTION: SHH360 0x82c9e5e8
 SCRIPT_SEQUENCE_TICK(seq_Elle_Scared_Idle, char_script_Elle) // FUNCTION: SHH 0x10912f20 // FUNCTION: SHH360 0x82c9e5f0
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Elle_Scared_Idle)
+SCRIPT_SEQUENCE_INSTANCE(seq_Elle_Scared_Idle) // FUNCTION: SHH360 0x82c9f088
 
 
 
 short sq_idx_Elle_Scared_Look;
 SCRIPT_SEQUENCE(seq_Elle_Scared_Look, char_script_Elle, "Elle_Scared_Look", sq_idx_Elle_Scared_Look) // FUNCTION: SHH 0x10912f50 // FUNCTION: SHH360 0x82c9f0d8
 
-SCRIPT_SEQUENCE_INIT(seq_Elle_Scared_Look) // FUNCTION: SHH 0x10912fa0 // STUB: SHH360 0x82c9f408
+SCRIPT_SEQUENCE_INIT(seq_Elle_Scared_Look) // FUNCTION: SHH 0x10912fa0 // FUNCTION: SHH360 0x82c9f408
 	m_ScriptBinds.Add(TString("charElle"));
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 	m_animName = "ell_scared_look2";
@@ -169,7 +169,7 @@ SCRIPT_SEQUENCE_EVENTS(seq_Elle_Scared_Look) // FUNCTION: SHH 0x10913020 // FUNC
 
 	SCRIPT_SEQUENCE_EVENT(seq_Elle_Scared_Look, char_script_Elle, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10913110 // FUNCTION: SHH360 0x82c9e610
 SCRIPT_SEQUENCE_TICK(seq_Elle_Scared_Look, char_script_Elle) // FUNCTION: SHH 0x10913130 // STUB: SHH360 0x82c9e618
-	if (c.gbCommand_WasOn(34, 10, 0, 2) || c.gbCommand_WasOn(6, 10, 0, 2) || c.gbCommand_WasOn(5, 10, 0, 2) || c.gbCommand_WasOn(4, 10, 0, 2) || c.gbCommand_WasOn(24, 10, 0, 2) || c.gbCommand_WasOn(63, 10, 0, 2) || c.gbCommand_WasOn(7, 10, 0, 2) || !(c.replicatedControls.ctrlSpeed < c.Walk_Stick_Min) || !(c.replicatedControls.ctrlCameraSpeed <= 0.1f)) { c.BlendFromCommittedState(-1, -1); }
+	if (c.gbCommand_WasOn(SCRIPT_COMMAND_ACTION, 10, 0, 2) || c.gbCommand_WasOn(6, 10, 0, 2) || c.gbCommand_WasOn(5, 10, 0, 2) || c.gbCommand_WasOn(4, 10, 0, 2) || c.gbCommand_WasOn(24, 10, 0, 2) || c.gbCommand_WasOn(SCRIPT_COMMAND_RELOAD, 10, 0, 2) || c.gbCommand_WasOn(7, 10, 0, 2) || !(c.replicatedControls.ctrlSpeed < c.Walk_Stick_Min) || !(c.replicatedControls.ctrlCameraSpeed <= 0.1f)) { c.BlendFromCommittedState(-1, -1); }
 
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Elle_Scared_Look)
+SCRIPT_SEQUENCE_INSTANCE(seq_Elle_Scared_Look) // FUNCTION: SHH360 0x82c9f140

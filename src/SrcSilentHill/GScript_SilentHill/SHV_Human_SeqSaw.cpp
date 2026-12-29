@@ -17,9 +17,9 @@
 
 
 short sq_idx_Saw_Idle;
-SCRIPT_SEQUENCE(seq_Saw_Idle, char_script_Human, "Saw_Idle", sq_idx_Saw_Idle) // FUNCTION: SHH 0x10b605c0 // STUB: SHH360 0x82e47928
+SCRIPT_SEQUENCE(seq_Saw_Idle, char_script_Human, "Saw_Idle", sq_idx_Saw_Idle) // FUNCTION: SHH 0x10b605c0 // FUNCTION: SHH360 0x82e47928
 
-SCRIPT_SEQUENCE_INIT(seq_Saw_Idle) // FUNCTION: SHH 0x10b60610 // STUB: SHH360 0x82e417a8
+SCRIPT_SEQUENCE_INIT(seq_Saw_Idle) // FUNCTION: SHH 0x10b60610 // FUNCTION: SHH360 0x82e417a8
 	m_defaultCategory.Set(_sqcat_idle);
 	m_defaultCategory.Set(_sqcat_looped);
 
@@ -33,14 +33,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_Saw_Idle) // FUNCTION: SHH 0x10b60640 // FUNCTION: SH
 	SCRIPT_SEQUENCE_EVENT(seq_Saw_Idle, char_script_Human, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10b60720 // FUNCTION: SHH360 0x82e3cb08
 SCRIPT_SEQUENCE_TICK(seq_Saw_Idle, char_script_Human) // FUNCTION: SHH 0x10b60740 // FUNCTION: SHH360 0x82e3cb10
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Saw_Idle)
+SCRIPT_SEQUENCE_INSTANCE(seq_Saw_Idle) // FUNCTION: SHH360 0x82e45aa8
 
 
 
 short sq_idx_Saw_Idle_Look;
-SCRIPT_SEQUENCE(seq_Saw_Idle_Look, char_script_Human, "Saw_Idle_Look", sq_idx_Saw_Idle_Look) // FUNCTION: SHH 0x10b60770 // STUB: SHH360 0x82e45af8
+SCRIPT_SEQUENCE(seq_Saw_Idle_Look, char_script_Human, "Saw_Idle_Look", sq_idx_Saw_Idle_Look) // FUNCTION: SHH 0x10b60770 // FUNCTION: SHH360 0x82e45af8
 
-SCRIPT_SEQUENCE_INIT(seq_Saw_Idle_Look) // FUNCTION: SHH 0x10b607c0 // STUB: SHH360 0x82e41890
+SCRIPT_SEQUENCE_INIT(seq_Saw_Idle_Look) // FUNCTION: SHH 0x10b607c0 // FUNCTION: SHH360 0x82e41890
 	m_defaultCategory.Set(_sqcat_idle);
 
 
@@ -51,15 +51,15 @@ SCRIPT_SEQUENCE_EVENTS(seq_Saw_Idle_Look) // FUNCTION: SHH 0x10b607f0 // FUNCTIO
 	SCRIPT_SEQUENCE_EVENT(seq_Saw_Idle_Look, char_script_Human, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10b609a0 // FUNCTION: SHH360 0x82e3cbc0
 SCRIPT_SEQUENCE_TICK(seq_Saw_Idle_Look, char_script_Human) // FUNCTION: SHH 0x10b609c0 // FUNCTION: SHH360 0x82e3cbc8
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Saw_Idle_Look)
+SCRIPT_SEQUENCE_INSTANCE(seq_Saw_Idle_Look) // FUNCTION: SHH360 0x82e45b60
 
 
 
 
 short sq_idx_Saw_Idle_ToStalk;
-SCRIPT_SEQUENCE(seq_Saw_Idle_ToStalk, char_script_Human, "Saw_Idle_ToStalk", sq_idx_Saw_Idle_ToStalk) // FUNCTION: SHH 0x10b609f0 // STUB: SHH360 0x82e45bb0
+SCRIPT_SEQUENCE(seq_Saw_Idle_ToStalk, char_script_Human, "Saw_Idle_ToStalk", sq_idx_Saw_Idle_ToStalk) // FUNCTION: SHH 0x10b609f0 // FUNCTION: SHH360 0x82e45bb0
 
-SCRIPT_SEQUENCE_INIT(seq_Saw_Idle_ToStalk) // FUNCTION: SHH 0x10b60a40 // STUB: SHH360 0x82e419a0
+SCRIPT_SEQUENCE_INIT(seq_Saw_Idle_ToStalk) // FUNCTION: SHH 0x10b60a40 // FUNCTION: SHH360 0x82e419a0
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 
 
@@ -71,14 +71,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_Saw_Idle_ToStalk) // FUNCTION: SHH 0x10b60a80 // FUNC
 	SCRIPT_SEQUENCE_EVENT(seq_Saw_Idle_ToStalk, char_script_Human, TFrameRangeCondition condition(0, -1, -1), if (c.stalkTarget != 0 && c.GetTurnSpeed() > 0.0f) { c.Rotate_FaceTarget(c.stalkTarget, c.GetTurnSpeed(), 0, 0.0f); }) // FUNCTION: SHH 0x10b60c00 // FUNCTION: SHH360 0x82e3cc40
 SCRIPT_SEQUENCE_TICK(seq_Saw_Idle_ToStalk, char_script_Human) // FUNCTION: SHH 0x10b60c60 // FUNCTION: SHH360 0x82e3ccb0
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Saw_Idle_ToStalk)
+SCRIPT_SEQUENCE_INSTANCE(seq_Saw_Idle_ToStalk) // FUNCTION: SHH360 0x82e45c18
 
 
 
 short sq_idx_Saw_Idle_FromStalk;
-SCRIPT_SEQUENCE(seq_Saw_Idle_FromStalk, char_script_Human, "Saw_Idle_FromStalk", sq_idx_Saw_Idle_FromStalk) // FUNCTION: SHH 0x10b60c90 // STUB: SHH360 0x82e45c68
+SCRIPT_SEQUENCE(seq_Saw_Idle_FromStalk, char_script_Human, "Saw_Idle_FromStalk", sq_idx_Saw_Idle_FromStalk) // FUNCTION: SHH 0x10b60c90 // FUNCTION: SHH360 0x82e45c68
 
-SCRIPT_SEQUENCE_INIT(seq_Saw_Idle_FromStalk) // FUNCTION: SHH 0x10b60ce0 // STUB: SHH360 0x82e41ab8
+SCRIPT_SEQUENCE_INIT(seq_Saw_Idle_FromStalk) // FUNCTION: SHH 0x10b60ce0 // FUNCTION: SHH360 0x82e41ab8
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 
 
@@ -90,15 +90,15 @@ SCRIPT_SEQUENCE_EVENTS(seq_Saw_Idle_FromStalk) // FUNCTION: SHH 0x10b60d20 // FU
 	SCRIPT_SEQUENCE_EVENT(seq_Saw_Idle_FromStalk, char_script_Human, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10b60e90 // FUNCTION: SHH360 0x82e3ccf8
 SCRIPT_SEQUENCE_TICK(seq_Saw_Idle_FromStalk, char_script_Human) // FUNCTION: SHH 0x10b60eb0 // FUNCTION: SHH360 0x82e3cd00
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Saw_Idle_FromStalk)
+SCRIPT_SEQUENCE_INSTANCE(seq_Saw_Idle_FromStalk) // FUNCTION: SHH360 0x82e45cd0
 
 
 
 
 short sq_idx_Saw_OmniNavF;
-SCRIPT_SEQUENCE(seq_Saw_OmniNavF, char_script_Human, "Saw_OmniNavF", sq_idx_Saw_OmniNavF) // FUNCTION: SHH 0x10b60ee0 // STUB: SHH360 0x82e45d20
+SCRIPT_SEQUENCE(seq_Saw_OmniNavF, char_script_Human, "Saw_OmniNavF", sq_idx_Saw_OmniNavF) // FUNCTION: SHH 0x10b60ee0 // FUNCTION: SHH360 0x82e45d20
 
-SCRIPT_SEQUENCE_INIT(seq_Saw_OmniNavF) // FUNCTION: SHH 0x10b60f30 // STUB: SHH360 0x82e41bd0
+SCRIPT_SEQUENCE_INIT(seq_Saw_OmniNavF) // FUNCTION: SHH 0x10b60f30 // FUNCTION: SHH360 0x82e41bd0
 	m_defaultCategory.Set(_sqcat_walk);
 	m_defaultCategory.Set(_sqcat_looped);
 	m_defaultCategory.Set(_sqcat_smoothinterp);
@@ -113,14 +113,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_Saw_OmniNavF) // FUNCTION: SHH 0x10b60f80 // FUNCTION
 	SCRIPT_SEQUENCE_EVENT(seq_Saw_OmniNavF, char_script_Human, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10b61020 // FUNCTION: SHH360 0x82e3cd10
 SCRIPT_SEQUENCE_TICK(seq_Saw_OmniNavF, char_script_Human) // FUNCTION: SHH 0x10b61040 // FUNCTION: SHH360 0x82e3cd18
 	c.PlayBreathingSounds();
-SCRIPT_SEQUENCE_INSTANCE(seq_Saw_OmniNavF)
+SCRIPT_SEQUENCE_INSTANCE(seq_Saw_OmniNavF) // FUNCTION: SHH360 0x82e45d88
 
 
 
 short sq_idx_Saw_OmniNavB;
-SCRIPT_SEQUENCE(seq_Saw_OmniNavB, char_script_Human, "Saw_OmniNavB", sq_idx_Saw_OmniNavB) // FUNCTION: SHH 0x10b61070 // STUB: SHH360 0x82e45dd8
+SCRIPT_SEQUENCE(seq_Saw_OmniNavB, char_script_Human, "Saw_OmniNavB", sq_idx_Saw_OmniNavB) // FUNCTION: SHH 0x10b61070 // FUNCTION: SHH360 0x82e45dd8
 
-SCRIPT_SEQUENCE_INIT(seq_Saw_OmniNavB) // FUNCTION: SHH 0x10b610c0 // STUB: SHH360 0x82e41cb8
+SCRIPT_SEQUENCE_INIT(seq_Saw_OmniNavB) // FUNCTION: SHH 0x10b610c0 // FUNCTION: SHH360 0x82e41cb8
 	m_defaultCategory.Set(_sqcat_walk);
 	m_defaultCategory.Set(_sqcat_looped);
 	m_defaultCategory.Set(_sqcat_smoothinterp);
@@ -135,15 +135,15 @@ SCRIPT_SEQUENCE_EVENTS(seq_Saw_OmniNavB) // FUNCTION: SHH 0x10b61110 // FUNCTION
 	SCRIPT_SEQUENCE_EVENT(seq_Saw_OmniNavB, char_script_Human, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10b611b0 // FUNCTION: SHH360 0x82e3cd58
 SCRIPT_SEQUENCE_TICK(seq_Saw_OmniNavB, char_script_Human) // FUNCTION: SHH 0x10b611d0 // FUNCTION: SHH360 0x82e3cd60
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Saw_OmniNavB)
+SCRIPT_SEQUENCE_INSTANCE(seq_Saw_OmniNavB) // FUNCTION: SHH360 0x82e45e40
 
 
 
 
 short sq_idx_Saw_TurnL;
-SCRIPT_SEQUENCE(seq_Saw_TurnL, char_script_Human, "Saw_TurnL", sq_idx_Saw_TurnL) // FUNCTION: SHH 0x10b61200 // STUB: SHH360 0x82e45e90
+SCRIPT_SEQUENCE(seq_Saw_TurnL, char_script_Human, "Saw_TurnL", sq_idx_Saw_TurnL) // FUNCTION: SHH 0x10b61200 // FUNCTION: SHH360 0x82e45e90
 
-SCRIPT_SEQUENCE_INIT(seq_Saw_TurnL) // FUNCTION: SHH 0x10b61250 // STUB: SHH360 0x82e41da0
+SCRIPT_SEQUENCE_INIT(seq_Saw_TurnL) // FUNCTION: SHH 0x10b61250 // FUNCTION: SHH360 0x82e41da0
 	m_defaultCategory.Set(_sqcat_idle);
 	m_defaultCategory.Set(_sqcat_looped);
 	m_defaultCategory.Set(_sqcat_smoothinterp);
@@ -162,14 +162,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_Saw_TurnL) // FUNCTION: SHH 0x10b61290 // FUNCTION: S
 	SCRIPT_SEQUENCE_EVENT(seq_Saw_TurnL, char_script_Human, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10b613d0 // FUNCTION: SHH360 0x82e3cda0
 SCRIPT_SEQUENCE_TICK(seq_Saw_TurnL, char_script_Human) // FUNCTION: SHH 0x10b613f0 // FUNCTION: SHH360 0x82e3cda8
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Saw_TurnL)
+SCRIPT_SEQUENCE_INSTANCE(seq_Saw_TurnL) // FUNCTION: SHH360 0x82e45ef8
 
 
 
 short sq_idx_Saw_TurnR;
-SCRIPT_SEQUENCE(seq_Saw_TurnR, char_script_Human, "Saw_TurnR", sq_idx_Saw_TurnR) // FUNCTION: SHH 0x10b61420 // STUB: SHH360 0x82e45f48
+SCRIPT_SEQUENCE(seq_Saw_TurnR, char_script_Human, "Saw_TurnR", sq_idx_Saw_TurnR) // FUNCTION: SHH 0x10b61420 // FUNCTION: SHH360 0x82e45f48
 
-SCRIPT_SEQUENCE_INIT(seq_Saw_TurnR) // FUNCTION: SHH 0x10b61470 // STUB: SHH360 0x82e41eb0
+SCRIPT_SEQUENCE_INIT(seq_Saw_TurnR) // FUNCTION: SHH 0x10b61470 // FUNCTION: SHH360 0x82e41eb0
 	m_defaultCategory.Set(_sqcat_idle);
 	m_defaultCategory.Set(_sqcat_looped);
 	m_defaultCategory.Set(_sqcat_smoothinterp);
@@ -188,7 +188,7 @@ SCRIPT_SEQUENCE_EVENTS(seq_Saw_TurnR) // FUNCTION: SHH 0x10b614b0 // FUNCTION: S
 	SCRIPT_SEQUENCE_EVENT(seq_Saw_TurnR, char_script_Human, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10b615f0 // FUNCTION: SHH360 0x82e3cde8
 SCRIPT_SEQUENCE_TICK(seq_Saw_TurnR, char_script_Human) // FUNCTION: SHH 0x10b61610 // FUNCTION: SHH360 0x82e3cdf0
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Saw_TurnR)
+SCRIPT_SEQUENCE_INSTANCE(seq_Saw_TurnR) // FUNCTION: SHH360 0x82e45fb0
 
 
 
@@ -220,10 +220,10 @@ SCRIPT_SEQUENCE_INSTANCE(seq_Saw_TurnR)
 
 
 short sq_idx_Saw_TurnL90;
-SCRIPT_SEQUENCE(seq_Saw_TurnL90, char_script_Human, "Saw_TurnL90", sq_idx_Saw_TurnL90) SCRIPT_SEQUENCE_INIT(seq_Saw_TurnL90) m_defaultCategory.Set(_sqcat_notmoving); m_defaultCategory.Set(_sqcat_fullycommitted); m_animName = "ALX_Saw_TurnL90_Head"; SCRIPT_SEQUENCE_EVENTS(seq_Saw_TurnL90) SCRIPT_SEQUENCE_EVENT(seq_Saw_TurnL90, char_script_Human, TDummyCondition condition, ) SCRIPT_SEQUENCE_EVENT(seq_Saw_TurnL90, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Enter), ) SCRIPT_SEQUENCE_EVENT(seq_Saw_TurnL90, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Exit), ) SCRIPT_SEQUENCE_EVENT(seq_Saw_TurnL90, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.BlendFromCommittedState(-1, -1);) SCRIPT_SEQUENCE_EVENT(seq_Saw_TurnL90, char_script_Human, TFrameRangeCondition condition(0, -1, -1), int numTicks = c.GetAnimationLastFrame(c.CurSequence_GetIndex()); float degrees = (float)(90 / numTicks); c.Rotate(degrees);) SCRIPT_SEQUENCE_TICK(seq_Saw_TurnL90, char_script_Human) SCRIPT_SEQUENCE_INSTANCE(seq_Saw_TurnL90) short sq_idx_Saw_TurnL180; // FUNCTION: SHH 0x10b61640 // FUNCTION: SHH 0x10b61690 // FUNCTION: SHH 0x10b616c0 // FUNCTION: SHH 0x10b617a0 // FUNCTION: SHH 0x10b617c0 // FUNCTION: SHH 0x10b617e0 // FUNCTION: SHH 0x10b61800 // FUNCTION: SHH 0x10b61830 // seqgen: functor unexpected prologue // FUNCTION: SHH 0x10b61880 // STUB: SHH360 0x82e46000 // STUB: SHH360 0x82e41fc0 // FUNCTION: SHH360 0x82e41fe8 // FUNCTION: SHH360 0x82e3cdf8 // FUNCTION: SHH360 0x82e3ce00 // FUNCTION: SHH360 0x82e3ce08 // FUNCTION: SHH360 0x82e3ce10 // FUNCTION: SHH360 0x82e3ce20 // FUNCTION: SHH360 0x82e3ce90
-SCRIPT_SEQUENCE(seq_Saw_TurnL180, char_script_Human, "Saw_TurnL180", sq_idx_Saw_TurnL180) SCRIPT_SEQUENCE_INIT(seq_Saw_TurnL180) m_defaultCategory.Set(_sqcat_notmoving); m_defaultCategory.Set(_sqcat_fullycommitted); m_animName = "ALX_Saw_TurnL180_Head"; SCRIPT_SEQUENCE_EVENTS(seq_Saw_TurnL180) SCRIPT_SEQUENCE_EVENT(seq_Saw_TurnL180, char_script_Human, TDummyCondition condition, ) SCRIPT_SEQUENCE_EVENT(seq_Saw_TurnL180, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Enter), ) SCRIPT_SEQUENCE_EVENT(seq_Saw_TurnL180, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Exit), ) SCRIPT_SEQUENCE_EVENT(seq_Saw_TurnL180, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.BlendFromCommittedState(-1, -1);) SCRIPT_SEQUENCE_EVENT(seq_Saw_TurnL180, char_script_Human, TFrameRangeCondition condition(0, -1, -1), int numTicks = c.GetAnimationLastFrame(c.CurSequence_GetIndex()); float degrees = (float)(180 / numTicks); c.Rotate(degrees);) SCRIPT_SEQUENCE_TICK(seq_Saw_TurnL180, char_script_Human) SCRIPT_SEQUENCE_INSTANCE(seq_Saw_TurnL180) short sq_idx_Saw_TurnR90; // FUNCTION: SHH 0x10b618b0 // FUNCTION: SHH 0x10b61900 // FUNCTION: SHH 0x10b61930 // FUNCTION: SHH 0x10b61a10 // FUNCTION: SHH 0x10b61a30 // FUNCTION: SHH 0x10b61a50 // FUNCTION: SHH 0x10b61a70 // FUNCTION: SHH 0x10b61aa0 // seqgen: functor unexpected prologue // FUNCTION: SHH 0x10b61af0 // STUB: SHH360 0x82e460b8 // STUB: SHH360 0x82e420d8 // FUNCTION: SHH360 0x82e42100 // FUNCTION: SHH360 0x82e3ce98 // FUNCTION: SHH360 0x82e3cea0 // FUNCTION: SHH360 0x82e3cea8 // FUNCTION: SHH360 0x82e3ceb0 // FUNCTION: SHH360 0x82e3cec0 // FUNCTION: SHH360 0x82e3cf30
-SCRIPT_SEQUENCE(seq_Saw_TurnR90, char_script_Human, "Saw_TurnR90", sq_idx_Saw_TurnR90) SCRIPT_SEQUENCE_INIT(seq_Saw_TurnR90) m_defaultCategory.Set(_sqcat_notmoving); m_defaultCategory.Set(_sqcat_fullycommitted); m_animName = "ALX_Saw_TurnR90_Head"; SCRIPT_SEQUENCE_EVENTS(seq_Saw_TurnR90) SCRIPT_SEQUENCE_EVENT(seq_Saw_TurnR90, char_script_Human, TDummyCondition condition, ) SCRIPT_SEQUENCE_EVENT(seq_Saw_TurnR90, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Enter), ) SCRIPT_SEQUENCE_EVENT(seq_Saw_TurnR90, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Exit), ) SCRIPT_SEQUENCE_EVENT(seq_Saw_TurnR90, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.BlendFromCommittedState(-1, -1);) SCRIPT_SEQUENCE_EVENT(seq_Saw_TurnR90, char_script_Human, TFrameRangeCondition condition(0, -1, -1), int numTicks = c.GetAnimationLastFrame(c.CurSequence_GetIndex()); float degrees = (float)(-90 / numTicks); c.Rotate(degrees);) SCRIPT_SEQUENCE_TICK(seq_Saw_TurnR90, char_script_Human) SCRIPT_SEQUENCE_INSTANCE(seq_Saw_TurnR90) short sq_idx_Saw_TurnR180; // FUNCTION: SHH 0x10b61b20 // FUNCTION: SHH 0x10b61b70 // FUNCTION: SHH 0x10b61ba0 // FUNCTION: SHH 0x10b61c80 // FUNCTION: SHH 0x10b61ca0 // FUNCTION: SHH 0x10b61cc0 // FUNCTION: SHH 0x10b61ce0 // FUNCTION: SHH 0x10b61d10 // seqgen: functor unexpected prologue // FUNCTION: SHH 0x10b61d60 // STUB: SHH360 0x82e46170 // STUB: SHH360 0x82e421f0 // FUNCTION: SHH360 0x82e42218 // FUNCTION: SHH360 0x82e3cf38 // FUNCTION: SHH360 0x82e3cf40 // FUNCTION: SHH360 0x82e3cf48 // FUNCTION: SHH360 0x82e3cf50 // FUNCTION: SHH360 0x82e3cf60 // FUNCTION: SHH360 0x82e3cfd0
-SCRIPT_SEQUENCE(seq_Saw_TurnR180, char_script_Human, "Saw_TurnR180", sq_idx_Saw_TurnR180) SCRIPT_SEQUENCE_INIT(seq_Saw_TurnR180) m_defaultCategory.Set(_sqcat_notmoving); m_defaultCategory.Set(_sqcat_fullycommitted); m_animName = "ALX_Saw_TurnR180_Head"; SCRIPT_SEQUENCE_EVENTS(seq_Saw_TurnR180) SCRIPT_SEQUENCE_EVENT(seq_Saw_TurnR180, char_script_Human, TDummyCondition condition, ) SCRIPT_SEQUENCE_EVENT(seq_Saw_TurnR180, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Enter), ) SCRIPT_SEQUENCE_EVENT(seq_Saw_TurnR180, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Exit), ) SCRIPT_SEQUENCE_EVENT(seq_Saw_TurnR180, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.BlendFromCommittedState(-1, -1);) SCRIPT_SEQUENCE_EVENT(seq_Saw_TurnR180, char_script_Human, TFrameRangeCondition condition(0, -1, -1), int numTicks = c.GetAnimationLastFrame(c.CurSequence_GetIndex()); float degrees = (float)(-180 / numTicks); c.Rotate(degrees);) SCRIPT_SEQUENCE_TICK(seq_Saw_TurnR180, char_script_Human) SCRIPT_SEQUENCE_INSTANCE(seq_Saw_TurnR180) // FUNCTION: SHH 0x10b61d90 // FUNCTION: SHH 0x10b61de0 // FUNCTION: SHH 0x10b61e10 // FUNCTION: SHH 0x10b61ef0 // FUNCTION: SHH 0x10b61f10 // FUNCTION: SHH 0x10b61f30 // FUNCTION: SHH 0x10b61f50 // FUNCTION: SHH 0x10b61f80 // seqgen: functor unexpected prologue // FUNCTION: SHH 0x10b61fd0 // STUB: SHH360 0x82e46228 // STUB: SHH360 0x82e42308 // FUNCTION: SHH360 0x82e42330 // FUNCTION: SHH360 0x82e3cfd8 // FUNCTION: SHH360 0x82e3cfe0 // FUNCTION: SHH360 0x82e3cfe8 // FUNCTION: SHH360 0x82e3cff0 // FUNCTION: SHH360 0x82e3d000 // FUNCTION: SHH360 0x82e3d070
+SCRIPT_SEQUENCE(seq_Saw_TurnL90, char_script_Human, "Saw_TurnL90", sq_idx_Saw_TurnL90) SCRIPT_SEQUENCE_INIT(seq_Saw_TurnL90) m_defaultCategory.Set(_sqcat_notmoving); m_defaultCategory.Set(_sqcat_fullycommitted); m_animName = "ALX_Saw_TurnL90_Head"; SCRIPT_SEQUENCE_EVENTS(seq_Saw_TurnL90) SCRIPT_SEQUENCE_EVENT(seq_Saw_TurnL90, char_script_Human, TDummyCondition condition, ) SCRIPT_SEQUENCE_EVENT(seq_Saw_TurnL90, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Enter), ) SCRIPT_SEQUENCE_EVENT(seq_Saw_TurnL90, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Exit), ) SCRIPT_SEQUENCE_EVENT(seq_Saw_TurnL90, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.BlendFromCommittedState(-1, -1);) SCRIPT_SEQUENCE_EVENT(seq_Saw_TurnL90, char_script_Human, TFrameRangeCondition condition(0, -1, -1), int numTicks = c.GetAnimationLastFrame(c.CurSequence_GetIndex()); float degrees = (float)(90 / numTicks); c.Rotate(degrees);) SCRIPT_SEQUENCE_TICK(seq_Saw_TurnL90, char_script_Human) SCRIPT_SEQUENCE_INSTANCE(seq_Saw_TurnL90) short sq_idx_Saw_TurnL180; // FUNCTION: SHH 0x10b61640 // FUNCTION: SHH 0x10b61690 // FUNCTION: SHH 0x10b616c0 // FUNCTION: SHH 0x10b617a0 // FUNCTION: SHH 0x10b617c0 // FUNCTION: SHH 0x10b617e0 // FUNCTION: SHH 0x10b61800 // FUNCTION: SHH 0x10b61830 // seqgen: functor unexpected prologue // FUNCTION: SHH 0x10b61880 // FUNCTION: SHH360 0x82e46000 // FUNCTION: SHH360 0x82e41fc0 // FUNCTION: SHH360 0x82e41fe8 // FUNCTION: SHH360 0x82e3cdf8 // FUNCTION: SHH360 0x82e3ce00 // FUNCTION: SHH360 0x82e3ce08 // FUNCTION: SHH360 0x82e3ce10 // FUNCTION: SHH360 0x82e3ce20 // FUNCTION: SHH360 0x82e3ce90 // FUNCTION: SHH360 0x82e46068
+SCRIPT_SEQUENCE(seq_Saw_TurnL180, char_script_Human, "Saw_TurnL180", sq_idx_Saw_TurnL180) SCRIPT_SEQUENCE_INIT(seq_Saw_TurnL180) m_defaultCategory.Set(_sqcat_notmoving); m_defaultCategory.Set(_sqcat_fullycommitted); m_animName = "ALX_Saw_TurnL180_Head"; SCRIPT_SEQUENCE_EVENTS(seq_Saw_TurnL180) SCRIPT_SEQUENCE_EVENT(seq_Saw_TurnL180, char_script_Human, TDummyCondition condition, ) SCRIPT_SEQUENCE_EVENT(seq_Saw_TurnL180, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Enter), ) SCRIPT_SEQUENCE_EVENT(seq_Saw_TurnL180, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Exit), ) SCRIPT_SEQUENCE_EVENT(seq_Saw_TurnL180, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.BlendFromCommittedState(-1, -1);) SCRIPT_SEQUENCE_EVENT(seq_Saw_TurnL180, char_script_Human, TFrameRangeCondition condition(0, -1, -1), int numTicks = c.GetAnimationLastFrame(c.CurSequence_GetIndex()); float degrees = (float)(180 / numTicks); c.Rotate(degrees);) SCRIPT_SEQUENCE_TICK(seq_Saw_TurnL180, char_script_Human) SCRIPT_SEQUENCE_INSTANCE(seq_Saw_TurnL180) short sq_idx_Saw_TurnR90; // FUNCTION: SHH 0x10b618b0 // FUNCTION: SHH 0x10b61900 // FUNCTION: SHH 0x10b61930 // FUNCTION: SHH 0x10b61a10 // FUNCTION: SHH 0x10b61a30 // FUNCTION: SHH 0x10b61a50 // FUNCTION: SHH 0x10b61a70 // FUNCTION: SHH 0x10b61aa0 // seqgen: functor unexpected prologue // FUNCTION: SHH 0x10b61af0 // FUNCTION: SHH360 0x82e460b8 // FUNCTION: SHH360 0x82e420d8 // FUNCTION: SHH360 0x82e42100 // FUNCTION: SHH360 0x82e3ce98 // FUNCTION: SHH360 0x82e3cea0 // FUNCTION: SHH360 0x82e3cea8 // FUNCTION: SHH360 0x82e3ceb0 // FUNCTION: SHH360 0x82e3cec0 // FUNCTION: SHH360 0x82e3cf30 // FUNCTION: SHH360 0x82e46120
+SCRIPT_SEQUENCE(seq_Saw_TurnR90, char_script_Human, "Saw_TurnR90", sq_idx_Saw_TurnR90) SCRIPT_SEQUENCE_INIT(seq_Saw_TurnR90) m_defaultCategory.Set(_sqcat_notmoving); m_defaultCategory.Set(_sqcat_fullycommitted); m_animName = "ALX_Saw_TurnR90_Head"; SCRIPT_SEQUENCE_EVENTS(seq_Saw_TurnR90) SCRIPT_SEQUENCE_EVENT(seq_Saw_TurnR90, char_script_Human, TDummyCondition condition, ) SCRIPT_SEQUENCE_EVENT(seq_Saw_TurnR90, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Enter), ) SCRIPT_SEQUENCE_EVENT(seq_Saw_TurnR90, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Exit), ) SCRIPT_SEQUENCE_EVENT(seq_Saw_TurnR90, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.BlendFromCommittedState(-1, -1);) SCRIPT_SEQUENCE_EVENT(seq_Saw_TurnR90, char_script_Human, TFrameRangeCondition condition(0, -1, -1), int numTicks = c.GetAnimationLastFrame(c.CurSequence_GetIndex()); float degrees = (float)(-90 / numTicks); c.Rotate(degrees);) SCRIPT_SEQUENCE_TICK(seq_Saw_TurnR90, char_script_Human) SCRIPT_SEQUENCE_INSTANCE(seq_Saw_TurnR90) short sq_idx_Saw_TurnR180; // FUNCTION: SHH 0x10b61b20 // FUNCTION: SHH 0x10b61b70 // FUNCTION: SHH 0x10b61ba0 // FUNCTION: SHH 0x10b61c80 // FUNCTION: SHH 0x10b61ca0 // FUNCTION: SHH 0x10b61cc0 // FUNCTION: SHH 0x10b61ce0 // FUNCTION: SHH 0x10b61d10 // seqgen: functor unexpected prologue // FUNCTION: SHH 0x10b61d60 // FUNCTION: SHH360 0x82e46170 // FUNCTION: SHH360 0x82e421f0 // FUNCTION: SHH360 0x82e42218 // FUNCTION: SHH360 0x82e3cf38 // FUNCTION: SHH360 0x82e3cf40 // FUNCTION: SHH360 0x82e3cf48 // FUNCTION: SHH360 0x82e3cf50 // FUNCTION: SHH360 0x82e3cf60 // FUNCTION: SHH360 0x82e3cfd0 // FUNCTION: SHH360 0x82e461d8
+SCRIPT_SEQUENCE(seq_Saw_TurnR180, char_script_Human, "Saw_TurnR180", sq_idx_Saw_TurnR180) SCRIPT_SEQUENCE_INIT(seq_Saw_TurnR180) m_defaultCategory.Set(_sqcat_notmoving); m_defaultCategory.Set(_sqcat_fullycommitted); m_animName = "ALX_Saw_TurnR180_Head"; SCRIPT_SEQUENCE_EVENTS(seq_Saw_TurnR180) SCRIPT_SEQUENCE_EVENT(seq_Saw_TurnR180, char_script_Human, TDummyCondition condition, ) SCRIPT_SEQUENCE_EVENT(seq_Saw_TurnR180, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Enter), ) SCRIPT_SEQUENCE_EVENT(seq_Saw_TurnR180, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Exit), ) SCRIPT_SEQUENCE_EVENT(seq_Saw_TurnR180, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.BlendFromCommittedState(-1, -1);) SCRIPT_SEQUENCE_EVENT(seq_Saw_TurnR180, char_script_Human, TFrameRangeCondition condition(0, -1, -1), int numTicks = c.GetAnimationLastFrame(c.CurSequence_GetIndex()); float degrees = (float)(-180 / numTicks); c.Rotate(degrees);) SCRIPT_SEQUENCE_TICK(seq_Saw_TurnR180, char_script_Human) SCRIPT_SEQUENCE_INSTANCE(seq_Saw_TurnR180) // FUNCTION: SHH 0x10b61d90 // FUNCTION: SHH 0x10b61de0 // FUNCTION: SHH 0x10b61e10 // FUNCTION: SHH 0x10b61ef0 // FUNCTION: SHH 0x10b61f10 // FUNCTION: SHH 0x10b61f30 // FUNCTION: SHH 0x10b61f50 // FUNCTION: SHH 0x10b61f80 // seqgen: functor unexpected prologue // FUNCTION: SHH 0x10b61fd0 // FUNCTION: SHH360 0x82e46228 // FUNCTION: SHH360 0x82e42308 // FUNCTION: SHH360 0x82e42330 // FUNCTION: SHH360 0x82e3cfd8 // FUNCTION: SHH360 0x82e3cfe0 // FUNCTION: SHH360 0x82e3cfe8 // FUNCTION: SHH360 0x82e3cff0 // FUNCTION: SHH360 0x82e3d000 // FUNCTION: SHH360 0x82e3d070 // FUNCTION: SHH360 0x82e46290
 
 
 
@@ -231,9 +231,9 @@ SCRIPT_SEQUENCE(seq_Saw_TurnR180, char_script_Human, "Saw_TurnR180", sq_idx_Saw_
 
 
 short sq_idx_Saw_Omni_Stalk;
-SCRIPT_SEQUENCE(seq_Saw_Omni_Stalk, char_script_Human, "Saw_Omni_Stalk", sq_idx_Saw_Omni_Stalk) // FUNCTION: SHH 0x10b62000 // STUB: SHH360 0x82e462e0
+SCRIPT_SEQUENCE(seq_Saw_Omni_Stalk, char_script_Human, "Saw_Omni_Stalk", sq_idx_Saw_Omni_Stalk) // FUNCTION: SHH 0x10b62000 // FUNCTION: SHH360 0x82e462e0
 
-SCRIPT_SEQUENCE_INIT(seq_Saw_Omni_Stalk) // FUNCTION: SHH 0x10b62050 // STUB: SHH360 0x82e42420
+SCRIPT_SEQUENCE_INIT(seq_Saw_Omni_Stalk) // FUNCTION: SHH 0x10b62050 // FUNCTION: SHH360 0x82e42420
 	m_defaultCategory.Set(_sqcat_looped);
 	m_defaultCategory.Set(_sqcat_stalk);
 
@@ -246,15 +246,15 @@ SCRIPT_SEQUENCE_EVENTS(seq_Saw_Omni_Stalk) // FUNCTION: SHH 0x10b62090 // FUNCTI
 	SCRIPT_SEQUENCE_EVENT(seq_Saw_Omni_Stalk, char_script_Human, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10b62130 // FUNCTION: SHH360 0x82e3d080
 SCRIPT_SEQUENCE_TICK(seq_Saw_Omni_Stalk, char_script_Human) // FUNCTION: SHH 0x10b62150 // FUNCTION: SHH360 0x82e3d088
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Saw_Omni_Stalk)
+SCRIPT_SEQUENCE_INSTANCE(seq_Saw_Omni_Stalk) // FUNCTION: SHH360 0x82e46348
 
 
 
 
 short sq_idx_Saw_TurnL_Stalk;
-SCRIPT_SEQUENCE(seq_Saw_TurnL_Stalk, char_script_Human, "Saw_TurnL_Stalk", sq_idx_Saw_TurnL_Stalk) // FUNCTION: SHH 0x10b62180 // STUB: SHH360 0x82e46398
+SCRIPT_SEQUENCE(seq_Saw_TurnL_Stalk, char_script_Human, "Saw_TurnL_Stalk", sq_idx_Saw_TurnL_Stalk) // FUNCTION: SHH 0x10b62180 // FUNCTION: SHH360 0x82e46398
 
-SCRIPT_SEQUENCE_INIT(seq_Saw_TurnL_Stalk) // FUNCTION: SHH 0x10b621d0 // STUB: SHH360 0x82e424f8
+SCRIPT_SEQUENCE_INIT(seq_Saw_TurnL_Stalk) // FUNCTION: SHH 0x10b621d0 // FUNCTION: SHH360 0x82e424f8
 	m_defaultCategory.Set(_sqcat_idle);
 	m_defaultCategory.Set(_sqcat_looped);
 	m_defaultCategory.Set(_sqcat_smoothinterp);
@@ -273,14 +273,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_Saw_TurnL_Stalk) // FUNCTION: SHH 0x10b62210 // FUNCT
 	SCRIPT_SEQUENCE_EVENT(seq_Saw_TurnL_Stalk, char_script_Human, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10b62350 // FUNCTION: SHH360 0x82e3d0c8
 SCRIPT_SEQUENCE_TICK(seq_Saw_TurnL_Stalk, char_script_Human) // FUNCTION: SHH 0x10b62370 // FUNCTION: SHH360 0x82e3d0d0
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Saw_TurnL_Stalk)
+SCRIPT_SEQUENCE_INSTANCE(seq_Saw_TurnL_Stalk) // FUNCTION: SHH360 0x82e46400
 
 
 
 short sq_idx_Saw_TurnR_Stalk;
-SCRIPT_SEQUENCE(seq_Saw_TurnR_Stalk, char_script_Human, "Saw_TurnR_Stalk", sq_idx_Saw_TurnR_Stalk) // FUNCTION: SHH 0x10b623a0 // STUB: SHH360 0x82e46450
+SCRIPT_SEQUENCE(seq_Saw_TurnR_Stalk, char_script_Human, "Saw_TurnR_Stalk", sq_idx_Saw_TurnR_Stalk) // FUNCTION: SHH 0x10b623a0 // FUNCTION: SHH360 0x82e46450
 
-SCRIPT_SEQUENCE_INIT(seq_Saw_TurnR_Stalk) // FUNCTION: SHH 0x10b623f0 // STUB: SHH360 0x82e42608
+SCRIPT_SEQUENCE_INIT(seq_Saw_TurnR_Stalk) // FUNCTION: SHH 0x10b623f0 // FUNCTION: SHH360 0x82e42608
 	m_defaultCategory.Set(_sqcat_idle);
 	m_defaultCategory.Set(_sqcat_looped);
 	m_defaultCategory.Set(_sqcat_smoothinterp);
@@ -299,7 +299,7 @@ SCRIPT_SEQUENCE_EVENTS(seq_Saw_TurnR_Stalk) // FUNCTION: SHH 0x10b62430 // FUNCT
 	SCRIPT_SEQUENCE_EVENT(seq_Saw_TurnR_Stalk, char_script_Human, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10b62570 // FUNCTION: SHH360 0x82e3d110
 SCRIPT_SEQUENCE_TICK(seq_Saw_TurnR_Stalk, char_script_Human) // FUNCTION: SHH 0x10b62590 // FUNCTION: SHH360 0x82e3d118
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Saw_TurnR_Stalk)
+SCRIPT_SEQUENCE_INSTANCE(seq_Saw_TurnR_Stalk) // FUNCTION: SHH360 0x82e464b8
 
 
 
@@ -311,9 +311,9 @@ SCRIPT_SEQUENCE_INSTANCE(seq_Saw_TurnR_Stalk)
 
 
 short sq_idx_Saw_Equip;
-SCRIPT_SEQUENCE(seq_Saw_Equip, char_script_Human, "Saw_Equip", sq_idx_Saw_Equip) // FUNCTION: SHH 0x10b625c0 // STUB: SHH360 0x82e46508
+SCRIPT_SEQUENCE(seq_Saw_Equip, char_script_Human, "Saw_Equip", sq_idx_Saw_Equip) // FUNCTION: SHH 0x10b625c0 // FUNCTION: SHH360 0x82e46508
 
-SCRIPT_SEQUENCE_INIT(seq_Saw_Equip) // FUNCTION: SHH 0x10b62610 // STUB: SHH360 0x82e42718
+SCRIPT_SEQUENCE_INIT(seq_Saw_Equip) // FUNCTION: SHH 0x10b62610 // FUNCTION: SHH360 0x82e42718
 	m_defaultCategory.Set(_sqcat_idle);
 
 
@@ -325,14 +325,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_Saw_Equip) // FUNCTION: SHH 0x10b62650 // FUNCTION: S
 	SCRIPT_SEQUENCE_EVENT(seq_Saw_Equip, char_script_Human, TFrameRangeCondition condition(2, 5, -1), ) // FUNCTION: SHH 0x10b62810 // FUNCTION: SHH360 0x82e3d150
 SCRIPT_SEQUENCE_TICK(seq_Saw_Equip, char_script_Human) // FUNCTION: SHH 0x10b62830 // FUNCTION: SHH360 0x82e3d158
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Saw_Equip)
+SCRIPT_SEQUENCE_INSTANCE(seq_Saw_Equip) // FUNCTION: SHH360 0x82e46570
 
 
 
 short sq_idx_Saw_Pack;
-SCRIPT_SEQUENCE(seq_Saw_Pack, char_script_Human, "Saw_Pack", sq_idx_Saw_Pack) // FUNCTION: SHH 0x10b62860 // STUB: SHH360 0x82e465c0
+SCRIPT_SEQUENCE(seq_Saw_Pack, char_script_Human, "Saw_Pack", sq_idx_Saw_Pack) // FUNCTION: SHH 0x10b62860 // FUNCTION: SHH360 0x82e465c0
 
-SCRIPT_SEQUENCE_INIT(seq_Saw_Pack) // FUNCTION: SHH 0x10b628b0 // STUB: SHH360 0x82e42878
+SCRIPT_SEQUENCE_INIT(seq_Saw_Pack) // FUNCTION: SHH 0x10b628b0 // FUNCTION: SHH360 0x82e42878
 	m_defaultCategory.Set(_sqcat_idle);
 
 
@@ -344,7 +344,7 @@ SCRIPT_SEQUENCE_EVENTS(seq_Saw_Pack) // FUNCTION: SHH 0x10b628f0 // FUNCTION: SH
 	SCRIPT_SEQUENCE_EVENT(seq_Saw_Pack, char_script_Human, TFrameRangeCondition condition(0, 5, -1), ) // FUNCTION: SHH 0x10b629f0 // FUNCTION: SHH360 0x82e3d188
 SCRIPT_SEQUENCE_TICK(seq_Saw_Pack, char_script_Human) // FUNCTION: SHH 0x10b62a10 // FUNCTION: SHH360 0x82e3d190
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Saw_Pack)
+SCRIPT_SEQUENCE_INSTANCE(seq_Saw_Pack) // FUNCTION: SHH360 0x82e46628
 
 
 
@@ -355,9 +355,9 @@ SCRIPT_SEQUENCE_INSTANCE(seq_Saw_Pack)
 
 
 short sq_idx_Saw_GroundStomp;
-SCRIPT_SEQUENCE(seq_Saw_GroundStomp, char_script_Human, "Saw_GroundStomp", sq_idx_Saw_GroundStomp) // FUNCTION: SHH 0x10b62a40 // STUB: SHH360 0x82e46678
+SCRIPT_SEQUENCE(seq_Saw_GroundStomp, char_script_Human, "Saw_GroundStomp", sq_idx_Saw_GroundStomp) // FUNCTION: SHH 0x10b62a40 // FUNCTION: SHH360 0x82e46678
 
-SCRIPT_SEQUENCE_INIT(seq_Saw_GroundStomp) // FUNCTION: SHH 0x10b62a90 // STUB: SHH360 0x82e42968
+SCRIPT_SEQUENCE_INIT(seq_Saw_GroundStomp) // FUNCTION: SHH 0x10b62a90 // FUNCTION: SHH360 0x82e42968
 	m_defaultCategory.Set(_sqcat_attack);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 	m_defaultCategory.Set(_sqcat_groundAttack);
@@ -388,7 +388,7 @@ SCRIPT_SEQUENCE_EVENTS(seq_Saw_GroundStomp) // FUNCTION: SHH 0x10b62ad0 // FUNCT
 	SCRIPT_SEQUENCE_EVENT(seq_Saw_GroundStomp, char_script_Human, TFrameRangeCondition condition(28, -1, -1), ) // FUNCTION: SHH 0x10b62f50 // FUNCTION: SHH360 0x82e3d2d8
 SCRIPT_SEQUENCE_TICK(seq_Saw_GroundStomp, char_script_Human) // FUNCTION: SHH 0x10b62f70 // FUNCTION: SHH360 0x82e3d2e0
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Saw_GroundStomp)
+SCRIPT_SEQUENCE_INSTANCE(seq_Saw_GroundStomp) // FUNCTION: SHH360 0x82e466e0
 
 
 
@@ -400,9 +400,9 @@ SCRIPT_SEQUENCE_INSTANCE(seq_Saw_GroundStomp)
 
 
 short sq_idx_Saw_Swipe_OpenerL;
-SCRIPT_SEQUENCE(seq_Saw_Swipe_OpenerL, char_script_Human, "Saw_Swipe_OpenerL", sq_idx_Saw_Swipe_OpenerL) // FUNCTION: SHH 0x10b62fa0 // STUB: SHH360 0x82e46730
+SCRIPT_SEQUENCE(seq_Saw_Swipe_OpenerL, char_script_Human, "Saw_Swipe_OpenerL", sq_idx_Saw_Swipe_OpenerL) // FUNCTION: SHH 0x10b62fa0 // FUNCTION: SHH360 0x82e46730
 
-SCRIPT_SEQUENCE_INIT(seq_Saw_Swipe_OpenerL) // FUNCTION: SHH 0x10b62ff0 // STUB: SHH360 0x82e42c18
+SCRIPT_SEQUENCE_INIT(seq_Saw_Swipe_OpenerL) // FUNCTION: SHH 0x10b62ff0 // FUNCTION: SHH360 0x82e42c18
 	m_defaultCategory.Set(_sqcat_attack);
 	m_defaultCategory.Set(_sqcat_leftAttack);
 	m_defaultCategory.Set(_sqcat_lightAttack);
@@ -450,14 +450,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_Saw_Swipe_OpenerL) // FUNCTION: SHH 0x10b63060 // FUN
 SCRIPT_SEQUENCE_TICK(seq_Saw_Swipe_OpenerL, char_script_Human) // FUNCTION: SHH 0x10b63a30 // FUNCTION: SHH360 0x82e3d6a0
 	c.Melee_OfferPerfectDefense("Dodge_BL", 25, 28, 15);
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Saw_Swipe_OpenerL)
+SCRIPT_SEQUENCE_INSTANCE(seq_Saw_Swipe_OpenerL) // FUNCTION: SHH360 0x82e46798
 
 
 
 short sq_idx_Saw_Swipe_LinkerR;
-SCRIPT_SEQUENCE(seq_Saw_Swipe_LinkerR, char_script_Human, "Saw_Swipe_LinkerR", sq_idx_Saw_Swipe_LinkerR) // FUNCTION: SHH 0x10b63a70 // STUB: SHH360 0x82e467e8
+SCRIPT_SEQUENCE(seq_Saw_Swipe_LinkerR, char_script_Human, "Saw_Swipe_LinkerR", sq_idx_Saw_Swipe_LinkerR) // FUNCTION: SHH 0x10b63a70 // FUNCTION: SHH360 0x82e467e8
 
-SCRIPT_SEQUENCE_INIT(seq_Saw_Swipe_LinkerR) // FUNCTION: SHH 0x10b63ac0 // STUB: SHH360 0x82e43088
+SCRIPT_SEQUENCE_INIT(seq_Saw_Swipe_LinkerR) // FUNCTION: SHH 0x10b63ac0 // FUNCTION: SHH360 0x82e43088
 	m_defaultCategory.Set(_sqcat_attack);
 	m_defaultCategory.Set(_sqcat_rightAttack);
 	m_defaultCategory.Set(_sqcat_lightAttack);
@@ -506,14 +506,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_Saw_Swipe_LinkerR) // FUNCTION: SHH 0x10b63b20 // FUN
 SCRIPT_SEQUENCE_TICK(seq_Saw_Swipe_LinkerR, char_script_Human) // FUNCTION: SHH 0x10b64450 // FUNCTION: SHH360 0x82e3dac8
 	c.Melee_OfferPerfectDefense("Dodge_B", 20, 22, 10);
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Saw_Swipe_LinkerR)
+SCRIPT_SEQUENCE_INSTANCE(seq_Saw_Swipe_LinkerR) // FUNCTION: SHH360 0x82e46850
 
 
 
 short sq_idx_Saw_HeavyEnder_Attempt;
-SCRIPT_SEQUENCE(seq_Saw_HeavyEnder_Attempt, char_script_Human, "Saw_HeavyEnder_Attempt", sq_idx_Saw_HeavyEnder_Attempt) // FUNCTION: SHH 0x10b64490 // STUB: SHH360 0x82e468a0
+SCRIPT_SEQUENCE(seq_Saw_HeavyEnder_Attempt, char_script_Human, "Saw_HeavyEnder_Attempt", sq_idx_Saw_HeavyEnder_Attempt) // FUNCTION: SHH 0x10b64490 // FUNCTION: SHH360 0x82e468a0
 
-SCRIPT_SEQUENCE_INIT(seq_Saw_HeavyEnder_Attempt) // FUNCTION: SHH 0x10b644e0 // STUB: SHH360 0x82e43450
+SCRIPT_SEQUENCE_INIT(seq_Saw_HeavyEnder_Attempt) // FUNCTION: SHH 0x10b644e0 // FUNCTION: SHH360 0x82e43450
 	m_defaultCategory.Set(_sqcat_grab);
 	m_defaultCategory.Set(_sqcat_attack);
 	m_defaultCategory.Set(_sqcat_heavyAttack);
@@ -568,14 +568,14 @@ SCRIPT_SEQUENCE_TICK(seq_Saw_HeavyEnder_Attempt, char_script_Human) // FUNCTION:
 
 
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Saw_HeavyEnder_Attempt)
+SCRIPT_SEQUENCE_INSTANCE(seq_Saw_HeavyEnder_Attempt) // FUNCTION: SHH360 0x82e46908
 
 
 
 short sq_idx_Saw_HeavyEnder_Attempt_Low;
-SCRIPT_SEQUENCE(seq_Saw_HeavyEnder_Attempt_Low, char_script_Human, "Saw_HeavyEnder_Attempt_Low", sq_idx_Saw_HeavyEnder_Attempt_Low) // FUNCTION: SHH 0x10b64d40 // STUB: SHH360 0x82e46958
+SCRIPT_SEQUENCE(seq_Saw_HeavyEnder_Attempt_Low, char_script_Human, "Saw_HeavyEnder_Attempt_Low", sq_idx_Saw_HeavyEnder_Attempt_Low) // FUNCTION: SHH 0x10b64d40 // FUNCTION: SHH360 0x82e46958
 
-SCRIPT_SEQUENCE_INIT(seq_Saw_HeavyEnder_Attempt_Low) // FUNCTION: SHH 0x10b64d90 // STUB: SHH360 0x82e47990
+SCRIPT_SEQUENCE_INIT(seq_Saw_HeavyEnder_Attempt_Low) // FUNCTION: SHH 0x10b64d90 // FUNCTION: SHH360 0x82e47990
 	m_defaultCategory.Set(_sqcat_grab);
 	m_defaultCategory.Set(_sqcat_attack);
 	m_defaultCategory.Set(_sqcat_heavyAttack);
@@ -630,15 +630,15 @@ SCRIPT_SEQUENCE_TICK(seq_Saw_HeavyEnder_Attempt_Low, char_script_Human) // FUNCT
 
 
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Saw_HeavyEnder_Attempt_Low)
+SCRIPT_SEQUENCE_INSTANCE(seq_Saw_HeavyEnder_Attempt_Low) // FUNCTION: SHH360 0x82e469c0
 
 
 
 
 short sq_idx_Saw_HeavyEnder_Miss;
-SCRIPT_SEQUENCE(seq_Saw_HeavyEnder_Miss, char_script_Human, "Saw_HeavyEnder_Miss", sq_idx_Saw_HeavyEnder_Miss) // FUNCTION: SHH 0x10b655e0 // STUB: SHH360 0x82e46a10
+SCRIPT_SEQUENCE(seq_Saw_HeavyEnder_Miss, char_script_Human, "Saw_HeavyEnder_Miss", sq_idx_Saw_HeavyEnder_Miss) // FUNCTION: SHH 0x10b655e0 // FUNCTION: SHH360 0x82e46a10
 
-SCRIPT_SEQUENCE_INIT(seq_Saw_HeavyEnder_Miss) // FUNCTION: SHH 0x10b65630 // STUB: SHH360 0x82e43998
+SCRIPT_SEQUENCE_INIT(seq_Saw_HeavyEnder_Miss) // FUNCTION: SHH 0x10b65630 // FUNCTION: SHH360 0x82e43998
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 
 
@@ -677,15 +677,15 @@ SCRIPT_SEQUENCE_EVENTS(seq_Saw_HeavyEnder_Miss) // FUNCTION: SHH 0x10b65670 // F
 
 SCRIPT_SEQUENCE_TICK(seq_Saw_HeavyEnder_Miss, char_script_Human) // FUNCTION: SHH 0x10b659a0 // FUNCTION: SHH360 0x82e3e500
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Saw_HeavyEnder_Miss)
+SCRIPT_SEQUENCE_INSTANCE(seq_Saw_HeavyEnder_Miss) // FUNCTION: SHH360 0x82e46a78
 
 
 
 
 short sq_idx_Saw_HeavyEnder_Out;
-SCRIPT_SEQUENCE(seq_Saw_HeavyEnder_Out, char_script_Human, "Saw_HeavyEnder_Out", sq_idx_Saw_HeavyEnder_Out) // FUNCTION: SHH 0x10b659d0 // STUB: SHH360 0x82e46ac8
+SCRIPT_SEQUENCE(seq_Saw_HeavyEnder_Out, char_script_Human, "Saw_HeavyEnder_Out", sq_idx_Saw_HeavyEnder_Out) // FUNCTION: SHH 0x10b659d0 // FUNCTION: SHH360 0x82e46ac8
 
-SCRIPT_SEQUENCE_INIT(seq_Saw_HeavyEnder_Out) // FUNCTION: SHH 0x10b65a20 // STUB: SHH360 0x82e43b00
+SCRIPT_SEQUENCE_INIT(seq_Saw_HeavyEnder_Out) // FUNCTION: SHH 0x10b65a20 // FUNCTION: SHH360 0x82e43b00
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 
 
@@ -712,7 +712,7 @@ SCRIPT_SEQUENCE_EVENTS(seq_Saw_HeavyEnder_Out) // FUNCTION: SHH 0x10b65a60 // FU
 	SCRIPT_SEQUENCE_EVENT(seq_Saw_HeavyEnder_Out, char_script_Human, TFrameRangeCondition condition(36, -1, -1), ) // FUNCTION: SHH 0x10b65e10 // FUNCTION: SHH360 0x82e3e5f8
 SCRIPT_SEQUENCE_TICK(seq_Saw_HeavyEnder_Out, char_script_Human) // FUNCTION: SHH 0x10b65e30 // FUNCTION: SHH360 0x82e3e600
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Saw_HeavyEnder_Out)
+SCRIPT_SEQUENCE_INSTANCE(seq_Saw_HeavyEnder_Out) // FUNCTION: SHH360 0x82e46b30
 
 
 
@@ -757,31 +757,73 @@ SCRIPT_SEQUENCE_INSTANCE(seq_Saw_HeavyEnder_Out)
 
 
 short sq_idx_Saw_HeavyEnder_GA;
-SCRIPT_SEQUENCE(seq_Saw_HeavyEnder_GA, char_script_Human, "Saw_HeavyEnder_GA", sq_idx_Saw_HeavyEnder_GA) SCRIPT_SEQUENCE_INIT(seq_Saw_HeavyEnder_GA) m_ScriptBinds.Add(TString("charAlex")); m_defaultCategory.Set(_sqcat_grab); m_defaultCategory.Set(_sqcat_attack); m_defaultCategory.Set(_sqcat_heavyAttack); m_defaultCategory.Set(_sqcat_fullycommitted); m_animName = "GA_ALX_Saw_Heavy"; m_speed = 1.0f; SCRIPT_SEQUENCE_EVENTS(seq_Saw_HeavyEnder_GA) SCRIPT_SEQUENCE_EVENT(seq_Saw_HeavyEnder_GA, char_script_Human, TDummyCondition condition, ) SCRIPT_SEQUENCE_EVENT(seq_Saw_HeavyEnder_GA, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Immunity(99, 0.0f, 0.0f, 0, false, 0x20000000); if (c.Item_IsWeaponInHand(6, -1)) { c.SoundPlay(c.sfxSawThrustLoop, 1.0f); } if (c.Item_IsWeaponInHand(6, -1)) { c.SoundPlay(c.sfxSawFleshLoop, 1.0f); } int iPickupID = c.Inventory_GetObjectIDOfPickup(0); if (1) { c.FX_SpawnTransient(c.fxSawEngineSpark, TIDStringLiteral("IDS_FX_SPARKS_SAW01")); c.FX_AttachAttachment(c.fxSawEngineSpark, iPickupID, TIDStringLiteral("blade")); c.FX_SetOffset(c.fxSawEngineSpark, 0.0f, 0.0f, 22.0f, 0.0f, 0.0f, 0.0f, 1); c.FX_SendEvent(c.fxSawEngineSpark, PEM_TRIGGER); } c.FX_SpawnTransient(c.fxSawEngineIdle, TIDStringLiteral("IDS_FX_SMOKE_SAW")); c.FX_AttachAttachment(c.fxSawEngineIdle, iPickupID, TIDStringLiteral("ripCord")); c.FX_SetOffset(c.fxSawEngineIdle, 0.0f, 0.0f, 9.0f, 0.0f, 0.0f, 0.0f, 1); c.FX_SendEvent(c.fxSawEngineIdle, PEM_TRIGGER); c.Inventory_PlayAnimation("Saw_Heavy_Cycle", c.IV.Current_PickupID, 0.0f, 0, false, 3.0f); c.bSawInHeavyAttack = true; c.Grapple_Grab(true, false, false); c.PlayRumble("FallHeavy", 1.6f, 0.0f, 0.0f, false, 60.0f); if (c.Player_Controlled() && c.GetID() == c.GetPlayerID()) { c.PlayRumble("SawLoop", 0.0f, 0.0f, 0.0f, false, 60.0f); }) SCRIPT_SEQUENCE_EVENT(seq_Saw_HeavyEnder_GA, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Exit), c.StopRumble("FallHeavy"); c.ClearImmunity(0); c.bSawInHeavyAttack = false; c.Grapple_Release(); c.SoundStop(c.sfxSawThrustLoop); c.SoundStop(c.sfxSawFleshLoop); c.FX_SendEvent(c.fxSawEngineIdle, PEM_UNTRIGGER); c.FX_SendEvent(c.fxSawEngineSpark, PEM_UNTRIGGER);) SCRIPT_SEQUENCE_EVENT(seq_Saw_HeavyEnder_GA, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.Blend(sq_idx_Saw_HeavyEnder_Out, 0, 10, false);) SCRIPT_SEQUENCE_EVENT(seq_Saw_HeavyEnder_GA, char_script_Human, TFrameRangeCondition condition(0, -1, -1), ) SCRIPT_SEQUENCE_TICK(seq_Saw_HeavyEnder_GA, char_script_Human) SCRIPT_SEQUENCE_INSTANCE(seq_Saw_HeavyEnder_GA) short sq_idx_Saw_HeavyEnder_Axehead_GA; // FUNCTION: SHH 0x10b65e60 // FUNCTION: SHH 0x10b65eb0 // FUNCTION: SHH 0x10b65f70 // FUNCTION: SHH 0x10b66050 // FUNCTION: SHH 0x10b66070 // FUNCTION: SHH 0x10b663d0 // FUNCTION: SHH 0x10b66460 // FUNCTION: SHH 0x10b66490 // FUNCTION: SHH 0x10b664b0 // STUB: SHH360 0x82e46b80 // STUB: SHH360 0x82e47a58 // FUNCTION: SHH360 0x82e43d28 // FUNCTION: SHH360 0x82e3e608 // STUB: SHH360 0x82e3e610 // STUB: SHH360 0x82e3e8d8 // FUNCTION: SHH360 0x82e3e930 // FUNCTION: SHH360 0x82e3e950 // FUNCTION: SHH360 0x82e3e958
-SCRIPT_SEQUENCE(seq_Saw_HeavyEnder_Axehead_GA, char_script_Human, "Saw_HeavyEnder_Axehead_GA", sq_idx_Saw_HeavyEnder_Axehead_GA) SCRIPT_SEQUENCE_INIT(seq_Saw_HeavyEnder_Axehead_GA) m_ScriptBinds.Add(TString("charAxehead")); m_defaultCategory.Set(_sqcat_grab); m_defaultCategory.Set(_sqcat_attack); m_defaultCategory.Set(_sqcat_heavyAttack); m_defaultCategory.Set(_sqcat_fullycommitted); m_animName = "ga_alx_saw_ahd_heavy"; m_speed = 1.0f; SCRIPT_SEQUENCE_EVENTS(seq_Saw_HeavyEnder_Axehead_GA) SCRIPT_SEQUENCE_EVENT(seq_Saw_HeavyEnder_Axehead_GA, char_script_Human, TDummyCondition condition, ) SCRIPT_SEQUENCE_EVENT(seq_Saw_HeavyEnder_Axehead_GA, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Immunity(99, 0.0f, 0.0f, 0, false, 0x20000000); if (c.Item_IsWeaponInHand(6, -1)) { c.SoundPlay(c.sfxSawThrustLoop, 1.0f); } if (c.Item_IsWeaponInHand(6, -1)) { c.SoundPlay(c.sfxSawFleshLoop, 1.0f); } int iPickupID = c.Inventory_GetObjectIDOfPickup(0); if (1) { c.FX_SpawnTransient(c.fxSawEngineSpark, TIDStringLiteral("IDS_FX_SPARKS_SAW01")); c.FX_AttachAttachment(c.fxSawEngineSpark, iPickupID, TIDStringLiteral("blade")); c.FX_SetOffset(c.fxSawEngineSpark, 0.0f, 0.0f, 22.0f, 0.0f, 0.0f, 0.0f, 1); c.FX_SendEvent(c.fxSawEngineSpark, PEM_TRIGGER); } c.FX_SpawnTransient(c.fxSawEngineIdle, TIDStringLiteral("IDS_FX_SMOKE_SAW")); c.FX_AttachAttachment(c.fxSawEngineIdle, iPickupID, TIDStringLiteral("ripCord")); c.FX_SetOffset(c.fxSawEngineIdle, 0.0f, 0.0f, 9.0f, 0.0f, 0.0f, 0.0f, 1); c.FX_SendEvent(c.fxSawEngineIdle, PEM_TRIGGER); c.Inventory_PlayAnimation("Saw_Heavy_Cycle", c.IV.Current_PickupID, 0.0f, 0, false, 3.0f); c.bSawInHeavyAttack = true; c.Grapple_Grab(true, false, false); c.PlayRumble("FallHeavy", 1.6f, 0.0f, 0.0f, false, 60.0f); if (c.Player_Controlled() && c.GetID() == c.GetPlayerID()) { c.PlayRumble("SawLoop", 0.0f, 0.0f, 0.0f, false, 60.0f); }) SCRIPT_SEQUENCE_EVENT(seq_Saw_HeavyEnder_Axehead_GA, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Exit), c.StopRumble("FallHeavy"); c.ClearImmunity(0); c.bSawInHeavyAttack = false; c.Grapple_Release(); c.SoundStop(c.sfxSawThrustLoop); c.SoundStop(c.sfxSawFleshLoop); c.FX_SendEvent(c.fxSawEngineIdle, PEM_UNTRIGGER); c.FX_SendEvent(c.fxSawEngineSpark, PEM_UNTRIGGER);) SCRIPT_SEQUENCE_EVENT(seq_Saw_HeavyEnder_Axehead_GA, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.Blend(sq_idx_Saw_HeavyEnder_Out, 0, 10, false);) SCRIPT_SEQUENCE_EVENT(seq_Saw_HeavyEnder_Axehead_GA, char_script_Human, TFrameRangeCondition condition(0, -1, -1), ) SCRIPT_SEQUENCE_TICK(seq_Saw_HeavyEnder_Axehead_GA, char_script_Human) SCRIPT_SEQUENCE_INSTANCE(seq_Saw_HeavyEnder_Axehead_GA) short sq_idx_Saw_HeavyEnder_Feral_GA; // FUNCTION: SHH 0x10b664e0 // FUNCTION: SHH 0x10b66530 // FUNCTION: SHH 0x10b665f0 // FUNCTION: SHH 0x10b666d0 // FUNCTION: SHH 0x10b666f0 // FUNCTION: SHH 0x10b66a50 // FUNCTION: SHH 0x10b66ae0 // FUNCTION: SHH 0x10b66b10 // FUNCTION: SHH 0x10b66b30 // STUB: SHH360 0x82e46c38 // STUB: SHH360 0x82e47af0 // FUNCTION: SHH360 0x82e43e18 // FUNCTION: SHH360 0x82e3e960 // STUB: SHH360 0x82e3e968 // STUB: SHH360 0x82e3ec30 // FUNCTION: SHH360 0x82e3ec88 // FUNCTION: SHH360 0x82e3eca8 // FUNCTION: SHH360 0x82e3ecb0
-SCRIPT_SEQUENCE(seq_Saw_HeavyEnder_Feral_GA, char_script_Human, "Saw_HeavyEnder_Feral_GA", sq_idx_Saw_HeavyEnder_Feral_GA) SCRIPT_SEQUENCE_INIT(seq_Saw_HeavyEnder_Feral_GA) m_ScriptBinds.Add(TString("charFeral")); m_defaultCategory.Set(_sqcat_grab); m_defaultCategory.Set(_sqcat_attack); m_defaultCategory.Set(_sqcat_heavyAttack); m_defaultCategory.Set(_sqcat_fullycommitted); m_animName = "ga_alx_saw_frl_heavy"; m_speed = 1.0f; SCRIPT_SEQUENCE_EVENTS(seq_Saw_HeavyEnder_Feral_GA) SCRIPT_SEQUENCE_EVENT(seq_Saw_HeavyEnder_Feral_GA, char_script_Human, TDummyCondition condition, ) SCRIPT_SEQUENCE_EVENT(seq_Saw_HeavyEnder_Feral_GA, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Immunity(99, 0.0f, 0.0f, 0, false, 0x20000000); if (c.Item_IsWeaponInHand(6, -1)) { c.SoundPlay(c.sfxSawThrustLoop, 1.0f); } if (c.Item_IsWeaponInHand(6, -1)) { c.SoundPlay(c.sfxSawFleshLoop, 1.0f); } int iPickupID = c.Inventory_GetObjectIDOfPickup(0); if (1) { c.FX_SpawnTransient(c.fxSawEngineSpark, TIDStringLiteral("IDS_FX_SPARKS_SAW01")); c.FX_AttachAttachment(c.fxSawEngineSpark, iPickupID, TIDStringLiteral("blade")); c.FX_SetOffset(c.fxSawEngineSpark, 0.0f, 0.0f, 22.0f, 0.0f, 0.0f, 0.0f, 1); c.FX_SendEvent(c.fxSawEngineSpark, PEM_TRIGGER); } c.FX_SpawnTransient(c.fxSawEngineIdle, TIDStringLiteral("IDS_FX_SMOKE_SAW")); c.FX_AttachAttachment(c.fxSawEngineIdle, iPickupID, TIDStringLiteral("ripCord")); c.FX_SetOffset(c.fxSawEngineIdle, 0.0f, 0.0f, 9.0f, 0.0f, 0.0f, 0.0f, 1); c.FX_SendEvent(c.fxSawEngineIdle, PEM_TRIGGER); c.Inventory_PlayAnimation("Saw_Heavy_Cycle", c.IV.Current_PickupID, 0.0f, 0, false, 3.0f); c.bSawInHeavyAttack = true; c.Grapple_Grab(true, false, false); c.PlayRumble("FallHeavy", 1.6f, 0.0f, 0.0f, false, 60.0f); if (c.Player_Controlled() && c.GetID() == c.GetPlayerID()) { c.PlayRumble("SawLoop", 0.0f, 0.0f, 0.0f, false, 60.0f); }) SCRIPT_SEQUENCE_EVENT(seq_Saw_HeavyEnder_Feral_GA, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Exit), c.StopRumble("FallHeavy"); c.ClearImmunity(0); c.bSawInHeavyAttack = false; c.Grapple_Release(); c.SoundStop(c.sfxSawThrustLoop); c.SoundStop(c.sfxSawFleshLoop); c.FX_SendEvent(c.fxSawEngineIdle, PEM_UNTRIGGER); c.FX_SendEvent(c.fxSawEngineSpark, PEM_UNTRIGGER);) SCRIPT_SEQUENCE_EVENT(seq_Saw_HeavyEnder_Feral_GA, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.Blend(sq_idx_Saw_HeavyEnder_Out, 0, 10, false);) SCRIPT_SEQUENCE_EVENT(seq_Saw_HeavyEnder_Feral_GA, char_script_Human, TFrameRangeCondition condition(0, -1, -1), ) SCRIPT_SEQUENCE_TICK(seq_Saw_HeavyEnder_Feral_GA, char_script_Human) SCRIPT_SEQUENCE_INSTANCE(seq_Saw_HeavyEnder_Feral_GA) short sq_idx_Saw_HeavyEnder_Lurker_GA; // FUNCTION: SHH 0x10b66b60 // FUNCTION: SHH 0x10b66bb0 // FUNCTION: SHH 0x10b66c70 // FUNCTION: SHH 0x10b66d50 // FUNCTION: SHH 0x10b66d70 // FUNCTION: SHH 0x10b670d0 // FUNCTION: SHH 0x10b67160 // FUNCTION: SHH 0x10b67190 // FUNCTION: SHH 0x10b671b0 // STUB: SHH360 0x82e46cf0 // STUB: SHH360 0x82e47b88 // FUNCTION: SHH360 0x82e43f08 // FUNCTION: SHH360 0x82e3ecb8 // STUB: SHH360 0x82e3ecc0 // STUB: SHH360 0x82e3ef88 // FUNCTION: SHH360 0x82e3efe0 // FUNCTION: SHH360 0x82e3f000 // FUNCTION: SHH360 0x82e3f008
-SCRIPT_SEQUENCE(seq_Saw_HeavyEnder_Lurker_GA, char_script_Human, "Saw_HeavyEnder_Lurker_GA", sq_idx_Saw_HeavyEnder_Lurker_GA) SCRIPT_SEQUENCE_INIT(seq_Saw_HeavyEnder_Lurker_GA) m_ScriptBinds.Add(TString("charLurker")); m_defaultCategory.Set(_sqcat_grab); m_defaultCategory.Set(_sqcat_attack); m_defaultCategory.Set(_sqcat_heavyAttack); m_defaultCategory.Set(_sqcat_fullycommitted); m_animName = "ga_alx_saw_lrk_heavy"; m_speed = 1.0f; SCRIPT_SEQUENCE_EVENTS(seq_Saw_HeavyEnder_Lurker_GA) SCRIPT_SEQUENCE_EVENT(seq_Saw_HeavyEnder_Lurker_GA, char_script_Human, TDummyCondition condition, ) SCRIPT_SEQUENCE_EVENT(seq_Saw_HeavyEnder_Lurker_GA, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Immunity(99, 0.0f, 0.0f, 0, false, 0x20000000); if (c.Item_IsWeaponInHand(6, -1)) { c.SoundPlay(c.sfxSawThrustLoop, 1.0f); } if (c.Item_IsWeaponInHand(6, -1)) { c.SoundPlay(c.sfxSawFleshLoop, 1.0f); } int iPickupID = c.Inventory_GetObjectIDOfPickup(0); if (1) { c.FX_SpawnTransient(c.fxSawEngineSpark, TIDStringLiteral("IDS_FX_SPARKS_SAW01")); c.FX_AttachAttachment(c.fxSawEngineSpark, iPickupID, TIDStringLiteral("blade")); c.FX_SetOffset(c.fxSawEngineSpark, 0.0f, 0.0f, 22.0f, 0.0f, 0.0f, 0.0f, 1); c.FX_SendEvent(c.fxSawEngineSpark, PEM_TRIGGER); } c.FX_SpawnTransient(c.fxSawEngineIdle, TIDStringLiteral("IDS_FX_SMOKE_SAW")); c.FX_AttachAttachment(c.fxSawEngineIdle, iPickupID, TIDStringLiteral("ripCord")); c.FX_SetOffset(c.fxSawEngineIdle, 0.0f, 0.0f, 9.0f, 0.0f, 0.0f, 0.0f, 1); c.FX_SendEvent(c.fxSawEngineIdle, PEM_TRIGGER); c.Inventory_PlayAnimation("Saw_Heavy_Cycle", c.IV.Current_PickupID, 0.0f, 0, false, 3.0f); c.bSawInHeavyAttack = true; c.Grapple_Grab(true, false, false); c.PlayRumble("FallHeavy", 1.6f, 0.0f, 0.0f, false, 60.0f); if (c.Player_Controlled() && c.GetID() == c.GetPlayerID()) { c.PlayRumble("SawLoop", 0.0f, 0.0f, 0.0f, false, 60.0f); }) SCRIPT_SEQUENCE_EVENT(seq_Saw_HeavyEnder_Lurker_GA, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Exit), c.StopRumble("FallHeavy"); c.ClearImmunity(0); c.bSawInHeavyAttack = false; c.Grapple_Release(); c.SoundStop(c.sfxSawThrustLoop); c.SoundStop(c.sfxSawFleshLoop); c.FX_SendEvent(c.fxSawEngineIdle, PEM_UNTRIGGER); c.FX_SendEvent(c.fxSawEngineSpark, PEM_UNTRIGGER);) SCRIPT_SEQUENCE_EVENT(seq_Saw_HeavyEnder_Lurker_GA, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.Blend(sq_idx_Saw_HeavyEnder_Out, 0, 10, false);) SCRIPT_SEQUENCE_EVENT(seq_Saw_HeavyEnder_Lurker_GA, char_script_Human, TFrameRangeCondition condition(0, -1, -1), ) SCRIPT_SEQUENCE_TICK(seq_Saw_HeavyEnder_Lurker_GA, char_script_Human) SCRIPT_SEQUENCE_INSTANCE(seq_Saw_HeavyEnder_Lurker_GA) short sq_idx_Saw_HeavyEnder_NeedlerL_GA; // FUNCTION: SHH 0x10b671e0 // FUNCTION: SHH 0x10b67230 // FUNCTION: SHH 0x10b672f0 // FUNCTION: SHH 0x10b673d0 // FUNCTION: SHH 0x10b673f0 // FUNCTION: SHH 0x10b67750 // FUNCTION: SHH 0x10b677e0 // FUNCTION: SHH 0x10b67810 // FUNCTION: SHH 0x10b67830 // STUB: SHH360 0x82e46da8 // STUB: SHH360 0x82e47c20 // FUNCTION: SHH360 0x82e43ff8 // FUNCTION: SHH360 0x82e3f010 // STUB: SHH360 0x82e3f018 // STUB: SHH360 0x82e3f2e0 // FUNCTION: SHH360 0x82e3f338 // FUNCTION: SHH360 0x82e3f358 // FUNCTION: SHH360 0x82e3f360
-SCRIPT_SEQUENCE(seq_Saw_HeavyEnder_NeedlerL_GA, char_script_Human, "Saw_HeavyEnder_NeedlerL_GA", sq_idx_Saw_HeavyEnder_NeedlerL_GA) SCRIPT_SEQUENCE_INIT(seq_Saw_HeavyEnder_NeedlerL_GA) m_ScriptBinds.Add(TString("charNeedler")); m_defaultCategory.Set(_sqcat_grab); m_defaultCategory.Set(_sqcat_attack); m_defaultCategory.Set(_sqcat_heavyAttack); m_defaultCategory.Set(_sqcat_fullycommitted); m_animName = "ga_alx_saw_ndl_r_heavy"; m_speed = 1.0f; SCRIPT_SEQUENCE_EVENTS(seq_Saw_HeavyEnder_NeedlerL_GA) SCRIPT_SEQUENCE_EVENT(seq_Saw_HeavyEnder_NeedlerL_GA, char_script_Human, TDummyCondition condition, ) SCRIPT_SEQUENCE_EVENT(seq_Saw_HeavyEnder_NeedlerL_GA, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Immunity(99, 0.0f, 0.0f, 0, false, 0x20000000); if (c.Item_IsWeaponInHand(6, -1)) { c.SoundPlay(c.sfxSawThrustLoop, 1.0f); } if (c.Item_IsWeaponInHand(6, -1)) { c.SoundPlay(c.sfxSawFleshLoop, 1.0f); } int iPickupID = c.Inventory_GetObjectIDOfPickup(0); if (1) { c.FX_SpawnTransient(c.fxSawEngineSpark, TIDStringLiteral("IDS_FX_SPARKS_SAW01")); c.FX_AttachAttachment(c.fxSawEngineSpark, iPickupID, TIDStringLiteral("blade")); c.FX_SetOffset(c.fxSawEngineSpark, 0.0f, 0.0f, 22.0f, 0.0f, 0.0f, 0.0f, 1); c.FX_SendEvent(c.fxSawEngineSpark, PEM_TRIGGER); } c.FX_SpawnTransient(c.fxSawEngineIdle, TIDStringLiteral("IDS_FX_SMOKE_SAW")); c.FX_AttachAttachment(c.fxSawEngineIdle, iPickupID, TIDStringLiteral("ripCord")); c.FX_SetOffset(c.fxSawEngineIdle, 0.0f, 0.0f, 9.0f, 0.0f, 0.0f, 0.0f, 1); c.FX_SendEvent(c.fxSawEngineIdle, PEM_TRIGGER); c.Inventory_PlayAnimation("Saw_Heavy_Cycle", c.IV.Current_PickupID, 0.0f, 0, false, 3.0f); c.bSawInHeavyAttack = true; c.Grapple_Grab(true, false, false); c.PlayRumble("FallHeavy", 1.6f, 0.0f, 0.0f, false, 60.0f); if (c.Player_Controlled() && c.GetID() == c.GetPlayerID()) { c.PlayRumble("SawLoop", 0.0f, 0.0f, 0.0f, false, 60.0f); }) SCRIPT_SEQUENCE_EVENT(seq_Saw_HeavyEnder_NeedlerL_GA, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Exit), c.StopRumble("FallHeavy"); c.ClearImmunity(0); c.bSawInHeavyAttack = false; c.Grapple_Release(); c.SoundStop(c.sfxSawThrustLoop); c.SoundStop(c.sfxSawFleshLoop); c.FX_SendEvent(c.fxSawEngineIdle, PEM_UNTRIGGER); c.FX_SendEvent(c.fxSawEngineSpark, PEM_UNTRIGGER);) SCRIPT_SEQUENCE_EVENT(seq_Saw_HeavyEnder_NeedlerL_GA, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.Blend(sq_idx_Saw_HeavyEnder_Out, 0, 10, false);) SCRIPT_SEQUENCE_EVENT(seq_Saw_HeavyEnder_NeedlerL_GA, char_script_Human, TFrameRangeCondition condition(0, -1, -1), ) SCRIPT_SEQUENCE_TICK(seq_Saw_HeavyEnder_NeedlerL_GA, char_script_Human) SCRIPT_SEQUENCE_INSTANCE(seq_Saw_HeavyEnder_NeedlerL_GA) short sq_idx_Saw_HeavyEnder_NeedlerR_GA; // FUNCTION: SHH 0x10b67860 // FUNCTION: SHH 0x10b678b0 // FUNCTION: SHH 0x10b67970 // FUNCTION: SHH 0x10b67a50 // FUNCTION: SHH 0x10b67a70 // FUNCTION: SHH 0x10b67dd0 // FUNCTION: SHH 0x10b67e60 // FUNCTION: SHH 0x10b67e90 // FUNCTION: SHH 0x10b67eb0 // STUB: SHH360 0x82e46e60 // STUB: SHH360 0x82e47cb8 // FUNCTION: SHH360 0x82e440e8 // FUNCTION: SHH360 0x82e3f368 // STUB: SHH360 0x82e3f370 // STUB: SHH360 0x82e3f638 // FUNCTION: SHH360 0x82e3f690 // FUNCTION: SHH360 0x82e3f6b0 // FUNCTION: SHH360 0x82e3f6b8
-SCRIPT_SEQUENCE(seq_Saw_HeavyEnder_NeedlerR_GA, char_script_Human, "Saw_HeavyEnder_NeedlerR_GA", sq_idx_Saw_HeavyEnder_NeedlerR_GA) SCRIPT_SEQUENCE_INIT(seq_Saw_HeavyEnder_NeedlerR_GA) m_ScriptBinds.Add(TString("charNeedler")); m_defaultCategory.Set(_sqcat_grab); m_defaultCategory.Set(_sqcat_attack); m_defaultCategory.Set(_sqcat_heavyAttack); m_defaultCategory.Set(_sqcat_fullycommitted); m_animName = "ga_alx_saw_ndl_l_heavy"; m_speed = 1.0f; SCRIPT_SEQUENCE_EVENTS(seq_Saw_HeavyEnder_NeedlerR_GA) SCRIPT_SEQUENCE_EVENT(seq_Saw_HeavyEnder_NeedlerR_GA, char_script_Human, TDummyCondition condition, ) SCRIPT_SEQUENCE_EVENT(seq_Saw_HeavyEnder_NeedlerR_GA, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Immunity(99, 0.0f, 0.0f, 0, false, 0x20000000); if (c.Item_IsWeaponInHand(6, -1)) { c.SoundPlay(c.sfxSawThrustLoop, 1.0f); } if (c.Item_IsWeaponInHand(6, -1)) { c.SoundPlay(c.sfxSawFleshLoop, 1.0f); } int iPickupID = c.Inventory_GetObjectIDOfPickup(0); if (1) { c.FX_SpawnTransient(c.fxSawEngineSpark, TIDStringLiteral("IDS_FX_SPARKS_SAW01")); c.FX_AttachAttachment(c.fxSawEngineSpark, iPickupID, TIDStringLiteral("blade")); c.FX_SetOffset(c.fxSawEngineSpark, 0.0f, 0.0f, 22.0f, 0.0f, 0.0f, 0.0f, 1); c.FX_SendEvent(c.fxSawEngineSpark, PEM_TRIGGER); } c.FX_SpawnTransient(c.fxSawEngineIdle, TIDStringLiteral("IDS_FX_SMOKE_SAW")); c.FX_AttachAttachment(c.fxSawEngineIdle, iPickupID, TIDStringLiteral("ripCord")); c.FX_SetOffset(c.fxSawEngineIdle, 0.0f, 0.0f, 9.0f, 0.0f, 0.0f, 0.0f, 1); c.FX_SendEvent(c.fxSawEngineIdle, PEM_TRIGGER); c.Inventory_PlayAnimation("Saw_Heavy_Cycle", c.IV.Current_PickupID, 0.0f, 0, false, 3.0f); c.bSawInHeavyAttack = true; c.Grapple_Grab(true, false, false); c.PlayRumble("FallHeavy", 1.6f, 0.0f, 0.0f, false, 60.0f); if (c.Player_Controlled() && c.GetID() == c.GetPlayerID()) { c.PlayRumble("SawLoop", 0.0f, 0.0f, 0.0f, false, 60.0f); }) SCRIPT_SEQUENCE_EVENT(seq_Saw_HeavyEnder_NeedlerR_GA, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Exit), c.StopRumble("FallHeavy"); c.ClearImmunity(0); c.bSawInHeavyAttack = false; c.Grapple_Release(); c.SoundStop(c.sfxSawThrustLoop); c.SoundStop(c.sfxSawFleshLoop); c.FX_SendEvent(c.fxSawEngineIdle, PEM_UNTRIGGER); c.FX_SendEvent(c.fxSawEngineSpark, PEM_UNTRIGGER);) SCRIPT_SEQUENCE_EVENT(seq_Saw_HeavyEnder_NeedlerR_GA, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.Blend(sq_idx_Saw_HeavyEnder_Out, 0, 10, false);) SCRIPT_SEQUENCE_EVENT(seq_Saw_HeavyEnder_NeedlerR_GA, char_script_Human, TFrameRangeCondition condition(0, -1, -1), ) SCRIPT_SEQUENCE_TICK(seq_Saw_HeavyEnder_NeedlerR_GA, char_script_Human) SCRIPT_SEQUENCE_INSTANCE(seq_Saw_HeavyEnder_NeedlerR_GA) short sq_idx_Saw_HeavyEnder_Nurse_GA; // FUNCTION: SHH 0x10b67ee0 // FUNCTION: SHH 0x10b67f30 // FUNCTION: SHH 0x10b67ff0 // FUNCTION: SHH 0x10b680d0 // FUNCTION: SHH 0x10b680f0 // FUNCTION: SHH 0x10b68450 // FUNCTION: SHH 0x10b684e0 // FUNCTION: SHH 0x10b68510 // FUNCTION: SHH 0x10b68530 // STUB: SHH360 0x82e46f18 // STUB: SHH360 0x82e47d50 // FUNCTION: SHH360 0x82e441d8 // FUNCTION: SHH360 0x82e3f6c0 // STUB: SHH360 0x82e3f6c8 // STUB: SHH360 0x82e3f990 // FUNCTION: SHH360 0x82e3f9e8 // FUNCTION: SHH360 0x82e3fa08 // FUNCTION: SHH360 0x82e3fa10
-SCRIPT_SEQUENCE(seq_Saw_HeavyEnder_Nurse_GA, char_script_Human, "Saw_HeavyEnder_Nurse_GA", sq_idx_Saw_HeavyEnder_Nurse_GA) SCRIPT_SEQUENCE_INIT(seq_Saw_HeavyEnder_Nurse_GA) m_ScriptBinds.Add(TString("charNurse")); m_defaultCategory.Set(_sqcat_grab); m_defaultCategory.Set(_sqcat_attack); m_defaultCategory.Set(_sqcat_heavyAttack); m_defaultCategory.Set(_sqcat_fullycommitted); m_animName = "ga_alx_saw_nrs_heavy"; m_speed = 1.0f; SCRIPT_SEQUENCE_EVENTS(seq_Saw_HeavyEnder_Nurse_GA) SCRIPT_SEQUENCE_EVENT(seq_Saw_HeavyEnder_Nurse_GA, char_script_Human, TDummyCondition condition, ) SCRIPT_SEQUENCE_EVENT(seq_Saw_HeavyEnder_Nurse_GA, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Immunity(99, 0.0f, 0.0f, 0, false, 0x20000000); if (c.Item_IsWeaponInHand(6, -1)) { c.SoundPlay(c.sfxSawThrustLoop, 1.0f); } if (c.Item_IsWeaponInHand(6, -1)) { c.SoundPlay(c.sfxSawFleshLoop, 1.0f); } int iPickupID = c.Inventory_GetObjectIDOfPickup(0); if (1) { c.FX_SpawnTransient(c.fxSawEngineSpark, TIDStringLiteral("IDS_FX_SPARKS_SAW01")); c.FX_AttachAttachment(c.fxSawEngineSpark, iPickupID, TIDStringLiteral("blade")); c.FX_SetOffset(c.fxSawEngineSpark, 0.0f, 0.0f, 22.0f, 0.0f, 0.0f, 0.0f, 1); c.FX_SendEvent(c.fxSawEngineSpark, PEM_TRIGGER); } c.FX_SpawnTransient(c.fxSawEngineIdle, TIDStringLiteral("IDS_FX_SMOKE_SAW")); c.FX_AttachAttachment(c.fxSawEngineIdle, iPickupID, TIDStringLiteral("ripCord")); c.FX_SetOffset(c.fxSawEngineIdle, 0.0f, 0.0f, 9.0f, 0.0f, 0.0f, 0.0f, 1); c.FX_SendEvent(c.fxSawEngineIdle, PEM_TRIGGER); c.Inventory_PlayAnimation("Saw_Heavy_Cycle", c.IV.Current_PickupID, 0.0f, 0, false, 3.0f); c.bSawInHeavyAttack = true; c.Grapple_Grab(true, false, false); c.PlayRumble("FallHeavy", 1.6f, 0.0f, 0.0f, false, 60.0f); if (c.Player_Controlled() && c.GetID() == c.GetPlayerID()) { c.PlayRumble("SawLoop", 0.0f, 0.0f, 0.0f, false, 60.0f); }) SCRIPT_SEQUENCE_EVENT(seq_Saw_HeavyEnder_Nurse_GA, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Exit), c.StopRumble("FallHeavy"); c.ClearImmunity(0); c.bSawInHeavyAttack = false; c.Grapple_Release(); c.SoundStop(c.sfxSawThrustLoop); c.SoundStop(c.sfxSawFleshLoop); c.FX_SendEvent(c.fxSawEngineIdle, PEM_UNTRIGGER); c.FX_SendEvent(c.fxSawEngineSpark, PEM_UNTRIGGER);) SCRIPT_SEQUENCE_EVENT(seq_Saw_HeavyEnder_Nurse_GA, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.Blend(sq_idx_Saw_HeavyEnder_Out, 0, 10, false);) SCRIPT_SEQUENCE_EVENT(seq_Saw_HeavyEnder_Nurse_GA, char_script_Human, TFrameRangeCondition condition(0, -1, -1), ) SCRIPT_SEQUENCE_TICK(seq_Saw_HeavyEnder_Nurse_GA, char_script_Human) SCRIPT_SEQUENCE_INSTANCE(seq_Saw_HeavyEnder_Nurse_GA) short sq_idx_Saw_HeavyEnder_Siam_GA; // FUNCTION: SHH 0x10b68560 // FUNCTION: SHH 0x10b685b0 // FUNCTION: SHH 0x10b68670 // FUNCTION: SHH 0x10b68750 // FUNCTION: SHH 0x10b68770 // FUNCTION: SHH 0x10b68ad0 // FUNCTION: SHH 0x10b68b60 // FUNCTION: SHH 0x10b68b90 // FUNCTION: SHH 0x10b68bb0 // STUB: SHH360 0x82e46fd0 // STUB: SHH360 0x82e47de8 // FUNCTION: SHH360 0x82e442c8 // FUNCTION: SHH360 0x82e3fa18 // STUB: SHH360 0x82e3fa20 // STUB: SHH360 0x82e3fce8 // FUNCTION: SHH360 0x82e3fd40 // FUNCTION: SHH360 0x82e3fd60 // FUNCTION: SHH360 0x82e3fd68
-SCRIPT_SEQUENCE(seq_Saw_HeavyEnder_Siam_GA, char_script_Human, "Saw_HeavyEnder_Siam_GA", sq_idx_Saw_HeavyEnder_Siam_GA) SCRIPT_SEQUENCE_INIT(seq_Saw_HeavyEnder_Siam_GA) m_ScriptBinds.Add(TString("charSiam")); m_defaultCategory.Set(_sqcat_grab); m_defaultCategory.Set(_sqcat_attack); m_defaultCategory.Set(_sqcat_heavyAttack); m_defaultCategory.Set(_sqcat_fullycommitted); m_animName = "ga_alx_saw_sam_heavy"; m_speed = 1.0f; SCRIPT_SEQUENCE_EVENTS(seq_Saw_HeavyEnder_Siam_GA) SCRIPT_SEQUENCE_EVENT(seq_Saw_HeavyEnder_Siam_GA, char_script_Human, TDummyCondition condition, ) SCRIPT_SEQUENCE_EVENT(seq_Saw_HeavyEnder_Siam_GA, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Immunity(99, 0.0f, 0.0f, 0, false, 0x20000000); if (c.Item_IsWeaponInHand(6, -1)) { c.SoundPlay(c.sfxSawThrustLoop, 1.0f); } if (c.Item_IsWeaponInHand(6, -1)) { c.SoundPlay(c.sfxSawFleshLoop, 1.0f); } int iPickupID = c.Inventory_GetObjectIDOfPickup(0); if (1) { c.FX_SpawnTransient(c.fxSawEngineSpark, TIDStringLiteral("IDS_FX_SPARKS_SAW01")); c.FX_AttachAttachment(c.fxSawEngineSpark, iPickupID, TIDStringLiteral("blade")); c.FX_SetOffset(c.fxSawEngineSpark, 0.0f, 0.0f, 22.0f, 0.0f, 0.0f, 0.0f, 1); c.FX_SendEvent(c.fxSawEngineSpark, PEM_TRIGGER); } c.FX_SpawnTransient(c.fxSawEngineIdle, TIDStringLiteral("IDS_FX_SMOKE_SAW")); c.FX_AttachAttachment(c.fxSawEngineIdle, iPickupID, TIDStringLiteral("ripCord")); c.FX_SetOffset(c.fxSawEngineIdle, 0.0f, 0.0f, 9.0f, 0.0f, 0.0f, 0.0f, 1); c.FX_SendEvent(c.fxSawEngineIdle, PEM_TRIGGER); c.Inventory_PlayAnimation("Saw_Heavy_Cycle", c.IV.Current_PickupID, 0.0f, 0, false, 3.0f); c.bSawInHeavyAttack = true; c.Grapple_Grab(true, false, false); c.PlayRumble("FallHeavy", 1.6f, 0.0f, 0.0f, false, 60.0f); if (c.Player_Controlled() && c.GetID() == c.GetPlayerID()) { c.PlayRumble("SawLoop", 0.0f, 0.0f, 0.0f, false, 60.0f); }) SCRIPT_SEQUENCE_EVENT(seq_Saw_HeavyEnder_Siam_GA, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Exit), c.StopRumble("FallHeavy"); c.ClearImmunity(0); c.bSawInHeavyAttack = false; c.Grapple_Release(); c.SoundStop(c.sfxSawThrustLoop); c.SoundStop(c.sfxSawFleshLoop); c.FX_SendEvent(c.fxSawEngineIdle, PEM_UNTRIGGER); c.FX_SendEvent(c.fxSawEngineSpark, PEM_UNTRIGGER);) SCRIPT_SEQUENCE_EVENT(seq_Saw_HeavyEnder_Siam_GA, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.Blend(sq_idx_Saw_HeavyEnder_Out, 0, 10, false);) SCRIPT_SEQUENCE_EVENT(seq_Saw_HeavyEnder_Siam_GA, char_script_Human, TFrameRangeCondition condition(0, -1, -1), ) SCRIPT_SEQUENCE_TICK(seq_Saw_HeavyEnder_Siam_GA, char_script_Human) SCRIPT_SEQUENCE_INSTANCE(seq_Saw_HeavyEnder_Siam_GA) short sq_idx_Saw_HeavyEnder_Smog_GA; // FUNCTION: SHH 0x10b68be0 // FUNCTION: SHH 0x10b68c30 // FUNCTION: SHH 0x10b68cf0 // FUNCTION: SHH 0x10b68dd0 // FUNCTION: SHH 0x10b68df0 // FUNCTION: SHH 0x10b69150 // FUNCTION: SHH 0x10b691e0 // FUNCTION: SHH 0x10b69210 // FUNCTION: SHH 0x10b69230 // STUB: SHH360 0x82e47088 // STUB: SHH360 0x82e47e80 // FUNCTION: SHH360 0x82e443b8 // FUNCTION: SHH360 0x82e3fd70 // STUB: SHH360 0x82e3fd78 // STUB: SHH360 0x82e40040 // FUNCTION: SHH360 0x82e40098 // FUNCTION: SHH360 0x82e400b8 // FUNCTION: SHH360 0x82e400c0
-SCRIPT_SEQUENCE(seq_Saw_HeavyEnder_Smog_GA, char_script_Human, "Saw_HeavyEnder_Smog_GA", sq_idx_Saw_HeavyEnder_Smog_GA) SCRIPT_SEQUENCE_INIT(seq_Saw_HeavyEnder_Smog_GA) m_ScriptBinds.Add(TString("charSmog")); m_defaultCategory.Set(_sqcat_grab); m_defaultCategory.Set(_sqcat_attack); m_defaultCategory.Set(_sqcat_heavyAttack); m_defaultCategory.Set(_sqcat_fullycommitted); m_animName = "ga_alx_saw_smg_heavy"; m_speed = 1.0f; SCRIPT_SEQUENCE_EVENTS(seq_Saw_HeavyEnder_Smog_GA) SCRIPT_SEQUENCE_EVENT(seq_Saw_HeavyEnder_Smog_GA, char_script_Human, TDummyCondition condition, ) SCRIPT_SEQUENCE_EVENT(seq_Saw_HeavyEnder_Smog_GA, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Immunity(99, 0.0f, 0.0f, 0, false, 0x20000000); if (c.Item_IsWeaponInHand(6, -1)) { c.SoundPlay(c.sfxSawThrustLoop, 1.0f); } if (c.Item_IsWeaponInHand(6, -1)) { c.SoundPlay(c.sfxSawFleshLoop, 1.0f); } int iPickupID = c.Inventory_GetObjectIDOfPickup(0); if (1) { c.FX_SpawnTransient(c.fxSawEngineSpark, TIDStringLiteral("IDS_FX_SPARKS_SAW01")); c.FX_AttachAttachment(c.fxSawEngineSpark, iPickupID, TIDStringLiteral("blade")); c.FX_SetOffset(c.fxSawEngineSpark, 0.0f, 0.0f, 22.0f, 0.0f, 0.0f, 0.0f, 1); c.FX_SendEvent(c.fxSawEngineSpark, PEM_TRIGGER); } c.FX_SpawnTransient(c.fxSawEngineIdle, TIDStringLiteral("IDS_FX_SMOKE_SAW")); c.FX_AttachAttachment(c.fxSawEngineIdle, iPickupID, TIDStringLiteral("ripCord")); c.FX_SetOffset(c.fxSawEngineIdle, 0.0f, 0.0f, 9.0f, 0.0f, 0.0f, 0.0f, 1); c.FX_SendEvent(c.fxSawEngineIdle, PEM_TRIGGER); c.Inventory_PlayAnimation("Saw_Heavy_Cycle", c.IV.Current_PickupID, 0.0f, 0, false, 3.0f); c.bSawInHeavyAttack = true; c.Grapple_Grab(true, false, false); c.PlayRumble("FallHeavy", 1.6f, 0.0f, 0.0f, false, 60.0f); if (c.Player_Controlled() && c.GetID() == c.GetPlayerID()) { c.PlayRumble("SawLoop", 0.0f, 0.0f, 0.0f, false, 60.0f); }) SCRIPT_SEQUENCE_EVENT(seq_Saw_HeavyEnder_Smog_GA, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Exit), c.StopRumble("FallHeavy"); c.ClearImmunity(0); c.bSawInHeavyAttack = false; c.Grapple_Release(); c.SoundStop(c.sfxSawThrustLoop); c.SoundStop(c.sfxSawFleshLoop); c.FX_SendEvent(c.fxSawEngineIdle, PEM_UNTRIGGER); c.FX_SendEvent(c.fxSawEngineSpark, PEM_UNTRIGGER);) SCRIPT_SEQUENCE_EVENT(seq_Saw_HeavyEnder_Smog_GA, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.Blend(sq_idx_Saw_HeavyEnder_Out, 0, 10, false);) SCRIPT_SEQUENCE_EVENT(seq_Saw_HeavyEnder_Smog_GA, char_script_Human, TFrameRangeCondition condition(0, -1, -1), ) SCRIPT_SEQUENCE_TICK(seq_Saw_HeavyEnder_Smog_GA, char_script_Human) SCRIPT_SEQUENCE_INSTANCE(seq_Saw_HeavyEnder_Smog_GA) // FUNCTION: SHH 0x10b69260 // FUNCTION: SHH 0x10b692b0 // FUNCTION: SHH 0x10b69370 // FUNCTION: SHH 0x10b69450 // FUNCTION: SHH 0x10b69470 // FUNCTION: SHH 0x10b697d0 // FUNCTION: SHH 0x10b69860 // FUNCTION: SHH 0x10b69890 // FUNCTION: SHH 0x10b698b0 // STUB: SHH360 0x82e47140 // STUB: SHH360 0x82e47f18 // FUNCTION: SHH360 0x82e444a8 // FUNCTION: SHH360 0x82e400c8 // STUB: SHH360 0x82e400d0 // STUB: SHH360 0x82e40398 // FUNCTION: SHH360 0x82e403f0 // FUNCTION: SHH360 0x82e40410 // FUNCTION: SHH360 0x82e40418
-
-
-
-
-
-
-
-
-
-
-
-
+SCRIPT_SEQUENCE(seq_Saw_HeavyEnder_GA, char_script_Human, "Saw_HeavyEnder_GA", sq_idx_Saw_HeavyEnder_GA) SCRIPT_SEQUENCE_INIT(seq_Saw_HeavyEnder_GA) m_ScriptBinds.Add(TString("charAlex")); m_defaultCategory.Set(_sqcat_grab); m_defaultCategory.Set(_sqcat_attack); m_defaultCategory.Set(_sqcat_heavyAttack); m_defaultCategory.Set(_sqcat_fullycommitted); m_animName = "GA_ALX_Saw_Heavy"; m_speed = 1.0f; SCRIPT_SEQUENCE_EVENTS(seq_Saw_HeavyEnder_GA) SCRIPT_SEQUENCE_EVENT(seq_Saw_HeavyEnder_GA, char_script_Human, TDummyCondition condition, ) SCRIPT_SEQUENCE_EVENT(seq_Saw_HeavyEnder_GA, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Immunity(99, 0.0f, 0.0f, 0, false, 0x20000000); if (c.Item_IsWeaponInHand(6, -1)) { c.SoundPlay(c.sfxSawThrustLoop, 1.0f); } if (c.Item_IsWeaponInHand(6, -1)) { c.SoundPlay(c.sfxSawFleshLoop, 1.0f); } int iPickupID = c.Inventory_GetObjectIDOfPickup(0); if (1) { c.FX_SpawnTransient(c.fxSawEngineSpark, TIDStringLiteral("IDS_FX_SPARKS_SAW01")); c.FX_AttachAttachment(c.fxSawEngineSpark, iPickupID, TIDStringLiteral("blade")); c.FX_SetOffset(c.fxSawEngineSpark, 0.0f, 0.0f, 22.0f, 0.0f, 0.0f, 0.0f, 1); c.FX_SendEvent(c.fxSawEngineSpark, PEM_TRIGGER); } c.FX_SpawnTransient(c.fxSawEngineIdle, TIDStringLiteral("IDS_FX_SMOKE_SAW")); c.FX_AttachAttachment(c.fxSawEngineIdle, iPickupID, TIDStringLiteral("ripCord")); c.FX_SetOffset(c.fxSawEngineIdle, 0.0f, 0.0f, 9.0f, 0.0f, 0.0f, 0.0f, 1); c.FX_SendEvent(c.fxSawEngineIdle, PEM_TRIGGER); c.Inventory_PlayAnimation("Saw_Heavy_Cycle", c.IV.Current_PickupID, 0.0f, 0, false, 3.0f); c.bSawInHeavyAttack = true; c.Grapple_Grab(true, false, false); c.PlayRumble("FallHeavy", 1.6f, 0.0f, 0.0f, false, 60.0f); if (c.Player_Controlled() && c.GetID() == c.GetPlayerID()) { c.PlayRumble("SawLoop", 0.0f, 0.0f, 0.0f, false, 60.0f); })
+#ifdef _XBOX
+	SCRIPT_SEQUENCE_EVENT(seq_Saw_HeavyEnder_GA, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Exit), c.StopRumble("FallHeavy"); c.ClearImmunity(0); c.bSawInHeavyAttack = false; c.Grapple_Release();)
+#else
+	SCRIPT_SEQUENCE_EVENT(seq_Saw_HeavyEnder_GA, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Exit), c.StopRumble("FallHeavy"); c.ClearImmunity(0); c.bSawInHeavyAttack = false; c.Grapple_Release(); c.SoundStop(c.sfxSawThrustLoop); c.SoundStop(c.sfxSawFleshLoop); c.FX_SendEvent(c.fxSawEngineIdle, PEM_UNTRIGGER); c.FX_SendEvent(c.fxSawEngineSpark, PEM_UNTRIGGER);)
+#endif
+SCRIPT_SEQUENCE_EVENT(seq_Saw_HeavyEnder_GA, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.Blend(sq_idx_Saw_HeavyEnder_Out, 0, 10, false);) SCRIPT_SEQUENCE_EVENT(seq_Saw_HeavyEnder_GA, char_script_Human, TFrameRangeCondition condition(0, -1, -1), ) SCRIPT_SEQUENCE_TICK(seq_Saw_HeavyEnder_GA, char_script_Human) SCRIPT_SEQUENCE_INSTANCE(seq_Saw_HeavyEnder_GA) short sq_idx_Saw_HeavyEnder_Axehead_GA; // FUNCTION: SHH 0x10b65e60 // FUNCTION: SHH 0x10b65eb0 // FUNCTION: SHH 0x10b65f70 // FUNCTION: SHH 0x10b66050 // FUNCTION: SHH 0x10b66070 // FUNCTION: SHH 0x10b663d0 // FUNCTION: SHH 0x10b66460 // FUNCTION: SHH 0x10b66490 // FUNCTION: SHH 0x10b664b0 // FUNCTION: SHH360 0x82e46b80 // FUNCTION: SHH360 0x82e47a58 // FUNCTION: SHH360 0x82e43d28 // FUNCTION: SHH360 0x82e3e608 // STUB: SHH360 0x82e3e610 // STUB: SHH360 0x82e3e8d8 // FUNCTION: SHH360 0x82e3e930 // FUNCTION: SHH360 0x82e3e950 // FUNCTION: SHH360 0x82e3e958 // FUNCTION: SHH360 0x82e46be8
+SCRIPT_SEQUENCE(seq_Saw_HeavyEnder_Axehead_GA, char_script_Human, "Saw_HeavyEnder_Axehead_GA", sq_idx_Saw_HeavyEnder_Axehead_GA) SCRIPT_SEQUENCE_INIT(seq_Saw_HeavyEnder_Axehead_GA) m_ScriptBinds.Add(TString("charAxehead")); m_defaultCategory.Set(_sqcat_grab); m_defaultCategory.Set(_sqcat_attack); m_defaultCategory.Set(_sqcat_heavyAttack); m_defaultCategory.Set(_sqcat_fullycommitted); m_animName = "ga_alx_saw_ahd_heavy"; m_speed = 1.0f; SCRIPT_SEQUENCE_EVENTS(seq_Saw_HeavyEnder_Axehead_GA) SCRIPT_SEQUENCE_EVENT(seq_Saw_HeavyEnder_Axehead_GA, char_script_Human, TDummyCondition condition, ) SCRIPT_SEQUENCE_EVENT(seq_Saw_HeavyEnder_Axehead_GA, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Immunity(99, 0.0f, 0.0f, 0, false, 0x20000000); if (c.Item_IsWeaponInHand(6, -1)) { c.SoundPlay(c.sfxSawThrustLoop, 1.0f); } if (c.Item_IsWeaponInHand(6, -1)) { c.SoundPlay(c.sfxSawFleshLoop, 1.0f); } int iPickupID = c.Inventory_GetObjectIDOfPickup(0); if (1) { c.FX_SpawnTransient(c.fxSawEngineSpark, TIDStringLiteral("IDS_FX_SPARKS_SAW01")); c.FX_AttachAttachment(c.fxSawEngineSpark, iPickupID, TIDStringLiteral("blade")); c.FX_SetOffset(c.fxSawEngineSpark, 0.0f, 0.0f, 22.0f, 0.0f, 0.0f, 0.0f, 1); c.FX_SendEvent(c.fxSawEngineSpark, PEM_TRIGGER); } c.FX_SpawnTransient(c.fxSawEngineIdle, TIDStringLiteral("IDS_FX_SMOKE_SAW")); c.FX_AttachAttachment(c.fxSawEngineIdle, iPickupID, TIDStringLiteral("ripCord")); c.FX_SetOffset(c.fxSawEngineIdle, 0.0f, 0.0f, 9.0f, 0.0f, 0.0f, 0.0f, 1); c.FX_SendEvent(c.fxSawEngineIdle, PEM_TRIGGER); c.Inventory_PlayAnimation("Saw_Heavy_Cycle", c.IV.Current_PickupID, 0.0f, 0, false, 3.0f); c.bSawInHeavyAttack = true; c.Grapple_Grab(true, false, false); c.PlayRumble("FallHeavy", 1.6f, 0.0f, 0.0f, false, 60.0f); if (c.Player_Controlled() && c.GetID() == c.GetPlayerID()) { c.PlayRumble("SawLoop", 0.0f, 0.0f, 0.0f, false, 60.0f); })
+#ifdef _XBOX
+	SCRIPT_SEQUENCE_EVENT(seq_Saw_HeavyEnder_Axehead_GA, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Exit), c.StopRumble("FallHeavy"); c.ClearImmunity(0); c.bSawInHeavyAttack = false; c.Grapple_Release();)
+#else
+	SCRIPT_SEQUENCE_EVENT(seq_Saw_HeavyEnder_Axehead_GA, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Exit), c.StopRumble("FallHeavy"); c.ClearImmunity(0); c.bSawInHeavyAttack = false; c.Grapple_Release(); c.SoundStop(c.sfxSawThrustLoop); c.SoundStop(c.sfxSawFleshLoop); c.FX_SendEvent(c.fxSawEngineIdle, PEM_UNTRIGGER); c.FX_SendEvent(c.fxSawEngineSpark, PEM_UNTRIGGER);)
+#endif
+SCRIPT_SEQUENCE_EVENT(seq_Saw_HeavyEnder_Axehead_GA, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.Blend(sq_idx_Saw_HeavyEnder_Out, 0, 10, false);) SCRIPT_SEQUENCE_EVENT(seq_Saw_HeavyEnder_Axehead_GA, char_script_Human, TFrameRangeCondition condition(0, -1, -1), ) SCRIPT_SEQUENCE_TICK(seq_Saw_HeavyEnder_Axehead_GA, char_script_Human) SCRIPT_SEQUENCE_INSTANCE(seq_Saw_HeavyEnder_Axehead_GA) short sq_idx_Saw_HeavyEnder_Feral_GA; // FUNCTION: SHH 0x10b664e0 // FUNCTION: SHH 0x10b66530 // FUNCTION: SHH 0x10b665f0 // FUNCTION: SHH 0x10b666d0 // FUNCTION: SHH 0x10b666f0 // FUNCTION: SHH 0x10b66a50 // FUNCTION: SHH 0x10b66ae0 // FUNCTION: SHH 0x10b66b10 // FUNCTION: SHH 0x10b66b30 // FUNCTION: SHH360 0x82e46c38 // FUNCTION: SHH360 0x82e47af0 // FUNCTION: SHH360 0x82e43e18 // FUNCTION: SHH360 0x82e3e960 // STUB: SHH360 0x82e3e968 // STUB: SHH360 0x82e3ec30 // FUNCTION: SHH360 0x82e3ec88 // FUNCTION: SHH360 0x82e3eca8 // FUNCTION: SHH360 0x82e3ecb0 // FUNCTION: SHH360 0x82e46ca0
+SCRIPT_SEQUENCE(seq_Saw_HeavyEnder_Feral_GA, char_script_Human, "Saw_HeavyEnder_Feral_GA", sq_idx_Saw_HeavyEnder_Feral_GA) SCRIPT_SEQUENCE_INIT(seq_Saw_HeavyEnder_Feral_GA) m_ScriptBinds.Add(TString("charFeral")); m_defaultCategory.Set(_sqcat_grab); m_defaultCategory.Set(_sqcat_attack); m_defaultCategory.Set(_sqcat_heavyAttack); m_defaultCategory.Set(_sqcat_fullycommitted); m_animName = "ga_alx_saw_frl_heavy"; m_speed = 1.0f; SCRIPT_SEQUENCE_EVENTS(seq_Saw_HeavyEnder_Feral_GA) SCRIPT_SEQUENCE_EVENT(seq_Saw_HeavyEnder_Feral_GA, char_script_Human, TDummyCondition condition, ) SCRIPT_SEQUENCE_EVENT(seq_Saw_HeavyEnder_Feral_GA, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Immunity(99, 0.0f, 0.0f, 0, false, 0x20000000); if (c.Item_IsWeaponInHand(6, -1)) { c.SoundPlay(c.sfxSawThrustLoop, 1.0f); } if (c.Item_IsWeaponInHand(6, -1)) { c.SoundPlay(c.sfxSawFleshLoop, 1.0f); } int iPickupID = c.Inventory_GetObjectIDOfPickup(0); if (1) { c.FX_SpawnTransient(c.fxSawEngineSpark, TIDStringLiteral("IDS_FX_SPARKS_SAW01")); c.FX_AttachAttachment(c.fxSawEngineSpark, iPickupID, TIDStringLiteral("blade")); c.FX_SetOffset(c.fxSawEngineSpark, 0.0f, 0.0f, 22.0f, 0.0f, 0.0f, 0.0f, 1); c.FX_SendEvent(c.fxSawEngineSpark, PEM_TRIGGER); } c.FX_SpawnTransient(c.fxSawEngineIdle, TIDStringLiteral("IDS_FX_SMOKE_SAW")); c.FX_AttachAttachment(c.fxSawEngineIdle, iPickupID, TIDStringLiteral("ripCord")); c.FX_SetOffset(c.fxSawEngineIdle, 0.0f, 0.0f, 9.0f, 0.0f, 0.0f, 0.0f, 1); c.FX_SendEvent(c.fxSawEngineIdle, PEM_TRIGGER); c.Inventory_PlayAnimation("Saw_Heavy_Cycle", c.IV.Current_PickupID, 0.0f, 0, false, 3.0f); c.bSawInHeavyAttack = true; c.Grapple_Grab(true, false, false); c.PlayRumble("FallHeavy", 1.6f, 0.0f, 0.0f, false, 60.0f); if (c.Player_Controlled() && c.GetID() == c.GetPlayerID()) { c.PlayRumble("SawLoop", 0.0f, 0.0f, 0.0f, false, 60.0f); })
+#ifdef _XBOX
+	SCRIPT_SEQUENCE_EVENT(seq_Saw_HeavyEnder_Feral_GA, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Exit), c.StopRumble("FallHeavy"); c.ClearImmunity(0); c.bSawInHeavyAttack = false; c.Grapple_Release();)
+#else
+	SCRIPT_SEQUENCE_EVENT(seq_Saw_HeavyEnder_Feral_GA, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Exit), c.StopRumble("FallHeavy"); c.ClearImmunity(0); c.bSawInHeavyAttack = false; c.Grapple_Release(); c.SoundStop(c.sfxSawThrustLoop); c.SoundStop(c.sfxSawFleshLoop); c.FX_SendEvent(c.fxSawEngineIdle, PEM_UNTRIGGER); c.FX_SendEvent(c.fxSawEngineSpark, PEM_UNTRIGGER);)
+#endif
+SCRIPT_SEQUENCE_EVENT(seq_Saw_HeavyEnder_Feral_GA, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.Blend(sq_idx_Saw_HeavyEnder_Out, 0, 10, false);) SCRIPT_SEQUENCE_EVENT(seq_Saw_HeavyEnder_Feral_GA, char_script_Human, TFrameRangeCondition condition(0, -1, -1), ) SCRIPT_SEQUENCE_TICK(seq_Saw_HeavyEnder_Feral_GA, char_script_Human) SCRIPT_SEQUENCE_INSTANCE(seq_Saw_HeavyEnder_Feral_GA) short sq_idx_Saw_HeavyEnder_Lurker_GA; // FUNCTION: SHH 0x10b66b60 // FUNCTION: SHH 0x10b66bb0 // FUNCTION: SHH 0x10b66c70 // FUNCTION: SHH 0x10b66d50 // FUNCTION: SHH 0x10b66d70 // FUNCTION: SHH 0x10b670d0 // FUNCTION: SHH 0x10b67160 // FUNCTION: SHH 0x10b67190 // FUNCTION: SHH 0x10b671b0 // FUNCTION: SHH360 0x82e46cf0 // FUNCTION: SHH360 0x82e47b88 // FUNCTION: SHH360 0x82e43f08 // FUNCTION: SHH360 0x82e3ecb8 // STUB: SHH360 0x82e3ecc0 // STUB: SHH360 0x82e3ef88 // FUNCTION: SHH360 0x82e3efe0 // FUNCTION: SHH360 0x82e3f000 // FUNCTION: SHH360 0x82e3f008 // FUNCTION: SHH360 0x82e46d58
+SCRIPT_SEQUENCE(seq_Saw_HeavyEnder_Lurker_GA, char_script_Human, "Saw_HeavyEnder_Lurker_GA", sq_idx_Saw_HeavyEnder_Lurker_GA) SCRIPT_SEQUENCE_INIT(seq_Saw_HeavyEnder_Lurker_GA) m_ScriptBinds.Add(TString("charLurker")); m_defaultCategory.Set(_sqcat_grab); m_defaultCategory.Set(_sqcat_attack); m_defaultCategory.Set(_sqcat_heavyAttack); m_defaultCategory.Set(_sqcat_fullycommitted); m_animName = "ga_alx_saw_lrk_heavy"; m_speed = 1.0f; SCRIPT_SEQUENCE_EVENTS(seq_Saw_HeavyEnder_Lurker_GA) SCRIPT_SEQUENCE_EVENT(seq_Saw_HeavyEnder_Lurker_GA, char_script_Human, TDummyCondition condition, ) SCRIPT_SEQUENCE_EVENT(seq_Saw_HeavyEnder_Lurker_GA, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Immunity(99, 0.0f, 0.0f, 0, false, 0x20000000); if (c.Item_IsWeaponInHand(6, -1)) { c.SoundPlay(c.sfxSawThrustLoop, 1.0f); } if (c.Item_IsWeaponInHand(6, -1)) { c.SoundPlay(c.sfxSawFleshLoop, 1.0f); } int iPickupID = c.Inventory_GetObjectIDOfPickup(0); if (1) { c.FX_SpawnTransient(c.fxSawEngineSpark, TIDStringLiteral("IDS_FX_SPARKS_SAW01")); c.FX_AttachAttachment(c.fxSawEngineSpark, iPickupID, TIDStringLiteral("blade")); c.FX_SetOffset(c.fxSawEngineSpark, 0.0f, 0.0f, 22.0f, 0.0f, 0.0f, 0.0f, 1); c.FX_SendEvent(c.fxSawEngineSpark, PEM_TRIGGER); } c.FX_SpawnTransient(c.fxSawEngineIdle, TIDStringLiteral("IDS_FX_SMOKE_SAW")); c.FX_AttachAttachment(c.fxSawEngineIdle, iPickupID, TIDStringLiteral("ripCord")); c.FX_SetOffset(c.fxSawEngineIdle, 0.0f, 0.0f, 9.0f, 0.0f, 0.0f, 0.0f, 1); c.FX_SendEvent(c.fxSawEngineIdle, PEM_TRIGGER); c.Inventory_PlayAnimation("Saw_Heavy_Cycle", c.IV.Current_PickupID, 0.0f, 0, false, 3.0f); c.bSawInHeavyAttack = true; c.Grapple_Grab(true, false, false); c.PlayRumble("FallHeavy", 1.6f, 0.0f, 0.0f, false, 60.0f); if (c.Player_Controlled() && c.GetID() == c.GetPlayerID()) { c.PlayRumble("SawLoop", 0.0f, 0.0f, 0.0f, false, 60.0f); })
+#ifdef _XBOX
+	SCRIPT_SEQUENCE_EVENT(seq_Saw_HeavyEnder_Lurker_GA, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Exit), c.StopRumble("FallHeavy"); c.ClearImmunity(0); c.bSawInHeavyAttack = false; c.Grapple_Release();)
+#else
+	SCRIPT_SEQUENCE_EVENT(seq_Saw_HeavyEnder_Lurker_GA, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Exit), c.StopRumble("FallHeavy"); c.ClearImmunity(0); c.bSawInHeavyAttack = false; c.Grapple_Release(); c.SoundStop(c.sfxSawThrustLoop); c.SoundStop(c.sfxSawFleshLoop); c.FX_SendEvent(c.fxSawEngineIdle, PEM_UNTRIGGER); c.FX_SendEvent(c.fxSawEngineSpark, PEM_UNTRIGGER);)
+#endif
+SCRIPT_SEQUENCE_EVENT(seq_Saw_HeavyEnder_Lurker_GA, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.Blend(sq_idx_Saw_HeavyEnder_Out, 0, 10, false);) SCRIPT_SEQUENCE_EVENT(seq_Saw_HeavyEnder_Lurker_GA, char_script_Human, TFrameRangeCondition condition(0, -1, -1), ) SCRIPT_SEQUENCE_TICK(seq_Saw_HeavyEnder_Lurker_GA, char_script_Human) SCRIPT_SEQUENCE_INSTANCE(seq_Saw_HeavyEnder_Lurker_GA) short sq_idx_Saw_HeavyEnder_NeedlerL_GA; // FUNCTION: SHH 0x10b671e0 // FUNCTION: SHH 0x10b67230 // FUNCTION: SHH 0x10b672f0 // FUNCTION: SHH 0x10b673d0 // FUNCTION: SHH 0x10b673f0 // FUNCTION: SHH 0x10b67750 // FUNCTION: SHH 0x10b677e0 // FUNCTION: SHH 0x10b67810 // FUNCTION: SHH 0x10b67830 // FUNCTION: SHH360 0x82e46da8 // FUNCTION: SHH360 0x82e47c20 // FUNCTION: SHH360 0x82e43ff8 // FUNCTION: SHH360 0x82e3f010 // STUB: SHH360 0x82e3f018 // STUB: SHH360 0x82e3f2e0 // FUNCTION: SHH360 0x82e3f338 // FUNCTION: SHH360 0x82e3f358 // FUNCTION: SHH360 0x82e3f360 // FUNCTION: SHH360 0x82e46e10
+SCRIPT_SEQUENCE(seq_Saw_HeavyEnder_NeedlerL_GA, char_script_Human, "Saw_HeavyEnder_NeedlerL_GA", sq_idx_Saw_HeavyEnder_NeedlerL_GA) SCRIPT_SEQUENCE_INIT(seq_Saw_HeavyEnder_NeedlerL_GA) m_ScriptBinds.Add(TString("charNeedler")); m_defaultCategory.Set(_sqcat_grab); m_defaultCategory.Set(_sqcat_attack); m_defaultCategory.Set(_sqcat_heavyAttack); m_defaultCategory.Set(_sqcat_fullycommitted); m_animName = "ga_alx_saw_ndl_r_heavy"; m_speed = 1.0f; SCRIPT_SEQUENCE_EVENTS(seq_Saw_HeavyEnder_NeedlerL_GA) SCRIPT_SEQUENCE_EVENT(seq_Saw_HeavyEnder_NeedlerL_GA, char_script_Human, TDummyCondition condition, ) SCRIPT_SEQUENCE_EVENT(seq_Saw_HeavyEnder_NeedlerL_GA, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Immunity(99, 0.0f, 0.0f, 0, false, 0x20000000); if (c.Item_IsWeaponInHand(6, -1)) { c.SoundPlay(c.sfxSawThrustLoop, 1.0f); } if (c.Item_IsWeaponInHand(6, -1)) { c.SoundPlay(c.sfxSawFleshLoop, 1.0f); } int iPickupID = c.Inventory_GetObjectIDOfPickup(0); if (1) { c.FX_SpawnTransient(c.fxSawEngineSpark, TIDStringLiteral("IDS_FX_SPARKS_SAW01")); c.FX_AttachAttachment(c.fxSawEngineSpark, iPickupID, TIDStringLiteral("blade")); c.FX_SetOffset(c.fxSawEngineSpark, 0.0f, 0.0f, 22.0f, 0.0f, 0.0f, 0.0f, 1); c.FX_SendEvent(c.fxSawEngineSpark, PEM_TRIGGER); } c.FX_SpawnTransient(c.fxSawEngineIdle, TIDStringLiteral("IDS_FX_SMOKE_SAW")); c.FX_AttachAttachment(c.fxSawEngineIdle, iPickupID, TIDStringLiteral("ripCord")); c.FX_SetOffset(c.fxSawEngineIdle, 0.0f, 0.0f, 9.0f, 0.0f, 0.0f, 0.0f, 1); c.FX_SendEvent(c.fxSawEngineIdle, PEM_TRIGGER); c.Inventory_PlayAnimation("Saw_Heavy_Cycle", c.IV.Current_PickupID, 0.0f, 0, false, 3.0f); c.bSawInHeavyAttack = true; c.Grapple_Grab(true, false, false); c.PlayRumble("FallHeavy", 1.6f, 0.0f, 0.0f, false, 60.0f); if (c.Player_Controlled() && c.GetID() == c.GetPlayerID()) { c.PlayRumble("SawLoop", 0.0f, 0.0f, 0.0f, false, 60.0f); })
+#ifdef _XBOX
+	SCRIPT_SEQUENCE_EVENT(seq_Saw_HeavyEnder_NeedlerL_GA, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Exit), c.StopRumble("FallHeavy"); c.ClearImmunity(0); c.bSawInHeavyAttack = false; c.Grapple_Release();)
+#else
+	SCRIPT_SEQUENCE_EVENT(seq_Saw_HeavyEnder_NeedlerL_GA, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Exit), c.StopRumble("FallHeavy"); c.ClearImmunity(0); c.bSawInHeavyAttack = false; c.Grapple_Release(); c.SoundStop(c.sfxSawThrustLoop); c.SoundStop(c.sfxSawFleshLoop); c.FX_SendEvent(c.fxSawEngineIdle, PEM_UNTRIGGER); c.FX_SendEvent(c.fxSawEngineSpark, PEM_UNTRIGGER);)
+#endif
+SCRIPT_SEQUENCE_EVENT(seq_Saw_HeavyEnder_NeedlerL_GA, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.Blend(sq_idx_Saw_HeavyEnder_Out, 0, 10, false);) SCRIPT_SEQUENCE_EVENT(seq_Saw_HeavyEnder_NeedlerL_GA, char_script_Human, TFrameRangeCondition condition(0, -1, -1), ) SCRIPT_SEQUENCE_TICK(seq_Saw_HeavyEnder_NeedlerL_GA, char_script_Human) SCRIPT_SEQUENCE_INSTANCE(seq_Saw_HeavyEnder_NeedlerL_GA) short sq_idx_Saw_HeavyEnder_NeedlerR_GA; // FUNCTION: SHH 0x10b67860 // FUNCTION: SHH 0x10b678b0 // FUNCTION: SHH 0x10b67970 // FUNCTION: SHH 0x10b67a50 // FUNCTION: SHH 0x10b67a70 // FUNCTION: SHH 0x10b67dd0 // FUNCTION: SHH 0x10b67e60 // FUNCTION: SHH 0x10b67e90 // FUNCTION: SHH 0x10b67eb0 // FUNCTION: SHH360 0x82e46e60 // FUNCTION: SHH360 0x82e47cb8 // FUNCTION: SHH360 0x82e440e8 // FUNCTION: SHH360 0x82e3f368 // STUB: SHH360 0x82e3f370 // STUB: SHH360 0x82e3f638 // FUNCTION: SHH360 0x82e3f690 // FUNCTION: SHH360 0x82e3f6b0 // FUNCTION: SHH360 0x82e3f6b8 // FUNCTION: SHH360 0x82e46ec8
+SCRIPT_SEQUENCE(seq_Saw_HeavyEnder_NeedlerR_GA, char_script_Human, "Saw_HeavyEnder_NeedlerR_GA", sq_idx_Saw_HeavyEnder_NeedlerR_GA) SCRIPT_SEQUENCE_INIT(seq_Saw_HeavyEnder_NeedlerR_GA) m_ScriptBinds.Add(TString("charNeedler")); m_defaultCategory.Set(_sqcat_grab); m_defaultCategory.Set(_sqcat_attack); m_defaultCategory.Set(_sqcat_heavyAttack); m_defaultCategory.Set(_sqcat_fullycommitted); m_animName = "ga_alx_saw_ndl_l_heavy"; m_speed = 1.0f; SCRIPT_SEQUENCE_EVENTS(seq_Saw_HeavyEnder_NeedlerR_GA) SCRIPT_SEQUENCE_EVENT(seq_Saw_HeavyEnder_NeedlerR_GA, char_script_Human, TDummyCondition condition, ) SCRIPT_SEQUENCE_EVENT(seq_Saw_HeavyEnder_NeedlerR_GA, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Immunity(99, 0.0f, 0.0f, 0, false, 0x20000000); if (c.Item_IsWeaponInHand(6, -1)) { c.SoundPlay(c.sfxSawThrustLoop, 1.0f); } if (c.Item_IsWeaponInHand(6, -1)) { c.SoundPlay(c.sfxSawFleshLoop, 1.0f); } int iPickupID = c.Inventory_GetObjectIDOfPickup(0); if (1) { c.FX_SpawnTransient(c.fxSawEngineSpark, TIDStringLiteral("IDS_FX_SPARKS_SAW01")); c.FX_AttachAttachment(c.fxSawEngineSpark, iPickupID, TIDStringLiteral("blade")); c.FX_SetOffset(c.fxSawEngineSpark, 0.0f, 0.0f, 22.0f, 0.0f, 0.0f, 0.0f, 1); c.FX_SendEvent(c.fxSawEngineSpark, PEM_TRIGGER); } c.FX_SpawnTransient(c.fxSawEngineIdle, TIDStringLiteral("IDS_FX_SMOKE_SAW")); c.FX_AttachAttachment(c.fxSawEngineIdle, iPickupID, TIDStringLiteral("ripCord")); c.FX_SetOffset(c.fxSawEngineIdle, 0.0f, 0.0f, 9.0f, 0.0f, 0.0f, 0.0f, 1); c.FX_SendEvent(c.fxSawEngineIdle, PEM_TRIGGER); c.Inventory_PlayAnimation("Saw_Heavy_Cycle", c.IV.Current_PickupID, 0.0f, 0, false, 3.0f); c.bSawInHeavyAttack = true; c.Grapple_Grab(true, false, false); c.PlayRumble("FallHeavy", 1.6f, 0.0f, 0.0f, false, 60.0f); if (c.Player_Controlled() && c.GetID() == c.GetPlayerID()) { c.PlayRumble("SawLoop", 0.0f, 0.0f, 0.0f, false, 60.0f); })
+#ifdef _XBOX
+	SCRIPT_SEQUENCE_EVENT(seq_Saw_HeavyEnder_NeedlerR_GA, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Exit), c.StopRumble("FallHeavy"); c.ClearImmunity(0); c.bSawInHeavyAttack = false; c.Grapple_Release();)
+#else
+	SCRIPT_SEQUENCE_EVENT(seq_Saw_HeavyEnder_NeedlerR_GA, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Exit), c.StopRumble("FallHeavy"); c.ClearImmunity(0); c.bSawInHeavyAttack = false; c.Grapple_Release(); c.SoundStop(c.sfxSawThrustLoop); c.SoundStop(c.sfxSawFleshLoop); c.FX_SendEvent(c.fxSawEngineIdle, PEM_UNTRIGGER); c.FX_SendEvent(c.fxSawEngineSpark, PEM_UNTRIGGER);)
+#endif
+SCRIPT_SEQUENCE_EVENT(seq_Saw_HeavyEnder_NeedlerR_GA, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.Blend(sq_idx_Saw_HeavyEnder_Out, 0, 10, false);) SCRIPT_SEQUENCE_EVENT(seq_Saw_HeavyEnder_NeedlerR_GA, char_script_Human, TFrameRangeCondition condition(0, -1, -1), ) SCRIPT_SEQUENCE_TICK(seq_Saw_HeavyEnder_NeedlerR_GA, char_script_Human) SCRIPT_SEQUENCE_INSTANCE(seq_Saw_HeavyEnder_NeedlerR_GA) short sq_idx_Saw_HeavyEnder_Nurse_GA; // FUNCTION: SHH 0x10b67ee0 // FUNCTION: SHH 0x10b67f30 // FUNCTION: SHH 0x10b67ff0 // FUNCTION: SHH 0x10b680d0 // FUNCTION: SHH 0x10b680f0 // FUNCTION: SHH 0x10b68450 // FUNCTION: SHH 0x10b684e0 // FUNCTION: SHH 0x10b68510 // FUNCTION: SHH 0x10b68530 // FUNCTION: SHH360 0x82e46f18 // FUNCTION: SHH360 0x82e47d50 // FUNCTION: SHH360 0x82e441d8 // FUNCTION: SHH360 0x82e3f6c0 // STUB: SHH360 0x82e3f6c8 // STUB: SHH360 0x82e3f990 // FUNCTION: SHH360 0x82e3f9e8 // FUNCTION: SHH360 0x82e3fa08 // FUNCTION: SHH360 0x82e3fa10 // FUNCTION: SHH360 0x82e46f80
+SCRIPT_SEQUENCE(seq_Saw_HeavyEnder_Nurse_GA, char_script_Human, "Saw_HeavyEnder_Nurse_GA", sq_idx_Saw_HeavyEnder_Nurse_GA) SCRIPT_SEQUENCE_INIT(seq_Saw_HeavyEnder_Nurse_GA) m_ScriptBinds.Add(TString("charNurse")); m_defaultCategory.Set(_sqcat_grab); m_defaultCategory.Set(_sqcat_attack); m_defaultCategory.Set(_sqcat_heavyAttack); m_defaultCategory.Set(_sqcat_fullycommitted); m_animName = "ga_alx_saw_nrs_heavy"; m_speed = 1.0f; SCRIPT_SEQUENCE_EVENTS(seq_Saw_HeavyEnder_Nurse_GA) SCRIPT_SEQUENCE_EVENT(seq_Saw_HeavyEnder_Nurse_GA, char_script_Human, TDummyCondition condition, ) SCRIPT_SEQUENCE_EVENT(seq_Saw_HeavyEnder_Nurse_GA, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Immunity(99, 0.0f, 0.0f, 0, false, 0x20000000); if (c.Item_IsWeaponInHand(6, -1)) { c.SoundPlay(c.sfxSawThrustLoop, 1.0f); } if (c.Item_IsWeaponInHand(6, -1)) { c.SoundPlay(c.sfxSawFleshLoop, 1.0f); } int iPickupID = c.Inventory_GetObjectIDOfPickup(0); if (1) { c.FX_SpawnTransient(c.fxSawEngineSpark, TIDStringLiteral("IDS_FX_SPARKS_SAW01")); c.FX_AttachAttachment(c.fxSawEngineSpark, iPickupID, TIDStringLiteral("blade")); c.FX_SetOffset(c.fxSawEngineSpark, 0.0f, 0.0f, 22.0f, 0.0f, 0.0f, 0.0f, 1); c.FX_SendEvent(c.fxSawEngineSpark, PEM_TRIGGER); } c.FX_SpawnTransient(c.fxSawEngineIdle, TIDStringLiteral("IDS_FX_SMOKE_SAW")); c.FX_AttachAttachment(c.fxSawEngineIdle, iPickupID, TIDStringLiteral("ripCord")); c.FX_SetOffset(c.fxSawEngineIdle, 0.0f, 0.0f, 9.0f, 0.0f, 0.0f, 0.0f, 1); c.FX_SendEvent(c.fxSawEngineIdle, PEM_TRIGGER); c.Inventory_PlayAnimation("Saw_Heavy_Cycle", c.IV.Current_PickupID, 0.0f, 0, false, 3.0f); c.bSawInHeavyAttack = true; c.Grapple_Grab(true, false, false); c.PlayRumble("FallHeavy", 1.6f, 0.0f, 0.0f, false, 60.0f); if (c.Player_Controlled() && c.GetID() == c.GetPlayerID()) { c.PlayRumble("SawLoop", 0.0f, 0.0f, 0.0f, false, 60.0f); })
+#ifdef _XBOX
+	SCRIPT_SEQUENCE_EVENT(seq_Saw_HeavyEnder_Nurse_GA, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Exit), c.StopRumble("FallHeavy"); c.ClearImmunity(0); c.bSawInHeavyAttack = false; c.Grapple_Release();)
+#else
+	SCRIPT_SEQUENCE_EVENT(seq_Saw_HeavyEnder_Nurse_GA, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Exit), c.StopRumble("FallHeavy"); c.ClearImmunity(0); c.bSawInHeavyAttack = false; c.Grapple_Release(); c.SoundStop(c.sfxSawThrustLoop); c.SoundStop(c.sfxSawFleshLoop); c.FX_SendEvent(c.fxSawEngineIdle, PEM_UNTRIGGER); c.FX_SendEvent(c.fxSawEngineSpark, PEM_UNTRIGGER);)
+#endif
+SCRIPT_SEQUENCE_EVENT(seq_Saw_HeavyEnder_Nurse_GA, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.Blend(sq_idx_Saw_HeavyEnder_Out, 0, 10, false);) SCRIPT_SEQUENCE_EVENT(seq_Saw_HeavyEnder_Nurse_GA, char_script_Human, TFrameRangeCondition condition(0, -1, -1), ) SCRIPT_SEQUENCE_TICK(seq_Saw_HeavyEnder_Nurse_GA, char_script_Human) SCRIPT_SEQUENCE_INSTANCE(seq_Saw_HeavyEnder_Nurse_GA) short sq_idx_Saw_HeavyEnder_Siam_GA; // FUNCTION: SHH 0x10b68560 // FUNCTION: SHH 0x10b685b0 // FUNCTION: SHH 0x10b68670 // FUNCTION: SHH 0x10b68750 // FUNCTION: SHH 0x10b68770 // FUNCTION: SHH 0x10b68ad0 // FUNCTION: SHH 0x10b68b60 // FUNCTION: SHH 0x10b68b90 // FUNCTION: SHH 0x10b68bb0 // FUNCTION: SHH360 0x82e46fd0 // FUNCTION: SHH360 0x82e47de8 // FUNCTION: SHH360 0x82e442c8 // FUNCTION: SHH360 0x82e3fa18 // STUB: SHH360 0x82e3fa20 // STUB: SHH360 0x82e3fce8 // FUNCTION: SHH360 0x82e3fd40 // FUNCTION: SHH360 0x82e3fd60 // FUNCTION: SHH360 0x82e3fd68 // FUNCTION: SHH360 0x82e47038
+SCRIPT_SEQUENCE(seq_Saw_HeavyEnder_Siam_GA, char_script_Human, "Saw_HeavyEnder_Siam_GA", sq_idx_Saw_HeavyEnder_Siam_GA) SCRIPT_SEQUENCE_INIT(seq_Saw_HeavyEnder_Siam_GA) m_ScriptBinds.Add(TString("charSiam")); m_defaultCategory.Set(_sqcat_grab); m_defaultCategory.Set(_sqcat_attack); m_defaultCategory.Set(_sqcat_heavyAttack); m_defaultCategory.Set(_sqcat_fullycommitted); m_animName = "ga_alx_saw_sam_heavy"; m_speed = 1.0f; SCRIPT_SEQUENCE_EVENTS(seq_Saw_HeavyEnder_Siam_GA) SCRIPT_SEQUENCE_EVENT(seq_Saw_HeavyEnder_Siam_GA, char_script_Human, TDummyCondition condition, ) SCRIPT_SEQUENCE_EVENT(seq_Saw_HeavyEnder_Siam_GA, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Immunity(99, 0.0f, 0.0f, 0, false, 0x20000000); if (c.Item_IsWeaponInHand(6, -1)) { c.SoundPlay(c.sfxSawThrustLoop, 1.0f); } if (c.Item_IsWeaponInHand(6, -1)) { c.SoundPlay(c.sfxSawFleshLoop, 1.0f); } int iPickupID = c.Inventory_GetObjectIDOfPickup(0); if (1) { c.FX_SpawnTransient(c.fxSawEngineSpark, TIDStringLiteral("IDS_FX_SPARKS_SAW01")); c.FX_AttachAttachment(c.fxSawEngineSpark, iPickupID, TIDStringLiteral("blade")); c.FX_SetOffset(c.fxSawEngineSpark, 0.0f, 0.0f, 22.0f, 0.0f, 0.0f, 0.0f, 1); c.FX_SendEvent(c.fxSawEngineSpark, PEM_TRIGGER); } c.FX_SpawnTransient(c.fxSawEngineIdle, TIDStringLiteral("IDS_FX_SMOKE_SAW")); c.FX_AttachAttachment(c.fxSawEngineIdle, iPickupID, TIDStringLiteral("ripCord")); c.FX_SetOffset(c.fxSawEngineIdle, 0.0f, 0.0f, 9.0f, 0.0f, 0.0f, 0.0f, 1); c.FX_SendEvent(c.fxSawEngineIdle, PEM_TRIGGER); c.Inventory_PlayAnimation("Saw_Heavy_Cycle", c.IV.Current_PickupID, 0.0f, 0, false, 3.0f); c.bSawInHeavyAttack = true; c.Grapple_Grab(true, false, false); c.PlayRumble("FallHeavy", 1.6f, 0.0f, 0.0f, false, 60.0f); if (c.Player_Controlled() && c.GetID() == c.GetPlayerID()) { c.PlayRumble("SawLoop", 0.0f, 0.0f, 0.0f, false, 60.0f); })
+#ifdef _XBOX
+	SCRIPT_SEQUENCE_EVENT(seq_Saw_HeavyEnder_Siam_GA, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Exit), c.StopRumble("FallHeavy"); c.ClearImmunity(0); c.bSawInHeavyAttack = false; c.Grapple_Release();)
+#else
+	SCRIPT_SEQUENCE_EVENT(seq_Saw_HeavyEnder_Siam_GA, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Exit), c.StopRumble("FallHeavy"); c.ClearImmunity(0); c.bSawInHeavyAttack = false; c.Grapple_Release(); c.SoundStop(c.sfxSawThrustLoop); c.SoundStop(c.sfxSawFleshLoop); c.FX_SendEvent(c.fxSawEngineIdle, PEM_UNTRIGGER); c.FX_SendEvent(c.fxSawEngineSpark, PEM_UNTRIGGER);)
+#endif
+SCRIPT_SEQUENCE_EVENT(seq_Saw_HeavyEnder_Siam_GA, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.Blend(sq_idx_Saw_HeavyEnder_Out, 0, 10, false);) SCRIPT_SEQUENCE_EVENT(seq_Saw_HeavyEnder_Siam_GA, char_script_Human, TFrameRangeCondition condition(0, -1, -1), ) SCRIPT_SEQUENCE_TICK(seq_Saw_HeavyEnder_Siam_GA, char_script_Human) SCRIPT_SEQUENCE_INSTANCE(seq_Saw_HeavyEnder_Siam_GA) short sq_idx_Saw_HeavyEnder_Smog_GA; // FUNCTION: SHH 0x10b68be0 // FUNCTION: SHH 0x10b68c30 // FUNCTION: SHH 0x10b68cf0 // FUNCTION: SHH 0x10b68dd0 // FUNCTION: SHH 0x10b68df0 // FUNCTION: SHH 0x10b69150 // FUNCTION: SHH 0x10b691e0 // FUNCTION: SHH 0x10b69210 // FUNCTION: SHH 0x10b69230 // FUNCTION: SHH360 0x82e47088 // FUNCTION: SHH360 0x82e47e80 // FUNCTION: SHH360 0x82e443b8 // FUNCTION: SHH360 0x82e3fd70 // STUB: SHH360 0x82e3fd78 // STUB: SHH360 0x82e40040 // FUNCTION: SHH360 0x82e40098 // FUNCTION: SHH360 0x82e400b8 // FUNCTION: SHH360 0x82e400c0 // FUNCTION: SHH360 0x82e470f0
+SCRIPT_SEQUENCE(seq_Saw_HeavyEnder_Smog_GA, char_script_Human, "Saw_HeavyEnder_Smog_GA", sq_idx_Saw_HeavyEnder_Smog_GA) SCRIPT_SEQUENCE_INIT(seq_Saw_HeavyEnder_Smog_GA) m_ScriptBinds.Add(TString("charSmog")); m_defaultCategory.Set(_sqcat_grab); m_defaultCategory.Set(_sqcat_attack); m_defaultCategory.Set(_sqcat_heavyAttack); m_defaultCategory.Set(_sqcat_fullycommitted); m_animName = "ga_alx_saw_smg_heavy"; m_speed = 1.0f; SCRIPT_SEQUENCE_EVENTS(seq_Saw_HeavyEnder_Smog_GA) SCRIPT_SEQUENCE_EVENT(seq_Saw_HeavyEnder_Smog_GA, char_script_Human, TDummyCondition condition, ) SCRIPT_SEQUENCE_EVENT(seq_Saw_HeavyEnder_Smog_GA, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Immunity(99, 0.0f, 0.0f, 0, false, 0x20000000); if (c.Item_IsWeaponInHand(6, -1)) { c.SoundPlay(c.sfxSawThrustLoop, 1.0f); } if (c.Item_IsWeaponInHand(6, -1)) { c.SoundPlay(c.sfxSawFleshLoop, 1.0f); } int iPickupID = c.Inventory_GetObjectIDOfPickup(0); if (1) { c.FX_SpawnTransient(c.fxSawEngineSpark, TIDStringLiteral("IDS_FX_SPARKS_SAW01")); c.FX_AttachAttachment(c.fxSawEngineSpark, iPickupID, TIDStringLiteral("blade")); c.FX_SetOffset(c.fxSawEngineSpark, 0.0f, 0.0f, 22.0f, 0.0f, 0.0f, 0.0f, 1); c.FX_SendEvent(c.fxSawEngineSpark, PEM_TRIGGER); } c.FX_SpawnTransient(c.fxSawEngineIdle, TIDStringLiteral("IDS_FX_SMOKE_SAW")); c.FX_AttachAttachment(c.fxSawEngineIdle, iPickupID, TIDStringLiteral("ripCord")); c.FX_SetOffset(c.fxSawEngineIdle, 0.0f, 0.0f, 9.0f, 0.0f, 0.0f, 0.0f, 1); c.FX_SendEvent(c.fxSawEngineIdle, PEM_TRIGGER); c.Inventory_PlayAnimation("Saw_Heavy_Cycle", c.IV.Current_PickupID, 0.0f, 0, false, 3.0f); c.bSawInHeavyAttack = true; c.Grapple_Grab(true, false, false); c.PlayRumble("FallHeavy", 1.6f, 0.0f, 0.0f, false, 60.0f); if (c.Player_Controlled() && c.GetID() == c.GetPlayerID()) { c.PlayRumble("SawLoop", 0.0f, 0.0f, 0.0f, false, 60.0f); })
+#ifdef _XBOX
+	SCRIPT_SEQUENCE_EVENT(seq_Saw_HeavyEnder_Smog_GA, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Exit), c.StopRumble("FallHeavy"); c.ClearImmunity(0); c.bSawInHeavyAttack = false; c.Grapple_Release();)
+#else
+	SCRIPT_SEQUENCE_EVENT(seq_Saw_HeavyEnder_Smog_GA, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Exit), c.StopRumble("FallHeavy"); c.ClearImmunity(0); c.bSawInHeavyAttack = false; c.Grapple_Release(); c.SoundStop(c.sfxSawThrustLoop); c.SoundStop(c.sfxSawFleshLoop); c.FX_SendEvent(c.fxSawEngineIdle, PEM_UNTRIGGER); c.FX_SendEvent(c.fxSawEngineSpark, PEM_UNTRIGGER);)
+#endif
+SCRIPT_SEQUENCE_EVENT(seq_Saw_HeavyEnder_Smog_GA, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.Blend(sq_idx_Saw_HeavyEnder_Out, 0, 10, false);) SCRIPT_SEQUENCE_EVENT(seq_Saw_HeavyEnder_Smog_GA, char_script_Human, TFrameRangeCondition condition(0, -1, -1), ) SCRIPT_SEQUENCE_TICK(seq_Saw_HeavyEnder_Smog_GA, char_script_Human) SCRIPT_SEQUENCE_INSTANCE(seq_Saw_HeavyEnder_Smog_GA) // FUNCTION: SHH 0x10b69260 // FUNCTION: SHH 0x10b692b0 // FUNCTION: SHH 0x10b69370 // FUNCTION: SHH 0x10b69450 // FUNCTION: SHH 0x10b69470 // FUNCTION: SHH 0x10b697d0 // FUNCTION: SHH 0x10b69860 // FUNCTION: SHH 0x10b69890 // FUNCTION: SHH 0x10b698b0 // FUNCTION: SHH360 0x82e47140 // FUNCTION: SHH360 0x82e47f18 // FUNCTION: SHH360 0x82e444a8 // FUNCTION: SHH360 0x82e400c8 // STUB: SHH360 0x82e400d0 // STUB: SHH360 0x82e40398 // FUNCTION: SHH360 0x82e403f0 // FUNCTION: SHH360 0x82e40410 // FUNCTION: SHH360 0x82e40418 // FUNCTION: SHH360 0x82e471a8
 short sq_idx_Saw_Counter_Up;
-SCRIPT_SEQUENCE(seq_Saw_Counter_Up, char_script_Human, "Saw_Counter_Up", sq_idx_Saw_Counter_Up) // FUNCTION: SHH 0x10b698e0 // STUB: SHH360 0x82e471f8
+SCRIPT_SEQUENCE(seq_Saw_Counter_Up, char_script_Human, "Saw_Counter_Up", sq_idx_Saw_Counter_Up) // FUNCTION: SHH 0x10b698e0 // FUNCTION: SHH360 0x82e471f8
 
-SCRIPT_SEQUENCE_INIT(seq_Saw_Counter_Up) // FUNCTION: SHH 0x10b69930 // STUB: SHH360 0x82e44598
+SCRIPT_SEQUENCE_INIT(seq_Saw_Counter_Up) // FUNCTION: SHH 0x10b69930 // FUNCTION: SHH360 0x82e44598
 	m_defaultCategory.Set(_sqcat_attack);
 	m_defaultCategory.Set(_sqcat_upAttack);
 	m_defaultCategory.Set(_sqcat_dodgeAttack);
@@ -813,14 +855,14 @@ SCRIPT_SEQUENCE_TICK(seq_Saw_Counter_Up, char_script_Human) // FUNCTION: SHH 0x1
 	if (c.stalkTarget != 0 && c.Sequence_GetTick(0) >= 10) { c.Rotate_FaceTarget(c.stalkTarget, 2000.0f, 0, 0.0f); }
 
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Saw_Counter_Up)
+SCRIPT_SEQUENCE_INSTANCE(seq_Saw_Counter_Up) // FUNCTION: SHH360 0x82e47260
 
 
 
 short sq_idx_Saw_Counter_Down;
-SCRIPT_SEQUENCE(seq_Saw_Counter_Down, char_script_Human, "Saw_Counter_Down", sq_idx_Saw_Counter_Down) // FUNCTION: SHH 0x10b69f80 // STUB: SHH360 0x82e472b0
+SCRIPT_SEQUENCE(seq_Saw_Counter_Down, char_script_Human, "Saw_Counter_Down", sq_idx_Saw_Counter_Down) // FUNCTION: SHH 0x10b69f80 // FUNCTION: SHH360 0x82e472b0
 
-SCRIPT_SEQUENCE_INIT(seq_Saw_Counter_Down) // FUNCTION: SHH 0x10b69fd0 // STUB: SHH360 0x82e447d8
+SCRIPT_SEQUENCE_INIT(seq_Saw_Counter_Down) // FUNCTION: SHH 0x10b69fd0 // FUNCTION: SHH360 0x82e447d8
 	m_defaultCategory.Set(_sqcat_attack);
 	m_defaultCategory.Set(_sqcat_downAttack);
 	m_defaultCategory.Set(_sqcat_dodgeAttack);
@@ -852,14 +894,14 @@ SCRIPT_SEQUENCE_TICK(seq_Saw_Counter_Down, char_script_Human) // FUNCTION: SHH 0
 	if (c.stalkTarget != 0 && c.Sequence_GetTick(0) >= 10) { c.Rotate_FaceTarget(c.stalkTarget, 2000.0f, 0, 0.0f); }
 
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Saw_Counter_Down)
+SCRIPT_SEQUENCE_INSTANCE(seq_Saw_Counter_Down) // FUNCTION: SHH360 0x82e47318
 
 
 
 short sq_idx_Saw_Counter_Left;
-SCRIPT_SEQUENCE(seq_Saw_Counter_Left, char_script_Human, "Saw_Counter_Left", sq_idx_Saw_Counter_Left) // FUNCTION: SHH 0x10b6a620 // STUB: SHH360 0x82e47368
+SCRIPT_SEQUENCE(seq_Saw_Counter_Left, char_script_Human, "Saw_Counter_Left", sq_idx_Saw_Counter_Left) // FUNCTION: SHH 0x10b6a620 // FUNCTION: SHH360 0x82e47368
 
-SCRIPT_SEQUENCE_INIT(seq_Saw_Counter_Left) // FUNCTION: SHH 0x10b6a670 // STUB: SHH360 0x82e44a10
+SCRIPT_SEQUENCE_INIT(seq_Saw_Counter_Left) // FUNCTION: SHH 0x10b6a670 // FUNCTION: SHH360 0x82e44a10
 	m_defaultCategory.Set(_sqcat_attack);
 	m_defaultCategory.Set(_sqcat_leftAttack);
 	m_defaultCategory.Set(_sqcat_dodgeAttack);
@@ -891,14 +933,14 @@ SCRIPT_SEQUENCE_TICK(seq_Saw_Counter_Left, char_script_Human) // FUNCTION: SHH 0
 	if (c.stalkTarget != 0 && c.Sequence_GetTick(0) >= 10) { c.Rotate_FaceTarget(c.stalkTarget, 2000.0f, 0, 0.0f); }
 
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Saw_Counter_Left)
+SCRIPT_SEQUENCE_INSTANCE(seq_Saw_Counter_Left) // FUNCTION: SHH360 0x82e473d0
 
 
 
 short sq_idx_Saw_Counter_Right;
-SCRIPT_SEQUENCE(seq_Saw_Counter_Right, char_script_Human, "Saw_Counter_Right", sq_idx_Saw_Counter_Right) // FUNCTION: SHH 0x10b6acc0 // STUB: SHH360 0x82e47420
+SCRIPT_SEQUENCE(seq_Saw_Counter_Right, char_script_Human, "Saw_Counter_Right", sq_idx_Saw_Counter_Right) // FUNCTION: SHH 0x10b6acc0 // FUNCTION: SHH360 0x82e47420
 
-SCRIPT_SEQUENCE_INIT(seq_Saw_Counter_Right) // FUNCTION: SHH 0x10b6ad10 // STUB: SHH360 0x82e44c48
+SCRIPT_SEQUENCE_INIT(seq_Saw_Counter_Right) // FUNCTION: SHH 0x10b6ad10 // FUNCTION: SHH360 0x82e44c48
 	m_defaultCategory.Set(_sqcat_attack);
 	m_defaultCategory.Set(_sqcat_rightAttack);
 	m_defaultCategory.Set(_sqcat_dodgeAttack);
@@ -930,7 +972,7 @@ SCRIPT_SEQUENCE_TICK(seq_Saw_Counter_Right, char_script_Human) // FUNCTION: SHH 
 	if (c.stalkTarget != 0 && c.Sequence_GetTick(0) >= 10) { c.Rotate_FaceTarget(c.stalkTarget, 2000.0f, 0, 0.0f); }
 
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Saw_Counter_Right)
+SCRIPT_SEQUENCE_INSTANCE(seq_Saw_Counter_Right) // FUNCTION: SHH360 0x82e47488
 
 
 
@@ -947,9 +989,9 @@ SCRIPT_SEQUENCE_INSTANCE(seq_Saw_Counter_Right)
 
 
 short sq_idx_Saw_Dodge_Duck;
-SCRIPT_SEQUENCE(seq_Saw_Dodge_Duck, char_script_Human, "Saw_Dodge_Duck", sq_idx_Saw_Dodge_Duck) // FUNCTION: SHH 0x10b6b360 // STUB: SHH360 0x82e474d8
+SCRIPT_SEQUENCE(seq_Saw_Dodge_Duck, char_script_Human, "Saw_Dodge_Duck", sq_idx_Saw_Dodge_Duck) // FUNCTION: SHH 0x10b6b360 // FUNCTION: SHH360 0x82e474d8
 
-SCRIPT_SEQUENCE_INIT(seq_Saw_Dodge_Duck) // FUNCTION: SHH 0x10b6b3b0 // STUB: SHH360 0x82e44e80
+SCRIPT_SEQUENCE_INIT(seq_Saw_Dodge_Duck) // FUNCTION: SHH 0x10b6b3b0 // FUNCTION: SHH360 0x82e44e80
 	m_defaultCategory.Set(_sqcat_dodge);
 	m_defaultCategory.Set(_sqcat_attack);
 	m_defaultCategory.Set(_sqcat_upAttack);
@@ -984,15 +1026,15 @@ SCRIPT_SEQUENCE_TICK(seq_Saw_Dodge_Duck, char_script_Human) // FUNCTION: SHH 0x1
 	{
 		c.Rotate_FaceTarget(c.stalkTarget, 1000.0f, 0, 0.0f);
 	}
-SCRIPT_SEQUENCE_INSTANCE(seq_Saw_Dodge_Duck)
+SCRIPT_SEQUENCE_INSTANCE(seq_Saw_Dodge_Duck) // FUNCTION: SHH360 0x82e47540
 
 
 
 
 short sq_idx_Saw_Dodge_Omni;
-SCRIPT_SEQUENCE(seq_Saw_Dodge_Omni, char_script_Human, "Saw_Dodge_Omni", sq_idx_Saw_Dodge_Omni) // FUNCTION: SHH 0x10b6b890 // STUB: SHH360 0x82e47590
+SCRIPT_SEQUENCE(seq_Saw_Dodge_Omni, char_script_Human, "Saw_Dodge_Omni", sq_idx_Saw_Dodge_Omni) // FUNCTION: SHH 0x10b6b890 // FUNCTION: SHH360 0x82e47590
 
-SCRIPT_SEQUENCE_INIT(seq_Saw_Dodge_Omni) // FUNCTION: SHH 0x10b6b8e0 // STUB: SHH360 0x82e44ed0
+SCRIPT_SEQUENCE_INIT(seq_Saw_Dodge_Omni) // FUNCTION: SHH 0x10b6b8e0 // FUNCTION: SHH360 0x82e44ed0
 	m_defaultCategory.Set(_sqcat_dodge);
 	m_defaultCategory.Set(_sqcat_attack);
 	m_defaultCategory.Set(_sqcat_upAttack);
@@ -1026,24 +1068,24 @@ SCRIPT_SEQUENCE_EVENTS(seq_Saw_Dodge_Omni) // FUNCTION: SHH 0x10b6b940 // FUNCTI
 	SCRIPT_SEQUENCE_EVENT(seq_Saw_Dodge_Omni, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.BlendFromCommittedState(-1, -1);) // FUNCTION: SHH 0x10b6bb70 // FUNCTION: SHH360 0x82e40fb0
 
 
-	SCRIPT_SEQUENCE_EVENT(seq_Saw_Dodge_Omni, char_script_Human, TFrameRangeCondition condition(0, 9, -1), c.Phys_Nudge(0.0f, 0.0f, (((c.stalkTarget != 0 && c.giCommand_On(7, 0) > 0) ? 1.0f : 0.0f) + 1.0));) // FUNCTION: SHH 0x10b6bba0 // STUB: SHH360 0x82e40fc0
-
-
+#ifdef _XBOX
+	SCRIPT_SEQUENCE_EVENT(seq_Saw_Dodge_Omni, char_script_Human, TFrameRangeCondition condition(0, 9, -1), c.Phys_Nudge(0.0f, 0.0f, (((c.stalkTarget != 0 && c.giCommand_On(7, 0) > 0) ? 1.0f : 0.0f) + 1.0f));) // FUNCTION: SHH360 0x82e40fc0
+#else
+	SCRIPT_SEQUENCE_EVENT(seq_Saw_Dodge_Omni, char_script_Human, TFrameRangeCondition condition(0, 9, -1), c.Phys_Nudge(0.0f, 0.0f, (((c.stalkTarget != 0 && c.giCommand_On(7, 0) > 0) ? 1.0f : 0.0f) + 1.0));) // FUNCTION: SHH 0x10b6bba0
+#endif
 	SCRIPT_SEQUENCE_EVENT(seq_Saw_Dodge_Omni, char_script_Human, TFrameRangeCondition condition(10, -1, -1), ) // FUNCTION: SHH 0x10b6bc20 // FUNCTION: SHH360 0x82e41050
 SCRIPT_SEQUENCE_TICK(seq_Saw_Dodge_Omni, char_script_Human) // FUNCTION: SHH 0x10b6bc40 // FUNCTION: SHH360 0x82e41058
 	c.Melee_DefenseOfferAttacks(15, 45, 4);
 	c.Melee_DefenseOfferEarlyExit(-1);
 	c.Melee_DefenseRotateScaled(false);
-
-SCRIPT_SEQUENCE_INSTANCE(seq_Saw_Dodge_Omni)
-
+SCRIPT_SEQUENCE_INSTANCE(seq_Saw_Dodge_Omni) // FUNCTION: SHH360 0x82e475f8
 
 
 
 short sq_idx_Saw_Dodge_Left;
-SCRIPT_SEQUENCE(seq_Saw_Dodge_Left, char_script_Human, "Saw_Dodge_Left", sq_idx_Saw_Dodge_Left) // FUNCTION: SHH 0x10b6bc90 // STUB: SHH360 0x82e47648
+SCRIPT_SEQUENCE(seq_Saw_Dodge_Left, char_script_Human, "Saw_Dodge_Left", sq_idx_Saw_Dodge_Left) // FUNCTION: SHH 0x10b6bc90 // FUNCTION: SHH360 0x82e47648
 
-SCRIPT_SEQUENCE_INIT(seq_Saw_Dodge_Left) // FUNCTION: SHH 0x10b6bce0 // STUB: SHH360 0x82e45048
+SCRIPT_SEQUENCE_INIT(seq_Saw_Dodge_Left) // FUNCTION: SHH 0x10b6bce0 // FUNCTION: SHH360 0x82e45048
 	m_defaultCategory.Set(_sqcat_dodge);
 	m_defaultCategory.Set(_sqcat_attack);
 	m_defaultCategory.Set(_sqcat_leftAttack);
@@ -1067,25 +1109,25 @@ SCRIPT_SEQUENCE_EVENTS(seq_Saw_Dodge_Left) // FUNCTION: SHH 0x10b6bd40 // FUNCTI
 	SCRIPT_SEQUENCE_EVENT(seq_Saw_Dodge_Left, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.BlendFromCommittedState(-1, -1);) // FUNCTION: SHH 0x10b6bf80 // FUNCTION: SHH360 0x82e41138
 
 
-	SCRIPT_SEQUENCE_EVENT(seq_Saw_Dodge_Left, char_script_Human, TFrameRangeCondition condition(0, 15, -1), c.Phys_Nudge(-((((c.stalkTarget != 0 && c.giCommand_On(7, 0) > 0) ? 1.0f : 0.0f) + 1.0)), 0.0f, (((c.stalkTarget != 0 && c.giCommand_On(7, 0) > 0 && 1) ? 1.0f : 0.0f) + 0.0));) // FUNCTION: SHH 0x10b6bfb0 // STUB: SHH360 0x82e41148
-
+#ifdef _XBOX
+	SCRIPT_SEQUENCE_EVENT(seq_Saw_Dodge_Left, char_script_Human, TFrameRangeCondition condition(0, 15, -1), c.Phys_Nudge(-((((c.stalkTarget != 0 && c.giCommand_On(7, 0) > 0) ? 1.0f : 0.0f) + 1.0f)), 0.0f, (((c.stalkTarget != 0 && c.giCommand_On(7, 0) > 0) ? 1.0f : 0.0f) + 0.0f));) // FUNCTION: SHH360 0x82e41148
+#else
+	SCRIPT_SEQUENCE_EVENT(seq_Saw_Dodge_Left, char_script_Human, TFrameRangeCondition condition(0, 15, -1), c.Phys_Nudge(-((((c.stalkTarget != 0 && c.giCommand_On(7, 0) > 0) ? 1.0f : 0.0f) + 1.0)), 0.0f, (((c.stalkTarget != 0 && c.giCommand_On(7, 0) > 0 && 1) ? 1.0f : 0.0f) + 0.0));) // FUNCTION: SHH 0x10b6bfb0
+#endif
 	SCRIPT_SEQUENCE_EVENT(seq_Saw_Dodge_Left, char_script_Human, TFrameRangeCondition condition(16, 16, 0), c.CurSequence_SetCategory(4, false, -1);) // FUNCTION: SHH 0x10b6c090 // FUNCTION: SHH360 0x82e41210
-
-
 	SCRIPT_SEQUENCE_EVENT(seq_Saw_Dodge_Left, char_script_Human, TFrameRangeCondition condition(17, -1, -1), ) // FUNCTION: SHH 0x10b6c0c0 // FUNCTION: SHH360 0x82e41228
 SCRIPT_SEQUENCE_TICK(seq_Saw_Dodge_Left, char_script_Human) // FUNCTION: SHH 0x10b6c0e0 // FUNCTION: SHH360 0x82e41230
 	c.Melee_DefenseOfferAttacks(15, 45, 4);
 	c.Melee_DefenseOfferEarlyExit(-1);
 	c.Melee_DefenseRotateScaled(false);
-
-SCRIPT_SEQUENCE_INSTANCE(seq_Saw_Dodge_Left)
+SCRIPT_SEQUENCE_INSTANCE(seq_Saw_Dodge_Left) // FUNCTION: SHH360 0x82e476b0
 
 
 
 short sq_idx_Saw_Dodge_Right;
-SCRIPT_SEQUENCE(seq_Saw_Dodge_Right, char_script_Human, "Saw_Dodge_Right", sq_idx_Saw_Dodge_Right) // FUNCTION: SHH 0x10b6c130 // STUB: SHH360 0x82e47700
+SCRIPT_SEQUENCE(seq_Saw_Dodge_Right, char_script_Human, "Saw_Dodge_Right", sq_idx_Saw_Dodge_Right) // FUNCTION: SHH 0x10b6c130 // FUNCTION: SHH360 0x82e47700
 
-SCRIPT_SEQUENCE_INIT(seq_Saw_Dodge_Right) // FUNCTION: SHH 0x10b6c180 // STUB: SHH360 0x82e45208
+SCRIPT_SEQUENCE_INIT(seq_Saw_Dodge_Right) // FUNCTION: SHH 0x10b6c180 // FUNCTION: SHH360 0x82e45208
 	m_defaultCategory.Set(_sqcat_dodge);
 	m_defaultCategory.Set(_sqcat_attack);
 	m_defaultCategory.Set(_sqcat_rightAttack);
@@ -1109,25 +1151,25 @@ SCRIPT_SEQUENCE_EVENTS(seq_Saw_Dodge_Right) // FUNCTION: SHH 0x10b6c1e0 // FUNCT
 	SCRIPT_SEQUENCE_EVENT(seq_Saw_Dodge_Right, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.BlendFromCommittedState(-1, -1);) // FUNCTION: SHH 0x10b6c420 // FUNCTION: SHH360 0x82e41310
 
 
-	SCRIPT_SEQUENCE_EVENT(seq_Saw_Dodge_Right, char_script_Human, TFrameRangeCondition condition(0, 15, -1), c.Phys_Nudge((((c.stalkTarget != 0 && c.giCommand_On(7, 0) > 0) ? 1.0f : 0.0f) + 1.0), 0.0f, (((c.stalkTarget != 0 && c.giCommand_On(7, 0) > 0 && 1) ? 1.0f : 0.0f) + 0.0));) // FUNCTION: SHH 0x10b6c450 // STUB: SHH360 0x82e41320
-
+#ifdef _XBOX
+	SCRIPT_SEQUENCE_EVENT(seq_Saw_Dodge_Right, char_script_Human, TFrameRangeCondition condition(0, 15, -1), c.Phys_Nudge((((c.stalkTarget != 0 && c.giCommand_On(7, 0) > 0) ? 1.0f : 0.0f) + 1.0f), 0.0f, (((c.stalkTarget != 0 && c.giCommand_On(7, 0) > 0) ? 1.0f : 0.0f) + 0.0f));) // FUNCTION: SHH360 0x82e41320
+#else
+	SCRIPT_SEQUENCE_EVENT(seq_Saw_Dodge_Right, char_script_Human, TFrameRangeCondition condition(0, 15, -1), c.Phys_Nudge((((c.stalkTarget != 0 && c.giCommand_On(7, 0) > 0) ? 1.0f : 0.0f) + 1.0), 0.0f, (((c.stalkTarget != 0 && c.giCommand_On(7, 0) > 0 && 1) ? 1.0f : 0.0f) + 0.0));) // FUNCTION: SHH 0x10b6c450
+#endif
 	SCRIPT_SEQUENCE_EVENT(seq_Saw_Dodge_Right, char_script_Human, TFrameRangeCondition condition(16, 16, 0), c.CurSequence_SetCategory(4, false, -1);) // FUNCTION: SHH 0x10b6c520 // FUNCTION: SHH360 0x82e413e8
-
 	SCRIPT_SEQUENCE_EVENT(seq_Saw_Dodge_Right, char_script_Human, TFrameRangeCondition condition(17, -1, -1), ) // FUNCTION: SHH 0x10b6c550 // FUNCTION: SHH360 0x82e41400
 SCRIPT_SEQUENCE_TICK(seq_Saw_Dodge_Right, char_script_Human) // FUNCTION: SHH 0x10b6c570 // FUNCTION: SHH360 0x82e41408
 	c.Melee_DefenseOfferAttacks(15, 45, 4);
 	c.Melee_DefenseOfferEarlyExit(-1);
 	c.Melee_DefenseRotateScaled(false);
-
-SCRIPT_SEQUENCE_INSTANCE(seq_Saw_Dodge_Right)
-
+SCRIPT_SEQUENCE_INSTANCE(seq_Saw_Dodge_Right) // FUNCTION: SHH360 0x82e47768
 
 
 
 short sq_idx_Saw_Dodge_Forward;
-SCRIPT_SEQUENCE(seq_Saw_Dodge_Forward, char_script_Human, "Saw_Dodge_Forward", sq_idx_Saw_Dodge_Forward) // FUNCTION: SHH 0x10b6c5c0 // STUB: SHH360 0x82e477b8
+SCRIPT_SEQUENCE(seq_Saw_Dodge_Forward, char_script_Human, "Saw_Dodge_Forward", sq_idx_Saw_Dodge_Forward) // FUNCTION: SHH 0x10b6c5c0 // FUNCTION: SHH360 0x82e477b8
 
-SCRIPT_SEQUENCE_INIT(seq_Saw_Dodge_Forward) // FUNCTION: SHH 0x10b6c610 // STUB: SHH360 0x82e453c8
+SCRIPT_SEQUENCE_INIT(seq_Saw_Dodge_Forward) // FUNCTION: SHH 0x10b6c610 // FUNCTION: SHH360 0x82e453c8
 	m_defaultCategory.Set(_sqcat_dodge);
 	m_defaultCategory.Set(_sqcat_attack);
 	m_defaultCategory.Set(_sqcat_upAttack);
@@ -1152,25 +1194,25 @@ SCRIPT_SEQUENCE_EVENTS(seq_Saw_Dodge_Forward) // FUNCTION: SHH 0x10b6c670 // FUN
 	SCRIPT_SEQUENCE_EVENT(seq_Saw_Dodge_Forward, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.BlendFromCommittedState(-1, -1);) // FUNCTION: SHH 0x10b6c900 // FUNCTION: SHH360 0x82e414e8
 
 
-	SCRIPT_SEQUENCE_EVENT(seq_Saw_Dodge_Forward, char_script_Human, TFrameRangeCondition condition(0, 9, -1), c.Phys_Nudge(0.0f, 0.0f, (((c.stalkTarget != 0 && c.giCommand_On(7, 0) > 0) ? 1.0f : 0.0f) + 1.0));) // FUNCTION: SHH 0x10b6c930 // STUB: SHH360 0x82e414f8
-
+#ifdef _XBOX
+	SCRIPT_SEQUENCE_EVENT(seq_Saw_Dodge_Forward, char_script_Human, TFrameRangeCondition condition(0, 9, -1), c.Phys_Nudge(0.0f, 0.0f, (((c.stalkTarget != 0 && c.giCommand_On(7, 0) > 0) ? 1.0f : 0.0f) + 1.0f));) // FUNCTION: SHH360 0x82e414f8
+#else
+	SCRIPT_SEQUENCE_EVENT(seq_Saw_Dodge_Forward, char_script_Human, TFrameRangeCondition condition(0, 9, -1), c.Phys_Nudge(0.0f, 0.0f, (((c.stalkTarget != 0 && c.giCommand_On(7, 0) > 0) ? 1.0f : 0.0f) + 1.0));) // FUNCTION: SHH 0x10b6c930
+#endif
 	SCRIPT_SEQUENCE_EVENT(seq_Saw_Dodge_Forward, char_script_Human, TFrameRangeCondition condition(10, 15, -1), ) // FUNCTION: SHH 0x10b6c9b0 // FUNCTION: SHH360 0x82e41588
 	SCRIPT_SEQUENCE_EVENT(seq_Saw_Dodge_Forward, char_script_Human, TFrameRangeCondition condition(16, 16, 0), c.CurSequence_SetCategory(4, false, -1);) // FUNCTION: SHH 0x10b6c9d0 // FUNCTION: SHH360 0x82e41590
-
 	SCRIPT_SEQUENCE_EVENT(seq_Saw_Dodge_Forward, char_script_Human, TFrameRangeCondition condition(17, -1, -1), ) // FUNCTION: SHH 0x10b6ca00 // FUNCTION: SHH360 0x82e415a8
 SCRIPT_SEQUENCE_TICK(seq_Saw_Dodge_Forward, char_script_Human) // FUNCTION: SHH 0x10b6ca20 // FUNCTION: SHH360 0x82e415b0
 	c.Melee_DefenseOfferAttacks(15, 45, 4);
 	c.Melee_DefenseOfferEarlyExit(-1);
 	c.Melee_DefenseRotateScaled(false);
-
-SCRIPT_SEQUENCE_INSTANCE(seq_Saw_Dodge_Forward)
-
+SCRIPT_SEQUENCE_INSTANCE(seq_Saw_Dodge_Forward) // FUNCTION: SHH360 0x82e47820
 
 
 short sq_idx_Saw_Dodge_Back;
-SCRIPT_SEQUENCE(seq_Saw_Dodge_Back, char_script_Human, "Saw_Dodge_Back", sq_idx_Saw_Dodge_Back) // FUNCTION: SHH 0x10b6ca70 // STUB: SHH360 0x82e47870
+SCRIPT_SEQUENCE(seq_Saw_Dodge_Back, char_script_Human, "Saw_Dodge_Back", sq_idx_Saw_Dodge_Back) // FUNCTION: SHH 0x10b6ca70 // FUNCTION: SHH360 0x82e47870
 
-SCRIPT_SEQUENCE_INIT(seq_Saw_Dodge_Back) // FUNCTION: SHH 0x10b6cac0 // STUB: SHH360 0x82e455d0
+SCRIPT_SEQUENCE_INIT(seq_Saw_Dodge_Back) // FUNCTION: SHH 0x10b6cac0 // FUNCTION: SHH360 0x82e455d0
 	m_defaultCategory.Set(_sqcat_dodge);
 	m_defaultCategory.Set(_sqcat_attack);
 	m_defaultCategory.Set(_sqcat_downAttack);
@@ -1194,14 +1236,15 @@ SCRIPT_SEQUENCE_EVENTS(seq_Saw_Dodge_Back) // FUNCTION: SHH 0x10b6cb20 // FUNCTI
 	SCRIPT_SEQUENCE_EVENT(seq_Saw_Dodge_Back, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.BlendFromCommittedState(-1, -1);) // FUNCTION: SHH 0x10b6cd60 // FUNCTION: SHH360 0x82e41690
 
 
-	SCRIPT_SEQUENCE_EVENT(seq_Saw_Dodge_Back, char_script_Human, TFrameRangeCondition condition(0, 15, -1), c.Phys_Nudge(0.0f, 0.0f, -((((c.stalkTarget != 0 && c.giCommand_On(7, 0) > 0) ? 1.0f : 0.0f) + 1.0)));) // FUNCTION: SHH 0x10b6cd90 // STUB: SHH360 0x82e416a0
-
+#ifdef _XBOX
+	SCRIPT_SEQUENCE_EVENT(seq_Saw_Dodge_Back, char_script_Human, TFrameRangeCondition condition(0, 15, -1), c.Phys_Nudge(0.0f, 0.0f, -((((c.stalkTarget != 0 && c.giCommand_On(7, 0) > 0) ? 1.0f : 0.0f) + 1.0f)));) // FUNCTION: SHH360 0x82e416a0
+#else
+	SCRIPT_SEQUENCE_EVENT(seq_Saw_Dodge_Back, char_script_Human, TFrameRangeCondition condition(0, 15, -1), c.Phys_Nudge(0.0f, 0.0f, -((((c.stalkTarget != 0 && c.giCommand_On(7, 0) > 0) ? 1.0f : 0.0f) + 1.0)));) // FUNCTION: SHH 0x10b6cd90
+#endif
 	SCRIPT_SEQUENCE_EVENT(seq_Saw_Dodge_Back, char_script_Human, TFrameRangeCondition condition(16, 16, 0), c.CurSequence_SetCategory(4, false, -1);) // FUNCTION: SHH 0x10b6ce20 // FUNCTION: SHH360 0x82e41730
-
 	SCRIPT_SEQUENCE_EVENT(seq_Saw_Dodge_Back, char_script_Human, TFrameRangeCondition condition(17, -1, -1), ) // FUNCTION: SHH 0x10b6ce50 // FUNCTION: SHH360 0x82e41748
 SCRIPT_SEQUENCE_TICK(seq_Saw_Dodge_Back, char_script_Human) // FUNCTION: SHH 0x10b6ce70 // FUNCTION: SHH360 0x82e41750
 	c.Melee_DefenseOfferAttacks(15, 45, 4);
 	c.Melee_DefenseOfferEarlyExit(-1);
 	c.Melee_DefenseRotateScaled(false);
-
-SCRIPT_SEQUENCE_INSTANCE(seq_Saw_Dodge_Back)
+SCRIPT_SEQUENCE_INSTANCE(seq_Saw_Dodge_Back) // FUNCTION: SHH360 0x82e478d8

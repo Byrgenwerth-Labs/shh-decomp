@@ -5,7 +5,7 @@
 
 struct char_script_Smog : public char_script_Nightmare
 {
-	SCRIPT_RTTI_DECLARE(char_script_Smog, char_script_Nightmare) // FUNCTION: SHH 0x109dc4c0 // FUNCTION: SHH 0x109dc4f0 // FUNCTION: SHH 0x109dc570 // FUNCTION: SHH 0x109dc5a0 // FUNCTION: SHH360 0x82d31748 // FUNCTION: SHH360 0x82d31780 // FUNCTION: SHH360 0x82d31810 // FUNCTION: SHH360 0x82d314b8
+	SCRIPT_RTTI_DECLARE(char_script_Smog, char_script_Nightmare) // FUNCTION: SHH 0x109dc4c0 // FUNCTION: SHH 0x109dc4f0 // FUNCTION: SHH 0x109dc570 // FUNCTION: SHH 0x109dc5a0 // FUNCTION: SHH360 0x82d31748 // FUNCTION: SHH360 0x82d31780 // FUNCTION: SHH360 0x82d31810 // FUNCTION: SHH360 0x82d314b8 // FUNCTION: SHH360 0x82d314a8 // FUNCTION: SHH360 0x82d31710
 	typedef char_script_Nightmare parent;
 	char_script_Smog(scripting::TScriptCharacterDef* scriptDef) : parent(scriptDef) {} // FUNCTION: SHH 0x109dc370 // STUB: SHH360 0x82d31430
 	virtual const char* GetScriptName() const { return "Smog"; } // FUNCTION: SHH 0x109dc5c0 // FUNCTION: SHH360 0x82d314c8

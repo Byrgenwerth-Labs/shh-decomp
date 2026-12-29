@@ -5,7 +5,7 @@
 
 struct char_script_AxeHead : public char_script_Nightmare
 {
-	SCRIPT_RTTI_DECLARE(char_script_AxeHead, char_script_Nightmare) // FUNCTION: SHH 0x10992ff0 // FUNCTION: SHH 0x10993020 // FUNCTION: SHH 0x109930a0 // FUNCTION: SHH 0x109930d0 // FUNCTION: SHH360 0x82cfd1e8 // FUNCTION: SHH360 0x82cfd220 // FUNCTION: SHH360 0x82cfd2b0 // FUNCTION: SHH360 0x82cfd028
+	SCRIPT_RTTI_DECLARE(char_script_AxeHead, char_script_Nightmare) // FUNCTION: SHH 0x10992ff0 // FUNCTION: SHH 0x10993020 // FUNCTION: SHH 0x109930a0 // FUNCTION: SHH 0x109930d0 // FUNCTION: SHH360 0x82cfd1e8 // FUNCTION: SHH360 0x82cfd220 // FUNCTION: SHH360 0x82cfd2b0 // FUNCTION: SHH360 0x82cfd028 // FUNCTION: SHH360 0x82cfd018 // FUNCTION: SHH360 0x82cfd1b0
 	typedef char_script_Nightmare parent;
 	char_script_AxeHead(scripting::TScriptCharacterDef* scriptDef) : parent(scriptDef) {} // FUNCTION: SHH 0x10992f20 // STUB: SHH360 0x82cfcfb8
 	virtual const char* GetScriptName() const { return "AxeHead"; } // FUNCTION: SHH 0x109930f0 // FUNCTION: SHH360 0x82cfd038

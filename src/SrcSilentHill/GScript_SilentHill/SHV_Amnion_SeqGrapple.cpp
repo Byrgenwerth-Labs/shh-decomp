@@ -13,7 +13,7 @@
 short sq_idx_Amnion_BF_ThrowAttempt;
 SCRIPT_SEQUENCE(seq_Amnion_BF_ThrowAttempt, char_script_Amnion, "Amnion_BF_ThrowAttempt", sq_idx_Amnion_BF_ThrowAttempt) // FUNCTION: SHH 0x10aa1700 // FUNCTION: SHH360 0x82dbd900
 
-SCRIPT_SEQUENCE_INIT(seq_Amnion_BF_ThrowAttempt) // FUNCTION: SHH 0x10aa1750 // STUB: SHH360 0x82dbd060
+SCRIPT_SEQUENCE_INIT(seq_Amnion_BF_ThrowAttempt) // FUNCTION: SHH 0x10aa1750 // FUNCTION: SHH360 0x82dbd060
 	m_defaultCategory.Set(_sqcat_attack);
 	m_defaultCategory.Set(_sqcat_ceiling);
 	m_defaultCategory.Set(_sqcat_blockBreaker);
@@ -50,12 +50,12 @@ SCRIPT_SEQUENCE_EVENTS(seq_Amnion_BF_ThrowAttempt) // FUNCTION: SHH 0x10aa17a0 /
 SCRIPT_SEQUENCE_TICK(seq_Amnion_BF_ThrowAttempt, char_script_Amnion) // FUNCTION: SHH 0x10aa1ce0 // FUNCTION: SHH360 0x82dbcd60
 	c.Melee_OfferPerfectDefense("DodgeRoll_B", 90, 90, 60);
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Amnion_BF_ThrowAttempt)
+SCRIPT_SEQUENCE_INSTANCE(seq_Amnion_BF_ThrowAttempt) // FUNCTION: SHH360 0x82dbd740
 
 short sq_idx_Amnion_BF_GroundThrowAttempt;
 SCRIPT_SEQUENCE(seq_Amnion_BF_GroundThrowAttempt, char_script_Amnion, "Amnion_BF_GroundThrowAttempt", sq_idx_Amnion_BF_GroundThrowAttempt) // FUNCTION: SHH 0x10aa1d20 // FUNCTION: SHH360 0x82dbd790
 
-SCRIPT_SEQUENCE_INIT(seq_Amnion_BF_GroundThrowAttempt) // FUNCTION: SHH 0x10aa1d70 // STUB: SHH360 0x82dbd340
+SCRIPT_SEQUENCE_INIT(seq_Amnion_BF_GroundThrowAttempt) // FUNCTION: SHH 0x10aa1d70 // FUNCTION: SHH360 0x82dbd340
 	m_defaultCategory.Set(_sqcat_attack);
 	m_defaultCategory.Set(_sqcat_ceiling);
 	m_defaultCategory.Set(_sqcat_blockBreaker);
@@ -93,23 +93,23 @@ SCRIPT_SEQUENCE_EVENTS(seq_Amnion_BF_GroundThrowAttempt) // FUNCTION: SHH 0x10aa
 SCRIPT_SEQUENCE_TICK(seq_Amnion_BF_GroundThrowAttempt, char_script_Amnion) // FUNCTION: SHH 0x10aa2310 // FUNCTION: SHH360 0x82dbcf38
 	c.Melee_OfferPerfectDefense("DodgeRoll_B", 90, 90, 60);
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Amnion_BF_GroundThrowAttempt)
+SCRIPT_SEQUENCE_INSTANCE(seq_Amnion_BF_GroundThrowAttempt) // FUNCTION: SHH360 0x82dbd7f8
 
 short sq_idx_Amnion_BF_Throw_GA;
 SCRIPT_SEQUENCE(seq_Amnion_BF_Throw_GA, char_script_Amnion, "Amnion_BF_Throw_GA", sq_idx_Amnion_BF_Throw_GA) // FUNCTION: SHH 0x10aa2350 // FUNCTION: SHH360 0x82dbd848
 
-SCRIPT_SEQUENCE_INIT(seq_Amnion_BF_Throw_GA) // FUNCTION: SHH 0x10aa23a0 // STUB: SHH360 0x82dbd628
+SCRIPT_SEQUENCE_INIT(seq_Amnion_BF_Throw_GA) // FUNCTION: SHH 0x10aa23a0 // FUNCTION: SHH360 0x82dbd628
 	m_defaultCategory.Set(_sqcat_grab);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 	m_animName = "GA_AMN_BF_Throw";
 
 SCRIPT_SEQUENCE_EVENTS(seq_Amnion_BF_Throw_GA) // FUNCTION: SHH 0x10aa23d0 // FUNCTION: SHH360 0x82dbd650
 	SCRIPT_SEQUENCE_EVENT(seq_Amnion_BF_Throw_GA, char_script_Amnion, TDummyCondition condition, ) // FUNCTION: SHH 0x10aa24b0 // FUNCTION: SHH360 0x82dbcf80
-	SCRIPT_SEQUENCE_EVENT(seq_Amnion_BF_Throw_GA, char_script_Amnion, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Grapple_Grab(false, true, true); c.nLastCameraPath = c.AnimCam_RandomPlay(c.GA_AMN_BFThrow_CAM, 0.0f, 0.0f, false, ITP_LINEAR, false);) // FUNCTION: SHH 0x10aa24d0 // STUB: SHH360 0x82dbcf88
-
-
-
-
+#ifdef _XBOX
+	SCRIPT_SEQUENCE_EVENT(seq_Amnion_BF_Throw_GA, char_script_Amnion, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Grapple_Grab(true, false, false); c.nLastCameraPath = c.AnimCam_RandomPlay(c.GA_AMN_BFThrow_CAM, 0.0f, 0.0f, false, ITP_LINEAR, false);) // STUB: SHH360 0x82dbcf88
+#else
+	SCRIPT_SEQUENCE_EVENT(seq_Amnion_BF_Throw_GA, char_script_Amnion, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Grapple_Grab(false, true, true); c.nLastCameraPath = c.AnimCam_RandomPlay(c.GA_AMN_BFThrow_CAM, 0.0f, 0.0f, false, ITP_LINEAR, false);) // FUNCTION: SHH 0x10aa24d0
+#endif
 
 
 
@@ -123,4 +123,4 @@ SCRIPT_SEQUENCE_EVENTS(seq_Amnion_BF_Throw_GA) // FUNCTION: SHH 0x10aa23d0 // FU
 	SCRIPT_SEQUENCE_EVENT(seq_Amnion_BF_Throw_GA, char_script_Amnion, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10aa2590 // FUNCTION: SHH360 0x82dbd050
 SCRIPT_SEQUENCE_TICK(seq_Amnion_BF_Throw_GA, char_script_Amnion) // FUNCTION: SHH 0x10aa25b0 // FUNCTION: SHH360 0x82dbd058
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Amnion_BF_Throw_GA)
+SCRIPT_SEQUENCE_INSTANCE(seq_Amnion_BF_Throw_GA) // FUNCTION: SHH360 0x82dbd8b0

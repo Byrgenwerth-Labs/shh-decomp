@@ -12,7 +12,7 @@
 short sq_idx_BloodBoss_Quad_CeilingGrab_Dive;
 SCRIPT_SEQUENCE(seq_BloodBoss_Quad_CeilingGrab_Dive, char_script_BloodBoss, "BloodBoss_Quad_CeilingGrab_Dive", sq_idx_BloodBoss_Quad_CeilingGrab_Dive) // FUNCTION: SHH 0x1094cb80 // FUNCTION: SHH360 0x82ccbba0
 
-SCRIPT_SEQUENCE_INIT(seq_BloodBoss_Quad_CeilingGrab_Dive) // FUNCTION: SHH 0x1094cbd0 // STUB: SHH360 0x82cca898
+SCRIPT_SEQUENCE_INIT(seq_BloodBoss_Quad_CeilingGrab_Dive) // FUNCTION: SHH 0x1094cbd0 // FUNCTION: SHH360 0x82cca898
 	m_defaultCategory.Set(_sqcat_attack);
 	m_defaultCategory.Set(_sqcat_falling);
 	m_defaultCategory.Set(_sqcat_ceiling);
@@ -83,12 +83,12 @@ SCRIPT_SEQUENCE_TICK(seq_BloodBoss_Quad_CeilingGrab_Dive, char_script_BloodBoss)
 
 
 
-SCRIPT_SEQUENCE_INSTANCE(seq_BloodBoss_Quad_CeilingGrab_Dive)
+SCRIPT_SEQUENCE_INSTANCE(seq_BloodBoss_Quad_CeilingGrab_Dive) // FUNCTION: SHH360 0x82ccb700
 
 short sq_idx_BloodBoss_Quad_CeilingGrab_DiveFail;
 SCRIPT_SEQUENCE(seq_BloodBoss_Quad_CeilingGrab_DiveFail, char_script_BloodBoss, "BloodBoss_Quad_CeilingGrab_DiveFail", sq_idx_BloodBoss_Quad_CeilingGrab_DiveFail) // FUNCTION: SHH 0x1094d3e0 // FUNCTION: SHH360 0x82ccb750
 
-SCRIPT_SEQUENCE_INIT(seq_BloodBoss_Quad_CeilingGrab_DiveFail) // FUNCTION: SHH 0x1094d430 // STUB: SHH360 0x82ccabb8
+SCRIPT_SEQUENCE_INIT(seq_BloodBoss_Quad_CeilingGrab_DiveFail) // FUNCTION: SHH 0x1094d430 // FUNCTION: SHH360 0x82ccabb8
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 	m_animName = "BB_CeilingDiveGrab_Fail";
 
@@ -124,12 +124,12 @@ SCRIPT_SEQUENCE_EVENTS(seq_BloodBoss_Quad_CeilingGrab_DiveFail) // FUNCTION: SHH
 	SCRIPT_SEQUENCE_EVENT(seq_BloodBoss_Quad_CeilingGrab_DiveFail, char_script_BloodBoss, TFrameRangeCondition condition(7, -1, -1), ) // FUNCTION: SHH 0x1094d740 // FUNCTION: SHH360 0x82cca398
 SCRIPT_SEQUENCE_TICK(seq_BloodBoss_Quad_CeilingGrab_DiveFail, char_script_BloodBoss) // FUNCTION: SHH 0x1094d760 // FUNCTION: SHH360 0x82cca3a0
 
-SCRIPT_SEQUENCE_INSTANCE(seq_BloodBoss_Quad_CeilingGrab_DiveFail)
+SCRIPT_SEQUENCE_INSTANCE(seq_BloodBoss_Quad_CeilingGrab_DiveFail) // FUNCTION: SHH360 0x82ccb7b8
 
 short sq_idx_BloodBoss_Quad_CeilingGrab_GA;
 SCRIPT_SEQUENCE(seq_BloodBoss_Quad_CeilingGrab_GA, char_script_BloodBoss, "BloodBoss_Quad_CeilingGrab_GA", sq_idx_BloodBoss_Quad_CeilingGrab_GA) // FUNCTION: SHH 0x1094d790 // FUNCTION: SHH360 0x82ccb808
 
-SCRIPT_SEQUENCE_INIT(seq_BloodBoss_Quad_CeilingGrab_GA) // FUNCTION: SHH 0x1094d7e0 // STUB: SHH360 0x82ccad48
+SCRIPT_SEQUENCE_INIT(seq_BloodBoss_Quad_CeilingGrab_GA) // FUNCTION: SHH 0x1094d7e0 // FUNCTION: SHH360 0x82ccad48
 	m_defaultCategory.Set(_sqcat_grab);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 	m_animName = "GA_BB_Struggle_Into";
@@ -173,12 +173,12 @@ SCRIPT_SEQUENCE_EVENTS(seq_BloodBoss_Quad_CeilingGrab_GA) // FUNCTION: SHH 0x109
 	SCRIPT_SEQUENCE_EVENT(seq_BloodBoss_Quad_CeilingGrab_GA, char_script_BloodBoss, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x1094dbd0 // FUNCTION: SHH360 0x82cca520
 SCRIPT_SEQUENCE_TICK(seq_BloodBoss_Quad_CeilingGrab_GA, char_script_BloodBoss) // FUNCTION: SHH 0x1094dbf0 // FUNCTION: SHH360 0x82cca528
 
-SCRIPT_SEQUENCE_INSTANCE(seq_BloodBoss_Quad_CeilingGrab_GA)
+SCRIPT_SEQUENCE_INSTANCE(seq_BloodBoss_Quad_CeilingGrab_GA) // FUNCTION: SHH360 0x82ccb870
 
 short sq_idx_BloodBoss_Quad_Struggle_GA;
 SCRIPT_SEQUENCE(seq_BloodBoss_Quad_Struggle_GA, char_script_BloodBoss, "BloodBoss_Quad_Struggle_GA", sq_idx_BloodBoss_Quad_Struggle_GA) // FUNCTION: SHH 0x1094dc20 // FUNCTION: SHH360 0x82ccb8c0
 
-SCRIPT_SEQUENCE_INIT(seq_BloodBoss_Quad_Struggle_GA) // FUNCTION: SHH 0x1094dc70 // STUB: SHH360 0x82ccae48
+SCRIPT_SEQUENCE_INIT(seq_BloodBoss_Quad_Struggle_GA) // FUNCTION: SHH 0x1094dc70 // FUNCTION: SHH360 0x82ccae48
 	m_defaultCategory.Set(_sqcat_grabreact);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 	m_animName = "GA_BB_OnTopStruggle";
@@ -212,12 +212,12 @@ SCRIPT_SEQUENCE_TICK(seq_BloodBoss_Quad_Struggle_GA, char_script_BloodBoss) // F
 	}
 
 
-SCRIPT_SEQUENCE_INSTANCE(seq_BloodBoss_Quad_Struggle_GA)
+SCRIPT_SEQUENCE_INSTANCE(seq_BloodBoss_Quad_Struggle_GA) // FUNCTION: SHH360 0x82ccb928
 
 short sq_idx_BloodBoss_Quad_ReverseStruggle_GA;
 SCRIPT_SEQUENCE(seq_BloodBoss_Quad_ReverseStruggle_GA, char_script_BloodBoss, "BloodBoss_Quad_ReverseStruggle_GA", sq_idx_BloodBoss_Quad_ReverseStruggle_GA) // FUNCTION: SHH 0x1094dfd0 // FUNCTION: SHH360 0x82ccb978
 
-SCRIPT_SEQUENCE_INIT(seq_BloodBoss_Quad_ReverseStruggle_GA) // FUNCTION: SHH 0x1094e020 // STUB: SHH360 0x82ccaf18
+SCRIPT_SEQUENCE_INIT(seq_BloodBoss_Quad_ReverseStruggle_GA) // FUNCTION: SHH 0x1094e020 // FUNCTION: SHH360 0x82ccaf18
 	m_defaultCategory.Set(_sqcat_grabreact);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 	m_animName = "GA_BB_OnTopStruggle";
@@ -250,12 +250,12 @@ SCRIPT_SEQUENCE_TICK(seq_BloodBoss_Quad_ReverseStruggle_GA, char_script_BloodBos
 	}
 
 
-SCRIPT_SEQUENCE_INSTANCE(seq_BloodBoss_Quad_ReverseStruggle_GA)
+SCRIPT_SEQUENCE_INSTANCE(seq_BloodBoss_Quad_ReverseStruggle_GA) // FUNCTION: SHH360 0x82ccb9e0
 
 short sq_idx_BloodBoss_Quad_StruggleFail_GA;
 SCRIPT_SEQUENCE(seq_BloodBoss_Quad_StruggleFail_GA, char_script_BloodBoss, "BloodBoss_Quad_StruggleFail_GA", sq_idx_BloodBoss_Quad_StruggleFail_GA) // FUNCTION: SHH 0x1094e370 // FUNCTION: SHH360 0x82ccba30
 
-SCRIPT_SEQUENCE_INIT(seq_BloodBoss_Quad_StruggleFail_GA) // FUNCTION: SHH 0x1094e3c0 // STUB: SHH360 0x82ccafe8
+SCRIPT_SEQUENCE_INIT(seq_BloodBoss_Quad_StruggleFail_GA) // FUNCTION: SHH 0x1094e3c0 // FUNCTION: SHH360 0x82ccafe8
 	m_defaultCategory.Set(_sqcat_grab);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 	m_animName = "GA_BB_Struggle_Fail";
@@ -287,12 +287,12 @@ SCRIPT_SEQUENCE_EVENTS(seq_BloodBoss_Quad_StruggleFail_GA) // FUNCTION: SHH 0x10
 	SCRIPT_SEQUENCE_EVENT(seq_BloodBoss_Quad_StruggleFail_GA, char_script_BloodBoss, TFrameRangeCondition condition(12, -1, -1), ) // FUNCTION: SHH 0x1094e7d0 // FUNCTION: SHH360 0x82cca828
 SCRIPT_SEQUENCE_TICK(seq_BloodBoss_Quad_StruggleFail_GA, char_script_BloodBoss) // FUNCTION: SHH 0x1094e7f0 // FUNCTION: SHH360 0x82cca830
 
-SCRIPT_SEQUENCE_INSTANCE(seq_BloodBoss_Quad_StruggleFail_GA)
+SCRIPT_SEQUENCE_INSTANCE(seq_BloodBoss_Quad_StruggleFail_GA) // FUNCTION: SHH360 0x82ccba98
 
 short sq_idx_BloodBoss_Quad_StruggleSucceed_GA;
 SCRIPT_SEQUENCE(seq_BloodBoss_Quad_StruggleSucceed_GA, char_script_BloodBoss, "BloodBoss_Quad_StruggleSucceed_GA", sq_idx_BloodBoss_Quad_StruggleSucceed_GA) // FUNCTION: SHH 0x1094e820 // FUNCTION: SHH360 0x82ccbae8
 
-SCRIPT_SEQUENCE_INIT(seq_BloodBoss_Quad_StruggleSucceed_GA) // FUNCTION: SHH 0x1094e870 // STUB: SHH360 0x82ccb0e8
+SCRIPT_SEQUENCE_INIT(seq_BloodBoss_Quad_StruggleSucceed_GA) // FUNCTION: SHH 0x1094e870 // FUNCTION: SHH360 0x82ccb0e8
 	m_defaultCategory.Set(_sqcat_grab);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 	m_animName = "GA_BB_Struggle_Suc";
@@ -315,14 +315,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_BloodBoss_Quad_StruggleSucceed_GA) // FUNCTION: SHH 0
 
 
 
-	SCRIPT_SEQUENCE_EVENT(seq_BloodBoss_Quad_StruggleSucceed_GA, char_script_BloodBoss, TAnimEventCondition condition(TAnimEventCondition::Exit), c.AnimCam_Stop(); c.bForceTaunt = true;) // FUNCTION: SHH 0x1094ead0 // STUB: SHH360 0x82cca840
-
-
+#ifdef _XBOX
+	SCRIPT_SEQUENCE_EVENT(seq_BloodBoss_Quad_StruggleSucceed_GA, char_script_BloodBoss, TAnimEventCondition condition(TAnimEventCondition::Exit), c.AnimCam_Stop();) // FUNCTION: SHH360 0x82cca840
+#else
+	SCRIPT_SEQUENCE_EVENT(seq_BloodBoss_Quad_StruggleSucceed_GA, char_script_BloodBoss, TAnimEventCondition condition(TAnimEventCondition::Exit), c.AnimCam_Stop(); c.bForceTaunt = true;) // FUNCTION: SHH 0x1094ead0
+#endif
 	SCRIPT_SEQUENCE_EVENT(seq_BloodBoss_Quad_StruggleSucceed_GA, char_script_BloodBoss, TAnimEventCondition condition(TAnimEventCondition::AnimEnd),
 		c.TriggerAppropriateGoto();
-
 		c.BlendFromCommittedState(-1, -1);) // FUNCTION: SHH 0x1094eb00 // FUNCTION: SHH360 0x82cca848
 	SCRIPT_SEQUENCE_EVENT(seq_BloodBoss_Quad_StruggleSucceed_GA, char_script_BloodBoss, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x1094eb30 // FUNCTION: SHH360 0x82cca888
 SCRIPT_SEQUENCE_TICK(seq_BloodBoss_Quad_StruggleSucceed_GA, char_script_BloodBoss) // FUNCTION: SHH 0x1094eb50 // FUNCTION: SHH360 0x82cca890
-
-SCRIPT_SEQUENCE_INSTANCE(seq_BloodBoss_Quad_StruggleSucceed_GA)
+SCRIPT_SEQUENCE_INSTANCE(seq_BloodBoss_Quad_StruggleSucceed_GA) // FUNCTION: SHH360 0x82ccbb50

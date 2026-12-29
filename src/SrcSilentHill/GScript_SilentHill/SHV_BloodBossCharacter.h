@@ -12,9 +12,9 @@ struct TVector;
 struct GSound;
 struct char_script_BloodBoss : public char_script_Nightmare
 {
-	SCRIPT_RTTI_DECLARE(char_script_BloodBoss, char_script_Nightmare) // FUNCTION: SHH 0x10943100 // FUNCTION: SHH 0x10943130 // FUNCTION: SHH 0x109431b0 // FUNCTION: SHH 0x109431e0 // FUNCTION: SHH360 0x82cc0200 // FUNCTION: SHH360 0x82cc0238 // FUNCTION: SHH360 0x82cc02c8 // FUNCTION: SHH360 0x82cbfe18
+	SCRIPT_RTTI_DECLARE(char_script_BloodBoss, char_script_Nightmare) // FUNCTION: SHH 0x10943100 // FUNCTION: SHH 0x10943130 // FUNCTION: SHH 0x109431b0 // FUNCTION: SHH 0x109431e0 // FUNCTION: SHH360 0x82cc0200 // FUNCTION: SHH360 0x82cc0238 // FUNCTION: SHH360 0x82cc02c8 // FUNCTION: SHH360 0x82cbfe18 // FUNCTION: SHH360 0x82cbfe08 // FUNCTION: SHH360 0x82cc01c8
 	typedef char_script_Nightmare parent;
-	char_script_BloodBoss(scripting::TScriptCharacterDef* scriptDef) : parent(scriptDef) {}
+	char_script_BloodBoss(scripting::TScriptCharacterDef* scriptDef) : parent(scriptDef) {} // FUNCTION: SHH360 0x82cbfdc8
 	virtual const char* GetScriptName() const { return "BloodBoss"; } // FUNCTION: SHH 0x10943200 // FUNCTION: SHH360 0x82cbfe28
 	virtual void GetHierarchyNames(TArray<char const *>& names) // FUNCTION: SHH 0x10943220 // FUNCTION: SHH360 0x82cc2d00
 	{

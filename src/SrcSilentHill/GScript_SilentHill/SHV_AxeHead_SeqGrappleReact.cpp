@@ -10,7 +10,7 @@ static bool bFlipped;
 short sq_idx_Alex_Finisher_AxeHead_Pipe_GR;
 SCRIPT_SEQUENCE(seq_Alex_Finisher_AxeHead_Pipe_GR, char_script_AxeHead, "Alex_Finisher_AxeHead_Pipe_GR", sq_idx_Alex_Finisher_AxeHead_Pipe_GR) // FUNCTION: SHH 0x10997e60 // FUNCTION: SHH360 0x82d040e8
 
-SCRIPT_SEQUENCE_INIT(seq_Alex_Finisher_AxeHead_Pipe_GR) // FUNCTION: SHH 0x10997eb0 // STUB: SHH360 0x82d03390
+SCRIPT_SEQUENCE_INIT(seq_Alex_Finisher_AxeHead_Pipe_GR) // FUNCTION: SHH 0x10997eb0 // FUNCTION: SHH360 0x82d03390
 	m_defaultCategory.Set(_sqcat_reaction);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 	m_defaultCategory.Set(_sqcat_grabreact);
@@ -43,7 +43,7 @@ SCRIPT_SEQUENCE_EVENTS(seq_Alex_Finisher_AxeHead_Pipe_GR) // FUNCTION: SHH 0x109
 	SCRIPT_SEQUENCE_EVENT(seq_Alex_Finisher_AxeHead_Pipe_GR, char_script_AxeHead, TFrameRangeCondition condition(168, 250, -1), ) // FUNCTION: SHH 0x10998650 // FUNCTION: SHH360 0x82d02970
 SCRIPT_SEQUENCE_TICK(seq_Alex_Finisher_AxeHead_Pipe_GR, char_script_AxeHead) // FUNCTION: SHH 0x10998670 // FUNCTION: SHH360 0x82d02978
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Alex_Finisher_AxeHead_Pipe_GR)
+SCRIPT_SEQUENCE_INSTANCE(seq_Alex_Finisher_AxeHead_Pipe_GR) // FUNCTION: SHH360 0x82d03e70
 
 
 
@@ -51,7 +51,7 @@ SCRIPT_SEQUENCE_INSTANCE(seq_Alex_Finisher_AxeHead_Pipe_GR)
 short sq_idx_Alex_Finisher_AxeHead_Knife_GR;
 SCRIPT_SEQUENCE(seq_Alex_Finisher_AxeHead_Knife_GR, char_script_AxeHead, "Alex_Finisher_AxeHead_Knife_GR", sq_idx_Alex_Finisher_AxeHead_Knife_GR) // FUNCTION: SHH 0x109986a0 // FUNCTION: SHH360 0x82d03ec0
 
-SCRIPT_SEQUENCE_INIT(seq_Alex_Finisher_AxeHead_Knife_GR) // FUNCTION: SHH 0x109986f0 // STUB: SHH360 0x82d03660
+SCRIPT_SEQUENCE_INIT(seq_Alex_Finisher_AxeHead_Knife_GR) // FUNCTION: SHH 0x109986f0 // FUNCTION: SHH360 0x82d03660
 	m_defaultCategory.Set(_sqcat_reaction);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 	m_defaultCategory.Set(_sqcat_grabreact);
@@ -95,7 +95,7 @@ SCRIPT_SEQUENCE_EVENTS(seq_Alex_Finisher_AxeHead_Knife_GR) // FUNCTION: SHH 0x10
 	SCRIPT_SEQUENCE_EVENT(seq_Alex_Finisher_AxeHead_Knife_GR, char_script_AxeHead, TFrameRangeCondition condition(135, -1, -1), ) // FUNCTION: SHH 0x10999220 // FUNCTION: SHH360 0x82d02cc8
 SCRIPT_SEQUENCE_TICK(seq_Alex_Finisher_AxeHead_Knife_GR, char_script_AxeHead) // FUNCTION: SHH 0x10999240 // FUNCTION: SHH360 0x82d02cd0
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Alex_Finisher_AxeHead_Knife_GR)
+SCRIPT_SEQUENCE_INSTANCE(seq_Alex_Finisher_AxeHead_Knife_GR) // FUNCTION: SHH360 0x82d03f28
 
 
 
@@ -103,7 +103,7 @@ SCRIPT_SEQUENCE_INSTANCE(seq_Alex_Finisher_AxeHead_Knife_GR)
 short sq_idx_Alex_Finisher_AxeHead_Axe_GR;
 SCRIPT_SEQUENCE(seq_Alex_Finisher_AxeHead_Axe_GR, char_script_AxeHead, "Alex_Finisher_AxeHead_Axe_GR", sq_idx_Alex_Finisher_AxeHead_Axe_GR) // FUNCTION: SHH 0x10999270 // FUNCTION: SHH360 0x82d03f78
 
-SCRIPT_SEQUENCE_INIT(seq_Alex_Finisher_AxeHead_Axe_GR) // FUNCTION: SHH 0x109992c0 // STUB: SHH360 0x82d03800
+SCRIPT_SEQUENCE_INIT(seq_Alex_Finisher_AxeHead_Axe_GR) // FUNCTION: SHH 0x109992c0 // FUNCTION: SHH360 0x82d03800
 	m_defaultCategory.Set(_sqcat_reaction);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 	m_defaultCategory.Set(_sqcat_grabreact);
@@ -144,14 +144,14 @@ SCRIPT_SEQUENCE_TICK(seq_Alex_Finisher_AxeHead_Axe_GR, char_script_AxeHead) // F
 
 
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Alex_Finisher_AxeHead_Axe_GR)
+SCRIPT_SEQUENCE_INSTANCE(seq_Alex_Finisher_AxeHead_Axe_GR) // FUNCTION: SHH360 0x82d03fe0
 
 
 
 short sq_idx_Saw_HeavyEnder_Axehead_GR;
 SCRIPT_SEQUENCE(seq_Saw_HeavyEnder_Axehead_GR, char_script_AxeHead, "Saw_HeavyEnder_Axehead_GR", sq_idx_Saw_HeavyEnder_Axehead_GR) // FUNCTION: SHH 0x10999d20 // FUNCTION: SHH360 0x82d04030
 
-SCRIPT_SEQUENCE_INIT(seq_Saw_HeavyEnder_Axehead_GR) // FUNCTION: SHH 0x10999d70 // STUB: SHH360 0x82d03ac8
+SCRIPT_SEQUENCE_INIT(seq_Saw_HeavyEnder_Axehead_GR) // FUNCTION: SHH 0x10999d70 // FUNCTION: SHH360 0x82d03ac8
 	m_defaultCategory.Set(_sqcat_reaction);
 	m_defaultCategory.Set(_sqcat_grabreact);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
@@ -182,4 +182,4 @@ SCRIPT_SEQUENCE_EVENTS(seq_Saw_HeavyEnder_Axehead_GR) // FUNCTION: SHH 0x10999dc
 	SCRIPT_SEQUENCE_EVENT(seq_Saw_HeavyEnder_Axehead_GR, char_script_AxeHead, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x1099a1d0 // FUNCTION: SHH360 0x82d03380
 SCRIPT_SEQUENCE_TICK(seq_Saw_HeavyEnder_Axehead_GR, char_script_AxeHead) // FUNCTION: SHH 0x1099a1f0 // FUNCTION: SHH360 0x82d03388
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Saw_HeavyEnder_Axehead_GR)
+SCRIPT_SEQUENCE_INSTANCE(seq_Saw_HeavyEnder_Axehead_GR) // FUNCTION: SHH360 0x82d04098

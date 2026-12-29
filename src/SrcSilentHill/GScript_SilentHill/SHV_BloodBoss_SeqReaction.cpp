@@ -17,7 +17,7 @@
 short sq_idx_BloodBoss_Bi_R1_LLegF;
 SCRIPT_SEQUENCE(seq_BloodBoss_Bi_R1_LLegF, char_script_BloodBoss, "BloodBoss_Bi_R1_LLegF", sq_idx_BloodBoss_Bi_R1_LLegF) // FUNCTION: SHH 0x10956d90 // FUNCTION: SHH360 0x82cd6a20
 
-SCRIPT_SEQUENCE_INIT(seq_BloodBoss_Bi_R1_LLegF) // FUNCTION: SHH 0x10956de0 // STUB: SHH360 0x82cd2b28
+SCRIPT_SEQUENCE_INIT(seq_BloodBoss_Bi_R1_LLegF) // FUNCTION: SHH 0x10956de0 // FUNCTION: SHH360 0x82cd2b28
 	m_defaultCategory.Set(_sqcat_reaction);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 	m_animName = "BB_Biped_R1_LLeg_F";
@@ -30,12 +30,12 @@ SCRIPT_SEQUENCE_EVENTS(seq_BloodBoss_Bi_R1_LLegF) // FUNCTION: SHH 0x10956e10 //
 	SCRIPT_SEQUENCE_EVENT(seq_BloodBoss_Bi_R1_LLegF, char_script_BloodBoss, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10956f00 // FUNCTION: SHH360 0x82cd1830
 SCRIPT_SEQUENCE_TICK(seq_BloodBoss_Bi_R1_LLegF, char_script_BloodBoss) // FUNCTION: SHH 0x10956f20 // FUNCTION: SHH360 0x82cd1838
 
-SCRIPT_SEQUENCE_INSTANCE(seq_BloodBoss_Bi_R1_LLegF)
+SCRIPT_SEQUENCE_INSTANCE(seq_BloodBoss_Bi_R1_LLegF) // FUNCTION: SHH360 0x82cd5160
 
 short sq_idx_BloodBoss_Bi_R1_LLegL;
 SCRIPT_SEQUENCE(seq_BloodBoss_Bi_R1_LLegL, char_script_BloodBoss, "BloodBoss_Bi_R1_LLegL", sq_idx_BloodBoss_Bi_R1_LLegL) // FUNCTION: SHH 0x10956f50 // FUNCTION: SHH360 0x82cd51b0
 
-SCRIPT_SEQUENCE_INIT(seq_BloodBoss_Bi_R1_LLegL) // FUNCTION: SHH 0x10956fa0 // STUB: SHH360 0x82cd2c10
+SCRIPT_SEQUENCE_INIT(seq_BloodBoss_Bi_R1_LLegL) // FUNCTION: SHH 0x10956fa0 // FUNCTION: SHH360 0x82cd2c10
 	m_defaultCategory.Set(_sqcat_reaction);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 	m_animName = "BB_Biped_R1_LLeg_R";
@@ -48,12 +48,12 @@ SCRIPT_SEQUENCE_EVENTS(seq_BloodBoss_Bi_R1_LLegL) // FUNCTION: SHH 0x10956fd0 //
 	SCRIPT_SEQUENCE_EVENT(seq_BloodBoss_Bi_R1_LLegL, char_script_BloodBoss, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x109570c0 // FUNCTION: SHH360 0x82cd1860
 SCRIPT_SEQUENCE_TICK(seq_BloodBoss_Bi_R1_LLegL, char_script_BloodBoss) // FUNCTION: SHH 0x109570e0 // FUNCTION: SHH360 0x82cd1868
 
-SCRIPT_SEQUENCE_INSTANCE(seq_BloodBoss_Bi_R1_LLegL)
+SCRIPT_SEQUENCE_INSTANCE(seq_BloodBoss_Bi_R1_LLegL) // FUNCTION: SHH360 0x82cd5218
 
 short sq_idx_BloodBoss_Bi_R1_LLegR;
 SCRIPT_SEQUENCE(seq_BloodBoss_Bi_R1_LLegR, char_script_BloodBoss, "BloodBoss_Bi_R1_LLegR", sq_idx_BloodBoss_Bi_R1_LLegR) // FUNCTION: SHH 0x10957110 // FUNCTION: SHH360 0x82cd5268
 
-SCRIPT_SEQUENCE_INIT(seq_BloodBoss_Bi_R1_LLegR) // FUNCTION: SHH 0x10957160 // STUB: SHH360 0x82cd2cf8
+SCRIPT_SEQUENCE_INIT(seq_BloodBoss_Bi_R1_LLegR) // FUNCTION: SHH 0x10957160 // FUNCTION: SHH360 0x82cd2cf8
 	m_defaultCategory.Set(_sqcat_reaction);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 	m_animName = "BB_Biped_R1_LLeg_L";
@@ -66,12 +66,12 @@ SCRIPT_SEQUENCE_EVENTS(seq_BloodBoss_Bi_R1_LLegR) // FUNCTION: SHH 0x10957190 //
 	SCRIPT_SEQUENCE_EVENT(seq_BloodBoss_Bi_R1_LLegR, char_script_BloodBoss, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10957280 // FUNCTION: SHH360 0x82cd1890
 SCRIPT_SEQUENCE_TICK(seq_BloodBoss_Bi_R1_LLegR, char_script_BloodBoss) // FUNCTION: SHH 0x109572a0 // FUNCTION: SHH360 0x82cd1898
 
-SCRIPT_SEQUENCE_INSTANCE(seq_BloodBoss_Bi_R1_LLegR)
+SCRIPT_SEQUENCE_INSTANCE(seq_BloodBoss_Bi_R1_LLegR) // FUNCTION: SHH360 0x82cd52d0
 
 short sq_idx_BloodBoss_Bi_R1_LLegB;
 SCRIPT_SEQUENCE(seq_BloodBoss_Bi_R1_LLegB, char_script_BloodBoss, "BloodBoss_Bi_R1_LLegB", sq_idx_BloodBoss_Bi_R1_LLegB) // FUNCTION: SHH 0x109572d0 // FUNCTION: SHH360 0x82cd5320
 
-SCRIPT_SEQUENCE_INIT(seq_BloodBoss_Bi_R1_LLegB) // FUNCTION: SHH 0x10957320 // STUB: SHH360 0x82cd2de0
+SCRIPT_SEQUENCE_INIT(seq_BloodBoss_Bi_R1_LLegB) // FUNCTION: SHH 0x10957320 // FUNCTION: SHH360 0x82cd2de0
 	m_defaultCategory.Set(_sqcat_reaction);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 	m_animName = "BB_Biped_R1_LLeg_B";
@@ -84,12 +84,12 @@ SCRIPT_SEQUENCE_EVENTS(seq_BloodBoss_Bi_R1_LLegB) // FUNCTION: SHH 0x10957350 //
 	SCRIPT_SEQUENCE_EVENT(seq_BloodBoss_Bi_R1_LLegB, char_script_BloodBoss, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10957440 // FUNCTION: SHH360 0x82cd18c0
 SCRIPT_SEQUENCE_TICK(seq_BloodBoss_Bi_R1_LLegB, char_script_BloodBoss) // FUNCTION: SHH 0x10957460 // FUNCTION: SHH360 0x82cd18c8
 
-SCRIPT_SEQUENCE_INSTANCE(seq_BloodBoss_Bi_R1_LLegB)
+SCRIPT_SEQUENCE_INSTANCE(seq_BloodBoss_Bi_R1_LLegB) // FUNCTION: SHH360 0x82cd5388
 
 short sq_idx_BloodBoss_Bi_R1_RLegF;
 SCRIPT_SEQUENCE(seq_BloodBoss_Bi_R1_RLegF, char_script_BloodBoss, "BloodBoss_Bi_R1_RLegF", sq_idx_BloodBoss_Bi_R1_RLegF) // FUNCTION: SHH 0x10957490 // FUNCTION: SHH360 0x82cd53d8
 
-SCRIPT_SEQUENCE_INIT(seq_BloodBoss_Bi_R1_RLegF) // FUNCTION: SHH 0x109574e0 // STUB: SHH360 0x82cd2ec8
+SCRIPT_SEQUENCE_INIT(seq_BloodBoss_Bi_R1_RLegF) // FUNCTION: SHH 0x109574e0 // FUNCTION: SHH360 0x82cd2ec8
 	m_defaultCategory.Set(_sqcat_reaction);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 	m_animName = "BB_Biped_R1_RLeg_F";
@@ -102,12 +102,12 @@ SCRIPT_SEQUENCE_EVENTS(seq_BloodBoss_Bi_R1_RLegF) // FUNCTION: SHH 0x10957510 //
 	SCRIPT_SEQUENCE_EVENT(seq_BloodBoss_Bi_R1_RLegF, char_script_BloodBoss, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10957600 // FUNCTION: SHH360 0x82cd18f0
 SCRIPT_SEQUENCE_TICK(seq_BloodBoss_Bi_R1_RLegF, char_script_BloodBoss) // FUNCTION: SHH 0x10957620 // FUNCTION: SHH360 0x82cd18f8
 
-SCRIPT_SEQUENCE_INSTANCE(seq_BloodBoss_Bi_R1_RLegF)
+SCRIPT_SEQUENCE_INSTANCE(seq_BloodBoss_Bi_R1_RLegF) // FUNCTION: SHH360 0x82cd5440
 
 short sq_idx_BloodBoss_Bi_R1_RLegL;
 SCRIPT_SEQUENCE(seq_BloodBoss_Bi_R1_RLegL, char_script_BloodBoss, "BloodBoss_Bi_R1_RLegL", sq_idx_BloodBoss_Bi_R1_RLegL) // FUNCTION: SHH 0x10957650 // FUNCTION: SHH360 0x82cd5490
 
-SCRIPT_SEQUENCE_INIT(seq_BloodBoss_Bi_R1_RLegL) // FUNCTION: SHH 0x109576a0 // STUB: SHH360 0x82cd2fb0
+SCRIPT_SEQUENCE_INIT(seq_BloodBoss_Bi_R1_RLegL) // FUNCTION: SHH 0x109576a0 // FUNCTION: SHH360 0x82cd2fb0
 	m_defaultCategory.Set(_sqcat_reaction);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 	m_animName = "BB_Biped_R1_RLeg_R";
@@ -120,12 +120,12 @@ SCRIPT_SEQUENCE_EVENTS(seq_BloodBoss_Bi_R1_RLegL) // FUNCTION: SHH 0x109576d0 //
 	SCRIPT_SEQUENCE_EVENT(seq_BloodBoss_Bi_R1_RLegL, char_script_BloodBoss, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x109577c0 // FUNCTION: SHH360 0x82cd1920
 SCRIPT_SEQUENCE_TICK(seq_BloodBoss_Bi_R1_RLegL, char_script_BloodBoss) // FUNCTION: SHH 0x109577e0 // FUNCTION: SHH360 0x82cd1928
 
-SCRIPT_SEQUENCE_INSTANCE(seq_BloodBoss_Bi_R1_RLegL)
+SCRIPT_SEQUENCE_INSTANCE(seq_BloodBoss_Bi_R1_RLegL) // FUNCTION: SHH360 0x82cd54f8
 
 short sq_idx_BloodBoss_Bi_R1_RLegR;
 SCRIPT_SEQUENCE(seq_BloodBoss_Bi_R1_RLegR, char_script_BloodBoss, "BloodBoss_Bi_R1_RLegR", sq_idx_BloodBoss_Bi_R1_RLegR) // FUNCTION: SHH 0x10957810 // FUNCTION: SHH360 0x82cd5548
 
-SCRIPT_SEQUENCE_INIT(seq_BloodBoss_Bi_R1_RLegR) // FUNCTION: SHH 0x10957860 // STUB: SHH360 0x82cd3098
+SCRIPT_SEQUENCE_INIT(seq_BloodBoss_Bi_R1_RLegR) // FUNCTION: SHH 0x10957860 // FUNCTION: SHH360 0x82cd3098
 	m_defaultCategory.Set(_sqcat_reaction);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 	m_animName = "BB_Biped_R1_RLeg_L";
@@ -138,12 +138,12 @@ SCRIPT_SEQUENCE_EVENTS(seq_BloodBoss_Bi_R1_RLegR) // FUNCTION: SHH 0x10957890 //
 	SCRIPT_SEQUENCE_EVENT(seq_BloodBoss_Bi_R1_RLegR, char_script_BloodBoss, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10957980 // FUNCTION: SHH360 0x82cd1950
 SCRIPT_SEQUENCE_TICK(seq_BloodBoss_Bi_R1_RLegR, char_script_BloodBoss) // FUNCTION: SHH 0x109579a0 // FUNCTION: SHH360 0x82cd1958
 
-SCRIPT_SEQUENCE_INSTANCE(seq_BloodBoss_Bi_R1_RLegR)
+SCRIPT_SEQUENCE_INSTANCE(seq_BloodBoss_Bi_R1_RLegR) // FUNCTION: SHH360 0x82cd55b0
 
 short sq_idx_BloodBoss_Bi_R1_RLegB;
 SCRIPT_SEQUENCE(seq_BloodBoss_Bi_R1_RLegB, char_script_BloodBoss, "BloodBoss_Bi_R1_RLegB", sq_idx_BloodBoss_Bi_R1_RLegB) // FUNCTION: SHH 0x109579d0 // FUNCTION: SHH360 0x82cd5600
 
-SCRIPT_SEQUENCE_INIT(seq_BloodBoss_Bi_R1_RLegB) // FUNCTION: SHH 0x10957a20 // STUB: SHH360 0x82cd3180
+SCRIPT_SEQUENCE_INIT(seq_BloodBoss_Bi_R1_RLegB) // FUNCTION: SHH 0x10957a20 // FUNCTION: SHH360 0x82cd3180
 	m_defaultCategory.Set(_sqcat_reaction);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 	m_animName = "BB_Biped_R1_RLeg_B";
@@ -156,12 +156,12 @@ SCRIPT_SEQUENCE_EVENTS(seq_BloodBoss_Bi_R1_RLegB) // FUNCTION: SHH 0x10957a50 //
 	SCRIPT_SEQUENCE_EVENT(seq_BloodBoss_Bi_R1_RLegB, char_script_BloodBoss, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10957b40 // FUNCTION: SHH360 0x82cd1980
 SCRIPT_SEQUENCE_TICK(seq_BloodBoss_Bi_R1_RLegB, char_script_BloodBoss) // FUNCTION: SHH 0x10957b60 // FUNCTION: SHH360 0x82cd1988
 
-SCRIPT_SEQUENCE_INSTANCE(seq_BloodBoss_Bi_R1_RLegB)
+SCRIPT_SEQUENCE_INSTANCE(seq_BloodBoss_Bi_R1_RLegB) // FUNCTION: SHH360 0x82cd5668
 
 short sq_idx_BloodBoss_Bi_TransToStun;
 SCRIPT_SEQUENCE(seq_BloodBoss_Bi_TransToStun, char_script_BloodBoss, "BloodBoss_Bi_TransToStun", sq_idx_BloodBoss_Bi_TransToStun) // FUNCTION: SHH 0x10957b90 // FUNCTION: SHH360 0x82cd56b8
 
-SCRIPT_SEQUENCE_INIT(seq_BloodBoss_Bi_TransToStun) // FUNCTION: SHH 0x10957be0 // STUB: SHH360 0x82cd3268
+SCRIPT_SEQUENCE_INIT(seq_BloodBoss_Bi_TransToStun) // FUNCTION: SHH 0x10957be0 // FUNCTION: SHH360 0x82cd3268
 	m_defaultCategory.Set(_sqcat_reaction);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 	m_animName = "BB_Biped_TransToStun";
@@ -263,12 +263,12 @@ SCRIPT_SEQUENCE_EVENTS(seq_BloodBoss_Bi_TransToStun) // FUNCTION: SHH 0x10957c10
 	SCRIPT_SEQUENCE_EVENT(seq_BloodBoss_Bi_TransToStun, char_script_BloodBoss, TFrameRangeCondition condition(32, -1, -1), ) // FUNCTION: SHH 0x10958460 // FUNCTION: SHH360 0x82cd1d40
 SCRIPT_SEQUENCE_TICK(seq_BloodBoss_Bi_TransToStun, char_script_BloodBoss) // FUNCTION: SHH 0x10958480 // FUNCTION: SHH360 0x82cd1d48
 
-SCRIPT_SEQUENCE_INSTANCE(seq_BloodBoss_Bi_TransToStun)
+SCRIPT_SEQUENCE_INSTANCE(seq_BloodBoss_Bi_TransToStun) // FUNCTION: SHH360 0x82cd5720
 
 short sq_idx_BloodBoss_Bi_Stunned;
 SCRIPT_SEQUENCE(seq_BloodBoss_Bi_Stunned, char_script_BloodBoss, "BloodBoss_Bi_Stunned", sq_idx_BloodBoss_Bi_Stunned) // FUNCTION: SHH 0x109584b0 // FUNCTION: SHH360 0x82cd5770
 
-SCRIPT_SEQUENCE_INIT(seq_BloodBoss_Bi_Stunned) // FUNCTION: SHH 0x10958500 // STUB: SHH360 0x82cd3440
+SCRIPT_SEQUENCE_INIT(seq_BloodBoss_Bi_Stunned) // FUNCTION: SHH 0x10958500 // FUNCTION: SHH360 0x82cd3440
 	m_defaultCategory.Set(_sqcat_low);
 	m_defaultCategory.Set(_sqcat_looped);
 	m_defaultCategory.Set(_sqcat_stunned);
@@ -310,12 +310,12 @@ SCRIPT_SEQUENCE_TICK(seq_BloodBoss_Bi_Stunned, char_script_BloodBoss) // FUNCTIO
 	}
 
 
-SCRIPT_SEQUENCE_INSTANCE(seq_BloodBoss_Bi_Stunned)
+SCRIPT_SEQUENCE_INSTANCE(seq_BloodBoss_Bi_Stunned) // FUNCTION: SHH360 0x82cd57d8
 
 short sq_idx_BloodBoss_Bi_TransFromStun;
 SCRIPT_SEQUENCE(seq_BloodBoss_Bi_TransFromStun, char_script_BloodBoss, "BloodBoss_Bi_TransFromStun", sq_idx_BloodBoss_Bi_TransFromStun) // FUNCTION: SHH 0x10958690 // FUNCTION: SHH360 0x82cd5828
 
-SCRIPT_SEQUENCE_INIT(seq_BloodBoss_Bi_TransFromStun) // FUNCTION: SHH 0x109586e0 // STUB: SHH360 0x82cd3538
+SCRIPT_SEQUENCE_INIT(seq_BloodBoss_Bi_TransFromStun) // FUNCTION: SHH 0x109586e0 // FUNCTION: SHH360 0x82cd3538
 	m_defaultCategory.Set(_sqcat_reaction);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 	m_animName = "BB_Biped_StunTransToIdle";
@@ -336,12 +336,12 @@ SCRIPT_SEQUENCE_EVENTS(seq_BloodBoss_Bi_TransFromStun) // FUNCTION: SHH 0x109587
 	SCRIPT_SEQUENCE_EVENT(seq_BloodBoss_Bi_TransFromStun, char_script_BloodBoss, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x109588a0 // FUNCTION: SHH360 0x82cd1e70
 SCRIPT_SEQUENCE_TICK(seq_BloodBoss_Bi_TransFromStun, char_script_BloodBoss) // FUNCTION: SHH 0x109588c0 // FUNCTION: SHH360 0x82cd1e78
 
-SCRIPT_SEQUENCE_INSTANCE(seq_BloodBoss_Bi_TransFromStun)
+SCRIPT_SEQUENCE_INSTANCE(seq_BloodBoss_Bi_TransFromStun) // FUNCTION: SHH360 0x82cd5890
 
 short sq_idx_BloodBoss_Bi_TransFromStun_Two;
 SCRIPT_SEQUENCE(seq_BloodBoss_Bi_TransFromStun_Two, char_script_BloodBoss, "BloodBoss_Bi_TransFromStun_Two", sq_idx_BloodBoss_Bi_TransFromStun_Two) // FUNCTION: SHH 0x109588f0 // FUNCTION: SHH360 0x82cd58e0
 
-SCRIPT_SEQUENCE_INIT(seq_BloodBoss_Bi_TransFromStun_Two) // FUNCTION: SHH 0x10958940 // STUB: SHH360 0x82cd3650
+SCRIPT_SEQUENCE_INIT(seq_BloodBoss_Bi_TransFromStun_Two) // FUNCTION: SHH 0x10958940 // FUNCTION: SHH360 0x82cd3650
 	m_defaultCategory.Set(_sqcat_reaction);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 	m_animName = "BB_Biped_StunTransToIdle2";
@@ -362,12 +362,12 @@ SCRIPT_SEQUENCE_EVENTS(seq_BloodBoss_Bi_TransFromStun_Two) // FUNCTION: SHH 0x10
 	SCRIPT_SEQUENCE_EVENT(seq_BloodBoss_Bi_TransFromStun_Two, char_script_BloodBoss, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10958b00 // FUNCTION: SHH360 0x82cd1f08
 SCRIPT_SEQUENCE_TICK(seq_BloodBoss_Bi_TransFromStun_Two, char_script_BloodBoss) // FUNCTION: SHH 0x10958b20 // FUNCTION: SHH360 0x82cd1f10
 
-SCRIPT_SEQUENCE_INSTANCE(seq_BloodBoss_Bi_TransFromStun_Two)
+SCRIPT_SEQUENCE_INSTANCE(seq_BloodBoss_Bi_TransFromStun_Two) // FUNCTION: SHH360 0x82cd5948
 
 short sq_idx_BloodBoss_Bi_StunHitFront;
 SCRIPT_SEQUENCE(seq_BloodBoss_Bi_StunHitFront, char_script_BloodBoss, "BloodBoss_Bi_StunHitFront", sq_idx_BloodBoss_Bi_StunHitFront) // FUNCTION: SHH 0x10958b50 // FUNCTION: SHH360 0x82cd5998
 
-SCRIPT_SEQUENCE_INIT(seq_BloodBoss_Bi_StunHitFront) // FUNCTION: SHH 0x10958ba0 // STUB: SHH360 0x82cd3768
+SCRIPT_SEQUENCE_INIT(seq_BloodBoss_Bi_StunHitFront) // FUNCTION: SHH 0x10958ba0 // FUNCTION: SHH360 0x82cd3768
 	m_defaultCategory.Set(_sqcat_low);
 	m_defaultCategory.Set(_sqcat_stunned);
 	m_defaultCategory.Set(_sqcat_reaction);
@@ -391,12 +391,12 @@ SCRIPT_SEQUENCE_TICK(seq_BloodBoss_Bi_StunHitFront, char_script_BloodBoss) // FU
 	}
 
 
-SCRIPT_SEQUENCE_INSTANCE(seq_BloodBoss_Bi_StunHitFront)
+SCRIPT_SEQUENCE_INSTANCE(seq_BloodBoss_Bi_StunHitFront) // FUNCTION: SHH360 0x82cd5a00
 
 short sq_idx_BloodBoss_Bi_StunHitLeft;
 SCRIPT_SEQUENCE(seq_BloodBoss_Bi_StunHitLeft, char_script_BloodBoss, "BloodBoss_Bi_StunHitLeft", sq_idx_BloodBoss_Bi_StunHitLeft) // FUNCTION: SHH 0x10958d70 // FUNCTION: SHH360 0x82cd5a50
 
-SCRIPT_SEQUENCE_INIT(seq_BloodBoss_Bi_StunHitLeft) // FUNCTION: SHH 0x10958dc0 // STUB: SHH360 0x82cd3870
+SCRIPT_SEQUENCE_INIT(seq_BloodBoss_Bi_StunHitLeft) // FUNCTION: SHH 0x10958dc0 // FUNCTION: SHH360 0x82cd3870
 	m_defaultCategory.Set(_sqcat_low);
 	m_defaultCategory.Set(_sqcat_stunned);
 	m_defaultCategory.Set(_sqcat_reaction);
@@ -420,12 +420,12 @@ SCRIPT_SEQUENCE_TICK(seq_BloodBoss_Bi_StunHitLeft, char_script_BloodBoss) // FUN
 	}
 
 
-SCRIPT_SEQUENCE_INSTANCE(seq_BloodBoss_Bi_StunHitLeft)
+SCRIPT_SEQUENCE_INSTANCE(seq_BloodBoss_Bi_StunHitLeft) // FUNCTION: SHH360 0x82cd5ab8
 
 short sq_idx_BloodBoss_Bi_StunHitRight;
 SCRIPT_SEQUENCE(seq_BloodBoss_Bi_StunHitRight, char_script_BloodBoss, "BloodBoss_Bi_StunHitRight", sq_idx_BloodBoss_Bi_StunHitRight) // FUNCTION: SHH 0x10958f90 // FUNCTION: SHH360 0x82cd5b08
 
-SCRIPT_SEQUENCE_INIT(seq_BloodBoss_Bi_StunHitRight) // FUNCTION: SHH 0x10958fe0 // STUB: SHH360 0x82cd3978
+SCRIPT_SEQUENCE_INIT(seq_BloodBoss_Bi_StunHitRight) // FUNCTION: SHH 0x10958fe0 // FUNCTION: SHH360 0x82cd3978
 	m_defaultCategory.Set(_sqcat_low);
 	m_defaultCategory.Set(_sqcat_stunned);
 	m_defaultCategory.Set(_sqcat_reaction);
@@ -449,12 +449,12 @@ SCRIPT_SEQUENCE_TICK(seq_BloodBoss_Bi_StunHitRight, char_script_BloodBoss) // FU
 	}
 
 
-SCRIPT_SEQUENCE_INSTANCE(seq_BloodBoss_Bi_StunHitRight)
+SCRIPT_SEQUENCE_INSTANCE(seq_BloodBoss_Bi_StunHitRight) // FUNCTION: SHH360 0x82cd5b70
 
 short sq_idx_BloodBoss_Bi_StunHitBack;
 SCRIPT_SEQUENCE(seq_BloodBoss_Bi_StunHitBack, char_script_BloodBoss, "BloodBoss_Bi_StunHitBack", sq_idx_BloodBoss_Bi_StunHitBack) // FUNCTION: SHH 0x109591b0 // FUNCTION: SHH360 0x82cd5bc0
 
-SCRIPT_SEQUENCE_INIT(seq_BloodBoss_Bi_StunHitBack) // FUNCTION: SHH 0x10959200 // STUB: SHH360 0x82cd3a80
+SCRIPT_SEQUENCE_INIT(seq_BloodBoss_Bi_StunHitBack) // FUNCTION: SHH 0x10959200 // FUNCTION: SHH360 0x82cd3a80
 	m_defaultCategory.Set(_sqcat_low);
 	m_defaultCategory.Set(_sqcat_stunned);
 	m_defaultCategory.Set(_sqcat_reaction);
@@ -478,12 +478,12 @@ SCRIPT_SEQUENCE_TICK(seq_BloodBoss_Bi_StunHitBack, char_script_BloodBoss) // FUN
 	}
 
 
-SCRIPT_SEQUENCE_INSTANCE(seq_BloodBoss_Bi_StunHitBack)
+SCRIPT_SEQUENCE_INSTANCE(seq_BloodBoss_Bi_StunHitBack) // FUNCTION: SHH360 0x82cd5c28
 
 short sq_idx_BloodBoss_Bi_StunHitTop;
 SCRIPT_SEQUENCE(seq_BloodBoss_Bi_StunHitTop, char_script_BloodBoss, "BloodBoss_Bi_StunHitTop", sq_idx_BloodBoss_Bi_StunHitTop) // FUNCTION: SHH 0x109593d0 // FUNCTION: SHH360 0x82cd5c78
 
-SCRIPT_SEQUENCE_INIT(seq_BloodBoss_Bi_StunHitTop) // FUNCTION: SHH 0x10959420 // STUB: SHH360 0x82cd3b88
+SCRIPT_SEQUENCE_INIT(seq_BloodBoss_Bi_StunHitTop) // FUNCTION: SHH 0x10959420 // FUNCTION: SHH360 0x82cd3b88
 	m_defaultCategory.Set(_sqcat_low);
 	m_defaultCategory.Set(_sqcat_stunned);
 	m_defaultCategory.Set(_sqcat_reaction);
@@ -507,7 +507,7 @@ SCRIPT_SEQUENCE_TICK(seq_BloodBoss_Bi_StunHitTop, char_script_BloodBoss) // FUNC
 	}
 
 
-SCRIPT_SEQUENCE_INSTANCE(seq_BloodBoss_Bi_StunHitTop)
+SCRIPT_SEQUENCE_INSTANCE(seq_BloodBoss_Bi_StunHitTop) // FUNCTION: SHH360 0x82cd5ce0
 
 
 
@@ -516,7 +516,7 @@ SCRIPT_SEQUENCE_INSTANCE(seq_BloodBoss_Bi_StunHitTop)
 short sq_idx_BloodBoss_Quad_R1_F;
 SCRIPT_SEQUENCE(seq_BloodBoss_Quad_R1_F, char_script_BloodBoss, "BloodBoss_Quad_R1_F", sq_idx_BloodBoss_Quad_R1_F) // FUNCTION: SHH 0x109595f0 // FUNCTION: SHH360 0x82cd5d30
 
-SCRIPT_SEQUENCE_INIT(seq_BloodBoss_Quad_R1_F) // FUNCTION: SHH 0x10959640 // STUB: SHH360 0x82cd3c90
+SCRIPT_SEQUENCE_INIT(seq_BloodBoss_Quad_R1_F) // FUNCTION: SHH 0x10959640 // FUNCTION: SHH360 0x82cd3c90
 	m_defaultCategory.Set(_sqcat_low);
 	m_defaultCategory.Set(_sqcat_reaction);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
@@ -530,12 +530,12 @@ SCRIPT_SEQUENCE_EVENTS(seq_BloodBoss_Quad_R1_F) // FUNCTION: SHH 0x10959680 // F
 	SCRIPT_SEQUENCE_EVENT(seq_BloodBoss_Quad_R1_F, char_script_BloodBoss, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10959770 // FUNCTION: SHH360 0x82cd22c8
 SCRIPT_SEQUENCE_TICK(seq_BloodBoss_Quad_R1_F, char_script_BloodBoss) // FUNCTION: SHH 0x10959790 // FUNCTION: SHH360 0x82cd22d0
 
-SCRIPT_SEQUENCE_INSTANCE(seq_BloodBoss_Quad_R1_F)
+SCRIPT_SEQUENCE_INSTANCE(seq_BloodBoss_Quad_R1_F) // FUNCTION: SHH360 0x82cd5d98
 
 short sq_idx_BloodBoss_Quad_R1_L;
 SCRIPT_SEQUENCE(seq_BloodBoss_Quad_R1_L, char_script_BloodBoss, "BloodBoss_Quad_R1_L", sq_idx_BloodBoss_Quad_R1_L) // FUNCTION: SHH 0x109597c0 // FUNCTION: SHH360 0x82cd5de8
 
-SCRIPT_SEQUENCE_INIT(seq_BloodBoss_Quad_R1_L) // FUNCTION: SHH 0x10959810 // STUB: SHH360 0x82cd3d88
+SCRIPT_SEQUENCE_INIT(seq_BloodBoss_Quad_R1_L) // FUNCTION: SHH 0x10959810 // FUNCTION: SHH360 0x82cd3d88
 	m_defaultCategory.Set(_sqcat_low);
 	m_defaultCategory.Set(_sqcat_reaction);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
@@ -549,12 +549,12 @@ SCRIPT_SEQUENCE_EVENTS(seq_BloodBoss_Quad_R1_L) // FUNCTION: SHH 0x10959850 // F
 	SCRIPT_SEQUENCE_EVENT(seq_BloodBoss_Quad_R1_L, char_script_BloodBoss, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10959940 // FUNCTION: SHH360 0x82cd22f0
 SCRIPT_SEQUENCE_TICK(seq_BloodBoss_Quad_R1_L, char_script_BloodBoss) // FUNCTION: SHH 0x10959960 // FUNCTION: SHH360 0x82cd22f8
 
-SCRIPT_SEQUENCE_INSTANCE(seq_BloodBoss_Quad_R1_L)
+SCRIPT_SEQUENCE_INSTANCE(seq_BloodBoss_Quad_R1_L) // FUNCTION: SHH360 0x82cd5e50
 
 short sq_idx_BloodBoss_Quad_R1_R;
 SCRIPT_SEQUENCE(seq_BloodBoss_Quad_R1_R, char_script_BloodBoss, "BloodBoss_Quad_R1_R", sq_idx_BloodBoss_Quad_R1_R) // FUNCTION: SHH 0x10959990 // FUNCTION: SHH360 0x82cd5ea0
 
-SCRIPT_SEQUENCE_INIT(seq_BloodBoss_Quad_R1_R) // FUNCTION: SHH 0x109599e0 // STUB: SHH360 0x82cd3e80
+SCRIPT_SEQUENCE_INIT(seq_BloodBoss_Quad_R1_R) // FUNCTION: SHH 0x109599e0 // FUNCTION: SHH360 0x82cd3e80
 	m_defaultCategory.Set(_sqcat_low);
 	m_defaultCategory.Set(_sqcat_reaction);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
@@ -568,12 +568,12 @@ SCRIPT_SEQUENCE_EVENTS(seq_BloodBoss_Quad_R1_R) // FUNCTION: SHH 0x10959a20 // F
 	SCRIPT_SEQUENCE_EVENT(seq_BloodBoss_Quad_R1_R, char_script_BloodBoss, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10959b10 // FUNCTION: SHH360 0x82cd2318
 SCRIPT_SEQUENCE_TICK(seq_BloodBoss_Quad_R1_R, char_script_BloodBoss) // FUNCTION: SHH 0x10959b30 // FUNCTION: SHH360 0x82cd2320
 
-SCRIPT_SEQUENCE_INSTANCE(seq_BloodBoss_Quad_R1_R)
+SCRIPT_SEQUENCE_INSTANCE(seq_BloodBoss_Quad_R1_R) // FUNCTION: SHH360 0x82cd5f08
 
 short sq_idx_BloodBoss_Quad_R1_B;
 SCRIPT_SEQUENCE(seq_BloodBoss_Quad_R1_B, char_script_BloodBoss, "BloodBoss_Quad_R1_B", sq_idx_BloodBoss_Quad_R1_B) // FUNCTION: SHH 0x10959b60 // FUNCTION: SHH360 0x82cd5f58
 
-SCRIPT_SEQUENCE_INIT(seq_BloodBoss_Quad_R1_B) // FUNCTION: SHH 0x10959bb0 // STUB: SHH360 0x82cd3f78
+SCRIPT_SEQUENCE_INIT(seq_BloodBoss_Quad_R1_B) // FUNCTION: SHH 0x10959bb0 // FUNCTION: SHH360 0x82cd3f78
 	m_defaultCategory.Set(_sqcat_low);
 	m_defaultCategory.Set(_sqcat_reaction);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
@@ -587,12 +587,12 @@ SCRIPT_SEQUENCE_EVENTS(seq_BloodBoss_Quad_R1_B) // FUNCTION: SHH 0x10959bf0 // F
 	SCRIPT_SEQUENCE_EVENT(seq_BloodBoss_Quad_R1_B, char_script_BloodBoss, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10959ce0 // FUNCTION: SHH360 0x82cd2340
 SCRIPT_SEQUENCE_TICK(seq_BloodBoss_Quad_R1_B, char_script_BloodBoss) // FUNCTION: SHH 0x10959d00 // FUNCTION: SHH360 0x82cd2348
 
-SCRIPT_SEQUENCE_INSTANCE(seq_BloodBoss_Quad_R1_B)
+SCRIPT_SEQUENCE_INSTANCE(seq_BloodBoss_Quad_R1_B) // FUNCTION: SHH360 0x82cd5fc0
 
 short sq_idx_BloodBoss_Quad_R1_T;
 SCRIPT_SEQUENCE(seq_BloodBoss_Quad_R1_T, char_script_BloodBoss, "BloodBoss_Quad_R1_T", sq_idx_BloodBoss_Quad_R1_T) // FUNCTION: SHH 0x10959d30 // FUNCTION: SHH360 0x82cd6010
 
-SCRIPT_SEQUENCE_INIT(seq_BloodBoss_Quad_R1_T) // FUNCTION: SHH 0x10959d80 // STUB: SHH360 0x82cd4070
+SCRIPT_SEQUENCE_INIT(seq_BloodBoss_Quad_R1_T) // FUNCTION: SHH 0x10959d80 // FUNCTION: SHH360 0x82cd4070
 	m_defaultCategory.Set(_sqcat_low);
 	m_defaultCategory.Set(_sqcat_reaction);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
@@ -606,12 +606,12 @@ SCRIPT_SEQUENCE_EVENTS(seq_BloodBoss_Quad_R1_T) // FUNCTION: SHH 0x10959dc0 // F
 	SCRIPT_SEQUENCE_EVENT(seq_BloodBoss_Quad_R1_T, char_script_BloodBoss, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10959eb0 // FUNCTION: SHH360 0x82cd2368
 SCRIPT_SEQUENCE_TICK(seq_BloodBoss_Quad_R1_T, char_script_BloodBoss) // FUNCTION: SHH 0x10959ed0 // FUNCTION: SHH360 0x82cd2370
 
-SCRIPT_SEQUENCE_INSTANCE(seq_BloodBoss_Quad_R1_T)
+SCRIPT_SEQUENCE_INSTANCE(seq_BloodBoss_Quad_R1_T) // FUNCTION: SHH360 0x82cd6078
 
 short sq_idx_BloodBoss_Quad_R2_FUp;
 SCRIPT_SEQUENCE(seq_BloodBoss_Quad_R2_FUp, char_script_BloodBoss, "BloodBoss_Quad_R2_FUp", sq_idx_BloodBoss_Quad_R2_FUp) // FUNCTION: SHH 0x10959f00 // FUNCTION: SHH360 0x82cd60c8
 
-SCRIPT_SEQUENCE_INIT(seq_BloodBoss_Quad_R2_FUp) // FUNCTION: SHH 0x10959f50 // STUB: SHH360 0x82cd4168
+SCRIPT_SEQUENCE_INIT(seq_BloodBoss_Quad_R2_FUp) // FUNCTION: SHH 0x10959f50 // FUNCTION: SHH360 0x82cd4168
 	m_defaultCategory.Set(_sqcat_low);
 	m_defaultCategory.Set(_sqcat_reaction);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
@@ -625,12 +625,12 @@ SCRIPT_SEQUENCE_EVENTS(seq_BloodBoss_Quad_R2_FUp) // FUNCTION: SHH 0x10959f90 //
 	SCRIPT_SEQUENCE_EVENT(seq_BloodBoss_Quad_R2_FUp, char_script_BloodBoss, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x1095a080 // FUNCTION: SHH360 0x82cd2390
 SCRIPT_SEQUENCE_TICK(seq_BloodBoss_Quad_R2_FUp, char_script_BloodBoss) // FUNCTION: SHH 0x1095a0a0 // FUNCTION: SHH360 0x82cd2398
 
-SCRIPT_SEQUENCE_INSTANCE(seq_BloodBoss_Quad_R2_FUp)
+SCRIPT_SEQUENCE_INSTANCE(seq_BloodBoss_Quad_R2_FUp) // FUNCTION: SHH360 0x82cd6130
 
 short sq_idx_BloodBoss_Quad_R2_FDn;
 SCRIPT_SEQUENCE(seq_BloodBoss_Quad_R2_FDn, char_script_BloodBoss, "BloodBoss_Quad_R2_FDn", sq_idx_BloodBoss_Quad_R2_FDn) // FUNCTION: SHH 0x1095a0d0 // FUNCTION: SHH360 0x82cd6180
 
-SCRIPT_SEQUENCE_INIT(seq_BloodBoss_Quad_R2_FDn) // FUNCTION: SHH 0x1095a120 // STUB: SHH360 0x82cd4260
+SCRIPT_SEQUENCE_INIT(seq_BloodBoss_Quad_R2_FDn) // FUNCTION: SHH 0x1095a120 // FUNCTION: SHH360 0x82cd4260
 	m_defaultCategory.Set(_sqcat_low);
 	m_defaultCategory.Set(_sqcat_reaction);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
@@ -644,12 +644,12 @@ SCRIPT_SEQUENCE_EVENTS(seq_BloodBoss_Quad_R2_FDn) // FUNCTION: SHH 0x1095a160 //
 	SCRIPT_SEQUENCE_EVENT(seq_BloodBoss_Quad_R2_FDn, char_script_BloodBoss, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x1095a250 // FUNCTION: SHH360 0x82cd23b8
 SCRIPT_SEQUENCE_TICK(seq_BloodBoss_Quad_R2_FDn, char_script_BloodBoss) // FUNCTION: SHH 0x1095a270 // FUNCTION: SHH360 0x82cd23c0
 
-SCRIPT_SEQUENCE_INSTANCE(seq_BloodBoss_Quad_R2_FDn)
+SCRIPT_SEQUENCE_INSTANCE(seq_BloodBoss_Quad_R2_FDn) // FUNCTION: SHH360 0x82cd61e8
 
 short sq_idx_BloodBoss_Quad_R1_FLt;
 SCRIPT_SEQUENCE(seq_BloodBoss_Quad_R1_FLt, char_script_BloodBoss, "BloodBoss_Quad_R1_FLt", sq_idx_BloodBoss_Quad_R1_FLt) // FUNCTION: SHH 0x1095a2a0 // FUNCTION: SHH360 0x82cd6238
 
-SCRIPT_SEQUENCE_INIT(seq_BloodBoss_Quad_R1_FLt) // FUNCTION: SHH 0x1095a2f0 // STUB: SHH360 0x82cd4358
+SCRIPT_SEQUENCE_INIT(seq_BloodBoss_Quad_R1_FLt) // FUNCTION: SHH 0x1095a2f0 // FUNCTION: SHH360 0x82cd4358
 	m_defaultCategory.Set(_sqcat_low);
 	m_defaultCategory.Set(_sqcat_reaction);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
@@ -663,12 +663,12 @@ SCRIPT_SEQUENCE_EVENTS(seq_BloodBoss_Quad_R1_FLt) // FUNCTION: SHH 0x1095a330 //
 	SCRIPT_SEQUENCE_EVENT(seq_BloodBoss_Quad_R1_FLt, char_script_BloodBoss, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x1095a420 // FUNCTION: SHH360 0x82cd23e0
 SCRIPT_SEQUENCE_TICK(seq_BloodBoss_Quad_R1_FLt, char_script_BloodBoss) // FUNCTION: SHH 0x1095a440 // FUNCTION: SHH360 0x82cd23e8
 
-SCRIPT_SEQUENCE_INSTANCE(seq_BloodBoss_Quad_R1_FLt)
+SCRIPT_SEQUENCE_INSTANCE(seq_BloodBoss_Quad_R1_FLt) // FUNCTION: SHH360 0x82cd62a0
 
 short sq_idx_BloodBoss_Quad_R1_FRt;
 SCRIPT_SEQUENCE(seq_BloodBoss_Quad_R1_FRt, char_script_BloodBoss, "BloodBoss_Quad_R1_FRt", sq_idx_BloodBoss_Quad_R1_FRt) // FUNCTION: SHH 0x1095a470 // FUNCTION: SHH360 0x82cd62f0
 
-SCRIPT_SEQUENCE_INIT(seq_BloodBoss_Quad_R1_FRt) // FUNCTION: SHH 0x1095a4c0 // STUB: SHH360 0x82cd4450
+SCRIPT_SEQUENCE_INIT(seq_BloodBoss_Quad_R1_FRt) // FUNCTION: SHH 0x1095a4c0 // FUNCTION: SHH360 0x82cd4450
 	m_defaultCategory.Set(_sqcat_low);
 	m_defaultCategory.Set(_sqcat_reaction);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
@@ -682,12 +682,12 @@ SCRIPT_SEQUENCE_EVENTS(seq_BloodBoss_Quad_R1_FRt) // FUNCTION: SHH 0x1095a500 //
 	SCRIPT_SEQUENCE_EVENT(seq_BloodBoss_Quad_R1_FRt, char_script_BloodBoss, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x1095a5f0 // FUNCTION: SHH360 0x82cd2408
 SCRIPT_SEQUENCE_TICK(seq_BloodBoss_Quad_R1_FRt, char_script_BloodBoss) // FUNCTION: SHH 0x1095a610 // FUNCTION: SHH360 0x82cd2410
 
-SCRIPT_SEQUENCE_INSTANCE(seq_BloodBoss_Quad_R1_FRt)
+SCRIPT_SEQUENCE_INSTANCE(seq_BloodBoss_Quad_R1_FRt) // FUNCTION: SHH360 0x82cd6358
 
 short sq_idx_BloodBoss_Quad_R3_F;
 SCRIPT_SEQUENCE(seq_BloodBoss_Quad_R3_F, char_script_BloodBoss, "BloodBoss_Quad_R3_F", sq_idx_BloodBoss_Quad_R3_F) // FUNCTION: SHH 0x1095a640 // FUNCTION: SHH360 0x82cd63a8
 
-SCRIPT_SEQUENCE_INIT(seq_BloodBoss_Quad_R3_F) // FUNCTION: SHH 0x1095a690 // STUB: SHH360 0x82cd4548
+SCRIPT_SEQUENCE_INIT(seq_BloodBoss_Quad_R3_F) // FUNCTION: SHH 0x1095a690 // FUNCTION: SHH360 0x82cd4548
 	m_defaultCategory.Set(_sqcat_reaction);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 	m_animName = "BB_Quad_R2_F";
@@ -700,12 +700,12 @@ SCRIPT_SEQUENCE_EVENTS(seq_BloodBoss_Quad_R3_F) // FUNCTION: SHH 0x1095a6c0 // F
 	SCRIPT_SEQUENCE_EVENT(seq_BloodBoss_Quad_R3_F, char_script_BloodBoss, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x1095a7b0 // FUNCTION: SHH360 0x82cd2430
 SCRIPT_SEQUENCE_TICK(seq_BloodBoss_Quad_R3_F, char_script_BloodBoss) // FUNCTION: SHH 0x1095a7d0 // FUNCTION: SHH360 0x82cd2438
 
-SCRIPT_SEQUENCE_INSTANCE(seq_BloodBoss_Quad_R3_F)
+SCRIPT_SEQUENCE_INSTANCE(seq_BloodBoss_Quad_R3_F) // FUNCTION: SHH360 0x82cd6410
 
 short sq_idx_BloodBoss_Quad_Ceiling_R1_Top;
 SCRIPT_SEQUENCE(seq_BloodBoss_Quad_Ceiling_R1_Top, char_script_BloodBoss, "BloodBoss_Quad_Ceiling_R1_Top", sq_idx_BloodBoss_Quad_Ceiling_R1_Top) // FUNCTION: SHH 0x1095a800 // FUNCTION: SHH360 0x82cd6460
 
-SCRIPT_SEQUENCE_INIT(seq_BloodBoss_Quad_Ceiling_R1_Top) // FUNCTION: SHH 0x1095a850 // STUB: SHH360 0x82cd4630
+SCRIPT_SEQUENCE_INIT(seq_BloodBoss_Quad_Ceiling_R1_Top) // FUNCTION: SHH 0x1095a850 // FUNCTION: SHH360 0x82cd4630
 	m_defaultCategory.Set(_sqcat_reaction);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 	m_animName = "BB_Quad_Ceiling_R1_Top";
@@ -725,12 +725,12 @@ SCRIPT_SEQUENCE_EVENTS(seq_BloodBoss_Quad_Ceiling_R1_Top) // FUNCTION: SHH 0x109
 	SCRIPT_SEQUENCE_EVENT(seq_BloodBoss_Quad_Ceiling_R1_Top, char_script_BloodBoss, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x1095aa20 // FUNCTION: SHH360 0x82cd24c0
 SCRIPT_SEQUENCE_TICK(seq_BloodBoss_Quad_Ceiling_R1_Top, char_script_BloodBoss) // FUNCTION: SHH 0x1095aa40 // FUNCTION: SHH360 0x82cd24c8
 
-SCRIPT_SEQUENCE_INSTANCE(seq_BloodBoss_Quad_Ceiling_R1_Top)
+SCRIPT_SEQUENCE_INSTANCE(seq_BloodBoss_Quad_Ceiling_R1_Top) // FUNCTION: SHH360 0x82cd64c8
 
 short sq_idx_BloodBoss_Quad_CeilingFallToStun;
 SCRIPT_SEQUENCE(seq_BloodBoss_Quad_CeilingFallToStun, char_script_BloodBoss, "BloodBoss_Quad_CeilingFallToStun", sq_idx_BloodBoss_Quad_CeilingFallToStun) // FUNCTION: SHH 0x1095aa70 // FUNCTION: SHH360 0x82cd6518
 
-SCRIPT_SEQUENCE_INIT(seq_BloodBoss_Quad_CeilingFallToStun) // FUNCTION: SHH 0x1095aac0 // STUB: SHH360 0x82cd4748
+SCRIPT_SEQUENCE_INIT(seq_BloodBoss_Quad_CeilingFallToStun) // FUNCTION: SHH 0x1095aac0 // FUNCTION: SHH360 0x82cd4748
 	m_defaultCategory.Set(_sqcat_ceiling);
 	m_defaultCategory.Set(_sqcat_falling);
 	m_defaultCategory.Set(_sqcat_reaction);
@@ -759,12 +759,12 @@ SCRIPT_SEQUENCE_EVENTS(seq_BloodBoss_Quad_CeilingFallToStun) // FUNCTION: SHH 0x
 	SCRIPT_SEQUENCE_EVENT(seq_BloodBoss_Quad_CeilingFallToStun, char_script_BloodBoss, TFrameRangeCondition condition(96, -1, -1), ) // FUNCTION: SHH 0x1095add0 // FUNCTION: SHH360 0x82cd2608
 SCRIPT_SEQUENCE_TICK(seq_BloodBoss_Quad_CeilingFallToStun, char_script_BloodBoss) // FUNCTION: SHH 0x1095adf0 // FUNCTION: SHH360 0x82cd2610
 
-SCRIPT_SEQUENCE_INSTANCE(seq_BloodBoss_Quad_CeilingFallToStun)
+SCRIPT_SEQUENCE_INSTANCE(seq_BloodBoss_Quad_CeilingFallToStun) // FUNCTION: SHH360 0x82cd6580
 
 short sq_idx_BloodBoss_Quad_CeilingSteamFall;
 SCRIPT_SEQUENCE(seq_BloodBoss_Quad_CeilingSteamFall, char_script_BloodBoss, "BloodBoss_Quad_CeilingSteamFall", sq_idx_BloodBoss_Quad_CeilingSteamFall) // FUNCTION: SHH 0x1095ae20 // FUNCTION: SHH360 0x82cd65d0
 
-SCRIPT_SEQUENCE_INIT(seq_BloodBoss_Quad_CeilingSteamFall) // FUNCTION: SHH 0x1095ae70 // STUB: SHH360 0x82cd48f8
+SCRIPT_SEQUENCE_INIT(seq_BloodBoss_Quad_CeilingSteamFall) // FUNCTION: SHH 0x1095ae70 // FUNCTION: SHH360 0x82cd48f8
 	m_defaultCategory.Set(_sqcat_reaction);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 	m_animName = "BB_Quad_Steamed";
@@ -789,12 +789,12 @@ SCRIPT_SEQUENCE_EVENTS(seq_BloodBoss_Quad_CeilingSteamFall) // FUNCTION: SHH 0x1
 	SCRIPT_SEQUENCE_EVENT(seq_BloodBoss_Quad_CeilingSteamFall, char_script_BloodBoss, TFrameRangeCondition condition(100, -1, -1), ) // FUNCTION: SHH 0x1095b150 // FUNCTION: SHH360 0x82cd2720
 SCRIPT_SEQUENCE_TICK(seq_BloodBoss_Quad_CeilingSteamFall, char_script_BloodBoss) // FUNCTION: SHH 0x1095b170 // FUNCTION: SHH360 0x82cd2728
 
-SCRIPT_SEQUENCE_INSTANCE(seq_BloodBoss_Quad_CeilingSteamFall)
+SCRIPT_SEQUENCE_INSTANCE(seq_BloodBoss_Quad_CeilingSteamFall) // FUNCTION: SHH360 0x82cd6638
 
 short sq_idx_BloodBoss_Quad_ChargeKnockOut;
 SCRIPT_SEQUENCE(seq_BloodBoss_Quad_ChargeKnockOut, char_script_BloodBoss, "BloodBoss_Quad_ChargeKnockOut", sq_idx_BloodBoss_Quad_ChargeKnockOut) // FUNCTION: SHH 0x1095b1a0 // FUNCTION: SHH360 0x82cd6688
 
-SCRIPT_SEQUENCE_INIT(seq_BloodBoss_Quad_ChargeKnockOut) // FUNCTION: SHH 0x1095b1f0 // STUB: SHH360 0x82cd4a90
+SCRIPT_SEQUENCE_INIT(seq_BloodBoss_Quad_ChargeKnockOut) // FUNCTION: SHH 0x1095b1f0 // FUNCTION: SHH360 0x82cd4a90
 	m_defaultCategory.Set(_sqcat_reaction);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 	m_animName = "BB_Quad_WallCharge_Suc";
@@ -812,7 +812,7 @@ SCRIPT_SEQUENCE_EVENTS(seq_BloodBoss_Quad_ChargeKnockOut) // FUNCTION: SHH 0x109
 	SCRIPT_SEQUENCE_EVENT(seq_BloodBoss_Quad_ChargeKnockOut, char_script_BloodBoss, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x1095b380 // FUNCTION: SHH360 0x82cd27e8
 SCRIPT_SEQUENCE_TICK(seq_BloodBoss_Quad_ChargeKnockOut, char_script_BloodBoss) // FUNCTION: SHH 0x1095b3a0 // FUNCTION: SHH360 0x82cd27f0
 
-SCRIPT_SEQUENCE_INSTANCE(seq_BloodBoss_Quad_ChargeKnockOut)
+SCRIPT_SEQUENCE_INSTANCE(seq_BloodBoss_Quad_ChargeKnockOut) // FUNCTION: SHH360 0x82cd66f0
 
 
 
@@ -820,7 +820,7 @@ SCRIPT_SEQUENCE_INSTANCE(seq_BloodBoss_Quad_ChargeKnockOut)
 short sq_idx_BloodBoss_Quad_TransToStun;
 SCRIPT_SEQUENCE(seq_BloodBoss_Quad_TransToStun, char_script_BloodBoss, "BloodBoss_Quad_TransToStun", sq_idx_BloodBoss_Quad_TransToStun) // FUNCTION: SHH 0x1095b3d0 // FUNCTION: SHH360 0x82cd6740
 
-SCRIPT_SEQUENCE_INIT(seq_BloodBoss_Quad_TransToStun) // FUNCTION: SHH 0x1095b420 // STUB: SHH360 0x82cd4b90
+SCRIPT_SEQUENCE_INIT(seq_BloodBoss_Quad_TransToStun) // FUNCTION: SHH 0x1095b420 // FUNCTION: SHH360 0x82cd4b90
 	m_defaultCategory.Set(_sqcat_reaction);
 	m_defaultCategory.Set(_sqcat_knockedfacedown);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
@@ -842,12 +842,12 @@ SCRIPT_SEQUENCE_EVENTS(seq_BloodBoss_Quad_TransToStun) // FUNCTION: SHH 0x1095b4
 	SCRIPT_SEQUENCE_EVENT(seq_BloodBoss_Quad_TransToStun, char_script_BloodBoss, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x1095b620 // FUNCTION: SHH360 0x82cd28d0
 SCRIPT_SEQUENCE_TICK(seq_BloodBoss_Quad_TransToStun, char_script_BloodBoss) // FUNCTION: SHH 0x1095b640 // FUNCTION: SHH360 0x82cd28d8
 
-SCRIPT_SEQUENCE_INSTANCE(seq_BloodBoss_Quad_TransToStun)
+SCRIPT_SEQUENCE_INSTANCE(seq_BloodBoss_Quad_TransToStun) // FUNCTION: SHH360 0x82cd67a8
 
 short sq_idx_BloodBoss_Quad_Stunned;
 SCRIPT_SEQUENCE(seq_BloodBoss_Quad_Stunned, char_script_BloodBoss, "BloodBoss_Quad_Stunned", sq_idx_BloodBoss_Quad_Stunned) // FUNCTION: SHH 0x1095b670 // FUNCTION: SHH360 0x82cd67f8
 
-SCRIPT_SEQUENCE_INIT(seq_BloodBoss_Quad_Stunned) // FUNCTION: SHH 0x1095b6c0 // STUB: SHH360 0x82cd4cb8
+SCRIPT_SEQUENCE_INIT(seq_BloodBoss_Quad_Stunned) // FUNCTION: SHH 0x1095b6c0 // FUNCTION: SHH360 0x82cd4cb8
 	m_defaultCategory.Set(_sqcat_looped);
 	m_defaultCategory.Set(_sqcat_stunned);
 	m_defaultCategory.Set(_sqcat_reaction);
@@ -879,12 +879,12 @@ SCRIPT_SEQUENCE_TICK(seq_BloodBoss_Quad_Stunned, char_script_BloodBoss) // FUNCT
 	}
 
 
-SCRIPT_SEQUENCE_INSTANCE(seq_BloodBoss_Quad_Stunned)
+SCRIPT_SEQUENCE_INSTANCE(seq_BloodBoss_Quad_Stunned) // FUNCTION: SHH360 0x82cd6860
 
 short sq_idx_BloodBoss_Quad_TransFromStun;
 SCRIPT_SEQUENCE(seq_BloodBoss_Quad_TransFromStun, char_script_BloodBoss, "BloodBoss_Quad_TransFromStun", sq_idx_BloodBoss_Quad_TransFromStun) // FUNCTION: SHH 0x1095b8c0 // FUNCTION: SHH360 0x82cd68b0
 
-SCRIPT_SEQUENCE_INIT(seq_BloodBoss_Quad_TransFromStun) // FUNCTION: SHH 0x1095b910 // STUB: SHH360 0x82cd4dc8
+SCRIPT_SEQUENCE_INIT(seq_BloodBoss_Quad_TransFromStun) // FUNCTION: SHH 0x1095b910 // FUNCTION: SHH360 0x82cd4dc8
 	m_defaultCategory.Set(_sqcat_low);
 	m_defaultCategory.Set(_sqcat_reaction);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
@@ -906,12 +906,12 @@ SCRIPT_SEQUENCE_EVENTS(seq_BloodBoss_Quad_TransFromStun) // FUNCTION: SHH 0x1095
 	SCRIPT_SEQUENCE_EVENT(seq_BloodBoss_Quad_TransFromStun, char_script_BloodBoss, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x1095bae0 // FUNCTION: SHH360 0x82cd2a78
 SCRIPT_SEQUENCE_TICK(seq_BloodBoss_Quad_TransFromStun, char_script_BloodBoss) // FUNCTION: SHH 0x1095bb00 // FUNCTION: SHH360 0x82cd2a80
 
-SCRIPT_SEQUENCE_INSTANCE(seq_BloodBoss_Quad_TransFromStun)
+SCRIPT_SEQUENCE_INSTANCE(seq_BloodBoss_Quad_TransFromStun) // FUNCTION: SHH360 0x82cd6918
 
 short sq_idx_BloodBoss_Quad_R1_StunShake;
 SCRIPT_SEQUENCE(seq_BloodBoss_Quad_R1_StunShake, char_script_BloodBoss, "BloodBoss_Quad_R1_StunShake", sq_idx_BloodBoss_Quad_R1_StunShake) // FUNCTION: SHH 0x1095bb30 // FUNCTION: SHH360 0x82cd6968
 
-SCRIPT_SEQUENCE_INIT(seq_BloodBoss_Quad_R1_StunShake) // FUNCTION: SHH 0x1095bb80 // STUB: SHH360 0x82cd4ef0
+SCRIPT_SEQUENCE_INIT(seq_BloodBoss_Quad_R1_StunShake) // FUNCTION: SHH 0x1095bb80 // FUNCTION: SHH360 0x82cd4ef0
 	m_defaultCategory.Set(_sqcat_stunned);
 	m_defaultCategory.Set(_sqcat_reaction);
 	m_defaultCategory.Set(_sqcat_knockedfacedown);
@@ -935,4 +935,4 @@ SCRIPT_SEQUENCE_TICK(seq_BloodBoss_Quad_R1_StunShake, char_script_BloodBoss) // 
 	}
 
 
-SCRIPT_SEQUENCE_INSTANCE(seq_BloodBoss_Quad_R1_StunShake)
+SCRIPT_SEQUENCE_INSTANCE(seq_BloodBoss_Quad_R1_StunShake) // FUNCTION: SHH360 0x82cd69d0

@@ -9,7 +9,7 @@
 short sq_idx_BloodBoss_Quad_CeilingGrab_GR;
 SCRIPT_SEQUENCE(seq_BloodBoss_Quad_CeilingGrab_GR, char_script_Alex, "BloodBoss_Quad_CeilingGrab_GR", sq_idx_BloodBoss_Quad_CeilingGrab_GR) // FUNCTION: SHH 0x108f1ff0 // FUNCTION: SHH360 0x82c88d60
 
-SCRIPT_SEQUENCE_INIT(seq_BloodBoss_Quad_CeilingGrab_GR) // FUNCTION: SHH 0x108f2040 // STUB: SHH360 0x82c88dc8
+SCRIPT_SEQUENCE_INIT(seq_BloodBoss_Quad_CeilingGrab_GR) // FUNCTION: SHH 0x108f2040 // FUNCTION: SHH360 0x82c88dc8
 	m_ScriptBinds.Add(TString("charBloodBoss"));
 	m_defaultCategory.Set(_sqcat_reaction);
 	m_defaultCategory.Set(_sqcat_grabreact);
@@ -30,11 +30,11 @@ SCRIPT_SEQUENCE_EVENTS(seq_BloodBoss_Quad_CeilingGrab_GR) // FUNCTION: SHH 0x108
 	SCRIPT_SEQUENCE_EVENT(seq_BloodBoss_Quad_CeilingGrab_GR, char_script_Alex, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x108f2240 // FUNCTION: SHH360 0x82c86250
 SCRIPT_SEQUENCE_TICK(seq_BloodBoss_Quad_CeilingGrab_GR, char_script_Alex) // FUNCTION: SHH 0x108f2260 // FUNCTION: SHH360 0x82c86258
 
-SCRIPT_SEQUENCE_INSTANCE(seq_BloodBoss_Quad_CeilingGrab_GR)
+SCRIPT_SEQUENCE_INSTANCE(seq_BloodBoss_Quad_CeilingGrab_GR) // FUNCTION: SHH360 0x82c883b8
 short sq_idx_BloodBoss_Quad_Struggle_GR;
 SCRIPT_SEQUENCE(seq_BloodBoss_Quad_Struggle_GR, char_script_Alex, "BloodBoss_Quad_Struggle_GR", sq_idx_BloodBoss_Quad_Struggle_GR) // FUNCTION: SHH 0x108f2290 // FUNCTION: SHH360 0x82c88408
 
-SCRIPT_SEQUENCE_INIT(seq_BloodBoss_Quad_Struggle_GR) // FUNCTION: SHH 0x108f22e0 // STUB: SHH360 0x82c88e48
+SCRIPT_SEQUENCE_INIT(seq_BloodBoss_Quad_Struggle_GR) // FUNCTION: SHH 0x108f22e0 // FUNCTION: SHH360 0x82c88e48
 	m_ScriptBinds.Add(TString("charBloodBoss"));
 	m_defaultCategory.Set(_sqcat_reaction);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
@@ -82,11 +82,11 @@ SCRIPT_SEQUENCE_TICK(seq_BloodBoss_Quad_Struggle_GR, char_script_Alex) // FUNCTI
 
 
 
-SCRIPT_SEQUENCE_INSTANCE(seq_BloodBoss_Quad_Struggle_GR)
+SCRIPT_SEQUENCE_INSTANCE(seq_BloodBoss_Quad_Struggle_GR) // FUNCTION: SHH360 0x82c88470
 short sq_idx_BloodBoss_Quad_ReverseStruggle_GR;
 SCRIPT_SEQUENCE(seq_BloodBoss_Quad_ReverseStruggle_GR, char_script_Alex, "BloodBoss_Quad_ReverseStruggle_GR", sq_idx_BloodBoss_Quad_ReverseStruggle_GR) // FUNCTION: SHH 0x108f25f0 // FUNCTION: SHH360 0x82c884c0
 
-SCRIPT_SEQUENCE_INIT(seq_BloodBoss_Quad_ReverseStruggle_GR) // FUNCTION: SHH 0x108f2640 // STUB: SHH360 0x82c88ed0
+SCRIPT_SEQUENCE_INIT(seq_BloodBoss_Quad_ReverseStruggle_GR) // FUNCTION: SHH 0x108f2640 // FUNCTION: SHH360 0x82c88ed0
 	m_ScriptBinds.Add(TString("charBloodBoss"));
 	m_defaultCategory.Set(_sqcat_reaction);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
@@ -133,11 +133,11 @@ SCRIPT_SEQUENCE_TICK(seq_BloodBoss_Quad_ReverseStruggle_GR, char_script_Alex) //
 
 
 
-SCRIPT_SEQUENCE_INSTANCE(seq_BloodBoss_Quad_ReverseStruggle_GR)
+SCRIPT_SEQUENCE_INSTANCE(seq_BloodBoss_Quad_ReverseStruggle_GR) // FUNCTION: SHH360 0x82c88528
 short sq_idx_BloodBoss_Quad_StruggleFail_GR;
 SCRIPT_SEQUENCE(seq_BloodBoss_Quad_StruggleFail_GR, char_script_Alex, "BloodBoss_Quad_StruggleFail_GR", sq_idx_BloodBoss_Quad_StruggleFail_GR) // FUNCTION: SHH 0x108f2970 // FUNCTION: SHH360 0x82c88578
 
-SCRIPT_SEQUENCE_INIT(seq_BloodBoss_Quad_StruggleFail_GR) // FUNCTION: SHH 0x108f29c0 // STUB: SHH360 0x82c88f58
+SCRIPT_SEQUENCE_INIT(seq_BloodBoss_Quad_StruggleFail_GR) // FUNCTION: SHH 0x108f29c0 // FUNCTION: SHH360 0x82c88f58
 	m_ScriptBinds.Add(TString("charBloodBoss"));
 	m_defaultCategory.Set(_sqcat_reaction);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
@@ -191,11 +191,11 @@ SCRIPT_SEQUENCE_EVENTS(seq_BloodBoss_Quad_StruggleFail_GR) // FUNCTION: SHH 0x10
 	SCRIPT_SEQUENCE_EVENT(seq_BloodBoss_Quad_StruggleFail_GR, char_script_Alex, TFrameRangeCondition condition(69, -1, -1), ) // FUNCTION: SHH 0x108f3690 // FUNCTION: SHH360 0x82c86ab0
 SCRIPT_SEQUENCE_TICK(seq_BloodBoss_Quad_StruggleFail_GR, char_script_Alex) // FUNCTION: SHH 0x108f36b0 // FUNCTION: SHH360 0x82c86ab8
 
-SCRIPT_SEQUENCE_INSTANCE(seq_BloodBoss_Quad_StruggleFail_GR)
+SCRIPT_SEQUENCE_INSTANCE(seq_BloodBoss_Quad_StruggleFail_GR) // FUNCTION: SHH360 0x82c885e0
 short sq_idx_BloodBoss_Quad_StruggleSucceed_GR;
 SCRIPT_SEQUENCE(seq_BloodBoss_Quad_StruggleSucceed_GR, char_script_Alex, "BloodBoss_Quad_StruggleSucceed_GR", sq_idx_BloodBoss_Quad_StruggleSucceed_GR) // FUNCTION: SHH 0x108f36e0 // FUNCTION: SHH360 0x82c88630
 
-SCRIPT_SEQUENCE_INIT(seq_BloodBoss_Quad_StruggleSucceed_GR) // FUNCTION: SHH 0x108f3730 // STUB: SHH360 0x82c88fd8
+SCRIPT_SEQUENCE_INIT(seq_BloodBoss_Quad_StruggleSucceed_GR) // FUNCTION: SHH 0x108f3730 // FUNCTION: SHH360 0x82c88fd8
 	m_ScriptBinds.Add(TString("charBloodBoss"));
 	m_defaultCategory.Set(_sqcat_reaction);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
@@ -213,14 +213,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_BloodBoss_Quad_StruggleSucceed_GR) // FUNCTION: SHH 0
 	SCRIPT_SEQUENCE_EVENT(seq_BloodBoss_Quad_StruggleSucceed_GR, char_script_Alex, TFrameRangeCondition condition(0, 95, -1), ) // FUNCTION: SHH 0x108f3900 // FUNCTION: SHH360 0x82c86ae0
 SCRIPT_SEQUENCE_TICK(seq_BloodBoss_Quad_StruggleSucceed_GR, char_script_Alex) // FUNCTION: SHH 0x108f3920 // FUNCTION: SHH360 0x82c86ae8
 
-SCRIPT_SEQUENCE_INSTANCE(seq_BloodBoss_Quad_StruggleSucceed_GR)
+SCRIPT_SEQUENCE_INSTANCE(seq_BloodBoss_Quad_StruggleSucceed_GR) // FUNCTION: SHH360 0x82c88698
 
 
 
 short sq_idx_GR_Asph_Grapple;
 SCRIPT_SEQUENCE(seq_GR_Asph_Grapple, char_script_Alex, "GR_Asph_Grapple", sq_idx_GR_Asph_Grapple) // FUNCTION: SHH 0x108f3950 // FUNCTION: SHH360 0x82c886e8
 
-SCRIPT_SEQUENCE_INIT(seq_GR_Asph_Grapple) // FUNCTION: SHH 0x108f39a0 // STUB: SHH360 0x82c89058
+SCRIPT_SEQUENCE_INIT(seq_GR_Asph_Grapple) // FUNCTION: SHH 0x108f39a0 // FUNCTION: SHH360 0x82c89058
 	m_ScriptBinds.Add(TString("charAsphyxia"));
 	m_defaultCategory.Set(_sqcat_reaction);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
@@ -241,14 +241,14 @@ SCRIPT_SEQUENCE_TICK(seq_GR_Asph_Grapple, char_script_Alex) // FUNCTION: SHH 0x1
 	if (c.gbCommand_WasOn(c.iButtonPressID, 0, 0, 2)) { c.iButtonPressCounter = c.iButtonPressCounter + 1; }
 
 
-SCRIPT_SEQUENCE_INSTANCE(seq_GR_Asph_Grapple)
+SCRIPT_SEQUENCE_INSTANCE(seq_GR_Asph_Grapple) // FUNCTION: SHH360 0x82c88750
 
 
 
 short sq_idx_GR_Asph_GrappleP2;
 SCRIPT_SEQUENCE(seq_GR_Asph_GrappleP2, char_script_Alex, "GR_Asph_GrappleP2", sq_idx_GR_Asph_GrappleP2) // FUNCTION: SHH 0x108f3c30 // FUNCTION: SHH360 0x82c887a0
 
-SCRIPT_SEQUENCE_INIT(seq_GR_Asph_GrappleP2) // FUNCTION: SHH 0x108f3c80 // STUB: SHH360 0x82c890e0
+SCRIPT_SEQUENCE_INIT(seq_GR_Asph_GrappleP2) // FUNCTION: SHH 0x108f3c80 // FUNCTION: SHH360 0x82c890e0
 	m_ScriptBinds.Add(TString("charAsphyxia"));
 	m_defaultCategory.Set(_sqcat_reaction);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
@@ -280,7 +280,7 @@ SCRIPT_SEQUENCE_TICK(seq_GR_Asph_GrappleP2, char_script_Alex) // FUNCTION: SHH 0
 	if (c.gbCommand_WasOn(c.iButtonPressID, 0, 0, 2)) { c.iButtonPressCounter = c.iButtonPressCounter + 1; }
 
 
-SCRIPT_SEQUENCE_INSTANCE(seq_GR_Asph_GrappleP2)
+SCRIPT_SEQUENCE_INSTANCE(seq_GR_Asph_GrappleP2) // FUNCTION: SHH360 0x82c88808
 
 
 
@@ -288,7 +288,7 @@ SCRIPT_SEQUENCE_INSTANCE(seq_GR_Asph_GrappleP2)
 short sq_idx_GR_Asph_Strug_Win;
 SCRIPT_SEQUENCE(seq_GR_Asph_Strug_Win, char_script_Alex, "GR_Asph_Strug_Win", sq_idx_GR_Asph_Strug_Win) // FUNCTION: SHH 0x108f3fb0 // FUNCTION: SHH360 0x82c88858
 
-SCRIPT_SEQUENCE_INIT(seq_GR_Asph_Strug_Win) // FUNCTION: SHH 0x108f4000 // STUB: SHH360 0x82c89168
+SCRIPT_SEQUENCE_INIT(seq_GR_Asph_Strug_Win) // FUNCTION: SHH 0x108f4000 // FUNCTION: SHH360 0x82c89168
 	m_ScriptBinds.Add(TString("charAsphyxia"));
 	m_defaultCategory.Set(_sqcat_reaction);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
@@ -316,14 +316,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_GR_Asph_Strug_Win) // FUNCTION: SHH 0x108f40b0 // FUN
 
 	SCRIPT_SEQUENCE_EVENT(seq_GR_Asph_Strug_Win, char_script_Alex, TFrameRangeCondition condition(30, -1, -1), ) // FUNCTION: SHH 0x108f4340 // FUNCTION: SHH360 0x82c86e30
 SCRIPT_SEQUENCE_TICK(seq_GR_Asph_Strug_Win, char_script_Alex) // FUNCTION: SHH 0x108f4360 // FUNCTION: SHH360 0x82c86e38
-SCRIPT_SEQUENCE_INSTANCE(seq_GR_Asph_Strug_Win)
+SCRIPT_SEQUENCE_INSTANCE(seq_GR_Asph_Strug_Win) // FUNCTION: SHH360 0x82c888c0
 
 
 
 short sq_idx_GR_Asph_Strug_Lose;
 SCRIPT_SEQUENCE(seq_GR_Asph_Strug_Lose, char_script_Alex, "GR_Asph_Strug_Lose", sq_idx_GR_Asph_Strug_Lose) // FUNCTION: SHH 0x108f4390 // FUNCTION: SHH360 0x82c88910
 
-SCRIPT_SEQUENCE_INIT(seq_GR_Asph_Strug_Lose) // FUNCTION: SHH 0x108f43e0 // STUB: SHH360 0x82c891f0
+SCRIPT_SEQUENCE_INIT(seq_GR_Asph_Strug_Lose) // FUNCTION: SHH 0x108f43e0 // FUNCTION: SHH360 0x82c891f0
 	m_ScriptBinds.Add(TString("charAsphyxia"));
 	m_defaultCategory.Set(_sqcat_reaction);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
@@ -347,7 +347,7 @@ SCRIPT_SEQUENCE_EVENTS(seq_GR_Asph_Strug_Lose) // FUNCTION: SHH 0x108f4490 // FU
 
 	SCRIPT_SEQUENCE_EVENT(seq_GR_Asph_Strug_Lose, char_script_Alex, TFrameRangeCondition condition(31, -1, -1), ) // FUNCTION: SHH 0x108f4710 // FUNCTION: SHH360 0x82c86ec0
 SCRIPT_SEQUENCE_TICK(seq_GR_Asph_Strug_Lose, char_script_Alex) // FUNCTION: SHH 0x108f4730 // FUNCTION: SHH360 0x82c86ec8
-SCRIPT_SEQUENCE_INSTANCE(seq_GR_Asph_Strug_Lose)
+SCRIPT_SEQUENCE_INSTANCE(seq_GR_Asph_Strug_Lose) // FUNCTION: SHH360 0x82c88978
 
 
 
@@ -356,7 +356,7 @@ SCRIPT_SEQUENCE_INSTANCE(seq_GR_Asph_Strug_Lose)
 short sq_idx_GA_Sepul_GrappleLift;
 SCRIPT_SEQUENCE(seq_GA_Sepul_GrappleLift, char_script_Alex, "GA_Sepul_GrappleLift", sq_idx_GA_Sepul_GrappleLift) // FUNCTION: SHH 0x108f4760 // FUNCTION: SHH360 0x82c889c8
 
-SCRIPT_SEQUENCE_INIT(seq_GA_Sepul_GrappleLift) // FUNCTION: SHH 0x108f47b0 // STUB: SHH360 0x82c89278
+SCRIPT_SEQUENCE_INIT(seq_GA_Sepul_GrappleLift) // FUNCTION: SHH 0x108f47b0 // FUNCTION: SHH360 0x82c89278
 	m_ScriptBinds.Add(TString("charSepulcher"));
 	m_defaultCategory.Set(_sqcat_reaction);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
@@ -382,14 +382,14 @@ SCRIPT_SEQUENCE_TICK(seq_GA_Sepul_GrappleLift, char_script_Alex) // FUNCTION: SH
 	{
 		c.iButtonPressCounter = c.iButtonPressCounter + 1;
 	}
-SCRIPT_SEQUENCE_INSTANCE(seq_GA_Sepul_GrappleLift)
+SCRIPT_SEQUENCE_INSTANCE(seq_GA_Sepul_GrappleLift) // FUNCTION: SHH360 0x82c88a30
 
 
 
 short sq_idx_GA_Sepul_GrappleStruggleLoop;
 SCRIPT_SEQUENCE(seq_GA_Sepul_GrappleStruggleLoop, char_script_Alex, "GA_Sepul_GrappleStruggleLoop", sq_idx_GA_Sepul_GrappleStruggleLoop) // FUNCTION: SHH 0x108f4b50 // FUNCTION: SHH360 0x82c88a80
 
-SCRIPT_SEQUENCE_INIT(seq_GA_Sepul_GrappleStruggleLoop) // FUNCTION: SHH 0x108f4ba0 // STUB: SHH360 0x82c892f8
+SCRIPT_SEQUENCE_INIT(seq_GA_Sepul_GrappleStruggleLoop) // FUNCTION: SHH 0x108f4ba0 // FUNCTION: SHH360 0x82c892f8
 	m_ScriptBinds.Add(TString("charSepulcher"));
 	m_defaultCategory.Set(_sqcat_reaction);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
@@ -417,7 +417,7 @@ SCRIPT_SEQUENCE_EVENTS(seq_GA_Sepul_GrappleStruggleLoop) // FUNCTION: SHH 0x108f
 SCRIPT_SEQUENCE_TICK(seq_GA_Sepul_GrappleStruggleLoop, char_script_Alex) // FUNCTION: SHH 0x108f4e00 // FUNCTION: SHH360 0x82c87148
 	if (c.gbCommand_WasOn(5, 0, 0, 2) || c.gbCommand_WasOn(4, 0, 0, 2)) { c.iButtonPressCounter = c.iButtonPressCounter + 1; }
 
-SCRIPT_SEQUENCE_INSTANCE(seq_GA_Sepul_GrappleStruggleLoop)
+SCRIPT_SEQUENCE_INSTANCE(seq_GA_Sepul_GrappleStruggleLoop) // FUNCTION: SHH360 0x82c88ae8
 
 
 
@@ -425,7 +425,7 @@ SCRIPT_SEQUENCE_INSTANCE(seq_GA_Sepul_GrappleStruggleLoop)
 short sq_idx_GA_Sepul_GrappleFinisher;
 SCRIPT_SEQUENCE(seq_GA_Sepul_GrappleFinisher, char_script_Alex, "GA_Sepul_GrappleFinisher", sq_idx_GA_Sepul_GrappleFinisher) // FUNCTION: SHH 0x108f4e70 // FUNCTION: SHH360 0x82c88b38
 
-SCRIPT_SEQUENCE_INIT(seq_GA_Sepul_GrappleFinisher) // FUNCTION: SHH 0x108f4ec0 // STUB: SHH360 0x82c89378
+SCRIPT_SEQUENCE_INIT(seq_GA_Sepul_GrappleFinisher) // FUNCTION: SHH 0x108f4ec0 // FUNCTION: SHH360 0x82c89378
 	m_ScriptBinds.Add(TString("charSepulcher"));
 	m_defaultCategory.Set(_sqcat_reaction);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
@@ -451,14 +451,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_GA_Sepul_GrappleFinisher) // FUNCTION: SHH 0x108f4f60
 
 
 SCRIPT_SEQUENCE_TICK(seq_GA_Sepul_GrappleFinisher, char_script_Alex) // FUNCTION: SHH 0x108f5340 // FUNCTION: SHH360 0x82c87348
-SCRIPT_SEQUENCE_INSTANCE(seq_GA_Sepul_GrappleFinisher)
+SCRIPT_SEQUENCE_INSTANCE(seq_GA_Sepul_GrappleFinisher) // FUNCTION: SHH360 0x82c88ba0
 
 
 
 short sq_idx_GA_Sepul_GrappleRelease;
 SCRIPT_SEQUENCE(seq_GA_Sepul_GrappleRelease, char_script_Alex, "GA_Sepul_GrappleRelease", sq_idx_GA_Sepul_GrappleRelease) // FUNCTION: SHH 0x108f5370 // FUNCTION: SHH360 0x82c88bf0
 
-SCRIPT_SEQUENCE_INIT(seq_GA_Sepul_GrappleRelease) // FUNCTION: SHH 0x108f53c0 // STUB: SHH360 0x82c893f8
+SCRIPT_SEQUENCE_INIT(seq_GA_Sepul_GrappleRelease) // FUNCTION: SHH 0x108f53c0 // FUNCTION: SHH360 0x82c893f8
 	m_ScriptBinds.Add(TString("charSepulcher"));
 	m_defaultCategory.Set(_sqcat_reaction);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
@@ -474,7 +474,7 @@ SCRIPT_SEQUENCE_EVENTS(seq_GA_Sepul_GrappleRelease) // FUNCTION: SHH 0x108f5460 
 
 
 SCRIPT_SEQUENCE_TICK(seq_GA_Sepul_GrappleRelease, char_script_Alex) // FUNCTION: SHH 0x108f5560 // FUNCTION: SHH360 0x82c873b0
-SCRIPT_SEQUENCE_INSTANCE(seq_GA_Sepul_GrappleRelease)
+SCRIPT_SEQUENCE_INSTANCE(seq_GA_Sepul_GrappleRelease) // FUNCTION: SHH360 0x82c88c58
 
 
 
@@ -482,7 +482,7 @@ SCRIPT_SEQUENCE_INSTANCE(seq_GA_Sepul_GrappleRelease)
 short sq_idx_Amnion_BF_Throw_GR;
 SCRIPT_SEQUENCE(seq_Amnion_BF_Throw_GR, char_script_Alex, "Amnion_BF_Throw_GR", sq_idx_Amnion_BF_Throw_GR) // FUNCTION: SHH 0x108f5590 // FUNCTION: SHH360 0x82c88ca8
 
-SCRIPT_SEQUENCE_INIT(seq_Amnion_BF_Throw_GR) // FUNCTION: SHH 0x108f55e0 // STUB: SHH360 0x82c89478
+SCRIPT_SEQUENCE_INIT(seq_Amnion_BF_Throw_GR) // FUNCTION: SHH 0x108f55e0 // FUNCTION: SHH360 0x82c89478
 	m_defaultCategory.Set(_sqcat_reaction);
 	m_defaultCategory.Set(_sqcat_grabreact);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
@@ -500,4 +500,4 @@ SCRIPT_SEQUENCE_EVENTS(seq_Amnion_BF_Throw_GR) // FUNCTION: SHH 0x108f5680 // FU
 	SCRIPT_SEQUENCE_EVENT(seq_Amnion_BF_Throw_GR, char_script_Alex, TFrameRangeCondition condition(112, -1, -1), ) // FUNCTION: SHH 0x108f5860 // FUNCTION: SHH360 0x82c87400
 SCRIPT_SEQUENCE_TICK(seq_Amnion_BF_Throw_GR, char_script_Alex) // FUNCTION: SHH 0x108f5880 // FUNCTION: SHH360 0x82c87408
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Amnion_BF_Throw_GR)
+SCRIPT_SEQUENCE_INSTANCE(seq_Amnion_BF_Throw_GR) // FUNCTION: SHH360 0x82c88d10

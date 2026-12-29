@@ -435,7 +435,7 @@ void char_script_Human::UpdateSmokeReaction() // FUNCTION: SHH 0x10ae62c0 // STU
 void char_script_Human::Interact_DetectActionDoubleTap() // FUNCTION: SHH 0x10aefcd0 // STUB: SHH360 0x82de1910
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Human);
-	bool bActionTapped = c.gbCommand_WasOn(34, 0, 0, 2);
+	bool bActionTapped = c.gbCommand_WasOn(SCRIPT_COMMAND_ACTION, 0, 0, 2);
 	bool bTimerAtZero = c.tActionTapTimer == 0;
 	if (bActionTapped)
 		c.tActionTapTimer = 35;
@@ -1400,7 +1400,7 @@ bool char_script_Human::Ranged_IsTryingToReload() // FUNCTION: SHH 0x10aef740 //
 		return false;
 	bool bHasAmmo = c.Weapon_HasAmmo();
 	bool bFirePressed = (c.gbCommand_WasOn(24, 10, 0, 2) || c.giCommand_On(24, 0) > 0 || c.IV.ForceFire) && !bHasAmmo && c.Player_Controlled() ? true : false;
-	bool bReloadPressed = (bFirePressed || c.gbCommand_WasOn(63, 10, 0, 2) || c.giCommand_On(63, 0) > 0 || c.IV.ForceReload) && c.Weapon_IsAbleToReload() && !(c.giCommand_On(10, 0) > 0) ? true : false;
+	bool bReloadPressed = (bFirePressed || c.gbCommand_WasOn(SCRIPT_COMMAND_RELOAD, 10, 0, 2) || c.giCommand_On(SCRIPT_COMMAND_RELOAD, 0) > 0 || c.IV.ForceReload) && c.Weapon_IsAbleToReload() && !(c.giCommand_On(10, 0) > 0) ? true : false;
 	return bReloadPressed;
 }
 
@@ -1495,7 +1495,7 @@ void char_script_Human::Melee_HandleGetUpSpeed() // FUNCTION: SHH 0x10aed460 // 
 	SCRIPT_CHARACTER_CONTEXT(char_script_Human);
 	if (!c.Player_Controlled())
 		return;
-	c.rGetUp_AnimSpeed += c.gbCommand_WasOn(34, 1, 0, 2) || c.gbCommand_WasOn(6, 1, 0, 2) || c.gbCommand_WasOn(5, 1, 0, 2) || c.gbCommand_WasOn(4, 1, 0, 2) || c.gbCommand_WasOn(24, 1, 0, 2) || c.gbCommand_WasOn(63, 1, 0, 2) || c.gbCommand_WasOn(7, 1, 0, 2) ? 0.035f : -0.0025f;
+	c.rGetUp_AnimSpeed += c.gbCommand_WasOn(SCRIPT_COMMAND_ACTION, 1, 0, 2) || c.gbCommand_WasOn(6, 1, 0, 2) || c.gbCommand_WasOn(5, 1, 0, 2) || c.gbCommand_WasOn(4, 1, 0, 2) || c.gbCommand_WasOn(24, 1, 0, 2) || c.gbCommand_WasOn(SCRIPT_COMMAND_RELOAD, 1, 0, 2) || c.gbCommand_WasOn(7, 1, 0, 2) ? 0.035f : -0.0025f;
 	c.rGetUp_AnimSpeed = MClamp(c.rGetUp_AnimSpeed, 1.0f, 1.5f);
 	if (c.Anim_GetSpeed(0) != c.rGetUp_AnimSpeed)
 		c.Anim_SetSpeed(c.rGetUp_AnimSpeed, 0);
@@ -1506,7 +1506,7 @@ void char_script_Human::Melee_HandleGetUpSpeedVsSiam() // FUNCTION: SHH 0x10aed6
 	SCRIPT_CHARACTER_CONTEXT(char_script_Human);
 	if (!c.Player_Controlled())
 		return;
-	c.rGetUp_AnimSpeed += c.gbCommand_WasOn(34, 1, 0, 2) || c.gbCommand_WasOn(6, 1, 0, 2) || c.gbCommand_WasOn(5, 1, 0, 2) || c.gbCommand_WasOn(4, 1, 0, 2) || c.gbCommand_WasOn(24, 1, 0, 2) || c.gbCommand_WasOn(63, 1, 0, 2) || c.gbCommand_WasOn(7, 1, 0, 2) ? 0.04f : -0.0075f;
+	c.rGetUp_AnimSpeed += c.gbCommand_WasOn(SCRIPT_COMMAND_ACTION, 1, 0, 2) || c.gbCommand_WasOn(6, 1, 0, 2) || c.gbCommand_WasOn(5, 1, 0, 2) || c.gbCommand_WasOn(4, 1, 0, 2) || c.gbCommand_WasOn(24, 1, 0, 2) || c.gbCommand_WasOn(SCRIPT_COMMAND_RELOAD, 1, 0, 2) || c.gbCommand_WasOn(7, 1, 0, 2) ? 0.04f : -0.0075f;
 	c.rGetUp_AnimSpeed = MClamp(c.rGetUp_AnimSpeed, 0.4f, 1.25f);
 	if (c.Anim_GetSpeed(0) != c.rGetUp_AnimSpeed)
 		c.Anim_SetSpeed(c.rGetUp_AnimSpeed, 0);
@@ -1593,7 +1593,7 @@ bool char_script_Human::Interact_ValidateStatusAndInput() // FUNCTION: SHH 0x10a
 		return false;
 	if ((c.GetCurrentState() && c.GetCurrentState()->GetScore() == 9) || (c.GetCurrentState() && c.GetCurrentState()->GetScore() == 10))
 		return false;
-	if (!c.gbCommand_WasOn(34, 15, 0, 2) && !c.IV.ForceGrab)
+	if (!c.gbCommand_WasOn(SCRIPT_COMMAND_ACTION, 15, 0, 2) && !c.IV.ForceGrab)
 		return false;
 	return true;
 }
@@ -1777,7 +1777,7 @@ void char_script_Human::Melee_DefenseOfferEarlyExit(int iExitOverride) // FUNCTI
 	int iCurTick = c.Sequence_GetTick(0);
 	if (iCurTick >= iExitFrame)
 	{
-		bool bExit = c.giCommand_On(34, 0) > 0 || c.giCommand_On(6, 0) > 0 || c.giCommand_On(5, 0) > 0 || c.giCommand_On(4, 0) > 0 || c.giCommand_On(24, 0) > 0 || c.giCommand_On(63, 0) > 0 || c.giCommand_On(7, 0) > 0 || !(c.replicatedControls.ctrlSpeed < c.Walk_Stick_Min) || !(c.replicatedControls.ctrlCameraSpeed <= 0.1f);
+		bool bExit = c.giCommand_On(SCRIPT_COMMAND_ACTION, 0) > 0 || c.giCommand_On(6, 0) > 0 || c.giCommand_On(5, 0) > 0 || c.giCommand_On(4, 0) > 0 || c.giCommand_On(24, 0) > 0 || c.giCommand_On(SCRIPT_COMMAND_RELOAD, 0) > 0 || c.giCommand_On(7, 0) > 0 || !(c.replicatedControls.ctrlSpeed < c.Walk_Stick_Min) || !(c.replicatedControls.ctrlCameraSpeed <= 0.1f);
 		if (!c.bInPerfectDefense)
 			bExit &= !c.gbCommand_WasOn(6, 10, 0, 2);
 		if (bExit)
@@ -3925,7 +3925,7 @@ void char_script_Human::HandleAction(EAIActionType action, EAIScriptEvent event,
 				c.Rotate_TowardsFacing(facingDir, 800.0f, false, false);
 				return;
 			}
-			c.PressButton(0x22);
+			c.PressButton(SCRIPT_COMMAND_ACTION);
 		}
 		break;
 		}
@@ -3946,7 +3946,7 @@ void char_script_Human::HandleAction(EAIActionType action, EAIScriptEvent event,
 		}
 		break;
 		case SE_ActionTick:
-			c.PressButton(0x22);
+			c.PressButton(SCRIPT_COMMAND_ACTION);
 			break;
 		}
 		break;
@@ -4096,7 +4096,7 @@ void char_script_Human::HandleAction(EAIActionType action, EAIScriptEvent event,
 		{
 		break;
 		case SE_ActionTick:
-			c.PressButton(0x3f);
+			c.PressButton(SCRIPT_COMMAND_RELOAD);
 			if (c.Weapon_HasAmmo())
 				c.AI_NotifyActionComplete();
 			break;
@@ -4678,15 +4678,25 @@ void char_script_Human::Ranged_UpdateAimBlend() // FUNCTION: SHH 0x10aed820 // S
 			c.fPrevVertInput = 0.0f;
 			c.fVertStickVelocity = 0.0f;
 		}
+#ifdef _XBOX
+		else if (MAbs(c.replicatedControls.ctrlCameraY) > 0.1f)
+#else
 		else if (MAbs(c.replicatedControls.ctrlCameraY) > 0.1f || (!IStandard->base.pIF->pDynamicParams->inputstream || static_cast<IMouseCursor*>(IMouseCursor::GetSingleton())->IsCursorEnabled()))
+#endif
 		{
 			float rotationScale;
+#ifndef _XBOX
 			if (!IStandard->base.pIF->pDynamicParams->inputstream || static_cast<IMouseCursor*>(IMouseCursor::GetSingleton())->IsCursorEnabled())
 				rotationScale = c.replicatedControls.ctrlCameraY;
 			else
+#endif
 				rotationScale = MMax(c.replicatedControls.ctrlCameraY * c.replicatedControls.ctrlCameraY, 0.05f);
 			float targetScale = 1.0f;
+#ifdef _XBOX
+			if (c.rangedTarget)
+#else
 			if (c.rangedTarget && (IStandard->base.pIF->pDynamicParams->inputstream && !static_cast<IMouseCursor*>(IMouseCursor::GetSingleton())->IsCursorEnabled()))
+#endif
 			{
 				float distance = c.Target_Distance(c.rangedTarget, 0.0f, 0.0f, 0.0f);
 				if (distance > 200.0f)
@@ -4694,7 +4704,11 @@ void char_script_Human::Ranged_UpdateAimBlend() // FUNCTION: SHH 0x10aed820 // S
 				else
 					c.fStickyTimer = 0.25f;
 			}
+#ifdef _XBOX
+			if (c.fStickyTimer > 0.0f)
+#else
 			if (c.fStickyTimer > 0.0f && (IStandard->base.pIF->pDynamicParams->inputstream && !static_cast<IMouseCursor*>(IMouseCursor::GetSingleton())->IsCursorEnabled()))
+#endif
 			{
 				if (c.rangedTarget)
 				{
@@ -4707,6 +4721,7 @@ void char_script_Human::Ranged_UpdateAimBlend() // FUNCTION: SHH 0x10aed820 // S
 				else
 					targetScale = 0.5f;
 			}
+#ifndef _XBOX
 			if (!IStandard->base.pIF->pDynamicParams->inputstream || static_cast<IMouseCursor*>(IMouseCursor::GetSingleton())->IsCursorEnabled())
 			{
 				static float s_fMousePitchScale = 0.52359879f;
@@ -4716,6 +4731,7 @@ void char_script_Human::Ranged_UpdateAimBlend() // FUNCTION: SHH 0x10aed820 // S
 					c.rAimDirection += c.replicatedControls.ctrlCameraY * s_fMousePitchScale;
 			}
 			else
+#endif
 			{
 				c.fPrevVertInput = c.SmoothInput(c.fPrevVertInput * targetScale, rotationScale * targetScale, c.fVertStickVelocity, 0.3f, rotationScale * targetScale);
 				if (c.Hud_IsPrecisionCameraVerticallyInverted())
@@ -5128,7 +5144,7 @@ bool char_script_Human::Script_ExecuteScript(const TIDString& ScriptName, void* 
 	}
 	else if (ScriptName == TIDStringLiteral("RecordPlayerUse"))
 	{
-		if (c.gbCommand_WasOn(34, 0, 0, 2))
+		if (c.gbCommand_WasOn(SCRIPT_COMMAND_ACTION, 0, 0, 2))
 			c.IMS_ScriptOverride(true);
 		return true;
 	}
@@ -5385,22 +5401,6 @@ bool char_script_Human::Script_ExecuteScript(const TIDString& ScriptName, void* 
 	else
 		return parent::Script_ExecuteScript(ScriptName, __pOptionalData);
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 

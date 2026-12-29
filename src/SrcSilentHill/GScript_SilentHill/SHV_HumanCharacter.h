@@ -13,12 +13,20 @@ struct TIDString;
 struct GSound;
 struct char_script_Human : public char_script_BaseCharacter
 {
+#ifdef _XBOX
+	static TTypeInfoPrim GetRTTI() { return TTypeInfoPrim((unsigned char*)GetRTTIName()); } // FUNCTION: SHH360 0x82c6bb78
+#else
 	static TTypeInfoPrim GetRTTI() { return TTypeInfoPrim("char_script_Human", sizeof("char_script_Human"), 0); }
-	virtual TTypeInfoPrim GetTypeInfo() const { return GetRTTI(); } // FUNCTION: SHH 0x108d26b0 // STUB: SHH360 0x82c6bbb0
+#endif
+	virtual TTypeInfoPrim GetTypeInfo() const { return GetRTTI(); } // FUNCTION: SHH 0x108d26b0 // FUNCTION: SHH360 0x82c6bbb0
 	typedef char_script_BaseCharacter Parent;
-	virtual bool IsTypeOf(TTypeInfoPrim aTypeInfo) const { return GetRTTI() == aTypeInfo || Parent::IsTypeOf(aTypeInfo); } // FUNCTION: SHH 0x108d26e0 // STUB: SHH360 0x82c6bbe8
-	virtual TTypeInfoPrim GetParentTypeInfo() const { return Parent::GetRTTI(); } // FUNCTION: SHH 0x108d2760 // STUB: SHH360 0x82c6bc78
+	virtual bool IsTypeOf(TTypeInfoPrim aTypeInfo) const { return GetRTTI() == aTypeInfo || Parent::IsTypeOf(aTypeInfo); } // FUNCTION: SHH 0x108d26e0 // FUNCTION: SHH360 0x82c6bbe8
+	virtual TTypeInfoPrim GetParentTypeInfo() const { return Parent::GetRTTI(); } // FUNCTION: SHH 0x108d2760 // FUNCTION: SHH360 0x82c6bc78
+#ifdef _XBOX
+	static const char* GetRTTIName() { return "char_script_Human"; } // FUNCTION: SHH360 0x82c6ba28
+#else
 	static const char* GetRTTIName();
+#endif
 	virtual const char* GetTypeName() { return "char_script_Human"; } // FUNCTION: SHH 0x108d2790 // FUNCTION: SHH360 0x82c6ba38
 	static const char_script_Human* CheckRTTI();
 	typedef char_script_BaseCharacter parent;

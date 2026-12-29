@@ -6,7 +6,7 @@
 
 short sq_idx_AxeHead_Suspend_Grab_GA;
 SCRIPT_SEQUENCE(seq_AxeHead_Suspend_Grab_GA, char_script_AxeHead, "AxeHead_Suspend_Grab_GA", sq_idx_AxeHead_Suspend_Grab_GA) // FUNCTION: SHH 0x10996c40 // FUNCTION: SHH360 0x82d02668
-SCRIPT_SEQUENCE_INIT(seq_AxeHead_Suspend_Grab_GA) // FUNCTION: SHH 0x10996c90 // STUB: SHH360 0x82d01d50
+SCRIPT_SEQUENCE_INIT(seq_AxeHead_Suspend_Grab_GA) // FUNCTION: SHH 0x10996c90 // FUNCTION: SHH360 0x82d01d50
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 	m_defaultCategory.Set(_sqcat_grab);
 	m_animName = "GA_AHD_Choke_Grab";
@@ -23,13 +23,13 @@ SCRIPT_SEQUENCE_EVENTS(seq_AxeHead_Suspend_Grab_GA) // FUNCTION: SHH 0x10996cc0 
 	SCRIPT_SEQUENCE_EVENT(seq_AxeHead_Suspend_Grab_GA, char_script_AxeHead, TAnimEventCondition condition(TAnimEventCondition::Exit), c.ClearImmunity(0);) // FUNCTION: SHH 0x10996e90 // FUNCTION: SHH360 0x82d01958
 	SCRIPT_SEQUENCE_EVENT(seq_AxeHead_Suspend_Grab_GA, char_script_AxeHead, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10996eb0 // FUNCTION: SHH360 0x82d01968
 SCRIPT_SEQUENCE_TICK(seq_AxeHead_Suspend_Grab_GA, char_script_AxeHead) // FUNCTION: SHH 0x10996ed0 // FUNCTION: SHH360 0x82d01970
-SCRIPT_SEQUENCE_INSTANCE(seq_AxeHead_Suspend_Grab_GA)
+SCRIPT_SEQUENCE_INSTANCE(seq_AxeHead_Suspend_Grab_GA) // FUNCTION: SHH360 0x82d02338
 
 
 
 short sq_idx_AxeHead_Suspend_Loop_GA;
 SCRIPT_SEQUENCE(seq_AxeHead_Suspend_Loop_GA, char_script_AxeHead, "AxeHead_Suspend_Loop_GA", sq_idx_AxeHead_Suspend_Loop_GA) // FUNCTION: SHH 0x10996f00 // FUNCTION: SHH360 0x82d02388
-SCRIPT_SEQUENCE_INIT(seq_AxeHead_Suspend_Loop_GA) // FUNCTION: SHH 0x10996f50 // STUB: SHH360 0x82d01e68
+SCRIPT_SEQUENCE_INIT(seq_AxeHead_Suspend_Loop_GA) // FUNCTION: SHH 0x10996f50 // FUNCTION: SHH360 0x82d01e68
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 	m_defaultCategory.Set(_sqcat_grab);
 	m_animName = "GA_AHD_Choke_Hold";
@@ -42,13 +42,13 @@ SCRIPT_SEQUENCE_EVENTS(seq_AxeHead_Suspend_Loop_GA) // FUNCTION: SHH 0x10996f90 
 	SCRIPT_SEQUENCE_EVENT(seq_AxeHead_Suspend_Loop_GA, char_script_AxeHead, TAnimEventCondition condition(TAnimEventCondition::Exit), c.ClearImmunity(0);) // FUNCTION: SHH 0x109970e0 // FUNCTION: SHH360 0x82d01a00
 	SCRIPT_SEQUENCE_EVENT(seq_AxeHead_Suspend_Loop_GA, char_script_AxeHead, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10997100 // FUNCTION: SHH360 0x82d01a10
 SCRIPT_SEQUENCE_TICK(seq_AxeHead_Suspend_Loop_GA, char_script_AxeHead) // FUNCTION: SHH 0x10997120 // FUNCTION: SHH360 0x82d01a18
-SCRIPT_SEQUENCE_INSTANCE(seq_AxeHead_Suspend_Loop_GA)
+SCRIPT_SEQUENCE_INSTANCE(seq_AxeHead_Suspend_Loop_GA) // FUNCTION: SHH360 0x82d023f0
 
 
 
 short sq_idx_AxeHead_Suspend_Release_GA;
 SCRIPT_SEQUENCE(seq_AxeHead_Suspend_Release_GA, char_script_AxeHead, "AxeHead_Suspend_Release_GA", sq_idx_AxeHead_Suspend_Release_GA) // FUNCTION: SHH 0x10997150 // FUNCTION: SHH360 0x82d02440
-SCRIPT_SEQUENCE_INIT(seq_AxeHead_Suspend_Release_GA) // FUNCTION: SHH 0x109971a0 // STUB: SHH360 0x82d01f78
+SCRIPT_SEQUENCE_INIT(seq_AxeHead_Suspend_Release_GA) // FUNCTION: SHH 0x109971a0 // FUNCTION: SHH360 0x82d01f78
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 	m_defaultCategory.Set(_sqcat_grab);
 	m_animName = "GA_AHD_Choke_Release";
@@ -67,13 +67,13 @@ SCRIPT_SEQUENCE_EVENTS(seq_AxeHead_Suspend_Release_GA) // FUNCTION: SHH 0x109971
 
 	SCRIPT_SEQUENCE_EVENT(seq_AxeHead_Suspend_Release_GA, char_script_AxeHead, TFrameRangeCondition condition(49, -1, -1), ) // FUNCTION: SHH 0x10997560 // FUNCTION: SHH360 0x82d01b80
 SCRIPT_SEQUENCE_TICK(seq_AxeHead_Suspend_Release_GA, char_script_AxeHead) // FUNCTION: SHH 0x10997580 // FUNCTION: SHH360 0x82d01b88
-SCRIPT_SEQUENCE_INSTANCE(seq_AxeHead_Suspend_Release_GA)
+SCRIPT_SEQUENCE_INSTANCE(seq_AxeHead_Suspend_Release_GA) // FUNCTION: SHH360 0x82d024a8
 
 
 
 short sq_idx_AxeHead_Suspend_FinisherA_GA;
 SCRIPT_SEQUENCE(seq_AxeHead_Suspend_FinisherA_GA, char_script_AxeHead, "AxeHead_Suspend_FinisherA_GA", sq_idx_AxeHead_Suspend_FinisherA_GA) // FUNCTION: SHH 0x109975b0 // FUNCTION: SHH360 0x82d024f8
-SCRIPT_SEQUENCE_INIT(seq_AxeHead_Suspend_FinisherA_GA) // FUNCTION: SHH 0x10997600 // STUB: SHH360 0x82d02120
+SCRIPT_SEQUENCE_INIT(seq_AxeHead_Suspend_FinisherA_GA) // FUNCTION: SHH 0x10997600 // FUNCTION: SHH360 0x82d02120
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 	m_defaultCategory.Set(_sqcat_grab);
 	m_animName = "GA_AHD_Choke_Finisher";
@@ -87,13 +87,13 @@ SCRIPT_SEQUENCE_EVENTS(seq_AxeHead_Suspend_FinisherA_GA) // FUNCTION: SHH 0x1099
 		c.ClearImmunity(0);
 		c.GrowingBound_Enable(false, 0, 0.1f);) SCRIPT_SEQUENCE_EVENT(seq_AxeHead_Suspend_FinisherA_GA, char_script_AxeHead, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x109977a0 // FUNCTION: SHH 0x109977e0 // FUNCTION: SHH360 0x82d01c38 // FUNCTION: SHH360 0x82d01c88
 SCRIPT_SEQUENCE_TICK(seq_AxeHead_Suspend_FinisherA_GA, char_script_AxeHead) // FUNCTION: SHH 0x10997800 // FUNCTION: SHH360 0x82d01c90
-SCRIPT_SEQUENCE_INSTANCE(seq_AxeHead_Suspend_FinisherA_GA)
+SCRIPT_SEQUENCE_INSTANCE(seq_AxeHead_Suspend_FinisherA_GA) // FUNCTION: SHH360 0x82d02560
 
 
 
 short sq_idx_AxeHead_Suspend_FinisherB_GA;
 SCRIPT_SEQUENCE(seq_AxeHead_Suspend_FinisherB_GA, char_script_AxeHead, "AxeHead_Suspend_FinisherB_GA", sq_idx_AxeHead_Suspend_FinisherB_GA) // FUNCTION: SHH 0x10997830 // FUNCTION: SHH360 0x82d025b0
-SCRIPT_SEQUENCE_INIT(seq_AxeHead_Suspend_FinisherB_GA) // FUNCTION: SHH 0x10997880 // STUB: SHH360 0x82d02220
+SCRIPT_SEQUENCE_INIT(seq_AxeHead_Suspend_FinisherB_GA) // FUNCTION: SHH 0x10997880 // FUNCTION: SHH360 0x82d02220
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 	m_defaultCategory.Set(_sqcat_grab);
 	m_animName = "GA_AHD_Choke_DeathIdle";
@@ -107,4 +107,4 @@ SCRIPT_SEQUENCE_EVENTS(seq_AxeHead_Suspend_FinisherB_GA) // FUNCTION: SHH 0x1099
 	SCRIPT_SEQUENCE_EVENT(seq_AxeHead_Suspend_FinisherB_GA, char_script_AxeHead, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.BlendFromCommittedState(-1, -1);) // FUNCTION: SHH 0x10997a40 // FUNCTION: SHH360 0x82d01d30
 	SCRIPT_SEQUENCE_EVENT(seq_AxeHead_Suspend_FinisherB_GA, char_script_AxeHead, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10997a70 // FUNCTION: SHH360 0x82d01d40
 SCRIPT_SEQUENCE_TICK(seq_AxeHead_Suspend_FinisherB_GA, char_script_AxeHead) // FUNCTION: SHH 0x10997a90 // FUNCTION: SHH360 0x82d01d48
-SCRIPT_SEQUENCE_INSTANCE(seq_AxeHead_Suspend_FinisherB_GA)
+SCRIPT_SEQUENCE_INSTANCE(seq_AxeHead_Suspend_FinisherB_GA) // FUNCTION: SHH360 0x82d02618

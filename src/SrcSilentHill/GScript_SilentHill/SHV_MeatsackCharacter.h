@@ -5,9 +5,9 @@
 
 struct char_script_Meatsack : public char_script_Nightmare
 {
-	SCRIPT_RTTI_DECLARE(char_script_Meatsack, char_script_Nightmare) // FUNCTION: SHH 0x10abee50 // FUNCTION: SHH 0x10abee80 // FUNCTION: SHH 0x10abef00 // FUNCTION: SHH 0x10abef30 // FUNCTION: SHH360 0x82dcf5b8 // FUNCTION: SHH360 0x82dcf5f0 // FUNCTION: SHH360 0x82dcf680 // FUNCTION: SHH360 0x82dcf418
+	SCRIPT_RTTI_DECLARE(char_script_Meatsack, char_script_Nightmare) // FUNCTION: SHH 0x10abee50 // FUNCTION: SHH 0x10abee80 // FUNCTION: SHH 0x10abef00 // FUNCTION: SHH 0x10abef30 // FUNCTION: SHH360 0x82dcf5b8 // FUNCTION: SHH360 0x82dcf5f0 // FUNCTION: SHH360 0x82dcf680 // FUNCTION: SHH360 0x82dcf418 // FUNCTION: SHH360 0x82dcf408 // FUNCTION: SHH360 0x82dcf580
 	typedef char_script_Nightmare parent;
-	char_script_Meatsack(scripting::TScriptCharacterDef* scriptDef) : parent(scriptDef) {}
+	char_script_Meatsack(scripting::TScriptCharacterDef* scriptDef) : parent(scriptDef) {} // FUNCTION: SHH360 0x82dcf3c8
 	virtual const char* GetScriptName() const { return "Meatsack"; } // FUNCTION: SHH 0x10abef50 // FUNCTION: SHH360 0x82dcf428
 	virtual void GetHierarchyNames(TArray<const char*>& names) // FUNCTION: SHH 0x10abef70 // FUNCTION: SHH360 0x82dcfd68
 	{

@@ -11,9 +11,9 @@ short sq_idx_BareHands_Pack;
 
 
 
-SCRIPT_SEQUENCE(seq_BareHands_Equip, char_script_Human, "BareHands_Equip", sq_idx_BareHands_Equip) // FUNCTION: SHH 0x10b06da0 // STUB: SHH360 0x82df7b28
+SCRIPT_SEQUENCE(seq_BareHands_Equip, char_script_Human, "BareHands_Equip", sq_idx_BareHands_Equip) // FUNCTION: SHH 0x10b06da0 // FUNCTION: SHH360 0x82df7b28
 
-SCRIPT_SEQUENCE_INIT(seq_BareHands_Equip) // FUNCTION: SHH 0x10b06df0 // STUB: SHH360 0x82df77d0
+SCRIPT_SEQUENCE_INIT(seq_BareHands_Equip) // FUNCTION: SHH 0x10b06df0 // FUNCTION: SHH360 0x82df77d0
 	m_defaultCategory.Set(_sqcat_idle);
 
 	m_animName = "ALX_Knife_Draw";
@@ -24,14 +24,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_BareHands_Equip) // FUNCTION: SHH 0x10b06e30 // FUNCT
 
 SCRIPT_SEQUENCE_TICK(seq_BareHands_Equip, char_script_Human) // FUNCTION: SHH 0x10b07010 // FUNCTION: SHH360 0x82df7790
 
-SCRIPT_SEQUENCE_INSTANCE(seq_BareHands_Equip)
+SCRIPT_SEQUENCE_INSTANCE(seq_BareHands_Equip) // FUNCTION: SHH360 0x82df7a20
 
 
 
 
-SCRIPT_SEQUENCE(seq_BareHands_Pack, char_script_Human, "BareHands_Pack", sq_idx_BareHands_Pack) // FUNCTION: SHH 0x10b07040 // STUB: SHH360 0x82df7a70
+SCRIPT_SEQUENCE(seq_BareHands_Pack, char_script_Human, "BareHands_Pack", sq_idx_BareHands_Pack) // FUNCTION: SHH 0x10b07040 // FUNCTION: SHH360 0x82df7a70
 
-SCRIPT_SEQUENCE_INIT(seq_BareHands_Pack) // FUNCTION: SHH 0x10b07090 // STUB: SHH360 0x82df7930
+SCRIPT_SEQUENCE_INIT(seq_BareHands_Pack) // FUNCTION: SHH 0x10b07090 // FUNCTION: SHH360 0x82df7930
 	m_defaultCategory.Set(_sqcat_idle);
 
 	m_animName = "ALX_Knife_Stow";
@@ -42,4 +42,4 @@ SCRIPT_SEQUENCE_EVENTS(seq_BareHands_Pack) // FUNCTION: SHH 0x10b070d0 // FUNCTI
 
 SCRIPT_SEQUENCE_TICK(seq_BareHands_Pack, char_script_Human) // FUNCTION: SHH 0x10b071f0 // FUNCTION: SHH360 0x82df77c8
 
-SCRIPT_SEQUENCE_INSTANCE(seq_BareHands_Pack)
+SCRIPT_SEQUENCE_INSTANCE(seq_BareHands_Pack) // FUNCTION: SHH360 0x82df7ad8

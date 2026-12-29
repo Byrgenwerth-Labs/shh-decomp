@@ -18,9 +18,9 @@
 
 
 short sq_idx_Pipe_Idle;
-SCRIPT_SEQUENCE(seq_Pipe_Idle, char_script_Human, "Pipe_Idle", sq_idx_Pipe_Idle) // FUNCTION: SHH 0x10b471d0 // STUB: SHH360 0x82e32b68
+SCRIPT_SEQUENCE(seq_Pipe_Idle, char_script_Human, "Pipe_Idle", sq_idx_Pipe_Idle) // FUNCTION: SHH 0x10b471d0 // FUNCTION: SHH360 0x82e32b68
 
-SCRIPT_SEQUENCE_INIT(seq_Pipe_Idle) // FUNCTION: SHH 0x10b47220 // STUB: SHH360 0x82e32bd0
+SCRIPT_SEQUENCE_INIT(seq_Pipe_Idle) // FUNCTION: SHH 0x10b47220 // FUNCTION: SHH360 0x82e32bd0
 	m_defaultCategory.Set(_sqcat_idle);
 	m_defaultCategory.Set(_sqcat_looped);
 	m_ScriptBinds.Add(TString("wpnPipe"));
@@ -35,14 +35,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_Pipe_Idle) // FUNCTION: SHH 0x10b47360 // FUNCTION: S
 	SCRIPT_SEQUENCE_EVENT(seq_Pipe_Idle, char_script_Human, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10b47400 // FUNCTION: SHH360 0x82e29ce0
 SCRIPT_SEQUENCE_TICK(seq_Pipe_Idle, char_script_Human) // FUNCTION: SHH 0x10b47420 // FUNCTION: SHH360 0x82e29ce8
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Pipe_Idle)
+SCRIPT_SEQUENCE_INSTANCE(seq_Pipe_Idle) // FUNCTION: SHH360 0x82e31080
 
 
 
 short sq_idx_Pipe_Idle_Look;
-SCRIPT_SEQUENCE(seq_Pipe_Idle_Look, char_script_Human, "Pipe_Idle_Look", sq_idx_Pipe_Idle_Look) // FUNCTION: SHH 0x10b47450 // STUB: SHH360 0x82e310d0
+SCRIPT_SEQUENCE(seq_Pipe_Idle_Look, char_script_Human, "Pipe_Idle_Look", sq_idx_Pipe_Idle_Look) // FUNCTION: SHH 0x10b47450 // FUNCTION: SHH360 0x82e310d0
 
-SCRIPT_SEQUENCE_INIT(seq_Pipe_Idle_Look) // FUNCTION: SHH 0x10b474a0 // STUB: SHH360 0x82e32cb8
+SCRIPT_SEQUENCE_INIT(seq_Pipe_Idle_Look) // FUNCTION: SHH 0x10b474a0 // FUNCTION: SHH360 0x82e32cb8
 	m_defaultCategory.Set(_sqcat_idle);
 	m_ScriptBinds.Add(TString("wpnPipe"));
 	m_ScriptBinds.Add(TString("wpnPipeUpg"));
@@ -57,15 +57,15 @@ SCRIPT_SEQUENCE_EVENTS(seq_Pipe_Idle_Look) // FUNCTION: SHH 0x10b475e0 // FUNCTI
 	SCRIPT_SEQUENCE_EVENT(seq_Pipe_Idle_Look, char_script_Human, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10b47790 // FUNCTION: SHH360 0x82e29d98
 SCRIPT_SEQUENCE_TICK(seq_Pipe_Idle_Look, char_script_Human) // FUNCTION: SHH 0x10b477b0 // FUNCTION: SHH360 0x82e29da0
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Pipe_Idle_Look)
+SCRIPT_SEQUENCE_INSTANCE(seq_Pipe_Idle_Look) // FUNCTION: SHH360 0x82e31138
 
 
 
 
 short sq_idx_Pipe_Idle_ToStalk;
-SCRIPT_SEQUENCE(seq_Pipe_Idle_ToStalk, char_script_Human, "Pipe_Idle_ToStalk", sq_idx_Pipe_Idle_ToStalk) // FUNCTION: SHH 0x10b477e0 // STUB: SHH360 0x82e31188
+SCRIPT_SEQUENCE(seq_Pipe_Idle_ToStalk, char_script_Human, "Pipe_Idle_ToStalk", sq_idx_Pipe_Idle_ToStalk) // FUNCTION: SHH 0x10b477e0 // FUNCTION: SHH360 0x82e31188
 
-SCRIPT_SEQUENCE_INIT(seq_Pipe_Idle_ToStalk) // FUNCTION: SHH 0x10b47830 // STUB: SHH360 0x82e32da0
+SCRIPT_SEQUENCE_INIT(seq_Pipe_Idle_ToStalk) // FUNCTION: SHH 0x10b47830 // FUNCTION: SHH360 0x82e32da0
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 	m_ScriptBinds.Add(TString("wpnPipe"));
 	m_ScriptBinds.Add(TString("wpnPipeUpg"));
@@ -80,14 +80,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_Pipe_Idle_ToStalk) // FUNCTION: SHH 0x10b47970 // FUN
 	SCRIPT_SEQUENCE_EVENT(seq_Pipe_Idle_ToStalk, char_script_Human, TFrameRangeCondition condition(0, -1, -1), if (c.stalkTarget != 0 && c.GetTurnSpeed() > 0.0f) { c.Rotate_FaceTarget(c.stalkTarget, c.GetTurnSpeed(), 0, 0.0f); }) // FUNCTION: SHH 0x10b47af0 // FUNCTION: SHH360 0x82e29e18
 SCRIPT_SEQUENCE_TICK(seq_Pipe_Idle_ToStalk, char_script_Human) // FUNCTION: SHH 0x10b47b50 // FUNCTION: SHH360 0x82e29e88
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Pipe_Idle_ToStalk)
+SCRIPT_SEQUENCE_INSTANCE(seq_Pipe_Idle_ToStalk) // FUNCTION: SHH360 0x82e311f0
 
 
 
 short sq_idx_Pipe_Idle_FromStalk;
-SCRIPT_SEQUENCE(seq_Pipe_Idle_FromStalk, char_script_Human, "Pipe_Idle_FromStalk", sq_idx_Pipe_Idle_FromStalk) // FUNCTION: SHH 0x10b47b80 // STUB: SHH360 0x82e31240
+SCRIPT_SEQUENCE(seq_Pipe_Idle_FromStalk, char_script_Human, "Pipe_Idle_FromStalk", sq_idx_Pipe_Idle_FromStalk) // FUNCTION: SHH 0x10b47b80 // FUNCTION: SHH360 0x82e31240
 
-SCRIPT_SEQUENCE_INIT(seq_Pipe_Idle_FromStalk) // FUNCTION: SHH 0x10b47bd0 // STUB: SHH360 0x82e32e88
+SCRIPT_SEQUENCE_INIT(seq_Pipe_Idle_FromStalk) // FUNCTION: SHH 0x10b47bd0 // FUNCTION: SHH360 0x82e32e88
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 	m_ScriptBinds.Add(TString("wpnPipe"));
 	m_ScriptBinds.Add(TString("wpnPipeUpg"));
@@ -101,15 +101,15 @@ SCRIPT_SEQUENCE_EVENTS(seq_Pipe_Idle_FromStalk) // FUNCTION: SHH 0x10b47d00 // F
 	SCRIPT_SEQUENCE_EVENT(seq_Pipe_Idle_FromStalk, char_script_Human, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10b47e70 // FUNCTION: SHH360 0x82e29ed0
 SCRIPT_SEQUENCE_TICK(seq_Pipe_Idle_FromStalk, char_script_Human) // FUNCTION: SHH 0x10b47e90 // FUNCTION: SHH360 0x82e29ed8
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Pipe_Idle_FromStalk)
+SCRIPT_SEQUENCE_INSTANCE(seq_Pipe_Idle_FromStalk) // FUNCTION: SHH360 0x82e312a8
 
 
 
 
 short sq_idx_Pipe_OmniNavF;
-SCRIPT_SEQUENCE(seq_Pipe_OmniNavF, char_script_Human, "Pipe_OmniNavF", sq_idx_Pipe_OmniNavF) // FUNCTION: SHH 0x10b47ec0 // STUB: SHH360 0x82e312f8
+SCRIPT_SEQUENCE(seq_Pipe_OmniNavF, char_script_Human, "Pipe_OmniNavF", sq_idx_Pipe_OmniNavF) // FUNCTION: SHH 0x10b47ec0 // FUNCTION: SHH360 0x82e312f8
 
-SCRIPT_SEQUENCE_INIT(seq_Pipe_OmniNavF) // FUNCTION: SHH 0x10b47f10 // STUB: SHH360 0x82e32f68
+SCRIPT_SEQUENCE_INIT(seq_Pipe_OmniNavF) // FUNCTION: SHH 0x10b47f10 // FUNCTION: SHH360 0x82e32f68
 	m_defaultCategory.Set(_sqcat_walk);
 	m_defaultCategory.Set(_sqcat_looped);
 	m_defaultCategory.Set(_sqcat_smoothinterp);
@@ -127,14 +127,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_Pipe_OmniNavF) // FUNCTION: SHH 0x10b48070 // FUNCTIO
 	SCRIPT_SEQUENCE_EVENT(seq_Pipe_OmniNavF, char_script_Human, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10b48110 // FUNCTION: SHH360 0x82e29ee8
 SCRIPT_SEQUENCE_TICK(seq_Pipe_OmniNavF, char_script_Human) // FUNCTION: SHH 0x10b48130 // FUNCTION: SHH360 0x82e29ef0
 	c.PlayBreathingSounds();
-SCRIPT_SEQUENCE_INSTANCE(seq_Pipe_OmniNavF)
+SCRIPT_SEQUENCE_INSTANCE(seq_Pipe_OmniNavF) // FUNCTION: SHH360 0x82e31360
 
 
 
 short sq_idx_Pipe_OmniNavB;
-SCRIPT_SEQUENCE(seq_Pipe_OmniNavB, char_script_Human, "Pipe_OmniNavB", sq_idx_Pipe_OmniNavB) // FUNCTION: SHH 0x10b48160 // STUB: SHH360 0x82e313b0
+SCRIPT_SEQUENCE(seq_Pipe_OmniNavB, char_script_Human, "Pipe_OmniNavB", sq_idx_Pipe_OmniNavB) // FUNCTION: SHH 0x10b48160 // FUNCTION: SHH360 0x82e313b0
 
-SCRIPT_SEQUENCE_INIT(seq_Pipe_OmniNavB) // FUNCTION: SHH 0x10b481b0 // STUB: SHH360 0x82e33068
+SCRIPT_SEQUENCE_INIT(seq_Pipe_OmniNavB) // FUNCTION: SHH 0x10b481b0 // FUNCTION: SHH360 0x82e33068
 	m_defaultCategory.Set(_sqcat_walk);
 	m_defaultCategory.Set(_sqcat_looped);
 	m_defaultCategory.Set(_sqcat_smoothinterp);
@@ -152,15 +152,15 @@ SCRIPT_SEQUENCE_EVENTS(seq_Pipe_OmniNavB) // FUNCTION: SHH 0x10b48310 // FUNCTIO
 	SCRIPT_SEQUENCE_EVENT(seq_Pipe_OmniNavB, char_script_Human, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10b483b0 // FUNCTION: SHH360 0x82e29f30
 SCRIPT_SEQUENCE_TICK(seq_Pipe_OmniNavB, char_script_Human) // FUNCTION: SHH 0x10b483d0 // FUNCTION: SHH360 0x82e29f38
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Pipe_OmniNavB)
+SCRIPT_SEQUENCE_INSTANCE(seq_Pipe_OmniNavB) // FUNCTION: SHH360 0x82e31418
 
 
 
 
 short sq_idx_Pipe_TurnL;
-SCRIPT_SEQUENCE(seq_Pipe_TurnL, char_script_Human, "Pipe_TurnL", sq_idx_Pipe_TurnL) // FUNCTION: SHH 0x10b48400 // STUB: SHH360 0x82e31468
+SCRIPT_SEQUENCE(seq_Pipe_TurnL, char_script_Human, "Pipe_TurnL", sq_idx_Pipe_TurnL) // FUNCTION: SHH 0x10b48400 // FUNCTION: SHH360 0x82e31468
 
-SCRIPT_SEQUENCE_INIT(seq_Pipe_TurnL) // FUNCTION: SHH 0x10b48450 // STUB: SHH360 0x82e33168
+SCRIPT_SEQUENCE_INIT(seq_Pipe_TurnL) // FUNCTION: SHH 0x10b48450 // FUNCTION: SHH360 0x82e33168
 	m_defaultCategory.Set(_sqcat_idle);
 	m_defaultCategory.Set(_sqcat_looped);
 	m_defaultCategory.Set(_sqcat_smoothinterp);
@@ -182,14 +182,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_Pipe_TurnL) // FUNCTION: SHH 0x10b485a0 // FUNCTION: 
 	SCRIPT_SEQUENCE_EVENT(seq_Pipe_TurnL, char_script_Human, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10b486e0 // FUNCTION: SHH360 0x82e29f78
 SCRIPT_SEQUENCE_TICK(seq_Pipe_TurnL, char_script_Human) // FUNCTION: SHH 0x10b48700 // FUNCTION: SHH360 0x82e29f80
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Pipe_TurnL)
+SCRIPT_SEQUENCE_INSTANCE(seq_Pipe_TurnL) // FUNCTION: SHH360 0x82e314d0
 
 
 
 short sq_idx_Pipe_TurnR;
-SCRIPT_SEQUENCE(seq_Pipe_TurnR, char_script_Human, "Pipe_TurnR", sq_idx_Pipe_TurnR) // FUNCTION: SHH 0x10b48730 // STUB: SHH360 0x82e31520
+SCRIPT_SEQUENCE(seq_Pipe_TurnR, char_script_Human, "Pipe_TurnR", sq_idx_Pipe_TurnR) // FUNCTION: SHH 0x10b48730 // FUNCTION: SHH360 0x82e31520
 
-SCRIPT_SEQUENCE_INIT(seq_Pipe_TurnR) // FUNCTION: SHH 0x10b48780 // STUB: SHH360 0x82e33260
+SCRIPT_SEQUENCE_INIT(seq_Pipe_TurnR) // FUNCTION: SHH 0x10b48780 // FUNCTION: SHH360 0x82e33260
 	m_defaultCategory.Set(_sqcat_idle);
 	m_defaultCategory.Set(_sqcat_looped);
 	m_defaultCategory.Set(_sqcat_smoothinterp);
@@ -211,7 +211,7 @@ SCRIPT_SEQUENCE_EVENTS(seq_Pipe_TurnR) // FUNCTION: SHH 0x10b488d0 // FUNCTION: 
 	SCRIPT_SEQUENCE_EVENT(seq_Pipe_TurnR, char_script_Human, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10b48a10 // FUNCTION: SHH360 0x82e29fc0
 SCRIPT_SEQUENCE_TICK(seq_Pipe_TurnR, char_script_Human) // FUNCTION: SHH 0x10b48a30 // FUNCTION: SHH360 0x82e29fc8
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Pipe_TurnR)
+SCRIPT_SEQUENCE_INSTANCE(seq_Pipe_TurnR) // FUNCTION: SHH360 0x82e31588
 
 
 
@@ -244,17 +244,17 @@ SCRIPT_SEQUENCE_INSTANCE(seq_Pipe_TurnR)
 
 
 short sq_idx_Pipe_TurnL90;
-SCRIPT_SEQUENCE(seq_Pipe_TurnL90, char_script_Human, "Pipe_TurnL90", sq_idx_Pipe_TurnL90) SCRIPT_SEQUENCE_INIT(seq_Pipe_TurnL90) m_defaultCategory.Set(_sqcat_notmoving); m_defaultCategory.Set(_sqcat_fullycommitted); m_ScriptBinds.Add(TString("wpnPipe")); m_ScriptBinds.Add(TString("wpnPipeUpg")); m_ScriptBinds.Add(TString("wpnAxe")); m_ScriptBinds.Add(TString("wpnAxeUpg")); m_animName = "ALX_Pipe_TurnL90_Head"; SCRIPT_SEQUENCE_EVENTS(seq_Pipe_TurnL90) SCRIPT_SEQUENCE_EVENT(seq_Pipe_TurnL90, char_script_Human, TDummyCondition condition, ) SCRIPT_SEQUENCE_EVENT(seq_Pipe_TurnL90, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Enter), ) SCRIPT_SEQUENCE_EVENT(seq_Pipe_TurnL90, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Exit), ) SCRIPT_SEQUENCE_EVENT(seq_Pipe_TurnL90, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.BlendFromCommittedState(-1, -1);) SCRIPT_SEQUENCE_EVENT(seq_Pipe_TurnL90, char_script_Human, TFrameRangeCondition condition(0, -1, -1), int numTicks = c.GetAnimationLastFrame(c.CurSequence_GetIndex()); float degrees = (float)(90 / numTicks); c.Rotate(degrees);) SCRIPT_SEQUENCE_TICK(seq_Pipe_TurnL90, char_script_Human) SCRIPT_SEQUENCE_INSTANCE(seq_Pipe_TurnL90) short sq_idx_Pipe_TurnL180; // FUNCTION: SHH 0x10b48a60 // FUNCTION: SHH 0x10b48ab0 // FUNCTION: SHH 0x10b48bf0 // FUNCTION: SHH 0x10b48cd0 // FUNCTION: SHH 0x10b48cf0 // FUNCTION: SHH 0x10b48d10 // FUNCTION: SHH 0x10b48d30 // FUNCTION: SHH 0x10b48d60 // seqgen: functor unexpected prologue // FUNCTION: SHH 0x10b48db0 // STUB: SHH360 0x82e315d8 // STUB: SHH360 0x82e33358 // FUNCTION: SHH360 0x82e2d350 // FUNCTION: SHH360 0x82e29fd0 // FUNCTION: SHH360 0x82e29fd8 // FUNCTION: SHH360 0x82e29fe0 // FUNCTION: SHH360 0x82e29fe8 // FUNCTION: SHH360 0x82e29ff8 // FUNCTION: SHH360 0x82e2a068
-SCRIPT_SEQUENCE(seq_Pipe_TurnL180, char_script_Human, "Pipe_TurnL180", sq_idx_Pipe_TurnL180) SCRIPT_SEQUENCE_INIT(seq_Pipe_TurnL180) m_defaultCategory.Set(_sqcat_notmoving); m_defaultCategory.Set(_sqcat_fullycommitted); m_ScriptBinds.Add(TString("wpnPipe")); m_ScriptBinds.Add(TString("wpnPipeUpg")); m_ScriptBinds.Add(TString("wpnAxe")); m_ScriptBinds.Add(TString("wpnAxeUpg")); m_animName = "ALX_Pipe_TurnL180_Head"; SCRIPT_SEQUENCE_EVENTS(seq_Pipe_TurnL180) SCRIPT_SEQUENCE_EVENT(seq_Pipe_TurnL180, char_script_Human, TDummyCondition condition, ) SCRIPT_SEQUENCE_EVENT(seq_Pipe_TurnL180, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Enter), ) SCRIPT_SEQUENCE_EVENT(seq_Pipe_TurnL180, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Exit), ) SCRIPT_SEQUENCE_EVENT(seq_Pipe_TurnL180, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.BlendFromCommittedState(-1, -1);) SCRIPT_SEQUENCE_EVENT(seq_Pipe_TurnL180, char_script_Human, TFrameRangeCondition condition(0, -1, -1), int numTicks = c.GetAnimationLastFrame(c.CurSequence_GetIndex()); float degrees = (float)(180 / numTicks); c.Rotate(degrees);) SCRIPT_SEQUENCE_TICK(seq_Pipe_TurnL180, char_script_Human) SCRIPT_SEQUENCE_INSTANCE(seq_Pipe_TurnL180) short sq_idx_Pipe_TurnR90; // FUNCTION: SHH 0x10b48de0 // FUNCTION: SHH 0x10b48e30 // FUNCTION: SHH 0x10b48f70 // FUNCTION: SHH 0x10b49050 // FUNCTION: SHH 0x10b49070 // FUNCTION: SHH 0x10b49090 // FUNCTION: SHH 0x10b490b0 // FUNCTION: SHH 0x10b490e0 // seqgen: functor unexpected prologue // FUNCTION: SHH 0x10b49130 // STUB: SHH360 0x82e31690 // STUB: SHH360 0x82e33440 // FUNCTION: SHH360 0x82e2d440 // FUNCTION: SHH360 0x82e2a070 // FUNCTION: SHH360 0x82e2a078 // FUNCTION: SHH360 0x82e2a080 // FUNCTION: SHH360 0x82e2a088 // FUNCTION: SHH360 0x82e2a098 // FUNCTION: SHH360 0x82e2a108
-SCRIPT_SEQUENCE(seq_Pipe_TurnR90, char_script_Human, "Pipe_TurnR90", sq_idx_Pipe_TurnR90) SCRIPT_SEQUENCE_INIT(seq_Pipe_TurnR90) m_defaultCategory.Set(_sqcat_notmoving); m_defaultCategory.Set(_sqcat_fullycommitted); m_ScriptBinds.Add(TString("wpnPipe")); m_ScriptBinds.Add(TString("wpnPipeUpg")); m_ScriptBinds.Add(TString("wpnAxe")); m_ScriptBinds.Add(TString("wpnAxeUpg")); m_animName = "ALX_Pipe_TurnR90_Head"; SCRIPT_SEQUENCE_EVENTS(seq_Pipe_TurnR90) SCRIPT_SEQUENCE_EVENT(seq_Pipe_TurnR90, char_script_Human, TDummyCondition condition, ) SCRIPT_SEQUENCE_EVENT(seq_Pipe_TurnR90, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Enter), ) SCRIPT_SEQUENCE_EVENT(seq_Pipe_TurnR90, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Exit), ) SCRIPT_SEQUENCE_EVENT(seq_Pipe_TurnR90, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.BlendFromCommittedState(-1, -1);) SCRIPT_SEQUENCE_EVENT(seq_Pipe_TurnR90, char_script_Human, TFrameRangeCondition condition(0, -1, -1), int numTicks = c.GetAnimationLastFrame(c.CurSequence_GetIndex()); float degrees = (float)(-90 / numTicks); c.Rotate(degrees);) SCRIPT_SEQUENCE_TICK(seq_Pipe_TurnR90, char_script_Human) SCRIPT_SEQUENCE_INSTANCE(seq_Pipe_TurnR90) short sq_idx_Pipe_TurnR180; // FUNCTION: SHH 0x10b49160 // FUNCTION: SHH 0x10b491b0 // FUNCTION: SHH 0x10b492f0 // FUNCTION: SHH 0x10b493d0 // FUNCTION: SHH 0x10b493f0 // FUNCTION: SHH 0x10b49410 // FUNCTION: SHH 0x10b49430 // FUNCTION: SHH 0x10b49460 // seqgen: functor unexpected prologue // FUNCTION: SHH 0x10b494b0 // STUB: SHH360 0x82e31748 // STUB: SHH360 0x82e33528 // FUNCTION: SHH360 0x82e2d530 // FUNCTION: SHH360 0x82e2a110 // FUNCTION: SHH360 0x82e2a118 // FUNCTION: SHH360 0x82e2a120 // FUNCTION: SHH360 0x82e2a128 // FUNCTION: SHH360 0x82e2a138 // FUNCTION: SHH360 0x82e2a1a8
-SCRIPT_SEQUENCE(seq_Pipe_TurnR180, char_script_Human, "Pipe_TurnR180", sq_idx_Pipe_TurnR180) SCRIPT_SEQUENCE_INIT(seq_Pipe_TurnR180) m_defaultCategory.Set(_sqcat_notmoving); m_defaultCategory.Set(_sqcat_fullycommitted); m_ScriptBinds.Add(TString("wpnPipe")); m_ScriptBinds.Add(TString("wpnPipeUpg")); m_ScriptBinds.Add(TString("wpnAxe")); m_ScriptBinds.Add(TString("wpnAxeUpg")); m_animName = "ALX_Pipe_TurnR180_Head"; SCRIPT_SEQUENCE_EVENTS(seq_Pipe_TurnR180) SCRIPT_SEQUENCE_EVENT(seq_Pipe_TurnR180, char_script_Human, TDummyCondition condition, ) SCRIPT_SEQUENCE_EVENT(seq_Pipe_TurnR180, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Enter), ) SCRIPT_SEQUENCE_EVENT(seq_Pipe_TurnR180, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Exit), ) SCRIPT_SEQUENCE_EVENT(seq_Pipe_TurnR180, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.BlendFromCommittedState(-1, -1);) SCRIPT_SEQUENCE_EVENT(seq_Pipe_TurnR180, char_script_Human, TFrameRangeCondition condition(0, -1, -1), int numTicks = c.GetAnimationLastFrame(c.CurSequence_GetIndex()); float degrees = (float)(-180 / numTicks); c.Rotate(degrees);) SCRIPT_SEQUENCE_TICK(seq_Pipe_TurnR180, char_script_Human) SCRIPT_SEQUENCE_INSTANCE(seq_Pipe_TurnR180) // FUNCTION: SHH 0x10b494e0 // FUNCTION: SHH 0x10b49530 // FUNCTION: SHH 0x10b49670 // FUNCTION: SHH 0x10b49750 // FUNCTION: SHH 0x10b49770 // FUNCTION: SHH 0x10b49790 // FUNCTION: SHH 0x10b497b0 // FUNCTION: SHH 0x10b497e0 // seqgen: functor unexpected prologue // FUNCTION: SHH 0x10b49830 // STUB: SHH360 0x82e31800 // STUB: SHH360 0x82e33610 // FUNCTION: SHH360 0x82e2d620 // FUNCTION: SHH360 0x82e2a1b0 // FUNCTION: SHH360 0x82e2a1b8 // FUNCTION: SHH360 0x82e2a1c0 // FUNCTION: SHH360 0x82e2a1c8 // FUNCTION: SHH360 0x82e2a1d8 // FUNCTION: SHH360 0x82e2a248
+SCRIPT_SEQUENCE(seq_Pipe_TurnL90, char_script_Human, "Pipe_TurnL90", sq_idx_Pipe_TurnL90) SCRIPT_SEQUENCE_INIT(seq_Pipe_TurnL90) m_defaultCategory.Set(_sqcat_notmoving); m_defaultCategory.Set(_sqcat_fullycommitted); m_ScriptBinds.Add(TString("wpnPipe")); m_ScriptBinds.Add(TString("wpnPipeUpg")); m_ScriptBinds.Add(TString("wpnAxe")); m_ScriptBinds.Add(TString("wpnAxeUpg")); m_animName = "ALX_Pipe_TurnL90_Head"; SCRIPT_SEQUENCE_EVENTS(seq_Pipe_TurnL90) SCRIPT_SEQUENCE_EVENT(seq_Pipe_TurnL90, char_script_Human, TDummyCondition condition, ) SCRIPT_SEQUENCE_EVENT(seq_Pipe_TurnL90, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Enter), ) SCRIPT_SEQUENCE_EVENT(seq_Pipe_TurnL90, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Exit), ) SCRIPT_SEQUENCE_EVENT(seq_Pipe_TurnL90, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.BlendFromCommittedState(-1, -1);) SCRIPT_SEQUENCE_EVENT(seq_Pipe_TurnL90, char_script_Human, TFrameRangeCondition condition(0, -1, -1), int numTicks = c.GetAnimationLastFrame(c.CurSequence_GetIndex()); float degrees = (float)(90 / numTicks); c.Rotate(degrees);) SCRIPT_SEQUENCE_TICK(seq_Pipe_TurnL90, char_script_Human) SCRIPT_SEQUENCE_INSTANCE(seq_Pipe_TurnL90) short sq_idx_Pipe_TurnL180; // FUNCTION: SHH 0x10b48a60 // FUNCTION: SHH 0x10b48ab0 // FUNCTION: SHH 0x10b48bf0 // FUNCTION: SHH 0x10b48cd0 // FUNCTION: SHH 0x10b48cf0 // FUNCTION: SHH 0x10b48d10 // FUNCTION: SHH 0x10b48d30 // FUNCTION: SHH 0x10b48d60 // seqgen: functor unexpected prologue // FUNCTION: SHH 0x10b48db0 // FUNCTION: SHH360 0x82e315d8 // FUNCTION: SHH360 0x82e33358 // FUNCTION: SHH360 0x82e2d350 // FUNCTION: SHH360 0x82e29fd0 // FUNCTION: SHH360 0x82e29fd8 // FUNCTION: SHH360 0x82e29fe0 // FUNCTION: SHH360 0x82e29fe8 // FUNCTION: SHH360 0x82e29ff8 // FUNCTION: SHH360 0x82e2a068 // FUNCTION: SHH360 0x82e31640
+SCRIPT_SEQUENCE(seq_Pipe_TurnL180, char_script_Human, "Pipe_TurnL180", sq_idx_Pipe_TurnL180) SCRIPT_SEQUENCE_INIT(seq_Pipe_TurnL180) m_defaultCategory.Set(_sqcat_notmoving); m_defaultCategory.Set(_sqcat_fullycommitted); m_ScriptBinds.Add(TString("wpnPipe")); m_ScriptBinds.Add(TString("wpnPipeUpg")); m_ScriptBinds.Add(TString("wpnAxe")); m_ScriptBinds.Add(TString("wpnAxeUpg")); m_animName = "ALX_Pipe_TurnL180_Head"; SCRIPT_SEQUENCE_EVENTS(seq_Pipe_TurnL180) SCRIPT_SEQUENCE_EVENT(seq_Pipe_TurnL180, char_script_Human, TDummyCondition condition, ) SCRIPT_SEQUENCE_EVENT(seq_Pipe_TurnL180, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Enter), ) SCRIPT_SEQUENCE_EVENT(seq_Pipe_TurnL180, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Exit), ) SCRIPT_SEQUENCE_EVENT(seq_Pipe_TurnL180, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.BlendFromCommittedState(-1, -1);) SCRIPT_SEQUENCE_EVENT(seq_Pipe_TurnL180, char_script_Human, TFrameRangeCondition condition(0, -1, -1), int numTicks = c.GetAnimationLastFrame(c.CurSequence_GetIndex()); float degrees = (float)(180 / numTicks); c.Rotate(degrees);) SCRIPT_SEQUENCE_TICK(seq_Pipe_TurnL180, char_script_Human) SCRIPT_SEQUENCE_INSTANCE(seq_Pipe_TurnL180) short sq_idx_Pipe_TurnR90; // FUNCTION: SHH 0x10b48de0 // FUNCTION: SHH 0x10b48e30 // FUNCTION: SHH 0x10b48f70 // FUNCTION: SHH 0x10b49050 // FUNCTION: SHH 0x10b49070 // FUNCTION: SHH 0x10b49090 // FUNCTION: SHH 0x10b490b0 // FUNCTION: SHH 0x10b490e0 // seqgen: functor unexpected prologue // FUNCTION: SHH 0x10b49130 // FUNCTION: SHH360 0x82e31690 // FUNCTION: SHH360 0x82e33440 // FUNCTION: SHH360 0x82e2d440 // FUNCTION: SHH360 0x82e2a070 // FUNCTION: SHH360 0x82e2a078 // FUNCTION: SHH360 0x82e2a080 // FUNCTION: SHH360 0x82e2a088 // FUNCTION: SHH360 0x82e2a098 // FUNCTION: SHH360 0x82e2a108 // FUNCTION: SHH360 0x82e316f8
+SCRIPT_SEQUENCE(seq_Pipe_TurnR90, char_script_Human, "Pipe_TurnR90", sq_idx_Pipe_TurnR90) SCRIPT_SEQUENCE_INIT(seq_Pipe_TurnR90) m_defaultCategory.Set(_sqcat_notmoving); m_defaultCategory.Set(_sqcat_fullycommitted); m_ScriptBinds.Add(TString("wpnPipe")); m_ScriptBinds.Add(TString("wpnPipeUpg")); m_ScriptBinds.Add(TString("wpnAxe")); m_ScriptBinds.Add(TString("wpnAxeUpg")); m_animName = "ALX_Pipe_TurnR90_Head"; SCRIPT_SEQUENCE_EVENTS(seq_Pipe_TurnR90) SCRIPT_SEQUENCE_EVENT(seq_Pipe_TurnR90, char_script_Human, TDummyCondition condition, ) SCRIPT_SEQUENCE_EVENT(seq_Pipe_TurnR90, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Enter), ) SCRIPT_SEQUENCE_EVENT(seq_Pipe_TurnR90, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Exit), ) SCRIPT_SEQUENCE_EVENT(seq_Pipe_TurnR90, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.BlendFromCommittedState(-1, -1);) SCRIPT_SEQUENCE_EVENT(seq_Pipe_TurnR90, char_script_Human, TFrameRangeCondition condition(0, -1, -1), int numTicks = c.GetAnimationLastFrame(c.CurSequence_GetIndex()); float degrees = (float)(-90 / numTicks); c.Rotate(degrees);) SCRIPT_SEQUENCE_TICK(seq_Pipe_TurnR90, char_script_Human) SCRIPT_SEQUENCE_INSTANCE(seq_Pipe_TurnR90) short sq_idx_Pipe_TurnR180; // FUNCTION: SHH 0x10b49160 // FUNCTION: SHH 0x10b491b0 // FUNCTION: SHH 0x10b492f0 // FUNCTION: SHH 0x10b493d0 // FUNCTION: SHH 0x10b493f0 // FUNCTION: SHH 0x10b49410 // FUNCTION: SHH 0x10b49430 // FUNCTION: SHH 0x10b49460 // seqgen: functor unexpected prologue // FUNCTION: SHH 0x10b494b0 // FUNCTION: SHH360 0x82e31748 // FUNCTION: SHH360 0x82e33528 // FUNCTION: SHH360 0x82e2d530 // FUNCTION: SHH360 0x82e2a110 // FUNCTION: SHH360 0x82e2a118 // FUNCTION: SHH360 0x82e2a120 // FUNCTION: SHH360 0x82e2a128 // FUNCTION: SHH360 0x82e2a138 // FUNCTION: SHH360 0x82e2a1a8 // FUNCTION: SHH360 0x82e317b0
+SCRIPT_SEQUENCE(seq_Pipe_TurnR180, char_script_Human, "Pipe_TurnR180", sq_idx_Pipe_TurnR180) SCRIPT_SEQUENCE_INIT(seq_Pipe_TurnR180) m_defaultCategory.Set(_sqcat_notmoving); m_defaultCategory.Set(_sqcat_fullycommitted); m_ScriptBinds.Add(TString("wpnPipe")); m_ScriptBinds.Add(TString("wpnPipeUpg")); m_ScriptBinds.Add(TString("wpnAxe")); m_ScriptBinds.Add(TString("wpnAxeUpg")); m_animName = "ALX_Pipe_TurnR180_Head"; SCRIPT_SEQUENCE_EVENTS(seq_Pipe_TurnR180) SCRIPT_SEQUENCE_EVENT(seq_Pipe_TurnR180, char_script_Human, TDummyCondition condition, ) SCRIPT_SEQUENCE_EVENT(seq_Pipe_TurnR180, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Enter), ) SCRIPT_SEQUENCE_EVENT(seq_Pipe_TurnR180, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Exit), ) SCRIPT_SEQUENCE_EVENT(seq_Pipe_TurnR180, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.BlendFromCommittedState(-1, -1);) SCRIPT_SEQUENCE_EVENT(seq_Pipe_TurnR180, char_script_Human, TFrameRangeCondition condition(0, -1, -1), int numTicks = c.GetAnimationLastFrame(c.CurSequence_GetIndex()); float degrees = (float)(-180 / numTicks); c.Rotate(degrees);) SCRIPT_SEQUENCE_TICK(seq_Pipe_TurnR180, char_script_Human) SCRIPT_SEQUENCE_INSTANCE(seq_Pipe_TurnR180) // FUNCTION: SHH 0x10b494e0 // FUNCTION: SHH 0x10b49530 // FUNCTION: SHH 0x10b49670 // FUNCTION: SHH 0x10b49750 // FUNCTION: SHH 0x10b49770 // FUNCTION: SHH 0x10b49790 // FUNCTION: SHH 0x10b497b0 // FUNCTION: SHH 0x10b497e0 // seqgen: functor unexpected prologue // FUNCTION: SHH 0x10b49830 // FUNCTION: SHH360 0x82e31800 // FUNCTION: SHH360 0x82e33610 // FUNCTION: SHH360 0x82e2d620 // FUNCTION: SHH360 0x82e2a1b0 // FUNCTION: SHH360 0x82e2a1b8 // FUNCTION: SHH360 0x82e2a1c0 // FUNCTION: SHH360 0x82e2a1c8 // FUNCTION: SHH360 0x82e2a1d8 // FUNCTION: SHH360 0x82e2a248 // FUNCTION: SHH360 0x82e31868
 
 
 
 short sq_idx_Pipe_Omni_Stalk;
-SCRIPT_SEQUENCE(seq_Pipe_Omni_Stalk, char_script_Human, "Pipe_Omni_Stalk", sq_idx_Pipe_Omni_Stalk) // FUNCTION: SHH 0x10b49860 // STUB: SHH360 0x82e318b8
+SCRIPT_SEQUENCE(seq_Pipe_Omni_Stalk, char_script_Human, "Pipe_Omni_Stalk", sq_idx_Pipe_Omni_Stalk) // FUNCTION: SHH 0x10b49860 // FUNCTION: SHH360 0x82e318b8
 
-SCRIPT_SEQUENCE_INIT(seq_Pipe_Omni_Stalk) // FUNCTION: SHH 0x10b498b0 // STUB: SHH360 0x82e336f8
+SCRIPT_SEQUENCE_INIT(seq_Pipe_Omni_Stalk) // FUNCTION: SHH 0x10b498b0 // FUNCTION: SHH360 0x82e336f8
 	m_defaultCategory.Set(_sqcat_looped);
 	m_defaultCategory.Set(_sqcat_stalk);
 	m_ScriptBinds.Add(TString("wpnPipe"));
@@ -270,15 +270,15 @@ SCRIPT_SEQUENCE_EVENTS(seq_Pipe_Omni_Stalk) // FUNCTION: SHH 0x10b49a00 // FUNCT
 	SCRIPT_SEQUENCE_EVENT(seq_Pipe_Omni_Stalk, char_script_Human, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10b49aa0 // FUNCTION: SHH360 0x82e2a258
 SCRIPT_SEQUENCE_TICK(seq_Pipe_Omni_Stalk, char_script_Human) // FUNCTION: SHH 0x10b49ac0 // FUNCTION: SHH360 0x82e2a260
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Pipe_Omni_Stalk)
+SCRIPT_SEQUENCE_INSTANCE(seq_Pipe_Omni_Stalk) // FUNCTION: SHH360 0x82e31920
 
 
 
 
 short sq_idx_Pipe_TurnL_Stalk;
-SCRIPT_SEQUENCE(seq_Pipe_TurnL_Stalk, char_script_Human, "Pipe_TurnL_Stalk", sq_idx_Pipe_TurnL_Stalk) // FUNCTION: SHH 0x10b49af0 // STUB: SHH360 0x82e31970
+SCRIPT_SEQUENCE(seq_Pipe_TurnL_Stalk, char_script_Human, "Pipe_TurnL_Stalk", sq_idx_Pipe_TurnL_Stalk) // FUNCTION: SHH 0x10b49af0 // FUNCTION: SHH360 0x82e31970
 
-SCRIPT_SEQUENCE_INIT(seq_Pipe_TurnL_Stalk) // FUNCTION: SHH 0x10b49b40 // STUB: SHH360 0x82e337e8
+SCRIPT_SEQUENCE_INIT(seq_Pipe_TurnL_Stalk) // FUNCTION: SHH 0x10b49b40 // FUNCTION: SHH360 0x82e337e8
 	m_defaultCategory.Set(_sqcat_idle);
 	m_defaultCategory.Set(_sqcat_looped);
 	m_defaultCategory.Set(_sqcat_smoothinterp);
@@ -300,14 +300,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_Pipe_TurnL_Stalk) // FUNCTION: SHH 0x10b49c90 // FUNC
 	SCRIPT_SEQUENCE_EVENT(seq_Pipe_TurnL_Stalk, char_script_Human, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10b49dd0 // FUNCTION: SHH360 0x82e2a2a0
 SCRIPT_SEQUENCE_TICK(seq_Pipe_TurnL_Stalk, char_script_Human) // FUNCTION: SHH 0x10b49df0 // FUNCTION: SHH360 0x82e2a2a8
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Pipe_TurnL_Stalk)
+SCRIPT_SEQUENCE_INSTANCE(seq_Pipe_TurnL_Stalk) // FUNCTION: SHH360 0x82e319d8
 
 
 
 short sq_idx_Pipe_TurnR_Stalk;
-SCRIPT_SEQUENCE(seq_Pipe_TurnR_Stalk, char_script_Human, "Pipe_TurnR_Stalk", sq_idx_Pipe_TurnR_Stalk) // FUNCTION: SHH 0x10b49e20 // STUB: SHH360 0x82e31a28
+SCRIPT_SEQUENCE(seq_Pipe_TurnR_Stalk, char_script_Human, "Pipe_TurnR_Stalk", sq_idx_Pipe_TurnR_Stalk) // FUNCTION: SHH 0x10b49e20 // FUNCTION: SHH360 0x82e31a28
 
-SCRIPT_SEQUENCE_INIT(seq_Pipe_TurnR_Stalk) // FUNCTION: SHH 0x10b49e70 // STUB: SHH360 0x82e338e0
+SCRIPT_SEQUENCE_INIT(seq_Pipe_TurnR_Stalk) // FUNCTION: SHH 0x10b49e70 // FUNCTION: SHH360 0x82e338e0
 	m_defaultCategory.Set(_sqcat_idle);
 	m_defaultCategory.Set(_sqcat_looped);
 	m_defaultCategory.Set(_sqcat_smoothinterp);
@@ -329,7 +329,7 @@ SCRIPT_SEQUENCE_EVENTS(seq_Pipe_TurnR_Stalk) // FUNCTION: SHH 0x10b49fc0 // FUNC
 	SCRIPT_SEQUENCE_EVENT(seq_Pipe_TurnR_Stalk, char_script_Human, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10b4a100 // FUNCTION: SHH360 0x82e2a2e8
 SCRIPT_SEQUENCE_TICK(seq_Pipe_TurnR_Stalk, char_script_Human) // FUNCTION: SHH 0x10b4a120 // FUNCTION: SHH360 0x82e2a2f0
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Pipe_TurnR_Stalk)
+SCRIPT_SEQUENCE_INSTANCE(seq_Pipe_TurnR_Stalk) // FUNCTION: SHH360 0x82e31a90
 
 
 
@@ -340,9 +340,9 @@ SCRIPT_SEQUENCE_INSTANCE(seq_Pipe_TurnR_Stalk)
 
 
 short sq_idx_Pipe_Equip;
-SCRIPT_SEQUENCE(seq_Pipe_Equip, char_script_Human, "Pipe_Equip", sq_idx_Pipe_Equip) // FUNCTION: SHH 0x10b4a150 // STUB: SHH360 0x82e31ae0
+SCRIPT_SEQUENCE(seq_Pipe_Equip, char_script_Human, "Pipe_Equip", sq_idx_Pipe_Equip) // FUNCTION: SHH 0x10b4a150 // FUNCTION: SHH360 0x82e31ae0
 
-SCRIPT_SEQUENCE_INIT(seq_Pipe_Equip) // FUNCTION: SHH 0x10b4a1a0 // STUB: SHH360 0x82e339d8
+SCRIPT_SEQUENCE_INIT(seq_Pipe_Equip) // FUNCTION: SHH 0x10b4a1a0 // FUNCTION: SHH360 0x82e339d8
 	m_defaultCategory.Set(_sqcat_idle);
 	m_ScriptBinds.Add(TString("wpnPipe"));
 	m_ScriptBinds.Add(TString("wpnPipeUpg"));
@@ -357,14 +357,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_Pipe_Equip) // FUNCTION: SHH 0x10b4a2e0 // FUNCTION: 
 	SCRIPT_SEQUENCE_EVENT(seq_Pipe_Equip, char_script_Human, TFrameRangeCondition condition(2, 5, -1), ) // FUNCTION: SHH 0x10b4a4a0 // FUNCTION: SHH360 0x82e2a328
 SCRIPT_SEQUENCE_TICK(seq_Pipe_Equip, char_script_Human) // FUNCTION: SHH 0x10b4a4c0 // FUNCTION: SHH360 0x82e2a330
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Pipe_Equip)
+SCRIPT_SEQUENCE_INSTANCE(seq_Pipe_Equip) // FUNCTION: SHH360 0x82e31b48
 
 
 
 short sq_idx_Pipe_Pack;
-SCRIPT_SEQUENCE(seq_Pipe_Pack, char_script_Human, "Pipe_Pack", sq_idx_Pipe_Pack) // FUNCTION: SHH 0x10b4a4f0 // STUB: SHH360 0x82e31b98
+SCRIPT_SEQUENCE(seq_Pipe_Pack, char_script_Human, "Pipe_Pack", sq_idx_Pipe_Pack) // FUNCTION: SHH 0x10b4a4f0 // FUNCTION: SHH360 0x82e31b98
 
-SCRIPT_SEQUENCE_INIT(seq_Pipe_Pack) // FUNCTION: SHH 0x10b4a540 // STUB: SHH360 0x82e33ac0
+SCRIPT_SEQUENCE_INIT(seq_Pipe_Pack) // FUNCTION: SHH 0x10b4a540 // FUNCTION: SHH360 0x82e33ac0
 	m_defaultCategory.Set(_sqcat_idle);
 	m_ScriptBinds.Add(TString("wpnPipe"));
 	m_ScriptBinds.Add(TString("wpnPipeUpg"));
@@ -379,7 +379,7 @@ SCRIPT_SEQUENCE_EVENTS(seq_Pipe_Pack) // FUNCTION: SHH 0x10b4a680 // FUNCTION: S
 	SCRIPT_SEQUENCE_EVENT(seq_Pipe_Pack, char_script_Human, TFrameRangeCondition condition(0, 5, -1), ) // FUNCTION: SHH 0x10b4a780 // FUNCTION: SHH360 0x82e2a360
 SCRIPT_SEQUENCE_TICK(seq_Pipe_Pack, char_script_Human) // FUNCTION: SHH 0x10b4a7a0 // FUNCTION: SHH360 0x82e2a368
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Pipe_Pack)
+SCRIPT_SEQUENCE_INSTANCE(seq_Pipe_Pack) // FUNCTION: SHH360 0x82e31c00
 
 
 
@@ -390,9 +390,9 @@ SCRIPT_SEQUENCE_INSTANCE(seq_Pipe_Pack)
 
 
 short sq_idx_Pipe_Ground_QuickSmash;
-SCRIPT_SEQUENCE(seq_Pipe_Ground_QuickSmash, char_script_Human, "Pipe_Ground_QuickSmash", sq_idx_Pipe_Ground_QuickSmash) // FUNCTION: SHH 0x10b4a7d0 // STUB: SHH360 0x82e31c50
+SCRIPT_SEQUENCE(seq_Pipe_Ground_QuickSmash, char_script_Human, "Pipe_Ground_QuickSmash", sq_idx_Pipe_Ground_QuickSmash) // FUNCTION: SHH 0x10b4a7d0 // FUNCTION: SHH360 0x82e31c50
 
-SCRIPT_SEQUENCE_INIT(seq_Pipe_Ground_QuickSmash) // FUNCTION: SHH 0x10b4a820 // STUB: SHH360 0x82e33ba8
+SCRIPT_SEQUENCE_INIT(seq_Pipe_Ground_QuickSmash) // FUNCTION: SHH 0x10b4a820 // FUNCTION: SHH360 0x82e33ba8
 	m_defaultCategory.Set(_sqcat_attack);
 	m_defaultCategory.Set(_sqcat_lightAttack);
 	m_defaultCategory.Set(_sqcat_groundAttack);
@@ -429,14 +429,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_Pipe_Ground_QuickSmash) // FUNCTION: SHH 0x10b4a910 /
 	SCRIPT_SEQUENCE_EVENT(seq_Pipe_Ground_QuickSmash, char_script_Human, TFrameRangeCondition condition(40, -1, -1), ) // FUNCTION: SHH 0x10b4add0 // FUNCTION: SHH360 0x82e2a480
 SCRIPT_SEQUENCE_TICK(seq_Pipe_Ground_QuickSmash, char_script_Human) // FUNCTION: SHH 0x10b4adf0 // FUNCTION: SHH360 0x82e2a488
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Pipe_Ground_QuickSmash)
+SCRIPT_SEQUENCE_INSTANCE(seq_Pipe_Ground_QuickSmash) // FUNCTION: SHH360 0x82e31cb8
 
 
 
 short sq_idx_Pipe_Ground_QuickSmash_Heavy;
-SCRIPT_SEQUENCE(seq_Pipe_Ground_QuickSmash_Heavy, char_script_Human, "Pipe_Ground_QuickSmash_Heavy", sq_idx_Pipe_Ground_QuickSmash_Heavy) // FUNCTION: SHH 0x10b4ae20 // STUB: SHH360 0x82e31d08
+SCRIPT_SEQUENCE(seq_Pipe_Ground_QuickSmash_Heavy, char_script_Human, "Pipe_Ground_QuickSmash_Heavy", sq_idx_Pipe_Ground_QuickSmash_Heavy) // FUNCTION: SHH 0x10b4ae20 // FUNCTION: SHH360 0x82e31d08
 
-SCRIPT_SEQUENCE_INIT(seq_Pipe_Ground_QuickSmash_Heavy) // FUNCTION: SHH 0x10b4ae70 // STUB: SHH360 0x82e33c70
+SCRIPT_SEQUENCE_INIT(seq_Pipe_Ground_QuickSmash_Heavy) // FUNCTION: SHH 0x10b4ae70 // FUNCTION: SHH360 0x82e33c70
 	m_defaultCategory.Set(_sqcat_attack);
 	m_defaultCategory.Set(_sqcat_heavyAttack);
 	m_defaultCategory.Set(_sqcat_groundAttack);
@@ -482,16 +482,16 @@ SCRIPT_SEQUENCE_TICK(seq_Pipe_Ground_QuickSmash_Heavy, char_script_Human) // FUN
 	}
 
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Pipe_Ground_QuickSmash_Heavy)
+SCRIPT_SEQUENCE_INSTANCE(seq_Pipe_Ground_QuickSmash_Heavy) // FUNCTION: SHH360 0x82e31d70
 
 
 
 
 
 short sq_idx_Pipe_Ground_HardSmash;
-SCRIPT_SEQUENCE(seq_Pipe_Ground_HardSmash, char_script_Human, "Pipe_Ground_HardSmash", sq_idx_Pipe_Ground_HardSmash) // FUNCTION: SHH 0x10b4b270 // STUB: SHH360 0x82e31dc0
+SCRIPT_SEQUENCE(seq_Pipe_Ground_HardSmash, char_script_Human, "Pipe_Ground_HardSmash", sq_idx_Pipe_Ground_HardSmash) // FUNCTION: SHH 0x10b4b270 // FUNCTION: SHH360 0x82e31dc0
 
-SCRIPT_SEQUENCE_INIT(seq_Pipe_Ground_HardSmash) // FUNCTION: SHH 0x10b4b2c0 // STUB: SHH360 0x82e33d38
+SCRIPT_SEQUENCE_INIT(seq_Pipe_Ground_HardSmash) // FUNCTION: SHH 0x10b4b2c0 // FUNCTION: SHH360 0x82e33d38
 	m_defaultCategory.Set(_sqcat_attack);
 	m_defaultCategory.Set(_sqcat_groundAttack);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
@@ -528,15 +528,15 @@ SCRIPT_SEQUENCE_EVENTS(seq_Pipe_Ground_HardSmash) // FUNCTION: SHH 0x10b4b3b0 //
 	SCRIPT_SEQUENCE_EVENT(seq_Pipe_Ground_HardSmash, char_script_Human, TFrameRangeCondition condition(41, -1, -1), ) // FUNCTION: SHH 0x10b4b870 // FUNCTION: SHH360 0x82e2a828
 SCRIPT_SEQUENCE_TICK(seq_Pipe_Ground_HardSmash, char_script_Human) // FUNCTION: SHH 0x10b4b890 // FUNCTION: SHH360 0x82e2a830
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Pipe_Ground_HardSmash)
+SCRIPT_SEQUENCE_INSTANCE(seq_Pipe_Ground_HardSmash) // FUNCTION: SHH360 0x82e31e28
 
 
 
 
 short sq_idx_Pipe_GroundStomp;
-SCRIPT_SEQUENCE(seq_Pipe_GroundStomp, char_script_Human, "Pipe_GroundStomp", sq_idx_Pipe_GroundStomp) // FUNCTION: SHH 0x10b4b8c0 // STUB: SHH360 0x82e31e78
+SCRIPT_SEQUENCE(seq_Pipe_GroundStomp, char_script_Human, "Pipe_GroundStomp", sq_idx_Pipe_GroundStomp) // FUNCTION: SHH 0x10b4b8c0 // FUNCTION: SHH360 0x82e31e78
 
-SCRIPT_SEQUENCE_INIT(seq_Pipe_GroundStomp) // FUNCTION: SHH 0x10b4b910 // STUB: SHH360 0x82e33df8
+SCRIPT_SEQUENCE_INIT(seq_Pipe_GroundStomp) // FUNCTION: SHH 0x10b4b910 // FUNCTION: SHH360 0x82e33df8
 	m_defaultCategory.Set(_sqcat_attack);
 	m_defaultCategory.Set(_sqcat_groundAttack);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
@@ -569,7 +569,7 @@ SCRIPT_SEQUENCE_EVENTS(seq_Pipe_GroundStomp) // FUNCTION: SHH 0x10b4b9f0 // FUNC
 	SCRIPT_SEQUENCE_EVENT(seq_Pipe_GroundStomp, char_script_Human, TFrameRangeCondition condition(28, -1, -1), ) // FUNCTION: SHH 0x10b4be80 // FUNCTION: SHH360 0x82e2a9b8
 SCRIPT_SEQUENCE_TICK(seq_Pipe_GroundStomp, char_script_Human) // FUNCTION: SHH 0x10b4bea0 // FUNCTION: SHH360 0x82e2a9c0
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Pipe_GroundStomp)
+SCRIPT_SEQUENCE_INSTANCE(seq_Pipe_GroundStomp) // FUNCTION: SHH360 0x82e31ee0
 
 
 
@@ -577,9 +577,9 @@ SCRIPT_SEQUENCE_INSTANCE(seq_Pipe_GroundStomp)
 
 
 short sq_idx_Pipe_Tail_QuickSmash;
-SCRIPT_SEQUENCE(seq_Pipe_Tail_QuickSmash, char_script_Human, "Pipe_Tail_QuickSmash", sq_idx_Pipe_Tail_QuickSmash) // FUNCTION: SHH 0x10b4bed0 // STUB: SHH360 0x82e31f30
+SCRIPT_SEQUENCE(seq_Pipe_Tail_QuickSmash, char_script_Human, "Pipe_Tail_QuickSmash", sq_idx_Pipe_Tail_QuickSmash) // FUNCTION: SHH 0x10b4bed0 // FUNCTION: SHH360 0x82e31f30
 
-SCRIPT_SEQUENCE_INIT(seq_Pipe_Tail_QuickSmash) // FUNCTION: SHH 0x10b4bf20 // STUB: SHH360 0x82e33ea8
+SCRIPT_SEQUENCE_INIT(seq_Pipe_Tail_QuickSmash) // FUNCTION: SHH 0x10b4bf20 // FUNCTION: SHH360 0x82e33ea8
 	m_defaultCategory.Set(_sqcat_attack);
 	m_defaultCategory.Set(_sqcat_lightAttack);
 	m_defaultCategory.Set(_sqcat_groundAttack);
@@ -617,14 +617,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_Pipe_Tail_QuickSmash) // FUNCTION: SHH 0x10b4c010 // 
 	SCRIPT_SEQUENCE_EVENT(seq_Pipe_Tail_QuickSmash, char_script_Human, TFrameRangeCondition condition(40, -1, -1), ) // FUNCTION: SHH 0x10b4c4d0 // FUNCTION: SHH360 0x82e2aad8
 SCRIPT_SEQUENCE_TICK(seq_Pipe_Tail_QuickSmash, char_script_Human) // FUNCTION: SHH 0x10b4c4f0 // FUNCTION: SHH360 0x82e2aae0
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Pipe_Tail_QuickSmash)
+SCRIPT_SEQUENCE_INSTANCE(seq_Pipe_Tail_QuickSmash) // FUNCTION: SHH360 0x82e31f98
 
 
 
 short sq_idx_Pipe_Tail_QuickSmash_Heavy;
-SCRIPT_SEQUENCE(seq_Pipe_Tail_QuickSmash_Heavy, char_script_Human, "Pipe_Tail_QuickSmash_Heavy", sq_idx_Pipe_Tail_QuickSmash_Heavy) // FUNCTION: SHH 0x10b4c520 // STUB: SHH360 0x82e31fe8
+SCRIPT_SEQUENCE(seq_Pipe_Tail_QuickSmash_Heavy, char_script_Human, "Pipe_Tail_QuickSmash_Heavy", sq_idx_Pipe_Tail_QuickSmash_Heavy) // FUNCTION: SHH 0x10b4c520 // FUNCTION: SHH360 0x82e31fe8
 
-SCRIPT_SEQUENCE_INIT(seq_Pipe_Tail_QuickSmash_Heavy) // FUNCTION: SHH 0x10b4c570 // STUB: SHH360 0x82e33f70
+SCRIPT_SEQUENCE_INIT(seq_Pipe_Tail_QuickSmash_Heavy) // FUNCTION: SHH 0x10b4c570 // FUNCTION: SHH360 0x82e33f70
 	m_defaultCategory.Set(_sqcat_attack);
 	m_defaultCategory.Set(_sqcat_heavyAttack);
 	m_defaultCategory.Set(_sqcat_groundAttack);
@@ -670,15 +670,15 @@ SCRIPT_SEQUENCE_TICK(seq_Pipe_Tail_QuickSmash_Heavy, char_script_Human) // FUNCT
 	}
 
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Pipe_Tail_QuickSmash_Heavy)
+SCRIPT_SEQUENCE_INSTANCE(seq_Pipe_Tail_QuickSmash_Heavy) // FUNCTION: SHH360 0x82e32050
 
 
 
 
 short sq_idx_Pipe_Opener;
-SCRIPT_SEQUENCE(seq_Pipe_Opener, char_script_Human, "Pipe_Opener", sq_idx_Pipe_Opener) // FUNCTION: SHH 0x10b4c970 // STUB: SHH360 0x82e320a0
+SCRIPT_SEQUENCE(seq_Pipe_Opener, char_script_Human, "Pipe_Opener", sq_idx_Pipe_Opener) // FUNCTION: SHH 0x10b4c970 // FUNCTION: SHH360 0x82e320a0
 
-SCRIPT_SEQUENCE_INIT(seq_Pipe_Opener) // FUNCTION: SHH 0x10b4c9c0 // STUB: SHH360 0x82e34038
+SCRIPT_SEQUENCE_INIT(seq_Pipe_Opener) // FUNCTION: SHH 0x10b4c9c0 // FUNCTION: SHH360 0x82e34038
 	m_defaultCategory.Set(_sqcat_attack);
 	m_defaultCategory.Set(_sqcat_leftAttack);
 	m_defaultCategory.Set(_sqcat_lightAttack);
@@ -740,14 +740,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_Pipe_Opener) // FUNCTION: SHH 0x10b4cac0 // FUNCTION:
 SCRIPT_SEQUENCE_TICK(seq_Pipe_Opener, char_script_Human) // FUNCTION: SHH 0x10b4d320 // FUNCTION: SHH360 0x82e2b008
 	c.Melee_OfferPerfectDefense("Dodge_L", 22, 25, 12);
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Pipe_Opener)
+SCRIPT_SEQUENCE_INSTANCE(seq_Pipe_Opener) // FUNCTION: SHH360 0x82e32108
 
 
 
 short sq_idx_Pipe_Combo2;
-SCRIPT_SEQUENCE(seq_Pipe_Combo2, char_script_Human, "Pipe_Combo2", sq_idx_Pipe_Combo2) // FUNCTION: SHH 0x10b4d360 // STUB: SHH360 0x82e32158
+SCRIPT_SEQUENCE(seq_Pipe_Combo2, char_script_Human, "Pipe_Combo2", sq_idx_Pipe_Combo2) // FUNCTION: SHH 0x10b4d360 // FUNCTION: SHH360 0x82e32158
 
-SCRIPT_SEQUENCE_INIT(seq_Pipe_Combo2) // FUNCTION: SHH 0x10b4d3b0 // STUB: SHH360 0x82e34110
+SCRIPT_SEQUENCE_INIT(seq_Pipe_Combo2) // FUNCTION: SHH 0x10b4d3b0 // FUNCTION: SHH360 0x82e34110
 	m_defaultCategory.Set(_sqcat_attack);
 	m_defaultCategory.Set(_sqcat_lightAttack);
 	m_defaultCategory.Set(_sqcat_rightAttack);
@@ -804,15 +804,15 @@ SCRIPT_SEQUENCE_EVENTS(seq_Pipe_Combo2) // FUNCTION: SHH 0x10b4d4a0 // FUNCTION:
 SCRIPT_SEQUENCE_TICK(seq_Pipe_Combo2, char_script_Human) // FUNCTION: SHH 0x10b4dbf0 // FUNCTION: SHH360 0x82e2b2a0
 	c.Melee_OfferPerfectDefense("Dodge_R", 14, -1, 15);
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Pipe_Combo2)
+SCRIPT_SEQUENCE_INSTANCE(seq_Pipe_Combo2) // FUNCTION: SHH360 0x82e321c0
 
 
 
 
 short sq_idx_Pipe_Heavy1;
-SCRIPT_SEQUENCE(seq_Pipe_Heavy1, char_script_Human, "Pipe_Heavy1", sq_idx_Pipe_Heavy1) // FUNCTION: SHH 0x10b4dc30 // STUB: SHH360 0x82e32210
+SCRIPT_SEQUENCE(seq_Pipe_Heavy1, char_script_Human, "Pipe_Heavy1", sq_idx_Pipe_Heavy1) // FUNCTION: SHH 0x10b4dc30 // FUNCTION: SHH360 0x82e32210
 
-SCRIPT_SEQUENCE_INIT(seq_Pipe_Heavy1) // FUNCTION: SHH 0x10b4dc80 // STUB: SHH360 0x82e341d8
+SCRIPT_SEQUENCE_INIT(seq_Pipe_Heavy1) // FUNCTION: SHH 0x10b4dc80 // FUNCTION: SHH360 0x82e341d8
 	m_defaultCategory.Set(_sqcat_attack);
 	m_defaultCategory.Set(_sqcat_leftAttack);
 	m_defaultCategory.Set(_sqcat_heavyAttack);
@@ -871,14 +871,14 @@ SCRIPT_SEQUENCE_TICK(seq_Pipe_Heavy1, char_script_Human) // FUNCTION: SHH 0x10b4
 	}
 
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Pipe_Heavy1)
+SCRIPT_SEQUENCE_INSTANCE(seq_Pipe_Heavy1) // FUNCTION: SHH360 0x82e32278
 
 
 
 short sq_idx_Pipe_Heavy2;
-SCRIPT_SEQUENCE(seq_Pipe_Heavy2, char_script_Human, "Pipe_Heavy2", sq_idx_Pipe_Heavy2) // FUNCTION: SHH 0x10b4e2c0 // STUB: SHH360 0x82e322c8
+SCRIPT_SEQUENCE(seq_Pipe_Heavy2, char_script_Human, "Pipe_Heavy2", sq_idx_Pipe_Heavy2) // FUNCTION: SHH 0x10b4e2c0 // FUNCTION: SHH360 0x82e322c8
 
-SCRIPT_SEQUENCE_INIT(seq_Pipe_Heavy2) // FUNCTION: SHH 0x10b4e310 // STUB: SHH360 0x82e342b0
+SCRIPT_SEQUENCE_INIT(seq_Pipe_Heavy2) // FUNCTION: SHH 0x10b4e310 // FUNCTION: SHH360 0x82e342b0
 	m_defaultCategory.Set(_sqcat_attack);
 	m_defaultCategory.Set(_sqcat_upAttack);
 	m_defaultCategory.Set(_sqcat_heavyAttack);
@@ -937,14 +937,14 @@ SCRIPT_SEQUENCE_TICK(seq_Pipe_Heavy2, char_script_Human) // FUNCTION: SHH 0x10b4
 	}
 
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Pipe_Heavy2)
+SCRIPT_SEQUENCE_INSTANCE(seq_Pipe_Heavy2) // FUNCTION: SHH360 0x82e32330
 
 
 
 short sq_idx_Pipe_Heavy3;
-SCRIPT_SEQUENCE(seq_Pipe_Heavy3, char_script_Human, "Pipe_Heavy3", sq_idx_Pipe_Heavy3) // FUNCTION: SHH 0x10b4e990 // STUB: SHH360 0x82e32380
+SCRIPT_SEQUENCE(seq_Pipe_Heavy3, char_script_Human, "Pipe_Heavy3", sq_idx_Pipe_Heavy3) // FUNCTION: SHH 0x10b4e990 // FUNCTION: SHH360 0x82e32380
 
-SCRIPT_SEQUENCE_INIT(seq_Pipe_Heavy3) // FUNCTION: SHH 0x10b4e9e0 // STUB: SHH360 0x82e34378
+SCRIPT_SEQUENCE_INIT(seq_Pipe_Heavy3) // FUNCTION: SHH 0x10b4e9e0 // FUNCTION: SHH360 0x82e34378
 	m_defaultCategory.Set(_sqcat_attack);
 	m_defaultCategory.Set(_sqcat_downAttack);
 	m_defaultCategory.Set(_sqcat_heavyAttack);
@@ -1003,7 +1003,7 @@ SCRIPT_SEQUENCE_TICK(seq_Pipe_Heavy3, char_script_Human) // FUNCTION: SHH 0x10b4
 	}
 
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Pipe_Heavy3)
+SCRIPT_SEQUENCE_INSTANCE(seq_Pipe_Heavy3) // FUNCTION: SHH360 0x82e323e8
 
 
 
@@ -1019,9 +1019,9 @@ SCRIPT_SEQUENCE_INSTANCE(seq_Pipe_Heavy3)
 
 
 short sq_idx_Pipe_Dodge_Duck;
-SCRIPT_SEQUENCE(seq_Pipe_Dodge_Duck, char_script_Human, "Pipe_Dodge_Duck", sq_idx_Pipe_Dodge_Duck) // FUNCTION: SHH 0x10b4f060 // STUB: SHH360 0x82e32438
+SCRIPT_SEQUENCE(seq_Pipe_Dodge_Duck, char_script_Human, "Pipe_Dodge_Duck", sq_idx_Pipe_Dodge_Duck) // FUNCTION: SHH 0x10b4f060 // FUNCTION: SHH360 0x82e32438
 
-SCRIPT_SEQUENCE_INIT(seq_Pipe_Dodge_Duck) // FUNCTION: SHH 0x10b4f0b0 // STUB: SHH360 0x82e34440
+SCRIPT_SEQUENCE_INIT(seq_Pipe_Dodge_Duck) // FUNCTION: SHH 0x10b4f0b0 // FUNCTION: SHH360 0x82e34440
 	m_defaultCategory.Set(_sqcat_dodge);
 	m_defaultCategory.Set(_sqcat_attack);
 	m_defaultCategory.Set(_sqcat_upAttack);
@@ -1058,14 +1058,14 @@ SCRIPT_SEQUENCE_TICK(seq_Pipe_Dodge_Duck, char_script_Human) // FUNCTION: SHH 0x
 	{
 		c.Rotate_FaceTarget(c.stalkTarget, 1000.0f, 0, 0.0f);
 	}
-SCRIPT_SEQUENCE_INSTANCE(seq_Pipe_Dodge_Duck)
+SCRIPT_SEQUENCE_INSTANCE(seq_Pipe_Dodge_Duck) // FUNCTION: SHH360 0x82e324a0
 
 
 
 short sq_idx_Pipe_Dodge_Omni;
-SCRIPT_SEQUENCE(seq_Pipe_Dodge_Omni, char_script_Human, "Pipe_Dodge_Omni", sq_idx_Pipe_Dodge_Omni) // FUNCTION: SHH 0x10b4f620 // STUB: SHH360 0x82e324f0
+SCRIPT_SEQUENCE(seq_Pipe_Dodge_Omni, char_script_Human, "Pipe_Dodge_Omni", sq_idx_Pipe_Dodge_Omni) // FUNCTION: SHH 0x10b4f620 // FUNCTION: SHH360 0x82e324f0
 
-SCRIPT_SEQUENCE_INIT(seq_Pipe_Dodge_Omni) // FUNCTION: SHH 0x10b4f670 // STUB: SHH360 0x82e34508
+SCRIPT_SEQUENCE_INIT(seq_Pipe_Dodge_Omni) // FUNCTION: SHH 0x10b4f670 // FUNCTION: SHH360 0x82e34508
 	m_defaultCategory.Set(_sqcat_dodge);
 	m_defaultCategory.Set(_sqcat_attack);
 	m_defaultCategory.Set(_sqcat_upAttack);
@@ -1103,18 +1103,18 @@ SCRIPT_SEQUENCE_EVENTS(seq_Pipe_Dodge_Omni) // FUNCTION: SHH 0x10b4f760 // FUNCT
 	SCRIPT_SEQUENCE_EVENT(seq_Pipe_Dodge_Omni, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.BlendFromCommittedState(-1, -1);) // FUNCTION: SHH 0x10b4f9f0 // FUNCTION: SHH360 0x82e2be18
 
 
-	SCRIPT_SEQUENCE_EVENT(seq_Pipe_Dodge_Omni, char_script_Human, TFrameRangeCondition condition(0, 9, -1), c.Phys_Nudge(0.0f, 0.0f, (((c.stalkTarget != 0 && c.giCommand_On(7, 0) > 0) ? 1.0f : 0.0f) + 1.0));) // FUNCTION: SHH 0x10b4fa20 // STUB: SHH360 0x82e2be28
-
-
+#ifdef _XBOX
+	SCRIPT_SEQUENCE_EVENT(seq_Pipe_Dodge_Omni, char_script_Human, TFrameRangeCondition condition(0, 9, -1), c.Phys_Nudge(0.0f, 0.0f, (((c.stalkTarget != 0 && c.giCommand_On(7, 0) > 0) ? 1.0f : 0.0f) + 1.0f));) // FUNCTION: SHH360 0x82e2be28
+#else
+	SCRIPT_SEQUENCE_EVENT(seq_Pipe_Dodge_Omni, char_script_Human, TFrameRangeCondition condition(0, 9, -1), c.Phys_Nudge(0.0f, 0.0f, (((c.stalkTarget != 0 && c.giCommand_On(7, 0) > 0) ? 1.0f : 0.0f) + 1.0));) // FUNCTION: SHH 0x10b4fa20
+#endif
 	SCRIPT_SEQUENCE_EVENT(seq_Pipe_Dodge_Omni, char_script_Human, TFrameRangeCondition condition(10, 34, -1), ) // FUNCTION: SHH 0x10b4faa0 // FUNCTION: SHH360 0x82e2beb8
 	SCRIPT_SEQUENCE_EVENT(seq_Pipe_Dodge_Omni, char_script_Human, TFrameRangeCondition condition(35, -1, -1), ) // FUNCTION: SHH 0x10b4fac0 // FUNCTION: SHH360 0x82e2bec0
 SCRIPT_SEQUENCE_TICK(seq_Pipe_Dodge_Omni, char_script_Human) // FUNCTION: SHH 0x10b4fae0 // FUNCTION: SHH360 0x82e2bec8
 	c.Melee_DefenseOfferAttacks(15, 45, 4);
 	c.Melee_DefenseOfferEarlyExit(-1);
 	c.Melee_DefenseRotateScaled(false);
-
-SCRIPT_SEQUENCE_INSTANCE(seq_Pipe_Dodge_Omni)
-
+SCRIPT_SEQUENCE_INSTANCE(seq_Pipe_Dodge_Omni) // FUNCTION: SHH360 0x82e32558
 
 
 
@@ -1151,19 +1151,37 @@ SCRIPT_SEQUENCE_INSTANCE(seq_Pipe_Dodge_Omni)
 
 
 short sq_idx_Pipe_Dodge_Left;
-SCRIPT_SEQUENCE(seq_Pipe_Dodge_Left, char_script_Human, "Pipe_Dodge_Left", sq_idx_Pipe_Dodge_Left) SCRIPT_SEQUENCE_INIT(seq_Pipe_Dodge_Left) m_defaultCategory.Set(_sqcat_dodge); m_defaultCategory.Set(_sqcat_attack); m_defaultCategory.Set(_sqcat_leftAttack); m_defaultCategory.Set(_sqcat_fullycommitted); m_ScriptBinds.Add(TString("wpnPipe")); m_ScriptBinds.Add(TString("wpnPipeUpg")); m_animName = "ALX_Pipe_DodgeL"; SCRIPT_SEQUENCE_EVENTS(seq_Pipe_Dodge_Left) SCRIPT_SEQUENCE_EVENT(seq_Pipe_Dodge_Left, char_script_Human, TDummyCondition condition, ) SCRIPT_SEQUENCE_EVENT(seq_Pipe_Dodge_Left, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Enter), c.CharEventManager_OverrideSequence("Dodge_Left", 0); c.rDodgeNavAngle = -90.0f; if (c.bAllowBlockingDuckTest && !c.bUsingAutoDodge) { c.CurSequence_SetCategory(_sqcat_block, true, -1); }) SCRIPT_SEQUENCE_EVENT(seq_Pipe_Dodge_Left, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Exit), c.rDodgeNavAngle = 0.0f; c.bUsingAutoDodge = false; c.Melee_DefenseHandleExit();) SCRIPT_SEQUENCE_EVENT(seq_Pipe_Dodge_Left, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.BlendFromCommittedState(-1, -1);) SCRIPT_SEQUENCE_EVENT(seq_Pipe_Dodge_Left, char_script_Human, TFrameRangeCondition condition(0, 15, -1), c.Phys_Nudge(-((((c.stalkTarget != 0 && c.giCommand_On(7, 0) > 0) ? 1.0f : 0.0f) + 1.0)), 0.0f, (((c.stalkTarget != 0 && c.giCommand_On(7, 0) > 0 && 1) ? 1.0f : 0.0f) + 0.0));) SCRIPT_SEQUENCE_EVENT(seq_Pipe_Dodge_Left, char_script_Human, TFrameRangeCondition condition(16, 16, 0), c.CurSequence_SetCategory(4, false, -1);) SCRIPT_SEQUENCE_EVENT(seq_Pipe_Dodge_Left, char_script_Human, TFrameRangeCondition condition(17, -1, -1), ) SCRIPT_SEQUENCE_TICK(seq_Pipe_Dodge_Left, char_script_Human) c.Melee_DefenseOfferAttacks(15, 45, 4); c.Melee_DefenseOfferEarlyExit(-1); c.Melee_DefenseRotateScaled(false); SCRIPT_SEQUENCE_INSTANCE(seq_Pipe_Dodge_Left) // FUNCTION: SHH 0x10b4fb30 // FUNCTION: SHH 0x10b4fb80 // FUNCTION: SHH 0x10b4fc60 // FUNCTION: SHH 0x10b4fde0 // FUNCTION: SHH 0x10b4fe00 // FUNCTION: SHH 0x10b4fe70 // FUNCTION: SHH 0x10b4feb0 // FUNCTION: SHH 0x10b4fee0 // FUNCTION: SHH 0x10b4ffc0 // FUNCTION: SHH 0x10b4fff0 // FUNCTION: SHH 0x10b50010 // STUB: SHH360 0x82e325a8 // STUB: SHH360 0x82e345d0 // FUNCTION: SHH360 0x82e2f718 // FUNCTION: SHH360 0x82e2bf20 // STUB: SHH360 0x82e2bf28 // STUB: SHH360 0x82e2bfa0 // FUNCTION: SHH360 0x82e2bfc0 // STUB: SHH360 0x82e2bfd0 // FUNCTION: SHH360 0x82e2c098 // FUNCTION: SHH360 0x82e2c0b0 // FUNCTION: SHH360 0x82e2c0b8
+SCRIPT_SEQUENCE(seq_Pipe_Dodge_Left, char_script_Human, "Pipe_Dodge_Left", sq_idx_Pipe_Dodge_Left) SCRIPT_SEQUENCE_INIT(seq_Pipe_Dodge_Left) m_defaultCategory.Set(_sqcat_dodge); m_defaultCategory.Set(_sqcat_attack); m_defaultCategory.Set(_sqcat_leftAttack); m_defaultCategory.Set(_sqcat_fullycommitted); m_ScriptBinds.Add(TString("wpnPipe")); m_ScriptBinds.Add(TString("wpnPipeUpg")); m_animName = "ALX_Pipe_DodgeL"; SCRIPT_SEQUENCE_EVENTS(seq_Pipe_Dodge_Left) SCRIPT_SEQUENCE_EVENT(seq_Pipe_Dodge_Left, char_script_Human, TDummyCondition condition, ) SCRIPT_SEQUENCE_EVENT(seq_Pipe_Dodge_Left, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Enter), c.CharEventManager_OverrideSequence("Dodge_Left", 0); c.rDodgeNavAngle = -90.0f; if (c.bAllowBlockingDuckTest && !c.bUsingAutoDodge) { c.CurSequence_SetCategory(_sqcat_block, true, -1); }) SCRIPT_SEQUENCE_EVENT(seq_Pipe_Dodge_Left, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Exit), c.rDodgeNavAngle = 0.0f; c.bUsingAutoDodge = false; c.Melee_DefenseHandleExit();) SCRIPT_SEQUENCE_EVENT(seq_Pipe_Dodge_Left, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.BlendFromCommittedState(-1, -1);)
+#ifdef _XBOX
+	SCRIPT_SEQUENCE_EVENT(seq_Pipe_Dodge_Left, char_script_Human, TFrameRangeCondition condition(0, 15, -1), c.Phys_Nudge(-((((c.stalkTarget != 0 && c.giCommand_On(7, 0) > 0) ? 1.0f : 0.0f) + 1.0f)), 0.0f, (((c.stalkTarget != 0 && c.giCommand_On(7, 0) > 0) ? 1.0f : 0.0f) + 0.0f));)
+#else
+	SCRIPT_SEQUENCE_EVENT(seq_Pipe_Dodge_Left, char_script_Human, TFrameRangeCondition condition(0, 15, -1), c.Phys_Nudge(-((((c.stalkTarget != 0 && c.giCommand_On(7, 0) > 0) ? 1.0f : 0.0f) + 1.0)), 0.0f, (((c.stalkTarget != 0 && c.giCommand_On(7, 0) > 0 && 1) ? 1.0f : 0.0f) + 0.0));)
+#endif
+SCRIPT_SEQUENCE_EVENT(seq_Pipe_Dodge_Left, char_script_Human, TFrameRangeCondition condition(16, 16, 0), c.CurSequence_SetCategory(4, false, -1);) SCRIPT_SEQUENCE_EVENT(seq_Pipe_Dodge_Left, char_script_Human, TFrameRangeCondition condition(17, -1, -1), ) SCRIPT_SEQUENCE_TICK(seq_Pipe_Dodge_Left, char_script_Human) c.Melee_DefenseOfferAttacks(15, 45, 4); c.Melee_DefenseOfferEarlyExit(-1); c.Melee_DefenseRotateScaled(false); SCRIPT_SEQUENCE_INSTANCE(seq_Pipe_Dodge_Left) // FUNCTION: SHH 0x10b4fb30 // FUNCTION: SHH 0x10b4fb80 // FUNCTION: SHH 0x10b4fc60 // FUNCTION: SHH 0x10b4fde0 // FUNCTION: SHH 0x10b4fe00 // FUNCTION: SHH 0x10b4fe70 // FUNCTION: SHH 0x10b4feb0 // FUNCTION: SHH 0x10b4fee0 // FUNCTION: SHH 0x10b4ffc0 // FUNCTION: SHH 0x10b4fff0 // FUNCTION: SHH 0x10b50010 // FUNCTION: SHH360 0x82e325a8 // FUNCTION: SHH360 0x82e345d0 // FUNCTION: SHH360 0x82e2f718 // FUNCTION: SHH360 0x82e2bf20 // STUB: SHH360 0x82e2bf28 // STUB: SHH360 0x82e2bfa0 // FUNCTION: SHH360 0x82e2bfc0 // FUNCTION: SHH360 0x82e2bfd0 // FUNCTION: SHH360 0x82e2c098 // FUNCTION: SHH360 0x82e2c0b0 // FUNCTION: SHH360 0x82e2c0b8 // FUNCTION: SHH360 0x82e32610
 short sq_idx_Pipe_Dodge_Right;
-SCRIPT_SEQUENCE(seq_Pipe_Dodge_Right, char_script_Human, "Pipe_Dodge_Right", sq_idx_Pipe_Dodge_Right) SCRIPT_SEQUENCE_INIT(seq_Pipe_Dodge_Right) m_defaultCategory.Set(_sqcat_dodge); m_defaultCategory.Set(_sqcat_attack); m_defaultCategory.Set(_sqcat_rightAttack); m_defaultCategory.Set(_sqcat_fullycommitted); m_ScriptBinds.Add(TString("wpnPipe")); m_ScriptBinds.Add(TString("wpnPipeUpg")); m_animName = "ALX_Pipe_DodgeR"; SCRIPT_SEQUENCE_EVENTS(seq_Pipe_Dodge_Right) SCRIPT_SEQUENCE_EVENT(seq_Pipe_Dodge_Right, char_script_Human, TDummyCondition condition, ) SCRIPT_SEQUENCE_EVENT(seq_Pipe_Dodge_Right, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Enter), c.CharEventManager_OverrideSequence("Dodge_Right", 0); c.rDodgeNavAngle = 90.0f; if (c.bAllowBlockingDuckTest && !c.bUsingAutoDodge) { c.CurSequence_SetCategory(_sqcat_block, true, -1); }) SCRIPT_SEQUENCE_EVENT(seq_Pipe_Dodge_Right, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Exit), c.rDodgeNavAngle = 0.0f; c.bUsingAutoDodge = false; c.Melee_DefenseHandleExit();) SCRIPT_SEQUENCE_EVENT(seq_Pipe_Dodge_Right, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.BlendFromCommittedState(-1, -1);) SCRIPT_SEQUENCE_EVENT(seq_Pipe_Dodge_Right, char_script_Human, TFrameRangeCondition condition(0, 15, -1), c.Phys_Nudge((((c.stalkTarget != 0 && c.giCommand_On(7, 0) > 0) ? 1.0f : 0.0f) + 1.0), 0.0f, (((c.stalkTarget != 0 && c.giCommand_On(7, 0) > 0 && 1) ? 1.0f : 0.0f) + 0.0));) SCRIPT_SEQUENCE_EVENT(seq_Pipe_Dodge_Right, char_script_Human, TFrameRangeCondition condition(16, 16, 0), c.CurSequence_SetCategory(4, false, -1);) SCRIPT_SEQUENCE_EVENT(seq_Pipe_Dodge_Right, char_script_Human, TFrameRangeCondition condition(17, -1, -1), ) SCRIPT_SEQUENCE_TICK(seq_Pipe_Dodge_Right, char_script_Human) c.Melee_DefenseOfferAttacks(15, 45, 4); c.Melee_DefenseOfferEarlyExit(-1); c.Melee_DefenseRotateScaled(false); SCRIPT_SEQUENCE_INSTANCE(seq_Pipe_Dodge_Right) // FUNCTION: SHH 0x10b50060 // FUNCTION: SHH 0x10b500b0 // FUNCTION: SHH 0x10b50190 // FUNCTION: SHH 0x10b50310 // FUNCTION: SHH 0x10b50330 // FUNCTION: SHH 0x10b503a0 // FUNCTION: SHH 0x10b503e0 // FUNCTION: SHH 0x10b50410 // FUNCTION: SHH 0x10b504e0 // FUNCTION: SHH 0x10b50510 // FUNCTION: SHH 0x10b50530 // STUB: SHH360 0x82e32660 // STUB: SHH360 0x82e34690 // FUNCTION: SHH360 0x82e2f888 // FUNCTION: SHH360 0x82e2c110 // STUB: SHH360 0x82e2c118 // STUB: SHH360 0x82e2c190 // FUNCTION: SHH360 0x82e2c1b0 // STUB: SHH360 0x82e2c1c0 // FUNCTION: SHH360 0x82e2c288 // FUNCTION: SHH360 0x82e2c2a0 // FUNCTION: SHH360 0x82e2c2a8
+SCRIPT_SEQUENCE(seq_Pipe_Dodge_Right, char_script_Human, "Pipe_Dodge_Right", sq_idx_Pipe_Dodge_Right) SCRIPT_SEQUENCE_INIT(seq_Pipe_Dodge_Right) m_defaultCategory.Set(_sqcat_dodge); m_defaultCategory.Set(_sqcat_attack); m_defaultCategory.Set(_sqcat_rightAttack); m_defaultCategory.Set(_sqcat_fullycommitted); m_ScriptBinds.Add(TString("wpnPipe")); m_ScriptBinds.Add(TString("wpnPipeUpg")); m_animName = "ALX_Pipe_DodgeR"; SCRIPT_SEQUENCE_EVENTS(seq_Pipe_Dodge_Right) SCRIPT_SEQUENCE_EVENT(seq_Pipe_Dodge_Right, char_script_Human, TDummyCondition condition, ) SCRIPT_SEQUENCE_EVENT(seq_Pipe_Dodge_Right, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Enter), c.CharEventManager_OverrideSequence("Dodge_Right", 0); c.rDodgeNavAngle = 90.0f; if (c.bAllowBlockingDuckTest && !c.bUsingAutoDodge) { c.CurSequence_SetCategory(_sqcat_block, true, -1); }) SCRIPT_SEQUENCE_EVENT(seq_Pipe_Dodge_Right, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Exit), c.rDodgeNavAngle = 0.0f; c.bUsingAutoDodge = false; c.Melee_DefenseHandleExit();) SCRIPT_SEQUENCE_EVENT(seq_Pipe_Dodge_Right, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.BlendFromCommittedState(-1, -1);)
+#ifdef _XBOX
+	SCRIPT_SEQUENCE_EVENT(seq_Pipe_Dodge_Right, char_script_Human, TFrameRangeCondition condition(0, 15, -1), c.Phys_Nudge((((c.stalkTarget != 0 && c.giCommand_On(7, 0) > 0) ? 1.0f : 0.0f) + 1.0f), 0.0f, (((c.stalkTarget != 0 && c.giCommand_On(7, 0) > 0) ? 1.0f : 0.0f) + 0.0f));)
+#else
+	SCRIPT_SEQUENCE_EVENT(seq_Pipe_Dodge_Right, char_script_Human, TFrameRangeCondition condition(0, 15, -1), c.Phys_Nudge((((c.stalkTarget != 0 && c.giCommand_On(7, 0) > 0) ? 1.0f : 0.0f) + 1.0), 0.0f, (((c.stalkTarget != 0 && c.giCommand_On(7, 0) > 0 && 1) ? 1.0f : 0.0f) + 0.0));)
+#endif
+SCRIPT_SEQUENCE_EVENT(seq_Pipe_Dodge_Right, char_script_Human, TFrameRangeCondition condition(16, 16, 0), c.CurSequence_SetCategory(4, false, -1);) SCRIPT_SEQUENCE_EVENT(seq_Pipe_Dodge_Right, char_script_Human, TFrameRangeCondition condition(17, -1, -1), ) SCRIPT_SEQUENCE_TICK(seq_Pipe_Dodge_Right, char_script_Human) c.Melee_DefenseOfferAttacks(15, 45, 4); c.Melee_DefenseOfferEarlyExit(-1); c.Melee_DefenseRotateScaled(false); SCRIPT_SEQUENCE_INSTANCE(seq_Pipe_Dodge_Right) // FUNCTION: SHH 0x10b50060 // FUNCTION: SHH 0x10b500b0 // FUNCTION: SHH 0x10b50190 // FUNCTION: SHH 0x10b50310 // FUNCTION: SHH 0x10b50330 // FUNCTION: SHH 0x10b503a0 // FUNCTION: SHH 0x10b503e0 // FUNCTION: SHH 0x10b50410 // FUNCTION: SHH 0x10b504e0 // FUNCTION: SHH 0x10b50510 // FUNCTION: SHH 0x10b50530 // FUNCTION: SHH360 0x82e32660 // FUNCTION: SHH360 0x82e34690 // FUNCTION: SHH360 0x82e2f888 // FUNCTION: SHH360 0x82e2c110 // STUB: SHH360 0x82e2c118 // STUB: SHH360 0x82e2c190 // FUNCTION: SHH360 0x82e2c1b0 // FUNCTION: SHH360 0x82e2c1c0 // FUNCTION: SHH360 0x82e2c288 // FUNCTION: SHH360 0x82e2c2a0 // FUNCTION: SHH360 0x82e2c2a8 // FUNCTION: SHH360 0x82e326c8
 short sq_idx_Pipe_Dodge_Forward;
-SCRIPT_SEQUENCE(seq_Pipe_Dodge_Forward, char_script_Human, "Pipe_Dodge_Forward", sq_idx_Pipe_Dodge_Forward) SCRIPT_SEQUENCE_INIT(seq_Pipe_Dodge_Forward) m_defaultCategory.Set(_sqcat_dodge); m_defaultCategory.Set(_sqcat_attack); m_defaultCategory.Set(_sqcat_upAttack); m_defaultCategory.Set(_sqcat_fullycommitted); m_ScriptBinds.Add(TString("wpnPipe")); m_ScriptBinds.Add(TString("wpnPipeUpg")); m_animName = "ALX_Pipe_DodgeF"; SCRIPT_SEQUENCE_EVENTS(seq_Pipe_Dodge_Forward) SCRIPT_SEQUENCE_EVENT(seq_Pipe_Dodge_Forward, char_script_Human, TDummyCondition condition, ) SCRIPT_SEQUENCE_EVENT(seq_Pipe_Dodge_Forward, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Enter), c.CharEventManager_OverrideSequence("Dodge_Forward", 0); c.rDodgeNavAngle = 0.0f; if (c.bAllowBlockingDuckTest && !c.bUsingAutoDodge) { c.CurSequence_SetCategory(_sqcat_block, true, -1); }) SCRIPT_SEQUENCE_EVENT(seq_Pipe_Dodge_Forward, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Exit), c.rDodgeNavAngle = 0.0f; c.bUsingAutoDodge = false; c.Melee_DefenseHandleExit();) SCRIPT_SEQUENCE_EVENT(seq_Pipe_Dodge_Forward, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.BlendFromCommittedState(-1, -1);) SCRIPT_SEQUENCE_EVENT(seq_Pipe_Dodge_Forward, char_script_Human, TFrameRangeCondition condition(0, 15, -1), c.Phys_Nudge(0.0f, 0.0f, (((c.stalkTarget != 0 && c.giCommand_On(7, 0) > 0) ? 1.0f : 0.0f) + 1.0));) SCRIPT_SEQUENCE_EVENT(seq_Pipe_Dodge_Forward, char_script_Human, TFrameRangeCondition condition(16, 16, 0), c.CurSequence_SetCategory(4, false, -1);) SCRIPT_SEQUENCE_EVENT(seq_Pipe_Dodge_Forward, char_script_Human, TFrameRangeCondition condition(17, -1, -1), ) SCRIPT_SEQUENCE_TICK(seq_Pipe_Dodge_Forward, char_script_Human) c.Melee_DefenseOfferAttacks(15, 45, 4); c.Melee_DefenseOfferEarlyExit(-1); c.Melee_DefenseRotateScaled(false); SCRIPT_SEQUENCE_INSTANCE(seq_Pipe_Dodge_Forward) // FUNCTION: SHH 0x10b50580 // FUNCTION: SHH 0x10b505d0 // FUNCTION: SHH 0x10b506b0 // FUNCTION: SHH 0x10b50830 // FUNCTION: SHH 0x10b50850 // FUNCTION: SHH 0x10b508c0 // FUNCTION: SHH 0x10b50900 // FUNCTION: SHH 0x10b50930 // FUNCTION: SHH 0x10b509b0 // FUNCTION: SHH 0x10b509e0 // FUNCTION: SHH 0x10b50a00 // STUB: SHH360 0x82e32718 // STUB: SHH360 0x82e34750 // FUNCTION: SHH360 0x82e2f9f8 // FUNCTION: SHH360 0x82e2c300 // STUB: SHH360 0x82e2c308 // STUB: SHH360 0x82e2c380 // FUNCTION: SHH360 0x82e2c3a0 // STUB: SHH360 0x82e2c3b0 // FUNCTION: SHH360 0x82e2c440 // FUNCTION: SHH360 0x82e2c458 // FUNCTION: SHH360 0x82e2c460
+SCRIPT_SEQUENCE(seq_Pipe_Dodge_Forward, char_script_Human, "Pipe_Dodge_Forward", sq_idx_Pipe_Dodge_Forward) SCRIPT_SEQUENCE_INIT(seq_Pipe_Dodge_Forward) m_defaultCategory.Set(_sqcat_dodge); m_defaultCategory.Set(_sqcat_attack); m_defaultCategory.Set(_sqcat_upAttack); m_defaultCategory.Set(_sqcat_fullycommitted); m_ScriptBinds.Add(TString("wpnPipe")); m_ScriptBinds.Add(TString("wpnPipeUpg")); m_animName = "ALX_Pipe_DodgeF"; SCRIPT_SEQUENCE_EVENTS(seq_Pipe_Dodge_Forward) SCRIPT_SEQUENCE_EVENT(seq_Pipe_Dodge_Forward, char_script_Human, TDummyCondition condition, ) SCRIPT_SEQUENCE_EVENT(seq_Pipe_Dodge_Forward, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Enter), c.CharEventManager_OverrideSequence("Dodge_Forward", 0); c.rDodgeNavAngle = 0.0f; if (c.bAllowBlockingDuckTest && !c.bUsingAutoDodge) { c.CurSequence_SetCategory(_sqcat_block, true, -1); }) SCRIPT_SEQUENCE_EVENT(seq_Pipe_Dodge_Forward, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Exit), c.rDodgeNavAngle = 0.0f; c.bUsingAutoDodge = false; c.Melee_DefenseHandleExit();) SCRIPT_SEQUENCE_EVENT(seq_Pipe_Dodge_Forward, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.BlendFromCommittedState(-1, -1);)
+#ifdef _XBOX
+	SCRIPT_SEQUENCE_EVENT(seq_Pipe_Dodge_Forward, char_script_Human, TFrameRangeCondition condition(0, 15, -1), c.Phys_Nudge(0.0f, 0.0f, (((c.stalkTarget != 0 && c.giCommand_On(7, 0) > 0) ? 1.0f : 0.0f) + 1.0f));)
+#else
+	SCRIPT_SEQUENCE_EVENT(seq_Pipe_Dodge_Forward, char_script_Human, TFrameRangeCondition condition(0, 15, -1), c.Phys_Nudge(0.0f, 0.0f, (((c.stalkTarget != 0 && c.giCommand_On(7, 0) > 0) ? 1.0f : 0.0f) + 1.0));)
+#endif
+SCRIPT_SEQUENCE_EVENT(seq_Pipe_Dodge_Forward, char_script_Human, TFrameRangeCondition condition(16, 16, 0), c.CurSequence_SetCategory(4, false, -1);) SCRIPT_SEQUENCE_EVENT(seq_Pipe_Dodge_Forward, char_script_Human, TFrameRangeCondition condition(17, -1, -1), ) SCRIPT_SEQUENCE_TICK(seq_Pipe_Dodge_Forward, char_script_Human) c.Melee_DefenseOfferAttacks(15, 45, 4); c.Melee_DefenseOfferEarlyExit(-1); c.Melee_DefenseRotateScaled(false); SCRIPT_SEQUENCE_INSTANCE(seq_Pipe_Dodge_Forward) // FUNCTION: SHH 0x10b50580 // FUNCTION: SHH 0x10b505d0 // FUNCTION: SHH 0x10b506b0 // FUNCTION: SHH 0x10b50830 // FUNCTION: SHH 0x10b50850 // FUNCTION: SHH 0x10b508c0 // FUNCTION: SHH 0x10b50900 // FUNCTION: SHH 0x10b50930 // FUNCTION: SHH 0x10b509b0 // FUNCTION: SHH 0x10b509e0 // FUNCTION: SHH 0x10b50a00 // FUNCTION: SHH360 0x82e32718 // FUNCTION: SHH360 0x82e34750 // FUNCTION: SHH360 0x82e2f9f8 // FUNCTION: SHH360 0x82e2c300 // STUB: SHH360 0x82e2c308 // STUB: SHH360 0x82e2c380 // FUNCTION: SHH360 0x82e2c3a0 // FUNCTION: SHH360 0x82e2c3b0 // FUNCTION: SHH360 0x82e2c440 // FUNCTION: SHH360 0x82e2c458 // FUNCTION: SHH360 0x82e2c460 // FUNCTION: SHH360 0x82e32780
 short sq_idx_Pipe_Dodge_Back;
-SCRIPT_SEQUENCE(seq_Pipe_Dodge_Back, char_script_Human, "Pipe_Dodge_Back", sq_idx_Pipe_Dodge_Back) SCRIPT_SEQUENCE_INIT(seq_Pipe_Dodge_Back) m_defaultCategory.Set(_sqcat_dodge); m_defaultCategory.Set(_sqcat_attack); m_defaultCategory.Set(_sqcat_downAttack); m_defaultCategory.Set(_sqcat_fullycommitted); m_ScriptBinds.Add(TString("wpnPipe")); m_ScriptBinds.Add(TString("wpnPipeUpg")); m_animName = "ALX_Pipe_DodgeB"; SCRIPT_SEQUENCE_EVENTS(seq_Pipe_Dodge_Back) SCRIPT_SEQUENCE_EVENT(seq_Pipe_Dodge_Back, char_script_Human, TDummyCondition condition, ) SCRIPT_SEQUENCE_EVENT(seq_Pipe_Dodge_Back, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Enter), c.CharEventManager_OverrideSequence("Dodge_Back", 0); c.rDodgeNavAngle = 180.0f; if (c.bAllowBlockingDuckTest && !c.bUsingAutoDodge) { c.CurSequence_SetCategory(_sqcat_block, true, -1); }) SCRIPT_SEQUENCE_EVENT(seq_Pipe_Dodge_Back, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Exit), c.rDodgeNavAngle = 0.0f; c.bUsingAutoDodge = false; c.Melee_DefenseHandleExit();) SCRIPT_SEQUENCE_EVENT(seq_Pipe_Dodge_Back, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.BlendFromCommittedState(-1, -1);) SCRIPT_SEQUENCE_EVENT(seq_Pipe_Dodge_Back, char_script_Human, TFrameRangeCondition condition(0, 15, -1), c.Phys_Nudge(0.0f, 0.0f, -((((c.stalkTarget != 0 && c.giCommand_On(7, 0) > 0) ? 1.0f : 0.0f) + 1.0)));) SCRIPT_SEQUENCE_EVENT(seq_Pipe_Dodge_Back, char_script_Human, TFrameRangeCondition condition(16, 16, 0), c.CurSequence_SetCategory(4, false, -1);) SCRIPT_SEQUENCE_EVENT(seq_Pipe_Dodge_Back, char_script_Human, TFrameRangeCondition condition(17, -1, -1), ) SCRIPT_SEQUENCE_TICK(seq_Pipe_Dodge_Back, char_script_Human) c.Melee_DefenseOfferAttacks(15, 45, 4); c.Melee_DefenseOfferEarlyExit(-1); c.Melee_DefenseRotateScaled(false); SCRIPT_SEQUENCE_INSTANCE(seq_Pipe_Dodge_Back) // FUNCTION: SHH 0x10b50a50 // FUNCTION: SHH 0x10b50aa0 // FUNCTION: SHH 0x10b50b80 // FUNCTION: SHH 0x10b50d00 // FUNCTION: SHH 0x10b50d20 // FUNCTION: SHH 0x10b50d90 // FUNCTION: SHH 0x10b50dd0 // FUNCTION: SHH 0x10b50e00 // FUNCTION: SHH 0x10b50e90 // FUNCTION: SHH 0x10b50ec0 // FUNCTION: SHH 0x10b50ee0 // STUB: SHH360 0x82e327d0 // STUB: SHH360 0x82e34810 // FUNCTION: SHH360 0x82e2fb68 // FUNCTION: SHH360 0x82e2c4b8 // STUB: SHH360 0x82e2c4c0 // STUB: SHH360 0x82e2c538 // FUNCTION: SHH360 0x82e2c558 // STUB: SHH360 0x82e2c568 // FUNCTION: SHH360 0x82e2c5f8 // FUNCTION: SHH360 0x82e2c610 // FUNCTION: SHH360 0x82e2c618
-
-
-
-
-
-
+SCRIPT_SEQUENCE(seq_Pipe_Dodge_Back, char_script_Human, "Pipe_Dodge_Back", sq_idx_Pipe_Dodge_Back) SCRIPT_SEQUENCE_INIT(seq_Pipe_Dodge_Back) m_defaultCategory.Set(_sqcat_dodge); m_defaultCategory.Set(_sqcat_attack); m_defaultCategory.Set(_sqcat_downAttack); m_defaultCategory.Set(_sqcat_fullycommitted); m_ScriptBinds.Add(TString("wpnPipe")); m_ScriptBinds.Add(TString("wpnPipeUpg")); m_animName = "ALX_Pipe_DodgeB"; SCRIPT_SEQUENCE_EVENTS(seq_Pipe_Dodge_Back) SCRIPT_SEQUENCE_EVENT(seq_Pipe_Dodge_Back, char_script_Human, TDummyCondition condition, ) SCRIPT_SEQUENCE_EVENT(seq_Pipe_Dodge_Back, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Enter), c.CharEventManager_OverrideSequence("Dodge_Back", 0); c.rDodgeNavAngle = 180.0f; if (c.bAllowBlockingDuckTest && !c.bUsingAutoDodge) { c.CurSequence_SetCategory(_sqcat_block, true, -1); }) SCRIPT_SEQUENCE_EVENT(seq_Pipe_Dodge_Back, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Exit), c.rDodgeNavAngle = 0.0f; c.bUsingAutoDodge = false; c.Melee_DefenseHandleExit();) SCRIPT_SEQUENCE_EVENT(seq_Pipe_Dodge_Back, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.BlendFromCommittedState(-1, -1);)
+#ifdef _XBOX
+	SCRIPT_SEQUENCE_EVENT(seq_Pipe_Dodge_Back, char_script_Human, TFrameRangeCondition condition(0, 15, -1), c.Phys_Nudge(0.0f, 0.0f, -((((c.stalkTarget != 0 && c.giCommand_On(7, 0) > 0) ? 1.0f : 0.0f) + 1.0f)));)
+#else
+	SCRIPT_SEQUENCE_EVENT(seq_Pipe_Dodge_Back, char_script_Human, TFrameRangeCondition condition(0, 15, -1), c.Phys_Nudge(0.0f, 0.0f, -((((c.stalkTarget != 0 && c.giCommand_On(7, 0) > 0) ? 1.0f : 0.0f) + 1.0)));)
+#endif
+SCRIPT_SEQUENCE_EVENT(seq_Pipe_Dodge_Back, char_script_Human, TFrameRangeCondition condition(16, 16, 0), c.CurSequence_SetCategory(4, false, -1);) SCRIPT_SEQUENCE_EVENT(seq_Pipe_Dodge_Back, char_script_Human, TFrameRangeCondition condition(17, -1, -1), ) SCRIPT_SEQUENCE_TICK(seq_Pipe_Dodge_Back, char_script_Human) c.Melee_DefenseOfferAttacks(15, 45, 4); c.Melee_DefenseOfferEarlyExit(-1); c.Melee_DefenseRotateScaled(false); SCRIPT_SEQUENCE_INSTANCE(seq_Pipe_Dodge_Back) // FUNCTION: SHH 0x10b50a50 // FUNCTION: SHH 0x10b50aa0 // FUNCTION: SHH 0x10b50b80 // FUNCTION: SHH 0x10b50d00 // FUNCTION: SHH 0x10b50d20 // FUNCTION: SHH 0x10b50d90 // FUNCTION: SHH 0x10b50dd0 // FUNCTION: SHH 0x10b50e00 // FUNCTION: SHH 0x10b50e90 // FUNCTION: SHH 0x10b50ec0 // FUNCTION: SHH 0x10b50ee0 // FUNCTION: SHH360 0x82e327d0 // FUNCTION: SHH360 0x82e34810 // FUNCTION: SHH360 0x82e2fb68 // FUNCTION: SHH360 0x82e2c4b8 // STUB: SHH360 0x82e2c4c0 // STUB: SHH360 0x82e2c538 // FUNCTION: SHH360 0x82e2c558 // FUNCTION: SHH360 0x82e2c568 // FUNCTION: SHH360 0x82e2c5f8 // FUNCTION: SHH360 0x82e2c610 // FUNCTION: SHH360 0x82e2c618 // FUNCTION: SHH360 0x82e32838
 
 
 
@@ -1173,9 +1191,9 @@ SCRIPT_SEQUENCE(seq_Pipe_Dodge_Back, char_script_Human, "Pipe_Dodge_Back", sq_id
 
 
 short sq_idx_Pipe_Counter_Up;
-SCRIPT_SEQUENCE(seq_Pipe_Counter_Up, char_script_Human, "Pipe_Counter_Up", sq_idx_Pipe_Counter_Up) // FUNCTION: SHH 0x10b50f30 // STUB: SHH360 0x82e32888
+SCRIPT_SEQUENCE(seq_Pipe_Counter_Up, char_script_Human, "Pipe_Counter_Up", sq_idx_Pipe_Counter_Up) // FUNCTION: SHH 0x10b50f30 // FUNCTION: SHH360 0x82e32888
 
-SCRIPT_SEQUENCE_INIT(seq_Pipe_Counter_Up) // FUNCTION: SHH 0x10b50f80 // STUB: SHH360 0x82e348d0
+SCRIPT_SEQUENCE_INIT(seq_Pipe_Counter_Up) // FUNCTION: SHH 0x10b50f80 // FUNCTION: SHH360 0x82e348d0
 	m_defaultCategory.Set(_sqcat_attack);
 	m_defaultCategory.Set(_sqcat_upAttack);
 	m_defaultCategory.Set(_sqcat_dodgeAttack);
@@ -1188,24 +1206,24 @@ SCRIPT_SEQUENCE_INIT(seq_Pipe_Counter_Up) // FUNCTION: SHH 0x10b50f80 // STUB: S
 
 SCRIPT_SEQUENCE_EVENTS(seq_Pipe_Counter_Up) // FUNCTION: SHH 0x10b51070 // FUNCTION: SHH360 0x82e30550
 	SCRIPT_SEQUENCE_EVENT(seq_Pipe_Counter_Up, char_script_Human, TDummyCondition condition, ) // FUNCTION: SHH 0x10b51390 // FUNCTION: SHH360 0x82e2c670
-	SCRIPT_SEQUENCE_EVENT(seq_Pipe_Counter_Up, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Enter), c.ScriptOnHit(TIDString("OnHit_ScreenShake"), 0); if (c.GetCurrentState() == 0 || c.GetCurrentState()->GetScore() != 8) { c.SwitchState(8, false); } if (c.Item_IsWeaponInHand(5, -1)) { c.CharEventManager_OverrideSequence("Axe_Counter_Up", 0); }) // FUNCTION: SHH 0x10b513b0 // STUB: SHH360 0x82e2fe38
+#ifdef _XBOX
+	SCRIPT_SEQUENCE_EVENT(seq_Pipe_Counter_Up, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Enter),
+		if (c.IsCharacterPipeOrder() && c.Target_IsSqCat(57, -1))
+			c.Immunity(4, 0.0f, 0.0f, 0, false, 536870912);
+		c.ScriptOnHit(TIDString("OnHit_ScreenShake"), 0);
+		if (c.GetCurrentState() == 0 || c.GetCurrentState()->GetScore() != 8) { c.SwitchState(8, false); }
+		if (c.Item_IsWeaponInHand(5, -1)) { c.CharEventManager_OverrideSequence("Axe_Counter_Up", 0); }) // FUNCTION: SHH360 0x82e2fe38
+#else
+	SCRIPT_SEQUENCE_EVENT(seq_Pipe_Counter_Up, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Enter), c.ScriptOnHit(TIDString("OnHit_ScreenShake"), 0); if (c.GetCurrentState() == 0 || c.GetCurrentState()->GetScore() != 8) { c.SwitchState(8, false); } if (c.Item_IsWeaponInHand(5, -1)) { c.CharEventManager_OverrideSequence("Axe_Counter_Up", 0); }) // FUNCTION: SHH 0x10b513b0
+#endif
 
 
-
-
-
-
-
-
-
-
-
-	SCRIPT_SEQUENCE_EVENT(seq_Pipe_Counter_Up, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Exit),
-		c.Inventory_EnableOffensive(false, false);) // FUNCTION: SHH 0x10b514e0 // STUB: SHH360 0x82e2c678
-
-
+#ifdef _XBOX
+	SCRIPT_SEQUENCE_EVENT(seq_Pipe_Counter_Up, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Exit), c.ClearImmunity(0); c.Inventory_EnableOffensive(false, false);) // FUNCTION: SHH360 0x82e2c678
+#else
+	SCRIPT_SEQUENCE_EVENT(seq_Pipe_Counter_Up, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Exit), c.Inventory_EnableOffensive(false, false);) // FUNCTION: SHH 0x10b514e0
+#endif
 	SCRIPT_SEQUENCE_EVENT(seq_Pipe_Counter_Up, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.BlendFromCommittedState(-1, -1);) // FUNCTION: SHH 0x10b51510 // FUNCTION: SHH360 0x82e2c6c0
-
 
 	SCRIPT_SEQUENCE_EVENT(seq_Pipe_Counter_Up, char_script_Human, TFrameRangeCondition condition(0, 7, -1), ) // FUNCTION: SHH 0x10b51540 // FUNCTION: SHH360 0x82e2c6d0
 	SCRIPT_SEQUENCE_EVENT(seq_Pipe_Counter_Up, char_script_Human, TFrameRangeCondition condition(8, 8, 0), c.GroundEffect(TString("Attachment_R"), false, 5);) // FUNCTION: SHH 0x10b51560 // FUNCTION: SHH360 0x82e2c6d8
@@ -1226,14 +1244,14 @@ SCRIPT_SEQUENCE_TICK(seq_Pipe_Counter_Up, char_script_Human) // FUNCTION: SHH 0x
 	if (c.stalkTarget != 0 && c.Sequence_GetTick(0) >= 10) { c.Rotate_FaceTarget(c.stalkTarget, 2000.0f, 0, 0.0f); }
 
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Pipe_Counter_Up)
+SCRIPT_SEQUENCE_INSTANCE(seq_Pipe_Counter_Up) // FUNCTION: SHH360 0x82e328f0
 
 
 
 short sq_idx_Pipe_Counter_Down;
-SCRIPT_SEQUENCE(seq_Pipe_Counter_Down, char_script_Human, "Pipe_Counter_Down", sq_idx_Pipe_Counter_Down) // FUNCTION: SHH 0x10b51710 // STUB: SHH360 0x82e32940
+SCRIPT_SEQUENCE(seq_Pipe_Counter_Down, char_script_Human, "Pipe_Counter_Down", sq_idx_Pipe_Counter_Down) // FUNCTION: SHH 0x10b51710 // FUNCTION: SHH360 0x82e32940
 
-SCRIPT_SEQUENCE_INIT(seq_Pipe_Counter_Down) // FUNCTION: SHH 0x10b51760 // STUB: SHH360 0x82e34998
+SCRIPT_SEQUENCE_INIT(seq_Pipe_Counter_Down) // FUNCTION: SHH 0x10b51760 // FUNCTION: SHH360 0x82e34998
 	m_defaultCategory.Set(_sqcat_attack);
 	m_defaultCategory.Set(_sqcat_downAttack);
 	m_defaultCategory.Set(_sqcat_dodgeAttack);
@@ -1246,24 +1264,24 @@ SCRIPT_SEQUENCE_INIT(seq_Pipe_Counter_Down) // FUNCTION: SHH 0x10b51760 // STUB:
 
 SCRIPT_SEQUENCE_EVENTS(seq_Pipe_Counter_Down) // FUNCTION: SHH 0x10b51850 // FUNCTION: SHH360 0x82e30828
 	SCRIPT_SEQUENCE_EVENT(seq_Pipe_Counter_Down, char_script_Human, TDummyCondition condition, ) // FUNCTION: SHH 0x10b51bc0 // FUNCTION: SHH360 0x82e2c830
-	SCRIPT_SEQUENCE_EVENT(seq_Pipe_Counter_Down, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Enter), c.ScriptOnHit(TIDString("OnHit_ScreenShake"), 0); if (c.GetCurrentState() == 0 || c.GetCurrentState()->GetScore() != 8) { c.SwitchState(8, false); } if (c.Item_IsWeaponInHand(5, -1)) { c.CharEventManager_OverrideSequence("Axe_Counter_Down", 0); }) // FUNCTION: SHH 0x10b51be0 // STUB: SHH360 0x82e2ff90
+#ifdef _XBOX
+	SCRIPT_SEQUENCE_EVENT(seq_Pipe_Counter_Down, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Enter),
+		if (c.IsCharacterPipeOrder() && c.Target_IsSqCat(57, -1))
+			c.Immunity(4, 0.0f, 0.0f, 0, false, 536870912);
+		c.ScriptOnHit(TIDString("OnHit_ScreenShake"), 0);
+		if (c.GetCurrentState() == 0 || c.GetCurrentState()->GetScore() != 8) { c.SwitchState(8, false); }
+		if (c.Item_IsWeaponInHand(5, -1)) { c.CharEventManager_OverrideSequence("Axe_Counter_Down", 0); }) // FUNCTION: SHH360 0x82e2ff90
+#else
+	SCRIPT_SEQUENCE_EVENT(seq_Pipe_Counter_Down, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Enter), c.ScriptOnHit(TIDString("OnHit_ScreenShake"), 0); if (c.GetCurrentState() == 0 || c.GetCurrentState()->GetScore() != 8) { c.SwitchState(8, false); } if (c.Item_IsWeaponInHand(5, -1)) { c.CharEventManager_OverrideSequence("Axe_Counter_Down", 0); }) // FUNCTION: SHH 0x10b51be0
+#endif
 
 
 
-
-
-
-
-
-
-
-
-
-	SCRIPT_SEQUENCE_EVENT(seq_Pipe_Counter_Down, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Exit),
-		c.Inventory_EnableOffensive(false, false);) // FUNCTION: SHH 0x10b51d10 // STUB: SHH360 0x82e2c838
-
-
-
+#ifdef _XBOX
+	SCRIPT_SEQUENCE_EVENT(seq_Pipe_Counter_Down, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Exit), c.ClearImmunity(0); c.Inventory_EnableOffensive(false, false);) // FUNCTION: SHH360 0x82e2c838
+#else
+	SCRIPT_SEQUENCE_EVENT(seq_Pipe_Counter_Down, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Exit), c.Inventory_EnableOffensive(false, false);) // FUNCTION: SHH 0x10b51d10
+#endif
 	SCRIPT_SEQUENCE_EVENT(seq_Pipe_Counter_Down, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.BlendFromCommittedState(-1, -1);) // FUNCTION: SHH 0x10b51d40 // FUNCTION: SHH360 0x82e2c880
 
 
@@ -1287,14 +1305,14 @@ SCRIPT_SEQUENCE_TICK(seq_Pipe_Counter_Down, char_script_Human) // FUNCTION: SHH 
 	if (c.stalkTarget != 0 && c.Sequence_GetTick(0) >= 10) { c.Rotate_FaceTarget(c.stalkTarget, 2000.0f, 0, 0.0f); }
 
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Pipe_Counter_Down)
+SCRIPT_SEQUENCE_INSTANCE(seq_Pipe_Counter_Down) // FUNCTION: SHH360 0x82e329a8
 
 
 
 short sq_idx_Pipe_Counter_Left;
-SCRIPT_SEQUENCE(seq_Pipe_Counter_Left, char_script_Human, "Pipe_Counter_Left", sq_idx_Pipe_Counter_Left) // FUNCTION: SHH 0x10b51f60 // STUB: SHH360 0x82e329f8
+SCRIPT_SEQUENCE(seq_Pipe_Counter_Left, char_script_Human, "Pipe_Counter_Left", sq_idx_Pipe_Counter_Left) // FUNCTION: SHH 0x10b51f60 // FUNCTION: SHH360 0x82e329f8
 
-SCRIPT_SEQUENCE_INIT(seq_Pipe_Counter_Left) // FUNCTION: SHH 0x10b51fb0 // STUB: SHH360 0x82e34a60
+SCRIPT_SEQUENCE_INIT(seq_Pipe_Counter_Left) // FUNCTION: SHH 0x10b51fb0 // FUNCTION: SHH360 0x82e34a60
 	m_defaultCategory.Set(_sqcat_attack);
 	m_defaultCategory.Set(_sqcat_leftAttack);
 	m_defaultCategory.Set(_sqcat_dodgeAttack);
@@ -1307,26 +1325,26 @@ SCRIPT_SEQUENCE_INIT(seq_Pipe_Counter_Left) // FUNCTION: SHH 0x10b51fb0 // STUB:
 
 SCRIPT_SEQUENCE_EVENTS(seq_Pipe_Counter_Left) // FUNCTION: SHH 0x10b520a0 // FUNCTION: SHH360 0x82e30b50
 	SCRIPT_SEQUENCE_EVENT(seq_Pipe_Counter_Left, char_script_Human, TDummyCondition condition, ) // FUNCTION: SHH 0x10b52370 // FUNCTION: SHH360 0x82e2c9f8
-	SCRIPT_SEQUENCE_EVENT(seq_Pipe_Counter_Left, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Enter), c.ScriptOnHit(TIDString("OnHit_ScreenShake"), 0); if (c.GetCurrentState() == 0 || c.GetCurrentState()->GetScore() != 8) { c.SwitchState(8, false); } if (c.Item_IsWeaponInHand(5, -1)) { c.CharEventManager_OverrideSequence("Axe_Counter_Left", 0); }) // FUNCTION: SHH 0x10b52390 // STUB: SHH360 0x82e300e8
+#ifdef _XBOX
+	SCRIPT_SEQUENCE_EVENT(seq_Pipe_Counter_Left, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Enter),
+		if (c.IsCharacterPipeOrder() && c.Target_IsSqCat(57, -1))
+			c.Immunity(4, 0.0f, 0.0f, 0, false, 536870912);
+		c.ScriptOnHit(TIDString("OnHit_ScreenShake"), 0);
+		if (c.GetCurrentState() == 0 || c.GetCurrentState()->GetScore() != 8) { c.SwitchState(8, false); }
+		if (c.Item_IsWeaponInHand(5, -1)) { c.CharEventManager_OverrideSequence("Axe_Counter_Left", 0); }) // FUNCTION: SHH360 0x82e300e8
+#else
+	SCRIPT_SEQUENCE_EVENT(seq_Pipe_Counter_Left, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Enter), c.ScriptOnHit(TIDString("OnHit_ScreenShake"), 0); if (c.GetCurrentState() == 0 || c.GetCurrentState()->GetScore() != 8) { c.SwitchState(8, false); } if (c.Item_IsWeaponInHand(5, -1)) { c.CharEventManager_OverrideSequence("Axe_Counter_Left", 0); }) // FUNCTION: SHH 0x10b52390
+#endif
 
 
 
 
-
-
-
-
-
-
-
-
-
-	SCRIPT_SEQUENCE_EVENT(seq_Pipe_Counter_Left, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Exit),
-		c.Inventory_EnableOffensive(false, false);) // FUNCTION: SHH 0x10b524c0 // STUB: SHH360 0x82e2ca00
-
-
+#ifdef _XBOX
+	SCRIPT_SEQUENCE_EVENT(seq_Pipe_Counter_Left, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Exit), c.ClearImmunity(0); c.Inventory_EnableOffensive(false, false);) // FUNCTION: SHH360 0x82e2ca00
+#else
+	SCRIPT_SEQUENCE_EVENT(seq_Pipe_Counter_Left, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Exit), c.Inventory_EnableOffensive(false, false);) // FUNCTION: SHH 0x10b524c0
+#endif
 	SCRIPT_SEQUENCE_EVENT(seq_Pipe_Counter_Left, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.BlendFromCommittedState(-1, -1);) // FUNCTION: SHH 0x10b524f0 // FUNCTION: SHH360 0x82e2ca48
-
 
 	SCRIPT_SEQUENCE_EVENT(seq_Pipe_Counter_Left, char_script_Human, TFrameRangeCondition condition(0, 19, -1), ) // FUNCTION: SHH 0x10b52520 // FUNCTION: SHH360 0x82e2ca58
 	SCRIPT_SEQUENCE_EVENT(seq_Pipe_Counter_Left, char_script_Human, TFrameRangeCondition condition(20, 20, 0), if (c.giRandom(1, 10) <= 2) { c.PlayDialogLine("ATL", 0, true, true, 0); }) // FUNCTION: SHH 0x10b52540 // FUNCTION: SHH360 0x82e2ca60
@@ -1345,14 +1363,14 @@ SCRIPT_SEQUENCE_TICK(seq_Pipe_Counter_Left, char_script_Human) // FUNCTION: SHH 
 	if (c.stalkTarget != 0 && c.Sequence_GetTick(0) >= 10) { c.Rotate_FaceTarget(c.stalkTarget, 2000.0f, 0, 0.0f); }
 
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Pipe_Counter_Left)
+SCRIPT_SEQUENCE_INSTANCE(seq_Pipe_Counter_Left) // FUNCTION: SHH360 0x82e32a60
 
 
 
 short sq_idx_Pipe_Counter_Right;
-SCRIPT_SEQUENCE(seq_Pipe_Counter_Right, char_script_Human, "Pipe_Counter_Right", sq_idx_Pipe_Counter_Right) // FUNCTION: SHH 0x10b526b0 // STUB: SHH360 0x82e32ab0
+SCRIPT_SEQUENCE(seq_Pipe_Counter_Right, char_script_Human, "Pipe_Counter_Right", sq_idx_Pipe_Counter_Right) // FUNCTION: SHH 0x10b526b0 // FUNCTION: SHH360 0x82e32ab0
 
-SCRIPT_SEQUENCE_INIT(seq_Pipe_Counter_Right) // FUNCTION: SHH 0x10b52700 // STUB: SHH360 0x82e34b28
+SCRIPT_SEQUENCE_INIT(seq_Pipe_Counter_Right) // FUNCTION: SHH 0x10b52700 // FUNCTION: SHH360 0x82e34b28
 	m_defaultCategory.Set(_sqcat_attack);
 	m_defaultCategory.Set(_sqcat_rightAttack);
 	m_defaultCategory.Set(_sqcat_dodgeAttack);
@@ -1365,26 +1383,26 @@ SCRIPT_SEQUENCE_INIT(seq_Pipe_Counter_Right) // FUNCTION: SHH 0x10b52700 // STUB
 
 SCRIPT_SEQUENCE_EVENTS(seq_Pipe_Counter_Right) // FUNCTION: SHH 0x10b527f0 // FUNCTION: SHH360 0x82e30de8
 	SCRIPT_SEQUENCE_EVENT(seq_Pipe_Counter_Right, char_script_Human, TDummyCondition condition, ) // FUNCTION: SHH 0x10b52ac0 // FUNCTION: SHH360 0x82e2cb68
-	SCRIPT_SEQUENCE_EVENT(seq_Pipe_Counter_Right, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Enter), c.ScriptOnHit(TIDString("OnHit_ScreenShake"), 0); if (c.GetCurrentState() == 0 || c.GetCurrentState()->GetScore() != 8) { c.SwitchState(8, false); } if (c.Item_IsWeaponInHand(5, -1)) { c.CharEventManager_OverrideSequence("Axe_Counter_Right", 0); }) // FUNCTION: SHH 0x10b52ae0 // STUB: SHH360 0x82e30240
+#ifdef _XBOX
+	SCRIPT_SEQUENCE_EVENT(seq_Pipe_Counter_Right, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Enter),
+		if (c.IsCharacterPipeOrder() && c.Target_IsSqCat(57, -1))
+			c.Immunity(4, 0.0f, 0.0f, 0, false, 536870912);
+		c.ScriptOnHit(TIDString("OnHit_ScreenShake"), 0);
+		if (c.GetCurrentState() == 0 || c.GetCurrentState()->GetScore() != 8) { c.SwitchState(8, false); }
+		if (c.Item_IsWeaponInHand(5, -1)) { c.CharEventManager_OverrideSequence("Axe_Counter_Right", 0); }) // FUNCTION: SHH360 0x82e30240
+#else
+	SCRIPT_SEQUENCE_EVENT(seq_Pipe_Counter_Right, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Enter), c.ScriptOnHit(TIDString("OnHit_ScreenShake"), 0); if (c.GetCurrentState() == 0 || c.GetCurrentState()->GetScore() != 8) { c.SwitchState(8, false); } if (c.Item_IsWeaponInHand(5, -1)) { c.CharEventManager_OverrideSequence("Axe_Counter_Right", 0); }) // FUNCTION: SHH 0x10b52ae0
+#endif
 
 
 
 
-
-
-
-
-
-
-
-
-
-	SCRIPT_SEQUENCE_EVENT(seq_Pipe_Counter_Right, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Exit),
-		c.Inventory_EnableOffensive(false, false);) // FUNCTION: SHH 0x10b52c10 // STUB: SHH360 0x82e2cb70
-
-
+#ifdef _XBOX
+	SCRIPT_SEQUENCE_EVENT(seq_Pipe_Counter_Right, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Exit), c.ClearImmunity(0); c.Inventory_EnableOffensive(false, false);) // FUNCTION: SHH360 0x82e2cb70
+#else
+	SCRIPT_SEQUENCE_EVENT(seq_Pipe_Counter_Right, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Exit), c.Inventory_EnableOffensive(false, false);) // FUNCTION: SHH 0x10b52c10
+#endif
 	SCRIPT_SEQUENCE_EVENT(seq_Pipe_Counter_Right, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.BlendFromCommittedState(-1, -1);) // FUNCTION: SHH 0x10b52c40 // FUNCTION: SHH360 0x82e2cbb8
-
 
 	SCRIPT_SEQUENCE_EVENT(seq_Pipe_Counter_Right, char_script_Human, TFrameRangeCondition condition(0, 19, -1), ) // FUNCTION: SHH 0x10b52c70 // FUNCTION: SHH360 0x82e2cbc8
 	SCRIPT_SEQUENCE_EVENT(seq_Pipe_Counter_Right, char_script_Human, TFrameRangeCondition condition(20, 20, 0), if (c.giRandom(1, 10) <= 2) { c.PlayDialogLine("ATL", 0, true, true, 0); }) // FUNCTION: SHH 0x10b52c90 // FUNCTION: SHH360 0x82e2cbd0
@@ -1403,4 +1421,4 @@ SCRIPT_SEQUENCE_TICK(seq_Pipe_Counter_Right, char_script_Human) // FUNCTION: SHH
 	if (c.stalkTarget != 0 && c.Sequence_GetTick(0) >= 10) { c.Rotate_FaceTarget(c.stalkTarget, 2000.0f, 0, 0.0f); }
 
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Pipe_Counter_Right)
+SCRIPT_SEQUENCE_INSTANCE(seq_Pipe_Counter_Right) // FUNCTION: SHH360 0x82e32b18

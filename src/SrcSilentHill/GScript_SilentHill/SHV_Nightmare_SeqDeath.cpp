@@ -8,7 +8,7 @@ short sq_idx_Nightmare_DeathShort;
 
 SCRIPT_SEQUENCE(seq_Nightmare_Death, char_script_Nightmare, "Nightmare_Death", sq_idx_Nightmare_Death) // FUNCTION: SHH 0x10bc78f0 // FUNCTION: SHH360 0x82e897c0
 
-SCRIPT_SEQUENCE_INIT(seq_Nightmare_Death) // FUNCTION: SHH 0x10bc7940 // STUB: SHH360 0x82e893a0
+SCRIPT_SEQUENCE_INIT(seq_Nightmare_Death) // FUNCTION: SHH 0x10bc7940 // FUNCTION: SHH360 0x82e893a0
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 	m_defaultCategory.Set(_sqcat_knockedfacedown);
 	m_defaultCategory.Set(_sqcat_reaction);
@@ -49,14 +49,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_Nightmare_Death) // FUNCTION: SHH 0x10bc7980 // FUNCT
 	SCRIPT_SEQUENCE_EVENT(seq_Nightmare_Death, char_script_Nightmare, TFrameRangeCondition condition(89, -1, -1), ) // FUNCTION: SHH 0x10bc7c80 // FUNCTION: SHH360 0x82e89300
 SCRIPT_SEQUENCE_TICK(seq_Nightmare_Death, char_script_Nightmare) // FUNCTION: SHH 0x10bc7ca0 // FUNCTION: SHH360 0x82e89308
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Nightmare_Death)
+SCRIPT_SEQUENCE_INSTANCE(seq_Nightmare_Death) // FUNCTION: SHH360 0x82e896b8
 
 
 
 
 SCRIPT_SEQUENCE(seq_Nightmare_DeathShort, char_script_Nightmare, "Nightmare_DeathShort", sq_idx_Nightmare_DeathShort) // FUNCTION: SHH 0x10bc7cd0 // FUNCTION: SHH360 0x82e89708
 
-SCRIPT_SEQUENCE_INIT(seq_Nightmare_DeathShort) // FUNCTION: SHH 0x10bc7d20 // STUB: SHH360 0x82e89590
+SCRIPT_SEQUENCE_INIT(seq_Nightmare_DeathShort) // FUNCTION: SHH 0x10bc7d20 // FUNCTION: SHH360 0x82e89590
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 	m_defaultCategory.Set(_sqcat_knockedfacedown);
 	m_defaultCategory.Set(_sqcat_reaction);
@@ -82,4 +82,4 @@ SCRIPT_SEQUENCE_EVENTS(seq_Nightmare_DeathShort) // FUNCTION: SHH 0x10bc7d60 // 
 	SCRIPT_SEQUENCE_EVENT(seq_Nightmare_DeathShort, char_script_Nightmare, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10bc7ef0 // FUNCTION: SHH360 0x82e89390
 SCRIPT_SEQUENCE_TICK(seq_Nightmare_DeathShort, char_script_Nightmare) // FUNCTION: SHH 0x10bc7f10 // FUNCTION: SHH360 0x82e89398
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Nightmare_DeathShort)
+SCRIPT_SEQUENCE_INSTANCE(seq_Nightmare_DeathShort) // FUNCTION: SHH360 0x82e89770

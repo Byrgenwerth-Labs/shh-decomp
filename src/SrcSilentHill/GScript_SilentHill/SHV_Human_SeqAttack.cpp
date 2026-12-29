@@ -12,9 +12,9 @@
 
 
 short sq_idx_Melee_AimBlend;
-SCRIPT_SEQUENCE(seq_Melee_AimBlend, char_script_Human, "Melee_AimBlend", sq_idx_Melee_AimBlend) // FUNCTION: SHH 0x10afd260 // STUB: SHH360 0x82df09f0
+SCRIPT_SEQUENCE(seq_Melee_AimBlend, char_script_Human, "Melee_AimBlend", sq_idx_Melee_AimBlend) // FUNCTION: SHH 0x10afd260 // FUNCTION: SHH360 0x82df09f0
 
-SCRIPT_SEQUENCE_INIT(seq_Melee_AimBlend) // FUNCTION: SHH 0x10afd2b0 // STUB: SHH360 0x82df0568
+SCRIPT_SEQUENCE_INIT(seq_Melee_AimBlend) // FUNCTION: SHH 0x10afd2b0 // FUNCTION: SHH360 0x82df0568
 	m_defaultCategory.Set(_sqcat_stalk);
 	m_defaultCategory.Set(_sqcat_looped);
 
@@ -43,7 +43,7 @@ SCRIPT_SEQUENCE_TICK(seq_Melee_AimBlend, char_script_Human) // FUNCTION: SHH 0x1
 		c.Melee_ResetAimBlendData();
 		c.Melee_UpdateAimBlend();
 	}
-SCRIPT_SEQUENCE_INSTANCE(seq_Melee_AimBlend)
+SCRIPT_SEQUENCE_INSTANCE(seq_Melee_AimBlend) // FUNCTION: SHH360 0x82df0830
 
 
 
@@ -54,9 +54,9 @@ SCRIPT_SEQUENCE_INSTANCE(seq_Melee_AimBlend)
 
 
 short sq_idx_Pistol_AimBlend;
-SCRIPT_SEQUENCE(seq_Pistol_AimBlend, char_script_Human, "Pistol_AimBlend", sq_idx_Pistol_AimBlend) // FUNCTION: SHH 0x10afd4b0 // STUB: SHH360 0x82df0880
+SCRIPT_SEQUENCE(seq_Pistol_AimBlend, char_script_Human, "Pistol_AimBlend", sq_idx_Pistol_AimBlend) // FUNCTION: SHH 0x10afd4b0 // FUNCTION: SHH360 0x82df0880
 
-SCRIPT_SEQUENCE_INIT(seq_Pistol_AimBlend) // FUNCTION: SHH 0x10afd500 // STUB: SHH360 0x82df0680
+SCRIPT_SEQUENCE_INIT(seq_Pistol_AimBlend) // FUNCTION: SHH 0x10afd500 // FUNCTION: SHH360 0x82df0680
 	m_defaultCategory.Set(_sqcat_looped);
 
 	m_animName = "ALX_Pistol_Aim_PoseBlend";
@@ -73,14 +73,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_Pistol_AimBlend) // FUNCTION: SHH 0x10afd540 // FUNCT
 SCRIPT_SEQUENCE_TICK(seq_Pistol_AimBlend, char_script_Human) // FUNCTION: SHH 0x10afd660 // FUNCTION: SHH360 0x82df04a8
 	c.Ranged_UpdateAimBlend();
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Pistol_AimBlend)
+SCRIPT_SEQUENCE_INSTANCE(seq_Pistol_AimBlend) // FUNCTION: SHH360 0x82df08e8
 
 
 
 short sq_idx_Shotgun_AimBlend;
-SCRIPT_SEQUENCE(seq_Shotgun_AimBlend, char_script_Human, "Shotgun_AimBlend", sq_idx_Shotgun_AimBlend) // FUNCTION: SHH 0x10afd690 // STUB: SHH360 0x82df0938
+SCRIPT_SEQUENCE(seq_Shotgun_AimBlend, char_script_Human, "Shotgun_AimBlend", sq_idx_Shotgun_AimBlend) // FUNCTION: SHH 0x10afd690 // FUNCTION: SHH360 0x82df0938
 
-SCRIPT_SEQUENCE_INIT(seq_Shotgun_AimBlend) // FUNCTION: SHH 0x10afd6e0 // STUB: SHH360 0x82df0a58
+SCRIPT_SEQUENCE_INIT(seq_Shotgun_AimBlend) // FUNCTION: SHH 0x10afd6e0 // FUNCTION: SHH360 0x82df0a58
 	m_defaultCategory.Set(_sqcat_looped);
 	m_ScriptBinds.Add(TString("wpnShotgun"));
 	m_ScriptBinds.Add(TString("wpnRifle"));
@@ -99,4 +99,4 @@ SCRIPT_SEQUENCE_EVENTS(seq_Shotgun_AimBlend) // FUNCTION: SHH 0x10afd7c0 // FUNC
 SCRIPT_SEQUENCE_TICK(seq_Shotgun_AimBlend, char_script_Human) // FUNCTION: SHH 0x10afd8e0 // FUNCTION: SHH360 0x82df0530
 	c.Ranged_UpdateAimBlend();
 
-SCRIPT_SEQUENCE_INSTANCE(seq_Shotgun_AimBlend)
+SCRIPT_SEQUENCE_INSTANCE(seq_Shotgun_AimBlend) // FUNCTION: SHH360 0x82df09a0

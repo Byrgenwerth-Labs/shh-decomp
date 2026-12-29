@@ -10,9 +10,9 @@
 
 
 short sq_idx_R4_Hit_High_Front;
-SCRIPT_SEQUENCE(seq_R4_Hit_High_Front, char_script_Human, "R4_Hit_High_Front", sq_idx_R4_Hit_High_Front) // FUNCTION: SHH 0x10b9fe90 // STUB: SHH360 0x82e72678
+SCRIPT_SEQUENCE(seq_R4_Hit_High_Front, char_script_Human, "R4_Hit_High_Front", sq_idx_R4_Hit_High_Front) // FUNCTION: SHH 0x10b9fe90 // FUNCTION: SHH360 0x82e72678
 
-SCRIPT_SEQUENCE_INIT(seq_R4_Hit_High_Front) // FUNCTION: SHH 0x10b9fee0 // STUB: SHH360 0x82e70020
+SCRIPT_SEQUENCE_INIT(seq_R4_Hit_High_Front) // FUNCTION: SHH 0x10b9fee0 // FUNCTION: SHH360 0x82e70020
 	m_defaultCategory.Set(_sqcat_reaction);
 	m_defaultCategory.Set(_sqcat_knockdown);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
@@ -22,7 +22,11 @@ SCRIPT_SEQUENCE_INIT(seq_R4_Hit_High_Front) // FUNCTION: SHH 0x10b9fee0 // STUB:
 
 SCRIPT_SEQUENCE_EVENTS(seq_R4_Hit_High_Front) // FUNCTION: SHH 0x10b9ff30 // FUNCTION: SHH360 0x82e70060
 	SCRIPT_SEQUENCE_EVENT(seq_R4_Hit_High_Front, char_script_Human, TDummyCondition condition, ) // FUNCTION: SHH 0x10ba0340 // FUNCTION: SHH360 0x82e6d698
-	SCRIPT_SEQUENCE_EVENT(seq_R4_Hit_High_Front, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Enter), if (c.GetCharacterClass(0) == 5) { c.Reticule_Disable(); } if (c.Item_IsWeaponInHand(6, -1)) { c.SoundPlay(c.sfxSawStall, 1.0f); } c.bDoNotSetDeathAnimation = true; if (c.AI_GetTargetCharClass() == 14) { c.Phys_EnableMomentumDistance(true, false, 7, 3.0f, 1.0f); } c.bGetUp_InputInvalid = false; c.rGetUp_AnimSpeed = c.Anim_GetSpeed(0); c.SnapFriction();) // FUNCTION: SHH 0x10ba0360 // STUB: SHH360 0x82e6d6a0
+#ifdef _XBOX
+	SCRIPT_SEQUENCE_EVENT(seq_R4_Hit_High_Front, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Enter), if (c.Item_IsWeaponInHand(6, -1)) { c.SoundPlay(c.sfxSawStall, 1.0f); } c.bDoNotSetDeathAnimation = true; if (c.AI_GetTargetCharClass() == 14) { c.Phys_EnableMomentumDistance(true, false, 7, 3.0f, 1.0f); } c.bGetUp_InputInvalid = false; c.rGetUp_AnimSpeed = c.Anim_GetSpeed(0); c.SnapFriction();) // STUB: SHH360 0x82e6d6a0
+#else
+	SCRIPT_SEQUENCE_EVENT(seq_R4_Hit_High_Front, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Enter), if (c.GetCharacterClass(0) == 5) { c.Reticule_Disable(); } if (c.Item_IsWeaponInHand(6, -1)) { c.SoundPlay(c.sfxSawStall, 1.0f); } c.bDoNotSetDeathAnimation = true; if (c.AI_GetTargetCharClass() == 14) { c.Phys_EnableMomentumDistance(true, false, 7, 3.0f, 1.0f); } c.bGetUp_InputInvalid = false; c.rGetUp_AnimSpeed = c.Anim_GetSpeed(0); c.SnapFriction();) // FUNCTION: SHH 0x10ba0360
+#endif
 
 
 
@@ -35,12 +39,19 @@ SCRIPT_SEQUENCE_EVENTS(seq_R4_Hit_High_Front) // FUNCTION: SHH 0x10b9ff30 // FUN
 
 
 
+#ifdef _XBOX
+	SCRIPT_SEQUENCE_EVENT(seq_R4_Hit_High_Front, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Exit),
+		c.bDoNotSetDeathAnimation = false;
+
+		c.Phys_DisableMomentum(); c.bGetUp_InputInvalid = false;) // STUB: SHH360 0x82e6d768
+#else
 	SCRIPT_SEQUENCE_EVENT(seq_R4_Hit_High_Front, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Exit),
 
 		c.Reticule_Enable();
 		c.bDoNotSetDeathAnimation = false;
 
-		c.Phys_DisableMomentum(); c.bGetUp_InputInvalid = false;) // FUNCTION: SHH 0x10ba0420 // STUB: SHH360 0x82e6d768
+		c.Phys_DisableMomentum(); c.bGetUp_InputInvalid = false;) // FUNCTION: SHH 0x10ba0420
+#endif
 	SCRIPT_SEQUENCE_EVENT(seq_R4_Hit_High_Front, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.Blend(sq_idx_OnBack_Idle, 0, 10, false);) // FUNCTION: SHH 0x10ba0460 // FUNCTION: SHH360 0x82e6d7b0
 
 
@@ -71,11 +82,11 @@ SCRIPT_SEQUENCE_EVENTS(seq_R4_Hit_High_Front) // FUNCTION: SHH 0x10b9ff30 // FUN
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_R4_Hit_High_Front, char_script_Human, TFrameRangeCondition condition(30, 35, -1), ) // FUNCTION: SHH 0x10ba0640 // FUNCTION: SHH360 0x82e6d970
-	SCRIPT_SEQUENCE_EVENT(seq_R4_Hit_High_Front, char_script_Human, TFrameRangeCondition condition(36, 36, 0), if (c.gbCommand_WasOn(34, 10, 0, 2) || c.gbCommand_WasOn(6, 10, 0, 2) || c.gbCommand_WasOn(5, 10, 0, 2) || c.gbCommand_WasOn(4, 10, 0, 2) || c.gbCommand_WasOn(24, 10, 0, 2) || c.gbCommand_WasOn(63, 10, 0, 2) || c.gbCommand_WasOn(7, 10, 0, 2)) { c.bGetUp_InputInvalid = true; }) // FUNCTION: SHH 0x10ba0660 // STUB: SHH360 0x82e6d978
+	SCRIPT_SEQUENCE_EVENT(seq_R4_Hit_High_Front, char_script_Human, TFrameRangeCondition condition(36, 36, 0), if (c.gbCommand_WasOn(SCRIPT_COMMAND_ACTION, 10, 0, 2) || c.gbCommand_WasOn(6, 10, 0, 2) || c.gbCommand_WasOn(5, 10, 0, 2) || c.gbCommand_WasOn(4, 10, 0, 2) || c.gbCommand_WasOn(24, 10, 0, 2) || c.gbCommand_WasOn(SCRIPT_COMMAND_RELOAD, 10, 0, 2) || c.gbCommand_WasOn(7, 10, 0, 2)) { c.bGetUp_InputInvalid = true; }) // FUNCTION: SHH 0x10ba0660 // STUB: SHH360 0x82e6d978
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_R4_Hit_High_Front, char_script_Human, TFrameRangeCondition condition(37, 40, -1), ) // FUNCTION: SHH 0x10ba0730 // FUNCTION: SHH360 0x82e6daa8
-	SCRIPT_SEQUENCE_EVENT(seq_R4_Hit_High_Front, char_script_Human, TFrameRangeCondition condition(41, 51, -1), if (!c.bGetUp_InputInvalid && (c.Player_Controlled() && (c.gbCommand_WasOn(34, 15, 0, 2) || c.gbCommand_WasOn(6, 15, 0, 2) || c.gbCommand_WasOn(5, 15, 0, 2) || c.gbCommand_WasOn(4, 15, 0, 2) || c.gbCommand_WasOn(24, 15, 0, 2) || c.gbCommand_WasOn(63, 15, 0, 2) || c.gbCommand_WasOn(7, 15, 0, 2)))) { if (c.Health_GetPoints() > 0.0f) { c.Blend(sq_idx_OnBack_GetUp_Handspring, 0, 10, false); } }) // FUNCTION: SHH 0x10ba0750 // STUB: SHH360 0x82e6dab0
+	SCRIPT_SEQUENCE_EVENT(seq_R4_Hit_High_Front, char_script_Human, TFrameRangeCondition condition(41, 51, -1), if (!c.bGetUp_InputInvalid && (c.Player_Controlled() && (c.gbCommand_WasOn(SCRIPT_COMMAND_ACTION, 15, 0, 2) || c.gbCommand_WasOn(6, 15, 0, 2) || c.gbCommand_WasOn(5, 15, 0, 2) || c.gbCommand_WasOn(4, 15, 0, 2) || c.gbCommand_WasOn(24, 15, 0, 2) || c.gbCommand_WasOn(SCRIPT_COMMAND_RELOAD, 15, 0, 2) || c.gbCommand_WasOn(7, 15, 0, 2)))) { if (c.Health_GetPoints() > 0.0f) { c.Blend(sq_idx_OnBack_GetUp_Handspring, 0, 10, false); } }) // FUNCTION: SHH 0x10ba0750 // STUB: SHH360 0x82e6dab0
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_R4_Hit_High_Front, char_script_Human, TFrameRangeCondition condition(52, -1, -1), if (c.Health_GetPoints() > 0.0) { c.Melee_HandleGetUpSpeed(); } else { if (c.Sequence_GetTick(0) >= 53) { c.bDoNotSetDeathAnimation = false; c.Blend(sq_idx_OnBack_Death, 0, 10, false); } }) // FUNCTION: SHH 0x10ba0860 // STUB: SHH360 0x82e6dc28
@@ -94,9 +105,9 @@ SCRIPT_SEQUENCE_INSTANCE(seq_R4_Hit_High_Front)
 
 
 short sq_idx_R4_Hit_High_Back;
-SCRIPT_SEQUENCE(seq_R4_Hit_High_Back, char_script_Human, "R4_Hit_High_Back", sq_idx_R4_Hit_High_Back) // FUNCTION: SHH 0x10ba08f0 // STUB: SHH360 0x82e71f48
+SCRIPT_SEQUENCE(seq_R4_Hit_High_Back, char_script_Human, "R4_Hit_High_Back", sq_idx_R4_Hit_High_Back) // FUNCTION: SHH 0x10ba08f0 // FUNCTION: SHH360 0x82e71f48
 
-SCRIPT_SEQUENCE_INIT(seq_R4_Hit_High_Back) // FUNCTION: SHH 0x10ba0940 // STUB: SHH360 0x82e70418
+SCRIPT_SEQUENCE_INIT(seq_R4_Hit_High_Back) // FUNCTION: SHH 0x10ba0940 // FUNCTION: SHH360 0x82e70418
 	m_defaultCategory.Set(_sqcat_reaction);
 	m_defaultCategory.Set(_sqcat_knockedfacedown);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
@@ -105,7 +116,11 @@ SCRIPT_SEQUENCE_INIT(seq_R4_Hit_High_Back) // FUNCTION: SHH 0x10ba0940 // STUB: 
 
 SCRIPT_SEQUENCE_EVENTS(seq_R4_Hit_High_Back) // FUNCTION: SHH 0x10ba0980 // FUNCTION: SHH360 0x82e70450
 	SCRIPT_SEQUENCE_EVENT(seq_R4_Hit_High_Back, char_script_Human, TDummyCondition condition, ) // FUNCTION: SHH 0x10ba0e30 // FUNCTION: SHH360 0x82e6dcc0
-	SCRIPT_SEQUENCE_EVENT(seq_R4_Hit_High_Back, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Enter), if (c.Item_IsWeaponInHand(6, -1)) { c.SoundPlay(c.sfxSawStall, 1.0f); } c.bDoNotSetDeathAnimation = true; if (c.GetCharacterClass(0) == 5) { c.Reticule_Disable(); } if (c.AI_GetTargetCharClass() == 14) { c.Phys_EnableMomentumDistance(true, false, 7, 3.0f, 1.0f); } c.SnapFriction();) // FUNCTION: SHH 0x10ba0e50 // STUB: SHH360 0x82e6dcc8
+#ifdef _XBOX
+	SCRIPT_SEQUENCE_EVENT(seq_R4_Hit_High_Back, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Enter), if (c.Item_IsWeaponInHand(6, -1)) { c.SoundPlay(c.sfxSawStall, 1.0f); } c.bDoNotSetDeathAnimation = true; if (c.AI_GetTargetCharClass() == 14) { c.Phys_EnableMomentumDistance(true, false, 7, 3.0f, 1.0f); } c.SnapFriction();) // STUB: SHH360 0x82e6dcc8
+#else
+	SCRIPT_SEQUENCE_EVENT(seq_R4_Hit_High_Back, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Enter), if (c.Item_IsWeaponInHand(6, -1)) { c.SoundPlay(c.sfxSawStall, 1.0f); } c.bDoNotSetDeathAnimation = true; if (c.GetCharacterClass(0) == 5) { c.Reticule_Disable(); } if (c.AI_GetTargetCharClass() == 14) { c.Phys_EnableMomentumDistance(true, false, 7, 3.0f, 1.0f); } c.SnapFriction();) // FUNCTION: SHH 0x10ba0e50
+#endif
 
 
 
@@ -116,12 +131,19 @@ SCRIPT_SEQUENCE_EVENTS(seq_R4_Hit_High_Back) // FUNCTION: SHH 0x10ba0980 // FUNC
 
 
 
+#ifdef _XBOX
+	SCRIPT_SEQUENCE_EVENT(seq_R4_Hit_High_Back, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Exit),
+		c.bDoNotSetDeathAnimation = false;
+
+		c.Phys_DisableMomentum(); c.bGetUp_InputInvalid = false;) // STUB: SHH360 0x82e6dd78
+#else
 	SCRIPT_SEQUENCE_EVENT(seq_R4_Hit_High_Back, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Exit),
 
 		c.Reticule_Enable();
 		c.bDoNotSetDeathAnimation = false;
 
-		c.Phys_DisableMomentum(); c.bGetUp_InputInvalid = false;) // FUNCTION: SHH 0x10ba0ef0 // STUB: SHH360 0x82e6dd78
+		c.Phys_DisableMomentum(); c.bGetUp_InputInvalid = false;) // FUNCTION: SHH 0x10ba0ef0
+#endif
 	SCRIPT_SEQUENCE_EVENT(seq_R4_Hit_High_Back, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.Blend(sq_idx_OnFront_Idle, 0, 10, false);) // FUNCTION: SHH 0x10ba0f30 // FUNCTION: SHH360 0x82e6ddc0
 
 
@@ -144,7 +166,7 @@ SCRIPT_SEQUENCE_EVENTS(seq_R4_Hit_High_Back) // FUNCTION: SHH 0x10ba0980 // FUNC
 	SCRIPT_SEQUENCE_EVENT(seq_R4_Hit_High_Back, char_script_Human, TFrameRangeCondition condition(35, 35, 0), c.SetSqCat(17, true);) // FUNCTION: SHH 0x10ba1080 // FUNCTION: SHH360 0x82e6dee0
 
 	SCRIPT_SEQUENCE_EVENT(seq_R4_Hit_High_Back, char_script_Human, TFrameRangeCondition condition(36, 37, -1), ) // FUNCTION: SHH 0x10ba10b0 // FUNCTION: SHH360 0x82e6def0
-	SCRIPT_SEQUENCE_EVENT(seq_R4_Hit_High_Back, char_script_Human, TFrameRangeCondition condition(38, 38, 0), if (c.gbCommand_WasOn(34, 10, 0, 2) || c.gbCommand_WasOn(6, 10, 0, 2) || c.gbCommand_WasOn(5, 10, 0, 2) || c.gbCommand_WasOn(4, 10, 0, 2) || c.gbCommand_WasOn(24, 10, 0, 2) || c.gbCommand_WasOn(63, 10, 0, 2) || c.gbCommand_WasOn(7, 10, 0, 2)) { c.bGetUp_InputInvalid = true; }) // FUNCTION: SHH 0x10ba10d0 // STUB: SHH360 0x82e6def8
+	SCRIPT_SEQUENCE_EVENT(seq_R4_Hit_High_Back, char_script_Human, TFrameRangeCondition condition(38, 38, 0), if (c.gbCommand_WasOn(SCRIPT_COMMAND_ACTION, 10, 0, 2) || c.gbCommand_WasOn(6, 10, 0, 2) || c.gbCommand_WasOn(5, 10, 0, 2) || c.gbCommand_WasOn(4, 10, 0, 2) || c.gbCommand_WasOn(24, 10, 0, 2) || c.gbCommand_WasOn(SCRIPT_COMMAND_RELOAD, 10, 0, 2) || c.gbCommand_WasOn(7, 10, 0, 2)) { c.bGetUp_InputInvalid = true; }) // FUNCTION: SHH 0x10ba10d0 // STUB: SHH360 0x82e6def8
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_R4_Hit_High_Back, char_script_Human, TFrameRangeCondition condition(39, 41, -1), ) // FUNCTION: SHH 0x10ba11a0 // FUNCTION: SHH360 0x82e6e028
@@ -152,7 +174,7 @@ SCRIPT_SEQUENCE_EVENTS(seq_R4_Hit_High_Back) // FUNCTION: SHH 0x10ba0980 // FUNC
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_R4_Hit_High_Back, char_script_Human, TFrameRangeCondition condition(43, 51, -1), ) // FUNCTION: SHH 0x10ba1200 // FUNCTION: SHH360 0x82e6e080
-	SCRIPT_SEQUENCE_EVENT(seq_R4_Hit_High_Back, char_script_Human, TFrameRangeCondition condition(52, 62, -1), if (!c.bGetUp_InputInvalid && (c.Player_Controlled() && (c.gbCommand_WasOn(34, 15, 0, 2) || c.gbCommand_WasOn(6, 15, 0, 2) || c.gbCommand_WasOn(5, 15, 0, 2) || c.gbCommand_WasOn(4, 15, 0, 2) || c.gbCommand_WasOn(24, 15, 0, 2) || c.gbCommand_WasOn(63, 15, 0, 2) || c.gbCommand_WasOn(7, 15, 0, 2)))) { if (c.Health_GetPoints() > 0.0f) { c.Blend(sq_idx_OnFront_GetUp_Handspring, 0, 10, false); } }) // FUNCTION: SHH 0x10ba1220 // STUB: SHH360 0x82e6e088
+	SCRIPT_SEQUENCE_EVENT(seq_R4_Hit_High_Back, char_script_Human, TFrameRangeCondition condition(52, 62, -1), if (!c.bGetUp_InputInvalid && (c.Player_Controlled() && (c.gbCommand_WasOn(SCRIPT_COMMAND_ACTION, 15, 0, 2) || c.gbCommand_WasOn(6, 15, 0, 2) || c.gbCommand_WasOn(5, 15, 0, 2) || c.gbCommand_WasOn(4, 15, 0, 2) || c.gbCommand_WasOn(24, 15, 0, 2) || c.gbCommand_WasOn(SCRIPT_COMMAND_RELOAD, 15, 0, 2) || c.gbCommand_WasOn(7, 15, 0, 2)))) { if (c.Health_GetPoints() > 0.0f) { c.Blend(sq_idx_OnFront_GetUp_Handspring, 0, 10, false); } }) // FUNCTION: SHH 0x10ba1220 // STUB: SHH360 0x82e6e088
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_R4_Hit_High_Back, char_script_Human, TFrameRangeCondition condition(62, -1, -1), if (c.Health_GetPoints() > 0.0) { c.Melee_HandleGetUpSpeed(); } else { if (c.Sequence_GetTick(0) >= 73) { c.bDoNotSetDeathAnimation = false; c.Blend(sq_idx_OnFront_Death, 0, 10, false); } }) // FUNCTION: SHH 0x10ba1330 // STUB: SHH360 0x82e6e200
@@ -170,9 +192,9 @@ SCRIPT_SEQUENCE_INSTANCE(seq_R4_Hit_High_Back)
 
 
 short sq_idx_R4_Hit_Mid_Front;
-SCRIPT_SEQUENCE(seq_R4_Hit_Mid_Front, char_script_Human, "R4_Hit_Mid_Front", sq_idx_R4_Hit_Mid_Front) // FUNCTION: SHH 0x10ba13c0 // STUB: SHH360 0x82e72000
+SCRIPT_SEQUENCE(seq_R4_Hit_Mid_Front, char_script_Human, "R4_Hit_Mid_Front", sq_idx_R4_Hit_Mid_Front) // FUNCTION: SHH 0x10ba13c0 // FUNCTION: SHH360 0x82e72000
 
-SCRIPT_SEQUENCE_INIT(seq_R4_Hit_Mid_Front) // FUNCTION: SHH 0x10ba1410 // STUB: SHH360 0x82e70898
+SCRIPT_SEQUENCE_INIT(seq_R4_Hit_Mid_Front) // FUNCTION: SHH 0x10ba1410 // FUNCTION: SHH360 0x82e70898
 	m_defaultCategory.Set(_sqcat_reaction);
 	m_defaultCategory.Set(_sqcat_knockdown);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
@@ -209,13 +231,13 @@ SCRIPT_SEQUENCE_EVENTS(seq_R4_Hit_Mid_Front) // FUNCTION: SHH 0x10ba1460 // FUNC
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_R4_Hit_Mid_Front, char_script_Human, TFrameRangeCondition condition(22, 27, -1), ) // FUNCTION: SHH 0x10ba18c0 // FUNCTION: SHH360 0x82e6e3e8
-	SCRIPT_SEQUENCE_EVENT(seq_R4_Hit_Mid_Front, char_script_Human, TFrameRangeCondition condition(28, 28, 0), if (c.gbCommand_WasOn(34, 10, 0, 2) || c.gbCommand_WasOn(6, 10, 0, 2) || c.gbCommand_WasOn(5, 10, 0, 2) || c.gbCommand_WasOn(4, 10, 0, 2) || c.gbCommand_WasOn(24, 10, 0, 2) || c.gbCommand_WasOn(63, 10, 0, 2) || c.gbCommand_WasOn(7, 10, 0, 2)) { c.bGetUp_InputInvalid = true; } c.GroundEffect(TString("bind_root"), true, 4);) // FUNCTION: SHH 0x10ba18e0 // STUB: SHH360 0x82e6e3f0
+	SCRIPT_SEQUENCE_EVENT(seq_R4_Hit_Mid_Front, char_script_Human, TFrameRangeCondition condition(28, 28, 0), if (c.gbCommand_WasOn(SCRIPT_COMMAND_ACTION, 10, 0, 2) || c.gbCommand_WasOn(6, 10, 0, 2) || c.gbCommand_WasOn(5, 10, 0, 2) || c.gbCommand_WasOn(4, 10, 0, 2) || c.gbCommand_WasOn(24, 10, 0, 2) || c.gbCommand_WasOn(SCRIPT_COMMAND_RELOAD, 10, 0, 2) || c.gbCommand_WasOn(7, 10, 0, 2)) { c.bGetUp_InputInvalid = true; } c.GroundEffect(TString("bind_root"), true, 4);) // FUNCTION: SHH 0x10ba18e0 // STUB: SHH360 0x82e6e3f0
 
 
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_R4_Hit_Mid_Front, char_script_Human, TFrameRangeCondition condition(29, 80, -1), ) // FUNCTION: SHH 0x10ba19d0 // FUNCTION: SHH360 0x82e6e540
-	SCRIPT_SEQUENCE_EVENT(seq_R4_Hit_Mid_Front, char_script_Human, TFrameRangeCondition condition(81, 91, -1), if (!c.bGetUp_InputInvalid && (c.Player_Controlled() && (c.gbCommand_WasOn(34, 15, 0, 2) || c.gbCommand_WasOn(6, 15, 0, 2) || c.gbCommand_WasOn(5, 15, 0, 2) || c.gbCommand_WasOn(4, 15, 0, 2) || c.gbCommand_WasOn(24, 15, 0, 2) || c.gbCommand_WasOn(63, 15, 0, 2) || c.gbCommand_WasOn(7, 15, 0, 2)))) { if (c.Health_GetPoints() > 0.0f) { c.Blend(sq_idx_OnBack_GetUp_Handspring, 0, 10, false); } }) // FUNCTION: SHH 0x10ba19f0 // STUB: SHH360 0x82e6e548
+	SCRIPT_SEQUENCE_EVENT(seq_R4_Hit_Mid_Front, char_script_Human, TFrameRangeCondition condition(81, 91, -1), if (!c.bGetUp_InputInvalid && (c.Player_Controlled() && (c.gbCommand_WasOn(SCRIPT_COMMAND_ACTION, 15, 0, 2) || c.gbCommand_WasOn(6, 15, 0, 2) || c.gbCommand_WasOn(5, 15, 0, 2) || c.gbCommand_WasOn(4, 15, 0, 2) || c.gbCommand_WasOn(24, 15, 0, 2) || c.gbCommand_WasOn(SCRIPT_COMMAND_RELOAD, 15, 0, 2) || c.gbCommand_WasOn(7, 15, 0, 2)))) { if (c.Health_GetPoints() > 0.0f) { c.Blend(sq_idx_OnBack_GetUp_Handspring, 0, 10, false); } }) // FUNCTION: SHH 0x10ba19f0 // STUB: SHH360 0x82e6e548
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_R4_Hit_Mid_Front, char_script_Human, TFrameRangeCondition condition(92, -1, -1), if (c.Health_GetPoints() > 0.0) { c.Melee_HandleGetUpSpeed(); } else { if (c.Sequence_GetTick(0) >= 93) { c.bDoNotSetDeathAnimation = false; c.Blend(sq_idx_OnBack_Death, 0, 10, false); } }) // FUNCTION: SHH 0x10ba1b00 // STUB: SHH360 0x82e6e6c0
@@ -234,9 +256,9 @@ SCRIPT_SEQUENCE_INSTANCE(seq_R4_Hit_Mid_Front)
 
 
 short sq_idx_R4_Hit_Low_Front;
-SCRIPT_SEQUENCE(seq_R4_Hit_Low_Front, char_script_Human, "R4_Hit_Low_Front", sq_idx_R4_Hit_Low_Front) // FUNCTION: SHH 0x10ba1b90 // STUB: SHH360 0x82e720b8
+SCRIPT_SEQUENCE(seq_R4_Hit_Low_Front, char_script_Human, "R4_Hit_Low_Front", sq_idx_R4_Hit_Low_Front) // FUNCTION: SHH 0x10ba1b90 // FUNCTION: SHH360 0x82e720b8
 
-SCRIPT_SEQUENCE_INIT(seq_R4_Hit_Low_Front) // FUNCTION: SHH 0x10ba1be0 // STUB: SHH360 0x82e70b70
+SCRIPT_SEQUENCE_INIT(seq_R4_Hit_Low_Front) // FUNCTION: SHH 0x10ba1be0 // FUNCTION: SHH360 0x82e70b70
 	m_defaultCategory.Set(_sqcat_reaction);
 	m_defaultCategory.Set(_sqcat_knockedfacedown);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
@@ -266,7 +288,7 @@ SCRIPT_SEQUENCE_EVENTS(seq_R4_Hit_Low_Front) // FUNCTION: SHH 0x10ba1c20 // FUNC
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_R4_Hit_Low_Front, char_script_Human, TFrameRangeCondition condition(0, 36, -1), ) // FUNCTION: SHH 0x10ba2010 // FUNCTION: SHH360 0x82e6e878
-	SCRIPT_SEQUENCE_EVENT(seq_R4_Hit_Low_Front, char_script_Human, TFrameRangeCondition condition(37, 37, 0), if (c.gbCommand_WasOn(34, 10, 0, 2) || c.gbCommand_WasOn(6, 10, 0, 2) || c.gbCommand_WasOn(5, 10, 0, 2) || c.gbCommand_WasOn(4, 10, 0, 2) || c.gbCommand_WasOn(24, 10, 0, 2) || c.gbCommand_WasOn(63, 10, 0, 2) || c.gbCommand_WasOn(7, 10, 0, 2)) { c.bGetUp_InputInvalid = true; }) // FUNCTION: SHH 0x10ba2030 // STUB: SHH360 0x82e6e880
+	SCRIPT_SEQUENCE_EVENT(seq_R4_Hit_Low_Front, char_script_Human, TFrameRangeCondition condition(37, 37, 0), if (c.gbCommand_WasOn(SCRIPT_COMMAND_ACTION, 10, 0, 2) || c.gbCommand_WasOn(6, 10, 0, 2) || c.gbCommand_WasOn(5, 10, 0, 2) || c.gbCommand_WasOn(4, 10, 0, 2) || c.gbCommand_WasOn(24, 10, 0, 2) || c.gbCommand_WasOn(SCRIPT_COMMAND_RELOAD, 10, 0, 2) || c.gbCommand_WasOn(7, 10, 0, 2)) { c.bGetUp_InputInvalid = true; }) // FUNCTION: SHH 0x10ba2030 // STUB: SHH360 0x82e6e880
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_R4_Hit_Low_Front, char_script_Human, TFrameRangeCondition condition(38, 40, -1), ) // FUNCTION: SHH 0x10ba2100 // FUNCTION: SHH360 0x82e6e9b0
@@ -274,7 +296,7 @@ SCRIPT_SEQUENCE_EVENTS(seq_R4_Hit_Low_Front) // FUNCTION: SHH 0x10ba1c20 // FUNC
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_R4_Hit_Low_Front, char_script_Human, TFrameRangeCondition condition(42, 50, -1), ) // FUNCTION: SHH 0x10ba2160 // FUNCTION: SHH360 0x82e6ea08
-	SCRIPT_SEQUENCE_EVENT(seq_R4_Hit_Low_Front, char_script_Human, TFrameRangeCondition condition(51, 61, -1), if (!c.bGetUp_InputInvalid && (c.Player_Controlled() && (c.gbCommand_WasOn(34, 15, 0, 2) || c.gbCommand_WasOn(6, 15, 0, 2) || c.gbCommand_WasOn(5, 15, 0, 2) || c.gbCommand_WasOn(4, 15, 0, 2) || c.gbCommand_WasOn(24, 15, 0, 2) || c.gbCommand_WasOn(63, 15, 0, 2) || c.gbCommand_WasOn(7, 15, 0, 2)))) { if (c.Health_GetPoints() > 0.0f) { c.Blend(sq_idx_OnFront_GetUp_Handspring, 0, 10, false); } }) // FUNCTION: SHH 0x10ba2180 // STUB: SHH360 0x82e6ea10
+	SCRIPT_SEQUENCE_EVENT(seq_R4_Hit_Low_Front, char_script_Human, TFrameRangeCondition condition(51, 61, -1), if (!c.bGetUp_InputInvalid && (c.Player_Controlled() && (c.gbCommand_WasOn(SCRIPT_COMMAND_ACTION, 15, 0, 2) || c.gbCommand_WasOn(6, 15, 0, 2) || c.gbCommand_WasOn(5, 15, 0, 2) || c.gbCommand_WasOn(4, 15, 0, 2) || c.gbCommand_WasOn(24, 15, 0, 2) || c.gbCommand_WasOn(SCRIPT_COMMAND_RELOAD, 15, 0, 2) || c.gbCommand_WasOn(7, 15, 0, 2)))) { if (c.Health_GetPoints() > 0.0f) { c.Blend(sq_idx_OnFront_GetUp_Handspring, 0, 10, false); } }) // FUNCTION: SHH 0x10ba2180 // STUB: SHH360 0x82e6ea10
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_R4_Hit_Low_Front, char_script_Human, TFrameRangeCondition condition(62, -1, -1), if (c.Health_GetPoints() > 0.0) { c.Melee_HandleGetUpSpeed(); } else { if (c.Sequence_GetTick(0) >= 73) { c.bDoNotSetDeathAnimation = false; c.Blend(sq_idx_OnFront_Death, 0, 10, false); } }) // FUNCTION: SHH 0x10ba2290 // STUB: SHH360 0x82e6eb88
@@ -293,9 +315,9 @@ SCRIPT_SEQUENCE_INSTANCE(seq_R4_Hit_Low_Front)
 
 
 short sq_idx_R4_Hit_Low_Back;
-SCRIPT_SEQUENCE(seq_R4_Hit_Low_Back, char_script_Human, "R4_Hit_Low_Back", sq_idx_R4_Hit_Low_Back) // FUNCTION: SHH 0x10ba2320 // STUB: SHH360 0x82e72170
+SCRIPT_SEQUENCE(seq_R4_Hit_Low_Back, char_script_Human, "R4_Hit_Low_Back", sq_idx_R4_Hit_Low_Back) // FUNCTION: SHH 0x10ba2320 // FUNCTION: SHH360 0x82e72170
 
-SCRIPT_SEQUENCE_INIT(seq_R4_Hit_Low_Back) // FUNCTION: SHH 0x10ba2370 // STUB: SHH360 0x82e70e40
+SCRIPT_SEQUENCE_INIT(seq_R4_Hit_Low_Back) // FUNCTION: SHH 0x10ba2370 // FUNCTION: SHH360 0x82e70e40
 	m_defaultCategory.Set(_sqcat_reaction);
 	m_defaultCategory.Set(_sqcat_knockdown);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
@@ -324,7 +346,7 @@ SCRIPT_SEQUENCE_EVENTS(seq_R4_Hit_Low_Back) // FUNCTION: SHH 0x10ba23b0 // FUNCT
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_R4_Hit_Low_Back, char_script_Human, TFrameRangeCondition condition(0, 33, -1), ) // FUNCTION: SHH 0x10ba27a0 // FUNCTION: SHH360 0x82e6ed40
-	SCRIPT_SEQUENCE_EVENT(seq_R4_Hit_Low_Back, char_script_Human, TFrameRangeCondition condition(34, 34, 0), if (c.gbCommand_WasOn(34, 10, 0, 2) || c.gbCommand_WasOn(6, 10, 0, 2) || c.gbCommand_WasOn(5, 10, 0, 2) || c.gbCommand_WasOn(4, 10, 0, 2) || c.gbCommand_WasOn(24, 10, 0, 2) || c.gbCommand_WasOn(63, 10, 0, 2) || c.gbCommand_WasOn(7, 10, 0, 2)) { c.bGetUp_InputInvalid = true; }) // FUNCTION: SHH 0x10ba27c0 // STUB: SHH360 0x82e6ed48
+	SCRIPT_SEQUENCE_EVENT(seq_R4_Hit_Low_Back, char_script_Human, TFrameRangeCondition condition(34, 34, 0), if (c.gbCommand_WasOn(SCRIPT_COMMAND_ACTION, 10, 0, 2) || c.gbCommand_WasOn(6, 10, 0, 2) || c.gbCommand_WasOn(5, 10, 0, 2) || c.gbCommand_WasOn(4, 10, 0, 2) || c.gbCommand_WasOn(24, 10, 0, 2) || c.gbCommand_WasOn(SCRIPT_COMMAND_RELOAD, 10, 0, 2) || c.gbCommand_WasOn(7, 10, 0, 2)) { c.bGetUp_InputInvalid = true; }) // FUNCTION: SHH 0x10ba27c0 // STUB: SHH360 0x82e6ed48
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_R4_Hit_Low_Back, char_script_Human, TFrameRangeCondition condition(35, 37, -1), ) // FUNCTION: SHH 0x10ba2890 // FUNCTION: SHH360 0x82e6ee78
@@ -332,7 +354,7 @@ SCRIPT_SEQUENCE_EVENTS(seq_R4_Hit_Low_Back) // FUNCTION: SHH 0x10ba23b0 // FUNCT
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_R4_Hit_Low_Back, char_script_Human, TFrameRangeCondition condition(39, 47, -1), ) // FUNCTION: SHH 0x10ba28f0 // FUNCTION: SHH360 0x82e6eed0
-	SCRIPT_SEQUENCE_EVENT(seq_R4_Hit_Low_Back, char_script_Human, TFrameRangeCondition condition(48, 58, -1), if (!c.bGetUp_InputInvalid && (c.Player_Controlled() && (c.gbCommand_WasOn(34, 15, 0, 2) || c.gbCommand_WasOn(6, 15, 0, 2) || c.gbCommand_WasOn(5, 15, 0, 2) || c.gbCommand_WasOn(4, 15, 0, 2) || c.gbCommand_WasOn(24, 15, 0, 2) || c.gbCommand_WasOn(63, 15, 0, 2) || c.gbCommand_WasOn(7, 15, 0, 2)))) { if (c.Health_GetPoints() > 0.0f) { c.Blend(sq_idx_OnBack_GetUp_Handspring, 25, 10, false); } }) // FUNCTION: SHH 0x10ba2910 // STUB: SHH360 0x82e6eed8
+	SCRIPT_SEQUENCE_EVENT(seq_R4_Hit_Low_Back, char_script_Human, TFrameRangeCondition condition(48, 58, -1), if (!c.bGetUp_InputInvalid && (c.Player_Controlled() && (c.gbCommand_WasOn(SCRIPT_COMMAND_ACTION, 15, 0, 2) || c.gbCommand_WasOn(6, 15, 0, 2) || c.gbCommand_WasOn(5, 15, 0, 2) || c.gbCommand_WasOn(4, 15, 0, 2) || c.gbCommand_WasOn(24, 15, 0, 2) || c.gbCommand_WasOn(SCRIPT_COMMAND_RELOAD, 15, 0, 2) || c.gbCommand_WasOn(7, 15, 0, 2)))) { if (c.Health_GetPoints() > 0.0f) { c.Blend(sq_idx_OnBack_GetUp_Handspring, 25, 10, false); } }) // FUNCTION: SHH 0x10ba2910 // STUB: SHH360 0x82e6eed8
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_R4_Hit_Low_Back, char_script_Human, TFrameRangeCondition condition(59, -1, -1), if (c.Health_GetPoints() > 0.0) { c.Melee_HandleGetUpSpeed(); } else { if (c.Sequence_GetTick(0) >= 113) { c.bDoNotSetDeathAnimation = false; c.Blend(sq_idx_OnBack_Death, 0, 10, false); } }) // FUNCTION: SHH 0x10ba2a20 // STUB: SHH360 0x82e6f050
@@ -351,9 +373,9 @@ SCRIPT_SEQUENCE_INSTANCE(seq_R4_Hit_Low_Back)
 
 
 short sq_idx_R4_Hit_Low_Left;
-SCRIPT_SEQUENCE(seq_R4_Hit_Low_Left, char_script_Human, "R4_Hit_Low_Left", sq_idx_R4_Hit_Low_Left) // FUNCTION: SHH 0x10ba2ab0 // STUB: SHH360 0x82e72228
+SCRIPT_SEQUENCE(seq_R4_Hit_Low_Left, char_script_Human, "R4_Hit_Low_Left", sq_idx_R4_Hit_Low_Left) // FUNCTION: SHH 0x10ba2ab0 // FUNCTION: SHH360 0x82e72228
 
-SCRIPT_SEQUENCE_INIT(seq_R4_Hit_Low_Left) // FUNCTION: SHH 0x10ba2b00 // STUB: SHH360 0x82e71110
+SCRIPT_SEQUENCE_INIT(seq_R4_Hit_Low_Left) // FUNCTION: SHH 0x10ba2b00 // FUNCTION: SHH360 0x82e71110
 	m_defaultCategory.Set(_sqcat_reaction);
 	m_defaultCategory.Set(_sqcat_knockdown);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
@@ -381,7 +403,7 @@ SCRIPT_SEQUENCE_EVENTS(seq_R4_Hit_Low_Left) // FUNCTION: SHH 0x10ba2b40 // FUNCT
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_R4_Hit_Low_Left, char_script_Human, TFrameRangeCondition condition(0, 24, -1), ) // FUNCTION: SHH 0x10ba2f20 // FUNCTION: SHH360 0x82e6f1f8
-	SCRIPT_SEQUENCE_EVENT(seq_R4_Hit_Low_Left, char_script_Human, TFrameRangeCondition condition(25, 25, 0), if (c.gbCommand_WasOn(34, 10, 0, 2) || c.gbCommand_WasOn(6, 10, 0, 2) || c.gbCommand_WasOn(5, 10, 0, 2) || c.gbCommand_WasOn(4, 10, 0, 2) || c.gbCommand_WasOn(24, 10, 0, 2) || c.gbCommand_WasOn(63, 10, 0, 2) || c.gbCommand_WasOn(7, 10, 0, 2)) { c.bGetUp_InputInvalid = true; }) // FUNCTION: SHH 0x10ba2f40 // STUB: SHH360 0x82e6f200
+	SCRIPT_SEQUENCE_EVENT(seq_R4_Hit_Low_Left, char_script_Human, TFrameRangeCondition condition(25, 25, 0), if (c.gbCommand_WasOn(SCRIPT_COMMAND_ACTION, 10, 0, 2) || c.gbCommand_WasOn(6, 10, 0, 2) || c.gbCommand_WasOn(5, 10, 0, 2) || c.gbCommand_WasOn(4, 10, 0, 2) || c.gbCommand_WasOn(24, 10, 0, 2) || c.gbCommand_WasOn(SCRIPT_COMMAND_RELOAD, 10, 0, 2) || c.gbCommand_WasOn(7, 10, 0, 2)) { c.bGetUp_InputInvalid = true; }) // FUNCTION: SHH 0x10ba2f40 // STUB: SHH360 0x82e6f200
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_R4_Hit_Low_Left, char_script_Human, TFrameRangeCondition condition(26, 28, -1), ) // FUNCTION: SHH 0x10ba3010 // FUNCTION: SHH360 0x82e6f330
@@ -389,7 +411,7 @@ SCRIPT_SEQUENCE_EVENTS(seq_R4_Hit_Low_Left) // FUNCTION: SHH 0x10ba2b40 // FUNCT
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_R4_Hit_Low_Left, char_script_Human, TFrameRangeCondition condition(30, 38, -1), ) // FUNCTION: SHH 0x10ba3070 // FUNCTION: SHH360 0x82e6f388
-	SCRIPT_SEQUENCE_EVENT(seq_R4_Hit_Low_Left, char_script_Human, TFrameRangeCondition condition(39, 49, -1), if (!c.bGetUp_InputInvalid && (c.Player_Controlled() && (c.gbCommand_WasOn(34, 15, 0, 2) || c.gbCommand_WasOn(6, 15, 0, 2) || c.gbCommand_WasOn(5, 15, 0, 2) || c.gbCommand_WasOn(4, 15, 0, 2) || c.gbCommand_WasOn(24, 15, 0, 2) || c.gbCommand_WasOn(63, 15, 0, 2) || c.gbCommand_WasOn(7, 15, 0, 2)))) { if (c.Health_GetPoints() > 0.0f) { c.Blend(sq_idx_OnBack_GetUp_Handspring, 0, 10, false); } }) // FUNCTION: SHH 0x10ba3090 // STUB: SHH360 0x82e6f390
+	SCRIPT_SEQUENCE_EVENT(seq_R4_Hit_Low_Left, char_script_Human, TFrameRangeCondition condition(39, 49, -1), if (!c.bGetUp_InputInvalid && (c.Player_Controlled() && (c.gbCommand_WasOn(SCRIPT_COMMAND_ACTION, 15, 0, 2) || c.gbCommand_WasOn(6, 15, 0, 2) || c.gbCommand_WasOn(5, 15, 0, 2) || c.gbCommand_WasOn(4, 15, 0, 2) || c.gbCommand_WasOn(24, 15, 0, 2) || c.gbCommand_WasOn(SCRIPT_COMMAND_RELOAD, 15, 0, 2) || c.gbCommand_WasOn(7, 15, 0, 2)))) { if (c.Health_GetPoints() > 0.0f) { c.Blend(sq_idx_OnBack_GetUp_Handspring, 0, 10, false); } }) // FUNCTION: SHH 0x10ba3090 // STUB: SHH360 0x82e6f390
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_R4_Hit_Low_Left, char_script_Human, TFrameRangeCondition condition(50, -1, -1), c.Melee_HandleGetUpSpeed();) // FUNCTION: SHH 0x10ba31a0 // FUNCTION: SHH360 0x82e6f508
@@ -401,9 +423,9 @@ SCRIPT_SEQUENCE_INSTANCE(seq_R4_Hit_Low_Left)
 
 
 short sq_idx_R4_Hit_Low_Right;
-SCRIPT_SEQUENCE(seq_R4_Hit_Low_Right, char_script_Human, "R4_Hit_Low_Right", sq_idx_R4_Hit_Low_Right) // FUNCTION: SHH 0x10ba31f0 // STUB: SHH360 0x82e722e0
+SCRIPT_SEQUENCE(seq_R4_Hit_Low_Right, char_script_Human, "R4_Hit_Low_Right", sq_idx_R4_Hit_Low_Right) // FUNCTION: SHH 0x10ba31f0 // FUNCTION: SHH360 0x82e722e0
 
-SCRIPT_SEQUENCE_INIT(seq_R4_Hit_Low_Right) // FUNCTION: SHH 0x10ba3240 // STUB: SHH360 0x82e713e0
+SCRIPT_SEQUENCE_INIT(seq_R4_Hit_Low_Right) // FUNCTION: SHH 0x10ba3240 // FUNCTION: SHH360 0x82e713e0
 	m_defaultCategory.Set(_sqcat_reaction);
 	m_defaultCategory.Set(_sqcat_knockedfacedown);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
@@ -430,7 +452,7 @@ SCRIPT_SEQUENCE_EVENTS(seq_R4_Hit_Low_Right) // FUNCTION: SHH 0x10ba3280 // FUNC
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_R4_Hit_Low_Right, char_script_Human, TFrameRangeCondition condition(0, 28, -1), ) // FUNCTION: SHH 0x10ba3650 // FUNCTION: SHH360 0x82e6f5f8
-	SCRIPT_SEQUENCE_EVENT(seq_R4_Hit_Low_Right, char_script_Human, TFrameRangeCondition condition(29, 29, 0), if (c.gbCommand_WasOn(34, 10, 0, 2) || c.gbCommand_WasOn(6, 10, 0, 2) || c.gbCommand_WasOn(5, 10, 0, 2) || c.gbCommand_WasOn(4, 10, 0, 2) || c.gbCommand_WasOn(24, 10, 0, 2) || c.gbCommand_WasOn(63, 10, 0, 2) || c.gbCommand_WasOn(7, 10, 0, 2)) { c.bGetUp_InputInvalid = true; }) // FUNCTION: SHH 0x10ba3670 // STUB: SHH360 0x82e6f600
+	SCRIPT_SEQUENCE_EVENT(seq_R4_Hit_Low_Right, char_script_Human, TFrameRangeCondition condition(29, 29, 0), if (c.gbCommand_WasOn(SCRIPT_COMMAND_ACTION, 10, 0, 2) || c.gbCommand_WasOn(6, 10, 0, 2) || c.gbCommand_WasOn(5, 10, 0, 2) || c.gbCommand_WasOn(4, 10, 0, 2) || c.gbCommand_WasOn(24, 10, 0, 2) || c.gbCommand_WasOn(SCRIPT_COMMAND_RELOAD, 10, 0, 2) || c.gbCommand_WasOn(7, 10, 0, 2)) { c.bGetUp_InputInvalid = true; }) // FUNCTION: SHH 0x10ba3670 // STUB: SHH360 0x82e6f600
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_R4_Hit_Low_Right, char_script_Human, TFrameRangeCondition condition(30, 32, -1), ) // FUNCTION: SHH 0x10ba3740 // FUNCTION: SHH360 0x82e6f730
@@ -438,7 +460,7 @@ SCRIPT_SEQUENCE_EVENTS(seq_R4_Hit_Low_Right) // FUNCTION: SHH 0x10ba3280 // FUNC
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_R4_Hit_Low_Right, char_script_Human, TFrameRangeCondition condition(34, 42, -1), ) // FUNCTION: SHH 0x10ba37a0 // FUNCTION: SHH360 0x82e6f788
-	SCRIPT_SEQUENCE_EVENT(seq_R4_Hit_Low_Right, char_script_Human, TFrameRangeCondition condition(43, 53, -1), if (!c.bGetUp_InputInvalid && (c.Player_Controlled() && (c.gbCommand_WasOn(34, 15, 0, 2) || c.gbCommand_WasOn(6, 15, 0, 2) || c.gbCommand_WasOn(5, 15, 0, 2) || c.gbCommand_WasOn(4, 15, 0, 2) || c.gbCommand_WasOn(24, 15, 0, 2) || c.gbCommand_WasOn(63, 15, 0, 2) || c.gbCommand_WasOn(7, 15, 0, 2)))) { if (c.Health_GetPoints() > 0.0f) { c.Blend(sq_idx_OnFront_GetUp_Handspring, 0, 10, false); } }) // FUNCTION: SHH 0x10ba37c0 // STUB: SHH360 0x82e6f790
+	SCRIPT_SEQUENCE_EVENT(seq_R4_Hit_Low_Right, char_script_Human, TFrameRangeCondition condition(43, 53, -1), if (!c.bGetUp_InputInvalid && (c.Player_Controlled() && (c.gbCommand_WasOn(SCRIPT_COMMAND_ACTION, 15, 0, 2) || c.gbCommand_WasOn(6, 15, 0, 2) || c.gbCommand_WasOn(5, 15, 0, 2) || c.gbCommand_WasOn(4, 15, 0, 2) || c.gbCommand_WasOn(24, 15, 0, 2) || c.gbCommand_WasOn(SCRIPT_COMMAND_RELOAD, 15, 0, 2) || c.gbCommand_WasOn(7, 15, 0, 2)))) { if (c.Health_GetPoints() > 0.0f) { c.Blend(sq_idx_OnFront_GetUp_Handspring, 0, 10, false); } }) // FUNCTION: SHH 0x10ba37c0 // STUB: SHH360 0x82e6f790
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_R4_Hit_Low_Right, char_script_Human, TFrameRangeCondition condition(54, -1, -1), c.Melee_HandleGetUpSpeed();) // FUNCTION: SHH 0x10ba38d0 // FUNCTION: SHH360 0x82e6f908
@@ -454,9 +476,9 @@ SCRIPT_SEQUENCE_INSTANCE(seq_R4_Hit_Low_Right)
 
 
 short sq_idx_Death;
-SCRIPT_SEQUENCE(seq_Death, char_script_Human, "Death", sq_idx_Death) // FUNCTION: SHH 0x10ba3920 // STUB: SHH360 0x82e72398
+SCRIPT_SEQUENCE(seq_Death, char_script_Human, "Death", sq_idx_Death) // FUNCTION: SHH 0x10ba3920 // FUNCTION: SHH360 0x82e72398
 
-SCRIPT_SEQUENCE_INIT(seq_Death) // FUNCTION: SHH 0x10ba3970 // STUB: SHH360 0x82e716b0
+SCRIPT_SEQUENCE_INIT(seq_Death) // FUNCTION: SHH 0x10ba3970 // FUNCTION: SHH360 0x82e716b0
 	m_defaultCategory.Set(_sqcat_reaction);
 	m_defaultCategory.Set(_sqcat_knockedfacedown);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
@@ -487,9 +509,9 @@ SCRIPT_SEQUENCE_INSTANCE(seq_Death)
 
 
 short sq_idx_Death_FlopFront;
-SCRIPT_SEQUENCE(seq_Death_FlopFront, char_script_Human, "Death_FlopFront", sq_idx_Death_FlopFront) // FUNCTION: SHH 0x10ba3c50 // STUB: SHH360 0x82e72450
+SCRIPT_SEQUENCE(seq_Death_FlopFront, char_script_Human, "Death_FlopFront", sq_idx_Death_FlopFront) // FUNCTION: SHH 0x10ba3c50 // FUNCTION: SHH360 0x82e72450
 
-SCRIPT_SEQUENCE_INIT(seq_Death_FlopFront) // FUNCTION: SHH 0x10ba3ca0 // STUB: SHH360 0x82e71838
+SCRIPT_SEQUENCE_INIT(seq_Death_FlopFront) // FUNCTION: SHH 0x10ba3ca0 // FUNCTION: SHH360 0x82e71838
 	m_defaultCategory.Set(_sqcat_reaction);
 	m_defaultCategory.Set(_sqcat_knockedfacedown);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
@@ -516,9 +538,9 @@ SCRIPT_SEQUENCE_INSTANCE(seq_Death_FlopFront)
 
 
 short sq_idx_Death_FlopBack;
-SCRIPT_SEQUENCE(seq_Death_FlopBack, char_script_Human, "Death_FlopBack", sq_idx_Death_FlopBack) // FUNCTION: SHH 0x10ba3f80 // STUB: SHH360 0x82e72508
+SCRIPT_SEQUENCE(seq_Death_FlopBack, char_script_Human, "Death_FlopBack", sq_idx_Death_FlopBack) // FUNCTION: SHH 0x10ba3f80 // FUNCTION: SHH360 0x82e72508
 
-SCRIPT_SEQUENCE_INIT(seq_Death_FlopBack) // FUNCTION: SHH 0x10ba3fd0 // STUB: SHH360 0x82e719c0
+SCRIPT_SEQUENCE_INIT(seq_Death_FlopBack) // FUNCTION: SHH 0x10ba3fd0 // FUNCTION: SHH360 0x82e719c0
 	m_defaultCategory.Set(_sqcat_reaction);
 	m_defaultCategory.Set(_sqcat_knockedfacedown);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
@@ -546,9 +568,9 @@ SCRIPT_SEQUENCE_INSTANCE(seq_Death_FlopBack)
 
 
 short sq_idx_R4_ElectricFence_Front;
-SCRIPT_SEQUENCE(seq_R4_ElectricFence_Front, char_script_Human, "R4_ElectricFence_Front", sq_idx_R4_ElectricFence_Front) // FUNCTION: SHH 0x10ba42b0 // STUB: SHH360 0x82e725c0
+SCRIPT_SEQUENCE(seq_R4_ElectricFence_Front, char_script_Human, "R4_ElectricFence_Front", sq_idx_R4_ElectricFence_Front) // FUNCTION: SHH 0x10ba42b0 // FUNCTION: SHH360 0x82e725c0
 
-SCRIPT_SEQUENCE_INIT(seq_R4_ElectricFence_Front) // FUNCTION: SHH 0x10ba4300 // STUB: SHH360 0x82e71b48
+SCRIPT_SEQUENCE_INIT(seq_R4_ElectricFence_Front) // FUNCTION: SHH 0x10ba4300 // FUNCTION: SHH360 0x82e71b48
 	m_defaultCategory.Set(_sqcat_reaction);
 	m_defaultCategory.Set(_sqcat_knockdown);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
@@ -611,7 +633,7 @@ SCRIPT_SEQUENCE_EVENTS(seq_R4_ElectricFence_Front) // FUNCTION: SHH 0x10ba4350 /
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_R4_ElectricFence_Front, char_script_Human, TFrameRangeCondition condition(30, 35, -1), ) // FUNCTION: SHH 0x10ba4b10 // FUNCTION: SHH360 0x82e6fe70
-	SCRIPT_SEQUENCE_EVENT(seq_R4_ElectricFence_Front, char_script_Human, TFrameRangeCondition condition(36, 36, 0), if (c.gbCommand_WasOn(34, 10, 0, 2) || c.gbCommand_WasOn(6, 10, 0, 2) || c.gbCommand_WasOn(5, 10, 0, 2) || c.gbCommand_WasOn(4, 10, 0, 2) || c.gbCommand_WasOn(24, 10, 0, 2) || c.gbCommand_WasOn(63, 10, 0, 2) || c.gbCommand_WasOn(7, 10, 0, 2)) { c.bGetUp_InputInvalid = true; }) // FUNCTION: SHH 0x10ba4b30 // STUB: SHH360 0x82e6fe78
+	SCRIPT_SEQUENCE_EVENT(seq_R4_ElectricFence_Front, char_script_Human, TFrameRangeCondition condition(36, 36, 0), if (c.gbCommand_WasOn(SCRIPT_COMMAND_ACTION, 10, 0, 2) || c.gbCommand_WasOn(6, 10, 0, 2) || c.gbCommand_WasOn(5, 10, 0, 2) || c.gbCommand_WasOn(4, 10, 0, 2) || c.gbCommand_WasOn(24, 10, 0, 2) || c.gbCommand_WasOn(SCRIPT_COMMAND_RELOAD, 10, 0, 2) || c.gbCommand_WasOn(7, 10, 0, 2)) { c.bGetUp_InputInvalid = true; }) // FUNCTION: SHH 0x10ba4b30 // STUB: SHH360 0x82e6fe78
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_R4_ElectricFence_Front, char_script_Human, TFrameRangeCondition condition(37, 52, -1), ) // FUNCTION: SHH 0x10ba4c00 // FUNCTION: SHH360 0x82e6ffa8
