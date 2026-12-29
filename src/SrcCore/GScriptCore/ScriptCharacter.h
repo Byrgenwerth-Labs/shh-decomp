@@ -978,6 +978,9 @@ private:
 	void FindDefaultSequence();
 	void GatherMySequences(TArray<scripting::TSequence *>& sequences);
 public:
+#ifdef _XBOX
+	static void SetCurrentlyEvaluatingSlot(int slot) { s_currentSlot = slot; }
+#endif
 	static int GetCurrentlyEvaluatingSlot() { return s_currentSlot; }
 	scripting::TStyle* GetRemappedSequence(short seqIndex) { return m_remappedAnims.At(seqIndex); }
 	float GetLengthModSpeed() { return m_lengthModSpeed; } void SetLengthModSpeed(float s) { m_lengthModSpeed = s; }

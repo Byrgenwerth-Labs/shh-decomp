@@ -42,7 +42,19 @@ namespace Helpers
 
 		void OutputWarning(const TString& output, unsigned int level) const
 		{
+#ifdef _XBOX
+			if (level < m_WarningLevel && m_pWarning)
+#else
+#ifdef _XBOX
+			if (level < m_WarningLevel && m_pWarning)
+#else
+#ifdef _XBOX
+			if (level < m_WarningLevel && m_pWarning)
+#else
 			if (m_WarningLevel > level && m_pWarning)
+#endif
+#endif
+#endif
 				m_pWarning(output);
 		}
 
@@ -76,7 +88,7 @@ namespace Helpers
 
 
 
-	inline void TScanContext::LogDuplicate(const TString& duplicate) // FUNCTION: SHH 0x10bd4e60 // STUB: SHH360 0x82ea30a8
+	inline void TScanContext::LogDuplicate(const TString& duplicate) // FUNCTION: SHH 0x10bd4e60 // FUNCTION: SHH360 0x82ea30a8
 	{
 		if (m_DuplicateFile.IsEmpty())
 			return;

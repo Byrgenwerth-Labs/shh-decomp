@@ -72,9 +72,9 @@ void ITriggerExecuteScript::Trigger() // FUNCTION: SHH 0x1084c760 // FUNCTION: S
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x1084ca80 ??_GITriggerExecuteScript@@UAEPAXI@Z // FUNCTION: SHH360 0x827721f0
 // FUNCTION: SHH 0x1084ce60 ??_G?$TScriptDefTemplate@UITriggerExecuteScript@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82771eb8
-// FUNCTION: SHH 0x1084cb10 ?CreateInstance@?$TScriptDefTemplate@UITriggerExecuteScript@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x82771de0
+// FUNCTION: SHH 0x1084cb10 ?CreateInstance@?$TScriptDefTemplate@UITriggerExecuteScript@@@@UAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82771de0
 // FUNCTION: SHH 0x1084cc90 ?GetTypeInfo@?$TScriptDefTemplate@UITriggerExecuteScript@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x827720a8
-// FUNCTION: SHH 0x1084ccc0 ?CreateDefaultInstance@?$TScriptDefTemplate@UITriggerExecuteScript@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x827720e0
+// FUNCTION: SHH 0x1084ccc0 ?CreateDefaultInstance@?$TScriptDefTemplate@UITriggerExecuteScript@@@@MAEPAUIInstance@@XZ // FUNCTION: SHH360 0x827720e0
 
 // Inline and compiler-generated functions emitted in this object.
 // FUNCTION: SHH360 0x82771d18 ??1?$TScriptDefTemplate@UITriggerExecuteScript@@@@UAA@XZ

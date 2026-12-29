@@ -319,9 +319,9 @@ void ICinematicLoader::CalculatePoolSize() // FUNCTION: SHH 0x10757870 // FUNCTI
 // FUNCTION: SHH 0x10757de0 ?GetTypeName@ICinematicLoader@@UAEPBDXZ // FUNCTION: SHH360 0x826c3338
 // FUNCTION: SHH 0x10757e00 ?IsEditorType@ICinematicLoader@@UBE_NXZ // FUNCTION: SHH360 0x826c3348
 // FUNCTION: SHH 0x10757e10 ??_EICinematicLoader@@UAEPAXI@Z // FUNCTION: SHH360 0x826c3810
-// FUNCTION: SHH 0x10758570 ?CreateInstance@?$TScriptDefTemplate@UICinematicLoader@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x826c2a90
+// FUNCTION: SHH 0x10758570 ?CreateInstance@?$TScriptDefTemplate@UICinematicLoader@@@@UAEPAUIInstance@@XZ // FUNCTION: SHH360 0x826c2a90
 // FUNCTION: SHH 0x107586f0 ?GetTypeInfo@?$TScriptDefTemplate@UICinematicLoader@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x826c2d18
-// FUNCTION: SHH 0x10758720 ?CreateDefaultInstance@?$TScriptDefTemplate@UICinematicLoader@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x826c3670
+// FUNCTION: SHH 0x10758720 ?CreateDefaultInstance@?$TScriptDefTemplate@UICinematicLoader@@@@MAEPAUIInstance@@XZ // FUNCTION: SHH360 0x826c3670
 // FUNCTION: SHH 0x107588c0 ??_G?$TScriptDefTemplate@UICinematicLoader@@@@UAEPAXI@Z // FUNCTION: SHH360 0x826c2b68
 
 // FUNCTION: SHH 0x10757e50 ?Clear@?$TArray@PAUIStreamedCinematicManager@@@@QAEXXZ // FUNCTION: SHH360 0x826c3008

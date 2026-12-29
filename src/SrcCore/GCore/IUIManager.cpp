@@ -2481,11 +2481,11 @@ template void TArray<_UI::TUITextColor*>::Add<_UI::TUITextColor* const*>(_UI::TU
 template void TArray<_UI::TUIFont*>::SetAllocLength(int);
 template _UI::TUIFont** TArray<_UI::TUIFont*>::Allocate(int);
 template void TArray<_UI::TUIFont*>::Add<_UI::TUIFont* const*>(_UI::TUIFont* const*, _UI::TUIFont* const*);
-// FUNCTION: SHH 0x107e0a30 ?CreateInstance@?$TScriptDefTemplate@UIUIManager@_UI@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x8270a1d8
+// FUNCTION: SHH 0x107e0a30 ?CreateInstance@?$TScriptDefTemplate@UIUIManager@_UI@@@@UAEPAUIInstance@@XZ // FUNCTION: SHH360 0x8270a1d8
 template IInstance* TScriptDefTemplate<_UI::IUIManager>::CreateInstance();
 // FUNCTION: SHH 0x107e0bb0 ?GetTypeInfo@?$TScriptDefTemplate@UIUIManager@_UI@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x8270d960
 template TTypeInfoPrim TScriptDefTemplate<_UI::IUIManager>::GetTypeInfo();
-// FUNCTION: SHH 0x107e0be0 ?CreateDefaultInstance@?$TScriptDefTemplate@UIUIManager@_UI@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x8270a2b0
+// FUNCTION: SHH 0x107e0be0 ?CreateDefaultInstance@?$TScriptDefTemplate@UIUIManager@_UI@@@@MAEPAUIInstance@@XZ // FUNCTION: SHH360 0x8270a2b0
 template IInstance* TScriptDefTemplate<_UI::IUIManager>::CreateDefaultInstance();
 
 // FUNCTION: SHH 0x107d5800 ??_ETUIElement@_UI@@UAEPAXI@Z // FUNCTION: SHH360 0x8270be88
@@ -2508,11 +2508,11 @@ template void ClearAndDelete<TArray<_UI::TUIFont*> >(TArray<_UI::TUIFont*>&);
 
 // FUNCTION: SHH 0x107d6230 ??_EILoadingScreenManager@_UI@@UAEPAXI@Z // FUNCTION: SHH360 0x82710040
 // FUNCTION: SHH 0x107e1120 ??_G?$TScriptDefTemplate@UILoadingScreenManager@_UI@@@@UAEPAXI@Z // FUNCTION: SHH360 0x8270a630
-// FUNCTION: SHH 0x107e0dd0 ?CreateInstance@?$TScriptDefTemplate@UILoadingScreenManager@_UI@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x8270a3f0
+// FUNCTION: SHH 0x107e0dd0 ?CreateInstance@?$TScriptDefTemplate@UILoadingScreenManager@_UI@@@@UAEPAUIInstance@@XZ // FUNCTION: SHH360 0x8270a3f0
 template IInstance* TScriptDefTemplate<_UI::ILoadingScreenManager>::CreateInstance();
 // FUNCTION: SHH 0x107e0f50 ?GetTypeInfo@?$TScriptDefTemplate@UILoadingScreenManager@_UI@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x8270d998
 template TTypeInfoPrim TScriptDefTemplate<_UI::ILoadingScreenManager>::GetTypeInfo();
-// FUNCTION: SHH 0x107e0f80 ?CreateDefaultInstance@?$TScriptDefTemplate@UILoadingScreenManager@_UI@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x8270a4c8
+// FUNCTION: SHH 0x107e0f80 ?CreateDefaultInstance@?$TScriptDefTemplate@UILoadingScreenManager@_UI@@@@MAEPAUIInstance@@XZ // FUNCTION: SHH360 0x8270a4c8
 template IInstance* TScriptDefTemplate<_UI::ILoadingScreenManager>::CreateDefaultInstance();
 // FUNCTION: SHH 0x107e03b0 ??$Serialize@UTUIScreen@_UI@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAUTUIScreen@_UI@@AAUTArchive@@@Z // FUNCTION: SHH360 0x82712d18
 template void TXMLPropertyTextStreamWriter::Serialize<_UI::TUIScreen>(TXMLPropertyFormatter&, char const*, _UI::TUIScreen&, TArchive&);

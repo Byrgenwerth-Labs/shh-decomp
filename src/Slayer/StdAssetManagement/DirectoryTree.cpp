@@ -1,7 +1,7 @@
 #include "DirectoryTree.h"
 #include "../Standard/StdDynArray.hpp"
 #include "../Standard/StdFile.h"
-#include <algorithm>
+#include "StdAlg.h"
 #include <io.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -334,7 +334,11 @@ void PackageSystem::TDirectoryTree::AddDirectory(const TString& inDirectory) // 
 }
 short PackageSystem::TDirectoryTree::FindDirectoryIndex(const TString& inDirectory) const // FUNCTION: SHH 0x10bdff40 // STUB: SHH360 0x82eae0e0
 {
+#ifdef _XBOX
+	const TSubDirPair* pDir = Std::Find(m_dDirectoryMap.Begin(), m_dDirectoryMap.End(), inDirectory);
+#else
 	const TSubDirPair* pDir = std::find(m_dDirectoryMap.Begin(), m_dDirectoryMap.End(), inDirectory);
+#endif
 	if (pDir != m_dDirectoryMap.End())
 		return pDir->m_SubDirIndex;
 	return TInvalidParent;
@@ -356,7 +360,11 @@ bool PackageSystem::TDirectoryTree::BuildSubdirectoryArray(PackageSystem::TAsset
 		else
 			outCount = 0;
 
+#ifdef _XBOX
+		Std::Sort(m_dDirectoryMap.Begin(), m_dDirectoryMap.End());
+#else
 		std::sort(m_dDirectoryMap.Begin(), m_dDirectoryMap.End());
+#endif
 	}
 	else
 		outArray = 0;
@@ -658,3 +666,73 @@ template void TArray<TTreeFileListEntry>::Erase(TTreeFileListEntry*, TTreeFileLi
 // FUNCTION: SHH 0x10be2d30 ?Erase@?$TArray@UTSubDirPair@TDirectoryTree@PackageSystem@@@@QAEXPAUTSubDirPair@TDirectoryTree@PackageSystem@@0@Z // FUNCTION: SHH360 0x82ead2d0
 // FUNCTION: SHH 0x10be3460 ??$MoveOpt@PAUTPathFilePair@Helpers@PackageSystem@@PAU123@@detail@opt@@YAXPAUTPathFilePair@Helpers@PackageSystem@@00U?$IsPODTag@$0A@@01@@Z // FUNCTION: SHH360 0x82eaf1d8
 // FUNCTION: SHH 0x10be3570 ??$MoveOpt@PAUTSubDirPair@TDirectoryTree@PackageSystem@@PAU123@@detail@opt@@YAXPAUTSubDirPair@TDirectoryTree@PackageSystem@@00U?$IsPODTag@$0A@@01@@Z // FUNCTION: SHH360 0x82eaccb8
+
+// Inline and compiler-generated functions emitted in this object.
+// FUNCTION: SHH360 0x82eac220 ??MTSubDirPair@TDirectoryTree@PackageSystem@@QBA_NABU012@@Z
+// FUNCTION: SHH360 0x82eac228 ??0TFileTimePair@Helpers@PackageSystem@@QAA@XZ
+// FUNCTION: SHH360 0x82eac258 ??0TSubDirPair@TDirectoryTree@PackageSystem@@QAA@XZ
+// FUNCTION: SHH360 0x82eac288 ??4TSubdirectory@TAssetTree@PackageSystem@@QAAAAU012@ABU012@@Z
+// FUNCTION: SHH360 0x82eac318 ?Begin@?$TArray@UTSubDirPair@TDirectoryTree@PackageSystem@@@@QBAPBUTSubDirPair@TDirectoryTree@PackageSystem@@XZ
+// FUNCTION: SHH360 0x82eac320 ??0TFileTimePair@Helpers@PackageSystem@@QAA@ABU012@@Z
+// FUNCTION: SHH360 0x82eac368 ??0TSubdirectory@TAssetTree@PackageSystem@@QAA@ABU012@@Z
+// FUNCTION: SHH360 0x82eac3b0 ??0TSubDirPair@TDirectoryTree@PackageSystem@@QAA@ABU012@@Z
+// FUNCTION: SHH360 0x82eac3f8 ?IsPtrType@?$type_utils@UTFileTimePair@Helpers@PackageSystem@@@@SA_NXZ
+// FUNCTION: SHH360 0x82eac400 ?IsInGlobalHeap@?$type_utils@UTFileTimePair@Helpers@PackageSystem@@@@SA_NABUTFileTimePair@Helpers@PackageSystem@@@Z
+// FUNCTION: SHH360 0x82eac408 ?IsPtrType@?$type_utils@UTPathFilePair@Helpers@PackageSystem@@@@SA_NXZ
+// FUNCTION: SHH360 0x82eac410 ?IsInGlobalHeap@?$type_utils@UTPathFilePair@Helpers@PackageSystem@@@@SA_NABUTPathFilePair@Helpers@PackageSystem@@@Z
+// FUNCTION: SHH360 0x82eac418 ?IsPtrType@?$type_utils@UTSubdirectory@TAssetTree@PackageSystem@@@@SA_NXZ
+// FUNCTION: SHH360 0x82eac420 ?IsInGlobalHeap@?$type_utils@UTSubdirectory@TAssetTree@PackageSystem@@@@SA_NABUTSubdirectory@TAssetTree@PackageSystem@@@Z
+// FUNCTION: SHH360 0x82eac428 ?IsPtrType@?$type_utils@UTSubDirPair@TDirectoryTree@PackageSystem@@@@SA_NXZ
+// FUNCTION: SHH360 0x82eac430 ?IsInGlobalHeap@?$type_utils@UTSubDirPair@TDirectoryTree@PackageSystem@@@@SA_NABUTSubDirPair@TDirectoryTree@PackageSystem@@@Z
+// FUNCTION: SHH360 0x82eac4c8 ?Allocate@?$TArray@UTFileTimePair@Helpers@PackageSystem@@@@CAPAUTFileTimePair@Helpers@PackageSystem@@H@Z
+// FUNCTION: SHH360 0x82eac578 ??$_Checked_assign_from_base@PBUTSubDirPair@TDirectoryTree@PackageSystem@@@std@@YAXAAPBUTSubDirPair@TDirectoryTree@PackageSystem@@ABQBU123@@Z
+// FUNCTION: SHH360 0x82eac588 ??$_Checked_base@PBUTSubDirPair@TDirectoryTree@PackageSystem@@@std@@YAPBUTSubDirPair@TDirectoryTree@PackageSystem@@AAPBU123@U_Unchanged_checked_iterator_base_type_tag@0@@Z
+// FUNCTION: SHH360 0x82eac590 ??$_Checked_base@PAUTSubDirPair@TDirectoryTree@PackageSystem@@@std@@YAPAUTSubDirPair@TDirectoryTree@PackageSystem@@AAPAU123@U_Unchanged_checked_iterator_base_type_tag@0@@Z
+// FUNCTION: SHH360 0x82eac598 ??4TFileTimePair@Helpers@PackageSystem@@QAAAAU012@ABU012@@Z
+// FUNCTION: SHH360 0x82eac5e0 ??4TSubDirPair@TDirectoryTree@PackageSystem@@QAAAAU012@ABU012@@Z
+// FUNCTION: SHH360 0x82eac628 ??0?$pair@PAUTSubDirPair@TDirectoryTree@PackageSystem@@PAU123@@std@@QAA@ABQAUTSubDirPair@TDirectoryTree@PackageSystem@@0@Z
+// FUNCTION: SHH360 0x82eac640 ??$placement_new@UTFileTimePair@Helpers@PackageSystem@@U123@@@YAPAUTFileTimePair@Helpers@PackageSystem@@PAXABU012@@Z
+// FUNCTION: SHH360 0x82eac698 ??$placement_new@UTSubdirectory@TAssetTree@PackageSystem@@U123@@@YAPAUTSubdirectory@TAssetTree@PackageSystem@@PAXABU012@@Z
+// FUNCTION: SHH360 0x82eac6f0 ??$placement_new@UTSubDirPair@TDirectoryTree@PackageSystem@@U123@@@YAPAUTSubDirPair@TDirectoryTree@PackageSystem@@PAXABU012@@Z
+// FUNCTION: SHH360 0x82eac748 ??$_Dist_type@PAUTSubDirPair@TDirectoryTree@PackageSystem@@@std@@YAPAHPAUTSubDirPair@TDirectoryTree@PackageSystem@@@Z
+// FUNCTION: SHH360 0x82eac750 ??$_Val_type@PAUTSubDirPair@TDirectoryTree@PackageSystem@@@std@@YAPAUTSubDirPair@TDirectoryTree@PackageSystem@@PAU123@@Z
+// FUNCTION: SHH360 0x82eac880 ??$_Iter_random@PAUTSubDirPair@TDirectoryTree@PackageSystem@@PAU123@@std@@YA?AUrandom_access_iterator_tag@0@ABQAUTSubDirPair@TDirectoryTree@PackageSystem@@0@Z
+// FUNCTION: SHH360 0x82eac888 ??$_Ptr_cat@PAUTSubDirPair@TDirectoryTree@PackageSystem@@PAU123@@std@@YA?AU_Nonscalar_ptr_iterator_tag@0@AAPAUTSubDirPair@TDirectoryTree@PackageSystem@@0@Z
+// FUNCTION: SHH360 0x82eac890 ??$_Copy_backward_opt@PAUTSubDirPair@TDirectoryTree@PackageSystem@@PAU123@Uforward_iterator_tag@std@@@std@@YAPAUTSubDirPair@TDirectoryTree@PackageSystem@@PAU123@00Uforward_iterator_tag@0@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z
+// FUNCTION: SHH360 0x82eac988 ??A?$TArray@UTSubdirectory@TAssetTree@PackageSystem@@@@QAAAAUTSubdirectory@TAssetTree@PackageSystem@@H@Z
+// FUNCTION: SHH360 0x82eac990 ?End@?$TArray@UTSubDirPair@TDirectoryTree@PackageSystem@@@@QBAPBUTSubDirPair@TDirectoryTree@PackageSystem@@XZ
+// FUNCTION: SHH360 0x82eac9a8 ??$_Checked_base@PBUTSubDirPair@TDirectoryTree@PackageSystem@@@std@@YAPBUTSubDirPair@TDirectoryTree@PackageSystem@@AAPBU123@@Z
+// FUNCTION: SHH360 0x82eac9e8 ??$_Checked_base@PAUTSubDirPair@TDirectoryTree@PackageSystem@@@std@@YAPAUTSubDirPair@TDirectoryTree@PackageSystem@@AAPAU123@@Z
+// FUNCTION: SHH360 0x82eac9f0 ??$UninitializedCopyOpt@PAUTFileTimePair@Helpers@PackageSystem@@PAU123@@detail@opt@@YAXPAUTFileTimePair@Helpers@PackageSystem@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82eacb30 ??$UninitializedCopyOpt@PAUTSubdirectory@TAssetTree@PackageSystem@@PAU123@@detail@opt@@YAXPAUTSubdirectory@TAssetTree@PackageSystem@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82eacb98 ??$UninitializedCopyOpt@PAUTSubDirPair@TDirectoryTree@PackageSystem@@PAU123@@detail@opt@@YAXPAUTSubDirPair@TDirectoryTree@PackageSystem@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82eacbf0 ??$MoveOpt@PAUTFileTimePair@Helpers@PackageSystem@@PAU123@@detail@opt@@YAXPAUTFileTimePair@Helpers@PackageSystem@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82eacc50 ??$MoveOpt@PAUTSubdirectory@TAssetTree@PackageSystem@@PAU123@@detail@opt@@YAXPAUTSubdirectory@TAssetTree@PackageSystem@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82eacd18 ??$iter_swap@PAUTSubDirPair@TDirectoryTree@PackageSystem@@PAU123@@std@@YAXPAUTSubDirPair@TDirectoryTree@PackageSystem@@0@Z
+// FUNCTION: SHH360 0x82ead110 ??$UninitializedCopy@PAUTFileTimePair@Helpers@PackageSystem@@PAU123@@opt@@YAXPAUTFileTimePair@Helpers@PackageSystem@@00@Z
+// FUNCTION: SHH360 0x82ead1a0 ?Erase@?$TArray@UTFileTimePair@Helpers@PackageSystem@@@@QAAXPAUTFileTimePair@Helpers@PackageSystem@@0@Z
+// FUNCTION: SHH360 0x82ead270 ??$Move@PAUTFileTimePair@Helpers@PackageSystem@@PAU123@@opt@@YAXPAUTFileTimePair@Helpers@PackageSystem@@00@Z
+// FUNCTION: SHH360 0x82ead3a0 ??$Move@PAUTSubDirPair@TDirectoryTree@PackageSystem@@PAU123@@opt@@YAXPAUTSubDirPair@TDirectoryTree@PackageSystem@@00@Z
+// FUNCTION: SHH360 0x82ead4d8 ?Reset@?$TArray@UTFileTimePair@Helpers@PackageSystem@@@@QAAXXZ
+// FUNCTION: SHH360 0x82ead568 ??$unchecked_copy_backward@PAUTSubDirPair@TDirectoryTree@PackageSystem@@PAU123@@stdext@@YAPAUTSubDirPair@TDirectoryTree@PackageSystem@@PAU123@00@Z
+// FUNCTION: SHH360 0x82ead658 ?MoveToNewBuffer@?$TArray@UTFileTimePair@Helpers@PackageSystem@@@@AAAXXZ
+// FUNCTION: SHH360 0x82ead818 ?SetAllocLength@?$TArray@UTFileTimePair@Helpers@PackageSystem@@@@QAAXH@Z
+// FUNCTION: SHH360 0x82eadb28 ?Reserve@?$TArray@UTFileTimePair@Helpers@PackageSystem@@@@QAAXH@Z
+// FUNCTION: SHH360 0x82eadf00 ??$make_heap@PAUTSubDirPair@TDirectoryTree@PackageSystem@@@std@@YAXPAUTSubDirPair@TDirectoryTree@PackageSystem@@0@Z
+// FUNCTION: SHH360 0x82eae050 ??$pop_heap@PAUTSubDirPair@TDirectoryTree@PackageSystem@@@std@@YAXPAUTSubDirPair@TDirectoryTree@PackageSystem@@0@Z
+// FUNCTION: SHH360 0x82eae070 ??0TPathFilePair@Helpers@PackageSystem@@QAA@XZ
+// FUNCTION: SHH360 0x82eae150 ?Expand@?$TArray@UTFileTimePair@Helpers@PackageSystem@@@@AAAXH@Z
+// FUNCTION: SHH360 0x82eae348 ??$_Insertion_sort@PAUTSubDirPair@TDirectoryTree@PackageSystem@@@std@@YAXPAUTSubDirPair@TDirectoryTree@PackageSystem@@0@Z
+// FUNCTION: SHH360 0x82eae3f8 ?Add@?$TArray@UTFileTimePair@Helpers@PackageSystem@@@@QAAHABUTFileTimePair@Helpers@PackageSystem@@@Z
+// FUNCTION: SHH360 0x82eae728 ??$Add@PBUTFileTimePair@Helpers@PackageSystem@@@?$TArray@UTFileTimePair@Helpers@PackageSystem@@@@QAAXPBUTFileTimePair@Helpers@PackageSystem@@0@Z
+// FUNCTION: SHH360 0x82eae768 ??$sort_heap@PAUTSubDirPair@TDirectoryTree@PackageSystem@@@std@@YAXPAUTSubDirPair@TDirectoryTree@PackageSystem@@0@Z
+// FUNCTION: SHH360 0x82eae770 ?Add@?$TArray@UTFileTimePair@Helpers@PackageSystem@@@@QAAXABU1@@Z
+// FUNCTION: SHH360 0x82eae8e8 ??4?$TArray@UTFileTimePair@Helpers@PackageSystem@@@@QAAAAU0@ABU0@@Z
+// FUNCTION: SHH360 0x82eae978 ??0?$TArray@UTFileTimePair@Helpers@PackageSystem@@@@QAA@ABU0@@Z
+// FUNCTION: SHH360 0x82eae9e8 ??$sort@PAUTSubDirPair@TDirectoryTree@PackageSystem@@@std@@YAXPAUTSubDirPair@TDirectoryTree@PackageSystem@@0@Z
+// FUNCTION: SHH360 0x82eae9f8 ??4TPathFilePair@Helpers@PackageSystem@@QAAAAU012@ABU012@@Z
+// FUNCTION: SHH360 0x82eaed30 ??$Sort@PAUTSubDirPair@TDirectoryTree@PackageSystem@@@Std@@YAXPAUTSubDirPair@TDirectoryTree@PackageSystem@@0@Z
+// FUNCTION: SHH360 0x82eaed40 ??0TPathFilePair@Helpers@PackageSystem@@QAA@ABU012@@Z
+// FUNCTION: SHH360 0x82eaee98 ??$placement_new@UTPathFilePair@Helpers@PackageSystem@@U123@@@YAPAUTPathFilePair@Helpers@PackageSystem@@PAXABU012@@Z
+// FUNCTION: SHH360 0x82eaf100 ??$UninitializedCopyOpt@PAUTPathFilePair@Helpers@PackageSystem@@PAU123@@detail@opt@@YAXPAUTPathFilePair@Helpers@PackageSystem@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82eaf378 ??$Move@PAUTPathFilePair@Helpers@PackageSystem@@PAU123@@opt@@YAXPAUTPathFilePair@Helpers@PackageSystem@@00@Z

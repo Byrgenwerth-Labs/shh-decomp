@@ -322,7 +322,6 @@ void TScriptBindSystem::ExcludeSequences(TArray<unsigned int>* pCategoryArray) /
 	TArray<TString> dAnimNames;
 	int lNumSequences = scripting::TSequenceTable::GetNumSequences();
 	scripting::TSequence** ppSeqTable = scripting::TSequenceTable::GetSequences();
-
 	for (int lSeq = 0; lSeq < lNumSequences; ++lSeq)
 	{
 		scripting::TSequence* pSequence = ppSeqTable[lSeq];
@@ -339,10 +338,8 @@ void TScriptBindSystem::ExcludeSequences(TArray<unsigned int>* pCategoryArray) /
 				}
 			}
 		}
-
 		if (!bExcluded)
 			bExcluded = !CheckScriptBind(pSequence);
-
 		dAnimNames.Clear();
 		scripting::TStyle::GenerateNames(pSequence->GetAnimName(), dAnimNames);
 		for (unsigned int iAnim = 0; iAnim < dAnimNames.Length(); ++iAnim)
@@ -369,14 +366,17 @@ void TScriptBindSystem::ExcludeSequences(TArray<unsigned int>* pCategoryArray) /
 			}
 		}
 	}
-
 	for (int lSeq = 0; lSeq < lNumSequences; ++lSeq)
 	{
 		scripting::TSequence* pSequence = ppSeqTable[lSeq];
 		dAnimNames.Clear();
 		scripting::TStyle::GenerateNames(pSequence->GetAnimName(), dAnimNames);
 		bool bFound = false;
+#ifdef _XBOX
+		bool bWasExcluded = pSequence->IsExcluded(); // R36: the original reads the old flag before clearing it.
+#else
 		bool bWasExcluded = pSequence->m_bExcluded; // QUIRK: Original dead store preserved under /Od.
+#endif
 		pSequence->m_bExcluded = false;
 		for (unsigned int iAnim = 0; iAnim < dAnimNames.Length(); ++iAnim)
 		{
@@ -1071,3 +1071,6 @@ template bool TXMLPropertyArchiveHandler::XML_DeserializeText<TScriptBindSystem>
 // FUNCTION: SHH360 0x827ecd10 ??$Deserialize@UTScriptBindSystem@@@TXMLPropertyTextStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTScriptBindSystem@@PBUTXMLPropNodeLink@@@Z
 // FUNCTION: SHH360 0x827ecd88 ?AddAndGet@?$TArray@UTInteractiveMeshScriptBind@@@@QAAAAUTInteractiveMeshScriptBind@@ABU2@@Z
 // FUNCTION: SHH360 0x827edeb8 ??$Deserialize@UTInteractiveMeshScriptBindsXML@@@TXMLPropertyTextStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTInteractiveMeshScriptBindsXML@@PBUTXMLPropNodeLink@@@Z
+
+// Inline and compiler-generated functions emitted in this object.
+// FUNCTION: SHH360 0x827e9230 ?IsExcluded@TSequence@scripting@@QBA_NXZ

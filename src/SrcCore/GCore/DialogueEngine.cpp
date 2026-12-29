@@ -158,23 +158,23 @@ template <class T> inline T ClampMinimum(T value, T minimum)
 	return value <= minimum ? minimum : value;
 }
 
-void TFeedbackEngine::GetColorStrings(TArray<TColorString>& dStrings, const int max, const float maxElapsed) // FUNCTION: SHH 0x10121850 // STUB: SHH360 0x82278ad8
+void TFeedbackEngine::GetColorStrings(TArray<TColorString>& dStrings, const int max, const float maxElapsed) // FUNCTION: SHH 0x10121850 // FUNCTION: SHH360 0x82278ad8
 {
 	float currentTime = TGO::GetTotalElapsedGameTime();
 	int count = m_dEntries.Length();
 	for (unsigned int i = max == 0 ? 0 : ClampMinimum(count - max, 0); i < count; ++i)
 	{
 		const TFeedbackEntry& entry = m_dEntries[i];
+#ifdef _XBOX
+		if (maxElapsed == 0.0f || entry.m_timeAdded > currentTime - maxElapsed)
+#else
 		if (maxElapsed == 0.0 || currentTime - static_cast<double>(maxElapsed) < entry.m_timeAdded)
+#endif
 		{
 			dStrings.Add(entry.m_colorString);
 		}
 	}
 }
-
-
-
-
 
 
 

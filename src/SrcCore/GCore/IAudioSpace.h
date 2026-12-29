@@ -27,8 +27,10 @@ struct IAudioSpace : public IEntity
 
 protected:
 	TIDString m_ReverbPreset;
+#ifndef _XBOX
 	TArray<TIDString> m_dReverbPresets;
 	bool unk24C;
+#endif
 };
 
 #endif

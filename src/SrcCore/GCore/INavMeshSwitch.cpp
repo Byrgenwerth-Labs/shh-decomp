@@ -491,11 +491,11 @@ template void TArray<INavMeshSwitch::TNavMeshSwitchEvent>::SetAllocLength(int);
 template INavMeshSwitch::TNavMeshSwitchEvent* TArray<INavMeshSwitch::TNavMeshSwitchEvent>::Allocate(int);
 // FUNCTION: SHH 0x106c8760 ??$UninitializedCopy@PAUTNavMeshSwitchEvent@INavMeshSwitch@@PAU12@@opt@@YAXPAUTNavMeshSwitchEvent@INavMeshSwitch@@00@Z // FUNCTION: SHH360 0x8265c0d0
 // FUNCTION: SHH 0x106c8820 ??$MoveOpt@PAUTNavMeshSwitchEvent@INavMeshSwitch@@PAU12@@detail@opt@@YAXPAUTNavMeshSwitchEvent@INavMeshSwitch@@00U?$IsPODTag@$0A@@01@@Z // FUNCTION: SHH360 0x8265c010
-// FUNCTION: SHH 0x106c8910 ?CreateInstance@?$TScriptDefTemplate@UINavMeshSwitch@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x8265a410
+// FUNCTION: SHH 0x106c8910 ?CreateInstance@?$TScriptDefTemplate@UINavMeshSwitch@@@@UAEPAUIInstance@@XZ // FUNCTION: SHH360 0x8265a410
 template IInstance* TScriptDefTemplate<INavMeshSwitch>::CreateInstance();
 // FUNCTION: SHH 0x106c8a90 ?GetTypeInfo@?$TScriptDefTemplate@UINavMeshSwitch@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x8265a710
 template TTypeInfoPrim TScriptDefTemplate<INavMeshSwitch>::GetTypeInfo();
-// FUNCTION: SHH 0x106c8ac0 ?CreateDefaultInstance@?$TScriptDefTemplate@UINavMeshSwitch@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x8265b898
+// FUNCTION: SHH 0x106c8ac0 ?CreateDefaultInstance@?$TScriptDefTemplate@UINavMeshSwitch@@@@MAEPAUIInstance@@XZ // FUNCTION: SHH360 0x8265b898
 template IInstance* TScriptDefTemplate<INavMeshSwitch>::CreateDefaultInstance();
 // FUNCTION: SHH 0x106c8c60 ??_G?$TScriptDefTemplate@UINavMeshSwitch@@@@UAEPAXI@Z // FUNCTION: SHH360 0x8265a4e8
 // FUNCTION: SHH 0x106c69c0 ?Unset@?@@@@QAEXI@Z // STUB: SHH360 0x8265a358

@@ -14,11 +14,11 @@ namespace scripting { struct TSequence; }
 struct TAttackTable;
 struct GSound;
 #include "StdMem_Track.h"
-#include <algorithm>
+#include "StdAlg.h"
 // GLOBAL: SHH 0x11eb3678
 scripting::TScriptCharacterDef* scripting::TScriptCharacterDef::m_scriptDefList;
 #include "ICharacter.h"
-#include "StdTimer.h"
+#include "../GCore/GCoreTimers.h"
 #include "../../Slayer/StdGlobal/EGInterface.h"
 #include "../../Slayer/StdGlobal/StdGlobalResource.h"
 #include "../GCore/GObjects/AI.h"
@@ -561,28 +561,28 @@ void scripting::TScriptCharacter::Tick(float elapsed) // FUNCTION: SHH 0x1119ad4
 
 
 
-
-
-
-
+#ifdef _XBOX
+	ScriptTimer::UpdateElapsed(elapsed);
+#else
 	ScriptTimer::elapsed = elapsed;
-	TTimerManager::PushTimer(__FILE__, __LINE__, "TickScript");
+#endif
+	GCORE_PUSH_TIMER("TickScript");
 	TickScript(elapsed);
-	TTimerManager::PopTimer(__FILE__, __LINE__);
-
-
-
+	GCORE_POP_TIMER();
 	for (int i = 0; i < MaxSequences; ++i)
 	{
+#ifdef _XBOX
+		SetCurrentlyEvaluatingSlot(i);
+#else
 		s_currentSlot = i;
+#endif
 		float slotElapsedRemaining = elapsed;
 		TSequence* seq = 0;
 		while ((seq = GetSeqPtrAtSlot(i)) != 0 && slotElapsedRemaining > 0.0 && !m_frameManagers[i].IsDoneTweeningOut())
 		{
 
-
 			ASSERT(m_frameManagers[i].GetFrame() <= (Float)m_frameManagers[i].GetLastFrame() && m_frameManagers[i].GetFrame() >= 0);
-			TTimerManager::PushTimer(__FILE__, __LINE__, "SequenceTick");
+			GCORE_PUSH_TIMER("SequenceTick");
 			if (m_bEditorTick)
 			{
 				slotElapsedRemaining = m_owner->GetScriptEditorTick();
@@ -597,7 +597,7 @@ void scripting::TScriptCharacter::Tick(float elapsed) // FUNCTION: SHH 0x1119ad4
 
 
 
-			TTimerManager::PopTimer(__FILE__, __LINE__);
+			GCORE_POP_TIMER();
 			ASSERT(m_frameManagers[i].GetFrame() <= (Float)m_frameManagers[i].GetLastFrame() && m_frameManagers[i].GetFrame() >= 0);
 		}
 		if ((seq = GetSeqPtrAtSlot(i)) != 0)
@@ -630,7 +630,11 @@ void scripting::TScriptCharacter::Tick(float elapsed) // FUNCTION: SHH 0x1119ad4
 			m_owner->m_pMesh->UpdateSlotAnimTime(i, seq->GetRemappedAnimationFrame(m_frameManagers[i].GetFrame()), tweening, tweenWeight, m_frameManagers[i].GetEffectiveSpeed() * elapsed);
 		}
 	}
+#ifdef _XBOX
+	SetCurrentlyEvaluatingSlot(-1);
+#else
 	s_currentSlot = -1;
+#endif
 
 	if (m_pendingTransForGrappleReactor.m_shouldTransAfterTick)
 	{
@@ -757,10 +761,6 @@ bool scripting::TScriptCharacter::ExecuteTransition(scripting::TSequence* seq, i
 
 
 
-
-
-
-
 	if (m_sequences[slot])
 	{
 		m_sequences[slot]->OnEvent(this, TAnimEventCondition::Exit);
@@ -845,7 +845,11 @@ void scripting::TScriptCharacter::RemapSequence(short seqIndex, const char* name
 	ASSERT(pSeqIndexStyle);
 	if (!pSeqIndexStyle)
 		return;
+#ifdef _XBOX
+	s->SetType(pSeqIndexStyle->GetType());
+#else
 	s->SetType(pSeqIndexStyle->m_type);
+#endif
 	s->LoadAnimations(names);
 	s->InitializeStyle();
 	if (TAnimationAPI::Anim_GetLength(s->GetAnimRef(0)) < TAnimationAPI::Anim_GetLength(TSequenceTable::GetSequence(seqIndex)->GetStyleData()->GetAnimRef(0)))
@@ -884,15 +888,11 @@ short scripting::TScriptCharacter::GetSeqIndex(scripting::TSequence* seqPtr) con
 
 
 
-
 short scripting::TScriptCharacter::GetOverriddenSeqIndex(scripting::TSequence* seqPtr) const // FUNCTION: SHH 0x1119be30 // FUNCTION: SHH360 0x827f29e0
 {
-
 	if (!seqPtr)
 		return -1;
-
 	TSequence* mySeq = m_mySequences.At(seqPtr->GetSeqIndex()).GetSequence();
-
 	if (mySeq == seqPtr || !mySeq)
 		return -1;
 
@@ -970,18 +970,18 @@ void scripting::TScriptCharacter::AddState(scripting::TScriptState* state) // FU
 
 
 
-
-
 namespace scripting { namespace {
 struct TScoreSort
 {
 	bool operator()(TScriptState*& p1, TScriptState*& p2) { return p1->GetScore() > p2->GetScore(); }
 }; } }
 void scripting::TScriptCharacter::SortStates() { // FUNCTION: SHH 0x1119c0d0 // FUNCTION: SHH360 0x827f8fb0
+#ifdef _XBOX
+	Std::Sort(m_states.Begin(), m_states.End(), TScoreSort());
+#else
 	std::sort(m_states.Begin(), m_states.End(), TScoreSort());
+#endif
 }
-
-
 void scripting::TScriptCharacter::GatherMySequences(TArray<scripting::TSequence *>& sequences) // FUNCTION: SHH 0x1119c170 // FUNCTION: SHH360 0x827f73a8
 {
 	int numSequences = TSequenceTable::GetNumSequences();
@@ -1506,3 +1506,25 @@ template void TArray<scripting::TStyle*>::OnHeapReset();
 // FUNCTION: SHH360 0x827f8f98 ??$placement_new@UTStickyCapsule@scripting@@U12@@@YAPAUTStickyCapsule@scripting@@PAXABU01@@Z
 // FUNCTION: SHH360 0x827f9000 ??$UninitializedCopyOpt@PAUTStickyCapsule@scripting@@PAU12@@detail@opt@@YAXPAUTStickyCapsule@scripting@@00U?$IsPODTag@$0A@@01@@Z
 // FUNCTION: SHH360 0x827f91c8 ??$Move@PAUTStickyCapsule@scripting@@PAU12@@opt@@YAXPAUTStickyCapsule@scripting@@00@Z
+
+// Inline and compiler-generated functions emitted in this object.
+// FUNCTION: SHH360 0x827efe88 ?GetType@TStyle@scripting@@QAAHXZ
+// FUNCTION: SHH360 0x827f00e8 ?SetCurrentlyEvaluatingSlot@TScriptCharacter@scripting@@SAXH@Z
+// FUNCTION: SHH360 0x827f01b0 ?UpdateElapsed@ScriptTimer@@SAXM@Z
+// FUNCTION: SHH360 0x827f0590 ??RTScoreSort@?A0xf89a5b5b@scripting@@QAA_NAAPAUTScriptState@2@0@Z
+// FUNCTION: SHH360 0x827f1650 ??$_Push_heap@PAPAUTScriptState@scripting@@HPAU12@UTScoreSort@?A0xf89a5b5b@2@@std@@YAXPAPAUTScriptState@scripting@@HHPAU12@UTScoreSort@?A0xf89a5b5b@2@@Z
+// FUNCTION: SHH360 0x827f2110 ??$_Med3@PAPAUTScriptState@scripting@@UTScoreSort@?A0xf89a5b5b@2@@std@@YAXPAPAUTScriptState@scripting@@00UTScoreSort@?A0xf89a5b5b@2@@Z
+// FUNCTION: SHH360 0x827f21b0 ??$_Adjust_heap@PAPAUTScriptState@scripting@@HPAU12@UTScoreSort@?A0xf89a5b5b@2@@std@@YAXPAPAUTScriptState@scripting@@HHPAU12@UTScoreSort@?A0xf89a5b5b@2@@Z
+// FUNCTION: SHH360 0x827f2280 ??$_Pop_heap@PAPAUTScriptState@scripting@@HPAU12@UTScoreSort@?A0xf89a5b5b@2@@std@@YAXPAPAUTScriptState@scripting@@00PAU12@UTScoreSort@?A0xf89a5b5b@2@PAH@Z
+// FUNCTION: SHH360 0x827f4448 ??$_Median@PAPAUTScriptState@scripting@@UTScoreSort@?A0xf89a5b5b@2@@std@@YAXPAPAUTScriptState@scripting@@00UTScoreSort@?A0xf89a5b5b@2@@Z
+// FUNCTION: SHH360 0x827f44f0 ??$_Make_heap@PAPAUTScriptState@scripting@@HPAU12@UTScoreSort@?A0xf89a5b5b@2@@std@@YAXPAPAUTScriptState@scripting@@0UTScoreSort@?A0xf89a5b5b@2@PAH0@Z
+// FUNCTION: SHH360 0x827f4578 ??$_Pop_heap_0@PAPAUTScriptState@scripting@@PAU12@UTScoreSort@?A0xf89a5b5b@2@@std@@YAXPAPAUTScriptState@scripting@@0UTScoreSort@?A0xf89a5b5b@2@0@Z
+// FUNCTION: SHH360 0x827f5e60 ??$_Unguarded_partition@PAPAUTScriptState@scripting@@UTScoreSort@?A0xf89a5b5b@2@@std@@YA?AU?$pair@PAPAUTScriptState@scripting@@PAPAU12@@0@PAPAUTScriptState@scripting@@0UTScoreSort@?A0xf89a5b5b@3@@Z
+// FUNCTION: SHH360 0x827f6108 ??$make_heap@PAPAUTScriptState@scripting@@UTScoreSort@?A0xf89a5b5b@2@@std@@YAXPAPAUTScriptState@scripting@@0UTScoreSort@?A0xf89a5b5b@2@@Z
+// FUNCTION: SHH360 0x827f6128 ??$_Insertion_sort@PAPAUTScriptState@scripting@@UTScoreSort@?A0xf89a5b5b@2@@std@@YAXPAPAUTScriptState@scripting@@0UTScoreSort@?A0xf89a5b5b@2@@Z
+// FUNCTION: SHH360 0x827f6210 ??$pop_heap@PAPAUTScriptState@scripting@@UTScoreSort@?A0xf89a5b5b@2@@std@@YAXPAPAUTScriptState@scripting@@0UTScoreSort@?A0xf89a5b5b@2@@Z
+// FUNCTION: SHH360 0x827f7278 ??$_Sort_heap@PAPAUTScriptState@scripting@@UTScoreSort@?A0xf89a5b5b@2@@std@@YAXPAPAUTScriptState@scripting@@0UTScoreSort@?A0xf89a5b5b@2@@Z
+// FUNCTION: SHH360 0x827f7898 ??$sort_heap@PAPAUTScriptState@scripting@@UTScoreSort@?A0xf89a5b5b@2@@std@@YAXPAPAUTScriptState@scripting@@0UTScoreSort@?A0xf89a5b5b@2@@Z
+// FUNCTION: SHH360 0x827f8468 ??$_Sort@PAPAUTScriptState@scripting@@HUTScoreSort@?A0xf89a5b5b@2@@std@@YAXPAPAUTScriptState@scripting@@0HUTScoreSort@?A0xf89a5b5b@2@@Z
+// FUNCTION: SHH360 0x827f8ce0 ??$sort@PAPAUTScriptState@scripting@@UTScoreSort@?A0xf89a5b5b@2@@std@@YAXPAPAUTScriptState@scripting@@0UTScoreSort@?A0xf89a5b5b@2@@Z
+// FUNCTION: SHH360 0x827f8dd8 ??$Sort@PAPAUTScriptState@scripting@@UTScoreSort@?A0xf89a5b5b@2@@Std@@YAXPAPAUTScriptState@scripting@@0UTScoreSort@?A0xf89a5b5b@2@@Z

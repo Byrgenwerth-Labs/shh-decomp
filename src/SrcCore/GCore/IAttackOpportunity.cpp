@@ -341,9 +341,9 @@ const char* IAttackOpportunity::SlayEd_QueryDrawSpriteID() // FUNCTION: SHH 0x10
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x106beb80 ??_GIAttackOpportunity@@UAEPAXI@Z // FUNCTION: SHH360 0x826555b0
 // FUNCTION: SHH 0x106befd0 ??_E?$TScriptDefTemplate@UIAttackOpportunity@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82655208
-// FUNCTION: SHH 0x106bec80 ?CreateInstance@?$TScriptDefTemplate@UIAttackOpportunity@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x82655130
+// FUNCTION: SHH 0x106bec80 ?CreateInstance@?$TScriptDefTemplate@UIAttackOpportunity@@@@UAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82655130
 // FUNCTION: SHH 0x106bee00 ?GetTypeInfo@?$TScriptDefTemplate@UIAttackOpportunity@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82655470
-// FUNCTION: SHH 0x106bee30 ?CreateDefaultInstance@?$TScriptDefTemplate@UIAttackOpportunity@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x826554a8
+// FUNCTION: SHH 0x106bee30 ?CreateDefaultInstance@?$TScriptDefTemplate@UIAttackOpportunity@@@@MAEPAUIInstance@@XZ // FUNCTION: SHH360 0x826554a8
 
 // FUNCTION: SHH 0x106bebc0 ??$Prop_AddInstPtr@UIAIHintRegion@@@TScriptDef@@QAEPAUTProperty@@PBDAAU?$IInstancePtr@UIAIHintRegion@@@@G@Z // FUNCTION: SHH360 0x82655d50
 template TProperty* TScriptDef::Prop_AddInstPtr<IAIHintRegion>(const char*, IInstancePtr<IAIHintRegion>&, unsigned short);

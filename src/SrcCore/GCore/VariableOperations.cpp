@@ -600,17 +600,17 @@ template void TControllerItemInterface<TTestVariableController>::Destructor(void
 template TUpdateVariableController* TControllerItemInterface<TUpdateVariableController>::Constructor();
 // FUNCTION: SHH 0x10256510 ?Constructor@?$TControllerItemInterface@UTTestVariableController@@@@SAPAUTTestVariableController@@XZ // FUNCTION: SHH360 0x82348848
 template TTestVariableController* TControllerItemInterface<TTestVariableController>::Constructor();
-// FUNCTION: SHH 0x10256920 ?CreateInstance@?$TScriptDefTemplate@UIVariableTest@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x82347e80
+// FUNCTION: SHH 0x10256920 ?CreateInstance@?$TScriptDefTemplate@UIVariableTest@@@@UAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82347e80
 template IInstance* TScriptDefTemplate<IVariableTest>::CreateInstance();
 // FUNCTION: SHH 0x10256aa0 ?GetTypeInfo@?$TScriptDefTemplate@UIVariableTest@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82348510
 template TTypeInfoPrim TScriptDefTemplate<IVariableTest>::GetTypeInfo();
-// FUNCTION: SHH 0x10256ad0 ?CreateDefaultInstance@?$TScriptDefTemplate@UIVariableTest@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82349308
+// FUNCTION: SHH 0x10256ad0 ?CreateDefaultInstance@?$TScriptDefTemplate@UIVariableTest@@@@MAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82349308
 template IInstance* TScriptDefTemplate<IVariableTest>::CreateDefaultInstance();
-// FUNCTION: SHH 0x10256e90 ?CreateInstance@?$TScriptDefTemplate@UIVariableUpdate@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x82347fb0
+// FUNCTION: SHH 0x10256e90 ?CreateInstance@?$TScriptDefTemplate@UIVariableUpdate@@@@UAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82347fb0
 template IInstance* TScriptDefTemplate<IVariableUpdate>::CreateInstance();
 // FUNCTION: SHH 0x10257010 ?GetTypeInfo@?$TScriptDefTemplate@UIVariableUpdate@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82348548
 template TTypeInfoPrim TScriptDefTemplate<IVariableUpdate>::GetTypeInfo();
-// FUNCTION: SHH 0x10257040 ?CreateDefaultInstance@?$TScriptDefTemplate@UIVariableUpdate@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82349838
+// FUNCTION: SHH 0x10257040 ?CreateDefaultInstance@?$TScriptDefTemplate@UIVariableUpdate@@@@MAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82349838
 template IInstance* TScriptDefTemplate<IVariableUpdate>::CreateDefaultInstance();
 
 // Inline and compiler-generated functions emitted in this object.

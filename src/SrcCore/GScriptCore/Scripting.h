@@ -294,9 +294,17 @@ struct TFrameRangeCondition
 	void SetSeqEnd(float);
 	float GetSeqStart() const;
 	float GetSeqEnd() const;
+#ifdef _XBOX
+	void SetMiniTween(bool t) { m_miniTween = t; }
+#else
 	void SetMiniTween(bool t);
+#endif
 	bool IsMiniTween() const { return m_miniTween; }
+#ifdef _XBOX
+	void SetLinker(bool t) { m_linker = t; }
+#else
 	void SetLinker(bool t);
+#endif
 	bool IsLinker() const { return m_linker; }
 	void SetupBounds();
 	int m_durationFrame;
@@ -445,9 +453,17 @@ struct TSequence
 	float GetMiniTweenWeight(float seqFrame) const;
 	void SetLengthModBegin(int b) { m_lengthModBegin = b; }
 	int GetLengthModBegin() { return m_lengthModBegin; }
+#ifdef _XBOX
+	void SetLengthModEnd(int e) { m_lengthModEnd = e; }
+#else
 	void SetLengthModEnd(int e);
+#endif
 	int GetLengthModEnd() { return m_lengthModEnd; }
+#ifdef _XBOX
+	void SetLengthModMin(int m) { m_lengthModMin = m; }
+#else
 	void SetLengthModMin(int m);
+#endif
 	int GetLengthModMin() { return m_lengthModMin; }
 	static scripting::TSequence* GetSequenceList() { return m_sequenceList; }
 	scripting::TSequence* GetNext() { return m_next; }
@@ -489,7 +505,11 @@ protected:
 	bool m_eventsInitialized;
 	TBitField<96> m_defaultCategory;
 	TArray<TString> m_ScriptBinds;
+#ifdef _XBOX
+	void SetNextJumpDur(int dur) { m_nextJumpDur = dur; }
+#else
 	void SetNextJumpDur(int dur);
+#endif
 	int GetNextJumpDur() { return m_nextJumpDur; }
 private:
 	void SortEvents();

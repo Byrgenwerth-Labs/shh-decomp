@@ -2089,11 +2089,10 @@ TConsoleDebugDisplayUserInterface::TConsoleDebugDisplayUserInterface() // FUNCTI
 }
 
 
-void TConsoleDebugDisplayUserInterface::DrawDebugInfo(const TRectangle& rcArea, const TVector2& vTextExtent) // FUNCTION: SHH 0x101652a0 // STUB: SHH360 0x82299380
+void TConsoleDebugDisplayUserInterface::DrawDebugInfo(const TRectangle& rcArea, const TVector2& vTextExtent) // FUNCTION: SHH 0x101652a0 // FUNCTION: SHH360 0x82299380
 {
 	_UI::IUIManager* pManager = _UI::IUIManager::Instance();
 	TVector2 vOffset(0.0f, 0.0f);
-
 	TString currentScreen("Current Screen: %s", pManager->GetScreenList()->GetCurrentScreen()->GetName().ToCharPtr());
 	IStandard->base.pIF->lpConsole->DrawDebugString(m_hDbgWnd, currentScreen.GetBufPtr(), vOffset, TColor(255, 255, 255, 255), DBGALIGN_LEFT);
 	vOffset.y += vTextExtent.y;
@@ -2102,7 +2101,6 @@ void TConsoleDebugDisplayUserInterface::DrawDebugInfo(const TRectangle& rcArea, 
 		IStandard->base.pIF->lpConsole->DrawDebugString(m_hDbgWnd, "MANAGER IS DISABLED", vOffset, TColor(255, 255, 0, 0), DBGALIGN_LEFT);
 		vOffset.y += vTextExtent.y;
 	}
-
 	IStandard->base.pIF->lpConsole->DrawDebugString(m_hDbgWnd, "[---Input---]", vOffset, TColor(255, 170, 221, 170), DBGALIGN_LEFT);
 	vOffset.y += vTextExtent.y;
 	if (_UI::TUIControllerInputListener::IsInputDisabled())
@@ -2110,14 +2108,17 @@ void TConsoleDebugDisplayUserInterface::DrawDebugInfo(const TRectangle& rcArea, 
 		IStandard->base.pIF->lpConsole->DrawDebugString(m_hDbgWnd, "INPUT DISABLED", vOffset, TColor(255, 255, 0, 0), DBGALIGN_LEFT);
 		vOffset.y += vTextExtent.y;
 	}
-
 	TString currentInputFocus("Current Focus: %s", pManager->GetScreenList()->GetCurrentScreen()->GetCurrentInputFocus().ToCharPtr());
 	IStandard->base.pIF->lpConsole->DrawDebugString(m_hDbgWnd, currentInputFocus.GetBufPtr(), vOffset, TColor(255, 255, 255, 255), DBGALIGN_LEFT);
 	vOffset.y += vTextExtent.y;
 	TString timeSinceLastScan("Time Since Last Input: %f", _UI::TUIControllerInputListener::GetTimeSinceLastScan());
 	IStandard->base.pIF->lpConsole->DrawDebugString(m_hDbgWnd, timeSinceLastScan.GetBufPtr(), vOffset, TColor(255, 255, 255, 255), DBGALIGN_LEFT);
 	vOffset.y += vTextExtent.y;
+#ifdef _XBOX
+	if (_UI::TUIControllerInputListener::GetLastValidCommand() != -1)
+#else
 	if (_UI::TUIControllerInputListener::GetLastValidCommand() != 93)
+#endif
 	{
 		TString lastCommand("Last Command: %s", GetInpuCommandsStringArray()[_UI::TUIControllerInputListener::GetLastValidCommand()]);
 		IStandard->base.pIF->lpConsole->DrawDebugString(m_hDbgWnd, lastCommand.GetBufPtr(), vOffset, TColor(255, 255, 255, 255), DBGALIGN_LEFT);
@@ -2128,7 +2129,6 @@ void TConsoleDebugDisplayUserInterface::DrawDebugInfo(const TRectangle& rcArea, 
 		IStandard->base.pIF->lpConsole->DrawDebugString(m_hDbgWnd, "Last Command: None", vOffset, TColor(255, 255, 255, 255), DBGALIGN_LEFT);
 		vOffset.y += vTextExtent.y;
 	}
-
 	IStandard->base.pIF->lpConsole->DrawDebugString(m_hDbgWnd, "[---Watch Screen Item---]", vOffset, TColor(255, 170, 221, 170), DBGALIGN_LEFT);
 	vOffset.y += vTextExtent.y;
 	if (IStandard->base.pIF->pDynamicParams->debugWatchScreenItem.IsEmpty())
@@ -3117,7 +3117,7 @@ void TConsoleDebugDisplaySleep::Tick(float elapsed) // FUNCTION: SHH 0x1016a430 
 
 
 
-TConsoleDebugDisplayTimer::TConsoleDebugDisplayTimer() // FUNCTION: SHH 0x1016a5f0 // STUB: SHH360 0x822b0600
+TConsoleDebugDisplayTimer::TConsoleDebugDisplayTimer() // FUNCTION: SHH 0x1016a5f0 // FUNCTION: SHH360 0x822b0600
 {
 	s_pGlobal = this;
 	m_expandIndex = 0;
@@ -3220,7 +3220,7 @@ void FastTimerString(char* buffer, float time, int count, const char* string, bo
 
 }
 
-void TConsoleDebugDisplayTimer::PostRender() // FUNCTION: SHH 0x1016a980 // Verify the bar renderer arguments and array accessor expansion. // STUB: SHH360 0x822b08a8
+void TConsoleDebugDisplayTimer::PostRender() // FUNCTION: SHH 0x1016a980 // Verify the bar renderer arguments and array accessor expansion. // FUNCTION: SHH360 0x822b08a8
 {
 
 
@@ -3460,11 +3460,15 @@ void TConsoleDebugDisplayTimer::DrawTimer(const TRectangle& rcArea, TVector2& vO
 }
 
 
-void TConsoleDebugDisplayTimer::LoadBudgets() // FUNCTION: SHH 0x1016bfd0 // STUB: SHH360 0x82299ea8
+void TConsoleDebugDisplayTimer::LoadBudgets() // FUNCTION: SHH 0x1016bfd0 // FUNCTION: SHH360 0x82299ea8
 {
 	m_budgetLoaded = true;
 	MemSet(m_budget, 0, sizeof(m_budget));
+#ifdef _XBOX
+	const char* pBudgetName = "PerfBudget_Xbox.txt";
+#else
 	const char* pBudgetName = "PerfBudget_PC.txt";
+#endif
 	if (StdFile::Exists(TFileName(pBudgetName).GetFilePath(), false))
 	{
 		TTextReaderParams params(":=", "'\"", " \t", "#");
@@ -3479,7 +3483,7 @@ void TConsoleDebugDisplayTimer::LoadBudgets() // FUNCTION: SHH 0x1016bfd0 // STU
 					const char* pFirst = reader.GetLineString(i, 0);
 					const char* pSecond = reader.GetLineString(i, 1);
 					bool found = false;
-					for (int j = 0; j < 16; ++j)
+					for (int j = 0; j < TimerGroupCount; ++j)
 					{
 						if (!StrICmp(pFirst, TTimerManager::CategoryEnumName((ETimerGroup)j)))
 						{
@@ -3511,7 +3515,7 @@ void TConsoleDebugDisplayTimer::DrawDebugInfo(const TRectangle& rcArea, const TV
 	if (!m_hasShown)
 	{
 		int bestIndex = 0;
-		for (int i = 1; i < 16; ++i)
+		for (int i = 1; i < TTimerManagerContext::TIMER_GROUP_COUNT; ++i)
 		{
 			if (pTimer->dGroup[i].enabled && pTimer->dGroup[i].results.aveTime > pTimer->dGroup[bestIndex].results.aveTime)
 				bestIndex = i;
@@ -3624,7 +3628,7 @@ void TConsoleDebugDisplayTimer::Tick(float elapsed) // FUNCTION: SHH 0x1016c8e0 
 				pNewTimer = TTimerManager::GetOtherTimerContext(s_pGlobal->m_timerContextIndex);
 
 
-				if (pNewTimer->dGroup[16].results.time != 0.0f) bScan = false;
+				if (pNewTimer->root.results.time != 0.0f) bScan = false;
 			}
 		}
 		if (IEngine()->Input()->DebugKeyState(DIK_RIGHT) == 1 ||
@@ -3638,7 +3642,7 @@ void TConsoleDebugDisplayTimer::Tick(float elapsed) // FUNCTION: SHH 0x1016c8e0 
 				pNewTimer = TTimerManager::GetOtherTimerContext(s_pGlobal->m_timerContextIndex);
 
 
-				if (pNewTimer->dGroup[16].results.time != 0.0f) bScan = false;
+				if (pNewTimer->root.results.time != 0.0f) bScan = false;
 			}
 		}
 	}
@@ -3663,7 +3667,7 @@ void TConsoleDebugDisplayTimer::Tick(float elapsed) // FUNCTION: SHH 0x1016c8e0 
 		while (s_pGlobal->m_expandIndex < 0 || !pTimer->dGroup[s_pGlobal->m_expandIndex].enabled || fTime == 0.0f)
 		{
 			if (s_pGlobal->m_expandIndex < 0)
-				s_pGlobal->m_expandIndex = 15;
+				s_pGlobal->m_expandIndex = TTimerManagerContext::TIMER_GROUP_COUNT - 1;
 			else
 				s_pGlobal->m_expandIndex--;
 
@@ -3679,19 +3683,19 @@ void TConsoleDebugDisplayTimer::Tick(float elapsed) // FUNCTION: SHH 0x1016c8e0 
 	{
 		s_pGlobal->m_expandIndex++;
 		float fTime = 0.0f;
-		if (s_pGlobal->m_expandIndex < 16)
+		if (s_pGlobal->m_expandIndex < TTimerManagerContext::TIMER_GROUP_COUNT)
 		{
 			TTimer& timer = pTimer->dGroup[s_pGlobal->m_expandIndex];
 			fTime = IStandard->base.pIF->pDynamicParams->timerAveraging ? timer.results.aveTime : timer.results.time;
 		}
-		while (s_pGlobal->m_expandIndex >= 16 || !pTimer->dGroup[s_pGlobal->m_expandIndex].enabled || fTime == 0.0f)
+		while (s_pGlobal->m_expandIndex >= TTimerManagerContext::TIMER_GROUP_COUNT || !pTimer->dGroup[s_pGlobal->m_expandIndex].enabled || fTime == 0.0f)
 		{
-			if (s_pGlobal->m_expandIndex >= 16)
+			if (s_pGlobal->m_expandIndex >= TTimerManagerContext::TIMER_GROUP_COUNT)
 				s_pGlobal->m_expandIndex = 0;
 			else
 				s_pGlobal->m_expandIndex++;
 
-			if (s_pGlobal->m_expandIndex < 16)
+			if (s_pGlobal->m_expandIndex < TTimerManagerContext::TIMER_GROUP_COUNT)
 			{
 				TTimer& timer = pTimer->dGroup[s_pGlobal->m_expandIndex];
 				fTime = IStandard->base.pIF->pDynamicParams->timerAveraging ? timer.results.aveTime : timer.results.time;
@@ -5943,7 +5947,7 @@ void TConsoleDebugDisplayFuncTime::Hide() // FUNCTION: SHH 0x10177f70 // FUNCTIO
 
 
 
-void TConsoleDebugDisplayFuncTime::DrawDebugInfo(const TRectangle& rect, const TVector2& vTextExtent) // FUNCTION: SHH 0x10177fd0 // STUB: SHH360 0x822b1040
+void TConsoleDebugDisplayFuncTime::DrawDebugInfo(const TRectangle& rect, const TVector2& vTextExtent) // FUNCTION: SHH 0x10177fd0 // FUNCTION: SHH360 0x822b1040
 {
 	if (!m_pProfiler || !m_pProfiler->IsActive())
 		return;
@@ -6011,9 +6015,15 @@ void TConsoleDebugDisplayFuncTime::DrawDebugInfo(const TRectangle& rect, const T
 
 		int avg = 0;
 		if (ent.m_frameCount > 0)
+#ifdef _XBOX
+			avg = (int)(ent.m_frameMs / ent.m_frameCount * 1000.0f);
+		int total = (int)(ent.m_frameMs * 1000.0f);
+		int high = (int)(ent.m_high * 1000.0f);
+#else
 			avg = (int)(ent.m_frameMs / ent.m_frameCount * 1000.0);
 		int total = (int)(ent.m_frameMs * 1000.0);
 		int high = (int)(ent.m_high * 1000.0);
+#endif
 		str.Set("%-40s%5d  %5d  %4d  %5d", *name, avg, total, frameCount, high);
 
 		IStandard->base.pIF->lpConsole->DrawDebugString(m_hDbgWnd, *str, offset, color, DBGALIGN_LEFT);
@@ -6144,7 +6154,7 @@ static int L_SortInfo(const TShowInfo* p1, const TShowInfo* p2) // FUNCTION: SHH
 	return 0;
 }
 
-void TConsoleDebugDisplayRenderTime::DrawDebugInfo(const TRectangle& __formal, const TVector2& vTextExtent) // FUNCTION: SHH 0x10178980 // STUB: SHH360 0x822cb588
+void TConsoleDebugDisplayRenderTime::DrawDebugInfo(const TRectangle& __formal, const TVector2& vTextExtent) // FUNCTION: SHH 0x10178980 // FUNCTION: SHH360 0x822cb588
 {
 	bool bReset = false;
 	if (IEngine()->Input()->DebugKeyState(DIK_UP) || !initialized)
@@ -6163,7 +6173,11 @@ void TConsoleDebugDisplayRenderTime::DrawDebugInfo(const TRectangle& __formal, c
 				dDef[i]->m_renderProfile.m_sortOrder = 0x7fffffff;
 			else if ((int)dDef[i]->m_renderProfile.m_microSeconds > IStandard->base.pIF->pDynamicParams->microsecondMin)
 			{
+#ifdef _XBOX
+				dDef[i]->m_renderProfile.m_sortOrder = (int)(dDef[i]->m_renderProfile.m_microSeconds * 100.0f);
+#else
 				dDef[i]->m_renderProfile.m_sortOrder = (int)(dDef[i]->m_renderProfile.m_microSeconds * 100.0);
+#endif
 				dDef[i]->m_renderProfile.m_drawnLastFrame = true;
 			}
 			else
@@ -6186,7 +6200,9 @@ void TConsoleDebugDisplayRenderTime::DrawDebugInfo(const TRectangle& __formal, c
 	vOffset.y += vTextExtent.y;
 	L_RenderTimerInfo(dInfo, vTextExtent, m_hDbgWnd, vOffset);
 }
-void TConsoleDebugDisplayTickTime::DrawDebugInfo(const TRectangle& __formal, const TVector2& vTextExtent) // FUNCTION: SHH 0x10179390 // STUB: SHH360 0x822cb9c8
+
+
+void TConsoleDebugDisplayTickTime::DrawDebugInfo(const TRectangle& __formal, const TVector2& vTextExtent) // FUNCTION: SHH 0x10179390 // FUNCTION: SHH360 0x822cb9c8
 {
 	bool bReset = false;
 	if (IEngine()->Input()->DebugKeyState(DIK_UP) || !initialized)
@@ -6205,7 +6221,11 @@ void TConsoleDebugDisplayTickTime::DrawDebugInfo(const TRectangle& __formal, con
 				dDef[i]->m_tickProfile.m_sortOrder = 0x7fffffff;
 			else if ((int)dDef[i]->m_tickProfile.m_microSeconds > IStandard->base.pIF->pDynamicParams->microsecondMin)
 			{
+#ifdef _XBOX
+				dDef[i]->m_tickProfile.m_sortOrder = (int)(dDef[i]->m_tickProfile.m_microSeconds * 100.0f);
+#else
 				dDef[i]->m_tickProfile.m_sortOrder = (int)(dDef[i]->m_tickProfile.m_microSeconds * 100.0);
+#endif
 				dDef[i]->m_tickProfile.m_drawnLastFrame = true;
 			}
 			else
@@ -6231,26 +6251,6 @@ void TConsoleDebugDisplayTickTime::DrawDebugInfo(const TRectangle& __formal, con
 	vOffset.y += vTextExtent.y;
 	L_RenderTimerInfo(dInfo, vTextExtent, m_hDbgWnd, vOffset);
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
@@ -11492,8 +11492,8 @@ void TConsoleDebugDisplaySound::TSoundDebugActiveSoundsElement::GetList(TArray<T
 // FUNCTION: SHH 0x10197e70 ?IsTypeOf@TConsoleDebugDisplayTimer@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x822b0790
 // FUNCTION: SHH 0x10197ef0 ?GetParentTypeInfo@TConsoleDebugDisplayTimer@@UBE?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x822b0820
 // FUNCTION: SHH 0x10197f20 ?GetTypeName@TConsoleDebugDisplayTimer@@UAEPBDXZ // FUNCTION: SHH360 0x822b0710
-// FUNCTION: SHH 0x10197f40 ??_GTConsoleDebugDisplayTimer@@UAEPAXI@Z // STUB: SHH360 0x822b7c28
-// FUNCTION: SHH 0x10197f80 ??1TConsoleDebugDisplayTimer@@UAE@XZ // STUB: SHH360 0x822b0858
+// FUNCTION: SHH 0x10197f40 ??_GTConsoleDebugDisplayTimer@@UAEPAXI@Z // FUNCTION: SHH360 0x822b7c28
+// FUNCTION: SHH 0x10197f80 ??1TConsoleDebugDisplayTimer@@UAE@XZ // FUNCTION: SHH360 0x822b0858
 
 // FUNCTION: SHH 0x10198130 ?GetTypeInfo@TConsoleDebugDisplayBoneUpdateInfo@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x822b0b28
 // FUNCTION: SHH 0x10198160 ?IsTypeOf@TConsoleDebugDisplayBoneUpdateInfo@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x822b0b60

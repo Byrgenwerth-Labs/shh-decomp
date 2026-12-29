@@ -623,7 +623,7 @@ bool TAIStateUseHint::UpdateCurrentTask_Pause(const TAIHintDependency& hintDep) 
 
 
 
-bool TAIStateUseHint::UpdateCurrentTask_Interact(const TAIHintDependency& hintDep) // FUNCTION: SHH 0x106db330 // STUB: SHH360 0x82669828
+bool TAIStateUseHint::UpdateCurrentTask_Interact(const TAIHintDependency& hintDep) // FUNCTION: SHH 0x106db330 // FUNCTION: SHH360 0x82669828
 {
 	TAIHintDependency::TAIHintDependencyInfo_Interact* pTask = (TAIHintDependency::TAIHintDependencyInfo_Interact*)hintDep.GetData();
 	if (!pTask)

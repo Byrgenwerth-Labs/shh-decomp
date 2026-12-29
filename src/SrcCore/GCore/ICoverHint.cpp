@@ -787,9 +787,9 @@ const char* ICoverHint::SlayEd_QueryDrawSpriteID() // FUNCTION: SHH 0x106c3730 /
 // FUNCTION: SHH 0x106c4120 ?GetParentTypeInfo@TInstRenderDataFOV@@UBE?AUTTypeInfoPrim@@XZ
 // FUNCTION: SHH 0x106c4150 ?GetTypeName@TInstRenderDataFOV@@UAEPBDXZ
 // FUNCTION: SHH 0x106c4170 ??_GTInstRenderDataFOV@@UAEPAXI@Z
-// FUNCTION: SHH 0x106c41b0 ?CreateInstance@?$TScriptDefTemplate@UICoverHint@@@@UAEPAUIInstance@@XZ // The hint behavior, property bindings or generated body needs retail verification. // STUB: SHH360 0x82658078
+// FUNCTION: SHH 0x106c41b0 ?CreateInstance@?$TScriptDefTemplate@UICoverHint@@@@UAEPAUIInstance@@XZ // The hint behavior, property bindings or generated body needs retail verification. // FUNCTION: SHH360 0x82658078
 // FUNCTION: SHH 0x106c4330 ?GetTypeInfo@?$TScriptDefTemplate@UICoverHint@@@@UAE?AUTTypeInfoPrim@@XZ // The hint behavior, property bindings or generated body needs retail verification. // FUNCTION: SHH360 0x82658918
-// FUNCTION: SHH 0x106c4360 ?CreateDefaultInstance@?$TScriptDefTemplate@UICoverHint@@@@MAEPAUIInstance@@XZ // The hint behavior, property bindings or generated body needs retail verification. // STUB: SHH360 0x82658150
+// FUNCTION: SHH 0x106c4360 ?CreateDefaultInstance@?$TScriptDefTemplate@UICoverHint@@@@MAEPAUIInstance@@XZ // The hint behavior, property bindings or generated body needs retail verification. // FUNCTION: SHH360 0x82658150
 // FUNCTION: SHH 0x106c4500 ??_E?$TScriptDefTemplate@UICoverHint@@@@UAEPAXI@Z // The hint behavior, property bindings or generated body needs retail verification. // FUNCTION: SHH360 0x82658248
 
 // Inline and compiler-generated functions emitted in this object.

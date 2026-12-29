@@ -919,9 +919,9 @@ void IMovieTrigger::SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList) // FU
 // FUNCTION: SHH 0x10377870 ?IsEditorType@IMovieTrigger@@UBE_NXZ // FUNCTION: SHH360 0x8241e4b8
 // FUNCTION: SHH 0x10377880 ??_GIMovieTrigger@@UAEPAXI@Z // FUNCTION: SHH360 0x8241e6b8
 // FUNCTION: SHH 0x103778c0 ??1IMovieTrigger@@UAE@XZ
-// FUNCTION: SHH 0x1037a3a0 ?CreateInstance@?$TScriptDefTemplate@UIMovieTrigger@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x8241a730
+// FUNCTION: SHH 0x1037a3a0 ?CreateInstance@?$TScriptDefTemplate@UIMovieTrigger@@@@UAEPAUIInstance@@XZ // FUNCTION: SHH360 0x8241a730
 // FUNCTION: SHH 0x1037a520 ?GetTypeInfo@?$TScriptDefTemplate@UIMovieTrigger@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x8241b2f0
-// FUNCTION: SHH 0x1037a550 ?CreateDefaultInstance@?$TScriptDefTemplate@UIMovieTrigger@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x8241e5c0
+// FUNCTION: SHH 0x1037a550 ?CreateDefaultInstance@?$TScriptDefTemplate@UIMovieTrigger@@@@MAEPAUIInstance@@XZ // FUNCTION: SHH360 0x8241e5c0
 // FUNCTION: SHH 0x1037a6f0 ??_E?$TScriptDefTemplate@UIMovieTrigger@@@@UAEPAXI@Z // FUNCTION: SHH360 0x8241a808
 // FUNCTION: SHH 0x10378930 ??$Prop_AddGrpList__@UTMovieMesh@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTMovieMesh@@@@FG0H@Z // STUB: SHH360 0x8241f080
 // FUNCTION: SHH 0x10378c70 ??1TMovieMesh@@QAE@XZ

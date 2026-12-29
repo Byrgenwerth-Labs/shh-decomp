@@ -28,7 +28,7 @@ inline bool TI_C_D_D_Base::GoToPreviousElement() const // FUNCTION: SHH 0x102349
 	return m_pMaster->GoToPreviousElement();
 }
 
-inline const TArray<unsigned char>& TI_C_D_D_Base::GetInputStreams() const
+inline const TArray<TDebugInputStream>& TI_C_D_D_Base::GetInputStreams() const
 {
 	ASSERT(m_pMaster);
 	return m_pMaster->GetInputStreams();
@@ -268,9 +268,13 @@ inline void TI_C_D_D_Element::SetDrawThis(bool bDrawThis)
 }
 
 
-inline void TI_C_D_D_CommandList::AddCommand(const unsigned char& command)
+inline void TI_C_D_D_CommandList::AddCommand(const TDebugCommand& command)
 {
+#ifdef _XBOX
+	if (command != -1)
+#else
 	if (command != 93) // COMMAND_COUNT
+#endif
 		m_dCommands.AddUnique(command);
 }
 
@@ -281,91 +285,87 @@ inline void TI_C_D_D_Element::SetFocusPrefix(const TString& focusPrefix)
 	UpdateIndent();
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+#ifdef _XBOX
+inline void TI_C_D_D_ElementEdit::AddUpCommand(const COMMAND& upCommand)
+{
+	m_upCommands.AddCommand(upCommand);
+}
+
+inline void TI_C_D_D_ElementEdit::AddDownCommand(const COMMAND& downCommand)
+{
+	m_downCommands.AddCommand(downCommand);
+}
+
+inline void TI_C_D_D_ElementGroup::AddUpCommand(const COMMAND& upCommand)
+{
+	m_upCommands.AddCommand(upCommand);
+}
+
+inline void TI_C_D_D_ElementGroup::AddDownCommand(const COMMAND& downCommand)
+{
+	m_downCommands.AddCommand(downCommand);
+}
+
+inline void TI_C_D_D_ElementGroup::AddCollapseCommand(const COMMAND& collapseCommand)
+{
+	m_collapseCommands.AddCommand(collapseCommand);
+}
+
+inline void TI_C_D_D_ElementGroup::AddExpandCommand(const COMMAND& expandCommand)
+{
+	m_expandCommands.AddCommand(expandCommand);
+}
+
+inline void TI_C_D_D_ElementToggle::AddToggleCommand(const COMMAND& toggleCommand)
+{
+	m_toggleCommand.AddCommand(toggleCommand);
+}
+
+inline void TI_C_D_D_ElementToggleFlags::AddToggleCommand(const COMMAND& toggleCommand)
+{
+	m_toggleCommand.AddCommand(toggleCommand);
+}
+
+inline void TI_C_D_D_ElementToggleFlags::AddUpCommand(const COMMAND& upCommand)
+{
+	m_upCommand.AddCommand(upCommand);
+}
+
+inline void TI_C_D_D_ElementToggleFlags::AddDownCommand(const COMMAND& downCommand)
+{
+	m_downCommand.AddCommand(downCommand);
+}
+
+inline void TI_C_D_D_ElementToggleFlagsByte::AddToggleCommand(const COMMAND& toggleCommand)
+{
+	m_toggleCommand.AddCommand(toggleCommand);
+}
+
+inline void TI_C_D_D_ElementToggleFlagsByte::AddUpCommand(const COMMAND& upCommand)
+{
+	m_upCommand.AddCommand(upCommand);
+}
+
+inline void TI_C_D_D_ElementToggleFlagsByte::AddDownCommand(const COMMAND& downCommand)
+{
+	m_downCommand.AddCommand(downCommand);
+}
+
+inline void TI_C_D_D_ElementToggleEnum::AddToggleCommand(const COMMAND& toggleCommand)
+{
+	m_toggleCommand.AddCommand(toggleCommand);
+}
+
+inline void TI_C_D_D_ElementToggleEnum::AddUpCommand(const COMMAND& upCommand)
+{
+	m_upCommand.AddCommand(upCommand);
+}
+
+inline void TI_C_D_D_ElementToggleEnum::AddDownCommand(const COMMAND& downCommand)
+{
+	m_downCommand.AddCommand(downCommand);
+}
+#endif
 
 
 

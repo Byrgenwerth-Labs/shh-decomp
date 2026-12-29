@@ -3,7 +3,7 @@
 #include "StdMathTrig.h"
 #include "Style.h"
 #include "../GMesh/GMAnimMeshAHO.h"
-#include <algorithm>
+#include "StdAlg.h"
 #include "../../Slayer/Engine/EAnimation/SceneBoneAnimAPI.h"
 #include "ScriptCharacter.h"
 #include "ICharacter.h"
@@ -606,14 +606,14 @@ template <class T> struct TSortEvents {
 	bool operator()(const T& a, const T& b) const { return a.m_condition.m_animStartFrame < b.m_condition.m_animStartFrame; }
 };
 void TSequence::SortEvents() { // FUNCTION: SHH 0x111a6970 // Verify the VC8 sort and frame-range comparator. // FUNCTION: SHH360 0x827ff4d0
+#ifdef _XBOX
+	Std::Sort(m_frameEvents.Begin(), m_frameEvents.End(), TSortEvents<TSequenceEvent<TFrameRangeCondition> >());
+#else
 	std::sort(m_frameEvents.Begin(), m_frameEvents.End(), TSortEvents<TSequenceEvent<TFrameRangeCondition> >());
+#endif
 }
-
-
 void TSequence::Validate() // FUNCTION: SHH 0x111a6a20 // FUNCTION: SHH360 0x827fbc00
 {
-
-
 
 	ASSERTMSG(m_frameEvents.Length() > 0, TString("Sequence %s has no frame list!  Sequences must contain a frame list.", m_name));
 
@@ -1309,27 +1309,36 @@ void TSequence::SetupStyle() // FUNCTION: SHH 0x111a7e90 // FUNCTION: SHH360 0x8
 	}
 }
 
-void TSequence::GeneratePoseMap(ICharacter* pChar) // FUNCTION: SHH 0x111a7fb0 // STUB: SHH360 0x827fec18
+void TSequence::GeneratePoseMap(ICharacter* pChar) // FUNCTION: SHH 0x111a7fb0 // FUNCTION: SHH360 0x827fec18
 {
 	int nCountX = m_stylePoseCounts[0] * 4;
 	int numPosesY = m_stylePoseCounts[1] * 4;
 	if (m_pPoseViewMap)
 		delete m_pPoseViewMap;
-
 	int boneId = -1;
 	boneId = TAnimationAPI::Skel_GetBoneIndex(pChar->Mesh()->GetSkelInst(), m_pPoseViewSightBoneName);
 	m_pPoseViewMap = new TPoseBlendViewMapper(pChar, boneId, nCountX, numPosesY);
-
+#ifdef _XBOX
+	float xStep = 2.0f / (float)(nCountX - 1);
+	float yStep = 2.0f / (float)(numPosesY - 1);
+	float tolX = xStep * 0.2f;
+	float fTolY = yStep * 0.2f;
+	int y = 0; float blendY;
+	for (blendY = -1.0f; blendY <= fTolY + 1.0f; blendY += yStep, ++y)
+	{
+		int x = 0;
+		for (float fx = -1.0f; fx <= tolX + 1.0f; fx += xStep, ++x)
+#else
 	float xStep = 2.0 / (float)(nCountX - 1);
 	float yStep = 2.0 / (float)(numPosesY - 1);
 	float tolX = xStep * 0.2f;
 	float fTolY = yStep * 0.2f;
-
 	int y = 0; float blendY;
 	for (blendY = -1.0f; fTolY + 1.0 >= blendY; blendY += yStep, ++y)
 	{
 		int x = 0;
 		for (float fx = -1.0f; tolX + 1.0 >= fx; fx += xStep, ++x)
+#endif
 		{
 			TStyle::SetParams5Anim(fx, blendY);
 			TAnimPlayState* pPlayState = &pChar->m_pMesh->GetSlotState(0).GetPlayState();
@@ -1339,15 +1348,6 @@ void TSequence::GeneratePoseMap(ICharacter* pChar) // FUNCTION: SHH 0x111a7fb0 /
 		}
 	}
 }
-
-
-
-
-
-
-
-
-
 
 
 void TSequence::GetAnimTranslationDelta(TVector& translation) const // FUNCTION: SHH 0x111a82b0 // Verify the aligned matrix temporary and animation range. // FUNCTION: SHH360 0x827fb1e0
@@ -1402,37 +1402,37 @@ void TSequence::AddEvent(int& curSeqFrame, TAnimEventCondition condition, void (
 {
 	m_animEvents.Add(TSequenceEvent<TAnimEventCondition>(condition, code));
 }
-
-
 void TSequence::AddEvent(int& curSeqFrame, TJumpCondition condition, void (*code)(TSequence*, TScriptCharacter*)) // FUNCTION: SHH 0x111a8540 // The original-unit byte and referent check is pending. // FUNCTION: SHH360 0x827fb238
 {
-
-
+#ifdef _XBOX
+	SetNextJumpDur(condition.m_length);
+#else
 	m_nextJumpDur = condition.m_length;
-
+#endif
 }
-
-
 void TSequence::AddEvent(int& curSeqFrame, TLengthModCondition condition, void (*code)(TSequence*, TScriptCharacter*)) // FUNCTION: SHH 0x111a8560 // The original-unit byte and referent check is pending. // FUNCTION: SHH360 0x827fb240
 {
-
 	if (condition.m_minLength <= 0)
 	{
 		const int endFrame = curSeqFrame;
+#ifdef _XBOX
+		SetLengthModEnd(endFrame);
+#else
 		m_lengthModEnd = endFrame;
+#endif
 	}
 	else
 	{
 		m_lengthModBegin = -998;
+#ifdef _XBOX
+		SetLengthModMin(condition.m_minLength);
+#else
 		m_lengthModMin = condition.m_minLength;
+#endif
 	}
 }
-
-void TSequence::AddEvent(int& curSeqFrame, TFrameRangeCondition condition, void (*code)(TSequence*, TScriptCharacter*)) // FUNCTION: SHH 0x111a85b0 // STUB: SHH360 0x827ff018
+void TSequence::AddEvent(int& curSeqFrame, TFrameRangeCondition condition, void (*code)(TSequence*, TScriptCharacter*)) // FUNCTION: SHH 0x111a85b0 // FUNCTION: SHH360 0x827ff018
 {
-
-
-
 
 
 	if (condition.m_animStartFrame < 0)
@@ -1471,8 +1471,13 @@ void TSequence::AddEvent(int& curSeqFrame, TFrameRangeCondition condition, void 
 		tempCond.SetupBounds();
 
 
+#ifdef _XBOX
+		tempCond.SetMiniTween(MAbs(tempCond.m_animStartFrame - tempCond.m_animEndFrame) > 1);
+		tempCond.SetLinker(true);
+#else
 		tempCond.m_miniTween = MAbs(tempCond.m_animStartFrame - tempCond.m_animEndFrame) > 1 ? true : false;
 		tempCond.m_linker = true;
+#endif
 		m_frameEvents.Add(TSequenceEvent<TFrameRangeCondition>(tempCond, 0));
 
 
@@ -1497,14 +1502,13 @@ void TSequence::AddEvent(int& curSeqFrame, TFrameRangeCondition condition, void 
 
 
 
-
-
-
-
-
 	ASSERT(m_sequenceTicks <= 10000.0f && m_sequenceTicks >= 0.0f);
 
+#ifdef _XBOX
+	SetNextJumpDur(1);
+#else
 	m_nextJumpDur = 1;
+#endif
 
 }
 
@@ -1519,11 +1523,7 @@ void OnMapUnload() // FUNCTION: SHH 0x111a8a60 // FUNCTION: SHH360 0x827fd368
 {
 	TSequenceTable::Cleanup();
 }
-
 }
-
-
-
 // FUNCTION: SHH 0x111a9b30 ??0?$TArray@U?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@@@QAE@XZ // FUNCTION: SHH360 0x827fb330
 // FUNCTION: SHH 0x111a9bb0 ?Add@?$TArray@U?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@@@QAEHABU?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@@Z // FUNCTION: SHH360 0x827fee58
 // FUNCTION: SHH 0x111a9d00 ??0?$TArray@U?$TSequenceEvent@UTAnimEventCondition@scripting@@@scripting@@@@QAE@XZ // FUNCTION: SHH360 0x827fb3f0
@@ -1660,3 +1660,11 @@ template int scripting::FindNextEventTime<scripting::TSequenceEvent<scripting::T
 // FUNCTION: SHH360 0x827fe9c8 ??_GTPoseBlendViewMapper@@QAAPAXI@Z
 // FUNCTION: SHH360 0x827fefe0 ??$sort_heap@PAU?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@U?$TSortEvents@U?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@@2@@std@@YAXPAU?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@0U?$TSortEvents@U?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@@2@@Z
 // FUNCTION: SHH360 0x827ff4a0 ??$sort@PAU?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@U?$TSortEvents@U?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@@2@@std@@YAXPAU?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@0U?$TSortEvents@U?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@@2@@Z
+
+// Inline and compiler-generated functions emitted in this object.
+// FUNCTION: SHH360 0x827fa438 ?SetMiniTween@TFrameRangeCondition@scripting@@QAAX_N@Z
+// FUNCTION: SHH360 0x827fa448 ?SetLinker@TFrameRangeCondition@scripting@@QAAX_N@Z
+// FUNCTION: SHH360 0x827fa5d0 ?SetLengthModEnd@TSequence@scripting@@QAAXH@Z
+// FUNCTION: SHH360 0x827fa5d8 ?SetLengthModMin@TSequence@scripting@@QAAXH@Z
+// FUNCTION: SHH360 0x827fa5e0 ?SetNextJumpDur@TSequence@scripting@@IAAXH@Z
+// FUNCTION: SHH360 0x827ff4b8 ??$Sort@PAU?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@U?$TSortEvents@U?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@@2@@Std@@YAXPAU?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@0U?$TSortEvents@U?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@@2@@Z

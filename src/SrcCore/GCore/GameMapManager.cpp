@@ -386,15 +386,15 @@ void TPerformanceTracker::Frame(float elapsed) // FUNCTION: SHH 0x101ee7f0 // ST
 		const TArray<TCharacterProfile*>& dCharacters = static_cast<IActiveCharacterProfileManager*>(IActiveCharacterProfileManager::GetSingleton())->GetActiveProfilers();
 		node.m_charCount = (unsigned short)dCharacters.Length();
 
-
-
 		node.m_averageFPS = 0;
 		if (sum_elapsed != 0.0f)
 		{
+#ifdef _XBOX
+			node.m_averageFPS = (unsigned short)(((float)nFrameTime / sum_elapsed) + 0.5f);
+#else
 			node.m_averageFPS = (unsigned short)(((float)nFrameTime / sum_elapsed) + 0.5);
+#endif
 		}
-
-
 
 		TTimerManagerContext* pTimer = TTimerManager::GetTimerContext();
 
@@ -474,7 +474,7 @@ void TPerformanceTracker::Frame(float elapsed) // FUNCTION: SHH 0x101ee7f0 // ST
 	}
 }
 
-void TPerformanceTracker::LogOutput() // FUNCTION: SHH 0x101ef2c0 // STUB: SHH360 0x822ff0d0
+void TPerformanceTracker::LogOutput() // FUNCTION: SHH 0x101ef2c0 // STUB: SHH360 0x822ff0d0 // Xbox timer context needs 17 groups.
 {
 	if (!enabled)
 		return;
@@ -485,12 +485,20 @@ void TPerformanceTracker::LogOutput() // FUNCTION: SHH 0x101ef2c0 // STUB: SHH36
 	alreadyLogged = true;
 	m_firstLog = true;
 	TString displayName = IStandard->base.pIF->pStaticParams->levelName;
+#ifdef _XBOX
+	TString fname("xbox_perf_%s.csv", *displayName);
+#else
 	TString fname("pc_perf_%s.csv", *displayName);
+#endif
 	const TStdFileHandle* file = StdFile::Open(CreateAccess, *fname, false);
 	if (StdFile::GetError(file))
 		return;
 	TString text = "";
+#ifdef _XBOX
+	int percentAboveOrAtTargetFPS = static_cast<int>((timeAboveTarget * 100.0f) / (timeAboveTarget + timeUnderTarget));
+#else
 	int percentAboveOrAtTargetFPS = static_cast<int>((timeAboveTarget * 100.0) / (timeAboveTarget + timeUnderTarget));
+#endif
 	text.Set("Percent CPU time >= target FPS,ID,Time,FPS,CharCount");
 	StdFile::Serialize(file, text.Length(), (void*)*text);
 	TTimerManagerContext* pTimer = TTimerManager::GetTimerContext();
@@ -602,21 +610,17 @@ void TPerformanceTracker::LogOutput() // FUNCTION: SHH 0x101ef2c0 // STUB: SHH36
 
 
 
-
-
-
-
-
-
-
-
-void TPerformanceTracker::SetCameraOutput() // FUNCTION: SHH 0x101efce0 // STUB: SHH360 0x822fc320
+void TPerformanceTracker::SetCameraOutput() // FUNCTION: SHH 0x101efce0 // FUNCTION: SHH360 0x822fc320
 {
 
 	TString displayName(IStandard->base.pIF->pStaticParams->levelName);
 
 
+#ifdef _XBOX
+	TString fname("xbox_camlog_%s.%s", displayName.GetBufPtr(), "cam");
+#else
 	TString fname("pc_camlog_%s.%s", displayName.GetBufPtr(), "cam");
+#endif
 
 
 
@@ -633,10 +637,7 @@ void TPerformanceTracker::SetCameraOutput() // FUNCTION: SHH 0x101efce0 // STUB:
 	m_randomID = TGO::RandInt(INT_MAX);
 	StdFile::Serialize(m_cameraFileHandle, sizeof(m_randomID), &m_randomID);
 }
-
-
-
-void TPerformanceTracker::SetCameraFrame(int newFrameNumber) // FUNCTION: SHH 0x101efe50 // STUB: SHH360 0x822fc428
+void TPerformanceTracker::SetCameraFrame(int newFrameNumber) // FUNCTION: SHH 0x101efe50 // FUNCTION: SHH360 0x822fc428
 {
 	if (enabled)
 	{
@@ -652,7 +653,11 @@ void TPerformanceTracker::SetCameraFrame(int newFrameNumber) // FUNCTION: SHH 0x
 		return;
 	}
 	TString displayName = IStandard->base.pIF->pStaticParams->levelName;
+#ifdef _XBOX
+	TString fname("xbox_camlog_%s.%s", *displayName, "cam");
+#else
 	TString fname("pc_camlog_%s.%s", *displayName, "cam");
+#endif
 	if (!StdFile::Exists(*fname, false))
 	{
 		IStandard->base.pIF->lpConsole->printf("Camera data file not found");
@@ -668,7 +673,11 @@ void TPerformanceTracker::SetCameraFrame(int newFrameNumber) // FUNCTION: SHH 0x
 	}
 	int fileID;
 	StdFile::Serialize(pCamFile, 4, &fileID);
+#ifdef _XBOX
+	TString f2name("xbox_perf_%s.csv", *displayName);
+#else
 	TString f2name("pc_perf_%s.csv", *displayName);
+#endif
 	if (!StdFile::Exists(*f2name, false))
 	{
 		IStandard->base.pIF->lpConsole->printf("Associated .csv file not found");
@@ -739,15 +748,6 @@ void TPerformanceTracker::SetCameraFrame(int newFrameNumber) // FUNCTION: SHH 0x
 	StdFile::SetReadOnly(*fname, false);
 	StdFile::Close(pCamFile);
 }
-
-
-
-
-
-
-
-
-
 
 
 
@@ -1239,8 +1239,6 @@ bool TGameMapManager::Queue_MapChange(const TString& _name, bool persistItems, b
 	}
 
 	TFileName fullPath;
-
-
 	if (!TManager_Base::ConvertMapName(name, fullPath))
 	{
 		gGame->m_status.mapCompleted = false;
@@ -1249,7 +1247,6 @@ bool TGameMapManager::Queue_MapChange(const TString& _name, bool persistItems, b
 	m_queueMapChange = true;
 	m_queueMapChangeName = name;
 	TGCoreInterface::GetGCoreInterface()->PlayOutroMovie();
-
 	return true;
 }
 bool TGameMapManager::Queue_MainMenu() // FUNCTION: SHH 0x101f2030 // Verify the queued menu flag and spawn-index reset. // FUNCTION: SHH360 0x822fca68
@@ -1258,9 +1255,7 @@ bool TGameMapManager::Queue_MainMenu() // FUNCTION: SHH 0x101f2030 // Verify the
 	IStandard->base.pIF->pStaticParams->spawnIndex = -1;
 	return true;
 }
-
-
-void TGameMapManager::Frame_Finalize(TGame* pGame) // FUNCTION: SHH 0x101f2060 // STUB: SHH360 0x823034b8
+void TGameMapManager::Frame_Finalize(TGame* pGame) // FUNCTION: SHH 0x101f2060 // FUNCTION: SHH360 0x823034b8
 {
 	static bool firstRun = true;
 	if (m_queueMainMenu || m_queueMapChange || firstRun)
@@ -1268,8 +1263,13 @@ void TGameMapManager::Frame_Finalize(TGame* pGame) // FUNCTION: SHH 0x101f2060 /
 		firstRun = false;
 		if (IStandard->base.pIF->pStaticParams->logMemory)
 		{
+#ifdef _XBOX
+			MainReportMemory("T:\\Memory.log");
+			MainSummarizeMemory("T:\\MemorySummary.csv");
+#else
 			MainReportMemory("Memory.log");
 			MainSummarizeMemory("MemorySummary.csv");
+#endif
 		}
 		m_performanceTracker.LogOutput();
 	}
@@ -1908,7 +1908,7 @@ template TArray<TPerformanceTracker::TNode>::~TArray();
 template void TArray<TPerformanceTracker::TNode>::OnHeapSwitch();
 // FUNCTION: SHH 0x101f53e0 ?OnHeapReset@?$TArray@UTNode@TPerformanceTracker@@@@UAEXXZ // FUNCTION: SHH360 0x823001d0
 template void TArray<TPerformanceTracker::TNode>::OnHeapReset();
-// FUNCTION: SHH 0x101f54c0 ?Add@?$TArray@UTNode@TPerformanceTracker@@@@QAEHABUTNode@TPerformanceTracker@@@Z // STUB: SHH360 0x823041f0
+// FUNCTION: SHH 0x101f54c0 ?Add@?$TArray@UTNode@TPerformanceTracker@@@@QAEHABUTNode@TPerformanceTracker@@@Z // FUNCTION: SHH360 0x823041f0
 template int TArray<TPerformanceTracker::TNode>::Add(TPerformanceTracker::TNode const&);
 // FUNCTION: SHH 0x101f5a10 ??0?$TArray@UTLoadTimer@TGameMapManager@@@@QAE@XZ // FUNCTION: SHH360 0x822fccd0
 template TArray<TGameMapManager::TLoadTimer>::TArray();
@@ -1924,11 +1924,11 @@ template int TArray<TGameMapManager::TLoadTimer>::Add(TGameMapManager::TLoadTime
 template void TArray<TGameMapManager::TLoadTimer>::Sort(int (__cdecl*)(TGameMapManager::TLoadTimer const*, TGameMapManager::TLoadTimer const*));
 // FUNCTION: SHH 0x101f9f50 ??_E?$TArray@UTNode@TPerformanceTracker@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82300aa8
 // FUNCTION: SHH 0x101f9fd0 ??_G?$TArray@UTLoadTimer@TGameMapManager@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82300b48
-// FUNCTION: SHH 0x101fa1d0 ?At@?$TArray@UTNode@TPerformanceTracker@@@@QAEAAUTNode@TPerformanceTracker@@H@Z // STUB: SHH360 0x822fd0e0
+// FUNCTION: SHH 0x101fa1d0 ?At@?$TArray@UTNode@TPerformanceTracker@@@@QAEAAUTNode@TPerformanceTracker@@H@Z // FUNCTION: SHH360 0x822fd0e0
 template TPerformanceTracker::TNode& TArray<TPerformanceTracker::TNode>::At(int);
 // FUNCTION: SHH 0x101fa2c0 ?Expand@?$TArray@UTNode@TPerformanceTracker@@@@AAEXH@Z // FUNCTION: SHH360 0x82303c10
 template void TArray<TPerformanceTracker::TNode>::Expand(int);
-// FUNCTION: SHH 0x101fa360 ?MoveToNewBuffer@?$TArray@UTNode@TPerformanceTracker@@@@AAEXXZ // STUB: SHH360 0x82302958
+// FUNCTION: SHH 0x101fa360 ?MoveToNewBuffer@?$TArray@UTNode@TPerformanceTracker@@@@AAEXXZ // FUNCTION: SHH360 0x82302958
 template void TArray<TPerformanceTracker::TNode>::MoveToNewBuffer();
 // FUNCTION: SHH 0x101fa6b0 ?At@?$TArray@UTLoadTimer@TGameMapManager@@@@QAEAAUTLoadTimer@TGameMapManager@@H@Z // Verify emission from the reconstructed LogLoad caller. // FUNCTION: SHH360 0x822fd210
 // FUNCTION: SHH 0x101fa7a0 ?Sort@?$TArray@UTLoadTimer@TGameMapManager@@@@QAEXHHP6AHPBUTLoadTimer@TGameMapManager@@0@Z@Z // FUNCTION: SHH360 0x822fd298
@@ -1937,14 +1937,14 @@ template void TArray<TGameMapManager::TLoadTimer>::Sort(int, int, int (__cdecl*)
 template void TArray<TGameMapManager::TLoadTimer>::Expand(int);
 // FUNCTION: SHH 0x101fa950 ?MoveToNewBuffer@?$TArray@UTLoadTimer@TGameMapManager@@@@AAEXXZ // FUNCTION: SHH360 0x82302a80
 template void TArray<TGameMapManager::TLoadTimer>::MoveToNewBuffer();
-// FUNCTION: SHH 0x101fcd50 ?SetAllocLength@?$TArray@UTNode@TPerformanceTracker@@@@QAEXH@Z // STUB: SHH360 0x82302b20
+// FUNCTION: SHH 0x101fcd50 ?SetAllocLength@?$TArray@UTNode@TPerformanceTracker@@@@QAEXH@Z // FUNCTION: SHH360 0x82302b20
 template void TArray<TPerformanceTracker::TNode>::SetAllocLength(int);
-// FUNCTION: SHH 0x101fcf80 ?Allocate@?$TArray@UTNode@TPerformanceTracker@@@@CAPAUTNode@TPerformanceTracker@@H@Z // STUB: SHH360 0x822fd978
+// FUNCTION: SHH 0x101fcf80 ?Allocate@?$TArray@UTNode@TPerformanceTracker@@@@CAPAUTNode@TPerformanceTracker@@H@Z // FUNCTION: SHH360 0x822fd978
 template TPerformanceTracker::TNode* TArray<TPerformanceTracker::TNode>::Allocate(int);
 // FUNCTION: SHH 0x101fd180 ?SetAllocLength@?$TArray@UTLoadTimer@TGameMapManager@@@@QAEXH@Z // FUNCTION: SHH360 0x82302c10
 template void TArray<TGameMapManager::TLoadTimer>::SetAllocLength(int);
 // FUNCTION: SHH 0x101fd3b0 ?Allocate@?$TArray@UTLoadTimer@TGameMapManager@@@@CAPAUTLoadTimer@TGameMapManager@@H@Z // FUNCTION: SHH360 0x822fd9a8
-// FUNCTION: SHH 0x101fed20 ?Erase@?$TArray@UTNode@TPerformanceTracker@@@@QAEXPAUTNode@TPerformanceTracker@@0@Z // STUB: SHH360 0x822fe978
+// FUNCTION: SHH 0x101fed20 ?Erase@?$TArray@UTNode@TPerformanceTracker@@@@QAEXPAUTNode@TPerformanceTracker@@0@Z // FUNCTION: SHH360 0x822fe978
 template void TArray<TPerformanceTracker::TNode>::Erase(TPerformanceTracker::TNode*, TPerformanceTracker::TNode*);
 // FUNCTION: SHH 0x101fee80 ?Erase@?$TArray@UTLoadTimer@TGameMapManager@@@@QAEXPAUTLoadTimer@TGameMapManager@@0@Z // FUNCTION: SHH360 0x822feab0
 template void TArray<TGameMapManager::TLoadTimer>::Erase(TGameMapManager::TLoadTimer*, TGameMapManager::TLoadTimer*);
@@ -2230,7 +2230,7 @@ template bool TXMLDataLoader::XML_Deserialize<TGameDecalsXMLPreCacher>(const cha
 // FUNCTION: SHH360 0x822fd0b0 ?IsPtrType@?$type_utils@UTLoadTimer@TGameMapManager@@@@SA_NXZ
 // FUNCTION: SHH360 0x822fd0b8 ?IsInGlobalHeap@?$type_utils@UTLoadTimer@TGameMapManager@@@@SA_NABUTLoadTimer@TGameMapManager@@@Z
 // FUNCTION: SHH360 0x822fd0c0 ?Begin@?$TArray@UTNode@TPerformanceTracker@@@@QAAPAUTNode@TPerformanceTracker@@XZ
-// STUB: SHH360 0x822fd0c8 ?End@?$TArray@UTNode@TPerformanceTracker@@@@QAAPAUTNode@TPerformanceTracker@@XZ
+// FUNCTION: SHH360 0x822fd0c8 ?End@?$TArray@UTNode@TPerformanceTracker@@@@QAAPAUTNode@TPerformanceTracker@@XZ
 // FUNCTION: SHH360 0x822fd1f0 ?Begin@?$TArray@UTLoadTimer@TGameMapManager@@@@QAAPAUTLoadTimer@TGameMapManager@@XZ
 // FUNCTION: SHH360 0x822fd1f8 ?End@?$TArray@UTLoadTimer@TGameMapManager@@@@QAAPAUTLoadTimer@TGameMapManager@@XZ
 // FUNCTION: SHH360 0x822fd3d0 ?GetPtr@?$IInstancePtr@UIStreamGroup@@@@QBAPAUIStreamGroup@@XZ
@@ -2273,7 +2273,7 @@ template bool TXMLDataLoader::XML_Deserialize<TGameDecalsXMLPreCacher>(const cha
 // FUNCTION: SHH360 0x822fdcf8 ?IsInGlobalHeap@?$type_utils@PAUTHavokFacePropertyPreCache@TBasePropertyGroupPreCache@TSurfacePropsPreCacher@@@@SA_NPBUTHavokFacePropertyPreCache@TBasePropertyGroupPreCache@TSurfacePropsPreCacher@@@Z
 // FUNCTION: SHH360 0x822fdd00 ?IsPtrType@?$type_utils@PAUTBasePropertyGroupPreCache@TSurfacePropsPreCacher@@@@SA_NXZ
 // FUNCTION: SHH360 0x822fdd08 ?IsInGlobalHeap@?$type_utils@PAUTBasePropertyGroupPreCache@TSurfacePropsPreCacher@@@@SA_NPBUTBasePropertyGroupPreCache@TSurfacePropsPreCacher@@@Z
-// STUB: SHH360 0x822fdd38 ??$placement_new@UTNode@TPerformanceTracker@@U12@@@YAPAUTNode@TPerformanceTracker@@PAXABU01@@Z
+// FUNCTION: SHH360 0x822fdd38 ??$placement_new@UTNode@TPerformanceTracker@@U12@@@YAPAUTNode@TPerformanceTracker@@PAXABU01@@Z
 // FUNCTION: SHH360 0x822fdd90 ??$UninitializedCopyOpt@PAPAUISectorInfo@@PAPAU1@@detail@opt@@YAXPAPAUISectorInfo@@00U?$IsPODTag@$00@01@@Z
 // FUNCTION: SHH360 0x822fddb8 ??$MoveOpt@PAUISectorInfo@@@detail@opt@@YAXPAPAUISectorInfo@@00U?$IsPODTag@$00@01@@Z
 // FUNCTION: SHH360 0x822fddd8 ??$placement_new@UTLoadTimer@TGameMapManager@@U12@@@YAPAUTLoadTimer@TGameMapManager@@PAXABU01@@Z
@@ -2329,11 +2329,11 @@ template bool TXMLDataLoader::XML_Deserialize<TGameDecalsXMLPreCacher>(const cha
 // FUNCTION: SHH360 0x822fe960 ??$Destroy@PAPAUTHavokFacePropertyPreCache@TBasePropertyGroupPreCache@TSurfacePropsPreCacher@@@opt@@YAXPAPAUTHavokFacePropertyPreCache@TBasePropertyGroupPreCache@TSurfacePropsPreCacher@@0@Z
 // FUNCTION: SHH360 0x822fe968 ??A?$TArray@PAUTBasePropertyGroupPreCache@TSurfacePropsPreCacher@@@@QAAAAPAUTBasePropertyGroupPreCache@TSurfacePropsPreCacher@@H@Z
 // FUNCTION: SHH360 0x822fe970 ??$Destroy@PAPAUTBasePropertyGroupPreCache@TSurfacePropsPreCacher@@@opt@@YAXPAPAUTBasePropertyGroupPreCache@TSurfacePropsPreCacher@@0@Z
-// STUB: SHH360 0x822fea18 ??$UninitializedCopyOpt@PAUTNode@TPerformanceTracker@@PAU12@@detail@opt@@YAXPAUTNode@TPerformanceTracker@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x822fea18 ??$UninitializedCopyOpt@PAUTNode@TPerformanceTracker@@PAU12@@detail@opt@@YAXPAUTNode@TPerformanceTracker@@00U?$IsPODTag@$0A@@01@@Z
 // FUNCTION: SHH360 0x822fea68 ??$UninitializedCopy@PAPAUISectorInfo@@PAPAU1@@opt@@YAXPAPAUISectorInfo@@00@Z
 // FUNCTION: SHH360 0x822fea90 ??$Move@PAPAUISectorInfo@@PAPAU1@@opt@@YAXPAPAUISectorInfo@@00@Z
 // FUNCTION: SHH360 0x822feb60 ??$UninitializedCopyOpt@PAUTLoadTimer@TGameMapManager@@PAU12@@detail@opt@@YAXPAUTLoadTimer@TGameMapManager@@00U?$IsPODTag@$0A@@01@@Z
-// STUB: SHH360 0x822feb98 ??$MoveOpt@PAUTNode@TPerformanceTracker@@PAU12@@detail@opt@@YAXPAUTNode@TPerformanceTracker@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x822feb98 ??$MoveOpt@PAUTNode@TPerformanceTracker@@PAU12@@detail@opt@@YAXPAUTNode@TPerformanceTracker@@00U?$IsPODTag@$0A@@01@@Z
 // FUNCTION: SHH360 0x822febe8 ??$MoveOpt@PAUTLoadTimer@TGameMapManager@@PAU12@@detail@opt@@YAXPAUTLoadTimer@TGameMapManager@@00U?$IsPODTag@$0A@@01@@Z
 // FUNCTION: SHH360 0x822fec20 ??$UninitializedCopy@PAPAUTSurface@TGameDecalsXMLPreCacher@@PAPAU12@@opt@@YAXPAPAUTSurface@TGameDecalsXMLPreCacher@@00@Z
 // FUNCTION: SHH360 0x822fec48 ??$UninitializedCopy@PAPAUTGenericDecalTemplate@TGameDecalsXMLPreCacher@@PAPAU12@@opt@@YAXPAPAUTGenericDecalTemplate@TGameDecalsXMLPreCacher@@00@Z
@@ -2345,9 +2345,9 @@ template bool TXMLDataLoader::XML_Deserialize<TGameDecalsXMLPreCacher>(const cha
 // FUNCTION: SHH360 0x822fef20 ??$Move@PAPAUTWPTemplate@TProjectilePreCacher@@PAPAU12@@opt@@YAXPAPAUTWPTemplate@TProjectilePreCacher@@00@Z
 // FUNCTION: SHH360 0x822fefe8 ??$Move@PAPAUTHavokFacePropertyPreCache@TBasePropertyGroupPreCache@TSurfacePropsPreCacher@@PAPAU123@@opt@@YAXPAPAUTHavokFacePropertyPreCache@TBasePropertyGroupPreCache@TSurfacePropsPreCacher@@00@Z
 // FUNCTION: SHH360 0x822ff0b0 ??$Move@PAPAUTBasePropertyGroupPreCache@TSurfacePropsPreCacher@@PAPAU12@@opt@@YAXPAPAUTBasePropertyGroupPreCache@TSurfacePropsPreCacher@@00@Z
-// STUB: SHH360 0x82300fd8 ??$UninitializedCopy@PAUTNode@TPerformanceTracker@@PAU12@@opt@@YAXPAUTNode@TPerformanceTracker@@00@Z
+// FUNCTION: SHH360 0x82300fd8 ??$UninitializedCopy@PAUTNode@TPerformanceTracker@@PAU12@@opt@@YAXPAUTNode@TPerformanceTracker@@00@Z
 // FUNCTION: SHH360 0x82301140 ??$UninitializedCopy@PAUTLoadTimer@TGameMapManager@@PAU12@@opt@@YAXPAUTLoadTimer@TGameMapManager@@00@Z
-// STUB: SHH360 0x82301180 ??$Move@PAUTNode@TPerformanceTracker@@PAU12@@opt@@YAXPAUTNode@TPerformanceTracker@@00@Z
+// FUNCTION: SHH360 0x82301180 ??$Move@PAUTNode@TPerformanceTracker@@PAU12@@opt@@YAXPAUTNode@TPerformanceTracker@@00@Z
 // FUNCTION: SHH360 0x823011d0 ??$Move@PAUTLoadTimer@TGameMapManager@@PAU12@@opt@@YAXPAUTLoadTimer@TGameMapManager@@00@Z
 // FUNCTION: SHH360 0x82302338 ??0TGenericDecalTemplate@TGameDecalsXMLPreCacher@@QAA@XZ
 // FUNCTION: SHH360 0x823023c0 ??0TBasePropertyGroupPreCache@TSurfacePropsPreCacher@@QAA@XZ

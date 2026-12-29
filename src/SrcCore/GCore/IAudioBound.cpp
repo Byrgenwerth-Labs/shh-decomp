@@ -83,9 +83,9 @@ void IAudioBound::DisplayDebugInfo() // FUNCTION: SHH 0x104b5450 // FUNCTION: SH
 // FUNCTION: SHH 0x104b56e0 ?GetParentTypeInfo@IAudioBound@@UBE?AUTTypeInfoPrim@@XZ // Needs the corresponding declaration, inline body or caller.
 // FUNCTION: SHH 0x104b5710 ?GetTypeName@IAudioBound@@UAEPBDXZ // Needs the corresponding declaration, inline body or caller.
 // FUNCTION: SHH 0x104b5730 ?IsEditorType@IAudioBound@@UBE_NXZ // Needs the corresponding declaration, inline body or caller.
-// FUNCTION: SHH 0x104b57a0 ?CreateInstance@?$TScriptDefTemplate@UIAudioBound@@@@UAEPAUIInstance@@XZ // Needs the corresponding declaration, inline body or caller. // STUB: SHH360 0x824f1108
+// FUNCTION: SHH 0x104b57a0 ?CreateInstance@?$TScriptDefTemplate@UIAudioBound@@@@UAEPAUIInstance@@XZ // Needs the corresponding declaration, inline body or caller. // FUNCTION: SHH360 0x824f1108
 // FUNCTION: SHH 0x104b5920 ?GetTypeInfo@?$TScriptDefTemplate@UIAudioBound@@@@UAE?AUTTypeInfoPrim@@XZ // Needs the corresponding declaration, inline body or caller. // FUNCTION: SHH360 0x824f1328
-// FUNCTION: SHH 0x104b5950 ?CreateDefaultInstance@?$TScriptDefTemplate@UIAudioBound@@@@MAEPAUIInstance@@XZ // Needs the corresponding declaration, inline body or caller. // STUB: SHH360 0x824f11e0
+// FUNCTION: SHH 0x104b5950 ?CreateDefaultInstance@?$TScriptDefTemplate@UIAudioBound@@@@MAEPAUIInstance@@XZ // Needs the corresponding declaration, inline body or caller. // FUNCTION: SHH360 0x824f11e0
 
 // Inline and compiler-generated functions emitted in this object.
 // FUNCTION: SHH360 0x824f0e78 ?SetOwner@TCollisionBound@@QAAXPAUIObject@@@Z

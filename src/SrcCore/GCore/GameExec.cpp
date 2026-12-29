@@ -3411,17 +3411,17 @@ void TGame::RenderWatermark() // FUNCTION: SHH 0x101ca1d0 // STUB: SHH360 0x822d
 
 }
 
-void TGame::RenderVersion() // FUNCTION: SHH 0x101ca4f0 // STUB: SHH360 0x822e8ff8
+void TGame::RenderVersion() // FUNCTION: SHH 0x101ca4f0 // FUNCTION: SHH360 0x822e8ff8
 {
 	char version[256];
 
 
 
-
-
-
-
-
+#ifdef _XBOX
+#define VERSION_TEXT_SCALE 0.8f
+#else
+#define VERSION_TEXT_SCALE 0.5f
+#endif
 	sprintf(version, "[RELEASE] v%d.%d %s %s", IStandard->base.pIF->pStaticParams->version_major, IStandard->base.pIF->pStaticParams->version_minor, IStandard->base.pIF->pStaticParams->pVersion_SubString ? IStandard->base.pIF->pStaticParams->pVersion_SubString : "", IStandard->base.pIF->pStaticParams->pVersion_Name ? IStandard->base.pIF->pStaticParams->pVersion_Name : "(Unknown)");
 
 
@@ -3430,11 +3430,11 @@ void TGame::RenderVersion() // FUNCTION: SHH 0x101ca4f0 // STUB: SHH360 0x822e8f
 
 
 	int nLines = dList.Length() + 1;
-	int displayWidth = (int)TRndFont::GetASCIIStringWidth(NULL, version, 0.5f);
-	int displayHeight = ((int)TRndFont::GetHeight(NULL, 0.5f) + 2) * nLines;
+	int displayWidth = (int)TRndFont::GetASCIIStringWidth(NULL, version, VERSION_TEXT_SCALE);
+	int displayHeight = ((int)TRndFont::GetHeight(NULL, VERSION_TEXT_SCALE) + 2) * nLines;
 
 
-	int LineSpacing = (int)TRndFont::GetHeight(NULL, 0.5f) + 2;
+	int LineSpacing = (int)TRndFont::GetHeight(NULL, VERSION_TEXT_SCALE) + 2;
 
 	TRectangle SafeRect;
 	TRnd2DPrim::GetSafeRect(SafeRect, false);
@@ -3454,10 +3454,10 @@ void TGame::RenderVersion() // FUNCTION: SHH 0x101ca4f0 // STUB: SHH360 0x822e8f
 		const char* pLine = i == dList.Length() ? version : dList[i].GetBufPtr();
 		TVector2 vPos((float)TextX, (float)(i * LineSpacing + TextY));
 
-		TRndFont::DrawASCIIString(vPos.x, vPos.y, pLine, VersionColor, 0.5f, 0.5f, -1, -1);
+		TRndFont::DrawASCIIString(vPos.x, vPos.y, pLine, VersionColor, VERSION_TEXT_SCALE, VERSION_TEXT_SCALE, -1, -1);
 	}
 }
-
+#undef VERSION_TEXT_SCALE
 void TGame::GetCameraWorldTransform(float elapsed) // FUNCTION: SHH 0x101ca8e0 // STUB: SHH360 0x822e34f0
 {
 	ICameraControlManager* pCameraManager = rtti_cast<ICameraControlManager>(TGO::GetCamera());

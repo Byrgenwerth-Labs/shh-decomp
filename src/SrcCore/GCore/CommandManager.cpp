@@ -3652,9 +3652,9 @@ template void TArray<TCommandConfigRecord>::Erase(TCommandConfigRecord*, TComman
 // FUNCTION: SHH 0x10114330 ?IsEditorType@IToggleCharacterInputDisable@@UBE_NXZ // FUNCTION: SHH360 0x82259da0
 // FUNCTION: SHH 0x10114340 ??_EIToggleCharacterInputDisable@@UAEPAXI@Z // FUNCTION: SHH360 0x8225b820
 // FUNCTION: SHH 0x10115660 ??$Prop_AddInstPtr@UIObject@@@TScriptDef@@QAEPAUTProperty@@PBDAAU?$IInstancePtr@UIObject@@@@G@Z // FUNCTION: SHH360 0x8225edd0
-// FUNCTION: SHH 0x10117fe0 ?CreateInstance@?$TScriptDefTemplate@UIToggleCharacterInputDisable@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x82258628
+// FUNCTION: SHH 0x10117fe0 ?CreateInstance@?$TScriptDefTemplate@UIToggleCharacterInputDisable@@@@UAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82258628
 // FUNCTION: SHH 0x10118160 ?GetTypeInfo@?$TScriptDefTemplate@UIToggleCharacterInputDisable@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x8225a390
-// FUNCTION: SHH 0x10118190 ?CreateDefaultInstance@?$TScriptDefTemplate@UIToggleCharacterInputDisable@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x8225a3c8
+// FUNCTION: SHH 0x10118190 ?CreateDefaultInstance@?$TScriptDefTemplate@UIToggleCharacterInputDisable@@@@MAEPAUIInstance@@XZ // FUNCTION: SHH360 0x8225a3c8
 // FUNCTION: SHH 0x10118330 ??_G?$TScriptDefTemplate@UIToggleCharacterInputDisable@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82258750
 
 // FUNCTION: SHH 0x10113580 ?GetTypeInfo@TCommandManager@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x8225c598
@@ -3663,9 +3663,9 @@ template void TArray<TCommandConfigRecord>::Erase(TCommandConfigRecord*, TComman
 // FUNCTION: SHH 0x10113880 ?GetTypeName@TCommandManager@@UAEPBDXZ // FUNCTION: SHH360 0x8225c580
 // FUNCTION: SHH 0x101138a0 ?IsEditorType@TCommandManager@@UBE_NXZ // FUNCTION: SHH360 0x8225c590
 // FUNCTION: SHH 0x101138b0 ??_ETCommandManager@@UAEPAXI@Z // FUNCTION: SHH360 0x8225ee78
-// FUNCTION: SHH 0x10117c40 ?CreateInstance@?$TScriptDefTemplate@UTCommandManager@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x822584f8
+// FUNCTION: SHH 0x10117c40 ?CreateInstance@?$TScriptDefTemplate@UTCommandManager@@@@UAEPAUIInstance@@XZ // FUNCTION: SHH360 0x822584f8
 // FUNCTION: SHH 0x10117dc0 ?GetTypeInfo@?$TScriptDefTemplate@UTCommandManager@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x8225a358
-// FUNCTION: SHH 0x10117df0 ?CreateDefaultInstance@?$TScriptDefTemplate@UTCommandManager@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x8225ce70
+// FUNCTION: SHH 0x10117df0 ?CreateDefaultInstance@?$TScriptDefTemplate@UTCommandManager@@@@MAEPAUIInstance@@XZ // FUNCTION: SHH360 0x8225ce70
 // FUNCTION: SHH 0x10117f90 ??_E?$TScriptDefTemplate@UTCommandManager@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82258700
 
 // Inherited inline virtuals and helpers owned by CommandManager.obj:

@@ -2,7 +2,7 @@
 #include "StdDynArray.hpp"
 #include "AISquad.h"
 #include "AITools.h"
-#include "StdTimer.h"
+#include "GCoreTimers.h"
 #include "AIDatabase.h"
 #include "AIAttributes.h"
 #include "GObjects/AI.h"
@@ -72,7 +72,7 @@ void TAISquadMgr::Initialize() // FUNCTION: SHH 0x106e3c40 // FUNCTION: SHH360 0
 	DeleteSquads();
 }
 
-void TAISquadMgr::Update() // FUNCTION: SHH 0x106e3c60 // STUB: SHH360 0x82670990
+void TAISquadMgr::Update() // FUNCTION: SHH 0x106e3c60 // FUNCTION: SHH360 0x82670990
 {
 	unsigned int iSquad;
 	TAISquad* pSquad;
@@ -119,11 +119,11 @@ void TAISquadMgr::Update() // FUNCTION: SHH 0x106e3c60 // STUB: SHH360 0x8267099
 		m_iNextSquadToUpdate = 0;
 	}
 
-
-
-
-
+#ifdef _XBOX
+	if (m_fNextSquadRegenTime < TAITools::GetElapsedTime())
+#else
 	if (TAITools::GetElapsedTime() > m_fNextSquadRegenTime)
+#endif
 	{
 		for (iSquad = 0; iSquad < m_nNumSquads; ++iSquad)
 		{
@@ -137,9 +137,9 @@ void TAISquadMgr::Update() // FUNCTION: SHH 0x106e3c60 // STUB: SHH360 0x8267099
 
 
 
-		TTimerManager::PushTimer(__FILE__, __LINE__, "_RegenSquads");
+		GCORE_PUSH_TIMER("_RegenSquads");
 		GenerateSquads();
-		TTimerManager::PopTimer(__FILE__, __LINE__);
+		GCORE_POP_TIMER();
 		m_fNextSquadRegenTime = TAITools::GetElapsedTime() + m_fSquadRegenRate;
 	}
 

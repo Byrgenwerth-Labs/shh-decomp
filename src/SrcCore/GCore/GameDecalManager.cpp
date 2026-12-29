@@ -1094,11 +1094,11 @@ template void TArray<TDecal>::Add(const TArray<TDecal>&);
 template int TArray<TDecal>::Add(const TDecal&);
 template void TArray<TDecal>::MoveToNewBuffer();
 template void TArray<TDecal>::Add<const TDecal*>(const TDecal*, const TDecal*);
-// FUNCTION: SHH 0x101bd3f0 ?CreateInstance@?$TScriptDefTemplate@UIGameDecalManager@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x822cfc40
+// FUNCTION: SHH 0x101bd3f0 ?CreateInstance@?$TScriptDefTemplate@UIGameDecalManager@@@@UAEPAUIInstance@@XZ // FUNCTION: SHH360 0x822cfc40
 template IInstance* TScriptDefTemplate<IGameDecalManager>::CreateInstance();
 // FUNCTION: SHH 0x101bd570 ?GetTypeInfo@?$TScriptDefTemplate@UIGameDecalManager@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x822d0d00
 template TTypeInfoPrim TScriptDefTemplate<IGameDecalManager>::GetTypeInfo();
-// FUNCTION: SHH 0x101bd5a0 ?CreateDefaultInstance@?$TScriptDefTemplate@UIGameDecalManager@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x822d49b8
+// FUNCTION: SHH 0x101bd5a0 ?CreateDefaultInstance@?$TScriptDefTemplate@UIGameDecalManager@@@@MAEPAUIInstance@@XZ // FUNCTION: SHH360 0x822d49b8
 template IInstance* TScriptDefTemplate<IGameDecalManager>::CreateDefaultInstance();
 
 // Emitted template and inline instances in GameDecalManager.obj:

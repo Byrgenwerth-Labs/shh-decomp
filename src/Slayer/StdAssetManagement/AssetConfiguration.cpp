@@ -158,3 +158,28 @@ bool PackageSystem::TAssetConfiguration::EnumerateEntries(const TTargetPlatform 
 // FUNCTION: SHH 0x10bcea00 ??$Destroy@PAUTAssetType@TAssetConfiguration@PackageSystem@@@opt@@YAXPAUTAssetType@TAssetConfiguration@PackageSystem@@0@Z // FUNCTION: SHH360 0x82ea1f10
 // FUNCTION: SHH 0x10bceb20 ??$MoveOpt@PAUTAssetType@TAssetConfiguration@PackageSystem@@PAU123@@detail@opt@@YAXPAUTAssetType@TAssetConfiguration@PackageSystem@@00U?$IsPODTag@$0A@@01@@Z // FUNCTION: SHH360 0x82ea1e98
 // FUNCTION: SHH 0x10bcebe0 ??$placement_new@UTAssetType@TAssetConfiguration@PackageSystem@@U123@@@YAPAUTAssetType@TAssetConfiguration@PackageSystem@@PAXABU012@@Z // FUNCTION: SHH360 0x82ea1b88
+
+// Inline and compiler-generated functions emitted in this object.
+// FUNCTION: SHH360 0x82ea18d0 ??0TAssetType@TAssetConfiguration@PackageSystem@@QAA@XZ
+// FUNCTION: SHH360 0x82ea19c0 ?Begin@?$TArray@UTEntry@TAssetConfiguration@PackageSystem@@@@QAAPAUTEntry@TAssetConfiguration@PackageSystem@@XZ
+// FUNCTION: SHH360 0x82ea19c8 ?Length@?$TArray@UTAssetType@TAssetConfiguration@PackageSystem@@@@QBAHXZ
+// FUNCTION: SHH360 0x82ea19d0 ??0TAssetType@TAssetConfiguration@PackageSystem@@QAA@ABU012@@Z
+// FUNCTION: SHH360 0x82ea1a28 ?IsPtrType@?$type_utils@UTEntry@TAssetConfiguration@PackageSystem@@@@SA_NXZ
+// FUNCTION: SHH360 0x82ea1a30 ?IsInGlobalHeap@?$type_utils@UTEntry@TAssetConfiguration@PackageSystem@@@@SA_NABUTEntry@TAssetConfiguration@PackageSystem@@@Z
+// FUNCTION: SHH360 0x82ea1a38 ?IsPtrType@?$type_utils@UTAssetType@TAssetConfiguration@PackageSystem@@@@SA_NXZ
+// FUNCTION: SHH360 0x82ea1a40 ?IsInGlobalHeap@?$type_utils@UTAssetType@TAssetConfiguration@PackageSystem@@@@SA_NABUTAssetType@TAssetConfiguration@PackageSystem@@@Z
+// FUNCTION: SHH360 0x82ea1a48 ?Length@?$TArray@UTEntry@TAssetConfiguration@PackageSystem@@@@QBAHXZ
+// FUNCTION: SHH360 0x82ea1a50 ?Begin@?$TArray@UTAssetType@TAssetConfiguration@PackageSystem@@@@QAAPAUTAssetType@TAssetConfiguration@PackageSystem@@XZ
+// FUNCTION: SHH360 0x82ea1a58 ?End@?$TArray@UTAssetType@TAssetConfiguration@PackageSystem@@@@QAAPAUTAssetType@TAssetConfiguration@PackageSystem@@XZ
+// FUNCTION: SHH360 0x82ea1ad0 ??_GTAssetType@TAssetConfiguration@PackageSystem@@QAAPAXI@Z
+// FUNCTION: SHH360 0x82ea1b30 ??4TAssetType@TAssetConfiguration@PackageSystem@@QAAAAU012@ABU012@@Z
+// FUNCTION: SHH360 0x82ea1c78 ?End@?$TArray@UTEntry@TAssetConfiguration@PackageSystem@@@@QAAPAUTEntry@TAssetConfiguration@PackageSystem@@XZ
+// FUNCTION: SHH360 0x82ea1cf8 ??$DestroyOpt@PAUTAssetType@TAssetConfiguration@PackageSystem@@@detail@opt@@YAXPAUTAssetType@TAssetConfiguration@PackageSystem@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82ea1db8 ??$UninitializedCopyOpt@PAUTAssetType@TAssetConfiguration@PackageSystem@@PAU123@@detail@opt@@YAXPAUTAssetType@TAssetConfiguration@PackageSystem@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82ea1e80 ??$placement_new@UTEntry@TAssetConfiguration@PackageSystem@@U123@@@YAPAUTEntry@TAssetConfiguration@PackageSystem@@PAXABU012@@Z
+// FUNCTION: SHH360 0x82ea1f40 ??$DestroyOpt@PAUTEntry@TAssetConfiguration@PackageSystem@@@detail@opt@@YAXPAUTEntry@TAssetConfiguration@PackageSystem@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82ea1fa0 ??$UninitializedCopy@PAUTAssetType@TAssetConfiguration@PackageSystem@@PAU123@@opt@@YAXPAUTAssetType@TAssetConfiguration@PackageSystem@@00@Z
+// FUNCTION: SHH360 0x82ea1fd0 ??$UninitializedCopyOpt@PAUTEntry@TAssetConfiguration@PackageSystem@@PAU123@@detail@opt@@YAXPAUTEntry@TAssetConfiguration@PackageSystem@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82ea2138 ??$Move@PAUTAssetType@TAssetConfiguration@PackageSystem@@PAU123@@opt@@YAXPAUTAssetType@TAssetConfiguration@PackageSystem@@00@Z
+// FUNCTION: SHH360 0x82ea2168 ??$MoveOpt@PAUTEntry@TAssetConfiguration@PackageSystem@@PAU123@@detail@opt@@YAXPAUTEntry@TAssetConfiguration@PackageSystem@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82ea21f8 ??$Destroy@PAUTEntry@TAssetConfiguration@PackageSystem@@@opt@@YAXPAUTEntry@TAssetConfiguration@PackageSystem@@0@Z

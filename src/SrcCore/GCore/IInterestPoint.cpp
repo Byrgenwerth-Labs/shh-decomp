@@ -81,9 +81,9 @@ const char* IInterestPoint::SlayEd_QueryDrawSpriteID() // FUNCTION: SHH 0x106c4f
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x106c51a0 ??_EIInterestPoint@@UAEPAXI@Z // FUNCTION: SHH360 0x8265a130
 // FUNCTION: SHH 0x106c5530 ??_E?$TScriptDefTemplate@UIInterestPoint@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82659fa8
-// FUNCTION: SHH 0x106c51e0 ?CreateInstance@?$TScriptDefTemplate@UIInterestPoint@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x82659db8
+// FUNCTION: SHH 0x106c51e0 ?CreateInstance@?$TScriptDefTemplate@UIInterestPoint@@@@UAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82659db8
 // FUNCTION: SHH 0x106c5360 ?GetTypeInfo@?$TScriptDefTemplate@UIInterestPoint@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x8265a198
-// FUNCTION: SHH 0x106c5390 ?CreateDefaultInstance@?$TScriptDefTemplate@UIInterestPoint@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82659e90
+// FUNCTION: SHH 0x106c5390 ?CreateDefaultInstance@?$TScriptDefTemplate@UIInterestPoint@@@@MAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82659e90
 
 // Inline and compiler-generated functions emitted in this object.
 // FUNCTION: SHH360 0x82659bb0 ?GetInterestPointTypes@TAIDB_ConstantsRecord@@QAAABU?$TArray@UTIDString@@@@XZ

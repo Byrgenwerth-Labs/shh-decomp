@@ -7,7 +7,7 @@
 #include "Slayer/Standard/TXMLPropertyFormatter.h"
 #include "TXMLPropertyFormatter.hpp"
 #include "PackageUtilities.h"
-#include <algorithm>
+#include "StdAlg.h"
 #include <limits.h>
 // include: c:\slayer\PC
 using namespace PackageSystem;
@@ -186,7 +186,6 @@ const char* TPackage::Name() const // FUNCTION: SHH 0x10be5100 // FUNCTION: SHH3
 }
 
 
-
 int PackageSystem::TPackage::QueryAssetCountB(bool includeChildren) const // FUNCTION: SHH 0x10be52e0 // FUNCTION: SHH360 0x82eb0ba0
 {
 
@@ -209,7 +208,6 @@ int PackageSystem::TPackage::QueryAssetCount(unsigned int type, bool includeChil
 	return 0;
 }
 
-
 void PackageSystem::TPackage::QueryAssetList(TArray<PackageSystem::TPackage::TAssetReference>& dList, unsigned int type, bool includeChildren, bool removeDuplicates) const // FUNCTION: SHH 0x10be53d0 // FUNCTION: SHH360 0x82eb4858
 {
 	if (includeChildren)
@@ -230,31 +228,33 @@ void PackageSystem::TPackage::QueryAssetList(TArray<PackageSystem::TPackage::TAs
 			dList.Add(ref);
 		}
 	}
-
 	if (removeDuplicates)
 	{
+#ifdef _XBOX
+		Std::Sort(dList.Begin(), dList.End());
+#else
 		std::sort(dList.Begin(), dList.End());
-
+#endif
 		for (TAssetRefList::iterator ref = dList.Begin(); ref != dList.End(); ++ref)
 		{
 			TAssetRefList::iterator next = ref;
 			++next;
-
 			if (next != dList.End())
 			{
 				while (*ref == *next)
+#ifdef _XBOX
+					dList.Erase(next);
+#else
 					dList.Erase(next, next + 1);
+#endif
 			}
 		}
 	}
 }
-
 int PackageSystem::TPackage::QueryChildPackageCount() const // FUNCTION: SHH 0x10be5620 // FUNCTION: SHH360 0x82eb05e0
 {
 	return m_dChildren.Length();
 }
-
-
 const char* PackageSystem::TPackage::QueryChildPackageName(const int idx) const // FUNCTION: SHH 0x10be5640 // FUNCTION: SHH360 0x82eb0c50
 {
 	ASSERTMSG(idx>0 && idx<m_dChildren.Length(), "Package index out of range!");
@@ -324,14 +324,16 @@ bool TPackage::RemovePackage(const char* name) // FUNCTION: SHH 0x10be5af0 // FU
 		if (StrCmp((*child)->Name(), name) == 0)
 		{
 			delete *child;
+#ifdef _XBOX
+			m_dChildren.Erase(child);
+#else
 			m_dChildren.Erase(child, child + 1);
+#endif
 			return true;
 		}
 	}
 	return false;
 }
-
-
 bool PackageSystem::TPackage::IsAssetInTree(const char* name, unsigned int type) const // FUNCTION: SHH 0x10be5cc0 // FUNCTION: SHH360 0x82eb0d48
 {
 	if (m_dAsset[type])
@@ -351,8 +353,6 @@ bool PackageSystem::TPackage::IsAssetInTree(const char* name, unsigned int type)
 
 	return false;
 }
-
-
 
 bool PackageSystem::TPackage::IsChild(const char* name) const // FUNCTION: SHH 0x10be5df0 // FUNCTION: SHH360 0x82eb0e68
 {
@@ -416,7 +416,11 @@ bool TPackage::RemoveAsset(const char* name, const RESOURCETYPE type, const shor
 		{
 			if (StrCmp(m_stringTable[asset->m_nameIndex], name) == 0 && asset->m_streamSegment == streamSegment)
 			{
+#ifdef _XBOX
+				list->Erase(asset);
+#else
 				list->Erase(asset, asset + 1);
+#endif
 				return true;
 			}
 		}
@@ -424,10 +428,6 @@ bool TPackage::RemoveAsset(const char* name, const RESOURCETYPE type, const shor
 
 	return false;
 }
-
-
-
-
 
 
 
@@ -593,3 +593,107 @@ inline void TPackage::TAssetRefSerializer::XML_Serialize(TXMLPropertyFormatter& 
 }
 
 // FUNCTION: SHH 0x10be66d0 static ValidateName
+
+// Inline and compiler-generated functions emitted in this object.
+// FUNCTION: SHH360 0x82eafc48 ??8TAssetReference@TPackage@PackageSystem@@QBA_NABU012@@Z
+// FUNCTION: SHH360 0x82eafd60 ??0TAssetReference_Internal@TPackage@PackageSystem@@QAA@XZ
+// FUNCTION: SHH360 0x82eafdf8 ?Length@?$TArray@UTAssetReference_Internal@TPackage@PackageSystem@@@@QBAHXZ
+// FUNCTION: SHH360 0x82eafe00 ?Begin@?$TArray@UTAssetReference_Internal@TPackage@PackageSystem@@@@QAAPAUTAssetReference_Internal@TPackage@PackageSystem@@XZ
+// FUNCTION: SHH360 0x82eafe08 ?Begin@?$TArray@UTAssetReference_Internal@TPackage@PackageSystem@@@@QBAPBUTAssetReference_Internal@TPackage@PackageSystem@@XZ
+// FUNCTION: SHH360 0x82eafe10 ?End@?$TArray@UTAssetReference_Internal@TPackage@PackageSystem@@@@QAAPAUTAssetReference_Internal@TPackage@PackageSystem@@XZ
+// FUNCTION: SHH360 0x82eafe28 ?End@?$TArray@UTAssetReference_Internal@TPackage@PackageSystem@@@@QBAPBUTAssetReference_Internal@TPackage@PackageSystem@@XZ
+// FUNCTION: SHH360 0x82eafeb8 ?Length@?$TArray@PAUTPackage@PackageSystem@@@@QBAHXZ
+// FUNCTION: SHH360 0x82eafec0 ?Begin@?$TArray@PAUTPackage@PackageSystem@@@@QAAPAPAUTPackage@PackageSystem@@XZ
+// FUNCTION: SHH360 0x82eafec8 ?Begin@?$TArray@PAUTPackage@PackageSystem@@@@QBAPBQAUTPackage@PackageSystem@@XZ
+// FUNCTION: SHH360 0x82eafed0 ?End@?$TArray@PAUTPackage@PackageSystem@@@@QAAPAPAUTPackage@PackageSystem@@XZ
+// FUNCTION: SHH360 0x82eafee8 ?End@?$TArray@PAUTPackage@PackageSystem@@@@QBAPBQAUTPackage@PackageSystem@@XZ
+// FUNCTION: SHH360 0x82eaff00 ??0?$TArray@UTAssetRefSerializer@TPackage@PackageSystem@@@@QAA@XZ
+// FUNCTION: SHH360 0x82eaff78 ?Length@?$TArray@UTAssetRefSerializer@TPackage@PackageSystem@@@@QBAHXZ
+// FUNCTION: SHH360 0x82eaff80 ?Begin@?$TArray@UTAssetReference@TPackage@PackageSystem@@@@QAAPAUTAssetReference@TPackage@PackageSystem@@XZ
+// FUNCTION: SHH360 0x82eaff88 ??0TAssetReference_Internal@TPackage@PackageSystem@@QAA@ABU012@@Z
+// FUNCTION: SHH360 0x82eaffa8 ?IsPtrType@?$type_utils@UTAssetReference_Internal@TPackage@PackageSystem@@@@SA_NXZ
+// FUNCTION: SHH360 0x82eaffb0 ?IsInGlobalHeap@?$type_utils@UTAssetReference_Internal@TPackage@PackageSystem@@@@SA_NABUTAssetReference_Internal@TPackage@PackageSystem@@@Z
+// FUNCTION: SHH360 0x82eaffb8 ?IsPtrType@?$type_utils@PAUTPackage@PackageSystem@@@@SA_NXZ
+// FUNCTION: SHH360 0x82eaffc0 ?IsInGlobalHeap@?$type_utils@PAUTPackage@PackageSystem@@@@SA_NPBUTPackage@PackageSystem@@@Z
+// FUNCTION: SHH360 0x82eaffc8 ?IsPtrType@?$type_utils@UTAssetRefSerializer@TPackage@PackageSystem@@@@SA_NXZ
+// FUNCTION: SHH360 0x82eaffd0 ?IsInGlobalHeap@?$type_utils@UTAssetRefSerializer@TPackage@PackageSystem@@@@SA_NABUTAssetRefSerializer@TPackage@PackageSystem@@@Z
+// FUNCTION: SHH360 0x82eaffd8 ?IsPtrType@?$type_utils@UTAssetReference@TPackage@PackageSystem@@@@SA_NXZ
+// FUNCTION: SHH360 0x82eaffe0 ?IsInGlobalHeap@?$type_utils@UTAssetReference@TPackage@PackageSystem@@@@SA_NABUTAssetReference@TPackage@PackageSystem@@@Z
+// FUNCTION: SHH360 0x82eb00f8 ?Begin@?$TArray@UTAssetRefSerializer@TPackage@PackageSystem@@@@QAAPAUTAssetRefSerializer@TPackage@PackageSystem@@XZ
+// FUNCTION: SHH360 0x82eb0100 ?End@?$TArray@UTAssetRefSerializer@TPackage@PackageSystem@@@@QAAPAUTAssetRefSerializer@TPackage@PackageSystem@@XZ
+// FUNCTION: SHH360 0x82eb01b0 ?Length@?$TArray@UTAssetReference@TPackage@PackageSystem@@@@QBAHXZ
+// FUNCTION: SHH360 0x82eb01b8 ??4TAssetReference_Internal@TPackage@PackageSystem@@QAAAAU012@ABU012@@Z
+// FUNCTION: SHH360 0x82eb01f8 ??$DestroyOpt@PAUTAssetReference_Internal@TPackage@PackageSystem@@@detail@opt@@YAXPAUTAssetReference_Internal@TPackage@PackageSystem@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82eb0228 ??$DestroyOpt@PAPAUTPackage@PackageSystem@@@detail@opt@@YAXPAPAUTPackage@PackageSystem@@0U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82eb0290 ??$DestroyOpt@PAUTAssetReference@TPackage@PackageSystem@@@detail@opt@@YAXPAUTAssetReference@TPackage@PackageSystem@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82eb0320 ??$UninitializedCopyOpt@PAPAUTPackage@PackageSystem@@PAPAU12@@detail@opt@@YAXPAPAUTPackage@PackageSystem@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82eb0348 ??$Serialize@UTPackage@PackageSystem@@@TXMLPropertyTextStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTPackage@PackageSystem@@AAUTArchive@@@Z
+// FUNCTION: SHH360 0x82eb0360 ??$Deserialize@UTPackage@PackageSystem@@@TXMLPropertyBinaryStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTPackage@PackageSystem@@PBUTXMLPropNodeLink@@@Z
+// FUNCTION: SHH360 0x82eb0378 ??$Deserialize@UTPackage@PackageSystem@@@TXMLPropertyTextStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTPackage@PackageSystem@@PBUTXMLPropNodeLink@@@Z
+// FUNCTION: SHH360 0x82eb0390 ??$Deserialize@UTPackage@PackageSystem@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTPackage@PackageSystem@@PBUTXMLPropNodeLink@@@Z
+// FUNCTION: SHH360 0x82eb03a8 ?Back@?$TArray@UTAssetRefSerializer@TPackage@PackageSystem@@@@QAAAAUTAssetRefSerializer@TPackage@PackageSystem@@XZ
+// FUNCTION: SHH360 0x82eb03b8 ??$_Checked_base@PAUTAssetReference@TPackage@PackageSystem@@@std@@YAPAUTAssetReference@TPackage@PackageSystem@@AAPAU123@U_Unchanged_checked_iterator_base_type_tag@0@@Z
+// FUNCTION: SHH360 0x82eb03c0 ??0?$pair@PAUTAssetReference@TPackage@PackageSystem@@PAU123@@std@@QAA@ABQAUTAssetReference@TPackage@PackageSystem@@0@Z
+// FUNCTION: SHH360 0x82eb03d8 ??$placement_new@UTAssetReference_Internal@TPackage@PackageSystem@@U123@@@YAPAUTAssetReference_Internal@TPackage@PackageSystem@@PAXABU012@@Z
+// FUNCTION: SHH360 0x82eb0408 ??$MoveOpt@PAUTPackage@PackageSystem@@@detail@opt@@YAXPAPAUTPackage@PackageSystem@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82eb0428 ??$placement_new@UTAssetReference@TPackage@PackageSystem@@U123@@@YAPAUTAssetReference@TPackage@PackageSystem@@PAXABU012@@Z
+// FUNCTION: SHH360 0x82eb0458 ??$_Dist_type@PAUTAssetReference@TPackage@PackageSystem@@@std@@YAPAHPAUTAssetReference@TPackage@PackageSystem@@@Z
+// FUNCTION: SHH360 0x82eb0460 ??$_Val_type@PAUTAssetReference@TPackage@PackageSystem@@@std@@YAPAUTAssetReference@TPackage@PackageSystem@@PAU123@@Z
+// FUNCTION: SHH360 0x82eb0468 ??$swap@UTAssetReference@TPackage@PackageSystem@@@std@@YAXAAUTAssetReference@TPackage@PackageSystem@@0@Z
+// FUNCTION: SHH360 0x82eb0570 ??$_Iter_random@PAUTAssetReference@TPackage@PackageSystem@@PAU123@@std@@YA?AUrandom_access_iterator_tag@0@ABQAUTAssetReference@TPackage@PackageSystem@@0@Z
+// FUNCTION: SHH360 0x82eb0578 ??$_Ptr_cat@PAUTAssetReference@TPackage@PackageSystem@@PAU123@@std@@YA?AU_Nonscalar_ptr_iterator_tag@0@AAPAUTAssetReference@TPackage@PackageSystem@@0@Z
+// FUNCTION: SHH360 0x82eb0580 ??$_Copy_backward_opt@PAUTAssetReference@TPackage@PackageSystem@@PAU123@Uforward_iterator_tag@std@@@std@@YAPAUTAssetReference@TPackage@PackageSystem@@PAU123@00Uforward_iterator_tag@0@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z
+// FUNCTION: SHH360 0x82eb05e8 ??A?$TArray@PAUTPackage@PackageSystem@@@@QAAAAPAUTPackage@PackageSystem@@H@Z
+// FUNCTION: SHH360 0x82eb05f0 ??A?$TArray@PAUTPackage@PackageSystem@@@@QBAABQAUTPackage@PackageSystem@@H@Z
+// FUNCTION: SHH360 0x82eb05f8 ??A?$TArray@UTAssetRefSerializer@TPackage@PackageSystem@@@@QAAAAUTAssetRefSerializer@TPackage@PackageSystem@@H@Z
+// FUNCTION: SHH360 0x82eb0600 ?End@?$TArray@UTAssetReference@TPackage@PackageSystem@@@@QAAPAUTAssetReference@TPackage@PackageSystem@@XZ
+// FUNCTION: SHH360 0x82eb0620 ??$Destroy@PAUTAssetReference_Internal@TPackage@PackageSystem@@@opt@@YAXPAUTAssetReference_Internal@TPackage@PackageSystem@@0@Z
+// FUNCTION: SHH360 0x82eb0628 ??$Destroy@PAPAUTPackage@PackageSystem@@@opt@@YAXPAPAUTPackage@PackageSystem@@0@Z
+// FUNCTION: SHH360 0x82eb0630 ??$Destroy@PAUTAssetReference@TPackage@PackageSystem@@@opt@@YAXPAUTAssetReference@TPackage@PackageSystem@@0@Z
+// FUNCTION: SHH360 0x82eb0638 ??A?$TArray@UTAssetReference_Internal@TPackage@PackageSystem@@@@QAAAAUTAssetReference_Internal@TPackage@PackageSystem@@H@Z
+// FUNCTION: SHH360 0x82eb0640 ??$UninitializedCopy@PAPAUTPackage@PackageSystem@@PAPAU12@@opt@@YAXPAPAUTPackage@PackageSystem@@00@Z
+// FUNCTION: SHH360 0x82eb0668 ??$_Checked_base@PAUTAssetReference@TPackage@PackageSystem@@@std@@YAPAUTAssetReference@TPackage@PackageSystem@@AAPAU123@@Z
+// FUNCTION: SHH360 0x82eb0670 ?Back@?$TArray@UTAssetReference_Internal@TPackage@PackageSystem@@@@QAAAAUTAssetReference_Internal@TPackage@PackageSystem@@XZ
+// FUNCTION: SHH360 0x82eb0680 ??$UninitializedCopyOpt@PAUTAssetReference_Internal@TPackage@PackageSystem@@PAU123@@detail@opt@@YAXPAUTAssetReference_Internal@TPackage@PackageSystem@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82eb06c0 ??$Move@PAPAUTPackage@PackageSystem@@PAPAU12@@opt@@YAXPAPAUTPackage@PackageSystem@@00@Z
+// FUNCTION: SHH360 0x82eb06e0 ??$UninitializedCopyOpt@PAUTAssetReference@TPackage@PackageSystem@@PAU123@@detail@opt@@YAXPAUTAssetReference@TPackage@PackageSystem@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82eb0720 ??$MoveOpt@PAUTAssetReference_Internal@TPackage@PackageSystem@@PAU123@@detail@opt@@YAXPAUTAssetReference_Internal@TPackage@PackageSystem@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82eb0760 ??$MoveOpt@PAUTAssetReference@TPackage@PackageSystem@@PAU123@@detail@opt@@YAXPAUTAssetReference@TPackage@PackageSystem@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82eb07a0 ??$iter_swap@PAUTAssetReference@TPackage@PackageSystem@@PAU123@@std@@YAXPAUTAssetReference@TPackage@PackageSystem@@0@Z
+// FUNCTION: SHH360 0x82eb07d8 ??$_Med3@PAUTAssetReference@TPackage@PackageSystem@@@std@@YAXPAUTAssetReference@TPackage@PackageSystem@@00@Z
+// FUNCTION: SHH360 0x82eb09f0 ??$_Copy_backward_opt@PAUTAssetReference@TPackage@PackageSystem@@PAU123@@std@@YAPAUTAssetReference@TPackage@PackageSystem@@PAU123@00Urandom_access_iterator_tag@0@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z
+// FUNCTION: SHH360 0x82eb0a50 ??$_Pop_heap@PAUTAssetReference@TPackage@PackageSystem@@HU123@@std@@YAXPAUTAssetReference@TPackage@PackageSystem@@00U123@PAH@Z
+// FUNCTION: SHH360 0x82eb16e0 ??$UninitializedCopy@PAUTAssetReference@TPackage@PackageSystem@@PAU123@@opt@@YAXPAUTAssetReference@TPackage@PackageSystem@@00@Z
+// FUNCTION: SHH360 0x82eb1778 ??$Move@PAUTAssetReference@TPackage@PackageSystem@@PAU123@@opt@@YAXPAUTAssetReference@TPackage@PackageSystem@@00@Z
+// FUNCTION: SHH360 0x82eb1870 ??$_Make_heap@PAUTAssetReference@TPackage@PackageSystem@@HU123@@std@@YAXPAUTAssetReference@TPackage@PackageSystem@@0PAH0@Z
+// FUNCTION: SHH360 0x82eb1948 ??$_Pop_heap_0@PAUTAssetReference@TPackage@PackageSystem@@U123@@std@@YAXPAUTAssetReference@TPackage@PackageSystem@@00@Z
+// FUNCTION: SHH360 0x82eb19b8 ??0TAssetRefSerializer@TPackage@PackageSystem@@QAA@XZ
+// FUNCTION: SHH360 0x82eb1a30 ?Erase@?$TArray@UTAssetReference_Internal@TPackage@PackageSystem@@@@QAAXPAUTAssetReference_Internal@TPackage@PackageSystem@@@Z
+// FUNCTION: SHH360 0x82eb1a38 ?Erase@?$TArray@PAUTPackage@PackageSystem@@@@QAAXPAPAUTPackage@PackageSystem@@@Z
+// FUNCTION: SHH360 0x82eb1a40 ?Erase@?$TArray@UTAssetReference@TPackage@PackageSystem@@@@QAAXPAUTAssetReference@TPackage@PackageSystem@@@Z
+// FUNCTION: SHH360 0x82eb1f30 ??_GTAssetRefSerializer@TPackage@PackageSystem@@QAAPAXI@Z
+// FUNCTION: SHH360 0x82eb2db0 ?Reserve@?$TArray@UTAssetReference_Internal@TPackage@PackageSystem@@@@QAAXH@Z
+// FUNCTION: SHH360 0x82eb2dc8 ??$DestroyOpt@PAUTAssetRefSerializer@TPackage@PackageSystem@@@detail@opt@@YAXPAUTAssetRefSerializer@TPackage@PackageSystem@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82eb2e58 ??$_Insertion_sort@PAUTAssetReference@TPackage@PackageSystem@@@std@@YAXPAUTAssetReference@TPackage@PackageSystem@@0@Z
+// FUNCTION: SHH360 0x82eb2e60 ??$_Sort_heap@PAUTAssetReference@TPackage@PackageSystem@@@std@@YAXPAUTAssetReference@TPackage@PackageSystem@@0@Z
+// FUNCTION: SHH360 0x82eb2ef0 ??_GTPackage@PackageSystem@@QAAPAXI@Z
+// FUNCTION: SHH360 0x82eb3330 ?AddAndGet@?$TArray@UTAssetReference_Internal@TPackage@PackageSystem@@@@QAAAAUTAssetReference_Internal@TPackage@PackageSystem@@ABU234@@Z
+// FUNCTION: SHH360 0x82eb33b0 ??$sort_heap@PAUTAssetReference@TPackage@PackageSystem@@@std@@YAXPAUTAssetReference@TPackage@PackageSystem@@0@Z
+// FUNCTION: SHH360 0x82eb3c80 ?XML_Serialize@TAssetReference_Internal@TPackage@PackageSystem@@QAAXAAUTXMLPropertyFormatter@@@Z
+// FUNCTION: SHH360 0x82eb3de0 ??0TAssetRefSerializer@TPackage@PackageSystem@@QAA@ABU012@@Z
+// FUNCTION: SHH360 0x82eb3e58 ??$sort@PAUTAssetReference@TPackage@PackageSystem@@@std@@YAXPAUTAssetReference@TPackage@PackageSystem@@0@Z
+// FUNCTION: SHH360 0x82eb3e68 ??$XML_SerializationDelegate@UTAssetReference_Internal@TPackage@PackageSystem@@@@YAXAAUTAssetReference_Internal@TPackage@PackageSystem@@AAUTXMLPropertyFormatter@@@Z
+// FUNCTION: SHH360 0x82eb3ec8 ??4TAssetRefSerializer@TPackage@PackageSystem@@QAAAAU012@ABU012@@Z
+// FUNCTION: SHH360 0x82eb3f08 ??$placement_new@UTAssetRefSerializer@TPackage@PackageSystem@@U123@@@YAPAUTAssetRefSerializer@TPackage@PackageSystem@@PAXABU012@@Z
+// FUNCTION: SHH360 0x82eb3f20 ??0TAssetRefSerializer@TPackage@PackageSystem@@QAA@IPAU?$TArray@UTAssetReference_Internal@TPackage@PackageSystem@@@@@Z
+// FUNCTION: SHH360 0x82eb3f98 ??$Sort@PAUTAssetReference@TPackage@PackageSystem@@@Std@@YAXPAUTAssetReference@TPackage@PackageSystem@@0@Z
+// FUNCTION: SHH360 0x82eb4648 ??$UninitializedCopyOpt@PAUTAssetRefSerializer@TPackage@PackageSystem@@PAU123@@detail@opt@@YAXPAUTAssetRefSerializer@TPackage@PackageSystem@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82eb4b90 ??$Move@PAUTAssetRefSerializer@TPackage@PackageSystem@@PAU123@@opt@@YAXPAUTAssetRefSerializer@TPackage@PackageSystem@@00@Z
+// FUNCTION: SHH360 0x82eb4bc0 ?XML_Serialize@TAssetRefSerializer@TPackage@PackageSystem@@QAAXAAUTXMLPropertyFormatter@@@Z
+// FUNCTION: SHH360 0x82eb4da0 ??$XML_SerializationDelegate@UTAssetRefSerializer@TPackage@PackageSystem@@@@YAXAAUTAssetRefSerializer@TPackage@PackageSystem@@AAUTXMLPropertyFormatter@@@Z
+// FUNCTION: SHH360 0x82eb51b0 ?Reserve@?$TArray@UTAssetRefSerializer@TPackage@PackageSystem@@@@QAAXH@Z
+// FUNCTION: SHH360 0x82eb5418 ?AddAndGet@?$TArray@UTAssetRefSerializer@TPackage@PackageSystem@@@@QAAAAUTAssetRefSerializer@TPackage@PackageSystem@@ABU234@@Z
+// FUNCTION: SHH360 0x82eb60a8 ??$Serialize@UTPackage@PackageSystem@@@TXMLPropertyBinaryStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTPackage@PackageSystem@@AAUTArchive@@@Z
+// FUNCTION: SHH360 0x82eb6188 ??$Serialize@UTPackage@PackageSystem@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTPackage@PackageSystem@@AAUTArchive@@@Z
+// FUNCTION: SHH360 0x82eb6190 ??$Deserialize@UTPackage@PackageSystem@@@TXMLPropertyTextStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTPackage@PackageSystem@@PBUTXMLPropNodeLink@@@Z
+// FUNCTION: SHH360 0x82eb6ad0 ??$XML_SerializeText@UTPackage@PackageSystem@@@TXMLPropertyArchiveHandler@@QAA_NPBDAAUTPackage@PackageSystem@@ABUTFileName@@PAUTSaxParserInterface@@@Z

@@ -19,6 +19,13 @@ static inline TEInterface* IEngine() { return IStandard->base.pIF; }
 // The default controller key identifiers used by the console display.
 namespace
 {
+#ifdef _XBOX
+#define STANDARD_CONTROLLER_TOGGLE static_cast<COMMAND>(5)
+#define STANDARD_CONTROLLER_LEFT static_cast<COMMAND>(38)
+#define STANDARD_CONTROLLER_RIGHT static_cast<COMMAND>(39)
+#define STANDARD_CONTROLLER_UP static_cast<COMMAND>(40)
+#define STANDARD_CONTROLLER_DOWN static_cast<COMMAND>(41)
+#else
 	enum
 	{
 		STANDARD_CONTROLLER_TOGGLE = 5,
@@ -27,15 +34,8 @@ namespace
 		STANDARD_CONTROLLER_UP = 40,
 		STANDARD_CONTROLLER_DOWN = 41
 	};
+#endif
 }
-
-
-
-
-
-
-
-
 
 
 
@@ -247,19 +247,19 @@ void TI_C_D_D_Base::CopyThis(TI_C_D_D_Base* other) // FUNCTION: SHH 0x10224e00 /
 
 
 
-TI_C_D_D_CommandList::TI_C_D_D_CommandList(TInteractiveConsoleDebugDisplay* pMaster) : TI_C_D_D_Base(pMaster), m_bEnabled(true), m_bAndCommands(false), m_commandThrottle(0), m_commandThrottleTimer(0) // FUNCTION: SHH 0x10224e30 // STUB: SHH360 0x8232c7c8
+TI_C_D_D_CommandList::TI_C_D_D_CommandList(TInteractiveConsoleDebugDisplay* pMaster) : TI_C_D_D_Base(pMaster), m_bEnabled(true), m_bAndCommands(false), m_commandThrottle(0), m_commandThrottleTimer(0) // FUNCTION: SHH 0x10224e30 // FUNCTION: SHH360 0x8232c7c8
 {
 	m_dKeys.Clear();
 	m_dCommands.Clear();
 }
 
 
-TI_C_D_D_CommandList::TI_C_D_D_CommandList(TI_C_D_D_CommandList& other) : TI_C_D_D_Base(other.m_pMaster) // FUNCTION: SHH 0x10224ee0 // STUB: SHH360 0x82330eb8
+TI_C_D_D_CommandList::TI_C_D_D_CommandList(TI_C_D_D_CommandList& other) : TI_C_D_D_Base(other.m_pMaster) // FUNCTION: SHH 0x10224ee0 // FUNCTION: SHH360 0x82330eb8
 {
 	CopyThis(&other);
 }
 
-TI_C_D_D_CommandList::~TI_C_D_D_CommandList() // FUNCTION: SHH 0x10224f60 // STUB: SHH360 0x8232c9b8
+TI_C_D_D_CommandList::~TI_C_D_D_CommandList() // FUNCTION: SHH 0x10224f60 // FUNCTION: SHH360 0x8232c9b8
 {
 
 }
@@ -393,7 +393,7 @@ TI_C_D_D_CommandList& TI_C_D_D_CommandList::operator=(TI_C_D_D_CommandList& othe
 	return *this;
 }
 
-void TI_C_D_D_CommandList::CopyThis(TI_C_D_D_Base* other) // FUNCTION: SHH 0x102256a0 // STUB: SHH360 0x823302a0
+void TI_C_D_D_CommandList::CopyThis(TI_C_D_D_Base* other) // FUNCTION: SHH 0x102256a0 // FUNCTION: SHH360 0x823302a0
 {
 	TI_C_D_D_Base::CopyThis(other);
 	m_dKeys.Clear();
@@ -1598,7 +1598,7 @@ TI_C_D_D_ElementEdit::TI_C_D_D_ElementEdit(TI_C_D_D_ElementEdit& other) : TI_C_D
 	m_backspace.AddCommand(DIK_BACK);
 }
 
-TI_C_D_D_ElementEdit::~TI_C_D_D_ElementEdit() // FUNCTION: SHH 0x102290d0 // STUB: SHH360 0x8232eb30
+TI_C_D_D_ElementEdit::~TI_C_D_D_ElementEdit() // FUNCTION: SHH 0x102290d0 // FUNCTION: SHH360 0x8232eb30
 {
 	DeleteAllFields();
 }
@@ -1958,7 +1958,7 @@ void TI_C_D_D_ElementEdit::Tick() // FUNCTION: SHH 0x1022a700 // FUNCTION: SHH36
 
 
 
-void TI_C_D_D_ElementEdit::SetStandard(TI_C_D_D_ElementEdit* group, bool bUseController) // FUNCTION: SHH 0x1022a950 // STUB: SHH360 0x82331b38
+void TI_C_D_D_ElementEdit::SetStandard(TI_C_D_D_ElementEdit* group, bool bUseController) // FUNCTION: SHH 0x1022a950 // FUNCTION: SHH360 0x82331b38
 {
 	if (bUseController)
 		SetStandardControllerInput(group);
@@ -1979,7 +1979,7 @@ void TI_C_D_D_ElementEdit::SetStandard(TI_C_D_D_ElementEdit* group, bool bUseCon
 
 
 
-void TI_C_D_D_ElementEdit::SetStandardControllerInput(TI_C_D_D_ElementEdit* group) // FUNCTION: SHH 0x1022aad0 // STUB: SHH360 0x82330f60
+void TI_C_D_D_ElementEdit::SetStandardControllerInput(TI_C_D_D_ElementEdit* group) // FUNCTION: SHH 0x1022aad0 // FUNCTION: SHH360 0x82330f60
 {
 	group->AddUpCommand(STANDARD_CONTROLLER_UP);
 	group->AddDownCommand(STANDARD_CONTROLLER_DOWN);
@@ -2089,7 +2089,7 @@ TI_C_D_D_ElementGroup::TI_C_D_D_ElementGroup(TI_C_D_D_ElementGroup& other)
 	CopyThis(&other);
 }
 
-TI_C_D_D_ElementGroup::~TI_C_D_D_ElementGroup() // FUNCTION: SHH 0x1022b2a0 // STUB: SHH360 0x8232eff8
+TI_C_D_D_ElementGroup::~TI_C_D_D_ElementGroup() // FUNCTION: SHH 0x1022b2a0 // FUNCTION: SHH360 0x8232eff8
 {
 	DeleteAllElements();
 }
@@ -2367,7 +2367,7 @@ void TI_C_D_D_ElementGroup::Tick() // FUNCTION: SHH 0x1022c120 // FUNCTION: SHH3
 	TickDoFilter();
 }
 
-void TI_C_D_D_ElementGroup::SetStandard(TI_C_D_D_ElementGroup* group, bool bUseController) // FUNCTION: SHH 0x1022c180 // STUB: SHH360 0x82331c70
+void TI_C_D_D_ElementGroup::SetStandard(TI_C_D_D_ElementGroup* group, bool bUseController) // FUNCTION: SHH 0x1022c180 // FUNCTION: SHH360 0x82331c70
 {
 	if (bUseController)
 		SetStandardControllerInput(group);
@@ -2387,7 +2387,7 @@ void TI_C_D_D_ElementGroup::SetStandard(TI_C_D_D_ElementGroup* group, bool bUseC
 
 
 
-void TI_C_D_D_ElementGroup::SetStandardControllerInput(TI_C_D_D_ElementGroup* group) // FUNCTION: SHH 0x1022c2f0 // STUB: SHH360 0x82330fb0
+void TI_C_D_D_ElementGroup::SetStandardControllerInput(TI_C_D_D_ElementGroup* group) // FUNCTION: SHH 0x1022c2f0 // FUNCTION: SHH360 0x82330fb0
 {
 	group->AddUpCommand(STANDARD_CONTROLLER_UP);
 	group->AddDownCommand(STANDARD_CONTROLLER_DOWN);
@@ -2578,7 +2578,7 @@ void TI_C_D_D_ElementToggle::SetStandardKeyboardInput(TI_C_D_D_ElementToggle* to
 	toggle->AddToggleCommand(DIK_NUMPADENTER);
 }
 
-void TI_C_D_D_ElementToggle::SetStandardControllerInput(TI_C_D_D_ElementToggle* toggle) // FUNCTION: SHH 0x1022ccd0 // STUB: SHH360 0x823311a0
+void TI_C_D_D_ElementToggle::SetStandardControllerInput(TI_C_D_D_ElementToggle* toggle) // FUNCTION: SHH 0x1022ccd0 // FUNCTION: SHH360 0x823311a0
 {
 	toggle->AddToggleCommand(STANDARD_CONTROLLER_TOGGLE);
 }
@@ -2589,7 +2589,7 @@ void TI_C_D_D_ElementToggle::SetStandardControllerInput(TI_C_D_D_ElementToggle* 
 
 
 
-void TI_C_D_D_ElementToggle::SetStandard(TI_C_D_D_ElementToggle* toggle, bool bUseController) // FUNCTION: SHH 0x1022cd70 // STUB: SHH360 0x823311d0
+void TI_C_D_D_ElementToggle::SetStandard(TI_C_D_D_ElementToggle* toggle, bool bUseController) // FUNCTION: SHH 0x1022cd70 // FUNCTION: SHH360 0x823311d0
 {
 	if (bUseController)
 		SetStandardControllerInput(toggle);
@@ -2702,7 +2702,7 @@ void TI_C_D_D_ElementToggleFlags::SetStandardKeyboardInput(TI_C_D_D_ElementToggl
 	toggle->AddToggleCommand(DIK_NUMPADENTER);
 }
 
-void TI_C_D_D_ElementToggleFlags::SetStandardControllerInput(TI_C_D_D_ElementToggleFlags* toggle) // FUNCTION: SHH 0x1022d3c0 // STUB: SHH360 0x82331248
+void TI_C_D_D_ElementToggleFlags::SetStandardControllerInput(TI_C_D_D_ElementToggleFlags* toggle) // FUNCTION: SHH 0x1022d3c0 // FUNCTION: SHH360 0x82331248
 {
 	toggle->AddDownCommand(STANDARD_CONTROLLER_DOWN);
 	toggle->AddUpCommand(STANDARD_CONTROLLER_UP);
@@ -2716,7 +2716,7 @@ void TI_C_D_D_ElementToggleFlags::SetStandardControllerInput(TI_C_D_D_ElementTog
 
 
 
-void TI_C_D_D_ElementToggleFlags::SetStandard(TI_C_D_D_ElementToggleFlags* toggle, bool bUseController) // FUNCTION: SHH 0x1022d480 // STUB: SHH360 0x823312b0
+void TI_C_D_D_ElementToggleFlags::SetStandard(TI_C_D_D_ElementToggleFlags* toggle, bool bUseController) // FUNCTION: SHH 0x1022d480 // FUNCTION: SHH360 0x823312b0
 {
 	if (bUseController)
 		SetStandardControllerInput(toggle);
@@ -2832,7 +2832,7 @@ void TI_C_D_D_ElementToggleFlagsByte::SetStandardKeyboardInput(TI_C_D_D_ElementT
 	toggle->AddToggleCommand(DIK_NUMPADENTER);
 }
 
-void TI_C_D_D_ElementToggleFlagsByte::SetStandardControllerInput(TI_C_D_D_ElementToggleFlagsByte* toggle) // FUNCTION: SHH 0x1022db10 // STUB: SHH360 0x82331330
+void TI_C_D_D_ElementToggleFlagsByte::SetStandardControllerInput(TI_C_D_D_ElementToggleFlagsByte* toggle) // FUNCTION: SHH 0x1022db10 // FUNCTION: SHH360 0x82331330
 {
 	toggle->AddDownCommand(STANDARD_CONTROLLER_DOWN);
 	toggle->AddUpCommand(STANDARD_CONTROLLER_UP);
@@ -2846,7 +2846,7 @@ void TI_C_D_D_ElementToggleFlagsByte::SetStandardControllerInput(TI_C_D_D_Elemen
 
 
 
-void TI_C_D_D_ElementToggleFlagsByte::SetStandard(TI_C_D_D_ElementToggleFlagsByte* toggle, bool bUseController) // FUNCTION: SHH 0x1022dbd0 // STUB: SHH360 0x82331398
+void TI_C_D_D_ElementToggleFlagsByte::SetStandard(TI_C_D_D_ElementToggleFlagsByte* toggle, bool bUseController) // FUNCTION: SHH 0x1022dbd0 // FUNCTION: SHH360 0x82331398
 {
 	if (bUseController)
 		SetStandardControllerInput(toggle);
@@ -2959,7 +2959,7 @@ void TI_C_D_D_ElementToggleEnum::SetStandardKeyboardInput(TI_C_D_D_ElementToggle
 	toggle->AddToggleCommand(DIK_NUMPADENTER);
 }
 
-void TI_C_D_D_ElementToggleEnum::SetStandardControllerInput(TI_C_D_D_ElementToggleEnum* toggle) // FUNCTION: SHH 0x1022e2b0 // STUB: SHH360 0x82331418
+void TI_C_D_D_ElementToggleEnum::SetStandardControllerInput(TI_C_D_D_ElementToggleEnum* toggle) // FUNCTION: SHH 0x1022e2b0 // FUNCTION: SHH360 0x82331418
 {
 	toggle->AddDownCommand(STANDARD_CONTROLLER_DOWN);
 	toggle->AddUpCommand(STANDARD_CONTROLLER_UP);
@@ -2974,7 +2974,7 @@ void TI_C_D_D_ElementToggleEnum::SetStandardControllerInput(TI_C_D_D_ElementTogg
 
 
 
-void TI_C_D_D_ElementToggleEnum::SetStandard(TI_C_D_D_ElementToggleEnum* toggle, bool bUseController) // FUNCTION: SHH 0x1022e390 // STUB: SHH360 0x82331480
+void TI_C_D_D_ElementToggleEnum::SetStandard(TI_C_D_D_ElementToggleEnum* toggle, bool bUseController) // FUNCTION: SHH 0x1022e390 // FUNCTION: SHH360 0x82331480
 {
 	if (bUseController)
 		SetStandardControllerInput(toggle);
@@ -2996,7 +2996,7 @@ void TI_C_D_D_ElementToggleEnum::SetMasterDisplay(TInteractiveConsoleDebugDispla
 
 
 
-TInteractiveConsoleDebugDisplay::~TInteractiveConsoleDebugDisplay() // FUNCTION: SHH 0x1022e430 // STUB: SHH360 0x82331ce0
+TInteractiveConsoleDebugDisplay::~TInteractiveConsoleDebugDisplay() // FUNCTION: SHH 0x1022e430 // FUNCTION: SHH360 0x82331ce0
 {
 	if (m_pMainGroup)
 		delete m_pMainGroup;
@@ -3053,13 +3053,13 @@ void TInteractiveConsoleDebugDisplay::Hide() // FUNCTION: SHH 0x1022e6f0 // STUB
 		_UI::IUIManager::Instance()->SetManagerEnabled(true);
 	}
 }
+#ifdef _XBOX
+const INPUT_STREAM DEFAULT_INPUT_STREAM = INPUT_STREAM_INVALID;
+#else
+const unsigned char DEFAULT_INPUT_STREAM = INPUT_STREAM_COUNT;
+#endif
 
-
-
-
-
-
-TInteractiveConsoleDebugDisplay::TInteractiveConsoleDebugDisplay() : m_pMainGroup(0), m_position(0.0f, 0.0f), m_maxNumberOfLines(54), 	  m_maxLineLength(INT_MAX), m_currentLine(0), m_align(DBGALIGN_LEFT), m_playerInputStream(INPUT_STREAM_COUNT), 	  m_bInited(false), m_bLockInput(false), m_bInputUsed(false), m_startScroll(0), 	  m_bGoToNextElement(false), m_bGoToPreviousElement(false), m_bDrawSameLine(false), 	  m_bIgnoreInput(false), m_bUseControllerInput(false), m_bDrawSecondaryTitle(true), 	  m_bDrawText(true), m_bDynamicResize(true) // FUNCTION: SHH 0x1022e740 // STUB: SHH360 0x82331e38
+TInteractiveConsoleDebugDisplay::TInteractiveConsoleDebugDisplay() : m_pMainGroup(0), m_position(0.0f, 0.0f), m_maxNumberOfLines(54), 	  m_maxLineLength(INT_MAX), m_currentLine(0), m_align(DBGALIGN_LEFT), m_playerInputStream(DEFAULT_INPUT_STREAM), 	  m_bInited(false), m_bLockInput(false), m_bInputUsed(false), m_startScroll(0), 	  m_bGoToNextElement(false), m_bGoToPreviousElement(false), m_bDrawSameLine(false), 	  m_bIgnoreInput(false), m_bUseControllerInput(false), m_bDrawSecondaryTitle(true), 	  m_bDrawText(true), m_bDynamicResize(true) // FUNCTION: SHH 0x1022e740 // FUNCTION: SHH360 0x82331e38
 {
 	m_dErrorMessages.Clear();
 	m_dLines.Clear();
@@ -3105,26 +3105,26 @@ void TInteractiveConsoleDebugDisplay::CreateMainGroup(TI_C_D_D_ElementGroup* pMa
 	m_pMainGroup->SetDrawFocusPrefix(false);
 
 
-
 	m_pMainGroup->SetFocus(true);
 	m_pMainGroup->SetIndent(0);
 	m_pMainGroup->SetElementIndent(0);
 	m_pMainGroup->DrawTitle(false);
 }
-
-bool TInteractiveConsoleDebugDisplay::Init() // FUNCTION: SHH 0x1022ec30 // STUB: SHH360 0x82330aa8
+bool TInteractiveConsoleDebugDisplay::Init() // FUNCTION: SHH 0x1022ec30 // FUNCTION: SHH360 0x82330aa8
 {
 	m_bInited = true;
 	m_dInputStreams.Clear();
-
 	if (TGO::GetPlayer())
 	{
+#ifdef _XBOX
+		m_playerInputStream = static_cast<INPUT_STREAM>(TGO::GetPlayer()->QueryInputStreamId());
+#else
 		m_playerInputStream = TGO::GetPlayer()->QueryInputStreamId();
+#endif
 		m_dInputStreams.Add(m_playerInputStream);
 	}
 	return true;
 }
-
 void TInteractiveConsoleDebugDisplay::ErrorMessage(const TString& errorMessage, int numberOfTicks) // FUNCTION: SHH 0x1022ec90 // FUNCTION: SHH360 0x82330b28
 {
 	TI_C_D_D_ErrorMessage newError;
@@ -3133,20 +3133,20 @@ void TInteractiveConsoleDebugDisplay::ErrorMessage(const TString& errorMessage, 
 	newError.m_numberOfTicks = numberOfTicks;
 	m_dErrorMessages.Add(newError);
 }
-
-
-void TInteractiveConsoleDebugDisplay::DrawDebugInfoResizeThis(const TRectangle& rectangle, const TVector2& textExtent) // FUNCTION: SHH 0x1022ed10 // STUB: SHH360 0x82324310
+void TInteractiveConsoleDebugDisplay::DrawDebugInfoResizeThis(const TRectangle& rectangle, const TVector2& textExtent) // FUNCTION: SHH 0x1022ed10 // FUNCTION: SHH360 0x82324310
 {	if (!m_bDynamicResize)
 		return;
-
 	float height;
 	float width;
 	TRndDeviceManager::GetCanvasResolution(width, height, 0);
+#ifdef _XBOX
+	SetMaxNumberOfLines(Floor((height - GetWindowPosition().y - 24.0f - 1.0f - 20.0f) / textExtent.y) - 1);
+	SetMaxCharactersPerLine(Floor((width - GetWindowPosition().x - 20.0f - 1.0f) / textExtent.x) - 1);
+#else
 	m_maxNumberOfLines = Floor((height - m_position.y - 24.0 - 1.0 - 20.0) / textExtent.y) - 1;
 	m_maxLineLength = Floor((width - m_position.x - 20.0 - 1.0) / textExtent.x) - 1;
+#endif
 }
-
-
 void TInteractiveConsoleDebugDisplay::DrawDebugInfoResetParams() // FUNCTION: SHH 0x1022ee30 // FUNCTION: SHH360 0x823320e8
 {	ASSERT(!m_bDrawSameLine);
 	m_bInputUsed = false || m_bIgnoreInput; // R36: retail tests a constant false ahead of m_bIgnoreInput
@@ -3353,7 +3353,7 @@ void TInteractiveConsoleDebugDisplay::SetFocus(bool bFocus) // FUNCTION: SHH 0x1
 
 
 
-bool TTestDisplay::Init() // FUNCTION: SHH 0x1022fd50 // STUB: SHH360 0x82331698
+bool TTestDisplay::Init() // FUNCTION: SHH 0x1022fd50 // FUNCTION: SHH360 0x82331698
 {
 	m_flag = false; m_flags = 0;
 
@@ -4059,7 +4059,7 @@ void TBoneGroupConsoleDisplay::Show() // FUNCTION: SHH 0x1022f920 // FUNCTION: S
 // FUNCTION: SHH 0x10232df0 ?IsTypeOf@TI_C_D_D_CommandList@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x8232c8f0
 // FUNCTION: SHH 0x10232e70 ?GetParentTypeInfo@TI_C_D_D_CommandList@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x8232c980
 // FUNCTION: SHH 0x10232ea0 ?GetTypeName@TI_C_D_D_CommandList@@UAEPBDXZ // FUNCTION: SHH360 0x8232c8a8
-// FUNCTION: SHH 0x10232ec0 ??_GTI_C_D_D_CommandList@@UAEPAXI@Z // STUB: SHH360 0x8232ea48
+// FUNCTION: SHH 0x10232ec0 ??_GTI_C_D_D_CommandList@@UAEPAXI@Z // FUNCTION: SHH360 0x8232ea48
 // FUNCTION: SHH 0x10232f00 ?GetTypeInfo@TI_C_D_D_KeyboardInput@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x8232ca98
 // FUNCTION: SHH 0x10232f30 ?IsTypeOf@TI_C_D_D_KeyboardInput@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x8232cad0
 // FUNCTION: SHH 0x10232fb0 ?GetParentTypeInfo@TI_C_D_D_KeyboardInput@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x8232cb60
@@ -4178,19 +4178,19 @@ void TBoneGroupConsoleDisplay::Show() // FUNCTION: SHH 0x1022f920 // FUNCTION: S
 // FUNCTION: SHH 0x102355c0 ?GetParentTypeInfo@TI_C_D_D_ElementToggleFlags@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x8232f290
 // FUNCTION: SHH 0x102355f0 ?GetTypeName@TI_C_D_D_ElementToggleFlags@@UAEPBDXZ // FUNCTION: SHH360 0x8232f1b8
 // FUNCTION: SHH 0x10235610 ??_GTI_C_D_D_ElementToggleFlags@@UAEPAXI@Z // FUNCTION: SHH360 0x8232f378
-// FUNCTION: SHH 0x10235650 ??1TI_C_D_D_ElementToggleFlags@@UAE@XZ // STUB: SHH360 0x8232f2c8
+// FUNCTION: SHH 0x10235650 ??1TI_C_D_D_ElementToggleFlags@@UAE@XZ // FUNCTION: SHH360 0x8232f2c8
 // FUNCTION: SHH 0x10235820 ?GetTypeInfo@TI_C_D_D_ElementToggleFlagsByte@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x8232f4d8
 // FUNCTION: SHH 0x10235850 ?IsTypeOf@TI_C_D_D_ElementToggleFlagsByte@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x8232f510
 // FUNCTION: SHH 0x102358d0 ?GetParentTypeInfo@TI_C_D_D_ElementToggleFlagsByte@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x8232f5a0
 // FUNCTION: SHH 0x10235900 ?GetTypeName@TI_C_D_D_ElementToggleFlagsByte@@UAEPBDXZ // FUNCTION: SHH360 0x8232f490
 // FUNCTION: SHH 0x10235920 ??_GTI_C_D_D_ElementToggleFlagsByte@@UAEPAXI@Z // FUNCTION: SHH360 0x8232f688
-// FUNCTION: SHH 0x10235960 ??1TI_C_D_D_ElementToggleFlagsByte@@UAE@XZ // STUB: SHH360 0x8232f5d8
+// FUNCTION: SHH 0x10235960 ??1TI_C_D_D_ElementToggleFlagsByte@@UAE@XZ // FUNCTION: SHH360 0x8232f5d8
 // FUNCTION: SHH 0x10235b30 ?GetTypeInfo@TI_C_D_D_ElementToggleEnum@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x8232de78
 // FUNCTION: SHH 0x10235b60 ?IsTypeOf@TI_C_D_D_ElementToggleEnum@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x8232deb0
 // FUNCTION: SHH 0x10235be0 ?GetParentTypeInfo@TI_C_D_D_ElementToggleEnum@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x8232df40
 // FUNCTION: SHH 0x10235c10 ?GetTypeName@TI_C_D_D_ElementToggleEnum@@UAEPBDXZ // FUNCTION: SHH360 0x8232de30
 // FUNCTION: SHH 0x10235c30 ??_GTI_C_D_D_ElementToggleEnum@@UAEPAXI@Z // FUNCTION: SHH360 0x8232e9f8
-// FUNCTION: SHH 0x10235c70 ??1TI_C_D_D_ElementToggleEnum@@UAE@XZ // STUB: SHH360 0x8232e950
+// FUNCTION: SHH 0x10235c70 ??1TI_C_D_D_ElementToggleEnum@@UAE@XZ // FUNCTION: SHH360 0x8232e950
 // FUNCTION: SHH 0x10235e30 ?GetTypeInfo@TInteractiveConsoleDebugDisplay@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82331d78
 // FUNCTION: SHH 0x10235e60 ?GetParentTypeInfo@TInteractiveConsoleDebugDisplay@@UBE?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x82331db0
 // FUNCTION: SHH 0x10235e90 ?GetTypeName@TInteractiveConsoleDebugDisplay@@UAEPBDXZ // FUNCTION: SHH360 0x82331d68
@@ -4357,7 +4357,7 @@ void TBoneGroupConsoleDisplay::Show() // FUNCTION: SHH 0x1022f920 // FUNCTION: S
 // FUNCTION: SHH360 0x8232de40 ?GetRTTI@TI_C_D_D_ElementToggleEnum@@SA?AUTTypeInfoPrim@@XZ
 // FUNCTION: SHH360 0x8232e648 ?Reserve@?$TArray@PAUTI_C_D_D_Element@@@@QAAXH@Z
 // FUNCTION: SHH360 0x8232e878 ?Reserve@?$TArray@UTI_C_D_D_LineEntry@TInteractiveConsoleDebugDisplay@@@@QAAXH@Z
-// STUB: SHH360 0x8232e890 ??1TI_C_D_D_ElementToggle@@UAA@XZ
+// FUNCTION: SHH360 0x8232e890 ??1TI_C_D_D_ElementToggle@@UAA@XZ
 // FUNCTION: SHH360 0x8232f480 ?GetRTTIName@TI_C_D_D_ElementToggleFlagsByte@@SAPBDXZ
 // FUNCTION: SHH360 0x8232f4a0 ?GetRTTI@TI_C_D_D_ElementToggleFlagsByte@@SA?AUTTypeInfoPrim@@XZ
 // FUNCTION: SHH360 0x8232f6d8 ??0TI_C_D_D_Line@TInteractiveConsoleDebugDisplay@@QAA@XZ
@@ -4370,3 +4370,44 @@ void TBoneGroupConsoleDisplay::Show() // FUNCTION: SHH 0x1022f920 // FUNCTION: S
 // FUNCTION: SHH360 0x82332350 ??$UninitializedCopyOpt@PAUTI_C_D_D_Line@TInteractiveConsoleDebugDisplay@@PAU12@@detail@opt@@YAXPAUTI_C_D_D_Line@TInteractiveConsoleDebugDisplay@@00U?$IsPODTag@$0A@@01@@Z
 // FUNCTION: SHH360 0x823324f8 ??$Move@PAUTI_C_D_D_Line@TInteractiveConsoleDebugDisplay@@PAU12@@opt@@YAXPAUTI_C_D_D_Line@TInteractiveConsoleDebugDisplay@@00@Z
 // FUNCTION: SHH360 0x823333b8 ?DrawLine@TI_C_D_D_Element@@IAA_NABUTString@@HABUTColor@@_N@Z
+
+// Inline and compiler-generated functions emitted in this object.
+// FUNCTION: SHH360 0x82321c48 ?SetMaxNumberOfLines@TInteractiveConsoleDebugDisplay@@QAAXH@Z
+// FUNCTION: SHH360 0x82321c50 ?SetMaxCharactersPerLine@TInteractiveConsoleDebugDisplay@@QAAXH@Z
+// FUNCTION: SHH360 0x82321c58 ?GetWindowPosition@TInteractiveConsoleDebugDisplay@@QBAABUTVector2@@XZ
+// FUNCTION: SHH360 0x82321c60 ?GetInputStreams@TInteractiveConsoleDebugDisplay@@IBAABU?$TArray@W4INPUT_STREAM@@@@XZ
+// FUNCTION: SHH360 0x823246b8 ??0?$TArray@W4COMMAND@@@@QAA@XZ
+// FUNCTION: SHH360 0x82324710 ?OnHeapSwitch@?$TArray@W4COMMAND@@@@UAAXXZ
+// FUNCTION: SHH360 0x823249a8 ??0?$TArray@W4INPUT_STREAM@@@@QAA@XZ
+// FUNCTION: SHH360 0x82324a00 ?OnHeapSwitch@?$TArray@W4INPUT_STREAM@@@@UAAXXZ
+// FUNCTION: SHH360 0x82324b70 ?At@?$TArray@W4COMMAND@@@@QAAAAW4COMMAND@@H@Z
+// FUNCTION: SHH360 0x82324bf8 ?At@?$TArray@W4COMMAND@@@@QBAABW4COMMAND@@H@Z
+// FUNCTION: SHH360 0x82325088 ?At@?$TArray@W4INPUT_STREAM@@@@QBAABW4INPUT_STREAM@@H@Z
+// FUNCTION: SHH360 0x82327580 ?GetInputStreams@TI_C_D_D_Base@@IBAABU?$TArray@W4INPUT_STREAM@@@@XZ
+// FUNCTION: SHH360 0x82327c48 ??A?$TArray@W4COMMAND@@@@QAAAAW4COMMAND@@H@Z
+// FUNCTION: SHH360 0x82327c50 ??A?$TArray@W4COMMAND@@@@QBAABW4COMMAND@@H@Z
+// FUNCTION: SHH360 0x82327c90 ??A?$TArray@W4INPUT_STREAM@@@@QBAABW4INPUT_STREAM@@H@Z
+// FUNCTION: SHH360 0x8232bc80 ??1?$TArray@W4COMMAND@@@@UAA@XZ
+// FUNCTION: SHH360 0x8232bcf8 ?Clear@?$TArray@W4COMMAND@@@@QAAXXZ
+// FUNCTION: SHH360 0x8232bd40 ?OnHeapReset@?$TArray@W4COMMAND@@@@UAAXXZ
+// FUNCTION: SHH360 0x8232bff8 ??1?$TArray@W4INPUT_STREAM@@@@UAA@XZ
+// FUNCTION: SHH360 0x8232c070 ?Clear@?$TArray@W4INPUT_STREAM@@@@QAAXXZ
+// FUNCTION: SHH360 0x8232c0b8 ?OnHeapReset@?$TArray@W4INPUT_STREAM@@@@UAAXXZ
+// FUNCTION: SHH360 0x8232c120 ??_G?$TArray@W4COMMAND@@@@UAAPAXI@Z
+// FUNCTION: SHH360 0x8232c210 ??_G?$TArray@W4INPUT_STREAM@@@@UAAPAXI@Z
+// FUNCTION: SHH360 0x82330d38 ?AddUpCommand@TI_C_D_D_ElementEdit@@QAAXABW4COMMAND@@@Z
+// FUNCTION: SHH360 0x82330d50 ?AddDownCommand@TI_C_D_D_ElementEdit@@QAAXABW4COMMAND@@@Z
+// FUNCTION: SHH360 0x82330d68 ?AddUpCommand@TI_C_D_D_ElementGroup@@QAAXABW4COMMAND@@@Z
+// FUNCTION: SHH360 0x82330d80 ?AddDownCommand@TI_C_D_D_ElementGroup@@QAAXABW4COMMAND@@@Z
+// FUNCTION: SHH360 0x82330d98 ?AddCollapseCommand@TI_C_D_D_ElementGroup@@QAAXABW4COMMAND@@@Z
+// FUNCTION: SHH360 0x82330db0 ?AddExpandCommand@TI_C_D_D_ElementGroup@@QAAXABW4COMMAND@@@Z
+// FUNCTION: SHH360 0x82330dc8 ?AddToggleCommand@TI_C_D_D_ElementToggle@@QAAXABW4COMMAND@@@Z
+// FUNCTION: SHH360 0x82330de0 ?AddToggleCommand@TI_C_D_D_ElementToggleFlags@@QAAXABW4COMMAND@@@Z
+// FUNCTION: SHH360 0x82330df8 ?AddUpCommand@TI_C_D_D_ElementToggleFlags@@QAAXABW4COMMAND@@@Z
+// FUNCTION: SHH360 0x82330e10 ?AddDownCommand@TI_C_D_D_ElementToggleFlags@@QAAXABW4COMMAND@@@Z
+// FUNCTION: SHH360 0x82330e28 ?AddToggleCommand@TI_C_D_D_ElementToggleFlagsByte@@QAAXABW4COMMAND@@@Z
+// FUNCTION: SHH360 0x82330e40 ?AddUpCommand@TI_C_D_D_ElementToggleFlagsByte@@QAAXABW4COMMAND@@@Z
+// FUNCTION: SHH360 0x82330e58 ?AddDownCommand@TI_C_D_D_ElementToggleFlagsByte@@QAAXABW4COMMAND@@@Z
+// FUNCTION: SHH360 0x82330e70 ?AddToggleCommand@TI_C_D_D_ElementToggleEnum@@QAAXABW4COMMAND@@@Z
+// FUNCTION: SHH360 0x82330e88 ?AddUpCommand@TI_C_D_D_ElementToggleEnum@@QAAXABW4COMMAND@@@Z
+// FUNCTION: SHH360 0x82330ea0 ?AddDownCommand@TI_C_D_D_ElementToggleEnum@@QAAXABW4COMMAND@@@Z

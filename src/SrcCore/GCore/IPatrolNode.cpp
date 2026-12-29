@@ -80,9 +80,9 @@ const char* IPatrolNode::SlayEd_QueryDrawSpriteID() // FUNCTION: SHH 0x106d0810 
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x106d09d0 ??_GIPatrolNode@@UAEPAXI@Z // FUNCTION: SHH360 0x826625f8
 // FUNCTION: SHH 0x106d0d60 ??_G?$TScriptDefTemplate@UIPatrolNode@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82662470
-// FUNCTION: SHH 0x106d0a10 ?CreateInstance@?$TScriptDefTemplate@UIPatrolNode@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x82662280
+// FUNCTION: SHH 0x106d0a10 ?CreateInstance@?$TScriptDefTemplate@UIPatrolNode@@@@UAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82662280
 // FUNCTION: SHH 0x106d0b90 ?GetTypeInfo@?$TScriptDefTemplate@UIPatrolNode@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82662658
-// FUNCTION: SHH 0x106d0bc0 ?CreateDefaultInstance@?$TScriptDefTemplate@UIPatrolNode@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82662358
+// FUNCTION: SHH 0x106d0bc0 ?CreateDefaultInstance@?$TScriptDefTemplate@UIPatrolNode@@@@MAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82662358
 
 // Inline and compiler-generated functions emitted in this object.
 // FUNCTION: SHH360 0x826620d0 ??1?$TScriptDefTemplate@UIPatrolNode@@@@UAA@XZ

@@ -1667,11 +1667,11 @@ template TAIHintDependency* TArray<TAIHintDependency>::Allocate(int);
 template void TArray<IAIHint::TLiveObjectData>::SetAllocLength(int);
 // FUNCTION: SHH 0x106b8370 ?Allocate@?$TArray@UTLiveObjectData@IAIHint@@@@CAPAUTLiveObjectData@IAIHint@@H@Z // FUNCTION: SHH360 0x8264d1a8
 template IAIHint::TLiveObjectData* TArray<IAIHint::TLiveObjectData>::Allocate(int);
-// FUNCTION: SHH 0x106b8660 ?CreateInstance@?$TScriptDefTemplate@UIAIHint@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x8264cbe0
+// FUNCTION: SHH 0x106b8660 ?CreateInstance@?$TScriptDefTemplate@UIAIHint@@@@UAEPAUIInstance@@XZ // FUNCTION: SHH360 0x8264cbe0
 template IInstance* TScriptDefTemplate<IAIHint>::CreateInstance();
 // FUNCTION: SHH 0x106b87e0 ?GetTypeInfo@?$TScriptDefTemplate@UIAIHint@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x8264dcb0
 template TTypeInfoPrim TScriptDefTemplate<IAIHint>::GetTypeInfo();
-// FUNCTION: SHH 0x106b8810 ?CreateDefaultInstance@?$TScriptDefTemplate@UIAIHint@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x8264f9c8
+// FUNCTION: SHH 0x106b8810 ?CreateDefaultInstance@?$TScriptDefTemplate@UIAIHint@@@@MAEPAUIInstance@@XZ // FUNCTION: SHH360 0x8264f9c8
 template IInstance* TScriptDefTemplate<IAIHint>::CreateDefaultInstance();
 // FUNCTION: SHH 0x106b4f40 ??_G?$TArray@UTAIHintDependency@@@@UAEPAXI@Z // FUNCTION: SHH360 0x8264ec38
 // FUNCTION: SHH 0x106b4f80 ??_G?$TArray@UTLiveObjectData@IAIHint@@@@UAEPAXI@Z // FUNCTION: SHH360 0x8264efe8

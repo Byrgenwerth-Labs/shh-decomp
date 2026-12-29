@@ -191,7 +191,11 @@ public:
 
 
 	void SetType(int t) { m_type = t; }
+#ifdef _XBOX
+	int GetType() { return m_type; }
+#else
 	int GetType();
+#endif
 	int m_type;
 	bool m_additive;
 	bool m_initialized;

@@ -136,9 +136,9 @@ IAIHint* IPartnerCheckpoint::SelectDelegateHint(TAI* pAI, const TVector* pAttrac
 // FUNCTION: SHH 0x106ca930 ??$_Pop_heap_0@PAU?$IInstancePtr@UIAIHint@@@@U1@UTSortHintsDistance@@@std@@YAXPAU?$IInstancePtr@UIAIHint@@@@0UTSortHintsDistance@@0@Z // FUNCTION: SHH360 0x8265da88
 // FUNCTION: SHH 0x106ca9e0 ??$_Rotate@PAU?$IInstancePtr@UIAIHint@@@@HU1@@std@@YAXPAU?$IInstancePtr@UIAIHint@@@@00PAH0@Z // FUNCTION: SHH360 0x8265ce60
 // FUNCTION: SHH 0x106cab40 ??$_Pop_heap@PAU?$IInstancePtr@UIAIHint@@@@HU1@UTSortHintsDistance@@@std@@YAXPAU?$IInstancePtr@UIAIHint@@@@00U1@UTSortHintsDistance@@PAH@Z // FUNCTION: SHH360 0x8265d6f0
-// FUNCTION: SHH 0x106cac30 ?CreateInstance@?$TScriptDefTemplate@UIPartnerCheckpoint@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x8265cbe0
+// FUNCTION: SHH 0x106cac30 ?CreateInstance@?$TScriptDefTemplate@UIPartnerCheckpoint@@@@UAEPAUIInstance@@XZ // FUNCTION: SHH360 0x8265cbe0
 // FUNCTION: SHH 0x106cadb0 ?GetTypeInfo@?$TScriptDefTemplate@UIPartnerCheckpoint@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x8265d0f8
-// FUNCTION: SHH 0x106cade0 ?CreateDefaultInstance@?$TScriptDefTemplate@UIPartnerCheckpoint@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x8265ccb8
+// FUNCTION: SHH 0x106cade0 ?CreateDefaultInstance@?$TScriptDefTemplate@UIPartnerCheckpoint@@@@MAEPAUIInstance@@XZ // FUNCTION: SHH360 0x8265ccb8
 // FUNCTION: SHH 0x106caf80 ??_E?$TScriptDefTemplate@UIPartnerCheckpoint@@@@UAEPAXI@Z // FUNCTION: SHH360 0x8265cdd8
 
 // Inline and compiler-generated functions emitted in this object.

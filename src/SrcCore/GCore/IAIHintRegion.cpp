@@ -447,9 +447,9 @@ void IAIHintRegion::GetAABB(TBoundBox& AABB) // FUNCTION: SHH 0x106ba7e0 // STUB
 // FUNCTION: SHH 0x106bb5f0 ??_EIAIHintRegion@@UAEPAXI@Z // FUNCTION: SHH360 0x82653638
 // FUNCTION: SHH 0x106bb630 ??_GTInstRenderDataAIRegionHandler@@UAEPAXI@Z // FUNCTION: SHH360 0x82653dc8
 // FUNCTION: SHH 0x106bb9c0 ??_E?$TScriptDefTemplate@UIAIHintRegion@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82653440
-// FUNCTION: SHH 0x106bb670 ?CreateInstance@?$TScriptDefTemplate@UIAIHintRegion@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x82653270
+// FUNCTION: SHH 0x106bb670 ?CreateInstance@?$TScriptDefTemplate@UIAIHintRegion@@@@UAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82653270
 // FUNCTION: SHH 0x106bb7f0 ?GetTypeInfo@?$TScriptDefTemplate@UIAIHintRegion@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82653be0
-// FUNCTION: SHH 0x106bb820 ?CreateDefaultInstance@?$TScriptDefTemplate@UIAIHintRegion@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82653348
+// FUNCTION: SHH 0x106bb820 ?CreateDefaultInstance@?$TScriptDefTemplate@UIAIHintRegion@@@@MAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82653348
 
 // Inline and compiler-generated functions emitted in this object.
 // FUNCTION: SHH360 0x82652f68 ??1?$TScriptDefTemplate@UIAIHintRegion@@@@UAA@XZ

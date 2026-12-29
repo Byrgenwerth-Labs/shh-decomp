@@ -5,6 +5,16 @@
 #include "../../Slayer/Standard/StdColor.h"
 #include "../../Slayer/Standard/StdDynArray.h"
 
+// The console stores the platform's command and input stream IDs.
+#ifdef _XBOX
+#include "GObjects/GO.h"
+typedef COMMAND TDebugCommand;
+typedef INPUT_STREAM TDebugInputStream;
+#else
+typedef unsigned char TDebugCommand;
+typedef unsigned char TDebugInputStream;
+#endif
+
 struct TColor;
 struct TIDString;
 struct TI_C_D_D_Base;
@@ -16,16 +26,6 @@ struct TRectangle;
 struct TString;
 struct TTypeInfoPrim;
 struct TVector2;
-
-
-
-
-
-
-
-
-
-
 
 
 
@@ -49,7 +49,7 @@ protected:
 	bool GoToNextElement() const;
 	void SetGoToPreviousElement(bool bGoToPreviousElement) const;
 	bool GoToPreviousElement() const;
-	const TArray<unsigned char>& GetInputStreams() const;
+	const TArray<TDebugInputStream>& GetInputStreams() const;
 	void SetInputHasBeenUsed(bool bInputUsed) const;
 	virtual bool HasInputBeenUsed() const; // vtbl slot 6
 	void SetIgnoreInput(const bool bIgnoreInput);
@@ -64,7 +64,7 @@ protected:
 struct TI_C_D_D_CommandList : public TI_C_D_D_Base
 {
 protected:
-	TArray<unsigned char> m_dCommands; /* +0x00C */
+	TArray<TDebugCommand> m_dCommands; /* +0x00C */
 	TArray<int> m_dKeys; /* +0x02C */
 	bool m_bEnabled; /* +0x04C */
 	bool m_bAndCommands; /* +0x04D */
@@ -78,9 +78,9 @@ public:
 	TI_C_D_D_CommandList& operator=(TI_C_D_D_CommandList& other);
 	bool On(bool bInputUsed);
 	bool Held(bool bInputUsed);
-	void AddCommand(const unsigned char& command);
+	void AddCommand(const TDebugCommand& command);
 	void AddCommand(const int key);
-	void RemoveCommand(const unsigned char&);
+	void RemoveCommand(const TDebugCommand&);
 	void RemoveCommand(const int);
 	void Reset();
 	void SetEnabled(bool enabled) { m_bEnabled = enabled; }
@@ -216,8 +216,8 @@ protected:
 	TArray<TInteractiveConsoleDebugDisplay::TI_C_D_D_Line> m_dLines; /* +0x044 */
 	int m_currentLine; /* +0x064 */
 	DBGALIGN m_align; /* +0x068 */
-	unsigned char m_playerInputStream; /* +0x06C */
-	TArray<unsigned char> m_dInputStreams; /* +0x070 */
+	TDebugInputStream m_playerInputStream; /* +0x06C */
+	TArray<TDebugInputStream> m_dInputStreams; /* +0x070 */
 	bool m_bInited; /* +0x090 */
 	bool m_bLockInput; /* +0x091 */
 	bool m_bInputUsed; /* +0x092 */
@@ -243,9 +243,17 @@ public:
 	void SetLockInput(bool bLockInput);
 	bool GetLockInput() const;
 	int GetMaxNumberOfLines() const { return m_maxNumberOfLines; }
+#ifdef _XBOX
+	void SetMaxNumberOfLines(int maxNumberOfLines) { m_maxNumberOfLines = maxNumberOfLines; }
+#else
 	void SetMaxNumberOfLines(int maxNumberOfLines);
+#endif
 	int GetMaxCharactersPerLine() const;
+#ifdef _XBOX
+	void SetMaxCharactersPerLine(int maxCharactersPerLine) { m_maxLineLength = maxCharactersPerLine; }
+#else
 	void SetMaxCharactersPerLine(int maxCharactersPerLine);
+#endif
 	const TVector2& GetWindowPosition() const;
 	void SetWindowPosition(const TVector2& windowPosition);
 	const DBGALIGN& GetWindowAlignment() const;
@@ -287,7 +295,7 @@ protected:
 	virtual void DrawDebugInfoTickMainGroup(); // vtbl slot 20
 	virtual void DrawDebugInfoLines(const TRectangle& rectangle, const TVector2& textExtent); // vtbl slot 21
 	virtual void DrawDebugInfoErrorMessages(const TRectangle& rectangle, const TVector2& textExtent); // vtbl slot 22
-	const TArray<unsigned char>& GetInputStreams() const { return m_dInputStreams; }
+	const TArray<TDebugInputStream>& GetInputStreams() const { return m_dInputStreams; }
 }; // sizeof 0xAC
 
 struct TBoneGroupConsoleDisplay : public TInteractiveConsoleDebugDisplay
@@ -329,37 +337,37 @@ public:
 	TI_C_D_D_ElementEdit& operator=(TI_C_D_D_ElementEdit& other);
 	virtual ~TI_C_D_D_ElementEdit(); // override
 	virtual void Tick(); // override
-	void AddStartCommand(const unsigned char& startCommand);
+	void AddStartCommand(const TDebugCommand& startCommand);
 	void AddStartCommand(const int startCommand);
-	void AddEndCommand(const unsigned char&);
+	void AddEndCommand(const TDebugCommand&);
 	void AddEndCommand(const int endCommand);
-	void AddCancelCommand(const unsigned char&);
+	void AddCancelCommand(const TDebugCommand&);
 	void AddCancelCommand(const int cancelCommand);
-	void AddUpCommand(const unsigned char& upCommand);
+	void AddUpCommand(const TDebugCommand& upCommand);
 	void AddUpCommand(const int upCommand);
-	void AddDownCommand(const unsigned char& downCommand);
+	void AddDownCommand(const TDebugCommand& downCommand);
 	void AddDownCommand(const int downCommand);
-	void AddScrollRightCommand(const unsigned char&);
+	void AddScrollRightCommand(const TDebugCommand&);
 	void AddScrollRightCommand(const int rightCommand);
-	void AddScrollLeftCommand(const unsigned char&);
+	void AddScrollLeftCommand(const TDebugCommand&);
 	void AddScrollLeftCommand(const int leftCommand);
-	void AddSelectInputCommand(const unsigned char&);
+	void AddSelectInputCommand(const TDebugCommand&);
 	void AddSelectInputCommand(const int selectInputCommand);
-	void RemoveStartCommand(const unsigned char&);
+	void RemoveStartCommand(const TDebugCommand&);
 	void RemoveStartCommand(const int);
-	void RemoveEndCommand(const unsigned char&);
+	void RemoveEndCommand(const TDebugCommand&);
 	void RemoveEndCommand(const int);
-	void RemoveCancelCommand(const unsigned char&);
+	void RemoveCancelCommand(const TDebugCommand&);
 	void RemoveCancelCommand(const int);
-	void RemoveUpCommand(const unsigned char&);
+	void RemoveUpCommand(const TDebugCommand&);
 	void RemoveUpCommand(const int);
-	void RemoveDownCommand(const unsigned char&);
+	void RemoveDownCommand(const TDebugCommand&);
 	void RemoveDownCommand(const int);
-	void RemoveScrollRightCommand(const unsigned char&);
+	void RemoveScrollRightCommand(const TDebugCommand&);
 	void RemoveScrollRightCommand(const int);
-	void RemoveScrollLeftCommand(const unsigned char&);
+	void RemoveScrollLeftCommand(const TDebugCommand&);
 	void RemoveScrollLeftCommand(const int);
-	void RemoveSelectInputCommand(const unsigned char&);
+	void RemoveSelectInputCommand(const TDebugCommand&);
 	void RemoveSelectInputCommand(const int);
 	void ExcludeKey(int);
 	void ExcludeKey(const char);
@@ -443,21 +451,21 @@ public:
 	void SetFocusPrefixForAll(const TString& focusPrefix);
 	void SetUseFocusPrefixForAll(bool bUseFocusPrefixForAll) { m_bUseFocusPrefixForAll = bUseFocusPrefixForAll; }
 	bool GetUseFocusPrefixForAll() const;
-	void AddUpCommand(const unsigned char& upCommand);
+	void AddUpCommand(const TDebugCommand& upCommand);
 	void AddUpCommand(const int upCommand);
-	void AddDownCommand(const unsigned char& downCommand);
+	void AddDownCommand(const TDebugCommand& downCommand);
 	void AddDownCommand(const int downCommand);
-	void AddCollapseCommand(const unsigned char& collapseCommand);
+	void AddCollapseCommand(const TDebugCommand& collapseCommand);
 	void AddCollapseCommand(const int collapseCommand);
-	void AddExpandCommand(const unsigned char& expandCommand);
+	void AddExpandCommand(const TDebugCommand& expandCommand);
 	void AddExpandCommand(const int expandCommand);
-	void RemoveUpCommand(const unsigned char&);
+	void RemoveUpCommand(const TDebugCommand&);
 	void RemoveUpCommand(const int);
-	void RemoveDownCommand(const unsigned char&);
+	void RemoveDownCommand(const TDebugCommand&);
 	void RemoveDownCommand(const int);
-	void RemoveCollapseCommand(const unsigned char&);
+	void RemoveCollapseCommand(const TDebugCommand&);
 	void RemoveCollapseCommand(const int);
-	void RemoveExpandCommand(const unsigned char&);
+	void RemoveExpandCommand(const TDebugCommand&);
 	void RemoveExpandCommand(const int);
 	virtual TI_C_D_D_Element* GetFocusElement(); // override
 	void SetFocusElement(const TI_C_D_D_Element* pElement);
@@ -497,9 +505,9 @@ public:
 	virtual ~TI_C_D_D_ElementToggle() {}
 	virtual void Tick(); // override
 	virtual void SetMasterDisplay(TInteractiveConsoleDebugDisplay* pMaster); // override
-	void AddToggleCommand(const unsigned char& toggleCommand);
+	void AddToggleCommand(const TDebugCommand& toggleCommand);
 	void AddToggleCommand(const int toggleCommand);
-	void RemoveToggleCommand(const unsigned char&);
+	void RemoveToggleCommand(const TDebugCommand&);
 	void RemoveToggleCommand(const int);
 	void SetDisplayFieldValue(bool bDisplayFieldValue);
 	bool GetDisplayFieldValue() const;
@@ -528,17 +536,17 @@ public:
 	virtual ~TI_C_D_D_ElementToggleEnum() {}
 	virtual void Tick(); // override
 	virtual void SetMasterDisplay(TInteractiveConsoleDebugDisplay* pMaster); // override
-	void AddToggleCommand(const unsigned char& toggleCommand);
+	void AddToggleCommand(const TDebugCommand& toggleCommand);
 	void AddToggleCommand(const int toggleCommand);
-	void AddUpCommand(const unsigned char& upCommand);
+	void AddUpCommand(const TDebugCommand& upCommand);
 	void AddUpCommand(const int upCommand);
-	void AddDownCommand(const unsigned char& downCommand);
+	void AddDownCommand(const TDebugCommand& downCommand);
 	void AddDownCommand(const int downCommand);
-	void RemoveUpCommand(const unsigned char&);
+	void RemoveUpCommand(const TDebugCommand&);
 	void RemoveUpCommand(const int);
-	void RemoveToggleCommand(const unsigned char&);
+	void RemoveToggleCommand(const TDebugCommand&);
 	void RemoveToggleCommand(const int);
-	void RemoveDownCommand(const unsigned char&);
+	void RemoveDownCommand(const TDebugCommand&);
 	void RemoveDownCommand(const int);
 	int GetEnumIndent() const;
 	void SetEnumIndent(int flagIndent) { m_enumIndent = flagIndent; }
@@ -568,17 +576,17 @@ public:
 	virtual ~TI_C_D_D_ElementToggleFlags() {}
 	virtual void Tick(); // override
 	virtual void SetMasterDisplay(TInteractiveConsoleDebugDisplay* pMaster); // override
-	void AddToggleCommand(const unsigned char& toggleCommand);
+	void AddToggleCommand(const TDebugCommand& toggleCommand);
 	void AddToggleCommand(const int toggleCommand);
-	void AddUpCommand(const unsigned char& upCommand);
+	void AddUpCommand(const TDebugCommand& upCommand);
 	void AddUpCommand(const int upCommand);
-	void AddDownCommand(const unsigned char& downCommand);
+	void AddDownCommand(const TDebugCommand& downCommand);
 	void AddDownCommand(const int downCommand);
-	void RemoveUpCommand(const unsigned char&);
+	void RemoveUpCommand(const TDebugCommand&);
 	void RemoveUpCommand(const int);
-	void RemoveToggleCommand(const unsigned char&);
+	void RemoveToggleCommand(const TDebugCommand&);
 	void RemoveToggleCommand(const int);
-	void RemoveDownCommand(const unsigned char&);
+	void RemoveDownCommand(const TDebugCommand&);
 	void RemoveDownCommand(const int);
 	void AddFlag(const TString& flagName);
 	int GetNumberOfFlags() const { return m_toggleNames.Length(); }
@@ -613,17 +621,17 @@ public:
 	virtual ~TI_C_D_D_ElementToggleFlagsByte() {}
 	virtual void Tick(); // override
 	virtual void SetMasterDisplay(TInteractiveConsoleDebugDisplay* pMaster); // override
-	void AddToggleCommand(const unsigned char& toggleCommand);
+	void AddToggleCommand(const TDebugCommand& toggleCommand);
 	void AddToggleCommand(const int toggleCommand);
-	void AddUpCommand(const unsigned char& upCommand);
+	void AddUpCommand(const TDebugCommand& upCommand);
 	void AddUpCommand(const int upCommand);
-	void AddDownCommand(const unsigned char& downCommand);
+	void AddDownCommand(const TDebugCommand& downCommand);
 	void AddDownCommand(const int downCommand);
-	void RemoveUpCommand(const unsigned char&);
+	void RemoveUpCommand(const TDebugCommand&);
 	void RemoveUpCommand(const int);
-	void RemoveToggleCommand(const unsigned char&);
+	void RemoveToggleCommand(const TDebugCommand&);
 	void RemoveToggleCommand(const int);
-	void RemoveDownCommand(const unsigned char&);
+	void RemoveDownCommand(const TDebugCommand&);
 	void RemoveDownCommand(const int);
 	void AddFlag(const TString& flagName);
 	int GetNumberOfFlags() const;

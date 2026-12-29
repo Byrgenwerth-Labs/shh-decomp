@@ -177,9 +177,9 @@ const char* IFleeToRegion::SlayEd_QueryDrawSpriteID() // FUNCTION: SHH 0x106c480
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x106c49f0 ??_GIFleeToRegion@@UAEPAXI@Z // FUNCTION: SHH360 0x82659ab0
 // FUNCTION: SHH 0x106c4d80 ??_E?$TScriptDefTemplate@UIFleeToRegion@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82659928
-// FUNCTION: SHH 0x106c4a30 ?CreateInstance@?$TScriptDefTemplate@UIFleeToRegion@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x82659758
+// FUNCTION: SHH 0x106c4a30 ?CreateInstance@?$TScriptDefTemplate@UIFleeToRegion@@@@UAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82659758
 // FUNCTION: SHH 0x106c4bb0 ?GetTypeInfo@?$TScriptDefTemplate@UIFleeToRegion@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82659b78
-// FUNCTION: SHH 0x106c4be0 ?CreateDefaultInstance@?$TScriptDefTemplate@UIFleeToRegion@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82659830
+// FUNCTION: SHH 0x106c4be0 ?CreateDefaultInstance@?$TScriptDefTemplate@UIFleeToRegion@@@@MAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82659830
 
 // Inline and compiler-generated functions emitted in this object.
 // FUNCTION: SHH360 0x82659500 ??1?$TScriptDefTemplate@UIFleeToRegion@@@@UAA@XZ

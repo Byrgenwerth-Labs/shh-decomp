@@ -27,7 +27,7 @@ TControllerCheatDisplay::~TControllerCheatDisplay() // FUNCTION: SHH 0x10118470 
 		delete m_dCheats.At(i).m_pCheat;
 	}
 }
-void TControllerCheatDisplay::Tick() // FUNCTION: SHH 0x10118550 // STUB: SHH360 0x822638c8
+void TControllerCheatDisplay::Tick() // FUNCTION: SHH 0x10118550 // FUNCTION: SHH360 0x822638c8
 {
 	if (!Instance()->CanDisplay())
 	{
@@ -36,16 +36,18 @@ void TControllerCheatDisplay::Tick() // FUNCTION: SHH 0x10118550 // STUB: SHH360
 		ICharacter* pCharacter = rtti_cast<ICharacter>(TGO::GetPlayer());
 		if (pCharacter)
 		{
-			Instance()->m_playerInputStream = pCharacter->QueryInputStreamId();
+			Instance()->m_playerInputStream = static_cast<TDebugInputStream>(pCharacter->QueryInputStreamId());
 			Instance()->m_dInputStreams.Add(Instance()->m_playerInputStream);
+#ifdef _XBOX
+			Instance()->m_dInputStreams.Add(static_cast<INPUT_STREAM>(IStandard->base.pIF->pDynamicParams->inputstream));
+#else
 			Instance()->m_dInputStreams.Add((unsigned char&)IStandard->base.pIF->pDynamicParams->inputstream);
+#endif
 			Instance()->m_bLockInput = true;
 		}
 	}
-
 	if (Instance()->m_bDoDisplay)
 		return;
-
 	if (Instance()->m_inputTimer > 0)
 	{
 		Instance()->m_inputTimer = Instance()->m_inputTimer - 1;
@@ -95,17 +97,15 @@ void TControllerCheatDisplay::Tick() // FUNCTION: SHH 0x10118550 // STUB: SHH360
 
 
 
-bool TControllerCheatDisplay::Init() // FUNCTION: SHH 0x10118810 // STUB: SHH360 0x822650a8
+bool TControllerCheatDisplay::Init() // FUNCTION: SHH 0x10118810 // FUNCTION: SHH360 0x822650a8
 {
 	if (!TInteractiveConsoleDebugDisplay::Init())
 		return false;
-
-
 	TGameInfoManager* pGameInfoManager = TGameInfoManager::GetSingleton();
-	m_displayCommand.AddCommand(static_cast<unsigned char>(pGameInfoManager->m_CHEATWINDOW_Start1));
-	m_displayCommand.AddCommand(static_cast<unsigned char>(pGameInfoManager->m_CHEATWINDOW_Start2));
-	m_displayCommand.AddCommand(static_cast<unsigned char>(pGameInfoManager->m_CHEATWINDOW_Start3));
-	m_displayCommand.AddCommand(static_cast<unsigned char>(pGameInfoManager->m_CHEATWINDOW_Start4));
+	m_displayCommand.AddCommand(static_cast<TDebugCommand>(pGameInfoManager->m_CHEATWINDOW_Start1));
+	m_displayCommand.AddCommand(static_cast<TDebugCommand>(pGameInfoManager->m_CHEATWINDOW_Start2));
+	m_displayCommand.AddCommand(static_cast<TDebugCommand>(pGameInfoManager->m_CHEATWINDOW_Start3));
+	m_displayCommand.AddCommand(static_cast<TDebugCommand>(pGameInfoManager->m_CHEATWINDOW_Start4));
 	m_displayCommand.SetAndCommands(true);
 
 
@@ -404,7 +404,7 @@ bool TCameraCheatDisplay::Init() // FUNCTION: SHH 0x101198a0 // FUNCTION: SHH360
 	return true;
 }
 
-TCameraCheatDisplay::TCameraCheatDisplay() // FUNCTION: SHH 0x10119a80 // STUB: SHH360 0x82264390
+TCameraCheatDisplay::TCameraCheatDisplay() // FUNCTION: SHH 0x10119a80 // FUNCTION: SHH360 0x82264390
 	: m_eDebugMode(CAMERA_DEBUG_MODE_NORMAL), m_flags(1), m_bDrawCameraMenu(false), m_pCameraMenu(0),
 	  m_bPauseGame(false), m_bIncrementLightComplexity(false), m_pInitEdit(0), m_cameraObjectIndex(0)
 {
@@ -535,12 +535,18 @@ TCameraCheatDisplay::~TCameraCheatDisplay() // FUNCTION: SHH 0x1011aa60 // FUNCT
 	delete m_pCameraMenu;
 }
 
-TCameraCheatDisplay::TCameraCheatDisplayEditElement::TCameraCheatDisplayEditElement(TInteractiveConsoleDebugDisplay* pMaster) // FUNCTION: SHH 0x1011aaf0 // STUB: SHH360 0x82263d00
+TCameraCheatDisplay::TCameraCheatDisplayEditElement::TCameraCheatDisplayEditElement(TInteractiveConsoleDebugDisplay* pMaster) // FUNCTION: SHH 0x1011aaf0 // FUNCTION: SHH360 0x82263d00
 	: TI_C_D_D_ElementEdit(pMaster), m_valueTickUpCommands(pMaster), m_valueTickDownCommands(pMaster)
 {
+#ifdef _XBOX
+	DrawTitle(false);
+	m_valueTickDownCommands.AddCommand(static_cast<COMMAND>(5));
+	m_valueTickUpCommands.AddCommand(static_cast<COMMAND>(4));
+#else
 	m_bDrawParent = false;
 	m_valueTickDownCommands.AddCommand(5);
 	m_valueTickUpCommands.AddCommand(4);
+#endif
 }
 
 void TCameraCheatDisplay::TCameraCheatDisplayEditElement::Tick() // FUNCTION: SHH 0x1011ac00 // FUNCTION: SHH360 0x822611e0
@@ -826,3 +832,45 @@ template ICameraControlManager* rtti_cast<ICameraControlManager>(TRTTI*);
 // FUNCTION: SHH360 0x82263fe8 ?GetRTTI@TI_C_D_D_Element@@SA?AUTTypeInfoPrim@@XZ
 // FUNCTION: SHH360 0x822640b0 ?GetRTTI@TI_C_D_D_ElementEdit@@SA?AUTTypeInfoPrim@@XZ
 // FUNCTION: SHH360 0x82264178 ?GetRTTI@TCameraCheatDisplayEditElement@TCameraCheatDisplay@@SA?AUTTypeInfoPrim@@XZ
+
+// Inline and compiler-generated functions emitted in this object.
+// FUNCTION: SHH360 0x8225f9c0 ?DrawTitle@TI_C_D_D_ElementEdit@@QAAX_N@Z
+// FUNCTION: SHH360 0x822602b0 ?Contains@?$TArray@W4COMMAND@@@@QBA_NABW4COMMAND@@@Z
+// FUNCTION: SHH360 0x82260388 ?IsPtrType@?$type_utils@W4COMMAND@@@@SA_NXZ
+// FUNCTION: SHH360 0x82260390 ?IsInGlobalHeap@?$type_utils@W4COMMAND@@@@SA_NABW4COMMAND@@@Z
+// FUNCTION: SHH360 0x822603a8 ?IsPtrType@?$type_utils@W4INPUT_STREAM@@@@SA_NXZ
+// FUNCTION: SHH360 0x822603b0 ?IsInGlobalHeap@?$type_utils@W4INPUT_STREAM@@@@SA_NABW4INPUT_STREAM@@@Z
+// FUNCTION: SHH360 0x822603c8 ?Begin@?$TArray@W4COMMAND@@@@QAAPAW4COMMAND@@XZ
+// FUNCTION: SHH360 0x82260478 ?Begin@?$TArray@W4INPUT_STREAM@@@@QAAPAW4INPUT_STREAM@@XZ
+// FUNCTION: SHH360 0x82260558 ?Length@?$TArray@W4COMMAND@@@@QBAHXZ
+// FUNCTION: SHH360 0x82260560 ?Allocate@?$TArray@W4COMMAND@@@@CAPAW4COMMAND@@H@Z
+// FUNCTION: SHH360 0x82260588 ??$DestroyOpt@PAW4COMMAND@@@detail@opt@@YAXPAW4COMMAND@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x822605c0 ?Length@?$TArray@W4INPUT_STREAM@@@@QBAHXZ
+// FUNCTION: SHH360 0x822605c8 ?Allocate@?$TArray@W4INPUT_STREAM@@@@CAPAW4INPUT_STREAM@@H@Z
+// FUNCTION: SHH360 0x822605f0 ??$DestroyOpt@PAW4INPUT_STREAM@@@detail@opt@@YAXPAW4INPUT_STREAM@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82260690 ??$placement_new@W4COMMAND@@W41@@@YAPAW4COMMAND@@PAXABW40@@Z
+// FUNCTION: SHH360 0x822606d0 ??$placement_new@W4INPUT_STREAM@@W41@@@YAPAW4INPUT_STREAM@@PAXABW40@@Z
+// FUNCTION: SHH360 0x82260c58 ?End@?$TArray@W4COMMAND@@@@QAAPAW4COMMAND@@XZ
+// FUNCTION: SHH360 0x82260c70 ??$Destroy@PAW4COMMAND@@@opt@@YAXPAW4COMMAND@@0@Z
+// FUNCTION: SHH360 0x82260c80 ?End@?$TArray@W4INPUT_STREAM@@@@QAAPAW4INPUT_STREAM@@XZ
+// FUNCTION: SHH360 0x82260c98 ??$Destroy@PAW4INPUT_STREAM@@@opt@@YAXPAW4INPUT_STREAM@@0@Z
+// FUNCTION: SHH360 0x82260ca8 ?Erase@?$TArray@W4COMMAND@@@@QAAXPAW4COMMAND@@0@Z
+// FUNCTION: SHH360 0x82260dd8 ??$UninitializedCopyOpt@PAW4COMMAND@@PAW41@@detail@opt@@YAXPAW4COMMAND@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82260ed0 ?Erase@?$TArray@W4INPUT_STREAM@@@@QAAXPAW4INPUT_STREAM@@0@Z
+// FUNCTION: SHH360 0x82260f78 ??$UninitializedCopyOpt@PAW4INPUT_STREAM@@PAW41@@detail@opt@@YAXPAW4INPUT_STREAM@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x822610b0 ??$MoveOpt@PAW4COMMAND@@PAW41@@detail@opt@@YAXPAW4COMMAND@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x822610e0 ??$MoveOpt@PAW4INPUT_STREAM@@PAW41@@detail@opt@@YAXPAW4INPUT_STREAM@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x822614c0 ??$UninitializedCopy@PAW4COMMAND@@PAW41@@opt@@YAXPAW4COMMAND@@00@Z
+// FUNCTION: SHH360 0x82261608 ??$UninitializedCopy@PAW4INPUT_STREAM@@PAW41@@opt@@YAXPAW4INPUT_STREAM@@00@Z
+// FUNCTION: SHH360 0x822616d8 ??$Move@PAW4COMMAND@@PAW41@@opt@@YAXPAW4COMMAND@@00@Z
+// FUNCTION: SHH360 0x82261708 ??$Move@PAW4INPUT_STREAM@@PAW41@@opt@@YAXPAW4INPUT_STREAM@@00@Z
+// FUNCTION: SHH360 0x822627f8 ?MoveToNewBuffer@?$TArray@W4COMMAND@@@@AAAXXZ
+// FUNCTION: SHH360 0x82262938 ?MoveToNewBuffer@?$TArray@W4INPUT_STREAM@@@@AAAXXZ
+// FUNCTION: SHH360 0x82262ab8 ?SetAllocLength@?$TArray@W4COMMAND@@@@QAAXH@Z
+// FUNCTION: SHH360 0x82262bf0 ?SetAllocLength@?$TArray@W4INPUT_STREAM@@@@QAAXH@Z
+// FUNCTION: SHH360 0x82263178 ?Expand@?$TArray@W4COMMAND@@@@AAAXH@Z
+// FUNCTION: SHH360 0x82263220 ?Expand@?$TArray@W4INPUT_STREAM@@@@AAAXH@Z
+// FUNCTION: SHH360 0x822635c0 ?Add@?$TArray@W4COMMAND@@@@QAAHABW4COMMAND@@@Z
+// FUNCTION: SHH360 0x82263678 ?Add@?$TArray@W4INPUT_STREAM@@@@QAAHABW4INPUT_STREAM@@@Z
+// FUNCTION: SHH360 0x82263c90 ?AddUnique@?$TArray@W4COMMAND@@@@QAAHABW4COMMAND@@@Z
+// FUNCTION: SHH360 0x82263ce8 ?AddCommand@TI_C_D_D_CommandList@@QAAXABW4COMMAND@@@Z

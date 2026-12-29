@@ -77,9 +77,9 @@ void ITriggerMonitorHealth::SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dLis
 
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x106d4f60 ??_EITriggerMonitorHealth@@UAEPAXI@Z // FUNCTION: SHH360 0x82665530
-// FUNCTION: SHH 0x106d4fa0 ?CreateInstance@?$TScriptDefTemplate@UITriggerMonitorHealth@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x82665130
+// FUNCTION: SHH 0x106d4fa0 ?CreateInstance@?$TScriptDefTemplate@UITriggerMonitorHealth@@@@UAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82665130
 // FUNCTION: SHH 0x106d5120 ?GetTypeInfo@?$TScriptDefTemplate@UITriggerMonitorHealth@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x826653f0
-// FUNCTION: SHH 0x106d5150 ?CreateDefaultInstance@?$TScriptDefTemplate@UITriggerMonitorHealth@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82665428
+// FUNCTION: SHH 0x106d5150 ?CreateDefaultInstance@?$TScriptDefTemplate@UITriggerMonitorHealth@@@@MAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82665428
 // FUNCTION: SHH 0x106d52f0 ??_E?$TScriptDefTemplate@UITriggerMonitorHealth@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82665208
 
 // Inline and compiler-generated functions emitted in this object.

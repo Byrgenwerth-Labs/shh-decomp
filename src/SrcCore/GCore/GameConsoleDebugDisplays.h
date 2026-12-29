@@ -10,6 +10,9 @@
 #include "GObjects/GOTypes.h"
 #include "TCameraInterp.h"
 #include "StdMem_Track.h"
+#ifdef _XBOX
+#include "StdTimer.h"
+#endif
 struct TCharacterProfile;
 struct TProfRecord {
 	TCharacterProfile* prof; /* +0x000 */
@@ -768,7 +771,13 @@ private:
 	float m_lastDisplayTime; /* +0x01C */
 	int m_minDisplayTimeComputeIndex; /* +0x020 */
 	bool m_budgetLoaded; /* +0x024 */
-	float m_budget[16]; /* +0x028 */
+#ifdef _XBOX
+	enum { TimerGroupCount = TIMERCAT_COUNT };
+	float m_budget[TimerGroupCount]; /* +0x028 */
+#else
+	enum { TimerGroupCount = 16 };
+	float m_budget[TimerGroupCount]; /* +0x028 */
+#endif
 	TArray<TTimer*> m_dTimer; /* +0x068 */
 	TArray<TRectangle> m_dBarRect; /* +0x088 */
 	TArray<TColor> m_dBarColor; /* +0x0A8 */

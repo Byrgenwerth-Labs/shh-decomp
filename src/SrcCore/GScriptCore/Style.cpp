@@ -181,49 +181,49 @@ void scripting::TStyle::AddAnimRef(const TAnimRef& animref) // FUNCTION: SHH 0x1
 
 
 
-void scripting::TStyle::SetSpeed(TAnimPlayState* playstate, float speed) // FUNCTION: SHH 0x111adee0 // STUB: SHH360 0x828010c8
+void scripting::TStyle::SetSpeed(TAnimPlayState* playstate, float speed) // FUNCTION: SHH 0x111adee0 // FUNCTION: SHH360 0x828010c8
 {
 	if (m_animIndex >= 0)
 	{
 		playstate->m_entries[m_animIndex].m_speed = speed;
 	}
-
 	switch (m_type)
 	{
 	case SEQ_STYLE_5ANIM:
 	case SEQ_STYLE_N_ANIM:
-
+#ifdef _XBOX
+		m_children[0].SetSpeed(playstate, speed);
+#else
 		m_children.At(0).SetSpeed(playstate, speed);
+#endif
 		break;
 	default:
 		for (int i = 0; i < m_children.Length(); ++i)
-
 			m_children.At(i).SetSpeed(playstate, speed);
 		break;
 	}
-
 }
 
-void scripting::TStyle::SetSyncToDriver(TAnimPlayState* playstate, bool sync) // FUNCTION: SHH 0x111adf90 // STUB: SHH360 0x82801228
+void scripting::TStyle::SetSyncToDriver(TAnimPlayState* playstate, bool sync) // FUNCTION: SHH 0x111adf90 // FUNCTION: SHH360 0x82801228
 {
 	if (m_animIndex >= 0)
 	{
 		playstate->m_entries[m_animIndex].m_syncToDriver = sync;
 	}
-
 	switch (m_type)
 	{
 	case SEQ_STYLE_1ANIM_AND_1ADDITIVE:
 	case SEQ_STYLE_5ANIM:
 	case SEQ_STYLE_N_ANIM:
-
+#ifdef _XBOX
+		m_children[0].SetSyncToDriver(playstate, sync);
+#else
 		m_children.At(0).SetSyncToDriver(playstate, sync);
+#endif
 		break;
 	case SEQ_STYLE_4ANIM_AND_CENTER:
 	case SEQ_STYLE_20ANIM_AND_CENTER:
-
 		for (int i = 0; i < m_children.Length() - 1; ++i)
-
 			m_children.At(i).SetSyncToDriver(playstate, sync);
 
 		m_children.At(m_children.Length() - 1).SetSyncToDriver(playstate, false);
@@ -281,18 +281,18 @@ float scripting::TStyle::GetTime(TAnimPlayState* playstate) // FUNCTION: SHH 0x1
 
 
 
-TResource<HavokAnimationAPI::THavokAnimData> scripting::TStyle::GetMainAnimHandle() // FUNCTION: SHH 0x111ae2d0 // STUB: SHH360 0x82801730
+TResource<HavokAnimationAPI::THavokAnimData> scripting::TStyle::GetMainAnimHandle() // FUNCTION: SHH 0x111ae2d0 // FUNCTION: SHH360 0x82801730
 {
 	if (m_animRef.Length() >= 0) // NOTE: always true as written; the original tests >= 0.
 		return m_animRef[0].hAnim;
 	else if (m_children.Length() > 0)
+#ifdef _XBOX
+		return m_children[0].GetMainAnimHandle();
+#else
 		return m_children.At(0).GetMainAnimHandle();
-
+#endif
 	return TResource<HavokAnimationAPI::THavokAnimData>();
 }
-
-
-
 
 
 void scripting::TStyle::GenerateNames(const char* name, TArray<TString>& outnames) // FUNCTION: SHH 0x111ae350 // FUNCTION: SHH360 0x828004f8

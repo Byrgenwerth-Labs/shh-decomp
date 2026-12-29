@@ -2191,7 +2191,7 @@ template void TArray<TTextureHintRecord>::Add<TTextureHintRecord const*>(TTextur
 // FUNCTION: SHH 0x10772ae0 ?GetParentTypeInfo@IStreamedCinematicManager@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x826d5fa8
 // FUNCTION: SHH 0x10772b10 ?GetTypeName@IStreamedCinematicManager@@UAEPBDXZ // FUNCTION: SHH360 0x826d5f58
 // FUNCTION: SHH 0x10772b30 ?IsEditorType@IStreamedCinematicManager@@UBE_NXZ // FUNCTION: SHH360 0x826d5f68
-// FUNCTION: SHH 0x10776a90 ?CreateInstance@?$TScriptDefTemplate@UIStreamedCinematicManager@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x826d00a8
+// FUNCTION: SHH 0x10776a90 ?CreateInstance@?$TScriptDefTemplate@UIStreamedCinematicManager@@@@UAEPAUIInstance@@XZ // FUNCTION: SHH360 0x826d00a8
 // FUNCTION: SHH 0x10776c10 ?GetTypeInfo@?$TScriptDefTemplate@UIStreamedCinematicManager@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x826d1458
 // FUNCTION: SHH 0x10776c40 ?CreateDefaultInstance@?$TScriptDefTemplate@UIStreamedCinematicManager@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x826d5fe0
 // FUNCTION: SHH 0x10776de0 ??_E?$TScriptDefTemplate@UIStreamedCinematicManager@@@@UAEPAXI@Z // FUNCTION: SHH360 0x826d0180

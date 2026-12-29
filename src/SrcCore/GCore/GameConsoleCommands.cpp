@@ -1745,7 +1745,7 @@ bool TConsoleCommandExecuteScriptTarget::Execute(const TArray<TString>& dArgumen
 }
 
 
-bool TConsoleDismember::Execute(const TArray<TString>& dArguments) // FUNCTION: SHH 0x101511a0 // STUB: SHH360 0x8228daf8
+bool TConsoleDismember::Execute(const TArray<TString>& dArguments) // FUNCTION: SHH 0x101511a0 // FUNCTION: SHH360 0x8228daf8
 {
 	ICharacter* pPrimaryChar = gGame->GetPrimaryCharacter();
 	if (!pPrimaryChar)
@@ -1770,7 +1770,11 @@ bool TConsoleDismember::Execute(const TArray<TString>& dArguments) // FUNCTION: 
 			IStandard->base.pIF->lpConsole->printf(TString("  0x%03X %s", 1 << i, pMask[i].ToString().GetBufPtr()));
 		return true;
 	}
+#ifdef _XBOX
+	unsigned int mask = 0;
+#else
 	int mask = 0;
+#endif
 	int maskIdx = 0;
 	while ((*dArguments[1])[maskIdx])
 	{
@@ -1798,10 +1802,6 @@ bool TConsoleDismember::Execute(const TArray<TString>& dArguments) // FUNCTION: 
 	Log(TString("Processed 0x%03X", mask));
 	return true;
 }
-
-
-
-
 
 
 

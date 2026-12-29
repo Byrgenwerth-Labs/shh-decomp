@@ -200,13 +200,13 @@ template IInstancePtr<IAmbushHint>& TArray<IInstancePtr<IAmbushHint> >::At(int);
 
 // FUNCTION: SHH 0x106bcb80 ??$Prop_AddInstPtrList@UIAmbushHint@@@TScriptDef@@QAEPAUTProperty@@PBDAAU?$TArray@U?$IInstancePtr@UIAmbushHint@@@@@@FG@Z // FUNCTION: SHH360 0x82654ef0
 // FUNCTION: SHH 0x106bcd70 ??$rtti_cast@UIAmbushHint@@@@YAPAUIAmbushHint@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x82654890
-// FUNCTION: SHH 0x106bcde0 ?CreateInstance@?$TScriptDefTemplate@UIAmbushHint@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x826540f8
+// FUNCTION: SHH 0x106bcde0 ?CreateInstance@?$TScriptDefTemplate@UIAmbushHint@@@@UAEPAUIInstance@@XZ // FUNCTION: SHH360 0x826540f8
 // FUNCTION: SHH 0x106bcf60 ?GetTypeInfo@?$TScriptDefTemplate@UIAmbushHint@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82654818
-// FUNCTION: SHH 0x106bcf90 ?CreateDefaultInstance@?$TScriptDefTemplate@UIAmbushHint@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x826541d0
+// FUNCTION: SHH 0x106bcf90 ?CreateDefaultInstance@?$TScriptDefTemplate@UIAmbushHint@@@@MAEPAUIInstance@@XZ // FUNCTION: SHH360 0x826541d0
 // FUNCTION: SHH 0x106bd130 ??_G?$TScriptDefTemplate@UIAmbushHint@@@@UAEPAXI@Z // FUNCTION: SHH360 0x826543f8
-// FUNCTION: SHH 0x106bd180 ?CreateInstance@?$TScriptDefTemplate@UIAmbushBound@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x82654320
+// FUNCTION: SHH 0x106bd180 ?CreateInstance@?$TScriptDefTemplate@UIAmbushBound@@@@UAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82654320
 // FUNCTION: SHH 0x106bd300 ?GetTypeInfo@?$TScriptDefTemplate@UIAmbushBound@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82654850
-// FUNCTION: SHH 0x106bd330 ?CreateDefaultInstance@?$TScriptDefTemplate@UIAmbushBound@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82654df8
+// FUNCTION: SHH 0x106bd330 ?CreateDefaultInstance@?$TScriptDefTemplate@UIAmbushBound@@@@MAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82654df8
 // FUNCTION: SHH 0x106bd4d0 ??_E?$TScriptDefTemplate@UIAmbushBound@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82654448
 
 // Inline and compiler-generated functions emitted in this object.

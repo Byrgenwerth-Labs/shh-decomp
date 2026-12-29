@@ -5,7 +5,7 @@
 #include "GObjects/InstanceManager.h"
 #include "StdDynArray.hpp"
 #include "StdTime.h"
-#include "StdTimer.h"
+#include "GCoreTimers.h"
 #include "../../Slayer/Engine/eGraphics/Helpers/RndFont.h"
 #include "../../Slayer/Engine/eGraphics/Helpers/Rnd2DPrim.h"
 #include "../../Slayer/Standard/StdColor.h"
@@ -121,7 +121,7 @@ void TManager_Time::ResetTimeScale() // FUNCTION: SHH 0x1024de80 // FUNCTION: SH
 	m_rampDownTicks = 0; // NOTE: Retail clears the ramp-down count twice.
 }
 
-void TManager_Time::Frame_Enter(float& elapsed) // FUNCTION: SHH 0x1024deb0 // STUB: SHH360 0x82343670
+void TManager_Time::Frame_Enter(float& elapsed) // FUNCTION: SHH 0x1024deb0 // FUNCTION: SHH360 0x82343670
 {
 	totalElapsedGameTimeWithPause += elapsed;
 
@@ -260,7 +260,7 @@ void TManager_Time::Frame_Enter(float& elapsed) // FUNCTION: SHH 0x1024deb0 // S
 
 
 	TTimerManager::PushGroup(__FILE__, __LINE__, TIMERCAT_DEBUG);
-	TTimerManager::PushTimer(__FILE__, __LINE__, "ResetProfilers");
+	GCORE_PUSH_TIMER("ResetProfilers");
 	if (elapsed != 0.0f && !inTimeFreezeMode)
 	{
 		TScriptDef::ForEachScriptDef(L_ClearProfileTick, 0, 0, 0);
@@ -298,7 +298,7 @@ void TManager_Time::Frame_Enter(float& elapsed) // FUNCTION: SHH 0x1024deb0 // S
 
 
 
-	TTimerManager::PopTimer(__FILE__, __LINE__);
+	GCORE_POP_TIMER();
 	TTimerManager::PopGroup(TIMERCAT_DEBUG);
 
 	m_bDebugTimeStepped = false;

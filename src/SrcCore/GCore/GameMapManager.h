@@ -17,7 +17,11 @@ struct TPerformanceTracker
 	{
 		unsigned short m_averageFPS; /* +0x000 */
 		unsigned short m_charCount; /* +0x002 */
+#ifdef _XBOX
+		float m_timerTimes[TIMERCAT_COUNT]; /* +0x004 */
+#else
 		float m_timerTimes[TTimerManagerContext::TIMER_GROUP_COUNT]; /* +0x004 */ // PC has 16 timer groups.
+#endif
 		float m_elapsedTime; /* +0x044 */
 		unsigned int m_numPolysNoShadow; /* +0x048 */
 		unsigned int m_numPolysWithShadow; /* +0x04C */

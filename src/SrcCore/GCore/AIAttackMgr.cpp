@@ -1201,12 +1201,17 @@ scripting::TSequence* TAIAttackMgr::GetAttackSequence(short index, short& outInd
 	return 0;
 }
 
-bool TAIAttackMgr::TestConfidence(TIDString confidence, short minLevel, short maxLevel) // FUNCTION: SHH 0x105e9860 // STUB: SHH360 0x825be3e0
+bool TAIAttackMgr::TestConfidence(TIDString confidence, short minLevel, short maxLevel) // FUNCTION: SHH 0x105e9860 // FUNCTION: SHH360 0x825be3e0
 {
 	if (confidence != TIDStringLiteral("") && m_pAI->m_pCharacter->IsAIControlled())
 	{
+#ifdef _XBOX
+		float fMinConf = (float)minLevel + 100.0f;
+		float fMaxConf = (float)maxLevel + 100.0f;
+#else
 		float fMinConf = (float)minLevel + 100.0;
 		float fMaxConf = (float)maxLevel + 100.0;
+#endif
 		if (confidence != m_pAI->GetBrain()->Get_AggressionLevelName() ||
 			(minLevel != -128 && m_pAI->GetBrain()->Get_Confidence() < fMinConf) ||
 			(maxLevel != -128 && m_pAI->GetBrain()->Get_Confidence() > fMaxConf))
@@ -1217,11 +1222,6 @@ bool TAIAttackMgr::TestConfidence(TIDString confidence, short minLevel, short ma
 
 	return true;
 }
-
-
-
-
-
 
 
 
@@ -1904,7 +1904,7 @@ bool TAIAttackMgr::SelectBlock() // FUNCTION: SHH 0x105eb3c0 // STUB: SHH360 0x8
 	return true;
 }
 
-void TAIAttackMgr::UpdateBranchSequence(float fElapsed) // FUNCTION: SHH 0x105eb500 // STUB: SHH360 0x825bfbc0
+void TAIAttackMgr::UpdateBranchSequence(float fElapsed) // FUNCTION: SHH 0x105eb500 // FUNCTION: SHH360 0x825bfbc0
 {
 
 
@@ -1937,14 +1937,14 @@ void TAIAttackMgr::UpdateBranchSequence(float fElapsed) // FUNCTION: SHH 0x105eb
 	{
 
 
-
 		float fChance = dBranches[i]->weight / fTotalWeight;
-
-
-
 		fTotalWeight -= dBranches[i]->weight;
 
+#ifdef _XBOX
+		if (fChance > 0.0f && TGO::Rand(1.0f) <= fChance)
+#else
 		if (fChance > 0.0f && fChance >= TGO::Rand(1.0f))
+#endif
 		{
 			m_pBranchSequence = dBranches[i]->pSequence;
 			break;
@@ -1992,7 +1992,7 @@ void TAIAttackMgr::TDecisionGroup::AddGroupItem(const TAITrans* pTrans, float bi
 	++m_nItems;
 }
 
-scripting::TSequence* TAIAttackMgr::TDecisionGroup::Select(float enemyRange, bool bRetreatMovesEqualRank) // FUNCTION: SHH 0x105eb820 // STUB: SHH360 0x825c1548
+scripting::TSequence* TAIAttackMgr::TDecisionGroup::Select(float enemyRange, bool bRetreatMovesEqualRank) // FUNCTION: SHH 0x105eb820 // FUNCTION: SHH360 0x825c1548
 {
 	s_dApproach.Clear();
 	s_dRetreat.Clear();
@@ -2014,7 +2014,11 @@ scripting::TSequence* TAIAttackMgr::TDecisionGroup::Select(float enemyRange, boo
 		for (int i = 0; i < s_dApproach.Length(); i++)
 		{
 			float fChance = m_dBias[s_dApproach[i]] / fTotalBias;
+#ifdef _XBOX
+			if (fChance > 0.0f && TGO::Rand(1.0f) <= fChance)
+#else
 			if (fChance > 0.0f && fChance >= TGO::Rand(1.0f))
+#endif
 				return m_dpTrans[s_dApproach[i]]->pSequence;
 			fTotalBias -= m_dBias[s_dApproach[i]];
 		}
@@ -2029,7 +2033,11 @@ scripting::TSequence* TAIAttackMgr::TDecisionGroup::Select(float enemyRange, boo
 		for (int i = 0; i < s_dRetreat.Length(); i++)
 		{
 			float fChance = m_dBias[s_dRetreat[i]] / fTotalBias;
+#ifdef _XBOX
+			if (fChance > 0.0f && TGO::Rand(1.0f) <= fChance)
+#else
 			if (fChance > 0.0f && fChance >= TGO::Rand(1.0f))
+#endif
 				return m_dpTrans[s_dRetreat[i]]->pSequence;
 			fTotalBias -= m_dBias[s_dRetreat[i]];
 		}

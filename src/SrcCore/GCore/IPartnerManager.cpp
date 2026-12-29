@@ -669,9 +669,9 @@ template void TArray<TPartnerCheckpointInfo>::MoveToNewBuffer();
 // FUNCTION: SHH 0x106cfd30 ?SetAllocLength@?$TArray@UTPartnerCheckpointInfo@@@@QAEXH@Z // FUNCTION: SHH360 0x82660a98
 template void TArray<TPartnerCheckpointInfo>::SetAllocLength(int);
 
-// FUNCTION: SHH 0x106d0000 ?CreateInstance@?$TScriptDefTemplate@UIPartnerManager@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x8265e230
+// FUNCTION: SHH 0x106d0000 ?CreateInstance@?$TScriptDefTemplate@UIPartnerManager@@@@UAEPAUIInstance@@XZ // FUNCTION: SHH360 0x8265e230
 // FUNCTION: SHH 0x106d0180 ?GetTypeInfo@?$TScriptDefTemplate@UIPartnerManager@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x8265e7c0
-// FUNCTION: SHH 0x106d01b0 ?CreateDefaultInstance@?$TScriptDefTemplate@UIPartnerManager@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x826612d8
+// FUNCTION: SHH 0x106d01b0 ?CreateDefaultInstance@?$TScriptDefTemplate@UIPartnerManager@@@@MAEPAUIInstance@@XZ // FUNCTION: SHH360 0x826612d8
 // FUNCTION: SHH 0x106d0350 ??_E?$TScriptDefTemplate@UIPartnerManager@@@@UAEPAXI@Z // FUNCTION: SHH360 0x8265e308
 
 // FUNCTION: SHH 0x106cda10 ??_EIPartnerManager@@UAEPAXI@Z // FUNCTION: SHH360 0x82661a38

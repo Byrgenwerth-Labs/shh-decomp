@@ -233,9 +233,9 @@ void ISearchHint::SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList) // FUNC
 
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x106d3660 ??_GISearchHint@@UAEPAXI@Z // FUNCTION: SHH360 0x82664260
-// FUNCTION: SHH 0x106d36a0 ?CreateInstance@?$TScriptDefTemplate@UISearchHint@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x82663f08
+// FUNCTION: SHH 0x106d36a0 ?CreateInstance@?$TScriptDefTemplate@UISearchHint@@@@UAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82663f08
 // FUNCTION: SHH 0x106d3820 ?GetTypeInfo@?$TScriptDefTemplate@UISearchHint@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82664538
-// FUNCTION: SHH 0x106d3850 ?CreateDefaultInstance@?$TScriptDefTemplate@UISearchHint@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82663fe0
+// FUNCTION: SHH 0x106d3850 ?CreateDefaultInstance@?$TScriptDefTemplate@UISearchHint@@@@MAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82663fe0
 // FUNCTION: SHH 0x106d39f0 ??_E?$TScriptDefTemplate@UISearchHint@@@@UAEPAXI@Z // FUNCTION: SHH360 0x826640d8
 
 // Inline and compiler-generated functions emitted in this object.

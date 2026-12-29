@@ -534,7 +534,7 @@ void TAIActivityBrawl::NotifyFightOwners() // FUNCTION: SHH 0x106de170 // FUNCTI
 
 
 
-bool TAIActivityBrawl::ValidateOwnership(TAI* pAI, IObject* pTarget) // FUNCTION: SHH 0x106de2b0 // STUB: SHH360 0x8266ac40
+bool TAIActivityBrawl::ValidateOwnership(TAI* pAI, IObject* pTarget) // FUNCTION: SHH 0x106de2b0 // FUNCTION: SHH360 0x8266ac40
 {
 	if (!pTarget)
 		return false;
@@ -546,7 +546,11 @@ bool TAIActivityBrawl::ValidateOwnership(TAI* pAI, IObject* pTarget) // FUNCTION
 		return false;
 	else if (pAI && pAI->m_pCharacter && pAI->m_pCharacter->Ghosted())
 		return false;
+#ifdef _XBOX
+	else if (pAI && TAITools::GetElapsedTime() < pAI->GetBrain()->Get_DisallowBrawlOwnerUntil())
+#else
 	else if (pAI && pAI->GetBrain()->Get_DisallowBrawlOwnerUntil() > TAITools::GetElapsedTime())
+#endif
 		return false;
 	else if (pAI && !m_pSquad->GetSquadMembers().Contains(pAI))
 		return false;
@@ -569,21 +573,13 @@ bool TAIActivityBrawl::ValidateOwnership(TAI* pAI, IObject* pTarget) // FUNCTION
 
 
 
-
-
-
-
 }
 
 
 
 
 
-
-
-
-
-bool TAIActivityBrawl::FindNewFightOwner(unsigned int iTargetIndex) // FUNCTION: SHH 0x106de4a0 // STUB: SHH360 0x8266b0b8
+bool TAIActivityBrawl::FindNewFightOwner(unsigned int iTargetIndex) // FUNCTION: SHH 0x106de4a0 // FUNCTION: SHH360 0x8266b0b8
 {
 	if (m_dBrawlingAIs.Length() == 0)
 	{
@@ -615,7 +611,11 @@ bool TAIActivityBrawl::FindNewFightOwner(unsigned int iTargetIndex) // FUNCTION:
 		vDir.Normalize();
 		TVector vTargetLook = TGO::GetEyeDirection(pTarget);
 		float fDot = vDir ^ vTargetLook;
+#ifdef _XBOX
+		if (fDot > 0.7f && ((IsOwner(pAI) && fDistSq < fBestDistSq * 2.0f) || fDistSq < fBestDistSq))
+#else
 		if (fDot > 0.7f && ((IsOwner(pAI) && fBestDistSq * 2.0 > fDistSq) || fDistSq < fBestDistSq))
+#endif
 		{
 			pBestInConeAI = pAI;
 			fBestDistSq = fDistSq;
