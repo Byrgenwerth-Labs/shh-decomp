@@ -11,21 +11,24 @@
 
 
 
-INSTANCE_IMPLEMENT(IMessenger, IEntity) // FUNCTION: SHH 0x103723e0 // FUNCTION: SHH 0x103723f0 // FUNCTION: SHH 0x10372400 // FUNCTION: SHH 0x10372410 // FUNCTION: SHH 0x10372420 // FUNCTION: SHH360 0x824196e0 // FUNCTION: SHH360 0x824196f0 // STUB: SHH360 0x82419700 // FUNCTION: SHH360 0x82419708 // FUNCTION: SHH360 0x82419718
+INSTANCE_IMPLEMENT(IMessenger, IEntity) // FUNCTION: SHH 0x103723e0 // FUNCTION: SHH 0x103723f0 // FUNCTION: SHH 0x10372400 // FUNCTION: SHH 0x10372410 // FUNCTION: SHH 0x10372420 // FUNCTION: SHH360 0x824196e0 // FUNCTION: SHH360 0x824196f0 // FUNCTION: SHH360 0x82419700 // FUNCTION: SHH360 0x82419708 // FUNCTION: SHH360 0x82419718
 
 
-IMessenger::IMessenger() // FUNCTION: SHH 0x10372460 // STUB: SHH360 0x82419fc8
+IMessenger::IMessenger() // FUNCTION: SHH 0x10372460 // FUNCTION: SHH360 0x82419fc8
 {
+#ifndef _XBOX
 	m_dMessageTags.Add("None");
+#endif
 
 
 }
 
 
-IMessenger::~IMessenger() // FUNCTION: SHH 0x10372530 // STUB: SHH360 0x8241a168
+IMessenger::~IMessenger() // FUNCTION: SHH 0x10372530 // FUNCTION: SHH360 0x8241a168
 {
 }
 
+#ifndef _XBOX
 void IMessenger::SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList) // FUNCTION: SHH 0x103725c0
 {
 	Parent::SlayEd_QueryDrawInfo(dList);
@@ -51,6 +54,7 @@ void IMessenger::SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList) // FUNCT
 		m_dMessageTags.Add("None");
 	dList.Add(new TInstRenderDataSprite("messenger", 32.0f));
 }
+#endif
 
 
 
@@ -112,7 +116,7 @@ void IMessenger::SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList) // FUNCT
 
 
 
-void IMessenger::Prop_Serialize() // FUNCTION: SHH 0x103729f0 // The property serializer differs in setup and property registrations. // STUB: SHH360 0x8241a330
+void IMessenger::Prop_Serialize() // FUNCTION: SHH 0x103729f0 // The property serializer differs in setup and property registrations. // FUNCTION: SHH360 0x8241a330
 {
 	IObject::Prop_Serialize();
 
@@ -120,7 +124,11 @@ void IMessenger::Prop_Serialize() // FUNCTION: SHH 0x103729f0 // The property se
 	TProperty* pProperty = GetClassScriptDef()->Prop_AddStr("Editable Message", m_EditableMessage, 0);
 	pProperty->SetHelpText("If set this property will take precedence over \"Message Tag\".");
 
+#ifdef _XBOX
+	GetClassScriptDef()->Prop_AddStr("Message Tag", m_tag, 0);
+#else
 	GetClassScriptDef()->Prop_AddDataDrpStr("Message Tag", m_tag, 0, m_dMessageTags);
+#endif
 
 
 	GetClassScriptDef()->Prop_AddInstPtrList("Receivers", m_dReceivers, 16, 0)->nSlayEdPropType = 2;
@@ -183,14 +191,26 @@ void IMessenger::UnTrigger() // FUNCTION: SHH 0x10372c90 // FUNCTION: SHH360 0x8
 }
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x103731b0 ??_GIMessenger@@UAEPAXI@Z // STUB: SHH360 0x8241a2b8
+// FUNCTION: SHH 0x103731b0 ??_GIMessenger@@UAEPAXI@Z // FUNCTION: SHH360 0x8241a2b8
 // FUNCTION: SHH 0x10373310 ??_ETTriggerMessage@@UAEPAXI@Z // FUNCTION: SHH360 0x82419a98
 // FUNCTION: SHH 0x10373490 ??_ETTriggerMessageBoolean@@UAEPAXI@Z // FUNCTION: SHH360 0x82419c30
 // FUNCTION: SHH 0x10373510 ??1TTriggerMessageBoolean@@UAE@XZ // FUNCTION: SHH360 0x82419698
 // FUNCTION: SHH 0x103738c0 ??_G?$TScriptDefTemplate@UIMessenger@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82419908
-// FUNCTION: SHH 0x10373570 ?CreateInstance@?$TScriptDefTemplate@UIMessenger@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x82419830
+// FUNCTION: SHH 0x10373570 ?CreateInstance@?$TScriptDefTemplate@UIMessenger@@@@UAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82419830
 template IInstance* TScriptDefTemplate<IMessenger>::CreateInstance();
 // FUNCTION: SHH 0x103736f0 ?GetTypeInfo@?$TScriptDefTemplate@UIMessenger@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82419cc8
 template TTypeInfoPrim TScriptDefTemplate<IMessenger>::GetTypeInfo();
-// FUNCTION: SHH 0x10373720 ?CreateDefaultInstance@?$TScriptDefTemplate@UIMessenger@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x8241a1c0
+// FUNCTION: SHH 0x10373720 ?CreateDefaultInstance@?$TScriptDefTemplate@UIMessenger@@@@MAEPAUIInstance@@XZ // FUNCTION: SHH360 0x8241a1c0
 template IInstance* TScriptDefTemplate<IMessenger>::CreateDefaultInstance();
+
+// FUNCTION: SHH360 0x824195a8 ??0TTriggerMessage@@QAA@ABUTIDString@@@Z
+// FUNCTION: SHH360 0x824195d8 ?GetRTTIName@TTriggerMessage@@SAPBDXZ
+// FUNCTION: SHH360 0x824195f8 ??1TTriggerMessage@@UAA@XZ
+// FUNCTION: SHH360 0x82419638 ??0TTriggerMessageBoolean@@QAA@ABUTIDString@@_N@Z
+// FUNCTION: SHH360 0x82419678 ?GetRTTIName@TTriggerMessageBoolean@@SAPBDXZ
+// FUNCTION: SHH360 0x824196d8 ??1?$TScriptDefTemplate@UIMessenger@@@@UAA@XZ
+// FUNCTION: SHH360 0x824197d8 ??0?$TScriptDefTemplate@UIMessenger@@@@QAA@PBD0IH@Z
+// FUNCTION: SHH360 0x82419820 ?GetRTTIName@IMessenger@@SAPBDXZ
+// FUNCTION: SHH360 0x82419958 ?GetRTTI@TTriggerMessage@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82419af8 ?GetRTTI@TTriggerMessageBoolean@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82419c90 ?GetRTTI@IMessenger@@SA?AUTTypeInfoPrim@@XZ

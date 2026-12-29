@@ -93,4 +93,9 @@ void TSHVCamComFlashlight::SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList
 
 // FUNCTION: SHH 0x10d23b90 ??_GTSHVCamComFlashlight@@UAEPAXI@Z // Body requires reconstruction.  // FUNCTION: SHH360 0x82a759c8
 
-
+// FUNCTION: SHH360 0x82a757d8 ??0?$IInstancePtr@UIPoint@@@@QAA@H@Z
+// FUNCTION: SHH360 0x82a757e0 ??1?$IInstancePtr@UIPoint@@@@QAA@XZ
+// FUNCTION: SHH360 0x82a757e8 ?GetPtr@?$IInstancePtr@UIPoint@@@@QBAPAUIPoint@@XZ
+// FUNCTION: SHH360 0x82a75838 ?GetRTTIName@TSHVCamComFlashlight@@SAPBDXZ
+// FUNCTION: SHH360 0x82a75878 ?GetRTTI@TSHVCamComFlashlight@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82a759c0 ??B?$IInstancePtr@UIPoint@@@@QBAPAUIPoint@@XZ

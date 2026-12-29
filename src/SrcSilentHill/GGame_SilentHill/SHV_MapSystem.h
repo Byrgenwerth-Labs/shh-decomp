@@ -102,7 +102,9 @@ struct IMapNotation : public IEntity /* +0x0 */ {
 	virtual void SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList);
 	virtual void Trigger();
 	virtual void UnTrigger();
+#ifndef _XBOX
 	virtual void UnGhost();
+#endif
 	TMapNotation* GetMapNotation() const { return m_pMapNotation; }
 protected:
 	void GetNotationFileName(TString& fileName);

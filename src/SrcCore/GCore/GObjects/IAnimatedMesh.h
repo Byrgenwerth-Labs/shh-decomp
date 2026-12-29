@@ -105,7 +105,11 @@ public:
 	virtual ~IAnimatedMesh(); // override, ianimatedmesh.cpp:59
 	virtual void Mtx_SetWorld(const TMatrix4& input, bool bUpdateRigidBodies); // override, ianimatedmesh.cpp:256
 	virtual bool SlayEd_CanBeStreamed() { return true; } // FUNCTION: SHH 0x102b0a10 // FUNCTION: SHH360 0x8238fa80
+#ifdef _XBOX
+	void SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList);
+#else
 	virtual void SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList); // ianimatedmesh.cpp:73
+#endif
 	virtual void Prop_Serialize(); // override, ianimatedmesh.cpp:82
 	virtual bool SerializePersistentData(TArchive& aArchive); // override, ianimatedmesh.cpp:112
 	virtual void PreCache(); // override, ianimatedmesh.cpp:124

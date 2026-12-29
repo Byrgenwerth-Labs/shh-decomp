@@ -29,7 +29,11 @@ struct IDynamicLight : public IEntity /* +0x0 */ {
 protected:
 	virtual TRndLight* CreateLight() { ASSERT(0); return 0; }
 public:
+#ifdef _XBOX
+	void SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& renderList);
+#else
 	virtual void SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& renderList); // idynamiclight.cpp:100
+#endif
 	TRndLight* GetLight() { return m_light; }
 	const TRndLight* GetLight() const { return m_light; }
 	virtual bool GetDebugWatchInfo(TArray<TWatchText>& dList, unsigned int mode, TVector& worldOrigin); // override, idynamiclight.cpp:107
@@ -53,7 +57,11 @@ struct IOmniLight : public IDynamicLight /* +0x0 */ {
 	virtual void Prop_Serialize(); // override, idynamiclight.cpp:144
 	virtual bool Init(); // override, idynamiclight.cpp:150
 	virtual void RenderSetup(const TGTickParams& params); // override, idynamiclight.cpp:160
+#ifdef _XBOX
+	void SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& renderList);
+#else
 	virtual void SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& renderList); // override, idynamiclight.cpp:182
+#endif
 private:
 	virtual TRndLight* CreateLight(); // override, idynamiclight.cpp:177
 	TRndPixelLight* m_light; /* +0x2A0 */
@@ -68,7 +76,11 @@ struct IProjectorLight : public IDynamicLight /* +0x0 */ {
 	virtual void PreCache(); // override, idynamiclight.cpp:217
 	virtual bool Init(); // override, idynamiclight.cpp:228
 	virtual void RenderSetup(const TGTickParams& params); // override, idynamiclight.cpp:255
+#ifdef _XBOX
+	void SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& renderList);
+#else
 	virtual void SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& renderList); // override, idynamiclight.cpp:277
+#endif
 	virtual bool GetDebugWatchInfo(TArray<TWatchText>& dList, unsigned int mode, TVector& worldOrigin); // override, idynamiclight.cpp:285
 private:
 	virtual TRndLight* CreateLight(); // override, idynamiclight.cpp:272

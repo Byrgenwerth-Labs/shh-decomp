@@ -17,7 +17,9 @@ struct ISilentHillUIManager : public _UI::IUIManager
 	virtual void PreCache();
 	virtual void PreCacheForLevelSpecificSingleton();
 	virtual bool Init();
+#ifndef _XBOX
 	virtual void InitInLevel();
+#endif
 	virtual void Tick(const TGTickParams& params);
 	virtual void RenderSetup(const TGTickParams& params);
 	virtual void CleanupSingleton();

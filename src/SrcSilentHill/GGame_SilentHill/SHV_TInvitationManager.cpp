@@ -162,3 +162,24 @@ template void TArray<TInvitation>::SetAllocLength(int);
 template TInvitation* TArray<TInvitation>::Allocate(int);
 // FUNCTION: SHH 0x10ea76f0 ??_E?$TArray@UTInvitation@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82b7f0c8
 // FUNCTION: SHH 0x10ea7730 ??_G?$TStack@UTInvitation@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82b7f118
+
+// FUNCTION: SHH360 0x82b7e938 ??0TInvitation@@QAA@XZ
+// FUNCTION: SHH360 0x82b7e978 ??0TInvitation@@QAA@ABU0@@Z
+// FUNCTION: SHH360 0x82b7e9d8 ?Length@?$TStack@UTInvitation@@@@QBAIXZ
+// FUNCTION: SHH360 0x82b7e9e0 ?Begin@?$TArray@UTInvitation@@@@QAAPAUTInvitation@@XZ
+// FUNCTION: SHH360 0x82b7e9e8 ?IsPtrType@?$type_utils@UTInvitation@@@@SA_NXZ
+// FUNCTION: SHH360 0x82b7e9f0 ?IsInGlobalHeap@?$type_utils@UTInvitation@@@@SA_NABUTInvitation@@@Z
+// FUNCTION: SHH360 0x82b7e9f8 ?Length@?$TArray@UTInvitation@@@@QBAHXZ
+// FUNCTION: SHH360 0x82b7ea90 ??4TInvitation@@QAAAAU0@ABU0@@Z
+// FUNCTION: SHH360 0x82b7eae0 ??_GTInvitation@@QAAPAXI@Z
+// FUNCTION: SHH360 0x82b7ebc8 ?End@?$TArray@UTInvitation@@@@QAAPAUTInvitation@@XZ
+// FUNCTION: SHH360 0x82b7ebe8 ?Back@?$TArray@UTInvitation@@@@QBAABUTInvitation@@XZ
+// FUNCTION: SHH360 0x82b7ebf8 ?IsEmpty@?$TArray@UTInvitation@@@@QBA_NXZ
+// FUNCTION: SHH360 0x82b7ec18 ??$DestroyOpt@PAUTInvitation@@@detail@opt@@YAXPAUTInvitation@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82b7ec68 ??$UninitializedCopyOpt@PAUTInvitation@@PAU1@@detail@opt@@YAXPAUTInvitation@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82b7ecd0 ??$MoveOpt@PAUTInvitation@@PAU1@@detail@opt@@YAXPAUTInvitation@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82b7ed70 ?IsEmpty@?$TStack@UTInvitation@@@@QBA_NXZ
+// FUNCTION: SHH360 0x82b7ee88 ??$UninitializedCopy@PAUTInvitation@@PAU1@@opt@@YAXPAUTInvitation@@00@Z
+// FUNCTION: SHH360 0x82b7f178 ?Erase@?$TArray@UTInvitation@@@@QAAXPAUTInvitation@@@Z
+// FUNCTION: SHH360 0x82b7fad0 ?Push@?$TStack@UTInvitation@@@@QAAXABUTInvitation@@@Z
+// FUNCTION: SHH360 0x82b7fc98 ??0?$TStack@UTInvitation@@@@QAA@XZ

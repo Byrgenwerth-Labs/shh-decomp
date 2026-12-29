@@ -292,3 +292,4 @@ void TTargetHomer::Tick(float elapsed) // FUNCTION: SHH 0x106ed350 // STUB: SHH3
 	}
 }
 
+// FUNCTION: SHH360 0x82674e18 ?NormalizeAngle@TTargetHomer@@IAAMM@Z

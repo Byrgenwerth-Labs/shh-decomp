@@ -94,7 +94,11 @@ struct ILightFlickerController : public IEntity
 	virtual void Trigger(); // shv_ilightflickercontroller.cpp:64
 	virtual void UnTrigger(); // shv_ilightflickercontroller.cpp:77
 	virtual void Prop_Serialize(); // shv_ilightflickercontroller.cpp:98
+#ifdef _XBOX
+	void SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& renderList);
+#else
 	virtual void SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& renderList); // shv_ilightflickercontroller.cpp:107
+#endif
 protected:
 	TArray<ILightFlickerController::TFlickeringLight> m_dFlickeringLights;
 };

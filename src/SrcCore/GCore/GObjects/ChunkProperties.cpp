@@ -254,3 +254,16 @@ void ChunkSystem::TChunkSetupProperties::XML_Serialize(TXMLPropertyFormatter& f)
 // FUNCTION: SHH 0x10506f20 ??$XML_Element@UTChunkEffectProperties@ChunkSystem@@@TXMLPropertyFormatter@@QAEXPBDAAUTChunkEffectProperties@ChunkSystem@@00@Z // FUNCTION: SHH360 0x825274d8
 // FUNCTION: SHH 0x10507060 ??$XML_Element@UTChunkEffectProperties@ChunkSystem@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAUTChunkEffectProperties@ChunkSystem@@11@Z // FUNCTION: SHH360 0x825272b0
 // FUNCTION: SHH 0x105067f0 static ValidateName
+
+// FUNCTION: SHH360 0x82525d40 ??0TChunkEffectProperties@ChunkSystem@@QAA@XZ
+// FUNCTION: SHH360 0x825261b8 ??$Prop_AddGrp__@UTChunkEffectProperties@ChunkSystem@@UTScriptDef@@@TPropertySystem@@IAAPAUTProperty@@PBDAAUTChunkEffectProperties@ChunkSystem@@G0H@Z
+// FUNCTION: SHH360 0x82526320 ??$Prop_AddGrp_@UTChunkEffectProperties@ChunkSystem@@@TScriptDef@@QAAPAUTProperty@@PBDAAUTChunkEffectProperties@ChunkSystem@@G0H@Z
+// FUNCTION: SHH360 0x82526d58 ??$XML_Element@UTRGB@@@TXMLPropertyTextStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTRGB@@11@Z
+// FUNCTION: SHH360 0x82526db0 ??$XML_Element@UTRGB@@@TXMLPropertyBinaryStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTRGB@@11@Z
+// FUNCTION: SHH360 0x82526e20 ??$XML_Element@UTRGB@@@TXMLPropertyTextStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTRGB@@11@Z
+// FUNCTION: SHH360 0x82527000 ??$XML_Element@UTRGB@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTRGB@@11@Z
+// FUNCTION: SHH360 0x82527070 ??$XML_SerializationDelegate@UTChunkEffectProperties@ChunkSystem@@@@YAXAAUTChunkEffectProperties@ChunkSystem@@AAUTXMLPropertyFormatter@@@Z
+// FUNCTION: SHH360 0x825270d0 ??$XML_Element@UTRGB@@@TXMLPropertyFormatter@@QAAXPBDAAUTRGB@@00@Z
+// FUNCTION: SHH360 0x825271e0 ??$XML_Element@UTChunkEffectProperties@ChunkSystem@@@TXMLPropertyTextStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTChunkEffectProperties@ChunkSystem@@11@Z
+// FUNCTION: SHH360 0x82527250 ??$XML_Element@UTChunkEffectProperties@ChunkSystem@@@TXMLPropertyBinaryStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTChunkEffectProperties@ChunkSystem@@11@Z
+// FUNCTION: SHH360 0x82527478 ??$XML_Element@UTChunkEffectProperties@ChunkSystem@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTChunkEffectProperties@ChunkSystem@@11@Z

@@ -1440,3 +1440,55 @@ template void opt::Destroy<TAICounterRule*>(TAICounterRule*, TAICounterRule*);
 // FUNCTION: SHH 0x105a1d70 ?Erase@?$TArray@PAUTAIBranch@@@@QAEXPAPAUTAIBranch@@0@Z // FUNCTION: SHH360 0x8258eb50
 template void TArray<TAIBranch*>::Erase(TAIBranch**, TAIBranch**);
 // FUNCTION: SHH 0x105a1e50 ??$MoveOpt@PAUTAICounterRule@@PAU1@@detail@opt@@YAXPAUTAICounterRule@@00U?$IsPODTag@$0A@@01@@Z // FUNCTION: SHH360 0x8258ec18
+
+// FUNCTION: SHH360 0x8258bdd0 fabsf
+// FUNCTION: SHH360 0x8258be20 ?GetActualFaceDir@TAIMovement@@QAAABUTVector@@XZ
+// FUNCTION: SHH360 0x8258be28 ?IsBypassed@TAIMovement@@QBA_NXZ
+// FUNCTION: SHH360 0x8258be30 ?Get_TargetPosition@TAIBrain@@QBAABUTVector@@XZ
+// FUNCTION: SHH360 0x8258be38 ?Get_TargetType@TAIBrain@@QBA?AW4EAITargetType@@XZ
+// FUNCTION: SHH360 0x8258be40 ?Get_LastTimeSuppressed@TAIBrain@@QBAMXZ
+// FUNCTION: SHH360 0x8258be48 ?Get_OverrideAnims@TAIBrain@@QBA_NXZ
+// FUNCTION: SHH360 0x8258be50 ?Set_DisallowBrawlOwnerUntil@TAIBrain@@QAAXM@Z
+// FUNCTION: SHH360 0x8258bed8 ?Get_HintUsageInfo@TAIBrain@@QBAABUTHintUsageResponse@@XZ
+// FUNCTION: SHH360 0x8258bee0 ?Get_SuppressionTime@TAIAttributes@@QAAMXZ
+// FUNCTION: SHH360 0x8258bee8 ?Get_CanBeSuppressed@TAIAttributes@@QAA_NXZ
+// FUNCTION: SHH360 0x8258bef0 ?Get_Nav_NoSplineTurnSpeedMin@TAIAttributes@@QAAMXZ
+// FUNCTION: SHH360 0x8258bef8 ?Get_Nav_NoSplineTurnSpeedMax@TAIAttributes@@QAAMXZ
+// FUNCTION: SHH360 0x8258bf00 ?Get_Nav_WithSplineTurnSpeedMin@TAIAttributes@@QAAMXZ
+// FUNCTION: SHH360 0x8258bf08 ?Get_Nav_WithSplineTurnSpeedMax@TAIAttributes@@QAAMXZ
+// FUNCTION: SHH360 0x8258bf10 ?GetEvents@TAI@@QBAPAUTAIEvents@@XZ
+// FUNCTION: SHH360 0x8258bf60 ?GetWorldState@TAI@@QBAPAUTAIWorldState@@XZ
+// FUNCTION: SHH360 0x8258bf68 ?GetHOBJECT@TAI@@QAAIXZ
+// FUNCTION: SHH360 0x8258bf98 ?GetSequence@TSequenceMapping@scripting@@QBAPAUTSequence@2@XZ
+// FUNCTION: SHH360 0x8258bfa0 ?GetOwner@TScriptCharacter@scripting@@QBAPAUICharacter@@XZ
+// FUNCTION: SHH360 0x8258bfa8 ?GetGoalType@TAIGoalBase@@QBA?AW4EAIGoalType@@XZ
+// FUNCTION: SHH360 0x8258bfb0 ?AllowAttacking@TAIStateGoto@@QAA_NXZ
+// FUNCTION: SHH360 0x8258bfd8 ?GetDestHint@TAIStateGoto@@QBAIXZ
+// FUNCTION: SHH360 0x8258bfe0 ?GetInterestPointType@IInterestPoint@@QBAABUTIDString@@XZ
+// FUNCTION: SHH360 0x8258bfe8 ?GetWidth@ICoverHint@@QAAMXZ
+// FUNCTION: SHH360 0x8258bff0 ??0TAIBranch@@QAA@PAUTSequence@scripting@@M@Z
+// FUNCTION: SHH360 0x8258c000 ?GetLeader@IPartnerManager@@QBAABU?$IInstancePtr@UICharacter@@@@XZ
+// FUNCTION: SHH360 0x8258c008 ?GetFollowers@IPartnerManager@@QBAABU?$TArray@U?$IInstancePtr@UICharacter@@@@@@XZ
+// FUNCTION: SHH360 0x8258d258 ??0TAICounterRule@@QAA@XZ
+// FUNCTION: SHH360 0x8258d470 ?Length@?$TArray@PAUIPartnerManager@@@@QBAHXZ
+// FUNCTION: SHH360 0x8258d478 ??0TAICounterRule@@QAA@ABU0@@Z
+// FUNCTION: SHH360 0x8258d4c8 ?IsPtrType@?$type_utils@UTAICounterRule@@@@SA_NXZ
+// FUNCTION: SHH360 0x8258d4d0 ?IsInGlobalHeap@?$type_utils@UTAICounterRule@@@@SA_NABUTAICounterRule@@@Z
+// FUNCTION: SHH360 0x8258d4d8 ?IsPtrType@?$type_utils@PAUTAIBranch@@@@SA_NXZ
+// FUNCTION: SHH360 0x8258d4e0 ?IsInGlobalHeap@?$type_utils@PAUTAIBranch@@@@SA_NPBUTAIBranch@@@Z
+// FUNCTION: SHH360 0x8258d570 ?Begin@?$TArray@UTAICounterRule@@@@QAAPAUTAICounterRule@@XZ
+// FUNCTION: SHH360 0x8258d690 ?Length@?$TArray@UTAICounterRule@@@@QBAHXZ
+// FUNCTION: SHH360 0x8258d6f0 ??_GTAICounterRule@@QAAPAXI@Z
+// FUNCTION: SHH360 0x8258d740 ??$UninitializedCopyOpt@PAPAUTAIBranch@@PAPAU1@@detail@opt@@YAXPAPAUTAIBranch@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x8258d768 ??4TAICounterRule@@QAAAAU0@ABU0@@Z
+// FUNCTION: SHH360 0x8258d7b8 ??$placement_new@UTAICounterRule@@U1@@@YAPAUTAICounterRule@@PAXABU0@@Z
+// FUNCTION: SHH360 0x8258d818 ??$MoveOpt@PAUTAIBranch@@@detail@opt@@YAXPAPAUTAIBranch@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x8258d838 ?GetNumSquadMembers@TAISquad@@QBAIXZ
+// FUNCTION: SHH360 0x8258ea40 ??A?$TArray@U?$IInstancePtr@UICharacter@@@@@@QBAABU?$IInstancePtr@UICharacter@@@@H@Z
+// FUNCTION: SHH360 0x8258ea58 ?End@?$TArray@UTAICounterRule@@@@QAAPAUTAICounterRule@@XZ
+// FUNCTION: SHH360 0x8258ea78 ??$DestroyOpt@PAUTAICounterRule@@@detail@opt@@YAXPAUTAICounterRule@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x8258eac8 ??$UninitializedCopy@PAPAUTAIBranch@@PAPAU1@@opt@@YAXPAPAUTAIBranch@@00@Z
+// FUNCTION: SHH360 0x8258eaf0 ??$UninitializedCopyOpt@PAUTAICounterRule@@PAU1@@detail@opt@@YAXPAUTAICounterRule@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x8258ebf8 ??$Move@PAPAUTAIBranch@@PAPAU1@@opt@@YAXPAPAUTAIBranch@@00@Z
+// FUNCTION: SHH360 0x8258ec80 ?GetMySequence@TScriptCharacter@scripting@@QBAABUTSequenceMapping@2@F@Z
+// FUNCTION: SHH360 0x8258fbb0 ??$Move@PAUTAICounterRule@@PAU1@@opt@@YAXPAUTAICounterRule@@00@Z

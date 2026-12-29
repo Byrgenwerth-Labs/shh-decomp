@@ -72,7 +72,7 @@ void TXMLFocusPointref::DebugRender() // FUNCTION: SHH 0x10e62a70 // FUNCTION: S
 
 
 
-bool TXMLFocusPointref::CreateFocusPoints(EFocusPointTypes eFocusPointType, IInvestigation* pInvestigationObject, const TMatrix4& worldMat) // FUNCTION: SHH 0x10e62b90 // STUB: SHH360 0x82b524c8
+bool TXMLFocusPointref::CreateFocusPoints(EFocusPointTypes eFocusPointType, IInvestigation* pInvestigationObject, const TMatrix4& worldMat) // FUNCTION: SHH 0x10e62b90 // FUNCTION: SHH360 0x82b524c8
 {
 	m_pFP = rtti_cast<IInvestigationFocusPoint>(TGO::Object_SpawnBegin(IInvestigationFocusPoint::GetClassScriptDef()));
 	ASSERT(m_pFP);
@@ -97,7 +97,7 @@ bool TXMLFocusPointref::CreateFocusPoints(EFocusPointTypes eFocusPointType, IInv
 	return true;
 }
 
-void TXMLFocusPointref::SetInvitation(TIDString invitation) // FUNCTION: SHH 0x10e62d40 // STUB: SHH360 0x82b518c8
+void TXMLFocusPointref::SetInvitation(TIDString invitation) // FUNCTION: SHH 0x10e62d40 // FUNCTION: SHH360 0x82b518c8
 {
 	if (!m_pFP)
 		return;
@@ -469,3 +469,70 @@ template IInvestigationFocusPoint* rtti_cast<IInvestigationFocusPoint>(TRTTI*);
 // FUNCTION: SHH 0x10e645b0 ??1TFocusPointGridLocationMessage@@UAE@XZ // FUNCTION: SHH360 0x82b52128
 // FUNCTION: SHH 0x10e645d0 ??_GTFocusPointGridLocationMessage@@UAEPAXI@Z // FUNCTION: SHH360 0x82b52138
 // FUNCTION: SHH 0x10e64610 ??_GTPuzzleControllerMessage@@UAEPAXI@Z // FUNCTION: SHH360 0x82b51880
+
+// FUNCTION: SHH360 0x82b51430 ?ValidateData@TXML2DGridLocation@@QAA_NHH@Z
+// FUNCTION: SHH360 0x82b51468 ??8TXML2DGridLocation@@QBA_NABU0@@Z
+// FUNCTION: SHH360 0x82b51498 ??4TXML2DGridLocation@@QAAAAU0@ABU0@@Z
+// FUNCTION: SHH360 0x82b514b0 ??0TXML2DGridLocation@@QAA@ABU0@@Z
+// FUNCTION: SHH360 0x82b514c8 ??0TXML2DGridLocation@@QAA@HH@Z
+// FUNCTION: SHH360 0x82b51520 ?GetXCoord@TXML2DGridLocation@@QBAHXZ
+// FUNCTION: SHH360 0x82b51528 ?GetYCoord@TXML2DGridLocation@@QBAHXZ
+// FUNCTION: SHH360 0x82b515c8 ?CheckLocation@TXMLFocusPointref@@QBA_NABU1@@Z
+// FUNCTION: SHH360 0x82b51600 ?GetLocation@TXMLFocusPointref@@QBAABUTXML2DGridLocation@@XZ
+// FUNCTION: SHH360 0x82b51608 ?GetName@TXMLFocusPointref@@QAAABUTString@@XZ
+// FUNCTION: SHH360 0x82b51610 ?GetFocusPoint@TXMLFocusPointref@@QBAPAUIInvestigationFocusPoint@@XZ
+// FUNCTION: SHH360 0x82b51840 ??0TPuzzleControllerMessage@@QAA@XZ
+// FUNCTION: SHH360 0x82b51850 ?GetRTTIName@TPuzzleControllerMessage@@SAPBDXZ
+// FUNCTION: SHH360 0x82b51870 ??1TPuzzleControllerMessage@@UAA@XZ
+// FUNCTION: SHH360 0x82b51998 ?Length@?$TArray@UTXML2DGridLocation@@@@QBAHXZ
+// FUNCTION: SHH360 0x82b519a0 ?Length@?$TArray@UTXMLFocusPointref@@@@QBAHXZ
+// FUNCTION: SHH360 0x82b519a8 ?Length@?$TArray@UTMXLFocusPointBlock@@@@QBAHXZ
+// FUNCTION: SHH360 0x82b51a08 ?IsPtrType@?$type_utils@UTXMLFocusPointref@@@@SA_NXZ
+// FUNCTION: SHH360 0x82b51a10 ?IsInGlobalHeap@?$type_utils@UTXMLFocusPointref@@@@SA_NABUTXMLFocusPointref@@@Z
+// FUNCTION: SHH360 0x82b51a18 ?Begin@?$TArray@UTXML2DGridLocation@@@@QAAPAUTXML2DGridLocation@@XZ
+// FUNCTION: SHH360 0x82b51a20 ?End@?$TArray@UTXML2DGridLocation@@@@QAAPAUTXML2DGridLocation@@XZ
+// FUNCTION: SHH360 0x82b51ac0 ?Begin@?$TArray@UTXMLFocusPointref@@@@QAAPAUTXMLFocusPointref@@XZ
+// FUNCTION: SHH360 0x82b51b68 ?Begin@?$TArray@UTMXLFocusPointBlock@@@@QAAPAUTMXLFocusPointBlock@@XZ
+// FUNCTION: SHH360 0x82b51b70 ?End@?$TArray@UTMXLFocusPointBlock@@@@QAAPAUTMXLFocusPointBlock@@XZ
+// FUNCTION: SHH360 0x82b51c10 ??$DestroyOpt@PAUTXML2DGridLocation@@@detail@opt@@YAXPAUTXML2DGridLocation@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82b51c40 ??_GTXMLFocusPointref@@QAAPAXI@Z
+// FUNCTION: SHH360 0x82b51c98 ?Back@?$TArray@UTXML2DGridLocation@@@@QAAAAUTXML2DGridLocation@@XZ
+// FUNCTION: SHH360 0x82b51ca8 ?Back@?$TArray@UTXMLFocusPointref@@@@QAAAAUTXMLFocusPointref@@XZ
+// FUNCTION: SHH360 0x82b51cb8 ?Back@?$TArray@UTMXLFocusPointBlock@@@@QAAAAUTMXLFocusPointBlock@@XZ
+// FUNCTION: SHH360 0x82b51d20 ?IsPtrType@?$type_utils@UTXML2DGridLocation@@@@SA_NXZ
+// FUNCTION: SHH360 0x82b51d28 ?IsInGlobalHeap@?$type_utils@UTXML2DGridLocation@@@@SA_NABUTXML2DGridLocation@@@Z
+// FUNCTION: SHH360 0x82b51d30 ?IsPtrType@?$type_utils@UTMXLFocusPointBlock@@@@SA_NXZ
+// FUNCTION: SHH360 0x82b51d38 ?IsInGlobalHeap@?$type_utils@UTMXLFocusPointBlock@@@@SA_NABUTMXLFocusPointBlock@@@Z
+// FUNCTION: SHH360 0x82b51e08 ?Begin@?$TArray@UTXML2DGridLocation@@@@QBAPBUTXML2DGridLocation@@XZ
+// FUNCTION: SHH360 0x82b51e10 ?End@?$TArray@UTXML2DGridLocation@@@@QBAPBUTXML2DGridLocation@@XZ
+// FUNCTION: SHH360 0x82b51e28 ??$placement_new@UTXML2DGridLocation@@U1@@@YAPAUTXML2DGridLocation@@PAXABU0@@Z
+// FUNCTION: SHH360 0x82b51e70 ?GetRTTI@TPuzzleControllerMessage@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82b51fb0 ??0TFocusPointGridLocationMessage@@QAA@XZ
+// FUNCTION: SHH360 0x82b51fd0 ?GetRTTIName@TFocusPointGridLocationMessage@@SAPBDXZ
+// FUNCTION: SHH360 0x82b51ff0 ?GetRTTI@TFocusPointGridLocationMessage@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82b52180 ??A?$TArray@UTXML2DGridLocation@@@@QAAAAUTXML2DGridLocation@@H@Z
+// FUNCTION: SHH360 0x82b52188 ??A?$TArray@UTXMLFocusPointref@@@@QAAAAUTXMLFocusPointref@@H@Z
+// FUNCTION: SHH360 0x82b52190 ??A?$TArray@UTMXLFocusPointBlock@@@@QAAAAUTMXLFocusPointBlock@@H@Z
+// FUNCTION: SHH360 0x82b52208 ??$Destroy@PAUTXML2DGridLocation@@@opt@@YAXPAUTXML2DGridLocation@@0@Z
+// FUNCTION: SHH360 0x82b52458 ??$UninitializedCopyOpt@PAUTXML2DGridLocation@@PAU1@@detail@opt@@YAXPAUTXML2DGridLocation@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82b52490 ??$MoveOpt@PAUTXML2DGridLocation@@PAU1@@detail@opt@@YAXPAUTXML2DGridLocation@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82b536c0 ??_GTMXLFocusPointBlock@@QAAPAXI@Z
+// FUNCTION: SHH360 0x82b53800 ??$Move@PAUTXMLFocusPointref@@PAU1@@opt@@YAXPAUTXMLFocusPointref@@00@Z
+// FUNCTION: SHH360 0x82b53b60 ??$DestroyOpt@PAUTMXLFocusPointBlock@@@detail@opt@@YAXPAUTMXLFocusPointBlock@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82b54010 ?Reserve@?$TArray@UTXML2DGridLocation@@@@QAAXH@Z
+// FUNCTION: SHH360 0x82b540f0 ?Reserve@?$TArray@UTXMLFocusPointref@@@@QAAXH@Z
+// FUNCTION: SHH360 0x82b54378 ?AddAndGet@?$TArray@UTXML2DGridLocation@@@@QAAAAUTXML2DGridLocation@@ABU2@@Z
+// FUNCTION: SHH360 0x82b543b8 ?AddAndGet@?$TArray@UTXMLFocusPointref@@@@QAAAAUTXMLFocusPointref@@ABU2@@Z
+// FUNCTION: SHH360 0x82b54860 ??$XML_SerializationDelegate@UTXML2DGridLocation@@@@YAXAAUTXML2DGridLocation@@AAUTXMLPropertyFormatter@@@Z
+// FUNCTION: SHH360 0x82b549e0 ??$placement_new@UTMXLFocusPointBlock@@U1@@@YAPAUTMXLFocusPointBlock@@PAXABU0@@Z
+// FUNCTION: SHH360 0x82b549f8 ??$XML_Element@UTXML2DGridLocation@@@TXMLPropertyTextStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTXML2DGridLocation@@11@Z
+// FUNCTION: SHH360 0x82b54a68 ??$XML_Element@UTXML2DGridLocation@@@TXMLPropertyBinaryStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTXML2DGridLocation@@11@Z
+// FUNCTION: SHH360 0x82b54c90 ??$XML_Element@UTXML2DGridLocation@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTXML2DGridLocation@@11@Z
+// FUNCTION: SHH360 0x82b551a0 ??$XML_ElementList@UTXML2DGridLocation@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTXML2DGridLocation@@@@H@Z
+// FUNCTION: SHH360 0x82b553a8 ??$UninitializedCopyOpt@PAUTMXLFocusPointBlock@@PAU1@@detail@opt@@YAXPAUTMXLFocusPointBlock@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82b55648 ??$Move@PAUTMXLFocusPointBlock@@PAU1@@opt@@YAXPAUTMXLFocusPointBlock@@00@Z
+// FUNCTION: SHH360 0x82b55798 ??$XML_SerializationDelegate@UTXMLFocusPointref@@@@YAXAAUTXMLFocusPointref@@AAUTXMLPropertyFormatter@@@Z
+// FUNCTION: SHH360 0x82b55800 ??$XML_SerializationDelegate@UTMXLFocusPointBlock@@@@YAXAAUTMXLFocusPointBlock@@AAUTXMLPropertyFormatter@@@Z
+// FUNCTION: SHH360 0x82b562a0 ??$XML_ElementList@UTMXLFocusPointBlock@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTMXLFocusPointBlock@@@@H@Z
+// FUNCTION: SHH360 0x82b56420 ?Reserve@?$TArray@UTMXLFocusPointBlock@@@@QAAXH@Z
+// FUNCTION: SHH360 0x82b566d0 ?AddAndGet@?$TArray@UTMXLFocusPointBlock@@@@QAAAAUTMXLFocusPointBlock@@ABU2@@Z

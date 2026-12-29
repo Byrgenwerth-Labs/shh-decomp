@@ -117,3 +117,8 @@ void IFlashlightControl::HandleAction(IFlashlightControl::E_ACTION eAction) // F
 // FUNCTION: SHH 0x10e28ea0 ?CreateInstance@?$TScriptDefTemplate@UIFlashlightControl@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x82b27220
 // FUNCTION: SHH 0x10e29020 ?GetTypeInfo@?$TScriptDefTemplate@UIFlashlightControl@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82b27818
 // FUNCTION: SHH 0x10e29050 ?CreateDefaultInstance@?$TScriptDefTemplate@UIFlashlightControl@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82b272f8
+
+// FUNCTION: SHH360 0x82b26ff8 ??1?$TScriptDefTemplate@UIFlashlightControl@@@@UAA@XZ
+// FUNCTION: SHH360 0x82b270b0 ?GetRTTIName@IFlashlightControl@@SAPBDXZ
+// FUNCTION: SHH360 0x82b271d8 ??0?$TScriptDefTemplate@UIFlashlightControl@@@@QAA@PBD0IH@Z
+// FUNCTION: SHH360 0x82b27458 ?GetRTTI@IFlashlightControl@@SA?AUTTypeInfoPrim@@XZ

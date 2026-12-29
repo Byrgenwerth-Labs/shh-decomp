@@ -72,6 +72,11 @@ void IChangeClipPlane::Prop_Serialize() // FUNCTION: SHH 0x10e280e0 // FUNCTION:
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x10e28370 ??_GIChangeClipPlane@@UAEPAXI@Z // FUNCTION: SHH360 0x82b26df8
 // FUNCTION: SHH 0x10e28700 ??_G?$TScriptDefTemplate@UIChangeClipPlane@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82b26c70
-// FUNCTION: SHH 0x10e283b0 ?CreateInstance@?$TScriptDefTemplate@UIChangeClipPlane@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x82b26a78
+// FUNCTION: SHH 0x10e283b0 ?CreateInstance@?$TScriptDefTemplate@UIChangeClipPlane@@@@UAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82b26a78
 // FUNCTION: SHH 0x10e28530 ?GetTypeInfo@?$TScriptDefTemplate@UIChangeClipPlane@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82b26e48
-// FUNCTION: SHH 0x10e28560 ?CreateDefaultInstance@?$TScriptDefTemplate@UIChangeClipPlane@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82b26b50
+// FUNCTION: SHH 0x10e28560 ?CreateDefaultInstance@?$TScriptDefTemplate@UIChangeClipPlane@@@@MAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82b26b50
+
+// FUNCTION: SHH360 0x82b26758 ??1?$TScriptDefTemplate@UIChangeClipPlane@@@@UAA@XZ
+// FUNCTION: SHH360 0x82b26828 ?GetRTTIName@IChangeClipPlane@@SAPBDXZ
+// FUNCTION: SHH360 0x82b26a30 ??0?$TScriptDefTemplate@UIChangeClipPlane@@@@QAA@PBD0IH@Z
+// FUNCTION: SHH360 0x82b26cc0 ?GetRTTI@IChangeClipPlane@@SA?AUTTypeInfoPrim@@XZ

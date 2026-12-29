@@ -203,3 +203,6 @@ void TCSVStringTable::Compact(void* pWrite) // FUNCTION: SHH 0x10700c80 // FUNCT
 
 template void TArray<short>::Sort(int (__cdecl*)(short const*, short const*));
 template void TArray<short>::Sort(int, int, int (__cdecl*)(short const*, short const*));
+
+// FUNCTION: SHH360 0x82681c70 ?CharCountUsed@TStrTable@@QBAHXZ
+// FUNCTION: SHH360 0x82682170 ?SetLength@?$TArray@F@@QAAXHABF@Z

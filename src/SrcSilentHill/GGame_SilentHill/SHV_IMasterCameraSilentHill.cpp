@@ -546,11 +546,11 @@ template void TArray<TCamComCombatFixed::TCombatTargetSequenceCategory>::Add<TCa
 // FUNCTION: SHH 0x10d3dc40 ??$Add@PBUTCombatTarget@TCamComCombatFixed@@@?$TArray@UTCombatTarget@TCamComCombatFixed@@@@QAEXPBUTCombatTarget@TCamComCombatFixed@@0@Z // FUNCTION: SHH360 0x82a86be8
 template void TArray<TCamComCombatFixed::TCombatTarget>::Add<TCamComCombatFixed::TCombatTarget const*>(TCamComCombatFixed::TCombatTarget const*, TCamComCombatFixed::TCombatTarget const*);
 // FUNCTION: SHH 0x10d3dc80 ??$Add@PBUTBehavior@TCamComGrapple@@@?$TArray@UTBehavior@TCamComGrapple@@@@QAEXPBUTBehavior@TCamComGrapple@@0@Z // FUNCTION: SHH360 0x82a860a8
-// FUNCTION: SHH 0x10d3f0c0 ?CreateInstance@?$TScriptDefTemplate@UICameraControlManagerSilentHill@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x82a82120
+// FUNCTION: SHH 0x10d3f0c0 ?CreateInstance@?$TScriptDefTemplate@UICameraControlManagerSilentHill@@@@UAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82a82120
 template IInstance* TScriptDefTemplate<ICameraControlManagerSilentHill>::CreateInstance();
 // FUNCTION: SHH 0x10d3f240 ?GetTypeInfo@?$TScriptDefTemplate@UICameraControlManagerSilentHill@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82a83368
 template TTypeInfoPrim TScriptDefTemplate<ICameraControlManagerSilentHill>::GetTypeInfo();
-// FUNCTION: SHH 0x10d3f270 ?CreateDefaultInstance@?$TScriptDefTemplate@UICameraControlManagerSilentHill@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82a821f8
+// FUNCTION: SHH 0x10d3f270 ?CreateDefaultInstance@?$TScriptDefTemplate@UICameraControlManagerSilentHill@@@@MAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82a821f8
 template IInstance* TScriptDefTemplate<ICameraControlManagerSilentHill>::CreateDefaultInstance();
 // FUNCTION: SHH 0x10d3f410 ??_E?$TScriptDefTemplate@UICameraControlManagerSilentHill@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82a82310
 // FUNCTION: SHH 0x10d3dcc0 ??$Prop_Controller_Add__@UTCamComFocus@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAUTCamComFocus@@P6APAXXZP6AXPAX@Z0H@Z // FUNCTION: SHH360 0x82a834b8
@@ -573,3 +573,80 @@ template IInstance* TScriptDefTemplate<ICameraControlManagerSilentHill>::CreateD
 // FUNCTION: SHH 0x10d3edc0 ??$Prop_Controller_Add__@UTSHVCamComFirstPerson@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAUTSHVCamComFirstPerson@@P6APAXXZP6AXPAX@Z0H@Z // FUNCTION: SHH360 0x82a84200
 // FUNCTION: SHH 0x10d3eec0 ??$Prop_Controller_Add__@UTSHVCamComSepulcherBossCam@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAUTSHVCamComSepulcherBossCam@@P6APAXXZP6AXPAX@Z0H@Z // FUNCTION: SHH360 0x82a842c8
 // FUNCTION: SHH 0x10d3efc0 ??$Prop_Controller_Add__@UTSHVCamComFlashlight@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAUTSHVCamComFlashlight@@P6APAXXZP6AXPAX@Z0H@Z // FUNCTION: SHH360 0x82a84390
+
+// FUNCTION: SHH360 0x82a80dc8 ?XML_GetName@TCamComAim@@SAPBDXZ
+// FUNCTION: SHH360 0x82a80dd8 ?XML_GetName@TCamComAnim@@SAPBDXZ
+// FUNCTION: SHH360 0x82a80de8 ?XML_GetName@TCamComBulletCamMode@@SAPBDXZ
+// FUNCTION: SHH360 0x82a80df8 ?XML_GetName@TCamComConstantBlur@@SAPBDXZ
+// FUNCTION: SHH360 0x82a80e08 ?XML_GetName@TCamComAlignedMelee@@SAPBDXZ
+// FUNCTION: SHH360 0x82a80e18 ?XML_GetName@TCamComFocus@@SAPBDXZ
+// FUNCTION: SHH360 0x82a80e28 ?XML_GetName@TCamComInterpPosOverride@@SAPBDXZ
+// FUNCTION: SHH360 0x82a80e38 ?XML_GetName@TCamComPlayerOpacity@@SAPBDXZ
+// FUNCTION: SHH360 0x82a80e48 ?XML_GetName@TCamComAnchor@@SAPBDXZ
+// FUNCTION: SHH360 0x82a80e58 ?XML_GetName@TCamComNavigationSHV@@SAPBDXZ
+// FUNCTION: SHH360 0x82a80e68 ?XML_GetName@TCamComCombatSHV@@SAPBDXZ
+// FUNCTION: SHH360 0x82a80e78 ?XML_GetName@TCamComCombatFixed@@SAPBDXZ
+// FUNCTION: SHH360 0x82a80e88 ?XML_GetName@TCamComCockpitHat@@SAPBDXZ
+// FUNCTION: SHH360 0x82a80e98 ?XML_GetName@TCamComGrapple@@SAPBDXZ
+// FUNCTION: SHH360 0x82a80ea8 ?XML_GetName@TCamComUnroller@@SAPBDXZ
+// FUNCTION: SHH360 0x82a80eb8 ?XML_GetName@TCamComRunBob@@SAPBDXZ
+// FUNCTION: SHH360 0x82a80ec8 ?XML_GetName@TCamComConstPosFocOffset@@SAPBDXZ
+// FUNCTION: SHH360 0x82a80ed8 ?XML_GetName@TCamComInvestigation@@SAPBDXZ
+// FUNCTION: SHH360 0x82a80ee8 ?XML_GetName@TSHVCamComFirstPerson@@SAPBDXZ
+// FUNCTION: SHH360 0x82a80ef8 ?XML_GetName@TSHVCamComSepulcherBossCam@@SAPBDXZ
+// FUNCTION: SHH360 0x82a80f08 ?XML_GetName@TSHVCamComFlashlight@@SAPBDXZ
+// FUNCTION: SHH360 0x82a80f18 ??1?$TScriptDefTemplate@UICameraControlManagerSilentHill@@@@UAA@XZ
+// FUNCTION: SHH360 0x82a80fd8 ?GetRTTIName@ICameraControlManagerSilentHill@@SAPBDXZ
+// FUNCTION: SHH360 0x82a81c80 ?Destructor@?$TControllerItemInterface@UTCamComCombatFixed@@@@SAXPAX@Z
+// FUNCTION: SHH360 0x82a820d8 ??0?$TScriptDefTemplate@UICameraControlManagerSilentHill@@@@QAA@PBD0IH@Z
+// FUNCTION: SHH360 0x82a82360 ??4?$IInstancePtr@UIPoint@@@@QAAAAU0@ABU0@@Z
+// FUNCTION: SHH360 0x82a82a50 ?Begin@?$TArray@UTSHVCamComAimPath@TCamComAim@@@@QBAPBUTSHVCamComAimPath@TCamComAim@@XZ
+// FUNCTION: SHH360 0x82a82a58 ?Begin@?$TArray@UTCameraAnim@TCamComAnim@@@@QBAPBUTCameraAnim@TCamComAnim@@XZ
+// FUNCTION: SHH360 0x82a82a60 ?Begin@?$TArray@PAUTDeathCamPos@TCamComBulletCamMode@@@@QBAPBQAUTDeathCamPos@TCamComBulletCamMode@@XZ
+// FUNCTION: SHH360 0x82a82a68 ?Begin@?$TArray@UTCameraMode@TCamComNavigationSHV@@@@QBAPBUTCameraMode@TCamComNavigationSHV@@XZ
+// FUNCTION: SHH360 0x82a82a70 ?Begin@?$TArray@UTSHVCamComCombatWaypoint@TCamComCombatSHV@@@@QBAPBUTSHVCamComCombatWaypoint@TCamComCombatSHV@@XZ
+// FUNCTION: SHH360 0x82a82a78 ?Begin@?$TArray@UTSHVCamComCombatPathSet@TCamComCombatSHV@@@@QBAPBUTSHVCamComCombatPathSet@TCamComCombatSHV@@XZ
+// FUNCTION: SHH360 0x82a82a80 ?Begin@?$TArray@UTSHVCamComCombatPath@TCamComCombatSHV@@@@QBAPBUTSHVCamComCombatPath@TCamComCombatSHV@@XZ
+// FUNCTION: SHH360 0x82a82a88 ?Begin@?$TArray@UTCombatTarget@TCamComCombatSHV@@@@QBAPBUTCombatTarget@TCamComCombatSHV@@XZ
+// FUNCTION: SHH360 0x82a82a90 ?Begin@?$TArray@UTCombatTargetSequenceCategory@TCamComCombatFixed@@@@QBAPBUTCombatTargetSequenceCategory@TCamComCombatFixed@@XZ
+// FUNCTION: SHH360 0x82a82a98 ?Begin@?$TArray@UTCombatTarget@TCamComCombatFixed@@@@QBAPBUTCombatTarget@TCamComCombatFixed@@XZ
+// FUNCTION: SHH360 0x82a82aa0 ?Begin@?$TArray@UTBehavior@TCamComGrapple@@@@QBAPBUTBehavior@TCamComGrapple@@XZ
+// FUNCTION: SHH360 0x82a82aa8 ?GetRTTI@ICameraControlManagerSilentHill@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82a833a0 ?End@?$TArray@UTSHVCamComAimPath@TCamComAim@@@@QBAPBUTSHVCamComAimPath@TCamComAim@@XZ
+// FUNCTION: SHH360 0x82a833b8 ?End@?$TArray@UTCameraAnim@TCamComAnim@@@@QBAPBUTCameraAnim@TCamComAnim@@XZ
+// FUNCTION: SHH360 0x82a833d0 ?End@?$TArray@PAUTDeathCamPos@TCamComBulletCamMode@@@@QBAPBQAUTDeathCamPos@TCamComBulletCamMode@@XZ
+// FUNCTION: SHH360 0x82a833e8 ?End@?$TArray@UTCameraMode@TCamComNavigationSHV@@@@QBAPBUTCameraMode@TCamComNavigationSHV@@XZ
+// FUNCTION: SHH360 0x82a83408 ?End@?$TArray@UTSHVCamComCombatWaypoint@TCamComCombatSHV@@@@QBAPBUTSHVCamComCombatWaypoint@TCamComCombatSHV@@XZ
+// FUNCTION: SHH360 0x82a83428 ?End@?$TArray@UTSHVCamComCombatPathSet@TCamComCombatSHV@@@@QBAPBUTSHVCamComCombatPathSet@TCamComCombatSHV@@XZ
+// FUNCTION: SHH360 0x82a83440 ?End@?$TArray@UTSHVCamComCombatPath@TCamComCombatSHV@@@@QBAPBUTSHVCamComCombatPath@TCamComCombatSHV@@XZ
+// FUNCTION: SHH360 0x82a83458 ?End@?$TArray@UTCombatTarget@TCamComCombatSHV@@@@QBAPBUTCombatTarget@TCamComCombatSHV@@XZ
+// FUNCTION: SHH360 0x82a83470 ?End@?$TArray@UTCombatTargetSequenceCategory@TCamComCombatFixed@@@@QBAPBUTCombatTargetSequenceCategory@TCamComCombatFixed@@XZ
+// FUNCTION: SHH360 0x82a83488 ?End@?$TArray@UTCombatTarget@TCamComCombatFixed@@@@QBAPBUTCombatTarget@TCamComCombatFixed@@XZ
+// FUNCTION: SHH360 0x82a834a0 ?End@?$TArray@UTBehavior@TCamComGrapple@@@@QBAPBUTBehavior@TCamComGrapple@@XZ
+// FUNCTION: SHH360 0x82a84670 ??4TCamComInterpPosOverride@@QAAAAU0@ABU0@@Z
+// FUNCTION: SHH360 0x82a846b8 ??4TCamComPlayerOpacity@@QAAAAU0@ABU0@@Z
+// FUNCTION: SHH360 0x82a846d0 ??4TCamComAnchor@@QAAAAU0@ABU0@@Z
+// FUNCTION: SHH360 0x82a84820 ??4TCamComUnroller@@QAAAAU0@ABU0@@Z
+// FUNCTION: SHH360 0x82a84b98 ??4TSHVCamComFlashlight@@QAAAAU0@ABU0@@Z
+// FUNCTION: SHH360 0x82a84de0 ??$Prop_Controller_Add_@UTCamComFocus@@@TScriptDef@@QAAPAUTProperty@@PBDAAUTCamComFocus@@0H@Z
+// FUNCTION: SHH360 0x82a84e00 ??$Prop_Controller_Add_@UTCamComBulletCamMode@@@TScriptDef@@QAAPAUTProperty@@PBDAAUTCamComBulletCamMode@@0H@Z
+// FUNCTION: SHH360 0x82a84e20 ??$Prop_Controller_Add_@UTCamComConstantBlur@@@TScriptDef@@QAAPAUTProperty@@PBDAAUTCamComConstantBlur@@0H@Z
+// FUNCTION: SHH360 0x82a84e40 ??$Prop_Controller_Add_@UTCamComAlignedMelee@@@TScriptDef@@QAAPAUTProperty@@PBDAAUTCamComAlignedMelee@@0H@Z
+// FUNCTION: SHH360 0x82a84e60 ??$Prop_Controller_Add_@UTCamComAnchor@@@TScriptDef@@QAAPAUTProperty@@PBDAAUTCamComAnchor@@0H@Z
+// FUNCTION: SHH360 0x82a84e80 ??$Prop_Controller_Add_@UTCamComAim@@@TScriptDef@@QAAPAUTProperty@@PBDAAUTCamComAim@@0H@Z
+// FUNCTION: SHH360 0x82a84ea0 ??$Prop_Controller_Add_@UTCamComNavigationSHV@@@TScriptDef@@QAAPAUTProperty@@PBDAAUTCamComNavigationSHV@@0H@Z
+// FUNCTION: SHH360 0x82a84ec0 ??$Prop_Controller_Add_@UTCamComCombatSHV@@@TScriptDef@@QAAPAUTProperty@@PBDAAUTCamComCombatSHV@@0H@Z
+// FUNCTION: SHH360 0x82a84ee0 ??$Prop_Controller_Add_@UTCamComAnim@@@TScriptDef@@QAAPAUTProperty@@PBDAAUTCamComAnim@@0H@Z
+// FUNCTION: SHH360 0x82a84f00 ??$Prop_Controller_Add_@UTCamComInterpPosOverride@@@TScriptDef@@QAAPAUTProperty@@PBDAAUTCamComInterpPosOverride@@0H@Z
+// FUNCTION: SHH360 0x82a84f20 ??$Prop_Controller_Add_@UTCamComPlayerOpacity@@@TScriptDef@@QAAPAUTProperty@@PBDAAUTCamComPlayerOpacity@@0H@Z
+// FUNCTION: SHH360 0x82a84f40 ??$Prop_Controller_Add_@UTCamComCockpitHat@@@TScriptDef@@QAAPAUTProperty@@PBDAAUTCamComCockpitHat@@0H@Z
+// FUNCTION: SHH360 0x82a84f60 ??$Prop_Controller_Add_@UTCamComGrapple@@@TScriptDef@@QAAPAUTProperty@@PBDAAUTCamComGrapple@@0H@Z
+// FUNCTION: SHH360 0x82a84f80 ??$Prop_Controller_Add_@UTCamComUnroller@@@TScriptDef@@QAAPAUTProperty@@PBDAAUTCamComUnroller@@0H@Z
+// FUNCTION: SHH360 0x82a84fa0 ??$Prop_Controller_Add_@UTCamComRunBob@@@TScriptDef@@QAAPAUTProperty@@PBDAAUTCamComRunBob@@0H@Z
+// FUNCTION: SHH360 0x82a84fc0 ??$Prop_Controller_Add_@UTCamComConstPosFocOffset@@@TScriptDef@@QAAPAUTProperty@@PBDAAUTCamComConstPosFocOffset@@0H@Z
+// FUNCTION: SHH360 0x82a84fe0 ??$Prop_Controller_Add_@UTCamComInvestigation@@@TScriptDef@@QAAPAUTProperty@@PBDAAUTCamComInvestigation@@0H@Z
+// FUNCTION: SHH360 0x82a85000 ??$Prop_Controller_Add_@UTSHVCamComFirstPerson@@@TScriptDef@@QAAPAUTProperty@@PBDAAUTSHVCamComFirstPerson@@0H@Z
+// FUNCTION: SHH360 0x82a85020 ??$Prop_Controller_Add_@UTSHVCamComSepulcherBossCam@@@TScriptDef@@QAAPAUTProperty@@PBDAAUTSHVCamComSepulcherBossCam@@0H@Z
+// FUNCTION: SHH360 0x82a85040 ??$Prop_Controller_Add_@UTSHVCamComFlashlight@@@TScriptDef@@QAAPAUTProperty@@PBDAAUTSHVCamComFlashlight@@0H@Z
+// FUNCTION: SHH360 0x82a85348 ?Reserve@?$TArray@PAUTDeathCamPos@TCamComBulletCamMode@@@@QAAXH@Z
+// FUNCTION: SHH360 0x82a85ae8 ?Reserve@?$TArray@UTBehavior@TCamComGrapple@@@@QAAXH@Z

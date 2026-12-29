@@ -116,10 +116,14 @@ struct ITriggerCamComAnim : public IEntity
 	INSTANCE_DECLARE(ITriggerCamComAnim, IEntity, true) // FUNCTION: SHH 0x10cfe4f0 // FUNCTION: SHH 0x10cfe520 // FUNCTION: SHH 0x10cfe5b0 // FUNCTION: SHH 0x10cfe5e0 // FUNCTION: SHH 0x10cfe600 // FUNCTION: SHH360 0x82a597b8 // FUNCTION: SHH360 0x82a597f0 // FUNCTION: SHH360 0x82a59880 // FUNCTION: SHH360 0x82a597a0 // FUNCTION: SHH360 0x82a597b0
 	IInstancePtr<IObject> m_pCamera;
 	TString m_AnimationName;
+#ifndef _XBOX
 	TArray<TString> m_dAnimationNames; // PC editor list. Name inferred from its use.
+#endif
 	ITriggerCamComAnim();
 	virtual void Prop_Serialize();
 	virtual void Trigger();
+#ifndef _XBOX
 	virtual void SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList);
+#endif
 };
 #endif

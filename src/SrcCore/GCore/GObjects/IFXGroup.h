@@ -69,10 +69,17 @@ public:
 	virtual bool GetDebugWatchInfo(TArray<TWatchText>& dList, unsigned int mode, TVector& worldOrigin); // override, ifxgroup.cpp:243
 	virtual void Event_Sleep(); // override, ifxgroup.cpp:156
 	virtual void Event_Wake(); // override, ifxgroup.cpp:161
+#ifdef _XBOX
+	void SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList);
+	void SlayEd_Init();
+	int SlayEd_Tick(float fElapsed);
+	void SlayEd_Trigger();
+#else
 	virtual void SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList); // ifxgroup.cpp:353
 	virtual void SlayEd_Init(); // ifxgroup.cpp:315
 	virtual int SlayEd_Tick(float fElapsed); // ifxgroup.cpp:332
 	virtual void SlayEd_Trigger(); // ifxgroup.cpp:415
+#endif
 	void Validate(); // ifxgroup.cpp:492
 	virtual void Prop_Serialize(); // override, ifxgroup.cpp:423
 	static IFXGroup* Alloc(const char* pszFilename, const TIDString& pID); // ifxgroup.cpp:461

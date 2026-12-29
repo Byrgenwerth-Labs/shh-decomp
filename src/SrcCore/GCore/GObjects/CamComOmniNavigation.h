@@ -160,7 +160,7 @@ struct TCamComOmniNavigation : public TCameraControlComponentBase, public TContr
 	float GetCombatCameraDistance();
 	float GetCameraDistance();
 	TVector CalcNewLocation(const TVector& newFocus, const TVector& oldLocation);
-	virtual void Tick(const TGTickParams& params) { Tick(params.elapsed); } // FUNCTION: SHH 0x10836190 // STUB: SHH360 0x827602d0
+	virtual void Tick(const TGTickParams& params) { Tick(params.elapsed); } // FUNCTION: SHH 0x10836190 // FUNCTION: SHH360 0x827602d0
 	virtual bool Tick(float _elapsedTime);
 	virtual TString Description();
 	void CalcPlayerToCameraModifier();

@@ -251,7 +251,7 @@ _UI::TUICombatWheelScript::TUICombatWheelScript(TUISilentHillScriptInterface* pM
 {
 }
 
-_UI::TUICombatWheelScript::~TUICombatWheelScript() // FUNCTION: SHH 0x10d862e0 // STUB: SHH360 0x82ac2740
+_UI::TUICombatWheelScript::~TUICombatWheelScript() // FUNCTION: SHH 0x10d862e0 // FUNCTION: SHH360 0x82ac2740
 {
 	if (m_pInspectItem)
 	{
@@ -749,7 +749,7 @@ void _UI::TUICombatWheelScript::OnMapUnload() // FUNCTION: SHH 0x10d87210 // FUN
 }
 
 
-void _UI::TUICombatWheelScript::EnterInspectionMode() // FUNCTION: SHH 0x10d87250 // STUB: SHH360 0x82ac13c0
+void _UI::TUICombatWheelScript::EnterInspectionMode() // FUNCTION: SHH 0x10d87250 // FUNCTION: SHH360 0x82ac13c0
 {
 	m_pInspectItem = new TInspectItem;
 
@@ -790,7 +790,7 @@ void _UI::TUICombatWheelScript::EnterInspectionMode() // FUNCTION: SHH 0x10d8725
 	if (pController) pController->Trigger(0);
 }
 
-void _UI::TUICombatWheelScript::ClearInspectionMode() // FUNCTION: SHH 0x10d876e0 // STUB: SHH360 0x82ac24b8
+void _UI::TUICombatWheelScript::ClearInspectionMode() // FUNCTION: SHH 0x10d876e0 // FUNCTION: SHH360 0x82ac24b8
 {
 	if (m_pInspectItem)
 	{
@@ -1344,7 +1344,51 @@ template _UI::TUINonLocalizedTextScreenItem* rtti_cast<_UI::TUINonLocalizedTextS
 // FUNCTION: SHH 0x10d8c010 ??_ETUISilentHillScript@_UI@@UAEPAXI@Z
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x10d8c2f0 ??1IInvestigationFocusState@@QAE@XZ // STUB: SHH360 0x82ac1c80
+// FUNCTION: SHH 0x10d8c2f0 ??1IInvestigationFocusState@@QAE@XZ // FUNCTION: SHH360 0x82ac1c80
 // FUNCTION: SHH 0x10d8c560 ?GetTitleTextTag@TWeaponComponentSHVInfo@@QBE?AUTIDString@@XZ // FUNCTION: SHH360 0x82abe578
 // FUNCTION: SHH 0x10d8c5b0 ?GetDescriptionTextTag@TWeaponComponentSHVInfo@@QBE?AUTIDString@@XZ // FUNCTION: SHH360 0x82abe598
 // FUNCTION: SHH 0x10d8cb20 ??$rtti_cast@UTWeaponComponentSHVInfo@@@@YAPAUTWeaponComponentSHVInfo@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x82abfd90
+
+// FUNCTION: SHH360 0x82abe518 ?GetScriptInterface@TUIScript@_UI@@QBAPAUTUIScriptInterface@2@XZ
+// FUNCTION: SHH360 0x82abe530 ?GetWeaponInfo@TCombatWheelNode@_UI@@QBAPAUTWeaponComponentSHVInfo@@XZ
+// FUNCTION: SHH360 0x82abe538 ?GetPickupName@TCombatWheelNode@_UI@@QBAPBDXZ
+// FUNCTION: SHH360 0x82abe540 ?IsWheelLockedOn@TUICombatWheelScript@_UI@@QBA_NXZ
+// FUNCTION: SHH360 0x82abe548 ?IsWheelActive@TUICombatWheelScript@_UI@@QBA_NXZ
+// FUNCTION: SHH360 0x82abe550 ?InInspectionMode@TUICombatWheelScript@_UI@@QBA_NXZ
+// FUNCTION: SHH360 0x82abe568 ?GetRTTIName@TWeaponComponentSHVInfo@@SAPBDXZ
+// FUNCTION: SHH360 0x82abe5b8 ?GetInspectionDepth@TWeaponComponentSHVInfo@@QBAMXZ
+// FUNCTION: SHH360 0x82abe5c0 ?GetInspectionXRotation@TWeaponComponentSHVInfo@@QBAMXZ
+// FUNCTION: SHH360 0x82abe5c8 ?GetInspectionYRotation@TWeaponComponentSHVInfo@@QBAMXZ
+// FUNCTION: SHH360 0x82abe5d0 ?GetInspectionZRotation@TWeaponComponentSHVInfo@@QBAMXZ
+// FUNCTION: SHH360 0x82abe5e8 ?InvitationActive@IInvestigation@@QAA_NXZ
+// FUNCTION: SHH360 0x82abe600 ?PreInvitationActive@IInvestigation@@QAA_NXZ
+// FUNCTION: SHH360 0x82abe618 ?IsInviting@IInvestigation@@QAA_NXZ
+// FUNCTION: SHH360 0x82abf5f0 ??0?$IInstancePtr@UIWeapon@@@@QAA@H@Z
+// FUNCTION: SHH360 0x82abf5f8 ??0?$IInstancePtr@UIWeapon@@@@QAA@PAUIWeapon@@@Z
+// FUNCTION: SHH360 0x82abf650 ??0?$IInstancePtr@UIWeapon@@@@QAA@ABU0@@Z
+// FUNCTION: SHH360 0x82abf660 ??0?$IInstancePtr@UIWeapon@@@@QAA@XZ
+// FUNCTION: SHH360 0x82abf670 ??4?$IInstancePtr@UIWeapon@@@@QAAAAU0@PAUIWeapon@@@Z
+// FUNCTION: SHH360 0x82abf6c8 ??4?$IInstancePtr@UIWeapon@@@@QAAAAU0@ABU0@@Z
+// FUNCTION: SHH360 0x82abf6d8 ??1?$IInstancePtr@UIInvestigationFocusPoint@@@@QAA@XZ
+// FUNCTION: SHH360 0x82abf6e0 ?GetFirstItem@?$TSList@PAUIInvestigation@@@@QBAABQAUIInvestigation@@XZ
+// FUNCTION: SHH360 0x82abf730 ??$?0UIWeapon@@@?$IInstancePtr@UIObject@@@@QAA@ABU?$IInstancePtr@UIWeapon@@@@@Z
+// FUNCTION: SHH360 0x82abf740 ??$?8UIWeapon@@U0@@@YA_NABU?$IInstancePtr@UIWeapon@@@@0@Z
+// FUNCTION: SHH360 0x82abf790 ?Begin@?$TArray@UTBlurJitter@@@@QAAPAUTBlurJitter@@XZ
+// FUNCTION: SHH360 0x82abf798 ?Begin@?$TArray@U?$IInstancePtr@UIInvestigationFocusPoint@@@@@@QAAPAU?$IInstancePtr@UIInvestigationFocusPoint@@@@XZ
+// FUNCTION: SHH360 0x82abf7a0 ?Length@?$TArray@UTBlurJitter@@@@QBAHXZ
+// FUNCTION: SHH360 0x82abf7a8 ??$DestroyOpt@PAUTBlurJitter@@@detail@opt@@YAXPAUTBlurJitter@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82abf7b0 ?Length@?$TArray@U?$IInstancePtr@UIInvestigationFocusPoint@@@@@@QBAHXZ
+// FUNCTION: SHH360 0x82abf7b8 ??_G?$IInstancePtr@UIInvestigationFocusPoint@@@@QAAPAXI@Z
+// FUNCTION: SHH360 0x82abf808 ?GetRTTI@TWeaponComponentSHVInfo@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82abfe00 ?End@?$TArray@UTBlurJitter@@@@QAAPAUTBlurJitter@@XZ
+// FUNCTION: SHH360 0x82abfe20 ??$Destroy@PAUTBlurJitter@@@opt@@YAXPAUTBlurJitter@@0@Z
+// FUNCTION: SHH360 0x82abfe28 ?End@?$TArray@U?$IInstancePtr@UIInvestigationFocusPoint@@@@@@QAAPAU?$IInstancePtr@UIInvestigationFocusPoint@@@@XZ
+// FUNCTION: SHH360 0x82abfe40 ??$DestroyOpt@PAU?$IInstancePtr@UIInvestigationFocusPoint@@@@@detail@opt@@YAXPAU?$IInstancePtr@UIInvestigationFocusPoint@@@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82ac0178 ?GetRTTIName@TUISilentHillScript@_UI@@SAPBDXZ
+// FUNCTION: SHH360 0x82ac01c0 ?GetRTTIName@TUICombatWheelScript@_UI@@SAPBDXZ
+// FUNCTION: SHH360 0x82ac01e0 ?GetRTTI@TUISilentHillScript@_UI@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82ac02a8 ?GetRTTI@TUICombatWheelScript@_UI@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82ac0d10 ??$Destroy@PAU?$IInstancePtr@UIInvestigationFocusPoint@@@@@opt@@YAXPAU?$IInstancePtr@UIInvestigationFocusPoint@@@@0@Z
+// FUNCTION: SHH360 0x82ac1dd0 ??1IInvestigationFocusState_Inspect@@QAA@XZ
+// FUNCTION: SHH360 0x82ac2070 ??1TInspectItem@@QAA@XZ
+// FUNCTION: SHH360 0x82ac2440 ??_GTInspectItem@@QAAPAXI@Z

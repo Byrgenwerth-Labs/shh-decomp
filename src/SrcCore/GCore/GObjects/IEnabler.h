@@ -16,7 +16,11 @@ struct IEnabler : public IEntity /* +0x0 */ {
 	virtual void UnTrigger(); // override, ienabler.cpp:63
 	virtual bool GetDebugWatchInfo(TArray<TWatchText>& list, unsigned int mode, TVector& worldOrigin); // override, ienabler.cpp:70
 	// PC only (the editor build).
+#ifdef _XBOX
+	void SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList);
+#else
 	virtual void SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList);
+#endif
 	void RegisterListener(IObject* listener); // ienabler.cpp:43
 	bool IsEnabled() const;
 	bool EnabledState() const { return m_enabled; } // ienabler.h:30

@@ -737,14 +737,19 @@ void TLevelList::Serialize(TArchive& archive) // FUNCTION: SHH 0x10e31630 // STU
 // FUNCTION: SHH 0x10e32100 ??_EISilentHillPersistentData@@UAEPAXI@Z // FUNCTION: SHH360 0x82b2e678
 // FUNCTION: SHH 0x10e32550 ??_E?$TScriptDefTemplate@UISilentHillPersistentData@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82b2d258
 
-// FUNCTION: SHH 0x10e32200 ?CreateInstance@?$TScriptDefTemplate@UISilentHillPersistentData@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x82b2d180
+// FUNCTION: SHH 0x10e32200 ?CreateInstance@?$TScriptDefTemplate@UISilentHillPersistentData@@@@UAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82b2d180
 template IInstance* TScriptDefTemplate<ISilentHillPersistentData>::CreateInstance();
 // FUNCTION: SHH 0x10e32380 ?GetTypeInfo@?$TScriptDefTemplate@UISilentHillPersistentData@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82b2da10
 template TTypeInfoPrim TScriptDefTemplate<ISilentHillPersistentData>::GetTypeInfo();
-// FUNCTION: SHH 0x10e323b0 ?CreateDefaultInstance@?$TScriptDefTemplate@UISilentHillPersistentData@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82b2e580
+// FUNCTION: SHH 0x10e323b0 ?CreateDefaultInstance@?$TScriptDefTemplate@UISilentHillPersistentData@@@@MAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82b2e580
 template IInstance* TScriptDefTemplate<ISilentHillPersistentData>::CreateDefaultInstance();
 
 #include "StdRTTI.h"
 
 // FUNCTION: SHH 0x10e32190 ??$rtti_cast@UISilentHillPersistentData@@@@YAPAUISilentHillPersistentData@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x82b2da48
 template ISilentHillPersistentData* rtti_cast<ISilentHillPersistentData>(TRTTI*);
+
+// FUNCTION: SHH360 0x82b2c820 ?GetRTTIName@ISilentHillPersistentData@@SAPBDXZ
+// FUNCTION: SHH360 0x82b2c830 ??1?$TScriptDefTemplate@UISilentHillPersistentData@@@@UAA@XZ
+// FUNCTION: SHH360 0x82b2d138 ??0?$TScriptDefTemplate@UISilentHillPersistentData@@@@QAA@PBD0IH@Z
+// FUNCTION: SHH360 0x82b2d2a8 ?GetRTTI@ISilentHillPersistentData@@SA?AUTTypeInfoPrim@@XZ

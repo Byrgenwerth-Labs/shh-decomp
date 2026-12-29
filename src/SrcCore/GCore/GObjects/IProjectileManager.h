@@ -71,8 +71,10 @@ public:
 	void Event_CutsceneStart();
 	virtual void Event_Touch(const TEventParams_Touch& params);
 	virtual void Tick(const TGTickParams& params);
+#ifndef _XBOX
 	virtual void CleanupSingleton();
 	virtual void Singleton_OnMapEvent(const char* szMapName, EMapEvent eEvent, unsigned int flags);
+#endif
 };
 
 extern const char* BULLET_IMPACT_SOUND_BANK;

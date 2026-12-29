@@ -217,3 +217,11 @@ bool scripting::TScriptCharacter::Phys_IsActive() // FUNCTION: SHH 0x105c8de0 //
 // FUNCTION: SHH 0x105c9ca0 ??$UninitializedCopy@PAUTRule_WallSplat@TCharScript_Navigation@@PAU12@@opt@@YAXPAUTRule_WallSplat@TCharScript_Navigation@@00@Z // FUNCTION: SHH360 0x825aa9e0
 // FUNCTION: SHH 0x105c9d60 ??$MoveBackwardsOpt@PAUTRule_WallSplat@TCharScript_Navigation@@PAU12@@detail@opt@@YAXPAUTRule_WallSplat@TCharScript_Navigation@@00U?$IsPODTag@$0A@@01@@Z // FUNCTION: SHH360 0x825aa620
 // FUNCTION: SHH 0x105c9e30 ??$MoveOpt@PAUTRule_WallSplat@TCharScript_Navigation@@PAU12@@detail@opt@@YAXPAUTRule_WallSplat@TCharScript_Navigation@@00U?$IsPODTag@$0A@@01@@Z // FUNCTION: SHH360 0x825aa6c8
+
+// FUNCTION: SHH360 0x825aa480 ?IsPtrType@?$type_utils@UTRule_WallSplat@TCharScript_Navigation@@@@SA_NXZ
+// FUNCTION: SHH360 0x825aa488 ?IsInGlobalHeap@?$type_utils@UTRule_WallSplat@TCharScript_Navigation@@@@SA_NABUTRule_WallSplat@TCharScript_Navigation@@@Z
+// FUNCTION: SHH360 0x825aa490 ?Capacity@?$TArray@UTRule_WallSplat@TCharScript_Navigation@@@@QBAHXZ
+// FUNCTION: SHH360 0x825aa4c0 ??$placement_new@UTRule_WallSplat@TCharScript_Navigation@@U12@@@YAPAUTRule_WallSplat@TCharScript_Navigation@@PAXABU01@@Z
+// FUNCTION: SHH360 0x825aa678 ??$UninitializedCopyOpt@PAUTRule_WallSplat@TCharScript_Navigation@@PAU12@@detail@opt@@YAXPAUTRule_WallSplat@TCharScript_Navigation@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x825aa9b0 ??$MoveBackwards@PAUTRule_WallSplat@TCharScript_Navigation@@PAU12@@opt@@YAXPAUTRule_WallSplat@TCharScript_Navigation@@00@Z
+// FUNCTION: SHH360 0x825aaa30 ??$Move@PAUTRule_WallSplat@TCharScript_Navigation@@PAU12@@opt@@YAXPAUTRule_WallSplat@TCharScript_Navigation@@00@Z

@@ -542,3 +542,9 @@ void TWeaponComponentAmmo::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: 
 	f.XML_Attr("LoseAmmoOnReload", m_LoseAmmoLeftInClipOnReload);
 	f.XML_Attr("MuzzleAttachmentPointName", m_muzzleAttachmentPointName);
 }
+
+// FUNCTION: SHH360 0x824b3e78 ?White@TColor@@SA?BU1@XZ
+// FUNCTION: SHH360 0x824b3f60 ?GetOwner@TWeaponComponentBase@@QAAPAUIWeapon@@XZ
+// FUNCTION: SHH360 0x824b3f68 ?GetInUse@TWeaponComponentBase@@QAA_NXZ
+// FUNCTION: SHH360 0x824b3f70 ?SetInUse@TWeaponComponentBase@@QAAX_N@Z
+// FUNCTION: SHH360 0x824b3f78 ?GetUnlimitedAmmo@ICharacter@@QAA_NXZ

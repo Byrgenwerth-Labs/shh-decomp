@@ -344,6 +344,11 @@ bool ITriggerInteract::SerializeSaveGame(TArchive& aArchive) // FUNCTION: SHH 0x
 // FUNCTION: SHH 0x104f51c0 ?GetAnimationName@ITriggerInteract@@MAEPBDXZ // Needs the corresponding declaration, inline body or caller. // FUNCTION: SHH360 0x82518d38
 // FUNCTION: SHH 0x104f51d0 ?GetPingPongSwitchTime@ITriggerInteract@@MAEMXZ // Needs the corresponding declaration, inline body or caller. // FUNCTION: SHH360 0x82518d40
 // FUNCTION: SHH 0x104f5220 ??0TRotation@@QAE@ABUTQuat@@@Z // FUNCTION: SHH360 0x82518bb8
-// FUNCTION: SHH 0x104f52e0 ?CreateInstance@?$TScriptDefTemplate@VITriggerInteract@@@@UAEPAUIInstance@@XZ // Needs the corresponding declaration, inline body or caller. // STUB: SHH360 0x825191b8
+// FUNCTION: SHH 0x104f52e0 ?CreateInstance@?$TScriptDefTemplate@VITriggerInteract@@@@UAEPAUIInstance@@XZ // Needs the corresponding declaration, inline body or caller. // FUNCTION: SHH360 0x825191b8
 // FUNCTION: SHH 0x104f5460 ?GetTypeInfo@?$TScriptDefTemplate@VITriggerInteract@@@@UAE?AUTTypeInfoPrim@@XZ // Needs the corresponding declaration, inline body or caller. // FUNCTION: SHH360 0x82519910
-// FUNCTION: SHH 0x104f5490 ?CreateDefaultInstance@?$TScriptDefTemplate@VITriggerInteract@@@@MAEPAUIInstance@@XZ // Needs the corresponding declaration, inline body or caller. // STUB: SHH360 0x82519290
+// FUNCTION: SHH 0x104f5490 ?CreateDefaultInstance@?$TScriptDefTemplate@VITriggerInteract@@@@MAEPAUIInstance@@XZ // Needs the corresponding declaration, inline body or caller. // FUNCTION: SHH360 0x82519290
+
+// FUNCTION: SHH360 0x82518c18 ??1?$TScriptDefTemplate@VITriggerInteract@@@@UAA@XZ
+// FUNCTION: SHH360 0x82518d08 ?GetRTTIName@ITriggerInteract@@SAPBDXZ
+// FUNCTION: SHH360 0x82519170 ??0?$TScriptDefTemplate@VITriggerInteract@@@@QAA@PBD0IH@Z
+// FUNCTION: SHH360 0x825193d8 ?GetRTTI@ITriggerInteract@@SA?AUTTypeInfoPrim@@XZ

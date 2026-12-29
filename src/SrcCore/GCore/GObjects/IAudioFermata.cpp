@@ -218,9 +218,9 @@ void IAudioFermata::SetVolume(float fVolume) // FUNCTION: SHH 0x104b6180 // FUNC
 
 
 
-// FUNCTION: SHH 0x104b64b0 ?CreateInstance@?$TScriptDefTemplate@UIAudioFermata@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x824f15e0
+// FUNCTION: SHH 0x104b64b0 ?CreateInstance@?$TScriptDefTemplate@UIAudioFermata@@@@UAEPAUIInstance@@XZ // FUNCTION: SHH360 0x824f15e0
 // FUNCTION: SHH 0x104b6630 ?GetTypeInfo@?$TScriptDefTemplate@UIAudioFermata@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x824f19b0
-// FUNCTION: SHH 0x104b6660 ?CreateDefaultInstance@?$TScriptDefTemplate@UIAudioFermata@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x824f16b8
+// FUNCTION: SHH 0x104b6660 ?CreateDefaultInstance@?$TScriptDefTemplate@UIAudioFermata@@@@MAEPAUIInstance@@XZ // FUNCTION: SHH360 0x824f16b8
 
 // Inline and compiler-generated functions emitted by this object.
 // FUNCTION: SHH360 0x824f1380 ??1?$TScriptDefTemplate@UIAudioFermata@@@@UAA@XZ

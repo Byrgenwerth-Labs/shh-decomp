@@ -435,9 +435,9 @@ template void TArray<TWatchText>::MoveToNewBuffer();
 // FUNCTION: SHH 0x10284150 ?SetAllocLength@?$TArray@UTWatchText@@@@QAEXH@Z // FUNCTION: SHH360 0x8236c5c8
 template void TArray<TWatchText>::SetAllocLength(int);
 
-// FUNCTION: SHH 0x102845d0 ?CreateInstance@?$TScriptDefTemplate@UICollisionPrimitive@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x8236a4f8
+// FUNCTION: SHH 0x102845d0 ?CreateInstance@?$TScriptDefTemplate@UICollisionPrimitive@@@@UAEPAUIInstance@@XZ // FUNCTION: SHH360 0x8236a4f8
 // FUNCTION: SHH 0x10284750 ?GetTypeInfo@?$TScriptDefTemplate@UICollisionPrimitive@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x8236add0
-// FUNCTION: SHH 0x10284780 ?CreateDefaultInstance@?$TScriptDefTemplate@UICollisionPrimitive@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x8236ae08
+// FUNCTION: SHH 0x10284780 ?CreateDefaultInstance@?$TScriptDefTemplate@UICollisionPrimitive@@@@MAEPAUIInstance@@XZ // FUNCTION: SHH360 0x8236ae08
 // FUNCTION: SHH 0x10284920 ??_G?$TScriptDefTemplate@UICollisionPrimitive@@@@UAEPAXI@Z // FUNCTION: SHH360 0x8236a5d0
 
 // FUNCTION: SHH 0x10283d60 ??0TInstHandleData@@QAE@XZ
@@ -569,3 +569,71 @@ bool TCollisionPrimitiveShapeHandler::OnHandleUpdate(TInstHandleData* pInstHandl
 
 	return true;
 }
+
+// FUNCTION: SHH360 0x8236a260 ??0TWatchText@@QAA@XZ
+// FUNCTION: SHH360 0x8236a290 ??0TWatchText@@QAA@ABUTString@@ABUTColor@@@Z
+// FUNCTION: SHH360 0x8236a378 ?Find@TSurfaceEdgePropertyManager@@QBAPBUTBaseProperty@@ABUTIDString@@@Z
+// FUNCTION: SHH360 0x8236a388 ?getCollidable@hkpWorldObject@@QBAPBVhkpCollidable@@XZ
+// FUNCTION: SHH360 0x8236a390 ??1?$TScriptDefTemplate@UICollisionPrimitive@@@@UAA@XZ
+// FUNCTION: SHH360 0x8236a498 ??B?$hkEnum@W4hkpShapeType@@I@@QBA?AW4hkpShapeType@@XZ
+// FUNCTION: SHH360 0x8236a4a0 ??0?$TScriptDefTemplate@UICollisionPrimitive@@@@QAA@PBD0IH@Z
+// FUNCTION: SHH360 0x8236a4e8 ?GetRTTIName@ICollisionPrimitive@@SAPBDXZ
+// FUNCTION: SHH360 0x8236a620 ??0?$TArray@PAUTInstRenderData@@@@QAA@XZ
+// FUNCTION: SHH360 0x8236a678 ?OnHeapSwitch@?$TArray@PAUTInstRenderData@@@@UAAXXZ
+// FUNCTION: SHH360 0x8236a698 ?Length@?$TArray@PAUTInstRenderData@@@@QBAHXZ
+// FUNCTION: SHH360 0x8236a6a0 ??0?$TArray@PAUTInstHandleData@@@@QAA@XZ
+// FUNCTION: SHH360 0x8236a6f8 ?OnHeapSwitch@?$TArray@PAUTInstHandleData@@@@UAAXXZ
+// FUNCTION: SHH360 0x8236a718 ?Length@?$TArray@PAUTInstHandleData@@@@QBAHXZ
+// FUNCTION: SHH360 0x8236a720 ??0TWatchText@@QAA@ABU0@@Z
+// FUNCTION: SHH360 0x8236a768 ?IsPtrType@?$type_utils@PAUTInstRenderData@@@@SA_NXZ
+// FUNCTION: SHH360 0x8236a770 ?IsInGlobalHeap@?$type_utils@PAUTInstRenderData@@@@SA_NPBUTInstRenderData@@@Z
+// FUNCTION: SHH360 0x8236a778 ?IsPtrType@?$type_utils@UTWatchText@@@@SA_NXZ
+// FUNCTION: SHH360 0x8236a780 ?IsInGlobalHeap@?$type_utils@UTWatchText@@@@SA_NABUTWatchText@@@Z
+// FUNCTION: SHH360 0x8236a788 ?Begin@?$TArray@PAUTInstRenderData@@@@QAAPAPAUTInstRenderData@@XZ
+// FUNCTION: SHH360 0x8236a790 ?End@?$TArray@PAUTInstRenderData@@@@QAAPAPAUTInstRenderData@@XZ
+// FUNCTION: SHH360 0x8236a7a8 ?At@?$TArray@PAUTInstRenderData@@@@QAAAAPAUTInstRenderData@@H@Z
+// FUNCTION: SHH360 0x8236a830 ?Begin@?$TArray@PAUTInstHandleData@@@@QAAPAPAUTInstHandleData@@XZ
+// FUNCTION: SHH360 0x8236a838 ?End@?$TArray@PAUTInstHandleData@@@@QAAPAPAUTInstHandleData@@XZ
+// FUNCTION: SHH360 0x8236a850 ?At@?$TArray@PAUTInstHandleData@@@@QAAAAPAUTInstHandleData@@H@Z
+// FUNCTION: SHH360 0x8236a8d8 ?Allocate@?$TArray@PAUTInstRenderData@@@@CAPAPAUTInstRenderData@@H@Z
+// FUNCTION: SHH360 0x8236a900 ??$DestroyOpt@PAPAUTInstRenderData@@@detail@opt@@YAXPAPAUTInstRenderData@@0U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x8236a908 ??$DestroyOpt@PAPAUTInstHandleData@@@detail@opt@@YAXPAPAUTInstHandleData@@0U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x8236a938 ??$UninitializedCopyOpt@PAPAUTInstRenderData@@PAPAU1@@detail@opt@@YAXPAPAUTInstRenderData@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x8236a960 ??4TWatchText@@QAAAAU0@ABU0@@Z
+// FUNCTION: SHH360 0x8236a9c8 ??$MoveOpt@PAUTInstRenderData@@@detail@opt@@YAXPAPAUTInstRenderData@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x8236a9e8 ??$placement_new@UTWatchText@@U1@@@YAPAUTWatchText@@PAXABU0@@Z
+// FUNCTION: SHH360 0x8236aa40 ?GetRTTI@ICollisionPrimitive@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x8236aa78 ?getType@hkpShape@@QBA?AW4hkpShapeType@@XZ
+// FUNCTION: SHH360 0x8236ac58 ??1ICollisionPrimitive@@UAA@XZ
+// FUNCTION: SHH360 0x8236af00 ??A?$TArray@PAUTInstRenderData@@@@QAAAAPAUTInstRenderData@@H@Z
+// FUNCTION: SHH360 0x8236af10 ?IsEmpty@?$TArray@PAUTRigidBody@physics@@@@QBA_NXZ
+// FUNCTION: SHH360 0x8236af30 ??$Destroy@PAPAUTInstRenderData@@@opt@@YAXPAPAUTInstRenderData@@0@Z
+// FUNCTION: SHH360 0x8236af38 ??$Destroy@PAPAUTInstHandleData@@@opt@@YAXPAPAUTInstHandleData@@0@Z
+// FUNCTION: SHH360 0x8236af40 ??$UninitializedCopy@PAPAUTInstRenderData@@PAPAU1@@opt@@YAXPAPAUTInstRenderData@@00@Z
+// FUNCTION: SHH360 0x8236af68 ?Erase@?$TArray@PAUTInstRenderData@@@@QAAXPAPAUTInstRenderData@@0@Z
+// FUNCTION: SHH360 0x8236b010 ??$Move@PAPAUTInstRenderData@@PAPAU1@@opt@@YAXPAPAUTInstRenderData@@00@Z
+// FUNCTION: SHH360 0x8236b030 ??$UninitializedCopyOpt@PAUTWatchText@@PAU1@@detail@opt@@YAXPAUTWatchText@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x8236b990 ??1?$TArray@PAUTInstRenderData@@@@UAA@XZ
+// FUNCTION: SHH360 0x8236ba08 ?OnHeapReset@?$TArray@PAUTInstRenderData@@@@UAAXXZ
+// FUNCTION: SHH360 0x8236ba70 ??1?$TArray@PAUTInstHandleData@@@@UAA@XZ
+// FUNCTION: SHH360 0x8236bae8 ?OnHeapReset@?$TArray@PAUTInstHandleData@@@@UAAXXZ
+// FUNCTION: SHH360 0x8236bb50 ??_G?$TArray@PAUTInstRenderData@@@@UAAPAXI@Z
+// FUNCTION: SHH360 0x8236bba0 ??_E?$TArray@PAUTInstHandleData@@@@UAAPAXI@Z
+// FUNCTION: SHH360 0x8236bbf0 ?MoveToNewBuffer@?$TArray@PAUTInstRenderData@@@@AAAXXZ
+// FUNCTION: SHH360 0x8236bc80 ?SetAllocLength@?$TArray@PAUTInstRenderData@@@@QAAXH@Z
+// FUNCTION: SHH360 0x8236bec8 ??$Move@PAUTWatchText@@PAU1@@opt@@YAXPAUTWatchText@@00@Z
+// FUNCTION: SHH360 0x8236bf90 ?GetRTTIName@TInstRenderData@@SAPBDXZ
+// FUNCTION: SHH360 0x8236bfa0 ?GetRTTIName@TInstRenderDataHandler@@SAPBDXZ
+// FUNCTION: SHH360 0x8236bfb0 ?GetTypeName@TInstRenderDataHandler@@UAAPBDXZ
+// FUNCTION: SHH360 0x8236bfc0 ?OnHandleUpdate@TInstRenderDataHandler@@UAA_NPAUTInstHandleData@@@Z
+// FUNCTION: SHH360 0x8236bfc8 ?GetRTTI@TInstRenderData@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x8236c000 ?IsTypeOf@TInstRenderData@@UBA_NUTTypeInfoPrim@@@Z
+// FUNCTION: SHH360 0x8236c098 ?GetRTTI@TInstRenderDataHandler@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x8236c0d0 ?GetTypeInfo@TInstRenderDataHandler@@UBA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x8236c108 ?IsTypeOf@TInstRenderDataHandler@@UBA_NUTTypeInfoPrim@@@Z
+// FUNCTION: SHH360 0x8236c198 ?GetParentTypeInfo@TInstRenderDataHandler@@UBA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x8236c1d0 ??1TInstRenderDataHandler@@UAA@XZ
+// FUNCTION: SHH360 0x8236c3e8 ??_ETInstRenderDataHandler@@UAAPAXI@Z
+// FUNCTION: SHH360 0x8236c488 ??1TCollisionPrimitiveShapeHandler@@UAA@XZ
+// FUNCTION: SHH360 0x8236c490 ?Expand@?$TArray@PAUTInstRenderData@@@@AAAXH@Z
+// FUNCTION: SHH360 0x8236c710 ?Add@?$TArray@PAUTInstRenderData@@@@QAAHABQAUTInstRenderData@@@Z

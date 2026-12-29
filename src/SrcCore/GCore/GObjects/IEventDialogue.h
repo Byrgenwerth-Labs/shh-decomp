@@ -38,7 +38,11 @@ struct IEventDialogue : public IEntity
 	virtual void Prop_Serialize(); // ieventdialogue.cpp:116
 	virtual void Trigger(); // ieventdialogue.cpp:58
 	virtual void UnTrigger(); // ieventdialogue.cpp:106
+#ifdef _XBOX
+	void SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList);
+#else
 	virtual void SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList);
+#endif
 }; // sizeof 0x260 (X360: 0x250)
 
 #endif

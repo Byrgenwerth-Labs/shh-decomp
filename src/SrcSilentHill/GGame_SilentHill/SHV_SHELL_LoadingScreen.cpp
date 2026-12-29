@@ -418,3 +418,7 @@ bool _UI::TUILoadingScreenScript::Call(TIDString scriptMessage) // FUNCTION: SHH
 
 	return true;
 }
+
+// FUNCTION: SHH360 0x82ac9468 ?GetNewTextureFilename@TUIControllerTextureSwitcher@_UI@@QBAPBDXZ
+// FUNCTION: SHH360 0x82aca0f0 ?GetRTTIName@TUILoadingScreenScript@_UI@@SAPBDXZ
+// FUNCTION: SHH360 0x82aca110 ?GetRTTI@TUILoadingScreenScript@_UI@@SA?AUTTypeInfoPrim@@XZ

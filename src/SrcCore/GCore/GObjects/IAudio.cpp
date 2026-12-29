@@ -319,9 +319,9 @@ void IAudio::SetVolume(float fVolume) // FUNCTION: SHH 0x104b3d20 // STUB: SHH36
 
 
 // FUNCTION: SHH 0x104b4210 ??_EIAudio@@UAEPAXI@Z // FUNCTION: SHH360 0x824f0ab8
-// FUNCTION: SHH 0x104b4df0 ?CreateInstance@?$TScriptDefTemplate@UIAudio@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x824efb98
+// FUNCTION: SHH 0x104b4df0 ?CreateInstance@?$TScriptDefTemplate@UIAudio@@@@UAEPAUIInstance@@XZ // FUNCTION: SHH360 0x824efb98
 // FUNCTION: SHH 0x104b4f70 ?GetTypeInfo@?$TScriptDefTemplate@UIAudio@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x824eff08
-// FUNCTION: SHH 0x104b4fa0 ?CreateDefaultInstance@?$TScriptDefTemplate@UIAudio@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x824f0918
+// FUNCTION: SHH 0x104b4fa0 ?CreateDefaultInstance@?$TScriptDefTemplate@UIAudio@@@@MAEPAUIInstance@@XZ // FUNCTION: SHH360 0x824f0918
 // FUNCTION: SHH 0x104b5140 ??_E?$TScriptDefTemplate@UIAudio@@@@UAEPAXI@Z // FUNCTION: SHH360 0x824efc70
 
 struct IAudioBound;

@@ -191,10 +191,24 @@ template void TArray<TCharacterProfile*>::MoveToNewBuffer();
 template void TArray<TCharacterProfile*>::SetAllocLength(int);
 template TCharacterProfile** TArray<TCharacterProfile*>::Allocate(int);
 
-// FUNCTION: SHH 0x10576b40 ?CreateInstance@?$TScriptDefTemplate@UIActiveCharacterProfileManager@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x82572018
+// FUNCTION: SHH 0x10576b40 ?CreateInstance@?$TScriptDefTemplate@UIActiveCharacterProfileManager@@@@UAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82572018
 template IInstance* TScriptDefTemplate<IActiveCharacterProfileManager>::CreateInstance();
 // FUNCTION: SHH 0x10576cc0 ?GetTypeInfo@?$TScriptDefTemplate@UIActiveCharacterProfileManager@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82572410
 template TTypeInfoPrim TScriptDefTemplate<IActiveCharacterProfileManager>::GetTypeInfo();
-// FUNCTION: SHH 0x10576cf0 ?CreateDefaultInstance@?$TScriptDefTemplate@UIActiveCharacterProfileManager@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82572990
+// FUNCTION: SHH 0x10576cf0 ?CreateDefaultInstance@?$TScriptDefTemplate@UIActiveCharacterProfileManager@@@@MAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82572990
 template IInstance* TScriptDefTemplate<IActiveCharacterProfileManager>::CreateDefaultInstance();
 // FUNCTION: SHH 0x10576e90 ??_G?$TScriptDefTemplate@UIActiveCharacterProfileManager@@@@UAEPAXI@Z // FUNCTION: SHH360 0x825720f0
+
+// FUNCTION: SHH360 0x82571be0 ??0TProfiler@@QAA@PBD_N@Z
+// FUNCTION: SHH360 0x82571c18 ??1?$TScriptDefTemplate@UIActiveCharacterProfileManager@@@@UAA@XZ
+// FUNCTION: SHH360 0x82571c88 ??_FTProfiler@@QAAXXZ
+// FUNCTION: SHH360 0x82571fc0 ??0?$TScriptDefTemplate@UIActiveCharacterProfileManager@@@@QAA@PBD0IH@Z
+// FUNCTION: SHH360 0x82572008 ?GetRTTIName@IActiveCharacterProfileManager@@SAPBDXZ
+// FUNCTION: SHH360 0x82572198 ?IsPtrType@?$type_utils@PAUTCharacterProfile@@@@SA_NXZ
+// FUNCTION: SHH360 0x825721a0 ?IsInGlobalHeap@?$type_utils@PAUTCharacterProfile@@@@SA_NPBUTCharacterProfile@@@Z
+// FUNCTION: SHH360 0x82572258 ??$UninitializedCopyOpt@PAPAUTCharacterProfile@@PAPAU1@@detail@opt@@YAXPAPAUTCharacterProfile@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82572280 ??$MoveOpt@PAUTCharacterProfile@@@detail@opt@@YAXPAPAUTCharacterProfile@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x825722a0 ?GetRTTI@IActiveCharacterProfileManager@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82572448 ??A?$TArray@PAUTCharacterProfile@@@@QAAAAPAUTCharacterProfile@@H@Z
+// FUNCTION: SHH360 0x82572450 ??$UninitializedCopy@PAPAUTCharacterProfile@@PAPAU1@@opt@@YAXPAPAUTCharacterProfile@@00@Z
+// FUNCTION: SHH360 0x82572478 ??$Move@PAPAUTCharacterProfile@@PAPAU1@@opt@@YAXPAPAUTCharacterProfile@@00@Z

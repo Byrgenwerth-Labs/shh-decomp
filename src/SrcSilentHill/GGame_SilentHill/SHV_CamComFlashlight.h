@@ -19,7 +19,11 @@ struct TSHVCamComFlashlight : public TCameraControlComponentBase /* +0x0 */, pub
     virtual void Trigger(); // override, shv_camcomflashlight.cpp:23
     virtual void UnTrigger(); // override, shv_camcomflashlight.cpp:42
     virtual void Prop_Serialize(TScriptDef* pScriptDef); // override, shv_camcomflashlight.cpp:50
+#ifdef _XBOX
+    void SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList, ICameraControl* pOwner);
+#else
     virtual void SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList, ICameraControl* pOwner);
+#endif
     virtual void ModifyCameraData(TCamData& modified, TControlInput& input, bool bFirstTime) {} // FUNCTION: SHH 0x10d23b60 // FUNCTION: SHH360 0x82a75868
     virtual void XML_Serialize(TXMLPropertyFormatter& f); // override, shv_camcomflashlight.cpp:66
 

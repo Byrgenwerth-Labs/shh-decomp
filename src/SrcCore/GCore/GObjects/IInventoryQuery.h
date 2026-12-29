@@ -33,7 +33,11 @@ protected:
 public:
 	IInventoryQuery(); // iinventoryquery.cpp:54
 	virtual ~IInventoryQuery(); // override, iinventoryquery.cpp:62
+#ifdef _XBOX
+	void SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList);
+#else
 	virtual void SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList); // iinventoryquery.cpp:70
+#endif
 	virtual void Prop_Serialize(); // override, iinventoryquery.cpp:106
 	virtual void PreCache(); // override, iinventoryquery.cpp:218
 	virtual void Trigger(); // override, iinventoryquery.cpp:233

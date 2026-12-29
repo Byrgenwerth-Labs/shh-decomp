@@ -132,3 +132,5 @@ bool TAISensorApproachingCharacter::UpdateSensor() // FUNCTION: SHH 0x10df8f50 /
 
 	return true;
 }
+
+// FUNCTION: SHH360 0x82b0ab20 ?Get_MinSafeRangedDistance@TAIAttributesSHV@@QAAMXZ

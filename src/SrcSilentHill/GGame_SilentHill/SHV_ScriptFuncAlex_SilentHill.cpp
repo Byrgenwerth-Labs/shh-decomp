@@ -528,3 +528,10 @@ void char_script_Alex::SetPlayerDied() // FUNCTION: SHH 0x10de6c20
 
 // FUNCTION: SHH 0x10de70f0 ??$rtti_cast@UTCamComInvestigation@@@@YAPAUTCamComInvestigation@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x82af9ee8
 template TCamComInvestigation* rtti_cast<TCamComInvestigation>(TRTTI*);
+
+// FUNCTION: SHH360 0x82af98a8 ?GetJoint@TUtilityMatrix@@QBAHXZ
+// FUNCTION: SHH360 0x82af98b0 ?TurnOn@TFlashlight@@QAAXXZ
+// FUNCTION: SHH360 0x82af98c0 ?TurnOff@TFlashlight@@QAAXXZ
+// FUNCTION: SHH360 0x82af98d0 ?SetDebugEnabled@TFlashlight@@QAAX_N@Z
+// FUNCTION: SHH360 0x82af98d8 ?LockoutCinematicOverride@TFlashlight@@QAAX_N@Z
+// FUNCTION: SHH360 0x82af98e0 ?EnableParticleFogHighlighting@TFlashlight@@QAAX_NM@Z

@@ -531,11 +531,11 @@ template void TArray<TCollisionMaterial>::Add<TCollisionMaterial const*>(TCollis
 template void TArray<TCollisionEvent>::Reset();
 // FUNCTION: SHH 0x10844a70 ??$Add@PBUTCollisionEvent@@@?$TArray@UTCollisionEvent@@@@QAEXPBUTCollisionEvent@@0@Z // FUNCTION: SHH360 0x8276b1c0
 template void TArray<TCollisionEvent>::Add<TCollisionEvent const*>(TCollisionEvent const*, TCollisionEvent const*);
-// FUNCTION: SHH 0x10844ca0 ?CreateInstance@?$TScriptDefTemplate@UICollisionSoundManager@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x82766260
+// FUNCTION: SHH 0x10844ca0 ?CreateInstance@?$TScriptDefTemplate@UICollisionSoundManager@@@@UAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82766260
 template IInstance* TScriptDefTemplate<ICollisionSoundManager>::CreateInstance();
 // FUNCTION: SHH 0x10844e20 ?GetTypeInfo@?$TScriptDefTemplate@UICollisionSoundManager@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82767230
 template TTypeInfoPrim TScriptDefTemplate<ICollisionSoundManager>::GetTypeInfo();
-// FUNCTION: SHH 0x10844e50 ?CreateDefaultInstance@?$TScriptDefTemplate@UICollisionSoundManager@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82768598
+// FUNCTION: SHH 0x10844e50 ?CreateDefaultInstance@?$TScriptDefTemplate@UICollisionSoundManager@@@@MAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82768598
 template IInstance* TScriptDefTemplate<ICollisionSoundManager>::CreateDefaultInstance();
 // FUNCTION: SHH 0x1083ecc0 ??_E?$TArray@UTCollisionMaterial@@@@UAEPAXI@Z // FUNCTION: SHH360 0x8276a5c0
 // FUNCTION: SHH 0x1083f310 ??_G?$TArray@UTCollisionEvent@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82769730
@@ -579,3 +579,114 @@ template bool TXMLDataLoader::XML_Deserialize<TCollisionSoundEntry>(const char*,
 template bool TXMLDataLoader::XML_DeserializeDelegate<TCollisionSoundEntry>(const char*, TCollisionSoundEntry&, const TFileName&, unsigned int, void* (*)(TArchive&, int, const TFileName&, void*));
 // FUNCTION: SHH 0x108413c0 ??$XML_SerializeBinaryOnlyIfNeeded@UTCollisionSoundEntry@@@TXMLDataLoader@@SAXAAUTCollisionSoundEntry@@ABUTFileName@@I@Z // STUB: SHH360 0x8276cf30
 template void TXMLDataLoader::XML_SerializeBinaryOnlyIfNeeded<TCollisionSoundEntry>(TCollisionSoundEntry&, const TFileName&, unsigned int);
+
+// FUNCTION: SHH360 0x82765fe0 ?GetObjectID@TActiveCollisionSound@@QBAHXZ
+// FUNCTION: SHH360 0x82765fe8 ?GetCollisionEventType@TActiveCollisionSound@@QBA?AW4TCollisionEventType@@XZ
+// FUNCTION: SHH360 0x82765ff0 ?GetEventType@TCollisionEvent@@QBA?AW4TCollisionEventType@@XZ
+// FUNCTION: SHH360 0x82765ff8 ?GetMaterialName@TCollisionMaterial@@QBAABUTIDString@@XZ
+// FUNCTION: SHH360 0x82766000 ?GetCollisionSoundEntry@IDynamicMesh@@QBAABUTString@@XZ
+// FUNCTION: SHH360 0x82766008 ??1?$TScriptDefTemplate@UICollisionSoundManager@@@@UAA@XZ
+// FUNCTION: SHH360 0x82766178 ??1TActiveCollisionSound@@QAA@XZ
+// FUNCTION: SHH360 0x82766208 ??0?$TScriptDefTemplate@UICollisionSoundManager@@@@QAA@PBD0IH@Z
+// FUNCTION: SHH360 0x82766250 ?GetRTTIName@ICollisionSoundManager@@SAPBDXZ
+// FUNCTION: SHH360 0x82766388 ?Length@?$TArray@UTCollisionSound@@@@QBAHXZ
+// FUNCTION: SHH360 0x82766390 ?Length@?$TArray@UTCollisionEvent@@@@QBAHXZ
+// FUNCTION: SHH360 0x82766410 ?Length@?$TArray@UTCollisionMaterial@@@@QBAHXZ
+// FUNCTION: SHH360 0x82766490 ?Length@?$TArray@PAUTCollisionSoundEntry@@@@QBAHXZ
+// FUNCTION: SHH360 0x82766510 ?Length@?$TArray@PAUTActiveCollisionSound@@@@QBAHXZ
+// FUNCTION: SHH360 0x82766518 ?IsPtrType@?$type_utils@PAUTCollisionSoundEntry@@@@SA_NXZ
+// FUNCTION: SHH360 0x82766520 ?IsInGlobalHeap@?$type_utils@PAUTCollisionSoundEntry@@@@SA_NPBUTCollisionSoundEntry@@@Z
+// FUNCTION: SHH360 0x82766528 ?IsPtrType@?$type_utils@PAUTActiveCollisionSound@@@@SA_NXZ
+// FUNCTION: SHH360 0x82766530 ?IsInGlobalHeap@?$type_utils@PAUTActiveCollisionSound@@@@SA_NPBUTActiveCollisionSound@@@Z
+// FUNCTION: SHH360 0x82766538 ?Begin@?$TArray@UTCollisionSound@@@@QAAPAUTCollisionSound@@XZ
+// FUNCTION: SHH360 0x82766540 ?End@?$TArray@UTCollisionSound@@@@QAAPAUTCollisionSound@@XZ
+// FUNCTION: SHH360 0x827665e0 ?Begin@?$TArray@UTCollisionEvent@@@@QAAPAUTCollisionEvent@@XZ
+// FUNCTION: SHH360 0x827665e8 ?End@?$TArray@UTCollisionEvent@@@@QAAPAUTCollisionEvent@@XZ
+// FUNCTION: SHH360 0x82766698 ?Begin@?$TArray@UTCollisionMaterial@@@@QAAPAUTCollisionMaterial@@XZ
+// FUNCTION: SHH360 0x827666a0 ?End@?$TArray@UTCollisionMaterial@@@@QAAPAUTCollisionMaterial@@XZ
+// FUNCTION: SHH360 0x82766740 ?Begin@?$TArray@PAUTCollisionSoundEntry@@@@QAAPAPAUTCollisionSoundEntry@@XZ
+// FUNCTION: SHH360 0x82766748 ?End@?$TArray@PAUTCollisionSoundEntry@@@@QAAPAPAUTCollisionSoundEntry@@XZ
+// FUNCTION: SHH360 0x82766870 ?Begin@?$TArray@PAUTActiveCollisionSound@@@@QAAPAPAUTActiveCollisionSound@@XZ
+// FUNCTION: SHH360 0x82766878 ?End@?$TArray@PAUTActiveCollisionSound@@@@QAAPAPAUTActiveCollisionSound@@XZ
+// FUNCTION: SHH360 0x82766b00 ??0TCollisionSound@@QAA@XZ
+// FUNCTION: SHH360 0x82766c88 ??$DestroyOpt@PAPAUTCollisionSoundEntry@@@detail@opt@@YAXPAPAUTCollisionSoundEntry@@0U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82766cb8 ??$DestroyOpt@PAPAUTActiveCollisionSound@@@detail@opt@@YAXPAPAUTActiveCollisionSound@@0U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82766cc0 ??0TCollisionSound@@QAA@ABU0@@Z
+// FUNCTION: SHH360 0x82766d08 ??_GTCollisionSound@@QAAPAXI@Z
+// FUNCTION: SHH360 0x82766d68 ?Back@?$TArray@UTCollisionSound@@@@QAAAAUTCollisionSound@@XZ
+// FUNCTION: SHH360 0x82766d78 ?Back@?$TArray@UTCollisionEvent@@@@QAAAAUTCollisionEvent@@XZ
+// FUNCTION: SHH360 0x82766d88 ?Back@?$TArray@UTCollisionMaterial@@@@QAAAAUTCollisionMaterial@@XZ
+// FUNCTION: SHH360 0x82766d98 ??$UninitializedCopyOpt@PAPAUTCollisionSoundEntry@@PAPAU1@@detail@opt@@YAXPAPAUTCollisionSoundEntry@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82766dc0 ??$UninitializedCopyOpt@PAPAUTActiveCollisionSound@@PAPAU1@@detail@opt@@YAXPAPAUTActiveCollisionSound@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82766de8 ??4TCollisionSound@@QAAAAU0@ABU0@@Z
+// FUNCTION: SHH360 0x82766e30 ?IsPtrType@?$type_utils@UTCollisionSound@@@@SA_NXZ
+// FUNCTION: SHH360 0x82766e38 ?IsInGlobalHeap@?$type_utils@UTCollisionSound@@@@SA_NABUTCollisionSound@@@Z
+// FUNCTION: SHH360 0x82766e40 ?IsPtrType@?$type_utils@UTCollisionEvent@@@@SA_NXZ
+// FUNCTION: SHH360 0x82766e48 ?IsInGlobalHeap@?$type_utils@UTCollisionEvent@@@@SA_NABUTCollisionEvent@@@Z
+// FUNCTION: SHH360 0x82766e50 ?IsPtrType@?$type_utils@UTCollisionMaterial@@@@SA_NXZ
+// FUNCTION: SHH360 0x82766e58 ?IsInGlobalHeap@?$type_utils@UTCollisionMaterial@@@@SA_NABUTCollisionMaterial@@@Z
+// FUNCTION: SHH360 0x82766ee0 ??$MoveOpt@PAUTCollisionSoundEntry@@@detail@opt@@YAXPAPAUTCollisionSoundEntry@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82766f00 ??$MoveOpt@PAUTActiveCollisionSound@@@detail@opt@@YAXPAPAUTActiveCollisionSound@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82766f20 ??$Serialize@UTCollisionSoundEntry@@@TXMLPropertyTextStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTCollisionSoundEntry@@AAUTArchive@@@Z
+// FUNCTION: SHH360 0x82766f38 ?Begin@?$TArray@UTCollisionSound@@@@QBAPBUTCollisionSound@@XZ
+// FUNCTION: SHH360 0x82766f40 ?End@?$TArray@UTCollisionSound@@@@QBAPBUTCollisionSound@@XZ
+// FUNCTION: SHH360 0x82766f58 ?Begin@?$TArray@UTCollisionEvent@@@@QBAPBUTCollisionEvent@@XZ
+// FUNCTION: SHH360 0x82766f60 ?End@?$TArray@UTCollisionEvent@@@@QBAPBUTCollisionEvent@@XZ
+// FUNCTION: SHH360 0x82766f80 ??$Deserialize@UTCollisionSoundEntry@@@TXMLPropertyBinaryStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTCollisionSoundEntry@@PBUTXMLPropNodeLink@@@Z
+// FUNCTION: SHH360 0x82766f98 ??$Deserialize@UTCollisionSoundEntry@@@TXMLPropertyTextStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTCollisionSoundEntry@@PBUTXMLPropNodeLink@@@Z
+// FUNCTION: SHH360 0x82766fb0 ??$Deserialize@UTCollisionSoundEntry@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTCollisionSoundEntry@@PBUTXMLPropNodeLink@@@Z
+// FUNCTION: SHH360 0x82766fc8 ??$placement_new@UTCollisionSound@@U1@@@YAPAUTCollisionSound@@PAXABU0@@Z
+// FUNCTION: SHH360 0x82767020 ?GetName@TCollisionSoundEntry@@QBAPBDXZ
+// FUNCTION: SHH360 0x82767028 ?GetRTTI@ICollisionSoundManager@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x827670b0 ??_GTActiveCollisionSound@@QAAPAXI@Z
+// FUNCTION: SHH360 0x82767268 ??A?$TArray@UTCollisionSound@@@@QAAAAUTCollisionSound@@H@Z
+// FUNCTION: SHH360 0x82767270 ??A?$TArray@UTCollisionEvent@@@@QAAAAUTCollisionEvent@@H@Z
+// FUNCTION: SHH360 0x82767278 ??A?$TArray@UTCollisionMaterial@@@@QAAAAUTCollisionMaterial@@H@Z
+// FUNCTION: SHH360 0x82767280 ??A?$TArray@PAUTCollisionSoundEntry@@@@QAAAAPAUTCollisionSoundEntry@@H@Z
+// FUNCTION: SHH360 0x82767288 ??A?$TArray@PAUTCollisionSoundEntry@@@@QBAABQAUTCollisionSoundEntry@@H@Z
+// FUNCTION: SHH360 0x82767290 ?IsEmpty@?$TArray@PAUTActiveCollisionSound@@@@QBA_NXZ
+// FUNCTION: SHH360 0x827672b0 ??A?$TArray@PAUTActiveCollisionSound@@@@QAAAAPAUTActiveCollisionSound@@H@Z
+// FUNCTION: SHH360 0x827672b8 ??A?$TArray@PAUTActiveCollisionSound@@@@QBAABQAUTActiveCollisionSound@@H@Z
+// FUNCTION: SHH360 0x827672c0 ??$Destroy@PAPAUTCollisionSoundEntry@@@opt@@YAXPAPAUTCollisionSoundEntry@@0@Z
+// FUNCTION: SHH360 0x827672c8 ??$Destroy@PAPAUTActiveCollisionSound@@@opt@@YAXPAPAUTActiveCollisionSound@@0@Z
+// FUNCTION: SHH360 0x827672d0 ??$DestroyOpt@PAUTCollisionSound@@@detail@opt@@YAXPAUTCollisionSound@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82767328 ??$UninitializedCopy@PAPAUTCollisionSoundEntry@@PAPAU1@@opt@@YAXPAPAUTCollisionSoundEntry@@00@Z
+// FUNCTION: SHH360 0x82767350 ??$UninitializedCopy@PAPAUTActiveCollisionSound@@PAPAU1@@opt@@YAXPAPAUTActiveCollisionSound@@00@Z
+// FUNCTION: SHH360 0x82767420 ??$Move@PAPAUTCollisionSoundEntry@@PAPAU1@@opt@@YAXPAPAUTCollisionSoundEntry@@00@Z
+// FUNCTION: SHH360 0x82767440 ??$Move@PAPAUTActiveCollisionSound@@PAPAU1@@opt@@YAXPAPAUTActiveCollisionSound@@00@Z
+// FUNCTION: SHH360 0x82767460 ??$UninitializedCopyOpt@PAUTCollisionSound@@PAU1@@detail@opt@@YAXPAUTCollisionSound@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82768318 ??$Move@PAUTCollisionSound@@PAU1@@opt@@YAXPAUTCollisionSound@@00@Z
+// FUNCTION: SHH360 0x827689c0 ??0TCollisionEvent@@QAA@XZ
+// FUNCTION: SHH360 0x82768a20 ??_GTCollisionEvent@@QAAPAXI@Z
+// FUNCTION: SHH360 0x82769060 ?Reserve@?$TArray@UTCollisionSound@@@@QAAXH@Z
+// FUNCTION: SHH360 0x82769078 ??$DestroyOpt@PAUTCollisionEvent@@@detail@opt@@YAXPAUTCollisionEvent@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x827694b0 ?AddAndGet@?$TArray@UTCollisionSound@@@@QAAAAUTCollisionSound@@ABU2@@Z
+// FUNCTION: SHH360 0x82769780 ??0TCollisionMaterial@@QAA@XZ
+// FUNCTION: SHH360 0x82769818 ??_GTCollisionMaterial@@QAAPAXI@Z
+// FUNCTION: SHH360 0x827699d8 ??$DestroyOpt@PAUTCollisionMaterial@@@detail@opt@@YAXPAUTCollisionMaterial@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82769a30 ??$XML_SerializationDelegate@UTCollisionSound@@@@YAXAAUTCollisionSound@@AAUTXMLPropertyFormatter@@@Z
+// FUNCTION: SHH360 0x82769a90 ??0TCollisionEvent@@QAA@ABU0@@Z
+// FUNCTION: SHH360 0x82769b08 ??4TCollisionEvent@@QAAAAU0@ABU0@@Z
+// FUNCTION: SHH360 0x82769b50 ??$placement_new@UTCollisionEvent@@U1@@@YAPAUTCollisionEvent@@PAXABU0@@Z
+// FUNCTION: SHH360 0x8276a078 ??$XML_ElementList@UTCollisionSound@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTCollisionSound@@@@H@Z
+// FUNCTION: SHH360 0x8276a268 ??$UninitializedCopyOpt@PAUTCollisionEvent@@PAU1@@detail@opt@@YAXPAUTCollisionEvent@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x8276a610 ??1TCollisionSoundEntry@@QAA@XZ
+// FUNCTION: SHH360 0x8276a678 ??$Move@PAUTCollisionEvent@@PAU1@@opt@@YAXPAUTCollisionEvent@@00@Z
+// FUNCTION: SHH360 0x8276a6a8 ??0TCollisionSoundEntry@@QAA@ABUTString@@@Z
+// FUNCTION: SHH360 0x8276a8a8 ??_GTCollisionSoundEntry@@QAAPAXI@Z
+// FUNCTION: SHH360 0x8276a908 ??$XML_SerializationDelegate@UTCollisionEvent@@@@YAXAAUTCollisionEvent@@AAUTXMLPropertyFormatter@@@Z
+// FUNCTION: SHH360 0x8276aef0 ??$XML_ElementList@UTCollisionEvent@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTCollisionEvent@@@@H@Z
+// FUNCTION: SHH360 0x8276b0c8 ?Reserve@?$TArray@UTCollisionEvent@@@@QAAXH@Z
+// FUNCTION: SHH360 0x8276b3b8 ?AddAndGet@?$TArray@UTCollisionEvent@@@@QAAAAUTCollisionEvent@@ABU2@@Z
+// FUNCTION: SHH360 0x8276b898 ??0TCollisionMaterial@@QAA@ABU0@@Z
+// FUNCTION: SHH360 0x8276b928 ??4TCollisionMaterial@@QAAAAU0@ABU0@@Z
+// FUNCTION: SHH360 0x8276b970 ??$placement_new@UTCollisionMaterial@@U1@@@YAPAUTCollisionMaterial@@PAXABU0@@Z
+// FUNCTION: SHH360 0x8276b9f0 ??$XML_SerializationDelegate@UTCollisionMaterial@@@@YAXAAUTCollisionMaterial@@AAUTXMLPropertyFormatter@@@Z
+// FUNCTION: SHH360 0x8276bb30 ??$UninitializedCopyOpt@PAUTCollisionMaterial@@PAU1@@detail@opt@@YAXPAUTCollisionMaterial@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x8276bdf8 ??$XML_ElementList@UTCollisionMaterial@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTCollisionMaterial@@@@H@Z
+// FUNCTION: SHH360 0x8276bf50 ??$Move@PAUTCollisionMaterial@@PAU1@@opt@@YAXPAUTCollisionMaterial@@00@Z
+// FUNCTION: SHH360 0x8276c278 ?Reserve@?$TArray@UTCollisionMaterial@@@@QAAXH@Z
+// FUNCTION: SHH360 0x8276c4e0 ?AddAndGet@?$TArray@UTCollisionMaterial@@@@QAAAAUTCollisionMaterial@@ABU2@@Z
+// FUNCTION: SHH360 0x8276c790 ??$Serialize@UTCollisionSoundEntry@@@TXMLPropertyBinaryStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTCollisionSoundEntry@@AAUTArchive@@@Z
+// FUNCTION: SHH360 0x8276c898 ??$Serialize@UTCollisionSoundEntry@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTCollisionSoundEntry@@AAUTArchive@@@Z
+// FUNCTION: SHH360 0x8276c8b8 ??$Deserialize@UTCollisionSoundEntry@@@TXMLPropertyTextStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTCollisionSoundEntry@@PBUTXMLPropNodeLink@@@Z

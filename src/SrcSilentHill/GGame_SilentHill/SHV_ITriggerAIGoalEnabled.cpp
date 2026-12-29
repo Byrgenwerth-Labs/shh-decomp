@@ -196,11 +196,11 @@ template void TArray<ITriggerAIGoalEnabled::TGoalSwitch>::MoveToNewBuffer();
 template void TArray<ITriggerAIGoalEnabled::TGoalSwitch>::SetAllocLength(int);
 // FUNCTION: SHH 0x10e377d0 ?Allocate@?$TArray@UTGoalSwitch@ITriggerAIGoalEnabled@@@@CAPAUTGoalSwitch@ITriggerAIGoalEnabled@@H@Z // FUNCTION: SHH360 0x82b311d0
 template ITriggerAIGoalEnabled::TGoalSwitch* TArray<ITriggerAIGoalEnabled::TGoalSwitch>::Allocate(int);
-// FUNCTION: SHH 0x10e37820 ?CreateInstance@?$TScriptDefTemplate@UITriggerAIGoalEnabled@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x82b30ee0
+// FUNCTION: SHH 0x10e37820 ?CreateInstance@?$TScriptDefTemplate@UITriggerAIGoalEnabled@@@@UAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82b30ee0
 template IInstance* TScriptDefTemplate<ITriggerAIGoalEnabled>::CreateInstance();
 // FUNCTION: SHH 0x10e379a0 ?GetTypeInfo@?$TScriptDefTemplate@UITriggerAIGoalEnabled@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82b31258
 template TTypeInfoPrim TScriptDefTemplate<ITriggerAIGoalEnabled>::GetTypeInfo();
-// FUNCTION: SHH 0x10e379d0 ?CreateDefaultInstance@?$TScriptDefTemplate@UITriggerAIGoalEnabled@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82b31b38
+// FUNCTION: SHH 0x10e379d0 ?CreateDefaultInstance@?$TScriptDefTemplate@UITriggerAIGoalEnabled@@@@MAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82b31b38
 template IInstance* TScriptDefTemplate<ITriggerAIGoalEnabled>::CreateDefaultInstance();
 
 // FUNCTION: SHH 0x10e35d90 ?GetTypeInfo@ITriggerAIGoalEnabled@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82b319e8
@@ -208,3 +208,30 @@ template IInstance* TScriptDefTemplate<ITriggerAIGoalEnabled>::CreateDefaultInst
 // FUNCTION: SHH 0x10e35e50 ?GetParentTypeInfo@ITriggerAIGoalEnabled@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82b31ab0
 // FUNCTION: SHH 0x10e35e80 ?GetTypeName@ITriggerAIGoalEnabled@@UAEPBDXZ // FUNCTION: SHH360 0x82b319d0
 // FUNCTION: SHH 0x10e35ea0 ?IsEditorType@ITriggerAIGoalEnabled@@UBE_NXZ // FUNCTION: SHH360 0x82b319e0
+
+// FUNCTION: SHH360 0x82b30d80 ?GetGoalMgr@TAI@@QBAPAUTAIGoalMgr@@XZ
+// FUNCTION: SHH360 0x82b30d88 ??1?$TScriptDefTemplate@UITriggerAIGoalEnabled@@@@UAA@XZ
+// FUNCTION: SHH360 0x82b30e88 ??0?$TScriptDefTemplate@UITriggerAIGoalEnabled@@@@QAA@PBD0IH@Z
+// FUNCTION: SHH360 0x82b30ed0 ?GetRTTIName@ITriggerAIGoalEnabled@@SAPBDXZ
+// FUNCTION: SHH360 0x82b31080 ?Length@?$TArray@UTGoalSwitch@ITriggerAIGoalEnabled@@@@QBAHXZ
+// FUNCTION: SHH360 0x82b31088 ?Begin@?$TArray@UTGoalSwitch@ITriggerAIGoalEnabled@@@@QAAPAUTGoalSwitch@ITriggerAIGoalEnabled@@XZ
+// FUNCTION: SHH360 0x82b31090 ?End@?$TArray@UTGoalSwitch@ITriggerAIGoalEnabled@@@@QAAPAUTGoalSwitch@ITriggerAIGoalEnabled@@XZ
+// FUNCTION: SHH360 0x82b311b8 ??$DestroyOpt@PAUTGoalSwitch@ITriggerAIGoalEnabled@@@detail@opt@@YAXPAUTGoalSwitch@ITriggerAIGoalEnabled@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82b311c0 ?IsPtrType@?$type_utils@UTGoalSwitch@ITriggerAIGoalEnabled@@@@SA_NXZ
+// FUNCTION: SHH360 0x82b311c8 ?IsInGlobalHeap@?$type_utils@UTGoalSwitch@ITriggerAIGoalEnabled@@@@SA_NABUTGoalSwitch@ITriggerAIGoalEnabled@@@Z
+// FUNCTION: SHH360 0x82b311f8 ??$placement_new@UTGoalSwitch@ITriggerAIGoalEnabled@@U12@@@YAPAUTGoalSwitch@ITriggerAIGoalEnabled@@PAXABU01@@Z
+// FUNCTION: SHH360 0x82b31220 ?GetRTTI@ITriggerAIGoalEnabled@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82b31290 ??A?$TArray@UTGoalSwitch@ITriggerAIGoalEnabled@@@@QAAAAUTGoalSwitch@ITriggerAIGoalEnabled@@H@Z
+// FUNCTION: SHH360 0x82b31298 ??$Destroy@PAUTGoalSwitch@ITriggerAIGoalEnabled@@@opt@@YAXPAUTGoalSwitch@ITriggerAIGoalEnabled@@0@Z
+// FUNCTION: SHH360 0x82b31350 ??$UninitializedCopyOpt@PAUTGoalSwitch@ITriggerAIGoalEnabled@@PAU12@@detail@opt@@YAXPAUTGoalSwitch@ITriggerAIGoalEnabled@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82b31388 ??$MoveOpt@PAUTGoalSwitch@ITriggerAIGoalEnabled@@PAU12@@detail@opt@@YAXPAUTGoalSwitch@ITriggerAIGoalEnabled@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82b316d8 ??$UninitializedCopy@PAUTGoalSwitch@ITriggerAIGoalEnabled@@PAU12@@opt@@YAXPAUTGoalSwitch@ITriggerAIGoalEnabled@@00@Z
+// FUNCTION: SHH360 0x82b31718 ??$Move@PAUTGoalSwitch@ITriggerAIGoalEnabled@@PAU12@@opt@@YAXPAUTGoalSwitch@ITriggerAIGoalEnabled@@00@Z
+// FUNCTION: SHH360 0x82b31c30 ??1?$TPropertyTemplateBase@U?$TProperty_GroupList@UTGoalSwitch@ITriggerAIGoalEnabled@@@@UTGoalSwitch@ITriggerAIGoalEnabled@@UTProperty_GroupInterface@@PAU23@@@UAA@XZ
+// FUNCTION: SHH360 0x82b31c88 ??0?$TPropertyTemplateBase@U?$TProperty_GroupList@UTGoalSwitch@ITriggerAIGoalEnabled@@@@UTGoalSwitch@ITriggerAIGoalEnabled@@UTProperty_GroupInterface@@PAU23@@@QAA@XZ
+// FUNCTION: SHH360 0x82b31ea0 ?GetRTTIName@?$TProperty_GroupList@UTGoalSwitch@ITriggerAIGoalEnabled@@@@SAPBDXZ
+// FUNCTION: SHH360 0x82b31f30 ?GetRTTI@?$TProperty_GroupList@UTGoalSwitch@ITriggerAIGoalEnabled@@@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82b32350 ??0?$TProperty_GroupList@UTGoalSwitch@ITriggerAIGoalEnabled@@@@QAA@PBDH@Z
+// FUNCTION: SHH360 0x82b32758 ??0?$TProperty_GroupList@UTGoalSwitch@ITriggerAIGoalEnabled@@@@QAA@XZ
+// FUNCTION: SHH360 0x82b32908 ?SlayEd_Init@ITriggerAIGoalEnabled@@QAAXXZ
+// FUNCTION: SHH360 0x82b32ce8 ??$Prop_AddGrpList_@UTGoalSwitch@ITriggerAIGoalEnabled@@@TScriptDef@@QAAPAUTProperty@@PBDAAU?$TArray@UTGoalSwitch@ITriggerAIGoalEnabled@@@@FG0H@Z

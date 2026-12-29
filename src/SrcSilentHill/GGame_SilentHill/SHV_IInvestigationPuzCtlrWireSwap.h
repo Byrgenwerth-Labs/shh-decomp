@@ -184,7 +184,11 @@ struct IInvestigationPuzzle_WireSwap : public IInvestigationPuzzleController
 	virtual bool DoesThisInputCauseAction(TInvestigationInputEnum input);
 	virtual void ActionStart();
 	virtual bool ActionTick(float elapsed);
+#ifdef _XBOX
+	bool IsCursorInBounds(IInvestigationFocusPoint* pFocusPoint);
+#else
 	virtual bool IsCursorInBounds(IInvestigationFocusPoint* pFocusPoint);
+#endif
 	enum EWireSwapMoveState
 	{
 		MOVE_STATE_DISPLAY_INVITE = 0,
@@ -226,7 +230,11 @@ struct IInvestigationPuzzle_WireUnhide : public IEntity
 	IInvestigationPuzzle_WireUnhide();
 	virtual void Trigger();
 	virtual void Prop_Serialize();
+#ifdef _XBOX
+	void SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList);
+#else
 	virtual void SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList);
+#endif
 	IInstancePtr<IInvestigationPuzzle_WireSwap> m_pPuzController;
 	int m_nWireIdx;
 };

@@ -165,7 +165,11 @@ struct ITriggerMulti : public ITrigger
 	ITriggerMulti() {} // itrigger.h:195
 	virtual ~ITriggerMulti() {} // override, itrigger.h:196
 	virtual void Trigger(); // override, itrigger.cpp:712
+#ifdef _XBOX
+	void SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList);
+#else
 	virtual void SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList); // itrigger.cpp:722
+#endif
 };
 
 struct ITriggerVisible : public ITrigger
@@ -192,7 +196,11 @@ public:
 	virtual ~ITriggerVisible(); // override, itrigger.cpp:1250
 	virtual void Tick(const TGTickParams& params); // override, itrigger.cpp:1255
 	virtual void Prop_Serialize(); // override, itrigger.cpp:1425
+#ifdef _XBOX
+	void SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList);
+#else
 	virtual void SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList); // itrigger.cpp:1439
+#endif
 };
 
 struct ITriggerAnimChanger : public ITrigger
@@ -203,7 +211,11 @@ struct ITriggerAnimChanger : public ITrigger
 	virtual void TriggerObject(IObject* pObj); // override, itrigger.cpp:1510
 	ITriggerAnimChanger(); // itrigger.cpp:1472
 	virtual ~ITriggerAnimChanger(); // override, itrigger.cpp:1477
+#ifdef _XBOX
+	void SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList);
+#else
 	virtual void SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList); // itrigger.cpp:1480
+#endif
 	virtual void GatherSequences(TSequenceUsageTracker* pSequences); // override, itrigger.cpp:1487
 	virtual void Prop_Serialize(); // override, itrigger.cpp:1502
 };
@@ -222,7 +234,11 @@ public:
 	virtual void Prop_Serialize(); // override, itrigger.cpp:1552
 	virtual void Trigger(); // override, itrigger.cpp:1561
 	virtual void UnTrigger(); // override, itrigger.cpp:1601
+#ifdef _XBOX
+	void SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList);
+#else
 	virtual void SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList); // itrigger.cpp:1631
+#endif
 	virtual bool GetDebugWatchInfo(TArray<TWatchText>& dList, unsigned int mode, TVector& worldOrigin); // override, itrigger.cpp:1639
 	virtual bool SerializeSaveGame(TArchive& aArchive); // override, itrigger.cpp:1661
 	virtual bool SerializePersistentData(TArchive& aArchive); // override, itrigger.cpp:1671
@@ -246,7 +262,11 @@ struct ITriggerCinematics : public IEntity
 	virtual ~ITriggerCinematics(); // override, itrigger.cpp:1775
 	virtual void Prop_Serialize(); // override, itrigger.cpp:1779
 	virtual void Serialize(TArchive& aArchive); // override, itrigger.cpp:1786
+#ifdef _XBOX
+	void SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList);
+#else
 	virtual void SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList); // itrigger.cpp:1811
+#endif
 	virtual void Trigger(); // override, itrigger.cpp:1829
 private:
 	void DoTrigger(const TCinematicTriggerData& aData, int nObjectIndex); // itrigger.cpp:1840

@@ -256,3 +256,26 @@ inline void TGMMeshSpec::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SH
 		f.XML_Attr("MeshName", strMeshName);
 	}
 }
+
+// FUNCTION: SHH360 0x82523e58 ??0TRndMeshEntry@@QAA@XZ
+// FUNCTION: SHH360 0x82524210 ?Length@?$TArray@UTRndMeshEntry@@@@QBAHXZ
+// FUNCTION: SHH360 0x82524218 ?IsPtrType@?$type_utils@UTRndMeshEntry@@@@SA_NXZ
+// FUNCTION: SHH360 0x82524220 ?IsInGlobalHeap@?$type_utils@UTRndMeshEntry@@@@SA_NABUTRndMeshEntry@@@Z
+// FUNCTION: SHH360 0x82524228 ?Begin@?$TArray@UTRndMeshEntry@@@@QAAPAUTRndMeshEntry@@XZ
+// FUNCTION: SHH360 0x82524230 ?End@?$TArray@UTRndMeshEntry@@@@QAAPAUTRndMeshEntry@@XZ
+// FUNCTION: SHH360 0x825242f8 ??$XML_SerializationDelegate@UTChunkSetupProperties@ChunkSystem@@@@YAXAAUTChunkSetupProperties@ChunkSystem@@AAUTXMLPropertyFormatter@@@Z
+// FUNCTION: SHH360 0x82524300 ??_GTRndMeshEntry@@QAAPAXI@Z
+// FUNCTION: SHH360 0x82524350 ??4TRndMeshEntry@@QAAAAU0@ABU0@@Z
+// FUNCTION: SHH360 0x825243a0 ??$placement_new@UTRndMeshEntry@@U1@@@YAPAUTRndMeshEntry@@PAXABU0@@Z
+// FUNCTION: SHH360 0x825243d8 ??A?$TArray@UTRndMeshEntry@@@@QAAAAUTRndMeshEntry@@H@Z
+// FUNCTION: SHH360 0x825243e0 ??$XML_Element@UTChunkSetupProperties@ChunkSystem@@@TXMLPropertyTextStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTChunkSetupProperties@ChunkSystem@@11@Z
+// FUNCTION: SHH360 0x82524438 ??$XML_Element@UTChunkSetupProperties@ChunkSystem@@@TXMLPropertyBinaryStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTChunkSetupProperties@ChunkSystem@@11@Z
+// FUNCTION: SHH360 0x82524440 ??$XML_Element@UTChunkSetupProperties@ChunkSystem@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTChunkSetupProperties@ChunkSystem@@11@Z
+// FUNCTION: SHH360 0x82524448 ??$DestroyOpt@PAUTRndMeshEntry@@@detail@opt@@YAXPAUTRndMeshEntry@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82524498 ??$UninitializedCopyOpt@PAUTRndMeshEntry@@PAU1@@detail@opt@@YAXPAUTRndMeshEntry@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x825244e0 ??$MoveOpt@PAUTRndMeshEntry@@PAU1@@detail@opt@@YAXPAUTRndMeshEntry@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x825245c8 ??$UninitializedCopy@PAUTRndMeshEntry@@PAU1@@opt@@YAXPAUTRndMeshEntry@@00@Z
+// FUNCTION: SHH360 0x825258b0 ??$XML_SerializationDelegate@UTGMMeshSpec@@@@YAXAAUTGMMeshSpec@@AAUTXMLPropertyFormatter@@@Z
+// FUNCTION: SHH360 0x825258b8 ??$XML_Element@UTGMMeshSpec@@@TXMLPropertyTextStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTGMMeshSpec@@11@Z
+// FUNCTION: SHH360 0x82525910 ??$XML_Element@UTGMMeshSpec@@@TXMLPropertyBinaryStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTGMMeshSpec@@11@Z
+// FUNCTION: SHH360 0x82525ac8 ??$XML_Element@UTGMMeshSpec@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTGMMeshSpec@@11@Z

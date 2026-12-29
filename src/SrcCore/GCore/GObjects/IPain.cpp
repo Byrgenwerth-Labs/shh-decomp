@@ -284,7 +284,7 @@ void IPain::Event_Delete() // FUNCTION: SHH 0x104d60a0 // FUNCTION: SHH360 0x825
 	IObject::Event_Delete();
 }
 
-void IPain::Event_Touch(const TEventParams_Touch& params) // FUNCTION: SHH 0x104d60c0 // STUB: SHH360 0x825075c8
+void IPain::Event_Touch(const TEventParams_Touch& params) // FUNCTION: SHH 0x104d60c0 // FUNCTION: SHH360 0x825075c8
 {
 	ICharacter* pChar = rtti_cast<ICharacter>(params.m_pObject);
 	if (!pChar)
@@ -325,7 +325,7 @@ void IPain::Event_Touch(const TEventParams_Touch& params) // FUNCTION: SHH 0x104
 	m_dDamaging.Add(data);
 }
 
-void IPain::Event_UnTouch(const TEventParams_UnTouch& params) // FUNCTION: SHH 0x104d6300 // STUB: SHH360 0x82506e18
+void IPain::Event_UnTouch(const TEventParams_UnTouch& params) // FUNCTION: SHH 0x104d6300 // FUNCTION: SHH360 0x82506e18
 {
 	if (m_damageMode == DAMAGEMODE_INSTANTATTACK)
 		return;
@@ -377,9 +377,9 @@ float IPain::Multisample(IObject* pObject, int handle) // FUNCTION: SHH 0x104d67
 
 // FUNCTION: SHH 0x104d6fb0 ??_EIPain@@UAEPAXI@Z // FUNCTION: SHH360 0x825070c8
 
-// FUNCTION: SHH 0x104d7bc0 ?CreateInstance@?$TScriptDefTemplate@UIPain@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x82505868
+// FUNCTION: SHH 0x104d7bc0 ?CreateInstance@?$TScriptDefTemplate@UIPain@@@@UAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82505868
 // FUNCTION: SHH 0x104d7d40 ?GetTypeInfo@?$TScriptDefTemplate@UIPain@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82505bf8
-// FUNCTION: SHH 0x104d7d70 ?CreateDefaultInstance@?$TScriptDefTemplate@UIPain@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82506f28
+// FUNCTION: SHH 0x104d7d70 ?CreateDefaultInstance@?$TScriptDefTemplate@UIPain@@@@MAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82506f28
 // FUNCTION: SHH 0x104d7f10 ??_G?$TScriptDefTemplate@UIPain@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82505940
 
 // FUNCTION: SHH 0x104d6ff0 ??0?$TArray@UTTrackObject@IPain@@@@QAE@XZ // FUNCTION: SHH360 0x82505990
@@ -410,3 +410,23 @@ template void TArray<IPain::TTrackObject>::SetAllocLength(int);
 template IPain::TTrackObject* TArray<IPain::TTrackObject>::Allocate(int);
 // FUNCTION: SHH 0x104d7490 ??$Prop_AddInstPtrList@UICharacter@@@TScriptDef@@QAEPAUTProperty@@PBDAAU?$TArray@U?$IInstancePtr@UICharacter@@@@@@FG@Z // FUNCTION: SHH360 0x82507248
 template TProperty* TScriptDef::Prop_AddInstPtrList<ICharacter>(const char*, TArray<IInstancePtr<ICharacter> >&, short, unsigned short);
+
+// FUNCTION: SHH360 0x82505670 ??1?$TScriptDefTemplate@UIPain@@@@UAA@XZ
+// FUNCTION: SHH360 0x82505810 ??0?$TScriptDefTemplate@UIPain@@@@QAA@PBD0IH@Z
+// FUNCTION: SHH360 0x82505858 ?GetRTTIName@IPain@@SAPBDXZ
+// FUNCTION: SHH360 0x82505a08 ?Length@?$TArray@UTTrackObject@IPain@@@@QBAHXZ
+// FUNCTION: SHH360 0x82505a10 ?IsPtrType@?$type_utils@UTTrackObject@IPain@@@@SA_NXZ
+// FUNCTION: SHH360 0x82505a18 ?IsInGlobalHeap@?$type_utils@UTTrackObject@IPain@@@@SA_NABUTTrackObject@IPain@@@Z
+// FUNCTION: SHH360 0x82505a20 ?Begin@?$TArray@UTTrackObject@IPain@@@@QAAPAUTTrackObject@IPain@@XZ
+// FUNCTION: SHH360 0x82505a28 ?End@?$TArray@UTTrackObject@IPain@@@@QAAPAUTTrackObject@IPain@@XZ
+// FUNCTION: SHH360 0x82505ac8 ??$Prop_AddGrp__@UTCollisionBound@@UTScriptDef@@@TPropertySystem@@IAAPAUTProperty@@PBDAAUTCollisionBound@@G0H@Z
+// FUNCTION: SHH360 0x82505b80 ??$DestroyOpt@PAUTTrackObject@IPain@@@detail@opt@@YAXPAUTTrackObject@IPain@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82505b88 ??$placement_new@UTTrackObject@IPain@@U12@@@YAPAUTTrackObject@IPain@@PAXABU01@@Z
+// FUNCTION: SHH360 0x82505bc0 ?GetRTTI@IPain@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82505c30 ??A?$TArray@UTTrackObject@IPain@@@@QAAAAUTTrackObject@IPain@@H@Z
+// FUNCTION: SHH360 0x82505c38 ??$Prop_AddGrp_@UTCollisionBound@@@TScriptDef@@QAAPAUTProperty@@PBDAAUTCollisionBound@@G0H@Z
+// FUNCTION: SHH360 0x82505c48 ??$Destroy@PAUTTrackObject@IPain@@@opt@@YAXPAUTTrackObject@IPain@@0@Z
+// FUNCTION: SHH360 0x82505c50 ??$UninitializedCopyOpt@PAUTTrackObject@IPain@@PAU12@@detail@opt@@YAXPAUTTrackObject@IPain@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82505c98 ??$MoveOpt@PAUTTrackObject@IPain@@PAU12@@detail@opt@@YAXPAUTTrackObject@IPain@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82506260 ??$UninitializedCopy@PAUTTrackObject@IPain@@PAU12@@opt@@YAXPAUTTrackObject@IPain@@00@Z
+// FUNCTION: SHH360 0x825062b0 ??$Move@PAUTTrackObject@IPain@@PAU12@@opt@@YAXPAUTTrackObject@IPain@@00@Z

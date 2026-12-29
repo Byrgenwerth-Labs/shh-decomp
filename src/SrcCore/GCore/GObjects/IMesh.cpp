@@ -845,11 +845,11 @@ template void TArray<TGMMesh*>::SetAllocLength(int);
 template TGMMesh** TArray<TGMMesh*>::Allocate(int);
 // FUNCTION: SHH 0x10428290 ?Erase@?$TArray@PAUTGMMesh@@@@QAEXPAPAUTGMMesh@@0@Z // FUNCTION: SHH360 0x8248b4b0
 template void TArray<TGMMesh*>::Erase(TGMMesh**, TGMMesh**);
-// FUNCTION: SHH 0x10429040 ?CreateInstance@?$TScriptDefTemplate@UIMesh@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x82489078
+// FUNCTION: SHH 0x10429040 ?CreateInstance@?$TScriptDefTemplate@UIMesh@@@@UAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82489078
 template IInstance* TScriptDefTemplate<IMesh>::CreateInstance();
 // FUNCTION: SHH 0x104291c0 ?GetTypeInfo@?$TScriptDefTemplate@UIMesh@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x8248b2f8
 template TTypeInfoPrim TScriptDefTemplate<IMesh>::GetTypeInfo();
-// FUNCTION: SHH 0x104291f0 ?CreateDefaultInstance@?$TScriptDefTemplate@UIMesh@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x8248f2d8
+// FUNCTION: SHH 0x104291f0 ?CreateDefaultInstance@?$TScriptDefTemplate@UIMesh@@@@MAEPAUIInstance@@XZ // FUNCTION: SHH360 0x8248f2d8
 template IInstance* TScriptDefTemplate<IMesh>::CreateDefaultInstance();
 // FUNCTION: SHH 0x104293e0 ??0?$TArray@PAUTPropertiesBaseContainer@mesh@@@@QAE@XZ // FUNCTION: SHH360 0x82489320
 template TArray<mesh::TPropertiesBaseContainer*>::TArray();
@@ -1640,11 +1640,11 @@ template void TArray<IMeshVariationManager::TXML::TMesh::TVariation>::Reset();
 template void TArray<IMeshVariationManager::TXML::TMesh::TVariation>::Add<IMeshVariationManager::TXML::TMesh::TVariation const*>(IMeshVariationManager::TXML::TMesh::TVariation const*, IMeshVariationManager::TXML::TMesh::TVariation const*);
 // FUNCTION: SHH 0x10428e60 ??$MoveOpt@PAUTVariation@TMesh@TXML@IMeshVariationManager@@PAU1234@@detail@opt@@YAXPAUTVariation@TMesh@TXML@IMeshVariationManager@@00U?$IsPODTag@$0A@@01@@Z // FUNCTION: SHH360 0x824900b0
 // FUNCTION: SHH 0x10428f20 ??$MoveOpt@PAUTMesh@TXML@IMeshVariationManager@@PAU123@@detail@opt@@YAXPAUTMesh@TXML@IMeshVariationManager@@00U?$IsPODTag@$0A@@01@@Z // FUNCTION: SHH360 0x824915b8
-// FUNCTION: SHH 0x10429690 ?CreateInstance@?$TScriptDefTemplate@UIMeshVariationManager@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x824891a8
+// FUNCTION: SHH 0x10429690 ?CreateInstance@?$TScriptDefTemplate@UIMeshVariationManager@@@@UAEPAUIInstance@@XZ // FUNCTION: SHH360 0x824891a8
 template IInstance* TScriptDefTemplate<IMeshVariationManager>::CreateInstance();
 // FUNCTION: SHH 0x10429810 ?GetTypeInfo@?$TScriptDefTemplate@UIMeshVariationManager@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x8248b330
 template TTypeInfoPrim TScriptDefTemplate<IMeshVariationManager>::GetTypeInfo();
-// FUNCTION: SHH 0x10429840 ?CreateDefaultInstance@?$TScriptDefTemplate@UIMeshVariationManager@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82490450
+// FUNCTION: SHH 0x10429840 ?CreateDefaultInstance@?$TScriptDefTemplate@UIMeshVariationManager@@@@MAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82490450
 template IInstance* TScriptDefTemplate<IMeshVariationManager>::CreateDefaultInstance();
 // FUNCTION: SHH 0x10424060 ??_G?$TArray@UTMesh@TXML@IMeshVariationManager@@@@UAEPAXI@Z // FUNCTION: SHH360 0x8248ff20
 // FUNCTION: SHH 0x10424580 ??_E?$TArray@UTVariation@TMesh@TXML@IMeshVariationManager@@@@UAEPAXI@Z // FUNCTION: SHH360 0x8248f500
@@ -1889,3 +1889,105 @@ bool IMesh::GetDebugWatchInfo(TArray<TWatchText>& dList, unsigned int mode, TVec
 	return status;
 }
 // FUNCTION: SHH 0x10420140 static ValidateName
+
+// FUNCTION: SHH360 0x82488330 ?Get_FadeOpacity@IObject@@QAAMXZ
+// FUNCTION: SHH360 0x82488408 ?GetDamageThreshold@TBreakController@ChunkSystem@@QBAMXZ
+// FUNCTION: SHH360 0x82488418 ?IsFixed@IBreakable@@QBA_NXZ
+// FUNCTION: SHH360 0x82488420 ?EnableHiResSunLighting@TRndModel@@QAAXXZ
+// FUNCTION: SHH360 0x82488430 ?DisableHiResSunLighting@TRndModel@@QAAXXZ
+// FUNCTION: SHH360 0x824885a0 ??1?$TScriptDefTemplate@UIMesh@@@@UAA@XZ
+// FUNCTION: SHH360 0x82488d98 ?SlayEd_GetFlipState@IMesh@@QAA_NAA_N00@Z
+// FUNCTION: SHH360 0x82488da0 ?SlayEd_SetFlipState@IMesh@@QAAX_N00@Z
+// FUNCTION: SHH360 0x82488da8 ?SlayEd_InitPhysics@IMesh@@QAA_NXZ
+// FUNCTION: SHH360 0x82488ef0 ??1?$TScriptDefTemplate@UIMeshVariationManager@@@@UAA@XZ
+// FUNCTION: SHH360 0x82488fa8 ?InvalidateMemory@?$TResource@UTRndModel@@@@QAAXXZ
+// FUNCTION: SHH360 0x82488fc0 ?IsPtrValid@?$TResource@$$CBUTMeshCollisionData@physics@@@@QBA_NXZ
+// FUNCTION: SHH360 0x82488fe8 ?GetPtr@?$TResource@$$CBUTMeshCollisionData@physics@@@@QAAPBUTMeshCollisionData@physics@@XZ
+// FUNCTION: SHH360 0x82489028 ?GetData@?$TControllerInterface@W4TType@TBreakTrait@ChunkSystem@@U23@@@QBAPAUTBreakTrait@ChunkSystem@@XZ
+// FUNCTION: SHH360 0x82489030 ??0?$TScriptDefTemplate@UIMesh@@@@QAA@PBD0IH@Z
+// FUNCTION: SHH360 0x82489150 ??0?$TScriptDefTemplate@UIMeshVariationManager@@@@QAA@PBD0IH@Z
+// FUNCTION: SHH360 0x82489198 ?GetRTTIName@IMeshVariationManager@@SAPBDXZ
+// FUNCTION: SHH360 0x82489398 ?Length@?$TArray@UTVariation@TMesh@TXML@IMeshVariationManager@@@@QBAHXZ
+// FUNCTION: SHH360 0x82489418 ?Length@?$TArray@UTMesh@TXML@IMeshVariationManager@@@@QBAHXZ
+// FUNCTION: SHH360 0x82489498 ?Length@?$TArray@UTSubMeshLink@IMesh@@@@QBAHXZ
+// FUNCTION: SHH360 0x824894a0 ?IsPtrType@?$type_utils@UTSubMeshLink@IMesh@@@@SA_NXZ
+// FUNCTION: SHH360 0x824894a8 ?IsInGlobalHeap@?$type_utils@UTSubMeshLink@IMesh@@@@SA_NABUTSubMeshLink@IMesh@@@Z
+// FUNCTION: SHH360 0x824894b0 ?IsPtrType@?$type_utils@PAUTGMMesh@@@@SA_NXZ
+// FUNCTION: SHH360 0x824894b8 ?IsInGlobalHeap@?$type_utils@PAUTGMMesh@@@@SA_NPBUTGMMesh@@@Z
+// FUNCTION: SHH360 0x824894c0 ?Begin@?$TArray@UTVariation@TMesh@TXML@IMeshVariationManager@@@@QAAPAUTVariation@TMesh@TXML@IMeshVariationManager@@XZ
+// FUNCTION: SHH360 0x824894c8 ?End@?$TArray@UTVariation@TMesh@TXML@IMeshVariationManager@@@@QAAPAUTVariation@TMesh@TXML@IMeshVariationManager@@XZ
+// FUNCTION: SHH360 0x82489568 ?Begin@?$TArray@UTMesh@TXML@IMeshVariationManager@@@@QAAPAUTMesh@TXML@IMeshVariationManager@@XZ
+// FUNCTION: SHH360 0x82489570 ?End@?$TArray@UTMesh@TXML@IMeshVariationManager@@@@QAAPAUTMesh@TXML@IMeshVariationManager@@XZ
+// FUNCTION: SHH360 0x82489610 ?Begin@?$TArray@UTSubMeshLink@IMesh@@@@QAAPAUTSubMeshLink@IMesh@@XZ
+// FUNCTION: SHH360 0x82489618 ?End@?$TArray@UTSubMeshLink@IMesh@@@@QAAPAUTSubMeshLink@IMesh@@XZ
+// FUNCTION: SHH360 0x824896b8 ?Begin@?$TArray@PAUTGMMesh@@@@QAAPAPAUTGMMesh@@XZ
+// FUNCTION: SHH360 0x824896c0 ??$Prop_AddGrp__@UTPropertiesBase@mesh@@UTScriptDef@@@TPropertySystem@@IAAPAUTProperty@@PBDAAUTPropertiesBase@mesh@@G0H@Z
+// FUNCTION: SHH360 0x82489750 ??$Prop_AddGrp__@UTBreakController@ChunkSystem@@UTScriptDef@@@TPropertySystem@@IAAPAUTProperty@@PBDAAUTBreakController@ChunkSystem@@G0H@Z
+// FUNCTION: SHH360 0x824897e0 ??$Prop_AddGrp__@UTRigidBodyData@physics@@UTScriptDef@@@TPropertySystem@@IAAPAUTProperty@@PBDAAUTRigidBodyData@physics@@G0H@Z
+// FUNCTION: SHH360 0x82489a70 ??$DestroyOpt@PAUTSubMeshLink@IMesh@@@detail@opt@@YAXPAUTSubMeshLink@IMesh@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82489a78 ?Length@?$TArray@PAUTGMMesh@@@@QBAHXZ
+// FUNCTION: SHH360 0x82489aa8 ??$DestroyOpt@PAPAUTGMMesh@@@detail@opt@@YAXPAPAUTGMMesh@@0U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82489ab0 ?Back@?$TArray@UTVariation@TMesh@TXML@IMeshVariationManager@@@@QAAAAUTVariation@TMesh@TXML@IMeshVariationManager@@XZ
+// FUNCTION: SHH360 0x82489ac0 ?Back@?$TArray@UTMesh@TXML@IMeshVariationManager@@@@QAAAAUTMesh@TXML@IMeshVariationManager@@XZ
+// FUNCTION: SHH360 0x82489ad0 ??$UninitializedCopyOpt@PAPAUTGMMesh@@PAPAU1@@detail@opt@@YAXPAPAUTGMMesh@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82489af8 ??$Serialize@UTXML@IMeshVariationManager@@@TXMLPropertyTextStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTXML@IMeshVariationManager@@AAUTArchive@@@Z
+// FUNCTION: SHH360 0x82489b10 ?IsPtrType@?$type_utils@UTVariation@TMesh@TXML@IMeshVariationManager@@@@SA_NXZ
+// FUNCTION: SHH360 0x82489b18 ?IsInGlobalHeap@?$type_utils@UTVariation@TMesh@TXML@IMeshVariationManager@@@@SA_NABUTVariation@TMesh@TXML@IMeshVariationManager@@@Z
+// FUNCTION: SHH360 0x82489b20 ?IsPtrType@?$type_utils@UTMesh@TXML@IMeshVariationManager@@@@SA_NXZ
+// FUNCTION: SHH360 0x82489b28 ?IsInGlobalHeap@?$type_utils@UTMesh@TXML@IMeshVariationManager@@@@SA_NABUTMesh@TXML@IMeshVariationManager@@@Z
+// FUNCTION: SHH360 0x82489b80 ??$placement_new@UTSubMeshLink@IMesh@@U12@@@YAPAUTSubMeshLink@IMesh@@PAXABU01@@Z
+// FUNCTION: SHH360 0x82489ba8 ??$MoveOpt@PAUTGMMesh@@@detail@opt@@YAXPAPAUTGMMesh@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82489bc8 ?Begin@?$TArray@UTVariation@TMesh@TXML@IMeshVariationManager@@@@QBAPBUTVariation@TMesh@TXML@IMeshVariationManager@@XZ
+// FUNCTION: SHH360 0x82489bd0 ?End@?$TArray@UTVariation@TMesh@TXML@IMeshVariationManager@@@@QBAPBUTVariation@TMesh@TXML@IMeshVariationManager@@XZ
+// FUNCTION: SHH360 0x82489be8 ??$Deserialize@UTXML@IMeshVariationManager@@@TXMLPropertyBinaryStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTXML@IMeshVariationManager@@PBUTXMLPropNodeLink@@@Z
+// FUNCTION: SHH360 0x82489c00 ??$Deserialize@UTXML@IMeshVariationManager@@@TXMLPropertyTextStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTXML@IMeshVariationManager@@PBUTXMLPropNodeLink@@@Z
+// FUNCTION: SHH360 0x82489c18 ??$Deserialize@UTXML@IMeshVariationManager@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTXML@IMeshVariationManager@@PBUTXMLPropNodeLink@@@Z
+// FUNCTION: SHH360 0x82489d48 ?GetRTTI@IMeshVariationManager@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x8248a148 ?SlayEd_DeInitPhysics@IMesh@@QAA_NXZ
+// FUNCTION: SHH360 0x8248b368 ??A?$TArray@UTVariation@TMesh@TXML@IMeshVariationManager@@@@QAAAAUTVariation@TMesh@TXML@IMeshVariationManager@@H@Z
+// FUNCTION: SHH360 0x8248b370 ??A?$TArray@UTMesh@TXML@IMeshVariationManager@@@@QAAAAUTMesh@TXML@IMeshVariationManager@@H@Z
+// FUNCTION: SHH360 0x8248b378 ?IsEmpty@?$TArray@UTSubMeshLink@IMesh@@@@QBA_NXZ
+// FUNCTION: SHH360 0x8248b398 ??A?$TArray@UTSubMeshLink@IMesh@@@@QAAAAUTSubMeshLink@IMesh@@H@Z
+// FUNCTION: SHH360 0x8248b3a0 ??$Prop_AddGrp_@UTPropertiesBase@mesh@@@TScriptDef@@QAAPAUTProperty@@PBDAAUTPropertiesBase@mesh@@G0H@Z
+// FUNCTION: SHH360 0x8248b3a8 ??$Prop_AddGrp_@UTBreakController@ChunkSystem@@@TScriptDef@@QAAPAUTProperty@@PBDAAUTBreakController@ChunkSystem@@G0H@Z
+// FUNCTION: SHH360 0x8248b3b0 ??$Prop_AddGrp_@UTRigidBodyData@physics@@@TScriptDef@@QAAPAUTProperty@@PBDAAUTRigidBodyData@physics@@G0H@Z
+// FUNCTION: SHH360 0x8248b428 ??$Destroy@PAUTSubMeshLink@IMesh@@@opt@@YAXPAUTSubMeshLink@IMesh@@0@Z
+// FUNCTION: SHH360 0x8248b430 ?End@?$TArray@PAUTGMMesh@@@@QAAPAPAUTGMMesh@@XZ
+// FUNCTION: SHH360 0x8248b448 ??$Destroy@PAPAUTGMMesh@@@opt@@YAXPAPAUTGMMesh@@0@Z
+// FUNCTION: SHH360 0x8248b450 ??$UninitializedCopy@PAPAUTGMMesh@@PAPAU1@@opt@@YAXPAPAUTGMMesh@@00@Z
+// FUNCTION: SHH360 0x8248b478 ??$UninitializedCopyOpt@PAUTSubMeshLink@IMesh@@PAU12@@detail@opt@@YAXPAUTSubMeshLink@IMesh@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x8248b558 ??$Move@PAPAUTGMMesh@@PAPAU1@@opt@@YAXPAPAUTGMMesh@@00@Z
+// FUNCTION: SHH360 0x8248b578 ??$MoveOpt@PAUTSubMeshLink@IMesh@@PAU12@@detail@opt@@YAXPAUTSubMeshLink@IMesh@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x8248c7f0 ??$UninitializedCopy@PAUTSubMeshLink@IMesh@@PAU12@@opt@@YAXPAUTSubMeshLink@IMesh@@00@Z
+// FUNCTION: SHH360 0x8248c948 ??$Move@PAUTSubMeshLink@IMesh@@PAU12@@opt@@YAXPAUTSubMeshLink@IMesh@@00@Z
+// FUNCTION: SHH360 0x8248c988 ??0TPropertyList@mesh@@QAA@XZ
+// FUNCTION: SHH360 0x8248c9e0 ??1TPropertyList@mesh@@QAA@XZ
+// FUNCTION: SHH360 0x8248d4a0 ??_GTVariation@TMesh@TXML@IMeshVariationManager@@QAAPAXI@Z
+// FUNCTION: SHH360 0x8248d9b8 ??$DestroyOpt@PAUTVariation@TMesh@TXML@IMeshVariationManager@@@detail@opt@@YAXPAUTVariation@TMesh@TXML@IMeshVariationManager@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x8248da20 ?AddDeletableMesh@IStreamedCinematicManager@@SAXPAUTGMMesh@@@Z
+// FUNCTION: SHH360 0x8248f550 ??0TMesh@TXML@IMeshVariationManager@@QAA@XZ
+// FUNCTION: SHH360 0x8248f5f8 ??_GTMesh@TXML@IMeshVariationManager@@QAAPAXI@Z
+// FUNCTION: SHH360 0x8248f6e0 ??$DestroyOpt@PAUTMesh@TXML@IMeshVariationManager@@@detail@opt@@YAXPAUTMesh@TXML@IMeshVariationManager@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x8248f738 ??$XML_SerializationDelegate@UTVariation@TMesh@TXML@IMeshVariationManager@@@@YAXAAUTVariation@TMesh@TXML@IMeshVariationManager@@AAUTXMLPropertyFormatter@@@Z
+// FUNCTION: SHH360 0x8248f9c0 ??$XML_ElementList@UTVariation@TMesh@TXML@IMeshVariationManager@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTVariation@TMesh@TXML@IMeshVariationManager@@@@H@Z
+// FUNCTION: SHH360 0x8248fdd8 ??$placement_new@UTVariation@TMesh@TXML@IMeshVariationManager@@U1234@@@YAPAUTVariation@TMesh@TXML@IMeshVariationManager@@PAXABU0123@@Z
+// FUNCTION: SHH360 0x82490060 ??$UninitializedCopyOpt@PAUTVariation@TMesh@TXML@IMeshVariationManager@@PAU1234@@detail@opt@@YAXPAUTVariation@TMesh@TXML@IMeshVariationManager@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82490120 ??0TXML@IMeshVariationManager@@QAA@XZ
+// FUNCTION: SHH360 0x82490178 ??1TXML@IMeshVariationManager@@QAA@XZ
+// FUNCTION: SHH360 0x82490330 ??$Move@PAUTVariation@TMesh@TXML@IMeshVariationManager@@PAU1234@@opt@@YAXPAUTVariation@TMesh@TXML@IMeshVariationManager@@00@Z
+// FUNCTION: SHH360 0x82490840 ?Reserve@?$TArray@UTVariation@TMesh@TXML@IMeshVariationManager@@@@QAAXH@Z
+// FUNCTION: SHH360 0x82490cb0 ?AddAndGet@?$TArray@UTVariation@TMesh@TXML@IMeshVariationManager@@@@QAAAAUTVariation@TMesh@TXML@IMeshVariationManager@@ABU2345@@Z
+// FUNCTION: SHH360 0x82491258 ??0TMesh@TXML@IMeshVariationManager@@QAA@ABU012@@Z
+// FUNCTION: SHH360 0x824912d0 ??4TMesh@TXML@IMeshVariationManager@@QAAAAU012@ABU012@@Z
+// FUNCTION: SHH360 0x82491318 ??$placement_new@UTMesh@TXML@IMeshVariationManager@@U123@@@YAPAUTMesh@TXML@IMeshVariationManager@@PAXABU012@@Z
+// FUNCTION: SHH360 0x82491330 ?XML_Serialize@TMesh@TXML@IMeshVariationManager@@QAAXAAUTXMLPropertyFormatter@@@Z
+// FUNCTION: SHH360 0x82491398 ??$XML_SerializationDelegate@UTMesh@TXML@IMeshVariationManager@@@@YAXAAUTMesh@TXML@IMeshVariationManager@@AAUTXMLPropertyFormatter@@@Z
+// FUNCTION: SHH360 0x824914d8 ??$UninitializedCopyOpt@PAUTMesh@TXML@IMeshVariationManager@@PAU123@@detail@opt@@YAXPAUTMesh@TXML@IMeshVariationManager@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x824919f8 ??$Move@PAUTMesh@TXML@IMeshVariationManager@@PAU123@@opt@@YAXPAUTMesh@TXML@IMeshVariationManager@@00@Z
+// FUNCTION: SHH360 0x82491d00 ?Reserve@?$TArray@UTMesh@TXML@IMeshVariationManager@@@@QAAXH@Z
+// FUNCTION: SHH360 0x82491f68 ?AddAndGet@?$TArray@UTMesh@TXML@IMeshVariationManager@@@@QAAAAUTMesh@TXML@IMeshVariationManager@@ABU234@@Z
+// FUNCTION: SHH360 0x824921f8 ?XML_Serialize@TXML@IMeshVariationManager@@QAAXAAUTXMLPropertyFormatter@@@Z
+// FUNCTION: SHH360 0x82492218 ??$Serialize@UTXML@IMeshVariationManager@@@TXMLPropertyBinaryStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTXML@IMeshVariationManager@@AAUTArchive@@@Z
+// FUNCTION: SHH360 0x82492320 ??$Serialize@UTXML@IMeshVariationManager@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTXML@IMeshVariationManager@@AAUTArchive@@@Z
+// FUNCTION: SHH360 0x82492340 ??$Deserialize@UTXML@IMeshVariationManager@@@TXMLPropertyTextStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTXML@IMeshVariationManager@@PBUTXMLPropNodeLink@@@Z
+// FUNCTION: SHH360 0x82494840 ?SlayEd_Init@IMesh@@QAAXXZ

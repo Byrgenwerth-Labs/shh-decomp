@@ -143,3 +143,6 @@ bool TAIActionGotoEnemyVisiblePosition::IsActionComplete(TAI* pAI) // FUNCTION: 
 
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x10e022d0 ??_GTAIActionGotoEnemyVisiblePosition@@UAEPAXI@Z // FUNCTION: SHH360 0x82b0fbe8
+
+// FUNCTION: SHH360 0x82b0f870 ?IsPositionValid@TAISensorEnemyVisiblePosition@@QAA_NXZ
+// FUNCTION: SHH360 0x82b0f878 ?GetEnemyVisibleFromPosition@TAISensorEnemyVisiblePosition@@QAAABUTVector@@XZ

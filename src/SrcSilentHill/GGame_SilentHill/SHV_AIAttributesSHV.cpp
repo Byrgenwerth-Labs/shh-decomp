@@ -236,3 +236,9 @@ template bool TArray<EAIGoalType>::Contains(const EAIGoalType&) const;
 template bool TArray<EAIActivityType>::Contains(const EAIActivityType&) const;
 // FUNCTION: SHH 0x10e06650 ??$Prop_AddGrp__@UTGoalOverrideData@TAIAttributesSHV@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAUTGoalOverrideData@TAIAttributesSHV@@GPBDH@Z // FUNCTION: SHH360 0x82b12548
 // FUNCTION: SHH 0x10e066f0 ??$Prop_AddGrp__@UTActivityOverrideData@TAIAttributesSHV@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAUTActivityOverrideData@TAIAttributesSHV@@GPBDH@Z // FUNCTION: SHH360 0x82b125e0
+
+// FUNCTION: SHH360 0x82b12128 ??0TGoalOverrideData@TAIAttributesSHV@@QAA@XZ
+// FUNCTION: SHH360 0x82b12158 ??0TActivityOverrideData@TAIAttributesSHV@@QAA@XZ
+// FUNCTION: SHH360 0x82b12178 ??0TActionOverrideData@TAIAttributesSHV@@QAA@XZ
+// FUNCTION: SHH360 0x82b126c8 ??$Prop_AddGrp_@UTGoalOverrideData@TAIAttributesSHV@@@TScriptDef@@QAAPAUTProperty@@PBDAAUTGoalOverrideData@TAIAttributesSHV@@G0H@Z
+// FUNCTION: SHH360 0x82b126d0 ??$Prop_AddGrp_@UTActivityOverrideData@TAIAttributesSHV@@@TScriptDef@@QAAPAUTProperty@@PBDAAUTActivityOverrideData@TAIAttributesSHV@@G0H@Z

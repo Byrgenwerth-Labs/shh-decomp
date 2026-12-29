@@ -373,3 +373,6 @@ template bool THashString<unsigned int, 77>::Find(unsigned int&, const char*) co
 template THashString<unsigned int, 77>::~THashString();
 template unsigned int THashString<unsigned int, 77>::HashKey(char const*)const ;
 template void THashString<unsigned int, 77>::Clear();
+
+// FUNCTION: SHH360 0x82684ef0 ?Compare@?$THashString@I$0EN@@@QBA_NPBD0@Z
+// FUNCTION: SHH360 0x82685230 ??0?$THashAllocator@I@@QAA@H@Z

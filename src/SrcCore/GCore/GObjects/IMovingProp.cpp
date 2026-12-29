@@ -470,11 +470,16 @@ void IMovingProp::DoAction(unsigned int nAction) // FUNCTION: SHH 0x1042aee0 // 
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x1042ba20 ??_EIMovingProp@@UAEPAXI@Z // FUNCTION: SHH360 0x82495690
 // FUNCTION: SHH 0x1042be70 ??_G?$TScriptDefTemplate@UIMovingProp@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82495500
-// FUNCTION: SHH 0x1042bb20 ?CreateInstance@?$TScriptDefTemplate@UIMovingProp@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x82495330
+// FUNCTION: SHH 0x1042bb20 ?CreateInstance@?$TScriptDefTemplate@UIMovingProp@@@@UAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82495330
 template IInstance* TScriptDefTemplate<IMovingProp>::CreateInstance();
 // FUNCTION: SHH 0x1042bca0 ?GetTypeInfo@?$TScriptDefTemplate@UIMovingProp@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82495898
 template TTypeInfoPrim TScriptDefTemplate<IMovingProp>::GetTypeInfo();
-// FUNCTION: SHH 0x1042bcd0 ?CreateDefaultInstance@?$TScriptDefTemplate@UIMovingProp@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82495408
+// FUNCTION: SHH 0x1042bcd0 ?CreateDefaultInstance@?$TScriptDefTemplate@UIMovingProp@@@@MAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82495408
 template IInstance* TScriptDefTemplate<IMovingProp>::CreateDefaultInstance();
 // FUNCTION: SHH 0x1042b9a0 ?SlayEd_CanBeStreamed@IMovingProp@@UAE_NXZ // STUB: SHH360 0x824958d0
 // FUNCTION: SHH 0x1042ba60 ??$Prop_AddInstPtr@UISectorInfo@@@TScriptDef@@QAEPAUTProperty@@PBDAAU?$IInstancePtr@UISectorInfo@@@@G@Z // FUNCTION: SHH360 0x824962b0
+
+// FUNCTION: SHH360 0x82494da8 powf
+// FUNCTION: SHH360 0x82494e08 ??1?$TScriptDefTemplate@UIMovingProp@@@@UAA@XZ
+// FUNCTION: SHH360 0x824952e8 ??0?$TScriptDefTemplate@UIMovingProp@@@@QAA@PBD0IH@Z
+// FUNCTION: SHH360 0x82495550 ??$?9UIObject@@@@YA_NABU?$IInstancePtr@UIObject@@@@H@Z

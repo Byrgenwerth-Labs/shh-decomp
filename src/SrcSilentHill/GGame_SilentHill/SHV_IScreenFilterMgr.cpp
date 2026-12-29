@@ -137,3 +137,8 @@ void IScreenFilterMgr::RenderSetup(const TGTickParams& params) // FUNCTION: SHH 
 // FUNCTION: SHH 0x10edfd60 // STUB: SHH360 0x82ba2100
 // FUNCTION: SHH 0x10edfee0 // FUNCTION: SHH360 0x82ba2710
 // FUNCTION: SHH 0x10edff10 // STUB: SHH360 0x82ba21d8
+
+// FUNCTION: SHH360 0x82ba1dd8 ??1?$TScriptDefTemplate@UIScreenFilterMgr@@@@UAA@XZ
+// FUNCTION: SHH360 0x82ba1ea8 ?GetRTTIName@IScreenFilterMgr@@SAPBDXZ
+// FUNCTION: SHH360 0x82ba20b8 ??0?$TScriptDefTemplate@UIScreenFilterMgr@@@@QAA@PBD0IH@Z
+// FUNCTION: SHH360 0x82ba2348 ?GetRTTI@IScreenFilterMgr@@SA?AUTTypeInfoPrim@@XZ

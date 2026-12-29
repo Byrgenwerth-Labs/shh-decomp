@@ -553,9 +553,9 @@ void TMaterialBlendMesh::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH
 // FUNCTION: SHH 0x102af810 ??$Add@PBQAUTRndRenderable@@@?$TArray@PAUTRndRenderable@@@@QAEXPBQAUTRndRenderable@@0@Z // FUNCTION: SHH360 0x8238cdb8
 // FUNCTION: SHH 0x102af850 ?SetAllocLength@?$TArray@UTMaterialBlendMesh@@@@QAEXH@Z // FUNCTION: SHH360 0x8238efa8
 // FUNCTION: SHH 0x102afa10 ?Allocate@?$TArray@UTMaterialBlendMesh@@@@CAPAUTMaterialBlendMesh@@H@Z // FUNCTION: SHH360 0x8238ba30
-// FUNCTION: SHH 0x102afc00 ?CreateInstance@?$TScriptDefTemplate@UIMaterialBlendControl@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x8238b558
+// FUNCTION: SHH 0x102afc00 ?CreateInstance@?$TScriptDefTemplate@UIMaterialBlendControl@@@@UAEPAUIInstance@@XZ // FUNCTION: SHH360 0x8238b558
 // FUNCTION: SHH 0x102afd80 ?GetTypeInfo@?$TScriptDefTemplate@UIMaterialBlendControl@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x8238ba90
-// FUNCTION: SHH 0x102afdb0 ?CreateDefaultInstance@?$TScriptDefTemplate@UIMaterialBlendControl@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x8238e7a8
+// FUNCTION: SHH 0x102afdb0 ?CreateDefaultInstance@?$TScriptDefTemplate@UIMaterialBlendControl@@@@MAEPAUIInstance@@XZ // FUNCTION: SHH360 0x8238e7a8
 
 template IInstancePtr<IMesh>::~IInstancePtr();
 template TArray<TRndRenderable*>::TArray();
@@ -661,3 +661,51 @@ template void opt::detail::MoveOpt(TMaterialBlendMesh*, TMaterialBlendMesh*, TMa
 
 // FUNCTION: SHH 0x102ae850 ??_E?$TPropertyTemplateBase@U?$TProperty_GroupList@UTMaterialBlendMesh@@@@UTMaterialBlendMesh@@UTProperty_GroupInterface@@PAU2@@@UAEPAXI@Z // FUNCTION: SHH360 0x8238d2f8
 // FUNCTION: SHH 0x102acc70 ??_GTRndVisualHint_Lerp@@UAEPAXI@Z // FUNCTION: SHH360 0x8238b3c0
+
+// FUNCTION: SHH360 0x8238b2a0 ??0TRndVisualHint_Lerp@@QAA@M@Z
+// FUNCTION: SHH360 0x8238b2d0 ??0TRndVisualHint_Lerp@@QAA@PAU0@@Z
+// FUNCTION: SHH360 0x8238b310 ??1TRndVisualHint_Lerp@@UAA@XZ
+// FUNCTION: SHH360 0x8238b320 ??2TRndVisualHint_Lerp@@SAPAXI@Z
+// FUNCTION: SHH360 0x8238b328 ??3TRndVisualHint_Lerp@@SAXPAX@Z
+// FUNCTION: SHH360 0x8238b470 ?GetName@TRndMesh@@QBAPBDXZ
+// FUNCTION: SHH360 0x8238b478 ??1?$TScriptDefTemplate@UIMaterialBlendControl@@@@UAA@XZ
+// FUNCTION: SHH360 0x8238b500 ??0?$TScriptDefTemplate@UIMaterialBlendControl@@@@QAA@PBD0IH@Z
+// FUNCTION: SHH360 0x8238b548 ?GetRTTIName@IMaterialBlendControl@@SAPBDXZ
+// FUNCTION: SHH360 0x8238b6f8 ?Length@?$TArray@PAUTRndRenderable@@@@QBAHXZ
+// FUNCTION: SHH360 0x8238b778 ?Length@?$TArray@UTMaterialBlendMesh@@@@QBAHXZ
+// FUNCTION: SHH360 0x8238b780 ?Begin@?$TArray@PAUTRndRenderable@@@@QAAPAPAUTRndRenderable@@XZ
+// FUNCTION: SHH360 0x8238b788 ?End@?$TArray@PAUTRndRenderable@@@@QAAPAPAUTRndRenderable@@XZ
+// FUNCTION: SHH360 0x8238b828 ?Begin@?$TArray@UTMaterialBlendMesh@@@@QAAPAUTMaterialBlendMesh@@XZ
+// FUNCTION: SHH360 0x8238b830 ?End@?$TArray@UTMaterialBlendMesh@@@@QAAPAUTMaterialBlendMesh@@XZ
+// FUNCTION: SHH360 0x8238b8d0 ??4?$IInstancePtr@UIMesh@@@@QAAAAU0@ABU0@@Z
+// FUNCTION: SHH360 0x8238b8e0 ??$DestroyOpt@PAPAUTRndRenderable@@@detail@opt@@YAXPAPAUTRndRenderable@@0U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x8238b970 ?IsPtrType@?$type_utils@UTMaterialBlendMesh@@@@SA_NXZ
+// FUNCTION: SHH360 0x8238b978 ?IsInGlobalHeap@?$type_utils@UTMaterialBlendMesh@@@@SA_NABUTMaterialBlendMesh@@@Z
+// FUNCTION: SHH360 0x8238b980 ??0?$IInstancePtr@UIMesh@@@@QAA@ABU0@@Z
+// FUNCTION: SHH360 0x8238b990 ?Begin@?$TArray@PAUTRndRenderable@@@@QBAPBQAUTRndRenderable@@XZ
+// FUNCTION: SHH360 0x8238b998 ?End@?$TArray@PAUTRndRenderable@@@@QBAPBQAUTRndRenderable@@XZ
+// FUNCTION: SHH360 0x8238b9d8 ?IsPtrType@?$type_utils@PAUTRndRenderable@@@@SA_NXZ
+// FUNCTION: SHH360 0x8238b9e0 ?IsInGlobalHeap@?$type_utils@PAUTRndRenderable@@@@SA_NPBUTRndRenderable@@@Z
+// FUNCTION: SHH360 0x8238b9e8 ??$UninitializedCopyOpt@PAPAUTRndRenderable@@PAPAU1@@detail@opt@@YAXPAPAUTRndRenderable@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x8238ba10 ??$MoveOpt@PAUTRndRenderable@@@detail@opt@@YAXPAPAUTRndRenderable@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x8238ba58 ?GetRTTI@IMaterialBlendControl@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x8238baf8 ?IsEmpty@?$TArray@PAUTRndRenderable@@@@QBA_NXZ
+// FUNCTION: SHH360 0x8238bb18 ??A?$TArray@PAUTRndRenderable@@@@QAAAAPAUTRndRenderable@@H@Z
+// FUNCTION: SHH360 0x8238bb20 ??A?$TArray@UTMaterialBlendMesh@@@@QAAAAUTMaterialBlendMesh@@H@Z
+// FUNCTION: SHH360 0x8238bb28 ??$Destroy@PAPAUTRndRenderable@@@opt@@YAXPAPAUTRndRenderable@@0@Z
+// FUNCTION: SHH360 0x8238bb98 ??$UninitializedCopy@PAPAUTRndRenderable@@PAPAU1@@opt@@YAXPAPAUTRndRenderable@@00@Z
+// FUNCTION: SHH360 0x8238bbc0 ??$Move@PAPAUTRndRenderable@@PAPAU1@@opt@@YAXPAPAUTRndRenderable@@00@Z
+// FUNCTION: SHH360 0x8238c5c8 ?Reserve@?$TArray@PAUTRndRenderable@@@@QAAXH@Z
+// FUNCTION: SHH360 0x8238cc60 ??_GTMaterialBlendMesh@@QAAPAXI@Z
+// FUNCTION: SHH360 0x8238cea0 ??1?$TPropertyTemplateBase@U?$TProperty_GroupList@UTMaterialBlendMesh@@@@UTMaterialBlendMesh@@UTProperty_GroupInterface@@PAU2@@@UAA@XZ
+// FUNCTION: SHH360 0x8238cef8 ??0?$TPropertyTemplateBase@U?$TProperty_GroupList@UTMaterialBlendMesh@@@@UTMaterialBlendMesh@@UTProperty_GroupInterface@@PAU2@@@QAA@XZ
+// FUNCTION: SHH360 0x8238d110 ?GetRTTIName@?$TProperty_GroupList@UTMaterialBlendMesh@@@@SAPBDXZ
+// FUNCTION: SHH360 0x8238d1a0 ?GetRTTI@?$TProperty_GroupList@UTMaterialBlendMesh@@@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x8238d378 ??$DestroyOpt@PAUTMaterialBlendMesh@@@detail@opt@@YAXPAUTMaterialBlendMesh@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x8238dc80 ??0?$TProperty_GroupList@UTMaterialBlendMesh@@@@QAA@PBDH@Z
+// FUNCTION: SHH360 0x8238e020 ??0?$TProperty_GroupList@UTMaterialBlendMesh@@@@QAA@XZ
+// FUNCTION: SHH360 0x8238ebf8 ??$placement_new@UTMaterialBlendMesh@@U1@@@YAPAUTMaterialBlendMesh@@PAXABU0@@Z
+// FUNCTION: SHH360 0x8238ed18 ??$UninitializedCopyOpt@PAUTMaterialBlendMesh@@PAU1@@detail@opt@@YAXPAUTMaterialBlendMesh@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x8238eee8 ??$Move@PAUTMaterialBlendMesh@@PAU1@@opt@@YAXPAUTMaterialBlendMesh@@00@Z
+// FUNCTION: SHH360 0x8238f6b8 ??$Prop_AddGrpList_@UTMaterialBlendMesh@@@TScriptDef@@QAAPAUTProperty@@PBDAAU?$TArray@UTMaterialBlendMesh@@@@FG0H@Z
+// FUNCTION: SHH360 0x8238b4e8 ?SlayEd_QueryDrawSpriteID@IMaterialBlendControl@@QAAPBDXZ

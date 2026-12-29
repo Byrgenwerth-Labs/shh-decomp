@@ -1244,7 +1244,7 @@ TCamComFraming::TCamComFraming() // FUNCTION: SHH 0x104770e0 // FUNCTION: SHH360
 TCamComFraming::~TCamComFraming() // FUNCTION: SHH 0x10477140 // FUNCTION: SHH360 0x824c5228
 {
 }
-void TCamComFraming::Init(ICameraControl* pOwner) // FUNCTION: SHH 0x10477160 // STUB: SHH360 0x824cb7a0
+void TCamComFraming::Init(ICameraControl* pOwner) // FUNCTION: SHH 0x10477160 // FUNCTION: SHH360 0x824cb7a0
 {	TCameraControlComponentBase::Init(pOwner);
 	TArray<TCameraControlComponentBase*> dList;
 	if (pOwner->GetComponents(1, dList)) m_focusList = rtti_cast<TCamComPrimaryFocusList>(dList[0]);
@@ -1434,7 +1434,7 @@ TCamComLookAhead::TCamComLookAhead() // FUNCTION: SHH 0x10477c80 // FUNCTION: SH
 TCamComLookAhead::~TCamComLookAhead() // FUNCTION: SHH 0x10477cf0 // FUNCTION: SHH360 0x824c5390
 {
 }
-void TCamComLookAhead::Init(ICameraControl* pOwner) // FUNCTION: SHH 0x10477d10 // STUB: SHH360 0x824cb9e8
+void TCamComLookAhead::Init(ICameraControl* pOwner) // FUNCTION: SHH 0x10477d10 // FUNCTION: SHH360 0x824cb9e8
 {	TCameraControlComponentBase::Init(pOwner);
 	TArray<TCameraControlComponentBase*> dList;
 	if (pOwner->GetComponents(1, dList))
@@ -3036,3 +3036,154 @@ template void TArray<TCameraControlBlenderData>::MoveToNewBuffer();
 // FUNCTION: SHH 0x10482b20 ??_E?$TArray@UTCameraControlBlenderData@@@@UAEPAXI@Z // FUNCTION: SHH360 0x824cc010
 // FUNCTION: SHH 0x10486a00 ??_E?$TProperty_GroupList@UTCameraControlBlenderData@@@@UAEPAXI@Z // FUNCTION: SHH360 0x824ced90
 // FUNCTION: SHH 0x1047cf10 static ValidateName
+
+// FUNCTION: SHH360 0x824c4768 ?MASin@@YAMM@Z
+// FUNCTION: SHH360 0x824c47f8 ??0TSphere@@QAA@XZ
+// FUNCTION: SHH360 0x824c48e8 ?GetType@TInterpTime@@QBA?AW4TINTERPTYPE@@XZ
+// FUNCTION: SHH360 0x824c48f0 ?GetDuration@TInterpTime@@QBAMXZ
+// FUNCTION: SHH360 0x824c48f8 ??1TCameraPFF@@QAA@XZ
+// FUNCTION: SHH360 0x824c4900 ??1TCameraPFFR@@QAA@XZ
+// FUNCTION: SHH360 0x824c4908 ?Get@TPropVector@@QAAAAUTVector@@XZ
+// FUNCTION: SHH360 0x824c4910 ?GetRadius@TObjectPoint@@QAAMXZ
+// FUNCTION: SHH360 0x824c4918 ?GetFocalPoint@TPrimaryFocus@@QAAXAAUTVector@@@Z
+// FUNCTION: SHH360 0x824c4930 ?GetRadius@TPrimaryFocus@@QAAMXZ
+// FUNCTION: SHH360 0x824c4938 ?GetBoundSphere@TPrimaryFocus@@QAAXAAUTSphere@@@Z
+// FUNCTION: SHH360 0x824c4978 ?IsActive@TPrimaryFocus@@QAA_NXZ
+// FUNCTION: SHH360 0x824c4980 ??0TFullscreenEffectData@@QAA@XZ
+// FUNCTION: SHH360 0x824c49e0 ?GetRTTIName@TCamComPrimaryFocusList@@SAPBDXZ
+// FUNCTION: SHH360 0x824c49f0 ?GetRadius@TCamComPrimaryFocusList@@QAAMXZ
+// FUNCTION: SHH360 0x824c49f8 ?GetRTTIName@ICameraControl@@SAPBDXZ
+// FUNCTION: SHH360 0x824c4a08 ?GetCameraData@ICameraControl@@QBAABUTCamData@@XZ
+// FUNCTION: SHH360 0x824c4a10 ?GetRTTIName@ICameraControlHelper@@SAPBDXZ
+// FUNCTION: SHH360 0x824c4ac8 ?GetRTTIName@TCamComConstrainDistance@@SAPBDXZ
+// FUNCTION: SHH360 0x824c4cd0 ?GetRTTIName@TCamComControlOrientation@@SAPBDXZ
+// FUNCTION: SHH360 0x824c4e28 ?GetRTTIName@TCamComControlPivot@@SAPBDXZ
+// FUNCTION: SHH360 0x824c5020 ?GetRTTIName@TCamComCollideGeometry@@SAPBDXZ
+// FUNCTION: SHH360 0x824c51f0 ?GetRTTIName@TCamComFraming@@SAPBDXZ
+// FUNCTION: SHH360 0x824c5358 ?GetRTTIName@TCamComLookAhead@@SAPBDXZ
+// FUNCTION: SHH360 0x824c5a50 ??4TFullscreenEffectData@@QAAAAU0@ABU0@@Z
+// FUNCTION: SHH360 0x824c5b78 ??0?$TControllerInterface@IUTCameraControlComponentBase@@@@QAA@XZ
+// FUNCTION: SHH360 0x824c5ba0 ?GetTrait@?$TControllerInterface@IUTCameraControlComponentBase@@@@QBAIXZ
+// FUNCTION: SHH360 0x824c5ba8 ?GetData@?$TControllerInterface@IUTCameraControlComponentBase@@@@QBAPAUTCameraControlComponentBase@@XZ
+// FUNCTION: SHH360 0x824c5bb0 ??0?$IInstancePtr@UICameraControl@@@@QAA@XZ
+// FUNCTION: SHH360 0x824c5bc8 ??4?$IInstancePtr@UICameraControl@@@@QAAAAU0@PAUICameraControl@@@Z
+// FUNCTION: SHH360 0x824c5c98 ?Length@?$TArray@UTPrimaryFocus@@@@QBAHXZ
+// FUNCTION: SHH360 0x824c5ca0 ??0?$IInstancePtr@UICameraControlHelper@@@@QAA@XZ
+// FUNCTION: SHH360 0x824c5cb8 ??4?$IInstancePtr@UICameraControlHelper@@@@QAAAAU0@PAUICameraControlHelper@@@Z
+// FUNCTION: SHH360 0x824c5d88 ?Length@?$TArray@UTCameraControlBlenderData@@@@QBAHXZ
+// FUNCTION: SHH360 0x824c5e50 ?GetPtr@?$IInstancePtr@UICameraControl@@@@QBAPAUICameraControl@@XZ
+// FUNCTION: SHH360 0x824c5e58 ?Begin@?$TArray@UTPrimaryFocus@@@@QAAPAUTPrimaryFocus@@XZ
+// FUNCTION: SHH360 0x824c5e60 ?End@?$TArray@UTPrimaryFocus@@@@QAAPAUTPrimaryFocus@@XZ
+// FUNCTION: SHH360 0x824c5f00 ?GetPtr@?$IInstancePtr@UICameraControlHelper@@@@QBAPAUICameraControlHelper@@XZ
+// FUNCTION: SHH360 0x824c5f08 ?Begin@?$TArray@UTCameraControlBlenderData@@@@QAAPAUTCameraControlBlenderData@@XZ
+// FUNCTION: SHH360 0x824c5f10 ?End@?$TArray@UTCameraControlBlenderData@@@@QAAPAUTCameraControlBlenderData@@XZ
+// FUNCTION: SHH360 0x824c5ff0 ?Begin@?$TArray@PAUTCameraControlComponentBase@@@@QAAPAPAUTCameraControlComponentBase@@XZ
+// FUNCTION: SHH360 0x824c6080 ??$Prop_AddGrp__@UTPropVector@@UTScriptDef@@@TPropertySystem@@IAAPAUTProperty@@PBDAAUTPropVector@@G0H@Z
+// FUNCTION: SHH360 0x824c6110 ??$Prop_AddGrp__@UTFullscreenEffectData@@UTScriptDef@@@TPropertySystem@@IAAPAUTProperty@@PBDAAUTFullscreenEffectData@@G0H@Z
+// FUNCTION: SHH360 0x824c61d8 ??4?$IInstancePtr@UICameraControl@@@@QAAAAU0@ABU0@@Z
+// FUNCTION: SHH360 0x824c62f8 ?Length@?$TArray@PAUTCameraControlComponentBase@@@@QBAHXZ
+// FUNCTION: SHH360 0x824c6300 ??$DestroyOpt@PAPAUTCameraControlComponentBase@@@detail@opt@@YAXPAPAUTCameraControlComponentBase@@0U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x824c6308 ??$XML_SerializationDelegate@UTInterpTime@@@@YAXAAUTInterpTime@@AAUTXMLPropertyFormatter@@@Z
+// FUNCTION: SHH360 0x824c6310 ??_GTCameraControlBlenderData@@QAAPAXI@Z
+// FUNCTION: SHH360 0x824c6370 ??0TFullscreenEffectData@@QAA@ABU0@@Z
+// FUNCTION: SHH360 0x824c63c8 ??0TSphere@@QAA@ABU0@@Z
+// FUNCTION: SHH360 0x824c63f0 ?IsPtrType@?$type_utils@UTPrimaryFocus@@@@SA_NXZ
+// FUNCTION: SHH360 0x824c63f8 ?IsInGlobalHeap@?$type_utils@UTPrimaryFocus@@@@SA_NABUTPrimaryFocus@@@Z
+// FUNCTION: SHH360 0x824c6400 ?IsPtrType@?$type_utils@UTCameraControlBlenderData@@@@SA_NXZ
+// FUNCTION: SHH360 0x824c6408 ?IsInGlobalHeap@?$type_utils@UTCameraControlBlenderData@@@@SA_NABUTCameraControlBlenderData@@@Z
+// FUNCTION: SHH360 0x824c6410 ??0?$IInstancePtr@UICameraControl@@@@QAA@ABU0@@Z
+// FUNCTION: SHH360 0x824c6420 ?Back@?$TArray@UTPrimaryFocus@@@@QAAAAUTPrimaryFocus@@XZ
+// FUNCTION: SHH360 0x824c6430 ?Back@?$TArray@UTCameraControlBlenderData@@@@QAAAAUTCameraControlBlenderData@@XZ
+// FUNCTION: SHH360 0x824c6468 ??0TCameraPFF@@QAA@XZ
+// FUNCTION: SHH360 0x824c64c8 ??0TCameraPFFR@@QAA@XZ
+// FUNCTION: SHH360 0x824c6528 ?GetPoint@TObjectPoint@@QAAXAAUTVector@@@Z
+// FUNCTION: SHH360 0x824c6648 ?GetRTTI@TCamComPrimaryFocusList@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x824c6680 ?GetRTTI@TCamComConstrainDistance@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x824c67b8 ?SetNewFOVLimits@TCamComConstrainFOV@@QAAXMM@Z
+// FUNCTION: SHH360 0x824c67c8 ?GetRTTI@TCamComControlOrientation@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x824c6900 ?GetRTTI@TCamComControlPivot@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x824c6a38 ?GetRTTI@TCamComCollideGeometry@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x824c6b70 ?GetRTTI@TCamComFraming@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x824c6ca8 ?GetRTTI@TCamComLookAhead@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x824c6de0 ?GetRTTI@ICameraControl@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x824c6e18 ?GetRTTI@ICameraControlHelper@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x824c6ed0 ?GetRTTIName@TCamComPositioning@@SAPBDXZ
+// FUNCTION: SHH360 0x824c6f08 ?GetRTTI@TCamComPositioning@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x824c7280 ?GetRTTIName@TCamComConstrainPosition@@SAPBDXZ
+// FUNCTION: SHH360 0x824c72b8 ?GetRTTI@TCamComConstrainPosition@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x824c7440 ?GetRTTIName@TCamComConstrainRotation@@SAPBDXZ
+// FUNCTION: SHH360 0x824c7478 ?GetRTTI@TCamComConstrainRotation@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x824c7678 ?GetRTTIName@TCamComConstrainFOV@@SAPBDXZ
+// FUNCTION: SHH360 0x824c76b0 ?GetRTTI@TCamComConstrainFOV@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x824c81a8 ??1TObjectPoint@@QAA@XZ
+// FUNCTION: SHH360 0x824c8f08 ??B?$IInstancePtr@UICameraControl@@@@QBAPAUICameraControl@@XZ
+// FUNCTION: SHH360 0x824c8f40 ??C?$IInstancePtr@UICameraControl@@@@QBAPAUICameraControl@@XZ
+// FUNCTION: SHH360 0x824c8f48 ??A?$TArray@UTPrimaryFocus@@@@QAAAAUTPrimaryFocus@@H@Z
+// FUNCTION: SHH360 0x824c8f50 ??B?$IInstancePtr@UICameraControlHelper@@@@QBAPAUICameraControlHelper@@XZ
+// FUNCTION: SHH360 0x824c8f58 ??C?$IInstancePtr@UICameraControlHelper@@@@QBAPAUICameraControlHelper@@XZ
+// FUNCTION: SHH360 0x824c8f60 ??A?$TArray@UTCameraControlBlenderData@@@@QAAAAUTCameraControlBlenderData@@H@Z
+// FUNCTION: SHH360 0x824c8f68 ??A?$TArray@PAUTCameraControlComponentBase@@@@QAAAAPAUTCameraControlComponentBase@@H@Z
+// FUNCTION: SHH360 0x824c8f70 ??$?9UICameraControlHelper@@@@YA_NABU?$IInstancePtr@UICameraControlHelper@@@@H@Z
+// FUNCTION: SHH360 0x824c9028 ??$Prop_AddGrp_@UTPropVector@@@TScriptDef@@QAAPAUTProperty@@PBDAAUTPropVector@@G0H@Z
+// FUNCTION: SHH360 0x824c9088 ??$Prop_AddGrp_@UTFullscreenEffectData@@@TScriptDef@@QAAPAUTProperty@@PBDAAUTFullscreenEffectData@@G0H@Z
+// FUNCTION: SHH360 0x824c9090 ??$?8UICameraControl@@@@YA_NABU?$IInstancePtr@UICameraControl@@@@PAUICameraControl@@@Z
+// FUNCTION: SHH360 0x824c9110 ?End@?$TArray@PAUTCameraControlComponentBase@@@@QAAPAPAUTCameraControlComponentBase@@XZ
+// FUNCTION: SHH360 0x824c9128 ??$Destroy@PAPAUTCameraControlComponentBase@@@opt@@YAXPAPAUTCameraControlComponentBase@@0@Z
+// FUNCTION: SHH360 0x824c9130 ??$XML_Element@UTInterpTime@@@TXMLPropertyTextStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTInterpTime@@11@Z
+// FUNCTION: SHH360 0x824c9188 ??$XML_Element@UTInterpTime@@@TXMLPropertyBinaryStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTInterpTime@@11@Z
+// FUNCTION: SHH360 0x824c9190 ??$XML_Element@UTInterpTime@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTInterpTime@@11@Z
+// FUNCTION: SHH360 0x824c92e0 ??$DestroyOpt@PAUTCameraControlBlenderData@@@detail@opt@@YAXPAUTCameraControlBlenderData@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x824c93d8 ??0TPropVector@@QAA@ABU0@@Z
+// FUNCTION: SHH360 0x824c93f8 ??$placement_new@UTCameraControlBlenderData@@U1@@@YAPAUTCameraControlBlenderData@@PAXABU0@@Z
+// FUNCTION: SHH360 0x824c9ad0 ?GetRTTIName@TCamComSmoothing@@SAPBDXZ
+// FUNCTION: SHH360 0x824c9b08 ?GetRTTI@TCamComSmoothing@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x824cab88 ?GetAndUpdate@?$TSmoother@M@@QAAMM@Z
+// FUNCTION: SHH360 0x824cae00 ??$UninitializedCopyOpt@PAUTCameraControlBlenderData@@PAU1@@detail@opt@@YAXPAUTCameraControlBlenderData@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x824caeb0 ??_GTPrimaryFocus@@QAAPAXI@Z
+// FUNCTION: SHH360 0x824cbbe0 ?GetRTTIName@TCamComFirstPerson@@SAPBDXZ
+// FUNCTION: SHH360 0x824cbc18 ?GetRTTI@TCamComFirstPerson@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x824cc198 ??$Move@PAUTCameraControlBlenderData@@PAU1@@opt@@YAXPAUTCameraControlBlenderData@@00@Z
+// FUNCTION: SHH360 0x824cc1c8 ??$DestroyOpt@PAUTPrimaryFocus@@@detail@opt@@YAXPAUTPrimaryFocus@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x824cc348 ??$placement_new@UTPrimaryFocus@@U1@@@YAPAUTPrimaryFocus@@PAXABU0@@Z
+// FUNCTION: SHH360 0x824cc3c0 ?GetRTTIName@TCamComBlending@@SAPBDXZ
+// FUNCTION: SHH360 0x824cc3f8 ?GetRTTI@TCamComBlending@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x824cc8e8 ??$Destroy@PAUTPrimaryFocus@@@opt@@YAXPAUTPrimaryFocus@@0@Z
+// FUNCTION: SHH360 0x824cc8f0 ??1?$TPropertyTemplateBase@U?$TProperty_GroupList@UTPrimaryFocus@@@@UTPrimaryFocus@@UTProperty_GroupInterface@@PAU2@@@UAA@XZ
+// FUNCTION: SHH360 0x824cc948 ??1?$TPropertyTemplateBase@U?$TProperty_GroupList@UTCameraControlBlenderData@@@@UTCameraControlBlenderData@@UTProperty_GroupInterface@@PAU2@@@UAA@XZ
+// FUNCTION: SHH360 0x824cc9a0 ??0?$TPropertyTemplateBase@U?$TProperty_GroupList@UTPrimaryFocus@@@@UTPrimaryFocus@@UTProperty_GroupInterface@@PAU2@@@QAA@XZ
+// FUNCTION: SHH360 0x824ccbb8 ?GetRTTIName@?$TProperty_GroupList@UTPrimaryFocus@@@@SAPBDXZ
+// FUNCTION: SHH360 0x824ccc48 ?GetRTTI@?$TProperty_GroupList@UTPrimaryFocus@@@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x824ccda0 ??0?$TPropertyTemplateBase@U?$TProperty_GroupList@UTCameraControlBlenderData@@@@UTCameraControlBlenderData@@UTProperty_GroupInterface@@PAU2@@@QAA@XZ
+// FUNCTION: SHH360 0x824ccfb8 ?GetRTTIName@?$TProperty_GroupList@UTCameraControlBlenderData@@@@SAPBDXZ
+// FUNCTION: SHH360 0x824cd048 ?GetRTTI@?$TProperty_GroupList@UTCameraControlBlenderData@@@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x824cd308 ?Reserve@?$TArray@UTCameraControlBlenderData@@@@QAAXH@Z
+// FUNCTION: SHH360 0x824cd3c8 ??$UninitializedCopyOpt@PAUTPrimaryFocus@@PAU1@@detail@opt@@YAXPAUTPrimaryFocus@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x824cd4d8 ??$MoveOpt@PAUTPrimaryFocus@@PAU1@@detail@opt@@YAXPAUTPrimaryFocus@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x824ce530 ??0?$TProperty_GroupList@UTPrimaryFocus@@@@QAA@PBDH@Z
+// FUNCTION: SHH360 0x824ce960 ??0?$TProperty_GroupList@UTCameraControlBlenderData@@@@QAA@PBDH@Z
+// FUNCTION: SHH360 0x824cee10 ??0?$TProperty_GroupList@UTPrimaryFocus@@@@QAA@XZ
+// FUNCTION: SHH360 0x824cee50 ??0?$TProperty_GroupList@UTCameraControlBlenderData@@@@QAA@XZ
+// FUNCTION: SHH360 0x824cf038 ?AddAndGet@?$TArray@UTCameraControlBlenderData@@@@QAAAAUTCameraControlBlenderData@@ABU2@@Z
+// FUNCTION: SHH360 0x824d09f0 ??$Prop_AddGrp__@UTObjectPoint@@UTScriptDef@@@TPropertySystem@@IAAPAUTProperty@@PBDAAUTObjectPoint@@G0H@Z
+// FUNCTION: SHH360 0x824d16f8 ??$Prop_AddGrpList_@UTCameraControlBlenderData@@@TScriptDef@@QAAPAUTProperty@@PBDAAU?$TArray@UTCameraControlBlenderData@@@@FG0H@Z
+// FUNCTION: SHH360 0x824d1700 ??$Prop_AddGrp_@UTObjectPoint@@@TScriptDef@@QAAPAUTProperty@@PBDAAUTObjectPoint@@G0H@Z
+// FUNCTION: SHH360 0x824d17b0 ?Reserve@?$TArray@UTPrimaryFocus@@@@QAAXH@Z
+// FUNCTION: SHH360 0x824d1888 ?AddAndGet@?$TArray@UTPrimaryFocus@@@@QAAAAUTPrimaryFocus@@ABU2@@Z
+// FUNCTION: SHH360 0x824d18c8 ??$XML_SerializationDelegate@UTFullscreenEffectData@@@@YAXAAUTFullscreenEffectData@@AAUTXMLPropertyFormatter@@@Z
+// FUNCTION: SHH360 0x824d1bc8 ??$Prop_AddGrp__@UTPrimaryFocus@@UTScriptDef@@@TPropertySystem@@IAAPAUTProperty@@PBDAAUTPrimaryFocus@@G0H@Z
+// FUNCTION: SHH360 0x824d1c58 ??$XML_Element@UTFullscreenEffectData@@@TXMLPropertyTextStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTFullscreenEffectData@@11@Z
+// FUNCTION: SHH360 0x824d1cb0 ??$XML_Element@UTFullscreenEffectData@@@TXMLPropertyBinaryStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTFullscreenEffectData@@11@Z
+// FUNCTION: SHH360 0x824d1e68 ??$XML_Element@UTFullscreenEffectData@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTFullscreenEffectData@@11@Z
+// FUNCTION: SHH360 0x824d21e0 ??$Prop_AddGrpList_@UTPrimaryFocus@@@TScriptDef@@QAAPAUTProperty@@PBDAAU?$TArray@UTPrimaryFocus@@@@FG0H@Z
+// FUNCTION: SHH360 0x824d21e8 ??$Prop_AddGrp_@UTPrimaryFocus@@@TScriptDef@@QAAPAUTProperty@@PBDAAUTPrimaryFocus@@G0H@Z
+// FUNCTION: SHH360 0x824d22d0 ??$XML_SerializationDelegate@UTObjectPoint@@@@YAXAAUTObjectPoint@@AAUTXMLPropertyFormatter@@@Z
+// FUNCTION: SHH360 0x824d2488 ??$XML_Element@UTObjectPoint@@@TXMLPropertyTextStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTObjectPoint@@11@Z
+// FUNCTION: SHH360 0x824d24e0 ??$XML_Element@UTObjectPoint@@@TXMLPropertyBinaryStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTObjectPoint@@11@Z
+// FUNCTION: SHH360 0x824d2698 ??$XML_Element@UTObjectPoint@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTObjectPoint@@11@Z
+// FUNCTION: SHH360 0x824d26a0 ??$XML_SerializationDelegate@UTCameraControlBlenderData@@@@YAXAAUTCameraControlBlenderData@@AAUTXMLPropertyFormatter@@@Z
+// FUNCTION: SHH360 0x824d2be0 ??$XML_ElementList@UTCameraControlBlenderData@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTCameraControlBlenderData@@@@H@Z
+// FUNCTION: SHH360 0x824d2dd8 ??$XML_SerializationDelegate@UTPrimaryFocus@@@@YAXAAUTPrimaryFocus@@AAUTXMLPropertyFormatter@@@Z
+// FUNCTION: SHH360 0x824d3460 ??$XML_ElementList@UTPrimaryFocus@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTPrimaryFocus@@@@H@Z
+// FUNCTION: SHH360 0x824d3588 ??$XML_Element@UTPrimaryFocus@@@TXMLPropertyTextStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTPrimaryFocus@@11@Z
+// FUNCTION: SHH360 0x824d35e0 ??$XML_Element@UTPrimaryFocus@@@TXMLPropertyBinaryStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTPrimaryFocus@@11@Z
+// FUNCTION: SHH360 0x824d3798 ??$XML_Element@UTPrimaryFocus@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTPrimaryFocus@@11@Z

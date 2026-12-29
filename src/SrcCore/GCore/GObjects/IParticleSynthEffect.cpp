@@ -468,9 +468,43 @@ void IParticleSynthEffect::Mtx_SetWorld(const TMatrix4& input, bool bUpdateRigid
 // FUNCTION: SHH 0x10740930 ?PropConstructor@?$TControllerItemInterface@UTFXFileTrait@@@@SAPAXXZ // FUNCTION: SHH360 0x826b1390
 // FUNCTION: SHH 0x10740950 ??$Prop_Controller_Add__@UTFXKeyTrait@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAUTFXKeyTrait@@P6APAXXZP6AXPAX@Z0H@Z // FUNCTION: SHH360 0x826b1398
 // FUNCTION: SHH 0x10740a50 ??$Prop_Controller_Add__@UTFXFileTrait@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAUTFXFileTrait@@P6APAXXZP6AXPAX@Z0H@Z // FUNCTION: SHH360 0x826b1460
-// FUNCTION: SHH 0x10740b50 ?CreateInstance@?$TScriptDefTemplate@UIParticleSynthEffect@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x826b0ae0
+// FUNCTION: SHH 0x10740b50 ?CreateInstance@?$TScriptDefTemplate@UIParticleSynthEffect@@@@UAEPAUIInstance@@XZ // FUNCTION: SHH360 0x826b0ae0
 // FUNCTION: SHH 0x10740cd0 ?GetTypeInfo@?$TScriptDefTemplate@UIParticleSynthEffect@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x826b1350
-// FUNCTION: SHH 0x10740d00 ?CreateDefaultInstance@?$TScriptDefTemplate@UIParticleSynthEffect@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x826b2458
+// FUNCTION: SHH 0x10740d00 ?CreateDefaultInstance@?$TScriptDefTemplate@UIParticleSynthEffect@@@@MAEPAUIInstance@@XZ // FUNCTION: SHH360 0x826b2458
 // FUNCTION: SHH 0x10740ea0 ??_G?$TScriptDefTemplate@UIParticleSynthEffect@@@@UAEPAXI@Z // FUNCTION: SHH360 0x826b0bb8
 
 template TFXGroupTemplate* TResource<TFXGroupTemplate>::operator->();
+
+// FUNCTION: SHH360 0x826b0508 ?SetInstanceAttributes@TParticleSynthSlayerInterface@@SAXPBUTRndParticleInstanceAttributes@@@Z
+// FUNCTION: SHH360 0x826b0518 ?SetGroupID@TFXGroupInstance@@QAAXUTIDString@@@Z
+// FUNCTION: SHH360 0x826b05b8 ?GetFXData@TFXKeyTrait@@QBAABUTIDString@@XZ
+// FUNCTION: SHH360 0x826b05c0 ?GetFXData@TFXFileTrait@@QBAABUTString@@XZ
+// FUNCTION: SHH360 0x826b0698 ??0TFXDataTrait@@QAA@XZ
+// FUNCTION: SHH360 0x826b06a8 ?GetRTTIName@TFXDataTrait@@SAPBDXZ
+// FUNCTION: SHH360 0x826b0720 ??1?$TScriptDefTemplate@UIParticleSynthEffect@@@@UAA@XZ
+// FUNCTION: SHH360 0x826b0908 ?IsPtrValid@?$TResource@UTFXGroupTemplate@@@@QBA_NXZ
+// FUNCTION: SHH360 0x826b0a40 ??0?$TControllerInterface@IUTFXDataTrait@@@@QAA@XZ
+// FUNCTION: SHH360 0x826b0a60 ?GetController@?$TControllerInterface@IUTFXDataTrait@@@@QAAPAU?$TControllerInterface@HX@@XZ
+// FUNCTION: SHH360 0x826b0a68 ?GetTrait@?$TControllerInterface@IUTFXDataTrait@@@@QBAIXZ
+// FUNCTION: SHH360 0x826b0a70 ?GetTrait@?$TControllerInterface@IUTFXDataTrait@@@@QAAIXZ
+// FUNCTION: SHH360 0x826b0a78 ?GetData@?$TControllerInterface@IUTFXDataTrait@@@@QBAPAUTFXDataTrait@@XZ
+// FUNCTION: SHH360 0x826b0a80 ?GetData@?$TControllerInterface@IUTFXDataTrait@@@@QAAPAUTFXDataTrait@@XZ
+// FUNCTION: SHH360 0x826b0a88 ??0?$TScriptDefTemplate@UIParticleSynthEffect@@@@QAA@PBD0IH@Z
+// FUNCTION: SHH360 0x826b0ad0 ?GetRTTIName@IParticleSynthEffect@@SAPBDXZ
+// FUNCTION: SHH360 0x826b0c70 ?GetRTTI@TFXDataTrait@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x826b0db0 ?GetRTTI@IParticleSynthEffect@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x826b0de8 ??0TFXKeyTrait@@QAA@XZ
+// FUNCTION: SHH360 0x826b0e28 ?GetRTTIName@TFXKeyTrait@@SAPBDXZ
+// FUNCTION: SHH360 0x826b0e48 ?GetRTTI@TFXKeyTrait@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x826b0fc0 ??0TFXFileTrait@@QAA@XZ
+// FUNCTION: SHH360 0x826b1000 ?GetRTTIName@TFXFileTrait@@SAPBDXZ
+// FUNCTION: SHH360 0x826b1020 ?GetRTTI@TFXFileTrait@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x826b1258 ??4TFXDataTrait@@QAAAAU0@ABU0@@Z
+// FUNCTION: SHH360 0x826b15c0 ??4TFXKeyTrait@@QAAAAU0@ABU0@@Z
+// FUNCTION: SHH360 0x826b15f8 ??4TFXFileTrait@@QAAAAU0@ABU0@@Z
+// FUNCTION: SHH360 0x826b1ed8 ?GetRTTIName@IGroupEntity@@SAPBDXZ
+// FUNCTION: SHH360 0x826b1ee8 ?Enable@TFXGroupInstance@@QAAX_N@Z
+// FUNCTION: SHH360 0x826b1ef0 ?GetGroupTemplate@TFXGroupInstance@@QAAAAU?$TResource@UTFXGroupTemplate@@@@XZ
+// FUNCTION: SHH360 0x826b1f28 ?GetRTTI@IGroupEntity@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x826b2550 ??$Prop_Controller_Add_@UTFXKeyTrait@@@TScriptDef@@QAAPAUTProperty@@PBDAAUTFXKeyTrait@@0H@Z
+// FUNCTION: SHH360 0x826b2570 ??$Prop_Controller_Add_@UTFXFileTrait@@@TScriptDef@@QAAPAUTProperty@@PBDAAUTFXFileTrait@@0H@Z

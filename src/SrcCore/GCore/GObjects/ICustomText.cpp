@@ -436,7 +436,7 @@ void ICustomTextPoint::PreCache() // FUNCTION: SHH 0x10285cc0 // FUNCTION: SHH36
 
 
 
-bool ICustomTextPoint::Init() // FUNCTION: SHH 0x10285cf0 // STUB: SHH360 0x8237aef8
+bool ICustomTextPoint::Init() // FUNCTION: SHH 0x10285cf0 // FUNCTION: SHH360 0x8237aef8
 {
 	if (!Parent::Init())
 		return false;
@@ -1256,12 +1256,12 @@ template void TArray<TXMLFontGroup>::Reset();
 template void TArray<TXMLFontGroup>::Add(TArray<TXMLFontGroup> const&);
 template void TArray<TXMLFontGroup>::Add<TXMLFontGroup const*>(TXMLFontGroup const*, TXMLFontGroup const*);
 
-// FUNCTION: SHH 0x10294a20 ?CreateInstance@?$TScriptDefTemplate@UICustomTextManager@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x8236d838
+// FUNCTION: SHH 0x10294a20 ?CreateInstance@?$TScriptDefTemplate@UICustomTextManager@@@@UAEPAUIInstance@@XZ // FUNCTION: SHH360 0x8236d838
 // FUNCTION: SHH 0x10294ba0 ?GetTypeInfo@?$TScriptDefTemplate@UICustomTextManager@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x8236f628
-// FUNCTION: SHH 0x10294bd0 ?CreateDefaultInstance@?$TScriptDefTemplate@UICustomTextManager@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x823752b0
-// FUNCTION: SHH 0x10294dc0 ?CreateInstance@?$TScriptDefTemplate@UICustomTextPoint@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x8236d958
+// FUNCTION: SHH 0x10294bd0 ?CreateDefaultInstance@?$TScriptDefTemplate@UICustomTextManager@@@@MAEPAUIInstance@@XZ // FUNCTION: SHH360 0x823752b0
+// FUNCTION: SHH 0x10294dc0 ?CreateInstance@?$TScriptDefTemplate@UICustomTextPoint@@@@UAEPAUIInstance@@XZ // FUNCTION: SHH360 0x8236d958
 // FUNCTION: SHH 0x10294f40 ?GetTypeInfo@?$TScriptDefTemplate@UICustomTextPoint@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x8236f660
-// FUNCTION: SHH 0x10294f70 ?CreateDefaultInstance@?$TScriptDefTemplate@UICustomTextPoint@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x8236f698
+// FUNCTION: SHH 0x10294f70 ?CreateDefaultInstance@?$TScriptDefTemplate@UICustomTextPoint@@@@MAEPAUIInstance@@XZ // FUNCTION: SHH360 0x8236f698
 
 // Compiler-generated functions
 // FUNCTION: SHH 0x10288970 ?IsTypeOf@IPoint@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x8236f418
@@ -1320,3 +1320,189 @@ template void opt::detail::MoveOpt<TCustomText*, TCustomText*>(TCustomText*, TCu
 // FUNCTION: SHH 0x10288790 ?BreakStrip@TRndImmStreamAPI@@QAEXXZ // FUNCTION: SHH360 0x8236d500
 
 // FUNCTION: SHH 0x102879a0 static ValidateName
+
+// FUNCTION: SHH360 0x8236d138 ??0TInstRenderDataDirection@@QAA@HABUTMatrix4@@@Z
+// FUNCTION: SHH360 0x8236d198 ?GetRTTIName@TInstRenderDataDirection@@SAPBDXZ
+// FUNCTION: SHH360 0x8236d1a8 ?GetTypeName@TInstRenderDataDirection@@UAAPBDXZ
+// FUNCTION: SHH360 0x8236d1b8 ??1TInstRenderDataDirection@@UAA@XZ
+// FUNCTION: SHH360 0x8236d1c8 ??_ETInstRenderDataDirection@@UAAPAXI@Z
+// FUNCTION: SHH360 0x8236d228 ??0TInstRenderDataSprite@@QAA@ABUTString@@M@Z
+// FUNCTION: SHH360 0x8236d288 ?GetRTTIName@TInstRenderDataSprite@@SAPBDXZ
+// FUNCTION: SHH360 0x8236d298 ?GetTypeName@TInstRenderDataSprite@@UAAPBDXZ
+// FUNCTION: SHH360 0x8236d2a8 ??1TInstRenderDataSprite@@UAA@XZ
+// FUNCTION: SHH360 0x8236d2f0 ??_ETInstRenderDataSprite@@UAAPAXI@Z
+// FUNCTION: SHH360 0x8236d3c8 ?GetRTTIName@TInstRenderDataBox@@SAPBDXZ
+// FUNCTION: SHH360 0x8236d3d8 ?GetTypeName@TInstRenderDataBox@@UAAPBDXZ
+// FUNCTION: SHH360 0x8236d3e8 ??1TInstRenderDataBox@@UAA@XZ
+// FUNCTION: SHH360 0x8236d3f8 ??_GTInstRenderDataBox@@UAAPAXI@Z
+// FUNCTION: SHH360 0x8236d460 ?GetRTTIName@ICustomTextPoint@@SAPBDXZ
+// FUNCTION: SHH360 0x8236d610 ?GetInterface@TParticleSynthInterface@@SAPAU1@XZ
+// FUNCTION: SHH360 0x8236d628 ??1?$TScriptDefTemplate@UICustomTextManager@@@@UAA@XZ
+// FUNCTION: SHH360 0x8236d698 ??1?$TScriptDefTemplate@UICustomTextPoint@@@@UAA@XZ
+// FUNCTION: SHH360 0x8236d7c0 ??9?$TResource@UTRndTexture@@@@QBA_NABU0@@Z
+// FUNCTION: SHH360 0x8236d7e0 ??0?$TScriptDefTemplate@UICustomTextManager@@@@QAA@PBD0IH@Z
+// FUNCTION: SHH360 0x8236d828 ?GetRTTIName@ICustomTextManager@@SAPBDXZ
+// FUNCTION: SHH360 0x8236d910 ??0?$TScriptDefTemplate@UICustomTextPoint@@@@QAA@PBD0IH@Z
+// FUNCTION: SHH360 0x8236dad0 ??0?$IInstancePtr@UIInstance@@@@QAA@PAUIInstance@@@Z
+// FUNCTION: SHH360 0x8236db28 ??0?$IInstancePtr@UIInstance@@@@QAA@XZ
+// FUNCTION: SHH360 0x8236db38 ??1?$IInstancePtr@UIInstance@@@@QAA@XZ
+// FUNCTION: SHH360 0x8236db40 ??4?$IInstancePtr@UIInstance@@@@QAAAAU0@ABU0@@Z
+// FUNCTION: SHH360 0x8236db50 ??0?$IInstancePtr@UIObject@@@@QAA@H@Z
+// FUNCTION: SHH360 0x8236dbd0 ?Length@?$TArray@UTFontTextureData@@@@QBAHXZ
+// FUNCTION: SHH360 0x8236dc50 ?Length@?$TArray@UTCharacterTextureData@@@@QBAHXZ
+// FUNCTION: SHH360 0x8236dcd0 ?Length@?$TArray@UTCustomText@@@@QBAHXZ
+// FUNCTION: SHH360 0x8236dd50 ?Length@?$TArray@UTFontData@@@@QBAHXZ
+// FUNCTION: SHH360 0x8236dd58 ?Length@?$TArray@UTXMLCharacter@@@@QBAHXZ
+// FUNCTION: SHH360 0x8236dd60 ?Length@?$TArray@UTXMLFontTexture@@@@QBAHXZ
+// FUNCTION: SHH360 0x8236dd68 ??0?$TArray@UTXMLFontGroup@@@@QAA@XZ
+// FUNCTION: SHH360 0x8236dde0 ?Length@?$TArray@UTXMLFontGroup@@@@QBAHXZ
+// FUNCTION: SHH360 0x8236dde8 ??$?0UIObject@@@?$IInstancePtr@UIInstance@@@@QAA@ABU?$IInstancePtr@UIObject@@@@@Z
+// FUNCTION: SHH360 0x8236ddf8 ??$?4UICustomTextPoint@@@?$IInstancePtr@UIObject@@@@QAAAAU0@PAUICustomTextPoint@@@Z
+// FUNCTION: SHH360 0x8236de50 ??0TFontTextureData@@QAA@ABU0@@Z
+// FUNCTION: SHH360 0x8236dea8 ?IsPtrType@?$type_utils@UTFontTextureData@@@@SA_NXZ
+// FUNCTION: SHH360 0x8236deb0 ?IsInGlobalHeap@?$type_utils@UTFontTextureData@@@@SA_NABUTFontTextureData@@@Z
+// FUNCTION: SHH360 0x8236deb8 ?IsPtrType@?$type_utils@UTCharacterTextureData@@@@SA_NXZ
+// FUNCTION: SHH360 0x8236dec0 ?IsInGlobalHeap@?$type_utils@UTCharacterTextureData@@@@SA_NABUTCharacterTextureData@@@Z
+// FUNCTION: SHH360 0x8236dec8 ?IsPtrType@?$type_utils@UTCustomText@@@@SA_NXZ
+// FUNCTION: SHH360 0x8236ded0 ?IsInGlobalHeap@?$type_utils@UTCustomText@@@@SA_NABUTCustomText@@@Z
+// FUNCTION: SHH360 0x8236ded8 ?IsPtrType@?$type_utils@UTFontData@@@@SA_NXZ
+// FUNCTION: SHH360 0x8236dee0 ?IsInGlobalHeap@?$type_utils@UTFontData@@@@SA_NABUTFontData@@@Z
+// FUNCTION: SHH360 0x8236dee8 ?Begin@?$TArray@UTFontTextureData@@@@QAAPAUTFontTextureData@@XZ
+// FUNCTION: SHH360 0x8236def0 ?End@?$TArray@UTFontTextureData@@@@QAAPAUTFontTextureData@@XZ
+// FUNCTION: SHH360 0x8236df90 ?Begin@?$TArray@UTCharacterTextureData@@@@QAAPAUTCharacterTextureData@@XZ
+// FUNCTION: SHH360 0x8236df98 ?End@?$TArray@UTCharacterTextureData@@@@QAAPAUTCharacterTextureData@@XZ
+// FUNCTION: SHH360 0x8236e038 ?Begin@?$TArray@UTCustomText@@@@QAAPAUTCustomText@@XZ
+// FUNCTION: SHH360 0x8236e040 ?End@?$TArray@UTCustomText@@@@QAAPAUTCustomText@@XZ
+// FUNCTION: SHH360 0x8236e0e0 ?Begin@?$TArray@UTFontData@@@@QAAPAUTFontData@@XZ
+// FUNCTION: SHH360 0x8236e0e8 ?End@?$TArray@UTFontData@@@@QAAPAUTFontData@@XZ
+// FUNCTION: SHH360 0x8236e188 ?Begin@?$TArray@UTXMLCharacter@@@@QAAPAUTXMLCharacter@@XZ
+// FUNCTION: SHH360 0x8236e190 ?End@?$TArray@UTXMLCharacter@@@@QAAPAUTXMLCharacter@@XZ
+// FUNCTION: SHH360 0x8236e240 ?Begin@?$TArray@UTXMLFontTexture@@@@QAAPAUTXMLFontTexture@@XZ
+// FUNCTION: SHH360 0x8236e248 ?End@?$TArray@UTXMLFontTexture@@@@QAAPAUTXMLFontTexture@@XZ
+// FUNCTION: SHH360 0x8236e2f8 ?Begin@?$TArray@UTXMLFontGroup@@@@QAAPAUTXMLFontGroup@@XZ
+// FUNCTION: SHH360 0x8236e300 ?End@?$TArray@UTXMLFontGroup@@@@QAAPAUTXMLFontGroup@@XZ
+// FUNCTION: SHH360 0x8236e510 ??0TXMLCharacter@@QAA@XZ
+// FUNCTION: SHH360 0x8236e598 ??$DestroyOpt@PAUTCharacterTextureData@@@detail@opt@@YAXPAUTCharacterTextureData@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x8236e768 ??_GTFontTextureData@@QAAPAXI@Z
+// FUNCTION: SHH360 0x8236e818 ??_GTXMLCharacter@@QAAPAXI@Z
+// FUNCTION: SHH360 0x8236e868 ?Begin@?$TArray@UTFontTextureData@@@@QBAPBUTFontTextureData@@XZ
+// FUNCTION: SHH360 0x8236e870 ?End@?$TArray@UTFontTextureData@@@@QBAPBUTFontTextureData@@XZ
+// FUNCTION: SHH360 0x8236e888 ?Begin@?$TArray@UTCharacterTextureData@@@@QBAPBUTCharacterTextureData@@XZ
+// FUNCTION: SHH360 0x8236e890 ?End@?$TArray@UTCharacterTextureData@@@@QBAPBUTCharacterTextureData@@XZ
+// FUNCTION: SHH360 0x8236e8a8 ?Back@?$TArray@UTXMLCharacter@@@@QAAAAUTXMLCharacter@@XZ
+// FUNCTION: SHH360 0x8236e8b8 ?Back@?$TArray@UTXMLFontTexture@@@@QAAAAUTXMLFontTexture@@XZ
+// FUNCTION: SHH360 0x8236e8c8 ?Back@?$TArray@UTXMLFontGroup@@@@QAAAAUTXMLFontGroup@@XZ
+// FUNCTION: SHH360 0x8236e8d8 ??4TFontTextureData@@QAAAAU0@ABU0@@Z
+// FUNCTION: SHH360 0x8236e990 ?IsPtrType@?$type_utils@UTXMLCharacter@@@@SA_NXZ
+// FUNCTION: SHH360 0x8236e998 ?IsInGlobalHeap@?$type_utils@UTXMLCharacter@@@@SA_NABUTXMLCharacter@@@Z
+// FUNCTION: SHH360 0x8236e9a0 ?IsPtrType@?$type_utils@UTXMLFontTexture@@@@SA_NXZ
+// FUNCTION: SHH360 0x8236e9a8 ?IsInGlobalHeap@?$type_utils@UTXMLFontTexture@@@@SA_NABUTXMLFontTexture@@@Z
+// FUNCTION: SHH360 0x8236e9b0 ?IsPtrType@?$type_utils@UTXMLFontGroup@@@@SA_NXZ
+// FUNCTION: SHH360 0x8236e9b8 ?IsInGlobalHeap@?$type_utils@UTXMLFontGroup@@@@SA_NABUTXMLFontGroup@@@Z
+// FUNCTION: SHH360 0x8236eab8 ??$Serialize@UTXMLFont@@@TXMLPropertyTextStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTXMLFont@@AAUTArchive@@@Z
+// FUNCTION: SHH360 0x8236ead0 ?Begin@?$TArray@UTXMLCharacter@@@@QBAPBUTXMLCharacter@@XZ
+// FUNCTION: SHH360 0x8236ead8 ?End@?$TArray@UTXMLCharacter@@@@QBAPBUTXMLCharacter@@XZ
+// FUNCTION: SHH360 0x8236eaf8 ?Begin@?$TArray@UTXMLFontTexture@@@@QBAPBUTXMLFontTexture@@XZ
+// FUNCTION: SHH360 0x8236eb00 ?End@?$TArray@UTXMLFontTexture@@@@QBAPBUTXMLFontTexture@@XZ
+// FUNCTION: SHH360 0x8236eb20 ??$Deserialize@UTXMLFont@@@TXMLPropertyBinaryStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTXMLFont@@PBUTXMLPropNodeLink@@@Z
+// FUNCTION: SHH360 0x8236eb38 ??$Deserialize@UTXMLFont@@@TXMLPropertyTextStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTXMLFont@@PBUTXMLPropNodeLink@@@Z
+// FUNCTION: SHH360 0x8236eb50 ??$Deserialize@UTXMLFont@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTXMLFont@@PBUTXMLPropNodeLink@@@Z
+// FUNCTION: SHH360 0x8236eb68 ??$placement_new@UTXMLCharacter@@U1@@@YAPAUTXMLCharacter@@PAXABU0@@Z
+// FUNCTION: SHH360 0x8236ebd8 ??0TRGB@@QAA@ABUTColor@@@Z
+// FUNCTION: SHH360 0x8236ec38 ?GetRTTI@TInstRenderDataDirection@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x8236ec70 ?GetTypeInfo@TInstRenderDataDirection@@UBA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x8236eca8 ?IsTypeOf@TInstRenderDataDirection@@UBA_NUTTypeInfoPrim@@@Z
+// FUNCTION: SHH360 0x8236ed38 ?GetParentTypeInfo@TInstRenderDataDirection@@UBA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x8236ed70 ?GetRTTI@TInstRenderDataSprite@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x8236eda8 ?GetTypeInfo@TInstRenderDataSprite@@UBA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x8236ede0 ?IsTypeOf@TInstRenderDataSprite@@UBA_NUTTypeInfoPrim@@@Z
+// FUNCTION: SHH360 0x8236ee70 ?GetParentTypeInfo@TInstRenderDataSprite@@UBA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x8236eea8 ?GetRTTI@TInstRenderDataBox@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x8236eee0 ?GetTypeInfo@TInstRenderDataBox@@UBA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x8236ef18 ?IsTypeOf@TInstRenderDataBox@@UBA_NUTTypeInfoPrim@@@Z
+// FUNCTION: SHH360 0x8236efa8 ?GetParentTypeInfo@TInstRenderDataBox@@UBA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x8236f0b0 ?GetRTTIName@TInstRenderDataLink@@SAPBDXZ
+// FUNCTION: SHH360 0x8236f0d0 ?GetRTTI@TInstRenderDataLink@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x8236f208 ??1TInstRenderDataLink@@UAA@XZ
+// FUNCTION: SHH360 0x8236f218 ??_GTInstRenderDataLink@@UAAPAXI@Z
+// FUNCTION: SHH360 0x8236f278 ?GetRTTI@ICustomTextPoint@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x8236f2b0 ?GetRTTI@ICustomTextManager@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x8236f2e8 ??0TCharacterTextureData@@QAA@XZ
+// FUNCTION: SHH360 0x8236f3b8 ?GetRTTIName@IPoint@@SAPBDXZ
+// FUNCTION: SHH360 0x8236f3e0 ?GetRTTI@IPoint@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x8236f5f0 ??0TFontTextureData@@QAA@XZ
+// FUNCTION: SHH360 0x8236f790 ??A?$TArray@UTFontTextureData@@@@QAAAAUTFontTextureData@@H@Z
+// FUNCTION: SHH360 0x8236f798 ??A?$TArray@UTCharacterTextureData@@@@QAAAAUTCharacterTextureData@@H@Z
+// FUNCTION: SHH360 0x8236f7a0 ?IsEmpty@?$TArray@UTCustomText@@@@QBA_NXZ
+// FUNCTION: SHH360 0x8236f7c0 ??A?$TArray@UTCustomText@@@@QAAAAUTCustomText@@H@Z
+// FUNCTION: SHH360 0x8236f7c8 ?IsEmpty@?$TArray@UTFontData@@@@QBA_NXZ
+// FUNCTION: SHH360 0x8236f7e8 ??A?$TArray@UTFontData@@@@QAAAAUTFontData@@H@Z
+// FUNCTION: SHH360 0x8236f7f0 ?IsEmpty@?$TArray@PBD@@QBA_NXZ
+// FUNCTION: SHH360 0x8236f810 ??A?$TArray@UTXMLCharacter@@@@QAAAAUTXMLCharacter@@H@Z
+// FUNCTION: SHH360 0x8236f818 ??A?$TArray@UTXMLFontTexture@@@@QAAAAUTXMLFontTexture@@H@Z
+// FUNCTION: SHH360 0x8236f820 ??A?$TArray@UTXMLFontGroup@@@@QAAAAUTXMLFontGroup@@H@Z
+// FUNCTION: SHH360 0x8236f8b8 ??$Destroy@PAUTCharacterTextureData@@@opt@@YAXPAUTCharacterTextureData@@0@Z
+// FUNCTION: SHH360 0x8236f8c0 ??$DestroyOpt@PAUTFontTextureData@@@detail@opt@@YAXPAUTFontTextureData@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x8236f910 ??$DestroyOpt@PAUTXMLCharacter@@@detail@opt@@YAXPAUTXMLCharacter@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x8236f960 ??$UninitializedCopyOpt@PAUTFontTextureData@@PAU1@@detail@opt@@YAXPAUTFontTextureData@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x8236faf8 ??$MoveOpt@PAUTFontTextureData@@PAU1@@detail@opt@@YAXPAUTFontTextureData@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x8236fc08 ??$UninitializedCopyOpt@PAUTXMLCharacter@@PAU1@@detail@opt@@YAXPAUTXMLCharacter@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82371448 ??$UninitializedCopy@PAUTFontTextureData@@PAU1@@opt@@YAXPAUTFontTextureData@@00@Z
+// FUNCTION: SHH360 0x82371588 ??$UninitializedCopyOpt@PAUTCharacterTextureData@@PAU1@@detail@opt@@YAXPAUTCharacterTextureData@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x823716d8 ??$MoveOpt@PAUTCharacterTextureData@@PAU1@@detail@opt@@YAXPAUTCharacterTextureData@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82371750 ??$Move@PAUTXMLCharacter@@PAU1@@opt@@YAXPAUTXMLCharacter@@00@Z
+// FUNCTION: SHH360 0x82371f40 ??0TXMLFontTexture@@QAA@XZ
+// FUNCTION: SHH360 0x82372120 ??_GTCustomText@@QAAPAXI@Z
+// FUNCTION: SHH360 0x82372190 ??_GTXMLFontTexture@@QAAPAXI@Z
+// FUNCTION: SHH360 0x823721f0 ?Reserve@?$TArray@UTFontTextureData@@@@QAAXH@Z
+// FUNCTION: SHH360 0x82372698 ??1?$TPropertyTemplateBase@U?$TProperty_GroupList@UTCustomText@@@@UTCustomText@@UTProperty_GroupInterface@@PAU2@@@UAA@XZ
+// FUNCTION: SHH360 0x823726f0 ??0?$TPropertyTemplateBase@U?$TProperty_GroupList@UTCustomText@@@@UTCustomText@@UTProperty_GroupInterface@@PAU2@@@QAA@XZ
+// FUNCTION: SHH360 0x82372908 ?GetRTTIName@?$TProperty_GroupList@UTCustomText@@@@SAPBDXZ
+// FUNCTION: SHH360 0x82372998 ?GetRTTI@?$TProperty_GroupList@UTCustomText@@@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82372c90 ??$DestroyOpt@PAUTCustomText@@@detail@opt@@YAXPAUTCustomText@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82372e20 ?Reserve@?$TArray@UTXMLCharacter@@@@QAAXH@Z
+// FUNCTION: SHH360 0x82372e38 ??$DestroyOpt@PAUTXMLFontTexture@@@detail@opt@@YAXPAUTXMLFontTexture@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82372e90 ??_GTFontData@@QAAPAXI@Z
+// FUNCTION: SHH360 0x82372ef0 ?Reserve@?$TArray@UTCharacterTextureData@@@@QAAXH@Z
+// FUNCTION: SHH360 0x82373568 ??0?$TProperty_GroupList@UTCustomText@@@@QAA@PBDH@Z
+// FUNCTION: SHH360 0x82373908 ??0?$TProperty_GroupList@UTCustomText@@@@QAA@XZ
+// FUNCTION: SHH360 0x82373948 ??$DestroyOpt@PAUTFontData@@@detail@opt@@YAXPAUTFontData@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x823739a0 ?AddAndGet@?$TArray@UTXMLCharacter@@@@QAAAAUTXMLCharacter@@ABU2@@Z
+// FUNCTION: SHH360 0x82374110 ??0TXMLFontGroup@@QAA@XZ
+// FUNCTION: SHH360 0x82374298 ??_GTXMLFontGroup@@QAAPAXI@Z
+// FUNCTION: SHH360 0x82374ee8 ??$XML_SerializationDelegate@UTXMLCharacter@@@@YAXAAUTXMLCharacter@@AAUTXMLPropertyFormatter@@@Z
+// FUNCTION: SHH360 0x82374ef0 ??$DestroyOpt@PAUTXMLFontGroup@@@detail@opt@@YAXPAUTXMLFontGroup@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82374f48 ??0TXMLFontTexture@@QAA@ABU0@@Z
+// FUNCTION: SHH360 0x82375038 ??4TXMLFontTexture@@QAAAAU0@ABU0@@Z
+// FUNCTION: SHH360 0x82375080 ??$placement_new@UTXMLFontTexture@@U1@@@YAPAUTXMLFontTexture@@PAXABU0@@Z
+// FUNCTION: SHH360 0x82375898 ??$XML_ElementList@UTXMLCharacter@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTXMLCharacter@@@@H@Z
+// FUNCTION: SHH360 0x82375bf0 ??$placement_new@UTFontData@@U1@@@YAPAUTFontData@@PAXABU0@@Z
+// FUNCTION: SHH360 0x82375c08 ??$UninitializedCopyOpt@PAUTXMLFontTexture@@PAU1@@detail@opt@@YAXPAUTXMLFontTexture@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82376380 ??$UninitializedCopyOpt@PAUTFontData@@PAU1@@detail@opt@@YAXPAUTFontData@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x823763d0 ??$placement_new@UTCustomText@@U1@@@YAPAUTCustomText@@PAXABU0@@Z
+// FUNCTION: SHH360 0x82376478 ??$Move@PAUTXMLFontTexture@@PAU1@@opt@@YAXPAUTXMLFontTexture@@00@Z
+// FUNCTION: SHH360 0x823764a8 ?XML_Serialize@TXMLFontTexture@@QAAXAAUTXMLPropertyFormatter@@@Z
+// FUNCTION: SHH360 0x82376510 ??0TXMLFont@@QAA@XZ
+// FUNCTION: SHH360 0x823766c0 ??$XML_SerializationDelegate@UTXMLFontTexture@@@@YAXAAUTXMLFontTexture@@AAUTXMLPropertyFormatter@@@Z
+// FUNCTION: SHH360 0x82376728 ??$UninitializedCopyOpt@PAUTCustomText@@PAU1@@detail@opt@@YAXPAUTCustomText@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82376778 ??$Move@PAUTFontData@@PAU1@@opt@@YAXPAUTFontData@@00@Z
+// FUNCTION: SHH360 0x823770e8 ?Reserve@?$TArray@UTXMLFontTexture@@@@QAAXH@Z
+// FUNCTION: SHH360 0x82377100 ??$Move@PAUTCustomText@@PAU1@@opt@@YAXPAUTCustomText@@00@Z
+// FUNCTION: SHH360 0x82377628 ?AddAndGet@?$TArray@UTXMLFontTexture@@@@QAAAAUTXMLFontTexture@@ABU2@@Z
+// FUNCTION: SHH360 0x82378128 ??0TXMLFontGroup@@QAA@ABU0@@Z
+// FUNCTION: SHH360 0x82378190 ??4TXMLFontGroup@@QAAAAU0@ABU0@@Z
+// FUNCTION: SHH360 0x823781d8 ??$placement_new@UTXMLFontGroup@@U1@@@YAPAUTXMLFontGroup@@PAXABU0@@Z
+// FUNCTION: SHH360 0x823781f0 ?XML_Serialize@TXMLFontGroup@@QAAXAAUTXMLPropertyFormatter@@@Z
+// FUNCTION: SHH360 0x82378460 ??$Prop_AddGrpList_@UTCustomText@@@TScriptDef@@QAAPAUTProperty@@PBDAAU?$TArray@UTCustomText@@@@FG0H@Z
+// FUNCTION: SHH360 0x82378468 ??$XML_SerializationDelegate@UTXMLFontGroup@@@@YAXAAUTXMLFontGroup@@AAUTXMLPropertyFormatter@@@Z
+// FUNCTION: SHH360 0x823785c0 ??$UninitializedCopyOpt@PAUTXMLFontGroup@@PAU1@@detail@opt@@YAXPAUTXMLFontGroup@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82378ad0 ??$Move@PAUTXMLFontGroup@@PAU1@@opt@@YAXPAUTXMLFontGroup@@00@Z
+// FUNCTION: SHH360 0x82378e70 ?Reserve@?$TArray@UTXMLFontGroup@@@@QAAXH@Z
+// FUNCTION: SHH360 0x823790f0 ?AddAndGet@?$TArray@UTXMLFontGroup@@@@QAAAAUTXMLFontGroup@@ABU2@@Z
+// FUNCTION: SHH360 0x82379388 ?XML_Serialize@TXMLFont@@QAAXAAUTXMLPropertyFormatter@@@Z
+// FUNCTION: SHH360 0x823793a8 ??$Serialize@UTXMLFont@@@TXMLPropertyBinaryStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTXMLFont@@AAUTArchive@@@Z
+// FUNCTION: SHH360 0x823794b0 ??$Serialize@UTXMLFont@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTXMLFont@@AAUTArchive@@@Z
+// FUNCTION: SHH360 0x823794d0 ??$Deserialize@UTXMLFont@@@TXMLPropertyTextStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTXMLFont@@PBUTXMLPropNodeLink@@@Z
+// FUNCTION: SHH360 0x82370f78 ?SlayEd_Init@ICustomTextManager@@QAAXXZ
+// FUNCTION: SHH360 0x82373048 ?SlayEd_QueryDrawInfo@ICustomTextPoint@@QAAXAAU?$TArray@PAUTInstRenderData@@@@@Z
+// FUNCTION: SHH360 0x82373258 ?SlayEd_QueryDrawInfo@ICustomTextManager@@QAAXAAU?$TArray@PAUTInstRenderData@@@@@Z

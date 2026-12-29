@@ -59,8 +59,13 @@ protected:
 public:
 	IVariableQuery();
 	virtual ~IVariableQuery();
+#ifdef _XBOX
+	void SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList);
+	const char* SlayEd_QueryDrawSpriteID();
+#else
 	virtual void SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList);
 	virtual const char* SlayEd_QueryDrawSpriteID();
+#endif
 	virtual void Prop_Serialize();
 	virtual bool Init();
 	virtual void Trigger();

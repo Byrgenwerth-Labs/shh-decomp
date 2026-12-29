@@ -234,9 +234,19 @@ float ISilentHillRadio::GetVolumeIntensity(const TArray<IInstancePtr<IObject> >&
 // FUNCTION: SHH 0x10dd8c20 ??_E?$TScriptDefTemplate@UISilentHillRadioControl@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82aeeeb8
 // FUNCTION: SHH 0x10dd8fc0 ??_E?$TScriptDefTemplate@UISilentHillRadio@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82aeef08
 
-// FUNCTION: SHH 0x10dd88d0 // STUB: SHH360 0x82aeeac8
+// FUNCTION: SHH 0x10dd88d0 // FUNCTION: SHH360 0x82aeeac8
 // FUNCTION: SHH 0x10dd8a50 // FUNCTION: SHH360 0x82aef400
-// FUNCTION: SHH 0x10dd8a80 // STUB: SHH360 0x82aeeba0
-// FUNCTION: SHH 0x10dd8c70 // STUB: SHH360 0x82aeece8
+// FUNCTION: SHH 0x10dd8a80 // FUNCTION: SHH360 0x82aeeba0
+// FUNCTION: SHH 0x10dd8c70 // FUNCTION: SHH360 0x82aeece8
 // FUNCTION: SHH 0x10dd8df0 // FUNCTION: SHH360 0x82aef438
-// FUNCTION: SHH 0x10dd8e20 // STUB: SHH360 0x82aeedc0
+// FUNCTION: SHH 0x10dd8e20 // FUNCTION: SHH360 0x82aeedc0
+
+// FUNCTION: SHH360 0x82aee708 ??1?$TScriptDefTemplate@UISilentHillRadioControl@@@@UAA@XZ
+// FUNCTION: SHH360 0x82aee7b8 ?GetRTTIName@ISilentHillRadioControl@@SAPBDXZ
+// FUNCTION: SHH360 0x82aee7e0 ??1ISilentHillRadioControl@@UAA@XZ
+// FUNCTION: SHH360 0x82aee898 ??1?$TScriptDefTemplate@UISilentHillRadio@@@@UAA@XZ
+// FUNCTION: SHH360 0x82aee978 ?GetRTTIName@ISilentHillRadio@@SAPBDXZ
+// FUNCTION: SHH360 0x82aeea80 ??0?$TScriptDefTemplate@UISilentHillRadioControl@@@@QAA@PBD0IH@Z
+// FUNCTION: SHH360 0x82aeeca0 ??0?$TScriptDefTemplate@UISilentHillRadio@@@@QAA@PBD0IH@Z
+// FUNCTION: SHH360 0x82aeef58 ?GetRTTI@ISilentHillRadioControl@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82aef090 ?GetRTTI@ISilentHillRadio@@SA?AUTTypeInfoPrim@@XZ

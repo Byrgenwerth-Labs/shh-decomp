@@ -51,7 +51,9 @@ private:
 	int m_activeBarIndex;
 	bool m_bActive;
 public:
+#ifndef _XBOX
 	virtual void OnMapUnload();
+#endif
 };
 
 }

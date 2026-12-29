@@ -367,3 +367,31 @@ template THash<unsigned char*>::iterator THash<unsigned char*>::FindItem(unsigne
 // FUNCTION: SHH 0x10324740 ??_E?$TPropertyTemplateBase@UTCoreProperty_Object@@U?$IInstancePtr@UIInstance@@@@UTProperty@@U2@@@UAEPAXI@Z // FUNCTION: SHH360 0x823eab58
 
 // FUNCTION: SHH 0x103240f0 ?SetValue@?$TPropertyValueTemplate@UTCoreProperty_Object@@U?$IInstancePtr@UIInstance@@@@U?$TPropertyTemplateBase@UTCoreProperty_Object@@U?$IInstancePtr@UIInstance@@@@UTProperty@@U2@@@@@UAEXPAXABU?$IInstancePtr@UIInstance@@@@F@Z // FUNCTION: SHH360 0x823eb088
+
+// FUNCTION: SHH360 0x823ea960 ??1?$TPropertyTemplateBase@UTCoreProperty_Object@@U?$IInstancePtr@UIInstance@@@@UTProperty@@U2@@@UAA@XZ
+// FUNCTION: SHH360 0x823ea9c0 ??0?$TPropertyTemplateBase@UTCoreProperty_Object@@U?$IInstancePtr@UIInstance@@@@UTProperty@@U2@@@QAA@XZ
+// FUNCTION: SHH360 0x823eaa00 ?GetRTTIName@TCoreProperty_Object@@SAPBDXZ
+// FUNCTION: SHH360 0x823eaba8 ??0?$IInstancePtr@UIInstance@@@@QAA@H@Z
+// FUNCTION: SHH360 0x823eabb0 ?GetInternalData@?$IInstancePtr@UIInstance@@@@QAAHXZ
+// FUNCTION: SHH360 0x823eabb8 ?second@iterator@?$THash@PAE@@QBAAAPAEXZ
+// FUNCTION: SHH360 0x823eabc8 ??8iterator@?$THash@PAE@@QBA_NU01@@Z
+// FUNCTION: SHH360 0x823eabf8 ??0iterator@?$THash@PAE@@QAA@ABU01@@Z
+// FUNCTION: SHH360 0x823eaca8 ?Begin@?$TArray@PAE@@QAAPAPAEXZ
+// FUNCTION: SHH360 0x823eacb0 ??0iterator@?$THash@PAE@@QAA@PBU1@PAUTHashNode@1@H@Z
+// FUNCTION: SHH360 0x823eacc0 ?IsPtrType@?$type_utils@PAE@@SA_NXZ
+// FUNCTION: SHH360 0x823eacc8 ?IsInGlobalHeap@?$type_utils@PAE@@SA_NPBE@Z
+// FUNCTION: SHH360 0x823eacd0 ?Length@?$TArray@PAE@@QBAHXZ
+// FUNCTION: SHH360 0x823eacd8 ??$DestroyOpt@PAPAE@detail@opt@@YAXPAPAE0U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x823ead08 ??$UninitializedCopyOpt@PAPAEPAPAE@detail@opt@@YAXPAPAE00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x823ead30 ??$MoveOpt@PAE@detail@opt@@YAXPAPAE00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x823ead50 ?GetRTTI@TCoreProperty_Object@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x823ead88 ??0?$TPropertyValueTemplate@UTCoreProperty_Object@@U?$IInstancePtr@UIInstance@@@@U?$TPropertyTemplateBase@UTCoreProperty_Object@@U?$IInstancePtr@UIInstance@@@@UTProperty@@U2@@@@@QAA@XZ
+// FUNCTION: SHH360 0x823eadc8 ??1?$TPropertyValueTemplate@UTCoreProperty_Object@@U?$IInstancePtr@UIInstance@@@@U?$TPropertyTemplateBase@UTCoreProperty_Object@@U?$IInstancePtr@UIInstance@@@@UTProperty@@U2@@@@@UAA@XZ
+// FUNCTION: SHH360 0x823eb158 ??B?$IInstancePtr@UIInstance@@@@QBAPAUIInstance@@XZ
+// FUNCTION: SHH360 0x823eb160 ??C?$IInstancePtr@UIInstance@@@@QBAPAUIInstance@@XZ
+// FUNCTION: SHH360 0x823eb228 ?End@?$TArray@PAE@@QAAPAPAEXZ
+// FUNCTION: SHH360 0x823eb240 ??$Destroy@PAPAE@opt@@YAXPAPAE0@Z
+// FUNCTION: SHH360 0x823eb248 ??$UninitializedCopy@PAPAEPAPAE@opt@@YAXPAPAE00@Z
+// FUNCTION: SHH360 0x823eb318 ??$Move@PAPAEPAPAE@opt@@YAXPAPAE00@Z
+// FUNCTION: SHH360 0x823eb338 ??0?$TPropertyTemplateValue@UTCoreProperty_Object@@U?$IInstancePtr@UIInstance@@@@UTProperty@@U2@@@QAA@XZ
+// FUNCTION: SHH360 0x823ec440 ?end@?$THash@PAE@@QBA?AUiterator@1@XZ

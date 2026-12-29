@@ -452,3 +452,9 @@ void IInventoryQuery::Trigger() // FUNCTION: SHH 0x10849750 // STUB: SHH360 0x82
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x1084bfb0 ??_EIInventoryQuery@@UAEPAXI@Z // FUNCTION: SHH360 0x827714d8
 // FUNCTION: SHH 0x1084c400 ??_G?$TScriptDefTemplate@UIInventoryQuery@@@@UAEPAXI@Z // FUNCTION: SHH360 0x827701d8
+
+// FUNCTION: SHH360 0x82770030 ??1?$TScriptDefTemplate@UIInventoryQuery@@@@UAA@XZ
+// FUNCTION: SHH360 0x827700a8 ??0?$TScriptDefTemplate@UIInventoryQuery@@@@QAA@PBD0IH@Z
+// FUNCTION: SHH360 0x827700f0 ?GetRTTIName@IInventoryQuery@@SAPBDXZ
+// FUNCTION: SHH360 0x82770228 ??0?$IInstancePtr@UIPickup@@@@QAA@H@Z
+// FUNCTION: SHH360 0x82770230 ?GetRTTI@IInventoryQuery@@SA?AUTTypeInfoPrim@@XZ

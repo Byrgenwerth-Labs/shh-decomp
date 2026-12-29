@@ -918,3 +918,37 @@ template void opt::Move<TSwarmAttachmentManager::TSwarmBone*, TSwarmAttachmentMa
 template TSmoother<TVector>::~TSmoother();
 template void TSmoother<TVector>::Update(float);
 template TVector Smooth<TVector>(const TVector&, const TVector&, TVector&, float, float);
+
+// FUNCTION: SHH360 0x82a4cbc8 ??0TSwarmBone@TSwarmAttachmentManager@@QAA@ABUTIDString@@MFPBD@Z
+// FUNCTION: SHH360 0x82a4cc20 ?GetDetachSeq@TSwarmBone@TSwarmAttachmentManager@@QBAPBDXZ
+// FUNCTION: SHH360 0x82a4cc28 ?GetAttachSeq@TSwarmBone@TSwarmAttachmentManager@@QBAFXZ
+// FUNCTION: SHH360 0x82a4cc30 ?GetPriority@TSwarmBone@TSwarmAttachmentManager@@QBAMXZ
+// FUNCTION: SHH360 0x82a4cc38 ?GetOccupant@TSwarmBone@TSwarmAttachmentManager@@QBAHXZ
+// FUNCTION: SHH360 0x82a4cc40 ?IsClaimed@TSwarmBone@TSwarmAttachmentManager@@QBA_NXZ
+// FUNCTION: SHH360 0x82a4cc58 ?SetClaimed@TSwarmBone@TSwarmAttachmentManager@@QAAXH@Z
+// FUNCTION: SHH360 0x82a4cc60 ?GetClaimed@TSwarmBone@TSwarmAttachmentManager@@QBAHXZ
+// FUNCTION: SHH360 0x82a4cc68 ?GetRTTIName@TCommit_FlyToTarget@@SAPBDXZ
+// FUNCTION: SHH360 0x82a4cc78 ?SetBlendToAttachment@TCommit_FlyToTarget@@QAAX_N@Z
+// FUNCTION: SHH360 0x82a4cc80 ?SetBlendAmount@TCommit_FlyToTarget@@QAAXM@Z
+// FUNCTION: SHH360 0x82a4cc88 ?MidairCollision@TCommit_FlyToTarget@@QBA_NXZ
+// FUNCTION: SHH360 0x82a4cc90 ?HowMuchFlightIsComplete@TCommit_FlyToTarget@@QBAMXZ
+// FUNCTION: SHH360 0x82a4cca0 ?Attach@TCommit_FlyToTarget@@QAAXXZ
+// FUNCTION: SHH360 0x82a4ccb8 ?SetFlightSpeed@TCommit_FlyToTarget@@QAAXM@Z
+// FUNCTION: SHH360 0x82a4ccc0 ?SetFaceFlightPath@TCommit_FlyToTarget@@QAAX_N@Z
+// FUNCTION: SHH360 0x82a4ccc8 ?SetUseSpeedNotTravelTime@TCommit_FlyToTarget@@QAAXM@Z
+// FUNCTION: SHH360 0x82a4cd18 ??0?$TSmoother@UTVector@@@@QAA@M@Z
+// FUNCTION: SHH360 0x82a4cd28 ?Reset@?$TSmoother@UTVector@@@@QAAXABUTVector@@@Z
+// FUNCTION: SHH360 0x82a4cd58 ?SetNewTarget@?$TSmoother@UTVector@@@@QAAXABUTVector@@@Z
+// FUNCTION: SHH360 0x82a4cd70 ?GetCurPtr@?$TSmoother@UTVector@@@@QBAPBUTVector@@XZ
+// FUNCTION: SHH360 0x82a4cd78 ?SetSmoothTime@?$TSmoother@UTVector@@@@QAAXM@Z
+// FUNCTION: SHH360 0x82a4ce80 ?IsPtrType@?$type_utils@UTSwarmBone@TSwarmAttachmentManager@@@@SA_NXZ
+// FUNCTION: SHH360 0x82a4ce88 ?IsInGlobalHeap@?$type_utils@UTSwarmBone@TSwarmAttachmentManager@@@@SA_NABUTSwarmBone@TSwarmAttachmentManager@@@Z
+// FUNCTION: SHH360 0x82a4ce90 ?Capacity@?$TArray@UTSwarmBone@TSwarmAttachmentManager@@@@QBAHXZ
+// FUNCTION: SHH360 0x82a4cec0 ??$placement_new@UTSwarmBone@TSwarmAttachmentManager@@U12@@@YAPAUTSwarmBone@TSwarmAttachmentManager@@PAXABU01@@Z
+// FUNCTION: SHH360 0x82a4cf68 ??$MoveOpt@PAUTSwarmBone@TSwarmAttachmentManager@@PAU12@@detail@opt@@YAXPAUTSwarmBone@TSwarmAttachmentManager@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82a4cfd8 ?GetRTTI@TCommit_FlyToTarget@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82a4d600 ?IsEmpty@?$TArray@UTSwarmBone@TSwarmAttachmentManager@@@@QBA_NXZ
+// FUNCTION: SHH360 0x82a4d620 ??A?$TArray@UTSwarmBone@TSwarmAttachmentManager@@@@QAAAAUTSwarmBone@TSwarmAttachmentManager@@H@Z
+// FUNCTION: SHH360 0x82a4d848 ??$MoveBackwardsOpt@PAUTSwarmBone@TSwarmAttachmentManager@@PAU12@@detail@opt@@YAXPAUTSwarmBone@TSwarmAttachmentManager@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82a4d8e8 ??$UninitializedCopyOpt@PAUTSwarmBone@TSwarmAttachmentManager@@PAU12@@detail@opt@@YAXPAUTSwarmBone@TSwarmAttachmentManager@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82a4f860 ??$UninitializedCopy@PAUTSwarmBone@TSwarmAttachmentManager@@PAU12@@opt@@YAXPAUTSwarmBone@TSwarmAttachmentManager@@00@Z

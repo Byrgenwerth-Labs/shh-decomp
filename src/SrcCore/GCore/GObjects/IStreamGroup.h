@@ -21,7 +21,11 @@ struct IStreamGroup : public IEntity
 	TArray<IInstancePtr<IObject> > m_dTriggerOnLoad; /* +0x244 */
 	TArray<IInstancePtr<IObject> > m_dUnTriggerOnLoad; /* +0x264 */
 	int m_index; /* +0x284 */
+#ifdef _XBOX
+	void SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList);
+#else
 	virtual void SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList);
+#endif
 private:
 	bool m_bLoadAtLevelLoad; /* +0x288 */
 	static void StreamGroupLoadCallback(int groupIndex, void* pData); // istreamgroup.cpp:29

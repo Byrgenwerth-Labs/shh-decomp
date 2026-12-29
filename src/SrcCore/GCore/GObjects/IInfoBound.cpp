@@ -183,3 +183,12 @@ bool IInfoBound::GetDebugWatchInfo(TArray<TWatchText>& dList, unsigned int mode,
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x1035bde0 ??_EIInfoBound@@UAEPAXI@Z // FUNCTION: SHH360 0x824176d8
 // FUNCTION: SHH 0x1035c260 ??_E?$TScriptDefTemplate@UIInfoBound@@@@UAEPAXI@Z // FUNCTION: SHH360 0x824173f8
+
+// FUNCTION: SHH360 0x82417028 ?GetRTTIName@IInfoBound@@SAPBDXZ
+// FUNCTION: SHH360 0x82417038 ??1?$TScriptDefTemplate@UIInfoBound@@@@UAA@XZ
+// FUNCTION: SHH360 0x82417100 ?GetRTTIName@ITriggerBound@@SAPBDXZ
+// FUNCTION: SHH360 0x824171c0 ??0?$TScriptDefTemplate@UIInfoBound@@@@QAA@PBD0IH@Z
+// FUNCTION: SHH360 0x824174d8 ?GetRTTI@ITriggerBound@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x824175a0 ?GetRTTI@IInfoBound@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82417760 ??A?$TArray@UTOverlapData@@@@QAAAAUTOverlapData@@H@Z
+// FUNCTION: SHH360 0x82417ab8 ?SlayEd_QueryDrawInfo@IInfoBound@@QAAXAAU?$TArray@PAUTInstRenderData@@@@@Z

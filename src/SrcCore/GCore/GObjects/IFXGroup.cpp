@@ -83,7 +83,7 @@ void IFXGroup::PreCache() // FUNCTION: SHH 0x107b49f0 // FUNCTION: SHH360 0x826f
 	m_GroupInstance.PreCache();
 }
 
-bool IFXGroup::Init() // FUNCTION: SHH 0x107b4a10 // The group lock, sleep flag and UI transform await byte verification. // STUB: SHH360 0x826f81b0
+bool IFXGroup::Init() // FUNCTION: SHH 0x107b4a10 // The group lock, sleep flag and UI transform await byte verification. // FUNCTION: SHH360 0x826f81b0
 {
 	if (!IObject::Init())
 		return false;
@@ -532,7 +532,7 @@ void IFXGroup::UpdateGroupPosition_Attachment(IObject* pAttachedTo) // FUNCTION:
 	}
 }
 
-void IFXGroup::UpdateGroupPosition_Chunks() // FUNCTION: SHH 0x107b6900 // STUB: SHH360 0x826f93c8
+void IFXGroup::UpdateGroupPosition_Chunks() // FUNCTION: SHH 0x107b6900 // FUNCTION: SHH360 0x826f93c8
 {
 	if (m_dEmissionArray.IsEmpty())
 	{
@@ -1002,10 +1002,35 @@ TInstRenderDataMeshEffect::TInstRenderDataMeshEffect(const char* path, const cha
 // FUNCTION: SHH 0x107b8f30 ??_GTInstRenderDataMeshEffect@@UAEPAXI@Z
 // FUNCTION: SHH 0x107b8f70 ??C?$TResource@UTFXTemplate@@@@QAEPAUTFXTemplate@@XZ // STUB: SHH360 0x826f7e10
 // FUNCTION: SHH 0x107b90d0 ??C?$TResource@UTFXMeshTemplate@@@@QAEPAUTFXMeshTemplate@@XZ
-// FUNCTION: SHH 0x107b9960 ?CreateInstance@?$TScriptDefTemplate@UIFXGroup@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x826f7f28
+// FUNCTION: SHH 0x107b9960 ?CreateInstance@?$TScriptDefTemplate@UIFXGroup@@@@UAEPAUIInstance@@XZ // FUNCTION: SHH360 0x826f7f28
 // FUNCTION: SHH 0x107b9ae0 ?GetTypeInfo@?$TScriptDefTemplate@UIFXGroup@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x826f9058
-// FUNCTION: SHH 0x107b9b10 ?CreateDefaultInstance@?$TScriptDefTemplate@UIFXGroup@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x826fa280
+// FUNCTION: SHH 0x107b9b10 ?CreateDefaultInstance@?$TScriptDefTemplate@UIFXGroup@@@@MAEPAUIInstance@@XZ // FUNCTION: SHH360 0x826fa280
 // FUNCTION: SHH 0x107b9cb0 ??_E?$TScriptDefTemplate@UIFXGroup@@@@UAEPAXI@Z // FUNCTION: SHH360 0x826f8000
 
 template TFXTemplate* TResource<TFXTemplate>::operator->();
 template TFXMeshTemplate* TResource<TFXMeshTemplate>::operator->();
+
+// FUNCTION: SHH360 0x826f7750 ??0TQuat@@QAA@ABUTAxisAngle@@@Z
+// FUNCTION: SHH360 0x826f7780 ??0TBoundSphere@@QAA@ABU0@@Z
+// FUNCTION: SHH360 0x826f77a8 ?Mtx_GetLastWorld@IGroupEntity@@QAAAAUTMatrix4@@XZ
+// FUNCTION: SHH360 0x826f77b0 ?GetMovementNorm@IGroupEntity@@QAAAAUTVector@@XZ
+// FUNCTION: SHH360 0x826f77b8 ?IsPositionDirty@IGroupEntity@@QAA_NXZ
+// FUNCTION: SHH360 0x826f77c0 ?GetTemplateName@TFXEventMapper@@QAAAAUTString@@XZ
+// FUNCTION: SHH360 0x826f77c8 ?UseUIList@TFXGroupTemplate@@QAA_NXZ
+// FUNCTION: SHH360 0x826f77d0 ?IsSphereEnabled@TFXGroupInstance@@QAA_NXZ
+// FUNCTION: SHH360 0x826f77d8 ??1?$TScriptDefTemplate@UIFXGroup@@@@UAA@XZ
+// FUNCTION: SHH360 0x826f7de8 ?IsPtrValid@?$TResource@UTFXTemplate@@@@QBA_NXZ
+// FUNCTION: SHH360 0x826f7ee0 ??0?$TScriptDefTemplate@UIFXGroup@@@@QAA@PBD0IH@Z
+// FUNCTION: SHH360 0x826f8050 ?Length@?$TArray@PAUTFXInstance@@@@QBAHXZ
+// FUNCTION: SHH360 0x826f80d0 ??$MathMin@HH@@YAHHH@Z
+// FUNCTION: SHH360 0x826f80e0 ?Length@?$TArray@PAUTMatrix4@@@@QBAHXZ
+// FUNCTION: SHH360 0x826f80e8 ?Begin@?$TArray@PAUTMatrix4@@@@QAAPAPAUTMatrix4@@XZ
+// FUNCTION: SHH360 0x826f80f0 ?End@?$TArray@PAUTMatrix4@@@@QAAPAPAUTMatrix4@@XZ
+// FUNCTION: SHH360 0x826f8108 ??$DestroyOpt@PAPAUTMatrix4@@@detail@opt@@YAXPAPAUTMatrix4@@0U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x826f8138 ??$UninitializedCopyOpt@PAPAUTMatrix4@@PAPAU1@@detail@opt@@YAXPAPAUTMatrix4@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x826f8160 ??$MoveOpt@PAUTMatrix4@@@detail@opt@@YAXPAPAUTMatrix4@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x826f81a8 ?GetInstanceCount@TFXGroupInstance@@QAAHXZ
+// FUNCTION: SHH360 0x826f9090 ?IsEmpty@?$TArray@PAUTMatrix4@@@@QBA_NXZ
+// FUNCTION: SHH360 0x826f90b0 ??$Destroy@PAPAUTMatrix4@@@opt@@YAXPAPAUTMatrix4@@0@Z
+// FUNCTION: SHH360 0x826f90b8 ??$UninitializedCopy@PAPAUTMatrix4@@PAPAU1@@opt@@YAXPAPAUTMatrix4@@00@Z
+// FUNCTION: SHH360 0x826f90e0 ??$Move@PAPAUTMatrix4@@PAPAU1@@opt@@YAXPAPAUTMatrix4@@00@Z

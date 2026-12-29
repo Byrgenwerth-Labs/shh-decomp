@@ -814,3 +814,12 @@ bool TInstRenderDataBoundHandlerSpecial::OnHandleUpdate(TInstHandleData* pInstHa
 // FUNCTION: SHH 0x10e16520 ?GetTypeInfo@?$TScriptDefTemplate@UISpecialTriggerBound@@@@UAE?AUTTypeInfoPrim@@XZ
 // FUNCTION: SHH 0x10e16550 ?CreateDefaultInstance@?$TScriptDefTemplate@UISpecialTriggerBound@@@@MAEPAUIInstance@@XZ
 // FUNCTION: SHH 0x10e166f0 ??_G?$TScriptDefTemplate@UISpecialTriggerBound@@@@UAEPAXI@Z
+
+// FUNCTION: SHH360 0x82b17b60 ?SetRadius@IBound@@QAAXM@Z
+// FUNCTION: SHH360 0x82b17b70 ?SetWidth@IBound@@QAAXM@Z
+// FUNCTION: SHH360 0x82b17b88 ?SetHeight@IBound@@QAAXM@Z
+// FUNCTION: SHH360 0x82b17ba0 ?SetDepth@IBound@@QAAXM@Z
+// FUNCTION: SHH360 0x82b17bb8 ??1?$TScriptDefTemplate@UIBound@@@@UAA@XZ
+// FUNCTION: SHH360 0x82b17ce0 ??0?$TScriptDefTemplate@UIBound@@@@QAA@PBD0IH@Z
+// FUNCTION: SHH360 0x82b194c0 ??1TInstRenderDataBoundHandler@@UAA@XZ
+// FUNCTION: SHH360 0x82b17cb8 ?SlayEd_QueryDrawSpriteID@IBound@@QAAPBDXZ

@@ -135,3 +135,26 @@ template void TXMLPropertyTextStreamWriter::XML_ElementList<TWeaponRecoilData>(T
 // FUNCTION: SHH 0x10eea380 ??1TWeaponRecoilData@@QAE@XZ // FUNCTION: SHH360 0x82ba9308
 // FUNCTION: SHH 0x10eeaba0 ??$UninitializedCopy@PAUTWeaponRecoilData@@PAU1@@opt@@YAXPAUTWeaponRecoilData@@00@Z // FUNCTION: SHH360 0x82ba9b88
 // FUNCTION: SHH 0x10eeac90 ??$MoveOpt@PAUTWeaponRecoilData@@PAU1@@detail@opt@@YAXPAUTWeaponRecoilData@@00U?$IsPODTag@$0A@@01@@Z // FUNCTION: SHH360 0x82ba95c8
+
+// FUNCTION: SHH360 0x82ba9168 ??0TWallRecoilMessage@@QAA@ABUTVector@@0@Z
+// FUNCTION: SHH360 0x82ba9220 ?Length@?$TArray@UTWeaponRecoilData@@@@QBAHXZ
+// FUNCTION: SHH360 0x82ba9228 ?Begin@?$TArray@UTWeaponRecoilData@@@@QAAPAUTWeaponRecoilData@@XZ
+// FUNCTION: SHH360 0x82ba9230 ?End@?$TArray@UTWeaponRecoilData@@@@QAAPAUTWeaponRecoilData@@XZ
+// FUNCTION: SHH360 0x82ba92d0 ??0TWeaponRecoilData@@QAA@XZ
+// FUNCTION: SHH360 0x82ba9340 ??0TWeaponRecoilData@@QAA@ABU0@@Z
+// FUNCTION: SHH360 0x82ba9398 ??_GTWeaponRecoilData@@QAAPAXI@Z
+// FUNCTION: SHH360 0x82ba93f8 ?Back@?$TArray@UTWeaponRecoilData@@@@QAAAAUTWeaponRecoilData@@XZ
+// FUNCTION: SHH360 0x82ba9408 ??4TWeaponRecoilData@@QAAAAU0@ABU0@@Z
+// FUNCTION: SHH360 0x82ba9450 ?IsPtrType@?$type_utils@UTWeaponRecoilData@@@@SA_NXZ
+// FUNCTION: SHH360 0x82ba9458 ?IsInGlobalHeap@?$type_utils@UTWeaponRecoilData@@@@SA_NABUTWeaponRecoilData@@@Z
+// FUNCTION: SHH360 0x82ba9488 ??$placement_new@UTWeaponRecoilData@@U1@@@YAPAUTWeaponRecoilData@@PAXABU0@@Z
+// FUNCTION: SHH360 0x82ba9500 ??A?$TArray@UTWeaponRecoilData@@@@QAAAAUTWeaponRecoilData@@H@Z
+// FUNCTION: SHH360 0x82ba9508 ??$DestroyOpt@PAUTWeaponRecoilData@@@detail@opt@@YAXPAUTWeaponRecoilData@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82ba9560 ??$UninitializedCopyOpt@PAUTWeaponRecoilData@@PAU1@@detail@opt@@YAXPAUTWeaponRecoilData@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82ba9bb8 ??$Move@PAUTWeaponRecoilData@@PAU1@@opt@@YAXPAUTWeaponRecoilData@@00@Z
+// FUNCTION: SHH360 0x82baa020 ?GetRTTIName@TWeaponComponentWallRecoil@@SAPBDXZ
+// FUNCTION: SHH360 0x82baa040 ?GetRTTI@TWeaponComponentWallRecoil@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82baa288 ?Reserve@?$TArray@UTWeaponRecoilData@@@@QAAXH@Z
+// FUNCTION: SHH360 0x82baa3f8 ?AddAndGet@?$TArray@UTWeaponRecoilData@@@@QAAAAUTWeaponRecoilData@@ABU2@@Z
+// FUNCTION: SHH360 0x82baa498 ??$XML_SerializationDelegate@UTWeaponRecoilData@@@@YAXAAUTWeaponRecoilData@@AAUTXMLPropertyFormatter@@@Z
+// FUNCTION: SHH360 0x82baa9d8 ??$XML_ElementList@UTWeaponRecoilData@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTWeaponRecoilData@@@@H@Z

@@ -176,3 +176,5 @@ void TAISensorNeedlerRetreatPosition::NotifyDatabaseRefreshed() // FUNCTION: SHH
 			m_fDesiredRetreatDistance = pField->GetAsFloat();
 	}
 }
+
+// FUNCTION: SHH360 0x82b0c890 ?Set_RetreatPosition@TAIBrainSHV@@QAAXABUTVector@@@Z

@@ -1040,11 +1040,48 @@ template void TArray<TNMEdge*>::Erase(TNMEdge**, TNMEdge**);
 // FUNCTION: SHH 0x103332d0 ??$rtti_cast@UIInteractiveMesh@@@@YAPAUIInteractiveMesh@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x823f75f0
 template IInteractiveMesh* rtti_cast<IInteractiveMesh>(TRTTI*);
 
-
-
-
-
-
-
-
-
+// FUNCTION: SHH360 0x823f6460 ?Set@TNMFaceLocater@@QAAXEG@Z
+// FUNCTION: SHH360 0x823f6470 ?GetFaceIndex@TNMFaceLocater@@QBAGXZ
+// FUNCTION: SHH360 0x823f6478 ??0TNMEdgeLocater@@QAA@XZ
+// FUNCTION: SHH360 0x823f65c0 ??0TPlane@@QAA@XZ
+// FUNCTION: SHH360 0x823f65c8 ?GetYLength@TBoundBox@@QBAMXZ
+// FUNCTION: SHH360 0x823f6748 ??0TAIAStarGetNeighborCallback@@QAA@PAX@Z
+// FUNCTION: SHH360 0x823f6768 ?SetObjBound@TFaceNode_FloodFill_FaceAABBToObjectAABB_Overlap@@QAAXAAUTBoundBox@@@Z
+// FUNCTION: SHH360 0x823f6790 ??0TFaceNode_FloodFill_FaceBlockedByObject@@QAA@PAX@Z
+// FUNCTION: SHH360 0x823f67c0 ?GetBlockerID@TNavMeshOccupier@@QAAIXZ
+// FUNCTION: SHH360 0x823f67c8 ?GetFaceFlags@TNMFace@@QAAIXZ
+// FUNCTION: SHH360 0x823f67d0 ?SetFaceFlags@TNMFace@@QAAXI@Z
+// FUNCTION: SHH360 0x823f67d8 ?SetBlockerStatusChangeTime@TNMFace@@QAAXM@Z
+// FUNCTION: SHH360 0x823f67e0 ?GetPathNodeList@TNMPathNodeManager@@SAAAU?$TArray@UTNM_PathNode@@@@XZ
+// FUNCTION: SHH360 0x823f67f0 ?RegisterBlocker@TNavMesh@@QAAIPAUIObject@@@Z
+// FUNCTION: SHH360 0x823f67f8 ?UnregisterBlocker@TNavMesh@@QAAXI@Z
+// FUNCTION: SHH360 0x823f6800 ?GetProps@TRigidBody@physics@@QBAABUTRigidBodyProps@2@XZ
+// FUNCTION: SHH360 0x823f6810 ?Get_InvalidatePath@TAIBrain@@QBA_NXZ
+// FUNCTION: SHH360 0x823f6818 ?GetRTTIName@IInteractiveMesh@@SAPBDXZ
+// FUNCTION: SHH360 0x823f6998 ??0?$TArray@PAUTNMEdge@@@@QAA@XZ
+// FUNCTION: SHH360 0x823f6a58 ?IsPtrType@?$type_utils@UTNMFaceLocater@@@@SA_NXZ
+// FUNCTION: SHH360 0x823f6a60 ?IsInGlobalHeap@?$type_utils@UTNMFaceLocater@@@@SA_NABUTNMFaceLocater@@@Z
+// FUNCTION: SHH360 0x823f6a68 ?IsPtrType@?$type_utils@PAUTNMEdge@@@@SA_NXZ
+// FUNCTION: SHH360 0x823f6a70 ?IsInGlobalHeap@?$type_utils@PAUTNMEdge@@@@SA_NPBUTNMEdge@@@Z
+// FUNCTION: SHH360 0x823f6b90 ?At@?$TArray@UTNMFace@@@@QAAAAUTNMFace@@H@Z
+// FUNCTION: SHH360 0x823f6c20 ?At@?$TArray@UTNM_PathNode@@@@QAAAAUTNM_PathNode@@H@Z
+// FUNCTION: SHH360 0x823f6cb0 ?Begin@?$TArray@PAUTNMEdge@@@@QAAPAPAUTNMEdge@@XZ
+// FUNCTION: SHH360 0x823f6ce0 ?Length@?$TArray@PAUTNMEdge@@@@QBAHXZ
+// FUNCTION: SHH360 0x823f6d10 ??$DestroyOpt@PAPAUTNMEdge@@@detail@opt@@YAXPAPAUTNMEdge@@0U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x823f6d18 ??$UninitializedCopyOpt@PAPAUTNMEdge@@PAPAU1@@detail@opt@@YAXPAPAUTNMEdge@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x823f6d40 ??$placement_new@UTNMFaceLocater@@U1@@@YAPAUTNMFaceLocater@@PAXABU0@@Z
+// FUNCTION: SHH360 0x823f6d68 ??$MoveOpt@PAUTNMEdge@@@detail@opt@@YAXPAPAUTNMEdge@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x823f6d88 ??0TPlane@@QAA@ABUTVector@@0@Z
+// FUNCTION: SHH360 0x823f6de8 ?DistanceToPlane@TPlane@@QBAMABUTVector@@@Z
+// FUNCTION: SHH360 0x823f7040 ??0TFaceNode_FloodFill_FaceAABBToObjectAABB_Overlap@@QAA@PAX@Z
+// FUNCTION: SHH360 0x823f7098 ?GetRTTI@IInteractiveMesh@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x823f75e8 ??A?$TArray@UTNM_PathNode@@@@QAAAAUTNM_PathNode@@H@Z
+// FUNCTION: SHH360 0x823f7660 ?End@?$TArray@PAUTNMEdge@@@@QAAPAPAUTNMEdge@@XZ
+// FUNCTION: SHH360 0x823f7678 ??$Destroy@PAPAUTNMEdge@@@opt@@YAXPAPAUTNMEdge@@0@Z
+// FUNCTION: SHH360 0x823f7680 ??$UninitializedCopy@PAPAUTNMEdge@@PAPAU1@@opt@@YAXPAPAUTNMEdge@@00@Z
+// FUNCTION: SHH360 0x823f7760 ??$UninitializedCopyOpt@PAUTNMFaceLocater@@PAU1@@detail@opt@@YAXPAUTNMFaceLocater@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x823f7840 ??$Move@PAPAUTNMEdge@@PAPAU1@@opt@@YAXPAPAUTNMEdge@@00@Z
+// FUNCTION: SHH360 0x823f7860 ??$MoveOpt@PAUTNMFaceLocater@@PAU1@@detail@opt@@YAXPAUTNMFaceLocater@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x823f7998 ?GetFace@TNMArea@@QAAPAUTNMFace@@G@Z
+// FUNCTION: SHH360 0x823f7f90 ??$UninitializedCopy@PAUTNMFaceLocater@@PAU1@@opt@@YAXPAUTNMFaceLocater@@00@Z
+// FUNCTION: SHH360 0x823f80e8 ??$Move@PAUTNMFaceLocater@@PAU1@@opt@@YAXPAUTNMFaceLocater@@00@Z

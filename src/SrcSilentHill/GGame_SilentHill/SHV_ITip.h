@@ -16,7 +16,11 @@ struct ITip : public IEntity /* +0x0 */ {
 	virtual void Trigger(); // override, shv_itip.cpp:81
 	virtual void UnTrigger(); // override, shv_itip.cpp:87
 	virtual void Prop_Serialize(); // override, shv_itip.cpp:60
+#ifdef _XBOX
+	const char* SlayEd_QueryDrawSpriteID();
+#else
 	virtual const char* SlayEd_QueryDrawSpriteID(); // shv_itip.cpp:55
+#endif
 protected:
 	TIDString m_text; /* +0x220 */
 	float m_time; /* +0x22C */

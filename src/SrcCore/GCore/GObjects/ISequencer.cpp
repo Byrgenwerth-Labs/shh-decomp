@@ -82,7 +82,7 @@ void ISequencer_x::Prop_Serialize() // FUNCTION: SHH 0x104db0d0 // FUNCTION: SHH
 	GetClassScriptDef()->Prop_AddGrpList_("Items", dReference, 32, 0, __FILE__, __LINE__);
 }
 
-void ISequencer_x::Tick(const TGTickParams& params) // FUNCTION: SHH 0x104db1c0 // STUB: SHH360 0x82509c08
+void ISequencer_x::Tick(const TGTickParams& params) // FUNCTION: SHH 0x104db1c0 // FUNCTION: SHH360 0x82509c08
 {
 	if (!initiated)
 		return;
@@ -293,10 +293,34 @@ template void TArray<ISequencer_x::TSeqReference>::SetAllocLength(int);
 template ISequencer_x::TSeqReference* TArray<ISequencer_x::TSeqReference>::Allocate(int);
 // FUNCTION: SHH 0x104ddd90 ??$UninitializedCopy@PAUTSeqReference@ISequencer_x@@PAU12@@opt@@YAXPAUTSeqReference@ISequencer_x@@00@Z // FUNCTION: SHH360 0x8250bc30
 // FUNCTION: SHH 0x104dde50 ??$MoveOpt@PAUTSeqReference@ISequencer_x@@PAU12@@detail@opt@@YAXPAUTSeqReference@ISequencer_x@@00U?$IsPODTag@$0A@@01@@Z // FUNCTION: SHH360 0x8250ba68
-// FUNCTION: SHH 0x104ddf40 ?CreateInstance@?$TScriptDefTemplate@UISequencer_x@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x825097f0
+// FUNCTION: SHH 0x104ddf40 ?CreateInstance@?$TScriptDefTemplate@UISequencer_x@@@@UAEPAUIInstance@@XZ // FUNCTION: SHH360 0x825097f0
 template IInstance* TScriptDefTemplate<ISequencer_x>::CreateInstance();
 // FUNCTION: SHH 0x104de0c0 ?GetTypeInfo@?$TScriptDefTemplate@UISequencer_x@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82509bc8
 template TTypeInfoPrim TScriptDefTemplate<ISequencer_x>::GetTypeInfo();
-// FUNCTION: SHH 0x104de0f0 ?CreateDefaultInstance@?$TScriptDefTemplate@UISequencer_x@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x8250b8b8
+// FUNCTION: SHH 0x104de0f0 ?CreateDefaultInstance@?$TScriptDefTemplate@UISequencer_x@@@@MAEPAUIInstance@@XZ // FUNCTION: SHH360 0x8250b8b8
 template IInstance* TScriptDefTemplate<ISequencer_x>::CreateDefaultInstance();
 // FUNCTION: SHH 0x104de290 ??_E?$TScriptDefTemplate@UISequencer_x@@@@UAEPAXI@Z // FUNCTION: SHH360 0x825098c8
+
+// FUNCTION: SHH360 0x82509708 ??1?$TScriptDefTemplate@UISequencer_x@@@@UAA@XZ
+// FUNCTION: SHH360 0x82509798 ??0?$TScriptDefTemplate@UISequencer_x@@@@QAA@PBD0IH@Z
+// FUNCTION: SHH360 0x825097e0 ?GetRTTIName@ISequencer_x@@SAPBDXZ
+// FUNCTION: SHH360 0x82509990 ?Length@?$TArray@UTSeqReference@ISequencer_x@@@@QBAHXZ
+// FUNCTION: SHH360 0x82509998 ?Data@?$TArray@UTSeqReference@ISequencer_x@@@@QAAPAUTSeqReference@ISequencer_x@@XZ
+// FUNCTION: SHH360 0x825099a0 ?Begin@?$TArray@UTSeqReference@ISequencer_x@@@@QAAPAUTSeqReference@ISequencer_x@@XZ
+// FUNCTION: SHH360 0x825099a8 ?End@?$TArray@UTSeqReference@ISequencer_x@@@@QAAPAUTSeqReference@ISequencer_x@@XZ
+// FUNCTION: SHH360 0x82509ae0 ?IsPtrType@?$type_utils@UTSeqReference@ISequencer_x@@@@SA_NXZ
+// FUNCTION: SHH360 0x82509ae8 ?IsInGlobalHeap@?$type_utils@UTSeqReference@ISequencer_x@@@@SA_NABUTSeqReference@ISequencer_x@@@Z
+// FUNCTION: SHH360 0x82509b20 ?GetRTTI@ISequencer_x@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82509c00 ??A?$TArray@UTSeqReference@ISequencer_x@@@@QAAAAUTSeqReference@ISequencer_x@@H@Z
+// FUNCTION: SHH360 0x8250a018 ??1?$TPropertyTemplateBase@U?$TProperty_GroupList@UTSeqReference@ISequencer_x@@@@UTSeqReference@ISequencer_x@@UTProperty_GroupInterface@@PAU23@@@UAA@XZ
+// FUNCTION: SHH360 0x8250a070 ??0?$TPropertyTemplateBase@U?$TProperty_GroupList@UTSeqReference@ISequencer_x@@@@UTSeqReference@ISequencer_x@@UTProperty_GroupInterface@@PAU23@@@QAA@XZ
+// FUNCTION: SHH360 0x8250a288 ?GetRTTIName@?$TProperty_GroupList@UTSeqReference@ISequencer_x@@@@SAPBDXZ
+// FUNCTION: SHH360 0x8250a318 ?GetRTTI@?$TProperty_GroupList@UTSeqReference@ISequencer_x@@@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x8250a4f0 ??_GTSeqReference@ISequencer_x@@QAAPAXI@Z
+// FUNCTION: SHH360 0x8250a5a8 ??0?$TProperty_GroupList@UTSeqReference@ISequencer_x@@@@QAA@PBDH@Z
+// FUNCTION: SHH360 0x8250a948 ??0?$TProperty_GroupList@UTSeqReference@ISequencer_x@@@@QAA@XZ
+// FUNCTION: SHH360 0x8250a988 ??$DestroyOpt@PAUTSeqReference@ISequencer_x@@@detail@opt@@YAXPAUTSeqReference@ISequencer_x@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x8250b058 ??$placement_new@UTSeqReference@ISequencer_x@@U12@@@YAPAUTSeqReference@ISequencer_x@@PAXABU01@@Z
+// FUNCTION: SHH360 0x8250ba18 ??$UninitializedCopyOpt@PAUTSeqReference@ISequencer_x@@PAU12@@detail@opt@@YAXPAUTSeqReference@ISequencer_x@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x8250bc80 ??$Move@PAUTSeqReference@ISequencer_x@@PAU12@@opt@@YAXPAUTSeqReference@ISequencer_x@@00@Z
+// FUNCTION: SHH360 0x8250c470 ??$Prop_AddGrpList_@UTSeqReference@ISequencer_x@@@TScriptDef@@QAAPAUTProperty@@PBDAAU?$TArray@UTSeqReference@ISequencer_x@@@@FG0H@Z

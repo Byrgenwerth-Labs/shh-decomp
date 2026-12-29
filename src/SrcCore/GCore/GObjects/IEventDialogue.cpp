@@ -144,3 +144,8 @@ void IEventDialogue::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList) // FU
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x104bb0d0 ??_GIEventDialogue@@UAEPAXI@Z // FUNCTION: SHH360 0x824f4f80
 // FUNCTION: SHH 0x104bb460 ??_G?$TScriptDefTemplate@UIEventDialogue@@@@UAEPAXI@Z // FUNCTION: SHH360 0x824f48b0
+
+// FUNCTION: SHH360 0x824f46c0 ??1?$TScriptDefTemplate@UIEventDialogue@@@@UAA@XZ
+// FUNCTION: SHH360 0x824f4780 ??0?$TScriptDefTemplate@UIEventDialogue@@@@QAA@PBD0IH@Z
+// FUNCTION: SHH360 0x824f47c8 ?GetRTTIName@IEventDialogue@@SAPBDXZ
+// FUNCTION: SHH360 0x824f4900 ?GetRTTI@IEventDialogue@@SA?AUTTypeInfoPrim@@XZ

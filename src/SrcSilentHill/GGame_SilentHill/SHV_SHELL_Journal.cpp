@@ -621,3 +621,49 @@ template void TArray<_UI::TJournalPage>::Erase(_UI::TJournalPage*, _UI::TJournal
 // FUNCTION: SHH 0x10d95000 ??_G?$TArray@UTJournalPage@_UI@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82ac6b60
 // FUNCTION: SHH 0x10d940f0 ?GetTextTag@TSilentHillObjective@@QBE?AUTIDString@@XZ // FUNCTION: SHH360 0x82ac5710
 // FUNCTION: SHH 0x10d942c0 ?GetTextTag@TSilentHillJournalEntry@@QBE?AUTIDString@@XZ // FUNCTION: SHH360 0x82ac5730
+
+// FUNCTION: SHH360 0x82ac5750 ??0TJournalPage@_UI@@QAA@HH@Z
+// FUNCTION: SHH360 0x82ac5760 ?IsActive@TUIObjectiveScript@_UI@@QBA_NXZ
+// FUNCTION: SHH360 0x82ac5768 ?IsActive@TUIJournalScript@_UI@@IBA_NXZ
+// FUNCTION: SHH360 0x82ac5868 ?Length@?$TArray@UTJournalPage@_UI@@@@QBAHXZ
+// FUNCTION: SHH360 0x82ac58e8 ?Length@?$TArray@PAUTUITextScreenItem@_UI@@@@QBAHXZ
+// FUNCTION: SHH360 0x82ac58f0 ??0?$TArray@PAUTUIWordWrappedTextScreenItem@_UI@@@@QAA@XZ
+// FUNCTION: SHH360 0x82ac5968 ?Length@?$TArray@PAUTUIWordWrappedTextScreenItem@_UI@@@@QBAHXZ
+// FUNCTION: SHH360 0x82ac5970 ?IsPtrType@?$type_utils@UTJournalPage@_UI@@@@SA_NXZ
+// FUNCTION: SHH360 0x82ac5978 ?IsInGlobalHeap@?$type_utils@UTJournalPage@_UI@@@@SA_NABUTJournalPage@_UI@@@Z
+// FUNCTION: SHH360 0x82ac5980 ?IsPtrType@?$type_utils@PAUTUITextScreenItem@_UI@@@@SA_NXZ
+// FUNCTION: SHH360 0x82ac5988 ?IsInGlobalHeap@?$type_utils@PAUTUITextScreenItem@_UI@@@@SA_NPBUTUITextScreenItem@_UI@@@Z
+// FUNCTION: SHH360 0x82ac5990 ?IsPtrType@?$type_utils@PAUTUIWordWrappedTextScreenItem@_UI@@@@SA_NXZ
+// FUNCTION: SHH360 0x82ac5998 ?IsInGlobalHeap@?$type_utils@PAUTUIWordWrappedTextScreenItem@_UI@@@@SA_NPBUTUIWordWrappedTextScreenItem@_UI@@@Z
+// FUNCTION: SHH360 0x82ac59a0 ?Begin@?$TArray@UTJournalPage@_UI@@@@QAAPAUTJournalPage@_UI@@XZ
+// FUNCTION: SHH360 0x82ac59a8 ?End@?$TArray@UTJournalPage@_UI@@@@QAAPAUTJournalPage@_UI@@XZ
+// FUNCTION: SHH360 0x82ac5a48 ?Begin@?$TArray@PAUTUITextScreenItem@_UI@@@@QAAPAPAUTUITextScreenItem@_UI@@XZ
+// FUNCTION: SHH360 0x82ac5a50 ?End@?$TArray@PAUTUITextScreenItem@_UI@@@@QAAPAPAUTUITextScreenItem@_UI@@XZ
+// FUNCTION: SHH360 0x82ac5af0 ?Begin@?$TArray@PAUTUIWordWrappedTextScreenItem@_UI@@@@QAAPAPAUTUIWordWrappedTextScreenItem@_UI@@XZ
+// FUNCTION: SHH360 0x82ac5af8 ?End@?$TArray@PAUTUIWordWrappedTextScreenItem@_UI@@@@QAAPAPAUTUIWordWrappedTextScreenItem@_UI@@XZ
+// FUNCTION: SHH360 0x82ac5bc0 ??$DestroyOpt@PAUTJournalPage@_UI@@@detail@opt@@YAXPAUTJournalPage@_UI@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82ac5bf0 ??$DestroyOpt@PAPAUTUITextScreenItem@_UI@@@detail@opt@@YAXPAPAUTUITextScreenItem@_UI@@0U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82ac5c20 ??$DestroyOpt@PAPAUTUIWordWrappedTextScreenItem@_UI@@@detail@opt@@YAXPAPAUTUIWordWrappedTextScreenItem@_UI@@0U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82ac5c28 ??$UninitializedCopyOpt@PAPAUTUITextScreenItem@_UI@@PAPAU12@@detail@opt@@YAXPAPAUTUITextScreenItem@_UI@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82ac5c50 ??$UninitializedCopyOpt@PAPAUTUIWordWrappedTextScreenItem@_UI@@PAPAU12@@detail@opt@@YAXPAPAUTUIWordWrappedTextScreenItem@_UI@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82ac5c78 ??$placement_new@UTJournalPage@_UI@@U12@@@YAPAUTJournalPage@_UI@@PAXABU01@@Z
+// FUNCTION: SHH360 0x82ac5ca0 ??$MoveOpt@PAUTUITextScreenItem@_UI@@@detail@opt@@YAXPAPAUTUITextScreenItem@_UI@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82ac5cc0 ??$MoveOpt@PAUTUIWordWrappedTextScreenItem@_UI@@@detail@opt@@YAXPAPAUTUIWordWrappedTextScreenItem@_UI@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82ac5cf8 ??A?$TArray@UTJournalPage@_UI@@@@QAAAAUTJournalPage@_UI@@H@Z
+// FUNCTION: SHH360 0x82ac5d00 ??A?$TArray@PAUTUITextScreenItem@_UI@@@@QAAAAPAUTUITextScreenItem@_UI@@H@Z
+// FUNCTION: SHH360 0x82ac5d08 ??A?$TArray@PAUTUIWordWrappedTextScreenItem@_UI@@@@QAAAAPAUTUIWordWrappedTextScreenItem@_UI@@H@Z
+// FUNCTION: SHH360 0x82ac5d10 ??$Destroy@PAUTJournalPage@_UI@@@opt@@YAXPAUTJournalPage@_UI@@0@Z
+// FUNCTION: SHH360 0x82ac5d18 ??$Destroy@PAPAUTUITextScreenItem@_UI@@@opt@@YAXPAPAUTUITextScreenItem@_UI@@0@Z
+// FUNCTION: SHH360 0x82ac5d20 ??$Destroy@PAPAUTUIWordWrappedTextScreenItem@_UI@@@opt@@YAXPAPAUTUIWordWrappedTextScreenItem@_UI@@0@Z
+// FUNCTION: SHH360 0x82ac5d28 ??$UninitializedCopy@PAPAUTUITextScreenItem@_UI@@PAPAU12@@opt@@YAXPAPAUTUITextScreenItem@_UI@@00@Z
+// FUNCTION: SHH360 0x82ac5d50 ??$UninitializedCopy@PAPAUTUIWordWrappedTextScreenItem@_UI@@PAPAU12@@opt@@YAXPAPAUTUIWordWrappedTextScreenItem@_UI@@00@Z
+// FUNCTION: SHH360 0x82ac5e28 ??$UninitializedCopyOpt@PAUTJournalPage@_UI@@PAU12@@detail@opt@@YAXPAUTJournalPage@_UI@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82ac5f08 ??$Move@PAPAUTUITextScreenItem@_UI@@PAPAU12@@opt@@YAXPAPAUTUITextScreenItem@_UI@@00@Z
+// FUNCTION: SHH360 0x82ac5fd0 ??$Move@PAPAUTUIWordWrappedTextScreenItem@_UI@@PAPAU12@@opt@@YAXPAPAUTUIWordWrappedTextScreenItem@_UI@@00@Z
+// FUNCTION: SHH360 0x82ac5ff0 ??$MoveOpt@PAUTJournalPage@_UI@@PAU12@@detail@opt@@YAXPAUTJournalPage@_UI@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82ac6d70 ??$UninitializedCopy@PAUTJournalPage@_UI@@PAU12@@opt@@YAXPAUTJournalPage@_UI@@00@Z
+// FUNCTION: SHH360 0x82ac6fe0 ??$Move@PAUTJournalPage@_UI@@PAU12@@opt@@YAXPAUTJournalPage@_UI@@00@Z
+// FUNCTION: SHH360 0x82ac7650 ?GetRTTIName@TUIObjectiveScript@_UI@@SAPBDXZ
+// FUNCTION: SHH360 0x82ac7670 ?GetRTTI@TUIObjectiveScript@_UI@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82ac78d0 ?GetRTTIName@TUIJournalScript@_UI@@SAPBDXZ
+// FUNCTION: SHH360 0x82ac78f0 ?GetRTTI@TUIJournalScript@_UI@@SA?AUTTypeInfoPrim@@XZ

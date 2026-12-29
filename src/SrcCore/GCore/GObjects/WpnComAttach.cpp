@@ -194,3 +194,5 @@ void TWeaponComponentAttach::WeaponStateExiting() // FUNCTION: SHH 0x1045b340 //
 void TWeaponComponentAttach::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x1045b350 // FUNCTION: SHH360 0x824b6620
 {
 }
+
+// FUNCTION: SHH360 0x824b6450 ?SetType@TWeaponComponentBase@@QAAXI@Z

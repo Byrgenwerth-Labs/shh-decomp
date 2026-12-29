@@ -151,7 +151,7 @@ void TCamComOmniNavigation::Init(ICameraControl* pOwner) // FUNCTION: SHH 0x1082
 
 
 
-void TCamComOmniNavigation::ModifyCameraData(TCamData& modified, TControlInput& input, bool bFirstTime) // FUNCTION: SHH 0x10826d30 // STUB: SHH360 0x8275be98
+void TCamComOmniNavigation::ModifyCameraData(TCamData& modified, TControlInput& input, bool bFirstTime) // FUNCTION: SHH 0x10826d30 // FUNCTION: SHH360 0x8275be98
 {
 	Tick(modified.m_elapsed);
 	modified.m_pos = m_worldPosition;
@@ -163,7 +163,7 @@ void TCamComOmniNavigation::ModifyCameraData(TCamData& modified, TControlInput& 
 
 
 
-void TCamComOmniNavigation::Trigger() // FUNCTION: SHH 0x10826da0 // STUB: SHH360 0x8275bf10
+void TCamComOmniNavigation::Trigger() // FUNCTION: SHH 0x10826da0 // FUNCTION: SHH360 0x8275bf10
 {
 	Activate(true);
 }
@@ -592,7 +592,7 @@ TVector TCamComOmniNavigation::CalcNewLocation(const TVector& newFocus, const TV
 
 
 
-bool TCamComOmniNavigation::Tick(float _elapsedTime) // FUNCTION: SHH 0x1082aa00 // Verify the elapsed-time helper expansion. // STUB: SHH360 0x82762a20
+bool TCamComOmniNavigation::Tick(float _elapsedTime) // FUNCTION: SHH 0x1082aa00 // Verify the elapsed-time helper expansion. // FUNCTION: SHH360 0x82762a20
 {
 
 	if (!m_isActive)
@@ -2169,3 +2169,14 @@ template bool TArray<TEnemyFocus>::Remove(int);
 // FUNCTION: SHH 0x10836600 ??_G?$TArray@UTEnemyFocus@@@@UAEPAXI@Z // FUNCTION: SHH360 0x8275ee08
 // FUNCTION: SHH 0x10836640 ?At@?$TArray@UTEnemyFocus@@@@QAEAAUTEnemyFocus@@H@Z // FUNCTION: SHH360 0x8275c3f0
 template TEnemyFocus& TArray<TEnemyFocus>::At(int);
+
+// FUNCTION: SHH360 0x8275be18 ??0TCosAccel@@QAA@XZ
+// FUNCTION: SHH360 0x8275be20 ?GetRadius@TEnemyArray@@QAAMXZ
+// FUNCTION: SHH360 0x8275be28 ?IsResetting@TCamComOmniNavigation@@QAA_NXZ
+// FUNCTION: SHH360 0x8275be50 ?IsRotating@TCamComOmniNavigation@@QAA_NXZ
+// FUNCTION: SHH360 0x8275c130 ??0TTraceLine@?9??FindValidVantagePoint@TCamComOmniNavigation@@QAAXXZ@QAA@XZ
+// FUNCTION: SHH360 0x8275c478 ?GetTweenValue@TEnemyArray@@QAAMXZ
+// FUNCTION: SHH360 0x8275d880 ??A?$TArray@UTEnemyFocus@@@@QAAAAUTEnemyFocus@@H@Z
+// FUNCTION: SHH360 0x827601e0 ??1TEnemyArray@@UAA@XZ
+// FUNCTION: SHH360 0x82760298 ?GetRTTIName@TCamComOmniNavigation@@SAPBDXZ
+// FUNCTION: SHH360 0x827602f0 ?GetRTTI@TCamComOmniNavigation@@SA?AUTTypeInfoPrim@@XZ

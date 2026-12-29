@@ -67,8 +67,13 @@ public:
 	ILightControl(); // ilightcontrol.cpp:59
 	virtual ~ILightControl(); // ilightcontrol.cpp:67
 	virtual void Prop_Serialize(); // ilightcontrol.cpp:97
+#ifdef _XBOX
+	void SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& renderList);
+	const char* SlayEd_QueryDrawSpriteID();
+#else
 	virtual void SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& renderList); // ilightcontrol.cpp:84
 	virtual const char* SlayEd_QueryDrawSpriteID(); // ilightcontrol.cpp:75
+#endif
 	virtual bool Init(); // ilightcontrol.cpp:121
 	virtual void InitInLevel(); // ilightcontrol.cpp:133
 	virtual void Tick(const TGTickParams& params); // ilightcontrol.cpp:513

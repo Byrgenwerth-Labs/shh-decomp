@@ -35,7 +35,11 @@ struct ITriggerForceTarget : public IEntity
 	virtual void UnTrigger(); // override, itriggerforcetarget.cpp:86
 	virtual void Prop_Serialize(); // override, itriggerforcetarget.cpp:101
 	virtual void Tick(const TGTickParams& params); // override, itriggerforcetarget.cpp:129
+#ifdef _XBOX
+	void SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList);
+#else
 	virtual void SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList); // itriggerforcetarget.cpp:109
+#endif
 	void TriggerCharacter(ICharacter* pCharacter); // itriggerforcetarget.cpp:47
 	void UnTriggerCharacter(ICharacter* pCharacter); // itriggerforcetarget.cpp:55
 protected:

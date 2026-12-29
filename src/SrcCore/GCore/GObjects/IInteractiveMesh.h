@@ -805,6 +805,7 @@ struct IInteractiveMesh : public IMesh
 {
 	INSTANCE_DECLARE(IInteractiveMesh, IMesh, true)
 
+#ifndef _XBOX
 	// Editor fields used by the retail PC property lists. Their names describe their use.
 	TArray<TIDString> m_dTypeNames; /* +0x390 */
 	TArray<TIDString> m_dStateNames; /* +0x3B0 */
@@ -812,6 +813,7 @@ struct IInteractiveMesh : public IMesh
 	TArray<TIDString> m_dAvailableProfileNames; /* +0x3F0 */
 	bool m_bShowProxy; /* +0x410 */
 	TMatrix4 m_lastWorld; /* +0x420 */
+#endif
 	TIDString m_idsType; /* +0x460 */
 	TIDString m_idsState; /* +0x46C */
 	float m_timeSinceLastUsed; /* +0x478 */

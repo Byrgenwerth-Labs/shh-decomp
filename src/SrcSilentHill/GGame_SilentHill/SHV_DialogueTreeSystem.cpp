@@ -1932,23 +1932,23 @@ template void TArray<TDialogueTreeUIData>::SetAllocLength(int);
 template TDialogueTreeUIData* TArray<TDialogueTreeUIData>::Allocate(int);
 // FUNCTION: SHH 0x10d51d30 ?Erase@?$TArray@UTDialogueTreeUIData@@@@QAEXPAUTDialogueTreeUIData@@0@Z // FUNCTION: SHH360 0x82a8fa10
 template void TArray<TDialogueTreeUIData>::Erase(TDialogueTreeUIData*, TDialogueTreeUIData*);
-// FUNCTION: SHH 0x10d52b80 ?CreateInstance@?$TScriptDefTemplate@UIDialogueTree@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x82a89160
+// FUNCTION: SHH 0x10d52b80 ?CreateInstance@?$TScriptDefTemplate@UIDialogueTree@@@@UAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82a89160
 template IInstance* TScriptDefTemplate<IDialogueTree>::CreateInstance();
 // FUNCTION: SHH 0x10d52d00 ?GetTypeInfo@?$TScriptDefTemplate@UIDialogueTree@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82a8c450
 template TTypeInfoPrim TScriptDefTemplate<IDialogueTree>::GetTypeInfo();
-// FUNCTION: SHH 0x10d52d30 ?CreateDefaultInstance@?$TScriptDefTemplate@UIDialogueTree@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82a8c488
+// FUNCTION: SHH 0x10d52d30 ?CreateDefaultInstance@?$TScriptDefTemplate@UIDialogueTree@@@@MAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82a8c488
 template IInstance* TScriptDefTemplate<IDialogueTree>::CreateDefaultInstance();
-// FUNCTION: SHH 0x10d52f20 ?CreateInstance@?$TScriptDefTemplate@UIDialogueTreePoint@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x82a89280
+// FUNCTION: SHH 0x10d52f20 ?CreateInstance@?$TScriptDefTemplate@UIDialogueTreePoint@@@@UAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82a89280
 template IInstance* TScriptDefTemplate<IDialogueTreePoint>::CreateInstance();
 // FUNCTION: SHH 0x10d530a0 ?GetTypeInfo@?$TScriptDefTemplate@UIDialogueTreePoint@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82a8c580
 template TTypeInfoPrim TScriptDefTemplate<IDialogueTreePoint>::GetTypeInfo();
-// FUNCTION: SHH 0x10d530d0 ?CreateDefaultInstance@?$TScriptDefTemplate@UIDialogueTreePoint@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82a8c5b8
+// FUNCTION: SHH 0x10d530d0 ?CreateDefaultInstance@?$TScriptDefTemplate@UIDialogueTreePoint@@@@MAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82a8c5b8
 template IInstance* TScriptDefTemplate<IDialogueTreePoint>::CreateDefaultInstance();
-// FUNCTION: SHH 0x10d532c0 ?CreateInstance@?$TScriptDefTemplate@UIDialogueTreeManager@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x82a893b0
+// FUNCTION: SHH 0x10d532c0 ?CreateInstance@?$TScriptDefTemplate@UIDialogueTreeManager@@@@UAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82a893b0
 template IInstance* TScriptDefTemplate<IDialogueTreeManager>::CreateInstance();
 // FUNCTION: SHH 0x10d53440 ?GetTypeInfo@?$TScriptDefTemplate@UIDialogueTreeManager@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82a8c6d0
 template TTypeInfoPrim TScriptDefTemplate<IDialogueTreeManager>::GetTypeInfo();
-// FUNCTION: SHH 0x10d53470 ?CreateDefaultInstance@?$TScriptDefTemplate@UIDialogueTreeManager@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82a90738
+// FUNCTION: SHH 0x10d53470 ?CreateDefaultInstance@?$TScriptDefTemplate@UIDialogueTreeManager@@@@MAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82a90738
 template IInstance* TScriptDefTemplate<IDialogueTreeManager>::CreateDefaultInstance();
 // FUNCTION: SHH 0x10d4bd60 ??_E?$TArray@UTDialogueTreeUIData@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82a90cc0
 // FUNCTION: SHH 0x10d46b60 ??_ETDialogueTreeTopic@@UAEPAXI@Z // FUNCTION: SHH360 0x82a939a0

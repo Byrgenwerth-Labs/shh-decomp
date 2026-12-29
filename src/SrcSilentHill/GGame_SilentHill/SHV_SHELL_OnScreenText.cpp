@@ -1025,7 +1025,7 @@ _UI::TUIInspectionScript::TUIInspectionScript(TUISilentHillScriptInterface* pMas
 {
 }
 
-_UI::TUIInspectionScript::~TUIInspectionScript() // FUNCTION: SHH 0x10da25a0 // STUB: SHH360 0x82ad74e0
+_UI::TUIInspectionScript::~TUIInspectionScript() // FUNCTION: SHH 0x10da25a0 // FUNCTION: SHH360 0x82ad74e0
 {
 	delete m_pInspectItem;
 	m_pInspectItem = 0;
@@ -1133,7 +1133,7 @@ void _UI::TUIInspectionScript::Activate(int entityID, bool bPauseGame) // FUNCTI
 	GetSilentHillScriptInterface()->GetManager()->SetInputEnabled(false);
 }
 
-void _UI::TUIInspectionScript::Deactivate() // FUNCTION: SHH 0x10da2d00 // STUB: SHH360 0x82ad7400
+void _UI::TUIInspectionScript::Deactivate() // FUNCTION: SHH 0x10da2d00 // FUNCTION: SHH360 0x82ad7400
 {
 	if (!IsActive())
 		return;
@@ -1787,3 +1787,81 @@ void _UI::TUIAmmoCountScript::TurnOffInstantly() // FUNCTION: SHH 0x10da2210
 // Compiler-generated in this object:
 
 // FUNCTION: SHH 0x10daa6a0 ?Insert@?$TArray@PAUTTextMessageData@_UI@@@@QAEPAPAUTTextMessageData@_UI@@PAPAU23@ABQAU23@@Z // FUNCTION: SHH360 0x82ad60c8
+
+// FUNCTION: SHH360 0x82acdc18 ?IsStrugglePromptActive@TUIStrugglePromptScript@_UI@@QBA_NXZ
+// FUNCTION: SHH360 0x82acdc20 ?IsActive@TUIAmmoCountScript@_UI@@QBA_NXZ
+// FUNCTION: SHH360 0x82acdc28 ?GetBaseYCoordinate@TUIScreenItem@_UI@@QBAMXZ
+// FUNCTION: SHH360 0x82acdc30 ?GetBaseXCoordinate@TUIScreenItem@_UI@@QBAMXZ
+// FUNCTION: SHH360 0x82acdc38 ?SetTargetScreenItemName@TUIControllerScreenItemModifier@_UI@@QAAXUTIDString@@@Z
+// FUNCTION: SHH360 0x82acdc70 ?SetOriginalTime@TUIControllerTimer@_UI@@QAAXM@Z
+// FUNCTION: SHH360 0x82acdc78 ?SetStartOffset@TUIControllerMovementTimer@_UI@@QAAXABUTVector@@@Z
+// FUNCTION: SHH360 0x82acdc90 ?SetEndOffset@TUIControllerMovementTimer@_UI@@QAAXABUTVector@@@Z
+// FUNCTION: SHH360 0x82acdcd8 ??1TSubtitleData@_UI@@QAA@XZ
+// FUNCTION: SHH360 0x82acdd58 ??1TTextMessageData@_UI@@QAA@XZ
+// FUNCTION: SHH360 0x82acdeb0 ?GetRTTIName@TUIStrugglePromptScript@_UI@@SAPBDXZ
+// FUNCTION: SHH360 0x82acdfd8 ?GetRTTIName@TUIAmmoCountScript@_UI@@SAPBDXZ
+// FUNCTION: SHH360 0x82ace0b0 ?GetRTTIName@TUIInspectionScript@_UI@@SAPBDXZ
+// FUNCTION: SHH360 0x82ace198 ?GetRTTIName@TUISelectionAnimationScript@_UI@@SAPBDXZ
+// FUNCTION: SHH360 0x82ace4b8 ?GetRTTIName@TUISelectionHighlightScript@_UI@@SAPBDXZ
+// FUNCTION: SHH360 0x82ace578 ?GetRTTIName@TUIBurnInTextScript@_UI@@SAPBDXZ
+// FUNCTION: SHH360 0x82ace620 ?GetRTTIName@TUIHelpButtonScript@_UI@@SAPBDXZ
+// FUNCTION: SHH360 0x82ace6c8 ?Length@?$TArray@PAUTSubtitleData@_UI@@@@QBAHXZ
+// FUNCTION: SHH360 0x82ace748 ?Length@?$TArray@PAUTTextMessageData@_UI@@@@QBAHXZ
+// FUNCTION: SHH360 0x82ace7c8 ?Length@?$TArray@UTResponseData@_UI@@@@QBAHXZ
+// FUNCTION: SHH360 0x82ace7d0 ?IsPtrType@?$type_utils@PAUTSubtitleData@_UI@@@@SA_NXZ
+// FUNCTION: SHH360 0x82ace7d8 ?IsInGlobalHeap@?$type_utils@PAUTSubtitleData@_UI@@@@SA_NPBUTSubtitleData@_UI@@@Z
+// FUNCTION: SHH360 0x82ace7e0 ?IsPtrType@?$type_utils@PAUTTextMessageData@_UI@@@@SA_NXZ
+// FUNCTION: SHH360 0x82ace7e8 ?IsInGlobalHeap@?$type_utils@PAUTTextMessageData@_UI@@@@SA_NPBUTTextMessageData@_UI@@@Z
+// FUNCTION: SHH360 0x82ace7f0 ?IsPtrType@?$type_utils@UTResponseData@_UI@@@@SA_NXZ
+// FUNCTION: SHH360 0x82ace7f8 ?IsInGlobalHeap@?$type_utils@UTResponseData@_UI@@@@SA_NABUTResponseData@_UI@@@Z
+// FUNCTION: SHH360 0x82ace800 ?Begin@?$TArray@PAUTSubtitleData@_UI@@@@QAAPAPAUTSubtitleData@_UI@@XZ
+// FUNCTION: SHH360 0x82ace808 ?End@?$TArray@PAUTSubtitleData@_UI@@@@QAAPAPAUTSubtitleData@_UI@@XZ
+// FUNCTION: SHH360 0x82ace8a8 ?Begin@?$TArray@PAUTTextMessageData@_UI@@@@QAAPAPAUTTextMessageData@_UI@@XZ
+// FUNCTION: SHH360 0x82ace8b0 ?End@?$TArray@PAUTTextMessageData@_UI@@@@QAAPAPAUTTextMessageData@_UI@@XZ
+// FUNCTION: SHH360 0x82ace9d8 ?Begin@?$TArray@UTResponseData@_UI@@@@QAAPAUTResponseData@_UI@@XZ
+// FUNCTION: SHH360 0x82ace9e0 ?End@?$TArray@UTResponseData@_UI@@@@QAAPAUTResponseData@_UI@@XZ
+// FUNCTION: SHH360 0x82acebb8 ??$DestroyOpt@PAPAUTSubtitleData@_UI@@@detail@opt@@YAXPAPAUTSubtitleData@_UI@@0U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82acebc0 ?Capacity@?$TArray@PAUTTextMessageData@_UI@@@@QBAHXZ
+// FUNCTION: SHH360 0x82acebf0 ??$DestroyOpt@PAPAUTTextMessageData@_UI@@@detail@opt@@YAXPAPAUTTextMessageData@_UI@@0U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82acec20 ??$DestroyOpt@PAUTResponseData@_UI@@@detail@opt@@YAXPAUTResponseData@_UI@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82acec28 ??$UninitializedCopyOpt@PAPAUTSubtitleData@_UI@@PAPAU12@@detail@opt@@YAXPAPAUTSubtitleData@_UI@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82acec50 ??$MoveBackwardsOpt@PAUTTextMessageData@_UI@@@detail@opt@@YAXPAPAUTTextMessageData@_UI@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82acec78 ??$UninitializedCopyOpt@PAPAUTTextMessageData@_UI@@PAPAU12@@detail@opt@@YAXPAPAUTTextMessageData@_UI@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82aceca0 ??$MoveOpt@PAUTSubtitleData@_UI@@@detail@opt@@YAXPAPAUTSubtitleData@_UI@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82acecc0 ??$MoveOpt@PAUTTextMessageData@_UI@@@detail@opt@@YAXPAPAUTTextMessageData@_UI@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82acece0 ??$placement_new@UTResponseData@_UI@@U12@@@YAPAUTResponseData@_UI@@PAXABU01@@Z
+// FUNCTION: SHH360 0x82aced18 ?GetRTTI@TUIStrugglePromptScript@_UI@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82acee50 ?GetRTTI@TUIAmmoCountScript@_UI@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82acef88 ?GetRTTI@TUIInspectionScript@_UI@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82acf0c0 ?GetRTTI@TUISelectionAnimationScript@_UI@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82acf1f8 ?GetRTTI@TUISelectionHighlightScript@_UI@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82acf330 ?GetRTTI@TUIBurnInTextScript@_UI@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82acf468 ?GetRTTI@TUIHelpButtonScript@_UI@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82acf5a0 ??_GTSubtitleData@_UI@@QAAPAXI@Z
+// FUNCTION: SHH360 0x82acf5f8 ??_GTTextMessageData@_UI@@QAAPAXI@Z
+// FUNCTION: SHH360 0x82acfa98 ??A?$TArray@PAUTTextMessageData@_UI@@@@QAAAAPAUTTextMessageData@_UI@@H@Z
+// FUNCTION: SHH360 0x82acfaa0 ??A?$TArray@PAUTTextMessageData@_UI@@@@QBAABQAUTTextMessageData@_UI@@H@Z
+// FUNCTION: SHH360 0x82acfaa8 ??A?$TArray@UTResponseData@_UI@@@@QAAAAUTResponseData@_UI@@H@Z
+// FUNCTION: SHH360 0x82acfab0 ??A?$TArray@UTDialogueTreeUIData@@@@QBAABUTDialogueTreeUIData@@H@Z
+// FUNCTION: SHH360 0x82acfb28 ??A?$TArray@UTUIHelpButtonData@@@@QAAAAUTUIHelpButtonData@@H@Z
+// FUNCTION: SHH360 0x82acfb30 ??A?$TArray@PAUTSubtitleData@_UI@@@@QAAAAPAUTSubtitleData@_UI@@H@Z
+// FUNCTION: SHH360 0x82acfb38 ??$Destroy@PAPAUTSubtitleData@_UI@@@opt@@YAXPAPAUTSubtitleData@_UI@@0@Z
+// FUNCTION: SHH360 0x82acfb40 ??$Destroy@PAPAUTTextMessageData@_UI@@@opt@@YAXPAPAUTTextMessageData@_UI@@0@Z
+// FUNCTION: SHH360 0x82acfb48 ??$Destroy@PAUTResponseData@_UI@@@opt@@YAXPAUTResponseData@_UI@@0@Z
+// FUNCTION: SHH360 0x82acfb50 ??$UninitializedCopy@PAPAUTSubtitleData@_UI@@PAPAU12@@opt@@YAXPAPAUTSubtitleData@_UI@@00@Z
+// FUNCTION: SHH360 0x82acfb78 ??$MoveBackwards@PAPAUTTextMessageData@_UI@@PAPAU12@@opt@@YAXPAPAUTTextMessageData@_UI@@00@Z
+// FUNCTION: SHH360 0x82acfba0 ??$UninitializedCopy@PAPAUTTextMessageData@_UI@@PAPAU12@@opt@@YAXPAPAUTTextMessageData@_UI@@00@Z
+// FUNCTION: SHH360 0x82acfbc8 ??$Move@PAPAUTSubtitleData@_UI@@PAPAU12@@opt@@YAXPAPAUTSubtitleData@_UI@@00@Z
+// FUNCTION: SHH360 0x82acfbe8 ??$Move@PAPAUTTextMessageData@_UI@@PAPAU12@@opt@@YAXPAPAUTTextMessageData@_UI@@00@Z
+// FUNCTION: SHH360 0x82acfcd0 ??$UninitializedCopyOpt@PAUTResponseData@_UI@@PAU12@@detail@opt@@YAXPAUTResponseData@_UI@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82acfd18 ??$MoveOpt@PAUTResponseData@_UI@@PAU12@@detail@opt@@YAXPAUTResponseData@_UI@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82ad2c80 ??$UninitializedCopy@PAUTResponseData@_UI@@PAU12@@opt@@YAXPAUTResponseData@_UI@@00@Z
+// FUNCTION: SHH360 0x82ad2cd0 ??$Move@PAUTResponseData@_UI@@PAU12@@opt@@YAXPAUTResponseData@_UI@@00@Z
+// FUNCTION: SHH360 0x82ad2de8 ?GetRTTIName@TUISubtitleScript@_UI@@SAPBDXZ
+// FUNCTION: SHH360 0x82ad2e08 ?GetRTTI@TUISubtitleScript@_UI@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82ad30a8 ?GetRTTIName@TUITextMessageScript@_UI@@SAPBDXZ
+// FUNCTION: SHH360 0x82ad30c8 ?GetRTTI@TUITextMessageScript@_UI@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82ad3678 ?GetRTTIName@TUIDialogueTreeScript@_UI@@SAPBDXZ
+// FUNCTION: SHH360 0x82ad3698 ?GetRTTI@TUIDialogueTreeScript@_UI@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82acdca8 ?GetState@IInvestigationFocusState_Inspect@@QAAHXZ
+// FUNCTION: SHH360 0x82acdcb0 ?GetState@TInspectItem@@QAAHXZ

@@ -1417,3 +1417,5 @@ bool scripting::TScriptCharacter::GrowingBound_Enable(bool bEnable, int boundSet
 {
 	return m_owner->EnableGrowingBound(bEnable, boundSet, growSpeed);
 }
+
+// FUNCTION: SHH360 0x825ab228 ?Render_SetBoundOffset@ICharacter@@QAAXABUTVector@@@Z

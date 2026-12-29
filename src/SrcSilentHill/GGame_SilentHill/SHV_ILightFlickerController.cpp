@@ -589,11 +589,11 @@ template void TArray<ILightFlickerController::TFlickerPhase>::Add<ILightFlickerC
 template void TArray<ILightFlickerController::TFlickeringLight>::SetAllocLength(int);
 // FUNCTION: SHH 0x10e2eb80 ?Allocate@?$TArray@UTFlickeringLight@ILightFlickerController@@@@CAPAUTFlickeringLight@ILightFlickerController@@H@Z // FUNCTION: SHH360 0x82b28068
 template ILightFlickerController::TFlickeringLight* TArray<ILightFlickerController::TFlickeringLight>::Allocate(int);
-// FUNCTION: SHH 0x10e2ed70 ?CreateInstance@?$TScriptDefTemplate@UILightFlickerController@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x82b27b50
+// FUNCTION: SHH 0x10e2ed70 ?CreateInstance@?$TScriptDefTemplate@UILightFlickerController@@@@UAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82b27b50
 template IInstance* TScriptDefTemplate<ILightFlickerController>::CreateInstance();
 // FUNCTION: SHH 0x10e2eef0 ?GetTypeInfo@?$TScriptDefTemplate@UILightFlickerController@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82b281d8
 template TTypeInfoPrim TScriptDefTemplate<ILightFlickerController>::GetTypeInfo();
-// FUNCTION: SHH 0x10e2ef20 ?CreateDefaultInstance@?$TScriptDefTemplate@UILightFlickerController@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82b2b198
+// FUNCTION: SHH 0x10e2ef20 ?CreateDefaultInstance@?$TScriptDefTemplate@UILightFlickerController@@@@MAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82b2b198
 template IInstance* TScriptDefTemplate<ILightFlickerController>::CreateDefaultInstance();
 
 // FUNCTION: SHH 0x10e2b760 ??$Prop_AddGrpList__@UTFlickeringLight@ILightFlickerController@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTFlickeringLight@ILightFlickerController@@@@FG0H@Z // STUB: SHH360 0x82b2c410
@@ -606,3 +606,57 @@ template IInstance* TScriptDefTemplate<ILightFlickerController>::CreateDefaultIn
 // FUNCTION: SHH 0x10e2ebd0 ??$UninitializedCopy@PAUTFlickeringLight@ILightFlickerController@@PAU12@@opt@@YAXPAUTFlickeringLight@ILightFlickerController@@00@Z // FUNCTION: SHH360 0x82b2bfb8
 // FUNCTION: SHH 0x10e2eca0 ??$MoveOpt@PAUTFlickeringLight@ILightFlickerController@@PAU12@@detail@opt@@YAXPAUTFlickeringLight@ILightFlickerController@@00U?$IsPODTag@$0A@@01@@Z // FUNCTION: SHH360 0x82b2be98
 // FUNCTION: SHH 0x10e2f0c0 ??_G?$TScriptDefTemplate@UILightFlickerController@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82b27c28
+
+// FUNCTION: SHH360 0x82b27860 ?GetPosition@TRndVertexLight@@QAAABUTVector@@XZ
+// FUNCTION: SHH360 0x82b27868 ??1?$TScriptDefTemplate@UILightFlickerController@@@@UAA@XZ
+// FUNCTION: SHH360 0x82b27af8 ??0?$TScriptDefTemplate@UILightFlickerController@@@@QAA@PBD0IH@Z
+// FUNCTION: SHH360 0x82b27b40 ?GetRTTIName@ILightFlickerController@@SAPBDXZ
+// FUNCTION: SHH360 0x82b27cf0 ?Length@?$TArray@UTFlickerPhase@ILightFlickerController@@@@QBAHXZ
+// FUNCTION: SHH360 0x82b27d70 ?Length@?$TArray@UTFlickeringLight@ILightFlickerController@@@@QBAHXZ
+// FUNCTION: SHH360 0x82b27d78 ?Begin@?$TArray@UTFlickerPhase@ILightFlickerController@@@@QAAPAUTFlickerPhase@ILightFlickerController@@XZ
+// FUNCTION: SHH360 0x82b27d80 ?End@?$TArray@UTFlickerPhase@ILightFlickerController@@@@QAAPAUTFlickerPhase@ILightFlickerController@@XZ
+// FUNCTION: SHH360 0x82b27e30 ?Begin@?$TArray@UTFlickeringLight@ILightFlickerController@@@@QAAPAUTFlickeringLight@ILightFlickerController@@XZ
+// FUNCTION: SHH360 0x82b27e38 ?End@?$TArray@UTFlickeringLight@ILightFlickerController@@@@QAAPAUTFlickeringLight@ILightFlickerController@@XZ
+// FUNCTION: SHH360 0x82b27f60 ??$DestroyOpt@PAUTFlickerPhase@ILightFlickerController@@@detail@opt@@YAXPAUTFlickerPhase@ILightFlickerController@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82b27ff0 ?IsPtrType@?$type_utils@UTFlickerPhase@ILightFlickerController@@@@SA_NXZ
+// FUNCTION: SHH360 0x82b27ff8 ?IsInGlobalHeap@?$type_utils@UTFlickerPhase@ILightFlickerController@@@@SA_NABUTFlickerPhase@ILightFlickerController@@@Z
+// FUNCTION: SHH360 0x82b28000 ?IsPtrType@?$type_utils@UTFlickeringLight@ILightFlickerController@@@@SA_NXZ
+// FUNCTION: SHH360 0x82b28008 ?IsInGlobalHeap@?$type_utils@UTFlickeringLight@ILightFlickerController@@@@SA_NABUTFlickeringLight@ILightFlickerController@@@Z
+// FUNCTION: SHH360 0x82b28010 ?Begin@?$TArray@UTFlickerPhase@ILightFlickerController@@@@QBAPBUTFlickerPhase@ILightFlickerController@@XZ
+// FUNCTION: SHH360 0x82b28018 ?End@?$TArray@UTFlickerPhase@ILightFlickerController@@@@QBAPBUTFlickerPhase@ILightFlickerController@@XZ
+// FUNCTION: SHH360 0x82b28090 ??$placement_new@UTFlickerPhase@ILightFlickerController@@U12@@@YAPAUTFlickerPhase@ILightFlickerController@@PAXABU01@@Z
+// FUNCTION: SHH360 0x82b280c8 ?GetRTTI@ILightFlickerController@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82b28210 ??A?$TArray@UTFlickerPhase@ILightFlickerController@@@@QAAAAUTFlickerPhase@ILightFlickerController@@H@Z
+// FUNCTION: SHH360 0x82b28218 ??A?$TArray@UTFlickeringLight@ILightFlickerController@@@@QAAAAUTFlickeringLight@ILightFlickerController@@H@Z
+// FUNCTION: SHH360 0x82b28220 ??$Destroy@PAUTFlickerPhase@ILightFlickerController@@@opt@@YAXPAUTFlickerPhase@ILightFlickerController@@0@Z
+// FUNCTION: SHH360 0x82b28368 ??$UninitializedCopyOpt@PAUTFlickerPhase@ILightFlickerController@@PAU12@@detail@opt@@YAXPAUTFlickerPhase@ILightFlickerController@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82b283b0 ??$MoveOpt@PAUTFlickerPhase@ILightFlickerController@@PAU12@@detail@opt@@YAXPAUTFlickerPhase@ILightFlickerController@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82b283f8 ??0TControlledLightSimple@TFlickeringLight@ILightFlickerController@@QAA@XZ
+// FUNCTION: SHH360 0x82b28428 ??1TControlledLightSimple@TFlickeringLight@ILightFlickerController@@QAA@XZ
+// FUNCTION: SHH360 0x82b28698 ??4TControlledLightSimple@TFlickeringLight@ILightFlickerController@@QAAAAU012@ABU012@@Z
+// FUNCTION: SHH360 0x82b28730 ??_GTFlickeringLight@ILightFlickerController@@QAAPAXI@Z
+// FUNCTION: SHH360 0x82b28780 ??0TControlledLightSimple@TFlickeringLight@ILightFlickerController@@QAA@ABU012@@Z
+// FUNCTION: SHH360 0x82b287b0 ??$UninitializedCopy@PAUTFlickerPhase@ILightFlickerController@@PAU12@@opt@@YAXPAUTFlickerPhase@ILightFlickerController@@00@Z
+// FUNCTION: SHH360 0x82b28800 ??$Move@PAUTFlickerPhase@ILightFlickerController@@PAU12@@opt@@YAXPAUTFlickerPhase@ILightFlickerController@@00@Z
+// FUNCTION: SHH360 0x82b28b80 ??$DestroyOpt@PAUTFlickeringLight@ILightFlickerController@@@detail@opt@@YAXPAUTFlickeringLight@ILightFlickerController@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82b29058 ??1?$TPropertyTemplateBase@U?$TProperty_GroupList@UTFlickeringLight@ILightFlickerController@@@@UTFlickeringLight@ILightFlickerController@@UTProperty_GroupInterface@@PAU23@@@UAA@XZ
+// FUNCTION: SHH360 0x82b290b0 ??1?$TPropertyTemplateBase@U?$TProperty_GroupList@UTFlickerPhase@ILightFlickerController@@@@UTFlickerPhase@ILightFlickerController@@UTProperty_GroupInterface@@PAU23@@@UAA@XZ
+// FUNCTION: SHH360 0x82b29108 ??0?$TPropertyTemplateBase@U?$TProperty_GroupList@UTFlickeringLight@ILightFlickerController@@@@UTFlickeringLight@ILightFlickerController@@UTProperty_GroupInterface@@PAU23@@@QAA@XZ
+// FUNCTION: SHH360 0x82b29320 ?GetRTTIName@?$TProperty_GroupList@UTFlickeringLight@ILightFlickerController@@@@SAPBDXZ
+// FUNCTION: SHH360 0x82b293b0 ?GetRTTI@?$TProperty_GroupList@UTFlickeringLight@ILightFlickerController@@@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82b29508 ??0?$TPropertyTemplateBase@U?$TProperty_GroupList@UTFlickerPhase@ILightFlickerController@@@@UTFlickerPhase@ILightFlickerController@@UTProperty_GroupInterface@@PAU23@@@QAA@XZ
+// FUNCTION: SHH360 0x82b29720 ?GetRTTIName@?$TProperty_GroupList@UTFlickerPhase@ILightFlickerController@@@@SAPBDXZ
+// FUNCTION: SHH360 0x82b297b0 ?GetRTTI@?$TProperty_GroupList@UTFlickerPhase@ILightFlickerController@@@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82b29b18 ?Reserve@?$TArray@UTFlickerPhase@ILightFlickerController@@@@QAAXH@Z
+// FUNCTION: SHH360 0x82b2a290 ??0?$TProperty_GroupList@UTFlickeringLight@ILightFlickerController@@@@QAA@PBDH@Z
+// FUNCTION: SHH360 0x82b2a5b0 ??0?$TProperty_GroupList@UTFlickerPhase@ILightFlickerController@@@@QAA@PBDH@Z
+// FUNCTION: SHH360 0x82b2aa78 ??0?$TProperty_GroupList@UTFlickeringLight@ILightFlickerController@@@@QAA@XZ
+// FUNCTION: SHH360 0x82b2aab8 ??0?$TProperty_GroupList@UTFlickerPhase@ILightFlickerController@@@@QAA@XZ
+// FUNCTION: SHH360 0x82b2b290 ??$Prop_AddGrp__@UTControlledLightSimple@TFlickeringLight@ILightFlickerController@@UTScriptDef@@@TPropertySystem@@IAAPAUTProperty@@PBDAAUTControlledLightSimple@TFlickeringLight@ILightFlickerController@@G0H@Z
+// FUNCTION: SHH360 0x82b2b8c0 ??$Prop_AddGrp_@UTControlledLightSimple@TFlickeringLight@ILightFlickerController@@@TScriptDef@@QAAPAUTProperty@@PBDAAUTControlledLightSimple@TFlickeringLight@ILightFlickerController@@G0H@Z
+// FUNCTION: SHH360 0x82b2b8c8 ??$Prop_AddGrpList_@UTFlickerPhase@ILightFlickerController@@@TScriptDef@@QAAPAUTProperty@@PBDAAU?$TArray@UTFlickerPhase@ILightFlickerController@@@@FG0H@Z
+// FUNCTION: SHH360 0x82b2bd38 ??$placement_new@UTFlickeringLight@ILightFlickerController@@U12@@@YAPAUTFlickeringLight@ILightFlickerController@@PAXABU01@@Z
+// FUNCTION: SHH360 0x82b2be48 ??$UninitializedCopyOpt@PAUTFlickeringLight@ILightFlickerController@@PAU12@@detail@opt@@YAXPAUTFlickeringLight@ILightFlickerController@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82b2c008 ??$Move@PAUTFlickeringLight@ILightFlickerController@@PAU12@@opt@@YAXPAUTFlickeringLight@ILightFlickerController@@00@Z
+// FUNCTION: SHH360 0x82b2c7b8 ??$Prop_AddGrpList_@UTFlickeringLight@ILightFlickerController@@@TScriptDef@@QAAPAUTProperty@@PBDAAU?$TArray@UTFlickeringLight@ILightFlickerController@@@@FG0H@Z
+// FUNCTION: SHH360 0x82b2b058 ?SlayEd_QueryDrawInfo@ILightFlickerController@@QAAXAAU?$TArray@PAUTInstRenderData@@@@@Z

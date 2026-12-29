@@ -13,7 +13,7 @@
 
 
 
-INSTANCE_IMPLEMENT(IInvestigationFocusPoint, IEntity) // FUNCTION: SHH 0x10e5f580 // FUNCTION: SHH 0x10e5f590 // FUNCTION: SHH 0x10e5f5a0 // FUNCTION: SHH 0x10e5f5b0 // FUNCTION: SHH 0x10e5f5c0 // FUNCTION: SHH360 0x82b4f770 // FUNCTION: SHH360 0x82b4f780 // STUB: SHH360 0x82b4f790 // FUNCTION: SHH360 0x82b4f798 // FUNCTION: SHH360 0x82b4f7a8
+INSTANCE_IMPLEMENT(IInvestigationFocusPoint, IEntity) // FUNCTION: SHH 0x10e5f580 // FUNCTION: SHH 0x10e5f590 // FUNCTION: SHH 0x10e5f5a0 // FUNCTION: SHH 0x10e5f5b0 // FUNCTION: SHH 0x10e5f5c0 // FUNCTION: SHH360 0x82b4f770 // FUNCTION: SHH360 0x82b4f780 // FUNCTION: SHH360 0x82b4f790 // FUNCTION: SHH360 0x82b4f798 // FUNCTION: SHH360 0x82b4f7a8
 
 
 
@@ -34,7 +34,7 @@ INSTANCE_IMPLEMENT(IInvestigationFocusPoint, IEntity) // FUNCTION: SHH 0x10e5f58
 
 
 
-IInvestigationFocusPoint::IInvestigationFocusPoint() // FUNCTION: SHH 0x10e5f600 // STUB: SHH360 0x82b50998
+IInvestigationFocusPoint::IInvestigationFocusPoint() // FUNCTION: SHH 0x10e5f600 // FUNCTION: SHH360 0x82b50998
 	: m_input(INPUT_NONE), m_eAction(TYPE_EXAMINE), m_bActive(false), m_bSwitchedStates(false),
 	  m_bPerformingAction(false), m_pInvestigationObject(0), m_pStateMachine(0), m_nDisplayCount(0)
 {
@@ -43,7 +43,7 @@ IInvestigationFocusPoint::IInvestigationFocusPoint() // FUNCTION: SHH 0x10e5f600
 
 
 
-void IInvestigationFocusPoint::Prop_Serialize() // FUNCTION: SHH 0x10e5f7d0 // STUB: SHH360 0x82b50dc0
+void IInvestigationFocusPoint::Prop_Serialize() // FUNCTION: SHH 0x10e5f7d0 // FUNCTION: SHH360 0x82b50dc0
 {
 	IObject::Prop_Serialize();
 	TScriptDef* pDef = GetClassScriptDef();
@@ -94,7 +94,7 @@ void IInvestigationFocusPoint::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x
 		CreateStateMachine();
 }
 
-bool IInvestigationFocusPoint::SerializePersistentData(TArchive& aArchive) // FUNCTION: SHH 0x10e5fa70 // STUB: SHH360 0x82b511e8
+bool IInvestigationFocusPoint::SerializePersistentData(TArchive& aArchive) // FUNCTION: SHH 0x10e5fa70 // FUNCTION: SHH360 0x82b511e8
 {
 	unsigned int startPos = aArchive.Pos();
 	IObject::SerializePersistentData(aArchive);
@@ -171,7 +171,7 @@ void IInvestigationFocusPoint::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dL
 	}
 }
 
-void IInvestigationFocusPoint::CreateStateMachine() // FUNCTION: SHH 0x10e5fd40 // STUB: SHH360 0x82b4f8c8
+void IInvestigationFocusPoint::CreateStateMachine() // FUNCTION: SHH 0x10e5fd40 // FUNCTION: SHH360 0x82b4f8c8
 {
 	switch (m_eAction)
 	{
@@ -206,7 +206,7 @@ void IInvestigationFocusPoint::CreateStateMachine() // FUNCTION: SHH 0x10e5fd40 
 	Sleep();
 }
 
-void IInvestigationFocusPoint::Tick(const TGTickParams& params) // FUNCTION: SHH 0x10e5fe60 // VisualHint_Tint missing inline body in RndRenderable.h:484 (120 bytes frame reserve) // STUB: SHH360 0x82b502a8
+void IInvestigationFocusPoint::Tick(const TGTickParams& params) // FUNCTION: SHH 0x10e5fe60 // VisualHint_Tint missing inline body in RndRenderable.h:484 (120 bytes frame reserve) // FUNCTION: SHH360 0x82b502a8
 {
 	if (!m_pInvestigationObject || m_pInvestigationObject != IInvestigation::GetActiveInvestigation())
 		return;
@@ -500,7 +500,7 @@ void IInvestigationFocusPoint::CompleteAction() // FUNCTION: SHH 0x10e60420 // F
 {
 	m_bPerformingAction = false;
 }
-bool IInvestigationFocusPoint::CheckForExternalActions() // FUNCTION: SHH 0x10e60440 // STUB: SHH360 0x82b4f9d0
+bool IInvestigationFocusPoint::CheckForExternalActions() // FUNCTION: SHH 0x10e60440 // FUNCTION: SHH360 0x82b4f9d0
 {
 	if (m_pStateMachine)
 		return m_pStateMachine->CheckForExternalActions();
@@ -603,7 +603,7 @@ bool IInvestigationFocusPoint::IsPuzzle() // FUNCTION: SHH 0x10e60760 // FUNCTIO
 
 
 
-bool IInvestigationFocusPoint::IsThisInputConsumed(TInvestigationInputEnum input) // FUNCTION: SHH 0x10e607b0 // STUB: SHH360 0x82b4fa80
+bool IInvestigationFocusPoint::IsThisInputConsumed(TInvestigationInputEnum input) // FUNCTION: SHH 0x10e607b0 // FUNCTION: SHH360 0x82b4fa80
 {
 
 	if (input == INPUT_BACK)
@@ -614,7 +614,7 @@ bool IInvestigationFocusPoint::IsThisInputConsumed(TInvestigationInputEnum input
 	return m_pStateMachine->IsThisInputConsumed(input);
 }
 
-void IInvestigationFocusPoint::ConvertToAction(TIPActionEnum eNewAction, bool bSetForTransitionBack) // FUNCTION: SHH 0x10e607f0 // STUB: SHH360 0x82b50fb0
+void IInvestigationFocusPoint::ConvertToAction(TIPActionEnum eNewAction, bool bSetForTransitionBack) // FUNCTION: SHH 0x10e607f0 // FUNCTION: SHH360 0x82b50fb0
 {
 	IInvestigationFocusState* pNewState = 0;
 
@@ -741,14 +741,14 @@ void IInvestigationFocusPoint::SetAction(TIPActionEnum action) // FUNCTION: SHH 
 {
 	m_eAction = action;
 }
-void IInvestigationFocusPoint::HandleTakePlaceSerialize() // FUNCTION: SHH 0x10e60a70 // STUB: SHH360 0x82b511c8
+void IInvestigationFocusPoint::HandleTakePlaceSerialize() // FUNCTION: SHH 0x10e60a70 // FUNCTION: SHH360 0x82b511c8
 {
 	m_eAction = TYPE_PLACE;
 	m_pStateMachine = &m_PlacementStateMachine;
 	ConvertToAction(TYPE_TAKE, true);
 }
 
-void IInvestigationFocusPoint::SetActionDelay(float actionDelay) // FUNCTION: SHH 0x10e60ab0 // STUB: SHH360 0x82b4fab0
+void IInvestigationFocusPoint::SetActionDelay(float actionDelay) // FUNCTION: SHH 0x10e60ab0 // FUNCTION: SHH360 0x82b4fab0
 {
 	m_InspectStateMachine.SetActionDelay(actionDelay);
 	m_MovementStateMachine.SetActionDelay(actionDelay);
@@ -761,7 +761,7 @@ void IInvestigationFocusPoint::SetActionDelay(float actionDelay) // FUNCTION: SH
 	m_puzzleWireSwapStateMachine.SetActionDelay(actionDelay);
 }
 
-void IInvestigationFocusPoint::SetExitDelay(float exitDelay) // FUNCTION: SHH 0x10e60c30 // STUB: SHH360 0x82b4fb00
+void IInvestigationFocusPoint::SetExitDelay(float exitDelay) // FUNCTION: SHH 0x10e60c30 // FUNCTION: SHH360 0x82b4fb00
 {
 
 
@@ -776,7 +776,7 @@ void IInvestigationFocusPoint::SetExitDelay(float exitDelay) // FUNCTION: SHH 0x
 	m_puzzleWireSwapStateMachine.SetExitDelay(exitDelay);
 }
 
-bool IInvestigationFocusPoint::DoesThisInputActivateThisFocusPoint() // FUNCTION: SHH 0x10e60db0 // STUB: SHH360 0x82b4fb50
+bool IInvestigationFocusPoint::DoesThisInputActivateThisFocusPoint() // FUNCTION: SHH 0x10e60db0 // FUNCTION: SHH360 0x82b4fb50
 {
 	return m_pStateMachine->DoesThisInputActivateThisFocusPoint();
 }
@@ -843,11 +843,11 @@ void IInvestigationFocusPoint::RemoveAllMessages() // FUNCTION: SHH 0x10e60e80 /
 // FUNCTION: SHH 0x10e61e10 ??1TInvestigationFocusState_PuzzleDigitLock@@QAE@XZ
 // FUNCTION: SHH 0x10e61ea0 ??1TInvestigationFocusState_PuzzleWirePlacement@@QAE@XZ
 
-// FUNCTION: SHH 0x10e62160 ?CreateInstance@?$TScriptDefTemplate@UIInvestigationFocusPoint@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x82b4fc38
+// FUNCTION: SHH 0x10e62160 ?CreateInstance@?$TScriptDefTemplate@UIInvestigationFocusPoint@@@@UAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82b4fc38
 template IInstance* TScriptDefTemplate<IInvestigationFocusPoint>::CreateInstance();
 // FUNCTION: SHH 0x10e622e0 ?GetTypeInfo@?$TScriptDefTemplate@UIInvestigationFocusPoint@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82b500a0
 template TTypeInfoPrim TScriptDefTemplate<IInvestigationFocusPoint>::GetTypeInfo();
-// FUNCTION: SHH 0x10e62310 ?CreateDefaultInstance@?$TScriptDefTemplate@UIInvestigationFocusPoint@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82b50cc8
+// FUNCTION: SHH 0x10e62310 ?CreateDefaultInstance@?$TScriptDefTemplate@UIInvestigationFocusPoint@@@@MAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82b50cc8
 template IInstance* TScriptDefTemplate<IInvestigationFocusPoint>::CreateDefaultInstance();
 
 #include "SHV_TBlurJitter.h"
@@ -857,3 +857,22 @@ template IInstance* TScriptDefTemplate<IInvestigationFocusPoint>::CreateDefaultI
 template TArray<TBlurJitter>::TArray();
 
 // FUNCTION: SHH 0x10e624b0 ??_G?$TScriptDefTemplate@UIInvestigationFocusPoint@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82b4fd10
+
+// FUNCTION: SHH360 0x82b4f708 ??0TXML2DGridLocation@@QAA@XZ
+// FUNCTION: SHH360 0x82b4f718 ?SetFocusPoint@IInvestigationFocusState@@QAAXPAUIInvestigationFocusPoint@@@Z
+// FUNCTION: SHH360 0x82b4f768 ??1?$TScriptDefTemplate@UIInvestigationFocusPoint@@@@UAA@XZ
+// FUNCTION: SHH360 0x82b4fbf0 ??0?$TScriptDefTemplate@UIInvestigationFocusPoint@@@@QAA@PBD0IH@Z
+// FUNCTION: SHH360 0x82b4fdb8 ??$?9UIInvestigation@@@@YA_NABU?$IInstancePtr@UIInvestigation@@@@PAUIInvestigation@@@Z
+// FUNCTION: SHH360 0x82b4fe68 ?GetPuzzleController@IInvestigation@@QAAPAUIInvestigationPuzzleController@@XZ
+// FUNCTION: SHH360 0x82b50110 ??C?$IInstancePtr@UIInvestigation@@@@QBAPAUIInvestigation@@XZ
+// FUNCTION: SHH360 0x82b50ac0 ?SetInvitationTID@IInvestigationFocusState@@QAAXUTIDString@@@Z
+// FUNCTION: SHH360 0x82b4f720 ?SetActionDelay@IInvestigationFocusState@@QAAXM@Z
+// FUNCTION: SHH360 0x82b4f730 ?SetExitDelay@IInvestigationFocusState@@QAAXM@Z
+// FUNCTION: SHH360 0x82b4f740 ?GetTakeTriggers@IInvestigationFocusState_Place@@QAAAAU?$TArray@U?$IInstancePtr@UIObject@@@@@@XZ
+// FUNCTION: SHH360 0x82b4f748 ?SwitchToPlaceWhenDone@IInvestigationFocusState_Take@@QAAXXZ
+// FUNCTION: SHH360 0x82b4f758 ?WillSwitchToPlaceWhenDone@IInvestigationFocusState_Take@@QAA_NXZ
+// FUNCTION: SHH360 0x82b4f760 ?SetHoldInHand@IInvestigationFocusState_Take@@QAAX_N@Z
+// FUNCTION: SHH360 0x82b4fb68 ?SlayEd_QueryDrawSpriteID@IInvestigationFocusPoint@@QAAPBDXZ
+// FUNCTION: SHH360 0x82b507f8 ??0TInvestigationFocusState_PuzzleWirePlacement@@QAA@XZ
+// FUNCTION: SHH360 0x82b50840 ??0TInvestigationFocusState_PuzzleBlockSlider@@QAA@XZ
+// FUNCTION: SHH360 0x82b50890 ??0TInvestigationFocusState_PuzzleKeyPad@@QAA@XZ

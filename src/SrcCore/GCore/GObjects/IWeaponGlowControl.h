@@ -17,7 +17,11 @@ protected:
 	TArray<bool> m_dSaveBlockingState;
 public:
 	IWeaponGlowControl(); // iweaponglowcontrol.cpp:9
+#ifdef _XBOX
+	void SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList);
+#else
 	virtual void SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList); // iweaponglowcontrol.cpp:15
+#endif
 	virtual void Prop_Serialize(); // override, iweaponglowcontrol.cpp:29
 	virtual void Trigger(); // override, iweaponglowcontrol.cpp:40
 	virtual void UnTrigger(); // override, iweaponglowcontrol.cpp:58

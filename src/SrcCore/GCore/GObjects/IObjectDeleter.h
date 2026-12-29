@@ -33,7 +33,11 @@ struct IObjectDeleter : public IEntity
 	bool m_bClassTypesAffectGhosted; /* +0x27C */
 	TArray<IInstancePtr<IObject> > m_dpDeleteAssociatedObjects; /* +0x280 */
 	TArray<unsigned int> m_dDeleteAssociatedObjectsID; /* +0x2A0 */
+#ifdef _XBOX
+	void SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList);
+#else
 	virtual void SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList);
+#endif
 }; // sizeof 0x2C0 (X360: 0x2B0)
 
 extern const char* g_dObjectDeleterTraceSourceDesc[4];

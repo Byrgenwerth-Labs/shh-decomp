@@ -455,3 +455,18 @@ template void TArray<int>::Sort(int, int, int (*)(int const*, int const*));
 
 // FUNCTION: SHH 0x10675b50 ?IsSet@?$TBitField@$0EB@@@QBE_NI@Z // STUB: SHH360 0x826251f8
 template bool TBitField<65>::IsSet(unsigned int) const;
+
+// FUNCTION: SHH360 0x82625170 ??8TVector@@QBA_NABU0@@Z
+// FUNCTION: SHH360 0x826251b0 ??0TNMFaceLocater@@QAA@EG@Z
+// FUNCTION: SHH360 0x826251c0 ??0TNMEdgeLocater@@QAA@EG@Z
+// FUNCTION: SHH360 0x826251d0 ?GetAtrIdx@TNMEdge@@QBAGXZ
+// FUNCTION: SHH360 0x826251d8 ?GetSectorBounds@TNMArea@@QAAABU?$TArray@UTBoundBox@@@@XZ
+// FUNCTION: SHH360 0x826251e0 ?GetSectors@TNMArea@@QAAABU?$TArray@UTNMFaceSector@@@@XZ
+// FUNCTION: SHH360 0x826252e8 ?Length@?$TArray@UTBoundBox@@@@QBAHXZ
+// FUNCTION: SHH360 0x826252f0 ?Length@?$TArray@UTNMEdge@@@@QBAHXZ
+// FUNCTION: SHH360 0x826254c0 ?At@?$TArray@UTNMEdgeAtr@@@@QAAAAUTNMEdgeAtr@@H@Z
+// FUNCTION: SHH360 0x82625548 ?At@?$TArray@UTNMArea@@@@QAAAAUTNMArea@@H@Z
+// FUNCTION: SHH360 0x82625640 ??0?$TBitField@$0EB@@@QAA@XZ
+// FUNCTION: SHH360 0x82625688 ??A?$TArray@UTBoundBox@@@@QBAABUTBoundBox@@H@Z
+// FUNCTION: SHH360 0x82625690 ??A?$TArray@UTNMFaceSector@@@@QBAABUTNMFaceSector@@H@Z
+// FUNCTION: SHH360 0x826256a0 ??A?$TArray@UTNMArea@@@@QAAAAUTNMArea@@H@Z

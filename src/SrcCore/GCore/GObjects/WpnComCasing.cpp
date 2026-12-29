@@ -155,3 +155,6 @@ void TWeaponComponentCasing::Tick(const TGTickParams& params) // FUNCTION: SHH 0
 // FUNCTION: SHH 0x1045c9f0 ?IsTypeOf@TWeaponComponentCasing@@UBE_NUTTypeInfoPrim@@@Z // Needs the corresponding declaration, inline body or caller. // FUNCTION: SHH360 0x824b6c50
 // FUNCTION: SHH 0x1045ca70 ?GetParentTypeInfo@TWeaponComponentCasing@@UBE?AUTTypeInfoPrim@@XZ // Needs the corresponding declaration, inline body or caller. // FUNCTION: SHH360 0x824b6ce0
 // FUNCTION: SHH 0x1045caa0 ?GetTypeName@TWeaponComponentCasing@@UAEPBDXZ // Needs the corresponding declaration, inline body or caller. // FUNCTION: SHH360 0x824b6b88
+
+// FUNCTION: SHH360 0x824b6b78 ?GetRTTIName@TWeaponComponentCasing@@SAPBDXZ
+// FUNCTION: SHH360 0x824b6be0 ?GetRTTI@TWeaponComponentCasing@@SA?AUTTypeInfoPrim@@XZ

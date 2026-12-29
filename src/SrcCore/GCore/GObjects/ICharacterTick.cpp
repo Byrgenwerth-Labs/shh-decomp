@@ -979,3 +979,14 @@ template void opt::Move<TArray<int>*, TArray<int>*>(TArray<int>*, TArray<int>*, 
 template bool TArray<TDelayedScript>::Remove(int);
 // FUNCTION: SHH 0x10583c90 ?At@?$TArray@UTDelayedScript@@@@QAEAAUTDelayedScript@@H@Z // FUNCTION: SHH360 0x82576770
 template TDelayedScript& TArray<TDelayedScript>::At(int);
+
+// FUNCTION: SHH360 0x825763d8 ?Render_SetScale@IObject@@QAAXM@Z
+// FUNCTION: SHH360 0x82576880 ?IsPtrType@?$type_utils@U?$TArray@H@@@@SA_NXZ
+// FUNCTION: SHH360 0x82576888 ?IsInGlobalHeap@?$type_utils@U?$TArray@H@@@@SA_NABU?$TArray@H@@@Z
+// FUNCTION: SHH360 0x82576fe0 ??A?$TArray@UTDelayedScript@@@@QAAAAUTDelayedScript@@H@Z
+// FUNCTION: SHH360 0x82576fe8 ??A?$TArray@U?$TArray@H@@@@QAAAAU?$TArray@H@@H@Z
+// FUNCTION: SHH360 0x82576ff0 ?Back@?$TArray@U?$TArray@H@@@@QAAAAU?$TArray@H@@XZ
+// FUNCTION: SHH360 0x82577df0 ??$placement_new@U?$TArray@H@@U1@@@YAPAU?$TArray@H@@PAXABU0@@Z
+// FUNCTION: SHH360 0x82578a20 ??$UninitializedCopyOpt@PAU?$TArray@H@@PAU1@@detail@opt@@YAXPAU?$TArray@H@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82578ad8 ??$MoveOpt@PAU?$TArray@H@@PAU1@@detail@opt@@YAXPAU?$TArray@H@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82578f08 ?AddAndGet@?$TArray@U?$TArray@H@@@@QAAAAU?$TArray@H@@ABU2@@Z

@@ -585,9 +585,9 @@ unsigned char ISilentHillControllerRemapManager::GetDefaultBinding(unsigned char
 // FUNCTION: SHH 0x10e21d00 ??_EISilentHillControllerRemapManager@@UAEPAXI@Z // FUNCTION: SHH360 0x82b22640
 // FUNCTION: SHH 0x10e21f20
 // FUNCTION: SHH 0x10e220e0
-// FUNCTION: SHH 0x10e22b00 // STUB: SHH360 0x82b209e8
+// FUNCTION: SHH 0x10e22b00 // FUNCTION: SHH360 0x82b209e8
 // FUNCTION: SHH 0x10e22c80 // FUNCTION: SHH360 0x82b20d10
-// FUNCTION: SHH 0x10e22cb0 // STUB: SHH360 0x82b22360
+// FUNCTION: SHH 0x10e22cb0 // FUNCTION: SHH360 0x82b22360
 // FUNCTION: SHH 0x10e22e50 ??_G?$TScriptDefTemplate@UISilentHillControllerRemapManager@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82b20ac0
 
 void TSilentHillControllerBinding::Create(unsigned char command, unsigned char stream, unsigned char device,

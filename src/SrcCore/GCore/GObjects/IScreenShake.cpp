@@ -386,6 +386,13 @@ void IScreenShake::SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList) // FUN
 // FUNCTION: SHH 0x104aceb0 ?GetTypeName@IScreenShake@@UAEPBDXZ // Needs the corresponding declaration, inline body or caller. // FUNCTION: SHH360 0x824eae98
 // FUNCTION: SHH 0x104aced0 ?IsEditorType@IScreenShake@@UBE_NXZ // Needs the corresponding declaration, inline body or caller. // FUNCTION: SHH360 0x824eaea8
 // FUNCTION: SHH 0x104acf20 ??DTVector@@QBE?AU0@ABU0@@Z // FUNCTION: SHH360 0x824eb248
-// FUNCTION: SHH 0x104acfd0 ?CreateInstance@?$TScriptDefTemplate@UIScreenShake@@@@UAEPAUIInstance@@XZ // Needs the corresponding declaration, inline body or caller. // STUB: SHH360 0x824eb028
+// FUNCTION: SHH 0x104acfd0 ?CreateInstance@?$TScriptDefTemplate@UIScreenShake@@@@UAEPAUIInstance@@XZ // Needs the corresponding declaration, inline body or caller. // FUNCTION: SHH360 0x824eb028
 // FUNCTION: SHH 0x104ad150 ?GetTypeInfo@?$TScriptDefTemplate@UIScreenShake@@@@UAE?AUTTypeInfoPrim@@XZ // Needs the corresponding declaration, inline body or caller. // FUNCTION: SHH360 0x824eb668
-// FUNCTION: SHH 0x104ad180 ?CreateDefaultInstance@?$TScriptDefTemplate@UIScreenShake@@@@MAEPAUIInstance@@XZ // Needs the corresponding declaration, inline body or caller. // STUB: SHH360 0x824eb100
+// FUNCTION: SHH 0x104ad180 ?CreateDefaultInstance@?$TScriptDefTemplate@UIScreenShake@@@@MAEPAUIInstance@@XZ // Needs the corresponding declaration, inline body or caller. // FUNCTION: SHH360 0x824eb100
+
+// FUNCTION: SHH360 0x824eab98 ?GetPlayerTransform@IInstance@@SAPBUTMatrix4@@XZ
+// FUNCTION: SHH360 0x824eac38 ??1?$TScriptDefTemplate@UIScreenShake@@@@UAA@XZ
+// FUNCTION: SHH360 0x824eae88 ?GetRTTIName@IScreenShake@@SAPBDXZ
+// FUNCTION: SHH360 0x824eaeb0 ??_GTPerlinNoise@@QAAPAXI@Z
+// FUNCTION: SHH360 0x824eafe0 ??0?$TScriptDefTemplate@UIScreenShake@@@@QAA@PBD0IH@Z
+// FUNCTION: SHH360 0x824eb280 ?GetRTTI@IScreenShake@@SA?AUTTypeInfoPrim@@XZ

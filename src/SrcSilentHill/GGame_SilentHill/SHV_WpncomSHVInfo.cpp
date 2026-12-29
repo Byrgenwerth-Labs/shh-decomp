@@ -303,3 +303,6 @@ bool TWeaponComponentAmmoSource::ShouldReloadWeapon(IWeapon* pWeapon) // FUNCTIO
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x10ee7f10 ??_ETWeaponComponentSHVInfo@@UAEPAXI@Z // FUNCTION: SHH360 0x82ba7af8
 // FUNCTION: SHH 0x10ee8070 ??_ETWeaponComponentAmmoSource@@UAEPAXI@Z // FUNCTION: SHH360 0x82ba84c0
+
+// FUNCTION: SHH360 0x82ba8320 ?GetRTTIName@TWeaponComponentAmmoSource@@SAPBDXZ
+// FUNCTION: SHH360 0x82ba8340 ?GetRTTI@TWeaponComponentAmmoSource@@SA?AUTTypeInfoPrim@@XZ

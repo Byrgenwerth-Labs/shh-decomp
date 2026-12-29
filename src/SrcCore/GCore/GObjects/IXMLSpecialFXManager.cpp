@@ -97,6 +97,9 @@ void IXMLSpecialFXTrigger::SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& list)
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x1073d030 ??_G?$TScriptDefTemplate@UIXMLSpecialFXTrigger@@@@UAEPAXI@Z // FUNCTION: SHH360 0x826b01c8
 // FUNCTION: SHH 0x1073d080 ??_GIXMLSpecialFXTrigger@@UAEPAXI@Z
-// FUNCTION: SHH 0x1073cb80 ?CreateInstance@?$TScriptDefTemplate@UIXMLSpecialFXTrigger@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x826b00f0
+// FUNCTION: SHH 0x1073cb80 ?CreateInstance@?$TScriptDefTemplate@UIXMLSpecialFXTrigger@@@@UAEPAUIInstance@@XZ // FUNCTION: SHH360 0x826b00f0
 // FUNCTION: SHH 0x1073cd00 ?GetTypeInfo@?$TScriptDefTemplate@UIXMLSpecialFXTrigger@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x826b0218
-// FUNCTION: SHH 0x1073cd30 ?CreateDefaultInstance@?$TScriptDefTemplate@UIXMLSpecialFXTrigger@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x826b0250
+// FUNCTION: SHH 0x1073cd30 ?CreateDefaultInstance@?$TScriptDefTemplate@UIXMLSpecialFXTrigger@@@@MAEPAUIInstance@@XZ // FUNCTION: SHH360 0x826b0250
+
+// FUNCTION: SHH360 0x826afec8 ??1?$TScriptDefTemplate@UIXMLSpecialFXTrigger@@@@UAA@XZ
+// FUNCTION: SHH360 0x826b00a8 ??0?$TScriptDefTemplate@UIXMLSpecialFXTrigger@@@@QAA@PBD0IH@Z

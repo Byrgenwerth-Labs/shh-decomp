@@ -666,9 +666,9 @@ template TProperty_GroupList<TUVScrollMesh>* rtti_cast<TProperty_GroupList<TUVSc
 template TCine_Interp* rtti_cast<TCine_Interp>(TRTTI*);
 
 // FUNCTION: SHH 0x102bae60 ??_EIUVScrollControl@@UAEPAXI@Z // FUNCTION: SHH360 0x8239a3b8
-// FUNCTION: SHH 0x102be110 ?CreateInstance@?$TScriptDefTemplate@UIUVScrollControl@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x82396620
+// FUNCTION: SHH 0x102be110 ?CreateInstance@?$TScriptDefTemplate@UIUVScrollControl@@@@UAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82396620
 // FUNCTION: SHH 0x102be290 ?GetTypeInfo@?$TScriptDefTemplate@UIUVScrollControl@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82397580
-// FUNCTION: SHH 0x102be2c0 ?CreateDefaultInstance@?$TScriptDefTemplate@UIUVScrollControl@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x8239a2c0
+// FUNCTION: SHH 0x102be2c0 ?CreateDefaultInstance@?$TScriptDefTemplate@UIUVScrollControl@@@@MAEPAUIInstance@@XZ // FUNCTION: SHH360 0x8239a2c0
 // FUNCTION: SHH 0x102be460 ??_G?$TScriptDefTemplate@UIUVScrollControl@@@@UAEPAXI@Z // FUNCTION: SHH360 0x823966f8
 
 // FUNCTION: SHH 0x102bc1f0 ??1TUVScrollMesh@@QAE@XZ // Verify the generated record destructor. // FUNCTION: SHH360 0x82398188
@@ -685,3 +685,75 @@ template void opt::detail::MoveOpt<TUVScrollMesh*, TUVScrollMesh*>(TUVScrollMesh
 // FUNCTION: SHH 0x102bb0d0 ?Duplicate@TRndVisualHint_UVMod@@MAEPAUTRndVisualHint@@XZ // FUNCTION: SHH360 0x82396fa0
 // FUNCTION: SHH 0x102bb170 ??0TRndVisualHint_UVMod@@QAE@PAU0@@Z // STUB: SHH360 0x82396e60
 // FUNCTION: SHH 0x102bb2e0 ??_ETRndVisualHint_UVMod@@UAEPAXI@Z // FUNCTION: SHH360 0x82397000
+
+// FUNCTION: SHH360 0x82396418 ?GetRTTIName@TCine_Interp@@SAPBDXZ
+// FUNCTION: SHH360 0x82396428 ?GetRTTIName@TCine_ScrollingTexturePosition@@SAPBDXZ
+// FUNCTION: SHH360 0x82396438 ?GetRTTIName@TCine_ScrollingTextureRotation@@SAPBDXZ
+// FUNCTION: SHH360 0x82396448 ?GetRTTIName@TCine_ScrollingTextureScale@@SAPBDXZ
+// FUNCTION: SHH360 0x82396458 ?IsLooping@TCinematic@@QBA_NXZ
+// FUNCTION: SHH360 0x82396460 ?GetCineDiffusePositionList@TCinematic@@QAAAAUTCineScrollingTextureDiffusePositionList@@XZ
+// FUNCTION: SHH360 0x82396468 ?GetCineDiffuseRotationList@TCinematic@@QAAAAUTCineScrollingTextureDiffuseRotationList@@XZ
+// FUNCTION: SHH360 0x82396470 ?GetCineDiffuseScaleList@TCinematic@@QAAAAUTCineScrollingTextureDiffuseScaleList@@XZ
+// FUNCTION: SHH360 0x82396478 ?GetCineSpecularPositionList@TCinematic@@QAAAAUTCineScrollingTextureSpecularPositionList@@XZ
+// FUNCTION: SHH360 0x82396480 ?GetCineSpecularRotationList@TCinematic@@QAAAAUTCineScrollingTextureSpecularRotationList@@XZ
+// FUNCTION: SHH360 0x82396488 ?GetCineSpecularScaleList@TCinematic@@QAAAAUTCineScrollingTextureSpecularScaleList@@XZ
+// FUNCTION: SHH360 0x82396490 ?GetCineNormalPositionList@TCinematic@@QAAAAUTCineScrollingTextureNormalPositionList@@XZ
+// FUNCTION: SHH360 0x82396498 ?GetCineNormalRotationList@TCinematic@@QAAAAUTCineScrollingTextureNormalRotationList@@XZ
+// FUNCTION: SHH360 0x823964a0 ?GetCineNormalScaleList@TCinematic@@QAAAAUTCineScrollingTextureNormalScaleList@@XZ
+// FUNCTION: SHH360 0x823964a8 ?GetCineAlphaPositionList@TCinematic@@QAAAAUTCineScrollingTextureAlphaPositionList@@XZ
+// FUNCTION: SHH360 0x823964b0 ?GetCineAlphaRotationList@TCinematic@@QAAAAUTCineScrollingTextureAlphaRotationList@@XZ
+// FUNCTION: SHH360 0x823964b8 ?GetCineAlphaScaleList@TCinematic@@QAAAAUTCineScrollingTextureAlphaScaleList@@XZ
+// FUNCTION: SHH360 0x823964c0 ??2TRndVisualHint_UVMod@@SAPAXI@Z
+// FUNCTION: SHH360 0x823964c8 ??1?$TScriptDefTemplate@UIUVScrollControl@@@@UAA@XZ
+// FUNCTION: SHH360 0x82396570 ??0iterator@?$TDList@PAUTCine_Event@@@@QAA@ABU01@@Z
+// FUNCTION: SHH360 0x82396580 ??Diterator@?$TDList@PAUTCine_Event@@@@QBAPAUTCine_Event@@XZ
+// FUNCTION: SHH360 0x82396590 ??Eiterator@?$TDList@PAUTCine_Event@@@@QAA?AU01@XZ
+// FUNCTION: SHH360 0x823965a8 ??9iterator@?$TDList@PAUTCine_Event@@@@QBAHU01@@Z
+// FUNCTION: SHH360 0x823965c8 ??0?$TScriptDefTemplate@UIUVScrollControl@@@@QAA@PBD0IH@Z
+// FUNCTION: SHH360 0x82396610 ?GetRTTIName@IUVScrollControl@@SAPBDXZ
+// FUNCTION: SHH360 0x82396748 ??0iterator@?$TDList@PAUTCine_Event@@@@QAA@PAU?$TNodeD_@PAUTCine_Event@@@@@Z
+// FUNCTION: SHH360 0x823967c8 ?Length@?$TArray@PAUTRndMeshStatic@@@@QBAHXZ
+// FUNCTION: SHH360 0x82396848 ?Length@?$TArray@UTUVScrollMesh@@@@QBAHXZ
+// FUNCTION: SHH360 0x82396850 ?IsEmpty@?$TDList@PAUTCine_Event@@@@QBA_NXZ
+// FUNCTION: SHH360 0x82396860 ?Begin@?$TArray@PAUTRndMeshStatic@@@@QAAPAPAUTRndMeshStatic@@XZ
+// FUNCTION: SHH360 0x82396868 ?End@?$TArray@PAUTRndMeshStatic@@@@QAAPAPAUTRndMeshStatic@@XZ
+// FUNCTION: SHH360 0x82396908 ?Begin@?$TArray@UTUVScrollMesh@@@@QAAPAUTUVScrollMesh@@XZ
+// FUNCTION: SHH360 0x82396910 ?End@?$TArray@UTUVScrollMesh@@@@QAAPAUTUVScrollMesh@@XZ
+// FUNCTION: SHH360 0x82396a38 ??$DestroyOpt@PAPAUTRndMeshStatic@@@detail@opt@@YAXPAPAUTRndMeshStatic@@0U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82396ac8 ?IsPtrType@?$type_utils@UTUVScrollMesh@@@@SA_NXZ
+// FUNCTION: SHH360 0x82396ad0 ?IsInGlobalHeap@?$type_utils@UTUVScrollMesh@@@@SA_NABUTUVScrollMesh@@@Z
+// FUNCTION: SHH360 0x82396ad8 ?Begin@?$TArray@PAUTRndMeshStatic@@@@QBAPBQAUTRndMeshStatic@@XZ
+// FUNCTION: SHH360 0x82396ae0 ?End@?$TArray@PAUTRndMeshStatic@@@@QBAPBQAUTRndMeshStatic@@XZ
+// FUNCTION: SHH360 0x82396b20 ?IsPtrType@?$type_utils@PAUTRndMeshStatic@@@@SA_NXZ
+// FUNCTION: SHH360 0x82396b28 ?IsInGlobalHeap@?$type_utils@PAUTRndMeshStatic@@@@SA_NPBUTRndMeshStatic@@@Z
+// FUNCTION: SHH360 0x82396b30 ??$UninitializedCopyOpt@PAPAUTRndMeshStatic@@PAPAU1@@detail@opt@@YAXPAPAUTRndMeshStatic@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82396b58 ??$MoveOpt@PAUTRndMeshStatic@@@detail@opt@@YAXPAPAUTRndMeshStatic@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82396ba0 ?GetRTTI@IUVScrollControl@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82396bd8 ?GetRTTI@TCine_Interp@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82396c10 ?GetRTTI@TCine_ScrollingTexturePosition@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82396c48 ?GetRTTI@TCine_ScrollingTextureRotation@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82396c80 ?GetRTTI@TCine_ScrollingTextureScale@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82396f88 ??1TRndVisualHint_UVMod@@UAA@XZ
+// FUNCTION: SHH360 0x82397010 ?VisualHint_UVMod@TRndRenderable@@QAAXABUTMatrix3@@IABU?$TResource@UTRndMaterial@@@@@Z
+// FUNCTION: SHH360 0x82397560 ?Begin@?$TDList@PAUTCine_Event@@@@QBA?AUiterator@1@XZ
+// FUNCTION: SHH360 0x823975b8 ?IsEmpty@?$TArray@PAUTRndMeshStatic@@@@QBA_NXZ
+// FUNCTION: SHH360 0x823975d8 ??A?$TArray@PAUTRndMeshStatic@@@@QAAAAPAUTRndMeshStatic@@H@Z
+// FUNCTION: SHH360 0x823975e0 ??A?$TArray@UTUVScrollMesh@@@@QAAAAUTUVScrollMesh@@H@Z
+// FUNCTION: SHH360 0x823975e8 ??A?$TArray@PAUTCinematic@@@@QAAAAPAUTCinematic@@H@Z
+// FUNCTION: SHH360 0x82397660 ??$Destroy@PAPAUTRndMeshStatic@@@opt@@YAXPAPAUTRndMeshStatic@@0@Z
+// FUNCTION: SHH360 0x823976d0 ??$UninitializedCopy@PAPAUTRndMeshStatic@@PAPAU1@@opt@@YAXPAPAUTRndMeshStatic@@00@Z
+// FUNCTION: SHH360 0x823976f8 ??$Move@PAPAUTRndMeshStatic@@PAPAU1@@opt@@YAXPAPAUTRndMeshStatic@@00@Z
+// FUNCTION: SHH360 0x82397e90 ?Reserve@?$TArray@PAUTRndMeshStatic@@@@QAAXH@Z
+// FUNCTION: SHH360 0x823981d0 ??_GTUVScrollMesh@@QAAPAXI@Z
+// FUNCTION: SHH360 0x823985e0 ??1?$TPropertyTemplateBase@U?$TProperty_GroupList@UTUVScrollMesh@@@@UTUVScrollMesh@@UTProperty_GroupInterface@@PAU2@@@UAA@XZ
+// FUNCTION: SHH360 0x82398638 ??0?$TPropertyTemplateBase@U?$TProperty_GroupList@UTUVScrollMesh@@@@UTUVScrollMesh@@UTProperty_GroupInterface@@PAU2@@@QAA@XZ
+// FUNCTION: SHH360 0x82398850 ?GetRTTIName@?$TProperty_GroupList@UTUVScrollMesh@@@@SAPBDXZ
+// FUNCTION: SHH360 0x823988e0 ?GetRTTI@?$TProperty_GroupList@UTUVScrollMesh@@@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82398ab8 ??$DestroyOpt@PAUTUVScrollMesh@@@detail@opt@@YAXPAUTUVScrollMesh@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82399370 ??0?$TProperty_GroupList@UTUVScrollMesh@@@@QAA@PBDH@Z
+// FUNCTION: SHH360 0x82399710 ??0?$TProperty_GroupList@UTUVScrollMesh@@@@QAA@XZ
+// FUNCTION: SHH360 0x8239a690 ??$placement_new@UTUVScrollMesh@@U1@@@YAPAUTUVScrollMesh@@PAXABU0@@Z
+// FUNCTION: SHH360 0x8239a7a8 ??$UninitializedCopyOpt@PAUTUVScrollMesh@@PAU1@@detail@opt@@YAXPAUTUVScrollMesh@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x8239a970 ??$Move@PAUTUVScrollMesh@@PAU1@@opt@@YAXPAUTUVScrollMesh@@00@Z
+// FUNCTION: SHH360 0x8239b140 ??$Prop_AddGrpList_@UTUVScrollMesh@@@TScriptDef@@QAAPAUTProperty@@PBDAAU?$TArray@UTUVScrollMesh@@@@FG0H@Z
+// FUNCTION: SHH360 0x82396538 ?SlayEd_QueryDrawSpriteID@IUVScrollControl@@QAAPBDXZ

@@ -124,7 +124,11 @@ struct ICustomTextPoint : public IPoint
 	void CalculateSize(float& width, float& height); // icustomtext.cpp:453
 	bool ValidString(); // icustomtext.cpp:490
 	virtual void Prop_Serialize(); // override, icustomtext.cpp:506
+#ifdef _XBOX
+	void SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList);
+#else
 	virtual void SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList); // icustomtext.cpp:542
+#endif
 };
 
 struct ICustomTextManager : public IEntity
@@ -137,9 +141,15 @@ struct ICustomTextManager : public IEntity
 	virtual void PreCache(); // override, icustomtext.cpp:673
 	virtual bool Init(); // override, icustomtext.cpp:691
 	virtual void InitInLevel(); // override, icustomtext.cpp:729
+#ifdef _XBOX
+	void SlayEd_Init();
+	bool SlayEd_BorrowData(IObject* pObject);
+	void SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList);
+#else
 	virtual void SlayEd_Init(); // icustomtext.cpp:602
 	virtual bool SlayEd_BorrowData(IObject* pObject); // icustomtext.cpp:612
 	virtual void SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList); // icustomtext.cpp:662
+#endif
 	virtual void Tick(const TGTickParams& params); // override, icustomtext.cpp:781
 	virtual void Prop_Serialize(); // override, icustomtext.cpp:823
 	virtual void CleanupSingleton(); // override, icustomtext.cpp:834

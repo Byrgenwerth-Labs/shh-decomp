@@ -18,8 +18,13 @@ struct ITriggerAISound : public IEntity
 	virtual void InitInLevel(); // override, shv_itriggeraisound.cpp:30
 	virtual void Trigger(); // override, shv_itriggeraisound.cpp:40
 	virtual void Prop_Serialize(); // override, shv_itriggeraisound.cpp:67
+#ifdef _XBOX
+	void SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList);
+	void SlayEd_Select(bool bSelected);
+#else
 	virtual void SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList); // shv_itriggeraisound.cpp:83
 	virtual void SlayEd_Select(bool bSelected); // shv_itriggeraisound.cpp:93
+#endif
 protected:
 	EAIStimulusType GetStimType(); // shv_itriggeraisound.cpp:55
 	void LoadStimulusTypes(); // shv_itriggeraisound.cpp:100

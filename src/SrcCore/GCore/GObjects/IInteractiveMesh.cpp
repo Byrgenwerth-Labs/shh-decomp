@@ -55,7 +55,7 @@ struct IInteractiveMesh;
 #undef GetObject
 #include "GO.h"
 #include "../../../Slayer/StdAudio/Compat/TSoundAPI.h"
-INSTANCE_IMPLEMENT(IInteractiveMesh, IMesh) // FUNCTION: SHH 0x10383aa0 // FUNCTION: SHH 0x10383ab0 // FUNCTION: SHH 0x10383ac0 // FUNCTION: SHH 0x10383ad0 // FUNCTION: SHH 0x10383ae0 // FUNCTION: SHH360 0x82425e68 // FUNCTION: SHH360 0x82425e78 // STUB: SHH360 0x82425e88 // FUNCTION: SHH360 0x82425e90 // FUNCTION: SHH360 0x82425ea0
+INSTANCE_IMPLEMENT(IInteractiveMesh, IMesh) // FUNCTION: SHH 0x10383aa0 // FUNCTION: SHH 0x10383ab0 // FUNCTION: SHH 0x10383ac0 // FUNCTION: SHH 0x10383ad0 // FUNCTION: SHH 0x10383ae0 // FUNCTION: SHH360 0x82425e68 // FUNCTION: SHH360 0x82425e78 // FUNCTION: SHH360 0x82425e88 // FUNCTION: SHH360 0x82425e90 // FUNCTION: SHH360 0x82425ea0
 INSTANCE_IMPLEMENT(IInteractiveMeshTrigger, IEntity) // FUNCTION: SHH 0x10383b20 // FUNCTION: SHH 0x10383b30 // FUNCTION: SHH 0x10383b40 // FUNCTION: SHH 0x10383b50 // FUNCTION: SHH 0x10383b60 // FUNCTION: SHH360 0x82425ed8 // FUNCTION: SHH360 0x82425ee8 // FUNCTION: SHH360 0x82425ef8 // FUNCTION: SHH360 0x82425f00 // FUNCTION: SHH360 0x82425f10
 #include "../../../Slayer/StdGlobal/StdGlobalParticleEvents.h"
 #include "TWeaponManager.h"
@@ -255,7 +255,7 @@ void TInteractiveSound::SetPlayingState(TArray<TInteractivePlayState>& dlist, in
 	dlist.Add(PlayState);
 }
 
-bool TInteractiveSound::Init(IInteractiveMesh* pMesh) // FUNCTION: SHH 0x10385200 // STUB: SHH360 0x82425f40
+bool TInteractiveSound::Init(IInteractiveMesh* pMesh) // FUNCTION: SHH 0x10385200 // FUNCTION: SHH360 0x82425f40
 {
 	if (m_bInited) return true;
 	m_bInited = true;
@@ -307,7 +307,7 @@ void TInteractiveFX::SetPlayingState(TArray<TInteractivePlayState>& dlist, int i
 	dlist.Add(PlayState);
 }
 
-bool TInteractiveFX::Init(IInteractiveMesh* pMesh) // FUNCTION: SHH 0x103854b0 // STUB: SHH360 0x82426038
+bool TInteractiveFX::Init(IInteractiveMesh* pMesh) // FUNCTION: SHH 0x103854b0 // FUNCTION: SHH360 0x82426038
 {
 	if (m_bInited) return true;
 	m_bInited = true;
@@ -381,7 +381,7 @@ void TInteractiveChunk::SetPlayingState(TArray<TInteractivePlayState>& dlist, in
 	dlist.Add(PlayState);
 }
 
-bool TInteractiveChunk::Init(IInteractiveMesh* pMesh) // FUNCTION: SHH 0x103858f0 // STUB: SHH360 0x82426178
+bool TInteractiveChunk::Init(IInteractiveMesh* pMesh) // FUNCTION: SHH 0x103858f0 // FUNCTION: SHH360 0x82426178
 {
 	if (m_bInited) return true;
 	m_bInited = true;
@@ -539,7 +539,7 @@ void TInteractiveLinkedMesh::PreCache(IInteractiveMesh* pInteractiveMesh, bool b
 
 
 
-bool TInteractiveLinkedMesh::Init(IInteractiveMesh* pInteractiveMesh, bool bForceLoad) // FUNCTION: SHH 0x103863b0 // STUB: SHH360 0x824344e8
+bool TInteractiveLinkedMesh::Init(IInteractiveMesh* pInteractiveMesh, bool bForceLoad) // FUNCTION: SHH 0x103863b0 // FUNCTION: SHH360 0x824344e8
 {
 	if (m_bInited)
 		return true;
@@ -715,7 +715,7 @@ void TInteractionFailedSequence::XML_Serialize(TXMLPropertyFormatter& f) // FUNC
 }
 
 
-void TInteractionFailedSequence::PreCache(IInteractiveMesh* pInteractiveMesh, bool bForceLoad) // FUNCTION: SHH 0x103871d0 // STUB: SHH360 0x82475e78
+void TInteractionFailedSequence::PreCache(IInteractiveMesh* pInteractiveMesh, bool bForceLoad) // FUNCTION: SHH 0x103871d0 // FUNCTION: SHH360 0x82475e78
 {
 	if (m_bPreCached)
 		return;
@@ -751,7 +751,7 @@ void TInteractionFailedSequence::PreCache(IInteractiveMesh* pInteractiveMesh, bo
 	}
 }
 
-bool TInteractionFailedSequence::Init(IInteractiveMesh* pInteractiveMesh, bool bForceLoad) // FUNCTION: SHH 0x103874d0 // STUB: SHH360 0x82476278
+bool TInteractionFailedSequence::Init(IInteractiveMesh* pInteractiveMesh, bool bForceLoad) // FUNCTION: SHH 0x103874d0 // FUNCTION: SHH360 0x82476278
 {
 	if (m_bInited)
 		return true;
@@ -855,7 +855,7 @@ bool TInteractionFailedSequence::Init(IInteractiveMesh* pInteractiveMesh, bool b
 	return true;
 }
 
-void TInteractionFailedSequence::ScriptBind(IInteractiveMesh* pInteractiveMesh, TScriptBindInstanceCounter* pBind, bool bForceLoad) // FUNCTION: SHH 0x10388250 // STUB: SHH360 0x82476c00
+void TInteractionFailedSequence::ScriptBind(IInteractiveMesh* pInteractiveMesh, TScriptBindInstanceCounter* pBind, bool bForceLoad) // FUNCTION: SHH 0x10388250 // FUNCTION: SHH360 0x82476c00
 {
 	if (m_bScriptBound)
 		return;
@@ -1028,7 +1028,7 @@ void TInteractiveScriptOverride::XML_Serialize(TXMLPropertyFormatter& f) // FUNC
 
 
 
-void TInteractiveScriptOverride::PreCache(IInteractiveMesh* pInteractiveMesh, bool bForceLoad) // FUNCTION: SHH 0x10388ea0 // STUB: SHH360 0x82476d08
+void TInteractiveScriptOverride::PreCache(IInteractiveMesh* pInteractiveMesh, bool bForceLoad) // FUNCTION: SHH 0x10388ea0 // FUNCTION: SHH360 0x82476d08
 {
 	if (m_bPreCached)
 		return;
@@ -1092,7 +1092,7 @@ void TInteractiveScriptOverride::PreCache(IInteractiveMesh* pInteractiveMesh, bo
 
 
 
-bool TInteractiveScriptOverride::Init(IInteractiveMesh* pInteractiveMesh, bool bForceLoad) // FUNCTION: SHH 0x10389220 // STUB: SHH360 0x82477150
+bool TInteractiveScriptOverride::Init(IInteractiveMesh* pInteractiveMesh, bool bForceLoad) // FUNCTION: SHH 0x10389220 // FUNCTION: SHH360 0x82477150
 {
 	if (m_bInited)
 		return true;
@@ -1216,7 +1216,7 @@ bool TInteractiveScriptOverride::Init(IInteractiveMesh* pInteractiveMesh, bool b
 
 
 
-void TInteractiveScriptOverride::ScriptBind(IInteractiveMesh* pInteractiveMesh, TScriptBindInstanceCounter* pBind, bool bForceLoad) // FUNCTION: SHH 0x1038a040 // STUB: SHH360 0x82477bb0
+void TInteractiveScriptOverride::ScriptBind(IInteractiveMesh* pInteractiveMesh, TScriptBindInstanceCounter* pBind, bool bForceLoad) // FUNCTION: SHH 0x1038a040 // FUNCTION: SHH360 0x82477bb0
 {
 	if (m_bScriptBound)
 		return;
@@ -1324,7 +1324,7 @@ void TInteractiveChangeState::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTIO
 	f.XML_Attr("ObjectSkip", m_objectSkip);
 }
 
-void TInteractiveChangeState::PreCache(IInteractiveMesh* pInteractiveMesh, bool bForceLoad) // FUNCTION: SHH 0x1038a720 // STUB: SHH360 0x82477d08
+void TInteractiveChangeState::PreCache(IInteractiveMesh* pInteractiveMesh, bool bForceLoad) // FUNCTION: SHH 0x1038a720 // FUNCTION: SHH360 0x82477d08
 {
 	if (m_bPreCached)
 		return;
@@ -1353,7 +1353,7 @@ void TInteractiveChangeState::PreCache(IInteractiveMesh* pInteractiveMesh, bool 
 	}
 }
 
-void TInteractiveChangeState::ScriptBind(IInteractiveMesh* pInteractiveMesh, TScriptBindInstanceCounter* pBind, bool bForceLoad) // FUNCTION: SHH 0x1038a900 // STUB: SHH360 0x82477fa8
+void TInteractiveChangeState::ScriptBind(IInteractiveMesh* pInteractiveMesh, TScriptBindInstanceCounter* pBind, bool bForceLoad) // FUNCTION: SHH 0x1038a900 // FUNCTION: SHH360 0x82477fa8
 {
 	if (m_bScriptBound)
 		return;
@@ -1365,7 +1365,7 @@ void TInteractiveChangeState::ScriptBind(IInteractiveMesh* pInteractiveMesh, TSc
 		if (pType)
 			pType->ScriptBind(pInteractiveMesh, pBind, bForceLoad);
 	}
-}bool TInteractiveChangeState::Init(IInteractiveMesh* pInteractiveMesh, bool bForceLoad) // FUNCTION: SHH 0x1038a9a0 // STUB: SHH360 0x82478040
+}bool TInteractiveChangeState::Init(IInteractiveMesh* pInteractiveMesh, bool bForceLoad) // FUNCTION: SHH 0x1038a9a0 // FUNCTION: SHH360 0x82478040
 {
 	if (m_bInited) return true;
 	m_bInited = true;
@@ -1972,7 +1972,7 @@ void TInteractiveAttachment::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION
 
 
 
-void TInteractiveAttachment::PreCache(IInteractiveMesh* pInteractiveMesh, bool bForceLoad) // FUNCTION: SHH 0x1038e3f0 // STUB: SHH360 0x824787b0
+void TInteractiveAttachment::PreCache(IInteractiveMesh* pInteractiveMesh, bool bForceLoad) // FUNCTION: SHH 0x1038e3f0 // FUNCTION: SHH360 0x824787b0
 {
 	if (m_bPreCached)
 		return;
@@ -2041,7 +2041,7 @@ void TInteractiveAttachment::PreCache(IInteractiveMesh* pInteractiveMesh, bool b
 
 
 
-bool TInteractiveAttachment::Init(IInteractiveMesh* pInteractiveMesh, bool bForceLoad) // FUNCTION: SHH 0x1038e850 // STUB: SHH360 0x82478cf0
+bool TInteractiveAttachment::Init(IInteractiveMesh* pInteractiveMesh, bool bForceLoad) // FUNCTION: SHH 0x1038e850 // FUNCTION: SHH360 0x82478cf0
 {
 	if (m_bInited)
 		return true;
@@ -2174,7 +2174,7 @@ bool TInteractiveAttachment::Init(IInteractiveMesh* pInteractiveMesh, bool bForc
 
 
 
-void TInteractiveAttachment::ScriptBind(IInteractiveMesh* pInteractiveMesh, TScriptBindInstanceCounter* pBind, bool bForceLoad) // FUNCTION: SHH 0x1038f730 // STUB: SHH360 0x82479858
+void TInteractiveAttachment::ScriptBind(IInteractiveMesh* pInteractiveMesh, TScriptBindInstanceCounter* pBind, bool bForceLoad) // FUNCTION: SHH 0x1038f730 // FUNCTION: SHH360 0x82479858
 {
 	if (m_bScriptBound)
 		return;
@@ -2368,7 +2368,7 @@ void TInteractiveMeshState::PreCache(IInteractiveMesh* pInteractiveMesh, bool bF
 
 
 
-bool TInteractiveMeshState::Init(IInteractiveMesh* pInteractiveMesh, bool bForceLoad) // FUNCTION: SHH 0x10390410 // STUB: SHH360 0x82479e50
+bool TInteractiveMeshState::Init(IInteractiveMesh* pInteractiveMesh, bool bForceLoad) // FUNCTION: SHH 0x10390410 // FUNCTION: SHH360 0x82479e50
 {
 	if (m_bInited)
 		return true;
@@ -2433,7 +2433,7 @@ bool TInteractiveMeshState::Init(IInteractiveMesh* pInteractiveMesh, bool bForce
 
 
 
-void TInteractiveMeshState::ScriptBind(IInteractiveMesh* pInteractiveMesh, TScriptBindInstanceCounter* pBind, bool bForceLoad) // FUNCTION: SHH 0x10390970 // STUB: SHH360 0x8247a3f8
+void TInteractiveMeshState::ScriptBind(IInteractiveMesh* pInteractiveMesh, TScriptBindInstanceCounter* pBind, bool bForceLoad) // FUNCTION: SHH 0x10390970 // FUNCTION: SHH360 0x8247a3f8
 {
 	if (m_bScriptBound)
 		return;
@@ -2523,7 +2523,7 @@ void TInteractiveMeshAnimation::PreCache(IInteractiveMesh* pInteractiveMesh, boo
 	}
 }
 
-bool TInteractiveMeshAnimation::Init(IInteractiveMesh* pInteractiveMesh, bool bForceLoad) // FUNCTION: SHH 0x10390f60 // STUB: SHH360 0x824349b0
+bool TInteractiveMeshAnimation::Init(IInteractiveMesh* pInteractiveMesh, bool bForceLoad) // FUNCTION: SHH 0x10390f60 // FUNCTION: SHH360 0x824349b0
 { if (m_bInited) return true;
 	m_bInited = true;
 	bool ret = true;
@@ -2571,7 +2571,7 @@ void TInteractiveScriptBind::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION
 
 
 
-void TInteractiveScriptBind::PreCache(IInteractiveMesh* pInteractiveMesh, bool bForceLoad) // FUNCTION: SHH 0x103912e0 // STUB: SHH360 0x8247a650
+void TInteractiveScriptBind::PreCache(IInteractiveMesh* pInteractiveMesh, bool bForceLoad) // FUNCTION: SHH 0x103912e0 // FUNCTION: SHH360 0x8247a650
 {
 	if (m_bPreCached)
 		return;
@@ -2607,7 +2607,7 @@ void TInteractiveScriptBind::PreCache(IInteractiveMesh* pInteractiveMesh, bool b
 
 
 
-bool TInteractiveScriptBind::Init(IInteractiveMesh* pInteractiveMesh, bool bForceLoad) // FUNCTION: SHH 0x10391740 // STUB: SHH360 0x8247a948
+bool TInteractiveScriptBind::Init(IInteractiveMesh* pInteractiveMesh, bool bForceLoad) // FUNCTION: SHH 0x10391740 // FUNCTION: SHH360 0x8247a948
 {
 	if (m_bInited)
 		return true;
@@ -2649,7 +2649,7 @@ bool TInteractiveScriptBind::Init(IInteractiveMesh* pInteractiveMesh, bool bForc
 
 
 
-void TInteractiveScriptBind::ScriptBind(IInteractiveMesh* pInteractiveMesh, TScriptBindInstanceCounter* pBind, bool bForceLoad) // FUNCTION: SHH 0x10391bc0 // STUB: SHH360 0x8247ac68
+void TInteractiveScriptBind::ScriptBind(IInteractiveMesh* pInteractiveMesh, TScriptBindInstanceCounter* pBind, bool bForceLoad) // FUNCTION: SHH 0x10391bc0 // FUNCTION: SHH360 0x8247ac68
 {
 	if (m_bScriptBound)
 		return;
@@ -2783,7 +2783,7 @@ void TInteractiveMeshType::PreCache(IInteractiveMesh* pInteractiveMesh, bool bFo
 
 
 
-bool TInteractiveMeshType::Init(IInteractiveMesh* pInteractiveMesh, bool bForceLoad) // FUNCTION: SHH 0x10392640 // STUB: SHH360 0x8247b210
+bool TInteractiveMeshType::Init(IInteractiveMesh* pInteractiveMesh, bool bForceLoad) // FUNCTION: SHH 0x10392640 // FUNCTION: SHH360 0x8247b210
 {
 	if (m_bInited)
 		return true;
@@ -3994,7 +3994,7 @@ TInteractiveMeshBound::~TInteractiveMeshBound() // FUNCTION: SHH 0x10397950 // F
 
 
 
-bool TInteractiveMeshBound::Init(TInteractiveAttachment* pInteractiveAttachment, TGMAttachment* pMeshAttachment, IInteractiveMesh* pInteractiveMesh, const TIDString& stateName, const TIDString& attName) // FUNCTION: SHH 0x10397a30 // STUB: SHH360 0x82446968
+bool TInteractiveMeshBound::Init(TInteractiveAttachment* pInteractiveAttachment, TGMAttachment* pMeshAttachment, IInteractiveMesh* pInteractiveMesh, const TIDString& stateName, const TIDString& attName) // FUNCTION: SHH 0x10397a30 // FUNCTION: SHH360 0x82446968
 {
 
 	m_idsStateName = stateName;
@@ -4286,7 +4286,7 @@ void IInteractiveMesh::StreamGroupLoadCallback(int nGroupIndex, void* pData) // 
 
 
 
-bool TInteractiveMeshBound::SlayEdInit(TInteractiveAttachment* pInteractiveAttachment, TMeshAttachmentInfo::TAttachment* pMeshAttachment, IInteractiveMesh* pInteractiveMesh, const TIDString& stateName, const TIDString& attName) // FUNCTION: SHH 0x103999d0 // STUB: SHH360 0x824300f8
+bool TInteractiveMeshBound::SlayEdInit(TInteractiveAttachment* pInteractiveAttachment, TMeshAttachmentInfo::TAttachment* pMeshAttachment, IInteractiveMesh* pInteractiveMesh, const TIDString& stateName, const TIDString& attName) // FUNCTION: SHH 0x103999d0 // FUNCTION: SHH360 0x824300f8
 {
 	m_idsStateName = stateName;
 	m_idsAttachmentName = attName;
@@ -4692,7 +4692,7 @@ IInteractiveMesh::IInteractiveMesh() :
 	m_imsStateOnDeactivate(IMS_STATE_ACTIVE), m_pMeshAttachment(0), m_characterID(0), m_pSequence(0),
 	m_bTriggerMeshOnly(false), m_bSyncToCharacter(true), m_bLoopIfNotSynced(true), m_bPlayBackward(false),
 	m_objectAnimTime(0.0f), m_tweenTicks(0.0f), m_animationTween(0.0f), m_animationSpeed(1.0f),
-	m_interruptionMode(1), m_bHasBeenInterrupted(false), m_bSuspendAllTriggers(false) // FUNCTION: SHH 0x1039bff0 // STUB: SHH360 0x82452c90
+	m_interruptionMode(1), m_bHasBeenInterrupted(false), m_bSuspendAllTriggers(false) // FUNCTION: SHH 0x1039bff0 // FUNCTION: SHH360 0x82452c90
 {
 	managerFlags |= MANAGERFLAG_UNK8 | MANAGERFLAG_UNK40 | MANAGERFLAG_UNK80 | MANAGERFLAG_UNK4000 | MANAGERFLAG_UNK80000;
 	m_myClass = PHYSICS_CLASS_KEYFRAMED;
@@ -4704,7 +4704,7 @@ IInteractiveMesh::IInteractiveMesh() :
 
 
 
-IInteractiveMesh::~IInteractiveMesh() // FUNCTION: SHH 0x1039cd30 // STUB: SHH360 0x82453428
+IInteractiveMesh::~IInteractiveMesh() // FUNCTION: SHH 0x1039cd30 // FUNCTION: SHH360 0x82453428
 {
 }
 
@@ -4740,7 +4740,7 @@ void IInteractiveMesh::Event_Touch(const TEventParams_Touch& params) // FUNCTION
 }
 
 
-void IInteractiveMesh::PreCache() // FUNCTION: SHH 0x1039d150 // STUB: SHH360 0x8247ba08
+void IInteractiveMesh::PreCache() // FUNCTION: SHH 0x1039d150 // FUNCTION: SHH360 0x8247ba08
 {
 	IMesh::PreCache();
 
@@ -4766,7 +4766,7 @@ void IInteractiveMesh::PreCache() // FUNCTION: SHH 0x1039d150 // STUB: SHH360 0x
 }
 
 
-bool IInteractiveMesh::Init() // FUNCTION: SHH 0x1039d250 // STUB: SHH360 0x8247bad0
+bool IInteractiveMesh::Init() // FUNCTION: SHH 0x1039d250 // FUNCTION: SHH360 0x8247bad0
 {
 	if (m_pNavMeshBlocker)
 		m_pNavMeshBlocker->UpdateOnce();
@@ -4830,7 +4830,7 @@ bool IInteractiveMesh::Init() // FUNCTION: SHH 0x1039d250 // STUB: SHH360 0x8247
 
 
 
-void IInteractiveMesh::StopAllScrollingUVs() // FUNCTION: SHH 0x1039d680 // STUB: SHH360 0x824272c8
+void IInteractiveMesh::StopAllScrollingUVs() // FUNCTION: SHH 0x1039d680 // FUNCTION: SHH360 0x824272c8
 {
 	for (unsigned int i = 0; i < MAX_UV_CHANNELS; ++i)
 	{
@@ -4839,7 +4839,7 @@ void IInteractiveMesh::StopAllScrollingUVs() // FUNCTION: SHH 0x1039d680 // STUB
 	}
 }
 
-void IInteractiveMesh::ResetAllUVs() // FUNCTION: SHH 0x1039d6e0 // STUB: SHH360 0x824272f8
+void IInteractiveMesh::ResetAllUVs() // FUNCTION: SHH 0x1039d6e0 // FUNCTION: SHH360 0x824272f8
 {
 	for (unsigned int i = 0; i < MAX_UV_CHANNELS; ++i)
 	{
@@ -4848,7 +4848,7 @@ void IInteractiveMesh::ResetAllUVs() // FUNCTION: SHH 0x1039d6e0 // STUB: SHH360
 	}
 }
 
-void IInteractiveMesh::SetScrollingUV(float x, float y, int channel) // FUNCTION: SHH 0x1039d740 // STUB: SHH360 0x82427328
+void IInteractiveMesh::SetScrollingUV(float x, float y, int channel) // FUNCTION: SHH 0x1039d740 // FUNCTION: SHH360 0x82427328
 {
 	if (channel < MAX_UV_CHANNELS)
 	{
@@ -4857,7 +4857,7 @@ void IInteractiveMesh::SetScrollingUV(float x, float y, int channel) // FUNCTION
 	}
 }
 
-void IInteractiveMesh::SetScrollingUVRate(float xRate, float yRate, int channel) // FUNCTION: SHH 0x1039d780 // STUB: SHH360 0x82427350
+void IInteractiveMesh::SetScrollingUVRate(float xRate, float yRate, int channel) // FUNCTION: SHH 0x1039d780 // FUNCTION: SHH360 0x82427350
 {
 	if (channel < MAX_UV_CHANNELS)
 	{
@@ -5309,7 +5309,7 @@ bool IInteractiveMesh::OffsetMatrixFromMount(TInteractiveMeshMount* pMeshMount, 
 
 
 
-bool IInteractiveMesh::GetMount(const TIDString& MountName, TMatrix4& mat) // FUNCTION: SHH 0x103a1e30 // STUB: SHH360 0x8246d778
+bool IInteractiveMesh::GetMount(const TIDString& MountName, TMatrix4& mat) // FUNCTION: SHH 0x103a1e30 // FUNCTION: SHH360 0x8246d778
 {
 	TInteractiveMeshMount* pMount = TInteractiveMeshManager::GetSingleton()->GetMeshMount(m_pProfile, m_pGroup, MountName);
 	if (pMount)
@@ -5388,7 +5388,7 @@ bool IInteractiveMesh::GetMount(const TIDString& MountName, TMatrix4& mat) // FU
 
 
 
-void IInteractiveMesh::SnapLinkedMeshes(bool bJustContinous) // FUNCTION: SHH 0x103a22b0 // STUB: SHH360 0x8246db10
+void IInteractiveMesh::SnapLinkedMeshes(bool bJustContinous) // FUNCTION: SHH 0x103a22b0 // FUNCTION: SHH360 0x8246db10
 {
 	for (unsigned int i = 0, num = m_pState->m_dSnapLinkedMesh.Length(); i < num; ++i)
 	{
@@ -5564,7 +5564,7 @@ void IInteractiveMesh::CreateSlayEdBounds() // FUNCTION: SHH 0x103a2650 // FUNCT
 
 
 
-void IInteractiveMesh::CreateBounds() // FUNCTION: SHH 0x103a2ea0 (3287/3314: VC8 /Ob1 inline-budget flip on implicit TInteractiveStateBounds()) // STUB: SHH360 0x8246ddd8
+void IInteractiveMesh::CreateBounds() // FUNCTION: SHH 0x103a2ea0 (3287/3314: VC8 /Ob1 inline-budget flip on implicit TInteractiveStateBounds()) // FUNCTION: SHH360 0x8246ddd8
 {
 	physics::InitPhysics(this, physics::TObjectParams());
 
@@ -5654,7 +5654,7 @@ void IInteractiveMesh::CreateBounds() // FUNCTION: SHH 0x103a2ea0 (3287/3314: VC
 }
 
 
-bool IInteractiveMesh::IsProfile(TIDString ProfileName) // FUNCTION: SHH 0x103a3ba0 // STUB: SHH360 0x8242c618
+bool IInteractiveMesh::IsProfile(TIDString ProfileName) // FUNCTION: SHH 0x103a3ba0 // FUNCTION: SHH360 0x8242c618
 {
 	if (m_pProfile->IsProfile(ProfileName))
 		return true;
@@ -5664,7 +5664,7 @@ bool IInteractiveMesh::IsProfile(TIDString ProfileName) // FUNCTION: SHH 0x103a3
 }
 
 
-bool IInteractiveMesh::IsProfile(TArray<TIDString>& dProfileName) // FUNCTION: SHH 0x103a3c70 // STUB: SHH360 0x82430778
+bool IInteractiveMesh::IsProfile(TArray<TIDString>& dProfileName) // FUNCTION: SHH 0x103a3c70 // FUNCTION: SHH360 0x82430778
 {
 	if (m_pProfile->IsProfile(dProfileName))
 		return true;
@@ -5680,7 +5680,7 @@ bool IInteractiveMesh::IsProfile(TArray<TIDString>& dProfileName) // FUNCTION: S
 }
 
 
-bool IInteractiveMesh::CanNPCCurrentlyUseIMS(TAI* pAI) // FUNCTION: SHH 0x103a3d00 // STUB: SHH360 0x8242c6a8
+bool IInteractiveMesh::CanNPCCurrentlyUseIMS(TAI* pAI) // FUNCTION: SHH 0x103a3d00 // FUNCTION: SHH360 0x8242c6a8
 {
 	if (pAI)
 	{
@@ -5711,7 +5711,7 @@ bool IInteractiveMesh::CanNPCCurrentlyUseIMS(TAI* pAI) // FUNCTION: SHH 0x103a3d
 
 
 
-bool IInteractiveMesh::SerializePersistentData(TArchive& aArchive) // FUNCTION: SHH 0x103a3f50 // STUB: SHH360 0x82427538
+bool IInteractiveMesh::SerializePersistentData(TArchive& aArchive) // FUNCTION: SHH 0x103a3f50 // FUNCTION: SHH360 0x82427538
 {
 	Parent::SerializePersistentData(aArchive);
 
@@ -5763,7 +5763,7 @@ bool IInteractiveMesh::IsPlayerInInteractiveMesh() // FUNCTION: SHH 0x103a4010 /
 		return false;
 	return pCharacter->m_pInteractiveMesh != 0;
 }
-void IInteractiveMesh::ResetMesh() // FUNCTION: SHH 0x103a4050 // STUB: SHH360 0x8246edc0
+void IInteractiveMesh::ResetMesh() // FUNCTION: SHH 0x103a4050 // FUNCTION: SHH360 0x8246edc0
 {
 #ifndef _XBOX
 	m_dTypeNames.Clear();
@@ -5863,7 +5863,7 @@ void IInteractiveMesh::ResetMesh() // FUNCTION: SHH 0x103a4050 // STUB: SHH360 0
 
 
 
-void IInteractiveMesh::DisableStateBounds() // FUNCTION: SHH 0x103a4a40 // STUB: SHH360 0x82430890
+void IInteractiveMesh::DisableStateBounds() // FUNCTION: SHH 0x103a4a40 // FUNCTION: SHH360 0x82430890
 {
 	for (unsigned int stateIndex = 0, numStates = m_dStateBounds.Length(); stateIndex < numStates; ++stateIndex)
 	{
@@ -5876,7 +5876,7 @@ void IInteractiveMesh::DisableStateBounds() // FUNCTION: SHH 0x103a4a40 // STUB:
 	}
 }
 
-bool IInteractiveMesh::EnableCurrentStateBounds() // FUNCTION: SHH 0x103a4b20 // STUB: SHH360 0x82434c30
+bool IInteractiveMesh::EnableCurrentStateBounds() // FUNCTION: SHH 0x103a4b20 // FUNCTION: SHH360 0x82434c30
 {
 	int stateIndex = GetStateBoundIndex(m_idsState);
 	if (stateIndex < 0)
@@ -5892,7 +5892,7 @@ bool IInteractiveMesh::EnableCurrentStateBounds() // FUNCTION: SHH 0x103a4b20 //
 	return true;
 }
 
-int IInteractiveMesh::GetStateBoundIndex(const TIDString& stateName) // FUNCTION: SHH 0x103a4bf0 // STUB: SHH360 0x82430a48
+int IInteractiveMesh::GetStateBoundIndex(const TIDString& stateName) // FUNCTION: SHH 0x103a4bf0 // FUNCTION: SHH360 0x82430a48
 {
 	for (unsigned int i = 0, count = m_dStateBounds.Length(); i < count; ++i)
 	{
@@ -5902,7 +5902,7 @@ int IInteractiveMesh::GetStateBoundIndex(const TIDString& stateName) // FUNCTION
 	return -1;
 }
 
-void IInteractiveMesh::SetAnimation(TResource<HavokAnimationAPI::THavokAnimData> AnimHandle, bool bPlayBackward, int skip, int lowFrame, int highFrame, float speed, float tween, bool bSyncToCharacter, bool bLoopIfNotSynced) // FUNCTION: SHH 0x103a4c70 // STUB: SHH360 0x8242c948
+void IInteractiveMesh::SetAnimation(TResource<HavokAnimationAPI::THavokAnimData> AnimHandle, bool bPlayBackward, int skip, int lowFrame, int highFrame, float speed, float tween, bool bSyncToCharacter, bool bLoopIfNotSynced) // FUNCTION: SHH 0x103a4c70 // FUNCTION: SHH360 0x8242c948
 {
 	m_bHasAnim = false;
 	if (AnimHandle.IsPtrValid())
@@ -5940,7 +5940,7 @@ void IInteractiveMesh::SetAnimation(TResource<HavokAnimationAPI::THavokAnimData>
 
 
 
-void IInteractiveMesh::SetAnimation(TIDString idsAnimName, bool bPlayBackward, int skip, int lowFrame, int highFrame, float speed, float tween, bool bSyncToCharacter, bool bLoopIfNotSynced) // FUNCTION: SHH 0x103a4e80 // STUB: SHH360 0x82430b40
+void IInteractiveMesh::SetAnimation(TIDString idsAnimName, bool bPlayBackward, int skip, int lowFrame, int highFrame, float speed, float tween, bool bSyncToCharacter, bool bLoopIfNotSynced) // FUNCTION: SHH 0x103a4e80 // FUNCTION: SHH360 0x82430b40
 {
 	for (unsigned int i = 0, num = m_pType->m_dMeshAnimation.Length(); i < num; ++i)
 	{
@@ -5961,7 +5961,7 @@ void IInteractiveMesh::SetAnimation(TIDString idsAnimName, bool bPlayBackward, i
 
 
 
-bool IInteractiveMesh::SetState(const TIDString& stateName, bool bSendTriggers, bool bSurpressSoundsFXChunks) { // FUNCTION: SHH 0x103a5070 (3120/3120, 95.0%: +4B unused TArray::operator[] temp at -0x11c) // STUB: SHH360 0x8247be88
+bool IInteractiveMesh::SetState(const TIDString& stateName, bool bSendTriggers, bool bSurpressSoundsFXChunks) { // FUNCTION: SHH 0x103a5070 (3120/3120, 95.0%: +4B unused TArray::operator[] temp at -0x11c) // FUNCTION: SHH360 0x8247be88
 	if (!m_pGroup || !m_pType)
 		return false;
 
@@ -6239,21 +6239,21 @@ void IInteractiveMesh::Trigger() // FUNCTION: SHH 0x103a67b0 // STUB: SHH360 0x8
 
 
 
-void IInteractiveMesh::Ghost() // FUNCTION: SHH 0x103a6a40 // STUB: SHH360 0x8243b048
+void IInteractiveMesh::Ghost() // FUNCTION: SHH 0x103a6a40 // FUNCTION: SHH360 0x8243b048
 {
 	Parent::Ghost();
 	Deactivate();
 	UpdateNavmeshState(false);
 }
 
-void IInteractiveMesh::UnGhost() // FUNCTION: SHH 0x103a6a70 // STUB: SHH360 0x8243b0c8
+void IInteractiveMesh::UnGhost() // FUNCTION: SHH 0x103a6a70 // FUNCTION: SHH360 0x8243b0c8
 {
 	Parent::UnGhost();
 	Activate();
 	UpdateNavmeshState(false);
 }
 
-bool IInteractiveMesh::LoadHavokObjects() // FUNCTION: SHH 0x103a6aa0 // STUB: SHH360 0x82430e20
+bool IInteractiveMesh::LoadHavokObjects() // FUNCTION: SHH 0x103a6aa0 // FUNCTION: SHH360 0x82430e20
 {
 
 	bool bSuccess = true;
@@ -6267,7 +6267,7 @@ bool IInteractiveMesh::LoadHavokObjects() // FUNCTION: SHH 0x103a6aa0 // STUB: S
 	return bSuccess;
 }
 
-bool IInteractiveMesh::UnloadHavokObjects() // FUNCTION: SHH 0x103a6b60 // STUB: SHH360 0x82430fb0
+bool IInteractiveMesh::UnloadHavokObjects() // FUNCTION: SHH 0x103a6b60 // FUNCTION: SHH360 0x82430fb0
 {
 
 	bool bSuccess = true;
@@ -6281,7 +6281,7 @@ bool IInteractiveMesh::UnloadHavokObjects() // FUNCTION: SHH 0x103a6b60 // STUB:
 	return bSuccess;
 }
 
-void IInteractiveMesh::Activate() // FUNCTION: SHH 0x103a6c20 // STUB: SHH360 0x82434d98
+void IInteractiveMesh::Activate() // FUNCTION: SHH 0x103a6c20 // FUNCTION: SHH360 0x82434d98
 {
 	if (m_imsState != IMS_STATE_INACTIVE)
 		return;
@@ -6295,7 +6295,7 @@ void IInteractiveMesh::Activate() // FUNCTION: SHH 0x103a6c20 // STUB: SHH360 0x
 
 
 
-void IInteractiveMesh::Deactivate() // FUNCTION: SHH 0x103a6c60 // STUB: SHH360 0x82434de0
+void IInteractiveMesh::Deactivate() // FUNCTION: SHH 0x103a6c60 // FUNCTION: SHH360 0x82434de0
 {
 	if (m_imsState == IMS_STATE_INACTIVE)
 		return;
@@ -6369,7 +6369,7 @@ void IInteractiveMesh::Deactivate() // FUNCTION: SHH 0x103a6c60 // STUB: SHH360 
 
 
 
-void IInteractiveMesh::ResetState() // FUNCTION: SHH 0x103a75c0 // STUB: SHH360 0x82427630
+void IInteractiveMesh::ResetState() // FUNCTION: SHH 0x103a75c0 // FUNCTION: SHH360 0x82427630
 {
 	m_imsState = IMS_STATE_ACTIVE;
 	m_characterID = 0;
@@ -7163,7 +7163,7 @@ void IInteractiveMesh::ResetTriggerList(TArray<TInteractiveTriggerList>& dList) 
 		dList.At(i).m_bTriggered = false;
 }
 
-void IInteractiveMesh::ActivateTriggerList(TArray<TInteractiveTriggerList>& dList, float percentage) // FUNCTION: SHH 0x103abaa0 // STUB: SHH360 0x824312e8
+void IInteractiveMesh::ActivateTriggerList(TArray<TInteractiveTriggerList>& dList, float percentage) // FUNCTION: SHH 0x103abaa0 // FUNCTION: SHH360 0x824312e8
 {
 	for (unsigned int i = 0, num = dList.Length(); i < num; ++i)
 	{
@@ -7183,7 +7183,7 @@ void IInteractiveMesh::ActivateTriggerList(TArray<TInteractiveTriggerList>& dLis
 }
 
 
-bool IInteractiveMesh::AutomaticStartInteraction(bool bSurpressStartInteractionTriggers, bool bSurpressSoundsFXChunks) // FUNCTION: SHH 0x103abf50 // STUB: SHH360 0x824855e0
+bool IInteractiveMesh::AutomaticStartInteraction(bool bSurpressStartInteractionTriggers, bool bSurpressSoundsFXChunks) // FUNCTION: SHH 0x103abf50 // FUNCTION: SHH360 0x824855e0
 {
 	if (m_characterID == 0)
 		return false;
@@ -7227,7 +7227,7 @@ bool IInteractiveMesh::AutomaticStartInteraction(bool bSurpressStartInteractionT
 
 
 
-void IInteractiveMesh::SetInteraction(ICharacter* pCharacter, TIDString& CharacterSequence, float tween, float skip, float animationTime, float animationSpeed, float animationTween, TResource<HavokAnimationAPI::THavokAnimData> AnimHandle, bool PlayBackward, int objectSkip, int lowFrame, int highFrame, bool SyncToCharacter, bool LoopIfNotSynced, TArray<TInteractiveSound>& dAttachmentSounds, TArray<TInteractiveFX>& dAttachmentFX, TArray<TInteractiveChunk>& dAttachmentChunks, TArray<TInteractiveLinkedMesh>& dLinkedMeshList, bool bDisableFootIK, bool bDisableAllIK, bool bSurpressSoundsFXChunks) // FUNCTION: SHH 0x103ac0e0 // STUB: SHH360 0x8247c650
+void IInteractiveMesh::SetInteraction(ICharacter* pCharacter, TIDString& CharacterSequence, float tween, float skip, float animationTime, float animationSpeed, float animationTween, TResource<HavokAnimationAPI::THavokAnimData> AnimHandle, bool PlayBackward, int objectSkip, int lowFrame, int highFrame, bool SyncToCharacter, bool LoopIfNotSynced, TArray<TInteractiveSound>& dAttachmentSounds, TArray<TInteractiveFX>& dAttachmentFX, TArray<TInteractiveChunk>& dAttachmentChunks, TArray<TInteractiveLinkedMesh>& dLinkedMeshList, bool bDisableFootIK, bool bDisableAllIK, bool bSurpressSoundsFXChunks) // FUNCTION: SHH 0x103ac0e0 // FUNCTION: SHH360 0x8247c650
 {
 	if (!m_bTriggerMeshOnly)
 	{
@@ -7375,7 +7375,7 @@ void IInteractiveMesh::SetInteraction(ICharacter* pCharacter, TIDString& Charact
 
 
 
-void IInteractiveMesh::SetNullInteraction(ICharacter* pCharacter) // FUNCTION: SHH 0x103acb00 // STUB: SHH360 0x82434e48
+void IInteractiveMesh::SetNullInteraction(ICharacter* pCharacter) // FUNCTION: SHH 0x103acb00 // FUNCTION: SHH360 0x82434e48
 {
 
 	m_pSequence = 0;
@@ -7674,7 +7674,7 @@ void IInteractiveMesh::CalculateAlignmentMatrix(TIDString& AlignmentMode) // FUN
 
 	m_targetMatrix.Normalize();
 }
-bool IInteractiveMesh::TickLinkedMeshes(float elapsed) // FUNCTION: SHH 0x103af1e0 // STUB: SHH360 0x8247d548
+bool IInteractiveMesh::TickLinkedMeshes(float elapsed) // FUNCTION: SHH 0x103af1e0 // FUNCTION: SHH360 0x8247d548
 {
 	bool finished = true;
 	float objectFrame = m_objectAnimTime * (float)TTickTime::m_tps; // R36: unused local kept by /Od
@@ -7928,7 +7928,7 @@ void IInteractiveMesh::CheckChangeStates(float elapsed) // FUNCTION: SHH 0x103af
 }
 
 
-void IInteractiveMesh::SyncLinkedMeshes(float elapsed) // FUNCTION: SHH 0x103b0c40 // STUB: SHH360 0x8247e9a0
+void IInteractiveMesh::SyncLinkedMeshes(float elapsed) // FUNCTION: SHH 0x103b0c40 // FUNCTION: SHH360 0x8247e9a0
 {
 	if (m_dLinkedMeshMap.Length() && m_dInternalLinkedMesh.Length())
 	{
@@ -8084,7 +8084,7 @@ void IInteractiveMesh::SyncLinkedMeshes(float elapsed) // FUNCTION: SHH 0x103b0c
 }
 
 
-void IInteractiveMesh::InterruptionChangeState(float elapsed) // FUNCTION: SHH 0x103b1620 // STUB: SHH360 0x8247ee50
+void IInteractiveMesh::InterruptionChangeState(float elapsed) // FUNCTION: SHH 0x103b1620 // FUNCTION: SHH360 0x8247ee50
 {
 	ICharacter* pCharacter = (ICharacter*)TGO::GetObject(m_characterID, false);
 	if (!pCharacter)
@@ -8340,7 +8340,7 @@ void IInteractiveMesh::InterruptionChangeState(float elapsed) // FUNCTION: SHH 0
 }
 
 
-void IInteractiveMesh::ChangeState(float elapsed) // FUNCTION: SHH 0x103b2c80 // STUB: SHH360 0x824802b0
+void IInteractiveMesh::ChangeState(float elapsed) // FUNCTION: SHH 0x103b2c80 // FUNCTION: SHH360 0x824802b0
 {
 	bool bDone = true;
 	if (m_bHasAnim)
@@ -8400,7 +8400,7 @@ void IInteractiveMesh::ChangeState(float elapsed) // FUNCTION: SHH 0x103b2c80 //
 }
 
 
-void IInteractiveMesh::FinishChangeState() // FUNCTION: SHH 0x103b30f0 // STUB: SHH360 0x82480558
+void IInteractiveMesh::FinishChangeState() // FUNCTION: SHH 0x103b30f0 // FUNCTION: SHH360 0x82480558
 {
 	m_bTriggerMeshOnly = false;
 	m_timeSinceLastUsed = 0.0f;
@@ -8436,7 +8436,7 @@ void IInteractiveMesh::FinishChangeState() // FUNCTION: SHH 0x103b30f0 // STUB: 
 }
 
 
-void IInteractiveMesh::Active(float elapsed) // FUNCTION: SHH 0x103b33a0 // STUB: SHH360 0x8242cad8
+void IInteractiveMesh::Active(float elapsed) // FUNCTION: SHH 0x103b33a0 // FUNCTION: SHH360 0x8242cad8
 {
 	if (m_bHasAnim)
 	{
@@ -8471,7 +8471,7 @@ void IInteractiveMesh::Active(float elapsed) // FUNCTION: SHH 0x103b33a0 // STUB
 }
 
 
-void IInteractiveMesh::Tick(const TGTickParams& params) // FUNCTION: SHH 0x103b3630 // STUB: SHH360 0x82485158
+void IInteractiveMesh::Tick(const TGTickParams& params) // FUNCTION: SHH 0x103b3630 // FUNCTION: SHH360 0x82485158
 {
 	if (!m_pMesh->m_pModel.IsResourceValid())
 		return;
@@ -9111,7 +9111,7 @@ void IInteractiveMesh::RenderSetup(const TGTickParams& params) // FUNCTION: SHH 
 }
 
 
-void IInteractiveMesh::TickState(float elapsed) // FUNCTION: SHH 0x103b8f70 // STUB: SHH360 0x824841d0
+void IInteractiveMesh::TickState(float elapsed) // FUNCTION: SHH 0x103b8f70 // FUNCTION: SHH360 0x824841d0
 {
 	switch (m_imsState)
 	{
@@ -9161,12 +9161,12 @@ void IInteractiveMesh::TickState(float elapsed) // FUNCTION: SHH 0x103b8f70 // S
 }
 
 
-void IInteractiveMesh::Interrupt(int mode) // FUNCTION: SHH 0x103b9140 // STUB: SHH360 0x82434ef0
+void IInteractiveMesh::Interrupt(int mode) // FUNCTION: SHH 0x103b9140 // FUNCTION: SHH360 0x82434ef0
 {
 	SetInterruptionMode(mode);
 	Interrupt();
 }
-void IInteractiveMesh::Interrupt() // FUNCTION: SHH 0x103b9170 // STUB: SHH360 0x82431aa0
+void IInteractiveMesh::Interrupt() // FUNCTION: SHH 0x103b9170 // FUNCTION: SHH360 0x82431aa0
 {
 
 	if (m_imsState == IMS_STATE_INTERRUPTING || m_imsState == IMS_STATE_ATTEMPT_INTERRUPTED)
@@ -9191,12 +9191,12 @@ void IInteractiveMesh::Interrupt() // FUNCTION: SHH 0x103b9170 // STUB: SHH360 0
 }
 
 
-void IInteractiveMesh::SetInterruptionMode(int mode) // FUNCTION: SHH 0x103b9250 // STUB: SHH360 0x82427660
+void IInteractiveMesh::SetInterruptionMode(int mode) // FUNCTION: SHH 0x103b9250 // FUNCTION: SHH360 0x82427660
 {
 	m_interruptionMode = mode;
 }
 
-void IInteractiveMesh::NotifyCharacterTrans(const char* SequenceName) // FUNCTION: SHH 0x103b9270 // STUB: SHH360 0x82431b78
+void IInteractiveMesh::NotifyCharacterTrans(const char* SequenceName) // FUNCTION: SHH 0x103b9270 // FUNCTION: SHH360 0x82431b78
 {
 	ICharacter* pCharacter = rtti_cast<ICharacter>(TGO::GetObject(m_characterID, false));
 	if (!pCharacter)
@@ -9209,26 +9209,26 @@ void IInteractiveMesh::NotifyCharacterTrans(const char* SequenceName) // FUNCTIO
 	m_pSequence = pSequence;
 }
 
-void IInteractiveMesh::Finish() // FUNCTION: SHH 0x103b92d0 // STUB: SHH360 0x82427668
+void IInteractiveMesh::Finish() // FUNCTION: SHH 0x103b92d0 // FUNCTION: SHH360 0x82427668
 {
 	m_pSequence = 0;
 }
 
-void IInteractiveMesh::StopStateSounds() // FUNCTION: SHH 0x103b92f0 // STUB: SHH360 0x82431bf8
+void IInteractiveMesh::StopStateSounds() // FUNCTION: SHH 0x103b92f0 // FUNCTION: SHH360 0x82431bf8
 {
 	TSoundAPI* pSoundAPI = TSoundAPI::GetSingleton();
 	for (unsigned int i = 0, numi = m_dMeshStateSoundState.Length(); i < numi; ++i)
 		pSoundAPI->StopSound(m_dMeshStateSoundState[i].m_hSound, 0);
 }
 
-void IInteractiveMesh::StopChangeStateSounds() // FUNCTION: SHH 0x103b9360 // STUB: SHH360 0x82431cb8
+void IInteractiveMesh::StopChangeStateSounds() // FUNCTION: SHH 0x103b9360 // FUNCTION: SHH360 0x82431cb8
 {
 	TSoundAPI* pSoundAPI = TSoundAPI::GetSingleton();
 	for (unsigned int i = 0, numi = m_dChangeStateSoundState.Length(); i < numi; ++i)
 		pSoundAPI->StopSound(m_dChangeStateSoundState[i].m_hSound, 0);
 }
 
-void IInteractiveMesh::CheckMeshStateSounds() // FUNCTION: SHH 0x103b93d0 // STUB: SHH360 0x82473d58
+void IInteractiveMesh::CheckMeshStateSounds() // FUNCTION: SHH 0x103b93d0 // FUNCTION: SHH360 0x82473d58
 {
 	if (!m_pState->m_bContinueStateSoundsDuringInteraction && m_imsState != IMS_STATE_ACTIVE)
 		return;
@@ -9280,13 +9280,13 @@ void IInteractiveMesh::CheckMeshStateSounds() // FUNCTION: SHH 0x103b93d0 // STU
 }
 
 
-void IInteractiveMesh::StopAttachmentSounds() // FUNCTION: SHH 0x103b9840 // STUB: SHH360 0x82431d78
+void IInteractiveMesh::StopAttachmentSounds() // FUNCTION: SHH 0x103b9840 // FUNCTION: SHH360 0x82431d78
 {
 	TSoundAPI* pSoundAPI = TSoundAPI::GetSingleton();
 	for (unsigned int i = 0, numi = m_dAttachmentSoundState.Length(); i < numi; ++i)
 		pSoundAPI->StopSound(m_dAttachmentSoundState[i].m_hSound, 0);
 }
-void IInteractiveMesh::CheckChangeStateSounds(float BeginingFrame, float Endframe) // FUNCTION: SHH 0x103b98b0 // STUB: SHH360 0x82473fe8
+void IInteractiveMesh::CheckChangeStateSounds(float BeginingFrame, float Endframe) // FUNCTION: SHH 0x103b98b0 // FUNCTION: SHH360 0x82473fe8
 {
 	float LowFrame = min(BeginingFrame, Endframe);
 	float HighFrame = max(BeginingFrame, Endframe);
@@ -9328,7 +9328,7 @@ void IInteractiveMesh::CheckChangeStateSounds(float BeginingFrame, float Endfram
 	}
 }
 
-void IInteractiveMesh::CheckChangeStateModifyMesh(float BeginingFrame, float Endframe) // FUNCTION: SHH 0x103b9c00 // STUB: SHH360 0x82431e38
+void IInteractiveMesh::CheckChangeStateModifyMesh(float BeginingFrame, float Endframe) // FUNCTION: SHH 0x103b9c00 // FUNCTION: SHH360 0x82431e38
 {
 	if (!m_pChangeState)
 		return;
@@ -9340,7 +9340,7 @@ void IInteractiveMesh::CheckChangeStateModifyMesh(float BeginingFrame, float End
 }
 
 
-void IInteractiveMesh::StopLinkedMeshSounds() // FUNCTION: SHH 0x103b9cb0 // STUB: SHH360 0x82431e70
+void IInteractiveMesh::StopLinkedMeshSounds() // FUNCTION: SHH 0x103b9cb0 // FUNCTION: SHH360 0x82431e70
 {
 	TSoundAPI* pSoundAPI = TSoundAPI::GetSingleton();
 	for (unsigned int i = 0, num = m_ddLinkedMeshSoundState.Length(); i < num; ++i)
@@ -9358,7 +9358,7 @@ void IInteractiveMesh::StopAllSounds() // FUNCTION: SHH 0x103b9d70 // FUNCTION: 
 	StopStateSounds();
 }
 
-void IInteractiveMesh::CheckLinkedMeshSounds(float BeginingFrame, float Endframe) // FUNCTION: SHH 0x103b9da0 // STUB: SHH360 0x82474250
+void IInteractiveMesh::CheckLinkedMeshSounds(float BeginingFrame, float Endframe) // FUNCTION: SHH 0x103b9da0 // FUNCTION: SHH360 0x82474250
 {
 	float LowFrame = min(BeginingFrame, Endframe);
 	float HighFrame = max(BeginingFrame, Endframe);
@@ -9402,7 +9402,7 @@ void IInteractiveMesh::CheckLinkedMeshSounds(float BeginingFrame, float Endframe
 }
 
 
-void IInteractiveMesh::CheckLinkedMeshModifyMesh(float BeginingFrame, float Endframe) // FUNCTION: SHH 0x103ba1c0 // STUB: SHH360 0x82432048
+void IInteractiveMesh::CheckLinkedMeshModifyMesh(float BeginingFrame, float Endframe) // FUNCTION: SHH 0x103ba1c0 // FUNCTION: SHH360 0x82432048
 {
 	float LowFrame = min(BeginingFrame, Endframe);
 	float HighFrame = max(BeginingFrame, Endframe);
@@ -9412,7 +9412,7 @@ void IInteractiveMesh::CheckLinkedMeshModifyMesh(float BeginingFrame, float Endf
 }
 
 
-void IInteractiveMesh::CheckAttachmentSounds(float BeginingFrame, float Endframe) // FUNCTION: SHH 0x103ba290 // STUB: SHH360 0x82474628
+void IInteractiveMesh::CheckAttachmentSounds(float BeginingFrame, float Endframe) // FUNCTION: SHH 0x103ba290 // FUNCTION: SHH360 0x82474628
 {
 	float LowFrame = min(BeginingFrame, Endframe);
 	float HighFrame = max(BeginingFrame, Endframe);
@@ -9471,7 +9471,7 @@ void IInteractiveMesh::CheckAttachmentSounds(float BeginingFrame, float Endframe
 }
 
 
-void IInteractiveMesh::StopStateFX() // FUNCTION: SHH 0x103ba750 // STUB: SHH360 0x82432140
+void IInteractiveMesh::StopStateFX() // FUNCTION: SHH 0x103ba750 // FUNCTION: SHH360 0x82432140
 {
 	for (unsigned int i = 0, numi = m_dMeshStateFXState.Length(); i < numi; ++i)
 	{
@@ -9481,7 +9481,7 @@ void IInteractiveMesh::StopStateFX() // FUNCTION: SHH 0x103ba750 // STUB: SHH360
 	}
 }
 
-void IInteractiveMesh::StopChangeStateFX() // FUNCTION: SHH 0x103ba7e0 // STUB: SHH360 0x82432208
+void IInteractiveMesh::StopChangeStateFX() // FUNCTION: SHH 0x103ba7e0 // FUNCTION: SHH360 0x82432208
 {
 	for (unsigned int i = 0, numi = m_dChangeStateFXState.Length(); i < numi; ++i)
 	{
@@ -9526,7 +9526,7 @@ void IInteractiveMesh::CheckMeshStateFX() // FUNCTION: SHH 0x103ba870 // STUB: S
 }
 
 
-void IInteractiveMesh::StopAttachmentFX() // FUNCTION: SHH 0x103baab0 // STUB: SHH360 0x824322d0
+void IInteractiveMesh::StopAttachmentFX() // FUNCTION: SHH 0x103baab0 // FUNCTION: SHH360 0x824322d0
 {
 	for (unsigned int i = 0, numi = m_dAttachmentFXState.Length(); i < numi; ++i)
 	{
@@ -9583,7 +9583,7 @@ void IInteractiveMesh::CheckChangeStateFX(float BeginingFrame, float Endframe) /
 }
 
 
-void IInteractiveMesh::StopLinkedMeshFX() // FUNCTION: SHH 0x103bae70 // STUB: SHH360 0x82432398
+void IInteractiveMesh::StopLinkedMeshFX() // FUNCTION: SHH 0x103bae70 // FUNCTION: SHH360 0x82432398
 {
 	for (unsigned int i = 0, numi = m_ddLinkedMeshFXState.Length(); i < numi; ++i)
 	{
@@ -9597,7 +9597,7 @@ void IInteractiveMesh::StopLinkedMeshFX() // FUNCTION: SHH 0x103bae70 // STUB: S
 }
 
 
-void IInteractiveMesh::StopAllFX() // FUNCTION: SHH 0x103baf60 // STUB: SHH360 0x82432530
+void IInteractiveMesh::StopAllFX() // FUNCTION: SHH 0x103baf60 // FUNCTION: SHH360 0x82432530
 {
 	if (m_dAttachmentFXState.Length())
 		StopAttachmentFX();
@@ -9736,7 +9736,7 @@ void IInteractiveMesh::CheckAttachmentFX(float BeginingFrame, float Endframe) //
 
 #include "Chunk.h"
 
-void IInteractiveMesh::StopStateChunks() // FUNCTION: SHH 0x103bb930 // STUB: SHH360 0x824325a8
+void IInteractiveMesh::StopStateChunks() // FUNCTION: SHH 0x103bb930 // FUNCTION: SHH360 0x824325a8
 {
 	for (unsigned int i = 0, numChunks = m_dMeshStateChunkState.Length(); i < numChunks; ++i)
 	{
@@ -9749,7 +9749,7 @@ void IInteractiveMesh::StopStateChunks() // FUNCTION: SHH 0x103bb930 // STUB: SH
 	}
 }
 
-void IInteractiveMesh::StopChangeStateChunks() // FUNCTION: SHH 0x103bb9c0 // STUB: SHH360 0x82432678
+void IInteractiveMesh::StopChangeStateChunks() // FUNCTION: SHH 0x103bb9c0 // FUNCTION: SHH360 0x82432678
 {
 	for (unsigned int i = 0, numChunks = m_dChangeStateChunkState.Length(); i < numChunks; ++i)
 	{
@@ -9820,7 +9820,7 @@ void IInteractiveMesh::SetupChunk(TInteractivePlayState& ChunkState) // FUNCTION
 	}
 }
 
-void IInteractiveMesh::CheckMeshStateChunks() // FUNCTION: SHH 0x103bc1c0 // STUB: SHH360 0x82475688
+void IInteractiveMesh::CheckMeshStateChunks() // FUNCTION: SHH 0x103bc1c0 // FUNCTION: SHH360 0x82475688
 {
 	if (!m_pState->m_bContinueStateChunksDuringInteraction && m_imsState != IMS_STATE_ACTIVE)
 		return;
@@ -9846,7 +9846,7 @@ void IInteractiveMesh::CheckMeshStateChunks() // FUNCTION: SHH 0x103bc1c0 // STU
 }
 
 
-void IInteractiveMesh::StopAttachmentChunks() // FUNCTION: SHH 0x103bc2d0 // STUB: SHH360 0x82432748
+void IInteractiveMesh::StopAttachmentChunks() // FUNCTION: SHH 0x103bc2d0 // FUNCTION: SHH360 0x82432748
 {
 	for (unsigned int i = 0, numChunks = m_dAttachmentChunkState.Length(); i < numChunks; ++i)
 	{
@@ -9858,7 +9858,7 @@ void IInteractiveMesh::StopAttachmentChunks() // FUNCTION: SHH 0x103bc2d0 // STU
 		}
 	}
 }
-void IInteractiveMesh::CheckChangeStateChunks(float BeginingFrame, float Endframe) // FUNCTION: SHH 0x103bc360 // STUB: SHH360 0x824757a0
+void IInteractiveMesh::CheckChangeStateChunks(float BeginingFrame, float Endframe) // FUNCTION: SHH 0x103bc360 // FUNCTION: SHH360 0x824757a0
 {
 	float LowFrame = min(BeginingFrame, Endframe);
 	float HighFrame = max(BeginingFrame, Endframe);
@@ -9896,7 +9896,7 @@ void IInteractiveMesh::CheckChangeStateChunks(float BeginingFrame, float Endfram
 	}
 }
 
-void IInteractiveMesh::StopLinkedMeshChunks() // FUNCTION: SHH 0x103bc540 // STUB: SHH360 0x82432818
+void IInteractiveMesh::StopLinkedMeshChunks() // FUNCTION: SHH 0x103bc540 // FUNCTION: SHH360 0x82432818
 {
 	for (unsigned int i = 0, numi = m_ddLinkedMeshChunkState.Length(); i < numi; ++i)
 	{
@@ -9913,7 +9913,7 @@ void IInteractiveMesh::StopLinkedMeshChunks() // FUNCTION: SHH 0x103bc540 // STU
 }
 
 
-void IInteractiveMesh::StopAllChunks() // FUNCTION: SHH 0x103bc630 // STUB: SHH360 0x824329b8
+void IInteractiveMesh::StopAllChunks() // FUNCTION: SHH 0x103bc630 // FUNCTION: SHH360 0x824329b8
 {
 	if (m_dAttachmentChunkState.Length())
 		StopAttachmentChunks();
@@ -9924,7 +9924,7 @@ void IInteractiveMesh::StopAllChunks() // FUNCTION: SHH 0x103bc630 // STUB: SHH3
 	if (m_dMeshStateChunkState.Length())
 		StopStateChunks();
 }
-void IInteractiveMesh::CheckLinkedMeshChunks(float BeginingFrame, float Endframe) // FUNCTION: SHH 0x103bc6b0 // STUB: SHH360 0x82475950
+void IInteractiveMesh::CheckLinkedMeshChunks(float BeginingFrame, float Endframe) // FUNCTION: SHH 0x103bc6b0 // FUNCTION: SHH360 0x82475950
 {
 	float LowFrame = min(BeginingFrame, Endframe);
 	float HighFrame = max(BeginingFrame, Endframe);
@@ -9963,7 +9963,7 @@ void IInteractiveMesh::CheckLinkedMeshChunks(float BeginingFrame, float Endframe
 }
 
 
-void IInteractiveMesh::CheckAttachmentChunks(float BeginingFrame, float Endframe) // FUNCTION: SHH 0x103bc900 // STUB: SHH360 0x82475c70
+void IInteractiveMesh::CheckAttachmentChunks(float BeginingFrame, float Endframe) // FUNCTION: SHH 0x103bc900 // FUNCTION: SHH360 0x82475c70
 {
 	float LowFrame = min(BeginingFrame, Endframe);
 	float HighFrame = max(BeginingFrame, Endframe);
@@ -10018,7 +10018,7 @@ void IInteractiveMesh::CheckAttachmentChunks(float BeginingFrame, float Endframe
 }
 
 
-void IInteractiveMesh::CheckAttachmentModifyMesh(float BeginingFrame, float Endframe) // FUNCTION: SHH 0x103bcbc0 // STUB: SHH360 0x82432a30
+void IInteractiveMesh::CheckAttachmentModifyMesh(float BeginingFrame, float Endframe) // FUNCTION: SHH 0x103bcbc0 // FUNCTION: SHH360 0x82432a30
 {
 	float LowFrame = min(BeginingFrame, Endframe);
 	float HighFrame = max(BeginingFrame, Endframe);
@@ -10387,7 +10387,7 @@ void IInteractiveMesh::Interaction(float elapsed) // FUNCTION: SHH 0x103bcdc0 //
 }
 
 
-void IInteractiveMesh::Interruption(float elapsed) // FUNCTION: SHH 0x103be9b0 // STUB: SHH360 0x82481e30
+void IInteractiveMesh::Interruption(float elapsed) // FUNCTION: SHH 0x103be9b0 // FUNCTION: SHH360 0x82481e30
 {
 	bool bDone = true;
 	if (m_bHasAnim)
@@ -10474,7 +10474,7 @@ void IInteractiveMesh::Interruption(float elapsed) // FUNCTION: SHH 0x103be9b0 /
 }
 
 
-void IInteractiveMesh::FinishSuccess() // FUNCTION: SHH 0x103beee0 // STUB: SHH360 0x82482088
+void IInteractiveMesh::FinishSuccess() // FUNCTION: SHH 0x103beee0 // FUNCTION: SHH360 0x82482088
 {
 	ICharacter* pCharacter = (ICharacter*)TGO::GetObject(m_characterID, false);
 	if (pCharacter == TGO::GetPlayer())
@@ -10564,7 +10564,7 @@ void IInteractiveMesh::FinishSuccess() // FUNCTION: SHH 0x103beee0 // STUB: SHH3
 }
 
 
-void IInteractiveMesh::HandleRequirements() // FUNCTION: SHH 0x103bf4b0 // STUB: SHH360 0x8245b088
+void IInteractiveMesh::HandleRequirements() // FUNCTION: SHH 0x103bf4b0 // FUNCTION: SHH360 0x8245b088
 {
 	if (!m_bHasBeenInterrupted)
 	{
@@ -10574,7 +10574,7 @@ void IInteractiveMesh::HandleRequirements() // FUNCTION: SHH 0x103bf4b0 // STUB:
 			HandleFailedRequirements();
 	}
 }
-void IInteractiveMesh::HandleSuccessRequirements() // FUNCTION: SHH 0x103bf4f0 // STUB: SHH360 0x82457028
+void IInteractiveMesh::HandleSuccessRequirements() // FUNCTION: SHH 0x103bf4f0 // FUNCTION: SHH360 0x82457028
 {
 	ICharacter* pChar = (ICharacter*)TGO::GetObject(m_characterID, false);
 	if (!pChar)
@@ -10679,7 +10679,7 @@ void IInteractiveMesh::HandleSuccessRequirements() // FUNCTION: SHH 0x103bf4f0 /
 }
 
 
-void IInteractiveMesh::FinishFailed() // FUNCTION: SHH 0x103bff90 // STUB: SHH360 0x82482498
+void IInteractiveMesh::FinishFailed() // FUNCTION: SHH 0x103bff90 // FUNCTION: SHH360 0x82482498
 {
 	ICharacter* pCharacter = (ICharacter*)TGO::GetObject(m_characterID, false);
 	if (pCharacter == TGO::GetPlayer())
@@ -10775,7 +10775,7 @@ void IInteractiveMesh::FinishFailed() // FUNCTION: SHH 0x103bff90 // STUB: SHH36
 }
 
 
-void IInteractiveMesh::HandleFailedRequirements() // FUNCTION: SHH 0x103c0840 // STUB: SHH360 0x82457b70
+void IInteractiveMesh::HandleFailedRequirements() // FUNCTION: SHH 0x103c0840 // FUNCTION: SHH360 0x82457b70
 {
 	ICharacter* pCharacter = (ICharacter*)TGO::GetObject(m_characterID, false);
 	if (!pCharacter)
@@ -10880,7 +10880,7 @@ void IInteractiveMesh::HandleFailedRequirements() // FUNCTION: SHH 0x103c0840 //
 }
 
 
-void IInteractiveMesh::FinishInterrupted() // FUNCTION: SHH 0x103c12f0 // STUB: SHH360 0x82482940
+void IInteractiveMesh::FinishInterrupted() // FUNCTION: SHH 0x103c12f0 // FUNCTION: SHH360 0x82482940
 {
 	m_bTriggerMeshOnly = false;
 
@@ -11092,7 +11092,7 @@ void IInteractiveMesh::FinishInterrupted() // FUNCTION: SHH 0x103c12f0 // STUB: 
 
 #include "GWatchState.h"
 
-bool IInteractiveMesh::GetDebugWatchInfo(TArray<TWatchText>& dList, unsigned int mode, TVector& worldOrigin) // FUNCTION: SHH 0x103c2870 // STUB: SHH360 0x8243f408
+bool IInteractiveMesh::GetDebugWatchInfo(TArray<TWatchText>& dList, unsigned int mode, TVector& worldOrigin) // FUNCTION: SHH 0x103c2870 // FUNCTION: SHH360 0x8243f408
 {
 	IMesh::GetDebugWatchInfo(dList, mode, worldOrigin);
 
@@ -11271,7 +11271,7 @@ bool IInteractiveMesh::GetDebugWatchInfo(TArray<TWatchText>& dList, unsigned int
 }
 
 
-const TInteractiveMeshNPCSettings& IInteractiveMesh::GetNPCSettings() const // FUNCTION: SHH 0x103c3530 // STUB: SHH360 0x82427678
+const TInteractiveMeshNPCSettings& IInteractiveMesh::GetNPCSettings() const // FUNCTION: SHH 0x103c3530 // FUNCTION: SHH360 0x82427678
 {
 	return m_pType->m_NPCSettings;
 }
@@ -11553,7 +11553,7 @@ void IInteractiveMeshTrigger::InitInLevel() // FUNCTION: SHH 0x103c53e0 // FUNCT
 }
 
 
-void IInteractiveMeshTrigger::Trigger() // FUNCTION: SHH 0x103c5a80 // STUB: SHH360 0x82485818
+void IInteractiveMeshTrigger::Trigger() // FUNCTION: SHH 0x103c5a80 // FUNCTION: SHH360 0x82485818
 {
 	IObject::Trigger();
 	if (!m_pIMS)
@@ -11616,7 +11616,7 @@ void IInteractiveMeshTrigger::Trigger() // FUNCTION: SHH 0x103c5a80 // STUB: SHH
 }
 
 
-void IInteractiveMesh::ScriptBind(TScriptBindInstanceCounter* pBind) // FUNCTION: SHH 0x103c65a0 // STUB: SHH360 0x82483a00
+void IInteractiveMesh::ScriptBind(TScriptBindInstanceCounter* pBind) // FUNCTION: SHH 0x103c65a0 // FUNCTION: SHH360 0x82483a00
 {
 	TInteractiveMeshManager* pMgr = TInteractiveMeshManager::GetSingleton();
 	m_pGroup = pMgr->GetMeshGroup(TIDStringLiteral(mesh.m_file.GetFile(REMOVE_EXT)));
@@ -11660,7 +11660,7 @@ void IInteractiveMesh::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x103c6a20
 		ScriptBind(pCounter);
 }
 
-void IInteractiveMeshTrigger::ScriptBind() // FUNCTION: SHH 0x103c6a60 // STUB: SHH360 0x82483da0
+void IInteractiveMeshTrigger::ScriptBind() // FUNCTION: SHH 0x103c6a60 // FUNCTION: SHH360 0x82483da0
 {
 	if (m_pIMS)
 	{
@@ -13259,17 +13259,17 @@ template void TArray<TResource<HavokAnimationAPI::THavokAnimData> >::MoveToNewBu
 // FUNCTION: SHH 0x103e5fc0 ??_E?$TArray@UTLinkedMeshMapEntry@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82435360
 // FUNCTION: SHH 0x103e6080 ??_E?$TArray@UTInteractiveTriggerList@@@@UAEPAXI@Z // FUNCTION: SHH360 0x824353b0
 
-// FUNCTION: SHH 0x10417e80 ?CreateInstance@?$TScriptDefTemplate@UIInteractiveMesh@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x82427750
+// FUNCTION: SHH 0x10417e80 ?CreateInstance@?$TScriptDefTemplate@UIInteractiveMesh@@@@UAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82427750
 template IInstance* TScriptDefTemplate<IInteractiveMesh>::CreateInstance();
 // FUNCTION: SHH 0x10418000 ?GetTypeInfo@?$TScriptDefTemplate@UIInteractiveMesh@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x8242cdf8
 template TTypeInfoPrim TScriptDefTemplate<IInteractiveMesh>::GetTypeInfo();
-// FUNCTION: SHH 0x10418030 ?CreateDefaultInstance@?$TScriptDefTemplate@UIInteractiveMesh@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82453580
+// FUNCTION: SHH 0x10418030 ?CreateDefaultInstance@?$TScriptDefTemplate@UIInteractiveMesh@@@@MAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82453580
 template IInstance* TScriptDefTemplate<IInteractiveMesh>::CreateDefaultInstance();
-// FUNCTION: SHH 0x10418220 ?CreateInstance@?$TScriptDefTemplate@UIInteractiveMeshTrigger@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x82427870
+// FUNCTION: SHH 0x10418220 ?CreateInstance@?$TScriptDefTemplate@UIInteractiveMeshTrigger@@@@UAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82427870
 template IInstance* TScriptDefTemplate<IInteractiveMeshTrigger>::CreateInstance();
 // FUNCTION: SHH 0x104183a0 ?GetTypeInfo@?$TScriptDefTemplate@UIInteractiveMeshTrigger@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x8242ce30
 template TTypeInfoPrim TScriptDefTemplate<IInteractiveMeshTrigger>::GetTypeInfo();
-// FUNCTION: SHH 0x104183d0 ?CreateDefaultInstance@?$TScriptDefTemplate@UIInteractiveMeshTrigger@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x8242ce68
+// FUNCTION: SHH 0x104183d0 ?CreateDefaultInstance@?$TScriptDefTemplate@UIInteractiveMeshTrigger@@@@MAEPAUIInstance@@XZ // FUNCTION: SHH360 0x8242ce68
 template IInstance* TScriptDefTemplate<IInteractiveMeshTrigger>::CreateDefaultInstance();
 
 // FUNCTION: SHH 0x103d8c10 ?GetTypeInfo@IInteractiveMesh@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82453328

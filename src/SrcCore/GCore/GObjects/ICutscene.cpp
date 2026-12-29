@@ -64,7 +64,7 @@ const char* ICutscene::GetSkipModeName(unsigned int nSkipMode) // FUNCTION: SHH 
 	return 0;
 }
 
-bool ICutscene::SetCurrent(ICutscene* pNew) // FUNCTION: SHH 0x1075e040 // STUB: SHH360 0x826c8068
+bool ICutscene::SetCurrent(ICutscene* pNew) // FUNCTION: SHH 0x1075e040 // FUNCTION: SHH360 0x826c8068
 {
 
 	// Retail initializes the result before stopping the previous cutscene.
@@ -120,7 +120,7 @@ unsigned int ICutscene::GetCurrentSkipMode() // FUNCTION: SHH 0x1075e130 // FUNC
 }
 
 
-bool ICutscene::SkipCutscene() // FUNCTION: SHH 0x1075e170 // STUB: SHH360 0x826c8178
+bool ICutscene::SkipCutscene() // FUNCTION: SHH 0x1075e170 // FUNCTION: SHH360 0x826c8178
 {
 	if (s_pCurrent && s_pCurrent->m_nState == CUTSCENE_PLAYING)
 		return s_pCurrent->DoSkip();
@@ -390,7 +390,7 @@ void ICutscene::Trigger() // FUNCTION: SHH 0x1075f7c0 // STUB: SHH360 0x826c8c60
 	return false;
 }
 
-void ICutscene::UnTrigger() // FUNCTION: SHH 0x1075fac0 // The switch lowering and virtual call need byte verification. // STUB: SHH360 0x826c8258
+void ICutscene::UnTrigger() // FUNCTION: SHH 0x1075fac0 // The switch lowering and virtual call need byte verification. // FUNCTION: SHH360 0x826c8258
 {
 	switch (m_nState)
 	{
@@ -403,7 +403,7 @@ void ICutscene::UnTrigger() // FUNCTION: SHH 0x1075fac0 // The switch lowering a
 
 
 
-bool ICutscene::StopCutsceneButDontStopCin() // FUNCTION: SHH 0x1075fb00 // STUB: SHH360 0x826c8280
+bool ICutscene::StopCutsceneButDontStopCin() // FUNCTION: SHH 0x1075fb00 // FUNCTION: SHH360 0x826c8280
 {
 	if (s_pCurrent)
 	{
@@ -627,7 +627,7 @@ void ICutscene::UpdateHeldItem(bool bFadeDown) // FUNCTION: SHH 0x1075ff00 // FU
 
 
 
-void ICutscene::UpdateAfterInventorySerialization() // FUNCTION: SHH 0x107603a0 // STUB: SHH360 0x826c86f8
+void ICutscene::UpdateAfterInventorySerialization() // FUNCTION: SHH 0x107603a0 // FUNCTION: SHH360 0x826c86f8
 {
 	if (s_pCurrent)
 		s_pCurrent->UpdateHeldItem(true);
@@ -787,10 +787,21 @@ struct TRTTI;
 template IInstancePtr<IMapTrigger>::~IInstancePtr();
 template IMapTrigger* rtti_cast<IMapTrigger>(TRTTI*);
 
-// FUNCTION: SHH 0x107617f0 ?CreateInstance@?$TScriptDefTemplate@UICutscene@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x826c87e8
+// FUNCTION: SHH 0x107617f0 ?CreateInstance@?$TScriptDefTemplate@UICutscene@@@@UAEPAUIInstance@@XZ // FUNCTION: SHH360 0x826c87e8
 // FUNCTION: SHH 0x10761970 ?GetTypeInfo@?$TScriptDefTemplate@UICutscene@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x826c8ab8
-// FUNCTION: SHH 0x107619a0 ?CreateDefaultInstance@?$TScriptDefTemplate@UICutscene@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x826c9a70
+// FUNCTION: SHH 0x107619a0 ?CreateDefaultInstance@?$TScriptDefTemplate@UICutscene@@@@MAEPAUIInstance@@XZ // FUNCTION: SHH360 0x826c9a70
 // FUNCTION: SHH 0x10761b40 ??_G?$TScriptDefTemplate@UICutscene@@@@UAEPAXI@Z // FUNCTION: SHH360 0x826c88c0
 
 // FUNCTION: SHH 0x107616c0 ??$Prop_AddInstPtr@UIMapTrigger@@@TScriptDef@@QAEPAUTProperty@@PBDAAU?$IInstancePtr@UIMapTrigger@@@@G@Z // FUNCTION: SHH360 0x826c9d78
 template TProperty* TScriptDef::Prop_AddInstPtr<IMapTrigger>(const char*, IInstancePtr<IMapTrigger>&, unsigned short);
+
+// FUNCTION: SHH360 0x826c7fd0 ??1?$TScriptDefTemplate@UICutscene@@@@UAA@XZ
+// FUNCTION: SHH360 0x826c8790 ??0?$TScriptDefTemplate@UICutscene@@@@QAA@PBD0IH@Z
+// FUNCTION: SHH360 0x826c87d8 ?GetRTTIName@ICutscene@@SAPBDXZ
+// FUNCTION: SHH360 0x826c8910 ??0?$IInstancePtr@UIMapTrigger@@@@QAA@XZ
+// FUNCTION: SHH360 0x826c8928 ??4?$IInstancePtr@UIMapTrigger@@@@QAAAAU0@PAUIMapTrigger@@@Z
+// FUNCTION: SHH360 0x826c8980 ?GetPtr@?$IInstancePtr@UIMapTrigger@@@@QBAPAUIMapTrigger@@XZ
+// FUNCTION: SHH360 0x826c8988 ?GetRTTI@ICutscene@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x826c8b20 ??B?$IInstancePtr@UIMapTrigger@@@@QBAPAUIMapTrigger@@XZ
+// FUNCTION: SHH360 0x826c8b28 ??C?$IInstancePtr@UIMapTrigger@@@@QBAPAUIMapTrigger@@XZ
+// FUNCTION: SHH360 0x826c91c0 ??$rtti_cast@UIMapTrigger@@UIObject@@@@YAPAUIMapTrigger@@AAU?$IInstancePtr@UIObject@@@@@Z

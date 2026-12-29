@@ -52,3 +52,6 @@ void IStreamBucket::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList) // FUN
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x102b7080 ??_GIStreamBucket@@UAEPAXI@Z // FUNCTION: SHH360 0x82395750
 // FUNCTION: SHH 0x102b7410 ??_E?$TScriptDefTemplate@UIStreamBucket@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82395600
+
+// FUNCTION: SHH360 0x823951f0 ??1?$TScriptDefTemplate@UIStreamBucket@@@@UAA@XZ
+// FUNCTION: SHH360 0x823953c0 ??0?$TScriptDefTemplate@UIStreamBucket@@@@QAA@PBD0IH@Z

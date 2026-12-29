@@ -373,3 +373,11 @@ namespace ChunkSystem { struct TCachedChunkMesh; }
 // FUNCTION: SHH 0x10502990 ?At@?$TArray@PAUTCachedChunkMesh@ChunkSystem@@@@QBEABQAUTCachedChunkMesh@ChunkSystem@@H@Z // FUNCTION: SHH360 0x825230d0
 
 template ChunkSystem::TCachedChunkMesh* const& TArray<ChunkSystem::TCachedChunkMesh*>::At(int)const ;
+
+// FUNCTION: SHH360 0x82522a88 ?MakeWorldMatrix@TPhysicsBody@ChunkSystem@@QBAXAAUTMatrix4@@@Z
+// FUNCTION: SHH360 0x82522ad8 ?IsActive@TChunkEffect@ChunkSystem@@QBA_NXZ
+// FUNCTION: SHH360 0x82522ae0 ?MakeWorldMatrix@TChunk@ChunkSystem@@QBAXAAUTMatrix4@@@Z
+// FUNCTION: SHH360 0x82522b30 ?GetMeshIndex@TCachedChunkMesh@ChunkSystem@@QBAGXZ
+// FUNCTION: SHH360 0x82522b38 ?GetMesh@TCachedChunkMesh@ChunkSystem@@QBAPAUTGMMesh@@XZ
+// FUNCTION: SHH360 0x82522de8 ??_GTChunkEffect@ChunkSystem@@QAAPAXI@Z
+// FUNCTION: SHH360 0x82523708 ?GetChunkMesh@IChunkSystemManager@ChunkSystem@@QBAPAUTCachedChunkMesh@2@H@Z

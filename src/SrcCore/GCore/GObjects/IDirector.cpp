@@ -1186,7 +1186,7 @@ template void ClearAndDelete<TDirectorItem::TItemList>(TDirectorItem::TItemList&
 
 // FUNCTION: SHH 0x10766bc0 ??$ClearAndDelete@UTDirectorItemListImpl@@@@YAXAAUTDirectorItemListImpl@@@Z // FUNCTION: SHH360 0x826ccf68
 template void ClearAndDelete<TDirectorItemListImpl>(TDirectorItemListImpl&);
-// FUNCTION: SHH 0x10768280 ?CreateInstance@?$TScriptDefTemplate@UIDirector@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x826ca6b8
+// FUNCTION: SHH 0x10768280 ?CreateInstance@?$TScriptDefTemplate@UIDirector@@@@UAEPAUIInstance@@XZ // FUNCTION: SHH360 0x826ca6b8
 template IInstance* TScriptDefTemplate<IDirector>::CreateInstance();
 // FUNCTION: SHH 0x10768400 ?GetTypeInfo@?$TScriptDefTemplate@UIDirector@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x826caad8
 template TTypeInfoPrim TScriptDefTemplate<IDirector>::GetTypeInfo();

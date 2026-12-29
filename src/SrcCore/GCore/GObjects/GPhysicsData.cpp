@@ -35,3 +35,7 @@ void physics::TRigidBodyData::Prop_Serialize(TScriptDef* scriptDef) // FUNCTION:
 // FUNCTION: SHH 0x10261710 ?GetTypeName@TCollisionRep@physics@@UAEPBDXZ // FUNCTION: SHH360 0x82351708
 // FUNCTION: SHH 0x10261730 ?IsEnabled@TCollisionRep@physics@@UBE_NXZ // FUNCTION: SHH360 0x82351718
 // FUNCTION: SHH 0x10261750 ??_ETCollisionRep@physics@@MAEPAXI@Z // FUNCTION: SHH360 0x82351730
+
+// FUNCTION: SHH360 0x823516f8 ?GetRTTIName@TCollisionRep@physics@@SAPBDXZ
+// FUNCTION: SHH360 0x82351720 ??1TCollisionRep@physics@@MAA@XZ
+// FUNCTION: SHH360 0x82351968 ?GetRTTI@TCollisionRep@physics@@SA?AUTTypeInfoPrim@@XZ

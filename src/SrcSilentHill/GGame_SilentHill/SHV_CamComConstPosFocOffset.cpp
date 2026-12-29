@@ -78,3 +78,6 @@ void TCamComConstPosFocOffset::ModifyCameraData(TCamData& modified, TControlInpu
 }// FUNCTION: SHH 0x10d233a0 ??_GTCamComConstPosFocOffset@@UAEPAXI@Z // Body requires reconstruction.  // FUNCTION: SHH360 0x82a75240
 
 // FUNCTION: SHH 0x10d22f50 static ValidateName
+
+// FUNCTION: SHH360 0x82a750c0 ?GetRTTIName@TCamComConstPosFocOffset@@SAPBDXZ
+// FUNCTION: SHH360 0x82a75108 ?GetRTTI@TCamComConstPosFocOffset@@SA?AUTTypeInfoPrim@@XZ

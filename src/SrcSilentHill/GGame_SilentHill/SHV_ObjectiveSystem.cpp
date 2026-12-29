@@ -300,17 +300,17 @@ template void TArray<TSilentHillObjective>::Add<TSilentHillObjective const*>(TSi
 template void TArray<TSilentHillObjective>::SetAllocLength(int);
 // FUNCTION: SHH 0x10d844c0 ?Allocate@?$TArray@UTSilentHillObjective@@@@CAPAUTSilentHillObjective@@H@Z // FUNCTION: SHH360 0x82abaf00
 template TSilentHillObjective* TArray<TSilentHillObjective>::Allocate(int);
-// FUNCTION: SHH 0x10d84c60 ?CreateInstance@?$TScriptDefTemplate@UISilentHillObjectiveTrigger@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x82aba5a8
+// FUNCTION: SHH 0x10d84c60 ?CreateInstance@?$TScriptDefTemplate@UISilentHillObjectiveTrigger@@@@UAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82aba5a8
 template IInstance* TScriptDefTemplate<ISilentHillObjectiveTrigger>::CreateInstance();
 // FUNCTION: SHH 0x10d84de0 ?GetTypeInfo@?$TScriptDefTemplate@UISilentHillObjectiveTrigger@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82abb310
 template TTypeInfoPrim TScriptDefTemplate<ISilentHillObjectiveTrigger>::GetTypeInfo();
-// FUNCTION: SHH 0x10d84e10 ?CreateDefaultInstance@?$TScriptDefTemplate@UISilentHillObjectiveTrigger@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82aba680
+// FUNCTION: SHH 0x10d84e10 ?CreateDefaultInstance@?$TScriptDefTemplate@UISilentHillObjectiveTrigger@@@@MAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82aba680
 template IInstance* TScriptDefTemplate<ISilentHillObjectiveTrigger>::CreateDefaultInstance();
-// FUNCTION: SHH 0x10d85000 ?CreateInstance@?$TScriptDefTemplate@UISilentHillObjectiveManager@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x82aba7e0
+// FUNCTION: SHH 0x10d85000 ?CreateInstance@?$TScriptDefTemplate@UISilentHillObjectiveManager@@@@UAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82aba7e0
 template IInstance* TScriptDefTemplate<ISilentHillObjectiveManager>::CreateInstance();
 // FUNCTION: SHH 0x10d85180 ?GetTypeInfo@?$TScriptDefTemplate@UISilentHillObjectiveManager@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82abb348
 template TTypeInfoPrim TScriptDefTemplate<ISilentHillObjectiveManager>::GetTypeInfo();
-// FUNCTION: SHH 0x10d851b0 ?CreateDefaultInstance@?$TScriptDefTemplate@UISilentHillObjectiveManager@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82aba8b8
+// FUNCTION: SHH 0x10d851b0 ?CreateDefaultInstance@?$TScriptDefTemplate@UISilentHillObjectiveManager@@@@MAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82aba8b8
 template IInstance* TScriptDefTemplate<ISilentHillObjectiveManager>::CreateDefaultInstance();
 
 // FUNCTION: SHH 0x10d847f0 ??$Serialize@UTSilentHillObjectiveDatabase@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAUTSilentHillObjectiveDatabase@@AAUTArchive@@@Z // FUNCTION: SHH360 0x82abcdd0
@@ -341,3 +341,49 @@ template void TXMLPropertyFormatter::Deserialize<TSilentHillObjectiveDatabase>(c
 // FUNCTION: SHH 0x10d81730 ??$XML_Deserialize@UTSilentHillObjectiveDatabase@@@TXMLDataLoader@@SA_NPBDAAUTSilentHillObjectiveDatabase@@ABUTFileName@@_N@Z // FUNCTION: SHH360 0x82abd950
 // FUNCTION: SHH 0x10d832e0 ??$XML_DeserializeDelegate@UTSilentHillObjectiveDatabase@@@TXMLDataLoader@@SA_NPBDAAUTSilentHillObjectiveDatabase@@ABUTFileName@@IP6APAXAAUTArchive@@H2PAX@Z@Z // STUB: SHH360 0x82abac38
 // FUNCTION: SHH 0x10d83830 ??$XML_SerializeBinaryOnlyIfNeeded@UTSilentHillObjectiveDatabase@@@TXMLDataLoader@@SAXAAUTSilentHillObjectiveDatabase@@ABUTFileName@@I@Z // STUB: SHH360 0x82abd558
+
+// FUNCTION: SHH360 0x82aba110 ?SetObjectiveState@TSilentHillObjective@@QAAXW4EObjectiveState@@@Z
+// FUNCTION: SHH360 0x82aba118 ?GetObjectiveState@TSilentHillObjective@@QBA?AW4EObjectiveState@@XZ
+// FUNCTION: SHH360 0x82aba140 ?GetDatabase@ISilentHillObjectiveManager@@QBAPAUTSilentHillObjectiveDatabase@@XZ
+// FUNCTION: SHH360 0x82aba150 ??1?$TScriptDefTemplate@UISilentHillObjectiveTrigger@@@@UAA@XZ
+// FUNCTION: SHH360 0x82aba218 ?GetRTTIName@ISilentHillObjectiveTrigger@@SAPBDXZ
+// FUNCTION: SHH360 0x82aba240 ??1ISilentHillObjectiveTrigger@@UAA@XZ
+// FUNCTION: SHH360 0x82aba2c8 ?XML_GetName@TSilentHillObjective@@SAPBDXZ
+// FUNCTION: SHH360 0x82aba3a0 ??1?$TScriptDefTemplate@UISilentHillObjectiveManager@@@@UAA@XZ
+// FUNCTION: SHH360 0x82aba458 ?GetRTTIName@ISilentHillObjectiveManager@@SAPBDXZ
+// FUNCTION: SHH360 0x82aba480 ??1ISilentHillObjectiveManager@@UAA@XZ
+// FUNCTION: SHH360 0x82aba560 ??0?$TScriptDefTemplate@UISilentHillObjectiveTrigger@@@@QAA@PBD0IH@Z
+// FUNCTION: SHH360 0x82aba798 ??0?$TScriptDefTemplate@UISilentHillObjectiveManager@@@@QAA@PBD0IH@Z
+// FUNCTION: SHH360 0x82abaae0 ?Length@?$TArray@UTSilentHillObjective@@@@QBAHXZ
+// FUNCTION: SHH360 0x82abaae8 ?Begin@?$TArray@UTSilentHillObjective@@@@QAAPAUTSilentHillObjective@@XZ
+// FUNCTION: SHH360 0x82abaaf0 ?Begin@?$TArray@UTSilentHillObjective@@@@QBAPBUTSilentHillObjective@@XZ
+// FUNCTION: SHH360 0x82abaaf8 ?End@?$TArray@UTSilentHillObjective@@@@QAAPAUTSilentHillObjective@@XZ
+// FUNCTION: SHH360 0x82abab10 ?End@?$TArray@UTSilentHillObjective@@@@QBAPBUTSilentHillObjective@@XZ
+// FUNCTION: SHH360 0x82abad98 ??0TSilentHillObjective@@QAA@ABU0@@Z
+// FUNCTION: SHH360 0x82abae28 ??4TSilentHillObjective@@QAAAAU0@ABU0@@Z
+// FUNCTION: SHH360 0x82abae80 ?IsPtrType@?$type_utils@UTSilentHillObjective@@@@SA_NXZ
+// FUNCTION: SHH360 0x82abae88 ?IsInGlobalHeap@?$type_utils@UTSilentHillObjective@@@@SA_NABUTSilentHillObjective@@@Z
+// FUNCTION: SHH360 0x82abae90 ??_GTSilentHillObjective@@QAAPAXI@Z
+// FUNCTION: SHH360 0x82abaef0 ?Back@?$TArray@UTSilentHillObjective@@@@QAAAAUTSilentHillObjective@@XZ
+// FUNCTION: SHH360 0x82abaf28 ??$Serialize@UTSilentHillObjectiveDatabase@@@TXMLPropertyTextStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTSilentHillObjectiveDatabase@@AAUTArchive@@@Z
+// FUNCTION: SHH360 0x82abaf40 ??$placement_new@UTSilentHillObjective@@U1@@@YAPAUTSilentHillObjective@@PAXABU0@@Z
+// FUNCTION: SHH360 0x82abafa8 ??$Deserialize@UTSilentHillObjectiveDatabase@@@TXMLPropertyBinaryStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTSilentHillObjectiveDatabase@@PBUTXMLPropNodeLink@@@Z
+// FUNCTION: SHH360 0x82abafc0 ??$Deserialize@UTSilentHillObjectiveDatabase@@@TXMLPropertyTextStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTSilentHillObjectiveDatabase@@PBUTXMLPropNodeLink@@@Z
+// FUNCTION: SHH360 0x82abafd8 ??$Deserialize@UTSilentHillObjectiveDatabase@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTSilentHillObjectiveDatabase@@PBUTXMLPropNodeLink@@@Z
+// FUNCTION: SHH360 0x82abaff0 ?GetRTTI@ISilentHillObjectiveTrigger@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82abb128 ?GetRTTI@ISilentHillObjectiveManager@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82abb380 ??A?$TArray@UTSilentHillObjective@@@@QAAAAUTSilentHillObjective@@H@Z
+// FUNCTION: SHH360 0x82abb388 ??A?$TArray@UTSilentHillObjective@@@@QBAABUTSilentHillObjective@@H@Z
+// FUNCTION: SHH360 0x82abb390 ??$DestroyOpt@PAUTSilentHillObjective@@@detail@opt@@YAXPAUTSilentHillObjective@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82abb3e8 ??$UninitializedCopyOpt@PAUTSilentHillObjective@@PAU1@@detail@opt@@YAXPAUTSilentHillObjective@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82abba18 ??$Move@PAUTSilentHillObjective@@PAU1@@opt@@YAXPAUTSilentHillObjective@@00@Z
+// FUNCTION: SHH360 0x82abbf98 ?XML_GetName@TSilentHillObjectiveDatabase@@SAPBDXZ
+// FUNCTION: SHH360 0x82abbfb8 ??1TSilentHillObjectiveDatabase@@QAA@XZ
+// FUNCTION: SHH360 0x82abbfc0 ?Reserve@?$TArray@UTSilentHillObjective@@@@QAAXH@Z
+// FUNCTION: SHH360 0x82abc080 ??_GTSilentHillObjectiveDatabase@@QAAPAXI@Z
+// FUNCTION: SHH360 0x82abc370 ?AddAndGet@?$TArray@UTSilentHillObjective@@@@QAAAAUTSilentHillObjective@@ABU2@@Z
+// FUNCTION: SHH360 0x82abc680 ??$XML_SerializationDelegate@UTSilentHillObjective@@@@YAXAAUTSilentHillObjective@@AAUTXMLPropertyFormatter@@@Z
+// FUNCTION: SHH360 0x82abcbf0 ??$XML_ElementList@UTSilentHillObjective@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTSilentHillObjective@@@@H@Z
+// FUNCTION: SHH360 0x82abcdb0 ??$Serialize@UTSilentHillObjectiveDatabase@@@TXMLPropertyBinaryStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTSilentHillObjectiveDatabase@@AAUTArchive@@@Z
+// FUNCTION: SHH360 0x82abceb8 ??$Serialize@UTSilentHillObjectiveDatabase@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTSilentHillObjectiveDatabase@@AAUTArchive@@@Z
+// FUNCTION: SHH360 0x82abced8 ??$Deserialize@UTSilentHillObjectiveDatabase@@@TXMLPropertyTextStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTSilentHillObjectiveDatabase@@PBUTXMLPropNodeLink@@@Z

@@ -644,3 +644,36 @@ template void TArray<TObjectTrackingInfo>::MoveToNewBuffer();
 template void TArray<TObjectTrackingInfo>::SetAllocLength(int);
 // FUNCTION: SHH 0x10df43b0 ?Allocate@?$TArray@UTObjectTrackingInfo@@@@CAPAUTObjectTrackingInfo@@H@Z // FUNCTION: SHH360 0x82b05b58
 template TObjectTrackingInfo* TArray<TObjectTrackingInfo>::Allocate(int);
+
+// FUNCTION: SHH360 0x82b059d0 ?Start@TBlurJitter@@QAAXPAUIObject@@@Z
+// FUNCTION: SHH360 0x82b059e0 ?IsActive@TObjectTrackingInfo@@QBA_NXZ
+// FUNCTION: SHH360 0x82b059e8 ?ResetTimeAsCurrent@TObjectTrackingInfo@@QAAXXZ
+// FUNCTION: SHH360 0x82b05a08 ?AgeActiveTimer@TObjectTrackingInfo@@QAAXM@Z
+// FUNCTION: SHH360 0x82b05a18 ?AgeCurrentTimer@TObjectTrackingInfo@@QAAXM@Z
+// FUNCTION: SHH360 0x82b05a28 ?Offset@TObjectTrackingInfo@@QBAABUTVector@@XZ
+// FUNCTION: SHH360 0x82b05a30 ?NoLookDelay@TObjectTrackingInfo@@QAA_NXZ
+// FUNCTION: SHH360 0x82b05a58 ?TimeToLook@TObjectTrackingInfo@@QAA_NXZ
+// FUNCTION: SHH360 0x82b05a78 ?TimeToLookAway@TObjectTrackingInfo@@QAA_NXZ
+// FUNCTION: SHH360 0x82b05a98 ?InFOV@TObjectTrackingInfo@@QBA_NXZ
+// FUNCTION: SHH360 0x82b05aa0 ?InFOV@TObjectTrackingInfo@@QAAX_N@Z
+// FUNCTION: SHH360 0x82b05aa8 ?InRange@TObjectTrackingInfo@@QBA_NXZ
+// FUNCTION: SHH360 0x82b05ab0 ?InRange@TObjectTrackingInfo@@QAAX_N@Z
+// FUNCTION: SHH360 0x82b05ab8 ?HasLineOfSight@TObjectTrackingInfo@@QBA_NXZ
+// FUNCTION: SHH360 0x82b05ac0 ?HasLineOfSight@TObjectTrackingInfo@@QAAX_N@Z
+// FUNCTION: SHH360 0x82b05ac8 ?AngleToChar@TObjectTrackingInfo@@QBAMXZ
+// FUNCTION: SHH360 0x82b05ad0 ?AngleToChar@TObjectTrackingInfo@@QAAXM@Z
+// FUNCTION: SHH360 0x82b05ad8 ?RangeToChar@TObjectTrackingInfo@@QBAMXZ
+// FUNCTION: SHH360 0x82b05ae0 ?RangeToChar@TObjectTrackingInfo@@QAAXM@Z
+// FUNCTION: SHH360 0x82b05b40 ?IsPtrType@?$type_utils@UTObjectTrackingInfo@@@@SA_NXZ
+// FUNCTION: SHH360 0x82b05b48 ?IsInGlobalHeap@?$type_utils@UTObjectTrackingInfo@@@@SA_NABUTObjectTrackingInfo@@@Z
+// FUNCTION: SHH360 0x82b05b50 ?Capacity@?$TArray@UTObjectTrackingInfo@@@@QBAHXZ
+// FUNCTION: SHH360 0x82b05c08 ?Activate@TObjectTrackingInfo@@QAAXXZ
+// FUNCTION: SHH360 0x82b05c28 ?Deactivate@TObjectTrackingInfo@@QAAXXZ
+// FUNCTION: SHH360 0x82b05c48 ?IsSelf@TObjectTrackingInfo@@QAA_NPAUICharacter@@@Z
+// FUNCTION: SHH360 0x82b05eb8 ??$placement_new@UTObjectTrackingInfo@@U1@@@YAPAUTObjectTrackingInfo@@PAXABU0@@Z
+// FUNCTION: SHH360 0x82b05ed0 ??$MoveOpt@PAUTObjectTrackingInfo@@PAU1@@detail@opt@@YAXPAUTObjectTrackingInfo@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82b06380 ??$rtti_cast@UICharacterSilentHill@@UIObject@@@@YAPAUICharacterSilentHill@@AAU?$IInstancePtr@UIObject@@@@@Z
+// FUNCTION: SHH360 0x82b063f8 ??$MoveBackwardsOpt@PAUTObjectTrackingInfo@@PAU1@@detail@opt@@YAXPAUTObjectTrackingInfo@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82b06508 ??$UninitializedCopyOpt@PAUTObjectTrackingInfo@@PAU1@@detail@opt@@YAXPAUTObjectTrackingInfo@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82b06ca0 ?GetRTTIName@TLookAtTargetTracker@@SAPBDXZ
+// FUNCTION: SHH360 0x82b06cc0 ?GetRTTI@TLookAtTargetTracker@@SA?AUTTypeInfoPrim@@XZ

@@ -605,35 +605,35 @@ void ISilentHillSubtitleTrigger::Tick(const TGTickParams& params) // FUNCTION: S
 // FUNCTION: SHH 0x10e1fa30 ??_E?$TScriptDefTemplate@UISilentHillSubtitleTrigger@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82b1ba98
 
 // Explicit instantiations emitted by this unit.
-// FUNCTION: SHH 0x10e1e860 ?CreateInstance@?$TScriptDefTemplate@UISilentHillAchievement@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x82b1b1b8
+// FUNCTION: SHH 0x10e1e860 ?CreateInstance@?$TScriptDefTemplate@UISilentHillAchievement@@@@UAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82b1b1b8
 template IInstance* TScriptDefTemplate<ISilentHillAchievement>::CreateInstance();
 // FUNCTION: SHH 0x10e1e9e0 ?GetTypeInfo@?$TScriptDefTemplate@UISilentHillAchievement@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82b1c920
 template TTypeInfoPrim TScriptDefTemplate<ISilentHillAchievement>::GetTypeInfo();
-// FUNCTION: SHH 0x10e1ea10 ?CreateDefaultInstance@?$TScriptDefTemplate@UISilentHillAchievement@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82b1b290
+// FUNCTION: SHH 0x10e1ea10 ?CreateDefaultInstance@?$TScriptDefTemplate@UISilentHillAchievement@@@@MAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82b1b290
 template IInstance* TScriptDefTemplate<ISilentHillAchievement>::CreateDefaultInstance();
-// FUNCTION: SHH 0x10e1ec00 ?CreateInstance@?$TScriptDefTemplate@UISilentHillCostumeUnlockTrigger@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x82b1b3e8
+// FUNCTION: SHH 0x10e1ec00 ?CreateInstance@?$TScriptDefTemplate@UISilentHillCostumeUnlockTrigger@@@@UAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82b1b3e8
 template IInstance* TScriptDefTemplate<ISilentHillCostumeUnlockTrigger>::CreateInstance();
 // FUNCTION: SHH 0x10e1ed80 ?GetTypeInfo@?$TScriptDefTemplate@UISilentHillCostumeUnlockTrigger@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82b1c958
 template TTypeInfoPrim TScriptDefTemplate<ISilentHillCostumeUnlockTrigger>::GetTypeInfo();
-// FUNCTION: SHH 0x10e1edb0 ?CreateDefaultInstance@?$TScriptDefTemplate@UISilentHillCostumeUnlockTrigger@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82b1b4c0
+// FUNCTION: SHH 0x10e1edb0 ?CreateDefaultInstance@?$TScriptDefTemplate@UISilentHillCostumeUnlockTrigger@@@@MAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82b1b4c0
 template IInstance* TScriptDefTemplate<ISilentHillCostumeUnlockTrigger>::CreateDefaultInstance();
-// FUNCTION: SHH 0x10e1efa0 ?CreateInstance@?$TScriptDefTemplate@UISilentHillCreditsTrigger@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x82b1b620
+// FUNCTION: SHH 0x10e1efa0 ?CreateInstance@?$TScriptDefTemplate@UISilentHillCreditsTrigger@@@@UAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82b1b620
 template IInstance* TScriptDefTemplate<ISilentHillCreditsTrigger>::CreateInstance();
 // FUNCTION: SHH 0x10e1f120 ?GetTypeInfo@?$TScriptDefTemplate@UISilentHillCreditsTrigger@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82b1c990
 template TTypeInfoPrim TScriptDefTemplate<ISilentHillCreditsTrigger>::GetTypeInfo();
-// FUNCTION: SHH 0x10e1f150 ?CreateDefaultInstance@?$TScriptDefTemplate@UISilentHillCreditsTrigger@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82b1c9c8
+// FUNCTION: SHH 0x10e1f150 ?CreateDefaultInstance@?$TScriptDefTemplate@UISilentHillCreditsTrigger@@@@MAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82b1c9c8
 template IInstance* TScriptDefTemplate<ISilentHillCreditsTrigger>::CreateDefaultInstance();
-// FUNCTION: SHH 0x10e1f340 ?CreateInstance@?$TScriptDefTemplate@UISilentHillTriggerSavePrompt@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x82b1b750
+// FUNCTION: SHH 0x10e1f340 ?CreateInstance@?$TScriptDefTemplate@UISilentHillTriggerSavePrompt@@@@UAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82b1b750
 template IInstance* TScriptDefTemplate<ISilentHillTriggerSavePrompt>::CreateInstance();
 // FUNCTION: SHH 0x10e1f4c0 ?GetTypeInfo@?$TScriptDefTemplate@UISilentHillTriggerSavePrompt@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82b1cad0
 template TTypeInfoPrim TScriptDefTemplate<ISilentHillTriggerSavePrompt>::GetTypeInfo();
-// FUNCTION: SHH 0x10e1f4f0 ?CreateDefaultInstance@?$TScriptDefTemplate@UISilentHillTriggerSavePrompt@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82b1cb08
+// FUNCTION: SHH 0x10e1f4f0 ?CreateDefaultInstance@?$TScriptDefTemplate@UISilentHillTriggerSavePrompt@@@@MAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82b1cb08
 template IInstance* TScriptDefTemplate<ISilentHillTriggerSavePrompt>::CreateDefaultInstance();
-// FUNCTION: SHH 0x10e1f6e0 ?CreateInstance@?$TScriptDefTemplate@UISilentHillSubtitleTrigger@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x82b1b880
+// FUNCTION: SHH 0x10e1f6e0 ?CreateInstance@?$TScriptDefTemplate@UISilentHillSubtitleTrigger@@@@UAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82b1b880
 template IInstance* TScriptDefTemplate<ISilentHillSubtitleTrigger>::CreateInstance();
 // FUNCTION: SHH 0x10e1f860 ?GetTypeInfo@?$TScriptDefTemplate@UISilentHillSubtitleTrigger@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82b1cc10
 template TTypeInfoPrim TScriptDefTemplate<ISilentHillSubtitleTrigger>::GetTypeInfo();
-// FUNCTION: SHH 0x10e1f890 ?CreateDefaultInstance@?$TScriptDefTemplate@UISilentHillSubtitleTrigger@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82b1e0c8
+// FUNCTION: SHH 0x10e1f890 ?CreateDefaultInstance@?$TScriptDefTemplate@UISilentHillSubtitleTrigger@@@@MAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82b1e0c8
 template IInstance* TScriptDefTemplate<ISilentHillSubtitleTrigger>::CreateDefaultInstance();
 
 // FUNCTION: SHH 0x10e1e430 ??$Serialize@UTSilentHillAchievementsDatabase@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAUTSilentHillAchievementsDatabase@@AAUTArchive@@@Z // FUNCTION: SHH360 0x82b1ebd0
@@ -718,3 +718,54 @@ template bool TXMLDataLoader::XML_Deserialize<TSilentHillAchievementsDatabase>(c
 template bool TXMLDataLoader::XML_DeserializeDelegate<TSilentHillAchievementsDatabase>(const char*, TSilentHillAchievementsDatabase&, const TFileName&, unsigned int, void* (*)(TArchive&, int, const TFileName&, void*));
 // FUNCTION: SHH 0x10e1ca00 ??$XML_SerializeBinaryOnlyIfNeeded@UTSilentHillAchievementsDatabase@@@TXMLDataLoader@@SAXAAUTSilentHillAchievementsDatabase@@ABUTFileName@@I@Z // STUB: SHH360 0x82b1f358
 template void TXMLDataLoader::XML_SerializeBinaryOnlyIfNeeded<TSilentHillAchievementsDatabase>(TSilentHillAchievementsDatabase&, const TFileName&, unsigned int);
+
+// FUNCTION: SHH360 0x82b1a928 ?GetName@TSilentHillAchievementEntry@@QAAPBDXZ
+// FUNCTION: SHH360 0x82b1a930 ?GetId@TSilentHillAchievementEntry@@QBAIXZ
+// FUNCTION: SHH360 0x82b1a938 ?SetGameBeaten@TSilentHillLoadSaveInterface@Sessions@@QAAXXZ
+// FUNCTION: SHH360 0x82b1a948 ?SetHaveSeenUFOEnding@TSilentHillLoadSaveInterface@Sessions@@QAAXXZ
+// FUNCTION: SHH360 0x82b1a958 ??1?$TScriptDefTemplate@UISilentHillAchievement@@@@UAA@XZ
+// FUNCTION: SHH360 0x82b1a9c8 ??1?$TScriptDefTemplate@UISilentHillCostumeUnlockTrigger@@@@UAA@XZ
+// FUNCTION: SHH360 0x82b1aa38 ??1?$TScriptDefTemplate@UISilentHillCreditsTrigger@@@@UAA@XZ
+// FUNCTION: SHH360 0x82b1aaa8 ??1?$TScriptDefTemplate@UISilentHillTriggerSavePrompt@@@@UAA@XZ
+// FUNCTION: SHH360 0x82b1ab18 ??1?$TScriptDefTemplate@UISilentHillSubtitleTrigger@@@@UAA@XZ
+// FUNCTION: SHH360 0x82b1abd0 ?GetRTTIName@ISilentHillAchievement@@SAPBDXZ
+// FUNCTION: SHH360 0x82b1af78 ?GetRTTIName@ISilentHillCostumeUnlockTrigger@@SAPBDXZ
+// FUNCTION: SHH360 0x82b1b170 ??0?$TScriptDefTemplate@UISilentHillAchievement@@@@QAA@PBD0IH@Z
+// FUNCTION: SHH360 0x82b1b3a0 ??0?$TScriptDefTemplate@UISilentHillCostumeUnlockTrigger@@@@QAA@PBD0IH@Z
+// FUNCTION: SHH360 0x82b1b5c8 ??0?$TScriptDefTemplate@UISilentHillCreditsTrigger@@@@QAA@PBD0IH@Z
+// FUNCTION: SHH360 0x82b1b610 ?GetRTTIName@ISilentHillCreditsTrigger@@SAPBDXZ
+// FUNCTION: SHH360 0x82b1b6f8 ??0?$TScriptDefTemplate@UISilentHillTriggerSavePrompt@@@@QAA@PBD0IH@Z
+// FUNCTION: SHH360 0x82b1b740 ?GetRTTIName@ISilentHillTriggerSavePrompt@@SAPBDXZ
+// FUNCTION: SHH360 0x82b1b828 ??0?$TScriptDefTemplate@UISilentHillSubtitleTrigger@@@@QAA@PBD0IH@Z
+// FUNCTION: SHH360 0x82b1b870 ?GetRTTIName@ISilentHillSubtitleTrigger@@SAPBDXZ
+// FUNCTION: SHH360 0x82b1bb60 ?Length@?$TArray@UTSilentHillAchievementEntry@@@@QBAHXZ
+// FUNCTION: SHH360 0x82b1bb68 ?Begin@?$TArray@UTSilentHillAchievementEntry@@@@QAAPAUTSilentHillAchievementEntry@@XZ
+// FUNCTION: SHH360 0x82b1bb70 ?End@?$TArray@UTSilentHillAchievementEntry@@@@QAAPAUTSilentHillAchievementEntry@@XZ
+// FUNCTION: SHH360 0x82b1be28 ??_GTSilentHillAchievementEntry@@QAAPAXI@Z
+// FUNCTION: SHH360 0x82b1be88 ?Back@?$TArray@UTSilentHillAchievementEntry@@@@QAAAAUTSilentHillAchievementEntry@@XZ
+// FUNCTION: SHH360 0x82b1bef8 ?IsPtrType@?$type_utils@UTSilentHillAchievementEntry@@@@SA_NXZ
+// FUNCTION: SHH360 0x82b1bf00 ?IsInGlobalHeap@?$type_utils@UTSilentHillAchievementEntry@@@@SA_NABUTSilentHillAchievementEntry@@@Z
+// FUNCTION: SHH360 0x82b1bf38 ??$Serialize@UTSilentHillAchievementsDatabase@@@TXMLPropertyTextStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTSilentHillAchievementsDatabase@@AAUTArchive@@@Z
+// FUNCTION: SHH360 0x82b1bf50 ??$Deserialize@UTSilentHillAchievementsDatabase@@@TXMLPropertyBinaryStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTSilentHillAchievementsDatabase@@PBUTXMLPropNodeLink@@@Z
+// FUNCTION: SHH360 0x82b1bf68 ??$Deserialize@UTSilentHillAchievementsDatabase@@@TXMLPropertyTextStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTSilentHillAchievementsDatabase@@PBUTXMLPropNodeLink@@@Z
+// FUNCTION: SHH360 0x82b1bf80 ??$Deserialize@UTSilentHillAchievementsDatabase@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTSilentHillAchievementsDatabase@@PBUTXMLPropNodeLink@@@Z
+// FUNCTION: SHH360 0x82b1bf98 ??$placement_new@UTSilentHillAchievementEntry@@U1@@@YAPAUTSilentHillAchievementEntry@@PAXABU0@@Z
+// FUNCTION: SHH360 0x82b1bfb0 ?GetRTTI@ISilentHillAchievement@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82b1c0e8 ?GetRTTI@ISilentHillCostumeUnlockTrigger@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82b1c220 ?GetRTTI@ISilentHillCreditsTrigger@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82b1c258 ?GetRTTI@ISilentHillTriggerSavePrompt@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82b1c290 ?GetRTTI@ISilentHillSubtitleTrigger@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82b1cc48 ??A?$TArray@UTSilentHillAchievementEntry@@@@QAAAAUTSilentHillAchievementEntry@@H@Z
+// FUNCTION: SHH360 0x82b1cc50 ??$DestroyOpt@PAUTSilentHillAchievementEntry@@@detail@opt@@YAXPAUTSilentHillAchievementEntry@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82b1cca8 ??$UninitializedCopyOpt@PAUTSilentHillAchievementEntry@@PAU1@@detail@opt@@YAXPAUTSilentHillAchievementEntry@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82b1d1f0 ??$Move@PAUTSilentHillAchievementEntry@@PAU1@@opt@@YAXPAUTSilentHillAchievementEntry@@00@Z
+// FUNCTION: SHH360 0x82b1d6e8 ??1TSilentHillAchievementsDatabase@@QAA@XZ
+// FUNCTION: SHH360 0x82b1d838 ?Reserve@?$TArray@UTSilentHillAchievementEntry@@@@QAAXH@Z
+// FUNCTION: SHH360 0x82b1d938 ??_GTSilentHillAchievementsDatabase@@QAAPAXI@Z
+// FUNCTION: SHH360 0x82b1dd88 ?SlayEd_QueryDrawInfo@ISilentHillAchievement@@QAAXAAU?$TArray@PAUTInstRenderData@@@@@Z
+// FUNCTION: SHH360 0x82b1e1c0 ?AddAndGet@?$TArray@UTSilentHillAchievementEntry@@@@QAAAAUTSilentHillAchievementEntry@@ABU2@@Z
+// FUNCTION: SHH360 0x82b1e458 ??$XML_SerializationDelegate@UTSilentHillAchievementEntry@@@@YAXAAUTSilentHillAchievementEntry@@AAUTXMLPropertyFormatter@@@Z
+// FUNCTION: SHH360 0x82b1e9c0 ??$XML_ElementList@UTSilentHillAchievementEntry@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTSilentHillAchievementEntry@@@@H@Z
+// FUNCTION: SHH360 0x82b1ebb0 ??$Serialize@UTSilentHillAchievementsDatabase@@@TXMLPropertyBinaryStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTSilentHillAchievementsDatabase@@AAUTArchive@@@Z
+// FUNCTION: SHH360 0x82b1ecb8 ??$Serialize@UTSilentHillAchievementsDatabase@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTSilentHillAchievementsDatabase@@AAUTArchive@@@Z
+// FUNCTION: SHH360 0x82b1ecd8 ??$Deserialize@UTSilentHillAchievementsDatabase@@@TXMLPropertyTextStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTSilentHillAchievementsDatabase@@PBUTXMLPropNodeLink@@@Z

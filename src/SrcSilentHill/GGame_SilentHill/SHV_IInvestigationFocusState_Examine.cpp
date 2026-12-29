@@ -6,7 +6,7 @@
 
 
 
-IInvestigationFocusState_Examine::IInvestigationFocusState_Examine() // FUNCTION: SHH 0x10e687c0 // STUB: SHH360 0x82b56a58
+IInvestigationFocusState_Examine::IInvestigationFocusState_Examine() // FUNCTION: SHH 0x10e687c0 // FUNCTION: SHH360 0x82b56a58
 {
 	m_dSuccessActivateFPList.Clear();
 	m_dSuccessDeactivateFPList.Clear();
@@ -24,7 +24,7 @@ bool IInvestigationFocusState_Examine::ProcessInterrupt() // FUNCTION: SHH 0x10e
 	return false;
 }
 
-void IInvestigationFocusState_Examine::ProcessState(TInvestigationInputEnum input, float elapsed) // FUNCTION: SHH 0x10e68880 // STUB: SHH360 0x82b569f0
+void IInvestigationFocusState_Examine::ProcessState(TInvestigationInputEnum input, float elapsed) // FUNCTION: SHH 0x10e68880 // FUNCTION: SHH360 0x82b569f0
 {
 	bool bContinue = true;
 	if (input == INPUT_INTERRUPT)
@@ -33,7 +33,7 @@ void IInvestigationFocusState_Examine::ProcessState(TInvestigationInputEnum inpu
 		SendAllTriggers();
 }
 
-void IInvestigationFocusState_Examine::Prop_Serialize(TScriptDef* pDef) // FUNCTION: SHH 0x10e688c0 // STUB: SHH360 0x82b56b28
+void IInvestigationFocusState_Examine::Prop_Serialize(TScriptDef* pDef) // FUNCTION: SHH 0x10e688c0 // FUNCTION: SHH360 0x82b56b28
 {
 	TProperty* pProp = 0;
 	pDef->Prop_AddFltrGrp_Label("Examine");

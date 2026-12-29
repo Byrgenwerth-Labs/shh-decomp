@@ -42,8 +42,13 @@ protected:
 public:
 	IMaterialBlendControl(); // imaterialblendcontrol.cpp:26
 	virtual ~IMaterialBlendControl(); // override, imaterialblendcontrol.cpp:34
+#ifdef _XBOX
+	void SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList);
+	const char* SlayEd_QueryDrawSpriteID();
+#else
 	virtual void SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList); // imaterialblendcontrol.cpp:52
 	virtual const char* SlayEd_QueryDrawSpriteID(); // imaterialblendcontrol.cpp:43
+#endif
 	virtual void Prop_Serialize(); // override, imaterialblendcontrol.cpp:98
 	virtual void InitInLevel(); // override, imaterialblendcontrol.cpp:109
 	virtual void Tick(const TGTickParams& params); // override, imaterialblendcontrol.cpp:267

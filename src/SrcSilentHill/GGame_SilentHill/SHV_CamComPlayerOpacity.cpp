@@ -86,3 +86,6 @@ void TCamComPlayerOpacity::GetDebugStrings(TArray<TColorString>& dStrings) // FU
 // FUNCTION: SHH 0x10d319d0 ??_GTCamComPlayerOpacity@@UAEPAXI@Z // Body requires reconstruction.  // FUNCTION: SHH360 0x82a7e7c8
 
 // FUNCTION: SHH 0x10d316b0 static ValidateName
+
+// FUNCTION: SHH360 0x82a7e5e8 ?GetRTTIName@TCamComPlayerOpacity@@SAPBDXZ
+// FUNCTION: SHH360 0x82a7e690 ?GetRTTI@TCamComPlayerOpacity@@SA?AUTTypeInfoPrim@@XZ

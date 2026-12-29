@@ -792,3 +792,15 @@ template TCommit_GrappleFollow* rtti_cast<TCommit_GrappleFollow>(TRTTI*);
 
 // FUNCTION: SHH 0x106e9e10 ?Idx@?$TArray@H@@QBEHABH@Z // FUNCTION: SHH360 0x82670ec0
 template int TArray<int>::Idx(const int&) const;
+
+// FUNCTION: SHH360 0x82670b70 ??0TCommitCharacterPhysics@@QAA@PAUICharacter@@@Z
+// FUNCTION: SHH360 0x82670b88 ?GetRTTIName@TCommitCharacterPhysics@@SAPBDXZ
+// FUNCTION: SHH360 0x82670ba8 ??1TCommitCharacterPhysics@@UAA@XZ
+// FUNCTION: SHH360 0x82670cb0 ?GetRTTIName@TCommit_GrappleFollow@@SAPBDXZ
+// FUNCTION: SHH360 0x82670cc0 ?DisablePositioningForThisFrameOnly@TCommit_GrappleFollow@@IAAXXZ
+// FUNCTION: SHH360 0x82670cd0 ?SetKeepAtSameHeights@TCommit_GrappleFollow@@IAAX_N@Z
+// FUNCTION: SHH360 0x82670cd8 ?AddCatOverrideToCur@TCharState@@QAAXI@Z
+// FUNCTION: SHH360 0x82670ce8 ?RemoveCatOverrideFromCur@TCharState@@QAAXI@Z
+// FUNCTION: SHH360 0x82670f08 ?GetRTTI@TCommitCharacterPhysics@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82671048 ?GetRTTI@TCommit_GrappleFollow@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x826719b0 ?RemoveItem@?$TArray@H@@QAA_NABH@Z

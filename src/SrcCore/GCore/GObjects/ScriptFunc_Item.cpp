@@ -1102,3 +1102,8 @@ bool scripting::TScriptCharacter::Weapon_HasMeleeComponent(int weaponID) // FUNC
 	ASSERT(pWeapon);
 	return pWeapon->HasActionAvailable(WEAPON_ACTION_MELEE, 0) > 0;
 }
+
+// FUNCTION: SHH360 0x825a5018 ?SetMaxUnloadedAmmo@TWeaponComponentAmmo@@QAAXH@Z
+// FUNCTION: SHH360 0x825a5020 ?SetAmmoPerClip@TWeaponComponentAmmo@@QAAXH@Z
+// FUNCTION: SHH360 0x825a5028 ?SetAmmoToReload@TWeaponComponentAmmo@@QAAXH@Z
+// FUNCTION: SHH360 0x825a5f28 ?Data@?$TArray@UTGCharInteraction@@@@QAAPAUTGCharInteraction@@XZ

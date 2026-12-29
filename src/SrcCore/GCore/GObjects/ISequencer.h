@@ -52,7 +52,11 @@ struct ISequencer_x : public IEntity /* +0x0 */
 	virtual void Tick(const TGTickParams& params); // override, isequencer.cpp:86
 	virtual void Trigger(); // override, isequencer.cpp:162
 	virtual void UnTrigger(); // override, isequencer.cpp:179
+#ifdef _XBOX
+	void SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList);
+#else
 	virtual void SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList); // override, isequencer.cpp:193
+#endif
 protected:
 	virtual void TriggerSet(int iScan); // vtbl slot 149, isequencer.cpp:147
 }; // sizeof 0x260

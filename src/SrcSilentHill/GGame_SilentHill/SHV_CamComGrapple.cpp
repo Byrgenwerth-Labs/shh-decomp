@@ -517,3 +517,32 @@ template void TArray<TCamComGrapple::TBehavior>::Erase(TCamComGrapple::TBehavior
 // FUNCTION: SHH 0x10d275e0 ??HTVector4@@QBE?AU0@ABU0@@Z
 // FUNCTION: SHH 0x10d288b0 ??$UninitializedCopy@PAUTBehavior@TCamComGrapple@@PAU12@@opt@@YAXPAUTBehavior@TCamComGrapple@@00@Z // Awaiting the owning inline or template body. // FUNCTION: SHH360 0x82a78608
 // FUNCTION: SHH 0x10d28c80 ??$Move@PAUTBehavior@TCamComGrapple@@PAU12@@opt@@YAXPAUTBehavior@TCamComGrapple@@00@Z // Awaiting the owning inline or template body. // FUNCTION: SHH360 0x82a78638
+
+// FUNCTION: SHH360 0x82a76610 ?Length@?$TArray@UTBehavior@TCamComGrapple@@@@QBAHXZ
+// FUNCTION: SHH360 0x82a76618 ??0?$TArray@PAUTBehavior@TCamComGrapple@@@@QAA@XZ
+// FUNCTION: SHH360 0x82a76690 ?Length@?$TArray@PAUTBehavior@TCamComGrapple@@@@QBAHXZ
+// FUNCTION: SHH360 0x82a76698 ?IsPtrType@?$type_utils@UTBehavior@TCamComGrapple@@@@SA_NXZ
+// FUNCTION: SHH360 0x82a766a0 ?IsInGlobalHeap@?$type_utils@UTBehavior@TCamComGrapple@@@@SA_NABUTBehavior@TCamComGrapple@@@Z
+// FUNCTION: SHH360 0x82a766a8 ?IsPtrType@?$type_utils@PAUTBehavior@TCamComGrapple@@@@SA_NXZ
+// FUNCTION: SHH360 0x82a766b0 ?IsInGlobalHeap@?$type_utils@PAUTBehavior@TCamComGrapple@@@@SA_NPBUTBehavior@TCamComGrapple@@@Z
+// FUNCTION: SHH360 0x82a766b8 ?Begin@?$TArray@UTBehavior@TCamComGrapple@@@@QAAPAUTBehavior@TCamComGrapple@@XZ
+// FUNCTION: SHH360 0x82a766c0 ?End@?$TArray@UTBehavior@TCamComGrapple@@@@QAAPAUTBehavior@TCamComGrapple@@XZ
+// FUNCTION: SHH360 0x82a76760 ?Begin@?$TArray@PAUTBehavior@TCamComGrapple@@@@QAAPAPAUTBehavior@TCamComGrapple@@XZ
+// FUNCTION: SHH360 0x82a76768 ?End@?$TArray@PAUTBehavior@TCamComGrapple@@@@QAAPAPAUTBehavior@TCamComGrapple@@XZ
+// FUNCTION: SHH360 0x82a768e0 ??$DestroyOpt@PAUTBehavior@TCamComGrapple@@@detail@opt@@YAXPAUTBehavior@TCamComGrapple@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82a76910 ??$DestroyOpt@PAPAUTBehavior@TCamComGrapple@@@detail@opt@@YAXPAPAUTBehavior@TCamComGrapple@@0U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82a76918 ??$UninitializedCopyOpt@PAPAUTBehavior@TCamComGrapple@@PAPAU12@@detail@opt@@YAXPAPAUTBehavior@TCamComGrapple@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82a76940 ??$MoveOpt@PAUTBehavior@TCamComGrapple@@@detail@opt@@YAXPAPAUTBehavior@TCamComGrapple@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82a76960 ??0TBehaviorData@TCamComGrapple@@QAA@XZ
+// FUNCTION: SHH360 0x82a76dd8 ?IsEmpty@?$TArray@UTBehavior@TCamComGrapple@@@@QBA_NXZ
+// FUNCTION: SHH360 0x82a76df8 ??A?$TArray@UTBehavior@TCamComGrapple@@@@QAAAAUTBehavior@TCamComGrapple@@H@Z
+// FUNCTION: SHH360 0x82a76e00 ??A?$TArray@PAUTBehavior@TCamComGrapple@@@@QAAAAPAUTBehavior@TCamComGrapple@@H@Z
+// FUNCTION: SHH360 0x82a76ec0 ??$Destroy@PAUTBehavior@TCamComGrapple@@@opt@@YAXPAUTBehavior@TCamComGrapple@@0@Z
+// FUNCTION: SHH360 0x82a76ec8 ??$Destroy@PAPAUTBehavior@TCamComGrapple@@@opt@@YAXPAPAUTBehavior@TCamComGrapple@@0@Z
+// FUNCTION: SHH360 0x82a76ed0 ??$UninitializedCopy@PAPAUTBehavior@TCamComGrapple@@PAPAU12@@opt@@YAXPAPAUTBehavior@TCamComGrapple@@00@Z
+// FUNCTION: SHH360 0x82a77068 ??$Move@PAPAUTBehavior@TCamComGrapple@@PAPAU12@@opt@@YAXPAPAUTBehavior@TCamComGrapple@@00@Z
+// FUNCTION: SHH360 0x82a77088 ??$placement_new@UTBehavior@TCamComGrapple@@U12@@@YAPAUTBehavior@TCamComGrapple@@PAXABU01@@Z
+// FUNCTION: SHH360 0x82a77ea8 ??$UninitializedCopyOpt@PAUTBehavior@TCamComGrapple@@PAU12@@detail@opt@@YAXPAUTBehavior@TCamComGrapple@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82a77f80 ??$MoveOpt@PAUTBehavior@TCamComGrapple@@PAU12@@detail@opt@@YAXPAUTBehavior@TCamComGrapple@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82a78128 ?GetRTTIName@TCamComGrapple@@SAPBDXZ
+// FUNCTION: SHH360 0x82a78160 ?GetRTTI@TCamComGrapple@@SA?AUTTypeInfoPrim@@XZ

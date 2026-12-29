@@ -96,8 +96,13 @@ struct IInvestigationPuzzle_Keypad : public IInvestigationPuzzleController
 	virtual bool ActionTick(float elapsed);
 	virtual void Ghost();
 	virtual void UnGhost();
+#ifdef _XBOX
+	void SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList);
+	bool IsCursorInBounds(IInvestigationFocusPoint* pFocusPoint);
+#else
 	virtual void SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList);
 	virtual bool IsCursorInBounds(IInvestigationFocusPoint* pFocusPoint);
+#endif
 protected:
 	static TArray<TString> s_dVariableArray;
 	TVector m_textOffset;

@@ -296,3 +296,5 @@ bool TAISensorNeedlerFleshSack::CheckAggressionLevel() // FUNCTION: SHH 0x10dfc1
 
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x10dfc6e0 ??_ETAISensorNeedlerFleshSack@@UAEPAXI@Z // FUNCTION: SHH360 0x82b0c2d0
+
+// FUNCTION: SHH360 0x82b0c050 ?GetAsString@TXMLCustomField@@QBAABUTString@@XZ

@@ -56,7 +56,11 @@ struct IExplosion : public IEntity
 	void RemoveFromVictimList(IObject* pObjToRemove); // iexplosion.cpp:295
 	TExplosionProperties m_props;
 	float GetRadius() const { return m_radius; }
+#ifdef _XBOX
+	void SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList);
+#else
 	virtual void SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList);
+#endif
 private:
 	void Explode(); // iexplosion.cpp:248
 	void Extinguish(); // iexplosion.cpp:305

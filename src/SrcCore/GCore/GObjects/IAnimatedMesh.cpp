@@ -913,9 +913,9 @@ void TMesh_HitReaction::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 
 // FUNCTION: SHH 0x10352490 ?Allocate@?$TArray@UTMesh_Sequence@@@@CAPAUTMesh_Sequence@@H@Z // FUNCTION: SHH360 0x8240bf78
 // FUNCTION: SHH 0x103525a0 ?SetAllocLength@?$TArray@UTMesh_HitReaction@@@@QAEXH@Z // FUNCTION: SHH360 0x8240d960
 // FUNCTION: SHH 0x10352700 ?Allocate@?$TArray@UTMesh_HitReaction@@@@CAPAUTMesh_HitReaction@@H@Z // FUNCTION: SHH360 0x8240bfa0
-// FUNCTION: SHH 0x103529b0 ?CreateInstance@?$TScriptDefTemplate@UIAnimatedMesh@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x8240b838
+// FUNCTION: SHH 0x103529b0 ?CreateInstance@?$TScriptDefTemplate@UIAnimatedMesh@@@@UAEPAUIInstance@@XZ // FUNCTION: SHH360 0x8240b838
 // FUNCTION: SHH 0x10352b30 ?GetTypeInfo@?$TScriptDefTemplate@UIAnimatedMesh@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x8240c1d0
-// FUNCTION: SHH 0x10352b60 ?CreateDefaultInstance@?$TScriptDefTemplate@UIAnimatedMesh@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x824107f8
+// FUNCTION: SHH 0x10352b60 ?CreateDefaultInstance@?$TScriptDefTemplate@UIAnimatedMesh@@@@MAEPAUIInstance@@XZ // FUNCTION: SHH360 0x824107f8
 
 template TArray<TMesh_Sequence>::TArray();
 template TArray<TMesh_Sequence>::~TArray();
@@ -1069,3 +1069,56 @@ template TGMAnimMesh* rtti_cast<TGMAnimMesh>(TRTTI*);
 // FUNCTION: SHH 0x103513d0 ??_E?$TPropertyTemplateBase@U?$TProperty_GroupList@UTMesh_HitReaction@@@@UTMesh_HitReaction@@UTProperty_GroupInterface@@PAU2@@@UAEPAXI@Z // FUNCTION: SHH360 0x8240ed40
 // FUNCTION: SHH 0x10351410 ??_E?$TPropertyTemplateBase@U?$TProperty_GroupList@UTMesh_Sequence@@@@UTMesh_Sequence@@UTProperty_GroupInterface@@PAU2@@@UAEPAXI@Z // FUNCTION: SHH360 0x8240edc0
 // FUNCTION: SHH 0x10352d00 ??_E?$TScriptDefTemplate@UIAnimatedMesh@@@@UAEPAXI@Z // FUNCTION: SHH360 0x8240b910
+
+// FUNCTION: SHH360 0x8240b300 ??GTVectorP@@QBA?AU0@ABU0@@Z
+// FUNCTION: SHH360 0x8240b3a0 ?Render_GetScale@IObject@@QBAMXZ
+// FUNCTION: SHH360 0x8240b3b0 ?GetRTTIName@TGMAnimMesh@@SAPBDXZ
+// FUNCTION: SHH360 0x8240b3c0 ?SetSkeletalUpdateSkip@TGMAnimMesh@@QAAX_N@Z
+// FUNCTION: SHH360 0x8240b3c8 ?SetDirty@TGMAnimMesh@@QAAXXZ
+// FUNCTION: SHH360 0x8240b4c8 ??1?$TScriptDefTemplate@UIAnimatedMesh@@@@UAA@XZ
+// FUNCTION: SHH360 0x8240b7d8 ??8?$TResource@UTRndModel@@@@QBA_NABU0@@Z
+// FUNCTION: SHH360 0x8240b7f0 ??0?$TScriptDefTemplate@UIAnimatedMesh@@@@QAA@PBD0IH@Z
+// FUNCTION: SHH360 0x8240b9d8 ?Length@?$TArray@UTMesh_Sequence@@@@QBAHXZ
+// FUNCTION: SHH360 0x8240ba58 ?Length@?$TArray@UTMesh_HitReaction@@@@QBAHXZ
+// FUNCTION: SHH360 0x8240ba60 ?Begin@?$TArray@UTMesh_Sequence@@@@QAAPAUTMesh_Sequence@@XZ
+// FUNCTION: SHH360 0x8240ba68 ?End@?$TArray@UTMesh_Sequence@@@@QAAPAUTMesh_Sequence@@XZ
+// FUNCTION: SHH360 0x8240bb90 ?Begin@?$TArray@UTMesh_HitReaction@@@@QAAPAUTMesh_HitReaction@@XZ
+// FUNCTION: SHH360 0x8240bb98 ?End@?$TArray@UTMesh_HitReaction@@@@QAAPAUTMesh_HitReaction@@XZ
+// FUNCTION: SHH360 0x8240bf58 ?IsPtrType@?$type_utils@UTMesh_Sequence@@@@SA_NXZ
+// FUNCTION: SHH360 0x8240bf60 ?IsInGlobalHeap@?$type_utils@UTMesh_Sequence@@@@SA_NABUTMesh_Sequence@@@Z
+// FUNCTION: SHH360 0x8240bf68 ?IsPtrType@?$type_utils@UTMesh_HitReaction@@@@SA_NXZ
+// FUNCTION: SHH360 0x8240bf70 ?IsInGlobalHeap@?$type_utils@UTMesh_HitReaction@@@@SA_NABUTMesh_HitReaction@@@Z
+// FUNCTION: SHH360 0x8240bfc8 ??$placement_new@UTMesh_HitReaction@@U1@@@YAPAUTMesh_HitReaction@@PAXABU0@@Z
+// FUNCTION: SHH360 0x8240c038 ?GetRTTI@TGMAnimMesh@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x8240c208 ?IsEmpty@?$TArray@UTMesh_Sequence@@@@QBA_NXZ
+// FUNCTION: SHH360 0x8240c228 ??A?$TArray@UTMesh_Sequence@@@@QAAAAUTMesh_Sequence@@H@Z
+// FUNCTION: SHH360 0x8240c230 ??A?$TArray@UTMesh_Sequence@@@@QBAABUTMesh_Sequence@@H@Z
+// FUNCTION: SHH360 0x8240c238 ??A?$TArray@UTMesh_HitReaction@@@@QAAAAUTMesh_HitReaction@@H@Z
+// FUNCTION: SHH360 0x8240c2b0 ??$GetResource@UTHavokAnimData@HavokAnimationAPI@@@TResourceManager@@QAAXAAU?$TResource@UTHavokAnimData@HavokAnimationAPI@@@@ABUTFileName@@I@Z
+// FUNCTION: SHH360 0x8240c3e0 ??$DestroyOpt@PAUTMesh_Sequence@@@detail@opt@@YAXPAUTMesh_Sequence@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x8240c440 ??$DestroyOpt@PAUTMesh_HitReaction@@@detail@opt@@YAXPAUTMesh_HitReaction@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x8240c578 ??$UninitializedCopyOpt@PAUTMesh_HitReaction@@PAU1@@detail@opt@@YAXPAUTMesh_HitReaction@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x8240c5e8 ??$placement_new@UTMesh_Sequence@@U1@@@YAPAUTMesh_Sequence@@PAXABU0@@Z
+// FUNCTION: SHH360 0x8240c600 ??$MoveOpt@PAUTMesh_HitReaction@@PAU1@@detail@opt@@YAXPAUTMesh_HitReaction@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x8240c690 ?GetCurrentSequence@TMesh_SequenceManager@@QBAABUTMesh_Sequence@@XZ
+// FUNCTION: SHH360 0x8240cd48 ??$Destroy@PAUTMesh_Sequence@@@opt@@YAXPAUTMesh_Sequence@@0@Z
+// FUNCTION: SHH360 0x8240cd78 ??$Destroy@PAUTMesh_HitReaction@@@opt@@YAXPAUTMesh_HitReaction@@0@Z
+// FUNCTION: SHH360 0x8240cea8 ??$UninitializedCopyOpt@PAUTMesh_Sequence@@PAU1@@detail@opt@@YAXPAUTMesh_Sequence@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x8240cf28 ??$MoveOpt@PAUTMesh_Sequence@@PAU1@@detail@opt@@YAXPAUTMesh_Sequence@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x8240e3d0 ??1?$TPropertyTemplateBase@U?$TProperty_GroupList@UTMesh_HitReaction@@@@UTMesh_HitReaction@@UTProperty_GroupInterface@@PAU2@@@UAA@XZ
+// FUNCTION: SHH360 0x8240e428 ??1?$TPropertyTemplateBase@U?$TProperty_GroupList@UTMesh_Sequence@@@@UTMesh_Sequence@@UTProperty_GroupInterface@@PAU2@@@UAA@XZ
+// FUNCTION: SHH360 0x8240e480 ??0?$TPropertyTemplateBase@U?$TProperty_GroupList@UTMesh_HitReaction@@@@UTMesh_HitReaction@@UTProperty_GroupInterface@@PAU2@@@QAA@XZ
+// FUNCTION: SHH360 0x8240e698 ?GetRTTIName@?$TProperty_GroupList@UTMesh_HitReaction@@@@SAPBDXZ
+// FUNCTION: SHH360 0x8240e728 ?GetRTTI@?$TProperty_GroupList@UTMesh_HitReaction@@@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x8240e8e0 ??0?$TPropertyTemplateBase@U?$TProperty_GroupList@UTMesh_Sequence@@@@UTMesh_Sequence@@UTProperty_GroupInterface@@PAU2@@@QAA@XZ
+// FUNCTION: SHH360 0x8240eaf8 ?GetRTTIName@?$TProperty_GroupList@UTMesh_Sequence@@@@SAPBDXZ
+// FUNCTION: SHH360 0x8240eb88 ?GetRTTI@?$TProperty_GroupList@UTMesh_Sequence@@@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x8240f638 ??0?$TProperty_GroupList@UTMesh_HitReaction@@@@QAA@PBDH@Z
+// FUNCTION: SHH360 0x8240fa20 ??0?$TProperty_GroupList@UTMesh_Sequence@@@@QAA@PBDH@Z
+// FUNCTION: SHH360 0x8240fed8 ??0?$TProperty_GroupList@UTMesh_HitReaction@@@@QAA@XZ
+// FUNCTION: SHH360 0x8240ff18 ??0?$TProperty_GroupList@UTMesh_Sequence@@@@QAA@XZ
+// FUNCTION: SHH360 0x82411020 ??$Prop_AddGrpList_@UTMesh_HitReaction@@@TScriptDef@@QAAPAUTProperty@@PBDAAU?$TArray@UTMesh_HitReaction@@@@FG0H@Z
+// FUNCTION: SHH360 0x824113d0 ??$Prop_AddGrpList_@UTMesh_Sequence@@@TScriptDef@@QAAPAUTProperty@@PBDAAU?$TArray@UTMesh_Sequence@@@@FG0H@Z
+// FUNCTION: SHH360 0x82411488 ??$Prop_AddGrp__@UTMesh_SequenceManager@@UTScriptDef@@@TPropertySystem@@IAAPAUTProperty@@PBDAAUTMesh_SequenceManager@@G0H@Z
+// FUNCTION: SHH360 0x82411518 ??$Prop_AddGrp_@UTMesh_SequenceManager@@@TScriptDef@@QAAPAUTProperty@@PBDAAUTMesh_SequenceManager@@G0H@Z
+// FUNCTION: SHH360 0x82410fe8 ?SlayEd_QueryDrawInfo@IAnimatedMesh@@QAAXAAU?$TArray@PAUTInstRenderData@@@@@Z

@@ -36,6 +36,10 @@ const char* ITriggerDifficulty::SlayEd_QueryDrawSpriteID() // FUNCTION: SHH 0x10
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x10e38d90 ??_GITriggerDifficulty@@UAEPAXI@Z
 // FUNCTION: SHH 0x10e38dd0 ??_G?$TScriptDefTemplate@UITriggerDifficulty@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82b33958
-// FUNCTION: SHH 0x10e388f0 ?CreateInstance@?$TScriptDefTemplate@UITriggerDifficulty@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x82b33778
+// FUNCTION: SHH 0x10e388f0 ?CreateInstance@?$TScriptDefTemplate@UITriggerDifficulty@@@@UAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82b33778
 // FUNCTION: SHH 0x10e38a70 ?GetTypeInfo@?$TScriptDefTemplate@UITriggerDifficulty@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82b339a8
-// FUNCTION: SHH 0x10e38aa0 ?CreateDefaultInstance@?$TScriptDefTemplate@UITriggerDifficulty@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82b33850
+// FUNCTION: SHH 0x10e38aa0 ?CreateDefaultInstance@?$TScriptDefTemplate@UITriggerDifficulty@@@@MAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82b33850
+
+// FUNCTION: SHH360 0x82b33600 ??1?$TScriptDefTemplate@UITriggerDifficulty@@@@UAA@XZ
+// FUNCTION: SHH360 0x82b33730 ??0?$TScriptDefTemplate@UITriggerDifficulty@@@@QAA@PBD0IH@Z
+// FUNCTION: SHH360 0x82b33720 ?SlayEd_QueryDrawSpriteID@ITriggerDifficulty@@QAAPBDXZ

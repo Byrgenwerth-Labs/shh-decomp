@@ -192,3 +192,8 @@ bool ILetterBox::IsClosed() const // FUNCTION: SHH 0x104b09b0 // FUNCTION: SHH36
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x104b0d50 ??_EILetterBox@@UAEPAXI@Z // FUNCTION: SHH360 0x824ee060
 // FUNCTION: SHH 0x104b10e0 ??_E?$TScriptDefTemplate@UILetterBox@@@@UAEPAXI@Z // FUNCTION: SHH360 0x824eded8
+
+// FUNCTION: SHH360 0x824ed9c0 ??1?$TScriptDefTemplate@UILetterBox@@@@UAA@XZ
+// FUNCTION: SHH360 0x824edaa0 ?GetRTTIName@ILetterBox@@SAPBDXZ
+// FUNCTION: SHH360 0x824edcc0 ??0?$TScriptDefTemplate@UILetterBox@@@@QAA@PBD0IH@Z
+// FUNCTION: SHH360 0x824edf28 ?GetRTTI@ILetterBox@@SA?AUTTypeInfoPrim@@XZ

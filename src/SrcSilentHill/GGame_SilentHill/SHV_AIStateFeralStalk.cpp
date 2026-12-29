@@ -461,3 +461,8 @@ void TAIStateFeralStalk::DebugText(TArray<TString>& debugText, TAI* pAI) const /
 // FUNCTION: SHH 0x10df8ce0 ?GetCustomField@TXMLCustomFieldContainer@@QAEPBUTXMLCustomField@@ABUTIDString@@@Z // FUNCTION: SHH360 0x82b0a748
 // FUNCTION: SHH 0x10df8da0 ?GetAsRef@?$TMap@IUTXMLCustomField@@@@QAEAAUTXMLCustomField@@ABI@Z // FUNCTION: SHH360 0x82b0a5e8
 // FUNCTION: SHH 0x115d65a0 ??__Fs_default@?1??GetAsRef@?$TMap@IUTXMLCustomField@@@@QAEAAUTXMLCustomField@@ABI@Z@YAXXZ // FUNCTION: SHH360 0x832e06d0
+
+// FUNCTION: SHH360 0x82b09b68 ?GetAsFloat@TXMLCustomField@@QBAMXZ
+// FUNCTION: SHH360 0x82b09bb8 ?Get_PreferredStalkDirection@TAIBrain@@QBA?AW4EAIStalkMode@@XZ
+// FUNCTION: SHH360 0x82b09bc0 ?Set_PreferredStalkDirection@TAIBrain@@QAAXW4EAIStalkMode@@@Z
+// FUNCTION: SHH360 0x82b0a388 ?Contains@?$TMap@IUTXMLCustomField@@@@QBA_NABI@Z

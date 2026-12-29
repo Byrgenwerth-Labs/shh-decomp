@@ -689,3 +689,15 @@ template TWeaponComponentShoot* rtti_cast<TWeaponComponentShoot>(TRTTI*);
 // FUNCTION: SHH 0x104696c0 ??$XML_ElementList@UTShootRangeInformation@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTShootRangeInformation@@@@H@Z // FUNCTION: SHH360 0x824bf178
 #include "XMLDataLoader.hpp"
 template void TXMLPropertyFormatter::XML_ElementList<TShootRangeInformation>(char const*, TArray<TShootRangeInformation>&, int);
+
+// FUNCTION: SHH360 0x824bd430 ?Get_Accuracy@TAIAttributes@@QAAMXZ
+// FUNCTION: SHH360 0x824bd438 ??0TShellCasingsFX@@QAA@XZ
+// FUNCTION: SHH360 0x824bd6d8 ??$?4UIWeapon@@@?$IInstancePtr@UIObject@@@@QAAAAU0@PAUIWeapon@@@Z
+// FUNCTION: SHH360 0x824bd848 ?Back@?$TArray@UTShootRangeInformation@@@@QAAAAUTShootRangeInformation@@XZ
+// FUNCTION: SHH360 0x824bdae8 ?IsEmpty@?$TArray@UTShootRangeInformation@@@@QBA_NXZ
+// FUNCTION: SHH360 0x824bdb08 ??A?$TArray@UTShootRangeInformation@@@@QAAAAUTShootRangeInformation@@H@Z
+// FUNCTION: SHH360 0x824bdb10 ?IsEmpty@?$TArray@PAUTFXHandle@@@@QBA_NXZ
+// FUNCTION: SHH360 0x824bdb30 ??A?$TArray@PAUTFXHandle@@@@QAAAAPAUTFXHandle@@H@Z
+// FUNCTION: SHH360 0x824bea30 ?AddAndGet@?$TArray@UTShootRangeInformation@@@@QAAAAUTShootRangeInformation@@ABU2@@Z
+// FUNCTION: SHH360 0x824beb48 ??$XML_SerializationDelegate@UTShootRangeInformation@@@@YAXAAUTShootRangeInformation@@AAUTXMLPropertyFormatter@@@Z
+// FUNCTION: SHH360 0x824bf060 ??$XML_ElementList@UTShootRangeInformation@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTShootRangeInformation@@@@H@Z

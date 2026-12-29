@@ -872,9 +872,9 @@ void IInvestigation::SetExitDelay(float exitDelay) // FUNCTION: SHH 0x10e593e0 /
 // FUNCTION: SHH 0x10e5bc90 ?GetTypeName@IInvestigation@@UAEPBDXZ // FUNCTION: SHH360 0x82b4b938
 // FUNCTION: SHH 0x10e5bcb0 ?IsEditorType@IInvestigation@@UBE_NXZ // FUNCTION: SHH360 0x82b4b948
 // FUNCTION: SHH 0x10e5bcf0 ??_GIInvestigation@@UAEPAXI@Z // FUNCTION: SHH360 0x82b4cc78
-// FUNCTION: SHH 0x10e5f170 ?CreateInstance@?$TScriptDefTemplate@UIInvestigation@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x82b471b8
+// FUNCTION: SHH 0x10e5f170 ?CreateInstance@?$TScriptDefTemplate@UIInvestigation@@@@UAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82b471b8
 // FUNCTION: SHH 0x10e5f2f0 ?GetTypeInfo@?$TScriptDefTemplate@UIInvestigation@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82b47f18
-// FUNCTION: SHH 0x10e5f320 ?CreateDefaultInstance@?$TScriptDefTemplate@UIInvestigation@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82b4c390
+// FUNCTION: SHH 0x10e5f320 ?CreateDefaultInstance@?$TScriptDefTemplate@UIInvestigation@@@@MAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82b4c390
 // FUNCTION: SHH 0x10e5f4c0 ??_G?$TScriptDefTemplate@UIInvestigation@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82b47290
 
 // FUNCTION: SHH 0x10e5c0b0 ?Remove@?$TSList@PAUIInvestigation@@@@QAE?AUiterator@1@ABQAUIInvestigation@@@Z // FUNCTION: SHH360 0x82b49fa0
@@ -1477,7 +1477,7 @@ bool IInvestigation::FindActiveFocusPoint(bool bSelectClosestToCamera) // FUNCTI
 	return false;
 }
 
-IInvestigation::TInvestigationStateEnum IInvestigation::NextState() // FUNCTION: SHH 0x10e53470 // STUB: SHH360 0x82b48eb8
+IInvestigation::TInvestigationStateEnum IInvestigation::NextState() // FUNCTION: SHH 0x10e53470 // FUNCTION: SHH360 0x82b48eb8
 {
 	TInvestigationStateEnum eNext = m_eState;
 	switch (m_eState)
@@ -2784,7 +2784,7 @@ short IInvestigation::GetSequenceIndex(int index) // FUNCTION: SHH 0x10e58b80 //
 
 
 
-void IInvestigation::AddFocusPoint(IInvestigationFocusPoint* pFP) // FUNCTION: SHH 0x10e592d0 // STUB: SHH360 0x82b4e020
+void IInvestigation::AddFocusPoint(IInvestigationFocusPoint* pFP) // FUNCTION: SHH 0x10e592d0 // FUNCTION: SHH360 0x82b4e020
 {
 	m_dPointsOfFocus.Add(pFP);
 	if (GetPuzzleController())
@@ -3209,7 +3209,7 @@ void IInvestigation::PlayerInput_LStick(E_DIRECTION dir) // FUNCTION: SHH 0x10e5
 #include "../../SrcCore/GMesh/GMAttachment.h"
 #include "SHV_CamComInvestigation.h"
 
-IInvestigationFocusPoint* IInvestigation::GetNearestToCameraAim(TArray<IInvestigationFocusPoint *>& active) // FUNCTION: SHH 0x10e58890 // STUB: SHH360 0x82b49830
+IInvestigationFocusPoint* IInvestigation::GetNearestToCameraAim(TArray<IInvestigationFocusPoint *>& active) // FUNCTION: SHH 0x10e58890 // FUNCTION: SHH360 0x82b49830
 {
 	enum { INVESTIGATION_COMPONENT_ID = 0x24 };
 	ICameraControl* pDefaultCamera = TGO::GetCameraManager()->FindDefaultCamera("Investigation");
@@ -3326,3 +3326,5 @@ IInvestigationFocusPoint* IInvestigation::GetNearestToCameraAim(TArray<IInvestig
 // FUNCTION: SHH360 0x82b4c6f0 ??0?$TProperty_GroupList@UTInvestigationAnimationEvent@@@@QAA@PBDH@Z
 // FUNCTION: SHH360 0x82b4cb90 ??0?$TProperty_GroupList@UTInvestigationAnimationEvent@@@@QAA@XZ
 // FUNCTION: SHH360 0x82b4f4c8 ??$Prop_AddGrpList_@UTInvestigationAnimationEvent@@@TScriptDef@@QAAPAUTProperty@@PBDAAU?$TArray@UTInvestigationAnimationEvent@@@@FG0H@Z
+// FUNCTION: SHH360 0x82b46490 ?HighlightFocusPoint@IInvestigationFocusPoint@@QAAXXZ
+// FUNCTION: SHH360 0x82b4bb40 ?SlayEd_QueryDrawInfo@IInvestigation@@QAAXAAU?$TArray@PAUTInstRenderData@@@@@Z

@@ -610,3 +610,31 @@ template void TArray<TCharState::TCatOverrideEntry>::Erase(TCharState::TCatOverr
 // FUNCTION: SHH 0x105885f0 ??$UninitializedCopy@PAUTCatOverrideEntry@TCharState@@PAU12@@opt@@YAXPAUTCatOverrideEntry@TCharState@@00@Z // FUNCTION: SHH360 0x8257b148
 // FUNCTION: SHH 0x105887b0 ??$Move@PAUTCatOverrideEntry@TCharState@@PAU12@@opt@@YAXPAUTCatOverrideEntry@TCharState@@00@Z // FUNCTION: SHH360 0x8257b178
 // FUNCTION: SHH 0x10588870 ??$placement_new@UTCatOverrideEntry@TCharState@@U12@@@YAPAUTCatOverrideEntry@TCharState@@PAXABU01@@Z // FUNCTION: SHH360 0x8257a478
+
+// FUNCTION: SHH360 0x82579b38 ?GetDuration@TAnimFrameManager@scripting@@QBAMXZ
+// FUNCTION: SHH360 0x82579b40 ?GetFirstAnimFrame@TSequence@scripting@@QBAHXZ
+// FUNCTION: SHH360 0x82579b78 ?GetStateId@TScriptState@scripting@@QBAIXZ
+// FUNCTION: SHH360 0x82579b80 ?GetSequenceTime@TScriptCharacter@scripting@@QBAMH@Z
+// FUNCTION: SHH360 0x82579b90 ?GetSequenceLength@TScriptCharacter@scripting@@QBAMH@Z
+// FUNCTION: SHH360 0x82579f48 ?Set@?$TBitField@$0GA@@@QAAXABU1@@Z
+// FUNCTION: SHH360 0x82579f80 ?SetAll@?$TBitField@$0GA@@@QAAXXZ
+// FUNCTION: SHH360 0x8257a010 ?Unset@?$TBitField@$0GA@@@QAAXABU1@@Z
+// FUNCTION: SHH360 0x8257a208 ?Begin@?$TArray@UTCatOverrideEntry@TCharState@@@@QAAPAUTCatOverrideEntry@TCharState@@XZ
+// FUNCTION: SHH360 0x8257a210 ?Begin@?$TArray@UTAITrans@@@@QAAPAUTAITrans@@XZ
+// FUNCTION: SHH360 0x8257a218 ?End@?$TArray@UTAITrans@@@@QAAPAUTAITrans@@XZ
+// FUNCTION: SHH360 0x8257a300 ?IsPtrType@?$type_utils@UTCatOverrideEntry@TCharState@@@@SA_NXZ
+// FUNCTION: SHH360 0x8257a308 ?IsInGlobalHeap@?$type_utils@UTCatOverrideEntry@TCharState@@@@SA_NABUTCatOverrideEntry@TCharState@@@Z
+// FUNCTION: SHH360 0x8257a310 ?Length@?$TArray@UTCatOverrideEntry@TCharState@@@@QBAHXZ
+// FUNCTION: SHH360 0x8257a438 ??$DestroyOpt@PAUTCatOverrideEntry@TCharState@@@detail@opt@@YAXPAUTCatOverrideEntry@TCharState@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x8257a440 ??$DestroyOpt@PAUTAITrans@@@detail@opt@@YAXPAUTAITrans@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x8257a4c0 ?GetLastAnimFrame@TSequence@scripting@@QBAHXZ
+// FUNCTION: SHH360 0x8257a508 ?GetAnimFirstFrame@TScriptCharacter@scripting@@QBAHH@Z
+// FUNCTION: SHH360 0x8257a560 ?GetAnimLastFrame@TScriptCharacter@scripting@@QBAHH@Z
+// FUNCTION: SHH360 0x8257a870 ?Contains@?$TMap@UTIDString@@UTCatOverrideEntry@TCharState@@@@QBA_NABUTIDString@@@Z
+// FUNCTION: SHH360 0x8257a8a8 ?End@?$TArray@UTCatOverrideEntry@TCharState@@@@QAAPAUTCatOverrideEntry@TCharState@@XZ
+// FUNCTION: SHH360 0x8257a8c8 ??A?$TArray@UTCatOverrideEntry@TCharState@@@@QAAAAUTCatOverrideEntry@TCharState@@H@Z
+// FUNCTION: SHH360 0x8257a8d0 ??A?$TArray@UTCatOverrideEntry@TCharState@@@@QBAABUTCatOverrideEntry@TCharState@@H@Z
+// FUNCTION: SHH360 0x8257a8d8 ??$Destroy@PAUTCatOverrideEntry@TCharState@@@opt@@YAXPAUTCatOverrideEntry@TCharState@@0@Z
+// FUNCTION: SHH360 0x8257a8e0 ??$Destroy@PAUTAITrans@@@opt@@YAXPAUTAITrans@@0@Z
+// FUNCTION: SHH360 0x8257a9d0 ??$UninitializedCopyOpt@PAUTCatOverrideEntry@TCharState@@PAU12@@detail@opt@@YAXPAUTCatOverrideEntry@TCharState@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x8257aa30 ??$MoveOpt@PAUTCatOverrideEntry@TCharState@@PAU12@@detail@opt@@YAXPAUTCatOverrideEntry@TCharState@@00U?$IsPODTag@$0A@@01@@Z

@@ -25,7 +25,11 @@ protected:
 public:
 	IMorphObject(); // imorphobject.cpp:23
 	virtual ~IMorphObject(); // override, imorphobject.cpp:32
+#ifdef _XBOX
+	void SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList);
+#else
 	virtual void SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList); // imorphobject.cpp:40
+#endif
 	virtual void Prop_Serialize(); // override, imorphobject.cpp:51
 	virtual bool Init(); // override, imorphobject.cpp:66
 	virtual void Tick(const TGTickParams& params); // override, imorphobject.cpp:86

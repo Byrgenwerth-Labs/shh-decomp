@@ -54,8 +54,13 @@ public:
 	virtual void RenderSetup(const TGTickParams& params);
 	virtual void Trigger();
 	virtual void UnTrigger();
+#ifdef _XBOX
+	void SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList);
+	void SlayEd_Init();
+#else
 	virtual void SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList);
 	virtual void SlayEd_Init();
+#endif
 	void UpdateLightFromProps();
 	TLightProjector* GetProperties();
 	void SetProperties(TLightProjector* pProps);

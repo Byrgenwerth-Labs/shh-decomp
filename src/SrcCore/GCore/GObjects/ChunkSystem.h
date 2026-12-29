@@ -108,8 +108,10 @@ struct IChunkSystemManager : public IEntity
 	virtual void Tick(const TGTickParams& params);
 	virtual void Event_Bump(const TEventParams_Bump& params, TEventOutput_Bump& output);
 	virtual void Event_TakeDamage(TEventParams_TakeDamage& params);
+#ifndef _XBOX
 	virtual void CleanupSingleton();
 	virtual void Singleton_OnMapEvent(const char* szMapName, EMapEvent eEvent, unsigned int flags);
+#endif
 
 	int CacheChunkMesh(const TGMMesh* pMesh, const TGMMeshSpec& meshSpec, int iSegment, bool bOwnMesh);
 	void ReleaseChunkMesh(int handle);

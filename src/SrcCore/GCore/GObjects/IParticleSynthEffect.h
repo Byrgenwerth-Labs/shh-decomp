@@ -81,11 +81,19 @@ struct IParticleSynthEffect : public IFXGroup /* +0x0 */
 	virtual void Mtx_SetWorld(const TMatrix4& input, bool bUpdateRigidBodies);
 	TFXHandle* GetFX() const { return m_pFX; }
 	virtual void RenderSetup(const TGTickParams& params);
+#ifdef _XBOX
+	void SlayEd_Init();
+	int SlayEd_Tick(float elapsed);
+	void SlayEd_Trigger();
+	void SlayEd_Select(bool selected);
+	void SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList);
+#else
 	virtual void SlayEd_Init();
 	virtual int SlayEd_Tick(float elapsed);
 	virtual void SlayEd_Trigger();
 	virtual void SlayEd_Select(bool selected);
 	virtual void SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList);
+#endif
 	virtual bool GetDebugWatchInfo(TArray<TWatchText>& dList, unsigned int mode, TVector& worldOrigin);
 protected:
 	void CalcPosition();

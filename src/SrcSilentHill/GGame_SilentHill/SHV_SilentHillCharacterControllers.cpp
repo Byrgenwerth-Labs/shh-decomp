@@ -511,3 +511,9 @@ void IAmnion::DefineControllers() // FUNCTION: SHH 0x10ce89a0 // FUNCTION: SHH36
 	pAttribs->Set_Accuracy(0.05f);
 
 }
+
+// FUNCTION: SHH360 0x82a4b738 ?Set_GoalSetName@TAIAttributes@@QAAXPBD@Z
+// FUNCTION: SHH360 0x82a4b740 ?Set_ActionSetName@TAIAttributes@@QAAXPBD@Z
+// FUNCTION: SHH360 0x82a4b748 ?Set_TargetActionSetName@TAIAttributes@@QAAXPBD@Z
+// FUNCTION: SHH360 0x82a4b750 ?Set_ActivitySetName@TAIAttributes@@QAAXPBD@Z
+// FUNCTION: SHH360 0x82a4b758 ?Set_Accuracy@TAIAttributes@@QAAXM@Z

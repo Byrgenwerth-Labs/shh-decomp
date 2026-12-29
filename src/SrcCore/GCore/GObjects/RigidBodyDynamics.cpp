@@ -222,19 +222,53 @@ void IRigidBodyObjectImpulse::Trigger() // FUNCTION: SHH 0x1030b680 // FUNCTION:
 // FUNCTION: SHH 0x1030c2a0 ??_GIRigidBodyLineImpulse@@UAEPAXI@Z // FUNCTION: SHH360 0x823d3ad0
 // FUNCTION: SHH 0x1030c3e0 ??_GTInstRenderDataLine@@UAEPAXI@Z // FUNCTION: SHH360 0x823d2218
 // FUNCTION: SHH 0x1030c550 ??_EIRigidBodyObjectImpulse@@UAEPAXI@Z // FUNCTION: SHH360 0x823d4e00
-// FUNCTION: SHH 0x1030c5e0 ?CreateInstance@?$TScriptDefTemplate@UIPhysicsEnabler@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x823d2bc8
+// FUNCTION: SHH 0x1030c5e0 ?CreateInstance@?$TScriptDefTemplate@UIPhysicsEnabler@@@@UAEPAUIInstance@@XZ // FUNCTION: SHH360 0x823d2bc8
 // FUNCTION: SHH 0x1030c760 ?GetTypeInfo@?$TScriptDefTemplate@UIPhysicsEnabler@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x823d3cb8
-// FUNCTION: SHH 0x1030c790 ?CreateDefaultInstance@?$TScriptDefTemplate@UIPhysicsEnabler@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x823d4528
+// FUNCTION: SHH 0x1030c790 ?CreateDefaultInstance@?$TScriptDefTemplate@UIPhysicsEnabler@@@@MAEPAUIInstance@@XZ // FUNCTION: SHH360 0x823d4528
 // FUNCTION: SHH 0x1030c930 ??_G?$TScriptDefTemplate@UIPhysicsEnabler@@@@UAEPAXI@Z // FUNCTION: SHH360 0x823d3200
-// FUNCTION: SHH 0x1030c980 ?CreateInstance@?$TScriptDefTemplate@UIRigidBodyRadialImpulse@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x823d2ce8
+// FUNCTION: SHH 0x1030c980 ?CreateInstance@?$TScriptDefTemplate@UIRigidBodyRadialImpulse@@@@UAEPAUIInstance@@XZ // FUNCTION: SHH360 0x823d2ce8
 // FUNCTION: SHH 0x1030cb00 ?GetTypeInfo@?$TScriptDefTemplate@UIRigidBodyRadialImpulse@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x823d3cf0
-// FUNCTION: SHH 0x1030cb30 ?CreateDefaultInstance@?$TScriptDefTemplate@UIRigidBodyRadialImpulse@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x823d2dc0
+// FUNCTION: SHH 0x1030cb30 ?CreateDefaultInstance@?$TScriptDefTemplate@UIRigidBodyRadialImpulse@@@@MAEPAUIInstance@@XZ // FUNCTION: SHH360 0x823d2dc0
 // FUNCTION: SHH 0x1030ccd0 ??_G?$TScriptDefTemplate@UIRigidBodyRadialImpulse@@@@UAEPAXI@Z // FUNCTION: SHH360 0x823d3250
-// FUNCTION: SHH 0x1030cd20 ?CreateInstance@?$TScriptDefTemplate@UIRigidBodyLineImpulse@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x823d2f00
+// FUNCTION: SHH 0x1030cd20 ?CreateInstance@?$TScriptDefTemplate@UIRigidBodyLineImpulse@@@@UAEPAUIInstance@@XZ // FUNCTION: SHH360 0x823d2f00
 // FUNCTION: SHH 0x1030cea0 ?GetTypeInfo@?$TScriptDefTemplate@UIRigidBodyLineImpulse@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x823d3d28
-// FUNCTION: SHH 0x1030ced0 ?CreateDefaultInstance@?$TScriptDefTemplate@UIRigidBodyLineImpulse@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x823d2fd8
+// FUNCTION: SHH 0x1030ced0 ?CreateDefaultInstance@?$TScriptDefTemplate@UIRigidBodyLineImpulse@@@@MAEPAUIInstance@@XZ // FUNCTION: SHH360 0x823d2fd8
 // FUNCTION: SHH 0x1030d070 ??_E?$TScriptDefTemplate@UIRigidBodyLineImpulse@@@@UAEPAXI@Z // FUNCTION: SHH360 0x823d32a0
-// FUNCTION: SHH 0x1030d0c0 ?CreateInstance@?$TScriptDefTemplate@UIRigidBodyObjectImpulse@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x823d3128
+// FUNCTION: SHH 0x1030d0c0 ?CreateInstance@?$TScriptDefTemplate@UIRigidBodyObjectImpulse@@@@UAEPAUIInstance@@XZ // FUNCTION: SHH360 0x823d3128
 // FUNCTION: SHH 0x1030d240 ?GetTypeInfo@?$TScriptDefTemplate@UIRigidBodyObjectImpulse@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x823d3d60
-// FUNCTION: SHH 0x1030d270 ?CreateDefaultInstance@?$TScriptDefTemplate@UIRigidBodyObjectImpulse@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x823d4620
+// FUNCTION: SHH 0x1030d270 ?CreateDefaultInstance@?$TScriptDefTemplate@UIRigidBodyObjectImpulse@@@@MAEPAUIInstance@@XZ // FUNCTION: SHH360 0x823d4620
 // FUNCTION: SHH 0x1030d410 ??_E?$TScriptDefTemplate@UIRigidBodyObjectImpulse@@@@UAEPAXI@Z // FUNCTION: SHH360 0x823d32f0
+
+// FUNCTION: SHH360 0x823d2180 ??0TInstRenderDataLine@@QAA@ABUTVector@@0@Z
+// FUNCTION: SHH360 0x823d21e8 ?GetRTTIName@TInstRenderDataLine@@SAPBDXZ
+// FUNCTION: SHH360 0x823d2208 ??1TInstRenderDataLine@@UAA@XZ
+// FUNCTION: SHH360 0x823d2278 ??1?$TScriptDefTemplate@UIPhysicsEnabler@@@@UAA@XZ
+// FUNCTION: SHH360 0x823d22e8 ??1?$TScriptDefTemplate@UIRigidBodyRadialImpulse@@@@UAA@XZ
+// FUNCTION: SHH360 0x823d23d8 ?GetRTTIName@IRigidBodyRadialImpulse@@SAPBDXZ
+// FUNCTION: SHH360 0x823d2400 ??1IRigidBodyRadialImpulse@@UAA@XZ
+// FUNCTION: SHH360 0x823d2730 ??1?$TScriptDefTemplate@UIRigidBodyLineImpulse@@@@UAA@XZ
+// FUNCTION: SHH360 0x823d2810 ?GetRTTIName@IRigidBodyLineImpulse@@SAPBDXZ
+// FUNCTION: SHH360 0x823d2838 ??1IRigidBodyLineImpulse@@UAA@XZ
+// FUNCTION: SHH360 0x823d2b00 ??1?$TScriptDefTemplate@UIRigidBodyObjectImpulse@@@@UAA@XZ
+// FUNCTION: SHH360 0x823d2b70 ??0?$TScriptDefTemplate@UIPhysicsEnabler@@@@QAA@PBD0IH@Z
+// FUNCTION: SHH360 0x823d2bb8 ?GetRTTIName@IPhysicsEnabler@@SAPBDXZ
+// FUNCTION: SHH360 0x823d2ca0 ??0?$TScriptDefTemplate@UIRigidBodyRadialImpulse@@@@QAA@PBD0IH@Z
+// FUNCTION: SHH360 0x823d2eb8 ??0?$TScriptDefTemplate@UIRigidBodyLineImpulse@@@@QAA@PBD0IH@Z
+// FUNCTION: SHH360 0x823d30d0 ??0?$TScriptDefTemplate@UIRigidBodyObjectImpulse@@@@QAA@PBD0IH@Z
+// FUNCTION: SHH360 0x823d3118 ?GetRTTIName@IRigidBodyObjectImpulse@@SAPBDXZ
+// FUNCTION: SHH360 0x823d3340 ??0TInstRenderDataSphere@@QAA@ABUTVector@@MABUTRGB@@@Z
+// FUNCTION: SHH360 0x823d33c8 ?GetRTTIName@TInstRenderDataSphere@@SAPBDXZ
+// FUNCTION: SHH360 0x823d33d8 ?GetTypeName@TInstRenderDataSphere@@UAAPBDXZ
+// FUNCTION: SHH360 0x823d33e8 ??1TInstRenderDataSphere@@UAA@XZ
+// FUNCTION: SHH360 0x823d33f8 ??_ETInstRenderDataSphere@@UAAPAXI@Z
+// FUNCTION: SHH360 0x823d3458 ?GetRTTI@TInstRenderDataSphere@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x823d3490 ?GetTypeInfo@TInstRenderDataSphere@@UBA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x823d34c8 ?IsTypeOf@TInstRenderDataSphere@@UBA_NUTTypeInfoPrim@@@Z
+// FUNCTION: SHH360 0x823d3558 ?GetParentTypeInfo@TInstRenderDataSphere@@UBA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x823d3590 ?GetRTTI@TInstRenderDataLine@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x823d36c8 ?GetRTTI@IPhysicsEnabler@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x823d3700 ?GetRTTI@IRigidBodyRadialImpulse@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x823d3838 ?GetRTTI@IRigidBodyLineImpulse@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x823d3970 ?GetRTTI@IRigidBodyObjectImpulse@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x823d4318 ??1IPhysicsEnabler@@UAA@XZ
+// FUNCTION: SHH360 0x823d44f0 ??1IRigidBodyObjectImpulse@@UAA@XZ

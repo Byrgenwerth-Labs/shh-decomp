@@ -194,9 +194,9 @@ void IStripFX::MoveToNewPositions(const TVector& startPos, const TVector& endPos
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x1073bce0 ??_EIStripFX@@UAEPAXI@Z // FUNCTION: SHH360 0x826afe60
 // FUNCTION: SHH 0x1073c4e0 ??_G?$TScriptDefTemplate@UIStripFX@@@@UAEPAXI@Z // FUNCTION: SHH360 0x826af5c8
-// FUNCTION: SHH 0x1073c190 ?CreateInstance@?$TScriptDefTemplate@UIStripFX@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x826af4f0
+// FUNCTION: SHH 0x1073c190 ?CreateInstance@?$TScriptDefTemplate@UIStripFX@@@@UAEPAUIInstance@@XZ // FUNCTION: SHH360 0x826af4f0
 // FUNCTION: SHH 0x1073c310 ?GetTypeInfo@?$TScriptDefTemplate@UIStripFX@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x826af960
-// FUNCTION: SHH 0x1073c340 ?CreateDefaultInstance@?$TScriptDefTemplate@UIStripFX@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x826af998
+// FUNCTION: SHH 0x1073c340 ?CreateDefaultInstance@?$TScriptDefTemplate@UIStripFX@@@@MAEPAUIInstance@@XZ // FUNCTION: SHH360 0x826af998
 
 // FUNCTION: SHH 0x1073bd20 ??C?$TResource@UTFXStripTemplate@@@@QAEPAUTFXStripTemplate@@XZ // STUB: SHH360 0x826af3d8
 template TFXStripTemplate* TResource<TFXStripTemplate>::operator->();
@@ -204,3 +204,10 @@ template TFXStripTemplate* TResource<TFXStripTemplate>::operator->();
 // FUNCTION: SHH 0x1073be80 ?Free@?$TResource@UTFXStripTemplate@@@@QAE_N_N@Z // STUB: SHH360 0x826afc40
 template bool TResource<TFXStripTemplate>::Free(bool);
 // FUNCTION: SHH 0x1073c120 ??$rtti_cast@UTFXStripTracer@@@@YAPAUTFXStripTracer@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x826afa90
+
+// FUNCTION: SHH360 0x826af190 ?GetRTTIName@TFXStripTracer@@SAPBDXZ
+// FUNCTION: SHH360 0x826af1a0 ??1?$TScriptDefTemplate@UIStripFX@@@@UAA@XZ
+// FUNCTION: SHH360 0x826af3a8 ??0?$TResource@UTFXStripTemplate@@@@QAA@PAUTResource_Base@@@Z
+// FUNCTION: SHH360 0x826af3b0 ?IsPtrValid@?$TResource@UTFXStripTemplate@@@@QBA_NXZ
+// FUNCTION: SHH360 0x826af4a8 ??0?$TScriptDefTemplate@UIStripFX@@@@QAA@PBD0IH@Z
+// FUNCTION: SHH360 0x826af618 ?GetRTTI@TFXStripTracer@@SA?AUTTypeInfoPrim@@XZ

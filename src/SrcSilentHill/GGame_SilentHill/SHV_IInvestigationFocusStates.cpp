@@ -58,14 +58,14 @@ void IInvestigationFocusState::SetObject(IObject* pObj) // FUNCTION: SHH 0x10e74
 	m_pObject = pObj;
 }
 
-void IInvestigationFocusState::SendActivateFPTriggers() // FUNCTION: SHH 0x10e74720 // STUB: SHH360 0x82b5d518
+void IInvestigationFocusState::SendActivateFPTriggers() // FUNCTION: SHH 0x10e74720 // FUNCTION: SHH360 0x82b5d518
 {
 
 	for (int i = 0; i < m_dSuccessActivateFPList.Length(); ++i)
 		m_dSuccessActivateFPList.At(i)->Activate();
 }
 
-void IInvestigationFocusState::SendDeactivateFPTriggers() // FUNCTION: SHH 0x10e74780 // STUB: SHH360 0x82b5d5d0
+void IInvestigationFocusState::SendDeactivateFPTriggers() // FUNCTION: SHH 0x10e74780 // FUNCTION: SHH360 0x82b5d5d0
 {
 
 	bool bDeactivateSelf = false;
@@ -80,7 +80,7 @@ void IInvestigationFocusState::SendDeactivateFPTriggers() // FUNCTION: SHH 0x10e
 		m_pFP->Deactivate();
 }
 
-void IInvestigationFocusState::SendSuccessTriggers() // FUNCTION: SHH 0x10e74880 // STUB: SHH360 0x82b5d738
+void IInvestigationFocusState::SendSuccessTriggers() // FUNCTION: SHH 0x10e74880 // FUNCTION: SHH360 0x82b5d738
 {
 
 	for (int i = 0; i < m_dSuccessTriggerList.Length(); ++i)
@@ -90,7 +90,7 @@ void IInvestigationFocusState::SendSuccessTriggers() // FUNCTION: SHH 0x10e74880
 			m_pFP->SendTrigger(m_dSuccessTriggerList.At(i), false);
 }
 
-void IInvestigationFocusState::SendAllTriggers() // FUNCTION: SHH 0x10e74950 // STUB: SHH360 0x82b5d098
+void IInvestigationFocusState::SendAllTriggers() // FUNCTION: SHH 0x10e74950 // FUNCTION: SHH360 0x82b5d098
 {
 	SendActivateFPTriggers();
 	SendDeactivateFPTriggers();
@@ -102,7 +102,7 @@ void IInvestigationFocusState::SendAllTriggers() // FUNCTION: SHH 0x10e74950 // 
 
 
 
-void IInvestigationFocusState::HighlightAdditionalObjects(float elapsed, const TRGB& color) // FUNCTION: SHH 0x10e74990 // STUB: SHH360 0x82b5e638
+void IInvestigationFocusState::HighlightAdditionalObjects(float elapsed, const TRGB& color) // FUNCTION: SHH 0x10e74990 // FUNCTION: SHH360 0x82b5e638
 {
 	if (m_dBlurJitters.Length() != m_dAdditionalHighlightObjects.Length())
 
@@ -213,7 +213,7 @@ void IInvestigationFocusState::PuzzleControllerMessage(TPuzzleControllerMessage*
 
 // FUNCTION: SHH 0x10e75e60 ??$rtti_cast@UTFocusPointGridLocationMessage@@@@YAPAUTFocusPointGridLocationMessage@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x82b5d328
 
-void IInvestigationFocusState::ReplicateTriggerList(TArray<IInstancePtr<IObject> >& dSrcTriggerList) // FUNCTION: SHH 0x10e75530 // STUB: SHH360 0x82b5e498
+void IInvestigationFocusState::ReplicateTriggerList(TArray<IInstancePtr<IObject> >& dSrcTriggerList) // FUNCTION: SHH 0x10e75530 // FUNCTION: SHH360 0x82b5e498
 {
 	m_dSuccessTriggerList.Clear();
 
@@ -266,3 +266,16 @@ template void TArray<TBlurJitter>::Erase(TBlurJitter*, TBlurJitter*);
 // FUNCTION: SHH 0x10e76430 ??$UninitializedCopy@PAUTBlurJitter@@PAU1@@opt@@YAXPAUTBlurJitter@@00@Z // FUNCTION: SHH360 0x82b5dbe0
 // FUNCTION: SHH 0x10e76610 ??$Move@PAUTBlurJitter@@PAU1@@opt@@YAXPAUTBlurJitter@@00@Z // FUNCTION: SHH360 0x82b5dc30
 // FUNCTION: SHH 0x10e766e0 ??4TBlurJitter@@QAEAAU0@ABU0@@Z // FUNCTION: SHH360 0x82b5d210
+
+// FUNCTION: SHH360 0x82b5d008 ?AxisDepth@TBlurJitter@@QAAXM@Z
+// FUNCTION: SHH360 0x82b5d018 ?Start@TBlurJitter@@QAAXPAUTGMMesh@@@Z
+// FUNCTION: SHH360 0x82b5d028 ?BlurOnOff@TBlurJitter@@QAAABUTOnOffCycle@@XZ
+// FUNCTION: SHH360 0x82b5d030 ?BlurOnOff@TBlurJitter@@QAAXABUTOnOffCycle@@@Z
+// FUNCTION: SHH360 0x82b5d140 ?IsPtrType@?$type_utils@UTBlurJitter@@@@SA_NXZ
+// FUNCTION: SHH360 0x82b5d148 ?IsInGlobalHeap@?$type_utils@UTBlurJitter@@@@SA_NABUTBlurJitter@@@Z
+// FUNCTION: SHH360 0x82b5d2e0 ??A?$TArray@UTBlurJitter@@@@QAAAAUTBlurJitter@@H@Z
+// FUNCTION: SHH360 0x82b5d2e8 ??$?8UIInvestigationFocusPoint@@@@YA_NABU?$IInstancePtr@UIInvestigationFocusPoint@@@@PAUIInvestigationFocusPoint@@@Z
+// FUNCTION: SHH360 0x82b5d500 ??$placement_new@UTBlurJitter@@U1@@@YAPAUTBlurJitter@@PAXABU0@@Z
+// FUNCTION: SHH360 0x82b5da20 ??$UninitializedCopyOpt@PAUTBlurJitter@@PAU1@@detail@opt@@YAXPAUTBlurJitter@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82b5da70 ??$MoveOpt@PAUTBlurJitter@@PAU1@@detail@opt@@YAXPAUTBlurJitter@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82b5de78 ?SlayEd_QueryDrawInfo@IInvestigationFocusState@@QAAXAAU?$TArray@PAUTInstRenderData@@@@@Z

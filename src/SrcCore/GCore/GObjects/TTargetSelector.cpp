@@ -173,3 +173,13 @@ template void TArray<TTargetConditionBase*>::MoveToNewBuffer();
 template void TArray<TTargetConditionBase*>::SetAllocLength(int);
 template TTargetConditionBase** TArray<TTargetConditionBase*>::Allocate(int);
 template void TArray<TTargetConditionBase*>::Erase(TTargetConditionBase**, TTargetConditionBase**);
+
+// FUNCTION: SHH360 0x82678698 ?IsPtrType@?$type_utils@PAUTTargetConditionBase@@@@SA_NXZ
+// FUNCTION: SHH360 0x826786a0 ?IsInGlobalHeap@?$type_utils@PAUTTargetConditionBase@@@@SA_NPBUTTargetConditionBase@@@Z
+// FUNCTION: SHH360 0x826786a8 ?Capacity@?$TArray@PAUTTargetConditionBase@@@@QBAHXZ
+// FUNCTION: SHH360 0x826786d8 ??$MoveBackwardsOpt@PAUTTargetConditionBase@@@detail@opt@@YAXPAPAUTTargetConditionBase@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82678700 ??$UninitializedCopyOpt@PAPAUTTargetConditionBase@@PAPAU1@@detail@opt@@YAXPAPAUTTargetConditionBase@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82678728 ??$MoveOpt@PAUTTargetConditionBase@@@detail@opt@@YAXPAPAUTTargetConditionBase@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82678950 ??$MoveBackwards@PAPAUTTargetConditionBase@@PAPAU1@@opt@@YAXPAPAUTTargetConditionBase@@00@Z
+// FUNCTION: SHH360 0x82678978 ??$UninitializedCopy@PAPAUTTargetConditionBase@@PAPAU1@@opt@@YAXPAPAUTTargetConditionBase@@00@Z
+// FUNCTION: SHH360 0x82678a48 ??$Move@PAPAUTTargetConditionBase@@PAPAU1@@opt@@YAXPAPAUTTargetConditionBase@@00@Z

@@ -2215,9 +2215,9 @@ template TWeaponXMLPreCacher::TAnimation* TArray<TWeaponXMLPreCacher::TAnimation
 template void TArray<TWeaponXMLPreCacher::TAnimation>::MoveToNewBuffer();
 // FUNCTION: SHH 0x1044d150 ??$Add@PBUTAnimation@TWeaponXMLPreCacher@@@?$TArray@UTAnimation@TWeaponXMLPreCacher@@@@QAEXPBUTAnimation@TWeaponXMLPreCacher@@0@Z
 template void TArray<TWeaponXMLPreCacher::TAnimation>::Add<TWeaponXMLPreCacher::TAnimation const*>(TWeaponXMLPreCacher::TAnimation const*, TWeaponXMLPreCacher::TAnimation const*);
-// FUNCTION: SHH 0x1044d660 ?CreateInstance@?$TScriptDefTemplate@UIWeapon@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x8249f200
+// FUNCTION: SHH 0x1044d660 ?CreateInstance@?$TScriptDefTemplate@UIWeapon@@@@UAEPAUIInstance@@XZ // FUNCTION: SHH360 0x8249f200
 template IInstance* TScriptDefTemplate<IWeapon>::CreateInstance();
-// FUNCTION: SHH 0x1044d810 ?CreateDefaultInstance@?$TScriptDefTemplate@UIWeapon@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x824a73d0
+// FUNCTION: SHH 0x1044d810 ?CreateDefaultInstance@?$TScriptDefTemplate@UIWeapon@@@@MAEPAUIInstance@@XZ // FUNCTION: SHH360 0x824a73d0
 template IInstance* TScriptDefTemplate<IWeapon>::CreateDefaultInstance();
 // FUNCTION: SHH 0x10446840 ??_G?$TArray@UTAnimation@TWeaponXMLPreCacher@@@@UAEPAXI@Z // FUNCTION: SHH360 0x824a5cc0
 // FUNCTION: SHH 0x104432b0 ??0TWeaponXMLPreCacher@@QAE@XZ // FUNCTION: SHH360 0x824a72d8
@@ -2231,3 +2231,151 @@ template IInstance* TScriptDefTemplate<IWeapon>::CreateDefaultInstance();
 // FUNCTION: SHH 0x10448dd0 ??$XML_ElementInstanceList@UTWeaponComponentBase@@UTWeaponComponentController@@@TXMLPropertyBinaryStreamWriter@@QAEXAAUTXMLPropertyFormatter@@ABUTWeaponComponentController@@AAU?$TArray@PAUTWeaponComponentBase@@@@H@Z // FUNCTION: SHH360 0x824a14c0
 // FUNCTION: SHH 0x10443420 ?Update@?$TSmoother@M@@QAEXM@Z // FUNCTION: SHH360 0x824a1190
 // FUNCTION: SHH 0x104465a0 ??$Smooth@M@@YAMABM0AAMMM@Z // STUB: SHH360 0x8249f4b0
+
+// FUNCTION: SHH360 0x8249e368 ?GetOwner@TCollisionRep@physics@@QBAPBUIObject@@XZ
+// FUNCTION: SHH360 0x8249e370 ?GetRTTIName@TBreakChunkTrait@ChunkSystem@@SAPBDXZ
+// FUNCTION: SHH360 0x8249e380 ??0TWeaponReticuleTypeQuestionInfo@@QAA@XZ
+// FUNCTION: SHH360 0x8249e398 ??0TWeaponMuzzleVelocityQuestionInfo@@QAA@XZ
+// FUNCTION: SHH360 0x8249e3b8 ??0TWeaponMaxRangeQuestionInfo@@QAA@XZ
+// FUNCTION: SHH360 0x8249e3d8 ??0TWeaponAmmoQuestionInfo@@QAA@XZ
+// FUNCTION: SHH360 0x8249e3f8 ?GetType@TWeaponComponentBase@@QAAIXZ
+// FUNCTION: SHH360 0x8249e400 ?XML_GetName@TWeaponComponentAmmo@@SAPBDXZ
+// FUNCTION: SHH360 0x8249e420 ?XML_GetName@TWeaponComponentEquip@@SAPBDXZ
+// FUNCTION: SHH360 0x8249e430 ?XML_GetName@TWeaponComponentMelee@@SAPBDXZ
+// FUNCTION: SHH360 0x8249e440 ?XML_GetName@TWeaponComponentPack@@SAPBDXZ
+// FUNCTION: SHH360 0x8249e450 ?XML_GetName@TWeaponComponentPickup@@SAPBDXZ
+// FUNCTION: SHH360 0x8249e460 ?XML_GetName@TWeaponComponentShoot@@SAPBDXZ
+// FUNCTION: SHH360 0x8249e470 ?GetFireGroup@TWeaponComponentShoot@@QAAHXZ
+// FUNCTION: SHH360 0x8249e478 ?XML_GetName@TWeaponComponentShootBurst@@SAPBDXZ
+// FUNCTION: SHH360 0x8249e488 ?XML_GetName@TWeaponComponentShootAuto@@SAPBDXZ
+// FUNCTION: SHH360 0x8249e498 ?XML_GetName@TWeaponComponentOmniLight@@SAPBDXZ
+// FUNCTION: SHH360 0x8249e4b8 ?XML_GetName@TWeaponComponentAttach@@SAPBDXZ
+// FUNCTION: SHH360 0x8249e508 ?GetRTTIName@TWeaponComponentBase@@SAPBDXZ
+// FUNCTION: SHH360 0x8249e5b0 ??1?$TScriptDefTemplate@UIWeapon@@@@UAA@XZ
+// FUNCTION: SHH360 0x8249f178 ?GetData@?$TControllerInterface@W4TType@TBreakTrait@ChunkSystem@@U23@@@QAAPAUTBreakTrait@ChunkSystem@@XZ
+// FUNCTION: SHH360 0x8249f180 ??0?$TSmoother@M@@QAA@M@Z
+// FUNCTION: SHH360 0x8249f190 ?Reset@?$TSmoother@M@@QAAXABM@Z
+// FUNCTION: SHH360 0x8249f1b0 ?SetSmoothTime@?$TSmoother@M@@QAAXM@Z
+// FUNCTION: SHH360 0x8249f1b8 ??0?$TScriptDefTemplate@UIWeapon@@@@QAA@PBD0IH@Z
+// FUNCTION: SHH360 0x8249f3a0 ?Length@?$TArray@PAUTWeaponComponentBase@@@@QBAHXZ
+// FUNCTION: SHH360 0x8249f420 ?Length@?$TArray@UTWeaponAnimationData@@@@QBAHXZ
+// FUNCTION: SHH360 0x8249f428 ??$Unlock@UTHavokAnimData@HavokAnimationAPI@@@TResourceManager@@QAA_NAAU?$TResource@UTHavokAnimData@HavokAnimationAPI@@@@_N@Z
+// FUNCTION: SHH360 0x8249f538 ?IsPtrType@?$type_utils@PAUTWeaponComponentBase@@@@SA_NXZ
+// FUNCTION: SHH360 0x8249f540 ?IsInGlobalHeap@?$type_utils@PAUTWeaponComponentBase@@@@SA_NPBUTWeaponComponentBase@@@Z
+// FUNCTION: SHH360 0x8249f548 ?Begin@?$TArray@I@@QBAPBIXZ
+// FUNCTION: SHH360 0x8249f550 ?End@?$TArray@I@@QBAPBIXZ
+// FUNCTION: SHH360 0x8249f568 ?Begin@?$TArray@PAUTWeaponComponentBase@@@@QAAPAPAUTWeaponComponentBase@@XZ
+// FUNCTION: SHH360 0x8249f570 ?End@?$TArray@PAUTWeaponComponentBase@@@@QAAPAPAUTWeaponComponentBase@@XZ
+// FUNCTION: SHH360 0x8249f698 ?Begin@?$TArray@UTWeaponAnimationData@@@@QAAPAUTWeaponAnimationData@@XZ
+// FUNCTION: SHH360 0x8249f6a0 ?End@?$TArray@UTWeaponAnimationData@@@@QAAPAUTWeaponAnimationData@@XZ
+// FUNCTION: SHH360 0x8249f740 ?Begin@?$TArray@PAUTFXHandle@@@@QAAPAPAUTFXHandle@@XZ
+// FUNCTION: SHH360 0x8249f748 ?Begin@?$TArray@UTShootRangeInformation@@@@QAAPAUTShootRangeInformation@@XZ
+// FUNCTION: SHH360 0x8249f8b0 ?Begin@?$TArray@UTAnimation@TWeaponXMLPreCacher@@@@QAAPAUTAnimation@TWeaponXMLPreCacher@@XZ
+// FUNCTION: SHH360 0x8249fa18 ??0TAnimation@TWeaponXMLPreCacher@@QAA@XZ
+// FUNCTION: SHH360 0x8249fa50 ??0TWeaponAnimationData@@QAA@XZ
+// FUNCTION: SHH360 0x8249fab8 ??$DestroyOpt@PAPAUTWeaponComponentBase@@@detail@opt@@YAXPAPAUTWeaponComponentBase@@0U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x8249fac0 ?Begin@?$TArray@PAUTFXHandle@@@@QBAPBQAUTFXHandle@@XZ
+// FUNCTION: SHH360 0x8249fac8 ?End@?$TArray@PAUTFXHandle@@@@QBAPBQAUTFXHandle@@XZ
+// FUNCTION: SHH360 0x8249fae0 ??$DestroyOpt@PAPAUTFXHandle@@@detail@opt@@YAXPAPAUTFXHandle@@0U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x8249fae8 ?Length@?$TArray@UTShootRangeInformation@@@@QBAHXZ
+// FUNCTION: SHH360 0x8249faf0 ?Begin@?$TArray@UTShootRangeInformation@@@@QBAPBUTShootRangeInformation@@XZ
+// FUNCTION: SHH360 0x8249faf8 ?End@?$TArray@UTShootRangeInformation@@@@QBAPBUTShootRangeInformation@@XZ
+// FUNCTION: SHH360 0x8249fb18 ??$DestroyOpt@PAUTShootRangeInformation@@@detail@opt@@YAXPAUTShootRangeInformation@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x8249fb20 ?Length@?$TArray@UTAnimation@TWeaponXMLPreCacher@@@@QBAHXZ
+// FUNCTION: SHH360 0x8249fb28 ??_GTWeaponAnimationData@@QAAPAXI@Z
+// FUNCTION: SHH360 0x8249fb78 ??0TAnimation@TWeaponXMLPreCacher@@QAA@ABU01@@Z
+// FUNCTION: SHH360 0x8249fba8 ??_GTAnimation@TWeaponXMLPreCacher@@QAAPAXI@Z
+// FUNCTION: SHH360 0x8249fbf8 ??$UninitializedCopyOpt@PAPAUTWeaponComponentBase@@PAPAU1@@detail@opt@@YAXPAPAUTWeaponComponentBase@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x8249fc20 ?Back@?$TArray@UTWeaponAnimationData@@@@QAAAAUTWeaponAnimationData@@XZ
+// FUNCTION: SHH360 0x8249fcb8 ??4TWeaponAnimationData@@QAAAAU0@ABU0@@Z
+// FUNCTION: SHH360 0x8249fd00 ??4TAnimation@TWeaponXMLPreCacher@@QAAAAU01@ABU01@@Z
+// FUNCTION: SHH360 0x8249fd30 ?IsPtrType@?$type_utils@UTWeaponAnimationData@@@@SA_NXZ
+// FUNCTION: SHH360 0x8249fd38 ?IsInGlobalHeap@?$type_utils@UTWeaponAnimationData@@@@SA_NABUTWeaponAnimationData@@@Z
+// FUNCTION: SHH360 0x8249fd40 ?IsPtrType@?$type_utils@PAUTFXHandle@@@@SA_NXZ
+// FUNCTION: SHH360 0x8249fd48 ?IsInGlobalHeap@?$type_utils@PAUTFXHandle@@@@SA_NPBUTFXHandle@@@Z
+// FUNCTION: SHH360 0x8249fd50 ?IsPtrType@?$type_utils@UTShootRangeInformation@@@@SA_NXZ
+// FUNCTION: SHH360 0x8249fd58 ?IsInGlobalHeap@?$type_utils@UTShootRangeInformation@@@@SA_NABUTShootRangeInformation@@@Z
+// FUNCTION: SHH360 0x8249fd60 ?IsPtrType@?$type_utils@UTAnimation@TWeaponXMLPreCacher@@@@SA_NXZ
+// FUNCTION: SHH360 0x8249fd68 ?IsInGlobalHeap@?$type_utils@UTAnimation@TWeaponXMLPreCacher@@@@SA_NABUTAnimation@TWeaponXMLPreCacher@@@Z
+// FUNCTION: SHH360 0x8249fd70 ??$MoveOpt@PAUTWeaponComponentBase@@@detail@opt@@YAXPAPAUTWeaponComponentBase@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x8249fe10 ??$Serialize@UIWeapon@@@TXMLPropertyTextStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUIWeapon@@AAUTArchive@@@Z
+// FUNCTION: SHH360 0x8249fe28 ??$Serialize@UIWeapon@@@TXMLPropertyBinaryStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUIWeapon@@AAUTArchive@@@Z
+// FUNCTION: SHH360 0x8249fe40 ??$Serialize@UIWeapon@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAUIWeapon@@AAUTArchive@@@Z
+// FUNCTION: SHH360 0x8249fe80 ??$Serialize@UTWeaponXMLPreCacher@@@TXMLPropertyTextStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTWeaponXMLPreCacher@@AAUTArchive@@@Z
+// FUNCTION: SHH360 0x8249fe98 ??$UninitializedCopyOpt@PAPAUTFXHandle@@PAPAU1@@detail@opt@@YAXPAPAUTFXHandle@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x8249fec0 ??$MoveOpt@PAUTFXHandle@@@detail@opt@@YAXPAPAUTFXHandle@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x8249fee0 ??$Deserialize@UIWeapon@@@TXMLPropertyBinaryStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUIWeapon@@PBUTXMLPropNodeLink@@@Z
+// FUNCTION: SHH360 0x8249fef8 ??$Deserialize@UIWeapon@@@TXMLPropertyTextStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAUIWeapon@@PBUTXMLPropNodeLink@@@Z
+// FUNCTION: SHH360 0x8249ff10 ??$Deserialize@UIWeapon@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAUIWeapon@@PBUTXMLPropNodeLink@@@Z
+// FUNCTION: SHH360 0x8249ff28 ??$Deserialize@UTWeaponXMLPreCacher@@@TXMLPropertyBinaryStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTWeaponXMLPreCacher@@PBUTXMLPropNodeLink@@@Z
+// FUNCTION: SHH360 0x8249ff40 ??$Deserialize@UTWeaponXMLPreCacher@@@TXMLPropertyTextStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTWeaponXMLPreCacher@@PBUTXMLPropNodeLink@@@Z
+// FUNCTION: SHH360 0x8249ff58 ??$Deserialize@UTWeaponXMLPreCacher@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTWeaponXMLPreCacher@@PBUTXMLPropNodeLink@@@Z
+// FUNCTION: SHH360 0x8249ff70 ??$placement_new@UTWeaponAnimationData@@U1@@@YAPAUTWeaponAnimationData@@PAXABU0@@Z
+// FUNCTION: SHH360 0x8249ffa8 ??$placement_new@UTShootRangeInformation@@U1@@@YAPAUTShootRangeInformation@@PAXABU0@@Z
+// FUNCTION: SHH360 0x8249ffd8 ??$placement_new@UTAnimation@TWeaponXMLPreCacher@@U12@@@YAPAUTAnimation@TWeaponXMLPreCacher@@PAXABU01@@Z
+// FUNCTION: SHH360 0x824a0028 ?GetRTTI@TBreakChunkTrait@ChunkSystem@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x824a00c0 ?GetRTTI@TWeaponComponentBase@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x824a0b70 ??0TSoundEmitterParams@@QAA@ABU0@@Z
+// FUNCTION: SHH360 0x824a1240 ??A?$TArray@PAUTWeaponComponentBase@@@@QAAAAPAUTWeaponComponentBase@@H@Z
+// FUNCTION: SHH360 0x824a1248 ??A?$TArray@PAUTWeaponComponentBase@@@@QBAABQAUTWeaponComponentBase@@H@Z
+// FUNCTION: SHH360 0x824a1250 ?IsEmpty@?$TArray@UTWeaponAnimationData@@@@QBA_NXZ
+// FUNCTION: SHH360 0x824a1270 ??A?$TArray@UTWeaponAnimationData@@@@QAAAAUTWeaponAnimationData@@H@Z
+// FUNCTION: SHH360 0x824a12e8 ??$Destroy@PAPAUTWeaponComponentBase@@@opt@@YAXPAPAUTWeaponComponentBase@@0@Z
+// FUNCTION: SHH360 0x824a12f0 ?End@?$TArray@PAUTFXHandle@@@@QAAPAPAUTFXHandle@@XZ
+// FUNCTION: SHH360 0x824a1308 ??$Destroy@PAPAUTFXHandle@@@opt@@YAXPAPAUTFXHandle@@0@Z
+// FUNCTION: SHH360 0x824a1310 ?End@?$TArray@UTShootRangeInformation@@@@QAAPAUTShootRangeInformation@@XZ
+// FUNCTION: SHH360 0x824a1330 ??$Destroy@PAUTShootRangeInformation@@@opt@@YAXPAUTShootRangeInformation@@0@Z
+// FUNCTION: SHH360 0x824a1338 ?End@?$TArray@UTAnimation@TWeaponXMLPreCacher@@@@QAAPAUTAnimation@TWeaponXMLPreCacher@@XZ
+// FUNCTION: SHH360 0x824a1630 ??$UninitializedCopy@PAPAUTWeaponComponentBase@@PAPAU1@@opt@@YAXPAPAUTWeaponComponentBase@@00@Z
+// FUNCTION: SHH360 0x824a1658 ??$DestroyOpt@PAUTWeaponAnimationData@@@detail@opt@@YAXPAUTWeaponAnimationData@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x824a16a8 ??A?$TArray@UTAnimation@TWeaponXMLPreCacher@@@@QAAAAUTAnimation@TWeaponXMLPreCacher@@H@Z
+// FUNCTION: SHH360 0x824a16b0 ??$DestroyOpt@PAUTAnimation@TWeaponXMLPreCacher@@@detail@opt@@YAXPAUTAnimation@TWeaponXMLPreCacher@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x824a17a8 ??$Move@PAPAUTWeaponComponentBase@@PAPAU1@@opt@@YAXPAPAUTWeaponComponentBase@@00@Z
+// FUNCTION: SHH360 0x824a17c8 ?Back@?$TArray@UTAnimation@TWeaponXMLPreCacher@@@@QAAAAUTAnimation@TWeaponXMLPreCacher@@XZ
+// FUNCTION: SHH360 0x824a1880 ??$UninitializedCopy@PAPAUTFXHandle@@PAPAU1@@opt@@YAXPAPAUTFXHandle@@00@Z
+// FUNCTION: SHH360 0x824a18a8 ??$Move@PAPAUTFXHandle@@PAPAU1@@opt@@YAXPAPAUTFXHandle@@00@Z
+// FUNCTION: SHH360 0x824a1990 ??$UninitializedCopyOpt@PAUTWeaponAnimationData@@PAU1@@detail@opt@@YAXPAUTWeaponAnimationData@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x824a19d8 ??$MoveOpt@PAUTWeaponAnimationData@@PAU1@@detail@opt@@YAXPAUTWeaponAnimationData@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x824a1a40 ??$UninitializedCopyOpt@PAUTShootRangeInformation@@PAU1@@detail@opt@@YAXPAUTShootRangeInformation@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x824a1a80 ??$MoveOpt@PAUTShootRangeInformation@@PAU1@@detail@opt@@YAXPAUTShootRangeInformation@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x824a1ac0 ??$Deserialize@UIWeapon@@@TXMLPropertyTextStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUIWeapon@@PBUTXMLPropNodeLink@@@Z
+// FUNCTION: SHH360 0x824a1b30 ??$UninitializedCopyOpt@PAUTAnimation@TWeaponXMLPreCacher@@PAU12@@detail@opt@@YAXPAUTAnimation@TWeaponXMLPreCacher@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x824a1cc8 ?GetRTTIName@TWeaponComponentAmmo@@SAPBDXZ
+// FUNCTION: SHH360 0x824a1d38 ?GetRTTI@TWeaponComponentAmmo@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x824a1ee8 ?GetRTTIName@TWeaponComponentEquip@@SAPBDXZ
+// FUNCTION: SHH360 0x824a1f58 ?GetRTTI@TWeaponComponentEquip@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x824a20f8 ?GetRTTIName@TWeaponComponentPack@@SAPBDXZ
+// FUNCTION: SHH360 0x824a2168 ?GetRTTI@TWeaponComponentPack@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x824a2320 ?GetRTTIName@TWeaponComponentPickup@@SAPBDXZ
+// FUNCTION: SHH360 0x824a2390 ?GetRTTI@TWeaponComponentPickup@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x824a2578 ?GetRTTIName@TWeaponComponentOmniLight@@SAPBDXZ
+// FUNCTION: SHH360 0x824a25e8 ?GetRTTI@TWeaponComponentOmniLight@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x824a2720 ??0TWeaponComponentAttach@@QAA@ABU0@@Z
+// FUNCTION: SHH360 0x824a2790 ?GetRTTIName@TWeaponComponentAttach@@SAPBDXZ
+// FUNCTION: SHH360 0x824a2800 ?GetRTTI@TWeaponComponentAttach@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x824a52f8 ??$UninitializedCopy@PAUTWeaponAnimationData@@PAU1@@opt@@YAXPAUTWeaponAnimationData@@00@Z
+// FUNCTION: SHH360 0x824a54b0 ??$UninitializedCopy@PAUTShootRangeInformation@@PAU1@@opt@@YAXPAUTShootRangeInformation@@00@Z
+// FUNCTION: SHH360 0x824a54f8 ??$Move@PAUTShootRangeInformation@@PAU1@@opt@@YAXPAUTShootRangeInformation@@00@Z
+// FUNCTION: SHH360 0x824a56c0 ??$Move@PAUTAnimation@TWeaponXMLPreCacher@@PAU12@@opt@@YAXPAUTAnimation@TWeaponXMLPreCacher@@00@Z
+// FUNCTION: SHH360 0x824a6218 ?Reserve@?$TArray@PAUTFXHandle@@@@QAAXH@Z
+// FUNCTION: SHH360 0x824a6e68 ?SetNewTarget@?$TSmoother@M@@QAAXABM@Z
+// FUNCTION: SHH360 0x824a79a0 ?Reserve@?$TArray@UTWeaponAnimationData@@@@QAAXH@Z
+// FUNCTION: SHH360 0x824a79f8 ?Reserve@?$TArray@UTShootRangeInformation@@@@QAAXH@Z
+// FUNCTION: SHH360 0x824a7b80 ?Reserve@?$TArray@UTAnimation@TWeaponXMLPreCacher@@@@QAAXH@Z
+// FUNCTION: SHH360 0x824a8940 ?AddAndGet@?$TArray@UTWeaponAnimationData@@@@QAAAAUTWeaponAnimationData@@ABU2@@Z
+// FUNCTION: SHH360 0x824a8c28 ?AddAndGet@?$TArray@UTAnimation@TWeaponXMLPreCacher@@@@QAAAAUTAnimation@TWeaponXMLPreCacher@@ABU23@@Z
+// FUNCTION: SHH360 0x824a8df8 ?GetRTTIName@TWeaponComponentMelee@@SAPBDXZ
+// FUNCTION: SHH360 0x824a8e68 ?GetRTTI@TWeaponComponentMelee@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x824a9eb0 ??$XML_SerializationDelegate@UTAnimation@TWeaponXMLPreCacher@@@@YAXAAUTAnimation@TWeaponXMLPreCacher@@AAUTXMLPropertyFormatter@@@Z
+// FUNCTION: SHH360 0x824a9eb8 ??$XML_SerializationDelegate@UTWeaponAnimationData@@@@YAXAAUTWeaponAnimationData@@AAUTXMLPropertyFormatter@@@Z
+// FUNCTION: SHH360 0x824aa0a0 ?GetRTTIName@TWeaponComponentShoot@@SAPBDXZ
+// FUNCTION: SHH360 0x824aa110 ?GetRTTI@TWeaponComponentShoot@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x824aa300 ?GetRTTIName@TWeaponComponentShootAuto@@SAPBDXZ
+// FUNCTION: SHH360 0x824aa370 ?GetRTTI@TWeaponComponentShootAuto@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x824aa548 ?GetRTTIName@TWeaponComponentShootBurst@@SAPBDXZ
+// FUNCTION: SHH360 0x824aa5b8 ?GetRTTI@TWeaponComponentShootBurst@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x824ab360 ??$XML_ElementList@UTAnimation@TWeaponXMLPreCacher@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTAnimation@TWeaponXMLPreCacher@@@@H@Z
+// FUNCTION: SHH360 0x824ab8b8 ??$XML_ElementList@UTWeaponAnimationData@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTWeaponAnimationData@@@@H@Z
+// FUNCTION: SHH360 0x824ac3c8 ??$Serialize@UTWeaponXMLPreCacher@@@TXMLPropertyBinaryStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTWeaponXMLPreCacher@@AAUTArchive@@@Z
+// FUNCTION: SHH360 0x824ac4a8 ??$Serialize@UTWeaponXMLPreCacher@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTWeaponXMLPreCacher@@AAUTArchive@@@Z
+// FUNCTION: SHH360 0x824ac4b0 ??$Deserialize@UTWeaponXMLPreCacher@@@TXMLPropertyTextStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTWeaponXMLPreCacher@@PBUTXMLPropNodeLink@@@Z

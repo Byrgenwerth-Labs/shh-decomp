@@ -384,3 +384,22 @@ template void TArray<TCamComBulletCamMode::TDeathCamPos*>::Erase(TCamComBulletCa
 // FUNCTION: SHH 0x10d03660 ??$XML_ElementInstanceList@UTDeathCamPos@TCamComBulletCamMode@@UTDeathCamPositionController@@@TXMLPropertyBinaryStreamWriter@@QAEXAAUTXMLPropertyFormatter@@ABUTDeathCamPositionController@@AAU?$TArray@PAUTDeathCamPos@TCamComBulletCamMode@@@@H@Z // FUNCTION: SHH360 0x82a5e668
 
 // FUNCTION: SHH 0x10d021e0 static ValidateName
+
+// FUNCTION: SHH360 0x82a5cb40 ?Set@TCameraPFF@@QAAXABUTVector@@0M@Z
+// FUNCTION: SHH360 0x82a5cb78 ?Tick@TCameraInterpPFF@@QAAXM@Z
+// FUNCTION: SHH360 0x82a5cb88 ??0TDeathCamPositionController@@QAA@PAUTCamComBulletCamMode@@@Z
+// FUNCTION: SHH360 0x82a5cd30 ?Length@?$TArray@PAUTDeathCamPos@TCamComBulletCamMode@@@@QBAHXZ
+// FUNCTION: SHH360 0x82a5cd38 ?Begin@?$TArray@PAUTDeathCamPos@TCamComBulletCamMode@@@@QAAPAPAUTDeathCamPos@TCamComBulletCamMode@@XZ
+// FUNCTION: SHH360 0x82a5cd40 ?End@?$TArray@PAUTDeathCamPos@TCamComBulletCamMode@@@@QAAPAPAUTDeathCamPos@TCamComBulletCamMode@@XZ
+// FUNCTION: SHH360 0x82a5cde0 ??$DestroyOpt@PAPAUTDeathCamPos@TCamComBulletCamMode@@@detail@opt@@YAXPAPAUTDeathCamPos@TCamComBulletCamMode@@0U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82a5cde8 ?IsPtrType@?$type_utils@PAUTDeathCamPos@TCamComBulletCamMode@@@@SA_NXZ
+// FUNCTION: SHH360 0x82a5cdf0 ?IsInGlobalHeap@?$type_utils@PAUTDeathCamPos@TCamComBulletCamMode@@@@SA_NPBUTDeathCamPos@TCamComBulletCamMode@@@Z
+// FUNCTION: SHH360 0x82a5ce20 ??$UninitializedCopyOpt@PAPAUTDeathCamPos@TCamComBulletCamMode@@PAPAU12@@detail@opt@@YAXPAPAUTDeathCamPos@TCamComBulletCamMode@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82a5ce48 ??$MoveOpt@PAUTDeathCamPos@TCamComBulletCamMode@@@detail@opt@@YAXPAPAUTDeathCamPos@TCamComBulletCamMode@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82a5cf70 ??A?$TArray@PAUTDeathCamPos@TCamComBulletCamMode@@@@QAAAAPAUTDeathCamPos@TCamComBulletCamMode@@H@Z
+// FUNCTION: SHH360 0x82a5cfe8 ??$Destroy@PAPAUTDeathCamPos@TCamComBulletCamMode@@@opt@@YAXPAPAUTDeathCamPos@TCamComBulletCamMode@@0@Z
+// FUNCTION: SHH360 0x82a5cff0 ??$UninitializedCopy@PAPAUTDeathCamPos@TCamComBulletCamMode@@PAPAU12@@opt@@YAXPAPAUTDeathCamPos@TCamComBulletCamMode@@00@Z
+// FUNCTION: SHH360 0x82a5d0c0 ??$Move@PAPAUTDeathCamPos@TCamComBulletCamMode@@PAPAU12@@opt@@YAXPAPAUTDeathCamPos@TCamComBulletCamMode@@00@Z
+// FUNCTION: SHH360 0x82a5dd58 ?GetRTTIName@TCamComBulletCamMode@@SAPBDXZ
+// FUNCTION: SHH360 0x82a5dd90 ?GetRTTI@TCamComBulletCamMode@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82a5dec8 ??1TCamComBulletCamMode@@UAA@XZ

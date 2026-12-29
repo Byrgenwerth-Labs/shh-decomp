@@ -1526,3 +1526,28 @@ template void TArray<_UI::TUINonLocalizedTextScreenItem*>::Erase(_UI::TUINonLoca
 
 // GLOBAL: SHH 0x11deb89f
 bool _UI::TUIStartScreenScript::m_bYoungAlexUnlocked = false;
+
+// FUNCTION: SHH360 0x82ae3340 ??0TSessionDateTime@Sessions@@QAA@XZ
+// FUNCTION: SHH360 0x82ae3360 ?GetPersistentData@TSilentHillPersistentDataManager@@QBAPBEXZ
+// FUNCTION: SHH360 0x82ae3368 ?GetCurrentSlotIndex@TSilentHillSaveGameData@Sessions@@QBAHXZ
+// FUNCTION: SHH360 0x82ae3370 ?GetCurrentDeviceId@TSilentHillLoadSaveInterface@Sessions@@QBAHXZ
+// FUNCTION: SHH360 0x82ae3380 ?ResetCurrentDeviceId@TSilentHillLoadSaveInterface@Sessions@@QAAXXZ
+// FUNCTION: SHH360 0x82ae3390 ?StartScreenSignIn@TSilentHillLoadSaveInterface@Sessions@@QAAXXZ
+// FUNCTION: SHH360 0x82ae33a0 ?GetGameData@TSilentHillLoadSaveInterface@Sessions@@QBAPAUTSilentHillSaveGameData@2@XZ
+// FUNCTION: SHH360 0x82ae34f8 ?GetRTTIName@TUISaveGameScript@_UI@@SAPBDXZ
+// FUNCTION: SHH360 0x82ae3f40 ??0?$TArray@PAUTUINonLocalizedTextScreenItem@_UI@@@@QAA@XZ
+// FUNCTION: SHH360 0x82ae3fb8 ?Length@?$TArray@PAUTUINonLocalizedTextScreenItem@_UI@@@@QBAHXZ
+// FUNCTION: SHH360 0x82ae3fc0 ?IsPtrType@?$type_utils@PAUTUINonLocalizedTextScreenItem@_UI@@@@SA_NXZ
+// FUNCTION: SHH360 0x82ae3fc8 ?IsInGlobalHeap@?$type_utils@PAUTUINonLocalizedTextScreenItem@_UI@@@@SA_NPBUTUINonLocalizedTextScreenItem@_UI@@@Z
+// FUNCTION: SHH360 0x82ae3fd0 ?Begin@?$TArray@PAUTUINonLocalizedTextScreenItem@_UI@@@@QAAPAPAUTUINonLocalizedTextScreenItem@_UI@@XZ
+// FUNCTION: SHH360 0x82ae3fd8 ?End@?$TArray@PAUTUINonLocalizedTextScreenItem@_UI@@@@QAAPAPAUTUINonLocalizedTextScreenItem@_UI@@XZ
+// FUNCTION: SHH360 0x82ae40a0 ??$DestroyOpt@PAPAUTUINonLocalizedTextScreenItem@_UI@@@detail@opt@@YAXPAPAUTUINonLocalizedTextScreenItem@_UI@@0U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82ae40a8 ??$UninitializedCopyOpt@PAPAUTUINonLocalizedTextScreenItem@_UI@@PAPAU12@@detail@opt@@YAXPAPAUTUINonLocalizedTextScreenItem@_UI@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82ae40d0 ??$MoveOpt@PAUTUINonLocalizedTextScreenItem@_UI@@@detail@opt@@YAXPAPAUTUINonLocalizedTextScreenItem@_UI@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82ae40f0 ?GetRTTI@TUISaveGameScript@_UI@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82ae4c28 ??A?$TArray@PAUTUINonLocalizedTextScreenItem@_UI@@@@QAAAAPAUTUINonLocalizedTextScreenItem@_UI@@H@Z
+// FUNCTION: SHH360 0x82ae4c30 ??$Destroy@PAPAUTUINonLocalizedTextScreenItem@_UI@@@opt@@YAXPAPAUTUINonLocalizedTextScreenItem@_UI@@0@Z
+// FUNCTION: SHH360 0x82ae4c38 ??$UninitializedCopy@PAPAUTUINonLocalizedTextScreenItem@_UI@@PAPAU12@@opt@@YAXPAPAUTUINonLocalizedTextScreenItem@_UI@@00@Z
+// FUNCTION: SHH360 0x82ae4d08 ??$Move@PAPAUTUINonLocalizedTextScreenItem@_UI@@PAPAU12@@opt@@YAXPAPAUTUINonLocalizedTextScreenItem@_UI@@00@Z
+// FUNCTION: SHH360 0x82ae6140 ?GetRTTIName@TUIStartScreenScript@_UI@@SAPBDXZ
+// FUNCTION: SHH360 0x82ae6160 ?GetRTTI@TUIStartScreenScript@_UI@@SA?AUTTypeInfoPrim@@XZ

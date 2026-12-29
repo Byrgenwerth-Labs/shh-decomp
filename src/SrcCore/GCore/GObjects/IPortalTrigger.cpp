@@ -353,10 +353,34 @@ template TProperty_GroupList<TSectorPortalEntry>* rtti_cast<TProperty_GroupList<
 // FUNCTION: SHH 0x102b6270 ??0TSectorPortalEntry@@QAE@ABU0@@Z // FUNCTION: SHH360 0x82392d58
 // FUNCTION: SHH 0x102b66c0 ??$UninitializedCopy@PAUTSectorPortalEntry@@PAU1@@opt@@YAXPAUTSectorPortalEntry@@00@Z // FUNCTION: SHH360 0x823934e8
 // FUNCTION: SHH 0x102b6780 ??$MoveOpt@PAUTSectorPortalEntry@@PAU1@@detail@opt@@YAXPAUTSectorPortalEntry@@00U?$IsPODTag@$0A@@01@@Z // FUNCTION: SHH360 0x82392fe0
-// FUNCTION: SHH 0x102b6870 ?CreateInstance@?$TScriptDefTemplate@UIPortalTrigger@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x823929e8
+// FUNCTION: SHH 0x102b6870 ?CreateInstance@?$TScriptDefTemplate@UIPortalTrigger@@@@UAEPAUIInstance@@XZ // FUNCTION: SHH360 0x823929e8
 // FUNCTION: SHH 0x102b69f0 ?GetTypeInfo@?$TScriptDefTemplate@UIPortalTrigger@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82392ec0
-// FUNCTION: SHH 0x102b6a20 ?CreateDefaultInstance@?$TScriptDefTemplate@UIPortalTrigger@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82393eb8
+// FUNCTION: SHH 0x102b6a20 ?CreateDefaultInstance@?$TScriptDefTemplate@UIPortalTrigger@@@@MAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82393eb8
 // FUNCTION: SHH 0x102b6bc0 ??_E?$TScriptDefTemplate@UIPortalTrigger@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82392ac0
 
 // FUNCTION: SHH 0x102b4a30 ??_EIPortalTrigger@@UAEPAXI@Z // FUNCTION: SHH360 0x82394590
 // FUNCTION: SHH 0x102b4ee0 ??$Prop_AddGrpList__@UTSectorPortalEntry@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTSectorPortalEntry@@@@FG0H@Z // STUB: SHH360 0x82394d28
+
+// FUNCTION: SHH360 0x823928f8 ??1?$TScriptDefTemplate@UIPortalTrigger@@@@UAA@XZ
+// FUNCTION: SHH360 0x82392990 ??0?$TScriptDefTemplate@UIPortalTrigger@@@@QAA@PBD0IH@Z
+// FUNCTION: SHH360 0x823929d8 ?GetRTTIName@IPortalTrigger@@SAPBDXZ
+// FUNCTION: SHH360 0x82392b88 ?Length@?$TArray@UTSectorPortalEntry@@@@QBAHXZ
+// FUNCTION: SHH360 0x82392b90 ?Begin@?$TArray@UTSectorPortalEntry@@@@QAAPAUTSectorPortalEntry@@XZ
+// FUNCTION: SHH360 0x82392b98 ?End@?$TArray@UTSectorPortalEntry@@@@QAAPAUTSectorPortalEntry@@XZ
+// FUNCTION: SHH360 0x82392dd8 ??_GTSectorPortalEntry@@QAAPAXI@Z
+// FUNCTION: SHH360 0x82392e38 ?IsPtrType@?$type_utils@UTSectorPortalEntry@@@@SA_NXZ
+// FUNCTION: SHH360 0x82392e40 ?IsInGlobalHeap@?$type_utils@UTSectorPortalEntry@@@@SA_NABUTSectorPortalEntry@@@Z
+// FUNCTION: SHH360 0x82392e70 ??$placement_new@UTSectorPortalEntry@@U1@@@YAPAUTSectorPortalEntry@@PAXABU0@@Z
+// FUNCTION: SHH360 0x82392e88 ?GetRTTI@IPortalTrigger@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82392ef8 ??A?$TArray@UTSectorPortalEntry@@@@QAAAAUTSectorPortalEntry@@H@Z
+// FUNCTION: SHH360 0x82392f00 ??$DestroyOpt@PAUTSectorPortalEntry@@@detail@opt@@YAXPAUTSectorPortalEntry@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82392f58 ??$UninitializedCopyOpt@PAUTSectorPortalEntry@@PAU1@@detail@opt@@YAXPAUTSectorPortalEntry@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82393518 ??$Move@PAUTSectorPortalEntry@@PAU1@@opt@@YAXPAUTSectorPortalEntry@@00@Z
+// FUNCTION: SHH360 0x82393fb0 ??1?$TPropertyTemplateBase@U?$TProperty_GroupList@UTSectorPortalEntry@@@@UTSectorPortalEntry@@UTProperty_GroupInterface@@PAU2@@@UAA@XZ
+// FUNCTION: SHH360 0x82394008 ??0?$TPropertyTemplateBase@U?$TProperty_GroupList@UTSectorPortalEntry@@@@UTSectorPortalEntry@@UTProperty_GroupInterface@@PAU2@@@QAA@XZ
+// FUNCTION: SHH360 0x82394220 ?GetRTTIName@?$TProperty_GroupList@UTSectorPortalEntry@@@@SAPBDXZ
+// FUNCTION: SHH360 0x823942b0 ?GetRTTI@?$TProperty_GroupList@UTSectorPortalEntry@@@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82394650 ??0?$TProperty_GroupList@UTSectorPortalEntry@@@@QAA@PBDH@Z
+// FUNCTION: SHH360 0x82394ab8 ??0?$TProperty_GroupList@UTSectorPortalEntry@@@@QAA@XZ
+// FUNCTION: SHH360 0x82395188 ??$Prop_AddGrpList_@UTSectorPortalEntry@@@TScriptDef@@QAAPAUTProperty@@PBDAAU?$TArray@UTSectorPortalEntry@@@@FG0H@Z
+// FUNCTION: SHH360 0x82392968 ?SlayEd_QueryDrawSpriteID@IPortalTrigger@@QAAPBDXZ

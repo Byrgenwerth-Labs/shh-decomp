@@ -111,3 +111,10 @@ template THash<int>::iterator::iterator(THash<int> const*);
 template THash<int>::iterator& THash<int>::iterator::operator++();
 template void THash<int>::Clear();
 template void THash<int>::FreeNode(THash<int>::THashNode*);
+
+// FUNCTION: SHH360 0x82584830 ?second@iterator@?$THash@H@@QBAAAHXZ
+// FUNCTION: SHH360 0x82584840 ??9iterator@?$THash@H@@QBA_NU01@@Z
+// FUNCTION: SHH360 0x82584870 ??0iterator@?$THash@H@@QAA@ABU01@@Z
+// FUNCTION: SHH360 0x82584a90 ??0iterator@?$THash@H@@QAA@PBU1@PAUTHashNode@1@H@Z
+// FUNCTION: SHH360 0x82584dc0 ?Purge@?$THash@H@@QAAXXZ
+// FUNCTION: SHH360 0x82584e40 ?end@?$THash@H@@QBA?AUiterator@1@XZ

@@ -927,3 +927,17 @@ void ICharacter::RenderSetup(const TGTickParams& params) // FUNCTION: SHH 0x1057
 // FUNCTION: SHH 0x1057ee80 ?Allocate@?$TArray@UTFadeSequence@ICharacter@@@@CAPAUTFadeSequence@ICharacter@@H@Z // Needs a retail caller with access to the protected TFadeSequence type. // FUNCTION: SHH360 0x82573140
 
 inline TActiveProfilerGuard::~TActiveProfilerGuard() { m_pCharacter->m_profile->End(m_type); } // FUNCTION: SHH 0x1057e730 // FUNCTION: SHH360 0x82573040
+
+// FUNCTION: SHH360 0x82572fc8 ?SetTranslation@TMatrix4@@QAAXABUTVector@@@Z
+// FUNCTION: SHH360 0x82572fe0 ?GetHeadTrackEnabled@TGameFacialAnimation@@QAAAA_NXZ
+// FUNCTION: SHH360 0x82572fe8 ?Get_SightFOV@TAIAttributes@@QBAMXZ
+// FUNCTION: SHH360 0x82572ff0 ?Get_SightFOVVertical@TAIAttributes@@QBAMXZ
+// FUNCTION: SHH360 0x82572ff8 ??0TActiveProfilerGuard@@QAA@PAUICharacter@@W4EActiveCharacterProfiler@@@Z
+// FUNCTION: SHH360 0x82573130 ?IsPtrType@?$type_utils@UTFadeSequence@ICharacter@@@@SA_NXZ
+// FUNCTION: SHH360 0x82573138 ?IsInGlobalHeap@?$type_utils@UTFadeSequence@ICharacter@@@@SA_NABUTFadeSequence@ICharacter@@@Z
+// FUNCTION: SHH360 0x82573170 ??$placement_new@UTFadeSequence@ICharacter@@U12@@@YAPAUTFadeSequence@ICharacter@@PAXABU01@@Z
+// FUNCTION: SHH360 0x82573530 ??$UninitializedCopyOpt@PAUTFadeSequence@ICharacter@@PAU12@@detail@opt@@YAXPAUTFadeSequence@ICharacter@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82573578 ??$MoveOpt@PAUTFadeSequence@ICharacter@@PAU12@@detail@opt@@YAXPAUTFadeSequence@ICharacter@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x825735c0 ?GetProspect@TTargetFinder@@QBAPBUTGTargetProspect@@IH@Z
+// FUNCTION: SHH360 0x825739e8 ??$UninitializedCopy@PAUTFadeSequence@ICharacter@@PAU12@@opt@@YAXPAUTFadeSequence@ICharacter@@00@Z
+// FUNCTION: SHH360 0x82573a38 ??$Move@PAUTFadeSequence@ICharacter@@PAU12@@opt@@YAXPAUTFadeSequence@ICharacter@@00@Z

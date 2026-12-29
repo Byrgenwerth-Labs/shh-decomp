@@ -45,7 +45,11 @@ protected:
 public:
 	IGroundFogControl();
 	virtual ~IGroundFogControl();
+#ifdef _XBOX
+	void SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList);
+#else
 	virtual void SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList);
+#endif
 	virtual void Prop_Serialize();
 	virtual bool Init();
 	virtual void InitInLevel();

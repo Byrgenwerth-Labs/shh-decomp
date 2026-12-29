@@ -192,3 +192,16 @@ template TPoseInformation* TArray<TPoseInformation>::Allocate(int);
 
 // FUNCTION: SHH 0x10714f90 ??$UninitializedCopy@PAUTPoseInformation@@PAU1@@opt@@YAXPAUTPoseInformation@@00@Z // FUNCTION: SHH360 0x8268ff68
 // FUNCTION: SHH 0x10715050 ??$Move@PAUTPoseInformation@@PAU1@@opt@@YAXPAUTPoseInformation@@00@Z // FUNCTION: SHH360 0x8268ff98
+
+// FUNCTION: SHH360 0x8268f608 ??0TPoseInformation@@QAA@XZ
+// FUNCTION: SHH360 0x8268f688 ?Length@?$TArray@UTPoseInformation@@@@QBAHXZ
+// FUNCTION: SHH360 0x8268f690 ?Begin@?$TArray@UTPoseInformation@@@@QAAPAUTPoseInformation@@XZ
+// FUNCTION: SHH360 0x8268f698 ?End@?$TArray@UTPoseInformation@@@@QAAPAUTPoseInformation@@XZ
+// FUNCTION: SHH360 0x8268f760 ??$DestroyOpt@PAUTPoseInformation@@@detail@opt@@YAXPAUTPoseInformation@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x8268f768 ??A?$TArray@UTPoseInformation@@@@QAAAAUTPoseInformation@@H@Z
+// FUNCTION: SHH360 0x8268f770 ??0TPoseInformation@@QAA@ABU0@@Z
+// FUNCTION: SHH360 0x8268f7d8 ??$Destroy@PAUTPoseInformation@@@opt@@YAXPAUTPoseInformation@@0@Z
+// FUNCTION: SHH360 0x8268f7e0 ??$placement_new@UTPoseInformation@@U1@@@YAPAUTPoseInformation@@PAXABU0@@Z
+// FUNCTION: SHH360 0x8268fe38 ??$UninitializedCopyOpt@PAUTPoseInformation@@PAU1@@detail@opt@@YAXPAUTPoseInformation@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x8268fed0 ??$MoveOpt@PAUTPoseInformation@@PAU1@@detail@opt@@YAXPAUTPoseInformation@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82690470 ?Reserve@?$TArray@UTPoseInformation@@@@QAAXH@Z

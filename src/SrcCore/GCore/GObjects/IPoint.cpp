@@ -426,9 +426,9 @@ void IPointSpawnPlayer::Prop_Serialize() // FUNCTION: SHH 0x1046d800 // FUNCTION
 // FUNCTION: SHH 0x1046ead0 ?OnHeapReset@?$TArray@PAUIPointWarp@@@@UAEXXZ // FUNCTION: SHH360 0x824c1580
 // FUNCTION: SHH 0x1046eb90 ??_G?$TArray@PAUIPointWarp@@@@UAEPAXI@Z // FUNCTION: SHH360 0x824c15e8
 // FUNCTION: SHH 0x1046f170 ?At@?$TArray@PAUIPointWarp@@@@QAEAAPAUIPointWarp@@H@Z // FUNCTION: SHH360 0x824c0ac0
-// FUNCTION: SHH 0x1046f4f0 ?CreateInstance@?$TScriptDefTemplate@UIPoint@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x824c04c8
+// FUNCTION: SHH 0x1046f4f0 ?CreateInstance@?$TScriptDefTemplate@UIPoint@@@@UAEPAUIInstance@@XZ // FUNCTION: SHH360 0x824c04c8
 // FUNCTION: SHH 0x1046f670 ?GetTypeInfo@?$TScriptDefTemplate@UIPoint@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x824c0cc0
-// FUNCTION: SHH 0x1046fc30 ?CreateInstance@?$TScriptDefTemplate@UIPointSpawnPlayer@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x824c0820
+// FUNCTION: SHH 0x1046fc30 ?CreateInstance@?$TScriptDefTemplate@UIPointSpawnPlayer@@@@UAEPAUIInstance@@XZ // FUNCTION: SHH360 0x824c0820
 // FUNCTION: SHH 0x1046fdb0 ?GetTypeInfo@?$TScriptDefTemplate@UIPointSpawnPlayer@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x824c0d30
 template void TArray<TLightEffectInfo>::Clear();
 template TArray<IPointWarp*>::~TArray();
@@ -457,15 +457,15 @@ template void TArray<IPointWarp::TWarpData>::MoveToNewBuffer();
 template void TArray<IPointWarp::TWarpData>::SetAllocLength(int);
 // FUNCTION: SHH 0x1046f4a0 ?Allocate@?$TArray@UTWarpData@IPointWarp@@@@CAPAUTWarpData@IPointWarp@@H@Z // FUNCTION: SHH360 0x824c0b50
 template IPointWarp::TWarpData* TArray<IPointWarp::TWarpData>::Allocate(int);
-// FUNCTION: SHH 0x1046f6a0 ?CreateDefaultInstance@?$TScriptDefTemplate@UIPoint@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x824c05a0
+// FUNCTION: SHH 0x1046f6a0 ?CreateDefaultInstance@?$TScriptDefTemplate@UIPoint@@@@MAEPAUIInstance@@XZ // FUNCTION: SHH360 0x824c05a0
 template IInstance* TScriptDefTemplate<IPoint>::CreateDefaultInstance();
-// FUNCTION: SHH 0x1046f890 ?CreateInstance@?$TScriptDefTemplate@UIPointWarp@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x824c0700
+// FUNCTION: SHH 0x1046f890 ?CreateInstance@?$TScriptDefTemplate@UIPointWarp@@@@UAEPAUIInstance@@XZ // FUNCTION: SHH360 0x824c0700
 template IInstance* TScriptDefTemplate<IPointWarp>::CreateInstance();
 // FUNCTION: SHH 0x1046fa10 ?GetTypeInfo@?$TScriptDefTemplate@UIPointWarp@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x824c0cf8
 template TTypeInfoPrim TScriptDefTemplate<IPointWarp>::GetTypeInfo();
-// FUNCTION: SHH 0x1046fa40 ?CreateDefaultInstance@?$TScriptDefTemplate@UIPointWarp@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x824c1eb0
+// FUNCTION: SHH 0x1046fa40 ?CreateDefaultInstance@?$TScriptDefTemplate@UIPointWarp@@@@MAEPAUIInstance@@XZ // FUNCTION: SHH360 0x824c1eb0
 template IInstance* TScriptDefTemplate<IPointWarp>::CreateDefaultInstance();
-// FUNCTION: SHH 0x1046fde0 ?CreateDefaultInstance@?$TScriptDefTemplate@UIPointSpawnPlayer@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x824c1fa8
+// FUNCTION: SHH 0x1046fde0 ?CreateDefaultInstance@?$TScriptDefTemplate@UIPointSpawnPlayer@@@@MAEPAUIInstance@@XZ // FUNCTION: SHH360 0x824c1fa8
 template IInstance* TScriptDefTemplate<IPointSpawnPlayer>::CreateDefaultInstance();
 // FUNCTION: SHH 0x1046ebd0 ?Insert@?$TArray@UTWarpData@IPointWarp@@@@QAEPAUTWarpData@IPointWarp@@PAU23@ABU23@@Z // FUNCTION: SHH360 0x824c2440
 template IPointWarp::TWarpData* TArray<IPointWarp::TWarpData>::Insert(IPointWarp::TWarpData*, IPointWarp::TWarpData const&);

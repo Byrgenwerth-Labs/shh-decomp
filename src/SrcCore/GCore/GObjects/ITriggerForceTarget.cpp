@@ -140,3 +140,7 @@ void ITriggerForceTarget::Tick(const TGTickParams& params) // FUNCTION: SHH 0x10
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x106d45a0 ??_EITriggerForceTarget@@UAEPAXI@Z // FUNCTION: SHH360 0x82664d80
 // FUNCTION: SHH 0x106d4980 ??_E?$TScriptDefTemplate@UITriggerForceTarget@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82664800
+
+// FUNCTION: SHH360 0x82664650 ??1?$TScriptDefTemplate@UITriggerForceTarget@@@@UAA@XZ
+// FUNCTION: SHH360 0x826646e0 ??0?$TScriptDefTemplate@UITriggerForceTarget@@@@QAA@PBD0IH@Z
+// FUNCTION: SHH360 0x82664de0 ?SlayEd_QueryDrawInfo@ITriggerForceTarget@@QAAXAAU?$TArray@PAUTInstRenderData@@@@@Z

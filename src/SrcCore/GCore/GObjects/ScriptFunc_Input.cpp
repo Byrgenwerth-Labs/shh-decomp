@@ -1166,3 +1166,9 @@ bool scripting::TScriptCharacter::Command_MouseMovingRight() // FUNCTION: SHH 0x
 // FUNCTION: SHH 0x105c1370 ??0TRumbleSawToothUp@@QAE@XZ // Retail body remains to be reconstructed. // STUB: SHH360 0x825a4370
 // FUNCTION: SHH 0x105c13f0 ??0TRumbleSawToothDown@@QAE@XZ // Retail body remains to be reconstructed. // STUB: SHH360 0x825a43c8
 // FUNCTION: SHH 0x105c1470 ??0TRumbleSine@@QAE@XZ // Retail body remains to be reconstructed. // STUB: SHH360 0x825a4420
+
+// FUNCTION: SHH360 0x825a2160 ?ControlX@TAI@@QBAMXZ
+// FUNCTION: SHH360 0x825a2168 ?ControlZ@TAI@@QBAMXZ
+// FUNCTION: SHH360 0x825a2170 ?RightStickX@TAI@@QBAMXZ
+// FUNCTION: SHH360 0x825a2178 ?RightStickZ@TAI@@QBAMXZ
+// FUNCTION: SHH360 0x825a3108 ??0TRumbleConstant@@QAA@XZ

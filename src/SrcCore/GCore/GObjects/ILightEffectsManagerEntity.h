@@ -155,9 +155,15 @@ struct ILightEffectsManager : public IEntity
 	TArray<TLightEffectInstance> m_dLightEffectInstances;
 	TArray<TLensFlareStripped> m_dLensFlares;
 	ILightEffectsManager(); // ilighteffectsmanager.cpp:717
+#ifdef _XBOX
+	void SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList);
+	void SlayEd_Init();
+	int SlayEd_Tick(float fElapsed);
+#else
 	virtual void SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList); // ilighteffectsmanager.cpp:724
 	virtual void SlayEd_Init(); // ilighteffectsmanager.cpp:753
 	virtual int SlayEd_Tick(float fElapsed); // ilighteffectsmanager.cpp:772
+#endif
 	virtual void Prop_Serialize(); // ilighteffectsmanager.cpp:854
 	virtual bool Init(); // ilighteffectsmanager.cpp:794
 	virtual void InitInLevel(); // ilighteffectsmanager.cpp:820
@@ -172,7 +178,11 @@ struct ILightEffectsManager : public IEntity
 	virtual void DeleteInstance(const unsigned int& instanceID); // ilighteffectsmanager.cpp:1138
 	virtual TLightEffectInstance* GetInstance(const unsigned int& instanceID); // ilighteffectsmanager.cpp:1121
 	virtual TLightEffectTemplate* GetTemplate(const char* pszTemplateName); // ilighteffectsmanager.cpp:1108
+#ifdef _XBOX
+	bool SlayEd_BorrowData(IObject* pObject);
+#else
 	virtual bool SlayEd_BorrowData(IObject* pObject); // ilighteffectsmanager.cpp:1294
+#endif
 };
 
 #endif

@@ -104,3 +104,6 @@ void TCamComAnchor::GetDebugStrings(TArray<TColorString>& dStrings) // FUNCTION:
 // FUNCTION: SHH 0x10cfbaf0 ??_ETCamComAnchor@@UAEPAXI@Z // Body requires reconstruction.  // FUNCTION: SHH360 0x82a58cc8
 
 // FUNCTION: SHH 0x10cfb6e0 static ValidateName
+
+// FUNCTION: SHH360 0x82a58b00 ?GetRTTIName@TCamComAnchor@@SAPBDXZ
+// FUNCTION: SHH360 0x82a58b38 ?GetRTTI@TCamComAnchor@@SA?AUTTypeInfoPrim@@XZ

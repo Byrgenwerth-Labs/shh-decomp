@@ -11,14 +11,14 @@
 #include "../../SrcCore/GCore/GObjects/GO.h"
 #include <limits.h>
 #include "StdSimple.h"
-INSTANCE_IMPLEMENT(IInvestigationPuzzle_BlockSlider, IInvestigationPuzzleController) // FUNCTION: SHH 0x10e767d0 // FUNCTION: SHH 0x10e767e0 // FUNCTION: SHH 0x10e767f0 // FUNCTION: SHH 0x10e76800 // FUNCTION: SHH 0x10e76810 // FUNCTION: SHH360 0x82b5eb38 // FUNCTION: SHH360 0x82b5eb48 // STUB: SHH360 0x82b5eb58 // FUNCTION: SHH360 0x82b5eb60 // FUNCTION: SHH360 0x82b5eb70
+INSTANCE_IMPLEMENT(IInvestigationPuzzle_BlockSlider, IInvestigationPuzzleController) // FUNCTION: SHH 0x10e767d0 // FUNCTION: SHH 0x10e767e0 // FUNCTION: SHH 0x10e767f0 // FUNCTION: SHH 0x10e76800 // FUNCTION: SHH 0x10e76810 // FUNCTION: SHH360 0x82b5eb38 // FUNCTION: SHH360 0x82b5eb48 // FUNCTION: SHH360 0x82b5eb58 // FUNCTION: SHH360 0x82b5eb60 // FUNCTION: SHH360 0x82b5eb70
 #include "SHV_ISilentHillGuiManager.h"
 #include "SHV_IInvestigationFocus.h"
 #include "SHV_IInvestigation.h"
 #include "../../SrcCore/GCore/MouseCursor.h"
 #include "../../SrcCore/GCore/GObjects/CommandManager.h"
 #include "../../Slayer/StdGlobal/StdGlobalParams.h"
-IInvestigationPuzzle_BlockSlider::~IInvestigationPuzzle_BlockSlider() // FUNCTION: SHH 0x10e76850 // STUB: SHH360 0x82b5eba0
+IInvestigationPuzzle_BlockSlider::~IInvestigationPuzzle_BlockSlider() // FUNCTION: SHH 0x10e76850 // FUNCTION: SHH360 0x82b5eba0
 {
 	delete m_pXMLData;
 	m_pXMLData = 0;
@@ -895,7 +895,7 @@ bool IInvestigationPuzzle_BlockSlider::TestForSolution() // FUNCTION: SHH 0x10e7
 	return GetPuzzleControllerData()->TestForSolution();
 }
 
-void IInvestigationPuzzle_BlockSlider::End() // FUNCTION: SHH 0x10e77c10 // STUB: SHH360 0x82b5ecf0
+void IInvestigationPuzzle_BlockSlider::End() // FUNCTION: SHH 0x10e77c10 // FUNCTION: SHH360 0x82b5ecf0
 {
 	Parent::End();
 	SendAllTriggers();
@@ -907,7 +907,7 @@ void IInvestigationPuzzle_BlockSlider::SlayEd_QueryDrawInfo(TArray<TInstRenderDa
 	TGO::RunningEngine();
 }
 
-IInvestigationPuzzle_BlockSlider::IInvestigationPuzzle_BlockSlider() : pMovingPiece(0), m_nDisplayState(0) // FUNCTION: SHH 0x10e78ec0 // STUB: SHH360 0x82b641e8
+IInvestigationPuzzle_BlockSlider::IInvestigationPuzzle_BlockSlider() : pMovingPiece(0), m_nDisplayState(0) // FUNCTION: SHH 0x10e78ec0 // FUNCTION: SHH360 0x82b641e8
 {
 	m_pXMLData = new TXMLBlockSliderPuzzleControllerData();
 	m_puzzleXMLFile.Set("CoffinPuzzle");
@@ -1144,7 +1144,7 @@ void TBlockSliderDebugInfo::DrawDebugInfo() // FUNCTION: SHH 0x10e7af00 // STUB:
 	}
 }
 
-void IInvestigationPuzzle_BlockSlider::MovePiece(TXMLBlockSliderPiece* pPiece, const TXML2DGridLocation& to) // FUNCTION: SHH 0x10e78690 // STUB: SHH360 0x82b5f9c0
+void IInvestigationPuzzle_BlockSlider::MovePiece(TXMLBlockSliderPiece* pPiece, const TXML2DGridLocation& to) // FUNCTION: SHH 0x10e78690 // FUNCTION: SHH360 0x82b5f9c0
 {
 	pMovingPiece = pPiece;
 	TMatrix4 fromMat(pPiece->m_renderMatrix * GetPuzzleControllerData()->GetFocusPointGrid().GetFocusPointRef(pPiece->m_location)->GetFocusPoint()->Mtx_GetWorld());
@@ -1158,6 +1158,7 @@ void IInvestigationPuzzle_BlockSlider::MovePiece(TXMLBlockSliderPiece* pPiece, c
 		GetPuzzleControllerData()->m_SndMove.Set3DPosition(fromMat);
 		GetPuzzleControllerData()->m_SndMove.Play();
 	}
+#ifndef _XBOX
 	if (!IStandard->base.pIF->pDynamicParams->inputstream || static_cast<IMouseCursor*>(IMouseCursor::GetSingleton())->IsCursorEnabled())
 	{
 		TVector worldPos(pMovingPiece->m_pMesh->m_pModel->GetWorldTransform().rl);
@@ -1169,6 +1170,7 @@ void IInvestigationPuzzle_BlockSlider::MovePiece(TXMLBlockSliderPiece* pPiece, c
 		m_pDraggedMesh = pMovingPiece->m_pMesh;
 		static_cast<IMouseCursor*>(IMouseCursor::GetSingleton())->LockCursor(true);
 	}
+#endif
 }
 
 TXMLBlockSliderPiece* TXMLBlockSliderPuzzleControllerData::CanMovePiece(const TXML2DGridLocation& from, const TXML2DGridLocation& to) // FUNCTION: SHH 0x10e7a800 // FUNCTION: SHH360 0x82b61690
@@ -1196,9 +1198,10 @@ TXMLBlockSliderPiece* TXMLBlockSliderPuzzleControllerData::CanMovePiece(const TX
 
 const unsigned char COMMAND_MOUSE_LEFT_CLICK = 79; // g_rgpszCommands[79]
 
-void IInvestigationPuzzle_BlockSlider::Tick(const TGTickParams& params) // FUNCTION: SHH 0x10e76920 // STUB: SHH360 0x82b63810
+void IInvestigationPuzzle_BlockSlider::Tick(const TGTickParams& params) // FUNCTION: SHH 0x10e76920 // FUNCTION: SHH360 0x82b63810
 {
 	IInvestigationPuzzleController::Tick(params);
+#ifndef _XBOX
 	if (!static_cast<unsigned char>(IStandard->base.pIF->pDynamicParams->inputstream) || static_cast<IMouseCursor*>(IMouseCursor::GetSingleton())->IsCursorEnabled())
 	{
 		const TCommandState& mouseClick = static_cast<TCommandManager*>(TCommandManager::GetSingleton())->GetCommandState(static_cast<unsigned char>(IStandard->base.pIF->pDynamicParams->inputstream), COMMAND_MOUSE_LEFT_CLICK, false, 0);
@@ -1210,6 +1213,7 @@ void IInvestigationPuzzle_BlockSlider::Tick(const TGTickParams& params) // FUNCT
 		if (!mouseClick.m_Info.m_on && !AMeshIsMoving())
 			static_cast<IMouseCursor*>(IMouseCursor::GetSingleton())->LockCursor(false);
 	}
+#endif
 	ProcessPieceMovement(params.elapsed);
 	HighlightPiece(params);
 	DisplayActions();
@@ -1256,7 +1260,7 @@ void IInvestigationPuzzle_BlockSlider::DisplayActions() // FUNCTION: SHH 0x10e76
 	}
 }
 
-void IInvestigationPuzzle_BlockSlider::HighlightPiece(const TGTickParams& params) // FUNCTION: SHH 0x10e76aa0 // STUB: SHH360 0x82b60ad8
+void IInvestigationPuzzle_BlockSlider::HighlightPiece(const TGTickParams& params) // FUNCTION: SHH 0x10e76aa0 // FUNCTION: SHH360 0x82b60ad8
 {
 	if (!IsThisControllerActive())
 		return;
@@ -1361,8 +1365,9 @@ bool IInvestigationPuzzle_BlockSlider::IsCursorInBounds(IInvestigationFocusPoint
 	return false;
 }
 
-void IInvestigationPuzzle_BlockSlider::ProcessPieceMovement(float elapsed) // FUNCTION: SHH 0x10e78a60 // STUB: SHH360 0x82b63330
+void IInvestigationPuzzle_BlockSlider::ProcessPieceMovement(float elapsed) // FUNCTION: SHH 0x10e78a60 // FUNCTION: SHH360 0x82b63330
 {
+#ifndef _XBOX
 	if ((!static_cast<unsigned char>(IStandard->base.pIF->pDynamicParams->inputstream) || static_cast<IMouseCursor*>(IMouseCursor::GetSingleton())->IsCursorEnabled()) && GetPuzzleControllerData()->m_lastPosition.IsValidLocation())
 	{
 		TVector meshPos = m_pDraggedMesh->m_pModel->GetWorldTransform().GetTranslation();
@@ -1372,6 +1377,7 @@ void IInvestigationPuzzle_BlockSlider::ProcessPieceMovement(float elapsed) // FU
 		cursorPos = screenPos + m_cursorOffset;
 		static_cast<IMouseCursor*>(IMouseCursor::GetSingleton())->SetCursorPosScreenSpace(cursorPos.x, cursorPos.y);
 	}
+#endif
 
 	if (GetPuzzleControllerData()->m_lastPosition.IsValidLocation() && !AMeshIsMoving())
 	{
@@ -1495,9 +1501,9 @@ template void TArray<TMXLFocusPointBlock>::Add<TMXLFocusPointBlock const*>(TMXLF
 // FUNCTION: SHH 0x10e80310 ??4TXMLBlockSliderPiece@@QAEAAU0@ABU0@@Z // FUNCTION: SHH360 0x82b64980
 
 // FUNCTION: SHH 0x10e7c670 ??_EIInvestigationPuzzle_BlockSlider@@UAEPAXI@Z // FUNCTION: SHH360 0x82b5ec40
-// FUNCTION: SHH 0x10e80cd0 ?CreateInstance@?$TScriptDefTemplate@UIInvestigationPuzzle_BlockSlider@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x82b5f1d0
+// FUNCTION: SHH 0x10e80cd0 ?CreateInstance@?$TScriptDefTemplate@UIInvestigationPuzzle_BlockSlider@@@@UAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82b5f1d0
 // FUNCTION: SHH 0x10e80e50 ?GetTypeInfo@?$TScriptDefTemplate@UIInvestigationPuzzle_BlockSlider@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82b5fa98
-// FUNCTION: SHH 0x10e80e80 ?CreateDefaultInstance@?$TScriptDefTemplate@UIInvestigationPuzzle_BlockSlider@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82b643e8
+// FUNCTION: SHH 0x10e80e80 ?CreateDefaultInstance@?$TScriptDefTemplate@UIInvestigationPuzzle_BlockSlider@@@@MAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82b643e8
 // FUNCTION: SHH 0x10e81020 ??_G?$TScriptDefTemplate@UIInvestigationPuzzle_BlockSlider@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82b5f2a8
 // FUNCTION: SHH 0x10e7cc40 ??_GIInvestigationPuzzleController@@UAEPAXI@Z // Base-class deleting destructor emitted by the inline constructor.
 // FUNCTION: SHH 0x10e7d750 ??0?$TArray@UTMeshMovementData@IInvestigationPuzzleController@@@@QAE@XZ
@@ -1533,3 +1539,56 @@ template void TArray<IInvestigationPuzzleController::TMeshFadeData>::OnHeapReset
 // FUNCTION: SHH 0x10e7c810 ??_GTBlockSliderMessageDoneMoving@@UAEPAXI@Z // FUNCTION: SHH360 0x82b5f978
 // FUNCTION: SHH 0x10e7c850 ??0TPuzzleControllerMessage@@QAE@XZ
 // FUNCTION: SHH 0x10e7b0d0 static ValidateName
+
+// FUNCTION: SHH360 0x82b5ea90 ?IsValidLocation@TXML2DGridLocation@@QBA_NXZ
+// FUNCTION: SHH360 0x82b5eab8 ?SetInvalidLocation@TXML2DGridLocation@@QAAXXZ
+// FUNCTION: SHH360 0x82b5eac8 ?GetUpperLeft@TMXLFocusPointBlock@@QBAABUTXML2DGridLocation@@XZ
+// FUNCTION: SHH360 0x82b5ead0 ?GetLowerRight@TMXLFocusPointBlock@@QBAABUTXML2DGridLocation@@XZ
+// FUNCTION: SHH360 0x82b5ead8 ?GetGridXSize@TXMLFocusPointGrid@@QAAHXZ
+// FUNCTION: SHH360 0x82b5eae0 ?GetGridYSize@TXMLFocusPointGrid@@QAAHXZ
+// FUNCTION: SHH360 0x82b5eae8 ?GetFocusPointRefs@TXMLFocusPointGrid@@QBAABU?$TArray@UTXMLFocusPointref@@@@XZ
+// FUNCTION: SHH360 0x82b5eaf0 ?GetFocusPointBlock@TXMLFocusPointGrid@@QAAABU?$TArray@UTMXLFocusPointBlock@@@@XZ
+// FUNCTION: SHH360 0x82b5eaf8 ?GetLocation@IInvestigationFocusState@@QAAABUTXML2DGridLocation@@XZ
+// FUNCTION: SHH360 0x82b5eb00 ?GetFocusPointGrid@TXMLPuzzleControllerData@@QAAAAUTXMLFocusPointGrid@@XZ
+// FUNCTION: SHH360 0x82b5eb08 ?SetFocusPointType@TXMLPuzzleControllerData@@QAAXW4EFocusPointTypes@@@Z
+// FUNCTION: SHH360 0x82b5eb10 ?GetRenderMatrix@TXMLBlockSliderPiece@@QAAAAUTMatrix4@@XZ
+// FUNCTION: SHH360 0x82b5eb18 ?GetPuzzleControllerData@IInvestigationPuzzle_BlockSlider@@IAAPAUTXMLBlockSliderPuzzleControllerData@@XZ
+// FUNCTION: SHH360 0x82b5eb20 ??0TXMLPuzzleControllerDebugInfo@@QAA@XZ
+// FUNCTION: SHH360 0x82b5eb30 ??1?$TScriptDefTemplate@UIInvestigationPuzzle_BlockSlider@@@@UAA@XZ
+// FUNCTION: SHH360 0x82b5ec18 ?GetRTTIName@IInvestigationPuzzle_BlockSlider@@SAPBDXZ
+// FUNCTION: SHH360 0x82b5f188 ??0?$TScriptDefTemplate@UIInvestigationPuzzle_BlockSlider@@@@QAA@PBD0IH@Z
+// FUNCTION: SHH360 0x82b5f3e8 ??0?$IInstancePtr@UIInvestigation@@@@QAA@ABU0@@Z
+// FUNCTION: SHH360 0x82b5f470 ?Length@?$TArray@UTXMLBlockSliderPiece@@@@QBAHXZ
+// FUNCTION: SHH360 0x82b5f588 ?Begin@?$TArray@UTXMLBlockSliderPiece@@@@QAAPAUTXMLBlockSliderPiece@@XZ
+// FUNCTION: SHH360 0x82b5f590 ?End@?$TArray@UTXMLBlockSliderPiece@@@@QAAPAUTXMLBlockSliderPiece@@XZ
+// FUNCTION: SHH360 0x82b5f630 ??$XML_SerializationDelegate@UTXMLFocusPointGrid@@@@YAXAAUTXMLFocusPointGrid@@AAUTXMLPropertyFormatter@@@Z
+// FUNCTION: SHH360 0x82b5f638 ?Back@?$TArray@UTXMLBlockSliderPiece@@@@QAAAAUTXMLBlockSliderPiece@@XZ
+// FUNCTION: SHH360 0x82b5f648 ?IsPtrType@?$type_utils@UTXMLBlockSliderPiece@@@@SA_NXZ
+// FUNCTION: SHH360 0x82b5f650 ?IsInGlobalHeap@?$type_utils@UTXMLBlockSliderPiece@@@@SA_NABUTXMLBlockSliderPiece@@@Z
+// FUNCTION: SHH360 0x82b5f680 ?Begin@?$TArray@UTXMLFocusPointref@@@@QBAPBUTXMLFocusPointref@@XZ
+// FUNCTION: SHH360 0x82b5f6a0 ?Begin@?$TArray@UTMXLFocusPointBlock@@@@QBAPBUTMXLFocusPointBlock@@XZ
+// FUNCTION: SHH360 0x82b5f6a8 ?End@?$TArray@UTMXLFocusPointBlock@@@@QBAPBUTMXLFocusPointBlock@@XZ
+// FUNCTION: SHH360 0x82b5f6c0 ?AMeshIsMoving@IInvestigationPuzzleController@@QAA_NXZ
+// FUNCTION: SHH360 0x82b5f6f0 ?GetRTTI@IInvestigationPuzzle_BlockSlider@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82b5f828 ??0TBlockSliderDebugInfo@@QAA@PAUIInvestigationPuzzle_BlockSlider@@@Z
+// FUNCTION: SHH360 0x82b5f848 ??0TBlockSliderMessageDoneMoving@@QAA@XZ
+// FUNCTION: SHH360 0x82b5fad0 ??A?$TArray@UTXMLFocusPointref@@@@QBAABUTXMLFocusPointref@@H@Z
+// FUNCTION: SHH360 0x82b5fad8 ??A?$TArray@UTMXLFocusPointBlock@@@@QBAABUTMXLFocusPointBlock@@H@Z
+// FUNCTION: SHH360 0x82b5fae0 ??A?$TArray@UTXMLBlockSliderPiece@@@@QAAAAUTXMLBlockSliderPiece@@H@Z
+// FUNCTION: SHH360 0x82b5fbc8 ??$XML_Element@UTXMLFocusPointGrid@@@TXMLPropertyTextStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTXMLFocusPointGrid@@11@Z
+// FUNCTION: SHH360 0x82b5fc20 ??$XML_Element@UTXMLFocusPointGrid@@@TXMLPropertyBinaryStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTXMLFocusPointGrid@@11@Z
+// FUNCTION: SHH360 0x82b5fc28 ??$XML_Element@UTXMLFocusPointGrid@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTXMLFocusPointGrid@@11@Z
+// FUNCTION: SHH360 0x82b62280 ??0TXMLPuzzleControllerData@@QAA@XZ
+// FUNCTION: SHH360 0x82b63508 ??$XML_Element@UTRGBA@@@TXMLPropertyTextStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTRGBA@@11@Z
+// FUNCTION: SHH360 0x82b63560 ??$XML_Element@UTRGBA@@@TXMLPropertyBinaryStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTRGBA@@11@Z
+// FUNCTION: SHH360 0x82b63718 ??$XML_Element@UTRGBA@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTRGBA@@11@Z
+// FUNCTION: SHH360 0x82b63720 ??_GTXMLBlockSliderPiece@@QAAPAXI@Z
+// FUNCTION: SHH360 0x82b63990 ??$DestroyOpt@PAUTXMLBlockSliderPiece@@@detail@opt@@YAXPAUTXMLBlockSliderPiece@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82b63bc8 ??$XML_SerializationDelegate@UTXMLBlockSliderPiece@@@@YAXAAUTXMLBlockSliderPiece@@AAUTXMLPropertyFormatter@@@Z
+// FUNCTION: SHH360 0x82b63fc0 ??$XML_ElementList@UTXMLBlockSliderPiece@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTXMLBlockSliderPiece@@@@H@Z
+// FUNCTION: SHH360 0x82b64aa8 ??$placement_new@UTXMLBlockSliderPiece@@U1@@@YAPAUTXMLBlockSliderPiece@@PAXABU0@@Z
+// FUNCTION: SHH360 0x82b64b90 ??$UninitializedCopyOpt@PAUTXMLBlockSliderPiece@@PAU1@@detail@opt@@YAXPAUTXMLBlockSliderPiece@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82b64cd8 ??$Move@PAUTXMLBlockSliderPiece@@PAU1@@opt@@YAXPAUTXMLBlockSliderPiece@@00@Z
+// FUNCTION: SHH360 0x82b65000 ?Reserve@?$TArray@UTXMLBlockSliderPiece@@@@QAAXH@Z
+// FUNCTION: SHH360 0x82b65218 ?AddAndGet@?$TArray@UTXMLBlockSliderPiece@@@@QAAAAUTXMLBlockSliderPiece@@ABU2@@Z
+// FUNCTION: SHH360 0x82b5ed58 ?SlayEd_Init@IInvestigationPuzzle_BlockSlider@@QAAXXZ

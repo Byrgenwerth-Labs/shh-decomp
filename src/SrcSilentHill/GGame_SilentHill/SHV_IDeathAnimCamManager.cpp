@@ -222,9 +222,9 @@ bool IDeathCamAnimManager::PlayAppropriateCam(ICharacter* pCharacter) // FUNCTIO
 // FUNCTION: SHH 0x10d348c0 ?SetAllocLength@?$TArray@UTAvailableCamera@TDeathCamSpecification@@@@QAEXH@Z // FUNCTION: SHH360 0x82a80a88
 // FUNCTION: SHH 0x10d34af0 ?Allocate@?$TArray@UTAvailableCamera@TDeathCamSpecification@@@@CAPAUTAvailableCamera@TDeathCamSpecification@@H@Z // FUNCTION: SHH360 0x82a7f710
 // FUNCTION: SHH 0x10d34b40 ?Erase@?$TArray@UTAvailableCamera@TDeathCamSpecification@@@@QAEXPAUTAvailableCamera@TDeathCamSpecification@@0@Z // FUNCTION: SHH360 0x82a7f8d0
-// FUNCTION: SHH 0x10d34c40 ?CreateInstance@?$TScriptDefTemplate@UIDeathCamAnimManager@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x82a7f528
+// FUNCTION: SHH 0x10d34c40 ?CreateInstance@?$TScriptDefTemplate@UIDeathCamAnimManager@@@@UAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82a7f528
 // FUNCTION: SHH 0x10d34dc0 ?GetTypeInfo@?$TScriptDefTemplate@UIDeathCamAnimManager@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82a7f870
-// FUNCTION: SHH 0x10d34df0 ?CreateDefaultInstance@?$TScriptDefTemplate@UIDeathCamAnimManager@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82a808f0
+// FUNCTION: SHH 0x10d34df0 ?CreateDefaultInstance@?$TScriptDefTemplate@UIDeathCamAnimManager@@@@MAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82a808f0
 // FUNCTION: SHH 0x10d34f90 ??_E?$TScriptDefTemplate@UIDeathCamAnimManager@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82a7f600
 
 template int TArray<TDeathCamSpecification::TAvailableCamera>::Add(const TDeathCamSpecification::TAvailableCamera&);
@@ -233,3 +233,26 @@ template void TArray<TDeathCamSpecification::TAvailableCamera>::MoveToNewBuffer(
 template void TArray<TDeathCamSpecification::TAvailableCamera>::SetAllocLength(int);
 template TDeathCamSpecification::TAvailableCamera* TArray<TDeathCamSpecification::TAvailableCamera>::Allocate(int);
 template void TArray<TDeathCamSpecification::TAvailableCamera>::Erase(TDeathCamSpecification::TAvailableCamera*, TDeathCamSpecification::TAvailableCamera*);
+
+// FUNCTION: SHH360 0x82a7f410 ??0TAvailableCamera@TDeathCamSpecification@@QAA@PBD@Z
+// FUNCTION: SHH360 0x82a7f420 ??1?$TScriptDefTemplate@UIDeathCamAnimManager@@@@UAA@XZ
+// FUNCTION: SHH360 0x82a7f4d0 ??0?$TScriptDefTemplate@UIDeathCamAnimManager@@@@QAA@PBD0IH@Z
+// FUNCTION: SHH360 0x82a7f518 ?GetRTTIName@IDeathCamAnimManager@@SAPBDXZ
+// FUNCTION: SHH360 0x82a7f650 ?Length@?$TArray@UTAvailableCamera@TDeathCamSpecification@@@@QBAHXZ
+// FUNCTION: SHH360 0x82a7f658 ?Begin@?$TArray@UTAvailableCamera@TDeathCamSpecification@@@@QAAPAUTAvailableCamera@TDeathCamSpecification@@XZ
+// FUNCTION: SHH360 0x82a7f660 ?End@?$TArray@UTAvailableCamera@TDeathCamSpecification@@@@QAAPAUTAvailableCamera@TDeathCamSpecification@@XZ
+// FUNCTION: SHH360 0x82a7f6f0 ?Begin@?$TArray@PAUTDeathCamSpecification@@@@QAAPAPAUTDeathCamSpecification@@XZ
+// FUNCTION: SHH360 0x82a7f6f8 ?IsPtrType@?$type_utils@UTAvailableCamera@TDeathCamSpecification@@@@SA_NXZ
+// FUNCTION: SHH360 0x82a7f700 ?IsInGlobalHeap@?$type_utils@UTAvailableCamera@TDeathCamSpecification@@@@SA_NABUTAvailableCamera@TDeathCamSpecification@@@Z
+// FUNCTION: SHH360 0x82a7f708 ?Length@?$TArray@PAUTDeathCamSpecification@@@@QBAHXZ
+// FUNCTION: SHH360 0x82a7f738 ??$DestroyOpt@PAUTAvailableCamera@TDeathCamSpecification@@@detail@opt@@YAXPAUTAvailableCamera@TDeathCamSpecification@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82a7f740 ??$DestroyOpt@PAPAUTDeathCamSpecification@@@detail@opt@@YAXPAPAUTDeathCamSpecification@@0U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82a7f748 ??$placement_new@UTAvailableCamera@TDeathCamSpecification@@U12@@@YAPAUTAvailableCamera@TDeathCamSpecification@@PAXABU01@@Z
+// FUNCTION: SHH360 0x82a7f770 ?GetRTTI@IDeathCamAnimManager@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82a7f8a8 ?End@?$TArray@PAUTDeathCamSpecification@@@@QAAPAPAUTDeathCamSpecification@@XZ
+// FUNCTION: SHH360 0x82a7f8c0 ??$Destroy@PAUTAvailableCamera@TDeathCamSpecification@@@opt@@YAXPAUTAvailableCamera@TDeathCamSpecification@@0@Z
+// FUNCTION: SHH360 0x82a7f8c8 ??$Destroy@PAPAUTDeathCamSpecification@@@opt@@YAXPAPAUTDeathCamSpecification@@0@Z
+// FUNCTION: SHH360 0x82a7f980 ??$UninitializedCopyOpt@PAUTAvailableCamera@TDeathCamSpecification@@PAU12@@detail@opt@@YAXPAUTAvailableCamera@TDeathCamSpecification@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82a7f9b8 ??$MoveOpt@PAUTAvailableCamera@TDeathCamSpecification@@PAU12@@detail@opt@@YAXPAUTAvailableCamera@TDeathCamSpecification@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82a805d0 ??$UninitializedCopy@PAUTAvailableCamera@TDeathCamSpecification@@PAU12@@opt@@YAXPAUTAvailableCamera@TDeathCamSpecification@@00@Z
+// FUNCTION: SHH360 0x82a80610 ??$Move@PAUTAvailableCamera@TDeathCamSpecification@@PAU12@@opt@@YAXPAUTAvailableCamera@TDeathCamSpecification@@00@Z

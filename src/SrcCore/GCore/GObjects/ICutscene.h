@@ -43,7 +43,11 @@ public:
 	virtual void Prop_Serialize();
 	virtual bool Cine_IsEventTypeSupported(int nType) { return false; } // FUNCTION: SHH 0x10761540 // FUNCTION: SHH360 0x826c9890
 	virtual bool Init();
+#ifdef _XBOX
+	void SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList);
+#else
 	virtual void SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList);
+#endif
 	virtual void Tick(const TGTickParams& params);
 	virtual void Trigger();
 	virtual void UnTrigger();

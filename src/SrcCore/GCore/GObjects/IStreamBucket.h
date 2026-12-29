@@ -16,7 +16,11 @@ struct IStreamBucket : public IEntity
 	bool m_triggered; /* +0x220 */
 	float m_bucketSize; /* +0x224 */
 	int m_index; /* +0x228 */
+#ifdef _XBOX
+	void SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList);
+#else
 	virtual void SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList);
+#endif
 }; // sizeof 0x230 (X360: 0x220)
 
 #endif

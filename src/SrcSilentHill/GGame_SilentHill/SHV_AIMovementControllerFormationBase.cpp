@@ -1263,3 +1263,23 @@ template TAIMovementControllerFormationBase::TFormationSector& TArray<TAIMovemen
 template TAIMovementControllerFormationBase::TFormationSector const& TArray<TAIMovementControllerFormationBase::TFormationSector>::At(int)const ;
 // FUNCTION: SHH 0x10e0bf90 ??_E?$TArray@UTFormationSector@TAIMovementControllerFormationBase@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82b14ac0
 // FUNCTION: SHH 0x10e0bba0 ??0TFormationSector@TAIMovementControllerFormationBase@@QAE@ABU01@@Z // FUNCTION: SHH360 0x82b13e58
+
+// FUNCTION: SHH360 0x82b135d8 ?IsSet@TFormationSector@TAIMovementControllerFormationBase@@QAA_NI@Z
+// FUNCTION: SHH360 0x82b135f0 ?IsActive@TAIMovementControllerFormationBase@@QAA_NXZ
+// FUNCTION: SHH360 0x82b135f8 ?GetFormationLeader@TAIMovementControllerFormationBase@@QBAIXZ
+// FUNCTION: SHH360 0x82b13600 ?IsPausingForStragglers@TAIMovementControllerFormationBase@@QBA_NXZ
+// FUNCTION: SHH360 0x82b13630 ?GetConfiguration@TAIMovementControllerFormationBase@@QAAAAU?$TArray@UTFormationSector@TAIMovementControllerFormationBase@@@@XZ
+// FUNCTION: SHH360 0x82b13648 ?GetFormationAlignmentMatrix@TAIMovementControllerFormationBase@@IBAABUTMatrix4@@I@Z
+// FUNCTION: SHH360 0x82b13650 ?AllowFormationsDuringTask@IAIHint@@QBA_NXZ
+// FUNCTION: SHH360 0x82b13660 ?IsQueueing@TAIMovementControllerAvoidCharacters@@QAA_NXZ
+// FUNCTION: SHH360 0x82b13668 ??0TSortRef_NearestToPoint@TAIMovementControllerFormationBase@@QAA@XZ
+// FUNCTION: SHH360 0x82b13678 ??0TScriptData_FormationAllowQuery@@QAA@XZ
+// FUNCTION: SHH360 0x82b13728 ?Length@?$TArray@UTFormationSector@TAIMovementControllerFormationBase@@@@QBAHXZ
+// FUNCTION: SHH360 0x82b13730 ?Begin@?$TArray@UTFormationSector@TAIMovementControllerFormationBase@@@@QBAPBUTFormationSector@TAIMovementControllerFormationBase@@XZ
+// FUNCTION: SHH360 0x82b13738 ?End@?$TArray@UTFormationSector@TAIMovementControllerFormationBase@@@@QBAPBUTFormationSector@TAIMovementControllerFormationBase@@XZ
+// FUNCTION: SHH360 0x82b13800 ?Begin@?$TArray@UTFormationSector@TAIMovementControllerFormationBase@@@@QAAPAUTFormationSector@TAIMovementControllerFormationBase@@XZ
+// FUNCTION: SHH360 0x82b13808 ?End@?$TArray@UTFormationSector@TAIMovementControllerFormationBase@@@@QAAPAUTFormationSector@TAIMovementControllerFormationBase@@XZ
+// FUNCTION: SHH360 0x82b139e0 ??$DestroyOpt@PAUTFormationSector@TAIMovementControllerFormationBase@@@detail@opt@@YAXPAUTFormationSector@TAIMovementControllerFormationBase@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82b14450 ??A?$TArray@UTFormationSector@TAIMovementControllerFormationBase@@@@QAAAAUTFormationSector@TAIMovementControllerFormationBase@@H@Z
+// FUNCTION: SHH360 0x82b14470 ??$Destroy@PAUTFormationSector@TAIMovementControllerFormationBase@@@opt@@YAXPAUTFormationSector@TAIMovementControllerFormationBase@@0@Z
+// FUNCTION: SHH360 0x82b15240 ?Reserve@?$TArray@PAUTAI@@@@QAAXH@Z

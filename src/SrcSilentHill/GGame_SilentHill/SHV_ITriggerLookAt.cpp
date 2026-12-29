@@ -288,3 +288,25 @@ const char* ICharHeadTracker::SlayEd_QueryDrawSpriteID() // FUNCTION: SHH 0x10e3
 // FUNCTION: SHH 0x10e3b810 ?CreateInstance@?$TScriptDefTemplate@UICharHeadTracker@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x82b34180
 // FUNCTION: SHH 0x10e3b990 ?GetTypeInfo@?$TScriptDefTemplate@UICharHeadTracker@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82b34948
 // FUNCTION: SHH 0x10e3b9c0 ?CreateDefaultInstance@?$TScriptDefTemplate@UICharHeadTracker@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82b34980
+
+// FUNCTION: SHH360 0x82b33e60 ??0TInstRenderDataFOV@@QAA@MMM@Z
+// FUNCTION: SHH360 0x82b33ed0 ?GetRTTIName@TInstRenderDataFOV@@SAPBDXZ
+// FUNCTION: SHH360 0x82b33ee0 ?GetTypeName@TInstRenderDataFOV@@UAAPBDXZ
+// FUNCTION: SHH360 0x82b33ef0 ??1TInstRenderDataFOV@@UAA@XZ
+// FUNCTION: SHH360 0x82b33ef8 ??1?$TScriptDefTemplate@UITriggerLookAt@@@@UAA@XZ
+// FUNCTION: SHH360 0x82b33f78 ??1?$TScriptDefTemplate@UICharHeadTracker@@@@UAA@XZ
+// FUNCTION: SHH360 0x82b33ff8 ??0?$TScriptDefTemplate@UITriggerLookAt@@@@QAA@PBD0IH@Z
+// FUNCTION: SHH360 0x82b34040 ?GetRTTIName@ITriggerLookAt@@SAPBDXZ
+// FUNCTION: SHH360 0x82b34128 ??0?$TScriptDefTemplate@UICharHeadTracker@@@@QAA@PBD0IH@Z
+// FUNCTION: SHH360 0x82b34170 ?GetRTTIName@ICharHeadTracker@@SAPBDXZ
+// FUNCTION: SHH360 0x82b342f8 ?GetRTTI@TInstRenderDataFOV@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82b34330 ?GetTypeInfo@TInstRenderDataFOV@@UBA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82b34368 ?IsTypeOf@TInstRenderDataFOV@@UBA_NUTTypeInfoPrim@@@Z
+// FUNCTION: SHH360 0x82b343f8 ?GetParentTypeInfo@TInstRenderDataFOV@@UBA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82b34430 ??_ETInstRenderDataFOV@@UAAPAXI@Z
+// FUNCTION: SHH360 0x82b34480 ?GetRTTI@ITriggerLookAt@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82b344b8 ?GetRTTI@ICharHeadTracker@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82b33f68 ?SlayEd_QueryDrawSpriteID@ITriggerLookAt@@QAAPBDXZ
+// FUNCTION: SHH360 0x82b33fe8 ?SlayEd_QueryDrawSpriteID@ICharHeadTracker@@QAAPBDXZ
+// FUNCTION: SHH360 0x82b351c8 ?SlayEd_QueryDrawInfo@ITriggerLookAt@@QAAXAAU?$TArray@PAUTInstRenderData@@@@@Z
+// FUNCTION: SHH360 0x82b35378 ?SlayEd_QueryDrawInfo@ICharHeadTracker@@QAAXAAU?$TArray@PAUTInstRenderData@@@@@Z

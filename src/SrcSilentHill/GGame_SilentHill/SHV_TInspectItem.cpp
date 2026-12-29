@@ -17,7 +17,7 @@ void TInspectItem::Init(IInstancePtr<IObject> pItem, float depth, float xRotatio
 	m_InspectStateMachine.SetObjectRotation(xRotation, yRotation);
 }
 
-bool TInspectItem::Tick(float elapsed) // FUNCTION: SHH 0x10ee3f20 // STUB: SHH360 0x82ba54d0
+bool TInspectItem::Tick(float elapsed) // FUNCTION: SHH 0x10ee3f20 // FUNCTION: SHH360 0x82ba54d0
 {
 	if (m_bPerformingAction)
 	{
@@ -81,7 +81,12 @@ void TInspectItem::CompleteAction() // FUNCTION: SHH 0x10ee4090 // FUNCTION: SHH
 	m_bPerformingAction = false;
 }
 
-bool TInspectItem::CheckForExternalActions() // FUNCTION: SHH 0x10ee40b0 // STUB: SHH360 0x82ba54b8
+bool TInspectItem::CheckForExternalActions() // FUNCTION: SHH 0x10ee40b0 // FUNCTION: SHH360 0x82ba54b8
 {
 	return m_InspectStateMachine.CheckForExternalActions();
 }
+// FUNCTION: SHH360 0x82ba53d8 ?SetToRunOutsideOfInvestigation@IInvestigationFocusState_Inspect@@QAAXXZ
+// FUNCTION: SHH360 0x82ba53e8 ?SetObjectDistance@IInvestigationFocusState_Inspect@@QAAXM@Z
+// FUNCTION: SHH360 0x82ba53f0 ?SetObjectRotation@IInvestigationFocusState_Inspect@@QAAXMM@Z
+// FUNCTION: SHH360 0x82ba5400 ?SetUIMode@IInvestigationFocusState_Inspect@@QAAX_N@Z
+// FUNCTION: SHH360 0x82ba5408 ?SetInspectFromInventory@IInvestigationFocusState_Inspect@@QAAX_N@Z

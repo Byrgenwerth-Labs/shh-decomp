@@ -34,12 +34,12 @@ IInvestigationPuzzle_Keypad::IInvestigationPuzzle_Keypad() // FUNCTION: SHH 0x10
 {
 	m_pXMLData = new TXMLKeypadPuzzleControllerData;
 	m_pXMLData->SetFocusPointType(TYPE_PUZZLE_KEYPAD);
+#ifndef _XBOX
 	unk331 = true;
 	if (TGO::RunningEditor() && s_dVariableArray.IsEmpty())
 		s_dVariableArray.Add("None");
+#endif
 }
-
-
 
 
 IInvestigationPuzzle_Keypad::~IInvestigationPuzzle_Keypad() // FUNCTION: SHH 0x10e831c0 // FUNCTION: SHH360 0x82b669c0
@@ -77,7 +77,7 @@ bool IInvestigationPuzzle_Keypad::Init() // FUNCTION: SHH 0x10e832c0 // STUB: SH
 	}
 	return true;
 }
-void IInvestigationPuzzle_Keypad::Tick(const TGTickParams& params) // FUNCTION: SHH 0x10e83660 // STUB: SHH360 0x82b69900
+void IInvestigationPuzzle_Keypad::Tick(const TGTickParams& params) // FUNCTION: SHH 0x10e83660 // FUNCTION: SHH360 0x82b69900
 {
 	if (m_bSolutionTimerStarted)
 	{
@@ -975,9 +975,9 @@ template void TArray<TXMLKeypadButton>::MoveToNewBuffer();
 // FUNCTION: SHH 0x10e89650 ??1TXMLKeypadPuzzleControllerData@@UAE@XZ // Open. The keypad record cleanup or mesh-spec copy expansion differs from retail. // FUNCTION: SHH360 0x82b6a870
 
 // FUNCTION: SHH 0x10e89920 ??_EIInvestigationPuzzle_Keypad@@UAEPAXI@Z // FUNCTION: SHH360 0x82b674f8
-// FUNCTION: SHH 0x10e8b560 ?CreateInstance@?$TScriptDefTemplate@UIInvestigationPuzzle_Keypad@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x82b67038
+// FUNCTION: SHH 0x10e8b560 ?CreateInstance@?$TScriptDefTemplate@UIInvestigationPuzzle_Keypad@@@@UAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82b67038
 // FUNCTION: SHH 0x10e8b6e0 ?GetTypeInfo@?$TScriptDefTemplate@UIInvestigationPuzzle_Keypad@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82b679d0
-// FUNCTION: SHH 0x10e8b710 ?CreateDefaultInstance@?$TScriptDefTemplate@UIInvestigationPuzzle_Keypad@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82b6aac8
+// FUNCTION: SHH 0x10e8b710 ?CreateDefaultInstance@?$TScriptDefTemplate@UIInvestigationPuzzle_Keypad@@@@MAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82b6aac8
 // FUNCTION: SHH 0x10e8b8b0 ??_G?$TScriptDefTemplate@UIInvestigationPuzzle_Keypad@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82b67110
 
 
@@ -1124,7 +1124,7 @@ void IInvestigationPuzzle_Keypad::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>&
 		s_dVariableArray.Add("none");
 }
 
-void IInvestigationPuzzle_Keypad::ActionStart() // FUNCTION: SHH 0x10e85a90 // STUB: SHH360 0x82b68bf8
+void IInvestigationPuzzle_Keypad::ActionStart() // FUNCTION: SHH 0x10e85a90 // FUNCTION: SHH360 0x82b68bf8
 {
 	IInvestigationFocusPoint* pFP = m_pInvestigation->GetActiveFocusPoint();
 	TXML2DGridLocation location(1, 1);
@@ -1298,3 +1298,26 @@ void TXMLKeypadPuzzleControllerData::HighlightButtons(TXMLKeypadButton* m_pHighl
 // FUNCTION: SHH 0x10e89a40 ?GetTypeName@TWireSwapMessageActionOver@@UAEPBDXZ // FUNCTION: SHH360 0x82b67730
 // FUNCTION: SHH 0x10e89a60 ??1TWireSwapMessageActionOver@@UAE@XZ // FUNCTION: SHH360 0x82b67840
 // FUNCTION: SHH 0x10e89a80 ??_ETWireSwapMessageActionOver@@UAEPAXI@Z // FUNCTION: SHH360 0x82b67850
+
+// FUNCTION: SHH360 0x82b66948 ?GetPuzzleControllerData@IInvestigationPuzzle_Keypad@@IAAPAUTXMLKeypadPuzzleControllerData@@XZ
+// FUNCTION: SHH360 0x82b66950 ??1?$TScriptDefTemplate@UIInvestigationPuzzle_Keypad@@@@UAA@XZ
+// FUNCTION: SHH360 0x82b66a58 ?GetRTTIName@IInvestigationPuzzle_Keypad@@SAPBDXZ
+// FUNCTION: SHH360 0x82b66ff0 ??0?$TScriptDefTemplate@UIInvestigationPuzzle_Keypad@@@@QAA@PBD0IH@Z
+// FUNCTION: SHH360 0x82b671d8 ?Length@?$TArray@UTXMLKeypadButton@@@@QBAHXZ
+// FUNCTION: SHH360 0x82b671e0 ?Begin@?$TArray@UTXMLKeypadButton@@@@QAAPAUTXMLKeypadButton@@XZ
+// FUNCTION: SHH360 0x82b671e8 ?End@?$TArray@UTXMLKeypadButton@@@@QAAPAUTXMLKeypadButton@@XZ
+// FUNCTION: SHH360 0x82b67288 ?Back@?$TArray@UTXMLKeypadButton@@@@QAAAAUTXMLKeypadButton@@XZ
+// FUNCTION: SHH360 0x82b67298 ?IsPtrType@?$type_utils@UTXMLKeypadButton@@@@SA_NXZ
+// FUNCTION: SHH360 0x82b672a0 ?IsInGlobalHeap@?$type_utils@UTXMLKeypadButton@@@@SA_NABUTXMLKeypadButton@@@Z
+// FUNCTION: SHH360 0x82b673c0 ?GetRTTI@IInvestigationPuzzle_Keypad@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82b67720 ??0TWireSwapMessageActionOver@@QAA@XZ
+// FUNCTION: SHH360 0x82b67a08 ??A?$TArray@UTXMLKeypadButton@@@@QAAAAUTXMLKeypadButton@@H@Z
+// FUNCTION: SHH360 0x82b67b60 ??_GTXMLKeypadButton@@QAAPAXI@Z
+// FUNCTION: SHH360 0x82b68748 ??$DestroyOpt@PAUTXMLKeypadButton@@@detail@opt@@YAXPAUTXMLKeypadButton@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82b698e8 ??$placement_new@UTXMLKeypadButton@@U1@@@YAPAUTXMLKeypadButton@@PAXABU0@@Z
+// FUNCTION: SHH360 0x82b6a110 ??$UninitializedCopyOpt@PAUTXMLKeypadButton@@PAU1@@detail@opt@@YAXPAUTXMLKeypadButton@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82b6a278 ??$Move@PAUTXMLKeypadButton@@PAU1@@opt@@YAXPAUTXMLKeypadButton@@00@Z
+// FUNCTION: SHH360 0x82b6a630 ?Reserve@?$TArray@UTXMLKeypadButton@@@@QAAXH@Z
+// FUNCTION: SHH360 0x82b6a648 ??$XML_SerializationDelegate@UTXMLKeypadButton@@@@YAXAAUTXMLKeypadButton@@AAUTXMLPropertyFormatter@@@Z
+// FUNCTION: SHH360 0x82b6af60 ??$XML_ElementList@UTXMLKeypadButton@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTXMLKeypadButton@@@@H@Z
+// FUNCTION: SHH360 0x82b6b0a0 ?AddAndGet@?$TArray@UTXMLKeypadButton@@@@QAAAAUTXMLKeypadButton@@ABU2@@Z

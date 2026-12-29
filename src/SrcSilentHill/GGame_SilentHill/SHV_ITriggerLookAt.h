@@ -29,8 +29,13 @@ public:
 	virtual void Prop_Serialize(); // override, shv_itriggerlookat.cpp:23
 	virtual void Event_Touch(const TEventParams_Touch& params); // override, shv_itriggerlookat.cpp:61
 	virtual void Event_UnTouch(const TEventParams_UnTouch& params); // override, shv_itriggerlookat.cpp:95
+#ifdef _XBOX
+	void SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList);
+	const char* SlayEd_QueryDrawSpriteID();
+#else
 	virtual void SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList); // shv_itriggerlookat.cpp:119
 	virtual const char* SlayEd_QueryDrawSpriteID(); // shv_itriggerlookat.cpp:136
+#endif
 }; // sizeof 0x260
 
 struct TTypeInfoPrim;
@@ -55,8 +60,13 @@ public:
 	virtual void Prop_Serialize(); // override, shv_itriggerlookat.cpp:162
 	virtual void Trigger(); // override, shv_itriggerlookat.cpp:196
 	virtual void UnTrigger(); // override, shv_itriggerlookat.cpp:228
+#ifdef _XBOX
+	void SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList);
+	const char* SlayEd_QueryDrawSpriteID();
+#else
 	virtual void SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList); // shv_itriggerlookat.cpp:258
 	virtual const char* SlayEd_QueryDrawSpriteID(); // shv_itriggerlookat.cpp:275
+#endif
 }; // sizeof 0x230
 
 #endif

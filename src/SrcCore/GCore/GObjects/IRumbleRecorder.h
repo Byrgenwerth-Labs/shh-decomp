@@ -2,6 +2,9 @@
 #define IRUMBLERECORDER_H
 
 #include "IEntity.h"
+#ifdef _XBOX
+#include "GO.h"
+#endif
 #include "StdString.h"
 #include "StdDynArray.h"
 
@@ -43,8 +46,8 @@ struct IRumbleRecorder : public IEntity
 	virtual void LogData(); // vtbl slot 135, irumblerecorder.cpp:143
 	virtual void Quit(); // vtbl slot 136, irumblerecorder.cpp:130
 	virtual void SetResolution(float resolution); // vtbl slot 137, irumblerecorder.cpp:167
-	virtual void SetTestString(const char* pString) { m_testString = pString; } // FUNCTION: SHH 0x1037cea0 // STUB: SHH360 0x824211c0
-	virtual TString GetTestString() { return m_testString; } // FUNCTION: SHH 0x1037ced0 // STUB: SHH360 0x824211c8
+	virtual void SetTestString(const char* pString) { m_testString = pString; } // FUNCTION: SHH 0x1037cea0 // FUNCTION: SHH360 0x824211c0
+	virtual TString GetTestString() { return m_testString; } // FUNCTION: SHH 0x1037ced0 // FUNCTION: SHH360 0x824211c8
 	virtual void Render_Debug(const TDebugDrawOptions& options); // override, irumblerecorder.cpp:246
 private:
 	bool GetData(const char* pName, TRecordedRumble& data); // irumblerecorder.cpp:288
@@ -62,7 +65,11 @@ private:
 	float m_timeNoInput; /* +0x288 */
 	float m_timeRecordingSample; /* +0x28C */
 	bool m_bLogOut; /* +0x290 */
-	unsigned char m_stream; /* +0x294 */
+#ifdef _XBOX
+	INPUT_STREAM m_stream; /* +0x294 */
+#else
+	unsigned char m_stream;
+#endif
 	TString m_testString; /* +0x298 */
 };
 

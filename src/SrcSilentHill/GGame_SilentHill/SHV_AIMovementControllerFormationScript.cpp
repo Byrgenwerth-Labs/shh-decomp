@@ -96,3 +96,11 @@ template TAIMovementControllerFormationBase::TFormationSector* TArray<TAIMovemen
 // FUNCTION: SHH 0x10e0cea0 // FUNCTION: SHH360 0x82b16898
 template void TArray<TAIMovementControllerFormationBase::TFormationSector>::Erase(TAIMovementControllerFormationBase::TFormationSector*, TAIMovementControllerFormationBase::TFormationSector*);
 // FUNCTION: SHH 0x10e0cfa0 // FUNCTION: SHH360 0x82b16b00
+
+// FUNCTION: SHH360 0x82b16808 ??0TFormationSector@TAIMovementControllerFormationBase@@QAA@XZ
+// FUNCTION: SHH360 0x82b16820 ??0TScriptData_FormationSector@@QAA@XZ
+// FUNCTION: SHH360 0x82b16860 ?IsPtrType@?$type_utils@UTFormationSector@TAIMovementControllerFormationBase@@@@SA_NXZ
+// FUNCTION: SHH360 0x82b16868 ?IsInGlobalHeap@?$type_utils@UTFormationSector@TAIMovementControllerFormationBase@@@@SA_NABUTFormationSector@TAIMovementControllerFormationBase@@@Z
+// FUNCTION: SHH360 0x82b16958 ??$placement_new@UTFormationSector@TAIMovementControllerFormationBase@@U12@@@YAPAUTFormationSector@TAIMovementControllerFormationBase@@PAXABU01@@Z
+// FUNCTION: SHH360 0x82b169c0 ??$UninitializedCopyOpt@PAUTFormationSector@TAIMovementControllerFormationBase@@PAU12@@detail@opt@@YAXPAUTFormationSector@TAIMovementControllerFormationBase@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82b16a48 ??$MoveOpt@PAUTFormationSector@TAIMovementControllerFormationBase@@PAU12@@detail@opt@@YAXPAUTFormationSector@TAIMovementControllerFormationBase@@00U?$IsPODTag@$0A@@01@@Z

@@ -3376,9 +3376,9 @@ void IPickup::RenderSetup(const TGTickParams& params) // FUNCTION: SHH 0x10434e2
 
 template TTypeInfoPrim TScriptDefTemplate<IPickup>::GetTypeInfo();
 
-// FUNCTION: SHH 0x10437ed0 ?CreateInstance@?$TScriptDefTemplate@UIPickup@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x82498d20
+// FUNCTION: SHH 0x10437ed0 ?CreateInstance@?$TScriptDefTemplate@UIPickup@@@@UAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82498d20
 template IInstance* TScriptDefTemplate<IPickup>::CreateInstance();
-// FUNCTION: SHH 0x10438080 ?CreateDefaultInstance@?$TScriptDefTemplate@UIPickup@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x8249d7d8
+// FUNCTION: SHH 0x10438080 ?CreateDefaultInstance@?$TScriptDefTemplate@UIPickup@@@@MAEPAUIInstance@@XZ // FUNCTION: SHH360 0x8249d7d8
 template IInstance* TScriptDefTemplate<IPickup>::CreateDefaultInstance();
 
 // FUNCTION: SHH 0x10437ce0 ?At@?$TArray@UTCapsuleDef@@@@QBEABUTCapsuleDef@@H@Z // FUNCTION: SHH360 0x82498eb8

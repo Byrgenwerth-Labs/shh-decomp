@@ -80,3 +80,8 @@ void IDialogCondition::Prop_Serialize() // FUNCTION: SHH 0x104d81a0 // FUNCTION:
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x104d8470 ??_EIDialogCondition@@UAEPAXI@Z // FUNCTION: SHH360 0x82507e20
 // FUNCTION: SHH 0x104d8840 ??_G?$TScriptDefTemplate@UIDialogCondition@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82507c98
+
+// FUNCTION: SHH360 0x825077e0 ??1?$TScriptDefTemplate@UIDialogCondition@@@@UAA@XZ
+// FUNCTION: SHH360 0x825078c8 ?GetRTTIName@IDialogCondition@@SAPBDXZ
+// FUNCTION: SHH360 0x82507a80 ??0?$TScriptDefTemplate@UIDialogCondition@@@@QAA@PBD0IH@Z
+// FUNCTION: SHH360 0x82507ce8 ?GetRTTI@IDialogCondition@@SA?AUTTypeInfoPrim@@XZ

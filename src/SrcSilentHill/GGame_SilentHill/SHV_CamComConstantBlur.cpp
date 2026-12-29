@@ -97,3 +97,6 @@ void TCamComConstantBlur::GetDebugStrings(TArray<TColorString>& dStrings) // FUN
 // FUNCTION: SHH 0x10d22880 ??_ETCamComConstantBlur@@UAEPAXI@Z // Body requires reconstruction.  // FUNCTION: SHH360 0x82a74de8
 
 // FUNCTION: SHH 0x10d224d0 static ValidateName
+
+// FUNCTION: SHH360 0x82a74aa8 ?GetRTTIName@TCamComConstantBlur@@SAPBDXZ
+// FUNCTION: SHH360 0x82a74c40 ?GetRTTI@TCamComConstantBlur@@SA?AUTTypeInfoPrim@@XZ

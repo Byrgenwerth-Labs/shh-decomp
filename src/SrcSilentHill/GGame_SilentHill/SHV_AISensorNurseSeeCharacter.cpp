@@ -354,3 +354,7 @@ bool TAISensorNurseSeeCharacter::CheckVisibility(const TVector& vMyPos, float fS
 
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x10dfed90 ??_ETAISensorNurseSeeCharacter@@UAEPAXI@Z // FUNCTION: SHH360 0x82b0d948
+
+// FUNCTION: SHH360 0x82b0d3c8 ?Get_LastTimeAttacked@TAIBrain@@QBAMXZ
+// FUNCTION: SHH360 0x82b0d3d0 ?Get_LastAttackTimeMelee@TAIBrain@@QBAMXZ
+// FUNCTION: SHH360 0x82b0d8e8 ??1TAISensorNurseSeeCharacter@@UAA@XZ

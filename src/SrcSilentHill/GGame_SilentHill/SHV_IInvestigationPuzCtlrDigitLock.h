@@ -5,9 +5,9 @@
 
 struct IInvestigationPuzzle_DigitLock : public IInvestigationPuzzleController
 {
-	INSTANCE_DECLARE(IInvestigationPuzzle_DigitLock, IInvestigationPuzzleController, true) // FUNCTION: SHH 0x10e829a0 // FUNCTION: SHH 0x10e829d0 // FUNCTION: SHH 0x10e82a70 // FUNCTION: SHH 0x10e82aa0 // FUNCTION: SHH 0x10e82ac0 // STUB: SHH360 0x82afc4d8 // STUB: SHH360 0x82afc510 // STUB: SHH360 0x82afc5a0 // STUB: SHH360 0x82afc488 // STUB: SHH360 0x82afc498
+	INSTANCE_DECLARE(IInvestigationPuzzle_DigitLock, IInvestigationPuzzleController, true) // FUNCTION: SHH 0x10e829a0 // FUNCTION: SHH 0x10e829d0 // FUNCTION: SHH 0x10e82a70 // FUNCTION: SHH 0x10e82aa0 // FUNCTION: SHH 0x10e82ac0 // FUNCTION: SHH360 0x82afc4d8 // FUNCTION: SHH360 0x82afc510 // FUNCTION: SHH360 0x82afc5a0 // FUNCTION: SHH360 0x82afc488 // FUNCTION: SHH360 0x82afc498
 
-	IInvestigationPuzzle_DigitLock() // FUNCTION: SHH 0x10e828e0 // Open. The current body emits different instructions or relocation targets. // STUB: SHH360 0x82afc3d0
+	IInvestigationPuzzle_DigitLock() // FUNCTION: SHH 0x10e828e0 // Open. The current body emits different instructions or relocation targets. // FUNCTION: SHH360 0x82afc3d0
 		: m_bIsMasterPuzzle(true), m_bTestingForSolution(false), m_bIsMasterPuzzleFocusPointSolved(false)
 	{
 		m_bTickAlways = true;
@@ -20,7 +20,11 @@ struct IInvestigationPuzzle_DigitLock : public IInvestigationPuzzleController
 	virtual void Prop_Serialize();
 	virtual bool TestForSolution();
 	virtual void PuzzleStateMachineMessage(TPuzzleStateMachineMessage* pMessage);
+#ifdef _XBOX
+	bool IsCursorInBounds(IInvestigationFocusPoint* pFocusPoint);
+#else
 	virtual bool IsCursorInBounds(IInvestigationFocusPoint* pFocusPoint);
+#endif
 
 	bool IsMasterPuzzle() { return m_bIsMasterPuzzle; }
 	void SetAllSolved();

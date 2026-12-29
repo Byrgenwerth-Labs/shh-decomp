@@ -355,3 +355,5 @@ void TWeaponComponentEquip::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION:
 }
 // FUNCTION: SHH 0x1045ec20 ?GetRightWeaponAttachment@ICharacter@@QAE?AUTIDString@@XZ // FUNCTION: SHH360 0x824b7670
 // FUNCTION: SHH 0x1045ecc0 ?GetLeftWeaponAttachment@ICharacter@@QAE?AUTIDString@@XZ // FUNCTION: SHH360 0x824b76f0
+
+// FUNCTION: SHH360 0x824b7668 ?SetHandedness@IPickup@@QAAXH@Z

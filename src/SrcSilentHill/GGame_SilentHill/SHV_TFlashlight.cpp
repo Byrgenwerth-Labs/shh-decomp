@@ -992,3 +992,31 @@ template void TXMLPropertyTextStreamWriter::XML_Element<TFlashlightOmniPropertie
 float TFlashlight::s_fOverrideRange = 0.0f;
 // GLOBAL: SHH 0x11deebd8
 bool TFlashlight::m_bOn = false;
+
+// FUNCTION: SHH360 0x82b417c8 ?GetMode@TUtilityMatrix@@QBA?AW4ENUM_MATRIX_MODE@@XZ
+// FUNCTION: SHH360 0x82b417d0 ?IsUsingWorldMtx@TUtilityMatrix@@QBA_NXZ
+// FUNCTION: SHH360 0x82b417e0 ?SetCurrentRelMtx@TUtilityMatrix@@QAAXAAUTMatrix4@@@Z
+// FUNCTION: SHH360 0x82b41808 ?IsActive@TInterpolator@@QAA_NXZ
+// FUNCTION: SHH360 0x82b41850 ?SetAffectsFlags@TRndLight@@QAAXI@Z
+// FUNCTION: SHH360 0x82b41df0 ?Begin@?$TArray@PAUTLightEffectInfo@@@@QAAPAPAUTLightEffectInfo@@XZ
+// FUNCTION: SHH360 0x82b41df8 ?IsPtrType@?$type_utils@PAUTLightEffectInfo@@@@SA_NXZ
+// FUNCTION: SHH360 0x82b41e00 ?IsInGlobalHeap@?$type_utils@PAUTLightEffectInfo@@@@SA_NPBUTLightEffectInfo@@@Z
+// FUNCTION: SHH360 0x82b41e08 ?Length@?$TArray@PAUTLightEffectInfo@@@@QBAHXZ
+// FUNCTION: SHH360 0x82b41e38 ??$DestroyOpt@PAPAUTLightEffectInfo@@@detail@opt@@YAXPAPAUTLightEffectInfo@@0U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82b41e40 ??$UninitializedCopyOpt@PAPAUTLightEffectInfo@@PAPAU1@@detail@opt@@YAXPAPAUTLightEffectInfo@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82b41e68 ??$MoveOpt@PAUTLightEffectInfo@@@detail@opt@@YAXPAPAUTLightEffectInfo@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82b43340 ?End@?$TArray@PAUTLightEffectInfo@@@@QAAPAPAUTLightEffectInfo@@XZ
+// FUNCTION: SHH360 0x82b43358 ??$Destroy@PAPAUTLightEffectInfo@@@opt@@YAXPAPAUTLightEffectInfo@@0@Z
+// FUNCTION: SHH360 0x82b43360 ??$UninitializedCopy@PAPAUTLightEffectInfo@@PAPAU1@@opt@@YAXPAPAUTLightEffectInfo@@00@Z
+// FUNCTION: SHH360 0x82b43430 ??$Move@PAPAUTLightEffectInfo@@PAPAU1@@opt@@YAXPAPAUTLightEffectInfo@@00@Z
+// FUNCTION: SHH360 0x82b43450 ?GetObject@TUtilityMatrix@@QBAPAUIObject@@XZ
+// FUNCTION: SHH360 0x82b43458 ?GetCharacter@TUtilityMatrix@@QBAPAUICharacter@@XZ
+// FUNCTION: SHH360 0x82b434c8 ?IsUsingObject@TUtilityMatrix@@QBA_NXZ
+// FUNCTION: SHH360 0x82b45db0 ??$XML_SerializationDelegate@UTFlashlightProperties@@@@YAXAAUTFlashlightProperties@@AAUTXMLPropertyFormatter@@@Z
+// FUNCTION: SHH360 0x82b45db8 ??$XML_SerializationDelegate@UTFlashlightOmniProperties@@@@YAXAAUTFlashlightOmniProperties@@AAUTXMLPropertyFormatter@@@Z
+// FUNCTION: SHH360 0x82b45dc0 ??$XML_Element@UTFlashlightProperties@@@TXMLPropertyTextStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTFlashlightProperties@@11@Z
+// FUNCTION: SHH360 0x82b45e18 ??$XML_Element@UTFlashlightProperties@@@TXMLPropertyBinaryStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTFlashlightProperties@@11@Z
+// FUNCTION: SHH360 0x82b45fd0 ??$XML_Element@UTFlashlightProperties@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTFlashlightProperties@@11@Z
+// FUNCTION: SHH360 0x82b45fd8 ??$XML_Element@UTFlashlightOmniProperties@@@TXMLPropertyTextStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTFlashlightOmniProperties@@11@Z
+// FUNCTION: SHH360 0x82b46030 ??$XML_Element@UTFlashlightOmniProperties@@@TXMLPropertyBinaryStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTFlashlightOmniProperties@@11@Z
+// FUNCTION: SHH360 0x82b461e8 ??$XML_Element@UTFlashlightOmniProperties@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTFlashlightOmniProperties@@11@Z

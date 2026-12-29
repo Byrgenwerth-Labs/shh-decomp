@@ -174,9 +174,9 @@ void ICinematicsPlayer::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList) //
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x1075db60 ??_EICinematicsPlayer@@UAEPAXI@Z // FUNCTION: SHH360 0x826c7e80
 // FUNCTION: SHH 0x1075df50 ??_E?$TScriptDefTemplate@UICinematicsPlayer@@@@UAEPAXI@Z // FUNCTION: SHH360 0x826c7af8
-// FUNCTION: SHH 0x1075dc00 ?CreateInstance@?$TScriptDefTemplate@UICinematicsPlayer@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x826c7a20
+// FUNCTION: SHH 0x1075dc00 ?CreateInstance@?$TScriptDefTemplate@UICinematicsPlayer@@@@UAEPAUIInstance@@XZ // FUNCTION: SHH360 0x826c7a20
 // FUNCTION: SHH 0x1075dd80 ?GetTypeInfo@?$TScriptDefTemplate@UICinematicsPlayer@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x826c7b48
-// FUNCTION: SHH 0x1075ddb0 ?CreateDefaultInstance@?$TScriptDefTemplate@UICinematicsPlayer@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x826c7ed0
+// FUNCTION: SHH 0x1075ddb0 ?CreateDefaultInstance@?$TScriptDefTemplate@UICinematicsPlayer@@@@MAEPAUIInstance@@XZ // FUNCTION: SHH360 0x826c7ed0
 // FUNCTION: SHH 0x1075db40 ?GetAnimPreview@ICinematicsPlayer@@UAEPAUTAnimPreview@@XZ // FUNCTION: SHH360 0x826c7cc0
 
 int ICinematicsPlayer::SlayEd_Tick(float fElapsed) // FUNCTION: SHH 0x1075d7e0
@@ -185,3 +185,6 @@ int ICinematicsPlayer::SlayEd_Tick(float fElapsed) // FUNCTION: SHH 0x1075d7e0
 	m_animPreview.Tick(fElapsed);
 	return 0;
 }
+
+// FUNCTION: SHH360 0x826c7640 ??1?$TScriptDefTemplate@UICinematicsPlayer@@@@UAA@XZ
+// FUNCTION: SHH360 0x826c79d8 ??0?$TScriptDefTemplate@UICinematicsPlayer@@@@QAA@PBD0IH@Z

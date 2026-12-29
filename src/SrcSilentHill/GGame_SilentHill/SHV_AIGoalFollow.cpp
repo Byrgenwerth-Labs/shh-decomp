@@ -208,3 +208,5 @@ bool TAIGoalFollow::ReplanRequired() // FUNCTION: SHH 0x10e053f0 // FUNCTION: SH
 
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x10e056b0 ??_ETAIGoalFollow@@UAEPAXI@Z // FUNCTION: SHH360 0x82b11c60
+
+// FUNCTION: SHH360 0x82b11b60 ??1TAIGoalFollow@@UAA@XZ

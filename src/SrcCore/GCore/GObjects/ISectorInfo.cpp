@@ -270,7 +270,7 @@ void ISectorInfo::Event_ObjectEntered(IObject* pObject, const ISectorInfo* pOldS
 
 
 
-// FUNCTION: SHH 0x10380800 ?CreateInstance@?$TScriptDefTemplate@UISectorInfo@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x824226c0
+// FUNCTION: SHH 0x10380800 ?CreateInstance@?$TScriptDefTemplate@UISectorInfo@@@@UAEPAUIInstance@@XZ // FUNCTION: SHH360 0x824226c0
 // FUNCTION: SHH 0x10380980 ?GetTypeInfo@?$TScriptDefTemplate@UISectorInfo@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x824229b0
 
 template IInstance* TScriptDefTemplate<ISectorInfo>::CreateInstance();
@@ -300,7 +300,7 @@ template void TArray<TWaterProcess::TDelayedAction>::SetAllocLength(int);
 // FUNCTION: SHH 0x103807b0 ?Allocate@?$TArray@UTDelayedAction@TWaterProcess@@@@CAPAUTDelayedAction@TWaterProcess@@H@Z // FUNCTION: SHH360 0x82422920
 template TWaterProcess::TDelayedAction* TArray<TWaterProcess::TDelayedAction>::Allocate(int);
 // FUNCTION: SHH 0x103800c0 ??_G?$TArray@UTDelayedAction@TWaterProcess@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82422c30
-// FUNCTION: SHH 0x103809b0 ?CreateDefaultInstance@?$TScriptDefTemplate@UISectorInfo@@@@MAEPAUIInstance@@XZ // The harvested instance needs byte verification. // STUB: SHH360 0x82423528
+// FUNCTION: SHH 0x103809b0 ?CreateDefaultInstance@?$TScriptDefTemplate@UISectorInfo@@@@MAEPAUIInstance@@XZ // The harvested instance needs byte verification. // FUNCTION: SHH360 0x82423528
 template IInstance* TScriptDefTemplate<ISectorInfo>::CreateDefaultInstance();
 // FUNCTION: SHH 0x10380b50 ??_G?$TScriptDefTemplate@UISectorInfo@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82422798
 

@@ -31,7 +31,7 @@ static inline TEInterface* Interface_GetGameInterface() { return IStandard->base
 
 INSTANCE_IMPLEMENT(IRumbleRecorder, IEntity) // FUNCTION: SHH 0x1037a740 // FUNCTION: SHH 0x1037a750 // FUNCTION: SHH 0x1037a760 // FUNCTION: SHH 0x1037a770 // FUNCTION: SHH 0x1037a780 // FUNCTION: SHH360 0x8241f800 // FUNCTION: SHH360 0x8241f810 // FUNCTION: SHH360 0x8241f820 // FUNCTION: SHH360 0x8241f828 // FUNCTION: SHH360 0x8241f838
 
-IRumbleRecorder::IRumbleRecorder() // FUNCTION: SHH 0x1037a7c0 // STUB: SHH360 0x82421128
+IRumbleRecorder::IRumbleRecorder() // FUNCTION: SHH 0x1037a7c0 // FUNCTION: SHH360 0x82421128
 {
 	managerFlags |= MANAGERFLAG_SINGLETON;
 	m_bLogOut = false;
@@ -278,7 +278,11 @@ bool IRumbleRecorder::PlayRumble(unsigned char stream, const char* pName, float 
 void IRumbleRecorder::StartRecording(unsigned char stream, const char* pName) // FUNCTION: SHH 0x1037be20
 {
 	m_state = RR_Record;
+#ifdef _XBOX
+	m_stream = static_cast<INPUT_STREAM>(stream);
+#else
 	m_stream = stream;
+#endif
 	m_recordData.m_sampleResolution = m_recordResolution;
 	m_recordData.m_name = pName;
 	GetData(pName, m_recordData);
@@ -419,7 +423,7 @@ void TRecordedRumble::Clear() // FUNCTION: SHH 0x1037c5b0 // FUNCTION: SHH360 0x
 
 #include "StdDynArray.hpp"
 
-// FUNCTION: SHH 0x1037cf10 ??_EIRumbleRecorder@@UAEPAXI@Z // STUB: SHH360 0x82421620
+// FUNCTION: SHH 0x1037cf10 ??_EIRumbleRecorder@@UAEPAXI@Z // FUNCTION: SHH360 0x82421620
 // FUNCTION: SHH 0x1037cf50 ??1TRecordedRumble@@QAE@XZ
 // FUNCTION: SHH 0x1037cfd0 ??1IRumbleRecorder@@UAE@XZ
 // FUNCTION: SHH 0x1037d0a0 ??4TRecordedRumble@@QAEAAU0@ABU0@@Z // FUNCTION: SHH360 0x82421300
@@ -468,11 +472,11 @@ template void TArray<unsigned char>::Add(TArray<unsigned char> const&);
 // FUNCTION: SHH 0x1037d270 ??4?$TArray@E@@QAEAAU0@ABU0@@Z // FUNCTION: SHH360 0x82421030
 template TArray<unsigned char>& TArray<unsigned char>::operator=(TArray<unsigned char> const&);
 
-// FUNCTION: SHH 0x1037e2c0 ?CreateInstance@?$TScriptDefTemplate@UIRumbleRecorder@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x8241fb68
+// FUNCTION: SHH 0x1037e2c0 ?CreateInstance@?$TScriptDefTemplate@UIRumbleRecorder@@@@UAEPAUIInstance@@XZ // FUNCTION: SHH360 0x8241fb68
 template IInstance* TScriptDefTemplate<IRumbleRecorder>::CreateInstance();
 // FUNCTION: SHH 0x1037e440 ?GetTypeInfo@?$TScriptDefTemplate@UIRumbleRecorder@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x8241ffb0
 template TTypeInfoPrim TScriptDefTemplate<IRumbleRecorder>::GetTypeInfo();
-// FUNCTION: SHH 0x1037e470 ?CreateDefaultInstance@?$TScriptDefTemplate@UIRumbleRecorder@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82421368
+// FUNCTION: SHH 0x1037e470 ?CreateDefaultInstance@?$TScriptDefTemplate@UIRumbleRecorder@@@@MAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82421368
 template IInstance* TScriptDefTemplate<IRumbleRecorder>::CreateDefaultInstance();
 // FUNCTION: SHH 0x1037d110 ??C?$TResource@UTTextReader@@@@QAEPAUTTextReader@@XZ // STUB: SHH360 0x8241fc70
 template TTextReader* TResource<TTextReader>::operator->();
@@ -482,3 +486,26 @@ bool IRumbleRecorder::StopRumble(unsigned char stream, const char* pName) // FUN
 {
 	return static_cast<TCommandManager*>(TCommandManager::GetSingleton())->StopRumble(stream, pName);
 }
+
+// FUNCTION: SHH360 0x8241f7f8 ??1?$TScriptDefTemplate@UIRumbleRecorder@@@@UAA@XZ
+// FUNCTION: SHH360 0x8241fb10 ??0?$TScriptDefTemplate@UIRumbleRecorder@@@@QAA@PBD0IH@Z
+// FUNCTION: SHH360 0x8241fb58 ?GetRTTIName@IRumbleRecorder@@SAPBDXZ
+// FUNCTION: SHH360 0x8241fc40 ??0?$TResource@UTTextReader@@@@QAA@PAUTResource_Base@@@Z
+// FUNCTION: SHH360 0x8241fc48 ?IsPtrValid@?$TResource@UTTextReader@@@@QBA_NXZ
+// FUNCTION: SHH360 0x8241fe00 ?IsPtrType@?$type_utils@E@@SA_NXZ
+// FUNCTION: SHH360 0x8241fe08 ?IsInGlobalHeap@?$type_utils@E@@SA_NABE@Z
+// FUNCTION: SHH360 0x8241fe10 ?IsPtrType@?$type_utils@UTRecordedRumble@@@@SA_NXZ
+// FUNCTION: SHH360 0x8241fe18 ?IsInGlobalHeap@?$type_utils@UTRecordedRumble@@@@SA_NABUTRecordedRumble@@@Z
+// FUNCTION: SHH360 0x8241fe20 ?Begin@?$TArray@E@@QBAPBEXZ
+// FUNCTION: SHH360 0x8241fe28 ?End@?$TArray@E@@QBAPBEXZ
+// FUNCTION: SHH360 0x8241fec0 ??$GetResource@UTTextReader@@@TResourceManager@@QAAXAAU?$TResource@UTTextReader@@@@ABUTIDString@@I@Z
+// FUNCTION: SHH360 0x8241ff20 ?GetRTTI@IRumbleRecorder@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x8241ffe8 ??A?$TArray@UTRecordedRumble@@@@QAAAAUTRecordedRumble@@H@Z
+// FUNCTION: SHH360 0x8241fff0 ??$GetResource@UTTextReader@@@TResourceManager@@QAAXAAU?$TResource@UTTextReader@@@@ABUTFileName@@I@Z
+// FUNCTION: SHH360 0x82420b90 ?Reset@?$TArray@E@@QAAXXZ
+// FUNCTION: SHH360 0x82420bf8 ?MoveToNewBuffer@?$TArray@E@@AAAXXZ
+// FUNCTION: SHH360 0x82420d48 ?Reserve@?$TArray@E@@QAAXH@Z
+// FUNCTION: SHH360 0x82420e30 ?Add@?$TArray@E@@QAAHABE@Z
+// FUNCTION: SHH360 0x82421608 ??$placement_new@UTRecordedRumble@@U1@@@YAPAUTRecordedRumble@@PAXABU0@@Z
+// FUNCTION: SHH360 0x824217e8 ??$UninitializedCopyOpt@PAUTRecordedRumble@@PAU1@@detail@opt@@YAXPAUTRecordedRumble@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82421838 ??$MoveOpt@PAUTRecordedRumble@@PAU1@@detail@opt@@YAXPAUTRecordedRumble@@00U?$IsPODTag@$0A@@01@@Z

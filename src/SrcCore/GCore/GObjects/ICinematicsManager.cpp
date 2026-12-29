@@ -540,9 +540,9 @@ void TFullScreenFade::Reset() // FUNCTION: SHH 0x1075a3c0 // FUNCTION: SHH360 0x
 // FUNCTION: SHH 0x1075ae60 ??_EICinematicsManager@@UAEPAXI@Z // FUNCTION: SHH360 0x826c6b88
 // FUNCTION: SHH 0x1075aea0 ??1ICinematicsManager@@UAE@XZ // The sorted-array destruction boundary still differs.
 // FUNCTION: SHH 0x1075af70 ??1TCineEventInfo@@QAE@XZ
-// FUNCTION: SHH 0x1075cc40 ?CreateInstance@?$TScriptDefTemplate@UICinematicsManager@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x826c4378
+// FUNCTION: SHH 0x1075cc40 ?CreateInstance@?$TScriptDefTemplate@UICinematicsManager@@@@UAEPAUIInstance@@XZ // FUNCTION: SHH360 0x826c4378
 // FUNCTION: SHH 0x1075cdc0 ?GetTypeInfo@?$TScriptDefTemplate@UICinematicsManager@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x826c4c78
-// FUNCTION: SHH 0x1075cdf0 ?CreateDefaultInstance@?$TScriptDefTemplate@UICinematicsManager@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x826c67e0
+// FUNCTION: SHH 0x1075cdf0 ?CreateDefaultInstance@?$TScriptDefTemplate@UICinematicsManager@@@@MAEPAUIInstance@@XZ // FUNCTION: SHH360 0x826c67e0
 // FUNCTION: SHH 0x1075cf90 ??_G?$TScriptDefTemplate@UICinematicsManager@@@@UAEPAXI@Z // FUNCTION: SHH360 0x826c4450
 
 // FUNCTION: SHH 0x1075b080 ?Clear@?$TArray@PAUICutscene@@@@QAEXXZ // FUNCTION: SHH360 0x826c5658

@@ -136,3 +136,13 @@ void IMorphObject::Event_OnEnd() // FUNCTION: SHH 0x102b0650 // STUB: SHH360 0x8
 // FUNCTION: SHH 0x102b0bf0 ??_GIMorphObject@@UAEPAXI@Z // FUNCTION: SHH360 0x8238fef8
 // FUNCTION: SHH 0x102b0c30 ??1TGMMeshSpec@@QAE@XZ // FUNCTION: SHH360 0x8238f798
 // FUNCTION: SHH 0x102b10b0 ??_E?$TScriptDefTemplate@UIMorphObject@@@@UAEPAXI@Z // FUNCTION: SHH360 0x8238f8d8
+
+// FUNCTION: SHH360 0x8238f728 ??1?$TScriptDefTemplate@UIMorphObject@@@@UAA@XZ
+// FUNCTION: SHH360 0x8238f7a8 ??0?$TScriptDefTemplate@UIMorphObject@@@@QAA@PBD0IH@Z
+// FUNCTION: SHH360 0x8238f7f0 ?GetRTTIName@IMorphObject@@SAPBDXZ
+// FUNCTION: SHH360 0x8238f928 ??0?$IInstancePtr@UIMaterialBlendControl@@@@QAA@H@Z
+// FUNCTION: SHH360 0x8238f938 ??$?0UIMaterialBlendControl@@@?$IInstancePtr@UIInstance@@@@QAA@ABU?$IInstancePtr@UIMaterialBlendControl@@@@@Z
+// FUNCTION: SHH360 0x8238f948 ?GetPtr@?$IInstancePtr@UIMaterialBlendControl@@@@QBAPAUIMaterialBlendControl@@XZ
+// FUNCTION: SHH360 0x8238f9c0 ?GetRTTI@IMorphObject@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x8238fee8 ??B?$IInstancePtr@UIMaterialBlendControl@@@@QBAPAUIMaterialBlendControl@@XZ
+// FUNCTION: SHH360 0x82390128 ?SlayEd_QueryDrawInfo@IMorphObject@@QAAXAAU?$TArray@PAUTInstRenderData@@@@@Z

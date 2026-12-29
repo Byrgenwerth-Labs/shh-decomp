@@ -143,7 +143,7 @@ const char* ISilentHillTextMessageBound::SlayEd_QueryDrawSpriteID() // FUNCTION:
 	return "text";
 }
 
-void ISilentHillTextMessageBound::SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList) // FUNCTION: SHH 0x10d5af20 // STUB: SHH360 0x82aa2e20
+void ISilentHillTextMessageBound::SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList) // FUNCTION: SHH 0x10d5af20 // FUNCTION: SHH360 0x82aa2e20
 {
 	IBound::SlayEd_QueryDrawInfo(dList);
 
@@ -2095,3 +2095,117 @@ template TProperty* TPropertySystem::Prop_AddGrpList__<TTextMessageBoundHull, TS
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x10d64ed0 ??0TTextMessageBound@@QAE@ABU0@@Z // FUNCTION: SHH360 0x82aa6880
 // FUNCTION: SHH 0x10d651f0 ??0TBoundInfo@@QAE@ABU0@@Z // FUNCTION: SHH360 0x82a9f238
+
+// FUNCTION: SHH360 0x82a9ce48 ?GetRTTIName@ISilentHillTextMessageBound@@SAPBDXZ
+// FUNCTION: SHH360 0x82a9ce58 ??0TUIHelpButtonData@@QAA@HUTIDString@@@Z
+// FUNCTION: SHH360 0x82a9cea8 ?GetNumVisibilityHulls@TRndSector@@QAAHXZ
+// FUNCTION: SHH360 0x82a9d048 ??1?$TScriptDefTemplate@UISilentHillTextMessageBound@@@@UAA@XZ
+// FUNCTION: SHH360 0x82a9d630 ??1?$TScriptDefTemplate@UISHTextMessageBoundManager@@@@UAA@XZ
+// FUNCTION: SHH360 0x82a9d6d8 ??0TBoundInfo@@QAA@XZ
+// FUNCTION: SHH360 0x82a9dda8 ??0?$TScriptDefTemplate@UISilentHillTextMessageBound@@@@QAA@PBD0IH@Z
+// FUNCTION: SHH360 0x82a9dec8 ??0?$TScriptDefTemplate@UISHTextMessageBoundManager@@@@QAA@PBD0IH@Z
+// FUNCTION: SHH360 0x82a9df10 ?GetRTTIName@ISHTextMessageBoundManager@@SAPBDXZ
+// FUNCTION: SHH360 0x82a9e110 ?Length@?$TArray@UTTextMessageBoundData@@@@QBAHXZ
+// FUNCTION: SHH360 0x82a9e208 ?Length@?$TArray@UTTextMessageBoundSector@@@@QBAHXZ
+// FUNCTION: SHH360 0x82a9e288 ?Length@?$TArray@UTTextMessageBound@@@@QBAHXZ
+// FUNCTION: SHH360 0x82a9e340 ?IsPtrType@?$type_utils@UTTextMessageBoundData@@@@SA_NXZ
+// FUNCTION: SHH360 0x82a9e348 ?IsInGlobalHeap@?$type_utils@UTTextMessageBoundData@@@@SA_NABUTTextMessageBoundData@@@Z
+// FUNCTION: SHH360 0x82a9e350 ?IsPtrType@?$type_utils@UTUIHelpButtonData@@@@SA_NXZ
+// FUNCTION: SHH360 0x82a9e358 ?IsInGlobalHeap@?$type_utils@UTUIHelpButtonData@@@@SA_NABUTUIHelpButtonData@@@Z
+// FUNCTION: SHH360 0x82a9e360 ?Begin@?$TArray@UTTextMessageBoundData@@@@QAAPAUTTextMessageBoundData@@XZ
+// FUNCTION: SHH360 0x82a9e368 ?End@?$TArray@UTTextMessageBoundData@@@@QAAPAUTTextMessageBoundData@@XZ
+// FUNCTION: SHH360 0x82a9e418 ?Length@?$TArray@UTTextMessageBoundHull@@@@QBAHXZ
+// FUNCTION: SHH360 0x82a9e420 ?Begin@?$TArray@UTTextMessageBoundHull@@@@QAAPAUTTextMessageBoundHull@@XZ
+// FUNCTION: SHH360 0x82a9e428 ?End@?$TArray@UTTextMessageBoundHull@@@@QAAPAUTTextMessageBoundHull@@XZ
+// FUNCTION: SHH360 0x82a9e4c8 ?Begin@?$TArray@UTTextMessageBoundSector@@@@QAAPAUTTextMessageBoundSector@@XZ
+// FUNCTION: SHH360 0x82a9e4d0 ?End@?$TArray@UTTextMessageBoundSector@@@@QAAPAUTTextMessageBoundSector@@XZ
+// FUNCTION: SHH360 0x82a9e570 ?Begin@?$TArray@UTTextMessageBound@@@@QAAPAUTTextMessageBound@@XZ
+// FUNCTION: SHH360 0x82a9e578 ?End@?$TArray@UTTextMessageBound@@@@QAAPAUTTextMessageBound@@XZ
+// FUNCTION: SHH360 0x82a9e618 ?Begin@?$TArray@UTUIHelpButtonData@@@@QAAPAUTUIHelpButtonData@@XZ
+// FUNCTION: SHH360 0x82a9e620 ?IsPtrType@?$type_utils@UTTextMessageBound@@@@SA_NXZ
+// FUNCTION: SHH360 0x82a9e628 ?IsInGlobalHeap@?$type_utils@UTTextMessageBound@@@@SA_NABUTTextMessageBound@@@Z
+// FUNCTION: SHH360 0x82a9e8e0 ?Length@?$TArray@UTUIHelpButtonData@@@@QBAHXZ
+// FUNCTION: SHH360 0x82a9e910 ??_GTTextMessageBoundData@@QAAPAXI@Z
+// FUNCTION: SHH360 0x82a9e970 ??_GTUIHelpButtonData@@QAAPAXI@Z
+// FUNCTION: SHH360 0x82a9e9c8 ?IsPtrType@?$type_utils@UTTextMessageBoundHull@@@@SA_NXZ
+// FUNCTION: SHH360 0x82a9e9d0 ?IsInGlobalHeap@?$type_utils@UTTextMessageBoundHull@@@@SA_NABUTTextMessageBoundHull@@@Z
+// FUNCTION: SHH360 0x82a9e9d8 ?IsPtrType@?$type_utils@UTTextMessageBoundSector@@@@SA_NXZ
+// FUNCTION: SHH360 0x82a9e9e0 ?IsInGlobalHeap@?$type_utils@UTTextMessageBoundSector@@@@SA_NABUTTextMessageBoundSector@@@Z
+// FUNCTION: SHH360 0x82a9e9e8 ?Begin@?$TArray@UTTextMessageBoundData@@@@QBAPBUTTextMessageBoundData@@XZ
+// FUNCTION: SHH360 0x82a9e9f0 ?End@?$TArray@UTTextMessageBoundData@@@@QBAPBUTTextMessageBoundData@@XZ
+// FUNCTION: SHH360 0x82a9ea10 ?Begin@?$TArray@UTTextMessageBoundHull@@@@QBAPBUTTextMessageBoundHull@@XZ
+// FUNCTION: SHH360 0x82a9ea18 ?End@?$TArray@UTTextMessageBoundHull@@@@QBAPBUTTextMessageBoundHull@@XZ
+// FUNCTION: SHH360 0x82a9eaa8 ??4TUIHelpButtonData@@QAAAAU0@ABU0@@Z
+// FUNCTION: SHH360 0x82a9eae8 ??$placement_new@UTTextMessageBoundData@@U1@@@YAPAUTTextMessageBoundData@@PAXABU0@@Z
+// FUNCTION: SHH360 0x82a9eb20 ??$placement_new@UTUIHelpButtonData@@U1@@@YAPAUTUIHelpButtonData@@PAXABU0@@Z
+// FUNCTION: SHH360 0x82a9eb58 ?GetRTTI@ISilentHillTextMessageBound@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82a9eb90 ?GetRTTI@ISHTextMessageBoundManager@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82a9f180 ??A?$TArray@UTTextMessageBoundData@@@@QAAAAUTTextMessageBoundData@@H@Z
+// FUNCTION: SHH360 0x82a9f188 ??A?$TArray@UTTextMessageBoundHull@@@@QAAAAUTTextMessageBoundHull@@H@Z
+// FUNCTION: SHH360 0x82a9f190 ??A?$TArray@UTTextMessageBoundSector@@@@QAAAAUTTextMessageBoundSector@@H@Z
+// FUNCTION: SHH360 0x82a9f198 ??A?$TArray@UTTextMessageBound@@@@QAAAAUTTextMessageBound@@H@Z
+// FUNCTION: SHH360 0x82a9f210 ?Back@?$TArray@UTTextMessageBound@@@@QAAAAUTTextMessageBound@@XZ
+// FUNCTION: SHH360 0x82a9f220 ?End@?$TArray@UTUIHelpButtonData@@@@QAAPAUTUIHelpButtonData@@XZ
+// FUNCTION: SHH360 0x82a9f2f0 ??$DestroyOpt@PAUTTextMessageBoundData@@@detail@opt@@YAXPAUTTextMessageBoundData@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82a9f348 ??$DestroyOpt@PAUTUIHelpButtonData@@@detail@opt@@YAXPAUTUIHelpButtonData@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82a9f398 ??$UninitializedCopyOpt@PAUTTextMessageBoundData@@PAU1@@detail@opt@@YAXPAUTTextMessageBoundData@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82a9f3e0 ??$UninitializedCopyOpt@PAUTUIHelpButtonData@@PAU1@@detail@opt@@YAXPAUTUIHelpButtonData@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82a9f428 ??$MoveOpt@PAUTTextMessageBoundData@@PAU1@@detail@opt@@YAXPAUTTextMessageBoundData@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82a9f4a0 ??$MoveOpt@PAUTUIHelpButtonData@@PAU1@@detail@opt@@YAXPAUTUIHelpButtonData@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82a9fee0 ??$UninitializedCopy@PAUTTextMessageBoundData@@PAU1@@opt@@YAXPAUTTextMessageBoundData@@00@Z
+// FUNCTION: SHH360 0x82a9ff30 ??$UninitializedCopy@PAUTUIHelpButtonData@@PAU1@@opt@@YAXPAUTUIHelpButtonData@@00@Z
+// FUNCTION: SHH360 0x82aa05e8 ??0TTextMessageBoundHull@@QAA@XZ
+// FUNCTION: SHH360 0x82aa1178 ??_GTTextMessageBoundHull@@QAAPAXI@Z
+// FUNCTION: SHH360 0x82aa11c8 ?Reserve@?$TArray@UTTextMessageBoundData@@@@QAAXH@Z
+// FUNCTION: SHH360 0x82aa13e0 ??1ISilentHillTextMessageBound@@UAA@XZ
+// FUNCTION: SHH360 0x82aa1908 ??1?$TPropertyTemplateBase@U?$TProperty_GroupList@UTTextMessageBoundData@@@@UTTextMessageBoundData@@UTProperty_GroupInterface@@PAU2@@@UAA@XZ
+// FUNCTION: SHH360 0x82aa1960 ??1?$TPropertyTemplateBase@U?$TProperty_GroupList@UTTextMessageBoundSector@@@@UTTextMessageBoundSector@@UTProperty_GroupInterface@@PAU2@@@UAA@XZ
+// FUNCTION: SHH360 0x82aa19b8 ??1?$TPropertyTemplateBase@U?$TProperty_GroupList@UTTextMessageBound@@@@UTTextMessageBound@@UTProperty_GroupInterface@@PAU2@@@UAA@XZ
+// FUNCTION: SHH360 0x82aa1a10 ??1?$TPropertyTemplateBase@U?$TProperty_GroupList@UTTextMessageBoundHull@@@@UTTextMessageBoundHull@@UTProperty_GroupInterface@@PAU2@@@UAA@XZ
+// FUNCTION: SHH360 0x82aa1a68 ??0?$TPropertyTemplateBase@U?$TProperty_GroupList@UTTextMessageBoundData@@@@UTTextMessageBoundData@@UTProperty_GroupInterface@@PAU2@@@QAA@XZ
+// FUNCTION: SHH360 0x82aa1c80 ?GetRTTIName@?$TProperty_GroupList@UTTextMessageBoundData@@@@SAPBDXZ
+// FUNCTION: SHH360 0x82aa1d10 ?GetRTTI@?$TProperty_GroupList@UTTextMessageBoundData@@@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82aa1ed0 ??0?$TPropertyTemplateBase@U?$TProperty_GroupList@UTTextMessageBoundSector@@@@UTTextMessageBoundSector@@UTProperty_GroupInterface@@PAU2@@@QAA@XZ
+// FUNCTION: SHH360 0x82aa20e8 ?GetRTTIName@?$TProperty_GroupList@UTTextMessageBoundSector@@@@SAPBDXZ
+// FUNCTION: SHH360 0x82aa2178 ?GetRTTI@?$TProperty_GroupList@UTTextMessageBoundSector@@@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82aa22d0 ??0?$TPropertyTemplateBase@U?$TProperty_GroupList@UTTextMessageBound@@@@UTTextMessageBound@@UTProperty_GroupInterface@@PAU2@@@QAA@XZ
+// FUNCTION: SHH360 0x82aa24e8 ?GetRTTIName@?$TProperty_GroupList@UTTextMessageBound@@@@SAPBDXZ
+// FUNCTION: SHH360 0x82aa2578 ?GetRTTI@?$TProperty_GroupList@UTTextMessageBound@@@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82aa26d0 ??0?$TPropertyTemplateBase@U?$TProperty_GroupList@UTTextMessageBoundHull@@@@UTTextMessageBoundHull@@UTProperty_GroupInterface@@PAU2@@@QAA@XZ
+// FUNCTION: SHH360 0x82aa28e8 ?GetRTTIName@?$TProperty_GroupList@UTTextMessageBoundHull@@@@SAPBDXZ
+// FUNCTION: SHH360 0x82aa2978 ?GetRTTI@?$TProperty_GroupList@UTTextMessageBoundHull@@@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82aa2cd0 ??$DestroyOpt@PAUTTextMessageBoundHull@@@detail@opt@@YAXPAUTTextMessageBoundHull@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82aa2d58 ??_GTTextMessageBound@@QAAPAXI@Z
+// FUNCTION: SHH360 0x82aa3358 ??0?$TProperty_GroupList@UTTextMessageBoundData@@@@QAA@PBDH@Z
+// FUNCTION: SHH360 0x82aa3988 ??0?$TProperty_GroupList@UTTextMessageBoundSector@@@@QAA@PBDH@Z
+// FUNCTION: SHH360 0x82aa3ca8 ??0?$TProperty_GroupList@UTTextMessageBound@@@@QAA@PBDH@Z
+// FUNCTION: SHH360 0x82aa3fc8 ??0?$TProperty_GroupList@UTTextMessageBoundHull@@@@QAA@PBDH@Z
+// FUNCTION: SHH360 0x82aa44e8 ??0?$TProperty_GroupList@UTTextMessageBoundData@@@@QAA@XZ
+// FUNCTION: SHH360 0x82aa4528 ??0?$TProperty_GroupList@UTTextMessageBoundSector@@@@QAA@XZ
+// FUNCTION: SHH360 0x82aa4568 ??0?$TProperty_GroupList@UTTextMessageBound@@@@QAA@XZ
+// FUNCTION: SHH360 0x82aa45a8 ??0?$TProperty_GroupList@UTTextMessageBoundHull@@@@QAA@XZ
+// FUNCTION: SHH360 0x82aa45e8 ??$DestroyOpt@PAUTTextMessageBound@@@detail@opt@@YAXPAUTTextMessageBound@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82aa53b8 ??0TTextMessageBoundSector@@QAA@XZ
+// FUNCTION: SHH360 0x82aa57b8 ??$Prop_AddGrpList_@UTTextMessageBoundData@@@TScriptDef@@QAAPAUTProperty@@PBDAAU?$TArray@UTTextMessageBoundData@@@@FG0H@Z
+// FUNCTION: SHH360 0x82aa57c0 ??0TTextMessageBoundHull@@QAA@ABU0@@Z
+// FUNCTION: SHH360 0x82aa5880 ??4TTextMessageBoundHull@@QAAAAU0@ABU0@@Z
+// FUNCTION: SHH360 0x82aa5a70 ??_GTTextMessageBoundSector@@QAAPAXI@Z
+// FUNCTION: SHH360 0x82aa5ac0 ??$placement_new@UTTextMessageBoundHull@@U1@@@YAPAUTTextMessageBoundHull@@PAXABU0@@Z
+// FUNCTION: SHH360 0x82aa6b30 ??$DestroyOpt@PAUTTextMessageBoundSector@@@detail@opt@@YAXPAUTTextMessageBoundSector@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82aa6c50 ??$UninitializedCopyOpt@PAUTTextMessageBoundHull@@PAU1@@detail@opt@@YAXPAUTTextMessageBoundHull@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82aa6e08 ??$placement_new@UTTextMessageBound@@U1@@@YAPAUTTextMessageBound@@PAXABU0@@Z
+// FUNCTION: SHH360 0x82aa73a8 ??$Move@PAUTTextMessageBoundHull@@PAU1@@opt@@YAXPAUTTextMessageBoundHull@@00@Z
+// FUNCTION: SHH360 0x82aa73d8 ??$UninitializedCopyOpt@PAUTTextMessageBound@@PAU1@@detail@opt@@YAXPAUTTextMessageBound@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82aa77e8 ?Reserve@?$TArray@UTTextMessageBoundHull@@@@QAAXH@Z
+// FUNCTION: SHH360 0x82aa78e0 ??$Move@PAUTTextMessageBound@@PAU1@@opt@@YAXPAUTTextMessageBound@@00@Z
+// FUNCTION: SHH360 0x82aa7ad8 ??1ISHTextMessageBoundManager@@UAA@XZ
+// FUNCTION: SHH360 0x82aa85c0 ??$Prop_AddGrpList_@UTTextMessageBoundHull@@@TScriptDef@@QAAPAUTProperty@@PBDAAU?$TArray@UTTextMessageBoundHull@@@@FG0H@Z
+// FUNCTION: SHH360 0x82aa8b00 ?AddAndGet@?$TArray@UTTextMessageBound@@@@QAAAAUTTextMessageBound@@ABU2@@Z
+// FUNCTION: SHH360 0x82aa8b40 ??$Prop_AddGrpList_@UTTextMessageBound@@@TScriptDef@@QAAPAUTProperty@@PBDAAU?$TArray@UTTextMessageBound@@@@FG0H@Z
+// FUNCTION: SHH360 0x82aa8b48 ??0TTextMessageBoundSector@@QAA@ABU0@@Z
+// FUNCTION: SHH360 0x82aa8bb8 ??4TTextMessageBoundSector@@QAAAAU0@ABU0@@Z
+// FUNCTION: SHH360 0x82aa8d98 ??$placement_new@UTTextMessageBoundSector@@U1@@@YAPAUTTextMessageBoundSector@@PAXABU0@@Z
+// FUNCTION: SHH360 0x82aa8ed8 ??$UninitializedCopyOpt@PAUTTextMessageBoundSector@@PAU1@@detail@opt@@YAXPAUTTextMessageBoundSector@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82aa90e0 ??$Move@PAUTTextMessageBoundSector@@PAU1@@opt@@YAXPAUTTextMessageBoundSector@@00@Z
+// FUNCTION: SHH360 0x82aa9c38 ??$Prop_AddGrpList_@UTTextMessageBoundSector@@@TScriptDef@@QAAPAUTProperty@@PBDAAU?$TArray@UTTextMessageBoundSector@@@@FG0H@Z
+// FUNCTION: SHH360 0x82a9d0e8 ?SlayEd_QueryDrawSpriteID@ISilentHillTextMessageBound@@QAAPBDXZ

@@ -129,7 +129,11 @@ struct ISilentHillTextMessageBound : public IBound
 	virtual void Event_UnTouch(const TEventParams_UnTouch& params);
 	virtual void Trigger();
 	virtual void UnTrigger();
+#ifdef _XBOX
+	const char* SlayEd_QueryDrawSpriteID();
+#else
 	virtual const char* SlayEd_QueryDrawSpriteID();
+#endif
 	virtual void SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList);
 protected:
 	void Activate();

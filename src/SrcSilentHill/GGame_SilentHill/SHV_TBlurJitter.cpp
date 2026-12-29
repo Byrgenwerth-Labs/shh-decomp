@@ -219,3 +219,6 @@ TGMMesh* TBlurJitter::GetTGMMesh() // FUNCTION: SHH 0x10df1490 // FUNCTION: SHH3
 		pTGMMesh = m_pTGMMesh;
 	return pTGMMesh;
 }
+
+// FUNCTION: SHH360 0x82b050b8 ?CurrentRatio@TOnOffCycle@@QBAMXZ
+// FUNCTION: SHH360 0x82b05198 ??0TMatrix3@@QAA@_N@Z

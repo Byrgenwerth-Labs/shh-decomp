@@ -250,3 +250,7 @@ void TCamComCockpitHat::GetDebugStrings(TArray<TColorString>& dStrings) // FUNCT
 // FUNCTION: SHH 0x10d05fd0 ??$Smooth@UTVector2@@@@YA?AUTVector2@@ABU0@0AAU0@MM@Z // STUB: SHH360 0x82a5ed38
 
 // FUNCTION: SHH 0x10d05680 static ValidateName
+
+// FUNCTION: SHH360 0x82a5e8f0 ??0TRotator@@QAA@MMM@Z
+// FUNCTION: SHH360 0x82a5ea98 ?GetRTTIName@TCamComCockpitHat@@SAPBDXZ
+// FUNCTION: SHH360 0x82a5ee20 ?GetRTTI@TCamComCockpitHat@@SA?AUTTypeInfoPrim@@XZ

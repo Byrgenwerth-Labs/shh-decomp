@@ -17,7 +17,9 @@ struct IDynamicMesh : public IMesh /* +0x0 */ {
 	virtual void Event_Bump(const TEventParams_Bump& bump, TEventOutput_Bump& output); // override, idynamicmesh.cpp:89
 	virtual void Ghost(); // override, idynamicmesh.cpp:119
 	virtual void UnGhost(); // override, idynamicmesh.cpp:131
+#ifndef _XBOX
 	virtual void Tick(const TGTickParams& tickParams); // PC only
+#endif
 	virtual void Event_ActivatedByPhysics(); // override, idynamicmesh.cpp:143
 	virtual void Event_DeactivatedByPhysics(); // override, idynamicmesh.cpp:151
 	const TString& GetCollisionSoundEntry() const { return m_collisionSoundEntry; }
@@ -40,9 +42,11 @@ struct IRagdollAttachment : public IEntity /* +0x0 */ {
 	IInstancePtr<IDynamicMesh> m_pDynamicMesh; /* +0x220 */
 	TIDString m_idsBoneName; /* +0x224 */
 	bool m_bTriggerOnStartup; /* +0x230 */
+#ifndef _XBOX
 	TArray<TIDString> unk234; /* PC only, +0x234 */
 	IInstancePtr<IDynamicMesh> unk254; /* PC only, +0x254 */
-	IRagdollAttachment() // FUNCTION: SHH 0x1029c1e0 // STUB: SHH360 0x8237e420
+#endif
+	IRagdollAttachment() // FUNCTION: SHH 0x1029c1e0 // FUNCTION: SHH360 0x8237e420
 		: m_pDynamicMesh(0)
 		, m_bTriggerOnStartup(true)
 	{}
@@ -51,7 +55,9 @@ struct IRagdollAttachment : public IEntity /* +0x0 */ {
 	virtual void Trigger(); // override, idynamicmesh.cpp:244
 	virtual void UnTrigger(); // override, idynamicmesh.cpp:251
 	virtual void Mtx_SetWorld(const TMatrix4& input, bool bUpdateRigidBodies); // override, idynamicmesh.cpp:228
+#ifndef _XBOX
 	virtual void SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList);
+#endif
 protected:
 	bool FreezeRagdollBone(); // idynamicmesh.cpp:257
 	bool UnfreezeRagdollBone(); // idynamicmesh.cpp:269

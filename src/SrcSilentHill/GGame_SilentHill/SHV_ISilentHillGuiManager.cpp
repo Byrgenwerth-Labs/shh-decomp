@@ -120,7 +120,7 @@ bool _UI::ISilentHillUIManager::Init() // FUNCTION: SHH 0x10d53890 // FUNCTION: 
 
 	return IUIManager::Init();
 }
-
+#ifndef _XBOX
 void _UI::ISilentHillUIManager::InitInLevel() // FUNCTION: SHH 0x10d53940
 {
 	bool bDisableWheel = false;
@@ -136,7 +136,7 @@ void _UI::ISilentHillUIManager::InitInLevel() // FUNCTION: SHH 0x10d53940
 	}
 	IUIManager::InitInLevel();
 }
-
+#endif
 void _UI::ISilentHillUIManager::Tick(const TGTickParams& params) // FUNCTION: SHH 0x10d539d0 // FUNCTION: SHH360 0x82a978a8
 {
 	if (TManager_SilentHill::GameMode() == GAMEMODE_Shell)
@@ -759,17 +759,17 @@ _UI::TUISilentHillLoadingScreenScriptInterface* _UI::ISilentHillLoadingScreenMan
 // FUNCTION: SHH 0x10d57350 ??_E?$TScriptDefTemplate@UISilentHillShellManager@_UI@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82a98db8
 
 // Explicit instantiations emitted by this unit.
-// FUNCTION: SHH 0x10d56c60 ?CreateInstance@?$TScriptDefTemplate@UISilentHillUIManager@_UI@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x82a98a50
+// FUNCTION: SHH 0x10d56c60 ?CreateInstance@?$TScriptDefTemplate@UISilentHillUIManager@_UI@@@@UAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82a98a50
 template IInstance* TScriptDefTemplate<_UI::ISilentHillUIManager>::CreateInstance();
 // FUNCTION: SHH 0x10d56de0 ?GetTypeInfo@?$TScriptDefTemplate@UISilentHillUIManager@_UI@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82a99718
 template TTypeInfoPrim TScriptDefTemplate<_UI::ISilentHillUIManager>::GetTypeInfo();
-// FUNCTION: SHH 0x10d56e10 ?CreateDefaultInstance@?$TScriptDefTemplate@UISilentHillUIManager@_UI@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82a99750
+// FUNCTION: SHH 0x10d56e10 ?CreateDefaultInstance@?$TScriptDefTemplate@UISilentHillUIManager@_UI@@@@MAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82a99750
 template IInstance* TScriptDefTemplate<_UI::ISilentHillUIManager>::CreateDefaultInstance();
-// FUNCTION: SHH 0x10d57000 ?CreateInstance@?$TScriptDefTemplate@UISilentHillShellManager@_UI@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x82a98b70
+// FUNCTION: SHH 0x10d57000 ?CreateInstance@?$TScriptDefTemplate@UISilentHillShellManager@_UI@@@@UAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82a98b70
 template IInstance* TScriptDefTemplate<_UI::ISilentHillShellManager>::CreateInstance();
 // FUNCTION: SHH 0x10d57180 ?GetTypeInfo@?$TScriptDefTemplate@UISilentHillShellManager@_UI@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82a99848
 template TTypeInfoPrim TScriptDefTemplate<_UI::ISilentHillShellManager>::GetTypeInfo();
-// FUNCTION: SHH 0x10d571b0 ?CreateDefaultInstance@?$TScriptDefTemplate@UISilentHillShellManager@_UI@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82a99880
+// FUNCTION: SHH 0x10d571b0 ?CreateDefaultInstance@?$TScriptDefTemplate@UISilentHillShellManager@_UI@@@@MAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82a99880
 template IInstance* TScriptDefTemplate<_UI::ISilentHillShellManager>::CreateDefaultInstance();
 // FUNCTION: SHH 0x10d56b80 ??$rtti_cast@UTUISilentHillScriptInterface@_UI@@@@YAPAUTUISilentHillScriptInterface@_UI@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x82a99aa8
 template _UI::TUISilentHillScriptInterface* rtti_cast<_UI::TUISilentHillScriptInterface>(TRTTI*);
@@ -779,9 +779,32 @@ template _UI::TUISilentHillLoadingScreenScriptInterface* rtti_cast<_UI::TUISilen
 
 // FUNCTION: SHH 0x10d56b40 ??_GISilentHillLoadingScreenManager@_UI@@UAEPAXI@Z // FUNCTION: SHH360 0x82a996b8
 // FUNCTION: SHH 0x10d576f0 ??_E?$TScriptDefTemplate@UISilentHillLoadingScreenManager@_UI@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82a98e08
-// FUNCTION: SHH 0x10d573a0 ?CreateInstance@?$TScriptDefTemplate@UISilentHillLoadingScreenManager@_UI@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x82a98c90
+// FUNCTION: SHH 0x10d573a0 ?CreateInstance@?$TScriptDefTemplate@UISilentHillLoadingScreenManager@_UI@@@@UAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82a98c90
 template IInstance* TScriptDefTemplate<_UI::ISilentHillLoadingScreenManager>::CreateInstance();
 // FUNCTION: SHH 0x10d57520 ?GetTypeInfo@?$TScriptDefTemplate@UISilentHillLoadingScreenManager@_UI@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82a99978
 template TTypeInfoPrim TScriptDefTemplate<_UI::ISilentHillLoadingScreenManager>::GetTypeInfo();
-// FUNCTION: SHH 0x10d57550 ?CreateDefaultInstance@?$TScriptDefTemplate@UISilentHillLoadingScreenManager@_UI@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82a999b0
+// FUNCTION: SHH 0x10d57550 ?CreateDefaultInstance@?$TScriptDefTemplate@UISilentHillLoadingScreenManager@_UI@@@@MAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82a999b0
 template IInstance* TScriptDefTemplate<_UI::ISilentHillLoadingScreenManager>::CreateDefaultInstance();
+
+// FUNCTION: SHH360 0x82a976f8 ?GetRTTIName@TUISilentHillScriptInterface@_UI@@SAPBDXZ
+// FUNCTION: SHH360 0x82a97708 ?GetRTTIName@TUISilentHillLoadingScreenScriptInterface@_UI@@SAPBDXZ
+// FUNCTION: SHH360 0x82a97728 ?GameMode@TManager_SilentHill@@SA?AW4EGameMode@@XZ
+// FUNCTION: SHH360 0x82a97738 ?SetXRotation@TUIMeshScreenItem@_UI@@QAAXM@Z
+// FUNCTION: SHH360 0x82a97740 ?SetYRotation@TUIMeshScreenItem@_UI@@QAAXM@Z
+// FUNCTION: SHH360 0x82a97748 ?SetZRotation@TUIMeshScreenItem@_UI@@QAAXM@Z
+// FUNCTION: SHH360 0x82a97750 ?XML_GetName@TUITipScreenItem@_UI@@SAPBDXZ
+// FUNCTION: SHH360 0x82a97760 ?XML_GetName@TUIControllerButtonIconChanger@_UI@@SAPBDXZ
+// FUNCTION: SHH360 0x82a97780 ??1?$TScriptDefTemplate@UISilentHillUIManager@_UI@@@@UAA@XZ
+// FUNCTION: SHH360 0x82a97800 ?GetRTTIName@ISilentHillUIManager@_UI@@SAPBDXZ
+// FUNCTION: SHH360 0x82a97eb8 ??1?$TScriptDefTemplate@UISilentHillShellManager@_UI@@@@UAA@XZ
+// FUNCTION: SHH360 0x82a97f38 ?GetRTTIName@ISilentHillShellManager@_UI@@SAPBDXZ
+// FUNCTION: SHH360 0x82a985c8 ??1?$TScriptDefTemplate@UISilentHillLoadingScreenManager@_UI@@@@UAA@XZ
+// FUNCTION: SHH360 0x82a98648 ?GetRTTIName@ISilentHillLoadingScreenManager@_UI@@SAPBDXZ
+// FUNCTION: SHH360 0x82a98a08 ??0?$TScriptDefTemplate@UISilentHillUIManager@_UI@@@@QAA@PBD0IH@Z
+// FUNCTION: SHH360 0x82a98b28 ??0?$TScriptDefTemplate@UISilentHillShellManager@_UI@@@@QAA@PBD0IH@Z
+// FUNCTION: SHH360 0x82a98c48 ??0?$TScriptDefTemplate@UISilentHillLoadingScreenManager@_UI@@@@QAA@PBD0IH@Z
+// FUNCTION: SHH360 0x82a98e58 ?GetRTTI@ISilentHillUIManager@_UI@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82a98f90 ?GetRTTI@ISilentHillShellManager@_UI@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82a990c8 ?GetRTTI@ISilentHillLoadingScreenManager@_UI@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82a99200 ?GetRTTI@TUISilentHillScriptInterface@_UI@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82a99238 ?GetRTTI@TUISilentHillLoadingScreenScriptInterface@_UI@@SA?AUTTypeInfoPrim@@XZ

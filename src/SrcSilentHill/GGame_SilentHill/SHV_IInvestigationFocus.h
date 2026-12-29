@@ -36,11 +36,19 @@ struct IInvestigationFocusPoint : public IEntity
 	virtual void Sleep();
 	virtual void Ghost();
 	virtual void UnGhost();
+#ifdef _XBOX
+	void SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList);
+#else
 	virtual void SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList);
+#endif
 	virtual void Serialize(TArchive& aArchive);
 	virtual void Prop_Serialize();
 	virtual bool SerializePersistentData(TArchive& aArchive);
+#ifdef _XBOX
+	const char* SlayEd_QueryDrawSpriteID();
+#else
 	virtual const char* SlayEd_QueryDrawSpriteID();
+#endif
 	virtual void UpdateIDLinks(TIDLinkHash& aIDLinkHash, unsigned int nUpdateTypes);
 	TIDString* GetInvitationTID() { return m_pStateMachine ? m_pStateMachine->GetInvitationTID() : 0; }
 	virtual void SetInvitation(TIDString invitation) { if (m_pStateMachine) m_pStateMachine->SetInvitationTID(invitation); } // FUNCTION: SHH 0x10e619f0 // FUNCTION: SHH360 0x82b50b10

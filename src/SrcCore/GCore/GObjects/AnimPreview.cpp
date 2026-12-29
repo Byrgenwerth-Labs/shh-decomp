@@ -104,3 +104,6 @@ void TAnimPreview::Prop_Serialize(TScriptDef* pDef, const TString& scriptName) /
 
 template void TArray<TString>::Sort(int (__cdecl*)(TString const*, TString const*));
 template void TArray<TString>::Sort(int, int, int (__cdecl*)(TString const*, TString const*));
+
+// FUNCTION: SHH360 0x82351048 fmodf
+// FUNCTION: SHH360 0x823510c0 ?TicksToTime@TTickTime@@SAMH@Z

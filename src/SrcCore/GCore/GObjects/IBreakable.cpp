@@ -625,9 +625,9 @@ template int TArray<TBreakableInclusionItem>::Add(TBreakableInclusionItem const&
 // FUNCTION: SHH 0x103556e0 ?GetParentTypeInfo@IBreakable@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82414028
 // FUNCTION: SHH 0x10355710 ?GetTypeName@IBreakable@@UAEPBDXZ // FUNCTION: SHH360 0x82413f48
 // FUNCTION: SHH 0x10355730 ?IsEditorType@IBreakable@@UBE_NXZ // FUNCTION: SHH360 0x82413f58
-// FUNCTION: SHH 0x103578b0 ?CreateInstance@?$TScriptDefTemplate@UIBreakable@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x82411b10
+// FUNCTION: SHH 0x103578b0 ?CreateInstance@?$TScriptDefTemplate@UIBreakable@@@@UAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82411b10
 // FUNCTION: SHH 0x10357a30 ?GetTypeInfo@?$TScriptDefTemplate@UIBreakable@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x824120d8
-// FUNCTION: SHH 0x10357a60 ?CreateDefaultInstance@?$TScriptDefTemplate@UIBreakable@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x824148f8
+// FUNCTION: SHH 0x10357a60 ?CreateDefaultInstance@?$TScriptDefTemplate@UIBreakable@@@@MAEPAUIInstance@@XZ // FUNCTION: SHH360 0x824148f8
 
 // FUNCTION: SHH 0x10354920
 void IBreakable::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList)
@@ -645,3 +645,34 @@ template void opt::detail::MoveOpt<TBreakableInclusionItem*, TBreakableInclusion
 template TProjectileManager* rtti_cast<TProjectileManager>(TRTTI*);
 // FUNCTION: SHH 0x10355f70 ??$Prop_AddGrpList__@UTBreakableInclusionItem@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTBreakableInclusionItem@@@@FG0H@Z // Bytes match; the referent at +0xca is a __FILE__ string (c:\slayer\pc\srccore\gcore\gobje...) that the unit's path spelling must reproduce. // STUB: SHH360 0x824149f0
 template TProperty* TPropertySystem::Prop_AddGrpList__<TBreakableInclusionItem, TScriptDef>(const char*, TArray<TBreakableInclusionItem>&, short, unsigned short, const char*, int);
+
+// FUNCTION: SHH360 0x82411648 ?IsDead@IBreakable@@QBA_NXZ
+// FUNCTION: SHH360 0x82411650 ?GetRTTIName@TProjectileManager@@SAPBDXZ
+// FUNCTION: SHH360 0x82411660 ?GetCollidingProjectile@TProjectileManager@@QBAPBUTWeaponProjectile@@XZ
+// FUNCTION: SHH360 0x82411668 ??1?$TScriptDefTemplate@UIBreakable@@@@UAA@XZ
+// FUNCTION: SHH360 0x82411ac8 ??0?$TScriptDefTemplate@UIBreakable@@@@QAA@PBD0IH@Z
+// FUNCTION: SHH360 0x82411cb0 ?Length@?$TArray@UTBreakableInclusionItem@@@@QBAHXZ
+// FUNCTION: SHH360 0x82411cb8 ?Begin@?$TArray@UTBreakableInclusionItem@@@@QAAPAUTBreakableInclusionItem@@XZ
+// FUNCTION: SHH360 0x82411cc0 ?End@?$TArray@UTBreakableInclusionItem@@@@QAAPAUTBreakableInclusionItem@@XZ
+// FUNCTION: SHH360 0x82411d60 ??$Prop_AddGrp__@UTExplosionProperties@@UTScriptDef@@@TPropertySystem@@IAAPAUTProperty@@PBDAAUTExplosionProperties@@G0H@Z
+// FUNCTION: SHH360 0x82411e80 ??0TBreakableInclusionItem@@QAA@ABU0@@Z
+// FUNCTION: SHH360 0x82411ec0 ??_GTBreakableInclusionItem@@QAAPAXI@Z
+// FUNCTION: SHH360 0x82411f18 ?IsPtrType@?$type_utils@UTBreakableInclusionItem@@@@SA_NXZ
+// FUNCTION: SHH360 0x82411f20 ?IsInGlobalHeap@?$type_utils@UTBreakableInclusionItem@@@@SA_NABUTBreakableInclusionItem@@@Z
+// FUNCTION: SHH360 0x82411f50 ??$placement_new@UTBreakableInclusionItem@@U1@@@YAPAUTBreakableInclusionItem@@PAXABU0@@Z
+// FUNCTION: SHH360 0x82411fb0 ?GetRTTI@TProjectileManager@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x824120c8 ??4TSoundEmitterParams@@QAAAAU0@ABU0@@Z
+// FUNCTION: SHH360 0x82412110 ??A?$TArray@UTBreakableInclusionItem@@@@QAAAAUTBreakableInclusionItem@@H@Z
+// FUNCTION: SHH360 0x82412118 ??$Prop_AddGrp_@UTExplosionProperties@@@TScriptDef@@QAAPAUTProperty@@PBDAAUTExplosionProperties@@G0H@Z
+// FUNCTION: SHH360 0x82412190 ??0TBreakableInclusionItem@@QAA@XZ
+// FUNCTION: SHH360 0x824121d0 ??4TBreakableInclusionItem@@QAAAAU0@ABU0@@Z
+// FUNCTION: SHH360 0x82412210 ??$DestroyOpt@PAUTBreakableInclusionItem@@@detail@opt@@YAXPAUTBreakableInclusionItem@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82412260 ??$UninitializedCopyOpt@PAUTBreakableInclusionItem@@PAU1@@detail@opt@@YAXPAUTBreakableInclusionItem@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82412a78 ??$Move@PAUTBreakableInclusionItem@@PAU1@@opt@@YAXPAUTBreakableInclusionItem@@00@Z
+// FUNCTION: SHH360 0x824138e8 ??1?$TPropertyTemplateBase@U?$TProperty_GroupList@UTBreakableInclusionItem@@@@UTBreakableInclusionItem@@UTProperty_GroupInterface@@PAU2@@@UAA@XZ
+// FUNCTION: SHH360 0x82413940 ??0?$TPropertyTemplateBase@U?$TProperty_GroupList@UTBreakableInclusionItem@@@@UTBreakableInclusionItem@@UTProperty_GroupInterface@@PAU2@@@QAA@XZ
+// FUNCTION: SHH360 0x82413b58 ?GetRTTIName@?$TProperty_GroupList@UTBreakableInclusionItem@@@@SAPBDXZ
+// FUNCTION: SHH360 0x82413be8 ?GetRTTI@?$TProperty_GroupList@UTBreakableInclusionItem@@@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x824140b8 ??0?$TProperty_GroupList@UTBreakableInclusionItem@@@@QAA@PBDH@Z
+// FUNCTION: SHH360 0x824144f0 ??0?$TProperty_GroupList@UTBreakableInclusionItem@@@@QAA@XZ
+// FUNCTION: SHH360 0x82414df8 ??$Prop_AddGrpList_@UTBreakableInclusionItem@@@TScriptDef@@QAAPAUTProperty@@PBDAAU?$TArray@UTBreakableInclusionItem@@@@FG0H@Z

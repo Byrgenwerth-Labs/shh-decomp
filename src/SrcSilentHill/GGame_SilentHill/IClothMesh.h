@@ -53,7 +53,9 @@ protected:
 	bool m_bDisableWhenUntriggered;
 	bool m_bAttachVertsOnUntrigger;
 	bool m_bReleaseVertsOnTrigger;
+#ifndef _XBOX
 	TArray<TString> unk40C; // PC editor's list of cloth submesh names.
+#endif
 public:
 	INSTANCE_DECLARE(IClothMesh, IMesh, true)
 	IClothMesh(); // iclothmesh.cpp:17
@@ -73,7 +75,9 @@ public:
 	bool ReleaseVerts() { return m_bReleaseVertsOnTrigger; } // iclothmesh.h:87
 	bool AttachVerts() { return m_bAttachVertsOnUntrigger; } // iclothmesh.h:89
 	virtual void SetupMeshes(); // iclothmesh.cpp:224
+#ifndef _XBOX
 	virtual void SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList);
+#endif
 	virtual void DeleteMeshes(); // iclothmesh.cpp:281
 };
 

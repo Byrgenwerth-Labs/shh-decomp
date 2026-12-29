@@ -17,7 +17,9 @@ public:
 	virtual void SortSingletonsForInit(TArray<IObject *>& dObject); // shv_tgsilenthillinterface.cpp:528
 	virtual void Init(); // shv_tgsilenthillinterface.cpp:535
 	virtual void DeInit(); // shv_tgsilenthillinterface.cpp:551
+#ifndef _XBOX
 	virtual void OnMapUnload();
+#endif
 	virtual void InstanceInit(); // shv_tgsilenthillinterface.cpp:738
 	virtual void InitConsole(); // shv_tgsilenthillinterface.cpp:635
 	virtual void UnDeadstrip(bool bAlwaysTrue); // shv_tgsilenthill_deadstrip.cpp:57
@@ -99,8 +101,6 @@ struct TConsoleCommandTest : public TConsoleCommand
 	virtual const char* GetDescription() const { return "Stub to test/debug situational code."; } // FUNCTION: SHH 0x10dee380 // FUNCTION: SHH360 0x82afe690
 	virtual bool Execute(const TArray<TString>& dArguments);
 };
-
-
 
 
 

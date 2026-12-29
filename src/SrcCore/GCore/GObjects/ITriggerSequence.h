@@ -81,7 +81,11 @@ struct ITriggerSequence : public IEntity
 	virtual void Unlock();
 	virtual void SerializeProperties(TArchive& aArchive);
 	virtual void Prop_Serialize();
+#ifdef _XBOX
+	void SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList);
+#else
 	virtual void SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList);
+#endif
 	virtual void InformLeavingSequence(const scripting::TSequence* pSequence);
 	virtual void InformLoopedSequence(const scripting::TSequence* pSequence);
 	virtual void Tick(const TGTickParams& params);

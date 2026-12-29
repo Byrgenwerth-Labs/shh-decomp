@@ -1057,3 +1057,15 @@ void _UI::TUISilentHillScriptInterface::AmmoCount_TurnOffInstantly() // FUNCTION
 }
 
 #undef CALL_UI_SCRIPT
+
+// FUNCTION: SHH360 0x82ae8680 ?HasGameBeenBeaten@TSilentHillSaveGameData@Sessions@@QBA_NXZ
+// FUNCTION: SHH360 0x82ae8688 ?HasSeenUFOEnding@TSilentHillSaveGameData@Sessions@@QBA_NXZ
+// FUNCTION: SHH360 0x82ae8690 ?HasGameBeenBeaten@TSilentHillLoadSaveInterface@Sessions@@QBA_NXZ
+// FUNCTION: SHH360 0x82ae8698 ?HasSeenUFOEnding@TSilentHillLoadSaveInterface@Sessions@@QBA_NXZ
+// FUNCTION: SHH360 0x82ae86a0 ?Disable@TUISelectionAnimationScript@_UI@@QAAX_N@Z
+// FUNCTION: SHH360 0x82ae86a8 ?Disable@TUIReticuleScript@_UI@@QAAXXZ
+// FUNCTION: SHH360 0x82ae86b8 ?Enable@TUIReticuleScript@_UI@@QAAXXZ
+// FUNCTION: SHH360 0x82ae86c8 ?IsTitleScreenActive@TUILoadingScreenScript@_UI@@QBA_NXZ
+// FUNCTION: SHH360 0x82ae8720 ??_ETUISilentHillScript@_UI@@UAAPAXI@Z
+// FUNCTION: SHH360 0x82ae9068 ?IsEmpty@?$TArray@PAUTUIScript@_UI@@@@QBA_NXZ
+// FUNCTION: SHH360 0x82ae97f8 ?IsScriptListEmpty@TUIScriptInterface@_UI@@QBA_NXZ

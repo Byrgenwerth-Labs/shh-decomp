@@ -16,7 +16,7 @@ struct TBlurJitter;
 
 struct IInvestigationFocusState
 {
-	inline IInvestigationFocusState(); // FUNCTION: SHH 0x10e614d0 // STUB: SHH360 0x82b50660
+	inline IInvestigationFocusState(); // FUNCTION: SHH 0x10e614d0 // FUNCTION: SHH360 0x82b50660
 	TIDString* GetInvitationTID() { return &m_tidInvitation; }
 	void SetInvitationTID(TIDString tid) { m_tidInvitation = tid; }
 	void SetFocusPoint(IInvestigationFocusPoint* pFP) { m_pFP = pFP; }
@@ -32,7 +32,11 @@ struct IInvestigationFocusState
 	virtual bool IsDone() { return true; } // FUNCTION: SHH 0x10e616a0 // FUNCTION: SHH360 0x82b507d0
 	virtual void Prop_Serialize(TScriptDef*) = 0;
 	virtual bool SerializePersistentData(TArchive& aArchive);
+#ifdef _XBOX
+	void SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList);
+#else
 	virtual void SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList);
+#endif
 	virtual bool CheckForExternalActions() { return false; } // FUNCTION: SHH 0x10e616b0 // FUNCTION: SHH360 0x82b507d8
 	virtual void SendActivateFPTriggers();
 	virtual void SendDeactivateFPTriggers();
@@ -47,7 +51,11 @@ struct IInvestigationFocusState
 	void ReplicateTriggerList(TArray<IInstancePtr<IObject> >& dSrcTriggerList);
 	virtual bool IsThisInputConsumed(TInvestigationInputEnum) { return false; } // FUNCTION: SHH 0x10e616d0 // FUNCTION: SHH360 0x82b507e8
 	virtual bool DoesThisInputActivateThisFocusPoint() { return false; } // FUNCTION: SHH 0x10e616f0 // FUNCTION: SHH360 0x82b507f0
+#ifdef _XBOX
+	bool IsCursorInBounds(int) { return false; }
+#else
 	virtual bool IsCursorInBounds(int) { return false; } // FUNCTION: SHH 0x10e61700
+#endif
 	void SetActionDelay(float actionDelay) { m_fActionDelay = actionDelay; m_fDelayTimer = actionDelay; }
 	void SetExitDelay(float exitDelay) { m_fExitDelay = exitDelay; m_fDelayTimer = exitDelay; }
 	void StartActionDelay() { m_fDelayTimer = m_fActionDelay; m_bDelayPaused = false; }
@@ -66,7 +74,9 @@ struct IInvestigationFocusState
 	bool m_bPerformAction;
 	bool m_bDelayPaused;
 	TXML2DGridLocation m_location;
+#ifndef _XBOX
 	TArray<TIDString> unk2C; // PC-only invitation strings
+#endif
 	TArray<TBlurJitter> m_dBlurJitters;
 	TArray<IInstancePtr<IInvestigationFocusPoint> > m_dSuccessActivateFPList;
 	TArray<IInstancePtr<IInvestigationFocusPoint> > m_dSuccessDeactivateFPList;

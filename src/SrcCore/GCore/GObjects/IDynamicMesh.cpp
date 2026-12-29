@@ -17,7 +17,7 @@
 #include "StdMemory.h"
 
 INSTANCE_IMPLEMENT(IDynamicMesh, IMesh) // FUNCTION: SHH 0x10298970 // FUNCTION: SHH 0x10298980 // FUNCTION: SHH 0x10298990 // FUNCTION: SHH 0x102989a0 // FUNCTION: SHH 0x102989b0 // FUNCTION: SHH360 0x8237da08 // FUNCTION: SHH360 0x8237da18 // FUNCTION: SHH360 0x8237da28 // FUNCTION: SHH360 0x8237da30 // FUNCTION: SHH360 0x8237da40
-INSTANCE_IMPLEMENT(IRagdollAttachment, IEntity) // FUNCTION: SHH 0x10299610 // FUNCTION: SHH 0x10299620 // FUNCTION: SHH 0x10299630 // FUNCTION: SHH 0x10299640 // FUNCTION: SHH 0x10299650 // FUNCTION: SHH360 0x8237dd78 // FUNCTION: SHH360 0x8237dd88 // STUB: SHH360 0x8237dd98 // FUNCTION: SHH360 0x8237dda0 // FUNCTION: SHH360 0x8237ddb0
+INSTANCE_IMPLEMENT(IRagdollAttachment, IEntity) // FUNCTION: SHH 0x10299610 // FUNCTION: SHH 0x10299620 // FUNCTION: SHH 0x10299630 // FUNCTION: SHH 0x10299640 // FUNCTION: SHH 0x10299650 // FUNCTION: SHH360 0x8237dd78 // FUNCTION: SHH360 0x8237dd88 // FUNCTION: SHH360 0x8237dd98 // FUNCTION: SHH360 0x8237dda0 // FUNCTION: SHH360 0x8237ddb0
 
 IDynamicMesh::IDynamicMesh() // FUNCTION: SHH 0x102989f0 // STUB: SHH360 0x8237fc30
 	: m_fLastImpactStimulus(0.0f)
@@ -134,7 +134,7 @@ void IDynamicMesh::UnGhost() // FUNCTION: SHH 0x102991b0 // STUB: SHH360 0x8237e
 		m_pMesh->m_pModel->SetVisible(true);
 	}
 }
-
+#ifndef _XBOX
 void IDynamicMesh::Tick(const TGTickParams& params) // FUNCTION: SHH 0x10299290
 {
 	IMesh::Tick(params);
@@ -149,7 +149,7 @@ void IDynamicMesh::Tick(const TGTickParams& params) // FUNCTION: SHH 0x10299290
 		}
 	}
 }
-
+#endif
 void IDynamicMesh::Event_ActivatedByPhysics() // FUNCTION: SHH 0x10299320 // FUNCTION: SHH360 0x8237dae0
 {
 	IMesh::Event_ActivatedByPhysics();
@@ -290,6 +290,7 @@ bool IRagdollAttachment::UnfreezeRagdollBone() // FUNCTION: SHH 0x102999e0 // FU
 	return pDynamicMesh->UnFreezeTranslationOnRagdollBone(m_idsBoneName);
 }
 
+#ifndef _XBOX
 void IRagdollAttachment::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList) // FUNCTION: SHH 0x10299a20
 {
 	IEntity::SlayEd_QueryDrawInfo(dList);
@@ -307,6 +308,7 @@ void IRagdollAttachment::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList) /
 	}
 	unk254 = m_pDynamicMesh;
 }
+#endif
 
 // FUNCTION: SHH 0x1029a040 ?GetRenderPosition@IMesh@@UBEABUTMatrix4@@XZ // FUNCTION: SHH360 0x8237fcf8
 // FUNCTION: SHH 0x1029a060 ?GetAlphaFadeConvergenceFactor@IMesh@@MAEMXZ // FUNCTION: SHH360 0x8237fd00
@@ -324,7 +326,7 @@ void IRagdollAttachment::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList) /
 // FUNCTION: SHH 0x1029c370 ?GetParentTypeInfo@IRagdollAttachment@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x8237e558
 // FUNCTION: SHH 0x1029c3a0 ?GetTypeName@IRagdollAttachment@@UAEPBDXZ // FUNCTION: SHH360 0x8237e478
 // FUNCTION: SHH 0x1029c3c0 ?IsEditorType@IRagdollAttachment@@UBE_NXZ // FUNCTION: SHH360 0x8237e488
-// FUNCTION: SHH 0x1029c3d0 ??_GIRagdollAttachment@@UAEPAXI@Z // STUB: SHH360 0x8237e9f0
+// FUNCTION: SHH 0x1029c3d0 ??_GIRagdollAttachment@@UAEPAXI@Z // FUNCTION: SHH360 0x8237e9f0
 
 namespace physics { struct TRigidBody; }
 
@@ -395,19 +397,70 @@ template TProperty* TScriptDef::Prop_AddInstPtrList<IRagdollAttachment>(const ch
 template TProperty* TScriptDef::Prop_AddInstPtr<IDynamicMesh>(const char*, IInstancePtr<IDynamicMesh>&, unsigned short);
 // FUNCTION: SHH 0x1029aea0 ?Idx@?$TArray@U?$IInstancePtr@UIRagdollAttachment@@@@@@QBEHABU?$IInstancePtr@UIRagdollAttachment@@@@@Z // FUNCTION: SHH360 0x8237e818
 template int TArray<IInstancePtr<IRagdollAttachment> >::Idx(IInstancePtr<IRagdollAttachment> const&)const ;
-// FUNCTION: SHH 0x1029baf0 ?CreateInstance@?$TScriptDefTemplate@UIDynamicMesh@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x8237de30
+// FUNCTION: SHH 0x1029baf0 ?CreateInstance@?$TScriptDefTemplate@UIDynamicMesh@@@@UAEPAUIInstance@@XZ // FUNCTION: SHH360 0x8237de30
 template IInstance* TScriptDefTemplate<IDynamicMesh>::CreateInstance();
 // FUNCTION: SHH 0x1029bc70 ?GetTypeInfo@?$TScriptDefTemplate@UIDynamicMesh@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x8237e5c8
 template TTypeInfoPrim TScriptDefTemplate<IDynamicMesh>::GetTypeInfo();
-// FUNCTION: SHH 0x1029bca0 ?CreateDefaultInstance@?$TScriptDefTemplate@UIDynamicMesh@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x8237ff20
+// FUNCTION: SHH 0x1029bca0 ?CreateDefaultInstance@?$TScriptDefTemplate@UIDynamicMesh@@@@MAEPAUIInstance@@XZ // FUNCTION: SHH360 0x8237ff20
 template IInstance* TScriptDefTemplate<IDynamicMesh>::CreateDefaultInstance();
-// FUNCTION: SHH 0x1029be90 ?CreateInstance@?$TScriptDefTemplate@UIRagdollAttachment@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x8237df50
+// FUNCTION: SHH 0x1029be90 ?CreateInstance@?$TScriptDefTemplate@UIRagdollAttachment@@@@UAEPAUIInstance@@XZ // FUNCTION: SHH360 0x8237df50
 template IInstance* TScriptDefTemplate<IRagdollAttachment>::CreateInstance();
 // FUNCTION: SHH 0x1029c010 ?GetTypeInfo@?$TScriptDefTemplate@UIRagdollAttachment@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x8237e600
 template TTypeInfoPrim TScriptDefTemplate<IRagdollAttachment>::GetTypeInfo();
-// FUNCTION: SHH 0x1029c040 ?CreateDefaultInstance@?$TScriptDefTemplate@UIRagdollAttachment@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x8237e638
+// FUNCTION: SHH 0x1029c040 ?CreateDefaultInstance@?$TScriptDefTemplate@UIRagdollAttachment@@@@MAEPAUIInstance@@XZ // FUNCTION: SHH360 0x8237e638
 template IInstance* TScriptDefTemplate<IRagdollAttachment>::CreateDefaultInstance();
 
 // FUNCTION: SHH 0x1029be40 ??_G?$TScriptDefTemplate@UIDynamicMesh@@@@UAEPAXI@Z // FUNCTION: SHH360 0x8237e028
 // FUNCTION: SHH 0x1029c470 ??_G?$TScriptDefTemplate@UIRagdollAttachment@@@@UAEPAXI@Z // FUNCTION: SHH360 0x8237e078
 // FUNCTION: SHH 0x1029a330 ??1TScopeMemTracker@memory@@QAE@XZ // FUNCTION: SHH360 0x8237d9b0
+
+// FUNCTION: SHH360 0x8237d970 ??0TScopeMemTracker@memory@@QAA@PBDW4TMemoryGroup@@@Z
+// FUNCTION: SHH360 0x8237d9b8 ?UpdateOnce@TNavMeshOccupier@@QAAXXZ
+// FUNCTION: SHH360 0x8237d9c8 ?UpdateOn@TNavMeshOccupier@@QAAXXZ
+// FUNCTION: SHH360 0x8237d9d8 ?GetRTTIName@IRagdollAttachment@@SAPBDXZ
+// FUNCTION: SHH360 0x8237d9e8 ?HasRagdoll@THavokRagdollManager@@QBA_NXZ
+// FUNCTION: SHH360 0x8237da00 ??1?$TScriptDefTemplate@UIDynamicMesh@@@@UAA@XZ
+// FUNCTION: SHH360 0x8237dd70 ??1?$TScriptDefTemplate@UIRagdollAttachment@@@@UAA@XZ
+// FUNCTION: SHH360 0x8237dde8 ??0?$TScriptDefTemplate@UIDynamicMesh@@@@QAA@PBD0IH@Z
+// FUNCTION: SHH360 0x8237df08 ??0?$TScriptDefTemplate@UIRagdollAttachment@@@@QAA@PBD0IH@Z
+// FUNCTION: SHH360 0x8237e140 ?Length@?$TArray@U?$IInstancePtr@UIRagdollAttachment@@@@@@QBAHXZ
+// FUNCTION: SHH360 0x8237e148 ??0?$IInstancePtr@UIDynamicMesh@@@@QAA@H@Z
+// FUNCTION: SHH360 0x8237e160 ?IsPtrType@?$type_utils@U?$IInstancePtr@UIRagdollAttachment@@@@@@SA_NXZ
+// FUNCTION: SHH360 0x8237e168 ?IsInGlobalHeap@?$type_utils@U?$IInstancePtr@UIRagdollAttachment@@@@@@SA_NABU?$IInstancePtr@UIRagdollAttachment@@@@@Z
+// FUNCTION: SHH360 0x8237e170 ?Begin@?$TArray@U?$IInstancePtr@UIRagdollAttachment@@@@@@QAAPAU?$IInstancePtr@UIRagdollAttachment@@@@XZ
+// FUNCTION: SHH360 0x8237e178 ?End@?$TArray@U?$IInstancePtr@UIRagdollAttachment@@@@@@QAAPAU?$IInstancePtr@UIRagdollAttachment@@@@XZ
+// FUNCTION: SHH360 0x8237e218 ??0?$IInstancePtr@UIRagdollAttachment@@@@QAA@ABU0@@Z
+// FUNCTION: SHH360 0x8237e228 ?GetPtr@?$IInstancePtr@UIRagdollAttachment@@@@QBAPAUIRagdollAttachment@@XZ
+// FUNCTION: SHH360 0x8237e230 ??$?8UIRagdollAttachment@@U0@@@YA_NABU?$IInstancePtr@UIRagdollAttachment@@@@0@Z
+// FUNCTION: SHH360 0x8237e280 ?GetPtr@?$IInstancePtr@UIDynamicMesh@@@@QBAPAUIDynamicMesh@@XZ
+// FUNCTION: SHH360 0x8237e288 ?Begin@?$TArray@PAUTRigidBody@physics@@@@QAAPAPAUTRigidBody@physics@@XZ
+// FUNCTION: SHH360 0x8237e290 ?End@?$TArray@PAUTRigidBody@physics@@@@QAAPAPAUTRigidBody@physics@@XZ
+// FUNCTION: SHH360 0x8237e2d0 ?Begin@?$TArray@PAUTRigidBody@physics@@@@QBAPBQAUTRigidBody@physics@@XZ
+// FUNCTION: SHH360 0x8237e2d8 ?End@?$TArray@PAUTRigidBody@physics@@@@QBAPBQAUTRigidBody@physics@@XZ
+// FUNCTION: SHH360 0x8237e2f0 ??$DestroyOpt@PAPAUTRigidBody@physics@@@detail@opt@@YAXPAPAUTRigidBody@physics@@0U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x8237e2f8 ??_G?$IInstancePtr@UIRagdollAttachment@@@@QAAPAXI@Z
+// FUNCTION: SHH360 0x8237e338 ??4?$IInstancePtr@UIRagdollAttachment@@@@QAAAAU0@ABU0@@Z
+// FUNCTION: SHH360 0x8237e348 ?IsPtrType@?$type_utils@PAUTRigidBody@physics@@@@SA_NXZ
+// FUNCTION: SHH360 0x8237e350 ?IsInGlobalHeap@?$type_utils@PAUTRigidBody@physics@@@@SA_NPBUTRigidBody@physics@@@Z
+// FUNCTION: SHH360 0x8237e358 ??$placement_new@U?$IInstancePtr@UIRagdollAttachment@@@@U1@@@YAPAU?$IInstancePtr@UIRagdollAttachment@@@@PAXABU0@@Z
+// FUNCTION: SHH360 0x8237e3a0 ??$UninitializedCopyOpt@PAPAUTRigidBody@physics@@PAPAU12@@detail@opt@@YAXPAPAUTRigidBody@physics@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x8237e3c8 ??$MoveOpt@PAUTRigidBody@physics@@@detail@opt@@YAXPAPAUTRigidBody@physics@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x8237e3e8 ?GetRTTI@IRagdollAttachment@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x8237e750 ??A?$TArray@U?$IInstancePtr@UIRagdollAttachment@@@@@@QAAAAU?$IInstancePtr@UIRagdollAttachment@@@@H@Z
+// FUNCTION: SHH360 0x8237e800 ??C?$IInstancePtr@UIDynamicMesh@@@@QBAPAUIDynamicMesh@@XZ
+// FUNCTION: SHH360 0x8237e808 ??B?$IInstancePtr@UIRagdollAttachment@@@@QBAPAUIRagdollAttachment@@XZ
+// FUNCTION: SHH360 0x8237e810 ??C?$IInstancePtr@UIRagdollAttachment@@@@QBAPAUIRagdollAttachment@@XZ
+// FUNCTION: SHH360 0x8237e890 ??$Destroy@PAPAUTRigidBody@physics@@@opt@@YAXPAPAUTRigidBody@physics@@0@Z
+// FUNCTION: SHH360 0x8237e898 ??$DestroyOpt@PAU?$IInstancePtr@UIRagdollAttachment@@@@@detail@opt@@YAXPAU?$IInstancePtr@UIRagdollAttachment@@@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x8237e8a0 ??$UninitializedCopyOpt@PAU?$IInstancePtr@UIRagdollAttachment@@@@PAU1@@detail@opt@@YAXPAU?$IInstancePtr@UIRagdollAttachment@@@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x8237e8d0 ??$MoveOpt@PAU?$IInstancePtr@UIRagdollAttachment@@@@PAU1@@detail@opt@@YAXPAU?$IInstancePtr@UIRagdollAttachment@@@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x8237e9a8 ??$UninitializedCopy@PAPAUTRigidBody@physics@@PAPAU12@@opt@@YAXPAPAUTRigidBody@physics@@00@Z
+// FUNCTION: SHH360 0x8237e9d0 ??$Move@PAPAUTRigidBody@physics@@PAPAU12@@opt@@YAXPAPAUTRigidBody@physics@@00@Z
+// FUNCTION: SHH360 0x8237ea50 ?SetGhostingStateFlag@TRndRenderable@@QAAXXZ
+// FUNCTION: SHH360 0x8237ead0 ?ClearGhostingStateFlag@TRndRenderable@@QAAXXZ
+// FUNCTION: SHH360 0x8237f380 ??$Destroy@PAU?$IInstancePtr@UIRagdollAttachment@@@@@opt@@YAXPAU?$IInstancePtr@UIRagdollAttachment@@@@0@Z
+// FUNCTION: SHH360 0x8237f430 ??$UninitializedCopy@PAU?$IInstancePtr@UIRagdollAttachment@@@@PAU1@@opt@@YAXPAU?$IInstancePtr@UIRagdollAttachment@@@@00@Z
+// FUNCTION: SHH360 0x8237fb38 ?Reserve@?$TArray@PAUTRigidBody@physics@@@@QAAXH@Z
+// FUNCTION: SHH360 0x82380018 ?RemoveItem@?$TArray@U?$IInstancePtr@UIRagdollAttachment@@@@@@QAA_NABU?$IInstancePtr@UIRagdollAttachment@@@@@Z
+// FUNCTION: SHH360 0x82380580 ?AddUnique@?$TArray@U?$IInstancePtr@UIRagdollAttachment@@@@@@QAAHABU?$IInstancePtr@UIRagdollAttachment@@@@@Z
+// FUNCTION: SHH360 0x8237e590 ??1IRagdollAttachment@@UAA@XZ

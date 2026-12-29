@@ -367,3 +367,20 @@ template void TArray<mesh::TPropertiesBaseContainer*>::MoveToNewBuffer();
 template void TArray<mesh::TPropertiesBaseContainer*>::SetAllocLength(int);
 template mesh::TPropertiesBaseContainer** TArray<mesh::TPropertiesBaseContainer*>::Allocate(int);
 template void TArray<mesh::TPropertiesBaseContainer*>::Erase(mesh::TPropertiesBaseContainer**, mesh::TPropertiesBaseContainer**);
+
+// FUNCTION: SHH360 0x823d0738 ?XML_GetName@TPropertiesBaseContainer@mesh@@SAPBDXZ
+// FUNCTION: SHH360 0x823d0e08 ?Length@?$TArray@PAUTPropertiesBaseContainer@mesh@@@@QBAHXZ
+// FUNCTION: SHH360 0x823d0e10 ?Begin@?$TArray@PAUTPropertiesBaseContainer@mesh@@@@QAAPAPAUTPropertiesBaseContainer@mesh@@XZ
+// FUNCTION: SHH360 0x823d0e18 ?End@?$TArray@PAUTPropertiesBaseContainer@mesh@@@@QAAPAPAUTPropertiesBaseContainer@mesh@@XZ
+// FUNCTION: SHH360 0x823d0eb8 ??$DestroyOpt@PAPAUTPropertiesBaseContainer@mesh@@@detail@opt@@YAXPAPAUTPropertiesBaseContainer@mesh@@0U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x823d0ec0 ?IsPtrType@?$type_utils@PAUTPropertiesBaseContainer@mesh@@@@SA_NXZ
+// FUNCTION: SHH360 0x823d0ec8 ?IsInGlobalHeap@?$type_utils@PAUTPropertiesBaseContainer@mesh@@@@SA_NPBUTPropertiesBaseContainer@mesh@@@Z
+// FUNCTION: SHH360 0x823d0ef8 ??$UninitializedCopyOpt@PAPAUTPropertiesBaseContainer@mesh@@PAPAU12@@detail@opt@@YAXPAPAUTPropertiesBaseContainer@mesh@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x823d0f20 ??$MoveOpt@PAUTPropertiesBaseContainer@mesh@@@detail@opt@@YAXPAPAUTPropertiesBaseContainer@mesh@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x823d0f98 ?GetRTTIName@TPropertiesBaseContainer@mesh@@SAPBDXZ
+// FUNCTION: SHH360 0x823d0fc8 ??4TPropertiesBase@mesh@@QAAAAU01@ABU01@@Z
+// FUNCTION: SHH360 0x823d1048 ?GetRTTI@TPropertiesBaseContainer@mesh@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x823d1430 ??A?$TArray@PAUTPropertiesBaseContainer@mesh@@@@QAAAAPAUTPropertiesBaseContainer@mesh@@H@Z
+// FUNCTION: SHH360 0x823d1438 ??$Destroy@PAPAUTPropertiesBaseContainer@mesh@@@opt@@YAXPAPAUTPropertiesBaseContainer@mesh@@0@Z
+// FUNCTION: SHH360 0x823d15b0 ??$UninitializedCopy@PAPAUTPropertiesBaseContainer@mesh@@PAPAU12@@opt@@YAXPAPAUTPropertiesBaseContainer@mesh@@00@Z
+// FUNCTION: SHH360 0x823d1680 ??$Move@PAPAUTPropertiesBaseContainer@mesh@@PAPAU12@@opt@@YAXPAPAUTPropertiesBaseContainer@mesh@@00@Z

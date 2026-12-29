@@ -95,3 +95,6 @@ void IEnabler::SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList) // FUNCTIO
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x104d93f0 ??_GIEnabler@@UAEPAXI@Z // FUNCTION: SHH360 0x82508558
 // FUNCTION: SHH 0x104d97d0 ??_E?$TScriptDefTemplate@UIEnabler@@@@UAEPAXI@Z // FUNCTION: SHH360 0x825080c8
+
+// FUNCTION: SHH360 0x82507eb8 ??1?$TScriptDefTemplate@UIEnabler@@@@UAA@XZ
+// FUNCTION: SHH360 0x82507fa8 ??0?$TScriptDefTemplate@UIEnabler@@@@QAA@PBD0IH@Z

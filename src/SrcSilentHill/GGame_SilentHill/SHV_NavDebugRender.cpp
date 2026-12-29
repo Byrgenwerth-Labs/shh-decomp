@@ -296,3 +296,14 @@ void NavDebugManager::Render(int GrpNum) // FUNCTION: SHH 0x10e178d0 // FUNCTION
 // FUNCTION: SHH 0x10e17f20 ?Reset@?$TArray@PAUNavDbg_Primitive@@@@QAEXXZ // FUNCTION: SHH360 0x82b1a748
 // FUNCTION: SHH 0x10e17fd0 ?At@?$TArray@PAUNavDbg_Primitive@@@@QAEAAPAUNavDbg_Primitive@@H@Z // FUNCTION: SHH360 0x82b19870
 // FUNCTION: SHH 0x10e180c0 ?At@?$TArray@PAUNavDbg_Group@@@@QAEAAPAUNavDbg_Group@@H@Z // FUNCTION: SHH360 0x82b198f8
+
+// FUNCTION: SHH360 0x82b19830 ?Enable@NavDbg_Primitive@@QAAX_N@Z
+// FUNCTION: SHH360 0x82b19838 ?IsEnabled@NavDbg_Primitive@@QAA_NXZ
+// FUNCTION: SHH360 0x82b19840 ?Length@?$TArray@PAUNavDbg_Primitive@@@@QBAHXZ
+// FUNCTION: SHH360 0x82b19848 ?Length@?$TArray@PAUNavDbg_Group@@@@QBAHXZ
+// FUNCTION: SHH360 0x82b19850 ?Begin@?$TArray@PAUNavDbg_Primitive@@@@QAAPAPAUNavDbg_Primitive@@XZ
+// FUNCTION: SHH360 0x82b19858 ?End@?$TArray@PAUNavDbg_Primitive@@@@QAAPAPAUNavDbg_Primitive@@XZ
+// FUNCTION: SHH360 0x82b19980 ??$DestroyOpt@PAPAUNavDbg_Primitive@@@detail@opt@@YAXPAPAUNavDbg_Primitive@@0U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82b19b08 ??A?$TArray@PAUNavDbg_Primitive@@@@QAAAAPAUNavDbg_Primitive@@H@Z
+// FUNCTION: SHH360 0x82b19b10 ??A?$TArray@PAUNavDbg_Group@@@@QAAAAPAUNavDbg_Group@@H@Z
+// FUNCTION: SHH360 0x82b19b18 ??$Destroy@PAPAUNavDbg_Primitive@@@opt@@YAXPAPAUNavDbg_Primitive@@0@Z

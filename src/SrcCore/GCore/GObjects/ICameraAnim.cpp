@@ -771,7 +771,46 @@ void IAnimCamManager::SetLooping(bool bLooping) // FUNCTION: SHH 0x1048bd10 // F
 // FUNCTION: SHH 0x1048d410 ?Allocate@?$TArray@UTCamAnim@IAnimCamManager@@@@CAPAUTCamAnim@IAnimCamManager@@H@Z // FUNCTION: SHH360 0x824d5040
 // FUNCTION: SHH 0x1048d460 ??$UninitializedCopy@PAUTCamAnim@IAnimCamManager@@PAU12@@opt@@YAXPAUTCamAnim@IAnimCamManager@@00@Z // FUNCTION: SHH360 0x824d5ea8
 // FUNCTION: SHH 0x1048d540 ??$MoveOpt@PAUTCamAnim@IAnimCamManager@@PAU12@@detail@opt@@YAXPAUTCamAnim@IAnimCamManager@@00U?$IsPODTag@$0A@@01@@Z // FUNCTION: SHH360 0x824d5628
-// FUNCTION: SHH 0x1048d630 ?CreateInstance@?$TScriptDefTemplate@UIAnimCamManager@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x824d4cd8
+// FUNCTION: SHH 0x1048d630 ?CreateInstance@?$TScriptDefTemplate@UIAnimCamManager@@@@UAEPAUIInstance@@XZ // FUNCTION: SHH360 0x824d4cd8
 // FUNCTION: SHH 0x1048d7b0 ?GetTypeInfo@?$TScriptDefTemplate@UIAnimCamManager@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x824d5538
-// FUNCTION: SHH 0x1048d7e0 ?CreateDefaultInstance@?$TScriptDefTemplate@UIAnimCamManager@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x824d6530
+// FUNCTION: SHH 0x1048d7e0 ?CreateDefaultInstance@?$TScriptDefTemplate@UIAnimCamManager@@@@MAEPAUIInstance@@XZ // FUNCTION: SHH360 0x824d6530
 // FUNCTION: SHH 0x1048d980 ??_G?$TScriptDefTemplate@UIAnimCamManager@@@@UAEPAXI@Z // FUNCTION: SHH360 0x824d4e08
+
+// FUNCTION: SHH360 0x824d47a0 ??0TVector4P@@QAA@XZ
+// FUNCTION: SHH360 0x824d47d8 ?GetNumPotentialPaths@TAnimatedCameraPotentialPathSet@@QBAHXZ
+// FUNCTION: SHH360 0x824d47e0 ?IsChoosingLeastObscuredOK@TAnimatedCameraPotentialPathSet@@QBA_NXZ
+// FUNCTION: SHH360 0x824d47e8 ?GetObscureCollisionRayLength@TAnimatedCameraPotentialPathSet@@QBAMXZ
+// FUNCTION: SHH360 0x824d47f0 ?GetAnimCamHandle@TAnimatedCameraPotentialPathSet@@QBAHXZ
+// FUNCTION: SHH360 0x824d47f8 ?GetPotentialPathConst@TAnimatedCameraPotentialPathSet@@QBAABUTAnimatedCameraPotentialPath@@H@Z
+// FUNCTION: SHH360 0x824d4868 ?GetRelativeToCharacterID@TAnimatedCameraPotentialPathSet@@QBAHXZ
+// FUNCTION: SHH360 0x824d4870 ?GetHandle@TCamAnim@IAnimCamManager@@QBA?AU?$TResource@UTHavokAnimData@HavokAnimationAPI@@@@XZ
+// FUNCTION: SHH360 0x824d48d8 ?GetFileName@TCamAnim@IAnimCamManager@@QBAABUTString@@XZ
+// FUNCTION: SHH360 0x824d48e0 ?SetNumAttempts@TConsoleDebugDisplayAnimatedCamera@@SAXH@Z
+// FUNCTION: SHH360 0x824d4900 ?IsPlaying@TCamComAnimatedCamera@@QBA_NXZ
+// FUNCTION: SHH360 0x824d4910 ?SetLooping@TCamComAnimatedCamera@@SAX_N@Z
+// FUNCTION: SHH360 0x824d4920 ??1?$TScriptDefTemplate@UIAnimCamManager@@@@UAA@XZ
+// FUNCTION: SHH360 0x824d4a90 ?OnSortItem@TSortPathsList@?6??Choose@IAnimCamManager@@UAAHABUTAnimatedCameraPotentialPathSet@@@Z@UAA_NAAPBUTAnimatedCameraPotentialPath@@1@Z
+// FUNCTION: SHH360 0x824d4ae0 ??1?$TQuickSort@PBUTAnimatedCameraPotentialPath@@@@QAA@XZ
+// FUNCTION: SHH360 0x824d4c20 ??0TCineCameraNode@@QAA@XZ
+// FUNCTION: SHH360 0x824d4c80 ??0?$TScriptDefTemplate@UIAnimCamManager@@@@QAA@PBD0IH@Z
+// FUNCTION: SHH360 0x824d4cc8 ?GetRTTIName@IAnimCamManager@@SAPBDXZ
+// FUNCTION: SHH360 0x824d4db0 ??0?$TQuickSort@PBUTAnimatedCameraPotentialPath@@@@QAA@XZ
+// FUNCTION: SHH360 0x824d4df0 ?Sort@?$TQuickSort@PBUTAnimatedCameraPotentialPath@@@@QAAXPAPBUTAnimatedCameraPotentialPath@@HH@Z
+// FUNCTION: SHH360 0x824d4ed0 ?Length@?$TArray@UTCamAnim@IAnimCamManager@@@@QBAHXZ
+// FUNCTION: SHH360 0x824d4ed8 ?Begin@?$TArray@UTCamAnim@IAnimCamManager@@@@QAAPAUTCamAnim@IAnimCamManager@@XZ
+// FUNCTION: SHH360 0x824d4ee0 ?End@?$TArray@UTCamAnim@IAnimCamManager@@@@QAAPAUTCamAnim@IAnimCamManager@@XZ
+// FUNCTION: SHH360 0x824d4f00 ??0TCamAnim@IAnimCamManager@@QAA@ABU01@@Z
+// FUNCTION: SHH360 0x824d4f50 ?IsPtrType@?$type_utils@UTCamAnim@IAnimCamManager@@@@SA_NXZ
+// FUNCTION: SHH360 0x824d4f58 ?IsInGlobalHeap@?$type_utils@UTCamAnim@IAnimCamManager@@@@SA_NABUTCamAnim@IAnimCamManager@@@Z
+// FUNCTION: SHH360 0x824d4ff0 ??4TCamAnim@IAnimCamManager@@QAAAAU01@ABU01@@Z
+// FUNCTION: SHH360 0x824d5070 ??_GTCamAnim@IAnimCamManager@@QAAPAXI@Z
+// FUNCTION: SHH360 0x824d50c0 ??$placement_new@UTCamAnim@IAnimCamManager@@U12@@@YAPAUTCamAnim@IAnimCamManager@@PAXABU01@@Z
+// FUNCTION: SHH360 0x824d5188 ?GetRTTI@IAnimCamManager@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x824d51c0 ??0TCamAnim@IAnimCamManager@@QAA@ABUTString@@@Z
+// FUNCTION: SHH360 0x824d5200 ?ValidHandle@IAnimCamManager@@IAA_NH@Z
+// FUNCTION: SHH360 0x824d5318 ??0TSortPathsList@?6??Choose@IAnimCamManager@@UAAHABUTAnimatedCameraPotentialPathSet@@@Z@QAA@XZ
+// FUNCTION: SHH360 0x824d5358 ??1TSortPathsList@?6??Choose@IAnimCamManager@@UAAHABUTAnimatedCameraPotentialPathSet@@@Z@QAA@XZ
+// FUNCTION: SHH360 0x824d5570 ??A?$TArray@UTCamAnim@IAnimCamManager@@@@QAAAAUTCamAnim@IAnimCamManager@@H@Z
+// FUNCTION: SHH360 0x824d5578 ??$DestroyOpt@PAUTCamAnim@IAnimCamManager@@@detail@opt@@YAXPAUTCamAnim@IAnimCamManager@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x824d55c8 ??$UninitializedCopyOpt@PAUTCamAnim@IAnimCamManager@@PAU12@@detail@opt@@YAXPAUTCamAnim@IAnimCamManager@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x824d5ed8 ??$Move@PAUTCamAnim@IAnimCamManager@@PAU12@@opt@@YAXPAUTCamAnim@IAnimCamManager@@00@Z

@@ -272,3 +272,8 @@ void TCamComInvestigation::RestoreFlashlight() // FUNCTION: SHH 0x10d2a1b0 // FU
 // FUNCTION: SHH 0x10d2a7d0 ??_GTCamComInvestigation@@UAEPAXI@Z // Body requires reconstruction.  // FUNCTION: SHH360 0x82a79fa8
 
 // FUNCTION: SHH 0x10d2a1e0 static ValidateName
+
+// FUNCTION: SHH360 0x82a79c08 ?GetRTTIName@TCamComInvestigation@@SAPBDXZ
+// FUNCTION: SHH360 0x82a79e08 ?Length@?$TSList@PAUIInvestigation@@@@QBAHXZ
+// FUNCTION: SHH360 0x82a79e30 ?GetRTTI@TCamComInvestigation@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82a79f68 ?AnInvestigationIsActive@IInvestigation@@SA_NXZ

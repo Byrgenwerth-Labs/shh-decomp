@@ -35,7 +35,11 @@ public:
 	virtual void Clear();
 	virtual void DebugRender();
 	virtual bool CreateFocusPoints(IInvestigation* pInvestigationObject);
+#ifdef _XBOX
+	void SlayEdRender(TArray<TInstRenderData*>& renderData, const TMatrix4& worldMat);
+#else
 	virtual void SlayEdRender(TArray<TInstRenderData*>& renderData, const TMatrix4& worldMat);
+#endif
 	void SetFocusPointParent(IObject* pParent);
 	TXMLFocusPointGrid& GetFocusPointGrid() { return m_focusPointGrid; }
 	void SetFocusPointType(EFocusPointTypes eFocusPointType) { m_eFocusPointType = eFocusPointType; }
@@ -54,7 +58,7 @@ struct TPuzzleStateMachineMessage;
 
 struct IInvestigationPuzzleController : public IEntity
 {
-	INSTANCE_DECLARE(IInvestigationPuzzleController, IEntity, true) // FUNCTION: SHH 0x10e7caf0 // FUNCTION: SHH 0x10e7c580 // FUNCTION: SHH 0x10e7cb20 // FUNCTION: SHH 0x10e7cb50 // FUNCTION: SHH 0x10e7cb70 // STUB: SHH360 0x82afb948 // STUB: SHH360 0x82afb980 // STUB: SHH360 0x82afba10 // STUB: SHH360 0x82afb858 // STUB: SHH360 0x82afb868
+	INSTANCE_DECLARE(IInvestigationPuzzleController, IEntity, true) // FUNCTION: SHH 0x10e7caf0 // FUNCTION: SHH 0x10e7c580 // FUNCTION: SHH 0x10e7cb20 // FUNCTION: SHH 0x10e7cb50 // FUNCTION: SHH 0x10e7cb70 // FUNCTION: SHH360 0x82afb948 // FUNCTION: SHH360 0x82afb980 // FUNCTION: SHH360 0x82afba10 // FUNCTION: SHH360 0x82afb858 // FUNCTION: SHH360 0x82afb868
 	IInvestigationPuzzleController();
 	virtual ~IInvestigationPuzzleController();
 	virtual void PreCache();
@@ -65,7 +69,7 @@ struct IInvestigationPuzzleController : public IEntity
 	virtual bool Init();
 	virtual void InitInLevel();
 	virtual void Reset();
-	virtual void Tick() {} // FUNCTION: SHH 0x10e7c480 // STUB: SHH360 0x82afb870
+	virtual void Tick() {} // FUNCTION: SHH 0x10e7c480 // FUNCTION: SHH360 0x82afb870
 	virtual void Tick(const TGTickParams& params);
 	virtual void Start();
 	virtual void End();
@@ -73,11 +77,15 @@ struct IInvestigationPuzzleController : public IEntity
 	virtual bool ProcessInterrupt();
 	virtual bool ProcessState(TInvestigationInputEnum input, float elapsed);
 	virtual void Prop_Serialize();
+#ifdef _XBOX
+	void SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList);
+#else
 	virtual void SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList);
 	virtual int SlayEd_Tick(float elapsed);
+#endif
 	virtual bool SerializePersistentData(TArchive& aArchive);
 	virtual void Mtx_SetWorld(const TMatrix4& input, bool bUpdateRigidBodies);
-	virtual void UpdateFPLocations(const TMatrix4& input) {} // FUNCTION: SHH 0x10e7cb80 // STUB: SHH360 0x82afb878
+	virtual void UpdateFPLocations(const TMatrix4& input) {} // FUNCTION: SHH 0x10e7cb80 // FUNCTION: SHH360 0x82afb878
 	virtual void SendActivateFPTriggers();
 	virtual void SendDeactivateFPTriggers();
 	virtual void SendSuccessTriggers();
@@ -86,11 +94,11 @@ struct IInvestigationPuzzleController : public IEntity
 	virtual void PerformSelectionAction();
 	virtual void DisplaySelection();
 	virtual bool IsSolved();
-	virtual bool TestForSolution() { return false; } // FUNCTION: SHH 0x10e7cb90 // STUB: SHH360 0x82afb880
-	virtual bool IsThisInputConsumed(TInvestigationInputEnum input) { return false; } // FUNCTION: SHH 0x10e7cba0 // STUB: SHH360 0x82afb888
-	virtual bool DoesThisInputCauseAction(TInvestigationInputEnum input) { return false; } // FUNCTION: SHH 0x10e7cbc0 // STUB: SHH360 0x82afb890
-	virtual void ActionStart() {} // FUNCTION: SHH 0x10e7cbe0 // STUB: SHH360 0x82afb898
-	virtual bool ActionTick(float elapsed) { return false; } // FUNCTION: SHH 0x10e7cbf0 // STUB: SHH360 0x82afb8a0
+	virtual bool TestForSolution() { return false; } // FUNCTION: SHH 0x10e7cb90 // FUNCTION: SHH360 0x82afb880
+	virtual bool IsThisInputConsumed(TInvestigationInputEnum input) { return false; } // FUNCTION: SHH 0x10e7cba0 // FUNCTION: SHH360 0x82afb888
+	virtual bool DoesThisInputCauseAction(TInvestigationInputEnum input) { return false; } // FUNCTION: SHH 0x10e7cbc0 // FUNCTION: SHH360 0x82afb890
+	virtual void ActionStart() {} // FUNCTION: SHH 0x10e7cbe0 // FUNCTION: SHH360 0x82afb898
+	virtual bool ActionTick(float elapsed) { return false; } // FUNCTION: SHH 0x10e7cbf0 // FUNCTION: SHH360 0x82afb8a0
 	bool m_bSolved;
 	bool m_bDisableOnSuccess;
 	bool m_bTickAlways;
@@ -129,12 +137,16 @@ struct IInvestigationPuzzleController : public IEntity
 	bool AMeshIsFading() { return m_dMeshFadeData.Length() > 0; } // shv_iinvestigationpuzzlecontroller.h:240
 	void SetFadePaused(bool);
 	bool GetFadePaused();
-	virtual void PuzzleStateMachineMessage(TPuzzleStateMachineMessage* pMessage) {} // FUNCTION: SHH 0x10e7cc10 // STUB: SHH360 0x82afb8a8
+	virtual void PuzzleStateMachineMessage(TPuzzleStateMachineMessage* pMessage) {} // FUNCTION: SHH 0x10e7cc10 // FUNCTION: SHH360 0x82afb8a8
 	void SetInvestigationObject(IInstancePtr<IInvestigation> pInvestigation);
 	static void ConvertToScreenBounds(TBoundBox& bounds, TVector2& min, TVector2& max);
-	IInstancePtr<IInvestigation> GetInvestigationPtr() { return m_pInvestigation; } // FUNCTION: SHH 0x10e7c6b0 // STUB: SHH360 0x82b5f6e0
+	IInstancePtr<IInvestigation> GetInvestigationPtr() { return m_pInvestigation; } // FUNCTION: SHH 0x10e7c6b0 // FUNCTION: SHH360 0x82b5f6e0
 	virtual void SetFocusPoints(const TArray<IInstancePtr<IInvestigationFocusPoint> >& dPuzzleFPList);
+#ifdef _XBOX
+	bool IsCursorInBounds(IInvestigationFocusPoint*) { return false; }
+#else
 	virtual bool IsCursorInBounds(IInvestigationFocusPoint*) { return false; } // FUNCTION: SHH 0x10e7cc20
+#endif
 protected:
 	TArray<IInstancePtr<IInvestigationFocusPoint> > m_dSelectedFPList;
 	int m_nNumSelectForAction;
@@ -146,23 +158,29 @@ protected:
 	TArray<IInstancePtr<IObject> > m_dSuccessTriggerList;
 	TString m_puzzleXMLFile;
 	bool m_bDrawArrow;
+#ifndef _XBOX
 	TString m_puzzleXMLDirectory;
 	bool unk330;
 	bool unk331;
+#endif
 	IInstancePtr<IInvestigation> m_pInvestigation;
-	virtual const char* GetIconName() { return "Director"; } // FUNCTION: SHH 0x10e7c490 // STUB: SHH360 0x82afb8b0
+	virtual const char* GetIconName() { return "Director"; } // FUNCTION: SHH 0x10e7c490 // FUNCTION: SHH360 0x82afb8b0
 public:
 	static bool m_bDrawDebug;
 	TXMLPuzzleControllerDebugInfo* m_pDebugInfo;
 };
 
-inline IInvestigationPuzzleController::IInvestigationPuzzleController() // FUNCTION: SHH 0x10e7c880 // STUB: SHH360 0x82afb658
+inline IInvestigationPuzzleController::IInvestigationPuzzleController() // FUNCTION: SHH 0x10e7c880 // FUNCTION: SHH360 0x82afb658
 	: m_bSolved(false), m_bDisableOnSuccess(true), m_bTickAlways(false),
 	  m_bAlreadySolved(false), m_bPuzzleValid(false), m_pXMLData(0),
 	  m_bMeshMovementPaused(false), m_bMeshFadeOutPaused(false),
 	  m_nNumSelectForAction(2), m_puzzleScaleX(1.0f), m_puzzleScaleY(1.0f),
-	  m_puzzleXMLFile(""), m_bDrawArrow(true), m_puzzleXMLDirectory("gameinfo\\puzzles"),
-	  unk330(false), unk331(false), m_pInvestigation(0), m_pDebugInfo(0)
+	  m_puzzleXMLFile(""), m_bDrawArrow(true),
+#ifndef _XBOX
+	  m_puzzleXMLDirectory("gameinfo\\puzzles"),
+	  unk330(false), unk331(false),
+#endif
+	  m_pInvestigation(0), m_pDebugInfo(0)
 {
 	managerFlags |= 0x80000;
 	m_dMeshMovementData.Clear();

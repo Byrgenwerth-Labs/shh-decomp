@@ -185,3 +185,16 @@ bool TConsoleCommandLoadCinematic::Execute(const TArray<TString>& dArgs) // FUNC
 // FUNCTION: SHH 0x10df73c0 ?Reset@?$TArray@PAUTDialogueTreeResponse@@@@QAEXXZ // FUNCTION: SHH360 0x82b09418
 // FUNCTION: SHH 0x10df7470 ?Add@?$TArray@PAUTDialogueTreeResponse@@@@QAEXABU1@@Z // FUNCTION: SHH360 0x82b09598
 // FUNCTION: SHH 0x10df7500 ??$Add@PBQAUTDialogueTreeResponse@@@?$TArray@PAUTDialogueTreeResponse@@@@QAEXPBQAUTDialogueTreeResponse@@0@Z // FUNCTION: SHH360 0x82b09518
+
+// FUNCTION: SHH360 0x82b08e08 ?Begin@?$TArray@PAUTDialogueTreeResponse@@@@QBAPBQAUTDialogueTreeResponse@@XZ
+// FUNCTION: SHH360 0x82b08e10 ?End@?$TArray@PAUTDialogueTreeResponse@@@@QBAPBQAUTDialogueTreeResponse@@XZ
+// FUNCTION: SHH360 0x82b08e28 ?Begin@?$TArray@PAUTDialogueTreeTopic@@@@QBAPBQAUTDialogueTreeTopic@@XZ
+// FUNCTION: SHH360 0x82b08e30 ?End@?$TArray@PAUTDialogueTreeTopic@@@@QBAPBQAUTDialogueTreeTopic@@XZ
+// FUNCTION: SHH360 0x82b09480 ?Reset@?$TArray@PAUTDialogueTreeTopic@@@@QAAXXZ
+// FUNCTION: SHH360 0x82b094e8 ?Reserve@?$TArray@PAUTDialogueTreeResponse@@@@QAAXH@Z
+// FUNCTION: SHH360 0x82b09500 ?Reserve@?$TArray@PAUTDialogueTreeTopic@@@@QAAXH@Z
+// FUNCTION: SHH360 0x82b09558 ??$Add@PBQAUTDialogueTreeTopic@@@?$TArray@PAUTDialogueTreeTopic@@@@QAAXPBQAUTDialogueTreeTopic@@0@Z
+// FUNCTION: SHH360 0x82b09600 ?Add@?$TArray@PAUTDialogueTreeTopic@@@@QAAXABU1@@Z
+// FUNCTION: SHH360 0x82b096f8 ??4?$TArray@PAUTDialogueTreeTopic@@@@QAAAAU0@ABU0@@Z
+// FUNCTION: SHH360 0x82b09788 ?GetResponseList@TDialogueTreeTopic@@QBAXAAU?$TArray@PAUTDialogueTreeResponse@@@@@Z
+// FUNCTION: SHH360 0x82b09798 ?GetTopicList@TDialogueTreeData@@QBAXAAU?$TArray@PAUTDialogueTreeTopic@@@@@Z

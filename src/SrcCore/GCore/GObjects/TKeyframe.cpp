@@ -534,3 +534,35 @@ template TKeyData* TArray<TKeyData>::Allocate(int);
 template void opt::MoveBackwards<TKeyData*, TKeyData*>(TKeyData*, TKeyData*, TKeyData*);
 // FUNCTION: SHH 0x1032c980 ??$placement_new@UTKeyData@@U1@@@YAPAUTKeyData@@PAXABU0@@Z // Verify how the record's copy constructor expands. // FUNCTION: SHH360 0x823f37d8
 template TKeyData* placement_new<TKeyData, TKeyData>(void*, const TKeyData&);
+
+// FUNCTION: SHH360 0x823f30b8 ??0TKBParameters@@QAA@XZ
+// FUNCTION: SHH360 0x823f30e0 ??1TKBParameters@@UAA@XZ
+// FUNCTION: SHH360 0x823f30f0 ??_ETKBParameters@@UAAPAXI@Z
+// FUNCTION: SHH360 0x823f3138 ??0TKeyData@@QAA@ABU0@@Z
+// FUNCTION: SHH360 0x823f3330 ??6@YAAAUTArchive@@AAU0@AAUTKeyData@@@Z
+// FUNCTION: SHH360 0x823f3610 ?Length@?$TArray@UTKeyData@@@@QBAHXZ
+// FUNCTION: SHH360 0x823f3618 ?IsPtrType@?$type_utils@UTKeyData@@@@SA_NXZ
+// FUNCTION: SHH360 0x823f3620 ?IsInGlobalHeap@?$type_utils@UTKeyData@@@@SA_NABUTKeyData@@@Z
+// FUNCTION: SHH360 0x823f3628 ?Length@?$TArray@PAUT_Keyframe@@@@QBAHXZ
+// FUNCTION: SHH360 0x823f3630 ?Begin@?$TArray@PAUT_Keyframe@@@@QAAPAPAUT_Keyframe@@XZ
+// FUNCTION: SHH360 0x823f3638 ?End@?$TArray@PAUT_Keyframe@@@@QAAPAPAUT_Keyframe@@XZ
+// FUNCTION: SHH360 0x823f3650 ?Begin@?$TArray@UTKeyData@@@@QAAPAUTKeyData@@XZ
+// FUNCTION: SHH360 0x823f3658 ?End@?$TArray@UTKeyData@@@@QAAPAUTKeyData@@XZ
+// FUNCTION: SHH360 0x823f3708 ?At@?$TArray@PAUT_Keyframe@@@@QAAAAPAUT_Keyframe@@H@Z
+// FUNCTION: SHH360 0x823f3790 ??$DestroyOpt@PAPAUT_Keyframe@@@detail@opt@@YAXPAPAUT_Keyframe@@0U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x823f3798 ?Capacity@?$TArray@UTKeyData@@@@QBAHXZ
+// FUNCTION: SHH360 0x823f37d0 ??$DestroyOpt@PAUTKeyData@@@detail@opt@@YAXPAUTKeyData@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x823f3830 ??XTMatrix4@@QAAAAU0@ABU0@@Z
+// FUNCTION: SHH360 0x823f38c8 ??0TKeyData@@QAA@XZ
+// FUNCTION: SHH360 0x823f3cc8 ??A?$TArray@UTKeyData@@@@QAAAAUTKeyData@@H@Z
+// FUNCTION: SHH360 0x823f3cd0 ??A?$TArray@PAUT_Keyframe@@@@QAAAAPAUT_Keyframe@@H@Z
+// FUNCTION: SHH360 0x823f3cd8 ??$Destroy@PAPAUT_Keyframe@@@opt@@YAXPAPAUT_Keyframe@@0@Z
+// FUNCTION: SHH360 0x823f3ce0 ??$Destroy@PAUTKeyData@@@opt@@YAXPAUTKeyData@@0@Z
+// FUNCTION: SHH360 0x823f3db0 ??$MoveBackwardsOpt@PAUTKeyData@@PAU1@@detail@opt@@YAXPAUTKeyData@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x823f3e18 ??$UninitializedCopyOpt@PAUTKeyData@@PAU1@@detail@opt@@YAXPAUTKeyData@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x823f3e80 ??$MoveOpt@PAUTKeyData@@PAU1@@detail@opt@@YAXPAUTKeyData@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x823f4be8 ?Clear@?$TArray@PAUT_Keyframe@@@@QAAXXZ
+// FUNCTION: SHH360 0x823f4d38 ??$UninitializedCopy@PAUTKeyData@@PAU1@@opt@@YAXPAUTKeyData@@00@Z
+// FUNCTION: SHH360 0x823f4d68 ??$Move@PAUTKeyData@@PAU1@@opt@@YAXPAUTKeyData@@00@Z
+// FUNCTION: SHH360 0x823f4f20 ??$ClearAndDelete@U?$TArray@PAUT_Keyframe@@@@@@YAXAAU?$TArray@PAUT_Keyframe@@@@@Z
+// FUNCTION: SHH360 0x823f5690 ??0TKBPosSpline@@QAA@XZ

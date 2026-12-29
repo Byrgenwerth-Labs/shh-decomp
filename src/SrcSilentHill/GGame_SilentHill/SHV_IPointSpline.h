@@ -275,7 +275,11 @@ struct ISplineManager : public IObject /* +0x0 */ {
 	int m_nextID; /* +0x260 */
 	ISplineManager(); // shv_ipointspline.cpp:327
 	virtual ~ISplineManager(); // override, shv_ipointspline.cpp:338
+#ifdef _XBOX
+	bool SlayEd_BorrowData(IObject* pObj);
+#else
 	virtual bool SlayEd_BorrowData(IObject* pObj);
+#endif
 	virtual void Prop_Serialize(); // override, shv_ipointspline.cpp:385
 	virtual bool Init(); // override, shv_ipointspline.cpp:391
 	void GatherStartPoints();

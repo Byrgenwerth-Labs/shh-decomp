@@ -3240,3 +3240,23 @@ void scripting::TScriptCharacter::Stun_SetTargetDamageMultiplier(float multi, in
 
 
 // FUNCTION: SHH 0x105ba7c0 ??$SortProspects@UTSortProspectsStalk@@@TTargetFinder@@IAEXAAU?$TArray@UTGTargetProspect@@@@AAUTSortProspectsStalk@@@Z // FUNCTION: SHH360 0x825a1360
+
+// FUNCTION: SHH360 0x8259e2d8 ??0TSortProspectsStalk@@QAA@PAUICharacter@@@Z
+// FUNCTION: SHH360 0x8259e2e0 ??RTSortProspectsStalk@@QAA_NAAUTGTargetProspect@@0@Z
+// FUNCTION: SHH360 0x8259e300 ?Get_TargetLastVisibleTime@TAIBrain@@QBAMXZ
+// FUNCTION: SHH360 0x8259e308 ?GetTriggerSequence@ICharacter@@QAAPBUITriggerSequence@@XZ
+// FUNCTION: SHH360 0x8259e310 ?Stun_GetCurrent@ICharacter@@QAAMXZ
+// FUNCTION: SHH360 0x8259e318 ?Stun_GetPercent@ICharacter@@QAAMXZ
+// FUNCTION: SHH360 0x8259e328 ?Stun_GetMax@ICharacter@@QAAMXZ
+// FUNCTION: SHH360 0x8259e330 ?Stun_Setup@ICharacter@@QAAXMM@Z
+// FUNCTION: SHH360 0x8259e340 ?Stun_SetRegenRate@ICharacter@@QAAXM@Z
+// FUNCTION: SHH360 0x8259e348 ?Stun_SetBlockDamagePercent@ICharacter@@QAAXM@Z
+// FUNCTION: SHH360 0x8259e350 ?Stun_SetDamageMultiplier@ICharacter@@QAAXM@Z
+// FUNCTION: SHH360 0x8259e358 ?GetElapsed@ScriptTimer@@SAMXZ
+// FUNCTION: SHH360 0x8259f9e8 ??$_Pop_heap@PAUTGTargetProspect@@HU1@UTSortProspectsStalk@@@std@@YAXPAUTGTargetProspect@@00U1@UTSortProspectsStalk@@PAH@Z
+// FUNCTION: SHH360 0x825a05c0 ??$_Make_heap@PAUTGTargetProspect@@HU1@UTSortProspectsStalk@@@std@@YAXPAUTGTargetProspect@@0UTSortProspectsStalk@@PAH0@Z
+// FUNCTION: SHH360 0x825a0640 ??$_Pop_heap_0@PAUTGTargetProspect@@U1@UTSortProspectsStalk@@@std@@YAXPAUTGTargetProspect@@0UTSortProspectsStalk@@0@Z
+// FUNCTION: SHH360 0x825a1128 ??$pop_heap@PAUTGTargetProspect@@UTSortProspectsStalk@@@std@@YAXPAUTGTargetProspect@@0UTSortProspectsStalk@@@Z
+// FUNCTION: SHH360 0x825a1200 ??$sort_heap@PAUTGTargetProspect@@UTSortProspectsStalk@@@std@@YAXPAUTGTargetProspect@@0UTSortProspectsStalk@@@Z
+// FUNCTION: SHH360 0x825a1330 ??$sort@PAUTGTargetProspect@@UTSortProspectsStalk@@@std@@YAXPAUTGTargetProspect@@0UTSortProspectsStalk@@@Z
+// FUNCTION: SHH360 0x825a1498 ??$SortProspects@UTSortProspectsStalk@@@TTargetFinder@@QAAXIAAUTSortProspectsStalk@@@Z

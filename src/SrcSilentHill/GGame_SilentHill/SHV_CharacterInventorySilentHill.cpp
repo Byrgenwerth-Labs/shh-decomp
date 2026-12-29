@@ -194,3 +194,6 @@ bool TCharacterInventorySilentHill::IsHeldItem_NeedRemove(IPickup* aboutToEquip)
 
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x10dd6eb0 ??_GTCharacterInventorySilentHill@@UAEPAXI@Z // FUNCTION: SHH360 0x82aedda0
+
+// FUNCTION: SHH360 0x82aedb88 ?IsLoading@TCharacterInventory@@QBA_NXZ
+// FUNCTION: SHH360 0x82aedbb0 ??0TGrabPickupMessage@@QAA@XZ

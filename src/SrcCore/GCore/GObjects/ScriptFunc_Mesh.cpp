@@ -305,7 +305,7 @@ void scripting::TScriptCharacter::IMS_ClearPath() // FUNCTION: SHH 0x105c5b30 //
 	}
 }
 
-bool scripting::TScriptCharacter::IMS_Use(int idIMS, const char* attachment) // FUNCTION: SHH 0x105c5cb0 // STUB: SHH360 0x825a9010
+bool scripting::TScriptCharacter::IMS_Use(int idIMS, const char* attachment) // FUNCTION: SHH 0x105c5cb0 // FUNCTION: SHH360 0x825a9010
 {
 	IInteractiveMesh* pIMS = rtti_cast<IInteractiveMesh>(TGO::GetObject(idIMS, false));
 	if (!pIMS)
@@ -329,7 +329,7 @@ bool scripting::TScriptCharacter::IMS_Use(int idIMS, const char* attachment) // 
 	return false;
 }
 
-void scripting::TScriptCharacter::IMS_Change(const char* StateName, const char* TypeName, bool bSurpressTriggers) // FUNCTION: SHH 0x105c5e30 // STUB: SHH360 0x825a7e18
+void scripting::TScriptCharacter::IMS_Change(const char* StateName, const char* TypeName, bool bSurpressTriggers) // FUNCTION: SHH 0x105c5e30 // FUNCTION: SHH360 0x825a7e18
 {
 	IInteractiveMesh* pIMS = m_owner->GetInteractiveMesh();
 	if (!pIMS)
@@ -346,7 +346,7 @@ void scripting::TScriptCharacter::IMS_Change(const char* StateName, const char* 
 	pIMS->ResetState();
 }
 
-void scripting::TScriptCharacter::IMS_SwitchState(const char* StateName, const char* AttachmentName, bool bSurpressTriggers) // FUNCTION: SHH 0x105c5f70 // STUB: SHH360 0x825a7ee0
+void scripting::TScriptCharacter::IMS_SwitchState(const char* StateName, const char* AttachmentName, bool bSurpressTriggers) // FUNCTION: SHH 0x105c5f70 // FUNCTION: SHH360 0x825a7ee0
 {
 	IInteractiveMesh* pIMS = m_owner->GetInteractiveMesh();
 	if (!pIMS)
@@ -367,7 +367,7 @@ void scripting::TScriptCharacter::IMS_MeshAnimation(const char* MeshAnimationNam
 	pIMS->SetAnimation(TIDStringLiteral(MeshAnimationName), bPlayBackward, skip, lowFrame, highFrame, speed, tween, bSyncToCharacter, bLoopingIfNotSynced);
 }
 
-void scripting::TScriptCharacter::IMS_LinkedMeshAnimation(const char* MountName, bool bPlayBackward) // FUNCTION: SHH 0x105c6100 // STUB: SHH360 0x825a9170
+void scripting::TScriptCharacter::IMS_LinkedMeshAnimation(const char* MountName, bool bPlayBackward) // FUNCTION: SHH 0x105c6100 // FUNCTION: SHH360 0x825a9170
 {
 	IInteractiveMesh* pIMS = m_owner->GetInteractiveMesh();
 	if (pIMS)
@@ -394,7 +394,7 @@ void scripting::TScriptCharacter::IMS_ClearIMS() // FUNCTION: SHH 0x105c6250 ?IM
 	}
 }
 
-bool scripting::TScriptCharacter::IMS_IsInGrappleOfCharacterInIMS(TIDString& idsIMSTypeName) // FUNCTION: SHH 0x105c62a0 // STUB: SHH360 0x825a8058
+bool scripting::TScriptCharacter::IMS_IsInGrappleOfCharacterInIMS(TIDString& idsIMSTypeName) // FUNCTION: SHH 0x105c62a0 // FUNCTION: SHH360 0x825a8058
 {
 	if (ICharacter* partner = m_scriptData->m_grappleManager->GetPartner(0))
 	{
@@ -536,7 +536,7 @@ TIDString scripting::TScriptCharacter::IMS_MeshName() // FUNCTION: SHH 0x105c65c
 	return TIDString(pIMS->mesh.m_file.GetFile(REMOVE_EXT));
 }
 
-TIDString scripting::TScriptCharacter::IMS_TypeName() // FUNCTION: SHH 0x105c6630 // STUB: SHH360 0x825a8218
+TIDString scripting::TScriptCharacter::IMS_TypeName() // FUNCTION: SHH 0x105c6630 // FUNCTION: SHH360 0x825a8218
 {
 	IInteractiveMesh* pIMS = m_owner->GetInteractiveMesh();
 	if (!pIMS)
@@ -545,7 +545,7 @@ TIDString scripting::TScriptCharacter::IMS_TypeName() // FUNCTION: SHH 0x105c663
 	return pIMS->m_pType->m_idsTypeName;
 }
 
-TIDString scripting::TScriptCharacter::IMS_StateName() // FUNCTION: SHH 0x105c66a0 // STUB: SHH360 0x825a8290
+TIDString scripting::TScriptCharacter::IMS_StateName() // FUNCTION: SHH 0x105c66a0 // FUNCTION: SHH360 0x825a8290
 {
 	IInteractiveMesh* pIMS = m_owner->GetInteractiveMesh();
 	if (!pIMS)
@@ -554,7 +554,7 @@ TIDString scripting::TScriptCharacter::IMS_StateName() // FUNCTION: SHH 0x105c66
 	return pIMS->m_pState->m_idsStateName;
 }
 
-TIDString scripting::TScriptCharacter::IMS_AttachmentName() // FUNCTION: SHH 0x105c6710 // STUB: SHH360 0x825a8308
+TIDString scripting::TScriptCharacter::IMS_AttachmentName() // FUNCTION: SHH 0x105c6710 // FUNCTION: SHH360 0x825a8308
 {
 	IInteractiveMesh* pIMS = m_owner->GetInteractiveMesh();
 	if (!pIMS)
@@ -686,7 +686,7 @@ void scripting::TScriptCharacter::IMS_StopAllChunks() // FUNCTION: SHH 0x105c6c9
 }
 
 
-int scripting::TScriptCharacter::IMS_GetEquipEventPickupID() // FUNCTION: SHH 0x105c6cd0 // STUB: SHH360 0x825a8630
+int scripting::TScriptCharacter::IMS_GetEquipEventPickupID() // FUNCTION: SHH 0x105c6cd0 // FUNCTION: SHH360 0x825a8630
 {
 	if (m_owner->GetInteractiveMesh())
 		return m_owner->GetInteractiveMesh()->m_heldItemID;
@@ -713,7 +713,7 @@ void scripting::TScriptCharacter::IMS_Ghost(bool bEnable) // FUNCTION: SHH 0x105
 	}
 }
 
-void scripting::TScriptCharacter::IMS_GhostLinkedMesh(const char* MountName, bool bGhost) // FUNCTION: SHH 0x105c6e00 // STUB: SHH360 0x825a9350
+void scripting::TScriptCharacter::IMS_GhostLinkedMesh(const char* MountName, bool bGhost) // FUNCTION: SHH 0x105c6e00 // FUNCTION: SHH360 0x825a9350
 {
 	IInteractiveMesh* pIMS = m_owner->GetInteractiveMesh();
 	if (pIMS)
@@ -774,3 +774,27 @@ template void TArray<scripting::IMSChoice>::SetAllocLength(int);
 template scripting::IMSChoice* TArray<scripting::IMSChoice>::Allocate(int);
 // FUNCTION: SHH 0x105c8640 ?Erase@?$TArray@UIMSChoice@scripting@@@@QAEXPAUIMSChoice@scripting@@0@Z // FUNCTION: SHH360 0x825a8a20
 template void TArray<scripting::IMSChoice>::Erase(scripting::IMSChoice*, scripting::IMSChoice*);
+
+// FUNCTION: SHH360 0x825a7a68 ?GetLastInteractiveMesh@ICharacter@@QAAPAUIInteractiveMesh@@XZ
+// FUNCTION: SHH360 0x825a7a70 ?IsMeshNamed@ICharacter@@QBA_NPBD@Z
+// FUNCTION: SHH360 0x825a7de0 ??0IMSChoice@scripting@@QAA@XZ
+// FUNCTION: SHH360 0x825a8710 ??0?$TArray@UIMSChoice@scripting@@@@QAA@XZ
+// FUNCTION: SHH360 0x825a8788 ?Length@?$TArray@UIMSChoice@scripting@@@@QBAHXZ
+// FUNCTION: SHH360 0x825a8808 ?Length@?$TArray@PAUIDynamicMesh@@@@QBAHXZ
+// FUNCTION: SHH360 0x825a8810 ?IsPtrType@?$type_utils@UIMSChoice@scripting@@@@SA_NXZ
+// FUNCTION: SHH360 0x825a8818 ?IsInGlobalHeap@?$type_utils@UIMSChoice@scripting@@@@SA_NABUIMSChoice@scripting@@@Z
+// FUNCTION: SHH360 0x825a8820 ?Begin@?$TArray@UIMSChoice@scripting@@@@QAAPAUIMSChoice@scripting@@XZ
+// FUNCTION: SHH360 0x825a8828 ?End@?$TArray@UIMSChoice@scripting@@@@QAAPAUIMSChoice@scripting@@XZ
+// FUNCTION: SHH360 0x825a88c8 ?Begin@?$TArray@PAUIDynamicMesh@@@@QAAPAPAUIDynamicMesh@@XZ
+// FUNCTION: SHH360 0x825a88d0 ?End@?$TArray@PAUIDynamicMesh@@@@QAAPAPAUIDynamicMesh@@XZ
+// FUNCTION: SHH360 0x825a8998 ??$DestroyOpt@PAUIMSChoice@scripting@@@detail@opt@@YAXPAUIMSChoice@scripting@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x825a89a0 ??$DestroyOpt@PAPAUIDynamicMesh@@@detail@opt@@YAXPAPAUIDynamicMesh@@0U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x825a89a8 ??$placement_new@UIMSChoice@scripting@@U12@@@YAPAUIMSChoice@scripting@@PAXABU01@@Z
+// FUNCTION: SHH360 0x825a8a00 ??A?$TArray@UIMSChoice@scripting@@@@QAAAAUIMSChoice@scripting@@H@Z
+// FUNCTION: SHH360 0x825a8a08 ??A?$TArray@PAUIDynamicMesh@@@@QAAAAPAUIDynamicMesh@@H@Z
+// FUNCTION: SHH360 0x825a8a10 ??$Destroy@PAUIMSChoice@scripting@@@opt@@YAXPAUIMSChoice@scripting@@0@Z
+// FUNCTION: SHH360 0x825a8a18 ??$Destroy@PAPAUIDynamicMesh@@@opt@@YAXPAPAUIDynamicMesh@@0@Z
+// FUNCTION: SHH360 0x825a8ab8 ??$UninitializedCopyOpt@PAUIMSChoice@scripting@@PAU12@@detail@opt@@YAXPAUIMSChoice@scripting@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x825a8b08 ??$MoveOpt@PAUIMSChoice@scripting@@PAU12@@detail@opt@@YAXPAUIMSChoice@scripting@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x825a96c8 ??$UninitializedCopy@PAUIMSChoice@scripting@@PAU12@@opt@@YAXPAUIMSChoice@scripting@@00@Z
+// FUNCTION: SHH360 0x825a9718 ??$Move@PAUIMSChoice@scripting@@PAU12@@opt@@YAXPAUIMSChoice@scripting@@00@Z

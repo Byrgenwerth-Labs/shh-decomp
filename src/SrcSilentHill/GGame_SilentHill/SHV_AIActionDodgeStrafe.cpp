@@ -174,3 +174,6 @@ bool TAIActionDodgeStrafe::ValidateAction(TAI* pAI) // FUNCTION: SHH 0x10e00f70 
 
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x10e01180 ??_ETAIActionDodgeStrafe@@UAEPAXI@Z // FUNCTION: SHH360 0x82b0ef58
+
+// FUNCTION: SHH360 0x82b0eb20 ?IsPositionValid@TAISensorSafeFirePosition@@QAA_NXZ
+// FUNCTION: SHH360 0x82b0eb28 ?GetSafeFirePosition@TAISensorSafeFirePosition@@QAAABUTVector@@XZ

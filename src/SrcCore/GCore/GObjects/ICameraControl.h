@@ -3,6 +3,9 @@
 #include "IEntity.h"
 #include "CameraControlComponents.h"
 #include "StdStack.h"
+#ifdef _XBOX
+#include "GO.h"
+#endif
 enum ECameraPriority {
     CAM_PRIO_DEF = 0,
     CAM_PRIO_NAV = 1,
@@ -436,9 +439,15 @@ struct ICameraControl : public IEntity /* +0x0 */ {
     virtual void UnTriggerComponents(); // vtbl slot 131, icameracontrol.cpp:2500
     virtual bool ValidTouch(IObject* pObject); // vtbl slot 132, icameracontrol.cpp:2448
     virtual void Prop_Serialize(); // override, icameracontrol.cpp:2526
+#ifdef _XBOX
+    void SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList);
+    int SlayEd_Tick(float elapsed);
+    bool SlayEd_QueryIsCamera() const { return true; }
+#else
     virtual void SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList);
     virtual int SlayEd_Tick(float elapsed);
     virtual bool SlayEd_QueryIsCamera() const { return true; } // FUNCTION: SHH 0x1049f820
+#endif
     virtual bool GetDebugWatchInfo(TArray<TWatchText>& dList, unsigned int mode, TVector& worldOrigin); // override, icameracontrol.cpp:2719
     virtual void XML_Serialize(TXMLPropertyFormatter& formatter); // vtbl slot 133, icameracontrol.cpp:2564
     void ReceiveMessage(int MessageId, TScriptMessage* pScriptMessage); // icameracontrol.cpp:2601
@@ -522,7 +531,11 @@ struct ICameraControlHelper : public IEntity /* +0x0 */ {
     virtual void Prop_Serialize(); // override, icameracontrol.cpp:3005
     virtual bool GetDebugWatchInfo(TArray<TWatchText>& dList, unsigned int mode, TVector& worldOrigin); // override, icameracontrol.cpp:3013
     virtual TString GetDebugString(); // vtbl slot 130, icameracontrol.cpp:3035
+#ifdef _XBOX
+    void SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList);
+#else
     virtual void SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList);
+#endif
     ICameraControl* m_pCameraControl; /* +0x220 (X360: +0x210) */
     THelperBound m_helperBound; /* +0x224 (X360: +0x214) */
 }; // sizeof 0x230 (X360)
@@ -579,7 +592,11 @@ struct ICameraControlManager : public IEntity {
 	void Debug_UpdateObjectCameraTarget(int& Index); // icameracontrol.cpp:1092
 	int Debug_GetObjectCameraTarget() const; // icameracontrol.cpp:1109
 	void Debug_SetLockedCameraMatrix(const TMatrix4&);
+#ifdef _XBOX
+	virtual void GetCameraInput(bool& isMouse, TVector& move, TVector2& rot, TVector2& fovZoom, bool bFirstPerson, bool bBuffered, INPUT_STREAM eIS);
+#else
 	virtual void GetCameraInput(bool& isMouse, TVector& move, TVector2& rot, TVector2& fovZoom, bool bFirstPerson, bool bBuffered, unsigned char eIS); // vtbl slot 134, icameracontrol.cpp:1618
+#endif
 	virtual void AddDefaultCameras(); // vtbl slot 135, icameracontrol.cpp:1730
 	virtual void ReloadDefaultCameras(); // vtbl slot 136, icameracontrol.cpp:1818
 	virtual void PrecacheDefaultCameras(); // vtbl slot 137, icameracontrol.cpp:1667
@@ -668,7 +685,11 @@ struct ICameraControlTriggerBound : public IEntity
 	virtual void Event_UnTouch(const TEventParams_UnTouch& params);
 	virtual void Prop_Serialize();
 	virtual bool GetDebugWatchInfo(TArray<TWatchText>& dList, unsigned int mode, TVector& worldOrigin);
+#ifdef _XBOX
+	void SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList);
+#else
 	virtual void SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList);
+#endif
 	virtual bool ValidTouch(IObject* pObject);
 	virtual void Resize(float units);
 	IInstancePtr<ICameraControl> m_pCameraControl;

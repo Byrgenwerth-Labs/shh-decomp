@@ -720,11 +720,11 @@ template TArray<TXMLEffectsGroup*>& TArray<TXMLEffectsGroup*>::operator=(TArray<
 template bool TPersistentData<TLevelPropertiesPersistent>::Init();
 // FUNCTION: SHH 0x10371fb0 ?Deinit@?$TPersistentData@UTLevelPropertiesPersistent@@@@SA_NXZ // STUB: SHH360 0x824192f8
 template bool TPersistentData<TLevelPropertiesPersistent>::Deinit();
-// FUNCTION: SHH 0x10372040 ?CreateInstance@?$TScriptDefTemplate@UILevelProperties@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x82418360
+// FUNCTION: SHH 0x10372040 ?CreateInstance@?$TScriptDefTemplate@UILevelProperties@@@@UAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82418360
 template IInstance* TScriptDefTemplate<ILevelProperties>::CreateInstance();
 // FUNCTION: SHH 0x103721c0 ?GetTypeInfo@?$TScriptDefTemplate@UILevelProperties@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82418790
 template TTypeInfoPrim TScriptDefTemplate<ILevelProperties>::GetTypeInfo();
-// FUNCTION: SHH 0x103721f0 ?CreateDefaultInstance@?$TScriptDefTemplate@UILevelProperties@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x824190c0
+// FUNCTION: SHH 0x103721f0 ?CreateDefaultInstance@?$TScriptDefTemplate@UILevelProperties@@@@MAEPAUIInstance@@XZ // FUNCTION: SHH360 0x824190c0
 template IInstance* TScriptDefTemplate<ILevelProperties>::CreateDefaultInstance();
 // FUNCTION: SHH 0x10372390 // FUNCTION: SHH360 0x82418488
 // FUNCTION: SHH 0x1035e910 // FUNCTION: SHH360 0x824192a0

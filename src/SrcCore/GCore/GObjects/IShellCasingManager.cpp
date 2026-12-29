@@ -246,9 +246,23 @@ void IShellCasingManager::CreateShellCasing(TResource<TRndModel>& pModelTemplate
 void TMatrix3::RetrieveScale(TVector* pDst) const { pDst->x = rx.Length(); pDst->y = ry.Length(); pDst->z = rz.Length(); } // FUNCTION: SHH 0x1023c100 // FUNCTION: SHH360 0x82334b88
 // FUNCTION: SHH 0x1023c340 ?Free@?$TResource@UTRndModel@@@@QAE_N_N@Z // STUB: SHH360 0x82335ac8
 template bool TResource<TRndModel>::Free(bool);
-// FUNCTION: SHH 0x1023c5e0 ?CreateInstance@?$TScriptDefTemplate@UIShellCasingManager@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x82334fa8
+// FUNCTION: SHH 0x1023c5e0 ?CreateInstance@?$TScriptDefTemplate@UIShellCasingManager@@@@UAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82334fa8
 template IInstance* TScriptDefTemplate<IShellCasingManager>::CreateInstance();
 // FUNCTION: SHH 0x1023c760 ?GetTypeInfo@?$TScriptDefTemplate@UIShellCasingManager@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82335718
 template TTypeInfoPrim TScriptDefTemplate<IShellCasingManager>::GetTypeInfo();
-// FUNCTION: SHH 0x1023c790 ?CreateDefaultInstance@?$TScriptDefTemplate@UIShellCasingManager@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82335750
+// FUNCTION: SHH 0x1023c790 ?CreateDefaultInstance@?$TScriptDefTemplate@UIShellCasingManager@@@@MAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82335750
 template IInstance* TScriptDefTemplate<IShellCasingManager>::CreateDefaultInstance();
+
+// FUNCTION: SHH360 0x82334c58 ?GetRadius@TBoundSphere@@QBAMXZ
+// FUNCTION: SHH360 0x82334c60 ??1TRigidBodyData@physics@@QAA@XZ
+// FUNCTION: SHH360 0x82334c70 ?IsFree@TShellCasing@@QBA_NXZ
+// FUNCTION: SHH360 0x82334c80 ?IsAlive@TShellCasing@@QBA_NXZ
+// FUNCTION: SHH360 0x82334df8 ??1?$TScriptDefTemplate@UIShellCasingManager@@@@UAA@XZ
+// FUNCTION: SHH360 0x82334e78 ?GetRTTIName@IShellCasingManager@@SAPBDXZ
+// FUNCTION: SHH360 0x82334f60 ??0?$TScriptDefTemplate@UIShellCasingManager@@@@QAA@PBD0IH@Z
+// FUNCTION: SHH360 0x823350d0 ??1TResource_Base@@QAA@XZ
+// FUNCTION: SHH360 0x823350d8 ??0TVector@@QAA@ABUTVectorP@@@Z
+// FUNCTION: SHH360 0x823350f8 ?GetCenter@TBoundSphere@@QBA?AUTVector@@XZ
+// FUNCTION: SHH360 0x823351b0 ??0TRigidBodyProps@physics@@QAA@W4PHYSICS_CLASS@@@Z
+// FUNCTION: SHH360 0x82335260 ?GetRTTI@IShellCasingManager@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82335848 ??_GTResource_Base@@QAAPAXI@Z

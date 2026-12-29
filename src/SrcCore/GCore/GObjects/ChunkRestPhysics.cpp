@@ -195,3 +195,8 @@ void ChunkSystem::TRestPhysics::CalcRestPosition(const TMatrix4& world, const TB
 	float t = (d - np) / nd;
 	m_targetPosition = pos + dir * t;
 }
+
+// FUNCTION: SHH360 0x82527828 ?LengthSquared@TVectorP@@QBAMXZ
+// FUNCTION: SHH360 0x82527848 ?MakeClosest@TQuat@@QAAAAU1@ABU1@@Z
+// FUNCTION: SHH360 0x825278e8 ?GetXLength@TBoundBox@@QBAMXZ
+// FUNCTION: SHH360 0x825278f8 ?GetZLength@TBoundBox@@QBAMXZ

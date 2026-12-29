@@ -45,3 +45,6 @@ void IGroupEntity::Tick_PostProcess() // FUNCTION: SHH 0x107b9ee0 // FUNCTION: S
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x107ba040 ??_GIGroupEntity@@UAEPAXI@Z // FUNCTION: SHH360 0x826facb8
 // FUNCTION: SHH 0x107ba3d0 ??_E?$TScriptDefTemplate@UIGroupEntity@@@@UAEPAXI@Z // FUNCTION: SHH360 0x826fabf8
+
+// FUNCTION: SHH360 0x826fa830 ??1?$TScriptDefTemplate@UIGroupEntity@@@@UAA@XZ
+// FUNCTION: SHH360 0x826fa9d0 ??0?$TScriptDefTemplate@UIGroupEntity@@@@QAA@PBD0IH@Z

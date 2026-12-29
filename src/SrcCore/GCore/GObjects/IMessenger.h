@@ -51,7 +51,9 @@ struct IMessenger : public IEntity
 	INSTANCE_DECLARE(IMessenger, IEntity, true) // FUNCTION: SHH 0x10373090 // FUNCTION: SHH 0x103730c0 // FUNCTION: SHH 0x10373150 // FUNCTION: SHH 0x10373180 // FUNCTION: SHH 0x103731a0 // FUNCTION: SHH360 0x8241a068 // FUNCTION: SHH360 0x8241a0a0 // FUNCTION: SHH360 0x8241a130 // FUNCTION: SHH360 0x8241a050 // FUNCTION: SHH360 0x8241a060
 	IMessenger();
 	virtual ~IMessenger();
+#ifndef _XBOX
 	virtual void SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList);
+#endif
 	virtual void Prop_Serialize();
 	virtual bool Init();
 	virtual void Trigger();
@@ -61,7 +63,9 @@ protected:
 	TString m_EditableMessage;
 	TString m_tag;
 	TArray<IInstancePtr<IObject> > m_dReceivers;
+#ifndef _XBOX
 	TArray<TString> m_dMessageTags; // PC message-tag choices.
+#endif
 };
 
 #endif

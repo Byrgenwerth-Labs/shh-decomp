@@ -74,7 +74,7 @@ private:
 };
 
 struct TLookAtTargetTracker : public TTargetConditionBase {
-	RTTI_DECLARE_NO_ID(TLookAtTargetTracker, TTargetConditionBase) // FUNCTION: SHH 0x10df3530 // FUNCTION: SHH 0x10df3560 // FUNCTION: SHH 0x10df3600 // FUNCTION: SHH 0x10df3630 // FUNCTION: SHH360 0x82b06cf8 // STUB: SHH360 0x82b06d30 // STUB: SHH360 0x82b06dc8 // FUNCTION: SHH360 0x82b06cb0
+	RTTI_DECLARE_NO_ID(TLookAtTargetTracker, TTargetConditionBase) // FUNCTION: SHH 0x10df3530 // FUNCTION: SHH 0x10df3560 // FUNCTION: SHH 0x10df3600 // FUNCTION: SHH 0x10df3630 // FUNCTION: SHH360 0x82b06cf8 // FUNCTION: SHH360 0x82b06d30 // FUNCTION: SHH360 0x82b06dc8 // FUNCTION: SHH360 0x82b06cb0
 	TLookAtTargetTracker(); // shv_tlookattargettracker.cpp:36
 	virtual void Reset(); // override, shv_tlookattargettracker.cpp:42
 	virtual void UpdateCondition(ICharacter* pChar, float elapsed); // override, shv_tlookattargettracker.cpp:55

@@ -118,6 +118,12 @@ return "toggleai";
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x10e351b0 ??_EIToggleAIEnabled@@UAEPAXI@Z // FUNCTION: SHH360 0x82b30c38
 // FUNCTION: SHH 0x10e35590 ??_E?$TScriptDefTemplate@UIToggleAIEnabled@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82b306b8
-// FUNCTION: SHH 0x10e35240 ?CreateInstance@?$TScriptDefTemplate@UIToggleAIEnabled@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x82b305e0
+// FUNCTION: SHH 0x10e35240 ?CreateInstance@?$TScriptDefTemplate@UIToggleAIEnabled@@@@UAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82b305e0
 // FUNCTION: SHH 0x10e353c0 ?GetTypeInfo@?$TScriptDefTemplate@UIToggleAIEnabled@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82b30760
-// FUNCTION: SHH 0x10e353f0 ?CreateDefaultInstance@?$TScriptDefTemplate@UIToggleAIEnabled@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82b30b40
+// FUNCTION: SHH 0x10e353f0 ?CreateDefaultInstance@?$TScriptDefTemplate@UIToggleAIEnabled@@@@MAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82b30b40
+
+// FUNCTION: SHH360 0x82b304a8 ??1?$TScriptDefTemplate@UIToggleAIEnabled@@@@UAA@XZ
+// FUNCTION: SHH360 0x82b30588 ??0?$TScriptDefTemplate@UIToggleAIEnabled@@@@QAA@PBD0IH@Z
+// FUNCTION: SHH360 0x82b305d0 ?GetRTTIName@IToggleAIEnabled@@SAPBDXZ
+// FUNCTION: SHH360 0x82b30708 ??$Prop_AddInstPtrList@UICharacter@@@TScriptDef@@QAAPAUTProperty@@PBDAAU?$TArray@U?$IInstancePtr@UICharacter@@@@@@FGABU?$TArray@UTTypeInfoPrim@@@@@Z
+// FUNCTION: SHH360 0x82b30728 ?GetRTTI@IToggleAIEnabled@@SA?AUTTypeInfoPrim@@XZ

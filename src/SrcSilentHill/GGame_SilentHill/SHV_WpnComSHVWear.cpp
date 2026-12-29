@@ -144,3 +144,7 @@ void TWeaponComponentSHVWear::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTIO
 
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x10ee8b70 ??_ETWeaponComponentSHVWear@@UAEPAXI@Z // FUNCTION: SHH360 0x82ba8c28
+
+// FUNCTION: SHH360 0x82ba8a30 ?GetRTTIName@TWeaponComponentSHVWear@@SAPBDXZ
+// FUNCTION: SHH360 0x82ba8a50 ??1TWeaponComponentSHVWear@@UAA@XZ
+// FUNCTION: SHH360 0x82ba8af0 ?GetRTTI@TWeaponComponentSHVWear@@SA?AUTTypeInfoPrim@@XZ

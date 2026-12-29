@@ -119,6 +119,14 @@ void ITriggerAISound::LoadStimulusTypes() // FUNCTION: SHH 0x10e38070 // FUNCTIO
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x10e383a0 ??_EITriggerAISound@@UAEPAXI@Z // FUNCTION: SHH360 0x82b33278
 // FUNCTION: SHH 0x10e38730 ??_G?$TScriptDefTemplate@UITriggerAISound@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82b32f30
-// FUNCTION: SHH 0x10e383e0 ?CreateInstance@?$TScriptDefTemplate@UITriggerAISound@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x82b32e58
+// FUNCTION: SHH 0x10e383e0 ?CreateInstance@?$TScriptDefTemplate@UITriggerAISound@@@@UAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82b32e58
 // FUNCTION: SHH 0x10e38560 ?GetTypeInfo@?$TScriptDefTemplate@UITriggerAISound@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82b33128
-// FUNCTION: SHH 0x10e38590 ?CreateDefaultInstance@?$TScriptDefTemplate@UITriggerAISound@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82b33160
+// FUNCTION: SHH 0x10e38590 ?CreateDefaultInstance@?$TScriptDefTemplate@UITriggerAISound@@@@MAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82b33160
+
+// FUNCTION: SHH360 0x82b32d70 ??1?$TScriptDefTemplate@UITriggerAISound@@@@UAA@XZ
+// FUNCTION: SHH360 0x82b32e00 ??0?$TScriptDefTemplate@UITriggerAISound@@@@QAA@PBD0IH@Z
+// FUNCTION: SHH360 0x82b32e48 ?GetRTTIName@ITriggerAISound@@SAPBDXZ
+// FUNCTION: SHH360 0x82b32f80 ?GetRTTI@ITriggerAISound@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82b333a8 ?Reserve@?$TArray@PBD@@QAAXH@Z
+// FUNCTION: SHH360 0x82b33470 ?SlayEd_QueryDrawInfo@ITriggerAISound@@QAAXAAU?$TArray@PAUTInstRenderData@@@@@Z
+// FUNCTION: SHH360 0x82b33538 ?SlayEd_Select@ITriggerAISound@@QAAX_N@Z

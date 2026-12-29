@@ -3497,7 +3497,7 @@ void ICharacter::OfferDodgeToTarget(const char* key, bool activate, int index) /
 
 
 
-void ICharacter::InformLoopedSequence(const scripting::TSequence* pSequence) // FUNCTION: SHH 0x105209a0 // STUB: SHH360 0x825310b0
+void ICharacter::InformLoopedSequence(const scripting::TSequence* pSequence) // FUNCTION: SHH 0x105209a0 // FUNCTION: SHH360 0x825310b0
 {
 	if (m_pTriggerSequence)
 	{
@@ -8725,17 +8725,17 @@ template void TArray<ICharacterVariationManager::TXML::TIKTuningParameters>::Add
 template void TArray<ICharacterVariationManager::TXML::TCharacter::TLod>::Reset();
 // FUNCTION: SHH 0x1055c240 ??$Add@PBUTLod@TCharacter@TXML@ICharacterVariationManager@@@?$TArray@UTLod@TCharacter@TXML@ICharacterVariationManager@@@@QAEXPBUTLod@TCharacter@TXML@ICharacterVariationManager@@0@Z // FUNCTION: SHH360 0x82559bd8
 template void TArray<ICharacterVariationManager::TXML::TCharacter::TLod>::Add<ICharacterVariationManager::TXML::TCharacter::TLod const*>(ICharacterVariationManager::TXML::TCharacter::TLod const*, ICharacterVariationManager::TXML::TCharacter::TLod const*);
-// FUNCTION: SHH 0x1055cce0 ?CreateInstance@?$TScriptDefTemplate@UIModifyCharacter@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x82532b40
+// FUNCTION: SHH 0x1055cce0 ?CreateInstance@?$TScriptDefTemplate@UIModifyCharacter@@@@UAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82532b40
 template IInstance* TScriptDefTemplate<IModifyCharacter>::CreateInstance();
 // FUNCTION: SHH 0x1055ce60 ?GetTypeInfo@?$TScriptDefTemplate@UIModifyCharacter@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82538e50
 template TTypeInfoPrim TScriptDefTemplate<IModifyCharacter>::GetTypeInfo();
-// FUNCTION: SHH 0x1055ce90 ?CreateDefaultInstance@?$TScriptDefTemplate@UIModifyCharacter@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82546538
+// FUNCTION: SHH 0x1055ce90 ?CreateDefaultInstance@?$TScriptDefTemplate@UIModifyCharacter@@@@MAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82546538
 template IInstance* TScriptDefTemplate<IModifyCharacter>::CreateDefaultInstance();
-// FUNCTION: SHH 0x1055d080 ?CreateInstance@?$TScriptDefTemplate@UICharacterVariationManager@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x82532c70
+// FUNCTION: SHH 0x1055d080 ?CreateInstance@?$TScriptDefTemplate@UICharacterVariationManager@@@@UAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82532c70
 template IInstance* TScriptDefTemplate<ICharacterVariationManager>::CreateInstance();
 // FUNCTION: SHH 0x1055d200 ?GetTypeInfo@?$TScriptDefTemplate@UICharacterVariationManager@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82538e88
 template TTypeInfoPrim TScriptDefTemplate<ICharacterVariationManager>::GetTypeInfo();
-// FUNCTION: SHH 0x1055d230 ?CreateDefaultInstance@?$TScriptDefTemplate@UICharacterVariationManager@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x8255b780
+// FUNCTION: SHH 0x1055d230 ?CreateDefaultInstance@?$TScriptDefTemplate@UICharacterVariationManager@@@@MAEPAUIInstance@@XZ // FUNCTION: SHH360 0x8255b780
 template IInstance* TScriptDefTemplate<ICharacterVariationManager>::CreateDefaultInstance();
 // FUNCTION: SHH 0x1053a660 ??_EICharacter@@UAEPAXI@Z // FUNCTION: SHH360 0x82552df0
 // FUNCTION: SHH 0x1053fc20 ??0?$TArray@UTObjectTriggerSeqBind@ICharacter@@@@QAE@XZ // FUNCTION: SHH360 0x825338c0
@@ -8771,9 +8771,9 @@ template void TArray<ICharacter::TObjectTriggerSeqBind>::SetAllocLength(int);
 // FUNCTION: SHH 0x10552e00 ?Allocate@?$TArray@UTObjectTriggerSeqBind@ICharacter@@@@CAPAUTObjectTriggerSeqBind@ICharacter@@H@Z // VC8 rejects the protected nested return type in an explicit instantiation. // FUNCTION: SHH360 0x82535a08
 // FUNCTION: SHH 0x10558560 ?Erase@?$TArray@UTObjectTriggerSeqBind@ICharacter@@@@QAEXPAUTObjectTriggerSeqBind@ICharacter@@0@Z // FUNCTION: SHH360 0x82539eb8
 template void TArray<ICharacter::TObjectTriggerSeqBind>::Erase(ICharacter::TObjectTriggerSeqBind*, ICharacter::TObjectTriggerSeqBind*);
-// FUNCTION: SHH 0x1055d420 ?CreateInstance@?$TScriptDefTemplate@UICharacter@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x82532d90
+// FUNCTION: SHH 0x1055d420 ?CreateInstance@?$TScriptDefTemplate@UICharacter@@@@UAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82532d90
 template IInstance* TScriptDefTemplate<ICharacter>::CreateInstance();
-// FUNCTION: SHH 0x1055d5d0 ?CreateDefaultInstance@?$TScriptDefTemplate@UICharacter@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x825540b0
+// FUNCTION: SHH 0x1055d5d0 ?CreateDefaultInstance@?$TScriptDefTemplate@UICharacter@@@@MAEPAUIInstance@@XZ // FUNCTION: SHH360 0x825540b0
 template IInstance* TScriptDefTemplate<ICharacter>::CreateDefaultInstance();
 // FUNCTION: SHH 0x10539df0 ??0TLod@TCharacter@TXML@ICharacterVariationManager@@QAE@XZ // FUNCTION: SHH360 0x82545ed8
 // FUNCTION: SHH 0x10539e60 ??1TLod@TCharacter@TXML@ICharacterVariationManager@@QAE@XZ // FUNCTION: SHH360 0x82545f48

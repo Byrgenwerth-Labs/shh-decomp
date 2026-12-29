@@ -529,7 +529,11 @@ struct ICharacterManager : public IEntity
 	float GetTotalElapsed() { return m_elapsed; }
 	virtual void Ghost();
 	virtual void UnGhost();
+#ifdef _XBOX
+	void SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList);
+#else
 	virtual void SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList);
+#endif
 
 protected:
 	enum
@@ -577,7 +581,11 @@ struct ICharacterSpawnLocation : public IEntity
 	virtual bool Init();
 	virtual void Prop_Serialize();
 	void AddDataToManager();
+#ifdef _XBOX
+	void SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList);
+#else
 	virtual void SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList);
+#endif
 
 	IInstancePtr<ICharacterManager> m_manager;
 	TSpawnLocation m_data;

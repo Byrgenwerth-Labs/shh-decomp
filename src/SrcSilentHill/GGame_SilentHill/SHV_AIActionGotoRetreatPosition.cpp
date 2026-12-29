@@ -186,3 +186,6 @@ void TAIActionGotoRetreatPosition::DebugText(TArray<TString>& debugText, TAI* pA
 
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x10e026d0 ??_ETAIActionGotoRetreatPosition@@UAEPAXI@Z // FUNCTION: SHH360 0x82b0fef8
+
+// FUNCTION: SHH360 0x82b0fc48 ?Get_RetreatPosition@TAIBrainSHV@@QBAABUTVector@@XZ
+// FUNCTION: SHH360 0x82b0fc50 ?Get_IsRetreatPositionValid@TAIBrainSHV@@QBA_NXZ

@@ -71,3 +71,8 @@ void ITriggerRumble::Prop_Serialize() // FUNCTION: SHH 0x104f5a60 // FUNCTION: S
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x104f5e90 ??_EITriggerRumble@@UAEPAXI@Z // FUNCTION: SHH360 0x8251a528
 // FUNCTION: SHH 0x104f6260 ??_E?$TScriptDefTemplate@UITriggerRumble@@@@UAEPAXI@Z // FUNCTION: SHH360 0x8251a1d0
+
+// FUNCTION: SHH360 0x82519ec0 ??1?$TScriptDefTemplate@UITriggerRumble@@@@UAA@XZ
+// FUNCTION: SHH360 0x8251a0a0 ??0?$TScriptDefTemplate@UITriggerRumble@@@@QAA@PBD0IH@Z
+// FUNCTION: SHH360 0x8251a0e8 ?GetRTTIName@ITriggerRumble@@SAPBDXZ
+// FUNCTION: SHH360 0x8251a220 ?GetRTTI@ITriggerRumble@@SA?AUTTypeInfoPrim@@XZ

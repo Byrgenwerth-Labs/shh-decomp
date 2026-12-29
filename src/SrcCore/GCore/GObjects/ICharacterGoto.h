@@ -39,8 +39,13 @@ struct ICharacterGoto : public IAIHint
 	virtual void ResetOneTimeEvents(ICharacter* pCharacter);
 	virtual void HandleArrival(TAI* pAI);
 	virtual void HandleUseComplete(TAI* pAI);
+#ifdef _XBOX
+	void SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList);
+	const char* SlayEd_QueryDrawSpriteID();
+#else
 	virtual void SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList);
 	virtual const char* SlayEd_QueryDrawSpriteID();
+#endif
 
 	bool m_bKill; /* +0x390 */
 	bool m_bKillOffScreen; /* +0x391 */

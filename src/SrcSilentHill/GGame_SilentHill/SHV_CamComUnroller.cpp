@@ -60,3 +60,6 @@ void TCamComUnroller::GetDebugStrings(TArray<TColorString>& dStrings) // FUNCTIO
 // FUNCTION: SHH 0x10d32c50 ??_GTCamComUnroller@@UAEPAXI@Z // Body requires reconstruction.  // FUNCTION: SHH360 0x82a7f250
 
 // FUNCTION: SHH 0x10d328c0 static ValidateName
+
+// FUNCTION: SHH360 0x82a7f088 ?GetRTTIName@TCamComUnroller@@SAPBDXZ
+// FUNCTION: SHH360 0x82a7f118 ?GetRTTI@TCamComUnroller@@SA?AUTTypeInfoPrim@@XZ

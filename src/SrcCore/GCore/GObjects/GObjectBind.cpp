@@ -378,3 +378,9 @@ void TGObjectBind::SetOffset(const TVector& offset) // FUNCTION: SHH 0x103103e0 
 {
 	m_offset = offset;
 }
+
+// FUNCTION: SHH360 0x823d6838 ?GetType@TAttachmentInfo@@QBA?AW4EAttachType@1@XZ
+// FUNCTION: SHH360 0x823d6840 ?GetObjectID@TAttachmentInfo@@QBAHXZ
+// FUNCTION: SHH360 0x823d6848 ?GetBoneName@TAttachmentInfo@@QBAABUTIDString@@XZ
+// FUNCTION: SHH360 0x823d6be8 ?GetAttachmentPos@TGObjectBind@@IBA_NAAUTMatrix4@@@Z
+// FUNCTION: SHH360 0x823d6cb0 ?GetOffset@TAttachmentInfo@@QBA?AUTVector@@XZ

@@ -171,3 +171,6 @@ void TConsoleDebugDisplayGrappleCam::Tick() // FUNCTION: SHH 0x10df58f0 // FUNCT
 // FUNCTION: SHH 0x10df6210 ??_ETConsoleDebugDisplayGrappleCam@@UAEPAXI@Z // FUNCTION: SHH360 0x82b07b68
 
 // FUNCTION: SHH 0x10df6260 ?At@?$TArray@UTBehavior@TCamComGrapple@@@@QBEABUTBehavior@TCamComGrapple@@H@Z // FUNCTION: SHH360 0x82b07ae0
+
+// FUNCTION: SHH360 0x82b07ad0 ??1TConsoleDebugDisplayGrappleCam@@UAA@XZ
+// FUNCTION: SHH360 0x82b07f38 ??A?$TArray@UTBehavior@TCamComGrapple@@@@QBAABUTBehavior@TCamComGrapple@@H@Z

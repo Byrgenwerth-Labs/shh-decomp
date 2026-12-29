@@ -372,23 +372,23 @@ template void TArray<TSilentHillJournalEntry>::Add<TSilentHillJournalEntry const
 template void TArray<TSilentHillJournalEntry>::SetAllocLength(int);
 // FUNCTION: SHH 0x10d74240 ?Allocate@?$TArray@UTSilentHillJournalEntry@@@@CAPAUTSilentHillJournalEntry@@H@Z // FUNCTION: SHH360 0x82aae890
 template TSilentHillJournalEntry* TArray<TSilentHillJournalEntry>::Allocate(int);
-// FUNCTION: SHH 0x10d74a00 ?CreateInstance@?$TScriptDefTemplate@UISilentHillJournalTrigger@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x82aadc90
+// FUNCTION: SHH 0x10d74a00 ?CreateInstance@?$TScriptDefTemplate@UISilentHillJournalTrigger@@@@UAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82aadc90
 template IInstance* TScriptDefTemplate<ISilentHillJournalTrigger>::CreateInstance();
 // FUNCTION: SHH 0x10d74b80 ?GetTypeInfo@?$TScriptDefTemplate@UISilentHillJournalTrigger@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82aaee38
 template TTypeInfoPrim TScriptDefTemplate<ISilentHillJournalTrigger>::GetTypeInfo();
-// FUNCTION: SHH 0x10d74bb0 ?CreateDefaultInstance@?$TScriptDefTemplate@UISilentHillJournalTrigger@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82aadd68
+// FUNCTION: SHH 0x10d74bb0 ?CreateDefaultInstance@?$TScriptDefTemplate@UISilentHillJournalTrigger@@@@MAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82aadd68
 template IInstance* TScriptDefTemplate<ISilentHillJournalTrigger>::CreateDefaultInstance();
-// FUNCTION: SHH 0x10d74da0 ?CreateInstance@?$TScriptDefTemplate@UISilentHillJournalManager@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x82aadec8
+// FUNCTION: SHH 0x10d74da0 ?CreateInstance@?$TScriptDefTemplate@UISilentHillJournalManager@@@@UAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82aadec8
 template IInstance* TScriptDefTemplate<ISilentHillJournalManager>::CreateInstance();
 // FUNCTION: SHH 0x10d74f20 ?GetTypeInfo@?$TScriptDefTemplate@UISilentHillJournalManager@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82aaee70
 template TTypeInfoPrim TScriptDefTemplate<ISilentHillJournalManager>::GetTypeInfo();
-// FUNCTION: SHH 0x10d74f50 ?CreateDefaultInstance@?$TScriptDefTemplate@UISilentHillJournalManager@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82aadfa0
+// FUNCTION: SHH 0x10d74f50 ?CreateDefaultInstance@?$TScriptDefTemplate@UISilentHillJournalManager@@@@MAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82aadfa0
 template IInstance* TScriptDefTemplate<ISilentHillJournalManager>::CreateDefaultInstance();
-// FUNCTION: SHH 0x10d75140 ?CreateInstance@?$TScriptDefTemplate@UISilentHillTriggerJournalScreen@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x82aae100
+// FUNCTION: SHH 0x10d75140 ?CreateInstance@?$TScriptDefTemplate@UISilentHillTriggerJournalScreen@@@@UAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82aae100
 template IInstance* TScriptDefTemplate<ISilentHillTriggerJournalScreen>::CreateInstance();
 // FUNCTION: SHH 0x10d752c0 ?GetTypeInfo@?$TScriptDefTemplate@UISilentHillTriggerJournalScreen@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82aaeea8
 template TTypeInfoPrim TScriptDefTemplate<ISilentHillTriggerJournalScreen>::GetTypeInfo();
-// FUNCTION: SHH 0x10d752f0 ?CreateDefaultInstance@?$TScriptDefTemplate@UISilentHillTriggerJournalScreen@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82aae1d8
+// FUNCTION: SHH 0x10d752f0 ?CreateDefaultInstance@?$TScriptDefTemplate@UISilentHillTriggerJournalScreen@@@@MAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82aae1d8
 template IInstance* TScriptDefTemplate<ISilentHillTriggerJournalScreen>::CreateDefaultInstance();
 
 // FUNCTION: SHH 0x10d74580 ??$Serialize@UTSilentHillJournalDatabase@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAUTSilentHillJournalDatabase@@AAUTArchive@@@Z // FUNCTION: SHH360 0x82ab0b50
@@ -417,3 +417,56 @@ template void TXMLPropertyFormatter::Deserialize<TSilentHillJournalDatabase>(cha
 // FUNCTION: SHH 0x10d71430 ??$XML_Deserialize@UTSilentHillJournalDatabase@@@TXMLDataLoader@@SA_NPBDAAUTSilentHillJournalDatabase@@ABUTFileName@@_N@Z // FUNCTION: SHH360 0x82ab16d0
 // FUNCTION: SHH 0x10d72ff0 ??$XML_DeserializeDelegate@UTSilentHillJournalDatabase@@@TXMLDataLoader@@SA_NPBDAAUTSilentHillJournalDatabase@@ABUTFileName@@IP6APAXAAUTArchive@@H2PAX@Z@Z // STUB: SHH360 0x82aae5b8
 // FUNCTION: SHH 0x10d73540 ??$XML_SerializeBinaryOnlyIfNeeded@UTSilentHillJournalDatabase@@@TXMLDataLoader@@SAXAAUTSilentHillJournalDatabase@@ABUTFileName@@I@Z // STUB: SHH360 0x82ab12d8
+
+// FUNCTION: SHH360 0x82aad720 ?SetJournalEntryState@TSilentHillJournalEntry@@QAAXW4EJournalEntryState@@@Z
+// FUNCTION: SHH360 0x82aad728 ?GetJournalEntryState@TSilentHillJournalEntry@@QBA?AW4EJournalEntryState@@XZ
+// FUNCTION: SHH360 0x82aad730 ?GetJournalEntryType@TSilentHillJournalEntry@@QBA?AW4EJournalEntryType@@XZ
+// FUNCTION: SHH360 0x82aad758 ?GetDatabase@ISilentHillJournalManager@@QBAPAUTSilentHillJournalDatabase@@XZ
+// FUNCTION: SHH360 0x82aad768 ?GetStorageManager@TLoadSaveInterface@Sessions@@QAAPAUTSessionStorageManager@2@XZ
+// FUNCTION: SHH360 0x82aad770 ?Instance@TSilentHillLoadSaveInterface@Sessions@@SAPAU12@XZ
+// FUNCTION: SHH360 0x82aad780 ??1?$TScriptDefTemplate@UISilentHillJournalTrigger@@@@UAA@XZ
+// FUNCTION: SHH360 0x82aad848 ?GetRTTIName@ISilentHillJournalTrigger@@SAPBDXZ
+// FUNCTION: SHH360 0x82aad870 ??1ISilentHillJournalTrigger@@UAA@XZ
+// FUNCTION: SHH360 0x82aad900 ?XML_GetName@TSilentHillJournalEntry@@SAPBDXZ
+// FUNCTION: SHH360 0x82aad970 ??1?$TScriptDefTemplate@UISilentHillJournalManager@@@@UAA@XZ
+// FUNCTION: SHH360 0x82aada30 ?GetRTTIName@ISilentHillJournalManager@@SAPBDXZ
+// FUNCTION: SHH360 0x82aada58 ??1ISilentHillJournalManager@@UAA@XZ
+// FUNCTION: SHH360 0x82aadb38 ??1?$TScriptDefTemplate@UISilentHillTriggerJournalScreen@@@@UAA@XZ
+// FUNCTION: SHH360 0x82aadbe8 ?GetRTTIName@ISilentHillTriggerJournalScreen@@SAPBDXZ
+// FUNCTION: SHH360 0x82aadc10 ??1ISilentHillTriggerJournalScreen@@UAA@XZ
+// FUNCTION: SHH360 0x82aadc48 ??0?$TScriptDefTemplate@UISilentHillJournalTrigger@@@@QAA@PBD0IH@Z
+// FUNCTION: SHH360 0x82aade80 ??0?$TScriptDefTemplate@UISilentHillJournalManager@@@@QAA@PBD0IH@Z
+// FUNCTION: SHH360 0x82aae0b8 ??0?$TScriptDefTemplate@UISilentHillTriggerJournalScreen@@@@QAA@PBD0IH@Z
+// FUNCTION: SHH360 0x82aae440 ?Length@?$TArray@UTSilentHillJournalEntry@@@@QBAHXZ
+// FUNCTION: SHH360 0x82aae448 ?Begin@?$TArray@UTSilentHillJournalEntry@@@@QAAPAUTSilentHillJournalEntry@@XZ
+// FUNCTION: SHH360 0x82aae450 ?Begin@?$TArray@UTSilentHillJournalEntry@@@@QBAPBUTSilentHillJournalEntry@@XZ
+// FUNCTION: SHH360 0x82aae458 ?End@?$TArray@UTSilentHillJournalEntry@@@@QAAPAUTSilentHillJournalEntry@@XZ
+// FUNCTION: SHH360 0x82aae478 ?End@?$TArray@UTSilentHillJournalEntry@@@@QBAPBUTSilentHillJournalEntry@@XZ
+// FUNCTION: SHH360 0x82aae718 ??0TSilentHillJournalEntry@@QAA@ABU0@@Z
+// FUNCTION: SHH360 0x82aae810 ?IsPtrType@?$type_utils@UTSilentHillJournalEntry@@@@SA_NXZ
+// FUNCTION: SHH360 0x82aae818 ?IsInGlobalHeap@?$type_utils@UTSilentHillJournalEntry@@@@SA_NABUTSilentHillJournalEntry@@@Z
+// FUNCTION: SHH360 0x82aae820 ??_GTSilentHillJournalEntry@@QAAPAXI@Z
+// FUNCTION: SHH360 0x82aae880 ?Back@?$TArray@UTSilentHillJournalEntry@@@@QAAAAUTSilentHillJournalEntry@@XZ
+// FUNCTION: SHH360 0x82aae8c0 ??$Serialize@UTSilentHillJournalDatabase@@@TXMLPropertyTextStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTSilentHillJournalDatabase@@AAUTArchive@@@Z
+// FUNCTION: SHH360 0x82aae8d8 ??$placement_new@UTSilentHillJournalEntry@@U1@@@YAPAUTSilentHillJournalEntry@@PAXABU0@@Z
+// FUNCTION: SHH360 0x82aae948 ??$Deserialize@UTSilentHillJournalDatabase@@@TXMLPropertyBinaryStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTSilentHillJournalDatabase@@PBUTXMLPropNodeLink@@@Z
+// FUNCTION: SHH360 0x82aae960 ??$Deserialize@UTSilentHillJournalDatabase@@@TXMLPropertyTextStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTSilentHillJournalDatabase@@PBUTXMLPropNodeLink@@@Z
+// FUNCTION: SHH360 0x82aae978 ??$Deserialize@UTSilentHillJournalDatabase@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTSilentHillJournalDatabase@@PBUTXMLPropNodeLink@@@Z
+// FUNCTION: SHH360 0x82aae990 ?GetRTTI@ISilentHillJournalTrigger@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82aaeac8 ?GetRTTI@ISilentHillJournalManager@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82aaec00 ?GetRTTI@ISilentHillTriggerJournalScreen@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82aaeee0 ??A?$TArray@UTSilentHillJournalEntry@@@@QAAAAUTSilentHillJournalEntry@@H@Z
+// FUNCTION: SHH360 0x82aaeee8 ??A?$TArray@UTSilentHillJournalEntry@@@@QBAABUTSilentHillJournalEntry@@H@Z
+// FUNCTION: SHH360 0x82aaeef0 ??$DestroyOpt@PAUTSilentHillJournalEntry@@@detail@opt@@YAXPAUTSilentHillJournalEntry@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82aaef48 ??$UninitializedCopyOpt@PAUTSilentHillJournalEntry@@PAU1@@detail@opt@@YAXPAUTSilentHillJournalEntry@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82aaf578 ??$Move@PAUTSilentHillJournalEntry@@PAU1@@opt@@YAXPAUTSilentHillJournalEntry@@00@Z
+// FUNCTION: SHH360 0x82aafcb0 ?XML_GetName@TSilentHillJournalDatabase@@SAPBDXZ
+// FUNCTION: SHH360 0x82aafcd0 ??1TSilentHillJournalDatabase@@QAA@XZ
+// FUNCTION: SHH360 0x82aafcd8 ?Reserve@?$TArray@UTSilentHillJournalEntry@@@@QAAXH@Z
+// FUNCTION: SHH360 0x82aafd98 ??_GTSilentHillJournalDatabase@@QAAPAXI@Z
+// FUNCTION: SHH360 0x82ab00c8 ?AddAndGet@?$TArray@UTSilentHillJournalEntry@@@@QAAAAUTSilentHillJournalEntry@@ABU2@@Z
+// FUNCTION: SHH360 0x82ab0408 ??$XML_SerializationDelegate@UTSilentHillJournalEntry@@@@YAXAAUTSilentHillJournalEntry@@AAUTXMLPropertyFormatter@@@Z
+// FUNCTION: SHH360 0x82ab0948 ??$XML_ElementList@UTSilentHillJournalEntry@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTSilentHillJournalEntry@@@@H@Z
+// FUNCTION: SHH360 0x82ab0b30 ??$Serialize@UTSilentHillJournalDatabase@@@TXMLPropertyBinaryStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTSilentHillJournalDatabase@@AAUTArchive@@@Z
+// FUNCTION: SHH360 0x82ab0c38 ??$Serialize@UTSilentHillJournalDatabase@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTSilentHillJournalDatabase@@AAUTArchive@@@Z
+// FUNCTION: SHH360 0x82ab0c58 ??$Deserialize@UTSilentHillJournalDatabase@@@TXMLPropertyTextStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTSilentHillJournalDatabase@@PBUTXMLPropNodeLink@@@Z

@@ -423,3 +423,11 @@ template void TArray<TGTargetProspect>::MoveToNewBuffer();
 template void TArray<TGTargetProspect>::SetAllocLength(int);
 // FUNCTION: SHH 0x106ec510 ?Allocate@?$TArray@UTGTargetProspect@@@@CAPAUTGTargetProspect@@H@Z // FUNCTION: SHH360 0x826735a0
 template TGTargetProspect* TArray<TGTargetProspect>::Allocate(int);
+
+// FUNCTION: SHH360 0x82673590 ?IsPtrType@?$type_utils@UTGTargetProspect@@@@SA_NXZ
+// FUNCTION: SHH360 0x82673598 ?IsInGlobalHeap@?$type_utils@UTGTargetProspect@@@@SA_NABUTGTargetProspect@@@Z
+// FUNCTION: SHH360 0x826735d0 ??$placement_new@UTGTargetProspect@@U1@@@YAPAUTGTargetProspect@@PAXABU0@@Z
+// FUNCTION: SHH360 0x82673608 ??$UninitializedCopyOpt@PAUTGTargetProspect@@PAU1@@detail@opt@@YAXPAUTGTargetProspect@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82673650 ??$MoveOpt@PAUTGTargetProspect@@PAU1@@detail@opt@@YAXPAUTGTargetProspect@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82673a08 ??$UninitializedCopy@PAUTGTargetProspect@@PAU1@@opt@@YAXPAUTGTargetProspect@@00@Z
+// FUNCTION: SHH360 0x82673a58 ??$Move@PAUTGTargetProspect@@PAU1@@opt@@YAXPAUTGTargetProspect@@00@Z

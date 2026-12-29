@@ -609,3 +609,5 @@ bool scripting::TScriptCharacter::FX_CreateDecal(const char* templateName, const
 
 
 // FUNCTION: SHH 0x105b77b0 ??$rtti_cast@UIStripFX@@@@YAPAUIStripFX@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x8259dfa8
+
+// FUNCTION: SHH360 0x8259d1d0 ?GetInstance@IStripFX@@QAAPAUTFXStripInstance@@XZ

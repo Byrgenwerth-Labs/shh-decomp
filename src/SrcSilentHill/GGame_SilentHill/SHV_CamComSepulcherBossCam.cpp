@@ -103,3 +103,6 @@ void TSHVCamComSepulcherBossCam::ReceiveMessage(int MessageId, TScriptMessage* p
 // FUNCTION: SHH 0x10edf3b0 ??_GTSHVCamComSepulcherBossCam@@UAEPAXI@Z // Body requires reconstruction.  // FUNCTION: SHH360 0x82ba1a20
 
 // FUNCTION: SHH 0x10edef50 static ValidateName
+
+// FUNCTION: SHH360 0x82ba17c0 ?GetRTTIName@TSHVCamComSepulcherBossCam@@SAPBDXZ
+// FUNCTION: SHH360 0x82ba1878 ?GetRTTI@TSHVCamComSepulcherBossCam@@SA?AUTTypeInfoPrim@@XZ

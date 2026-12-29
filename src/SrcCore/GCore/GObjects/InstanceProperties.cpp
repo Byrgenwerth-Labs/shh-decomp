@@ -143,3 +143,40 @@ template TArray<InstanceTemplates::TXMLPropertyBase*>& TArray<InstanceTemplates:
 // FUNCTION: SHH 0x102b2510 ??$XML_ElementList@UTXMLPropertyTemplate@InstanceTemplates@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTXMLPropertyTemplate@InstanceTemplates@@@@ABUTXMLPropertyTemplate@InstanceTemplates@@H@Z // FUNCTION: SHH360 0x82391c68
 // FUNCTION: SHH 0x102b1780 static ValidateName
 #include "XMLDataLoader.hpp"
+
+// FUNCTION: SHH360 0x82390440 ?GetOffset@TXMLPropertyBase@InstanceTemplates@@QBAFXZ
+// FUNCTION: SHH360 0x82390448 ?GetName@TXMLPropertyTemplate@InstanceTemplates@@QBAABUTIDString@@XZ
+// FUNCTION: SHH360 0x82390450 ?GetParentName@TXMLPropertyTemplate@InstanceTemplates@@QBAABUTIDString@@XZ
+// FUNCTION: SHH360 0x82390458 ?SetParent@TXMLPropertyTemplate@InstanceTemplates@@QAAXPBU12@@Z
+// FUNCTION: SHH360 0x82390460 ?GetPropertyTemplateContainer@TScriptDef@@QAAAAUTXMLPropertyTemplateContainer@InstanceTemplates@@XZ
+// FUNCTION: SHH360 0x823904e0 ?Length@?$TArray@PAUTXMLPropertyBase@InstanceTemplates@@@@QBAHXZ
+// FUNCTION: SHH360 0x823904e8 ?Length@?$TArray@UTXMLPropertyTemplate@InstanceTemplates@@@@QBAHXZ
+// FUNCTION: SHH360 0x823904f0 ?Begin@?$TArray@PAUTXMLPropertyBase@InstanceTemplates@@@@QAAPAPAUTXMLPropertyBase@InstanceTemplates@@XZ
+// FUNCTION: SHH360 0x823904f8 ?End@?$TArray@PAUTXMLPropertyBase@InstanceTemplates@@@@QAAPAPAUTXMLPropertyBase@InstanceTemplates@@XZ
+// FUNCTION: SHH360 0x82390598 ?Begin@?$TArray@UTXMLPropertyTemplate@InstanceTemplates@@@@QAAPAUTXMLPropertyTemplate@InstanceTemplates@@XZ
+// FUNCTION: SHH360 0x823905a0 ?End@?$TArray@UTXMLPropertyTemplate@InstanceTemplates@@@@QAAPAUTXMLPropertyTemplate@InstanceTemplates@@XZ
+// FUNCTION: SHH360 0x823906c8 ??$DestroyOpt@PAPAUTXMLPropertyBase@InstanceTemplates@@@detail@opt@@YAXPAPAUTXMLPropertyBase@InstanceTemplates@@0U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x823906d0 ?IsPtrType@?$type_utils@UTXMLPropertyTemplate@InstanceTemplates@@@@SA_NXZ
+// FUNCTION: SHH360 0x823906d8 ?IsInGlobalHeap@?$type_utils@UTXMLPropertyTemplate@InstanceTemplates@@@@SA_NABUTXMLPropertyTemplate@InstanceTemplates@@@Z
+// FUNCTION: SHH360 0x82390708 ?Begin@?$TArray@PAUTXMLPropertyBase@InstanceTemplates@@@@QBAPBQAUTXMLPropertyBase@InstanceTemplates@@XZ
+// FUNCTION: SHH360 0x82390710 ?End@?$TArray@PAUTXMLPropertyBase@InstanceTemplates@@@@QBAPBQAUTXMLPropertyBase@InstanceTemplates@@XZ
+// FUNCTION: SHH360 0x82390728 ?IsPtrType@?$type_utils@PAUTXMLPropertyBase@InstanceTemplates@@@@SA_NXZ
+// FUNCTION: SHH360 0x82390730 ?IsInGlobalHeap@?$type_utils@PAUTXMLPropertyBase@InstanceTemplates@@@@SA_NPBUTXMLPropertyBase@InstanceTemplates@@@Z
+// FUNCTION: SHH360 0x82390760 ??$UninitializedCopyOpt@PAPAUTXMLPropertyBase@InstanceTemplates@@PAPAU12@@detail@opt@@YAXPAPAUTXMLPropertyBase@InstanceTemplates@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82390788 ??$MoveOpt@PAUTXMLPropertyBase@InstanceTemplates@@@detail@opt@@YAXPAPAUTXMLPropertyBase@InstanceTemplates@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x823907a8 ??A?$TArray@PAUTXMLPropertyBase@InstanceTemplates@@@@QBAABQAUTXMLPropertyBase@InstanceTemplates@@H@Z
+// FUNCTION: SHH360 0x823907b0 ??A?$TArray@UTXMLPropertyTemplate@InstanceTemplates@@@@QAAAAUTXMLPropertyTemplate@InstanceTemplates@@H@Z
+// FUNCTION: SHH360 0x823907b8 ??A?$TArray@UTXMLPropertyTemplate@InstanceTemplates@@@@QBAABUTXMLPropertyTemplate@InstanceTemplates@@H@Z
+// FUNCTION: SHH360 0x823907c0 ??$Destroy@PAPAUTXMLPropertyBase@InstanceTemplates@@@opt@@YAXPAPAUTXMLPropertyBase@InstanceTemplates@@0@Z
+// FUNCTION: SHH360 0x823908d8 ??$UninitializedCopy@PAPAUTXMLPropertyBase@InstanceTemplates@@PAPAU12@@opt@@YAXPAPAUTXMLPropertyBase@InstanceTemplates@@00@Z
+// FUNCTION: SHH360 0x82390900 ??$Move@PAPAUTXMLPropertyBase@InstanceTemplates@@PAPAU12@@opt@@YAXPAPAUTXMLPropertyBase@InstanceTemplates@@00@Z
+// FUNCTION: SHH360 0x823913d8 ??0TXMLPropertyTemplate@InstanceTemplates@@QAA@PAUIInstance@@@Z
+// FUNCTION: SHH360 0x823914e8 ?Reserve@?$TArray@PAUTXMLPropertyBase@InstanceTemplates@@@@QAAXH@Z
+// FUNCTION: SHH360 0x82391620 ??$DestroyOpt@PAUTXMLPropertyTemplate@InstanceTemplates@@@detail@opt@@YAXPAUTXMLPropertyTemplate@InstanceTemplates@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82391728 ??$Destroy@PAUTXMLPropertyTemplate@InstanceTemplates@@@opt@@YAXPAUTXMLPropertyTemplate@InstanceTemplates@@0@Z
+// FUNCTION: SHH360 0x82391978 ??$placement_new@UTXMLPropertyTemplate@InstanceTemplates@@U12@@@YAPAUTXMLPropertyTemplate@InstanceTemplates@@PAXABU01@@Z
+// FUNCTION: SHH360 0x82391a00 ??$XML_SerializationDelegate@UTXMLPropertyTemplate@InstanceTemplates@@@@YAXAAUTXMLPropertyTemplate@InstanceTemplates@@AAUTXMLPropertyFormatter@@@Z
+// FUNCTION: SHH360 0x82391b60 ??$UninitializedCopyOpt@PAUTXMLPropertyTemplate@InstanceTemplates@@PAU12@@detail@opt@@YAXPAUTXMLPropertyTemplate@InstanceTemplates@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82391bb0 ??$MoveOpt@PAUTXMLPropertyTemplate@InstanceTemplates@@PAU12@@detail@opt@@YAXPAUTXMLPropertyTemplate@InstanceTemplates@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82391ea8 ??$XML_ElementList@UTXMLPropertyTemplate@InstanceTemplates@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTXMLPropertyTemplate@InstanceTemplates@@@@ABUTXMLPropertyTemplate@InstanceTemplates@@H@Z
+// FUNCTION: SHH360 0x82392348 ?Reserve@?$TArray@UTXMLPropertyTemplate@InstanceTemplates@@@@QAAXH@Z

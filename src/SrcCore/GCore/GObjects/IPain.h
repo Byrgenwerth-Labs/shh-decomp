@@ -66,7 +66,11 @@ struct IPain : public IEntity /* +0x0 */ {
 	virtual bool QueryReactionClassify(TArray<TString>& dList) const; // override, ipain.cpp:136
 	virtual void Event_Touch(const TEventParams_Touch& params); // override, ipain.cpp:375
 	virtual void Event_UnTouch(const TEventParams_UnTouch& params); // override, ipain.cpp:424
+#ifdef _XBOX
+	void SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList);
+#else
 	virtual void SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList); // ipain.cpp:439
+#endif
 protected:
 	virtual bool Affects(IObject* pObject); // ipain.cpp:453
 	virtual float Multisample(IObject* pObject, int handle); // ipain.cpp:472

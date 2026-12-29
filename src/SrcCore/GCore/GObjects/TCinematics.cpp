@@ -654,3 +654,14 @@ template void ClearAndDelete<TCinematicList>(TCinematicList&);
 
 // FUNCTION: SHH 0x107b44c0 ??$WriteArrayHeader@PAUTCinematic@@@detail@@YAXAAUTArchive@@ABU?$TArray@PAUTCinematic@@@@@Z // FUNCTION: SHH360 0x826f49c8
 template void detail::WriteArrayHeader<TCinematic*>(TArchive&, const TArray<TCinematic*>&);
+
+// FUNCTION: SHH360 0x826f44f0 ?IsLocalIdentity@TCinematic@@QBA_NXZ
+// FUNCTION: SHH360 0x826f46d8 ?IsPtrType@?$type_utils@PAUTCinematic@@@@SA_NXZ
+// FUNCTION: SHH360 0x826f46e0 ?IsInGlobalHeap@?$type_utils@PAUTCinematic@@@@SA_NPBUTCinematic@@@Z
+// FUNCTION: SHH360 0x826f4770 ?Capacity@?$TArray@PAUTCinematic@@@@QBAHXZ
+// FUNCTION: SHH360 0x826f47a0 ??$UninitializedCopyOpt@PAPAUTCinematic@@PAPAU1@@detail@opt@@YAXPAPAUTCinematic@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x826f47c8 ??$MoveOpt@PAUTCinematic@@@detail@opt@@YAXPAPAUTCinematic@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x826f49c0 ??A?$TArray@PAUTCinematic@@@@QBAABQAUTCinematic@@H@Z
+// FUNCTION: SHH360 0x826f4a90 ??$UninitializedCopy@PAPAUTCinematic@@PAPAU1@@opt@@YAXPAPAUTCinematic@@00@Z
+// FUNCTION: SHH360 0x826f4ab8 ??$Move@PAPAUTCinematic@@PAPAU1@@opt@@YAXPAPAUTCinematic@@00@Z
+// FUNCTION: SHH360 0x826f59b8 ?Clear@?$TArray@PAUTCine_Event@@@@QAAXXZ

@@ -129,3 +129,6 @@ void TAISensorPartnerIsInCombat::ClearFleeDesire() // FUNCTION: SHH 0x10dff040 /
 
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x10dff250 ??_ETAISensorPartnerIsInCombat@@UAEPAXI@Z // FUNCTION: SHH360 0x82b0db68
+
+// FUNCTION: SHH360 0x82b0d9b0 ?Get_PrimaryPartner@TAIBrain@@QBAIXZ
+// FUNCTION: SHH360 0x82b0da00 ??1TAISensorPartnerIsInCombat@@UAA@XZ

@@ -470,3 +470,40 @@ template void* TControllerItemInterface<ChunkSystem::TMultiStageBreakChunkTrait>
 // FUNCTION: SHH 0x104fea00 ??0TGDamage@@QAE@ABU0@@Z // FUNCTION: SHH360 0x8251f4b8
 // FUNCTION: SHH 0x10500740 ??$UninitializedCopy@PAUTChunkMeshTemplate@ChunkSystem@@PAU12@@opt@@YAXPAUTChunkMeshTemplate@ChunkSystem@@00@Z // FUNCTION: SHH360 0x82521d48
 // FUNCTION: SHH 0x10500b80 ??$MoveOpt@PAUTChunkMeshTemplate@ChunkSystem@@PAU12@@detail@opt@@YAXPAUTChunkMeshTemplate@ChunkSystem@@00U?$IsPODTag@$0A@@01@@Z // FUNCTION: SHH360 0x82521a60
+
+// FUNCTION: SHH360 0x8251ee20 ?GetPhysicsRep@TPhysicsBody@ChunkSystem@@QBAPAUTRigidBody@physics@@XZ
+// FUNCTION: SHH360 0x8251ee28 ?SetSegment@TChunkMeshTemplate@ChunkSystem@@QAAXH@Z
+// FUNCTION: SHH360 0x8251ee30 ?SetMeshSpec@TChunkMeshTemplate@ChunkSystem@@QAAXABUTGMMeshSpec@@@Z
+// FUNCTION: SHH360 0x8251ee98 ?GetChunkProps@TChunkMeshTemplate@ChunkSystem@@QAAAAUTChunkSetupProperties@2@XZ
+// FUNCTION: SHH360 0x8251eea0 ??0TBreakTrait@ChunkSystem@@QAA@XZ
+// FUNCTION: SHH360 0x8251eeb8 ?GetRTTIName@TBreakTrait@ChunkSystem@@SAPBDXZ
+// FUNCTION: SHH360 0x8251efc0 ??0?$TControllerInterface@W4TType@TBreakTrait@ChunkSystem@@U23@@@QAA@XZ
+// FUNCTION: SHH360 0x8251efe8 ?Begin@?$TArray@M@@QBAPBMXZ
+// FUNCTION: SHH360 0x8251f068 ?Length@?$TArray@UTChunkMeshTemplate@ChunkSystem@@@@QBAHXZ
+// FUNCTION: SHH360 0x8251f070 ?IsPtrType@?$type_utils@UTChunkMeshTemplate@ChunkSystem@@@@SA_NXZ
+// FUNCTION: SHH360 0x8251f078 ?IsInGlobalHeap@?$type_utils@UTChunkMeshTemplate@ChunkSystem@@@@SA_NABUTChunkMeshTemplate@ChunkSystem@@@Z
+// FUNCTION: SHH360 0x8251f080 ?Begin@?$TArray@UTChunkMeshTemplate@ChunkSystem@@@@QAAPAUTChunkMeshTemplate@ChunkSystem@@XZ
+// FUNCTION: SHH360 0x8251f088 ?End@?$TArray@UTChunkMeshTemplate@ChunkSystem@@@@QAAPAUTChunkMeshTemplate@ChunkSystem@@XZ
+// FUNCTION: SHH360 0x8251f128 ??$Prop_AddGrp__@UTSharedPhysicsProperties@ChunkSystem@@UTScriptDef@@@TPropertySystem@@IAAPAUTProperty@@PBDAAUTSharedPhysicsProperties@ChunkSystem@@G0H@Z
+// FUNCTION: SHH360 0x8251f268 ?GetRTTI@TBreakTrait@ChunkSystem@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x8251f538 ?End@?$TArray@M@@QBAPBMXZ
+// FUNCTION: SHH360 0x8251f550 ??A?$TArray@UTChunkMeshTemplate@ChunkSystem@@@@QAAAAUTChunkMeshTemplate@ChunkSystem@@H@Z
+// FUNCTION: SHH360 0x8251f558 ?IsEmpty@?$TArray@PAUTChunk@ChunkSystem@@@@QBA_NXZ
+// FUNCTION: SHH360 0x8251f578 ??$Prop_AddGrp_@UTSharedPhysicsProperties@ChunkSystem@@@TScriptDef@@QAAPAUTProperty@@PBDAAUTSharedPhysicsProperties@ChunkSystem@@G0H@Z
+// FUNCTION: SHH360 0x825200c0 ?Reserve@?$TArray@M@@QAAXH@Z
+// FUNCTION: SHH360 0x825200d8 ??_GTChunkMeshTemplate@ChunkSystem@@QAAPAXI@Z
+// FUNCTION: SHH360 0x82520130 ??1?$TPropertyTemplateBase@U?$TProperty_GroupList@UTChunkMeshTemplate@ChunkSystem@@@@UTChunkMeshTemplate@ChunkSystem@@UTProperty_GroupInterface@@PAU23@@@UAA@XZ
+// FUNCTION: SHH360 0x82520188 ??0?$TPropertyTemplateBase@U?$TProperty_GroupList@UTChunkMeshTemplate@ChunkSystem@@@@UTChunkMeshTemplate@ChunkSystem@@UTProperty_GroupInterface@@PAU23@@@QAA@XZ
+// FUNCTION: SHH360 0x825203a0 ?GetRTTIName@?$TProperty_GroupList@UTChunkMeshTemplate@ChunkSystem@@@@SAPBDXZ
+// FUNCTION: SHH360 0x82520430 ?GetRTTI@?$TProperty_GroupList@UTChunkMeshTemplate@ChunkSystem@@@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82520608 ??$DestroyOpt@PAUTChunkMeshTemplate@ChunkSystem@@@detail@opt@@YAXPAUTChunkMeshTemplate@ChunkSystem@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82520bd8 ??0?$TProperty_GroupList@UTChunkMeshTemplate@ChunkSystem@@@@QAA@PBDH@Z
+// FUNCTION: SHH360 0x82520f78 ??0?$TProperty_GroupList@UTChunkMeshTemplate@ChunkSystem@@@@QAA@XZ
+// FUNCTION: SHH360 0x82521280 ??$placement_new@UTChunkMeshTemplate@ChunkSystem@@U12@@@YAPAUTChunkMeshTemplate@ChunkSystem@@PAXABU01@@Z
+// FUNCTION: SHH360 0x825215e0 ?GetRTTIName@TMultiStageBreakChunkTrait@ChunkSystem@@SAPBDXZ
+// FUNCTION: SHH360 0x82521608 ?GetRTTI@TMultiStageBreakChunkTrait@ChunkSystem@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82521a10 ??$UninitializedCopyOpt@PAUTChunkMeshTemplate@ChunkSystem@@PAU12@@detail@opt@@YAXPAUTChunkMeshTemplate@ChunkSystem@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82521ca8 ??$Prop_Controller_Add_@UTBreakChunkTrait@ChunkSystem@@@TScriptDef@@QAAPAUTProperty@@PBDAAUTBreakChunkTrait@ChunkSystem@@0H@Z
+// FUNCTION: SHH360 0x82521cc8 ??$Prop_Controller_Add_@UTMultiStageBreakChunkTrait@ChunkSystem@@@TScriptDef@@QAAPAUTProperty@@PBDAAUTMultiStageBreakChunkTrait@ChunkSystem@@0H@Z
+// FUNCTION: SHH360 0x82521d98 ??$Move@PAUTChunkMeshTemplate@ChunkSystem@@PAU12@@opt@@YAXPAUTChunkMeshTemplate@ChunkSystem@@00@Z
+// FUNCTION: SHH360 0x825228e8 ??$Prop_AddGrpList_@UTChunkMeshTemplate@ChunkSystem@@@TScriptDef@@QAAPAUTProperty@@PBDAAU?$TArray@UTChunkMeshTemplate@ChunkSystem@@@@FG0H@Z

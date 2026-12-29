@@ -488,3 +488,44 @@ template void TXMLPropertyBinaryStreamReader::XML_ElementInstanceList<_UI::TTipI
 template void TXMLPropertyTextStreamWriter::XML_ElementInstanceList<_UI::TTipIcon, _UI::TTipIconSerializer>(TXMLPropertyFormatter&, _UI::TTipIconSerializer const&, TArray<_UI::TTipIcon*>&, int);
 // FUNCTION: SHH 0x10d6e8d0 ??$XML_ElementInstanceList@UTTipIcon@_UI@@UTTipIconSerializer@2@@TXMLPropertyBinaryStreamWriter@@QAEXAAUTXMLPropertyFormatter@@ABUTTipIconSerializer@_UI@@AAU?$TArray@PAUTTipIcon@_UI@@@@H@Z // FUNCTION: SHH360 0x82aad1a0
 template void TXMLPropertyBinaryStreamWriter::XML_ElementInstanceList<_UI::TTipIcon, _UI::TTipIconSerializer>(TXMLPropertyFormatter&, _UI::TTipIconSerializer const&, TArray<_UI::TTipIcon*>&, int);
+
+// FUNCTION: SHH360 0x82aa9d88 ?GetLineSpacing@TUIWordWrappedTextScreenItem@_UI@@QBAHXZ
+// FUNCTION: SHH360 0x82aa9d90 ?XML_GetName@TTipIcon@_UI@@SAPBDXZ
+// FUNCTION: SHH360 0x82aa9da0 ??1?$TScriptDefTemplate@UITip@@@@UAA@XZ
+// FUNCTION: SHH360 0x82aa9e78 ?GetRTTIName@ITip@@SAPBDXZ
+// FUNCTION: SHH360 0x82aa9ea0 ??1ITip@@UAA@XZ
+// FUNCTION: SHH360 0x82aaa368 ?GetRTTIName@TUIControllerButtonIconChanger@_UI@@SAPBDXZ
+// FUNCTION: SHH360 0x82aaa3d8 ??0?$TScriptDefTemplate@UITip@@@@QAA@PBD0IH@Z
+// FUNCTION: SHH360 0x82aaa6b8 ?Length@?$TArray@PAUTTipIcon@_UI@@@@QBAHXZ
+// FUNCTION: SHH360 0x82aaa738 ?Length@?$TArray@PAUTImbeddedTipIcon@_UI@@@@QBAHXZ
+// FUNCTION: SHH360 0x82aaa740 ?IsPtrType@?$type_utils@PAUTImbeddedTipIcon@_UI@@@@SA_NXZ
+// FUNCTION: SHH360 0x82aaa748 ?IsInGlobalHeap@?$type_utils@PAUTImbeddedTipIcon@_UI@@@@SA_NPBUTImbeddedTipIcon@_UI@@@Z
+// FUNCTION: SHH360 0x82aaa750 ?Begin@?$TArray@PAUTTipIcon@_UI@@@@QAAPAPAUTTipIcon@_UI@@XZ
+// FUNCTION: SHH360 0x82aaa758 ?End@?$TArray@PAUTTipIcon@_UI@@@@QAAPAPAUTTipIcon@_UI@@XZ
+// FUNCTION: SHH360 0x82aaa880 ?Begin@?$TArray@PAUTImbeddedTipIcon@_UI@@@@QAAPAPAUTImbeddedTipIcon@_UI@@XZ
+// FUNCTION: SHH360 0x82aaa888 ?End@?$TArray@PAUTImbeddedTipIcon@_UI@@@@QAAPAPAUTImbeddedTipIcon@_UI@@XZ
+// FUNCTION: SHH360 0x82aaa928 ??$DestroyOpt@PAPAUTTipIcon@_UI@@@detail@opt@@YAXPAPAUTTipIcon@_UI@@0U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82aaa958 ??$DestroyOpt@PAPAUTImbeddedTipIcon@_UI@@@detail@opt@@YAXPAPAUTImbeddedTipIcon@_UI@@0U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82aaa960 ?IsPtrType@?$type_utils@PAUTTipIcon@_UI@@@@SA_NXZ
+// FUNCTION: SHH360 0x82aaa968 ?IsInGlobalHeap@?$type_utils@PAUTTipIcon@_UI@@@@SA_NPBUTTipIcon@_UI@@@Z
+// FUNCTION: SHH360 0x82aaa970 ??$UninitializedCopyOpt@PAPAUTImbeddedTipIcon@_UI@@PAPAU12@@detail@opt@@YAXPAPAUTImbeddedTipIcon@_UI@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82aaa9c0 ??$MoveOpt@PAUTImbeddedTipIcon@_UI@@@detail@opt@@YAXPAPAUTImbeddedTipIcon@_UI@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82aaa9e0 ??$UninitializedCopyOpt@PAPAUTTipIcon@_UI@@PAPAU12@@detail@opt@@YAXPAPAUTTipIcon@_UI@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82aaaa08 ??$MoveOpt@PAUTTipIcon@_UI@@@detail@opt@@YAXPAPAUTTipIcon@_UI@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82aaaa28 ?GetRTTI@ITip@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82aaab60 ??0TImbeddedTipIcon@_UI@@QAA@HHHU?$TResource@UTRndTexture@@@@@Z
+// FUNCTION: SHH360 0x82aaab80 ?GetRTTI@TUIControllerButtonIconChanger@_UI@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82aaaeb8 ??A?$TArray@PAUTTipIcon@_UI@@@@QAAAAPAUTTipIcon@_UI@@H@Z
+// FUNCTION: SHH360 0x82aaaec0 ??A?$TArray@PAUTTipIcon@_UI@@@@QBAABQAUTTipIcon@_UI@@H@Z
+// FUNCTION: SHH360 0x82aaaec8 ??A?$TArray@PAUTImbeddedTipIcon@_UI@@@@QAAAAPAUTImbeddedTipIcon@_UI@@H@Z
+// FUNCTION: SHH360 0x82aaaed0 ??_GTTipIcon@_UI@@QAAPAXI@Z
+// FUNCTION: SHH360 0x82aaaf20 ??$Destroy@PAPAUTTipIcon@_UI@@@opt@@YAXPAPAUTTipIcon@_UI@@0@Z
+// FUNCTION: SHH360 0x82aaaf28 ??$Destroy@PAPAUTImbeddedTipIcon@_UI@@@opt@@YAXPAPAUTImbeddedTipIcon@_UI@@0@Z
+// FUNCTION: SHH360 0x82aaaf30 ??$UninitializedCopy@PAPAUTImbeddedTipIcon@_UI@@PAPAU12@@opt@@YAXPAPAUTImbeddedTipIcon@_UI@@00@Z
+// FUNCTION: SHH360 0x82aaaf58 ??$Move@PAPAUTImbeddedTipIcon@_UI@@PAPAU12@@opt@@YAXPAPAUTImbeddedTipIcon@_UI@@00@Z
+// FUNCTION: SHH360 0x82aaaf78 ??$UninitializedCopy@PAPAUTTipIcon@_UI@@PAPAU12@@opt@@YAXPAPAUTTipIcon@_UI@@00@Z
+// FUNCTION: SHH360 0x82aab048 ??$Move@PAPAUTTipIcon@_UI@@PAPAU12@@opt@@YAXPAPAUTTipIcon@_UI@@00@Z
+// FUNCTION: SHH360 0x82aac1f0 ?GetRTTIName@TUITipScreenItem@_UI@@SAPBDXZ
+// FUNCTION: SHH360 0x82aac210 ?GetRTTI@TUITipScreenItem@_UI@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82aac7d8 ?ClearImbeddedIcons@TUITipScreenItem@_UI@@IAAXXZ
+// FUNCTION: SHH360 0x82aa9ed8 ?SlayEd_QueryDrawSpriteID@ITip@@QAAPBDXZ

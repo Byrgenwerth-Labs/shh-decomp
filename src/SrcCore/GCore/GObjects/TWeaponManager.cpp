@@ -719,3 +719,52 @@ template void TXMLPropertyFormatter::Deserialize<TPickupLoadRules>(char const*, 
 // FUNCTION: SHH 0x10453860 ??$XML_DeserializeDelegate@UTPickupLoadRules@@@TXMLDataLoader@@SA_NPBDAAUTPickupLoadRules@@ABUTFileName@@IP6APAXAAUTArchive@@H2PAX@Z@Z // STUB: SHH360 0x824aeba0
 // FUNCTION: SHH 0x10453da0 ??$XML_SerializeBinaryOnlyIfNeeded@UTPickupLoadRules@@@TXMLDataLoader@@SAXAAUTPickupLoadRules@@ABUTFileName@@I@Z // STUB: SHH360 0x824b26a8
 // FUNCTION: SHH 0x10454950 ??$MoveBackwardsOpt@PAUTWeaponInfo@@PAU1@@detail@opt@@YAXPAUTWeaponInfo@@00U?$IsPODTag@$0A@@01@@Z // FUNCTION: SHH360 0x824aef88
+
+// FUNCTION: SHH360 0x824ae7f0 ?SetPickupID@IPickup@@QAAXH@Z
+// FUNCTION: SHH360 0x824ae860 ??0TWeaponInfo@@QAA@XZ
+// FUNCTION: SHH360 0x824ae948 ?Length@?$TArray@UTWeaponInfo@@@@QBAHXZ
+// FUNCTION: SHH360 0x824ae950 ??0?$TArray@UTLevelPickups@TPickupLoadRules@@@@QAA@XZ
+// FUNCTION: SHH360 0x824ae9c8 ?Length@?$TArray@UTLevelPickups@TPickupLoadRules@@@@QBAHXZ
+// FUNCTION: SHH360 0x824ae9d0 ??0TWeaponInfo@@QAA@ABU0@@Z
+// FUNCTION: SHH360 0x824aea20 ?IsPtrType@?$type_utils@UTWeaponInfo@@@@SA_NXZ
+// FUNCTION: SHH360 0x824aea28 ?IsInGlobalHeap@?$type_utils@UTWeaponInfo@@@@SA_NABUTWeaponInfo@@@Z
+// FUNCTION: SHH360 0x824aea30 ?Begin@?$TArray@UTWeaponInfo@@@@QAAPAUTWeaponInfo@@XZ
+// FUNCTION: SHH360 0x824aea38 ?End@?$TArray@UTWeaponInfo@@@@QAAPAUTWeaponInfo@@XZ
+// FUNCTION: SHH360 0x824aeae8 ?Begin@?$TArray@UTLevelPickups@TPickupLoadRules@@@@QAAPAUTLevelPickups@TPickupLoadRules@@XZ
+// FUNCTION: SHH360 0x824aeaf0 ?End@?$TArray@UTLevelPickups@TPickupLoadRules@@@@QAAPAUTLevelPickups@TPickupLoadRules@@XZ
+// FUNCTION: SHH360 0x824aed00 ??4TWeaponInfo@@QAAAAU0@ABU0@@Z
+// FUNCTION: SHH360 0x824aed50 ?Capacity@?$TArray@UTWeaponInfo@@@@QBAHXZ
+// FUNCTION: SHH360 0x824aed88 ??_GTWeaponInfo@@QAAPAXI@Z
+// FUNCTION: SHH360 0x824aede8 ?Back@?$TArray@UTLevelPickups@TPickupLoadRules@@@@QAAAAUTLevelPickups@TPickupLoadRules@@XZ
+// FUNCTION: SHH360 0x824aedf8 ?IsPtrType@?$type_utils@UTLevelPickups@TPickupLoadRules@@@@SA_NXZ
+// FUNCTION: SHH360 0x824aee00 ?IsInGlobalHeap@?$type_utils@UTLevelPickups@TPickupLoadRules@@@@SA_NABUTLevelPickups@TPickupLoadRules@@@Z
+// FUNCTION: SHH360 0x824aee98 ??$Serialize@UTPickupLoadRules@@@TXMLPropertyTextStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTPickupLoadRules@@AAUTArchive@@@Z
+// FUNCTION: SHH360 0x824aeeb0 ??$Deserialize@UTPickupLoadRules@@@TXMLPropertyBinaryStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTPickupLoadRules@@PBUTXMLPropNodeLink@@@Z
+// FUNCTION: SHH360 0x824aeec8 ??$Deserialize@UTPickupLoadRules@@@TXMLPropertyTextStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTPickupLoadRules@@PBUTXMLPropNodeLink@@@Z
+// FUNCTION: SHH360 0x824aeee0 ??$Deserialize@UTPickupLoadRules@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTPickupLoadRules@@PBUTXMLPropNodeLink@@@Z
+// FUNCTION: SHH360 0x824aef00 ??A?$TArray@UTWeaponInfo@@@@QAAAAUTWeaponInfo@@H@Z
+// FUNCTION: SHH360 0x824aef08 ?IsEmpty@?$TArray@PAUTWeaponComponentBase@@@@QBA_NXZ
+// FUNCTION: SHH360 0x824aef28 ??A?$TArray@UTLevelPickups@TPickupLoadRules@@@@QAAAAUTLevelPickups@TPickupLoadRules@@H@Z
+// FUNCTION: SHH360 0x824aef30 ??$DestroyOpt@PAUTWeaponInfo@@@detail@opt@@YAXPAUTWeaponInfo@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x824af000 ??$UninitializedCopyOpt@PAUTWeaponInfo@@PAU1@@detail@opt@@YAXPAUTWeaponInfo@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x824af060 ??$MoveOpt@PAUTWeaponInfo@@PAU1@@detail@opt@@YAXPAUTWeaponInfo@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x824af590 ??$MoveBackwards@PAUTWeaponInfo@@PAU1@@opt@@YAXPAUTWeaponInfo@@00@Z
+// FUNCTION: SHH360 0x824af5c0 ??$UninitializedCopy@PAUTWeaponInfo@@PAU1@@opt@@YAXPAUTWeaponInfo@@00@Z
+// FUNCTION: SHH360 0x824afa70 ??0TLevelPickups@TPickupLoadRules@@QAA@XZ
+// FUNCTION: SHH360 0x824afc38 ??_GTLevelPickups@TPickupLoadRules@@QAAPAXI@Z
+// FUNCTION: SHH360 0x824afef8 ??_GTWeaponManager@@AAAPAXI@Z
+// FUNCTION: SHH360 0x824b0188 ??$DestroyOpt@PAUTLevelPickups@TPickupLoadRules@@@detail@opt@@YAXPAUTLevelPickups@TPickupLoadRules@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x824b0850 ?XML_Serialize@TLevelPickups@TPickupLoadRules@@QAAXAAUTXMLPropertyFormatter@@@Z
+// FUNCTION: SHH360 0x824b08b0 ??0TPickupLoadRules@@QAA@XZ
+// FUNCTION: SHH360 0x824b0910 ??$XML_SerializationDelegate@UTLevelPickups@TPickupLoadRules@@@@YAXAAUTLevelPickups@TPickupLoadRules@@AAUTXMLPropertyFormatter@@@Z
+// FUNCTION: SHH360 0x824b0970 ??0TLevelPickups@TPickupLoadRules@@QAA@ABU01@@Z
+// FUNCTION: SHH360 0x824b09d8 ??4TLevelPickups@TPickupLoadRules@@QAAAAU01@ABU01@@Z
+// FUNCTION: SHH360 0x824b0a20 ??$placement_new@UTLevelPickups@TPickupLoadRules@@U12@@@YAPAUTLevelPickups@TPickupLoadRules@@PAXABU01@@Z
+// FUNCTION: SHH360 0x824b1340 ??$UninitializedCopyOpt@PAUTLevelPickups@TPickupLoadRules@@PAU12@@detail@opt@@YAXPAUTLevelPickups@TPickupLoadRules@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x824b1530 ??$Move@PAUTLevelPickups@TPickupLoadRules@@PAU12@@opt@@YAXPAUTLevelPickups@TPickupLoadRules@@00@Z
+// FUNCTION: SHH360 0x824b18d0 ?Reserve@?$TArray@UTLevelPickups@TPickupLoadRules@@@@QAAXH@Z
+// FUNCTION: SHH360 0x824b1be8 ?AddAndGet@?$TArray@UTLevelPickups@TPickupLoadRules@@@@QAAAAUTLevelPickups@TPickupLoadRules@@ABU23@@Z
+// FUNCTION: SHH360 0x824b1f10 ?XML_Serialize@TPickupLoadRules@@QAAXAAUTXMLPropertyFormatter@@@Z
+// FUNCTION: SHH360 0x824b1f28 ??$Serialize@UTPickupLoadRules@@@TXMLPropertyBinaryStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTPickupLoadRules@@AAUTArchive@@@Z
+// FUNCTION: SHH360 0x824b2028 ??$Serialize@UTPickupLoadRules@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTPickupLoadRules@@AAUTArchive@@@Z
+// FUNCTION: SHH360 0x824b2040 ??$Deserialize@UTPickupLoadRules@@@TXMLPropertyTextStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTPickupLoadRules@@PBUTXMLPropNodeLink@@@Z

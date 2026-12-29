@@ -109,3 +109,18 @@ bool TFXStripTracer::ResetTracer() // FUNCTION: SHH 0x107c9390 // FUNCTION: SHH3
 // FUNCTION: SHH 0x107c9940 ?IsTypeOf@TFXInstance@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x82704d40
 // FUNCTION: SHH 0x107c9a70 ??Eiterator@?$TCircularArray@UTFXStripSegment@@@@QAE?AU01@XZ // FUNCTION: SHH360 0x82705098
 // FUNCTION: SHH 0x107c9af0 ?Pop@?$TCircularArray@UTFXStripSegment@@@@QAEXXZ // FUNCTION: SHH360 0x827050d8
+
+// FUNCTION: SHH360 0x82704b50 ??0TFXStripSegment@@QAA@XZ
+// FUNCTION: SHH360 0x82704ba8 ?GetRTTIName@TFXInstance@@SAPBDXZ
+// FUNCTION: SHH360 0x82704bc8 ?GetRTTIName@TFXStripInstance@@SAPBDXZ
+// FUNCTION: SHH360 0x82704c60 ??1TFXStripTracer@@UAA@XZ
+// FUNCTION: SHH360 0x82704c68 ??Diterator@?$TCircularArray@UTFXStripSegment@@@@QBAAAUTFXStripSegment@@XZ
+// FUNCTION: SHH360 0x82704c88 ??9iterator@?$TCircularArray@UTFXStripSegment@@@@QBA_NU01@@Z
+// FUNCTION: SHH360 0x82704ca8 ??0iterator@?$TCircularArray@UTFXStripSegment@@@@QAA@ABU01@@Z
+// FUNCTION: SHH360 0x82704cc0 ??0iterator@?$TCircularArray@UTFXStripSegment@@@@QAA@PBU1@H@Z
+// FUNCTION: SHH360 0x82704cd0 ?IsEmpty@?$TCircularArray@UTFXStripSegment@@@@QBA_NXZ
+// FUNCTION: SHH360 0x82704ce8 ?_NextIndex@?$TCircularArray@UTFXStripSegment@@@@ABAII@Z
+// FUNCTION: SHH360 0x82704d08 ?GetRTTI@TFXInstance@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82704dd8 ?GetRTTI@TFXStripInstance@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82705078 ?Begin@?$TCircularArray@UTFXStripSegment@@@@QBA?AUiterator@1@XZ
+// FUNCTION: SHH360 0x82705088 ?End@?$TCircularArray@UTFXStripSegment@@@@QBA?AUiterator@1@XZ

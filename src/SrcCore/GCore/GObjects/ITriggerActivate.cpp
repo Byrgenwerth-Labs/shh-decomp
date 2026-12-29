@@ -692,9 +692,9 @@ void ITriggerActivate::SlideCharacter(float deltaTime) // FUNCTION: SHH 0x104f03
 
 // FUNCTION: SHH 0x104f2f20 ??_EITriggerActivate@@UAEPAXI@Z // FUNCTION: SHH360 0x825183a0
 
-// FUNCTION: SHH 0x104f2ff0 ?CreateInstance@?$TScriptDefTemplate@UITriggerActivate@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x82515e28
+// FUNCTION: SHH 0x104f2ff0 ?CreateInstance@?$TScriptDefTemplate@UITriggerActivate@@@@UAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82515e28
 // FUNCTION: SHH 0x104f3170 ?GetTypeInfo@?$TScriptDefTemplate@UITriggerActivate@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x825165a8
-// FUNCTION: SHH 0x104f31a0 ?CreateDefaultInstance@?$TScriptDefTemplate@UITriggerActivate@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x825182a8
+// FUNCTION: SHH 0x104f31a0 ?CreateDefaultInstance@?$TScriptDefTemplate@UITriggerActivate@@@@MAEPAUIInstance@@XZ // FUNCTION: SHH360 0x825182a8
 // FUNCTION: SHH 0x104f3340 ??_G?$TScriptDefTemplate@UITriggerActivate@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82515f00
 
 // FUNCTION: SHH 0x104f2fe0 ??1?$TControllerInterface@IUTSequenceControllerItem@@@@QAE@XZ
@@ -702,3 +702,15 @@ template TControllerInterface<unsigned int, TSequenceControllerItem>::~TControll
 
 // FUNCTION: SHH 0x104f2cd0 ??0TSequenceController@@QAE@XZ // FUNCTION: SHH360 0x82515fb8
 // FUNCTION: SHH 0x104f2f60 ??1TSequenceController@@QAE@XZ
+
+// FUNCTION: SHH360 0x82515680 ?GetScore@TScriptState@scripting@@QBAHXZ
+// FUNCTION: SHH360 0x82515688 ?Get_TargetLastVisiblePosition@TAIBrain@@QBAABUTVector@@XZ
+// FUNCTION: SHH360 0x82515690 ?SetTarget@TTargetFinder@@QAAXH@Z
+// FUNCTION: SHH360 0x82515698 ??1?$TScriptDefTemplate@UITriggerActivate@@@@UAA@XZ
+// FUNCTION: SHH360 0x82515db8 ??0?$TControllerInterface@IUTSequenceControllerItem@@@@QAA@XZ
+// FUNCTION: SHH360 0x82515dd0 ??0?$TScriptDefTemplate@UITriggerActivate@@@@QAA@PBD0IH@Z
+// FUNCTION: SHH360 0x82515e18 ?GetRTTIName@ITriggerActivate@@SAPBDXZ
+// FUNCTION: SHH360 0x82515f50 ??0?$IInstancePtr@UIPickup@@@@QAA@XZ
+// FUNCTION: SHH360 0x82515f60 ??4?$IInstancePtr@UIPickup@@@@QAAAAU0@PAUIPickup@@@Z
+// FUNCTION: SHH360 0x82516028 ?GetRTTI@ITriggerActivate@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x825183f0 ?SlayEd_QueryDrawInfo@ITriggerActivate@@QAAXAAU?$TArray@PAUTInstRenderData@@@@@Z

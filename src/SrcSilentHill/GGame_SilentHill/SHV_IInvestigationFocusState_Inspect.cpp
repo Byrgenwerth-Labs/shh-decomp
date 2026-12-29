@@ -74,7 +74,7 @@ const char* pExtraStrings[] = {
 
 
 
-IInvestigationFocusState_Inspect::IInvestigationFocusState_Inspect() // FUNCTION: SHH 0x10e68a80 // STUB: SHH360 0x82b57b50
+IInvestigationFocusState_Inspect::IInvestigationFocusState_Inspect() // FUNCTION: SHH 0x10e68a80 // FUNCTION: SHH360 0x82b57b50
 	: m_eExtraMode(INSPECT_EXTRA_NONE), m_bNoBackup(false), m_bUIMode(false), m_bInspectFromInventory(false),
 	  m_XInitialRot(0.0f), m_YInitialRot(0.0f), m_fObjectDistance(20.0f), m_eState(INSPECT_HAND_SETUP),
 	  m_XRotCur(0.0f), m_YRotCur(0.0f), m_XRotRate(0.0f), m_YRotRate(0.0f),
@@ -87,7 +87,7 @@ IInvestigationFocusState_Inspect::IInvestigationFocusState_Inspect() // FUNCTION
 	m_tidInvitation = TIDStringLiteral("IDS_INVESTIGATION_INVITE_INSPECT");
 }
 
-void IInvestigationFocusState_Inspect::Prop_Serialize(TScriptDef* pDef) // FUNCTION: SHH 0x10e68c50 // STUB: SHH360 0x82b57e30
+void IInvestigationFocusState_Inspect::Prop_Serialize(TScriptDef* pDef) // FUNCTION: SHH 0x10e68c50 // FUNCTION: SHH360 0x82b57e30
 {
 	TProperty* pProp = 0;
 	pDef->Prop_AddFltrGrp_Label("Inspect");
@@ -162,7 +162,7 @@ void IInvestigationFocusState_Inspect::Prop_Serialize(TScriptDef* pDef) // FUNCT
 
 
 
-bool IInvestigationFocusState_Inspect::SerializePersistentData(TArchive& aArchive) // FUNCTION: SHH 0x10e68ee0 // STUB: SHH360 0x82b56c10
+bool IInvestigationFocusState_Inspect::SerializePersistentData(TArchive& aArchive) // FUNCTION: SHH 0x10e68ee0 // FUNCTION: SHH360 0x82b56c10
 {
 	IInvestigationFocusState::SerializePersistentData(aArchive);
 	if (aArchive.IsReading())
@@ -179,7 +179,7 @@ bool IInvestigationFocusState_Inspect::SerializePersistentData(TArchive& aArchiv
 	return aArchive.errorMessage == 0;
 }
 
-void IInvestigationFocusState_Inspect::NextState(TInvestigationInputEnum input) // FUNCTION: SHH 0x10e68f60 // STUB: SHH360 0x82b56ca8
+void IInvestigationFocusState_Inspect::NextState(TInvestigationInputEnum input) // FUNCTION: SHH 0x10e68f60 // FUNCTION: SHH360 0x82b56ca8
 {
 	TInspectStateEnum eNextState = m_eState;
 	switch (m_eState)
@@ -264,7 +264,7 @@ bool IInvestigationFocusState_Inspect::ProcessInterrupt() // FUNCTION: SHH 0x10e
 	return true;
 }
 
-void IInvestigationFocusState_Inspect::ProcessState(TInvestigationInputEnum input, float elapsed) // FUNCTION: SHH 0x10e69170 // STUB: SHH360 0x82b57c90
+void IInvestigationFocusState_Inspect::ProcessState(TInvestigationInputEnum input, float elapsed) // FUNCTION: SHH 0x10e69170 // FUNCTION: SHH360 0x82b57c90
 {
 	bool bContinue = true;
 	if (input == INPUT_INTERRUPT)
@@ -388,7 +388,7 @@ void IInvestigationFocusState_Inspect::ProcessState(TInvestigationInputEnum inpu
 
 
 
-void IInvestigationFocusState_Inspect::ResetRotation() // FUNCTION: SHH 0x10e69340 // STUB: SHH360 0x82b56ea0
+void IInvestigationFocusState_Inspect::ResetRotation() // FUNCTION: SHH 0x10e69340 // FUNCTION: SHH360 0x82b56ea0
 {
 	m_RotYVel = 0.0f;
 	m_RotXVel = 0.0f;
@@ -404,7 +404,7 @@ void IInvestigationFocusState_Inspect::ResetRotation() // FUNCTION: SHH 0x10e693
 
 }
 
-void IInvestigationFocusState_Inspect::SaveObjTM() // FUNCTION: SHH 0x10e693f0 // STUB: SHH360 0x82b57160
+void IInvestigationFocusState_Inspect::SaveObjTM() // FUNCTION: SHH 0x10e693f0 // FUNCTION: SHH360 0x82b57160
 {
 	if (!m_pObject)
 		return;
@@ -420,7 +420,7 @@ void IInvestigationFocusState_Inspect::SaveObjTM() // FUNCTION: SHH 0x10e693f0 /
 	}
 }
 
-void IInvestigationFocusState_Inspect::RestorObjTM() // FUNCTION: SHH 0x10e694e0 // STUB: SHH360 0x82b57210
+void IInvestigationFocusState_Inspect::RestorObjTM() // FUNCTION: SHH 0x10e694e0 // FUNCTION: SHH360 0x82b57210
 {
 	if (!m_pObject)
 		return;
@@ -674,7 +674,7 @@ void IInvestigationFocusState_Inspect::RestoreObjectToInvestigationScene(bool bU
 
 
 
-void IInvestigationFocusState_Inspect::EnableScreenEffects() // FUNCTION: SHH 0x10e69c00 // STUB: SHH360 0x82b56ed0
+void IInvestigationFocusState_Inspect::EnableScreenEffects() // FUNCTION: SHH 0x10e69c00 // FUNCTION: SHH360 0x82b56ed0
 {
 	enum { INVESTIGATION_BLUR_CHANNEL = 6 };
 
@@ -840,7 +840,7 @@ void IInvestigationFocusState_Inspect::InviteToExtraAction() // FUNCTION: SHH 0x
 	}
 }
 
-void IInvestigationFocusState_Inspect::RemoveInviteToExtraAction() // FUNCTION: SHH 0x10e6a310 // STUB: SHH360 0x82b57078
+void IInvestigationFocusState_Inspect::RemoveInviteToExtraAction() // FUNCTION: SHH 0x10e6a310 // FUNCTION: SHH360 0x82b57078
 {
 	_UI::ISilentHillUIManager* pUIManager = static_cast<_UI::ISilentHillUIManager*>(_UI::ISilentHillUIManager::GetSingleton());
 	TIDString tidMsg;
@@ -872,3 +872,6 @@ void IInvestigationFocusState_Inspect::TakeItem() // FUNCTION: SHH 0x10e6a3f0 //
 			SendAllTriggers();
 	}
 }
+
+// FUNCTION: SHH360 0x82b56c08 ?SetCanPickup@IPickup@@QAAX_N@Z
+// FUNCTION: SHH360 0x82b57138 ??$MathRange@MMM@@YAMMMM@Z

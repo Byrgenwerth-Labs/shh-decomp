@@ -4599,9 +4599,9 @@ bool IWoundManager::TWounds::AddWoundCharacterWounds(ICharacter* pICharacter, TA
 // FUNCTION: SHH 0x10303710 // ??4TBase@TWoundXML@IWoundManager@@QAEAAU012@ABU012@@Z is emitted by the compiler when used. // FUNCTION: SHH360 0x823a3df8
 // FUNCTION: SHH 0x10303820 // ??4TLimitedLife@TWoundXML@IWoundManager@@QAEAAU012@ABU012@@Z is emitted by the compiler when used. // FUNCTION: SHH360 0x823a3ec8
 // FUNCTION: SHH 0x10306870 ??4TPart@IWoundManager@@QAEAAU01@ABU01@@Z // The compiler does not emit this member until its owning caller or copy operation is reconstructed. // FUNCTION: SHH360 0x823b4310
-// FUNCTION: SHH 0x10307530 // ?CreateInstance@?$TScriptDefTemplate@UIWoundManager@@@@UAEPAUIInstance@@XZ is emitted by the compiler when used. // STUB: SHH360 0x8239c308
+// FUNCTION: SHH 0x10307530 // ?CreateInstance@?$TScriptDefTemplate@UIWoundManager@@@@UAEPAUIInstance@@XZ is emitted by the compiler when used. // FUNCTION: SHH360 0x8239c308
 // FUNCTION: SHH 0x103076b0 // ?GetTypeInfo@?$TScriptDefTemplate@UIWoundManager@@@@UAE?AUTTypeInfoPrim@@XZ is emitted by the compiler when used. // FUNCTION: SHH360 0x823a2dd0
-// FUNCTION: SHH 0x103076e0 // ?CreateDefaultInstance@?$TScriptDefTemplate@UIWoundManager@@@@MAEPAUIInstance@@XZ is emitted by the compiler when used. // STUB: SHH360 0x823c3068
+// FUNCTION: SHH 0x103076e0 // ?CreateDefaultInstance@?$TScriptDefTemplate@UIWoundManager@@@@MAEPAUIInstance@@XZ is emitted by the compiler when used. // FUNCTION: SHH360 0x823c3068
 // FUNCTION: SHH 0x10307880 // ??_G?$TScriptDefTemplate@UIWoundManager@@@@UAEPAXI@Z is emitted by the compiler when used. // FUNCTION: SHH360 0x8239c3e0
 
 

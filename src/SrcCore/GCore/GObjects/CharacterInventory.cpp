@@ -1230,3 +1230,12 @@ template IPickup*& TArray<IPickup*>::At(int);
 template TCharScript_Navigation::TRule_PutAwayTakeOutRule& TArray<TCharScript_Navigation::TRule_PutAwayTakeOutRule>::At(int);
 
 // FUNCTION: SHH 0x10511d40 ??_GTCharacterInventory@@UAEPAXI@Z // FUNCTION: SHH360 0x8252ec50
+
+// FUNCTION: SHH360 0x8252bb50 ?DroppingAll@TCharacterInventory@@QAA_NXZ
+// FUNCTION: SHH360 0x8252bb58 ?NextSequence@TCharState@@QAAPAUTSequence@scripting@@XZ
+// FUNCTION: SHH360 0x8252c010 ?IsSet@?$TBitField@$0GA@@@QBA_NABU1@@Z
+// FUNCTION: SHH360 0x8252c050 ?IsZero@?$TBitField@$0GA@@@QBA_NXZ
+// FUNCTION: SHH360 0x8252c128 ?Length@?$TArray@UTRule_PutAwayTakeOutRule@TCharScript_Navigation@@@@QBAHXZ
+// FUNCTION: SHH360 0x8252c240 ?IsCurCategory@TCharState@@QBA_NABU?$TBitField@$0GA@@@@Z
+// FUNCTION: SHH360 0x8252d218 ??A?$TArray@PAUIPickup@@@@QAAAAPAUIPickup@@H@Z
+// FUNCTION: SHH360 0x8252d220 ??A?$TArray@UTRule_PutAwayTakeOutRule@TCharScript_Navigation@@@@QAAAAUTRule_PutAwayTakeOutRule@TCharScript_Navigation@@H@Z

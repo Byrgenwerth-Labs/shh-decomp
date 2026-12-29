@@ -1569,13 +1569,13 @@ void GameManager_CreateSilentHill(float& elapse, unsigned int& flags) // FUNCTIO
 		IStandard->base.pIF->pRes->SetResourcePostLoadCallback(ResourcePostLoadCallback);
 	}
 }
-
+#ifndef _XBOX
 void TGSilentHillInterface::OnMapUnload() // FUNCTION: SHH 0x10de7820
 {
 	static_cast<_UI::ISilentHillUIManager*>(_UI::ISilentHillUIManager::GetSingleton())->GetSilentHillUIScript()->PopupMessage_ClearAll();
 	static_cast<_UI::ISilentHillUIManager*>(_UI::ISilentHillUIManager::GetSingleton())->GetSilentHillUIScript()->Subtitle_ClearAll();
 }
-
+#endif
 
 
 
@@ -1876,3 +1876,63 @@ void TGSilentHillInterface::PlayOutroMovie() // FUNCTION: SHH 0x10deb420 // FUNC
 // FUNCTION: SHH 0x10df0190 ??1TAIDB_AttributeSetRecordSHV@@QAE@XZ // Needs the retail record serializer or its remaining special-member expansion. // FUNCTION: SHH360 0x82b03448
 // FUNCTION: SHH 0x10df0ac0 ??$UninitializedCopy@PAUTAIDB_AttributeSetRecordSHV@@PAU1@@opt@@YAXPAUTAIDB_AttributeSetRecordSHV@@00@Z // Needs the retail record serializer or its remaining special-member expansion. // FUNCTION: SHH360 0x82b04830
 // FUNCTION: SHH 0x10df0bd0 ??$MoveOpt@PAUTAIDB_AttributeSetRecordSHV@@PAU1@@detail@opt@@YAXPAUTAIDB_AttributeSetRecordSHV@@00U?$IsPODTag@$0A@@01@@Z // Needs the retail record serializer or its remaining special-member expansion. // FUNCTION: SHH360 0x82b04708
+
+// FUNCTION: SHH360 0x82afdf58 ?SetResourcePreLoadCallback@TResourceManager@@QAAXP6AXAAUTResource_Base@@@Z@Z
+// FUNCTION: SHH360 0x82afdf68 ?SetResourcePostLoadCallback@TResourceManager@@QAAXP6AXAAUTResource_Base@@@Z@Z
+// FUNCTION: SHH360 0x82afe070 ??0TAIAttributeDataSHV@TAIAttributesSHV@@QAA@XZ
+// FUNCTION: SHH360 0x82afe0d8 ?SetInstanceCounter@TScriptBindSystem@@QAAXPAUTScriptBindInstanceCounter@@@Z
+// FUNCTION: SHH360 0x82afe160 ??1TSilentHillOptions@@QAA@XZ
+// FUNCTION: SHH360 0x82afe2e0 ??0TConsoleCommandPhysicsSnapshot@@QAA@XZ
+// FUNCTION: SHH360 0x82afe340 ??0TConsoleCommandCreateMapScreenshots@@QAA@XZ
+// FUNCTION: SHH360 0x82afe3a0 ??0TConsoleCommandEmo@@QAA@XZ
+// FUNCTION: SHH360 0x82afe400 ??0TConsoleCommandResetDialogueTrees@@QAA@XZ
+// FUNCTION: SHH360 0x82afe460 ??0TConsoleCommandSetMomKilled@@QAA@XZ
+// FUNCTION: SHH360 0x82afe4c0 ??0TConsoleCommandSetDadForgiven@@QAA@XZ
+// FUNCTION: SHH360 0x82afe520 ??0TConsoleCommandSetWheelerSaved@@QAA@XZ
+// FUNCTION: SHH360 0x82afe580 ??0TConsoleCommandShowEndingVars@@QAA@XZ
+// FUNCTION: SHH360 0x82afe5e0 ??0TConsoleCommandLoadCinematic@@QAA@XZ
+// FUNCTION: SHH360 0x82afe640 ??0TConsoleCommandTest@@QAA@XZ
+// FUNCTION: SHH360 0x82afeb90 ??0TAIActionEvadeBackpedal@@QAA@XZ
+// FUNCTION: SHH360 0x82afebd0 ??1TAIActionEvadeBackpedal@@UAA@XZ
+// FUNCTION: SHH360 0x82afed08 ??0TAISensorPartnerPosition@@QAA@XZ
+// FUNCTION: SHH360 0x82afed48 ??0TAISensorApproachingCharacter@@QAA@XZ
+// FUNCTION: SHH360 0x82afed88 ??0TAISensorNeedlerRetreatPosition@@QAA@XZ
+// FUNCTION: SHH360 0x82afedc8 ??1TAISensorPartnerPosition@@UAA@XZ
+// FUNCTION: SHH360 0x82afedd0 ??1TAISensorApproachingCharacter@@UAA@XZ
+// FUNCTION: SHH360 0x82afedd8 ??1TAISensorNeedlerRetreatPosition@@UAA@XZ
+// FUNCTION: SHH360 0x82aff078 ??0TAIMovementControllerFormationScript@@QAA@XZ
+// FUNCTION: SHH360 0x82aff0b8 ??1TAIMovementControllerFormationScript@@UAA@XZ
+// FUNCTION: SHH360 0x82aff658 ?Length@?$TArray@UTAIDB_AttributeSetRecordSHV@@@@QBAHXZ
+// FUNCTION: SHH360 0x82aff780 ?Begin@?$TArray@UTAIDB_AttributeSetRecordSHV@@@@QAAPAUTAIDB_AttributeSetRecordSHV@@XZ
+// FUNCTION: SHH360 0x82aff788 ?End@?$TArray@UTAIDB_AttributeSetRecordSHV@@@@QAAPAUTAIDB_AttributeSetRecordSHV@@XZ
+// FUNCTION: SHH360 0x82aff7a0 ?Capacity@?$TArray@PAUIInstance@@@@QBAHXZ
+// FUNCTION: SHH360 0x82aff7a8 ??$MoveBackwardsOpt@PAUIInstance@@@detail@opt@@YAXPAPAUIInstance@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82aff7d0 ??0TConsoleCommandSpawnNew@@QAA@XZ
+// FUNCTION: SHH360 0x82aff948 ??_GTSilentHillOptions@@QAAPAXI@Z
+// FUNCTION: SHH360 0x82b02210 ??$MoveBackwards@PAPAUIInstance@@PAPAU1@@opt@@YAXPAPAUIInstance@@00@Z
+// FUNCTION: SHH360 0x82b02928 ??0TGCoreInterface@@QAA@XZ
+// FUNCTION: SHH360 0x82b02bd8 ??0TScriptBindNameList@@QAA@XZ
+// FUNCTION: SHH360 0x82b02c38 ??0TScriptBindNameIDList@@QAA@XZ
+// FUNCTION: SHH360 0x82b02c90 ??1TScriptBindNameIDList@@QAA@XZ
+// FUNCTION: SHH360 0x82b02f70 ??0TScriptBindInstanceCounter@@QAA@XZ
+// FUNCTION: SHH360 0x82b03000 ?ClearAllNames@TScriptBindNameList@@QAAXXZ
+// FUNCTION: SHH360 0x82b03008 ?ClearAllNames@TScriptBindNameIDList@@QAAXXZ
+// FUNCTION: SHH360 0x82b03450 ??_GTAIDB_AttributeSetRecordSHV@@QAAPAXI@Z
+// FUNCTION: SHH360 0x82b03500 ??0TAIDB_ConstantsRecordSHV@@QAA@XZ
+// FUNCTION: SHH360 0x82b039e0 ??$DestroyOpt@PAUTAIDB_AttributeSetRecordSHV@@@detail@opt@@YAXPAUTAIDB_AttributeSetRecordSHV@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82b03c60 ??0?$TAIXMLAttributeSetListBase@UTAIDB_AttributeSetRecordSHV@@@@QAA@XZ
+// FUNCTION: SHH360 0x82b03d60 ??$XML_SerializationDelegate@UTAIDB_AttributeSetRecordSHV@@@@YAXAAUTAIDB_AttributeSetRecordSHV@@AAUTXMLPropertyFormatter@@@Z
+// FUNCTION: SHH360 0x82b03d70 ?Back@?$TArray@UTAIDB_AttributeSetRecordSHV@@@@QAAAAUTAIDB_AttributeSetRecordSHV@@XZ
+// FUNCTION: SHH360 0x82b03d80 ?IsPtrType@?$type_utils@UTAIDB_AttributeSetRecordSHV@@@@SA_NXZ
+// FUNCTION: SHH360 0x82b03d88 ?IsInGlobalHeap@?$type_utils@UTAIDB_AttributeSetRecordSHV@@@@SA_NABUTAIDB_AttributeSetRecordSHV@@@Z
+// FUNCTION: SHH360 0x82b03dc0 ??A?$TArray@UTAIDB_AttributeSetRecordSHV@@@@QAAAAUTAIDB_AttributeSetRecordSHV@@H@Z
+// FUNCTION: SHH360 0x82b040a8 ??1?$TAIXMLAttributeSetListBase@UTAIDB_AttributeSetRecordSHV@@@@UAA@XZ
+// FUNCTION: SHH360 0x82b041d0 ??0TAIXMLAttributeSetListSHV@@QAA@XZ
+// FUNCTION: SHH360 0x82b04210 ??1TAIXMLAttributeSetListSHV@@UAA@XZ
+// FUNCTION: SHH360 0x82b04428 ??0TAIDB_AttributeSetRecordSHV@@QAA@ABU0@@Z
+// FUNCTION: SHH360 0x82b04498 ??4TAIDB_AttributeSetRecordSHV@@QAAAAU0@ABU0@@Z
+// FUNCTION: SHH360 0x82b04500 ??$placement_new@UTAIDB_AttributeSetRecordSHV@@U1@@@YAPAUTAIDB_AttributeSetRecordSHV@@PAXABU0@@Z
+// FUNCTION: SHH360 0x82b04680 ??$UninitializedCopyOpt@PAUTAIDB_AttributeSetRecordSHV@@PAU1@@detail@opt@@YAXPAUTAIDB_AttributeSetRecordSHV@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82b04860 ??$Move@PAUTAIDB_AttributeSetRecordSHV@@PAU1@@opt@@YAXPAUTAIDB_AttributeSetRecordSHV@@00@Z
+// FUNCTION: SHH360 0x82b04b68 ?Reserve@?$TArray@UTAIDB_AttributeSetRecordSHV@@@@QAAXH@Z
+// FUNCTION: SHH360 0x82b04da0 ?AddAndGet@?$TArray@UTAIDB_AttributeSetRecordSHV@@@@QAAAAUTAIDB_AttributeSetRecordSHV@@ABU2@@Z

@@ -567,7 +567,16 @@ void ICharacterGoto::GatherSequences(TSequenceUsageTracker* pTracker) // FUNCTIO
 template bool TArray<IInstancePtr<ICharacter> >::FindItem(const IInstancePtr<ICharacter>&, int&) const;
 // FUNCTION: SHH 0x10756620 ??$Prop_AddInstPtr@UICharacterGoto@@@TScriptDef@@QAEPAUTProperty@@PBDAAU?$IInstancePtr@UICharacterGoto@@@@G@Z // FUNCTION: SHH360 0x826c2270
 template TProperty* TScriptDef::Prop_AddInstPtr<ICharacterGoto>(const char*, IInstancePtr<ICharacterGoto>&, unsigned short);
-// FUNCTION: SHH 0x107566e0 ?CreateInstance@?$TScriptDefTemplate@UICharacterGoto@@@@UAEPAUIInstance@@XZ // The character-goto behavior, property bindings or generated body needs retail verification. // STUB: SHH360 0x826c0c10
+// FUNCTION: SHH 0x107566e0 ?CreateInstance@?$TScriptDefTemplate@UICharacterGoto@@@@UAEPAUIInstance@@XZ // The character-goto behavior, property bindings or generated body needs retail verification. // FUNCTION: SHH360 0x826c0c10
 // FUNCTION: SHH 0x10756860 ?GetTypeInfo@?$TScriptDefTemplate@UICharacterGoto@@@@UAE?AUTTypeInfoPrim@@XZ // The character-goto behavior, property bindings or generated body needs retail verification. // FUNCTION: SHH360 0x826c0eb0
-// FUNCTION: SHH 0x10756890 ?CreateDefaultInstance@?$TScriptDefTemplate@UICharacterGoto@@@@MAEPAUIInstance@@XZ // The character-goto behavior, property bindings or generated body needs retail verification. // STUB: SHH360 0x826c16b8
+// FUNCTION: SHH 0x10756890 ?CreateDefaultInstance@?$TScriptDefTemplate@UICharacterGoto@@@@MAEPAUIInstance@@XZ // The character-goto behavior, property bindings or generated body needs retail verification. // FUNCTION: SHH360 0x826c16b8
 // FUNCTION: SHH 0x10756a30 ??_G?$TScriptDefTemplate@UICharacterGoto@@@@UAEPAXI@Z // The character-goto behavior, property bindings or generated body needs retail verification. // FUNCTION: SHH360 0x826c0ce8
+
+// FUNCTION: SHH360 0x826c0880 ?GetRTTIName@ICharacterGoto@@SAPBDXZ
+// FUNCTION: SHH360 0x826c0890 ??1?$TScriptDefTemplate@UICharacterGoto@@@@UAA@XZ
+// FUNCTION: SHH360 0x826c0bc8 ??0?$TScriptDefTemplate@UICharacterGoto@@@@QAA@PBD0IH@Z
+// FUNCTION: SHH360 0x826c0d38 ?GetPtr@?$IInstancePtr@UICharacterGoto@@@@QBAPAUICharacterGoto@@XZ
+// FUNCTION: SHH360 0x826c0d40 ?GetRTTI@ICharacterGoto@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x826c0f70 ??B?$IInstancePtr@UICharacterGoto@@@@QBAPAUICharacterGoto@@XZ
+// FUNCTION: SHH360 0x826c0f78 ??C?$IInstancePtr@UICharacterGoto@@@@QBAPAUICharacterGoto@@XZ
+// FUNCTION: SHH360 0x826c1e08 ?Erase@?$TArray@U?$IInstancePtr@UICharacter@@@@@@QAAXPAU?$IInstancePtr@UICharacter@@@@@Z

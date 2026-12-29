@@ -160,7 +160,7 @@ void ISilentHillQuickInventoryBound::Prop_Serialize() // FUNCTION: SHH 0x10d57cd
 	GetClassScriptDef()->Prop_AddInstPtr("Trigger On Success", m_pTriggerOnSuccess, 0)->SetHelpText("The object to trigger when the player uses the correct item.");
 }
 
-void ISilentHillQuickInventoryBound::SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList) // FUNCTION: SHH 0x10d57e70 // STUB: SHH360 0x82a9bec0
+void ISilentHillQuickInventoryBound::SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList) // FUNCTION: SHH 0x10d57e70 // FUNCTION: SHH360 0x82a9bec0
 {
 	IBound::SlayEd_QueryDrawInfo(dList);
 
@@ -290,3 +290,30 @@ template IInstance* TScriptDefTemplate<ISilentHillQuickInventoryBound>::CreateDe
 // FUNCTION: SHH 0x10d5a010 ??$UninitializedCopy@PAUTQuickInventoryBoundData@@PAU1@@opt@@YAXPAUTQuickInventoryBoundData@@00@Z // FUNCTION: SHH360 0x82a9b348
 // FUNCTION: SHH 0x10d5a0f0 ??$MoveOpt@PAUTQuickInventoryBoundData@@PAU1@@detail@opt@@YAXPAUTQuickInventoryBoundData@@00U?$IsPODTag@$0A@@01@@Z // FUNCTION: SHH360 0x82a9b1e0
 // FUNCTION: SHH 0x10d58980 ??$Prop_AddGrpList__@UTQuickInventoryBoundData@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTQuickInventoryBoundData@@@@FG0H@Z // STUB: SHH360 0x82a9c9e8
+
+// FUNCTION: SHH360 0x82a9a7f8 ??1?$TScriptDefTemplate@UISilentHillQuickInventoryBound@@@@UAA@XZ
+// FUNCTION: SHH360 0x82a9a968 ??0?$TScriptDefTemplate@UISilentHillQuickInventoryBound@@@@QAA@PBD0IH@Z
+// FUNCTION: SHH360 0x82a9a9b0 ?GetRTTIName@ISilentHillQuickInventoryBound@@SAPBDXZ
+// FUNCTION: SHH360 0x82a9ab60 ?Length@?$TArray@UTQuickInventoryBoundData@@@@QBAHXZ
+// FUNCTION: SHH360 0x82a9ab68 ?Begin@?$TArray@UTQuickInventoryBoundData@@@@QAAPAUTQuickInventoryBoundData@@XZ
+// FUNCTION: SHH360 0x82a9ab70 ?End@?$TArray@UTQuickInventoryBoundData@@@@QAAPAUTQuickInventoryBoundData@@XZ
+// FUNCTION: SHH360 0x82a9ac98 ?IsPtrType@?$type_utils@UTQuickInventoryBoundData@@@@SA_NXZ
+// FUNCTION: SHH360 0x82a9aca0 ?IsInGlobalHeap@?$type_utils@UTQuickInventoryBoundData@@@@SA_NABUTQuickInventoryBoundData@@@Z
+// FUNCTION: SHH360 0x82a9acd0 ?GetRTTI@ISilentHillQuickInventoryBound@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82a9ad88 ??A?$TArray@UTQuickInventoryBoundData@@@@QAAAAUTQuickInventoryBoundData@@H@Z
+// FUNCTION: SHH360 0x82a9ad90 ??4TQuickInventoryBoundData@@QAAAAU0@ABU0@@Z
+// FUNCTION: SHH360 0x82a9add0 ??0TQuickInventoryBoundData@@QAA@ABU0@@Z
+// FUNCTION: SHH360 0x82a9ae10 ??_GTQuickInventoryBoundData@@QAAPAXI@Z
+// FUNCTION: SHH360 0x82a9ae68 ??$placement_new@UTQuickInventoryBoundData@@U1@@@YAPAUTQuickInventoryBoundData@@PAXABU0@@Z
+// FUNCTION: SHH360 0x82a9b138 ??$DestroyOpt@PAUTQuickInventoryBoundData@@@detail@opt@@YAXPAUTQuickInventoryBoundData@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82a9b188 ??$UninitializedCopyOpt@PAUTQuickInventoryBoundData@@PAU1@@detail@opt@@YAXPAUTQuickInventoryBoundData@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82a9b378 ??$Move@PAUTQuickInventoryBoundData@@PAU1@@opt@@YAXPAUTQuickInventoryBoundData@@00@Z
+// FUNCTION: SHH360 0x82a9b528 ??1?$TPropertyTemplateBase@U?$TProperty_GroupList@UTQuickInventoryBoundData@@@@UTQuickInventoryBoundData@@UTProperty_GroupInterface@@PAU2@@@UAA@XZ
+// FUNCTION: SHH360 0x82a9b580 ??0?$TPropertyTemplateBase@U?$TProperty_GroupList@UTQuickInventoryBoundData@@@@UTQuickInventoryBoundData@@UTProperty_GroupInterface@@PAU2@@@QAA@XZ
+// FUNCTION: SHH360 0x82a9b798 ?GetRTTIName@?$TProperty_GroupList@UTQuickInventoryBoundData@@@@SAPBDXZ
+// FUNCTION: SHH360 0x82a9b828 ?GetRTTI@?$TProperty_GroupList@UTQuickInventoryBoundData@@@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82a9bc88 ?GetRTTIName@IBound@@SAPBDXZ
+// FUNCTION: SHH360 0x82a9bcb0 ?GetRTTI@IBound@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82a9c0e0 ??0?$TProperty_GroupList@UTQuickInventoryBoundData@@@@QAA@PBDH@Z
+// FUNCTION: SHH360 0x82a9c578 ??0?$TProperty_GroupList@UTQuickInventoryBoundData@@@@QAA@XZ
+// FUNCTION: SHH360 0x82a9cd78 ??$Prop_AddGrpList_@UTQuickInventoryBoundData@@@TScriptDef@@QAAPAUTProperty@@PBDAAU?$TArray@UTQuickInventoryBoundData@@@@FG0H@Z

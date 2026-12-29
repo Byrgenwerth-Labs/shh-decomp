@@ -193,3 +193,5 @@ float TAISensorNurseHearDisturbance::DecreaseStimulation(float fCurrentStim, TAI
 
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x10dfe160 ??_ETAISensorNurseHearDisturbance@@UAEPAXI@Z // FUNCTION: SHH360 0x82b0d1a0
+
+// FUNCTION: SHH360 0x82b0d198 ??1TAISensorNurseHearDisturbance@@UAA@XZ

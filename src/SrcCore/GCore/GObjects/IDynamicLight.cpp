@@ -365,22 +365,38 @@ bool IProjectorLight::GetDebugWatchInfo(TArray<TWatchText>& dList, unsigned int 
 // FUNCTION: SHH 0x102981e0 ??_E?$TScriptDefTemplate@UIDynamicLight@@@@UAEPAXI@Z // FUNCTION: SHH360 0x8237bc70
 // FUNCTION: SHH 0x10298580 ??_E?$TScriptDefTemplate@UIOmniLight@@@@UAEPAXI@Z // FUNCTION: SHH360 0x8237bcc0
 // FUNCTION: SHH 0x10298920 ??_G?$TScriptDefTemplate@UIProjectorLight@@@@UAEPAXI@Z // FUNCTION: SHH360 0x8237bd10
-// FUNCTION: SHH 0x10297e90 ?CreateInstance@?$TScriptDefTemplate@UIDynamicLight@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x8237b938
+// FUNCTION: SHH 0x10297e90 ?CreateInstance@?$TScriptDefTemplate@UIDynamicLight@@@@UAEPAUIInstance@@XZ // FUNCTION: SHH360 0x8237b938
 template IInstance* TScriptDefTemplate<IDynamicLight>::CreateInstance();
 // FUNCTION: SHH 0x10298010 ?GetTypeInfo@?$TScriptDefTemplate@UIDynamicLight@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x8237c420
 template TTypeInfoPrim TScriptDefTemplate<IDynamicLight>::GetTypeInfo();
-// FUNCTION: SHH 0x10298040 ?CreateDefaultInstance@?$TScriptDefTemplate@UIDynamicLight@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x8237c458
+// FUNCTION: SHH 0x10298040 ?CreateDefaultInstance@?$TScriptDefTemplate@UIDynamicLight@@@@MAEPAUIInstance@@XZ // FUNCTION: SHH360 0x8237c458
 template IInstance* TScriptDefTemplate<IDynamicLight>::CreateDefaultInstance();
-// FUNCTION: SHH 0x10298230 ?CreateInstance@?$TScriptDefTemplate@UIOmniLight@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x8237ba68
+// FUNCTION: SHH 0x10298230 ?CreateInstance@?$TScriptDefTemplate@UIOmniLight@@@@UAEPAUIInstance@@XZ // FUNCTION: SHH360 0x8237ba68
 template IInstance* TScriptDefTemplate<IOmniLight>::CreateInstance();
 // FUNCTION: SHH 0x102983b0 ?GetTypeInfo@?$TScriptDefTemplate@UIOmniLight@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x8237c550
 template TTypeInfoPrim TScriptDefTemplate<IOmniLight>::GetTypeInfo();
-// FUNCTION: SHH 0x102983e0 ?CreateDefaultInstance@?$TScriptDefTemplate@UIOmniLight@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x8237c588
+// FUNCTION: SHH 0x102983e0 ?CreateDefaultInstance@?$TScriptDefTemplate@UIOmniLight@@@@MAEPAUIInstance@@XZ // FUNCTION: SHH360 0x8237c588
 template IInstance* TScriptDefTemplate<IOmniLight>::CreateDefaultInstance();
-// FUNCTION: SHH 0x102985d0 ?CreateInstance@?$TScriptDefTemplate@UIProjectorLight@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x8237bb98
+// FUNCTION: SHH 0x102985d0 ?CreateInstance@?$TScriptDefTemplate@UIProjectorLight@@@@UAEPAUIInstance@@XZ // FUNCTION: SHH360 0x8237bb98
 template IInstance* TScriptDefTemplate<IProjectorLight>::CreateInstance();
 // FUNCTION: SHH 0x10298750 ?GetTypeInfo@?$TScriptDefTemplate@UIProjectorLight@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x8237c6a0
 template TTypeInfoPrim TScriptDefTemplate<IProjectorLight>::GetTypeInfo();
-// FUNCTION: SHH 0x10298780 ?CreateDefaultInstance@?$TScriptDefTemplate@UIProjectorLight@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x8237c6d8
+// FUNCTION: SHH 0x10298780 ?CreateDefaultInstance@?$TScriptDefTemplate@UIProjectorLight@@@@MAEPAUIInstance@@XZ // FUNCTION: SHH360 0x8237c6d8
 template IInstance* TScriptDefTemplate<IProjectorLight>::CreateDefaultInstance();
 // FUNCTION: SHH 0x10297db0 ?SetTexture@TRndProjectorLight@@QAEXU?$TResource@UTRndTexture@@@@@Z // FUNCTION: SHH360 0x8237b340
+
+// FUNCTION: SHH360 0x8237b130 ?GetTranslation@TMatrix4@@QBAABUTVector@@XZ
+// FUNCTION: SHH360 0x8237b138 ??0TRndColorConvert@@QAA@ABUTRGB@@@Z
+// FUNCTION: SHH360 0x8237b2b0 ?SetColor@TRndLight@@QAAXABUTRGB@@@Z
+// FUNCTION: SHH360 0x8237b510 ??1?$TScriptDefTemplate@UIDynamicLight@@@@UAA@XZ
+// FUNCTION: SHH360 0x8237b698 ??1?$TScriptDefTemplate@UIOmniLight@@@@UAA@XZ
+// FUNCTION: SHH360 0x8237b768 ??1?$TScriptDefTemplate@UIProjectorLight@@@@UAA@XZ
+// FUNCTION: SHH360 0x8237b8e0 ??0?$TScriptDefTemplate@UIDynamicLight@@@@QAA@PBD0IH@Z
+// FUNCTION: SHH360 0x8237b928 ?GetRTTIName@IDynamicLight@@SAPBDXZ
+// FUNCTION: SHH360 0x8237ba10 ??0?$TScriptDefTemplate@UIOmniLight@@@@QAA@PBD0IH@Z
+// FUNCTION: SHH360 0x8237ba58 ?GetRTTIName@IOmniLight@@SAPBDXZ
+// FUNCTION: SHH360 0x8237bb40 ??0?$TScriptDefTemplate@UIProjectorLight@@@@QAA@PBD0IH@Z
+// FUNCTION: SHH360 0x8237bb88 ?GetRTTIName@IProjectorLight@@SAPBDXZ
+// FUNCTION: SHH360 0x8237bd60 ?GetRTTI@IDynamicLight@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x8237bd98 ?GetRTTI@IOmniLight@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x8237bdd0 ?GetRTTI@IProjectorLight@@SA?AUTTypeInfoPrim@@XZ

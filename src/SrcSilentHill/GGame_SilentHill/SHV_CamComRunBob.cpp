@@ -77,3 +77,6 @@ void TCamComRunBob::GetDebugStrings(TArray<TColorString>& dStrings) // FUNCTION:
 // FUNCTION: SHH 0x10d32510 ??_GTCamComRunBob@@UAEPAXI@Z // Body requires reconstruction.  // FUNCTION: SHH360 0x82a7eb80
 
 // FUNCTION: SHH 0x10d320b0 static ValidateName
+
+// FUNCTION: SHH360 0x82a7e9f0 ?GetRTTIName@TCamComRunBob@@SAPBDXZ
+// FUNCTION: SHH360 0x82a7ea48 ?GetRTTI@TCamComRunBob@@SA?AUTTypeInfoPrim@@XZ

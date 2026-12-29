@@ -26,7 +26,9 @@ struct TUIPopupMessageScript : public TUIScript
 	virtual TIDString GetScriptName() { return TIDStringLiteral("PopupMessageScript"); } // FUNCTION: SHH 0x10db8510 // FUNCTION: SHH360 0x82add2f0
 	RTTI_DECLARE(TUIPopupMessageScript, TUIScript) // FUNCTION: SHH 0x10db8550 // FUNCTION: SHH 0x10db8580 // FUNCTION: SHH 0x10db8600 // FUNCTION: SHH 0x10db8630 // FUNCTION: SHH360 0x82add380 // FUNCTION: SHH360 0x82add3b8 // FUNCTION: SHH360 0x82add448 // FUNCTION: SHH360 0x82add338
 	virtual void Tick(float elapsed);
+#ifndef _XBOX
 	virtual void OnMapUnload();
+#endif
 	void ForceRender();
 	void QueueMessage(const TPopupMessageData& popupData, bool bForceAsCurrent);
 	void RemoveMessage(TIDString);

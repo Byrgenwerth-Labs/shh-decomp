@@ -65,3 +65,6 @@ TInstRenderDataMesh::~TInstRenderDataMesh() // FUNCTION: SHH 0x103284f0 // FUNCT
 // FUNCTION: SHH 0x10328680 ?GetParentTypeInfo@TInstRenderDataMesh@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x823f2df0
 // FUNCTION: SHH 0x103286b0 ?GetTypeName@TInstRenderDataMesh@@UAEPBDXZ // FUNCTION: SHH360 0x823f2ce0
 // FUNCTION: SHH 0x103286d0 ??_GTInstRenderDataMesh@@UAEPAXI@Z // FUNCTION: SHH360 0x823f2f10
+
+// FUNCTION: SHH360 0x823f2cd0 ?GetRTTIName@TInstRenderDataMesh@@SAPBDXZ
+// FUNCTION: SHH360 0x823f2cf0 ?GetRTTI@TInstRenderDataMesh@@SA?AUTTypeInfoPrim@@XZ

@@ -339,16 +339,21 @@ void _UI::TUIHealthBarScript::InitHealthBarData() // FUNCTION: SHH 0x10d8f420 //
 	m_dHealthBarDataList[10].fillHeightScale = 1.2f;
 	m_dHealthBarDataList[10].growControllerName = TIDStringLiteral("HealthBarGrow_Extra_Large");
 }
-
+#ifndef _XBOX
 void _UI::TUIHealthBarScript::OnMapUnload() // FUNCTION: SHH 0x10d8e480
 {
 	if (IsActive())
 		Deactivate();
 }
-
+#endif
 // FUNCTION: SHH 0x10d911a0 ??$rtti_cast@UTUIControllerTimer@_UI@@@@YAPAUTUIControllerTimer@_UI@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x82ac4c20
 template _UI::TUIControllerTimer* rtti_cast<_UI::TUIControllerTimer>(TRTTI*);
 
 // FUNCTION: SHH 0x10d91040 ??_ETUIHealthBarScript@_UI@@UAEPAXI@Z // FUNCTION: SHH360 0x82ac4a68
 // FUNCTION: SHH 0x10d91080 ??0THealthBarData@@QAE@XZ // FUNCTION: SHH360 0x82ac3fa8
 // FUNCTION: SHH 0x10d91110 ??1THealthBarData@@QAE@XZ // FUNCTION: SHH360 0x82ac3ff0
+
+// FUNCTION: SHH360 0x82ac3f98 ?IsActive@TUIHealthBarScript@_UI@@QBA_NXZ
+// FUNCTION: SHH360 0x82ac3fa0 ?SetBaseYCoordinate@TUIScreenItem@_UI@@QAAXM@Z
+// FUNCTION: SHH360 0x82ac40d8 ?GetRTTIName@TUIHealthBarScript@_UI@@SAPBDXZ
+// FUNCTION: SHH360 0x82ac48b0 ?GetRTTI@TUIHealthBarScript@_UI@@SA?AUTTypeInfoPrim@@XZ

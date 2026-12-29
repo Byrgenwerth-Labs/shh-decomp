@@ -1428,7 +1428,7 @@ bool IVerminSystem::TVerminTemplate::InitInLevel() // FUNCTION: SHH 0x10ec9f30 /
 
 
 
-void IVerminSystem::TVerminTemplate::InBound(const TVector& position, TArray<IInstancePtr<IBound> >& dpBounds) // FUNCTION: SHH 0x10eca010 // STUB: SHH360 0x82b94718
+void IVerminSystem::TVerminTemplate::InBound(const TVector& position, TArray<IInstancePtr<IBound> >& dpBounds) // FUNCTION: SHH 0x10eca010 // FUNCTION: SHH360 0x82b94718
 {
 	dpBounds.Clear();
 	for (unsigned int i = 0, num = m_dpBounds.Length(); i < num; i++)
@@ -1438,7 +1438,7 @@ void IVerminSystem::TVerminTemplate::InBound(const TVector& position, TArray<IIn
 	}
 }
 
-IBound* IVerminSystem::TVerminTemplate::InBound(const TVector& position) // FUNCTION: SHH 0x10eca0c0 // STUB: SHH360 0x82b91950
+IBound* IVerminSystem::TVerminTemplate::InBound(const TVector& position) // FUNCTION: SHH 0x10eca0c0 // FUNCTION: SHH360 0x82b91950
 {
 	for (unsigned int i = 0, num = m_dpBounds.Length(); i < num; i++)
 	{

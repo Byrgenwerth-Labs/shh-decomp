@@ -1949,12 +1949,12 @@ IPickup* IInventoryTrigger::GetInventoryItem(IObject* pObj) // FUNCTION: SHH 0x1
 
 
 
-// FUNCTION: SHH 0x104ebee0 ?CreateInstance@?$TScriptDefTemplate@UITrigger@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x8250d100
+// FUNCTION: SHH 0x104ebee0 ?CreateInstance@?$TScriptDefTemplate@UITrigger@@@@UAEPAUIInstance@@XZ // FUNCTION: SHH360 0x8250d100
 // FUNCTION: SHH 0x104ec060 ?GetTypeInfo@?$TScriptDefTemplate@UITrigger@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x8250e950
-// FUNCTION: SHH 0x104ec090 ?CreateDefaultInstance@?$TScriptDefTemplate@UITrigger@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82511f70
-// FUNCTION: SHH 0x104ec7b0 ?CreateInstance@?$TScriptDefTemplate@UITriggerBound@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x8250d340
+// FUNCTION: SHH 0x104ec090 ?CreateDefaultInstance@?$TScriptDefTemplate@UITrigger@@@@MAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82511f70
+// FUNCTION: SHH 0x104ec7b0 ?CreateInstance@?$TScriptDefTemplate@UITriggerBound@@@@UAEPAUIInstance@@XZ // FUNCTION: SHH360 0x8250d340
 // FUNCTION: SHH 0x104ec930 ?GetTypeInfo@?$TScriptDefTemplate@UITriggerBound@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x8250e9c0
-// FUNCTION: SHH 0x104ec960 ?CreateDefaultInstance@?$TScriptDefTemplate@UITriggerBound@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82512068
+// FUNCTION: SHH 0x104ec960 ?CreateDefaultInstance@?$TScriptDefTemplate@UITriggerBound@@@@MAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82512068
 
 template IInstance* TScriptDefTemplate<ITrigger>::CreateInstance();
 template TTypeInfoPrim TScriptDefTemplate<ITrigger>::GetTypeInfo();
@@ -2094,47 +2094,47 @@ template TProperty_GroupList<TCinematicTriggerData>* rtti_cast<TProperty_GroupLi
 // FUNCTION: SHH 0x104ec700 ?IsEditorType@ITriggerMulti@@UBE_NXZ
 // FUNCTION: SHH 0x104ec710 ??_GITriggerMulti@@UAEPAXI@Z
 
-// FUNCTION: SHH 0x104ec280 ?CreateInstance@?$TScriptDefTemplate@UITriggerMulti@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x8250d220
+// FUNCTION: SHH 0x104ec280 ?CreateInstance@?$TScriptDefTemplate@UITriggerMulti@@@@UAEPAUIInstance@@XZ // FUNCTION: SHH360 0x8250d220
 template IInstance* TScriptDefTemplate<ITriggerMulti>::CreateInstance();
 // FUNCTION: SHH 0x104ec400 ?GetTypeInfo@?$TScriptDefTemplate@UITriggerMulti@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x8250e988
 template TTypeInfoPrim TScriptDefTemplate<ITriggerMulti>::GetTypeInfo();
-// FUNCTION: SHH 0x104ec430 ?CreateDefaultInstance@?$TScriptDefTemplate@UITriggerMulti@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82513100
+// FUNCTION: SHH 0x104ec430 ?CreateDefaultInstance@?$TScriptDefTemplate@UITriggerMulti@@@@MAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82513100
 template IInstance* TScriptDefTemplate<ITriggerMulti>::CreateDefaultInstance();
-// FUNCTION: SHH 0x104ecb50 ?CreateInstance@?$TScriptDefTemplate@UITriggerVisible@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x8250d470
+// FUNCTION: SHH 0x104ecb50 ?CreateInstance@?$TScriptDefTemplate@UITriggerVisible@@@@UAEPAUIInstance@@XZ // FUNCTION: SHH360 0x8250d470
 template IInstance* TScriptDefTemplate<ITriggerVisible>::CreateInstance();
 // FUNCTION: SHH 0x104eccd0 ?GetTypeInfo@?$TScriptDefTemplate@UITriggerVisible@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x8250e9f8
 template TTypeInfoPrim TScriptDefTemplate<ITriggerVisible>::GetTypeInfo();
-// FUNCTION: SHH 0x104ecd00 ?CreateDefaultInstance@?$TScriptDefTemplate@UITriggerVisible@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82512160
+// FUNCTION: SHH 0x104ecd00 ?CreateDefaultInstance@?$TScriptDefTemplate@UITriggerVisible@@@@MAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82512160
 template IInstance* TScriptDefTemplate<ITriggerVisible>::CreateDefaultInstance();
-// FUNCTION: SHH 0x104ecef0 ?CreateInstance@?$TScriptDefTemplate@UITriggerAnimChanger@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x8250d5a0
+// FUNCTION: SHH 0x104ecef0 ?CreateInstance@?$TScriptDefTemplate@UITriggerAnimChanger@@@@UAEPAUIInstance@@XZ // FUNCTION: SHH360 0x8250d5a0
 template IInstance* TScriptDefTemplate<ITriggerAnimChanger>::CreateInstance();
 // FUNCTION: SHH 0x104ed070 ?GetTypeInfo@?$TScriptDefTemplate@UITriggerAnimChanger@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x8250ea30
 template TTypeInfoPrim TScriptDefTemplate<ITriggerAnimChanger>::GetTypeInfo();
-// FUNCTION: SHH 0x104ed0a0 ?CreateDefaultInstance@?$TScriptDefTemplate@UITriggerAnimChanger@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82512258
+// FUNCTION: SHH 0x104ed0a0 ?CreateDefaultInstance@?$TScriptDefTemplate@UITriggerAnimChanger@@@@MAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82512258
 template IInstance* TScriptDefTemplate<ITriggerAnimChanger>::CreateDefaultInstance();
-// FUNCTION: SHH 0x104ed290 ?CreateInstance@?$TScriptDefTemplate@UIFilterCounter@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x8250d6d0
+// FUNCTION: SHH 0x104ed290 ?CreateInstance@?$TScriptDefTemplate@UIFilterCounter@@@@UAEPAUIInstance@@XZ // FUNCTION: SHH360 0x8250d6d0
 template IInstance* TScriptDefTemplate<IFilterCounter>::CreateInstance();
 // FUNCTION: SHH 0x104ed410 ?GetTypeInfo@?$TScriptDefTemplate@UIFilterCounter@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x8250ea68
 template TTypeInfoPrim TScriptDefTemplate<IFilterCounter>::GetTypeInfo();
-// FUNCTION: SHH 0x104ed440 ?CreateDefaultInstance@?$TScriptDefTemplate@UIFilterCounter@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82512350
+// FUNCTION: SHH 0x104ed440 ?CreateDefaultInstance@?$TScriptDefTemplate@UIFilterCounter@@@@MAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82512350
 template IInstance* TScriptDefTemplate<IFilterCounter>::CreateDefaultInstance();
-// FUNCTION: SHH 0x104ed630 ?CreateInstance@?$TScriptDefTemplate@UITriggerMessage@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x8250d800
+// FUNCTION: SHH 0x104ed630 ?CreateInstance@?$TScriptDefTemplate@UITriggerMessage@@@@UAEPAUIInstance@@XZ // FUNCTION: SHH360 0x8250d800
 template IInstance* TScriptDefTemplate<ITriggerMessage>::CreateInstance();
 // FUNCTION: SHH 0x104ed7b0 ?GetTypeInfo@?$TScriptDefTemplate@UITriggerMessage@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x8250eaa0
 template TTypeInfoPrim TScriptDefTemplate<ITriggerMessage>::GetTypeInfo();
-// FUNCTION: SHH 0x104ed7e0 ?CreateDefaultInstance@?$TScriptDefTemplate@UITriggerMessage@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82512448
+// FUNCTION: SHH 0x104ed7e0 ?CreateDefaultInstance@?$TScriptDefTemplate@UITriggerMessage@@@@MAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82512448
 template IInstance* TScriptDefTemplate<ITriggerMessage>::CreateDefaultInstance();
-// FUNCTION: SHH 0x104ed9d0 ?CreateInstance@?$TScriptDefTemplate@UITriggerCinematics@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x8250d930
+// FUNCTION: SHH 0x104ed9d0 ?CreateInstance@?$TScriptDefTemplate@UITriggerCinematics@@@@UAEPAUIInstance@@XZ // FUNCTION: SHH360 0x8250d930
 template IInstance* TScriptDefTemplate<ITriggerCinematics>::CreateInstance();
 // FUNCTION: SHH 0x104edb50 ?GetTypeInfo@?$TScriptDefTemplate@UITriggerCinematics@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x8250ead8
 template TTypeInfoPrim TScriptDefTemplate<ITriggerCinematics>::GetTypeInfo();
-// FUNCTION: SHH 0x104edb80 ?CreateDefaultInstance@?$TScriptDefTemplate@UITriggerCinematics@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82513660
+// FUNCTION: SHH 0x104edb80 ?CreateDefaultInstance@?$TScriptDefTemplate@UITriggerCinematics@@@@MAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82513660
 template IInstance* TScriptDefTemplate<ITriggerCinematics>::CreateDefaultInstance();
-// FUNCTION: SHH 0x104edd70 ?CreateInstance@?$TScriptDefTemplate@UIInventoryTrigger@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x8250da60
+// FUNCTION: SHH 0x104edd70 ?CreateInstance@?$TScriptDefTemplate@UIInventoryTrigger@@@@UAEPAUIInstance@@XZ // FUNCTION: SHH360 0x8250da60
 template IInstance* TScriptDefTemplate<IInventoryTrigger>::CreateInstance();
 // FUNCTION: SHH 0x104edef0 ?GetTypeInfo@?$TScriptDefTemplate@UIInventoryTrigger@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x8250eb10
 template TTypeInfoPrim TScriptDefTemplate<IInventoryTrigger>::GetTypeInfo();
-// FUNCTION: SHH 0x104edf20 ?CreateDefaultInstance@?$TScriptDefTemplate@UIInventoryTrigger@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82512560
+// FUNCTION: SHH 0x104edf20 ?CreateDefaultInstance@?$TScriptDefTemplate@UIInventoryTrigger@@@@MAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82512560
 template IInstance* TScriptDefTemplate<IInventoryTrigger>::CreateDefaultInstance();
 // FUNCTION: SHH 0x104eb310 ??_G?$TProperty_GroupList@UTCinematicTriggerData@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82512a20
 
@@ -2291,3 +2291,59 @@ inline bool TInstRenderDataTriggerBoundHandler::OnHandleUpdate(TInstHandleData* 
 	}
 	return true;
 }
+
+// FUNCTION: SHH360 0x8250c550 ?Set@TMatrix4@@QAAXABU1@@Z
+// FUNCTION: SHH360 0x8250c5b0 ?GetFirstEventTime@TCinematic@@QBAMXZ
+// FUNCTION: SHH360 0x8250c5b8 ?SetLooping@TCinematic@@QAAX_N@Z
+// FUNCTION: SHH360 0x8250c5c8 ??1?$TScriptDefTemplate@UITrigger@@@@UAA@XZ
+// FUNCTION: SHH360 0x8250cb88 ??1?$TScriptDefTemplate@UITriggerMulti@@@@UAA@XZ
+// FUNCTION: SHH360 0x8250cc08 ??1?$TScriptDefTemplate@UITriggerBound@@@@UAA@XZ
+// FUNCTION: SHH360 0x8250cca8 ??1?$TScriptDefTemplate@UITriggerVisible@@@@UAA@XZ
+// FUNCTION: SHH360 0x8250cdf8 ??1?$TScriptDefTemplate@UITriggerAnimChanger@@@@UAA@XZ
+// FUNCTION: SHH360 0x8250ce70 ??1?$TScriptDefTemplate@UIFilterCounter@@@@UAA@XZ
+// FUNCTION: SHH360 0x8250cf60 ??1?$TScriptDefTemplate@UITriggerMessage@@@@UAA@XZ
+// FUNCTION: SHH360 0x8250cfd0 ??1?$TScriptDefTemplate@UITriggerCinematics@@@@UAA@XZ
+// FUNCTION: SHH360 0x8250d048 ??1?$TScriptDefTemplate@UIInventoryTrigger@@@@UAA@XZ
+// FUNCTION: SHH360 0x8250d0b8 ??0?$TScriptDefTemplate@UITrigger@@@@QAA@PBD0IH@Z
+// FUNCTION: SHH360 0x8250d1d8 ??0?$TScriptDefTemplate@UITriggerMulti@@@@QAA@PBD0IH@Z
+// FUNCTION: SHH360 0x8250d2f8 ??0?$TScriptDefTemplate@UITriggerBound@@@@QAA@PBD0IH@Z
+// FUNCTION: SHH360 0x8250d418 ??0?$TScriptDefTemplate@UITriggerVisible@@@@QAA@PBD0IH@Z
+// FUNCTION: SHH360 0x8250d460 ?GetRTTIName@ITriggerVisible@@SAPBDXZ
+// FUNCTION: SHH360 0x8250d548 ??0?$TScriptDefTemplate@UITriggerAnimChanger@@@@QAA@PBD0IH@Z
+// FUNCTION: SHH360 0x8250d590 ?GetRTTIName@ITriggerAnimChanger@@SAPBDXZ
+// FUNCTION: SHH360 0x8250d678 ??0?$TScriptDefTemplate@UIFilterCounter@@@@QAA@PBD0IH@Z
+// FUNCTION: SHH360 0x8250d6c0 ?GetRTTIName@IFilterCounter@@SAPBDXZ
+// FUNCTION: SHH360 0x8250d7a8 ??0?$TScriptDefTemplate@UITriggerMessage@@@@QAA@PBD0IH@Z
+// FUNCTION: SHH360 0x8250d7f0 ?GetRTTIName@ITriggerMessage@@SAPBDXZ
+// FUNCTION: SHH360 0x8250d8d8 ??0?$TScriptDefTemplate@UITriggerCinematics@@@@QAA@PBD0IH@Z
+// FUNCTION: SHH360 0x8250d920 ?GetRTTIName@ITriggerCinematics@@SAPBDXZ
+// FUNCTION: SHH360 0x8250da08 ??0?$TScriptDefTemplate@UIInventoryTrigger@@@@QAA@PBD0IH@Z
+// FUNCTION: SHH360 0x8250da50 ?GetRTTIName@IInventoryTrigger@@SAPBDXZ
+// FUNCTION: SHH360 0x8250de80 ?Length@?$TArray@UTCinematicTriggerData@@@@QBAHXZ
+// FUNCTION: SHH360 0x8250dec8 ?Begin@?$TArray@UTCinematicTriggerData@@@@QAAPAUTCinematicTriggerData@@XZ
+// FUNCTION: SHH360 0x8250ded0 ?End@?$TArray@UTCinematicTriggerData@@@@QAAPAUTCinematicTriggerData@@XZ
+// FUNCTION: SHH360 0x8250dff8 ?IsPtrType@?$type_utils@UTCinematicTriggerData@@@@SA_NXZ
+// FUNCTION: SHH360 0x8250e000 ?IsInGlobalHeap@?$type_utils@UTCinematicTriggerData@@@@SA_NABUTCinematicTriggerData@@@Z
+// FUNCTION: SHH360 0x8250e0d0 ?GetRTTI@ITriggerVisible@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x8250e108 ?GetRTTI@ITriggerAnimChanger@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x8250e140 ?GetRTTI@IFilterCounter@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x8250e178 ?GetRTTI@ITriggerMessage@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x8250e1b0 ?GetRTTI@ITriggerCinematics@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x8250e1e8 ?GetRTTI@IInventoryTrigger@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x8250eb48 ??A?$TArray@UTCinematicTriggerData@@@@QAAAAUTCinematicTriggerData@@H@Z
+// FUNCTION: SHH360 0x8250eb50 ?L_TriggerSequenceContains@ITrigger@@SA_NPAUIObject@@0@Z
+// FUNCTION: SHH360 0x8250fc20 ??_GTCinematicTriggerData@@QAAPAXI@Z
+// FUNCTION: SHH360 0x8250fc80 ??0TTriggerGroup@@QAA@XZ
+// FUNCTION: SHH360 0x82510420 ??1?$TPropertyTemplateBase@U?$TProperty_GroupList@UTCinematicTriggerData@@@@UTCinematicTriggerData@@UTProperty_GroupInterface@@PAU2@@@UAA@XZ
+// FUNCTION: SHH360 0x82510478 ??0?$TPropertyTemplateBase@U?$TProperty_GroupList@UTCinematicTriggerData@@@@UTCinematicTriggerData@@UTProperty_GroupInterface@@PAU2@@@QAA@XZ
+// FUNCTION: SHH360 0x82510690 ?GetRTTIName@?$TProperty_GroupList@UTCinematicTriggerData@@@@SAPBDXZ
+// FUNCTION: SHH360 0x82510720 ?GetRTTI@?$TProperty_GroupList@UTCinematicTriggerData@@@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x825108f8 ??$DestroyOpt@PAUTCinematicTriggerData@@@detail@opt@@YAXPAUTCinematicTriggerData@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82512700 ??0?$TProperty_GroupList@UTCinematicTriggerData@@@@QAA@PBDH@Z
+// FUNCTION: SHH360 0x82512aa0 ??0?$TProperty_GroupList@UTCinematicTriggerData@@@@QAA@XZ
+// FUNCTION: SHH360 0x82513380 ??$Prop_AddGrp__@UTTriggerGroup@@UTScriptDef@@@TPropertySystem@@IAAPAUTProperty@@PBDAAUTTriggerGroup@@G0H@Z
+// FUNCTION: SHH360 0x82513758 ??$Prop_AddGrp_@UTTriggerGroup@@@TScriptDef@@QAAPAUTProperty@@PBDAAUTTriggerGroup@@G0H@Z
+// FUNCTION: SHH360 0x82513988 ??$placement_new@UTCinematicTriggerData@@U1@@@YAPAUTCinematicTriggerData@@PAXABU0@@Z
+// FUNCTION: SHH360 0x82514c30 ??$UninitializedCopyOpt@PAUTCinematicTriggerData@@PAU1@@detail@opt@@YAXPAUTCinematicTriggerData@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82514e90 ??$Move@PAUTCinematicTriggerData@@PAU1@@opt@@YAXPAUTCinematicTriggerData@@00@Z
+// FUNCTION: SHH360 0x82515620 ??$Prop_AddGrpList_@UTCinematicTriggerData@@@TScriptDef@@QAAPAUTProperty@@PBDAAU?$TArray@UTCinematicTriggerData@@@@FG0H@Z

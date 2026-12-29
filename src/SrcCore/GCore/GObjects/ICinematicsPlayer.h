@@ -27,8 +27,13 @@ protected:
 	bool m_applyAutoMinTween;
 	bool m_saveMinTween;
 public:
+#ifdef _XBOX
+	void SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList);
+	int SlayEd_Tick(float fElapsed);
+#else
 	virtual void SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList);
 	virtual int SlayEd_Tick(float fElapsed);
+#endif
 };
 
 #endif

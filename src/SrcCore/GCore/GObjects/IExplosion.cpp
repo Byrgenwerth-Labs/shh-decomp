@@ -476,9 +476,9 @@ void IExplosion::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList) // FUNCTI
 // FUNCTION: SHH 0x1035ab00 ?GetParentTypeInfo@IExplosion@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82416540
 // FUNCTION: SHH 0x1035ab30 ?GetTypeName@IExplosion@@UAEPBDXZ // FUNCTION: SHH360 0x82416460
 // FUNCTION: SHH 0x1035ab50 ?IsEditorType@IExplosion@@UBE_NXZ // FUNCTION: SHH360 0x82416470
-// FUNCTION: SHH 0x1035af20 ?CreateInstance@?$TScriptDefTemplate@UIExplosion@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x824154a0
+// FUNCTION: SHH 0x1035af20 ?CreateInstance@?$TScriptDefTemplate@UIExplosion@@@@UAEPAUIInstance@@XZ // FUNCTION: SHH360 0x824154a0
 // FUNCTION: SHH 0x1035b0a0 ?GetTypeInfo@?$TScriptDefTemplate@UIExplosion@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82415c70
-// FUNCTION: SHH 0x1035b0d0 ?CreateDefaultInstance@?$TScriptDefTemplate@UIExplosion@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82416600
+// FUNCTION: SHH 0x1035b0d0 ?CreateDefaultInstance@?$TScriptDefTemplate@UIExplosion@@@@MAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82416600
 
 
 // FUNCTION: SHH 0x1035ac40 ??$rtti_cast@UIExplosion@@@@YAPAUIExplosion@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x82415cb8
@@ -492,3 +492,18 @@ template ChunkSystem::IChunkSystemManager* rtti_cast<ChunkSystem::IChunkSystemMa
 // FUNCTION: SHH 0x1035ad90 ?At@?$TArray@UTRegisterCapsule@@@@QAEAAUTRegisterCapsule@@H@Z // FUNCTION: SHH360 0x824155c8
 template TRegisterCapsule& TArray<TRegisterCapsule>::At(int);
 // FUNCTION: SHH 0x1035ae80 ??$Prop_AddGrp__@UGSound@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAUGSound@@G0H@Z // FUNCTION: SHH360 0x82415650
+
+// FUNCTION: SHH360 0x824150c0 ?Set@TMatrix4@@QAAXABUTMatrix3@@ABUTVector@@@Z
+// FUNCTION: SHH360 0x82415118 ??0TEventParams_Bump@@QAA@XZ
+// FUNCTION: SHH360 0x82415130 ?GetRTTIName@IExplosion@@SAPBDXZ
+// FUNCTION: SHH360 0x82415140 ?GetIDList@TFXIDStringTable@@QBAABU?$TArray@UTIDString@@@@XZ
+// FUNCTION: SHH360 0x82415148 ?Interpolate@TGO@@SAMMMM@Z
+// FUNCTION: SHH360 0x82415160 ?GetRTTIName@IChunkSystemManager@ChunkSystem@@SAPBDXZ
+// FUNCTION: SHH360 0x82415170 ?GetRTTIName@ICharacterCapsules@@SAPBDXZ
+// FUNCTION: SHH360 0x824152c0 ??1?$TScriptDefTemplate@UIExplosion@@@@UAA@XZ
+// FUNCTION: SHH360 0x82415458 ??0?$TScriptDefTemplate@UIExplosion@@@@QAA@PBD0IH@Z
+// FUNCTION: SHH360 0x824156e0 ?GetRTTI@IExplosion@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82415718 ?GetRTTI@IChunkSystemManager@ChunkSystem@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82415750 ?GetRTTI@ICharacterCapsules@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82415ca8 ??A?$TArray@UTRegisterCapsule@@@@QAAAAUTRegisterCapsule@@H@Z
+// FUNCTION: SHH360 0x82415cb0 ??$Prop_AddGrp_@UGSound@@@TScriptDef@@QAAPAUTProperty@@PBDAAUGSound@@G0H@Z

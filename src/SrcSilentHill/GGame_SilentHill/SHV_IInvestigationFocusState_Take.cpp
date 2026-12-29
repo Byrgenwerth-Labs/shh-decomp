@@ -13,7 +13,7 @@
 
 
 
-IInvestigationFocusState_Take::IInvestigationFocusState_Take() // FUNCTION: SHH 0x10e731d0 // STUB: SHH360 0x82b5c8c0
+IInvestigationFocusState_Take::IInvestigationFocusState_Take() // FUNCTION: SHH 0x10e731d0 // FUNCTION: SHH360 0x82b5c8c0
 	: m_bSwitchToPlaceWhenDone(false), m_bJustLoaded(false), m_bHoldInHand(true), m_pForcePassHighlight(0), m_takeSound(""), m_eState(TAKE_DELAY_ACTION_START)
 {
 	m_dSuccessActivateFPList.Clear();
@@ -51,7 +51,7 @@ void IInvestigationFocusState_Take::Init() // FUNCTION: SHH 0x10e73300 // STUB: 
 	}
 }
 
-void IInvestigationFocusState_Take::Prop_Serialize(TScriptDef* pDef) // FUNCTION: SHH 0x10e734e0 // STUB: SHH360 0x82b5cdc8
+void IInvestigationFocusState_Take::Prop_Serialize(TScriptDef* pDef) // FUNCTION: SHH 0x10e734e0 // FUNCTION: SHH360 0x82b5cdc8
 {
 	TProperty* pProp = 0;
 	pDef->Prop_AddFltrGrp_Label("Take Item");
@@ -129,7 +129,7 @@ void IInvestigationFocusState_Take::Prop_Serialize(TScriptDef* pDef) // FUNCTION
 
 
 
-bool IInvestigationFocusState_Take::SerializePersistentData(TArchive& aArchive) // FUNCTION: SHH 0x10e73740 // STUB: SHH360 0x82b5c430
+bool IInvestigationFocusState_Take::SerializePersistentData(TArchive& aArchive) // FUNCTION: SHH 0x10e73740 // FUNCTION: SHH360 0x82b5c430
 {
 	IInvestigationFocusState::SerializePersistentData(aArchive);
 	aArchive << m_bSwitchToPlaceWhenDone;
@@ -461,7 +461,7 @@ void IInvestigationFocusState_Take::ProcessState(TInvestigationInputEnum input, 
 
 
 
-bool IInvestigationFocusState_Take::IsDone() // FUNCTION: SHH 0x10e73d70 // STUB: SHH360 0x82b5c4f8
+bool IInvestigationFocusState_Take::IsDone() // FUNCTION: SHH 0x10e73d70 // FUNCTION: SHH360 0x82b5c4f8
 {
 	if (m_bSwitchToPlaceWhenDone)
 		return false;
@@ -485,7 +485,7 @@ void IInvestigationFocusState_Take::Detach() // FUNCTION: SHH 0x10e73da0 // STUB
 	}
 }
 
-void IInvestigationFocusState_Take::FinishAction() // FUNCTION: SHH 0x10e73f90 // STUB: SHH360 0x82b5c688
+void IInvestigationFocusState_Take::FinishAction() // FUNCTION: SHH 0x10e73f90 // FUNCTION: SHH360 0x82b5c688
 {
 	if (m_pForcePassHighlight)
 		m_pFP->GetInvestigationObject()->SelectNewFocus(m_pForcePassHighlight);

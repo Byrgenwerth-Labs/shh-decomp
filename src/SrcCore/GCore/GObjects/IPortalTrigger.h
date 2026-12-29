@@ -34,7 +34,11 @@ protected:
 public:
 	IPortalTrigger();
 	virtual ~IPortalTrigger();
+#ifdef _XBOX
+	const char* SlayEd_QueryDrawSpriteID();
+#else
 	virtual const char* SlayEd_QueryDrawSpriteID();
+#endif
 	virtual void Prop_Serialize();
 	virtual void InitInLevel();
 	void LinkSectors();

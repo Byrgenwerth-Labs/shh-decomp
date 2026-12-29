@@ -190,7 +190,7 @@ void TCamComAlignedMelee::Trigger() // FUNCTION: SHH 0x10cf91b0 // FUNCTION: SHH
 	m_lastScriptedOffset.Zero();
 	m_lockedTargetID = 0;
 }
-void TCamComAlignedMelee::UnTrigger() // FUNCTION: SHH 0x10cf9230 // STUB: SHH360 0x82a57f58
+void TCamComAlignedMelee::UnTrigger() // FUNCTION: SHH 0x10cf9230 // FUNCTION: SHH360 0x82a57f58
 {
 	TCamComInterpPosOverride* pInterpPosOverrideComponent = rtti_cast<TCamComInterpPosOverride>(TGO::GetCameraManager()->GetPrimaryCamera()->FindComponent(0x1d));
 	if (pInterpPosOverrideComponent)
@@ -271,3 +271,8 @@ struct TRTTI;
 template TCamComInterpPosOverride* rtti_cast<TCamComInterpPosOverride>(TRTTI*);
 
 // FUNCTION: SHH 0x10cfa660 static ValidateName
+
+// FUNCTION: SHH360 0x82a575f8 ?GetRTTIName@TCamComInterpPosOverride@@SAPBDXZ
+// FUNCTION: SHH360 0x82a57618 ?GetRTTIName@TCamComAlignedMelee@@SAPBDXZ
+// FUNCTION: SHH360 0x82a576e0 ?GetRTTI@TCamComAlignedMelee@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82a57818 ?GetRTTI@TCamComInterpPosOverride@@SA?AUTTypeInfoPrim@@XZ

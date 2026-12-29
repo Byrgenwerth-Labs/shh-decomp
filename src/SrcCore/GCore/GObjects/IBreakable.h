@@ -33,7 +33,11 @@ struct IBreakable : public IDynamicMesh
 	virtual void GetAsTarget(TGTargetProspect& prospect, const IObject* triggerer, const TGTargeterTransform& transform) const; // ibreakable.cpp:432
 	virtual void Trigger(); // ibreakable.cpp:243
 	bool IsDead() const { return m_dead; }
+#ifdef _XBOX
+	void SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList);
+#else
 	virtual void SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList); // ibreakable.h:49
+#endif
 	static void StreamingCallbackLoad(TResource_Base* pMasterResource, void* pThisInstance, void* pData); // ibreakable.cpp:462
 	static void StreamingCallbackActivate(TResource_Base* pMasterResource, void* pThisInstance, void* pData); // ibreakable.cpp:484
 	static void StreamingCallbackDeactivate(TResource_Base* pMasterResource, void* pThisInstance, void* pData); // ibreakable.cpp:496

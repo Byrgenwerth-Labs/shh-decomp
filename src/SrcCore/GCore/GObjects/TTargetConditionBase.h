@@ -7,6 +7,16 @@ struct ICharacter;
 struct IObject;
 
 // The root of the target-condition family: its IsTypeOf compares only its own type, and it has no parent type.
+#ifdef _XBOX
+#define RTTI_DECLARE_ROOT_NO_ID(Class) \
+	static TTypeInfoPrim GetRTTI() { return TTypeInfoPrim((unsigned char*)GetRTTIName()); } \
+	virtual TTypeInfoPrim GetTypeInfo() const { return GetRTTI(); } \
+	virtual bool IsTypeOf(TTypeInfoPrim aTypeInfo) const { return GetRTTI() == aTypeInfo; } \
+	virtual TTypeInfoPrim GetParentTypeInfo() const { return TTypeInfoPrim(); } \
+	static const char* GetRTTIName() { return #Class; } \
+	virtual const char* GetTypeName() { return GetRTTIName(); } \
+	static const Class* CheckRTTI();
+#else
 #define RTTI_DECLARE_ROOT_NO_ID(Class) \
 	static TTypeInfoPrim GetRTTI() { return TTypeInfoPrim(#Class, sizeof(#Class), 0); } \
 	virtual TTypeInfoPrim GetTypeInfo() const { return GetRTTI(); } \
@@ -15,6 +25,7 @@ struct IObject;
 	static const char* GetRTTIName() { return #Class; } \
 	virtual const char* GetTypeName() { return GetRTTIName(); } \
 	static const Class* CheckRTTI();
+#endif
 
 struct TTargetConditionBase : public TRTTI {
 	RTTI_DECLARE_ROOT_NO_ID(TTargetConditionBase)

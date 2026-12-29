@@ -280,10 +280,17 @@ public:
 	void SetLensFlare(TLensFlare* pLensFlare); // ilensflare.cpp:1153
 	TLensFlare* GetLensFlare() { return m_pLensFlare; } // ilensflare.h:290
 	virtual bool Init(); // ilensflare.cpp:1271
+#ifdef _XBOX
+	void SlayEd_Init();
+	void SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList);
+	int SlayEd_Tick(float fElapsed);
+	void SlayEd_Trigger();
+#else
 	virtual void SlayEd_Init(); // ilensflare.cpp:1207
 	virtual void SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList); // ilensflare.cpp:1217
 	virtual int SlayEd_Tick(float fElapsed); // ilensflare.cpp:1232
 	virtual void SlayEd_Trigger(); // ilensflare.cpp:1249
+#endif
 	virtual void RenderSetup(const TGTickParams& params); // ilensflare.cpp:1299
 	virtual bool Render_Init(); // ilensflare.cpp:1325
 	virtual void Prop_Serialize(); // ilensflare.cpp:1356

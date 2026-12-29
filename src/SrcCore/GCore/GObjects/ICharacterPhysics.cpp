@@ -2573,3 +2573,53 @@ void ICharacter::SetRigidBodiesKeyframed(bool Keyframed) // FUNCTION: SHH 0x1057
 // FUNCTION: SHH 0x10575410 ??0TEntityProps@physics@@QAE@ABU01@@Z // FUNCTION: SHH360 0x8256d298
 // FUNCTION: SHH 0x105754e0 ??$rtti_cast@UICollisionPrimitive@@@@YAPAUICollisionPrimitive@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x8256d2f0
 // FUNCTION: SHH 0x10575550 ?At@?$TArray@UTBoundTransform@physics@@@@QAEAAUTBoundTransform@physics@@H@Z // FUNCTION: SHH360 0x8256a040
+
+// FUNCTION: SHH360 0x82569438 expf
+// FUNCTION: SHH360 0x82569488 ?getPosition@hkContactPoint@@QBAABVhkVector4@@XZ
+// FUNCTION: SHH360 0x82569490 ?getNormal@hkContactPoint@@QBAABVhkVector4@@XZ
+// FUNCTION: SHH360 0x82569498 ?getDistance@hkContactPoint@@QBAMXZ
+// FUNCTION: SHH360 0x825694a0 ?Phys_GetStickToGround@ICharacter@@QAA_NXZ
+// FUNCTION: SHH360 0x825694a8 ??1TBoundShapeSetupData@physics@@UAA@XZ
+// FUNCTION: SHH360 0x82569500 ?GetRTTIName@TBoundShapeSetupData@physics@@SAPBDXZ
+// FUNCTION: SHH360 0x82569880 ?BoundInPhantom@TBoundTransform@physics@@QBA_NXZ
+// FUNCTION: SHH360 0x82569ae8 ?GetProps@TCharacterProxy@physics@@QBAABUTCharacterProxyProps@2@XZ
+// FUNCTION: SHH360 0x82569af0 ?AddBoundShape@TCharacterProxy@physics@@QAAHPAUTBoundShapeSetupData@2@@Z
+// FUNCTION: SHH360 0x82569af8 ?ChangeFilterInfo@TCharacterProxy@physics@@QAAXHW4PHYSICS_CLASS@@@Z
+// FUNCTION: SHH360 0x82569b00 ?ChangeGroupFilterInfo@TCharacterProxy@physics@@QAAXIW4PHYSICS_CLASS@@@Z
+// FUNCTION: SHH360 0x82569b08 ?BoundShapeExists@TCharacterProxy@physics@@QAA_NH@Z
+// FUNCTION: SHH360 0x82569b10 ?GroupIDExists@TCharacterProxy@physics@@QAA_NI@Z
+// FUNCTION: SHH360 0x82569b18 ?OffsetProxy@TCharacterProxy@physics@@QAAXABUTVector@@M@Z
+// FUNCTION: SHH360 0x82569b40 ?SetTranslationEnabled@TCharacterProxy@physics@@QAAX_N@Z
+// FUNCTION: SHH360 0x82569b48 ?IsSupported@TCharacterProxy@physics@@QAA_NXZ
+// FUNCTION: SHH360 0x8256a018 ??A?$hkArray@UhkpRootCdPoint@@@@QBAABUhkpRootCdPoint@@H@Z
+// FUNCTION: SHH360 0x8256a030 ?getSize@?$hkArray@UhkpRootCdPoint@@@@QBAHXZ
+// FUNCTION: SHH360 0x8256a038 ?Length@?$TArray@UTBoundTransform@physics@@@@QBAHXZ
+// FUNCTION: SHH360 0x8256a0d0 ??0TCharacterProxyProps@physics@@QAA@W4PHYSICS_CLASS@@@Z
+// FUNCTION: SHH360 0x8256a110 ?IsPartner@TGrappleManager@@QBA_NH@Z
+// FUNCTION: SHH360 0x8256a150 ?GetRTTI@TBoundShapeSetupData@physics@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x8256a290 ??0TBoundShapeSetupData@physics@@QAA@IABUTMatrix4@@_NUTIDString@@PAUIObject@@W4PHYSICS_CLASS@@1@Z
+// FUNCTION: SHH360 0x8256a450 ?NumberOfBoundShapes@TBoundShapeManager@physics@@QBAHXZ
+// FUNCTION: SHH360 0x8256a458 ??0TBoundSphereSetupData@physics@@QAA@IABUTMatrix4@@M_NUTIDString@@PAUIObject@@W4PHYSICS_CLASS@@1@Z
+// FUNCTION: SHH360 0x8256a4d8 ?GetRTTIName@TBoundSphereSetupData@physics@@SAPBDXZ
+// FUNCTION: SHH360 0x8256a4f8 ?GetRTTI@TBoundSphereSetupData@physics@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x8256a630 ??0TBoundSphereSetupData@physics@@QAA@IMABUTMatrix4@@PAUIObject@@W4PHYSICS_CLASS@@_N@Z
+// FUNCTION: SHH360 0x8256a818 ?GetRTTIName@TBoundCapsuleCylinderSetupData@physics@@SAPBDXZ
+// FUNCTION: SHH360 0x8256a838 ?GetRTTI@TBoundCapsuleCylinderSetupData@physics@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x8256abf8 ?GetRTTIName@TBoundCapsuleSetupData@physics@@SAPBDXZ
+// FUNCTION: SHH360 0x8256ac18 ??1TBoundCapsuleSetupData@physics@@UAA@XZ
+// FUNCTION: SHH360 0x8256ac80 ?GetRTTI@TBoundCapsuleSetupData@physics@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x8256ae00 ??0TBoundCapsuleSetupData@physics@@QAA@_NUTIDString@@IMABUTMatrix4@@ABUTVector@@3PAUIObject@@W4PHYSICS_CLASS@@0@Z
+// FUNCTION: SHH360 0x8256af80 ?GetRTTIName@TBoundCylinderSetupData@physics@@SAPBDXZ
+// FUNCTION: SHH360 0x8256afa0 ??1TBoundCylinderSetupData@physics@@UAA@XZ
+// FUNCTION: SHH360 0x8256b008 ?GetRTTI@TBoundCylinderSetupData@physics@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x8256b188 ??0TBoundCylinderSetupData@physics@@QAA@_NUTIDString@@IMABUTMatrix4@@ABUTVector@@3PAUIObject@@W4PHYSICS_CLASS@@0@Z
+// FUNCTION: SHH360 0x8256b288 ?NumberOfBoundShapes@TCharacterProxy@physics@@QAAHXZ
+// FUNCTION: SHH360 0x8256d2e8 ??A?$TArray@UTBoundTransform@physics@@@@QAAAAUTBoundTransform@physics@@H@Z
+// FUNCTION: SHH360 0x8256d780 ?RemoveBoundShape@TCharacterProxy@physics@@QAAXH@Z
+// FUNCTION: SHH360 0x8256d788 ?SetBoundUpdating@TCharacterProxy@physics@@QAAXH_N@Z
+// FUNCTION: SHH360 0x8256d790 ?BoundShapeInPhantom@TCharacterProxy@physics@@QAA_NH@Z
+// FUNCTION: SHH360 0x8256d798 ?GetBoundType@TCharacterProxy@physics@@QAA?AW4EBoundType@@H@Z
+// FUNCTION: SHH360 0x8256d7a0 ?BoundUpdating@TCharacterProxy@physics@@QAA_NH@Z
+// FUNCTION: SHH360 0x8256d7a8 ?UpdateBoundOffset@TCharacterProxy@physics@@QAAXHABUTMatrix4@@@Z
+// FUNCTION: SHH360 0x8256ea18 ??0TCharacterProxyProps@physics@@QAA@ABU01@@Z
+// FUNCTION: SHH360 0x82571678 ?Pop@?$TArray@UTVector@@@@QAA?AUTVector@@XZ

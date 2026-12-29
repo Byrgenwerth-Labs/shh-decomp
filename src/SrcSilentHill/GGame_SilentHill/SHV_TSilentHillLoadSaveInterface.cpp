@@ -795,9 +795,9 @@ void ISilentHillLoadSaveManager::Object_Remove() // FUNCTION: SHH 0x10ee5ad0 // 
 // Compiler-generated and template instances in this object:
 // FUNCTION: SHH 0x10ee6500 ??1TSilentHillSaveGameData@Sessions@@QAE@XZ // FUNCTION: SHH360 0x82ba5e20
 // FUNCTION: SHH 0x10ee66f0 ??_GISilentHillLoadSaveManager@@UAEPAXI@Z // FUNCTION: SHH360 0x82ba7548
-// FUNCTION: SHH 0x10ee6730 ?CreateInstance@?$TScriptDefTemplate@UISilentHillLoadSaveManager@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x82ba67c8
+// FUNCTION: SHH 0x10ee6730 ?CreateInstance@?$TScriptDefTemplate@UISilentHillLoadSaveManager@@@@UAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82ba67c8
 // FUNCTION: SHH 0x10ee68b0 ?GetTypeInfo@?$TScriptDefTemplate@UISilentHillLoadSaveManager@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82ba71e8
-// FUNCTION: SHH 0x10ee68e0 ?CreateDefaultInstance@?$TScriptDefTemplate@UISilentHillLoadSaveManager@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82ba7610
+// FUNCTION: SHH 0x10ee68e0 ?CreateDefaultInstance@?$TScriptDefTemplate@UISilentHillLoadSaveManager@@@@MAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82ba7610
 // FUNCTION: SHH 0x10ee6a80 ??_G?$TScriptDefTemplate@UISilentHillLoadSaveManager@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82ba68a0
 
 // GLOBAL: SHH 0x118ff370
@@ -811,3 +811,15 @@ const char* UNLOCKABLE_COSTUMES[] =
 	"UnlockableCostume_PyramidHead",
 	0
 };
+
+// FUNCTION: SHH360 0x82ba58e0 ?GetLevelName@TSilentHillSaveSlotData@Sessions@@QBAXAAUTString@@@Z
+// FUNCTION: SHH360 0x82ba58f0 ?GetLastSaveTime@TSilentHillSaveSlotData@Sessions@@QBAXAAUTSessionDateTime@2@@Z
+// FUNCTION: SHH360 0x82ba5918 ?GetSlotData@TSilentHillSaveSlotData@Sessions@@QBAPBEXZ
+// FUNCTION: SHH360 0x82ba5920 ?SetGameBeaten@TSilentHillSaveGameData@Sessions@@QAAXXZ
+// FUNCTION: SHH360 0x82ba5930 ?SetHaveSeenUFOEnding@TSilentHillSaveGameData@Sessions@@QAAXXZ
+// FUNCTION: SHH360 0x82ba5dc8 ??_GTSilentHillLoadSaveInterface@Sessions@@QAAPAXI@Z
+// FUNCTION: SHH360 0x82ba6690 ??1?$TScriptDefTemplate@UISilentHillLoadSaveManager@@@@UAA@XZ
+// FUNCTION: SHH360 0x82ba6770 ??0?$TScriptDefTemplate@UISilentHillLoadSaveManager@@@@QAA@PBD0IH@Z
+// FUNCTION: SHH360 0x82ba67b8 ?GetRTTIName@ISilentHillLoadSaveManager@@SAPBDXZ
+// FUNCTION: SHH360 0x82ba68f0 ?GetRTTI@ISilentHillLoadSaveManager@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82ba6ae0 ??_GTSilentHillSaveGameData@Sessions@@QAAPAXI@Z

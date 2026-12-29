@@ -66,7 +66,11 @@ struct ISilentHillRichPresence : public IEntity /* +0x0 */ {
 	static void LoadIfNeeded(); // shv_ixboxpresence.cpp:126
 	static bool VerifyPresence(unsigned int nPresenceId); // shv_ixboxpresence.cpp:135
 	static bool VerifyLocation(unsigned int nLocationId); // shv_ixboxpresence.cpp:149
+#ifdef _XBOX
+	void SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList);
+#else
 	virtual void SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList); // shv_ixboxpresence.cpp:243
+#endif
 private:
 	unsigned int m_RichPresenceId; /* +0x220 */
 	unsigned int m_LocationId; /* +0x224 */

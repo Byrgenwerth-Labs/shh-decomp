@@ -2810,13 +2810,13 @@ template void TArray<physics::tests::TWorldTraceOutput>::OnHeapReset();
 // FUNCTION: SHH 0x104cfa50 ??_G?$TArray@UTWorldTraceOutput@tests@physics@@@@UAEPAXI@Z // FUNCTION: SHH360 0x824fcfa8
 
 
-// FUNCTION: SHH 0x104d2860 ?CreateInstance@?$TScriptDefTemplate@UIBulletTracerStripFX@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x824fb238
+// FUNCTION: SHH 0x104d2860 ?CreateInstance@?$TScriptDefTemplate@UIBulletTracerStripFX@@@@UAEPAUIInstance@@XZ // FUNCTION: SHH360 0x824fb238
 
 template IInstance* TScriptDefTemplate<IBulletTracerStripFX>::CreateInstance();
 // FUNCTION: SHH 0x104d29e0 ?GetTypeInfo@?$TScriptDefTemplate@UIBulletTracerStripFX@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x824fc0a8
 
 template TTypeInfoPrim TScriptDefTemplate<IBulletTracerStripFX>::GetTypeInfo();
-// FUNCTION: SHH 0x104d2a10 ?CreateDefaultInstance@?$TScriptDefTemplate@UIBulletTracerStripFX@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x824fc0e0
+// FUNCTION: SHH 0x104d2a10 ?CreateDefaultInstance@?$TScriptDefTemplate@UIBulletTracerStripFX@@@@MAEPAUIInstance@@XZ // FUNCTION: SHH360 0x824fc0e0
 
 template IInstance* TScriptDefTemplate<IBulletTracerStripFX>::CreateDefaultInstance();
 // FUNCTION: SHH 0x104d2db0 ??_G?$TScriptDefTemplate@UIBulletTracerStripFX@@@@UAEPAXI@Z // FUNCTION: SHH360 0x824fb310
@@ -2894,3 +2894,142 @@ template void TXMLPropertyTextStreamWriter::XML_Element<TRoundBehaviorGrow>(TXML
 template void TXMLPropertyTextStreamWriter::XML_Element<TRoundBehaviorLight>(TXMLPropertyFormatter&, char const*, TRoundBehaviorLight&, char const*, char const*);
 // FUNCTION: SHH 0x104d1a50 ??$XML_Element@UTAreaInformation@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAUTAreaInformation@@11@Z // FUNCTION: SHH360 0x82502828
 template void TXMLPropertyTextStreamWriter::XML_Element<TAreaInformation>(TXMLPropertyFormatter&, char const*, TAreaInformation&, char const*, char const*);
+
+// FUNCTION: SHH360 0x824fa698 ??0TEventParams_ProjImpact@@QAA@XZ
+// FUNCTION: SHH360 0x824fa6a8 ??0TProjectileTemplate@@QAA@XZ
+// FUNCTION: SHH360 0x824fa710 ??0TProjectile@@QAA@XZ
+// FUNCTION: SHH360 0x824fa790 ?SetCollidingProjectileTemplate@TProjectileManager@@QAAXPBUTProjectileTemplate@@@Z
+// FUNCTION: SHH360 0x824fa798 ?SetCollidingProjectile@TProjectileManager@@QAAXPBUTWeaponProjectile@@@Z
+// FUNCTION: SHH360 0x824fa7a0 ?SetCollidingObject@TProjectileManager@@QAAXPBUIObject@@@Z
+// FUNCTION: SHH360 0x824fa7a8 ?GetReactionTable@TProjectileManager@@QAAPAUTReactionTable@@XZ
+// FUNCTION: SHH360 0x824fa7c0 ?SetMaximum@TFXModAttribute@@QAAXM@Z
+// FUNCTION: SHH360 0x824fa7c8 ?SetMinimum@TFXModAttribute@@QAAXM@Z
+// FUNCTION: SHH360 0x824fa7d8 ??0TRoundRangeInformation@@QAA@XZ
+// FUNCTION: SHH360 0x824fa878 ?GetData@TWeaponProjectile@@QAAPBUTWeaponProjectileTemplate@@XZ
+// FUNCTION: SHH360 0x824fa880 ?GetExplosiveArmed@TWeaponProjectile@@QAA_NXZ
+// FUNCTION: SHH360 0x824fa888 ?GetLifeTimeElapsed@TWeaponProjectile@@QAAMXZ
+// FUNCTION: SHH360 0x824fa890 ?GetProximityArmed@TWeaponProjectile@@QAA_NXZ
+// FUNCTION: SHH360 0x824fa898 ?GetSpawnPosition@TWeaponProjectile@@QAAABUTVector@@XZ
+// FUNCTION: SHH360 0x824fa8a0 ?GetPosition@TWeaponProjectile@@QAAABUTVector@@XZ
+// FUNCTION: SHH360 0x824fa8a8 ?GetLight@TWeaponProjectile@@QAAPAUTRndPixelLight@@XZ
+// FUNCTION: SHH360 0x824fa8b0 ?GetLightLifetimeElapsed@TWeaponProjectile@@QAAMXZ
+// FUNCTION: SHH360 0x824fa8b8 ?GetLightFadeElapsed@TWeaponProjectile@@QAAMXZ
+// FUNCTION: SHH360 0x824fa8c0 ?GetLightFadeUp@TWeaponProjectile@@QAA_NXZ
+// FUNCTION: SHH360 0x824fa8c8 ?GetDeleteLight@TWeaponProjectile@@QAA_NXZ
+// FUNCTION: SHH360 0x824fa8d0 ?SetExplosiveArmed@TWeaponProjectile@@QAAX_N@Z
+// FUNCTION: SHH360 0x824fa8d8 ?SetProximityArmed@TWeaponProjectile@@QAAX_N@Z
+// FUNCTION: SHH360 0x824fa8e0 ?SetLight@TWeaponProjectile@@QAAXPAUTRndPixelLight@@@Z
+// FUNCTION: SHH360 0x824fa8e8 ?SetLightLifetimeElapsed@TWeaponProjectile@@QAAXM@Z
+// FUNCTION: SHH360 0x824fa8f0 ?SetLightFadeElapsed@TWeaponProjectile@@QAAXM@Z
+// FUNCTION: SHH360 0x824fa8f8 ?SetLightFadeUp@TWeaponProjectile@@QAAX_N@Z
+// FUNCTION: SHH360 0x824fa900 ?SetDeleteLight@TWeaponProjectile@@QAAX_N@Z
+// FUNCTION: SHH360 0x824fa908 ?Get_LastFireTime@TAIBrain@@QBAMXZ
+// FUNCTION: SHH360 0x824fa910 ?Set_LastFireTime@TAIBrain@@QAAXM@Z
+// FUNCTION: SHH360 0x824fab40 ??0TRoundBehaviorLight@@QAA@XZ
+// FUNCTION: SHH360 0x824fb030 ??1?$TScriptDefTemplate@UIBulletTracerStripFX@@@@UAA@XZ
+// FUNCTION: SHH360 0x824fb0f8 ?IsPtrValid@?$TResource@UTFXStripTracerTemplate@@@@QBA_NXZ
+// FUNCTION: SHH360 0x824fb1f0 ??0?$TScriptDefTemplate@UIBulletTracerStripFX@@@@QAA@PBD0IH@Z
+// FUNCTION: SHH360 0x824fb360 ?Length@?$TArray@UTSphere@TMeshBoundInfo@@@@QBAHXZ
+// FUNCTION: SHH360 0x824fb368 ?Length@?$TArray@UTCylinder@TMeshBoundInfo@@@@QBAHXZ
+// FUNCTION: SHH360 0x824fb370 ?Length@?$TArray@UTBox@TMeshBoundInfo@@@@QBAHXZ
+// FUNCTION: SHH360 0x824fb378 ?Length@?$TArray@UTCapsule@TMeshBoundInfo@@@@QBAHXZ
+// FUNCTION: SHH360 0x824fb380 ?Length@?$TArray@UTMesh@TMeshBoundInfo@@@@QBAHXZ
+// FUNCTION: SHH360 0x824fb388 ?Length@?$TArray@UTHull@TMeshBoundInfo@@@@QBAHXZ
+// FUNCTION: SHH360 0x824fb408 ?Length@?$TArray@UTRoundRangeInformation@@@@QBAHXZ
+// FUNCTION: SHH360 0x824fb410 ??0?$TArray@UTWorldTraceOutput@tests@physics@@@@QAA@XZ
+// FUNCTION: SHH360 0x824fb500 ?Length@?$TArray@PAUTCollisionRep@physics@@@@QBAHXZ
+// FUNCTION: SHH360 0x824fb508 ?IsPtrType@?$type_utils@PBUTBound@TMeshBoundInfo@@@@SA_NXZ
+// FUNCTION: SHH360 0x824fb510 ?IsInGlobalHeap@?$type_utils@PBUTBound@TMeshBoundInfo@@@@SA_NPBUTBound@TMeshBoundInfo@@@Z
+// FUNCTION: SHH360 0x824fb868 ?Begin@?$TArray@UTStripFXSineWave@@@@QAAPAUTStripFXSineWave@@XZ
+// FUNCTION: SHH360 0x824fb870 ?Begin@?$TArray@U?$TResource@UTRndTexture@@@@@@QAAPAU?$TResource@UTRndTexture@@@@XZ
+// FUNCTION: SHH360 0x824fb878 ?Begin@?$TArray@UTRoundRangeInformation@@@@QAAPAUTRoundRangeInformation@@XZ
+// FUNCTION: SHH360 0x824fb880 ?End@?$TArray@UTRoundRangeInformation@@@@QAAPAUTRoundRangeInformation@@XZ
+// FUNCTION: SHH360 0x824fb930 ?Begin@?$TArray@UTWorldTraceOutput@tests@physics@@@@QAAPAUTWorldTraceOutput@tests@physics@@XZ
+// FUNCTION: SHH360 0x824fb938 ?End@?$TArray@UTWorldTraceOutput@tests@physics@@@@QAAPAUTWorldTraceOutput@tests@physics@@XZ
+// FUNCTION: SHH360 0x824fb958 ?Begin@?$TArray@PBUTBound@TMeshBoundInfo@@@@QAAPAPBUTBound@TMeshBoundInfo@@XZ
+// FUNCTION: SHH360 0x824fb960 ?Begin@?$TArray@PAUTCollisionRep@physics@@@@QAAPAPAUTCollisionRep@physics@@XZ
+// FUNCTION: SHH360 0x824fb968 ?End@?$TArray@PAUTCollisionRep@physics@@@@QAAPAPAUTCollisionRep@physics@@XZ
+// FUNCTION: SHH360 0x824fba08 ?Length@?$TArray@UTStripFXSineWave@@@@QBAHXZ
+// FUNCTION: SHH360 0x824fba10 ??$DestroyOpt@PAUTStripFXSineWave@@@detail@opt@@YAXPAUTStripFXSineWave@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x824fba18 ?Length@?$TArray@U?$TResource@UTRndTexture@@@@@@QBAHXZ
+// FUNCTION: SHH360 0x824fba20 ??$DestroyOpt@PAU?$TResource@UTRndTexture@@@@@detail@opt@@YAXPAU?$TResource@UTRndTexture@@@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x824fba28 ??$DestroyOpt@PAUTRoundRangeInformation@@@detail@opt@@YAXPAUTRoundRangeInformation@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x824fba30 ??$DestroyOpt@PAUTWorldTraceOutput@tests@physics@@@detail@opt@@YAXPAUTWorldTraceOutput@tests@physics@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x824fba38 ?Length@?$TArray@PBUTBound@TMeshBoundInfo@@@@QBAHXZ
+// FUNCTION: SHH360 0x824fba68 ??$DestroyOpt@PAPBUTBound@TMeshBoundInfo@@@detail@opt@@YAXPAPBUTBound@TMeshBoundInfo@@0U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x824fba70 ??$DestroyOpt@PAPAUTCollisionRep@physics@@@detail@opt@@YAXPAPAUTCollisionRep@physics@@0U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x824fbb08 ??$UninitializedCopyOpt@PAPBUTBound@TMeshBoundInfo@@PAPBU12@@detail@opt@@YAXPAPBUTBound@TMeshBoundInfo@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x824fbb30 ?IsPtrType@?$type_utils@UTRoundRangeInformation@@@@SA_NXZ
+// FUNCTION: SHH360 0x824fbb38 ?IsInGlobalHeap@?$type_utils@UTRoundRangeInformation@@@@SA_NABUTRoundRangeInformation@@@Z
+// FUNCTION: SHH360 0x824fbb70 ??$MoveOpt@PBUTBound@TMeshBoundInfo@@@detail@opt@@YAXPAPBUTBound@TMeshBoundInfo@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x824fbb90 ??$placement_new@UTRoundRangeInformation@@U1@@@YAPAUTRoundRangeInformation@@PAXABU0@@Z
+// FUNCTION: SHH360 0x824fc1e8 ??A?$TArray@UTSphere@TMeshBoundInfo@@@@QBAABUTSphere@TMeshBoundInfo@@H@Z
+// FUNCTION: SHH360 0x824fc1f0 ??A?$TArray@UTCylinder@TMeshBoundInfo@@@@QBAABUTCylinder@TMeshBoundInfo@@H@Z
+// FUNCTION: SHH360 0x824fc1f8 ??A?$TArray@UTBox@TMeshBoundInfo@@@@QBAABUTBox@TMeshBoundInfo@@H@Z
+// FUNCTION: SHH360 0x824fc200 ??A?$TArray@UTCapsule@TMeshBoundInfo@@@@QBAABUTCapsule@TMeshBoundInfo@@H@Z
+// FUNCTION: SHH360 0x824fc208 ??A?$TArray@UTMesh@TMeshBoundInfo@@@@QBAABUTMesh@TMeshBoundInfo@@H@Z
+// FUNCTION: SHH360 0x824fc210 ??A?$TArray@UTHull@TMeshBoundInfo@@@@QBAABUTHull@TMeshBoundInfo@@H@Z
+// FUNCTION: SHH360 0x824fc218 ??A?$TArray@UTRoundRangeInformation@@@@QBAABUTRoundRangeInformation@@H@Z
+// FUNCTION: SHH360 0x824fc220 ??A?$TArray@PAUTCollisionRep@physics@@@@QAAAAPAUTCollisionRep@physics@@H@Z
+// FUNCTION: SHH360 0x824fc228 ?End@?$TArray@UTStripFXSineWave@@@@QAAPAUTStripFXSineWave@@XZ
+// FUNCTION: SHH360 0x824fc248 ??$Destroy@PAUTStripFXSineWave@@@opt@@YAXPAUTStripFXSineWave@@0@Z
+// FUNCTION: SHH360 0x824fc250 ?End@?$TArray@U?$TResource@UTRndTexture@@@@@@QAAPAU?$TResource@UTRndTexture@@@@XZ
+// FUNCTION: SHH360 0x824fc268 ??$Destroy@PAU?$TResource@UTRndTexture@@@@@opt@@YAXPAU?$TResource@UTRndTexture@@@@0@Z
+// FUNCTION: SHH360 0x824fc270 ??$Destroy@PAUTRoundRangeInformation@@@opt@@YAXPAUTRoundRangeInformation@@0@Z
+// FUNCTION: SHH360 0x824fc278 ??$Destroy@PAUTWorldTraceOutput@tests@physics@@@opt@@YAXPAUTWorldTraceOutput@tests@physics@@0@Z
+// FUNCTION: SHH360 0x824fc280 ?End@?$TArray@PBUTBound@TMeshBoundInfo@@@@QAAPAPBUTBound@TMeshBoundInfo@@XZ
+// FUNCTION: SHH360 0x824fc298 ??$Destroy@PAPBUTBound@TMeshBoundInfo@@@opt@@YAXPAPBUTBound@TMeshBoundInfo@@0@Z
+// FUNCTION: SHH360 0x824fc2a0 ??$Destroy@PAPAUTCollisionRep@physics@@@opt@@YAXPAPAUTCollisionRep@physics@@0@Z
+// FUNCTION: SHH360 0x824fc2a8 ??A?$TArray@UTRoundRangeInformation@@@@QAAAAUTRoundRangeInformation@@H@Z
+// FUNCTION: SHH360 0x824fc2b0 ??$UninitializedCopy@PAPBUTBound@TMeshBoundInfo@@PAPBU12@@opt@@YAXPAPBUTBound@TMeshBoundInfo@@00@Z
+// FUNCTION: SHH360 0x824fc2d8 ?Back@?$TArray@UTRoundRangeInformation@@@@QAAAAUTRoundRangeInformation@@XZ
+// FUNCTION: SHH360 0x824fc458 ??$Move@PAPBUTBound@TMeshBoundInfo@@PAPBU12@@opt@@YAXPAPBUTBound@TMeshBoundInfo@@00@Z
+// FUNCTION: SHH360 0x824fc478 ??$UninitializedCopyOpt@PAUTRoundRangeInformation@@PAU1@@detail@opt@@YAXPAUTRoundRangeInformation@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x824fc4b8 ??$MoveOpt@PAUTRoundRangeInformation@@PAU1@@detail@opt@@YAXPAUTRoundRangeInformation@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x824fc9b8 ??_GTRoundBehaviorExplosive@@QAAPAXI@Z
+// FUNCTION: SHH360 0x824fd1f0 ??$UninitializedCopy@PAUTRoundRangeInformation@@PAU1@@opt@@YAXPAUTRoundRangeInformation@@00@Z
+// FUNCTION: SHH360 0x824fd238 ??$Move@PAUTRoundRangeInformation@@PAU1@@opt@@YAXPAUTRoundRangeInformation@@00@Z
+// FUNCTION: SHH360 0x824fe578 ?Reserve@?$TArray@UTRoundRangeInformation@@@@QAAXH@Z
+// FUNCTION: SHH360 0x824fe670 ??0TFXStripTracerTemplate@@QAA@XZ
+// FUNCTION: SHH360 0x824fe6b8 ?GetRTTIName@TFXTemplate@@SAPBDXZ
+// FUNCTION: SHH360 0x824fe6c8 ?GetRTTIName@TFXStripTemplate@@SAPBDXZ
+// FUNCTION: SHH360 0x824fe7a8 ?GetRTTIName@TFXStripTracerTemplate@@SAPBDXZ
+// FUNCTION: SHH360 0x824fe7c8 ?GetRTTI@TFXTemplate@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x824fe898 ?GetRTTI@TFXStripTemplate@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x824fe960 ?GetRTTI@TFXStripTracerTemplate@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x824fea98 ??1TFXStripTracerTemplate@@UAA@XZ
+// FUNCTION: SHH360 0x824ff3d0 ?AddAndGet@?$TArray@UTRoundRangeInformation@@@@QAAAAUTRoundRangeInformation@@ABU2@@Z
+// FUNCTION: SHH360 0x825013f8 ??$XML_SerializationDelegate@UTRoundRangeInformation@@@@YAXAAUTRoundRangeInformation@@AAUTXMLPropertyFormatter@@@Z
+// FUNCTION: SHH360 0x82501468 ??$XML_SerializationDelegate@UTRoundBehaviorMotion@@@@YAXAAUTRoundBehaviorMotion@@AAUTXMLPropertyFormatter@@@Z
+// FUNCTION: SHH360 0x82501470 ??$XML_SerializationDelegate@UTRoundBehaviorHoming@@@@YAXAAUTRoundBehaviorHoming@@AAUTXMLPropertyFormatter@@@Z
+// FUNCTION: SHH360 0x825014e0 ??$XML_SerializationDelegate@UTRoundBehaviorCollision@@@@YAXAAUTRoundBehaviorCollision@@AAUTXMLPropertyFormatter@@@Z
+// FUNCTION: SHH360 0x825014e8 ??$XML_SerializationDelegate@UTRoundBehaviorGrow@@@@YAXAAUTRoundBehaviorGrow@@AAUTXMLPropertyFormatter@@@Z
+// FUNCTION: SHH360 0x82501558 ??$XML_SerializationDelegate@UTRoundBehaviorLight@@@@YAXAAUTRoundBehaviorLight@@AAUTXMLPropertyFormatter@@@Z
+// FUNCTION: SHH360 0x82501560 ??$XML_SerializationDelegate@UTAreaInformation@@@@YAXAAUTAreaInformation@@AAUTXMLPropertyFormatter@@@Z
+// FUNCTION: SHH360 0x82501a38 ??$XML_ElementList@UTRoundRangeInformation@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTRoundRangeInformation@@@@H@Z
+// FUNCTION: SHH360 0x82501b50 ??$XML_Element@UTRoundBehaviorMotion@@@TXMLPropertyTextStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTRoundBehaviorMotion@@11@Z
+// FUNCTION: SHH360 0x82501ba8 ??$XML_Element@UTRoundBehaviorMotion@@@TXMLPropertyBinaryStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTRoundBehaviorMotion@@11@Z
+// FUNCTION: SHH360 0x82501d60 ??$XML_Element@UTRoundBehaviorMotion@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTRoundBehaviorMotion@@11@Z
+// FUNCTION: SHH360 0x82501d68 ??$XML_Element@UTRoundBehaviorHoming@@@TXMLPropertyTextStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTRoundBehaviorHoming@@11@Z
+// FUNCTION: SHH360 0x82501dc0 ??$XML_Element@UTRoundBehaviorHoming@@@TXMLPropertyBinaryStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTRoundBehaviorHoming@@11@Z
+// FUNCTION: SHH360 0x82502010 ??$XML_Element@UTRoundBehaviorHoming@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTRoundBehaviorHoming@@11@Z
+// FUNCTION: SHH360 0x82502080 ??$XML_Element@UTRoundBehaviorCollision@@@TXMLPropertyTextStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTRoundBehaviorCollision@@11@Z
+// FUNCTION: SHH360 0x825020d8 ??$XML_Element@UTRoundBehaviorCollision@@@TXMLPropertyBinaryStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTRoundBehaviorCollision@@11@Z
+// FUNCTION: SHH360 0x82502290 ??$XML_Element@UTRoundBehaviorCollision@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTRoundBehaviorCollision@@11@Z
+// FUNCTION: SHH360 0x82502298 ??$XML_Element@UTRoundBehaviorGrow@@@TXMLPropertyTextStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTRoundBehaviorGrow@@11@Z
+// FUNCTION: SHH360 0x825022f0 ??$XML_Element@UTRoundBehaviorGrow@@@TXMLPropertyBinaryStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTRoundBehaviorGrow@@11@Z
+// FUNCTION: SHH360 0x82502540 ??$XML_Element@UTRoundBehaviorGrow@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTRoundBehaviorGrow@@11@Z
+// FUNCTION: SHH360 0x825025b0 ??$XML_Element@UTRoundBehaviorLight@@@TXMLPropertyTextStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTRoundBehaviorLight@@11@Z
+// FUNCTION: SHH360 0x82502608 ??$XML_Element@UTRoundBehaviorLight@@@TXMLPropertyBinaryStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTRoundBehaviorLight@@11@Z
+// FUNCTION: SHH360 0x825027c0 ??$XML_Element@UTRoundBehaviorLight@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTRoundBehaviorLight@@11@Z
+// FUNCTION: SHH360 0x825027c8 ??$XML_Element@UTAreaInformation@@@TXMLPropertyTextStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTAreaInformation@@11@Z
+// FUNCTION: SHH360 0x82502820 ??$XML_Element@UTAreaInformation@@@TXMLPropertyBinaryStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTAreaInformation@@11@Z
+// FUNCTION: SHH360 0x825029d8 ??$XML_Element@UTAreaInformation@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTAreaInformation@@11@Z
+// FUNCTION: SHH360 0x825031d8 ??$XML_SerializationDelegate@UTRoundBehaviorExplosive@@@@YAXAAUTRoundBehaviorExplosive@@AAUTXMLPropertyFormatter@@@Z
+// FUNCTION: SHH360 0x825031e0 ??$XML_Element@UTRoundBehaviorExplosive@@@TXMLPropertyTextStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTRoundBehaviorExplosive@@11@Z
+// FUNCTION: SHH360 0x82503238 ??$XML_Element@UTRoundBehaviorExplosive@@@TXMLPropertyBinaryStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTRoundBehaviorExplosive@@11@Z
+// FUNCTION: SHH360 0x825033f0 ??$XML_Element@UTRoundBehaviorExplosive@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTRoundBehaviorExplosive@@11@Z
+// FUNCTION: SHH360 0x82504000 ??$XML_SerializationDelegate@UTRoundTemplate@@@@YAXAAUTRoundTemplate@@AAUTXMLPropertyFormatter@@@Z
+// FUNCTION: SHH360 0x82504008 ??$XML_Element@UTRoundTemplate@@@TXMLPropertyTextStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTRoundTemplate@@11@Z
+// FUNCTION: SHH360 0x82504060 ??$XML_Element@UTRoundTemplate@@@TXMLPropertyBinaryStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTRoundTemplate@@11@Z
+// FUNCTION: SHH360 0x82504218 ??$XML_Element@UTRoundTemplate@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTRoundTemplate@@11@Z

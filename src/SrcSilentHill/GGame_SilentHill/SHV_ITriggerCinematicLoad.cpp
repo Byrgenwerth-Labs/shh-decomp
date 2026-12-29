@@ -55,6 +55,15 @@ void ITriggerCinematicLoad::LoadCinematicAtIndex(int index) // FUNCTION: SHH 0x1
 // FUNCTION: SHH 0x10ee23b0 ??_EITriggerCinematicLoad@@UAEPAXI@Z // FUNCTION: SHH360 0x82ba47e0
 // FUNCTION: SHH 0x10ee2800 ??_E?$TScriptDefTemplate@UITriggerCinematicLoad@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82ba4468
 // FUNCTION: SHH 0x10ee23f0 // FUNCTION: SHH360 0x82ba4920
-// FUNCTION: SHH 0x10ee24b0 // STUB: SHH360 0x82ba4390
+// FUNCTION: SHH 0x10ee24b0 // FUNCTION: SHH360 0x82ba4390
 // FUNCTION: SHH 0x10ee2630 // FUNCTION: SHH360 0x82ba4660
-// FUNCTION: SHH 0x10ee2660 // STUB: SHH360 0x82ba4698
+// FUNCTION: SHH 0x10ee2660 // FUNCTION: SHH360 0x82ba4698
+
+// FUNCTION: SHH360 0x82ba4278 ??1?$TScriptDefTemplate@UITriggerCinematicLoad@@@@UAA@XZ
+// FUNCTION: SHH360 0x82ba4338 ??0?$TScriptDefTemplate@UITriggerCinematicLoad@@@@QAA@PBD0IH@Z
+// FUNCTION: SHH360 0x82ba4380 ?GetRTTIName@ITriggerCinematicLoad@@SAPBDXZ
+// FUNCTION: SHH360 0x82ba44b8 ??0?$IInstancePtr@UIStreamedCinematicManager@@@@QAA@H@Z
+// FUNCTION: SHH360 0x82ba44c0 ?GetPtr@?$IInstancePtr@UIStreamedCinematicManager@@@@QBAPAUIStreamedCinematicManager@@XZ
+// FUNCTION: SHH360 0x82ba44c8 ?GetRTTI@ITriggerCinematicLoad@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82ba47a0 ??B?$IInstancePtr@UIStreamedCinematicManager@@@@QBAPAUIStreamedCinematicManager@@XZ
+// FUNCTION: SHH360 0x82ba47d8 ??C?$IInstancePtr@UIStreamedCinematicManager@@@@QBAPAUIStreamedCinematicManager@@XZ

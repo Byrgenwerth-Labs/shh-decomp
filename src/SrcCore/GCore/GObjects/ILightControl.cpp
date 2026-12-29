@@ -1089,17 +1089,17 @@ template ILightControl::TControlledLightExclusion* TArray<ILightControl::TContro
 template void TArray<ISectorControl::TSector>::SetAllocLength(int);
 // FUNCTION: SHH 0x102a9910 ?Allocate@?$TArray@UTSector@ISectorControl@@@@CAPAUTSector@ISectorControl@@H@Z // FUNCTION: SHH360 0x82383268
 template ISectorControl::TSector* TArray<ISectorControl::TSector>::Allocate(int);
-// FUNCTION: SHH 0x102a9cf0 ?CreateInstance@?$TScriptDefTemplate@UILightControl@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x823826a8
+// FUNCTION: SHH 0x102a9cf0 ?CreateInstance@?$TScriptDefTemplate@UILightControl@@@@UAEPAUIInstance@@XZ // FUNCTION: SHH360 0x823826a8
 template IInstance* TScriptDefTemplate<ILightControl>::CreateInstance();
 // FUNCTION: SHH 0x102a9e70 ?GetTypeInfo@?$TScriptDefTemplate@UILightControl@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82383880
 template TTypeInfoPrim TScriptDefTemplate<ILightControl>::GetTypeInfo();
-// FUNCTION: SHH 0x102a9ea0 ?CreateDefaultInstance@?$TScriptDefTemplate@UILightControl@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82389e88
+// FUNCTION: SHH 0x102a9ea0 ?CreateDefaultInstance@?$TScriptDefTemplate@UILightControl@@@@MAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82389e88
 template IInstance* TScriptDefTemplate<ILightControl>::CreateDefaultInstance();
-// FUNCTION: SHH 0x102aa090 ?CreateInstance@?$TScriptDefTemplate@UISectorControl@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x823827d8
+// FUNCTION: SHH 0x102aa090 ?CreateInstance@?$TScriptDefTemplate@UISectorControl@@@@UAEPAUIInstance@@XZ // FUNCTION: SHH360 0x823827d8
 template IInstance* TScriptDefTemplate<ISectorControl>::CreateInstance();
 // FUNCTION: SHH 0x102aa210 ?GetTypeInfo@?$TScriptDefTemplate@UISectorControl@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x823838b8
 template TTypeInfoPrim TScriptDefTemplate<ISectorControl>::GetTypeInfo();
-// FUNCTION: SHH 0x102aa240 ?CreateDefaultInstance@?$TScriptDefTemplate@UISectorControl@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x823860c8
+// FUNCTION: SHH 0x102aa240 ?CreateDefaultInstance@?$TScriptDefTemplate@UISectorControl@@@@MAEPAUIInstance@@XZ // FUNCTION: SHH360 0x823860c8
 template IInstance* TScriptDefTemplate<ISectorControl>::CreateDefaultInstance();
 
 // Remaining functions owned by this object.
@@ -1137,3 +1137,99 @@ template TProperty* TPropertySystem::Prop_AddGrpList__<ILightControl::TControlle
 // FUNCTION: SHH 0x102a9c20 ??$placement_new@UTSector@ISectorControl@@U12@@@YAPAUTSector@ISectorControl@@PAXABU01@@Z // FUNCTION: SHH360 0x823832b0
 // FUNCTION: SHH 0x102aa040 ??_G?$TScriptDefTemplate@UILightControl@@@@UAEPAXI@Z // FUNCTION: SHH360 0x823828b0
 // FUNCTION: SHH 0x102aa3e0 ??_E?$TScriptDefTemplate@UISectorControl@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82382900
+
+// FUNCTION: SHH360 0x82382248 ?GetLight@IDynamicLight@@QAAPAUTRndLight@@XZ
+// FUNCTION: SHH360 0x82382250 ??0TSector@ISectorControl@@QAA@XZ
+// FUNCTION: SHH360 0x82382298 ?SetActive@TRndLight@@QAAX_N@Z
+// FUNCTION: SHH360 0x823822d8 ?IsActive@TRndLight@@QBA_NXZ
+// FUNCTION: SHH360 0x82382328 ?GetColor@TRndLight@@QBAABUTRndColor@@XZ
+// FUNCTION: SHH360 0x82382380 ?Name@TRndLight@@QAAABUTIDString@@XZ
+// FUNCTION: SHH360 0x82382388 ?GetNumProjectors@TRndSector@@QAAHXZ
+// FUNCTION: SHH360 0x82382390 ?GetNumPixelLights@TRndSector@@QAAHXZ
+// FUNCTION: SHH360 0x82382398 ?GetSectorFileNames@TRndWorld@@QBAABU?$TArray@UTString@@@@XZ
+// FUNCTION: SHH360 0x823823a0 ??1?$TScriptDefTemplate@UILightControl@@@@UAA@XZ
+// FUNCTION: SHH360 0x82382560 ??1?$TScriptDefTemplate@UISectorControl@@@@UAA@XZ
+// FUNCTION: SHH360 0x82382650 ??0?$TScriptDefTemplate@UILightControl@@@@QAA@PBD0IH@Z
+// FUNCTION: SHH360 0x82382698 ?GetRTTIName@ILightControl@@SAPBDXZ
+// FUNCTION: SHH360 0x82382780 ??0?$TScriptDefTemplate@UISectorControl@@@@QAA@PBD0IH@Z
+// FUNCTION: SHH360 0x823827c8 ?GetRTTIName@ISectorControl@@SAPBDXZ
+// FUNCTION: SHH360 0x82382950 ??0?$IInstancePtr@UIDynamicLight@@@@QAA@XZ
+// FUNCTION: SHH360 0x823829e0 ?Length@?$TArray@UTControlledLight@ILightControl@@@@QBAHXZ
+// FUNCTION: SHH360 0x82382a60 ?Length@?$TArray@UTControlledLightExclusion@ILightControl@@@@QBAHXZ
+// FUNCTION: SHH360 0x82382ae0 ?Length@?$TArray@UTSector@ISectorControl@@@@QBAHXZ
+// FUNCTION: SHH360 0x82382b60 ?Length@?$TArray@PAUTRndLight@@@@QBAHXZ
+// FUNCTION: SHH360 0x82382b68 ??$?0UIDynamicLight@@@?$IInstancePtr@UIInstance@@@@QAA@ABU?$IInstancePtr@UIDynamicLight@@@@@Z
+// FUNCTION: SHH360 0x82382b78 ?IsPtrType@?$type_utils@PAUTRndLight@@@@SA_NXZ
+// FUNCTION: SHH360 0x82382b80 ?IsInGlobalHeap@?$type_utils@PAUTRndLight@@@@SA_NPBUTRndLight@@@Z
+// FUNCTION: SHH360 0x82382b88 ?GetPtr@?$IInstancePtr@UIDynamicLight@@@@QBAPAUIDynamicLight@@XZ
+// FUNCTION: SHH360 0x82382b90 ?Begin@?$TArray@UTControlledLight@ILightControl@@@@QAAPAUTControlledLight@ILightControl@@XZ
+// FUNCTION: SHH360 0x82382b98 ?End@?$TArray@UTControlledLight@ILightControl@@@@QAAPAUTControlledLight@ILightControl@@XZ
+// FUNCTION: SHH360 0x82382c38 ?Begin@?$TArray@UTControlledLightExclusion@ILightControl@@@@QAAPAUTControlledLightExclusion@ILightControl@@XZ
+// FUNCTION: SHH360 0x82382c40 ?End@?$TArray@UTControlledLightExclusion@ILightControl@@@@QAAPAUTControlledLightExclusion@ILightControl@@XZ
+// FUNCTION: SHH360 0x82382ce0 ?Begin@?$TArray@UTSector@ISectorControl@@@@QAAPAUTSector@ISectorControl@@XZ
+// FUNCTION: SHH360 0x82382ce8 ?End@?$TArray@UTSector@ISectorControl@@@@QAAPAUTSector@ISectorControl@@XZ
+// FUNCTION: SHH360 0x82382d88 ?Begin@?$TArray@PAUTRndLight@@@@QAAPAPAUTRndLight@@XZ
+// FUNCTION: SHH360 0x82382d90 ?End@?$TArray@PAUTRndLight@@@@QAAPAPAUTRndLight@@XZ
+// FUNCTION: SHH360 0x82382e70 ??4TSector@ISectorControl@@QAAAAU01@ABU01@@Z
+// FUNCTION: SHH360 0x82382ed0 ??4?$IInstancePtr@UIDynamicLight@@@@QAAAAU0@ABU0@@Z
+// FUNCTION: SHH360 0x823830a0 ??$DestroyOpt@PAPAUTRndLight@@@detail@opt@@YAXPAPAUTRndLight@@0U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x823830a8 ??_GTControlledLight@ILightControl@@QAAPAXI@Z
+// FUNCTION: SHH360 0x82383108 ??0TSector@ISectorControl@@QAA@ABU01@@Z
+// FUNCTION: SHH360 0x82383160 ??_GTSector@ISectorControl@@QAAPAXI@Z
+// FUNCTION: SHH360 0x823831b0 ?IsPtrType@?$type_utils@UTControlledLight@ILightControl@@@@SA_NXZ
+// FUNCTION: SHH360 0x823831b8 ?IsInGlobalHeap@?$type_utils@UTControlledLight@ILightControl@@@@SA_NABUTControlledLight@ILightControl@@@Z
+// FUNCTION: SHH360 0x823831c0 ?IsPtrType@?$type_utils@UTControlledLightExclusion@ILightControl@@@@SA_NXZ
+// FUNCTION: SHH360 0x823831c8 ?IsInGlobalHeap@?$type_utils@UTControlledLightExclusion@ILightControl@@@@SA_NABUTControlledLightExclusion@ILightControl@@@Z
+// FUNCTION: SHH360 0x823831d0 ?IsPtrType@?$type_utils@UTSector@ISectorControl@@@@SA_NXZ
+// FUNCTION: SHH360 0x823831d8 ?IsInGlobalHeap@?$type_utils@UTSector@ISectorControl@@@@SA_NABUTSector@ISectorControl@@@Z
+// FUNCTION: SHH360 0x823831e0 ??0?$IInstancePtr@UIDynamicLight@@@@QAA@ABU0@@Z
+// FUNCTION: SHH360 0x823831f0 ??$UninitializedCopyOpt@PAPAUTRndLight@@PAPAU1@@detail@opt@@YAXPAPAUTRndLight@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82383290 ??$MoveOpt@PAUTRndLight@@@detail@opt@@YAXPAPAUTRndLight@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82383318 ?GetRTTI@ILightControl@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82383350 ?GetRTTI@ISectorControl@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x823838f0 ??B?$IInstancePtr@UIDynamicLight@@@@QBAPAUIDynamicLight@@XZ
+// FUNCTION: SHH360 0x823838f8 ??C?$IInstancePtr@UIDynamicLight@@@@QBAPAUIDynamicLight@@XZ
+// FUNCTION: SHH360 0x82383900 ??A?$TArray@UTControlledLight@ILightControl@@@@QAAAAUTControlledLight@ILightControl@@H@Z
+// FUNCTION: SHH360 0x82383908 ??A?$TArray@UTControlledLightExclusion@ILightControl@@@@QAAAAUTControlledLightExclusion@ILightControl@@H@Z
+// FUNCTION: SHH360 0x82383910 ??A?$TArray@UTSector@ISectorControl@@@@QAAAAUTSector@ISectorControl@@H@Z
+// FUNCTION: SHH360 0x82383918 ??A?$TArray@PAUTRndLight@@@@QAAAAPAUTRndLight@@H@Z
+// FUNCTION: SHH360 0x82383920 ??$Destroy@PAPAUTRndLight@@@opt@@YAXPAPAUTRndLight@@0@Z
+// FUNCTION: SHH360 0x82383a28 ??$DestroyOpt@PAUTControlledLight@ILightControl@@@detail@opt@@YAXPAUTControlledLight@ILightControl@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82383a80 ??$DestroyOpt@PAUTSector@ISectorControl@@@detail@opt@@YAXPAUTSector@ISectorControl@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82383ad0 ??$UninitializedCopy@PAPAUTRndLight@@PAPAU1@@opt@@YAXPAPAUTRndLight@@00@Z
+// FUNCTION: SHH360 0x82383bf8 ??$Move@PAPAUTRndLight@@PAPAU1@@opt@@YAXPAPAUTRndLight@@00@Z
+// FUNCTION: SHH360 0x82383c18 ??$UninitializedCopyOpt@PAUTSector@ISectorControl@@PAU12@@detail@opt@@YAXPAUTSector@ISectorControl@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82383c90 ??$placement_new@UTControlledLight@ILightControl@@U12@@@YAPAUTControlledLight@ILightControl@@PAXABU01@@Z
+// FUNCTION: SHH360 0x82383ca8 ??$MoveOpt@PAUTSector@ISectorControl@@PAU12@@detail@opt@@YAXPAUTSector@ISectorControl@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82385290 ??$UninitializedCopyOpt@PAUTControlledLight@ILightControl@@PAU12@@detail@opt@@YAXPAUTControlledLight@ILightControl@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82385c20 ??$Move@PAUTControlledLight@ILightControl@@PAU12@@opt@@YAXPAUTControlledLight@ILightControl@@00@Z
+// FUNCTION: SHH360 0x82385ec8 ??1ISectorControl@@UAA@XZ
+// FUNCTION: SHH360 0x823862a0 ??1?$TPropertyTemplateBase@U?$TProperty_GroupList@UTControlledLight@ILightControl@@@@UTControlledLight@ILightControl@@UTProperty_GroupInterface@@PAU23@@@UAA@XZ
+// FUNCTION: SHH360 0x823862f8 ??1?$TPropertyTemplateBase@U?$TProperty_GroupList@UTControlledLightExclusion@ILightControl@@@@UTControlledLightExclusion@ILightControl@@UTProperty_GroupInterface@@PAU23@@@UAA@XZ
+// FUNCTION: SHH360 0x82386350 ??1?$TPropertyTemplateBase@U?$TProperty_GroupList@UTSector@ISectorControl@@@@UTSector@ISectorControl@@UTProperty_GroupInterface@@PAU23@@@UAA@XZ
+// FUNCTION: SHH360 0x823863a8 ??0?$TPropertyTemplateBase@U?$TProperty_GroupList@UTControlledLight@ILightControl@@@@UTControlledLight@ILightControl@@UTProperty_GroupInterface@@PAU23@@@QAA@XZ
+// FUNCTION: SHH360 0x823865c0 ?GetRTTIName@?$TProperty_GroupList@UTControlledLight@ILightControl@@@@SAPBDXZ
+// FUNCTION: SHH360 0x82386650 ?GetRTTI@?$TProperty_GroupList@UTControlledLight@ILightControl@@@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82386808 ??0?$TPropertyTemplateBase@U?$TProperty_GroupList@UTControlledLightExclusion@ILightControl@@@@UTControlledLightExclusion@ILightControl@@UTProperty_GroupInterface@@PAU23@@@QAA@XZ
+// FUNCTION: SHH360 0x82386a20 ?GetRTTIName@?$TProperty_GroupList@UTControlledLightExclusion@ILightControl@@@@SAPBDXZ
+// FUNCTION: SHH360 0x82386ab0 ?GetRTTI@?$TProperty_GroupList@UTControlledLightExclusion@ILightControl@@@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82386c08 ??0?$TPropertyTemplateBase@U?$TProperty_GroupList@UTSector@ISectorControl@@@@UTSector@ISectorControl@@UTProperty_GroupInterface@@PAU23@@@QAA@XZ
+// FUNCTION: SHH360 0x82386e20 ?GetRTTIName@?$TProperty_GroupList@UTSector@ISectorControl@@@@SAPBDXZ
+// FUNCTION: SHH360 0x82386eb0 ?GetRTTI@?$TProperty_GroupList@UTSector@ISectorControl@@@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x823871e8 ??$DestroyOpt@PAUTControlledLightExclusion@ILightControl@@@detail@opt@@YAXPAUTControlledLightExclusion@ILightControl@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82388210 ??$Destroy@PAUTControlledLightExclusion@ILightControl@@@opt@@YAXPAUTControlledLightExclusion@ILightControl@@0@Z
+// FUNCTION: SHH360 0x82388348 ??0?$TProperty_GroupList@UTControlledLight@ILightControl@@@@QAA@PBDH@Z
+// FUNCTION: SHH360 0x823886f8 ??0?$TProperty_GroupList@UTControlledLightExclusion@ILightControl@@@@QAA@PBDH@Z
+// FUNCTION: SHH360 0x82388a18 ??0?$TProperty_GroupList@UTSector@ISectorControl@@@@QAA@PBDH@Z
+// FUNCTION: SHH360 0x82388f70 ??0?$TProperty_GroupList@UTControlledLight@ILightControl@@@@QAA@XZ
+// FUNCTION: SHH360 0x82388fb0 ??0?$TProperty_GroupList@UTControlledLightExclusion@ILightControl@@@@QAA@XZ
+// FUNCTION: SHH360 0x82388ff0 ??0?$TProperty_GroupList@UTSector@ISectorControl@@@@QAA@XZ
+// FUNCTION: SHH360 0x82389f80 ??$Prop_AddGrpList_@UTSector@ISectorControl@@@TScriptDef@@QAAPAUTProperty@@PBDAAU?$TArray@UTSector@ISectorControl@@@@FG0H@Z
+// FUNCTION: SHH360 0x8238a318 ??0?$TArray@UTString@@@@QAA@ABU0@@Z
+// FUNCTION: SHH360 0x8238a460 ??$Prop_AddGrpList_@UTControlledLight@ILightControl@@@TScriptDef@@QAAPAUTProperty@@PBDAAU?$TArray@UTControlledLight@ILightControl@@@@FG0H@Z
+// FUNCTION: SHH360 0x8238a698 ??$placement_new@UTControlledLightExclusion@ILightControl@@U12@@@YAPAUTControlledLightExclusion@ILightControl@@PAXABU01@@Z
+// FUNCTION: SHH360 0x8238a7c8 ??$UninitializedCopyOpt@PAUTControlledLightExclusion@ILightControl@@PAU12@@detail@opt@@YAXPAUTControlledLightExclusion@ILightControl@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x8238a818 ??$MoveOpt@PAUTControlledLightExclusion@ILightControl@@PAU12@@detail@opt@@YAXPAUTControlledLightExclusion@ILightControl@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x8238b130 ??$Prop_AddGrpList_@UTControlledLightExclusion@ILightControl@@@TScriptDef@@QAAPAUTProperty@@PBDAAU?$TArray@UTControlledLightExclusion@ILightControl@@@@FG0H@Z
+// FUNCTION: SHH360 0x82382420 ?SlayEd_QueryDrawSpriteID@ILightControl@@QAAPBDXZ
+// FUNCTION: SHH360 0x823874d8 ?SlayEd_QueryDrawInfo@ILightControl@@QAAXAAU?$TArray@PAUTInstRenderData@@@@@Z

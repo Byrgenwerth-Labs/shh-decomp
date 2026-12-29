@@ -282,3 +282,16 @@ template void TArray<IBreakable*>::MoveToNewBuffer();
 template void TArray<IBreakable*>::SetAllocLength(int);
 template IBreakable** TArray<IBreakable*>::Allocate(int);
 template void TArray<IBreakable*>::Erase(IBreakable**, IBreakable**);
+
+// FUNCTION: SHH360 0x82b107a0 ?Length@?$TArray@PAUIBreakable@@@@QBAHXZ
+// FUNCTION: SHH360 0x82b107a8 ?IsPtrType@?$type_utils@PAUIBreakable@@@@SA_NXZ
+// FUNCTION: SHH360 0x82b107b0 ?IsInGlobalHeap@?$type_utils@PAUIBreakable@@@@SA_NPBUIBreakable@@@Z
+// FUNCTION: SHH360 0x82b107b8 ?Begin@?$TArray@PAUIBreakable@@@@QAAPAPAUIBreakable@@XZ
+// FUNCTION: SHH360 0x82b107c0 ?End@?$TArray@PAUIBreakable@@@@QAAPAPAUIBreakable@@XZ
+// FUNCTION: SHH360 0x82b10888 ??$DestroyOpt@PAPAUIBreakable@@@detail@opt@@YAXPAPAUIBreakable@@0U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82b10890 ??$UninitializedCopyOpt@PAPAUIBreakable@@PAPAU1@@detail@opt@@YAXPAPAUIBreakable@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82b108b8 ??$MoveOpt@PAUIBreakable@@@detail@opt@@YAXPAPAUIBreakable@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82b10b90 ??A?$TArray@PAUIBreakable@@@@QAAAAPAUIBreakable@@H@Z
+// FUNCTION: SHH360 0x82b10b98 ??$Destroy@PAPAUIBreakable@@@opt@@YAXPAPAUIBreakable@@0@Z
+// FUNCTION: SHH360 0x82b10ba0 ??$UninitializedCopy@PAPAUIBreakable@@PAPAU1@@opt@@YAXPAPAUIBreakable@@00@Z
+// FUNCTION: SHH360 0x82b10c70 ??$Move@PAPAUIBreakable@@PAPAU1@@opt@@YAXPAPAUIBreakable@@00@Z

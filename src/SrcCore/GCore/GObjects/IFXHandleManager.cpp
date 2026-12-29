@@ -288,7 +288,7 @@ bool TFXHandle::Init(const TIDString& fxID, const char* groupFile, IObject* pOwn
 	return true;
 }
 
-bool TFXHandle::Init(IFXGroup* pGroup, IObject* pOwner, bool persistent) // FUNCTION: SHH 0x1072b260 // STUB: SHH360 0x826a3ba8
+bool TFXHandle::Init(IFXGroup* pGroup, IObject* pOwner, bool persistent) // FUNCTION: SHH 0x1072b260 // FUNCTION: SHH360 0x826a3ba8
 {
 	ASSERTMSG(pGroup, TString("Attempted to spawn an FX handle with a NULL FX group."));
 	m_active = false;
@@ -386,7 +386,7 @@ void TFXHandle::SetGhosted(bool ghosted) // FUNCTION: SHH 0x1072b760 // FUNCTION
 }
 
 
-void TFXHandle::ProcEvent(const TFXEvent& event) // FUNCTION: SHH 0x1072b7f0 // STUB: SHH360 0x826a3828
+void TFXHandle::ProcEvent(const TFXEvent& event) // FUNCTION: SHH 0x1072b7f0 // FUNCTION: SHH360 0x826a3828
 {
 	AssertFXGroup(*m_lastFXGroupName, m_ownerTypeName, m_fxGroupID, m_state);
 	if (m_pFXGroup)
@@ -886,13 +886,40 @@ template bool THash<TFXHandle*>::Remove(unsigned int);
 // FUNCTION: SHH 0x1072db60 ?Find@?$THash@PAUTFXHandle@@@@QAEPAUTFXHandle@@I@Z // FUNCTION: SHH360 0x826a4748
 template TFXHandle* THash<TFXHandle*>::Find(unsigned int);
 
-// FUNCTION: SHH 0x1072de90 ?CreateInstance@?$TScriptDefTemplate@UIFXHandleManager@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x826a2f98
+// FUNCTION: SHH 0x1072de90 ?CreateInstance@?$TScriptDefTemplate@UIFXHandleManager@@@@UAEPAUIInstance@@XZ // FUNCTION: SHH360 0x826a2f98
 template IInstance* TScriptDefTemplate<IFXHandleManager>::CreateInstance();
 // FUNCTION: SHH 0x1072e010 ?GetTypeInfo@?$TScriptDefTemplate@UIFXHandleManager@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x826a33e0
 template TTypeInfoPrim TScriptDefTemplate<IFXHandleManager>::GetTypeInfo();
-// FUNCTION: SHH 0x1072e040 ?CreateDefaultInstance@?$TScriptDefTemplate@UIFXHandleManager@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x826a3f90
+// FUNCTION: SHH 0x1072e040 ?CreateDefaultInstance@?$TScriptDefTemplate@UIFXHandleManager@@@@MAEPAUIInstance@@XZ // FUNCTION: SHH360 0x826a3f90
 template IInstance* TScriptDefTemplate<IFXHandleManager>::CreateDefaultInstance();
 // FUNCTION: SHH 0x1072e1e0 ??_E?$TScriptDefTemplate@UIFXHandleManager@@@@UAEPAXI@Z // FUNCTION: SHH360 0x826a3070
 
 // FUNCTION: SHH 0x1072dcb0 ??$rtti_cast@UIFXGroup@@@@YAPAUIFXGroup@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x826a34e8
 template IFXGroup* rtti_cast<IFXGroup>(TRTTI*);
+
+// FUNCTION: SHH360 0x826a26b0 ?SetPersistent@TFXHandle@@QAAX_N@Z
+// FUNCTION: SHH360 0x826a26d8 ?Alloc@TFXHandlePool@@QAAPAUTFXHandle@@XZ
+// FUNCTION: SHH360 0x826a27d0 ?SetOwnerNameDebug@TFXGroupInstance@@QAAXUTString@@@Z
+// FUNCTION: SHH360 0x826a2808 ?SetAlwaysTickOffscreen@TFXGroupInstance@@QAAX_N@Z
+// FUNCTION: SHH360 0x826a2810 ?GetRTTIName@IFXGroup@@SAPBDXZ
+// FUNCTION: SHH360 0x826a2820 ?SetOwnerNameDebug@IFXGroup@@QAAXUTString@@@Z
+// FUNCTION: SHH360 0x826a2868 ?SetAlwaysTickOffscreen@IFXGroup@@QAAX_N@Z
+// FUNCTION: SHH360 0x826a2870 ?GetGroupInstance@IFXGroup@@QAAAAUTFXGroupInstance@@XZ
+// FUNCTION: SHH360 0x826a2878 ??0TObjectVerificationNode@@QAA@H@Z
+// FUNCTION: SHH360 0x826a28f0 ?Validated@TObjectVerificationNode@@QBA_NXZ
+// FUNCTION: SHH360 0x826a28f8 ??0TObjectVerificationList@@QAA@XZ
+// FUNCTION: SHH360 0x826a2908 ??1TObjectVerificationList@@QAA@XZ
+// FUNCTION: SHH360 0x826a29f8 ?Validate@TObjectVerificationList@@QAAXXZ
+// FUNCTION: SHH360 0x826a2a68 ?Find@TObjectVerificationList@@QAAPAUTObjectVerificationNode@@H@Z
+// FUNCTION: SHH360 0x826a2a98 ?Add@TObjectVerificationList@@QAAXPAUTObjectVerificationNode@@@Z
+// FUNCTION: SHH360 0x826a2d28 ??1?$TScriptDefTemplate@UIFXHandleManager@@@@UAA@XZ
+// FUNCTION: SHH360 0x826a2e18 ??_GTObjectVerificationList@@QAAPAXI@Z
+// FUNCTION: SHH360 0x826a2f40 ??0?$TScriptDefTemplate@UIFXHandleManager@@@@QAA@PBD0IH@Z
+// FUNCTION: SHH360 0x826a2f88 ?GetRTTIName@IFXHandleManager@@SAPBDXZ
+// FUNCTION: SHH360 0x826a30c0 ??8iterator@?$THash@PAUTFXHandle@@@@QBA_NU01@@Z
+// FUNCTION: SHH360 0x826a31e8 ?GetRTTI@IFXHandleManager@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x826a3220 ?GetRTTI@IFXGroup@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x826a3340 ?UnlinkHandle@TObjectVerificationList@@QAAXPAUTFXHandle@@@Z
+// FUNCTION: SHH360 0x826a3558 ??0TFXHandlePool@@QAA@XZ
+// FUNCTION: SHH360 0x826a4180 ??1TFXIDStringTable@@QAA@XZ
+// FUNCTION: SHH360 0x826a47d8 ??_GTFXIDStringTable@@QAAPAXI@Z

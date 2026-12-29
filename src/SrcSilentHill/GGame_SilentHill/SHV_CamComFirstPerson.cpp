@@ -349,3 +349,7 @@ void TSHVCamComFirstPerson::FadePlayer(bool bFadeOut) // FUNCTION: SHH 0x10eddfb
 // FUNCTION: SHH 0x10ede870 ??_ETSHVCamComFirstPerson@@UAEPAXI@Z // Body requires reconstruction.  // FUNCTION: SHH360 0x82ba0be0
 
 // FUNCTION: SHH 0x10ede110 static ValidateName
+
+// FUNCTION: SHH360 0x82ba09a8 ?GetCurrentTargetMat@TFlashlight@@QAAABUTMatrix4@@XZ
+// FUNCTION: SHH360 0x82ba0a18 ?GetRTTIName@TSHVCamComFirstPerson@@SAPBDXZ
+// FUNCTION: SHH360 0x82ba0aa8 ?GetRTTI@TSHVCamComFirstPerson@@SA?AUTTypeInfoPrim@@XZ

@@ -406,24 +406,37 @@ const char* IToggleCharacterInvincible::SlayEd_QueryDrawSpriteID() // FUNCTION: 
 // FUNCTION: SHH 0x10847300 ??_GIHealthQuery@@UAEPAXI@Z // FUNCTION: SHH360 0x8276f6c0
 // FUNCTION: SHH 0x108474c0 ??_EIHealthChange@@UAEPAXI@Z // FUNCTION: SHH360 0x8276f0c8
 // FUNCTION: SHH 0x10847620 ??_EIToggleCharacterInvincible@@UAEPAXI@Z // FUNCTION: SHH360 0x8276f240
-// FUNCTION: SHH 0x10847660 ?CreateInstance@?$TScriptDefTemplate@UIHealthQuery@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x8276df70
+// FUNCTION: SHH 0x10847660 ?CreateInstance@?$TScriptDefTemplate@UIHealthQuery@@@@UAEPAUIInstance@@XZ // FUNCTION: SHH360 0x8276df70
 template IInstance* TScriptDefTemplate<IHealthQuery>::CreateInstance();
 // FUNCTION: SHH 0x108477e0 ?GetTypeInfo@?$TScriptDefTemplate@UIHealthQuery@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x8276e9e8
 template TTypeInfoPrim TScriptDefTemplate<IHealthQuery>::GetTypeInfo();
-// FUNCTION: SHH 0x10847810 ?CreateDefaultInstance@?$TScriptDefTemplate@UIHealthQuery@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x8276f5c8
+// FUNCTION: SHH 0x10847810 ?CreateDefaultInstance@?$TScriptDefTemplate@UIHealthQuery@@@@MAEPAUIInstance@@XZ // FUNCTION: SHH360 0x8276f5c8
 template IInstance* TScriptDefTemplate<IHealthQuery>::CreateDefaultInstance();
 // FUNCTION: SHH 0x108479b0 ??_G?$TScriptDefTemplate@UIHealthQuery@@@@UAEPAXI@Z // FUNCTION: SHH360 0x8276e2a8
-// FUNCTION: SHH 0x10847a00 ?CreateInstance@?$TScriptDefTemplate@UIHealthChange@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x8276e0a0
+// FUNCTION: SHH 0x10847a00 ?CreateInstance@?$TScriptDefTemplate@UIHealthChange@@@@UAEPAUIInstance@@XZ // FUNCTION: SHH360 0x8276e0a0
 template IInstance* TScriptDefTemplate<IHealthChange>::CreateInstance();
 // FUNCTION: SHH 0x10847b80 ?GetTypeInfo@?$TScriptDefTemplate@UIHealthChange@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x8276ea20
 template TTypeInfoPrim TScriptDefTemplate<IHealthChange>::GetTypeInfo();
-// FUNCTION: SHH 0x10847bb0 ?CreateDefaultInstance@?$TScriptDefTemplate@UIHealthChange@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x8276ea58
+// FUNCTION: SHH 0x10847bb0 ?CreateDefaultInstance@?$TScriptDefTemplate@UIHealthChange@@@@MAEPAUIInstance@@XZ // FUNCTION: SHH360 0x8276ea58
 template IInstance* TScriptDefTemplate<IHealthChange>::CreateDefaultInstance();
 // FUNCTION: SHH 0x10847d50 ??_E?$TScriptDefTemplate@UIHealthChange@@@@UAEPAXI@Z // FUNCTION: SHH360 0x8276e2f8
-// FUNCTION: SHH 0x10847da0 ?CreateInstance@?$TScriptDefTemplate@UIToggleCharacterInvincible@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x8276e1d0
+// FUNCTION: SHH 0x10847da0 ?CreateInstance@?$TScriptDefTemplate@UIToggleCharacterInvincible@@@@UAEPAUIInstance@@XZ // FUNCTION: SHH360 0x8276e1d0
 template IInstance* TScriptDefTemplate<IToggleCharacterInvincible>::CreateInstance();
 // FUNCTION: SHH 0x10847f20 ?GetTypeInfo@?$TScriptDefTemplate@UIToggleCharacterInvincible@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x8276eb50
 template TTypeInfoPrim TScriptDefTemplate<IToggleCharacterInvincible>::GetTypeInfo();
-// FUNCTION: SHH 0x10847f50 ?CreateDefaultInstance@?$TScriptDefTemplate@UIToggleCharacterInvincible@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x8276eb88
+// FUNCTION: SHH 0x10847f50 ?CreateDefaultInstance@?$TScriptDefTemplate@UIToggleCharacterInvincible@@@@MAEPAUIInstance@@XZ // FUNCTION: SHH360 0x8276eb88
 template IInstance* TScriptDefTemplate<IToggleCharacterInvincible>::CreateDefaultInstance();
 // FUNCTION: SHH 0x108480f0 ??_G?$TScriptDefTemplate@UIToggleCharacterInvincible@@@@UAEPAXI@Z // FUNCTION: SHH360 0x8276e348
+
+// FUNCTION: SHH360 0x8276dd78 ??1?$TScriptDefTemplate@UIHealthQuery@@@@UAA@XZ
+// FUNCTION: SHH360 0x8276de18 ??1?$TScriptDefTemplate@UIHealthChange@@@@UAA@XZ
+// FUNCTION: SHH360 0x8276de98 ??1?$TScriptDefTemplate@UIToggleCharacterInvincible@@@@UAA@XZ
+// FUNCTION: SHH360 0x8276df18 ??0?$TScriptDefTemplate@UIHealthQuery@@@@QAA@PBD0IH@Z
+// FUNCTION: SHH360 0x8276df60 ?GetRTTIName@IHealthQuery@@SAPBDXZ
+// FUNCTION: SHH360 0x8276e048 ??0?$TScriptDefTemplate@UIHealthChange@@@@QAA@PBD0IH@Z
+// FUNCTION: SHH360 0x8276e090 ?GetRTTIName@IHealthChange@@SAPBDXZ
+// FUNCTION: SHH360 0x8276e178 ??0?$TScriptDefTemplate@UIToggleCharacterInvincible@@@@QAA@PBD0IH@Z
+// FUNCTION: SHH360 0x8276e1c0 ?GetRTTIName@IToggleCharacterInvincible@@SAPBDXZ
+// FUNCTION: SHH360 0x8276e398 ?GetRTTI@IHealthQuery@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x8276e3d0 ?GetRTTI@IHealthChange@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x8276e408 ?GetRTTI@IToggleCharacterInvincible@@SA?AUTTypeInfoPrim@@XZ

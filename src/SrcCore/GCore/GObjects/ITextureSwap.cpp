@@ -175,3 +175,11 @@ void ITextureSwap::Trigger() // FUNCTION: SHH 0x10382700 // STUB: SHH360 0x82425
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x10383590 ??_GITextureSwap@@UAEPAXI@Z // FUNCTION: SHH360 0x82425108
 // FUNCTION: SHH 0x10383a50 ??_E?$TScriptDefTemplate@UITextureSwap@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82424bc8
+
+// FUNCTION: SHH360 0x82424918 ?GetNameID@TRndMaterial@@QAAABUTIDString@@XZ
+// FUNCTION: SHH360 0x824249c0 ??1?$TScriptDefTemplate@UITextureSwap@@@@UAA@XZ
+// FUNCTION: SHH360 0x82424a98 ??0?$TScriptDefTemplate@UITextureSwap@@@@QAA@PBD0IH@Z
+// FUNCTION: SHH360 0x82424ae0 ?GetRTTIName@ITextureSwap@@SAPBDXZ
+// FUNCTION: SHH360 0x82424c28 ?GetRTTI@ITextureSwap@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82424a88 ?SlayEd_QueryDrawSpriteID@ITextureSwap@@QAAPBDXZ
+// FUNCTION: SHH360 0x82425928 ?SlayEd_QueryDrawInfo@ITextureSwap@@QAAXAAU?$TArray@PAUTInstRenderData@@@@@Z

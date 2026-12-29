@@ -759,3 +759,21 @@ template bool TXMLPropertyTextStreamReader::XML_EnumAttr<int>(TXMLPropertyFormat
 template bool TXMLPropertyTextStreamWriter::XML_EnumAttr<int>(TXMLPropertyFormatter&, char const*, int&, char const* const*);
 // FUNCTION: SHH 0x10465ae0 ??$XML_Element@UTWeaponAttackCapsule@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAUTWeaponAttackCapsule@@11@Z // FUNCTION: SHH360 0x824bbfc8
 template void TXMLPropertyTextStreamWriter::XML_Element<TWeaponAttackCapsule>(TXMLPropertyFormatter&, char const*, TWeaponAttackCapsule&, char const*, char const*);
+
+// FUNCTION: SHH360 0x824b99f0 ??0TEventOutput_Bump@@QAA@XZ
+// FUNCTION: SHH360 0x824b9ad0 ?GetSequenceData@TScriptCharacter@scripting@@QBAPAUTScrSequenceInstanceData@2@F@Z
+// FUNCTION: SHH360 0x824b9ae8 ?Clear@TTableRep_Homing@@QAAXXZ
+// FUNCTION: SHH360 0x824b9bc0 ?applyLinearImpulse@hkpRigidBody@@QAAXABVhkVector4@@@Z
+// FUNCTION: SHH360 0x824b9c90 ?GetRTTIName@TRigidBody@physics@@SAPBDXZ
+// FUNCTION: SHH360 0x824b9e98 ??0?$TBitField@$0GA@@@QAA@ABU0@@Z
+// FUNCTION: SHH360 0x824b9ec8 ?Length@?$TArray@PAUTAttackTable@@@@QBAHXZ
+// FUNCTION: SHH360 0x824b9f58 ??$XML_EnumAttr@H@TXMLPropertyBinaryStreamReader@@QAA_NAAUTXMLPropertyFormatter@@PBDAAHPBQBD@Z
+// FUNCTION: SHH360 0x824b9f90 ??$XML_EnumAttr@H@TXMLPropertyBinaryStreamWriter@@QAA_NAAUTXMLPropertyFormatter@@PBDAAHPBQBD@Z
+// FUNCTION: SHH360 0x824b9fc8 ??0TAttackRep_AITrans@@QAA@XZ
+// FUNCTION: SHH360 0x824ba030 ?GetRTTI@TRigidBody@physics@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x824ba0a0 ??0?$TBitField@$0GA@@@QAA@XZ
+// FUNCTION: SHH360 0x824ba0d8 ??A?$TArray@PAUTAttackTable@@@@QBAABQAUTAttackTable@@H@Z
+// FUNCTION: SHH360 0x824bbf60 ??$XML_SerializationDelegate@UTWeaponAttackCapsule@@@@YAXAAUTWeaponAttackCapsule@@AAUTXMLPropertyFormatter@@@Z
+// FUNCTION: SHH360 0x824bbf68 ??$XML_Element@UTWeaponAttackCapsule@@@TXMLPropertyTextStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTWeaponAttackCapsule@@11@Z
+// FUNCTION: SHH360 0x824bbfc0 ??$XML_Element@UTWeaponAttackCapsule@@@TXMLPropertyBinaryStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTWeaponAttackCapsule@@11@Z
+// FUNCTION: SHH360 0x824bc178 ??$XML_Element@UTWeaponAttackCapsule@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTWeaponAttackCapsule@@11@Z

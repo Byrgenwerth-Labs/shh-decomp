@@ -307,9 +307,16 @@ const char* ISilentHillStreamTrigger::SlayEd_QueryDrawSpriteID() // FUNCTION: SH
 template TProperty* TScriptDef::Prop_AddInstPtrList<IStreamGroup>(const char*, TArray<IInstancePtr<IStreamGroup> >&, short, unsigned short);
 // FUNCTION: SHH 0x10ee1b60 ?At@?$TArray@U?$IInstancePtr@UIStreamGroup@@@@@@QAEAAU?$IInstancePtr@UIStreamGroup@@@@H@Z // FUNCTION: SHH360 0x82ba29f8
 template IInstancePtr<IStreamGroup>& TArray<IInstancePtr<IStreamGroup> >::At(int);
-// FUNCTION: SHH 0x10ee1c50 ?CreateInstance@?$TScriptDefTemplate@UISilentHillStreamTrigger@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x82ba28c0
+// FUNCTION: SHH 0x10ee1c50 ?CreateInstance@?$TScriptDefTemplate@UISilentHillStreamTrigger@@@@UAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82ba28c0
 template IInstance* TScriptDefTemplate<ISilentHillStreamTrigger>::CreateInstance();
 // FUNCTION: SHH 0x10ee1dd0 ?GetTypeInfo@?$TScriptDefTemplate@UISilentHillStreamTrigger@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82ba3168
 template TTypeInfoPrim TScriptDefTemplate<ISilentHillStreamTrigger>::GetTypeInfo();
-// FUNCTION: SHH 0x10ee1e00 ?CreateDefaultInstance@?$TScriptDefTemplate@UISilentHillStreamTrigger@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82ba39d0
+// FUNCTION: SHH 0x10ee1e00 ?CreateDefaultInstance@?$TScriptDefTemplate@UISilentHillStreamTrigger@@@@MAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82ba39d0
 template IInstance* TScriptDefTemplate<ISilentHillStreamTrigger>::CreateDefaultInstance();
+
+// FUNCTION: SHH360 0x82ba2748 ??1?$TScriptDefTemplate@UISilentHillStreamTrigger@@@@UAA@XZ
+// FUNCTION: SHH360 0x82ba2868 ??0?$TScriptDefTemplate@UISilentHillStreamTrigger@@@@QAA@PBD0IH@Z
+// FUNCTION: SHH360 0x82ba28b0 ?GetRTTIName@ISilentHillStreamTrigger@@SAPBDXZ
+// FUNCTION: SHH360 0x82ba29e8 ??0?$IInstancePtr@UIStreamGroup@@@@QAA@H@Z
+// FUNCTION: SHH360 0x82ba2a80 ?GetRTTI@ISilentHillStreamTrigger@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82ba31a0 ??A?$TArray@U?$IInstancePtr@UIStreamGroup@@@@@@QAAAAU?$IInstancePtr@UIStreamGroup@@@@H@Z

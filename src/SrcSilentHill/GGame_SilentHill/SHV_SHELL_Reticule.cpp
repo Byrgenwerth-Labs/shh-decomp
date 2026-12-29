@@ -282,3 +282,8 @@ TIDString _UI::TUIReticuleScript::GetScriptName() // FUNCTION: SHH 0x10dc1760 //
 {
 	return TIDStringLiteral("ReticuleScript");
 }
+
+// FUNCTION: SHH360 0x82ae26a0 ?IsDisabled@TUIReticuleScript@_UI@@QBA_NXZ
+// FUNCTION: SHH360 0x82ae26a8 ?IsActive@TUIReticuleScript@_UI@@QBA_NXZ
+// FUNCTION: SHH360 0x82ae2770 ?GetRTTIName@TUIReticuleScript@_UI@@SAPBDXZ
+// FUNCTION: SHH360 0x82ae27d8 ?GetRTTI@TUIReticuleScript@_UI@@SA?AUTTypeInfoPrim@@XZ

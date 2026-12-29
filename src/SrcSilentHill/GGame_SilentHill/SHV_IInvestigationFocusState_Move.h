@@ -16,7 +16,11 @@ struct IInvestigationFocusState_Move : public IInvestigationFocusState
 	virtual bool IsDone();
 	virtual void Prop_Serialize(TScriptDef* pDef);
 	virtual bool SerializePersistentData(TArchive& aArchive);
+#ifdef _XBOX
+	void SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList);
+#else
 	virtual void SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList);
+#endif
 	virtual bool IsThisInputConsumed(TInvestigationInputEnum input);
 	virtual bool DoesThisInputActivateThisFocusPoint();
 	IInstancePtr<IInvestigationFocusPoint> GetTargetFP();

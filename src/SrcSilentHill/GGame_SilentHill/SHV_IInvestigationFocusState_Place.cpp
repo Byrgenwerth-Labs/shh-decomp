@@ -49,7 +49,7 @@ static inline TEInterface* IEngine() { return IStandard->base.pIF; }
 
 
 
-IInvestigationFocusState_Place::IInvestigationFocusState_Place() // FUNCTION: SHH 0x10e6bed0 // STUB: SHH360 0x82b59c00
+IInvestigationFocusState_Place::IInvestigationFocusState_Place() // FUNCTION: SHH 0x10e6bed0 // FUNCTION: SHH360 0x82b59c00
 	: m_takeSound(""), m_tsExpectedObject("none"), m_bHoldInHand(true), m_eTakeMode(DONT_TAKE),
 	  m_placeSound(""), m_bExpectedItemIsPlaced(false), m_pQueuedObject(0), m_eState(PLACE_AVAILABLE)
 {
@@ -61,7 +61,7 @@ IInvestigationFocusState_Place::IInvestigationFocusState_Place() // FUNCTION: SH
 	m_tidBadItem = TIDStringLiteral("IDS_INVESTIGATION_PLACE_BAD");
 }
 
-void IInvestigationFocusState_Place::Init() // FUNCTION: SHH 0x10e6c150 // STUB: SHH360 0x82b58b58
+void IInvestigationFocusState_Place::Init() // FUNCTION: SHH 0x10e6c150 // FUNCTION: SHH360 0x82b58b58
 {
 	if (TGO::RunningEngine() && !m_placeSound.IsEmpty())
 	{
@@ -72,8 +72,10 @@ void IInvestigationFocusState_Place::Init() // FUNCTION: SHH 0x10e6c150 // STUB:
 
 void IInvestigationFocusState_Place::Prop_Serialize(TScriptDef* pDef) // FUNCTION: SHH 0x10e6c290 // STUB: SHH360 0x82b59dc8
 {
+#ifndef _XBOX
 	if (unk2C.Length() == 0)
 		unk2C.Add(TIDStringLiteral("[not attached]"));
+#endif
 
 	TProperty* pProp = 0;
 	pDef->Prop_AddFltrGrp_Label("Place Item");
@@ -145,7 +147,11 @@ void IInvestigationFocusState_Place::Prop_Serialize(TScriptDef* pDef) // FUNCTIO
 	pProp->SetHelpText("Additional Objects to highlight when FP is the focus.");
 	pProp->nSlayEdPropType = 2;
 
+#ifdef _XBOX
+	pProp = pDef->Prop_AddIDStr("AttachmentPoint", m_idsAttachPntName, 0);
+#else
 	pProp = pDef->Prop_AddDataDrpIDStr("AttachmentPoint", m_idsAttachPntName, 0, unk2C);
+#endif
 	pProp->SetHelpText("Place - Select an object to attach our objects to");
 	pProp->SetHelpText("This is the name of the attachment point you want placed objects to attach to");
 
@@ -276,7 +282,7 @@ void IInvestigationFocusState_Place::Prop_Serialize(TScriptDef* pDef) // FUNCTIO
 
 
 
-bool IInvestigationFocusState_Place::SerializePersistentData(TArchive& aArchive) // FUNCTION: SHH 0x10e6c810 // STUB: SHH360 0x82b58c40
+bool IInvestigationFocusState_Place::SerializePersistentData(TArchive& aArchive) // FUNCTION: SHH 0x10e6c810 // FUNCTION: SHH360 0x82b58c40
 {
 	IInvestigationFocusState::SerializePersistentData(aArchive);
 	aArchive << m_bExpectedItemIsPlaced;
@@ -294,6 +300,7 @@ bool IInvestigationFocusState_Place::SerializePersistentData(TArchive& aArchive)
 	return !aArchive.errorMessage;
 }
 
+#ifndef _XBOX
 void IInvestigationFocusState_Place::SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList) // FUNCTION: SHH 0x10e6c8b0
 {
 	if (m_pAttachTo.GetPtr())
@@ -332,6 +339,7 @@ void IInvestigationFocusState_Place::SlayEd_QueryDrawInfo(TArray<TInstRenderData
 		unk2C.Add(TIDStringLiteral("[not attached]"));
 	}
 }
+#endif
 
 
 
@@ -555,7 +563,7 @@ void IInvestigationFocusState_Place::SlayEd_QueryDrawInfo(TArray<TInstRenderData
 
 
 
-bool IInvestigationFocusState_Place::PlaceItem(IInstancePtr<IWeapon> pItem) // FUNCTION: SHH 0x10e6cca0 // STUB: SHH360 0x82b59220
+bool IInvestigationFocusState_Place::PlaceItem(IInstancePtr<IWeapon> pItem) // FUNCTION: SHH 0x10e6cca0 // FUNCTION: SHH360 0x82b59220
 {
 	bool bPlaced = false;
 	bool bExpected = ExpectedItem(pItem);
@@ -668,7 +676,7 @@ bool IInvestigationFocusState_Place::PlaceItemImmediate(IInstancePtr<IWeapon> pW
 	return false;
 }
 
-bool IInvestigationFocusState_Place::IsThisInputConsumed(TInvestigationInputEnum input) // FUNCTION: SHH 0x10e6d550 // STUB: SHH360 0x82b58d38
+bool IInvestigationFocusState_Place::IsThisInputConsumed(TInvestigationInputEnum input) // FUNCTION: SHH 0x10e6d550 // FUNCTION: SHH360 0x82b58d38
 {
 	if (input == INPUT_BACK)
 		TInvestigationInputEnum input = INPUT_INTERRUPT; // The original shadows the parameter here.
@@ -682,7 +690,7 @@ bool IInvestigationFocusState_Place::IsThisInputConsumed(TInvestigationInputEnum
 
 
 
-bool IInvestigationFocusState_Place::DoesThisInputActivateThisFocusPoint() // FUNCTION: SHH 0x10e6d580 // STUB: SHH360 0x82b58d50
+bool IInvestigationFocusState_Place::DoesThisInputActivateThisFocusPoint() // FUNCTION: SHH 0x10e6d580 // FUNCTION: SHH360 0x82b58d50
 {
 
 	if (m_eState == PLACE_OBJECT_WAS_PLACED || m_eState == PLACE_UNACCEPTABLE_ITEM_1 || m_eState == PLACE_OFFER_INVENTORY_2)
@@ -704,7 +712,7 @@ void IInvestigationFocusState_Place::StartState() // FUNCTION: SHH 0x10e6d650 //
 	NextState(INPUT_NONE);
 }
 
-void IInvestigationFocusState_Place::NextState(TInvestigationInputEnum input) // FUNCTION: SHH 0x10e6d670 // STUB: SHH360 0x82b58df8
+void IInvestigationFocusState_Place::NextState(TInvestigationInputEnum input) // FUNCTION: SHH 0x10e6d670 // FUNCTION: SHH360 0x82b58df8
 {
 	TPlaceStateEnum eNextState = m_eState;
 	switch (m_eState)
@@ -1070,19 +1078,19 @@ void IInvestigationFocusState_Place::ProcessState(TInvestigationInputEnum input,
 
 
 
-bool IInvestigationFocusState_Place::IsDone() // FUNCTION: SHH 0x10e6e030 // STUB: SHH360 0x82b58f18
+bool IInvestigationFocusState_Place::IsDone() // FUNCTION: SHH 0x10e6e030 // FUNCTION: SHH360 0x82b58f18
 {
 	bool bDone = m_eState == PLACE_DONE;
 	return bDone;
 }
-void IInvestigationFocusState_Place::Display_BadItemTID() // FUNCTION: SHH 0x10e6e060 // STUB: SHH360 0x82b58f40
+void IInvestigationFocusState_Place::Display_BadItemTID() // FUNCTION: SHH 0x10e6e060 // FUNCTION: SHH360 0x82b58f40
 {
 	m_pFP->GetInvestigationObject()->m_InvitationMgr.Push(m_tidBadItem, 4.0f);
 
 
 }
 
-bool IInvestigationFocusState_Place::ExpectedItem(IInstancePtr<IWeapon> pItem) // FUNCTION: SHH 0x10e6e0d0 // STUB: SHH360 0x82b58f98
+bool IInvestigationFocusState_Place::ExpectedItem(IInstancePtr<IWeapon> pItem) // FUNCTION: SHH 0x10e6e0d0 // FUNCTION: SHH360 0x82b58f98
 {
 	if (!*m_tsExpectedObject)
 		return false;
@@ -1097,7 +1105,7 @@ bool IInvestigationFocusState_Place::ExpectedItem(IInstancePtr<IWeapon> pItem) /
 	return false;
 }
 
-bool IInvestigationFocusState_Place::AcceptableItem(IInstancePtr<IWeapon> pItem) // FUNCTION: SHH 0x10e6e200 // STUB: SHH360 0x82b59040
+bool IInvestigationFocusState_Place::AcceptableItem(IInstancePtr<IWeapon> pItem) // FUNCTION: SHH 0x10e6e200 // FUNCTION: SHH360 0x82b59040
 {
 	if (m_dtsAcceptableObjects.Length() != 0)
 	{
@@ -1116,3 +1124,8 @@ bool IInvestigationFocusState_Place::AcceptableItem(IInstancePtr<IWeapon> pItem)
 }
 
 // FUNCTION: SHH 0x10e6ecc0 ??1TWeaponAttachMsg@@QAE@XZ // FUNCTION: SHH360 0x82b58d30
+
+// FUNCTION: SHH360 0x82b58b48 ?SwitchedStates@IInvestigationFocusPoint@@QAAXXZ
+// FUNCTION: SHH360 0x82b58cf8 ??0TWeaponAttachMsg@@QAA@XZ
+// FUNCTION: SHH360 0x82b58f30 ??$?4UIWeapon@@@?$IInstancePtr@UIObject@@@@QAAAAU0@ABU?$IInstancePtr@UIWeapon@@@@@Z
+// FUNCTION: SHH360 0x82b591a8 ??$rtti_cast@UIPickup@@UIWeapon@@@@YAPAUIPickup@@AAU?$IInstancePtr@UIWeapon@@@@@Z

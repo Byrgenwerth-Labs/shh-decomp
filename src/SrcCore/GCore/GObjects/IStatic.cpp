@@ -84,3 +84,6 @@ void IStatic::Prop_Serialize() // FUNCTION: SHH 0x1042c180 // FUNCTION: SHH360 0
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x1042c460 ??_GIStatic@@UAEPAXI@Z // FUNCTION: SHH360 0x82496ae0
 // FUNCTION: SHH 0x1042c7f0 ??_E?$TScriptDefTemplate@UIStatic@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82496990
+
+// FUNCTION: SHH360 0x824965b8 ??1?$TScriptDefTemplate@UIStatic@@@@UAA@XZ
+// FUNCTION: SHH360 0x82496778 ??0?$TScriptDefTemplate@UIStatic@@@@QAA@PBD0IH@Z

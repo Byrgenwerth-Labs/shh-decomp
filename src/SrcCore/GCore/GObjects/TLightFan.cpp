@@ -312,3 +312,9 @@ void TLightFanFlare::Tick(float fTimeElapsed) // FUNCTION: SHH 0x107cb160 // FUN
 }
 
 // FUNCTION: SHH 0x107cb6f0 ??$Prop_AddGrp__@UTLensFlare@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAUTLensFlare@@G0H@Z // FUNCTION: SHH360 0x82705770
+
+// FUNCTION: SHH360 0x827056e0 ??$Prop_AddGrp__@UTLightFanProjector@@UTScriptDef@@@TPropertySystem@@IAAPAUTProperty@@PBDAAUTLightFanProjector@@G0H@Z
+// FUNCTION: SHH360 0x82706a68 ??$Prop_AddGrp_@UTLightFanProjector@@@TScriptDef@@QAAPAUTProperty@@PBDAAUTLightFanProjector@@G0H@Z
+// FUNCTION: SHH360 0x82706a70 ??$Prop_AddGrp_@UTLensFlare@@@TScriptDef@@QAAPAUTProperty@@PBDAAUTLensFlare@@G0H@Z
+// FUNCTION: SHH360 0x82706ca8 ??$Prop_AddGrp__@UTLightFan@@UTScriptDef@@@TPropertySystem@@IAAPAUTProperty@@PBDAAUTLightFan@@G0H@Z
+// FUNCTION: SHH360 0x82706d38 ??$Prop_AddGrp_@UTLightFan@@@TScriptDef@@QAAPAUTProperty@@PBDAAUTLightFan@@G0H@Z

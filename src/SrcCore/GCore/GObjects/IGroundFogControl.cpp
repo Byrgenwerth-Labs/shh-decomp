@@ -438,9 +438,25 @@ struct TRndWorld;
 template TRndWorld& TResource<TRndWorld>::operator*();
 // FUNCTION: SHH 0x1029eac0 ??$Prop_AddInstPtr@UIMesh@@@TScriptDef@@QAEPAUTProperty@@PBDAAU?$IInstancePtr@UIMesh@@@@G@Z // FUNCTION: SHH360 0x82381d48
 template TProperty* TScriptDef::Prop_AddInstPtr<IMesh>(const char*, IInstancePtr<IMesh>&, unsigned short);
-// FUNCTION: SHH 0x1029eb80 ?CreateInstance@?$TScriptDefTemplate@UIGroundFogControl@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x82380d60
+// FUNCTION: SHH 0x1029eb80 ?CreateInstance@?$TScriptDefTemplate@UIGroundFogControl@@@@UAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82380d60
 template IInstance* TScriptDefTemplate<IGroundFogControl>::CreateInstance();
 // FUNCTION: SHH 0x1029ed00 ?GetTypeInfo@?$TScriptDefTemplate@UIGroundFogControl@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82381228
 template TTypeInfoPrim TScriptDefTemplate<IGroundFogControl>::GetTypeInfo();
-// FUNCTION: SHH 0x1029ed30 ?CreateDefaultInstance@?$TScriptDefTemplate@UIGroundFogControl@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82381260
+// FUNCTION: SHH 0x1029ed30 ?CreateDefaultInstance@?$TScriptDefTemplate@UIGroundFogControl@@@@MAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82381260
 template IInstance* TScriptDefTemplate<IGroundFogControl>::CreateDefaultInstance();
+
+// FUNCTION: SHH360 0x823808a8 ?Init@TRndVisualHint_GroundFogHole@@QAAXMMMMM@Z
+// FUNCTION: SHH360 0x823808d0 ??0TRndVisualHint_GroundFogHole@@QAA@MMMMM@Z
+// FUNCTION: SHH360 0x82380970 ??1TRndVisualHint_GroundFogHole@@UAA@XZ
+// FUNCTION: SHH360 0x82380980 ??2TRndVisualHint_GroundFogHole@@SAPAXI@Z
+// FUNCTION: SHH360 0x82380c28 ??1?$TScriptDefTemplate@UIGroundFogControl@@@@UAA@XZ
+// FUNCTION: SHH360 0x82380d08 ??0?$TScriptDefTemplate@UIGroundFogControl@@@@QAA@PBD0IH@Z
+// FUNCTION: SHH360 0x82380d50 ?GetRTTIName@IGroundFogControl@@SAPBDXZ
+// FUNCTION: SHH360 0x82380e88 ??0?$IInstancePtr@UIMesh@@@@QAA@H@Z
+// FUNCTION: SHH360 0x82380e90 ??1?$IInstancePtr@UIMesh@@@@QAA@XZ
+// FUNCTION: SHH360 0x82380e98 ??$?0UIMesh@@@?$IInstancePtr@UIInstance@@@@QAA@ABU?$IInstancePtr@UIMesh@@@@@Z
+// FUNCTION: SHH360 0x82380ea8 ?GetPtr@?$IInstancePtr@UIMesh@@@@QBAPAUIMesh@@XZ
+// FUNCTION: SHH360 0x82380eb0 ?GetRTTI@IGroundFogControl@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82381358 ??B?$IInstancePtr@UIMesh@@@@QBAPAUIMesh@@XZ
+// FUNCTION: SHH360 0x82381360 ??C?$IInstancePtr@UIMesh@@@@QBAPAUIMesh@@XZ
+// FUNCTION: SHH360 0x82381c78 ?SlayEd_QueryDrawInfo@IGroundFogControl@@QAAXAAU?$TArray@PAUTInstRenderData@@@@@Z

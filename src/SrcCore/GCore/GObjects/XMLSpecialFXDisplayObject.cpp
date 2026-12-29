@@ -388,3 +388,42 @@ template int DisplayObjectBase<THeatHazeFX>::GetHightestEnabledChannel();
 template float DisplayObjectBase<THeatHazeFX>::CalculateNormalizedInterpolant();
 
 // FUNCTION: SHH 0x108097a0 ??0Settings@TRndWeatherFog@@QAE@ABU01@@Z // FUNCTION: SHH360 0x82738368
+
+// FUNCTION: SHH360 0x82737068 ?SetEnabled@TRndWeatherFog@@QAAX_N@Z
+// FUNCTION: SHH360 0x82737070 ?ReplaceSettings@TRndWeatherFog@@QAAXABUSettings@1@@Z
+// FUNCTION: SHH360 0x82737080 ?SetBlockableByGeometryState@TRndWeatherParticleSys@@QAAX_N@Z
+// FUNCTION: SHH360 0x82737088 ?Enable@TRndWeatherParticleFog@@QAAX_N@Z
+// FUNCTION: SHH360 0x827370c8 ?SetTexture@TRndWeatherParticleFog@@SAXAAU?$TResource@UTRndTexture@@@@@Z
+// FUNCTION: SHH360 0x827370e8 ?ApplyParams@TRndWeatherParticleFog@@QAAXABUTParams@1@@Z
+// FUNCTION: SHH360 0x827370f8 ?SetRainSplashOpacity@TRndRainSplash@@QAAXM@Z
+// FUNCTION: SHH360 0x82737100 ?SetRainSplashSizeStart@TRndRainSplash@@QAAXM@Z
+// FUNCTION: SHH360 0x82737108 ?SetRainSplashSizeEndRange@TRndRainSplash@@QAAXMM@Z
+// FUNCTION: SHH360 0x82737118 ?SetRainSplashLifeSpanRange@TRndRainSplash@@QAAXMM@Z
+// FUNCTION: SHH360 0x82737128 ?SetRainSplashSpawningCharacterBias@TRndRainSplash@@QAAXM@Z
+// FUNCTION: SHH360 0x82737130 ?Enable@TRndWeatherRain@@QAAX_N@Z
+// FUNCTION: SHH360 0x82737138 ?SetForce@TRndWeatherRain@@QAAX_N@Z
+// FUNCTION: SHH360 0x82737140 ?GetRainSplashManager@TRndWeatherRain@@QAAAAUTRndRainSplash@@XZ
+// FUNCTION: SHH360 0x82737148 ?SetSnowSize@TRndWeatherSnow@@QAAXMM@Z
+// FUNCTION: SHH360 0x82737158 ?SetSnowLifeSpan@TRndWeatherSnow@@QAAXMM@Z
+// FUNCTION: SHH360 0x82737168 ?SetSnowGravity@TRndWeatherSnow@@QAAXMM@Z
+// FUNCTION: SHH360 0x82737178 ?SetSnowDensity@TRndWeatherSnow@@QAAXMM@Z
+// FUNCTION: SHH360 0x82737188 ?Enable@TRndWeatherSnow@@QAAX_N@Z
+// FUNCTION: SHH360 0x82737190 ?SetForce@TRndWeatherSnow@@QAAX_N@Z
+// FUNCTION: SHH360 0x82737240 ?EnableParticleFog@TRndWeatherManager@@QAAX_N@Z
+// FUNCTION: SHH360 0x82737370 ?GetSnowManager@TRndWeatherManager@@QAAAAUTRndWeatherSnow@@XZ
+// FUNCTION: SHH360 0x82737378 ?GetFogManager@TRndWeatherManager@@QAAAAUTRndWeatherFog@@XZ
+// FUNCTION: SHH360 0x82737380 ?GetParticleFogManager@TRndWeatherManager@@QAAAAUTRndWeatherParticleFog@@XZ
+// FUNCTION: SHH360 0x82737388 ?SetIntensity@TRndWeatherManager@@QAAXMMMM@Z
+// FUNCTION: SHH360 0x82737390 ?SetFogIntensity@TRndWeatherManager@@QAAXM@Z
+// FUNCTION: SHH360 0x82737398 ?SetWind@TRndWeatherManager@@QAAXMMMM@Z
+// FUNCTION: SHH360 0x827373a0 ?SetRainSplashOpacity@TRndWeatherManager@@QAAXM@Z
+// FUNCTION: SHH360 0x827373a8 ?SetRainSplashSizeStart@TRndWeatherManager@@QAAXM@Z
+// FUNCTION: SHH360 0x827373b0 ?SetRainSplashSizeEndRange@TRndWeatherManager@@QAAXMM@Z
+// FUNCTION: SHH360 0x827373c0 ?SetRainSplashLifeSpanRange@TRndWeatherManager@@QAAXMM@Z
+// FUNCTION: SHH360 0x827373d0 ?SetRainSplashSpawningCharacterBias@TRndWeatherManager@@QAAXM@Z
+// FUNCTION: SHH360 0x827373d8 ?SetBlockableByGeometryState@TRndWeatherManager@@QAAX_N@Z
+// FUNCTION: SHH360 0x82737448 ?GetRampTime@TXMLSpecialFX@@QAAMXZ
+// FUNCTION: SHH360 0x82737450 ?IsType@TXMLSpecialFX@@QBA_NW4XMLSpecialFXType@@@Z
+// FUNCTION: SHH360 0x82737468 ??4TWeatherParticleFogFX@@QAAAAU0@ABU0@@Z
+// FUNCTION: SHH360 0x827374e8 ??4TWeatherRainFX@@QAAAAU0@ABU0@@Z
+// FUNCTION: SHH360 0x827375e0 ??4TWeatherSnowFX@@QAAAAU0@ABU0@@Z

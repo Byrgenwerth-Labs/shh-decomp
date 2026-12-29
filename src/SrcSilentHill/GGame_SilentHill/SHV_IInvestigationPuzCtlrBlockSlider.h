@@ -111,9 +111,15 @@ struct IInvestigationPuzzle_BlockSlider : public IInvestigationPuzzleController
 	virtual void End();
 	virtual void UpdateFPLocations(const TMatrix4& input);
 	virtual void PuzzleStateMachineMessage(TPuzzleStateMachineMessage* pMessage);
+#ifdef _XBOX
+	void SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList);
+	void SlayEd_Init();
+	bool IsCursorInBounds(IInvestigationFocusPoint* pFocusPoint);
+#else
 	virtual void SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList);
 	virtual void SlayEd_Init();
 	virtual bool IsCursorInBounds(IInvestigationFocusPoint* pFocusPoint);
+#endif
 	IInvestigationPuzzle_BlockSlider();
 	virtual ~IInvestigationPuzzle_BlockSlider();
 protected: friend struct TBlockSliderDebugInfo;
@@ -125,8 +131,10 @@ protected: friend struct TBlockSliderDebugInfo;
 	TXMLBlockSliderPiece* pMovingPiece;
 	TXML2DGridLocation m_movingto;
 	int m_nDisplayState;
+#ifndef _XBOX
 	TVector2 m_cursorOffset; // PC editor and mouse controls
 	TGMMesh* m_pDraggedMesh;
+#endif
 };
 
 struct TBlockSliderMessageDoneMoving : public TPuzzleControllerMessage /* +0x0 */ {

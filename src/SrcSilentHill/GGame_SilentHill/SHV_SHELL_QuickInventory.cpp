@@ -218,7 +218,7 @@ _UI::TUIInventoryWheelScript::TUIInventoryWheelScript(_UI::TUISilentHillScriptIn
 {
 }
 
-_UI::TUIInventoryWheelScript::~TUIInventoryWheelScript() // FUNCTION: SHH 0x10dba3a0 // STUB: SHH360 0x82ae1678
+_UI::TUIInventoryWheelScript::~TUIInventoryWheelScript() // FUNCTION: SHH 0x10dba3a0 // FUNCTION: SHH360 0x82ae1678
 {
 	if (m_pInspectItem)
 	{
@@ -452,7 +452,7 @@ void _UI::TUIInventoryWheelScript::Tick(float elapsed) // FUNCTION: SHH 0x10dba8
 	}
 }
 
-void _UI::TUIInventoryWheelScript::EnterInspectionMode() // FUNCTION: SHH 0x10dbaf70 // STUB: SHH360 0x82adfe50
+void _UI::TUIInventoryWheelScript::EnterInspectionMode() // FUNCTION: SHH 0x10dbaf70 // FUNCTION: SHH360 0x82adfe50
 {
 	m_pInspectItem = new TInspectItem;
 	IInstancePtr<IWeapon> pWeapon = m_dNodeList[m_currentSelectedIndex].GetWeapon();
@@ -474,7 +474,7 @@ void _UI::TUIInventoryWheelScript::EnterInspectionMode() // FUNCTION: SHH 0x10db
 		pController->Trigger(0);
 }
 
-void _UI::TUIInventoryWheelScript::ClearInspectionMode() // FUNCTION: SHH 0x10dbb350 // STUB: SHH360 0x82ae1310
+void _UI::TUIInventoryWheelScript::ClearInspectionMode() // FUNCTION: SHH 0x10dbb350 // FUNCTION: SHH360 0x82ae1310
 {
 	if (m_pInspectItem)
 	{
@@ -1071,3 +1071,19 @@ _UI::TUIController* _UI::TUIInventoryWheelScript::GetWheelTurnOffController() co
 // FUNCTION: SHH 0x10dbffd0 ??_GTUIInventoryWheelScript@_UI@@UAEPAXI@Z // FUNCTION: SHH360 0x82ae1f58
 // FUNCTION: SHH 0x10dc0010 ??1TInventoryWheelNode@_UI@@QAE@XZ // FUNCTION: SHH360 0x82adf170
 // FUNCTION: SHH 0x10dc00a0 ??1TInventoryHealthItem@_UI@@QAE@XZ // FUNCTION: SHH360 0x82adf1b8
+
+// FUNCTION: SHH360 0x82ade498 ??0TScriptMessage@@QAA@XZ
+// FUNCTION: SHH360 0x82ade4a8 ?GetWeaponInfo@TInventoryWheelNode@_UI@@QBAPAUTWeaponComponentSHVInfo@@XZ
+// FUNCTION: SHH360 0x82ade4b0 ?GetWeaponInfo@TInventoryHealthItem@_UI@@QBAPAUTWeaponComponentSHVInfo@@XZ
+// FUNCTION: SHH360 0x82ade4b8 ?GetPickupName@TInventoryHealthItem@_UI@@QBAPBDXZ
+// FUNCTION: SHH360 0x82ade4c0 ?IsWheelLockedOn@TUIInventoryWheelScript@_UI@@QBA_NXZ
+// FUNCTION: SHH360 0x82ade4c8 ?IsWheelActive@TUIInventoryWheelScript@_UI@@QBA_NXZ
+// FUNCTION: SHH360 0x82ade4d0 ?InInspectionMode@TUIInventoryWheelScript@_UI@@QBA_NXZ
+// FUNCTION: SHH360 0x82ade4e8 ?IsInvitingToFocusPoint@IInvestigation@@QAA_NXZ
+// FUNCTION: SHH360 0x82ade530 ?DeleteOnUse@TWeaponComponentSHVInfo@@QBA_NXZ
+// FUNCTION: SHH360 0x82ade538 ?RemoveFromInventoryOnUse@TWeaponComponentSHVInfo@@QBA_NXZ
+// FUNCTION: SHH360 0x82ade540 ?IsQuickInventoryItem@TWeaponComponentSHVInfo@@QBA_NXZ
+// FUNCTION: SHH360 0x82ade548 ??0TUsePickupMessage@@QAA@XZ
+// FUNCTION: SHH360 0x82adf0b0 ?GetSmallIconFileName@TWeaponComponentSHVInfo@@QBAPBDXZ
+// FUNCTION: SHH360 0x82adfb30 ?GetRTTIName@TUIInventoryWheelScript@_UI@@SAPBDXZ
+// FUNCTION: SHH360 0x82adfb50 ?GetRTTI@TUIInventoryWheelScript@_UI@@SA?AUTTypeInfoPrim@@XZ

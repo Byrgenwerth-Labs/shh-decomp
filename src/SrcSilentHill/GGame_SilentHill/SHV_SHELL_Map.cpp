@@ -736,3 +736,27 @@ template ICurrentMap* rtti_cast<ICurrentMap>(TRTTI*);
 template IMapNotation* rtti_cast<IMapNotation>(TRTTI*);
 
 // FUNCTION: SHH 0x10d9d5f0 ??_GTUIMapScript@_UI@@UAEPAXI@Z // FUNCTION: SHH360 0x82accd80
+
+// FUNCTION: SHH360 0x82acaf88 ?SetRenderPosition@TMapNotation@@QAAXABUTVector@@@Z
+// FUNCTION: SHH360 0x82acafa0 ?SetRotation@TMapNotation@@QAAXM@Z
+// FUNCTION: SHH360 0x82acafa8 ?GetMapNotation@IMapNotation@@QBAPAUTMapNotation@@XZ
+// FUNCTION: SHH360 0x82acafb0 ?GetPlayerArrow@ICurrentMap@@QBAPAUTMapNotationMesh@@XZ
+// FUNCTION: SHH360 0x82acafb8 ?GetNormalMapDepth@TSilentHillMap@@QBAHXZ
+// FUNCTION: SHH360 0x82acafc0 ?GetZoomMapDepth@TSilentHillMap@@QBAHXZ
+// FUNCTION: SHH360 0x82acafd8 ?SetBaseXCoordinate@TUIScreenItem@_UI@@QAAXM@Z
+// FUNCTION: SHH360 0x82acafe0 ?SetBaseZCoordinate@TUIScreenItem@_UI@@QAAXM@Z
+// FUNCTION: SHH360 0x82acafe8 ?GetZRotation@TUIMeshScreenItem@_UI@@QBAMXZ
+// FUNCTION: SHH360 0x82acb190 ?Length@?$TArray@PAUIMapNotation@@@@QBAHXZ
+// FUNCTION: SHH360 0x82acb198 ?IsPtrType@?$type_utils@PAUIMapNotation@@@@SA_NXZ
+// FUNCTION: SHH360 0x82acb1a0 ?IsInGlobalHeap@?$type_utils@PAUIMapNotation@@@@SA_NPBUIMapNotation@@@Z
+// FUNCTION: SHH360 0x82acb1a8 ?Begin@?$TArray@PAUIMapNotation@@@@QAAPAPAUIMapNotation@@XZ
+// FUNCTION: SHH360 0x82acb1b0 ?End@?$TArray@PAUIMapNotation@@@@QAAPAPAUIMapNotation@@XZ
+// FUNCTION: SHH360 0x82acb278 ??$DestroyOpt@PAPAUIMapNotation@@@detail@opt@@YAXPAPAUIMapNotation@@0U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82acb280 ??$UninitializedCopyOpt@PAPAUIMapNotation@@PAPAU1@@detail@opt@@YAXPAPAUIMapNotation@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82acb2a8 ??$MoveOpt@PAUIMapNotation@@@detail@opt@@YAXPAPAUIMapNotation@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82acb678 ??A?$TArray@PAUIMapNotation@@@@QAAAAPAUIMapNotation@@H@Z
+// FUNCTION: SHH360 0x82acb6f0 ??$Destroy@PAPAUIMapNotation@@@opt@@YAXPAPAUIMapNotation@@0@Z
+// FUNCTION: SHH360 0x82acb768 ??$UninitializedCopy@PAPAUIMapNotation@@PAPAU1@@opt@@YAXPAPAUIMapNotation@@00@Z
+// FUNCTION: SHH360 0x82acb838 ??$Move@PAPAUIMapNotation@@PAPAU1@@opt@@YAXPAPAUIMapNotation@@00@Z
+// FUNCTION: SHH360 0x82accaf0 ?GetRTTIName@TUIMapScript@_UI@@SAPBDXZ
+// FUNCTION: SHH360 0x82accb10 ?GetRTTI@TUIMapScript@_UI@@SA?AUTTypeInfoPrim@@XZ

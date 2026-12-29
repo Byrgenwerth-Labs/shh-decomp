@@ -745,3 +745,22 @@ template void TXMLPropertyTextStreamWriter::XML_ElementList<TCamComNavigationSHV
 // FUNCTION: SHH 0x10d31450 ??$MoveOpt@PAUTCameraMode@TCamComNavigationSHV@@PAU12@@detail@opt@@YAXPAUTCameraMode@TCamComNavigationSHV@@00U?$IsPODTag@$0A@@01@@Z // Awaiting the owning inline or template body. // FUNCTION: SHH360 0x82a7c678
 
 // FUNCTION: SHH 0x10d2eb00 static ValidateName
+
+// FUNCTION: SHH360 0x82a7ab68 ?Length@?$TArray@UTCameraMode@TCamComNavigationSHV@@@@QBAHXZ
+// FUNCTION: SHH360 0x82a7ab70 ?Begin@?$TArray@UTCameraMode@TCamComNavigationSHV@@@@QAAPAUTCameraMode@TCamComNavigationSHV@@XZ
+// FUNCTION: SHH360 0x82a7ab78 ?End@?$TArray@UTCameraMode@TCamComNavigationSHV@@@@QAAPAUTCameraMode@TCamComNavigationSHV@@XZ
+// FUNCTION: SHH360 0x82a7ac30 ??_GTCameraMode@TCamComNavigationSHV@@QAAPAXI@Z
+// FUNCTION: SHH360 0x82a7ac80 ?Back@?$TArray@UTCameraMode@TCamComNavigationSHV@@@@QAAAAUTCameraMode@TCamComNavigationSHV@@XZ
+// FUNCTION: SHH360 0x82a7ad28 ?IsPtrType@?$type_utils@UTCameraMode@TCamComNavigationSHV@@@@SA_NXZ
+// FUNCTION: SHH360 0x82a7ad30 ?IsInGlobalHeap@?$type_utils@UTCameraMode@TCamComNavigationSHV@@@@SA_NABUTCameraMode@TCamComNavigationSHV@@@Z
+// FUNCTION: SHH360 0x82a7b348 ??A?$TArray@UTCameraMode@TCamComNavigationSHV@@@@QAAAAUTCameraMode@TCamComNavigationSHV@@H@Z
+// FUNCTION: SHH360 0x82a7b3c0 ??$DestroyOpt@PAUTCameraMode@TCamComNavigationSHV@@@detail@opt@@YAXPAUTCameraMode@TCamComNavigationSHV@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82a7b488 ??$placement_new@UTCameraMode@TCamComNavigationSHV@@U12@@@YAPAUTCameraMode@TCamComNavigationSHV@@PAXABU01@@Z
+// FUNCTION: SHH360 0x82a7c5d0 ??$UninitializedCopyOpt@PAUTCameraMode@TCamComNavigationSHV@@PAU12@@detail@opt@@YAXPAUTCameraMode@TCamComNavigationSHV@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82a7c9c0 ??$Move@PAUTCameraMode@TCamComNavigationSHV@@PAU12@@opt@@YAXPAUTCameraMode@TCamComNavigationSHV@@00@Z
+// FUNCTION: SHH360 0x82a7cbd0 ?GetRTTIName@TCamComNavigationSHV@@SAPBDXZ
+// FUNCTION: SHH360 0x82a7cc08 ?GetRTTI@TCamComNavigationSHV@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82a7d3e0 ?Reserve@?$TArray@UTCameraMode@TCamComNavigationSHV@@@@QAAXH@Z
+// FUNCTION: SHH360 0x82a7dcd8 ?AddAndGet@?$TArray@UTCameraMode@TCamComNavigationSHV@@@@QAAAAUTCameraMode@TCamComNavigationSHV@@ABU23@@Z
+// FUNCTION: SHH360 0x82a7ddf0 ??$XML_SerializationDelegate@UTCameraMode@TCamComNavigationSHV@@@@YAXAAUTCameraMode@TCamComNavigationSHV@@AAUTXMLPropertyFormatter@@@Z
+// FUNCTION: SHH360 0x82a7e250 ??$XML_ElementList@UTCameraMode@TCamComNavigationSHV@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTCameraMode@TCamComNavigationSHV@@@@H@Z

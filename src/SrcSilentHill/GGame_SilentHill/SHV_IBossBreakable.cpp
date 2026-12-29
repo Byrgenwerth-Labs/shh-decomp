@@ -579,10 +579,34 @@ template ChunkSystem::TBreakController* TArray<ChunkSystem::TBreakController>::A
 // FUNCTION: SHH 0x10e26160 ??_E?$TArray@UTBreakController@ChunkSystem@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82b24980
 // FUNCTION: SHH 0x10e270d0 ??_G?$TProperty_GroupList@UTBreakController@ChunkSystem@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82b25cb0
 // FUNCTION: SHH 0x10e25bc0 ??_GIBossBreakable@@UAEPAXI@Z // FUNCTION: SHH360 0x82b260f0
-// FUNCTION: SHH 0x10e27ac0 ?CreateInstance@?$TScriptDefTemplate@UIBossBreakable@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x82b22c28
+// FUNCTION: SHH 0x10e27ac0 ?CreateInstance@?$TScriptDefTemplate@UIBossBreakable@@@@UAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82b22c28
 // FUNCTION: SHH 0x10e27c40 ?GetTypeInfo@?$TScriptDefTemplate@UIBossBreakable@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82b23150
-// FUNCTION: SHH 0x10e27c70 ?CreateDefaultInstance@?$TScriptDefTemplate@UIBossBreakable@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82b26140
+// FUNCTION: SHH 0x10e27c70 ?CreateDefaultInstance@?$TScriptDefTemplate@UIBossBreakable@@@@MAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82b26140
 // FUNCTION: SHH 0x10e27e10 ??_G?$TScriptDefTemplate@UIBossBreakable@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82b22d00
 // FUNCTION: SHH 0x10e262f0 ??$Prop_AddGrpList__@UTBreakController@ChunkSystem@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTBreakController@ChunkSystem@@@@FG0H@Z // STUB: SHH360 0x82b26238
 // FUNCTION: SHH 0x10e27110 ??_G?$TPropertyTemplateBase@U?$TProperty_GroupList@UTBreakController@ChunkSystem@@@@UTBreakController@ChunkSystem@@UTProperty_GroupInterface@@PAU23@@@UAEPAXI@Z // FUNCTION: SHH360 0x82b25120
 // FUNCTION: SHH 0x10e27a00 ??$Move@PAUTBreakController@ChunkSystem@@PAU12@@opt@@YAXPAUTBreakController@ChunkSystem@@00@Z // FUNCTION: SHH360 0x82b24548
+
+// FUNCTION: SHH360 0x82b22b28 ??1?$TScriptDefTemplate@UIBossBreakable@@@@UAA@XZ
+// FUNCTION: SHH360 0x82b22bd0 ??0?$TScriptDefTemplate@UIBossBreakable@@@@QAA@PBD0IH@Z
+// FUNCTION: SHH360 0x82b22c18 ?GetRTTIName@IBossBreakable@@SAPBDXZ
+// FUNCTION: SHH360 0x82b22e40 ?Length@?$TArray@UTBreakController@ChunkSystem@@@@QBAHXZ
+// FUNCTION: SHH360 0x82b22e48 ?Begin@?$TArray@UTBreakController@ChunkSystem@@@@QAAPAUTBreakController@ChunkSystem@@XZ
+// FUNCTION: SHH360 0x82b22e50 ?End@?$TArray@UTBreakController@ChunkSystem@@@@QAAPAUTBreakController@ChunkSystem@@XZ
+// FUNCTION: SHH360 0x82b22f88 ??_GTBreakController@ChunkSystem@@QAAPAXI@Z
+// FUNCTION: SHH360 0x82b22fd8 ?IsPtrType@?$type_utils@UTBreakController@ChunkSystem@@@@SA_NXZ
+// FUNCTION: SHH360 0x82b22fe0 ?IsInGlobalHeap@?$type_utils@UTBreakController@ChunkSystem@@@@SA_NABUTBreakController@ChunkSystem@@@Z
+// FUNCTION: SHH360 0x82b23018 ??$placement_new@UTBreakController@ChunkSystem@@U12@@@YAPAUTBreakController@ChunkSystem@@PAXABU01@@Z
+// FUNCTION: SHH360 0x82b23050 ?GetRTTI@IBossBreakable@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82b23188 ??A?$TArray@UTBreakController@ChunkSystem@@@@QAAAAUTBreakController@ChunkSystem@@H@Z
+// FUNCTION: SHH360 0x82b23190 ??$DestroyOpt@PAUTBreakController@ChunkSystem@@@detail@opt@@YAXPAUTBreakController@ChunkSystem@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82b231e0 ??$UninitializedCopyOpt@PAUTBreakController@ChunkSystem@@PAU12@@detail@opt@@YAXPAUTBreakController@ChunkSystem@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82b23228 ??$MoveOpt@PAUTBreakController@ChunkSystem@@PAU12@@detail@opt@@YAXPAUTBreakController@ChunkSystem@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82b244f8 ??$UninitializedCopy@PAUTBreakController@ChunkSystem@@PAU12@@opt@@YAXPAUTBreakController@ChunkSystem@@00@Z
+// FUNCTION: SHH360 0x82b24c60 ??1?$TPropertyTemplateBase@U?$TProperty_GroupList@UTBreakController@ChunkSystem@@@@UTBreakController@ChunkSystem@@UTProperty_GroupInterface@@PAU23@@@UAA@XZ
+// FUNCTION: SHH360 0x82b24cb8 ??0?$TPropertyTemplateBase@U?$TProperty_GroupList@UTBreakController@ChunkSystem@@@@UTBreakController@ChunkSystem@@UTProperty_GroupInterface@@PAU23@@@QAA@XZ
+// FUNCTION: SHH360 0x82b24ed0 ?GetRTTIName@?$TProperty_GroupList@UTBreakController@ChunkSystem@@@@SAPBDXZ
+// FUNCTION: SHH360 0x82b24f60 ?GetRTTI@?$TProperty_GroupList@UTBreakController@ChunkSystem@@@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82b258f0 ??0?$TProperty_GroupList@UTBreakController@ChunkSystem@@@@QAA@PBDH@Z
+// FUNCTION: SHH360 0x82b25d30 ??0?$TProperty_GroupList@UTBreakController@ChunkSystem@@@@QAA@XZ
+// FUNCTION: SHH360 0x82b26628 ??$Prop_AddGrpList_@UTBreakController@ChunkSystem@@@TScriptDef@@QAAPAUTProperty@@PBDAAU?$TArray@UTBreakController@ChunkSystem@@@@FG0H@Z

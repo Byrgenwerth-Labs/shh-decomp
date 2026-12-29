@@ -852,10 +852,40 @@ template TAnimationEvent* TArray<TAnimationEvent>::Allocate(int);
 template void opt::UninitializedCopy<TAnimationEvent*, TAnimationEvent*>(TAnimationEvent*, TAnimationEvent*, TAnimationEvent*);
 // FUNCTION: SHH 0x104fc3b0 ??$Move@PAUTAnimationEvent@@PAU1@@opt@@YAXPAUTAnimationEvent@@00@Z // FUNCTION: SHH360 0x8251bdd0
 template void opt::Move<TAnimationEvent*, TAnimationEvent*>(TAnimationEvent*, TAnimationEvent*, TAnimationEvent*);
-// FUNCTION: SHH 0x104fc480 ?CreateInstance@?$TScriptDefTemplate@UITriggerSequence@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x8251aab8
+// FUNCTION: SHH 0x104fc480 ?CreateInstance@?$TScriptDefTemplate@UITriggerSequence@@@@UAEPAUIInstance@@XZ // FUNCTION: SHH360 0x8251aab8
 template IInstance* TScriptDefTemplate<ITriggerSequence>::CreateInstance();
 // FUNCTION: SHH 0x104fc600 ?GetTypeInfo@?$TScriptDefTemplate@UITriggerSequence@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x8251b208
 template TTypeInfoPrim TScriptDefTemplate<ITriggerSequence>::GetTypeInfo();
-// FUNCTION: SHH 0x104fc630 ?CreateDefaultInstance@?$TScriptDefTemplate@UITriggerSequence@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x8251d830
+// FUNCTION: SHH 0x104fc630 ?CreateDefaultInstance@?$TScriptDefTemplate@UITriggerSequence@@@@MAEPAUIInstance@@XZ // FUNCTION: SHH360 0x8251d830
 template IInstance* TScriptDefTemplate<ITriggerSequence>::CreateDefaultInstance();
 // FUNCTION: SHH 0x104fc7d0 ??_E?$TScriptDefTemplate@UITriggerSequence@@@@UAEPAXI@Z // FUNCTION: SHH360 0x8251ab90
+
+// FUNCTION: SHH360 0x8251a760 ?GetRTTIName@TSequenceControllerItem@@SAPBDXZ
+// FUNCTION: SHH360 0x8251a8e8 ?GetDefaultSequence@TScriptCharacter@scripting@@QBAPAUTSequence@2@XZ
+// FUNCTION: SHH360 0x8251a8f0 ?SetLaunchTarget@TAI@@QAAXPAUIObject@@@Z
+// FUNCTION: SHH360 0x8251a8f8 ??1?$TScriptDefTemplate@UITriggerSequence@@@@UAA@XZ
+// FUNCTION: SHH360 0x8251aa50 ?GetTrait@?$TControllerInterface@IUTSequenceControllerItem@@@@QAAIXZ
+// FUNCTION: SHH360 0x8251aa58 ?GetData@?$TControllerInterface@IUTSequenceControllerItem@@@@QAAPAUTSequenceControllerItem@@XZ
+// FUNCTION: SHH360 0x8251aa60 ??0?$TScriptDefTemplate@UITriggerSequence@@@@QAA@PBD0IH@Z
+// FUNCTION: SHH360 0x8251aaa8 ?GetRTTIName@ITriggerSequence@@SAPBDXZ
+// FUNCTION: SHH360 0x8251ac58 ?Length@?$TArray@UTAnimationEvent@@@@QBAHXZ
+// FUNCTION: SHH360 0x8251ad08 ?Begin@?$TArray@UTAnimationEvent@@@@QAAPAUTAnimationEvent@@XZ
+// FUNCTION: SHH360 0x8251ad10 ?End@?$TArray@UTAnimationEvent@@@@QAAPAUTAnimationEvent@@XZ
+// FUNCTION: SHH360 0x8251afd8 ?IsPtrType@?$type_utils@UTAnimationEvent@@@@SA_NXZ
+// FUNCTION: SHH360 0x8251afe0 ?IsInGlobalHeap@?$type_utils@UTAnimationEvent@@@@SA_NABUTAnimationEvent@@@Z
+// FUNCTION: SHH360 0x8251b018 ?GetRTTI@TSequenceControllerItem@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x8251b158 ?GetRTTI@ITriggerSequence@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x8251b240 ??A?$TArray@UTAnimationEvent@@@@QAAAAUTAnimationEvent@@H@Z
+// FUNCTION: SHH360 0x8251b4a8 ??$placement_new@UTAnimationEvent@@U1@@@YAPAUTAnimationEvent@@PAXABU0@@Z
+// FUNCTION: SHH360 0x8251b540 ??$DestroyOpt@PAUTAnimationEvent@@@detail@opt@@YAXPAUTAnimationEvent@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x8251b5a0 ??$UninitializedCopyOpt@PAUTAnimationEvent@@PAU1@@detail@opt@@YAXPAUTAnimationEvent@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x8251b5f0 ??$MoveOpt@PAUTAnimationEvent@@PAU1@@detail@opt@@YAXPAUTAnimationEvent@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x8251bc68 ??$Destroy@PAUTAnimationEvent@@@opt@@YAXPAUTAnimationEvent@@0@Z
+// FUNCTION: SHH360 0x8251c018 ??1?$TPropertyTemplateBase@U?$TProperty_GroupList@UTAnimationEvent@@@@UTAnimationEvent@@UTProperty_GroupInterface@@PAU2@@@UAA@XZ
+// FUNCTION: SHH360 0x8251c070 ??0?$TPropertyTemplateBase@U?$TProperty_GroupList@UTAnimationEvent@@@@UTAnimationEvent@@UTProperty_GroupInterface@@PAU2@@@QAA@XZ
+// FUNCTION: SHH360 0x8251c288 ?GetRTTIName@?$TProperty_GroupList@UTAnimationEvent@@@@SAPBDXZ
+// FUNCTION: SHH360 0x8251c318 ?GetRTTI@?$TProperty_GroupList@UTAnimationEvent@@@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x8251d980 ??0?$TProperty_GroupList@UTAnimationEvent@@@@QAA@PBDH@Z
+// FUNCTION: SHH360 0x8251de20 ??0?$TProperty_GroupList@UTAnimationEvent@@@@QAA@XZ
+// FUNCTION: SHH360 0x8251e338 ??$Prop_Controller_Add_@UTSequenceControllerItem@@@TScriptDef@@QAAPAUTProperty@@PBDAAUTSequenceControllerItem@@0H@Z
+// FUNCTION: SHH360 0x8251ec18 ??$Prop_AddGrpList_@UTAnimationEvent@@@TScriptDef@@QAAPAUTProperty@@PBDAAU?$TArray@UTAnimationEvent@@@@FG0H@Z

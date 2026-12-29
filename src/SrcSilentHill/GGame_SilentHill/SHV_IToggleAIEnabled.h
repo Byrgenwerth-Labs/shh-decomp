@@ -21,8 +21,13 @@ struct IToggleAIEnabled : public IEntity
 	virtual void InitInLevel(); // override, shv_itoggleaienabled.cpp:47
 	virtual bool SerializePersistentData(TArchive& aArchive); // override, shv_itoggleaienabled.cpp:89
 protected:
+#ifdef _XBOX
+	void SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList);
+	const char* SlayEd_QueryDrawSpriteID();
+#else
 	virtual void SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList);
 	virtual const char* SlayEd_QueryDrawSpriteID();
+#endif
 	void Toggle(); // shv_itoggleaienabled.cpp:55
 	TArray<IInstancePtr<ICharacter> > m_dCharacters; /* +0x210 */
 	bool m_bAllCharacters; /* +0x230 */

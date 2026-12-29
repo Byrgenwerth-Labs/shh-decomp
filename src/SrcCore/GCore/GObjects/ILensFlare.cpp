@@ -1524,11 +1524,11 @@ template TProperty_GroupList<TLens_ReflectElement>* rtti_cast<TProperty_GroupLis
 template void TArray<TLens_GlowElement>::Erase(TLens_GlowElement*, TLens_GlowElement*);
 // FUNCTION: SHH 0x10737de0 ?Erase@?$TArray@UTLens_ReflectElement@@@@QAEXPAUTLens_ReflectElement@@0@Z // FUNCTION: SHH360 0x826a80f8
 template void TArray<TLens_ReflectElement>::Erase(TLens_ReflectElement*, TLens_ReflectElement*);
-// FUNCTION: SHH 0x10737fd0 ?CreateInstance@?$TScriptDefTemplate@UILensFlare@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x826a6c40
+// FUNCTION: SHH 0x10737fd0 ?CreateInstance@?$TScriptDefTemplate@UILensFlare@@@@UAEPAUIInstance@@XZ // FUNCTION: SHH360 0x826a6c40
 template IInstance* TScriptDefTemplate<ILensFlare>::CreateInstance();
 // FUNCTION: SHH 0x10738150 ?GetTypeInfo@?$TScriptDefTemplate@UILensFlare@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x826a7f18
 template TTypeInfoPrim TScriptDefTemplate<ILensFlare>::GetTypeInfo();
-// FUNCTION: SHH 0x10738180 ?CreateDefaultInstance@?$TScriptDefTemplate@UILensFlare@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x826aa6a8
+// FUNCTION: SHH 0x10738180 ?CreateDefaultInstance@?$TScriptDefTemplate@UILensFlare@@@@MAEPAUIInstance@@XZ // FUNCTION: SHH360 0x826aa6a8
 template IInstance* TScriptDefTemplate<ILensFlare>::CreateDefaultInstance();
 
 // Remaining functions owned by this object.
@@ -1557,3 +1557,56 @@ template TProperty* TPropertySystem::Prop_AddGrpList__<TLens_ReflectElement, TPr
 // FUNCTION: SHH 0x10737d20 ??$Move@PAUTLens_GlowElement@@PAU1@@opt@@YAXPAUTLens_GlowElement@@00@Z // FUNCTION: SHH360 0x826a97b8
 // FUNCTION: SHH 0x10737ef0 ??$Move@PAUTLens_ReflectElement@@PAU1@@opt@@YAXPAUTLens_ReflectElement@@00@Z // FUNCTION: SHH360 0x826a97e8
 // FUNCTION: SHH 0x10738320 ??_G?$TScriptDefTemplate@UILensFlare@@@@UAEPAXI@Z // FUNCTION: SHH360 0x826a6d18
+
+// FUNCTION: SHH360 0x826a5448 ??6@YAAAUTArchive@@AAU0@AAUTRGB@@@Z
+// FUNCTION: SHH360 0x826a5618 ??0TLens_ReflectElement@@QAA@XZ
+// FUNCTION: SHH360 0x826a5720 ?GetRenderOptions@TLensFlare@@QAAABUTLensFlare_RenderOpts@@XZ
+// FUNCTION: SHH360 0x826a5728 ?ParticlePool@TGO@@SAPAU?$TParticlePool@UTFXParticleBasic@@@@XZ
+// FUNCTION: SHH360 0x826a6780 ??1?$TScriptDefTemplate@UILensFlare@@@@UAA@XZ
+// FUNCTION: SHH360 0x826a6be8 ??0?$TScriptDefTemplate@UILensFlare@@@@QAA@PBD0IH@Z
+// FUNCTION: SHH360 0x826a6c30 ?GetRTTIName@ILensFlare@@SAPBDXZ
+// FUNCTION: SHH360 0x826a6de0 ?Length@?$TArray@UTLens_GlowElement@@@@QBAHXZ
+// FUNCTION: SHH360 0x826a6e60 ?Length@?$TArray@UTLens_ReflectElement@@@@QBAHXZ
+// FUNCTION: SHH360 0x826a6eb8 ??0TLens_ReflectElement@@QAA@ABU0@@Z
+// FUNCTION: SHH360 0x826a6f20 ?IsPtrType@?$type_utils@UTLens_GlowElement@@@@SA_NXZ
+// FUNCTION: SHH360 0x826a6f28 ?IsInGlobalHeap@?$type_utils@UTLens_GlowElement@@@@SA_NABUTLens_GlowElement@@@Z
+// FUNCTION: SHH360 0x826a6f30 ?IsPtrType@?$type_utils@UTLens_ReflectElement@@@@SA_NXZ
+// FUNCTION: SHH360 0x826a6f38 ?IsInGlobalHeap@?$type_utils@UTLens_ReflectElement@@@@SA_NABUTLens_ReflectElement@@@Z
+// FUNCTION: SHH360 0x826a6f40 ?Begin@?$TArray@UTLens_GlowElement@@@@QAAPAUTLens_GlowElement@@XZ
+// FUNCTION: SHH360 0x826a6f48 ?End@?$TArray@UTLens_GlowElement@@@@QAAPAUTLens_GlowElement@@XZ
+// FUNCTION: SHH360 0x826a7088 ?Begin@?$TArray@UTLens_ReflectElement@@@@QAAPAUTLens_ReflectElement@@XZ
+// FUNCTION: SHH360 0x826a7090 ?End@?$TArray@UTLens_ReflectElement@@@@QAAPAUTLens_ReflectElement@@XZ
+// FUNCTION: SHH360 0x826a7220 ??4TLens_ReflectElement@@QAAAAU0@ABU0@@Z
+// FUNCTION: SHH360 0x826a7330 ??$DestroyOpt@PAUTLens_GlowElement@@@detail@opt@@YAXPAUTLens_GlowElement@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x826a73f0 ??$DestroyOpt@PAUTLens_ReflectElement@@@detail@opt@@YAXPAUTLens_ReflectElement@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x826a73f8 ??$placement_new@UTLens_GlowElement@@U1@@@YAPAUTLens_GlowElement@@PAXABU0@@Z
+// FUNCTION: SHH360 0x826a7458 ??$placement_new@UTLens_ReflectElement@@U1@@@YAPAUTLens_ReflectElement@@PAXABU0@@Z
+// FUNCTION: SHH360 0x826a7530 ?GetRTTI@ILensFlare@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x826a7f50 ??A?$TArray@UTLens_GlowElement@@@@QAAAAUTLens_GlowElement@@H@Z
+// FUNCTION: SHH360 0x826a7f58 ??A?$TArray@UTLens_GlowElement@@@@QBAABUTLens_GlowElement@@H@Z
+// FUNCTION: SHH360 0x826a7f60 ??A?$TArray@UTLens_ReflectElement@@@@QAAAAUTLens_ReflectElement@@H@Z
+// FUNCTION: SHH360 0x826a7f68 ??A?$TArray@UTLens_ReflectElement@@@@QBAABUTLens_ReflectElement@@H@Z
+// FUNCTION: SHH360 0x826a7f70 ??$Destroy@PAUTLens_GlowElement@@@opt@@YAXPAUTLens_GlowElement@@0@Z
+// FUNCTION: SHH360 0x826a7f78 ??$Destroy@PAUTLens_ReflectElement@@@opt@@YAXPAUTLens_ReflectElement@@0@Z
+// FUNCTION: SHH360 0x826a8078 ??$UninitializedCopyOpt@PAUTLens_GlowElement@@PAU1@@detail@opt@@YAXPAUTLens_GlowElement@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x826a81f8 ??$UninitializedCopyOpt@PAUTLens_ReflectElement@@PAU1@@detail@opt@@YAXPAUTLens_ReflectElement@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x826a8290 ??$MoveOpt@PAUTLens_GlowElement@@PAU1@@detail@opt@@YAXPAUTLens_GlowElement@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x826a8310 ??$MoveOpt@PAUTLens_ReflectElement@@PAU1@@detail@opt@@YAXPAUTLens_ReflectElement@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x826a98e0 ??0TLensReflect@@QAA@XZ
+// FUNCTION: SHH360 0x826aa8f0 ??1?$TPropertyTemplateBase@U?$TProperty_GroupList@UTLens_GlowElement@@@@UTLens_GlowElement@@UTProperty_GroupInterface@@PAU2@@@UAA@XZ
+// FUNCTION: SHH360 0x826aa948 ??1?$TPropertyTemplateBase@U?$TProperty_GroupList@UTLens_ReflectElement@@@@UTLens_ReflectElement@@UTProperty_GroupInterface@@PAU2@@@UAA@XZ
+// FUNCTION: SHH360 0x826aa9a0 ??0?$TPropertyTemplateBase@U?$TProperty_GroupList@UTLens_GlowElement@@@@UTLens_GlowElement@@UTProperty_GroupInterface@@PAU2@@@QAA@XZ
+// FUNCTION: SHH360 0x826aabb8 ?GetRTTIName@?$TProperty_GroupList@UTLens_GlowElement@@@@SAPBDXZ
+// FUNCTION: SHH360 0x826aac48 ?GetRTTI@?$TProperty_GroupList@UTLens_GlowElement@@@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x826aae08 ??0?$TPropertyTemplateBase@U?$TProperty_GroupList@UTLens_ReflectElement@@@@UTLens_ReflectElement@@UTProperty_GroupInterface@@PAU2@@@QAA@XZ
+// FUNCTION: SHH360 0x826ab020 ?GetRTTIName@?$TProperty_GroupList@UTLens_ReflectElement@@@@SAPBDXZ
+// FUNCTION: SHH360 0x826ab0b0 ?GetRTTI@?$TProperty_GroupList@UTLens_ReflectElement@@@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x826ab6d0 ??0?$TProperty_GroupList@UTLens_GlowElement@@@@QAA@PBDH@Z
+// FUNCTION: SHH360 0x826abf38 ??0?$TProperty_GroupList@UTLens_ReflectElement@@@@QAA@PBDH@Z
+// FUNCTION: SHH360 0x826ac908 ??0?$TProperty_GroupList@UTLens_GlowElement@@@@QAA@XZ
+// FUNCTION: SHH360 0x826ac948 ??0?$TProperty_GroupList@UTLens_ReflectElement@@@@QAA@XZ
+// FUNCTION: SHH360 0x826ad268 ??$Prop_AddGrpList_@UTLens_GlowElement@@@TPropertySystem@@QAAPAUTProperty@@PBDAAU?$TArray@UTLens_GlowElement@@@@FG0H@Z
+// FUNCTION: SHH360 0x826ad270 ??$Prop_AddGrpList_@UTLens_ReflectElement@@@TPropertySystem@@QAAPAUTProperty@@PBDAAU?$TArray@UTLens_ReflectElement@@@@FG0H@Z
+// FUNCTION: SHH360 0x826a67f0 ?SlayEd_Init@ILensFlare@@QAAXXZ
+// FUNCTION: SHH360 0x826a6800 ?SlayEd_Tick@ILensFlare@@QAAHM@Z
+// FUNCTION: SHH360 0x826a6808 ?SlayEd_Trigger@ILensFlare@@QAAXXZ

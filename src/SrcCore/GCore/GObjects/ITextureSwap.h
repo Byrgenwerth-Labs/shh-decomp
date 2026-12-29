@@ -27,8 +27,13 @@ struct ITextureSwap : public IEntity
 	virtual void PreCache(); // itextureswap.cpp:41
 	virtual void Prop_Serialize(); // itextureswap.cpp:49
 	virtual void Trigger(); // itextureswap.cpp:101
+#ifdef _XBOX
+	const char* SlayEd_QueryDrawSpriteID();
+	void SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList);
+#else
 	virtual const char* SlayEd_QueryDrawSpriteID();
 	virtual void SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList);
+#endif
 private:
 	TString m_TextureName; /* +0x220 */
 	IInstancePtr<IObject> m_pObject; /* +0x224 */

@@ -230,3 +230,8 @@ void IObjectDeleter::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList) // FU
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x104d48c0 ??_GIObjectDeleter@@UAEPAXI@Z // FUNCTION: SHH360 0x825053e0
 // FUNCTION: SHH 0x104d4c50 ??_E?$TScriptDefTemplate@UIObjectDeleter@@@@UAEPAXI@Z // FUNCTION: SHH360 0x825045f0
+
+// FUNCTION: SHH360 0x82504448 ??1?$TScriptDefTemplate@UIObjectDeleter@@@@UAA@XZ
+// FUNCTION: SHH360 0x825044c0 ??0?$TScriptDefTemplate@UIObjectDeleter@@@@QAA@PBD0IH@Z
+// FUNCTION: SHH360 0x82504508 ?GetRTTIName@IObjectDeleter@@SAPBDXZ
+// FUNCTION: SHH360 0x82504640 ?GetRTTI@IObjectDeleter@@SA?AUTTypeInfoPrim@@XZ

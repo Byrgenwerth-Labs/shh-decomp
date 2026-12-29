@@ -84,3 +84,19 @@ void IWeaponGlowControl::UnTrigger() // FUNCTION: SHH 0x1044df30 // FUNCTION: SH
 // FUNCTION: SHH 0x1044e6b0 ?OnHeapSwitch@?$TArray@U?$IInstancePtr@UIWeapon@@@@@@UAEXXZ
 // FUNCTION: SHH 0x1044e6f0 ?OnHeapReset@?$TArray@U?$IInstancePtr@UIWeapon@@@@@@UAEXXZ
 // FUNCTION: SHH 0x1044e8f0 ?At@?$TArray@U?$IInstancePtr@UIWeapon@@@@@@QAEAAU?$IInstancePtr@UIWeapon@@@@H@Z // FUNCTION: SHH360 0x824adb28
+
+// FUNCTION: SHH360 0x824ad8b0 ?GlowDisabled@IWeapon@@QBA_NXZ
+// FUNCTION: SHH360 0x824ad8b8 ?GlowDisabled@IWeapon@@QAAX_N@Z
+// FUNCTION: SHH360 0x824ad8c0 ??1?$TScriptDefTemplate@UIWeaponGlowControl@@@@UAA@XZ
+// FUNCTION: SHH360 0x824ad930 ??0?$TScriptDefTemplate@UIWeaponGlowControl@@@@QAA@PBD0IH@Z
+// FUNCTION: SHH360 0x824ad978 ?GetRTTIName@IWeaponGlowControl@@SAPBDXZ
+// FUNCTION: SHH360 0x824adb08 ??$?0UIWeapon@@@?$IInstancePtr@UIInstance@@@@QAA@ABU?$IInstancePtr@UIWeapon@@@@@Z
+// FUNCTION: SHH360 0x824adb18 ?IsPtrType@?$type_utils@_N@@SA_NXZ
+// FUNCTION: SHH360 0x824adb20 ?IsInGlobalHeap@?$type_utils@_N@@SA_NAB_N@Z
+// FUNCTION: SHH360 0x824adbb0 ?GetPtr@?$IInstancePtr@UIWeapon@@@@QBAPAUIWeapon@@XZ
+// FUNCTION: SHH360 0x824adbb8 ?GetRTTI@IWeaponGlowControl@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x824adc28 ??A?$TArray@U?$IInstancePtr@UIWeapon@@@@@@QAAAAU?$IInstancePtr@UIWeapon@@@@H@Z
+// FUNCTION: SHH360 0x824adc30 ??C?$IInstancePtr@UIWeapon@@@@QBAPAUIWeapon@@XZ
+// FUNCTION: SHH360 0x824adc80 ?MoveToNewBuffer@?$TArray@_N@@AAAXXZ
+// FUNCTION: SHH360 0x824ade60 ?Add@?$TArray@_N@@QAAHAB_N@Z
+// FUNCTION: SHH360 0x824ae120 ?SlayEd_QueryDrawInfo@IWeaponGlowControl@@QAAXAAU?$TArray@PAUTInstRenderData@@@@@Z

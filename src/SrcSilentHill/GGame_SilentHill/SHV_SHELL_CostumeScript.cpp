@@ -144,3 +144,6 @@ bool _UI::TUICostumeScript::Call(TIDString scriptMessage) // FUNCTION: SHH 0x10e
 
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x10ee3de0 ??_ETUICostumeScript@_UI@@UAEPAXI@Z // FUNCTION: SHH360 0x82ba5390
+
+// FUNCTION: SHH360 0x82ba4a88 ?GetRTTIName@TUICostumeScript@_UI@@SAPBDXZ
+// FUNCTION: SHH360 0x82ba5258 ?GetRTTI@TUICostumeScript@_UI@@SA?AUTTypeInfoPrim@@XZ

@@ -1369,14 +1369,41 @@ template IVariableQuery::TVariableQuery* TArray<IVariableQuery::TVariableQuery>:
 
 // FUNCTION: SHH 0x10853b50 ??$MoveOpt@PAUTVariableQuery@IVariableQuery@@PAU12@@detail@opt@@YAXPAUTVariableQuery@IVariableQuery@@00U?$IsPODTag@$0A@@01@@Z // FUNCTION: SHH360 0x82775c78
 
-// FUNCTION: SHH 0x10853c20 ?CreateInstance@?$TScriptDefTemplate@UIVariableQuery@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x82773570
+// FUNCTION: SHH 0x10853c20 ?CreateInstance@?$TScriptDefTemplate@UIVariableQuery@@@@UAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82773570
 template IInstance* TScriptDefTemplate<IVariableQuery>::CreateInstance();
 
 // FUNCTION: SHH 0x10853da0 ?GetTypeInfo@?$TScriptDefTemplate@UIVariableQuery@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82773b60
 template TTypeInfoPrim TScriptDefTemplate<IVariableQuery>::GetTypeInfo();
 
-// FUNCTION: SHH 0x10853dd0 ?CreateDefaultInstance@?$TScriptDefTemplate@UIVariableQuery@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82775668
+// FUNCTION: SHH 0x10853dd0 ?CreateDefaultInstance@?$TScriptDefTemplate@UIVariableQuery@@@@MAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82775668
 template IInstance* TScriptDefTemplate<IVariableQuery>::CreateDefaultInstance();
 
 // FUNCTION: SHH 0x10853f70 ??_G?$TScriptDefTemplate@UIVariableQuery@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82773648
 
+// FUNCTION: SHH360 0x82772460 ?GetBoolConstant@TVariableQuery@IVariableQuery@@QBA_NXZ
+// FUNCTION: SHH360 0x82772468 ?GetIntConstant@TVariableQuery@IVariableQuery@@QBAHXZ
+// FUNCTION: SHH360 0x82772470 ?GetFloatConstant@TVariableQuery@IVariableQuery@@QBAMXZ
+// FUNCTION: SHH360 0x82772478 ?GetFloatConstant2@TVariableQuery@IVariableQuery@@QBAMXZ
+// FUNCTION: SHH360 0x82772480 ??1?$TScriptDefTemplate@UIVariableQuery@@@@UAA@XZ
+// FUNCTION: SHH360 0x82773518 ??0?$TScriptDefTemplate@UIVariableQuery@@@@QAA@PBD0IH@Z
+// FUNCTION: SHH360 0x82773560 ?GetRTTIName@IVariableQuery@@SAPBDXZ
+// FUNCTION: SHH360 0x82773710 ?Length@?$TArray@UTVariableQuery@IVariableQuery@@@@QBAHXZ
+// FUNCTION: SHH360 0x82773718 ?Begin@?$TArray@UTVariableQuery@IVariableQuery@@@@QAAPAUTVariableQuery@IVariableQuery@@XZ
+// FUNCTION: SHH360 0x82773720 ?End@?$TArray@UTVariableQuery@IVariableQuery@@@@QAAPAUTVariableQuery@IVariableQuery@@XZ
+// FUNCTION: SHH360 0x82773848 ?IsPtrType@?$type_utils@UTVariableQuery@IVariableQuery@@@@SA_NXZ
+// FUNCTION: SHH360 0x82773850 ?IsInGlobalHeap@?$type_utils@UTVariableQuery@IVariableQuery@@@@SA_NABUTVariableQuery@IVariableQuery@@@Z
+// FUNCTION: SHH360 0x82773880 ?GetRTTI@IVariableQuery@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82773b98 ??A?$TArray@UTVariableQuery@IVariableQuery@@@@QAAAAUTVariableQuery@IVariableQuery@@H@Z
+// FUNCTION: SHH360 0x82774250 ??1?$TPropertyTemplateBase@U?$TProperty_GroupList@UTVariableQuery@IVariableQuery@@@@UTVariableQuery@IVariableQuery@@UTProperty_GroupInterface@@PAU23@@@UAA@XZ
+// FUNCTION: SHH360 0x827742a8 ??0?$TPropertyTemplateBase@U?$TProperty_GroupList@UTVariableQuery@IVariableQuery@@@@UTVariableQuery@IVariableQuery@@UTProperty_GroupInterface@@PAU23@@@QAA@XZ
+// FUNCTION: SHH360 0x827744c0 ?GetRTTIName@?$TProperty_GroupList@UTVariableQuery@IVariableQuery@@@@SAPBDXZ
+// FUNCTION: SHH360 0x82774550 ?GetRTTI@?$TProperty_GroupList@UTVariableQuery@IVariableQuery@@@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82774728 ??_GTVariableQuery@IVariableQuery@@QAAPAXI@Z
+// FUNCTION: SHH360 0x827747d0 ??0?$TProperty_GroupList@UTVariableQuery@IVariableQuery@@@@QAA@PBDH@Z
+// FUNCTION: SHH360 0x82774b70 ??0?$TProperty_GroupList@UTVariableQuery@IVariableQuery@@@@QAA@XZ
+// FUNCTION: SHH360 0x82774bb0 ??$DestroyOpt@PAUTVariableQuery@IVariableQuery@@@detail@opt@@YAXPAUTVariableQuery@IVariableQuery@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82775ac0 ??$placement_new@UTVariableQuery@IVariableQuery@@U12@@@YAPAUTVariableQuery@IVariableQuery@@PAXABU01@@Z
+// FUNCTION: SHH360 0x82775c28 ??$UninitializedCopyOpt@PAUTVariableQuery@IVariableQuery@@PAU12@@detail@opt@@YAXPAUTVariableQuery@IVariableQuery@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82775e50 ??$Move@PAUTVariableQuery@IVariableQuery@@PAU12@@opt@@YAXPAUTVariableQuery@IVariableQuery@@00@Z
+// FUNCTION: SHH360 0x827765c0 ??$Prop_AddGrpList_@UTVariableQuery@IVariableQuery@@@TScriptDef@@QAAPAUTProperty@@PBDAAU?$TArray@UTVariableQuery@IVariableQuery@@@@FG0H@Z
+// FUNCTION: SHH360 0x82772eb8 ?SlayEd_QueryDrawSpriteID@IVariableQuery@@QAAPBDXZ

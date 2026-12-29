@@ -332,7 +332,11 @@ struct TCameraControlComponentBase : public TRTTI /* +0x0 */ {
     virtual void SetCameraMode(int mode) {} // vtbl slot 10, cameracontrolcomponents.h:332 // FUNCTION: SHH 0x10471840 // FUNCTION: SHH360 0x824c37e8
     virtual void Prop_Serialize(TScriptDef* pScriptDef); // vtbl slot 11, cameracontrolcomponents.cpp:109
     virtual void PreCache(ICameraControl* pOwner) {} // vtbl slot 12, cameracontrolcomponents.h:334 // FUNCTION: SHH 0x10471850 // FUNCTION: SHH360 0x824c37f0
+#ifdef _XBOX
+	void SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList, ICameraControl* pOwner);
+#else
 	virtual void SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList, ICameraControl* pOwner); // vtbl slot 13
+#endif
 
 
 
@@ -375,7 +379,11 @@ struct TCameraControlComponentController : public TControllerInterface<unsigned 
 
 struct TCamComPrimaryFocusList : public TCameraControlComponentBase /* +0x0 */, public TControllerItemInterface<TCamComPrimaryFocusList> /* +0x8 */ {
     RTTI_DECLARE(TCamComPrimaryFocusList, TCameraControlComponentBase) // FUNCTION: SHH 0x1047fdf0 // FUNCTION: SHH 0x1047fe20 // FUNCTION: SHH 0x1047fea0 // FUNCTION: SHH 0x1047fed0 // cameracontrolcomponents.h:377 // FUNCTION: SHH360 0x824cf1d0 // FUNCTION: SHH360 0x824cf208 // FUNCTION: SHH360 0x824cf298 // FUNCTION: SHH360 0x824cf1a8
+#ifdef _XBOX
+    CAMERA_COMPONENT_XML_DECLARE("ComponentPrimaryFocusList") void SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList, ICameraControl* pOwner);
+#else
     CAMERA_COMPONENT_XML_DECLARE("ComponentPrimaryFocusList") virtual void SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList, ICameraControl* pOwner); // cameracontrolcomponents.h:378 // FUNCTION: SHH 0x1047fef0 // FUNCTION: SHH360 0x824cf1b8
+#endif
     TCamComPrimaryFocusList(); // cameracontrolcomponents.cpp:174
     virtual ~TCamComPrimaryFocusList(); // cameracontrolcomponents.cpp:179 // FUNCTION: SHH 0x1047ff30 // FUNCTION: SHH360 0x824d0f88
     virtual void Init(ICameraControl* pOwner); // cameracontrolcomponents.cpp:184
@@ -406,7 +414,11 @@ struct TCamComPrimaryFocusList : public TCameraControlComponentBase /* +0x0 */, 
 
 struct TCamComPositioning : public TCameraControlComponentBase /* +0x0 */, public TControllerItemInterface<TCamComPositioning> /* +0x8 */ {
     RTTI_DECLARE(TCamComPositioning, TCameraControlComponentBase) // FUNCTION: SHH 0x1047ff70 // FUNCTION: SHH 0x1047ffa0 // FUNCTION: SHH 0x10480020 // FUNCTION: SHH 0x10480050 // cameracontrolcomponents.h:408 // FUNCTION: SHH360 0x824c6f40 // FUNCTION: SHH360 0x824c6f78 // FUNCTION: SHH360 0x824c7008 // FUNCTION: SHH360 0x824c6ee0
+#ifdef _XBOX
+    CAMERA_COMPONENT_XML_DECLARE("ComponentPositioning") void SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList, ICameraControl* pOwner);
+#else
     CAMERA_COMPONENT_XML_DECLARE("ComponentPositioning") virtual void SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList, ICameraControl* pOwner); // cameracontrolcomponents.h:409 // FUNCTION: SHH 0x10480070 // FUNCTION: SHH360 0x824c6ef0
+#endif
     TCamComPositioning(); // cameracontrolcomponents.cpp:305
     virtual ~TCamComPositioning(); // cameracontrolcomponents.cpp:313 // FUNCTION: SHH 0x104800b0 // FUNCTION: SHH360 0x824c9628
     virtual void Prop_Serialize(TScriptDef* pScriptDef); // cameracontrolcomponents.cpp:318
@@ -433,7 +445,11 @@ struct TCamComPositioning : public TCameraControlComponentBase /* +0x0 */, publi
 
 struct TCamComConstrainDistance : public TCameraControlComponentBase /* +0x0 */, public TControllerItemInterface<TCamComConstrainDistance> /* +0x8 */ {
     RTTI_DECLARE(TCamComConstrainDistance, TCameraControlComponentBase) // FUNCTION: SHH 0x10480100 // FUNCTION: SHH 0x10480130 // FUNCTION: SHH 0x104801b0 // FUNCTION: SHH 0x104801e0 // cameracontrolcomponents.h:435 // FUNCTION: SHH360 0x824c66b8 // FUNCTION: SHH360 0x824c66f0 // FUNCTION: SHH360 0x824c6780 // FUNCTION: SHH360 0x824c4ad8
+#ifdef _XBOX
+    CAMERA_COMPONENT_XML_DECLARE("ComponentConstrainDistance") void SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList, ICameraControl* pOwner);
+#else
     CAMERA_COMPONENT_XML_DECLARE("ComponentConstrainDistance") virtual void SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList, ICameraControl* pOwner); // cameracontrolcomponents.h:436 // FUNCTION: SHH 0x10480200 // FUNCTION: SHH360 0x824c4ae8
+#endif
     TCamComConstrainDistance(); // cameracontrolcomponents.cpp:484
     virtual ~TCamComConstrainDistance(); // cameracontrolcomponents.cpp:492 // FUNCTION: SHH 0x10480240 // FUNCTION: SHH360 0x824c7050
     virtual void Prop_Serialize(TScriptDef* pScriptDef); // cameracontrolcomponents.cpp:497
@@ -460,7 +476,11 @@ struct TCamComConstrainDistance : public TCameraControlComponentBase /* +0x0 */,
 
 struct TCamComConstrainPosition : public TCameraControlComponentBase /* +0x0 */, public TControllerItemInterface<TCamComConstrainPosition> /* +0x8 */ {
     RTTI_DECLARE(TCamComConstrainPosition, TCameraControlComponentBase) // FUNCTION: SHH 0x10480280 // FUNCTION: SHH 0x104802b0 // FUNCTION: SHH 0x10480330 // FUNCTION: SHH 0x10480360 // cameracontrolcomponents.h:462 // FUNCTION: SHH360 0x824c72f0 // FUNCTION: SHH360 0x824c7328 // FUNCTION: SHH360 0x824c73b8 // FUNCTION: SHH360 0x824c7290
+#ifdef _XBOX
+    CAMERA_COMPONENT_XML_DECLARE("ComponentConstrainPosition") void SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList, ICameraControl* pOwner);
+#else
     CAMERA_COMPONENT_XML_DECLARE("ComponentConstrainPosition") virtual void SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList, ICameraControl* pOwner); // cameracontrolcomponents.h:463 // FUNCTION: SHH 0x10480380 // FUNCTION: SHH360 0x824c72a0
+#endif
     TCamComConstrainPosition(); // cameracontrolcomponents.cpp:566
     virtual ~TCamComConstrainPosition(); // cameracontrolcomponents.cpp:572 // FUNCTION: SHH 0x104803c0 // FUNCTION: SHH360 0x824c9670
     virtual void Prop_Serialize(TScriptDef* pScriptDef); // cameracontrolcomponents.cpp:577
@@ -485,7 +505,11 @@ struct TCamComConstrainPosition : public TCameraControlComponentBase /* +0x0 */,
 
 struct TCamComConstrainRotation : public TCameraControlComponentBase /* +0x0 */, public TControllerItemInterface<TCamComConstrainRotation> /* +0x8 */ {
     RTTI_DECLARE(TCamComConstrainRotation, TCameraControlComponentBase) // FUNCTION: SHH 0x10480400 // FUNCTION: SHH 0x10480430 // FUNCTION: SHH 0x104804b0 // FUNCTION: SHH 0x104804e0 // cameracontrolcomponents.h:487 // FUNCTION: SHH360 0x824c74b0 // FUNCTION: SHH360 0x824c74e8 // FUNCTION: SHH360 0x824c7578 // FUNCTION: SHH360 0x824c7450
+#ifdef _XBOX
+    CAMERA_COMPONENT_XML_DECLARE("ComponentConstrainRotation") void SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList, ICameraControl* pOwner);
+#else
     CAMERA_COMPONENT_XML_DECLARE("ComponentConstrainRotation") virtual void SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList, ICameraControl* pOwner); // cameracontrolcomponents.h:488 // FUNCTION: SHH 0x10480500 // FUNCTION: SHH360 0x824c7460
+#endif
     TCamComConstrainRotation(); // cameracontrolcomponents.cpp:627
     virtual ~TCamComConstrainRotation(); // cameracontrolcomponents.cpp:636 // FUNCTION: SHH 0x10480540 // FUNCTION: SHH360 0x824c9728
     virtual void Prop_Serialize(TScriptDef* pScriptDef); // cameracontrolcomponents.cpp:641
@@ -518,7 +542,11 @@ struct TCamComConstrainFOV : public TCameraControlComponentBase, public TControl
     virtual ~TCamComConstrainFOV();
     virtual void Prop_Serialize(TScriptDef* pScriptDef);
     virtual void Init(ICameraControl* pOwner);
+#ifdef _XBOX
+    void SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList, ICameraControl* pOwner);
+#else
     virtual void SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList, ICameraControl* pOwner);
+#endif
     virtual void XML_Serialize(TXMLPropertyFormatter& formatter);
 
 
@@ -549,7 +577,11 @@ struct TCamComConstrainFOV : public TCameraControlComponentBase, public TControl
 
 struct TCamComControlOrientation : public TCameraControlComponentBase /* +0x0 */, public TControllerItemInterface<TCamComControlOrientation> /* +0x8 */ {
     RTTI_DECLARE(TCamComControlOrientation, TCameraControlComponentBase) // FUNCTION: SHH 0x10480700 // FUNCTION: SHH 0x10480730 // FUNCTION: SHH 0x104807b0 // FUNCTION: SHH 0x104807e0 // cameracontrolcomponents.h:551 // FUNCTION: SHH360 0x824c6800 // FUNCTION: SHH360 0x824c6838 // FUNCTION: SHH360 0x824c68c8 // FUNCTION: SHH360 0x824c4ce0
+#ifdef _XBOX
+    CAMERA_COMPONENT_XML_DECLARE("ComponentControlOrientation") void SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList, ICameraControl* pOwner);
+#else
     CAMERA_COMPONENT_XML_DECLARE("ComponentControlOrientation") virtual void SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList, ICameraControl* pOwner); // cameracontrolcomponents.h:552 // FUNCTION: SHH 0x10480800 // FUNCTION: SHH360 0x824c4cf0
+#endif
     TCamComControlOrientation(); // cameracontrolcomponents.cpp:832
     virtual ~TCamComControlOrientation(); // cameracontrolcomponents.cpp:839 // FUNCTION: SHH 0x10480840 // FUNCTION: SHH360 0x824c7888
     virtual void Prop_Serialize(TScriptDef* pScriptDef); // cameracontrolcomponents.cpp:844
@@ -575,7 +607,11 @@ struct TCamComControlOrientation : public TCameraControlComponentBase /* +0x0 */
 
 struct TCamComControlPivot : public TCameraControlComponentBase /* +0x0 */, public TControllerItemInterface<TCamComControlPivot> /* +0x8 */ {
     RTTI_DECLARE(TCamComControlPivot, TCameraControlComponentBase) // FUNCTION: SHH 0x104808f0 // FUNCTION: SHH 0x10480920 // FUNCTION: SHH 0x104809a0 // FUNCTION: SHH 0x104809d0 // cameracontrolcomponents.h:577 // FUNCTION: SHH360 0x824c6938 // FUNCTION: SHH360 0x824c6970 // FUNCTION: SHH360 0x824c6a00 // FUNCTION: SHH360 0x824c4e38
+#ifdef _XBOX
+    CAMERA_COMPONENT_XML_DECLARE("ComponentControlPivot") void SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList, ICameraControl* pOwner);
+#else
     CAMERA_COMPONENT_XML_DECLARE("ComponentControlPivot") virtual void SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList, ICameraControl* pOwner); // cameracontrolcomponents.h:578 // FUNCTION: SHH 0x104809f0 // FUNCTION: SHH360 0x824c4e48
+#endif
     TCamComControlPivot(); // cameracontrolcomponents.cpp:937
     virtual ~TCamComControlPivot(); // cameracontrolcomponents.cpp:942 // FUNCTION: SHH 0x10480a30 // FUNCTION: SHH360 0x824c7ab0
     virtual void Prop_Serialize(TScriptDef* pScriptDef); // cameracontrolcomponents.cpp:947
@@ -617,7 +653,11 @@ struct TCamComControlPivot : public TCameraControlComponentBase /* +0x0 */, publ
 
 struct TCamComCollideGeometry : public TCameraControlComponentBase /* +0x0 */, public TControllerItemInterface<TCamComCollideGeometry> /* +0x8 */ {
     RTTI_DECLARE(TCamComCollideGeometry, TCameraControlComponentBase) // FUNCTION: SHH 0x10480a70 // FUNCTION: SHH 0x10480aa0 // FUNCTION: SHH 0x10480b20 // FUNCTION: SHH 0x10480b50 // cameracontrolcomponents.h:619 // FUNCTION: SHH360 0x824c6a70 // FUNCTION: SHH360 0x824c6aa8 // FUNCTION: SHH360 0x824c6b38 // FUNCTION: SHH360 0x824c5030
+#ifdef _XBOX
+    CAMERA_COMPONENT_XML_DECLARE("ComponentCollideGeometry") void SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList, ICameraControl* pOwner);
+#else
     CAMERA_COMPONENT_XML_DECLARE("ComponentCollideGeometry") virtual void SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList, ICameraControl* pOwner); // cameracontrolcomponents.h:620 // FUNCTION: SHH 0x10480b70 // FUNCTION: SHH360 0x824c5040
+#endif
     TCamComCollideGeometry(); // cameracontrolcomponents.cpp:1067
     virtual ~TCamComCollideGeometry(); // cameracontrolcomponents.cpp:1072 // FUNCTION: SHH 0x10480bb0 // FUNCTION: SHH360 0x824c7dc0
     virtual void Prop_Serialize(TScriptDef* pScriptDef); // cameracontrolcomponents.cpp:1077
@@ -646,7 +686,11 @@ struct TCamComCollideGeometry : public TCameraControlComponentBase /* +0x0 */, p
 
 struct TCamComSmoothing : public TCameraControlComponentBase /* +0x0 */, public TControllerItemInterface<TCamComSmoothing> /* +0x8 */ {
     RTTI_DECLARE(TCamComSmoothing, TCameraControlComponentBase) // FUNCTION: SHH 0x10480bf0 // FUNCTION: SHH 0x10480c20 // FUNCTION: SHH 0x10480ca0 // FUNCTION: SHH 0x10480cd0 // cameracontrolcomponents.h:648 // FUNCTION: SHH360 0x824c9b40 // FUNCTION: SHH360 0x824c9b78 // FUNCTION: SHH360 0x824c9c08 // FUNCTION: SHH360 0x824c9ae0
+#ifdef _XBOX
+    CAMERA_COMPONENT_XML_DECLARE("ComponentSmoothing") void SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList, ICameraControl* pOwner);
+#else
     CAMERA_COMPONENT_XML_DECLARE("ComponentSmoothing") virtual void SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList, ICameraControl* pOwner); // cameracontrolcomponents.h:649 // FUNCTION: SHH 0x10480cf0 // FUNCTION: SHH360 0x824c9af0
+#endif
     TCamComSmoothing(); // cameracontrolcomponents.cpp:1153
     virtual ~TCamComSmoothing(); // cameracontrolcomponents.cpp:1161 // FUNCTION: SHH 0x10480d30 // FUNCTION: SHH360 0x824c9c40
     virtual void Reset(TCamData& camData, float resetTime); // cameracontrolcomponents.cpp:1185
@@ -675,7 +719,11 @@ struct TCamComSmoothing : public TCameraControlComponentBase /* +0x0 */, public 
 
 struct TCamComFraming : public TCameraControlComponentBase /* +0x0 */, public TControllerItemInterface<TCamComFraming> /* +0x8 */ {
     RTTI_DECLARE(TCamComFraming, TCameraControlComponentBase) // FUNCTION: SHH 0x10480d70 // FUNCTION: SHH 0x10480da0 // FUNCTION: SHH 0x10480e20 // FUNCTION: SHH 0x10480e50 // cameracontrolcomponents.h:677 // FUNCTION: SHH360 0x824c6ba8 // FUNCTION: SHH360 0x824c6be0 // FUNCTION: SHH360 0x824c6c70 // FUNCTION: SHH360 0x824c5200
+#ifdef _XBOX
+    CAMERA_COMPONENT_XML_DECLARE("ComponentFraming") void SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList, ICameraControl* pOwner);
+#else
     CAMERA_COMPONENT_XML_DECLARE("ComponentFraming") virtual void SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList, ICameraControl* pOwner); // cameracontrolcomponents.h:678 // FUNCTION: SHH 0x10480e70 // FUNCTION: SHH360 0x824c5210
+#endif
     TCamComFraming(); // cameracontrolcomponents.cpp:1231
     virtual ~TCamComFraming(); // cameracontrolcomponents.cpp:1240 // FUNCTION: SHH 0x10480eb0 // FUNCTION: SHH360 0x824c8118
     virtual void Init(ICameraControl* pOwner); // cameracontrolcomponents.cpp:1245
@@ -704,7 +752,11 @@ struct TCamComFraming : public TCameraControlComponentBase /* +0x0 */, public TC
 
 struct TCamComBlending : public TCameraControlComponentBase /* +0x0 */, public TControllerItemInterface<TCamComBlending> /* +0x8 */ {
     RTTI_DECLARE(TCamComBlending, TCameraControlComponentBase) // FUNCTION: SHH 0x10480ef0 // FUNCTION: SHH 0x10480f20 // FUNCTION: SHH 0x10480fa0 // FUNCTION: SHH 0x10480fd0 // cameracontrolcomponents.h:706 // FUNCTION: SHH360 0x824cc430 // FUNCTION: SHH360 0x824cc468 // FUNCTION: SHH360 0x824cc4f8 // FUNCTION: SHH360 0x824cc3d0
+#ifdef _XBOX
+    CAMERA_COMPONENT_XML_DECLARE("ComponentBlending") void SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList, ICameraControl* pOwner);
+#else
     CAMERA_COMPONENT_XML_DECLARE("ComponentBlending") virtual void SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList, ICameraControl* pOwner); // cameracontrolcomponents.h:707 // FUNCTION: SHH 0x10480ff0 // FUNCTION: SHH360 0x824cc3e0
+#endif
     TCamComBlending(); // cameracontrolcomponents.cpp:1353
     virtual ~TCamComBlending(); // cameracontrolcomponents.cpp:1358 // FUNCTION: SHH 0x10481030 // FUNCTION: SHH360 0x824cd5e8
     virtual void Prop_Serialize(TScriptDef* pScriptDef); // cameracontrolcomponents.cpp:1363
@@ -731,7 +783,11 @@ struct TCamComBlending : public TCameraControlComponentBase /* +0x0 */, public T
 
 struct TCamComLookAhead : public TCameraControlComponentBase /* +0x0 */, public TControllerItemInterface<TCamComLookAhead> /* +0x8 */ {
     RTTI_DECLARE(TCamComLookAhead, TCameraControlComponentBase) // FUNCTION: SHH 0x10481070 // FUNCTION: SHH 0x104810a0 // FUNCTION: SHH 0x10481120 // FUNCTION: SHH 0x10481150 // cameracontrolcomponents.h:733 // FUNCTION: SHH360 0x824c6ce0 // FUNCTION: SHH360 0x824c6d18 // FUNCTION: SHH360 0x824c6da8 // FUNCTION: SHH360 0x824c5368
+#ifdef _XBOX
+    CAMERA_COMPONENT_XML_DECLARE("ComponentLookAhead") void SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList, ICameraControl* pOwner);
+#else
     CAMERA_COMPONENT_XML_DECLARE("ComponentLookAhead") virtual void SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList, ICameraControl* pOwner); // cameracontrolcomponents.h:734 // FUNCTION: SHH 0x10481170 // FUNCTION: SHH360 0x824c5378
+#endif
     TCamComLookAhead(); // cameracontrolcomponents.cpp:1420
     virtual ~TCamComLookAhead(); // cameracontrolcomponents.cpp:1430 // FUNCTION: SHH 0x104811b0 // FUNCTION: SHH360 0x824c8160
     virtual void Init(ICameraControl* pOwner); // cameracontrolcomponents.cpp:1435
@@ -763,7 +819,11 @@ struct TCamComLookAhead : public TCameraControlComponentBase /* +0x0 */, public 
 
 struct TCamComFirstPerson : public TCameraControlComponentBase /* +0x0 */, public TControllerItemInterface<TCamComFirstPerson> /* +0x8 */ {
     RTTI_DECLARE(TCamComFirstPerson, TCameraControlComponentBase) // FUNCTION: SHH 0x104811f0 // FUNCTION: SHH 0x10481220 // FUNCTION: SHH 0x104812a0 // FUNCTION: SHH 0x104812d0 // cameracontrolcomponents.h:765 // FUNCTION: SHH360 0x824cbc50 // FUNCTION: SHH360 0x824cbc88 // FUNCTION: SHH360 0x824cbd18 // FUNCTION: SHH360 0x824cbbf0
+#ifdef _XBOX
+    CAMERA_COMPONENT_XML_DECLARE("ComponentFirstPerson") void SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList, ICameraControl* pOwner);
+#else
     CAMERA_COMPONENT_XML_DECLARE("ComponentFirstPerson") virtual void SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList, ICameraControl* pOwner); // cameracontrolcomponents.h:766 // FUNCTION: SHH 0x104812f0 // FUNCTION: SHH360 0x824cbc00
+#endif
     TCamComFirstPerson(); // cameracontrolcomponents.cpp:1538
     virtual ~TCamComFirstPerson(); // cameracontrolcomponents.cpp:1544 // FUNCTION: SHH 0x10481330 // FUNCTION: SHH360 0x824cbd50
     virtual void Init(ICameraControl* pOwner); // cameracontrolcomponents.cpp:1549

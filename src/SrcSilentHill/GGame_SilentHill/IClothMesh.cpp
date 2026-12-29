@@ -8,12 +8,12 @@
 #include "../../Slayer/Engine/eGraphics/Geometry/RndClothMeshInterface.h"
 #include "StdAssert.h"
 #include "../../Slayer/Engine/eGraphics/Geometry/RndModel.hpp"
-INSTANCE_IMPLEMENT(IClothMesh, IMesh) // FUNCTION: SHH 0x10ed9b50 // FUNCTION: SHH 0x10ed9b60 // FUNCTION: SHH 0x10ed9b70 // FUNCTION: SHH 0x10ed9b80 // FUNCTION: SHH 0x10ed9b90 // FUNCTION: SHH360 0x82b9e0a0 // FUNCTION: SHH360 0x82b9e0b0 // STUB: SHH360 0x82b9e0c0 // FUNCTION: SHH360 0x82b9e0c8 // FUNCTION: SHH360 0x82b9e0d8
+INSTANCE_IMPLEMENT(IClothMesh, IMesh) // FUNCTION: SHH 0x10ed9b50 // FUNCTION: SHH 0x10ed9b60 // FUNCTION: SHH 0x10ed9b70 // FUNCTION: SHH 0x10ed9b80 // FUNCTION: SHH 0x10ed9b90 // FUNCTION: SHH360 0x82b9e0a0 // FUNCTION: SHH360 0x82b9e0b0 // FUNCTION: SHH360 0x82b9e0c0 // FUNCTION: SHH360 0x82b9e0c8 // FUNCTION: SHH360 0x82b9e0d8
 
 
 
 
-IClothMesh::IClothMesh() // FUNCTION: SHH 0x10ed9bd0 // STUB: SHH360 0x82b9fc48
+IClothMesh::IClothMesh() // FUNCTION: SHH 0x10ed9bd0 // FUNCTION: SHH360 0x82b9fc48
 	: m_bReleaseVertsRandomly(false), m_bAttachVertsRamdomly(false),
 	  m_releaseTime(0.00001f), m_attachTime(0.0f), m_bTriggered(false), m_pLinkedObject(0),
 	  m_bEnableAtStartup(true), m_bEnableWhenTriggered(false), m_bDisableWhenUntriggered(false), m_bAttachVertsOnUntrigger(true), m_bReleaseVertsOnTrigger(true)
@@ -21,12 +21,14 @@ IClothMesh::IClothMesh() // FUNCTION: SHH 0x10ed9bd0 // STUB: SHH360 0x82b9fc48
 	m_dClothMeshes.Reset();
 	m_dSubMeshNames.Reset();
 	m_timerGroup = 7;
+#ifndef _XBOX
 	unk40C.Reset();
 	if (TGO::RunningEditor())
 	{
 		TString none("None");
 		unk40C.Add(none);
 	}
+#endif
 }
 
 void IClothMesh::Trigger() // FUNCTION: SHH 0x10ed9d70 // FUNCTION: SHH360 0x82b9ee80
@@ -59,7 +61,7 @@ void IClothMesh::Tick(const TGTickParams& params) // FUNCTION: SHH 0x10ed9e50 //
 		m_dClothMeshes[i].Tick(params.elapsed);
 	}
 }
-void IClothMesh::Prop_Serialize() // FUNCTION: SHH 0x10ed9ec0 // STUB: SHH360 0x82b9f690
+void IClothMesh::Prop_Serialize() // FUNCTION: SHH 0x10ed9ec0 // FUNCTION: SHH360 0x82b9f690
 {
 	GetClassScriptDef()->Prop_AddBool("Release Random Vertices", m_bReleaseVertsRandomly, 0);
 	GetClassScriptDef()->Prop_AddBool("Attach Random Vertices", m_bAttachVertsRamdomly, 0);
@@ -77,12 +79,14 @@ void IClothMesh::Prop_Serialize() // FUNCTION: SHH 0x10ed9ec0 // STUB: SHH360 0x
 
 
 
+#ifndef _XBOX
 	if (TGO::RunningEditor())
 	{
 		GetClassScriptDef()->Prop_AddDataDrpStrList("Sub Mesh Names", m_dSubMeshNames, 256, 0, unk40C);
 	}
 
 	else
+#endif
 		GetClassScriptDef()->Prop_AddStrList("Sub Mesh Names", m_dSubMeshNames, 256, 0);
 	Parent::Prop_Serialize();
 }
@@ -100,6 +104,7 @@ bool IClothMesh::Init() // FUNCTION: SHH 0x10eda0e0 // FUNCTION: SHH360 0x82b9e8
 }
 #include "../../Slayer/StdGlobal/EGInterface.h"
 static inline TEInterface* IEngine() { return IStandard->base.pIF; }
+#ifndef _XBOX
 void IClothMesh::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList) // FUNCTION: SHH 0x10eda160
 {
 	Parent::SlayEd_QueryDrawInfo(dList);
@@ -123,12 +128,7 @@ void IClothMesh::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList) // FUNCTI
 		}
 	}
 }
-
-
-
-
-
-
+#endif
 
 
 
@@ -214,7 +214,7 @@ TRndMeshStatic* IClothMesh::FindRndClothMeshByName(const TRndModel* pRndModel, c
 
 
 
-IClothMesh::~IClothMesh() // FUNCTION: SHH 0x10eda440 // STUB: SHH360 0x82b9fe78
+IClothMesh::~IClothMesh() // FUNCTION: SHH 0x10eda440 // FUNCTION: SHH360 0x82b9fe78
 {
 	delete m_pMesh;
 	m_pMesh = 0;
@@ -533,11 +533,35 @@ template TArray<bool>& TArray<bool>::operator=(TArray<bool> const&);
 // FUNCTION: SHH 0x10edbaa0 ?GetParentTypeInfo@IClothMesh@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82b9fe40
 // FUNCTION: SHH 0x10edbad0 ?GetTypeName@IClothMesh@@UAEPBDXZ // FUNCTION: SHH360 0x82b9fd60
 // FUNCTION: SHH 0x10edbaf0 ?IsEditorType@IClothMesh@@UBE_NXZ // FUNCTION: SHH360 0x82b9fd70
-// FUNCTION: SHH 0x10edcac0 ?CreateInstance@?$TScriptDefTemplate@UIClothMesh@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x82b9e3a8
+// FUNCTION: SHH 0x10edcac0 ?CreateInstance@?$TScriptDefTemplate@UIClothMesh@@@@UAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82b9e3a8
 // FUNCTION: SHH 0x10edcc40 ?GetTypeInfo@?$TScriptDefTemplate@UIClothMesh@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82b9e848
-// FUNCTION: SHH 0x10edcc70 ?CreateDefaultInstance@?$TScriptDefTemplate@UIClothMesh@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82b9ff00
+// FUNCTION: SHH 0x10edcc70 ?CreateDefaultInstance@?$TScriptDefTemplate@UIClothMesh@@@@MAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82b9ff00
 
 // FUNCTION: SHH 0x10edc580 ??$UninitializedCopy@PAUTClothMesh@@PAU1@@opt@@YAXPAUTClothMesh@@00@Z // FUNCTION: SHH360 0x82b9f630
 template void opt::UninitializedCopy<TClothMesh*, TClothMesh*>(TClothMesh*, TClothMesh*, TClothMesh*);
 // FUNCTION: SHH 0x10edc7a0 ??$MoveOpt@PAUTClothMesh@@PAU1@@detail@opt@@YAXPAUTClothMesh@@00U?$IsPODTag@$0A@@01@@Z // FUNCTION: SHH360 0x82b9f410
 template void opt::detail::MoveOpt<TClothMesh*, TClothMesh*>(TClothMesh*, TClothMesh*, TClothMesh*, opt::detail::IsPODTag<false>);
+
+// FUNCTION: SHH360 0x82b9e068 ?GetReleaseTime@IClothMesh@@QAAMXZ
+// FUNCTION: SHH360 0x82b9e070 ?GetReleaseVertsRandomly@IClothMesh@@QAA_NXZ
+// FUNCTION: SHH360 0x82b9e078 ?GetAttachVertsRandomly@IClothMesh@@QAA_NXZ
+// FUNCTION: SHH360 0x82b9e080 ?Triggered@IClothMesh@@QAA_NXZ
+// FUNCTION: SHH360 0x82b9e088 ?ReleaseVerts@IClothMesh@@QAA_NXZ
+// FUNCTION: SHH360 0x82b9e090 ?AttachVerts@IClothMesh@@QAA_NXZ
+// FUNCTION: SHH360 0x82b9e098 ??1?$TScriptDefTemplate@UIClothMesh@@@@UAA@XZ
+// FUNCTION: SHH360 0x82b9e350 ??0?$TScriptDefTemplate@UIClothMesh@@@@QAA@PBD0IH@Z
+// FUNCTION: SHH360 0x82b9e398 ?GetRTTIName@IClothMesh@@SAPBDXZ
+// FUNCTION: SHH360 0x82b9e548 ?Length@?$TArray@UTClothMesh@@@@QBAHXZ
+// FUNCTION: SHH360 0x82b9e550 ?Begin@?$TArray@UTClothMesh@@@@QAAPAUTClothMesh@@XZ
+// FUNCTION: SHH360 0x82b9e558 ?End@?$TArray@UTClothMesh@@@@QAAPAUTClothMesh@@XZ
+// FUNCTION: SHH360 0x82b9e608 ?IsPtrType@?$type_utils@UTClothMesh@@@@SA_NXZ
+// FUNCTION: SHH360 0x82b9e610 ?IsInGlobalHeap@?$type_utils@UTClothMesh@@@@SA_NABUTClothMesh@@@Z
+// FUNCTION: SHH360 0x82b9e648 ?GetRTTI@IClothMesh@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82b9e880 ??A?$TArray@UTClothMesh@@@@QAAAAUTClothMesh@@H@Z
+// FUNCTION: SHH360 0x82b9e888 ?Back@?$TArray@UTClothMesh@@@@QAAAAUTClothMesh@@XZ
+// FUNCTION: SHH360 0x82b9f168 ??_GTClothMesh@@QAAPAXI@Z
+// FUNCTION: SHH360 0x82b9f1c0 ??$placement_new@UTClothMesh@@U1@@@YAPAUTClothMesh@@PAXABU0@@Z
+// FUNCTION: SHH360 0x82b9f2e8 ??$DestroyOpt@PAUTClothMesh@@@detail@opt@@YAXPAUTClothMesh@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82b9f378 ??$UninitializedCopyOpt@PAUTClothMesh@@PAU1@@detail@opt@@YAXPAUTClothMesh@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82b9f660 ??$Move@PAUTClothMesh@@PAU1@@opt@@YAXPAUTClothMesh@@00@Z
+// FUNCTION: SHH360 0x82ba03f8 ?AddAndGet@?$TArray@UTClothMesh@@@@QAAAAUTClothMesh@@ABU2@@Z

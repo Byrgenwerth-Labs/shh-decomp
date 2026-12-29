@@ -529,7 +529,7 @@ void IInvestigationPuzzle_WireSwap::ActionStart() // FUNCTION: SHH 0x10e8e720 //
 	}
 }
 
-void IInvestigationPuzzle_WireSwap::SelectNextConnector() // FUNCTION: SHH 0x10e8eaa0 // STUB: SHH360 0x82b79ba0
+void IInvestigationPuzzle_WireSwap::SelectNextConnector() // FUNCTION: SHH 0x10e8eaa0 // FUNCTION: SHH360 0x82b79ba0
 {
 	enum { INVESTIGATION_COMPONENT_ID = 0x24 };
 	ICameraControl* pDefaultCamera = TGO::GetCameraManager()->FindDefaultCamera("Investigation");
@@ -644,7 +644,7 @@ void IInvestigationPuzzle_WireSwap::SwitchToUpperConnectors() // FUNCTION: SHH 0
 
 
 
-void IInvestigationPuzzle_WireSwap::ResetCurrentToUpperConnector() // FUNCTION: SHH 0x10e8f150 // STUB: SHH360 0x82b72a60
+void IInvestigationPuzzle_WireSwap::ResetCurrentToUpperConnector() // FUNCTION: SHH 0x10e8f150 // FUNCTION: SHH360 0x82b72a60
 {
 	IInvestigationFocusPoint* pFP = m_pInvestigation->GetActiveFocusPoint();
 	if (!pFP)
@@ -764,9 +764,9 @@ IInvestigationPuzzle_WireSwap::IInvestigationPuzzle_WireSwap() : m_nDisplayState
 	m_startLocation.SetInvalidLocation();
 	GetPuzzleControllerData()->SetFocusPointType(TYPE_PUZZLE_WIRE_SWAP);
 	m_timerGroup = 16;
+#ifndef _XBOX
 	unk331 = true;
-
-
+#endif
 
 
 }
@@ -1960,7 +1960,7 @@ void IInvestigationPuzzle_WireSwap::Prop_Serialize() // FUNCTION: SHH 0x10e8bf90
 	GetClassScriptDef()->Prop_AddInstPtrList("Wiring Success Triggers", m_dSwitchSuccessTriggerList, 255, 0);
 }
 
-IInvestigationPuzzle_WireSwap::~IInvestigationPuzzle_WireSwap() // FUNCTION: SHH 0x10e8c290 // STUB: SHH360 0x82b72658
+IInvestigationPuzzle_WireSwap::~IInvestigationPuzzle_WireSwap() // FUNCTION: SHH 0x10e8c290 // FUNCTION: SHH360 0x82b72658
 {
 	delete m_pXMLData;
 	m_pXMLData = 0;
@@ -1985,7 +1985,7 @@ bool IInvestigationPuzzle_WireSwap::ProcessInterrupt() // FUNCTION: SHH 0x10e8f5
 	return true;
 }
 
-void IInvestigationPuzzle_WireSwap::End() // FUNCTION: SHH 0x10e8f5d0 // STUB: SHH360 0x82b6bca0
+void IInvestigationPuzzle_WireSwap::End() // FUNCTION: SHH 0x10e8f5d0 // FUNCTION: SHH360 0x82b6bca0
 {
 	Parent::End();
 	SendAllTriggers();
@@ -2040,7 +2040,7 @@ IInvestigationPuzzle_WireUnhide::IInvestigationPuzzle_WireUnhide() : m_nWireIdx(
 {
 }
 
-void IInvestigationPuzzle_WireUnhide::Trigger() // FUNCTION: SHH 0x10e93f00 // STUB: SHH360 0x82b70750
+void IInvestigationPuzzle_WireUnhide::Trigger() // FUNCTION: SHH 0x10e93f00 // FUNCTION: SHH360 0x82b70750
 {
 	if (m_pPuzController.GetPtr())
 	{
@@ -2216,13 +2216,13 @@ TXML2DGridLocation TXMLWireSwapPuzzleControllerData::GetFirstOpenLocation(const 
 // FUNCTION: SHH 0x10e97010 ??1TWireSwapMessageUnhideWire@@UAE@XZ // FUNCTION: SHH360 0x82b6c928
 // FUNCTION: SHH 0x10e97030 ??_GTWireSwapMessageUnhideWire@@UAEPAXI@Z // FUNCTION: SHH360 0x82b6c938
 // FUNCTION: SHH 0x10e993f0 ??$Prop_AddInstPtr@UIInvestigationPuzzle_WireSwap@@@TScriptDef@@QAEPAUTProperty@@PBDAAU?$IInstancePtr@UIInvestigationPuzzle_WireSwap@@@@G@Z // FUNCTION: SHH360 0x82b73b88
-// FUNCTION: SHH 0x10e9f020 ?CreateInstance@?$TScriptDefTemplate@UIInvestigationPuzzle_WireSwap@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x82b6c9c8
+// FUNCTION: SHH 0x10e9f020 ?CreateInstance@?$TScriptDefTemplate@UIInvestigationPuzzle_WireSwap@@@@UAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82b6c9c8
 // FUNCTION: SHH 0x10e9f1a0 ?GetTypeInfo@?$TScriptDefTemplate@UIInvestigationPuzzle_WireSwap@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82b6e828
-// FUNCTION: SHH 0x10e9f1d0 ?CreateDefaultInstance@?$TScriptDefTemplate@UIInvestigationPuzzle_WireSwap@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82b75bd0
+// FUNCTION: SHH 0x10e9f1d0 ?CreateDefaultInstance@?$TScriptDefTemplate@UIInvestigationPuzzle_WireSwap@@@@MAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82b75bd0
 // FUNCTION: SHH 0x10e9f370 ??_E?$TScriptDefTemplate@UIInvestigationPuzzle_WireSwap@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82b6cbd0
-// FUNCTION: SHH 0x10e9f3c0 ?CreateInstance@?$TScriptDefTemplate@UIInvestigationPuzzle_WireUnhide@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x82b6caf8
+// FUNCTION: SHH 0x10e9f3c0 ?CreateInstance@?$TScriptDefTemplate@UIInvestigationPuzzle_WireUnhide@@@@UAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82b6caf8
 // FUNCTION: SHH 0x10e9f540 ?GetTypeInfo@?$TScriptDefTemplate@UIInvestigationPuzzle_WireUnhide@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82b6e860
-// FUNCTION: SHH 0x10e9f570 ?CreateDefaultInstance@?$TScriptDefTemplate@UIInvestigationPuzzle_WireUnhide@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82b6e898
+// FUNCTION: SHH 0x10e9f570 ?CreateDefaultInstance@?$TScriptDefTemplate@UIInvestigationPuzzle_WireUnhide@@@@MAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82b6e898
 // FUNCTION: SHH 0x10e9f710 ??_E?$TScriptDefTemplate@UIInvestigationPuzzle_WireUnhide@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82b6cc20
 
 // FUNCTION: SHH 0x10e9e790 ??$MoveOpt@PAUTXMLWirePuzzleMeshData@@PAU1@@detail@opt@@YAXPAUTXMLWirePuzzleMeshData@@00U?$IsPODTag@$0A@@01@@Z // FUNCTION: SHH360 0x82b711b0
@@ -2299,3 +2299,123 @@ template void TXMLPropertyFormatter::XML_ElementList<TXMLWirePuzzleOnOffData>(ch
 template void TXMLPropertyFormatter::XML_Element<TXMLWirePuzzleOnOffData>(char const*, TXMLWirePuzzleOnOffData&, char const*, char const*);
 // FUNCTION: SHH 0x10e9bb00 ??$XML_Element@UTXMLWirePuzzleOnOffData@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAUTXMLWirePuzzleOnOffData@@11@Z // FUNCTION: SHH360 0x82b77548
 template void TXMLPropertyTextStreamWriter::XML_Element<TXMLWirePuzzleOnOffData>(TXMLPropertyFormatter&, char const*, TXMLWirePuzzleOnOffData&, char const*, char const*);
+
+// FUNCTION: SHH360 0x82b6b8f8 ?Set@TVector2Int@@QAAXHH@Z
+// FUNCTION: SHH360 0x82b6b908 ??9TVector2Int@@QBA_NABU0@@Z
+// FUNCTION: SHH360 0x82b6ba08 ?GetRTTIName@TPuzzleWireSwapSwitchMessage@@SAPBDXZ
+// FUNCTION: SHH360 0x82b6ba88 ?GetRTTIName@IInvestigationPuzzle_WireSwap@@SAPBDXZ
+// FUNCTION: SHH360 0x82b6ba98 ?GetPuzzleControllerData@IInvestigationPuzzle_WireSwap@@IAAPAUTXMLWireSwapPuzzleControllerData@@XZ
+// FUNCTION: SHH360 0x82b6baa0 ?GetRTTIName@TWireSwapMessageUnhideWire@@SAPBDXZ
+// FUNCTION: SHH360 0x82b6bab0 ??1?$TScriptDefTemplate@UIInvestigationPuzzle_WireSwap@@@@UAA@XZ
+// FUNCTION: SHH360 0x82b6c760 ??0TWireSwapMessageTestSolution@@QAA@XZ
+// FUNCTION: SHH360 0x82b6c898 ??1?$TScriptDefTemplate@UIInvestigationPuzzle_WireUnhide@@@@UAA@XZ
+// FUNCTION: SHH360 0x82b6c908 ??0TWireSwapMessageUnhideWire@@QAA@XZ
+// FUNCTION: SHH360 0x82b6c980 ??0?$TScriptDefTemplate@UIInvestigationPuzzle_WireSwap@@@@QAA@PBD0IH@Z
+// FUNCTION: SHH360 0x82b6caa0 ??0?$TScriptDefTemplate@UIInvestigationPuzzle_WireUnhide@@@@QAA@PBD0IH@Z
+// FUNCTION: SHH360 0x82b6cae8 ?GetRTTIName@IInvestigationPuzzle_WireUnhide@@SAPBDXZ
+// FUNCTION: SHH360 0x82b6cce8 ?Length@?$TArray@U?$TArray@UTXMLWirePuzzleMeshData@@@@@@QBAHXZ
+// FUNCTION: SHH360 0x82b6cd68 ?Length@?$TArray@UTXMLWirePuzzleWireData@@@@QBAHXZ
+// FUNCTION: SHH360 0x82b6cde8 ?Length@?$TArray@UTXMLWirePuzzleConnectorData@@@@QBAHXZ
+// FUNCTION: SHH360 0x82b6ce68 ?Length@?$TArray@UTXMLWirePuzzleOnOffData@@@@QBAHXZ
+// FUNCTION: SHH360 0x82b6cee8 ?Length@?$TArray@U?$TArray@PAUTGMMesh@@@@@@QBAHXZ
+// FUNCTION: SHH360 0x82b6cf68 ?Length@?$TArray@UTXMLWirePuzzleMeshData@@@@QBAHXZ
+// FUNCTION: SHH360 0x82b6cf70 ??0?$IInstancePtr@UIInvestigationPuzzle_WireSwap@@@@QAA@XZ
+// FUNCTION: SHH360 0x82b6cf80 ?GetPtr@?$IInstancePtr@UIInvestigationPuzzle_WireSwap@@@@QBAPAUIInvestigationPuzzle_WireSwap@@XZ
+// FUNCTION: SHH360 0x82b6cf88 ??$?8UIInvestigation@@@@YA_NABU?$IInstancePtr@UIInvestigation@@@@PAUIInvestigation@@@Z
+// FUNCTION: SHH360 0x82b6cfc8 ??$?8UIInvestigation@@@@YA_NPAUIInvestigation@@ABU?$IInstancePtr@UIInvestigation@@@@@Z
+// FUNCTION: SHH360 0x82b6d040 ?IsPtrType@?$type_utils@UTXMLWirePuzzleMeshData@@@@SA_NXZ
+// FUNCTION: SHH360 0x82b6d048 ?IsInGlobalHeap@?$type_utils@UTXMLWirePuzzleMeshData@@@@SA_NABUTXMLWirePuzzleMeshData@@@Z
+// FUNCTION: SHH360 0x82b6d050 ?Begin@?$TArray@U?$TArray@UTXMLWirePuzzleMeshData@@@@@@QAAPAU?$TArray@UTXMLWirePuzzleMeshData@@@@XZ
+// FUNCTION: SHH360 0x82b6d058 ?End@?$TArray@U?$TArray@UTXMLWirePuzzleMeshData@@@@@@QAAPAU?$TArray@UTXMLWirePuzzleMeshData@@@@XZ
+// FUNCTION: SHH360 0x82b6d0f8 ?Begin@?$TArray@UTXMLWirePuzzleMeshData@@@@QAAPAUTXMLWirePuzzleMeshData@@XZ
+// FUNCTION: SHH360 0x82b6d100 ?End@?$TArray@UTXMLWirePuzzleMeshData@@@@QAAPAUTXMLWirePuzzleMeshData@@XZ
+// FUNCTION: SHH360 0x82b6d240 ?Begin@?$TArray@UTXMLWirePuzzleWireData@@@@QAAPAUTXMLWirePuzzleWireData@@XZ
+// FUNCTION: SHH360 0x82b6d248 ?End@?$TArray@UTXMLWirePuzzleWireData@@@@QAAPAUTXMLWirePuzzleWireData@@XZ
+// FUNCTION: SHH360 0x82b6d2f8 ?Begin@?$TArray@UTXMLWirePuzzleConnectorData@@@@QAAPAUTXMLWirePuzzleConnectorData@@XZ
+// FUNCTION: SHH360 0x82b6d300 ?End@?$TArray@UTXMLWirePuzzleConnectorData@@@@QAAPAUTXMLWirePuzzleConnectorData@@XZ
+// FUNCTION: SHH360 0x82b6d3a0 ?Begin@?$TArray@UTXMLWirePuzzleOnOffData@@@@QAAPAUTXMLWirePuzzleOnOffData@@XZ
+// FUNCTION: SHH360 0x82b6d3a8 ?End@?$TArray@UTXMLWirePuzzleOnOffData@@@@QAAPAUTXMLWirePuzzleOnOffData@@XZ
+// FUNCTION: SHH360 0x82b6d448 ?Begin@?$TArray@U?$TArray@PAUTGMMesh@@@@@@QAAPAU?$TArray@PAUTGMMesh@@@@XZ
+// FUNCTION: SHH360 0x82b6d450 ?End@?$TArray@U?$TArray@PAUTGMMesh@@@@@@QAAPAU?$TArray@PAUTGMMesh@@@@XZ
+// FUNCTION: SHH360 0x82b6d520 ??$DestroyOpt@PAU?$TArray@UTXMLWirePuzzleMeshData@@@@@detail@opt@@YAXPAU?$TArray@UTXMLWirePuzzleMeshData@@@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82b6d580 ??$DestroyOpt@PAU?$TArray@PAUTGMMesh@@@@@detail@opt@@YAXPAU?$TArray@PAUTGMMesh@@@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82b6d668 ??_GTXMLWirePuzzleWireData@@QAAPAXI@Z
+// FUNCTION: SHH360 0x82b6d6b8 ??_GTXMLWirePuzzleConnectorData@@QAAPAXI@Z
+// FUNCTION: SHH360 0x82b6d740 ??_GTXMLWirePuzzleMeshData@@QAAPAXI@Z
+// FUNCTION: SHH360 0x82b6d7c8 ?Begin@?$TArray@UTXMLWirePuzzleMeshData@@@@QBAPBUTXMLWirePuzzleMeshData@@XZ
+// FUNCTION: SHH360 0x82b6d7d0 ?End@?$TArray@UTXMLWirePuzzleMeshData@@@@QBAPBUTXMLWirePuzzleMeshData@@XZ
+// FUNCTION: SHH360 0x82b6d7f0 ?Back@?$TArray@UTXMLWirePuzzleMeshData@@@@QAAAAUTXMLWirePuzzleMeshData@@XZ
+// FUNCTION: SHH360 0x82b6d800 ?Back@?$TArray@UTXMLWirePuzzleWireData@@@@QAAAAUTXMLWirePuzzleWireData@@XZ
+// FUNCTION: SHH360 0x82b6d810 ?Back@?$TArray@UTXMLWirePuzzleConnectorData@@@@QAAAAUTXMLWirePuzzleConnectorData@@XZ
+// FUNCTION: SHH360 0x82b6d820 ?Back@?$TArray@UTXMLWirePuzzleOnOffData@@@@QAAAAUTXMLWirePuzzleOnOffData@@XZ
+// FUNCTION: SHH360 0x82b6d858 ?Begin@?$TArray@PAUTGMMesh@@@@QBAPBQAUTGMMesh@@XZ
+// FUNCTION: SHH360 0x82b6d860 ?End@?$TArray@PAUTGMMesh@@@@QBAPBQAUTGMMesh@@XZ
+// FUNCTION: SHH360 0x82b6db00 ?IsPtrType@?$type_utils@UTXMLWirePuzzleWireData@@@@SA_NXZ
+// FUNCTION: SHH360 0x82b6db08 ?IsInGlobalHeap@?$type_utils@UTXMLWirePuzzleWireData@@@@SA_NABUTXMLWirePuzzleWireData@@@Z
+// FUNCTION: SHH360 0x82b6db10 ?IsPtrType@?$type_utils@UTXMLWirePuzzleConnectorData@@@@SA_NXZ
+// FUNCTION: SHH360 0x82b6db18 ?IsInGlobalHeap@?$type_utils@UTXMLWirePuzzleConnectorData@@@@SA_NABUTXMLWirePuzzleConnectorData@@@Z
+// FUNCTION: SHH360 0x82b6db20 ?IsPtrType@?$type_utils@UTXMLWirePuzzleOnOffData@@@@SA_NXZ
+// FUNCTION: SHH360 0x82b6db28 ?IsInGlobalHeap@?$type_utils@UTXMLWirePuzzleOnOffData@@@@SA_NABUTXMLWirePuzzleOnOffData@@@Z
+// FUNCTION: SHH360 0x82b6dbb0 ??$placement_new@UTXMLWirePuzzleWireData@@U1@@@YAPAUTXMLWirePuzzleWireData@@PAXABU0@@Z
+// FUNCTION: SHH360 0x82b6dc30 ?GetRTTIName@TInstRenderData3DText@@SAPBDXZ
+// FUNCTION: SHH360 0x82b6dc50 ??1TInstRenderData3DText@@UAA@XZ
+// FUNCTION: SHH360 0x82b6dc88 ?GetRTTI@TInstRenderData3DText@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82b6ddc0 ??_ETInstRenderData3DText@@UAAPAXI@Z
+// FUNCTION: SHH360 0x82b6de20 ?GetRTTI@TPuzzleWireSwapSwitchMessage@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82b6de58 ?AMeshIsFading@IInvestigationPuzzleController@@QAA_NXZ
+// FUNCTION: SHH360 0x82b6e020 ?GetRTTI@IInvestigationPuzzle_WireSwap@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82b6e058 ?GetRTTI@IInvestigationPuzzle_WireUnhide@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82b6e190 ?GetRTTI@TWireSwapMessageUnhideWire@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82b6e9a8 ??A?$TArray@U?$TArray@UTXMLWirePuzzleMeshData@@@@@@QAAAAU?$TArray@UTXMLWirePuzzleMeshData@@@@H@Z
+// FUNCTION: SHH360 0x82b6e9b0 ??A?$TArray@UTXMLWirePuzzleWireData@@@@QAAAAUTXMLWirePuzzleWireData@@H@Z
+// FUNCTION: SHH360 0x82b6e9b8 ??A?$TArray@UTXMLWirePuzzleConnectorData@@@@QAAAAUTXMLWirePuzzleConnectorData@@H@Z
+// FUNCTION: SHH360 0x82b6e9c0 ??A?$TArray@UTXMLWirePuzzleOnOffData@@@@QAAAAUTXMLWirePuzzleOnOffData@@H@Z
+// FUNCTION: SHH360 0x82b6e9c8 ??A?$TArray@U?$TArray@PAUTGMMesh@@@@@@QAAAAU?$TArray@PAUTGMMesh@@@@H@Z
+// FUNCTION: SHH360 0x82b6e9d0 ??A?$TArray@UTXMLWirePuzzleMeshData@@@@QAAAAUTXMLWirePuzzleMeshData@@H@Z
+// FUNCTION: SHH360 0x82b6e9d8 ??A?$TArray@UTXMLWirePuzzleMeshData@@@@QBAABUTXMLWirePuzzleMeshData@@H@Z
+// FUNCTION: SHH360 0x82b6e9e0 ??C?$IInstancePtr@UIInvestigationPuzzle_WireSwap@@@@QBAPAUIInvestigationPuzzle_WireSwap@@XZ
+// FUNCTION: SHH360 0x82b6eb18 ??$Destroy@PAU?$TArray@UTXMLWirePuzzleMeshData@@@@@opt@@YAXPAU?$TArray@UTXMLWirePuzzleMeshData@@@@0@Z
+// FUNCTION: SHH360 0x82b6eb48 ??$Destroy@PAU?$TArray@PAUTGMMesh@@@@@opt@@YAXPAU?$TArray@PAUTGMMesh@@@@0@Z
+// FUNCTION: SHH360 0x82b6ebd8 ??$DestroyOpt@PAUTXMLWirePuzzleWireData@@@detail@opt@@YAXPAUTXMLWirePuzzleWireData@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82b6ec28 ??$DestroyOpt@PAUTXMLWirePuzzleConnectorData@@@detail@opt@@YAXPAUTXMLWirePuzzleConnectorData@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82b6ec90 ??$DestroyOpt@PAUTXMLWirePuzzleMeshData@@@detail@opt@@YAXPAUTXMLWirePuzzleMeshData@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82b6ee08 ??_GTXMLWirePuzzleOnOffData@@QAAPAXI@Z
+// FUNCTION: SHH360 0x82b6ef50 ??$UninitializedCopyOpt@PAUTXMLWirePuzzleWireData@@PAU1@@detail@opt@@YAXPAUTXMLWirePuzzleWireData@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82b6f0a8 ??$placement_new@UTXMLWirePuzzleConnectorData@@U1@@@YAPAUTXMLWirePuzzleConnectorData@@PAXABU0@@Z
+// FUNCTION: SHH360 0x82b6f0c0 ??$placement_new@UTXMLWirePuzzleOnOffData@@U1@@@YAPAUTXMLWirePuzzleOnOffData@@PAXABU0@@Z
+// FUNCTION: SHH360 0x82b70bd0 ??$DestroyOpt@PAUTXMLWirePuzzleOnOffData@@@detail@opt@@YAXPAUTXMLWirePuzzleOnOffData@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82b70e58 ??$UninitializedCopyOpt@PAUTXMLWirePuzzleMeshData@@PAU1@@detail@opt@@YAXPAUTXMLWirePuzzleMeshData@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82b71198 ?Reserve@?$TArray@PAUTGMMesh@@@@QAAXH@Z
+// FUNCTION: SHH360 0x82b712b8 ??$Move@PAUTXMLWirePuzzleWireData@@PAU1@@opt@@YAXPAUTXMLWirePuzzleWireData@@00@Z
+// FUNCTION: SHH360 0x82b712e8 ??$UninitializedCopyOpt@PAUTXMLWirePuzzleConnectorData@@PAU1@@detail@opt@@YAXPAUTXMLWirePuzzleConnectorData@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82b714c8 ??$UninitializedCopyOpt@PAUTXMLWirePuzzleOnOffData@@PAU1@@detail@opt@@YAXPAUTXMLWirePuzzleOnOffData@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82b721e0 ??$UninitializedCopy@PAUTXMLWirePuzzleMeshData@@PAU1@@opt@@YAXPAUTXMLWirePuzzleMeshData@@00@Z
+// FUNCTION: SHH360 0x82b72210 ??$Move@PAUTXMLWirePuzzleMeshData@@PAU1@@opt@@YAXPAUTXMLWirePuzzleMeshData@@00@Z
+// FUNCTION: SHH360 0x82b725a8 ??$Move@PAUTXMLWirePuzzleConnectorData@@PAU1@@opt@@YAXPAUTXMLWirePuzzleConnectorData@@00@Z
+// FUNCTION: SHH360 0x82b72628 ??$Move@PAUTXMLWirePuzzleOnOffData@@PAU1@@opt@@YAXPAUTXMLWirePuzzleOnOffData@@00@Z
+// FUNCTION: SHH360 0x82b73098 ?Reserve@?$TArray@UTXMLWirePuzzleWireData@@@@QAAXH@Z
+// FUNCTION: SHH360 0x82b73db0 ?Reserve@?$TArray@UTXMLWirePuzzleMeshData@@@@QAAXH@Z
+// FUNCTION: SHH360 0x82b73dc8 ?AddAndGet@?$TArray@UTXMLWirePuzzleWireData@@@@QAAAAUTXMLWirePuzzleWireData@@ABU2@@Z
+// FUNCTION: SHH360 0x82b73ed8 ?Reserve@?$TArray@UTXMLWirePuzzleConnectorData@@@@QAAXH@Z
+// FUNCTION: SHH360 0x82b73f98 ?Reserve@?$TArray@UTXMLWirePuzzleOnOffData@@@@QAAXH@Z
+// FUNCTION: SHH360 0x82b74980 ?AddAndGet@?$TArray@UTXMLWirePuzzleMeshData@@@@QAAAAUTXMLWirePuzzleMeshData@@ABU2@@Z
+// FUNCTION: SHH360 0x82b749c0 ?AddAndGet@?$TArray@UTXMLWirePuzzleConnectorData@@@@QAAAAUTXMLWirePuzzleConnectorData@@ABU2@@Z
+// FUNCTION: SHH360 0x82b74a00 ?AddAndGet@?$TArray@UTXMLWirePuzzleOnOffData@@@@QAAAAUTXMLWirePuzzleOnOffData@@ABU2@@Z
+// FUNCTION: SHH360 0x82b74b10 ??$placement_new@U?$TArray@PAUTGMMesh@@@@U1@@@YAPAU?$TArray@PAUTGMMesh@@@@PAXABU0@@Z
+// FUNCTION: SHH360 0x82b75108 ??$XML_SerializationDelegate@UTXMLWirePuzzleMeshData@@@@YAXAAUTXMLWirePuzzleMeshData@@AAUTXMLPropertyFormatter@@@Z
+// FUNCTION: SHH360 0x82b75168 ??$XML_SerializationDelegate@UTXMLWirePuzzleWireData@@@@YAXAAUTXMLWirePuzzleWireData@@AAUTXMLPropertyFormatter@@@Z
+// FUNCTION: SHH360 0x82b75170 ??$XML_SerializationDelegate@UTXMLWirePuzzleConnectorData@@@@YAXAAUTXMLWirePuzzleConnectorData@@AAUTXMLPropertyFormatter@@@Z
+// FUNCTION: SHH360 0x82b751d8 ??$XML_SerializationDelegate@UTXMLWirePuzzleOnOffData@@@@YAXAAUTXMLWirePuzzleOnOffData@@AAUTXMLPropertyFormatter@@@Z
+// FUNCTION: SHH360 0x82b751e0 ??$UninitializedCopyOpt@PAU?$TArray@PAUTGMMesh@@@@PAU1@@detail@opt@@YAXPAU?$TArray@PAUTGMMesh@@@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82b75298 ??$MoveOpt@PAU?$TArray@PAUTGMMesh@@@@PAU1@@detail@opt@@YAXPAU?$TArray@PAUTGMMesh@@@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82b76218 ??$XML_ElementList@UTXMLWirePuzzleMeshData@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTXMLWirePuzzleMeshData@@@@H@Z
+// FUNCTION: SHH360 0x82b76760 ??$XML_ElementList@UTXMLWirePuzzleWireData@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTXMLWirePuzzleWireData@@@@H@Z
+// FUNCTION: SHH360 0x82b76e10 ??$XML_ElementList@UTXMLWirePuzzleConnectorData@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTXMLWirePuzzleConnectorData@@@@H@Z
+// FUNCTION: SHH360 0x82b77410 ??$XML_ElementList@UTXMLWirePuzzleOnOffData@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTXMLWirePuzzleOnOffData@@@@H@Z
+// FUNCTION: SHH360 0x82b774e8 ??$XML_Element@UTXMLWirePuzzleOnOffData@@@TXMLPropertyTextStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTXMLWirePuzzleOnOffData@@11@Z
+// FUNCTION: SHH360 0x82b77540 ??$XML_Element@UTXMLWirePuzzleOnOffData@@@TXMLPropertyBinaryStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTXMLWirePuzzleOnOffData@@11@Z
+// FUNCTION: SHH360 0x82b776f8 ??$XML_Element@UTXMLWirePuzzleOnOffData@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTXMLWirePuzzleOnOffData@@11@Z
+// FUNCTION: SHH360 0x82b77800 ??$placement_new@U?$TArray@UTXMLWirePuzzleMeshData@@@@U1@@@YAPAU?$TArray@UTXMLWirePuzzleMeshData@@@@PAXABU0@@Z
+// FUNCTION: SHH360 0x82b77d88 ??$UninitializedCopyOpt@PAU?$TArray@UTXMLWirePuzzleMeshData@@@@PAU1@@detail@opt@@YAXPAU?$TArray@UTXMLWirePuzzleMeshData@@@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82b77e48 ??$MoveOpt@PAU?$TArray@UTXMLWirePuzzleMeshData@@@@PAU1@@detail@opt@@YAXPAU?$TArray@UTXMLWirePuzzleMeshData@@@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82b73a20 ?SlayEd_QueryDrawInfo@IInvestigationPuzzle_WireUnhide@@QAAXAAU?$TArray@PAUTInstRenderData@@@@@Z

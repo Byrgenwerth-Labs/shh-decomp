@@ -475,3 +475,9 @@ void TCamComAnimatedCamera::AnimatedCamera_ExecuteTransition(int slot, ICharacte
 // FUNCTION: SHH 0x10471ae0 ?Interpolate@TGO@@SA?AUTVector@@ABU2@0M@Z // FUNCTION: SHH360 0x824c3c88
 // FUNCTION: SHH 0x10471b50 ??0TCamComAnimatedCameraState@@QAE@XZ // FUNCTION: SHH360 0x824c3ae8
 // FUNCTION: SHH 0x10471cc0 ??0TCameraPlaying@@QAE@XZ // FUNCTION: SHH360 0x824c3a98
+
+// FUNCTION: SHH360 0x824c3738 ??0TInterpTime@@QAA@XZ
+// FUNCTION: SHH360 0x824c3758 ?Set@TInterpTime@@QAAXW4TINTERPTYPE@@M@Z
+// FUNCTION: SHH360 0x824c3770 ?GetTime@TAnimFrameManager@scripting@@QBAMXZ
+// FUNCTION: SHH360 0x824c37d0 ?GetRTTIName@TCameraControlComponentBase@@SAPBDXZ
+// FUNCTION: SHH360 0x824c39c8 ?GetRTTI@TCameraControlComponentBase@@SA?AUTTypeInfoPrim@@XZ

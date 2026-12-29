@@ -24,12 +24,12 @@ const char* _UI::TUIControllerPopupMessageTrigger::XML_GetInstName() const // FU
 }
 
 // FUNCTION: SHH 0x10db87b0 ??_ETUIControllerPopupMessageTrigger@_UI@@UAEPAXI@Z // FUNCTION: SHH360 0x82adbe98
-
+#ifndef _XBOX
 void _UI::TUIPopupMessageScript::OnMapUnload() // FUNCTION: SHH 0x10db6860
 {
 	ClearOutAllPopups();
 }
-
+#endif
 #include "SHV_Main.h"
 #include "SHV_ISilentHillGuiManager.h"
 #include "SHV_UIScript.h"
@@ -565,3 +565,27 @@ template void TArray<TPopupMessageData*>::Expand(int);
 template void TArray<TPopupMessageData*>::MoveToNewBuffer();
 template void TArray<TPopupMessageData*>::SetAllocLength(int);
 template TPopupMessageData** TArray<TPopupMessageData*>::Allocate(int);
+
+// FUNCTION: SHH360 0x82adb7a0 ?SetTimeUntilNextScane@TUIControllerInputListener@_UI@@SAXM@Z
+// FUNCTION: SHH360 0x82adb7b0 ?GetCurrentPopupMessage@TUIPopupMessageScript@_UI@@QBAPAUTPopupMessageData@@XZ
+// FUNCTION: SHH360 0x82adb8d0 ?GetRTTIName@TUIControllerPopupMessageTrigger@_UI@@SAPBDXZ
+// FUNCTION: SHH360 0x82adbab8 ?Length@?$TArray@PAUTPopupMessageData@@@@QBAHXZ
+// FUNCTION: SHH360 0x82adbac0 ?IsPtrType@?$type_utils@PAUTPopupMessageData@@@@SA_NXZ
+// FUNCTION: SHH360 0x82adbac8 ?IsInGlobalHeap@?$type_utils@PAUTPopupMessageData@@@@SA_NPBUTPopupMessageData@@@Z
+// FUNCTION: SHH360 0x82adbad0 ?Begin@?$TArray@PAUTPopupMessageData@@@@QAAPAPAUTPopupMessageData@@XZ
+// FUNCTION: SHH360 0x82adbad8 ?End@?$TArray@PAUTPopupMessageData@@@@QAAPAPAUTPopupMessageData@@XZ
+// FUNCTION: SHH360 0x82adbc00 ?Capacity@?$TArray@PAUTPopupMessageData@@@@QBAHXZ
+// FUNCTION: SHH360 0x82adbc30 ??$DestroyOpt@PAPAUTPopupMessageData@@@detail@opt@@YAXPAPAUTPopupMessageData@@0U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82adbc38 ??$MoveBackwardsOpt@PAUTPopupMessageData@@@detail@opt@@YAXPAPAUTPopupMessageData@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82adbc60 ??$UninitializedCopyOpt@PAPAUTPopupMessageData@@PAPAU1@@detail@opt@@YAXPAPAUTPopupMessageData@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82adbc88 ??$MoveOpt@PAUTPopupMessageData@@@detail@opt@@YAXPAPAUTPopupMessageData@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82adbca8 ?GetRTTI@TUIControllerPopupMessageTrigger@_UI@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82adbe10 ??_GTPopupMessageData@@QAAPAXI@Z
+// FUNCTION: SHH360 0x82adbf98 ??A?$TArray@PAUTPopupMessageData@@@@QAAAAPAUTPopupMessageData@@H@Z
+// FUNCTION: SHH360 0x82adbfa0 ??A?$TArray@PAUTPopupMessageData@@@@QBAABQAUTPopupMessageData@@H@Z
+// FUNCTION: SHH360 0x82adbfa8 ??$Destroy@PAPAUTPopupMessageData@@@opt@@YAXPAPAUTPopupMessageData@@0@Z
+// FUNCTION: SHH360 0x82adbfb0 ??$MoveBackwards@PAPAUTPopupMessageData@@PAPAU1@@opt@@YAXPAPAUTPopupMessageData@@00@Z
+// FUNCTION: SHH360 0x82adbfd8 ??$UninitializedCopy@PAPAUTPopupMessageData@@PAPAU1@@opt@@YAXPAPAUTPopupMessageData@@00@Z
+// FUNCTION: SHH360 0x82adc000 ??$Move@PAPAUTPopupMessageData@@PAPAU1@@opt@@YAXPAPAUTPopupMessageData@@00@Z
+// FUNCTION: SHH360 0x82add328 ?GetRTTIName@TUIPopupMessageScript@_UI@@SAPBDXZ
+// FUNCTION: SHH360 0x82add348 ?GetRTTI@TUIPopupMessageScript@_UI@@SA?AUTTypeInfoPrim@@XZ

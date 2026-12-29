@@ -126,3 +126,11 @@ ICharacter* ITeleportTarget::GetCharacter() const // FUNCTION: SHH 0x103816a0 //
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x10381be0 ??_GITeleportTarget@@UAEPAXI@Z // FUNCTION: SHH360 0x82424330
 // FUNCTION: SHH 0x10381f70 ??_G?$TScriptDefTemplate@UITeleportTarget@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82423e38
+
+// FUNCTION: SHH360 0x82423c88 ?PlayingCinematic@IObject@@QBA_NXZ
+// FUNCTION: SHH360 0x82423c90 ??1?$TScriptDefTemplate@UITeleportTarget@@@@UAA@XZ
+// FUNCTION: SHH360 0x82423d08 ??0?$TScriptDefTemplate@UITeleportTarget@@@@QAA@PBD0IH@Z
+// FUNCTION: SHH360 0x82423d50 ?GetRTTIName@ITeleportTarget@@SAPBDXZ
+// FUNCTION: SHH360 0x82423e88 ?GetRTTI@ITeleportTarget@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82424390 ??$rtti_cast@UICharacter@@UIObject@@@@YAPAUICharacter@@AAU?$IInstancePtr@UIObject@@@@@Z
+// FUNCTION: SHH360 0x82424408 ??$rtti_cast@UIPointSpawnPlayer@@UIObject@@@@YAPAUIPointSpawnPlayer@@AAU?$IInstancePtr@UIObject@@@@@Z

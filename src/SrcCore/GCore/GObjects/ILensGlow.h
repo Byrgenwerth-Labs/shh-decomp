@@ -73,11 +73,18 @@ public:
 	virtual bool Init();
 	virtual bool Init_Pool(TFXParticleBasic*& pPool, int nCount);
 	virtual void Prop_Serialize();
+#ifdef _XBOX
+	void SlayEd_Init();
+	void SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList);
+#else
 	virtual void SlayEd_Init();
 	virtual void SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList);
+#endif
 	virtual void Tick(const TGTickParams& params);
 	virtual void RenderSetup(const TGTickParams& params);
+#ifndef _XBOX
 	virtual void Singleton_OnMapEvent(const char* pszMapName, EMapEvent mapEvent, unsigned int flags);
+#endif
 
 	TGlow& GetGlow();
 	float GetDistance();
