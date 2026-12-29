@@ -25,7 +25,9 @@ struct TInputDeviceXboxController : public TInputDevice_Xbox
 {
 protected:
 	XINPUT_VIBRATION m_vibrationInfo;
+#ifndef _XBOX
 	unsigned long m_dwSubType; // PC controller subtype from XInputGetCapabilities.
+#endif
 
 public:
 	TInputDeviceXboxController(unsigned char bDevID, unsigned long dwPort, TIF_Input_Implement* lpInput);
@@ -43,7 +45,11 @@ struct TXNAControllerManager
 {
 	TXNAControllerManager();
 	virtual ~TXNAControllerManager();
+#ifdef _XBOX
+	void Init(TArray<TInputDevice*>& devices, TIF_Input* lpInput);
+#else
 	bool Init(TArray<TInputDevice*>& devices, TIF_Input* lpInput);
+#endif
 	void HandleDeviceChanges(TArray<TInputDevice*>& devices, TIF_Input* lpInput, void (*callback)(INPUT_DEVICE, unsigned char, bool));
 	void PreAllocateDevices(TArray<TInputDevice*>& devices);
 

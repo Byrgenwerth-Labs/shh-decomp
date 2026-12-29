@@ -17,7 +17,7 @@ protected:
 
 public:
 
-	TCircularQueue() // FUNCTION: SHH 0x10f4c930 // STUB: SHH360 0x829dea20
+	TCircularQueue() // FUNCTION: SHH 0x10f4c930 // FUNCTION: SHH360 0x829dea20
 		: m_ulHead(0), m_ulTail(0), m_ulSize(Size), m_ulItemCount(0)
 	{
 		MemSet(m_rgData, 0, sizeof(m_rgData));
@@ -45,7 +45,7 @@ public:
 
 
 
-	void Add(const T& data) // FUNCTION: SHH 0x10f4c5d0 // STUB: SHH360 0x829dea78
+	void Add(const T& data) // FUNCTION: SHH 0x10f4c5d0 // FUNCTION: SHH360 0x829dea78
 	{
 
 		m_rgData[m_ulTail] = data;
@@ -64,12 +64,12 @@ public:
 		}
 	}
 
-	unsigned int GetItemCount()
+	unsigned int GetItemCount() // FUNCTION: SHH360 0x829deaf8
 	{
 		return m_ulItemCount;
 	}
 
-	void Clear(bool fReset)
+	void Clear(bool fReset) // FUNCTION: SHH360 0x829deb00
 	{
 		m_ulHead = 0;
 		m_ulTail = 0;
@@ -80,7 +80,7 @@ public:
 
 
 
-	T& operator[](int lIndex) // FUNCTION: SHH 0x10f4c680 // STUB: SHH360 0x829deb38
+	T& operator[](int lIndex) // FUNCTION: SHH 0x10f4c680 // STUB: SHH360 0x829deb38 // The assert expects the relative ..\..\standard\circularqueue.h include path.
 	{
 		ASSERT(lIndex < (Slong)m_ulSize && lIndex > -(Slong)m_ulSize);
 

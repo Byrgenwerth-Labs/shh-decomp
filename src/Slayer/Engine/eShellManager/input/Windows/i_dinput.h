@@ -9,14 +9,23 @@
 
 struct TIF_Input_Implement : public TIF_Input
 {
+#ifdef _XBOX
+protected:
+	bool m_bIsKeyboardOn;
+#else
 	friend void L_RemapControllers(TIF_Input_Implement* lpInput);
 protected:
+#endif
 	TXNAControllerManager m_XNAControllerManager;
+#ifdef _XBOX
+	void HandleDeviceChanges();
+#else
 	unsigned short m_nControllers;
 
 	bool InitKeyboard();
 	bool InitMouse();
 	bool InitControllers();
+#endif
 	void UpdateDebugKeys();
 
 public:
@@ -28,6 +37,10 @@ public:
 	virtual bool SetMotorSpeed(INPUT_DEVICE device, unsigned char bDevID, float rMotor1, float rMotor2);
 #ifndef _XBOX
 	bool CreateController(const DIDEVICEINSTANCEA* lpddi);
+#else
+	virtual void GetControllerChanges(unsigned int* lpulInsertions, unsigned int* lpulRemovals);
+	virtual void GetControllerState(unsigned int* lpulState);
+	static void PreInit();
 #endif
 };
 
@@ -49,17 +62,32 @@ public:
 	GUID GetInstanceGUID() { return m_guidInstance; }
 	void SetInstanceGUID(GUID guid) { m_guidInstance = guid; }
 };
+#endif
 
-struct TInputDeviceKeyboard : public TInputDevice_DI
+struct TInputDeviceKeyboard
+#ifdef _XBOX
+	: public TInputDevice_Xbox
+{
+protected:
+	unsigned char m_rgcState[MAX_NUM_KEYS];
+
+public:
+	TInputDeviceKeyboard(unsigned char bDevID, unsigned long dwPort, TIF_Input_Implement* lpInput);
+#else
+	: public TInputDevice_DI
 {
 public:
 	TInputDeviceKeyboard(unsigned char bDevID, TIF_Input_Implement* lpInput, IDirectInputDevice8A* lpdid);
+#endif
 	virtual bool Poll();
 	virtual void UpdateState(TInputFrame* lpFrame);
 	virtual TObjectState* GetObjectState(INPUT_OBJECT object, unsigned int ulIdentifier);
+#ifndef _XBOX
 	virtual bool CanUnblock(TInputData& data);
+#endif
 };
 
+#ifndef _XBOX
 struct TInputDeviceMouse : public TInputDevice_DI
 {
 public:

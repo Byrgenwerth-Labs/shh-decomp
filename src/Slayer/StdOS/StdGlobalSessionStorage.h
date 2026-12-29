@@ -107,26 +107,26 @@ private:
 
 
 
-
-
-
-
-
 struct TSaveGameHeader
 {
 	virtual bool Serialize(TArchive&) = 0;
 	void ReadFromDataBuffer(const unsigned char* headerData, int headerSize);
 };
 
+#ifdef _XBOX
+inline TSessionPreview::TSessionPreview(const char* fileName, const unsigned short* displayName, int displayNameLength, int deviceId, TSessionDateTime& dateTime, const unsigned char* headerData) // FUNCTION: SHH360 0x82c56588
+{
+	m_deviceId = deviceId;
+	m_dateTime = dateTime;
 
+	ASSERTMSG(StrLen(fileName) <= MAX_FILE_NAME_LENGTH, TString("Attempting to create a file name too long in lenght"));
+	StrCpy(m_fileName, fileName);
 
-
-
-
-
-
-
-
+	ASSERTMSG(displayNameLength <= MAX_DISPLAY_NAME_LENGTH, TString("Attempting to create a display name too long in length."));
+	MemCpy(m_displayName, displayName, displayNameLength * sizeof(unsigned short));
+	MemCpy(m_headerData, headerData, sizeof(m_headerData));
+}
+#endif
 inline TSessionPreview::TSessionPreview(const char* fileName, const char* displayName, int deviceId, TSessionDateTime& dateTime, const unsigned char* headerData) // FUNCTION: SHH 0x10c143b0
 {
 	m_deviceId = deviceId;

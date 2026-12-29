@@ -2,10 +2,15 @@
 #define INPUT_H
 
 #include "../../../Standard/StdAssert.h"
+#ifdef _XBOX
+#include "StdDynArray.hpp"
+#else
 #include "../../../Standard/StdDynArray.hpp"
+#endif
 #include "../../../Standard/StdSimple.h"
 enum { MAX_INPUT_FRAMES = 60 };
 enum { MAX_NUM_KEYS = 256 };
+
 typedef unsigned char INPUT_DEVICE;
 enum
 {
@@ -15,6 +20,7 @@ enum
 	INPUT_DEVICE_CONTROLLER = 2,
 	INPUT_DEVICE_COUNT = 3
 };
+
 #ifdef _XBOX
 enum INPUT_OBJECT
 {
@@ -32,9 +38,16 @@ enum
 };
 enum
 {
+#ifdef _XBOX
+	CONTROLLER_AXES = 7,
+	CONTROLLER_BUTTONS = 19,
+	MAX_CONTROLLER_BUTTONS = CONTROLLER_AXES + CONTROLLER_BUTTONS
+#else
 	CONTROLLER_AXES = 6,
 	CONTROLLER_BUTTONS = 32
+#endif
 };
+
 struct __declspec(align(16)) TInputData
 {
 	union
@@ -47,7 +60,11 @@ struct __declspec(align(16)) TInputData
 			unsigned char m_rJoyRX;
 			unsigned char m_rJoyRY;
 			unsigned char m_rJoyRZ;
+#ifdef _XBOX
+			unsigned char m_rgrButtons[MAX_CONTROLLER_BUTTONS];
+#else
 			unsigned char m_rgrButtons[CONTROLLER_BUTTONS];
+#endif
 		} CONTROLLER;
 		struct
 		{
@@ -65,6 +82,10 @@ struct __declspec(align(16)) TInputData
 	void ClearController();
 	static unsigned char MapFloat(float f);
 	static float MapChar(unsigned char c);
+#ifdef _XBOX
+	float GetButtonValue(int index) const;
+	void SetButtonValue(int index, float value) { CONTROLLER.m_rgrButtons[index] = static_cast<unsigned char>(value * 255.0f); }
+#endif
 	float GetControllerButtonValue(int index) const;
 	bool IsMouseButtonDown(int index) const; // Name inferred from IsKeyDown and TCommandManager::IsAnyMouseButtonDown.
 	bool IsKeyDown(const unsigned char keyID) const
@@ -88,7 +109,6 @@ struct TObjectState
 	int m_lOn;
 	int m_lOff;
 	float m_rValue;
-
 	TObjectState() : m_lOn(0), m_lOff(0), m_rValue(0.0f) {}
 	void Update(float rValue);
 	void Update(bool fOn);
@@ -136,6 +156,15 @@ struct TIF_Input : public TIF_Standard
 	}
 	int DebugKeyState(unsigned int key);
 };
+#ifdef _XBOX
+inline unsigned char TInputData::MapFloat(float f) // FUNCTION: SHH360 0x829dc8d8
+{
+	ASSERTMSG(f >= -1.0f && f <= 1.0f, TString("Joystick mapping (%.3f) out of range!\n", f));
+
+	static const float half = 254.0f / 2; // R36: retail maps to 0..254 (127.0f), as MapChar divides by 254
+	return static_cast<unsigned char>(f * half + half);
+}
+#endif
 struct __declspec(align(16)) TInputDevice
 {
 protected:
@@ -169,7 +198,15 @@ public:
 	void SetSaturationZone(float value) { m_fSaturationZone = value; }
 };
 
-inline void TInputData::ClearController() // FUNCTION: SHH 0x10f450b0 // STUB: SHH360 0x829da7b8
+#ifdef _XBOX
+inline float TInputData::GetButtonValue(int index) const
+{
+	ASSERTMSG(index<MAX_CONTROLLER_BUTTONS && index>=0, TString("Controller buttong access, index out of range!"));
+	return CONTROLLER.m_rgrButtons[index] * (1.0f / 255.0f);
+}
+#endif
+
+inline void TInputData::ClearController() // FUNCTION: SHH 0x10f450b0 // FUNCTION: SHH360 0x829da7b8
 {
 	MemSet(this, 0, sizeof(*this));
 	CONTROLLER.m_rJoyLX = 127;
@@ -190,7 +227,22 @@ inline void TInputData::Clear()
 	MemSet(this, 0, sizeof(*this));
 }
 
-inline void TObjectState::Update(bool fOn)
+
+#ifdef _XBOX
+inline void TInputData::SetKeyState(const unsigned char keyID, const bool onOff) // STUB: SHH360 0x829de710 // The assert expects the relative input\input.h include path.
+{
+	unsigned short byteIndex = keyID >> 3;
+	unsigned short bitIndex = keyID & 7;
+	ASSERTMSG(byteIndex<MAX_NUM_KEYS/8 && byteIndex>=0, TString("Controller buttong access, index out of range!")); // Preserve the original diagnostic spelling.
+
+	if (onOff)
+		KEYBOARD.m_rgcKeys[byteIndex] |= 1 << bitIndex;
+	else
+		KEYBOARD.m_rgcKeys[byteIndex] &= ~(1 << bitIndex);
+}
+#endif
+
+inline void TObjectState::Update(bool fOn) // FUNCTION: SHH360 0x829de7e8
 {
 	if (fOn)
 	{
@@ -275,67 +327,15 @@ inline bool TInputData::IsMouseButtonDown(int index) const
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-inline unsigned char TInputData::MapFloat(float f) // FUNCTION: SHH 0x10f47cc0 // STUB: SHH360 0x829dc8d8
+#ifndef _XBOX
+inline unsigned char TInputData::MapFloat(float f) // FUNCTION: SHH 0x10f47cc0
 {
 	ASSERTMSG(f >= -1.0f && f <= 1.0f, TString("Joystick mapping (%.3f) out of range!\n", f));
 
 	static const float half = 254.0f / 2; // R36: retail maps to 0..254 (127.0f), as MapChar divides by 254
 	return static_cast<unsigned char>(f * half + half);
 }
-
+#endif
 inline float TInputData::MapChar(unsigned char c)
 {
 	static const float DIV_255 = 1.0f / 254.0f; // R36: retail divides by 254 despite the name (0x3b810204)
@@ -405,8 +405,8 @@ inline int TIF_Input::DebugKeyState(unsigned int key)
 		return pState->m_lOn;
 	return 0;
 }
-
-inline void TInputData::SetKeyState(const unsigned char keyID, const bool onOff) // FUNCTION: SHH 0x10f4c3b0 // STUB: SHH360 0x829de710
+#ifndef _XBOX
+inline void TInputData::SetKeyState(const unsigned char keyID, const bool onOff) // FUNCTION: SHH 0x10f4c3b0
 {
 	unsigned short byteIndex = keyID >> 3;
 	unsigned short bitIndex = keyID & 7;
@@ -417,7 +417,7 @@ inline void TInputData::SetKeyState(const unsigned char keyID, const bool onOff)
 	else
 		KEYBOARD.m_rgcKeys[byteIndex] &= ~(1 << bitIndex);
 }
-
+#endif
 
 
 inline TInputDevice* TIF_Input::GetDevice(INPUT_DEVICE device, unsigned char bDevID) // FUNCTION: SHH 0x101138f0
@@ -436,4 +436,3 @@ enum INPUT_DEVID
 };
 
 #endif
-
