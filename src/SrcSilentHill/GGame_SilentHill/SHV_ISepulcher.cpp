@@ -9,17 +9,17 @@
 #include "AI.h"
 #include "../../SrcCore/GCore/IInstancePtr.hpp"
 #include "StdDynArray.hpp"
+#ifdef _XBOX
+#include "StdBitField.h"
+#endif
 
 #include "IParticleSynthEffect.h"
 struct TRTTI;
-
-
 #include "../../SrcCore/GCore/GObjects/GameCharState.h"
 #include "../../SrcCore/GCore/GObjects/CharScriptImplement.h"
 #include "../../SrcCore/GScriptCore/ScriptCharacter.h"
 #include "../../SrcCore/GCore/GObjects/GAttackCollision.h"
 #include "../../SrcCore/GScriptCore/ScriptAPIDefs.h"
-
 
 
 
@@ -92,7 +92,7 @@ void ISepulcher::Prop_Serialize() // FUNCTION: SHH 0x10cd7590 // FUNCTION: SHH36
 
 
 
-void ISepulcher::Tick(const TGTickParams& params) // FUNCTION: SHH 0x10cd76c0 // STUB: SHH360 0x82a3fe60
+void ISepulcher::Tick(const TGTickParams& params) // FUNCTION: SHH 0x10cd76c0 // FUNCTION: SHH360 0x82a3fe60
 {
 	ICharacterSilentHill::Tick(params);
 

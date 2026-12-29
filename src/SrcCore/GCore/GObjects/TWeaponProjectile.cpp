@@ -11,6 +11,9 @@
 #include "InstanceManager.h"
 #include "IBreakable.h"
 #include "ICharacter.h"
+#ifdef _XBOX
+#include "StdBitField.h"
+#endif
 #undef GetObject
 #include "GO.h"
 // include: c:\slayer\pc\slayer\stdglobal
@@ -20,11 +23,9 @@
 #include "TFXStripTracer.h"
 #include "IFXHandleManager.h"
 #include "../../../Slayer/StdGlobal/StdGlobalParticleEvents.h"
-
 static const double DEGREES_TO_RADIANS = 0.017453292f;
 // GLOBAL: SHH 0x118e4eec
 const char* ExplosionTriggerTypeStrings[3] = { "contact", "timer", "proximity" };
-
 #include "IWeapon.h"
 #include "IProjectileManager.h"
 #include "GAttackCollision.h"
@@ -52,7 +53,6 @@ const char* ExplosionTriggerTypeStrings[3] = { "contact", "timer", "proximity" }
 #include "GameDecalManager.h"
 #include "../../GHavokPhysics/HavokRigidBodyApi.h"
 #include "../../GHavokPhysics/HavokCharacterProxyApi.h"
-
 
 
 
@@ -421,7 +421,7 @@ void TWeaponProjectile::Event_Touch(const TEventParams_Touch& params) // FUNCTIO
 
 
 
-void TWeaponProjectile::ExecuteHitCharacter(ICharacter* pCharacter, TRegisterCapsule* pCapsule, const char* pUseLabel) // FUNCTION: SHH 0x104c3bc0 // STUB: SHH360 0x824fed28
+void TWeaponProjectile::ExecuteHitCharacter(ICharacter* pCharacter, TRegisterCapsule* pCapsule, const char* pUseLabel) // FUNCTION: SHH 0x104c3bc0 // FUNCTION: SHH360 0x824fed28
 {
 	TAttackCollision data;
 

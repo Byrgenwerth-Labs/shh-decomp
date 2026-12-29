@@ -8,6 +8,9 @@
 #include "StdAssert.h"
 #include "StdMem_Track.h"
 #include "StdRTTI.h"
+#ifdef _XBOX
+#include "StdBitField.h"
+#endif
 // include: c:\slayer\PC\SrcCore\GHavokPhysics
 #include "CharScriptImplement.h"
 #include "StdTimer.h"
@@ -31,9 +34,6 @@
 #include "../../../Slayer/StdGlobal/EGInterface.h"
 #include "../../../Slayer/StdGlobal/StdGlobalParams.h"
 #include "GCoreReal.h"
-
-
-
 
 
 
@@ -749,7 +749,7 @@ void ICharacter::Event_Bump(const TEventParams_Bump& params, TEventOutput_Bump& 
 
 }
 
-void ICharacter::Event_BumpObject(const TEventParams_Bump& params, TEventOutput_Bump& output) // FUNCTION: SHH 0x10569190 // STUB: SHH360 0x8256dc68
+void ICharacter::Event_BumpObject(const TEventParams_Bump& params, TEventOutput_Bump& output) // FUNCTION: SHH 0x10569190 // FUNCTION: SHH360 0x8256dc68
 {
 	TGDamage damage;
 	damage.pObject = params.m_pTouched;
@@ -766,7 +766,7 @@ void ICharacter::Event_BumpObject(const TEventParams_Bump& params, TEventOutput_
 	bool bKnockdown = pState->IsCurCategory(2) && !pState->IsCurCategory(4);
 	if (m_lastReactionPowerLevel >= 3 && bKnockdown)
 	{
-		damage.damage += static_cast<float>(m_lastReactionPowerLevel) * 20.0;
+		damage.damage += static_cast<float>(m_lastReactionPowerLevel) * GCORE_REAL(20.0);
 	}
 	else
 	{
@@ -775,14 +775,14 @@ void ICharacter::Event_BumpObject(const TEventParams_Bump& params, TEventOutput_
 		bool bCat17 = pState->IsCurCategory(17);
 		bool bCat14 = pState->IsCurCategory(14);
 		if (bCat9 && (bKnockdown || bCat18))
-			damage.damage += 70.0;
+			damage.damage += GCORE_REAL(70.0);
 		else if (bKnockdown && (bCat17 || bCat14))
-			damage.damage += 50.0;
+			damage.damage += GCORE_REAL(50.0);
 		else if (bKnockdown && bCat18)
-			damage.damage += 30.0;
+			damage.damage += GCORE_REAL(30.0);
 	}
 
-	if (damage.damage >= 1.0)
+	if (damage.damage >= GCORE_REAL(1.0))
 	{
 		if (TGO::Object_Damage(params.m_pTouched, damage))
 			output.m_ignoreCollision = true;
@@ -865,7 +865,7 @@ bool ICharacter::Phys_GetAABB(TBoundBox& bound) const // FUNCTION: SHH 0x1056980
 }
 
 
-void ICharacter::Event_WallSplat(const TEventParams_Bump& params, TEventOutput_Bump& output, float distanceToWall) // FUNCTION: SHH 0x10569820 // MATCH-PENDING: R17, six code-free statements (lines 907-912) at X360 _d lines 905-914 (no code there; owner ruling 2026-12-11) // STUB: SHH360 0x8256b8c0
+void ICharacter::Event_WallSplat(const TEventParams_Bump& params, TEventOutput_Bump& output, float distanceToWall) // FUNCTION: SHH 0x10569820 // MATCH-PENDING: R17, six code-free statements (lines 907-912) at X360 _d lines 905-914 (no code there; owner ruling 2026-12-11) // FUNCTION: SHH360 0x8256b8c0
 {
 
 
@@ -902,14 +902,14 @@ void ICharacter::Event_WallSplat(const TEventParams_Bump& params, TEventOutput_B
 		wallPlane.PointOnPlane(charWallPoint, Mtx_GetWorld().rl);
 
 
-
-
+#ifndef _XBOX
 		if (0) {}
 		if (0) {}
 		if (0) {}
 		if (0) {}
 		if (0) {}
 		if (0) {}
+#endif
 		TVector wallUp(0.0f, 1.0f, 0.0f);
 
 		TVector wallRight = params.m_normal % wallUp;

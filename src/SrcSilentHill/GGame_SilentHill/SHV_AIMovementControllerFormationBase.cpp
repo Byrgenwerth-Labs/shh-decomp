@@ -10,14 +10,14 @@
 #include "../../SrcCore/GScriptCore/ScriptCharacter.h"
 #include "ICharacter.h"
 #include "../../Slayer/Engine/eGraphics/Helpers/Rnd3DPrim.h"
+#ifdef _XBOX
+#include "PC/StdMathMatrix_pc.hpp"
+#endif
 
 // GLOBAL: SHH 0x11debf00
 TAIMovementControllerFormationBase::TSortRef_DotToAlignment TAIMovementControllerFormationBase::s_sortRef_DotToAlignment;
-
 // GLOBAL: SHH 0x11debf10
 TAIMovementControllerFormationBase::TSortRef_NearestToPoint TAIMovementControllerFormationBase::s_sortRef_NearestToPoint;
-
-
 
 
 
@@ -696,7 +696,7 @@ unsigned int TAIMovementControllerFormationBase::EvaluateAsLeader(TAISquad* pSqu
 
 
 
-bool TAIMovementControllerFormationBase::SectorIsBehindMember(unsigned int hLeader, short iSectorIndex, TAI* pAI) // FUNCTION: SHH 0x10e08dd0 // STUB: SHH360 0x82b152e8
+bool TAIMovementControllerFormationBase::SectorIsBehindMember(unsigned int hLeader, short iSectorIndex, TAI* pAI) // FUNCTION: SHH 0x10e08dd0 // FUNCTION: SHH360 0x82b152e8
 {
 	TFormationSector& sector = m_dFormationSectors.At(iSectorIndex);
 	TVector vSectorCenter = GetSectorWorldPosition(hLeader, iSectorIndex, Center_Top);
@@ -851,13 +851,13 @@ bool TAIMovementControllerFormationBase::VerifyBestLeader(TAI* pAI) // FUNCTION:
 	m_hFormationLeader = TAITools::GetAIObjectID(pAI);
 	return true;
 }
-TVector TAIMovementControllerFormationBase::FormationLocalToWorld(unsigned int hRelativeTo, const TVector& vLocal) const // FUNCTION: SHH 0x10e09510 // STUB: SHH360 0x82b13dd8
+TVector TAIMovementControllerFormationBase::FormationLocalToWorld(unsigned int hRelativeTo, const TVector& vLocal) const // FUNCTION: SHH 0x10e09510 // FUNCTION: SHH360 0x82b13dd8
 {
 	const TMatrix4& mtx = GetFormationAlignmentMatrix(hRelativeTo);
 	TVector vWorld = mtx * vLocal;
 	return vWorld;
 }
-TVector TAIMovementControllerFormationBase::GetSectorWorldPosition(unsigned int hRelativeTo, short iSector, ESectorPosition ePos) const // FUNCTION: SHH 0x10e095a0 // STUB: SHH360 0x82b14cb0
+TVector TAIMovementControllerFormationBase::GetSectorWorldPosition(unsigned int hRelativeTo, short iSector, ESectorPosition ePos) const // FUNCTION: SHH 0x10e095a0 // FUNCTION: SHH360 0x82b14cb0
 {
 	ASSERT(hRelativeTo);
 
@@ -1173,7 +1173,7 @@ int TAIMovementControllerFormationBase::FormationSectorSort_DotToAlignment(const
 
 
 
-int TAIMovementControllerFormationBase::ParticipantSort_DotToAlignment(TAI* const* ppParticipant1, TAI* const* ppParticipant2) // FUNCTION: SHH 0x10e0a510 // STUB: SHH360 0x82b14000
+int TAIMovementControllerFormationBase::ParticipantSort_DotToAlignment(TAI* const* ppParticipant1, TAI* const* ppParticipant2) // FUNCTION: SHH 0x10e0a510 // FUNCTION: SHH360 0x82b14000
 { ASSERT(ppParticipant1 && ppParticipant2);
 	const TVector& vPosition1 = (*ppParticipant1)->GetPosition();
 	const TVector& vPosition2 = (*ppParticipant2)->GetPosition();

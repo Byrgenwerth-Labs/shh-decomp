@@ -632,11 +632,8 @@ void ICutscene::UpdateAfterInventorySerialization() // FUNCTION: SHH 0x107603a0 
 	if (s_pCurrent)
 		s_pCurrent->UpdateHeldItem(true);
 }
-
 void ICutscene::HaltCinematics() // FUNCTION: SHH 0x107603d0 // STUB: SHH360 0x826c89c0
 {
-
-
 	TArraySorted<TCinematicInfo, IObject*> dInfo;
 	static_cast<ICinematicsManager*>(ICinematicsManager::GetSingleton())->GetCinematicsInfo(dInfo);
 	for (int ii = dInfo.Length() - 1; ii >= 0; --ii)
@@ -650,10 +647,14 @@ void ICutscene::HaltCinematics() // FUNCTION: SHH 0x107603d0 // STUB: SHH360 0x8
 	}
 }
 
-bool ICutscene::DoSkip() // FUNCTION: SHH 0x107604b0 // STUB: SHH360 0x826c8de8
+bool ICutscene::DoSkip() // FUNCTION: SHH 0x107604b0 // FUNCTION: SHH360 0x826c8de8
 {
 	s_bLastCutsceneWasSkipped = true;
+#ifdef _XBOX
+	int nSkipMode = m_nSkipMode;
+#else
 	unsigned int nSkipMode = m_nSkipMode;
+#endif
 	if (IStandard->base.pIF->pDynamicParams->ffAllCinematics)
 	{
 		nSkipMode = CUTSCENE_SKIP_FAST_FORWARD;
@@ -729,7 +730,6 @@ bool ICutscene::DoSkip() // FUNCTION: SHH 0x107604b0 // STUB: SHH360 0x826c8de8
 	}
 	return true;
 }
-
 
 
 

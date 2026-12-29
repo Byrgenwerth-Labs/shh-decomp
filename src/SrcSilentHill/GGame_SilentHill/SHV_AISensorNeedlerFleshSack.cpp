@@ -126,7 +126,7 @@ bool TAISensorNeedlerFleshSack::UpdateSensor() // FUNCTION: SHH 0x10dfb9c0 // FU
 
 
 
-bool TAISensorNeedlerFleshSack::CheckAimingAtFleshSack() // FUNCTION: SHH 0x10dfba00 // STUB: SHH360 0x82b0c458
+bool TAISensorNeedlerFleshSack::CheckAimingAtFleshSack() // FUNCTION: SHH 0x10dfba00 // FUNCTION: SHH360 0x82b0c458
 {
 
 
@@ -217,7 +217,11 @@ bool TAISensorNeedlerFleshSack::CheckAimingAtFleshSack() // FUNCTION: SHH 0x10df
 
 
 
+#ifdef _XBOX
+	if (m_fLastTimeAimedAt < TAITools::GetElapsedTime() - 5.0f)
+#else
 	if (TAITools::GetElapsedTime() - 5.0 > m_fLastTimeAimedAt)
+#endif
 	{
 		TAIWMFact factQuery;
 		factQuery.SetFactType(FACT_Danger, 1.0f);
@@ -239,10 +243,6 @@ bool TAISensorNeedlerFleshSack::CheckAimingAtFleshSack() // FUNCTION: SHH 0x10df
 
 	return true;
 }
-
-
-
-
 
 
 

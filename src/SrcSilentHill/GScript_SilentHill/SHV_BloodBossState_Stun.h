@@ -115,9 +115,17 @@ struct TScriptState_bloodboss_stun : public scripting::TScriptStateImpl<T>
 			if (c.IsSqCat(_sqcat_stunned, -1))
 			{
 				float rGameTime = TGO::GetTotalElapsedGameTime();
+#ifdef _XBOX
+				if (rGameTime > c.rStartStunTime + 20.0f)
+#else
 				if (c.rStartStunTime + 20.0 < rGameTime)
+#endif
 				{
+#ifdef _XBOX
+					c.Health_SetAmount(c.rQuadHealthStart + 60.0f);
+#else
 					c.Health_SetAmount((float)(c.rQuadHealthStart + 35.0));
+#endif
 					c.bStayStunned = false;
 					char_script_BaseCharacter::bBipedCanPry = false;
 					c.Blend(sq_idx_BloodBoss_Bi_TransFromStun, 0, 10, false);
@@ -133,7 +141,11 @@ struct TScriptState_bloodboss_stun : public scripting::TScriptStateImpl<T>
 						}
 						if (iArmCtr > c.iBiArmBrokeCtrStunEnter + 1 || (iArmCtr > 3 && c.iBiArmBrokeCtrStunEnter < 4))
 						{
+#ifdef _XBOX
+							c.Health_SetAmount(c.rQuadHealthStart + 60.0f);
+#else
 							c.Health_SetAmount((float)(c.rQuadHealthStart + 35.0));
+#endif
 							c.bStayStunned = false;
 							c.Blend(sq_idx_BloodBoss_Bi_TransFromStun_Two, 0, 10, false);
 						}
@@ -153,7 +165,11 @@ struct TScriptState_bloodboss_stun : public scripting::TScriptStateImpl<T>
 		else if (c.IsSqCat(_sqcat_stunned, -1))
 		{
 			float rGameTime = TGO::GetTotalElapsedGameTime();
+#ifdef _XBOX
+			if (rGameTime > c.rStartStunTime + 10.0f)
+#else
 			if (c.rStartStunTime + 10.0 < rGameTime)
+#endif
 			{
 				c.Health_RestorePoints(50.0f);
 				c.bStayStunned = false;

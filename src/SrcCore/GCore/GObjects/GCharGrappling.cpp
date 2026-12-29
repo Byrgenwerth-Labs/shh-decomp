@@ -12,12 +12,12 @@
 #include "../../../Slayer/Engine/eGraphics/Helpers/Rnd3DPrim.h"
 #include "CharacterInventory.h"
 #include "IPickup.h"
+#ifdef _XBOX
+#include "StdBitField.h"
+#endif
 #undef GetObject
 #include "ICharacterCapsules.h"
 #include "../../GScriptCore/ScriptCharacter.h"
-
-
-
 
 
 
@@ -435,7 +435,7 @@ ICharacter* TGrappleManager::GetDriver() // FUNCTION: SHH 0x106e6dd0 // STUB: SH
 	return 0;
 }
 
-bool TGrappleManager::InGrappleSequence() const // FUNCTION: SHH 0x106e6ee0 // STUB: SHH360 0x82671180
+bool TGrappleManager::InGrappleSequence() const // FUNCTION: SHH 0x106e6ee0 // FUNCTION: SHH360 0x82671180
 {
 	if (m_self->pState->IsCurCategory(0x0f, 0x10))
 		return true;

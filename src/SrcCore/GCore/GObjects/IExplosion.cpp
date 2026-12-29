@@ -23,9 +23,9 @@
 #include "GameCharState.h"
 #include "../../GHavokPhysics/HavokCollisionSystem.h"
 #include "../../GHavokPhysics/HavokRigidBody.h"
-
-
-
+#ifdef _XBOX
+#include "StdBitField.h"
+#endif
 
 
 
@@ -323,7 +323,7 @@ void IExplosion::Event_Bump(const TEventParams_Bump& params, TEventOutput_Bump& 
 
 
 
-void IExplosion::Event_Touch(const TEventParams_Touch& params) // FUNCTION: SHH 0x103594e0 // STUB: SHH360 0x824169b0
+void IExplosion::Event_Touch(const TEventParams_Touch& params) // FUNCTION: SHH 0x103594e0 // FUNCTION: SHH360 0x824169b0
 {
 
 	IObject* pObj = params.m_pObject;

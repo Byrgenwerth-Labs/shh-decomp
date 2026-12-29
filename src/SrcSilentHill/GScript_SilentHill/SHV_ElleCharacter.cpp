@@ -236,18 +236,12 @@ void char_script_Elle::ExecuteCommonMoves(float elapsed) // FUNCTION: SHH 0x1090
 
 
 
-
-
 bool char_script_Elle::CheckActionPreconditions(EAIActionType action, TAIBrain& Brain) // FUNCTION: SHH 0x1090db70 // FUNCTION: SHH360 0x82c9bca8
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Elle);
 	switch (action) { default: return parent::CheckActionPreconditions(action, Brain); }
-
-
-
-
 }
-void char_script_Elle::HandleAction(EAIActionType action, EAIScriptEvent event, float timeInAction, float elapsedFrame, TAIBrain& Brain, bool interrupted) // FUNCTION: SHH 0x1090dba0 // STUB: SHH360 0x82c9bcb0
+void char_script_Elle::HandleAction(EAIActionType action, EAIScriptEvent event, float timeInAction, float elapsedFrame, TAIBrain& Brain, bool interrupted) // FUNCTION: SHH 0x1090dba0 // FUNCTION: SHH360 0x82c9bcb0
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Elle);
 	static TVector vMoveDir;
@@ -271,6 +265,7 @@ void char_script_Elle::HandleAction(EAIActionType action, EAIScriptEvent event, 
 			iTurnTimer = 0;
 			break;
 		case SE_ActionTick:
+#ifndef _XBOX
 			if (Brain.Get_MovementDir().IsNonZero())
 			{
 				if (Brain.Get_DistanceToDest() < 120.0)
@@ -279,6 +274,7 @@ void char_script_Elle::HandleAction(EAIActionType action, EAIScriptEvent event, 
 					c.AI_PressMovementWorld(Brain.Get_MovementDir(), 0.6f, false);
 				return;
 			}
+#endif
 			{
 				const int iPlayerID = TGO::GetPlayer()->GetID();
 				TVector vPlayerDir;
@@ -406,7 +402,11 @@ void char_script_Elle::HandleAction(EAIActionType action, EAIScriptEvent event, 
 			if (rSlowDownOnHint > 0.0)
 			{
 				c.AI_PressMovementWorld(vMoveDir, rSlowDownOnHint, true);
+#ifdef _XBOX
+				rSlowDownOnHint -= 0.75f;
+#else
 				rSlowDownOnHint -= 0.75;
+#endif
 				if (rSlowDownOnHint < 0.0)
 					rSlowDownOnHint = 0.0f;
 			}
@@ -595,9 +595,9 @@ void char_script_Elle::InitLocals() // FUNCTION: SHH 0x10911f50 // FUNCTION: SHH
 }
 
 // FUNCTION: SHH 0x10911fd0 ??_Echar_script_Elle@@UAEPAXI@Z // FUNCTION: SHH360 0x82c9de80
-// FUNCTION: SHH 0x1090f1d0 ?ExecuteNavigation@?$TScriptState_elle_idle@Uchar_script_Elle@@@@UAEXM@Z // STUB: SHH360 0x82c9cff0
+// FUNCTION: SHH 0x1090f1d0 ?ExecuteNavigation@?$TScriptState_elle_idle@Uchar_script_Elle@@@@UAEXM@Z // FUNCTION: SHH360 0x82c9cff0
 template void TScriptState_elle_idle<char_script_Elle>::ExecuteNavigation(float);
-// FUNCTION: SHH 0x10910910 ?ExecuteNavigation@?$TScriptState_elle_navigation@Uchar_script_Elle@@@@UAEXM@Z // STUB: SHH360 0x82c9d528
+// FUNCTION: SHH 0x10910910 ?ExecuteNavigation@?$TScriptState_elle_navigation@Uchar_script_Elle@@@@UAEXM@Z // FUNCTION: SHH360 0x82c9d528
 template void TScriptState_elle_navigation<char_script_Elle>::ExecuteNavigation(float);
 
 // FUNCTION: SHH360 0x82c9c558 ??1?$TScriptStateImpl@Uchar_script_Elle@@@scripting@@UAA@XZ

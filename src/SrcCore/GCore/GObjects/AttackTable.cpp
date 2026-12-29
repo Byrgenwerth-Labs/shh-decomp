@@ -6,7 +6,7 @@
 #include "GO.h"
 #include "ICharacter.h"
 #include "GameCharState.h"
-#include "StdTimer.h"
+#include "../GCoreTimers.h"
 #include "../../../Slayer/StdGlobal/StdGlobalResource.h"
 #include "StdFileName.h"
 struct TItemBase;
@@ -15,6 +15,9 @@ struct TTableField;
 #include "../../GScriptCore/ScriptCharacter.h"
 #include "../../../Slayer/StdGlobal/EGInterface.h"
 #include "CharScriptImplement.h"
+#ifdef _XBOX
+#include "StdBitField.h"
+#endif
 #define SCRIPT_SUBCLASS_MAX 24
 // Attack-table statics (file statics with no symbols, so the names are provisional). LoadTable sets the current attack
 // and field for InvalidTableEntry's message, and points g_pStringTable at its string table while it parses.
@@ -73,9 +76,6 @@ static void RangeCheck(float value, float min, float max)
 		InvalidTableEntry(TString("Value %f is out of range %f to %f", value, min, max));
 	}
 }
-
-
-
 
 
 
@@ -1034,7 +1034,7 @@ void TAttackTable::Uncache(TAttackTable* pTable, bool bDeleteIfNoRefs)
 		delete[] (unsigned char*)pTable;
 	}
 }
-TAttackTable* TAttackTable::Cache(const char* szTableName, const scripting::TScriptCharacter* pDst, unsigned char type) // FUNCTION: SHH 0x106f3aa0 // STUB: SHH360 0x82681268
+TAttackTable* TAttackTable::Cache(const char* szTableName, const scripting::TScriptCharacter* pDst, unsigned char type) // FUNCTION: SHH 0x106f3aa0 // FUNCTION: SHH360 0x82681268
 {
 	if (!szTableName)
 		return 0;
@@ -1057,7 +1057,7 @@ TAttackTable* TAttackTable::Cache(const char* szTableName, const scripting::TScr
 		}
 		return 0;
 	}
-	TTimerManager::PushTimer(__FILE__, __LINE__, "AttackTableLoadReactions");
+	GCORE_PUSH_TIMER("AttackTableLoadReactions");
 
 
 
@@ -1072,7 +1072,7 @@ TAttackTable* TAttackTable::Cache(const char* szTableName, const scripting::TScr
 	if (!pData)
 	{
 
-		TTimerManager::PopTimer(__FILE__, __LINE__);
+		GCORE_POP_TIMER();
 		return 0;
 	}
 	TArray<TIDString> dNotInTable;
@@ -1175,7 +1175,7 @@ TAttackTable* TAttackTable::Cache(const char* szTableName, const scripting::TScr
 
 
 
-	TTimerManager::PopTimer(__FILE__, __LINE__);
+	GCORE_POP_TIMER();
 	return pData;
 }
 

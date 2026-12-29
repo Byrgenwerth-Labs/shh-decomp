@@ -2,20 +2,20 @@
 #include "SHV_CamComAnchor.h"
 #include "StdDynArray.hpp"
 #include "InstanceManager.h"
+#ifdef _XBOX
+#include "PC/StdMathMatrix_pc.hpp"
+#endif
 // include: c:\slayer\PC\Slayer\standard
 #include <limits.h>
 #include "GO.h"
 #include "IObject.h"
 #include "StdColor.h"
-
 TCamComAnchor::TCamComAnchor() : m_Offset(0.0f, 0.0f, 0.0f), m_bRotateWithCharacter(true) // FUNCTION: SHH 0x10cfb180 // FUNCTION: SHH360 0x82a58c70
 {
 }
-
 TCamComAnchor::~TCamComAnchor() // FUNCTION: SHH 0x10cfb1e0 // FUNCTION: SHH360 0x82a58af0
 {
 }
-
 void TCamComAnchor::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10cfb200 // FUNCTION: SHH360 0x82a59060
 {
 	f.XML_Element("Offset", m_Offset, 0, "id");
@@ -24,7 +24,7 @@ void TCamComAnchor::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x1
 }
 
 
-void TCamComAnchor::ModifyCameraData(TCamData& modified, TControlInput& input, bool firstTime) // FUNCTION: SHH 0x10cfb240 // STUB: SHH360 0x82a58d28
+void TCamComAnchor::ModifyCameraData(TCamData& modified, TControlInput& input, bool firstTime) // FUNCTION: SHH 0x10cfb240 // FUNCTION: SHH360 0x82a58d28
 {
 	IObject* pPlayer = TGO::GetPlayer(); // Local name reconstructed from its use.
 	TMatrix4 world = pPlayer->Mtx_GetWorld();

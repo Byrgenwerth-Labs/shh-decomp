@@ -7,11 +7,13 @@
 #include "GCharGrappling.h"
 #include "StdAssert.h"
 #include "StdMathTrig.h"
+#ifdef _XBOX
+#include "PC/StdMathMatrix_pc.hpp"
+#endif
 #ifdef GetObject
 #undef GetObject
 #endif
 #define DEGREES_TO_RADIANS (3.14159265358979323846f / 180.0f)
-
 inline float TTargetHomer::NormalizeAngle(float angle)
 {
 	while (angle > 3.14159265358979323846f)
@@ -34,11 +36,9 @@ inline float TTargetHomer::NormalizeAngle(float angle)
 	m_rotationOffset = 0.0f;
 	m_rotationRemaining = false;
 
-
-
 }
 
-TMatrix4 TTargetHomer::GetTargetMatrix(IObject* pObject) // FUNCTION: SHH 0x106ec620 // STUB: SHH360 0x82674fb8
+TMatrix4 TTargetHomer::GetTargetMatrix(IObject* pObject) // FUNCTION: SHH 0x106ec620 // FUNCTION: SHH360 0x82674fb8
 {
 	ICharacter* pChar = rtti_cast<ICharacter>(pObject);
 	TMatrix4 m = pObject->Mtx_GetWorld();

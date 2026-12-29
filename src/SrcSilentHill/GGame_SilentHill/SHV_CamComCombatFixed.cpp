@@ -4,6 +4,9 @@
 #include "TXMLPropertyFormatter.hpp"
 #include "InstanceManager.h"
 #include <limits.h>
+#ifdef _XBOX
+#include "PC/StdMathMatrix_pc.hpp"
+#endif
 // include: c:\slayer\PC
 #include "../GScript_SilentHill/SHV_ScriptMessage.h"
 #ifdef GetObject
@@ -22,9 +25,6 @@
 #include "CharScriptImplement.h"
 #include "StdColor.h"
 #include "../../Slayer/Engine/eGraphics/Helpers/Rnd3DPrim.h"
-
-
-
 
 
 
@@ -102,7 +102,7 @@ void TCamComCombatFixed::Init(ICameraControl* pOwner) // FUNCTION: SHH 0x10d0673
 
 
 
-void TCamComCombatFixed::ModifyCameraData(TCamData& modified, TControlInput& input, bool firstTime) // FUNCTION: SHH 0x10d06820 // STUB: SHH360 0x82a60fe8
+void TCamComCombatFixed::ModifyCameraData(TCamData& modified, TControlInput& input, bool firstTime) // FUNCTION: SHH 0x10d06820 // FUNCTION: SHH360 0x82a60fe8
 {	float Elapsed = TGO::Time_GetModifiedElapsed();
 
 
@@ -173,7 +173,7 @@ void TCamComCombatFixed::Reset(TCamData& camData, float resetTime) // FUNCTION: 
 
 
 
-void TCamComCombatFixed::ResetVariables() // FUNCTION: SHH 0x10d06d40 // STUB: SHH360 0x82a61340
+void TCamComCombatFixed::ResetVariables() // FUNCTION: SHH 0x10d06d40 // FUNCTION: SHH360 0x82a61340
 {
 	m_CameraFocusSmoothing.Zero();
 	m_CameraPositionSmoothing.Zero();

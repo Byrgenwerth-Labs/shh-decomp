@@ -17,6 +17,9 @@
 #include "WpnComShootBurst.h"
 #include "../WpnComOmniLight.h"
 #include "WpnComAttach.h"
+#ifdef _XBOX
+#include "PC/StdMathMatrix_pc.hpp"
+#endif
 INSTANCE_IMPLEMENT(IWeapon, IPickup) // FUNCTION: SHH 0x10439770 // FUNCTION: SHH 0x10439780 // FUNCTION: SHH 0x10439790 // FUNCTION: SHH 0x104397a0 // FUNCTION: SHH 0x104397b0 // FUNCTION: SHH360 0x8249e5b8 // FUNCTION: SHH360 0x8249e5c8 // FUNCTION: SHH360 0x8249e5d8 // FUNCTION: SHH360 0x8249e5e0 // FUNCTION: SHH360 0x8249e5f0
 #include "IFXHandleManager.h"
 // GLOBAL: SHH 0x118e453c
@@ -43,8 +46,6 @@ struct TWeaponComponentController
 #include "../WpnComAmmoPool.h"
 #include "../TGCoreInterface.h"
 #include "../../../Slayer/Engine/eGraphics/Geometry/RndModel.h"
-
-
 TWeaponComponentBase* TWeaponComponentController::operator()(TXMLPropertyFormatter& f, const char* name) const // FUNCTION: SHH 0x10438270 // FUNCTION: SHH360 0x824a0200
 {
 	if (StrICmp(name, "WeaponComponentBase") == 0) { TWeaponComponentBase* p = new TWeaponComponentBase(); p->XML_Serialize(f); return p; }
@@ -63,7 +64,6 @@ TWeaponComponentBase* TWeaponComponentController::operator()(TXMLPropertyFormatt
 	if (StrICmp(name, "GlowSubMesh") == 0) { TWeaponComponentHighlight* p = new TWeaponComponentHighlight(); p->XML_Serialize(f); return p; }
 	return TGCoreInterface::GetGCoreInterface()->ConstructCustomWeaponComponents(f, name);
 }
-
 
 
 TWeaponComponentBase* TWeaponComponentPrecacheController::operator()(TXMLPropertyFormatter& f, const char* name) const // FUNCTION: SHH 0x10438a50 // FUNCTION: SHH360 0x824a0648
@@ -515,7 +515,7 @@ void IWeapon::BePickedUp(ICharacter* pCharacter) // FUNCTION: SHH 0x1043a930 // 
 
 
 
-int IWeapon::Break() // FUNCTION: SHH 0x1043ab00 // STUB: SHH360 0x824a0d48
+int IWeapon::Break() // FUNCTION: SHH 0x1043ab00 // FUNCTION: SHH360 0x824a0d48
 {
 	if (!m_readyToBreak)
 	{

@@ -21,6 +21,9 @@
 #include "SHV_IType.h"
 #include "SHV_ISilentHillGuiManager.h"
 #include "SHV_UIScript.h"
+#ifdef _XBOX
+#include "StdBitField.h"
+#endif
 #undef GetObject
 #include "SHV_IMasterCameraSilentHill.h"
 #include "SHV_AIEnumStringsSHV.h"
@@ -47,15 +50,12 @@ void GameManager_CreateSilentHill(float& elapse, unsigned int& flags);
 void* SlayEdScene_Serialize(TArchive& archive, int resourceType, const TFileName& name, void* data);
 // GLOBAL: SHH 0x11debd84
 TGSilentHillInterface g_GSilentHillInterface;
-
 // GLOBAL: SHH 0x118f9db8
 const char* g_envAttackNames[8] =
 {
 	"None", "default", "Steam", "Fire", "Electrical", "Acid", "Explosion", 0
 };
-
 static const char* sg_ScriptBindTypeNames[] = { "Level", "Character", "IMS", "Weapon" };
-
 // GLOBAL: SHH 0x118f9cf0
 static const char* s_shvCharClassNames[] =
 {
@@ -653,7 +653,7 @@ void TGSilentHillInterface::LevelInitScriptBind(TScriptBind& rBind) // FUNCTION:
 
 
 
-void TGSilentHillInterface::InitConsole() // FUNCTION: SHH 0x10de7a60 // STUB: SHH360 0x82aff9a0
+void TGSilentHillInterface::InitConsole() // FUNCTION: SHH 0x10de7a60 // FUNCTION: SHH360 0x82aff9a0
 {
 	m_pSilentHillOptions = new TSilentHillOptions;
 
@@ -1451,7 +1451,7 @@ unsigned int TGSilentHillInterface::SequenceCategoryToBit(const char* pCategoryN
 
 
 
-TString TGSilentHillInterface::BitsToSequenceCategoryString(TBitField<96> cats) // FUNCTION: SHH 0x10deb8d0 // STUB: SHH360 0x82b018f8
+TString TGSilentHillInterface::BitsToSequenceCategoryString(TBitField<96> cats) // FUNCTION: SHH 0x10deb8d0 // FUNCTION: SHH360 0x82b018f8
 {
 	TString str;
 

@@ -8,6 +8,9 @@
 #include "../../../Slayer/StdGlobal/StdGlobalParams.h"
 #include "GameCharState.h"
 #include "TMeshInfo.h"
+#ifdef _XBOX
+#include "StdBitField.h"
+#endif
 // FUNCTION: SHH 0x10836540 ?Clear@?$TArray@U?$IInstancePtr@UICharacter@@@@@@QAEXXZ // FUNCTION: SHH360 0x82760100
 template void TArray<IInstancePtr<ICharacter> >::Clear();
 #include "CharScriptImplement.h"
@@ -17,9 +20,6 @@ template void TArray<IInstancePtr<ICharacter> >::Clear();
 #include "PC/StdMathMatrix_pc.hpp"
 #include "ICameraControl.h"
 #include "GCoreReal.h"
-
-
-
 
 
 
@@ -696,7 +696,7 @@ void TCamComOmniNavigation::GetMinMaxPitch(float& minPitch, float& maxPitch) // 
 
 
 
-void TCamComOmniNavigation::CalcHeadFocusOffset(bool bForceUseCylinder) // FUNCTION: SHH 0x1082af80 // STUB: SHH360 0x8275e068
+void TCamComOmniNavigation::CalcHeadFocusOffset(bool bForceUseCylinder) // FUNCTION: SHH 0x1082af80 // FUNCTION: SHH360 0x8275e068
 {
 	ICharacter* pCharacter = GetCharTarget();
 	if (pCharacter)

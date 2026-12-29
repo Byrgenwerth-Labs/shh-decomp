@@ -7547,12 +7547,14 @@ TVector ICharacter::GetAimAtPosition() // FUNCTION: SHH 0x10530060 // FUNCTION: 
 }
 
 
-
-
-void ICharacter::GetAnimTime(float& time) const // FUNCTION: SHH 0x105300b0 // STUB: SHH360 0x82532460
+void ICharacter::GetAnimTime(float& time) const // FUNCTION: SHH 0x105300b0 // FUNCTION: SHH360 0x82532460
 {
 	pState->GetAnimTime(time);
+#ifdef _XBOX
+	float tickFraction = m_elapsedSinceTick / TTickTime::m_tickTime;
+#else
 	float tickFraction = (double)m_elapsedSinceTick / (double)TTickTime::m_tickTime;
+#endif
 	if ((int)time >= 0)
 	{
 		time = (int)time + tickFraction;
@@ -7562,8 +7564,6 @@ void ICharacter::GetAnimTime(float& time) const // FUNCTION: SHH 0x105300b0 // S
 		time = (int)time + (m_script->GetTweenElapsed(0) + tickFraction) / m_script->GetTweenLength(0);
 	}
 }
-
-
 
 
 void ICharacter::Cinematic_Play(short idxBoneAnim) // FUNCTION: SHH 0x105301c0 // FUNCTION: SHH360 0x82538bb0

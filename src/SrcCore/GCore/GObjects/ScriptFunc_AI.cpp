@@ -32,9 +32,9 @@
 #include "../ICoverHint.h"
 #include "../AITarget.h"
 #include "GCoreReal.h"
-
-
-
+#ifdef _XBOX
+#include "StdBitField.h"
+#endif
 
 
 
@@ -141,7 +141,7 @@ bool scripting::TScriptCharacter::AI_AllowAttackMovement() // FUNCTION: SHH 0x10
 	return true;
 }
 
-int scripting::TScriptCharacter::AI_GetBestKnownEnemy() // FUNCTION: SHH 0x1059c500 // STUB: SHH360 0x8258dac0
+int scripting::TScriptCharacter::AI_GetBestKnownEnemy() // FUNCTION: SHH 0x1059c500 // FUNCTION: SHH360 0x8258dac0
 {
 
 	TAIWMFact* pBestEnemy = m_owner->GetAI()->GetWorkingMemory()->FindFactCharacterMax(m_owner->GetAI(), true, false);

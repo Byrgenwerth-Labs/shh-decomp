@@ -13,9 +13,9 @@
 #include "ICameraControl.h"
 #include "ICinematicsManager.h"
 #include "GCoreReal.h"
-
-
-
+#ifdef _XBOX
+#include "PC/StdMathMatrix_pc.hpp"
+#endif
 
 
 
@@ -2497,7 +2497,7 @@ TMatrix4 TCinematic::Mtx_GetKeyframeRelative(float fTime) // FUNCTION: SHH 0x107
 	return tmReturn;
 }
 
-TVector TCinematic::GetAnimationPivot(float fTime) // FUNCTION: SHH 0x107ab130 // STUB: SHH360 0x826ee810
+TVector TCinematic::GetAnimationPivot(float fTime) // FUNCTION: SHH 0x107ab130 // FUNCTION: SHH360 0x826ee810
 {
 	return GetParentMatrix(fTime) * (m_pCineEventData->m_tmInitial.rl + m_vPivot + GetPosition(fTime));
 }

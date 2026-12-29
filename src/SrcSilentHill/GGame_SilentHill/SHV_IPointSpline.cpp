@@ -561,7 +561,6 @@ void TStrippedIPointSpline::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: 
 	pScriptDef->Prop_AddBool("MGR_LINEAR", m_bLinear, 6);
 	pScriptDef->Prop_AddBool("MGR_NEXTPOINTISNEWSPLINE", m_bNextPointIsNewSpline, 6);
 }
-
 TControlPoint::TControlPoint() // FUNCTION: SHH 0x10ead200 // FUNCTION: SHH360 0x82b81b88
 {
 	m_position.Zero();
@@ -581,7 +580,6 @@ TControlPoint::TControlPoint() // FUNCTION: SHH 0x10ead200 // FUNCTION: SHH360 0
 	m_seventhEighthDistance = 0.0f;
 	m_eighthEighthDistance = 0.0f;
 }
-
 TControlPoint::TControlPoint(const TVector& position, const TVector& up, bool bLinear, float DeviationUp, float DeviationDown, float DeviationRight, float DeviationLeft) // FUNCTION: SHH 0x10ead350 // FUNCTION: SHH360 0x82b80990
 {
 	m_distanceToNextPoint = 0.0f;
@@ -613,7 +611,6 @@ TSplineCR::TSplineCR() : m_id(-1) // FUNCTION: SHH 0x10ead470 // FUNCTION: SHH36
 	m_pNextSpline = 0;
 	m_numCombinedSegments = 0;
 }
-
 TSplineCR::TSplineCR(TArray<TVector>& dPosition, const TVector& Up, bool bLinear, float DeviationUp, float DeviationDown, float DeviationRight, float DeviationLeft) : m_id(-1) // FUNCTION: SHH 0x10ead4e0 // FUNCTION: SHH360 0x82b89ee0
 {
 	m_bInited = false;
@@ -698,10 +695,20 @@ TControlPoint* TSplineCR::GetLastTruControlPoint() // FUNCTION: SHH 0x10eaef50 /
 	return GetControlPoint(nCount - 2);
 }
 
-float TSplineCR::GetSplineTime() // FUNCTION: SHH 0x10eaef90 // STUB: SHH360 0x82b81be8
+#ifdef _XBOX
+static const float SPLINE_TIME_EPSILON = 0.001f;
+#else
+static const double SPLINE_TIME_EPSILON = 0.001f;
+#endif
+float TSplineCR::GetSplineTime() // FUNCTION: SHH 0x10eaef90 // FUNCTION: SHH360 0x82b81be8
 {
+#ifdef _XBOX
+	float fTime = m_dpControlPoints.Length() - 2.00001f;
+	fTime = fTime < 0.0f ? 0.0f : fTime;
+#else
 	float fTime = (float)m_dpControlPoints.Length() - (double)2.00001f;
 	fTime = (0.0 > fTime) ? 0.0f : fTime;
+#endif
 	if (m_pNextSpline)
 	{
 		fTime = m_pNextSpline->GetSplineTime() + fTime;
@@ -713,10 +720,8 @@ bool TSplineCR::PrependControlPoint(TControlPoint* pControlPoint) // FUNCTION: S
 {
 	if (!pControlPoint)
 		return false;
-
 	if (!m_bInited || !IsSplineValid())
 		return false;
-
 	delete m_dpControlPoints.At(0);
 	m_dpControlPoints.At(0) = pControlPoint;
 	m_dpControlPoints.Insert(m_dpControlPoints.Begin(), new TControlPoint(
@@ -737,7 +742,6 @@ bool TSplineCR::AppendControlPoint(TVector& Position, const TVector& Up, bool bL
 	// Original quirk: inverted IsSplineValid() check.
 	if (!m_bInited || IsSplineValid())
 		return false;
-
 	delete m_dpControlPoints.At(nControlPoints - 1);
 	m_dpControlPoints.At(nControlPoints - 1) = 0;
 	TControlPoint* pControlPoint = new TControlPoint(Position, Up, bLinear, DeviationUp, DeviationDown, DeviationRight, DeviationLeft);
@@ -760,7 +764,6 @@ bool TSplineCR::AppendControlPoint(TControlPoint* pControlPoint) // FUNCTION: SH
 	unsigned int nControlPoints = m_dpControlPoints.Length();
 	if (!m_bInited || nControlPoints < 4)
 		return false;
-
 	delete m_dpControlPoints.At(nControlPoints - 1);
 	m_dpControlPoints.At(nControlPoints - 1) = pControlPoint;
 	m_dpControlPoints.Add(new TControlPoint(
@@ -782,7 +785,6 @@ bool TSplineCR::InsertControlPoint(int segmentIndex, TVector& Position, const TV
 	{
 		return false;
 	}
-
 	// The original passes the left and right deviations in reverse order.
 	TControlPoint* pControlPoint = new TControlPoint(Position, Up, bLinear, DeviationUp, DeviationDown, DeviationLeft, DeviationRight);
 	if (!InsertControlPoint(segmentIndex, pControlPoint))
@@ -790,7 +792,6 @@ bool TSplineCR::InsertControlPoint(int segmentIndex, TVector& Position, const TV
 		delete pControlPoint;
 		return false;
 	}
-
 	CalculateNumCombinedSegments();
 	return true;
 }
@@ -801,7 +802,6 @@ bool TSplineCR::InsertControlPoint(int segmentIndex, TControlPoint* pControlPoin
 	{
 		return false;
 	}
-
 	if (segmentIndex < 0)
 	{
 		return PrependControlPoint(pControlPoint);
@@ -843,7 +843,7 @@ void TSplineCR::RemoveAll() // FUNCTION: SHH 0x10eafea0 // FUNCTION: SHH360 0x82
 	m_numCombinedSegments = 0;
 }
 
-TVector TSplineCR::InterpVector(float time) // FUNCTION: SHH 0x10eaff40 // STUB: SHH360 0x82b8b6d0
+TVector TSplineCR::InterpVector(float time) // FUNCTION: SHH 0x10eaff40 // FUNCTION: SHH360 0x82b8b6d0
 {
 	if (!m_bInited && !Init())
 		return TVector::ZERO;
@@ -857,13 +857,13 @@ TVector TSplineCR::InterpVector(float time) // FUNCTION: SHH 0x10eaff40 // STUB:
 		if (m_pNextSpline)
 			return m_pNextSpline->InterpVector(time - numSegments);
 
-		time = numSegments - (double)0.001f;
+		time = numSegments - SPLINE_TIME_EPSILON;
 	}
 
 	return SplineCRInterp(time, m_dpControlPoints);
 }
 
-TMatrix3 TSplineCR::InterpMatrix3(float time, float& velocity) // FUNCTION: SHH 0x10eb00f0 // STUB: SHH360 0x82b8b7f0
+TMatrix3 TSplineCR::InterpMatrix3(float time, float& velocity) // FUNCTION: SHH 0x10eb00f0 // FUNCTION: SHH360 0x82b8b7f0
 {
 	if (!m_bInited && !Init())
 		return TMatrix3::IDENTITY;
@@ -877,13 +877,13 @@ TMatrix3 TSplineCR::InterpMatrix3(float time, float& velocity) // FUNCTION: SHH 
 		if (m_pNextSpline)
 			return m_pNextSpline->InterpMatrix3(time - numSegments, velocity);
 
-		time = numSegments - (double)0.001f;
+		time = numSegments - SPLINE_TIME_EPSILON;
 	}
 
 	return SplineCRMatrix3(time, m_dpControlPoints, velocity);
 }
 
-TMatrix4 TSplineCR::InterpMatrix4(float time, float& velocity) // FUNCTION: SHH 0x10eb02d0 // STUB: SHH360 0x82b8b950
+TMatrix4 TSplineCR::InterpMatrix4(float time, float& velocity) // FUNCTION: SHH 0x10eb02d0 // FUNCTION: SHH360 0x82b8b950
 {
 	if (!m_bInited && !Init())
 		return TMatrix4::IDENTITY;
@@ -897,14 +897,14 @@ TMatrix4 TSplineCR::InterpMatrix4(float time, float& velocity) // FUNCTION: SHH 
 		if (m_pNextSpline)
 			return m_pNextSpline->InterpMatrix4(time - numSegments, velocity);
 
-		time = numSegments - (double)0.001f;
+		time = numSegments - SPLINE_TIME_EPSILON;
 	}
 
 	return SplineCRMatrix4(time, m_dpControlPoints, velocity);
 }
 
 
-TVector TSplineCR::FirstDerivative(float time) // FUNCTION: SHH 0x10eb0470 // STUB: SHH360 0x82b8bac0
+TVector TSplineCR::FirstDerivative(float time) // FUNCTION: SHH 0x10eb0470 // FUNCTION: SHH360 0x82b8bac0
 {
 	if (!m_bInited && !Init())
 		return TVector::ZERO;
@@ -918,14 +918,14 @@ TVector TSplineCR::FirstDerivative(float time) // FUNCTION: SHH 0x10eb0470 // ST
 		if (m_pNextSpline)
 			return m_pNextSpline->FirstDerivative(time - numSegments);
 
-		time = numSegments - (double)0.001f;
+		time = numSegments - SPLINE_TIME_EPSILON;
 	}
 
 	return SplineCRFirstDerivative(time, m_dpControlPoints);
 }
 
 
-TVector TSplineCR::SecondDerivative(float time) // FUNCTION: SHH 0x10eb0620 // STUB: SHH360 0x82b8bbe0
+TVector TSplineCR::SecondDerivative(float time) // FUNCTION: SHH 0x10eb0620 // FUNCTION: SHH360 0x82b8bbe0
 {
 	if (!m_bInited && !Init())
 		return TVector::ZERO;
@@ -939,7 +939,7 @@ TVector TSplineCR::SecondDerivative(float time) // FUNCTION: SHH 0x10eb0620 // S
 		if (m_pNextSpline)
 			return m_pNextSpline->SecondDerivative(time - numSegments);
 
-		time = numSegments - (double)0.001f;
+		time = numSegments - SPLINE_TIME_EPSILON;
 	}
 
 	return SplineCRSecondDerivative(time, m_dpControlPoints);
@@ -1204,7 +1204,7 @@ bool ISplineManager::Init() // FUNCTION: SHH 0x10eabe70 // FUNCTION: SHH360 0x82
 	return true;
 }
 
-float TSplineCR::ArcLength(float Time1, float Time2) // FUNCTION: SHH 0x10eb07d0 // STUB: SHH360 0x82b8ef50
+float TSplineCR::ArcLength(float Time1, float Time2) // FUNCTION: SHH 0x10eb07d0 // FUNCTION: SHH360 0x82b8ef50
 {
 	if (!m_bInited && !Init())
 		return 0.0f;
@@ -1216,11 +1216,11 @@ float TSplineCR::ArcLength(float Time1, float Time2) // FUNCTION: SHH 0x10eb07d0
 	if (Time1 < 0.0)
 		Time1 = 0.0f;
 	if (Time1 >= numCombinedSegments)
-		Time1 = numCombinedSegments - (double)0.001f;
+		Time1 = numCombinedSegments - SPLINE_TIME_EPSILON;
 	if (Time2 < 0.0)
 		Time2 = 0.0f;
 	if (Time2 >= numCombinedSegments)
-		Time2 = numCombinedSegments - (double)0.001f;
+		Time2 = numCombinedSegments - SPLINE_TIME_EPSILON;
 	return ArcLength(Time2) - ArcLength(Time1);
 }
 
@@ -1240,9 +1240,8 @@ float TSplineCR::ArcLength(float Time) // FUNCTION: SHH 0x10eb08f0 // STUB: SHH3
 	{
 		if (m_pNextSpline)
 			return ArcLength() + m_pNextSpline->ArcLength(Time - numSegments);
-		Time = numSegments - (double)0.001f;
+		Time = numSegments - SPLINE_TIME_EPSILON;
 	}
-
 	unsigned int seg = (unsigned int)Time;
 	float t = Time - seg;
 	float len1 = 0.0f;
@@ -1251,7 +1250,6 @@ float TSplineCR::ArcLength(float Time) // FUNCTION: SHH 0x10eb08f0 // STUB: SHH3
 		len1 += SegmentArcLength(i);
 	}
 	float len2 = SplineCRArcLength(0.0f, t, seg, m_dpControlPoints, 0.001f);
-
 	return len1 + len2;
 }
 
@@ -1276,14 +1274,12 @@ float TSplineCR::SegmentArcLength(unsigned int seg) // FUNCTION: SHH 0x10eb0aa0 
 	return 0.0f;
 }
 
-float TSplineCR::FindTime(float dist, float accuracy) // FUNCTION: SHH 0x10eb0b50 // STUB: SHH360 0x82b8bdb0
+float TSplineCR::FindTime(float dist, float accuracy) // FUNCTION: SHH 0x10eb0b50 // FUNCTION: SHH360 0x82b8bdb0
 {
 	if (!m_bInited && !Init())
 		return 0.0f;
-
 	if (!m_bArcLengthsCalculated)
 		ComputeArcLengths();
-
 	if (dist < 0.0f)
 		return 0.0f;
 
@@ -1291,7 +1287,7 @@ float TSplineCR::FindTime(float dist, float accuracy) // FUNCTION: SHH 0x10eb0b5
 	{
 		if (m_pNextSpline)
 			return NumSegments() + m_pNextSpline->FindTime(dist - m_totalLength, accuracy);
-		return NumSegments() - (double)0.001f;
+		return NumSegments() - SPLINE_TIME_EPSILON;
 	}
 
 	float distLeft = dist;
@@ -1370,7 +1366,11 @@ float TSplineCR::FindTime(float dist, float accuracy) // FUNCTION: SHH 0x10eb0b5
 			}
 			if (distLeft != 0.0f)
 			{
+#ifdef _XBOX
+				t -= (0.0f - distLeft) / delta * accuracy;
+#else
 				t -= (-distLeft / delta) * accuracy;
+#endif
 			}
 			time += t;
 		}
@@ -1461,7 +1461,7 @@ void TSplineCR::RenderSpline(float Increment, bool bWholeSpline) // FUNCTION: SH
 	}
 }
 
-void TSplineCR::RenderVolume(float Increment, bool bWholeSpline) // FUNCTION: SHH 0x10eb1f40 // STUB: SHH360 0x82b86308
+void TSplineCR::RenderVolume(float Increment, bool bWholeSpline) // FUNCTION: SHH 0x10eb1f40 // FUNCTION: SHH360 0x82b86308
 {
 	bool First = true;
 	unsigned int num = NumSegments();
@@ -1545,7 +1545,7 @@ void TSplineCR::RenderVolume(float Increment, bool bWholeSpline) // FUNCTION: SH
 	}
 }
 
-void TSplineCR::Deviation(float time, float& DeviationUp, float& DeviationDown, float& DeviationRight, float& DeviationLeft) // FUNCTION: SHH 0x10eb2e80 // STUB: SHH360 0x82b8c1d8
+void TSplineCR::Deviation(float time, float& DeviationUp, float& DeviationDown, float& DeviationRight, float& DeviationLeft) // FUNCTION: SHH 0x10eb2e80 // FUNCTION: SHH360 0x82b8c1d8
 {
 	if (!m_bInited && !Init())
 		return;
@@ -1562,7 +1562,7 @@ void TSplineCR::Deviation(float time, float& DeviationUp, float& DeviationDown, 
 			return;
 		}
 
-		time = numSegments - (double)0.001f;
+		time = numSegments - SPLINE_TIME_EPSILON;
 	}
 
 	SplineCRDeviation(time, m_dpControlPoints, DeviationUp, DeviationDown, DeviationRight, DeviationLeft);

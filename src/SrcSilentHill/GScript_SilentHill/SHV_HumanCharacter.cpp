@@ -3482,18 +3482,18 @@ void char_script_Human::Melee_OfferDefenses() // FUNCTION: SHH 0x10ae88c0 // FUN
 
 
 
-
-
-
-
-
-void char_script_Human::Melee_DefenseOfferAttacks(int iWindowStart, int iWindowEnd, int iImmunityLevel) // FUNCTION: SHH 0x10ae95e0 // STUB: SHH360 0x82de0068
+void char_script_Human::Melee_DefenseOfferAttacks(int iWindowStart, int iWindowEnd, int iImmunityLevel) // FUNCTION: SHH 0x10ae95e0 // FUNCTION: SHH360 0x82de0068
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Human);
 	const int iSequenceTick = c.Sequence_GetTick(0);
 	bool bOrderPerformCounter = false;
+#ifdef _XBOX
+	if ((!c.Player_Controlled() || c.GetID() != c.GetPlayerID()) && iSequenceTick >= iWindowStart && iSequenceTick < iWindowStart + 1)
+		bOrderPerformCounter = c.giRandom(1, 8) <= 2;
+#else
 	if ((!c.Player_Controlled() || c.GetID() != c.GetPlayerID()) && iSequenceTick >= iWindowStart && iSequenceTick < iWindowStart + 1 && c.tTimeInReaction.ticks > 0)
 		bOrderPerformCounter = true;
+#endif
 	if ((!c.Player_Controlled() || c.GetID() != c.GetPlayerID()) && c.Target_IsSqCat(_sqcat_knifeHeld, -1))
 		iWindowEnd -= 25;
 	const bool bBeforeWindow = iSequenceTick < iWindowStart;
@@ -3531,7 +3531,7 @@ void char_script_Human::Melee_DefenseOfferAttacks(int iWindowStart, int iWindowE
 		const float rTickDelta = (float)(iWindowEnd - iSequenceTick);
 		const float rTickRange = (float)(iWindowEnd - iWindowStart);
 		const float rTickScale = rTickDelta / rTickRange;
-		const int iVarStartTick = 7 - (int)(rTickScale * 7.0);
+		const int iVarStartTick = 7 - (int)(rTickScale * GCORE_REAL(7.0));
 		const int iStartTick = iVarStartTick;
 		if (c.Item_IsWeaponInHand(2, -1))
 		{

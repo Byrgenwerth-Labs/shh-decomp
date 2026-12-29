@@ -8,10 +8,10 @@
 #include "StdDynArray.hpp"
 #include "../../SrcCore/GCore/AIWorldState.h"
 #include "ICharacter.h"
+#ifdef _XBOX
+#include "StdBitField.h"
+#endif
 #undef GetObject
-
-
-
 
 
 
@@ -132,7 +132,7 @@ bool TAIGoalDestroyBreakable::ReplanRequired() // FUNCTION: SHH 0x10e032a0 // FU
 	return false;
 }
 
-void TAIGoalDestroyBreakable::GetBreakableFactList(TArray<TAIWMFact *>& dBreakableFactList) // FUNCTION: SHH 0x10e03320 // STUB: SHH360 0x82b11358
+void TAIGoalDestroyBreakable::GetBreakableFactList(TArray<TAIWMFact *>& dBreakableFactList) // FUNCTION: SHH 0x10e03320 // FUNCTION: SHH360 0x82b11358
 {
 	const TArray<TAIWMFact *>& dFacts = m_pAI->GetWorkingMemory()->GetFactList();
 

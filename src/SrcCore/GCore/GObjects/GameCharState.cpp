@@ -4,9 +4,11 @@
 #include "StdTimer.h"
 #include "../../GScriptCore/ScriptCharacter.h"
 #include "StdBitField.h"
+#ifdef _XBOX
+#include "PC/StdMathMatrix_pc.hpp"
+#endif
 struct TIDString;
 struct TProfiler;
-
 // GLOBAL: SHH 0x11a9d1c3
 bool g_bSTREAM;
 #include "CharScriptImplement.h"
@@ -14,8 +16,6 @@ bool g_bSTREAM;
 #include "StdSimple.h"
 #include "TargetFinder.h"
 #include "StdAssert.h"
-
-
 
 
 void TCharState::SetTimerManager(TTimerManagerContext* pManager) // FUNCTION: SHH 0x10585670 // FUNCTION: SHH360 0x82579ba0
@@ -393,7 +393,7 @@ unsigned int TCharState::GetCurrentStateId() const // FUNCTION: SHH 0x10586240 /
 
 
 
-bool TCharState::GetForcedVelocityDir(TVector& output, const TVector& attackZAxis, const TVector& incomingVelocity) // FUNCTION: SHH 0x105862b0 // STUB: SHH360 0x8257a6c8
+bool TCharState::GetForcedVelocityDir(TVector& output, const TVector& attackZAxis, const TVector& incomingVelocity) // FUNCTION: SHH 0x105862b0 // FUNCTION: SHH360 0x8257a6c8
 {
 	if (!m_isForcedVelocity)
 		SetForcedVelocityDir(0.0f, 0.0f, 1.0f);

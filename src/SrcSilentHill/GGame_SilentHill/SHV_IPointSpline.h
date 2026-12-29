@@ -308,26 +308,40 @@ inline float SplineCRArcLength(const float t1, const float t2, const unsigned in
 	return SplineCRArcLength(t1, t2, ControlPoint0, ControlPoint1, ControlPoint2, ControlPoint3, Increment);
 }
 
-inline float SplineCRInterp(const float t, const float ControlPoint0, const float ControlPoint1, const float ControlPoint2, const float ControlPoint3) // FUNCTION: SHH 0x10ebaaa0 // STUB: SHH360 0x82b805f8
+inline float SplineCRInterp(const float t, const float ControlPoint0, const float ControlPoint1, const float ControlPoint2, const float ControlPoint3) // FUNCTION: SHH 0x10ebaaa0 // FUNCTION: SHH360 0x82b805f8
 {
 	const float t2 = t * t;
 	const float t3 = t2 * t;
 
+#ifdef _XBOX
+	return (t2 - 0.5f * t - 0.5f * t3) * ControlPoint0
+		+ (1.0f - t2 * 2.5f + t3 * 1.5f) * ControlPoint1
+		+ (t * 0.5f + 2.0f * t2 - t3 * 1.5f) * ControlPoint2
+		+ ((t3 - t2) * 0.5f) * ControlPoint3;
+#else
 	return (t2 - 0.5f * t - 0.5f * t3) * ControlPoint0
 		+ (1.0 - t2 * 2.5 + t3 * 1.5) * ControlPoint1
 		+ (t * 0.5 + 2.0f * t2 - t3 * 1.5) * ControlPoint2
 		+ ((t3 - t2) * 0.5) * ControlPoint3;
+#endif
 }
 
-inline TVector SplineCRInterp(const float t, const TVector& ControlPoint0, const TVector& ControlPoint1, const TVector& ControlPoint2, const TVector& ControlPoint3) // FUNCTION: SHH 0x10ebab80 // STUB: SHH360 0x82b81428
+inline TVector SplineCRInterp(const float t, const TVector& ControlPoint0, const TVector& ControlPoint1, const TVector& ControlPoint2, const TVector& ControlPoint3) // FUNCTION: SHH 0x10ebab80 // FUNCTION: SHH360 0x82b81428
 {
 	const float t2 = t * t;
 	const float t3 = t2 * t;
 
+#ifdef _XBOX
+	return ControlPoint0 * (t2 - 0.5f * t - 0.5f * t3)
+		+ ControlPoint1 * (1.0f - t2 * 2.5f + t3 * 1.5f)
+		+ ControlPoint2 * (t * 0.5f + t2 * 2.0f - t3 * 1.5f)
+		+ ControlPoint3 * ((t3 - t2) * 0.5f);
+#else
 	return ControlPoint0 * (t2 - 0.5f * t - 0.5f * t3)
 		+ ControlPoint1 * (1.0 - t2 * 2.5 + t3 * 1.5)
 		+ ControlPoint2 * (t * 0.5 + t2 * 2.0 - t3 * 1.5)
 		+ ControlPoint3 * ((t3 - t2) * 0.5);
+#endif
 }
 
 inline TVector SplineCRInterp(const float t, const unsigned int segment, const TArray<TControlPoint*>& dpControlPoints) // FUNCTION: SHH 0x10ebb3b0 // FUNCTION: SHH360 0x82b83c10
@@ -348,14 +362,21 @@ inline TVector SplineCRInterp(const float time, const TArray<TControlPoint*>& dp
 	return SplineCRInterp(t, segment, dpControlPoints);
 }
 
-inline TVector SplineCRFirstDerivative(const float t, const TVector& ControlPoint0, const TVector& ControlPoint1, const TVector& ControlPoint2, const TVector& ControlPoint3) // FUNCTION: SHH 0x10ebad40 // STUB: SHH360 0x82b81538
+inline TVector SplineCRFirstDerivative(const float t, const TVector& ControlPoint0, const TVector& ControlPoint1, const TVector& ControlPoint2, const TVector& ControlPoint3) // FUNCTION: SHH 0x10ebad40 // FUNCTION: SHH360 0x82b81538
 {
 	const float t2 = t * t;
 
+#ifdef _XBOX
+	return ControlPoint0 * (t * 2.0f - 0.5f - t2 * 1.5f)
+		+ ControlPoint1 * (t2 * 4.5f - t * 5.0f)
+		+ ControlPoint2 * (t * 4.0f + 0.5f - t2 * 4.5f)
+		+ ControlPoint3 * (t2 * 1.5f - t);
+#else
 	return ControlPoint0 * (t * 2.0 - 0.5 - t2 * 1.5)
 		+ ControlPoint1 * (t2 * 4.5 - t * 5.0)
 		+ ControlPoint2 * (t * 4.0 + 0.5 - t2 * 4.5)
 		+ ControlPoint3 * (t2 * 1.5 - t);
+#endif
 }
 
 inline TVector SplineCRFirstDerivative(const float t, const unsigned int segment, const TArray<TControlPoint*>& dpControlPoints) // FUNCTION: SHH 0x10ebbb90 // FUNCTION: SHH360 0x82b83dc0
@@ -438,12 +459,19 @@ inline TMatrix4 SplineCRMatrix4(const float time, const TArray<TControlPoint*>& 
 	return SplineCRMatrix4(t, segment, dpControlPoints, velocity);
 }
 
-inline TVector SplineCRSecondDerivative(const float t, const TVector& ControlPoint0, const TVector& ControlPoint1, const TVector& ControlPoint2, const TVector& ControlPoint3) // FUNCTION: SHH 0x10ebbd50 // STUB: SHH360 0x82b81640
+inline TVector SplineCRSecondDerivative(const float t, const TVector& ControlPoint0, const TVector& ControlPoint1, const TVector& ControlPoint2, const TVector& ControlPoint3) // FUNCTION: SHH 0x10ebbd50 // FUNCTION: SHH360 0x82b81640
 {
+#ifdef _XBOX
+	return ControlPoint0 * (2.0f - t * 3.0f)
+		+ ControlPoint1 * (t * 9.0f - 5.0f)
+		+ ControlPoint2 * (4.0 - t * 9.0)
+		+ ControlPoint3 * (t * 3.0f - 1.0f);
+#else
 	return ControlPoint0 * (2.0 - t * 3.0)
 		+ ControlPoint1 * (t * 9.0 - 5.0)
 		+ ControlPoint2 * (4.0 - t * 9.0)
 		+ ControlPoint3 * (t * 3.0 - 1.0);
+#endif
 }
 
 inline TVector SplineCRSecondDerivative(const float t, const unsigned int segment, const TArray<TControlPoint*>& dpControlPoints) // FUNCTION: SHH 0x10ebbcb0 // FUNCTION: SHH360 0x82b83f30
@@ -460,7 +488,7 @@ inline TVector SplineCRSecondDerivative(const float time, const TArray<TControlP
 	return SplineCRSecondDerivative(t, segment, dpControlPoints);
 }
 
-inline void SplineCRDeviation(const float t, const unsigned int segment, const TArray<TControlPoint*>& dpControlPoints, float& DeviationUp, float& DeviationDown, float& DeviationRight, float& DeviationLeft) // FUNCTION: SHH 0x10ebbf30 // STUB: SHH360 0x82b84468
+inline void SplineCRDeviation(const float t, const unsigned int segment, const TArray<TControlPoint*>& dpControlPoints, float& DeviationUp, float& DeviationDown, float& DeviationRight, float& DeviationLeft) // FUNCTION: SHH 0x10ebbf30 // FUNCTION: SHH360 0x82b84468
 {
 	DeviationUp = SplineCRInterp(t, dpControlPoints[segment]->m_deviationUp, dpControlPoints[segment + 1]->m_deviationUp,
 		dpControlPoints[segment + 2]->m_deviationUp, dpControlPoints[segment + 3]->m_deviationUp);

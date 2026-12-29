@@ -4,6 +4,9 @@
 #include "ICharacter.h"
 #include "IPickup.h"
 #include "../IUIManager.h"
+#ifdef _XBOX
+#include "StdBitField.h"
+#endif
 #undef GetObject
 #include "GO.h"
 #include "../../GMesh/GMAnimMesh.h"
@@ -23,7 +26,6 @@
 #include "StdMathTrig.h"
 #include "../../../Slayer/StdGlobal/EGInterface.h"
 #include "../../../Slayer/StdGlobal/StdGlobalParams.h"
-
 static const char* s_pCommandNames[] =
 {
 	"COMMAND_INVALID",
@@ -41,9 +43,7 @@ static const char* s_pCommandNames[] =
 	"COMMAND_INVENTORY",
 	0
 };
-
 INSTANCE_IMPLEMENT(ITriggerActivate, ITriggerBound) // FUNCTION: SHH 0x104ee110 // FUNCTION: SHH 0x104ee120 // FUNCTION: SHH 0x104ee130 // FUNCTION: SHH 0x104ee140 // FUNCTION: SHH 0x104ee150 // FUNCTION: SHH360 0x825156a0 // FUNCTION: SHH360 0x825156b0 // FUNCTION: SHH360 0x825156c0 // FUNCTION: SHH360 0x825156c8 // FUNCTION: SHH360 0x825156d8
-
 ITriggerActivate::ITriggerActivate() // FUNCTION: SHH 0x104ee190 // FUNCTION: SHH360 0x82517e30
 	: m_bTriggeredFromScript(false)
 	, m_LockInput(true)
@@ -223,7 +223,7 @@ void ITriggerActivate::Start(ICharacter* pCharacter) // FUNCTION: SHH 0x104f0d30
 		_UI::IUIManager::Instance()->UntriggerText(m_textMessageToDisplay);
 }
 
-bool ITriggerActivate::CanApplyTo(ICharacter* pCharacter) // FUNCTION: SHH 0x104f0b60 // STUB: SHH360 0x82516348
+bool ITriggerActivate::CanApplyTo(ICharacter* pCharacter) // FUNCTION: SHH 0x104f0b60 // FUNCTION: SHH360 0x82516348
 {
 	if (CanTrigger(false) && !pCharacter->m_script->m_scriptData->pState->IsCurCategory(_sqcat_fullycommitted)
 		&& SatisfyInventoryRequirements(pCharacter))
@@ -493,7 +493,7 @@ bool ITriggerActivate::SerializeSaveGame(TArchive& aArchive) // FUNCTION: SHH 0x
 	return true;
 }
 
-bool ITriggerActivate::ShouldObjectRespondToTrigger() // FUNCTION: SHH 0x104ef1e0 // STUB: SHH360 0x825165f0
+bool ITriggerActivate::ShouldObjectRespondToTrigger() // FUNCTION: SHH 0x104ef1e0 // FUNCTION: SHH360 0x825165f0
 {
 	ICharacter* pPlayer = rtti_cast<ICharacter>(TGO::GetPlayer());
 

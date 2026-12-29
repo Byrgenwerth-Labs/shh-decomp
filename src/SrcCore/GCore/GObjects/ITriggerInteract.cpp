@@ -16,11 +16,11 @@
 #include "../../../Slayer/StdGlobal/StdGlobalParams.h"
 #include "../../../Slayer/Engine/eGraphics/Helpers/Rnd3DPrim.h"
 #include "CharScriptImplement.h"
+#ifdef _XBOX
+#include "StdBitField.h"
+#endif
 
 const float c_fSlideDelay = 0.1f;
-
-
-
 
 
 
@@ -306,7 +306,7 @@ void ITriggerInteract::UnTrigger() // FUNCTION: SHH 0x104f49f0 // FUNCTION: SHH3
 
 }
 
-bool ITriggerInteract::CanApplyTo(ICharacter* pCharacter) // FUNCTION: SHH 0x104f4a00 // STUB: SHH360 0x825198d8
+bool ITriggerInteract::CanApplyTo(ICharacter* pCharacter) // FUNCTION: SHH 0x104f4a00 // FUNCTION: SHH360 0x825198d8
 {
 
 

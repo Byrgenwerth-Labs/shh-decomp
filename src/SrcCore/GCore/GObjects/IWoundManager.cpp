@@ -2876,14 +2876,6 @@ void IWoundManager::TFXInstance::Tick(float elapsed) // FUNCTION: SHH 0x102cea40
 
 
 
-
-
-
-
-
-
-
-
 void IWoundManager::TFXInstance::Kill() // FUNCTION: SHH 0x102cf080 // FUNCTION: SHH360 0x8239bf00
 {
 	if (m_fxID)
@@ -2900,14 +2892,9 @@ void IWoundManager::TFXInstance::Kill() // FUNCTION: SHH 0x102cf080 // FUNCTION:
 	}
 	TInstance::Kill();
 }
-
-
-
 IWoundManager::TBillboardInstance::TBillboardInstance() : m_FramesElapsed(0) // FUNCTION: SHH 0x102cf100 // FUNCTION: SHH360 0x823ab3c8
 {}
-
-
-bool IWoundManager::TBillboardInstance::Init(ICharacter* charHit, TIDString idsBillboard, const TMatrix4& impactMatrix, short boneIndex) // FUNCTION: SHH 0x102cf190 // STUB: SHH360 0x823cd788
+bool IWoundManager::TBillboardInstance::Init(ICharacter* charHit, TIDString idsBillboard, const TMatrix4& impactMatrix, short boneIndex) // FUNCTION: SHH 0x102cf190 // FUNCTION: SHH360 0x823cd788
 {
 	m_pInitData = static_cast<IWoundManager*>(IWoundManager::GetSingleton())->FindBillboard(idsBillboard);
 	if (!m_pInitData)
@@ -2941,7 +2928,11 @@ bool IWoundManager::TBillboardInstance::Init(ICharacter* charHit, TIDString idsB
 
 	float CenterDistanceSquared = (m_impactMatrix.rl - charHit->Mtx_GetWorld().rl).LengthSquared();
 
+#ifdef _XBOX
+	if (m_pInitData->m_fUseCenterTexOrMat * m_pInitData->m_fUseCenterTexOrMat >= CenterDistanceSquared)
+#else
 	if (CenterDistanceSquared <= m_pInitData->m_fUseCenterTexOrMat * m_pInitData->m_fUseCenterTexOrMat)
+#endif
 	{
 		m_bUseCenter = true;
 		m_CenterMatIndex = TGO::RandInt(m_pInitData->m_dCenterMaterials.Length());
@@ -2989,6 +2980,15 @@ bool IWoundManager::TBillboardInstance::Init(ICharacter* charHit, TIDString idsB
 		m_dHeight.SetLength(m_pInitData->m_NumberOfStrips, 0.0f);
 		m_dWidth.SetLength(m_pInitData->m_NumberOfStrips, 0.0f);
 
+#ifdef _XBOX
+		bool CenterHit = m_pInitData->m_fUse360Angle * m_pInitData->m_fUse360Angle >= CenterDistanceSquared;
+		float Angle;
+		if (CenterHit)
+			Angle = m_pInitData->m_fSpread * 1.57079637f;
+		else
+			Angle = m_pInitData->m_fCenterSpread * 1.57079637f;
+
+#else
 		bool CenterHit = CenterDistanceSquared <= m_pInitData->m_fUse360Angle * m_pInitData->m_fUse360Angle;
 		float Angle;
 		if (CenterHit)
@@ -2996,10 +2996,15 @@ bool IWoundManager::TBillboardInstance::Init(ICharacter* charHit, TIDString idsB
 		else
 			Angle = (float)(m_pInitData->m_fCenterSpread * (double)1.57079637f);
 
+#endif
 		for (int i = 0; i < m_pInitData->m_NumberOfStrips; ++i)
 		{
 			if (CenterHit && TGO::RandInRange(-1.0f, 1.0f) < 0.0f)
+#ifdef _XBOX
+				m_dRandomRotationAngles[i] = TGO::RandInRange(Angle * -1.0f, Angle) + 3.1415927f;
+#else
 				m_dRandomRotationAngles[i] = (float)(TGO::RandInRange(Angle * -1.0f, Angle) + (double)3.1415927f);
+#endif
 			else
 				m_dRandomRotationAngles[i] = TGO::RandInRange(Angle * -1.0f, Angle);
 
@@ -3010,19 +3015,14 @@ bool IWoundManager::TBillboardInstance::Init(ICharacter* charHit, TIDString idsB
 		m_bInitialDirectionIsLeft = (charHit->Mtx_GetWorld().rx ^ (m_impactMatrix.rl - charHit->Mtx_GetWorld().rl)) < 0.0f;
 	}
 
+#ifdef _XBOX
+	m_SPF = 1.0f / m_SPF;
+#else
 	m_SPF = (float)(1.0 / m_SPF);
+#endif
 	m_NumberOfFrames = (int)(m_pInitData->m_fTimesThrough * (float)m_NumberOfFrames);
 	return true;
 }
-
-
-
-
-
-
-
-
-
 
 void IWoundManager::TBillboardInstance::Tick(float elapsed) // FUNCTION: SHH 0x102d0830 // STUB: SHH360 0x823a5be0
 {

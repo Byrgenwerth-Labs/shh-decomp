@@ -8,6 +8,9 @@
 #include "TXMLPropertyFormatter.h"
 #include "SHV_ISilentHillTextMessageBound.h"
 #include "IWeapon.h"
+#ifdef _XBOX
+#include "StdBitField.h"
+#endif
 #undef GetObject
 #include "SHV_Swarm.h"
 #include "TInstRenderData.h"
@@ -25,13 +28,10 @@
 #include "../../Slayer/StdGlobal/StdGlobalParams.h"
 #include <math.h>
 #include "SHV_AIEnumValues.h"
-
 #include "../../SrcCore/GCore/GObjects/GCharGrappling.h"
 #include "../../SrcCore/GCore/GObjects/CharScriptImplement.h"
 #include "../../SrcCore/GCore/GObjects/GameCharState.h"
 #include "GCoreReal.h"
-
-
 
 
 
@@ -592,7 +592,7 @@ bool ICharacterSilentHill::Reaction_Call(const TEventParams_Bump* params, TAttac
 }
 
 
-unsigned int ICharacterSilentHill::Reaction_QueryHitLocation(ICharacter* attacker, const TVector& defenderLocalHitPos, const TVector& defenderLocalHitVelocity, const TRegisterCapsule* pCapsule) // FUNCTION: SHH 0x10cd3d40 // STUB: SHH360 0x82a3ec20
+unsigned int ICharacterSilentHill::Reaction_QueryHitLocation(ICharacter* attacker, const TVector& defenderLocalHitPos, const TVector& defenderLocalHitVelocity, const TRegisterCapsule* pCapsule) // FUNCTION: SHH 0x10cd3d40 // FUNCTION: SHH360 0x82a3ec20
 {
 	TVector normDefenderLocalHitPos(defenderLocalHitPos);
 	normDefenderLocalHitPos.Normalize();
@@ -802,7 +802,7 @@ TSwarmAttachmentManager* ICharacterSilentHill::GetSwarmAttachmentManager() // FU
 
 
 
-bool ICharacterSilentHill::Movement_DropForCeilingCharacters(TVector& Movement) // FUNCTION: SHH 0x10cd4540 // STUB: SHH360 0x82a3e050
+bool ICharacterSilentHill::Movement_DropForCeilingCharacters(TVector& Movement) // FUNCTION: SHH 0x10cd4540 // FUNCTION: SHH360 0x82a3e050
 {
 	Movement.Set(0.0f, 0.0f, 0.0f);
 	const TMatrix4& CharacterMatrix = Mtx_GetWorld();
@@ -810,8 +810,8 @@ bool ICharacterSilentHill::Movement_DropForCeilingCharacters(TVector& Movement) 
 	TVector Start;
 	if (pState->IsCurCategory(0x29))
 	{
-		TraceDistance = GetPrimaryBoundRadius() - 4.0 - 400.0;
-		Start = CharacterMatrix.rl + CharacterMatrix.ry * (float)-(GetPrimaryBoundRadius() - 4.0);
+		TraceDistance = GetPrimaryBoundRadius() - GCORE_REAL(4.0) - GCORE_REAL(400.0);
+		Start = CharacterMatrix.rl + CharacterMatrix.ry * (float)-(GetPrimaryBoundRadius() - GCORE_REAL(4.0));
 	}
 	else
 	{
@@ -822,7 +822,7 @@ bool ICharacterSilentHill::Movement_DropForCeilingCharacters(TVector& Movement) 
 	IObject* pHitObject = 0;
 	m_onSceneGeometryLastFrame = false;
 	pScriptData->flags &= ~1;
-	float radius = MClamp((float)(GetPrimaryBoundRadius() - 4.0), 0.0f, 15.0f);
+	float radius = MClamp((float)(GetPrimaryBoundRadius() - GCORE_REAL(4.0)), 0.0f, 15.0f);
 	unsigned int testAgainstClass = 0xc;
 	if (!pScriptData->m_grappleManager->IsGrappling())
 		testAgainstClass |= 0x20000;
@@ -831,7 +831,7 @@ bool ICharacterSilentHill::Movement_DropForCeilingCharacters(TVector& Movement) 
 		if (pState->IsCurCategory(0x29))
 			m_DistanceToGround = TraceDistance * CollisionInfo.t;
 		else
-			m_DistanceToGround = TraceDistance * CollisionInfo.t - 20.0;
+			m_DistanceToGround = TraceDistance * CollisionInfo.t - GCORE_REAL(20.0);
 		m_DistanceToGround = MClamp(m_DistanceToGround, 0.0f, 1.0e38f);
 		m_floorNormal = CollisionInfo.normal;
 		m_lastGroundContactPoint = CollisionInfo.contactPoint;
@@ -852,7 +852,7 @@ bool ICharacterSilentHill::Movement_DropForCeilingCharacters(TVector& Movement) 
 			pScriptData->flags |= 1;
 			if (m_applyGravity || pScriptData->m_grappleManager->IsDriver())
 			{
-				if (MAbs(CollisionInfo.contactPoint.y - CharacterMatrix.rl.y) > 0.0)
+				if (MAbs(CollisionInfo.contactPoint.y - CharacterMatrix.rl.y) > GCORE_REAL(0.0))
 					Movement.Set(0.0f, CollisionInfo.contactPoint.y - CharacterMatrix.rl.y, 0.0f);
 			}
 			return true;

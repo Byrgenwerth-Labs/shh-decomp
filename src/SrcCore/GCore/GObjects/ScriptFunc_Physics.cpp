@@ -10,17 +10,17 @@
 #include "IProjectileManager.h"
 #include "TWeaponProjectile.h"
 #include "../../GHavokPhysics/HavokCharacterPhysics.h"
+#ifdef _XBOX
+#include "PC/StdMathMatrix_pc.hpp"
+#endif
 
 static const double DEGREES_TO_RADIANS = 0.017453292f;
-
 #include "../../../Slayer/Engine/eGraphics/Helpers/Rnd3DPrim.h"
 #include "TargetFinder.h"
 #include "IInteractiveMesh.h"
 #include "ICollisionPrimitive.h"
 #include "StdMathTrig.h"
 #undef GetObject
-
-
 
 
 
@@ -1255,7 +1255,7 @@ float scripting::TScriptCharacter::DistToCeiling(bool bTraceDebug, int* pOptiona
 	return DownwardCast(0x6001c, pCharacter->Mtx_GetPosition(), 10.0f, -400.0f, bTraceDebug);
 }
 
-float scripting::TScriptCharacter::DistToWall(float rTraceAngle, float rTraceHeight, float rTraceDist, bool bTraceDebug, int* pOptionalID) // FUNCTION: SHH 0x105cdce0 // STUB: SHH360 0x825aee30
+float scripting::TScriptCharacter::DistToWall(float rTraceAngle, float rTraceHeight, float rTraceDist, bool bTraceDebug, int* pOptionalID) // FUNCTION: SHH 0x105cdce0 // FUNCTION: SHH360 0x825aee30
 {
 	ICharacter* pCharacter = pOptionalID ? rtti_cast<ICharacter>(TGO::GetObject(*pOptionalID, false)) : m_owner;
 	if (!pCharacter)
@@ -1312,7 +1312,7 @@ float scripting::TScriptCharacter::DistToWall(float rTraceAngle, float rTraceHei
 
 
 
-bool scripting::TScriptCharacter::CheckForLedgeFace(float rTraceAngle, float rTraceHeight, float rTraceDist, bool bTraceDebug) // FUNCTION: SHH 0x105ce280 // STUB: SHH360 0x825aebf8
+bool scripting::TScriptCharacter::CheckForLedgeFace(float rTraceAngle, float rTraceHeight, float rTraceDist, bool bTraceDebug) // FUNCTION: SHH 0x105ce280 // FUNCTION: SHH360 0x825aebf8
 {
 	if (!m_owner)
 		return false;

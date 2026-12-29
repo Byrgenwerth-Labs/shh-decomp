@@ -147,7 +147,7 @@ void char_script_BloodBoss::StartFX() // FUNCTION: SHH 0x1093ba50 // FUNCTION: S
 void char_script_BloodBoss::StopFX() // FUNCTION: SHH 0x1093ba70 // FUNCTION: SHH360 0x82cbd8e0
 { parent::StopFX(); SCRIPT_CHARACTER_CONTEXT(char_script_BloodBoss); }
 
-void char_script_BloodBoss::TickScript(float elapsed) // FUNCTION: SHH 0x1093ba90 // STUB: SHH360 0x82cc1a10
+void char_script_BloodBoss::TickScript(float elapsed) // FUNCTION: SHH 0x1093ba90 // FUNCTION: SHH360 0x82cc1a10
 {
 	parent::TickScript(elapsed);
 	SCRIPT_CHARACTER_CONTEXT(char_script_BloodBoss);
@@ -159,7 +159,11 @@ void char_script_BloodBoss::TickScript(float elapsed) // FUNCTION: SHH 0x1093ba9
 	if (c.bIsBiped)
 	{
 		if (c.Health_GetPoints() <= c.rQuadHealthStart)
+#ifdef _XBOX
+			c.Health_SetAmount(c.rQuadHealthStart + 10.0f);
+#else
 			c.Health_SetAmount(c.rQuadHealthStart + 10.0);
+#endif
 		if (c.bBiStunTwoPast || c.Health_GetPoints() < c.rQuadHealthStart)
 		{
 			c.SwitchToBBQuadStance();
@@ -184,7 +188,11 @@ void char_script_BloodBoss::TickScript(float elapsed) // FUNCTION: SHH 0x1093ba9
 				else
 				{
 					float rHealth = c.Health_GetPoints();
+#ifdef _XBOX
+					if (rHealth <= c.rQuadHealthStart + 10.0f)
+#else
 					if (c.rQuadHealthStart + 10.0 >= rHealth)
+#endif
 					{
 						c.SwitchState(11, true);
 						c.bStayStunned = true;
@@ -246,7 +254,7 @@ bool char_script_BloodBoss::IsMoveConditionMet(unsigned int moveCondition, float
 		pass &= c.bOnCeiling;
 	return pass;
 }
-void char_script_BloodBoss::ExecuteCommonMoves(float elapsed) // FUNCTION: SHH 0x1093bfe0 // STUB: SHH360 0x82cc1df0
+void char_script_BloodBoss::ExecuteCommonMoves(float elapsed) // FUNCTION: SHH 0x1093bfe0 // FUNCTION: SHH360 0x82cc1df0
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_BloodBoss);
 	parent::ExecuteCommonMoves(elapsed);
@@ -284,12 +292,14 @@ void char_script_BloodBoss::ExecuteCommonMoves(float elapsed) // FUNCTION: SHH 0
 	}
 	else if (!c.bOnCeiling)
 	{
+#ifndef _XBOX
 		if (c.bForceTaunt)
 		{
 			c.bForceTaunt = false;
 			c.Blend(sq_idx_BloodBoss_Quad_TauntThree, 0, 10, false);
 		}
 		else
+#endif
 		{
 			int iCurAction = c.AI_GetCurrentActionID(0);
 			if (iCurAction != ACTIONTYPE_GotoCharacterGoto && iCurAction != ACTIONTYPE_UseCharacterGoto)
@@ -441,7 +451,7 @@ bool char_script_BloodBoss::Script_ExecuteScript(const TIDString& ScriptName, vo
 		return parent::Script_ExecuteScript(ScriptName, __pOptionalData);
 }
 
-void char_script_BloodBoss::DetermineWoundDamageType(bool& bHandled, EAICharClass& attackerCharacterClass, TIDString& weaponName, unsigned int& hitLocation, TIDString& damageType, short boneIndex, const TVector& impactPos, const TVector& impactNormal, int& powerLevel) // FUNCTION: SHH 0x1093ccf0 // STUB: SHH360 0x82cbda20
+void char_script_BloodBoss::DetermineWoundDamageType(bool& bHandled, EAICharClass& attackerCharacterClass, TIDString& weaponName, unsigned int& hitLocation, TIDString& damageType, short boneIndex, const TVector& impactPos, const TVector& impactNormal, int& powerLevel) // FUNCTION: SHH 0x1093ccf0 // FUNCTION: SHH360 0x82cbda20
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_BloodBoss);
 	if (damageType == TIDStringLiteral("Undetermined"))
@@ -450,7 +460,9 @@ void char_script_BloodBoss::DetermineWoundDamageType(bool& bHandled, EAICharClas
 		{
 			if (damageType == TIDStringLiteral("Undetermined"))
 			{
+#ifndef _XBOX
 				bool bShot = (weaponName == TIDStringLiteral("Shotgun_Shell") || weaponName == TIDStringLiteral("Rifle_Bullet") || weaponName == TIDStringLiteral("Laser_Blast"));
+#endif
 				if (weaponName == TIDStringLiteral("largeknife"))
 				{
 					if (c.bIsBiped)
@@ -467,10 +479,21 @@ void char_script_BloodBoss::DetermineWoundDamageType(bool& bHandled, EAICharClas
 								if (!c.BiBodyPartsBroken[4])
 								{
 									hitLocation = 0x20000000;
+#ifdef _XBOX
+									if (weaponName == TIDStringLiteral("Laser_Blast") && c.iBiLUArmHits <= 3)
+										c.iBiLUArmHits = 3;
+									else
+									{
+										c.iBiLUArmHits++;
+										if (weaponName == TIDStringLiteral("Rifle_Bullet"))
+											c.iBiLUArmHits++;
+									}
+#else
 									if (bShot && c.iBiLUArmHits <= 3)
 										c.iBiLUArmHits = 3;
 									else
 										c.iBiLUArmHits++;
+#endif
 									if (iBiLUArmHits >= 3)
 									{
 										c.BiBodyPartsBroken[4] = true;
@@ -482,10 +505,21 @@ void char_script_BloodBoss::DetermineWoundDamageType(bool& bHandled, EAICharClas
 								else if (!c.BiBodyPartsBroken[5])
 								{
 									hitLocation = 0x10000000;
+#ifdef _XBOX
+									if (weaponName == TIDStringLiteral("Laser_Blast") && c.iBiLLArmHits <= 3)
+										c.iBiLLArmHits = 3;
+									else
+									{
+										c.iBiLLArmHits++;
+										if (weaponName == TIDStringLiteral("Rifle_Bullet"))
+											c.iBiLLArmHits++;
+									}
+#else
 									if (bShot && c.iBiLLArmHits <= 3)
 										c.iBiLLArmHits = 3;
 									else
 										c.iBiLLArmHits++;
+#endif
 									if (iBiLLArmHits >= 3)
 									{
 										c.BiBodyPartsBroken[5] = true;
@@ -502,10 +536,21 @@ void char_script_BloodBoss::DetermineWoundDamageType(bool& bHandled, EAICharClas
 								if (!c.BiBodyPartsBroken[6])
 								{
 									hitLocation = 0x2000000;
+#ifdef _XBOX
+									if (weaponName == TIDStringLiteral("Laser_Blast") && c.iBiRUArmHits <= 3)
+										c.iBiRUArmHits = 3;
+									else
+									{
+										c.iBiRUArmHits++;
+										if (weaponName == TIDStringLiteral("Rifle_Bullet"))
+											c.iBiRUArmHits++;
+									}
+#else
 									if (bShot && c.iBiRUArmHits <= 3)
 										c.iBiRUArmHits = 3;
 									else
 										c.iBiRUArmHits++;
+#endif
 									if (iBiRUArmHits >= 3)
 									{
 										c.BiBodyPartsBroken[6] = true;
@@ -517,10 +562,21 @@ void char_script_BloodBoss::DetermineWoundDamageType(bool& bHandled, EAICharClas
 								else if (!c.BiBodyPartsBroken[7])
 								{
 									hitLocation = 0x1000000;
+#ifdef _XBOX
+									if (weaponName == TIDStringLiteral("Laser_Blast") && iBiRLArmHits <= 3)
+										c.iBiRLArmHits = 3;
+									else
+									{
+										c.iBiRLArmHits++;
+										if (weaponName == TIDStringLiteral("Rifle_Bullet"))
+											c.iBiRLArmHits++;
+									}
+#else
 									if (bShot && iBiRLArmHits <= 3)
 										c.iBiRLArmHits = 3;
 									else
 										c.iBiRLArmHits++;
+#endif
 									if (iBiRLArmHits >= 3)
 									{
 										c.BiBodyPartsBroken[7] = true;
@@ -553,10 +609,20 @@ void char_script_BloodBoss::DetermineWoundDamageType(bool& bHandled, EAICharClas
 						}
 						else
 						{
+#ifdef _XBOX
+							if (hitLocation & 0x100000)
+#else
 							if ((hitLocation & 0x100000) && !c.BiBodyPartsBroken[0])
+#endif
 							{
 								c.iBiLULegHits++;
+#ifdef _XBOX
+								if (weaponName == TIDStringLiteral("Rifle_Bullet"))
+									c.iBiLULegHits++;
+								if (weaponName == TIDStringLiteral("Laser_Blast") && c.iBiLULegHits <= 3)
+#else
 								if (bShot && c.iBiLULegHits <= 3)
+#endif
 									c.iBiLULegHits = 4;
 								else if (powerLevel == 4 && c.iBiLULegHits <= 3)
 									c.iBiLULegHits++;
@@ -569,11 +635,23 @@ void char_script_BloodBoss::DetermineWoundDamageType(bool& bHandled, EAICharClas
 								else if (c.iBiLULegHits < 4)
 									damageType = TIDStringLiteral("BulletNoBlood");
 							}
+#ifdef _XBOX
+							else if (hitLocation & 0x200000)
+#else
 							else if ((hitLocation & 0x200000) || ((hitLocation & 0x100000) && c.BiBodyPartsBroken[0]))
+#endif
 							{
+#ifndef _XBOX
 								hitLocation = 0x200000;
+#endif
 								c.iBiLLLegHits++;
+#ifdef _XBOX
+								if (weaponName == TIDStringLiteral("Rifle_Bullet"))
+									c.iBiLLLegHits++;
+								if (weaponName == TIDStringLiteral("Laser_Blast") && c.iBiLLLegHits <= 3)
+#else
 								if (bShot && c.iBiLLLegHits <= 3)
+#endif
 									c.iBiLLLegHits = 4;
 								else if (powerLevel == 4 && c.iBiLLLegHits <= 3)
 									c.iBiLLLegHits++;
@@ -586,10 +664,20 @@ void char_script_BloodBoss::DetermineWoundDamageType(bool& bHandled, EAICharClas
 								else if (c.iBiLLLegHits < 4)
 									damageType = TIDStringLiteral("BulletNoBlood");
 							}
+#ifdef _XBOX
+							else if (hitLocation & 0x10000)
+#else
 							else if ((hitLocation & 0x10000) && !c.BiBodyPartsBroken[2])
+#endif
 							{
 								c.iBiRULegHits++;
+#ifdef _XBOX
+								if (weaponName == TIDStringLiteral("Rifle_Bullet"))
+									c.iBiRULegHits++;
+								if (weaponName == TIDStringLiteral("Laser_Blast") && c.iBiRULegHits <= 3)
+#else
 								if (bShot && c.iBiRULegHits <= 3)
+#endif
 									c.iBiRULegHits = 4;
 								else if (powerLevel == 4 && c.iBiRULegHits <= 3)
 									c.iBiRULegHits++;
@@ -602,11 +690,23 @@ void char_script_BloodBoss::DetermineWoundDamageType(bool& bHandled, EAICharClas
 								else if (c.iBiRULegHits < 4)
 									damageType = TIDStringLiteral("BulletNoBlood");
 							}
+#ifdef _XBOX
+							else if (hitLocation & 0x20000)
+#else
 							else if ((hitLocation & 0x20000) || ((hitLocation & 0x10000) && c.BiBodyPartsBroken[2]))
+#endif
 							{
+#ifndef _XBOX
 								hitLocation = 0x20000;
+#endif
 								c.iBiRLLegHits++;
+#ifdef _XBOX
+								if (weaponName == TIDStringLiteral("Rifle_Bullet"))
+									c.iBiRLLegHits++;
+								if (weaponName == TIDStringLiteral("Laser_Blast") && c.iBiRLLegHits <= 3)
+#else
 								if (bShot && c.iBiRLLegHits <= 3)
+#endif
 									c.iBiRLLegHits = 4;
 								else if (powerLevel == 4 && c.iBiRLLegHits <= 3)
 									c.iBiRLLegHits++;
@@ -622,7 +722,13 @@ void char_script_BloodBoss::DetermineWoundDamageType(bool& bHandled, EAICharClas
 							else if (hitLocation & 0x20000000)
 							{
 								c.iBiLUArmHits++;
+#ifdef _XBOX
+								if (weaponName == TIDStringLiteral("Rifle_Bullet"))
+									c.iBiLUArmHits++;
+								if (weaponName == TIDStringLiteral("Laser_Blast") && c.iBiLUArmHits <= 3)
+#else
 								if (bShot && c.iBiLUArmHits <= 3)
+#endif
 									c.iBiLUArmHits = 3;
 								else if (powerLevel == 4 && c.iBiLUArmHits <= 2)
 									c.iBiLUArmHits++;
@@ -639,7 +745,13 @@ void char_script_BloodBoss::DetermineWoundDamageType(bool& bHandled, EAICharClas
 							else if (hitLocation & 0x10000000)
 							{
 								c.iBiLLArmHits++;
+#ifdef _XBOX
+								if (weaponName == TIDStringLiteral("Rifle_Bullet"))
+									c.iBiLLArmHits++;
+								if (weaponName == TIDStringLiteral("Laser_Blast") && c.iBiLLArmHits <= 2)
+#else
 								if (bShot && c.iBiLLArmHits <= 2)
+#endif
 									c.iBiLLArmHits = 3;
 								else if (powerLevel == 4 && c.iBiLLArmHits <= 2)
 									c.iBiLLArmHits++;
@@ -658,7 +770,13 @@ void char_script_BloodBoss::DetermineWoundDamageType(bool& bHandled, EAICharClas
 								if (!c.BiBodyPartsBroken[4])
 								{
 									c.iBiLUArmHits++;
+#ifdef _XBOX
+									if (weaponName == TIDStringLiteral("Rifle_Bullet"))
+										c.iBiLUArmHits++;
+									if (weaponName == TIDStringLiteral("Laser_Blast") && c.iBiLUArmHits <= 2)
+#else
 									if (bShot && c.iBiLUArmHits <= 2)
+#endif
 										c.iBiLUArmHits = 3;
 									else if (powerLevel == 4 && c.iBiLUArmHits <= 2)
 										c.iBiLUArmHits++;
@@ -676,7 +794,13 @@ void char_script_BloodBoss::DetermineWoundDamageType(bool& bHandled, EAICharClas
 								else if (!c.BiBodyPartsBroken[5])
 								{
 									c.iBiLLArmHits++;
+#ifdef _XBOX
+									if (weaponName == TIDStringLiteral("Rifle_Bullet"))
+										c.iBiLLArmHits++;
+									if (weaponName == TIDStringLiteral("Laser_Blast") && c.iBiLLArmHits <= 2)
+#else
 									if (bShot && c.iBiLLArmHits <= 2)
+#endif
 										c.iBiLLArmHits = 3;
 									else if (powerLevel == 4 && c.iBiLLArmHits <= 2)
 										c.iBiLLArmHits++;
@@ -695,7 +819,13 @@ void char_script_BloodBoss::DetermineWoundDamageType(bool& bHandled, EAICharClas
 							else if (hitLocation & 0x2000000)
 							{
 								c.iBiRUArmHits++;
+#ifdef _XBOX
+								if (weaponName == TIDStringLiteral("Rifle_Bullet"))
+									c.iBiRUArmHits++;
+								if (weaponName == TIDStringLiteral("Laser_Blast") && c.iBiRUArmHits <= 2)
+#else
 								if (bShot && c.iBiRUArmHits <= 2)
+#endif
 									c.iBiRUArmHits = 3;
 								else if (powerLevel == 4 && c.iBiRUArmHits <= 2)
 									c.iBiRUArmHits++;
@@ -712,7 +842,13 @@ void char_script_BloodBoss::DetermineWoundDamageType(bool& bHandled, EAICharClas
 							else if (hitLocation & 0x1000000)
 							{
 								c.iBiRLArmHits++;
+#ifdef _XBOX
+								if (weaponName == TIDStringLiteral("Rifle_Bullet"))
+									c.iBiRLArmHits++;
+								if (weaponName == TIDStringLiteral("Laser_Blast") && c.iBiRLArmHits <= 2)
+#else
 								if (bShot && c.iBiRLArmHits <= 2)
+#endif
 									c.iBiRLArmHits = 3;
 								else if (powerLevel == 4 && c.iBiRLArmHits <= 2)
 									c.iBiRLArmHits++;
@@ -731,7 +867,13 @@ void char_script_BloodBoss::DetermineWoundDamageType(bool& bHandled, EAICharClas
 								if (!c.BiBodyPartsBroken[6])
 								{
 									c.iBiRUArmHits++;
+#ifdef _XBOX
+									if (weaponName == TIDStringLiteral("Rifle_Bullet"))
+										c.iBiRUArmHits++;
+									if (weaponName == TIDStringLiteral("Laser_Blast") && c.iBiRUArmHits <= 2)
+#else
 									if (bShot && c.iBiRUArmHits <= 2)
+#endif
 										c.iBiRUArmHits = 3;
 									else if (powerLevel == 4 && c.iBiRUArmHits <= 2)
 										c.iBiRUArmHits++;
@@ -749,7 +891,13 @@ void char_script_BloodBoss::DetermineWoundDamageType(bool& bHandled, EAICharClas
 								else if (!c.BiBodyPartsBroken[7])
 								{
 									c.iBiRLArmHits++;
+#ifdef _XBOX
+									if (weaponName == TIDStringLiteral("Rifle_Bullet"))
+										c.iBiRLArmHits++;
+									if (weaponName == TIDStringLiteral("Laser_Blast") && c.iBiRLArmHits <= 2)
+#else
 									if (bShot && c.iBiRLArmHits <= 2)
+#endif
 										c.iBiRLArmHits = 3;
 									else if (powerLevel == 4 && c.iBiRLArmHits <= 2)
 										c.iBiRLArmHits++;
@@ -872,7 +1020,7 @@ void char_script_BloodBoss::TickStateManager(float elapsed) // FUNCTION: SHH 0x1
 
 
 
-void char_script_BloodBoss::UpdateVariables(float elapsed) // FUNCTION: SHH 0x1093fd50 // STUB: SHH360 0x82cbfc58
+void char_script_BloodBoss::UpdateVariables(float elapsed) // FUNCTION: SHH 0x1093fd50 // FUNCTION: SHH360 0x82cbfc58
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_BloodBoss);
 
@@ -890,9 +1038,9 @@ void char_script_BloodBoss::UpdateVariables(float elapsed) // FUNCTION: SHH 0x10
 	}
 	c.UpdateBBAmbientFX();
 
-
+#ifndef _XBOX
 	c.Stun_Change(1000.0f);
-
+#endif
 
 
 
@@ -997,7 +1145,7 @@ void char_script_BloodBoss::ExecuteConditionalScripts(float elapsed) // FUNCTION
 // FUNCTION: SHH 0x10942690 ?ScoreControl@?$TScriptState_bloodboss_stun@Uchar_script_BloodBoss@@@@UAE_NXZ // FUNCTION: SHH360 0x82cc1220
 // FUNCTION: SHH 0x109426e0 ?ExecuteNavigation@?$TScriptState_bloodboss_stun@Uchar_script_BloodBoss@@@@UAEXM@Z // FUNCTION: SHH360 0x82cc1248
 // FUNCTION: SHH 0x10942700 ?ExecuteMoves@?$TScriptState_bloodboss_stun@Uchar_script_BloodBoss@@@@UAEXM@Z // FUNCTION: SHH360 0x82cc1250
-// FUNCTION: SHH 0x10942720 ?DuringCommitted@?$TScriptState_bloodboss_stun@Uchar_script_BloodBoss@@@@UAEXM@Z // STUB: SHH360 0x82cc1258
+// FUNCTION: SHH 0x10942720 ?DuringCommitted@?$TScriptState_bloodboss_stun@Uchar_script_BloodBoss@@@@UAEXM@Z // FUNCTION: SHH360 0x82cc1258
 // FUNCTION: SHH 0x109429d0 ?Init@?$TScriptState_nightmare_death@Uchar_script_BloodBoss@@@@UAEXXZ // FUNCTION: SHH360 0x82cc14e8
 // FUNCTION: SHH 0x109429f0 ?Enter@?$TScriptState_nightmare_death@Uchar_script_BloodBoss@@@@UAEXXZ // FUNCTION: SHH360 0x82cc14f0
 // FUNCTION: SHH 0x10942a20 ?Exit@?$TScriptState_nightmare_death@Uchar_script_BloodBoss@@@@UAEXXZ // FUNCTION: SHH360 0x82cc14f8

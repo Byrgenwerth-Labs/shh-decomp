@@ -134,7 +134,11 @@ void TScriptState_elle_idle<T>::ExecuteNavigation(float elapsed)
 				const float rAnimSpeed = ((c.Turn_AnimSpeed_Max - c.Turn_AnimSpeed_Min) * c.GetTurnScale()) * 2.0f + c.Turn_AnimSpeed_Min;
 				c.Anim_SetSpeed(rAnimSpeed, 0);
 			}
+#ifdef _XBOX
+			c.SetTurnSpeed((c.Idle_TurnSpeed_Max - c.Idle_TurnSpeed_Min) * c.GetTurnScale() * 0.1f + c.Idle_TurnSpeed_Min);
+#else
 			c.SetTurnSpeed((c.Idle_TurnSpeed_Max - c.Idle_TurnSpeed_Min) * c.GetTurnScale() / 10.0 + c.Idle_TurnSpeed_Min);
+#endif
 			if (rAbsAngleDelta != 0.0f)
 				c.Rotate_TowardsFacing(c.IntendedFacingDir(), c.GetTurnSpeed(), false, false);
 		}

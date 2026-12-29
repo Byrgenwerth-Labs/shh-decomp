@@ -74,11 +74,11 @@ void TSHVCamComFirstPerson::ResetVariables() // FUNCTION: SHH 0x10edce60 // STUB
 
 
 
-
-
-
-
-TSHVCamComFirstPerson::TSHVCamComFirstPerson() : m_pFadedPickup(0), m_localYaw(0.0f), m_localPitch(0.0f), m_fadeInDistanceSquared(0.0f), m_fadeOutDistanceSquared(0.0f), m_bFadingIn(false), m_bFadingOut(false), m_bFadedOut(false) // FUNCTION: SHH 0x10edd330 // STUB: SHH360 0x82ba09b0
+TSHVCamComFirstPerson::TSHVCamComFirstPerson() :
+#ifndef _XBOX
+	m_pFadedPickup(0),
+#endif
+	m_localYaw(0.0f), m_localPitch(0.0f), m_fadeInDistanceSquared(0.0f), m_fadeOutDistanceSquared(0.0f), m_bFadingIn(false), m_bFadingOut(false), m_bFadedOut(false) // FUNCTION: SHH 0x10edd330 // FUNCTION: SHH360 0x82ba09b0
 {
 }
 
@@ -88,7 +88,7 @@ TSHVCamComFirstPerson::~TSHVCamComFirstPerson() // FUNCTION: SHH 0x10edd3b0 // F
 }
 
 
-void TSHVCamComFirstPerson::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10edd3d0 // STUB: SHH360 0x82ba15f0
+void TSHVCamComFirstPerson::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10edd3d0 // FUNCTION: SHH360 0x82ba15f0
 {
 	f.XML_Attr("FadeInDistance", m_fadeInDistanceSquared);
 	f.XML_Attr("FadeOutDistance", m_fadeOutDistanceSquared);
@@ -96,14 +96,14 @@ void TSHVCamComFirstPerson::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION:
 }
 
 
-void TSHVCamComFirstPerson::Init(ICameraControl* pOwner) // FUNCTION: SHH 0x10edd410 // STUB: SHH360 0x82ba0a60
+void TSHVCamComFirstPerson::Init(ICameraControl* pOwner) // FUNCTION: SHH 0x10edd410 // FUNCTION: SHH360 0x82ba0a60
 {
 	m_fadeInDistanceSquared *= m_fadeInDistanceSquared;
 	m_fadeOutDistanceSquared *= m_fadeOutDistanceSquared;
 	Parent::Init(pOwner);
 }
 
-void TSHVCamComFirstPerson::ModifyCameraData(TCamData& modified, TControlInput& input, bool firstTime) // FUNCTION: SHH 0x10edd470 // STUB: SHH360 0x82ba1198
+void TSHVCamComFirstPerson::ModifyCameraData(TCamData& modified, TControlInput& input, bool firstTime) // FUNCTION: SHH 0x10edd470 // STUB: SHH360 0x82ba1198 // Matrix3Transform still emits a call on Xbox.
 {
 	ICharacter* pPlayer = rtti_cast<ICharacter>(TGO::GetPlayer());
 	if (!pPlayer)
@@ -111,6 +111,19 @@ void TSHVCamComFirstPerson::ModifyCameraData(TCamData& modified, TControlInput& 
 
 	modified.m_pos = TGO::GetEyeLocation(pPlayer);
 	bool bPitchChanged = false;
+#ifdef _XBOX
+	if (MAbs(input.m_rotInput.y) > 0.2f)
+	{
+		float fRate = modified.m_elapsed * input.m_rotInput.y * input.m_rotInput.y * 1.5f;
+		m_localPitch = TCameraTools::AddRate(m_localPitch, input.m_rotInput.y > 0.0f ? 5.0f : -5.0f, fRate);
+		bPitchChanged = true;
+	}
+
+	if (MAbs(input.m_rotInput.x) > 0.1f)
+	{
+		float fRate = modified.m_elapsed * input.m_rotInput.x * input.m_rotInput.x * 1.5f;
+		float fDeltaYaw = TCameraTools::AddRate(0.0f, input.m_rotInput.x > 0.0f ? 5.0f : -5.0f, fRate);
+#else
 	if (MAbs(input.m_rotInput.y) > 0.2f || (!static_cast<unsigned char>(IStandard->base.pIF->pDynamicParams->inputstream) || static_cast<IMouseCursor*>(IMouseCursor::GetSingleton())->IsCursorEnabled()))
 	{
 		float fRate = 0.0f;
@@ -158,6 +171,7 @@ void TSHVCamComFirstPerson::ModifyCameraData(TCamData& modified, TControlInput& 
 		{
 			fDeltaYaw = TCameraTools::AddRate(0.0f, -5.0f, fRate);
 		}
+#endif
 		TMatrix3 mRot;
 		Matrix3Construct(mRot, 0.0f, fDeltaYaw, 0.0f);
 		TMatrix4 mPlayer;
@@ -209,19 +223,6 @@ void TSHVCamComFirstPerson::ModifyCameraData(TCamData& modified, TControlInput& 
 	}
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
 void TSHVCamComFirstPerson::PreCache(ICameraControl* pOwner) // FUNCTION: SHH 0x10eddde0 // FUNCTION: SHH360 0x82ba0a80
 {
 }
@@ -232,7 +233,7 @@ void TSHVCamComFirstPerson::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: 
 	Parent::Prop_Serialize(pScriptDef);
 }
 
-void TSHVCamComFirstPerson::GetDebugStrings(TArray<TColorString>& dStrings) // FUNCTION: SHH 0x10edde10 // STUB: SHH360 0x82ba1538
+void TSHVCamComFirstPerson::GetDebugStrings(TArray<TColorString>& dStrings) // FUNCTION: SHH 0x10edde10 // FUNCTION: SHH360 0x82ba1538
 {
 	Parent::GetDebugStrings(dStrings);
 	dStrings.Add(TColorString(g_colorRed, TString("pitch = %f yaw = %f", m_localPitch, m_localYaw)));
@@ -243,7 +244,7 @@ void TSHVCamComFirstPerson::Trigger() // FUNCTION: SHH 0x10eddf20 // FUNCTION: S
 }
 
 
-void TSHVCamComFirstPerson::UnTrigger() // FUNCTION: SHH 0x10eddf40 // STUB: SHH360 0x82ba0a90
+void TSHVCamComFirstPerson::UnTrigger() // FUNCTION: SHH 0x10eddf40 // FUNCTION: SHH360 0x82ba0a90
 {
 	m_bFadingIn = true;
 }
@@ -269,7 +270,7 @@ void TSHVCamComFirstPerson::BlendFinal(bool BlendingIn) // FUNCTION: SHH 0x10edd
 	}
 }
 
-void TSHVCamComFirstPerson::FadePlayer(bool bFadeOut) // FUNCTION: SHH 0x10eddfb0 // STUB: SHH360 0x82ba1030
+void TSHVCamComFirstPerson::FadePlayer(bool bFadeOut) // FUNCTION: SHH 0x10eddfb0 // FUNCTION: SHH360 0x82ba1030
 {
 	if (m_bFadedOut && !bFadeOut)
 	{
@@ -277,11 +278,23 @@ void TSHVCamComFirstPerson::FadePlayer(bool bFadeOut) // FUNCTION: SHH 0x10eddfb
 		if (pPlayer)
 		{
 			pPlayer->m_pMesh->m_pModel->SetVisibilityForNormalCameras(true);
+#ifdef _XBOX
+			TCharacterInventory* pInv = pPlayer->Inventory();
+			if (pInv)
+			{
+				IPickup* pHeld = pInv->HeldItem();
+				if (pHeld)
+				{
+					pHeld->m_pMesh->m_pModel->SetVisibilityForNormalCameras(true);
+				}
+			}
+#else
 			if (m_pFadedPickup)
 			{
 				m_pFadedPickup->m_pMesh->m_pModel->SetVisibilityForNormalCameras(true);
 				m_pFadedPickup = 0;
 			}
+#endif
 		}
 		m_bFadedOut = false;
 	}
@@ -298,28 +311,15 @@ void TSHVCamComFirstPerson::FadePlayer(bool bFadeOut) // FUNCTION: SHH 0x10eddfb
 				if (pHeld)
 				{
 					pHeld->m_pMesh->m_pModel->SetVisibilityForNormalCameras(false);
+#ifndef _XBOX
 					m_pFadedPickup = pHeld;
+#endif
 				}
 			}
 		}
 		m_bFadedOut = true;
 	}
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 

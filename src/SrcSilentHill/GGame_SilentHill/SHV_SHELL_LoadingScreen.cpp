@@ -213,11 +213,7 @@ template _UI::TUIControllerTextureSwitcher* rtti_cast<_UI::TUIControllerTextureS
 
 
 
-
-
-
-
-void _UI::TUILoadingScreenScript::CleanupMemoryPool() // FUNCTION: SHH 0x10d973e0 // STUB: SHH360 0x82ac9598
+void _UI::TUILoadingScreenScript::CleanupMemoryPool() // FUNCTION: SHH 0x10d973e0 // FUNCTION: SHH360 0x82ac9598
 {
 	if (m_dPossibleTipList.Length())
 	{
@@ -237,7 +233,11 @@ void _UI::TUILoadingScreenScript::CleanupMemoryPool() // FUNCTION: SHH 0x10d973e
 					if (pTextureSwitcher)
 					{
 						TResource_Base* pResource = IStandard->base.pIF->pRes->GetResource(pTextureSwitcher->GetNewTextureFilename(), RESOURCETYPE_TEXTURE);
+#ifdef _XBOX
+						IStandard->base.pIF->Res()->Unlock(pResource, false, false);
+#else
 						IStandard->base.pIF->Res()->Unlock(pResource, true, false);
+#endif
 						pResource->m_pData = 0;
 					}
 				}

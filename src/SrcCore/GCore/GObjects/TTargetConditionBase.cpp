@@ -9,9 +9,9 @@
 #include "../../../Slayer/Engine/eGraphics/Helpers/RndFont.h"
 #include "../../GMesh/GMAnimMesh.h"
 #include "GCoreReal.h"
-
-
-
+#ifdef _XBOX
+#include "StdBitField.h"
+#endif
 
 
 
@@ -80,7 +80,7 @@ void TTC_AnimStateDisabler::Reset() // FUNCTION: SHH 0x106f07d0 // FUNCTION: SHH
 	m_bAnimStateIsBlockingTargeting = false;
 }
 
-void TTC_AnimStateDisabler::UpdateCondition(ICharacter* pChar, float elapsed) // FUNCTION: SHH 0x106f07f0 // STUB: SHH360 0x82677af0
+void TTC_AnimStateDisabler::UpdateCondition(ICharacter* pChar, float elapsed) // FUNCTION: SHH 0x106f07f0 // FUNCTION: SHH360 0x82677af0
 {
 	Reset();
 	if (!pChar)

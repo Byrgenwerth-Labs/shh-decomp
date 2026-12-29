@@ -6,6 +6,9 @@
 #include <limits.h>
 #include "../GScript_SilentHill/SHV_SequenceCategories.h"
 #include "StdMathInclude.h"
+#ifdef _XBOX
+#include "PC/StdMathMatrix_pc.hpp"
+#endif
 // include: c:\slayer\PC
 #include "../GScript_SilentHill/SHV_ScriptMessage.h"
 #undef GetObject
@@ -28,9 +31,6 @@
 #include "CameraTools.h"
 #include "StdCollision.h"
 #include "IPickup.h"
-
-
-
 
 
 
@@ -898,7 +898,7 @@ void TCamComCombatSHV::Trigger() // FUNCTION: SHH 0x10d11730 // FUNCTION: SHH360
 }
 
 
-void TCamComCombatSHV::GetDebugStrings(TArray<TColorString>& dStrings) // FUNCTION: SHH 0x10d11750 // STUB: SHH360 0x82a6e338
+void TCamComCombatSHV::GetDebugStrings(TArray<TColorString>& dStrings) // FUNCTION: SHH 0x10d11750 // FUNCTION: SHH360 0x82a6e338
 {
 	TCameraControlComponentBase::GetDebugStrings(dStrings);
 

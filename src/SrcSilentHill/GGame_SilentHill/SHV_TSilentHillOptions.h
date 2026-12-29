@@ -42,12 +42,14 @@ struct TSilentHillOptions
 	float m_footRaisedGain;
 	float m_onOffGain;
 	bool m_footPlacementOn;
+#ifndef _XBOX
 	int unk78; // PC-only option initialized by the constructor.
+#endif
 
 	TSilentHillOptions();
 };
 
-inline TSilentHillOptions::TSilentHillOptions() // FUNCTION: SHH 0x10dee1a0 // STUB: SHH360 0x82afdf78
+inline TSilentHillOptions::TSilentHillOptions() // FUNCTION: SHH 0x10dee1a0 // FUNCTION: SHH360 0x82afdf78
 {
 	m_RenderAHO = false;
 	m_EnableMouseSmoothing = false;
@@ -79,7 +81,9 @@ inline TSilentHillOptions::TSilentHillOptions() // FUNCTION: SHH 0x10dee1a0 // S
 	m_bVerminSystemDebug = false;
 	m_bVerminDebug = false;
 	m_bTipsActive = false;
+#ifndef _XBOX
 	unk78 = 0;
+#endif
 }
 
 #endif

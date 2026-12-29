@@ -4,6 +4,9 @@
 #include "SHV_ISilentHillTextMessageBound.h"
 #include "SHV_SHELL_OnScreenText.h"
 #include <limits.h>
+#ifdef _XBOX
+#include "StdBitField.h"
+#endif
 enum { MANAGERFLAG_UNK2000000 = 0x2000000 };
 #include "SHV_ISilentHillGuiManager.h"
 #include "SHV_UIScript.h"
@@ -35,9 +38,6 @@ const char* g_TextMessageLocations[] = { "Middle", "Bottom" };
 #include "SHV_SHELL_GameScript.h"
 #include "../../Slayer/Engine/eGraphics/Helpers/Rnd3DPrim.h"
 #include "GCoreReal.h"
-
-
-
 
 TTextMessageBoundData::TTextMessageBoundData() // FUNCTION: SHH 0x10d5a580 // FUNCTION: SHH360 0x82a9ceb0
 {
@@ -1205,7 +1205,7 @@ void TTextMessageBound::DisableMessageTick() // FUNCTION: SHH 0x10d5e3a0 // FUNC
 }
 
 
-void TTextMessageBound::Activate() // FUNCTION: SHH 0x10d5e3c0 // STUB: SHH360 0x82aa5418
+void TTextMessageBound::Activate() // FUNCTION: SHH 0x10d5e3c0 // FUNCTION: SHH360 0x82aa5418
 {
 	if (m_bActive)
 		return;

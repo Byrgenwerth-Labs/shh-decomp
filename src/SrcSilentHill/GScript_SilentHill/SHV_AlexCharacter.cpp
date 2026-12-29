@@ -114,17 +114,17 @@ void char_script_Alex::PreCacheLevelSpecific() // FUNCTION: SHH 0x108c3430 // FU
 	{
 		c.PreCacheTertiaryModel("alexorder");
 	}
-
 }
-
-
-
-void char_script_Alex::InitScript() // FUNCTION: SHH 0x108c3470 // STUB: SHH360 0x82c6e9c0
+void char_script_Alex::InitScript() // FUNCTION: SHH 0x108c3470 // FUNCTION: SHH360 0x82c6e9c0
 {
 	char_script_Human::InitScript();
 	SCRIPT_CHARACTER_CONTEXT(char_script_Alex);
 
 	c.sfxRadioSwitch = c.SoundCache("radio_switch", -1);
+#ifdef _XBOX
+	c.sfxTortureChairDrilling = c.SoundCache("drill_struggle1_lp", -1);
+	c.sfxTortureChairStanding = c.SoundCache("drill_struggle2_lp", -1);
+#endif
 	c.FV.SwitchSound = c.SoundCache("flashlight_click", -1);
 
 	c.ConsoleAddVariable("precisionmode", &PrecisionMode, 0);
@@ -1886,9 +1886,7 @@ void char_script_Alex::Melee_OfferAttacks() // FUNCTION: SHH 0x108c94c0 // FUNCT
 
 
 
-
-
-void char_script_Alex::Melee_OfferFinishers() // FUNCTION: SHH 0x108c9810 // STUB: SHH360 0x82c69c38
+void char_script_Alex::Melee_OfferFinishers() // FUNCTION: SHH 0x108c9810 // FUNCTION: SHH360 0x82c69c38
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Alex);
 
@@ -1897,8 +1895,10 @@ void char_script_Alex::Melee_OfferFinishers() // FUNCTION: SHH 0x108c9810 // STU
 		c.AI_Blend(c.bHeavyAttack, sq_idx_Alex_Sepulcher_Finisher_Attempt, 0, 0, false, 8);
 		if (c.bHeavyAttack)
 		{
+#ifndef _XBOX
 			if (c.Hud_IsStrugglePromptActive())
 				c.Hud_UntriggerStrugglePrompt();
+#endif
 
 			scripting::TScriptCharacter* pTargScriptChar = GetScriptCharacter(c.stalkTarget);
 			if (pTargScriptChar)
@@ -2256,7 +2256,6 @@ void scripting::TScriptCharacter::InitLocals() // FUNCTION: SHH 0x108d2410
 	wallSplat = 0;
 	imsReturnSeq = -1;
 }
-
 // X360 home shv_humanrecordplayerims.h:53. char_script_Human::InitLocals calls it out of line; the PC map gives its copy to this object.
 inline void RecordPlayerVariables::Init(char_script_BaseCharacter* pChar) // FUNCTION: SHH 0x108d3840 // FUNCTION: SHH360 0x82c6b958
 {
@@ -2271,7 +2270,6 @@ inline void RecordPlayerVariables::Init(char_script_BaseCharacter* pChar) // FUN
 	AtStart = false;
 	AtEnd = false;
 }
-
 // X360 home shv_humaninventory.h:143. char_script_Human::InitLocals calls it out of line; the PC map gives its copy to this object.
 inline void HumanInventoryVariables::Init(char_script_BaseCharacter* pChar) // FUNCTION: SHH 0x108d3900 // FUNCTION: SHH360 0x82c6bcb0
 {
@@ -2355,9 +2353,8 @@ inline void HumanInventoryVariables::Init(char_script_BaseCharacter* pChar) // F
 	ResetGrabData();
 	SetLoadout(-1, -1, -1, 1, false);
 }
-
 // X360 home shv_basecharacter.h:1021. A declined inline: char_script_Human::InitLocals reserves its frame and calls it out of line.
-inline void char_script_BaseCharacter::InitLocals() // FUNCTION: SHH 0x108d07d0 // STUB: SHH360 0x82c66c50
+inline void char_script_BaseCharacter::InitLocals() // FUNCTION: SHH 0x108d07d0 // FUNCTION: SHH360 0x82c66c50
 {
 	parent::InitLocals();
 	bUseRStickCombatControl = false;
@@ -2389,7 +2386,9 @@ inline void char_script_BaseCharacter::InitLocals() // FUNCTION: SHH 0x108d07d0 
 	tBlockTappedRecently = 0;
 	tPhantomHitBuddyRecently = 0;
 	rDeferredDmgValue = 0.0f;
+#ifndef _XBOX
 	tTimeInReaction = 0;
+#endif
 	rBump_WallDistOverride = -1.0f;
 	rBump_TestDirection = 1.0e38f;
 	rBump_TestDirection_Override = 1.0e38f;
@@ -2422,6 +2421,7 @@ inline void char_script_BaseCharacter::InitLocals() // FUNCTION: SHH 0x108d07d0 
 	bJumpInAir = false;
 	bVulnerable = false;
 #ifdef _XBOX
+	tTimeInReaction = 0;
 	tReactionBuffer = 60;
 #else
 	tReactionBuffer = 0;

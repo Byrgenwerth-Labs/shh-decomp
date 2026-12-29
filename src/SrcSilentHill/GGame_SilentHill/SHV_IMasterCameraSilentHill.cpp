@@ -197,7 +197,7 @@ void ICameraControlManagerSilentHill::SetTrait(unsigned int nTrait, TCameraContr
 #undef DESTROY_CAMERA_TRAIT
 // The copy cases repeat the same assertion and typed assignment.
 #define COPY_CAMERA_TRAIT(Id, Component) case Id: { ASSERT(CopyTraitDst.GetData()); *static_cast<Component*>(CopyTraitDst.GetData()) = static_cast<const Component&>(CopyTraitSrc); } break;
-void ICameraControlManagerSilentHill::CopyTrait(const unsigned int Trait, const TCameraControlComponentBase& Src, TCameraControlComponentController& Dst) // FUNCTION: SHH 0x10d369d0 // STUB: SHH360 0x82a87370
+void ICameraControlManagerSilentHill::CopyTrait(const unsigned int Trait, const TCameraControlComponentBase& Src, TCameraControlComponentController& Dst) // FUNCTION: SHH 0x10d369d0 // FUNCTION: SHH360 0x82a87370
 {
 	if (Trait < 18) return ICameraControlManager::CopyTrait(Trait, Src, Dst);
 	// R36: the original has a lone break before the first case (X360 _d line 205 holds its one branch).
@@ -233,7 +233,7 @@ void ICameraControlManagerSilentHill::CopyTrait(const unsigned int Trait, const 
 #undef COPY_CAMERA_TRAIT
 // Each component supplies its serialized name through XML_GetName.
 #define READ_CAMERA_COMPONENT(Component) if (StrICmp(name, Component::XML_GetName()) == 0) { TCameraControlComponentBase* pComponent = new Component; pComponent->XML_Serialize(f); return pComponent; }
-TCameraControlComponentBase* ICameraControlManagerSilentHill::SetupInstanceController(TXMLPropertyFormatter& f, const char* name) // FUNCTION: SHH 0x10d372a0 // STUB: SHH360 0x82a81018
+TCameraControlComponentBase* ICameraControlManagerSilentHill::SetupInstanceController(TXMLPropertyFormatter& f, const char* name) // FUNCTION: SHH 0x10d372a0 // FUNCTION: SHH360 0x82a81018
 {
 	TCameraControlComponentBase* pComponent = ICameraControlManager::SetupInstanceController(f, name);
 	if (pComponent) return pComponent;
@@ -333,7 +333,7 @@ void ICameraControlManagerSilentHill::Singleton_OnMapEvent(const char* szMapName
 // FUNCTION: SHH 0x10d3a4f0 ??4TCamComCombatFixed@@QAEAAU0@ABU0@@Z // FUNCTION: SHH360 0x82a87278
 // FUNCTION: SHH 0x10d3a680 ??4TCamComAim@@QAEAAU0@ABU0@@Z // FUNCTION: SHH360 0x82a870c8
 // FUNCTION: SHH 0x10d3a890 ??4TCamComAnim@@QAEAAU0@ABU0@@Z // FUNCTION: SHH360 0x82a86680
-// FUNCTION: SHH 0x10d3a9e0 ??4TSHVCamComFirstPerson@@QAEAAU0@ABU0@@Z // STUB: SHH360 0x82a84ab8
+// FUNCTION: SHH 0x10d3a9e0 ??4TSHVCamComFirstPerson@@QAEAAU0@ABU0@@Z // FUNCTION: SHH360 0x82a84ab8
 // FUNCTION: SHH 0x10d3aa80 ??4TSHVCamComSepulcherBossCam@@QAEAAU0@ABU0@@Z // FUNCTION: SHH360 0x82a84b00
 // FUNCTION: SHH 0x10d3ab70 ??4TCameraControlComponentBase@@QAEAAU0@ABU0@@Z
 // FUNCTION: SHH 0x10d3aba0 ?Constructor@?$TControllerItemInterface@UTCamComAim@@@@SAPAUTCamComAim@@XZ // FUNCTION: SHH360 0x82a81700
@@ -406,7 +406,7 @@ template void TControllerItemInterface<TCamComConstPosFocOffset>::Destructor(voi
 template TCamComInvestigation* TControllerItemInterface<TCamComInvestigation>::Constructor();
 // FUNCTION: SHH 0x10d3bac0 ?Destructor@?$TControllerItemInterface@UTCamComInvestigation@@@@SAXPAX@Z // FUNCTION: SHH360 0x82a81f50
 template void TControllerItemInterface<TCamComInvestigation>::Destructor(void*);
-// FUNCTION: SHH 0x10d3bb10 ?Constructor@?$TControllerItemInterface@UTSHVCamComFirstPerson@@@@SAPAUTSHVCamComFirstPerson@@XZ // STUB: SHH360 0x82a81f70
+// FUNCTION: SHH 0x10d3bb10 ?Constructor@?$TControllerItemInterface@UTSHVCamComFirstPerson@@@@SAPAUTSHVCamComFirstPerson@@XZ // FUNCTION: SHH360 0x82a81f70
 template TSHVCamComFirstPerson* TControllerItemInterface<TSHVCamComFirstPerson>::Constructor();
 // FUNCTION: SHH 0x10d3bba0 ?Destructor@?$TControllerItemInterface@UTSHVCamComFirstPerson@@@@SAXPAX@Z // FUNCTION: SHH360 0x82a81fc8
 template void TControllerItemInterface<TSHVCamComFirstPerson>::Destructor(void*);
@@ -475,7 +475,7 @@ template void* TControllerItemInterface<TCamComRunBob>::PropConstructor();
 template void* TControllerItemInterface<TCamComConstPosFocOffset>::PropConstructor();
 // FUNCTION: SHH 0x10d3ca30 ?PropConstructor@?$TControllerItemInterface@UTCamComInvestigation@@@@SAPAXXZ // FUNCTION: SHH360 0x82a828f0
 template void* TControllerItemInterface<TCamComInvestigation>::PropConstructor();
-// FUNCTION: SHH 0x10d3ca50 ?PropConstructor@?$TControllerItemInterface@UTSHVCamComFirstPerson@@@@SAPAXXZ // STUB: SHH360 0x82a82948
+// FUNCTION: SHH 0x10d3ca50 ?PropConstructor@?$TControllerItemInterface@UTSHVCamComFirstPerson@@@@SAPAXXZ // FUNCTION: SHH360 0x82a82948
 template void* TControllerItemInterface<TSHVCamComFirstPerson>::PropConstructor();
 // FUNCTION: SHH 0x10d3ca70 ?PropConstructor@?$TControllerItemInterface@UTSHVCamComSepulcherBossCam@@@@SAPAXXZ // FUNCTION: SHH360 0x82a829a0
 template void* TControllerItemInterface<TSHVCamComSepulcherBossCam>::PropConstructor();

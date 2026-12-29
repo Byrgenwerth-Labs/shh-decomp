@@ -11,10 +11,10 @@
 #include "../../../Slayer/Engine/eGraphics/Geometry/rndModel.h"
 #include "../../../Slayer/Engine/eGraphics/Helpers/Rnd3DPrim.h"
 #include "../../../Slayer/Engine/eGraphics/Geometry/RndModel.hpp"
+#ifdef _XBOX
+#include "PC/StdMathMatrix_pc.hpp"
+#endif
 // flags: /D RND_EXTERNAL
-
-
-
 
 
 
@@ -168,7 +168,7 @@ void ChunkSystem::TChunk::Event_Bump(const TEventParams_Bump& params) // FUNCTIO
 
 
 
-void ChunkSystem::TChunk::Tick(float elapsed) // FUNCTION: SHH 0x10501350 // STUB: SHH360 0x825233b0
+void ChunkSystem::TChunk::Tick(float elapsed) // FUNCTION: SHH 0x10501350 // FUNCTION: SHH360 0x825233b0
 {
 
 
