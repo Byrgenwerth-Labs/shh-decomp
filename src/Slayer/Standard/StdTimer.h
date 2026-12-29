@@ -2,6 +2,9 @@
 #ifndef STDTIMER_H
 #define STDTIMER_H
 
+#ifdef _XBOX
+#include <xtl.h>
+#endif
 #include "StdDynArray.h"
 #include "StdMem_Helper.h"
 enum ETimerGroup {
@@ -34,10 +37,12 @@ struct TTimerManagerContext;
 struct TString;
 struct TTimerManager {
 private:
+#ifndef _XBOX
 	static float s_cpuClocksPerSecond;
 	static float s_cpuClocksPerSecondRcp;
 	static float s_cpuClocksPerMillisecond;
 	static float s_cpuClocksPerMillisecondRcp;
+#endif
 	TTimerManager();
 	~TTimerManager();
 public:
@@ -143,7 +148,11 @@ struct TStdFileHandle;
 
 struct TTimerManagerContext
 {
+#ifdef _XBOX
+	enum { TIMER_GROUP_COUNT = TIMERCAT_COUNT, TIMER_STACK_SIZE = 64 };
+#else
 	enum { TIMER_GROUP_COUNT = 16, TIMER_STACK_SIZE = 64 };
+#endif
 	TTimer dGroup[TIMER_GROUP_COUNT];
 	TTimer root;
 	int m_threadIndex;
@@ -154,6 +163,10 @@ private:
 	bool enabled;
 	bool groupLocked;
 	TArray<TTimer *> dAllocatedList;
+#ifdef _XBOX
+	int m_iLastPIXEventID;
+	LARGE_INTEGER m_PerfFreq;
+#endif
 	ETimerGroup currentGroup;
 	TTimer* pCurrent;
 	TTimer* dStack[TIMER_STACK_SIZE];

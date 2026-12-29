@@ -401,3 +401,43 @@ void xml::DestroySaxParser(TSaxParserInterface* pParser) // FUNCTION: SHH 0x10ca
 
 
 
+// FUNCTION: SHH360 0x82c3ffd8 ??1TSaxParserInterface@@UAA@XZ
+// FUNCTION: SHH360 0x82c40030 ??0TSaxParserInterface@@QAA@XZ
+// FUNCTION: SHH360 0x82c40050 ??0TSaxNameAttribMap@@AAA@XZ
+// FUNCTION: SHH360 0x82c40060 ??0TSaxNode@@AAA@XZ
+// FUNCTION: SHH360 0x82c40070 ??0TInputReader@xml@@QAA@PBDH@Z
+// FUNCTION: SHH360 0x82c40088 ?SetPosition@TInputReader@xml@@QAAXH@Z
+// FUNCTION: SHH360 0x82c40090 ?GetPosition@TInputReader@xml@@QBAHXZ
+// FUNCTION: SHH360 0x82c40098 ?IsEOF@TInputReader@xml@@QBA_NXZ
+// FUNCTION: SHH360 0x82c400b8 ?GetBuffer@TInputReader@xml@@QBAPBDXZ
+// FUNCTION: SHH360 0x82c40488 ??0TNameValue@xml@@QAA@XZ
+// FUNCTION: SHH360 0x82c40530 ??0?$TArray@UTXMLAttribute@@@@QAA@XZ
+// FUNCTION: SHH360 0x82c40620 ?Length@?$TArray@UTNameValue@xml@@@@QBAHXZ
+// FUNCTION: SHH360 0x82c40628 ??0TNameValue@xml@@QAA@ABU01@@Z
+// FUNCTION: SHH360 0x82c40670 ?IsPtrType@?$type_utils@UTXMLAttribute@@@@SA_NXZ
+// FUNCTION: SHH360 0x82c40678 ?IsInGlobalHeap@?$type_utils@UTXMLAttribute@@@@SA_NABUTXMLAttribute@@@Z
+// FUNCTION: SHH360 0x82c40680 ?IsPtrType@?$type_utils@UTNameValue@xml@@@@SA_NXZ
+// FUNCTION: SHH360 0x82c40688 ?IsInGlobalHeap@?$type_utils@UTNameValue@xml@@@@SA_NABUTNameValue@xml@@@Z
+// FUNCTION: SHH360 0x82c40690 ?Begin@?$TArray@UTXMLAttribute@@@@QAAPAUTXMLAttribute@@XZ
+// FUNCTION: SHH360 0x82c40698 ?End@?$TArray@UTXMLAttribute@@@@QAAPAUTXMLAttribute@@XZ
+// FUNCTION: SHH360 0x82c406b0 ?Begin@?$TArray@UTNameValue@xml@@@@QAAPAUTNameValue@xml@@XZ
+// FUNCTION: SHH360 0x82c406b8 ?End@?$TArray@UTNameValue@xml@@@@QAAPAUTNameValue@xml@@XZ
+// FUNCTION: SHH360 0x82c40780 ??$DestroyOpt@PAUTXMLAttribute@@@detail@opt@@YAXPAUTXMLAttribute@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82c407b0 ??_GTNameValue@xml@@QAAPAXI@Z
+// FUNCTION: SHH360 0x82c40810 ??4TNameValue@xml@@QAAAAU01@ABU01@@Z
+// FUNCTION: SHH360 0x82c40858 ??$placement_new@UTXMLAttribute@@U1@@@YAPAUTXMLAttribute@@PAXABU0@@Z
+// FUNCTION: SHH360 0x82c40890 ??$placement_new@UTNameValue@xml@@U12@@@YAPAUTNameValue@xml@@PAXABU01@@Z
+// FUNCTION: SHH360 0x82c408e8 ??0TSaxParser@xml@@IAA@XZ
+// FUNCTION: SHH360 0x82c40d38 ?Back@?$TArray@UTString@@@@QAAAAUTString@@XZ
+// FUNCTION: SHH360 0x82c40d48 ??A?$TArray@UTNameValue@xml@@@@QBAABUTNameValue@xml@@H@Z
+// FUNCTION: SHH360 0x82c40d50 ??$Destroy@PAUTXMLAttribute@@@opt@@YAXPAUTXMLAttribute@@0@Z
+// FUNCTION: SHH360 0x82c40e20 ??$DestroyOpt@PAUTNameValue@xml@@@detail@opt@@YAXPAUTNameValue@xml@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82c40e78 ??$UninitializedCopyOpt@PAUTXMLAttribute@@PAU1@@detail@opt@@YAXPAUTXMLAttribute@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82c40ec0 ??$MoveOpt@PAUTXMLAttribute@@PAU1@@detail@opt@@YAXPAUTXMLAttribute@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82c40f08 ??$UninitializedCopyOpt@PAUTNameValue@xml@@PAU12@@detail@opt@@YAXPAUTNameValue@xml@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82c41170 ??$UninitializedCopy@PAUTXMLAttribute@@PAU1@@opt@@YAXPAUTXMLAttribute@@00@Z
+// FUNCTION: SHH360 0x82c411c0 ??$Move@PAUTXMLAttribute@@PAU1@@opt@@YAXPAUTXMLAttribute@@00@Z
+// FUNCTION: SHH360 0x82c41318 ??$Move@PAUTNameValue@xml@@PAU12@@opt@@YAXPAUTNameValue@xml@@00@Z
+// FUNCTION: SHH360 0x82c419f8 ??0TSaxParserImpl@xml@@QAA@XZ
+// FUNCTION: SHH360 0x82c41a70 ??1TSaxParserImpl@xml@@UAA@XZ
+// FUNCTION: SHH360 0x82c41b90 ?Reserve@?$TArray@UTXMLAttribute@@@@QAAXH@Z

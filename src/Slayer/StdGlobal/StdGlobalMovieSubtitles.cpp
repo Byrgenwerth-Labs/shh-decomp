@@ -134,3 +134,22 @@ TMovieSubtitleManager* TMovieSubtitleManager::Create() // FUNCTION: SHH 0x10f092
 // FUNCTION: SHH 0x10f0b350 ??$Add@PBUTLineEntry@TMovieSubtitleManager@@@?$TArray@UTLineEntry@TMovieSubtitleManager@@@@QAEXPBUTLineEntry@TMovieSubtitleManager@@0@Z // FUNCTION: SHH360 0x82a12bd0
 // FUNCTION: SHH 0x10f0b390 ??$MoveBackwards@PAUTLineEntry@TMovieSubtitleManager@@PAU12@@opt@@YAXPAUTLineEntry@TMovieSubtitleManager@@00@Z // FUNCTION: SHH360 0x82a123a8
 // FUNCTION: SHH 0x10f0b440 ??$Move@PAUTLineEntry@TMovieSubtitleManager@@PAU12@@opt@@YAXPAUTLineEntry@TMovieSubtitleManager@@00@Z // FUNCTION: SHH360 0x82a12428
+// FUNCTION: SHH360 0x82a116f0 ??0TLineEntry@TMovieSubtitleManager@@QAA@XZ
+// FUNCTION: SHH360 0x82a11728 ??0?$THashString@PAUTMovieSpeakerData@TMovieSubtitleManager@@$0CF@@@QAA@_NPAU?$THashAllocator@PAUTMovieSpeakerData@TMovieSubtitleManager@@@@@Z
+// FUNCTION: SHH360 0x82a117a0 ??0?$THashString@PAUTMovieData@TMovieSubtitleManager@@$0CF@@@QAA@_NPAU?$THashAllocator@PAUTMovieData@TMovieSubtitleManager@@@@@Z
+// FUNCTION: SHH360 0x82a118b8 ?Compare@?$THashString@PAUTMovieData@TMovieSubtitleManager@@$0CF@@@QBA_NPBD0@Z
+// FUNCTION: SHH360 0x82a11970 ??0?$THashNode@PAUTMovieData@TMovieSubtitleManager@@@@QAA@XZ
+// FUNCTION: SHH360 0x82a11ad8 ?IsPtrType@?$type_utils@UTLineEntry@TMovieSubtitleManager@@@@SA_NXZ
+// FUNCTION: SHH360 0x82a11ae0 ?IsInGlobalHeap@?$type_utils@UTLineEntry@TMovieSubtitleManager@@@@SA_NABUTLineEntry@TMovieSubtitleManager@@@Z
+// FUNCTION: SHH360 0x82a11ae8 ?Begin@?$TArray@UTLineEntry@TMovieSubtitleManager@@@@QBAPBUTLineEntry@TMovieSubtitleManager@@XZ
+// FUNCTION: SHH360 0x82a11af0 ?End@?$TArray@UTLineEntry@TMovieSubtitleManager@@@@QBAPBUTLineEntry@TMovieSubtitleManager@@XZ
+// FUNCTION: SHH360 0x82a11b70 ?Capacity@?$TArray@UTLineEntry@TMovieSubtitleManager@@@@QBAHXZ
+// FUNCTION: SHH360 0x82a11ba0 ??$placement_new@UTLineEntry@TMovieSubtitleManager@@U12@@@YAPAUTLineEntry@TMovieSubtitleManager@@PAXABU01@@Z
+// FUNCTION: SHH360 0x82a11d78 ??_G?$THashAllocator@PAUTMovieSpeakerData@TMovieSubtitleManager@@@@QAAPAXI@Z
+// FUNCTION: SHH360 0x82a11df0 ??_G?$THashAllocator@PAUTMovieData@TMovieSubtitleManager@@@@QAAPAXI@Z
+// FUNCTION: SHH360 0x82a12078 ??$MoveBackwardsOpt@PAUTLineEntry@TMovieSubtitleManager@@PAU12@@detail@opt@@YAXPAUTLineEntry@TMovieSubtitleManager@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82a120e8 ??$UninitializedCopyOpt@PAUTLineEntry@TMovieSubtitleManager@@PAU12@@detail@opt@@YAXPAUTLineEntry@TMovieSubtitleManager@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82a12130 ??$MoveOpt@PAUTLineEntry@TMovieSubtitleManager@@PAU12@@detail@opt@@YAXPAUTLineEntry@TMovieSubtitleManager@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82a123d8 ??$UninitializedCopy@PAUTLineEntry@TMovieSubtitleManager@@PAU12@@opt@@YAXPAUTLineEntry@TMovieSubtitleManager@@00@Z
+// FUNCTION: SHH360 0x82a12868 ??0TMovieData@TMovieSubtitleManager@@QAA@XZ
+// FUNCTION: SHH360 0x82a12968 ?Reserve@?$TArray@UTLineEntry@TMovieSubtitleManager@@@@QAAXH@Z

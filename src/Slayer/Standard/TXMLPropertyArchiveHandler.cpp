@@ -122,3 +122,19 @@ void TXMLPropertyArchiveHandler::Event_Error(TSaxXMLHandlerInterface::ErrorCodes
 // FUNCTION: SHH 0x10cb3070 ?MoveToNewBuffer@?$TArray@PAUTXMLPropNodeLink@@@@AAEXXZ // FUNCTION: SHH360 0x82c42e18
 // FUNCTION: SHH 0x10cb3120 ?SetAllocLength@?$TArray@PAUTXMLPropNodeLink@@@@QAEXH@Z // FUNCTION: SHH360 0x82c42ea8
 // FUNCTION: SHH 0x10cb32d0 ?Allocate@?$TArray@PAUTXMLPropNodeLink@@@@CAPAPAUTXMLPropNodeLink@@H@Z // FUNCTION: SHH360 0x82c42968
+// FUNCTION: SHH360 0x82c427b0 ?SetValue@TXMLPropNodeLink@@QAAXPAUTXMLPropValueLink@@@Z
+// FUNCTION: SHH360 0x82c427b8 ?GetValue@TXMLAttribute@@QBAPBDXZ
+// FUNCTION: SHH360 0x82c427c0 ?GetAttributeMap@TSaxNode@@QBAABUTSaxNameAttribMap@@XZ
+// FUNCTION: SHH360 0x82c428a0 ?Length@?$TArray@PAUTXMLPropNodeLink@@@@QBAHXZ
+// FUNCTION: SHH360 0x82c428a8 ?Begin@?$TArray@PAUTXMLPropNodeLink@@@@QAAPAPAUTXMLPropNodeLink@@XZ
+// FUNCTION: SHH360 0x82c428b0 ?End@?$TArray@PAUTXMLPropNodeLink@@@@QAAPAPAUTXMLPropNodeLink@@XZ
+// FUNCTION: SHH360 0x82c42950 ?IsPtrType@?$type_utils@PAUTXMLPropNodeLink@@@@SA_NXZ
+// FUNCTION: SHH360 0x82c42958 ?IsInGlobalHeap@?$type_utils@PAUTXMLPropNodeLink@@@@SA_NPBUTXMLPropNodeLink@@@Z
+// FUNCTION: SHH360 0x82c42960 ??$DestroyOpt@PAPAUTXMLPropNodeLink@@@detail@opt@@YAXPAPAUTXMLPropNodeLink@@0U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82c42990 ??$UninitializedCopyOpt@PAPAUTXMLPropNodeLink@@PAPAU1@@detail@opt@@YAXPAPAUTXMLPropNodeLink@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82c429b8 ??$MoveOpt@PAUTXMLPropNodeLink@@@detail@opt@@YAXPAPAUTXMLPropNodeLink@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82c429d8 ?Back@?$TArray@PAUTXMLPropNodeLink@@@@QAAAAPAUTXMLPropNodeLink@@XZ
+// FUNCTION: SHH360 0x82c429e8 ??A?$TArray@PAUTXMLPropNodeLink@@@@QAAAAPAUTXMLPropNodeLink@@H@Z
+// FUNCTION: SHH360 0x82c429f0 ??$Destroy@PAPAUTXMLPropNodeLink@@@opt@@YAXPAPAUTXMLPropNodeLink@@0@Z
+// FUNCTION: SHH360 0x82c429f8 ??$UninitializedCopy@PAPAUTXMLPropNodeLink@@PAPAU1@@opt@@YAXPAPAUTXMLPropNodeLink@@00@Z
+// FUNCTION: SHH360 0x82c42a20 ??$Move@PAPAUTXMLPropNodeLink@@PAPAU1@@opt@@YAXPAPAUTXMLPropNodeLink@@00@Z

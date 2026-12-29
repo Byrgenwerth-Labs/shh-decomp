@@ -198,3 +198,4 @@ inline TFileSystem::~TFileSystem() // FUNCTION: SHH 0x100bbe60 // STUB: SHH360 0
 
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x100bbe40 ??1TFileHandleMgr@@QAE@XZ // FUNCTION: SHH360 0x82c13d78
+// FUNCTION: SHH360 0x82c13a08 ?GetRoot@TFileSystem@@QBAPBDXZ

@@ -297,3 +297,4 @@ void localization::TTextModified::Trim(int lastChar) // FUNCTION: SHH 0x10efc1c0
 	MemCpy(s_buffer, UnicodeString(), lastChar);
 	SetValue(s_buffer, lastChar);
 }
+// FUNCTION: SHH360 0x82a05a08 ?Unicode2ASCII@?A0x55c2ce8e@localization@@YA?AUTString@@PBGH@Z

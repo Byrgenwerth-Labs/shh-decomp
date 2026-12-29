@@ -3825,3 +3825,5 @@ lookbehind_overrun:
 
 /***** End of minilzo.c *****/
 
+// FUNCTION: SHH360 0x82c0b178 lzo_version_string
+// FUNCTION: SHH360 0x82c0b188 lzo_version_date

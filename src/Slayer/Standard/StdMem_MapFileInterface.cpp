@@ -607,3 +607,4 @@ void TStdMem_MapFileInterface::GetCallstackInfoForAddresses(const char* szMapFil
 {
 	ProcessMapFile(szMapFile, pAddresses, nNumAddresses, pDestEntries);
 }
+// FUNCTION: SHH360 0x827e1288 ??0TStackEntry@TStdMem_MapFileInterface@@QAA@XZ

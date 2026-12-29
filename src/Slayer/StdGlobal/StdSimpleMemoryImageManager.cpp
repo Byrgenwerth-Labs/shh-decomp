@@ -197,3 +197,17 @@ void* TMemoryImageAsset_Base::LoadStandard(const TFileName& filename) // FUNCTIO
 // FUNCTION: SHH 0x10f42810 ?MoveToNewBuffer@?$TArray@UTStackEntry@TSimpleMemoryImageManager@@@@AAEXXZ // FUNCTION: SHH360 0x82a36a50
 // FUNCTION: SHH 0x10f428f0 ?SetAllocLength@?$TArray@UTStackEntry@TSimpleMemoryImageManager@@@@QAEXH@Z // FUNCTION: SHH360 0x82a36b08
 // FUNCTION: SHH 0x10f42b30 ?Allocate@?$TArray@UTStackEntry@TSimpleMemoryImageManager@@@@CAPAUTStackEntry@TSimpleMemoryImageManager@@H@Z // FUNCTION: SHH360 0x82a36480
+// FUNCTION: SHH360 0x82a36458 ?Begin@?$TArray@UTStackEntry@TSimpleMemoryImageManager@@@@QAAPAUTStackEntry@TSimpleMemoryImageManager@@XZ
+// FUNCTION: SHH360 0x82a36460 ?IsPtrType@?$type_utils@UTStackEntry@TSimpleMemoryImageManager@@@@SA_NXZ
+// FUNCTION: SHH360 0x82a36468 ?IsInGlobalHeap@?$type_utils@UTStackEntry@TSimpleMemoryImageManager@@@@SA_NABUTStackEntry@TSimpleMemoryImageManager@@@Z
+// FUNCTION: SHH360 0x82a36470 ?Length@?$TArray@UTStackEntry@TSimpleMemoryImageManager@@@@QBAHXZ
+// FUNCTION: SHH360 0x82a36478 ??$DestroyOpt@PAUTStackEntry@TSimpleMemoryImageManager@@@detail@opt@@YAXPAUTStackEntry@TSimpleMemoryImageManager@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82a364b0 ??$placement_new@UTStackEntry@TSimpleMemoryImageManager@@U12@@@YAPAUTStackEntry@TSimpleMemoryImageManager@@PAXABU01@@Z
+// FUNCTION: SHH360 0x82a365e0 ?End@?$TArray@UTStackEntry@TSimpleMemoryImageManager@@@@QAAPAUTStackEntry@TSimpleMemoryImageManager@@XZ
+// FUNCTION: SHH360 0x82a36600 ??$Destroy@PAUTStackEntry@TSimpleMemoryImageManager@@@opt@@YAXPAUTStackEntry@TSimpleMemoryImageManager@@0@Z
+// FUNCTION: SHH360 0x82a36608 ??$UninitializedCopyOpt@PAUTStackEntry@TSimpleMemoryImageManager@@PAU12@@detail@opt@@YAXPAUTStackEntry@TSimpleMemoryImageManager@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82a36648 ??$MoveOpt@PAUTStackEntry@TSimpleMemoryImageManager@@PAU12@@detail@opt@@YAXPAUTStackEntry@TSimpleMemoryImageManager@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82a36880 ??$UninitializedCopy@PAUTStackEntry@TSimpleMemoryImageManager@@PAU12@@opt@@YAXPAUTStackEntry@TSimpleMemoryImageManager@@00@Z
+// FUNCTION: SHH360 0x82a368c8 ??$Move@PAUTStackEntry@TSimpleMemoryImageManager@@PAU12@@opt@@YAXPAUTStackEntry@TSimpleMemoryImageManager@@00@Z
+// FUNCTION: SHH360 0x82a369e8 ?Pop@?$TArray@UTStackEntry@TSimpleMemoryImageManager@@@@QAA?AUTStackEntry@TSimpleMemoryImageManager@@XZ
+// FUNCTION: SHH360 0x82a36f40 ?Push@?$TArray@UTStackEntry@TSimpleMemoryImageManager@@@@QAAXABUTStackEntry@TSimpleMemoryImageManager@@@Z

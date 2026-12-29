@@ -632,3 +632,34 @@ template void TArray<const TOctTreeNode*>::SetAllocLength(int);
 // FUNCTION: SHH 0x100a20e0 ?SetAllocLength@?$TArray@PBUTOctTreeNode@@@@QAEXH@Z // FUNCTION: SHH360 0x82c07710
 // FUNCTION: SHH 0x100a2290 ?Allocate@?$TArray@PBUTOctTreeNode@@@@CAPAPBUTOctTreeNode@@H@Z // FUNCTION: SHH360 0x82c06938
 // FUNCTION: SHH 0x100a22e0 ?Erase@?$TArray@PBUTOctTreeNode@@@@QAEXPAPBUTOctTreeNode@@0@Z // FUNCTION: SHH360 0x82c06d60
+// FUNCTION: SHH360 0x82c06000 ?GetOctTreeBoundingBox@TOctTreeDataInterface@@QBA?AUTBoundBox@@XZ
+// FUNCTION: SHH360 0x82c06040 ?Depth@TOctTreeNode@@QBAIXZ
+// FUNCTION: SHH360 0x82c06048 ??0TOctTreeQueryFilter@@QAA@XZ
+// FUNCTION: SHH360 0x82c06108 ??_GTOctTreeNode@@QAAPAXI@Z
+// FUNCTION: SHH360 0x82c06720 ?Length@?$TArray@PAUTOctTreeDataInterface@@@@QBAHXZ
+// FUNCTION: SHH360 0x82c06728 ?Length@?$TArray@PBUTOctTreeNode@@@@QBAHXZ
+// FUNCTION: SHH360 0x82c06730 ?IsPtrType@?$type_utils@PAUTOctTreeDataInterface@@@@SA_NXZ
+// FUNCTION: SHH360 0x82c06738 ?IsInGlobalHeap@?$type_utils@PAUTOctTreeDataInterface@@@@SA_NPBUTOctTreeDataInterface@@@Z
+// FUNCTION: SHH360 0x82c06740 ?IsPtrType@?$type_utils@PBUTOctTreeNode@@@@SA_NXZ
+// FUNCTION: SHH360 0x82c06748 ?IsInGlobalHeap@?$type_utils@PBUTOctTreeNode@@@@SA_NPBUTOctTreeNode@@@Z
+// FUNCTION: SHH360 0x82c06750 ?Begin@?$TArray@PAUTOctTreeDataInterface@@@@QAAPAPAUTOctTreeDataInterface@@XZ
+// FUNCTION: SHH360 0x82c06758 ?Begin@?$TArray@PAUTOctTreeDataInterface@@@@QBAPBQAUTOctTreeDataInterface@@XZ
+// FUNCTION: SHH360 0x82c06760 ?End@?$TArray@PAUTOctTreeDataInterface@@@@QAAPAPAUTOctTreeDataInterface@@XZ
+// FUNCTION: SHH360 0x82c06778 ?End@?$TArray@PAUTOctTreeDataInterface@@@@QBAPBQAUTOctTreeDataInterface@@XZ
+// FUNCTION: SHH360 0x82c068c8 ?Begin@?$TArray@PBUTOctTreeNode@@@@QAAPAPBUTOctTreeNode@@XZ
+// FUNCTION: SHH360 0x82c068d0 ?End@?$TArray@PBUTOctTreeNode@@@@QAAPAPBUTOctTreeNode@@XZ
+// FUNCTION: SHH360 0x82c068e8 ??$DestroyOpt@PAPAUTOctTreeDataInterface@@@detail@opt@@YAXPAPAUTOctTreeDataInterface@@0U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82c068f0 ??$UninitializedCopyOpt@PAPAUTOctTreeDataInterface@@PAPAU1@@detail@opt@@YAXPAPAUTOctTreeDataInterface@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82c06918 ??$MoveOpt@PAUTOctTreeDataInterface@@@detail@opt@@YAXPAPAUTOctTreeDataInterface@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82c06960 ??$DestroyOpt@PAPBUTOctTreeNode@@@detail@opt@@YAXPAPBUTOctTreeNode@@0U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82c06968 ??$UninitializedCopyOpt@PAPBUTOctTreeNode@@PAPBU1@@detail@opt@@YAXPAPBUTOctTreeNode@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82c06990 ??$MoveOpt@PBUTOctTreeNode@@@detail@opt@@YAXPAPBUTOctTreeNode@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82c06cd0 ??A?$TArray@PAUTOctTreeDataInterface@@@@QAAAAPAUTOctTreeDataInterface@@H@Z
+// FUNCTION: SHH360 0x82c06cd8 ??A?$TArray@PAUTOctTreeDataInterface@@@@QBAABQAUTOctTreeDataInterface@@H@Z
+// FUNCTION: SHH360 0x82c06ce0 ??$Destroy@PAPAUTOctTreeDataInterface@@@opt@@YAXPAPAUTOctTreeDataInterface@@0@Z
+// FUNCTION: SHH360 0x82c06ce8 ??$UninitializedCopy@PAPAUTOctTreeDataInterface@@PAPAU1@@opt@@YAXPAPAUTOctTreeDataInterface@@00@Z
+// FUNCTION: SHH360 0x82c06d10 ??$Move@PAPAUTOctTreeDataInterface@@PAPAU1@@opt@@YAXPAPAUTOctTreeDataInterface@@00@Z
+// FUNCTION: SHH360 0x82c06d30 ??$Destroy@PAPBUTOctTreeNode@@@opt@@YAXPAPBUTOctTreeNode@@0@Z
+// FUNCTION: SHH360 0x82c06d38 ??$UninitializedCopy@PAPBUTOctTreeNode@@PAPBU1@@opt@@YAXPAPBUTOctTreeNode@@00@Z
+// FUNCTION: SHH360 0x82c06e08 ??$Move@PAPBUTOctTreeNode@@PAPBU1@@opt@@YAXPAPBUTOctTreeNode@@00@Z
+// FUNCTION: SHH360 0x82c07940 ?Reserve@?$TArray@PAUTOctTreeDataInterface@@@@QAAXH@Z

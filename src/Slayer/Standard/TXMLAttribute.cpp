@@ -65,3 +65,7 @@ const TXMLAttribute* TSaxNameAttribMap::GetAttribute(int attributeIdx) const // 
 }
 
  // FUNCTION: SHH 0x100fa930 ?At@?$TArray@UTXMLAttribute@@@@QAEAAUTXMLAttribute@@H@Z // FUNCTION: SHH360 0x827dc400
+// FUNCTION: SHH360 0x827dc370 ?GetQualifiedName@TXMLLeafData@@QBAPBDXZ
+// FUNCTION: SHH360 0x827dc3f8 ?Length@?$TArray@UTXMLAttribute@@@@QBAHXZ
+// FUNCTION: SHH360 0x827dc488 ?Length@TSaxNameAttribMap@@QBAHXZ
+// FUNCTION: SHH360 0x827dc4a8 ??A?$TArray@UTXMLAttribute@@@@QAAAAUTXMLAttribute@@H@Z

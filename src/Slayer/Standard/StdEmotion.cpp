@@ -463,3 +463,4 @@ float TEmotionSystem_FacialMood::GetPoseTweenTime(short iChannel) // FUNCTION: S
 
 
 #include <StdDynArray.hpp>
+// FUNCTION: SHH360 0x827e7910 ?Add@?$TMap@UTIDString@@G@@QAAXABUTIDString@@ABG@Z

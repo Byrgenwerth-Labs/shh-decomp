@@ -61,7 +61,7 @@ bool TPropertySystemCommandParser::TPropertySystemXMLParser::Event_StartElement(
 
 
 
-bool TPropertySystemCommandParser::TPropertySystemXMLParser::Event_EndElement(const TString& qName) // FUNCTION: SHH 0x10cc0800 // STUB: SHH360 0x829d5978
+bool TPropertySystemCommandParser::TPropertySystemXMLParser::Event_EndElement(const TString& qName) // FUNCTION: SHH 0x10cc0800 // FUNCTION: SHH360 0x829d5978
 {
 	if (m_currentPair.name == qName)
 	{
@@ -137,3 +137,19 @@ bool TPropertySystemCommandParser::ParsePropertyXML(TTextReader* pPropertyText, 
 // FUNCTION: SHH 0x10cc1330 ?Erase@?$TArray@UTPropertyPair@@@@QAEXPAUTPropertyPair@@0@Z // FUNCTION: SHH360 0x829d5548
 // FUNCTION: SHH 0x10cc1430 ??$Destroy@PAUTPropertyPair@@@opt@@YAXPAUTPropertyPair@@0@Z // FUNCTION: SHH360 0x829d54e8
 // FUNCTION: SHH 0x10cc14e0 ??$MoveOpt@PAUTPropertyPair@@PAU1@@detail@opt@@YAXPAUTPropertyPair@@00U?$IsPODTag@$0A@@01@@Z // FUNCTION: SHH360 0x829d5478
+// FUNCTION: SHH360 0x829d4e58 ?GetQualifiedName@TSaxNode@@QBAPBDXZ
+// FUNCTION: SHH360 0x829d4e68 ??0TSaxXMLHandlerInterface@@QAA@XZ
+// FUNCTION: SHH360 0x829d4e90 ??_GTSaxXMLHandlerInterface@@UAAPAXI@Z
+// FUNCTION: SHH360 0x829d4ed8 ??0TPropertyPair@@QAA@XZ
+// FUNCTION: SHH360 0x829d50d0 ?Length@?$TArray@UTPropertyPair@@@@QBAHXZ
+// FUNCTION: SHH360 0x829d50d8 ??0TPropertyPair@@QAA@ABU0@@Z
+// FUNCTION: SHH360 0x829d5120 ?IsPtrType@?$type_utils@UTPropertyPair@@@@SA_NXZ
+// FUNCTION: SHH360 0x829d5128 ?IsInGlobalHeap@?$type_utils@UTPropertyPair@@@@SA_NABUTPropertyPair@@@Z
+// FUNCTION: SHH360 0x829d5130 ?Begin@?$TArray@UTPropertyPair@@@@QAAPAUTPropertyPair@@XZ
+// FUNCTION: SHH360 0x829d5138 ?End@?$TArray@UTPropertyPair@@@@QAAPAUTPropertyPair@@XZ
+// FUNCTION: SHH360 0x829d5178 ??_GTPropertyPair@@QAAPAXI@Z
+// FUNCTION: SHH360 0x829d51d8 ??4TPropertyPair@@QAAAAU0@ABU0@@Z
+// FUNCTION: SHH360 0x829d5220 ??$placement_new@UTPropertyPair@@U1@@@YAPAUTPropertyPair@@PAXABU0@@Z
+// FUNCTION: SHH360 0x829d53c8 ??$DestroyOpt@PAUTPropertyPair@@@detail@opt@@YAXPAUTPropertyPair@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x829d5420 ??$UninitializedCopyOpt@PAUTPropertyPair@@PAU1@@detail@opt@@YAXPAUTPropertyPair@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x829d5620 ??$Move@PAUTPropertyPair@@PAU1@@opt@@YAXPAUTPropertyPair@@00@Z

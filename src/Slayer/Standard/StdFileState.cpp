@@ -324,3 +324,4 @@ inline int TFileStateTable::FindNextFreeSlot()
 
 	return -1;
 }
+// FUNCTION: SHH360 0x82c13518 ?FindNextFreeSlot@TFileStateTable@@AAAHXZ

@@ -78,3 +78,37 @@ void TNodeGraphManager::PopNodeGraph() // FUNCTION: SHH 0x10cba350 // FUNCTION: 
 // FUNCTION: SHH 0x10cbb960 ??4?$TArray@UTNodeGraphTypeTreeItem@@@@QAEAAU0@ABU0@@Z // The current caller and inline paths do not emit this template instance out of line. // FUNCTION: SHH360 0x82c4ea70
 // FUNCTION: SHH 0x10cbba40 ??$placement_new@UTNodeGraphTypeTreeItem@@U1@@@YAPAUTNodeGraphTypeTreeItem@@PAXABU0@@Z // FUNCTION: SHH360 0x82c4efa0
 // FUNCTION: SHH 0x10cbbb00 ?Reset@?$TArray@UTNodeGraphTypeTreeItem@@@@QAEXXZ // FUNCTION: SHH360 0x82c4e8f8
+// FUNCTION: SHH360 0x82c4d940 ?Length@?$TArray@UTNodeGraphTypeTreeItem@@@@QBAHXZ
+// FUNCTION: SHH360 0x82c4d9d8 ?Begin@?$TArray@UTNodeGraphTypeTreeItem@@@@QAAPAUTNodeGraphTypeTreeItem@@XZ
+// FUNCTION: SHH360 0x82c4d9e0 ?End@?$TArray@UTNodeGraphTypeTreeItem@@@@QAAPAUTNodeGraphTypeTreeItem@@XZ
+// FUNCTION: SHH360 0x82c4da00 ?Back@?$TArray@UTNodeGraphTypeTreeItem@@@@QAAAAUTNodeGraphTypeTreeItem@@XZ
+// FUNCTION: SHH360 0x82c4da10 ?Length@?$TArray@PAUTNodeGraphTypeTreeItem@@@@QBAHXZ
+// FUNCTION: SHH360 0x82c4da18 ?Begin@?$TArray@PAUTNodeGraphTypeTreeItem@@@@QAAPAPAUTNodeGraphTypeTreeItem@@XZ
+// FUNCTION: SHH360 0x82c4da20 ?End@?$TArray@PAUTNodeGraphTypeTreeItem@@@@QAAPAPAUTNodeGraphTypeTreeItem@@XZ
+// FUNCTION: SHH360 0x82c4dac0 ?IsPtrType@?$type_utils@UTNodeGraphTypeTreeItem@@@@SA_NXZ
+// FUNCTION: SHH360 0x82c4dac8 ?IsInGlobalHeap@?$type_utils@UTNodeGraphTypeTreeItem@@@@SA_NABUTNodeGraphTypeTreeItem@@@Z
+// FUNCTION: SHH360 0x82c4dad0 ?IsPtrType@?$type_utils@PAUTNodeGraphTypeTreeItem@@@@SA_NXZ
+// FUNCTION: SHH360 0x82c4dad8 ?IsInGlobalHeap@?$type_utils@PAUTNodeGraphTypeTreeItem@@@@SA_NPBUTNodeGraphTypeTreeItem@@@Z
+// FUNCTION: SHH360 0x82c4db88 ??$DestroyOpt@PAPAUTNodeGraphTypeTreeItem@@@detail@opt@@YAXPAPAUTNodeGraphTypeTreeItem@@0U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82c4dbe8 ?Begin@?$TArray@UTNodeGraphTypeTreeItem@@@@QBAPBUTNodeGraphTypeTreeItem@@XZ
+// FUNCTION: SHH360 0x82c4dbf0 ?End@?$TArray@UTNodeGraphTypeTreeItem@@@@QBAPBUTNodeGraphTypeTreeItem@@XZ
+// FUNCTION: SHH360 0x82c4dc10 ??$UninitializedCopyOpt@PAUTNodeGraphTypeTreeItem@@PAU1@@detail@opt@@YAXPAUTNodeGraphTypeTreeItem@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82c4dc58 ??$UninitializedCopyOpt@PAPAUTNodeGraphTypeTreeItem@@PAPAU1@@detail@opt@@YAXPAPAUTNodeGraphTypeTreeItem@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82c4dc80 ??$MoveOpt@PAUTNodeGraphTypeTreeItem@@@detail@opt@@YAXPAPAUTNodeGraphTypeTreeItem@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82c4de08 ?IsEmpty@?$TArray@PAUTNodeGraphTypeTreeItem@@@@QBA_NXZ
+// FUNCTION: SHH360 0x82c4de28 ?Back@?$TArray@PAUTNodeGraphTypeTreeItem@@@@QAAAAPAUTNodeGraphTypeTreeItem@@XZ
+// FUNCTION: SHH360 0x82c4de88 ??$Destroy@PAPAUTNodeGraphTypeTreeItem@@@opt@@YAXPAPAUTNodeGraphTypeTreeItem@@0@Z
+// FUNCTION: SHH360 0x82c4ded0 ??$UninitializedCopy@PAPAUTNodeGraphTypeTreeItem@@PAPAU1@@opt@@YAXPAPAUTNodeGraphTypeTreeItem@@00@Z
+// FUNCTION: SHH360 0x82c4def8 ??$Move@PAPAUTNodeGraphTypeTreeItem@@PAPAU1@@opt@@YAXPAPAUTNodeGraphTypeTreeItem@@00@Z
+// FUNCTION: SHH360 0x82c4df18 ??0TNodeGraphTypeTreeItemArray@@QAA@XZ
+// FUNCTION: SHH360 0x82c4df70 ??1TNodeGraphTypeTreeItemArray@@UAA@XZ
+// FUNCTION: SHH360 0x82c4e2b0 ??0TNodeGraphTypeTreeItem@@QAA@XZ
+// FUNCTION: SHH360 0x82c4e540 ??_GTNodeGraphTypeTreeItem@@QAAPAXI@Z
+// FUNCTION: SHH360 0x82c4e5d8 ??$MoveOpt@PAUTNodeGraphTypeTreeItem@@PAU1@@detail@opt@@YAXPAUTNodeGraphTypeTreeItem@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82c4e648 ?AddAndGet@?$TArray@UTNodeGraphTypeTreeItem@@@@QAAAAUTNodeGraphTypeTreeItem@@ABU2@@Z
+// FUNCTION: SHH360 0x82c4e768 ??$DestroyOpt@PAUTNodeGraphTypeTreeItem@@@detail@opt@@YAXPAUTNodeGraphTypeTreeItem@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82c4eb10 ??4TNodeGraphTypeTreeItemArray@@QAAAAU0@ABU0@@Z
+// FUNCTION: SHH360 0x82c4eb40 ??4TNodeGraphTypeTreeItem@@QAAAAU0@ABU0@@Z
+// FUNCTION: SHH360 0x82c4edd8 ?Reserve@?$TArray@UTNodeGraphTypeTreeItem@@@@QAAXH@Z
+// FUNCTION: SHH360 0x82c4eed0 ??0TNodeGraphTypeTreeItemArray@@QAA@ABU0@@Z
+// FUNCTION: SHH360 0x82c4ef50 ??0TNodeGraphTypeTreeItem@@QAA@ABU0@@Z

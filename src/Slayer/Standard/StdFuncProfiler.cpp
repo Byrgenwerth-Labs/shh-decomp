@@ -310,3 +310,10 @@ void TFunctionProfiler::Output() // FUNCTION: SHH 0x10095750 // FUNCTION: SHH360
 // FUNCTION: SHH 0x10096e10 ?Expand@?$TArray@PAUTEntry@TFunctionProfiler@@@@AAEXH@Z // FUNCTION: SHH360 0x827ca020
 // FUNCTION: SHH 0x10096eb0 ?Allocate@?$TArray@PAUTEntry@TFunctionProfiler@@@@CAPAPAUTEntry@TFunctionProfiler@@H@Z // FUNCTION: SHH360 0x827c9b50
 // FUNCTION: SHH 0x10096f00 ?MoveToNewBuffer@?$TArray@PAUTEntry@TFunctionProfiler@@@@AAEXXZ // FUNCTION: SHH360 0x827c9db8
+// FUNCTION: SHH360 0x827c9730 ??0TEntry@TFunctionProfiler@@QAA@XZ
+// FUNCTION: SHH360 0x827c9a90 ?IsPtrType@?$type_utils@PAUTEntry@TFunctionProfiler@@@@SA_NXZ
+// FUNCTION: SHH360 0x827c9a98 ?IsInGlobalHeap@?$type_utils@PAUTEntry@TFunctionProfiler@@@@SA_NPBUTEntry@TFunctionProfiler@@@Z
+// FUNCTION: SHH360 0x827c9b78 ??$UninitializedCopyOpt@PAPAUTEntry@TFunctionProfiler@@PAPAU12@@detail@opt@@YAXPAPAUTEntry@TFunctionProfiler@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x827c9ba0 ??$MoveOpt@PAUTEntry@TFunctionProfiler@@@detail@opt@@YAXPAPAUTEntry@TFunctionProfiler@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x827c9bd0 ??$UninitializedCopy@PAPAUTEntry@TFunctionProfiler@@PAPAU12@@opt@@YAXPAPAUTEntry@TFunctionProfiler@@00@Z
+// FUNCTION: SHH360 0x827c9bf8 ??$Move@PAPAUTEntry@TFunctionProfiler@@PAPAU12@@opt@@YAXPAPAUTEntry@TFunctionProfiler@@00@Z

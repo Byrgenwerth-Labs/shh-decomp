@@ -143,3 +143,13 @@ bool TModulatorCos::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x10cacdb0 //
 
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x10cacdf0 ??_ETModulatorCos@@UAEPAXI@Z // FUNCTION: SHH360 0x827da798
+// FUNCTION: SHH360 0x827da5e0 ?InterpolationAxis@TSplineMaster@@QAAXE@Z
+// FUNCTION: SHH360 0x827da760 ?Length@?$TArray@UTTCBKnot@@@@QBAHXZ
+// FUNCTION: SHH360 0x827da768 ?Begin@?$TArray@UTTCBKnot@@@@QAAPAUTTCBKnot@@XZ
+// FUNCTION: SHH360 0x827da770 ?End@?$TArray@UTTCBKnot@@@@QAAPAUTTCBKnot@@XZ
+// FUNCTION: SHH360 0x827da788 ??$DestroyOpt@PAUTTCBKnot@@@detail@opt@@YAXPAUTTCBKnot@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x827da790 ?GetKnotListSize@TSplineMaster@@QAAHXZ
+// FUNCTION: SHH360 0x827da888 ?IsEmpty@?$TArray@UTTCBKnot@@@@QBA_NXZ
+// FUNCTION: SHH360 0x827da8a8 ??$Destroy@PAUTTCBKnot@@@opt@@YAXPAUTTCBKnot@@0@Z
+// FUNCTION: SHH360 0x827da9e8 ?Clear@?$TArray@UTTCBKnot@@@@QAAXXZ
+// FUNCTION: SHH360 0x827daa30 ?ClearKnotList@TSplineMaster@@QAAXXZ

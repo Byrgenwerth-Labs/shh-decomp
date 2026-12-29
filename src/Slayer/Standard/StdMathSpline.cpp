@@ -1401,3 +1401,8 @@ TAxisAngle::TAxisAngle(const TQuat& q) // FUNCTION: SHH 0x1008a6e0
 		Set(0.0f, 0.0f, 0.0f, w);
 	}
 }
+// FUNCTION: SHH360 0x82bf8e98 ?GetRTTIName@T_Keyframe@@SAPBDXZ
+// FUNCTION: SHH360 0x82bf8f20 ?GetRTTIName@TPositionKeyframe@@SAPBDXZ
+// FUNCTION: SHH360 0x82bf8fa8 ?GetRTTIName@TKBPosKeyframe@@SAPBDXZ
+// FUNCTION: SHH360 0x82bf9070 ?GetRTTIName@TKBRotKeyframe@@SAPBDXZ
+// FUNCTION: SHH360 0x82bf9780 ?GetRTTIName@TRotKeyframe@@SAPBDXZ

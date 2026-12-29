@@ -185,16 +185,16 @@ TString TProperty_Float::GetConstraintsString() const // FUNCTION: SHH 0x100eb68
 }
 
 
-
-TString TProperty_Float::GetValueString(float fValue) const // FUNCTION: SHH 0x100eb7b0 // STUB: SHH360 0x82c33af8
+TString TProperty_Float::GetValueString(float fValue) const // FUNCTION: SHH 0x100eb7b0 // FUNCTION: SHH360 0x82c33af8
 {
 	TString str;
-
+#ifdef _XBOX
+	str.Set(MAbs(fValue) >= 100000000.0f ? "%0.4e" : "%0.4f", fValue);
+#else
 	str.Set((fValue < 0.0 ? -fValue : fValue) >= 100000000.0 ? "%0.4e" : "%0.4f", fValue);
-
+#endif
 	return str;
 }
-
 void TProperty_Float::ConstrainItemData(void* aPropertyDataPtr, float& fData) // FUNCTION: SHH 0x100eb890 // FUNCTION: SHH360 0x82c36638
 {
 	if (fData < fMin || fData > fMax)
@@ -1342,7 +1342,7 @@ bool TProperty_FilterGroupInterface::IsChildValid(int nIndex, void* const aPrope
 }
 
 
-bool TProperty_FilterGroupInterface::IsEqualItem(void* aPropertyDataPtr, TProperty* pProperty2, void* aPropertyDataPtr2, void* aPropertyDataPtrDefault, short nArrayIndex) // FUNCTION: SHH 0x100efeb0 // STUB: SHH360 0x82c39558
+bool TProperty_FilterGroupInterface::IsEqualItem(void* aPropertyDataPtr, TProperty* pProperty2, void* aPropertyDataPtr2, void* aPropertyDataPtrDefault, short nArrayIndex) // FUNCTION: SHH 0x100efeb0 // FUNCTION: SHH360 0x82c39558
 {
 	bool bIsEqual = false;
 
@@ -1577,7 +1577,7 @@ unsigned int& TProperty_FlagBit::GetData(void* const aPropertyDataPtr) const // 
 	return *static_cast<unsigned int*>(GetPropertyDataPtr(aPropertyDataPtr));
 }
 
-bool TProperty_FlagBit::IsEqualItem(void* aPropertyDataPtr, TProperty* pProperty2, void* aPropertyDataPtr2, void* aPropertyDataPtrDefault, short nArrayIndex) // FUNCTION: SHH 0x100f0db0 // The RTTI-cast receiver and comparison result still reserve a smaller frame. // STUB: SHH360 0x82c39790
+bool TProperty_FlagBit::IsEqualItem(void* aPropertyDataPtr, TProperty* pProperty2, void* aPropertyDataPtr2, void* aPropertyDataPtrDefault, short nArrayIndex) // FUNCTION: SHH 0x100f0db0 // The RTTI-cast receiver and comparison result still reserve a smaller frame. // FUNCTION: SHH360 0x82c39790
 {
 	return GetValue(aPropertyDataPtr, nArrayIndex) == rtti_cast<TProperty_FlagBit>(pProperty2)->GetValue(aPropertyDataPtr2, nArrayIndex);
 
@@ -1780,7 +1780,7 @@ TString TProperty_Controller::GetString(void* const pCurrent, short nArrayIndex)
 	return TString(nIndex != -1 ? dDesc[nIndex] : "{ Undefined }");
 }
 
-bool TProperty_Controller::IsEqualItem(void* aPropertyDataPtr, TProperty* pProperty2, void* aPropertyDataPtr2, void* aPropertyDataPtrDefault, short nArrayIndex) // FUNCTION: SHH 0x100f18c0 // STUB: SHH360 0x82c39fd0
+bool TProperty_Controller::IsEqualItem(void* aPropertyDataPtr, TProperty* pProperty2, void* aPropertyDataPtr2, void* aPropertyDataPtrDefault, short nArrayIndex) // FUNCTION: SHH 0x100f18c0 // FUNCTION: SHH360 0x82c39fd0
 {
 	bool bReturn = false;
 	TProperty_Controller* pPropertyController2 = rtti_cast<TProperty_Controller>(pProperty2);
@@ -2206,3 +2206,47 @@ template void opt::UninitializedCopy<TControllerHandler *,TControllerHandler *>(
 template void TArray<TProperty_Group *>::Erase(TProperty_Group** first, TProperty_Group** last);
 template void TArray<TControllerHandler>::Erase(TControllerHandler* first, TControllerHandler* last);
 template void opt::Move<TControllerHandler *,TControllerHandler *>(TControllerHandler* first, TControllerHandler* last, TControllerHandler* where);
+// FUNCTION: SHH360 0x82c33368 ??0TControllerHandler@@QAA@ABU0@@Z
+// FUNCTION: SHH360 0x82c333f8 ?Count@TColorModel@@QBAHXZ
+// FUNCTION: SHH360 0x82c35fd0 ?GetTrait@?$TControllerInterface@HX@@QAAHXZ
+// FUNCTION: SHH360 0x82c35fd8 ?GetData@?$TControllerInterface@HX@@QAAPAXXZ
+// FUNCTION: SHH360 0x82c35fe0 ??0?$TPropertyTemplateBase@UTProperty_String@@UTString@@UTProperty@@U2@@@QAA@XZ
+// FUNCTION: SHH360 0x82c36020 ??0?$TPropertyTemplateBase@UTProperty_LongString@@UTString@@UTProperty@@U2@@@QAA@XZ
+// FUNCTION: SHH360 0x82c36060 ??0?$TPropertyTemplateBase@UTProperty_IDString@@UTIDString@@UTProperty@@U2@@@QAA@XZ
+// FUNCTION: SHH360 0x82c360a0 ??0?$TPropertyTemplateBase@UTProperty_LongIDString@@UTIDString@@UTProperty@@U2@@@QAA@XZ
+// FUNCTION: SHH360 0x82c362d8 ?IsPtrType@?$type_utils@PAUTProperty_Group@@@@SA_NXZ
+// FUNCTION: SHH360 0x82c362e0 ?IsInGlobalHeap@?$type_utils@PAUTProperty_Group@@@@SA_NPBUTProperty_Group@@@Z
+// FUNCTION: SHH360 0x82c362e8 ?IsPtrType@?$type_utils@UTControllerHandler@@@@SA_NXZ
+// FUNCTION: SHH360 0x82c362f0 ?IsInGlobalHeap@?$type_utils@UTControllerHandler@@@@SA_NABUTControllerHandler@@@Z
+// FUNCTION: SHH360 0x82c362f8 ?Begin@?$TArray@PBD@@QBAPBQBDXZ
+// FUNCTION: SHH360 0x82c36300 ?End@?$TArray@PBD@@QBAPBQBDXZ
+// FUNCTION: SHH360 0x82c364b0 ??$MathMax@FF@@YAFFF@Z
+// FUNCTION: SHH360 0x82c36518 ??$UninitializedCopyOpt@PAPAUTProperty_Group@@PAPAU1@@detail@opt@@YAXPAPAUTProperty_Group@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82c36540 ??$MoveOpt@PAUTProperty_Group@@@detail@opt@@YAXPAPAUTProperty_Group@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82c36560 ??$placement_new@UTControllerHandler@@U1@@@YAPAUTControllerHandler@@PAXABU0@@Z
+// FUNCTION: SHH360 0x82c367b8 ??0?$TPropertySerializeTemplate@UTProperty_String@@UTString@@U?$TPropertyTemplateBase@UTProperty_String@@UTString@@UTProperty@@U2@@@@@QAA@XZ
+// FUNCTION: SHH360 0x82c36930 ??0?$TPropertySerializeTemplate@UTProperty_LongString@@UTString@@U?$TPropertyTemplateBase@UTProperty_LongString@@UTString@@UTProperty@@U2@@@@@QAA@XZ
+// FUNCTION: SHH360 0x82c36aa8 ??0?$TPropertySerializeTemplate@UTProperty_IDString@@UTIDString@@U?$TPropertyTemplateBase@UTProperty_IDString@@UTIDString@@UTProperty@@U2@@@@@QAA@XZ
+// FUNCTION: SHH360 0x82c36d18 ??0?$TPropertySerializeTemplate@UTProperty_LongIDString@@UTIDString@@U?$TPropertyTemplateBase@UTProperty_LongIDString@@UTIDString@@UTProperty@@U2@@@@@QAA@XZ
+// FUNCTION: SHH360 0x82c371d0 ??A?$TArray@PAUTProperty_FlagBit@@@@QBAABQAUTProperty_FlagBit@@H@Z
+// FUNCTION: SHH360 0x82c371d8 ??A?$TArray@PAUTProperty_Group@@@@QBAABQAUTProperty_Group@@H@Z
+// FUNCTION: SHH360 0x82c371e0 ??A?$TArray@UTControllerHandler@@@@QAAAAUTControllerHandler@@H@Z
+// FUNCTION: SHH360 0x82c371e8 ??$MathRange@FFF@@YAFFFF@Z
+// FUNCTION: SHH360 0x82c37220 ??$UninitializedCopy@PAPAUTProperty_Group@@PAPAU1@@opt@@YAXPAPAUTProperty_Group@@00@Z
+// FUNCTION: SHH360 0x82c372f0 ??$Move@PAPAUTProperty_Group@@PAPAU1@@opt@@YAXPAPAUTProperty_Group@@00@Z
+// FUNCTION: SHH360 0x82c373c0 ??$UninitializedCopyOpt@PAUTControllerHandler@@PAU1@@detail@opt@@YAXPAUTControllerHandler@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82c373f8 ??$MoveOpt@PAUTControllerHandler@@PAU1@@detail@opt@@YAXPAUTControllerHandler@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82c37610 ??0?$TPropertyTemplateSerialize@UTProperty_String@@UTString@@UTProperty@@U2@@@QAA@XZ
+// FUNCTION: SHH360 0x82c376a0 ??0?$TPropertyTemplateSerialize@UTProperty_LongString@@UTString@@UTProperty@@U2@@@QAA@XZ
+// FUNCTION: SHH360 0x82c37730 ??0?$TPropertyTemplateSerialize@UTProperty_IDString@@UTIDString@@UTProperty@@U2@@@QAA@XZ
+// FUNCTION: SHH360 0x82c377c0 ??0?$TPropertyTemplateSerialize@UTProperty_LongIDString@@UTIDString@@UTProperty@@U2@@@QAA@XZ
+// FUNCTION: SHH360 0x82c3aef0 ??0?$TPropertyValueTemplate@UTProperty_String@@UTString@@U?$TPropertyTemplateSerialize@UTProperty_String@@UTString@@UTProperty@@U2@@@@@QAA@XZ
+// FUNCTION: SHH360 0x82c3af80 ??0?$TPropertyValueTemplate@UTProperty_LongString@@UTString@@U?$TPropertyTemplateSerialize@UTProperty_LongString@@UTString@@UTProperty@@U2@@@@@QAA@XZ
+// FUNCTION: SHH360 0x82c3b010 ??0?$TPropertyValueTemplate@UTProperty_IDString@@UTIDString@@U?$TPropertyTemplateSerialize@UTProperty_IDString@@UTIDString@@UTProperty@@U2@@@@@QAA@XZ
+// FUNCTION: SHH360 0x82c3b0a0 ??0?$TPropertyValueTemplate@UTProperty_LongIDString@@UTIDString@@U?$TPropertyTemplateSerialize@UTProperty_LongIDString@@UTIDString@@UTProperty@@U2@@@@@QAA@XZ
+// FUNCTION: SHH360 0x82c3b408 ??0TProperty_IGroup@@QAA@XZ
+// FUNCTION: SHH360 0x82c3b448 ??0TProperty_IGroupPtr@@QAA@XZ
+// FUNCTION: SHH360 0x82c3b488 ??0?$TPropertyTemplate@UTProperty_String@@UTString@@UTProperty@@U2@@@QAA@XZ
+// FUNCTION: SHH360 0x82c3b518 ??0?$TPropertyTemplate@UTProperty_LongString@@UTString@@UTProperty@@U2@@@QAA@XZ
+// FUNCTION: SHH360 0x82c3b5a8 ??0?$TPropertyTemplate@UTProperty_IDString@@UTIDString@@UTProperty@@U2@@@QAA@XZ
+// FUNCTION: SHH360 0x82c3b638 ??0?$TPropertyTemplate@UTProperty_LongIDString@@UTIDString@@UTProperty@@U2@@@QAA@XZ

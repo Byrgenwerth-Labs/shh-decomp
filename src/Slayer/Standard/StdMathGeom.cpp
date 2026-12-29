@@ -557,3 +557,4 @@ int Geom_LineAndPointDistance(const TVector& ps, const TVector& pe, const TVecto
 // FUNCTION: SHH 0x10c91aa0 // FUNCTION: SHH360 0x827c6df8
 // FUNCTION: SHH 0x10c92190
 // FUNCTION: SHH 0x10c921a0 // FUNCTION: SHH360 0x827c70a8
+// FUNCTION: SHH360 0x827c6e00 ?At@?$TArray@UTVector@@@@QBAABUTVector@@H@Z

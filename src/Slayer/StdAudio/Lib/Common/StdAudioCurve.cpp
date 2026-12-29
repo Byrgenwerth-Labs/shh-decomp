@@ -419,3 +419,4 @@ template StdAudioArray<StdAudioCurvePoint>::~StdAudioArray();
 // FUNCTION: SHH360 0x82bb8b30 ??$XML_SerializationDelegate@UStdAudioCurvePoint@StdAudio@@@@YAXAAUStdAudioCurvePoint@StdAudio@@AAUTXMLPropertyFormatter@@@Z
 // FUNCTION: SHH360 0x82bb95b8 ?Reserve@?$TArray@UStdAudioCurvePoint@StdAudio@@@@QAAXH@Z
 // FUNCTION: SHH360 0x82bb9700 ?AddAndGet@?$TArray@UStdAudioCurvePoint@StdAudio@@@@QAAAAUStdAudioCurvePoint@StdAudio@@ABU23@@Z
+// FUNCTION: SHH360 0x82bb8ec8 ?Back@?$TArray@UStdAudioCurvePoint@StdAudio@@@@QAAAAUStdAudioCurvePoint@StdAudio@@XZ

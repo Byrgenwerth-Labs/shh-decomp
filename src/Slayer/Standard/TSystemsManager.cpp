@@ -209,3 +209,17 @@ TSystemsManagerData& TSystemsManager::GetSystemsManagerData(ESystemManagerType e
 // FUNCTION: SHH 0x10107eb0 ?Expand@?$TArray@PAUTSystemsManagerItemBase@@@@AAEXH@Z // FUNCTION: SHH360 0x82c4f948
 // FUNCTION: SHH 0x10107f50 ?SetAllocLength@?$TArray@PAUTSystemsManagerItemBase@@@@QAEXH@Z // FUNCTION: SHH360 0x82c4f798
 // FUNCTION: SHH 0x10108100 ?Allocate@?$TArray@PAUTSystemsManagerItemBase@@@@CAPAPAUTSystemsManagerItemBase@@H@Z // FUNCTION: SHH360 0x82c4f258
+// FUNCTION: SHH360 0x82c4f010 ??0TSystemsManagerData@@QAA@XZ
+// FUNCTION: SHH360 0x82c4f028 ?AddItem@TSystemsManagerData@@QAAXPAUTSystemsManagerItemBase@@@Z
+// FUNCTION: SHH360 0x82c4f050 ?RemoveItem@TSystemsManagerData@@QAAXPAUTSystemsManagerItemBase@@@Z
+// FUNCTION: SHH360 0x82c4f0e8 ?DeinitItem@TSystemsManagerData@@QAAXPAUTSystemsManagerItemBase@@@Z
+// FUNCTION: SHH360 0x82c4f1a0 ?Length@?$TArray@PAUTSystemsManagerItemBase@@@@QBAHXZ
+// FUNCTION: SHH360 0x82c4f1a8 ?Begin@?$TArray@PAUTSystemsManagerItemBase@@@@QAAPAPAUTSystemsManagerItemBase@@XZ
+// FUNCTION: SHH360 0x82c4f1b0 ?End@?$TArray@PAUTSystemsManagerItemBase@@@@QAAPAPAUTSystemsManagerItemBase@@XZ
+// FUNCTION: SHH360 0x82c4f250 ??$DestroyOpt@PAPAUTSystemsManagerItemBase@@@detail@opt@@YAXPAPAUTSystemsManagerItemBase@@0U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82c4f280 ??$UninitializedCopyOpt@PAPAUTSystemsManagerItemBase@@PAPAU1@@detail@opt@@YAXPAPAUTSystemsManagerItemBase@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82c4f2a8 ??$MoveOpt@PAUTSystemsManagerItemBase@@@detail@opt@@YAXPAPAUTSystemsManagerItemBase@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82c4f3c0 ??A?$TArray@PAUTSystemsManagerItemBase@@@@QAAAAPAUTSystemsManagerItemBase@@H@Z
+// FUNCTION: SHH360 0x82c4f3c8 ??$Destroy@PAPAUTSystemsManagerItemBase@@@opt@@YAXPAPAUTSystemsManagerItemBase@@0@Z
+// FUNCTION: SHH360 0x82c4f3d0 ??$UninitializedCopy@PAPAUTSystemsManagerItemBase@@PAPAU1@@opt@@YAXPAPAUTSystemsManagerItemBase@@00@Z
+// FUNCTION: SHH360 0x82c4f3f8 ??$Move@PAPAUTSystemsManagerItemBase@@PAPAU1@@opt@@YAXPAPAUTSystemsManagerItemBase@@00@Z

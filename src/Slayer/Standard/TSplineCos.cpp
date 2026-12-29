@@ -61,3 +61,5 @@ TVector TSplineCos::Interpolate(float fPortion, int nStartKnot) // FUNCTION: SHH
 
 // FUNCTION: SHH 0x10cae470 ??_ETSplineCos@@UAEPAXI@Z // FUNCTION: SHH360 0x827dc098
 // FUNCTION: SHH 0x10cae3a0 ?cos@@YAMM@Z
+// FUNCTION: SHH360 0x827dc010 ?At@?$TArray@UTTCBKnot@@@@QAAAAUTTCBKnot@@H@Z
+// FUNCTION: SHH360 0x827dc0f8 ??A?$TArray@UTTCBKnot@@@@QAAAAUTTCBKnot@@H@Z

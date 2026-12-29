@@ -669,3 +669,8 @@ float TPerlinNoise::PerlinNoise3D(const TVector& noiseLoc) // FUNCTION: SHH 0x10
 }
 
 
+// FUNCTION: SHH360 0x827bed30 ?SCurve@TPerlinNoise@@AAAMM@Z
+// FUNCTION: SHH360 0x827bed50 ?Lerp@TPerlinNoise@@AAAMMMM@Z
+// FUNCTION: SHH360 0x827bed60 ?AT2@TPerlinNoise@@AAAMMMUTVector2@@@Z
+// FUNCTION: SHH360 0x827bed78 ?AT3@TPerlinNoise@@AAAMMMMABUTVector@@@Z
+// FUNCTION: SHH360 0x827bed98 ?Setup@TPerlinNoise@@AAAXMAAH0AAM1@Z

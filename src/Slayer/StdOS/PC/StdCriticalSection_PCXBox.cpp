@@ -72,7 +72,7 @@ void TCriticalSection::Exit() // FUNCTION: SHH 0x10cbcfb0 // FUNCTION: SHH360 0x
 
 
 
-TCriticalSection& TCriticalSection::StdCriticalSection(STD_CRITSEC_CATEGORY eCategory) // FUNCTION: SHH 0x10cbcfe0 // STUB: SHH360 0x82c54330
+TCriticalSection& TCriticalSection::StdCriticalSection(STD_CRITSEC_CATEGORY eCategory) // FUNCTION: SHH 0x10cbcfe0 // FUNCTION: SHH360 0x82c54330
 {
 	static TCriticalSection s_aCriticalSection[STD_CRITSEC_NUMCATEGORIES];
 	ASSERT(eCategory >= STD_CRITSEC_GLOBAL && eCategory < STD_CRITSEC_NUMCATEGORIES);

@@ -168,3 +168,11 @@ const TXMLPropNodeLink* TXMLPropNodeLink::GetSibling(const char* name) const // 
 
 // FUNCTION: SHH 0x10cb3be0 ?Clear@?$TArray@PAUTXMLPropAttrLink@@@@QAEXXZ // FUNCTION: SHH360 0x827dcdb0
 // FUNCTION: SHH 0x10cb3c60 ?At@?$TArray@PAUTXMLPropAttrLink@@@@QAEAAPAUTXMLPropAttrLink@@H@Z // FUNCTION: SHH360 0x827dc6b8
+// FUNCTION: SHH360 0x827dc5e8 ?GetName@TXMLPropAttrLink@@QBAABUTString@@XZ
+// FUNCTION: SHH360 0x827dc5f0 ??1TXMLPropValueLink@@QAA@XZ
+// FUNCTION: SHH360 0x827dc5f8 ??1TXMLPropAttrLink@@QAA@XZ
+// FUNCTION: SHH360 0x827dc698 ?Begin@?$TArray@PAUTXMLPropAttrLink@@@@QBAPBQAUTXMLPropAttrLink@@XZ
+// FUNCTION: SHH360 0x827dc6a0 ?End@?$TArray@PAUTXMLPropAttrLink@@@@QBAPBQAUTXMLPropAttrLink@@XZ
+// FUNCTION: SHH360 0x827dc740 ??_GTXMLPropValueLink@@QAAPAXI@Z
+// FUNCTION: SHH360 0x827dc790 ??_GTXMLPropAttrLink@@QAAPAXI@Z
+// FUNCTION: SHH360 0x827dc8d8 ??A?$TArray@PAUTXMLPropAttrLink@@@@QAAAAPAUTXMLPropAttrLink@@H@Z

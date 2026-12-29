@@ -1228,3 +1228,4 @@ int TFileDiscAccess::SerializeWrite(TFileState& fileState, unsigned int bytesToW
 	return WriteAsync(currentFileState.m_pAsyncFileData, bytesToWrite, pBuffer);
 
 }
+// FUNCTION: SHH360 0x82c0d980 ??_GTFileDiscAccess@@QAAPAXI@Z

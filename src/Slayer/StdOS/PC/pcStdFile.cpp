@@ -304,3 +304,10 @@ bool Dir_GetCurrent(TString& dir) // FUNCTION: SHH 0x10c15fc0 // FUNCTION: SHH36
 // FUNCTION: SHH 0x10c165f0 ?Erase@?$TArray@PAUTRefFile@@@@QAEXPAPAUTRefFile@@0@Z // FUNCTION: SHH360 0x82c539d0
 
 template void TArray<TRefFile*>::Erase(TRefFile** first, TRefFile** last);
+// FUNCTION: SHH360 0x82c538c8 ??0TRefFile@@QAA@XZ
+// FUNCTION: SHH360 0x82c53928 ?IsPtrType@?$type_utils@PAUTRefFile@@@@SA_NXZ
+// FUNCTION: SHH360 0x82c53930 ?IsInGlobalHeap@?$type_utils@PAUTRefFile@@@@SA_NPBUTRefFile@@@Z
+// FUNCTION: SHH360 0x82c53960 ??$UninitializedCopyOpt@PAPAUTRefFile@@PAPAU1@@detail@opt@@YAXPAPAUTRefFile@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82c53988 ??$MoveOpt@PAUTRefFile@@@detail@opt@@YAXPAPAUTRefFile@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82c539a8 ??$UninitializedCopy@PAPAUTRefFile@@PAPAU1@@opt@@YAXPAPAUTRefFile@@00@Z
+// FUNCTION: SHH360 0x82c53a78 ??$Move@PAPAUTRefFile@@PAPAU1@@opt@@YAXPAPAUTRefFile@@00@Z

@@ -317,35 +317,10 @@ TArchive& operator<<(TArchive& aArchive, TTypeInfoPrim& aTypeInfo);
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 template <class T>
 inline T* verify_cast(TRTTI* pData)
-{	ASSERT(rtti_cast<T>( pData ));
+{
+	ASSERT(rtti_cast<T>( pData ));
 	return static_cast<T*>(pData);
 }
 

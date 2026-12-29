@@ -321,7 +321,7 @@ void* ShellGetInstanceHandle() // FUNCTION: SHH360 0x828094a0
 	return 0;
 }
 
-void ShellLog(const char* lpszBuf) // STUB: SHH360 0x828094a8 // The shared TStaticParams noLog offset differs.
+void ShellLog(const char* lpszBuf) // FUNCTION: SHH360 0x828094a8
 {
 	if (IStandard->base.pIF && IStandard->base.pIF->pStaticParams && IStandard->base.pIF->pStaticParams->noLog)
 		return;
@@ -344,7 +344,7 @@ void ShellUserMessageDone() // FUNCTION: SHH360 0x82809568
 
 
 
-void ShellWarning(TWarningCategory category, const char* lpszBuf) // STUB: SHH360 0x82809578 // The shared TStaticParams noLog offset differs.
+void ShellWarning(TWarningCategory category, const char* lpszBuf) // FUNCTION: SHH360 0x82809578
 {
 	if (IStandard->base.pIF && IStandard->base.pIF->pStaticParams && IStandard->base.pIF->pStaticParams->noLog)
 		return;
@@ -375,7 +375,7 @@ void ShellHandleBug(const char* lpszBuf, int nID, bool fTerminate) // FUNCTION: 
 }
 
 
-bool ShellAbort(const char* lpszBuf) // STUB: SHH360 0x82809638 // The version and noLog fields have different offsets in TStaticParams.
+bool ShellAbort(const char* lpszBuf) // FUNCTION: SHH360 0x82809638
 {
 	char buffer[4096];
 	char version[256];

@@ -10,7 +10,7 @@
 #include "../Standard/StdTimer.h"
 
 enum { STREAMGROUP_INITIALLY_LOADED = 1, STREAMGROUP_UI_OWNED = 4, STREAMGROUP_CANCELLED = 8, STREAMGROUP_LARGEST = 0x10, STREAMGROUP_ACTIVATION_DEFERRED = 0x20 };
-static const STD_CRITSEC_CATEGORY STD_CRITSEC_STREAMGROUPTRIGGERLIST_PC = static_cast<STD_CRITSEC_CATEGORY>(35); // The PC build locks the trigger list with 35; the shared enum's STREAMGROUPTRIGGERLIST is 34.
+
 TSynchronizationEvent* TStreamManager::s_pIOSyncEvent;
 TSynchronizationEvent* TStreamManager::s_pStreamThreadSignal;
 volatile bool TStreamManager::s_bStreamThreadBusy; // volatile: X360 PDB streaming state member.
@@ -3638,7 +3638,7 @@ void TStreamManager::LoadStreamGroup(int GroupIndex) // FUNCTION: SHH 0x10f31370
 	if (m_ShutDownState != SD_Idle)
 		return;
 
-	TCriticalSection::StdCriticalSection(STD_CRITSEC_STREAMGROUPTRIGGERLIST_PC).Enter();
+	TCriticalSection::StdCriticalSection(STD_CRITSEC_STREAMGROUPTRIGGERLIST).Enter();
 	if (s_numPendingGroups >= (int)(sizeof(s_pendingGroupList) / sizeof(s_pendingGroupList[0])))
 	{
 		Warning(WARNING_LevelDesign, "Too many groups have been triggered.  Some requests will be ignored.");
@@ -3656,7 +3656,7 @@ void TStreamManager::LoadStreamGroup(int GroupIndex) // FUNCTION: SHH 0x10f31370
 	}
 	if (!bFound)
 		s_pendingGroupList[s_numPendingGroups++] = GroupIndex;
-	TCriticalSection::StdCriticalSection(STD_CRITSEC_STREAMGROUPTRIGGERLIST_PC).Exit();
+	TCriticalSection::StdCriticalSection(STD_CRITSEC_STREAMGROUPTRIGGERLIST).Exit();
 }
 
 
@@ -3678,7 +3678,7 @@ void TStreamManager::LoadStreamGroup(int GroupIndex) // FUNCTION: SHH 0x10f31370
 
 void TStreamManager::ProcessPendingGroupList(bool bCheckCancellationOnly) // FUNCTION: SHH 0x10f314c0 // STUB: SHH360 0x82a27f30
 {
-	TCriticalSectionLocker lock(TCriticalSection::StdCriticalSection(STD_CRITSEC_STREAMGROUPTRIGGERLIST_PC));
+	TCriticalSectionLocker lock(TCriticalSection::StdCriticalSection(STD_CRITSEC_STREAMGROUPTRIGGERLIST));
 	int GroupIndex = -1;
 	int currentGroupIndex = GetCurrentStreamGroup();
 
@@ -4493,3 +4493,106 @@ template void TArray<StreamingStatusAttributes>::Erase(StreamingStatusAttributes
 template StreamingStatusAttributes* placement_new<StreamingStatusAttributes,StreamingStatusAttributes>(void* where, const StreamingStatusAttributes& a1);
 
 template int TArray<int>::Pop();
+// FUNCTION: SHH360 0x82a24df8 ?Reset@TStreamingJob@TStreamManager@@QAAXXZ
+// FUNCTION: SHH360 0x82a24f30 ??1TStreamingJob@TStreamManager@@QAA@XZ
+// FUNCTION: SHH360 0x82a250a8 ??0StreamingBucket@TStreamManager@@QAA@XZ
+// FUNCTION: SHH360 0x82a250e0 ??0StreamingGroup@TStreamManager@@QAA@XZ
+// FUNCTION: SHH360 0x82a254d0 ??0TDuplicateResource@@QAA@XZ
+// FUNCTION: SHH360 0x82a257a0 ??0StreamingStatusAttributes@@QAA@XZ
+// FUNCTION: SHH360 0x82a25848 ?Length@?$TArray@UStreamingBucket@TStreamManager@@@@QBAHXZ
+// FUNCTION: SHH360 0x82a258c8 ?Length@?$TArray@UStreamingGroup@TStreamManager@@@@QBAHXZ
+// FUNCTION: SHH360 0x82a25948 ?Length@?$TArray@UStreamingSector@TStreamManager@@@@QBAHXZ
+// FUNCTION: SHH360 0x82a259c8 ?Length@?$TArray@UStreamingCallback@TStreamManager@@@@QBAHXZ
+// FUNCTION: SHH360 0x82a25a48 ?Length@?$TArray@UStreamingResourceCatalog@TStreamManager@@@@QBAHXZ
+// FUNCTION: SHH360 0x82a25ac8 ?Length@?$TArray@UStreamingInstanceData@TStreamManager@@@@QBAHXZ
+// FUNCTION: SHH360 0x82a25ad0 ??0?$TArray@UTDuplicateResource@@@@QAA@XZ
+// FUNCTION: SHH360 0x82a25b48 ?Length@?$TArray@UTDuplicateResource@@@@QBAHXZ
+// FUNCTION: SHH360 0x82a25b50 ??0StreamingStatusAttributes@@QAA@ABU0@@Z
+// FUNCTION: SHH360 0x82a25b80 ?IsPtrType@?$type_utils@UStreamingBucket@TStreamManager@@@@SA_NXZ
+// FUNCTION: SHH360 0x82a25b88 ?IsInGlobalHeap@?$type_utils@UStreamingBucket@TStreamManager@@@@SA_NABUStreamingBucket@TStreamManager@@@Z
+// FUNCTION: SHH360 0x82a25b90 ?IsPtrType@?$type_utils@UStreamingGroup@TStreamManager@@@@SA_NXZ
+// FUNCTION: SHH360 0x82a25b98 ?IsInGlobalHeap@?$type_utils@UStreamingGroup@TStreamManager@@@@SA_NABUStreamingGroup@TStreamManager@@@Z
+// FUNCTION: SHH360 0x82a25ba0 ?IsPtrType@?$type_utils@UStreamingSector@TStreamManager@@@@SA_NXZ
+// FUNCTION: SHH360 0x82a25ba8 ?IsInGlobalHeap@?$type_utils@UStreamingSector@TStreamManager@@@@SA_NABUStreamingSector@TStreamManager@@@Z
+// FUNCTION: SHH360 0x82a25bb0 ?IsPtrType@?$type_utils@UStreamingCallback@TStreamManager@@@@SA_NXZ
+// FUNCTION: SHH360 0x82a25bb8 ?IsInGlobalHeap@?$type_utils@UStreamingCallback@TStreamManager@@@@SA_NABUStreamingCallback@TStreamManager@@@Z
+// FUNCTION: SHH360 0x82a25bc0 ?IsPtrType@?$type_utils@UStreamingInstanceData@TStreamManager@@@@SA_NXZ
+// FUNCTION: SHH360 0x82a25bc8 ?IsInGlobalHeap@?$type_utils@UStreamingInstanceData@TStreamManager@@@@SA_NABUStreamingInstanceData@TStreamManager@@@Z
+// FUNCTION: SHH360 0x82a25bd0 ?IsPtrType@?$type_utils@UTDuplicateResource@@@@SA_NXZ
+// FUNCTION: SHH360 0x82a25bd8 ?IsInGlobalHeap@?$type_utils@UTDuplicateResource@@@@SA_NABUTDuplicateResource@@@Z
+// FUNCTION: SHH360 0x82a25be0 ?IsPtrType@?$type_utils@UStreamingStatusAttributes@@@@SA_NXZ
+// FUNCTION: SHH360 0x82a25be8 ?IsInGlobalHeap@?$type_utils@UStreamingStatusAttributes@@@@SA_NABUStreamingStatusAttributes@@@Z
+// FUNCTION: SHH360 0x82a25bf0 ?Begin@?$TArray@UStreamingBucket@TStreamManager@@@@QAAPAUStreamingBucket@TStreamManager@@XZ
+// FUNCTION: SHH360 0x82a25bf8 ?End@?$TArray@UStreamingBucket@TStreamManager@@@@QAAPAUStreamingBucket@TStreamManager@@XZ
+// FUNCTION: SHH360 0x82a25c98 ?Begin@?$TArray@UStreamingGroup@TStreamManager@@@@QAAPAUStreamingGroup@TStreamManager@@XZ
+// FUNCTION: SHH360 0x82a25ca0 ?End@?$TArray@UStreamingGroup@TStreamManager@@@@QAAPAUStreamingGroup@TStreamManager@@XZ
+// FUNCTION: SHH360 0x82a25d50 ?Begin@?$TArray@UStreamingSector@TStreamManager@@@@QAAPAUStreamingSector@TStreamManager@@XZ
+// FUNCTION: SHH360 0x82a25d58 ?End@?$TArray@UStreamingSector@TStreamManager@@@@QAAPAUStreamingSector@TStreamManager@@XZ
+// FUNCTION: SHH360 0x82a25df8 ?Begin@?$TArray@UStreamingCallback@TStreamManager@@@@QAAPAUStreamingCallback@TStreamManager@@XZ
+// FUNCTION: SHH360 0x82a25e00 ?End@?$TArray@UStreamingCallback@TStreamManager@@@@QAAPAUStreamingCallback@TStreamManager@@XZ
+// FUNCTION: SHH360 0x82a25ea0 ?Begin@?$TArray@UStreamingResourceCatalog@TStreamManager@@@@QAAPAUStreamingResourceCatalog@TStreamManager@@XZ
+// FUNCTION: SHH360 0x82a25ea8 ?End@?$TArray@UStreamingResourceCatalog@TStreamManager@@@@QAAPAUStreamingResourceCatalog@TStreamManager@@XZ
+// FUNCTION: SHH360 0x82a25f48 ?Begin@?$TArray@UStreamingInstanceData@TStreamManager@@@@QAAPAUStreamingInstanceData@TStreamManager@@XZ
+// FUNCTION: SHH360 0x82a25f50 ?End@?$TArray@UStreamingInstanceData@TStreamManager@@@@QAAPAUStreamingInstanceData@TStreamManager@@XZ
+// FUNCTION: SHH360 0x82a25ff0 ?Begin@?$TArray@UTDuplicateResource@@@@QAAPAUTDuplicateResource@@XZ
+// FUNCTION: SHH360 0x82a25ff8 ?End@?$TArray@UTDuplicateResource@@@@QAAPAUTDuplicateResource@@XZ
+// FUNCTION: SHH360 0x82a26178 ??$DestroyOpt@PAUStreamingSector@TStreamManager@@@detail@opt@@YAXPAUStreamingSector@TStreamManager@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82a261a8 ??$DestroyOpt@PAUStreamingCallback@TStreamManager@@@detail@opt@@YAXPAUStreamingCallback@TStreamManager@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82a261b0 ??$DestroyOpt@PAUStreamingResourceCatalog@TStreamManager@@@detail@opt@@YAXPAUStreamingResourceCatalog@TStreamManager@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82a261e0 ??$DestroyOpt@PAUStreamingInstanceData@TStreamManager@@@detail@opt@@YAXPAUStreamingInstanceData@TStreamManager@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82a26240 ??_GStreamingBucket@TStreamManager@@QAAPAXI@Z
+// FUNCTION: SHH360 0x82a26290 ??_GStreamingGroup@TStreamManager@@QAAPAXI@Z
+// FUNCTION: SHH360 0x82a262e0 ??_GTDuplicateResource@@QAAPAXI@Z
+// FUNCTION: SHH360 0x82a263d0 ??4TDuplicateResource@@QAAAAU0@ABU0@@Z
+// FUNCTION: SHH360 0x82a26420 ??$placement_new@UStreamingBucket@TStreamManager@@U12@@@YAPAUStreamingBucket@TStreamManager@@PAXABU01@@Z
+// FUNCTION: SHH360 0x82a26458 ??$placement_new@UStreamingGroup@TStreamManager@@U12@@@YAPAUStreamingGroup@TStreamManager@@PAXABU01@@Z
+// FUNCTION: SHH360 0x82a26490 ??$placement_new@UStreamingSector@TStreamManager@@U12@@@YAPAUStreamingSector@TStreamManager@@PAXABU01@@Z
+// FUNCTION: SHH360 0x82a264b8 ??$placement_new@UStreamingCallback@TStreamManager@@U12@@@YAPAUStreamingCallback@TStreamManager@@PAXABU01@@Z
+// FUNCTION: SHH360 0x82a264e0 ??$placement_new@UStreamingInstanceData@TStreamManager@@U12@@@YAPAUStreamingInstanceData@TStreamManager@@PAXABU01@@Z
+// FUNCTION: SHH360 0x82a26518 ??$placement_new@UTDuplicateResource@@U1@@@YAPAUTDuplicateResource@@PAXABU0@@Z
+// FUNCTION: SHH360 0x82a26590 ??$placement_new@UStreamingResourceCatalog@TStreamManager@@U12@@@YAPAUStreamingResourceCatalog@TStreamManager@@PAXABU01@@Z
+// FUNCTION: SHH360 0x82a265b8 ??0TStreamingJob@TStreamManager@@QAA@XZ
+// FUNCTION: SHH360 0x82a26600 ??_GTStreamingJob@TStreamManager@@QAAPAXI@Z
+// FUNCTION: SHH360 0x82a26778 ??A?$TArray@UStreamingBucket@TStreamManager@@@@QAAAAUStreamingBucket@TStreamManager@@H@Z
+// FUNCTION: SHH360 0x82a26780 ??A?$TArray@UStreamingGroup@TStreamManager@@@@QAAAAUStreamingGroup@TStreamManager@@H@Z
+// FUNCTION: SHH360 0x82a26788 ??A?$TArray@UStreamingSector@TStreamManager@@@@QAAAAUStreamingSector@TStreamManager@@H@Z
+// FUNCTION: SHH360 0x82a26790 ??A?$TArray@UStreamingCallback@TStreamManager@@@@QAAAAUStreamingCallback@TStreamManager@@H@Z
+// FUNCTION: SHH360 0x82a26798 ??A?$TArray@UStreamingResourceCatalog@TStreamManager@@@@QAAAAUStreamingResourceCatalog@TStreamManager@@H@Z
+// FUNCTION: SHH360 0x82a267a0 ??A?$TArray@UStreamingInstanceData@TStreamManager@@@@QAAAAUStreamingInstanceData@TStreamManager@@H@Z
+// FUNCTION: SHH360 0x82a267a8 ??A?$TArray@UTDuplicateResource@@@@QAAAAUTDuplicateResource@@H@Z
+// FUNCTION: SHH360 0x82a267b0 ??$Destroy@PAUStreamingSector@TStreamManager@@@opt@@YAXPAUStreamingSector@TStreamManager@@0@Z
+// FUNCTION: SHH360 0x82a267b8 ??$Destroy@PAUStreamingCallback@TStreamManager@@@opt@@YAXPAUStreamingCallback@TStreamManager@@0@Z
+// FUNCTION: SHH360 0x82a267c0 ??$Destroy@PAUStreamingResourceCatalog@TStreamManager@@@opt@@YAXPAUStreamingResourceCatalog@TStreamManager@@0@Z
+// FUNCTION: SHH360 0x82a267c8 ??$Destroy@PAUStreamingInstanceData@TStreamManager@@@opt@@YAXPAUStreamingInstanceData@TStreamManager@@0@Z
+// FUNCTION: SHH360 0x82a267d0 ??$DestroyOpt@PAUStreamingBucket@TStreamManager@@@detail@opt@@YAXPAUStreamingBucket@TStreamManager@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82a26820 ??$DestroyOpt@PAUStreamingGroup@TStreamManager@@@detail@opt@@YAXPAUStreamingGroup@TStreamManager@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82a26870 ??$DestroyOpt@PAUTDuplicateResource@@@detail@opt@@YAXPAUTDuplicateResource@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82a268c0 ??$UninitializedCopyOpt@PAUStreamingBucket@TStreamManager@@PAU12@@detail@opt@@YAXPAUStreamingBucket@TStreamManager@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82a26908 ??$UninitializedCopyOpt@PAUStreamingGroup@TStreamManager@@PAU12@@detail@opt@@YAXPAUStreamingGroup@TStreamManager@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82a26a00 ??$UninitializedCopyOpt@PAUStreamingSector@TStreamManager@@PAU12@@detail@opt@@YAXPAUStreamingSector@TStreamManager@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82a26ae8 ??$UninitializedCopyOpt@PAUStreamingCallback@TStreamManager@@PAU12@@detail@opt@@YAXPAUStreamingCallback@TStreamManager@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82a26b20 ??$UninitializedCopyOpt@PAUStreamingInstanceData@TStreamManager@@PAU12@@detail@opt@@YAXPAUStreamingInstanceData@TStreamManager@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82a26b68 ??$UninitializedCopyOpt@PAUTDuplicateResource@@PAU1@@detail@opt@@YAXPAUTDuplicateResource@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82a26c88 ??$UninitializedCopyOpt@PAUStreamingStatusAttributes@@PAU1@@detail@opt@@YAXPAUStreamingStatusAttributes@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82a26cd8 ??$MoveOpt@PAUStreamingBucket@TStreamManager@@PAU12@@detail@opt@@YAXPAUStreamingBucket@TStreamManager@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82a26d48 ??$MoveOpt@PAUStreamingGroup@TStreamManager@@PAU12@@detail@opt@@YAXPAUStreamingGroup@TStreamManager@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82a26db8 ??$MoveOpt@PAUStreamingSector@TStreamManager@@PAU12@@detail@opt@@YAXPAUStreamingSector@TStreamManager@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82a26df0 ??$MoveOpt@PAUStreamingCallback@TStreamManager@@PAU12@@detail@opt@@YAXPAUStreamingCallback@TStreamManager@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82a26e28 ??$UninitializedCopyOpt@PAUStreamingResourceCatalog@TStreamManager@@PAU12@@detail@opt@@YAXPAUStreamingResourceCatalog@TStreamManager@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82a26e60 ??$MoveOpt@PAUStreamingResourceCatalog@TStreamManager@@PAU12@@detail@opt@@YAXPAUStreamingResourceCatalog@TStreamManager@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82a26e98 ??$MoveOpt@PAUStreamingInstanceData@TStreamManager@@PAU12@@detail@opt@@YAXPAUStreamingInstanceData@TStreamManager@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82a26ee0 ??$MoveOpt@PAUTDuplicateResource@@PAU1@@detail@opt@@YAXPAUTDuplicateResource@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82a26f48 ??$MoveOpt@PAUStreamingStatusAttributes@@PAU1@@detail@opt@@YAXPAUStreamingStatusAttributes@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82a28e30 ??$UninitializedCopy@PAUStreamingBucket@TStreamManager@@PAU12@@opt@@YAXPAUStreamingBucket@TStreamManager@@00@Z
+// FUNCTION: SHH360 0x82a28e80 ??$UninitializedCopy@PAUStreamingGroup@TStreamManager@@PAU12@@opt@@YAXPAUStreamingGroup@TStreamManager@@00@Z
+// FUNCTION: SHH360 0x82a28ed0 ??$UninitializedCopy@PAUStreamingSector@TStreamManager@@PAU12@@opt@@YAXPAUStreamingSector@TStreamManager@@00@Z
+// FUNCTION: SHH360 0x82a28f10 ??$UninitializedCopy@PAUStreamingCallback@TStreamManager@@PAU12@@opt@@YAXPAUStreamingCallback@TStreamManager@@00@Z
+// FUNCTION: SHH360 0x82a28f50 ??$UninitializedCopy@PAUStreamingInstanceData@TStreamManager@@PAU12@@opt@@YAXPAUStreamingInstanceData@TStreamManager@@00@Z
+// FUNCTION: SHH360 0x82a28fa0 ??$UninitializedCopy@PAUTDuplicateResource@@PAU1@@opt@@YAXPAUTDuplicateResource@@00@Z
+// FUNCTION: SHH360 0x82a28ff0 ??$UninitializedCopy@PAUStreamingStatusAttributes@@PAU1@@opt@@YAXPAUStreamingStatusAttributes@@00@Z
+// FUNCTION: SHH360 0x82a291d0 ??$Move@PAUStreamingSector@TStreamManager@@PAU12@@opt@@YAXPAUStreamingSector@TStreamManager@@00@Z
+// FUNCTION: SHH360 0x82a29210 ??$Move@PAUStreamingCallback@TStreamManager@@PAU12@@opt@@YAXPAUStreamingCallback@TStreamManager@@00@Z
+// FUNCTION: SHH360 0x82a29250 ??$UninitializedCopy@PAUStreamingResourceCatalog@TStreamManager@@PAU12@@opt@@YAXPAUStreamingResourceCatalog@TStreamManager@@00@Z
+// FUNCTION: SHH360 0x82a29290 ??$Move@PAUStreamingResourceCatalog@TStreamManager@@PAU12@@opt@@YAXPAUStreamingResourceCatalog@TStreamManager@@00@Z
+// FUNCTION: SHH360 0x82a292d0 ??$Move@PAUStreamingInstanceData@TStreamManager@@PAU12@@opt@@YAXPAUStreamingInstanceData@TStreamManager@@00@Z
+// FUNCTION: SHH360 0x82a29428 ??$Move@PAUStreamingStatusAttributes@@PAU1@@opt@@YAXPAUStreamingStatusAttributes@@00@Z

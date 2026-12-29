@@ -115,3 +115,5 @@ bool MaxObjectOrMaxLevelSubdivision::SplitNode(unsigned int nodeLevel, const TCo
 // FUNCTION: SHH 0x10c9b220 ??_GMaxObjectNumberSubdivision@@UAEPAXI@Z // FUNCTION: SHH360 0x82c05be8
 // FUNCTION: SHH 0x10c9b260 ??_EMaxLevelSubdivision@@UAEPAXI@Z // FUNCTION: SHH360 0x82c05c48
 // FUNCTION: SHH 0x10c9b2c0 ??_GMaxObjectOrMaxLevelSubdivision@@UAEPAXI@Z // FUNCTION: SHH360 0x82c05c90
+// FUNCTION: SHH360 0x82c05a50 ??0QuadTreeSubdivisionStrategy@@QAA@XZ
+// FUNCTION: SHH360 0x82c05be0 ?Length@?$TArray@PAUTQuadTreeDataInterface@@@@QBAHXZ

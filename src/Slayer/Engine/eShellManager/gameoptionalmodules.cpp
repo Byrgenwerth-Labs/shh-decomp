@@ -124,3 +124,4 @@ void GAMEMODULES::GameUnInitWeatherSystem(float& elapse, unsigned int& flags) //
 void GAMEMODULES::GameUnInitString(float& elapse, unsigned int& flags) // FUNCTION: SHH 0x10f6b530
 {
 }
+// FUNCTION: SHH360 0x829f5310 ??_GTRndWeatherManager@@QAAPAXI@Z

@@ -698,7 +698,7 @@ unsigned int StringsManager::TStrHashNode::ComputeRawMemorySize(int length) // F
 
 
 
-void StringsManager::DestroyStrHashNode(StringsManager::TStrHashNode** p) // FUNCTION: SHH 0x10c97da0 // STUB: SHH360 0x827ce8c0
+void StringsManager::DestroyStrHashNode(StringsManager::TStrHashNode** p) // FUNCTION: SHH 0x10c97da0 // FUNCTION: SHH360 0x827ce8c0
 {
 	TStrHashNode* s = *p;
 	*p = s->m_Next;
@@ -754,3 +754,8 @@ void StringsManager::CreateStrHashNode(StringsManager::TStrHashNode** p, const c
 
 
 }
+// FUNCTION: SHH360 0x827ce418 ??0TStrHashNode@StringsManager@@AAA@PBDH@Z
+// FUNCTION: SHH360 0x827ce468 ??1TStrHashNode@StringsManager@@AAA@XZ
+// FUNCTION: SHH360 0x827ce498 ??_GTStrHashNode@StringsManager@@AAAPAXI@Z
+// FUNCTION: SHH360 0x827ce520 ?AllocateRawMemoryForStrHashNode@?A0x5d4de0af@StringsManager@@YAPAXH@Z
+// FUNCTION: SHH360 0x827ce880 ?FreeRawMemoryForStrHashNode@?A0x5d4de0af@StringsManager@@YAXPAXH@Z

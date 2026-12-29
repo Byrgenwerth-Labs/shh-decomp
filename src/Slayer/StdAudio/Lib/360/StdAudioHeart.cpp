@@ -72,7 +72,7 @@ StdAudio::StdAudioHeart::~StdAudioHeart() // FUNCTION: SHH 0x10c40830 // FUNCTIO
 	m_bIsDying.Set(true);
 }
 
-unsigned long StdAudio::StdAudioHeartbeat(void* pData) // FUNCTION: SHH 0x10c408c0 // STUB: SHH360 0x82bc3f78
+unsigned long StdAudio::StdAudioHeartbeat(void* pData) // FUNCTION: SHH 0x10c408c0 // FUNCTION: SHH360 0x82bc3f78
 {
 	StdAudioHeart* pHeart = reinterpret_cast<StdAudioHeart*>(pData);
 	unsigned int nPumpsSoFar = 0;

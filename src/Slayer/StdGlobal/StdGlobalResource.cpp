@@ -6081,3 +6081,46 @@ bool ShouldApplyDownRes(TResource_Base& resource) // FUNCTION: SHH 0x10f120a0
 template TArray<TResourceManager::TMemoryRefinement>::TArray();
 template void TArray<TResourceManager::TMemoryRefinement>::Clear();
 template void TArray<TResourceManager::TMemoryRefinement>::Reset();
+// FUNCTION: SHH360 0x82a17b90 ?IsValidPath@TFileName@@QBA_NXZ
+// FUNCTION: SHH360 0x82a17bb0 ?SetFakeName@TArchiveReadFile@@QAAXABUTString@@@Z
+// FUNCTION: SHH360 0x82a17bc0 ??0TApproximatedAggregates@TResourceManager@@QAA@XZ
+// FUNCTION: SHH360 0x82a18178 ??_GTAssetTree@PackageSystem@@QAAPAXI@Z
+// FUNCTION: SHH360 0x82a192d8 ?Length@?$TArray@UTMemoryRefinement@TResourceManager@@@@QBAHXZ
+// FUNCTION: SHH360 0x82a19358 ?Length@?$TArray@W4TWarningCategory@@@@QBAHXZ
+// FUNCTION: SHH360 0x82a19360 ?Length@?$TArray@UTResource_Base@@@@QBAHXZ
+// FUNCTION: SHH360 0x82a19368 ?IsPtrType@?$type_utils@W4TWarningCategory@@@@SA_NXZ
+// FUNCTION: SHH360 0x82a19370 ?IsInGlobalHeap@?$type_utils@W4TWarningCategory@@@@SA_NABW4TWarningCategory@@@Z
+// FUNCTION: SHH360 0x82a19378 ?IsPtrType@?$type_utils@PAUTResource_Base@@@@SA_NXZ
+// FUNCTION: SHH360 0x82a19380 ?IsInGlobalHeap@?$type_utils@PAUTResource_Base@@@@SA_NPBUTResource_Base@@@Z
+// FUNCTION: SHH360 0x82a193d0 ?Begin@?$TArray@UTMemoryRefinement@TResourceManager@@@@QAAPAUTMemoryRefinement@TResourceManager@@XZ
+// FUNCTION: SHH360 0x82a193d8 ?End@?$TArray@UTMemoryRefinement@TResourceManager@@@@QAAPAUTMemoryRefinement@TResourceManager@@XZ
+// FUNCTION: SHH360 0x82a19488 ?Begin@?$TArray@W4TWarningCategory@@@@QAAPAW4TWarningCategory@@XZ
+// FUNCTION: SHH360 0x82a19490 ?End@?$TArray@W4TWarningCategory@@@@QAAPAW4TWarningCategory@@XZ
+// FUNCTION: SHH360 0x82a195b8 ??$DestroyOpt@PAUTMemoryRefinement@TResourceManager@@@detail@opt@@YAXPAUTMemoryRefinement@TResourceManager@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82a195e8 ??$DestroyOpt@PAW4TWarningCategory@@@detail@opt@@YAXPAW4TWarningCategory@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82a195f0 ?Allocate@?$TArray@PAUTResource_Base@@@@CAPAPAUTResource_Base@@H@Z
+// FUNCTION: SHH360 0x82a19648 ??$UninitializedCopyOpt@PAPAUTResource_Base@@PAPAU1@@detail@opt@@YAXPAPAUTResource_Base@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82a19670 ??$placement_new@W4TWarningCategory@@W41@@@YAPAW4TWarningCategory@@PAXABW40@@Z
+// FUNCTION: SHH360 0x82a19690 ??$MoveOpt@PAUTResource_Base@@@detail@opt@@YAXPAPAUTResource_Base@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82a196b0 ??$placement_new@UTMemoryRefinement@TResourceManager@@U12@@@YAPAUTMemoryRefinement@TResourceManager@@PAXABU01@@Z
+// FUNCTION: SHH360 0x82a1a5c8 ??A?$TArray@UTMemoryRefinement@TResourceManager@@@@QAAAAUTMemoryRefinement@TResourceManager@@H@Z
+// FUNCTION: SHH360 0x82a1a5d0 ??A?$TArray@W4TWarningCategory@@@@QAAAAW4TWarningCategory@@H@Z
+// FUNCTION: SHH360 0x82a1a5d8 ??A?$TArray@UTResource_Base@@@@QAAAAUTResource_Base@@H@Z
+// FUNCTION: SHH360 0x82a1a5e0 ??$Destroy@PAUTMemoryRefinement@TResourceManager@@@opt@@YAXPAUTMemoryRefinement@TResourceManager@@0@Z
+// FUNCTION: SHH360 0x82a1a5e8 ??$Destroy@PAW4TWarningCategory@@@opt@@YAXPAW4TWarningCategory@@0@Z
+// FUNCTION: SHH360 0x82a1a5f0 ??$UninitializedCopy@PAPAUTResource_Base@@PAPAU1@@opt@@YAXPAPAUTResource_Base@@00@Z
+// FUNCTION: SHH360 0x82a1a618 ??$UninitializedCopyOpt@PAW4TWarningCategory@@PAW41@@detail@opt@@YAXPAW4TWarningCategory@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82a1a648 ??$Move@PAPAUTResource_Base@@PAPAU1@@opt@@YAXPAPAUTResource_Base@@00@Z
+// FUNCTION: SHH360 0x82a1a668 ??$UninitializedCopyOpt@PAUTMemoryRefinement@TResourceManager@@PAU12@@detail@opt@@YAXPAUTMemoryRefinement@TResourceManager@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82a1a6a8 ??$MoveOpt@PAUTMemoryRefinement@TResourceManager@@PAU12@@detail@opt@@YAXPAUTMemoryRefinement@TResourceManager@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82a1a6e8 ??$MoveOpt@PAW4TWarningCategory@@PAW41@@detail@opt@@YAXPAW4TWarningCategory@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82a1be50 ?Erase@?$TArray@PAUTResource_Base@@@@QAAXPAPAUTResource_Base@@0@Z
+// FUNCTION: SHH360 0x82a1bef8 ?MoveToNewBuffer@?$TArray@PAUTResource_Base@@@@AAAXXZ
+// FUNCTION: SHH360 0x82a1bf88 ??$UninitializedCopy@PAW4TWarningCategory@@PAW41@@opt@@YAXPAW4TWarningCategory@@00@Z
+// FUNCTION: SHH360 0x82a1bfb8 ?SetAllocLength@?$TArray@PAUTResource_Base@@@@QAAXH@Z
+// FUNCTION: SHH360 0x82a1c0d0 ??$UninitializedCopy@PAUTMemoryRefinement@TResourceManager@@PAU12@@opt@@YAXPAUTMemoryRefinement@TResourceManager@@00@Z
+// FUNCTION: SHH360 0x82a1c118 ??$Move@PAUTMemoryRefinement@TResourceManager@@PAU12@@opt@@YAXPAUTMemoryRefinement@TResourceManager@@00@Z
+// FUNCTION: SHH360 0x82a1c160 ??$Move@PAW4TWarningCategory@@PAW41@@opt@@YAXPAW4TWarningCategory@@00@Z
+// FUNCTION: SHH360 0x82a1d250 ?Clear@?$TArray@UTFileName@@@@QAAXXZ
+// FUNCTION: SHH360 0x82a1d330 ?Expand@?$TArray@PAUTResource_Base@@@@AAAXH@Z
+// FUNCTION: SHH360 0x82a1da30 ?Add@?$TArray@PAUTResource_Base@@@@QAAHABQAUTResource_Base@@@Z

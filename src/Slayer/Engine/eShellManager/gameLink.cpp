@@ -162,3 +162,6 @@ void TGameLinkManager::Modify(char* name, void (*callback)(float&, unsigned int&
 		link->m_callback = callback;
 	}
 }
+// FUNCTION: SHH360 0x829f3ab0 ??0TGameLink@@QAA@XZ
+// FUNCTION: SHH360 0x829f3b80 ?GetType@TGameLink@@QAAIXZ
+// FUNCTION: SHH360 0x829f3b88 ?Find@TGameLinkManager@@AAAPAUTGameLink@@PAD@Z

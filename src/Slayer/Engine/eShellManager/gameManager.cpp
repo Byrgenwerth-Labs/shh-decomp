@@ -441,3 +441,8 @@ TStaticParams::~TStaticParams() // FUNCTION: SHH 0x10f6ab50 // FUNCTION: SHH360 
 {
 }
 // FUNCTION: SHH 0x10f6aed0 ??_GTDynamicParams@@IAEPAXI@Z // FUNCTION: SHH360 0x829f4918
+// FUNCTION: SHH360 0x829f3ff8 ??1TGameLinkManager@@QAA@XZ
+// FUNCTION: SHH360 0x829f4098 ??1TDynamicParams@@IAA@XZ
+// FUNCTION: SHH360 0x829f4878 ??0THavokUtilInterface@@QAA@XZ
+// FUNCTION: SHH360 0x829f48c8 ??_GTStaticParams@@QAAPAXI@Z
+// FUNCTION: SHH360 0x829f4b88 ??0THavokUtilInterfaceGame@@QAA@XZ

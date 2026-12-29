@@ -262,13 +262,7 @@ inline void TProperty_GroupInterface::SetString(const TString&, void* const, sho
 
 
 
-
-
-
-
-
-
-inline int TProperty::AddItem(void* const, void* const) // FUNCTION: SHH 0x100c79b0 // STUB: SHH360 0x82358178
+inline int TProperty::AddItem(void* const, void* const) // FUNCTION: SHH 0x100c79b0 // FUNCTION: SHH360 0x82358178
 {
 	ASSERTMSG(false, TString("TProperty - not a list!"));
 	return -1;
@@ -422,7 +416,7 @@ inline bool TPropertyTemplateBase<TClass, TData, TBase, TValue>::IsEqualItem(voi
 
 
 
-inline int TProperty_GroupInterface::GetListLength(void* const aPropertyDataPtr) const // FUNCTION: SHH 0x100d6400 // STUB: SHH360 0x82358258
+inline int TProperty_GroupInterface::GetListLength(void* const aPropertyDataPtr) const // FUNCTION: SHH 0x100d6400 // FUNCTION: SHH360 0x82358258
 {
 	ASSERTMSG(false, TString("TPropertyGroup - not a list!"));
 	return 0;

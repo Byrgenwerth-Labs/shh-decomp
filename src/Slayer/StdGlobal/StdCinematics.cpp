@@ -248,7 +248,7 @@ int TAnimatedCinematicData::GetAnimSize() const // FUNCTION: SHH 0x10eebc90 // F
 }
 
 
-void* TAnimatedCinematicData::Resource_Load(TArchive& archive, int archiveLength, const TFileName& filename, void* pExtendedData) // FUNCTION: SHH 0x10eebd20 // STUB: SHH360 0x829fc7a0
+void* TAnimatedCinematicData::Resource_Load(TArchive& archive, int archiveLength, const TFileName& filename, void* pExtendedData) // FUNCTION: SHH 0x10eebd20 // FUNCTION: SHH360 0x829fc7a0
 {
 	TAnimatedCinematicData* pDst = new TAnimatedCinematicData;
 
@@ -633,3 +633,52 @@ template void TArray<TResource<HavokAnimationAPI::THavokAnimData> >::InsertAtInd
 // FUNCTION: SHH 0x10ef1d00 ?Erase@?$TArray@UTShot@TAnimatedCinematicData@@@@QAEXPAUTShot@TAnimatedCinematicData@@0@Z // FUNCTION: SHH360 0x829f9c78
 // FUNCTION: SHH 0x10ef1e00 ?Erase@?$TArray@PAUTCinematicObject@TAnimatedCinematicData@@@@QAEXPAPAUTCinematicObject@TAnimatedCinematicData@@0@Z // FUNCTION: SHH360 0x829f9d60
 // FUNCTION: SHH 0x10ef1ee0 ??$placement_new@UTInitialTransform@TAnimatedCinematicData@@U12@@@YAPAUTInitialTransform@TAnimatedCinematicData@@PAXABU01@@Z // FUNCTION: SHH360 0x829f9e28
+// FUNCTION: SHH360 0x829f96e0 ?Length@?$TArray@UTInitialTransform@TAnimatedCinematicData@@@@QBAHXZ
+// FUNCTION: SHH360 0x829f97d8 ?IsPtrType@?$type_utils@UTInitialTransform@TAnimatedCinematicData@@@@SA_NXZ
+// FUNCTION: SHH360 0x829f97e0 ?IsInGlobalHeap@?$type_utils@UTInitialTransform@TAnimatedCinematicData@@@@SA_NABUTInitialTransform@TAnimatedCinematicData@@@Z
+// FUNCTION: SHH360 0x829f97e8 ?IsPtrType@?$type_utils@UTShot@TAnimatedCinematicData@@@@SA_NXZ
+// FUNCTION: SHH360 0x829f97f0 ?IsInGlobalHeap@?$type_utils@UTShot@TAnimatedCinematicData@@@@SA_NABUTShot@TAnimatedCinematicData@@@Z
+// FUNCTION: SHH360 0x829f97f8 ?IsPtrType@?$type_utils@PAUTCinematicObject@TAnimatedCinematicData@@@@SA_NXZ
+// FUNCTION: SHH360 0x829f9800 ?IsInGlobalHeap@?$type_utils@PAUTCinematicObject@TAnimatedCinematicData@@@@SA_NPBUTCinematicObject@TAnimatedCinematicData@@@Z
+// FUNCTION: SHH360 0x829f9808 ?Begin@?$TArray@UTInitialTransform@TAnimatedCinematicData@@@@QAAPAUTInitialTransform@TAnimatedCinematicData@@XZ
+// FUNCTION: SHH360 0x829f9810 ?Begin@?$TArray@UTInitialTransform@TAnimatedCinematicData@@@@QBAPBUTInitialTransform@TAnimatedCinematicData@@XZ
+// FUNCTION: SHH360 0x829f9818 ?End@?$TArray@UTInitialTransform@TAnimatedCinematicData@@@@QAAPAUTInitialTransform@TAnimatedCinematicData@@XZ
+// FUNCTION: SHH360 0x829f9830 ?End@?$TArray@UTInitialTransform@TAnimatedCinematicData@@@@QBAPBUTInitialTransform@TAnimatedCinematicData@@XZ
+// FUNCTION: SHH360 0x829f98d0 ?Begin@?$TArray@UTShot@TAnimatedCinematicData@@@@QAAPAUTShot@TAnimatedCinematicData@@XZ
+// FUNCTION: SHH360 0x829f98d8 ?Begin@?$TArray@UTShot@TAnimatedCinematicData@@@@QBAPBUTShot@TAnimatedCinematicData@@XZ
+// FUNCTION: SHH360 0x829f98e0 ?End@?$TArray@UTShot@TAnimatedCinematicData@@@@QAAPAUTShot@TAnimatedCinematicData@@XZ
+// FUNCTION: SHH360 0x829f98f8 ?End@?$TArray@UTShot@TAnimatedCinematicData@@@@QBAPBUTShot@TAnimatedCinematicData@@XZ
+// FUNCTION: SHH360 0x829f9998 ?Begin@?$TArray@PAUTCinematicObject@TAnimatedCinematicData@@@@QAAPAPAUTCinematicObject@TAnimatedCinematicData@@XZ
+// FUNCTION: SHH360 0x829f99a0 ?End@?$TArray@PAUTCinematicObject@TAnimatedCinematicData@@@@QAAPAPAUTCinematicObject@TAnimatedCinematicData@@XZ
+// FUNCTION: SHH360 0x829f9a40 ?Capacity@?$TArray@U?$TResource@UTHavokAnimData@HavokAnimationAPI@@@@@@QBAHXZ
+// FUNCTION: SHH360 0x829f9a48 ?Capacity@?$TArray@UTInitialTransform@TAnimatedCinematicData@@@@QBAHXZ
+// FUNCTION: SHH360 0x829f9a78 ??$DestroyOpt@PAUTInitialTransform@TAnimatedCinematicData@@@detail@opt@@YAXPAUTInitialTransform@TAnimatedCinematicData@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x829f9aa8 ??$DestroyOpt@PAUTShot@TAnimatedCinematicData@@@detail@opt@@YAXPAUTShot@TAnimatedCinematicData@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x829f9ad8 ??$DestroyOpt@PAPAUTCinematicObject@TAnimatedCinematicData@@@detail@opt@@YAXPAPAUTCinematicObject@TAnimatedCinematicData@@0U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x829f9ae0 ??$UninitializedCopyOpt@PAPAUTCinematicObject@TAnimatedCinematicData@@PAPAU12@@detail@opt@@YAXPAPAUTCinematicObject@TAnimatedCinematicData@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x829f9b08 ??$placement_new@UTShot@TAnimatedCinematicData@@U12@@@YAPAUTShot@TAnimatedCinematicData@@PAXABU01@@Z
+// FUNCTION: SHH360 0x829f9b30 ??$MoveOpt@PAUTCinematicObject@TAnimatedCinematicData@@@detail@opt@@YAXPAPAUTCinematicObject@TAnimatedCinematicData@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x829f9b50 ??0TInitialTransform@TAnimatedCinematicData@@QAA@XZ
+// FUNCTION: SHH360 0x829f9b58 ??A?$TArray@UTInitialTransform@TAnimatedCinematicData@@@@QAAAAUTInitialTransform@TAnimatedCinematicData@@H@Z
+// FUNCTION: SHH360 0x829f9b60 ??A?$TArray@UTShot@TAnimatedCinematicData@@@@QAAAAUTShot@TAnimatedCinematicData@@H@Z
+// FUNCTION: SHH360 0x829f9b68 ??A?$TArray@PAUTCinematicObject@TAnimatedCinematicData@@@@QAAAAPAUTCinematicObject@TAnimatedCinematicData@@H@Z
+// FUNCTION: SHH360 0x829f9bb0 ??$Destroy@PAUTInitialTransform@TAnimatedCinematicData@@@opt@@YAXPAUTInitialTransform@TAnimatedCinematicData@@0@Z
+// FUNCTION: SHH360 0x829f9bb8 ??$Destroy@PAUTShot@TAnimatedCinematicData@@@opt@@YAXPAUTShot@TAnimatedCinematicData@@0@Z
+// FUNCTION: SHH360 0x829f9bc0 ??$Destroy@PAPAUTCinematicObject@TAnimatedCinematicData@@@opt@@YAXPAPAUTCinematicObject@TAnimatedCinematicData@@0@Z
+// FUNCTION: SHH360 0x829f9bc8 ??$UninitializedCopy@PAPAUTCinematicObject@TAnimatedCinematicData@@PAPAU12@@opt@@YAXPAPAUTCinematicObject@TAnimatedCinematicData@@00@Z
+// FUNCTION: SHH360 0x829f9c48 ??$MoveBackwardsOpt@PAU?$TResource@UTHavokAnimData@HavokAnimationAPI@@@@PAU1@@detail@opt@@YAXPAU?$TResource@UTHavokAnimData@HavokAnimationAPI@@@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x829f9d28 ??$UninitializedCopyOpt@PAUTShot@TAnimatedCinematicData@@PAU12@@detail@opt@@YAXPAUTShot@TAnimatedCinematicData@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x829f9e08 ??$Move@PAPAUTCinematicObject@TAnimatedCinematicData@@PAPAU12@@opt@@YAXPAPAUTCinematicObject@TAnimatedCinematicData@@00@Z
+// FUNCTION: SHH360 0x829f9e78 ??$MoveOpt@PAUTShot@TAnimatedCinematicData@@PAU12@@detail@opt@@YAXPAUTShot@TAnimatedCinematicData@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x829fa988 ??$MoveBackwards@PAUTString@@PAU1@@opt@@YAXPAUTString@@00@Z
+// FUNCTION: SHH360 0x829fa9b8 ??$MoveBackwards@PAU?$TResource@UTHavokAnimData@HavokAnimationAPI@@@@PAU1@@opt@@YAXPAU?$TResource@UTHavokAnimData@HavokAnimationAPI@@@@00@Z
+// FUNCTION: SHH360 0x829fa9e8 ??$UninitializedCopy@PAUTShot@TAnimatedCinematicData@@PAU12@@opt@@YAXPAUTShot@TAnimatedCinematicData@@00@Z
+// FUNCTION: SHH360 0x829fab40 ??$MoveBackwardsOpt@PAUTInitialTransform@TAnimatedCinematicData@@PAU12@@detail@opt@@YAXPAUTInitialTransform@TAnimatedCinematicData@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x829fabb0 ??$UninitializedCopyOpt@PAUTInitialTransform@TAnimatedCinematicData@@PAU12@@detail@opt@@YAXPAUTInitialTransform@TAnimatedCinematicData@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x829fac20 ??$Move@PAUTShot@TAnimatedCinematicData@@PAU12@@opt@@YAXPAUTShot@TAnimatedCinematicData@@00@Z
+// FUNCTION: SHH360 0x829fac60 ??$MoveOpt@PAUTInitialTransform@TAnimatedCinematicData@@PAU12@@detail@opt@@YAXPAUTInitialTransform@TAnimatedCinematicData@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x829fb068 ??$MoveBackwards@PAUTInitialTransform@TAnimatedCinematicData@@PAU12@@opt@@YAXPAUTInitialTransform@TAnimatedCinematicData@@00@Z
+// FUNCTION: SHH360 0x829fb530 ??_GTCinematicObject@TAnimatedCinematicData@@QAAPAXI@Z
+// FUNCTION: SHH360 0x829fb8f8 ?Reserve@?$TArray@UTShot@TAnimatedCinematicData@@@@QAAXH@Z
+// FUNCTION: SHH360 0x829fbb28 ??_GTAnimatedCinematicData@@QAAPAXI@Z
+// FUNCTION: SHH360 0x829fbe38 ?Reserve@?$TArray@UTInitialTransform@TAnimatedCinematicData@@@@QAAXH@Z

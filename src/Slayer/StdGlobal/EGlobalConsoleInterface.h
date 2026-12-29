@@ -144,13 +144,13 @@ struct TConsoleDebugDisplay : public TRTTI
 	virtual void DrawDebugInfo(const TRectangle& rc, const TVector2& origin);
 	virtual void PostRender() {} // FUNCTION: SHH 0x1011bbc0 // FUNCTION: SHH360 0x82261850
 };
+#ifdef _XBOX
+inline TTypeInfoPrim TConsoleDebugDisplay::GetRTTI() { return TTypeInfoPrim((unsigned char*)GetRTTIName()); }
+#else
+inline TTypeInfoPrim TConsoleDebugDisplay::GetRTTI() { return TTypeInfoPrim("TConsoleDebugDisplay", sizeof("TConsoleDebugDisplay"), 0); }
+#endif
 
-inline TTypeInfoPrim TConsoleDebugDisplay::GetRTTI()
-{
-	return TTypeInfoPrim("TConsoleDebugDisplay", sizeof("TConsoleDebugDisplay"), 0);
-}
-
-inline TTypeInfoPrim TConsoleDebugDisplay::GetTypeInfo() const // FUNCTION: SHH 0x10197330 // STUB: SHH360 0x822a14c0
+inline TTypeInfoPrim TConsoleDebugDisplay::GetTypeInfo() const // FUNCTION: SHH 0x10197330 // FUNCTION: SHH360 0x822a14c0
 {
 	return GetRTTI();
 }

@@ -125,10 +125,10 @@ inline bool TString::operator==(const TString& str) const
 {
 	const char* pBuf = GetBufPtr();
 	const char* pSrc = str.GetBufPtr();
-	if (pBuf == pSrc)
-		return true;
-	if (!*pBuf && !*pSrc)
-		return true;
+	if (pBuf == pSrc) return true;
+#ifndef _XBOX
+	if (!*pBuf && !*pSrc) return true;
+#endif
 	return false;
 }
 

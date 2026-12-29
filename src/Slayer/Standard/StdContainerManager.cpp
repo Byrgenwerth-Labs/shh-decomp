@@ -360,3 +360,13 @@ void TStdContainerManager::RemoveItem(TStdContainerManaged* pContainer) // FUNCT
 // FUNCTION: SHH 0x100a7110 ?FindItem@?$THashInternal@PAUTStdContainerManaged@@@@QAE?AUiterator@1@I@Z // FUNCTION: SHH360 0x827cf8e0
 // FUNCTION: SHH 0x100a71d0 ?AllocNode@?$THashInternal@PAUTStdContainerManaged@@@@IAEPAXXZ // FUNCTION: SHH360 0x827cf428
 // FUNCTION: SHH 0x100a7240 ?Clear@?$THashInternal@PAUTStdContainerManaged@@@@QAEXXZ // FUNCTION: SHH360 0x827cf498
+// FUNCTION: SHH360 0x827ceff0 ??_GTCriticalSection@@QAAPAXI@Z
+// FUNCTION: SHH360 0x827cf058 ?GetDivisor@?$THashInternal@PAUTStdContainerManaged@@@@QBAIXZ
+// FUNCTION: SHH360 0x827cf0f0 ??9iterator@?$THashInternal@PAUTStdContainerManaged@@@@QBA_NU01@@Z
+// FUNCTION: SHH360 0x827cf120 ??0iterator@?$THashInternal@PAUTStdContainerManaged@@@@QAA@ABU01@@Z
+// FUNCTION: SHH360 0x827cf140 ??0?$THashInternal@PAUTStdContainerManaged@@@@QAA@XZ
+// FUNCTION: SHH360 0x827cf468 ?FreeNode@?$THashInternal@PAUTStdContainerManaged@@@@IAAXPAUTHashNode@1@@Z
+// FUNCTION: SHH360 0x827cf488 ??0iterator@?$THashInternal@PAUTStdContainerManaged@@@@QAA@PAU1@PAUTHashNode@1@H@Z
+// FUNCTION: SHH360 0x827cf698 ?Purge@?$THashInternal@PAUTStdContainerManaged@@@@QAAXXZ
+// FUNCTION: SHH360 0x827cf850 ?begin@?$THashInternal@PAUTStdContainerManaged@@@@QAA?AUiterator@1@XZ
+// FUNCTION: SHH360 0x827cf898 ?end@?$THashInternal@PAUTStdContainerManaged@@@@QAA?AUiterator@1@XZ

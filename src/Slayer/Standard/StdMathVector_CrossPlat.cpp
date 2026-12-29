@@ -49,3 +49,4 @@ TVector2Int Normal(const TVector2Int& source) // FUNCTION: SHH 0x10c91890 // FUN
 	v.Normalize();
 	return v;
 }
+// FUNCTION: SHH360 0x82bfdb60 ??0TVector2Int@@QAA@ABU0@@Z

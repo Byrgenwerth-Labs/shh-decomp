@@ -932,11 +932,13 @@ struct TProperty_Material : public TProperty_EngineResource
 	virtual const char* GetPropTypeName() const;
 	virtual unsigned int GetPropType() const;
 };
-
-
-// This family uses name-based RTTI with no separate type ID.
+#ifdef _XBOX
+#define PROPERTY_TYPE_ID(Class) TTypeInfoPrim((unsigned char*)Class::GetRTTIName())
+#else
+#define PROPERTY_TYPE_ID(Class) TTypeInfoPrim(#Class, sizeof(#Class), 0)
+#endif
 #define PROPERTY_TEMPLATE_RTTI(Class) \
-	inline TTypeInfoPrim Class::GetRTTI() { return TTypeInfoPrim(#Class, sizeof(#Class), 0); } \
+	inline TTypeInfoPrim Class::GetRTTI() { return PROPERTY_TYPE_ID(Class); } \
 	inline TTypeInfoPrim Class::GetTypeInfo() const { return GetRTTI(); } \
 	inline bool Class::IsTypeOf(TTypeInfoPrim aTypeInfo) const { return GetRTTI() == aTypeInfo || Parent::IsTypeOf(aTypeInfo); } \
 	inline TTypeInfoPrim Class::GetParentTypeInfo() const { return Parent::GetRTTI(); } \
@@ -974,8 +976,6 @@ PROPERTY_TEMPLATE_RTTI(TProperty_FlagBit)
 PROPERTY_TEMPLATE_RTTI(TProperty_Flags)
 PROPERTY_TEMPLATE_RTTI(TProperty_Group)
 PROPERTY_TEMPLATE_RTTI(TProperty_Controller)
-
-
 
 inline TProperty_Bool::TProperty_Bool() {}
 inline TProperty_Bool::~TProperty_Bool() {}
@@ -1169,7 +1169,7 @@ PROPERTY_TEMPLATE_RTTI(TProperty_FilterGroup)
 PROPERTY_TEMPLATE_RTTI(TProperty_FilterGroupBool)
 PROPERTY_TEMPLATE_RTTI(TProperty_IGroup)
 PROPERTY_TEMPLATE_RTTI(TProperty_IGroupPtr)
-
+#undef PROPERTY_TYPE_ID
 #undef PROPERTY_TEMPLATE_RTTI
 
 inline TProperty_FilterGroupInterface::~TProperty_FilterGroupInterface() {}

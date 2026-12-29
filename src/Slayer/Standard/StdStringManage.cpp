@@ -535,3 +535,39 @@ void StringsManager::Shutdown() // FUNCTION: SHH 0x10c99030 // FUNCTION: SHH360 
 // FUNCTION: SHH 0x10c9a5e0 ?SetAllocLength@?$TArray@UTStrEntry@StringsManager@@@@QAEXH@Z // FUNCTION: SHH360 0x82c04920
 // FUNCTION: SHH 0x10c9a820 ?Allocate@?$TArray@UTStrEntry@StringsManager@@@@CAPAUTStrEntry@StringsManager@@H@Z // FUNCTION: SHH360 0x82c03c08
 // FUNCTION: SHH 0x10c9a870 ?Erase@?$TArray@UTStrEntry@StringsManager@@@@QAEXPAUTStrEntry@StringsManager@@0@Z // FUNCTION: SHH360 0x82c040d0
+// FUNCTION: SHH360 0x82c03908 ?UseCount@TStrHashNode@StringsManager@@QBAHXZ
+// FUNCTION: SHH360 0x82c03910 ?ClearUseCount@TStrHashNode@StringsManager@@QAAXXZ
+// FUNCTION: SHH360 0x82c03920 ?Next@TStrHashNode@StringsManager@@QAAAAPAU12@XZ
+// FUNCTION: SHH360 0x82c03940 ??0TStrEntry@StringsManager@@QAA@HHPBD@Z
+// FUNCTION: SHH360 0x82c039a0 ?AllocCounter@?$TStrHashTable@$0BLFJ@@?A0x13620a48@StringsManager@@QAAAAHXZ
+// FUNCTION: SHH360 0x82c039a8 ??0?$TArray@UTStrEntry@StringsManager@@@@QAA@XZ
+// FUNCTION: SHH360 0x82c03a20 ?Length@?$TArray@UTStrEntry@StringsManager@@@@QBAHXZ
+// FUNCTION: SHH360 0x82c03a28 ?IsPtrType@?$type_utils@UTStrEntry@StringsManager@@@@SA_NXZ
+// FUNCTION: SHH360 0x82c03a30 ?IsInGlobalHeap@?$type_utils@UTStrEntry@StringsManager@@@@SA_NABUTStrEntry@StringsManager@@@Z
+// FUNCTION: SHH360 0x82c03a38 ?Size@?$TStrHashTable@$0BLFJ@@?A0x13620a48@StringsManager@@ABAIXZ
+// FUNCTION: SHH360 0x82c03a40 ?Begin@?$TArray@UTStrEntry@StringsManager@@@@QAAPAUTStrEntry@StringsManager@@XZ
+// FUNCTION: SHH360 0x82c03a48 ?End@?$TArray@UTStrEntry@StringsManager@@@@QAAPAUTStrEntry@StringsManager@@XZ
+// FUNCTION: SHH360 0x82c03ba8 ?ComputeHash@?$TStrHashTable@$0BLFJ@@?A0x13620a48@StringsManager@@ABAIPBDAAI@Z
+// FUNCTION: SHH360 0x82c03c38 ??$DestroyOpt@PAUTStrEntry@StringsManager@@@detail@opt@@YAXPAUTStrEntry@StringsManager@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82c03c40 ??$placement_new@UTStrEntry@StringsManager@@U12@@@YAPAUTStrEntry@StringsManager@@PAXABU01@@Z
+// FUNCTION: SHH360 0x82c03de8 ??0?$TStrHashTable@$0BLFJ@@?A0x13620a48@StringsManager@@QAA@XZ
+// FUNCTION: SHH360 0x82c03e48 ?OnHeapSwitch@?$TStrHashTable@$0BLFJ@@?A0x13620a48@StringsManager@@UAAXXZ
+// FUNCTION: SHH360 0x82c03e50 ?OnHeapReset@?$TStrHashTable@$0BLFJ@@?A0x13620a48@StringsManager@@UAAXXZ
+// FUNCTION: SHH360 0x82c03e58 ??1?$TStrHashTable@$0BLFJ@@?A0x13620a48@StringsManager@@UAA@XZ
+// FUNCTION: SHH360 0x82c03ed8 ?ClearStringUseCounts@?$TStrHashTable@$0BLFJ@@?A0x13620a48@StringsManager@@QAAXXZ
+// FUNCTION: SHH360 0x82c03f10 ??A?$TArray@UTStrEntry@StringsManager@@@@QAAAAUTStrEntry@StringsManager@@H@Z
+// FUNCTION: SHH360 0x82c03f28 ??_G?$TStrHashTable@$0BLFJ@@?A0x13620a48@StringsManager@@UAAPAXI@Z
+// FUNCTION: SHH360 0x82c03f78 ?Find@?$TStrHashTable@$0BLFJ@@?A0x13620a48@StringsManager@@QBAPBQAUTStrHashNode@3@PBDAAI_N2@Z
+// FUNCTION: SHH360 0x82c040c8 ??$Destroy@PAUTStrEntry@StringsManager@@@opt@@YAXPAUTStrEntry@StringsManager@@0@Z
+// FUNCTION: SHH360 0x82c04198 ??$UninitializedCopyOpt@PAUTStrEntry@StringsManager@@PAU12@@detail@opt@@YAXPAUTStrEntry@StringsManager@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82c041d8 ??$MoveOpt@PAUTStrEntry@StringsManager@@PAU12@@detail@opt@@YAXPAUTStrEntry@StringsManager@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82c04218 ?CreateHashTable@?A0x13620a48@StringsManager@@YAPAU?$TStrHashTable@$0BLFJ@@12@XZ
+// FUNCTION: SHH360 0x82c04280 ?TheHashTable@?A0x13620a48@StringsManager@@YAAAU?$TStrHashTable@$0BLFJ@@12@XZ
+// FUNCTION: SHH360 0x82c04418 ?Insert@?$TStrHashTable@$0BLFJ@@?A0x13620a48@StringsManager@@QAAPBDPBD@Z
+// FUNCTION: SHH360 0x82c04518 ?Erase@?$TStrHashTable@$0BLFJ@@?A0x13620a48@StringsManager@@QAAXPAUTStrHashNode@3@@Z
+// FUNCTION: SHH360 0x82c046c8 ??$UninitializedCopy@PAUTStrEntry@StringsManager@@PAU12@@opt@@YAXPAUTStrEntry@StringsManager@@00@Z
+// FUNCTION: SHH360 0x82c04710 ??$Move@PAUTStrEntry@StringsManager@@PAU12@@opt@@YAXPAUTStrEntry@StringsManager@@00@Z
+// FUNCTION: SHH360 0x82c04b48 ?AccumulateNames@?$TStrHashTable@$0BLFJ@@?A0x13620a48@StringsManager@@QAAXAAU?$TArray@PBD@@@Z
+// FUNCTION: SHH360 0x82c04ba8 ?AccumulateRefCounts@?$TStrHashTable@$0BLFJ@@?A0x13620a48@StringsManager@@QAAXAAU?$TArray@H@@@Z
+// FUNCTION: SHH360 0x82c04c38 ?AccumulateUseCounts@?$TStrHashTable@$0BLFJ@@?A0x13620a48@StringsManager@@QAAXAAU?$TArray@H@@@Z
+// FUNCTION: SHH360 0x82c04c98 ?ComputeHashDistribution@?$TStrHashTable@$0BLFJ@@?A0x13620a48@StringsManager@@QAAXAAU?$TArray@H@@@Z

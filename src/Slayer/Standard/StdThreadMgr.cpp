@@ -269,3 +269,16 @@ const char* TThreadManager::GetThreadNameByIndex(int threadIndex) // FUNCTION: S
 
 template TThreadManagerNotifyCallback& TArray<TThreadManagerNotifyCallback>::At(int);
 template void TArray<TThreadManagerNotifyCallback>::Erase(TThreadManagerNotifyCallback*, TThreadManagerNotifyCallback*);
+// FUNCTION: SHH360 0x827e7e90 ??0TThreadInfo@@QAA@XZ
+// FUNCTION: SHH360 0x827e7fe0 ?Length@?$TArray@P6AXABUTThreadInfo@@W4eThreadManagerNotifyType@@@Z@@QBAHXZ
+// FUNCTION: SHH360 0x827e7fe8 ?IsPtrType@?$type_utils@P6AXABUTThreadInfo@@W4eThreadManagerNotifyType@@@Z@@SA_NXZ
+// FUNCTION: SHH360 0x827e7ff0 ?IsInGlobalHeap@?$type_utils@P6AXABUTThreadInfo@@W4eThreadManagerNotifyType@@@Z@@SA_NP6AXABUTThreadInfo@@W4eThreadManagerNotifyType@@@Z@Z
+// FUNCTION: SHH360 0x827e7ff8 ?Begin@?$TArray@P6AXABUTThreadInfo@@W4eThreadManagerNotifyType@@@Z@@QAAPAP6AXABUTThreadInfo@@W4eThreadManagerNotifyType@@@ZXZ
+// FUNCTION: SHH360 0x827e8000 ?End@?$TArray@P6AXABUTThreadInfo@@W4eThreadManagerNotifyType@@@Z@@QAAPAP6AXABUTThreadInfo@@W4eThreadManagerNotifyType@@@ZXZ
+// FUNCTION: SHH360 0x827e80c8 ??$DestroyOpt@PAP6AXABUTThreadInfo@@W4eThreadManagerNotifyType@@@Z@detail@opt@@YAXPAP6AXABUTThreadInfo@@W4eThreadManagerNotifyType@@@Z2U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x827e80d0 ??$UninitializedCopyOpt@PAP6AXABUTThreadInfo@@W4eThreadManagerNotifyType@@@ZPAP6AX01@Z@detail@opt@@YAXPAP6AXABUTThreadInfo@@W4eThreadManagerNotifyType@@@Z22U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x827e80f8 ??$MoveOpt@P6AXABUTThreadInfo@@W4eThreadManagerNotifyType@@@Z@detail@opt@@YAXPAP6AXABUTThreadInfo@@W4eThreadManagerNotifyType@@@Z22U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x827e8118 ??A?$TArray@P6AXABUTThreadInfo@@W4eThreadManagerNotifyType@@@Z@@QAAAAP6AXABUTThreadInfo@@W4eThreadManagerNotifyType@@@ZH@Z
+// FUNCTION: SHH360 0x827e8120 ??$Destroy@PAP6AXABUTThreadInfo@@W4eThreadManagerNotifyType@@@Z@opt@@YAXPAP6AXABUTThreadInfo@@W4eThreadManagerNotifyType@@@Z2@Z
+// FUNCTION: SHH360 0x827e8128 ??$UninitializedCopy@PAP6AXABUTThreadInfo@@W4eThreadManagerNotifyType@@@ZPAP6AX01@Z@opt@@YAXPAP6AXABUTThreadInfo@@W4eThreadManagerNotifyType@@@Z22@Z
+// FUNCTION: SHH360 0x827e81f8 ??$Move@PAP6AXABUTThreadInfo@@W4eThreadManagerNotifyType@@@ZPAP6AX01@Z@opt@@YAXPAP6AXABUTThreadInfo@@W4eThreadManagerNotifyType@@@Z22@Z

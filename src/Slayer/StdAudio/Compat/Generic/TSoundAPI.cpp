@@ -2032,3 +2032,4 @@ template void TXMLPropertyFormatter::Deserialize<StdAudio::StdAudioHierarchy>(ch
 // FUNCTION: SHH360 0x82bf5588 ??$Serialize@UStdAudioHierarchy@StdAudio@@@TXMLPropertyBinaryStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUStdAudioHierarchy@StdAudio@@AAUTArchive@@@Z
 // FUNCTION: SHH360 0x82bf5668 ??$Serialize@UStdAudioHierarchy@StdAudio@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAUStdAudioHierarchy@StdAudio@@AAUTArchive@@@Z
 // FUNCTION: SHH360 0x82bf5670 ??$Deserialize@UStdAudioHierarchy@StdAudio@@@TXMLPropertyTextStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUStdAudioHierarchy@StdAudio@@PBUTXMLPropNodeLink@@@Z
+// FUNCTION: SHH360 0x82bf17d0 ?Back@?$TArray@UStdAudioHierarchy@StdAudio@@@@QAAAAUStdAudioHierarchy@StdAudio@@XZ

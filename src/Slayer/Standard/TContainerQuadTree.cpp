@@ -641,3 +641,27 @@ void TContainerQuadTree::ComputeMaxLeafObject(const TContainerQuadTree* node, un
 // FUNCTION: SHH 0x100a5740 ?SetAllocLength@?$TArray@PBUTContainerQuadTree@@@@QAEXH@Z // FUNCTION: SHH360 0x82c09800
 // FUNCTION: SHH 0x100a58f0 ?Allocate@?$TArray@PBUTContainerQuadTree@@@@CAPAPBUTContainerQuadTree@@H@Z // FUNCTION: SHH360 0x82c08a10
 // FUNCTION: SHH 0x100a5940 ?Erase@?$TArray@PBUTContainerQuadTree@@@@QAEXPAPBUTContainerQuadTree@@0@Z // FUNCTION: SHH360 0x82c08c40
+// FUNCTION: SHH360 0x82c08820 ?Length@?$TArray@PBUTContainerQuadTree@@@@QBAHXZ
+// FUNCTION: SHH360 0x82c08828 ?IsPtrType@?$type_utils@PAUTQuadTreeDataInterface@@@@SA_NXZ
+// FUNCTION: SHH360 0x82c08830 ?IsInGlobalHeap@?$type_utils@PAUTQuadTreeDataInterface@@@@SA_NPBUTQuadTreeDataInterface@@@Z
+// FUNCTION: SHH360 0x82c08838 ?IsPtrType@?$type_utils@PBUTContainerQuadTree@@@@SA_NXZ
+// FUNCTION: SHH360 0x82c08840 ?IsInGlobalHeap@?$type_utils@PBUTContainerQuadTree@@@@SA_NPBUTContainerQuadTree@@@Z
+// FUNCTION: SHH360 0x82c08848 ?Begin@?$TArray@PAUTQuadTreeDataInterface@@@@QAAPAPAUTQuadTreeDataInterface@@XZ
+// FUNCTION: SHH360 0x82c08850 ?End@?$TArray@PAUTQuadTreeDataInterface@@@@QAAPAPAUTQuadTreeDataInterface@@XZ
+// FUNCTION: SHH360 0x82c089a0 ?Begin@?$TArray@PBUTContainerQuadTree@@@@QAAPAPBUTContainerQuadTree@@XZ
+// FUNCTION: SHH360 0x82c089a8 ?End@?$TArray@PBUTContainerQuadTree@@@@QAAPAPBUTContainerQuadTree@@XZ
+// FUNCTION: SHH360 0x82c089c0 ??$DestroyOpt@PAPAUTQuadTreeDataInterface@@@detail@opt@@YAXPAPAUTQuadTreeDataInterface@@0U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82c089c8 ??$UninitializedCopyOpt@PAPAUTQuadTreeDataInterface@@PAPAU1@@detail@opt@@YAXPAPAUTQuadTreeDataInterface@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82c089f0 ??$MoveOpt@PAUTQuadTreeDataInterface@@@detail@opt@@YAXPAPAUTQuadTreeDataInterface@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82c08a38 ??$DestroyOpt@PAPBUTContainerQuadTree@@@detail@opt@@YAXPAPBUTContainerQuadTree@@0U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82c08a40 ??$UninitializedCopyOpt@PAPBUTContainerQuadTree@@PAPBU1@@detail@opt@@YAXPAPBUTContainerQuadTree@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82c08a68 ??$MoveOpt@PBUTContainerQuadTree@@@detail@opt@@YAXPAPBUTContainerQuadTree@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82c08bb0 ??A?$TArray@PAUTQuadTreeDataInterface@@@@QAAAAPAUTQuadTreeDataInterface@@H@Z
+// FUNCTION: SHH360 0x82c08bb8 ??A?$TArray@PAUTQuadTreeDataInterface@@@@QBAABQAUTQuadTreeDataInterface@@H@Z
+// FUNCTION: SHH360 0x82c08bc0 ??$Destroy@PAPAUTQuadTreeDataInterface@@@opt@@YAXPAPAUTQuadTreeDataInterface@@0@Z
+// FUNCTION: SHH360 0x82c08bc8 ??$UninitializedCopy@PAPAUTQuadTreeDataInterface@@PAPAU1@@opt@@YAXPAPAUTQuadTreeDataInterface@@00@Z
+// FUNCTION: SHH360 0x82c08bf0 ??$Move@PAPAUTQuadTreeDataInterface@@PAPAU1@@opt@@YAXPAPAUTQuadTreeDataInterface@@00@Z
+// FUNCTION: SHH360 0x82c08c10 ??$Destroy@PAPBUTContainerQuadTree@@@opt@@YAXPAPBUTContainerQuadTree@@0@Z
+// FUNCTION: SHH360 0x82c08c18 ??$UninitializedCopy@PAPBUTContainerQuadTree@@PAPBU1@@opt@@YAXPAPBUTContainerQuadTree@@00@Z
+// FUNCTION: SHH360 0x82c08ce8 ??$Move@PAPBUTContainerQuadTree@@PAPBU1@@opt@@YAXPAPBUTContainerQuadTree@@00@Z
+// FUNCTION: SHH360 0x82c09998 ??_GTContainerQuadTree@@QAAPAXI@Z

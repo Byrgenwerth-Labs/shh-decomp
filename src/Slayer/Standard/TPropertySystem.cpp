@@ -1127,7 +1127,7 @@ TProperty* TPropertySystem::Prop_ControllerList_Begin_(const char* pFieldName, T
 	return pProperty;
 }
 
-TProperty* TPropertySystem::Prop_Controller_Add_NextRef__() // FUNCTION: SHH 0x100d3ff0 // Verify the checked casts and child index increment. // STUB: SHH360 0x82c24190
+TProperty* TPropertySystem::Prop_Controller_Add_NextRef__() // FUNCTION: SHH 0x100d3ff0 // Verify the checked casts and child index increment. // FUNCTION: SHH360 0x82c24190
 {	ASSERT(m_pPropertyControllerIterator);
 	return verify_cast<TProperty_Group>(verify_cast<TProperty_Controller>(m_pPropertyControllerIterator)->dChild[m_nPropertyControlChildIndex++]);
 }
@@ -1152,13 +1152,13 @@ TProperty* TPropertySystem::Prop_Controller_Add_Init__(void* aPropertyDataPtr, T
 }
 
 
-void TPropertySystem::Prop_Controller_Add_End__() // FUNCTION: SHH 0x100da460 // Verify the controller cast checked after popping the child. // STUB: SHH360 0x82c268f0
+void TPropertySystem::Prop_Controller_Add_End__() // FUNCTION: SHH 0x100da460 // Verify the controller cast checked after popping the child. // FUNCTION: SHH360 0x82c268f0
 {	GetPropertyStack().Pop();
 	ASSERTMSG(rtti_cast<TProperty_Controller>( GetPropertyStack().Back().pParent ), TString("Invalid type!"));
 }
 
 
-void TPropertySystem::Prop_Controller_AddNull(const char* pszDesc) // FUNCTION: SHH 0x100d4070 // Verify the null child and its controller handler. // STUB: SHH360 0x82c24210
+void TPropertySystem::Prop_Controller_AddNull(const char* pszDesc) // FUNCTION: SHH 0x100d4070 // Verify the null child and its controller handler. // FUNCTION: SHH360 0x82c24210
 {	if (!m_bIgnoreControllerAdds)
 	{
 		ASSERTMSG(GetPropertyStack().Back().pParent->GetPropType() == eptController, TString("Controller_Add must be between a Controller_Begin and Controller_End"));
@@ -1169,7 +1169,7 @@ void TPropertySystem::Prop_Controller_AddNull(const char* pszDesc) // FUNCTION: 
 }
 
 
-void TPropertySystem::Prop_Controller_End() // FUNCTION: SHH 0x100da5b0 // Verify the default item added for an empty controller list. // STUB: SHH360 0x82c26a08
+void TPropertySystem::Prop_Controller_End() // FUNCTION: SHH 0x100da5b0 // Verify the default item added for an empty controller list. // FUNCTION: SHH360 0x82c26a08
 {	if (!m_bIgnoreControllerAdds)
 	{
 		TProperty_Controller* pProperty = verify_cast<TProperty_Controller>(GetPropertyStack().Back().pParent);
@@ -1221,7 +1221,7 @@ TProperty* TPropertySystem::Prop_AddFltrGrpBegin_(const char* pFieldName, bool& 
 	}
 	return pProperty;
 }
-void TPropertySystem::Prop_AddFltrGrp_Label(const char* strLabel) // FUNCTION: SHH 0x100e5b70 // STUB: SHH360 0x82c2f988
+void TPropertySystem::Prop_AddFltrGrp_Label(const char* strLabel) // FUNCTION: SHH 0x100e5b70 // FUNCTION: SHH360 0x82c2f988
 {
 	TPropertyInstanceInfo aPropertyInstanceInfo = GetPropertyStack().Back();
 	TProperty_FilterGroupInterface* pPropertyFilterGroup = rtti_cast<TProperty_FilterGroupInterface>(aPropertyInstanceInfo.pParent);
@@ -1270,12 +1270,12 @@ struct TProperty_Group;
 // FUNCTION: SHH 0x100ca1a0 ??1?$TPropertyTemplateBase@UTProperty_DataDropIDStrList@@UTIDString@@UTProperty@@U2@@@UAE@XZ // FUNCTION: SHH360 0x82c18b40
 // FUNCTION: SHH 0x100ca1b0 ??1?$TPropertyTemplateBase@UTProperty_DynamicDropList@@UTString@@UTProperty@@U2@@@UAE@XZ // FUNCTION: SHH360 0x82c18b48
 // FUNCTION: SHH 0x100ca1c0 ??1?$TPropertyTemplateBase@UTProperty_DataDropList@@UTString@@UTProperty@@U2@@@UAE@XZ // FUNCTION: SHH360 0x82c18b50
-// FUNCTION: SHH 0x100ca1d0 ?GetRTTI@TProperty_Group@@SA?AUTTypeInfoPrim@@XZ // Property template or concrete property definition is pending. // STUB: SHH360 0x82c1dd00
-// FUNCTION: SHH 0x100ca1f0 ?GetRTTI@TProperty_FilterGroupInterface@@SA?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x82c1dd38
-// FUNCTION: SHH 0x100ca210 ?GetRTTI@TProperty_FlagBit@@SA?AUTTypeInfoPrim@@XZ // Property template or concrete property definition is pending. // STUB: SHH360 0x82c1dd70
+// FUNCTION: SHH 0x100ca1d0 ?GetRTTI@TProperty_Group@@SA?AUTTypeInfoPrim@@XZ // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c1dd00
+// FUNCTION: SHH 0x100ca1f0 ?GetRTTI@TProperty_FilterGroupInterface@@SA?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82c1dd38
+// FUNCTION: SHH 0x100ca210 ?GetRTTI@TProperty_FlagBit@@SA?AUTTypeInfoPrim@@XZ // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c1dd70
 // FUNCTION: SHH 0x100ca230 ??0TProperty_FlagBit@@QAE@XZ // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c18b88
-// FUNCTION: SHH 0x100ca250 ?GetTypeInfo@TProperty_FlagBit@@UBE?AUTTypeInfoPrim@@XZ // Property template or concrete property definition is pending. // STUB: SHH360 0x82c1dda8
-// FUNCTION: SHH 0x100ca280 ?IsTypeOf@TProperty_FlagBit@@UBE_NUTTypeInfoPrim@@@Z // Property template or concrete property definition is pending. // STUB: SHH360 0x82c1dde0
+// FUNCTION: SHH 0x100ca250 ?GetTypeInfo@TProperty_FlagBit@@UBE?AUTTypeInfoPrim@@XZ // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c1dda8
+// FUNCTION: SHH 0x100ca280 ?IsTypeOf@TProperty_FlagBit@@UBE_NUTTypeInfoPrim@@@Z // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c1dde0
 // FUNCTION: SHH 0x100ca2f0 ?GetParentTypeInfo@TProperty_FlagBit@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82c1de70
 // FUNCTION: SHH 0x100ca320 ?GetTypeName@TProperty_FlagBit@@UAEPBDXZ // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c18bc8
 // FUNCTION: SHH 0x100ca330 ??1TProperty_FlagBit@@UAE@XZ // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c18bd8
@@ -1302,96 +1302,96 @@ struct TProperty_Group;
 // FUNCTION: SHH 0x100ca5d0 ?IsDefaultTemplateProperty@TPropertySystem@@UBE_NPBUTProperty@@@Z
 // FUNCTION: SHH 0x100ca5e0 ?Prop_AddGrpEnd@TPropertySystem@@UAEXXZ
 // FUNCTION: SHH 0x100cb040 ??0?$TPropertyTemplateBase@UTProperty_Bool@@_NUTProperty@@_N@@QAE@XZ // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c19650
-// FUNCTION: SHH 0x100cb060 ?GetRTTI@TProperty_Bool@@SA?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x82c1c3b8
+// FUNCTION: SHH 0x100cb060 ?GetRTTI@TProperty_Bool@@SA?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82c1c3b8
 // FUNCTION: SHH 0x100cb080 ?SetToDefault@?$TPropertyTemplateBase@UTProperty_Bool@@_NUTProperty@@_N@@UAEXPAX0F@Z // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c196a0
 // FUNCTION: SHH 0x100cb0d0 ?Serialize@?$TPropertyTemplateBase@UTProperty_Bool@@_NUTProperty@@_N@@UAEXAAUTArchive@@PAX1F@Z // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c19700
 // FUNCTION: SHH 0x100cb120 ?Constrain@?$TPropertyTemplateBase@UTProperty_Bool@@_NUTProperty@@_N@@UAEXPAXF@Z // FUNCTION: SHH360 0x82c19738
-// FUNCTION: SHH 0x100cb1a0 ?GetList@?$TPropertyTemplateBase@UTProperty_Bool@@_NUTProperty@@_N@@MBEAAU?$TArray@_N@@QAX@Z // STUB: SHH360 0x82c197d8
+// FUNCTION: SHH 0x100cb1a0 ?GetList@?$TPropertyTemplateBase@UTProperty_Bool@@_NUTProperty@@_N@@MBEAAU?$TArray@_N@@QAX@Z // FUNCTION: SHH360 0x82c197d8
 // FUNCTION: SHH 0x100cb1f0 ??0?$TPropertyTemplateBase@UTProperty_Integer@@HUTProperty@@H@@QAE@XZ // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c19848
-// FUNCTION: SHH 0x100cb210 ?GetRTTI@TProperty_Integer@@SA?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x82c1c588
+// FUNCTION: SHH 0x100cb210 ?GetRTTI@TProperty_Integer@@SA?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82c1c588
 // FUNCTION: SHH 0x100cb230 ?SetToDefault@?$TPropertyTemplateBase@UTProperty_Integer@@HUTProperty@@H@@UAEXPAX0F@Z // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c19898
 // FUNCTION: SHH 0x100cb280 ?Serialize@?$TPropertyTemplateBase@UTProperty_Integer@@HUTProperty@@H@@UAEXAAUTArchive@@PAX1F@Z // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c198f8
 // FUNCTION: SHH 0x100cb2d0 ?Constrain@?$TPropertyTemplateBase@UTProperty_Integer@@HUTProperty@@H@@UAEXPAXF@Z // FUNCTION: SHH360 0x82c19930
-// FUNCTION: SHH 0x100cb350 ?GetList@?$TPropertyTemplateBase@UTProperty_Integer@@HUTProperty@@H@@MBEAAU?$TArray@H@@QAX@Z // STUB: SHH360 0x82c199d0
+// FUNCTION: SHH 0x100cb350 ?GetList@?$TPropertyTemplateBase@UTProperty_Integer@@HUTProperty@@H@@MBEAAU?$TArray@H@@QAX@Z // FUNCTION: SHH360 0x82c199d0
 // FUNCTION: SHH 0x100cb3a0 ??0?$TPropertyTemplateBase@UTProperty_ShortInteger@@FUTProperty@@F@@QAE@XZ // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c19a40
-// FUNCTION: SHH 0x100cb3c0 ?GetRTTI@TProperty_ShortInteger@@SA?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x82c1c750
+// FUNCTION: SHH 0x100cb3c0 ?GetRTTI@TProperty_ShortInteger@@SA?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82c1c750
 // FUNCTION: SHH 0x100cb3e0 ?SetToDefault@?$TPropertyTemplateBase@UTProperty_ShortInteger@@FUTProperty@@F@@UAEXPAX0F@Z // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c19a90
 // FUNCTION: SHH 0x100cb430 ?Serialize@?$TPropertyTemplateBase@UTProperty_ShortInteger@@FUTProperty@@F@@UAEXAAUTArchive@@PAX1F@Z // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c19af0
 // FUNCTION: SHH 0x100cb480 ?Constrain@?$TPropertyTemplateBase@UTProperty_ShortInteger@@FUTProperty@@F@@UAEXPAXF@Z // FUNCTION: SHH360 0x82c19b28
-// FUNCTION: SHH 0x100cb500 ?GetList@?$TPropertyTemplateBase@UTProperty_ShortInteger@@FUTProperty@@F@@MBEAAU?$TArray@F@@QAX@Z // STUB: SHH360 0x82c19bc8
+// FUNCTION: SHH 0x100cb500 ?GetList@?$TPropertyTemplateBase@UTProperty_ShortInteger@@FUTProperty@@F@@MBEAAU?$TArray@F@@QAX@Z // FUNCTION: SHH360 0x82c19bc8
 // FUNCTION: SHH 0x100cb550 ??0?$TPropertyTemplateBase@UTProperty_Float@@MUTProperty@@M@@QAE@XZ // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c19c38
-// FUNCTION: SHH 0x100cb570 ?GetRTTI@TProperty_Float@@SA?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x82c1c920
+// FUNCTION: SHH 0x100cb570 ?GetRTTI@TProperty_Float@@SA?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82c1c920
 // FUNCTION: SHH 0x100cb590 ?SetToDefault@?$TPropertyTemplateBase@UTProperty_Float@@MUTProperty@@M@@UAEXPAX0F@Z // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c19c88
 // FUNCTION: SHH 0x100cb5e0 ?Serialize@?$TPropertyTemplateBase@UTProperty_Float@@MUTProperty@@M@@UAEXAAUTArchive@@PAX1F@Z // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c19ce8
 // FUNCTION: SHH 0x100cb630 ?Constrain@?$TPropertyTemplateBase@UTProperty_Float@@MUTProperty@@M@@UAEXPAXF@Z // FUNCTION: SHH360 0x82c19d20
-// FUNCTION: SHH 0x100cb6b0 ?GetList@?$TPropertyTemplateBase@UTProperty_Float@@MUTProperty@@M@@MBEAAU?$TArray@M@@QAX@Z // STUB: SHH360 0x82c19dc0
+// FUNCTION: SHH 0x100cb6b0 ?GetList@?$TPropertyTemplateBase@UTProperty_Float@@MUTProperty@@M@@MBEAAU?$TArray@M@@QAX@Z // FUNCTION: SHH360 0x82c19dc0
 // FUNCTION: SHH 0x100cb700 ??0?$TPropertyTemplateBase@UTProperty_Color@@UTRGB@@UTProperty@@U2@@@QAE@XZ // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c19e30
 // FUNCTION: SHH 0x100cb720 ??0TRGB@@QAE@XZ // Supporting template or compiler-generated code is pending.
 // FUNCTION: SHH 0x100cb740 ??0TRGB@@QAE@ABU0@@Z // Supporting template or compiler-generated code is pending.
 // FUNCTION: SHH 0x100cb760 ??8TRGB@@QBE_NABU0@@Z // FUNCTION: SHH360 0x82c19e70
-// FUNCTION: SHH 0x100cb7e0 ?GetRTTI@TProperty_Color@@SA?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x82c1cae8
+// FUNCTION: SHH 0x100cb7e0 ?GetRTTI@TProperty_Color@@SA?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82c1cae8
 // FUNCTION: SHH 0x100cb800 ?SetToDefault@?$TPropertyTemplateBase@UTProperty_Color@@UTRGB@@UTProperty@@U2@@@UAEXPAX0F@Z // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c19ec0
 // FUNCTION: SHH 0x100cb850 ?Serialize@?$TPropertyTemplateBase@UTProperty_Color@@UTRGB@@UTProperty@@U2@@@UAEXAAUTArchive@@PAX1F@Z // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c19f18
 // FUNCTION: SHH 0x100cb8a0 ?Constrain@?$TPropertyTemplateBase@UTProperty_Color@@UTRGB@@UTProperty@@U2@@@UAEXPAXF@Z // FUNCTION: SHH360 0x82c19f50
-// FUNCTION: SHH 0x100cb920 ?GetList@?$TPropertyTemplateBase@UTProperty_Color@@UTRGB@@UTProperty@@U2@@@MBEAAU?$TArray@UTRGB@@@@QAX@Z // STUB: SHH360 0x82c19ff0
+// FUNCTION: SHH 0x100cb920 ?GetList@?$TPropertyTemplateBase@UTProperty_Color@@UTRGB@@UTProperty@@U2@@@MBEAAU?$TArray@UTRGB@@@@QAX@Z // FUNCTION: SHH360 0x82c19ff0
 // FUNCTION: SHH 0x100cb970 ??0?$TPropertyTemplateBase@UTProperty_ColorModel@@UTColorModel@@UTProperty@@U2@@@QAE@XZ // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c1a060
 // FUNCTION: SHH 0x100cb990 ?Data@TColor@@QAEAAIXZ // Supporting template or compiler-generated code is pending.
 // FUNCTION: SHH 0x100cb9a0 ?Data@TColor@@QBEIXZ // Supporting template or compiler-generated code is pending.
 // FUNCTION: SHH 0x100cb9b0 ??0TColor@@QAE@ABU0@@Z // Supporting template or compiler-generated code is pending.
-// FUNCTION: SHH 0x100cb9c0 ?GetRTTI@TProperty_ColorModel@@SA?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x82c1cd08
+// FUNCTION: SHH 0x100cb9c0 ?GetRTTI@TProperty_ColorModel@@SA?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82c1cd08
 // FUNCTION: SHH 0x100cb9e0 ?SetToDefault@?$TPropertyTemplateBase@UTProperty_ColorModel@@UTColorModel@@UTProperty@@U2@@@UAEXPAX0F@Z // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c1a0b0
 // FUNCTION: SHH 0x100cba80 ?Serialize@?$TPropertyTemplateBase@UTProperty_ColorModel@@UTColorModel@@UTProperty@@U2@@@UAEXAAUTArchive@@PAX1F@Z // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c1a110
 // FUNCTION: SHH 0x100cbad0 ?Constrain@?$TPropertyTemplateBase@UTProperty_ColorModel@@UTColorModel@@UTProperty@@U2@@@UAEXPAXF@Z // FUNCTION: SHH360 0x82c1a148
-// FUNCTION: SHH 0x100cbb50 ?GetList@?$TPropertyTemplateBase@UTProperty_ColorModel@@UTColorModel@@UTProperty@@U2@@@MBEAAU?$TArray@UTColorModel@@@@QAX@Z // STUB: SHH360 0x82c1a1e8
+// FUNCTION: SHH 0x100cbb50 ?GetList@?$TPropertyTemplateBase@UTProperty_ColorModel@@UTColorModel@@UTProperty@@U2@@@MBEAAU?$TArray@UTColorModel@@@@QAX@Z // FUNCTION: SHH360 0x82c1a1e8
 // FUNCTION: SHH 0x100cbba0 ??0?$TPropertyTemplateBase@UTProperty_DropList@@HUTProperty@@H@@QAE@XZ // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c1a258
-// FUNCTION: SHH 0x100cbbc0 ?GetRTTI@TProperty_DropList@@SA?AUTTypeInfoPrim@@XZ // Property template or concrete property definition is pending. // STUB: SHH360 0x82c1cef0
+// FUNCTION: SHH 0x100cbbc0 ?GetRTTI@TProperty_DropList@@SA?AUTTypeInfoPrim@@XZ // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c1cef0
 // FUNCTION: SHH 0x100cbbe0 ?SetToDefault@?$TPropertyTemplateBase@UTProperty_DropList@@HUTProperty@@H@@UAEXPAX0F@Z // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c1a2a8
 // FUNCTION: SHH 0x100cbc30 ?Serialize@?$TPropertyTemplateBase@UTProperty_DropList@@HUTProperty@@H@@UAEXAAUTArchive@@PAX1F@Z // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c1a308
 // FUNCTION: SHH 0x100cbc80 ?Constrain@?$TPropertyTemplateBase@UTProperty_DropList@@HUTProperty@@H@@UAEXPAXF@Z // FUNCTION: SHH360 0x82c1a340
-// FUNCTION: SHH 0x100cbd00 ?GetList@?$TPropertyTemplateBase@UTProperty_DropList@@HUTProperty@@H@@MBEAAU?$TArray@H@@QAX@Z // STUB: SHH360 0x82c1a3e0
+// FUNCTION: SHH 0x100cbd00 ?GetList@?$TPropertyTemplateBase@UTProperty_DropList@@HUTProperty@@H@@MBEAAU?$TArray@H@@QAX@Z // FUNCTION: SHH360 0x82c1a3e0
 // FUNCTION: SHH 0x100cbd50 ??0?$TPropertyTemplateBase@UTProperty_StringDropList@@UTString@@UTProperty@@U2@@@QAE@XZ // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c1a450
-// FUNCTION: SHH 0x100cbd70 ?GetRTTI@TProperty_StringDropList@@SA?AUTTypeInfoPrim@@XZ // Property template or concrete property definition is pending. // STUB: SHH360 0x82c1d0b8
+// FUNCTION: SHH 0x100cbd70 ?GetRTTI@TProperty_StringDropList@@SA?AUTTypeInfoPrim@@XZ // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c1d0b8
 // FUNCTION: SHH 0x100cbd90 ?SetToDefault@?$TPropertyTemplateBase@UTProperty_StringDropList@@UTString@@UTProperty@@U2@@@UAEXPAX0F@Z // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c1a4a0
 // FUNCTION: SHH 0x100cbe20 ?Serialize@?$TPropertyTemplateBase@UTProperty_StringDropList@@UTString@@UTProperty@@U2@@@UAEXAAUTArchive@@PAX1F@Z // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c1a500
 // FUNCTION: SHH 0x100cbe70 ?Constrain@?$TPropertyTemplateBase@UTProperty_StringDropList@@UTString@@UTProperty@@U2@@@UAEXPAXF@Z // FUNCTION: SHH360 0x82c1a538
-// FUNCTION: SHH 0x100cbef0 ?GetList@?$TPropertyTemplateBase@UTProperty_StringDropList@@UTString@@UTProperty@@U2@@@MBEAAU?$TArray@UTString@@@@QAX@Z // STUB: SHH360 0x82c1a5d8
+// FUNCTION: SHH 0x100cbef0 ?GetList@?$TPropertyTemplateBase@UTProperty_StringDropList@@UTString@@UTProperty@@U2@@@MBEAAU?$TArray@UTString@@@@QAX@Z // FUNCTION: SHH360 0x82c1a5d8
 // FUNCTION: SHH 0x100cbf40 ??0?$TPropertyTemplateBase@UTProperty_DropIDList@@HUTProperty@@H@@QAE@XZ // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c1a648
-// FUNCTION: SHH 0x100cbf60 ?GetRTTI@TProperty_DropIDList@@SA?AUTTypeInfoPrim@@XZ // Property template or concrete property definition is pending. // STUB: SHH360 0x82c1d278
+// FUNCTION: SHH 0x100cbf60 ?GetRTTI@TProperty_DropIDList@@SA?AUTTypeInfoPrim@@XZ // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c1d278
 // FUNCTION: SHH 0x100cbf80 ?SetToDefault@?$TPropertyTemplateBase@UTProperty_DropIDList@@HUTProperty@@H@@UAEXPAX0F@Z // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c1a698
 // FUNCTION: SHH 0x100cbfd0 ?Serialize@?$TPropertyTemplateBase@UTProperty_DropIDList@@HUTProperty@@H@@UAEXAAUTArchive@@PAX1F@Z // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c1a6f8
 // FUNCTION: SHH 0x100cc020 ?Constrain@?$TPropertyTemplateBase@UTProperty_DropIDList@@HUTProperty@@H@@UAEXPAXF@Z // FUNCTION: SHH360 0x82c1a730
-// FUNCTION: SHH 0x100cc0a0 ?GetList@?$TPropertyTemplateBase@UTProperty_DropIDList@@HUTProperty@@H@@MBEAAU?$TArray@H@@QAX@Z // STUB: SHH360 0x82c1a7d0
+// FUNCTION: SHH 0x100cc0a0 ?GetList@?$TPropertyTemplateBase@UTProperty_DropIDList@@HUTProperty@@H@@MBEAAU?$TArray@H@@QAX@Z // FUNCTION: SHH360 0x82c1a7d0
 // FUNCTION: SHH 0x100cc0f0 ??0?$TPropertyTemplateBase@UTProperty_StringDropIDList@@UTIDString@@UTProperty@@U2@@@QAE@XZ // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c1a840
 
-// FUNCTION: SHH 0x100cc120 ?GetRTTI@TProperty_StringDropIDList@@SA?AUTTypeInfoPrim@@XZ // Property template or concrete property definition is pending. // STUB: SHH360 0x82c1d440
+// FUNCTION: SHH 0x100cc120 ?GetRTTI@TProperty_StringDropIDList@@SA?AUTTypeInfoPrim@@XZ // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c1d440
 // FUNCTION: SHH 0x100cc140 ?SetToDefault@?$TPropertyTemplateBase@UTProperty_StringDropIDList@@UTIDString@@UTProperty@@U2@@@UAEXPAX0F@Z // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c1a890
 // FUNCTION: SHH 0x100cc1e0 ?Serialize@?$TPropertyTemplateBase@UTProperty_StringDropIDList@@UTIDString@@UTProperty@@U2@@@UAEXAAUTArchive@@PAX1F@Z // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c1a8f0
 // FUNCTION: SHH 0x100cc230 ?Constrain@?$TPropertyTemplateBase@UTProperty_StringDropIDList@@UTIDString@@UTProperty@@U2@@@UAEXPAXF@Z // FUNCTION: SHH360 0x82c1a928
-// FUNCTION: SHH 0x100cc2b0 ?GetList@?$TPropertyTemplateBase@UTProperty_StringDropIDList@@UTIDString@@UTProperty@@U2@@@MBEAAU?$TArray@UTIDString@@@@QAX@Z // STUB: SHH360 0x82c1a9c8
+// FUNCTION: SHH 0x100cc2b0 ?GetList@?$TPropertyTemplateBase@UTProperty_StringDropIDList@@UTIDString@@UTProperty@@U2@@@MBEAAU?$TArray@UTIDString@@@@QAX@Z // FUNCTION: SHH360 0x82c1a9c8
 // FUNCTION: SHH 0x100cc300 ??0?$TPropertyTemplateBase@UTProperty_DynamicDropIDStrList@@UTIDString@@UTProperty@@U2@@@QAE@XZ // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c1aa38
-// FUNCTION: SHH 0x100cc320 ?GetRTTI@TProperty_DynamicDropIDStrList@@SA?AUTTypeInfoPrim@@XZ // Property template or concrete property definition is pending. // STUB: SHH360 0x82c1d600
+// FUNCTION: SHH 0x100cc320 ?GetRTTI@TProperty_DynamicDropIDStrList@@SA?AUTTypeInfoPrim@@XZ // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c1d600
 // FUNCTION: SHH 0x100cc340 ?SetToDefault@?$TPropertyTemplateBase@UTProperty_DynamicDropIDStrList@@UTIDString@@UTProperty@@U2@@@UAEXPAX0F@Z // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c1aa88
 // FUNCTION: SHH 0x100cc3e0 ?Serialize@?$TPropertyTemplateBase@UTProperty_DynamicDropIDStrList@@UTIDString@@UTProperty@@U2@@@UAEXAAUTArchive@@PAX1F@Z // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c1aae8
 // FUNCTION: SHH 0x100cc430 ?Constrain@?$TPropertyTemplateBase@UTProperty_DynamicDropIDStrList@@UTIDString@@UTProperty@@U2@@@UAEXPAXF@Z // FUNCTION: SHH360 0x82c1ab20
-// FUNCTION: SHH 0x100cc4b0 ?GetList@?$TPropertyTemplateBase@UTProperty_DynamicDropIDStrList@@UTIDString@@UTProperty@@U2@@@MBEAAU?$TArray@UTIDString@@@@QAX@Z // STUB: SHH360 0x82c1abc0
+// FUNCTION: SHH 0x100cc4b0 ?GetList@?$TPropertyTemplateBase@UTProperty_DynamicDropIDStrList@@UTIDString@@UTProperty@@U2@@@MBEAAU?$TArray@UTIDString@@@@QAX@Z // FUNCTION: SHH360 0x82c1abc0
 // FUNCTION: SHH 0x100cc500 ??0?$TPropertyTemplateBase@UTProperty_DataDropIDStrList@@UTIDString@@UTProperty@@U2@@@QAE@XZ // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c1ac30
-// FUNCTION: SHH 0x100cc520 ?GetRTTI@TProperty_DataDropIDStrList@@SA?AUTTypeInfoPrim@@XZ // Property template or concrete property definition is pending. // STUB: SHH360 0x82c1d7c0
+// FUNCTION: SHH 0x100cc520 ?GetRTTI@TProperty_DataDropIDStrList@@SA?AUTTypeInfoPrim@@XZ // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c1d7c0
 // FUNCTION: SHH 0x100cc540 ?SetToDefault@?$TPropertyTemplateBase@UTProperty_DataDropIDStrList@@UTIDString@@UTProperty@@U2@@@UAEXPAX0F@Z // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c1ac80
 // FUNCTION: SHH 0x100cc5e0 ?Serialize@?$TPropertyTemplateBase@UTProperty_DataDropIDStrList@@UTIDString@@UTProperty@@U2@@@UAEXAAUTArchive@@PAX1F@Z // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c1ace0
 // FUNCTION: SHH 0x100cc630 ?Constrain@?$TPropertyTemplateBase@UTProperty_DataDropIDStrList@@UTIDString@@UTProperty@@U2@@@UAEXPAXF@Z // FUNCTION: SHH360 0x82c1ad18
-// FUNCTION: SHH 0x100cc6b0 ?GetList@?$TPropertyTemplateBase@UTProperty_DataDropIDStrList@@UTIDString@@UTProperty@@U2@@@MBEAAU?$TArray@UTIDString@@@@QAX@Z // STUB: SHH360 0x82c1adb8
+// FUNCTION: SHH 0x100cc6b0 ?GetList@?$TPropertyTemplateBase@UTProperty_DataDropIDStrList@@UTIDString@@UTProperty@@U2@@@MBEAAU?$TArray@UTIDString@@@@QAX@Z // FUNCTION: SHH360 0x82c1adb8
 // FUNCTION: SHH 0x100cc700 ??0?$TPropertyTemplateBase@UTProperty_DynamicDropList@@UTString@@UTProperty@@U2@@@QAE@XZ // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c1ae28
-// FUNCTION: SHH 0x100cc720 ?GetRTTI@TProperty_DynamicDropList@@SA?AUTTypeInfoPrim@@XZ // Property template or concrete property definition is pending. // STUB: SHH360 0x82c1d980
+// FUNCTION: SHH 0x100cc720 ?GetRTTI@TProperty_DynamicDropList@@SA?AUTTypeInfoPrim@@XZ // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c1d980
 // FUNCTION: SHH 0x100cc740 ?SetToDefault@?$TPropertyTemplateBase@UTProperty_DynamicDropList@@UTString@@UTProperty@@U2@@@UAEXPAX0F@Z // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c1ae78
 // FUNCTION: SHH 0x100cc7d0 ?Serialize@?$TPropertyTemplateBase@UTProperty_DynamicDropList@@UTString@@UTProperty@@U2@@@UAEXAAUTArchive@@PAX1F@Z // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c1aed8
 // FUNCTION: SHH 0x100cc820 ?Constrain@?$TPropertyTemplateBase@UTProperty_DynamicDropList@@UTString@@UTProperty@@U2@@@UAEXPAXF@Z // FUNCTION: SHH360 0x82c1af10
-// FUNCTION: SHH 0x100cc8a0 ?GetList@?$TPropertyTemplateBase@UTProperty_DynamicDropList@@UTString@@UTProperty@@U2@@@MBEAAU?$TArray@UTString@@@@QAX@Z // STUB: SHH360 0x82c1afb0
+// FUNCTION: SHH 0x100cc8a0 ?GetList@?$TPropertyTemplateBase@UTProperty_DynamicDropList@@UTString@@UTProperty@@U2@@@MBEAAU?$TArray@UTString@@@@QAX@Z // FUNCTION: SHH360 0x82c1afb0
 // FUNCTION: SHH 0x100cc8f0 ??0?$TPropertyTemplateBase@UTProperty_DataDropList@@UTString@@UTProperty@@U2@@@QAE@XZ // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c1b020
-// FUNCTION: SHH 0x100cc910 ?GetRTTI@TProperty_DataDropList@@SA?AUTTypeInfoPrim@@XZ // Property template or concrete property definition is pending. // STUB: SHH360 0x82c1db40
+// FUNCTION: SHH 0x100cc910 ?GetRTTI@TProperty_DataDropList@@SA?AUTTypeInfoPrim@@XZ // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c1db40
 // FUNCTION: SHH 0x100cc930 ?SetToDefault@?$TPropertyTemplateBase@UTProperty_DataDropList@@UTString@@UTProperty@@U2@@@UAEXPAX0F@Z // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c1b070
 // FUNCTION: SHH 0x100cc9c0 ?Serialize@?$TPropertyTemplateBase@UTProperty_DataDropList@@UTString@@UTProperty@@U2@@@UAEXAAUTArchive@@PAX1F@Z // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c1b0d0
 // FUNCTION: SHH 0x100cca10 ?Constrain@?$TPropertyTemplateBase@UTProperty_DataDropList@@UTString@@UTProperty@@U2@@@UAEXPAXF@Z // FUNCTION: SHH360 0x82c1b108
-// FUNCTION: SHH 0x100cca90 ?GetList@?$TPropertyTemplateBase@UTProperty_DataDropList@@UTString@@UTProperty@@U2@@@MBEAAU?$TArray@UTString@@@@QAX@Z // STUB: SHH360 0x82c1b1a8
+// FUNCTION: SHH 0x100cca90 ?GetList@?$TPropertyTemplateBase@UTProperty_DataDropList@@UTString@@UTProperty@@U2@@@MBEAAU?$TArray@UTString@@@@QAX@Z // FUNCTION: SHH360 0x82c1b1a8
 // FUNCTION: SHH 0x100ccae0 ??0?$TPropertyTemplateBase@UTProperty_Flags@@IUTProperty@@I@@QAE@XZ // Property template or concrete property definition is pending.
 // FUNCTION: SHH 0x100ccb00 ?SetToDefault@?$TPropertyTemplateBase@UTProperty_Flags@@IUTProperty@@I@@UAEXPAX0F@Z // Property template or concrete property definition is pending.
 // FUNCTION: SHH 0x100ccb50 ?Serialize@?$TPropertyTemplateBase@UTProperty_Flags@@IUTProperty@@I@@UAEXAAUTArchive@@PAX1F@Z // Property template or concrete property definition is pending.
@@ -1401,14 +1401,14 @@ struct TProperty_Group;
 // FUNCTION: SHH 0x100ccc90 ?SetToDefault@?$TPropertyTemplateBase@UTProperty_Controller@@U?$TControllerInterface@HX@@UTProperty@@H@@UAEXPAX0F@Z // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c1b258
 // FUNCTION: SHH 0x100ccce0 ?Serialize@?$TPropertyTemplateBase@UTProperty_Controller@@U?$TControllerInterface@HX@@UTProperty@@H@@UAEXAAUTArchive@@PAX1F@Z // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c1b2b8
 // FUNCTION: SHH 0x100ccd30 ?Constrain@?$TPropertyTemplateBase@UTProperty_Controller@@U?$TControllerInterface@HX@@UTProperty@@H@@UAEXPAXF@Z // FUNCTION: SHH360 0x82c1b2f0
-// FUNCTION: SHH 0x100ccdb0 ?GetList@?$TPropertyTemplateBase@UTProperty_Controller@@U?$TControllerInterface@HX@@UTProperty@@H@@MBEAAU?$TArray@U?$TControllerInterface@HX@@@@QAX@Z // STUB: SHH360 0x82c1b390
+// FUNCTION: SHH 0x100ccdb0 ?GetList@?$TPropertyTemplateBase@UTProperty_Controller@@U?$TControllerInterface@HX@@UTProperty@@H@@MBEAAU?$TArray@U?$TControllerInterface@HX@@@@QAX@Z // FUNCTION: SHH360 0x82c1b390
 // FUNCTION: SHH 0x100cce00 ??0?$TPropertyTemplateBase@UTProperty_Vector@@UTVector@@UTProperty@@U2@@@QAE@XZ // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c1b400
 // FUNCTION: SHH 0x100cce20 ??8TVector@@QBE_NABU0@@Z
-// FUNCTION: SHH 0x100ccea0 ?GetRTTI@TProperty_Vector@@SA?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x82c1dea8
+// FUNCTION: SHH 0x100ccea0 ?GetRTTI@TProperty_Vector@@SA?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82c1dea8
 // FUNCTION: SHH 0x100ccec0 ?SetToDefault@?$TPropertyTemplateBase@UTProperty_Vector@@UTVector@@UTProperty@@U2@@@UAEXPAX0F@Z // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c1b450
 // FUNCTION: SHH 0x100ccf10 ?Serialize@?$TPropertyTemplateBase@UTProperty_Vector@@UTVector@@UTProperty@@U2@@@UAEXAAUTArchive@@PAX1F@Z // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c1b4a8
 // FUNCTION: SHH 0x100ccf60 ?Constrain@?$TPropertyTemplateBase@UTProperty_Vector@@UTVector@@UTProperty@@U2@@@UAEXPAXF@Z // FUNCTION: SHH360 0x82c1b4e0
-// FUNCTION: SHH 0x100ccfe0 ?GetList@?$TPropertyTemplateBase@UTProperty_Vector@@UTVector@@UTProperty@@U2@@@MBEAAU?$TArray@UTVector@@@@QAX@Z // STUB: SHH360 0x82c1b580
+// FUNCTION: SHH 0x100ccfe0 ?GetList@?$TPropertyTemplateBase@UTProperty_Vector@@UTVector@@UTProperty@@U2@@@MBEAAU?$TArray@UTVector@@@@QAX@Z // FUNCTION: SHH360 0x82c1b580
 // FUNCTION: SHH 0x100cd030 ??0?$TPropertyTemplateBase@UTProperty_Transform@@UTMatrix4@@UTProperty@@U2@@@QAE@XZ // Property template or concrete property definition is pending.
 // FUNCTION: SHH 0x100cd050 ??9TVector@@QBE_NABU0@@Z
 // FUNCTION: SHH 0x100cd0d0 ??8TMatrix4@@QBE_NABU0@@Z
@@ -1466,26 +1466,26 @@ struct TProperty_Group;
 // FUNCTION: SHH 0x100cdc30 ?Length@?$TArray@UTRGB@@@@QBEHXZ // Container instantiation or its optimized code shape is pending. // FUNCTION: SHH360 0x82c1bc18
 // FUNCTION: SHH 0x100cdc40 ?Length@?$TArray@UTColorModel@@@@QBEHXZ // Container instantiation or its optimized code shape is pending. // FUNCTION: SHH360 0x82c1bc20
 // FUNCTION: SHH 0x100cdc50 ?Length@?$TArray@UTMatrix4@@@@QBEHXZ // Container instantiation or its optimized code shape is pending.
-// FUNCTION: SHH 0x100cdc60 ??$verify_cast@UTProperty_GroupInterface@@@@YAPAUTProperty_GroupInterface@@PAUTRTTI@@@Z // Property template or concrete property definition is pending. // STUB: SHH360 0x82c1e518
+// FUNCTION: SHH 0x100cdc60 ??$verify_cast@UTProperty_GroupInterface@@@@YAPAUTProperty_GroupInterface@@PAUTRTTI@@@Z // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c1e518
 // FUNCTION: SHH 0x100cdcd0 ?Length@?$TArray@U?$TControllerInterface@HX@@@@QBEHXZ // Container instantiation or its optimized code shape is pending. // FUNCTION: SHH360 0x82c1bc28
-// FUNCTION: SHH 0x100cdce0 ??$rtti_cast@UTProperty_Controller@@@@YAPAUTProperty_Controller@@PAUTRTTI@@@Z // Property template or concrete property definition is pending. // STUB: SHH360 0x82c1e5a0
-// FUNCTION: SHH 0x100cdd20 ??$rtti_cast@UTProperty_FilterGroupInterface@@@@YAPAUTProperty_FilterGroupInterface@@PAUTRTTI@@@Z // STUB: SHH360 0x82c1e610
-// FUNCTION: SHH 0x100cdd60 ??$rtti_cast@UTProperty_Bool@@@@YAPAUTProperty_Bool@@PAUTRTTI@@@Z // STUB: SHH360 0x82c1e680
-// FUNCTION: SHH 0x100cdda0 ??$rtti_cast@UTProperty_Integer@@@@YAPAUTProperty_Integer@@PAUTRTTI@@@Z // STUB: SHH360 0x82c1e6f0
-// FUNCTION: SHH 0x100cdde0 ??$rtti_cast@UTProperty_ShortInteger@@@@YAPAUTProperty_ShortInteger@@PAUTRTTI@@@Z // STUB: SHH360 0x82c1e760
-// FUNCTION: SHH 0x100cde20 ??$rtti_cast@UTProperty_Float@@@@YAPAUTProperty_Float@@PAUTRTTI@@@Z // STUB: SHH360 0x82c1e7d0
-// FUNCTION: SHH 0x100cde60 ??$rtti_cast@UTProperty_Color@@@@YAPAUTProperty_Color@@PAUTRTTI@@@Z // STUB: SHH360 0x82c1e840
-// FUNCTION: SHH 0x100cdea0 ??$rtti_cast@UTProperty_ColorModel@@@@YAPAUTProperty_ColorModel@@PAUTRTTI@@@Z // STUB: SHH360 0x82c1e8b0
-// FUNCTION: SHH 0x100cdee0 ??$rtti_cast@UTProperty_DropList@@@@YAPAUTProperty_DropList@@PAUTRTTI@@@Z // Property template or concrete property definition is pending. // STUB: SHH360 0x82c1e920
-// FUNCTION: SHH 0x100cdf20 ??$rtti_cast@UTProperty_StringDropList@@@@YAPAUTProperty_StringDropList@@PAUTRTTI@@@Z // Property template or concrete property definition is pending. // STUB: SHH360 0x82c1e990
-// FUNCTION: SHH 0x100cdf60 ??$rtti_cast@UTProperty_DropIDList@@@@YAPAUTProperty_DropIDList@@PAUTRTTI@@@Z // Property template or concrete property definition is pending. // STUB: SHH360 0x82c1ea00
-// FUNCTION: SHH 0x100cdfa0 ??$rtti_cast@UTProperty_StringDropIDList@@@@YAPAUTProperty_StringDropIDList@@PAUTRTTI@@@Z // Property template or concrete property definition is pending. // STUB: SHH360 0x82c1ea70
-// FUNCTION: SHH 0x100cdfe0 ??$rtti_cast@UTProperty_DynamicDropIDStrList@@@@YAPAUTProperty_DynamicDropIDStrList@@PAUTRTTI@@@Z // Property template or concrete property definition is pending. // STUB: SHH360 0x82c1eae0
-// FUNCTION: SHH 0x100ce020 ??$rtti_cast@UTProperty_DataDropIDStrList@@@@YAPAUTProperty_DataDropIDStrList@@PAUTRTTI@@@Z // Property template or concrete property definition is pending. // STUB: SHH360 0x82c1eb50
-// FUNCTION: SHH 0x100ce060 ??$rtti_cast@UTProperty_DynamicDropList@@@@YAPAUTProperty_DynamicDropList@@PAUTRTTI@@@Z // Property template or concrete property definition is pending. // STUB: SHH360 0x82c1ebc0
-// FUNCTION: SHH 0x100ce0a0 ??$rtti_cast@UTProperty_DataDropList@@@@YAPAUTProperty_DataDropList@@PAUTRTTI@@@Z // Property template or concrete property definition is pending. // STUB: SHH360 0x82c1ec30
+// FUNCTION: SHH 0x100cdce0 ??$rtti_cast@UTProperty_Controller@@@@YAPAUTProperty_Controller@@PAUTRTTI@@@Z // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c1e5a0
+// FUNCTION: SHH 0x100cdd20 ??$rtti_cast@UTProperty_FilterGroupInterface@@@@YAPAUTProperty_FilterGroupInterface@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x82c1e610
+// FUNCTION: SHH 0x100cdd60 ??$rtti_cast@UTProperty_Bool@@@@YAPAUTProperty_Bool@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x82c1e680
+// FUNCTION: SHH 0x100cdda0 ??$rtti_cast@UTProperty_Integer@@@@YAPAUTProperty_Integer@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x82c1e6f0
+// FUNCTION: SHH 0x100cdde0 ??$rtti_cast@UTProperty_ShortInteger@@@@YAPAUTProperty_ShortInteger@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x82c1e760
+// FUNCTION: SHH 0x100cde20 ??$rtti_cast@UTProperty_Float@@@@YAPAUTProperty_Float@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x82c1e7d0
+// FUNCTION: SHH 0x100cde60 ??$rtti_cast@UTProperty_Color@@@@YAPAUTProperty_Color@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x82c1e840
+// FUNCTION: SHH 0x100cdea0 ??$rtti_cast@UTProperty_ColorModel@@@@YAPAUTProperty_ColorModel@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x82c1e8b0
+// FUNCTION: SHH 0x100cdee0 ??$rtti_cast@UTProperty_DropList@@@@YAPAUTProperty_DropList@@PAUTRTTI@@@Z // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c1e920
+// FUNCTION: SHH 0x100cdf20 ??$rtti_cast@UTProperty_StringDropList@@@@YAPAUTProperty_StringDropList@@PAUTRTTI@@@Z // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c1e990
+// FUNCTION: SHH 0x100cdf60 ??$rtti_cast@UTProperty_DropIDList@@@@YAPAUTProperty_DropIDList@@PAUTRTTI@@@Z // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c1ea00
+// FUNCTION: SHH 0x100cdfa0 ??$rtti_cast@UTProperty_StringDropIDList@@@@YAPAUTProperty_StringDropIDList@@PAUTRTTI@@@Z // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c1ea70
+// FUNCTION: SHH 0x100cdfe0 ??$rtti_cast@UTProperty_DynamicDropIDStrList@@@@YAPAUTProperty_DynamicDropIDStrList@@PAUTRTTI@@@Z // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c1eae0
+// FUNCTION: SHH 0x100ce020 ??$rtti_cast@UTProperty_DataDropIDStrList@@@@YAPAUTProperty_DataDropIDStrList@@PAUTRTTI@@@Z // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c1eb50
+// FUNCTION: SHH 0x100ce060 ??$rtti_cast@UTProperty_DynamicDropList@@@@YAPAUTProperty_DynamicDropList@@PAUTRTTI@@@Z // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c1ebc0
+// FUNCTION: SHH 0x100ce0a0 ??$rtti_cast@UTProperty_DataDropList@@@@YAPAUTProperty_DataDropList@@PAUTRTTI@@@Z // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c1ec30
 // FUNCTION: SHH 0x100ce0e0 ??$rtti_cast@UTProperty_Flags@@@@YAPAUTProperty_Flags@@PAUTRTTI@@@Z // Property template or concrete property definition is pending.
-// FUNCTION: SHH 0x100ce120 ??$rtti_cast@UTProperty_Vector@@@@YAPAUTProperty_Vector@@PAUTRTTI@@@Z // STUB: SHH360 0x82c1eca0
+// FUNCTION: SHH 0x100ce120 ??$rtti_cast@UTProperty_Vector@@@@YAPAUTProperty_Vector@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x82c1eca0
 // FUNCTION: SHH 0x100ce160 ??$rtti_cast@UTProperty_Transform@@@@YAPAUTProperty_Transform@@PAUTRTTI@@@Z
 // FUNCTION: SHH 0x100ce1a0 ??$rtti_cast@UTProperty_ResourceString@@@@YAPAUTProperty_ResourceString@@PAUTRTTI@@@Z // Property template or concrete property definition is pending.
 // FUNCTION: SHH 0x100ce1e0 ??0TNode@?$TArraySorted@UTString@@H@@QAE@XZ // Supporting template or compiler-generated code is pending. // FUNCTION: SHH360 0x82c1bc30
@@ -1529,8 +1529,8 @@ struct TProperty_Group;
 // FUNCTION: SHH 0x100ce740 ?Begin@?$TArray@PAUTProperty_Group@@@@QAEPAPAUTProperty_Group@@XZ // Container instantiation or its optimized code shape is pending. // FUNCTION: SHH360 0x82c1bd78
 // FUNCTION: SHH 0x100ce750 ?At@?$TArray@PAUTProperty_Group@@@@QAEAAPAUTProperty_Group@@H@Z // Container instantiation or its optimized code shape is pending. // FUNCTION: SHH360 0x82c1bd80
 // FUNCTION: SHH 0x100ce810 ?Begin@?$TArray@UTControllerHandler@@@@QAEPAUTControllerHandler@@XZ // Container instantiation or its optimized code shape is pending. // FUNCTION: SHH360 0x82c1be08
-// FUNCTION: SHH 0x100ce820 ??$rtti_cast@UTProperty_Group@@@@YAPAUTProperty_Group@@PAUTRTTI@@@Z // Property template or concrete property definition is pending. // STUB: SHH360 0x82c1edf0
-// FUNCTION: SHH 0x100ce860 ??$rtti_cast@UTProperty_FlagBit@@@@YAPAUTProperty_FlagBit@@PAUTRTTI@@@Z // Property template or concrete property definition is pending. // STUB: SHH360 0x82c1ee60
+// FUNCTION: SHH 0x100ce820 ??$rtti_cast@UTProperty_Group@@@@YAPAUTProperty_Group@@PAUTRTTI@@@Z // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c1edf0
+// FUNCTION: SHH 0x100ce860 ??$rtti_cast@UTProperty_FlagBit@@@@YAPAUTProperty_FlagBit@@PAUTRTTI@@@Z // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c1ee60
 // FUNCTION: SHH 0x100ce8a0 ?SearchItemIndex@?$TArraySorted@UTString@@H@@QBEHABH@Z // Supporting template or compiler-generated code is pending. // FUNCTION: SHH360 0x82c1be10
 // FUNCTION: SHH 0x100ce960 ?SearchItem@?$TArraySorted@UTString@@H@@IBEHABH@Z // Supporting template or compiler-generated code is pending. // FUNCTION: SHH360 0x82c1bee0
 // FUNCTION: SHH 0x100ce9f0 ?Begin@?$TArray@_N@@QAEPA_NXZ // Container instantiation or its optimized code shape is pending.
@@ -1678,39 +1678,39 @@ struct TProperty_Group;
 // FUNCTION: SHH 0x100d1140 ??_E?$TPropertySerializeTemplate@UTProperty_ResourceString@@UTString@@U?$TPropertyTemplateBase@UTProperty_ResourceString@@UTString@@UTProperty_Resource@@U2@@@@@UAEPAXI@Z // Property template or concrete property definition is pending.
 // FUNCTION: SHH 0x100d1170 ??_ETPropertySystem@@UAEPAXI@Z // FUNCTION: SHH360 0x82c1e068
 // FUNCTION: SHH 0x100d1230 ?GetListLength@?$TPropertyTemplateBase@UTProperty_Bool@@_NUTProperty@@_N@@UBEHQAX@Z // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c1e170
-// FUNCTION: SHH 0x100d1250 ?IsEqualItem@?$TPropertyTemplateBase@UTProperty_Bool@@_NUTProperty@@_N@@MAE_NPAXPAUTProperty@@00F@Z // STUB: SHH360 0x82c202e0
+// FUNCTION: SHH 0x100d1250 ?IsEqualItem@?$TPropertyTemplateBase@UTProperty_Bool@@_NUTProperty@@_N@@MAE_NPAXPAUTProperty@@00F@Z // FUNCTION: SHH360 0x82c202e0
 // FUNCTION: SHH 0x100d12e0 ?GetListLength@?$TPropertyTemplateBase@UTProperty_Integer@@HUTProperty@@H@@UBEHQAX@Z // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c1e1a0
-// FUNCTION: SHH 0x100d1300 ?IsEqualItem@?$TPropertyTemplateBase@UTProperty_Integer@@HUTProperty@@H@@MAE_NPAXPAUTProperty@@00F@Z // STUB: SHH360 0x82c20418
+// FUNCTION: SHH 0x100d1300 ?IsEqualItem@?$TPropertyTemplateBase@UTProperty_Integer@@HUTProperty@@H@@MAE_NPAXPAUTProperty@@00F@Z // FUNCTION: SHH360 0x82c20418
 // FUNCTION: SHH 0x100d1390 ?GetListLength@?$TPropertyTemplateBase@UTProperty_ShortInteger@@FUTProperty@@F@@UBEHQAX@Z // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c1e1d0
-// FUNCTION: SHH 0x100d13b0 ?IsEqualItem@?$TPropertyTemplateBase@UTProperty_ShortInteger@@FUTProperty@@F@@MAE_NPAXPAUTProperty@@00F@Z // STUB: SHH360 0x82c20548
+// FUNCTION: SHH 0x100d13b0 ?IsEqualItem@?$TPropertyTemplateBase@UTProperty_ShortInteger@@FUTProperty@@F@@MAE_NPAXPAUTProperty@@00F@Z // FUNCTION: SHH360 0x82c20548
 // FUNCTION: SHH 0x100d1440 ?GetListLength@?$TPropertyTemplateBase@UTProperty_Float@@MUTProperty@@M@@UBEHQAX@Z // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c1e200
-// FUNCTION: SHH 0x100d1460 ?IsEqualItem@?$TPropertyTemplateBase@UTProperty_Float@@MUTProperty@@M@@MAE_NPAXPAUTProperty@@00F@Z // STUB: SHH360 0x82c20680
+// FUNCTION: SHH 0x100d1460 ?IsEqualItem@?$TPropertyTemplateBase@UTProperty_Float@@MUTProperty@@M@@MAE_NPAXPAUTProperty@@00F@Z // FUNCTION: SHH360 0x82c20680
 // FUNCTION: SHH 0x100d1510 ?GetListLength@?$TPropertyTemplateBase@UTProperty_Color@@UTRGB@@UTProperty@@U2@@@UBEHQAX@Z // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c1e230
-// FUNCTION: SHH 0x100d1530 ?IsEqualItem@?$TPropertyTemplateBase@UTProperty_Color@@UTRGB@@UTProperty@@U2@@@MAE_NPAXPAUTProperty@@00F@Z // STUB: SHH360 0x82c207c0
+// FUNCTION: SHH 0x100d1530 ?IsEqualItem@?$TPropertyTemplateBase@UTProperty_Color@@UTRGB@@UTProperty@@U2@@@MAE_NPAXPAUTProperty@@00F@Z // FUNCTION: SHH360 0x82c207c0
 // FUNCTION: SHH 0x100d1640 ?GetListLength@?$TPropertyTemplateBase@UTProperty_ColorModel@@UTColorModel@@UTProperty@@U2@@@UBEHQAX@Z // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c1e260
-// FUNCTION: SHH 0x100d1660 ?IsEqualItem@?$TPropertyTemplateBase@UTProperty_ColorModel@@UTColorModel@@UTProperty@@U2@@@MAE_NPAXPAUTProperty@@00F@Z // STUB: SHH360 0x82c20928
+// FUNCTION: SHH 0x100d1660 ?IsEqualItem@?$TPropertyTemplateBase@UTProperty_ColorModel@@UTColorModel@@UTProperty@@U2@@@MAE_NPAXPAUTProperty@@00F@Z // FUNCTION: SHH360 0x82c20928
 // FUNCTION: SHH 0x100d1760 ?GetListLength@?$TPropertyTemplateBase@UTProperty_DropList@@HUTProperty@@H@@UBEHQAX@Z // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c1e290
-// FUNCTION: SHH 0x100d1780 ?IsEqualItem@?$TPropertyTemplateBase@UTProperty_DropList@@HUTProperty@@H@@MAE_NPAXPAUTProperty@@00F@Z // Property template or concrete property definition is pending. // STUB: SHH360 0x82c20a78
+// FUNCTION: SHH 0x100d1780 ?IsEqualItem@?$TPropertyTemplateBase@UTProperty_DropList@@HUTProperty@@H@@MAE_NPAXPAUTProperty@@00F@Z // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c20a78
 // FUNCTION: SHH 0x100d1810 ?GetListLength@?$TPropertyTemplateBase@UTProperty_StringDropList@@UTString@@UTProperty@@U2@@@UBEHQAX@Z // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c1e2c0
-// FUNCTION: SHH 0x100d1830 ?IsEqualItem@?$TPropertyTemplateBase@UTProperty_StringDropList@@UTString@@UTProperty@@U2@@@MAE_NPAXPAUTProperty@@00F@Z // STUB: SHH360 0x82c20ba8
+// FUNCTION: SHH 0x100d1830 ?IsEqualItem@?$TPropertyTemplateBase@UTProperty_StringDropList@@UTString@@UTProperty@@U2@@@MAE_NPAXPAUTProperty@@00F@Z // FUNCTION: SHH360 0x82c20ba8
 // FUNCTION: SHH 0x100d1930 ?GetListLength@?$TPropertyTemplateBase@UTProperty_DropIDList@@HUTProperty@@H@@UBEHQAX@Z // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c1e2f0
-// FUNCTION: SHH 0x100d1950 ?IsEqualItem@?$TPropertyTemplateBase@UTProperty_DropIDList@@HUTProperty@@H@@MAE_NPAXPAUTProperty@@00F@Z // Property template or concrete property definition is pending. // STUB: SHH360 0x82c20d00
+// FUNCTION: SHH 0x100d1950 ?IsEqualItem@?$TPropertyTemplateBase@UTProperty_DropIDList@@HUTProperty@@H@@MAE_NPAXPAUTProperty@@00F@Z // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c20d00
 // FUNCTION: SHH 0x100d19e0 ?GetListLength@?$TPropertyTemplateBase@UTProperty_StringDropIDList@@UTIDString@@UTProperty@@U2@@@UBEHQAX@Z // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c1e320
-// FUNCTION: SHH 0x100d1a00 ?IsEqualItem@?$TPropertyTemplateBase@UTProperty_StringDropIDList@@UTIDString@@UTProperty@@U2@@@MAE_NPAXPAUTProperty@@00F@Z // Property template or concrete property definition is pending. // STUB: SHH360 0x82c20e30
+// FUNCTION: SHH 0x100d1a00 ?IsEqualItem@?$TPropertyTemplateBase@UTProperty_StringDropIDList@@UTIDString@@UTProperty@@U2@@@MAE_NPAXPAUTProperty@@00F@Z // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c20e30
 // FUNCTION: SHH 0x100d1b00 ?GetListLength@?$TPropertyTemplateBase@UTProperty_DynamicDropIDStrList@@UTIDString@@UTProperty@@U2@@@UBEHQAX@Z // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c1e350
-// FUNCTION: SHH 0x100d1b20 ?IsEqualItem@?$TPropertyTemplateBase@UTProperty_DynamicDropIDStrList@@UTIDString@@UTProperty@@U2@@@MAE_NPAXPAUTProperty@@00F@Z // Property template or concrete property definition is pending. // STUB: SHH360 0x82c20fa0
+// FUNCTION: SHH 0x100d1b20 ?IsEqualItem@?$TPropertyTemplateBase@UTProperty_DynamicDropIDStrList@@UTIDString@@UTProperty@@U2@@@MAE_NPAXPAUTProperty@@00F@Z // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c20fa0
 // FUNCTION: SHH 0x100d1c20 ?GetListLength@?$TPropertyTemplateBase@UTProperty_DataDropIDStrList@@UTIDString@@UTProperty@@U2@@@UBEHQAX@Z // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c1e380
-// FUNCTION: SHH 0x100d1c40 ?IsEqualItem@?$TPropertyTemplateBase@UTProperty_DataDropIDStrList@@UTIDString@@UTProperty@@U2@@@MAE_NPAXPAUTProperty@@00F@Z // Property template or concrete property definition is pending. // STUB: SHH360 0x82c21110
+// FUNCTION: SHH 0x100d1c40 ?IsEqualItem@?$TPropertyTemplateBase@UTProperty_DataDropIDStrList@@UTIDString@@UTProperty@@U2@@@MAE_NPAXPAUTProperty@@00F@Z // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c21110
 // FUNCTION: SHH 0x100d1d40 ?GetListLength@?$TPropertyTemplateBase@UTProperty_DynamicDropList@@UTString@@UTProperty@@U2@@@UBEHQAX@Z // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c1e3b0
-// FUNCTION: SHH 0x100d1d60 ?IsEqualItem@?$TPropertyTemplateBase@UTProperty_DynamicDropList@@UTString@@UTProperty@@U2@@@MAE_NPAXPAUTProperty@@00F@Z // STUB: SHH360 0x82c21280
+// FUNCTION: SHH 0x100d1d60 ?IsEqualItem@?$TPropertyTemplateBase@UTProperty_DynamicDropList@@UTString@@UTProperty@@U2@@@MAE_NPAXPAUTProperty@@00F@Z // FUNCTION: SHH360 0x82c21280
 // FUNCTION: SHH 0x100d1e60 ?GetListLength@?$TPropertyTemplateBase@UTProperty_DataDropList@@UTString@@UTProperty@@U2@@@UBEHQAX@Z // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c1e3e0
-// FUNCTION: SHH 0x100d1e80 ?IsEqualItem@?$TPropertyTemplateBase@UTProperty_DataDropList@@UTString@@UTProperty@@U2@@@MAE_NPAXPAUTProperty@@00F@Z // STUB: SHH360 0x82c213d8
+// FUNCTION: SHH 0x100d1e80 ?IsEqualItem@?$TPropertyTemplateBase@UTProperty_DataDropList@@UTString@@UTProperty@@U2@@@MAE_NPAXPAUTProperty@@00F@Z // FUNCTION: SHH360 0x82c213d8
 // FUNCTION: SHH 0x100d1f80 ?GetListLength@?$TPropertyTemplateBase@UTProperty_Flags@@IUTProperty@@I@@UBEHQAX@Z // Property template or concrete property definition is pending.
 // FUNCTION: SHH 0x100d1fa0 ?IsEqualItem@?$TPropertyTemplateBase@UTProperty_Flags@@IUTProperty@@I@@MAE_NPAXPAUTProperty@@00F@Z // Property template or concrete property definition is pending.
 // FUNCTION: SHH 0x100d2030 ?GetListLength@?$TPropertyTemplateBase@UTProperty_Controller@@U?$TControllerInterface@HX@@UTProperty@@H@@UBEHQAX@Z // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c1e410
-// FUNCTION: SHH 0x100d2050 ?IsEqualItem@?$TPropertyTemplateBase@UTProperty_Controller@@U?$TControllerInterface@HX@@UTProperty@@H@@MAE_NPAXPAUTProperty@@00F@Z // Property template or concrete property definition is pending. // STUB: SHH360 0x82c21530
+// FUNCTION: SHH 0x100d2050 ?IsEqualItem@?$TPropertyTemplateBase@UTProperty_Controller@@U?$TControllerInterface@HX@@UTProperty@@H@@MAE_NPAXPAUTProperty@@00F@Z // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c21530
 // FUNCTION: SHH 0x100d20e0 ?GetListLength@?$TPropertyTemplateBase@UTProperty_Vector@@UTVector@@UTProperty@@U2@@@UBEHQAX@Z // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c1e440
-// FUNCTION: SHH 0x100d2100 ?IsEqualItem@?$TPropertyTemplateBase@UTProperty_Vector@@UTVector@@UTProperty@@U2@@@MAE_NPAXPAUTProperty@@00F@Z // STUB: SHH360 0x82c21660
+// FUNCTION: SHH 0x100d2100 ?IsEqualItem@?$TPropertyTemplateBase@UTProperty_Vector@@UTVector@@UTProperty@@U2@@@MAE_NPAXPAUTProperty@@00F@Z // FUNCTION: SHH360 0x82c21660
 // FUNCTION: SHH 0x100d2210 ?GetListLength@?$TPropertyTemplateBase@UTProperty_Transform@@UTMatrix4@@UTProperty@@U2@@@UBEHQAX@Z // Property template or concrete property definition is pending.
 // FUNCTION: SHH 0x100d2230 ?IsEqualItem@?$TPropertyTemplateBase@UTProperty_Transform@@UTMatrix4@@UTProperty@@U2@@@MAE_NPAXPAUTProperty@@00F@Z
 // FUNCTION: SHH 0x100d22d0 ?GetListLength@?$TPropertyTemplateBase@UTProperty_ResourceString@@UTString@@UTProperty_Resource@@U2@@@UBEHQAX@Z // Property template or concrete property definition is pending.
@@ -1726,10 +1726,10 @@ struct TProperty_Group;
 // FUNCTION: SHH 0x100d2490 ??A?$TArray@UTString@@@@QAEAAUTString@@H@Z // Container instantiation or its optimized code shape is pending.
 // FUNCTION: SHH 0x100d24a0 ??A?$TArray@H@@QAEAAHH@Z // Container instantiation or its optimized code shape is pending.
 // FUNCTION: SHH 0x100d24b0 ??A?$TArray@PAUTProperty_Group@@@@QAEAAPAUTProperty_Group@@H@Z // Container instantiation or its optimized code shape is pending. // FUNCTION: SHH360 0x82c1e4d0
-// FUNCTION: SHH 0x100d24c0 ??$verify_cast@UTProperty_Controller@@@@YAPAUTProperty_Controller@@PAUTRTTI@@@Z // Property template or concrete property definition is pending. // STUB: SHH360 0x82c21908
-// FUNCTION: SHH 0x100d2530 ??$verify_cast@UTProperty_Group@@@@YAPAUTProperty_Group@@PAUTRTTI@@@Z // Property template or concrete property definition is pending. // STUB: SHH360 0x82c21988
+// FUNCTION: SHH 0x100d24c0 ??$verify_cast@UTProperty_Controller@@@@YAPAUTProperty_Controller@@PAUTRTTI@@@Z // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c21908
+// FUNCTION: SHH 0x100d2530 ??$verify_cast@UTProperty_Group@@@@YAPAUTProperty_Group@@PAUTRTTI@@@Z // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c21988
 // FUNCTION: SHH 0x100d25a0 ??$verify_cast@UTProperty_Flags@@@@YAPAUTProperty_Flags@@PAUTRTTI@@@Z // Property template or concrete property definition is pending.
-// FUNCTION: SHH 0x100d2610 ??$verify_cast@UTProperty_FlagBit@@@@YAPAUTProperty_FlagBit@@PAUTRTTI@@@Z // Property template or concrete property definition is pending. // STUB: SHH360 0x82c21a08
+// FUNCTION: SHH 0x100d2610 ??$verify_cast@UTProperty_FlagBit@@@@YAPAUTProperty_FlagBit@@PAUTRTTI@@@Z // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c21a08
 // FUNCTION: SHH 0x100d2680 ?Contains@?$TArraySorted@UTString@@H@@QBE_NABH@Z // Supporting template or compiler-generated code is pending. // FUNCTION: SHH360 0x82c1e4d8
 // FUNCTION: SHH 0x100d26a0 ??A?$TArray@_N@@QAEAA_NH@Z // Container instantiation or its optimized code shape is pending.
 // FUNCTION: SHH 0x100d26b0 ??A?$TArray@F@@QAEAAFH@Z // Container instantiation or its optimized code shape is pending.
@@ -1850,23 +1850,23 @@ struct TProperty_Group;
 // FUNCTION: SHH 0x100d3bf0 ??0?$TPropertyTemplateSerialize@UTProperty_ResourceString@@UTString@@UTProperty_Resource@@U2@@@QAE@XZ // Property template or concrete property definition is pending.
 // FUNCTION: SHH 0x100d3c20 ??1?$TPropertyTemplateSerialize@UTProperty_ResourceString@@UTString@@UTProperty_Resource@@U2@@@UAE@XZ // Property template or concrete property definition is pending.
 // FUNCTION: SHH 0x100d3c30 ??_E?$TPropertyTemplateSerialize@UTProperty_ResourceString@@UTString@@UTProperty_Resource@@U2@@@UAEPAXI@Z // Property template or concrete property definition is pending.
-// FUNCTION: SHH 0x100d42b0 ?GetData@?$TPropertyTemplateBase@UTProperty_Bool@@_NUTProperty@@_N@@MBEAA_NQAXF@Z // STUB: SHH360 0x82c20260
-// FUNCTION: SHH 0x100d4330 ?GetData@?$TPropertyTemplateBase@UTProperty_Integer@@HUTProperty@@H@@MBEAAHQAXF@Z // STUB: SHH360 0x82c20398
-// FUNCTION: SHH 0x100d43b0 ?GetData@?$TPropertyTemplateBase@UTProperty_ShortInteger@@FUTProperty@@F@@MBEAAFQAXF@Z // STUB: SHH360 0x82c204c8
-// FUNCTION: SHH 0x100d4430 ?GetData@?$TPropertyTemplateBase@UTProperty_Float@@MUTProperty@@M@@MBEAAMQAXF@Z // STUB: SHH360 0x82c20600
-// FUNCTION: SHH 0x100d44b0 ?GetData@?$TPropertyTemplateBase@UTProperty_Color@@UTRGB@@UTProperty@@U2@@@MBEAAUTRGB@@QAXF@Z // STUB: SHH360 0x82c20740
-// FUNCTION: SHH 0x100d4530 ?GetData@?$TPropertyTemplateBase@UTProperty_ColorModel@@UTColorModel@@UTProperty@@U2@@@MBEAAUTColorModel@@QAXF@Z // STUB: SHH360 0x82c208a8
-// FUNCTION: SHH 0x100d45b0 ?GetData@?$TPropertyTemplateBase@UTProperty_DropList@@HUTProperty@@H@@MBEAAHQAXF@Z // STUB: SHH360 0x82c209f8
-// FUNCTION: SHH 0x100d4630 ?GetData@?$TPropertyTemplateBase@UTProperty_StringDropList@@UTString@@UTProperty@@U2@@@MBEAAUTString@@QAXF@Z // STUB: SHH360 0x82c20b28
-// FUNCTION: SHH 0x100d46b0 ?GetData@?$TPropertyTemplateBase@UTProperty_DropIDList@@HUTProperty@@H@@MBEAAHQAXF@Z // STUB: SHH360 0x82c20c80
-// FUNCTION: SHH 0x100d4730 ?GetData@?$TPropertyTemplateBase@UTProperty_StringDropIDList@@UTIDString@@UTProperty@@U2@@@MBEAAUTIDString@@QAXF@Z // STUB: SHH360 0x82c20db0
-// FUNCTION: SHH 0x100d47b0 ?GetData@?$TPropertyTemplateBase@UTProperty_DynamicDropIDStrList@@UTIDString@@UTProperty@@U2@@@MBEAAUTIDString@@QAXF@Z // STUB: SHH360 0x82c20f20
-// FUNCTION: SHH 0x100d4830 ?GetData@?$TPropertyTemplateBase@UTProperty_DataDropIDStrList@@UTIDString@@UTProperty@@U2@@@MBEAAUTIDString@@QAXF@Z // STUB: SHH360 0x82c21090
-// FUNCTION: SHH 0x100d48b0 ?GetData@?$TPropertyTemplateBase@UTProperty_DynamicDropList@@UTString@@UTProperty@@U2@@@MBEAAUTString@@QAXF@Z // STUB: SHH360 0x82c21200
-// FUNCTION: SHH 0x100d4930 ?GetData@?$TPropertyTemplateBase@UTProperty_DataDropList@@UTString@@UTProperty@@U2@@@MBEAAUTString@@QAXF@Z // STUB: SHH360 0x82c21358
+// FUNCTION: SHH 0x100d42b0 ?GetData@?$TPropertyTemplateBase@UTProperty_Bool@@_NUTProperty@@_N@@MBEAA_NQAXF@Z // FUNCTION: SHH360 0x82c20260
+// FUNCTION: SHH 0x100d4330 ?GetData@?$TPropertyTemplateBase@UTProperty_Integer@@HUTProperty@@H@@MBEAAHQAXF@Z // FUNCTION: SHH360 0x82c20398
+// FUNCTION: SHH 0x100d43b0 ?GetData@?$TPropertyTemplateBase@UTProperty_ShortInteger@@FUTProperty@@F@@MBEAAFQAXF@Z // FUNCTION: SHH360 0x82c204c8
+// FUNCTION: SHH 0x100d4430 ?GetData@?$TPropertyTemplateBase@UTProperty_Float@@MUTProperty@@M@@MBEAAMQAXF@Z // FUNCTION: SHH360 0x82c20600
+// FUNCTION: SHH 0x100d44b0 ?GetData@?$TPropertyTemplateBase@UTProperty_Color@@UTRGB@@UTProperty@@U2@@@MBEAAUTRGB@@QAXF@Z // FUNCTION: SHH360 0x82c20740
+// FUNCTION: SHH 0x100d4530 ?GetData@?$TPropertyTemplateBase@UTProperty_ColorModel@@UTColorModel@@UTProperty@@U2@@@MBEAAUTColorModel@@QAXF@Z // FUNCTION: SHH360 0x82c208a8
+// FUNCTION: SHH 0x100d45b0 ?GetData@?$TPropertyTemplateBase@UTProperty_DropList@@HUTProperty@@H@@MBEAAHQAXF@Z // FUNCTION: SHH360 0x82c209f8
+// FUNCTION: SHH 0x100d4630 ?GetData@?$TPropertyTemplateBase@UTProperty_StringDropList@@UTString@@UTProperty@@U2@@@MBEAAUTString@@QAXF@Z // FUNCTION: SHH360 0x82c20b28
+// FUNCTION: SHH 0x100d46b0 ?GetData@?$TPropertyTemplateBase@UTProperty_DropIDList@@HUTProperty@@H@@MBEAAHQAXF@Z // FUNCTION: SHH360 0x82c20c80
+// FUNCTION: SHH 0x100d4730 ?GetData@?$TPropertyTemplateBase@UTProperty_StringDropIDList@@UTIDString@@UTProperty@@U2@@@MBEAAUTIDString@@QAXF@Z // FUNCTION: SHH360 0x82c20db0
+// FUNCTION: SHH 0x100d47b0 ?GetData@?$TPropertyTemplateBase@UTProperty_DynamicDropIDStrList@@UTIDString@@UTProperty@@U2@@@MBEAAUTIDString@@QAXF@Z // FUNCTION: SHH360 0x82c20f20
+// FUNCTION: SHH 0x100d4830 ?GetData@?$TPropertyTemplateBase@UTProperty_DataDropIDStrList@@UTIDString@@UTProperty@@U2@@@MBEAAUTIDString@@QAXF@Z // FUNCTION: SHH360 0x82c21090
+// FUNCTION: SHH 0x100d48b0 ?GetData@?$TPropertyTemplateBase@UTProperty_DynamicDropList@@UTString@@UTProperty@@U2@@@MBEAAUTString@@QAXF@Z // FUNCTION: SHH360 0x82c21200
+// FUNCTION: SHH 0x100d4930 ?GetData@?$TPropertyTemplateBase@UTProperty_DataDropList@@UTString@@UTProperty@@U2@@@MBEAAUTString@@QAXF@Z // FUNCTION: SHH360 0x82c21358
 // FUNCTION: SHH 0x100d49b0 ?GetData@?$TPropertyTemplateBase@UTProperty_Flags@@IUTProperty@@I@@MBEAAIQAXF@Z
-// FUNCTION: SHH 0x100d4a30 ?GetData@?$TPropertyTemplateBase@UTProperty_Controller@@U?$TControllerInterface@HX@@UTProperty@@H@@MBEAAU?$TControllerInterface@HX@@QAXF@Z // STUB: SHH360 0x82c214b0
-// FUNCTION: SHH 0x100d4ab0 ?GetData@?$TPropertyTemplateBase@UTProperty_Vector@@UTVector@@UTProperty@@U2@@@MBEAAUTVector@@QAXF@Z // STUB: SHH360 0x82c215e0
+// FUNCTION: SHH 0x100d4a30 ?GetData@?$TPropertyTemplateBase@UTProperty_Controller@@U?$TControllerInterface@HX@@UTProperty@@H@@MBEAAU?$TControllerInterface@HX@@QAXF@Z // FUNCTION: SHH360 0x82c214b0
+// FUNCTION: SHH 0x100d4ab0 ?GetData@?$TPropertyTemplateBase@UTProperty_Vector@@UTVector@@UTProperty@@U2@@@MBEAAUTVector@@QAXF@Z // FUNCTION: SHH360 0x82c215e0
 // FUNCTION: SHH 0x100d4b30 ?GetData@?$TPropertyTemplateBase@UTProperty_Transform@@UTMatrix4@@UTProperty@@U2@@@MBEAAUTMatrix4@@QAXF@Z
 // FUNCTION: SHH 0x100d4bb0 ?GetData@?$TPropertyTemplateBase@UTProperty_ResourceString@@UTString@@UTProperty_Resource@@U2@@@MBEAAUTString@@QAXF@Z // Property template or concrete property definition is pending.
 // FUNCTION: SHH 0x100d4c30 ??1?$TArray@PBD@@UAE@XZ // Container instantiation or its optimized code shape is pending.
@@ -1975,8 +1975,8 @@ struct TProperty_Group;
 // FUNCTION: SHH 0x100d78e0 ??1?$TPropertyValueTemplate@UTProperty_Flags@@IU?$TPropertyTemplateSerialize@UTProperty_Flags@@IUTProperty@@I@@@@UAE@XZ // Property template or concrete property definition is pending.
 // FUNCTION: SHH 0x100d78f0 ??_E?$TPropertyValueTemplate@UTProperty_Flags@@IU?$TPropertyTemplateSerialize@UTProperty_Flags@@IUTProperty@@I@@@@UAEPAXI@Z // Property template or concrete property definition is pending.
 // FUNCTION: SHH 0x100d7920 ??0TProperty_Controller@@QAE@XZ // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c23b70
-// FUNCTION: SHH 0x100d7a10 ?GetTypeInfo@TProperty_Controller@@UBE?AUTTypeInfoPrim@@XZ // Property template or concrete property definition is pending. // STUB: SHH360 0x82c23c60
-// FUNCTION: SHH 0x100d7a40 ?IsTypeOf@TProperty_Controller@@UBE_NUTTypeInfoPrim@@@Z // Property template or concrete property definition is pending. // STUB: SHH360 0x82c23c98
+// FUNCTION: SHH 0x100d7a10 ?GetTypeInfo@TProperty_Controller@@UBE?AUTTypeInfoPrim@@XZ // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c23c60
+// FUNCTION: SHH 0x100d7a40 ?IsTypeOf@TProperty_Controller@@UBE_NUTTypeInfoPrim@@@Z // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c23c98
 // FUNCTION: SHH 0x100d7ab0 ?GetParentTypeInfo@TProperty_Controller@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82c23d28
 // FUNCTION: SHH 0x100d7ae0 ?GetTypeName@TProperty_Controller@@UAEPBDXZ // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c23c38
 // FUNCTION: SHH 0x100d7af0 ?GetPropType@TProperty_Controller@@UBEIXZ // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c23c48
@@ -2068,16 +2068,16 @@ struct TProperty_Group;
 // FUNCTION: SHH 0x100d91c0 ??1?$TPropertyTemplate@UTProperty_DataDropList@@UTString@@UTProperty@@U2@@@UAE@XZ // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c253a0
 // FUNCTION: SHH 0x100d91d0 ??_G?$TPropertyTemplate@UTProperty_DataDropList@@UTString@@UTProperty@@U2@@@UAEPAXI@Z // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c253a8
 // FUNCTION: SHH 0x100d9200 ??0TProperty_Group@@QAE@PBDH@Z // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c253f8
-// FUNCTION: SHH 0x100d9230 ?GetTypeInfo@TProperty_Group@@UBE?AUTTypeInfoPrim@@XZ // Property template or concrete property definition is pending. // STUB: SHH360 0x82c25488
-// FUNCTION: SHH 0x100d9260 ?IsTypeOf@TProperty_Group@@UBE_NUTTypeInfoPrim@@@Z // Property template or concrete property definition is pending. // STUB: SHH360 0x82c254c0
+// FUNCTION: SHH 0x100d9230 ?GetTypeInfo@TProperty_Group@@UBE?AUTTypeInfoPrim@@XZ // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c25488
+// FUNCTION: SHH 0x100d9260 ?IsTypeOf@TProperty_Group@@UBE_NUTTypeInfoPrim@@@Z // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c254c0
 // FUNCTION: SHH 0x100d92d0 ?GetParentTypeInfo@TProperty_Group@@UBE?AUTTypeInfoPrim@@XZ // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c25550
 // FUNCTION: SHH 0x100d9300 ?GetTypeName@TProperty_Group@@UAEPBDXZ // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c25478
 // FUNCTION: SHH 0x100d9310 ??1TProperty_Group@@UAE@XZ // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c25588
 // FUNCTION: SHH 0x100d9320 ??_ETProperty_Group@@UAEPAXI@Z // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c255e0
 // FUNCTION: SHH 0x100d9350 ??0TProperty_FilterGroupInterface@@QAE@PBDH@Z // FUNCTION: SHH360 0x82c25660
-// FUNCTION: SHH 0x100d9420 ?GetTypeInfo@TProperty_FilterGroupInterface@@UBE?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x82c25720
-// FUNCTION: SHH 0x100d9450 ?IsTypeOf@TProperty_FilterGroupInterface@@UBE_NUTTypeInfoPrim@@@Z // STUB: SHH360 0x82c25758
-// FUNCTION: SHH 0x100d94c0 ?GetParentTypeInfo@TProperty_FilterGroupInterface@@UBE?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x82c257e8
+// FUNCTION: SHH 0x100d9420 ?GetTypeInfo@TProperty_FilterGroupInterface@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82c25720
+// FUNCTION: SHH 0x100d9450 ?IsTypeOf@TProperty_FilterGroupInterface@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x82c25758
+// FUNCTION: SHH 0x100d94c0 ?GetParentTypeInfo@TProperty_FilterGroupInterface@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82c257e8
 // FUNCTION: SHH 0x100d94f0 ?GetTypeName@TProperty_FilterGroupInterface@@UAEPBDXZ // FUNCTION: SHH360 0x82c256f0
 // FUNCTION: SHH 0x100d9500 ?GetMaxLabelCount@TProperty_FilterGroupInterface@@UBEIXZ // FUNCTION: SHH360 0x82c25700
 // FUNCTION: SHH 0x100d9510 ?GetPropType@TProperty_FilterGroupInterface@@UBEIXZ // FUNCTION: SHH360 0x82c25708
@@ -2085,34 +2085,34 @@ struct TProperty_Group;
 // FUNCTION: SHH 0x100d9530 ??1TProperty_FilterGroupInterface@@UAE@XZ // FUNCTION: SHH360 0x82c25820
 // FUNCTION: SHH 0x100d95b0 ??_ETProperty_FilterGroupInterface@@UAEPAXI@Z // FUNCTION: SHH360 0x82c25898
 // FUNCTION: SHH 0x100d95e0 ??0TProperty_FilterGroup@@QAE@PBDH@Z // FUNCTION: SHH360 0x82c258e8
-// FUNCTION: SHH 0x100d9610 ?GetRTTI@TProperty_FilterGroup@@SA?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x82c25948
-// FUNCTION: SHH 0x100d9630 ?GetTypeInfo@TProperty_FilterGroup@@UBE?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x82c25980
-// FUNCTION: SHH 0x100d9660 ?IsTypeOf@TProperty_FilterGroup@@UBE_NUTTypeInfoPrim@@@Z // STUB: SHH360 0x82c259b8
-// FUNCTION: SHH 0x100d96d0 ?GetParentTypeInfo@TProperty_FilterGroup@@UBE?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x82c25a48
+// FUNCTION: SHH 0x100d9610 ?GetRTTI@TProperty_FilterGroup@@SA?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82c25948
+// FUNCTION: SHH 0x100d9630 ?GetTypeInfo@TProperty_FilterGroup@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82c25980
+// FUNCTION: SHH 0x100d9660 ?IsTypeOf@TProperty_FilterGroup@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x82c259b8
+// FUNCTION: SHH 0x100d96d0 ?GetParentTypeInfo@TProperty_FilterGroup@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82c25a48
 // FUNCTION: SHH 0x100d9700 ?GetTypeName@TProperty_FilterGroup@@UAEPBDXZ // FUNCTION: SHH360 0x82c25938
 // FUNCTION: SHH 0x100d9710 ??1TProperty_FilterGroup@@UAE@XZ // FUNCTION: SHH360 0x82c25a80
 // FUNCTION: SHH 0x100d9720 ??_GTProperty_FilterGroup@@UAEPAXI@Z // FUNCTION: SHH360 0x82c25a90
 // FUNCTION: SHH 0x100d9750 ??0TProperty_FilterGroupBool@@QAE@PBDH@Z // FUNCTION: SHH360 0x82c25af0
-// FUNCTION: SHH 0x100d9780 ?GetRTTI@TProperty_FilterGroupBool@@SA?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x82c25b58
-// FUNCTION: SHH 0x100d97a0 ?GetTypeInfo@TProperty_FilterGroupBool@@UBE?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x82c25b90
-// FUNCTION: SHH 0x100d97d0 ?IsTypeOf@TProperty_FilterGroupBool@@UBE_NUTTypeInfoPrim@@@Z // STUB: SHH360 0x82c25bc8
-// FUNCTION: SHH 0x100d9840 ?GetParentTypeInfo@TProperty_FilterGroupBool@@UBE?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x82c25c58
+// FUNCTION: SHH 0x100d9780 ?GetRTTI@TProperty_FilterGroupBool@@SA?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82c25b58
+// FUNCTION: SHH 0x100d97a0 ?GetTypeInfo@TProperty_FilterGroupBool@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82c25b90
+// FUNCTION: SHH 0x100d97d0 ?IsTypeOf@TProperty_FilterGroupBool@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x82c25bc8
+// FUNCTION: SHH 0x100d9840 ?GetParentTypeInfo@TProperty_FilterGroupBool@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82c25c58
 // FUNCTION: SHH 0x100d9870 ?GetTypeName@TProperty_FilterGroupBool@@UAEPBDXZ // FUNCTION: SHH360 0x82c25b40
 // FUNCTION: SHH 0x100d9880 ?GetMaxLabelCount@TProperty_FilterGroupBool@@UBEIXZ // FUNCTION: SHH360 0x82c25b50
 // FUNCTION: SHH 0x100d9890 ??1TProperty_FilterGroupBool@@UAE@XZ // FUNCTION: SHH360 0x82c25c90
 // FUNCTION: SHH 0x100d98a0 ??_GTProperty_FilterGroupBool@@UAEPAXI@Z // FUNCTION: SHH360 0x82c25ca0
 // FUNCTION: SHH 0x100d98d0 ??0TProperty_IGroup@@QAE@PBDH@Z // FUNCTION: SHH360 0x82c25d00
-// FUNCTION: SHH 0x100d9900 ?GetRTTI@TProperty_IGroup@@SA?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x82c25da0
-// FUNCTION: SHH 0x100d9920 ?GetTypeInfo@TProperty_IGroup@@UBE?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x82c25dd8
-// FUNCTION: SHH 0x100d9950 ?IsTypeOf@TProperty_IGroup@@UBE_NUTTypeInfoPrim@@@Z // STUB: SHH360 0x82c25e10
+// FUNCTION: SHH 0x100d9900 ?GetRTTI@TProperty_IGroup@@SA?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82c25da0
+// FUNCTION: SHH 0x100d9920 ?GetTypeInfo@TProperty_IGroup@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82c25dd8
+// FUNCTION: SHH 0x100d9950 ?IsTypeOf@TProperty_IGroup@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x82c25e10
 // FUNCTION: SHH 0x100d99c0 ?GetParentTypeInfo@TProperty_IGroup@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82c25ea0
 // FUNCTION: SHH 0x100d99f0 ?GetTypeName@TProperty_IGroup@@UAEPBDXZ // FUNCTION: SHH360 0x82c25d90
 // FUNCTION: SHH 0x100d9a00 ??1TProperty_IGroup@@UAE@XZ // FUNCTION: SHH360 0x82c25ed8
 // FUNCTION: SHH 0x100d9a10 ??_GTProperty_IGroup@@UAEPAXI@Z // FUNCTION: SHH360 0x82c25f30
 // FUNCTION: SHH 0x100d9a40 ??0TProperty_IGroupPtr@@QAE@PBDH@Z // FUNCTION: SHH360 0x82c25fb0
-// FUNCTION: SHH 0x100d9a70 ?GetRTTI@TProperty_IGroupPtr@@SA?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x82c26050
-// FUNCTION: SHH 0x100d9a90 ?GetTypeInfo@TProperty_IGroupPtr@@UBE?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x82c26088
-// FUNCTION: SHH 0x100d9ac0 ?IsTypeOf@TProperty_IGroupPtr@@UBE_NUTTypeInfoPrim@@@Z // STUB: SHH360 0x82c260c0
+// FUNCTION: SHH 0x100d9a70 ?GetRTTI@TProperty_IGroupPtr@@SA?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82c26050
+// FUNCTION: SHH 0x100d9a90 ?GetTypeInfo@TProperty_IGroupPtr@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82c26088
+// FUNCTION: SHH 0x100d9ac0 ?IsTypeOf@TProperty_IGroupPtr@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x82c260c0
 // FUNCTION: SHH 0x100d9b30 ?GetParentTypeInfo@TProperty_IGroupPtr@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82c26150
 // FUNCTION: SHH 0x100d9b60 ?GetTypeName@TProperty_IGroupPtr@@UAEPBDXZ // FUNCTION: SHH360 0x82c26040
 // FUNCTION: SHH 0x100d9b70 ??1TProperty_IGroupPtr@@UAE@XZ // FUNCTION: SHH360 0x82c26188
@@ -2165,8 +2165,8 @@ struct TProperty_Group;
 // FUNCTION: SHH 0x100dbf30 ?Expand@?$TArray@UTPropertyInstanceInfo@@@@AAEXH@Z // Container instantiation or its optimized code shape is pending.
 // FUNCTION: SHH 0x100dbfa0 ?SetAllocLength@?$TArray@UTColorModel@@@@QAEXH@Z // Container instantiation or its optimized code shape is pending. // FUNCTION: SHH360 0x82c27630
 // FUNCTION: SHH 0x100dc0c0 ??0TProperty_Bool@@QAE@XZ // FUNCTION: SHH360 0x82c27728
-// FUNCTION: SHH 0x100dc0e0 ?GetTypeInfo@TProperty_Bool@@UBE?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x82c27798
-// FUNCTION: SHH 0x100dc110 ?IsTypeOf@TProperty_Bool@@UBE_NUTTypeInfoPrim@@@Z // STUB: SHH360 0x82c277d0
+// FUNCTION: SHH 0x100dc0e0 ?GetTypeInfo@TProperty_Bool@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82c27798
+// FUNCTION: SHH 0x100dc110 ?IsTypeOf@TProperty_Bool@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x82c277d0
 // FUNCTION: SHH 0x100dc180 ?GetParentTypeInfo@TProperty_Bool@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82c27860
 // FUNCTION: SHH 0x100dc1b0 ?GetTypeName@TProperty_Bool@@UAEPBDXZ // FUNCTION: SHH360 0x82c27768
 // FUNCTION: SHH 0x100dc1c0 ?GetPropType@TProperty_Bool@@UBEIXZ // FUNCTION: SHH360 0x82c27778
@@ -2175,8 +2175,8 @@ struct TProperty_Group;
 // FUNCTION: SHH 0x100dc1f0 ??1TProperty_Bool@@UAE@XZ // FUNCTION: SHH360 0x82c27898
 // FUNCTION: SHH 0x100dc200 ??_GTProperty_Bool@@UAEPAXI@Z // FUNCTION: SHH360 0x82c278a8
 // FUNCTION: SHH 0x100dc230 ??0TProperty_Integer@@QAE@XZ // FUNCTION: SHH360 0x82c27908
-// FUNCTION: SHH 0x100dc250 ?GetTypeInfo@TProperty_Integer@@UBE?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x82c27970
-// FUNCTION: SHH 0x100dc280 ?IsTypeOf@TProperty_Integer@@UBE_NUTTypeInfoPrim@@@Z // STUB: SHH360 0x82c279a8
+// FUNCTION: SHH 0x100dc250 ?GetTypeInfo@TProperty_Integer@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82c27970
+// FUNCTION: SHH 0x100dc280 ?IsTypeOf@TProperty_Integer@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x82c279a8
 // FUNCTION: SHH 0x100dc2f0 ?GetParentTypeInfo@TProperty_Integer@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82c27a38
 // FUNCTION: SHH 0x100dc320 ?GetTypeName@TProperty_Integer@@UAEPBDXZ // FUNCTION: SHH360 0x82c27948
 // FUNCTION: SHH 0x100dc330 ?GetPropType@TProperty_Integer@@UBEIXZ // FUNCTION: SHH360 0x82c27958
@@ -2188,8 +2188,8 @@ struct TProperty_Group;
 // FUNCTION: SHH 0x100dc3d0 ??1TProperty_Integer@@UAE@XZ // FUNCTION: SHH360 0x82c27ac0
 // FUNCTION: SHH 0x100dc3e0 ??_ETProperty_Integer@@UAEPAXI@Z // FUNCTION: SHH360 0x82c27ad0
 // FUNCTION: SHH 0x100dc410 ??0TProperty_ShortInteger@@QAE@XZ // FUNCTION: SHH360 0x82c27b30
-// FUNCTION: SHH 0x100dc430 ?GetTypeInfo@TProperty_ShortInteger@@UBE?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x82c27bc8
-// FUNCTION: SHH 0x100dc460 ?IsTypeOf@TProperty_ShortInteger@@UBE_NUTTypeInfoPrim@@@Z // STUB: SHH360 0x82c27c00
+// FUNCTION: SHH 0x100dc430 ?GetTypeInfo@TProperty_ShortInteger@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82c27bc8
+// FUNCTION: SHH 0x100dc460 ?IsTypeOf@TProperty_ShortInteger@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x82c27c00
 // FUNCTION: SHH 0x100dc4d0 ?GetParentTypeInfo@TProperty_ShortInteger@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82c27c90
 // FUNCTION: SHH 0x100dc500 ?GetTypeName@TProperty_ShortInteger@@UAEPBDXZ // FUNCTION: SHH360 0x82c27b70
 // FUNCTION: SHH 0x100dc510 ?GetPropType@TProperty_ShortInteger@@UBEIXZ // FUNCTION: SHH360 0x82c27b80
@@ -2203,8 +2203,8 @@ struct TProperty_Group;
 // FUNCTION: SHH 0x100dc610 ??0TProperty_Float@@QAE@XZ // FUNCTION: SHH360 0x82c27da0
 // FUNCTION: SHH 0x100dc630 ??$MathMin@MM@@YAMMM@Z // Supporting template or compiler-generated code is pending.
 // FUNCTION: SHH 0x100dc670 ??$MathMax@MM@@YAMMM@Z // Supporting template or compiler-generated code is pending.
-// FUNCTION: SHH 0x100dc6b0 ?GetTypeInfo@TProperty_Float@@UBE?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x82c27e08
-// FUNCTION: SHH 0x100dc6e0 ?IsTypeOf@TProperty_Float@@UBE_NUTTypeInfoPrim@@@Z // STUB: SHH360 0x82c27e40
+// FUNCTION: SHH 0x100dc6b0 ?GetTypeInfo@TProperty_Float@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82c27e08
+// FUNCTION: SHH 0x100dc6e0 ?IsTypeOf@TProperty_Float@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x82c27e40
 // FUNCTION: SHH 0x100dc750 ?GetParentTypeInfo@TProperty_Float@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82c27ed0
 // FUNCTION: SHH 0x100dc780 ?GetTypeName@TProperty_Float@@UAEPBDXZ // FUNCTION: SHH360 0x82c27de0
 // FUNCTION: SHH 0x100dc790 ?GetPropType@TProperty_Float@@UBEIXZ // FUNCTION: SHH360 0x82c27df0
@@ -2215,8 +2215,8 @@ struct TProperty_Group;
 // FUNCTION: SHH 0x100dc870 ??_GTProperty_Float@@UAEPAXI@Z // FUNCTION: SHH360 0x82c27f48
 // FUNCTION: SHH 0x100dc8a0 ??0TProperty_Color@@QAE@XZ // FUNCTION: SHH360 0x82c27fa8
 // FUNCTION: SHH 0x100dc8c0 ??0TRGB@@QAE@MMM@Z
-// FUNCTION: SHH 0x100dc8f0 ?GetTypeInfo@TProperty_Color@@UBE?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x82c28028
-// FUNCTION: SHH 0x100dc920 ?IsTypeOf@TProperty_Color@@UBE_NUTTypeInfoPrim@@@Z // STUB: SHH360 0x82c28060
+// FUNCTION: SHH 0x100dc8f0 ?GetTypeInfo@TProperty_Color@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82c28028
+// FUNCTION: SHH 0x100dc920 ?IsTypeOf@TProperty_Color@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x82c28060
 // FUNCTION: SHH 0x100dc990 ?GetParentTypeInfo@TProperty_Color@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82c280f0
 // FUNCTION: SHH 0x100dc9c0 ?GetTypeName@TProperty_Color@@UAEPBDXZ // FUNCTION: SHH360 0x82c27fe8
 // FUNCTION: SHH 0x100dc9d0 ?GetPropType@TProperty_Color@@UBEIXZ // FUNCTION: SHH360 0x82c27ff8
@@ -2225,8 +2225,8 @@ struct TProperty_Group;
 // FUNCTION: SHH 0x100dca10 ??1TProperty_Color@@UAE@XZ // FUNCTION: SHH360 0x82c28128
 // FUNCTION: SHH 0x100dca20 ??_GTProperty_Color@@UAEPAXI@Z // FUNCTION: SHH360 0x82c28138
 // FUNCTION: SHH 0x100dca50 ??0TProperty_ColorModel@@QAE@XZ // FUNCTION: SHH360 0x82c28198
-// FUNCTION: SHH 0x100dca70 ?GetTypeInfo@TProperty_ColorModel@@UBE?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x82c28230
-// FUNCTION: SHH 0x100dcaa0 ?IsTypeOf@TProperty_ColorModel@@UBE_NUTTypeInfoPrim@@@Z // STUB: SHH360 0x82c28268
+// FUNCTION: SHH 0x100dca70 ?GetTypeInfo@TProperty_ColorModel@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82c28230
+// FUNCTION: SHH 0x100dcaa0 ?IsTypeOf@TProperty_ColorModel@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x82c28268
 // FUNCTION: SHH 0x100dcb10 ?GetParentTypeInfo@TProperty_ColorModel@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82c282f8
 // FUNCTION: SHH 0x100dcb40 ?GetTypeName@TProperty_ColorModel@@UAEPBDXZ // FUNCTION: SHH360 0x82c281d8
 // FUNCTION: SHH 0x100dcb50 ?GetPropType@TProperty_ColorModel@@UBEIXZ // FUNCTION: SHH360 0x82c281e8
@@ -2235,9 +2235,9 @@ struct TProperty_Group;
 // FUNCTION: SHH 0x100dcba0 ??1TProperty_ColorModel@@UAE@XZ // FUNCTION: SHH360 0x82c28330
 // FUNCTION: SHH 0x100dcbb0 ??_GTProperty_ColorModel@@UAEPAXI@Z // FUNCTION: SHH360 0x82c28340
 // FUNCTION: SHH 0x100dcbe0 ??1TProperty_String@@UAE@XZ // FUNCTION: SHH360 0x82c283a0
-// FUNCTION: SHH 0x100dcbf0 ?GetRTTI@TProperty_String@@SA?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x82c28838
-// FUNCTION: SHH 0x100dcc10 ?GetTypeInfo@TProperty_String@@UBE?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x82c28870
-// FUNCTION: SHH 0x100dcc40 ?IsTypeOf@TProperty_String@@UBE_NUTTypeInfoPrim@@@Z // STUB: SHH360 0x82c288a8
+// FUNCTION: SHH 0x100dcbf0 ?GetRTTI@TProperty_String@@SA?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82c28838
+// FUNCTION: SHH 0x100dcc10 ?GetTypeInfo@TProperty_String@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82c28870
+// FUNCTION: SHH 0x100dcc40 ?IsTypeOf@TProperty_String@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x82c288a8
 // FUNCTION: SHH 0x100dccb0 ?GetParentTypeInfo@TProperty_String@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82c28938
 // FUNCTION: SHH 0x100dcce0 ?GetTypeName@TProperty_String@@UAEPBDXZ // FUNCTION: SHH360 0x82c283c0
 // FUNCTION: SHH 0x100dccf0 ?GetPropType@TProperty_String@@UBEIXZ // FUNCTION: SHH360 0x82c283d0
@@ -2247,16 +2247,16 @@ struct TProperty_Group;
 // FUNCTION: SHH 0x100dcfc0 ?SetToDefault@?$TPropertyTemplateBase@UTProperty_String@@UTString@@UTProperty@@U2@@@UAEXPAX0F@Z // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c28690
 // FUNCTION: SHH 0x100dd050 ?Serialize@?$TPropertyTemplateBase@UTProperty_String@@UTString@@UTProperty@@U2@@@UAEXAAUTArchive@@PAX1F@Z // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c286f0
 // FUNCTION: SHH 0x100dd0a0 ?Constrain@?$TPropertyTemplateBase@UTProperty_String@@UTString@@UTProperty@@U2@@@UAEXPAXF@Z // FUNCTION: SHH360 0x82c28728
-// FUNCTION: SHH 0x100dd120 ?GetList@?$TPropertyTemplateBase@UTProperty_String@@UTString@@UTProperty@@U2@@@MBEAAU?$TArray@UTString@@@@QAX@Z // STUB: SHH360 0x82c287c8
-// FUNCTION: SHH 0x100dd170 ??$rtti_cast@UTProperty_String@@@@YAPAUTProperty_String@@PAUTRTTI@@@Z // STUB: SHH360 0x82c289a0
+// FUNCTION: SHH 0x100dd120 ?GetList@?$TPropertyTemplateBase@UTProperty_String@@UTString@@UTProperty@@U2@@@MBEAAU?$TArray@UTString@@@@QAX@Z // FUNCTION: SHH360 0x82c287c8
+// FUNCTION: SHH 0x100dd170 ??$rtti_cast@UTProperty_String@@@@YAPAUTProperty_String@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x82c289a0
 // FUNCTION: SHH 0x100dd1b0 ?GetListLength@?$TPropertyTemplateBase@UTProperty_String@@UTString@@UTProperty@@U2@@@UBEHQAX@Z // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c28970
-// FUNCTION: SHH 0x100dd1d0 ?IsEqualItem@?$TPropertyTemplateBase@UTProperty_String@@UTString@@UTProperty@@U2@@@MAE_NPAXPAUTProperty@@00F@Z // STUB: SHH360 0x82c28a90
-// FUNCTION: SHH 0x100dd2d0 ?GetData@?$TPropertyTemplateBase@UTProperty_String@@UTString@@UTProperty@@U2@@@MBEAAUTString@@QAXF@Z // STUB: SHH360 0x82c28a10
+// FUNCTION: SHH 0x100dd1d0 ?IsEqualItem@?$TPropertyTemplateBase@UTProperty_String@@UTString@@UTProperty@@U2@@@MAE_NPAXPAUTProperty@@00F@Z // FUNCTION: SHH360 0x82c28a90
+// FUNCTION: SHH 0x100dd2d0 ?GetData@?$TPropertyTemplateBase@UTProperty_String@@UTString@@UTProperty@@U2@@@MBEAAUTString@@QAXF@Z // FUNCTION: SHH360 0x82c28a10
 // FUNCTION: SHH 0x100dd350 ??_ETProperty_String@@UAEPAXI@Z // FUNCTION: SHH360 0x82c28b68
 // FUNCTION: SHH 0x100dd380 ??1TProperty_LongString@@UAE@XZ // FUNCTION: SHH360 0x82c28bc8
-// FUNCTION: SHH 0x100dd390 ?GetRTTI@TProperty_LongString@@SA?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x82c29060
-// FUNCTION: SHH 0x100dd3b0 ?GetTypeInfo@TProperty_LongString@@UBE?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x82c29098
-// FUNCTION: SHH 0x100dd3e0 ?IsTypeOf@TProperty_LongString@@UBE_NUTTypeInfoPrim@@@Z // STUB: SHH360 0x82c290d0
+// FUNCTION: SHH 0x100dd390 ?GetRTTI@TProperty_LongString@@SA?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82c29060
+// FUNCTION: SHH 0x100dd3b0 ?GetTypeInfo@TProperty_LongString@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82c29098
+// FUNCTION: SHH 0x100dd3e0 ?IsTypeOf@TProperty_LongString@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x82c290d0
 // FUNCTION: SHH 0x100dd450 ?GetParentTypeInfo@TProperty_LongString@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82c29160
 // FUNCTION: SHH 0x100dd480 ?GetTypeName@TProperty_LongString@@UAEPBDXZ // FUNCTION: SHH360 0x82c28be8
 // FUNCTION: SHH 0x100dd490 ?GetPropType@TProperty_LongString@@UBEIXZ // FUNCTION: SHH360 0x82c28bf8
@@ -2266,16 +2266,16 @@ struct TProperty_Group;
 // FUNCTION: SHH 0x100dd760 ?SetToDefault@?$TPropertyTemplateBase@UTProperty_LongString@@UTString@@UTProperty@@U2@@@UAEXPAX0F@Z // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c28eb8
 // FUNCTION: SHH 0x100dd7f0 ?Serialize@?$TPropertyTemplateBase@UTProperty_LongString@@UTString@@UTProperty@@U2@@@UAEXAAUTArchive@@PAX1F@Z // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c28f18
 // FUNCTION: SHH 0x100dd840 ?Constrain@?$TPropertyTemplateBase@UTProperty_LongString@@UTString@@UTProperty@@U2@@@UAEXPAXF@Z // FUNCTION: SHH360 0x82c28f50
-// FUNCTION: SHH 0x100dd8c0 ?GetList@?$TPropertyTemplateBase@UTProperty_LongString@@UTString@@UTProperty@@U2@@@MBEAAU?$TArray@UTString@@@@QAX@Z // STUB: SHH360 0x82c28ff0
-// FUNCTION: SHH 0x100dd910 ??$rtti_cast@UTProperty_LongString@@@@YAPAUTProperty_LongString@@PAUTRTTI@@@Z // STUB: SHH360 0x82c291c8
+// FUNCTION: SHH 0x100dd8c0 ?GetList@?$TPropertyTemplateBase@UTProperty_LongString@@UTString@@UTProperty@@U2@@@MBEAAU?$TArray@UTString@@@@QAX@Z // FUNCTION: SHH360 0x82c28ff0
+// FUNCTION: SHH 0x100dd910 ??$rtti_cast@UTProperty_LongString@@@@YAPAUTProperty_LongString@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x82c291c8
 // FUNCTION: SHH 0x100dd950 ?GetListLength@?$TPropertyTemplateBase@UTProperty_LongString@@UTString@@UTProperty@@U2@@@UBEHQAX@Z // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c29198
-// FUNCTION: SHH 0x100dd970 ?IsEqualItem@?$TPropertyTemplateBase@UTProperty_LongString@@UTString@@UTProperty@@U2@@@MAE_NPAXPAUTProperty@@00F@Z // STUB: SHH360 0x82c292b8
-// FUNCTION: SHH 0x100dda70 ?GetData@?$TPropertyTemplateBase@UTProperty_LongString@@UTString@@UTProperty@@U2@@@MBEAAUTString@@QAXF@Z // STUB: SHH360 0x82c29238
+// FUNCTION: SHH 0x100dd970 ?IsEqualItem@?$TPropertyTemplateBase@UTProperty_LongString@@UTString@@UTProperty@@U2@@@MAE_NPAXPAUTProperty@@00F@Z // FUNCTION: SHH360 0x82c292b8
+// FUNCTION: SHH 0x100dda70 ?GetData@?$TPropertyTemplateBase@UTProperty_LongString@@UTString@@UTProperty@@U2@@@MBEAAUTString@@QAXF@Z // FUNCTION: SHH360 0x82c29238
 // FUNCTION: SHH 0x100ddaf0 ??_GTProperty_LongString@@UAEPAXI@Z // FUNCTION: SHH360 0x82c29390
 // FUNCTION: SHH 0x100ddb20 ??1TProperty_IDString@@UAE@XZ // FUNCTION: SHH360 0x82c293f0
-// FUNCTION: SHH 0x100ddb30 ?GetRTTI@TProperty_IDString@@SA?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x82c29890
-// FUNCTION: SHH 0x100ddb50 ?GetTypeInfo@TProperty_IDString@@UBE?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x82c298c8
-// FUNCTION: SHH 0x100ddb80 ?IsTypeOf@TProperty_IDString@@UBE_NUTTypeInfoPrim@@@Z // STUB: SHH360 0x82c29900
+// FUNCTION: SHH 0x100ddb30 ?GetRTTI@TProperty_IDString@@SA?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82c29890
+// FUNCTION: SHH 0x100ddb50 ?GetTypeInfo@TProperty_IDString@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82c298c8
+// FUNCTION: SHH 0x100ddb80 ?IsTypeOf@TProperty_IDString@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x82c29900
 // FUNCTION: SHH 0x100ddbf0 ?GetParentTypeInfo@TProperty_IDString@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82c29990
 // FUNCTION: SHH 0x100ddc20 ?GetTypeName@TProperty_IDString@@UAEPBDXZ // FUNCTION: SHH360 0x82c29410
 // FUNCTION: SHH 0x100ddc30 ?GetPropType@TProperty_IDString@@UBEIXZ // FUNCTION: SHH360 0x82c29420
@@ -2285,16 +2285,16 @@ struct TProperty_Group;
 // FUNCTION: SHH 0x100ddf00 ?SetToDefault@?$TPropertyTemplateBase@UTProperty_IDString@@UTIDString@@UTProperty@@U2@@@UAEXPAX0F@Z // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c296e8
 // FUNCTION: SHH 0x100ddfa0 ?Serialize@?$TPropertyTemplateBase@UTProperty_IDString@@UTIDString@@UTProperty@@U2@@@UAEXAAUTArchive@@PAX1F@Z // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c29748
 // FUNCTION: SHH 0x100ddff0 ?Constrain@?$TPropertyTemplateBase@UTProperty_IDString@@UTIDString@@UTProperty@@U2@@@UAEXPAXF@Z // FUNCTION: SHH360 0x82c29780
-// FUNCTION: SHH 0x100de070 ?GetList@?$TPropertyTemplateBase@UTProperty_IDString@@UTIDString@@UTProperty@@U2@@@MBEAAU?$TArray@UTIDString@@@@QAX@Z // STUB: SHH360 0x82c29820
-// FUNCTION: SHH 0x100de0c0 ??$rtti_cast@UTProperty_IDString@@@@YAPAUTProperty_IDString@@PAUTRTTI@@@Z // STUB: SHH360 0x82c299f8
+// FUNCTION: SHH 0x100de070 ?GetList@?$TPropertyTemplateBase@UTProperty_IDString@@UTIDString@@UTProperty@@U2@@@MBEAAU?$TArray@UTIDString@@@@QAX@Z // FUNCTION: SHH360 0x82c29820
+// FUNCTION: SHH 0x100de0c0 ??$rtti_cast@UTProperty_IDString@@@@YAPAUTProperty_IDString@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x82c299f8
 // FUNCTION: SHH 0x100de100 ?GetListLength@?$TPropertyTemplateBase@UTProperty_IDString@@UTIDString@@UTProperty@@U2@@@UBEHQAX@Z // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c299c8
-// FUNCTION: SHH 0x100de120 ?IsEqualItem@?$TPropertyTemplateBase@UTProperty_IDString@@UTIDString@@UTProperty@@U2@@@MAE_NPAXPAUTProperty@@00F@Z // STUB: SHH360 0x82c29ae8
-// FUNCTION: SHH 0x100de220 ?GetData@?$TPropertyTemplateBase@UTProperty_IDString@@UTIDString@@UTProperty@@U2@@@MBEAAUTIDString@@QAXF@Z // STUB: SHH360 0x82c29a68
+// FUNCTION: SHH 0x100de120 ?IsEqualItem@?$TPropertyTemplateBase@UTProperty_IDString@@UTIDString@@UTProperty@@U2@@@MAE_NPAXPAUTProperty@@00F@Z // FUNCTION: SHH360 0x82c29ae8
+// FUNCTION: SHH 0x100de220 ?GetData@?$TPropertyTemplateBase@UTProperty_IDString@@UTIDString@@UTProperty@@U2@@@MBEAAUTIDString@@QAXF@Z // FUNCTION: SHH360 0x82c29a68
 // FUNCTION: SHH 0x100de2a0 ??_ETProperty_IDString@@UAEPAXI@Z // FUNCTION: SHH360 0x82c29bd8
 // FUNCTION: SHH 0x100de2d0 ??1TProperty_LongIDString@@UAE@XZ // FUNCTION: SHH360 0x82c29c38
-// FUNCTION: SHH 0x100de2e0 ?GetRTTI@TProperty_LongIDString@@SA?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x82c2a0d8
-// FUNCTION: SHH 0x100de300 ?GetTypeInfo@TProperty_LongIDString@@UBE?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x82c2a110
-// FUNCTION: SHH 0x100de330 ?IsTypeOf@TProperty_LongIDString@@UBE_NUTTypeInfoPrim@@@Z // STUB: SHH360 0x82c2a148
+// FUNCTION: SHH 0x100de2e0 ?GetRTTI@TProperty_LongIDString@@SA?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82c2a0d8
+// FUNCTION: SHH 0x100de300 ?GetTypeInfo@TProperty_LongIDString@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82c2a110
+// FUNCTION: SHH 0x100de330 ?IsTypeOf@TProperty_LongIDString@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x82c2a148
 // FUNCTION: SHH 0x100de3a0 ?GetParentTypeInfo@TProperty_LongIDString@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82c2a1d8
 // FUNCTION: SHH 0x100de3d0 ?GetTypeName@TProperty_LongIDString@@UAEPBDXZ // FUNCTION: SHH360 0x82c29c58
 // FUNCTION: SHH 0x100de3e0 ?GetPropType@TProperty_LongIDString@@UBEIXZ // FUNCTION: SHH360 0x82c29c68
@@ -2304,15 +2304,15 @@ struct TProperty_Group;
 // FUNCTION: SHH 0x100de6b0 ?SetToDefault@?$TPropertyTemplateBase@UTProperty_LongIDString@@UTIDString@@UTProperty@@U2@@@UAEXPAX0F@Z // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c29f30
 // FUNCTION: SHH 0x100de750 ?Serialize@?$TPropertyTemplateBase@UTProperty_LongIDString@@UTIDString@@UTProperty@@U2@@@UAEXAAUTArchive@@PAX1F@Z // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c29f90
 // FUNCTION: SHH 0x100de7a0 ?Constrain@?$TPropertyTemplateBase@UTProperty_LongIDString@@UTIDString@@UTProperty@@U2@@@UAEXPAXF@Z // FUNCTION: SHH360 0x82c29fc8
-// FUNCTION: SHH 0x100de820 ?GetList@?$TPropertyTemplateBase@UTProperty_LongIDString@@UTIDString@@UTProperty@@U2@@@MBEAAU?$TArray@UTIDString@@@@QAX@Z // STUB: SHH360 0x82c2a068
-// FUNCTION: SHH 0x100de870 ??$rtti_cast@UTProperty_LongIDString@@@@YAPAUTProperty_LongIDString@@PAUTRTTI@@@Z // STUB: SHH360 0x82c2a240
+// FUNCTION: SHH 0x100de820 ?GetList@?$TPropertyTemplateBase@UTProperty_LongIDString@@UTIDString@@UTProperty@@U2@@@MBEAAU?$TArray@UTIDString@@@@QAX@Z // FUNCTION: SHH360 0x82c2a068
+// FUNCTION: SHH 0x100de870 ??$rtti_cast@UTProperty_LongIDString@@@@YAPAUTProperty_LongIDString@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x82c2a240
 // FUNCTION: SHH 0x100de8b0 ?GetListLength@?$TPropertyTemplateBase@UTProperty_LongIDString@@UTIDString@@UTProperty@@U2@@@UBEHQAX@Z // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c2a210
-// FUNCTION: SHH 0x100de8d0 ?IsEqualItem@?$TPropertyTemplateBase@UTProperty_LongIDString@@UTIDString@@UTProperty@@U2@@@MAE_NPAXPAUTProperty@@00F@Z // STUB: SHH360 0x82c2a330
-// FUNCTION: SHH 0x100de9d0 ?GetData@?$TPropertyTemplateBase@UTProperty_LongIDString@@UTIDString@@UTProperty@@U2@@@MBEAAUTIDString@@QAXF@Z // STUB: SHH360 0x82c2a2b0
+// FUNCTION: SHH 0x100de8d0 ?IsEqualItem@?$TPropertyTemplateBase@UTProperty_LongIDString@@UTIDString@@UTProperty@@U2@@@MAE_NPAXPAUTProperty@@00F@Z // FUNCTION: SHH360 0x82c2a330
+// FUNCTION: SHH 0x100de9d0 ?GetData@?$TPropertyTemplateBase@UTProperty_LongIDString@@UTIDString@@UTProperty@@U2@@@MBEAAUTIDString@@QAXF@Z // FUNCTION: SHH360 0x82c2a2b0
 // FUNCTION: SHH 0x100dea50 ??_GTProperty_LongIDString@@UAEPAXI@Z // FUNCTION: SHH360 0x82c2a420
 // FUNCTION: SHH 0x100dea80 ??0TProperty_DropList@@QAE@XZ // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c2a480
-// FUNCTION: SHH 0x100deb00 ?GetTypeInfo@TProperty_DropList@@UBE?AUTTypeInfoPrim@@XZ // Property template or concrete property definition is pending. // STUB: SHH360 0x82c2a528
-// FUNCTION: SHH 0x100deb30 ?IsTypeOf@TProperty_DropList@@UBE_NUTTypeInfoPrim@@@Z // Property template or concrete property definition is pending. // STUB: SHH360 0x82c2a560
+// FUNCTION: SHH 0x100deb00 ?GetTypeInfo@TProperty_DropList@@UBE?AUTTypeInfoPrim@@XZ // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c2a528
+// FUNCTION: SHH 0x100deb30 ?IsTypeOf@TProperty_DropList@@UBE_NUTTypeInfoPrim@@@Z // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c2a560
 // FUNCTION: SHH 0x100deba0 ?GetParentTypeInfo@TProperty_DropList@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82c2a5f0
 // FUNCTION: SHH 0x100debd0 ?GetTypeName@TProperty_DropList@@UAEPBDXZ // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c2a4f8
 // FUNCTION: SHH 0x100debe0 ?GetPropType@TProperty_DropList@@UBEIXZ // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c2a508
@@ -2321,8 +2321,8 @@ struct TProperty_Group;
 // FUNCTION: SHH 0x100dec10 ??1TProperty_DropList@@UAE@XZ // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c2a628
 // FUNCTION: SHH 0x100dec80 ??_GTProperty_DropList@@UAEPAXI@Z // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c2a670
 // FUNCTION: SHH 0x100decb0 ??0TProperty_StringDropList@@QAE@XZ // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c2a6d8
-// FUNCTION: SHH 0x100ded30 ?GetTypeInfo@TProperty_StringDropList@@UBE?AUTTypeInfoPrim@@XZ // Property template or concrete property definition is pending. // STUB: SHH360 0x82c2a778
-// FUNCTION: SHH 0x100ded60 ?IsTypeOf@TProperty_StringDropList@@UBE_NUTTypeInfoPrim@@@Z // Property template or concrete property definition is pending. // STUB: SHH360 0x82c2a7b0
+// FUNCTION: SHH 0x100ded30 ?GetTypeInfo@TProperty_StringDropList@@UBE?AUTTypeInfoPrim@@XZ // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c2a778
+// FUNCTION: SHH 0x100ded60 ?IsTypeOf@TProperty_StringDropList@@UBE_NUTTypeInfoPrim@@@Z // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c2a7b0
 // FUNCTION: SHH 0x100dedd0 ?GetParentTypeInfo@TProperty_StringDropList@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82c2a840
 // FUNCTION: SHH 0x100dee00 ?GetTypeName@TProperty_StringDropList@@UAEPBDXZ // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c2a750
 // FUNCTION: SHH 0x100dee10 ?GetPropType@TProperty_StringDropList@@UBEIXZ // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c2a760
@@ -2333,8 +2333,8 @@ struct TProperty_Group;
 // FUNCTION: SHH 0x100def40 ??1TProperty_StringDropList@@UAE@XZ // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c2a900
 // FUNCTION: SHH 0x100defb0 ??_GTProperty_StringDropList@@UAEPAXI@Z // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c2a948
 // FUNCTION: SHH 0x100defe0 ??0TProperty_DropIDList@@QAE@XZ // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c2a9b0
-// FUNCTION: SHH 0x100df060 ?GetTypeInfo@TProperty_DropIDList@@UBE?AUTTypeInfoPrim@@XZ // Property template or concrete property definition is pending. // STUB: SHH360 0x82c2aa58
-// FUNCTION: SHH 0x100df090 ?IsTypeOf@TProperty_DropIDList@@UBE_NUTTypeInfoPrim@@@Z // Property template or concrete property definition is pending. // STUB: SHH360 0x82c2aa90
+// FUNCTION: SHH 0x100df060 ?GetTypeInfo@TProperty_DropIDList@@UBE?AUTTypeInfoPrim@@XZ // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c2aa58
+// FUNCTION: SHH 0x100df090 ?IsTypeOf@TProperty_DropIDList@@UBE_NUTTypeInfoPrim@@@Z // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c2aa90
 // FUNCTION: SHH 0x100df100 ?GetParentTypeInfo@TProperty_DropIDList@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82c2ab20
 // FUNCTION: SHH 0x100df130 ?GetTypeName@TProperty_DropIDList@@UAEPBDXZ // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c2aa28
 // FUNCTION: SHH 0x100df140 ?GetPropType@TProperty_DropIDList@@UBEIXZ // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c2aa38
@@ -2343,8 +2343,8 @@ struct TProperty_Group;
 // FUNCTION: SHH 0x100df170 ??1TProperty_DropIDList@@UAE@XZ // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c2ab58
 // FUNCTION: SHH 0x100df1e0 ??_ETProperty_DropIDList@@UAEPAXI@Z // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c2aba0
 // FUNCTION: SHH 0x100df210 ??0TProperty_StringDropIDList@@QAE@XZ // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c2ac08
-// FUNCTION: SHH 0x100df290 ?GetTypeInfo@TProperty_StringDropIDList@@UBE?AUTTypeInfoPrim@@XZ // Property template or concrete property definition is pending. // STUB: SHH360 0x82c2aca8
-// FUNCTION: SHH 0x100df2c0 ?IsTypeOf@TProperty_StringDropIDList@@UBE_NUTTypeInfoPrim@@@Z // Property template or concrete property definition is pending. // STUB: SHH360 0x82c2ace0
+// FUNCTION: SHH 0x100df290 ?GetTypeInfo@TProperty_StringDropIDList@@UBE?AUTTypeInfoPrim@@XZ // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c2aca8
+// FUNCTION: SHH 0x100df2c0 ?IsTypeOf@TProperty_StringDropIDList@@UBE_NUTTypeInfoPrim@@@Z // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c2ace0
 // FUNCTION: SHH 0x100df330 ?GetParentTypeInfo@TProperty_StringDropIDList@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82c2ad70
 // FUNCTION: SHH 0x100df360 ?GetTypeName@TProperty_StringDropIDList@@UAEPBDXZ // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c2ac80
 // FUNCTION: SHH 0x100df370 ?GetPropType@TProperty_StringDropIDList@@UBEIXZ // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c2ac90
@@ -2355,8 +2355,8 @@ struct TProperty_Group;
 // FUNCTION: SHH 0x100df4b0 ??1TProperty_StringDropIDList@@UAE@XZ // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c2ae38
 // FUNCTION: SHH 0x100df520 ??_GTProperty_StringDropIDList@@UAEPAXI@Z // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c2ae80
 // FUNCTION: SHH 0x100df550 ??0TProperty_DynamicDropIDStrList@@QAE@XZ // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c2aee8
-// FUNCTION: SHH 0x100df570 ?GetTypeInfo@TProperty_DynamicDropIDStrList@@UBE?AUTTypeInfoPrim@@XZ // Property template or concrete property definition is pending. // STUB: SHH360 0x82c2af50
-// FUNCTION: SHH 0x100df5a0 ?IsTypeOf@TProperty_DynamicDropIDStrList@@UBE_NUTTypeInfoPrim@@@Z // Property template or concrete property definition is pending. // STUB: SHH360 0x82c2af88
+// FUNCTION: SHH 0x100df570 ?GetTypeInfo@TProperty_DynamicDropIDStrList@@UBE?AUTTypeInfoPrim@@XZ // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c2af50
+// FUNCTION: SHH 0x100df5a0 ?IsTypeOf@TProperty_DynamicDropIDStrList@@UBE_NUTTypeInfoPrim@@@Z // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c2af88
 // FUNCTION: SHH 0x100df610 ?GetParentTypeInfo@TProperty_DynamicDropIDStrList@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82c2b018
 // FUNCTION: SHH 0x100df640 ?GetTypeName@TProperty_DynamicDropIDStrList@@UAEPBDXZ // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c2af28
 // FUNCTION: SHH 0x100df650 ?GetPropType@TProperty_DynamicDropIDStrList@@UBEIXZ // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c2af38
@@ -2365,8 +2365,8 @@ struct TProperty_Group;
 // FUNCTION: SHH 0x100df6b0 ??1TProperty_DynamicDropIDStrList@@UAE@XZ // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c2b0e0
 // FUNCTION: SHH 0x100df6c0 ??_ETProperty_DynamicDropIDStrList@@UAEPAXI@Z // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c2b0f0
 // FUNCTION: SHH 0x100df6f0 ??0TProperty_DataDropIDStrList@@QAE@XZ // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c2b150
-// FUNCTION: SHH 0x100df710 ?GetTypeInfo@TProperty_DataDropIDStrList@@UBE?AUTTypeInfoPrim@@XZ // Property template or concrete property definition is pending. // STUB: SHH360 0x82c2b1f8
-// FUNCTION: SHH 0x100df740 ?IsTypeOf@TProperty_DataDropIDStrList@@UBE_NUTTypeInfoPrim@@@Z // Property template or concrete property definition is pending. // STUB: SHH360 0x82c2b230
+// FUNCTION: SHH 0x100df710 ?GetTypeInfo@TProperty_DataDropIDStrList@@UBE?AUTTypeInfoPrim@@XZ // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c2b1f8
+// FUNCTION: SHH 0x100df740 ?IsTypeOf@TProperty_DataDropIDStrList@@UBE_NUTTypeInfoPrim@@@Z // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c2b230
 // FUNCTION: SHH 0x100df7b0 ?GetParentTypeInfo@TProperty_DataDropIDStrList@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82c2b2c0
 // FUNCTION: SHH 0x100df7e0 ?GetTypeName@TProperty_DataDropIDStrList@@UAEPBDXZ // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c2b198
 // FUNCTION: SHH 0x100df7f0 ?GetPropType@TProperty_DataDropIDStrList@@UBEIXZ // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c2b1a8
@@ -2375,8 +2375,8 @@ struct TProperty_Group;
 // FUNCTION: SHH 0x100df840 ??1TProperty_DataDropIDStrList@@UAE@XZ // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c2b2f8
 // FUNCTION: SHH 0x100df850 ??_GTProperty_DataDropIDStrList@@UAEPAXI@Z // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c2b308
 // FUNCTION: SHH 0x100df880 ??0TProperty_DynamicDropList@@QAE@XZ // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c2b368
-// FUNCTION: SHH 0x100df8a0 ?GetTypeInfo@TProperty_DynamicDropList@@UBE?AUTTypeInfoPrim@@XZ // Property template or concrete property definition is pending. // STUB: SHH360 0x82c2b3d0
-// FUNCTION: SHH 0x100df8d0 ?IsTypeOf@TProperty_DynamicDropList@@UBE_NUTTypeInfoPrim@@@Z // Property template or concrete property definition is pending. // STUB: SHH360 0x82c2b408
+// FUNCTION: SHH 0x100df8a0 ?GetTypeInfo@TProperty_DynamicDropList@@UBE?AUTTypeInfoPrim@@XZ // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c2b3d0
+// FUNCTION: SHH 0x100df8d0 ?IsTypeOf@TProperty_DynamicDropList@@UBE_NUTTypeInfoPrim@@@Z // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c2b408
 // FUNCTION: SHH 0x100df940 ?GetParentTypeInfo@TProperty_DynamicDropList@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82c2b498
 // FUNCTION: SHH 0x100df970 ?GetTypeName@TProperty_DynamicDropList@@UAEPBDXZ // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c2b3a8
 // FUNCTION: SHH 0x100df980 ?GetPropType@TProperty_DynamicDropList@@UBEIXZ // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c2b3b8
@@ -2385,8 +2385,8 @@ struct TProperty_Group;
 // FUNCTION: SHH 0x100df9d0 ??1TProperty_DynamicDropList@@UAE@XZ // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c2b550
 // FUNCTION: SHH 0x100df9e0 ??_ETProperty_DynamicDropList@@UAEPAXI@Z // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c2b560
 // FUNCTION: SHH 0x100dfa10 ??0TProperty_DataDropList@@QAE@XZ // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c2b5c0
-// FUNCTION: SHH 0x100dfa30 ?GetTypeInfo@TProperty_DataDropList@@UBE?AUTTypeInfoPrim@@XZ // Property template or concrete property definition is pending. // STUB: SHH360 0x82c2b668
-// FUNCTION: SHH 0x100dfa60 ?IsTypeOf@TProperty_DataDropList@@UBE_NUTTypeInfoPrim@@@Z // Property template or concrete property definition is pending. // STUB: SHH360 0x82c2b6a0
+// FUNCTION: SHH 0x100dfa30 ?GetTypeInfo@TProperty_DataDropList@@UBE?AUTTypeInfoPrim@@XZ // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c2b668
+// FUNCTION: SHH 0x100dfa60 ?IsTypeOf@TProperty_DataDropList@@UBE_NUTTypeInfoPrim@@@Z // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c2b6a0
 // FUNCTION: SHH 0x100dfad0 ?GetParentTypeInfo@TProperty_DataDropList@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82c2b730
 // FUNCTION: SHH 0x100dfb00 ?GetTypeName@TProperty_DataDropList@@UAEPBDXZ // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c2b608
 // FUNCTION: SHH 0x100dfb10 ?GetPropType@TProperty_DataDropList@@UBEIXZ // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c2b618
@@ -2407,8 +2407,8 @@ struct TProperty_Group;
 // FUNCTION: SHH 0x100dfdf0 ??1TProperty_Flags@@UAE@XZ // Property template or concrete property definition is pending.
 // FUNCTION: SHH 0x100dfe80 ??_GTProperty_Flags@@UAEPAXI@Z // Property template or concrete property definition is pending.
 // FUNCTION: SHH 0x100dfeb0 ??0TProperty_Vector@@QAE@XZ // FUNCTION: SHH360 0x82c2b7d8
-// FUNCTION: SHH 0x100dfed0 ?GetTypeInfo@TProperty_Vector@@UBE?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x82c2b840
-// FUNCTION: SHH 0x100dff00 ?IsTypeOf@TProperty_Vector@@UBE_NUTTypeInfoPrim@@@Z // STUB: SHH360 0x82c2b878
+// FUNCTION: SHH 0x100dfed0 ?GetTypeInfo@TProperty_Vector@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82c2b840
+// FUNCTION: SHH 0x100dff00 ?IsTypeOf@TProperty_Vector@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x82c2b878
 // FUNCTION: SHH 0x100dff70 ?GetParentTypeInfo@TProperty_Vector@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82c2b908
 // FUNCTION: SHH 0x100dffa0 ?GetTypeName@TProperty_Vector@@UAEPBDXZ // FUNCTION: SHH360 0x82c2b818
 // FUNCTION: SHH 0x100dffb0 ?GetPropType@TProperty_Vector@@UBEIXZ // FUNCTION: SHH360 0x82c2b828
@@ -2499,10 +2499,10 @@ struct TProperty_Group;
 // FUNCTION: SHH 0x100e8040 ??1TProperty_EngineResource@@UAE@XZ // Property template or concrete property definition is pending.
 // FUNCTION: SHH 0x100e8050 ??_ETProperty_EngineResource@@UAEPAXI@Z // Property template or concrete property definition is pending.
 // FUNCTION: SHH 0x100e8080 ??0TProperty_Material@@QAE@XZ // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c31148
-// FUNCTION: SHH 0x100e80b0 ?GetRTTI@TProperty_Material@@SA?AUTTypeInfoPrim@@XZ // Property template or concrete property definition is pending. // STUB: SHH360 0x82c311d8
-// FUNCTION: SHH 0x100e80d0 ?GetTypeInfo@TProperty_Material@@UBE?AUTTypeInfoPrim@@XZ // Property template or concrete property definition is pending. // STUB: SHH360 0x82c31210
-// FUNCTION: SHH 0x100e8100 ?IsTypeOf@TProperty_Material@@UBE_NUTTypeInfoPrim@@@Z // Property template or concrete property definition is pending. // STUB: SHH360 0x82c31248
-// FUNCTION: SHH 0x100e8170 ?GetParentTypeInfo@TProperty_Material@@UBE?AUTTypeInfoPrim@@XZ // Property template or concrete property definition is pending. // STUB: SHH360 0x82c312d8
+// FUNCTION: SHH 0x100e80b0 ?GetRTTI@TProperty_Material@@SA?AUTTypeInfoPrim@@XZ // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c311d8
+// FUNCTION: SHH 0x100e80d0 ?GetTypeInfo@TProperty_Material@@UBE?AUTTypeInfoPrim@@XZ // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c31210
+// FUNCTION: SHH 0x100e8100 ?IsTypeOf@TProperty_Material@@UBE_NUTTypeInfoPrim@@@Z // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c31248
+// FUNCTION: SHH 0x100e8170 ?GetParentTypeInfo@TProperty_Material@@UBE?AUTTypeInfoPrim@@XZ // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c312d8
 // FUNCTION: SHH 0x100e81a0 ?GetTypeName@TProperty_Material@@UAEPBDXZ // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c311b0
 // FUNCTION: SHH 0x100e81b0 ?GetPropTypeName@TProperty_Material@@UBEPBDXZ // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c311c0
 // FUNCTION: SHH 0x100e81c0 ?GetPropType@TProperty_Material@@UBEIXZ // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c311d0
@@ -2527,10 +2527,10 @@ struct TProperty_Group;
 // FUNCTION: SHH 0x100e91d0 ??$?6UTIDString@@@@YAAAUTArchive@@AAU0@AAU?$TArray@UTIDString@@@@@Z // Supporting template or compiler-generated code is pending.
 // FUNCTION: SHH 0x100e9360 ?SetLength@?$TArray@UTColorModel@@@@QAEXHABUTColorModel@@@Z // Container instantiation or its optimized code shape is pending. // FUNCTION: SHH360 0x82c31da8
 // FUNCTION: SHH 0x100e9490 ??0TProperty_Image@@QAE@XZ // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c31e80
-// FUNCTION: SHH 0x100e94c0 ?GetRTTI@TProperty_Image@@SA?AUTTypeInfoPrim@@XZ // Property template or concrete property definition is pending. // STUB: SHH360 0x82c31f10
-// FUNCTION: SHH 0x100e94e0 ?GetTypeInfo@TProperty_Image@@UBE?AUTTypeInfoPrim@@XZ // Property template or concrete property definition is pending. // STUB: SHH360 0x82c31f48
-// FUNCTION: SHH 0x100e9510 ?IsTypeOf@TProperty_Image@@UBE_NUTTypeInfoPrim@@@Z // Property template or concrete property definition is pending. // STUB: SHH360 0x82c31f80
-// FUNCTION: SHH 0x100e9580 ?GetParentTypeInfo@TProperty_Image@@UBE?AUTTypeInfoPrim@@XZ // Property template or concrete property definition is pending. // STUB: SHH360 0x82c32010
+// FUNCTION: SHH 0x100e94c0 ?GetRTTI@TProperty_Image@@SA?AUTTypeInfoPrim@@XZ // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c31f10
+// FUNCTION: SHH 0x100e94e0 ?GetTypeInfo@TProperty_Image@@UBE?AUTTypeInfoPrim@@XZ // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c31f48
+// FUNCTION: SHH 0x100e9510 ?IsTypeOf@TProperty_Image@@UBE_NUTTypeInfoPrim@@@Z // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c31f80
+// FUNCTION: SHH 0x100e9580 ?GetParentTypeInfo@TProperty_Image@@UBE?AUTTypeInfoPrim@@XZ // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c32010
 // FUNCTION: SHH 0x100e95b0 ?GetTypeName@TProperty_Image@@UAEPBDXZ // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c31ee8
 // FUNCTION: SHH 0x100e95c0 ?GetPropTypeName@TProperty_Image@@UBEPBDXZ // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c31ef8
 // FUNCTION: SHH 0x100e95d0 ?GetPropType@TProperty_Image@@UBEIXZ // Property template or concrete property definition is pending. // FUNCTION: SHH360 0x82c31f08
@@ -3327,3 +3327,31 @@ template void opt::detail::UninitializedCopyOpt(TMatrix4*, TMatrix4*, TMatrix4*,
 template void opt::detail::MoveOpt(TRGB*, TRGB*, TRGB*, opt::detail::IsPODTag<true>);
 template void opt::detail::MoveOpt(TMatrix4*, TMatrix4*, TMatrix4*, opt::detail::IsPODTag<true>);
 
+// FUNCTION: SHH360 0x82c18b58 ?GetRTTIName@TProperty_Group@@SAPBDXZ
+// FUNCTION: SHH360 0x82c18b68 ?GetRTTIName@TProperty_FilterGroupInterface@@SAPBDXZ
+// FUNCTION: SHH360 0x82c18b78 ?GetRTTIName@TProperty_FlagBit@@SAPBDXZ
+// FUNCTION: SHH360 0x82c19690 ?GetRTTIName@TProperty_Bool@@SAPBDXZ
+// FUNCTION: SHH360 0x82c19888 ?GetRTTIName@TProperty_Integer@@SAPBDXZ
+// FUNCTION: SHH360 0x82c19a80 ?GetRTTIName@TProperty_ShortInteger@@SAPBDXZ
+// FUNCTION: SHH360 0x82c19c78 ?GetRTTIName@TProperty_Float@@SAPBDXZ
+// FUNCTION: SHH360 0x82c19eb0 ?GetRTTIName@TProperty_Color@@SAPBDXZ
+// FUNCTION: SHH360 0x82c1a0a0 ?GetRTTIName@TProperty_ColorModel@@SAPBDXZ
+// FUNCTION: SHH360 0x82c1a298 ?GetRTTIName@TProperty_DropList@@SAPBDXZ
+// FUNCTION: SHH360 0x82c1a490 ?GetRTTIName@TProperty_StringDropList@@SAPBDXZ
+// FUNCTION: SHH360 0x82c1a688 ?GetRTTIName@TProperty_DropIDList@@SAPBDXZ
+// FUNCTION: SHH360 0x82c1a880 ?GetRTTIName@TProperty_StringDropIDList@@SAPBDXZ
+// FUNCTION: SHH360 0x82c1aa78 ?GetRTTIName@TProperty_DynamicDropIDStrList@@SAPBDXZ
+// FUNCTION: SHH360 0x82c1ac70 ?GetRTTIName@TProperty_DataDropIDStrList@@SAPBDXZ
+// FUNCTION: SHH360 0x82c1ae68 ?GetRTTIName@TProperty_DynamicDropList@@SAPBDXZ
+// FUNCTION: SHH360 0x82c1b060 ?GetRTTIName@TProperty_DataDropList@@SAPBDXZ
+// FUNCTION: SHH360 0x82c1b440 ?GetRTTIName@TProperty_Vector@@SAPBDXZ
+// FUNCTION: SHH360 0x82c25928 ?GetRTTIName@TProperty_FilterGroup@@SAPBDXZ
+// FUNCTION: SHH360 0x82c25b30 ?GetRTTIName@TProperty_FilterGroupBool@@SAPBDXZ
+// FUNCTION: SHH360 0x82c25d80 ?GetRTTIName@TProperty_IGroup@@SAPBDXZ
+// FUNCTION: SHH360 0x82c26030 ?GetRTTIName@TProperty_IGroupPtr@@SAPBDXZ
+// FUNCTION: SHH360 0x82c283b0 ?GetRTTIName@TProperty_String@@SAPBDXZ
+// FUNCTION: SHH360 0x82c28bd8 ?GetRTTIName@TProperty_LongString@@SAPBDXZ
+// FUNCTION: SHH360 0x82c29400 ?GetRTTIName@TProperty_IDString@@SAPBDXZ
+// FUNCTION: SHH360 0x82c29c48 ?GetRTTIName@TProperty_LongIDString@@SAPBDXZ
+// FUNCTION: SHH360 0x82c311a0 ?GetRTTIName@TProperty_Material@@SAPBDXZ
+// FUNCTION: SHH360 0x82c31ed8 ?GetRTTIName@TProperty_Image@@SAPBDXZ

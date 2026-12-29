@@ -1084,3 +1084,13 @@ bool TWeatherGridCeilingSurface::Construct(TVector* pList, unsigned int nPoints)
 
 
 
+// FUNCTION: SHH360 0x82a317e8 ??0TWeatherGridArea@@QAA@XZ
+// FUNCTION: SHH360 0x82a31dc8 ??0TWeatherGridExclusionSurface@@QAA@XZ
+// FUNCTION: SHH360 0x82a324f8 ??0TWeatherGridCeilingSurface@@QAA@XZ
+// FUNCTION: SHH360 0x82a325d0 ??0WVectorList@@QAA@AAUTVector@@@Z
+// FUNCTION: SHH360 0x82a327b8 ?Clear@WVectorList@@SAXPAU1@@Z
+// FUNCTION: SHH360 0x82a32800 ??0TWeatherGridCeilingSurfaceList@@QAA@PAUTVector@@I@Z
+// FUNCTION: SHH360 0x82a32850 ??0TWeatherGridCeilingSurfaceList@@QAA@AAUTWeatherGridCeilingSurface@@@Z
+// FUNCTION: SHH360 0x82a32898 ?Clear@TWeatherGridCeilingSurfaceList@@SAXPAU1@@Z
+// FUNCTION: SHH360 0x82a328e0 ??0TWeatherGridExclusionSurfaceList@@QAA@AAUTWeatherGridExclusionSurface@@@Z
+// FUNCTION: SHH360 0x82a32948 ?Clear@TWeatherGridExclusionSurfaceList@@SAXPAU1@@Z

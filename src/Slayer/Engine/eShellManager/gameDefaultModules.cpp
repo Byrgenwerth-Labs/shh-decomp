@@ -841,3 +841,13 @@ void TPackFile::Resource_Unload(void* pData) // FUNCTION: SHH 0x10f68880 // FUNC
 }
 
 
+// FUNCTION: SHH360 0x829f1f18 ?GetInterface@TShellInterface@@SAPAU1@XZ
+// FUNCTION: SHH360 0x829f1f28 ?GetElapsed@TGameManager@@SAMXZ
+// FUNCTION: SHH360 0x829f1f38 ?GetPrevInputElapsed@TGameManager@@SAMXZ
+// FUNCTION: SHH360 0x829f1f48 ?SetPrevInputElapsed@TGameManager@@SAXM@Z
+// FUNCTION: SHH360 0x829f1f78 ?SetDefaultWorldListID@TRndScene@@SAXG@Z
+// FUNCTION: SHH360 0x829f1f88 ?SetDefaultUI2DListID@TRndScene@@SAXG@Z
+// FUNCTION: SHH360 0x829f1f98 ?SetDefaultUI3DListID@TRndScene@@SAXG@Z
+// FUNCTION: SHH360 0x829f1fa8 ?SetDefaultUI2DPost3DListID@TRndScene@@SAXG@Z
+// FUNCTION: SHH360 0x829f1fb8 ?SetDefaultScreenFXListID@TRndScene@@SAXG@Z
+// FUNCTION: SHH360 0x829f1fc8 ?SetLoadingScreenListID@TRndScene@@SAXG@Z

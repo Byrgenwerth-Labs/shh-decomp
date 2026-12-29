@@ -217,7 +217,7 @@ TInputDevice::TInputDevice(INPUT_DEVICE device, unsigned char bDevID, TIF_Input*
 	ClearEvents();
 	MemSet(m_rgEvents, 0, sizeof(m_rgEvents));
 }
-TInputDevice::~TInputDevice() // FUNCTION: SHH 0x10f44770 // STUB: SHH360 0x829dc1c8
+TInputDevice::~TInputDevice() // FUNCTION: SHH 0x10f44770 // FUNCTION: SHH360 0x829dc1c8
 {
 }
 void TInputDevice::ClearEvents() // FUNCTION: SHH 0x10f447a0 // STUB: SHH360 0x829da8b0
@@ -311,7 +311,7 @@ void TInputDevice::Update() // FUNCTION: SHH 0x10f44860 // STUB: SHH360 0x829db7
 	m_lEvents = 0;
 }
 
-void TInputDevice::AdjustValueToZones(float& value) // FUNCTION: SHH 0x10f44b10 // STUB: SHH360 0x829da9c0
+void TInputDevice::AdjustValueToZones(float& value) // FUNCTION: SHH 0x10f44b10 // FUNCTION: SHH360 0x829da9c0
 {
 	if (!m_lpInput)
 		return;
@@ -413,7 +413,7 @@ void TIF_Input::SetDeviceChangeCallback(void (*pCallback)(INPUT_DEVICE, unsigned
 // FUNCTION: SHH 0x10f45010 ??_ETIF_Input@@UAEPAXI@Z // FUNCTION: SHH360 0x829dc730
 // FUNCTION: SHH 0x10f45050 ??0TInputFrame@@QAE@XZ // FUNCTION: SHH360 0x829dc028
 // FUNCTION: SHH 0x10f45080 ??1TInputFrame@@QAE@XZ // FUNCTION: SHH360 0x829dc090
-// FUNCTION: SHH 0x10f45130 ??_GTInputDevice@@UAEPAXI@Z // STUB: SHH360 0x829dc628
+// FUNCTION: SHH 0x10f45130 ??_GTInputDevice@@UAEPAXI@Z // FUNCTION: SHH360 0x829dc628
 // FUNCTION: SHH 0x10f45bf0 ??_G?$TArray@UTInputData@@@@UAEPAXI@Z // FUNCTION: SHH360 0x829dbd88
 // FUNCTION: SHH 0x10f45c30 ??_G?$TArray@UTObjectState@@@@UAEPAXI@Z // FUNCTION: SHH360 0x829dbdd8
 // FUNCTION: SHH 0x10f45c70 ??_G?$TArray@PAUTInputDevice@@@@UAEPAXI@Z // FUNCTION: SHH360 0x829dbe28
@@ -421,7 +421,7 @@ void TIF_Input::SetDeviceChangeCallback(void (*pCallback)(INPUT_DEVICE, unsigned
 // FUNCTION: SHH 0x10f451f0 ??1?$TArray@UTInputData@@@@UAE@XZ // FUNCTION: SHH360 0x829dbae8
 // FUNCTION: SHH 0x10f453e0 ?OnHeapSwitch@?$TArray@UTInputData@@@@UAEXXZ // FUNCTION: SHH360 0x829daac0
 // FUNCTION: SHH 0x10f45420 ?OnHeapReset@?$TArray@UTInputData@@@@UAEXXZ // FUNCTION: SHH360 0x829dbb60
-// FUNCTION: SHH 0x10f45500 ?SetLength@?$TArray@UTInputData@@@@QAEXHABUTInputData@@@Z // STUB: SHH360 0x829dc780
+// FUNCTION: SHH 0x10f45500 ?SetLength@?$TArray@UTInputData@@@@QAEXHABUTInputData@@@Z // FUNCTION: SHH360 0x829dc780
 // FUNCTION: SHH 0x10f45610 ??0?$TArray@UTObjectState@@@@QAE@XZ // FUNCTION: SHH360 0x829daaf0
 // FUNCTION: SHH 0x10f45690 ??1?$TArray@UTObjectState@@@@UAE@XZ // FUNCTION: SHH360 0x829dbbc8
 // FUNCTION: SHH 0x10f457a0 ?OnHeapSwitch@?$TArray@UTObjectState@@@@UAEXXZ // FUNCTION: SHH360 0x829dab48
@@ -431,10 +431,31 @@ void TIF_Input::SetDeviceChangeCallback(void (*pCallback)(INPUT_DEVICE, unsigned
 // FUNCTION: SHH 0x10f45a30 ?OnHeapSwitch@?$TArray@PAUTInputDevice@@@@UAEXXZ // FUNCTION: SHH360 0x829dabc0
 // FUNCTION: SHH 0x10f45a70 ?OnHeapReset@?$TArray@PAUTInputDevice@@@@UAEXXZ // FUNCTION: SHH360 0x829dbd20
 // FUNCTION: SHH 0x10f45b30 ??$ClearAndDelete@U?$TArray@PAUTInputDevice@@@@@@YAXAAU?$TArray@PAUTInputDevice@@@@@Z // FUNCTION: SHH360 0x829dc1e0
-// FUNCTION: SHH 0x10f45f90 ?Erase@?$TArray@UTInputData@@@@QAEXPAUTInputData@@0@Z // STUB: SHH360 0x829dbe78
+// FUNCTION: SHH 0x10f45f90 ?Erase@?$TArray@UTInputData@@@@QAEXPAUTInputData@@0@Z // FUNCTION: SHH360 0x829dbe78
 // FUNCTION: SHH 0x10f460a0 ?Expand@?$TArray@UTInputData@@@@AAEXH@Z // FUNCTION: SHH360 0x829dc688
 // FUNCTION: SHH 0x10f46140 ?Clear@?$TArray@PAUTInputDevice@@@@QAEXXZ // FUNCTION: SHH360 0x829dbf40
-// FUNCTION: SHH 0x10f461c0 ?SetAllocLength@?$TArray@UTInputData@@@@QAEXH@Z // STUB: SHH360 0x829dc330
-// FUNCTION: SHH 0x10f46510 ?Allocate@?$TArray@UTInputData@@@@CAPAUTInputData@@H@Z // STUB: SHH360 0x829dac48
+// FUNCTION: SHH 0x10f461c0 ?SetAllocLength@?$TArray@UTInputData@@@@QAEXH@Z // FUNCTION: SHH360 0x829dc330
+// FUNCTION: SHH 0x10f46510 ?Allocate@?$TArray@UTInputData@@@@CAPAUTInputData@@H@Z // FUNCTION: SHH360 0x829dac48
 
 
+// FUNCTION: SHH360 0x829da808 ?BlockUntilRelease@TInputDevice@@QAAXXZ
+// FUNCTION: SHH360 0x829da818 ?UnBlock@TInputDevice@@QAAXXZ
+// FUNCTION: SHH360 0x829daae0 ?Length@?$TArray@UTInputData@@@@QBAHXZ
+// FUNCTION: SHH360 0x829dabe0 ?Begin@?$TArray@UTInputData@@@@QAAPAUTInputData@@XZ
+// FUNCTION: SHH360 0x829dabe8 ?End@?$TArray@UTInputData@@@@QAAPAUTInputData@@XZ
+// FUNCTION: SHH360 0x829dac00 ?Begin@?$TArray@UTObjectState@@@@QAAPAUTObjectState@@XZ
+// FUNCTION: SHH360 0x829dac08 ?Begin@?$TArray@PAUTInputDevice@@@@QAAPAPAUTInputDevice@@XZ
+// FUNCTION: SHH360 0x829dac10 ?End@?$TArray@PAUTInputDevice@@@@QAAPAPAUTInputDevice@@XZ
+// FUNCTION: SHH360 0x829dac28 ??$DestroyOpt@PAUTInputData@@@detail@opt@@YAXPAUTInputData@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x829dac30 ?Length@?$TArray@UTObjectState@@@@QBAHXZ
+// FUNCTION: SHH360 0x829dac38 ??$DestroyOpt@PAUTObjectState@@@detail@opt@@YAXPAUTObjectState@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x829dac40 ??$DestroyOpt@PAPAUTInputDevice@@@detail@opt@@YAXPAPAUTInputDevice@@0U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x829dac70 ??$placement_new@UTInputData@@U1@@@YAPAUTInputData@@PAXABU0@@Z
+// FUNCTION: SHH360 0x829daca8 ??$Destroy@PAUTInputData@@@opt@@YAXPAUTInputData@@0@Z
+// FUNCTION: SHH360 0x829dacb0 ?End@?$TArray@UTObjectState@@@@QAAPAUTObjectState@@XZ
+// FUNCTION: SHH360 0x829dacd0 ??$Destroy@PAUTObjectState@@@opt@@YAXPAUTObjectState@@0@Z
+// FUNCTION: SHH360 0x829dacd8 ??$Destroy@PAPAUTInputDevice@@@opt@@YAXPAPAUTInputDevice@@0@Z
+// FUNCTION: SHH360 0x829dace0 ??$UninitializedCopyOpt@PAUTInputData@@PAU1@@detail@opt@@YAXPAUTInputData@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x829dad28 ??$MoveOpt@PAUTInputData@@PAU1@@detail@opt@@YAXPAUTInputData@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x829dbf88 ??$UninitializedCopy@PAUTInputData@@PAU1@@opt@@YAXPAUTInputData@@00@Z
+// FUNCTION: SHH360 0x829dbfd8 ??$Move@PAUTInputData@@PAU1@@opt@@YAXPAUTInputData@@00@Z

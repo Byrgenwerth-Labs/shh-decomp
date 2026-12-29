@@ -277,3 +277,16 @@ void TFileHandleMgr::MoveToFreeList(TStdFileHandle* pHandle) // FUNCTION: SHH 0x
 // FUNCTION: SHH 0x100b5e90 ?SetAllocLength@?$TArray@PAUTUncompressedBlock@TFileHandleMgr@@@@QAEXH@Z // FUNCTION: SHH360 0x82c11d10
 // FUNCTION: SHH 0x100b6040 ?Allocate@?$TArray@PAUTUncompressedBlock@TFileHandleMgr@@@@CAPAPAUTUncompressedBlock@TFileHandleMgr@@H@Z // FUNCTION: SHH360 0x82c116c0
 // FUNCTION: SHH 0x100b6090 ?Erase@?$TArray@PAUTUncompressedBlock@TFileHandleMgr@@@@QAEXPAPAUTUncompressedBlock@TFileHandleMgr@@0@Z // FUNCTION: SHH360 0x82c11888
+// FUNCTION: SHH360 0x82c11420 ??0TUncompressedBlock@TFileHandleMgr@@QAA@XZ
+// FUNCTION: SHH360 0x82c11600 ?Length@?$TArray@PAUTUncompressedBlock@TFileHandleMgr@@@@QBAHXZ
+// FUNCTION: SHH360 0x82c11608 ?IsPtrType@?$type_utils@PAUTUncompressedBlock@TFileHandleMgr@@@@SA_NXZ
+// FUNCTION: SHH360 0x82c11610 ?IsInGlobalHeap@?$type_utils@PAUTUncompressedBlock@TFileHandleMgr@@@@SA_NPBUTUncompressedBlock@TFileHandleMgr@@@Z
+// FUNCTION: SHH360 0x82c11618 ?Begin@?$TArray@PAUTUncompressedBlock@TFileHandleMgr@@@@QAAPAPAUTUncompressedBlock@TFileHandleMgr@@XZ
+// FUNCTION: SHH360 0x82c11620 ?End@?$TArray@PAUTUncompressedBlock@TFileHandleMgr@@@@QAAPAPAUTUncompressedBlock@TFileHandleMgr@@XZ
+// FUNCTION: SHH360 0x82c116e8 ??$DestroyOpt@PAPAUTUncompressedBlock@TFileHandleMgr@@@detail@opt@@YAXPAPAUTUncompressedBlock@TFileHandleMgr@@0U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82c116f0 ??$UninitializedCopyOpt@PAPAUTUncompressedBlock@TFileHandleMgr@@PAPAU12@@detail@opt@@YAXPAPAUTUncompressedBlock@TFileHandleMgr@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82c11718 ??$MoveOpt@PAUTUncompressedBlock@TFileHandleMgr@@@detail@opt@@YAXPAPAUTUncompressedBlock@TFileHandleMgr@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82c11850 ??A?$TArray@PAUTUncompressedBlock@TFileHandleMgr@@@@QAAAAPAUTUncompressedBlock@TFileHandleMgr@@H@Z
+// FUNCTION: SHH360 0x82c11858 ??$Destroy@PAPAUTUncompressedBlock@TFileHandleMgr@@@opt@@YAXPAPAUTUncompressedBlock@TFileHandleMgr@@0@Z
+// FUNCTION: SHH360 0x82c11860 ??$UninitializedCopy@PAPAUTUncompressedBlock@TFileHandleMgr@@PAPAU12@@opt@@YAXPAPAUTUncompressedBlock@TFileHandleMgr@@00@Z
+// FUNCTION: SHH360 0x82c11930 ??$Move@PAPAUTUncompressedBlock@TFileHandleMgr@@PAPAU12@@opt@@YAXPAPAUTUncompressedBlock@TFileHandleMgr@@00@Z

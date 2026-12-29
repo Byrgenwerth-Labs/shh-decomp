@@ -107,7 +107,7 @@ struct THavokUtilInterface
 	virtual void CreateHavokNativeFile(int type, TString, TString, bool, bool);
 };
 
-inline TCrashDataContext::TCrashDataContext() // FUNCTION: SHH 0x1118bda0 // STUB: SHH360 0x82808cc0
+inline TCrashDataContext::TCrashDataContext() // FUNCTION: SHH 0x1118bda0 // FUNCTION: SHH360 0x82808cc0
 {
 }
 
@@ -136,7 +136,7 @@ inline void TEInterface::PopCrashDataContext(const TCrashDataContext& _context) 
 	context = _context;
 }
 
-inline TEInterface::TEInterface() // FUNCTION: SHH 0x1118bea0 // STUB: SHH360 0x82808cc8
+inline TEInterface::TEInterface() // FUNCTION: SHH 0x1118bea0 // FUNCTION: SHH360 0x82808cc8
 {
 	pHavokUtilInterface = 0;
 	pStaticParams = 0;
@@ -171,7 +171,7 @@ inline TEInterface::TEInterface() // FUNCTION: SHH 0x1118bea0 // STUB: SHH360 0x
 	pTickCrashName = 0;
 }
 
-inline TEInterface::~TEInterface() // FUNCTION: SHH 0x1118bf40 // STUB: SHH360 0x82808d60
+inline TEInterface::~TEInterface() // FUNCTION: SHH 0x1118bf40 // FUNCTION: SHH360 0x82808d60
 {
 }
 

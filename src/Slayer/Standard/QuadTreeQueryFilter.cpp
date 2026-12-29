@@ -140,3 +140,7 @@ QuadTreeQueryFilter::FilterResult PointInsideBoundingSphere_Handler::FilterNode(
 // FUNCTION: SHH 0x1009ebb0 ??_ESphereIntersectingBoundingSphere_Handler@@UAEPAXI@Z // STUB: SHH360 0x827ced78
 // FUNCTION: SHH 0x1009ebf0 ??_ECircleIntersectingBoundingSphere_Handler@@UAEPAXI@Z // STUB: SHH360 0x827cee20
 // FUNCTION: SHH 0x1009ec30 ??_EPointInsideBoundingSphere_Handler@@UAEPAXI@Z // STUB: SHH360 0x827cee90
+// FUNCTION: SHH360 0x827cebb0 ??0QuadTreeQueryFilter@@QAA@XZ
+// FUNCTION: SHH360 0x827cebc0 ??1QuadTreeQueryFilter@@UAA@XZ
+// FUNCTION: SHH360 0x827cec48 ?GetBoundingSphere@TContainerQuadTree@@QBAPBUTBoundSphere@@XZ
+// FUNCTION: SHH360 0x827cec50 ?GetBoundingCircle@TContainerQuadTree@@QBAPBUTBoundSphere@@XZ
