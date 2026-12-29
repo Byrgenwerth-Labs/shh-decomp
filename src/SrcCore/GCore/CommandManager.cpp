@@ -3079,15 +3079,17 @@ void TRumbleConstant::ComputeForce() // FUNCTION: SHH 0x1010f7a0 // Verify the f
 	m_rForce = m_rMag;
 }
 
-void TRumble::ApplyEnvelope() // FUNCTION: SHH 0x1010f7c0 // Verify the attack and fade interpolation. // STUB: SHH360 0x82257bb0
+void TRumble::ApplyEnvelope() // FUNCTION: SHH 0x1010f7c0 // Verify the attack and fade interpolation. // FUNCTION: SHH360 0x82257bb0
 {
-
-
 	m_rMag = m_rMagnitude;
 
 	if (m_ulAttackStep < m_ulAttackTime)
 	{
+#ifdef _XBOX
+		m_rMag += (1.0f - static_cast<float>(m_ulAttackStep) / m_ulAttackTime) * (m_rAttackLevel - m_rMagnitude);
+#else
 		m_rMag += (1.0 - static_cast<float>(m_ulAttackStep) / m_ulAttackTime) * (m_rAttackLevel - m_rMagnitude);
+#endif
 		++m_ulAttackStep;
 	}
 	else if (m_ulDuration <= m_ulFadeTime && m_ulFadeStep < m_ulFadeTime)
@@ -3102,8 +3104,6 @@ void TRumble::Play() // FUNCTION: SHH 0x1010f8b0 // STUB: SHH360 0x82257c80
 {
 	float rMotor1 = m_rForce;
 	float rMotor2 = m_rForce;
-
-
 
 
 
@@ -3282,18 +3282,18 @@ void TRumblePeriodic::Init() // FUNCTION: SHH 0x10110350 // Verify the period fa
 	TRumble::Init();
 	if (!m_ulPeriod) m_ulPeriod = m_ulDuration;
 }
-
-bool TRumblePeriodic::Tick() // FUNCTION: SHH 0x10110380 // Verify phase conversion and return paths. // STUB: SHH360 0x82258050
+bool TRumblePeriodic::Tick() // FUNCTION: SHH 0x10110380 // Verify phase conversion and return paths. // FUNCTION: SHH360 0x82258050
 {
 	if (TRumble::Tick())
 	{
 		++m_ulPeriodStep;
-
 		if (m_ulPeriodStep >= m_ulPeriod)
 			m_ulPeriodStep = 0;
-
+#ifdef _XBOX
+		m_rAngle = (static_cast<float>(m_ulPeriodStep) / m_ulPeriod) * 360.0f;
+#else
 		m_rAngle = (static_cast<float>(m_ulPeriodStep) / m_ulPeriod) * 360.0;
-
+#endif
 		return true;
 	}
 	return false;
@@ -3304,16 +3304,16 @@ void TRumbleSquare::ComputeForce() // FUNCTION: SHH 0x10110400 // Verify the hal
 	m_rForce = m_rAngle < 180.0 ? m_rMag : 0.0f;
 }
 
-void TRumbleTriangle::ComputeForce() // FUNCTION: SHH 0x10110450 // STUB: SHH360 0x82258120
+void TRumbleTriangle::ComputeForce() // FUNCTION: SHH 0x10110450 // FUNCTION: SHH360 0x82258120
 {
 
-
-
-
-
-
+#ifdef _XBOX
+	float rHalf = m_rMag / 2.0f;
+	float rFraction = m_rAngle / 90.0f;
+#else
 	float rHalf = m_rMag / 2.0;
 	float rFraction = m_rAngle / 90.0;
+#endif
 	unsigned int lSector = static_cast<unsigned int>(rFraction);
 	rFraction -= lSector;
 
@@ -3344,15 +3344,15 @@ void TRumbleSawToothDown::ComputeForce() // FUNCTION: SHH 0x101105d0 // Verify t
 
 	m_rForce = m_rMag - (static_cast<float>(m_ulPeriodStep) / m_ulPeriod) * m_rMag;
 }
-
-void TRumbleSine::ComputeForce() // FUNCTION: SHH 0x10110620 // STUB: SHH360 0x82258248
+void TRumbleSine::ComputeForce() // FUNCTION: SHH 0x10110620 // FUNCTION: SHH360 0x82258248
 {
-
-
-
-
+#ifdef _XBOX
+	float rHalf = m_rMag / 2.0f;
+	float rFraction = m_rAngle / 90.0f;
+#else
 	float rHalf = m_rMag / 2.0;
 	float rFraction = m_rAngle / 90.0;
+#endif
 	unsigned int lSector = static_cast<unsigned int>(rFraction);
 	rFraction -= lSector;
 	// The original approximates the wave with four linear segments.

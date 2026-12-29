@@ -970,11 +970,11 @@ template void TXMLPropertyTextStreamWriter::XML_ElementList<TInteractiveMeshScri
 
 // FUNCTION: SHH 0x11194a80 ??$XML_DeserializeDelegate@UTInteractiveMeshScriptBindsXML@@@TXMLDataLoader@@SA_NPBDAAUTInteractiveMeshScriptBindsXML@@ABUTFileName@@IP6APAXAAUTArchive@@H2PAX@Z@Z // FUNCTION: SHH360 0x827e9438
 template bool TXMLDataLoader::XML_DeserializeDelegate<TInteractiveMeshScriptBindsXML>(const char*, TInteractiveMeshScriptBindsXML&, const TFileName&, unsigned int, void* (*)(TArchive&, int, const TFileName&, void*));
-// FUNCTION: SHH 0x11194fc0 ??$XML_SerializeBinaryOnlyIfNeeded@UTInteractiveMeshScriptBindsXML@@@TXMLDataLoader@@SAXAAUTInteractiveMeshScriptBindsXML@@ABUTFileName@@I@Z // STUB: SHH360 0x827eeca0
+// FUNCTION: SHH 0x11194fc0 ??$XML_SerializeBinaryOnlyIfNeeded@UTInteractiveMeshScriptBindsXML@@@TXMLDataLoader@@SAXAAUTInteractiveMeshScriptBindsXML@@ABUTFileName@@I@Z // FUNCTION: SHH360 0x827eeca0
 template void TXMLDataLoader::XML_SerializeBinaryOnlyIfNeeded<TInteractiveMeshScriptBindsXML>(TInteractiveMeshScriptBindsXML&, const TFileName&, unsigned int);
 // FUNCTION: SHH 0x111954d0 ??$XML_DeserializeDelegate@UTScriptBindSystem@@@TXMLDataLoader@@SA_NPBDAAUTScriptBindSystem@@ABUTFileName@@IP6APAXAAUTArchive@@H2PAX@Z@Z // FUNCTION: SHH360 0x827e9598
 template bool TXMLDataLoader::XML_DeserializeDelegate<TScriptBindSystem>(const char*, TScriptBindSystem&, const TFileName&, unsigned int, void* (*)(TArchive&, int, const TFileName&, void*));
-// FUNCTION: SHH 0x11195a50 ??$XML_SerializeBinaryOnlyIfNeeded@UTScriptBindSystem@@@TXMLDataLoader@@SAXAAUTScriptBindSystem@@ABUTFileName@@I@Z // STUB: SHH360 0x827edbe0
+// FUNCTION: SHH 0x11195a50 ??$XML_SerializeBinaryOnlyIfNeeded@UTScriptBindSystem@@@TXMLDataLoader@@SAXAAUTScriptBindSystem@@ABUTFileName@@I@Z // FUNCTION: SHH360 0x827edbe0
 template void TXMLDataLoader::XML_SerializeBinaryOnlyIfNeeded<TScriptBindSystem>(TScriptBindSystem&, const TFileName&, unsigned int);
 
 
@@ -997,11 +997,11 @@ template bool TXMLDataLoader::XML_Deserialize<TInteractiveMeshScriptBindsXML>(co
 template bool TXMLDataLoader::XML_Deserialize<TScriptBindSystem>(const char*, TScriptBindSystem&, const TFileName&, bool);
 // FUNCTION: SHH 0x11193a90 ??$XML_SerializeBinary@UTScriptBindSystem@@@TXMLDataLoader@@SA_NAAUTScriptBindSystem@@ABUTFileName@@@Z // STUB: SHH360 0x827ed9e8
 template bool TXMLDataLoader::XML_SerializeBinary<TScriptBindSystem>(TScriptBindSystem&, const TFileName&);
-// FUNCTION: SHH 0x111948e0 ??$Res_DeserializeBinary@UTInteractiveMeshScriptBindsXML@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // STUB: SHH360 0x827eeba0
+// FUNCTION: SHH 0x111948e0 ??$Res_DeserializeBinary@UTInteractiveMeshScriptBindsXML@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // FUNCTION: SHH360 0x827eeba0
 template void* TXMLDataLoader::Res_DeserializeBinary<TInteractiveMeshScriptBindsXML>(TArchive&, int, const TFileName&, void*);
 // FUNCTION: SHH 0x11194e00 ??$Res_DeserializeText@UTInteractiveMeshScriptBindsXML@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // The current XML templates do not emit the retail symbol. // STUB: SHH360 0x827eef78
 template void* TXMLDataLoader::Res_DeserializeText<TInteractiveMeshScriptBindsXML>(TArchive&, int, TFileName const&, void*);
-// FUNCTION: SHH 0x11195330 ??$Res_DeserializeBinary@UTScriptBindSystem@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // STUB: SHH360 0x827edae0
+// FUNCTION: SHH 0x11195330 ??$Res_DeserializeBinary@UTScriptBindSystem@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // FUNCTION: SHH360 0x827edae0
 template void* TXMLDataLoader::Res_DeserializeBinary<TScriptBindSystem>(TArchive&, int, const TFileName&, void*);
 // FUNCTION: SHH 0x11195890 ??$Res_DeserializeText@UTScriptBindSystem@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // The current XML templates do not emit the retail symbol. // STUB: SHH360 0x827edf30
 template void* TXMLDataLoader::Res_DeserializeText<TScriptBindSystem>(TArchive&, int, TFileName const&, void*);

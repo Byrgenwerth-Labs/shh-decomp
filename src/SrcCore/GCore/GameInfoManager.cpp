@@ -154,7 +154,7 @@ template void TXMLPropertyTextStreamWriter::XML_Element<TGlobalAudioInfo>(TXMLPr
 template void TXMLPropertyTextStreamWriter::XML_Element<TGlobalAudioCues>(TXMLPropertyFormatter&, const char*, TGlobalAudioCues&, const char*, const char*);
 // FUNCTION: SHH 0x1083aed0 ??$Serialize@UTGameInfoManager@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAUTGameInfoManager@@AAUTArchive@@@Z // FUNCTION: SHH360 0x82764a58
 template void TXMLPropertyTextStreamWriter::Serialize<TGameInfoManager>(TXMLPropertyFormatter&, char const*, TGameInfoManager&, TArchive&);
-// FUNCTION: SHH 0x10838b40 ??$Res_DeserializeBinary@UTGameInfoManager@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // STUB: SHH360 0x82765090
+// FUNCTION: SHH 0x10838b40 ??$Res_DeserializeBinary@UTGameInfoManager@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // FUNCTION: SHH360 0x82765090
 #include "XMLDataLoader.hpp"
 template void* TXMLDataLoader::Res_DeserializeBinary<TGameInfoManager>(TArchive&, int, TFileName const&, void*);
 // FUNCTION: SHH 0x10839050 ??$Res_DeserializeText@UTGameInfoManager@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // STUB: SHH360 0x82765468
@@ -173,7 +173,7 @@ template bool TXMLPropertyArchiveHandler::XML_DeserializeText<TGameInfoManager>(
 template void TXMLPropertyFormatter::Deserialize<TGameInfoManager>(char const*, TGameInfoManager&, TXMLPropNodeLink const*);
 // FUNCTION: SHH 0x10837560 ??$XML_Deserialize@UTGameInfoManager@@@TXMLDataLoader@@SA_NPBDAAUTGameInfoManager@@ABUTFileName@@_N@Z // FUNCTION: SHH360 0x82765588
 // FUNCTION: SHH 0x10838ce0 ??$XML_DeserializeDelegate@UTGameInfoManager@@@TXMLDataLoader@@SA_NPBDAAUTGameInfoManager@@ABUTFileName@@IP6APAXAAUTArchive@@H2PAX@Z@Z // FUNCTION: SHH360 0x82762cf0
-// FUNCTION: SHH 0x10839210 ??$XML_SerializeBinaryOnlyIfNeeded@UTGameInfoManager@@@TXMLDataLoader@@SAXAAUTGameInfoManager@@ABUTFileName@@I@Z // STUB: SHH360 0x82765190
+// FUNCTION: SHH 0x10839210 ??$XML_SerializeBinaryOnlyIfNeeded@UTGameInfoManager@@@TXMLDataLoader@@SAXAAUTGameInfoManager@@ABUTFileName@@I@Z // FUNCTION: SHH360 0x82765190
 // FUNCTION: SHH 0x10839b40 ??4TGameInfoManager@@QAEAAU0@ABU0@@Z
 // FUNCTION: SHH 0x1083b210 ??$MoveOpt@PAUTGlobalCue@@PAU1@@detail@opt@@YAXPAUTGlobalCue@@00U?$IsPODTag@$0A@@01@@Z // FUNCTION: SHH360 0x82763038
 

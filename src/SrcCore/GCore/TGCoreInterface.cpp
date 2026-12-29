@@ -186,7 +186,7 @@ _UI::ILoadingScreenManager* TGCoreInterface::CreateLoadingScreen() // FUNCTION: 
 	return new _UI::ILoadingScreenManager;
 }
 
-void TGCoreInterface::GetRelaunchParameters(TArray<TString>& dParam, TArray<TString>& dClearParam, const TString& mapname) // FUNCTION: SHH 0x10883680 // STUB: SHH360 0x8279d378
+void TGCoreInterface::GetRelaunchParameters(TArray<TString>& dParam, TArray<TString>& dClearParam, const TString& mapname) // FUNCTION: SHH 0x10883680 // FUNCTION: SHH360 0x8279d378
 {
 	Log(TString("GetRelaunchParameters: relaunching with checkpoint spawn index %d...", IStandard->base.pIF->pStaticParams->checkpoint));
 	IStandard->base.pIF->pStaticParams->sessionName.ReplaceCharacter(' ', '_');
@@ -230,6 +230,7 @@ void TGCoreInterface::GetRelaunchParameters(TArray<TString>& dParam, TArray<TStr
 		{
 			IStandard->base.pIF->pStaticParams->loadPersistentData = false;
 		}
+#ifndef _XBOX
 		else if (IStandard->base.pIF->pStaticParams->SpecialDemoMode == 5)
 		{
 			IStandard->base.pIF->pStaticParams->loadPersistentData = false;
@@ -239,6 +240,7 @@ void TGCoreInterface::GetRelaunchParameters(TArray<TString>& dParam, TArray<TStr
 				MapSet = true;
 			}
 		}
+#endif
 
 		if (!MapSet)
 		{
@@ -259,8 +261,6 @@ void TGCoreInterface::GetRelaunchParameters(TArray<TString>& dParam, TArray<TStr
 	dParam.Add(TString("language:%s", *IStandard->base.pIF->pStaticParams->strLanguage));
 	dParam.Add(TString("detectdirectlaunch:%d", IStandard->base.pIF->pStaticParams->detectDirectLaunch));
 }
-
-
 
 
 

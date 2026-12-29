@@ -1,3 +1,5 @@
+// cwd-x360: SrcCore\GCore
+// include-x360: ..\..
 #include <Slayer\standard\StdEmotion.h>
 #include "TGameFacialAnimation.h"
 #include "../../Slayer/Engine/EAnimation/SceneFacialAnimation.h"
@@ -28,8 +30,6 @@ static inline TEInterface* IEngine() { return IStandard->base.pIF; }
 
 bool TGameFacialAnimation::m_bHeadTrackDebug = false;
 bool TGameFacialAnimation::m_bFacialDebug = false;
-
-
 
 
 
@@ -1723,7 +1723,7 @@ void TGameFacialAnimation::GetExpressionList(TArray<const char*>& names) // FUNC
 // FUNCTION: SHH 0x1087e6e0 ??$XML_ElementList@UTEmotionSystem_Pose@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTEmotionSystem_Pose@@@@H@Z // FUNCTION: SHH360 0x82791148
 // FUNCTION: SHH 0x1087f4f0 ??$XML_ElementList@UTEmotionSystem_Expression@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTEmotionSystem_Expression@@@@H@Z // FUNCTION: SHH360 0x827910a8
 // FUNCTION: SHH 0x108828f0 ??1TEmotionSystem@@QAE@XZ // FUNCTION: SHH360 0x8278f8a8
-// FUNCTION: SHH 0x1087b500 ??$Res_DeserializeBinary@UTEmotionSystem@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // STUB: SHH360 0x82793260
+// FUNCTION: SHH 0x1087b500 ??$Res_DeserializeBinary@UTEmotionSystem@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // FUNCTION: SHH360 0x82793260
 #include "XMLDataLoader.hpp"
 template void* TXMLDataLoader::Res_DeserializeBinary<TEmotionSystem>(TArchive&, int, TFileName const&, void*);
 // FUNCTION: SHH 0x1087ba10 ??$Res_DeserializeText@UTEmotionSystem@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // STUB: SHH360 0x82793638
@@ -1744,7 +1744,7 @@ template void TXMLPropertyFormatter::Deserialize<TEmotionSystem>(char const*, TE
 template void TXMLPropertyTextStreamReader::Deserialize<TEmotionSystem>(TXMLPropertyFormatter&, char const*, TEmotionSystem&, TXMLPropNodeLink const*);
 // FUNCTION: SHH 0x1087a1a0 ??$XML_Deserialize@UTEmotionSystem@@@TXMLDataLoader@@SA_NPBDAAUTEmotionSystem@@ABUTFileName@@_N@Z // FUNCTION: SHH360 0x82793758
 // FUNCTION: SHH 0x1087b6a0 ??$XML_DeserializeDelegate@UTEmotionSystem@@@TXMLDataLoader@@SA_NPBDAAUTEmotionSystem@@ABUTFileName@@IP6APAXAAUTArchive@@H2PAX@Z@Z // FUNCTION: SHH360 0x8278b360
-// FUNCTION: SHH 0x1087bbd0 ??$XML_SerializeBinaryOnlyIfNeeded@UTEmotionSystem@@@TXMLDataLoader@@SAXAAUTEmotionSystem@@ABUTFileName@@I@Z // STUB: SHH360 0x82793360
+// FUNCTION: SHH 0x1087bbd0 ??$XML_SerializeBinaryOnlyIfNeeded@UTEmotionSystem@@@TXMLDataLoader@@SAXAAUTEmotionSystem@@ABUTFileName@@I@Z // FUNCTION: SHH360 0x82793360
 // FUNCTION: SHH 0x1087bf30 ??4TEmotionSystem@@QAEAAU0@ABU0@@Z
 
 // Inline and compiler-generated functions emitted in this object.

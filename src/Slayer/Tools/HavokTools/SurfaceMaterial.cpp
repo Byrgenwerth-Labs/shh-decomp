@@ -382,7 +382,7 @@ template void TArray<TBasePropertyGroup*>::Add<TBasePropertyGroup* const*>(TBase
 // FUNCTION: SHH 0x108bb890 ??$XML_ElementInstanceList@UTBasePropertyGroup@@UTPropertyGroupController@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@ABUTPropertyGroupController@@AAU?$TArray@PAUTBasePropertyGroup@@@@H@Z // FUNCTION: SHH360 0x827ba100
 // FUNCTION: SHH 0x108bb9b0 ??$XML_ElementInstanceList@UTBasePropertyGroup@@UTPropertyGroupController@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@ABUTPropertyGroupController@@AAU?$TArray@PAUTBasePropertyGroup@@@@H@Z // FUNCTION: SHH360 0x827b9488
 // FUNCTION: SHH 0x108bbbb0 ??$XML_ElementInstanceList@UTBasePropertyGroup@@UTPropertyGroupController@@@TXMLPropertyBinaryStreamWriter@@QAEXAAUTXMLPropertyFormatter@@ABUTPropertyGroupController@@AAU?$TArray@PAUTBasePropertyGroup@@@@H@Z // FUNCTION: SHH360 0x827b83e0
-// FUNCTION: SHH 0x108bbce0 ??$Res_DeserializeBinary@UTPropertyGroupList@TSurfaceEdgePropertyManager@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // STUB: SHH360 0x827bae40
+// FUNCTION: SHH 0x108bbce0 ??$Res_DeserializeBinary@UTPropertyGroupList@TSurfaceEdgePropertyManager@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // FUNCTION: SHH360 0x827bae40
 #include "XMLDataLoader.hpp"
 template void* TXMLDataLoader::Res_DeserializeBinary<TSurfaceEdgePropertyManager::TPropertyGroupList>(TArchive&, int, TFileName const&, void*);
 // FUNCTION: SHH 0x108bbe80 ??$XML_DeserializeDelegate@UTPropertyGroupList@TSurfaceEdgePropertyManager@@@TXMLDataLoader@@SA_NPBDAAUTPropertyGroupList@TSurfaceEdgePropertyManager@@ABUTFileName@@IP6APAXAAUTArchive@@H2PAX@Z@Z // FUNCTION: SHH360 0x827b7a10

@@ -2096,7 +2096,7 @@ void _UI::IUIManager::DisableCursor() // FUNCTION: SHH 0x107d29f0
 
 namespace _UI
 {
-unsigned long LoadingScreenThread(void* pParam) // FUNCTION: SHH 0x107d2aa0 // STUB: SHH360 0x82709c40
+unsigned long LoadingScreenThread(void* pParam) // FUNCTION: SHH 0x107d2aa0 // FUNCTION: SHH360 0x82709c40
 {
 	g_loadingThreadID = Threading_GetCurrentThreadId();
 	ILoadingScreenManager* pManager = static_cast<ILoadingScreenManager*>(pParam);
@@ -2113,7 +2113,7 @@ unsigned long LoadingScreenThread(void* pParam) // FUNCTION: SHH 0x107d2aa0 // S
 		TRndDeviceManager::EnableMovieSynchronization(false);
 		while (ILoadingScreenManager::LoadingScreen_IsGameLoading())
 		{
-			TCriticalSectionLocker lock(TCriticalSection::StdCriticalSection((STD_CRITSEC_CATEGORY)0x22));
+			TCriticalSectionLocker lock(TCriticalSection::StdCriticalSection(STD_CRITSEC_HEAPSWITCH_LOADING));
 			TRndVisualHintManager::BeginFrame();
 			pManager->LoadingScreen_Tick(fTick);
 			pManager->LoadingScreen_Render();
@@ -2679,11 +2679,11 @@ template void TXMLPropertyBinaryStreamWriter::XML_ElementInstanceList<_UI::TUITe
 template void TXMLPropertyTextStreamWriter::XML_ElementInstanceList<_UI::TUIFont, _UI::TUIFontSerializer>(TXMLPropertyFormatter&, _UI::TUIFontSerializer const&, TArray<_UI::TUIFont*>&, int);
 // FUNCTION: SHH 0x107dbbb0 ??$XML_ElementInstanceList@UTUIFont@_UI@@UTUIFontSerializer@2@@TXMLPropertyBinaryStreamWriter@@QAEXAAUTXMLPropertyFormatter@@ABUTUIFontSerializer@_UI@@AAU?$TArray@PAUTUIFont@_UI@@@@H@Z // FUNCTION: SHH360 0x8270e130
 template void TXMLPropertyBinaryStreamWriter::XML_ElementInstanceList<_UI::TUIFont, _UI::TUIFontSerializer>(TXMLPropertyFormatter&, _UI::TUIFontSerializer const&, TArray<_UI::TUIFont*>&, int);
-// FUNCTION: SHH 0x107dbce0 ??$Res_DeserializeBinary@UTUIScreen@_UI@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // STUB: SHH360 0x82714998
+// FUNCTION: SHH 0x107dbce0 ??$Res_DeserializeBinary@UTUIScreen@_UI@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // FUNCTION: SHH360 0x82714998
 template void* TXMLDataLoader::Res_DeserializeBinary<_UI::TUIScreen>(TArchive&, int, TFileName const&, void*);
 // FUNCTION: SHH 0x107dc1f0 ??$Res_DeserializeText@UTUIScreen@_UI@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // STUB: SHH360 0x82714390
 template void* TXMLDataLoader::Res_DeserializeText<_UI::TUIScreen>(TArchive&, int, TFileName const&, void*);
-// FUNCTION: SHH 0x107dc720 ??$Res_DeserializeBinary@UTUIScreenList@_UI@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // STUB: SHH360 0x82716250
+// FUNCTION: SHH 0x107dc720 ??$Res_DeserializeBinary@UTUIScreenList@_UI@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // FUNCTION: SHH360 0x82716250
 template void* TXMLDataLoader::Res_DeserializeBinary<_UI::TUIScreenList>(TArchive&, int, TFileName const&, void*);
 // FUNCTION: SHH 0x107dcc30 ??$Res_DeserializeText@UTUIScreenList@_UI@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // STUB: SHH360 0x82716628
 template void* TXMLDataLoader::Res_DeserializeText<_UI::TUIScreenList>(TArchive&, int, TFileName const&, void*);
@@ -2714,9 +2714,9 @@ template void TXMLPropertyFormatter::Deserialize<_UI::TUIScreenList>(char const*
 // FUNCTION: SHH 0x107d7d30 ??$XML_Deserialize@UTUIScreen@_UI@@@TXMLDataLoader@@SA_NPBDAAUTUIScreen@_UI@@ABUTFileName@@_N@Z // FUNCTION: SHH360 0x82714f38
 // FUNCTION: SHH 0x107d8af0 ??$XML_Deserialize@UTUIScreenList@_UI@@@TXMLDataLoader@@SA_NPBDAAUTUIScreenList@_UI@@ABUTFileName@@_N@Z // FUNCTION: SHH360 0x82716748
 // FUNCTION: SHH 0x107dbe80 ??$XML_DeserializeDelegate@UTUIScreen@_UI@@@TXMLDataLoader@@SA_NPBDAAUTUIScreen@_UI@@ABUTFileName@@IP6APAXAAUTArchive@@H2PAX@Z@Z // FUNCTION: SHH360 0x8270adf0
-// FUNCTION: SHH 0x107dc3b0 ??$XML_SerializeBinaryOnlyIfNeeded@UTUIScreen@_UI@@@TXMLDataLoader@@SAXAAUTUIScreen@_UI@@ABUTFileName@@I@Z // STUB: SHH360 0x82714a98
+// FUNCTION: SHH 0x107dc3b0 ??$XML_SerializeBinaryOnlyIfNeeded@UTUIScreen@_UI@@@TXMLDataLoader@@SAXAAUTUIScreen@_UI@@ABUTFileName@@I@Z // FUNCTION: SHH360 0x82714a98
 // FUNCTION: SHH 0x107dc8c0 ??$XML_DeserializeDelegate@UTUIScreenList@_UI@@@TXMLDataLoader@@SA_NPBDAAUTUIScreenList@_UI@@ABUTFileName@@IP6APAXAAUTArchive@@H2PAX@Z@Z // FUNCTION: SHH360 0x8270af50
-// FUNCTION: SHH 0x107dcdf0 ??$XML_SerializeBinaryOnlyIfNeeded@UTUIScreenList@_UI@@@TXMLDataLoader@@SAXAAUTUIScreenList@_UI@@ABUTFileName@@I@Z // STUB: SHH360 0x82716350
+// FUNCTION: SHH 0x107dcdf0 ??$XML_SerializeBinaryOnlyIfNeeded@UTUIScreenList@_UI@@@TXMLDataLoader@@SAXAAUTUIScreenList@_UI@@ABUTFileName@@I@Z // FUNCTION: SHH360 0x82716350
 // FUNCTION: SHH 0x107dd160 ??4TUIScreen@_UI@@QAEAAU01@ABU01@@Z
 // FUNCTION: SHH 0x107dd200 ??4TUIScreenList@_UI@@QAEAAU01@ABU01@@Z
 

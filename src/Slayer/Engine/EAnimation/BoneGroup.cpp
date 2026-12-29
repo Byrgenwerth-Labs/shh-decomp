@@ -1733,7 +1733,7 @@ template void TArray<TBoneGroupDebugInfo>::Reset();
 // FUNCTION: SHH 0x10faeb80 ??_GTBoneGroupInstance@@UAEPAXI@Z // FUNCTION: SHH360 0x822237e8
 // FUNCTION: SHH 0x10fba8e0 ??$Serialize@UTBoneGroupXmlList@TBoneGroupManager@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAUTBoneGroupXmlList@TBoneGroupManager@@AAUTArchive@@@Z // STUB: SHH360 0x8223a828
 template void TXMLPropertyTextStreamWriter::Serialize<TBoneGroupManager::TBoneGroupXmlList>(TXMLPropertyFormatter&, const char*, TBoneGroupManager::TBoneGroupXmlList&, TArchive&);
-// FUNCTION: SHH 0x10fb5f50 ??$Res_DeserializeBinary@UTBoneGroupXmlList@TBoneGroupManager@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // STUB: SHH360 0x822354f8
+// FUNCTION: SHH 0x10fb5f50 ??$Res_DeserializeBinary@UTBoneGroupXmlList@TBoneGroupManager@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // FUNCTION: SHH360 0x822354f8
 #include "XMLDataLoader.hpp"
 template void* TXMLDataLoader::Res_DeserializeBinary<TBoneGroupManager::TBoneGroupXmlList>(TArchive&, int, TFileName const&, void*);
 // FUNCTION: SHH 0x10fb6490 ??$Res_DeserializeText@UTBoneGroupXmlList@TBoneGroupManager@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // STUB: SHH360 0x82235760

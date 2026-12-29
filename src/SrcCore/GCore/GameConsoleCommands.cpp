@@ -1645,7 +1645,7 @@ bool TConsoleCommandCrash::Execute(const TArray<TString>&) // FUNCTION: SHH 0x10
 	return true;
 }
 
-bool TConsoleTrans::Execute(const TArray<TString>& dArguments) // FUNCTION: SHH 0x10150a30 // STUB: SHH360 0x8228d260
+bool TConsoleTrans::Execute(const TArray<TString>& dArguments) // FUNCTION: SHH 0x10150a30 // FUNCTION: SHH360 0x8228d260
 {
 	if (dArguments.Length() < 2)
 	{
@@ -1663,15 +1663,15 @@ bool TConsoleTrans::Execute(const TArray<TString>& dArguments) // FUNCTION: SHH 
 		tween = dArguments[2].ToInt();
 	if (dArguments.Length() >= 4)
 		skip = dArguments[3].ToInt();
-
+#ifdef _XBOX
+	if (!pPlayer->TriggerToSequence(NULL, *dArguments[1], static_cast<float>(tween) * TTickTime::m_tickTime, skip, false, 1.0f, false))
+#else
 	if (!pPlayer->TriggerToSequence(NULL, *dArguments[1], static_cast<float>(tween) * static_cast<double>(TTickTime::m_tickTime), skip, false, 1.0f, false))
+#endif
 		IStandard->base.pIF->lpConsole->printf(TString("Couldn't find sequence %s to transition to", *dArguments[1]));
 
 	return true;
 }
-
-
-
 
 
 bool TConsoleCommandExecuteScript::Execute(const TArray<TString>& dArguments) // FUNCTION: SHH 0x10150c20 // FUNCTION: SHH360 0x8228d4f8
@@ -1691,7 +1691,7 @@ bool TConsoleCommandExecuteScript::Execute(const TArray<TString>& dArguments) //
 	return true;
 }
 
-bool TConsoleTransTarget::Execute(const TArray<TString>& dArguments) // FUNCTION: SHH 0x10150d80 // STUB: SHH360 0x8228d6a8
+bool TConsoleTransTarget::Execute(const TArray<TString>& dArguments) // FUNCTION: SHH 0x10150d80 // FUNCTION: SHH360 0x8228d6a8
 {
 	if (dArguments.Length() < 2)
 	{
@@ -1714,14 +1714,14 @@ bool TConsoleTransTarget::Execute(const TArray<TString>& dArguments) // FUNCTION
 	int tween = 0;
 	if (dArguments.Length() >= 3)
 		tween = dArguments[2].ToInt();
-
+#ifdef _XBOX
+	if (!pTarget->TriggerToSequence(NULL, *dArguments[1], static_cast<float>(tween) * TTickTime::m_tickTime, 0, false, 1.0f, false))
+#else
 	if (!pTarget->TriggerToSequence(NULL, *dArguments[1], static_cast<float>(tween) * static_cast<double>(TTickTime::m_tickTime), 0, false, 1.0f, false))
+#endif
 		IStandard->base.pIF->lpConsole->printf(TString("Couldn't find sequence %s to transition to", *dArguments[1]));
-
 	return true;
 }
-
-
 
 bool TConsoleCommandExecuteScriptTarget::Execute(const TArray<TString>& dArguments) // FUNCTION: SHH 0x10151010 // FUNCTION: SHH360 0x8228d940
 {

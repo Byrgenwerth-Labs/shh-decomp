@@ -550,7 +550,7 @@ int CompareActions(const EAIActionType* arg1, const EAIActionType* arg2) // FUNC
 
 
 
-int TAIAStarMapPlanner::GetNumAStarNeighbors(TAI* pAI, TAIAStarNodePlanner* pAStarNode) // FUNCTION: SHH 0x105e02c0 // STUB: SHH360 0x825bb570
+int TAIAStarMapPlanner::GetNumAStarNeighbors(TAI* pAI, TAIAStarNodePlanner* pAStarNode) // FUNCTION: SHH 0x105e02c0 // FUNCTION: SHH360 0x825bb570
 {
 
 	if (!pAStarNode)
@@ -585,22 +585,22 @@ int TAIAStarMapPlanner::GetNumAStarNeighbors(TAI* pAI, TAIAStarNodePlanner* pASt
 		eWSKey = (EAIWorldStatePropKey)iEffect;
 		pPropCur = pNode->m_worldStateCur.GetWSProp(eWSKey, m_pAI->GetHOBJECT());
 		pPropGoal = pNode->m_worldStateGoal.GetWSProp(eWSKey, m_pAI->GetHOBJECT());
-
-
-
-
-
-
+#ifdef _XBOX
+		if (pPropCur && pPropGoal && (pPropCur->m_hWSValue != pPropGoal->m_hWSValue || pPropCur->m_eWSType != pPropGoal->m_eWSType))
+#else
 		if (pPropCur && pPropGoal && (pPropCur->m_nWSValue != pPropGoal->m_nWSValue || pPropCur->m_eWSType != pPropGoal->m_eWSType))
+#endif
+
 		{
 			for (int iAction = 0; iAction < m_dEffectActions[eWSKey].Length(); ++iAction)
 			{
 				eAction = m_dEffectActions[eWSKey][iAction];
-
+#ifdef _XBOX
+				if (eAction == pAStarNode->m_AStarNodeID)
+#else
 				if (eAction == (EAIActionType)pAStarNode->m_AStarNodeID)
+#endif
 					continue;
-
-
 				if (!TAIMgr::GetActionMgr()->IsActionInAIActionSet(m_pAI, eAction, true))
 					continue;
 

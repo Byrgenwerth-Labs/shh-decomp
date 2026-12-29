@@ -669,7 +669,7 @@ template void TXMLPropertyFormatter::XML_ElementInstanceList<TFontCharacter, TFo
 template void TXMLPropertyTextStreamWriter::XML_ElementInstanceList<TFontCharacter, TFontCharacterSerializer>(TXMLPropertyFormatter&, TFontCharacterSerializer const&, TArray<TFontCharacter*>&, int);
 // FUNCTION: SHH 0x107e74e0 ??$XML_ElementInstanceList@UTFontCharacter@@UTFontCharacterSerializer@@@TXMLPropertyBinaryStreamWriter@@QAEXAAUTXMLPropertyFormatter@@ABUTFontCharacterSerializer@@AAU?$TArray@PAUTFontCharacter@@@@H@Z // FUNCTION: SHH360 0x8271b208
 template void TXMLPropertyBinaryStreamWriter::XML_ElementInstanceList<TFontCharacter, TFontCharacterSerializer>(TXMLPropertyFormatter&, TFontCharacterSerializer const&, TArray<TFontCharacter*>&, int);
-// FUNCTION: SHH 0x107e7600 ??$Res_DeserializeBinary@UTFont@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // STUB: SHH360 0x8271bb10
+// FUNCTION: SHH 0x107e7600 ??$Res_DeserializeBinary@UTFont@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // FUNCTION: SHH360 0x8271bb10
 template void* TXMLDataLoader::Res_DeserializeBinary<TFont>(TArchive&, int, TFileName const&, void*);
 // FUNCTION: SHH 0x107e7b10 ??$Res_DeserializeText@UTFont@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // STUB: SHH360 0x8271bee8
 template void* TXMLDataLoader::Res_DeserializeText<TFont>(TArchive&, int, TFileName const&, void*);
@@ -687,7 +687,7 @@ template bool TXMLPropertyArchiveHandler::XML_DeserializeText<TFont>(char const*
 template void TXMLPropertyFormatter::Deserialize<TFont>(char const*, TFont&, TXMLPropNodeLink const*);
 // FUNCTION: SHH 0x107e5b00 ??$XML_Deserialize@UTFont@@@TXMLDataLoader@@SA_NPBDAAUTFont@@ABUTFileName@@_N@Z // FUNCTION: SHH360 0x8271c008
 // FUNCTION: SHH 0x107e77a0 ??$XML_DeserializeDelegate@UTFont@@@TXMLDataLoader@@SA_NPBDAAUTFont@@ABUTFileName@@IP6APAXAAUTArchive@@H2PAX@Z@Z // FUNCTION: SHH360 0x82717d78
-// FUNCTION: SHH 0x107e7cd0 ??$XML_SerializeBinaryOnlyIfNeeded@UTFont@@@TXMLDataLoader@@SAXAAUTFont@@ABUTFileName@@I@Z // STUB: SHH360 0x8271bc10
+// FUNCTION: SHH 0x107e7cd0 ??$XML_SerializeBinaryOnlyIfNeeded@UTFont@@@TXMLDataLoader@@SAXAAUTFont@@ABUTFileName@@I@Z // FUNCTION: SHH360 0x8271bc10
 // FUNCTION: SHH 0x107e8040 ??4TFont@@QAEAAU0@ABU0@@Z
 // FUNCTION: SHH 0x107e4fd0 ?NextAndBreakStrip@TRndImmStreamAPI@@QAEXXZ // FUNCTION: SHH360 0x82717608
 

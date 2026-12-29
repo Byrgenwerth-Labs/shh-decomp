@@ -187,7 +187,7 @@ static bool gFirst = true;
 
 
 
-bool TWeatherGridExclusionSurface::Construct(TVector* pList, unsigned int nPoints) // FUNCTION: SHH 0x10f3ae00 // STUB: SHH360 0x82a32990
+bool TWeatherGridExclusionSurface::Construct(TVector* pList, unsigned int nPoints) // FUNCTION: SHH 0x10f3ae00 // FUNCTION: SHH360 0x82a32990
 {
 	if (!nPoints)
 		return false;
@@ -635,7 +635,7 @@ void TWeatherGrid::AddSurface(TVector* vertexList, unsigned int numVerts, unsign
 
 
 
-void* TWeatherGrid::TessilateTri(void* vList, unsigned int* nVectors) // FUNCTION: SHH 0x10f3c9e0 // STUB: SHH360 0x82a338e8
+void* TWeatherGrid::TessilateTri(void* vList, unsigned int* nVectors) // FUNCTION: SHH 0x10f3c9e0 // FUNCTION: SHH360 0x82a338e8
 {
 	WVectorList* list = reinterpret_cast<WVectorList*>(vList);
 	TVector t1; t1 = list->m_p;
@@ -668,7 +668,11 @@ void* TWeatherGrid::TessilateTri(void* vList, unsigned int* nVectors) // FUNCTIO
 	if (d1 <= d2 && d1 <= d3) { edge[0] = t1; edge[1] = t2; top = t3; maxLen = d1; }
 	else if (d2 <= d1 && d2 <= d3) { edge[0] = t1; edge[1] = t3; top = t2; maxLen = d2; }
 	else { edge[0] = t2; edge[1] = t3; top = t1; maxLen = d3; }
+#ifdef _XBOX
+	int nEdge = static_cast<int>(maxLen / 15.0f - 1.0f);
+#else
 	int nEdge = static_cast<int>(maxLen / 15.0 - 1.0);
+#endif
 	TVector* edgePoints = new TVector[nEdge + 2];
 	edgePoints[0] = edge[0];
 	edgePoints[1] = edge[1];
@@ -686,7 +690,11 @@ void* TWeatherGrid::TessilateTri(void* vList, unsigned int* nVectors) // FUNCTIO
 		}
 	}
 	unsigned int numEdgePoints = nEdge + 2;
+#ifdef _XBOX
+	unsigned int skip = 0;
+#else
 	int skip = 0;
+#endif
 	for (unsigned int i = 0; i < numEdgePoints; i++)
 	{
 		TVector dir = top - edgePoints[i];
@@ -700,25 +708,17 @@ void* TWeatherGrid::TessilateTri(void* vList, unsigned int* nVectors) // FUNCTIO
 				dist = 15;
 			else
 				dist = 0;
+#ifdef _XBOX
+			unsigned int done = 0;
+#else
 			int done = 0;
+#endif
 			for (unsigned int j = 0; j < static_cast<unsigned int>(nSteps) && !done; j++)
 			{
 				if (!skip)
 				{
 					TVector v = edgePoints[i] + dir * static_cast<float>(dist);
 					if (v.x < min.x || v.z < min.z)
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
@@ -774,7 +774,7 @@ void* TWeatherGrid::TessilateTri(void* vList, unsigned int* nVectors) // FUNCTIO
 
 
 
-bool TWeatherGridCeilingSurface::Construct(TVector* pList, unsigned int nPoints) // FUNCTION: SHH 0x10f3f6a0 // STUB: SHH360 0x82a31a10
+bool TWeatherGridCeilingSurface::Construct(TVector* pList, unsigned int nPoints) // FUNCTION: SHH 0x10f3f6a0 // FUNCTION: SHH360 0x82a31a10
 {
 	if (!pList || nPoints < 3)
 		return false;

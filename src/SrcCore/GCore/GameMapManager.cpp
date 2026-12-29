@@ -2111,11 +2111,11 @@ template void TArray<TSurfacePropsPreCacher::TBasePropertyGroupPreCache::THavokF
 template ILevelProperties* rtti_cast<ILevelProperties>(TRTTI*);
 
 // XML serialization template instances owned by GameMapManager.obj:
-// FUNCTION: SHH 0x101fae90 ??$Res_DeserializeBinary@UTSurfacePropsPreCacher@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // STUB: SHH360 0x82309c30
+// FUNCTION: SHH 0x101fae90 ??$Res_DeserializeBinary@UTSurfacePropsPreCacher@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // FUNCTION: SHH360 0x82309c30
 template void* TXMLDataLoader::Res_DeserializeBinary<TSurfacePropsPreCacher>(TArchive&, int, const TFileName&, void*);
-// FUNCTION: SHH 0x101fb8d0 ??$Res_DeserializeBinary@UTProjectilePreCacher@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // STUB: SHH360 0x8230c4a0
+// FUNCTION: SHH 0x101fb8d0 ??$Res_DeserializeBinary@UTProjectilePreCacher@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // FUNCTION: SHH360 0x8230c4a0
 template void* TXMLDataLoader::Res_DeserializeBinary<TProjectilePreCacher>(TArchive&, int, const TFileName&, void*);
-// FUNCTION: SHH 0x101fc310 ??$Res_DeserializeBinary@UTGameDecalsXMLPreCacher@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // STUB: SHH360 0x82309f40
+// FUNCTION: SHH 0x101fc310 ??$Res_DeserializeBinary@UTGameDecalsXMLPreCacher@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // FUNCTION: SHH360 0x82309f40
 template void* TXMLDataLoader::Res_DeserializeBinary<TGameDecalsXMLPreCacher>(TArchive&, int, const TFileName&, void*);
 // FUNCTION: SHH 0x101fdf70 ??$XML_DeserializeBinary@UTSurfacePropsPreCacher@@@TXMLPropertyArchiveHandler@@QAE_NAAUTSurfacePropsPreCacher@@AAUTArchive@@@Z // FUNCTION: SHH360 0x823093c8
 // FUNCTION: SHH 0x101fe300 ??$XML_SerializeBinary@UTSurfacePropsPreCacher@@@TXMLPropertyArchiveHandler@@QAE_NAAUTSurfacePropsPreCacher@@AAUTArchive@@@Z // FUNCTION: SHH360 0x82309550
@@ -2204,9 +2204,9 @@ template bool TXMLDataLoader::XML_Deserialize<TGameDecalsXMLPreCacher>(const cha
 
 
 
-// FUNCTION: SHH 0x101fb570 ??$XML_SerializeBinaryOnlyIfNeeded@UTSurfacePropsPreCacher@@@TXMLDataLoader@@SAXAAUTSurfacePropsPreCacher@@ABUTFileName@@I@Z // STUB: SHH360 0x82309d30
-// FUNCTION: SHH 0x101fbfb0 ??$XML_SerializeBinaryOnlyIfNeeded@UTProjectilePreCacher@@@TXMLDataLoader@@SAXAAUTProjectilePreCacher@@ABUTFileName@@I@Z // STUB: SHH360 0x8230c5a0
-// FUNCTION: SHH 0x101fc9f0 ??$XML_SerializeBinaryOnlyIfNeeded@UTGameDecalsXMLPreCacher@@@TXMLDataLoader@@SAXAAUTGameDecalsXMLPreCacher@@ABUTFileName@@I@Z // STUB: SHH360 0x8230a040
+// FUNCTION: SHH 0x101fb570 ??$XML_SerializeBinaryOnlyIfNeeded@UTSurfacePropsPreCacher@@@TXMLDataLoader@@SAXAAUTSurfacePropsPreCacher@@ABUTFileName@@I@Z // FUNCTION: SHH360 0x82309d30
+// FUNCTION: SHH 0x101fbfb0 ??$XML_SerializeBinaryOnlyIfNeeded@UTProjectilePreCacher@@@TXMLDataLoader@@SAXAAUTProjectilePreCacher@@ABUTFileName@@I@Z // FUNCTION: SHH360 0x8230c5a0
+// FUNCTION: SHH 0x101fc9f0 ??$XML_SerializeBinaryOnlyIfNeeded@UTGameDecalsXMLPreCacher@@@TXMLDataLoader@@SAXAAUTGameDecalsXMLPreCacher@@ABUTFileName@@I@Z // FUNCTION: SHH360 0x8230a040
 
 // Inline and compiler-generated functions emitted in this object.
 // FUNCTION: SHH360 0x822fc1f8 ?XML_IsReading@TXMLPropertyFormatter@@QBA_NXZ

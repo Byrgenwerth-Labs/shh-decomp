@@ -104,7 +104,7 @@ void TAIStateGoto::Uninitialize() // FUNCTION: SHH 0x106d5820 // FUNCTION: SHH36
 
 
 
-void TAIStateGoto::Update() // FUNCTION: SHH 0x106d58b0 // STUB: SHH360 0x82665ef8
+void TAIStateGoto::Update() // FUNCTION: SHH 0x106d58b0 // FUNCTION: SHH360 0x82665ef8
 {
 
 
@@ -182,11 +182,11 @@ void TAIStateGoto::Update() // FUNCTION: SHH 0x106d58b0 // STUB: SHH360 0x82665e
 							m_pAI->GetBrain()->Set_DestPos(vDynDestPos);
 						}
 					}
-
-
-
-
+#ifdef _XBOX
+					if (m_fNextTacticsCheckTime < TAITools::GetElapsedTime())
+#else
 					if (TAITools::GetElapsedTime() > m_fNextTacticsCheckTime)
+#endif
 					{
 						if (!pHint->IsTacticallyValid(m_pAI, 0, 0, TACTICS_Standard))
 						{
@@ -194,8 +194,11 @@ void TAIStateGoto::Update() // FUNCTION: SHH 0x106d58b0 // STUB: SHH360 0x82665e
 							m_pAI->GetBrain()->Set_NavStatus(NAV_Unset);
 							return;
 						}
-
+#ifdef _XBOX
+						m_fNextTacticsCheckTime = TAITools::GetElapsedTime() + 2.0f;
+#else
 						m_fNextTacticsCheckTime = TAITools::GetElapsedTime() + 2.0;
+#endif
 					}
 				}
 			}
@@ -204,9 +207,6 @@ void TAIStateGoto::Update() // FUNCTION: SHH 0x106d58b0 // STUB: SHH360 0x82665e
 		case NAV_Unset:
 			m_eStateStatus = STATESTATUS_Failed;
 			break;
-
-
-
 
 
 

@@ -113,9 +113,9 @@ static inline TEInterface* IEngine()
 #include "StdGlobalShell.h"
 TProfileSystem profileInfo;
 void (*TGame::EngineWarning)(TWarningCategory, const char*);
-
-
-
+#ifdef _XBOX
+#include <io.h>
+#endif
 
 
 
@@ -1307,72 +1307,72 @@ void TGame::Map_QueueReset() // FUNCTION: SHH 0x101c00e0 // FUNCTION: SHH360 0x8
 	TGO::Map_QueryName(mapName);
 	TGO::Map_Set(TParamsMapSet(*mapName, -1));
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 // TGame::Map_QueueChange
-void TGame::Map_QueueChange(const char* szName) // FUNCTION: SHH 0x101c0170 // STUB: SHH360 0x822f8970
+void TGame::Map_QueueChange(const char* szName) // FUNCTION: SHH 0x101c0170 // FUNCTION: SHH360 0x822f8970
 {
+#ifdef _XBOX
 	ASSERT(StrLen( szName ) < sizeof( m_szPendingMapChange ));
+#else
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	ASSERT(StrLen( szName ) < sizeof( m_szPendingMapChange ));
+#endif
 	StrCpy(m_szPendingMapChange, szName);
 	m_bPendingMapChange = true;
-
 
 	if (m_bFirstLoad || _UI::ILoadingScreenManager::LoadingScreen_IsGameLoading())
 	{
@@ -1818,7 +1818,7 @@ void TGame::UniversalInput() // FUNCTION: SHH 0x101c1610 // FUNCTION: SHH360 0x8
 
 
 
-void TGame::FrameUpdate_Input(float elapsed, bool isActive) // FUNCTION: SHH 0x101c19d0 // STUB: SHH360 0x822f0be0
+void TGame::FrameUpdate_Input(float elapsed, bool isActive) // FUNCTION: SHH 0x101c19d0 // STUB: SHH360 0x822f0be0 // The Xbox compiler inlines TVector::Normalize in the camera search.
 {
 	if (!m_pSelectedPlayer)
 	{
@@ -2022,11 +2022,8 @@ void TGame::FrameUpdate_Input(float elapsed, bool isActive) // FUNCTION: SHH 0x1
 				TMatrix4 matrix = TGO::GetCamera()->Mtx_GetWorld();
 				float fov = IStandard->base.pIF->pDynamicParams->fov;
 				ICharacter* relative = NULL;
-
-
 				if (L_HoldingShift())
 				{
-
 					TArray<ICharacter*> dCharacter;
 					TGO::List_GetNearObject((TArray<IObject*>&)dCharacter, TProximity(), ICharacter::GetClassScriptDef(), true, 0xffffffff, false);
 					TGO::List_SortByDistance((TArray<IObject*>&)dCharacter, matrix.rl);
@@ -2040,7 +2037,11 @@ void TGame::FrameUpdate_Input(float elapsed, bool isActive) // FUNCTION: SHH 0x1
 						float angle = offset ^ matrix.rz;
 						if (angle > 0.0f)
 						{
+#ifdef _XBOX
+							float score = dist + MACos(angle) * 114.59156f;
+#else
 							float score = dist + acos(MathMin(MathMax(angle, -1.0f), 1.0f)) * 114.59156f;
+#endif
 							if (score < bestScore)
 							{
 								relative = dCharacter.At(i);
@@ -2049,7 +2050,6 @@ void TGame::FrameUpdate_Input(float elapsed, bool isActive) // FUNCTION: SHH 0x1
 						}
 					}
 				}
-
 				if (relative)
 				{
 					TMatrix4 hm, inverse;
@@ -2425,23 +2425,23 @@ void TGame::FrameUpdate_Input(float elapsed, bool isActive) // FUNCTION: SHH 0x1
 
 }
 
-bool BootToLauncher() // FUNCTION: SHH 0x101c6f10 // Verify the PC launcher branch. // STUB: SHH360 0x822daea8
+bool BootToLauncher() // FUNCTION: SHH 0x101c6f10 // FUNCTION: SHH360 0x822daea8
 {
+#ifdef _XBOX
+	_finddata_t info;
+	intptr_t handle = _findfirst("D:\\Launcher*.xex", &info);
+	if (handle != -1)
+	{
+		char szBuf[100];
+		sprintf(szBuf, "D:\\%s", info.name);
+		_findclose(handle);
+		XLaunchNewImage(szBuf, 0);
+	}
+	XLaunchNewImage("", 0);
+#else
 	return false;
+#endif
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
@@ -2912,19 +2912,19 @@ bool TGame::ExecFrame(float& elapsed, bool isActive) // FUNCTION: SHH 0x101c7230
 }
 
 // TGame::EndFrame
-void TGame::EndFrame(bool swap, bool vsync) // FUNCTION: SHH 0x101c8380 // STUB: SHH360 0x822db128
+void TGame::EndFrame(bool swap, bool vsync) // FUNCTION: SHH 0x101c8380 // FUNCTION: SHH360 0x822db128
 {
+#ifdef _XBOX
+	IEngine()->Console()->GetActive(); // The console query survives even though its return value is unused.
 
-
-
-
-
-
-
-
-
-
-
+	if (fpslimit_start)
+	{
+		float elapsed = TTimerManager::GetClocksDeltaAndConvertMs(fpslimit_start);
+		while (elapsed < 1000.0f / 30.0f && elapsed >= 0.0f)
+			elapsed = TTimerManager::GetClocksDeltaAndConvertMs(fpslimit_start);
+	}
+	fpslimit_start = TTimerManager::GetClocks();
+#endif
 
 
 
@@ -3705,7 +3705,7 @@ int TGame::GetPlayerInputStreamBinding() // FUNCTION: SHH 0x101cb440 // Verify t
 
 
 
-float TGame::GetRandomNormalizedFloat() // FUNCTION: SHH 0x101cb480 // Verify the retail function-local seed referent. // STUB: SHH360 0x822db408
+float TGame::GetRandomNormalizedFloat() // FUNCTION: SHH 0x101cb480 // FUNCTION: SHH360 0x822db408
 {
 	static int seed = 127;
 
@@ -3716,13 +3716,13 @@ float TGame::GetRandomNormalizedFloat() // FUNCTION: SHH 0x101cb480 // Verify th
 	seed >>= 16;
 	seed &= 0x7fff;
 
+#ifdef _XBOX
+	float value = static_cast<float>(seed) / 32767.0f;
+#else
 	float value = static_cast<float>(seed) / 32767.0;
+#endif
 	return value;
 }
-
-
-
-
 
 
 
@@ -6273,7 +6273,7 @@ template void ResourceFree_MeshProperties<TMeshCapsuleInfo>(void*);
 // FUNCTION: SHH 0x101e42f0 ??$ResourceSerialize_MeshProperties@UTMeshCapsuleInfo@@$0BH@@@YAPAXAAUTArchive@@HABUTFileName@@PAX@Z // FUNCTION: SHH360 0x822f3830
 // FUNCTION: SHH 0x101e47f0 ??$ResourceSerialize_MeshProperties@UTMeshAttachmentInfo@@$0CK@@@YAPAXAAUTArchive@@HABUTFileName@@PAX@Z // FUNCTION: SHH360 0x822f3988
 // FUNCTION: SHH 0x101e49e0 ??$ResourceSerialize_MeshProperties@UTMeshCapsuleInfo@@$0CL@@@YAPAXAAUTArchive@@HABUTFileName@@PAX@Z // FUNCTION: SHH360 0x822f3ae0
-// FUNCTION: SHH 0x101e7880 ??$Res_DeserializeBinary@UTSpecialFXXMLPreCacher@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // STUB: SHH360 0x822fa458
+// FUNCTION: SHH 0x101e7880 ??$Res_DeserializeBinary@UTSpecialFXXMLPreCacher@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // FUNCTION: SHH360 0x822fa458
 template void* TXMLDataLoader::Res_DeserializeBinary<TSpecialFXXMLPreCacher>(TArchive&, int, const TFileName&, void*);
 // FUNCTION: SHH 0x101e8650 ??$XML_DeserializeBinary@UTMeshAttachmentInfo@@@TXMLPropertyArchiveHandler@@QAE_NAAUTMeshAttachmentInfo@@AAUTArchive@@@Z // FUNCTION: SHH360 0x822f04b0
 template bool TXMLPropertyArchiveHandler::XML_DeserializeBinary<TMeshAttachmentInfo>(TMeshAttachmentInfo&, TArchive&);
@@ -6336,9 +6336,9 @@ template bool TXMLPropertyArchiveHandler::XML_DeserializeText<TSpecialFXXMLPreCa
 // FUNCTION: SHH 0x101e67c0 ??$XML_DeserializeFromResource@UTMeshAttachmentInfo@@@TXMLDataLoader@@SA_NPBDAAUTMeshAttachmentInfo@@AAUTArchive@@HABUTFileName@@I_N@Z // FUNCTION: SHH360 0x822f29c0
 // FUNCTION: SHH 0x101e7020 ??$XML_DeserializeFromResource@UTMeshCapsuleInfo@@@TXMLDataLoader@@SA_NPBDAAUTMeshCapsuleInfo@@AAUTArchive@@HABUTFileName@@I_N@Z // FUNCTION: SHH360 0x822f2e90
 // FUNCTION: SHH 0x101e7a30 ??$XML_DeserializeDelegate@UTSpecialFXXMLPreCacher@@@TXMLDataLoader@@SA_NPBDAAUTSpecialFXXMLPreCacher@@ABUTFileName@@IP6APAXAAUTArchive@@H2PAX@Z@Z // FUNCTION: SHH360 0x822de378
-// FUNCTION: SHH 0x101e7f50 ??$XML_SerializeBinaryOnlyIfNeeded@UTSpecialFXXMLPreCacher@@@TXMLDataLoader@@SAXAAUTSpecialFXXMLPreCacher@@ABUTFileName@@I@Z // STUB: SHH360 0x822fa558
-// FUNCTION: SHH 0x101e89d0 ??$XML_SerializeBinaryOnlyIfNeeded@UTMeshAttachmentInfo@@@TXMLDataLoader@@SAXAAUTMeshAttachmentInfo@@ABUTFileName@@I@Z // STUB: SHH360 0x822f0638
-// FUNCTION: SHH 0x101e90c0 ??$XML_SerializeBinaryOnlyIfNeeded@UTMeshCapsuleInfo@@@TXMLDataLoader@@SAXAAUTMeshCapsuleInfo@@ABUTFileName@@I@Z // STUB: SHH360 0x822f09d0
+// FUNCTION: SHH 0x101e7f50 ??$XML_SerializeBinaryOnlyIfNeeded@UTSpecialFXXMLPreCacher@@@TXMLDataLoader@@SAXAAUTSpecialFXXMLPreCacher@@ABUTFileName@@I@Z // FUNCTION: SHH360 0x822fa558
+// FUNCTION: SHH 0x101e89d0 ??$XML_SerializeBinaryOnlyIfNeeded@UTMeshAttachmentInfo@@@TXMLDataLoader@@SAXAAUTMeshAttachmentInfo@@ABUTFileName@@I@Z // FUNCTION: SHH360 0x822f0638
+// FUNCTION: SHH 0x101e90c0 ??$XML_SerializeBinaryOnlyIfNeeded@UTMeshCapsuleInfo@@@TXMLDataLoader@@SAXAAUTMeshCapsuleInfo@@ABUTFileName@@I@Z // FUNCTION: SHH360 0x822f09d0
 // FUNCTION: SHH 0x101dde80 ??1TGameStatus@@QAE@XZ // FUNCTION: SHH360 0x822da5d8
 // FUNCTION: SHH 0x101ddea0 ?GetInstance@TGameNetDebugServer@@SAPAU1@XZ // FUNCTION: SHH360 0x822da378
 // FUNCTION: SHH 0x101e1eb0 ?IsResourceValid@?$TResource@UTRndModel@@@@QBE_NXZ // FUNCTION: SHH360 0x822e3f28

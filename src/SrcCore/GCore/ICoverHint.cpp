@@ -15,7 +15,7 @@
 #include "AIWorkingMemory.h"
 #include "AITools.h"
 #include "AITarget.h"
-#include "StdTimer.h"
+#include "GCoreTimers.h"
 
 
 
@@ -194,7 +194,7 @@ void ICoverHint::XML_Serialize(InstanceTemplates::TXMLPropertyTemplate& t) // FU
 
 
 
-bool ICoverHint::IsTacticallyValid(TAI* pAI, const THintUsageRequest* pRequest, THintUsageResponse* pResponse, EAITacticsStrictnessLevel eStrictness) // FUNCTION: SHH 0x106c1c30 // STUB: SHH360 0x82658a38
+bool ICoverHint::IsTacticallyValid(TAI* pAI, const THintUsageRequest* pRequest, THintUsageResponse* pResponse, EAITacticsStrictnessLevel eStrictness) // FUNCTION: SHH 0x106c1c30 // FUNCTION: SHH360 0x82658a38
 {
 	if (!pAI)
 		return false;
@@ -335,22 +335,16 @@ bool ICoverHint::IsTacticallyValid(TAI* pAI, const THintUsageRequest* pRequest, 
 
 		nUseFlags = pResponse->m_coverFlags;
 	}
-
-
-
-
-
-
-
-
 	if (pAI->GetBrain()->Get_TargetType() == TARGET_Character && eStrictness == TACTICS_Strict)
-
-
 	{
 		bool bCheckVis = true;
 		TVector vVisibleFromPos;
 		TVector vHintRight = Mtx_GetWorld().rx;
+#ifdef _XBOX
+		float fHalfWidth = m_fWidth * 0.5f;
+#else
 		float fHalfWidth = m_fWidth * 0.5;
+#endif
 
 		if (bFavorCenter || (!bFavorCenter && !bFavorLeft && !bFavorRight))
 		{
@@ -360,14 +354,20 @@ bool ICoverHint::IsTacticallyValid(TAI* pAI, const THintUsageRequest* pRequest, 
 		}
 		else if (bFavorLeft)
 		{
+#ifdef _XBOX
+			vVisibleFromPos = vTestPos - vHintRight * (fHalfWidth + 18.0f);
+#else
 			vVisibleFromPos = vTestPos - vHintRight * (fHalfWidth + 18.0);
+#endif
 		}
 		else if (bFavorRight)
 		{
+#ifdef _XBOX
+			vVisibleFromPos = vTestPos + vHintRight * (fHalfWidth + 18.0f);
+#else
 			vVisibleFromPos = vTestPos + vHintRight * (fHalfWidth + 18.0);
+#endif
 		}
-
-
 		if (bCheckVis)
 		{
 
@@ -377,17 +377,17 @@ bool ICoverHint::IsTacticallyValid(TAI* pAI, const THintUsageRequest* pRequest, 
 				m_fLastVisTestTime = TAITools::GetElapsedTime();
 
 				TCollision coll;
-				TTimerManager::PushTimer(__FILE__, __LINE__, "_HintVisTest");
+				GCORE_PUSH_TIMER("_HintVisTest");
 
 				if (TGO::TestCollision_LineTrace(coll, vVisibleFromPos, pAI->GetTarget()->GetVisiblePosition(), 0.0f, 0x20000c, 0, 0))
 				{
-					TTimerManager::PopTimer(__FILE__, __LINE__);
+					GCORE_POP_TIMER();
 					m_bLastVisTestResult = false;
 					return false;
 				}
 
 				m_bLastVisTestResult = true;
-				TTimerManager::PopTimer(__FILE__, __LINE__);
+				GCORE_POP_TIMER();
 			}
 
 			else

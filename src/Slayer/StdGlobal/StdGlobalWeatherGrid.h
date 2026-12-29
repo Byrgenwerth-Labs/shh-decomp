@@ -132,16 +132,18 @@ struct TWeatherGridExclusionSurfaceList {
 	TWeatherGridExclusionSurfaceList(TWeatherGridExclusionSurface& s); // stdglobalweathergrid.cpp:159
 	static void Clear(TWeatherGridExclusionSurfaceList* list); // stdglobalweathergrid.cpp:167
 }; // sizeof 0x34
-
-
-inline void TWeatherGridArea::Construct(const TVector2& min, const TVector2& max) // FUNCTION: SHH 0x10f3e440 // STUB: SHH360 0x82a31800
+inline void TWeatherGridArea::Construct(const TVector2& min, const TVector2& max) // FUNCTION: SHH 0x10f3e440 // FUNCTION: SHH360 0x82a31800
 {
+#ifdef _XBOX
+	m_radiusw = (max.x - min.x) / 2.0f;
+	m_radiush = (max.y - min.y) / 2.0f;
+#else
 	m_radiusw = (max.x - min.x) / 2.0;
 	m_radiush = (max.y - min.y) / 2.0;
+#endif
 	m_center.x = min.x + m_radiusw;
 	m_center.y = min.y + m_radiush;
 }
-
 inline void TWeatherGridTreeNodes::RemoveEmptyNode() // FUNCTION: SHH 0x10f3e500 // FUNCTION: SHH360 0x82a32208
 {
 	for (unsigned int i = 0; i < 4; i++)
@@ -158,7 +160,6 @@ inline void TWeatherGridTreeNodes::RemoveEmptyNode() // FUNCTION: SHH 0x10f3e500
 		}
 	}
 }
-
 inline bool TWeatherGridTreeNodes::IsEmpty() // FUNCTION: SHH 0x10f3e5c0 // FUNCTION: SHH360 0x82a31e40
 {
 	if (m_nPoints || m_nExclusionSurface || m_nCeilingSurface)
@@ -167,7 +168,6 @@ inline bool TWeatherGridTreeNodes::IsEmpty() // FUNCTION: SHH 0x10f3e5c0 // FUNC
 		return false;
 	return true;
 }
-
 inline void TWeatherGridTreeNodes::Destroy() // FUNCTION: SHH 0x10f3e630 // FUNCTION: SHH360 0x82a31e98
 {
 	for (unsigned int i = 0; i < 4; i++)
@@ -255,7 +255,7 @@ inline TWeatherGridTreeNodes::TWeatherGridTreeNodes() // FUNCTION: SHH 0x10f3ef2
 		m_Nodes[i] = 0;
 }
 
-inline void TWeatherGridTreeNodes::Construct(TVector2& min, TVector2& max) // FUNCTION: SHH 0x10f3f010 // STUB: SHH360 0x82a31f40
+inline void TWeatherGridTreeNodes::Construct(TVector2& min, TVector2& max) // FUNCTION: SHH 0x10f3f010 // FUNCTION: SHH360 0x82a31f40
 {
 	m_bounds.Construct(min, max);
 	unsigned int maxSize = static_cast<unsigned int>((m_bounds.m_radiusw > m_bounds.m_radiush) ? m_bounds.m_radiusw : m_bounds.m_radiush);

@@ -2,6 +2,7 @@
 // include-x360: ..\..
 #ifdef _XBOX
 #include <Slayer\standard\StdBitField.h>
+#include <Slayer\standard\StdPack.h>
 #endif
 // include: c:\slayer\pc
 #include <slayer\stdglobal\StdGlobalResource.h>
@@ -60,7 +61,6 @@ static inline TEInterface* IEngine() { return IStandard->base.pIF; }
 #ifdef _XBOX
 #include "StdBitField.h"
 #endif
-
 
 
 

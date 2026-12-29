@@ -9,7 +9,7 @@
 #include "StdMem_util.h"
 #include "TGCoreInterface.h"
 #include "StdMemory.h"
-#include "StdTimer.h"
+#include "GCoreTimers.h"
 #include "GObjects/GO.h"
 #include "GObjects/ICharacter.h"
 #include "GObjects/CharScriptImplement.h"
@@ -277,14 +277,12 @@ void TGameInterface::DrawStatusBar(const char* label, int position, float curren
 	float scale = TRndFont::GetDesiredScaleX(NULL, 8);
 #ifdef _XBOX
 	TRndFont::DrawASCIIString(rect.x + rect.width + 10.0f, rect.y + (rect.height - 16.0f) / 2.0f, label, TColor(color.text), scale, scale, -1, -1);
-
 	rect.x += 2.0f;
 	rect.y += 2.0f;
 	rect.width -= 4.0f;
 	rect.height -= 4.0f;
 #else
 	TRndFont::DrawASCIIString(rect.x + rect.width + 10.0, rect.y + (rect.height - 16.0f) / 2.0f, label, TColor(color.text), scale, scale, -1, -1);
-
 	rect.x += 2.0;
 	rect.y += 2.0;
 	rect.width -= 4.0;
@@ -296,8 +294,7 @@ void TGameInterface::DrawStatusBar(const char* label, int position, float curren
 	rect.width = static_cast<float>(static_cast<int>(rect.width * percent));
 	TRnd2DPrim::Rectangle(rect, true, TColor((percent <= 0.2f) ? color.inner[1] : color.inner[0]), true, 0.0f, false, -1);
 }
-
-void TGameInterface::DrawOverlayInfo() // FUNCTION: SHH 0x1020b4c0 // STUB: SHH360 0x823148e8
+void TGameInterface::DrawOverlayInfo() // FUNCTION: SHH 0x1020b4c0 // FUNCTION: SHH360 0x823148e8
 {
 	int nScenePoly;
 	TOverlay overlay;
@@ -310,7 +307,11 @@ void TGameInterface::DrawOverlayInfo() // FUNCTION: SHH 0x1020b4c0 // STUB: SHH3
 	{
 		float total = static_cast<float>(profileInfo.texture.totalMemTextureUnit[i] << 20);
 		if (total != 0.0)
+#ifdef _XBOX
+			textureRatio[i] = static_cast<float>(profileInfo.texture.frameMemTextureUnit[i]) / total;
+#else
 			textureRatio[i] = static_cast<float>(static_cast<double>(static_cast<float>(profileInfo.texture.frameMemTextureUnit[i])) / static_cast<double>(total));
+#endif
 		else
 			textureRatio[i] = 0.0f;
 	}
@@ -323,14 +324,13 @@ void TGameInterface::DrawOverlayInfo() // FUNCTION: SHH 0x1020b4c0 // STUB: SHH3
 		DrawOverlay_Misc(false, TRGBA(1.0f, 1.0f, 0.0f, 0.0f), overlay);
 	}
 }
-void TGameInterface::BeginFrame(float elapsed) // FUNCTION: SHH 0x1020b6e0 // STUB: SHH360 0x823138e0
+void TGameInterface::BeginFrame(float elapsed) // FUNCTION: SHH 0x1020b6e0 // FUNCTION: SHH360 0x823138e0
 {
 	TMessage* pPrev;
 	TMessage* pMsg;
 	TMessage* pNextMessage;
 	if (elapsed > 0.5)
 		elapsed = 0.5f;
-
 	if (elapsed != 0.0)
 	{
 		pPrev = NULL;
@@ -353,11 +353,9 @@ void TGameInterface::BeginFrame(float elapsed) // FUNCTION: SHH 0x1020b6e0 // ST
 				pMsg = pMsg->pNext;
 			}
 		}
-
 		DeleteList(pImmediate);
 	}
 	float trueElapsed = TGO::Time_GetTrueElapsed();
-
 	if (clocksAtLastFrame)
 	{
 		float fullElapsed = TTimerManager::GetClocksDeltaAndConvertMs(clocksAtLastFrame) * 0.001f;
@@ -367,10 +365,8 @@ void TGameInterface::BeginFrame(float elapsed) // FUNCTION: SHH 0x1020b6e0 // ST
 		if (frameQueueCount > frameQueueMax)
 			frameQueueMax = frameQueueCount;
 		frameQueueCount &= 15;
-
 		timerElapseFrameCount++;
 		frameQueueDisplayElapse += fullElapsed;
-
 		static int s_frameCount = 0;
 		if (frameQueueDisplayElapse >= 0.5 || ++s_frameCount > 60)
 		{
@@ -386,17 +382,25 @@ void TGameInterface::BeginFrame(float elapsed) // FUNCTION: SHH 0x1020b6e0 // ST
 				totalTime += frameQueue_Full[idx];
 				if (frameQueue_Full[idx] != 0.0)
 				{
+#ifdef _XBOX
+					frameQueueDisplay_Full += 1.0f / frameQueue_Full[idx];
+					frameQueueDisplay_Novsync += 1.0f / frameQueue_Novsync[idx];
+#else
 					frameQueueDisplay_Full += 1.0 / frameQueue_Full[idx];
 					frameQueueDisplay_Novsync += 1.0 / frameQueue_Novsync[idx];
+#endif
 					numFrames++;
 					if (totalTime >= 2.0)
 						break;
 				}
 			}
-
 			if (numFrames)
 			{
+#ifdef _XBOX
+				float inv = 1.0f / static_cast<float>(numFrames);
+#else
 				float inv = 1.0 / static_cast<float>(numFrames);
+#endif
 				frameQueueDisplay_Full *= inv;
 				frameQueueDisplay_Novsync *= inv;
 			}
@@ -405,7 +409,6 @@ void TGameInterface::BeginFrame(float elapsed) // FUNCTION: SHH 0x1020b6e0 // ST
 				frameQueueDisplay_Full = 0.0f;
 				frameQueueDisplay_Novsync = 0.0f;
 			}
-
 			frameQueueDisplayElapse = 0.0f;
 			timerElapseFrameDisplay = timerElapseFrameCount;
 			timerElapseFrameCount = 0;
@@ -413,20 +416,17 @@ void TGameInterface::BeginFrame(float elapsed) // FUNCTION: SHH 0x1020b6e0 // ST
 	}
 
 	clocksAtLastFrame = TTimerManager::GetClocks();
-
 	if (elapsed != 0.0 || IStandard->base.pIF->pDynamicParams->timerUpdateWhileFrozen)
 	{
 
 
-
-
 		TTimerManager::PushGroup(__FILE__, __LINE__, TIMERCAT_DEBUG);
-		TTimerManager::PushTimer(__FILE__, __LINE__, "ResetProfilers");
+		GCORE_PUSH_TIMER("ResetProfilers");
 
 		TTimerManager::Update(-1);
 
 
-		TTimerManager::PopTimer(__FILE__, __LINE__);
+		GCORE_POP_TIMER();
 		TTimerManager::PopGroup(TIMERCAT_DEBUG);
 	}
 

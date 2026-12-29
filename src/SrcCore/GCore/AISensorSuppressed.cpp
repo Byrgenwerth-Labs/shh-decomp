@@ -158,7 +158,7 @@ bool TAISensorSuppressed::IsSuppressorMyAlly(unsigned int hSuppressor) // FUNCTI
 
 
 
-TAIWMFact* TAISensorSuppressed::CreateWorkingMemoryFact(TAIStimulusRecord* pStimRecord) // FUNCTION: SHH 0x10694580 // STUB: SHH360 0x8263bf48
+TAIWMFact* TAISensorSuppressed::CreateWorkingMemoryFact(TAIStimulusRecord* pStimRecord) // FUNCTION: SHH 0x10694580 // FUNCTION: SHH360 0x8263bf48
 {
 
 
@@ -227,12 +227,12 @@ TAIWMFact* TAISensorSuppressed::CreateWorkingMemoryFact(TAIStimulusRecord* pStim
 		pFactDodge->SetTargetObject(pStimRecord->m_hStimulusTarget, 1.0f);
 		pFactDodge->SetStimulus(pStimRecord->m_eStimulusType, pStimRecord->m_stimulusID, 1.0f);
 	}
-
-
-
-
 	TAIWorldStateProperty* pPropHint = m_pAI->GetWorldState()->GetWSProp(WSK_UsingNode);
+#ifdef _XBOX
+	if (!pPropHint || !pPropHint->m_nWSValue)
+#else
 	if (!pPropHint || !pPropHint->m_hWSValue)
+#endif
 	{
 		TAIWMFact factCoverQuery;
 		factCoverQuery.SetFactType(FACT_Desire, 1.0f);
