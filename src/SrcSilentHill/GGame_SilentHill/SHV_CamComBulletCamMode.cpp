@@ -18,7 +18,7 @@ bool TCamComBulletCamMode::s_bIsActive;
 #include "ILetterBox.h"
 #include "SHV_IAlex.h"
 #include "StdColor.h"
-
+#include "GCoreReal.h"
 TCamComBulletCamMode::TCamComBulletCamMode() : m_interpTime(10.0f), m_state(BCS_UNINITIALIZED), m_minDistForBulletCamSq(200.0f * 200.0f), m_deathLingerTime(10.0f) // FUNCTION: SHH 0x10d00f80 // FUNCTION: SHH360 0x82a5dca8
 {
 }
@@ -221,7 +221,7 @@ void TCamComBulletCamMode::Setup(const char* pGoBackToCamera, int dyingCharacter
 
 
 
-void TCamComBulletCamMode::ModifyCameraData(TCamData& modified, TControlInput& input, bool firstTime) // FUNCTION: SHH 0x10d01c80 // STUB: SHH360 0x82a5d700
+void TCamComBulletCamMode::ModifyCameraData(TCamData& modified, TControlInput& input, bool firstTime) // FUNCTION: SHH 0x10d01c80 // FUNCTION: SHH360 0x82a5d700
 {	if (firstTime)
 	{
 		m_OriginalModified = modified;
@@ -270,7 +270,7 @@ void TCamComBulletCamMode::ModifyCameraData(TCamData& modified, TControlInput& i
 		break;
 	case BCS_DONE:
 		{
-			if (m_lingerCountdown < -5.0)
+			if (m_lingerCountdown < -GCORE_REAL(5.0))
 			{
 				TGO::GetCameraManager()->UnTriggerDefaultCamera("BulletCam");
 				TGO::GetCameraManager()->TriggerDefaultCamera(m_pGoBackToCamera, false, true);
@@ -281,7 +281,7 @@ void TCamComBulletCamMode::ModifyCameraData(TCamData& modified, TControlInput& i
 			}
 			else
 			{
-				m_lingerCountdown -= 1.0;
+				m_lingerCountdown -= GCORE_REAL(1.0);
 			}
 		}
 		break;

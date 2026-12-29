@@ -2599,7 +2599,7 @@ void TCameraUtility::ManageFadingObjects(float elapsed) // FUNCTION: SHH 0x1047c
 #include "IMesh.h"
 #include "../../../Slayer/StdGlobal/EGInterface.h"
 #include "../../../Slayer/StdGlobal/StdGlobalParams.h"
-bool TCameraUtility::TraceLineFadeObjects(float elapsed, const TVector& _focus, const TVector& _target, float radius) // FUNCTION: SHH 0x1047c300 // STUB: SHH360 0x824cd738
+bool TCameraUtility::TraceLineFadeObjects(float elapsed, const TVector& _focus, const TVector& _target, float radius) // FUNCTION: SHH 0x1047c300 // FUNCTION: SHH360 0x824cd738
 {
 	static TArray<IObject*> dIgnore;
 
@@ -2671,14 +2671,22 @@ bool TCameraUtility::TraceLineFadeObjects(float elapsed, const TVector& _focus, 
 			if (pCharacter)
 			{
 
+#ifdef _XBOX
+				if (pCharacter != pGrappler && pHitObj != pPlayer && pCharacter->inputId == -1)
+#else
 				if (pCharacter != pGrappler && pHitObj != pPlayer && pCharacter->inputId >= 4)
+#endif
 				{
 
 					float dist2DSquared = (pCharacter->Mtx_GetPosition() - target).LengthHorizSquared();
 					if (dist2DSquared < playerDist2DSquared)
 					{
 
+#ifdef _XBOX
+						if (CollisionInfo.t < (1.0f + (45.0f - IStandard->base.pIF->pDynamicParams->fov) * 0.005f) * (pCharacter->GetDefaultHeight() / playerDefaultHeight) * 0.68f)
+#else
 						if (pCharacter->GetDefaultHeight() / playerDefaultHeight * 0.68f * (1.0f + (45.0f - IStandard->base.pIF->pDynamicParams->fov) * 0.005f) > CollisionInfo.t)
+#endif
 							AddFadingObject(elapsed, pCharacter, 0.4f);
 					}
 				}
@@ -2701,14 +2709,6 @@ bool TCameraUtility::TraceLineFadeObjects(float elapsed, const TVector& _focus, 
 
 	return bHitOccluder;
 }
-
-
-
-
-
-
-
-
 
 
 

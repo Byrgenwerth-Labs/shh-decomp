@@ -227,7 +227,7 @@ bool TTargetFinder::AddBreakableProspect(IObject* pObject, TGTargeterTransform& 
 
 }
 
-bool TTargetFinder::AddPickupProspect(IObject* pObject, TGTargetProspect& prospect, TArray<TGTargetProspect>& prospectList) // FUNCTION: SHH 0x106eaa20 // STUB: SHH360 0x826742e0
+bool TTargetFinder::AddPickupProspect(IObject* pObject, TGTargetProspect& prospect, TArray<TGTargetProspect>& prospectList) // FUNCTION: SHH 0x106eaa20 // FUNCTION: SHH360 0x826742e0
 {
 	IPickup* pPickup = rtti_cast<IPickup>(pObject);
 	if (pPickup && (!m_pMe->AI() || pPickup->CanAIPickup()))
@@ -244,14 +244,14 @@ bool TTargetFinder::AddPickupProspect(IObject* pObject, TGTargetProspect& prospe
 		if (xzDistSq < 2025.0)
 		{
 			float yDiff = targetPos.y - match.y;
-			if (yDiff > -1.0 && yDiff < 74.0)
+			if (yDiff > -GCORE_REAL(1.0) && yDiff < 74.0)
 			{
 				prospectList.Add(prospect);
 				return true;
 			}
 		}
 
-		targetPos.y += 3.0;
+		targetPos.y += GCORE_REAL(3.0);
 
 
 
@@ -269,7 +269,7 @@ bool TTargetFinder::AddPickupProspect(IObject* pObject, TGTargetProspect& prospe
 
 
 
-		match.y += 40.0;
+		match.y += GCORE_REAL(40.0);
 		ASSERTMSG((match).ValidNumbers(), TErrorString("Invalid Vector: %.2f, %.2f, %.2f - Line %i - %s", match.x, match.y, match.z, __LINE__, __FILE__));
 
 		physics::tests::TWorldTraceOutput info;

@@ -831,7 +831,7 @@ void ICharacter::Tick(const TGTickParams& params) // FUNCTION: SHH 0x105807f0 //
 }
 
 
-void ICharacter::HandleCharacterBumping(float deltaTime) // FUNCTION: SHH 0x10582290 // STUB: SHH360 0x825775d0
+void ICharacter::HandleCharacterBumping(float deltaTime) // FUNCTION: SHH 0x10582290 // FUNCTION: SHH360 0x825775d0
 {	if (m_dBumpList.Length() == 0)
 		return;
 

@@ -62,10 +62,10 @@ const char* pSoundDesc[] =
 
 
 
-TWaterProcess::TWaterProcess() : pWaterSurface(0), pSafeExit(0), pNPCTeleport(0), m_destroyNPCs(false) // FUNCTION: SHH 0x1037e660 // STUB: SHH360 0x82422db0
+TWaterProcess::TWaterProcess() : pWaterSurface(0), pSafeExit(0), pNPCTeleport(0), m_destroyNPCs(false) // FUNCTION: SHH 0x1037e660 // FUNCTION: SHH360 0x82422db0
 {
 }
-void TWaterProcess::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x1037e700 // STUB: SHH360 0x82423800
+void TWaterProcess::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x1037e700 // FUNCTION: SHH360 0x82423800
 {
 	pScriptDef->Prop_AddInstPtr("Water surface", pWaterSurface, 0)->SetHelpText("This should be a brush, and if it is a water brush it will receive splash events");
 	pScriptDef->Prop_AddInstPtr("NPC teleport", pNPCTeleport, 0);
@@ -83,7 +83,7 @@ void TWaterProcess::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x10
 
 
 
-void TWaterProcess::ProcessEntry(IObject* pObject, int indexSector, const ISectorInfo* pOldSector) // FUNCTION: SHH 0x1037eba0 // STUB: SHH360 0x82423888
+void TWaterProcess::ProcessEntry(IObject* pObject, int indexSector, const ISectorInfo* pOldSector) // FUNCTION: SHH 0x1037eba0 // FUNCTION: SHH360 0x82423888
 {
 	ICharacter* pCharacter = rtti_cast<ICharacter>(pObject);
 	if (!pCharacter)
@@ -115,7 +115,7 @@ void TWaterProcess::ProcessExit(IObject* pObject, const ISectorInfo* pNewSector)
 
 void TWaterProcess::ProcessFootstep(IObject* pObject, int indexSector) // FUNCTION: SHH 0x1037ec30 // FUNCTION: SHH360 0x824225e0
 {
-}void TWaterProcess::Tick(const TGTickParams& params) // FUNCTION: SHH 0x1037ec40 // STUB: SHH360 0x82423058
+}void TWaterProcess::Tick(const TGTickParams& params) // FUNCTION: SHH 0x1037ec40 // FUNCTION: SHH360 0x82423058
 {
 	for (int i = m_dAction.Length() - 1; i >= 0; --i)
 	{
@@ -146,21 +146,21 @@ void TWaterProcess::ProcessFootstep(IObject* pObject, int indexSector) // FUNCTI
 INSTANCE_IMPLEMENT(ISectorInfo, IEntity) // FUNCTION: SHH 0x1037ee00 // FUNCTION: SHH 0x1037ee10 // FUNCTION: SHH 0x1037ee20 // FUNCTION: SHH 0x1037ee30 // FUNCTION: SHH 0x1037ee40 // FUNCTION: SHH360 0x824225f0 // FUNCTION: SHH360 0x82422600 // FUNCTION: SHH360 0x82422610 // FUNCTION: SHH360 0x82422618 // FUNCTION: SHH360 0x82422628
 
 
-ISectorInfo::ISectorInfo() // FUNCTION: SHH 0x1037ee80 // STUB: SHH360 0x824232c0
+ISectorInfo::ISectorInfo() // FUNCTION: SHH 0x1037ee80 // FUNCTION: SHH360 0x824232c0
 {
 	m_bUseAutomaticSectorAssignment = true;
 	descOfSector = "Automatic";
-#ifndef _XBOX
+#ifdef _XBOX
+	m_sectorLocked = true;
+#else
 	unk15D = true;
 #endif
 	descOfSkybox = "Main";
-
 	scrollSpeedU = 3.0f;
 	scrollSpeedV = 3.0f;
 	disableFog = false;
 	sound_typeRoom = 0;
 	sound_effectFactor = 0.0f;
-
 	indexSector = -1;
 	indexStreamGroup = -1;
 	m_triggerOnceOnly = false;

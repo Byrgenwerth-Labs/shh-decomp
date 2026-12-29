@@ -287,8 +287,8 @@ void TItemString::Process(void* pAddress, const char* source) // FUNCTION: SHH 0
 
 
 
-// FUNCTION: SHH 0x106fc250 // STUB: SHH360 0x82679b80
-// blocked: TItemStandardFlags::Process 23.1% (390 vs 389 bytes)
+// FUNCTION: SHH 0x106fc250 // FUNCTION: SHH360 0x82679b80
+// R36: The Xbox table has 29 entries. Both loops still look for a null description past Quick.
 void TItemStandardFlags::Process(void* pAddress, const char* source)
 {
 	static TStandardFlagsLookup data[] =
@@ -322,7 +322,9 @@ void TItemStandardFlags::Process(void* pAddress, const char* source)
 		{ 0x10000000, "AntiProjectile" },
 		{ 0x0, "TakeCover" },
 		{ 0x0, "Quick" },
+#ifndef _XBOX
 		{ 0, 0 }
+#endif
 	};
 	if (*source == 0)
 	{
@@ -358,8 +360,6 @@ void TItemStandardFlags::Process(void* pAddress, const char* source)
 		InvalidTableEntry(display);
 	}
 }
-
-
 
 
 

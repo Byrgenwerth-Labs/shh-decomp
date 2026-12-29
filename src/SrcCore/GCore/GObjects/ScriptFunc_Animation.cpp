@@ -160,25 +160,25 @@ float scripting::TScriptCharacter::L_EnumToFacing(const int facing) // FUNCTION:
 	return static_cast<float>(facing * GCORE_REAL(45.0));
 }
 
-bool scripting::TScriptCharacter::L_Target_IsInAngle(const TVector& targetDir, float angleCenter, float angleRange) // FUNCTION: SHH 0x105a2440 // STUB: SHH360 0x82590858
+bool scripting::TScriptCharacter::L_Target_IsInAngle(const TVector& targetDir, float angleCenter, float angleRange) // FUNCTION: SHH 0x105a2440 // FUNCTION: SHH360 0x82590858
 {
-	float half = angleRange * 0.5;
+	float half = angleRange * GCORE_REAL(0.5);
 	float minAngle = angleCenter - half;
 	float maxAngle = angleCenter + half;
 	float ownerAngle = MATan(m_owner->Mtx_GetWorld().rz.x, m_owner->Mtx_GetWorld().rz.z) * 57.29578f;
 	float angle = ownerAngle - MATan(targetDir.x, targetDir.z) * 57.29578f;
 
 	while (angle > maxAngle)
-		angle -= 360.0;
+		angle -= GCORE_REAL(360.0);
 	while (angle < minAngle)
-		angle += 360.0;
+		angle += GCORE_REAL(360.0);
 
 	return minAngle <= angle && maxAngle >= angle;
 }
 
-bool scripting::TScriptCharacter::L_Target_IsFacing(ICharacter* pChar, const TVector& targetPos, const TVector& targetFacing, float angleCenter, float angleRange) // FUNCTION: SHH 0x105a2630 // STUB: SHH360 0x82592f48
+bool scripting::TScriptCharacter::L_Target_IsFacing(ICharacter* pChar, const TVector& targetPos, const TVector& targetFacing, float angleCenter, float angleRange) // FUNCTION: SHH 0x105a2630 // FUNCTION: SHH360 0x82592f48
 {
-	float half = angleRange * 0.5;
+	float half = angleRange * GCORE_REAL(0.5);
 	float minAngle = angleCenter - half;
 	float maxAngle = angleCenter + half;
 
@@ -188,16 +188,16 @@ bool scripting::TScriptCharacter::L_Target_IsFacing(ICharacter* pChar, const TVe
 	float angle = charAngle - facingAngle;
 
 	while (angle > maxAngle)
-		angle -= 360.0;
+		angle -= GCORE_REAL(360.0);
 	while (angle < minAngle)
-		angle += 360.0;
+		angle += GCORE_REAL(360.0);
 
 	return minAngle <= angle && maxAngle >= angle;
 }
 
-bool scripting::TScriptCharacter::L_Target_IsInIntendedAngle(ICharacter* pChar, const TVector& targetPos, float angleCenter, float angleRange) // FUNCTION: SHH 0x105a2860 // STUB: SHH360 0x82593050
+bool scripting::TScriptCharacter::L_Target_IsInIntendedAngle(ICharacter* pChar, const TVector& targetPos, float angleCenter, float angleRange) // FUNCTION: SHH 0x105a2860 // FUNCTION: SHH360 0x82593050
 {
-	float half = angleRange * 0.5;
+	float half = angleRange * GCORE_REAL(0.5);
 	float minAngle = angleCenter - half;
 	float maxAngle = angleCenter + half;
 
@@ -210,9 +210,9 @@ bool scripting::TScriptCharacter::L_Target_IsInIntendedAngle(ICharacter* pChar, 
 	float angle = targetAngle - intendedAngle;
 
 	while (angle > maxAngle)
-		angle -= 360.0;
+		angle -= GCORE_REAL(360.0);
 	while (angle < minAngle)
-		angle += 360.0;
+		angle += GCORE_REAL(360.0);
 
 	return minAngle <= angle && maxAngle >= angle;
 }

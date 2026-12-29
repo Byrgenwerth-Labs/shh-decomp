@@ -202,12 +202,12 @@ template <> void TemplateZero<TVector>(TVector& vel) { vel.x = 0.0f; vel.y = 0.0
 template <> void TemplateZero<TVector2>(TVector2& vel) { vel.x = 0.0f; vel.y = 0.0f; } // FUNCTION: SHH 0x10488440 // FUNCTION: SHH360 0x824d3bf8
 template <> void TemplateZero<float>(float& vel) { vel = 0.0f; } // FUNCTION: SHH 0x10488470 // FUNCTION: SHH360 0x824d3c10
 
-float ConvertFOV(float horizAngle) // FUNCTION: SHH 0x10488490 // STUB: SHH360 0x824d3c20
+float ConvertFOV(float horizAngle) // FUNCTION: SHH 0x10488490 // FUNCTION: SHH360 0x824d3c20
 {
 	float radians = horizAngle * 0.5f * (3.14159265358979323846f / 180.0f);
 	float ratio = 9.0f / 16.0f;
 	float vertFOVradians = MATan(1.0f, tanf(radians) * ratio);
-	float vertFOV = vertFOVradians * 2.0 * static_cast<float>(180.0 / 3.14159265358979323846);
+	float vertFOV = vertFOVradians * GCORE_REAL(2.0) * static_cast<float>(180.0 / 3.14159265358979323846);
 	return vertFOV;
 
 

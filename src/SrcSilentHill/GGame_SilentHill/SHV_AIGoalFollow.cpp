@@ -1,3 +1,8 @@
+// cwd-x360: SrcSilentHill\GGame_SilentHill
+// include-x360: ..\..
+#ifdef _XBOX
+#include <Slayer\standard\StdBitField.h>
+#endif
 #include "SHV_AIGoalFollow.h"
 #include "../../SrcCore/GCore/AIWorldState.h"
 #include "AI.h"
@@ -7,11 +12,6 @@
 #include "../../SrcCore/GCore/AIAttributes.h"
 #include "../../SrcCore/GCore/GObjects/ICharacter.h"
 #include "../../SrcCore/GCore/AIDatabase.h"
-
-
-
-
-
 
 
 
@@ -90,7 +90,7 @@ void TAIGoalFollow::SetWSSatisfaction(TAIWorldState& worldState) // FUNCTION: SH
 
 
 
-void TAIGoalFollow::CalculateGoalRelevance() // FUNCTION: SHH 0x10e04f10 // STUB: SHH360 0x82b11cb0
+void TAIGoalFollow::CalculateGoalRelevance() // FUNCTION: SHH 0x10e04f10 // FUNCTION: SHH360 0x82b11cb0
 {
 	if (m_pAI->GetBrain()->Get_PrimaryPartner())
 	{

@@ -121,16 +121,17 @@ void _UI::TInventoryWheelNode::Select() // FUNCTION: SHH 0x10db9d20 // FUNCTION:
 
 bool _UI::TInventoryWheelNode::IsAvailable() const // FUNCTION: SHH 0x10db9de0 // FUNCTION: SHH360 0x82adf718
 {
+#ifdef _XBOX
+	return m_pWeapon != 0;
+#else
 	return m_pWeapon.GetPtr() != 0;
+#endif
 }
 
 _UI::TUIScriptInterface* _UI::TInventoryWheelNode::GetScriptInterface() const // FUNCTION: SHH 0x10db9e00 // FUNCTION: SHH360 0x82ade5b0
 {
 	return ((ISilentHillUIManager*)ISilentHillUIManager::GetSingleton())->GetSilentHillUIScript();
 }
-
-
-
 
 
 
@@ -203,13 +204,6 @@ _UI::TUIScriptInterface* _UI::TInventoryHealthItem::GetScriptInterface() const /
 {
 	return ((ISilentHillUIManager*)ISilentHillUIManager::GetSingleton())->GetSilentHillUIScript();
 }
-
-
-
-
-
-
-
 
 
 
@@ -307,13 +301,13 @@ void _UI::TUIInventoryWheelScript::OnMapUnload() // FUNCTION: SHH 0x10dba820 // 
 }
 
 
-void _UI::TUIInventoryWheelScript::Tick(float elapsed) // FUNCTION: SHH 0x10dba850 // STUB: SHH360 0x82ae2088
+void _UI::TUIInventoryWheelScript::Tick(float elapsed) // FUNCTION: SHH 0x10dba850 // STUB: SHH360 0x82ae2088 // Both inlined IsAvailable checks use cmplwi where Xbox uses cmpwi.
 {
 	if (elapsed == 0.0f)
 		return;
 
-	unsigned char inputStream = GetSilentHillScriptInterface()->GetPlayerInputStream();
-	bool bWheelButtonOn = TGO::GetButton(8, inputStream, false);
+	TInputStreamId inputStream = TInputStreamId(GetSilentHillScriptInterface()->GetPlayerInputStream());
+	bool bWheelButtonOn = TGO::GetButton(TCommandId(8), inputStream, false);
 
 	if (!bWheelButtonOn && !IsWheelActive() && m_wheelButtonHeldElapsed <= 0.0f)
 		return;
@@ -332,19 +326,19 @@ void _UI::TUIInventoryWheelScript::Tick(float elapsed) // FUNCTION: SHH 0x10dba8
 	if (InInspectionMode())
 	{
 		m_pInspectItem->Tick(elapsed);
-		if (TGO::GetButton(0x31, inputStream, true))
+		if (TGO::GetButton(TCommandId(0x31), inputStream, true))
 		{
 			ClearInspectionMode();
 			UpdateCurrentItemTitle();
 			return;
 		}
-		if (TGO::GetButton(0x44, inputStream, true))
+		if (TGO::GetButton(TCommandId(0x44), inputStream, true))
 		{
 			ClearInspectionMode();
 			UpdateCurrentItemTitle();
 			return;
 		}
-		if (TGO::GetButton(0x2e, inputStream, true))
+		if (TGO::GetButton(TCommandId(0x2e), inputStream, true))
 		{
 			ClearInspectionMode();
 			UpdateCurrentItemTitle();
@@ -356,8 +350,10 @@ void _UI::TUIInventoryWheelScript::Tick(float elapsed) // FUNCTION: SHH 0x10dba8
 
 	if (IsWheelActive())
 	{
+#ifndef _XBOX
 		bool bMousePressed = TGO::GetButton(0x4f, inputStream, true);
-		if (TGO::GetButton(0xa, inputStream, true) == true)
+#endif
+		if (TGO::GetButton(TCommandId(0xa), inputStream, true) == true)
 		{
 			if (!IInvestigation::AnInvestigationIsActive() || IInvestigation::IsCurrentInvestigationInviting())
 			{
@@ -366,13 +362,17 @@ void _UI::TUIInventoryWheelScript::Tick(float elapsed) // FUNCTION: SHH 0x10dba8
 			}
 			return;
 		}
-		if (TGO::GetButton(0x31, inputStream, true))
+		if (TGO::GetButton(TCommandId(0x31), inputStream, true))
 		{
 			TurnOffWheel(false);
 			return;
 		}
+#ifdef _XBOX
+		if (TGO::GetButton(TCommandId(0x36), inputStream, true))
+#else
 		TUICursorHoverController* pHealthDrink = static_cast<TUICursorHoverController*>(IUIManager::Instance()->GetController(TIDStringLiteral("QuickInventoryHover_HealthDrink")));
-		if (TGO::GetButton(0x36, inputStream, true) || ((!IStandard->base.pIF->pDynamicParams->inputstream || static_cast<IMouseCursor*>(IMouseCursor::GetSingleton())->IsCursorEnabled()) && bMousePressed && pHealthDrink && pHealthDrink->IsHovering()))
+		if (TGO::GetButton(TCommandId(0x36), inputStream, true) || ((!IStandard->base.pIF->pDynamicParams->inputstream || static_cast<IMouseCursor*>(IMouseCursor::GetSingleton())->IsCursorEnabled()) && bMousePressed && pHealthDrink && pHealthDrink->IsHovering()))
+#endif
 		{
 			if (UseHealthItem(0))
 			{
@@ -381,8 +381,12 @@ void _UI::TUIInventoryWheelScript::Tick(float elapsed) // FUNCTION: SHH 0x10dba8
 			}
 			return;
 		}
+#ifdef _XBOX
+		if (TGO::GetButton(TCommandId(0x37), inputStream, true))
+#else
 		TUICursorHoverController* pFirstAidController = static_cast<TUICursorHoverController*>(IUIManager::Instance()->GetController(TIDStringLiteral("QuickInventoryHover_FirstAidKit")));
-		if (TGO::GetButton(0x37, inputStream, true) || ((!IStandard->base.pIF->pDynamicParams->inputstream || static_cast<IMouseCursor*>(IMouseCursor::GetSingleton())->IsCursorEnabled()) && bMousePressed && pFirstAidController && pFirstAidController->IsHovering()))
+		if (TGO::GetButton(TCommandId(0x37), inputStream, true) || ((!IStandard->base.pIF->pDynamicParams->inputstream || static_cast<IMouseCursor*>(IMouseCursor::GetSingleton())->IsCursorEnabled()) && bMousePressed && pFirstAidController && pFirstAidController->IsHovering()))
+#endif
 		{
 			if (UseHealthItem(1))
 			{
@@ -394,19 +398,34 @@ void _UI::TUIInventoryWheelScript::Tick(float elapsed) // FUNCTION: SHH 0x10dba8
 		int selectedIndex = GetSelectedIndex();
 		if (selectedIndex != -1 && !m_dNodeList[selectedIndex].IsAvailable())
 			selectedIndex = GetClosestSelectedIndex(selectedIndex);
+#ifdef _XBOX
+		if (m_currentSelectedIndex == -1 && selectedIndex != -1)
+		{
+			TArray<TUIHelpButtonData> dButtonList;
+			dButtonList.Add(TUIHelpButtonData(0x2e, TIDStringLiteral("IDS_SHELL_USE")));
+			dButtonList.Add(TUIHelpButtonData(0x44, TIDStringLiteral("IDS_SHELL_INSPECT")));
+			dButtonList.Add(TUIHelpButtonData(0x31, TIDStringLiteral("IDS_SHELL_BACK")));
+			GetSilentHillScriptInterface()->HelpButton_Activate(dButtonList);
+		}
+#else
 		if (IStandard->base.pIF->pDynamicParams->inputstream && !static_cast<IMouseCursor*>(IMouseCursor::GetSingleton())->IsCursorEnabled())
+#endif
 		{
 			if (m_currentSelectedIndex != -1 && selectedIndex == -1)
 				selectedIndex = m_currentSelectedIndex;
 		}
 		if (selectedIndex == m_currentSelectedIndex)
 		{
-			if (selectedIndex != -1 && TGO::GetButton(0x44, inputStream, true))
+			if (selectedIndex != -1 && TGO::GetButton(TCommandId(0x44), inputStream, true))
 			{
 				EnterInspectionMode();
 				return;
 			}
-			if (selectedIndex != -1 && (TGO::GetButton(0x2e, inputStream, true) || ((!IStandard->base.pIF->pDynamicParams->inputstream || static_cast<IMouseCursor*>(IMouseCursor::GetSingleton())->IsCursorEnabled()) && bMousePressed)))
+#ifdef _XBOX
+			if (selectedIndex != -1 && TGO::GetButton(TCommandId(0x2e), inputStream, true))
+#else
+			if (selectedIndex != -1 && (TGO::GetButton(TCommandId(0x2e), inputStream, true) || ((!IStandard->base.pIF->pDynamicParams->inputstream || static_cast<IMouseCursor*>(IMouseCursor::GetSingleton())->IsCursorEnabled()) && bMousePressed)))
+#endif
 			{
 				TurnOffWheel(true);
 				return;
@@ -418,9 +437,15 @@ void _UI::TUIInventoryWheelScript::Tick(float elapsed) // FUNCTION: SHH 0x10dba8
 			{
 				TurnOffController(m_currentSelectedIndex);
 				TurnOnController(selectedIndex);
+#ifdef _XBOX
+				m_currentSelectedIndex = selectedIndex;
+				UpdateCurrentItemTitle();
+#endif
 			}
+#ifndef _XBOX
 			m_currentSelectedIndex = selectedIndex;
 			UpdateCurrentItemTitle();
+#endif
 		}
 	}
 
@@ -794,31 +819,6 @@ bool _UI::TUIInventoryWheelScript::UseCurrentItem() // FUNCTION: SHH 0x10dbc1c0 
 
 	return false;
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 

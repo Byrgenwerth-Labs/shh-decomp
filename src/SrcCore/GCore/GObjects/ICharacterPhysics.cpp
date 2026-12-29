@@ -801,7 +801,7 @@ void ICharacter::Event_BumpObject(const TEventParams_Bump& params, TEventOutput_
 
 }
 
-void ICharacter::HandleBumpWorld(const TEventParams_Bump& params, TEventOutput_Bump& output, bool bHitWall) // FUNCTION: SHH 0x105694d0 // STUB: SHH360 0x8256b690
+void ICharacter::HandleBumpWorld(const TEventParams_Bump& params, TEventOutput_Bump& output, bool bHitWall) // FUNCTION: SHH 0x105694d0 // FUNCTION: SHH360 0x8256b690
 {
 	TVector wallNormal = params.m_normal;
 	wallNormal.y = 0.0f;
@@ -810,10 +810,17 @@ void ICharacter::HandleBumpWorld(const TEventParams_Bump& params, TEventOutput_B
 	float wallAngle = MATan(-wallNormal.x, -wallNormal.z);
 	float charAngle = MATan(Mtx_GetAbsolute().rz.x, Mtx_GetAbsolute().rz.z);
 	pScriptData->hitWallAngle = charAngle - wallAngle;
+#ifdef _XBOX
+	while (pScriptData->hitWallAngle > 3.14159265358979323846f)
+		pScriptData->hitWallAngle -= 6.28318530717958647692f;
+	while (pScriptData->hitWallAngle < -3.14159265358979323846f)
+		pScriptData->hitWallAngle += 6.28318530717958647692f;
+#else
 	while (pScriptData->hitWallAngle > (double)3.14159265358979323846f)
 		pScriptData->hitWallAngle -= (double)6.28318530717958647692f;
 	while (pScriptData->hitWallAngle < -(double)3.14159265358979323846f)
 		pScriptData->hitWallAngle += (double)6.28318530717958647692f;
+#endif
 
 	pScriptData->hitWallNormal = wallNormal;
 	if (bHitWall && !pState->IsCurCategory(18))
@@ -821,13 +828,6 @@ void ICharacter::HandleBumpWorld(const TEventParams_Bump& params, TEventOutput_B
 
 	pScriptData->lastHitWallLocation = Mtx_GetPosition();
 	pScriptData->lastHitWallFacing = Mtx_GetWorld().rz;
-
-
-
-
-
-
-
 
 
 

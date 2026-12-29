@@ -392,7 +392,7 @@ void TCharacterBoneInfo::PreCache() // FUNCTION: SHH 0x10512950 // FUNCTION: SHH
 
 
 
-static bool CheckTeleportOK(ICharacter* pTarget, ICharacter* pTeleporter, const TVector& vTargetDestination) // FUNCTION: SHH 0x105251d0 static CheckTeleportOK
+static bool CheckTeleportOK(ICharacter* pTarget, ICharacter* pTeleporter, const TVector& vTargetDestination) // FUNCTION: SHH 0x105251d0 static CheckTeleportOK // FUNCTION: SHH360 0x82536b58 static CheckTeleportOK
 {
 
 

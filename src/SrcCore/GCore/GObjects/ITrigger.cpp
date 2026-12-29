@@ -1252,7 +1252,7 @@ ITriggerVisible::~ITriggerVisible() // FUNCTION: SHH 0x104e27e0 // FUNCTION: SHH
 
 
 
-void ITriggerVisible::Tick(const TGTickParams& params) // FUNCTION: SHH 0x104e2800 // STUB: SHH360 0x825110e0
+void ITriggerVisible::Tick(const TGTickParams& params) // FUNCTION: SHH 0x104e2800 // FUNCTION: SHH360 0x825110e0
 {
 	ITrigger::Tick(params);
 	bool bWasInView = m_bInView;
@@ -1300,11 +1300,11 @@ void ITriggerVisible::Tick(const TGTickParams& params) // FUNCTION: SHH 0x104e28
 				for (int i = 0; i < m_numberOfRayCasts && !bVisible; ++i)
 				{
 					float fX = TGO::RandInRange(0.0f, 1.0f);
-					float fY = 1.0 - fX;
+					float fY = GCORE_REAL(1.0) - fX;
 					if (TGO::RandInt(2) > 0)
-						fX *= -1.0;
+						fX *= -GCORE_REAL(1.0);
 					if (TGO::RandInt(2) > 0)
-						fY *= -1.0;
+						fY *= -GCORE_REAL(1.0);
 
 					float fRadius = TGO::RandInRange(0.0f, m_radius);
 					TVector testPosition = (((right * fX) + (cameraMat.ry * fY)) * fRadius) + position;

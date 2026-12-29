@@ -410,7 +410,7 @@ void TCamComOmniNavigation::ResetReset() // FUNCTION: SHH 0x10828300 // FUNCTION
 
 
 
-void TCamComOmniNavigation::TickReset() // FUNCTION: SHH 0x10828340 // STUB: SHH360 0x8275d8f8
+void TCamComOmniNavigation::TickReset() // FUNCTION: SHH 0x10828340 // FUNCTION: SHH360 0x8275d8f8
 {
 	if (resetRate != 0.0f)
 	{
@@ -431,7 +431,11 @@ void TCamComOmniNavigation::TickReset() // FUNCTION: SHH 0x10828340 // STUB: SHH
 
 				resetRateAccel += (resetRate - resetRateAccel) * MathMin(0.5f, timeScalar * 0.1f);
 				SpinViewAroundY(angle * resetRateAccel * timeScalar, view);
+#ifdef _XBOX
+				pitch -= resetRateAccel * ((pitch - desiredPitch) * timeScalar);
+#else
 				pitch -= (pitch - desiredPitch) * resetRateAccel * timeScalar;
+#endif
 				location = CalcNewLocation(playerFocus, playerFocus + view);
 				return;
 			}
@@ -439,10 +443,6 @@ void TCamComOmniNavigation::TickReset() // FUNCTION: SHH 0x10828340 // STUB: SHH
 		ResetReset();
 	}
 }
-
-
-
-
 
 
 void TCamComOmniNavigation::AdjustLocation(const TVector& newLocation, bool bForceUpdate) // FUNCTION: SHH 0x10828930 // PC materializes the dot product before MACos, as in TickReset. // FUNCTION: SHH360 0x8275f1c8

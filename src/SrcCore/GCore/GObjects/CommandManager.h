@@ -388,6 +388,7 @@ public:
 	const TCommandState& GetCommandState(INPUT_STREAM stream, COMMAND command, bool fBuffered, unsigned int ulBackTicks);
 	const TCommandState& GetCommandStateDirect(INPUT_STREAM stream, COMMAND command, bool fBuffered, unsigned int ulBackTicks);
 	void FlushStream(INPUT_STREAM stream, bool fBlock);
+	void LockCommand(INPUT_STREAM stream, COMMAND command, bool fLock);
 	bool IsInputStreamLocked(INPUT_STREAM stream);
 	bool GetActive(INPUT_STREAM stream);
 	void LockInputStream(INPUT_STREAM stream, bool fLock, bool fBlock);

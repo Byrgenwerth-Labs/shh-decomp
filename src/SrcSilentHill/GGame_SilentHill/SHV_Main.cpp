@@ -86,10 +86,10 @@ bool IntroMoviePlayingCallback() // FUNCTION: SHH 0x10dd9170 // FUNCTION: SHH360
 	}
 	return true;
 }
-void TManager_SilentHill::Startup(TStartupParameters& params) // FUNCTION: SHH 0x10dd9280 // STUB: SHH360 0x82aefc48
+void TManager_SilentHill::Startup(TStartupParameters& params) // FUNCTION: SHH 0x10dd9280 // FUNCTION: SHH360 0x82aefc48
 {
 	AITests();
-	static_cast<TCommandManager*>(TCommandManager::GetSingleton())->FlushStream(0, true);
+	static_cast<TCommandManager*>(TCommandManager::GetSingleton())->FlushStream(INPUT_STREAM_0, true);
 	m_gameMode = GAMEMODE_Game;
 	if (!params.pLoadMap || !params.pLoadMap[0] || !StrICmp(params.pLoadMap, "shell"))
 	{
@@ -98,7 +98,11 @@ void TManager_SilentHill::Startup(TStartupParameters& params) // FUNCTION: SHH 0
 		m_gameMode = GAMEMODE_Shell;
 		params.pLoadMap = "shell";
 	}
+#ifdef _XBOX
+	ISilentHillRadio::s_globalRadioVolume = 0.75f;
+#else
 	ISilentHillRadio::s_globalRadioVolume = 0.9f;
+#endif
 	if (!TSilentHillPersistentDataManager::GetInstance())
 	{
 		TSilentHillPersistentDataManager::CreateInstance();
@@ -112,16 +116,12 @@ void TManager_SilentHill::Startup(TStartupParameters& params) // FUNCTION: SHH 0
 	if (!TGO::GetPlayer())
 	{
 		TManager_Base::CreatePersistent(IStandard->base.pIF->pStaticParams->strPlayerName, -1);
-		gGame->BindPlayerToInputStream((unsigned char)IStandard->base.pIF->pDynamicParams->inputstream);
+		gGame->BindPlayerToInputStream(TInputStreamId(IStandard->base.pIF->pDynamicParams->inputstream));
 	}
 }
-
-
-
 void TManager_SilentHill::PreShutdown() // FUNCTION: SHH 0x10dd93b0 // FUNCTION: SHH360 0x82aefd68
 {
 }
-
 
 
 void TManager_SilentHill::Shutdown() // FUNCTION: SHH 0x10dd93c0 // FUNCTION: SHH360 0x82aefd70

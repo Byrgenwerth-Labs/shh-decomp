@@ -21,7 +21,11 @@ struct TWaterProcess
 	TArray<TWaterProcess::TDelayedAction> m_dAction; /* +0x010 */
 	TWaterProcess();
 	void Prop_Serialize(TScriptDef* pScriptDef);
+#ifdef _XBOX
+	void SlayEd_QueryDrawInfo(IObject* pObject, TArray<TInstRenderData *>& dList);
+#else
 	virtual void SlayEd_QueryDrawInfo(IObject* pObject, TArray<TInstRenderData *>& dList);
+#endif
 	void ProcessEntry(IObject* pObject, int indexSector, const ISectorInfo* pOldSector);
 	void ProcessExit(IObject* pObject, const ISectorInfo* pNewSector);
 	void ProcessFootstep(IObject* pObject, int indexSector);

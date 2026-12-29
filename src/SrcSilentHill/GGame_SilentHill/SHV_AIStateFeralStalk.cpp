@@ -203,7 +203,7 @@ void TAIStateFeralStalk::UpdateMotionChangeTime() // FUNCTION: SHH 0x10df7a50 //
 	m_fNextMotionChangeTime = TAITools::GetElapsedTime() + TGO::RandInRange(fMinTime, fMaxTime);
 }
 
-void TAIStateFeralStalk::StalkEnemy() // FUNCTION: SHH 0x10df7ac0 // STUB: SHH360 0x82b09f20
+void TAIStateFeralStalk::StalkEnemy() // FUNCTION: SHH 0x10df7ac0 // FUNCTION: SHH360 0x82b09f20
 {
 	EAIStalkMode eStalkMode = m_pAI->GetBrain()->Get_StalkMode();
 
@@ -271,7 +271,11 @@ void TAIStateFeralStalk::StalkEnemy() // FUNCTION: SHH 0x10df7ac0 // STUB: SHH36
 			eStalkMode = TGO::RandInt(2) ? STALK_Right : STALK_Left;
 			UpdateMotionChangeTime();
 		}
+#ifdef _XBOX
+		else if (m_fNextMotionChangeTime <= TAITools::GetElapsedTime())
+#else
 		else if (TAITools::GetElapsedTime() >= m_fNextMotionChangeTime)
+#endif
 		{
 			eStalkMode = (eStalkMode == STALK_Right) ? STALK_Left : STALK_Right;
 			UpdateMotionChangeTime();
@@ -286,10 +290,6 @@ void TAIStateFeralStalk::StalkEnemy() // FUNCTION: SHH 0x10df7ac0 // STUB: SHH36
 	if (m_pAI->GetBrain()->Get_StalkMode() != eStalkMode)
 		UpdateMotionChangeTime();
 }
-
-
-
-
 
 
 

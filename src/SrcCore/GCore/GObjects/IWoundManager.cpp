@@ -4015,7 +4015,7 @@ void IWoundManager::WoundCharacter(ICharacter* pChar, unsigned int hitLocation, 
 
 
 
-void IWoundManager::WoundCharacter(ICharacter* pChar, unsigned int hitLocation, TIDString DamageType, const short boneIndex, const TVector& impactPos, const TVector& impactNormal) // FUNCTION: SHH 0x102d5910 // STUB: SHH360 0x823cf308
+void IWoundManager::WoundCharacter(ICharacter* pChar, unsigned int hitLocation, TIDString DamageType, const short boneIndex, const TVector& impactPos, const TVector& impactNormal) // FUNCTION: SHH 0x102d5910 // FUNCTION: SHH360 0x823cf308
 {
 	if (!m_woundXML.m_bLoaded && !m_woundXML.Load())
 		return;
@@ -4078,22 +4078,22 @@ void IWoundManager::WoundCharacter(ICharacter* pChar, unsigned int hitLocation, 
 			if (dDamageChoice[i].m_distance < minDist)
 				minDist = dDamageChoice[i].m_distance;
 		}
-
 		TArray<TDamageChoice> dFinalChoice;
 		for (unsigned int i = 0, num = dDamageChoice.Length(); i < num; ++i)
 		{
+#ifdef _XBOX
+			if (dDamageChoice[i].m_distance <= minDist + 25.0f)
+#else
 			if (minDist + 25.0 >= dDamageChoice[i].m_distance)
+#endif
 				dFinalChoice.Add(dDamageChoice[i]);
 		}
-
 		if (dFinalChoice.IsEmpty())
 			return;
-
 		TDamageChoice* pChoice = &dFinalChoice[TGO::RandInt(dFinalChoice.Length())];
 		short useBone = boneIndex;
 		if (pChoice->m_boneIndex != -1)
 			useBone = pChoice->m_boneIndex;
-
 		pChoice->m_pPart->UseDamage(pChoice->m_pDamage);
 
 		TWoundXML::TDamage* pDamage = pChoice->m_pDamage;

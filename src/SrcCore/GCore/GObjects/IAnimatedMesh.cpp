@@ -169,17 +169,17 @@ bool IAnimatedMesh::Init() // FUNCTION: SHH 0x1034baf0 // FUNCTION: SHH360 0x824
 
 
 
-void IAnimatedMesh::InitInLevel() // FUNCTION: SHH 0x1034bbc0 // STUB: SHH360 0x8240b538
+void IAnimatedMesh::InitInLevel() // FUNCTION: SHH 0x1034bbc0 // FUNCTION: SHH360 0x8240b538
 {
 	IObject::InitInLevel();
 
 
+#ifdef _XBOX
+	m_fAnimationLimitDistance *= m_fAnimationLimitDistance;
+#else
 	m_fAnimationLimitDistance = (float)((double)m_fAnimationLimitDistance * (double)m_fAnimationLimitDistance);
+#endif
 }
-
-
-
-
 
 
 float IAnimatedMesh::GetRadius() // FUNCTION: SHH 0x1034bc00 // STUB: SHH360 0x8240c070

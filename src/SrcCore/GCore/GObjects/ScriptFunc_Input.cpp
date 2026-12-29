@@ -588,7 +588,7 @@ void scripting::TScriptCharacter::UpdateInput(int backticks) // FUNCTION: SHH 0x
 
 
 
-void scripting::TScriptCharacter::CalculateInput(int backticks) // FUNCTION: SHH 0x105be2e0 // STUB: SHH360 0x825a46b8
+void scripting::TScriptCharacter::CalculateInput(int backticks) // FUNCTION: SHH 0x105be2e0 // STUB: SHH360 0x825a46b8 // Xbox differs in the smoothed speed and two multiply-add operand orders.
 {
 	ICharacter* pCharacter = m_owner;
 	TAI* pAI = pCharacter->GetAI();
@@ -680,18 +680,19 @@ void scripting::TScriptCharacter::CalculateInput(int backticks) // FUNCTION: SHH
 
 
 		TCommandManager* pComMan = static_cast<TCommandManager*>(TCommandManager::GetSingleton());
-		unsigned char InputStream = pCharacter->inputId;
+		TInputStreamId InputStream = TInputStreamId(pCharacter->inputId);
 
-		const TCommandState& ComUp = pComMan->GetCommandState(InputStream, 0, true, backticks); // commands 0-3, 0x13, 0x14 and 0xb: the ids are not named in the evidence
-		const TCommandState& ComDown = pComMan->GetCommandState(InputStream, 1, true, backticks);
-		const TCommandState& ComRight = pComMan->GetCommandState(InputStream, 3, true, backticks);
-		const TCommandState& ComLeft = pComMan->GetCommandState(InputStream, 2, true, backticks);
-		const TCommandState& CameraX = pComMan->GetCommandState(InputStream, 0x13, true, backticks);
-		const TCommandState& CameraY = pComMan->GetCommandState(InputStream, 0x14, true, backticks);
-		const TCommandState& ComWalk = pComMan->GetCommandState(InputStream, 0xb, true, backticks);
+		const TCommandState& ComUp = pComMan->GetCommandState(InputStream, TCommandId(0), true, backticks);
+		const TCommandState& ComDown = pComMan->GetCommandState(InputStream, TCommandId(1), true, backticks);
+		const TCommandState& ComRight = pComMan->GetCommandState(InputStream, TCommandId(3), true, backticks);
+		const TCommandState& ComLeft = pComMan->GetCommandState(InputStream, TCommandId(2), true, backticks);
+		const TCommandState& CameraX = pComMan->GetCommandState(InputStream, TCommandId(0x13), true, backticks);
+		const TCommandState& CameraY = pComMan->GetCommandState(InputStream, TCommandId(0x14), true, backticks);
+#ifndef _XBOX
+		const TCommandState& ComWalk = pComMan->GetCommandState(InputStream, TCommandId(0xb), true, backticks);
+#endif
 		replicatedControls.ctrlCameraX = CameraX.m_Info.m_value;
 		replicatedControls.ctrlCameraY = CameraY.m_Info.m_value;
-
 		replicatedControls.uc = ComUp.m_Info.m_on != 0;
 		replicatedControls.dc = ComDown.m_Info.m_on != 0;
 		replicatedControls.rc = ComRight.m_Info.m_on != 0;
@@ -731,15 +732,14 @@ void scripting::TScriptCharacter::CalculateInput(int backticks) // FUNCTION: SHH
 			}
 		}
 
+#ifndef _XBOX
 		if (ComWalk.m_Info.m_on)
 		{
 			replicatedControls.ctrlX *= 0.5f;
 			replicatedControls.ctrlZ *= 0.5f;
 		}
+#endif
 	}
-
-
-
 	if (MAbs(replicatedControls.ctrlX) > 0.000001f || MAbs(replicatedControls.ctrlZ) > 0.000001f)
 	{
 		replicatedControls.ctrlSpeed = MathMin(1.0f, MSqrt(replicatedControls.ctrlX * replicatedControls.ctrlX + replicatedControls.ctrlZ * replicatedControls.ctrlZ));
@@ -819,7 +819,7 @@ void scripting::TScriptCharacter::CalculateInput(int backticks) // FUNCTION: SHH
 }
 
 
-float scripting::TScriptCharacter::grCtrl_X(int backtick) // FUNCTION: SHH 0x105bf210 // STUB: SHH360 0x825a3dc0
+float scripting::TScriptCharacter::grCtrl_X(int backtick) // FUNCTION: SHH 0x105bf210 // FUNCTION: SHH360 0x825a3dc0
 {
 
 
@@ -836,11 +836,11 @@ float scripting::TScriptCharacter::grCtrl_X(int backtick) // FUNCTION: SHH 0x105
 		return v.x;
 	}
 	float rValue = 0.0f;
-	const TCommandState& cs1 = static_cast<TCommandManager*>(TCommandManager::GetSingleton())->GetCommandState(m_owner->inputId, 3, true, backtick); // command 3: the id is not named in the evidence
+	const TCommandState& cs1 = static_cast<TCommandManager*>(TCommandManager::GetSingleton())->GetCommandState(TInputStreamId(m_owner->inputId), TCommandId(3), true, backtick);
 	if (cs1.m_Info.m_on)
 		rValue += cs1.m_Info.m_value;
 
-	const TCommandState& cs2 = static_cast<TCommandManager*>(TCommandManager::GetSingleton())->GetCommandState(m_owner->inputId, 2, true, backtick); // command 2: the id is not named in the evidence
+	const TCommandState& cs2 = static_cast<TCommandManager*>(TCommandManager::GetSingleton())->GetCommandState(TInputStreamId(m_owner->inputId), TCommandId(2), true, backtick);
 
 
 	if (cs2.m_Info.m_on)
@@ -849,11 +849,11 @@ float scripting::TScriptCharacter::grCtrl_X(int backtick) // FUNCTION: SHH 0x105
 		else
 			rValue += cs2.m_Info.m_value;
 
+#ifndef _XBOX
 	const TCommandState& cs3 = static_cast<TCommandManager*>(TCommandManager::GetSingleton())->GetCommandState(m_owner->inputId, 0x46, true, backtick); // command 0x46: the id is not named in the evidence
 	if (cs3.m_Info.m_on)
 		rValue = rValue < 0.0f ? -0.5f : (rValue > 0.0f ? 0.5f : 0.0f);
-
-
+#endif
 
 
 
@@ -867,7 +867,7 @@ float scripting::TScriptCharacter::grCtrl_X(int backtick) // FUNCTION: SHH 0x105
 	return rValue;
 }
 
-float scripting::TScriptCharacter::grCtrl_Z(int backtick) // FUNCTION: SHH 0x105bf460 // STUB: SHH360 0x825a3ed8
+float scripting::TScriptCharacter::grCtrl_Z(int backtick) // FUNCTION: SHH 0x105bf460 // FUNCTION: SHH360 0x825a3ed8
 {
 
 
@@ -882,11 +882,11 @@ float scripting::TScriptCharacter::grCtrl_Z(int backtick) // FUNCTION: SHH 0x105
 		return v.z;
 	}
 	float rValue = 0.0f;
-	const TCommandState& cs1 = static_cast<TCommandManager*>(TCommandManager::GetSingleton())->GetCommandState(m_owner->inputId, 0, true, backtick); // command 0: the id is not named in the evidence
+	const TCommandState& cs1 = static_cast<TCommandManager*>(TCommandManager::GetSingleton())->GetCommandState(TInputStreamId(m_owner->inputId), TCommandId(0), true, backtick);
 	if (cs1.m_Info.m_on)
 		rValue += cs1.m_Info.m_value;
 
-	const TCommandState& cs2 = static_cast<TCommandManager*>(TCommandManager::GetSingleton())->GetCommandState(m_owner->inputId, 1, true, backtick); // command 1: the id is not named in the evidence
+	const TCommandState& cs2 = static_cast<TCommandManager*>(TCommandManager::GetSingleton())->GetCommandState(TInputStreamId(m_owner->inputId), TCommandId(1), true, backtick);
 
 	if (cs2.m_Info.m_on)
 		if (cs2.m_Info.m_value > 0.0f)
@@ -894,11 +894,11 @@ float scripting::TScriptCharacter::grCtrl_Z(int backtick) // FUNCTION: SHH 0x105
 		else
 			rValue += cs2.m_Info.m_value;
 
+#ifndef _XBOX
 	const TCommandState& cs3 = static_cast<TCommandManager*>(TCommandManager::GetSingleton())->GetCommandState(m_owner->inputId, 0x46, true, backtick); // command 0x46: the id is not named in the evidence
 	if (cs3.m_Info.m_on)
 		rValue = rValue < 0.0f ? -0.5f : (rValue > 0.0f ? 0.5f : 0.0f);
-
-
+#endif
 
 
 

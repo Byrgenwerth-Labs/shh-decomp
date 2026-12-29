@@ -186,7 +186,7 @@ void TWeaponComponentAmmo::GetFireFromPoint(TMatrix4& firePoint, TVector& projec
 
 
 
-bool TWeaponComponentAmmo::BeginAction(const int actionToFulfill, void* actionData) // FUNCTION: SHH 0x10456fd0 // STUB: SHH360 0x824b4c80
+bool TWeaponComponentAmmo::BeginAction(const int actionToFulfill, void* actionData) // FUNCTION: SHH 0x10456fd0 // FUNCTION: SHH360 0x824b4c80
 {
 	switch (actionToFulfill)
 	{
@@ -273,13 +273,13 @@ bool TWeaponComponentAmmo::BeginAction(const int actionToFulfill, void* actionDa
 					x.Normalize();
 					TVector y = projectilePath % projectilePath; // R36: original crosses projectilePath with itself
 					if (TGO::Rand(1.0f) < 0.5)
-						projectilePath += x * (TGO::Rand(1.0f) * 0.25 + 0.25);
+						projectilePath += x * (TGO::Rand(1.0f) * GCORE_REAL(0.25) + GCORE_REAL(0.25));
 					else
-						projectilePath -= x * (TGO::Rand(1.0f) * 0.25 + 0.25);
+						projectilePath -= x * (TGO::Rand(1.0f) * GCORE_REAL(0.25) + GCORE_REAL(0.25));
 					if (TGO::Rand(1.0f) < 0.5)
-						projectilePath += y * (TGO::Rand(1.0f) * 0.25 + 0.25);
+						projectilePath += y * (TGO::Rand(1.0f) * GCORE_REAL(0.25) + GCORE_REAL(0.25));
 					else
-						projectilePath -= y * (TGO::Rand(1.0f) * 0.25 + 0.25);
+						projectilePath -= y * (TGO::Rand(1.0f) * GCORE_REAL(0.25) + GCORE_REAL(0.25));
 				}
 			}
 			if (TAITools::GetElapsedTime() - m_stimulusGenTime > 0.5)

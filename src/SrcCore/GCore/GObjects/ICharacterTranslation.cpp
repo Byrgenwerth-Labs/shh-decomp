@@ -13,40 +13,54 @@ static inline TEInterface* IEngine() { return IStandard->base.pIF; }
 extern bool L_KeyboardDebugMode();
 extern bool L_GamepadDebugMode();
 
-static bool L_Debug_Up() // FUNCTION: SHH 0x10584b40 static L_Debug_Up
+enum
+{
+#ifdef _XBOX
+	DEBUG_PAD_UP = 13,
+#else
+	DEBUG_PAD_UP = 12,
+#endif
+	DEBUG_PAD_DOWN,
+	DEBUG_PAD_LEFT,
+	DEBUG_PAD_RIGHT,
+	DEBUG_PAD_FLOAT_UP,
+	DEBUG_PAD_FLOAT_DOWN
+};
+
+static bool L_Debug_Up() // FUNCTION: SHH 0x10584b40 static L_Debug_Up // FUNCTION: SHH360 0x825791e8 static L_Debug_Up
 {
 	return (L_KeyboardDebugMode() && (IEngine()->Input()->DebugKeyState(0x48) || IEngine()->Input()->DebugKeyState(0xc8))) ||
-		(L_GamepadDebugMode() && IEngine()->Input()->GetDevice(INPUT_DEVICE_CONTROLLER, 0)->GetObjectState(INPUT_OBJECT_BUTTON, 0xc)->m_lOn);
+		(L_GamepadDebugMode() && IEngine()->Input()->GetDevice(INPUT_DEVICE_CONTROLLER, 0)->GetObjectState(INPUT_OBJECT_BUTTON, DEBUG_PAD_UP)->m_lOn);
 }
 
-static bool L_Debug_Down() // FUNCTION: SHH 0x10584c90 static L_Debug_Down
+static bool L_Debug_Down() // FUNCTION: SHH 0x10584c90 static L_Debug_Down // FUNCTION: SHH360 0x825792d0 static L_Debug_Down
 {
 	return (L_KeyboardDebugMode() && (IEngine()->Input()->DebugKeyState(0x50) || IEngine()->Input()->DebugKeyState(0xd0))) ||
-		(L_GamepadDebugMode() && IEngine()->Input()->GetDevice(INPUT_DEVICE_CONTROLLER, 0)->GetObjectState(INPUT_OBJECT_BUTTON, 0xd)->m_lOn);
+		(L_GamepadDebugMode() && IEngine()->Input()->GetDevice(INPUT_DEVICE_CONTROLLER, 0)->GetObjectState(INPUT_OBJECT_BUTTON, DEBUG_PAD_DOWN)->m_lOn);
 }
 
-static bool L_Debug_Left() // FUNCTION: SHH 0x10584de0 static L_Debug_Left
+static bool L_Debug_Left() // FUNCTION: SHH 0x10584de0 static L_Debug_Left // FUNCTION: SHH360 0x825793b8 static L_Debug_Left
 {
 	return (L_KeyboardDebugMode() && (IEngine()->Input()->DebugKeyState(0x4b) || IEngine()->Input()->DebugKeyState(0xcb))) ||
-		(L_GamepadDebugMode() && IEngine()->Input()->GetDevice(INPUT_DEVICE_CONTROLLER, 0)->GetObjectState(INPUT_OBJECT_BUTTON, 0xe)->m_lOn);
+		(L_GamepadDebugMode() && IEngine()->Input()->GetDevice(INPUT_DEVICE_CONTROLLER, 0)->GetObjectState(INPUT_OBJECT_BUTTON, DEBUG_PAD_LEFT)->m_lOn);
 }
 
-static bool L_Debug_Right() // FUNCTION: SHH 0x10584f30 static L_Debug_Right
+static bool L_Debug_Right() // FUNCTION: SHH 0x10584f30 static L_Debug_Right // FUNCTION: SHH360 0x825794a0 static L_Debug_Right
 {
 	return (L_KeyboardDebugMode() && (IEngine()->Input()->DebugKeyState(0x4d) || IEngine()->Input()->DebugKeyState(0xcd))) ||
-		(L_GamepadDebugMode() && IEngine()->Input()->GetDevice(INPUT_DEVICE_CONTROLLER, 0)->GetObjectState(INPUT_OBJECT_BUTTON, 0xf)->m_lOn);
+		(L_GamepadDebugMode() && IEngine()->Input()->GetDevice(INPUT_DEVICE_CONTROLLER, 0)->GetObjectState(INPUT_OBJECT_BUTTON, DEBUG_PAD_RIGHT)->m_lOn);
 }
 
-static bool L_Debug_FloatUp() // FUNCTION: SHH 0x10585080 static L_Debug_FloatUp
+static bool L_Debug_FloatUp() // FUNCTION: SHH 0x10585080 static L_Debug_FloatUp // FUNCTION: SHH360 0x82579588 static L_Debug_FloatUp
 {
 	return (L_KeyboardDebugMode() && (IEngine()->Input()->DebugKeyState(0x49) || IEngine()->Input()->DebugKeyState(0xc9))) ||
-		(L_GamepadDebugMode() && IEngine()->Input()->GetDevice(INPUT_DEVICE_CONTROLLER, 0)->GetObjectState(INPUT_OBJECT_BUTTON, 0x10)->m_lOn);
+		(L_GamepadDebugMode() && IEngine()->Input()->GetDevice(INPUT_DEVICE_CONTROLLER, 0)->GetObjectState(INPUT_OBJECT_BUTTON, DEBUG_PAD_FLOAT_UP)->m_lOn);
 }
 
-static bool L_Debug_FloatDown() // FUNCTION: SHH 0x105851d0 static L_Debug_FloatDown
+static bool L_Debug_FloatDown() // FUNCTION: SHH 0x105851d0 static L_Debug_FloatDown // FUNCTION: SHH360 0x82579670 static L_Debug_FloatDown
 {
 	return (L_KeyboardDebugMode() && (IEngine()->Input()->DebugKeyState(0x51) || IEngine()->Input()->DebugKeyState(0xd1))) ||
-		(L_GamepadDebugMode() && IEngine()->Input()->GetDevice(INPUT_DEVICE_CONTROLLER, 0)->GetObjectState(INPUT_OBJECT_BUTTON, 0x11)->m_lOn);
+		(L_GamepadDebugMode() && IEngine()->Input()->GetDevice(INPUT_DEVICE_CONTROLLER, 0)->GetObjectState(INPUT_OBJECT_BUTTON, DEBUG_PAD_FLOAT_DOWN)->m_lOn);
 }
 
 bool ICharacter::IsInputDebugMode() const // FUNCTION: SHH 0x105845b0 // FUNCTION: SHH360 0x825791e0

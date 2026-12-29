@@ -36,7 +36,7 @@ int TDirectorItem::TItemList::ChildIdx(IObject* pObject, const char* pszName) //
 			break;
 		}
 	}
-
+#include "GCoreReal.h"
 	return nReturn;
 }
 
@@ -685,7 +685,7 @@ void IDirector::StopRunning(TDirectorItem* pItem, float fSplitTime) // FUNCTION:
 	pItem->Run(fSplitTime);
 }
 
-void IDirector::Cine_Tick(float fElapsed) // FUNCTION: SHH 0x10763da0 // STUB: SHH360 0x826cb958
+void IDirector::Cine_Tick(float fElapsed) // FUNCTION: SHH 0x10763da0 // FUNCTION: SHH360 0x826cb958
 {
 	if (m_bDirectChildren)
 	{
@@ -711,7 +711,7 @@ void IDirector::Cine_Tick(float fElapsed) // FUNCTION: SHH 0x10763da0 // STUB: S
 				fEndTime = MMax(MMax(fDirectorLastTime, fEndTime), TTickTime::TicksToTime(GetStreamedCinematicLength()));
 			}
 
-			aParams.elapsed = (float)(fEndTime - Cine_GetTime() + 1.0);
+			aParams.elapsed = (float)(fEndTime - Cine_GetTime() + GCORE_REAL(1.0));
 			m_bElapseToEndNextTick = false;
 
 			if (IStandard->base.pIF->pDynamicParams->bLogCinematics)

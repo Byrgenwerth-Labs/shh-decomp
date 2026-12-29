@@ -308,14 +308,14 @@ void ILevelProperties::GetSoundCategory(TString& soundBank, TString& cue, TStrin
 
 
 
-void ILevelProperties::SetActionLevel(bool bOn) // FUNCTION: SHH 0x1035d610 // STUB: SHH360 0x82417df8
+void ILevelProperties::SetActionLevel(bool bOn) // FUNCTION: SHH 0x1035d610 // FUNCTION: SHH360 0x82417df8
 {
 	m_noActionLevel = bOn;
-	((TCommandManager*)TCommandManager::GetSingleton())->LockCommand(0, 4, bOn);
-	((TCommandManager*)TCommandManager::GetSingleton())->LockCommand(0, 5, bOn);
+	((TCommandManager*)TCommandManager::GetSingleton())->LockCommand(INPUT_STREAM_0, TCommandId(4), bOn);
+	((TCommandManager*)TCommandManager::GetSingleton())->LockCommand(INPUT_STREAM_0, TCommandId(5), bOn);
 }
 
-void ILevelProperties::InitLevelLoaded() // FUNCTION: SHH 0x1035d660 // STUB: SHH360 0x82418ab8
+void ILevelProperties::InitLevelLoaded() // FUNCTION: SHH 0x1035d660 // FUNCTION: SHH360 0x82418ab8
 {
 	SetActionLevel(m_noActionLevel);
 	if (IStandard->base.pIF->pStaticParams->enableStreaming)
@@ -585,16 +585,16 @@ void ILevelProperties::QueryStreamInfo(TArray<TString>& dString, TArray<bool>& d
 
 
 
-
-
-
-
-TRGBA ILevelProperties::QueryBufferClearColor(const TRGB* fogColor) // FUNCTION: SHH 0x1035dc80 // STUB: SHH360 0x82418210
+TRGBA ILevelProperties::QueryBufferClearColor(const TRGB* fogColor) // FUNCTION: SHH 0x1035dc80 // FUNCTION: SHH360 0x82418210
 {
 	if (!fogColor)
 		return TRGBA(1.0f, 0.0f, 0.0f, 0.0f);
 
+#ifdef _XBOX
+	return TRGBA(1.0f, fogColor->r * fogColor->r, fogColor->g * fogColor->g, fogColor->b * fogColor->b);
+#else
 	return TRGBA(1.0f, (float)((double)fogColor->r * fogColor->r), (float)((double)fogColor->g * fogColor->g), (float)((double)fogColor->b * fogColor->b));
+#endif
 }
 
 

@@ -13,7 +13,7 @@
 #ifdef _XBOX
 #include "PC/StdMathMatrix_pc.hpp"
 #endif
-
+#include "GCoreReal.h"
 // GLOBAL: SHH 0x11debf00
 TAIMovementControllerFormationBase::TSortRef_DotToAlignment TAIMovementControllerFormationBase::s_sortRef_DotToAlignment;
 // GLOBAL: SHH 0x11debf10
@@ -245,7 +245,7 @@ unsigned int TAIMovementControllerFormationBase::Evaluate(bool bControllersBypas
 
 
 
-unsigned int TAIMovementControllerFormationBase::EvaluateAsFollower(TAISquad* pSquad, TAIMovementControllerFormationBase* pController) // FUNCTION: SHH 0x10e077d0 // STUB: SHH360 0x82b156c8
+unsigned int TAIMovementControllerFormationBase::EvaluateAsFollower(TAISquad* pSquad, TAIMovementControllerFormationBase* pController) // FUNCTION: SHH 0x10e077d0 // FUNCTION: SHH360 0x82b156c8
 {
 
 
@@ -294,7 +294,7 @@ unsigned int TAIMovementControllerFormationBase::EvaluateAsFollower(TAISquad* pS
 			TVector vToSectorTop = vSectorTop - vMyPos;
 			float fDistToTopSq = vToSectorTop.LengthSquared();
 
-			float fArrivalThresholdSq = sector.m_fSectorLength * 0.5;
+			float fArrivalThresholdSq = sector.m_fSectorLength * GCORE_REAL(0.5);
 			fArrivalThresholdSq *= fArrivalThresholdSq;
 
 			if (fDistToCenterSq > fArrivalThresholdSq)
@@ -327,7 +327,7 @@ unsigned int TAIMovementControllerFormationBase::EvaluateAsFollower(TAISquad* pS
 
 
 
-unsigned int TAIMovementControllerFormationBase::EvaluateAsLeader(TAISquad* pSquad) // FUNCTION: SHH 0x10e07b30 // STUB: SHH360 0x82b15980
+unsigned int TAIMovementControllerFormationBase::EvaluateAsLeader(TAISquad* pSquad) // FUNCTION: SHH 0x10e07b30 // STUB: SHH360 0x82b15980 // The indexed load of m_dSortedSectorIndices reverses the base and index registers.
 {
 	const TVector& vLeaderDest = m_pAI->GetBrain()->Get_DestPos();
 	const TArray<TAI*>& dSquadMembers = pSquad->GetSquadMembers();
@@ -359,7 +359,11 @@ unsigned int TAIMovementControllerFormationBase::EvaluateAsLeader(TAISquad* pSqu
 		{
 			ICharacter* pLeader = TAITools::FastCharacterCast(m_hFormationLeader);
 			const TVector& vLeaderPos = pLeader->Mtx_GetPosition();
-			int nAssigned = 0;
+#ifdef _XBOX
+			unsigned int nValidParticipants = 0;
+#else
+			int nValidParticipants = 0;
+#endif
 
 			ResetConfiguration();
 			m_dCharactersInFormation.Clear();
@@ -414,9 +418,9 @@ unsigned int TAIMovementControllerFormationBase::EvaluateAsLeader(TAISquad* pSqu
 				float fBestDistSq = FLT_MAX;
 				float fBestDot = -1.0f;
 				int iBestSector = -1;
-				for (unsigned short i = 0; i < m_dSortedSectorIndices.Length(); ++i)
+				for (unsigned short iSectorIdx = 0; iSectorIdx < m_dSortedSectorIndices.Length(); ++iSectorIdx)
 				{
-					unsigned int iSector = m_dSortedSectorIndices[i];
+					unsigned int iSector = m_dSortedSectorIndices[iSectorIdx];
 					TFormationSector& sector = m_dFormationSectors.At(iSector);
 					if (sector.m_hOccupant)
 						continue;
@@ -465,13 +469,13 @@ unsigned int TAIMovementControllerFormationBase::EvaluateAsLeader(TAISquad* pSqu
 
 				if (iBestSector >= 0)
 				{
-					++nAssigned;
+					++nValidParticipants;
 					m_dCharactersInFormation.Add(hParticipant);
 					m_dFormationSectors.At(iBestSector).m_hOccupant = hParticipant;
 				}
 			}
 
-			if (nAssigned == 0)
+			if (nValidParticipants == 0)
 			{
 				Reset();
 				return CONTROLLERFLAG_Pass;
@@ -495,7 +499,7 @@ unsigned int TAIMovementControllerFormationBase::EvaluateAsLeader(TAISquad* pSqu
 					if (sector.IsSet(0x40) && SectorIsBehindMember(m_hFormationLeader, iSector, pMember->GetAI()))
 						continue;
 
-					float fHalfLength = sector.m_fSectorLength * 0.5;
+					float fHalfLength = sector.m_fSectorLength * GCORE_REAL(0.5);
 					const TVector& vMemberPos = pMember->Mtx_GetPosition(); // R36: unused, the distance below reads the position again
 					pMember->GetAI()->GetOrientationPlane().ProjectPoint(vSectorWorldPosition);
 					float fDistSq = (vSectorWorldPosition - pMember->Mtx_GetPosition()).LengthSquared();
@@ -528,10 +532,6 @@ unsigned int TAIMovementControllerFormationBase::EvaluateAsLeader(TAISquad* pSqu
 
 	return CONTROLLERFLAG_Pass;
 }
-
-
-
-
 
 
 

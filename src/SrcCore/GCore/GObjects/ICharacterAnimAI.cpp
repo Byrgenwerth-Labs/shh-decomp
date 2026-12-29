@@ -182,7 +182,7 @@ void SetHeadEmotion() // FUNCTION: SHH 0x1055d920 // STUB: SHH360 0x825626c8
 
 
 
-float ICharacter::HowWellCanISeeObject(IObject* pObject, float rangeInInches, float FOVInDegrees, bool bPerformLineOfSightTrace) // FUNCTION: SHH 0x1055da80 // STUB: SHH360 0x82563160
+float ICharacter::HowWellCanISeeObject(IObject* pObject, float rangeInInches, float FOVInDegrees, bool bPerformLineOfSightTrace) // FUNCTION: SHH 0x1055da80 // FUNCTION: SHH360 0x82563160
 {
 	TVector eyePos = m_headtrackmgr.HeadPosition();
 
@@ -228,7 +228,7 @@ float ICharacter::HowWellCanISeeObject(IObject* pObject, float rangeInInches, fl
 					return 0.0f;
 				}
 			}
-			float facing = (normalLOS ^ pObject->Mtx_GetWorld().rz) * -0.5 + 0.5;
+			float facing = (normalLOS ^ pObject->Mtx_GetWorld().rz) * -GCORE_REAL(0.5) + GCORE_REAL(0.5);
 			return 1.0f - (angle / FOVInDegrees + distance / rangeInInches + facing) * 0.33f;
 		}
 	}

@@ -7,7 +7,7 @@
 #include "CharScriptImplement.h"
 #include "AI.h"
 #include "../../GScriptCore/ScriptAPIDefs.h"
-
+#include "GCoreReal.h"
 
 
 
@@ -90,10 +90,10 @@ void scripting::TScriptCharacter::Health_RestorePoints(float amount) // FUNCTION
 	m_owner->Health_Change(amount, false, 0);
 }
 
-void scripting::TScriptCharacter::Health_RestorePercentage(float amount) // FUNCTION: SHH 0x105bc120 // STUB: SHH360 0x825a1ac0
+void scripting::TScriptCharacter::Health_RestorePercentage(float amount) // FUNCTION: SHH 0x105bc120 // FUNCTION: SHH360 0x825a1ac0
 {
 	m_owner->Health_Change(
-		m_owner->Health_GetMax() * amount / 100.0, false, 0);
+		m_owner->Health_GetMax() * amount / GCORE_REAL(100.0), false, 0);
 }
 float scripting::TScriptCharacter::TargetHealth_GetPercentage() // FUNCTION: SHH 0x105bc170 // FUNCTION: SHH360 0x825a1df8
 {

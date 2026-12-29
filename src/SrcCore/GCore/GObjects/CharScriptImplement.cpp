@@ -22,7 +22,7 @@ struct TCapsuleRef;
 #include "../GOPhysics.h"
 TCharScriptData* TCharScriptData::pScriptDataList = 0; // GLOBAL: SHH 0x11a9d1c8
 #include "ChunkSystemHelpers.h"
-
+#include "GCoreReal.h"
 
 
 
@@ -590,7 +590,7 @@ bool TCharScript_Render::AddBodyPartToGroup(int index) // FUNCTION: SHH 0x1058a6
 	return true;
 }
 
-bool TCharScript_Render::HideMaterialGroup(const TIDString& pGroupName, ICharacter* pCharacter, const TVector& vChSVelocity, float fRotSpeed, float fRandomize, int nEffectID) // FUNCTION: SHH 0x1058a6a0 // STUB: SHH360 0x82582cc8
+bool TCharScript_Render::HideMaterialGroup(const TIDString& pGroupName, ICharacter* pCharacter, const TVector& vChSVelocity, float fRotSpeed, float fRandomize, int nEffectID) // FUNCTION: SHH 0x1058a6a0 // FUNCTION: SHH360 0x82582cc8
 {
 	TCharScript_Render::TGroup* pGroup = FindGroup(pGroupName);
 	if (!pGroup) return false;
@@ -602,7 +602,7 @@ bool TCharScript_Render::HideMaterialGroup(const TIDString& pGroupName, ICharact
 	for (int i = 0; i < pGroup->m_dBodyParts.Length(); i++)
 	{
 
-		TVector vWSVelocity = *pCharacter->Mtx_GetWorld().Get_Matrix3() * ((TGO::RandNormal() * fRandomize + vChSVelocity.Normal() * (1.0 - fRandomize)).Normal() * vChSVelocity.Length());
+		TVector vWSVelocity = *pCharacter->Mtx_GetWorld().Get_Matrix3() * ((TGO::RandNormal() * fRandomize + vChSVelocity.Normal() * (GCORE_REAL(1.0) - fRandomize)).Normal() * vChSVelocity.Length());
 
 
 		TRotation rotation;

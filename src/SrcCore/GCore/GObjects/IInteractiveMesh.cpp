@@ -5,6 +5,7 @@
 #ifdef _XBOX
 #include <Slayer\standard\StdBitField.h>
 #endif
+#include "GCoreReal.h"
 #include "StdIDString.hpp"
 #include "StdDynArray.hpp"
 #include <Slayer\standard\TPropertySystem.h>
@@ -114,7 +115,6 @@ void ModfiyMeshParts(IInteractiveMesh* pIMesh, TArray<TInteractiveMeshModify>& d
 		}
 	}
 }
-
 
 
 void UpdateObjectAnimation(IMesh* pIMesh, float time, float& animationTween, float tweenTicks, float elapsed) // FUNCTION: SHH 0x10383ea0 // FUNCTION: SHH360 0x8242c110
@@ -3350,7 +3350,7 @@ void TInteractiveMeshManager::Cleanup() // FUNCTION: SHH 0x10394740
 // FUNCTION: SHH 0x103f4590 ??4TLinkedMeshMapEntry@@QAEAAU0@ABU0@@Z // FUNCTION: SHH360 0x8242d4c0
 // FUNCTION: SHH 0x103f5780 ??1TLinkedMeshMapEntry@@QAE@XZ // FUNCTION: SHH360 0x8242a710
 
-void TInteractiveMeshManager::GetCharacterIMSInfo(ICharacter* pCharacter, TInteractiveMeshInfo& info) // FUNCTION: SHH 0x10394ce0 // STUB: SHH360 0x82442380
+void TInteractiveMeshManager::GetCharacterIMSInfo(ICharacter* pCharacter, TInteractiveMeshInfo& info) // FUNCTION: SHH 0x10394ce0 // FUNCTION: SHH360 0x82442380
 {
 	if (!pCharacter)
 		return;
@@ -3411,7 +3411,11 @@ void TInteractiveMeshManager::GetCharacterIMSInfo(ICharacter* pCharacter, TInter
 				if (pCharacter->GetAI()->GetMovement()->IsMoving())
 				{
 					float fMaxDist = pCharacter->GetAI()->GetBrain()->Get_DistanceToDest();
+#ifdef _XBOX
+					fMaxDist *= fMaxDist;
+#else
 					fMaxDist = (float)((double)fMaxDist * (double)fMaxDist);
+#endif
 					if (fMaxDist < fDistSQ)
 						continue;
 					vToDest = pCharacter->GetAI()->GetMovement()->GetMovementDest() - pCharacter->Mtx_GetPosition();
@@ -3466,7 +3470,11 @@ void TInteractiveMeshManager::GetCharacterIMSInfo(ICharacter* pCharacter, TInter
 							const TVector& vAttachmentFacing = bound.m_pMeshAttachment->GetWorld().rz;
 							float fDot = vAttachmentFacing ^ vFacing;
 							float fRad = MACos(fDot);
+#ifdef _XBOX
+							float fAngle = fRad * 57.29578f;
+#else
 							float fAngle = (float)((double)fRad * (double)57.29578f);
+#endif
 							if (fAngle < fFacingAngle)
 							{
 								TInteractiveMeshEntry& entry = info.m_dUsable.AddAndGet(TInteractiveMeshEntry());
@@ -3488,14 +3496,6 @@ void TInteractiveMeshManager::GetCharacterIMSInfo(ICharacter* pCharacter, TInter
 		}
 	}
 }
-
-
-
-
-
-
-
-
 
 
 
@@ -6462,7 +6462,7 @@ void IInteractiveMesh::Prop_Serialize() // FUNCTION: SHH 0x103a6cb0 // STUB: SHH
 	GetClassScriptDef()->Prop_AddInstPtr("Chain Next IMS", m_pNextIMS, 0)->SetHelpText("The character using the current IMS will be copied into the IInteractiveMeshTrigger this points to and then it is triggered")->nSlayEdPropType = 2;
 }
 #include "StdMathLineSeg.h"
-bool IInteractiveMesh::ReadyToUse(ICharacter* pChar, bool& bAutoStarting, bool& bAlign, float& HorizontalDist, float& Angle, scripting::TScriptCharacter::ReplicatedControls& Controls, bool& bHasReq, bool& bHasFailSequence, float FullSpeedDist, float FullSpeedAngle) // FUNCTION: SHH 0x103a7620 // STUB: SHH360 0x8246f008
+bool IInteractiveMesh::ReadyToUse(ICharacter* pChar, bool& bAutoStarting, bool& bAlign, float& HorizontalDist, float& Angle, scripting::TScriptCharacter::ReplicatedControls& Controls, bool& bHasReq, bool& bHasFailSequence, float FullSpeedDist, float FullSpeedAngle) // FUNCTION: SHH 0x103a7620 // FUNCTION: SHH360 0x8246f008
 {
 	bHasReq = true;
 	bHasFailSequence = false;
@@ -6576,11 +6576,11 @@ bool IInteractiveMesh::ReadyToUse(ICharacter* pChar, bool& bAutoStarting, bool& 
 								{
 									float dist;
 									if (bound.m_pInteractiveAttachment->m_bound.m_idsType == TIDStringLiteral("Box"))
-										dist = bound.m_pInteractiveAttachment->m_bound.m_box.m_width * 0.5;
+										dist = bound.m_pInteractiveAttachment->m_bound.m_box.m_width * GCORE_REAL(0.5);
 									else if (bound.m_pInteractiveAttachment->m_bound.m_idsType == TIDStringLiteral("Sphere"))
-										dist = bound.m_pInteractiveAttachment->m_bound.m_sphere.m_radius * 0.5;
+										dist = bound.m_pInteractiveAttachment->m_bound.m_sphere.m_radius * GCORE_REAL(0.5);
 									else
-										dist = bound.m_pInteractiveAttachment->m_bound.m_cylinder.m_radius * 0.5;
+										dist = bound.m_pInteractiveAttachment->m_bound.m_cylinder.m_radius * GCORE_REAL(0.5);
 
 									vStart = targetMatrix.rl + targetMatrix.rx * dist;
 									vEnd = targetMatrix.rl + (-targetMatrix.rx) * dist;
@@ -7625,7 +7625,7 @@ bool IInteractiveMesh::StartInteraction(int CharacterID, int boundRepId, int Sta
 
 
 #include "StdMathLineSeg.h"
-void IInteractiveMesh::CalculateAlignmentMatrix(TIDString& AlignmentMode) // FUNCTION: SHH 0x103ae3e0 // STUB: SHH360 0x82431588
+void IInteractiveMesh::CalculateAlignmentMatrix(TIDString& AlignmentMode) // FUNCTION: SHH 0x103ae3e0 // FUNCTION: SHH360 0x82431588
 {
 	ICharacter* pCharacter = static_cast<ICharacter*>(TGO::GetObject(m_characterID, false));
 	if (!pCharacter)
@@ -7643,11 +7643,11 @@ void IInteractiveMesh::CalculateAlignmentMatrix(TIDString& AlignmentMode) // FUN
 	{
 		float dist;
 		if (m_pInteractiveAttachment->m_bound.m_idsType == TIDStringLiteral("Box"))
-			dist = m_pInteractiveAttachment->m_bound.m_box.m_width * 0.5;
+			dist = m_pInteractiveAttachment->m_bound.m_box.m_width * GCORE_REAL(0.5);
 		else if (m_pInteractiveAttachment->m_bound.m_idsType == TIDStringLiteral("Sphere"))
-			dist = m_pInteractiveAttachment->m_bound.m_sphere.m_radius * 0.5;
+			dist = m_pInteractiveAttachment->m_bound.m_sphere.m_radius * GCORE_REAL(0.5);
 		else
-			dist = m_pInteractiveAttachment->m_bound.m_cylinder.m_radius * 0.5;
+			dist = m_pInteractiveAttachment->m_bound.m_cylinder.m_radius * GCORE_REAL(0.5);
 
 		vStart = m_targetMatrix.rl + m_targetMatrix.rx * dist;
 		vEnd = m_targetMatrix.rl + (-m_targetMatrix.rx) * dist;
@@ -7659,9 +7659,9 @@ void IInteractiveMesh::CalculateAlignmentMatrix(TIDString& AlignmentMode) // FUN
 		TVector v = pCharacter->Mtx_GetPosition() - m_targetMatrix.rl;
 		v.Normalize();
 		if (m_pInteractiveAttachment->m_bound.m_idsType == TIDStringLiteral("Sphere"))
-			v *= m_pInteractiveAttachment->m_bound.m_sphere.m_radius * 0.5;
+			v *= m_pInteractiveAttachment->m_bound.m_sphere.m_radius * GCORE_REAL(0.5);
 		else
-			v *= m_pInteractiveAttachment->m_bound.m_cylinder.m_radius * 0.5;
+			v *= m_pInteractiveAttachment->m_bound.m_cylinder.m_radius * GCORE_REAL(0.5);
 
 		m_targetMatrix.rl += v;
 		m_targetMatrix.rz = p - pCharacter->Mtx_GetPosition();

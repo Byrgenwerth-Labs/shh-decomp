@@ -12,7 +12,7 @@
 #include "StdBitField.h"
 #endif
 #undef GetObject
-
+#include "GCoreReal.h"
 
 
 
@@ -204,7 +204,7 @@ IBreakable* TAIGoalDestroyBreakable::GetBreakableFromFact(TAIWMFact* pFact) // F
 	return rtti_cast<IBreakable>(TGO::GetObject(hObject, false));
 }
 
-bool TAIGoalDestroyBreakable::IsBreakableBlockingTarget(IBreakable* pBreakable) // FUNCTION: SHH 0x10e03640 // STUB: SHH360 0x82b10938
+bool TAIGoalDestroyBreakable::IsBreakableBlockingTarget(IBreakable* pBreakable) // FUNCTION: SHH 0x10e03640 // FUNCTION: SHH360 0x82b10938
 {
 	ASSERT(pBreakable);
 
@@ -238,7 +238,7 @@ bool TAIGoalDestroyBreakable::IsBreakableBlockingTarget(IBreakable* pBreakable) 
 
 
 	if (angle > 180.0)
-		angle = 360.0 - angle;
+		angle = GCORE_REAL(360.0) - angle;
 
 	if (angle > maxAngle)
 		return false;

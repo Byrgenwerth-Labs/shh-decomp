@@ -1102,10 +1102,16 @@ void IDialogueTreePoint::Prop_Serialize() // FUNCTION: SHH 0x10d43640 // FUNCTIO
 
 
 
-bool SimulateScriptInput() // FUNCTION: SHH 0x10d436b0 // STUB: SHH360 0x82a882e8
+bool SimulateScriptInput() // FUNCTION: SHH 0x10d436b0 // FUNCTION: SHH360 0x82a882e8
 {
-	enum { COMMAND_ROLL = 34, FIRST_PERSON_COMPONENT_ID = 37 };
+	enum { FIRST_PERSON_COMPONENT_ID = 37 };
+#ifdef _XBOX
+	const COMMAND COMMAND_KICK = COMMAND(5);
+	if (TGO::GetButton(COMMAND_KICK, INPUT_STREAM_INVALID, true)
+#else
+	enum { COMMAND_ROLL = 34 };
 	if (TGO::GetButton(static_cast<unsigned char>(COMMAND_ROLL), static_cast<unsigned char>(INPUT_STREAM_INVALID), true)
+#endif
 		&& !TGO::GetCameraManager()->GetPrimaryCamera()->FindComponent(FIRST_PERSON_COMPONENT_ID))
 		return true;
 
@@ -1173,12 +1179,6 @@ void IDialogueTreeManager::Tick(const TGTickParams& params) // FUNCTION: SHH 0x1
 			ActivateBestMatch();
 	}
 }
-
-
-
-
-
-
 
 
 

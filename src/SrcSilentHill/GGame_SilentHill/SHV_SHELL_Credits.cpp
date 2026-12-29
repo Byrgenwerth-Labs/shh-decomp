@@ -92,16 +92,27 @@ bool _UI::TUICreditsScript::Call(TIDString scriptMessage) // FUNCTION: SHH 0x10d
 	return true;
 }
 
-void _UI::TUICreditsScript::Tick(float elapsed) // FUNCTION: SHH 0x10d8d220 // STUB: SHH360 0x82ac39c0
+void _UI::TUICreditsScript::Tick(float elapsed) // FUNCTION: SHH 0x10d8d220 // FUNCTION: SHH360 0x82ac39c0
 {
 	if (GetSilentHillScriptInterface()->GetManager()->GetScreenList()->GetCurrentScreen()->GetName() != TIDStringLiteral("CreditsScreen"))
 	{
 		return;
 	}
 
+#ifdef _XBOX
+	if (m_timeUntilNextCredit > 0.0f)
+	{
+		m_timeUntilNextCredit -= elapsed;
+		return;
+	}
+#endif
 	if (TManager_SilentHill::GameMode() == GAMEMODE_Game &&
 		ISilentHillCreditsTrigger::m_sCurrentCreditsTrigger &&
+#ifdef _XBOX
+		TGO::GetButton(COMMAND(0x30), INPUT_STREAM(GetSilentHillScriptInterface()->GetPlayerInputStream()), true))
+#else
 		TGO::GetButton(0x30, GetSilentHillScriptInterface()->GetPlayerInputStream(), true))
+#endif
 	{
 		TUIController* pController = rtti_cast<TUIController>(GetScriptInterface()->GetManager()->GetScreenList()->GetScreen(TIDStringLiteral("CreditsScreen"))->GetController("CreditsFadeOut"));
 		if (pController)
@@ -114,12 +125,13 @@ void _UI::TUICreditsScript::Tick(float elapsed) // FUNCTION: SHH 0x10d8d220 // S
 		}
 	}
 
+#ifndef _XBOX
 	if (m_timeUntilNextCredit > 0.0f)
 	{
 		m_timeUntilNextCredit -= elapsed;
 		return;
 	}
-
+#endif
 	if (m_currentCreditIndex >= m_dCreditsList.Length())
 	{
 		static float s_letCreditsFinish = 12.0f;

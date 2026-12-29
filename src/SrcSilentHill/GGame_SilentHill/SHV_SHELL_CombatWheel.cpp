@@ -1,4 +1,7 @@
 #include "SHV_SHELL_CombatWheel.h"
+#ifdef _XBOX
+#include "SHV_SHELL_GameScript.h"
+#endif
 #include "IWeapon.h"
 #include "SHV_TBlurJitter.h"
 #include "SHV_ISilentHillGuiManager.h"
@@ -14,13 +17,11 @@
 #include "SHV_IRadio.h"
 #include "ICharacter.h"
 #include "../GScript_SilentHill/SHV_ScriptMessage.h"
-
 namespace
 {
 	const unsigned char COMBATWHEEL_COMMAND_RELOAD = 10;
 	const int COMBATWHEEL_NUM_NODES = 8;
 }
-
 #include "ICinematicsManager.h"
 #include "../../Slayer/Engine/eGraphics/MoviePlayer/RndPlaybackInterface.h"
 #include "SHV_IInvestigation.h"
@@ -37,7 +38,6 @@ namespace
 #include "SHV_WpncomSHVInfo.h"
 #include "../../SrcCore/GCore/VariableSystem.h"
 #include "WpnComAmmo.h"
-
 
 
 
@@ -220,7 +220,11 @@ TWeaponComponentSHVInfo* _UI::TCombatWheelNode::GetUpgradedWeaponInfo() const //
 
 bool _UI::TCombatWheelNode::IsAvailable() const // FUNCTION: SHH 0x10d86190 // FUNCTION: SHH360 0x82abf958
 {
+#ifdef _XBOX
+	return m_pWeapon != 0;
+#else
 	return m_pWeapon.GetPtr() != 0;
+#endif
 }
 
 bool _UI::TCombatWheelNode::IsUpgraded() const // FUNCTION: SHH 0x10d861b0 // FUNCTION: SHH360 0x82ac0048
@@ -335,17 +339,18 @@ bool _UI::TUICombatWheelScript::ShouldWheelTick() const // FUNCTION: SHH 0x10d86
 	return true;
 }
 
-void _UI::TUICombatWheelScript::Tick(float elapsed) // FUNCTION: SHH 0x10d86740 // STUB: SHH360 0x82ac2840
+void _UI::TUICombatWheelScript::Tick(float elapsed) // FUNCTION: SHH 0x10d86740 // STUB: SHH360 0x82ac2840 // Both inlined IsAvailable checks use cmplwi where Xbox uses cmpwi.
 {
 	if (elapsed == 0.0f)
 		return;
 
-	unsigned char inputStream = static_cast<unsigned char>(GetSilentHillScriptInterface()->GetPlayerInputStream());
-	bool bWheelButtonOn = TGO::GetButton(0xa, inputStream, false);
-	bool bDpadUpOn = TGO::GetButton(0x1a, inputStream, false);
-	bool bDpadLeftOn = TGO::GetButton(0x1c, inputStream, false);
-	bool bDpadRightOn = TGO::GetButton(0x1d, inputStream, false);
+	TInputStreamId inputStream = TInputStreamId(GetSilentHillScriptInterface()->GetPlayerInputStream());
+	bool bWheelButtonOn = TGO::GetButton(TCommandId(0xa), inputStream, false);
+	bool bDpadUpOn = TGO::GetButton(TCommandId(0x1a), inputStream, false);
+	bool bDpadLeftOn = TGO::GetButton(TCommandId(0x1c), inputStream, false);
+	bool bDpadRightOn = TGO::GetButton(TCommandId(0x1d), inputStream, false);
 
+#ifndef _XBOX
 	int quickSlot = -1;
 	if (TGO::GetButton(0x51, inputStream, false))
 		quickSlot = 0;
@@ -363,11 +368,16 @@ void _UI::TUICombatWheelScript::Tick(float elapsed) // FUNCTION: SHH 0x10d86740 
 		quickSlot = 6;
 	else if (TGO::GetButton(0x58, inputStream, false))
 		quickSlot = 7;
+#endif
 
 	if (m_timeUntilNextDpadPress >= 0.0f)
 		m_timeUntilNextDpadPress -= elapsed;
 
+#ifdef _XBOX
+	if (!bWheelButtonOn && !bDpadUpOn && !bDpadLeftOn && !bDpadRightOn && !IsWheelActive() && m_wheelButtonHeldElapsed <= 0.0f)
+#else
 	if (!bWheelButtonOn && !bDpadUpOn && !bDpadLeftOn && !bDpadRightOn && quickSlot == -1 && !IsWheelActive() && m_wheelButtonHeldElapsed <= 0.0f)
+#endif
 		return;
 
 	if (!ShouldWheelTick())
@@ -401,6 +411,7 @@ void _UI::TUICombatWheelScript::Tick(float elapsed) // FUNCTION: SHH 0x10d86740 
 			m_timeUntilNextDpadPress = 0.5f;
 			return;
 		}
+#ifndef _XBOX
 		if (quickSlot != -1)
 		{
 			ClearNodeList();
@@ -425,24 +436,25 @@ void _UI::TUICombatWheelScript::Tick(float elapsed) // FUNCTION: SHH 0x10d86740 
 				}
 			}
 		}
+#endif
 	}
 
 	if (InInspectionMode())
 	{
 		m_pInspectItem->Tick(elapsed);
-		if (TGO::GetButton(0x31, inputStream, true))
+		if (TGO::GetButton(TCommandId(0x31), inputStream, true))
 		{
 			ClearInspectionMode();
 			UpdateCurrentItemTitle();
 			return;
 		}
-		if (TGO::GetButton(0x44, inputStream, true))
+		if (TGO::GetButton(TCommandId(0x44), inputStream, true))
 		{
 			ClearInspectionMode();
 			UpdateCurrentItemTitle();
 			return;
 		}
-		if (TGO::GetButton(0x2e, inputStream, true))
+		if (TGO::GetButton(TCommandId(0x2e), inputStream, true))
 		{
 			ClearInspectionMode();
 			UpdateCurrentItemTitle();
@@ -454,27 +466,37 @@ void _UI::TUICombatWheelScript::Tick(float elapsed) // FUNCTION: SHH 0x10d86740 
 
 	if (IsWheelActive())
 	{
+#ifndef _XBOX
 		bool bMousePressed = TGO::GetButton(0x4f, inputStream, true);
-		if (TGO::GetButton(8, inputStream, true) == true)
+#endif
+		if (TGO::GetButton(TCommandId(8), inputStream, true) == true)
 		{
 			TurnOffWheel(false);
 			GetSilentHillScriptInterface()->QuickInventory_Activate();
 			return;
 		}
-		if (TGO::GetButton(0x31, inputStream, true))
+		if (TGO::GetButton(TCommandId(0x31), inputStream, true))
 		{
 			TurnOffWheel(false);
 			return;
 		}
+#ifdef _XBOX
+		if (TGO::GetButton(TCommandId(0x36), inputStream, true))
+#else
 		TUICursorHoverController* pFlashlightHover = static_cast<TUICursorHoverController*>(IUIManager::Instance()->GetController(TIDStringLiteral("CombatWheelHover_Flashlight")));
-		if (TGO::GetButton(0x36, inputStream, true) || ((!IStandard->base.pIF->pDynamicParams->inputstream || static_cast<IMouseCursor*>(IMouseCursor::GetSingleton())->IsCursorEnabled()) && bMousePressed && pFlashlightHover && pFlashlightHover->IsHovering()))
+		if (TGO::GetButton(TCommandId(0x36), inputStream, true) || ((!IStandard->base.pIF->pDynamicParams->inputstream || static_cast<IMouseCursor*>(IMouseCursor::GetSingleton())->IsCursorEnabled()) && bMousePressed && pFlashlightHover && pFlashlightHover->IsHovering()))
+#endif
 		{
 			ToggleFlashlight();
 			UpdateFlashlight();
 			return;
 		}
+#ifdef _XBOX
+		if (TGO::GetButton(TCommandId(0x37), inputStream, true))
+#else
 		TUICursorHoverController* pRadio = static_cast<TUICursorHoverController*>(IUIManager::Instance()->GetController(TIDStringLiteral("CombatWheelHover_Radio")));
-		if (TGO::GetButton(0x37, inputStream, true) || ((!IStandard->base.pIF->pDynamicParams->inputstream || static_cast<IMouseCursor*>(IMouseCursor::GetSingleton())->IsCursorEnabled()) && bMousePressed && pRadio && pRadio->IsHovering()))
+		if (TGO::GetButton(TCommandId(0x37), inputStream, true) || ((!IStandard->base.pIF->pDynamicParams->inputstream || static_cast<IMouseCursor*>(IMouseCursor::GetSingleton())->IsCursorEnabled()) && bMousePressed && pRadio && pRadio->IsHovering()))
+#endif
 		{
 			ToggleRadio();
 			UpdateRadio();
@@ -483,20 +505,35 @@ void _UI::TUICombatWheelScript::Tick(float elapsed) // FUNCTION: SHH 0x10d86740 
 		int selectedIndex = GetSelectedIndex();
 		if (selectedIndex != -1 && !m_dNodeList[selectedIndex].IsAvailable())
 			selectedIndex = GetClosestSelectedIndex(selectedIndex);
+#ifdef _XBOX
+		if (m_currentSelectedIndex == -1 && selectedIndex != -1)
+		{
+			TArray<TUIHelpButtonData> dButtonList;
+			dButtonList.Add(TUIHelpButtonData(0x2e, TIDStringLiteral("IDS_SHELL_EQUIP")));
+			dButtonList.Add(TUIHelpButtonData(0x44, TIDStringLiteral("IDS_SHELL_INSPECT")));
+			dButtonList.Add(TUIHelpButtonData(0x31, TIDStringLiteral("IDS_SHELL_BACK")));
+			GetSilentHillScriptInterface()->HelpButton_Activate(dButtonList);
+		}
+#else
 		if (IStandard->base.pIF->pDynamicParams->inputstream && !static_cast<IMouseCursor*>(IMouseCursor::GetSingleton())->IsCursorEnabled())
+#endif
 		{
 			if (m_currentSelectedIndex != -1 && selectedIndex == -1)
 				selectedIndex = m_currentSelectedIndex;
 		}
 		if (selectedIndex == m_currentSelectedIndex)
 		{
-			if (selectedIndex != -1 && TGO::GetButton(0x44, inputStream, true))
+			if (selectedIndex != -1 && TGO::GetButton(TCommandId(0x44), inputStream, true))
 			{
 				EnterInspectionMode();
 				UpdateCurrentItemTitle();
 				return;
 			}
-			if (selectedIndex != -1 && (TGO::GetButton(0x2e, inputStream, true) || ((!IStandard->base.pIF->pDynamicParams->inputstream || static_cast<IMouseCursor*>(IMouseCursor::GetSingleton())->IsCursorEnabled()) && bMousePressed)))
+#ifdef _XBOX
+			if (selectedIndex != -1 && TGO::GetButton(TCommandId(0x2e), inputStream, true))
+#else
+			if (selectedIndex != -1 && (TGO::GetButton(TCommandId(0x2e), inputStream, true) || ((!IStandard->base.pIF->pDynamicParams->inputstream || static_cast<IMouseCursor*>(IMouseCursor::GetSingleton())->IsCursorEnabled()) && bMousePressed)))
+#endif
 			{
 				TurnOffWheel(true);
 				return;
@@ -508,9 +545,15 @@ void _UI::TUICombatWheelScript::Tick(float elapsed) // FUNCTION: SHH 0x10d86740 
 			{
 				TurnOffController(m_currentSelectedIndex);
 				TurnOnController(selectedIndex);
+#ifdef _XBOX
+				m_currentSelectedIndex = selectedIndex;
+				UpdateCurrentItemTitle();
+#endif
 			}
+#ifndef _XBOX
 			m_currentSelectedIndex = selectedIndex;
 			UpdateCurrentItemTitle();
+#endif
 		}
 	}
 

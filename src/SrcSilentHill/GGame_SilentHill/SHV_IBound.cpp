@@ -5,6 +5,7 @@
 #else
 #include <InstanceManager.h>
 #endif
+#include "GCoreReal.h"
 #include "SHV_IBound.h"
 #include "StdDynArray.hpp"
 #include "StdMathPlane.h"
@@ -59,7 +60,6 @@ const char* IBound::SlayEd_QueryDrawSpriteID() // FUNCTION: SHH 0x10e0e640
 {
 	return "bound";
 }
-
 void IBound::Prop_Serialize() // FUNCTION: SHH 0x10e0e650 // FUNCTION: SHH360 0x82b19650
 {
 	Parent::Prop_Serialize();
@@ -92,7 +92,7 @@ bool IBound::Init() // FUNCTION: SHH 0x10e0e820 // FUNCTION: SHH360 0x82b193d0
 	return true;
 }
 
-bool IBound::CreateCollision() // FUNCTION: SHH 0x10e0e950 // STUB: SHH360 0x82b18008
+bool IBound::CreateCollision() // FUNCTION: SHH 0x10e0e950 // FUNCTION: SHH360 0x82b18008
 {
 	if (!m_CreateCollision)
 	{
@@ -138,8 +138,8 @@ bool IBound::CreateCollision() // FUNCTION: SHH 0x10e0e950 // STUB: SHH360 0x82b
 			Warning(WARNING_LevelDesign, TString("Object %s has collision with a height, width, and depth less than or equal to 0. This is invalid.", *m_instanceName.ToString()));
 			return false;
 		}
-		PhantomProps.m_offset.y = m_BoundHeight * 0.5;
-		physics::collision::CreatePhantom(this, PhantomProps, physics::CreateShape(physics::TBoxProps(TVector(m_BoundDepth * 0.5, m_BoundHeight * 0.5, m_BoundWidth * 0.5))));
+		PhantomProps.m_offset.y = m_BoundHeight * GCORE_REAL(0.5);
+		physics::collision::CreatePhantom(this, PhantomProps, physics::CreateShape(physics::TBoxProps(TVector(m_BoundDepth * GCORE_REAL(0.5), m_BoundHeight * GCORE_REAL(0.5), m_BoundWidth * GCORE_REAL(0.5)))));
 		break;
 	}
 
