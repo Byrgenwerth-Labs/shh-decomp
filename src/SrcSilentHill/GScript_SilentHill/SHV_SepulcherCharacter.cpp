@@ -216,7 +216,7 @@ bool char_script_Sepulcher::CheckActionPreconditions(EAIActionType action, TAIBr
 	switch (action) { default: return parent::CheckActionPreconditions(action, Brain); }
 }
 
-bool char_script_Sepulcher::Script_ExecuteScript(const TIDString& ScriptName, void* __pOptionalData) // FUNCTION: SHH 0x10a67cf0 // STUB: SHH360 0x82d97210
+bool char_script_Sepulcher::Script_ExecuteScript(const TIDString& ScriptName, void* __pOptionalData) // FUNCTION: SHH 0x10a67cf0 // FUNCTION: SHH360 0x82d97210
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Sepulcher);
 	if (ScriptName == TIDStringLiteral("HitInTheSack"))
@@ -270,6 +270,7 @@ bool char_script_Sepulcher::Script_ExecuteScript(const TIDString& ScriptName, vo
 		c.bHitWithPunch = true;
 		return true;
 	}
+#ifndef _XBOX
 	else if (ScriptName == TIDStringLiteral("HitWithSlam"))
 	{
 		c.Coll_EnableOffensive(c.m_capsule_Dbind_leftHand, false);
@@ -280,6 +281,7 @@ bool char_script_Sepulcher::Script_ExecuteScript(const TIDString& ScriptName, vo
 		c.Coll_EnableOffensive(c.m_capsule_Dbind_rightForearmRoll1, false);
 		return true;
 	}
+#endif
 	else if (ScriptName == TIDStringLiteral("HitWithArmStuck"))
 	{
 		c.bHitWhileArmStuck = true;
@@ -328,7 +330,7 @@ void char_script_Sepulcher::TickStateManager(float elapsed) // FUNCTION: SHH 0x1
 	c.ExecuteConditionalScripts(elapsed);
 }
 
-void char_script_Sepulcher::UpdateVariables(float elapsed) // FUNCTION: SHH 0x10a68740 // STUB: SHH360 0x82d97728
+void char_script_Sepulcher::UpdateVariables(float elapsed) // FUNCTION: SHH 0x10a68740 // FUNCTION: SHH360 0x82d97728
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Sepulcher);
 	parent::UpdateVariables(elapsed);
@@ -350,7 +352,9 @@ void char_script_Sepulcher::UpdateVariables(float elapsed) // FUNCTION: SHH 0x10
 	}
 	c.tAttackTimer++;
 	c.tMeatSackHitTimer++;
+#ifndef _XBOX
 	c.Stun_Change(1000.0f);
+#endif
 }
 
 void char_script_Sepulcher::ExecuteFirstScriptTick(float elapsed) // FUNCTION: SHH 0x10a689e0 // FUNCTION: SHH360 0x82d962e0

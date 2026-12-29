@@ -180,7 +180,7 @@ void char_script_Amnion::TickScript(float elapsed) // FUNCTION: SHH 0x10a8afa0 /
 	}
 }
 
-bool char_script_Amnion::IsMoveConditionMet(unsigned int moveCondition, float damage, unsigned int hitLocation, int stun) // FUNCTION: SHH 0x10a8b170 // STUB: SHH360 0x82db0208
+bool char_script_Amnion::IsMoveConditionMet(unsigned int moveCondition, float damage, unsigned int hitLocation, int stun) // FUNCTION: SHH 0x10a8b170 // FUNCTION: SHH360 0x82db0208
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Amnion);
 	bool pass = true;
@@ -193,8 +193,10 @@ bool char_script_Amnion::IsMoveConditionMet(unsigned int moveCondition, float da
 		pass &= (c.IsCurSequence(sq_idx_Amnion_BF_Stunned) || c.IsCurSequence(sq_idx_Amnion_BF_R1_StunnedStomach));
 	if (moveCondition & 0x8000)
 		pass &= (c.Health_GetPoints() <= c.Health_GetCriticalPoints());
+#ifndef _XBOX
 	if (moveCondition & 0x10000)
 		pass &= (c.Health_GetPoints() <= 75.0);
+#endif
 	return pass;
 }
 

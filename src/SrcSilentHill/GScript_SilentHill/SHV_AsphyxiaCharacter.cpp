@@ -59,7 +59,7 @@ void char_script_Asphyxia::PreCache() // FUNCTION: SHH 0x10a7a5c0 // FUNCTION: S
 	c.SoundPreCache("asphyxia");
 }
 
-void char_script_Asphyxia::InitScript() // FUNCTION: SHH 0x10a7a770 // STUB: SHH360 0x82da4d18
+void char_script_Asphyxia::InitScript() // FUNCTION: SHH 0x10a7a770 // FUNCTION: SHH360 0x82da4d18
 {
 	parent::InitScript(); SCRIPT_CHARACTER_CONTEXT(char_script_Asphyxia);
 	c.SoundCache("asphyxia", -1);
@@ -73,7 +73,11 @@ void char_script_Asphyxia::InitScript() // FUNCTION: SHH 0x10a7a770 // STUB: SHH
 	c.CAM_Asph_Strug_Lose = c.AnimCam_Load("CAM_Asph_Strug_Lose");
 	c.CAM_Asph_Strug_Win = c.AnimCam_Load("CAM_Asph_Strug_Win");
 	TailCapsuleHandle = c.CreateBoundToBoneCharacterProxyBoundCylinder(false, 20.0f, TVector(0.0f, 50.0f, 0.0f), TVector(0.0f, 0.0f, 0.0f), TIDStringLiteral("tailSpine13"), TVector::ZERO);
+#ifdef _XBOX
+	m_WBoundHandle = c.CreateBoundToBoneCharacterProxyBoundSphere(true, 75.0f, TIDStringLiteral("origin"), TVector(0.0f, 75.0f, -45.0f));
+#else
 	m_WBoundHandle = c.CreateBoundToBoneCharacterProxyBoundSphere(true, 45.0f, TIDStringLiteral("origin"), TVector(0.0f, 45.0f, 0.0f));
+#endif
 	c.RemoveCharacterBoundFromWorld();
 	c.AddBoundToWorld(m_WBoundHandle);
 	c.AddBoundToWorld(TailCapsuleHandle);
@@ -190,13 +194,15 @@ void char_script_Asphyxia::TickStateManager(float elapsed) // FUNCTION: SHH 0x10
 	c.ExecuteConditionalScripts(elapsed);
 }
 
-void char_script_Asphyxia::UpdateVariables(float elapsed) // FUNCTION: SHH 0x10a7b090 // STUB: SHH360 0x82da38c8
+void char_script_Asphyxia::UpdateVariables(float elapsed) // FUNCTION: SHH 0x10a7b090 // FUNCTION: SHH360 0x82da38c8
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Asphyxia);
 	parent::UpdateVariables(elapsed);
 	if (c.iAttackDelay > 0)
 		c.iAttackDelay--;
+#ifndef _XBOX
 	c.Stun_Change(1000.0f);
+#endif
 }
 
 void char_script_Asphyxia::ExecuteFirstScriptTick(float elapsed) // FUNCTION: SHH 0x10a7b0f0 // FUNCTION: SHH360 0x82da3908

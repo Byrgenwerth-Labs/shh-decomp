@@ -551,18 +551,6 @@ void IInvestigationFocusState_Place::SlayEd_QueryDrawInfo(TArray<TInstRenderData
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
 bool IInvestigationFocusState_Place::PlaceItem(IInstancePtr<IWeapon> pItem) // FUNCTION: SHH 0x10e6cca0 // FUNCTION: SHH360 0x82b59220
 {
 	bool bPlaced = false;
@@ -607,7 +595,7 @@ bool IInvestigationFocusState_Place::PlaceItem(IInstancePtr<IWeapon> pItem) // F
 	return bPlaced;
 }
 
-bool IInvestigationFocusState_Place::PlaceItemImmediate(IInstancePtr<IWeapon> pWpn) // FUNCTION: SHH 0x10e6ce90 // STUB: SHH360 0x82b59368
+bool IInvestigationFocusState_Place::PlaceItemImmediate(IInstancePtr<IWeapon> pWpn) // FUNCTION: SHH 0x10e6ce90 // FUNCTION: SHH360 0x82b59368
 {
 	IPickup* pPickup = rtti_cast<IPickup>(pWpn);
 	bool bExpected = ExpectedItem(pWpn);
@@ -617,10 +605,15 @@ bool IInvestigationFocusState_Place::PlaceItemImmediate(IInstancePtr<IWeapon> pW
 
 	if (bExpected || bAcceptable)
 	{
+#ifdef _XBOX
+		pWpn->Mtx_SetWorld(m_pFP->Mtx_GetWorld(), true);
+		SetObject(pPickup);
+#else
 		SetObject(pPickup);
 		pPickup = rtti_cast<IPickup>(m_pObject.GetPtr());
 		pWpn = rtti_cast<IWeapon>(m_pObject.GetPtr());
 		pWpn->Mtx_SetWorld(m_pFP->Mtx_GetWorld(), true);
+#endif
 
 		if (m_pAttachTo.GetPtr() && pPickup && m_idsAttachPntName != TIDStringLiteral("[not attached]"))
 		{
@@ -763,7 +756,7 @@ void IInvestigationFocusState_Place::NextState(TInvestigationInputEnum input) //
 	m_fDelayTimer = m_fActionDelay;
 }
 
-void IInvestigationFocusState_Place::ProcessState(TInvestigationInputEnum input, float elapsed) // FUNCTION: SHH 0x10e6d7a0 // STUB: SHH360 0x82b59700
+void IInvestigationFocusState_Place::ProcessState(TInvestigationInputEnum input, float elapsed) // FUNCTION: SHH 0x10e6d7a0 // FUNCTION: SHH360 0x82b59700
 {
 	bool bContinue = true;
 	if (input == INPUT_INTERRUPT)
@@ -829,11 +822,18 @@ void IInvestigationFocusState_Place::ProcessState(TInvestigationInputEnum input,
 		case PLACE_ITEM:
 			if (m_pQueuedObject.GetPtr())
 			{
+#ifdef _XBOX
+				IPickup* pPickup = rtti_cast<IPickup>(m_pQueuedObject);
+				IWeapon* pWeapon = rtti_cast<IWeapon>(m_pQueuedObject);
+				m_pQueuedObject->Mtx_SetWorld(m_pFP->Mtx_GetWorld(), true);
+				SetObject(m_pQueuedObject.GetPtr());
+#else
 				SetObject(m_pQueuedObject.GetPtr());
 				m_pQueuedObject = m_pObject;
 				m_pQueuedObject->Mtx_SetWorld(m_pFP->Mtx_GetWorld(), true);
 				IPickup* pPickup = rtti_cast<IPickup>(m_pQueuedObject.GetPtr());
 				IWeapon* pWeapon = rtti_cast<IWeapon>(m_pQueuedObject.GetPtr());
+#endif
 				if (m_pAttachTo.GetPtr() && pPickup && m_idsAttachPntName != TIDStringLiteral("[not attached]"))
 				{
 					if (pWeapon)

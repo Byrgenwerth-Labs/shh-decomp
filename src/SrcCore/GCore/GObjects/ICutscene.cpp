@@ -183,14 +183,15 @@ ICutscene::~ICutscene() // FUNCTION: SHH 0x1075e540 // FUNCTION: SHH360 0x826c99
 	}
 }
 
-
-
-
-
-void ICutscene::Prop_Serialize() // FUNCTION: SHH 0x1075e600 // STUB: SHH360 0x826c9e20
+void ICutscene::Prop_Serialize() // FUNCTION: SHH 0x1075e600 // FUNCTION: SHH360 0x826c9e20
 {
 	IObject::Prop_Serialize();
+#ifdef _XBOX // Keep the distinct __LINE__ values recorded by the two builds.
 	GetScriptDef()->Prop_AddFlg_Begin_("CutScene Flags", m_aFlags, 0, __FILE__, __LINE__);
+#else
+
+	GetScriptDef()->Prop_AddFlg_Begin_("CutScene Flags", m_aFlags, 0, __FILE__, __LINE__);
+#endif
 	GetScriptDef()->Prop_AddFlgBit("Hide HUD", m_aFlags, 0, 1);
 	GetScriptDef()->Prop_AddFlgBit("Activate Letterbox", m_aFlags, 0, 2);
 	GetScriptDef()->Prop_AddFlg_End();
@@ -212,7 +213,6 @@ void ICutscene::Prop_Serialize() // FUNCTION: SHH 0x1075e600 // STUB: SHH360 0x8
 	GetScriptDef()->Prop_AddInstPtr("Character With Item For Player", m_pCharWithItemForPlayer, 0)->SetHelpText("For Buffy to fix some bad cinematics.")->nSlayEdPropType = 2;
 	GetScriptDef()->Prop_AddBool("Allow Combat?", m_bAllowCombat, 0)->SetHelpText("If TRUE, ai combat continues.");
 }
-
 void ICutscene::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList) // FUNCTION: SHH 0x1075ec10
 {
 	IEntity::SlayEd_QueryDrawInfo(dList);

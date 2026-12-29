@@ -173,40 +173,42 @@ bool TWeaponComponentSHVInfo::EndAction(const int actionToFinish) // FUNCTION: S
 	return Parent::EndAction(actionToFinish);
 }
 
-void TWeaponComponentSHVInfo::StopHeadTracking() // FUNCTION: SHH 0x10ee72c0 // STUB: SHH360 0x82ba7d78
+void TWeaponComponentSHVInfo::StopHeadTracking() // FUNCTION: SHH 0x10ee72c0 // FUNCTION: SHH360 0x82ba7d78
 {
 	if (!m_bAddedToCharacterLookAt)
 		return;
-
-
 	ICharacterSilentHill* pCharSHV = rtti_cast<ICharacterSilentHill>(TGO::GetPlayer());
 	if (pCharSHV)
 	{
 		TObjectTrackingInfo TrackingInfo;
 		TrackingInfo.m_pTarget = rtti_cast<IObject>(GetOwner());
+#ifdef _XBOX
+		TrackingInfo.m_pBlurTarget = rtti_cast<IMesh>(TrackingInfo.m_pTarget);
+#else
 		TrackingInfo.m_pBlurTarget = rtti_cast<IMesh>(TrackingInfo.m_pTarget.GetPtr());
+#endif
 		TrackingInfo.m_bTrackGhosted = false;
 		TrackingInfo.m_fDelayBeforeLook = 0.0f;
 		TrackingInfo.m_fLookDuration = 0.0f;
 		TrackingInfo.m_fTrackingDistSq = 21025.0f;
 		TrackingInfo.m_fFOV = 115.0f;
 		TrackingInfo.m_offset.y = 4.0f;
-
 		pCharSHV->m_LookAtTracker.RemoveTrackable(TrackingInfo);
 	}
 }
-
-void TWeaponComponentSHVInfo::StartHeadTracking() // FUNCTION: SHH 0x10ee7430 // STUB: SHH360 0x82ba7ea8
+void TWeaponComponentSHVInfo::StartHeadTracking() // FUNCTION: SHH 0x10ee7430 // FUNCTION: SHH360 0x82ba7ea8
 {
 	m_bAddedToCharacterLookAt = true;
-
-
 	ICharacterSilentHill* pCharSHV = rtti_cast<ICharacterSilentHill>(TGO::GetPlayer());
 	if (pCharSHV)
 	{
 		TObjectTrackingInfo TrackingInfo;
 		TrackingInfo.m_pTarget = rtti_cast<IObject>(GetOwner());
+#ifdef _XBOX
+		TrackingInfo.m_pBlurTarget = rtti_cast<IMesh>(TrackingInfo.m_pTarget);
+#else
 		TrackingInfo.m_pBlurTarget = rtti_cast<IMesh>(TrackingInfo.m_pTarget.GetPtr());
+#endif
 		TrackingInfo.m_bTrackGhosted = false;
 		TrackingInfo.m_fDelayBeforeLook = 0.0f;
 		TrackingInfo.m_fLookDuration = 0.0f;
@@ -217,8 +219,6 @@ void TWeaponComponentSHVInfo::StartHeadTracking() // FUNCTION: SHH 0x10ee7430 //
 		pCharSHV->m_LookAtTracker.AddTrackable(TrackingInfo);
 	}
 }
-
-
 
 
 

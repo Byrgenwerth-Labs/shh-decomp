@@ -16,7 +16,9 @@ protected:
 	bool m_bLeftRight;
 	float m_rotationTime;
 	float m_timer;
+#ifndef _XBOX
 	float unk120;
+#endif
 	float m_fTargetRotation;
 	float m_fCurrentRotation;
 	TMatrix4 m_sourceMatrix;
@@ -45,18 +47,28 @@ public:
 #else
 	virtual bool IsCursorInBounds(int player);
 #endif
-	TInvestigationFocusState_PuzzleDigitLock() // FUNCTION: SHH 0x10e61720 // STUB: SHH360 0x82b508d8
+	TInvestigationFocusState_PuzzleDigitLock() // FUNCTION: SHH 0x10e61720 // FUNCTION: SHH360 0x82b508d8
 		: m_numberOfSlots(0), m_successSlot(0), m_myID(-1), m_currentSlot(0), m_bLeftRight(true),
+#ifdef _XBOX
+		  m_rotationTime(0.0f), m_timer(0.0f), m_fTargetRotation(0.0f), m_fCurrentRotation(0.0f),
+#else
 		  m_timer(0.0f), unk120(m_timer), m_fTargetRotation(0.0f), m_fCurrentRotation(0.0f),
+#endif
 		  m_eInput(INPUT_NONE), m_turnSound(""), m_bUpdateInitialOrientation(false)
 	{
 		m_tidInvitation = TIDStringLiteral("IDS_INVESTIGATION_INVITE_ROT_LOCK");
 	}
 protected:
+#ifdef _XBOX
+	void TurnLockMechanism(bool bForward);
+#else
 	void TurnLockMechanism(int nSlots);
+#endif
 	void UpdateLockMechanism(float elapsed);
 private:
+#ifndef _XBOX
 	int unk1A0; // PC only
+#endif
 	bool m_bUpdateInitialOrientation;
 };
 

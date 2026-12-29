@@ -5,7 +5,7 @@ TInspectItem::TInspectItem() : m_input(INPUT_NONE), m_bPerformingAction(false) /
 {
 }
 
-void TInspectItem::Init(IInstancePtr<IObject> pItem, float depth, float xRotation, float yRotation, float zRotation, bool bInspectFromInventory) // FUNCTION: SHH 0x10ee3e50 // STUB: SHH360 0x82ba5598
+void TInspectItem::Init(IInstancePtr<IObject> pItem, float depth, float xRotation, float yRotation, float zRotation, bool bInspectFromInventory) // FUNCTION: SHH 0x10ee3e50 // FUNCTION: SHH360 0x82ba5598
 {
 	m_InspectStateMachine.SetFocusPoint(0);
 	m_InspectStateMachine.SetObject(pItem);

@@ -20,7 +20,11 @@ struct IInvestigationFocusState
 	TIDString* GetInvitationTID() { return &m_tidInvitation; }
 	void SetInvitationTID(TIDString tid) { m_tidInvitation = tid; }
 	void SetFocusPoint(IInvestigationFocusPoint* pFP) { m_pFP = pFP; }
+#ifdef _XBOX
+	void SetObject(IObject* pObj) { m_pObject = pObj; } // FUNCTION: SHH360 0x82b4fe00
+#else
 	void SetObject(IObject* pObj);
+#endif
 	IObject* GetObject() { return m_pObject.GetPtr(); } // shv_iinvestigationfocusstates.h:38
 	bool HasObjectAttached() { return m_pObject.GetPtr() != 0; }
 	void HighlightAdditionalObjects(float elapsed, const TRGB& color);

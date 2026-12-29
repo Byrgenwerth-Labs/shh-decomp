@@ -231,7 +231,7 @@ void IInvestigationFocusState_Inspect::NextState(TInvestigationInputEnum input) 
 
 
 
-bool IInvestigationFocusState_Inspect::ProcessInterrupt() // FUNCTION: SHH 0x10e690b0 // STUB: SHH360 0x82b56e10
+bool IInvestigationFocusState_Inspect::ProcessInterrupt() // FUNCTION: SHH 0x10e690b0 // FUNCTION: SHH360 0x82b56e10
 {
 	switch (m_eState)
 	{
@@ -241,7 +241,9 @@ bool IInvestigationFocusState_Inspect::ProcessInterrupt() // FUNCTION: SHH 0x10e
 		m_eState = INSPECT_DONE;
 		break;
 	case INSPECT_ROTATE_OBJECT:
+#ifndef _XBOX
 		RemoveInviteToExtraAction();
+#endif
 		m_eState = INSPECT_SCREEN_REMOVE;
 		break;
 	case INSPECT_BOOK_MODE_SETUP:
@@ -253,13 +255,12 @@ bool IInvestigationFocusState_Inspect::ProcessInterrupt() // FUNCTION: SHH 0x10e
 	case INSPECT_BOOK_MODE_EXIT:
 		break;
 	case INSPECT_ADD_TO_INVENTORY:
+#ifndef _XBOX
 		RemoveInviteToExtraAction();
+#endif
 		m_eState = INSPECT_SCREEN_REMOVE;
 		break;
 	}
-
-
-
 	m_fDelayTimer = m_fActionDelay;
 	return true;
 }
@@ -462,17 +463,18 @@ void IInvestigationFocusState_Inspect::SetCollision(bool bEnable, bool bKeyframe
 			}
 		}
 	}
-
 	if (bEnable && m_pObject.GetPtr())
 		m_pObject->GetPhysics()->EnableAllCollision(bEnable);
 }
-
-void IInvestigationFocusState_Inspect::MoveObjectToScreen() // FUNCTION: SHH 0x10e697d0 // STUB: SHH360 0x82b57750
+void IInvestigationFocusState_Inspect::MoveObjectToScreen() // FUNCTION: SHH 0x10e697d0 // FUNCTION: SHH360 0x82b57750
 {
 	if (!m_pObject)
 		return;
-
+#ifdef _XBOX
+	IWeapon* pWeapon = rtti_cast<IWeapon>(m_pObject);
+#else
 	IWeapon* pWeapon = rtti_cast<IWeapon>(m_pObject.GetPtr());
+#endif
 	if (pWeapon)
 	{
 		TIDString tidGlow = TIDStringLiteral("Glow");
@@ -487,7 +489,6 @@ void IInvestigationFocusState_Inspect::MoveObjectToScreen() // FUNCTION: SHH 0x1
 			return;
 		if (!pMeshSpec)
 			return;
-
 		IStandard->base.pIF->pRes->BeginStreamGroup(pMesh->m_pModel.GetResourceBase()->m_streamGroup);
 		static_cast<_UI::ISilentHillUIManager*>(_UI::ISilentHillUIManager::GetSingleton())->TriggerInspectionMesh(pMeshSpec->m_file.GetFile(REMOVE_EXT));
 		IStandard->base.pIF->pRes->EndStreamGroup();
@@ -648,11 +649,7 @@ void IInvestigationFocusState_Inspect::MoveObjectToScreen() // FUNCTION: SHH 0x1
 
 
 
-
-
-
-
-void IInvestigationFocusState_Inspect::RestoreObjectToInvestigationScene(bool bUnGhost) // FUNCTION: SHH 0x10e69b40 // STUB: SHH360 0x82b579f0
+void IInvestigationFocusState_Inspect::RestoreObjectToInvestigationScene(bool bUnGhost) // FUNCTION: SHH 0x10e69b40 // FUNCTION: SHH360 0x82b579f0
 {
 	if (!m_pObject)
 		return;
@@ -662,7 +659,11 @@ void IInvestigationFocusState_Inspect::RestoreObjectToInvestigationScene(bool bU
 		m_pObject->UnGhost();
 	SetCollision(true, true, false);
 
+#ifdef _XBOX
+	IWeapon* pWeapon = rtti_cast<IWeapon>(m_pObject);
+#else
 	IWeapon* pWeapon = rtti_cast<IWeapon>(GetObject());
+#endif
 	if (pWeapon && !m_bInspectFromInventory)
 		pWeapon->EndAction(WEAPON_ACTION_INSPECT);
 }
@@ -855,12 +856,16 @@ void IInvestigationFocusState_Inspect::RemoveInviteToExtraAction() // FUNCTION: 
 	}
 }
 
-void IInvestigationFocusState_Inspect::TakeItem() // FUNCTION: SHH 0x10e6a3f0 // STUB: SHH360 0x82b57a90
+void IInvestigationFocusState_Inspect::TakeItem() // FUNCTION: SHH 0x10e6a3f0 // FUNCTION: SHH360 0x82b57a90
 {
 	if (m_pObject.GetPtr())
 	{
 		m_pObject->Ghost();
+#ifdef _XBOX
+		IPickup* pPickup = rtti_cast<IPickup>(m_pObject);
+#else
 		IPickup* pPickup = rtti_cast<IPickup>(m_pObject.GetPtr());
+#endif
 		ICharacter* pPlayer = rtti_cast<ICharacter>(TGO::GetPlayer());
 		if (pPickup && pPlayer)
 		{

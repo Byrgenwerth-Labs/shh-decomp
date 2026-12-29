@@ -23,7 +23,7 @@ IInvestigationFocusState_Take::IInvestigationFocusState_Take() // FUNCTION: SHH 
 	m_tidInvitation = TIDStringLiteral("IDS_INVESTIGATION_INVITE_TAKE");
 }
 
-void IInvestigationFocusState_Take::Init() // FUNCTION: SHH 0x10e73300 // STUB: SHH360 0x82b5c520
+void IInvestigationFocusState_Take::Init() // FUNCTION: SHH 0x10e73300 // FUNCTION: SHH360 0x82b5c520
 {
 	if (TGO::RunningEngine())
 	{
@@ -38,7 +38,9 @@ void IInvestigationFocusState_Take::Init() // FUNCTION: SHH 0x10e73300 // STUB: 
 					pWeapon->BeginAction(WEAPON_ACTION_GLOW_OFF, 0);
 					pWeapon->BeginAction(WEAPON_ACTION_STOP_HEAD_TRACKING, 0);
 					pWeapon->GlowDisabled(true);
+#ifndef _XBOX
 					pWeapon->UnGhost();
+#endif
 				}
 			}
 		}
@@ -171,7 +173,7 @@ bool IInvestigationFocusState_Take::ProcessInterrupt() // FUNCTION: SHH 0x10e737
 	return false;
 }
 
-void IInvestigationFocusState_Take::ProcessState(TInvestigationInputEnum input, float elapsed) // FUNCTION: SHH 0x10e73800 // STUB: SHH360 0x82b5c9b0
+void IInvestigationFocusState_Take::ProcessState(TInvestigationInputEnum input, float elapsed) // FUNCTION: SHH 0x10e73800 // FUNCTION: SHH360 0x82b5c9b0
 {
 	bool bContinue = true;
 	if (input == INPUT_INTERRUPT)
@@ -203,7 +205,11 @@ void IInvestigationFocusState_Take::ProcessState(TInvestigationInputEnum input, 
 		{
 			if (m_bPerformAction)
 			{
+#ifdef _XBOX
+				IPickup* pPickup = rtti_cast<IPickup>(m_pObject);
+#else
 				IPickup* pPickup = rtti_cast<IPickup>(m_pObject.GetPtr());
+#endif
 				if (pPickup)
 				{
 					if (m_bHoldInHand)
@@ -247,7 +253,11 @@ void IInvestigationFocusState_Take::ProcessState(TInvestigationInputEnum input, 
 				{
 					Detach();
 					m_pObject->Ghost();
+#ifdef _XBOX
+					IPickup* pPickup = rtti_cast<IPickup>(m_pObject);
+#else
 					IPickup* pPickup = rtti_cast<IPickup>(m_pObject.GetPtr());
+#endif
 					if (pPickup)
 					{
 						pPickup->SetCanPickup(true);
@@ -288,7 +298,11 @@ void IInvestigationFocusState_Take::ProcessState(TInvestigationInputEnum input, 
 			{
 				Detach();
 				m_pObject->Ghost();
+#ifdef _XBOX
+				IPickup* pPickup = rtti_cast<IPickup>(m_pObject);
+#else
 				IPickup* pPickup = rtti_cast<IPickup>(m_pObject.GetPtr());
+#endif
 				if (pPickup)
 				{
 					pPickup->SetCanPickup(true);
@@ -447,32 +461,21 @@ void IInvestigationFocusState_Take::ProcessState(TInvestigationInputEnum input, 
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 bool IInvestigationFocusState_Take::IsDone() // FUNCTION: SHH 0x10e73d70 // FUNCTION: SHH360 0x82b5c4f8
 {
 	if (m_bSwitchToPlaceWhenDone)
 		return false;
 	return m_eState == TAKE_DELAY_ACTION_START;
 }
-
-void IInvestigationFocusState_Take::Detach() // FUNCTION: SHH 0x10e73da0 // STUB: SHH360 0x82b5c740
+void IInvestigationFocusState_Take::Detach() // FUNCTION: SHH 0x10e73da0 // FUNCTION: SHH360 0x82b5c740
 {
 	if (m_pAttachTo.GetPtr() && m_idsAttachPntName != TIDStringLiteral("[not attached]"))
 	{
+#ifdef _XBOX
+		IWeapon* pWeapon = rtti_cast<IWeapon>(m_pObject);
+#else
 		IWeapon* pWeapon = rtti_cast<IWeapon>(m_pObject.GetPtr());
+#endif
 		if (pWeapon)
 		{
 			TArray<TWeaponComponentBase*> dAttachComs;
@@ -484,13 +487,10 @@ void IInvestigationFocusState_Take::Detach() // FUNCTION: SHH 0x10e73da0 // STUB
 		}
 	}
 }
-
 void IInvestigationFocusState_Take::FinishAction() // FUNCTION: SHH 0x10e73f90 // FUNCTION: SHH360 0x82b5c688
 {
 	if (m_pForcePassHighlight)
 		m_pFP->GetInvestigationObject()->SelectNewFocus(m_pForcePassHighlight);
-
-
 	if (m_bSwitchToPlaceWhenDone)
 		m_pFP->ConvertToAction(IInvestigationFocusPoint::TYPE_PLACE, false);
 

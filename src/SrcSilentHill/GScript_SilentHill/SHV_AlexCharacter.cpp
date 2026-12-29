@@ -1083,7 +1083,7 @@ void char_script_Alex::ExecuteFirstScriptTick(float elapsed) // FUNCTION: SHH 0x
 
 
 
-void char_script_Alex::OnMapUnload() // FUNCTION: SHH 0x108c7270 // STUB: SHH360 0x82c677a8
+void char_script_Alex::OnMapUnload() // FUNCTION: SHH 0x108c7270 // FUNCTION: SHH360 0x82c677a8
 {
 	parent::OnMapUnload(); SCRIPT_CHARACTER_CONTEXT(char_script_Alex);
 
@@ -1092,10 +1092,10 @@ void char_script_Alex::OnMapUnload() // FUNCTION: SHH 0x108c7270 // STUB: SHH360
 	c.TriggerCamera("Navigation", true, false);
 
 	c.FV.HasBeenSetUp = false;
+#ifndef _XBOX
 	c.FV.PlayerInputBlocked = false;
-
+#endif
 	c.Trans(c.sIdle, 0, 0, 0.0f, false);
-
 
 	c.bTriggeredDeathScreen = false;
 

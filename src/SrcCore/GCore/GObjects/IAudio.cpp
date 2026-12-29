@@ -44,16 +44,12 @@ INSTANCE_IMPLEMENT(IAudio, IEntity) // FUNCTION: SHH 0x104b2fa0 // FUNCTION: SHH
 
 
 
-
-
-
-
-IAudio::IAudio() // FUNCTION: SHH 0x104b3020 // STUB: SHH360 0x824f0670
+IAudio::IAudio() // FUNCTION: SHH 0x104b3020 // FUNCTION: SHH360 0x824f0670
 	: m_triggerType(ATT_EVENT_TRIGGERED), m_bLastTriggerState(false), m_bDisabled(false), m_bSelected(false), m_bIsTriggered(false), m_fFadeInTime(0.0f), m_FadeInType(TSoundFadeCtrl::FT_EQUALPOWER), m_fFadeOutTime(0.0f), m_FadeOutType(TSoundFadeCtrl::FT_EQUALPOWER), m_fVolume(1.0f)
 {
 }
 
-IAudio::~IAudio() // FUNCTION: SHH 0x104b3160 // STUB: SHH360 0x824f0898
+IAudio::~IAudio() // FUNCTION: SHH 0x104b3160 // FUNCTION: SHH360 0x824f0898
 {
 	if (IAudioManager::GetSingleton()->IsRegistered(this))
 	{
@@ -61,7 +57,7 @@ IAudio::~IAudio() // FUNCTION: SHH 0x104b3160 // STUB: SHH360 0x824f0898
 	}
 }
 
-bool IAudio::Init() // FUNCTION: SHH 0x104b3230 // STUB: SHH360 0x824f0bc0
+bool IAudio::Init() // FUNCTION: SHH 0x104b3230 // FUNCTION: SHH360 0x824f0bc0
 {
 
 	if (mSound.Init())
@@ -85,7 +81,11 @@ bool IAudio::Init() // FUNCTION: SHH 0x104b3230 // STUB: SHH360 0x824f0bc0
 			{
 				for (unsigned int i = 0; i < mBoundList.Length(); ++i)
 				{
+#ifdef _XBOX
+					IAudioBound* pAudioBound = rtti_cast<IAudioBound>(mBoundList.At(i));
+#else
 					IAudioBound* pAudioBound = rtti_cast<IAudioBound>(mBoundList.At(i).GetPtr());
+#endif
 					if (pAudioBound)
 					{
 						mAudioBoundList.Add(pAudioBound);
@@ -108,7 +108,7 @@ void IAudio::SlayEd_Init() // FUNCTION: SHH 0x104b33e0
 #endif
 }
 
-void IAudio::Prop_Serialize() // FUNCTION: SHH 0x104b3420 // STUB: SHH360 0x824f0ce0
+void IAudio::Prop_Serialize() // FUNCTION: SHH 0x104b3420 // FUNCTION: SHH360 0x824f0ce0
 {
 	TScriptDef* pScriptDef = GetClassScriptDef();
 
@@ -129,7 +129,7 @@ void IAudio::Prop_Serialize() // FUNCTION: SHH 0x104b3420 // STUB: SHH360 0x824f
 }
 
 
-void IAudio::Trigger() // FUNCTION: SHH 0x104b3590 // STUB: SHH360 0x824ef920
+void IAudio::Trigger() // FUNCTION: SHH 0x104b3590 // FUNCTION: SHH360 0x824ef920
 {
 	if (!m_bIsTriggered)
 	{
@@ -163,7 +163,7 @@ void IAudio::Trigger() // FUNCTION: SHH 0x104b3590 // STUB: SHH360 0x824ef920
 }
 
 
-void IAudio::UnTrigger() // FUNCTION: SHH 0x104b3680 // STUB: SHH360 0x824ef9e8
+void IAudio::UnTrigger() // FUNCTION: SHH 0x104b3680 // FUNCTION: SHH360 0x824ef9e8
 {
 
 	if (m_bIsTriggered)
@@ -183,7 +183,7 @@ void IAudio::UnTrigger() // FUNCTION: SHH 0x104b3680 // STUB: SHH360 0x824ef9e8
 		}
 	}
 }
-void IAudio::Ghost() // FUNCTION: SHH 0x104b3710 // STUB: SHH360 0x824efa78
+void IAudio::Ghost() // FUNCTION: SHH 0x104b3710 // FUNCTION: SHH360 0x824efa78
 {
 	IObject::Ghost();
 	m_bDisabled = true;
@@ -191,14 +191,14 @@ void IAudio::Ghost() // FUNCTION: SHH 0x104b3710 // STUB: SHH360 0x824efa78
 
 
 
-void IAudio::UnGhost() // FUNCTION: SHH 0x104b3730 // STUB: SHH360 0x824efab0
+void IAudio::UnGhost() // FUNCTION: SHH 0x104b3730 // FUNCTION: SHH360 0x824efab0
 {
 	IObject::UnGhost();
 	m_bDisabled = false;
 }
 
 
-
+#ifndef _XBOX
 void IAudio::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList) // FUNCTION: SHH 0x104b3750
 {
 	dList.Add(new TInstRenderDataSprite(m_soundCategory, 32.0f));
@@ -215,6 +215,7 @@ void IAudio::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList) // FUNCTION: 
 	mSound.SlayEd_QueryDrawInfo(dList);
 	IEntity::SlayEd_QueryDrawInfo(dList);
 }
+#endif
 
 
 
@@ -223,8 +224,7 @@ void IAudio::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList) // FUNCTION: 
 
 
 
-
-void IAudio::UpdateTriggers(float fElapsed) // FUNCTION: SHH 0x104b39f0 // STUB: SHH360 0x824f0028
+void IAudio::UpdateTriggers(float fElapsed) // FUNCTION: SHH 0x104b39f0 // FUNCTION: SHH360 0x824f0028
 {
 	if (m_bIsTriggered && mSound.IsStopped())
 		UnTrigger();
@@ -308,7 +308,7 @@ void IAudio::SlayEd_Link(IInstance* pInstance) // FUNCTION: SHH 0x104b3c20
 
 
 
-void IAudio::SetVolume(float fVolume) // FUNCTION: SHH 0x104b3d20 // STUB: SHH360 0x824efaf8
+void IAudio::SetVolume(float fVolume) // FUNCTION: SHH 0x104b3d20 // FUNCTION: SHH360 0x824efaf8
 {
 	if (mSound.IsValid())
 	{
@@ -377,3 +377,5 @@ template void opt::Move<IInstancePtr<IAudioBound>*, IInstancePtr<IAudioBound>*>(
 // FUNCTION: SHH360 0x824efff8 ??$MoveOpt@PAU?$IInstancePtr@UIAudioBound@@@@PAU1@@detail@opt@@YAXPAU?$IInstancePtr@UIAudioBound@@@@00U?$IsPODTag@$0A@@01@@Z
 // FUNCTION: SHH360 0x824f01c8 ??$Destroy@PAU?$IInstancePtr@UIAudioBound@@@@@opt@@YAXPAU?$IInstancePtr@UIAudioBound@@@@0@Z
 // FUNCTION: SHH360 0x824f01d0 ??$UninitializedCopy@PAU?$IInstancePtr@UIAudioBound@@@@PAU1@@opt@@YAXPAU?$IInstancePtr@UIAudioBound@@@@00@Z
+
+// FUNCTION: SHH360 0x824f0150 ??$rtti_cast@UIAudioBound@@UIObject@@@@YAPAUIAudioBound@@AAU?$IInstancePtr@UIObject@@@@@Z

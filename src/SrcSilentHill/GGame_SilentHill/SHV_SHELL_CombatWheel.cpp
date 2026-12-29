@@ -167,32 +167,32 @@ void _UI::TCombatWheelNode::Select() // FUNCTION: SHH 0x10d85b40 // FUNCTION: SH
 	}
 }
 
-void _UI::TCombatWheelNode::UpdateAmmoCount() // FUNCTION: SHH 0x10d85ca0 // STUB: SHH360 0x82ac0fb8
+void _UI::TCombatWheelNode::UpdateAmmoCount() // FUNCTION: SHH 0x10d85ca0 // FUNCTION: SHH360 0x82ac0fb8
 {
 
 
 	TUIScreenItem* pAmmoScreenItem = NULL;
-
 	if (IsUpgraded())
 	{
 		pAmmoScreenItem = rtti_cast<TUIScreenItem>(GetScriptInterface()->GetManager()->GetScreenList()->GetScreen(TIDStringLiteral("HUD"))->GetScreenItem(m_upgradedAmmoScreenItemName));
 	}
 	else
 	{
-
 		pAmmoScreenItem = rtti_cast<TUIScreenItem>(GetScriptInterface()->GetManager()->GetScreenList()->GetScreen(TIDStringLiteral("HUD"))->GetScreenItem(m_ammoScreenItemName));
 	}
 	if (pAmmoScreenItem)
 	{
 		TArray<TWeaponComponentBase *> dComponentList;
 		m_pWeapon->GetComponents("Ammo", dComponentList);
-
+#ifdef _XBOX // Keep the distinct __LINE__ values recorded by the two builds.
+		ASSERT(dComponentList.Length());
+#else
 
 		ASSERT(dComponentList.Length());
+#endif
 		TWeaponComponentAmmo* pAmmoComponent = static_cast<TWeaponComponentAmmo*>(dComponentList[0]);
 		TUINonLocalizedTextScreenItem* pAmmoClip = rtti_cast<TUINonLocalizedTextScreenItem>(pAmmoScreenItem->GetChild(TIDStringLiteral("Clip")));
 		TUINonLocalizedTextScreenItem* pAmmoTotal = rtti_cast<TUINonLocalizedTextScreenItem>(pAmmoScreenItem->GetChild(TIDStringLiteral("Total")));
-
 		if (pAmmoComponent && pAmmoClip && pAmmoTotal)
 		{
 			TString ammoClip("%d", pAmmoComponent->GetCurrentAmmoInClip());

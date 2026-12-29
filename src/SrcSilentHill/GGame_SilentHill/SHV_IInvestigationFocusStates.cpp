@@ -19,23 +19,23 @@ TIDString IInvestigationFocusState_Inspect::m_idsAddToInventoryMsg2 = TIDStringL
 TIDString IInvestigationFocusState_Inspect::m_idsBackMsg = TIDStringLiteral("IDS_INVESTIGATION_INVITE_TAKE_BACK"); // GLOBAL: SHH 0x11def398
 
 
-
-
-
-
-void IInvestigationFocusState::Init() // FUNCTION: SHH 0x10e74420 // STUB: SHH360 0x82b5dac0
+void IInvestigationFocusState::Init() // FUNCTION: SHH 0x10e74420 // FUNCTION: SHH360 0x82b5dac0
 {
 	if (m_pObject && m_pFP)
 	{
 		TMatrix4 mat = m_pObject->Mtx_GetWorld();
 		mat.rl = m_pFP->Mtx_GetWorld().rl;
 		m_pObject->Mtx_SetWorld(mat, true);
+#ifdef _XBOX
+		IPickup* pPickup = rtti_cast<IPickup>(m_pObject);
+#else
 		IPickup* pPickup = rtti_cast<IPickup>(m_pObject.GetPtr());
+#endif
 		if (pPickup)
 			pPickup->SetCanPickup(false);
 	}
 }
-
+#ifndef _XBOX
 void IInvestigationFocusState::SetObject(IObject* pObj) // FUNCTION: SHH 0x10e74510
 {
 	if (pObj && (pObj->id & 0x40000000))
@@ -57,7 +57,7 @@ void IInvestigationFocusState::SetObject(IObject* pObj) // FUNCTION: SHH 0x10e74
 	}
 	m_pObject = pObj;
 }
-
+#endif
 void IInvestigationFocusState::SendActivateFPTriggers() // FUNCTION: SHH 0x10e74720 // FUNCTION: SHH360 0x82b5d518
 {
 

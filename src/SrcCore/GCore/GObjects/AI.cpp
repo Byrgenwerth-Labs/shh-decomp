@@ -232,7 +232,7 @@ bool TAI::Initialize(ICharacter* pCharacter) // FUNCTION: SHH 0x105d0c60 // FUNC
 
 
 
-void TAI::Tick(float deltaTime) // FUNCTION: SHH 0x105d1120 // STUB: SHH360 0x825b3308
+void TAI::Tick(float deltaTime) // FUNCTION: SHH 0x105d1120 // FUNCTION: SHH360 0x825b3308
 {
 	if (!m_pCharacter)
 		return;
@@ -251,10 +251,12 @@ void TAI::Tick(float deltaTime) // FUNCTION: SHH 0x105d1120 // STUB: SHH360 0x82
 	TAIWMFact* pFact = m_pWorkingMemory->FindWMFact(factQuery);
 	if (pFact)
 		m_bExecutingGoto = true;
-
+#ifdef _XBOX
+	if (m_pCharacter->inputId != INPUT_STREAM_INVALID && !m_pCharacter->IsAIControlled())
+#else
 	if (m_pCharacter->inputId < 4 && !m_pCharacter->IsAIControlled())
+#endif
 		return;
-
 	if (m_pCharacter->m_script->m_scriptData)
 	{
 		Mem_PushCategory("AI", MEMORYGROUP_PROGRAMMING);
@@ -269,8 +271,6 @@ void TAI::Enable(bool bEnabled) // FUNCTION: SHH 0x105d1310 // FUNCTION: SHH360 
 	m_bDisabled = !bEnabled;
 	ClearControls();
 }
-
-
 
 
 

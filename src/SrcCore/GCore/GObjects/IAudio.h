@@ -45,7 +45,9 @@ struct IAudio : public IEntity
 #endif
 
 protected:
-	TString m_soundCategory; // PC only, used by SlayEd_Init.
+#ifndef _XBOX
+	TString m_soundCategory;
+#endif
 	GSound mSound;
 	TArray<IInstancePtr<IObject> > mBoundList;
 	TArray<TString> m_strBoundList;

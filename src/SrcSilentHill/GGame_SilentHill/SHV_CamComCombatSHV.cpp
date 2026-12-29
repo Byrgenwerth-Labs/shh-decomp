@@ -1060,7 +1060,7 @@ void TCamComCombatSHV::ResetVariables() // FUNCTION: SHH 0x10d13830 // FUNCTION:
 	m_pathInterpolationTimer = 0.0f;
 }
 
-bool TCamComCombatSHV::SetUsePath(const TIDString& pathName) // FUNCTION: SHH 0x10d13ad0 // STUB: SHH360 0x82a6aa30
+bool TCamComCombatSHV::SetUsePath(const TIDString& pathName) // FUNCTION: SHH 0x10d13ad0 // FUNCTION: SHH360 0x82a6aa30
 {
 	for (int i = m_dPathSets.Length() - 1; i >= 0; --i)
 	{
@@ -1068,9 +1068,9 @@ bool TCamComCombatSHV::SetUsePath(const TIDString& pathName) // FUNCTION: SHH 0x
 		{
 
 
-
-
-
+#ifdef _XBOX // Keep the distinct __LINE__ values recorded by the two builds.
+			ASSERTMSG(m_dPathSets[i].m_bPathSetValid, TString("Invalid Path Being used"));
+#else
 
 
 
@@ -1079,6 +1079,7 @@ bool TCamComCombatSHV::SetUsePath(const TIDString& pathName) // FUNCTION: SHH 0x
 
 
 			ASSERTMSG(m_dPathSets[i].m_bPathSetValid, TString("Invalid Path Being used"));
+#endif
 			if (m_currentPathIndex >= 0 && m_currentPathIndex != i)
 			{
 				m_oldPathLocation = GetCurrentPosition();
@@ -1092,7 +1093,6 @@ bool TCamComCombatSHV::SetUsePath(const TIDString& pathName) // FUNCTION: SHH 0x
 	m_currentPathIndex = -1;
 	return false;
 }
-
 void TCamComCombatSHV::SetTarget(ICharacter* pPlayer, ICharacter* pTarget) // FUNCTION: SHH 0x10d13d60 // STUB: SHH360 0x82a6ac58
 {
 	TBitField<96> playerCategory = pPlayer->pState->CurCategoryWithOverrides();

@@ -524,21 +524,21 @@ bool TCommit_GrappleFollow::Tick(float elapsed) // FUNCTION: SHH 0x106e70e0 // F
 
 
 
-void TCommit_GrappleFollow::FindGrappleBone() // FUNCTION: SHH 0x106e7140 // STUB: SHH360 0x826718e8
+void TCommit_GrappleFollow::FindGrappleBone() // FUNCTION: SHH 0x106e7140 // FUNCTION: SHH360 0x826718e8
 {
 	m_grappleBone = TAnimationAPI::Skel_GetBoneIndex(GetDriver()->m_pMesh->GetSkelInst(), TIDStringLiteral("Attachment_Grapple"));
 
 
 
 
-
-
-
+#ifdef _XBOX // Keep the distinct __LINE__ values recorded by the two builds.
+	ASSERTMSG(m_grappleBone != -1, TErrorString("Couldn't find Attachment_Grapple bone in skeleton of character %s", GetDriver()->GetName()));
+#else
 
 
 	ASSERTMSG(m_grappleBone != -1, TErrorString("Couldn't find Attachment_Grapple bone in skeleton of character %s", GetDriver()->GetName()));
+#endif
 }
-
 float TCommit_GrappleFollow::CalcDefenderDeltaY(float origDelta) const // FUNCTION: SHH 0x106e7250 // FUNCTION: SHH360 0x82670e68
 {
 	if (m_bKeepAtSameHeights)

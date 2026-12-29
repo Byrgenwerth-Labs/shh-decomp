@@ -1521,15 +1521,16 @@ void ICharacterSpawnLocation::Prop_Serialize() // FUNCTION: SHH 0x102671b0 // FU
 
 
 
-
-void ICharacterSpawnLocation::AddDataToManager() // FUNCTION: SHH 0x10267730 // STUB: SHH360 0x82369f98
+void ICharacterSpawnLocation::AddDataToManager() // FUNCTION: SHH 0x10267730 // FUNCTION: SHH360 0x82369f98
 {
+#ifdef _XBOX
+	ICharacterManager* pManager = rtti_cast<ICharacterManager>(m_manager);
+	ASSERTMSG(pManager != NULL, TString("The ICharacterSpawnLocation '%s' does not point to a manager.", m_instanceName.ToCharPtr()));
+#else
 	ICharacterManager* pManager = rtti_cast<ICharacterManager>(m_manager.GetPtr());
 
-
-
-
 	ASSERTMSG(pManager != NULL, TString("The ICharacterSpawnLocation '%s' does not point to a manager.", m_instanceName.ToCharPtr()));
+#endif
 	if (pManager)
 	{
 		m_data.m_mat = Mtx_GetWorld();
@@ -1537,7 +1538,6 @@ void ICharacterSpawnLocation::AddDataToManager() // FUNCTION: SHH 0x10267730 // 
 		pManager->AddSpawnLocation(this, m_data);
 	}
 }
-
 
 INSTANCE_IMPLEMENT(ICharacterManager, IEntity) // FUNCTION: SHH 0x10267880 // FUNCTION: SHH 0x10267890 // FUNCTION: SHH 0x102678a0 // FUNCTION: SHH 0x102678b0 // FUNCTION: SHH 0x102678c0 // FUNCTION: SHH360 0x823520b8 // FUNCTION: SHH360 0x823520c8 // FUNCTION: SHH360 0x823520d8 // FUNCTION: SHH360 0x823520e0 // FUNCTION: SHH360 0x823520f0
 

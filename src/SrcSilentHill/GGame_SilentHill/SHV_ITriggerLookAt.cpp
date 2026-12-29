@@ -191,21 +191,21 @@ void ICharHeadTracker::Prop_Serialize() // FUNCTION: SHH 0x10e3a190 // FUNCTION:
 	pProp = pScriptDef->Prop_AddInstPtr("Look At Character", m_pTracked, 0);
 	pProp->SetHelpText("This is the character that will be looked at. [none] means the player character.");
 }
-
-void ICharHeadTracker::Trigger() // FUNCTION: SHH 0x10e3a380 // STUB: SHH360 0x82b34ec0
+void ICharHeadTracker::Trigger() // FUNCTION: SHH 0x10e3a380 // FUNCTION: SHH360 0x82b34ec0
 {
 	ICharacterSilentHill* pCharSHV = 0;
-
 	if (!m_pTracker)
 		pCharSHV = rtti_cast<ICharacterSilentHill>(TGO::GetPlayer());
 	else
+#ifdef _XBOX
+		pCharSHV = rtti_cast<ICharacterSilentHill>(m_pTracker);
+#else
 		pCharSHV = rtti_cast<ICharacterSilentHill>(m_pTracker.GetPtr());
-
+#endif
 	if (pCharSHV)
 	{
 		TObjectTrackingInfo TrackingInfo;
 		IObject* pLookAtObj = rtti_cast<IObject>(m_pTracked.GetPtr());
-
 		TrackingInfo.m_pTarget = pLookAtObj ? pLookAtObj : rtti_cast<IObject>(TGO::GetPlayer());
 
 		ASSERT(pLookAtObj != m_pTracker.GetPtr());
@@ -223,21 +223,21 @@ void ICharHeadTracker::Trigger() // FUNCTION: SHH 0x10e3a380 // STUB: SHH360 0x8
 		SetManagerFlags(managerFlags & ~MANAGERFLAG_UNK8);
 	}
 }
-
-void ICharHeadTracker::UnTrigger() // FUNCTION: SHH 0x10e3a5e0 // STUB: SHH360 0x82b35050
+void ICharHeadTracker::UnTrigger() // FUNCTION: SHH 0x10e3a5e0 // FUNCTION: SHH360 0x82b35050
 {
 	ICharacterSilentHill* pCharSHV = 0;
-
 	if (!m_pTracked) // Original checks !m_pTracked instead of !m_pTracker.
 		pCharSHV = rtti_cast<ICharacterSilentHill>(TGO::GetPlayer());
 	else
+#ifdef _XBOX
+		pCharSHV = rtti_cast<ICharacterSilentHill>(m_pTracker);
+#else
 		pCharSHV = rtti_cast<ICharacterSilentHill>(m_pTracker.GetPtr());
-
+#endif
 	if (pCharSHV)
 	{
 		TObjectTrackingInfo TrackingInfo;
 		IObject* pLookAtObj = rtti_cast<IObject>(m_pTracked.GetPtr());
-
 		TrackingInfo.m_pTarget = pLookAtObj ? pLookAtObj : rtti_cast<IObject>(TGO::GetPlayer());
 
 		ASSERT(pLookAtObj != m_pTracker.GetPtr());
@@ -310,3 +310,5 @@ const char* ICharHeadTracker::SlayEd_QueryDrawSpriteID() // FUNCTION: SHH 0x10e3
 // FUNCTION: SHH360 0x82b33fe8 ?SlayEd_QueryDrawSpriteID@ICharHeadTracker@@QAAPBDXZ
 // FUNCTION: SHH360 0x82b351c8 ?SlayEd_QueryDrawInfo@ITriggerLookAt@@QAAXAAU?$TArray@PAUTInstRenderData@@@@@Z
 // FUNCTION: SHH360 0x82b35378 ?SlayEd_QueryDrawInfo@ICharHeadTracker@@QAAXAAU?$TArray@PAUTInstRenderData@@@@@Z
+
+// FUNCTION: SHH360 0x82b34a78 ??$rtti_cast@UICharacterSilentHill@@UICharacter@@@@YAPAUICharacterSilentHill@@AAU?$IInstancePtr@UICharacter@@@@@Z

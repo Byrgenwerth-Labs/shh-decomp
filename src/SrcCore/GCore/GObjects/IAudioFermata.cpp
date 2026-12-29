@@ -39,9 +39,7 @@ IAudioFermata::IAudioFermata() : m_fVelocity(0.001f) // FUNCTION: SHH 0x104b5bc0
 IAudioFermata::~IAudioFermata() // FUNCTION: SHH 0x104b5c00 // FUNCTION: SHH360 0x824f1460
 {
 }
-
-
-bool IAudioFermata::Init() // FUNCTION: SHH 0x104b5c20 // STUB: SHH360 0x824f1bf0
+bool IAudioFermata::Init() // FUNCTION: SHH 0x104b5c20 // FUNCTION: SHH360 0x824f1bf0
 {
 	if (IObject::Init())
 	{
@@ -50,7 +48,11 @@ bool IAudioFermata::Init() // FUNCTION: SHH 0x104b5c20 // STUB: SHH360 0x824f1bf
 		{
 			for (unsigned int i = 0; i < mBoundList.Length(); ++i)
 			{
+#ifdef _XBOX
+				IAudioBound* pAudioBound = rtti_cast<IAudioBound>(mBoundList.At(i));
+#else
 				IAudioBound* pAudioBound = rtti_cast<IAudioBound>(mBoundList.At(i).GetPtr());
+#endif
 				if (pAudioBound)
 				{
 					mAudioBoundList.Add(pAudioBound);
@@ -62,8 +64,6 @@ bool IAudioFermata::Init() // FUNCTION: SHH 0x104b5c20 // STUB: SHH360 0x824f1bf
 	return false;
 
 }
-
-
 void IAudioFermata::SlayEd_Init() // FUNCTION: SHH 0x104b5d40
 {
 	Init();
@@ -86,7 +86,7 @@ void IAudioFermata::Prop_Serialize() // FUNCTION: SHH 0x104b5d80 // FUNCTION: SH
 }
 
 
-void IAudioFermata::Trigger() // FUNCTION: SHH 0x104b5de0 // STUB: SHH360 0x824f14e0
+void IAudioFermata::Trigger() // FUNCTION: SHH 0x104b5de0 // FUNCTION: SHH360 0x824f14e0
 {
 	if (!m_bIsTriggered)
 	{
@@ -97,7 +97,7 @@ void IAudioFermata::Trigger() // FUNCTION: SHH 0x104b5de0 // STUB: SHH360 0x824f
 }
 
 
-void IAudioFermata::UnTrigger() // FUNCTION: SHH 0x104b5e20 // STUB: SHH360 0x824f1528
+void IAudioFermata::UnTrigger() // FUNCTION: SHH 0x104b5e20 // FUNCTION: SHH360 0x824f1528
 {
 	if (m_bIsTriggered)
 	{
@@ -108,13 +108,13 @@ void IAudioFermata::UnTrigger() // FUNCTION: SHH 0x104b5e20 // STUB: SHH360 0x82
 }
 
 
-void IAudioFermata::Ghost() // FUNCTION: SHH 0x104b5e50 // STUB: SHH360 0x824f1560
+void IAudioFermata::Ghost() // FUNCTION: SHH 0x104b5e50 // FUNCTION: SHH360 0x824f1560
 {
 	m_bDisabled = true;
 }
 
 
-void IAudioFermata::UnGhost() // FUNCTION: SHH 0x104b5e70 // STUB: SHH360 0x824f1570
+void IAudioFermata::UnGhost() // FUNCTION: SHH 0x104b5e70 // FUNCTION: SHH360 0x824f1570
 {
 	m_bDisabled = false;
 }
@@ -128,7 +128,7 @@ void IAudioFermata::SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList) // FU
 }
 
 
-void IAudioFermata::UpdateTriggers(float fElapsed) // FUNCTION: SHH 0x104b5eb0 // STUB: SHH360 0x824f19e8
+void IAudioFermata::UpdateTriggers(float fElapsed) // FUNCTION: SHH 0x104b5eb0 // FUNCTION: SHH360 0x824f19e8
 {
 	if (m_triggerType != ATT_EVENT_TRIGGERED && !m_bDisabled)
 	{

@@ -19,7 +19,7 @@
 
 
 
-void TInvestigationFocusState_PuzzleDigitLock::Init() // FUNCTION: SHH 0x10e6ece0 // STUB: SHH360 0x82b5bea8
+void TInvestigationFocusState_PuzzleDigitLock::Init() // FUNCTION: SHH 0x10e6ece0 // FUNCTION: SHH360 0x82b5bea8
 {
 	TString mapName;
 	TGO::Map_QueryName(mapName);
@@ -47,18 +47,25 @@ void TInvestigationFocusState_PuzzleDigitLock::Init() // FUNCTION: SHH 0x10e6ece
 		if (!m_SndTurn.Init(m_turnSound))
 			Warning(WARNING_Programming, TString("Digit Lock Turn Sound Failed Init"));
 	}
+#ifndef _XBOX
 	m_timer = m_rotationTime;
+#endif
 	if (m_bUpdateInitialOrientation)
 	{
+#ifdef _XBOX
+		m_timer = m_rotationTime;
+#else
 		unk120 = m_timer;
+#endif
 		m_sourceMatrix = m_pObject->Mtx_GetWorld();
 		UpdateLockMechanism(0.1f);
 		m_bUpdateInitialOrientation = false;
 	}
 }
 
-void TInvestigationFocusState_PuzzleDigitLock::StartState() // FUNCTION: SHH 0x10e6f1a0 // STUB: SHH360 0x82b5c198
+void TInvestigationFocusState_PuzzleDigitLock::StartState() // FUNCTION: SHH 0x10e6f1a0 // FUNCTION: SHH360 0x82b5c198
 {
+#ifndef _XBOX
 	if (!static_cast<unsigned char>(IStandard->base.pIF->pDynamicParams->inputstream) || static_cast<IMouseCursor*>(IMouseCursor::GetSingleton())->IsCursorEnabled())
 	{
 		if (StrICmp("M09_Alex2", *IStandard->base.pIF->pStaticParams->strLevelName) == 0)
@@ -75,20 +82,34 @@ void TInvestigationFocusState_PuzzleDigitLock::StartState() // FUNCTION: SHH 0x1
 			TurnLockMechanism((unk1A0 <= 4) ? -unk1A0 : 8 - unk1A0);
 		}
 	}
-	else if (m_bLeftRight)
+	else
+#endif
+	if (m_bLeftRight)
 	{
 		switch (m_eInput)
 		{
 		case INPUT_LSTICK_LT:
 		case INPUT_LDPAD_LT:
+#ifdef _XBOX
+			TurnLockMechanism(false);
+#else
 			TurnLockMechanism(-1);
+#endif
 			break;
 		case INPUT_LSTICK_RT:
 		case INPUT_LDPAD_RT:
+#ifdef _XBOX
+			TurnLockMechanism(true);
+#else
 			TurnLockMechanism(1);
+#endif
 			break;
 		default:
+#ifdef _XBOX
+			m_timer = m_rotationTime + 1.0f;
+#else
 			unk120 = m_timer + 1.0;
+#endif
 			break;
 		}
 	}
@@ -98,14 +119,26 @@ void TInvestigationFocusState_PuzzleDigitLock::StartState() // FUNCTION: SHH 0x1
 		{
 		case INPUT_LSTICK_UP:
 		case INPUT_LDPAD_UP:
+#ifdef _XBOX
+			TurnLockMechanism(true);
+#else
 			TurnLockMechanism(1);
+#endif
 			break;
 		case INPUT_LSTICK_DN:
 		case INPUT_LDPAD_DN:
+#ifdef _XBOX
+			TurnLockMechanism(false);
+#else
 			TurnLockMechanism(-1);
+#endif
 			break;
 		default:
+#ifdef _XBOX
+			m_timer = m_rotationTime + 1.0f;
+#else
 			unk120 = m_timer + 1.0;
+#endif
 			break;
 		}
 	}
@@ -120,10 +153,14 @@ bool TInvestigationFocusState_PuzzleDigitLock::ProcessInterrupt() // FUNCTION: S
 	return true;
 }
 
-void TInvestigationFocusState_PuzzleDigitLock::ProcessState(TInvestigationInputEnum input, float elapsed) // FUNCTION: SHH 0x10e6f3e0 // STUB: SHH360 0x82b5c258
+void TInvestigationFocusState_PuzzleDigitLock::ProcessState(TInvestigationInputEnum input, float elapsed) // FUNCTION: SHH 0x10e6f3e0 // FUNCTION: SHH360 0x82b5c258
 {
 	if (input == INPUT_INTERRUPT)
+#ifdef _XBOX
+		UpdateLockMechanism(m_rotationTime);
+#else
 		UpdateLockMechanism(m_timer);
+#endif
 	else
 		UpdateLockMechanism(elapsed);
 }
@@ -164,7 +201,7 @@ void TInvestigationFocusState_PuzzleDigitLock::Prop_Serialize(TScriptDef* pDef) 
 	pProp->SetHelpText("Generic sound triggered with initial movement.");
 }
 
-bool TInvestigationFocusState_PuzzleDigitLock::SerializePersistentData(TArchive& aArchive) // FUNCTION: SHH 0x10e6f660 // STUB: SHH360 0x82b5a250
+bool TInvestigationFocusState_PuzzleDigitLock::SerializePersistentData(TArchive& aArchive) // FUNCTION: SHH 0x10e6f660 // FUNCTION: SHH360 0x82b5a250
 {
 	IInvestigationFocusState::SerializePersistentData(aArchive);
 	aArchive << m_currentSlot;
@@ -176,9 +213,13 @@ bool TInvestigationFocusState_PuzzleDigitLock::SerializePersistentData(TArchive&
 	return aArchive.errorMessage == 0;
 }
 
-bool TInvestigationFocusState_PuzzleDigitLock::IsDone() // FUNCTION: SHH 0x10e6f700 // STUB: SHH360 0x82b5a320
+bool TInvestigationFocusState_PuzzleDigitLock::IsDone() // FUNCTION: SHH 0x10e6f700 // FUNCTION: SHH360 0x82b5a320
 {
+#ifdef _XBOX
+	return m_timer > m_rotationTime;
+#else
 	return unk120 > m_timer;
+#endif
 }
 
 void TInvestigationFocusState_PuzzleDigitLock::SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList) // FUNCTION: SHH 0x10e6f740
@@ -190,9 +231,11 @@ void TInvestigationFocusState_PuzzleDigitLock::PuzzleControllerMessage(TPuzzleCo
 	IInvestigationFocusState::PuzzleControllerMessage(pMessage);
 }
 
-bool TInvestigationFocusState_PuzzleDigitLock::IsThisInputConsumed(TInvestigationInputEnum input) // FUNCTION: SHH 0x10e6f770 // STUB: SHH360 0x82b5a350
+bool TInvestigationFocusState_PuzzleDigitLock::IsThisInputConsumed(TInvestigationInputEnum input) // FUNCTION: SHH 0x10e6f770 // FUNCTION: SHH360 0x82b5a350
 {
+#ifndef _XBOX
 	if (static_cast<unsigned char>(IStandard->base.pIF->pDynamicParams->inputstream) && !static_cast<IMouseCursor*>(IMouseCursor::GetSingleton())->IsCursorEnabled())
+#endif
 	{
 		if (m_bLeftRight)
 		{
@@ -229,6 +272,24 @@ bool TInvestigationFocusState_PuzzleDigitLock::IsThisInputConsumed(TInvestigatio
 	return false;
 }
 
+#ifdef _XBOX
+void TInvestigationFocusState_PuzzleDigitLock::TurnLockMechanism(bool bForward) // FUNCTION: SHH360 0x82b5b9c8
+{
+	SendSuccessTriggers();
+	if (bForward)
+	{
+		if (--m_currentSlot < 0)
+			m_currentSlot = m_numberOfSlots - 1;
+		m_fTargetRotation = 6.28318530717958647692f / (float)m_numberOfSlots;
+	}
+	else
+	{
+		m_currentSlot = (m_currentSlot + 1) % m_numberOfSlots;
+		m_fTargetRotation = -6.28318530717958647692f / (float)m_numberOfSlots;
+	}
+	m_sourceMatrix = m_pObject->Mtx_GetWorld();
+	m_timer = 0.0f;
+#else
 void TInvestigationFocusState_PuzzleDigitLock::TurnLockMechanism(int nSlots) // FUNCTION: SHH 0x10e6f870
 {
 	SendSuccessTriggers();
@@ -242,6 +303,7 @@ void TInvestigationFocusState_PuzzleDigitLock::TurnLockMechanism(int nSlots) // 
 	unk120 = 0.0f;
 	m_timer = m_rotationTime * (float)MAbs(nSlots);
 	m_sourceMatrix = m_pObject->Mtx_GetWorld();
+#endif
 	if (m_SndTurn.IsValid())
 	{
 		m_SndTurn.Set3DPosition(m_sourceMatrix);
@@ -249,14 +311,29 @@ void TInvestigationFocusState_PuzzleDigitLock::TurnLockMechanism(int nSlots) // 
 	}
 }
 
-void TInvestigationFocusState_PuzzleDigitLock::UpdateLockMechanism(float elapsed) // FUNCTION: SHH 0x10e6fa20 // STUB: SHH360 0x82b5bb00
+void TInvestigationFocusState_PuzzleDigitLock::UpdateLockMechanism(float elapsed) // FUNCTION: SHH 0x10e6fa20 // FUNCTION: SHH360 0x82b5bb00
 {
+#ifdef _XBOX
+	if (m_timer <= m_rotationTime)
+	{
+		m_timer += elapsed;
+		float t = m_timer / m_rotationTime;
+#else
 	if (unk120 <= m_timer)
 	{
 		unk120 += elapsed;
 		float t = unk120 / m_timer;
+#endif
 		t = MClamp(t, 0.0f, 1.0f);
 		m_fCurrentRotation = m_fTargetRotation * t;
+#ifdef _XBOX
+		TMatrix4 temp;
+		Matrix4Construct(temp, 0.0f, 0.0f, m_fCurrentRotation, TVector(0.0f, 0.0f, 0.0f));
+		TMatrix4 CurMtx;
+		Matrix4Mul(&CurMtx, &temp, &m_sourceMatrix);
+		m_pObject->Mtx_SetWorld(CurMtx, true);
+		m_pObject->Mesh()->Update_Base(CurMtx, 0.1f, 1.0f, TVector::ZERO);
+#else
 		TMatrix4 rotMat;
 		Matrix4Construct(rotMat, 0.0f, 0.0f, m_fCurrentRotation, TVector(0.0f, 0.0f, 0.0f));
 		TMatrix4 finalMat;
@@ -264,13 +341,20 @@ void TInvestigationFocusState_PuzzleDigitLock::UpdateLockMechanism(float elapsed
 		TMatrix4 worldMat(finalMat);
 		m_pObject->Mtx_SetWorld(worldMat, true);
 		m_pObject->Mesh()->Update_Base(worldMat, 0.1f, 1.0f, TVector::ZERO);
+#endif
+#ifdef _XBOX
+		if (m_timer > m_rotationTime)
+#else
 		if (unk120 > m_timer)
+#endif
 		{
 			TPuzzleDigitLockStateMachineMessage msg;
 			msg.m_id = m_myID;
+#ifndef _XBOX
 			if (StrICmp("M09_Alex2", *IStandard->base.pIF->pStaticParams->strLevelName) == 0)
 				msg.m_bSolved = (m_currentSlot == m_numberOfSlots - m_successSlot);
 			else
+#endif
 				msg.m_bSolved = (m_currentSlot == m_successSlot);
 			m_pFP->GetInvestigationObject()->GetPuzzleController()->PuzzleStateMachineMessage(&msg);
 		}
@@ -377,6 +461,40 @@ bool TInvestigationFocusState_PuzzleBlockSlider::ProcessInterrupt() // FUNCTION:
 
 
 
+#ifdef _XBOX
+void TInvestigationFocusState_PuzzleBlockSlider::ProcessState(TInvestigationInputEnum input, float elapsed) // FUNCTION: SHH360 0x82b5b600
+{
+	ProcessActionDelay(elapsed);
+	if (ActionDelayOver() && m_bInAction)
+	{
+		TPuzzleBlockSliderStateMachineMessage message;
+		message.m_from = GetLocation();
+		switch (m_eInput)
+		{
+		case INPUT_LSTICK_UP:
+			message.m_to.SetYCoord(GetLocation().GetYCoord() - 1);
+			message.m_to.SetXCoord(GetLocation().GetXCoord());
+			break;
+		case INPUT_LSTICK_DN:
+			message.m_to.SetYCoord(GetLocation().GetYCoord() + 1);
+			message.m_to.SetXCoord(GetLocation().GetXCoord());
+			break;
+		case INPUT_LSTICK_LT:
+			message.m_to.SetYCoord(GetLocation().GetYCoord());
+			message.m_to.SetXCoord(GetLocation().GetXCoord() - 1);
+			break;
+		case INPUT_LSTICK_RT:
+			message.m_to.SetYCoord(GetLocation().GetYCoord());
+			message.m_to.SetXCoord(GetLocation().GetXCoord() + 1);
+			break;
+		}
+		ASSERT(m_pFP->GetInvestigationObject()->GetPuzzleController());
+		m_pFP->GetInvestigationObject()->GetPuzzleController()->PuzzleStateMachineMessage(&message);
+		m_bInAction = false;
+		m_pFP->GetInvestigationObject()->SetInputLockoutTimer();
+	}
+}
+#else
 
 
 
@@ -647,125 +765,7 @@ bool TInvestigationFocusState_PuzzleBlockSlider::ProcessInterrupt() // FUNCTION:
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-void TInvestigationFocusState_PuzzleBlockSlider::ProcessState(TInvestigationInputEnum input, float elapsed) // FUNCTION: SHH 0x10e712c0 // STUB: SHH360 0x82b5b600
+void TInvestigationFocusState_PuzzleBlockSlider::ProcessState(TInvestigationInputEnum input, float elapsed) // FUNCTION: SHH 0x10e712c0
 {
 	ProcessActionDelay(elapsed);
 	if (ActionDelayOver() && m_bInAction)
@@ -800,6 +800,7 @@ void TInvestigationFocusState_PuzzleBlockSlider::ProcessState(TInvestigationInpu
 		m_pFP->GetInvestigationObject()->SetInputLockoutTimer();
 	}
 }
+#endif
 
 bool TInvestigationFocusState_PuzzleBlockSlider::IsDone() // FUNCTION: SHH 0x10e71530 // FUNCTION: SHH360 0x82b5a798
 {
@@ -832,13 +833,15 @@ void TInvestigationFocusState_PuzzleBlockSlider::PuzzleControllerMessage(TPuzzle
 		m_bDone = true;
 }
 
-bool TInvestigationFocusState_PuzzleBlockSlider::IsThisInputConsumed(TInvestigationInputEnum input) // FUNCTION: SHH 0x10e71630 // STUB: SHH360 0x82b5a850
+bool TInvestigationFocusState_PuzzleBlockSlider::IsThisInputConsumed(TInvestigationInputEnum input) // FUNCTION: SHH 0x10e71630 // FUNCTION: SHH360 0x82b5a850
 {
 	switch (input)
 	{
+#ifndef _XBOX
 	case INPUT_ACTION:
 		m_eInput = INPUT_NONE;
 		break;
+#endif
 	case INPUT_LSTICK_UP:
 	case INPUT_LSTICK_DN:
 	case INPUT_LSTICK_LT:
@@ -1090,8 +1093,9 @@ void CalculateBullshitMouseCrap() // FUNCTION: SHH 0x10e6fe00
 	}
 }
 static inline int RoundToInt(float fValue) { return (int)(fValue + 0.5); } // The original rounding inline; its name is not recorded.
-bool TInvestigationFocusState_PuzzleDigitLock::DoesThisInputActivateThisFocusPoint() // FUNCTION: SHH 0x10e70540 // STUB: SHH360 0x82b5a408
+bool TInvestigationFocusState_PuzzleDigitLock::DoesThisInputActivateThisFocusPoint() // FUNCTION: SHH 0x10e70540 // FUNCTION: SHH360 0x82b5a408
 {
+#ifndef _XBOX
 	if (!static_cast<unsigned char>(IStandard->base.pIF->pDynamicParams->inputstream) ||
 		static_cast<IMouseCursor*>(IMouseCursor::GetSingleton())->IsCursorEnabled())
 	{
@@ -1183,7 +1187,9 @@ bool TInvestigationFocusState_PuzzleDigitLock::DoesThisInputActivateThisFocusPoi
 			}
 		}
 	}
-	else if (m_bLeftRight)
+	else
+#endif
+	if (m_bLeftRight)
 	{
 		switch (m_eInput)
 		{

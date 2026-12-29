@@ -2587,20 +2587,20 @@ void IObject::ObjLog(const TString& string) // FUNCTION: SHH 0x10341a60 // FUNCT
 
 
 
-
 void IObject::ObjWarning(TWarningCategory category, const TString& string) // FUNCTION: SHH 0x10341af0 // FUNCTION: SHH360 0x823ff568
 {
 	m_WarningCount++;
 	Warning(category, string);
 }
-
-
-TGMAttachment* IObject::Attachment_Get(const TIDString& name, bool fCreateIfNotFound) // FUNCTION: SHH 0x10341ba0 // STUB: SHH360 0x8240a420
+TGMAttachment* IObject::Attachment_Get(const TIDString& name, bool fCreateIfNotFound) // FUNCTION: SHH 0x10341ba0 // FUNCTION: SHH360 0x8240a420
 {
 	TGMMesh* pMesh = Mesh();
+#ifdef _XBOX // Keep the distinct __LINE__ values recorded by the two builds.
 	ASSERTMSG(pMesh, TErrorString("Attachment_Get called for object of type '%s', which doesn't have a mesh (attachment name %s!", GetScriptName(), name.ToCharPtr()));
+#else
+	ASSERTMSG(pMesh, TErrorString("Attachment_Get called for object of type '%s', which doesn't have a mesh (attachment name %s!", GetScriptName(), name.ToCharPtr()));
+#endif
 	if (!pMesh) return 0;
-
 
 
 	for (int i = 0; i < pMesh->m_dAttachment.Length(); i++)
@@ -2609,8 +2609,6 @@ TGMAttachment* IObject::Attachment_Get(const TIDString& name, bool fCreateIfNotF
 			return pMesh->m_dAttachment[i];
 	}
 
-
-
 	if (fCreateIfNotFound)
 	{
 		Log(TString("Object '%s' does not contain attachment '%s', creating with default values", GetScriptName(), name.ToCharPtr()));
@@ -2618,12 +2616,14 @@ TGMAttachment* IObject::Attachment_Get(const TIDString& name, bool fCreateIfNotF
 	}
 	return 0;
 }
-
-int IObject::Attachment_GetIndex(const TIDString& name) // FUNCTION: SHH 0x10341e20 // STUB: SHH360 0x82403698
+int IObject::Attachment_GetIndex(const TIDString& name) // FUNCTION: SHH 0x10341e20 // FUNCTION: SHH360 0x82403698
 {
 	TGMMesh* pMesh = Mesh();
+#ifdef _XBOX
 	ASSERTMSG(pMesh, TErrorString("Attachment_GetIndex called for object of type '%s', which doesn't have a mesh (attachment name %s!", GetScriptName(), name.ToCharPtr()));
-
+#else
+	ASSERTMSG(pMesh, TErrorString("Attachment_GetIndex called for object of type '%s', which doesn't have a mesh (attachment name %s!", GetScriptName(), name.ToCharPtr()));
+#endif
 	for (int i = 0; i < pMesh->m_dAttachment.Length(); i++)
 	{
 		if (pMesh->m_dAttachment[i] && pMesh->m_dAttachment[i]->GetName() == name)

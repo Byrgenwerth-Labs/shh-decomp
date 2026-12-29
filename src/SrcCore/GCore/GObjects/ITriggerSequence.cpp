@@ -53,19 +53,19 @@ ITriggerSequence::ITriggerSequence() // FUNCTION: SHH 0x104f6330 // FUNCTION: SH
 ITriggerSequence::~ITriggerSequence() // FUNCTION: SHH 0x104f6590 // FUNCTION: SHH360 0x8251c970
 {
 }
-
-
-bool ITriggerSequence::Init() // FUNCTION: SHH 0x104f6610 // STUB: SHH360 0x8251b658
+bool ITriggerSequence::Init() // FUNCTION: SHH 0x104f6610 // FUNCTION: SHH360 0x8251b658
 {
 	if (!Parent::Init())
 		return false;
-
+#ifdef _XBOX
+	if (m_pCharacter && !rtti_cast<ICharacter>(m_pCharacter) && !rtti_cast<IPointSpawnPlayer>(m_pCharacter))
+#else
 	if (m_pCharacter && !rtti_cast<ICharacter>(m_pCharacter.GetPtr()) && !rtti_cast<IPointSpawnPlayer>(m_pCharacter.GetPtr()))
+#endif
 	{
 		Warning(WARNING_LevelDesign, TString("ITriggerSequence (%d) not linked to character or spawn point.", GetID()));
 		return false;
 	}
-
 	Ghost();
 
 	return true;
@@ -142,13 +142,13 @@ void ITriggerSequence::ExecuteSequence(int index, bool bRepeat) // FUNCTION: SHH
 
 
 
-
-
-
-
-ICharacter* ITriggerSequence::GetCharacter() // FUNCTION: SHH 0x104f6ef0 // STUB: SHH360 0x8251b760
+ICharacter* ITriggerSequence::GetCharacter() // FUNCTION: SHH 0x104f6ef0 // FUNCTION: SHH360 0x8251b760
 {
+#ifdef _XBOX
+	if (IPointSpawnPlayer* p = rtti_cast<IPointSpawnPlayer>(m_pCharacter))
+#else
 	if (IPointSpawnPlayer* p = rtti_cast<IPointSpawnPlayer>(m_pCharacter.GetPtr()))
+#endif
 		return p->GetPlayer();
 	ICharacter* pCharacter = static_cast<ICharacter*>(m_pCharacter ? m_pCharacter.GetPtr() : TGO::GetPlayer());
 	ASSERTMSG(pCharacter, "ITriggerSequence can't get character.");

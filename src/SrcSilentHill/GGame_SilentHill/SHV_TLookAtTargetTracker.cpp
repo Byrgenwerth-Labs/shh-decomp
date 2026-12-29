@@ -65,18 +65,18 @@ bool TLookAtTargetTracker::IsConditionGood() // FUNCTION: SHH 0x10df18c0 // FUNC
 
 	return false;
 }
-
-
 IObject* TLookAtTargetTracker::GetTarget(ICharacter* pChar) // FUNCTION: SHH 0x10df18e0 // FUNCTION: SHH360 0x82b06070
 {
 	return GetCurrentTarget();
 }
 
-void TLookAtTargetTracker::RenderDebug() // FUNCTION: SHH 0x10df1900 // STUB: SHH360 0x82b06670
+void TLookAtTargetTracker::RenderDebug() // FUNCTION: SHH 0x10df1900 // FUNCTION: SHH360 0x82b06670
 {
+#ifdef _XBOX
+	ICharacterSilentHill* pCharSHV = rtti_cast<ICharacterSilentHill>(m_MasterTrackingInfo.m_pTarget);
+#else
 	ICharacterSilentHill* pCharSHV = rtti_cast<ICharacterSilentHill>(m_MasterTrackingInfo.m_pTarget.GetPtr());
-
-
+#endif
 	if (!pCharSHV)
 		return;
 

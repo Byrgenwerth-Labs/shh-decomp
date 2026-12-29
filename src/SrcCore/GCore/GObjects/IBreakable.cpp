@@ -33,16 +33,17 @@ void TBreakableInclusionItem::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION
 	pScriptDef->Prop_AddInstPtr("Linked Object", m_pObject, 0)->SetHelpText("Use this to link to a placed object in the world.");
 	pScriptDef->Prop_AddRes("Weapon", ".", "gameinfo\\weapons", ".xml", m_weaponFileName, 0)->SetHelpText("Use this to specify the file name of a certain type of weapon.")->nSlayEdPropType = 3;
 }
-
-
-
-bool TBreakableInclusionItem::Compare(IInstancePtr<IObject> pObject) // FUNCTION: SHH 0x10352dc0 // STUB: SHH360 0x82412aa8
+bool TBreakableInclusionItem::Compare(IInstancePtr<IObject> pObject) // FUNCTION: SHH 0x10352dc0 // FUNCTION: SHH360 0x82412aa8
 {
 	if (m_pObject == pObject)
 		return true;
 	if (!m_weaponFileName.IsEmpty())
 	{
+#ifdef _XBOX
+		IWeapon* pWeapon = rtti_cast<IWeapon>(pObject);
+#else
 		IWeapon* pWeapon = rtti_cast<IWeapon>(pObject.GetPtr());
+#endif
 		if (pWeapon)
 		{
 			if (pWeapon->m_fileName == m_weaponFileName)
@@ -51,7 +52,6 @@ bool TBreakableInclusionItem::Compare(IInstancePtr<IObject> pObject) // FUNCTION
 	}
 	return false;
 }
-
 
 
 

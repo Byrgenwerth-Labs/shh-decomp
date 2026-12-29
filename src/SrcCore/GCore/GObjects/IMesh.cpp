@@ -1208,7 +1208,7 @@ void IMeshVariationManager::InitMeshVariation(IMesh* pIMesh) // FUNCTION: SHH 0x
 
 
 
-void IMesh::Render_Debug(const TDebugDrawOptions& options) // FUNCTION: SHH 0x1041ce80 // STUB: SHH360 0x8248a1e0
+void IMesh::Render_Debug(const TDebugDrawOptions& options) // FUNCTION: SHH 0x1041ce80 // FUNCTION: SHH360 0x8248a1e0
 {
 	if (!m_pMesh)
 		return;
@@ -1231,13 +1231,14 @@ void IMesh::Render_Debug(const TDebugDrawOptions& options) // FUNCTION: SHH 0x10
 	}
 
 
-
-
-
-
 	if (IStandard->base.pIF->pDynamicParams->drawMeshOrigin)
 	{
+#ifdef _XBOX // Keep the distinct __LINE__ values recorded by the two builds.
 		TTimerManager::PushGroup(__FILE__, __LINE__, TIMERCAT_DEBUG);
+#else
+
+		TTimerManager::PushGroup(__FILE__, __LINE__, TIMERCAT_DEBUG);
+#endif
 		TTimerManager::SetTimer("Debug");
 		TMatrix4 m;
 		m = Mtx_GetWorld();
@@ -1247,7 +1248,6 @@ void IMesh::Render_Debug(const TDebugDrawOptions& options) // FUNCTION: SHH 0x10
 		TTimerManager::PopGroup(TIMERCAT_DEBUG);
 	}
 }
-
 void IMesh::Tick(const TGTickParams& params) // FUNCTION: SHH 0x1041d5e0 // FUNCTION: SHH360 0x8248cd50
 {
 	IObject::Tick(params);

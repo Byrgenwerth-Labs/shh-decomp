@@ -208,7 +208,7 @@ bool char_script_Amnion::UpdateAmnionFacing() // FUNCTION: SHH 0x10a877b0 // FUN
 
 
 
-void char_script_Amnion::CheckForLegArmorBreakThrough() // FUNCTION: SHH 0x10a87f00 // STUB: SHH360 0x82dacf60
+void char_script_Amnion::CheckForLegArmorBreakThrough() // FUNCTION: SHH 0x10a87f00 // FUNCTION: SHH360 0x82dacf60
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Amnion);
 	if (c.bAmnIsHF)
@@ -223,14 +223,14 @@ void char_script_Amnion::CheckForLegArmorBreakThrough() // FUNCTION: SHH 0x10a87
 			c.iHFArmorBrokenCtr = 0;
 			c.Blend(sq_idx_Amnion_HF_R3_HeadHit, 0, 10, false);
 			c.Health_SetAmount(c.rHealthDoBigReaction);
+#ifdef _XBOX
+			c.rHealthDoBigReaction -= c.rHealthDeltaBigR;
+#else
 			c.rHealthDoBigReaction = static_cast<double>(c.rHealthDoBigReaction) - c.rHealthDeltaBigR;
+#endif
 		}
 		else { c.BlendFromCommittedState(-1, -1); }
 	}
-
-
-
-
 
 
 

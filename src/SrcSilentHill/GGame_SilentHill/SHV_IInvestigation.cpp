@@ -3183,12 +3183,15 @@ void IInvestigation::SelectNewFocusBasedOnCursor() // FUNCTION: SHH 0x10e57de0
 	if (pCursorFocus)
 		SelectNewFocus(pCursorFocus);
 }
-
-void IInvestigation::PlayerInput_LStick(E_DIRECTION dir) // FUNCTION: SHH 0x10e55dd0 // STUB: SHH360 0x82b4ec28
+void IInvestigation::PlayerInput_LStick(E_DIRECTION dir) // FUNCTION: SHH 0x10e55dd0 // FUNCTION: SHH360 0x82b4ec28
 {
 	if (m_pItemQueuedForFP)
 		return;
+#ifdef _XBOX
+	if (m_fSelectionLockoutTimer != 0.0f || dir == NONE)
+#else
 	if (m_fSelectionLockoutTimer > 0.0 || dir == NONE)
+#endif
 		return;
 	PlayerInput_SetLStickInputFromDirection(dir);
 	if (GetActiveFocusPoint() && m_eState == INVESTIGATION_STATE_INVITATION_TO_ACTION_POINT_STANDS)
@@ -3204,11 +3207,9 @@ void IInvestigation::PlayerInput_LStick(E_DIRECTION dir) // FUNCTION: SHH 0x10e5
 		}
 	}
 }
-
 #include <float.h>
 #include "../../SrcCore/GMesh/GMAttachment.h"
 #include "SHV_CamComInvestigation.h"
-
 IInvestigationFocusPoint* IInvestigation::GetNearestToCameraAim(TArray<IInvestigationFocusPoint *>& active) // FUNCTION: SHH 0x10e58890 // FUNCTION: SHH360 0x82b49830
 {
 	enum { INVESTIGATION_COMPONENT_ID = 0x24 };
@@ -3218,7 +3219,6 @@ IInvestigationFocusPoint* IInvestigation::GetNearestToCameraAim(TArray<IInvestig
 	TVector vCameraFocus = pInvestigationCam->GetAimFocus();
 	TVector vCameraDir = vCameraFocus - vCameraSource;
 	vCameraDir.Normalize();
-
 	IInvestigationFocusPoint* pNearest = 0;
 	float fBestDot = FLT_MIN;
 	for (int i = 0; i < active.Length(); ++i)

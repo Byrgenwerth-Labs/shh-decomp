@@ -695,16 +695,17 @@ void scripting::TScriptCharacter::Trans(short seqIndex, int tween, int skip, flo
 
 
 
-
-
-
-
-void scripting::TScriptCharacter::TransByName(const char* name, int tween, int skip, float tweenAnimSpeed, bool allowTransToSelf) // FUNCTION: SHH 0x105a4980 // STUB: SHH360 0x82590cb8
+void scripting::TScriptCharacter::TransByName(const char* name, int tween, int skip, float tweenAnimSpeed, bool allowTransToSelf) // FUNCTION: SHH 0x105a4980 // FUNCTION: SHH360 0x82590cb8
 {
 	if (TSequence* seq = FindSequence(name))
 		Trans(seq->GetSeqIndex(), tween, skip, tweenAnimSpeed, allowTransToSelf);
 	else
+#ifdef _XBOX // Keep the distinct __LINE__ values recorded by the two builds.
 		ASSERTMSG(NULL, TErrorString("Cannot find sequence %s", name));
+#else
+
+		ASSERTMSG(NULL, TErrorString("Cannot find sequence %s", name));
+#endif
 }
 int scripting::TScriptCharacter::Sequence_GetTick(int slot) // FUNCTION: SHH 0x105a4a60 // FUNCTION: SHH360 0x82590d68
 {
@@ -713,7 +714,6 @@ int scripting::TScriptCharacter::Sequence_GetTick(int slot) // FUNCTION: SHH 0x1
 int scripting::TScriptCharacter::Target_Sequence_GetTick(int optionalID, int slot) // FUNCTION: SHH 0x105a4a90 // FUNCTION: SHH360 0x82595a60
 {
 	ICharacter* pTarget = 0;
-
 	if (optionalID <= 0)
 		pTarget = L_Target();
 	else
@@ -774,7 +774,7 @@ float scripting::TScriptCharacter::Anim_GetTime(int slot) // FUNCTION: SHH 0x105
 }
 
 
-bool scripting::TScriptCharacter::Target_ForceUpdate(int id) // FUNCTION: SHH 0x105a4d20 // STUB: SHH360 0x82598020
+bool scripting::TScriptCharacter::Target_ForceUpdate(int id) // FUNCTION: SHH 0x105a4d20 // FUNCTION: SHH360 0x82598020
 {
 	TTargetFinder* pFinder;
 	ICharacter* pChar = 0;
@@ -783,11 +783,12 @@ bool scripting::TScriptCharacter::Target_ForceUpdate(int id) // FUNCTION: SHH 0x
 		pChar = rtti_cast<ICharacter>(TGO::GetObject(id, false));
 
 
-
-
-
+#ifdef _XBOX
+		ASSERT(pChar != NULL);
+#else
 
 		ASSERT(pChar != NULL);
+#endif
 		if (pChar)
 			pFinder = pChar->m_script->m_scriptData->m_pTargetFinder;
 	}
@@ -848,8 +849,7 @@ bool scripting::TScriptCharacter::Target_ForceUpdate(int id) // FUNCTION: SHH 0x
 
 
 
-
-bool scripting::TScriptCharacter::Target_Trans(const char* sequenceName, int tween, int skip, bool bTargetMustTargetUs, int optionalTargetID, float tweenAnimSpeed, bool allowTransToSelf, int slot) // FUNCTION: SHH 0x105a50e0 // STUB: SHH360 0x82595b40
+bool scripting::TScriptCharacter::Target_Trans(const char* sequenceName, int tween, int skip, bool bTargetMustTargetUs, int optionalTargetID, float tweenAnimSpeed, bool allowTransToSelf, int slot) // FUNCTION: SHH 0x105a50e0 // FUNCTION: SHH360 0x82595b40
 {
 	if (ScriptFunc_GetStreamMode())
 		return false;
@@ -916,11 +916,12 @@ bool scripting::TScriptCharacter::Target_Trans(const char* sequenceName, int twe
 
 
 
-
-
-
+#ifdef _XBOX
+				ASSERTMSG(homing.idTarget != pTarget->GetID(), "func.Target_Trans() Targeting Self - Tell Michel.");
+#else
 
 				ASSERTMSG(homing.idTarget != pTarget->GetID(), "func.Target_Trans() Targeting Self - Tell Michel.");
+#endif
 				pTarget->pScriptData->m_pTargetFinder->SetTarget(homing.idTarget);
 				pTarget->pScriptData->m_pTargetHomer->LockOnTarget(homing);
 			}
@@ -940,7 +941,6 @@ bool scripting::TScriptCharacter::Target_Trans(const char* sequenceName, int twe
 	}
 	return true;
 }
-
 
 
 
@@ -1503,20 +1503,20 @@ TVector scripting::TScriptCharacter::ConvertAngleToFacing(float angle) // FUNCTI
 
 
 
-
-
-
-
-void scripting::TScriptCharacter::Target_Set(int target) // FUNCTION: SHH 0x105a71a0 // STUB: SHH360 0x82591240
+void scripting::TScriptCharacter::Target_Set(int target) // FUNCTION: SHH 0x105a71a0 // FUNCTION: SHH360 0x82591240
 {
+#ifdef _XBOX
 	ASSERTMSG(0, "Deprecated! See Graeme.");
+#else
+
+	ASSERTMSG(0, "Deprecated! See Graeme.");
+#endif
 }
 int scripting::TScriptCharacter::Target_GetID() // FUNCTION: SHH 0x105a7240 // Pending comparison with the retail body. // FUNCTION: SHH360 0x825912b0
 {
 	return m_scriptData->m_pTargetFinder->GetTarget();
 }
-
-bool scripting::TScriptCharacter::ForceTarget_Enemy() // FUNCTION: SHH 0x105a7260 // STUB: SHH360 0x82598300
+bool scripting::TScriptCharacter::ForceTarget_Enemy() // FUNCTION: SHH 0x105a7260 // FUNCTION: SHH360 0x82598300
 {
 	TArray<ICharacter*> dChar;
 	TGO::List_GetNearObject(reinterpret_cast<TArray<IObject*>&>(dChar), TProximity(), ICharacter::GetClassScriptDef(), true, 1, false);
@@ -1632,14 +1632,14 @@ bool scripting::TScriptCharacter::ForceTarget_Enemy() // FUNCTION: SHH 0x105a726
 
 
 
-
-
-
-
-int scripting::TScriptCharacter::AcquireTarget(float distance, float angle, int direction, bool UseHeadDirection, int ignoreID, float verticalDist, bool includeFriendlyTargets) // FUNCTION: SHH 0x105a7540 // STUB: SHH360 0x825912c0
+int scripting::TScriptCharacter::AcquireTarget(float distance, float angle, int direction, bool UseHeadDirection, int ignoreID, float verticalDist, bool includeFriendlyTargets) // FUNCTION: SHH 0x105a7540 // FUNCTION: SHH360 0x825912c0
 {
+#ifdef _XBOX
 	ASSERTMSG(0, "Deprecated. See Graeme");
+#else
 
+	ASSERTMSG(0, "Deprecated. See Graeme");
+#endif
 	return 0;
 
 }
@@ -1714,11 +1714,7 @@ int scripting::TScriptCharacter::AcquireTarget(float distance, float angle, int 
 
 
 
-
-
-
-
-bool scripting::TScriptCharacter::Home(int ticks, int degreesPerSecond, int offsetAngle, float distance, float maxMove, int priority) // FUNCTION: SHH 0x105a75e0 // STUB: SHH360 0x825937d8
+bool scripting::TScriptCharacter::Home(int ticks, int degreesPerSecond, int offsetAngle, float distance, float maxMove, int priority) // FUNCTION: SHH 0x105a75e0 // FUNCTION: SHH360 0x825937d8
 {
 	int targetID = m_scriptData->m_pTargetFinder->GetTarget();
 	IObject* pTarget = TGO::GetObject(targetID, false);
@@ -1737,7 +1733,12 @@ bool scripting::TScriptCharacter::Home(int ticks, int degreesPerSecond, int offs
 	}
 	if (TInGameSequenceEditor::Instance()->GetVisible())
 		return true;
+#ifdef _XBOX
 	ASSERTMSG(targetID != m_owner->GetID(), "func.Home() Targeting Self - Tell Michel.");
+#else
+
+	ASSERTMSG(targetID != m_owner->GetID(), "func.Home() Targeting Self - Tell Michel.");
+#endif
 	THoming homing;
 	homing.idTarget = targetID;
 	homing.m_homeTime = static_cast<float>(ticks) * TTickTime::m_tickTime;
@@ -1748,7 +1749,6 @@ bool scripting::TScriptCharacter::Home(int ticks, int degreesPerSecond, int offs
 	m_scriptData->m_pTargetHomer->LockOnTarget(homing);
 	return true;
 }
-
 
 
 
@@ -1922,18 +1922,18 @@ int scripting::TScriptCharacter::GetMyID() // FUNCTION: SHH 0x105a7d20 // FUNCTI
 
 
 
-
-
-
-
-float scripting::TScriptCharacter::Target_GetDist(int target) // FUNCTION: SHH 0x105a7d50 // STUB: SHH360 0x82591438
+float scripting::TScriptCharacter::Target_GetDist(int target) // FUNCTION: SHH 0x105a7d50 // FUNCTION: SHH360 0x82591438
 {
+#ifdef _XBOX
 	ASSERTMSG(0, "Deprecated. This function was implemented retardedly.");
+#else
+
+	ASSERTMSG(0, "Deprecated. This function was implemented retardedly.");
+#endif
 	return 0.0f;
 }
 bool scripting::TScriptCharacter::Target_IsInFOV(float fov, int target) // FUNCTION: SHH 0x105a7df0 // STUB: SHH360 0x82593a30
 {
-
 
 	IObject* pTarg = TGO::GetObject(target, false);
 	ICharacter* pMe = m_owner;
@@ -3331,7 +3331,7 @@ void scripting::TScriptCharacter::LayerRule(int layerID, const char* pAnimName, 
 	dRule.At(dRule.Length() - 1).m_dData.Add(newData);
 }
 
-void scripting::TScriptCharacter::SetLayerRule(int layerID, bool bStatus) // FUNCTION: SHH 0x105acf50 // STUB: SHH360 0x82597590
+void scripting::TScriptCharacter::SetLayerRule(int layerID, bool bStatus) // FUNCTION: SHH 0x105acf50 // FUNCTION: SHH360 0x82597590
 {
 	TArray<TRule_LayerRule>& dRule = m_scriptData->nav.dRule_LayerRule;
 	TRule_LayerRule* pRule = 0;
@@ -3349,11 +3349,12 @@ void scripting::TScriptCharacter::SetLayerRule(int layerID, bool bStatus) // FUN
 
 
 
-
-
-
+#ifdef _XBOX
+	ASSERTMSG(pRule, TErrorString("Cannot find a layer rule with id %i", layerID));
+#else
 
 	ASSERTMSG(pRule, TErrorString("Cannot find a layer rule with id %i", layerID));
+#endif
 	if (pRule)
 	{
 		pRule->m_bStatus = bStatus;
@@ -3383,12 +3384,12 @@ void scripting::TScriptCharacter::SetLayerRule(int layerID, bool bStatus) // FUN
 				}
 				else
 				{
-
-
-
-
+#ifdef _XBOX
+					ASSERTMSG(FALSE, TErrorString("Tried to activate a layer rule but ran out of empty anim slots. Tell Michel if this is not a script error."));
+#else
 
 					ASSERTMSG(FALSE, TErrorString("Tried to activate a layer rule but ran out of empty anim slots. Tell Michel if this is not a script error."));
+#endif
 				}
 			}
 		}
@@ -3396,7 +3397,6 @@ void scripting::TScriptCharacter::SetLayerRule(int layerID, bool bStatus) // FUN
 	} }
 const TVector& scripting::TScriptCharacter::GetBonePos(TIDString boneID) // FUNCTION: SHH 0x105ad1b0 // FUNCTION: SHH360 0x82591ac8
 {
-
 
 	short blendPivotIndex = 0;
 
@@ -3483,21 +3483,21 @@ void scripting::TScriptCharacter::AddHomingBone(TIDString boneID) // FUNCTION: S
 
 }
 
-void scripting::TScriptCharacter::RegisterBoneGroup(int slot, const char* boneGroup) // FUNCTION: SHH 0x105ad650 // Pending comparison with the retail body. // STUB: SHH360 0x8259b328
+void scripting::TScriptCharacter::RegisterBoneGroup(int slot, const char* boneGroup) // FUNCTION: SHH 0x105ad650 // Pending comparison with the retail body. // FUNCTION: SHH360 0x8259b328
 {
 
 
 
 
 
-
-
-
+#ifdef _XBOX
+	ASSERTMSG((IStandard->base.pIF->pStaticParams && IStandard->base.pIF->pStaticParams->bDisablePrecache) || IStandard->base.pIF->pRes->IsDebugLockEnabled() || IStandard->base.pIF->pRes->IsPackMode() || IStandard->base.pIF->pRes->IsPreCaching(), "RegisterBoneGroups must now be done in define_classinfo");
+#else
 
 	ASSERTMSG((IStandard->base.pIF->pStaticParams && IStandard->base.pIF->pStaticParams->bDisablePrecache) || IStandard->base.pIF->pRes->IsDebugLockEnabled() || IStandard->base.pIF->pRes->IsPackMode() || IStandard->base.pIF->pRes->IsPreCaching(), "RegisterBoneGroups must now be done in define_classinfo");
+#endif
 	m_classInfo->m_boneGroups.Add(TScriptCharacterInfo::TBoneGroup(slot, boneGroup));
 }
-
 
 
 
