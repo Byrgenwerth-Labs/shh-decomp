@@ -268,21 +268,21 @@ _UI::TUIScreenItem* _UI::ISilentHillUIManager::ConstructCustomScreenItems(TXMLPr
 	if (StrICmp(name, TUITipScreenItem::XML_GetName()) == 0) { TUITipScreenItem* p = new TUITipScreenItem(pParent, pScreen); if (bSerialize) p->XML_Serialize(f); return p; }
 	return IUIManager::ConstructCustomScreenItems(f, name, pParent, pScreen, bSerialize);
 }
-
+#ifdef _XBOX
+void _UI::ISilentHillUIManager::TriggerTip(TIDString tidTip, float time, bool, COMMAND) // FUNCTION: SHH360 0x82a9a3d8
+#else
 void _UI::ISilentHillUIManager::TriggerTip(TIDString tidTip, float time, bool, unsigned char) // FUNCTION: SHH 0x10d54260
+#endif
 {
 	GetSilentHillUIScript()->TextMessage_Queue(tidTip, TIDStringLiteral("White"), time, 1, 3, false);
 }
-
 bool _UI::ISilentHillUIManager::UntriggerTip(TIDString tidTip) // FUNCTION: SHH 0x10d54320 // FUNCTION: SHH360 0x82a9a4b0
 {
 	if (tidTip.IsEmpty())
 		return false;
-
 	GetSilentHillUIScript()->TextMessage_Remove(tidTip);
 	return false;
 }
-
 void _UI::ISilentHillUIManager::TriggerText(TIDString tidText) // FUNCTION: SHH 0x10d543d0 // FUNCTION: SHH360 0x82a9a530
 {
 	GetSilentHillUIScript()->TextMessage_Queue(tidText, TIDStringLiteral("White"), -1.0f, 1, 3, false);

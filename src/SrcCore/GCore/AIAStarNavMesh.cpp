@@ -1,3 +1,10 @@
+// cwd-x360: SrcCore\GCore
+// include-x360: ..\..
+#ifdef _XBOX
+#include <Slayer\standard\StdBitField.h>
+#else
+#include "Slayer/standard/StdBitField.h"
+#endif
 // include: c:\slayer\PC
 #include "AIAStarNavMesh.h"
 #include "AIFaceValidators.h"
@@ -7,15 +14,8 @@
 #include "StdSequenceOptimizers.hpp"
 #include "StdAssert.h"
 #include "StdMathTrig.h"
-#include "Slayer/standard/StdBitField.h"
 #include "../../Slayer/Tools/HavokTools/GNavMesh/tnavmesh.h"
 #include "../../Slayer/Tools/HavokTools/GNavMesh/nm_pathnode.h"
-
-
-
-
-
-
 
 
 
@@ -655,7 +655,7 @@ bool TAIAStarGoalNavMeshPathFind::IsSearchFinished(TAIAStarNodeNavMesh* pNode) /
 // FUNCTION: SHH 0x105db130 ??0TAIAStarNodeBase@@QAE@ABU0@@Z // FUNCTION: SHH360 0x825b5eb0
 // FUNCTION: SHH 0x105db5a0 ??4TAIAStarNodeBase@@QAEAAU0@ABU0@@Z // FUNCTION: SHH360 0x825b5f28
 
-// FUNCTION: SHH 0x105dab50 ?IsSet@?$TBitField@$0EA@@@QBE_NI@Z // STUB: SHH360 0x825b5b58
+// FUNCTION: SHH 0x105dab50 ?IsSet@?$TBitField@$0EA@@@QBE_NI@Z // FUNCTION: SHH360 0x825b5b58
 template bool TBitField<64>::IsSet(unsigned int) const;
 
 // FUNCTION: SHH 0x105dabd0 ??0?$TArray@UTAIAStarNodeNavMesh@@@@QAE@XZ // FUNCTION: SHH360 0x825b5bc0

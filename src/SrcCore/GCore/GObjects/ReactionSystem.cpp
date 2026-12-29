@@ -1,6 +1,12 @@
+// cwd-x360: SrcCore\GCore
+// include-x360: ..\..
 #include "ReactionSystem.h"
 #include "StdDynArray.hpp"
+#ifdef _XBOX
+#include "Slayer\standard\StdStringTable.h"
+#else
 #include "StdStringTable.h"
+#endif
 #include "csvtable.h"
 #include "GO.h"
 #include "../../../Slayer/StdGlobal/EGInterface.h"
@@ -21,7 +27,11 @@ static inline bool EqualsI(const TString& str1, const char* str2) { return StrIC
 #include "IFXHandleManager.h"
 #include "HitLocations.h"
 #include "../../GScriptCore/ScriptMoveConditions.h"
+#ifdef _XBOX
+#include "Slayer\standard\StdBitField.h"
+#else
 #include "Slayer/standard/StdBitField.h"
+#endif
 enum { LONG_UNSET = 0x600df00d, SHORT_UNSET = 0xf00d };
 enum { TABLEENTRY_NOT_USED = -1, TABLEENTRY_IS_MANDATORY = -2, TABLEENTRY_IS_OPTIONAL = -3 };
 
@@ -109,16 +119,6 @@ char* tableEntry_Names[TABLEENTRY_number_of_enums] = {
 
 
 
-
-
-
-
-
-
-
-
-
-
 TReactionTable::TReactionTable() // FUNCTION: SHH 0x10704ad0 // FUNCTION: SHH360 0x82688a88
 {
 	m_pTableData = 0;
@@ -170,7 +170,7 @@ void TReactionTable::InitAfterLoad() // FUNCTION: SHH 0x10704c80 // FUNCTION: SH
 
 
 
-bool TReactionTable::Detect(const TAttackCollision& attackData, TReaction& dst, unsigned int& testHitLocation, const TBitField<96>& testCategory, const TBitField<96>* pAttackerCategory, TArray<TString>& dAttackerClass, const TArray<TString>& dDefenderClass, const TAttackInfo* attackInfo, const TGReactionConditionChecker& aCondChecker) // FUNCTION: SHH 0x10704d80 // STUB: SHH360 0x82689190 // StdBitField.h assertion references a different include path.
+bool TReactionTable::Detect(const TAttackCollision& attackData, TReaction& dst, unsigned int& testHitLocation, const TBitField<96>& testCategory, const TBitField<96>* pAttackerCategory, TArray<TString>& dAttackerClass, const TArray<TString>& dDefenderClass, const TAttackInfo* attackInfo, const TGReactionConditionChecker& aCondChecker) // FUNCTION: SHH 0x10704d80 // FUNCTION: SHH360 0x82689190
 {
 	int i;
 	int j;
@@ -990,7 +990,7 @@ inline void reaction::TStringArray::InitializeFromDelimitedData(const char* pInp
 		dEntry[i] = (*pStrTable)[idx];
 	}
 }
-inline void reaction::TStringArray::MustOwnData() // FUNCTION: SHH 0x1070f7d0 // STUB: SHH360 0x8268a7e8
+inline void reaction::TStringArray::MustOwnData() // FUNCTION: SHH 0x1070f7d0 // FUNCTION: SHH360 0x8268a7e8
 {
 	if (pStrTable)
 		return;
@@ -1164,7 +1164,7 @@ void TReactionTable::GetSoundEntry(TSubtable_Rule* pRule, TReactionRule& rule, c
 	rule.tbl_pitchVariation = pRule->pitchVariation;
 }
 
-TReactionTable* TReactionTable::LoadReactions(const TString& baseFilename, int tableType) // FUNCTION: SHH 0x10707a70 // STUB: SHH360 0x8268b558 // Stack frame and StdBitField.h assertion path differ.
+TReactionTable* TReactionTable::LoadReactions(const TString& baseFilename, int tableType) // FUNCTION: SHH 0x10707a70 // FUNCTION: SHH360 0x8268b558
 {
 
 
@@ -2277,6 +2277,15 @@ TReactionTable* TReactionTable::LoadReactions(const TString& baseFilename, int t
 		TSubtable* pSrcTable = dSubtable.At(i);
 		TReactionSubtable subTable;
 		int j;
+#ifdef _XBOX
+		for (j = 0; j < pSrcTable->dMove.Length(); j++)
+			subTable.dtbl_moveName[j] = (short)pSrcTable->dMove.At(j)->stringIndex;
+		subTable.rule_index = (short)ruleIndex;
+		subTable.rule_count = (short)(pSrcTable->dRule.Length() - 1);
+		pDst->m_reactionSubtables.Add(subTable);
+		for (j = 1; j < pSrcTable->dRule.Length(); j++)
+			pDst->m_reactionRules.Add(pSrcTable->dRule.At(j)->rule);
+#else
 		for (j = 0; j < pSrcTable->dMove.Length(); j++)
 			subTable.dtbl_moveName[j] = (short)pSrcTable->dMove[j]->stringIndex;
 		subTable.rule_index = (short)ruleIndex;
@@ -2284,21 +2293,12 @@ TReactionTable* TReactionTable::LoadReactions(const TString& baseFilename, int t
 		pDst->m_reactionSubtables.Push(subTable);
 		for (j = 1; j < pSrcTable->dRule.Length(); j++)
 			pDst->m_reactionRules.Add(pSrcTable->dRule[j]->rule);
+#endif
 	}
 
 	stringTable.Compact(pDstString);
 	soundTable.Compact(pDstSound);
 	ClearAndDelete(dSubtable);
-
-
-
-
-
-
-
-
-
-
 
 
 
@@ -2537,7 +2537,7 @@ void TReactionTable::Term() // FUNCTION: SHH 0x1070cc40 // FUNCTION: SHH360 0x82
 
 // FUNCTION: SHH 0x10713410 ??$UninitializedCopy@PAUTReactionRule@@PAU1@@opt@@YAXPAUTReactionRule@@00@Z // FUNCTION: SHH360 0x826888f8
 // FUNCTION: SHH 0x10713dc0 ??$Move@PAUTReactionRule@@PAU1@@opt@@YAXPAUTReactionRule@@00@Z // FUNCTION: SHH360 0x82688a38
-// FUNCTION: SHH 0x1070ffb0 ?Unset@?$TBitField@$0GA@@@QAEXI@Z // STUB: SHH360 0x82685f98
+// FUNCTION: SHH 0x1070ffb0 ?Unset@?$TBitField@$0GA@@@QAEXI@Z // FUNCTION: SHH360 0x82685f98
 template void TBitField<96>::Unset(unsigned int);
 
 // FUNCTION: SHH360 0x82685678 ?EqualsI@@YA_NPBD0@Z

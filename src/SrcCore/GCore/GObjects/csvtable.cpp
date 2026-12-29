@@ -1,5 +1,11 @@
-// include: c:\slayer\PC
+// cwd-x360: SrcCore\GCore
+// include-x360: ..\..
+#ifdef _XBOX
+#include <Slayer\standard\StdStringTable.h>
+#else
 #include "Slayer/standard/StdStringTable.h"
+#endif
+// include: c:\slayer\PC
 #include "csvtable.h"
 #include "StdDynArray.hpp"
 #include "StdTextReader.h"
@@ -8,11 +14,7 @@
 #include "StdAssert.h"
 #include "StdMem_Track.h"
 #include "../../../Slayer/StdGlobal/EGInterface.h"
-
-static inline TEInterface* IEngine()
-{
-	return IStandard->base.pIF;
-}
+static inline TEInterface* IEngine() { return IStandard->base.pIF; }
 
 void TCSVTable::GetReaderParams(TTextReaderParams& output) // FUNCTION: SHH 0x10700430 // FUNCTION: SHH360 0x82681c88
 {
@@ -21,12 +23,10 @@ void TCSVTable::GetReaderParams(TTextReaderParams& output) // FUNCTION: SHH 0x10
 	output.bReturnDelimiters = false;
 	output.bReturnBlankEntries = true;
 }
-
 bool TCSVTable::LoadTable(const TString& filename) // FUNCTION: SHH 0x10700460 // FUNCTION: SHH360 0x82681f38
 {
 	TTextReaderParams params(",", "'\"", " \t", "#");
 	GetReaderParams(params);
-
 	ASSERTMSG(!pTableFile.IsPtrValid(), "You should not be reloading a CSV table.");
 
 
@@ -86,14 +86,14 @@ bool TCSVTable::SeekTo(const char* marker) // FUNCTION: SHH 0x10700880 // FUNCTI
 
 
 
-TCSVStringTable::TCSVStringTable() // FUNCTION: SHH 0x107009c0 // STUB: SHH360 0x826823c8
+TCSVStringTable::TCSVStringTable() // FUNCTION: SHH 0x107009c0 // FUNCTION: SHH360 0x826823c8
 {
 	m_table.TrackNullString();
 }
 TCSVStringTable::~TCSVStringTable() // FUNCTION: SHH 0x10700a20 // FUNCTION: SHH360 0x82682168
 {
 }
-unsigned short TCSVStringTable::Insert(const char* pSource, bool toLowercase) // FUNCTION: SHH 0x10700a40 // STUB: SHH360 0x82682440
+unsigned short TCSVStringTable::Insert(const char* pSource, bool toLowercase) // FUNCTION: SHH 0x10700a40 // FUNCTION: SHH360 0x82682440
 {
 	if (*pSource == 0)
 		return 0;

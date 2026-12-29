@@ -1,3 +1,8 @@
+// cwd-x360: SrcCore\GCore
+// include-x360: ..\..
+#ifdef _XBOX
+#include <Slayer\standard\TXMLPropertyFormatter.h>
+#endif
 // CinEvents.cpp -- streamed cinematic event implementations
 #include "CinEvents.h"
 #include "ICharacter.h"
@@ -27,19 +32,14 @@ static inline TResourceManager* IResource()
 }
 #include "../../../Slayer/StdGlobal/StdGlobalParams.h"
 #include "CharacterInventory.h"
-
 #include "../../GMesh/GMAnimMesh.h"
 #include "../../../Slayer/Tools/HavokTools/SurfaceMaterial.h"
 #include "../../../Slayer/Engine/EAnimation/SceneBoneAnimAPI.h"
-
-
 void TCinEvent_TickEvent::FrameTick(int tick, IStreamedCinematicManager* pCine) // FUNCTION: SHH 0x10749ab0 // FUNCTION: SHH360 0x826b8638
 {
 	if (tick == m_tick)
 		Event_Trigger(pCine);
 }
-
-
 
 void TCinEvent_TickEvent::XML_Serialize(TXMLPropertyFormatter& formatter) // FUNCTION: SHH 0x10749ae0 // FUNCTION: SHH360 0x826bf470
 {
@@ -1446,3 +1446,4 @@ template ICinematicsPlayer* rtti_cast<ICinematicsPlayer>(TRTTI*);
 // FUNCTION: SHH360 0x826c0600 ??$XML_ElementList@UTFootstepFrame@TCinEvent_PlayFootStep@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTFootstepFrame@TCinEvent_PlayFootStep@@@@H@Z
 
 // FUNCTION: SHH360 0x826b85f0 ?DisableFrustumCulling@TRndRenderable@@QAAXXZ
+// FUNCTION: SHH360 0x826b84a8 static ValidateName

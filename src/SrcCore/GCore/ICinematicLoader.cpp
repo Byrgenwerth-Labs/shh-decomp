@@ -12,7 +12,7 @@ IStreamedCinematicManager* ICinematicLoader::s_pFinalizeCinematic;
 // GLOBAL: SHH 0x11aa12a8
 TSynchronizationEvent* ICinematicLoader::s_pLoadSync;
 // Equal order values follow the same return branch as greater values.
-int CompareCinematics(const IStreamedCinematicManager** ppCine1, const IStreamedCinematicManager** ppCine2) // FUNCTION: SHH 0x10756a80 // STUB: SHH360 0x826c2668
+int CompareCinematics(const IStreamedCinematicManager** ppCine1, const IStreamedCinematicManager** ppCine2) // FUNCTION: SHH 0x10756a80 // FUNCTION: SHH360 0x826c2668
 {
 	int order1 = (*ppCine1)->GetCinematicOrder();
 	int order2 = (*ppCine2)->GetCinematicOrder();
@@ -345,7 +345,7 @@ template void TArray<IStreamedCinematicManager*>::SetAllocLength(int);
 template IStreamedCinematicManager** TArray<IStreamedCinematicManager*>::Allocate(int);
 
 // Inline and compiler-generated functions emitted in this object.
-// STUB: SHH360 0x826c2658 ?GetCinematicOrder@IStreamedCinematicManager@@QBAHXZ
+// FUNCTION: SHH360 0x826c2658 ?GetCinematicOrder@IStreamedCinematicManager@@QBAHXZ
 // FUNCTION: SHH360 0x826c2660 ?IsInInitialLoadPhase@TStreamManager@@QBA_NXZ
 // FUNCTION: SHH360 0x826c2690 ??1?$TScriptDefTemplate@UICinematicLoader@@@@UAA@XZ
 // FUNCTION: SHH360 0x826c2730 ??_GTTrivialMemoryPool@@QAAPAXI@Z
@@ -356,7 +356,7 @@ template IStreamedCinematicManager** TArray<IStreamedCinematicManager*>::Allocat
 // FUNCTION: SHH360 0x826c2bc0 ?IsInGlobalHeap@?$type_utils@PAUIStreamedCinematicManager@@@@SA_NPBUIStreamedCinematicManager@@@Z
 // FUNCTION: SHH360 0x826c2ca0 ??$UninitializedCopyOpt@PAPAUIStreamedCinematicManager@@PAPAU1@@detail@opt@@YAXPAPAUIStreamedCinematicManager@@00U?$IsPODTag@$00@01@@Z
 // FUNCTION: SHH360 0x826c2cc8 ??$MoveOpt@PAUIStreamedCinematicManager@@@detail@opt@@YAXPAPAUIStreamedCinematicManager@@00U?$IsPODTag@$00@01@@Z
-// STUB: SHH360 0x826c2ce8 ?IsAssetDataValid@IStreamedCinematicManager@@QBA_NXZ
+// FUNCTION: SHH360 0x826c2ce8 ?IsAssetDataValid@IStreamedCinematicManager@@QBA_NXZ
 // FUNCTION: SHH360 0x826c2d60 ??$UninitializedCopy@PAPAUIStreamedCinematicManager@@PAPAU1@@opt@@YAXPAPAUIStreamedCinematicManager@@00@Z
 // FUNCTION: SHH360 0x826c2d88 ??$Move@PAPAUIStreamedCinematicManager@@PAPAU1@@opt@@YAXPAPAUIStreamedCinematicManager@@00@Z
 

@@ -1,8 +1,12 @@
+// cwd-x360: SrcCore\GCore
+// include-x360: ..\..
+#ifdef _XBOX
+#include <Slayer\standard\TXMLPropertyFormatter.h>
+#endif
 #include "TCameraInterp.h"
 #include "InstanceManager.h"
 #include "StdMathTrig.h"
 #include "TXMLPropertyFormatter.hpp"
-
 const char* g_pInterpModes[] =
 {
 	"No Interpolation (snap)",
@@ -12,10 +16,6 @@ const char* g_pInterpModes[] =
 	"Slow to Fast to Slow",
 	NULL
 };
-
-
-
-
 
 
 
@@ -362,3 +362,4 @@ void TCameraInterpMat::GetMat(TMatrix4& out) const // FUNCTION: SHH 0x10871fc0 /
 // Inline and compiler-generated functions emitted in this object.
 // FUNCTION: SHH360 0x82788940 ??0TCameraMat@@QAA@XZ
 // FUNCTION: SHH360 0x82788958 ?GetMat@TCameraMat@@QBAXAAUTMatrix4@@@Z
+// FUNCTION: SHH360 0x82788868 static ValidateName

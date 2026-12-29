@@ -458,7 +458,7 @@ void IParticleSynthEffect::Mtx_SetWorld(const TMatrix4& input, bool bUpdateRigid
 // FUNCTION: SHH 0x10740070 ??_GTFXDataTrait@@UAEPAXI@Z // FUNCTION: SHH360 0x826b06d8
 // FUNCTION: SHH 0x10740400 ?IsTypeOf@IGroupEntity@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x826b1f60
 // FUNCTION: SHH 0x107404f0 ??_GIParticleSynthEffect@@UAEPAXI@Z // FUNCTION: SHH360 0x826b2720
-// FUNCTION: SHH 0x10740580 ??C?$TResource@UTFXGroupTemplate@@@@QAEPAUTFXGroupTemplate@@XZ // STUB: SHH360 0x826b0930
+// FUNCTION: SHH 0x10740580 ??C?$TResource@UTFXGroupTemplate@@@@QAEPAUTFXGroupTemplate@@XZ // FUNCTION: SHH360 0x826b0930
 // FUNCTION: SHH 0x107406e0 ?Constructor@?$TControllerItemInterface@UTFXKeyTrait@@@@SAPAUTFXKeyTrait@@XZ // FUNCTION: SHH360 0x826b1260
 // FUNCTION: SHH 0x107407a0 ?Destructor@?$TControllerItemInterface@UTFXKeyTrait@@@@SAXPAX@Z // FUNCTION: SHH360 0x826b0a00
 // FUNCTION: SHH 0x107407f0 ?Constructor@?$TControllerItemInterface@UTFXFileTrait@@@@SAPAUTFXFileTrait@@XZ // FUNCTION: SHH360 0x826b12d8

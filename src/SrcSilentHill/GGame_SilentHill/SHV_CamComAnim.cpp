@@ -1,7 +1,13 @@
+// cwd-x360: SrcSilentHill\GGame_SilentHill
+// include-x360: ..\..
 #include <Slayer\standard\TPropertySystem.h>
 #include <Slayer\standard\TXMLPropertyFormatter.h>
 #include "SHV_CamComAnim.h"
+#ifdef _XBOX
+#include <SrcCore\GCore\GObjects\InstanceManager.h>
+#else
 #include "InstanceManager.h"
+#endif
 #include "GO.h"
 // include: c:\slayer\PC\SrcCore\GCore\GObjects
 #include "StdDynArray.hpp"
@@ -18,14 +24,8 @@
 #include "XMLDataLoader.hpp"
 #include "StdMathQuat.h"
 #include "../../Slayer/Standard/PC/StdMathMatrix_pc.hpp"
-
 TArray<TString> TCamComAnim::TCameraAnim::s_dAnimationNames;// Register the camera animation trigger with the instance manager.
 INSTANCE_IMPLEMENT(ITriggerCamComAnim, IEntity) // FUNCTION: SHH 0x10cfbb30 // FUNCTION: SHH 0x10cfbb40 // FUNCTION: SHH 0x10cfbb50 // FUNCTION: SHH 0x10cfbb60 // FUNCTION: SHH 0x10cfbb70 // FUNCTION: SHH360 0x82a591b0 // FUNCTION: SHH360 0x82a591c0 // FUNCTION: SHH360 0x82a591d0 // FUNCTION: SHH360 0x82a591d8 // FUNCTION: SHH360 0x82a591e8
-
-
-
-
-
 
 
 
@@ -513,9 +513,9 @@ void ITriggerCamComAnim::Trigger() // FUNCTION: SHH 0x10cfd970 // FUNCTION: SHH3
 
 
 // FUNCTION: SHH 0x10cfe610 ??_EITriggerCamComAnim@@UAEPAXI@Z // FUNCTION: SHH360 0x82a5a0f8
-// FUNCTION: SHH 0x10d00be0 ?CreateInstance@?$TScriptDefTemplate@UITriggerCamComAnim@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x82a59298
+// FUNCTION: SHH 0x10d00be0 ?CreateInstance@?$TScriptDefTemplate@UITriggerCamComAnim@@@@UAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82a59298
 // FUNCTION: SHH 0x10d00d60 ?GetTypeInfo@?$TScriptDefTemplate@UITriggerCamComAnim@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82a598f0
-// FUNCTION: SHH 0x10d00d90 ?CreateDefaultInstance@?$TScriptDefTemplate@UITriggerCamComAnim@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82a59928
+// FUNCTION: SHH 0x10d00d90 ?CreateDefaultInstance@?$TScriptDefTemplate@UITriggerCamComAnim@@@@MAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82a59928
 // FUNCTION: SHH 0x10d00f30 ??_G?$TScriptDefTemplate@UITriggerCamComAnim@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82a59370
 
 // FUNCTION: SHH 0x10cfe4b0 ??_ETCamComAnim@@UAEPAXI@Z // Body requires reconstruction. // FUNCTION: SHH360 0x82a5b3f8
@@ -619,7 +619,7 @@ template TCamComAnim::TCameraAnim* TArray<TCamComAnim::TCameraAnim>::Allocate(in
 // FUNCTION: SHH 0x10d00a90 ??$Move@PAUTCameraAnim@TCamComAnim@@PAU12@@opt@@YAXPAUTCameraAnim@TCamComAnim@@00@Z // Awaiting the owning inline or template body. // FUNCTION: SHH360 0x82a5a9f8
 // FUNCTION: SHH 0x10d00b20 ??$placement_new@UTCameraAnim@TCamComAnim@@U12@@@YAPAUTCameraAnim@TCamComAnim@@PAXABU01@@Z // Awaiting the owning inline or template body. // FUNCTION: SHH360 0x82a59c10
 
-// FUNCTION: SHH 0x10cfda40 static ValidateName
+// FUNCTION: SHH 0x10cfda40 static ValidateName // FUNCTION: SHH360 0x82a590c8 static ValidateName
 
 // FUNCTION: SHH360 0x82a59198 ?GetRTTIName@TCamComAnim@@SAPBDXZ
 // FUNCTION: SHH360 0x82a591a8 ??1?$TScriptDefTemplate@UITriggerCamComAnim@@@@UAA@XZ

@@ -1,3 +1,5 @@
+// cwd-x360: SrcSilentHill\GGame_SilentHill
+// include-x360: ..\..
 #include <Slayer\standard\TXMLPropertyFormatter.h>
 #include "SHV_CamComBulletCamMode.h"
 #include "StdDynArray.hpp"
@@ -16,8 +18,6 @@ bool TCamComBulletCamMode::s_bIsActive;
 #include "ILetterBox.h"
 #include "SHV_IAlex.h"
 #include "StdColor.h"
-
-
 
 TCamComBulletCamMode::TCamComBulletCamMode() : m_interpTime(10.0f), m_state(BCS_UNINITIALIZED), m_minDistForBulletCamSq(200.0f * 200.0f), m_deathLingerTime(10.0f) // FUNCTION: SHH 0x10d00f80 // FUNCTION: SHH360 0x82a5dca8
 {
@@ -383,7 +383,7 @@ template void TArray<TCamComBulletCamMode::TDeathCamPos*>::Erase(TCamComBulletCa
 // FUNCTION: SHH 0x10d03470 ??$XML_ElementInstanceList@UTDeathCamPos@TCamComBulletCamMode@@UTDeathCamPositionController@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@ABUTDeathCamPositionController@@AAU?$TArray@PAUTDeathCamPos@TCamComBulletCamMode@@@@H@Z // FUNCTION: SHH360 0x82a5e468
 // FUNCTION: SHH 0x10d03660 ??$XML_ElementInstanceList@UTDeathCamPos@TCamComBulletCamMode@@UTDeathCamPositionController@@@TXMLPropertyBinaryStreamWriter@@QAEXAAUTXMLPropertyFormatter@@ABUTDeathCamPositionController@@AAU?$TArray@PAUTDeathCamPos@TCamComBulletCamMode@@@@H@Z // FUNCTION: SHH360 0x82a5e668
 
-// FUNCTION: SHH 0x10d021e0 static ValidateName
+// FUNCTION: SHH 0x10d021e0 static ValidateName // FUNCTION: SHH360 0x82a5ca70 static ValidateName
 
 // FUNCTION: SHH360 0x82a5cb40 ?Set@TCameraPFF@@QAAXABUTVector@@0M@Z
 // FUNCTION: SHH360 0x82a5cb78 ?Tick@TCameraInterpPFF@@QAAXM@Z

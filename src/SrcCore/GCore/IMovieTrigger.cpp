@@ -154,7 +154,7 @@ void TMovieMesh::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x10373
 	}
 }
 
-bool TMovieMesh::Setup() // FUNCTION: SHH 0x10373d80 // STUB: SHH360 0x8241be68
+bool TMovieMesh::Setup() // FUNCTION: SHH 0x10373d80 // FUNCTION: SHH360 0x8241be68
 {
 	TResource<TRndModel> pRndModel;
 	if (m_pMesh && m_SceneMeshName.Length())
@@ -768,7 +768,7 @@ const char* IMovieTrigger::SlayEd_QueryDrawSpriteID() // FUNCTION: SHH 0x10376ac
 
 static inline TEInterface* IEngine() { return IStandard->base.pIF; }
 
-void TMovieMesh::SlayEd_QueryDrawInfo() // FUNCTION: SHH 0x10373a60 // STUB: SHH360 0x8241d118
+void TMovieMesh::SlayEd_QueryDrawInfo() // FUNCTION: SHH 0x10373a60 // FUNCTION: SHH360 0x8241d118
 {
 	m_dMeshNameList.Clear();
 	if (m_pMesh)

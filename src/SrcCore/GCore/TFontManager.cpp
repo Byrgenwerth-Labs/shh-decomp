@@ -1,3 +1,8 @@
+// cwd-x360: SrcCore\GCore
+// include-x360: ..\..
+#ifdef _XBOX
+#include <Slayer\standard\TXMLPropertyFormatter.h>
+#endif
 #include "StdDynArray.hpp"
 #include "TFontManager.h"
 #include "TXMLPropertyFormatter.hpp"
@@ -23,16 +28,11 @@ void TFontRenderParams::Initialize() // FUNCTION: SHH 0x107e2190 // FUNCTION: SH
 	widthScale = 1.0f;
 	pUnicodeString = 0;
 	renderFlags = 0x0e;
-
 	fontName = TIDStringLiteral("stdfont.xml");
 }
-
-
-
 TFontRenderParams::TFontRenderParams(const TVector& position) // FUNCTION: SHH 0x107e2270 // FUNCTION: SHH360 0x827177f0
 {
 	Initialize();
-
 	vector = position;
 	renderList = TRndScene::GetDefaultUI2DListID();
 	coordinateSystem = RND2DCOORD_VIRTUAL;
@@ -746,3 +746,4 @@ template void TXMLPropertyFormatter::Deserialize<TFont>(char const*, TFont&, TXM
 // FUNCTION: SHH360 0x8271b4d0 ??$Serialize@UTFont@@@TXMLPropertyBinaryStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTFont@@AAUTArchive@@@Z
 // FUNCTION: SHH360 0x8271b5b0 ??$Serialize@UTFont@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTFont@@AAUTArchive@@@Z
 // FUNCTION: SHH360 0x8271b5b8 ??$Deserialize@UTFont@@@TXMLPropertyTextStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTFont@@PBUTXMLPropNodeLink@@@Z
+// FUNCTION: SHH360 0x82717420 static ValidateName

@@ -1,21 +1,21 @@
+// cwd-x360: SrcCore\GCore
+// include-x360: ..\..
+#ifdef _XBOX
+#include <Slayer\standard\STdStringTable.h>
+#else
+#include "Slayer/standard/STdStringTable.h"
+#endif
 #include "StdDynArray.hpp"
 #include "GameLoadLog.h"
 // FUNCTION: SHH 0x101ed5d0 ?Clear@?$TArray@I@@QAEXXZ // FUNCTION: SHH360 0x822fb888
-
 template void TArray<unsigned int>::Clear();
 #include "StdColor.h"
-#include "Slayer/standard/STdStringTable.h"
 #include "Slayer/Engine/eGraphics/Helpers/RndFont.h"
 #include "Slayer/Engine/eGraphics/VisualHints/RndVisualHint.h"
 #include "Slayer/Engine/eGraphics/system/RndDisplayManager.h"
 // include: c:\slayer\PC
 // GLOBAL: SHH 0x118e3734
 bool TGameLoadLog::m_enabled = true;
-
-
-
-
-
 
 
 
@@ -187,8 +187,8 @@ void TGameLoadLog::Render() // FUNCTION: SHH 0x101ec870 // STUB: SHH360 0x822fb5
 // FUNCTION: SHH 0x101ed000 ?OnHeapReset@TStrTable@@UAEXXZ // FUNCTION: SHH360 0x822fbcc0
 // FUNCTION: SHH 0x101ed0b0 ??_GTStrTable@@UAEPAXI@Z // FUNCTION: SHH360 0x822fbdb8
 // FUNCTION: SHH 0x101ed0f0 ??1TStrTable@@UAE@XZ // FUNCTION: SHH360 0x822fbd40
-// FUNCTION: SHH 0x101ed1b0 ?Insert@TStrTable@@QAEGPBD_N@Z // STUB: SHH360 0x822fbf08
-// FUNCTION: SHH 0x101ed240 ?InsertRawString@TStrTable@@IAEGPBD_N@Z // STUB: SHH360 0x822fbe08
+// FUNCTION: SHH 0x101ed1b0 ?Insert@TStrTable@@QAEGPBD_N@Z // FUNCTION: SHH360 0x822fbf08
+// FUNCTION: SHH 0x101ed240 ?InsertRawString@TStrTable@@IAEGPBD_N@Z // FUNCTION: SHH360 0x822fbe08
 // FUNCTION: SHH 0x101ed3d0 ?Find@TStrTable@@QBE_NPBDAAG@Z // FUNCTION: SHH360 0x822fb4e0
 // FUNCTION: SHH 0x101ed490 ?Resize@TStrTable@@IAEXXZ // FUNCTION: SHH360 0x822fb398
 

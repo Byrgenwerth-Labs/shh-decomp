@@ -1,6 +1,12 @@
+// cwd-x360: SrcCore\GCore
+// include-x360: ..
+#ifdef _XBOX
+#include <GHavokPhysics\HavokPhysicsManager.h>
+#else
+#include <HavokPhysicsManager.h>
+#endif
 #include "StdDynArray.hpp"
 #include "GOPhysics.h"
-#include <HavokPhysicsManager.h>
 #include "../GHavokPhysics/HavokWorld.h"
 #include "../GHavokPhysics/HavokCollisionTests.h"
 #include "../../Slayer/Engine/eGraphics/system/rndDeviceManager.h"
@@ -19,12 +25,6 @@
 #include "../GMesh/GMMesh.h"
 #include "../GHavokPhysics/HavokCharacterProxyApi.h"
 namespace physics { namespace sim { bool GetCharacterProxyVelocity(IObject* pObject, TVector& vVelocity); } }
-
-
-
-
-
-
 static bool SimpleSceneRayTrace(const TVector& from, const TVector& to) // FUNCTION: SHH 0x102233b0 static SimpleSceneRayTrace // FUNCTION: SHH360 0x82321110 static SimpleSceneRayTrace
 {
 	physics::tests::TWorldTraceOutput output;
@@ -59,7 +59,7 @@ void physics::system::UnInit() // FUNCTION: SHH 0x10223290 // FUNCTION: SHH360 0
 	TPhysicsManager::Uninitialize();
 }
 
-void physics::system::StartSimulation() // FUNCTION: SHH 0x102232a0 // STUB: SHH360 0x82320b08
+void physics::system::StartSimulation() // FUNCTION: SHH 0x102232a0 // FUNCTION: SHH360 0x82320b08
 {
 	TPhysicsManager::Instance()->StartSimulation();
 }
@@ -67,19 +67,19 @@ void physics::system::StartSimulation() // FUNCTION: SHH 0x102232a0 // STUB: SHH
 
 
 
-void physics::world::PreCache(const TString& map) // FUNCTION: SHH 0x102232e0 // STUB: SHH360 0x82320b60
+void physics::world::PreCache(const TString& map) // FUNCTION: SHH 0x102232e0 // FUNCTION: SHH360 0x82320b60
 {
 	TPhysicsManager::Instance()->GetWorld()->PreCache(map);
 }
 
-void physics::world::Init(const TString& map) // FUNCTION: SHH 0x10223340 // STUB: SHH360 0x823211f0
+void physics::world::Init(const TString& map) // FUNCTION: SHH 0x10223340 // FUNCTION: SHH360 0x823211f0
 {
 	TPhysicsManager::Instance()->GetWorld()->Init(map);
 	TRndDeviceManager::SetRayTraceCallback(SimpleSceneRayTrace);
 }
 
 
-TVector physics::world::GetGravity() // FUNCTION: SHH 0x10223400 // STUB: SHH360 0x82321268
+TVector physics::world::GetGravity() // FUNCTION: SHH 0x10223400 // FUNCTION: SHH360 0x82321268
 {
 	return ToSlayerVector(TPhysicsManager::Instance()->GetWorld()->GetHavokWorld()->getGravity());
 }
@@ -363,15 +363,15 @@ bool physics::helpers::GetCharacterAABB(TBoundBox& bound, const ICharacter* pCha
 
 
 
-void physics::debug::RenderScene(int eRenderFlags) // FUNCTION: SHH 0x10223e20 // STUB: SHH360 0x82320e78
+void physics::debug::RenderScene(int eRenderFlags) // FUNCTION: SHH 0x10223e20 // FUNCTION: SHH360 0x82320e78
 {
 	TPhysicsManager::Instance()->RenderDebug(eRenderFlags);
 }
-void physics::debug::DumpObjectsToLog() // FUNCTION: SHH 0x10223e70 // STUB: SHH360 0x82320ee0
+void physics::debug::DumpObjectsToLog() // FUNCTION: SHH 0x10223e70 // FUNCTION: SHH360 0x82320ee0
 {
 	TPhysicsManager::Instance()->DumpObjectsToLog();
 }
-bool physics::debug::SnapshotWorld() // FUNCTION: SHH 0x10223eb0 // STUB: SHH360 0x82320f38
+bool physics::debug::SnapshotWorld() // FUNCTION: SHH 0x10223eb0 // FUNCTION: SHH360 0x82320f38
 {
 	return TPhysicsManager::Instance()->GetWorld()->SnapshotWorld();
 }

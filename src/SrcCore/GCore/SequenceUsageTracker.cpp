@@ -1,5 +1,11 @@
-#include "StdDynArray.hpp"
+// cwd-x360: SrcCore\GCore
+// include-x360: ..\..
+#ifdef _XBOX
+#include <Slayer\standard\StdHashString.h>
+#else
 #include "Slayer/standard/StdHashString.h"
+#endif
+#include "StdDynArray.hpp"
 #include "SequenceUsageTracker.h"
 #include "StdFileName.h"
 #include "StdAssert.h"
@@ -7,12 +13,6 @@
 #include "TMeshInfo.h"
 #include "StdSimple.h"
 // include: c:\slayer\PC
-
-
-
-
-
-
 
 
 
@@ -196,7 +196,7 @@ template void ClearAndDelete<TArray<TSequenceUsageTracker::TSequenceUsageForMesh
 
 // FUNCTION: SHH 0x1024fc70 ??0TSequenceUsageForMesh@TSequenceUsageTracker@@QAE@XZ // FUNCTION: SHH360 0x82345290
 // FUNCTION: SHH 0x102500e0 ?Insert@?$THashString@PAUTSequenceUsageForMesh@TSequenceUsageTracker@@$0BB@@@QAEXPBDPAUTSequenceUsageForMesh@TSequenceUsageTracker@@@Z // FUNCTION: SHH360 0x82344520
-// FUNCTION: SHH 0x10250860 ?Allocate@?$THashAllocator@PAUTSequenceUsageForMesh@TSequenceUsageTracker@@@@QAEPAU?$THashNode@PAUTSequenceUsageForMesh@TSequenceUsageTracker@@@@XZ // STUB: SHH360 0x82343ff8
+// FUNCTION: SHH 0x10250860 ?Allocate@?$THashAllocator@PAUTSequenceUsageForMesh@TSequenceUsageTracker@@@@QAEPAU?$THashNode@PAUTSequenceUsageForMesh@TSequenceUsageTracker@@@@XZ // FUNCTION: SHH360 0x82343ff8
 
 // Inline and compiler-generated functions emitted in this object.
 // FUNCTION: SHH360 0x82343ca0 ??0?$THashString@I$0DF@@@QAA@_NPAU?$THashAllocator@I@@@Z

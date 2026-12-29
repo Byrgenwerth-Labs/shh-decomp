@@ -1,3 +1,8 @@
+// cwd-x360: SrcSilentHill\GGame_SilentHill
+// include-x360: ..\..
+#ifdef _XBOX
+#include <Slayer\standard\TXMLPropertyFormatter.h>
+#endif
 #include <TXMLPropertyFormatter.h>
 #ifdef _XBOX
 #include "StdBitField.h"
@@ -29,8 +34,6 @@ void TCamComRunBob::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x1
 	f.XML_Attr("Amplitude", m_amplitude);
 	TCameraControlComponentBase::XML_Serialize(f);
 }
-
-
 void TCamComRunBob::ModifyCameraData(TCamData& modified, TControlInput& input, bool bFirstTime) // FUNCTION: SHH 0x10d31af0 // FUNCTION: SHH360 0x82a7ebe0
 {
 	ICharacter* pPlayer = rtti_cast<ICharacter>(TGO::GetPlayer());
@@ -71,12 +74,9 @@ void TCamComRunBob::GetDebugStrings(TArray<TColorString>& dStrings) // FUNCTION:
 
 
 
-
-
-
 // FUNCTION: SHH 0x10d32510 ??_GTCamComRunBob@@UAEPAXI@Z // Body requires reconstruction.  // FUNCTION: SHH360 0x82a7eb80
 
-// FUNCTION: SHH 0x10d320b0 static ValidateName
+// FUNCTION: SHH 0x10d320b0 static ValidateName // FUNCTION: SHH360 0x82a7e8b8 static ValidateName
 
 // FUNCTION: SHH360 0x82a7e9f0 ?GetRTTIName@TCamComRunBob@@SAPBDXZ
 // FUNCTION: SHH360 0x82a7ea48 ?GetRTTI@TCamComRunBob@@SA?AUTTypeInfoPrim@@XZ

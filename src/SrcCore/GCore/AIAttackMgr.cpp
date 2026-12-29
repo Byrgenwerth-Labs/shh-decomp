@@ -1,6 +1,14 @@
+// cwd-x360: SrcCore\GCore
+// include-x360: ..\..
+// include-x360: .
+#ifdef _XBOX
+#include <Slayer\standard\StdBitField.h>
+#include <GObjects\AI.h>
+#else
+#include "AI.h"
+#endif
 // include: c:\slayer\PC\SrcCore\GCore\GObjects
 #include "AIAttackMgr.h"
-#include "AI.h"
 #include "GObjects/ICharacter.h"
 #include "StdDynArray.hpp"
 #include "../GScriptCore/Scripting.h"
@@ -9,7 +17,6 @@
 #include "GObjects/GO.h"
 #include "AIBrain.h"
 #include "AIAttributes.h"
-
 TArray<int> TAIAttackMgr::TDecisionGroup::s_dApproach;
 TArray<int> TAIAttackMgr::TDecisionGroup::s_dRetreat;
 #include "../../Slayer/StdGlobal/EGInterface.h"
@@ -26,17 +33,10 @@ TArray<int> TAIAttackMgr::TDecisionGroup::s_dRetreat;
 #include "StdMathPlane.h"
 #include "AIMgr.h"
 #include "GObjects/GCharGrappling.h"
-
 #define LOG_TRANS_INFO(msg) if (IStandard->base.pIF->pDynamicParams->logTransInfo) Log(msg)
 #ifdef _XBOX
 #include "StdBitField.h"
 #endif
-
-
-
-
-
-
 
 
 
@@ -189,7 +189,7 @@ void TAIAttackMgr::FailBlock() // FUNCTION: SHH 0x105e66b0 // FUNCTION: SHH360 0
 }
 
 
-bool TAIAttackMgr::UpdateBranch(float fElapsed) // FUNCTION: SHH 0x105e66d0 // STUB: SHH360 0x825c0258
+bool TAIAttackMgr::UpdateBranch(float fElapsed) // FUNCTION: SHH 0x105e66d0 // FUNCTION: SHH360 0x825c0258
 {
 
 	if (!m_pBranchSequence)
@@ -547,7 +547,7 @@ bool TAIAttackMgr::IsAttackValid(scripting::TSequence* pSequence) // FUNCTION: S
 }
 
 
-bool TAIAttackMgr::ValidateTrans(const TAITrans& trans) // FUNCTION: SHH 0x105e7420 // STUB: SHH360 0x825c0460
+bool TAIAttackMgr::ValidateTrans(const TAITrans& trans) // FUNCTION: SHH 0x105e7420 // FUNCTION: SHH360 0x825c0460
 {
 	const scripting::TSequence* pSequence = trans.pSequence;
 	TAttackInfo attackInfo;
@@ -1139,7 +1139,7 @@ bool TAIAttackMgr::PrepareWeapon(const TString& weaponName) // FUNCTION: SHH 0x1
 
 	return true;
 
-}bool TAIAttackMgr::IsMySequence(unsigned int seq) // FUNCTION: SHH 0x105e95a0 // Compare the inlined category test. // STUB: SHH360 0x825be9c8
+}bool TAIAttackMgr::IsMySequence(unsigned int seq) // FUNCTION: SHH 0x105e95a0 // Compare the inlined category test. // FUNCTION: SHH360 0x825be9c8
 {
 	return m_pAI->m_pCharacter->pState->IsCurCategory(seq);
 }
@@ -1233,7 +1233,7 @@ bool TAIAttackMgr::TestConfidence(TIDString confidence, short minLevel, short ma
 
 
 
-float TAIAttackMgr::GetBiasAdjustments(scripting::TSequence* pAttack) // FUNCTION: SHH 0x105e9b50 // STUB: SHH360 0x825bf8c0
+float TAIAttackMgr::GetBiasAdjustments(scripting::TSequence* pAttack) // FUNCTION: SHH 0x105e9b50 // FUNCTION: SHH360 0x825bf8c0
 {
 
 

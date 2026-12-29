@@ -1,3 +1,8 @@
+// cwd-x360: SrcCore\GCore
+// include-x360: ..\..
+#ifdef _XBOX
+#include <Slayer\standard\TXMLPropertyFormatter.h>
+#endif
 #include "StdDynArray.hpp"
 #include "StdSequenceOptimizers.hpp"
 #include "TXMLPropertyFormatter.hpp"
@@ -53,11 +58,6 @@ const char* ExplosionTriggerTypeStrings[3] = { "contact", "timer", "proximity" }
 #include "GameDecalManager.h"
 #include "../../GHavokPhysics/HavokRigidBodyApi.h"
 #include "../../GHavokPhysics/HavokCharacterProxyApi.h"
-
-
-
-
-
 
 
 
@@ -2823,7 +2823,7 @@ template IInstance* TScriptDefTemplate<IBulletTracerStripFX>::CreateDefaultInsta
 
 #include "TFXStripTracer.h"
 
-// FUNCTION: SHH 0x104cd7d0 ??C?$TResource@UTFXStripTracerTemplate@@@@QAEPAUTFXStripTracerTemplate@@XZ // STUB: SHH360 0x824fb120
+// FUNCTION: SHH 0x104cd7d0 ??C?$TResource@UTFXStripTracerTemplate@@@@QAEPAUTFXStripTracerTemplate@@XZ // FUNCTION: SHH360 0x824fb120
 template TFXStripTracerTemplate* TResource<TFXStripTracerTemplate>::operator->();
 // FUNCTION: SHH 0x104cd930 ?Allocate@?$TResource@UTFXStripTracerTemplate@@@@QAE_NW4RESOURCETYPE@@@Z // STUB: SHH360 0x824ff298
 // FUNCTION: SHH 0x104cdb30 ?GetOptionsList@TFXTemplate@@UAEXAAUTOptionsList@@@Z
@@ -3036,3 +3036,4 @@ template void TXMLPropertyTextStreamWriter::XML_Element<TAreaInformation>(TXMLPr
 
 // FUNCTION: SHH360 0x83190798 static ??__E__s_IBulletTracerStripFXScriptDef@@YAXXZ
 // FUNCTION: SHH360 0x832dea70 static ??__F__s_IBulletTracerStripFXScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x824fa5c8 static ValidateName

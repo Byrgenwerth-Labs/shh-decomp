@@ -36,10 +36,22 @@ struct IRumbleRecorder : public IEntity
 	IRumbleRecorder(); // irumblerecorder.cpp:35
 	virtual void PreCache(); // override, irumblerecorder.cpp:41
 	virtual bool Init(); // override, irumblerecorder.cpp:47
+#ifdef _XBOX
+	virtual bool PlayRumble(INPUT_STREAM stream, const char* pName, float time, float fadeUpTime, float fadeDownTime, bool bLoop, int rumbleSource, float range); // vtbl slot 130, irumblerecorder.cpp:251
+#else
 	virtual bool PlayRumble(unsigned char stream, const char* pName, float time, float fadeUpTime, float fadeDownTime, bool bLoop, int rumbleSource, float range); // vtbl slot 130, irumblerecorder.cpp:251
+#endif
+#ifdef _XBOX
+	virtual bool StopRumble(INPUT_STREAM stream, const char* pName); // vtbl slot 131, irumblerecorder.cpp:274
+#else
 	virtual bool StopRumble(unsigned char stream, const char* pName); // vtbl slot 131, irumblerecorder.cpp:274
+#endif
 	virtual bool Read(int index, float time, float timeToPlay, float& left, float& right); // vtbl slot 132, irumblerecorder.cpp:175
+#ifdef _XBOX
+	virtual void StartRecording(INPUT_STREAM stream, const char* pName); // vtbl slot 133, irumblerecorder.cpp:279
+#else
 	virtual void StartRecording(unsigned char stream, const char* pName); // vtbl slot 133, irumblerecorder.cpp:279
+#endif
 	virtual void StopRecording(); // vtbl slot 134, irumblerecorder.cpp:301
 	virtual void Tick(const TGTickParams& params); // override, irumblerecorder.cpp:306
 	virtual void Event_Delete(); // override, irumblerecorder.cpp:135

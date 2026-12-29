@@ -1,3 +1,5 @@
+// cwd-x360: SrcCore\GCore
+// include-x360: ..\..
 #include <Slayer\standard\TPropertySystem.h>
 #include "StdDynArray.hpp"
 #include "TInstRenderData.h"
@@ -39,8 +41,6 @@ const char* g_pOffsetType[3] = { "Object Relative", "World Relative", 0 };
 #include "PC/StdMathMatrix_pc.hpp"
 #include "TXMLPropertyFormatter.hpp"
 #include "GCoreReal.h"
-
-
 
 
 
@@ -3035,7 +3035,7 @@ template void TArray<TCameraControlBlenderData>::Expand(int);
 template void TArray<TCameraControlBlenderData>::MoveToNewBuffer();
 // FUNCTION: SHH 0x10482b20 ??_E?$TArray@UTCameraControlBlenderData@@@@UAEPAXI@Z // FUNCTION: SHH360 0x824cc010
 // FUNCTION: SHH 0x10486a00 ??_E?$TProperty_GroupList@UTCameraControlBlenderData@@@@UAEPAXI@Z // FUNCTION: SHH360 0x824ced90
-// FUNCTION: SHH 0x1047cf10 static ValidateName
+// FUNCTION: SHH 0x1047cf10 static ValidateName // FUNCTION: SHH360 0x824c4818 static ValidateName
 
 // FUNCTION: SHH360 0x824c4768 ?MASin@@YAMM@Z
 // FUNCTION: SHH360 0x824c47f8 ??0TSphere@@QAA@XZ

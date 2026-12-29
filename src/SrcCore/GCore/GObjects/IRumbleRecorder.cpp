@@ -247,9 +247,13 @@ void IRumbleRecorder::Render_Debug(const TDebugDrawOptions& options) // FUNCTION
 }
 
 
-bool IRumbleRecorder::PlayRumble(unsigned char stream, const char* pName, float time, float fadeUpTime, float fadeDownTime, bool bLoop, int rumbleSource, float range) // FUNCTION: SHH 0x1037bb90
+bool IRumbleRecorder::PlayRumble(TInputStreamId stream, const char* pName, float time, float fadeUpTime, float fadeDownTime, bool bLoop, int rumbleSource, float range) // FUNCTION: SHH 0x1037bb90 // FUNCTION: SHH360 0x82420978
 {
+#ifdef _XBOX
+	if (stream == INPUT_STREAM_INVALID)
+#else
 	if (stream >= INPUT_STREAM_COUNT)
+#endif
 		return false;
 
 	if (IStandard->base.pIF->pDynamicParams->logRumble)
@@ -275,14 +279,10 @@ bool IRumbleRecorder::PlayRumble(unsigned char stream, const char* pName, float 
 
 
 
-void IRumbleRecorder::StartRecording(unsigned char stream, const char* pName) // FUNCTION: SHH 0x1037be20
+void IRumbleRecorder::StartRecording(TInputStreamId stream, const char* pName) // FUNCTION: SHH 0x1037be20 // FUNCTION: SHH360 0x82421930
 {
 	m_state = RR_Record;
-#ifdef _XBOX
-	m_stream = static_cast<INPUT_STREAM>(stream);
-#else
 	m_stream = stream;
-#endif
 	m_recordData.m_sampleResolution = m_recordResolution;
 	m_recordData.m_name = pName;
 	GetData(pName, m_recordData);
@@ -314,7 +314,7 @@ void IRumbleRecorder::Tick(const TGTickParams& params) // FUNCTION: SHH 0x1037bf
 	IObject::Tick(params);
 }
 
-void IRumbleRecorder::Record(float deltaTime) // FUNCTION: SHH 0x1037bf80 // STUB: SHH360 0x82422400
+void IRumbleRecorder::Record(float deltaTime) // FUNCTION: SHH 0x1037bf80 // FUNCTION: SHH360 0x82422400
 {
 	float left = LeftMotorInput();
 	float right = RightMotorInput();
@@ -373,7 +373,7 @@ void IRumbleRecorder::SaveRecord() // FUNCTION: SHH 0x1037c130 // FUNCTION: SHH3
 	m_dRecordedRumble.Add(m_recordData);
 }
 
-void IRumbleRecorder::NewRecord() // FUNCTION: SHH 0x1037c250 // STUB: SHH360 0x8241f9c8
+void IRumbleRecorder::NewRecord() // FUNCTION: SHH 0x1037c250 // FUNCTION: SHH360 0x8241f9c8
 {
 	m_state = RR_Recording;
 	m_recordData.Clear();
@@ -397,32 +397,34 @@ void IRumbleRecorder::RecordSample(float left, float right) // FUNCTION: SHH 0x1
 		m_lastInterestingIndex = m_recordData.m_left.Length();
 }
 
-float IRumbleRecorder::LeftMotorInput() // FUNCTION: SHH 0x1037c4c0 // STUB: SHH360 0x8241fa90
+float IRumbleRecorder::LeftMotorInput() // FUNCTION: SHH 0x1037c4c0 // FUNCTION: SHH360 0x8241fa90
 {
-	return static_cast<TCommandManager*>(TCommandManager::GetSingleton())->CommandAmount(m_stream, 0x1e, true, 0); // command 0x1e: the id is not named in the evidence
+#ifdef _XBOX
+	return static_cast<TCommandManager*>(TCommandManager::GetSingleton())->CommandAmount(m_stream, COMMAND_EXT_7, true, 0);
+#else
+	return static_cast<TCommandManager*>(TCommandManager::GetSingleton())->CommandAmount(m_stream, 0x1e, true, 0);
+#endif
 }
 
-float IRumbleRecorder::RightMotorInput() // FUNCTION: SHH 0x1037c4f0 // STUB: SHH360 0x8241fad0
+float IRumbleRecorder::RightMotorInput() // FUNCTION: SHH 0x1037c4f0 // FUNCTION: SHH360 0x8241fad0
 {
-	return static_cast<TCommandManager*>(TCommandManager::GetSingleton())->CommandAmount(m_stream, 0x1f, true, 0); // command 0x1f: the id is not named in the evidence
+#ifdef _XBOX
+	return static_cast<TCommandManager*>(TCommandManager::GetSingleton())->CommandAmount(m_stream, COMMAND_EXT_8, true, 0);
+#else
+	return static_cast<TCommandManager*>(TCommandManager::GetSingleton())->CommandAmount(m_stream, 0x1f, true, 0);
+#endif
 }
-
 TRecordedRumble::TRecordedRumble() // FUNCTION: SHH 0x1037c520 // FUNCTION: SHH360 0x82420d60
 {
 	m_sampleResolution = 10.0f;
 	Clear();
 }
-
 void TRecordedRumble::Clear() // FUNCTION: SHH 0x1037c5b0 // FUNCTION: SHH360 0x82420c80
 {
 	m_left.Clear();
 	m_right.Clear();
-
 }
-
-
 #include "StdDynArray.hpp"
-
 // FUNCTION: SHH 0x1037cf10 ??_EIRumbleRecorder@@UAEPAXI@Z // FUNCTION: SHH360 0x82421620
 // FUNCTION: SHH 0x1037cf50 ??1TRecordedRumble@@QAE@XZ
 // FUNCTION: SHH 0x1037cfd0 ??1IRumbleRecorder@@UAE@XZ
@@ -430,11 +432,9 @@ void TRecordedRumble::Clear() // FUNCTION: SHH 0x1037c5b0 // FUNCTION: SHH360 0x
 // FUNCTION: SHH 0x1037d910 ??0TRecordedRumble@@QAE@ABU0@@Z // FUNCTION: SHH360 0x82421460
 // FUNCTION: SHH 0x1037e030 ??_GTRecordedRumble@@QAEPAXI@Z
 // FUNCTION: SHH 0x1037e610 ??_E?$TScriptDefTemplate@UIRumbleRecorder@@@@UAEPAXI@Z // FUNCTION: SHH360 0x8241fd40
-
 // FUNCTION: SHH 0x1037d340 ?Remove@?$TArray@E@@QAE_NH@Z // FUNCTION: SHH360 0x82420cf0
 // FUNCTION: SHH 0x1037d9c0 ??0?$TArray@E@@QAE@ABU0@@Z // FUNCTION: SHH360 0x824210b8
 // FUNCTION: SHH 0x1037dd30 ??$Add@PBE@?$TArray@E@@QAEXPBE0@Z // FUNCTION: SHH360 0x82420ee0
-
 template bool TArray<unsigned char>::Remove(int);
 template TArray<unsigned char>::TArray(TArray<unsigned char> const&);
 template void TArray<unsigned char>::Add<unsigned char const*>(unsigned char const*, unsigned char const*);
@@ -478,11 +478,11 @@ template IInstance* TScriptDefTemplate<IRumbleRecorder>::CreateInstance();
 template TTypeInfoPrim TScriptDefTemplate<IRumbleRecorder>::GetTypeInfo();
 // FUNCTION: SHH 0x1037e470 ?CreateDefaultInstance@?$TScriptDefTemplate@UIRumbleRecorder@@@@MAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82421368
 template IInstance* TScriptDefTemplate<IRumbleRecorder>::CreateDefaultInstance();
-// FUNCTION: SHH 0x1037d110 ??C?$TResource@UTTextReader@@@@QAEPAUTTextReader@@XZ // STUB: SHH360 0x8241fc70
+// FUNCTION: SHH 0x1037d110 ??C?$TResource@UTTextReader@@@@QAEPAUTTextReader@@XZ // FUNCTION: SHH360 0x8241fc70
 template TTextReader* TResource<TTextReader>::operator->();
 
 // IRumbleRecorder::StopRumble
-bool IRumbleRecorder::StopRumble(unsigned char stream, const char* pName) // FUNCTION: SHH 0x1037bdf0
+bool IRumbleRecorder::StopRumble(TInputStreamId stream, const char* pName) // FUNCTION: SHH 0x1037bdf0 // FUNCTION: SHH360 0x8241f970
 {
 	return static_cast<TCommandManager*>(TCommandManager::GetSingleton())->StopRumble(stream, pName);
 }
@@ -512,3 +512,5 @@ bool IRumbleRecorder::StopRumble(unsigned char stream, const char* pName) // FUN
 
 // FUNCTION: SHH360 0x8318f8e8 static ??__E__s_IRumbleRecorderScriptDef@@YAXXZ
 // FUNCTION: SHH360 0x832de750 static ??__F__s_IRumbleRecorderScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x8241f968 ??1TRumbleRecorded@@QAA@XZ
+// FUNCTION: SHH360 0x8241ff58 ??_GTRumbleRecorded@@QAAPAXI@Z

@@ -1,3 +1,8 @@
+// cwd-x360: SrcSilentHill\GGame_SilentHill
+// include-x360: ..\..
+#ifdef _XBOX
+#include <Slayer\standard\TXMLPropertyFormatter.h>
+#endif
 #include <TXMLPropertyFormatter.h>
 // include: c:\slayer\PC\Slayer\standard
 #include "SHV_CamComFirstPerson.h"
@@ -22,14 +27,9 @@
 #include <math.h>
 static float s_fMouseYawSensitivity = 40.0f;
 static float s_fMousePitchSensitivity = 22.5f;
-
-
-
 void TSHVCamComFirstPerson::ResetVariables() // FUNCTION: SHH 0x10edce60 // STUB: SHH360 0x82ba0c40
 {
 	ICharacter* pPlayer = rtti_cast<ICharacter>(TGO::GetPlayer());
-
-
 
 
 
@@ -348,7 +348,7 @@ void TSHVCamComFirstPerson::FadePlayer(bool bFadeOut) // FUNCTION: SHH 0x10eddfb
 
 // FUNCTION: SHH 0x10ede870 ??_ETSHVCamComFirstPerson@@UAEPAXI@Z // Body requires reconstruction.  // FUNCTION: SHH360 0x82ba0be0
 
-// FUNCTION: SHH 0x10ede110 static ValidateName
+// FUNCTION: SHH 0x10ede110 static ValidateName // FUNCTION: SHH360 0x82ba08d8 static ValidateName
 
 // FUNCTION: SHH360 0x82ba09a8 ?GetCurrentTargetMat@TFlashlight@@QAAABUTMatrix4@@XZ
 // FUNCTION: SHH360 0x82ba0a18 ?GetRTTIName@TSHVCamComFirstPerson@@SAPBDXZ

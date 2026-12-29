@@ -1,5 +1,11 @@
-// include: c:\slayer\PC
+// cwd-x360: SrcCore\GCore
+// include-x360: ..\..
+#ifdef _XBOX
+#include <Slayer\standard\StdPool.h>
+#else
 #include "Slayer/standard/StdPool.h"
+#endif
+// include: c:\slayer\PC
 #include "StdDynArray.hpp"
 #include "StdAssert.h"
 #include "StdMathTrig.h"
@@ -10,12 +16,6 @@
 #include "GObjects/AI.h"
 #include "StdTimer.h"
 #include "StdMathMatrix.h"
-
-
-
-
-
-
 
 
 
@@ -1080,14 +1080,14 @@ template void TSimplePool<TAIStimulusRecord>::OnHeapReset();
 template TSimplePool<TAIStimulusRecord>::TSimplePool();
 // FUNCTION: SHH 0x1060e780 ??1?$TSimplePool@UTAIStimulusRecord@@@@UAE@XZ // FUNCTION: SHH360 0x825da4a0
 template TSimplePool<TAIStimulusRecord>::~TSimplePool();
-// FUNCTION: SHH 0x1060e800 ?Alloc@?$TSimplePool@UTAIStimulusRecord@@@@QAEPAUTAIStimulusRecord@@XZ // STUB: SHH360 0x825db3e0
+// FUNCTION: SHH 0x1060e800 ?Alloc@?$TSimplePool@UTAIStimulusRecord@@@@QAEPAUTAIStimulusRecord@@XZ // FUNCTION: SHH360 0x825db3e0
 template TAIStimulusRecord* TSimplePool<TAIStimulusRecord>::Alloc();
 // FUNCTION: SHH 0x1060e8d0 ?Free@?$TSimplePool@UTAIStimulusRecord@@@@QAEXPAUTAIStimulusRecord@@@Z // FUNCTION: SHH360 0x825d9e98
 template void TSimplePool<TAIStimulusRecord>::Free(TAIStimulusRecord*);
 // FUNCTION: SHH 0x1060e9c0 ?Reset@?$TSimplePool@UTAIStimulusRecord@@@@QAEXXZ // FUNCTION: SHH360 0x825d9f30
 template void TSimplePool<TAIStimulusRecord>::Reset();
 // FUNCTION: SHH 0x1060eb20 ??_G?$TSimplePool@UTAIStimulusRecord@@@@UAEPAXI@Z // FUNCTION: SHH360 0x825da4e8
-// FUNCTION: SHH 0x1060ebc0 ?GetMemory@?$TSimplePool@UTAIStimulusRecord@@@@AAEPAUSimplePoolNode@1@XZ // STUB: SHH360 0x825da098
+// FUNCTION: SHH 0x1060ebc0 ?GetMemory@?$TSimplePool@UTAIStimulusRecord@@@@AAEPAUSimplePoolNode@1@XZ // FUNCTION: SHH360 0x825da098
 template TSimplePool<TAIStimulusRecord>::SimplePoolNode* TSimplePool<TAIStimulusRecord>::GetMemory();
 
 // Inline and compiler-generated functions emitted in this object.

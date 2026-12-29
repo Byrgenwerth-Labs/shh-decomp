@@ -1,3 +1,10 @@
+// flags: /D RND_EXTERNAL
+// flags-x360: /D RND_EXTERNAL
+// cwd-x360: SrcCore\GCore
+// include-x360: ..\..
+#ifdef _XBOX
+#include <Slayer\standard\StdBitField.h>
+#endif
 #include "StdIDString.hpp"
 #include "StdDynArray.hpp"
 #include <Slayer\standard\TPropertySystem.h>
@@ -36,8 +43,6 @@ enum { SLAYED_UPDATE_DRAW_INFO = 2 };
 #include "../AIMovement.h"
 #include "../../GMesh/GMAnimMeshAHO.h"
 #include "../../GHavokPhysics/HavokPhantom.h"
-// flags: /D RND_EXTERNAL
-// flags-x360: /D RND_EXTERNAL
 #include "../../../Slayer/StdGlobal/StdGlobalStream.h"
 struct TXMLPropertyFormatter; struct TArchive; struct TProperty;
 #include "../../../Slayer/Engine/eGraphics/VisualHints/RndVisualHint_UVMod.h"
@@ -64,7 +69,6 @@ void GetCharacterClasses(TArray<EAICharClass>& dCharacterClass, TArray<TString>&
 {
 	int nCharClasses = TGCoreInterface::GetGCoreInterface()->AI_GetNumberOfCharacterClasses();
 	TString* it;
-
 	for (it = dCharacterClassNames.Begin(); it != dCharacterClassNames.End(); ++it)
 	{
 		const TString& Name = *it;
@@ -79,14 +83,12 @@ void GetCharacterClasses(TArray<EAICharClass>& dCharacterClass, TArray<TString>&
 		}
 	}
 }
-
 void ModfiyMeshParts(IInteractiveMesh* pIMesh, TArray<TInteractiveMeshModify>& dMeshModify, float LowFrame, float HighFrame) // FUNCTION: SHH 0x10383c70 // STUB: SHH360 0x8242e240
 {
 	for (unsigned int i = 0, numi = dMeshModify.Length(); i < numi; ++i)
 	{
 		if (dMeshModify[i].m_frame >= LowFrame && dMeshModify[i].m_frame <= HighFrame)
 		{
-
 			for (unsigned int j = 0, numj = dMeshModify[i].m_dTurnPartOff.Length(); j < numj; ++j)
 			{
 				unsigned short index;
@@ -98,8 +100,6 @@ void ModfiyMeshParts(IInteractiveMesh* pIMesh, TArray<TInteractiveMeshModify>& d
 						pRndMesh->SetGhostingStateFlag();
 				}
 			}
-
-
 			for (unsigned int j = 0, numj = dMeshModify[i].m_dTurnPartOn.Length(); j < numj; ++j)
 			{
 				unsigned short index;
@@ -13635,7 +13635,7 @@ template void opt::UninitializedCopy<TLinkedMeshMapEntry*, TLinkedMeshMapEntry*>
 #include "../../GMesh/GMAnimMeshAHO.h"
 #include "Slayer/standard/StdBitField.h"
 
-// FUNCTION: SHH 0x103d94e0 ?Set@?$TBitField@$0EA@@@QAEXI@Z // STUB: SHH360 0x824276a8
+// FUNCTION: SHH 0x103d94e0 ?Set@?$TBitField@$0EA@@@QAEXI@Z // FUNCTION: SHH360 0x824276a8
 template void TBitField<64>::Set(unsigned int);
 // FUNCTION: SHH 0x103df9d0 ??0?$TArray@UTAIPathNode@@@@QAE@XZ // FUNCTION: SHH360 0x82428b98
 template TArray<TAIPathNode>::TArray();

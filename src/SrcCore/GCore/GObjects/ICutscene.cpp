@@ -1,3 +1,8 @@
+// cwd-x360: SrcCore\GCore
+// include-x360: ..\..
+#ifdef _XBOX
+#include <Slayer\standard\StdSortedArray.h>
+#endif
 #include "ICutscene.h"
 #include "IMapTrigger.h"
 #include "InstanceManager.h"
@@ -28,7 +33,6 @@ static const char* s_dSkipModeDesc[] =
 	"Elapse Director",
 	0
 }; // GLOBAL: SHH 0x118e8ad8
-
 enum { CUTSCENE_SKIP_FAST_FORWARD = 3 }; static inline TEInterface* IEngine() { return IStandard->base.pIF; }
 static const char* s_dPlayerItemFadeDesc[] =
 {
@@ -38,13 +42,9 @@ static const char* s_dPlayerItemFadeDesc[] =
 	"Put Item Away",
 	"Put Item Away Instantly"
 }; // GLOBAL: SHH 0x118e8af4
-
 ICutscene* ICutscene::s_pCurrent; // GLOBAL: SHH 0x11aa1758
 bool ICutscene::s_bLastCutsceneWasSkipped; // GLOBAL: SHH 0x11aa175c
 bool ICutscene::s_bAllowCombat; // GLOBAL: SHH 0x11aa175d
-
-
-
 
 
 
@@ -326,7 +326,7 @@ void ICutscene::Tick(const TGTickParams& params) // FUNCTION: SHH 0x1075f3d0 // 
 	}
 }
 
-bool L_PlayIfPlayerIsDead(IObject* obj) // FUNCTION: SHH 0x1075f780 // The director cast's retail call boundary awaits matching. // STUB: SHH360 0x826c8be0
+bool L_PlayIfPlayerIsDead(IObject* obj) // FUNCTION: SHH 0x1075f780 // The director cast's retail call boundary awaits matching. // FUNCTION: SHH360 0x826c8be0
 {
 	IDirector* pDirector = rtti_cast<IDirector>(obj);
 	if (pDirector)
@@ -632,7 +632,7 @@ void ICutscene::UpdateAfterInventorySerialization() // FUNCTION: SHH 0x107603a0 
 	if (s_pCurrent)
 		s_pCurrent->UpdateHeldItem(true);
 }
-void ICutscene::HaltCinematics() // FUNCTION: SHH 0x107603d0 // STUB: SHH360 0x826c89c0
+void ICutscene::HaltCinematics() // FUNCTION: SHH 0x107603d0 // FUNCTION: SHH360 0x826c89c0
 {
 	TArraySorted<TCinematicInfo, IObject*> dInfo;
 	static_cast<ICinematicsManager*>(ICinematicsManager::GetSingleton())->GetCinematicsInfo(dInfo);

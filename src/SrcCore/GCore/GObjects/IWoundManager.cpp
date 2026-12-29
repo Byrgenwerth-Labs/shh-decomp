@@ -5494,7 +5494,7 @@ template void TArray<IWoundManager::TWoundXML::TKillGroup>::MoveToNewBuffer();
 // FUNCTION: SHH 0x103073b0 ??$placement_new@UTDamagablePart@TWoundXML@IWoundManager@@U123@@@YAPAUTDamagablePart@TWoundXML@IWoundManager@@PAXABU012@@Z // FUNCTION: SHH360 0x823c4278
 // FUNCTION: SHH 0x10307460 ??$placement_new@UTFX@TWoundXML@IWoundManager@@U123@@@YAPAUTFX@TWoundXML@IWoundManager@@PAXABU012@@Z // FUNCTION: SHH360 0x823ab060
 
-// FUNCTION: SHH 0x102e28a0 ??C?$TResource@UTRndTexture@@@@QAEPAUTRndTexture@@XZ // STUB: SHH360 0x8239c1a0
+// FUNCTION: SHH 0x102e28a0 ??C?$TResource@UTRndTexture@@@@QAEPAUTRndTexture@@XZ // FUNCTION: SHH360 0x8239c1a0
 template TRndTexture* TResource<TRndTexture>::operator->();
 // FUNCTION: SHH 0x10302620 ??$Serialize@UTWoundXML@IWoundManager@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAUTWoundXML@IWoundManager@@AAUTArchive@@@Z // FUNCTION: SHH360 0x823c61e8
 template void TXMLPropertyTextStreamWriter::Serialize<IWoundManager::TWoundXML>(TXMLPropertyFormatter&, char const*, IWoundManager::TWoundXML&, TArchive&);

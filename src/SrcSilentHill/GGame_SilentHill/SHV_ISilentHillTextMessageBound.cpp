@@ -1,6 +1,12 @@
+// cwd-x360: SrcSilentHill\GGame_SilentHill
+// include-x360: ..\..
 #include "StdDynArray.hpp"
 #include <Slayer\standard\TPropertySystem.h>
+#ifdef _XBOX
+#include <SrcCore\GCore\GObjects\InstanceManager.h>
+#else
 #include "SrcCore/GCore/GObjects/InstanceManager.h"
+#endif
 #include "SHV_ISilentHillTextMessageBound.h"
 #include "SHV_SHELL_OnScreenText.h"
 #include <limits.h>
@@ -42,7 +48,6 @@ const char* g_TextMessageLocations[] = { "Middle", "Bottom" };
 #include "SHV_SHELL_GameScript.h"
 #include "../../Slayer/Engine/eGraphics/Helpers/Rnd3DPrim.h"
 #include "GCoreReal.h"
-
 TTextMessageBoundData::TTextMessageBoundData() // FUNCTION: SHH 0x10d5a580 // FUNCTION: SHH360 0x82a9ceb0
 {
 	ColorName = TIDStringLiteral("White");
@@ -50,7 +55,6 @@ TTextMessageBoundData::TTextMessageBoundData() // FUNCTION: SHH 0x10d5a580 // FU
 	Justification = _UI::Justify_Center_Left_Aligned;
 	TimeToDisplay = -1.0f;
 }
-
 void TTextMessageBoundData::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x10d5a640 // FUNCTION: SHH360 0x82a9cf38
 {
 	pScriptDef->Prop_AddIDStr("Text Tag", Tag, 0)->SetHelpText("The Text Tag from the strings file.");
@@ -59,13 +63,9 @@ void TTextMessageBoundData::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: 
 	pScriptDef->Prop_AddDrp("Justification", Justification, 0, _UI::UI_HORIZONTAL_TEXT_JUSTIFICATION, 4)->SetHelpText("The justification of this block of text.");
 	pScriptDef->Prop_AddFlt("Time To Display", TimeToDisplay, 0, -1.0e38f, 1.0e38f)->SetHelpText("The time to display the text.  Any number less than 0 will be displayed until untriggered.");
 }
-
-
 INSTANCE_IMPLEMENT(ISilentHillTextMessageBound, IBound) // FUNCTION: SHH 0x10d5a740 // FUNCTION: SHH 0x10d5a750 // FUNCTION: SHH 0x10d5a760 // FUNCTION: SHH 0x10d5a770 // FUNCTION: SHH 0x10d5a780 // FUNCTION: SHH360 0x82a9d050 // FUNCTION: SHH360 0x82a9d060 // FUNCTION: SHH360 0x82a9d070 // FUNCTION: SHH360 0x82a9d078 // FUNCTION: SHH360 0x82a9d088
-
 // GLOBAL: SHH 0x11de9f68
 ISilentHillTextMessageBound* ISilentHillTextMessageBound::m_spCurrentBound = 0;
-
 
 
 
@@ -2052,17 +2052,17 @@ template void TArray<TUIHelpButtonData>::Erase(TUIHelpButtonData*, TUIHelpButton
 // Explicit instantiations emitted by this unit.
 // FUNCTION: SHH 0x10d62f50 ??$rtti_cast@UISilentHillTextMessageBound@@@@YAPAUISilentHillTextMessageBound@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x82a9f1a0
 template ISilentHillTextMessageBound* rtti_cast<ISilentHillTextMessageBound>(TRTTI*);
-// FUNCTION: SHH 0x10d6a870 ?CreateInstance@?$TScriptDefTemplate@UISilentHillTextMessageBound@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x82a9ddf0
+// FUNCTION: SHH 0x10d6a870 ?CreateInstance@?$TScriptDefTemplate@UISilentHillTextMessageBound@@@@UAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82a9ddf0
 template IInstance* TScriptDefTemplate<ISilentHillTextMessageBound>::CreateInstance();
 // FUNCTION: SHH 0x10d6a9f0 ?GetTypeInfo@?$TScriptDefTemplate@UISilentHillTextMessageBound@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82a9f110
 template TTypeInfoPrim TScriptDefTemplate<ISilentHillTextMessageBound>::GetTypeInfo();
-// FUNCTION: SHH 0x10d6aa20 ?CreateDefaultInstance@?$TScriptDefTemplate@UISilentHillTextMessageBound@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82aa16c0
+// FUNCTION: SHH 0x10d6aa20 ?CreateDefaultInstance@?$TScriptDefTemplate@UISilentHillTextMessageBound@@@@MAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82aa16c0
 template IInstance* TScriptDefTemplate<ISilentHillTextMessageBound>::CreateDefaultInstance();
-// FUNCTION: SHH 0x10d6ac10 ?CreateInstance@?$TScriptDefTemplate@UISHTextMessageBoundManager@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x82a9df20
+// FUNCTION: SHH 0x10d6ac10 ?CreateInstance@?$TScriptDefTemplate@UISHTextMessageBoundManager@@@@UAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82a9df20
 template IInstance* TScriptDefTemplate<ISHTextMessageBoundManager>::CreateInstance();
 // FUNCTION: SHH 0x10d6ad90 ?GetTypeInfo@?$TScriptDefTemplate@UISHTextMessageBoundManager@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82a9f148
 template TTypeInfoPrim TScriptDefTemplate<ISHTextMessageBoundManager>::GetTypeInfo();
-// FUNCTION: SHH 0x10d6adc0 ?CreateDefaultInstance@?$TScriptDefTemplate@UISHTextMessageBoundManager@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82aa7b98
+// FUNCTION: SHH 0x10d6adc0 ?CreateDefaultInstance@?$TScriptDefTemplate@UISHTextMessageBoundManager@@@@MAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82aa7b98
 template IInstance* TScriptDefTemplate<ISHTextMessageBoundManager>::CreateDefaultInstance();
 
 // FUNCTION: SHH 0x10d61970 ??1TTextMessageBoundSector@@QAE@XZ // FUNCTION: SHH360 0x82aa5410

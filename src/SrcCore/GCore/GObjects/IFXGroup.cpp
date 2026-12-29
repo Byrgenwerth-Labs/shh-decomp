@@ -1000,7 +1000,7 @@ TInstRenderDataMeshEffect::TInstRenderDataMeshEffect(const char* path, const cha
 }
 
 // FUNCTION: SHH 0x107b8f30 ??_GTInstRenderDataMeshEffect@@UAEPAXI@Z
-// FUNCTION: SHH 0x107b8f70 ??C?$TResource@UTFXTemplate@@@@QAEPAUTFXTemplate@@XZ // STUB: SHH360 0x826f7e10
+// FUNCTION: SHH 0x107b8f70 ??C?$TResource@UTFXTemplate@@@@QAEPAUTFXTemplate@@XZ // FUNCTION: SHH360 0x826f7e10
 // FUNCTION: SHH 0x107b90d0 ??C?$TResource@UTFXMeshTemplate@@@@QAEPAUTFXMeshTemplate@@XZ
 // FUNCTION: SHH 0x107b9960 ?CreateInstance@?$TScriptDefTemplate@UIFXGroup@@@@UAEPAUIInstance@@XZ // FUNCTION: SHH360 0x826f7f28
 // FUNCTION: SHH 0x107b9ae0 ?GetTypeInfo@?$TScriptDefTemplate@UIFXGroup@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x826f9058

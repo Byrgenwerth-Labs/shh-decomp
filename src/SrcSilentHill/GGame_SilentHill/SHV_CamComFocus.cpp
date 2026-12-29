@@ -1,3 +1,5 @@
+// cwd-x360: SrcSilentHill\GGame_SilentHill
+// include-x360: ..\..
 #include <Slayer\standard\TXMLPropertyFormatter.h>
 #include "SHV_CamComFocus.h"
 #include "StdDynArray.hpp"
@@ -9,8 +11,6 @@
 #include "GO.h"
 #include "ICharacter.h"
 #include "CameraTools.h"
-
-
 
 
 
@@ -193,7 +193,7 @@ void TCamComFocus::RenderCameraDebug() // FUNCTION: SHH 0x10d24710 // FUNCTION: 
 
 // FUNCTION: SHH 0x10d24d30 ??_ETCamComFocus@@UAEPAXI@Z // Body requires reconstruction.  // FUNCTION: SHH360 0x82a76338
 
-// FUNCTION: SHH 0x10d24790 static ValidateName
+// FUNCTION: SHH 0x10d24790 static ValidateName // FUNCTION: SHH360 0x82a75b68 static ValidateName
 
 // FUNCTION: SHH360 0x82a75db8 ?GetRTTIName@TCamComFocus@@SAPBDXZ
 // FUNCTION: SHH360 0x82a75df0 ?GetRTTI@TCamComFocus@@SA?AUTTypeInfoPrim@@XZ

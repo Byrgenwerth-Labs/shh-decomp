@@ -1,3 +1,13 @@
+#ifdef _XBOX
+#include <Slayer\standard\TXMLPropertyFormatter.h>
+#endif
+// cwd-x360: SrcSilentHill\GGame_SilentHill
+// include-x360: ..\..
+#ifdef _XBOX
+#include <SrcCore\GCore\GObjects\InstanceManager.h>
+#else
+#include "InstanceManager.h"
+#endif
 #include "SHV_ITip.h"
 #include "SHV_ISilentHillGuiManager.h"
 #include "SHV_UIScript.h"
@@ -5,7 +15,6 @@
 #include "../../SrcCore/GCore/TFontManager.h"
 #include "../../Slayer/Engine/eGraphics/material/RndTexture.h"
 #include "../../Slayer/StdGlobal/EGInterface.h"
-#include "InstanceManager.h"
 #include "TXMLPropertyFormatter.hpp"
 #include "StdDynArray.hpp"
 #include "StdMem_Track.h"
@@ -17,7 +26,6 @@ namespace _UI { struct TImbeddedTipIcon; }
 #include "../../Slayer/StdGlobal/StdGlobalParams.h"
 #include "../../SrcCore/GCore/MouseCursor.h"
 // include: c:\slayer\PC\SrcCore\GCore\GObjects
-
 // GLOBAL: SHH 0x118f89e4
 static const char* TIP_COMMANDS[] =
 {
@@ -25,14 +33,6 @@ static const char* TIP_COMMANDS[] =
 	"COMMAND_PUNCH", "COMMAND_KICK", "COMMAND_JUMP", "COMMAND_STALK", "COMMAND_BLOCK",
 	"COMMAND_USE", "COMMAND_RELOAD", "COMMAND_INVENTORY", 0
 };
-
-
-
-
-
-
-
-
 
 
 
@@ -453,9 +453,9 @@ template void ClearAndDelete<TArray<_UI::TTipIcon*> >(TArray<_UI::TTipIcon*>&);
 // FUNCTION: SHH 0x10d6d130 ?GetTypeName@ITip@@UAEPBDXZ // FUNCTION: SHH360 0x82aa9e88
 // FUNCTION: SHH 0x10d6d150 ?IsEditorType@ITip@@UBE_NXZ // FUNCTION: SHH360 0x82aa9e98
 // FUNCTION: SHH 0x10d6d160 ??_GITip@@UAEPAXI@Z // FUNCTION: SHH360 0x82aaacb8
-// FUNCTION: SHH 0x10d6f180 ?CreateInstance@?$TScriptDefTemplate@UITip@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x82aaa420
+// FUNCTION: SHH 0x10d6f180 ?CreateInstance@?$TScriptDefTemplate@UITip@@@@UAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82aaa420
 // FUNCTION: SHH 0x10d6f300 ?GetTypeInfo@?$TScriptDefTemplate@UITip@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82aaae80
-// FUNCTION: SHH 0x10d6f330 ?CreateDefaultInstance@?$TScriptDefTemplate@UITip@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82aaa4f8
+// FUNCTION: SHH 0x10d6f330 ?CreateDefaultInstance@?$TScriptDefTemplate@UITip@@@@MAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82aaa4f8
 // FUNCTION: SHH 0x10d6f4d0 ??_E?$TScriptDefTemplate@UITip@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82aaa5f0
 
 // FUNCTION: SHH 0x10d6d4c0 ??0?$TArray@PAUTTipIcon@_UI@@@@QAE@XZ // FUNCTION: SHH360 0x82aaa640
@@ -567,3 +567,4 @@ template void TXMLPropertyBinaryStreamWriter::XML_ElementInstanceList<_UI::TTipI
 
 // FUNCTION: SHH360 0x83196ac8 static ??__E__s_ITipScriptDef@@YAXXZ
 // FUNCTION: SHH360 0x832e0530 static ??__F__s_ITipScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x82aa9cb8 static ValidateName

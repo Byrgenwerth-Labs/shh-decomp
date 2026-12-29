@@ -150,7 +150,7 @@ void _UI::TUIOptionToggleScript::UpdateToggle(_UI::EOptionsScreenToggleType eTyp
 		m_dOptionToggleList[eType]->SetText(TIDStringLiteral("IDS_SHELL_OFF"));
 }
 
-void _UI::TUIOptionToggleScript::SwitchToggle(_UI::EOptionsScreenToggleType eType) // FUNCTION: SHH 0x10dac150 // STUB: SHH360 0x82ad7a58
+void _UI::TUIOptionToggleScript::SwitchToggle(_UI::EOptionsScreenToggleType eType) // FUNCTION: SHH 0x10dac150 // FUNCTION: SHH360 0x82ad7a58
 {
 	bool bValue;
 	switch (eType)
@@ -167,7 +167,7 @@ void _UI::TUIOptionToggleScript::SwitchToggle(_UI::EOptionsScreenToggleType eTyp
 		bValue = !IStandard->base.pIF->pDynamicParams->rumble;
 		IStandard->base.pIF->pDynamicParams->rumble = bValue;
 		if (bValue)
-			static_cast<IRumbleRecorder*>(IRumbleRecorder::GetSingleton())->PlayRumble(GetScriptInterface()->GetPlayerInputStream(), "TurnOnRumble", 0.25f, 0.0f, 0.0f, false, 0, 0.0f);
+			static_cast<IRumbleRecorder*>(IRumbleRecorder::GetSingleton())->PlayRumble(TInputStreamId(GetScriptInterface()->GetPlayerInputStream()), "TurnOnRumble", 0.25f, 0.0f, 0.0f, false, 0, 0.0f);
 		else
 			static_cast<TCommandManager*>(TCommandManager::GetSingleton())->StopAllRumble();
 		break;

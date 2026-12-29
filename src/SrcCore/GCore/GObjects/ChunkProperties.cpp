@@ -1,3 +1,5 @@
+// cwd-x360: SrcCore\GCore
+// include-x360: ..\..
 #include "ChunkProperties.h"
 #include "Chunk.h"
 #include "IObject.h"
@@ -11,8 +13,6 @@
 #include "InstanceManager.h"
 // include: c:\slayer\PC
 #include "StdDynArray.hpp"
-
-
 
 
 static const char* RESPONSE_TYPES[] = { "No Collision", "Stick", "Bounce", 0 };
@@ -253,7 +253,7 @@ void ChunkSystem::TChunkSetupProperties::XML_Serialize(TXMLPropertyFormatter& f)
 }
 // FUNCTION: SHH 0x10506f20 ??$XML_Element@UTChunkEffectProperties@ChunkSystem@@@TXMLPropertyFormatter@@QAEXPBDAAUTChunkEffectProperties@ChunkSystem@@00@Z // FUNCTION: SHH360 0x825274d8
 // FUNCTION: SHH 0x10507060 ??$XML_Element@UTChunkEffectProperties@ChunkSystem@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAUTChunkEffectProperties@ChunkSystem@@11@Z // FUNCTION: SHH360 0x825272b0
-// FUNCTION: SHH 0x105067f0 static ValidateName
+// FUNCTION: SHH 0x105067f0 static ValidateName // FUNCTION: SHH360 0x82525d80 static ValidateName
 
 // FUNCTION: SHH360 0x82525d40 ??0TChunkEffectProperties@ChunkSystem@@QAA@XZ
 // FUNCTION: SHH360 0x825261b8 ??$Prop_AddGrp__@UTChunkEffectProperties@ChunkSystem@@UTScriptDef@@@TPropertySystem@@IAAPAUTProperty@@PBDAAUTChunkEffectProperties@ChunkSystem@@G0H@Z

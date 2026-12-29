@@ -219,9 +219,9 @@ void TDialogueTreeResponse::SerializePersistentData(TArchive& archive) // FUNCTI
 	archive << m_bGhosted;
 }
 
-#ifdef _XBOX
-static const int COMMAND_INVALID = -1;
-#else
+
+
+#ifndef _XBOX
 static const int COMMAND_INVALID = 93;
 #endif
 

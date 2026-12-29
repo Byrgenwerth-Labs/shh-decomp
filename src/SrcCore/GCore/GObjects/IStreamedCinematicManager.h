@@ -142,7 +142,11 @@ struct IStreamedCinematicManager : public IEntity
 	TStreamedCinematicObject* FindObject(const TIDString& meshName) const;
 	void HideObject(const TIDString& meshName, bool hide); bool LoadMesh(const TIDString& meshName, const char* targetName, const char* subMesh, const char* textureSuffix, bool isMesh, const TArray<TCinMeshRenderLink>& renderLinks, bool startGhosted, bool startAnimGhosted, bool endGhosted, bool disableStreaming, TString); bool AssignMeshInstance(const TIDString& meshName, IObject* pInstance, bool endGhosted); bool SetMeshInstanceToFinalPosition(const TIDString& meshName, const TString& instanceName); void LoadFX(const TIDString& meshName, TFXHandle* pFX, const char* refID, const TVector& offset, const TVector& rotationDegrees, const TIDString& attachmentName);
 	bool ContainsCameraData();
+#ifdef _XBOX
+	int GetCineSize() const;
+#else
 	int GetCineSize();
+#endif
 	int GetCurrentTick() const { return m_iTick; }
 	float GetTickCount() const { return m_iTime; }
 protected:
@@ -151,7 +155,9 @@ protected:
 	virtual void OnStreamsStop();
 public:
 	TString m_strCinematicStream;
+#ifndef _XBOX
 	TString m_strCinematicAudioOverride; // PC only, property Cinematic Audio Name Override
+#endif
 	bool m_bMuteMusicBus;
 	bool m_bMuteAmbianceBus;
 	bool m_bMuteExplosionsBus;
@@ -160,7 +166,9 @@ public:
 	bool m_streamLevelDataWhilePlaying;
 	bool m_skipStream;
 	volatile bool m_isCinematicLoaded; // volatile: X360 PDB declaration
+#ifndef _XBOX
 	bool unk230; // PC only
+#endif
 	IStreamedCinematicManager* m_pStreamingCinToSkipIfSkipped;
 	bool m_abortedCinematicByPredecessor;
 	static TArray<IStreamedCinematicManager *> s_dCurrentlyPlaying;
@@ -174,7 +182,9 @@ protected: friend struct TConsoleDebugDisplayStreamCinematic;
 	float m_LastFOV;
 	bool m_bShouldControlCamera;
 	bool m_WasGodModeOn;
+#ifndef _XBOX
 	int m_cineSize; // PC only, cached by GetCineSize
+#endif
 	int m_iTick;
 	float m_iTime;
 	float m_fracTick;

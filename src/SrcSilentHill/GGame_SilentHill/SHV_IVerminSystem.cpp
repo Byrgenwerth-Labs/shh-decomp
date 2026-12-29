@@ -1,5 +1,11 @@
+// cwd-x360: SrcSilentHill\GGame_SilentHill
+// include-x360: ..\..
 #include <standard\TPropertySystem.h>
+#ifdef _XBOX
+#include <SrcCore\GCore\GObjects\InstanceManager.h>
+#else
 #include <InstanceManager.h>
+#endif
 #include "SHV_IVerminSystem.h"
 #include "StdFileName.h"
 #include "../../SrcCore/GCore/IInstancePtr.hpp"
@@ -28,7 +34,6 @@ static inline TResourceManager* IResource()
 {
 	return IEngine()->pRes;
 }
-
 // include: c:\slayer\PC\SrcCore\GCore\GObjects
 #include "../../Slayer/Engine/EAnimation/SceneBoneAnimAPI.h"
 #include "GO.h"
@@ -43,11 +48,6 @@ static TMatrix4 s_cameraMat;
 #include "StdTime.h"
 #include "../../Slayer/Engine/eGraphics/Geometry/RndModel.h"
 #include "StdMathQuat.h"
-
-
-
-
-
 
 
 
@@ -1835,18 +1835,18 @@ template void TArray<IVerminManager::TVermin::TMesh>::Add<IVerminManager::TVermi
 template void TArray<IVerminManager::TVermin::TState>::Reset();
 // FUNCTION: SHH 0x10ed8ea0 ??$Add@PBUTState@TVermin@IVerminManager@@@?$TArray@UTState@TVermin@IVerminManager@@@@QAEXPBUTState@TVermin@IVerminManager@@0@Z // FUNCTION: SHH360 0x82b97da0
 template void TArray<IVerminManager::TVermin::TState>::Add<IVerminManager::TVermin::TState const*>(IVerminManager::TVermin::TState const*, IVerminManager::TVermin::TState const*);
-// FUNCTION: SHH 0x10ed9400 ?CreateInstance@?$TScriptDefTemplate@UIVerminManager@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x82b8fc18
+// FUNCTION: SHH 0x10ed9400 ?CreateInstance@?$TScriptDefTemplate@UIVerminManager@@@@UAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82b8fc18
 template IInstance* TScriptDefTemplate<IVerminManager>::CreateInstance();
 // FUNCTION: SHH 0x10ed9580 ?GetTypeInfo@?$TScriptDefTemplate@UIVerminManager@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82b90d90
 template TTypeInfoPrim TScriptDefTemplate<IVerminManager>::GetTypeInfo();
-// FUNCTION: SHH 0x10ed95b0 ?CreateDefaultInstance@?$TScriptDefTemplate@UIVerminManager@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82b97338
+// FUNCTION: SHH 0x10ed95b0 ?CreateDefaultInstance@?$TScriptDefTemplate@UIVerminManager@@@@MAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82b97338
 template IInstance* TScriptDefTemplate<IVerminManager>::CreateDefaultInstance();
 // FUNCTION: SHH 0x10ed9750 ??_E?$TScriptDefTemplate@UIVerminManager@@@@UAEPAXI@Z // Compiler-generated deleting destructor. // FUNCTION: SHH360 0x82b8fe20
-// FUNCTION: SHH 0x10ed97a0 ?CreateInstance@?$TScriptDefTemplate@UIVerminSystem@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x82b8fd48
+// FUNCTION: SHH 0x10ed97a0 ?CreateInstance@?$TScriptDefTemplate@UIVerminSystem@@@@UAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82b8fd48
 template IInstance* TScriptDefTemplate<IVerminSystem>::CreateInstance();
 // FUNCTION: SHH 0x10ed9920 ?GetTypeInfo@?$TScriptDefTemplate@UIVerminSystem@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82b90dc8
 template TTypeInfoPrim TScriptDefTemplate<IVerminSystem>::GetTypeInfo();
-// FUNCTION: SHH 0x10ed9950 ?CreateDefaultInstance@?$TScriptDefTemplate@UIVerminSystem@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82b95348
+// FUNCTION: SHH 0x10ed9950 ?CreateDefaultInstance@?$TScriptDefTemplate@UIVerminSystem@@@@MAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82b95348
 template IInstance* TScriptDefTemplate<IVerminSystem>::CreateDefaultInstance();
 // FUNCTION: SHH 0x10ecf600 ??$Prop_AddInstPtrList@UIPointSpline@@@TScriptDef@@QAEPAUTProperty@@PBDAAU?$TArray@U?$IInstancePtr@UIPointSpline@@@@@@FG@Z // Needs the PC IPointSpline declaration with its RTTI accessor.
 // FUNCTION: SHH 0x10ecf6c0 ??$Prop_AddInstPtrList@UIBound@@@TScriptDef@@QAEPAUTProperty@@PBDAAU?$TArray@U?$IInstancePtr@UIBound@@@@@@FG@Z // Verify the bound property instance. // FUNCTION: SHH360 0x82b93c08

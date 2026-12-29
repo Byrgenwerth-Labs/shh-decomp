@@ -1,3 +1,5 @@
+// cwd-x360: SrcCore\GCore
+// include-x360: ..\..
 // include: c:\slayer\PC
 #include <Slayer\standard\StdSortedArray.h>
 // ICinematicsManager.cpp -- cutscene registration and playback state
@@ -19,7 +21,6 @@
 #include "IProjectileManager.h"
 #include "ICutscene.h"
 INSTANCE_IMPLEMENT(ICinematicsManager, IEntity) // FUNCTION: SHH 0x10758910 // FUNCTION: SHH 0x10758920 // FUNCTION: SHH 0x10758930 // FUNCTION: SHH 0x10758940 // FUNCTION: SHH 0x10758950 // FUNCTION: SHH360 0x826c3f30 // FUNCTION: SHH360 0x826c3f40 // FUNCTION: SHH360 0x826c3f50 // FUNCTION: SHH360 0x826c3f58 // FUNCTION: SHH360 0x826c3f68
-
 ICinematicsManager::ICinematicsManager() // FUNCTION: SHH 0x10758990 // FUNCTION: SHH360 0x826c5f78
 {
 	managerFlags |= MANAGERFLAG_SINGLETON | MANAGERFLAG_UNK8;
@@ -32,7 +33,6 @@ ICinematicsManager::ICinematicsManager() // FUNCTION: SHH 0x10758990 // FUNCTION
 	m_fadeTime = 0.0f;
 	m_timerGroup = 18;
 }
-
 bool ICinematicsManager::Init() // FUNCTION: SHH 0x10758ae0 // FUNCTION: SHH360 0x826c4b48
 {
 	m_dInfo.Reset();
@@ -316,7 +316,7 @@ void ICinematicsManager::RemoveObject(IObject* pObject) // FUNCTION: SHH 0x10759
 
 
 
-void ICinematicsManager::Event_CutsceneStart(ICutscene* pCutscene) // FUNCTION: SHH 0x10759770 // STUB: SHH360 0x826c58a8
+void ICinematicsManager::Event_CutsceneStart(ICutscene* pCutscene) // FUNCTION: SHH 0x10759770 // FUNCTION: SHH360 0x826c58a8
 {
 	TCineEventInfo aEventInfo;
 	aEventInfo.nType = TCineEventInfo::CE_Cutscene;
@@ -369,7 +369,7 @@ void ICinematicsManager::Event_CutsceneStop(ICutscene* pCutscene) // FUNCTION: S
 	m_fCurrentCutsceneElapsed = -1.0f;
 }
 
-void ICinematicsManager::GetActiveCinematicObjects(TArray<IObject*>& dObjects) // FUNCTION: SHH 0x10759b80 // STUB: SHH360 0x826c7298
+void ICinematicsManager::GetActiveCinematicObjects(TArray<IObject*>& dObjects) // FUNCTION: SHH 0x10759b80 // FUNCTION: SHH360 0x826c7298
 {
 	dObjects.Clear();
 
@@ -603,7 +603,7 @@ template TCineEventInfo* TArray<TCineEventInfo>::Allocate(int);
 template void TArraySorted<TCinematicInfo, IObject*>::Add(const TArraySorted<TCinematicInfo, IObject*>&);
 // FUNCTION: SHH 0x1075b3c0 ?Add@?$TArraySorted@UTCinematicInfo@@PAUIObject@@@@QAEHABQAUIObject@@ABUTCinematicInfo@@@Z // The template instance still differs in its compiled body or referents. // FUNCTION: SHH360 0x826c4d30
 template int TArraySorted<TCinematicInfo, IObject*>::Add(IObject* const&, const TCinematicInfo&);
-// FUNCTION: SHH 0x1075be70 ?Remove@?$TArraySorted@UTCinematicInfo@@PAUIObject@@@@QAE_NH@Z // STUB: SHH360 0x826c46f0
+// FUNCTION: SHH 0x1075be70 ?Remove@?$TArraySorted@UTCinematicInfo@@PAUIObject@@@@QAE_NH@Z // FUNCTION: SHH360 0x826c46f0
 template bool TArraySorted<TCinematicInfo, IObject*>::Remove(int);
 // FUNCTION: SHH 0x1075bfa0 ?SearchItemIndex@?$TArraySorted@UTCinematicInfo@@PAUIObject@@@@QBEHABQAUIObject@@@Z // The template instance still differs in its compiled body or referents. // FUNCTION: SHH360 0x826c47b0
 template int TArraySorted<TCinematicInfo, IObject*>::SearchItemIndex(IObject* const&) const;
@@ -659,3 +659,4 @@ template int TArraySorted<TCinematicInfo, IObject*>::SearchItem(IObject* const&)
 
 // FUNCTION: SHH360 0x83192f60 static ??__E__s_ICinematicsManagerScriptDef@@YAXXZ
 // FUNCTION: SHH360 0x832df470 static ??__F__s_ICinematicsManagerScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x826c44e8 ??A?$TArraySorted@UTCinematicInfo@@PAUIObject@@@@QAAAAUTCinematicInfo@@H@Z

@@ -1,7 +1,13 @@
+// cwd-x360: SrcCore\GCore
+// include-x360: .
+#ifdef _XBOX
+#include <GObjects\AI.h>
+#else
+#include "AI.h"
+#endif
 #include "AISensorDamage.h"
 #include "AIWorldState.h"
 #include <float.h>
-#include "AI.h"
 #include "AIWorkingMemory.h"
 #include "AIStimulusMgr.h"
 #include "AITools.h"
@@ -11,12 +17,6 @@
 #include "AITriggers.h"
 #include "AIEvents.h"
 #include "AISquad.h"
-
-
-
-
-
-
 
 
 
@@ -258,7 +258,7 @@ void TAISensorDamage::FindUnstimulatedWorkingMemoryFacts(TArray<TAIWMFact *>* pF
 
 
 
-bool TAISensorDamage::DoComplexCheck(TAIStimulusRecord* pRecord, float& fRateModifier) // FUNCTION: SHH 0x1068f510 // STUB: SHH360 0x82638898
+bool TAISensorDamage::DoComplexCheck(TAIStimulusRecord* pRecord, float& fRateModifier) // FUNCTION: SHH 0x1068f510 // FUNCTION: SHH360 0x82638898
 {
 
 	if (pRecord->m_hStimulusSource == TAITools::GetAIObjectID(m_pAI))

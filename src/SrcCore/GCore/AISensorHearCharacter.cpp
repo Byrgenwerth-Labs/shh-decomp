@@ -1,6 +1,12 @@
+// cwd-x360: SrcCore\GCore
+// include-x360: .
+#ifdef _XBOX
+#include <GObjects\AI.h>
+#else
+#include "AI.h"
+#endif
 #include "AISensorHearCharacter.h"
 #include "AIWorldState.h"
-#include "AI.h"
 #include "AISensorMgr.h"
 #include "AIWorkingMemory.h"
 #include "AITools.h"
@@ -10,12 +16,6 @@
 // include: c:\slayer\PC\SrcCore\GCore\GObjects
 #include "AITriggers.h"
 #include "AIEvents.h"
-
-
-
-
-
-
 
 
 
@@ -79,7 +79,7 @@ float TAISensorHearCharacter::GetSenseDistSq(float fStimRadius) // FUNCTION: SHH
 
 
 
-TAIWMFact* TAISensorHearCharacter::CreateWorkingMemoryFact(TAIStimulusRecord* pStimRecord) // FUNCTION: SHH 0x1068fb10 // STUB: SHH360 0x82638c58
+TAIWMFact* TAISensorHearCharacter::CreateWorkingMemoryFact(TAIStimulusRecord* pStimRecord) // FUNCTION: SHH 0x1068fb10 // FUNCTION: SHH360 0x82638c58
 {
 
 

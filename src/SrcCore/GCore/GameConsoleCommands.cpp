@@ -1,3 +1,11 @@
+// include: c:\slayer\PC
+// cwd-x360: SrcCore\GCore
+// include-x360: ..\..
+#ifdef _XBOX
+#include <Slayer\standard\StdHashString.h>
+#else
+#include "Slayer\standard\StdHashString.h"
+#endif
 #include "GameConsoleCommands.h"
 #include "AIDatabase.h"
 #include "GO.h"
@@ -32,8 +40,6 @@
 #include "ICutscene.h"
 #include "IPoint.h"
 #include "InstanceManager.h"
-// include: c:\slayer\PC
-#include "Slayer\standard\StdHashString.h"
 #include "IStreamedCinematicManager.h"
 #include "IRumbleRecorder.h"
 #include "CharacterInventory.h"
@@ -51,12 +57,6 @@ static inline TEInterface* IEngine()
 #include "IDynamicMesh.h"
 #include "IAnimatedMesh.h"
 #include "HitLocations.h"
-
-
-
-
-
-
 
 
 
@@ -671,7 +671,7 @@ bool TConsoleCommandEvent::Execute(const TArray<TString>& dArgs) // FUNCTION: SH
 	return true;
 }
 
-bool TConsoleCommandRumble::Execute(const TArray<TString>& dArgs) // FUNCTION: SHH 0x1014b360 // STUB: SHH360 0x8228baa0
+bool TConsoleCommandRumble::Execute(const TArray<TString>& dArgs) // FUNCTION: SHH 0x1014b360 // FUNCTION: SHH360 0x8228baa0
 {
 	ICharacter* pPlayer = gGame->GetPrimaryCharacter();
 	if (!pPlayer)
@@ -679,7 +679,7 @@ bool TConsoleCommandRumble::Execute(const TArray<TString>& dArgs) // FUNCTION: S
 
 	if (dArgs.Length() == 3 && StrICmp(*dArgs[1], "record") == 0)
 	{
-		static_cast<IRumbleRecorder*>(IRumbleRecorder::GetSingleton())->StartRecording(pPlayer->QueryInputStreamId(), *dArgs[2]);
+		static_cast<IRumbleRecorder*>(IRumbleRecorder::GetSingleton())->StartRecording(TInputStreamId(pPlayer->QueryInputStreamId()), *dArgs[2]);
 		return true;
 	}
 	if (dArgs.Length() == 2 && StrICmp(*dArgs[1], "log") == 0)
@@ -716,7 +716,7 @@ bool TConsoleCommandRumble::Execute(const TArray<TString>& dArgs) // FUNCTION: S
 		float time = 0.0f;
 		if (dArgs.Length() == 4)
 			time = dArgs[3].ToFloat();
-		static_cast<IRumbleRecorder*>(IRumbleRecorder::GetSingleton())->PlayRumble(pPlayer->QueryInputStreamId(), *dArgs[2], 0.0f, 0.0f, 0.0f, false, 0, 0.0f);
+		static_cast<IRumbleRecorder*>(IRumbleRecorder::GetSingleton())->PlayRumble(TInputStreamId(pPlayer->QueryInputStreamId()), *dArgs[2], 0.0f, 0.0f, 0.0f, false, 0, 0.0f);
 		return true;
 	}
 	return false;
@@ -2173,7 +2173,7 @@ bool TConsoleCommandMessageBox::Execute(const TArray<TString>& dArguments) // FU
 
 
 
-bool TConsoleCommnadPlaycin::Execute(const TArray<TString>& dArguments) // FUNCTION: SHH 0x10152e80 // STUB: SHH360 0x82293c18
+bool TConsoleCommnadPlaycin::Execute(const TArray<TString>& dArguments) // FUNCTION: SHH 0x10152e80 // FUNCTION: SHH360 0x82293c18
 {
 	TArray<IStreamedCinematicManager*> dCinematic;
 	TProximity proximity;
@@ -2731,7 +2731,7 @@ template TCharScript_LocalHealth::HPGroup*& TArray<TCharScript_LocalHealth::HPGr
 template bool THashString<unsigned int, 101>::Find(unsigned int*&, char const*) const;
 // FUNCTION: SHH 0x10158aa0 ?Insert@?$THashString@I$0GF@@@QAEXPBDI@Z // FUNCTION: SHH360 0x82289b50
 template void THashString<unsigned int, 101>::Insert(char const*, unsigned int);
-// FUNCTION: SHH 0x10158f20 ?Allocate@?$THashAllocator@I@@QAEPAU?$THashNode@I@@XZ // STUB: SHH360 0x82289108
+// FUNCTION: SHH 0x10158f20 ?Allocate@?$THashAllocator@I@@QAEPAU?$THashNode@I@@XZ // FUNCTION: SHH360 0x82289108
 template THashNode<unsigned int>* THashAllocator<unsigned int>::Allocate();
 
 // Inline and compiler-generated functions emitted in this object.
@@ -2744,7 +2744,7 @@ template THashNode<unsigned int>* THashAllocator<unsigned int>::Allocate();
 // FUNCTION: SHH360 0x82288740 ?GetRTTIName@IMesh@@SAPBDXZ
 // FUNCTION: SHH360 0x82288750 ?GetRTTIName@IDynamicMesh@@SAPBDXZ
 // FUNCTION: SHH360 0x82288760 ?GetRTTIName@IPickup@@SAPBDXZ
-// STUB: SHH360 0x82288770 ?IsPlaying@IStreamedCinematicManager@@QBA_NXZ
+// FUNCTION: SHH360 0x82288770 ?IsPlaying@IStreamedCinematicManager@@QBA_NXZ
 // FUNCTION: SHH360 0x82288870 ?GetRTTIName@IStatic@@SAPBDXZ
 // FUNCTION: SHH360 0x82288880 ?HeldItem@TCharacterInventory@@QBAPAUIPickup@@XZ
 // FUNCTION: SHH360 0x82288888 ?GetRTTIName@IWeapon@@SAPBDXZ

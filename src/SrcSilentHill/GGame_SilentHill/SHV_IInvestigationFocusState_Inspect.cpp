@@ -824,7 +824,7 @@ void IInvestigationFocusState_Inspect::UpdateObjectRotation(float elapsed) // FU
 
 
 
-void IInvestigationFocusState_Inspect::InviteToExtraAction() // FUNCTION: SHH 0x10e6a210 // STUB: SHH360 0x82b56f88
+void IInvestigationFocusState_Inspect::InviteToExtraAction() // FUNCTION: SHH 0x10e6a210 // FUNCTION: SHH360 0x82b56f88
 {
 	_UI::ISilentHillUIManager* pUIManager = static_cast<_UI::ISilentHillUIManager*>(_UI::ISilentHillUIManager::GetSingleton());
 	TIDString tidMsg;
@@ -837,10 +837,13 @@ void IInvestigationFocusState_Inspect::InviteToExtraAction() // FUNCTION: SHH 0x
 		m_bDeactivateSelf = true;
 		Remove_InvitationTID();
 		if (!m_bUIMode)
+#ifdef _XBOX
+			pUIManager->TriggerTip(tidMsg, 0.0f, false, COMMAND_INVALID);
+#else
 			pUIManager->TriggerTip(tidMsg, 0.0f, false, 0x5D);
+#endif
 	}
 }
-
 void IInvestigationFocusState_Inspect::RemoveInviteToExtraAction() // FUNCTION: SHH 0x10e6a310 // FUNCTION: SHH360 0x82b57078
 {
 	_UI::ISilentHillUIManager* pUIManager = static_cast<_UI::ISilentHillUIManager*>(_UI::ISilentHillUIManager::GetSingleton());
@@ -855,7 +858,6 @@ void IInvestigationFocusState_Inspect::RemoveInviteToExtraAction() // FUNCTION: 
 			pUIManager->UntriggerTip(tidMsg);
 	}
 }
-
 void IInvestigationFocusState_Inspect::TakeItem() // FUNCTION: SHH 0x10e6a3f0 // FUNCTION: SHH360 0x82b57a90
 {
 	if (m_pObject.GetPtr())
@@ -877,8 +879,6 @@ void IInvestigationFocusState_Inspect::TakeItem() // FUNCTION: SHH 0x10e6a3f0 //
 			SendAllTriggers();
 	}
 }
-
 // FUNCTION: SHH360 0x82b56c08 ?SetCanPickup@IPickup@@QAAX_N@Z
 // FUNCTION: SHH360 0x82b57138 ??$MathRange@MMM@@YAMMMM@Z
-
 // FUNCTION: SHH360 0x82b576d8 ??$rtti_cast@UIPickup@@UIObject@@@@YAPAUIPickup@@AAU?$IInstancePtr@UIObject@@@@@Z

@@ -8,6 +8,9 @@
 #include "StdMathMatrix.h"
 #include "../../Slayer/StdGlobal/StdGlobalResource.h"
 #include "GObjects/IEntity.h"
+#ifdef _XBOX
+#include "GObjects/GO.h"
+#endif
 
 struct TOptionsList;
 struct TXMLPropertyFormatter;
@@ -705,7 +708,11 @@ struct IUIManager : public IEntity
 	void CreateUIStreamingBucket();
 	void CreateUIDefaultStreamGroup();
 	void CreateUICamera();
+#ifdef _XBOX
+	virtual void TriggerTip(TIDString, float, bool, COMMAND) {} // FUNCTION: SHH360 0x82708258
+#else
 	virtual void TriggerTip(TIDString, float, bool, unsigned char) {} // FUNCTION: SHH 0x107d5ec0
+#endif
 	virtual bool UntriggerTip(TIDString) { return false; } // FUNCTION: SHH 0x107d5ee0 // FUNCTION: SHH360 0x82708288
 	virtual void TriggerText(TIDString) {} // FUNCTION: SHH 0x107d5f10 // FUNCTION: SHH360 0x827082b8
 	virtual void UntriggerText(TIDString) {} // FUNCTION: SHH 0x107d5f30 // FUNCTION: SHH360 0x827082e8
@@ -730,13 +737,6 @@ struct IUIManager : public IEntity
 	void AddTriggerDebugLine(TUIController*);
 	void AddErrorDebugLine(const char*);
 protected:
-
-
-
-
-
-
-
 
 
 

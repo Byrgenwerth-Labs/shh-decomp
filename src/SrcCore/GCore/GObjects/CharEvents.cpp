@@ -1,3 +1,8 @@
+// cwd-x360: SrcCore\GCore
+// include-x360: ..\..
+#ifdef _XBOX
+#include <Slayer\standard\TXMLPropertyFormatter.h>
+#endif
 #include "CharEvents.h"
 #include "StdDynArray.hpp"
 #include "StdSequenceOptimizers.hpp"
@@ -22,11 +27,6 @@ enum { TICK_EVENT_ENTER = 1, TICK_EVENT_EXIT = 2, TICK_EVENT_ALWAYS = 4 };
 #include "../../../Slayer/Standard/PC/StdMathMatrix_pc.hpp"
 #include "../../GScriptCore/ScriptMoveConditions.h"
 #include "GCoreReal.h"
-
-
-
-
-
 
 
 
@@ -970,3 +970,4 @@ template void TXMLPropertyFormatter::XML_ElementList<TCharEvent_AINotifySound::T
 // FUNCTION: SHH360 0x826a13a0 ?Reserve@?$TArray@UTXMLMoveCondition@TCharEvent_AINotifySound@@@@QAAXH@Z
 // FUNCTION: SHH360 0x826a16f8 ??$XML_Attr@F@TXMLPropertyTextStreamWriter@@QAA_NAAUTXMLPropertyFormatter@@PBDAAF@Z
 // FUNCTION: SHH360 0x826a1898 ?AddAndGet@?$TArray@UTXMLMoveCondition@TCharEvent_AINotifySound@@@@QAAAAUTXMLMoveCondition@TCharEvent_AINotifySound@@ABU23@@Z
+// FUNCTION: SHH360 0x8269bc30 static ValidateName

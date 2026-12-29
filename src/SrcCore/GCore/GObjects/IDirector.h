@@ -86,7 +86,7 @@ struct IDirector : public IStreamedCinematicManager
 	virtual void StopRunning(TDirectorItem* pItem, float fSplitTime);
 	virtual float GetLastEventTime();
 	virtual void ElapseToEnd();
-	bool PlayIfPlayerIsDead() const { return m_playIfPlayerIsDead; }
+	bool PlayIfPlayerIsDead() const { return m_playIfPlayerIsDead; } // FUNCTION: SHH360 0x826c7fc8
 	virtual void Tick(const TGTickParams& params);
 	virtual void StopStreamedCinematic(bool skipAll, bool allowLoop, bool bDeleting);
 protected:

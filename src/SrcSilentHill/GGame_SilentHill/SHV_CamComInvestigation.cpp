@@ -1,3 +1,5 @@
+// cwd-x360: SrcSilentHill\GGame_SilentHill
+// include-x360: ..\..
 // include: c:\slayer\PC
 #include "Slayer\standard\TXMLPropertyFormatter.h"
 #include "SHV_CamComInvestigation.h"
@@ -16,7 +18,6 @@
 #include "../../Slayer/Engine/eGraphics/Geometry/rndModel.h"
 #include "../../Slayer/Engine/EAnimation/SceneBoneAnimAPI.h"
 #include "../../Slayer/Standard/StdMathMatrix.h"
-
 // GLOBAL: SHH 0x11de9110
 bool TCamComInvestigation::m_bNoFade = false;
 // GLOBAL: SHH 0x11de9111
@@ -33,7 +34,6 @@ bool TCamComInvestigation::m_bDrawViewMap = false;
 bool TCamComInvestigation::m_bTestHair = false;
 // GLOBAL: SHH 0x118f7e61
 bool TCamComInvestigation::m_bKeepLowerBodyHidden = true;
-
 
 
 
@@ -271,7 +271,7 @@ void TCamComInvestigation::RestoreFlashlight() // FUNCTION: SHH 0x10d2a1b0 // FU
 
 // FUNCTION: SHH 0x10d2a7d0 ??_GTCamComInvestigation@@UAEPAXI@Z // Body requires reconstruction.  // FUNCTION: SHH360 0x82a79fa8
 
-// FUNCTION: SHH 0x10d2a1e0 static ValidateName
+// FUNCTION: SHH 0x10d2a1e0 static ValidateName // FUNCTION: SHH360 0x82a79a78 static ValidateName
 
 // FUNCTION: SHH360 0x82a79c08 ?GetRTTIName@TCamComInvestigation@@SAPBDXZ
 // FUNCTION: SHH360 0x82a79e08 ?Length@?$TSList@PAUIInvestigation@@@@QBAHXZ

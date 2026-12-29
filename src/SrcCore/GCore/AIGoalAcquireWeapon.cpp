@@ -1,8 +1,14 @@
+// cwd-x360: SrcCore\GCore
+// include-x360: .
+#ifdef _XBOX
+#include <GObjects\AI.h>
+#else
+#include "SrcCore/GCore/GObjects/AI.h"
+#endif
 // include: c:\slayer\PC
 #include "AIGoalAcquireWeapon.h"
 #include "AIWorldState.h"
 #include "AITools.h"
-#include "SrcCore/GCore/GObjects/AI.h"
 #include "GObjects/GO.h"
 #include "GObjects/IWeapon.h"
 #undef GetObject
@@ -14,12 +20,6 @@
 #include "AIAttributes.h"
 #include "AITriggers.h"
 #include "AIEvents.h"
-
-
-
-
-
-
 
 
 
@@ -123,7 +123,7 @@ void TAIGoalAcquireWeapon::SetWSSatisfaction(TAIWorldState& worldState) // FUNCT
 	unsigned int subjectID = TAITools::GetAIObjectID(pAI);
 	worldState.SetWSProp(WSK_ObjectUsed, subjectID, WST_HObject, m_hWeaponToPickup);
 }
-bool TAIGoalAcquireWeapon::IsWSSatisfied(TAIWorldState& worldState) // FUNCTION: SHH 0x10684290 // STUB: SHH360 0x82630cd0
+bool TAIGoalAcquireWeapon::IsWSSatisfied(TAIWorldState& worldState) // FUNCTION: SHH 0x10684290 // FUNCTION: SHH360 0x82630cd0
 {
 	if (TAIWeaponTools::HasWeaponOfSameType(m_pAI, m_hWeaponToPickup))
 	{

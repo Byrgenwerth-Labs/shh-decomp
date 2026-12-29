@@ -1,3 +1,8 @@
+// cwd-x360: SrcCore\GCore
+// include-x360: ..\..
+#ifdef _XBOX
+#include <Slayer\standard\TXMLPropertyFormatter.h>
+#endif
 // include: c:\slayer\PC
 #include "StdDynArray.hpp"
 #include "Slayer/standard/TXMLPropertyFormatter.h"
@@ -13,15 +18,10 @@
 #include "StdMem_Track.h"
 #include <limits.h>
 struct TEInterface;
-
 static unsigned int stringCount;
 // GLOBAL: SHH 0x11a93adc
 TEInterface* _hackInterface;
 static char pReadingFile[256];
-
-
-
-
 
 
 
@@ -344,7 +344,7 @@ void mesh::TPropertyList::PostSerialize() // FUNCTION: SHH 0x103083e0 // FUNCTIO
 // FUNCTION: SHH 0x10309040 ??_ETPropertiesBaseContainer@mesh@@UAEPAXI@Z // FUNCTION: SHH360 0x823d1198
 // FUNCTION: SHH 0x10309080 ??1TPropertiesBase@mesh@@QAE@XZ // FUNCTION: SHH360 0x823d0798
 // FUNCTION: SHH 0x103090a0 ??1TPropertiesBaseContainer@mesh@@UAE@XZ // FUNCTION: SHH360 0x823d0ff8
-// FUNCTION: SHH 0x10308550 static ValidateName
+// FUNCTION: SHH 0x10308550 static ValidateName // FUNCTION: SHH360 0x823d0668 static ValidateName
 
 // FUNCTION: SHH 0x10308a20 ??$XML_ElementInstanceList@UTPropertiesBaseContainer@mesh@@UTPropertyController@2@@TXMLPropertyFormatter@@QAEXABUTPropertyController@mesh@@AAU?$TArray@PAUTPropertiesBaseContainer@mesh@@@@H@Z // FUNCTION: SHH360 0x823d1ff8
 // FUNCTION: SHH 0x10308c70 ??$XML_ElementInstanceList@UTPropertiesBaseContainer@mesh@@UTPropertyController@2@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@ABUTPropertyController@mesh@@AAU?$TArray@PAUTPropertiesBaseContainer@mesh@@@@H@Z // FUNCTION: SHH360 0x823d1e90

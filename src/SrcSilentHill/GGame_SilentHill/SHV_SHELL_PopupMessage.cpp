@@ -1,3 +1,5 @@
+// cwd-x360: SrcSilentHill\GGame_SilentHill
+// include-x360: ..\..
 // include: c:\slayer\PC
 #include "Slayer\standard\TXMLPropertyFormatter.h"
 #include "SHV_SHELL_PopupMessage.h"
@@ -14,11 +16,9 @@
 const char* UI_POPUP_MESSAGE_STATES[] = { "Confirmed", "Denied", NULL };
 // GLOBAL: SHH 0x118f93bc
 const char* UI_POPUP_MESSAGE_TYPES[] = { "Automatic", "Confirmation", "Decision", NULL };
-
 #include "SHV_SHELL_GameScript.h"
 // FUNCTION: SHH 0x10db8d30 ??$ClearAndDelete@U?$TArray@PAUTPopupMessageData@@@@@@YAXAAU?$TArray@PAUTPopupMessageData@@@@@Z // FUNCTION: SHH360 0x82add800
 template void ClearAndDelete<TArray<TPopupMessageData*> >(TArray<TPopupMessageData*>&);
-
 const char* _UI::TUIControllerPopupMessageTrigger::XML_GetInstName() const // FUNCTION: SHH 0x10db8690 // FUNCTION: SHH360 0x82adb8c0
 {
 	return "PopupMessageTrigger";
@@ -586,7 +586,7 @@ void _UI::TUIControllerPopupMessageTrigger::Trigger(_UI::TUIElement* pCaller) //
 // FUNCTION: SHH 0x10db94f0 ?MoveToNewBuffer@?$TArray@PAUTPopupMessageData@@@@AAEXXZ // FUNCTION: SHH360 0x82add0c0
 // FUNCTION: SHH 0x10db95a0 ?SetAllocLength@?$TArray@PAUTPopupMessageData@@@@QAEXH@Z // FUNCTION: SHH360 0x82add150
 // FUNCTION: SHH 0x10db9750 ?Allocate@?$TArray@PAUTPopupMessageData@@@@CAPAPAUTPopupMessageData@@H@Z // FUNCTION: SHH360 0x82adbc08
-// FUNCTION: SHH 0x10db7b00 static ValidateName
+// FUNCTION: SHH 0x10db7b00 static ValidateName // FUNCTION: SHH360 0x82adb6d0 static ValidateName
 
 template TArray<TPopupMessageData*>::TArray();
 template TArray<TPopupMessageData*>::~TArray();

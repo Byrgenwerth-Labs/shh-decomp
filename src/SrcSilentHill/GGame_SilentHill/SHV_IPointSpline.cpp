@@ -1,3 +1,5 @@
+// cwd-x360: SrcSilentHill\GGame_SilentHill
+// include-x360: ..\..
 // include: c:\slayer\PC
 #include <Slayer\standard\TPropertySystem.h>
 #include "SHV_IPointSpline.h"
@@ -103,9 +105,7 @@ template TStrippedIPointSpline** TArray<TStrippedIPointSpline*>::Allocate(int);
 template void TArray<TStrippedIPointSpline*>::Erase(TStrippedIPointSpline**, TStrippedIPointSpline**);
 // FUNCTION: SHH 0x10ebec90 ?Add@?$TArray@PAUTControlPoint@@@@QAEXABU1@@Z // FUNCTION: SHH360 0x82b8cd00
 template void TArray<TControlPoint*>::Add(TArray<TControlPoint*> const&);
-
 INSTANCE_IMPLEMENT(IPointSpline, IPoint) // FUNCTION: SHH 0x10ea8380 // FUNCTION: SHH 0x10ea8390 // FUNCTION: SHH 0x10ea83a0 // FUNCTION: SHH 0x10ea83b0 // FUNCTION: SHH 0x10ea83c0
-
 IPointSpline::IPointSpline() // FUNCTION: SHH 0x10ea8400
 	: m_bLinear(false), unk231(false), m_deviationUp(0.0f), m_deviationDown(0.0f),
 	  m_deviationRight(0.0f), m_deviationLeft(0.0f), m_pNextPoint(0)
@@ -2104,7 +2104,7 @@ bool TSplineCR::PrependControlPoint(TVector& Position, const TVector& Up, bool b
 
 	return true;
 }
-// FUNCTION: SHH 0x10ec1640 ?CreateDefaultInstance@?$TScriptDefTemplate@UISplineManager@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82b88908
+// FUNCTION: SHH 0x10ec1640 ?CreateDefaultInstance@?$TScriptDefTemplate@UISplineManager@@@@MAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82b88908
 // FUNCTION: SHH 0x10ec17e0 ??_G?$TScriptDefTemplate@UISplineManager@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82b80b90
 
 // FUNCTION: SHH 0x10eba660 ?GetTypeInfo@IPointSpline@@UBE?AUTTypeInfoPrim@@XZ
@@ -2129,7 +2129,7 @@ bool TSplineCR::PrependControlPoint(TVector& Position, const TVector& Up, bool b
 // FUNCTION: SHH 0x10ec1270 ?GetTypeInfo@?$TScriptDefTemplate@UIPointSpline@@@@UAE?AUTTypeInfoPrim@@XZ
 // FUNCTION: SHH 0x10ec12a0 ?CreateDefaultInstance@?$TScriptDefTemplate@UIPointSpline@@@@MAEPAUIInstance@@XZ
 // FUNCTION: SHH 0x10ec1440 ??_G?$TScriptDefTemplate@UIPointSpline@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10ec1490 ?CreateInstance@?$TScriptDefTemplate@UISplineManager@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x82b80ab8
+// FUNCTION: SHH 0x10ec1490 ?CreateInstance@?$TScriptDefTemplate@UISplineManager@@@@UAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82b80ab8
 // FUNCTION: SHH 0x10ec1610 ?GetTypeInfo@?$TScriptDefTemplate@UISplineManager@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82b837f0
 
 

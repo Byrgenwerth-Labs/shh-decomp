@@ -1,3 +1,8 @@
+// cwd-x360: SrcSilentHill\GGame_SilentHill
+// include-x360: ..\..
+#ifdef _XBOX
+#include <Slayer\standard\TXMLPropertyFormatter.h>
+#endif
 // include: c:\slayer\pc\srccore\gcore
 #include "SHV_TGSilentHillInterface.h"
 #include "SHV_AIDatabaseSHV.h"
@@ -64,11 +69,6 @@ static const char* s_shvCharClassNames[] =
 	"Smog", "Needler", "Nurse", "Siam", "PyramidHead", "Sepulcher", "Meatsack",
 	"BloodBoss", "Asphyxia", "Amnion", 0
 };
-
-
-
-
-
 
 
 
@@ -1939,3 +1939,4 @@ void TGSilentHillInterface::PlayOutroMovie() // FUNCTION: SHH 0x10deb420 // FUNC
 
 // FUNCTION: SHH360 0x831971c8 static ??__Eg_GSilentHillInterface@@YAXXZ
 // FUNCTION: SHH360 0x832e0640 static ??__Fg_GSilentHillInterface@@YAXXZ
+// FUNCTION: SHH360 0x82b02ea0 static ValidateName

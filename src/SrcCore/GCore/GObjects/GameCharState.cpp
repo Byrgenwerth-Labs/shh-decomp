@@ -1,9 +1,15 @@
+// cwd-x360: SrcCore\GCore
+// include-x360: ..\..
+#ifdef _XBOX
+#include <Slayer\standard\StdBitField.h>
+#else
+#include "StdBitField.h"
+#endif
 #include "GameCharState.h"
 #include "StdIDString.hpp"
 #include "StdDynArray.hpp"
 #include "StdTimer.h"
 #include "../../GScriptCore/ScriptCharacter.h"
-#include "StdBitField.h"
 #ifdef _XBOX
 #include "PC/StdMathMatrix_pc.hpp"
 #endif
@@ -16,15 +22,9 @@ bool g_bSTREAM;
 #include "StdSimple.h"
 #include "TargetFinder.h"
 #include "StdAssert.h"
-
-
 void TCharState::SetTimerManager(TTimerManagerContext* pManager) // FUNCTION: SHH 0x10585670 // FUNCTION: SHH360 0x82579ba0
 {
 }
-
-
-
-
 
 
 
@@ -512,7 +512,7 @@ void TCharState::RemoveAllCatOverridesFrom(scripting::TSequence* seq) // FUNCTIO
 }
 
 
-TBitField<96> TCharState::CategoryWithOverrides(const scripting::TSequence* pSeqToExamine) const // FUNCTION: SHH 0x105869a0 // STUB: SHH360 0x8257b300
+TBitField<96> TCharState::CategoryWithOverrides(const scripting::TSequence* pSeqToExamine) const // FUNCTION: SHH 0x105869a0 // FUNCTION: SHH360 0x8257b300
 {
 	if (!pSeqToExamine)
 		return TBitField<96>(0);

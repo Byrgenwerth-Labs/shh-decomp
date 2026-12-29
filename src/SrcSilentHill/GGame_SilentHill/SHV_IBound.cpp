@@ -1,4 +1,10 @@
+// cwd-x360: SrcSilentHill\GGame_SilentHill
+// include-x360: ..\..
+#ifdef _XBOX
+#include <SrcCore\GCore\GObjects\InstanceManager.h>
+#else
 #include <InstanceManager.h>
+#endif
 #include "SHV_IBound.h"
 #include "StdDynArray.hpp"
 #include "StdMathPlane.h"
@@ -16,9 +22,7 @@
 #include "../../SrcCore/GHavokPhysics/HavokShapes.h"
 // include: c:\slayer\PC\SrcCore\GCore\GObjects
 INSTANCE_IMPLEMENT(IBound, IEntity) // FUNCTION: SHH 0x10e0e340 // FUNCTION: SHH 0x10e0e350 // FUNCTION: SHH 0x10e0e360 // FUNCTION: SHH 0x10e0e370 // FUNCTION: SHH 0x10e0e380 // FUNCTION: SHH360 0x82b17bc0 // FUNCTION: SHH360 0x82b17bd0 // FUNCTION: SHH360 0x82b17be0 // FUNCTION: SHH360 0x82b17be8 // FUNCTION: SHH360 0x82b17bf8
-
 INSTANCE_IMPLEMENT(ISpecialTriggerBound, IEntity) // FUNCTION: SHH 0x10e0e3c0 // FUNCTION: SHH 0x10e0e3d0 // FUNCTION: SHH 0x10e0e3e0 // FUNCTION: SHH 0x10e0e3f0 // FUNCTION: SHH 0x10e0e400
-
 struct TInstRenderDataBoundHandler : public TInstRenderDataHandler
 {
 private:
@@ -27,7 +31,6 @@ public:
 	TInstRenderDataBoundHandler(IBound* pBound);
 	virtual bool OnHandleUpdate(TInstHandleData* pInstHandleData);
 };
-
 struct TInstRenderDataBoundHandlerSpecial : public TInstRenderDataHandler
 {
 private:
@@ -36,7 +39,6 @@ public:
 	TInstRenderDataBoundHandlerSpecial(ISpecialTriggerBound* pBound);
 	virtual bool OnHandleUpdate(TInstHandleData* pInstHandleData);
 };
-
 IBound::IBound() // FUNCTION: SHH 0x10e0e440 // FUNCTION: SHH360 0x82b17c28
 {
 	m_CreateCollision = true;
@@ -47,14 +49,12 @@ IBound::IBound() // FUNCTION: SHH 0x10e0e440 // FUNCTION: SHH360 0x82b17c28
 	m_BoundType = 2;
 	managerFlags = 0xC0;
 }
-
 void IBound::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList) // FUNCTION: SHH 0x10e0e4d0
 {
 	dList.Add(new TInstRenderDataBoundHandler(this));
 	dList.Add(new TInstRenderDataDirection(TInstRenderDataDirection::showDir_zPos));
 	Parent::SlayEd_QueryDrawInfo(dList);
 }
-
 const char* IBound::SlayEd_QueryDrawSpriteID() // FUNCTION: SHH 0x10e0e640
 {
 	return "bound";
@@ -806,9 +806,9 @@ bool TInstRenderDataBoundHandlerSpecial::OnHandleUpdate(TInstHandleData* pInstHa
 // FUNCTION: SHH 0x10e15f00 ?GetTypeName@ISpecialTriggerBound@@UAEPBDXZ
 // FUNCTION: SHH 0x10e15f20 ?IsEditorType@ISpecialTriggerBound@@UBE_NXZ
 // FUNCTION: SHH 0x10e15f30 ??_GISpecialTriggerBound@@UAEPAXI@Z
-// FUNCTION: SHH 0x10e16000 ?CreateInstance@?$TScriptDefTemplate@UIBound@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x82b17d28
+// FUNCTION: SHH 0x10e16000 ?CreateInstance@?$TScriptDefTemplate@UIBound@@@@UAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82b17d28
 // FUNCTION: SHH 0x10e16180 ?GetTypeInfo@?$TScriptDefTemplate@UIBound@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82b19398
-// FUNCTION: SHH 0x10e161b0 ?CreateDefaultInstance@?$TScriptDefTemplate@UIBound@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82b17e00
+// FUNCTION: SHH 0x10e161b0 ?CreateDefaultInstance@?$TScriptDefTemplate@UIBound@@@@MAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82b17e00
 // FUNCTION: SHH 0x10e16350 ??_E?$TScriptDefTemplate@UIBound@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82b17ef8
 // FUNCTION: SHH 0x10e163a0 ?CreateInstance@?$TScriptDefTemplate@UISpecialTriggerBound@@@@UAEPAUIInstance@@XZ
 // FUNCTION: SHH 0x10e16520 ?GetTypeInfo@?$TScriptDefTemplate@UISpecialTriggerBound@@@@UAE?AUTTypeInfoPrim@@XZ

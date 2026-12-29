@@ -1,3 +1,9 @@
+// include: c:\slayer\pc\slayer\engine\egraphics
+// cwd-x360: SrcCore\GCore
+// include-x360: ..\..
+#ifdef _XBOX
+#include <Slayer\standard\StdBitField.h>
+#endif
 #include "StdDynArray.hpp"
 #include "StdSimple.h"
 // include: c:\slayer\PC
@@ -33,7 +39,6 @@ bool TConsoleDebugDisplayTimer::s_bLogNextFrame;
 bool TConsoleDebugDisplayAnimatedCamera::m_isShown;
 bool TConsoleDebugDisplayAnimatedCamera::m_isForcingPlay;
 int TConsoleDebugDisplayAnimatedCamera::m_curAttempt;
-// include: c:\slayer\pc\slayer\engine\egraphics
 #include "../../Slayer/StdGlobal/StdGlobalParams.h"
 #include "Scene/RndScene.h"
 #include "../../Slayer/Engine/eGraphics/system/RndDisplayManager.h"
@@ -53,9 +58,6 @@ struct TStreamingBucketSizeMeter
 };
 void Mem_QueryAllocations(unsigned int* pNews, unsigned int* pDeletes);
 bool TConsoleDebugDisplayStreaming::s_forceRender;
-
-
-
 #include "gameexec.h"
 #include "GameUI.h"
 #include "ICameraControl.h"
@@ -75,7 +77,6 @@ static void GetTextColor(TColor& color, bool bActive, bool bSelected);
 #ifdef _XBOX
 #include <stdarg.h>
 #endif
-
 #undef GetClassName
 #include "GObjects/ICharacterProfile.h"
 #include "GObjects/IFXHandleManager.h"
@@ -104,7 +105,6 @@ static void GetTextColor(TColor& color, bool bActive, bool bSelected);
 #include "../../Slayer/Engine/eGraphics/particles/FXParticleTemplate.h"
 #include "../../Slayer/Engine/eGraphics/particles/FXParticleInstance.h"
 #include "../../Slayer/Engine/eGraphics/Helpers/Rnd3DPrim.h"
-
 struct TSoundPeakMeter
 {
 	float fRMSPeakLevels[8];
@@ -4904,7 +4904,7 @@ void TConsoleDebugDisplayMusic::DrawDebugInfo(const TRectangle& rcArea, const TV
 }
 
 
-void TConsoleDebugDisplayCinematics::DrawDebugInfo(const TRectangle& rcArea, const TVector2& vTextExtent) // FUNCTION: SHH 0x10173590 // STUB: SHH360 0x822a81a8
+void TConsoleDebugDisplayCinematics::DrawDebugInfo(const TRectangle& rcArea, const TVector2& vTextExtent) // FUNCTION: SHH 0x10173590 // FUNCTION: SHH360 0x822a81a8
 {
 	TVector2 vOffset(0.0f, 0.0f);
 
@@ -6368,7 +6368,7 @@ void TConsoleDebugDisplayDialogLoad::DrawDebugInfo(const TRectangle& __formal, c
 
 
 
-void TConsoleDebugDisplayStreamCinematic::DrawDebugInfo(const TRectangle&, const TVector2& vTextExtent) // FUNCTION: SHH 0x10179fb0 // STUB: SHH360 0x822be098
+void TConsoleDebugDisplayStreamCinematic::DrawDebugInfo(const TRectangle&, const TVector2& vTextExtent) // FUNCTION: SHH 0x10179fb0 // FUNCTION: SHH360 0x822be098
 {
 
 
@@ -6467,13 +6467,13 @@ void TConsoleDebugDisplayStreamCinematic::DrawDebugInfo(const TRectangle&, const
 			else
 				pStatus = "NotPlayed";
 			TStreamCinematicStatus status;
-
 			pCin->GetPlayInfo(status);
-
-
+#ifdef _XBOX
+			float kbSize = (float)pCin->GetCineSize() / 1024.0f;
+#else
 			float kbSize = (float)pCin->GetCineSize() / 1024.0;
+#endif
 			TString display("     [%s] (%d) (%3d kb)", pStatus, pCin->GetID(), (int)kbSize);
-
 			if (pCin->IsPlaying())
 				display.Append(TString(" - <playing>    -"));
 			else if (status.dynamicLoading)
@@ -11648,11 +11648,11 @@ template void opt::detail::MoveOpt<TNetworkInfo*, TNetworkInfo*>(TNetworkInfo*, 
 #include "../GMesh/GMAnimMesh.h"
 #include "AIPathFinder.h"
 #include "Slayer/standard/StdBitField.h"
-// FUNCTION: SHH 0x1019ae30 ?IsSet@?$TBitField@$0BD@@@QBE_NI@Z // STUB: SHH360 0x8229d3a8
+// FUNCTION: SHH 0x1019ae30 ?IsSet@?$TBitField@$0BD@@@QBE_NI@Z // FUNCTION: SHH360 0x8229d3a8
 template bool TBitField<19>::IsSet(unsigned int) const;
-// FUNCTION: SHH 0x1019aeb0 ?Set@?$TBitField@$0EB@@@QAEXI@Z // STUB: SHH360 0x8229d410
+// FUNCTION: SHH 0x1019aeb0 ?Set@?$TBitField@$0EB@@@QAEXI@Z // FUNCTION: SHH360 0x8229d410
 template void TBitField<65>::Set(unsigned int);
-// FUNCTION: SHH 0x1019af30 ?Unset@?$TBitField@$0EB@@@QAEXI@Z // STUB: SHH360 0x8229d470
+// FUNCTION: SHH 0x1019af30 ?Unset@?$TBitField@$0EB@@@QAEXI@Z // FUNCTION: SHH360 0x8229d470
 template void TBitField<65>::Unset(unsigned int);
 // FUNCTION: SHH 0x101a0c50 ??$GetResource@UTRndTexture@@@TResourceManager@@QAEXAAU?$TResource@UTRndTexture@@@@ABUTFileName@@I@Z // FUNCTION: SHH360 0x822a5810
 template void TResourceManager::GetResource<TRndTexture>(TResource<TRndTexture>&, const TFileName&, unsigned int);
@@ -11664,7 +11664,7 @@ template TAnimSlot& TArray<TAnimSlot>::At(int);
 template TAIPathNode const& TArray<TAIPathNode>::At(int) const;
 // FUNCTION: SHH 0x10197ac0 ?GetName@TUIElement@_UI@@QBE?AUTIDString@@XZ // FUNCTION: SHH360 0x82298908
 // FUNCTION: SHH 0x10197b10 ?GetCurrentInputFocus@TUIScreen@_UI@@QBE?AUTIDString@@XZ // FUNCTION: SHH360 0x82298928
-// FUNCTION: SHH 0x1019bc00 ?Get@?$TArraySorted@UTCinematicInfo@@PAUIObject@@@@QBE?AUTCinematicInfo@@HAAPAUIObject@@@Z // STUB: SHH360 0x8229d6a8
+// FUNCTION: SHH 0x1019bc00 ?Get@?$TArraySorted@UTCinematicInfo@@PAUIObject@@@@QBE?AUTCinematicInfo@@HAAPAUIObject@@@Z // FUNCTION: SHH360 0x8229d6a8
 
 // Inline and compiler-generated functions emitted in this object.
 // FUNCTION: SHH360 0x82297538 ?log10@@YAMM@Z
@@ -11772,7 +11772,7 @@ template TAIPathNode const& TArray<TAIPathNode>::At(int) const;
 // FUNCTION: SHH360 0x82298648 ?GetNavMeshRenderer@TAIMgr@@SAPAUTNavMeshRenderer@@XZ
 // FUNCTION: SHH360 0x82298658 ?GetLastEventTime@TCinematic@@QBAMXZ
 // FUNCTION: SHH360 0x82298660 ?HasCinematic@IStreamedCinematicManager@@QBA_NXZ
-// STUB: SHH360 0x822986b0 ?GetCurrentTick@IStreamedCinematicManager@@QBAHXZ
+// FUNCTION: SHH360 0x822986b0 ?GetCurrentTick@IStreamedCinematicManager@@QBAHXZ
 // FUNCTION: SHH360 0x822986b8 ?GetRTTIName@IDirector@@SAPBDXZ
 // FUNCTION: SHH360 0x822986c8 ??0TCinematicInfo@@QAA@XZ
 // FUNCTION: SHH360 0x822986d8 ?GetProfilers@TCharScriptProfiler@@QAAAAU?$TArray@PAUTProfiler@@@@XZ
@@ -12083,10 +12083,10 @@ template TAIPathNode const& TArray<TAIPathNode>::At(int) const;
 // FUNCTION: SHH360 0x822a1348 ?GetNumSlots@TGMAnimMesh@@QBAHXZ
 // FUNCTION: SHH360 0x822a1350 ?GetNumPartners@TGrappleManager@@QBAHXZ
 // FUNCTION: SHH360 0x822a1358 ?GetRTTI@ICharacterManager@@SA?AUTTypeInfoPrim@@XZ
-// STUB: SHH360 0x822a1390 ?IsSet@TAIWMFact@@QBA_NW4EAIFactMask@1@@Z
+// FUNCTION: SHH360 0x822a1390 ?IsSet@TAIWMFact@@QBA_NW4EAIFactMask@1@@Z
 // FUNCTION: SHH360 0x822a13f8 ?GetLength@TAIPath@@QBAIXZ
-// STUB: SHH360 0x822a1400 ?RenderFlag_Set@TNavMeshRenderer@@QAAXW4ENMRenderFlags@@@Z
-// STUB: SHH360 0x822a1460 ?RenderFlag_Unset@TNavMeshRenderer@@QAAXW4ENMRenderFlags@@@Z
+// FUNCTION: SHH360 0x822a1400 ?RenderFlag_Set@TNavMeshRenderer@@QAAXW4ENMRenderFlags@@@Z
+// FUNCTION: SHH360 0x822a1460 ?RenderFlag_Unset@TNavMeshRenderer@@QAAXW4ENMRenderFlags@@@Z
 // FUNCTION: SHH360 0x822a1530 ?GetRTTI@TConsoleDebugDisplayCollision@@SA?AUTTypeInfoPrim@@XZ
 // FUNCTION: SHH360 0x822a1668 ?GetRTTI@TConsoleDebugDisplayActiveFX@@SA?AUTTypeInfoPrim@@XZ
 // FUNCTION: SHH360 0x822a17a0 ?GetRTTI@TConsoleDebugDisplayUserInterface@@SA?AUTTypeInfoPrim@@XZ

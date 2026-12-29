@@ -1,3 +1,5 @@
+// cwd-x360: SrcCore\GCore
+// include-x360: ..\..
 #include "StdDynArray.hpp"
 #include "StdFileName.h"
 #include "../IInstancePtr.hpp"
@@ -91,7 +93,6 @@ template void TArray<TCameraControlComponentBase*>::Add(TArray<TCameraControlCom
 template TArray<TCameraControlComponentBase*>& TArray<TCameraControlComponentBase*>::operator=(TArray<TCameraControlComponentBase*> const&);
 // FUNCTION: SHH 0x104a4e30 ??0?$TArray@PBD@@QAE@H@Z // FUNCTION: SHH360 0x824e4160
 template TArray<const char*>::TArray(int);
-
 #include "../../../Slayer/StdGlobal/EGInterface.h"
 #include "../../../Slayer/StdGlobal/StdGlobalParams.h"
 #include "StdMathInclude.h"
@@ -100,7 +101,6 @@ template TArray<const char*>::TArray(int);
 #include "GO.h"
 #include "../../GMesh/GMMesh.h"
 #include "../../../Slayer/Engine/eGraphics/Geometry/rndModel.h"
-
 bool ICameraControlManager::s_bBlendToNewCamera = true;
 
 
@@ -3497,7 +3497,7 @@ template void TXMLDataLoader::XML_SerializeBinaryOnlyIfNeeded<ICameraControl>(IC
 // FUNCTION: SHH 0x1049ed80 ??_0TVector2@@QAEAAU0@M@Z // STUB: SHH360 0x824d78f0
 // FUNCTION: SHH 0x104a1a80 ??0?$TArray@PAUICameraControl@@@@QAE@XZ // FUNCTION: SHH360 0x824d98c0
 // FUNCTION: SHH 0x104a1b00 ??1?$TArray@PAUICameraControl@@@@UAE@XZ // FUNCTION: SHH360 0x824dfca8
-// FUNCTION: SHH 0x1049b330 static ValidateName
+// FUNCTION: SHH 0x1049b330 static ValidateName // FUNCTION: SHH360 0x824d7918 static ValidateName
 
 // FUNCTION: SHH360 0x824d78d0 ??XTVector2@@QAAAAU0@M@Z
 // FUNCTION: SHH360 0x824d79e8 ?GetFov@TCameraPFF@@QBAMXZ

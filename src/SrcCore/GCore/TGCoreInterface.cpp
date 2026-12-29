@@ -1,3 +1,8 @@
+// cwd-x360: SrcCore\GCore
+// include-x360: ..\..
+#ifdef _XBOX
+#include <Slayer\standard\TXMLPropertyFormatter.h>
+#endif
 #include "StdDynArray.hpp"
 #include "AIXML.h"
 #include "TXMLPropertyFormatter.hpp"
@@ -46,17 +51,12 @@ static inline TEInterface* IEngine()
 #ifdef _XBOX
 #include "StdBitField.h"
 #endif
-
-
 // GLOBAL: SHH 0x11aa5024
 TGCoreInterface* TGCoreInterface::sm_pGCoreInterface;
-
 void TGCoreInterface::SetGCoreInterface(TGCoreInterface* pGCoreInterface) // FUNCTION: SHH 0x10883040 // FUNCTION: SHH360 0x82794678
 {
 	sm_pGCoreInterface = pGCoreInterface;
 }
-
-
 void TGCoreInterface::GlobalPreCache() // FUNCTION: SHH 0x10883050 // FUNCTION: SHH360 0x82794688
 {
 	IStandard->base.pIF->pRes->PreCacheGlobalResources();
@@ -1289,3 +1289,4 @@ template void opt::Move<TCBoneAnimTarget*, TCBoneAnimTarget*>(TCBoneAnimTarget*,
 // FUNCTION: SHH360 0x827a17e8 ??$Move@PAUTAIDB_AttributeSetRecord@@PAU1@@opt@@YAXPAUTAIDB_AttributeSetRecord@@00@Z
 // FUNCTION: SHH360 0x827a1b10 ?Reserve@?$TArray@UTAIDB_AttributeSetRecord@@@@QAAXH@Z
 // FUNCTION: SHH360 0x827a1d18 ?AddAndGet@?$TArray@UTAIDB_AttributeSetRecord@@@@QAAAAUTAIDB_AttributeSetRecord@@ABU2@@Z
+// FUNCTION: SHH360 0x82799f40 static ValidateName

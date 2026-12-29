@@ -1,3 +1,8 @@
+// cwd-x360: SrcSilentHill\GGame_SilentHill
+// include-x360: ..\..
+#ifdef _XBOX
+#include <Slayer\standard\StdBitField.h>
+#endif
 #include <Slayer\standard\TXMLPropertyFormatter.h>
 #include "SHV_CamComCombatSHV.h"
 #include "StdDynArray.hpp"
@@ -31,11 +36,6 @@
 #include "CameraTools.h"
 #include "StdCollision.h"
 #include "IPickup.h"
-
-
-
-
-
 
 
 
@@ -451,7 +451,7 @@ TCamComCombatSHV::TCombatTargetSequenceCategory::TCombatTargetSequenceCategory()
 	m_targetCategory.Set(_SQCAT_SHV_MAX);
 }
 
-void TCamComCombatSHV::TCombatTargetSequenceCategory::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10d0f500 // STUB: SHH360 0x82a6f770
+void TCamComCombatSHV::TCombatTargetSequenceCategory::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10d0f500 // FUNCTION: SHH360 0x82a6f770
 {
 	f.XML_Attr("PlayerCategories", PlayerCategories);
 	f.XML_Attr("CollisionTraceRadius", m_collisionTraceRadius);
@@ -1600,7 +1600,7 @@ template void TArray<TCamComCombatSHV::TCombatTarget>::MoveToNewBuffer();
 // FUNCTION: SHH 0x10d21f00 ??$placement_new@UTSHVCamComCombatPath@TCamComCombatSHV@@U12@@@YAPAUTSHVCamComCombatPath@TCamComCombatSHV@@PAXABU01@@Z // Awaiting the owning inline or template body. // FUNCTION: SHH360 0x82a70188
 // FUNCTION: SHH 0x10d21fe0 ??$placement_new@UTCombatTarget@TCamComCombatSHV@@U12@@@YAPAUTCombatTarget@TCamComCombatSHV@@PAXABU01@@Z // Awaiting the owning inline or template body. // FUNCTION: SHH360 0x82a701a0
 
-// FUNCTION: SHH 0x10d15890 static ValidateName
+// FUNCTION: SHH 0x10d15890 static ValidateName // FUNCTION: SHH360 0x82a650f8 static ValidateName
 
 // FUNCTION: SHH360 0x82a651c8 ?GetPathLength@TSHVCamComCombatPath@TCamComCombatSHV@@QAAMXZ
 // FUNCTION: SHH360 0x82a653b0 ?Length@?$TArray@UTSHVCamComCombatPathPoint@TCamComCombatSHV@@@@QBAHXZ

@@ -1,3 +1,8 @@
+// cwd-x360: SrcCore\GCore
+// include-x360: ..\..
+#ifdef _XBOX
+#include <Slayer\standard\TXMLPropertyFormatter.h>
+#endif
 #include "ChunkMeshTemplate.h"
 #include "../../../Slayer/Engine/eGraphics/Geometry/RndModel.hpp"
 #include "TXMLPropertyFormatter.hpp"
@@ -11,11 +16,6 @@
 #include "../../GMesh/GMMesh.h"
 #include "../../../Slayer/StdGlobal/StdGlobalStream.h"
 enum { CHUNK_RANDOM_ORIENTATION = 2 };
-
-
-
-
-
 
 
 
@@ -279,3 +279,4 @@ inline void TGMMeshSpec::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SH
 // FUNCTION: SHH360 0x825258b8 ??$XML_Element@UTGMMeshSpec@@@TXMLPropertyTextStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTGMMeshSpec@@11@Z
 // FUNCTION: SHH360 0x82525910 ??$XML_Element@UTGMMeshSpec@@@TXMLPropertyBinaryStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTGMMeshSpec@@11@Z
 // FUNCTION: SHH360 0x82525ac8 ??$XML_Element@UTGMMeshSpec@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTGMMeshSpec@@11@Z
+// FUNCTION: SHH360 0x82523d88 static ValidateName

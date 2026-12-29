@@ -1,3 +1,8 @@
+// cwd-x360: SrcSilentHill\GGame_SilentHill
+// include-x360: ..\..
+#ifdef _XBOX
+#include <Slayer\standard\TXMLPropertyFormatter.h>
+#endif
 #include <TXMLPropertyFormatter.h>
 // include: c:\slayer\PC\Slayer\standard
 #include "SHV_CamComPlayerOpacity.h"
@@ -6,11 +11,6 @@
 #include "InstanceManager.h"
 #include <limits.h>
 #include "GO.h"
-
-
-
-
-
 
 
 
@@ -85,7 +85,7 @@ void TCamComPlayerOpacity::GetDebugStrings(TArray<TColorString>& dStrings) // FU
 
 // FUNCTION: SHH 0x10d319d0 ??_GTCamComPlayerOpacity@@UAEPAXI@Z // Body requires reconstruction.  // FUNCTION: SHH360 0x82a7e7c8
 
-// FUNCTION: SHH 0x10d316b0 static ValidateName
+// FUNCTION: SHH 0x10d316b0 static ValidateName // FUNCTION: SHH360 0x82a7e4d0 static ValidateName
 
 // FUNCTION: SHH360 0x82a7e5e8 ?GetRTTIName@TCamComPlayerOpacity@@SAPBDXZ
 // FUNCTION: SHH360 0x82a7e690 ?GetRTTI@TCamComPlayerOpacity@@SA?AUTTypeInfoPrim@@XZ

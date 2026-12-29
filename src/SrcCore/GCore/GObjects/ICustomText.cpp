@@ -1,3 +1,5 @@
+// cwd-x360: SrcCore\GCore
+// include-x360: ..\..
 #include "StdDynArray.hpp"
 #include <Slayer\standard\TXMLPropertyFormatter.h>
 #include <Slayer\standard\TPropertySystem.h>
@@ -19,8 +21,6 @@ TArray<const char*> g_FontNameMessages;
 #include "XMLDataLoader.hpp"
 INSTANCE_IMPLEMENT(ICustomTextManager, IEntity) // FUNCTION: SHH 0x10284970 // FUNCTION: SHH 0x10284980 // FUNCTION: SHH 0x10284990 // FUNCTION: SHH 0x102849a0 // FUNCTION: SHH 0x102849b0 // FUNCTION: SHH360 0x8236d630 // FUNCTION: SHH360 0x8236d640 // FUNCTION: SHH360 0x8236d650 // FUNCTION: SHH360 0x8236d658 // FUNCTION: SHH360 0x8236d668
 #include "../../../Slayer/Engine/eGraphics/Geometry/RndIMM.h"
-
-
 INSTANCE_IMPLEMENT(ICustomTextPoint, IPoint) // FUNCTION: SHH 0x102849f0 // FUNCTION: SHH 0x10284a00 // FUNCTION: SHH 0x10284a10 // FUNCTION: SHH 0x10284a20 // FUNCTION: SHH 0x10284a30 // FUNCTION: SHH360 0x8236d6a0 // FUNCTION: SHH360 0x8236d6b0 // FUNCTION: SHH360 0x8236d6c0 // FUNCTION: SHH360 0x8236d6c8 // FUNCTION: SHH360 0x8236d6d8
 
 #include "../../../Slayer/Engine/eGraphics/particles/RndParticleInterface.h"
@@ -1319,7 +1319,7 @@ template void opt::UninitializedCopy<TCustomText*, TCustomText*>(TCustomText*, T
 template void opt::detail::MoveOpt<TCustomText*, TCustomText*>(TCustomText*, TCustomText*, TCustomText*, opt::detail::IsPODTag<false>);
 // FUNCTION: SHH 0x10288790 ?BreakStrip@TRndImmStreamAPI@@QAEXXZ // FUNCTION: SHH360 0x8236d500
 
-// FUNCTION: SHH 0x102879a0 static ValidateName
+// FUNCTION: SHH 0x102879a0 static ValidateName // FUNCTION: SHH360 0x8236d008 static ValidateName
 
 // FUNCTION: SHH360 0x8236d138 ??0TInstRenderDataDirection@@QAA@HABUTMatrix4@@@Z
 // FUNCTION: SHH360 0x8236d198 ?GetRTTIName@TInstRenderDataDirection@@SAPBDXZ

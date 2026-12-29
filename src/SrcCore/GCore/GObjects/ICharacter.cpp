@@ -1,3 +1,13 @@
+#ifdef _XBOX
+#include <Slayer\standard\TXMLPropertyFormatter.h>
+#endif
+// cwd-x360: SrcCore\GCore
+// include-x360: ..\..
+#ifdef _XBOX
+#include <Slayer\standard\StdHashString.h>
+#else
+#include "Slayer/standard/StdHashString.h"
+#endif
 // include: c:\slayer\PC
 #include "StdDynArray.hpp"
 #include <Slayer\standard\TPropertySystem.h>
@@ -8,7 +18,6 @@
 #include "../../GScriptCore/Scripting.h"
 #include "../../GScriptCore/ScriptCharacter.h"
 #include "StdContainerManager.h"
-#include "Slayer/standard/StdHashString.h"
 #include "ICharacter.h"
 #include "InstanceManager.h"
 #include "CharScriptImplement.h"
@@ -73,13 +82,11 @@ static const TIDString g_idsDefault = TIDStringLiteral("Default");
 #include "GameCharState.h"
 #include "ReactionSystem.h"
 #include "XMLDataLoader.hpp"
-
 static const char* g_pCharacterTextureSuffix = 0;
 #include "DodgeTable.h"
 #include "IFXHandleManager.h"
 #include "../../../Slayer/Tools/HavokTools/SurfaceMaterial.h"
 #include "GCharGrappling.h"
-
 #include "IProjectileManager.h"
 #include "../../GScriptCore/ProjectileMacro.h"
 #include "IWeapon.h"
@@ -90,7 +97,6 @@ static const char* g_pCharacterTextureSuffix = 0;
 #include "HitLocations.h"
 #include "../../../Slayer/StdAudio/Compat/TSoundAPI.h"
 #include "../../../Slayer/StdGlobal/StdGlobalIDStringTable.h"
-
 const char* pWatchDesc[] =
 {
 	"Standard",
@@ -110,12 +116,6 @@ const char* pWatchDesc[] =
 	"Physics",
 	NULL
 };
-
-
-
-
-
-
 
 
 
@@ -5054,13 +5054,13 @@ void ICharacter::Momentum_ConvertOldSystem(bool horiz, bool vert) // FUNCTION: S
 	m_unconvertedMomentumAttacker = 0;
 }
 
-void ICharacter::Rumble(const char* pName, float time, float fadeUpTime, float fadeDownTime, bool bLoop, int rumbleSource, float range) // FUNCTION: SHH 0x105273b0 // STUB: SHH360 0x825319a0
+void ICharacter::Rumble(const char* pName, float time, float fadeUpTime, float fadeDownTime, bool bLoop, int rumbleSource, float range) // FUNCTION: SHH 0x105273b0 // FUNCTION: SHH360 0x825319a0
 {
-	static_cast<IRumbleRecorder*>(IRumbleRecorder::GetSingleton())->PlayRumble(inputId, pName, time, fadeUpTime, fadeDownTime, bLoop, rumbleSource, range);
+	static_cast<IRumbleRecorder*>(IRumbleRecorder::GetSingleton())->PlayRumble(TInputStreamId(inputId), pName, time, fadeUpTime, fadeDownTime, bLoop, rumbleSource, range);
 }
-void ICharacter::StopRumble(const char* pName) // FUNCTION: SHH 0x10527410 // STUB: SHH360 0x82531a18
+void ICharacter::StopRumble(const char* pName) // FUNCTION: SHH 0x10527410 // FUNCTION: SHH360 0x82531a18
 {
-	static_cast<IRumbleRecorder*>(IRumbleRecorder::GetSingleton())->StopRumble(inputId, pName);
+	static_cast<IRumbleRecorder*>(IRumbleRecorder::GetSingleton())->StopRumble(TInputStreamId(inputId), pName);
 }
 bool ICharacter::GetInfo(const scripting::TSequence* pSequence, TAttackInfo& info) // FUNCTION: SHH 0x10527450 // FUNCTION: SHH360 0x8253e090
 {
@@ -8926,9 +8926,9 @@ template void THashString<TCharacterBoneInfo const*, 37>::OnMapUnload();
 template bool THashString<TCharacterBoneInfo const*, 37>::Find(TCharacterBoneInfo const*&, const char*) const;
 // FUNCTION: SHH 0x1053cc30 ?Insert@?$THashString@PBUTCharacterBoneInfo@@$0CF@@@QAEXPBDPBUTCharacterBoneInfo@@@Z // FUNCTION: SHH360 0x825394a8
 template void THashString<TCharacterBoneInfo const*, 37>::Insert(const char*, TCharacterBoneInfo const*);
-// FUNCTION: SHH 0x1053cf90 ?Allocate@?$THashAllocator@PBUTCharacterLoadInfo@@@@QAEPAU?$THashNode@PBUTCharacterLoadInfo@@@@XZ // STUB: SHH360 0x82533220
+// FUNCTION: SHH 0x1053cf90 ?Allocate@?$THashAllocator@PBUTCharacterLoadInfo@@@@QAEPAU?$THashNode@PBUTCharacterLoadInfo@@@@XZ // FUNCTION: SHH360 0x82533220
 template THashNode<TCharacterLoadInfo const*>* THashAllocator<TCharacterLoadInfo const*>::Allocate();
-// FUNCTION: SHH 0x1053d050 ?Allocate@?$THashAllocator@PBUTCharacterBoneInfo@@@@QAEPAU?$THashNode@PBUTCharacterBoneInfo@@@@XZ // STUB: SHH360 0x825332f8
+// FUNCTION: SHH 0x1053d050 ?Allocate@?$THashAllocator@PBUTCharacterBoneInfo@@@@QAEPAU?$THashNode@PBUTCharacterBoneInfo@@@@XZ // FUNCTION: SHH360 0x825332f8
 template THashNode<TCharacterBoneInfo const*>* THashAllocator<TCharacterBoneInfo const*>::Allocate();
 // FUNCTION: SHH 0x10541b80 ??$XML_ElementList@UTCharacter@TXML@ICharacterVariationManager@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTCharacter@TXML@ICharacterVariationManager@@@@H@Z // FUNCTION: SHH360 0x8255f2f0
 template void TXMLPropertyFormatter::XML_ElementList(const char*, TArray<ICharacterVariationManager::TXML::TCharacter>&, int);
@@ -9593,3 +9593,4 @@ inline void TReaction::SwapDefenderAttacker() // FUNCTION: SHH 0x1053af20 // FUN
 // FUNCTION: SHH360 0x832dec20 static ??__F__s_ICharacterScriptDef@@YAXXZ
 // FUNCTION: SHH360 0x832dec30 static ??__Fg_CharacterLoadInfoCache@@YAXXZ
 // FUNCTION: SHH360 0x832dec40 static ??__Fg_CharacterBoneInfoCache@@YAXXZ
+// FUNCTION: SHH360 0x8252f798 static ValidateName

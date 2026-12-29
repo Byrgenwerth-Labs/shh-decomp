@@ -1,3 +1,5 @@
+// cwd-x360: SrcCore\GCore
+// include-x360: ..\..
 // include: c:\slayer\PC
 #include <Slayer\standard\TPropertySystem.h>
 #include "StdDynArray.hpp"
@@ -58,10 +60,8 @@ enum
 	TriggerAtStartup = 0x20,
 	IgnoreTriggerLoops = 0x40,
 };
-
 // The nUpdateTypes bit for parent and child links (IsInstanceRef, UpdateInstanceRef, AccumulateInstanceRef, UpdateIDLinks).
 enum { UpdateHierarchy = 0x10000 };
-
 // The managerFlags bit that makes an object always block the nav mesh (IInteractiveMesh.cpp names it the same way).
 enum { MANAGERFLAG_UNK4000 = 0x4000 };
 #include "PC/StdMathMatrix_pc.hpp"
@@ -3336,7 +3336,7 @@ template IInstancePtr<IObject>* TArray<IInstancePtr<IObject> >::Insert(IInstance
 // FUNCTION: SHH 0x10349a20 ?FindItem@?$THash@PAUIInstance@@@@QBE?AUiterator@1@I@Z // FUNCTION: SHH360 0x82405ca0
 template THash<IInstance*>::iterator THash<IInstance*>::FindItem(unsigned int)const ;
 
-// FUNCTION: SHH 0x10348240 ??$Prop_AddDataPtr@UTCinematics@@@TPropertySystem@@QAEPAUTProperty@@PBDAAPAUTCinematics@@G@Z // STUB: SHH360 0x82403f68
+// FUNCTION: SHH 0x10348240 ??$Prop_AddDataPtr@UTCinematics@@@TPropertySystem@@QAEPAUTProperty@@PBDAAPAUTCinematics@@G@Z // FUNCTION: SHH360 0x82403f68
 // FUNCTION: SHH 0x103483e0 ?GetTypeInfo@TProperty_DataInterface@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82400490
 // FUNCTION: SHH 0x10348410 ?IsTypeOf@TProperty_DataInterface@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x824004c8
 // FUNCTION: SHH 0x10348490 ?GetParentTypeInfo@TProperty_DataInterface@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82400558

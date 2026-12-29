@@ -1550,7 +1550,7 @@ bool TGO::Cine_WasLastCutsceneSkipped() // FUNCTION: SHH 0x10214e00 // FUNCTION:
 
 
 
-bool TGO::Cine_GetStreamingStatus(TStreamCinematicStatus* pOutputData) // FUNCTION: SHH 0x10214e10 // STUB: SHH360 0x8231e3a8
+bool TGO::Cine_GetStreamingStatus(TStreamCinematicStatus* pOutputData) // FUNCTION: SHH 0x10214e10 // FUNCTION: SHH360 0x8231e3a8
 {
 	if (!IStreamedCinematicManager::IsStreamingCinePlaying())
 		return false;

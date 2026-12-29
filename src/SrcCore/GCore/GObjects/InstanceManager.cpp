@@ -1,9 +1,15 @@
+// cwd-x360: SrcCore\GCore
+// include-x360: ..\..
+#ifdef _XBOX
+#include <Slayer\standard\StdHashString.h>
+#else
+#include "StdHashString.h"
+#endif
 // include: c:\slayer\PC
 #include "Slayer/standard/StdRTTI.h"
 #include "InstanceManager.h"
 #include "TInstancePropertyTemplate.h"
 #include "StdHash.h"
-#include "StdHashString.h"
 #include "TProperty.h"
 #include "StdContainerManager.h"
 #include "StdDynArray.hpp"
@@ -24,7 +30,6 @@ struct IInstance;
 #include "StdFile.h"
 #include "IObject.h"
 // include: c:\slayer\PC\Slayer\standard
-
 TScriptDef* TInstanceManager::sm_pScriptDefRoot = 0;
 TScriptDef* TInstanceManager::sm_pScriptDefLast = 0;
 THashString<TProperty*, 1513>* TInstanceManager::sm_property = 0;
@@ -34,12 +39,9 @@ TArray<TScriptDef*>* TInstanceManager::sm_dAllScriptDef = 0;
 TScriptDef* TScriptDef::sm_pScriptDefProp = 0;
 int TScriptDef::sm_nPropertyCount = 0;
 TProperty* TScriptDef::sm_pPropertyFirst = 0;
-
 TScriptDef* TInstanceManager::GetScriptDefRoot() { // FUNCTION: SHH 0x10310ae0 // FUNCTION: SHH360 0x823d7cf0
 	return sm_pScriptDefRoot;
 }
-
-
 void TInstanceManager::AddScriptDef(TScriptDef* pScriptDef) // FUNCTION: SHH 0x10310af0 // FUNCTION: SHH360 0x823d7d00
 {
 	if (sm_pScriptDefRoot)
@@ -53,10 +55,8 @@ void TInstanceManager::AddScriptDef(TScriptDef* pScriptDef) // FUNCTION: SHH 0x1
 		sm_pScriptDefLast = pScriptDef;
 	}
 }
-
 IInstance* TInstanceManager::DuplicateInstance(IInstance* pInstance) { // FUNCTION: SHH 0x10310b30 // Awaiting byte verification of the local scopes. // FUNCTION: SHH360 0x823e78b0
 	IInstance* pDuplicate = CreateInstance(pInstance->GetTypeInfo());
-
 	if (pDuplicate)
 	{
 		int nSize;
@@ -2116,9 +2116,9 @@ template void THashString<TProperty*, 1513>::OnMapUnload();
 template THashString<TScriptDef*, 237>::THashString(bool, int);
 // FUNCTION: SHH 0x1031c630 ??0?$THashString@PAUTProperty@@$0FOJ@@@QAE@_NH@Z // FUNCTION: SHH360 0x823df1b8
 template THashString<TProperty*, 1513>::THashString(bool, int);
-// FUNCTION: SHH 0x1031d350 ?Allocate@?$THashAllocator@PAUTScriptDef@@@@QAEPAU?$THashNode@PAUTScriptDef@@@@XZ // STUB: SHH360 0x823da1a8
+// FUNCTION: SHH 0x1031d350 ?Allocate@?$THashAllocator@PAUTScriptDef@@@@QAEPAU?$THashNode@PAUTScriptDef@@@@XZ // FUNCTION: SHH360 0x823da1a8
 template THashNode<TScriptDef*>* THashAllocator<TScriptDef*>::Allocate();
-// FUNCTION: SHH 0x1031d470 ?Allocate@?$THashAllocator@PAUTProperty@@@@QAEPAU?$THashNode@PAUTProperty@@@@XZ // STUB: SHH360 0x823da238
+// FUNCTION: SHH 0x1031d470 ?Allocate@?$THashAllocator@PAUTProperty@@@@QAEPAU?$THashNode@PAUTProperty@@@@XZ // FUNCTION: SHH360 0x823da238
 template THashNode<TProperty*>* THashAllocator<TProperty*>::Allocate();
 // FUNCTION: SHH 0x1031d5b0 ?PreAllocate@?$THashAllocator@PAUTScriptDef@@@@QAEXH@Z // FUNCTION: SHH360 0x823da2b8
 template void THashAllocator<TScriptDef*>::PreAllocate(int);

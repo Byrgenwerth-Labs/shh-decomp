@@ -1,3 +1,5 @@
+// cwd-x360: SrcSilentHill\GGame_SilentHill
+// include-x360: ..\..
 #include "Slayer\standard\TXMLPropertyFormatter.h"
 // include: c:\slayer\PC
 #include "SHV_CamComNavigationSHV.h"
@@ -20,8 +22,6 @@ static const double DEGREES_TO_RADIANS = (float)(3.14159265358979323846 / 180.0)
 #include "../../Slayer/StdGlobal/StdGlobalParams.h"
 #include "../../SrcCore/GCore/MouseCursor.h"
 static float s_fMousePitchSensitivity = 1400.0f;
-
-
 
 
 
@@ -744,7 +744,7 @@ template void TXMLPropertyTextStreamWriter::XML_ElementList<TCamComNavigationSHV
 // FUNCTION: SHH 0x10d31390 ??$UninitializedCopy@PAUTCameraMode@TCamComNavigationSHV@@PAU12@@opt@@YAXPAUTCameraMode@TCamComNavigationSHV@@00@Z // Awaiting the owning inline or template body. // FUNCTION: SHH360 0x82a7c990
 // FUNCTION: SHH 0x10d31450 ??$MoveOpt@PAUTCameraMode@TCamComNavigationSHV@@PAU12@@detail@opt@@YAXPAUTCameraMode@TCamComNavigationSHV@@00U?$IsPODTag@$0A@@01@@Z // Awaiting the owning inline or template body. // FUNCTION: SHH360 0x82a7c678
 
-// FUNCTION: SHH 0x10d2eb00 static ValidateName
+// FUNCTION: SHH 0x10d2eb00 static ValidateName // FUNCTION: SHH360 0x82a7a9f8 static ValidateName
 
 // FUNCTION: SHH360 0x82a7ab68 ?Length@?$TArray@UTCameraMode@TCamComNavigationSHV@@@@QBAHXZ
 // FUNCTION: SHH360 0x82a7ab70 ?Begin@?$TArray@UTCameraMode@TCamComNavigationSHV@@@@QAAPAUTCameraMode@TCamComNavigationSHV@@XZ

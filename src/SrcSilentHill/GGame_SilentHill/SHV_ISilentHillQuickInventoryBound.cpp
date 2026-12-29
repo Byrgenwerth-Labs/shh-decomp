@@ -1,6 +1,12 @@
+// cwd-x360: SrcSilentHill\GGame_SilentHill
+// include-x360: ..\..
 // include: c:\slayer\PC
 #include <Slayer\standard\TPropertySystem.h>
+#ifdef _XBOX
+#include <SrcCore\GCore\GObjects\InstanceManager.h>
+#else
 #include "SrcCore/GCore/GObjects/InstanceManager.h"
+#endif
 #include "SHV_ISilentHillQuickInventoryBound.h"
 #include "StdDynArray.hpp"
 #include "StdSequenceOptimizers.hpp"
@@ -14,12 +20,6 @@ struct TRTTI;
 #include "TWeaponManager.h"
 #include "IWeapon.h"
 #include "TInstRenderData.h"
-
-
-
-
-
-
 
 
 TQuickInventoryBoundData::TQuickInventoryBoundData() // FUNCTION: SHH 0x10d57740 // FUNCTION: SHH360 0x82a9ad08
@@ -274,11 +274,11 @@ template int TArray<TQuickInventoryBoundData>::Add(TQuickInventoryBoundData cons
 // FUNCTION: SHH 0x10d58460 ??_EISilentHillQuickInventoryBound@@UAEPAXI@Z // FUNCTION: SHH360 0x82a9c6d0
 // FUNCTION: SHH 0x10d584c0 ??1ISilentHillQuickInventoryBound@@UAE@XZ // FUNCTION: SHH360 0x82a9be78
 // FUNCTION: SHH 0x10d5a530 ??_G?$TScriptDefTemplate@UISilentHillQuickInventoryBound@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82a9aa98
-// FUNCTION: SHH 0x10d5a1e0 ?CreateInstance@?$TScriptDefTemplate@UISilentHillQuickInventoryBound@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x82a9a9c0
+// FUNCTION: SHH 0x10d5a1e0 ?CreateInstance@?$TScriptDefTemplate@UISilentHillQuickInventoryBound@@@@UAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82a9a9c0
 template IInstance* TScriptDefTemplate<ISilentHillQuickInventoryBound>::CreateInstance();
 // FUNCTION: SHH 0x10d5a360 ?GetTypeInfo@?$TScriptDefTemplate@UISilentHillQuickInventoryBound@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82a9ad50
 template TTypeInfoPrim TScriptDefTemplate<ISilentHillQuickInventoryBound>::GetTypeInfo();
-// FUNCTION: SHH 0x10d5a390 ?CreateDefaultInstance@?$TScriptDefTemplate@UISilentHillQuickInventoryBound@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82a9bf90
+// FUNCTION: SHH 0x10d5a390 ?CreateDefaultInstance@?$TScriptDefTemplate@UISilentHillQuickInventoryBound@@@@MAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82a9bf90
 template IInstance* TScriptDefTemplate<ISilentHillQuickInventoryBound>::CreateDefaultInstance();
 
 // Compiler-generated in this object:

@@ -230,7 +230,7 @@ struct TRumble
 protected:
 	INPUT_DEVICE m_device;
 	unsigned char m_bDevID;
-	unsigned char m_stream; // The PC build stores the input stream in a byte.
+	TInputStreamId m_stream;
 	float m_rForce;
 	float m_rMag;
 	float m_rMotor1;
@@ -252,7 +252,7 @@ public:
 
 	TRumble();
 	float GetForce() { return (m_rForce); }
-	unsigned char GetStream() { return m_stream; }
+	TInputStreamId GetStream() { return m_stream; } // FUNCTION: SHH360 0x82256708
 	virtual bool Tick();
 	virtual void Init();
 	virtual void Play();
@@ -260,8 +260,12 @@ public:
 	virtual void ComputeForce() = 0;
 };
 
-inline TRumble::TRumble() // FUNCTION: SHH 0x10114000 // Verify PC member initializers and constructor emission. // STUB: SHH360 0x82256660
+inline TRumble::TRumble() // FUNCTION: SHH 0x10114000 // Verify PC member initializers and constructor emission. // FUNCTION: SHH360 0x82256660
+#ifdef _XBOX
+	: m_device(INPUT_DEVICE_INVALID), m_stream(INPUT_STREAM_INVALID),
+#else
 	: m_device(INPUT_DEVICE_COUNT), m_stream(INPUT_STREAM_COUNT),
+#endif
 	  m_rForce(0.0f), m_rMag(0.0f), m_rMotor1(0.0f), m_rMotor2(0.0f),
 	  m_ulAttackStep(0), m_ulFadeStep(0), m_rMagnitude(0.0f), m_rPan(0.0f),
 	  m_ulDuration(0), m_ulSamplePeriod(1), m_rAttackLevel(0.0f), m_ulAttackTime(0),
@@ -418,8 +422,8 @@ public:
 	void IgnoreCommandUntilRelease(unsigned char stream, unsigned char command, bool ignore); // commandmanager.cpp:955
 	void SetRumbleDirect(unsigned char stream, float motor1, float motor2); // commandmanager.cpp:1233
 	void TickRumble(); // commandmanager.cpp:1241
-	bool PlayRumble(unsigned char stream, TRumble* pRumble); // commandmanager.cpp:1021
-	bool StopRumble(unsigned char stream, const char* pName); // commandmanager.cpp:1057
+	bool PlayRumble(TInputStreamId stream, TRumble* pRumble); // commandmanager.cpp:1021
+	bool StopRumble(TInputStreamId stream, const char* pName); // commandmanager.cpp:1057
 	bool LoopRumble(unsigned char, TRumble*);
 	void StopAllRumble(); // commandmanager.cpp:1072
 	bool StringToInputDevice(unsigned char* pid, const char* pszBuf); // commandmanager.cpp:2107

@@ -431,9 +431,9 @@ void IGroundFogControl::UnTrigger() // FUNCTION: SHH 0x1029dc60 // FUNCTION: SHH
 // FUNCTION: SHH 0x1029eed0 ??_E?$TScriptDefTemplate@UIGroundFogControl@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82380e38
 
 // FUNCTION: SHH 0x1029e450 ?GetMesh@TRndModel@@QBEPAUTRndMeshStatic@@G@Z // FUNCTION: SHH360 0x82380b18
-// FUNCTION: SHH 0x1029e960 ??D?$TResource@UTRndModel@@@@QAEAAUTRndModel@@XZ // STUB: SHH360 0x82381128
+// FUNCTION: SHH 0x1029e960 ??D?$TResource@UTRndModel@@@@QAEAAUTRndModel@@XZ // FUNCTION: SHH360 0x82381128
 template TRndModel& TResource<TRndModel>::operator*();
-// FUNCTION: SHH 0x1029ea10 ??D?$TResource@UTRndWorld@@@@QAEAAUTRndWorld@@XZ // STUB: SHH360 0x823811a8
+// FUNCTION: SHH 0x1029ea10 ??D?$TResource@UTRndWorld@@@@QAEAAUTRndWorld@@XZ // FUNCTION: SHH360 0x823811a8
 struct TRndWorld;
 template TRndWorld& TResource<TRndWorld>::operator*();
 // FUNCTION: SHH 0x1029eac0 ??$Prop_AddInstPtr@UIMesh@@@TScriptDef@@QAEPAUTProperty@@PBDAAU?$IInstancePtr@UIMesh@@@@G@Z // FUNCTION: SHH360 0x82381d48

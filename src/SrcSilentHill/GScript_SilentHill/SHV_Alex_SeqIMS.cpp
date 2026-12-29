@@ -1,29 +1,29 @@
+// cwd-x360: SrcSilentHill\GScript_SilentHill
+// include-x360: ..\..
+#ifdef _XBOX
+#include <SrcCore\GCore\GObjects\ICameraAnim.h>
+#else
+#include "ICameraAnim.h"
+#endif
 // SHV_Alex_SeqIMS.cpp
 // flags: /D GCORE_IMPORT
 // include: c:\slayer\PC\SrcCore\GCore\GObjects
 #include "SHV_AlexCharacter.h"
 #include "AutoGenCharSeq.h"
-#include "ICameraAnim.h"
 static bool s_bGurneyEnter = true; static bool s_bGurneyPrompt = true;
 static bool s_bChairEnter = true; static bool s_bChairPrompt = true;
-
 short sq_idx_Gurney_Struggle_Pre_Idle;
 SCRIPT_SEQUENCE(seq_Gurney_Struggle_Pre_Idle, char_script_Alex, "Gurney_Struggle_Pre_Idle", sq_idx_Gurney_Struggle_Pre_Idle) // FUNCTION: SHH 0x10bc9300 // FUNCTION: SHH360 0x82e8d7e8
-
 SCRIPT_SEQUENCE_INIT(seq_Gurney_Struggle_Pre_Idle) // FUNCTION: SHH 0x10bc9350 // FUNCTION: SHH360 0x82e8bfb0
 	m_defaultCategory.Set(_sqcat_looped);
 	m_defaultCategory.Set(_sqcat_suspended);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 	m_animName = "ims_alx_gurney_struggle_idle";
-
 SCRIPT_SEQUENCE_EVENTS(seq_Gurney_Struggle_Pre_Idle) // FUNCTION: SHH 0x10bc9390 // FUNCTION: SHH360 0x82e8bfe8
 	SCRIPT_SEQUENCE_EVENT(seq_Gurney_Struggle_Pre_Idle, char_script_Alex, TDummyCondition condition, ) // FUNCTION: SHH 0x10bc9430 // FUNCTION: SHH360 0x82e8a720
 	SCRIPT_SEQUENCE_EVENT(seq_Gurney_Struggle_Pre_Idle, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Flashlight_Enable(false);) // FUNCTION: SHH 0x10bc9450 // FUNCTION: SHH360 0x82e8a728
-
-
 	SCRIPT_SEQUENCE_EVENT(seq_Gurney_Struggle_Pre_Idle, char_script_Alex, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10bc9470 // FUNCTION: SHH360 0x82e8a738
 SCRIPT_SEQUENCE_TICK(seq_Gurney_Struggle_Pre_Idle, char_script_Alex) // FUNCTION: SHH 0x10bc9490 // FUNCTION: SHH360 0x82e8a740
-
 SCRIPT_SEQUENCE_INSTANCE(seq_Gurney_Struggle_Pre_Idle)
 #include "../../SrcCore/GCore/MouseCursor.h"
 #include "../../Slayer/StdGlobal/StdGlobalParams.h"
@@ -43,7 +43,7 @@ SCRIPT_SEQUENCE_INIT(seq_Gurney_Struggle_Idle) // FUNCTION: SHH 0x10bc9510 // FU
 
 SCRIPT_SEQUENCE_EVENTS(seq_Gurney_Struggle_Idle) // FUNCTION: SHH 0x10bc9550 // FUNCTION: SHH360 0x82e8cdc0
 	SCRIPT_SEQUENCE_EVENT(seq_Gurney_Struggle_Idle, char_script_Alex, TDummyCondition condition, ) // FUNCTION: SHH 0x10bc9610 // FUNCTION: SHH360 0x82e8a748
-	SCRIPT_SEQUENCE_EVENT(seq_Gurney_Struggle_Idle, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::Enter), if (s_bGurneyEnter) { c.FV.PlayerInputBlocked = true; c.tTimeInIMSTimer = 0; s_bGurneyEnter = false; } if (c.Player_Controlled() && c.GetID() == c.GetPlayerID()) { TAnimatedCameraPotentialPathSet pathSet(c.CAM_IMS_ALX_Gurney_Struggle_Idle); pathSet.AddPotentialPath(TAnimatedCameraPotentialPath(1, 0, 0.0f, 0.0f, false, ITP_LINEAR)); pathSet.GetPotentialPath(0).SetCheckCollision(false); c.AnimCam_Play(pathSet); c.AnimCam_SetLooping(true); } c.IMS_SetInterruptionMode(1);) // FUNCTION: SHH 0x10bc9630 // STUB: SHH360 0x82e8c0e0
+	SCRIPT_SEQUENCE_EVENT(seq_Gurney_Struggle_Idle, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::Enter), if (s_bGurneyEnter) { c.FV.PlayerInputBlocked = true; c.tTimeInIMSTimer = 0; s_bGurneyEnter = false; } if (c.Player_Controlled() && c.GetID() == c.GetPlayerID()) { TAnimatedCameraPotentialPathSet pathSet(c.CAM_IMS_ALX_Gurney_Struggle_Idle); pathSet.AddPotentialPath(TAnimatedCameraPotentialPath(1, 0, 0.0f, 0.0f, false, ITP_LINEAR)); pathSet.GetPotentialPath(0).SetCheckCollision(false); c.AnimCam_Play(pathSet); c.AnimCam_SetLooping(true); } c.IMS_SetInterruptionMode(1);) // FUNCTION: SHH 0x10bc9630 // FUNCTION: SHH360 0x82e8c0e0
 
 
 
@@ -97,7 +97,7 @@ SCRIPT_SEQUENCE_INIT(seq_Gurney_Struggle) // FUNCTION: SHH 0x10bc99d0 // FUNCTIO
 
 SCRIPT_SEQUENCE_EVENTS(seq_Gurney_Struggle) // FUNCTION: SHH 0x10bc9a00 // FUNCTION: SHH360 0x82e8ce98
 	SCRIPT_SEQUENCE_EVENT(seq_Gurney_Struggle, char_script_Alex, TDummyCondition condition, ) // FUNCTION: SHH 0x10bc9ac0 // FUNCTION: SHH360 0x82e8a848
-	SCRIPT_SEQUENCE_EVENT(seq_Gurney_Struggle, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::Enter), if (c.Player_Controlled() && c.GetID() == c.GetPlayerID()) { TAnimatedCameraPotentialPathSet pathSet(c.CAM_IMS_ALX_Gurney_Struggle); pathSet.AddPotentialPath(TAnimatedCameraPotentialPath(1, 0, 0.0f, 0.0f, false, ITP_LINEAR)); pathSet.GetPotentialPath(0).SetCheckCollision(false); c.AnimCam_Play(pathSet); c.AnimCam_SetLooping(true); }) // FUNCTION: SHH 0x10bc9ae0 // STUB: SHH360 0x82e8c210
+	SCRIPT_SEQUENCE_EVENT(seq_Gurney_Struggle, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::Enter), if (c.Player_Controlled() && c.GetID() == c.GetPlayerID()) { TAnimatedCameraPotentialPathSet pathSet(c.CAM_IMS_ALX_Gurney_Struggle); pathSet.AddPotentialPath(TAnimatedCameraPotentialPath(1, 0, 0.0f, 0.0f, false, ITP_LINEAR)); pathSet.GetPotentialPath(0).SetCheckCollision(false); c.AnimCam_Play(pathSet); c.AnimCam_SetLooping(true); }) // FUNCTION: SHH 0x10bc9ae0 // FUNCTION: SHH360 0x82e8c210
 
 
 
@@ -129,7 +129,7 @@ SCRIPT_SEQUENCE_INIT(seq_Gurney_Struggle_Success) // FUNCTION: SHH 0x10bc9db0 //
 
 SCRIPT_SEQUENCE_EVENTS(seq_Gurney_Struggle_Success) // FUNCTION: SHH 0x10bc9de0 // FUNCTION: SHH360 0x82e8cf70
 	SCRIPT_SEQUENCE_EVENT(seq_Gurney_Struggle_Success, char_script_Alex, TDummyCondition condition, ) // FUNCTION: SHH 0x10bc9ec0 // FUNCTION: SHH360 0x82e8a8f8
-	SCRIPT_SEQUENCE_EVENT(seq_Gurney_Struggle_Success, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Hud_UntriggerStrugglePrompt(); if (c.Player_Controlled() && c.GetID() == c.GetPlayerID()) { TAnimatedCameraPotentialPathSet pathSet(c.CAM_IMS_ALX_Gurney_Struggle_Success); pathSet.AddPotentialPath(TAnimatedCameraPotentialPath(1, 0, 0.0f, 0.0f, false, ITP_LINEAR)); pathSet.GetPotentialPath(0).SetCheckCollision(false); c.AnimCam_Play(pathSet); c.AnimCam_SetLooping(true); }) // FUNCTION: SHH 0x10bc9ee0 // STUB: SHH360 0x82e8c320
+	SCRIPT_SEQUENCE_EVENT(seq_Gurney_Struggle_Success, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Hud_UntriggerStrugglePrompt(); if (c.Player_Controlled() && c.GetID() == c.GetPlayerID()) { TAnimatedCameraPotentialPathSet pathSet(c.CAM_IMS_ALX_Gurney_Struggle_Success); pathSet.AddPotentialPath(TAnimatedCameraPotentialPath(1, 0, 0.0f, 0.0f, false, ITP_LINEAR)); pathSet.GetPotentialPath(0).SetCheckCollision(false); c.AnimCam_Play(pathSet); c.AnimCam_SetLooping(true); }) // FUNCTION: SHH 0x10bc9ee0 // FUNCTION: SHH360 0x82e8c320
 
 
 

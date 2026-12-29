@@ -537,3 +537,8 @@ template IInvestigationFocusPoint* rtti_cast<IInvestigationFocusPoint>(TRTTI*);
 // FUNCTION: SHH360 0x82b56420 ?Reserve@?$TArray@UTMXLFocusPointBlock@@@@QAAXH@Z
 // FUNCTION: SHH360 0x82b566d0 ?AddAndGet@?$TArray@UTMXLFocusPointBlock@@@@QAAAAUTMXLFocusPointBlock@@ABU2@@Z
 // FUNCTION: SHH360 0x82b51e50 ?CheckName@TXMLFocusPointref@@QBA_NABU1@@Z
+// FUNCTION: SHH360 0x82b51ac8 ?End@?$TArray@UTXMLFocusPointref@@@@QAAPAUTXMLFocusPointref@@XZ
+// FUNCTION: SHH360 0x82b51d68 ??$placement_new@UTXMLFocusPointref@@U1@@@YAPAUTXMLFocusPointref@@PAXABU0@@Z
+// FUNCTION: SHH360 0x82b52210 ??$DestroyOpt@PAUTXMLFocusPointref@@@detail@opt@@YAXPAUTXMLFocusPointref@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82b52310 ??$UninitializedCopyOpt@PAUTXMLFocusPointref@@PAU1@@detail@opt@@YAXPAUTXMLFocusPointref@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82b55fa8 ??$XML_ElementList@UTXMLFocusPointref@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTXMLFocusPointref@@@@H@Z

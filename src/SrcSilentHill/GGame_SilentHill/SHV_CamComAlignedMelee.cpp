@@ -1,3 +1,8 @@
+// cwd-x360: SrcSilentHill\GGame_SilentHill
+// include-x360: ..\..
+#ifdef _XBOX
+#include <Slayer\standard\TXMLPropertyFormatter.h>
+#endif
 // include: c:\slayer\PC\Slayer\standard
 #include <TXMLPropertyFormatter.h>
 #include "SHV_CamComAlignedMelee.h"
@@ -17,11 +22,6 @@
 #include "StdRTTI.h"
 #include "../../SrcCore/GCore/GObjects/ICameraControl.h"
 #include <limits.h>
-
-
-
-
-
 
 
 
@@ -270,7 +270,7 @@ struct TRTTI;
 // FUNCTION: SHH 0x10cfb110 ??$rtti_cast@UTCamComInterpPosOverride@@@@YAPAUTCamComInterpPosOverride@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x82a57948
 template TCamComInterpPosOverride* rtti_cast<TCamComInterpPosOverride>(TRTTI*);
 
-// FUNCTION: SHH 0x10cfa660 static ValidateName
+// FUNCTION: SHH 0x10cfa660 static ValidateName // FUNCTION: SHH360 0x82a57528 static ValidateName
 
 // FUNCTION: SHH360 0x82a575f8 ?GetRTTIName@TCamComInterpPosOverride@@SAPBDXZ
 // FUNCTION: SHH360 0x82a57618 ?GetRTTIName@TCamComAlignedMelee@@SAPBDXZ

@@ -1,17 +1,17 @@
+// cwd-x360: SrcCore\GCore
+// include-x360: ..\..
+#ifdef _XBOX
+#include <Slayer\standard\TXMLPropertyFormatter.h>
+#endif
 #include "VariableDefinition.h"
 #include "TXMLPropertyFormatter.hpp"
 #include "StdAssert.h"
 #include "StdMem_Helper.h"
-
 // GLOBAL: SHH 0x118e3c20
 const char* s_varTypeNames[] =
 {
 	"Bool", "Int", "Float", "String", "InstanceID", "InstancePtr"
 };
-
-
-
-
 
 
 
@@ -164,3 +164,4 @@ template bool TXMLPropertyTextStreamReader::XML_Attr<int>(TXMLPropertyFormatter&
 // FUNCTION: SHH360 0x82347548 ??$DeserializeAttribute@H@TXMLPropNodeLink@@QBA_NPBDAAH@Z
 // FUNCTION: SHH360 0x82347820 ??$XML_Attr@M@TXMLPropertyTextStreamWriter@@QAA_NAAUTXMLPropertyFormatter@@PBDAAM@Z
 // FUNCTION: SHH360 0x82347878 ??$XML_Attr@H@TXMLPropertyTextStreamWriter@@QAA_NAAUTXMLPropertyFormatter@@PBDAAH@Z
+// FUNCTION: SHH360 0x82347100 static ValidateName

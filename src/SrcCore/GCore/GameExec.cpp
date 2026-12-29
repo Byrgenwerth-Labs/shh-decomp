@@ -1,3 +1,9 @@
+// cwd-x360: SrcCore\GCore
+// include-x360: ..
+// include-x360: ..\..
+#ifdef _XBOX
+#include <Slayer\standard\TXMLPropertyFormatter.h>
+#endif
 // flags-x360: /D RND_EXTERNAL
 // flags: /D RND_EXTERNAL
 #include "StdDynArray.hpp"
@@ -63,7 +69,11 @@
 #include "../../Slayer/Engine/eGraphics/Components/rndWeatherMgr.h"
 #include "TGameFacialAnimation.h"
 #include "../../Slayer/StdGlobal/StdGlobalMovieSubtitles.h"
+#ifdef _XBOX
+#include "GHavokPhysics\HavokPhysicsManager.h"
+#else
 #include "SrcCore/GHavokPhysics/HavokPhysicsManager.h"
+#endif
 TGame* gGame; // GLOBAL: SHH 0x11a90b24
 #include "GameNetDebug.h"
 #include "GameUI.h"
@@ -103,16 +113,6 @@ static inline TEInterface* IEngine()
 #include "StdGlobalShell.h"
 TProfileSystem profileInfo;
 void (*TGame::EngineWarning)(TWarningCategory, const char*);
-
-
-
-
-
-
-
-
-
-
 
 
 
@@ -1401,7 +1401,7 @@ bool TGame::ReloadMap(TString& outputMessage, bool log) // FUNCTION: SHH 0x101c0
 	return false;
 }
 
-void TGame::DoMapUnload(const TString& newMapName) // FUNCTION: SHH 0x101c03e0 // STUB: SHH360 0x822f4e88 // TPhysicsManager::Instance embeds a relative HavokPhysicsManager.h path in the prototype.
+void TGame::DoMapUnload(const TString& newMapName) // FUNCTION: SHH 0x101c03e0 // FUNCTION: SHH360 0x822f4e88
 {
 	IStandard->base.pIF->pRes->SetGameReinitializing(true);
 
@@ -6395,7 +6395,7 @@ template bool TResource<TRndModel>::IsResourceValid() const;
 // FUNCTION: SHH360 0x822da2c0 ??1TConsoleDebugDisplayGOAP@@UAA@XZ
 // FUNCTION: SHH360 0x822da2d0 ??0TConsoleDebugDisplayStreaming@@QAA@XZ
 // FUNCTION: SHH360 0x822da318 ??1TConsoleDebugDisplayStreaming@@UAA@XZ
-// STUB: SHH360 0x822da328 ?Instance@TPhysicsManager@physics@@SAPAU12@XZ
+// FUNCTION: SHH360 0x822da328 ?Instance@TPhysicsManager@physics@@SAPAU12@XZ
 // FUNCTION: SHH360 0x822da3e0 ?LoadingScreen_IsGameLoading@ILoadingScreenManager@_UI@@SA_NXZ
 // FUNCTION: SHH360 0x822da3f0 ?GetInstanceCounter@TScriptBindSystem@@QAAPAUTScriptBindInstanceCounter@@XZ
 // FUNCTION: SHH360 0x822da5e0 ??_GTDialogueEngine@@QAAPAXI@Z
@@ -6723,3 +6723,4 @@ template bool TResource<TRndModel>::IsResourceValid() const;
 // FUNCTION: SHH360 0x822e2678 ??_GTConsoleDebugDisplayCreateFile@@UAAPAXI@Z
 
 // FUNCTION: SHH360 0x832dddb8 static ??__F__s_statName@?EC@??Render@TGame@@QAAX_N0M@Z@YAXXZ
+// FUNCTION: SHH360 0x822d9958 static ValidateName

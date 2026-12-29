@@ -28,7 +28,7 @@ void scripting::TScriptCharacter::Health_SetCritical(float critical) // FUNCTION
 	m_owner->m_fCriticalHealth = critical;
 }
 
-bool scripting::TScriptCharacter::Health_Critical() // FUNCTION: SHH 0x105bbeb0 // STUB: SHH360 0x825a19d8
+bool scripting::TScriptCharacter::Health_Critical() // FUNCTION: SHH 0x105bbeb0 // FUNCTION: SHH360 0x825a19d8
 {
 	return m_owner->Health_Critical();
 }
@@ -46,7 +46,7 @@ bool scripting::TScriptCharacter::Target_IsDeathInitiated() // FUNCTION: SHH 0x1
 	return pTarget->IsDeathInitiated();
 }
 
-bool scripting::TScriptCharacter::Target_Health_Critical() // FUNCTION: SHH 0x105bbf70 // STUB: SHH360 0x825a1d40
+bool scripting::TScriptCharacter::Target_Health_Critical() // FUNCTION: SHH 0x105bbf70 // FUNCTION: SHH360 0x825a1d40
 {
 	ICharacter* pTarget = rtti_cast<ICharacter>(TGO::GetObject(m_scriptData->m_pTargetFinder->GetTarget(), false));
 	if (!pTarget)

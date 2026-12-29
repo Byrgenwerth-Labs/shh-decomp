@@ -1,3 +1,5 @@
+// cwd-x360: SrcCore\GCore
+// include-x360: ..\..
 #include <RndCamera.hpp>
 #include <Slayer\standard\TXMLPropertyFormatter.h>
 #include "XMLSpecialFXManager.h"
@@ -18,11 +20,9 @@ INSTANCE_IMPLEMENT(TXMLSpecialFXManager, IObject) // FUNCTION: SHH 0x10818060 //
 // include: c:\slayer\pc\slayer\engine\egraphics\scene
 XMLSpecialFXType GetEffectEnumeration(const char* pEffectTypeName) // FUNCTION: SHH 0x108180e0 // FUNCTION: SHH360 0x82746cf0
 {
-
 	for (int i = XML_SFX_FIRST; i < XML_SFX_COUNT; ++i)
 		if (StrICmp(pEffectTypeName, s_effectNames[i]) == 0)
 			return static_cast<XMLSpecialFXType>(i);
-
 	return XML_SFX_NONE;
 }
 // include: c:\slayer\PC
@@ -620,7 +620,7 @@ template TTypeInfoPrim TScriptDefTemplate<TXMLSpecialFXManager>::GetTypeInfo();
 // FUNCTION: SHH 0x108269a0 ?CreateDefaultInstance@?$TScriptDefTemplate@UTXMLSpecialFXManager@@@@MAEPAUIInstance@@XZ // FUNCTION: SHH360 0x827583d0
 template IInstance* TScriptDefTemplate<TXMLSpecialFXManager>::CreateDefaultInstance();
 // FUNCTION: SHH 0x10826b40 // FUNCTION: SHH360 0x827473e8
-// FUNCTION: SHH 0x10819fb0 static ValidateName
+// FUNCTION: SHH 0x10819fb0 static ValidateName // FUNCTION: SHH360 0x82743518 static ValidateName
 // FUNCTION: SHH 0x1081ab40 ??1TDepthOfFieldFX@@UAE@XZ // FUNCTION: SHH360 0x82745298
 // FUNCTION: SHH 0x1081ac80 ??_GTXMLSpecialFXManager@@UAEPAXI@Z // STUB: SHH360 0x82759db0
 // FUNCTION: SHH 0x1081ad20 ?Init@?$TPersistentData@UTXMLStateManager@@@@SA_NXZ // FUNCTION: SHH360 0x82756d50

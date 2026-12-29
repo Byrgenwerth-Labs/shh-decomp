@@ -1,10 +1,11 @@
+// cwd-x360: SrcCore\GCore
+// include-x360: ..\..
 // include: c:\slayer\PC
 #include <Slayer\standard\TPropertySystem.h>
 #include "INavMeshSwitch.h"
 #include "GObjects/InstanceManager.h"
 #include "GObjects/GO.h"
 #include <StdDynArray.hpp>
-
 static const char* s_szFlagOps[3] =
 {
 	"Set",
@@ -19,7 +20,6 @@ static const char* s_szFlagOps[3] =
 #include "../../Slayer/Tools/HavokTools/GNavMesh/nm_area.h"
 #include "../../Slayer/Tools/HavokTools/GNavMesh/nm_face.h"
 INSTANCE_IMPLEMENT(INavMeshSwitch, IAIHintRegion) // FUNCTION: SHH 0x106c5580 // FUNCTION: SHH 0x106c5590 // FUNCTION: SHH 0x106c55a0 // FUNCTION: SHH 0x106c55b0 // FUNCTION: SHH 0x106c55c0 // FUNCTION: SHH360 0x8265a2d0 // FUNCTION: SHH360 0x8265a2e0 // FUNCTION: SHH360 0x8265a2f0 // FUNCTION: SHH360 0x8265a2f8 // FUNCTION: SHH360 0x8265a308
-
 static TIDString idsNone = TIDStringLiteral("[None]");
 static TIDString idsEnabled = TIDStringLiteral("[Enabled]");
 #include <Slayer\standard\StdBitField.h>
@@ -185,7 +185,7 @@ void INavMeshSwitch::Prop_Serialize() // FUNCTION: SHH 0x106c5bf0 // FUNCTION: S
 
 
 
-void INavMeshSwitch::ApplySwitchEvents(bool bTriggered) // FUNCTION: SHH 0x106c5ca0 // STUB: SHH360 0x8265a750
+void INavMeshSwitch::ApplySwitchEvents(bool bTriggered) // FUNCTION: SHH 0x106c5ca0 // FUNCTION: SHH360 0x8265a750
 {
 
 	TNavMeshSwitchEvent* itEvent;
@@ -498,7 +498,7 @@ template TTypeInfoPrim TScriptDefTemplate<INavMeshSwitch>::GetTypeInfo();
 // FUNCTION: SHH 0x106c8ac0 ?CreateDefaultInstance@?$TScriptDefTemplate@UINavMeshSwitch@@@@MAEPAUIInstance@@XZ // FUNCTION: SHH360 0x8265b898
 template IInstance* TScriptDefTemplate<INavMeshSwitch>::CreateDefaultInstance();
 // FUNCTION: SHH 0x106c8c60 ??_G?$TScriptDefTemplate@UINavMeshSwitch@@@@UAEPAXI@Z // FUNCTION: SHH360 0x8265a4e8
-// FUNCTION: SHH 0x106c69c0 ?Unset@?@@@@QAEXI@Z // STUB: SHH360 0x8265a358
+// FUNCTION: SHH 0x106c69c0 ?Unset@?@@@@QAEXI@Z // FUNCTION: SHH360 0x8265a358
 
 // Inline and compiler-generated functions emitted in this object.
 // FUNCTION: SHH360 0x8265a1d0 ??0TFaceNode_FloodFill_FaceInAIRegion@@QAA@PAX@Z

@@ -1,5 +1,11 @@
-#include "SHV_ITriggerLookAt.h"
+// cwd-x360: SrcSilentHill\GGame_SilentHill
+// include-x360: ..\..
+#ifdef _XBOX
+#include <SrcCore\GCore\GObjects\InstanceManager.h>
+#else
 #include "InstanceManager.h"
+#endif
+#include "SHV_ITriggerLookAt.h"
 // include: c:\slayer\PC\SrcCore\GCore\GObjects
 #include <limits.h>
 #include "TProperty.h"
@@ -12,20 +18,14 @@
 #include "StdMem_Helper.h"
 #include "StdAssert.h"
 INSTANCE_IMPLEMENT(ITriggerLookAt, IBound) // FUNCTION: SHH 0x10e39550 // FUNCTION: SHH 0x10e39560 // FUNCTION: SHH 0x10e39570 // FUNCTION: SHH 0x10e39580 // FUNCTION: SHH 0x10e39590 // FUNCTION: SHH360 0x82b33f00 // FUNCTION: SHH360 0x82b33f10 // FUNCTION: SHH360 0x82b33f20 // FUNCTION: SHH360 0x82b33f28 // FUNCTION: SHH360 0x82b33f38
-
-
-
 ITriggerLookAt::ITriggerLookAt() : m_fFOV(115.0f), m_fDelayBeforeLook(0.0f), m_fLookDuration(-1.0f), m_bTrackGhosted(false), m_bMustHaveLineOfSight(true), m_nPriority(0), m_pLookAtObject(0), m_pBlurObject(0) // FUNCTION: SHH 0x10e395d0 // FUNCTION: SHH360 0x82b344f0
 {
 }
-
 void ITriggerLookAt::Prop_Serialize() // FUNCTION: SHH 0x10e39680 // FUNCTION: SHH360 0x82b35528
 {
 	Parent::Prop_Serialize();
-
 	TScriptDef* pScriptDef = GetClassScriptDef();
 	TProperty* pProp;
-
 	pProp = pScriptDef->Prop_AddFlt("Char FOV", m_fFOV, 0, -1.0e38f, 1.0e38f);
 	pProp->nSlayEdPropType = 2;
 	pProp->SetHelpText("Angle from character forward to object.  Outside of this angle the character will not look at this trigger.");
@@ -282,12 +282,12 @@ const char* ICharHeadTracker::SlayEd_QueryDrawSpriteID() // FUNCTION: SHH 0x10e3
 // FUNCTION: SHH 0x10e3b430 ??_GICharHeadTracker@@UAEPAXI@Z // FUNCTION: SHH360 0x82b34e70
 // FUNCTION: SHH 0x10e3b7c0 ??_G?$TScriptDefTemplate@UITriggerLookAt@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82b34258
 // FUNCTION: SHH 0x10e3bb60 ??_E?$TScriptDefTemplate@UICharHeadTracker@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82b342a8
-// FUNCTION: SHH 0x10e3b470 ?CreateInstance@?$TScriptDefTemplate@UITriggerLookAt@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x82b34050
+// FUNCTION: SHH 0x10e3b470 ?CreateInstance@?$TScriptDefTemplate@UITriggerLookAt@@@@UAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82b34050
 // FUNCTION: SHH 0x10e3b5f0 ?GetTypeInfo@?$TScriptDefTemplate@UITriggerLookAt@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82b34818
-// FUNCTION: SHH 0x10e3b620 ?CreateDefaultInstance@?$TScriptDefTemplate@UITriggerLookAt@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82b34850
-// FUNCTION: SHH 0x10e3b810 ?CreateInstance@?$TScriptDefTemplate@UICharHeadTracker@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x82b34180
+// FUNCTION: SHH 0x10e3b620 ?CreateDefaultInstance@?$TScriptDefTemplate@UITriggerLookAt@@@@MAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82b34850
+// FUNCTION: SHH 0x10e3b810 ?CreateInstance@?$TScriptDefTemplate@UICharHeadTracker@@@@UAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82b34180
 // FUNCTION: SHH 0x10e3b990 ?GetTypeInfo@?$TScriptDefTemplate@UICharHeadTracker@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82b34948
-// FUNCTION: SHH 0x10e3b9c0 ?CreateDefaultInstance@?$TScriptDefTemplate@UICharHeadTracker@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82b34980
+// FUNCTION: SHH 0x10e3b9c0 ?CreateDefaultInstance@?$TScriptDefTemplate@UICharHeadTracker@@@@MAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82b34980
 
 // FUNCTION: SHH360 0x82b33e60 ??0TInstRenderDataFOV@@QAA@MMM@Z
 // FUNCTION: SHH360 0x82b33ed0 ?GetRTTIName@TInstRenderDataFOV@@SAPBDXZ

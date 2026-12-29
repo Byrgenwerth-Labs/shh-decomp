@@ -1,3 +1,5 @@
+// cwd-x360: SrcSilentHill\GGame_SilentHill
+// include-x360: ..\..
 #include <Slayer\standard\TXMLPropertyFormatter.h>
 #include "SHV_CamComAim.h"
 #include "StdDynArray.hpp"
@@ -15,8 +17,6 @@
 #include <limits.h>
 // include: c:\slayer\PC
 #include "GCoreReal.h"
-
-
 
 
 
@@ -1307,7 +1307,7 @@ template void TXMLPropertyTextStreamWriter::XML_ElementList<TCamComAim::TSHVCamC
 // FUNCTION: SHH 0x10cf85d0 ??$MoveOpt@PAUTSHVCamComAimPath@TCamComAim@@PAU12@@detail@opt@@YAXPAUTSHVCamComAimPath@TCamComAim@@00U?$IsPODTag@$0A@@01@@Z // Awaiting the owning inline or template body. // FUNCTION: SHH360 0x82a55640
 // FUNCTION: SHH 0x10cf86c0 ??$MoveOpt@PAUTSHVCamComAimWaypoint@TCamComAim@@PAU12@@detail@opt@@YAXPAUTSHVCamComAimWaypoint@TCamComAim@@00U?$IsPODTag@$0A@@01@@Z // Awaiting the owning inline or template body. // FUNCTION: SHH360 0x82a52b28
 
-// FUNCTION: SHH 0x10cf2bd0 static ValidateName
+// FUNCTION: SHH 0x10cf2bd0 static ValidateName // FUNCTION: SHH360 0x82a50c98 static ValidateName
 
 // FUNCTION: SHH360 0x82a50d68 ??1TCameraInterpPRF@@QAA@XZ
 // FUNCTION: SHH360 0x82a50d70 ?Tick@TCameraInterpPRF@@QAAXM@Z

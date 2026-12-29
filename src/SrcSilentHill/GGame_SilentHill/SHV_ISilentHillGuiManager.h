@@ -26,7 +26,11 @@ struct ISilentHillUIManager : public _UI::IUIManager
 	virtual void Singleton_OnMapEvent(const char* szMapName, IObject::EMapEvent eEvent, unsigned int flags);
 	virtual _UI::TUIController* ConstructCustomControllers(TXMLPropertyFormatter& f, const char* name, _UI::TUIController* pParent, _UI::TUIScreen* pScreen, bool bSerialize);
 	virtual _UI::TUIScreenItem* ConstructCustomScreenItems(TXMLPropertyFormatter& f, const char* name, _UI::TUIScreenItem* pParent, _UI::TUIScreen* pScreen, bool bSerialize);
+#ifdef _XBOX
+	virtual void TriggerTip(TIDString, float, bool, COMMAND);
+#else
 	virtual void TriggerTip(TIDString, float, bool, unsigned char);
+#endif
 	virtual bool UntriggerTip(TIDString);
 	virtual void TriggerText(TIDString);
 	virtual void UntriggerText(TIDString);

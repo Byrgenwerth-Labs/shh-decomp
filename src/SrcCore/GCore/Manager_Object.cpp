@@ -1,6 +1,12 @@
+// cwd-x360: SrcCore\GCore
+// include-x360: ..\..
+#ifdef _XBOX
+#include <Slayer\standard\StdHashString.h>
+#else
+#include "Slayer/standard/StdHashString.h"
+#endif
 #include "StdDynArray.hpp"
 #include "StdContainerManager.h"
-#include "Slayer/standard/StdHashString.h"
 #include "IObject.h"
 #include "StdHash.h"
 #include "GWatchState.h"
@@ -35,7 +41,6 @@ static inline TEInterface* IEngine() { return IStandard->base.pIF; }
 #include <HavokPhysicsManager.h>
 #include "../../Slayer/StdGlobal/EGlobalConsoleInterface.h"
 #include "../../Slayer/StdGlobal/StdGlobalParams.h"
-
 #include <stdio.h>
 #include "GObjects/ISectorInfo.h"
 #include "../../Slayer/Engine/eGraphics/Helpers/RndFont.h"
@@ -45,11 +50,6 @@ static inline TEInterface* IEngine() { return IStandard->base.pIF; }
 #include "../../Slayer/Engine/eGraphics/material/RndTexture.h"
 #include "../../Slayer/Engine/eGraphics/Scene/RndScene.h"
 #include "../../Slayer/Engine/eGraphics/Helpers/Rnd2DPrim.h"
-
-
-
-
-
 
 
 
@@ -2783,7 +2783,7 @@ template void T_TriSortList<IObject>::OnHeapReset();
 template void T_TriSortList<IObject>::Add(IObject*);
 template bool T_TriSortList<IObject>::Contains(IObject*);
 template void T_TriSortList<IObject>::RemoveAll(TArray<IObject*>*);
-// FUNCTION: SHH 0x1024a110 ?Allocate@?$THashAllocator@PAUTClassType@@@@QAEPAU?$THashNode@PAUTClassType@@@@XZ // STUB: SHH360 0x82337ef8
+// FUNCTION: SHH 0x1024a110 ?Allocate@?$THashAllocator@PAUTClassType@@@@QAEPAU?$THashNode@PAUTClassType@@@@XZ // FUNCTION: SHH360 0x82337ef8
 template THashNode<TClassType*>* THashAllocator<TClassType*>::Allocate();
 // FUNCTION: SHH 0x1024ad60 ?Contains@?$THash@PAUIObject@@@@QAE_NI@Z // FUNCTION: SHH360 0x8233c900
 template bool THash<IObject*>::Contains(unsigned int);

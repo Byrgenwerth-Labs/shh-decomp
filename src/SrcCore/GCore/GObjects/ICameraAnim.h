@@ -75,7 +75,7 @@ struct TAnimatedCameraPotentialPathSet
 
 
 	const TAnimatedCameraPotentialPath& GetPotentialPathConst(int ndx) const { ASSERT(ndx >= 0 && ndx < m_numPotentialPaths); return m_potentialPaths[ndx]; }
-	TAnimatedCameraPotentialPath& GetPotentialPath(int ndx) { ASSERT(ndx >= 0 && ndx < m_numPotentialPaths); return m_potentialPaths[ndx]; }
+	TAnimatedCameraPotentialPath& GetPotentialPath(int ndx) { ASSERT(ndx >= 0 && ndx < m_numPotentialPaths); return m_potentialPaths[ndx]; } // FUNCTION: SHH360 0x82d9ec60
 	int GetRelativeToCharacterID() const { return m_relativeToCharacterID; }
 	void SetRelativeToCharacterID(int charID) const { const_cast<TAnimatedCameraPotentialPathSet*>(this)->m_relativeToCharacterID = charID; }
 protected:

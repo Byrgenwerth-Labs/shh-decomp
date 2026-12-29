@@ -1,3 +1,8 @@
+// cwd-x360: SrcCore\GCore
+// include-x360: ..\..
+#ifdef _XBOX
+#include <Slayer\standard\TXMLPropertyFormatter.h>
+#endif
 // CinEventManager.cpp -- streamed cinematic event tree and playback
 #include "CinEvents.h"
 #include "IObject.h"
@@ -22,17 +27,12 @@
 #include "StdTime.h"
 #include "../../../Slayer/StdGlobal/EGInterface.h"
 #include "../../../Slayer/StdGlobal/StdGlobalResource.h"
-
-
 TCinEventTree::~TCinEventTree() // FUNCTION: SHH 0x10742820 // FUNCTION: SHH360 0x826b5bf8
 {
 	for (int i = 0; i < m_events.Length(); ++i)
 		delete m_events[i];
 	m_events.Clear();
 }
-
-
-
 void TCinEventTree::Init(IStreamedCinematicManager* pCine) // FUNCTION: SHH 0x107428e0 // FUNCTION: SHH360 0x826b4d80
 {
 	for (int i = 0; i < m_events.Length(); ++i)
@@ -561,3 +561,4 @@ template void TXMLPropertyFormatter::Deserialize<TCinEventTree>(char const*, TCi
 // FUNCTION: SHH360 0x826b6ed8 ??$Serialize@UTCinEventTree@@@TXMLPropertyBinaryStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTCinEventTree@@AAUTArchive@@@Z
 // FUNCTION: SHH360 0x826b7010 ??$Serialize@UTCinEventTree@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTCinEventTree@@AAUTArchive@@@Z
 // FUNCTION: SHH360 0x826b7058 ??$Deserialize@UTCinEventTree@@@TXMLPropertyTextStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTCinEventTree@@PBUTXMLPropNodeLink@@@Z
+// FUNCTION: SHH360 0x826b2c50 static ValidateName

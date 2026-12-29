@@ -1,3 +1,5 @@
+// cwd-x360: SrcSilentHill\GGame_SilentHill
+// include-x360: ..\..
 #include <Slayer\standard\TXMLPropertyFormatter.h>
 #include "SHV_CamComSepulcherBossCam.h"
 #include "StdDynArray.hpp"
@@ -12,13 +14,11 @@
 void TSHVCamComSepulcherBossCam::ResetVariables() // FUNCTION: SHH 0x10ede8b0 // FUNCTION: SHH360 0x82ba1720
 {
 }
-
 void TSHVCamComSepulcherBossCam::ModifyCameraData(TCamData& modified, TControlInput& input, bool bFirstTime) // FUNCTION: SHH 0x10ede8c0 // STUB: SHH360 0x82ba1a80
 {
 	ICharacter* pPlayer = rtti_cast<ICharacter>(TGO::GetPlayer());
 	if (!pPlayer)
 		return;
-
 	TMatrix4 playerTM(pPlayer->Mtx_GetWorld());
 	TVector vToCenter = m_center - playerTM.rl;
 	float fDist = vToCenter.Normalize();
@@ -102,7 +102,7 @@ void TSHVCamComSepulcherBossCam::ReceiveMessage(int MessageId, TScriptMessage* p
 
 // FUNCTION: SHH 0x10edf3b0 ??_GTSHVCamComSepulcherBossCam@@UAEPAXI@Z // Body requires reconstruction.  // FUNCTION: SHH360 0x82ba1a20
 
-// FUNCTION: SHH 0x10edef50 static ValidateName
+// FUNCTION: SHH 0x10edef50 static ValidateName // FUNCTION: SHH360 0x82ba1650 static ValidateName
 
 // FUNCTION: SHH360 0x82ba17c0 ?GetRTTIName@TSHVCamComSepulcherBossCam@@SAPBDXZ
 // FUNCTION: SHH360 0x82ba1878 ?GetRTTI@TSHVCamComSepulcherBossCam@@SA?AUTTypeInfoPrim@@XZ

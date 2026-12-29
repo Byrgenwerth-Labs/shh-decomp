@@ -9,7 +9,7 @@ ITriggerCinematicLoad::ITriggerCinematicLoad() : m_pTriggerCinematic(0) // FUNCT
 
 }
 
-bool ITriggerCinematicLoad::Init() // FUNCTION: SHH 0x10ee20b0 // STUB: SHH360 0x82ba4830
+bool ITriggerCinematicLoad::Init() // FUNCTION: SHH 0x10ee20b0 // FUNCTION: SHH360 0x82ba4830
 {
 	if (!Parent::Init())
 		return false;

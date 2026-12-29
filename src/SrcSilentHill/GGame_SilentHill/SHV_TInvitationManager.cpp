@@ -68,7 +68,7 @@ void TInvitationManager::RemoveTopItemFromDisplay() // FUNCTION: SHH 0x10ea6e30 
 	}
 }
 
-void TInvitationManager::DisplayTopItem() // FUNCTION: SHH 0x10ea6f00 // STUB: SHH360 0x82b7fba0
+void TInvitationManager::DisplayTopItem() // FUNCTION: SHH 0x10ea6f00 // FUNCTION: SHH360 0x82b7fba0
 {
 	_UI::IUIManager* pUImgr = _UI::IUIManager::Instance();
 
@@ -79,9 +79,11 @@ void TInvitationManager::DisplayTopItem() // FUNCTION: SHH 0x10ea6f00 // STUB: S
 		{
 			if (m_msgStack.Top().starttime > 0.0 && m_msgStack.Top().disptime > 0.0)
 				return;
-
+#ifdef _XBOX
+			pUImgr->TriggerTip(m_msgStack.Top().msg, m_msgStack.Top().disptime, false, COMMAND_INVALID);
+#else
 			pUImgr->TriggerTip(m_msgStack.Top().msg, m_msgStack.Top().disptime, false, 93);
-
+#endif
 			TInvitation newtop = m_msgStack.Top();
 			newtop.starttime = TGO::GetTotalElapsedGameTimeWithPause();
 			m_msgStack.Pop();
@@ -89,12 +91,10 @@ void TInvitationManager::DisplayTopItem() // FUNCTION: SHH 0x10ea6f00 // STUB: S
 		}
 	}
 }
-
 bool TInvitationManager::PushingTheSameTIDTwice(TIDString newmsg) // FUNCTION: SHH 0x10ea7050 // FUNCTION: SHH360 0x82b7f440
 {
 	if (m_msgStack.Length())
 	{
-
 		if (newmsg == m_msgStack.Top().msg)
 			return true;
 	}

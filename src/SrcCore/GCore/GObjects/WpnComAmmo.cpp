@@ -1,3 +1,8 @@
+// cwd-x360: SrcCore\GCore
+// include-x360: ..\..
+#ifdef _XBOX
+#include <Slayer\standard\TXMLPropertyFormatter.h>
+#endif
 #include "WpnComAmmo.h"
 #undef GetObject
 #include "GO.h"
@@ -14,20 +19,15 @@
 #include "TargetFinder.h"
 #include "CharScriptImplement.h"
 #include "../../../Slayer/Standard/StdMathTrig.h"
-
 struct TWeaponFirePointQuestionInfo {
 	TMatrix4 m_out_firePoint;
 	TVector m_out_projectilePath;
 	TVector m_out_projectileOffset;
 };
-
 #include "../../../Slayer/Standard/StdMathPlane.h"
 #include "CharacterInventory.h"
 #include "../../GMesh/GMAttachment.h"
 #include "GCoreReal.h"
-
-
-
 
 
 
@@ -548,3 +548,4 @@ void TWeaponComponentAmmo::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: 
 // FUNCTION: SHH360 0x824b3f68 ?GetInUse@TWeaponComponentBase@@QAA_NXZ
 // FUNCTION: SHH360 0x824b3f70 ?SetInUse@TWeaponComponentBase@@QAAX_N@Z
 // FUNCTION: SHH360 0x824b3f78 ?GetUnlimitedAmmo@ICharacter@@QAA_NXZ
+// FUNCTION: SHH360 0x824b3e90 static ValidateName

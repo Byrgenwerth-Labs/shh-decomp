@@ -1,9 +1,15 @@
+// cwd-x360: SrcCore\GCore
+// include-x360: ..\..
+#ifdef _XBOX
+#include <Slayer\standard\StdBitField.h>
+#else
+#include "Slayer/standard/StdBitField.h"
+#endif
 #include "../../GScriptCore/Scripting.h"
 #include "ICharacterAnimAI.h"
 #include "ICharacter.h"
 #include "../TGameFacialAnimation.h"
 #include <math.h>
-#include "Slayer/standard/StdBitField.h"
 // include: c:\slayer\PC
 #include "GO.h"
 #include "GameCharState.h"
@@ -14,12 +20,6 @@
 #include "StdDynArray.hpp"
 #include "GOTypes.h"
 #include "GCoreReal.h"
-
-
-
-
-
-
 
 
 
@@ -373,9 +373,9 @@ void ICharacter::SetMood(const char* moodName) // FUNCTION: SHH 0x1055e530 // FU
 {
 	GetFA().SetExpression(moodName, 0.0f, 0.2f);
 }
-// FUNCTION: SHH 0x1055ebb0 ??0?$TBitField@$0GA@@@QAE@I@Z // STUB: SHH360 0x82562dd8
+// FUNCTION: SHH 0x1055ebb0 ??0?$TBitField@$0GA@@@QAE@I@Z // FUNCTION: SHH360 0x82562dd8
 template TBitField<96>::TBitField(unsigned int);
-// FUNCTION: SHH 0x1055ec20 ?Set@?$TBitField@$0GA@@@QAEXI@Z // STUB: SHH360 0x825628c8
+// FUNCTION: SHH 0x1055ec20 ?Set@?$TBitField@$0GA@@@QAEXI@Z // FUNCTION: SHH360 0x825628c8
 template void TBitField<96>::Set(unsigned int);
 
 // FUNCTION: SHH360 0x82562428 ??0TRotator@@QAA@XZ

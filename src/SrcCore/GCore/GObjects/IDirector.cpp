@@ -1,6 +1,12 @@
+// cwd-x360: SrcCore\GCore
+// include-x360: ..\..
+#ifdef _XBOX
+#include <Slayer\standard\TPropertySystem.h>
+#else
+#include "Slayer/standard/TPropertySystem.h"
+#endif
 // include: c:\slayer\PC
 #include "StdDynArray.hpp"
-#include "Slayer/standard/TPropertySystem.h"
 #include "IDirector.h"
 #include "StdHash.h"
 #include "InstanceManager.h"
@@ -21,21 +27,15 @@
 int TDirectorItem::TItemList::ChildIdx(IObject* pObject, const char* pszName) // FUNCTION: SHH 0x10761b90 // FUNCTION: SHH360 0x826cb300
 {
 	int nReturn = -1;
-
 	for (int ii = 0, nTotal = Length(); ii < nTotal; ++ii)
 	{
 		TDirectorItem* pItem = (*this)[ii];
-
 		if (pItem->GetObject() == pObject && (!pszName || StrCmp(pItem->GetName(), pszName) == 0))
 		{
 			nReturn = ii;
 			break;
 		}
 	}
-
-
-
-
 
 	return nReturn;
 }
@@ -466,7 +466,7 @@ void TDirectorItemListImpl::AccumulateRef(TArray<unsigned char *>& aRefArray, in
 
 
 
-INSTANCE_IMPLEMENT(IDirector, IStreamedCinematicManager) // FUNCTION: SHH 0x10762de0 // FUNCTION: SHH 0x10762df0 // FUNCTION: SHH 0x10762e00 // FUNCTION: SHH 0x10762e10 // FUNCTION: SHH 0x10762e20 // FUNCTION: SHH360 0x826ca300 // FUNCTION: SHH360 0x826ca310 // STUB: SHH360 0x826ca320 // FUNCTION: SHH360 0x826ca328 // FUNCTION: SHH360 0x826ca338
+INSTANCE_IMPLEMENT(IDirector, IStreamedCinematicManager) // FUNCTION: SHH 0x10762de0 // FUNCTION: SHH 0x10762df0 // FUNCTION: SHH 0x10762e00 // FUNCTION: SHH 0x10762e10 // FUNCTION: SHH 0x10762e20 // FUNCTION: SHH360 0x826ca300 // FUNCTION: SHH360 0x826ca310 // FUNCTION: SHH360 0x826ca320 // FUNCTION: SHH360 0x826ca328 // FUNCTION: SHH360 0x826ca338
 
 
 
@@ -500,7 +500,7 @@ INSTANCE_IMPLEMENT(IDirector, IStreamedCinematicManager) // FUNCTION: SHH 0x1076
 
 
 
-IDirector::IDirector() // FUNCTION: SHH 0x10762e60 // STUB: SHH360 0x826cda30
+IDirector::IDirector() // FUNCTION: SHH 0x10762e60 // FUNCTION: SHH360 0x826cda30
 {
 	m_bDirectChildren = true;
 	m_bElapseToEndNextTick = false;
@@ -525,12 +525,12 @@ IDirector::IDirector() // FUNCTION: SHH 0x10762e60 // STUB: SHH360 0x826cda30
 	Sleep_Allow(false);
 }
 
-IDirector::~IDirector() // FUNCTION: SHH 0x107631e0 // STUB: SHH360 0x826cde98
+IDirector::~IDirector() // FUNCTION: SHH 0x107631e0 // FUNCTION: SHH360 0x826cde98
 {
 	ClearAndDelete(m_aItemList);
 }
 
-bool IDirector::Init() // FUNCTION: SHH 0x107632c0 // STUB: SHH360 0x826cdf08
+bool IDirector::Init() // FUNCTION: SHH 0x107632c0 // FUNCTION: SHH360 0x826cdf08
 {
 	UpdateCinematicTree();
 
@@ -614,7 +614,7 @@ void IDirector::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList) // FUNCTIO
 
 static const char* s_aszCineStateNames[] = { "CINESTATE_STOP", "CINESTATE_PLAY", "CINESTATE_RESUME" };
 
-void IDirector::Prop_Serialize() // FUNCTION: SHH 0x10763600 // STUB: SHH360 0x826cec68
+void IDirector::Prop_Serialize() // FUNCTION: SHH 0x10763600 // FUNCTION: SHH360 0x826cec68
 {
 	IStreamedCinematicManager::Prop_Serialize();
 	GetClassScriptDef()->Prop_AddBool("Play If Player Is Dead?", m_playIfPlayerIsDead, 0)->SetHelpText("If true, the cinematic will play even if the player is dead");
@@ -635,7 +635,7 @@ void IDirector::Prop_Serialize() // FUNCTION: SHH 0x10763600 // STUB: SHH360 0x8
 	GetClassScriptDef()->Prop_AddDrp("State When UnTriggered", *(unsigned int*)&m_eStateWhenUntriggered, 0, s_aszCineStateNames, 3);
 }
 
-void IDirector::Trigger() // FUNCTION: SHH 0x10763a20 // STUB: SHH360 0x826ca368
+void IDirector::Trigger() // FUNCTION: SHH 0x10763a20 // FUNCTION: SHH360 0x826ca368
 {
 	if (!m_playIfPlayerIsDead && TGO::GetPlayer() && TGO::GetPlayer()->m_health.current <= 0.0f)
 	{
@@ -666,7 +666,7 @@ void IDirector::Trigger() // FUNCTION: SHH 0x10763a20 // STUB: SHH360 0x826ca368
 		Warning(WARNING_LevelDesign, TString("IDirector triggered but it has no cinematics"));
 	}
 }
-void IDirector::UnTrigger() // FUNCTION: SHH 0x10763cb0 // STUB: SHH360 0x826ca530
+void IDirector::UnTrigger() // FUNCTION: SHH 0x10763cb0 // FUNCTION: SHH360 0x826ca530
 {
 	IObject::UnTrigger();
 	Cine_Play(m_eStateWhenUntriggered, false);
@@ -878,7 +878,7 @@ float IDirector::GetLastEventTime() // FUNCTION: SHH 0x107642c0 (x87 divide oper
 	return TTickTime::TicksToTime(GetStreamedCinematicLength());
 }
 
-void IDirector::ElapseToEnd() // FUNCTION: SHH 0x107642f0 // STUB: SHH360 0x826ca5d8
+void IDirector::ElapseToEnd() // FUNCTION: SHH 0x107642f0 // FUNCTION: SHH360 0x826ca5d8
 {
 
 
@@ -893,7 +893,7 @@ void IDirector::ElapseToEnd() // FUNCTION: SHH 0x107642f0 // STUB: SHH360 0x826c
 		m_pStreamingCinToSkipIfSkipped->m_abortedCinematicByPredecessor = true;
 }
 
-void IDirector::Event_CineStart(IStreamedCinematicManager* cine) // FUNCTION: SHH 0x10764340 // STUB: SHH360 0x826cdfd0
+void IDirector::Event_CineStart(IStreamedCinematicManager* cine) // FUNCTION: SHH 0x10764340 // FUNCTION: SHH360 0x826cdfd0
 {
 	if (m_bDirectChildren)
 	{
@@ -933,7 +933,7 @@ void IDirector::Event_CineStart(IStreamedCinematicManager* cine) // FUNCTION: SH
 	m_played = true;
 	IObject::Event_CineStart(cine);
 }
-void IDirector::Event_CineEnd() // FUNCTION: SHH 0x10764560 // STUB: SHH360 0x826cbd18
+void IDirector::Event_CineEnd() // FUNCTION: SHH 0x10764560 // FUNCTION: SHH360 0x826cbd18
 {
 	if (m_bDirectChildren)
 	{
@@ -983,7 +983,7 @@ bool IDirector::Cine_IsEventTypeSupported(int nType) // FUNCTION: SHH 0x107646a0
 	return bReturn;
 }
 
-bool IDirector::Cine_IsFinished() // FUNCTION: SHH 0x10764700 // STUB: SHH360 0x826cbe98
+bool IDirector::Cine_IsFinished() // FUNCTION: SHH 0x10764700 // FUNCTION: SHH360 0x826cbe98
 {
 
 
@@ -1019,7 +1019,7 @@ float IDirector::Cine_GetLastEventTime() // FUNCTION: SHH 0x10764800 // FUNCTION
 }
 
 
-void IDirector::UpdateCinematicTree() // FUNCTION: SHH 0x10764820 // STUB: SHH360 0x826cf2f0
+void IDirector::UpdateCinematicTree() // FUNCTION: SHH 0x10764820 // FUNCTION: SHH360 0x826cf2f0
 {
 	for (int ii = 0, iTotal = m_aItemList.Length(); ii < iTotal; ++ii)
 	{
@@ -1027,7 +1027,7 @@ void IDirector::UpdateCinematicTree() // FUNCTION: SHH 0x10764820 // STUB: SHH36
 	}
 }
 
-TDirectorItem::TItemList& IDirector::GetItemList(TDirectorItem* pItem) // FUNCTION: SHH 0x10764880 // STUB: SHH360 0x826ca658
+TDirectorItem::TItemList& IDirector::GetItemList(TDirectorItem* pItem) // FUNCTION: SHH 0x10764880 // FUNCTION: SHH360 0x826ca658
 {
 	return pItem ? pItem->GetItemList() : m_aItemList;
 }
@@ -1054,7 +1054,7 @@ void IDirector::SlayEd_Init() // FUNCTION: SHH 0x10763370
 }
 #endif
 
-void IDirector::Tick(const TGTickParams& params) // FUNCTION: SHH 0x107649d0 // STUB: SHH360 0x826ce1e8
+void IDirector::Tick(const TGTickParams& params) // FUNCTION: SHH 0x107649d0 // FUNCTION: SHH360 0x826ce1e8
 {
 	if (m_bFadeOnEnd)
 	{
@@ -1116,7 +1116,7 @@ void IDirector::Tick(const TGTickParams& params) // FUNCTION: SHH 0x107649d0 // 
 	IStreamedCinematicManager::Tick(params);
 }
 
-void IDirector::StopStreamedCinematic(bool skipAll, bool allowLoop, bool bDeleting) // FUNCTION: SHH 0x10764fc0 // STUB: SHH360 0x826cbf90
+void IDirector::StopStreamedCinematic(bool skipAll, bool allowLoop, bool bDeleting) // FUNCTION: SHH 0x10764fc0 // FUNCTION: SHH360 0x826cbf90
 {
 	if (m_bFadeOnEnd && HasCinematic() && IsPlaying() && !m_bIsFadingOnEnd && !m_looping && !m_pCinematics->IsLooping() && !m_skipStream)
 	{
@@ -1190,10 +1190,10 @@ template void ClearAndDelete<TDirectorItemListImpl>(TDirectorItemListImpl&);
 template IInstance* TScriptDefTemplate<IDirector>::CreateInstance();
 // FUNCTION: SHH 0x10768400 ?GetTypeInfo@?$TScriptDefTemplate@UIDirector@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x826caad8
 template TTypeInfoPrim TScriptDefTemplate<IDirector>::GetTypeInfo();
-// FUNCTION: SHH 0x10768430 ?CreateDefaultInstance@?$TScriptDefTemplate@UIDirector@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x826ce4b8
+// FUNCTION: SHH 0x10768430 ?CreateDefaultInstance@?$TScriptDefTemplate@UIDirector@@@@MAEPAUIInstance@@XZ // FUNCTION: SHH360 0x826ce4b8
 template IInstance* TScriptDefTemplate<IDirector>::CreateDefaultInstance();
 
-// FUNCTION: SHH 0x10766ca0 ??$Prop_AddData@UTDirectorItemListImpl@@@TPropertySystem@@QAEPAUTProperty@@PBDAAUTDirectorItemListImpl@@G@Z // STUB: SHH360 0x826cc390
+// FUNCTION: SHH 0x10766ca0 ??$Prop_AddData@UTDirectorItemListImpl@@@TPropertySystem@@QAEPAUTProperty@@PBDAAUTDirectorItemListImpl@@G@Z // FUNCTION: SHH360 0x826cc390
 template TProperty* TPropertySystem::Prop_AddData<TDirectorItemListImpl>(const char*, TDirectorItemListImpl&, unsigned short);
 // FUNCTION: SHH 0x10766e80 ?GetTypeInfo@?$TProperty_Data@UTDirectorItemListImpl@@@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x826cc4e0
 // FUNCTION: SHH 0x10766eb0 ?IsTypeOf@?$TProperty_Data@UTDirectorItemListImpl@@@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x826cc518
@@ -1217,7 +1217,7 @@ template TProperty* TPropertySystem::Prop_AddData<TDirectorItemListImpl>(const c
 
 // FUNCTION: SHH 0x10765f90 ??1TItemList@TDirectorItem@@UAE@XZ // FUNCTION: SHH360 0x826cc8f8
 // FUNCTION: SHH 0x10765fb0 ??_ETItemList@TDirectorItem@@UAEPAXI@Z // FUNCTION: SHH360 0x826cc900
-// FUNCTION: SHH 0x10765ff0 ?Played@IStreamedCinematicManager@@UAE_NXZ // STUB: SHH360 0x826cdcb0
+// FUNCTION: SHH 0x10765ff0 ?Played@IStreamedCinematicManager@@UAE_NXZ // FUNCTION: SHH360 0x826cdcb0
 // FUNCTION: SHH 0x10766010 ?GetTypeInfo@IDirector@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x826cdd98
 // FUNCTION: SHH 0x10766040 ?IsTypeOf@IDirector@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x826cddd0
 // FUNCTION: SHH 0x107660e0 ?IsTypeOf@IStreamedCinematicManager@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x826cdd08

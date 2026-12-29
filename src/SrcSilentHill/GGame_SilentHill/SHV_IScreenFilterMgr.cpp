@@ -1,18 +1,18 @@
-#include "SHV_IScreenFilterMgr.h"
+// cwd-x360: SrcSilentHill\GGame_SilentHill
+// include-x360: ..\..
+#ifdef _XBOX
+#include <SrcCore\GCore\GObjects\InstanceManager.h>
+#else
 #include "InstanceManager.h"
+#endif
+#include "SHV_IScreenFilterMgr.h"
 #include "GOTypes.h"
 #include "../../Slayer/Engine/eGraphics/Scene/RndScene.h"
 #include "../../Slayer/Engine/eGraphics/Helpers/Rnd2DPrim.h"
 // include: c:\slayer\PC\SrcCore\GCore\GObjects
-
 // The timer group is named for its owner.
 enum { SCREEN_FILTER_TIMER_GROUP = 21 };
 #include "StdAssert.h"
-
-
-
-
-
 
 
 
@@ -134,9 +134,9 @@ void IScreenFilterMgr::RenderSetup(const TGTickParams& params) // FUNCTION: SHH 
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x10edfd20 ??_GIScreenFilterMgr@@UAEPAXI@Z // FUNCTION: SHH360 0x82ba2480
 // FUNCTION: SHH 0x10ee00b0 ??_G?$TScriptDefTemplate@UIScreenFilterMgr@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82ba22f8
-// FUNCTION: SHH 0x10edfd60 // STUB: SHH360 0x82ba2100
+// FUNCTION: SHH 0x10edfd60 // FUNCTION: SHH360 0x82ba2100
 // FUNCTION: SHH 0x10edfee0 // FUNCTION: SHH360 0x82ba2710
-// FUNCTION: SHH 0x10edff10 // STUB: SHH360 0x82ba21d8
+// FUNCTION: SHH 0x10edff10 // FUNCTION: SHH360 0x82ba21d8
 
 // FUNCTION: SHH360 0x82ba1dd8 ??1?$TScriptDefTemplate@UIScreenFilterMgr@@@@UAA@XZ
 // FUNCTION: SHH360 0x82ba1ea8 ?GetRTTIName@IScreenFilterMgr@@SAPBDXZ

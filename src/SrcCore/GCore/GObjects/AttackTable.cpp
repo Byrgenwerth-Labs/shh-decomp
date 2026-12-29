@@ -1,3 +1,8 @@
+// cwd-x360: SrcCore\GCore
+// include-x360: ..\..
+#ifdef _XBOX
+#include <Slayer\standard\StdBitField.h>
+#endif
 #include "AttackTable.h"
 #include "GCoreReal.h"
 #include "StdDynArray.hpp"
@@ -41,7 +46,6 @@ static inline TEInterface* IEngine()
 {
 	return IStandard->base.pIF;
 }
-
 // FUNCTION: SHH 0x106f4b50 static ?InvalidTableEntry@@YAXABUTString@@@Z
 static void InvalidTableEntry(const TString& data)
 {
@@ -58,7 +62,6 @@ static void InvalidTableEntry(const TString& data)
 	Abort(display);
 }
 // FUNCTION: SHH 0x106f9680 static ?RangeCheck@@YAXHHH@Z // FUNCTION: SHH360 0x82679420 static ?RangeCheck@@YAXHHH@Z
-
 static void RangeCheck(int value, int min, int max)
 {
 	if (value < min || value > max)
@@ -66,9 +69,7 @@ static void RangeCheck(int value, int min, int max)
 		InvalidTableEntry(TString("Value %d is out of range %d to %d", value, min, max));
 	}
 }
-
 // FUNCTION: SHH 0x106f9710 static ?RangeCheck@@YAXMMM@Z // FUNCTION: SHH360 0x82679668 static ?RangeCheck@@YAXMMM@Z
-
 static void RangeCheck(float value, float min, float max)
 {
 	if (value < min || value > max)
@@ -76,7 +77,6 @@ static void RangeCheck(float value, float min, float max)
 		InvalidTableEntry(TString("Value %f is out of range %f to %f", value, min, max));
 	}
 }
-
 
 
 
@@ -562,7 +562,7 @@ void TItemCharState::Process(void* pAddress, const char* source)
 
 
 
-// FUNCTION: SHH 0x106fccc0 // STUB: SHH360 0x8267bc78
+// FUNCTION: SHH 0x106fccc0 // FUNCTION: SHH360 0x8267bc78
 // blocked: TItemCharSeqCategory::Process 14.3% (462 vs 461 bytes), EH funclet referent
 void TItemCharSeqCategory::Process(void* pAddress, const char* source)
 {

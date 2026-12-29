@@ -1,5 +1,11 @@
-#include "StdContainerManager.h"
+// cwd-x360: SrcCore\GCore
+// include-x360: ..\..
+#ifdef _XBOX
+#include <Slayer\standard\StdHashString.h>
+#else
 #include "Slayer/standard/StdHashString.h"
+#endif
+#include "StdContainerManager.h"
 #include "StdDynArray.hpp"
 #include "../GSound.h"
 #include "IFXHandleManager.h"
@@ -24,23 +30,17 @@ TArray<TCharEventTree*> TCharEventTreeSerializer::m_treeCache;
 #include "StdFileName.h"
 // include: c:\slayer\PC
 TCharEventManager::TSoundSetLoadCache* TCharEventManager::s_pCachedSoundByNameEvents = 0; // GLOBAL: SHH 0x11aa0360
-
 TCharEventTree::~TCharEventTree() // FUNCTION: SHH 0x10715110 // FUNCTION: SHH360 0x826965d0
 {
 	for (int i = 0; i < m_events.Length(); ++i)
 		delete m_events[i];
 	m_events.Clear();
 }
-
-
-
 void TCharEventTree::PreCache() // FUNCTION: SHH 0x107151e0 // FUNCTION: SHH360 0x82694680
 {
 	for (int i = 0; i < m_events.Length(); ++i)
 		m_events[i]->PreCache();
 }
-
-
 
 
 
@@ -939,15 +939,15 @@ template bool TXMLDataLoader::XML_DeserializeDelegate<TCharEventTree>(const char
 template void TXMLDataLoader::XML_SerializeBinaryOnlyIfNeeded<TCharEventTree>(TCharEventTree&, const TFileName&, unsigned int);
 // FUNCTION: SHH 0x1071b8a0 ?Find@?$THash@PAU?$TArray@UTPair@?$THashTemplate@PAUGSound@@@TCharEventManager@@@@@@QAEPAU?$TArray@UTPair@?$THashTemplate@PAUGSound@@@TCharEventManager@@@@I@Z // FUNCTION: SHH360 0x82698650
 template TArray<TCharEventManager::THashTemplate<GSound*>::TPair>* THash<TArray<TCharEventManager::THashTemplate<GSound*>::TPair>*>::Find(unsigned int);
-// FUNCTION: SHH 0x1071c5f0 ?Allocate@?$THashAllocator@PAUTCharEvent_Sequence@@@@QAEPAU?$THashNode@PAUTCharEvent_Sequence@@@@XZ // STUB: SHH360 0x82691480
+// FUNCTION: SHH 0x1071c5f0 ?Allocate@?$THashAllocator@PAUTCharEvent_Sequence@@@@QAEPAU?$THashNode@PAUTCharEvent_Sequence@@@@XZ // FUNCTION: SHH360 0x82691480
 template THashNode<TCharEvent_Sequence*>* THashAllocator<TCharEvent_Sequence*>::Allocate();
 // FUNCTION: SHH 0x1071c6b0 ?PreAllocate@?$THashAllocator@PAUTCharEvent_Sequence@@@@QAEXH@Z // FUNCTION: SHH360 0x82693988
 template void THashAllocator<TCharEvent_Sequence*>::PreAllocate(int);
-// FUNCTION: SHH 0x1071c8b0 ?Allocate@?$THashAllocator@PAUGSound@@@@QAEPAU?$THashNode@PAUGSound@@@@XZ // STUB: SHH360 0x82691510
+// FUNCTION: SHH 0x1071c8b0 ?Allocate@?$THashAllocator@PAUGSound@@@@QAEPAU?$THashNode@PAUGSound@@@@XZ // FUNCTION: SHH360 0x82691510
 template THashNode<GSound*>* THashAllocator<GSound*>::Allocate();
 // FUNCTION: SHH 0x1071c970 ?PreAllocate@?$THashAllocator@PAUGSound@@@@QAEXH@Z // FUNCTION: SHH360 0x82693ac8
 template void THashAllocator<GSound*>::PreAllocate(int);
-// FUNCTION: SHH 0x1071cb70 ?Allocate@?$THashAllocator@PAUTFXHandle@@@@QAEPAU?$THashNode@PAUTFXHandle@@@@XZ // STUB: SHH360 0x826915a0
+// FUNCTION: SHH 0x1071cb70 ?Allocate@?$THashAllocator@PAUTFXHandle@@@@QAEPAU?$THashNode@PAUTFXHandle@@@@XZ // FUNCTION: SHH360 0x826915a0
 template THashNode<TFXHandle*>* THashAllocator<TFXHandle*>::Allocate();
 // FUNCTION: SHH 0x1071cc30 ?PreAllocate@?$THashAllocator@PAUTFXHandle@@@@QAEXH@Z // FUNCTION: SHH360 0x82693c08
 template void THashAllocator<TFXHandle*>::PreAllocate(int);

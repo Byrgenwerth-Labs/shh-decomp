@@ -1,8 +1,14 @@
+// cwd-x360: SrcCore\GCore
+// include-x360: ..\..
+#ifdef _XBOX
+#include <Slayer\standard\StdBitField.h>
+#else
+#include "Slayer/standard/StdBitField.h"
+#endif
 #include "DialogueEngine.h"
 #include "TTargetConditionBase.h"
 #include "../GScriptCore/Scripting.h"
 #include "StdDynArray.hpp"
-#include "Slayer/standard/StdBitField.h"
 #include "StdMem_Helper.h"
 // include: c:\slayer\PC
 #include "GO.h"
@@ -12,12 +18,6 @@
 #include "../GMesh/GMMesh.h"
 #include "../../Slayer/Standard/StdPhoneme.h"
 #include "GObjects/XMLSpecialFXManager.h"
-
-
-
-
-
-
 
 
 
@@ -594,7 +594,7 @@ TString TAnimationDirection::Desc() // FUNCTION: SHH 0x10120480 // FUNCTION: SHH
 // FUNCTION: SHH 0x10120e70 ??1TText@localization@@UAE@XZ // FUNCTION: SHH360 0x82265388
 // FUNCTION: SHH 0x10120ea0 ??_ETText@localization@@UAEPAXI@Z // FUNCTION: SHH360 0x82265398
 
-// FUNCTION: SHH 0x10120ef0 ?IsSet@?$TBitField@$0GA@@@QBE_NI@Z // STUB: SHH360 0x822657e0
+// FUNCTION: SHH 0x10120ef0 ?IsSet@?$TBitField@$0GA@@@QBE_NI@Z // FUNCTION: SHH360 0x822657e0
 template bool TBitField<96>::IsSet(unsigned int)const ;
 // FUNCTION: SHH 0x10120f70 ??$rtti_cast@UTTC_DialogDirectorControl@@@@YAPAUTTC_DialogDirectorControl@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x82265e20
 template TTC_DialogDirectorControl* rtti_cast<TTC_DialogDirectorControl>(TRTTI*);
@@ -622,7 +622,7 @@ template TDialoguePlaying& TArray<TDialoguePlaying>::At(int);
 // FUNCTION: SHH360 0x82265380 ?GetAnimDuration@TSequence@scripting@@QBAMXZ
 // FUNCTION: SHH360 0x822653f8 ?GetRTTIName@TTC_DialogDirectorControl@@SAPBDXZ
 // FUNCTION: SHH360 0x82265408 ?GetTargetSelector@TCharacterHeadTracker@@QAAAAUTTargetSelector@@XZ
-// STUB: SHH360 0x82265848 ?IsSet@?$TBitField@$0GA@@@QBA_NII@Z
+// FUNCTION: SHH360 0x82265848 ?IsSet@?$TBitField@$0GA@@@QBA_NII@Z
 // FUNCTION: SHH360 0x822658e0 ??9iterator@?$TSList@UTDialogueEvent@@@@QBAHU01@@Z
 // FUNCTION: SHH360 0x82265900 ??0iterator@?$TSList@UTDialogueEvent@@@@QAA@ABU01@@Z
 // FUNCTION: SHH360 0x82265910 ??0iterator@?$TSList@UTDialogueEvent@@@@QAA@PAU?$TNodeS_@UTDialogueEvent@@@@@Z

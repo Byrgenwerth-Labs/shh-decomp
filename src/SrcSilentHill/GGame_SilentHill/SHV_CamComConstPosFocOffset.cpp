@@ -1,3 +1,8 @@
+// cwd-x360: SrcSilentHill\GGame_SilentHill
+// include-x360: ..\..
+#ifdef _XBOX
+#include <Slayer\standard\TXMLPropertyFormatter.h>
+#endif
 #include <TXMLPropertyFormatter.h>
 // include: c:\slayer\PC\Slayer\standard
 #include "SHV_CamComConstPosFocOffset.h"
@@ -9,17 +14,12 @@
 #include "../../SrcCore/GCore/GObjects/ICharacter.h"
 #include "../../SrcCore/GCore/GObjects/CharacterInventory.h"
 #include "../../SrcCore/GCore/GObjects/IWeapon.h"
-
-
-
 TCamComConstPosFocOffset::TCamComConstPosFocOffset() : m_smoothTimeGunOut(1.0f), m_smoothTimeGunAway(1.0f) // FUNCTION: SHH 0x10d228c0 // FUNCTION: SHH360 0x82a75070
 {
 }
-
 TCamComConstPosFocOffset::~TCamComConstPosFocOffset() // FUNCTION: SHH 0x10d22900 // FUNCTION: SHH360 0x82a750f8
 {
 }
-
 void TCamComConstPosFocOffset::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10d22920 // FUNCTION: SHH360 0x82a75708
 {
 	f.XML_Element("CamRelOffsetGun", m_camRelOffsetGun, 0, "id");
@@ -77,7 +77,7 @@ void TCamComConstPosFocOffset::ModifyCameraData(TCamData& modified, TControlInpu
 	dStrings.Add(TColorString(g_colorWhite, TString("      Camera-relative offset (no gun): <%.3f %.3f %.3f>", m_camRelOffsetNoGun.x, m_camRelOffsetNoGun.y, m_camRelOffsetNoGun.z)));
 }// FUNCTION: SHH 0x10d233a0 ??_GTCamComConstPosFocOffset@@UAEPAXI@Z // Body requires reconstruction.  // FUNCTION: SHH360 0x82a75240
 
-// FUNCTION: SHH 0x10d22f50 static ValidateName
+// FUNCTION: SHH 0x10d22f50 static ValidateName // FUNCTION: SHH360 0x82a74fa0 static ValidateName
 
 // FUNCTION: SHH360 0x82a750c0 ?GetRTTIName@TCamComConstPosFocOffset@@SAPBDXZ
 // FUNCTION: SHH360 0x82a75108 ?GetRTTI@TCamComConstPosFocOffset@@SA?AUTTypeInfoPrim@@XZ

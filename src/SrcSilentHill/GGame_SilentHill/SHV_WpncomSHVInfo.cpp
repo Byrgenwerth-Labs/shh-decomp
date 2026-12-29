@@ -1,3 +1,8 @@
+// cwd-x360: SrcSilentHill\GGame_SilentHill
+// include-x360: ..\..
+#ifdef _XBOX
+#include <Slayer\standard\TXMLPropertyFormatter.h>
+#endif
 #include "SHV_WpncomSHVInfo.h"
 #include "StdDynArray.hpp"
 #include "TXMLPropertyFormatter.hpp"
@@ -10,11 +15,6 @@
 #include "../../SrcCore/GCore/GObjects/ICharacterCapsules.h"
 #include "../../SrcCore/GCore/GObjects/CharacterInventory.h"
 #include "StdString.h"
-
-
-
-
-
 
 
 // GLOBAL: SHH 0x118ff468
@@ -308,3 +308,4 @@ bool TWeaponComponentAmmoSource::ShouldReloadWeapon(IWeapon* pWeapon) // FUNCTIO
 // FUNCTION: SHH360 0x82ba8340 ?GetRTTI@TWeaponComponentAmmoSource@@SA?AUTTypeInfoPrim@@XZ
 
 // FUNCTION: SHH360 0x82ba7d00 ??$rtti_cast@UIMesh@@UIObject@@@@YAPAUIMesh@@AAU?$IInstancePtr@UIObject@@@@@Z
+// FUNCTION: SHH360 0x82ba7768 static ValidateName

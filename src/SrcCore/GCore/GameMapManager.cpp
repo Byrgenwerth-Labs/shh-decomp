@@ -1,3 +1,5 @@
+// cwd-x360: SrcCore\GCore
+// include-x360: ..\..
 #include "GameMapManager.h"
 #include "StdDynArray.hpp"
 #include "IObject.h"
@@ -58,8 +60,6 @@ static inline TResourceManager* IResource() { return IEngine()->pRes; }
 #include "StdMem_util.h"
 #include "IAudio.h"
 #include "InstanceManager.h"
-
-
 
 
 
@@ -1830,7 +1830,7 @@ void TGameMapManager::PreCacheGlobalSpecialCases() // FUNCTION: SHH 0x101f3150 /
 	TTimerManager::PopTimer(__FILE__, __LINE__);
 #endif
 }
-// FUNCTION: SHH 0x101f36f0 static ValidateName
+// FUNCTION: SHH 0x101f36f0 static ValidateName // FUNCTION: SHH360 0x822fc128 static ValidateName
 #include "ISectorInfo.h"
 #include "StdRTTI.h"
 #include "IStreamGroup.h"

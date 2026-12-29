@@ -1,7 +1,14 @@
+// cwd-x360: SrcCore\GCore
+// include-x360: ..\..
+#ifdef _XBOX
+#include <Slayer\standard\StdBitField.h>
+#include <Slayer\standard\StdPool.h>
+#else
+#include "Slayer/standard/StdBitField.h"
+#include "Slayer/standard/StdPool.h"
+#endif
 // include: c:\slayer\PC
 #include "StdDynArray.hpp"
-#include "Slayer/standard/StdPool.h"
-#include "Slayer/standard/StdBitField.h"
 #include "AIWorkingMemory.h"
 #include "AITools.h"
 #include "StdAssert.h"
@@ -15,13 +22,6 @@
 #include "AIBrain.h"
 #include "AIMgr.h"
 #include "AIPathFinder.h"
-
-
-
-
-
-
-
 
 
 
@@ -1782,7 +1782,7 @@ void TAIWorkingMemory::UpdateCachedCharacters(TAI* pAI) // FUNCTION: SHH 0x1061d
 
 // FUNCTION: SHH 0x1061e2d0 ??_ETAIWMFact@@UAEPAXI@Z // FUNCTION: SHH360 0x825e3828
 // FUNCTION: SHH 0x1061e310 ??_ETAIWorkingMemory@@UAEPAXI@Z // FUNCTION: SHH360 0x825e5280
-// FUNCTION: SHH 0x1061e350 ?Set@?$TBitField@$0BD@@@QAEXI@Z // STUB: SHH360 0x825e1f18
+// FUNCTION: SHH 0x1061e350 ?Set@?$TBitField@$0BD@@@QAEXI@Z // FUNCTION: SHH360 0x825e1f18
 
 // FUNCTION: SHH 0x1061e3d0 ??0?$TArray@PAUTAIWMFact@@@@QAE@XZ // FUNCTION: SHH360 0x825e1f88
 // FUNCTION: SHH 0x1061e450 ??1?$TArray@PAUTAIWMFact@@@@UAE@XZ // FUNCTION: SHH360 0x825e47a8
@@ -1825,12 +1825,12 @@ template void TSimplePool<TAIWMFact>::OnHeapReset();
 template TSimplePool<TAIWMFact>::TSimplePool();
 // FUNCTION: SHH 0x1061ea40 ??1?$TSimplePool@UTAIWMFact@@@@UAE@XZ // FUNCTION: SHH360 0x825e3668
 template TSimplePool<TAIWMFact>::~TSimplePool();
-// FUNCTION: SHH 0x1061eac0 ?Alloc@?$TSimplePool@UTAIWMFact@@@@QAEPAUTAIWMFact@@XZ // STUB: SHH360 0x825e5208
+// FUNCTION: SHH 0x1061eac0 ?Alloc@?$TSimplePool@UTAIWMFact@@@@QAEPAUTAIWMFact@@XZ // FUNCTION: SHH360 0x825e5208
 template TAIWMFact* TSimplePool<TAIWMFact>::Alloc();
 // FUNCTION: SHH 0x1061eb90 ?Free@?$TSimplePool@UTAIWMFact@@@@QAEXPAUTAIWMFact@@@Z // FUNCTION: SHH360 0x825e2098
 template void TSimplePool<TAIWMFact>::Free(TAIWMFact*);
 // FUNCTION: SHH 0x1061ecc0 ??_G?$TSimplePool@UTAIWMFact@@@@UAEPAXI@Z // FUNCTION: SHH360 0x825e36b0
-// FUNCTION: SHH 0x1061f190 ?GetMemory@?$TSimplePool@UTAIWMFact@@@@AAEPAUSimplePoolNode@1@XZ // STUB: SHH360 0x825e2278
+// FUNCTION: SHH 0x1061f190 ?GetMemory@?$TSimplePool@UTAIWMFact@@@@AAEPAUSimplePoolNode@1@XZ // FUNCTION: SHH360 0x825e2278
 template TSimplePool<TAIWMFact>::SimplePoolNode* TSimplePool<TAIWMFact>::GetMemory();
 // FUNCTION: SHH 0x1061f290 ?Reset@?$TSimplePool@UTAIWMFact@@@@QAEXXZ // FUNCTION: SHH360 0x825e2338
 template void TSimplePool<TAIWMFact>::Reset();

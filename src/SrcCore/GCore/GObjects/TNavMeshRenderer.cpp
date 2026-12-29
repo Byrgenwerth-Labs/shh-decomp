@@ -1,5 +1,11 @@
-// include: c:\slayer\PC
+// cwd-x360: SrcCore\GCore
+// include-x360: ..\..
+#ifdef _XBOX
+#include <Slayer\standard\StdBitField.h>
+#else
 #include <Slayer/standard/StdBitField.h>
+#endif
+// include: c:\slayer\PC
 #include "TNavMeshRenderer.h"
 #include "StdDynArray.hpp"
 #include "StdMathBound.h"
@@ -14,12 +20,6 @@
 #include "GO.h"
 #include <stdio.h>
 #include "GCoreReal.h"
-
-
-
-
-
-
 
 
 
@@ -453,7 +453,7 @@ template bool TArray<TVector>::Contains(TVector const&)const ;
 template void TArray<int>::Sort(int (*)(int const*, int const*));
 template void TArray<int>::Sort(int, int, int (*)(int const*, int const*));
 
-// FUNCTION: SHH 0x10675b50 ?IsSet@?$TBitField@$0EB@@@QBE_NI@Z // STUB: SHH360 0x826251f8
+// FUNCTION: SHH 0x10675b50 ?IsSet@?$TBitField@$0EB@@@QBE_NI@Z // FUNCTION: SHH360 0x826251f8
 template bool TBitField<65>::IsSet(unsigned int) const;
 
 // FUNCTION: SHH360 0x82625170 ??8TVector@@QBA_NABU0@@Z

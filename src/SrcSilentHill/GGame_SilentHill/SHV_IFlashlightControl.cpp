@@ -1,18 +1,18 @@
-#include "SHV_IFlashlightControl.h"
+// cwd-x360: SrcSilentHill\GGame_SilentHill
+// include-x360: ..\..
+#ifdef _XBOX
+#include <SrcCore\GCore\GObjects\InstanceManager.h>
+#else
 #include "InstanceManager.h"
+#endif
+#include "SHV_IFlashlightControl.h"
 // include: c:\slayer\PC\SrcCore\GCore\GObjects
 #include "GO.h"
 #include "ICharacter.h"
 #include "SHV_TFlashlight.h"
-
 // GLOBAL: SHH 0x11ded020
 bool IFlashlightControl::m_bSave = false;
-
 INSTANCE_IMPLEMENT(IFlashlightControl, IEntity) // FUNCTION: SHH 0x10e28750 // FUNCTION: SHH 0x10e28760 // FUNCTION: SHH 0x10e28770 // FUNCTION: SHH 0x10e28780 // FUNCTION: SHH 0x10e28790 // FUNCTION: SHH360 0x82b27000 // FUNCTION: SHH360 0x82b27010 // FUNCTION: SHH360 0x82b27020 // FUNCTION: SHH360 0x82b27028 // FUNCTION: SHH360 0x82b27038
-
-
-
-
 
 IFlashlightControl::IFlashlightControl() : m_triggerAction(No_Action), m_untriggerAction(No_Action) // FUNCTION: SHH 0x10e287d0 // FUNCTION: SHH360 0x82b27068
 {
@@ -114,9 +114,9 @@ void IFlashlightControl::HandleAction(IFlashlightControl::E_ACTION eAction) // F
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x10e28e60 ??_GIFlashlightControl@@UAEPAXI@Z // FUNCTION: SHH360 0x82b27590
 // FUNCTION: SHH 0x10e291f0 ??_G?$TScriptDefTemplate@UIFlashlightControl@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82b27408
-// FUNCTION: SHH 0x10e28ea0 ?CreateInstance@?$TScriptDefTemplate@UIFlashlightControl@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x82b27220
+// FUNCTION: SHH 0x10e28ea0 ?CreateInstance@?$TScriptDefTemplate@UIFlashlightControl@@@@UAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82b27220
 // FUNCTION: SHH 0x10e29020 ?GetTypeInfo@?$TScriptDefTemplate@UIFlashlightControl@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82b27818
-// FUNCTION: SHH 0x10e29050 ?CreateDefaultInstance@?$TScriptDefTemplate@UIFlashlightControl@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82b272f8
+// FUNCTION: SHH 0x10e29050 ?CreateDefaultInstance@?$TScriptDefTemplate@UIFlashlightControl@@@@MAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82b272f8
 
 // FUNCTION: SHH360 0x82b26ff8 ??1?$TScriptDefTemplate@UIFlashlightControl@@@@UAA@XZ
 // FUNCTION: SHH360 0x82b270b0 ?GetRTTIName@IFlashlightControl@@SAPBDXZ

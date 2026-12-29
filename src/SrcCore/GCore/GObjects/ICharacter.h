@@ -1250,11 +1250,11 @@ public:
 	void Health_InitialSetup(float health); // icharacter.cpp:7041
 	virtual void Health_InitialSetup(float Health, float Max); // vtbl slot 183, icharacter.cpp:7046
 	float Health_Get() const; // icharacter.cpp:7060
-
-
-
-
+#ifdef _XBOX
+	bool Health_Critical() { return m_health.current <= m_fCriticalHealth + 0.001f; } // FUNCTION: SHH360 0x825a1998
+#else
 	bool Health_Critical() { return m_fCriticalHealth + 0.001f >= m_health.current; } // icharacter.h:1257
+#endif
 	float Health_GetMax() const; // icharacter.cpp:7065
 	void Health_SetMax(float max); // icharacter.cpp:7070
 	void Health_SetAmount(float amt); // icharacter.cpp:7075

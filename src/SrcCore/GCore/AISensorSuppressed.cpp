@@ -1,7 +1,13 @@
+// cwd-x360: SrcCore\GCore
+// include-x360: .
+#ifdef _XBOX
+#include <GObjects\AI.h>
+#else
+#include "AI.h"
+#endif
 #include "AISensorSuppressed.h"
 #include "AIWorldState.h"
 #include <float.h>
-#include "AI.h"
 #include "AITools.h"
 #include "AIWorkingMemory.h"
 #include "AIStimulusMgr.h"
@@ -12,12 +18,6 @@
 #include "GObjects/ICharacter.h"
 #include "AIDatabase.h"
 #include "AIWeaponTools.h"
-
-
-
-
-
-
 
 
 
@@ -84,7 +84,7 @@ float TAISensorSuppressed::GetSenseDistSq(float fStimRadius) // FUNCTION: SHH 0x
 
 
 
-bool TAISensorSuppressed::StimulateSensor(TAIStimulusRecord* pStimulusRecord) // FUNCTION: SHH 0x10694310 // STUB: SHH360 0x8263bd68
+bool TAISensorSuppressed::StimulateSensor(TAIStimulusRecord* pStimulusRecord) // FUNCTION: SHH 0x10694310 // FUNCTION: SHH360 0x8263bd68
 {
 	if (Parent::StimulateSensor(pStimulusRecord))
 	{

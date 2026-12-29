@@ -1,3 +1,8 @@
+// cwd-x360: SrcSilentHill\GGame_SilentHill
+// include-x360: ..\..
+#ifdef _XBOX
+#include <Slayer\standard\TXMLPropertyFormatter.h>
+#endif
 #include "SHV_WpnComWallRecoil.h"
 #include "StdDynArray.hpp"
 #include "StdSequenceOptimizers.hpp"
@@ -14,11 +19,6 @@
 #include "../../Slayer/Tools/HavokTools/SurfaceMaterial.h"
 #include "../../SrcCore/GHavokPhysics/HavokCollisionTests.h"
 #include "../GScript_SilentHill/SHV_ScriptMessage.h"
-
-
-
-
-
 
 
 
@@ -160,3 +160,4 @@ template void TXMLPropertyTextStreamWriter::XML_ElementList<TWeaponRecoilData>(T
 // FUNCTION: SHH360 0x82baa9d8 ??$XML_ElementList@UTWeaponRecoilData@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTWeaponRecoilData@@@@H@Z
 
 // FUNCTION: SHH360 0x832e0b38 static ??__FidsAny@?8??Event_Bump@TWeaponComponentWallRecoil@@UAAXABUTEventParams_Bump@@AAUTEventOutput_Bump@@@Z@YAXXZ
+// FUNCTION: SHH360 0x82ba9098 static ValidateName

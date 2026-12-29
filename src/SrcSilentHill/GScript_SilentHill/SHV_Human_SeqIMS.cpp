@@ -1,19 +1,19 @@
+// cwd-x360: SrcSilentHill\GScript_SilentHill
+// include-x360: ..\..
+#ifdef _XBOX
+#include <SrcCore\GCore\GObjects\ICameraAnim.h>
+#else
+#include "ICameraAnim.h"
+#endif
 // SHV_Human_SeqIMS.cpp
 #include "SHV_HumanCharacter.h"
 #include "AutoGenCharSeq.h"
 // flags: /D GCORE_IMPORT
 // include: c:\slayer\PC\SrcCore\GCore\GObjects
 #include "IWoundManager.h"
-#include "ICameraAnim.h"
 #include "../../SrcCore/GCore/AIBrain.h"
 #include "SHV_ScriptMessage.h"
 #include "StdMathTrig.h"
-
-
-
-
-
-
 
 
 
@@ -1814,7 +1814,7 @@ SCRIPT_SEQUENCE_INIT(seq_HoleStruggle_In) // FUNCTION: SHH 0x10b1dba0 // FUNCTIO
 
 SCRIPT_SEQUENCE_EVENTS(seq_HoleStruggle_In) // FUNCTION: SHH 0x10b1dbd0 // FUNCTION: SHH360 0x82e14b40
 	SCRIPT_SEQUENCE_EVENT(seq_HoleStruggle_In, char_script_Human, TDummyCondition condition, ) // FUNCTION: SHH 0x10b1dc90 // FUNCTION: SHH360 0x82e05e50
-	SCRIPT_SEQUENCE_EVENT(seq_HoleStruggle_In, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Inventory_FadeDown(-1.0f); if (c.Player_Controlled() && c.GetID() == c.GetPlayerID()) { TAnimatedCameraPotentialPathSet pathSet(c.CAM_ims_alx_hole_reach_cam); pathSet.AddPotentialPath(TAnimatedCameraPotentialPath(1, 0, 0.0f, 0.0f, false, ITP_LINEAR)); pathSet.GetPotentialPath(0).SetCheckCollision(false); c.AnimCam_Play(pathSet); }) // FUNCTION: SHH 0x10b1dcb0 // STUB: SHH360 0x82e0ef28
+	SCRIPT_SEQUENCE_EVENT(seq_HoleStruggle_In, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Inventory_FadeDown(-1.0f); if (c.Player_Controlled() && c.GetID() == c.GetPlayerID()) { TAnimatedCameraPotentialPathSet pathSet(c.CAM_ims_alx_hole_reach_cam); pathSet.AddPotentialPath(TAnimatedCameraPotentialPath(1, 0, 0.0f, 0.0f, false, ITP_LINEAR)); pathSet.GetPotentialPath(0).SetCheckCollision(false); c.AnimCam_Play(pathSet); }) // FUNCTION: SHH 0x10b1dcb0 // FUNCTION: SHH360 0x82e0ef28
 
 
 
@@ -1846,7 +1846,7 @@ SCRIPT_SEQUENCE_INIT(seq_HoleStruggle_Struggle) // FUNCTION: SHH 0x10b1df00 // F
 
 SCRIPT_SEQUENCE_EVENTS(seq_HoleStruggle_Struggle) // FUNCTION: SHH 0x10b1df30 // FUNCTION: SHH360 0x82e14c18
 	SCRIPT_SEQUENCE_EVENT(seq_HoleStruggle_Struggle, char_script_Human, TDummyCondition condition, ) // FUNCTION: SHH 0x10b1e0b0 // FUNCTION: SHH360 0x82e05e88
-	SCRIPT_SEQUENCE_EVENT(seq_HoleStruggle_Struggle, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Enter), c.bInCoughLayer = false; if (c.Player_Controlled() && c.GetID() == c.GetPlayerID()) { TAnimatedCameraPotentialPathSet pathSet(c.CAM_ims_alx_hole_struggle_cam); pathSet.AddPotentialPath(TAnimatedCameraPotentialPath(1, 0, 0.0f, 0.0f, false, ITP_LINEAR)); pathSet.GetPotentialPath(0).SetCheckCollision(false); c.AnimCam_Play(pathSet); }) // FUNCTION: SHH 0x10b1e0d0 // STUB: SHH360 0x82e0f040
+	SCRIPT_SEQUENCE_EVENT(seq_HoleStruggle_Struggle, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Enter), c.bInCoughLayer = false; if (c.Player_Controlled() && c.GetID() == c.GetPlayerID()) { TAnimatedCameraPotentialPathSet pathSet(c.CAM_ims_alx_hole_struggle_cam); pathSet.AddPotentialPath(TAnimatedCameraPotentialPath(1, 0, 0.0f, 0.0f, false, ITP_LINEAR)); pathSet.GetPotentialPath(0).SetCheckCollision(false); c.AnimCam_Play(pathSet); }) // FUNCTION: SHH 0x10b1e0d0 // FUNCTION: SHH360 0x82e0f040
 
 
 
@@ -1919,7 +1919,7 @@ SCRIPT_SEQUENCE_INIT(seq_HoleStruggle_Success) // FUNCTION: SHH 0x10b1e670 // FU
 
 SCRIPT_SEQUENCE_EVENTS(seq_HoleStruggle_Success) // FUNCTION: SHH 0x10b1e6a0 // FUNCTION: SHH360 0x82e14d88
 	SCRIPT_SEQUENCE_EVENT(seq_HoleStruggle_Success, char_script_Human, TDummyCondition condition, ) // FUNCTION: SHH 0x10b1e820 // FUNCTION: SHH360 0x82e06490
-	SCRIPT_SEQUENCE_EVENT(seq_HoleStruggle_Success, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Inventory_FadeUp(-1.0f); if (c.Player_Controlled() && c.GetID() == c.GetPlayerID()) { TAnimatedCameraPotentialPathSet pathSet(c.CAM_ims_alx_hole_strug_bunnysucc_cam); pathSet.AddPotentialPath(TAnimatedCameraPotentialPath(1, 0, 0.0f, 0.0f, false, ITP_LINEAR)); pathSet.GetPotentialPath(0).SetCheckCollision(false); c.AnimCam_Play(pathSet); } c.Inventory_EquipID(c.Weapon_GetID("M01_Bunny"), true, 0, 0); c.Inventory_EquipID(c.Weapon_GetID("M01_Bunny"), true, 0, 0);) // FUNCTION: SHH 0x10b1e840 // STUB: SHH360 0x82e0f130
+	SCRIPT_SEQUENCE_EVENT(seq_HoleStruggle_Success, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Inventory_FadeUp(-1.0f); if (c.Player_Controlled() && c.GetID() == c.GetPlayerID()) { TAnimatedCameraPotentialPathSet pathSet(c.CAM_ims_alx_hole_strug_bunnysucc_cam); pathSet.AddPotentialPath(TAnimatedCameraPotentialPath(1, 0, 0.0f, 0.0f, false, ITP_LINEAR)); pathSet.GetPotentialPath(0).SetCheckCollision(false); c.AnimCam_Play(pathSet); } c.Inventory_EquipID(c.Weapon_GetID("M01_Bunny"), true, 0, 0); c.Inventory_EquipID(c.Weapon_GetID("M01_Bunny"), true, 0, 0);) // FUNCTION: SHH 0x10b1e840 // FUNCTION: SHH360 0x82e0f130
 
 
 
@@ -1964,7 +1964,7 @@ SCRIPT_SEQUENCE_INIT(seq_HoleStruggle_Fail) // FUNCTION: SHH 0x10b1eb90 // FUNCT
 
 SCRIPT_SEQUENCE_EVENTS(seq_HoleStruggle_Fail) // FUNCTION: SHH 0x10b1ebc0 // FUNCTION: SHH360 0x82e14ef0
 	SCRIPT_SEQUENCE_EVENT(seq_HoleStruggle_Fail, char_script_Human, TDummyCondition condition, ) // FUNCTION: SHH 0x10b1ee20 // FUNCTION: SHH360 0x82e06598
-	SCRIPT_SEQUENCE_EVENT(seq_HoleStruggle_Fail, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Enter), if (c.Player_Controlled() && c.GetID() == c.GetPlayerID()) { TAnimatedCameraPotentialPathSet pathSet(c.CAM_ims_alx_hole_strug_fail1_cam); pathSet.AddPotentialPath(TAnimatedCameraPotentialPath(1, 0, 0.0f, 0.0f, false, ITP_LINEAR)); pathSet.GetPotentialPath(0).SetCheckCollision(false); c.AnimCam_Play(pathSet); }) // FUNCTION: SHH 0x10b1ee40 // STUB: SHH360 0x82e0f298
+	SCRIPT_SEQUENCE_EVENT(seq_HoleStruggle_Fail, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Enter), if (c.Player_Controlled() && c.GetID() == c.GetPlayerID()) { TAnimatedCameraPotentialPathSet pathSet(c.CAM_ims_alx_hole_strug_fail1_cam); pathSet.AddPotentialPath(TAnimatedCameraPotentialPath(1, 0, 0.0f, 0.0f, false, ITP_LINEAR)); pathSet.GetPotentialPath(0).SetCheckCollision(false); c.AnimCam_Play(pathSet); }) // FUNCTION: SHH 0x10b1ee40 // FUNCTION: SHH360 0x82e0f298
 
 
 
@@ -2013,7 +2013,7 @@ SCRIPT_SEQUENCE_INIT(seq_Sentinel_Struggle_In) // FUNCTION: SHH 0x10b1f220 // FU
 
 SCRIPT_SEQUENCE_EVENTS(seq_Sentinel_Struggle_In) // FUNCTION: SHH 0x10b1f250 // FUNCTION: SHH360 0x82e15120
 	SCRIPT_SEQUENCE_EVENT(seq_Sentinel_Struggle_In, char_script_Human, TDummyCondition condition, ) // FUNCTION: SHH 0x10b1f330 // FUNCTION: SHH360 0x82e066e0
-	SCRIPT_SEQUENCE_EVENT(seq_Sentinel_Struggle_In, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Enter), if (c.IMS_TypeName() == TIDStringLiteral("SentinelSolved")) { c.SoundPlay(c.sfxSentinelSolvedEnter, 1.0f); } c.Inventory_FadeDown(-1.0f); c.IMS_SetInterruptionMode(0); if (c.Player_Controlled() && c.GetID() == c.GetPlayerID()) { TAnimatedCameraPotentialPathSet pathSet(c.CAM_ims_alx_Sentinel_reach_cam); pathSet.AddPotentialPath(TAnimatedCameraPotentialPath(1, 0, 0.0f, 0.0f, false, ITP_LINEAR)); pathSet.GetPotentialPath(0).SetCheckCollision(false); c.AnimCam_Play(pathSet); }) // FUNCTION: SHH 0x10b1f350 // STUB: SHH360 0x82e0f3a0
+	SCRIPT_SEQUENCE_EVENT(seq_Sentinel_Struggle_In, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Enter), if (c.IMS_TypeName() == TIDStringLiteral("SentinelSolved")) { c.SoundPlay(c.sfxSentinelSolvedEnter, 1.0f); } c.Inventory_FadeDown(-1.0f); c.IMS_SetInterruptionMode(0); if (c.Player_Controlled() && c.GetID() == c.GetPlayerID()) { TAnimatedCameraPotentialPathSet pathSet(c.CAM_ims_alx_Sentinel_reach_cam); pathSet.AddPotentialPath(TAnimatedCameraPotentialPath(1, 0, 0.0f, 0.0f, false, ITP_LINEAR)); pathSet.GetPotentialPath(0).SetCheckCollision(false); c.AnimCam_Play(pathSet); }) // FUNCTION: SHH 0x10b1f350 // FUNCTION: SHH360 0x82e0f3a0
 
 
 
@@ -2056,7 +2056,7 @@ SCRIPT_SEQUENCE_INIT(seq_Sentinel_Struggle) // FUNCTION: SHH 0x10b1f810 // FUNCT
 
 SCRIPT_SEQUENCE_EVENTS(seq_Sentinel_Struggle) // FUNCTION: SHH 0x10b1f850 // FUNCTION: SHH360 0x82e15210
 	SCRIPT_SEQUENCE_EVENT(seq_Sentinel_Struggle, char_script_Human, TDummyCondition condition, ) // FUNCTION: SHH 0x10b1fbc0 // FUNCTION: SHH360 0x82e067d0
-	SCRIPT_SEQUENCE_EVENT(seq_Sentinel_Struggle, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Enter), c.iButtonPressCounter = 0; c.IMS_SetInterruptionMode(0); c.Inventory_FadeDown(-1.0f); if (c.Player_Controlled() && c.GetID() == c.GetPlayerID()) { TAnimatedCameraPotentialPathSet pathSet(c.CAM_ims_alx_hole_struggle_cam); pathSet.AddPotentialPath(TAnimatedCameraPotentialPath(1, 0, 0.0f, 0.0f, false, ITP_LINEAR)); pathSet.GetPotentialPath(0).SetCheckCollision(false); c.AnimCam_Play(pathSet); }) // FUNCTION: SHH 0x10b1fbe0 // STUB: SHH360 0x82e0f538
+	SCRIPT_SEQUENCE_EVENT(seq_Sentinel_Struggle, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Enter), c.iButtonPressCounter = 0; c.IMS_SetInterruptionMode(0); c.Inventory_FadeDown(-1.0f); if (c.Player_Controlled() && c.GetID() == c.GetPlayerID()) { TAnimatedCameraPotentialPathSet pathSet(c.CAM_ims_alx_hole_struggle_cam); pathSet.AddPotentialPath(TAnimatedCameraPotentialPath(1, 0, 0.0f, 0.0f, false, ITP_LINEAR)); pathSet.GetPotentialPath(0).SetCheckCollision(false); c.AnimCam_Play(pathSet); }) // FUNCTION: SHH 0x10b1fbe0 // FUNCTION: SHH360 0x82e0f538
 
 
 
@@ -2159,7 +2159,7 @@ SCRIPT_SEQUENCE_INIT(seq_Sentinel_Struggle_Success) // FUNCTION: SHH 0x10b203e0 
 
 SCRIPT_SEQUENCE_EVENTS(seq_Sentinel_Struggle_Success) // FUNCTION: SHH 0x10b20410 // FUNCTION: SHH360 0x82e15538
 	SCRIPT_SEQUENCE_EVENT(seq_Sentinel_Struggle_Success, char_script_Human, TDummyCondition condition, ) // FUNCTION: SHH 0x10b204f0 // FUNCTION: SHH360 0x82e06f78
-	SCRIPT_SEQUENCE_EVENT(seq_Sentinel_Struggle_Success, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Enter), c.DisplayButtonPressPrompt(false, -1); c.Inventory_FadeDown(-1.0f); c.IMS_SetInterruptionMode(0); if (c.Player_Controlled() && c.GetID() == c.GetPlayerID()) { TAnimatedCameraPotentialPathSet pathSet(c.ims_alx_hole_strug_succ_cam); pathSet.AddPotentialPath(TAnimatedCameraPotentialPath(1, 0, 0.0f, 0.0f, false, ITP_LINEAR)); pathSet.GetPotentialPath(0).SetCheckCollision(false); c.AnimCam_Play(pathSet); }) // FUNCTION: SHH 0x10b20510 // STUB: SHH360 0x82e0f650
+	SCRIPT_SEQUENCE_EVENT(seq_Sentinel_Struggle_Success, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Enter), c.DisplayButtonPressPrompt(false, -1); c.Inventory_FadeDown(-1.0f); c.IMS_SetInterruptionMode(0); if (c.Player_Controlled() && c.GetID() == c.GetPlayerID()) { TAnimatedCameraPotentialPathSet pathSet(c.ims_alx_hole_strug_succ_cam); pathSet.AddPotentialPath(TAnimatedCameraPotentialPath(1, 0, 0.0f, 0.0f, false, ITP_LINEAR)); pathSet.GetPotentialPath(0).SetCheckCollision(false); c.AnimCam_Play(pathSet); }) // FUNCTION: SHH 0x10b20510 // FUNCTION: SHH360 0x82e0f650
 
 
 
@@ -2195,7 +2195,7 @@ SCRIPT_SEQUENCE_INIT(seq_Sentinel_Struggle_Fail) // FUNCTION: SHH 0x10b207b0 // 
 
 SCRIPT_SEQUENCE_EVENTS(seq_Sentinel_Struggle_Fail) // FUNCTION: SHH 0x10b207e0 // FUNCTION: SHH360 0x82e15628
 	SCRIPT_SEQUENCE_EVENT(seq_Sentinel_Struggle_Fail, char_script_Human, TDummyCondition condition, ) // FUNCTION: SHH 0x10b20a40 // FUNCTION: SHH360 0x82e06fb0
-	SCRIPT_SEQUENCE_EVENT(seq_Sentinel_Struggle_Fail, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Enter), c.DisplayButtonPressPrompt(false, -1); c.Immunity(99, 0.0f, 0.0f, 0, false, 0x20000000); c.Inventory_FadeDown(-1.0f); if (c.Player_Controlled() && c.GetID() == c.GetPlayerID()) { TAnimatedCameraPotentialPathSet pathSet(c.CAM_ims_alx_hole_strug_fail1_cam); pathSet.AddPotentialPath(TAnimatedCameraPotentialPath(1, 0, 0.0f, 0.0f, false, ITP_LINEAR)); pathSet.GetPotentialPath(0).SetCheckCollision(false); c.AnimCam_Play(pathSet); }) // FUNCTION: SHH 0x10b20a60 // STUB: SHH360 0x82e0f780
+	SCRIPT_SEQUENCE_EVENT(seq_Sentinel_Struggle_Fail, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Enter), c.DisplayButtonPressPrompt(false, -1); c.Immunity(99, 0.0f, 0.0f, 0, false, 0x20000000); c.Inventory_FadeDown(-1.0f); if (c.Player_Controlled() && c.GetID() == c.GetPlayerID()) { TAnimatedCameraPotentialPathSet pathSet(c.CAM_ims_alx_hole_strug_fail1_cam); pathSet.AddPotentialPath(TAnimatedCameraPotentialPath(1, 0, 0.0f, 0.0f, false, ITP_LINEAR)); pathSet.GetPotentialPath(0).SetCheckCollision(false); c.AnimCam_Play(pathSet); }) // FUNCTION: SHH 0x10b20a60 // FUNCTION: SHH360 0x82e0f780
 
 
 
@@ -2275,7 +2275,7 @@ SCRIPT_SEQUENCE_INIT(seq_KeyGrab_In) // FUNCTION: SHH 0x10b21150 // FUNCTION: SH
 
 SCRIPT_SEQUENCE_EVENTS(seq_KeyGrab_In) // FUNCTION: SHH 0x10b21180 // FUNCTION: SHH360 0x82e15858
 	SCRIPT_SEQUENCE_EVENT(seq_KeyGrab_In, char_script_Human, TDummyCondition condition, ) // FUNCTION: SHH 0x10b21240 // FUNCTION: SHH360 0x82e071a8
-	SCRIPT_SEQUENCE_EVENT(seq_KeyGrab_In, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Inventory_FadeDown(-1.0f); c.IMS_SetInterruptionMode(0); if (c.Player_Controlled() && c.GetID() == c.GetPlayerID()) { TAnimatedCameraPotentialPathSet pathSet(c.CAM_ims_alx_Sentinel_reach_cam); pathSet.AddPotentialPath(TAnimatedCameraPotentialPath(1, 0, 0.0f, 0.0f, false, ITP_LINEAR)); pathSet.GetPotentialPath(0).SetCheckCollision(false); c.AnimCam_Play(pathSet); }) // FUNCTION: SHH 0x10b21260 // STUB: SHH360 0x82e0f9c0
+	SCRIPT_SEQUENCE_EVENT(seq_KeyGrab_In, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Inventory_FadeDown(-1.0f); c.IMS_SetInterruptionMode(0); if (c.Player_Controlled() && c.GetID() == c.GetPlayerID()) { TAnimatedCameraPotentialPathSet pathSet(c.CAM_ims_alx_Sentinel_reach_cam); pathSet.AddPotentialPath(TAnimatedCameraPotentialPath(1, 0, 0.0f, 0.0f, false, ITP_LINEAR)); pathSet.GetPotentialPath(0).SetCheckCollision(false); c.AnimCam_Play(pathSet); }) // FUNCTION: SHH 0x10b21260 // FUNCTION: SHH360 0x82e0f9c0
 
 
 
@@ -2309,7 +2309,7 @@ SCRIPT_SEQUENCE_INIT(seq_KeyGrab_Struggle) // FUNCTION: SHH 0x10b214c0 // FUNCTI
 
 SCRIPT_SEQUENCE_EVENTS(seq_KeyGrab_Struggle) // FUNCTION: SHH 0x10b21500 // FUNCTION: SHH360 0x82e15930
 	SCRIPT_SEQUENCE_EVENT(seq_KeyGrab_Struggle, char_script_Human, TDummyCondition condition, ) // FUNCTION: SHH 0x10b215c0 // FUNCTION: SHH360 0x82e071e0
-	SCRIPT_SEQUENCE_EVENT(seq_KeyGrab_Struggle, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Enter), c.IMS_SetInterruptionMode(0); if (c.Player_Controlled() && c.GetID() == c.GetPlayerID()) { TAnimatedCameraPotentialPathSet pathSet(c.CAM_ims_alx_hole_struggle_cam); pathSet.AddPotentialPath(TAnimatedCameraPotentialPath(1, 0, 0.0f, 0.0f, false, ITP_LINEAR)); pathSet.GetPotentialPath(0).SetCheckCollision(false); c.AnimCam_Play(pathSet); }) // FUNCTION: SHH 0x10b215e0 // STUB: SHH360 0x82e0faf0
+	SCRIPT_SEQUENCE_EVENT(seq_KeyGrab_Struggle, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Enter), c.IMS_SetInterruptionMode(0); if (c.Player_Controlled() && c.GetID() == c.GetPlayerID()) { TAnimatedCameraPotentialPathSet pathSet(c.CAM_ims_alx_hole_struggle_cam); pathSet.AddPotentialPath(TAnimatedCameraPotentialPath(1, 0, 0.0f, 0.0f, false, ITP_LINEAR)); pathSet.GetPotentialPath(0).SetCheckCollision(false); c.AnimCam_Play(pathSet); }) // FUNCTION: SHH 0x10b215e0 // FUNCTION: SHH360 0x82e0faf0
 
 
 
@@ -2353,7 +2353,7 @@ SCRIPT_SEQUENCE_INIT(seq_KeyGrab_Finish) // FUNCTION: SHH 0x10b218b0 // FUNCTION
 
 SCRIPT_SEQUENCE_EVENTS(seq_KeyGrab_Finish) // FUNCTION: SHH 0x10b218e0 // FUNCTION: SHH360 0x82e15a10
 	SCRIPT_SEQUENCE_EVENT(seq_KeyGrab_Finish, char_script_Human, TDummyCondition condition, ) // FUNCTION: SHH 0x10b219c0 // FUNCTION: SHH360 0x82e07290
-	SCRIPT_SEQUENCE_EVENT(seq_KeyGrab_Finish, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Enter), c.PlayDialogLine("EBH", 0, false, false, 0); c.Inventory_FadeUp(-1.0f); if (c.Player_Controlled() && c.GetID() == c.GetPlayerID()) { TAnimatedCameraPotentialPathSet pathSet(c.ims_alx_hole_strug_keysucc_cam); pathSet.AddPotentialPath(TAnimatedCameraPotentialPath(1, 0, 0.0f, 0.0f, false, ITP_LINEAR)); pathSet.GetPotentialPath(0).SetCheckCollision(false); c.AnimCam_Play(pathSet); } c.Inventory_EquipID(c.Weapon_GetID("M05_SpecialKey"), true, 0, 0); c.Inventory_EquipID(c.Weapon_GetID("M05_SpecialKey"), true, 0, 0);) // FUNCTION: SHH 0x10b219e0 // STUB: SHH360 0x82e0fc00
+	SCRIPT_SEQUENCE_EVENT(seq_KeyGrab_Finish, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Enter), c.PlayDialogLine("EBH", 0, false, false, 0); c.Inventory_FadeUp(-1.0f); if (c.Player_Controlled() && c.GetID() == c.GetPlayerID()) { TAnimatedCameraPotentialPathSet pathSet(c.ims_alx_hole_strug_keysucc_cam); pathSet.AddPotentialPath(TAnimatedCameraPotentialPath(1, 0, 0.0f, 0.0f, false, ITP_LINEAR)); pathSet.GetPotentialPath(0).SetCheckCollision(false); c.AnimCam_Play(pathSet); } c.Inventory_EquipID(c.Weapon_GetID("M05_SpecialKey"), true, 0, 0); c.Inventory_EquipID(c.Weapon_GetID("M05_SpecialKey"), true, 0, 0);) // FUNCTION: SHH 0x10b219e0 // FUNCTION: SHH360 0x82e0fc00
 
 
 
@@ -3938,7 +3938,7 @@ SCRIPT_SEQUENCE_INIT(seq_Crouch_FourFeet) // FUNCTION: SHH 0x10b29d20 // FUNCTIO
 
 SCRIPT_SEQUENCE_EVENTS(seq_Crouch_FourFeet) // FUNCTION: SHH 0x10b29d60 // FUNCTION: SHH360 0x82e15ce0
 	SCRIPT_SEQUENCE_EVENT(seq_Crouch_FourFeet, char_script_Human, TDummyCondition condition, ) // FUNCTION: SHH 0x10b29e40 // FUNCTION: SHH360 0x82e0a2b0
-	SCRIPT_SEQUENCE_EVENT(seq_Crouch_FourFeet, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Immunity(99, 0.0f, 0.0f, 0, false, 0x20000000); if (c.Player_Controlled() && c.GetID() == c.GetPlayerID()) { TAnimatedCameraPotentialPathSet pathSet(c.CAM_ims_alx_crouch_cam); pathSet.AddPotentialPath(TAnimatedCameraPotentialPath(1, 1, 0.0f, 0.0f, false, ITP_LINEAR)); pathSet.GetPotentialPath(0).SetCheckCollision(false); c.AnimCam_Play(pathSet); TFloatMessage message(6, 2.0f); c.SendMessageToCamera(6, &message); }) // FUNCTION: SHH 0x10b29e60 // STUB: SHH360 0x82e13288
+	SCRIPT_SEQUENCE_EVENT(seq_Crouch_FourFeet, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Immunity(99, 0.0f, 0.0f, 0, false, 0x20000000); if (c.Player_Controlled() && c.GetID() == c.GetPlayerID()) { TAnimatedCameraPotentialPathSet pathSet(c.CAM_ims_alx_crouch_cam); pathSet.AddPotentialPath(TAnimatedCameraPotentialPath(1, 1, 0.0f, 0.0f, false, ITP_LINEAR)); pathSet.GetPotentialPath(0).SetCheckCollision(false); c.AnimCam_Play(pathSet); TFloatMessage message(6, 2.0f); c.SendMessageToCamera(6, &message); }) // FUNCTION: SHH 0x10b29e60 // FUNCTION: SHH360 0x82e13288
 
 
 
@@ -4159,7 +4159,7 @@ SCRIPT_SEQUENCE_INIT(seq_Ledge_12ftDown) // FUNCTION: SHH 0x10b2b460 // FUNCTION
 
 SCRIPT_SEQUENCE_EVENTS(seq_Ledge_12ftDown) // FUNCTION: SHH 0x10b2b4a0 // FUNCTION: SHH360 0x82e15dd0
 	SCRIPT_SEQUENCE_EVENT(seq_Ledge_12ftDown, char_script_Human, TDummyCondition condition, ) // FUNCTION: SHH 0x10b2b620 // FUNCTION: SHH360 0x82e0ac30
-	SCRIPT_SEQUENCE_EVENT(seq_Ledge_12ftDown, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Immunity(99, 0.0f, 0.0f, 0, false, 0x20000000); if (c.Player_Controlled() && c.GetID() == c.GetPlayerID()) { TAnimatedCameraPotentialPathSet pathSet(c.ims_alx_ledge_12ft_down_cam); pathSet.AddPotentialPath(TAnimatedCameraPotentialPath(1, 0, 0.0f, 0.0f, false, ITP_LINEAR)); pathSet.AddPotentialPath(TAnimatedCameraPotentialPath(1, 1, 0.0f, 0.0f, false, ITP_LINEAR)); pathSet.AddPotentialPath(TAnimatedCameraPotentialPath(1, 2, 0.0f, 0.0f, false, ITP_LINEAR)); pathSet.GetPotentialPath(0).SetCheckCollision(false); pathSet.GetPotentialPath(1).SetCheckCollision(false); pathSet.GetPotentialPath(2).SetCheckCollision(false); c.AnimCam_Play(pathSet); }) // FUNCTION: SHH 0x10b2b640 // STUB: SHH360 0x82e13b68
+	SCRIPT_SEQUENCE_EVENT(seq_Ledge_12ftDown, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Immunity(99, 0.0f, 0.0f, 0, false, 0x20000000); if (c.Player_Controlled() && c.GetID() == c.GetPlayerID()) { TAnimatedCameraPotentialPathSet pathSet(c.ims_alx_ledge_12ft_down_cam); pathSet.AddPotentialPath(TAnimatedCameraPotentialPath(1, 0, 0.0f, 0.0f, false, ITP_LINEAR)); pathSet.AddPotentialPath(TAnimatedCameraPotentialPath(1, 1, 0.0f, 0.0f, false, ITP_LINEAR)); pathSet.AddPotentialPath(TAnimatedCameraPotentialPath(1, 2, 0.0f, 0.0f, false, ITP_LINEAR)); pathSet.GetPotentialPath(0).SetCheckCollision(false); pathSet.GetPotentialPath(1).SetCheckCollision(false); pathSet.GetPotentialPath(2).SetCheckCollision(false); c.AnimCam_Play(pathSet); }) // FUNCTION: SHH 0x10b2b640 // FUNCTION: SHH360 0x82e13b68
 
 
 
@@ -4200,7 +4200,7 @@ SCRIPT_SEQUENCE_INIT(seq_Ledge_12ftDown_v2) // FUNCTION: SHH 0x10b2bac0 // FUNCT
 
 SCRIPT_SEQUENCE_EVENTS(seq_Ledge_12ftDown_v2) // FUNCTION: SHH 0x10b2bb00 // FUNCTION: SHH360 0x82e15f40
 	SCRIPT_SEQUENCE_EVENT(seq_Ledge_12ftDown_v2, char_script_Human, TDummyCondition condition, ) // FUNCTION: SHH 0x10b2bc80 // FUNCTION: SHH360 0x82e0ace0
-	SCRIPT_SEQUENCE_EVENT(seq_Ledge_12ftDown_v2, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Immunity(99, 0.0f, 0.0f, 0, false, 0x20000000); if (c.Player_Controlled() && c.GetID() == c.GetPlayerID()) { TAnimatedCameraPotentialPathSet pathSet(c.ims_alx_ledge_12ft_down_v2_cam); pathSet.AddPotentialPath(TAnimatedCameraPotentialPath(1, 0, 0.0f, 0.0f, false, ITP_LINEAR)); pathSet.AddPotentialPath(TAnimatedCameraPotentialPath(1, 1, 0.0f, 0.0f, false, ITP_LINEAR)); pathSet.AddPotentialPath(TAnimatedCameraPotentialPath(1, 2, 0.0f, 0.0f, false, ITP_LINEAR)); pathSet.GetPotentialPath(0).SetCheckCollision(false); pathSet.GetPotentialPath(1).SetCheckCollision(false); pathSet.GetPotentialPath(2).SetCheckCollision(false); c.AnimCam_Play(pathSet); }) // FUNCTION: SHH 0x10b2bca0 // STUB: SHH360 0x82e13d30
+	SCRIPT_SEQUENCE_EVENT(seq_Ledge_12ftDown_v2, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Immunity(99, 0.0f, 0.0f, 0, false, 0x20000000); if (c.Player_Controlled() && c.GetID() == c.GetPlayerID()) { TAnimatedCameraPotentialPathSet pathSet(c.ims_alx_ledge_12ft_down_v2_cam); pathSet.AddPotentialPath(TAnimatedCameraPotentialPath(1, 0, 0.0f, 0.0f, false, ITP_LINEAR)); pathSet.AddPotentialPath(TAnimatedCameraPotentialPath(1, 1, 0.0f, 0.0f, false, ITP_LINEAR)); pathSet.AddPotentialPath(TAnimatedCameraPotentialPath(1, 2, 0.0f, 0.0f, false, ITP_LINEAR)); pathSet.GetPotentialPath(0).SetCheckCollision(false); pathSet.GetPotentialPath(1).SetCheckCollision(false); pathSet.GetPotentialPath(2).SetCheckCollision(false); c.AnimCam_Play(pathSet); }) // FUNCTION: SHH 0x10b2bca0 // FUNCTION: SHH360 0x82e13d30
 
 
 
@@ -4298,7 +4298,7 @@ SCRIPT_SEQUENCE_EVENTS(seq_Ladder_12ftDown) // FUNCTION: SHH 0x10b2c460 // FUNCT
 
 	SCRIPT_SEQUENCE_EVENT(seq_Ladder_12ftDown, char_script_Human, TFrameRangeCondition condition(0, 15, -1), c.IMS_LadderSpeedScaler(0.5f);) // FUNCTION: SHH 0x10b2c6c0 // FUNCTION: SHH360 0x82e0af80
 
-	SCRIPT_SEQUENCE_EVENT(seq_Ladder_12ftDown, char_script_Human, TFrameRangeCondition condition(16, 16, 0), c.IMS_LadderSpeedScaler(0.5f); if (c.Player_Controlled() && c.GetID() == c.GetPlayerID()) { TAnimatedCameraPotentialPathSet pathSet(c.ims_alx_ladder_12ft_climbdown_cam); pathSet.AddPotentialPath(TAnimatedCameraPotentialPath(1, 0, 0.0f, 0.0f, false, ITP_LINEAR)); pathSet.AddPotentialPath(TAnimatedCameraPotentialPath(1, 1, 0.0f, 0.0f, false, ITP_LINEAR)); pathSet.AddPotentialPath(TAnimatedCameraPotentialPath(1, 2, 0.0f, 0.0f, false, ITP_LINEAR)); pathSet.GetPotentialPath(0).SetCheckCollision(false); pathSet.GetPotentialPath(1).SetCheckCollision(false); pathSet.GetPotentialPath(2).SetCheckCollision(false); c.AnimCam_Play(pathSet); TFloatMessage message(6, 2.0f); c.SendMessageToCamera(6, &message); }) // FUNCTION: SHH 0x10b2c6f0 // STUB: SHH360 0x82e14020
+	SCRIPT_SEQUENCE_EVENT(seq_Ladder_12ftDown, char_script_Human, TFrameRangeCondition condition(16, 16, 0), c.IMS_LadderSpeedScaler(0.5f); if (c.Player_Controlled() && c.GetID() == c.GetPlayerID()) { TAnimatedCameraPotentialPathSet pathSet(c.ims_alx_ladder_12ft_climbdown_cam); pathSet.AddPotentialPath(TAnimatedCameraPotentialPath(1, 0, 0.0f, 0.0f, false, ITP_LINEAR)); pathSet.AddPotentialPath(TAnimatedCameraPotentialPath(1, 1, 0.0f, 0.0f, false, ITP_LINEAR)); pathSet.AddPotentialPath(TAnimatedCameraPotentialPath(1, 2, 0.0f, 0.0f, false, ITP_LINEAR)); pathSet.GetPotentialPath(0).SetCheckCollision(false); pathSet.GetPotentialPath(1).SetCheckCollision(false); pathSet.GetPotentialPath(2).SetCheckCollision(false); c.AnimCam_Play(pathSet); TFloatMessage message(6, 2.0f); c.SendMessageToCamera(6, &message); }) // FUNCTION: SHH 0x10b2c6f0 // FUNCTION: SHH360 0x82e14020
 
 
 
@@ -4382,7 +4382,7 @@ SCRIPT_SEQUENCE_EVENTS(seq_Ladder_20ftDown) // FUNCTION: SHH 0x10b2ce20 // FUNCT
 
 	SCRIPT_SEQUENCE_EVENT(seq_Ladder_20ftDown, char_script_Human, TFrameRangeCondition condition(0, 15, -1), c.IMS_LadderSpeedScaler(0.5f);) // FUNCTION: SHH 0x10b2d080 // FUNCTION: SHH360 0x82e0b198
 
-	SCRIPT_SEQUENCE_EVENT(seq_Ladder_20ftDown, char_script_Human, TFrameRangeCondition condition(16, 16, 0), c.IMS_LadderSpeedScaler(0.5f); if (c.Player_Controlled() && c.GetID() == c.GetPlayerID()) { TAnimatedCameraPotentialPathSet pathSet(c.ims_alx_ladder_20ft_climbdown_cam); pathSet.AddPotentialPath(TAnimatedCameraPotentialPath(1, 0, 0.0f, 0.0f, false, ITP_LINEAR)); pathSet.AddPotentialPath(TAnimatedCameraPotentialPath(1, 1, 0.0f, 0.0f, false, ITP_LINEAR)); pathSet.AddPotentialPath(TAnimatedCameraPotentialPath(1, 2, 0.0f, 0.0f, false, ITP_LINEAR)); pathSet.GetPotentialPath(0).SetCheckCollision(false); pathSet.GetPotentialPath(1).SetCheckCollision(false); pathSet.GetPotentialPath(2).SetCheckCollision(false); c.AnimCam_Play(pathSet); TFloatMessage message(6, 2.0f); c.SendMessageToCamera(6, &message); }) // FUNCTION: SHH 0x10b2d0b0 // STUB: SHH360 0x82e14330
+	SCRIPT_SEQUENCE_EVENT(seq_Ladder_20ftDown, char_script_Human, TFrameRangeCondition condition(16, 16, 0), c.IMS_LadderSpeedScaler(0.5f); if (c.Player_Controlled() && c.GetID() == c.GetPlayerID()) { TAnimatedCameraPotentialPathSet pathSet(c.ims_alx_ladder_20ft_climbdown_cam); pathSet.AddPotentialPath(TAnimatedCameraPotentialPath(1, 0, 0.0f, 0.0f, false, ITP_LINEAR)); pathSet.AddPotentialPath(TAnimatedCameraPotentialPath(1, 1, 0.0f, 0.0f, false, ITP_LINEAR)); pathSet.AddPotentialPath(TAnimatedCameraPotentialPath(1, 2, 0.0f, 0.0f, false, ITP_LINEAR)); pathSet.GetPotentialPath(0).SetCheckCollision(false); pathSet.GetPotentialPath(1).SetCheckCollision(false); pathSet.GetPotentialPath(2).SetCheckCollision(false); c.AnimCam_Play(pathSet); TFloatMessage message(6, 2.0f); c.SendMessageToCamera(6, &message); }) // FUNCTION: SHH 0x10b2d0b0 // FUNCTION: SHH360 0x82e14330
 
 
 

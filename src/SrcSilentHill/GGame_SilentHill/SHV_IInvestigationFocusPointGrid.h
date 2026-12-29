@@ -68,11 +68,11 @@ protected:
 
 public:
 #ifdef _XBOX
-	TXMLFocusPointref(const TString& name = TString("DefaultName"))
+	TXMLFocusPointref(const TString& name = TString("DefaultName")) // FUNCTION: SHH360 0x82b51530
 		: m_pFP(0), m_name(name) {}
 	TXMLFocusPointref(const TXML2DGridLocation& location, const TString& name)
 		: m_location(location), m_pFP(0), m_name(name) {}
-	TXMLFocusPointref(int x, int y, const TString& name)
+	TXMLFocusPointref(int x, int y, const TString& name) // FUNCTION: SHH360 0x82b51578
 		: m_location(x, y), m_pFP(0), m_name(name) {}
 #else
 	TXMLFocusPointref(const TString& name = TString("DefaultName"))

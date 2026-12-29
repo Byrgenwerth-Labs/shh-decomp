@@ -1,3 +1,8 @@
+// cwd-x360: SrcSilentHill\GGame_SilentHill
+// include-x360: ..\..
+#ifdef _XBOX
+#include <Slayer\standard\TXMLPropertyFormatter.h>
+#endif
 #include <TXMLPropertyFormatter.h>
 #include "SHV_CamComAnchor.h"
 #include "StdDynArray.hpp"
@@ -22,13 +27,10 @@ void TCamComAnchor::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x1
 	f.XML_Attr("RotateWithCharacter", m_bRotateWithCharacter);
 	TCameraControlComponentBase::XML_Serialize(f);
 }
-
-
 void TCamComAnchor::ModifyCameraData(TCamData& modified, TControlInput& input, bool firstTime) // FUNCTION: SHH 0x10cfb240 // FUNCTION: SHH360 0x82a58d28
 {
 	IObject* pPlayer = TGO::GetPlayer(); // Local name reconstructed from its use.
 	TMatrix4 world = pPlayer->Mtx_GetWorld();
-
 	if (m_bRotateWithCharacter)
 	{
 		TVector offsetTransformed;
@@ -41,11 +43,9 @@ void TCamComAnchor::ModifyCameraData(TCamData& modified, TControlInput& input, b
 		modified.m_pos = world.rl;
 	}
 }
-
 void TCamComAnchor::GetDebugStrings(TArray<TColorString>& dStrings) // FUNCTION: SHH 0x10cfb2f0 // FUNCTION: SHH360 0x82a58e58
 {
 	dStrings.Add(TColorString(g_colorCyan, "    << ANCHOR >>"));
-
 	TString tStr("      Rotate with character: %s", m_bRotateWithCharacter ? "TRUE" : "FALSE");
 	dStrings.Add(TColorString(tStr));
 
@@ -103,7 +103,7 @@ void TCamComAnchor::GetDebugStrings(TArray<TColorString>& dStrings) // FUNCTION:
 
 // FUNCTION: SHH 0x10cfbaf0 ??_ETCamComAnchor@@UAEPAXI@Z // Body requires reconstruction.  // FUNCTION: SHH360 0x82a58cc8
 
-// FUNCTION: SHH 0x10cfb6e0 static ValidateName
+// FUNCTION: SHH 0x10cfb6e0 static ValidateName // FUNCTION: SHH360 0x82a58a20 static ValidateName
 
 // FUNCTION: SHH360 0x82a58b00 ?GetRTTIName@TCamComAnchor@@SAPBDXZ
 // FUNCTION: SHH360 0x82a58b38 ?GetRTTI@TCamComAnchor@@SA?AUTTypeInfoPrim@@XZ

@@ -1,8 +1,16 @@
+// include-x360: c:\slayer\main\slayer\standard
+// cwd-x360: SrcCore\GCore
+// include-x360: ..\..
 // include: c:\slayer\PC\Slayer\standard
 // include: c:\slayer\pc
+#ifdef _XBOX
+#include <Slayer\standard\TXMLPropertyFormatter.h>
+#include "InstanceProperties.h"
+#include <TXMLPropertyFormatter.hpp>
+#else
 #include "InstanceProperties.h"
 #include <slayer/standard/TXMLPropertyFormatter.hpp>
-#include "IInstance.h"
+#endif
 #include "TProperty.h"
 #include "InstanceManager.h"
 namespace InstanceTemplates {
@@ -15,7 +23,6 @@ void TXMLPropertyTemplate::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: 
 	m_instance->XML_Serialize(*this);
 	m_formatter = 0;
 }
-
 void TXMLPropertyTemplate::SetData(void* const dataPtr) const // FUNCTION: SHH 0x102b1170 // FUNCTION: SHH360 0x82390a70
 {
 	if (m_parent)
@@ -23,7 +30,6 @@ void TXMLPropertyTemplate::SetData(void* const dataPtr) const // FUNCTION: SHH 0
 	for (int i = 0; i < m_props.Length(); ++i)
 		m_props[i]->SetData(dataPtr);
 }
-
 void TXMLPropertyTemplate::SetDefault(void* const dataPtr, void* const defaultPtr) const // FUNCTION: SHH 0x102b11f0 // FUNCTION: SHH360 0x82390b48
 {
 	if (m_parent)
@@ -31,32 +37,26 @@ void TXMLPropertyTemplate::SetDefault(void* const dataPtr, void* const defaultPt
 	for (int i = 0; i < m_props.Length(); ++i)
 		m_props[i]->SetDefault(dataPtr, defaultPtr);
 }
-
 bool TXMLPropertyTemplate::IsDefaultProperty(const TProperty* prop, void* const dataPtr) const // FUNCTION: SHH 0x102b1270 // FUNCTION: SHH360 0x82390c28
 {
 	short offset = prop->offset;
 	for (int i = 0; i < m_props.Length(); ++i)
 		if (m_props[i]->GetOffset() == offset)
 			return m_props[i]->IsEqual(dataPtr);
-
 	return false;
 }
-
 void TXMLPropertyTemplateContainer::SetDefaults(void* const dataPtr, void* const defaultPtr) const // FUNCTION: SHH 0x102b1310 // FUNCTION: SHH360 0x82390d68
 {
 	for (int i = 0; i < m_templates.Length(); ++i)
 		m_templates.At(i).SetDefault(dataPtr, defaultPtr);
 }
-
 void TXMLPropertyTemplateContainer::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x102b1370 // FUNCTION: SHH360 0x823927d0
 {
 	f.XML_ElementList("Template", m_templates, TXMLPropertyTemplate(m_instance));
 }
-
 void TXMLPropertyTemplateContainer::XML_PostSerialize() // FUNCTION: SHH 0x102b1450 // FUNCTION: SHH360 0x82390e28
 {
 	TScriptDef* scriptDef = m_instance->GetScriptDef();
-
 	for (int i = 0; i < m_templates.Length(); ++i)
 	{
 		TXMLPropertyTemplate& t = m_templates[i];
@@ -76,7 +76,11 @@ void TXMLPropertyTemplateContainer::XML_PostSerialize() // FUNCTION: SHH 0x102b1
 	}
 }
 }
+#ifdef _XBOX
+#include <StdDynArray.hpp>
+#else
 #include <slayer/standard/StdDynArray.hpp>
+#endif
 
 // FUNCTION: SHH 0x102b1ba0 ??0?$TArray@PAUTXMLPropertyBase@InstanceTemplates@@@@QAE@XZ // FUNCTION: SHH360 0x82390468
 // FUNCTION: SHH 0x102b1c20 ??1?$TArray@PAUTXMLPropertyBase@InstanceTemplates@@@@UAE@XZ // FUNCTION: SHH360 0x82391058
@@ -141,7 +145,7 @@ template TArray<InstanceTemplates::TXMLPropertyBase*>& TArray<InstanceTemplates:
 // FUNCTION: SHH 0x102b2300 ??$XML_ElementList@UTXMLPropertyTemplate@InstanceTemplates@@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTXMLPropertyTemplate@InstanceTemplates@@@@ABUTXMLPropertyTemplate@InstanceTemplates@@H@Z // FUNCTION: SHH360 0x82392440
 // FUNCTION: SHH 0x102b2440 ??$XML_ElementList@UTXMLPropertyTemplate@InstanceTemplates@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTXMLPropertyTemplate@InstanceTemplates@@@@ABUTXMLPropertyTemplate@InstanceTemplates@@H@Z // FUNCTION: SHH360 0x823925c8
 // FUNCTION: SHH 0x102b2510 ??$XML_ElementList@UTXMLPropertyTemplate@InstanceTemplates@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTXMLPropertyTemplate@InstanceTemplates@@@@ABUTXMLPropertyTemplate@InstanceTemplates@@H@Z // FUNCTION: SHH360 0x82391c68
-// FUNCTION: SHH 0x102b1780 static ValidateName
+// FUNCTION: SHH 0x102b1780 static ValidateName // FUNCTION: SHH360 0x82390370 static ValidateName
 #include "XMLDataLoader.hpp"
 
 // FUNCTION: SHH360 0x82390440 ?GetOffset@TXMLPropertyBase@InstanceTemplates@@QBAFXZ

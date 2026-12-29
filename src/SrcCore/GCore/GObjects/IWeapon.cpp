@@ -1,3 +1,8 @@
+// cwd-x360: SrcCore\GCore
+// include-x360: ..\..
+#ifdef _XBOX
+#include <Slayer\standard\TXMLPropertyFormatter.h>
+#endif
 #include "StdDynArray.hpp"
 #include "IWeapon.h"
 #include "InstanceManager.h"
@@ -64,8 +69,6 @@ TWeaponComponentBase* TWeaponComponentController::operator()(TXMLPropertyFormatt
 	if (StrICmp(name, "GlowSubMesh") == 0) { TWeaponComponentHighlight* p = new TWeaponComponentHighlight(); p->XML_Serialize(f); return p; }
 	return TGCoreInterface::GetGCoreInterface()->ConstructCustomWeaponComponents(f, name);
 }
-
-
 TWeaponComponentBase* TWeaponComponentPrecacheController::operator()(TXMLPropertyFormatter& f, const char* name) const // FUNCTION: SHH 0x10438a50 // FUNCTION: SHH360 0x824a0648
 {
 	if (StrICmp(name, "WeaponComponentBase") == 0) { TWeaponComponentBase* p = new TWeaponComponentBase(); p->PreCache(f); delete p; return 0; }
@@ -84,9 +87,6 @@ TWeaponComponentBase* TWeaponComponentPrecacheController::operator()(TXMLPropert
 	if (StrICmp(name, "GlowSubMesh") == 0) { TWeaponComponentHighlight* p = new TWeaponComponentHighlight(); p->PreCache(f); delete p; return 0; }
 	return TGCoreInterface::GetGCoreInterface()->PrecacheCustomWeaponComponents(f, name);
 }
-
-
-
 
 
 
@@ -2382,3 +2382,4 @@ template IInstance* TScriptDefTemplate<IWeapon>::CreateDefaultInstance();
 
 // FUNCTION: SHH360 0x8318fe68 static ??__E__s_IWeaponScriptDef@@YAXXZ
 // FUNCTION: SHH360 0x832de8a0 static ??__F__s_IWeaponScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x8249e298 static ValidateName

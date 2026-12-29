@@ -20,9 +20,9 @@ static inline TEInterface* IEngine()
 #include "../../Slayer/Engine/eGraphics/system/rndDeviceManager.h"
 float autoValue1 = 0.0f;
 float autoValue2 = 0.0f;
-#ifdef _XBOX
-static const COMMAND COMMAND_INVALID = static_cast<COMMAND>(-1);
-#endif
+
+
+
 
 
 
@@ -1223,7 +1223,7 @@ void TCommandManager::LockCommand(unsigned char stream, unsigned char command, b
 
 
 
-int SortEffectsByForce(TRumble* const* pOne, TRumble* const* pTwo) // FUNCTION: SHH 0x1010d2b0 // STUB: SHH360 0x82256a60
+int SortEffectsByForce(TRumble* const* pOne, TRumble* const* pTwo) // FUNCTION: SHH 0x1010d2b0 // FUNCTION: SHH360 0x82256a60
 {
 	if ((*pOne)->GetForce() > (*pTwo)->GetForce())
 		return -1;
@@ -1653,31 +1653,31 @@ void TCommandManager::IgnoreCommandUntilRelease(unsigned char stream, unsigned c
 
 
 
-
-
-
-
-bool TCommandManager::PlayRumble(unsigned char stream, TRumble* pRumble) // FUNCTION: SHH 0x1010ca90
+bool TCommandManager::PlayRumble(TInputStreamId stream, TRumble* pRumble) // FUNCTION: SHH 0x1010ca90 // STUB: SHH360 0x8225de40 // The Xbox effect assertion is on line 1041.
 {
+#ifdef _XBOX
+	// The prototype accepts INPUT_STREAM_COUNT itself.
+	if (!IStandard->base.pIF->pDynamicParams->rumble || IStandard->base.pIF->pDynamicParams->rumbleScale == 0.0f || stream < 0 || stream > INPUT_STREAM_COUNT)
+#else
 	if (!IStandard->base.pIF->pDynamicParams->rumble || IStandard->base.pIF->pDynamicParams->rumbleScale == 0.0f || stream >= INPUT_STREAM_COUNT)
+#endif
 		return false;
 
-
 	ASSERT(pRumble);
+#ifdef _XBOX
+	INPUT_DEVICE device = m_InputStream[stream]->m_device;
+#else
 	unsigned char device = m_InputStream[stream]->m_device;
+#endif
 	unsigned char bDevID = m_InputStream[stream]->m_bDevID;
 	pRumble->m_stream = stream;
-#ifdef _XBOX
-	pRumble->m_device = static_cast<INPUT_DEVICE>(device);
-#else
 	pRumble->m_device = device;
-#endif
 	pRumble->m_bDevID = bDevID;
 	pRumble->Init();
 	m_dEffects.Add(pRumble);
 	return true;
 }
-bool TCommandManager::StopRumble(unsigned char stream, const char* pName) // FUNCTION: SHH 0x1010cb80
+bool TCommandManager::StopRumble(TInputStreamId stream, const char* pName) // FUNCTION: SHH 0x1010cb80 // FUNCTION: SHH360 0x8225d820
 {
 	for (int i = m_dEffects.Length() - 1; i >= 0; --i)
 	{
@@ -1883,7 +1883,7 @@ void TCommandManager::FlushStream(unsigned char stream, bool fBlock) // FUNCTION
 
 
 
-void TCommandManager::TickRumble() // FUNCTION: SHH 0x1010d3d0 // STUB: SHH360 0x8225df10
+void TCommandManager::TickRumble() // FUNCTION: SHH 0x1010d3d0 // STUB: SHH360 0x8225df10 // The Xbox stream assertion is on line 1359.
 {
 	bool rumbleState = IStandard->base.pIF->pDynamicParams->rumble;
 	if (m_lastRumbleState != rumbleState)
@@ -1994,7 +1994,7 @@ void TCommandManager::TickRumble() // FUNCTION: SHH 0x1010d3d0 // STUB: SHH360 0
 		}
 		if (TGO::GetPlayer())
 		{
-			unsigned char playerInputStream = static_cast<unsigned char>(static_cast<ICharacter*>(TGO::GetPlayer())->inputId);
+			TInputStreamId playerInputStream = static_cast<TInputStreamId>(static_cast<ICharacter*>(TGO::GetPlayer())->inputId);
 			if (playerInputStream >= 0 && playerInputStream < INPUT_STREAM_COUNT && m_InputStream[playerInputStream])
 			{
 				tempHack++;
@@ -3055,7 +3055,7 @@ const char* TCommandManager::BindTargetToString(unsigned char eObject, unsigned 
 
 
 
-void TRumble::Init() // FUNCTION: SHH 0x1010f6f0 // Verify the motor-scale setter expansion. // STUB: SHH360 0x82257b40
+void TRumble::Init() // FUNCTION: SHH 0x1010f6f0 // Verify the motor-scale setter expansion. // FUNCTION: SHH360 0x82257b40
 {
 	m_rMag = m_rMagnitude;
 	m_rForce = m_rMag;
@@ -3063,7 +3063,7 @@ void TRumble::Init() // FUNCTION: SHH 0x1010f6f0 // Verify the motor-scale sette
 	pInterface->Input()->SetMotorScale(IStandard->base.pIF->pDynamicParams->rumbleScale);
 }
 
-bool TRumble::Tick() // FUNCTION: SHH 0x1010f760 // Verify the duration decrement and return paths. // STUB: SHH360 0x82257b70
+bool TRumble::Tick() // FUNCTION: SHH 0x1010f760 // Verify the duration decrement and return paths. // FUNCTION: SHH360 0x82257b70
 {
 	if (!m_ulDuration)
 		return false;
@@ -3074,7 +3074,7 @@ bool TRumble::Tick() // FUNCTION: SHH 0x1010f760 // Verify the duration decremen
 	return true;
 }
 
-void TRumbleConstant::ComputeForce() // FUNCTION: SHH 0x1010f7a0 // Verify the force assignment. // STUB: SHH360 0x82257ba0
+void TRumbleConstant::ComputeForce() // FUNCTION: SHH 0x1010f7a0 // Verify the force assignment. // FUNCTION: SHH360 0x82257ba0
 {
 	m_rForce = m_rMag;
 }
@@ -3129,7 +3129,7 @@ void TRumble::Play() // FUNCTION: SHH 0x1010f8b0 // STUB: SHH360 0x82257c80
 
 
 
-void TRumbleRamp::ComputeForce() // FUNCTION: SHH 0x1010fa60 // Verify the clamp branches. // STUB: SHH360 0x82257dd0
+void TRumbleRamp::ComputeForce() // FUNCTION: SHH 0x1010fa60 // Verify the clamp branches. // FUNCTION: SHH360 0x82257dd0
 {
 	++m_ulSampleTick;
 	if (m_ulSampleTick >= m_ulSamplePeriod)
@@ -3153,7 +3153,7 @@ void TRumbleRamp::ComputeForce() // FUNCTION: SHH 0x1010fa60 // Verify the clamp
 }
 
 TRumbleRecorded::TRumbleRecorded(const char* pName, int index, float time, float fadeUpTime,
-	float fadeDownTime, bool bLoop, int rumbleSource, float range) // FUNCTION: SHH 0x1010fb10 // Verify base construction and cleanup. // STUB: SHH360 0x82257e40
+	float fadeDownTime, bool bLoop, int rumbleSource, float range) // FUNCTION: SHH 0x1010fb10 // Verify base construction and cleanup. // FUNCTION: SHH360 0x82257e40
 {
 	m_bLoop = bLoop;
 	if (bLoop)
@@ -3176,7 +3176,7 @@ void TRumbleRecorded::ComputeForce() // FUNCTION: SHH 0x1010fc10 // Verify the r
 {
 }
 
-void TRumbleRecorded::Play() // FUNCTION: SHH 0x1010fc20 // STUB: SHH360 0x82257f00
+void TRumbleRecorded::Play() // FUNCTION: SHH 0x1010fc20 // FUNCTION: SHH360 0x82257f00
 {
 	IEngine()->Input()->SetMotorSpeed(m_device, m_bDevID, m_readLeft, m_readRight);
 	if (IStandard->base.pIF->pDynamicParams->logRumble)
@@ -3186,7 +3186,7 @@ void TRumbleRecorded::Play() // FUNCTION: SHH 0x1010fc20 // STUB: SHH360 0x82257
 	}
 }
 
-bool TRumbleRecorded::Tick() // FUNCTION: SHH 0x1010fd90 // STUB: SHH360 0x822598f0
+bool TRumbleRecorded::Tick() // FUNCTION: SHH 0x1010fd90 // FUNCTION: SHH360 0x822598f0
 {
 	m_timeElapsed += TTickTime::m_tickTime;
 	bool bReturn = static_cast<IRumbleRecorder*>(IRumbleRecorder::GetSingleton())->Read(m_index, m_timeElapsed, m_timeToPlay, m_readLeft, m_readRight);
@@ -3276,7 +3276,7 @@ bool TRumbleRecorded::Tick() // FUNCTION: SHH 0x1010fd90 // STUB: SHH360 0x82259
 
 
 
-void TRumblePeriodic::Init() // FUNCTION: SHH 0x10110350 // Verify the period fallback. // STUB: SHH360 0x82258010
+void TRumblePeriodic::Init() // FUNCTION: SHH 0x10110350 // Verify the period fallback. // FUNCTION: SHH360 0x82258010
 {
 
 	TRumble::Init();
@@ -3299,7 +3299,7 @@ bool TRumblePeriodic::Tick() // FUNCTION: SHH 0x10110380 // Verify phase convers
 	return false;
 }
 
-void TRumbleSquare::ComputeForce() // FUNCTION: SHH 0x10110400 // Verify the half-period comparison. // STUB: SHH360 0x822580f0
+void TRumbleSquare::ComputeForce() // FUNCTION: SHH 0x10110400 // Verify the half-period comparison. // FUNCTION: SHH360 0x822580f0
 {
 	m_rForce = m_rAngle < 180.0 ? m_rMag : 0.0f;
 }
@@ -3334,12 +3334,12 @@ void TRumbleTriangle::ComputeForce() // FUNCTION: SHH 0x10110450 // STUB: SHH360
 	}
 }
 
-void TRumbleSawToothUp::ComputeForce() // FUNCTION: SHH 0x10110580 // Verify the rising phase expression. // STUB: SHH360 0x822581c8
+void TRumbleSawToothUp::ComputeForce() // FUNCTION: SHH 0x10110580 // Verify the rising phase expression. // FUNCTION: SHH360 0x822581c8
 {
 	m_rForce = (static_cast<float>(m_ulPeriodStep) / m_ulPeriod) * m_rMag;
 }
 
-void TRumbleSawToothDown::ComputeForce() // FUNCTION: SHH 0x101105d0 // Verify the falling phase expression. // STUB: SHH360 0x82258208
+void TRumbleSawToothDown::ComputeForce() // FUNCTION: SHH 0x101105d0 // Verify the falling phase expression. // FUNCTION: SHH360 0x82258208
 {
 
 	m_rForce = m_rMag - (static_cast<float>(m_ulPeriodStep) / m_ulPeriod) * m_rMag;
@@ -3529,7 +3529,7 @@ struct TInputDevice;
 // FUNCTION: SHH 0x10115040 ?Remove@?$TArray@PAUTRumble@@@@QAE_NH@Z // FUNCTION: SHH360 0x8225cf68
 // FUNCTION: SHH 0x101150b0 ?Sort@?$TArray@PAUTRumble@@@@QAEXP6AHPBQAUTRumble@@0@Z@Z // FUNCTION: SHH360 0x8225a500
 // FUNCTION: SHH 0x10115510 ??$rtti_cast@UICharacter@@@@YAPAUICharacter@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x8225a538
-// FUNCTION: SHH 0x10115580 ??$ClearAndDelete@U?$TArray@PAUTRumble@@@@@@YAXAAU?$TArray@PAUTRumble@@@@@Z // Verify the nonvirtual TRumble destructor recovered from the retail loop. // STUB: SHH360 0x8225cfc8
+// FUNCTION: SHH 0x10115580 ??$ClearAndDelete@U?$TArray@PAUTRumble@@@@@@YAXAAU?$TArray@PAUTRumble@@@@@Z // Verify the nonvirtual TRumble destructor recovered from the retail loop. // FUNCTION: SHH360 0x8225cfc8
 // FUNCTION: SHH 0x10115720 ??1?$TArray@UTTypeInfoPrim@@@@UAE@XZ // FUNCTION: SHH360 0x8225ba10
 // FUNCTION: SHH 0x10115830 ?OnHeapSwitch@?$TArray@UTTypeInfoPrim@@@@UAEXXZ // FUNCTION: SHH360 0x82258a68
 // FUNCTION: SHH 0x10115870 ?OnHeapReset@?$TArray@UTTypeInfoPrim@@@@UAEXXZ // FUNCTION: SHH360 0x8225ba88
@@ -3643,7 +3643,7 @@ template void TArray<TCommandBinding>::Erase(TCommandBinding*, TCommandBinding*)
 template void TArray<TCommandConfigRecord>::Erase(TCommandConfigRecord*, TCommandConfigRecord*);
 
 
-// FUNCTION: SHH 0x10114130 ??1TRumble@@QAE@XZ // Verify the implicit rumble destructor emitted by the derived effects. // STUB: SHH360 0x82256710
+// FUNCTION: SHH 0x10114130 ??1TRumble@@QAE@XZ // Verify the implicit rumble destructor emitted by the derived effects. // FUNCTION: SHH360 0x82256710
 
 // FUNCTION: SHH 0x101141a0 ?GetTypeInfo@IToggleCharacterInputDisable@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x8225a1e0
 // FUNCTION: SHH 0x101141d0 ?IsTypeOf@IToggleCharacterInputDisable@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x8225a218
@@ -3747,10 +3747,10 @@ template void TArray<TCommandConfigRecord>::Erase(TCommandConfigRecord*, TComman
 // FUNCTION: SHH360 0x82256648 ?SetDeadZone@TInputDevice@@QAAXM@Z
 // FUNCTION: SHH360 0x82256650 ?SetSaturationZone@TInputDevice@@QAAXM@Z
 // FUNCTION: SHH360 0x82256658 ?SetMotorScale@TIF_Input@@QAAXM@Z
-// STUB: SHH360 0x82256700 ?GetForce@TRumble@@QAAMXZ
+// FUNCTION: SHH360 0x82256700 ?GetForce@TRumble@@QAAMXZ
 // FUNCTION: SHH360 0x82256898 ?GetRTTIName@ICharacter@@SAPBDXZ
 // FUNCTION: SHH360 0x822568a8 ??1?$TScriptDefTemplate@UTCommandManager@@@@UAA@XZ
-// STUB: SHH360 0x82256960 ??_GTRumble@@QAAPAXI@Z
+// FUNCTION: SHH360 0x82256960 ??_GTRumble@@QAAPAXI@Z
 // FUNCTION: SHH360 0x822582f0 ??1?$TScriptDefTemplate@UIToggleCharacterInputDisable@@@@UAA@XZ
 // FUNCTION: SHH360 0x82258378 ??0?$TScriptDefTemplate@UTCommandManager@@@@QAA@PBD0IH@Z
 // FUNCTION: SHH360 0x822583c0 ?IsDefaultTemplateProperty@TPropertySystem@@UBA_NPBUTProperty@@@Z

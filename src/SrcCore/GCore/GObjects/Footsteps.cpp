@@ -1,3 +1,5 @@
+// cwd-x360: SrcCore\GCore
+// include-x360: ..\..
 // include: c:\slayer\PC
 #include <Slayer\standard\StdHash.h>
 #include "StdGlobalResource.h"
@@ -18,14 +20,12 @@
 #include "XMLDataLoader.hpp"
 static inline TEInterface* IEngine() { return IStandard->base.pIF; }
 // The PC platform name is recorded in the data. The pointer's original name is unknown.
+#ifdef _XBOX
+static const char* s_pPlatformName = "Xbox"; // GLOBAL: SHH360 0x8333f5d8
+#else
 static const char* s_pPlatformName = "PC"; // GLOBAL: SHH 0x118e56bc
+#endif
 static const char* COMMON_FOOTSTEP_RULE_FILE = "meshes\\chars\\common\\common.fts"; // GLOBAL: SHH 0x118e56c0
-
-
-
-
-
-
 
 // include: c:\slayer\pc\slayer\stdglobal
 void TFootstepManager::TFootstepRules::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10593c10 // The formatter branch and default-rule lookup reserve different temporaries. // FUNCTION: SHH360 0x8258aba8
@@ -59,7 +59,7 @@ void TFootstepManager::TFootstepRules::Init(TFootstepManager* pManager) // FUNCT
 }
 
 
-void TFootstepManager::TFootstepRules::TRuleSet::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10593db0 // STUB: SHH360 0x82589fd8
+void TFootstepManager::TFootstepRules::TRuleSet::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10593db0 // FUNCTION: SHH360 0x82589fd8
 {
 
 
@@ -543,7 +543,7 @@ template THash<TFXHandle*>::THash(unsigned int);
 struct TFXHandle;
 // FUNCTION: SHH 0x105960f0 ?Insert@?$THash@PAUTFXHandle@@@@QAE_NIPAUTFXHandle@@@Z // FUNCTION: SHH360 0x82586108
 template bool THash<TFXHandle*>::Insert(unsigned int, TFXHandle*);
-// FUNCTION: SHH 0x10597d20 ?SetDivisor@?$THash@PAUTFXHandle@@@@QAEXI@Z // STUB: SHH360 0x825858c8
+// FUNCTION: SHH 0x10597d20 ?SetDivisor@?$THash@PAUTFXHandle@@@@QAEXI@Z // FUNCTION: SHH360 0x825858c8
 template void THash<TFXHandle*>::SetDivisor(unsigned int);
 
 
@@ -689,7 +689,7 @@ template void TArray<TFootstepManager::TFootstepRules::TRuleSet::TMaterial>::Add
 // FUNCTION: SHH 0x1059be70 ??$MoveOpt@PAUTRule@TRuleSet@TFootstepRules@TFootstepManager@@PAU1234@@detail@opt@@YAXPAUTRule@TRuleSet@TFootstepRules@TFootstepManager@@00U?$IsPODTag@$0A@@01@@Z // FUNCTION: SHH360 0x825864d8
 // FUNCTION: SHH 0x1059c030 ??$MoveOpt@PAUTRuleSet@TFootstepRules@TFootstepManager@@PAU123@@detail@opt@@YAXPAUTRuleSet@TFootstepRules@TFootstepManager@@00U?$IsPODTag@$0A@@01@@Z // FUNCTION: SHH360 0x82589db8
 
-// FUNCTION: SHH 0x10595bc0 ??C?$TResource@UTFootstepRules@TFootstepManager@@@@QAEPAUTFootstepRules@TFootstepManager@@XZ // STUB: SHH360 0x82585458
+// FUNCTION: SHH 0x10595bc0 ??C?$TResource@UTFootstepRules@TFootstepManager@@@@QAEPAUTFootstepRules@TFootstepManager@@XZ // FUNCTION: SHH360 0x82585458
 template TFootstepManager::TFootstepRules* TResource<TFootstepManager::TFootstepRules>::operator->();
 // FUNCTION: SHH 0x1059b230 ??$Serialize@UTFootstepRules@TFootstepManager@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAUTFootstepRules@TFootstepManager@@AAUTArchive@@@Z // FUNCTION: SHH360 0x8258acf8
 template void TXMLPropertyTextStreamWriter::Serialize<TFootstepManager::TFootstepRules>(TXMLPropertyFormatter&, char const*, TFootstepManager::TFootstepRules&, TArchive&);

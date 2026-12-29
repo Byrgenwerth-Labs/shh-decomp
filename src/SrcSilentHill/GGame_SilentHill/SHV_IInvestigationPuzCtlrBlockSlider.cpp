@@ -1067,26 +1067,26 @@ void TXMLBlockSliderPuzzleControllerData::TickPieceHighlight(float elapsed, cons
 	}
 }
 
-void TXMLBlockSliderPiece::Display_DescriptionTID() // FUNCTION: SHH 0x10e7a2c0 // STUB: SHH360 0x82b5f078
+void TXMLBlockSliderPiece::Display_DescriptionTID() // FUNCTION: SHH 0x10e7a2c0 // FUNCTION: SHH360 0x82b5f078
 {
 	if (m_tidDescription.IsEmpty())
 		return;
-
 	_UI::ISilentHillUIManager* pUIManager = static_cast<_UI::ISilentHillUIManager*>(_UI::ISilentHillUIManager::GetSingleton());
+#ifdef _XBOX
+	pUIManager->TriggerTip(m_tidDescription, m_fDescriptionTime, false, COMMAND_INVALID);
+#else
 	pUIManager->TriggerTip(m_tidDescription, m_fDescriptionTime, false, 0x5D);
+#endif
 }
-
 void TXMLBlockSliderPiece::Remove_DescriptionTID() // FUNCTION: SHH 0x10e7a350 // FUNCTION: SHH360 0x82b5f0f8
 {
 	if (m_tidDescription.IsEmpty())
 		return;
-
 	_UI::ISilentHillUIManager* pUIManager = static_cast<_UI::ISilentHillUIManager*>(_UI::ISilentHillUIManager::GetSingleton());
 	while (pUIManager->UntriggerTip(m_tidDescription))
 	{
 	}
 }
-
 // GLOBAL: SHH 0x118fc82c
 static const char* g_pCurPieceSliderPieceOrientationStrings[] =
 {
@@ -1595,3 +1595,4 @@ template void TArray<IInvestigationPuzzleController::TMeshFadeData>::OnHeapReset
 
 // FUNCTION: SHH360 0x83198220 static ??__E__s_IInvestigationPuzzle_BlockSliderScriptDef@@YAXXZ
 // FUNCTION: SHH360 0x832e0a38 static ??__F__s_IInvestigationPuzzle_BlockSliderScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x82b5f688 ?End@?$TArray@UTXMLFocusPointref@@@@QBAPBUTXMLFocusPointref@@XZ

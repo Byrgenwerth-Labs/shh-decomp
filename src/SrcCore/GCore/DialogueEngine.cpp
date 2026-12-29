@@ -1,3 +1,8 @@
+// cwd-x360: SrcCore\GCore
+// include-x360: ..\..
+#ifdef _XBOX
+#include <Slayer\standard\StdBitField.h>
+#endif
 // include: c:\slayer\pc
 #include <slayer\stdglobal\StdGlobalResource.h>
 #include "DialogueEngine.h"
@@ -55,11 +60,6 @@ static inline TEInterface* IEngine() { return IStandard->base.pIF; }
 #ifdef _XBOX
 #include "StdBitField.h"
 #endif
-
-
-
-
-
 
 
 
@@ -1091,7 +1091,7 @@ void TDialogueEngine::ForceNextTickTime(float DeltaTime) // FUNCTION: SHH 0x1012
 
 
 
-bool TDialogueEngine::HasCinematicElapsed(float time) // FUNCTION: SHH 0x101252c0 // STUB: SHH360 0x82268aa0
+bool TDialogueEngine::HasCinematicElapsed(float time) // FUNCTION: SHH 0x101252c0 // FUNCTION: SHH360 0x82268aa0
 {
 	IStreamedCinematicManager* pCinematic = IStreamedCinematicManager::IsStreamingCinePlaying();
 	if (pCinematic && !m_bSkipping)
@@ -1105,7 +1105,7 @@ bool TDialogueEngine::HasCinematicElapsed(float time) // FUNCTION: SHH 0x101252c
 
 inline bool TDialogueEngine::IsPauseTimeAbsolute(float pause) { return pause >= 1000.0f; }
 
-void TDialogueEngine::TickDialog(float DeltaTime) // FUNCTION: SHH 0x10125350 // STUB: SHH360 0x822832b8 // GetTickCount reads m_iTime at +0x23c instead of the prototype layout at +0x230.
+void TDialogueEngine::TickDialog(float DeltaTime) // FUNCTION: SHH 0x10125350 // FUNCTION: SHH360 0x822832b8
 {
 	if (!m_bEnabled)
 		return;
@@ -4573,7 +4573,7 @@ template void TSList<TDialogueEvent>::Serialize(TArchive&);
 // FUNCTION: SHH360 0x82268760 ?Items@TCharacterInventory@@QBAABU?$TArray@PAUIPickup@@@@XZ
 // FUNCTION: SHH360 0x82268768 ?GetGlobalInstance@ILevelProperties@@SAPAU1@XZ
 // FUNCTION: SHH360 0x82268778 ?SetLastCutSceneWasSkipped@ICutscene@@SAX_N@Z
-// STUB: SHH360 0x82268788 ?GetTickCount@IStreamedCinematicManager@@QBAMXZ
+// FUNCTION: SHH360 0x82268788 ?GetTickCount@IStreamedCinematicManager@@QBAMXZ
 // FUNCTION: SHH360 0x82268790 ?GetRTTIName@IAnimatedMesh@@SAPBDXZ
 // FUNCTION: SHH360 0x82268948 ??0TStdContainerManaged@@QAA@ABU0@@Z
 // FUNCTION: SHH360 0x82268960 ??_GTStdContainerManaged@@MAAPAXI@Z
@@ -4772,7 +4772,7 @@ template void TSList<TDialogueEvent>::Serialize(TArchive&);
 // FUNCTION: SHH360 0x8226be38 ??0TCameraDirection@@QAA@XZ
 // FUNCTION: SHH360 0x8226be48 ??0TDialogueEventShortcut@@QAA@XZ
 // FUNCTION: SHH360 0x8226be88 ??0TDialogueCameraFuncAdaptor_Default@@QAA@PAUTDialogueEngine@@@Z
-// STUB: SHH360 0x8226bea8 ?IsCurCategory@TCharState@@QBA_NI@Z
+// FUNCTION: SHH360 0x8226bea8 ?IsCurCategory@TCharState@@QBA_NI@Z
 // FUNCTION: SHH360 0x8226bfb8 ?GetRTTI@IAnimatedMesh@@SA?AUTTypeInfoPrim@@XZ
 // FUNCTION: SHH360 0x8226c028 ??0TText@localization@@QAA@ABU01@@Z
 // FUNCTION: SHH360 0x8226c350 ??4TText@localization@@QAAAAU01@ABU01@@Z

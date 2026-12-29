@@ -1,16 +1,16 @@
+// cwd-x360: SrcCore\GCore
+// include-x360: ..\..
+#ifdef _XBOX
+#include <Slayer\standard\StdBitField.h>
+#else
+#include "Slayer/standard/StdBitField.h"
+#endif
 // include: c:\slayer\PC
 #include "StdDynArray.hpp"
 #include "StdSequenceOptimizers.hpp"
 #include "StdAssert.h"
 #include "AIWorldState.h"
 #include "AITools.h"
-#include "Slayer/standard/StdBitField.h"
-
-
-
-
-
-
 
 
 
@@ -146,7 +146,7 @@ void TAIWorldState::Load() // FUNCTION: SHH 0x1061f810 // FUNCTION: SHH360 0x825
 
 
 
-void TAIWorldState::AddWSProp(TAIWorldStateProperty& prop) // FUNCTION: SHH 0x1061f820 // STUB: SHH360 0x825e61b8
+void TAIWorldState::AddWSProp(TAIWorldStateProperty& prop) // FUNCTION: SHH 0x1061f820 // FUNCTION: SHH360 0x825e61b8
 {
 	m_WSProps[prop.m_eWSKey] = prop;
 	m_maskPropsSet.Set(prop.m_eWSKey);
@@ -169,7 +169,7 @@ void TAIWorldState::SetWSProp(TAIWorldStateProperty* pProp) // FUNCTION: SHH 0x1
 	}
 }
 
-void TAIWorldState::SetWSProp(EAIWorldStatePropKey eKey, TAIWorldStateProperty* pProp) // FUNCTION: SHH 0x1061f8d0 // STUB: SHH360 0x825e62b8
+void TAIWorldState::SetWSProp(EAIWorldStatePropKey eKey, TAIWorldStateProperty* pProp) // FUNCTION: SHH 0x1061f8d0 // FUNCTION: SHH360 0x825e62b8
 {
 
 
@@ -187,7 +187,7 @@ void TAIWorldState::SetWSProp(EAIWorldStatePropKey eKey, TAIWorldStateProperty* 
 
 
 
-void TAIWorldState::SetWSProp(EAIWorldStatePropKey eKey, unsigned int hSubject, EAIWorldStatePropType eType, bool bValue) // FUNCTION: SHH 0x1061f930 // STUB: SHH360 0x825e6360
+void TAIWorldState::SetWSProp(EAIWorldStatePropKey eKey, unsigned int hSubject, EAIWorldStatePropType eType, bool bValue) // FUNCTION: SHH 0x1061f930 // FUNCTION: SHH360 0x825e6360
 {
 	m_WSProps[eKey].m_eWSKey = eKey;
 	m_WSProps[eKey].m_eWSType = eType;
@@ -205,7 +205,7 @@ void TAIWorldState::SetWSProp(EAIWorldStatePropKey eKey, unsigned int hSubject, 
 
 
 
-void TAIWorldState::SetWSProp(EAIWorldStatePropKey eKey, unsigned int hSubject, EAIWorldStatePropType eType, int nValue) // FUNCTION: SHH 0x1061f9b0 // STUB: SHH360 0x825e6418
+void TAIWorldState::SetWSProp(EAIWorldStatePropKey eKey, unsigned int hSubject, EAIWorldStatePropType eType, int nValue) // FUNCTION: SHH 0x1061f9b0 // FUNCTION: SHH360 0x825e6418
 {
 	m_WSProps[eKey].m_eWSKey = eKey;
 	m_WSProps[eKey].m_eWSType = eType;
@@ -228,7 +228,7 @@ void TAIWorldState::SetWSProp(EAIWorldStatePropKey eKey, unsigned int hSubject, 
 
 
 
-void TAIWorldState::SetWSProp(EAIWorldStatePropKey eKey, unsigned int hSubject, EAIWorldStatePropType eType, unsigned int hObject) // FUNCTION: SHH 0x1061fa50 // STUB: SHH360 0x825e6500
+void TAIWorldState::SetWSProp(EAIWorldStatePropKey eKey, unsigned int hSubject, EAIWorldStatePropType eType, unsigned int hObject) // FUNCTION: SHH 0x1061fa50 // FUNCTION: SHH360 0x825e6500
 {
 	m_WSProps[eKey].m_eWSKey = eKey;
 	m_WSProps[eKey].m_eWSType = eType;
@@ -246,7 +246,7 @@ void TAIWorldState::SetWSProp(EAIWorldStatePropKey eKey, unsigned int hSubject, 
 
 
 
-void TAIWorldState::ClearWSProp(EAIWorldStatePropKey ePropKey, unsigned int hSubject) // FUNCTION: SHH 0x1061fad0 // STUB: SHH360 0x825e5f98
+void TAIWorldState::ClearWSProp(EAIWorldStatePropKey ePropKey, unsigned int hSubject) // FUNCTION: SHH 0x1061fad0 // FUNCTION: SHH360 0x825e5f98
 {
 	m_maskPropsSet.Set(ePropKey); // original quirk: calls Set instead of Unset
 }
@@ -273,7 +273,7 @@ unsigned int TAIWorldState::GetNumWSProps() const // FUNCTION: SHH 0x1061faf0 //
 
 
 
-bool TAIWorldState::HasWSProp(EAIWorldStatePropKey eKey, unsigned int __formal) // FUNCTION: SHH 0x1061fb00 // STUB: SHH360 0x825e5ff8
+bool TAIWorldState::HasWSProp(EAIWorldStatePropKey eKey, unsigned int __formal) // FUNCTION: SHH 0x1061fb00 // FUNCTION: SHH360 0x825e5ff8
 {
 	return m_maskPropsSet.IsSet(eKey);
 }
@@ -286,7 +286,7 @@ bool TAIWorldState::HasWSProp(EAIWorldStatePropKey eKey, unsigned int __formal) 
 
 
 
-TAIWorldStateProperty* TAIWorldState::GetWSProp(EAIWorldStatePropKey eKey, unsigned int __formal) // FUNCTION: SHH 0x1061fb20 // STUB: SHH360 0x825e65b8
+TAIWorldStateProperty* TAIWorldState::GetWSProp(EAIWorldStatePropKey eKey, unsigned int __formal) // FUNCTION: SHH 0x1061fb20 // FUNCTION: SHH360 0x825e65b8
 {
 	if (m_maskPropsSet.IsSet(eKey))
 	{
@@ -305,7 +305,7 @@ TAIWorldStateProperty* TAIWorldState::GetWSProp(EAIWorldStatePropKey eKey, unsig
 
 
 
-TAIWorldStateProperty* TAIWorldState::DereferenceWSProp(EAIWorldStatePropKey eKey) // FUNCTION: SHH 0x1061fb60 // STUB: SHH360 0x825e6638
+TAIWorldStateProperty* TAIWorldState::DereferenceWSProp(EAIWorldStatePropKey eKey) // FUNCTION: SHH 0x1061fb60 // FUNCTION: SHH360 0x825e6638
 {
 
 	TAIWorldStateProperty* pEvaluatedProp = GetWSProp(eKey, 0);
@@ -362,7 +362,7 @@ TAIWorldStateProperty* TAIWorldState::GetWSProp(unsigned int iProp) // FUNCTION:
 
 
 
-void TAIWorldState::CopyWorldState(TAIWorldState& worldState) // FUNCTION: SHH 0x1061fcd0 // STUB: SHH360 0x825e6828
+void TAIWorldState::CopyWorldState(TAIWorldState& worldState) // FUNCTION: SHH 0x1061fcd0 // FUNCTION: SHH360 0x825e6828
 {
 	m_maskPropsSet.Clear();
 
@@ -499,10 +499,10 @@ void TAIWorldState::DebugText(TString& text) // FUNCTION: SHH 0x1061ff70 // FUNC
 // FUNCTION: SHH 0x10620710 ??0TAIWorldStateProperty@@QAE@ABU0@@Z // FUNCTION: SHH360 0x825e60a8
 // FUNCTION: SHH 0x10620d30 ??$UninitializedCopy@PAUTAIWorldStateProperty@@PAU1@@opt@@YAXPAUTAIWorldStateProperty@@00@Z // FUNCTION: SHH360 0x825e6fc8
 // FUNCTION: SHH 0x10620db0 ??$Move@PAUTAIWorldStateProperty@@PAU1@@opt@@YAXPAUTAIWorldStateProperty@@00@Z // FUNCTION: SHH360 0x825e6ff8
-// FUNCTION: SHH 0x10620260 ?Set@?$TBitField@$0IA@@@QAEXI@Z // STUB: SHH360 0x825e5bf8
+// FUNCTION: SHH 0x10620260 ?Set@?$TBitField@$0IA@@@QAEXI@Z // FUNCTION: SHH360 0x825e5bf8
 
 // Inline and compiler-generated functions emitted in this object.
-// STUB: SHH360 0x825e5c58 ?Set@?$TBitField@$0IA@@@QAAXII@Z
+// FUNCTION: SHH360 0x825e5c58 ?Set@?$TBitField@$0IA@@@QAAXII@Z
 // FUNCTION: SHH360 0x825e5d70 ?Length@?$TArray@UTAIWorldStateProperty@@@@QBAHXZ
 // FUNCTION: SHH360 0x825e5d78 ?Begin@?$TArray@UTAIWorldStateProperty@@@@QAAPAUTAIWorldStateProperty@@XZ
 // FUNCTION: SHH360 0x825e5d80 ?End@?$TArray@UTAIWorldStateProperty@@@@QAAPAUTAIWorldStateProperty@@XZ

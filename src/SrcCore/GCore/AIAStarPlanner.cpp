@@ -1,3 +1,11 @@
+// cwd-x360: SrcCore\GCore
+// include-x360: ..\..
+#ifdef _XBOX
+#include <Slayer\standard\StdBitField.h>
+#include <Slayer\standard\StdPool.h>
+#else
+#include "Slayer/standard/StdBitField.h"
+#endif
 // include: c:\slayer\PC
 #include "StdDynArray.hpp"
 #include "StdSequenceOptimizers.hpp"
@@ -11,17 +19,9 @@
 #include "AIPlanner.h"
 #include "AITools.h"
 #include "GO.h"
-#include "Slayer/standard/StdBitField.h"
 #include "StdMem_Track.h"
 #include "StdString.h"
 #include "GObjects/AI.h"
-
-
-
-
-
-
-
 
 
 
@@ -416,7 +416,7 @@ TAIAStarMapPlanner::~TAIAStarMapPlanner() // FUNCTION: SHH 0x105e0030 // FUNCTIO
 
 
 
-void TAIAStarMapPlanner::BuildEffectActionsTable() // FUNCTION: SHH 0x105e0080 // STUB: SHH360 0x825bc100
+void TAIAStarMapPlanner::BuildEffectActionsTable() // FUNCTION: SHH 0x105e0080 // FUNCTION: SHH360 0x825bc100
 {
 	if (m_bEffectTableBuilt)
 		return;
@@ -739,7 +739,7 @@ TAIActionBase* TAIAStarMapPlanner::GetAIAction(unsigned int AStarNodeID) // FUNC
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x105e0d60 ??_GTAIAStarNodePlanner@@UAEPAXI@Z // FUNCTION: SHH360 0x825ba3f0
 
-// FUNCTION: SHH 0x105e0da0 ?IsSet@?$TBitField@$0IA@@@QBE_NI@Z // STUB: SHH360 0x825b9c90
+// FUNCTION: SHH 0x105e0da0 ?IsSet@?$TBitField@$0IA@@@QBE_NI@Z // FUNCTION: SHH360 0x825b9c90
 template bool TBitField<128>::IsSet(unsigned int) const;
 
 // FUNCTION: SHH 0x105e0e20 ??0?$TArray@W4EAIActionType@@@@QAE@XZ // FUNCTION: SHH360 0x825b9d10
@@ -809,11 +809,11 @@ template void opt::Move<TArray<EAIActionType>*, TArray<EAIActionType>*>(TArray<E
 
 // FUNCTION: SHH 0x105e12f0 ?PreAllocate@?$TSimplePool@UTAIAStarNodePlanner@@@@QAEXH@Z // FUNCTION: SHH360 0x825b9d90
 template void TSimplePool<TAIAStarNodePlanner>::PreAllocate(int);
-// FUNCTION: SHH 0x105e1400 ?Alloc@?$TSimplePool@UTAIAStarNodePlanner@@@@QAEPAUTAIAStarNodePlanner@@XZ // STUB: SHH360 0x825bb118
+// FUNCTION: SHH 0x105e1400 ?Alloc@?$TSimplePool@UTAIAStarNodePlanner@@@@QAEPAUTAIAStarNodePlanner@@XZ // FUNCTION: SHH360 0x825bb118
 template TAIAStarNodePlanner* TSimplePool<TAIAStarNodePlanner>::Alloc();
 // FUNCTION: SHH 0x105e14d0 ?Free@?$TSimplePool@UTAIAStarNodePlanner@@@@QAEXPAUTAIAStarNodePlanner@@@Z // FUNCTION: SHH360 0x825b9e58
 template void TSimplePool<TAIAStarNodePlanner>::Free(TAIAStarNodePlanner*);
-// FUNCTION: SHH 0x105e1eb0 ?GetMemory@?$TSimplePool@UTAIAStarNodePlanner@@@@AAEPAUSimplePoolNode@1@XZ // STUB: SHH360 0x825ba0d8
+// FUNCTION: SHH 0x105e1eb0 ?GetMemory@?$TSimplePool@UTAIAStarNodePlanner@@@@AAEPAUSimplePoolNode@1@XZ // FUNCTION: SHH360 0x825ba0d8
 template TSimplePool<TAIAStarNodePlanner>::SimplePoolNode* TSimplePool<TAIAStarNodePlanner>::GetMemory();
 
 // Inline and compiler-generated functions emitted in this object.

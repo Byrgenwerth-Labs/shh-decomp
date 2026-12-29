@@ -1156,7 +1156,7 @@ void _UI::TUIScreenList::UntriggerController(const TIDString& name, _UI::TUICont
 
 
 
-_UI::TUICamera::TUICamera() // FUNCTION: SHH 0x107ce8c0 // STUB: SHH360 0x8270bfe0
+_UI::TUICamera::TUICamera() // FUNCTION: SHH 0x107ce8c0 // FUNCTION: SHH360 0x8270bfe0
 {
 	float width, height;
 	TRndDeviceManager::GetCanvasResolution(width, height, 0);

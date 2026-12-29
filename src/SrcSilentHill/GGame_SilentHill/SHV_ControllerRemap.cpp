@@ -9,8 +9,10 @@
 #ifndef _XBOX
 #define INPUT_STREAM_INVALID INPUT_STREAM_COUNT // the PC remap assertion uses the past-the-end stream value, as in CommandManager.cpp
 #endif
+
 namespace {
-	enum {
+	enum
+	{
 		COMMAND_FORWARD = 0,
 		COMMAND_BACKWARD = 1,
 		COMMAND_RIGHT = 3,
@@ -54,8 +56,6 @@ namespace {
 #ifndef _XBOX
 		COMMAND_SKIP_CUTSCENE = 69,
 		COMMAND_INVALID = 93,
-#else
-		COMMAND_INVALID = -1,
 #endif
 		REMAPPABLE_STREAMS = 2
 	};

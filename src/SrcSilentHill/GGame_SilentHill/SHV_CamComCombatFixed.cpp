@@ -1,3 +1,8 @@
+// cwd-x360: SrcSilentHill\GGame_SilentHill
+// include-x360: ..\..
+#ifdef _XBOX
+#include <Slayer\standard\StdBitField.h>
+#endif
 #include <Slayer\standard\TXMLPropertyFormatter.h>
 #include "SHV_CamComCombatFixed.h"
 #include "StdDynArray.hpp"
@@ -25,11 +30,6 @@
 #include "CharScriptImplement.h"
 #include "StdColor.h"
 #include "../../Slayer/Engine/eGraphics/Helpers/Rnd3DPrim.h"
-
-
-
-
-
 
 
 
@@ -378,7 +378,7 @@ TCamComCombatFixed::TCombatTargetSequenceCategory::TCombatTargetSequenceCategory
 
 
 
-void TCamComCombatFixed::TCombatTargetSequenceCategory::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10d07f60 // STUB: SHH360 0x82a62fa8
+void TCamComCombatFixed::TCombatTargetSequenceCategory::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10d07f60 // FUNCTION: SHH360 0x82a62fa8
 {
 	f.XML_Attr("Name", m_Name);
 	f.XML_Attr("Categories", Categories);
@@ -581,7 +581,7 @@ template void TXMLPropertyTextStreamWriter::XML_ElementList<TCamComCombatFixed::
 // FUNCTION: SHH 0x10d0cf50 ??$MoveOpt@PAUTCombatTarget@TCamComCombatFixed@@PAU12@@detail@opt@@YAXPAUTCombatTarget@TCamComCombatFixed@@00U?$IsPODTag@$0A@@01@@Z // Awaiting the owning inline or template body. // FUNCTION: SHH360 0x82a63bf8
 // FUNCTION: SHH 0x10d0d070 ??$placement_new@UTCombatTargetSequenceCategory@TCamComCombatFixed@@U12@@@YAPAUTCombatTargetSequenceCategory@TCamComCombatFixed@@PAXABU01@@Z // Awaiting the owning inline or template body. // FUNCTION: SHH360 0x82a60310
 
-// FUNCTION: SHH 0x10d082a0 static ValidateName
+// FUNCTION: SHH 0x10d082a0 static ValidateName // FUNCTION: SHH360 0x82a5fb88 static ValidateName
 
 // FUNCTION: SHH360 0x82a5fce0 ?Length@?$TArray@UTCombatTargetOffset@TCamComCombatFixed@@@@QBAHXZ
 // FUNCTION: SHH360 0x82a5fd60 ?Length@?$TArray@UTCombatTargetSequenceCategory@TCamComCombatFixed@@@@QBAHXZ

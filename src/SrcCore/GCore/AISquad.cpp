@@ -1,19 +1,19 @@
+// cwd-x360: SrcCore\GCore
+// include-x360: .
+#ifdef _XBOX
+#include <GObjects\AI.h>
+#else
+#include "AI.h"
+#endif
 #include "AISquad.h"
 #include "AIActivity.h"
 #include "StdDynArray.hpp"
-#include "AI.h"
 #include "AITools.h"
 #include "AIDatabase.h"
 #include "AITriggers.h"
 #include "AIEvents.h"
 // include: c:\slayer\PC\SrcCore\GCore\GObjects
 #include "StdTimer.h"
-
-
-
-
-
-
 
 
 
@@ -170,7 +170,7 @@ void TAISquad::AddSquadMember(TAI* pAI, TBoundBox& bbox) // FUNCTION: SHH 0x106e
 
 
 
-void TAISquad::HandleDeath(TAI* pAI) // FUNCTION: SHH 0x106e21f0 // STUB: SHH360 0x8266efb0
+void TAISquad::HandleDeath(TAI* pAI) // FUNCTION: SHH 0x106e21f0 // FUNCTION: SHH360 0x8266efb0
 {
 	int iAt = -1;
 	if (m_dSquadMembers.FindItem(pAI, iAt))

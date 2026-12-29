@@ -1013,7 +1013,7 @@ float scripting::TScriptCharacter::grCtrl_CameraSpeed(int backtick) // FUNCTION:
 
 }
 
-void scripting::TScriptCharacter::PlayRumble(const char* name, float time, float fadeUpTime, float fadeDownTime, bool bLoop, float range) // FUNCTION: SHH 0x105bfb50 // STUB: SHH360 0x825a3008
+void scripting::TScriptCharacter::PlayRumble(const char* name, float time, float fadeUpTime, float fadeDownTime, bool bLoop, float range) // FUNCTION: SHH 0x105bfb50 // FUNCTION: SHH360 0x825a3008
 {
 
 
@@ -1022,10 +1022,10 @@ void scripting::TScriptCharacter::PlayRumble(const char* name, float time, float
 	if (!pPlayer)
 		pPlayer = m_owner;
 	if (pPlayer)
-		static_cast<IRumbleRecorder*>(IRumbleRecorder::GetSingleton())->PlayRumble(pPlayer->inputId, name, time, fadeUpTime, fadeDownTime, bLoop, m_owner->GetID(), range);
+		static_cast<IRumbleRecorder*>(IRumbleRecorder::GetSingleton())->PlayRumble(TInputStreamId(pPlayer->inputId), name, time, fadeUpTime, fadeDownTime, bLoop, m_owner->GetID(), range);
 }
 
-void scripting::TScriptCharacter::StopRumble(const char* name) // FUNCTION: SHH 0x105bfbe0 // STUB: SHH360 0x825a30b8
+void scripting::TScriptCharacter::StopRumble(const char* name) // FUNCTION: SHH 0x105bfbe0 // FUNCTION: SHH360 0x825a30b8
 {
 
 
@@ -1033,7 +1033,7 @@ void scripting::TScriptCharacter::StopRumble(const char* name) // FUNCTION: SHH 
 	ICharacter* pPlayer = static_cast<ICharacter*>(TGO::GetPlayer());
 	if (!pPlayer)
 		pPlayer = m_owner;
-	static_cast<IRumbleRecorder*>(IRumbleRecorder::GetSingleton())->StopRumble(pPlayer->inputId, name);
+	static_cast<IRumbleRecorder*>(IRumbleRecorder::GetSingleton())->StopRumble(TInputStreamId(pPlayer->inputId), name);
 }
 
 void scripting::TScriptCharacter::RumbleConstant(float rMagnitude, unsigned int ulDuration, float rAttackLevel, unsigned int ulAttackTime, float rFadeLevel, unsigned int ulFadeTime) // FUNCTION: SHH 0x105bfc30 // STUB: SHH360 0x825a4120
@@ -1051,7 +1051,7 @@ void scripting::TScriptCharacter::RumbleConstant(float rMagnitude, unsigned int 
 	lpConstant->m_ulFadeTime = ulFadeTime;
 
 	// Hand it to the command manager.
-	static_cast<TCommandManager*>(TCommandManager::GetSingleton())->PlayRumble(m_owner->inputId, lpConstant);
+	static_cast<TCommandManager*>(TCommandManager::GetSingleton())->PlayRumble(TInputStreamId(m_owner->inputId), lpConstant);
 }
 
 void scripting::TScriptCharacter::RumbleRamp(float rStart, float rEnd, unsigned int ulDuration, unsigned int ulSamplePeriod) // FUNCTION: SHH 0x105bfd50 // STUB: SHH360 0x825a41f0
@@ -1067,7 +1067,7 @@ void scripting::TScriptCharacter::RumbleRamp(float rStart, float rEnd, unsigned 
 	lpRamp->m_ulSamplePeriod = ulSamplePeriod;
 
 
-	static_cast<TCommandManager*>(TCommandManager::GetSingleton())->PlayRumble(m_owner->inputId, lpRamp);
+	static_cast<TCommandManager*>(TCommandManager::GetSingleton())->PlayRumble(TInputStreamId(m_owner->inputId), lpRamp);
 }
 
 void scripting::TScriptCharacter::RumblePeriodic(unsigned int ulType, float rMagnitude, unsigned int ulDuration, unsigned int ulPeriod, float rAttackLevel, unsigned int ulAttackTime, float rFadeLevel, unsigned int ulFadeTime) // FUNCTION: SHH 0x105bfe90 // STUB: SHH360 0x825a4dd0
@@ -1108,7 +1108,7 @@ void scripting::TScriptCharacter::RumblePeriodic(unsigned int ulType, float rMag
 	lpPeriodic->m_ulFadeTime = ulFadeTime;
 
 
-	static_cast<TCommandManager*>(TCommandManager::GetSingleton())->PlayRumble(m_owner->inputId, lpPeriodic);
+	static_cast<TCommandManager*>(TCommandManager::GetSingleton())->PlayRumble(TInputStreamId(m_owner->inputId), lpPeriodic);
 }
 
 
@@ -1161,14 +1161,17 @@ bool scripting::TScriptCharacter::Command_MouseMovingRight() // FUNCTION: SHH 0x
 {
 	return static_cast<TCommandManager*>(TCommandManager::GetSingleton())->IsMouseMovingRight();
 }
-// FUNCTION: SHH 0x105c1270 ??0TRumbleSquare@@QAE@XZ // Retail body remains to be reconstructed. // STUB: SHH360 0x825a42c0
-// FUNCTION: SHH 0x105c12f0 ??0TRumbleTriangle@@QAE@XZ // Retail body remains to be reconstructed. // STUB: SHH360 0x825a4318
-// FUNCTION: SHH 0x105c1370 ??0TRumbleSawToothUp@@QAE@XZ // Retail body remains to be reconstructed. // STUB: SHH360 0x825a4370
-// FUNCTION: SHH 0x105c13f0 ??0TRumbleSawToothDown@@QAE@XZ // Retail body remains to be reconstructed. // STUB: SHH360 0x825a43c8
-// FUNCTION: SHH 0x105c1470 ??0TRumbleSine@@QAE@XZ // Retail body remains to be reconstructed. // STUB: SHH360 0x825a4420
+// FUNCTION: SHH 0x105c1270 ??0TRumbleSquare@@QAE@XZ // Retail body remains to be reconstructed. // FUNCTION: SHH360 0x825a42c0
+// FUNCTION: SHH 0x105c12f0 ??0TRumbleTriangle@@QAE@XZ // Retail body remains to be reconstructed. // FUNCTION: SHH360 0x825a4318
+// FUNCTION: SHH 0x105c1370 ??0TRumbleSawToothUp@@QAE@XZ // Retail body remains to be reconstructed. // FUNCTION: SHH360 0x825a4370
+// FUNCTION: SHH 0x105c13f0 ??0TRumbleSawToothDown@@QAE@XZ // Retail body remains to be reconstructed. // FUNCTION: SHH360 0x825a43c8
+// FUNCTION: SHH 0x105c1470 ??0TRumbleSine@@QAE@XZ // Retail body remains to be reconstructed. // FUNCTION: SHH360 0x825a4420
 
 // FUNCTION: SHH360 0x825a2160 ?ControlX@TAI@@QBAMXZ
 // FUNCTION: SHH360 0x825a2168 ?ControlZ@TAI@@QBAMXZ
 // FUNCTION: SHH360 0x825a2170 ?RightStickX@TAI@@QBAMXZ
 // FUNCTION: SHH360 0x825a2178 ?RightStickZ@TAI@@QBAMXZ
 // FUNCTION: SHH360 0x825a3108 ??0TRumbleConstant@@QAA@XZ
+// FUNCTION: SHH360 0x825a2108 ??0TRumblePeriodic@@QAA@XZ
+// FUNCTION: SHH360 0x825a3148 ??1TRumblePeriodic@@QAA@XZ
+// FUNCTION: SHH360 0x825a32d0 ??0TRumbleRamp@@QAA@XZ

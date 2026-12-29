@@ -1,7 +1,17 @@
+// include-x360: c:\slayer\main\slayer\stdglobal
+// cwd-x360: SrcCore\GCore
+// include-x360: ..\..
+#ifdef _XBOX
+#include <Slayer\standard\TXMLPropertyFormatter.h>
+#endif
 // flags-x360: /D RND_EXTERNAL
 // flags: /D RND_EXTERNAL
 // include: c:\slayer\pc
+#ifdef _XBOX
+#include <StdGlobalResource.h>
+#else
 #include <slayer\stdglobal\StdGlobalResource.h>
+#endif
 #include "../../Slayer/Engine/EAnimation/CineCameraNode.h"
 #include "GObjects/IStreamedCinematicManager.h"
 #include "StdDynArray.hpp"
@@ -47,16 +57,6 @@ TArray<TGMMesh*> IStreamedCinematicManager::s_dpMeshesToDelete; // GLOBAL: SHH 0
 #include "../../Slayer/Engine/eGraphics/VisualHints/RndVisualHint_Texture.h"
 #include "../../Slayer/Standard/PC/StdMathMatrix_pc.hpp"
 int IStreamedCinematicManager::m_cameraControlledCineCount = 0;
-
-
-
-
-
-
-
-
-
-
 
 
 
@@ -129,7 +129,7 @@ void TCinMeshRenderLink::XML_Serialize(TXMLPropertyFormatter& formatter) // FUNC
 
 
 
-INSTANCE_IMPLEMENT(IStreamedCinematicManager, IEntity) // FUNCTION: SHH 0x10768810 // FUNCTION: SHH 0x10768820 // FUNCTION: SHH 0x10768830 // FUNCTION: SHH 0x10768840 // FUNCTION: SHH 0x10768850 // FUNCTION: SHH360 0x826cf648 // FUNCTION: SHH360 0x826cf658 // STUB: SHH360 0x826cf668 // FUNCTION: SHH360 0x826cf670 // FUNCTION: SHH360 0x826cf680
+INSTANCE_IMPLEMENT(IStreamedCinematicManager, IEntity) // FUNCTION: SHH 0x10768810 // FUNCTION: SHH 0x10768820 // FUNCTION: SHH 0x10768830 // FUNCTION: SHH 0x10768840 // FUNCTION: SHH 0x10768850 // FUNCTION: SHH360 0x826cf648 // FUNCTION: SHH360 0x826cf658 // FUNCTION: SHH360 0x826cf668 // FUNCTION: SHH360 0x826cf670 // FUNCTION: SHH360 0x826cf680
 
 
 
@@ -161,19 +161,19 @@ INSTANCE_IMPLEMENT(IStreamedCinematicManager, IEntity) // FUNCTION: SHH 0x107688
 
 
 
-
-
-
-
-
-
-IStreamedCinematicManager::IStreamedCinematicManager() // FUNCTION: SHH 0x10768890 // STUB: SHH360 0x826d5d38
+IStreamedCinematicManager::IStreamedCinematicManager() // FUNCTION: SHH 0x10768890 // FUNCTION: SHH360 0x826d5d38
 	: m_bMuteMusicBus(true), m_bMuteAmbianceBus(true), m_bMuteExplosionsBus(true),
 	  m_bMuteImpactsBus(true), m_bMuteAllOtherBusses(true), m_streamLevelDataWhilePlaying(false),
-	  m_skipStream(false), m_isCinematicLoaded(false), unk230(false),
+	  m_skipStream(false), m_isCinematicLoaded(false),
+#ifndef _XBOX
+	  unk230(false),
+#endif
 	  m_pStreamingCinToSkipIfSkipped(0), m_abortedCinematicByPredecessor(false),
-	  m_LastFOV(0.0f), m_WasGodModeOn(false), m_cineSize(-1), m_iTick(0), m_iTime(0.0f),
-	  m_fracTick(0.0f), m_iTime_LastFrame(0.0f), m_iTime_ThisShot(0.0f), m_iShotIndex(-1),
+	  m_LastFOV(0.0f), m_WasGodModeOn(false),
+#ifndef _XBOX
+	  m_cineSize(-1),
+#endif
+	  m_iTick(0), m_iTime(0.0f), m_fracTick(0.0f), m_iTime_LastFrame(0.0f), m_iTime_ThisShot(0.0f), m_iShotIndex(-1),
 	  m_audioTimeElapsedLastFrame(0.0f), m_ghostNonActors(false), m_dynamicLoad(false),
 	  m_dynamicLoadPredecessorWaitTime(0.0f), m_directorToLoadAfter(0), m_retriggerable(true),
 	  m_looping(false), m_rFOV(0.0f), m_played(false), m_playingIndex(0), m_cine_ticks(0),
@@ -187,7 +187,7 @@ IStreamedCinematicManager::IStreamedCinematicManager() // FUNCTION: SHH 0x107688
 	m_cameraTransformIsSet = false;
 	m_timerGroup = 18;
 }
-IStreamedCinematicManager::~IStreamedCinematicManager() // FUNCTION: SHH 0x10768bc0 // STUB: SHH360 0x826d7488
+IStreamedCinematicManager::~IStreamedCinematicManager() // FUNCTION: SHH 0x10768bc0 // FUNCTION: SHH360 0x826d7488
 {
 	StopStreamedCinematic(true, false, true);
 	ClearStreamedCinematic();
@@ -211,16 +211,16 @@ IStreamedCinematicManager::~IStreamedCinematicManager() // FUNCTION: SHH 0x10768
 
 
 
-
 void IStreamedCinematicManager::Prop_Serialize() // FUNCTION: SHH 0x10768d40 // STUB: SHH360 0x826cf700
 {
 	IObject::Prop_Serialize();
 	GetClassScriptDef()->Prop_AddStr("Cinematic Stream Name", m_strCinematicStream, 0)
 		->SetHelpText("Name of cinematic stream to be played")
 		->nSlayEdPropType = 2;
+#ifndef _XBOX
 	GetClassScriptDef()->Prop_AddStr("Cinematic Audio Name Override", m_strCinematicAudioOverride, 0)
 		->SetHelpText("The name of the audio stream. If this is not set the \"Cinematic Stream Name\" is used.");
-
+#endif
 	if (GetClassScriptDef()->Prop_AddGrpBegin_(this, "Audio Settings", 0, __FILE__, __LINE__))
 	{
 		m_cineMusic.mSound.Prop_Serialize(GetClassScriptDef(), 0);
@@ -278,7 +278,7 @@ void IStreamedCinematicManager::PreCache() // FUNCTION: SHH 0x10768f10 // STUB: 
 	Mem_PopCategory("PreCacheCinematic");
 }
 
-int IStreamedCinematicManager::GetAnimSize() // FUNCTION: SHH 0x107691c0 // The reconstructed body still differs from retail in the compiler comparison. // STUB: SHH360 0x826d0e70
+int IStreamedCinematicManager::GetAnimSize() // FUNCTION: SHH 0x107691c0 // The reconstructed body still differs from retail in the compiler comparison. // FUNCTION: SHH360 0x826d0e70
 {
 	return m_assetData->GetAnimSize();
 }
@@ -347,7 +347,7 @@ bool IStreamedCinematicManager::Init() // FUNCTION: SHH 0x10769300 // STUB: SHH3
 }
 
 
-void IStreamedCinematicManager::InitInLevel() // FUNCTION: SHH 0x107695d0 // STUB: SHH360 0x826d8800
+void IStreamedCinematicManager::InitInLevel() // FUNCTION: SHH 0x107695d0 // FUNCTION: SHH360 0x826d8800
 {
 	InitCinematic();
 	if (m_cinematicOrder == 0)
@@ -448,20 +448,20 @@ void IStreamedCinematicManager::InitCinematic() // FUNCTION: SHH 0x10769950 // S
 		InitStreamedCinematic();
 		TTimerManager::PopTimer(__FILE__, __LINE__);
 	}
+#ifndef _XBOX
 	if (!m_strCinematicAudioOverride.IsEmpty())
 		m_cineMusic.Init(this, *m_strCinematicAudioOverride, m_bAutoPlaySoundTrack);
 	else
+#endif
 		m_cineMusic.Init(this, *m_strCinematicStream, m_bAutoPlaySoundTrack);
 	IObject::InitInLevel();
 	Mem_PopCategory("StreamedCinematic");
 }
-
 void IStreamedCinematicManager::SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList) // FUNCTION: SHH 0x10769a60
 {
 	IEntity::SlayEd_QueryDrawInfo(dList);
 }
-
-TStreamedCinematicObject* IStreamedCinematicManager::FindObject(const TIDString& meshName) const // FUNCTION: SHH 0x10769a80 // STUB: SHH360 0x826d19d8
+TStreamedCinematicObject* IStreamedCinematicManager::FindObject(const TIDString& meshName) const // FUNCTION: SHH 0x10769a80 // FUNCTION: SHH360 0x826d19d8
 {
 	for (int i = 0; i < m_dObject.Length(); ++i)
 	{
@@ -557,7 +557,7 @@ void IStreamedCinematicManager::InitializeObjects() // FUNCTION: SHH 0x10769b60 
 
 
 
-bool IStreamedCinematicManager::ReserveMeshInstance(const TIDString& meshName, bool setPositionAtStartup, const TString& instanceName) // FUNCTION: SHH 0x1076a030 // STUB: SHH360 0x826d7718
+bool IStreamedCinematicManager::ReserveMeshInstance(const TIDString& meshName, bool setPositionAtStartup, const TString& instanceName) // FUNCTION: SHH 0x1076a030 // FUNCTION: SHH360 0x826d7718
 {
 	if (FindObject(meshName))
 		return false;
@@ -594,7 +594,7 @@ bool IStreamedCinematicManager::ReserveMeshInstance(const TIDString& meshName, b
 }
 
 
-bool IStreamedCinematicManager::SetMeshInstanceToFinalPosition(const TIDString& meshName, const TString& instanceName) // FUNCTION: SHH 0x1076a360 // STUB: SHH360 0x826d31a0
+bool IStreamedCinematicManager::SetMeshInstanceToFinalPosition(const TIDString& meshName, const TString& instanceName) // FUNCTION: SHH 0x1076a360 // FUNCTION: SHH360 0x826d31a0
 {
 	TMatrix4 matrix;
 	for (int i = 0; i < m_assetData->ObjectCount(); ++i)
@@ -690,7 +690,7 @@ bool IStreamedCinematicManager::AssignMeshInstance(const TIDString& meshName, IO
 
 bool IStreamedCinematicManager::LoadMesh(const TIDString& meshName, const char* targetName, const char* subMesh,
 	const char* textureSuffix, bool isMesh, const TArray<TCinMeshRenderLink>& renderLinks,
-	bool startGhosted, bool startAnimGhosted, bool endGhosted, bool disableStreaming, TString strDialogueID) // FUNCTION: SHH 0x1076aba0 // STUB: SHH360 0x826d79c8
+	bool startGhosted, bool startAnimGhosted, bool endGhosted, bool disableStreaming, TString strDialogueID) // FUNCTION: SHH 0x1076aba0 // FUNCTION: SHH360 0x826d79c8
 {
 	bool success = false;
 	for (int i = 0; i < m_assetData->ObjectCount(); ++i)
@@ -1254,10 +1254,9 @@ void IStreamedCinematicManager::CinObjects_Elapse(float& startFrameShotElapsed, 
 
 
 
-
-
 void IStreamedCinematicManager::Tick(const TGTickParams& __params) // FUNCTION: SHH 0x1076d820 // STUB: SHH360 0x826d3d18
 {
+#ifndef _XBOX
 	if (unk230)
 	{
 		_UI::IUIManager* pUI = _UI::IUIManager::Instance();
@@ -1268,6 +1267,7 @@ void IStreamedCinematicManager::Tick(const TGTickParams& __params) // FUNCTION: 
 		}
 		return;
 	}
+#endif
 	if (m_iTime < 1.0 && IsPlaying())
 	{
 		if (!m_strCinematicStream.IsEmpty() && ContainsCameraData())
@@ -1374,7 +1374,7 @@ exitTick:
 
 
 
-void IStreamedCinematicManager::Pre_ElapseDirector() // FUNCTION: SHH 0x1076e510 // STUB: SHH360 0x826d2370
+void IStreamedCinematicManager::Pre_ElapseDirector() // FUNCTION: SHH 0x1076e510 // FUNCTION: SHH360 0x826d2370
 {
 	if (!IsPlaying())
 		return;
@@ -1395,7 +1395,7 @@ void IStreamedCinematicManager::ClearStreamedCinematic() // FUNCTION: SHH 0x1076
 	if (s_dCurrentlyPlaying.Contains(this))
 		s_dCurrentlyPlaying.Remove(s_dCurrentlyPlaying.Idx(this));
 }
-void IStreamedCinematicManager::InitStreamedCinematic() // FUNCTION: SHH 0x1076e600 // STUB: SHH360 0x826d8300
+void IStreamedCinematicManager::InitStreamedCinematic() // FUNCTION: SHH 0x1076e600 // FUNCTION: SHH360 0x826d8300
 {
 	m_cine_ticks = static_cast<int>(m_assetData->Duration());
 	if (m_pEventManager)
@@ -1584,10 +1584,9 @@ void IStreamedCinematicManager::PreCacheEventManager(const TString& resource) //
 
 
 
-
-
 bool IStreamedCinematicManager::PlayStreamedCinematic() // FUNCTION: SHH 0x1076ed00 // STUB: SHH360 0x826d65a8
 {
+#ifndef _XBOX
 	if (!m_strCinematicStream.IsEmpty() && ContainsCameraData())
 	{
 		_UI::IUIManager* pUI = _UI::IUIManager::Instance();
@@ -1597,6 +1596,7 @@ bool IStreamedCinematicManager::PlayStreamedCinematic() // FUNCTION: SHH 0x1076e
 			return false;
 		}
 	}
+#endif
 	if (m_cinematicOrder > 0)
 		static_cast<ICinematicLoader*>(ICinematicLoader::GetSingleton())->EnsureLoaded(m_cinematicOrder - 1);
 
@@ -1700,7 +1700,7 @@ bool IStreamedCinematicManager::PlayStreamedCinematic() // FUNCTION: SHH 0x1076e
 
 
 
-void IStreamedCinematicManager::SetCameraTransformOffset(const TMatrix4& offset) // FUNCTION: SHH 0x1076f790 // STUB: SHH360 0x826cfa90
+void IStreamedCinematicManager::SetCameraTransformOffset(const TMatrix4& offset) // FUNCTION: SHH 0x1076f790 // FUNCTION: SHH360 0x826cfa90
 {
 	m_cameraTransform = offset;
 	m_cameraTransformIsSet = true;
@@ -1826,7 +1826,7 @@ void IStreamedCinematicManager::StopStreamedCinematic(bool skipAll, bool allowLo
 
 
 
-void IStreamedCinematicManager::Event_CineEnd() // FUNCTION: SHH 0x1076fd10 // STUB: SHH360 0x826d11f8
+void IStreamedCinematicManager::Event_CineEnd() // FUNCTION: SHH 0x1076fd10 // FUNCTION: SHH360 0x826d11f8
 {
 	if ((m_assetData.IsPtrValid() && m_assetData->ContainsCameraData()) || m_resetCameraOnEnd)
 	{
@@ -1843,7 +1843,7 @@ void IStreamedCinematicManager::Event_CineEnd() // FUNCTION: SHH 0x1076fd10 // S
 
 
 
-bool IStreamedCinematicManager::IsCinematicLoaded() const // FUNCTION: SHH 0x1076fe10 // STUB: SHH360 0x826cfac0
+bool IStreamedCinematicManager::IsCinematicLoaded() const // FUNCTION: SHH 0x1076fe10 // FUNCTION: SHH360 0x826cfac0
 {
 	return m_isCinematicLoaded;
 }
@@ -1881,7 +1881,7 @@ void IStreamedCinematicManager::GetPlayInfo(TStreamCinematicStatus& status) // F
 	}
 }
 
-int IStreamedCinematicManager::GetStreamedCinematicLength() // FUNCTION: SHH 0x107701b0 // STUB: SHH360 0x826cfac8
+int IStreamedCinematicManager::GetStreamedCinematicLength() // FUNCTION: SHH 0x107701b0 // FUNCTION: SHH360 0x826cfac8
 {
 	int length = 0;
 	length += m_cine_ticks;
@@ -1890,7 +1890,7 @@ int IStreamedCinematicManager::GetStreamedCinematicLength() // FUNCTION: SHH 0x1
 
 
 
-void IStreamedCinematicManager::UpdateStreamCheck(float fElapsed) // FUNCTION: SHH 0x107701e0 // STUB: SHH360 0x826d12f8
+void IStreamedCinematicManager::UpdateStreamCheck(float fElapsed) // FUNCTION: SHH 0x107701e0 // FUNCTION: SHH360 0x826d12f8
 {
 	if (m_fileSeek)
 	{
@@ -1922,27 +1922,27 @@ void IStreamedCinematicManager::UpdateStreamCheck(float fElapsed) // FUNCTION: S
 
 
 
-
-
-
-
-
-
-
+#ifdef _XBOX
+int IStreamedCinematicManager::GetCineSize() const // FUNCTION: SHH360 0x826d2450
+{
+	return m_assetData->GetAnimSize();
+}
+#else
 int IStreamedCinematicManager::GetCineSize() // FUNCTION: SHH 0x10770320 // The reconstructed body still differs from retail in the compiler comparison.
 {
 	if (m_cineSize == -1)
 		m_cineSize = m_assetData->GetAnimSize();
 	return m_cineSize;
 }
-void IStreamedCinematicManager::OnStreamsBegin() // FUNCTION: SHH 0x10770360 // STUB: SHH360 0x826cfad0
+#endif
+void IStreamedCinematicManager::OnStreamsBegin() // FUNCTION: SHH 0x10770360 // FUNCTION: SHH360 0x826cfad0
 {
 	static_cast<ICinematicsManager*>(ICinematicsManager::GetSingleton())->Pause(false);
 	m_bWaitingForStreams = false;
 }
 
 
-void IStreamedCinematicManager::OnStreamsStop() // FUNCTION: SHH 0x107703a0 // STUB: SHH360 0x826d13a8
+void IStreamedCinematicManager::OnStreamsStop() // FUNCTION: SHH 0x107703a0 // FUNCTION: SHH360 0x826d13a8
 {
 	m_cineMusic.Stop();
 	TSoundAPI::GetSingleton()->StopDuck();
@@ -2030,7 +2030,7 @@ bool TCineMusic::ReadyToStart(float elapsed) // FUNCTION: SHH 0x10770540 // Veri
 
 
 
-void TCineMusic::Stop() // FUNCTION: SHH 0x10770590 // Verify the stream-skip flag and playback stop sequence. // STUB: SHH360 0x826cfce0
+void TCineMusic::Stop() // FUNCTION: SHH 0x10770590 // Verify the stream-skip flag and playback stop sequence. // FUNCTION: SHH360 0x826cfce0
 {
 	IAudioManager::GetSingleton()->SetTriggeringItem(IAudioManager::PLAYER);
 	if (mSound.IsValid())
@@ -2193,7 +2193,7 @@ template void TArray<TTextureHintRecord>::Add<TTextureHintRecord const*>(TTextur
 // FUNCTION: SHH 0x10772b30 ?IsEditorType@IStreamedCinematicManager@@UBE_NXZ // FUNCTION: SHH360 0x826d5f68
 // FUNCTION: SHH 0x10776a90 ?CreateInstance@?$TScriptDefTemplate@UIStreamedCinematicManager@@@@UAEPAUIInstance@@XZ // FUNCTION: SHH360 0x826d00a8
 // FUNCTION: SHH 0x10776c10 ?GetTypeInfo@?$TScriptDefTemplate@UIStreamedCinematicManager@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x826d1458
-// FUNCTION: SHH 0x10776c40 ?CreateDefaultInstance@?$TScriptDefTemplate@UIStreamedCinematicManager@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x826d5fe0
+// FUNCTION: SHH 0x10776c40 ?CreateDefaultInstance@?$TScriptDefTemplate@UIStreamedCinematicManager@@@@MAEPAUIInstance@@XZ // FUNCTION: SHH360 0x826d5fe0
 // FUNCTION: SHH 0x10776de0 ??_E?$TScriptDefTemplate@UIStreamedCinematicManager@@@@UAEPAXI@Z // FUNCTION: SHH360 0x826d0180
 // FUNCTION: SHH 0x10772be0 ??1TUnfoundObject@IStreamedCinematicManager@@QAE@XZ // Needs the original member call site to emit the protected record instantiation. // FUNCTION: SHH360 0x826cfa88
 // FUNCTION: SHH 0x10772d60 ??0?$TArray@UTUnfoundObject@IStreamedCinematicManager@@@@QAE@XZ // FUNCTION: SHH360 0x826d0220
@@ -2359,3 +2359,6 @@ void TCineMusic::AdjustElapsed(float time, float& elapsed, float& m_audioTimeEla
 // FUNCTION: SHH360 0x832df4b0 static ??__F__s_IStreamedCinematicManagerScriptDef@@YAXXZ
 // FUNCTION: SHH360 0x832df4c0 static ??__F?s_dCurrentlyPlaying@IStreamedCinematicManager@@2U?$TArray@PAUIStreamedCinematicManager@@@@A@@YAXXZ
 // FUNCTION: SHH360 0x832df4d0 static ??__F?s_dpMeshesToDelete@IStreamedCinematicManager@@0U?$TArray@PAUTGMMesh@@@@A@@YAXXZ
+// FUNCTION: SHH360 0x826d01d0 ?GetPtr@?$TResource@UTAnimatedCinematicData@@@@QBAPBUTAnimatedCinematicData@@XZ
+// FUNCTION: SHH360 0x826d13d8 ??C?$TResource@UTAnimatedCinematicData@@@@QBAPBUTAnimatedCinematicData@@XZ
+// FUNCTION: SHH360 0x826cf448 static ValidateName
