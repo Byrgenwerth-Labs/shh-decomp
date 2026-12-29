@@ -456,3 +456,4 @@ void TRndVFXDepthOfField::SetParams(float power, float _near, float focusPoint, 
 
 
 }
+// FUNCTION: SHH360 0x8297aa00 static GetInternalTextureStageIndex

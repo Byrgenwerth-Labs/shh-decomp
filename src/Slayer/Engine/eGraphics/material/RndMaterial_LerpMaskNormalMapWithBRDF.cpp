@@ -235,7 +235,7 @@ void TRndMaterial_LerpMaskNormalMapWithBRDF::DetachFromRenderable(TRndRenderable
 
 
 
-inline void TRndMaterial_LerpMaskNormalMapWithBRDF::ProcessVisualHints(TRndRenderable* pRenderable, bool& bUseSunlight, unsigned int& numProjectors, unsigned int& numPerPixels, bool& bUseLightmaps, bool& bLightAsStatic) // FUNCTION: SHH 0x110a9af0 // STUB: SHH360 0x828cf378
+inline void TRndMaterial_LerpMaskNormalMapWithBRDF::ProcessVisualHints(TRndRenderable* pRenderable, bool& bUseSunlight, unsigned int& numProjectors, unsigned int& numPerPixels, bool& bUseLightmaps, bool& bLightAsStatic) // FUNCTION: SHH 0x110a9af0 // FUNCTION: SHH360 0x828cf378
 {
 #define RND_VISUALHINT_PROCESS_TEXTUREREADMASK
 #include "RndVisualHintProcess.hpp"
@@ -296,6 +296,7 @@ void TRndMaterial_LerpMaskNormalMapWithBRDF::Render(TRndRenderable* pRenderable)
 
 // FUNCTION: SHH 0x110a9ab0 ??_GTRndMaterial_LerpMaskNormalMapWithBRDF@@UAEPAXI@Z // FUNCTION: SHH360 0x828cc6e8
 
-// FUNCTION: SHH 0x110a8460 static UnloadMaterialShaders
-// FUNCTION: SHH 0x110a78c0 static LoadMaterialShaders
-// FUNCTION: SHH 0x110a9210 static SetMaterialShaders
+// FUNCTION: SHH 0x110a8460 static UnloadMaterialShaders // FUNCTION: SHH360 0x828cbbc8 static DeleteShaderLookupTables
+// FUNCTION: SHH 0x110a78c0 static LoadMaterialShaders // FUNCTION: SHH360 0x828cc0b0 static CreateShaderLookupTables
+// FUNCTION: SHH 0x110a9210 static SetMaterialShaders // FUNCTION: SHH360 0x828cbcc0 static EnableShaders
+// FUNCTION: SHH360 0x828cbb90 static GetInternalTextureStageIndex

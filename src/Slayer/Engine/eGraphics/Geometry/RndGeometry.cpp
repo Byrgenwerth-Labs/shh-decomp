@@ -182,7 +182,7 @@ TRndGeometry::~TRndGeometry() // FUNCTION: SHH 0x11041440 // FUNCTION: SHH360 0x
 
 
 
-void TRndGeometry::LoadBlendShapeData(TArchive& archive) // FUNCTION: SHH 0x11041600 // STUB: SHH360 0x8285fa58
+void TRndGeometry::LoadBlendShapeData(TArchive& archive) // FUNCTION: SHH 0x11041600 // FUNCTION: SHH360 0x8285fa58
 {
 	archive << m_blendShapeData.m_numBlendShapes;
 	if (m_blendShapeData.m_numBlendShapes)
@@ -911,7 +911,7 @@ bool TRndGeometry::BlendShapesActive() // FUNCTION: SHH 0x11042fd0 // STUB: SHH3
 
 
 
-void TRndGeometry::PrepareRender() // FUNCTION: SHH 0x11043110 // STUB: SHH360 0x82861278
+void TRndGeometry::PrepareRender() // FUNCTION: SHH 0x11043110 // FUNCTION: SHH360 0x82861278
 {
 	const TRndDynamicRenderable* pParent = GetTransformParent();
 	const bool bGeometryInWorldSpace = IsGeometryInWorldSpace();
@@ -1066,7 +1066,7 @@ TRndGeometryRef::TRndGeometryRef() // FUNCTION: SHH 0x11043d20 // FUNCTION: SHH3
 	m_pTemplate = 0;
 }
 
-void TRndGeometryRef::PrepareRender() // FUNCTION: SHH 0x11043d60 // STUB: SHH360 0x82861d68
+void TRndGeometryRef::PrepareRender() // FUNCTION: SHH 0x11043d60 // FUNCTION: SHH360 0x82861d68
 {
 	const TRndDynamicRenderable* pParent = GetTransformParent();
 	const bool bGeometryInWorldSpace = IsGeometryInWorldSpace();

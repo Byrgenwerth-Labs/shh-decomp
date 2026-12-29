@@ -264,7 +264,7 @@ void TRndMaterial_GroundFog::DetachFromRenderable(TRndRenderable* pRenderable) /
 
 
 
-RND_FORCEINLINE void TRndMaterial_GroundFog::ProcessVisualHints(TRndRenderable* pRenderable, bool& bUseSunlight, unsigned int& numProjectors, unsigned int& numPerPixels, bool& bUseLightmaps, bool& bLightAsStatic) // FUNCTION: SHH 0x1109cd10 // STUB: SHH360 0x828bd6c0
+RND_FORCEINLINE void TRndMaterial_GroundFog::ProcessVisualHints(TRndRenderable* pRenderable, bool& bUseSunlight, unsigned int& numProjectors, unsigned int& numPerPixels, bool& bUseLightmaps, bool& bLightAsStatic) // FUNCTION: SHH 0x1109cd10 // FUNCTION: SHH360 0x828bd6c0
 {
 #define RND_VISUALHINT_PROCESS_GROUNDFOG
 #include "RndVisualHintProcess.hpp"
@@ -308,6 +308,7 @@ void TRndMaterial_GroundFog::Render(TRndRenderable* pRenderable) // FUNCTION: SH
 
 // FUNCTION: SHH 0x1109cc40 ??_ETRndMaterial_GroundFog@@UAEPAXI@Z // FUNCTION: SHH360 0x828bbe58
 
-// FUNCTION: SHH 0x1109a500 static LoadMaterialShaders
-// FUNCTION: SHH 0x1109b0a0 static UnloadMaterialShaders
-// FUNCTION: SHH 0x1109c330 static SetMaterialShaders
+// FUNCTION: SHH 0x1109a500 static LoadMaterialShaders // FUNCTION: SHH360 0x828bb820 static CreateShaderLookupTables
+// FUNCTION: SHH 0x1109b0a0 static UnloadMaterialShaders // FUNCTION: SHH360 0x828bb008 static DeleteShaderLookupTables
+// FUNCTION: SHH 0x1109c330 static SetMaterialShaders // FUNCTION: SHH360 0x828bb100 static EnableShaders
+// FUNCTION: SHH360 0x828bac30 static GetInternalTextureStageIndex

@@ -177,7 +177,7 @@ void TRndMaterial_Skin::DetachFromRenderable(TRndRenderable* pRenderable) // FUN
 
 
 
-inline void TRndMaterial_Skin::ProcessVisualHints(TRndRenderable* pRenderable, bool& bUseSunlight, unsigned int& numProjectors, unsigned int& numPerPixels, bool& bUseLightmaps, bool& bLightAsStatic) // FUNCTION: SHH 0x110d3270 // STUB: SHH360 0x828ff948
+inline void TRndMaterial_Skin::ProcessVisualHints(TRndRenderable* pRenderable, bool& bUseSunlight, unsigned int& numProjectors, unsigned int& numPerPixels, bool& bUseLightmaps, bool& bLightAsStatic) // FUNCTION: SHH 0x110d3270 // FUNCTION: SHH360 0x828ff948
 {
 #include "RndVisualHintProcess.hpp"
 }
@@ -236,6 +236,7 @@ void TRndMaterial_Skin::Render(TRndRenderable* pRenderable) // FUNCTION: SHH 0x1
 
 // FUNCTION: SHH 0x110d3230 ??_ETRndMaterial_Skin@@UAEPAXI@Z // FUNCTION: SHH360 0x828fe190
 
-// FUNCTION: SHH 0x110d14c0 static LoadMaterialShaders
-// FUNCTION: SHH 0x110d2060 static UnloadMaterialShaders
-// FUNCTION: SHH 0x110d2b20 static SetMaterialShaders
+// FUNCTION: SHH 0x110d14c0 static LoadMaterialShaders // FUNCTION: SHH360 0x828fdb58 static CreateShaderLookupTables
+// FUNCTION: SHH 0x110d2060 static UnloadMaterialShaders // FUNCTION: SHH360 0x828fd6a8 static DeleteShaderLookupTables
+// FUNCTION: SHH 0x110d2b20 static SetMaterialShaders // FUNCTION: SHH360 0x828fd7a0 static EnableShaders
+// FUNCTION: SHH360 0x828fd670 static GetInternalTextureStageIndex

@@ -655,7 +655,7 @@ void TRndDecalAgent::Execute() // FUNCTION: SHH 0x11102c30 // STUB: SHH360 0x829
 }
 
 
-static inline TResource<TRndTexture> GetGeometryLightmap(TRndGeometry* pRenderable) // FUNCTION: SHH 0x11104ad0 static GetGeometryLightmap
+static inline TResource<TRndTexture> GetGeometryLightmap(TRndGeometry* pRenderable) // FUNCTION: SHH 0x11104ad0 static GetGeometryLightmap // FUNCTION: SHH360 0x8292b580 static GetGeometryLightmap
 {
 	if (!pRenderable->GetLightmappedSortFlag())
 	{

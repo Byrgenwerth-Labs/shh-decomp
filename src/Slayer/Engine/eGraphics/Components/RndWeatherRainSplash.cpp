@@ -295,7 +295,7 @@ float TRndRainSplash::GetRandomLifetime() const // FUNCTION: SHH 0x11185c90 // F
 	return TRndWeatherManager::RandInRange(m_rainSplashLifeSpanMin, m_rainSplashLifeSpanMax);
 }
 
-static inline unsigned int GetKeyFromPointer(const void* ptr)
+static inline unsigned int GetKeyFromPointer(const void* ptr) // FUNCTION: SHH360 0x829a2ab0 static GetKeyFromPointer
 {
 	return reinterpret_cast<unsigned int>(ptr) >> 4;
 }

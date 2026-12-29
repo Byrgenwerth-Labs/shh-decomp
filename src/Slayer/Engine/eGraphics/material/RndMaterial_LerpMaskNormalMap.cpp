@@ -249,7 +249,11 @@ inline void TRndMaterial_LerpMaskNormalMap::ProcessLerpVisualHint(TRndVisualHint
 {
 	TRndVisualHint_Lerp* pLerpHint = static_cast<TRndVisualHint_Lerp*>(pHint);
 	const float startThreshold = 1.0f;
+#ifdef _XBOX
+	const float targetThreshold = 0.0f - m_range;
+#else
 	const float targetThreshold = 0.0 - m_range;
+#endif
 	lerpValues[0] = startThreshold + (targetThreshold - startThreshold) * pLerpHint->m_percentile;
 }
 
@@ -272,18 +276,14 @@ inline void TRndMaterial_LerpMaskNormalMap::ProcessLerpVisualHint(TRndVisualHint
 
 
 
-
-
-
-
-inline void TRndMaterial_LerpMaskNormalMap::ProcessVisualHints(TRndRenderable* pRenderable, bool& bUseSunlight, unsigned int& numProjectors, unsigned int& numPerPixels, bool& bUseLightmaps, bool& bLightAsStatic) // FUNCTION: SHH 0x110a5d90 // STUB: SHH360 0x828ca208
+inline void TRndMaterial_LerpMaskNormalMap::ProcessVisualHints(TRndRenderable* pRenderable, bool& bUseSunlight, unsigned int& numProjectors, unsigned int& numPerPixels, bool& bUseLightmaps, bool& bLightAsStatic) // FUNCTION: SHH 0x110a5d90 // FUNCTION: SHH360 0x828ca208
 {
 #define RND_VISUALHINT_PROCESS_LERPMASK
 #include "RndVisualHintProcess.hpp"
 #undef RND_VISUALHINT_PROCESS_LERPMASK
 }
 
-inline void TRndMaterial_LerpMaskNormalMap::ProcessVisualHintsShadowPass(TRndRenderable* pRenderable) // FUNCTION: SHH 0x110a7260 // STUB: SHH360 0x828c8200
+inline void TRndMaterial_LerpMaskNormalMap::ProcessVisualHintsShadowPass(TRndRenderable* pRenderable) // FUNCTION: SHH 0x110a7260 // FUNCTION: SHH360 0x828c8200
 {
 	float lerpValues[2] = { m_lerpThresholdMinRange[0], m_lerpThresholdMinRange[1] };
 
@@ -345,6 +345,7 @@ void TRndMaterial_LerpMaskNormalMap::Render(TRndRenderable* pRenderable) // FUNC
 
 
 // FUNCTION: SHH 0x110a5d50 ??_ETRndMaterial_LerpMaskNormalMap@@UAEPAXI@Z // FUNCTION: SHH360 0x828c89c0
-// FUNCTION: SHH 0x110a3c10 static LoadMaterialShaders
-// FUNCTION: SHH 0x110a47b0 static UnloadMaterialShaders
-// FUNCTION: SHH 0x110a54e0 static SetMaterialShaders
+// FUNCTION: SHH 0x110a3c10 static LoadMaterialShaders // FUNCTION: SHH360 0x828c82a8 static CreateShaderLookupTables
+// FUNCTION: SHH 0x110a47b0 static UnloadMaterialShaders // FUNCTION: SHH360 0x828c7ed0 static DeleteShaderLookupTables
+// FUNCTION: SHH 0x110a54e0 static SetMaterialShaders // FUNCTION: SHH360 0x828c7fc8 static EnableShaders
+// FUNCTION: SHH360 0x828c7e98 static GetInternalTextureStageIndex

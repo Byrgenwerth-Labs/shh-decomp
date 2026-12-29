@@ -256,7 +256,7 @@ RND_FORCEINLINE void TRndDriver::BlendEnable_Set(const unsigned int isEnabled) /
 	}
 }
 
-inline void TRndDriver::AlphaTestEnable_Set(const unsigned int isEnabled)
+RND_FORCEINLINE void TRndDriver::AlphaTestEnable_Set(const unsigned int isEnabled)
 {
 	if (InternalSet(RND_STID_ALPHATESTENABLE, isEnabled))
 	{
@@ -296,7 +296,7 @@ inline void TRndDriver::AlphaTestEnable_Pop() // FUNCTION: SHH 0x11067700 // FUN
 	}
 }
 
-inline void TRndDriver::DepthTest_Set(const unsigned int enable, const unsigned int compare) // FUNCTION: SHH 0x11067a40 // FUNCTION: SHH360 0x82877550
+RND_FORCEINLINE void TRndDriver::DepthTest_Set(const unsigned int enable, const unsigned int compare) // FUNCTION: SHH 0x11067a40 // FUNCTION: SHH360 0x82877550
 {
 	unsigned int testEnable = enable & TRndPlatformDriver::m_depthEnableMask;
 	unsigned int writeEnable = testEnable ? compare : 0;
@@ -371,7 +371,7 @@ inline void TRndDriver::StencilTestEnable_Set(unsigned int isEnabled)
 }
 
 // With inverted culling (a mirrored view), clockwise and counter-clockwise swap.
-inline void TRndDriver::CullMode_Set(const unsigned int mode) // FUNCTION: SHH 0x11067fa0 // FUNCTION: SHH360 0x82877a28
+RND_FORCEINLINE void TRndDriver::CullMode_Set(const unsigned int mode) // FUNCTION: SHH 0x11067fa0 // FUNCTION: SHH360 0x82877a28
 {
 	unsigned int cullMode = mode;
 	if (TRndPlatformDriver::m_invertCulling)
@@ -403,7 +403,13 @@ RND_FORCEINLINE void TRndDriver::BlendFunc_Set(unsigned int srcColEquation, unsi
 	{
 		gpD3DDevice->SetRenderState(D3DRS_BLENDOPALPHA, alphaOp);
 	}
+#ifdef _XBOX
+	const bool srcColChanged = InternalSet(RND_STID_SRCBLEND, srcColEquation);
+	const bool destColChanged = InternalSet(RND_STID_DESTBLEND, destColEquation);
+	if (srcColChanged | destColChanged)
+#else
 	if (InternalSet(RND_STID_SRCBLEND, srcColEquation) | InternalSet(RND_STID_DESTBLEND, destColEquation))
+#endif
 	{
 		gpD3DDevice->SetRenderState(D3DRS_SRCBLEND, srcColEquation);
 		gpD3DDevice->SetRenderState(D3DRS_DESTBLEND, destColEquation);
@@ -411,16 +417,26 @@ RND_FORCEINLINE void TRndDriver::BlendFunc_Set(unsigned int srcColEquation, unsi
 		gpD3DDevice->SetRenderState(D3DRS_HIGHPRECISIONBLENDENABLE, TRUE);
 #endif
 	}
+#ifdef _XBOX
+	const bool srcAlphaChanged = InternalSet(RND_STID_ALPHASRCBLEND, srcAlphaEquation);
+	const bool destAlphaChanged = InternalSet(RND_STID_ALPHADESTBLEND, destAlphaEquation);
+	if (srcAlphaChanged | destAlphaChanged)
+#else
 	if (InternalSet(RND_STID_ALPHASRCBLEND, srcAlphaEquation) | InternalSet(RND_STID_ALPHADESTBLEND, destAlphaEquation))
+#endif
 	{
 		gpD3DDevice->SetRenderState(D3DRS_SRCBLENDALPHA, srcAlphaEquation);
 		gpD3DDevice->SetRenderState(D3DRS_DESTBLENDALPHA, destAlphaEquation);
 	}
 }
 // The reference arrives as 0..1 and Direct3D wants 0..255.
-inline void TRndDriver::AlphaFunc_Set(unsigned int compareMode, float ref) // FUNCTION: SHH 0x11067e90 // STUB: SHH360 0x82877798
+RND_FORCEINLINE void TRndDriver::AlphaFunc_Set(unsigned int compareMode, float ref) // FUNCTION: SHH 0x11067e90 // FUNCTION: SHH360 0x82877798
 {
+#ifdef _XBOX
+	unsigned int hwRef = (unsigned int)(ref * 255.0f);
+#else
 	unsigned int hwRef = (unsigned int)(ref * 255.0);
+#endif
 	if (InternalSet(RND_STID_ALPHAFUNC, compareMode) | InternalSet(RND_STID_ALPHAREF, hwRef))
 	{
 		gpD3DDevice->SetRenderState(D3DRS_ALPHAFUNC, compareMode);
@@ -429,10 +445,15 @@ inline void TRndDriver::AlphaFunc_Set(unsigned int compareMode, float ref) // FU
 }
 
 // Direct3D takes both biases as float bits in a DWORD render state.
-inline void TRndDriver::ZBias_Set(float offset, float slope) // FUNCTION: SHH 0x11068050 // STUB: SHH360 0x82877a98
+RND_FORCEINLINE void TRndDriver::ZBias_Set(float offset, float slope) // FUNCTION: SHH 0x11068050 // FUNCTION: SHH360 0x82877a98
 {
+#ifdef _XBOX
+	float offsetScale = -0.000001f;
+	float adjustedSlope = -slope;
+#else
 	float offsetScale = 0.00001f;
 	float adjustedSlope = slope;
+#endif
 	float depthBias = offset * offsetScale;
 	unsigned int hwBias = *reinterpret_cast<unsigned int*>(&depthBias);
 	if (InternalSet(RND_STID_ZBIAS, hwBias))

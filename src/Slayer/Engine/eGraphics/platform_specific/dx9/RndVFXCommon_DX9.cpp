@@ -567,3 +567,4 @@ void TRndVFX::UnloadShaders() // FUNCTION: SHH 0x111743c0 // STUB: SHH360 0x8298
 
 
 }
+// FUNCTION: SHH360 0x82983860 static GetInternalTextureStageIndex

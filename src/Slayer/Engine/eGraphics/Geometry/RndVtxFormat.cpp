@@ -81,7 +81,7 @@ void TRndVtxFormat::Init() // FUNCTION: SHH 0x1105bb90 // FUNCTION: SHH360 0x828
 
 
 
-void TRndVtxFormat::ShutDown() // FUNCTION: SHH 0x1105bbc0 // STUB: SHH360 0x82876a40
+void TRndVtxFormat::ShutDown() // FUNCTION: SHH 0x1105bbc0 // FUNCTION: SHH360 0x82876a40
 {
 	for (unsigned int i = 0; i < s_vtxFormatCnt; ++i)
 	{
@@ -96,29 +96,33 @@ void TRndVtxFormat::ShutDown() // FUNCTION: SHH 0x1105bbc0 // STUB: SHH360 0x828
 
 
 
-TRndVtxFormat::TRndVtxFormat() // FUNCTION: SHH 0x1105bc60 // STUB: SHH360 0x82875a10
+TRndVtxFormat::TRndVtxFormat() // FUNCTION: SHH 0x1105bc60 // FUNCTION: SHH360 0x82875a10
 {
 	m_refCount = 0;
 	m_numVtxAttributes = 0;
 	m_pVtxAttributes = 0;
+#ifndef _XBOX
 	unk1C = 0;
+#endif
 	InitPlatformSpecific();
 }
 
 
 
-TRndVtxFormat::TRndVtxFormat(unsigned short numAttributes) // FUNCTION: SHH 0x1105bce0 // STUB: SHH360 0x82875a58
+TRndVtxFormat::TRndVtxFormat(unsigned short numAttributes) // FUNCTION: SHH 0x1105bce0 // FUNCTION: SHH360 0x82875a58
 {
 	m_refCount = 0;
 	m_numVtxAttributes = numAttributes;
 	m_pVtxAttributes = new TRndVtxAttribute[numAttributes];
+#ifndef _XBOX
 	unk1C = 0;
+#endif
 	InitPlatformSpecific();
 }
 
 
 
-TRndVtxFormat::~TRndVtxFormat() // FUNCTION: SHH 0x1105bd90 // STUB: SHH360 0x82876808
+TRndVtxFormat::~TRndVtxFormat() // FUNCTION: SHH 0x1105bd90 // FUNCTION: SHH360 0x82876808
 {
 	UnRegister(this);
 	ShutdownPlatformSpecific();
@@ -126,14 +130,10 @@ TRndVtxFormat::~TRndVtxFormat() // FUNCTION: SHH 0x1105bd90 // STUB: SHH360 0x82
 	{
 		delete[] m_pVtxAttributes;
 	}
+#ifndef _XBOX
 	Destroy(unk1C);
+#endif
 }
-
-
-
-
-
-
 
 
 
@@ -176,15 +176,15 @@ static TIDString MakeVtxFormatName(const TRndVtxAttribute* pAttributes, int numA
 	return TIDString(name);
 }
 
-TRndVtxFormat* TRndVtxFormat::MemoryImagePostLoad() // FUNCTION: SHH 0x1105be20 // STUB: SHH360 0x82876858
+TRndVtxFormat* TRndVtxFormat::MemoryImagePostLoad() // FUNCTION: SHH 0x1105be20 // FUNCTION: SHH360 0x82876858
 {
 	s_vtxFormatName = MakeVtxFormatName(m_pVtxAttributes, m_numVtxAttributes);
+#ifdef _XBOX
+	return Register(true, m_pVtxAttributes, m_numVtxAttributes);
+#else
 	return Register(true, m_pVtxAttributes, m_numVtxAttributes, true);
+#endif
 }
-
-
-
-
 
 
 
@@ -202,17 +202,7 @@ void TRndVtxFormat::Begin(unsigned short numAttributes) // FUNCTION: SHH 0x1105b
 
 
 
-
-
-
-
-
-
-
-
-
-
-void TRndVtxFormat::Destroy(TRndVtxFormat* pVtxFormat) // FUNCTION: SHH 0x1105c040 // STUB: SHH360 0x828769b0
+void TRndVtxFormat::Destroy(TRndVtxFormat* pVtxFormat) // FUNCTION: SHH 0x1105c040 // FUNCTION: SHH360 0x828769b0
 {
 	if (!pVtxFormat)
 	{
@@ -247,7 +237,11 @@ void TRndVtxFormat::UnRegister(TRndVtxFormat* pVtxFormat) // FUNCTION: SHH 0x110
 	}
 }
 
+#ifdef _XBOX
+TRndVtxFormat* TRndVtxFormat::Register(bool createPlatformData, const TRndVtxAttribute* pAttributes, int numAttributes) // FUNCTION: SHH360 0x82875c30
+#else
 TRndVtxFormat* TRndVtxFormat::Register(bool createPlatformData, const TRndVtxAttribute* pAttributes, int numAttributes, bool streamOffsets) // FUNCTION: SHH 0x1105c160
+#endif
 {
 	unsigned int lower = 0;
 	unsigned int limit = s_vtxFormatCnt;
@@ -282,11 +276,18 @@ TRndVtxFormat* TRndVtxFormat::Register(bool createPlatformData, const TRndVtxAtt
 	}
 	TTrivialMemoryPool::PushMemoryPool(0);
 	TRndVtxFormat* pVtxFormat = new TRndVtxFormat((unsigned short)numAttributes);
+#ifdef _XBOX
+	ASSERT(pVtxFormat);
+#else
+
+
+
 
 
 	ASSERT(pVtxFormat);
 	unsigned int stream0Count = 0;
 	unsigned int stream0Inc = 1;
+#endif
 	pVtxFormat->m_name = s_vtxFormatName;
 	for (unsigned short i = 0; i < numAttributes; ++i)
 	{
@@ -294,14 +295,18 @@ TRndVtxFormat* TRndVtxFormat::Register(bool createPlatformData, const TRndVtxAtt
 		if (pVtxFormat->m_pVtxAttributes[i].m_usage == RND_VTXATTRIBUTEUSAGE_STREAMDELIMITER)
 		{
 			pVtxFormat->m_pVtxAttributes[i].a.m_streamID = pAttributes[i].a.m_streamID;
+#ifndef _XBOX
 			if (pAttributes[i].a.m_streamID > 0)
 				stream0Inc = 0;
+#endif
 		}
 		else
 		{
 			pVtxFormat->m_pVtxAttributes[i].m_size = pAttributes[i].m_size;
 		}
+#ifndef _XBOX
 		stream0Count += stream0Inc;
+#endif
 	}
 	if (createPlatformData)
 		pVtxFormat->ConvertToPlatformSpecific();
@@ -309,11 +314,13 @@ TRndVtxFormat* TRndVtxFormat::Register(bool createPlatformData, const TRndVtxAtt
 	s_vtxFormatDB[pos] = pVtxFormat;
 	++s_vtxFormatCnt;
 	TTrivialMemoryPool::PopMemoryPool();
+#ifndef _XBOX
 	if (streamOffsets && stream0Count < (unsigned int)numAttributes)
 	{
 		s_vtxFormatName = MakeVtxFormatName(pAttributes, stream0Count);
 		pVtxFormat->unk1C = Register(createPlatformData, pAttributes, stream0Count, false);
 	}
+#endif
 	return pVtxFormat;
 }
 
@@ -329,14 +336,7 @@ TRndVtxFormat* TRndVtxFormat::Register(bool createPlatformData, const TRndVtxAtt
 
 
 
-
-
-
-
-
-
-
-TRndVtxFormat* TRndVtxFormat::LoadFromArchive(TArchive& archive, bool addToDB) // FUNCTION: SHH 0x1105c610 // STUB: SHH360 0x82875eb0
+TRndVtxFormat* TRndVtxFormat::LoadFromArchive(TArchive& archive, bool addToDB) // FUNCTION: SHH 0x1105c610 // FUNCTION: SHH360 0x82875eb0
 {
 	unsigned short numAttributes;
 	archive << numAttributes;
@@ -361,14 +361,14 @@ TRndVtxFormat* TRndVtxFormat::LoadFromArchive(TArchive& archive, bool addToDB) /
 	if (addToDB)
 	{
 		s_vtxFormatName = MakeVtxFormatName(s_pVtxAttributes, s_numVtxAttributes);
+#ifdef _XBOX
+		pFormat = Register(true, s_pVtxAttributes, s_numVtxAttributes);
+#else
 		pFormat = Register(true, s_pVtxAttributes, s_numVtxAttributes, true);
+#endif
 	}
 	return pFormat;
 }
-
-
-
-
 
 
 
@@ -595,7 +595,7 @@ unsigned int TRndVtxFormat::GetByteOffsetForUsageLastOrdinal(TRndVtxAttributeUsa
 
 
 
-TRndVtxFormat* TRndVtxFormat::CreateStaticVtxFormat(const TRndVtxFormat* pSrcVtxFormat) // FUNCTION: SHH 0x1105ce70 // STUB: SHH360 0x82876528
+TRndVtxFormat* TRndVtxFormat::CreateStaticVtxFormat(const TRndVtxFormat* pSrcVtxFormat) // FUNCTION: SHH 0x1105ce70 // FUNCTION: SHH360 0x82876528
 {
 	s_numVtxAttributes = static_cast<unsigned short>(pSrcVtxFormat->m_numVtxAttributes + 2);
 	unsigned short i = 0;
@@ -617,7 +617,11 @@ TRndVtxFormat* TRndVtxFormat::CreateStaticVtxFormat(const TRndVtxFormat* pSrcVtx
 	s_pVtxAttributes[i + 1].m_size = RND_VTXATTRIBUTESIZE_BYTE_4;
 	TRndVtxFormat* pFormat = 0;
 	s_vtxFormatName = MakeVtxFormatName(s_pVtxAttributes, s_numVtxAttributes);
+#ifdef _XBOX
+	pFormat = Register(true, s_pVtxAttributes, s_numVtxAttributes);
+#else
 	pFormat = Register(true, s_pVtxAttributes, s_numVtxAttributes, true);
+#endif
 	return pFormat;
 }
 
@@ -647,11 +651,7 @@ TRndVtxFormat* TRndVtxFormat::CreateStaticVtxFormat(const TRndVtxFormat* pSrcVtx
 
 
 
-
-
-
-
-TRndVtxFormat* TRndVtxFormat::CreateStaticLightmappedVtxFormat(const TRndVtxFormat* pSrcVtxFormat) // FUNCTION: SHH 0x1105cfe0 // STUB: SHH360 0x82876620
+TRndVtxFormat* TRndVtxFormat::CreateStaticLightmappedVtxFormat(const TRndVtxFormat* pSrcVtxFormat) // FUNCTION: SHH 0x1105cfe0 // FUNCTION: SHH360 0x82876620
 {
 	s_numVtxAttributes = static_cast<unsigned short>(pSrcVtxFormat->m_numVtxAttributes + 1);
 	unsigned short i = 0;
@@ -671,7 +671,11 @@ TRndVtxFormat* TRndVtxFormat::CreateStaticLightmappedVtxFormat(const TRndVtxForm
 	s_pVtxAttributes[i].m_size = RND_VTXATTRIBUTESIZE_FLOAT32_2;
 	TRndVtxFormat* pFormat = 0;
 	s_vtxFormatName = MakeVtxFormatName(s_pVtxAttributes, s_numVtxAttributes);
+#ifdef _XBOX
+	pFormat = Register(true, s_pVtxAttributes, s_numVtxAttributes);
+#else
 	pFormat = Register(true, s_pVtxAttributes, s_numVtxAttributes, true);
+#endif
 	return pFormat;
 }
 
@@ -699,11 +703,7 @@ TRndVtxFormat* TRndVtxFormat::CreateStaticLightmappedVtxFormat(const TRndVtxForm
 
 
 
-
-
-
-
-TRndVtxFormat* TRndVtxFormat::CreateSkinnedVtxFormat(const TRndVtxFormat* pSrcVtxFormat) // FUNCTION: SHH 0x1105d130 // STUB: SHH360 0x82876710
+TRndVtxFormat* TRndVtxFormat::CreateSkinnedVtxFormat(const TRndVtxFormat* pSrcVtxFormat) // FUNCTION: SHH 0x1105d130 // FUNCTION: SHH360 0x82876710
 {
 	s_numVtxAttributes = static_cast<unsigned short>(pSrcVtxFormat->m_numVtxAttributes + 2);
 	unsigned short i = 0;
@@ -725,7 +725,11 @@ TRndVtxFormat* TRndVtxFormat::CreateSkinnedVtxFormat(const TRndVtxFormat* pSrcVt
 	s_pVtxAttributes[i + 1].m_size = RND_VTXATTRIBUTESIZE_FLOAT32_4;
 	TRndVtxFormat* pFormat = 0;
 	s_vtxFormatName = MakeVtxFormatName(s_pVtxAttributes, s_numVtxAttributes);
+#ifdef _XBOX
+	pFormat = Register(true, s_pVtxAttributes, s_numVtxAttributes);
+#else
 	pFormat = Register(true, s_pVtxAttributes, s_numVtxAttributes, true);
+#endif
 	return pFormat;
 }
 
@@ -752,15 +756,19 @@ TRndVtxFormat* TRndVtxFormat::CreateSkinnedVtxFormat(const TRndVtxFormat* pSrcVt
 
 
 
-
-
-
-
+#ifdef _XBOX
+TRndVtxFormat* TRndVtxFormat::EndAndRegister(bool createPlatformData) // FUNCTION: SHH360 0x828768c0
+#else
 TRndVtxFormat* TRndVtxFormat::EndAndRegister(bool createPlatformData, bool streamOffsets) // FUNCTION: SHH 0x1105bf90
+#endif
 {
 	Mem_PushCategory("VtxFormat", MEMORYGROUP_RENDERER_SYSTEM);
 	s_vtxFormatName = MakeVtxFormatName(s_pVtxAttributes, s_numVtxAttributes);
+#ifdef _XBOX
+	TRndVtxFormat* pFormat = Register(createPlatformData, s_pVtxAttributes, s_numVtxAttributes);
+#else
 	TRndVtxFormat* pFormat = Register(createPlatformData, s_pVtxAttributes, s_numVtxAttributes, streamOffsets);
+#endif
 	Mem_PopCategory("VtxFormat");
 	return pFormat;
 }

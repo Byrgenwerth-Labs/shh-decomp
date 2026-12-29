@@ -142,7 +142,7 @@ void TRndClothMeshData::ClearDataArrays() // FUNCTION: SHH 0x1102f400 // FUNCTIO
 
 
 
-static TArchive& operator<<(TArchive& archive, TRndClothMeshData_Vertex& vertex) // FUNCTION: SHH 0x1102fe50 static ??6@YAAAUTArchive@@AAU0@AAUTRndClothMeshData_Vertex@@@Z
+static TArchive& operator<<(TArchive& archive, TRndClothMeshData_Vertex& vertex) // FUNCTION: SHH 0x1102fe50 static ??6@YAAAUTArchive@@AAU0@AAUTRndClothMeshData_Vertex@@@Z // FUNCTION: SHH360 0x82851bb0 static ??6@YAAAUTArchive@@AAU0@AAUTRndClothMeshData_Vertex@@@Z
 {
 	archive << vertex.VertexInModelSpace.x;
 	archive << vertex.VertexInModelSpace.y;
@@ -170,7 +170,7 @@ static TArchive& operator<<(TArchive& archive, TRndClothMeshData_Vertex& vertex)
 
 
 
-static TArchive& operator<<(TArchive& archive, TRndClothMeshData_Triangle& triangle) // FUNCTION: SHH 0x1102ffa0 static ??6@YAAAUTArchive@@AAU0@AAUTRndClothMeshData_Triangle@@@Z
+static TArchive& operator<<(TArchive& archive, TRndClothMeshData_Triangle& triangle) // FUNCTION: SHH 0x1102ffa0 static ??6@YAAAUTArchive@@AAU0@AAUTRndClothMeshData_Triangle@@@Z // FUNCTION: SHH360 0x82851d30 static ??6@YAAAUTArchive@@AAU0@AAUTRndClothMeshData_Triangle@@@Z
 {
 	archive << triangle.Indices[0];
 	archive << triangle.Indices[1];
@@ -179,7 +179,7 @@ static TArchive& operator<<(TArchive& archive, TRndClothMeshData_Triangle& trian
 }
 
 
-static TArchive& operator<<(TArchive& archive, TRndClothMeshData_Constraint& constraint) // FUNCTION: SHH 0x1102fff0 static ??6@YAAAUTArchive@@AAU0@AAUTRndClothMeshData_Constraint@@@Z
+static TArchive& operator<<(TArchive& archive, TRndClothMeshData_Constraint& constraint) // FUNCTION: SHH 0x1102fff0 static ??6@YAAAUTArchive@@AAU0@AAUTRndClothMeshData_Constraint@@@Z // FUNCTION: SHH360 0x82851da8 static ??6@YAAAUTArchive@@AAU0@AAUTRndClothMeshData_Constraint@@@Z
 {
 	archive << constraint.VertexIndices[0];
 	archive << constraint.VertexIndices[1];
@@ -190,7 +190,7 @@ static TArchive& operator<<(TArchive& archive, TRndClothMeshData_Constraint& con
 }
 
 
-static TArchive& operator<<(TArchive& archive, TRndClothMeshData_Sphere& sphere) // FUNCTION: SHH 0x11030060 static ??6@YAAAUTArchive@@AAU0@AAUTRndClothMeshData_Sphere@@@Z
+static TArchive& operator<<(TArchive& archive, TRndClothMeshData_Sphere& sphere) // FUNCTION: SHH 0x11030060 static ??6@YAAAUTArchive@@AAU0@AAUTRndClothMeshData_Sphere@@@Z // FUNCTION: SHH360 0x82851e50 static ??6@YAAAUTArchive@@AAU0@AAUTRndClothMeshData_Sphere@@@Z
 {
 	archive << sphere.CenterPosition.x;
 	archive << sphere.CenterPosition.y;
@@ -204,7 +204,7 @@ static TArchive& operator<<(TArchive& archive, TRndClothMeshData_Sphere& sphere)
 }
 
 
-static TArchive& operator<<(TArchive& archive, TRndClothMeshData_Capsule& capsule) // FUNCTION: SHH 0x11030120 static ??6@YAAAUTArchive@@AAU0@AAUTRndClothMeshData_Capsule@@@Z
+static TArchive& operator<<(TArchive& archive, TRndClothMeshData_Capsule& capsule) // FUNCTION: SHH 0x11030120 static ??6@YAAAUTArchive@@AAU0@AAUTRndClothMeshData_Capsule@@@Z // FUNCTION: SHH360 0x82851f28 static ??6@YAAAUTArchive@@AAU0@AAUTRndClothMeshData_Capsule@@@Z
 {
 	archive << capsule.CenterPositions[0].x;
 	archive << capsule.CenterPositions[0].y;
@@ -227,7 +227,7 @@ static TArchive& operator<<(TArchive& archive, TRndClothMeshData_Capsule& capsul
 }
 
 
-static TArchive& operator<<(TArchive& archive, TRndClothMeshData_TaperedCapsule& capsule) // FUNCTION: SHH 0x11030260 static ??6@YAAAUTArchive@@AAU0@AAUTRndClothMeshData_TaperedCapsule@@@Z
+static TArchive& operator<<(TArchive& archive, TRndClothMeshData_TaperedCapsule& capsule) // FUNCTION: SHH 0x11030260 static ??6@YAAAUTArchive@@AAU0@AAUTRndClothMeshData_TaperedCapsule@@@Z // FUNCTION: SHH360 0x82852068 static ??6@YAAAUTArchive@@AAU0@AAUTRndClothMeshData_TaperedCapsule@@@Z
 {
 	archive << capsule.CenterPositions[0].x;
 	archive << capsule.CenterPositions[0].y;

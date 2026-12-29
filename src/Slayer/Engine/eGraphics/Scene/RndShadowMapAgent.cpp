@@ -272,7 +272,7 @@ inline bool TRndRenderable::IsRequiringShadowMapUpdate() const
 
 
 
-static void OutputLightStatistics(TRndLight* pLight, TRndSceneLinkType lightType, TRndSceneLinkManager& cameraList) // FUNCTION: SHH 0x11133430 static OutputLightStatistics
+static void OutputLightStatistics(TRndLight* pLight, TRndSceneLinkType lightType, TRndSceneLinkManager& cameraList) // FUNCTION: SHH 0x11133430 static OutputLightStatistics // FUNCTION: SHH360 0x8294eff8 static OutputLightStatistics
 {
 	if (lightType == RND_SCENELINK_STATIC_LIGHT)
 	{

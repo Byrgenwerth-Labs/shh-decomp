@@ -124,7 +124,11 @@ void TRndVolumetric::ConstructIMMGeometry() // FUNCTION: SHH 0x110fef10 // STUB:
 		TRndVtxFormat::Begin(2);
 		TRndVtxFormat::AddStreamDelimiter(0);
 		TRndVtxFormat::AddVtxAttribute(RND_VTXATTRIBUTEUSAGE_POSITION, RND_VTXATTRIBUTESIZE_FLOAT32_3);
+#ifdef _XBOX
+		s_pVtxFormat = TRndVtxFormat::EndAndRegister(true);
+#else
 		s_pVtxFormat = TRndVtxFormat::EndAndRegister(true, false);
+#endif
 	}
 	TVector farPoint(0.0f, 0.0f, 0.0f);
 	float maxDistSq = 0.0f;
@@ -157,10 +161,6 @@ void TRndVolumetric::ConstructIMMGeometry() // FUNCTION: SHH 0x110fef10 // STUB:
 	m_shineDirection.Normalize();
 	ConstructBoundingPrimitives();
 }
-
-
-
-
 
 
 

@@ -38,10 +38,20 @@ enum
 	MATERIAL_PS_AMBIENT_ADD = 97
 };
 
+#ifndef _XBOX
 static unsigned int s_refCounter;
+#endif
 static TRndMaterialShaderPair s_passShaders[RND_MODE_NUMTYPES][RND_MATERIALGEOM_NUM_TYPES][MATERIAL_SHADER_TECHNIQUES];
 static TRndVShader* s_colorVertexShaders[RND_MATERIALGEOM_NUM_TYPES][MATERIAL_LIGHTMAP_MODES][MATERIAL_SHADER_TECHNIQUES];
 static TRndPShader* s_colorPixelShaders[MATERIAL_SUNLIGHT_MODES][MATERIAL_PROJECTOR_COUNTS][MATERIAL_LIGHTMAP_MODES];
+
+#ifdef _XBOX
+// The XDK places the initialized count after the material's shader tables.
+static unsigned int s_refCounter = 0;
+#define LoadMaterialShaders CreateShaderLookupTables
+#define UnloadMaterialShaders DeleteShaderLookupTables
+#define SetMaterialShaders EnableShaders
+#endif
 
 // File-static helper name inferred from the shared shader initialization sequence.
 static void LoadMaterialShaders(const char* pFilename)
@@ -55,10 +65,18 @@ static void LoadMaterialShaders(const char* pFilename)
 
 	for (unsigned int i = 0; i < RND_MODE_NUMTYPES; ++i)
 	{
+#ifdef _XBOX
+		const unsigned int renderMode = i;
+#else
 		const TRndMode renderMode = static_cast<TRndMode>(i);
+#endif
 		for (unsigned int j = 0; j < RND_MATERIALGEOM_NUM_TYPES; ++j)
 		{
+#ifdef _XBOX
+			const unsigned int geomMode = j;
+#else
 			const TRndMaterialGeomHint geomMode = static_cast<TRndMaterialGeomHint>(j);
+#endif
 			switch (renderMode)
 			{
 			case RND_MODE_PC_DEPTH:
@@ -79,7 +97,11 @@ static void LoadMaterialShaders(const char* pFilename)
 					else
 						s_passShaders[i][j][k].pVertexShader = TRndShaderLib::GetVShaderByName("M_Common", "VS_SRU");
 				}
+#ifdef _XBOX
+				s_passShaders[i][j][0].pPixelShader = 0;
+#else
 				s_passShaders[i][j][0].pPixelShader = TRndShaderLib::GetPShaderByName("M_Common", "PS_SR");
+#endif
 				break;
 			case RND_MODE_SHADOWMAP_DYNAMIC:
 				for (unsigned int k = 0; k < MATERIAL_SHADER_TECHNIQUES; ++k)
@@ -89,7 +111,11 @@ static void LoadMaterialShaders(const char* pFilename)
 					else
 						s_passShaders[i][j][k].pVertexShader = TRndShaderLib::GetVShaderByName("M_Common", "VS_SRU");
 				}
+#ifdef _XBOX
+				s_passShaders[i][j][0].pPixelShader = 0;
+#else
 				s_passShaders[i][j][0].pPixelShader = TRndShaderLib::GetPShaderByName("M_Common", "PS_SDR");
+#endif
 				break;
 			case RND_MODE_SHADOWMAP_ALPHA:
 				for (unsigned int k = 0; k < MATERIAL_SHADER_TECHNIQUES; ++k)
@@ -118,9 +144,18 @@ static void LoadMaterialShaders(const char* pFilename)
 					if (geomMode == RND_MATERIALGEOM_SKINNED_DYNAMIC)
 						s_passShaders[i][j][k].pVertexShader = TRndShaderLib::GetVShaderByName("M_Common", "VS_ZPPS");
 					else
+#ifdef _XBOX
+						// The Xbox depth pass uses the alpha variant even for opaque geometry.
+						s_passShaders[i][j][k].pVertexShader = TRndShaderLib::GetVShaderByName("M_Common", "VS_ZPPUA");
+#else
 						s_passShaders[i][j][k].pVertexShader = TRndShaderLib::GetVShaderByName("M_Common", "VS_ZPPU");
+#endif
 				}
+#ifdef _XBOX
+				s_passShaders[i][j][0].pPixelShader = 0;
+#else
 				s_passShaders[i][j][0].pPixelShader = TRndShaderLib::GetPShaderByName("M_Common", "PS_ZPP");
+#endif
 				break;
 			case RND_MODE_ZPREPASS_ALPHA:
 				for (unsigned int k = 0; k < MATERIAL_SHADER_TECHNIQUES; ++k)

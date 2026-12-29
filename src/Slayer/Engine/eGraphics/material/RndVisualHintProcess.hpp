@@ -74,8 +74,12 @@
 #ifdef RND_VISUALHINT_PROCESS_LERP
 		case RND_VISUALHINT_LERP:
 		{
+#ifdef _XBOX
+			lerpValue = static_cast<TRndVisualHint_Lerp*>(pHint)->m_percentile;
+#else
 			TRndVisualHint_Lerp* pLerpHint = static_cast<TRndVisualHint_Lerp*>(pHint);
 			lerpValue = pLerpHint->m_percentile;
+#endif
 			break;
 		}
 #endif
@@ -116,7 +120,11 @@
 			offsets[3] = 0.0f;
 			TRndDriver::SetVertexShaderConstant(244, &pWeatherData->GetProjectorLight()->GetShaderTextureMatrix().rx.x, 0, 1, 4);
 			TRndDriver::SetVertexTexture(0, pWeatherData->GetDepthTexture());
+#ifdef _XBOX
+			TRndDriver::SetVertexSamplerState(0, RND_SMP_BORDERCOLOR, 0xffffffff);
+#else
 			TRndDriver::SetVertexSamplerState(0, RND_SMP_BORDERCOLOR, 0);
+#endif
 			TRndDriver::SetVertexSamplerState(0, RND_SMP_ADDRESSU, D3DTADDRESS_BORDER);
 			TRndDriver::SetVertexSamplerState(0, RND_SMP_ADDRESSV, D3DTADDRESS_BORDER);
 			TRndDriver::SetVertexSamplerState(0, RND_SMP_MAGFILTER, D3DTEXF_POINT);

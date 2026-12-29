@@ -315,3 +315,4 @@ void TRndVFXHeatHaze::Render() // FUNCTION: SHH 0x1115fba0 // STUB: SHH360 0x829
 
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x11160340 ??_ETRndVFXHeatHaze@@UAEPAXI@Z // FUNCTION: SHH360 0x8297f668
+// FUNCTION: SHH360 0x8297db98 static GetInternalTextureStageIndex

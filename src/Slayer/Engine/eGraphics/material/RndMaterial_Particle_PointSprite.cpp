@@ -16,7 +16,7 @@
 
 
 
-TRndMaterial_Particle_PointSprite::TRndMaterial_Particle_PointSprite() // FUNCTION: SHH 0x110c6e30 // STUB: SHH360 0x828f0848
+TRndMaterial_Particle_PointSprite::TRndMaterial_Particle_PointSprite() // FUNCTION: SHH 0x110c6e30 // FUNCTION: SHH360 0x828f0848
 {
 	m_type = RND_MATERIAL_PARTICLE_POINTSPRITE;
 	m_subTypeID = 0;
@@ -27,12 +27,12 @@ TRndMaterial_Particle_PointSprite::TRndMaterial_Particle_PointSprite() // FUNCTI
 	TRndVtxFormat::AddVtxAttribute(RND_VTXATTRIBUTEUSAGE_POSITION, RND_VTXATTRIBUTESIZE_FLOAT32_3);
 	TRndVtxFormat::AddVtxAttribute(RND_VTXATTRIBUTEUSAGE_COLOR, RND_VTXATTRIBUTESIZE_D3DCOLOR);
 	TRndVtxFormat::AddVtxAttribute(RND_VTXATTRIBUTEUSAGE_TEXCOORD, RND_VTXATTRIBUTESIZE_FLOAT32_2);
+#ifdef _XBOX
+	m_pVtxFormat = TRndVtxFormat::EndAndRegister(true);
+#else
 	m_pVtxFormat = TRndVtxFormat::EndAndRegister(true, false);
+#endif
 	m_shadowmapCastEnable = false;
-
-
-
-
 }
 
 
@@ -125,7 +125,7 @@ void TRndMaterial_PSprt_SetConstant() // FUNCTION: SHH 0x110c71b0 // FUNCTION: S
 
 
 
-void TRndMaterial_Particle_PointSprite::Render(TRndRenderable* pRenderable) // FUNCTION: SHH 0x110c71c0 // STUB: SHH360 0x828f1470
+void TRndMaterial_Particle_PointSprite::Render(TRndRenderable* pRenderable) // FUNCTION: SHH 0x110c71c0 // FUNCTION: SHH360 0x828f1470
 {
 	if (TRndDriver::GetRenderMode() == RND_MODE_NORMAL)
 	{
@@ -166,7 +166,11 @@ void TRndMaterial_Particle_PointSprite::Render(TRndRenderable* pRenderable) // F
 			const_v = TVector4(view.width, view.height, 0.0f, 0.0f);
 			TRndDriver::SetVertexShaderConstant(239, &const_v.x, 0, 1, 1);
 
+#ifdef _XBOX
+			CommonRender(pRenderable, 0, 4, -1, 93);
+#else
 			CommonRender(pRenderable, 0, 4, 14, 93);
+#endif
 			TRndDriver::PointSpriteEnable_Set(TRUE);
 			pRenderable->Render();
 			TRndDriver::PointSpriteEnable_Set(FALSE);
@@ -236,13 +240,9 @@ void TRndMaterial_Particle_PointSprite::Render(TRndRenderable* pRenderable) // F
 
 
 
-
-
-
-
 // FUNCTION: SHH 0x110c7720 ??_GTRndMaterial_Particle_PointSprite@@UAEPAXI@Z // FUNCTION: SHH360 0x828f09c8
 
-inline void TRndMaterial_Particle_PointSprite::ProcessVisualHints(TRndRenderable* pRenderable, unsigned int& pixLightingMode, unsigned int& vtxLightingMode) // FUNCTION: SHH 0x110c77e0 // STUB: SHH360 0x828f1050
+inline void TRndMaterial_Particle_PointSprite::ProcessVisualHints(TRndRenderable* pRenderable, unsigned int& pixLightingMode, unsigned int& vtxLightingMode) // FUNCTION: SHH 0x110c77e0 // FUNCTION: SHH360 0x828f1050
 {
 	enum { VS_WEATHER_OFFSETS = 243, VS_WEATHER_PROJECTION = 244, VS_WEATHER_DEPTH_TO_WORLD = 248, WEATHER_TEXTURE_STAGE = 0 };
 	TResource<TRndTexture> pTexture = m_pTextures ? m_pTextures[0] : TResource<TRndTexture>::Null;
@@ -277,9 +277,11 @@ inline void TRndMaterial_Particle_PointSprite::ProcessVisualHints(TRndRenderable
 			offsets[3] = 0.0f;
 			TRndDriver::SetVertexShaderConstant(VS_WEATHER_PROJECTION, reinterpret_cast<const float*>(&pRainSplash->GetProjectorLight()->GetShaderTextureMatrix()), 0, 1, 4);
 			TRndDriver::SetVertexTexture(WEATHER_TEXTURE_STAGE, pRainSplash->GetDepthTexture());
-
-
+#ifdef _XBOX
+			TRndDriver::SetVertexSamplerState(WEATHER_TEXTURE_STAGE, RND_SMP_BORDERCOLOR, 0xffffffff);
+#else
 			TRndDriver::SetVertexSamplerState(WEATHER_TEXTURE_STAGE, RND_SMP_BORDERCOLOR, 0);
+#endif
 			TRndDriver::SetVertexSamplerState(WEATHER_TEXTURE_STAGE, RND_SMP_ADDRESSU, D3DTADDRESS_BORDER);
 			TRndDriver::SetVertexSamplerState(WEATHER_TEXTURE_STAGE, RND_SMP_ADDRESSV, D3DTADDRESS_BORDER);
 			TRndDriver::SetVertexSamplerState(WEATHER_TEXTURE_STAGE, RND_SMP_MAGFILTER, D3DTEXF_POINT);
@@ -293,5 +295,4 @@ inline void TRndMaterial_Particle_PointSprite::ProcessVisualHints(TRndRenderable
 		pHint = pHint->m_pNext;
 	}
 }
-
-
+// FUNCTION: SHH360 0x828f0810 static GetInternalTextureStageIndex

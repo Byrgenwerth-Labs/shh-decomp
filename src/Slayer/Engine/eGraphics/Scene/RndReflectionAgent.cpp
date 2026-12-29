@@ -894,3 +894,4 @@ void TRndRenderable::PatchReflectionPlanePointer() // FUNCTION: SHH 0x11126a30 /
 // FUNCTION: SHH 0x111274b0 // FUNCTION: SHH360 0x82944aa8
 
 // FUNCTION: SHH 0x11127580
+// FUNCTION: SHH360 0x82944b90 static GetInternalTextureStageIndex

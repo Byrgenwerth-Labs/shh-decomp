@@ -2352,7 +2352,7 @@ void TRndPortalAgent::CreateMeshVolume(TRndCameraBase* pCamera, const TBoundSphe
 }
 
 
-void TRndPortalAgent::GatherDynamicObjectsAndCalcLOD() // FUNCTION: SHH 0x11115930 // STUB: SHH360 0x8293a978
+void TRndPortalAgent::GatherDynamicObjectsAndCalcLOD() // FUNCTION: SHH 0x11115930 // FUNCTION: SHH360 0x8293a978
 {
 
 	// The PC build reads both camera values before traversing the list.
@@ -2947,7 +2947,7 @@ void CalcProjectorLOD(TRndProjectorLight* pProjectorLight) // FUNCTION: SHH 0x11
 }
 
 
-void TRndPortalAgent::FilterLightList(TRndSceneLink* pLink, TRndConvexHull& cameraHull, TRndSceneLinkManager& sunLights, TRndSceneLinkManager& regularLights, const TRndSceneLinkType outLinkType) // FUNCTION: SHH 0x111189b0 // STUB: SHH360 0x82936668
+void TRndPortalAgent::FilterLightList(TRndSceneLink* pLink, TRndConvexHull& cameraHull, TRndSceneLinkManager& sunLights, TRndSceneLinkManager& regularLights, const TRndSceneLinkType outLinkType) // FUNCTION: SHH 0x111189b0 // FUNCTION: SHH360 0x82936668
 {
 	TRndCamera* pEyeCamera = TRndCameraState::GetCurrent();
 	while (pLink)

@@ -17,7 +17,7 @@
 #include "../Scene/RndCamera.hpp"
 #include "../Scene/RndLight.h"
 #include "../Geometry/RndParticleGeom.h"
-inline void TRndMaterial_Particle::ProcessVisualHints(TRndRenderable* pRenderable, bool& bUseSunlight, unsigned int& numProjectors, unsigned int& numPerPixels, bool& bUseLightmaps, bool& bLightAsStatic) // FUNCTION: SHH 0x110c53d0 // STUB: SHH360 0x828ed890
+inline void TRndMaterial_Particle::ProcessVisualHints(TRndRenderable* pRenderable, bool& bUseSunlight, unsigned int& numProjectors, unsigned int& numPerPixels, bool& bUseLightmaps, bool& bLightAsStatic) // FUNCTION: SHH 0x110c53d0 // FUNCTION: SHH360 0x828ed890
 {
 #define RND_VISUALHINT_PROCESS_PARTICLE
 #include "RndVisualHintProcess.hpp"
@@ -362,7 +362,7 @@ void TRndMaterial_Particle_PointSprite::SetShaders(unsigned int bIsLit) // FUNCT
 	TRndDriver::SetPixelShader(s_shaders[m_type].m_pPShaderTable[m_shaderMode][bIsLit]);
 }
 
-TRndMaterial_Particle::TRndMaterial_Particle() // FUNCTION: SHH 0x110c3700 // STUB: SHH360 0x828ed110
+TRndMaterial_Particle::TRndMaterial_Particle() // FUNCTION: SHH 0x110c3700 // FUNCTION: SHH360 0x828ed110
 {
 	m_shaderMode = RND_PARTICLE_SHADER_NORMAL;
 	TRndVtxFormat::Begin(9);
@@ -375,12 +375,12 @@ TRndMaterial_Particle::TRndMaterial_Particle() // FUNCTION: SHH 0x110c3700 // ST
 	TRndVtxFormat::AddVtxAttribute(RND_VTXATTRIBUTEUSAGE_NORMAL, RND_VTXATTRIBUTESIZE_BYTE_4N);
 	TRndVtxFormat::AddVtxAttribute(RND_VTXATTRIBUTEUSAGE_TEXCOORD, RND_VTXATTRIBUTESIZE_BYTE_4N);
 	TRndVtxFormat::AddVtxAttribute(RND_VTXATTRIBUTEUSAGE_TEXCOORD, RND_VTXATTRIBUTESIZE_SHORT_2);
+#ifdef _XBOX
+	m_pVtxFormat = TRndVtxFormat::EndAndRegister(true);
+#else
 	m_pVtxFormat = TRndVtxFormat::EndAndRegister(true, false);
+#endif
 }
-
-
-
-
 
 TRndMaterial_Particle::~TRndMaterial_Particle() // FUNCTION: SHH 0x110c37e0 // FUNCTION: SHH360 0x828ed1d0
 {
@@ -465,7 +465,7 @@ void TRndMaterial_Particle_SetConstant() // FUNCTION: SHH 0x110c39a0 // FUNCTION
 
 
 
-void TRndMaterial_Particle::Render(TRndRenderable* pRenderable) // FUNCTION: SHH 0x110c39b0 // STUB: SHH360 0x828eec88
+void TRndMaterial_Particle::Render(TRndRenderable* pRenderable) // FUNCTION: SHH 0x110c39b0 // FUNCTION: SHH360 0x828eec88
 {
 	if (TRndDriver::GetRenderMode() == RND_MODE_NORMAL)
 	{
@@ -606,11 +606,11 @@ void TRndMaterial_Particle::Render(TRndRenderable* pRenderable) // FUNCTION: SHH
 					SetTexture2D(1, pBlurTexture, RND_UVADDRESS_CLAMP, RND_UVADDRESS_CLAMP);
 			}
 
-
-
+#ifdef _XBOX
+			CommonRender(pRenderable, 0, 4, -1, 93);
+#else
 			CommonRender(pRenderable, 0, 4, 14, 93);
-
-
+#endif
 			pRenderable->Render();
 		}
 

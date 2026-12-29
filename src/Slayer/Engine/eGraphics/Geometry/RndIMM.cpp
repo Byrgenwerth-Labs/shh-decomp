@@ -371,7 +371,7 @@ void TRndImmStream::OnMapUnload() // FUNCTION: SHH 0x11045590 // FUNCTION: SHH36
 
 
 
-void TRndImmGeometry::Init(const int numHandles, const int numPreAllocHandles, const int numPreAllocMaterials, const int memoryAllowance, const int resolutionWidth, const int resolutionHeight, const int virtualScreenWidth, const int virtualScreenHeight) // FUNCTION: SHH 0x110455e0 // STUB: SHH360 0x82865558
+void TRndImmGeometry::Init(const int numHandles, const int numPreAllocHandles, const int numPreAllocMaterials, const int memoryAllowance, const int resolutionWidth, const int resolutionHeight, const int virtualScreenWidth, const int virtualScreenHeight) // FUNCTION: SHH 0x110455e0 // FUNCTION: SHH360 0x82865558
 {
 	Mem_PushCategory("IMM Handles", MEMORYGROUP_RENDERER_SYSTEM);
 	for (int i = 0; i < RND_THREAD_BUFFER_COUNT; ++i)
@@ -384,7 +384,6 @@ void TRndImmGeometry::Init(const int numHandles, const int numPreAllocHandles, c
 		coordinator.m_ppDeadHandle = &coordinator.m_pDeadHandle[0];
 	}
 	Mem_PopCategory("IMM Handles");
-
 	Mem_PushCategory("IMM Materials", MEMORYGROUP_RENDERER_SYSTEM);
 	for (int i = 0; i < RND_THREAD_BUFFER_COUNT; ++i)
 	{
@@ -395,22 +394,24 @@ void TRndImmGeometry::Init(const int numHandles, const int numPreAllocHandles, c
 		coordinator.m_pFreeMaterial = pMatBatch->m_pImmMaterials;
 	}
 	Mem_PopCategory("IMM Materials");
-
 	for (int i = 0; i < 3; ++i)
 	{
 		s_coordSysMtx[i].Identity();
 	}
+#ifdef _XBOX
+	s_coordSysMtx[1].rx.x = static_cast<float>(resolutionWidth - 1) * 2.0f / static_cast<float>(virtualScreenWidth - 1);
+	s_coordSysMtx[1].ry.y = static_cast<float>(resolutionHeight - 1) * -2.0f / static_cast<float>(virtualScreenHeight - 1);
+#else
 	s_coordSysMtx[1].rx.x = static_cast<float>(static_cast<float>(resolutionWidth - 1) * 2.0 / static_cast<float>(virtualScreenWidth - 1));
 	s_coordSysMtx[1].ry.y = static_cast<float>(static_cast<float>(resolutionHeight - 1) * -2.0 / static_cast<float>(virtualScreenHeight - 1));
+#endif
 	s_coordSysMtx[1].rl.x = -1.0f;
 	s_coordSysMtx[1].rl.y = 1.0f;
 	s_coordSysMtx[2].rx.x = 2.0f;
 	s_coordSysMtx[2].ry.y = -2.0f;
 	s_coordSysMtx[2].rl.x = -1.0f;
 	s_coordSysMtx[2].rl.y = 1.0f;
-
 	TRndImmStream::Init(memoryAllowance);
-
 	TRndImmVtxFormat* pFmt = &s_vtxFormats[0];
 	TRndVtxFormat::Begin(5);
 	TRndVtxFormat::AddStreamDelimiter(0);
@@ -418,45 +419,69 @@ void TRndImmGeometry::Init(const int numHandles, const int numPreAllocHandles, c
 	TRndVtxFormat::AddVtxAttribute(RND_VTXATTRIBUTEUSAGE_COLOR, RND_VTXATTRIBUTESIZE_D3DCOLOR);
 	TRndVtxFormat::AddVtxAttribute(RND_VTXATTRIBUTEUSAGE_TEXCOORD, RND_VTXATTRIBUTESIZE_FLOAT32_2);
 	TRndVtxFormat::AddVtxAttribute(RND_VTXATTRIBUTEUSAGE_NORMAL, RND_VTXATTRIBUTESIZE_BYTE_4);
+#ifdef _XBOX
+	pFmt->SetFormat(TRndVtxFormat::EndAndRegister(true));
+#else
 	pFmt->SetFormat(TRndVtxFormat::EndAndRegister(true, true));
-
+#endif
 	pFmt = &s_vtxFormats[3];
 	TRndVtxFormat::Begin(4);
 	TRndVtxFormat::AddStreamDelimiter(0);
 	TRndVtxFormat::AddVtxAttribute(RND_VTXATTRIBUTEUSAGE_POSITION, RND_VTXATTRIBUTESIZE_FLOAT32_3);
 	TRndVtxFormat::AddVtxAttribute(RND_VTXATTRIBUTEUSAGE_NORMAL, RND_VTXATTRIBUTESIZE_BYTE_4);
 	TRndVtxFormat::AddVtxAttribute(RND_VTXATTRIBUTEUSAGE_TEXCOORD, RND_VTXATTRIBUTESIZE_FLOAT32_2);
+#ifdef _XBOX
+	pFmt->SetFormat(TRndVtxFormat::EndAndRegister(true));
+#else
 	pFmt->SetFormat(TRndVtxFormat::EndAndRegister(true, true));
-
+#endif
 	pFmt = &s_vtxFormats[1];
 	TRndVtxFormat::Begin(4);
 	TRndVtxFormat::AddStreamDelimiter(0);
 	TRndVtxFormat::AddVtxAttribute(RND_VTXATTRIBUTEUSAGE_POSITION, RND_VTXATTRIBUTESIZE_FLOAT32_3);
 	TRndVtxFormat::AddVtxAttribute(RND_VTXATTRIBUTEUSAGE_COLOR, RND_VTXATTRIBUTESIZE_D3DCOLOR);
 	TRndVtxFormat::AddVtxAttribute(RND_VTXATTRIBUTEUSAGE_TEXCOORD, RND_VTXATTRIBUTESIZE_FLOAT32_2);
+#ifdef _XBOX
+	pFmt->SetFormat(TRndVtxFormat::EndAndRegister(true));
+#else
 	pFmt->SetFormat(TRndVtxFormat::EndAndRegister(true, true));
-
+#endif
 	pFmt = &s_vtxFormats[2];
 	TRndVtxFormat::Begin(3);
 	TRndVtxFormat::AddStreamDelimiter(0);
 	TRndVtxFormat::AddVtxAttribute(RND_VTXATTRIBUTEUSAGE_POSITION, RND_VTXATTRIBUTESIZE_FLOAT32_3);
 	TRndVtxFormat::AddVtxAttribute(RND_VTXATTRIBUTEUSAGE_COLOR, RND_VTXATTRIBUTESIZE_D3DCOLOR);
+#ifdef _XBOX
+	pFmt->SetFormat(TRndVtxFormat::EndAndRegister(true));
+#else
 	pFmt->SetFormat(TRndVtxFormat::EndAndRegister(true, true));
-
+#endif
 	pFmt = &s_vtxFormats[4];
 	TRndVtxFormat::Begin(3);
 	TRndVtxFormat::AddStreamDelimiter(0);
 	TRndVtxFormat::AddVtxAttribute(RND_VTXATTRIBUTEUSAGE_POSITION, RND_VTXATTRIBUTESIZE_FLOAT32_3);
 	TRndVtxFormat::AddVtxAttribute(RND_VTXATTRIBUTEUSAGE_TEXCOORD, RND_VTXATTRIBUTESIZE_FLOAT32_2);
+#ifdef _XBOX
+	pFmt->SetFormat(TRndVtxFormat::EndAndRegister(true));
+#else
 	pFmt->SetFormat(TRndVtxFormat::EndAndRegister(true, true));
-
+#endif
 	MemSet(s_vtxFmtLookup, 0xff, 8);
 	s_vtxFmtLookup[1] = 2;
 	s_vtxFmtLookup[3] = 1;
 	s_vtxFmtLookup[7] = 0;
 	s_vtxFmtLookup[6] = 3;
 	s_vtxFmtLookup[2] = 4;
-
+#ifdef _XBOX
+	s_primTranslate[0].SetData(D3DPT_TRIANGLELIST, 3.0f, 0);
+	s_primTranslate[1].SetData(D3DPT_TRIANGLESTRIP, 1.0f, -2);
+	s_primTranslate[2].SetData(D3DPT_LINELIST, 2.0f, 0);
+	s_primTranslate[3].SetData(D3DPT_LINESTRIP, 1.0f, -1);
+	s_primTranslate[4].SetData(D3DPT_POINTLIST, 1.0f, 0);
+	s_primTranslate[5].SetData(D3DPT_TRIANGLELIST, 0.5f, 0);
+	s_bankBufferIndex[0] = 0;
+	s_bankBufferIndex[1] = 0;
+#else
 	s_primTranslate[0].m_primitiveType = 4;
 	s_primTranslate[0].m_scale = 3.0f;
 	s_primTranslate[0].m_add = 0;
@@ -465,37 +490,12 @@ void TRndImmGeometry::Init(const int numHandles, const int numPreAllocHandles, c
 	s_primTranslate[3].SetData(3, 1.0f, -1);
 	s_primTranslate[4].SetData(1, 1.0f, 0);
 	s_primTranslate[5].SetData(5, 1.0f, -2);
-
 	s_bankBufferIndex[RndThreadIndex()] = 0;
 	for (int i = 1; i < RND_THREAD_BUFFER_COUNT; ++i)
 	{
 		s_bankBufferIndex[i] = 0;
 	}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+#endif
 }
 
 

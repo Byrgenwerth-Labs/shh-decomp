@@ -171,7 +171,7 @@ void TRndMaterial_DualTexturedReflCubeNormalMap::DetachFromRenderable(TRndRender
 }
 
 
-inline void TRndMaterial_DualTexturedReflCubeNormalMap::ProcessVisualHints(TRndRenderable* pRenderable, bool& bUseSunlight, unsigned int& numProjectors, unsigned int& numPerPixels, bool& bUseLightmaps, bool& bLightAsStatic) // FUNCTION: SHH 0x110948e0 // STUB: SHH360 0x828b2fc8
+inline void TRndMaterial_DualTexturedReflCubeNormalMap::ProcessVisualHints(TRndRenderable* pRenderable, bool& bUseSunlight, unsigned int& numProjectors, unsigned int& numPerPixels, bool& bUseLightmaps, bool& bLightAsStatic) // FUNCTION: SHH 0x110948e0 // FUNCTION: SHH360 0x828b2fc8
 {
 #include "RndVisualHintProcess.hpp"
 }
@@ -217,6 +217,6 @@ void TRndMaterial_DualTexturedReflCubeNormalMap::Render(TRndRenderable* pRendera
 
 // FUNCTION: SHH 0x11094490 ??_GTRndMaterial_DualTexturedReflCubeNormalMap@@UAEPAXI@Z // FUNCTION: SHH360 0x828b10f8
 // FUNCTION: SHH 0x110944d0 ?SetTextureCube@TRndMaterial@@SAXIPAUTRndTexture@@W4TRndUVAddressType@@11@Z // FUNCTION: SHH360 0x828b0458
-// FUNCTION: SHH 0x110927b0 static LoadMaterialShaders
-// FUNCTION: SHH 0x11093350 static UnloadMaterialShaders
-// FUNCTION: SHH 0x11093da0 static SetMaterialShaders
+// FUNCTION: SHH 0x110927b0 static LoadMaterialShaders // FUNCTION: SHH360 0x828b0ac0 static CreateShaderLookupTables
+// FUNCTION: SHH 0x11093350 static UnloadMaterialShaders // FUNCTION: SHH360 0x828b0000 static DeleteShaderLookupTables
+// FUNCTION: SHH 0x11093da0 static SetMaterialShaders // FUNCTION: SHH360 0x828b00f8 static EnableShaders

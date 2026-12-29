@@ -1218,7 +1218,7 @@ void TRndClothMesh::ApplyTaperedCapsuleConstraints() // FUNCTION: SHH360 0x82987
 }
 
 
-static inline void ApplyPlaneConstraintPrivateInlined(const __vector4& vInPosition, __vector4& vOutPosition,
+static inline void ApplyPlaneConstraintPrivateInlined(const __vector4& vInPosition, __vector4& vOutPosition, // FUNCTION: SHH360 0x82987dc8 static ApplyPlaneConstraintPrivateInlined
 	const __vector4& vNormal, const __vector4& vDist, const __vector4& vZero)
 {
 

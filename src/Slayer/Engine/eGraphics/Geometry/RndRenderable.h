@@ -180,7 +180,7 @@ inline void TRndRenderable::ClearFlags(const unsigned int sortFlags, const unsig
 	m_stateFlags -= stateFlags;
 }
 
-inline void TRndRenderable::DisableZPrePass()
+RND_FORCEINLINE void TRndRenderable::DisableZPrePass()
 {
 	enum { NO_Z_PREPASS = 0x20000000 };
 	m_stateFlags += NO_Z_PREPASS;

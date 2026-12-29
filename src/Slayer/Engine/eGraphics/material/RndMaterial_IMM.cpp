@@ -197,7 +197,7 @@ void TRndMaterial_IMM::DetachFromRenderable(TRndRenderable* pRenderable) // FUNC
 #include "../Scene/RndCamera.hpp"
 #include "../system/RndDisplayManager.h"
 
-inline void TRndMaterial_IMM::ProcessVisualHints(TRndRenderable* pRenderable, bool& bUseSunlight, unsigned int& numProjectors, unsigned int& numPerPixels, bool& bUseLightmaps, bool& bLightAsStatic) // FUNCTION: SHH 0x1109ea50 // STUB: SHH360 0x828c1478
+inline void TRndMaterial_IMM::ProcessVisualHints(TRndRenderable* pRenderable, bool& bUseSunlight, unsigned int& numProjectors, unsigned int& numPerPixels, bool& bUseLightmaps, bool& bLightAsStatic) // FUNCTION: SHH 0x1109ea50 // FUNCTION: SHH360 0x828c1478
 {
 #include "RndVisualHintProcess.hpp"
 }
@@ -248,3 +248,4 @@ void TRndMaterial_IMM::Render(TRndRenderable* pRenderable) // FUNCTION: SHH 0x11
 
 // Xbox 360 inline and compiler-generated functions.
 // FUNCTION: SHH360 0x828c01d8 ??0TRndImmVertexShaderBatch@@QAA@XZ
+// FUNCTION: SHH360 0x828c01a0 static GetInternalTextureStageIndex

@@ -1446,7 +1446,7 @@ void TParticleGroupAssetTrack::End() // FUNCTION: SHH 0x10ff42e0 // STUB: SHH360
 }
 
 
-static int L_CompareEntry(TParticleGroupAssetTrack::TEntryGroup* const* p1, TParticleGroupAssetTrack::TEntryGroup* const* p2) // FUNCTION: SHH 0x10ff5230 static L_CompareEntry
+static int L_CompareEntry(TParticleGroupAssetTrack::TEntryGroup* const* p1, TParticleGroupAssetTrack::TEntryGroup* const* p2) // FUNCTION: SHH 0x10ff5230 static L_CompareEntry // FUNCTION: SHH360 0x8282d0a8 static L_CompareEntry
 {
 	if ((*p1)->m_id.Length())
 		return StrCmp((*p1)->m_id.GetBufPtr(), (*p2)->m_id.GetBufPtr());

@@ -156,7 +156,7 @@ void TRndMaterial_NormalMapWithDualBRDF::DetachFromRenderable(TRndRenderable* pR
 }
 
 
-inline void TRndMaterial_NormalMapWithDualBRDF::ProcessVisualHints(TRndRenderable* pRenderable, bool& bUseSunlight, unsigned int& numProjectors, unsigned int& numPerPixels, bool& bUseLightmaps, bool& bLightAsStatic) // FUNCTION: SHH 0x110c1e90 // STUB: SHH360 0x828eb008
+inline void TRndMaterial_NormalMapWithDualBRDF::ProcessVisualHints(TRndRenderable* pRenderable, bool& bUseSunlight, unsigned int& numProjectors, unsigned int& numPerPixels, bool& bUseLightmaps, bool& bLightAsStatic) // FUNCTION: SHH 0x110c1e90 // FUNCTION: SHH360 0x828eb008
 {
 #include "RndVisualHintProcess.hpp"
 }
@@ -202,6 +202,7 @@ void TRndMaterial_NormalMapWithDualBRDF::Render(TRndRenderable* pRenderable) // 
 
 // FUNCTION: SHH 0x110c1e50 ??_ETRndMaterial_NormalMapWithDualBRDF@@UAEPAXI@Z // FUNCTION: SHH360 0x828e9060
 
-// FUNCTION: SHH 0x110c01a0 static LoadMaterialShaders
-// FUNCTION: SHH 0x110c0d40 static UnloadMaterialShaders
-// FUNCTION: SHH 0x110c1770 static SetMaterialShaders
+// FUNCTION: SHH 0x110c01a0 static LoadMaterialShaders // FUNCTION: SHH360 0x828e8a28 static CreateShaderLookupTables
+// FUNCTION: SHH 0x110c0d40 static UnloadMaterialShaders // FUNCTION: SHH360 0x828e8610 static DeleteShaderLookupTables
+// FUNCTION: SHH 0x110c1770 static SetMaterialShaders // FUNCTION: SHH360 0x828e8708 static EnableShaders
+// FUNCTION: SHH360 0x828e85d8 static GetInternalTextureStageIndex

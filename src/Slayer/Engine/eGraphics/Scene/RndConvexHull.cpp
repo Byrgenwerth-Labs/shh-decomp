@@ -355,7 +355,7 @@ ePlaneClipTest TRndConvexHull::TestPoint(const TVector& worldPoint) const // FUN
 
 
 
-static int ClipLinesToPlane(TVector* pInPoints, const int numInPoints, TPlane& plane, TVector* pOutPoints) // FUNCTION: SHH 0x110e6380 static ClipLinesToPlane
+static int ClipLinesToPlane(TVector* pInPoints, const int numInPoints, TPlane& plane, TVector* pOutPoints) // FUNCTION: SHH 0x110e6380 static ClipLinesToPlane // FUNCTION: SHH360 0x82910e08 static ClipLinesToPlane
 {
 	int numClipped = 0; // NOTE: original initializes this counter and never reads it.
 	int numPoints = numInPoints - 1;

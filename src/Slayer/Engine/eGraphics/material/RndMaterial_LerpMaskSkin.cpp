@@ -570,6 +570,7 @@ void TRndMaterial_LerpMaskSkin::Render(TRndRenderable* pRenderable) // FUNCTION:
 }
 
 // FUNCTION: SHH 0x110ae8d0 ??_ETRndMaterial_LerpMaskSkin@@UAEPAXI@Z // FUNCTION: SHH360 0x828d1c60
-// FUNCTION: SHH 0x110ab5b0 static LoadMaterialShaders
-// FUNCTION: SHH 0x110ac150 static UnloadMaterialShaders
-// FUNCTION: SHH 0x110adc60 static SetMaterialShaders
+// FUNCTION: SHH 0x110ab5b0 static LoadMaterialShaders // FUNCTION: SHH360 0x828d1628 static CreateShaderLookupTables
+// FUNCTION: SHH 0x110ac150 static UnloadMaterialShaders // FUNCTION: SHH360 0x828d0ce8 static DeleteShaderLookupTables
+// FUNCTION: SHH 0x110adc60 static SetMaterialShaders // FUNCTION: SHH360 0x828d0de0 static EnableShaders
+// FUNCTION: SHH360 0x828d0cb0 static GetInternalTextureStageIndex

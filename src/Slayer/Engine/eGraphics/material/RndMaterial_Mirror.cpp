@@ -160,7 +160,7 @@ void TRndMaterial_Mirror::DetachFromRenderable(TRndRenderable* pRenderable) // F
 
 
 
-inline void TRndMaterial_Mirror::ProcessVisualHints(TRndRenderable* pRenderable, bool& bUseSunlight, unsigned int& numProjectors, unsigned int& numPerPixels, bool& bUseLightmaps, bool& bLightAsStatic) // FUNCTION: SHH 0x110b89a0 // STUB: SHH360 0x828df9b0
+inline void TRndMaterial_Mirror::ProcessVisualHints(TRndRenderable* pRenderable, bool& bUseSunlight, unsigned int& numProjectors, unsigned int& numPerPixels, bool& bUseLightmaps, bool& bLightAsStatic) // FUNCTION: SHH 0x110b89a0 // FUNCTION: SHH360 0x828df9b0
 {
 #include "RndVisualHintProcess.hpp"
 }
@@ -227,5 +227,7 @@ void TRndMaterial_Mirror::Render(TRndRenderable* pRenderable) // FUNCTION: SHH 0
 
 // FUNCTION: SHH 0x110b8960 ??_ETRndMaterial_Mirror@@UAEPAXI@Z // FUNCTION: SHH360 0x828deba0
 
-// FUNCTION: SHH 0x110b6dd0 static LoadMaterialShaders
-// FUNCTION: SHH 0x110b7970 static UnloadMaterialShaders
+// FUNCTION: SHH 0x110b6dd0 static LoadMaterialShaders // FUNCTION: SHH360 0x828de568 static CreateShaderLookupTables
+// FUNCTION: SHH 0x110b7970 static UnloadMaterialShaders // FUNCTION: SHH360 0x828de158 static DeleteShaderLookupTables
+// FUNCTION: SHH360 0x828de120 static GetInternalTextureStageIndex
+// FUNCTION: SHH360 0x828de250 static EnableShaders

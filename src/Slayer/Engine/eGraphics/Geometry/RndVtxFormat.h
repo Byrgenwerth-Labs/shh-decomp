@@ -58,7 +58,9 @@ private:
 	TRndVtxAttribute* m_pVtxAttributes;
 	D3DVertexDeclaration* m_platformSpecificHandle;
 	unsigned int m_refCount;
+#ifndef _XBOX
 	TRndVtxFormat* unk1C; // The PC destructor releases this format.
+#endif
 	void InitPlatformSpecific();
 	void ShutdownPlatformSpecific();
 	void ConvertToPlatformSpecific();
@@ -67,7 +69,9 @@ private:
 	unsigned int GetRefCount();
 	static TRndVtxFormat* Register(bool createPlatformData, const TRndVtxAttribute* pAttributes, int numAttributes);
 	static void UnRegister(TRndVtxFormat* pVtxFormat);
+#ifndef _XBOX
 	static TRndVtxFormat* Register(bool createPlatformData, const TRndVtxAttribute* pAttributes, int numAttributes, bool streamOffsets);
+#endif
 	TRndVtxFormat(const TRndVtxFormat&);
 	TRndVtxFormat();
 	TRndVtxFormat(unsigned short numAttributes);
@@ -77,7 +81,11 @@ public:
 	static void Begin(unsigned short numAttributes);
 	static void AddVtxAttribute(TRndVtxAttributeUsage usage, TRndVtxAttributeSize size);
 	static void AddStreamDelimiter(unsigned short streamIdx);
+#ifdef _XBOX
+	static TRndVtxFormat* EndAndRegister(bool createPlatformData);
+#else
 	static TRndVtxFormat* EndAndRegister(bool createPlatformData, bool streamOffsets);
+#endif
 	static TRndVtxFormat* CreateStaticVtxFormat(const TRndVtxFormat* pSrcVtxFormat);
 	static TRndVtxFormat* CreateStaticLightmappedVtxFormat(const TRndVtxFormat* pSrcVtxFormat);
 	static TRndVtxFormat* CreateSkinnedVtxFormat(const TRndVtxFormat* pSrcVtxFormat);

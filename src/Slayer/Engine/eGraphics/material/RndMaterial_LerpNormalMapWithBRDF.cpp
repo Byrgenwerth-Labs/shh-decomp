@@ -167,7 +167,7 @@ void TRndMaterial_LerpNormalMapWithBRDF::Enable() // FUNCTION: SHH 0x110b49b0 //
 
 
 
-void TRndMaterial_LerpNormalMapWithBRDF::AttachToRenderable(TRndRenderable* pRenderable) // FUNCTION: SHH 0x110b4f30 // STUB: SHH360 0x828dc758
+void TRndMaterial_LerpNormalMapWithBRDF::AttachToRenderable(TRndRenderable* pRenderable) // FUNCTION: SHH 0x110b4f30 // FUNCTION: SHH360 0x828dc758
 {
 	AttachCommonToRenderable(pRenderable);
 
@@ -197,7 +197,7 @@ void TRndMaterial_LerpNormalMapWithBRDF::DetachFromRenderable(TRndRenderable* pR
 
 
 
-inline void TRndMaterial_LerpNormalMapWithBRDF::ProcessVisualHints(TRndRenderable* pRenderable, bool& bUseSunlight, unsigned int& numProjectors, unsigned int& numPerPixels, bool& bUseLightmaps, bool& bLightAsStatic) // FUNCTION: SHH 0x110b57f0 // STUB: SHH360 0x828dc7d8
+inline void TRndMaterial_LerpNormalMapWithBRDF::ProcessVisualHints(TRndRenderable* pRenderable, bool& bUseSunlight, unsigned int& numProjectors, unsigned int& numPerPixels, bool& bUseLightmaps, bool& bLightAsStatic) // FUNCTION: SHH 0x110b57f0 // FUNCTION: SHH360 0x828dc7d8
 {
 #define RND_VISUALHINT_PROCESS_LERP
 #include "RndVisualHintProcess.hpp"
@@ -257,6 +257,7 @@ void TRndMaterial_LerpNormalMapWithBRDF::Render(TRndRenderable* pRenderable) // 
 
 // FUNCTION: SHH 0x110b57b0 ??_GTRndMaterial_LerpNormalMapWithBRDF@@UAEPAXI@Z // FUNCTION: SHH360 0x828da218
 
-// FUNCTION: SHH 0x110b3a40 static LoadMaterialShaders
-// FUNCTION: SHH 0x110b45e0 static UnloadMaterialShaders
-// FUNCTION: SHH 0x110b5090 static SetMaterialShaders
+// FUNCTION: SHH 0x110b3a40 static LoadMaterialShaders // FUNCTION: SHH360 0x828d9be0 static CreateShaderLookupTables
+// FUNCTION: SHH 0x110b45e0 static UnloadMaterialShaders // FUNCTION: SHH360 0x828d9778 static DeleteShaderLookupTables
+// FUNCTION: SHH 0x110b5090 static SetMaterialShaders // FUNCTION: SHH360 0x828d9870 static EnableShaders
+// FUNCTION: SHH360 0x828d9740 static GetInternalTextureStageIndex

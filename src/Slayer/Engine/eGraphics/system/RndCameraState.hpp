@@ -13,7 +13,7 @@
 
 
 
-inline TRndCamera* TRndCameraState::GetCurrent()
+RND_FORCEINLINE TRndCamera* TRndCameraState::GetCurrent()
 {
 	if (s_pCurrentCamera)
 		ASSERTMSG(!s_pCurrentCamera->IsPointLight(), "This is not a valid camera!");

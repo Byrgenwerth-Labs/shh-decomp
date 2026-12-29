@@ -1102,7 +1102,7 @@ void TRndMoviePlayer::RenderIntoBackBuffer() // FUNCTION: SHH 0x11177a90 // STUB
 
 
 
-static inline unsigned int BinkPercentageFull(BINK* bink)
+static inline unsigned int BinkPercentageFull(BINK* bink) // FUNCTION: SHH360 0x82994138 static BinkPercentageFull
 {
 	BINKREALTIME rt;
 	BinkGetRealtime(bink, &rt, 0);
@@ -1233,7 +1233,7 @@ static void* __stdcall BinkMalloc(unsigned int num_bytes) // FUNCTION: SHH 0x111
 	return ptr;
 }
 
-static void __stdcall BinkFree(void* ptr) // FUNCTION: SHH 0x11178480 static BinkFree
+static void __stdcall BinkFree(void* ptr) // FUNCTION: SHH 0x11178480 static BinkFree // FUNCTION: SHH360 0x82994200 static BinkFree
 {
 	Mem_Free(ptr);
 }

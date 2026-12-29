@@ -36,7 +36,7 @@
 
 
 
-static void* DefaultCreateVertexBuffer(unsigned int count, unsigned int stride, unsigned int usageFlags, unsigned int memPool, unsigned int& bufferStart, TRndPool*& pPool, TMutex** ppSyncMutex)
+static void* DefaultCreateVertexBuffer(unsigned int count, unsigned int stride, unsigned int usageFlags, unsigned int memPool, unsigned int& bufferStart, TRndPool*& pPool, TMutex** ppSyncMutex) // FUNCTION: SHH360 0x8298b3d0 static DefaultCreateVertexBuffer
 {
 	bufferStart = 0;
 	return TRndResourceManager::CreateVertexBuffer(count * stride, usageFlags, memPool);
@@ -44,7 +44,7 @@ static void* DefaultCreateVertexBuffer(unsigned int count, unsigned int stride, 
 
 
 
-static void* DefaultCreateIndexBuffer(unsigned int count, unsigned int stride, unsigned int usageFlags, unsigned int indexType, unsigned int memPool, unsigned int& bufferStart, TRndPool*& pPool)
+static void* DefaultCreateIndexBuffer(unsigned int count, unsigned int stride, unsigned int usageFlags, unsigned int indexType, unsigned int memPool, unsigned int& bufferStart, TRndPool*& pPool) // FUNCTION: SHH360 0x8298b3f0 static DefaultCreateIndexBuffer
 {
 	bufferStart = 0;
 	return TRndResourceManager::CreateIndexBuffer(count * stride, usageFlags, indexType, memPool);

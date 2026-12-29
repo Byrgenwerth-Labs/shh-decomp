@@ -179,7 +179,7 @@ void TRndMaterial_DualRibbonNormalMapWithBRDF::Enable() // FUNCTION: SHH 0x1108a
 
 
 
-void TRndMaterial_DualRibbonNormalMapWithBRDF::AttachToRenderable(TRndRenderable* pRenderable) // FUNCTION: SHH 0x1108a820 // STUB: SHH360 0x828a7448
+void TRndMaterial_DualRibbonNormalMapWithBRDF::AttachToRenderable(TRndRenderable* pRenderable) // FUNCTION: SHH 0x1108a820 // FUNCTION: SHH360 0x828a7448
 {
 	AttachCommonToRenderable(pRenderable);
 	pRenderable->DisableZPrePass();
@@ -193,7 +193,7 @@ void TRndMaterial_DualRibbonNormalMapWithBRDF::DetachFromRenderable(TRndRenderab
 }
 
 
-inline void TRndMaterial_DualRibbonNormalMapWithBRDF::ProcessVisualHints(TRndRenderable* pRenderable, bool& bUseSunlight, unsigned int& numProjectors, unsigned int& numPerPixels, bool& bUseLightmaps, bool& bLightAsStatic) // FUNCTION: SHH 0x1108b150 // STUB: SHH360 0x828a74c8
+inline void TRndMaterial_DualRibbonNormalMapWithBRDF::ProcessVisualHints(TRndRenderable* pRenderable, bool& bUseSunlight, unsigned int& numProjectors, unsigned int& numPerPixels, bool& bUseLightmaps, bool& bLightAsStatic) // FUNCTION: SHH 0x1108b150 // FUNCTION: SHH360 0x828a74c8
 {
 #include "RndVisualHintProcess.hpp"
 }
@@ -239,6 +239,7 @@ void TRndMaterial_DualRibbonNormalMapWithBRDF::Render(TRndRenderable* pRenderabl
 
 // FUNCTION: SHH 0x1108b110 ??_GTRndMaterial_DualRibbonNormalMapWithBRDF@@UAEPAXI@Z // FUNCTION: SHH360 0x828a4df0
 
-// FUNCTION: SHH 0x110891a0 static LoadMaterialShaders
-// FUNCTION: SHH 0x11089d40 static UnloadMaterialShaders
-// FUNCTION: SHH 0x1108a980 static SetMaterialShaders
+// FUNCTION: SHH 0x110891a0 static LoadMaterialShaders // FUNCTION: SHH360 0x828a47b8 static CreateShaderLookupTables
+// FUNCTION: SHH 0x11089d40 static UnloadMaterialShaders // FUNCTION: SHH360 0x828a4330 static DeleteShaderLookupTables
+// FUNCTION: SHH 0x1108a980 static SetMaterialShaders // FUNCTION: SHH360 0x828a4428 static EnableShaders
+// FUNCTION: SHH360 0x828a42f8 static GetInternalTextureStageIndex

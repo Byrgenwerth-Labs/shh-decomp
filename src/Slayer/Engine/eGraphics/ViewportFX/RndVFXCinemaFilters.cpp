@@ -916,3 +916,4 @@ void TRndVFXCinemaFilters::Render() // FUNCTION: SHH 0x1115cd80 // STUB: SHH360 
 
 
 }
+// FUNCTION: SHH360 0x829750d0 static GetInternalTextureStageIndex

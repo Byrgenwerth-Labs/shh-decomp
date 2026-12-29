@@ -807,7 +807,7 @@ void TRndCamera::ProjectScreen2World(TVector& worldPoint, const TVector2& screen
 	worldPoint = m_matrix * camPos;
 }
 
-static bool CompareVFXLinks(TRndVFXLink* pLink0, TRndVFXLink* pLink1) // FUNCTION: SHH 0x110e16e0 static CompareVFXLinks
+static bool CompareVFXLinks(TRndVFXLink* pLink0, TRndVFXLink* pLink1) // FUNCTION: SHH 0x110e16e0 static CompareVFXLinks // FUNCTION: SHH360 0x8290c0a0 static CompareVFXLinks
 {
 
 

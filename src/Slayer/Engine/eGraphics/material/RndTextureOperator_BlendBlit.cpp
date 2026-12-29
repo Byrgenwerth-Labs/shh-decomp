@@ -394,3 +394,4 @@ void TRndTextureOperator_BlendBlit::Execute() // FUNCTION: SHH 0x11074320 // STU
 // FUNCTION: SHH360 0x8288a298 ??0?$TSList@PAUTRndTextureProcedureData@@@@QAA@XZ
 // FUNCTION: SHH360 0x8288c1e0 ??0TRndTextureProcedureDataList@@QAA@XZ
 // FUNCTION: SHH360 0x8288c258 ??0TRndTextureOperator@@QAA@XZ
+// FUNCTION: SHH360 0x82889cb0 static GetInternalTextureStageIndex

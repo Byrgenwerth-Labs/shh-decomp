@@ -3,7 +3,7 @@
 
 #include "../RndAccess.h"
 #include "rndDeviceManager.h"
-
+#include "../../../Standard/StdAssert.h"
 template <class T>
 struct TRndMergeableFlags
 {
@@ -48,8 +48,12 @@ struct TRndThreadSafeMergeableFlags
 #ifdef _XBOX
 	TRndMergeableFlags<T> m_flags[2];
 	T Flags() const { return m_flags[RndThreadIndex()].m_sumFlags; } // FUNCTION: SHH360 0x82940458
-	__forceinline T operator&(const T val) const { return m_flags[RndThreadIndex()] & val; }
-	TRndThreadSafeMergeableFlags& operator+=(const T val) { m_flags[RndThreadIndex()] += val; return *this; }
+	__forceinline T operator&(const T val) const
+	{
+		const TRndMergeableFlags<T>& flags = m_flags[RndThreadIndex()];
+		return flags & val;
+	}
+	__forceinline TRndThreadSafeMergeableFlags& operator+=(const T val) { m_flags[RndThreadIndex()] += val; return *this; }
 	TRndThreadSafeMergeableFlags& operator-=(const T val) { m_flags[RndThreadIndex()] -= val; return *this; }
 	TRndThreadSafeMergeableFlags& operator=(const T val) { m_flags[RndThreadIndex()] = val; return *this; }
 	TRndThreadSafeMergeableFlags& Merge()
@@ -203,7 +207,7 @@ public:
 	static void CreateBlurredBackBufferBands();
 	static void DeleteBlurredBackBufferBands();
 	static void RenderPoissonBands(TRndTexture* pInitialSamplingTexture, TRndTexture** ppBandRenderTargets, unsigned int numBands);
-	static void RenderBlurredBackBufferBands(); static TRndTexture* GetBlurredBackBuffer(unsigned int band);
+	static void RenderBlurredBackBufferBands();
 	static void GenerateDepthContrastMask();
 	static bool BeginRendering();
 	static void Present();
@@ -223,20 +227,16 @@ public:
 	static RND_FORCEINLINE unsigned int DebugRenderModeEnabled(TRndDebugMode mode) { return m_currentDebugRenderMode & mode; } // FUNCTION: SHH360 0x82828030 ?DebugRenderModeEnabled@TRndDisplayManager@@SAIW4TRndDebugMode@@@Z
 	static TRndTexture* GetBackBufferRenderTarget() { return m_pBackBufferRenderTarget; } static TRndTexture* GetDefaultDepthBuffer() { return m_pDefaultDepthBuffer; } static TRndCamera* GetDefault2DCamera() { return &s_default2DCamera; } static TRndCamera* GetDefaultScreenFXCamera() { return &s_defaultScreenFXCamera; }
 	static bool s_overrideSamplerFiltering; static unsigned int s_samplerStateMag; static unsigned int s_samplerStateMin; static unsigned int s_samplerStateMip; static float s_samplerMIPLODBias; static unsigned int s_samplerAnisotropy; static TResource<TRndTexture> m_pBlackCubeMap; static TResource<TRndTexture> m_pUpNormalMap; static TResource<TRndTexture> m_pBlackTexture; static TResource<TRndTexture> m_pWaterDebugTexture; static unsigned short s_currentFrameCount;
-	static void RequestBlurredBackBufferBands()
-	{
-		s_bRequestedBlurredBackBufferBands[0] = true;
-	}
+	static void RequestBlurredBackBufferBands() { s_bRequestedBlurredBackBufferBands[0] = true; }
+#ifdef _XBOX
+	static __forceinline TRndTexture* GetBlurredBackBuffer(unsigned int band) { ASSERT(band < RND_MAX_BLURRED_BACKBUFFER_BANDS); ASSERT(s_bBlurredBandsInitialized); return m_pBlurredBackBufferBands[band]; } // FUNCTION: SHH360 0x828ec940
+#else
+	static TRndTexture* GetBlurredBackBuffer(unsigned int band);
+#endif
 private:
-	static TRndCamera s_default2DCamera;
-	static TRndCamera s_defaultScreenFXCamera;
+	static TRndCamera s_default2DCamera, s_defaultScreenFXCamera;
 };
-
-
-
-
-
-#include "../../../Standard/StdAssert.h"
-inline TRndTexture* TRndDisplayManager::GetBlurredBackBuffer(unsigned int band) { ASSERT(band < RND_MAX_BLURRED_BACKBUFFER_BANDS); ASSERT(s_bBlurredBandsInitialized); return m_pBlurredBackBufferBands[band]; } // FUNCTION: SHH 0x110c5340 // STUB: SHH360 0x828ec940
-
+#ifndef _XBOX
+inline TRndTexture* TRndDisplayManager::GetBlurredBackBuffer(unsigned int band) { ASSERT(band < RND_MAX_BLURRED_BACKBUFFER_BANDS); ASSERT(s_bBlurredBandsInitialized); return m_pBlurredBackBufferBands[band]; } // FUNCTION: SHH 0x110c5340
+#endif
 #endif

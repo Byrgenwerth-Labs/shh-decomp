@@ -269,7 +269,9 @@ inline void TRndMaterial_DisplacedNormalMap::ProcessVisualHints(TRndRenderable* 
 			TRndDisplayManager::s_samplerMIPLODBias = 0.0f;
 			SetTexture2D(3, m_pTextures[3].GetPtr(), m_pUAddressModes[3], m_pVAddressModes[3]);
 			TRndDisplayManager::s_overrideSamplerFiltering = false;
+#ifndef _XBOX
 			TRndDisplayManager::s_samplerMIPLODBias = 0.0f;
+#endif
 		}
 		else
 			TRndDriver::DisableTexture(3);
@@ -324,8 +326,6 @@ inline void TRndMaterial_DisplacedNormalMap::ProcessVisualHints(TRndRenderable* 
 	TRndDriver::DepthTest_Set(m_zTest, zWrite);
 	TRndDriver::AlphaTestEnable_Set(alphaTestMode != RND_ALPHATEST_NONE);
 }
-
-
 
 
 
@@ -522,6 +522,6 @@ void TRndMaterial_DisplacedNormalMap::Render(TRndRenderable* pRenderable) // FUN
 
 
 
-// FUNCTION: SHH 0x11082060 static LoadMaterialShaders
-// FUNCTION: SHH 0x11082c00 static UnloadMaterialShaders
-// FUNCTION: SHH 0x11083a10 static SetMaterialShaders
+// FUNCTION: SHH 0x11082060 static LoadMaterialShaders // FUNCTION: SHH360 0x8289c9b0 static CreateShaderLookupTables
+// FUNCTION: SHH 0x11082c00 static UnloadMaterialShaders // FUNCTION: SHH360 0x8289c660 static DeleteShaderLookupTables
+// FUNCTION: SHH 0x11083a10 static SetMaterialShaders // FUNCTION: SHH360 0x8289c758 static EnableShaders

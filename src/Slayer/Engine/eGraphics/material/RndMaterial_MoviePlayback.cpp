@@ -67,7 +67,7 @@ void TRndMaterial_MoviePlayback::Enable() // FUNCTION: SHH 0x110b9e30 // FUNCTIO
 
 
 
-void TRndMaterial_MoviePlayback::AttachToRenderable(TRndRenderable* pRenderable) // FUNCTION: SHH 0x110b9e50 // STUB: SHH360 0x828e12b0
+void TRndMaterial_MoviePlayback::AttachToRenderable(TRndRenderable* pRenderable) // FUNCTION: SHH 0x110b9e50 // FUNCTION: SHH360 0x828e12b0
 {
 	AttachCommonToRenderable(pRenderable);
 

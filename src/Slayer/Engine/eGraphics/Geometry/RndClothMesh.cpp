@@ -753,7 +753,7 @@ TRndClothMesh* TRndClothMesh::CreateFromTemplate(const TRndClothMesh* pTemplateC
 
 
 
-static inline void CopySkinningWeightsAndIndices(const float* pSrcWeights, const int* pSrcIndices, float* pDstWeights, unsigned int* pDstIndices)
+static inline void CopySkinningWeightsAndIndices(const float* pSrcWeights, const int* pSrcIndices, float* pDstWeights, unsigned int* pDstIndices) // FUNCTION: SHH360 0x828523e8 static CopySkinningWeightsAndIndices
 {
 	for (unsigned int i = 0; i < 4; ++i)
 	{

@@ -343,7 +343,7 @@ TRndMaterial::~TRndMaterial() // FUNCTION: SHH 0x1105dd00 // FUNCTION: SHH360 0x
 
 
 
-bool TRndMaterial::ApplyDebugHints(const TRndRenderable* pRenderable, bool& bDisableProjectors) // FUNCTION: SHH 0x1105df30 // STUB: SHH360 0x8287b3e8
+bool TRndMaterial::ApplyDebugHints(const TRndRenderable* pRenderable, bool& bDisableProjectors) // FUNCTION: SHH 0x1105df30 // FUNCTION: SHH360 0x8287b3e8
 {
 	bool bShouldRender = true;
 	TRndCamera* pCamera = TRndCameraState::GetCurrent();
@@ -687,7 +687,7 @@ void TRndMaterial::LoadFromArchiveBinary(TArchive& archive, bool ignoreTextures)
 
 
 
-void TRndMaterial::AttachCommonToRenderable(TRndRenderable* pRenderable) // FUNCTION: SHH 0x1105f3f0 // STUB: SHH360 0x8287bbd0
+void TRndMaterial::AttachCommonToRenderable(TRndRenderable* pRenderable) // FUNCTION: SHH 0x1105f3f0 // FUNCTION: SHH360 0x8287bbd0
 {
 
 	enum { NO_Z_PREPASS = 0x20000000, OPAQUE_MATERIAL = 0x10000000 };
@@ -737,7 +737,7 @@ void TRndMaterial::LoadFromArchiveTextInParsingBuffer(TArchive& archive) // FUNC
 
 
 
-void TRndMaterial::LoadFromArchiveText(TArchive& archive, bool ignoreTextures) // FUNCTION: SHH 0x1105f540 // STUB: SHH360 0x8287bdd0
+void TRndMaterial::LoadFromArchiveText(TArchive& archive, bool ignoreTextures) // FUNCTION: SHH 0x1105f540 // FUNCTION: SHH360 0x8287bdd0
 {
 	unsigned int numUVChannels = 0;
 	unsigned int currentUChannel = 0;
@@ -1003,13 +1003,13 @@ void TRndMaterial::LoadFromArchiveText(TArchive& archive, bool ignoreTextures) /
 		{	TRndParserTokenType token = TRndParser::NextToken(buffer);
 			ASSERTMSG(token==TOKEN_FLOAT_CONSTANT, TString("Was expecting float constant for zbias threshold"));
 			m_zBias = TRndParser::GetLastFloat();
-
+#ifdef _XBOX
+			m_zBias *= -1.0f;
+#else
 			m_zBias *= -1.0;
+#endif
 		}
 			break;
-
-
-
 		case TOKEN_BACKFACECULL:
 		{	TRndParserTokenType token = TRndParser::NextToken(buffer);
 			ASSERTMSG(token==TOKEN_TRUE || token==TOKEN_FALSE, TString("Was expecting TRUE or FALSE for backfacecull value"));
@@ -1164,9 +1164,9 @@ void TRndMaterial::LoadFromArchiveText(TArchive& archive, bool ignoreTextures) /
 			}
 			const TStdFileHandle* fileHandle2 = StdFile::MemoryFileOpen(ReadAccess, StdFile::MemoryFileQueryData(fileHandle), StdFile::Length(fileHandle));
 			TArchiveReadFile readArchive(fileHandle2, false);
-
-
-
+#ifdef _XBOX
+			readArchive.SetRequiresEndianSwap(true);
+#endif
 			m_pVtxFormat = TRndVtxFormat::LoadFromArchive(readArchive, true);
 			m_pVtxFormatStatic = TRndVtxFormat::CreateStaticVtxFormat(m_pVtxFormat);
 			m_pVtxFormatStaticLightmapped = TRndVtxFormat::CreateStaticLightmappedVtxFormat(m_pVtxFormat);
@@ -1716,7 +1716,11 @@ void TRndMaterial::EnableCommon(const unsigned int renderMode, const unsigned in
 
 	if (renderMode == 0)
 	{
+#ifdef _XBOX
+		TRndDriver::CullMode_Set(m_backfaceCull ? D3DCULL_CW : D3DCULL_NONE);
+#else
 		TRndDriver::CullMode_Set(m_backfaceCull ? 2 : 1);
+#endif
 
 		const TMatrix4& camMtx = TRndCameraState::GetCameraMatrix();
 		TRndDriver::SetPixelShaderConstant(eyePosReg, reinterpret_cast<const float*>(&camMtx.rl), 0, 1, 1);
@@ -1745,10 +1749,6 @@ void TRndMaterial::EnableCommon(const unsigned int renderMode, const unsigned in
 
 	ProcessUVModMapper();
 }
-
-
-
-
 
 
 

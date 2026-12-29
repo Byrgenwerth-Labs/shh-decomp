@@ -390,7 +390,7 @@ void TRndMaterial_DynamicWater::Enable() // FUNCTION: SHH 0x110973a0 // FUNCTION
 
 
 
-RND_FORCEINLINE void TRndMaterial_DynamicWater::ProcessVisualHints(TRndRenderable* pRenderable, bool& bUseSunlight, unsigned int& numProjectors, unsigned int& numPerPixels, bool& bUseLightmaps, bool& bLightAsStatic) // FUNCTION: SHH 0x11098d40 // STUB: SHH360 0x828b7460
+RND_FORCEINLINE void TRndMaterial_DynamicWater::ProcessVisualHints(TRndRenderable* pRenderable, bool& bUseSunlight, unsigned int& numProjectors, unsigned int& numPerPixels, bool& bUseLightmaps, bool& bLightAsStatic) // FUNCTION: SHH 0x11098d40 // FUNCTION: SHH360 0x828b7460
 {
 	SetTexture2D(SimulationPixelTextureSlotIndex, m_DefaultSimTexture.GetPtr(), RND_UVADDRESS_CLAMP, RND_UVADDRESS_CLAMP);
 #include "RndVisualHintProcess.hpp"
@@ -403,11 +403,15 @@ RND_FORCEINLINE void TRndMaterial_DynamicWater::ProcessVisualHints(TRndRenderabl
 		simTextureWidth = pSimTexture->m_width;
 		simTextureHeight = pSimTexture->m_height;
 	}
+#ifdef _XBOX
+	float simTextureSizes[4] = { simTextureWidth, simTextureHeight, 1.0f / simTextureWidth, 1.0f / simTextureHeight };
+#else
 	float simTextureSizes[4];
 	simTextureSizes[0] = simTextureWidth;
 	simTextureSizes[1] = simTextureHeight;
 	simTextureSizes[2] = 1.0 / simTextureWidth;
 	simTextureSizes[3] = 1.0 / simTextureHeight;
+#endif
 	TRndDriver::SetPixelShaderConstant(127, simTextureSizes, 0, 1, 1);
 }
 
@@ -416,11 +420,7 @@ RND_FORCEINLINE void TRndMaterial_DynamicWater::ProcessVisualHints(TRndRenderabl
 
 
 
-
-
-
-
-void TRndMaterial_DynamicWater::Render(TRndRenderable* pRenderable) // FUNCTION: SHH 0x11098050 // STUB: SHH360 0x828b89f0
+void TRndMaterial_DynamicWater::Render(TRndRenderable* pRenderable) // FUNCTION: SHH 0x11098050 // FUNCTION: SHH360 0x828b89f0
 {
 	if (TRndCameraState::GetCurrent()->IsReflection())
 		return;
@@ -506,7 +506,7 @@ void TRndMaterial_DynamicWater::Render(TRndRenderable* pRenderable) // FUNCTION:
 
 
 
-void TRndMaterial_DynamicWater::AttachToRenderable(TRndRenderable* pRenderable) // FUNCTION: SHH 0x11098000 // STUB: SHH360 0x828b73e0
+void TRndMaterial_DynamicWater::AttachToRenderable(TRndRenderable* pRenderable) // FUNCTION: SHH 0x11098000 // FUNCTION: SHH360 0x828b73e0
 {
 	AttachCommonToRenderable(pRenderable);
 	pRenderable->DisableZPrePass();
@@ -524,6 +524,6 @@ void TRndMaterial_DynamicWater::DetachFromRenderable(TRndRenderable* pRenderable
 
 // FUNCTION: SHH 0x11098d00 ??_GTRndMaterial_DynamicWater@@UAEPAXI@Z // FUNCTION: SHH360 0x828b5f40
 
-// FUNCTION: SHH 0x11096140 static LoadMaterialShaders
-// FUNCTION: SHH 0x11096ce0 static UnloadMaterialShaders
-// FUNCTION: SHH 0x11098270 static SetMaterialShaders
+// FUNCTION: SHH 0x11096140 static LoadMaterialShaders // FUNCTION: SHH360 0x828b56d0 static CreateShaderLookupTables
+// FUNCTION: SHH 0x11096ce0 static UnloadMaterialShaders // FUNCTION: SHH360 0x828b5150 static DeleteShaderLookupTables
+// FUNCTION: SHH 0x11098270 static SetMaterialShaders // FUNCTION: SHH360 0x828b5248 static EnableShaders

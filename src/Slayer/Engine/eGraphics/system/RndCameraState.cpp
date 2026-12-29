@@ -912,3 +912,4 @@ void TRndCameraState::GetDepthCoefficientsForDepthTextureRendering(float& zMul, 
 // FUNCTION: SHH360 0x829617d8 ?SetRenderState@D3DDevice@@QAAJW4_D3DRENDERSTATETYPE@@K@Z
 // FUNCTION: SHH360 0x82961810 ?SetScissorRect@D3DDevice@@QAAJPBUtagRECT@@@Z
 // FUNCTION: SHH360 0x82961838 ?SetClipPlane@D3DDevice@@QAAJKPBM@Z
+// FUNCTION: SHH360 0x829618a0 static GetInternalTextureStageIndex

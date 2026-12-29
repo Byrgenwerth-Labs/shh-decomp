@@ -25,7 +25,7 @@ RND_FORCEINLINE void TRndMaterial::SetBlendMode(const TRndFinalBlendType blendMo
 #include <math.h>
 
 
-inline void TRndMaterial::ProcessUVModMapper() // FUNCTION: SHH 0x110677d0 // STUB: SHH360 0x82879b30
+RND_FORCEINLINE void TRndMaterial::ProcessUVModMapper() // FUNCTION: SHH 0x110677d0 // STUB: SHH360 0x82879b30
 {
 	float time = TRndDeviceManager::s_currentTimeMs * 0.001f;
 
@@ -369,7 +369,7 @@ RND_FORCEINLINE void TRndMaterial::SetTextureCube(unsigned int textureID, TRndTe
 #include "../Scene/RndPortalAgent.h"
 #include "../Scene/RndSector.h"
 
-RND_FORCEINLINE void TRndMaterial::SetTextureDynamicCubemap(unsigned int textureID, TRndRenderable* pRenderable) // FUNCTION: SHH 0x11094700 // STUB: SHH360 0x828b1168
+RND_FORCEINLINE void TRndMaterial::SetTextureDynamicCubemap(unsigned int textureID, TRndRenderable* pRenderable) // FUNCTION: SHH 0x11094700 // FUNCTION: SHH360 0x828b1168
 {
 	TRndDynamicRenderable* pParent = const_cast<TRndDynamicRenderable*>(pRenderable->GetTransformParent());
 	if (pParent && !pParent->IsStatic())

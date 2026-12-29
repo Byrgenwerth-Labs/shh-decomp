@@ -143,7 +143,7 @@ void TRndMaterial_BRDF::DetachFromRenderable(TRndRenderable* pRenderable) // FUN
 {
 }
 
-inline void TRndMaterial_BRDF::ProcessVisualHints(TRndRenderable* pRenderable, bool& bUseSunlight, unsigned int& numProjectors, unsigned int& numPerPixels, bool& bUseLightmaps, bool& bLightAsStatic) // FUNCTION: SHH 0x11080a50 // STUB: SHH360 0x8289ad30
+inline void TRndMaterial_BRDF::ProcessVisualHints(TRndRenderable* pRenderable, bool& bUseSunlight, unsigned int& numProjectors, unsigned int& numPerPixels, bool& bUseLightmaps, bool& bLightAsStatic) // FUNCTION: SHH 0x11080a50 // FUNCTION: SHH360 0x8289ad30
 {
 #include "RndVisualHintProcess.hpp"
 }
@@ -254,9 +254,9 @@ void TRndMaterial::SetStaticShadowmap(unsigned int textureID, TRndTexture* pText
 	TRndDriver::SetSamplerState(textureID, RND_SMP_MIPFILTER, D3DTEXF_NONE);
 }
 
-// FUNCTION: SHH 0x1107e520 static LoadMaterialShaders
-// FUNCTION: SHH 0x1107f0c0 static UnloadMaterialShaders
-// FUNCTION: SHH 0x1107f8e0 static SetMaterialShaders
+// FUNCTION: SHH 0x1107e520 static LoadMaterialShaders // FUNCTION: SHH360 0x82898d88 static CreateShaderLookupTables
+// FUNCTION: SHH 0x1107f0c0 static UnloadMaterialShaders // FUNCTION: SHH360 0x82898738 static DeleteShaderLookupTables
+// FUNCTION: SHH 0x1107f8e0 static SetMaterialShaders // FUNCTION: SHH360 0x82898830 static EnableShaders
 
 // Xbox 360 inline and compiler-generated functions.
 // FUNCTION: SHH360 0x82898538 ??0TRndColorConvert@@QAA@PBM@Z
