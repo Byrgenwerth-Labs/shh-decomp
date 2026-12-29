@@ -339,7 +339,7 @@ void TGO::UIGameInfo(const TString& text, bool add) // FUNCTION: SHH 0x10211750 
 
 
 
-scripting::TSequence* TGO::EnvironmentalAttack(IObject* pTarget, IObject* pAttacker, const TVector& attackPoint, int damageType, float damageOverride, bool haltTargetVelocity) // FUNCTION: SHH 0x102117b0 // STUB: SHH360 0x8231c0a8
+scripting::TSequence* TGO::EnvironmentalAttack(IObject* pTarget, IObject* pAttacker, const TVector& attackPoint, int damageType, float damageOverride, bool haltTargetVelocity) // FUNCTION: SHH 0x102117b0 // FUNCTION: SHH360 0x8231c0a8
 {
 	ICharacter* pChar = rtti_cast<ICharacter>(pTarget);
 	if (!pChar)
@@ -366,7 +366,7 @@ scripting::TSequence* TGO::EnvironmentalAttack(IObject* pTarget, IObject* pAttac
 	return pSequence;
 }
 
-scripting::TSequence* TGO::EnvironmentalAttack(IObject* pTarget, IObject* attacker, const char* attackName, const TVector& attackPoint, int damageType, float damageOverride, bool haltTargetVelocity, TAttackCollision* pData) // FUNCTION: SHH 0x10211960 // STUB: SHH360 0x8231bb70
+scripting::TSequence* TGO::EnvironmentalAttack(IObject* pTarget, IObject* attacker, const char* attackName, const TVector& attackPoint, int damageType, float damageOverride, bool haltTargetVelocity, TAttackCollision* pData) // FUNCTION: SHH 0x10211960 // FUNCTION: SHH360 0x8231bb70
 {
 	ICharacter* pChar = rtti_cast<ICharacter>(pTarget);
 	if (!pChar)

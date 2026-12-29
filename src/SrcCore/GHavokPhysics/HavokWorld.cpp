@@ -756,9 +756,9 @@ void physics::TWorld::AllocateWorldCollision() // FUNCTION: SHH 0x10fa34c0 // ST
 
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x10fa3d00 ??_EhkpWorldCinfo@@UAEPAXI@Z // ~hkBaseObject non-inline in HavokSystemApi.h
-// FUNCTION: SHH 0x10fa3e60 ??_ETBroadPhaseBorder@physics@@UAEPAXI@Z // STUB: SHH360 0x829cbfc8
+// FUNCTION: SHH 0x10fa3e60 ??_ETBroadPhaseBorder@physics@@UAEPAXI@Z // FUNCTION: SHH360 0x829cbfc8
 // FUNCTION: SHH 0x10fa41d0 ??1TMeshProps@physics@@QAE@XZ // FUNCTION: SHH360 0x829cb810
-// FUNCTION: SHH 0x10fa4f20 ??_GTCollisionFilter@physics@@UAEPAXI@Z // STUB: SHH360 0x829cbf60
+// FUNCTION: SHH 0x10fa4f20 ??_GTCollisionFilter@physics@@UAEPAXI@Z // FUNCTION: SHH360 0x829cbf60
 
 
 // FUNCTION: SHH 0x10fa5e00 ??_ETBroadPhaseBorder@physics@@WM@AEPAXI@Z // jumps to ??_E vs ??_G thunk
@@ -836,11 +836,11 @@ template const physics::TSectorCollisionData* TResource<const physics::TSectorCo
 // FUNCTION: SHH 0x10fa46e0 ??0?$TArray@PAUTRigidBody@physics@@@@QAE@H@Z // FUNCTION: SHH360 0x829cde88
 template TArray<physics::TRigidBody*>::TArray(int);
 // FUNCTION: SHH 0x10fa3cd0 ??1hkpWorldCinfo@@UAE@XZ // FUNCTION: SHH360 0x829cb4a8
-// FUNCTION: SHH 0x10fa3d60 ??3hkpBroadPhaseBorder@@SAXPAX@Z // STUB: SHH360 0x829cb7a0
-// FUNCTION: SHH 0x10fa4b90 ??$InstantiateHavokClass@VhkpWorld@@VhkpWorldCinfo@@@factory@physics@@YAPAVhkpWorld@@AAVhkpWorldCinfo@@@Z // STUB: SHH360 0x829cbb90
+// FUNCTION: SHH 0x10fa3d60 ??3hkpBroadPhaseBorder@@SAXPAX@Z // FUNCTION: SHH360 0x829cb7a0
+// FUNCTION: SHH 0x10fa4b90 ??$InstantiateHavokClass@VhkpWorld@@VhkpWorldCinfo@@@factory@physics@@YAPAVhkpWorld@@AAVhkpWorldCinfo@@@Z // FUNCTION: SHH360 0x829cbb90
 // FUNCTION: SHH 0x10fa4c50 ??3hkpWorld@@SAXPAX@Z
-// FUNCTION: SHH 0x10fa4ca0 ??$InstantiateHavokClass@UTCollisionFilter@physics@@@factory@physics@@YAPAUTCollisionFilter@1@XZ // STUB: SHH360 0x829cbbe8
-// FUNCTION: SHH 0x10fa4d50 ??3hkpCollisionFilter@@SAXPAX@Z // STUB: SHH360 0x829cb650
+// FUNCTION: SHH 0x10fa4ca0 ??$InstantiateHavokClass@UTCollisionFilter@physics@@@factory@physics@@YAPAUTCollisionFilter@1@XZ // FUNCTION: SHH360 0x829cbbe8
+// FUNCTION: SHH 0x10fa4d50 ??3hkpCollisionFilter@@SAXPAX@Z // FUNCTION: SHH360 0x829cb650
 // FUNCTION: SHH 0x10fa4e10 ?numShapeKeyHitsLimitBreached@hkpCollisionFilter@@UBEHABUhkpCollisionInput@@ABVhkpCdBody@@1PBVhkpBvTreeShape@@AAVhkAabb@@PAIH@Z // FUNCTION: SHH360 0x829cb670
 // FUNCTION: SHH 0x10fa4e30 ?dummyUnused@hkpGroupFilter@@UAEHXZ // FUNCTION: SHH360 0x829cb678
 // FUNCTION: SHH 0x10fa4f60 ??$ClearAndDelete@U?$TArray@PAUTRigidBody@physics@@@@@@YAXAAU?$TArray@PAUTRigidBody@physics@@@@@Z // FUNCTION: SHH360 0x829cca88

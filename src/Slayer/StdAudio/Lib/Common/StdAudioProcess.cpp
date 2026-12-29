@@ -1135,7 +1135,7 @@ double StdAudioProcess::GetLength() // FUNCTION: SHH 0x10c55c30 // FUNCTION: SHH
 // FUNCTION: SHH 0x10c56600 ??_GStdAudioProcess@StdAudio@@UAEPAXI@Z // FUNCTION: SHH360 0x82bd3770
 // Verify the compiler-generated deleting destructor with the process vtable.
 
-// FUNCTION: SHH 0x10c56640 ??$XML_Element@UStdAudioPossessions@StdAudio@@@TXMLPropertyFormatter@@QAEXPBDAAUStdAudioPossessions@StdAudio@@00@Z // STUB: SHH360 0x82bd3978
+// FUNCTION: SHH 0x10c56640 ??$XML_Element@UStdAudioPossessions@StdAudio@@@TXMLPropertyFormatter@@QAEXPBDAAUStdAudioPossessions@StdAudio@@00@Z // FUNCTION: SHH360 0x82bd3978
 
 template void TXMLPropertyFormatter::XML_Element<StdAudio::StdAudioPossessions>(char const*, StdAudio::StdAudioPossessions&, char const*, char const*);
 // Needs the XML formatter element template.

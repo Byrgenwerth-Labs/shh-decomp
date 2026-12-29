@@ -15,8 +15,8 @@ struct TMatrix4x4
 
 	TMatrix4x4() {}
 	TMatrix4x4(bool bInit) { if (bInit) Identity(); }
-	TMatrix4x4(const TMatrix4x4& src) { Set(src); } // FUNCTION: SHH 0x10c8db40 // STUB: SHH360 0x82400618
-	TMatrix4x4(const TMatrix4& pMat) { Set(pMat); } // FUNCTION: SHH 0x11145b30 // STUB: SHH360 0x82400590
+	TMatrix4x4(const TMatrix4x4& src) { Set(src); } // FUNCTION: SHH 0x10c8db40 // FUNCTION: SHH360 0x82400618
+	TMatrix4x4(const TMatrix4& pMat) { Set(pMat); } // FUNCTION: SHH 0x11145b30 // FUNCTION: SHH360 0x82400590
 	void Set(const TMatrix4x4& src);
 	void Set(const TMatrix4& src);
 	void Multiply(const TMatrix4x4& pMat1, const TMatrix4x4& pMat2);
@@ -54,12 +54,12 @@ inline void TMatrix4x4::Identity() // FUNCTION: SHH 0x1007b7b0 // FUNCTION: SHH3
 }
 
 void Matrix4x4Mul(TMatrix4x4* dst, const TMatrix4x4* lhs, const TMatrix4x4* rhs);
-inline void TMatrix4x4::Multiply(const TMatrix4x4& pMat1, const TMatrix4x4& pMat2) // FUNCTION: SHH 0x10c8db60 // STUB: SHH360 0x82400678
+inline void TMatrix4x4::Multiply(const TMatrix4x4& pMat1, const TMatrix4x4& pMat2) // FUNCTION: SHH 0x10c8db60 // FUNCTION: SHH360 0x82400678
 {
 	Matrix4x4Mul(this, &pMat1, &pMat2);
 }
 
-inline TMatrix4x4 TMatrix4x4::operator*(const TMatrix4x4& mtx) const // FUNCTION: SHH 0x10c8db80 // STUB: SHH360 0x82400680
+inline TMatrix4x4 TMatrix4x4::operator*(const TMatrix4x4& mtx) const // FUNCTION: SHH 0x10c8db80 // FUNCTION: SHH360 0x82400680
 {
 	TMatrix4x4 result;
 	result.Multiply(*this, mtx);

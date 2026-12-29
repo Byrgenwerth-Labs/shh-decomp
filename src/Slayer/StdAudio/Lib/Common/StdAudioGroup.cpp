@@ -611,7 +611,7 @@ void StdAudioGroup::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x1
 // FUNCTION: SHH 0x10c40010 ??_EStdAudioGroup@StdAudio@@UAEPAXI@Z // FUNCTION: SHH360 0x82bc3658
 // Verify the compiler-generated deleting destructor with the group vtable.
 
-// FUNCTION: SHH 0x10c40050 ??$XML_ChildValueList@H@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@H@@@Z // STUB: SHH360 0x82bc3cc8
+// FUNCTION: SHH 0x10c40050 ??$XML_ChildValueList@H@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@H@@@Z // FUNCTION: SHH360 0x82bc3cc8
 
 template void TXMLPropertyFormatter::XML_ChildValueList<int>(char const*, TArray<int>&);
 // Needs the XML formatter value-list template.
@@ -624,7 +624,7 @@ template void TXMLPropertyTextStreamReader::XML_ChildValueList<int>(TXMLProperty
 template void TXMLPropertyBinaryStreamReader::XML_ChildValueList<int>(TXMLPropertyFormatter&, char const*, TArray<int>&);
 // Needs the XML binary-reader value-list template.
 
-// FUNCTION: SHH 0x10c40450 ??$XML_ChildValueList@H@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@H@@@Z // STUB: SHH360 0x82bc37a8
+// FUNCTION: SHH 0x10c40450 ??$XML_ChildValueList@H@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@H@@@Z // FUNCTION: SHH360 0x82bc37a8
 template void TXMLPropertyTextStreamWriter::XML_ChildValueList<int>(TXMLPropertyFormatter&, char const*, TArray<int>&);
 // Needs the XML text-writer value-list template.
 

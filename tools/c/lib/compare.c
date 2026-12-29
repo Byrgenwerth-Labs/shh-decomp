@@ -121,7 +121,8 @@ static bool supported_reloc(const PeImage *pe, uint16_t type)
 {
     if (pe_is_ppc(pe))
         return type == REL_PPC_ADDR32 || type == REL_PPC_ADDR32NB || type == REL_PPC_REL24 ||
-               type == REL_PPC_REL14 || type == REL_PPC_REFHI || type == REL_PPC_REFLO;
+               type == REL_PPC_REL14 || type == REL_PPC_SECREL16 || type == REL_PPC_REFHI ||
+               type == REL_PPC_REFLO;
     return type == REL_I386_DIR32 || type == REL_I386_REL32 || type == REL_I386_DIR32NB;
 }
 
@@ -142,7 +143,8 @@ static uint32_t reloc_addend(const PeImage *pe, const CoffSection *sec, const Co
     case REL_PPC_REFHI:
         return ((uint32_t)(int16_t)(w & 0xffffu) << 16) +
                (int32_t)(int16_t)(rel->has_pair ? (rel->pair_val & 0xffffu) : 0);
-    case REL_PPC_REFLO:    return (uint32_t)(int32_t)(int16_t)(w & 0xffffu);
+    case REL_PPC_REFLO:
+    case REL_PPC_SECREL16: return (uint32_t)(int32_t)(int16_t)(w & 0xffffu);
     default:               return 0;
     }
 }
@@ -160,6 +162,12 @@ static uint32_t reloc_target(const PeImage *pe, const CoffSection *sec, uint32_t
     case REL_PPC_ADDR32NB: return pe->image_base + word;
     case REL_PPC_REL24:    return site + (uint32_t)sign_ext_26(word & 0x03fffffcu);
     case REL_PPC_REL14:    return site + (uint32_t)(int32_t)(int16_t)(word & 0xfffcu);
+    case REL_PPC_SECREL16: {
+        uint32_t off = word & 0xffffu;
+        for (int i = 0; i < pe->nsec; i++)
+            if (!strcmp(pe->sec[i].name, ".tls")) return pe->sec[i].va + off;
+        return off;
+    }
     case REL_PPC_REFHI: {
         const PePpcReloc *pr = pe_find_ppc_reloc(pe, site);
         if (pr && pr->type == 4) return ((uint32_t)(word & 0xffffu) << 16) + (int32_t)pr->adj_lo;
@@ -201,6 +209,11 @@ static uint32_t reloc_patch(const PeImage *pe, uint16_t type, uint32_t site, uin
     case REL_PPC_REL14:    return (orig_word & ~0xfffcu) | ((target - site) & 0xfffcu);
     case REL_PPC_REFHI:    return (orig_word & 0xffff0000u) | (((target + 0x8000u) >> 16) & 0xffffu);
     case REL_PPC_REFLO:    return (orig_word & 0xffff0000u) | (target & 0xffffu);
+    case REL_PPC_SECREL16: {
+        const PeSection *ps = pe_section_of(pe, target);
+        uint32_t off = ps ? (target - ps->va) : target;
+        return (orig_word & 0xffff0000u) | (off & 0xffffu);
+    }
     default:               return target;
     }
 }

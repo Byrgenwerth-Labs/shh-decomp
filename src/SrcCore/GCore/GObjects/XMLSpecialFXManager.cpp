@@ -151,7 +151,7 @@ bool TXMLSpecialFXManager::MergeEffectSubGroups(const char* pGroupName, TXMLEffe
 
 
 
-bool TXMLSpecialFXManager::SerializeDataFromXML(const char* pFilename, bool reload) // FUNCTION: SHH 0x108186c0 // STUB: SHH360 0x8275b920
+bool TXMLSpecialFXManager::SerializeDataFromXML(const char* pFilename, bool reload) // FUNCTION: SHH 0x108186c0 // FUNCTION: SHH360 0x8275b920
 {
 	TFileName path(pFilename, LOWERCASE);
 

@@ -578,25 +578,25 @@ hkpRigidBody* physics::TRagdoll::GetRidigBodyByBoneName(const TIDString& boneNam
 
 class hkpPositionConstraintMotor;
 
-// FUNCTION: SHH 0x10f9a7c0 ??0?$hkLocalArray@PAVhkpPositionConstraintMotor@@@@QAE@H@Z // STUB: SHH360 0x829c3a98
+// FUNCTION: SHH 0x10f9a7c0 ??0?$hkLocalArray@PAVhkpPositionConstraintMotor@@@@QAE@H@Z // FUNCTION: SHH360 0x829c3a98
 template hkLocalArray<hkpPositionConstraintMotor*>::hkLocalArray(int);
-// FUNCTION: SHH 0x10f9a890 ??1?$hkLocalArray@PAVhkpPositionConstraintMotor@@@@QAE@XZ // STUB: SHH360 0x829c3b20
+// FUNCTION: SHH 0x10f9a890 ??1?$hkLocalArray@PAVhkpPositionConstraintMotor@@@@QAE@XZ // FUNCTION: SHH360 0x829c3b20
 template hkLocalArray<hkpPositionConstraintMotor*>::~hkLocalArray();
 // FUNCTION: SHH 0x10f9a900 ??1?$hkArray@VhkQsTransform@@@@QAE@XZ
 template hkArray<hkQsTransform>::~hkArray();
-// FUNCTION: SHH 0x10f9a950 ??1?$hkArray@PAVhkpPositionConstraintMotor@@@@QAE@XZ // STUB: SHH360 0x829c34c0
+// FUNCTION: SHH 0x10f9a950 ??1?$hkArray@PAVhkpPositionConstraintMotor@@@@QAE@XZ // FUNCTION: SHH360 0x829c34c0
 template hkArray<hkpPositionConstraintMotor*>::~hkArray();
 // FUNCTION: SHH 0x10f9a970 ?pushBack@?$hkArray@PAVhkpPositionConstraintMotor@@@@QAEXABQAVhkpPositionConstraintMotor@@@Z // FUNCTION: SHH360 0x829c34f0
 template void hkArray<hkpPositionConstraintMotor*>::pushBack(hkpPositionConstraintMotor* const&);
-// FUNCTION: SHH 0x10f9a9e0 ??$hkDeallocateStack@PAVhkpPositionConstraintMotor@@@@YAXPAPAVhkpPositionConstraintMotor@@@Z // STUB: SHH360 0x829c3128
+// FUNCTION: SHH 0x10f9a9e0 ??$hkDeallocateStack@PAVhkpPositionConstraintMotor@@@@YAXPAPAVhkpPositionConstraintMotor@@@Z // FUNCTION: SHH360 0x829c3128
 template void hkDeallocateStack<hkpPositionConstraintMotor*>(hkpPositionConstraintMotor**);
 // FUNCTION: SHH 0x10f9aa30 ?releaseMemory@?$hkArray@VhkQsTransform@@@@IAEXXZ
 template void hkArray<hkQsTransform>::releaseMemory();
 // FUNCTION: SHH 0x10f9aaa0 ??$hkDeallocateStack@VhkQsTransform@@@@YAXPAVhkQsTransform@@@Z
 template void hkDeallocateStack<hkQsTransform>(hkQsTransform*);
-// FUNCTION: SHH 0x10f9aaf0 ?releaseMemory@?$hkArray@PAVhkpPositionConstraintMotor@@@@IAEXXZ // STUB: SHH360 0x829c3190
+// FUNCTION: SHH 0x10f9aaf0 ?releaseMemory@?$hkArray@PAVhkpPositionConstraintMotor@@@@IAEXXZ // FUNCTION: SHH360 0x829c3190
 template void hkArray<hkpPositionConstraintMotor*>::releaseMemory();
-// FUNCTION: SHH 0x10f9a920 ??1?$hkLocalBuffer@VhkQsTransform@@@@QAE@XZ // STUB: SHH360 0x829c3488
+// FUNCTION: SHH 0x10f9a920 ??1?$hkLocalBuffer@VhkQsTransform@@@@QAE@XZ // FUNCTION: SHH360 0x829c3488
 
 // Inline and compiler-generated functions emitted by this object.
 // FUNCTION: SHH360 0x829c2bc0 ?setLinearVelocity@hkpRigidBody@@QAAXABVhkVector4@@@Z

@@ -89,7 +89,7 @@ inline bool TBoundBox::Contains2D_XZ(const TBoundBox& bb, float fExtend) const /
 		bb.m_vMax.x <= m_vMax.x + fExtend && bb.m_vMax.z <= m_vMax.z + fExtend;
 }
 
-inline void TBoundBox::GenerateCornerVectors(TVector* pDst) const // FUNCTION: SHH 0x10346be0 // STUB: SHH360 0x823fdf00
+inline void TBoundBox::GenerateCornerVectors(TVector* pDst) const // FUNCTION: SHH 0x10346be0 // FUNCTION: SHH360 0x823fdf00
 {
 	pDst[0].Set(m_vMin.x, m_vMin.y, m_vMin.z);
 	pDst[1].Set(m_vMin.x, m_vMin.y, m_vMax.z);

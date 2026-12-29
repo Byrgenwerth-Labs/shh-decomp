@@ -142,7 +142,7 @@ TCinEventTree* TCinEventTreeSerializer::Lock(const TFileName& resource) // FUNCT
 
 
 
-TCinEventManager* TCinEventManager::Create(const TFileName& resource, IStreamedCinematicManager* pParent) // FUNCTION: SHH 0x10742c80 // STUB: SHH360 0x826b83c8
+TCinEventManager* TCinEventManager::Create(const TFileName& resource, IStreamedCinematicManager* pParent) // FUNCTION: SHH 0x10742c80 // FUNCTION: SHH360 0x826b83c8
 {
 	Mem_PushCategory("CinEventSystem", MEMORYGROUP_PROGRAMMING);
 

@@ -804,7 +804,7 @@ void physics::TRigidBody::Deactivate() // FUNCTION: SHH 0x10f9d160
 // FUNCTION: SHH 0x10f9e0d0 ??_EhkpEntityActivationListener@@UAEPAXI@Z // FUNCTION: SHH360 0x829c59d0
 // FUNCTION: SHH 0x10f9e250 ??_GTEntityActivationListener@physics@@UAEPAXI@Z // FUNCTION: SHH360 0x829c6480
 // FUNCTION: SHH 0x10f9df10 ??0hkpMassProperties@@QAE@XZ // hkVector4::setZero4 inlined in retail // STUB: SHH360 0x829c5920
-// FUNCTION: SHH 0x10f9dfc0 ??$InstantiateHavokClass@VhkpRigidBody@@VhkpRigidBodyCinfo@@@factory@physics@@YAPAVhkpRigidBody@@AAVhkpRigidBodyCinfo@@@Z // STUB: SHH360 0x829c61f0
+// FUNCTION: SHH 0x10f9dfc0 ??$InstantiateHavokClass@VhkpRigidBody@@VhkpRigidBodyCinfo@@@factory@physics@@YAPAVhkpRigidBody@@AAVhkpRigidBodyCinfo@@@Z // FUNCTION: SHH360 0x829c61f0
 // FUNCTION: SHH 0x10f9e080 ??3hkpEntity@@SAXPAX@Z
 
 // Inline and compiler-generated functions emitted by this object.

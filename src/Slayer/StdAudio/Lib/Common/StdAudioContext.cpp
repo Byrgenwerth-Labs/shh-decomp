@@ -1270,7 +1270,7 @@ SA_ERROR StdAudioContext::Save(StdAudioString name) // FUNCTION: SHH 0x10c2be90 
 // FUNCTION: SHH 0x10c2d870 ?Find@?$THashMulti@H@@QBEPAU?$THashNodeMulti@H@@I@Z // STUB: SHH360 0x82bb43f8
 // FUNCTION: SHH 0x10c2d910 ?Insert@?$THashMulti@H@@QAEXIH@Z // STUB: SHH360 0x82bb58d8
 // FUNCTION: SHH 0x10c2d9d0 ?GetNextWithKey@?$THashNodeMulti@H@@QAEPAU1@I@Z // FUNCTION: SHH360 0x82bb4568
-// FUNCTION: SHH 0x10c2da20 ??$XML_ElementInstanceList@UStdAudioItem@StdAudio@@UStdAudioController@2@@TXMLPropertyFormatter@@QAEXABUStdAudioController@StdAudio@@AAU?$TArray@PAUStdAudioItem@StdAudio@@@@H@Z // STUB: SHH360 0x82bb7450
+// FUNCTION: SHH 0x10c2da20 ??$XML_ElementInstanceList@UStdAudioItem@StdAudio@@UStdAudioController@2@@TXMLPropertyFormatter@@QAEXABUStdAudioController@StdAudio@@AAU?$TArray@PAUStdAudioItem@StdAudio@@@@H@Z // FUNCTION: SHH360 0x82bb7450
 // FUNCTION: SHH 0x10c2db80 ?GetNewNode@?$THashMulti@PAUStdAudioItem@StdAudio@@@@AAEPAU?$THashNodeMulti@PAUStdAudioItem@StdAudio@@@@XZ // FUNCTION: SHH360 0x82bb56b0
 // FUNCTION: SHH 0x10c2dc30 ?Find@?$THashMulti@PAUStdAudioItem@StdAudio@@@@QBEPAU?$THashNodeMulti@PAUStdAudioItem@StdAudio@@@@IPAUStdAudioItem@StdAudio@@@Z // STUB: SHH360 0x82bb45e0
 // FUNCTION: SHH 0x10c2dce0 ?Remove@?$THashMulti@PAUStdAudioItem@StdAudio@@@@QAEXPAU?$THashNodeMulti@PAUStdAudioItem@StdAudio@@@@@Z // STUB: SHH360 0x82bb5fe8

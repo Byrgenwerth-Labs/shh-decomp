@@ -108,7 +108,7 @@ void TCamComInvestigation::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: 
 
 
 
-void TCamComInvestigation::ModifyCameraData(TCamData& modified, TControlInput& input, bool bFirstTime) // FUNCTION: SHH 0x10d298c0 // STUB: SHH360 0x82a7a650
+void TCamComInvestigation::ModifyCameraData(TCamData& modified, TControlInput& input, bool bFirstTime) // FUNCTION: SHH 0x10d298c0 // FUNCTION: SHH360 0x82a7a650
 {
 	if (bFirstTime)
 		m_fSaveFOV = 45.0f;

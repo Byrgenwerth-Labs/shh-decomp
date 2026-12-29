@@ -765,7 +765,7 @@ ICameraControlManager* TGSilentHillInterface::CreateCameraManager() // FUNCTION:
 	return new ICameraControlManagerSilentHill;
 }
 
-ICharacter* TGSilentHillInterface::CreateCharacter(const char* ClassName) // FUNCTION: SHH 0x10de8f90 // STUB: SHH360 0x82b02238
+ICharacter* TGSilentHillInterface::CreateCharacter(const char* ClassName) // FUNCTION: SHH 0x10de8f90 // FUNCTION: SHH360 0x82b02238
 {
 	IInstance* pCharacterInst = 0;
 	if (ClassName && ClassName[0])
@@ -1556,7 +1556,7 @@ template void TArray<TAIDB_AttributeSetRecordSHV>::MoveToNewBuffer();
 // FUNCTION: SHH 0x10dee970 ?GetNumAttribSets@?$TAIXMLAttributeSetListBase@UTAIDB_AttributeSetRecordSHV@@@@UAEHXZ // FUNCTION: SHH360 0x82b03db8
 // FUNCTION: SHH 0x10dee990 ?GetRecordByIndex@?$TAIXMLAttributeSetListBase@UTAIDB_AttributeSetRecordSHV@@@@UAEPAUTAIDB_AttributeSetRecord@@H@Z // FUNCTION: SHH360 0x82b03eb0
 
-void GameManager_CreateSilentHill(float& elapse, unsigned int& flags) // FUNCTION: SHH 0x10de7190 // STUB: SHH360 0x82aff838
+void GameManager_CreateSilentHill(float& elapse, unsigned int& flags) // FUNCTION: SHH 0x10de7190 // FUNCTION: SHH360 0x82aff838
 {
 	g_GSilentHillInterface.ScriptAllocatorInit(IStandard, TString(""));
 	TGCoreInterface::CoreInterfaceCreate(IStandard);
@@ -1868,7 +1868,7 @@ void TGSilentHillInterface::PlayOutroMovie() // FUNCTION: SHH 0x10deb420 // FUNC
 // FUNCTION: SHH 0x10dee580 ??_GTAISensorNeedlerRetreatPosition@@UAEPAXI@Z // FUNCTION: SHH360 0x82b016e8
 // FUNCTION: SHH 0x10dee5c0 ??_GTAIXMLAttributeSetListSHV@@UAEPAXI@Z // Needs the retail record serializer or its remaining special-member expansion. // FUNCTION: SHH360 0x82b04250
 // FUNCTION: SHH 0x10dee8e0 ??_GTAIMovementControllerFormationScript@@UAEPAXI@Z // FUNCTION: SHH360 0x82b01808
-// FUNCTION: SHH 0x10def040 ??$?6UILevelProperties@@@@YAAAUTArchive@@AAU0@AAPAUILevelProperties@@@Z // STUB: SHH360 0x82aff660
+// FUNCTION: SHH 0x10def040 ??$?6UILevelProperties@@@@YAAAUTArchive@@AAU0@AAPAUILevelProperties@@@Z // FUNCTION: SHH360 0x82aff660
 // FUNCTION: SHH 0x10def2f0 ??$?6PAUIInstance@@@@YAAAUTArchive@@AAU0@AAU?$TArray@PAUIInstance@@@@@Z // FUNCTION: SHH360 0x82b03240
 // FUNCTION: SHH 0x10def410 ??$XML_ElementList@UTAIDB_AttributeSetRecordSHV@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTAIDB_AttributeSetRecordSHV@@@@H@Z // FUNCTION: SHH360 0x82b04ff8
 // FUNCTION: SHH 0x10def700 ?Insert@?$TArray@PAUIInstance@@@@QAEPAPAUIInstance@@PAPAU2@ABQAU2@@Z // FUNCTION: SHH360 0x82b02d40

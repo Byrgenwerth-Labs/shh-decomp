@@ -3600,58 +3600,58 @@ int TAnimationAPI::Anim_GetCameraDataIndex(TResource<HavokAnimationAPI::THavokAn
 	return animHandle->GetAnimCameraDataIndex(name);
 }
 
-// FUNCTION: SHH 0x10fca320 ??1hkaPose@@QAE@XZ // STUB: SHH360 0x8223eca0
+// FUNCTION: SHH 0x10fca320 ??1hkaPose@@QAE@XZ // FUNCTION: SHH360 0x8223eca0
 inline void hkaPose::setBoneModelSpace(int boneIdx, const hkQsTransform& transform, PropagateOrNot propagateOrNot) { if (propagateOrNot == DONT_PROPAGATE) makeFirstChildrenModelSpace(boneIdx); else makeAllChildrenLocalSpace(boneIdx); m_modelPose[boneIdx] = transform; m_boneFlags[boneIdx] = F_BONE_LOCAL_DIRTY; m_localInSync = false; } // FUNCTION: SHH 0x10fca430 // STUB: SHH360 0x8223cfc8
 // FUNCTION: SHH 0x10fc99e0 ?setZero@hkQsTransform@@QAEXXZ // FUNCTION: SHH 0x10fc9b00 ?setInterpolate4@hkQsTransform@@QAEXABV1@0M@Z // FUNCTION: SHH 0x10fc9f50 ?blendAddMul@hkQsTransform@@QAEXABV1@M@Z // FUNCTION: SHH 0x10fcafb0 ??4?$hkArray@VhkQsTransform@@@@QAEAAV0@ABV0@@Z // FUNCTION: SHH 0x10fccbf0 ??_GhkaPose@@QAEPAXI@Z // STUB: SHH360 0x8223bbc0 // STUB: SHH360 0x8224b9e0 // STUB: SHH360 0x8224e3a0
 
-// FUNCTION: SHH 0x10fca5c0 ??1hkaDefaultChunkCacheCinfo@@QAE@XZ // STUB: SHH360 0x822435b0
+// FUNCTION: SHH 0x10fca5c0 ??1hkaDefaultChunkCacheCinfo@@QAE@XZ // FUNCTION: SHH360 0x822435b0
 
 
 
 class hkaAnimationControl;
 
-// FUNCTION: SHH 0x10fcc220 ??1?$hkArray@M@@QAE@XZ // STUB: SHH360 0x8224d6a8
+// FUNCTION: SHH 0x10fcc220 ??1?$hkArray@M@@QAE@XZ // FUNCTION: SHH360 0x8224d6a8
 template hkArray<float>::~hkArray();
-// FUNCTION: SHH 0x10fcc240 ??1?$hkArray@PBVhkaAnimationControl@@@@QAE@XZ // STUB: SHH360 0x8224d768
+// FUNCTION: SHH 0x10fcc240 ??1?$hkArray@PBVhkaAnimationControl@@@@QAE@XZ // FUNCTION: SHH360 0x8224d768
 template hkArray<const hkaAnimationControl*>::~hkArray();
 
 // FUNCTION: SHH 0x10fcc7d0 ?setSize@?$hkArray@VhkQsTransform@@@@QAEXH@Z // FUNCTION: SHH360 0x8224bb68
 template void hkArray<hkQsTransform>::setSize(int);
-// FUNCTION: SHH 0x10fcc850 ??1?$hkArray@C@@QAE@XZ // STUB: SHH360 0x8224bc00
+// FUNCTION: SHH 0x10fcc850 ??1?$hkArray@C@@QAE@XZ // FUNCTION: SHH360 0x8224bc00
 template hkArray<signed char>::~hkArray();
 // FUNCTION: SHH 0x10fcc870 ?setSize@?$hkArray@C@@QAEXH@Z // FUNCTION: SHH360 0x8224bc40
 template void hkArray<signed char>::setSize(int);
 // FUNCTION: SHH 0x10fcaa90 ??0?$hkLocalArray@VhkQsTransform@@@@QAE@H@Z // STUB: SHH360 0x8224b1e8
 template hkLocalArray<hkQsTransform>::hkLocalArray(int);
-// FUNCTION: SHH 0x10fcab60 ??1?$hkLocalArray@VhkQsTransform@@@@QAE@XZ // STUB: SHH360 0x8224b280
+// FUNCTION: SHH 0x10fcab60 ??1?$hkLocalArray@VhkQsTransform@@@@QAE@XZ // FUNCTION: SHH360 0x8224b280
 template hkLocalArray<hkQsTransform>::~hkLocalArray();
 // FUNCTION: SHH 0x10fcabd0 ??0?$hkLocalArray@M@@QAE@H@Z // STUB: SHH360 0x8224b2f8
 template hkLocalArray<float>::hkLocalArray(int);
-// FUNCTION: SHH 0x10fcaca0 ??1?$hkLocalArray@M@@QAE@XZ // STUB: SHH360 0x8224b380
+// FUNCTION: SHH 0x10fcaca0 ??1?$hkLocalArray@M@@QAE@XZ // FUNCTION: SHH360 0x8224b380
 template hkLocalArray<float>::~hkLocalArray();
 // FUNCTION: SHH 0x10fcad10 ??0?$hkLocalArray@PBVhkaAnimationControl@@@@QAE@H@Z // STUB: SHH360 0x8224b3f0
 template hkLocalArray<const hkaAnimationControl*>::hkLocalArray(int);
-// FUNCTION: SHH 0x10fcade0 ??1?$hkLocalArray@PBVhkaAnimationControl@@@@QAE@XZ // STUB: SHH360 0x8224b478
+// FUNCTION: SHH 0x10fcade0 ??1?$hkLocalArray@PBVhkaAnimationControl@@@@QAE@XZ // FUNCTION: SHH360 0x8224b478
 template hkLocalArray<const hkaAnimationControl*>::~hkLocalArray();
-// FUNCTION: SHH 0x10fcca50 ??$hkDeallocateStack@M@@YAXPAM@Z // STUB: SHH360 0x8224dd50
+// FUNCTION: SHH 0x10fcca50 ??$hkDeallocateStack@M@@YAXPAM@Z // FUNCTION: SHH360 0x8224dd50
 template void hkDeallocateStack<float>(float*);
-// FUNCTION: SHH 0x10fccaa0 ??$hkDeallocateStack@PBVhkaAnimationControl@@@@YAXPAPBVhkaAnimationControl@@@Z // STUB: SHH360 0x8224ddd0
+// FUNCTION: SHH 0x10fccaa0 ??$hkDeallocateStack@PBVhkaAnimationControl@@@@YAXPAPBVhkaAnimationControl@@@Z // FUNCTION: SHH360 0x8224ddd0
 template void hkDeallocateStack<const hkaAnimationControl*>(const hkaAnimationControl**);
 // FUNCTION: SHH 0x10fcccb0 ?reserve@?$hkArray@UhkaChunkPoolCinfo@@@@QAEXH@Z // FUNCTION: SHH360 0x8224e660
 template void hkArray<hkaChunkPoolCinfo>::reserve(int);
-// FUNCTION: SHH 0x10fccd30 ?releaseMemory@?$hkArray@UhkaChunkPoolCinfo@@@@IAEXXZ // STUB: SHH360 0x8224e690
+// FUNCTION: SHH 0x10fccd30 ?releaseMemory@?$hkArray@UhkaChunkPoolCinfo@@@@IAEXXZ // FUNCTION: SHH360 0x8224e690
 template void hkArray<hkaChunkPoolCinfo>::releaseMemory();
-// FUNCTION: SHH 0x10fcce20 ?releaseMemory@?$hkArray@C@@IAEXXZ // STUB: SHH360 0x8224e7e8
+// FUNCTION: SHH 0x10fcce20 ?releaseMemory@?$hkArray@C@@IAEXXZ // FUNCTION: SHH360 0x8224e7e8
 template void hkArray<signed char>::releaseMemory();
 // FUNCTION: SHH 0x10fccda0 ?reserve@?$hkArray@VhkQsTransform@@@@QAEXH@Z // FUNCTION: SHH360 0x8224e6e0
 template void hkArray<hkQsTransform>::reserve(int);
 // FUNCTION: SHH 0x10fcd9e0 ?reserve@?$hkArray@M@@QAEXH@Z // FUNCTION: SHH360 0x8224fbb8
 template void hkArray<float>::reserve(int);
-// FUNCTION: SHH 0x10fcda60 ?releaseMemory@?$hkArray@M@@IAEXXZ // STUB: SHH360 0x8224fbe8
+// FUNCTION: SHH 0x10fcda60 ?releaseMemory@?$hkArray@M@@IAEXXZ // FUNCTION: SHH360 0x8224fbe8
 template void hkArray<float>::releaseMemory();
 // FUNCTION: SHH 0x10fcdad0 ?reserve@?$hkArray@PBVhkaAnimationControl@@@@QAEXH@Z // FUNCTION: SHH360 0x8224fc18
 template void hkArray<const hkaAnimationControl*>::reserve(int);
-// FUNCTION: SHH 0x10fcdb50 ?releaseMemory@?$hkArray@PBVhkaAnimationControl@@@@IAEXXZ // STUB: SHH360 0x8224fc48
+// FUNCTION: SHH 0x10fcdb50 ?releaseMemory@?$hkArray@PBVhkaAnimationControl@@@@IAEXXZ // FUNCTION: SHH360 0x8224fc48
 template void hkArray<const hkaAnimationControl*>::releaseMemory();
 
 inline hkaPose::hkaPose(const hkaSkeleton* skeleton) // FUNCTION: SHH 0x10fcc670 // FUNCTION: SHH360 0x8223d2f8
@@ -3776,7 +3776,7 @@ HavokAnimationAPI::THavokSkeletonInst::THavokSkeletonInst(TResource<HavokAnimati
 }
 
 // FUNCTION: SHH 0x10fcc3b0 ??$Delete@VhkaAnimationBinding@@@operator_new@@YAXPAVhkaAnimationBinding@@@Z // STUB: SHH360 0x8224d968
-// FUNCTION: SHH 0x10fcc490 ??$Instantiate@VhkaAnimatedSkeleton@@PBVhkaSkeleton@@@operator_new@@YAPAVhkaAnimatedSkeleton@@AAPBVhkaSkeleton@@@Z // STUB: SHH360 0x8224da58
+// FUNCTION: SHH 0x10fcc490 ??$Instantiate@VhkaAnimatedSkeleton@@PBVhkaSkeleton@@@operator_new@@YAPAVhkaAnimatedSkeleton@@AAPBVhkaSkeleton@@@Z // FUNCTION: SHH360 0x8224da58
 // FUNCTION: SHH 0x10fcc540 ??3hkaAnimatedSkeleton@@SAXPAX@Z
 // FUNCTION: SHH 0x10fcc590 ??$Instantiate@VhkaPose@@PBVhkaSkeleton@@@operator_new@@YAPAVhkaPose@@AAPBVhkaSkeleton@@@Z // STUB: SHH360 0x8224daa8
 // FUNCTION: SHH 0x10fcc630 ??3hkaPose@@SAXPAX@Z // STUB: SHH360 0x8223c720
@@ -4060,7 +4060,7 @@ hkaAnimationBinding* HavokAnimationAPI::THavokAnimData::BindToSkeletonForPlay(TR
 // FUNCTION: SHH 0x10fcca00 ??3hkaAnimationControl@@SAXPAX@Z
 // FUNCTION: SHH 0x10fcc930 ??$Instantiate@VhkaDefaultAnimationControl@@PAVhkaAnimationBinding@@@operator_new@@YAPAVhkaDefaultAnimationControl@@AAPAVhkaAnimationBinding@@@Z // STUB: SHH360 0x8224dc18
 // FUNCTION: SHH 0x10fca790 ?setInverseMul@hkQuaternion@@QAEXABV1@0@Z // STUB: SHH360 0x8223bab8
-// FUNCTION: SHH 0x10fcc260 ??$Instantiate@VhkaDefaultChunkCache@@UhkaDefaultChunkCacheCinfo@@@operator_new@@YAPAVhkaDefaultChunkCache@@AAUhkaDefaultChunkCacheCinfo@@@Z // STUB: SHH360 0x8224d8d0
+// FUNCTION: SHH 0x10fcc260 ??$Instantiate@VhkaDefaultChunkCache@@UhkaDefaultChunkCacheCinfo@@@operator_new@@YAPAVhkaDefaultChunkCache@@AAUhkaDefaultChunkCacheCinfo@@@Z // FUNCTION: SHH360 0x8224d8d0
 // FUNCTION: SHH 0x10fcc310 ??3hkaChunkCache@@SAXPAX@Z
 // FUNCTION: SHH 0x10fcc360 ??$Delete@VhkaDefaultChunkCache@@@operator_new@@YAXPAVhkaDefaultChunkCache@@@Z // STUB: SHH360 0x8224d920
 
@@ -4106,7 +4106,7 @@ static void ExtractEuler_ZYX(const TMatrix4& iM, TVector& E) // FUNCTION: SHH 0x
 	E.z = atan2f(-iM.ry.x, iM.rx.x);
 }
 
-void HavokAnimationAPI::Init() // FUNCTION: SHH 0x10fc0170 // STUB: SHH360 0x82243258
+void HavokAnimationAPI::Init() // FUNCTION: SHH 0x10fc0170 // FUNCTION: SHH360 0x82243258
 {
 	hkaChunkPoolCinfo cpCinfo[3];
 	cpCinfo[0].m_buckets = 11;

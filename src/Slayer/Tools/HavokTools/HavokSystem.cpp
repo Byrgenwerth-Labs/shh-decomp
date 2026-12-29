@@ -455,7 +455,7 @@ void GetFixedMemoryStats(TPhysicsMemoryStats& memStats, bool bLog) // FUNCTION: 
 
 
 
-void ReleaseBaseSystem() // FUNCTION: SHH 0x108b5ac0 // STUB: SHH360 0x827b6680
+void ReleaseBaseSystem() // FUNCTION: SHH 0x108b5ac0 // FUNCTION: SHH360 0x827b6680
 {
 	hkThreadMemory::getInstancePtr()->setStackArea(0, 0);
 	hkDeallocate(g_pHavokStack);
@@ -607,13 +607,13 @@ void hkMatrix3::getCols(hkVector4& r0, hkVector4& r1, hkVector4& r2) const // FU
 // FUNCTION: SHH 0x108b6670 ?showMessage@hkDefaultError@@IAEXPBDH00HVhkBool@@@Z // STUB: SHH360 0x827b5880
 
 
-// FUNCTION: SHH 0x108b6940 ??_EhkDefaultError@@UAEPAXI@Z // STUB: SHH360 0x827b6d90
+// FUNCTION: SHH 0x108b6940 ??_EhkDefaultError@@UAEPAXI@Z // FUNCTION: SHH360 0x827b6d90
 // FUNCTION: SHH 0x108b69f0 ??1hkError@@UAE@XZ // FUNCTION: SHH360 0x827b6408
 // FUNCTION: SHH 0x108b6a20 ??1?$hkPointerMap@HH@@QAE@XZ // FUNCTION: SHH360 0x827b59f0
-// FUNCTION: SHH 0x108b6a40 ??_EhkError@@UAEPAXI@Z // STUB: SHH360 0x827b6418
-// FUNCTION: SHH 0x108b6a90 ??_ETErrorHandler@physics@@UAEPAXI@Z // STUB: SHH360 0x827b7130
-// FUNCTION: SHH 0x108b6b40 ??3?$hkSingleton@VhkError@@@@SAXPAX@Z // STUB: SHH360 0x827b5f90
-// FUNCTION: SHH 0x108b6b90 ??_E?$hkSingleton@VhkError@@@@UAEPAXI@Z // STUB: SHH360 0x827b5ff0
+// FUNCTION: SHH 0x108b6a40 ??_EhkError@@UAEPAXI@Z // FUNCTION: SHH360 0x827b6418
+// FUNCTION: SHH 0x108b6a90 ??_ETErrorHandler@physics@@UAEPAXI@Z // FUNCTION: SHH360 0x827b7130
+// FUNCTION: SHH 0x108b6b40 ??3?$hkSingleton@VhkError@@@@SAXPAX@Z // FUNCTION: SHH360 0x827b5f90
+// FUNCTION: SHH 0x108b6b90 ??_E?$hkSingleton@VhkError@@@@UAEPAXI@Z // FUNCTION: SHH360 0x827b5ff0
 // FUNCTION: SHH 0x108b6be0 ?pushBack@?$hkArray@H@@QAEXABH@Z // FUNCTION: SHH360 0x827b6b28
 template void hkArray<int>::pushBack(const int&);
 // FUNCTION: SHH 0x108b6c50 ??$InstantiateHavokClass@UTHavokMemoryManager@physics@@@factory@physics@@YAPAUTHavokMemoryManager@1@XZ
@@ -637,8 +637,8 @@ template void hkArray<int>::pushBack(const int&);
 // FUNCTION: SHH 0x108b7100 ??_ETHavokMemoryManager@physics@@UAEPAXI@Z // STUB: SHH360 0x827b6478
 // FUNCTION: SHH 0x108b7140 ??$InstantiateHavokClass@VhkThreadMemory@@PAUTHavokMemoryManager@physics@@H@factory@physics@@YAPAVhkThreadMemory@@AAPAUTHavokMemoryManager@1@AAH@Z // FUNCTION: SHH360 0x827b6180
 // FUNCTION: SHH 0x108b71e0 ??3hkThreadMemory@@SAXPAX@Z
-// FUNCTION: SHH 0x108b7200 ??$InstantiateHavokClass@UTErrorHandler@physics@@@factory@physics@@YAPAUTErrorHandler@1@XZ // STUB: SHH360 0x827b6d50
-// FUNCTION: SHH 0x108b72b0 ?releaseMemory@?$hkArray@H@@IAEXXZ // STUB: SHH360 0x827b6280
+// FUNCTION: SHH 0x108b7200 ??$InstantiateHavokClass@UTErrorHandler@physics@@@factory@physics@@YAPAUTErrorHandler@1@XZ // FUNCTION: SHH360 0x827b6d50
+// FUNCTION: SHH 0x108b72b0 ?releaseMemory@?$hkArray@H@@IAEXXZ // FUNCTION: SHH360 0x827b6280
 template void hkArray<int>::releaseMemory();
 void hkError::sectionBegin(int id, const char* sectionName) // FUNCTION: SHH 0x108b6410 // FUNCTION: SHH360 0x827b63f8
 {

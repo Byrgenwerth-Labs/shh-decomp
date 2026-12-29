@@ -75,8 +75,8 @@ void THavokIKTwoJoint::Update(float Elapsed) // FUNCTION: SHH 0x10f91030 // FUNC
 // FUNCTION: SHH 0x10f91100 // Compiler-generated deleting destructor. // FUNCTION: SHH360 0x829bdd78
 // FUNCTION: SHH 0x10f91140 ??0Setup@hkaTwoJointsIkSolver@@QAE@XZ // STUB: SHH360 0x829bdc30
 // FUNCTION: SHH 0x10f91260 ??1hkaTwoJointsIkSolver@@UAE@XZ // FUNCTION: SHH360 0x829bdce8
-// FUNCTION: SHH 0x10f91290 ??_GhkaTwoJointsIkSolver@@UAEPAXI@Z // STUB: SHH360 0x829bdcf8
-// FUNCTION: SHH 0x10f912e0 ??3hkaTwoJointsIkSolver@@SAXPAX@Z // STUB: SHH360 0x829bdcc8
+// FUNCTION: SHH 0x10f91290 ??_GhkaTwoJointsIkSolver@@UAEPAXI@Z // FUNCTION: SHH360 0x829bdcf8
+// FUNCTION: SHH 0x10f912e0 ??3hkaTwoJointsIkSolver@@SAXPAX@Z // FUNCTION: SHH360 0x829bdcc8
 
 // Inline and compiler-generated functions emitted by this object.
 // FUNCTION: SHH360 0x829bdc88 ??0TTwoJointIKData@HavokAnimationAPI@@QAA@XZ

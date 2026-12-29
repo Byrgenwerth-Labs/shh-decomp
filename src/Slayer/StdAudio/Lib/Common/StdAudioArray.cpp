@@ -395,13 +395,13 @@ template void TArray<StdAudioCue*>::Erase(StdAudioCue**, StdAudioCue**);
 // FUNCTION: SHH 0x10c1f6d0 ?Add@?$TArray@PAUStdAudioCue@StdAudio@@@@QAEHABQAUStdAudioCue@StdAudio@@@Z // FUNCTION: SHH360 0x82baccb0
 // FUNCTION: SHH 0x10c1f830 ??_EStdAudioCurvePoint@StdAudio@@UAEPAXI@Z // FUNCTION: SHH360 0x82bab120
 // FUNCTION: SHH 0x10c1f870 ?At@?$TArray@UStdAudioCurvePoint@StdAudio@@@@QAEAAUStdAudioCurvePoint@StdAudio@@H@Z // FUNCTION: SHH360 0x82bab1c0
-// FUNCTION: SHH 0x10c1f960 ?Expand@?$TArray@UStdAudioCurvePoint@StdAudio@@@@AAEXH@Z // STUB: SHH360 0x82bacd90
+// FUNCTION: SHH 0x10c1f960 ?Expand@?$TArray@UStdAudioCurvePoint@StdAudio@@@@AAEXH@Z // FUNCTION: SHH360 0x82bacd90
 // FUNCTION: SHH 0x10c1fa00 ?MoveToNewBuffer@?$TArray@UStdAudioCurvePoint@StdAudio@@@@AAEXXZ // FUNCTION: SHH360 0x82bac900
 // FUNCTION: SHH 0x10c1fa80 ?At@?$TArray@PAUStdAudioItem@StdAudio@@@@QAEAAPAUStdAudioItem@StdAudio@@H@Z // FUNCTION: SHH360 0x82bab248
-// FUNCTION: SHH 0x10c1fb70 ?Expand@?$TArray@PAUStdAudioItem@StdAudio@@@@AAEXH@Z // STUB: SHH360 0x82bac980
+// FUNCTION: SHH 0x10c1fb70 ?Expand@?$TArray@PAUStdAudioItem@StdAudio@@@@AAEXH@Z // FUNCTION: SHH360 0x82bac980
 // FUNCTION: SHH 0x10c1fc10 ?MoveToNewBuffer@?$TArray@PAUStdAudioItem@StdAudio@@@@AAEXXZ // FUNCTION: SHH360 0x82bac4c0
 // FUNCTION: SHH 0x10c1fcc0 ?At@?$TArray@PAUStdAudioCue@StdAudio@@@@QAEAAPAUStdAudioCue@StdAudio@@H@Z // FUNCTION: SHH360 0x82bab2f8
-// FUNCTION: SHH 0x10c1fdb0 ?Expand@?$TArray@PAUStdAudioCue@StdAudio@@@@AAEXH@Z // STUB: SHH360 0x82baca28
+// FUNCTION: SHH 0x10c1fdb0 ?Expand@?$TArray@PAUStdAudioCue@StdAudio@@@@AAEXH@Z // FUNCTION: SHH360 0x82baca28
 // FUNCTION: SHH 0x10c1fe50 ?MoveToNewBuffer@?$TArray@PAUStdAudioCue@StdAudio@@@@AAEXXZ // FUNCTION: SHH360 0x82bac550
 // FUNCTION: SHH 0x10c1ff00 ?SetAllocLength@?$TArray@UStdAudioCurvePoint@StdAudio@@@@QAEXH@Z // FUNCTION: SHH360 0x82bacad0
 // FUNCTION: SHH 0x10c20070 ?Allocate@?$TArray@UStdAudioCurvePoint@StdAudio@@@@CAPAUStdAudioCurvePoint@StdAudio@@H@Z // FUNCTION: SHH360 0x82bab380

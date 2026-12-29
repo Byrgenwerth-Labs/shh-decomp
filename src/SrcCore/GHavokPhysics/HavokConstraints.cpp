@@ -315,7 +315,7 @@ TConstraint* physics::constraints::CreatePrismatic(TRigidBody* ra, TRigidBody* r
 
 
 
-TConstraint::TConstraint(TRigidBody* body1, TRigidBody* body2, hkpConstraintData* constraintData) // FUNCTION: SHH 0x10f85740 // STUB: SHH360 0x829b5c78
+TConstraint::TConstraint(TRigidBody* body1, TRigidBody* body2, hkpConstraintData* constraintData) // FUNCTION: SHH 0x10f85740 // FUNCTION: SHH360 0x829b5c78
 	: m_enabled(false), m_body1(body1), m_body2(body2), m_data(constraintData)
 {
 	ASSERT(constraintData);
@@ -391,18 +391,18 @@ void TConstraint::Disable() // FUNCTION: SHH 0x10f85ad0 // FUNCTION: SHH360 0x82
 
 
 // FUNCTION: SHH 0x10f86700 ??0hkVector4@@QAE@MMMM@Z
-// FUNCTION: SHH 0x10f86890 ??$InstantiateHavokClass@VhkpBallAndSocketConstraintData@@@factory@physics@@YAPAVhkpBallAndSocketConstraintData@@XZ // STUB: SHH360 0x829b59b0
+// FUNCTION: SHH 0x10f86890 ??$InstantiateHavokClass@VhkpBallAndSocketConstraintData@@@factory@physics@@YAPAVhkpBallAndSocketConstraintData@@XZ // FUNCTION: SHH360 0x829b59b0
 // FUNCTION: SHH 0x10f86940 ??3hkpConstraintData@@SAXPAX@Z
-// FUNCTION: SHH 0x10f86990 ??$InstantiateHavokClass@VhkpHingeConstraintData@@@factory@physics@@YAPAVhkpHingeConstraintData@@XZ // STUB: SHH360 0x829b59f0
-// FUNCTION: SHH 0x10f86a40 ??$InstantiateHavokClass@VhkpBreakableConstraintData@@PAVhkpHingeConstraintData@@@factory@physics@@YAPAVhkpBreakableConstraintData@@AAPAVhkpHingeConstraintData@@@Z // STUB: SHH360 0x829b5a30
-// FUNCTION: SHH 0x10f86af0 ??$InstantiateHavokClass@VhkpLimitedHingeConstraintData@@@factory@physics@@YAPAVhkpLimitedHingeConstraintData@@XZ // STUB: SHH360 0x829b5a80
-// FUNCTION: SHH 0x10f86ba0 ??$InstantiateHavokClass@VhkpBreakableConstraintData@@PAVhkpLimitedHingeConstraintData@@@factory@physics@@YAPAVhkpBreakableConstraintData@@AAPAVhkpLimitedHingeConstraintData@@@Z // STUB: SHH360 0x829b5ac0
-// FUNCTION: SHH 0x10f86c50 ??$InstantiateHavokClass@VhkpStiffSpringConstraintData@@@factory@physics@@YAPAVhkpStiffSpringConstraintData@@XZ // STUB: SHH360 0x829b5b10
-// FUNCTION: SHH 0x10f86d00 ??$InstantiateHavokClass@VhkpPrismaticConstraintData@@@factory@physics@@YAPAVhkpPrismaticConstraintData@@XZ // STUB: SHH360 0x829b5b50
-// FUNCTION: SHH 0x10f86db0 ??$InstantiateHavokClass@VhkpBreakableConstraintData@@PAVhkpPrismaticConstraintData@@@factory@physics@@YAPAVhkpBreakableConstraintData@@AAPAVhkpPrismaticConstraintData@@@Z // STUB: SHH360 0x829b5b90
-// FUNCTION: SHH 0x10f86e60 ??$InstantiateHavokClass@VhkpRagdollConstraintData@@@factory@physics@@YAPAVhkpRagdollConstraintData@@XZ // STUB: SHH360 0x829b5be0
+// FUNCTION: SHH 0x10f86990 ??$InstantiateHavokClass@VhkpHingeConstraintData@@@factory@physics@@YAPAVhkpHingeConstraintData@@XZ // FUNCTION: SHH360 0x829b59f0
+// FUNCTION: SHH 0x10f86a40 ??$InstantiateHavokClass@VhkpBreakableConstraintData@@PAVhkpHingeConstraintData@@@factory@physics@@YAPAVhkpBreakableConstraintData@@AAPAVhkpHingeConstraintData@@@Z // FUNCTION: SHH360 0x829b5a30
+// FUNCTION: SHH 0x10f86af0 ??$InstantiateHavokClass@VhkpLimitedHingeConstraintData@@@factory@physics@@YAPAVhkpLimitedHingeConstraintData@@XZ // FUNCTION: SHH360 0x829b5a80
+// FUNCTION: SHH 0x10f86ba0 ??$InstantiateHavokClass@VhkpBreakableConstraintData@@PAVhkpLimitedHingeConstraintData@@@factory@physics@@YAPAVhkpBreakableConstraintData@@AAPAVhkpLimitedHingeConstraintData@@@Z // FUNCTION: SHH360 0x829b5ac0
+// FUNCTION: SHH 0x10f86c50 ??$InstantiateHavokClass@VhkpStiffSpringConstraintData@@@factory@physics@@YAPAVhkpStiffSpringConstraintData@@XZ // FUNCTION: SHH360 0x829b5b10
+// FUNCTION: SHH 0x10f86d00 ??$InstantiateHavokClass@VhkpPrismaticConstraintData@@@factory@physics@@YAPAVhkpPrismaticConstraintData@@XZ // FUNCTION: SHH360 0x829b5b50
+// FUNCTION: SHH 0x10f86db0 ??$InstantiateHavokClass@VhkpBreakableConstraintData@@PAVhkpPrismaticConstraintData@@@factory@physics@@YAPAVhkpBreakableConstraintData@@AAPAVhkpPrismaticConstraintData@@@Z // FUNCTION: SHH360 0x829b5b90
+// FUNCTION: SHH 0x10f86e60 ??$InstantiateHavokClass@VhkpRagdollConstraintData@@@factory@physics@@YAPAVhkpRagdollConstraintData@@XZ // FUNCTION: SHH360 0x829b5be0
 template hkpRagdollConstraintData* physics::factory::InstantiateHavokClass<hkpRagdollConstraintData>();
-// FUNCTION: SHH 0x10f86f10 ??$InstantiateHavokClass@VhkpConstraintInstance@@PAVhkpRigidBody@@PAV2@PAVhkpConstraintData@@@factory@physics@@YAPAVhkpConstraintInstance@@AAPAVhkpRigidBody@@0AAPAVhkpConstraintData@@@Z // STUB: SHH360 0x829b5c20
+// FUNCTION: SHH 0x10f86f10 ??$InstantiateHavokClass@VhkpConstraintInstance@@PAVhkpRigidBody@@PAV2@PAVhkpConstraintData@@@factory@physics@@YAPAVhkpConstraintInstance@@AAPAVhkpRigidBody@@0AAPAVhkpConstraintData@@@Z // FUNCTION: SHH360 0x829b5c20
 // FUNCTION: SHH 0x10f86fe0 ??3hkpConstraintInstance@@SAXPAX@Z
 
 // Inline and compiler-generated functions emitted by this object.

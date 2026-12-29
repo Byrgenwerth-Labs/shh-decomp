@@ -20,6 +20,7 @@ enum {
     REL_PPC_ADDR32NB = 0x0a,
     REL_PPC_SECREL = 0x0b,
     REL_PPC_SECTION = 0x0c,
+    REL_PPC_SECREL16 = 0x0f,
     REL_PPC_REFHI = 0x10,
     REL_PPC_REFLO = 0x11,
     REL_PPC_PAIR = 0x12,

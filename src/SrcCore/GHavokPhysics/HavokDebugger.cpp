@@ -33,7 +33,7 @@ bool SaveWorldSnapshot(const char* filename, bool binary) // FUNCTION: SHH 0x10f
 	return hkpHavokSnapshot::save(TPhysicsManager::Instance()->GetWorld()->GetHavokWorld(), out.getStreamWriter(), binary, NULL, false);
 }
 
-TVisualDebugger::TVisualDebugger(hkpWorld* world) : m_world(world) // FUNCTION: SHH 0x10f87110 // STUB: SHH360 0x829b9338
+TVisualDebugger::TVisualDebugger(hkpWorld* world) : m_world(world) // FUNCTION: SHH 0x10f87110 // FUNCTION: SHH360 0x829b9338
 {
 	Mem_PushCategory("Havok_VisualDebugger", MEMORYGROUP_PROGRAMMING);
 	m_physicsContext = factory::InstantiateHavokClass<hkpPhysicsContext>();
@@ -653,7 +653,7 @@ void PrintMonitors(hkMonitorStreamAnalyzer::Node* node, int depth, hkMonitorStre
 	}
 }
 
-bool CheckMonitorStream() // FUNCTION: SHH 0x10f89f70 // STUB: SHH360 0x829b8b80
+bool CheckMonitorStream() // FUNCTION: SHH 0x10f89f70 // FUNCTION: SHH360 0x829b8b80
 {
 	static bool monitorStreamResized = false;
 	if (!monitorStreamResized)
@@ -893,29 +893,29 @@ inline hkString::hkString(const char* s) // FUNCTION: SHH 0x10f8b950 // STUB: SH
 	}
 }
 
-inline hkString::~hkString() // FUNCTION: SHH 0x10f8ba40 // STUB: SHH360 0x829b9308
+inline hkString::~hkString() // FUNCTION: SHH 0x10f8ba40 // FUNCTION: SHH360 0x829b9308
 {
 }
 
-// FUNCTION: SHH 0x10f8bda0 // InstantiateHavokClass<hkpPhysicsContext> // STUB: SHH360 0x829b8280
+// FUNCTION: SHH 0x10f8bda0 // InstantiateHavokClass<hkpPhysicsContext> // FUNCTION: SHH360 0x829b8280
 // FUNCTION: SHH 0x10f8be50 // hkpPhysicsContext::operator delete
-// FUNCTION: SHH 0x10f8bea0 // InstantiateHavokClass<hkVisualDebugger, hkArray<hkProcessContext*>> // STUB: SHH360 0x829b82c0
+// FUNCTION: SHH 0x10f8bea0 // InstantiateHavokClass<hkVisualDebugger, hkArray<hkProcessContext*>> // FUNCTION: SHH360 0x829b82c0
 // FUNCTION: SHH 0x10f8bf60 // hkVisualDebugger::operator delete
-// FUNCTION: SHH 0x10f8bc50 ??1?$hkArray@D@@QAE@XZ // STUB: SHH360 0x829b8ea8
+// FUNCTION: SHH 0x10f8bc50 ??1?$hkArray@D@@QAE@XZ // FUNCTION: SHH360 0x829b8ea8
 template hkArray<char>::~hkArray();
 // FUNCTION: SHH 0x10f8bc70 ?setSize@?$hkArray@D@@QAEXH@Z // FUNCTION: SHH360 0x829b8198
 template void hkArray<char>::setSize(int);
-// FUNCTION: SHH 0x10f8bcf0 ??1?$hkArray@VhkVector4@@@@QAE@XZ // STUB: SHH360 0x829b94c8
+// FUNCTION: SHH 0x10f8bcf0 ??1?$hkArray@VhkVector4@@@@QAE@XZ // FUNCTION: SHH360 0x829b94c8
 template hkArray<hkVector4>::~hkArray();
-// FUNCTION: SHH 0x10f8bd10 ??1?$hkArray@PAVhkProcessContext@@@@QAE@XZ // STUB: SHH360 0x829b8ed8
+// FUNCTION: SHH 0x10f8bd10 ??1?$hkArray@PAVhkProcessContext@@@@QAE@XZ // FUNCTION: SHH360 0x829b8ed8
 template hkArray<hkProcessContext*>::~hkArray();
 // FUNCTION: SHH 0x10f8bd30 ?pushBack@?$hkArray@PAVhkProcessContext@@@@QAEXABQAVhkProcessContext@@@Z // FUNCTION: SHH360 0x829b8f08
 template void hkArray<hkProcessContext*>::pushBack(hkProcessContext* const&);
-// FUNCTION: SHH 0x10f8c7a0 ?releaseMemory@?$hkArray@D@@IAEXXZ // STUB: SHH360 0x829b83a8
+// FUNCTION: SHH 0x10f8c7a0 ?releaseMemory@?$hkArray@D@@IAEXXZ // FUNCTION: SHH360 0x829b83a8
 template void hkArray<char>::releaseMemory();
-// FUNCTION: SHH 0x10f8c800 ?releaseMemory@?$hkArray@VhkVector4@@@@IAEXXZ // STUB: SHH360 0x829b8ff0
+// FUNCTION: SHH 0x10f8c800 ?releaseMemory@?$hkArray@VhkVector4@@@@IAEXXZ // FUNCTION: SHH360 0x829b8ff0
 template void hkArray<hkVector4>::releaseMemory();
-// FUNCTION: SHH 0x10f8c870 ?releaseMemory@?$hkArray@PAVhkProcessContext@@@@IAEXXZ // STUB: SHH360 0x829b83e8
+// FUNCTION: SHH 0x10f8c870 ?releaseMemory@?$hkArray@PAVhkProcessContext@@@@IAEXXZ // FUNCTION: SHH360 0x829b83e8
 template void hkArray<hkProcessContext*>::releaseMemory();
 
 inline hkString::hkString(const hkString& other) // FUNCTION: SHH 0x10f8c630 // FUNCTION: SHH360 0x829b91e8
@@ -924,16 +924,16 @@ inline hkString::hkString(const hkString& other) // FUNCTION: SHH 0x10f8c630 // 
 	memCpy(m_string.begin(), other.m_string.begin(), other.m_string.getSize());
 }
 
-// FUNCTION: SHH 0x10f8cd70 ??1?$hkArray@VhkString@@@@QAE@XZ // STUB: SHH360 0x829b9028
+// FUNCTION: SHH 0x10f8cd70 ??1?$hkArray@VhkString@@@@QAE@XZ // FUNCTION: SHH360 0x829b9028
 template hkArray<hkString>::~hkArray();
-// FUNCTION: SHH 0x10f8d040 ?releaseMemory@?$hkArray@VhkString@@@@IAEXXZ // STUB: SHH360 0x829b85b8
+// FUNCTION: SHH 0x10f8d040 ?releaseMemory@?$hkArray@VhkString@@@@IAEXXZ // FUNCTION: SHH360 0x829b85b8
 template void hkArray<hkString>::releaseMemory();
 // FUNCTION: SHH 0x10f8d1c0 ?swap@?$hkArray@VhkString@@@@QAEXAAV1@@Z // FUNCTION: SHH360 0x829b85f8
 template void hkArray<hkString>::swap(hkArray<hkString>&);
 // FUNCTION: SHH 0x10f8ba60 ??_GNode@hkMonitorStreamAnalyzer@@QAEPAXI@Z // STUB: SHH360 0x829b7ee0
 // FUNCTION: SHH 0x10f8c740 ??_GhkString@@QAEPAXI@Z // STUB: SHH360 0x829b9688
 // FUNCTION: SHH 0x10f8c620 ??3hkString@@SAXPAX0@Z
-// FUNCTION: SHH 0x10f8c460 ??1?$hkObjectArray@VhkString@@@@QAE@XZ // STUB: SHH360 0x829b9860
+// FUNCTION: SHH 0x10f8c460 ??1?$hkObjectArray@VhkString@@@@QAE@XZ // FUNCTION: SHH360 0x829b9860
 // FUNCTION: SHH 0x10f8cb50 ?reserve@?$hkObjectArray@VhkString@@@@QAEXH@Z // STUB: SHH360 0x829b99c0
 // FUNCTION: SHH 0x10f8d020 ?swap@?$hkObjectArray@VhkString@@@@QAEXAAV1@@Z // FUNCTION: SHH360 0x829b9068
 // FUNCTION: SHH 0x10f8c500 ?pushBack@?$hkObjectArray@VhkString@@@@QAEXABVhkString@@@Z // STUB: SHH360 0x829b9cb8

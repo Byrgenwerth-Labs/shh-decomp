@@ -635,12 +635,12 @@ template physics::tests::TWorldTraceOutput* placement_new<physics::tests::TWorld
 // FUNCTION: SHH 0x10f81cc0 ?IntersectLine@TPlane@@QAEXAAUTVector@@ABU2@1@Z // FUNCTION: SHH360 0x829b2368
 // FUNCTION: SHH 0x10f81e40 ??1hkpRayHitCollector@@UAE@XZ // FUNCTION: SHH360 0x829b1f28
 // FUNCTION: SHH 0x10f81ea0 ??0hkpAllRayHitCollector@@QAE@XZ // STUB: SHH360 0x829b38e8
-// FUNCTION: SHH 0x10f81ff0 ??1hkpAllRayHitCollector@@UAE@XZ // STUB: SHH360 0x829b3a28
+// FUNCTION: SHH 0x10f81ff0 ??1hkpAllRayHitCollector@@UAE@XZ // FUNCTION: SHH360 0x829b3a28
 // FUNCTION: SHH 0x10f82070 ?reset@hkpClosestCdPointCollector@@QAEXXZ // FUNCTION: SHH360 0x829b1fb8
 // FUNCTION: SHH 0x10f82130 ??1hkpClosestCdPointCollector@@UAE@XZ // FUNCTION: SHH360 0x829b1fd8
 // FUNCTION: SHH 0x10f82160 ??1hkpAllCdPointCollector@@UAE@XZ
 // FUNCTION: SHH 0x10f821e0 ??0?$hkInplaceArray@UhkpWorldRayCastOutput@@$07@@QAE@H@Z // FUNCTION: SHH360 0x829b34b0
-// FUNCTION: SHH 0x10f82340 ?releaseMemory@?$hkArray@UhkpWorldRayCastOutput@@@@IAEXXZ // STUB: SHH360 0x829b32d8
+// FUNCTION: SHH 0x10f82340 ?releaseMemory@?$hkArray@UhkpWorldRayCastOutput@@@@IAEXXZ // FUNCTION: SHH360 0x829b32d8
 
 // Inline and compiler-generated functions emitted by this object.
 // FUNCTION: SHH360 0x829b1df8 ?setDistance@hkContactPoint@@QAAXM@Z

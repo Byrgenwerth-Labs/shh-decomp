@@ -513,13 +513,13 @@ template bool TArray<TOverlapData>::Contains(TOverlapData const&)const ;
 // FUNCTION: SHH 0x10f93ee0 ?GetUserData@TPhantom@physics@@UBEPAXXZ // FUNCTION: SHH360 0x829bfa60
 // FUNCTION: SHH 0x10f93fa0 ??1hkpCdBodyPairCollector@@UAE@XZ // FUNCTION: SHH360 0x829beb90
 // FUNCTION: SHH 0x10f93fc0 ??0hkpAllCdBodyPairCollector@@QAE@XZ // FUNCTION: SHH360 0x829bfe38
-// FUNCTION: SHH 0x10f94120 ??1hkpAllCdBodyPairCollector@@UAE@XZ // STUB: SHH360 0x829bfec8
-// FUNCTION: SHH 0x10f942c0 ??$Instantiate@VhkpConvexTranslateShape@@PAVhkpConvexShape@@VhkVector4@@@operator_new@@YAPAVhkpConvexTranslateShape@@AAPAVhkpConvexShape@@AAVhkVector4@@@Z // STUB: SHH360 0x829bee90
+// FUNCTION: SHH 0x10f94120 ??1hkpAllCdBodyPairCollector@@UAE@XZ // FUNCTION: SHH360 0x829bfec8
+// FUNCTION: SHH 0x10f942c0 ??$Instantiate@VhkpConvexTranslateShape@@PAVhkpConvexShape@@VhkVector4@@@operator_new@@YAPAVhkpConvexTranslateShape@@AAPAVhkpConvexShape@@AAVhkVector4@@@Z // FUNCTION: SHH360 0x829bee90
 // FUNCTION: SHH 0x10f94380 ??3hkpConvexTranslateShape@@SAXPAX@Z
-// FUNCTION: SHH 0x10f943d0 ??$Instantiate@VhkpTransformShape@@PAVhkpShape@@VhkTransform@@@operator_new@@YAPAVhkpTransformShape@@AAPAVhkpShape@@AAVhkTransform@@@Z // STUB: SHH360 0x829beef0
-// FUNCTION: SHH 0x10f94490 ??$InstantiateHavokClass@VhkpSimpleShapePhantom@@PAVhkpShape@@VhkTransform@@W4PHYSICS_CLASS@@@factory@physics@@YAPAVhkpSimpleShapePhantom@@AAPAVhkpShape@@AAVhkTransform@@AAW4PHYSICS_CLASS@@@Z // STUB: SHH360 0x829bef50
-// FUNCTION: SHH 0x10f94550 ??$InstantiateHavokClass@VhkpCachingShapePhantom@@PAVhkpShape@@VhkTransform@@W4PHYSICS_CLASS@@@factory@physics@@YAPAVhkpCachingShapePhantom@@AAPAVhkpShape@@AAVhkTransform@@AAW4PHYSICS_CLASS@@@Z // STUB: SHH360 0x829befa0
-// FUNCTION: SHH 0x10f946f0 ?releaseMemory@?$hkArray@UhkpRootCdBodyPair@@@@IAEXXZ // STUB: SHH360 0x829bf2e8
+// FUNCTION: SHH 0x10f943d0 ??$Instantiate@VhkpTransformShape@@PAVhkpShape@@VhkTransform@@@operator_new@@YAPAVhkpTransformShape@@AAPAVhkpShape@@AAVhkTransform@@@Z // FUNCTION: SHH360 0x829beef0
+// FUNCTION: SHH 0x10f94490 ??$InstantiateHavokClass@VhkpSimpleShapePhantom@@PAVhkpShape@@VhkTransform@@W4PHYSICS_CLASS@@@factory@physics@@YAPAVhkpSimpleShapePhantom@@AAPAVhkpShape@@AAVhkTransform@@AAW4PHYSICS_CLASS@@@Z // FUNCTION: SHH360 0x829bef50
+// FUNCTION: SHH 0x10f94550 ??$InstantiateHavokClass@VhkpCachingShapePhantom@@PAVhkpShape@@VhkTransform@@W4PHYSICS_CLASS@@@factory@physics@@YAPAVhkpCachingShapePhantom@@AAPAVhkpShape@@AAVhkTransform@@AAW4PHYSICS_CLASS@@@Z // FUNCTION: SHH360 0x829befa0
+// FUNCTION: SHH 0x10f946f0 ?releaseMemory@?$hkArray@UhkpRootCdBodyPair@@@@IAEXXZ // FUNCTION: SHH360 0x829bf2e8
 
 // Inline and compiler-generated functions emitted by this object.
 // FUNCTION: SHH360 0x829beab8 ?setCollisionFilterInfo@hkpCollidable@@QAAXI@Z

@@ -395,7 +395,7 @@ float StdAudioCurvePoint::__InterpFunction_Falloff(float fX1, float fY1, float f
 // Needs the array or XML instance emitted by curve serialization.
 // FUNCTION: SHH 0x10c31280 ?OnHeapReset@?$TArray@UStdAudioCurvePoint@StdAudio@@@@UAEXXZ // FUNCTION: SHH360 0x82bb9040
 // Needs the array or XML instance emitted by curve serialization.
-// FUNCTION: SHH 0x10c31380 ??$XML_ElementList@UStdAudioCurvePoint@StdAudio@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UStdAudioCurvePoint@StdAudio@@@@H@Z // STUB: SHH360 0x82bb9928
+// FUNCTION: SHH 0x10c31380 ??$XML_ElementList@UStdAudioCurvePoint@StdAudio@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UStdAudioCurvePoint@StdAudio@@@@H@Z // FUNCTION: SHH360 0x82bb9928
 // Needs the array or XML instance emitted by curve serialization.
 // FUNCTION: SHH 0x10c314f0 ??_G?$TArray@UStdAudioCurvePoint@StdAudio@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82bb90d0
 // Needs the array or XML instance emitted by curve serialization.
@@ -403,7 +403,7 @@ float StdAudioCurvePoint::__InterpFunction_Falloff(float fX1, float fY1, float f
 // Needs the array or XML instance emitted by curve serialization.
 // FUNCTION: SHH 0x10c316d0 ??$XML_ElementList@UStdAudioCurvePoint@StdAudio@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UStdAudioCurvePoint@StdAudio@@@@H@Z // FUNCTION: SHH360 0x82bb95d0
 // Needs the array or XML instance emitted by curve serialization.
-// FUNCTION: SHH 0x10c317f0 ??$XML_ElementList@UStdAudioCurvePoint@StdAudio@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UStdAudioCurvePoint@StdAudio@@@@H@Z // STUB: SHH360 0x82bb9208
+// FUNCTION: SHH 0x10c317f0 ??$XML_ElementList@UStdAudioCurvePoint@StdAudio@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UStdAudioCurvePoint@StdAudio@@@@H@Z // FUNCTION: SHH360 0x82bb9208
 // Needs the array or XML instance emitted by curve serialization.
 // FUNCTION: SHH 0x10c319c0 ??$XML_ElementList@UStdAudioCurvePoint@StdAudio@@@TXMLPropertyBinaryStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UStdAudioCurvePoint@StdAudio@@@@H@Z // FUNCTION: SHH360 0x82bb9120
 // Needs the array or XML instance emitted by curve serialization.

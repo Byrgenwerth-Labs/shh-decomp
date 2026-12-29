@@ -8,7 +8,7 @@
 #include "../StdTypes.h"
 
 // The PC counterpart of the X360 stdmathhomogeneousmatrix_x360.hpp: a 4x3 matrix widened to 4x4.
-inline void TMatrix4x4::Set(const TMatrix4& pMat) // FUNCTION: SHH 0x103463e0 // STUB: SHH360 0x823fdcb8
+inline void TMatrix4x4::Set(const TMatrix4& pMat) // FUNCTION: SHH 0x103463e0 // FUNCTION: SHH360 0x823fdcb8
 {
 	rx.Set(pMat.rx.x, pMat.rx.y, pMat.rx.z, 0.0f);
 	ry.Set(pMat.ry.x, pMat.ry.y, pMat.ry.z, 0.0f);
@@ -123,7 +123,7 @@ inline void TMatrix4x4::Set(const TMatrix4& pMat) // FUNCTION: SHH 0x103463e0 //
 
 
 
-inline TMatrix4& TMatrix4::operator=(const TMatrix4x4& src) // FUNCTION: SHH 0x103466b0 // STUB: SHH360 0x823fdda0
+inline TMatrix4& TMatrix4::operator=(const TMatrix4x4& src) // FUNCTION: SHH 0x103466b0 // FUNCTION: SHH360 0x823fdda0
 {
 	rx.x = src.rx.x; rx.y = src.rx.y; rx.z = src.rx.z;
 	ry.x = src.ry.x; ry.y = src.ry.y; ry.z = src.ry.z;

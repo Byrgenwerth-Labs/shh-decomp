@@ -350,7 +350,7 @@ void physics::TBoundShape::UpdateBoundOffset(const TMatrix4& offset) // FUNCTION
 	m_pSetupData->SetOffset(offset);
 }
 
-void physics::TBoundTransform::SetUpBoundTransfom(physics::TBoundShape* pBoundShape) // FUNCTION: SHH 0x10f6f100 // STUB: SHH360 0x829a9d90
+void physics::TBoundTransform::SetUpBoundTransfom(physics::TBoundShape* pBoundShape) // FUNCTION: SHH 0x10f6f100 // FUNCTION: SHH360 0x829a9d90
 {
 	SetAllocationMark(12);
 	m_pBoundShape = pBoundShape;
@@ -427,7 +427,7 @@ void physics::TBoundTransform::SetBoundInPhantom(bool bInPhantom) // FUNCTION: S
 
 
 
-void physics::TBoundShapeManager::CreatePhantom() // FUNCTION: SHH 0x10f6f680 // STUB: SHH360 0x829abb38
+void physics::TBoundShapeManager::CreatePhantom() // FUNCTION: SHH 0x10f6f680 // FUNCTION: SHH360 0x829abb38
 {
 	SetupListShape(&m_pListShape);
 	TMatrix4 dummy;
@@ -513,7 +513,7 @@ bool physics::TBoundShapeManager::AddBoundShapeToPhantom(int boundHandle) // FUN
 
 }
 
-void physics::TBoundShapeManager::SetupListShape(hkpListShape** ppListShape) // FUNCTION: SHH 0x10f6fc00 // STUB: SHH360 0x829aaa00
+void physics::TBoundShapeManager::SetupListShape(hkpListShape** ppListShape) // FUNCTION: SHH 0x10f6fc00 // FUNCTION: SHH360 0x829aaa00
 {
 	SetAllocationMark(12);
 	hkArray<hkpShape*> ShapeArray;
@@ -689,7 +689,7 @@ void physics::TBoundShapeManager::ChangeFilterInfo(int boundHandle, PHYSICS_CLAS
 	}
 }
 
-hkpShape* physics::TBoundSphereSetupData::CreateShape() // FUNCTION: SHH 0x10f708a0 // STUB: SHH360 0x829a9f90
+hkpShape* physics::TBoundSphereSetupData::CreateShape() // FUNCTION: SHH 0x10f708a0 // FUNCTION: SHH360 0x829a9f90
 {
 	float radius = ToHavokUnits(m_radius);
 	hkpShape* pShape = factory::InstantiateHavokClass<hkpSphereShape>(radius);
@@ -1334,7 +1334,7 @@ TVector physics::TCharacterProxy::GetSlayerPosition() const // FUNCTION: SHH 0x1
 // FUNCTION: SHH 0x10f77540 ?OnHeapReset@?$TArray@UTBoundTransform@physics@@@@UAEXXZ // FUNCTION: SHH360 0x829ad3f8
 // FUNCTION: SHH 0x10f77610 ?SetAllocLength@?$TArray@UTBoundTransform@physics@@@@QAEXH@Z // FUNCTION: SHH360 0x829ad8a8
 // FUNCTION: SHH 0x10f77e60 ??_EhkpCharacterProxyListener@@UAEPAXI@Z // FUNCTION: SHH360 0x829a7240
-// FUNCTION: SHH 0x10f77ea0 ??_GTCharacterProxyListener@physics@@UAEPAXI@Z // STUB: SHH360 0x829a9258
+// FUNCTION: SHH 0x10f77ea0 ??_GTCharacterProxyListener@physics@@UAEPAXI@Z // FUNCTION: SHH360 0x829a9258
 // FUNCTION: SHH 0x10f77f10 ??$Delete@UTCharacterProxyListener@physics@@@operator_new@@YAXPAUTCharacterProxyListener@physics@@@Z // FUNCTION: SHH360 0x829a8f88
 // FUNCTION: SHH 0x10f77f60 ??_G?$TArray@UTBoundTransform@physics@@@@UAEPAXI@Z // FUNCTION: SHH360 0x829ad490
 // FUNCTION: SHH 0x10f78010 ?At@?$TArray@UTBoundTransform@physics@@@@QBEABUTBoundTransform@physics@@H@Z // FUNCTION: SHH360 0x829a8fe8
@@ -1356,25 +1356,25 @@ template void TArray<physics::TBoundTransform>::MoveToNewBuffer();
 template void TArray<physics::TBoundTransform>::SetAllocLength(int);
 template physics::TBoundTransform* TArray<physics::TBoundTransform>::Allocate(int);
 
-// FUNCTION: SHH 0x10f77890 ??1?$hkArray@PAVhkpShape@@@@QAE@XZ // STUB: SHH360 0x829aa690
+// FUNCTION: SHH 0x10f77890 ??1?$hkArray@PAVhkpShape@@@@QAE@XZ // FUNCTION: SHH360 0x829aa690
 template hkArray<hkpShape*>::~hkArray();
 // FUNCTION: SHH 0x10f778b0 ?pushBack@?$hkArray@PAVhkpShape@@@@QAEXABQAVhkpShape@@@Z // FUNCTION: SHH360 0x829aa6c0
 template void hkArray<hkpShape*>::pushBack(hkpShape* const&);
-// FUNCTION: SHH 0x10f78520 ?releaseMemory@?$hkArray@PAVhkpShape@@@@IAEXXZ // STUB: SHH360 0x829a90b8
+// FUNCTION: SHH 0x10f78520 ?releaseMemory@?$hkArray@PAVhkpShape@@@@IAEXXZ // FUNCTION: SHH360 0x829a90b8
 template void hkArray<hkpShape*>::releaseMemory();
-// FUNCTION: SHH 0x10f77fa0 ?releaseMemory@?$hkArray@UhkpRootCdPoint@@@@IAEXXZ // STUB: SHH360 0x829aa7b0
+// FUNCTION: SHH 0x10f77fa0 ?releaseMemory@?$hkArray@UhkpRootCdPoint@@@@IAEXXZ // FUNCTION: SHH360 0x829aa7b0
 template void hkArray<hkpRootCdPoint>::releaseMemory();
 
 // FUNCTION: SHH 0x10f76fd0 ?Instance@TPhysicsManager@physics@@SAPAU12@XZ
-// FUNCTION: SHH 0x10f77780 ??$InstantiateHavokClass@VhkpTransformShape@@PAVhkpShape@@VhkTransform@@@factory@physics@@YAPAVhkpTransformShape@@AAPAVhkpShape@@AAVhkTransform@@@Z // STUB: SHH360 0x829a8d50
+// FUNCTION: SHH 0x10f77780 ??$InstantiateHavokClass@VhkpTransformShape@@PAVhkpShape@@VhkTransform@@@factory@physics@@YAPAVhkpTransformShape@@AAPAVhkpShape@@AAVhkTransform@@@Z // FUNCTION: SHH360 0x829a8d50
 // FUNCTION: SHH 0x10f77840 ??3hkpTransformShape@@SAXPAX@Z
-// FUNCTION: SHH 0x10f77920 ??$InstantiateHavokClass@VhkpListShape@@PAPAVhkpShape@@H@factory@physics@@YAPAVhkpListShape@@AAPAPAVhkpShape@@AAH@Z // STUB: SHH360 0x829a8de0
-// FUNCTION: SHH 0x10f779e0 ??$InstantiateHavokClass@VhkpSphereShape@@M@factory@physics@@YAPAVhkpSphereShape@@AAM@Z // STUB: SHH360 0x829a8e40
-// FUNCTION: SHH 0x10f77aa0 ??$InstantiateHavokClass@VhkpCapsuleShape@@VhkVector4@@V2@M@factory@physics@@YAPAVhkpCapsuleShape@@AAVhkVector4@@0AAM@Z // STUB: SHH360 0x829a8e90
-// FUNCTION: SHH 0x10f77b60 ??$InstantiateHavokClass@VhkpCylinderShape@@VhkVector4@@V2@M@factory@physics@@YAPAVhkpCylinderShape@@AAVhkVector4@@0AAM@Z // STUB: SHH360 0x829a8ee0
-// FUNCTION: SHH 0x10f77c30 ??$InstantiateHavokClass@VhkpCharacterProxy@@VhkpCharacterProxyCinfo@@@factory@physics@@YAPAVhkpCharacterProxy@@AAVhkpCharacterProxyCinfo@@@Z // STUB: SHH360 0x829a8f38
+// FUNCTION: SHH 0x10f77920 ??$InstantiateHavokClass@VhkpListShape@@PAPAVhkpShape@@H@factory@physics@@YAPAVhkpListShape@@AAPAPAVhkpShape@@AAH@Z // FUNCTION: SHH360 0x829a8de0
+// FUNCTION: SHH 0x10f779e0 ??$InstantiateHavokClass@VhkpSphereShape@@M@factory@physics@@YAPAVhkpSphereShape@@AAM@Z // FUNCTION: SHH360 0x829a8e40
+// FUNCTION: SHH 0x10f77aa0 ??$InstantiateHavokClass@VhkpCapsuleShape@@VhkVector4@@V2@M@factory@physics@@YAPAVhkpCapsuleShape@@AAVhkVector4@@0AAM@Z // FUNCTION: SHH360 0x829a8e90
+// FUNCTION: SHH 0x10f77b60 ??$InstantiateHavokClass@VhkpCylinderShape@@VhkVector4@@V2@M@factory@physics@@YAPAVhkpCylinderShape@@AAVhkVector4@@0AAM@Z // FUNCTION: SHH360 0x829a8ee0
+// FUNCTION: SHH 0x10f77c30 ??$InstantiateHavokClass@VhkpCharacterProxy@@VhkpCharacterProxyCinfo@@@factory@physics@@YAPAVhkpCharacterProxy@@AAVhkpCharacterProxyCinfo@@@Z // FUNCTION: SHH360 0x829a8f38
 // FUNCTION: SHH 0x10f77cf0 ??3hkpCharacterProxy@@SAXPAX@Z
-// FUNCTION: SHH 0x10f77d40 ??$InstantiateHavokClass@UTCharacterProxyListener@physics@@QAUTCharacterProxy@2@@factory@physics@@YAPAUTCharacterProxyListener@1@ABQAUTCharacterProxy@1@@Z // STUB: SHH360 0x829aa730
+// FUNCTION: SHH 0x10f77d40 ??$InstantiateHavokClass@UTCharacterProxyListener@physics@@QAUTCharacterProxy@2@@factory@physics@@YAPAUTCharacterProxyListener@1@ABQAUTCharacterProxy@1@@Z // FUNCTION: SHH360 0x829aa730
 // FUNCTION: SHH 0x10f77160 ??1TEventParams_PostPhysics@@QAE@XZ // FUNCTION: SHH360 0x829ac600
 
 // Inline and compiler-generated functions emitted by this object.

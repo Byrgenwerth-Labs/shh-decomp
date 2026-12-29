@@ -95,7 +95,7 @@ StdAudio::SA_ERROR StdAudio::StdAudioSample::LoadAsStdFile() // FUNCTION: SHH 0x
 }
 
 
-StdAudio::SA_ERROR StdAudio::StdAudioSample::LoadAsResource() // FUNCTION: SHH 0x10c5b560 // STUB: SHH360 0x82bd6b70
+StdAudio::SA_ERROR StdAudio::StdAudioSample::LoadAsResource() // FUNCTION: SHH 0x10c5b560 // FUNCTION: SHH360 0x82bd6b70
 {
 	if (m_pContext->GetFileAccessMethod() == SA_USING_RESOURCE_MANAGER)
 	{

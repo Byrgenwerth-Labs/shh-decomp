@@ -796,7 +796,7 @@ int TFileStreamReader::tell() const // FUNCTION: SHH 0x108b2a10 // FUNCTION: SHH
 
 
 
-TSectorCollisionData::~TSectorCollisionData() // FUNCTION: SHH 0x108b2a30 // STUB: SHH360 0x827b3e20
+TSectorCollisionData::~TSectorCollisionData() // FUNCTION: SHH 0x108b2a30 // FUNCTION: SHH360 0x827b3e20
 {
 	if (m_moppShape)
 	{
@@ -967,8 +967,8 @@ bool physics::exporter::ExportMeshCollision(const TString& outputFilename, TMesh
 
 
 // FUNCTION: SHH 0x108b37d0 ??_EhkBaseObject@@UAEPAXI@Z // The deleting destructor differs in the SDK base cleanup expansion. // FUNCTION: SHH360 0x827b22d8
-// FUNCTION: SHH 0x108b3810 ??_GhkReferencedObject@@UAEPAXI@Z // STUB: SHH360 0x827b2368
-// FUNCTION: SHH 0x108b3860 ??3hkReferencedObject@@SAXPAX@Z // STUB: SHH360 0x827b2348
+// FUNCTION: SHH 0x108b3810 ??_GhkReferencedObject@@UAEPAXI@Z // FUNCTION: SHH360 0x827b2368
+// FUNCTION: SHH 0x108b3860 ??3hkReferencedObject@@SAXPAX@Z // FUNCTION: SHH360 0x827b2348
 // FUNCTION: SHH 0x108b3980 ??_ETCollisionDataBase@physics@@UAEPAXI@Z // FUNCTION: SHH360 0x827b25d0
 // FUNCTION: SHH 0x108b39c0 ??_ETSectorCollisionData@physics@@UAEPAXI@Z // FUNCTION: SHH360 0x827b4240
 // FUNCTION: SHH 0x108b3a00 ??1TFileStreamReader@physics@@UAE@XZ // FUNCTION: SHH360 0x827b2730
@@ -978,9 +978,9 @@ bool physics::exporter::ExportMeshCollision(const TString& outputFilename, TMesh
 // FUNCTION: SHH 0x108b3b20 ??_EhkStreamWriter@@UAEPAXI@Z
 // FUNCTION: SHH 0x108b3b70 ??3hkStreamWriter@@SAXPAX@Z
 // FUNCTION: SHH 0x108b3be0 ??_ETFileStreamWriter@physics@@UAEPAXI@Z
-// FUNCTION: SHH 0x108b3c20 ??_EhkStreamReader@@UAEPAXI@Z // STUB: SHH360 0x827b2df0
-// FUNCTION: SHH 0x108b3c70 ??3hkStreamReader@@SAXPAX@Z // STUB: SHH360 0x827b23e0
-// FUNCTION: SHH 0x108b3d00 ??_GTFileStreamReader@physics@@UAEPAXI@Z // STUB: SHH360 0x827b2880
+// FUNCTION: SHH 0x108b3c20 ??_EhkStreamReader@@UAEPAXI@Z // FUNCTION: SHH360 0x827b2df0
+// FUNCTION: SHH 0x108b3c70 ??3hkStreamReader@@SAXPAX@Z // FUNCTION: SHH360 0x827b23e0
+// FUNCTION: SHH 0x108b3d00 ??_GTFileStreamReader@physics@@UAEPAXI@Z // FUNCTION: SHH360 0x827b2880
 // FUNCTION: SHH 0x108b3d50 ??_GTMeshCollisionData@physics@@UAEPAXI@Z // FUNCTION: SHH360 0x827b4668
 // FUNCTION: SHH 0x108b3d90 ??0?$TArray@M@@QAE@ABU0@@Z
 template TArray<float>::TArray(const TArray<float>&);
@@ -1000,9 +1000,9 @@ template void TArray<physics::TFaceContainer::TFace>::OnHeapSwitch();
 template void TArray<physics::TFaceContainer::TFace>::OnHeapReset();
 // FUNCTION: SHH 0x108b4550 ?SetLength@?$TArray@UTFace@TFaceContainer@physics@@@@QAEXHABUTFace@TFaceContainer@physics@@@Z // FUNCTION: SHH360 0x827b4e60
 template void TArray<physics::TFaceContainer::TFace>::SetLength(int, const physics::TFaceContainer::TFace&);
-// FUNCTION: SHH 0x108b46a0 ??$Instantiate@VhkpMeshShape@@@operator_new@@YAPAVhkpMeshShape@@XZ // STUB: SHH360 0x827b2b40
+// FUNCTION: SHH 0x108b46a0 ??$Instantiate@VhkpMeshShape@@@operator_new@@YAPAVhkpMeshShape@@XZ // FUNCTION: SHH360 0x827b2b40
 // FUNCTION: SHH 0x108b4760 ??3hkpMeshShape@@SAXPAX@Z
-// FUNCTION: SHH 0x108b47b0 ??$Instantiate@VhkpMoppBvTreeShape@@PAVhkpMeshShape@@PAVhkpMoppCode@@@operator_new@@YAPAVhkpMoppBvTreeShape@@AAPAVhkpMeshShape@@AAPAVhkpMoppCode@@@Z // STUB: SHH360 0x827b2b90
+// FUNCTION: SHH 0x108b47b0 ??$Instantiate@VhkpMoppBvTreeShape@@PAVhkpMeshShape@@PAVhkpMoppCode@@@operator_new@@YAPAVhkpMoppBvTreeShape@@AAPAVhkpMeshShape@@AAPAVhkpMoppCode@@@Z // FUNCTION: SHH360 0x827b2b90
 // FUNCTION: SHH 0x108b4870 ??3hkpShape@@SAXPAX@Z
 // FUNCTION: SHH 0x108b48c0 ??_E?$TArray@PAVhkpPhysicsSystem@@@@UAEPAXI@Z // FUNCTION: SHH360 0x827b3ae0
 // FUNCTION: SHH 0x108b4900 ??_G?$TArray@UTFace@TFaceContainer@physics@@@@UAEPAXI@Z // FUNCTION: SHH360 0x827b48b8

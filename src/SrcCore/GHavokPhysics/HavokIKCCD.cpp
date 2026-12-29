@@ -73,13 +73,13 @@ void THavokIKCCD::Update(float Elapsed) // FUNCTION: SHH 0x10f8d460 // FUNCTION:
 // FUNCTION: SHH 0x10f8d510 // Compiler-generated animation callback deleting destructor. // FUNCTION: SHH360 0x829bc2e8
 
 // FUNCTION: SHH 0x10f8d5b0 ??1hkaCcdIkSolver@@UAE@XZ // FUNCTION: SHH360 0x829bc370
-// FUNCTION: SHH 0x10f8d5e0 ??0?$hkLocalArray@UIkConstraint@hkaCcdIkSolver@@@@QAE@H@Z // -4 bytes (getInstance temp) // STUB: SHH360 0x829bc5a8
+// FUNCTION: SHH 0x10f8d5e0 ??0?$hkLocalArray@UIkConstraint@hkaCcdIkSolver@@@@QAE@H@Z // -4 bytes (getInstance temp) // FUNCTION: SHH360 0x829bc5a8
 // FUNCTION: SHH 0x10f8d6b0 ?allocateStack@hkThreadMemory@@QAEPAXH@Z
-// FUNCTION: SHH 0x10f8d720 ??1?$hkLocalArray@UIkConstraint@hkaCcdIkSolver@@@@QAE@XZ // STUB: SHH360 0x829bc638
-// FUNCTION: SHH 0x10f8d790 ??1?$hkArray@UIkConstraint@hkaCcdIkSolver@@@@QAE@XZ // STUB: SHH360 0x829bc510
-// FUNCTION: SHH 0x10f8d7b0 ??$hkDeallocateStack@UIkConstraint@hkaCcdIkSolver@@@@YAXPAUIkConstraint@hkaCcdIkSolver@@@Z // STUB: SHH360 0x829bc3f0
+// FUNCTION: SHH 0x10f8d720 ??1?$hkLocalArray@UIkConstraint@hkaCcdIkSolver@@@@QAE@XZ // FUNCTION: SHH360 0x829bc638
+// FUNCTION: SHH 0x10f8d790 ??1?$hkArray@UIkConstraint@hkaCcdIkSolver@@@@QAE@XZ // FUNCTION: SHH360 0x829bc510
+// FUNCTION: SHH 0x10f8d7b0 ??$hkDeallocateStack@UIkConstraint@hkaCcdIkSolver@@@@YAXPAUIkConstraint@hkaCcdIkSolver@@@Z // FUNCTION: SHH360 0x829bc3f0
 // FUNCTION: SHH 0x10f8d800 ?reserve@?$hkArray@UIkConstraint@hkaCcdIkSolver@@@@QAEXH@Z // FUNCTION: SHH360 0x829bc4b0
-// FUNCTION: SHH 0x10f8d880 ?releaseMemory@?$hkArray@UIkConstraint@hkaCcdIkSolver@@@@IAEXXZ // STUB: SHH360 0x829bc4e0
+// FUNCTION: SHH 0x10f8d880 ?releaseMemory@?$hkArray@UIkConstraint@hkaCcdIkSolver@@@@IAEXXZ // FUNCTION: SHH360 0x829bc4e0
 
 // Inline and compiler-generated functions emitted by this object.
 // FUNCTION: SHH360 0x829bc2a8 ??0TAnimationCallback@TAnimationAPI@@QAA@PAX@Z

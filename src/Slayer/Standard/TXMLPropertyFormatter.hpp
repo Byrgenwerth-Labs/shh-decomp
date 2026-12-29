@@ -198,7 +198,7 @@ inline void TXMLPropertyFormatter::XML_ElementInstanceList(const Factory& factor
 
 
 
-inline bool TXMLPropertyFormatter::XML_ChildValueExists(const char* elementName) // FUNCTION: SHH 0x10347ef0 // STUB: SHH360 0x82400708
+inline bool TXMLPropertyFormatter::XML_ChildValueExists(const char* elementName) // FUNCTION: SHH 0x10347ef0 // FUNCTION: SHH360 0x82400708
 {
 	int Test = 0;
 	XML_FORMATTER_DISPATCH_RETURN(XML_ChildValueExists(*this, elementName))

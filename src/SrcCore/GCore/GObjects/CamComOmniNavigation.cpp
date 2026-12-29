@@ -1914,7 +1914,7 @@ void TEnemyArray::DumpDebug() // FUNCTION: SHH 0x10831c30 // FUNCTION: SHH360 0x
 
 
 
-bool TEnemyArray::Tick(float elapsed, ICharacter* pPlayer, const TVector& focus, const TVector& viewLocation) // FUNCTION: SHH 0x10831e80 // STUB: SHH360 0x82761190
+bool TEnemyArray::Tick(float elapsed, ICharacter* pPlayer, const TVector& focus, const TVector& viewLocation) // FUNCTION: SHH 0x10831e80 // FUNCTION: SHH360 0x82761190
 {
 	ILevelProperties* pProps = ILevelProperties::GetGlobalInstance();
 	if (!pProps)

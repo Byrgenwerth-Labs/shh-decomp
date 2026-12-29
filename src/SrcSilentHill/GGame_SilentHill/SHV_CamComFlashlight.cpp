@@ -21,7 +21,7 @@ TSHVCamComFlashlight::~TSHVCamComFlashlight() // FUNCTION: SHH 0x10d23430 // FUN
 }
 
 
-void TSHVCamComFlashlight::Trigger() // FUNCTION: SHH 0x10d23450 // STUB: SHH360 0x82a75a28
+void TSHVCamComFlashlight::Trigger() // FUNCTION: SHH 0x10d23450 // FUNCTION: SHH360 0x82a75a28
 {
 	IAlex* pAlex = rtti_cast<IAlex>(TGO::GetPlayer());
 	if (!pAlex)
