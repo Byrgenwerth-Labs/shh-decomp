@@ -995,31 +995,31 @@ void IAlex::ReceiveMessage(TTriggerMessage* pMessage) // FUNCTION: SHH 0x10ccd27
 
 
 
-
-
+#ifndef _XBOX
 static IStreamedCinematicManager* s_pCinematic = 0;
+#endif
 
 
-void IAlex::Event_CineStart(IStreamedCinematicManager* pCine) // FUNCTION: SHH 0x10ccd3d0 // STUB: SHH360 0x82a37d68
+void IAlex::Event_CineStart(IStreamedCinematicManager* pCine) // FUNCTION: SHH 0x10ccd3d0 // FUNCTION: SHH360 0x82a37d68
 {
 	ICharacterSilentHill::Event_CineStart(pCine);
 	m_pMesh->m_updateIK = false;
+#ifndef _XBOX
 	s_pCinematic = pCine;
+#endif
 }
 
 
-
-
-void IAlex::Event_CineEnd() // FUNCTION: SHH 0x10ccd410 // STUB: SHH360 0x82a37da0
+void IAlex::Event_CineEnd() // FUNCTION: SHH 0x10ccd410 // FUNCTION: SHH360 0x82a37da0
 {
 	ICharacterSilentHill::Event_CineEnd();
 	m_pMesh->m_updateIK = true;
+#ifndef _XBOX
 	if (s_pCinematic && s_pCinematic->m_strCinematicStream == "m14_030_010")
 		ExecuteScript(TIDStringLiteral("SwitchToIdle"), 0.0f, 0);
 	s_pCinematic = 0;
+#endif
 }
-
-
 
 
 

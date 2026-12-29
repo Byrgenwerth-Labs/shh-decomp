@@ -7,7 +7,11 @@
 #include "GO.h"
 #include "StdList.h"
 const unsigned int RENDEROPT_VIEW_ANGLE_FADE = 1;
+#ifdef _XBOX
+const float DEGREES_TO_RADIANS = 0.017453292f;
+#else
 const double DEGREES_TO_RADIANS = 0.017453292f;
+#endif
 // include: c:\slayer\PC
 #include "../../../Slayer/Engine/eGraphics/Helpers/Rnd2DPrim.h"
 #include "../../../Slayer/Engine/eGraphics/system/rndDeviceManager.h"
@@ -80,10 +84,6 @@ TArchive& operator<<(TArchive& aArchive, TLens_ReflectElement& aElement) // FUNC
 	return aArchive;
 }
 
-
-
-
-
 void TLensGlow::Prop_Serialize(TPropertySystem* pPropertySystem) // FUNCTION: SHH 0x1072e580 // FUNCTION: SHH360 0x826ad278
 {
 	TArray<const char*> aTextureList;
@@ -111,15 +111,17 @@ void TLensReflect::Prop_Serialize(TPropertySystem* pPropertySystem) // FUNCTION:
 	pPropertySystem->Prop_AddGrpList_("Lens Reflections", m_dReflectElements, 32, 0, __FILE__, __LINE__)->SetHelpText("List of Lens Reflections")->nSlayEdPropType = 3;
 }
 
-
-
-
-
-void TLensFlare_RenderOpts::Init() // FUNCTION: SHH 0x1072e850 // STUB: SHH360 0x826a5b28
+void TLensFlare_RenderOpts::Init() // FUNCTION: SHH 0x1072e850 // FUNCTION: SHH360 0x826a5b28
 {
+#ifdef _XBOX
+	m_fFadeInTimeInv = 1.0f / m_fFadeInTime;
+	m_fFadeOutTimeInv = 1.0f / m_fFadeOutTime;
+	m_fWashoutAngleInv = 1.0f / (m_fWashoutAngle * DEGREES_TO_RADIANS);
+#else
 	m_fFadeInTimeInv = 1.0 / m_fFadeInTime;
 	m_fFadeOutTimeInv = 1.0 / m_fFadeOutTime;
 	m_fWashoutAngleInv = 1.0 / (m_fWashoutAngle * DEGREES_TO_RADIANS);
+#endif
 	m_fDistanceFadeBeginSq = m_fDistanceFadeBegin * m_fDistanceFadeBegin;
 	m_fDistanceFadeEndSq = m_fDistanceFadeEnd * m_fDistanceFadeEnd;
 
@@ -127,8 +129,6 @@ void TLensFlare_RenderOpts::Init() // FUNCTION: SHH 0x1072e850 // STUB: SHH360 0
 	if (m_fFadeOutTimeInv == 0.0) m_fFadeOutTimeInv = 1e-6f;
 	if (m_fWashoutAngleInv == 0.0) m_fWashoutAngleInv = 1e-6f;
 }
-
-
 
 void TLensFlare_RenderOpts::Prop_Serialize(TPropertySystem* pPropertySystem) // FUNCTION: SHH 0x1072e980 // FUNCTION: SHH360 0x826a5bb0
 {
@@ -267,7 +267,7 @@ void TLensFlare::Cleanup() // FUNCTION: SHH 0x1072f200 // FUNCTION: SHH360 0x826
 		m_pGlowGeom = 0;
 	}
 }
-bool TLensFlare::Init() // FUNCTION: SHH 0x1072f2d0 // STUB: SHH360 0x826aa1a8
+bool TLensFlare::Init() // FUNCTION: SHH 0x1072f2d0 // FUNCTION: SHH360 0x826aa1a8
 {
 	if (!m_aGlow.m_strGlowTxr.IsEmpty())
 	{
@@ -306,14 +306,14 @@ bool TLensFlare::Init() // FUNCTION: SHH 0x1072f2d0 // STUB: SHH360 0x826aa1a8
 		m_aGlowRenderType = 0;
 	}
 
+#ifdef _XBOX
+	m_fFadeAngleInv = 1.0f / (m_aRenderOptions.m_fViewFadeAngleEnd * DEGREES_TO_RADIANS - m_aRenderOptions.m_fViewFadeAngleBegin * DEGREES_TO_RADIANS);
+#else
 	m_fFadeAngleInv = 1.0 / (m_aRenderOptions.m_fViewFadeAngleEnd * DEGREES_TO_RADIANS - m_aRenderOptions.m_fViewFadeAngleBegin * DEGREES_TO_RADIANS);
+#endif
 	m_fTimeToCheckVisibility = TGO::Rand(m_aRenderOptions.m_fVisibilityTestTime);
 	return true;
 }
-
-
-
-
 
 
 

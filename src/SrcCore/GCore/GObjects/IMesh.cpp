@@ -212,7 +212,7 @@ void IMesh::InitProperties() // FUNCTION: SHH 0x1041a4b0 // FUNCTION: SHH360 0x8
 }
 
 
-void IMesh::Prop_Serialize() // FUNCTION: SHH 0x10418960 // STUB: SHH360 0x8248e070
+void IMesh::Prop_Serialize() // FUNCTION: SHH 0x10418960 // FUNCTION: SHH360 0x8248e070
 {
 	IObject::Prop_Serialize();
 	TArray<TString> dTypes;
@@ -279,10 +279,10 @@ void IMesh::Prop_Serialize() // FUNCTION: SHH 0x10418960 // STUB: SHH360 0x8248e
 
 
 
-
-
+#ifdef _XBOX
+	pScriptDef->Prop_AddStr("Collision Filter Name", m_MyClassName, 0)->SetHelpText("Refer to the wiki page http://wiki/index.php/CollisionFilters for info.");
+#else
 	pScriptDef->Prop_AddDrpStr("Collision Filter Name", m_MyClassName, 0, g_CollisionFilterMapName, PHYSICS_CLASS_MAX)->SetHelpText("Refer to the wiki page http://wiki/index.php/CollisionFilters for info.");
-#ifndef _XBOX
 	if (TGO::RunningEditor())
 	{
 		TSurfaceEdgePropertyManager* pSurfaceManager = TSurfaceEdgePropertyManager::GetToolInstance();
@@ -971,7 +971,7 @@ void IMesh::Teleport(const TMatrix4& mWorld) // FUNCTION: SHH 0x10420110 // FUNC
 	Mtx_SetWorld(mWorld, true);
 }
 
-IMesh::IMesh() // FUNCTION: SHH 0x10418640 // STUB: SHH360 0x8248de10
+IMesh::IMesh() // FUNCTION: SHH 0x10418640 // FUNCTION: SHH360 0x8248de10
 	: m_IsCameraFacing(false)
 	, m_IsVisible(true)
 	, m_AutoGenerateBounds(false)
@@ -1000,7 +1000,9 @@ IMesh::IMesh() // FUNCTION: SHH 0x10418640 // STUB: SHH360 0x8248de10
 	m_physicsProps.m_options |= 1;
 	m_meshPropertyMode = MESHPROP_UseDefault;
 	m_meshPropertiesIndex = 0;
+#ifndef _XBOX
 	unk384 = m_meshPropertiesIndex - 1;
+#endif
 	m_overrideMeshProperties = false;
 	m_overridePhysicsProps = false;
 	m_triggerAction = 0;
@@ -1197,8 +1199,6 @@ void IMeshVariationManager::InitMeshVariation(IMesh* pIMesh) // FUNCTION: SHH 0x
 #include "StdTimer.h"
 #include "StdFile.h"
 #include "XMLDataLoader.hpp"
-
-
 
 
 

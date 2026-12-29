@@ -2017,7 +2017,7 @@ bool TEnemyArray::Tick(float elapsed, ICharacter* pPlayer, const TVector& focus,
 
 
 
-void TEnemyArray::UpdateSphere(TSphere& _sphere, const TVector& center, bool bBossesOnly) // FUNCTION: SHH 0x10832540 // STUB: SHH360 0x8275e578
+void TEnemyArray::UpdateSphere(TSphere& _sphere, const TVector& center, bool bBossesOnly) // FUNCTION: SHH 0x10832540 // FUNCTION: SHH360 0x8275e578
 {
 	_sphere.center = center;
 	_sphere.radius = 0.0f;
@@ -2037,7 +2037,11 @@ void TEnemyArray::UpdateSphere(TSphere& _sphere, const TVector& center, bool bBo
 
 		if (distance > _sphere.radius)
 		{
+#ifdef _XBOX
+			offset *= 1.0f / distance;
+#else
 			offset /= distance;
+#endif
 			float newRadius = (_sphere.radius + distance) * 0.5f;
 			_sphere.center += offset * (newRadius - _sphere.radius);
 			_sphere.radius = newRadius;
@@ -2076,10 +2080,6 @@ TVector TEnemyArray::GetFocusOffset(const TVector& focus, const TVector& viewLoc
 	SpinViewAroundY(-angle, look);
 	return (viewLocation + look) - focus;
 }
-
-
-
-
 
 
 

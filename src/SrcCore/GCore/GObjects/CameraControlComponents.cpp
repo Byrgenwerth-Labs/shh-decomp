@@ -218,7 +218,7 @@ void TCamComPrimaryFocusList::XML_Serialize(TXMLPropertyFormatter& formatter) //
 
 
 
-void TCamComPrimaryFocusList::ModifyCameraData(TCamData& modified, TControlInput& input, bool bFirstTime) // FUNCTION: SHH 0x10472120 // STUB: SHH360 0x824cafa0
+void TCamComPrimaryFocusList::ModifyCameraData(TCamData& modified, TControlInput& input, bool bFirstTime) // FUNCTION: SHH 0x10472120 // FUNCTION: SHH360 0x824cafa0
 {	GCORE_PUSH_TIMER("CAMCOM_PRIMARYFOCUSLIST_MODIFYCAMERADATA");
 	TVector primary;
 	for (int i = 0, n = m_dFocusList.Length(); i < n; ++i)
@@ -231,7 +231,6 @@ void TCamComPrimaryFocusList::ModifyCameraData(TCamData& modified, TControlInput
 
 
 			if (!focus.IsActive()) { GCORE_POP_TIMER(); return; }
-
 			focus.GetBoundSphere(m_sphere);
 
 			primary = m_sphere.center;
@@ -248,7 +247,11 @@ void TCamComPrimaryFocusList::ModifyCameraData(TCamData& modified, TControlInput
 				float total = dist + focus.GetRadius();
 				if (total > m_sphere.radius)
 				{
+#ifdef _XBOX
+					delta *= 1.0f / dist;
+#else
 					delta /= dist;
+#endif
 					float newRadius = (m_sphere.radius + total) * 0.5f;
 					m_sphere.center += TVectorP(delta * (newRadius - m_sphere.radius));
 					m_sphere.radius = newRadius;
@@ -256,9 +259,6 @@ void TCamComPrimaryFocusList::ModifyCameraData(TCamData& modified, TControlInput
 			}
 		}
 	}
-
-
-
 	modified.m_foc = m_sphere.center; GCORE_POP_TIMER();
 }
 
@@ -520,7 +520,7 @@ void TCamComConstrainDistance::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dL
 {
     TCameraControlComponentBase::SlayEd_QueryDrawInfo(dList, pOwner);
 }
-void TCamComConstrainDistance::ModifyCameraData(TCamData& modified, TControlInput& input, bool bFirstTime) // FUNCTION: SHH 0x10473910 // STUB: SHH360 0x824c7098
+void TCamComConstrainDistance::ModifyCameraData(TCamData& modified, TControlInput& input, bool bFirstTime) // FUNCTION: SHH 0x10473910 // FUNCTION: SHH360 0x824c7098
 {
 	GCORE_PUSH_TIMER("CAMCOM_CONSTRAINDISTANCE_MODIFYCAMERADATA");
 	TVector v;
@@ -536,14 +536,14 @@ void TCamComConstrainDistance::ModifyCameraData(TCamData& modified, TControlInpu
 	float dist = v.Length();
 	if (dist > 0.0)
 	{
+#ifdef _XBOX
+		v *= 1.0f / dist;
+#else
 		v /= dist;
+#endif
 		dist = MClamp(dist, m_min, m_max);
 		modified.m_pos = modified.m_foc + v * dist;
 	}
-
-
-
-
 
 	GCORE_POP_TIMER();
 }
@@ -2145,17 +2145,17 @@ void TControlInput::Interpolate(TControlInput& to, float t) // FUNCTION: SHH 0x1
     m_fovZoom = TGO::InterpolateArbitrary(m_fovZoom, to.m_fovZoom, t);
 }
 
-void TControlInput::GetInput(float smooth) // FUNCTION: SHH 0x1047af70 // STUB: SHH360 0x824ca898
+void TControlInput::GetInput(float smooth) // FUNCTION: SHH 0x1047af70 // FUNCTION: SHH360 0x824ca898
 {
 	TControlInput input;
+#ifdef _XBOX
+	TGO::GetCameraManager()->GetCameraInput(m_bUsingMouse, input.m_moveInput, input.m_rotInput, input.m_fovZoom, false, !TGO::InTimeFreezeMode(), INPUT_STREAM_INVALID);
+#else
 	TGO::GetCameraManager()->GetCameraInput(m_bUsingMouse, input.m_moveInput, input.m_rotInput, input.m_fovZoom, false, !TGO::InTimeFreezeMode(), INPUT_STREAM_COUNT);
+#endif
 	MathRange(smooth, 0.001f, 1.0f); // Original quirk (R36): the clamp result is discarded.
 	Interpolate(input, smooth);
 }
-
-
-
-
 
 
 

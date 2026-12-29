@@ -161,19 +161,21 @@ INSTANCE_IMPLEMENT(IObject, IInstance) // FUNCTION: SHH 0x10339370 // FUNCTION: 
 
 
 
-IObject::IObject() // FUNCTION: SHH 0x103393f0 // STUB: SHH360 0x82406db0
+IObject::IObject() // FUNCTION: SHH 0x103393f0 // FUNCTION: SHH360 0x82406db0
 	: m_pClassSpawnedBy(0), m_bDisallowBlocking(true), m_pNavMeshBlocker(0), m_initialized(false), m_fTickDuringStreamedCinematic(false), m_WasTickingWhenDisabled(false), m_health(0.0f), m_DEBUG_TriggerFilter(0), m_pMatrixRelativeToParent(0), m_registeredWithObjectManager(false), m_fPlayingCinematic(false)
 {
 	m_fadeOpacity = 1.0f;
 #ifndef _XBOX
 	m_editorScale = 1.0f;
-#endif
 	m_sectorLocked = true;
+#endif
 	m_useTickVelocities = true;
 	m_pInitFailMessage = 0;
 	m_LogCount = 0;
 	m_WarningCount = 0;
-#ifndef _XBOX
+#ifdef _XBOX
+	m_sectorLocked = false;
+#else
 	unk15D = false;
 #endif
 	m_tickDisabled = false;
@@ -182,7 +184,11 @@ IObject::IObject() // FUNCTION: SHH 0x103393f0 // STUB: SHH360 0x82406db0
 	m_dontManageIfReferenced = false;
 	m_canDeleteIfStatic = false;
 	m_fTeleportedDuringCinematic = false;
+#ifdef _XBOX
+	m_nInputID = INPUT_STREAM_INVALID;
+#else
 	m_nInputID = 4;
+#endif
 	m_renderInSector = -1;
 	m_isDeathInitiated = false;
 	m_pParent = 0;
@@ -221,12 +227,6 @@ IObject::IObject() // FUNCTION: SHH 0x103393f0 // STUB: SHH360 0x82406db0
 	m_velocity.Zero();
 	m_pObjectTickData = 0;
 }
-
-
-
-
-
-
 
 
 
@@ -336,22 +336,22 @@ void IObject::Object_QueryList(TArray<IObject*>& aObjectList, bool bIncludeChild
 {
 	GetScriptDef()->Object_QueryList(aObjectList, bIncludeChildren);
 }
-
 void IObject::Object_QueryList(TArray<IObject*>& aObjectList, TTypeInfoPrim runTimeTypeID, bool bIncludeChildren) // FUNCTION: SHH 0x1033a290 // FUNCTION: SHH360 0x823fe888
 {
 	TScriptDef* pDef = TInstanceManager::FindScriptDef(runTimeTypeID);
 	if (!pDef)
-	{
 		return;
-	}
 	pDef->Object_QueryList(aObjectList, bIncludeChildren);
 }
-void IObject::Object_QueryList(TArray<IObject *>& aObjectList, TScriptDef* pDef, bool bIncludeChildren) // FUNCTION: SHH 0x1033a2e0 // STUB: SHH360 0x823fe8e8
+void IObject::Object_QueryList(TArray<IObject *>& aObjectList, TScriptDef* pDef, bool bIncludeChildren) // FUNCTION: SHH 0x1033a2e0 // FUNCTION: SHH360 0x823fe8e8
 {
+#ifdef _XBOX
 	ASSERT(pDef);
+#else
+	ASSERT(pDef);
+#endif
 	pDef->Object_QueryList(aObjectList, bIncludeChildren);
 }
-
 void IObject::SetManagerFlags(unsigned int newManagerFlags) // FUNCTION: SHH 0x1033a330 // FUNCTION: SHH360 0x823fe948
 {
 	managerFlags = newManagerFlags;
@@ -2233,11 +2233,7 @@ TMatrix4 IObject::Mtx_GetKeyframeWorld() const // FUNCTION: SHH 0x103404b0 // FU
 
 
 
-
-
-
-
-TMatrix4 IObject::Mtx_GetKeyframeWorld(float fTime) const // FUNCTION: SHH 0x10340730 // STUB: SHH360 0x82405200
+TMatrix4 IObject::Mtx_GetKeyframeWorld(float fTime) const // FUNCTION: SHH 0x10340730 // FUNCTION: SHH360 0x82405200
 {
 	if (m_pCinematics)
 	{
@@ -2245,8 +2241,12 @@ TMatrix4 IObject::Mtx_GetKeyframeWorld(float fTime) const // FUNCTION: SHH 0x103
 			return m_pCinematics->Mtx_GetInitial() * Mtx_GetKeyframeHierarchyRelative(fTime, 0);
 		else
 		{
+#ifdef _XBOX
+			return Mtx_GetKeyframeLocal(fTime, 0) * m_pCinematics->Mtx_GetInitial() * Mtx_GetKeyframeHierarchyRelative(fTime, 0);
+#else
 			TMatrix4 world = Mtx_GetKeyframeLocal(fTime, 0) * m_pCinematics->Mtx_GetInitial();
 			return world * Mtx_GetKeyframeHierarchyRelative(fTime, 0);
+#endif
 		}
 	}
 	return m_matrix * Mtx_GetKeyframeHierarchyRelative(fTime, 0);
@@ -2385,9 +2385,9 @@ TMatrix4 IObject::Mtx_GetKeyframeHierarchyRelative(TCinematic* pCinematic) const
 		else
 			matrix.Identity();
 	}
-
 	return matrix;
-}TMatrix4 IObject::Mtx_GetKeyframeHierarchyRelative(float fTime, TCinematic* pCinematic) const // FUNCTION: SHH 0x10340dc0 // STUB: SHH360 0x82403210
+}
+TMatrix4 IObject::Mtx_GetKeyframeHierarchyRelative(float fTime, TCinematic* pCinematic) const // FUNCTION: SHH 0x10340dc0 // FUNCTION: SHH360 0x82403210
 {
 	TMatrix4 tmReturn;
 
@@ -2411,13 +2411,13 @@ TMatrix4 IObject::Mtx_GetKeyframeHierarchyRelative(TCinematic* pCinematic) const
 
 
 
-
-
-
-
-
 		TMatrix4x4Methods::BuildInverse(TMatrix4x4(Mtx_GetWorld()), tm);
+#ifdef _XBOX
+		TMatrix4x4 world(Mtx_GetWorld());
+		tmReturn = tm * world;
+#else
 		tmReturn = tm * TMatrix4x4(Mtx_GetWorld());
+#endif
 	}
 
 	return tmReturn;
@@ -2689,7 +2689,7 @@ void IObject::Attachment_Release(TGMAttachment* pAttachment) // FUNCTION: SHH 0x
 	delete pAttachment;
 }
 
-void IObject::Mtx_SetWorld(const TMatrix4& _input, bool bUpdateRigidBodies) // FUNCTION: SHH 0x10342350 // STUB: SHH360 0x824054d0
+void IObject::Mtx_SetWorld(const TMatrix4& _input, bool bUpdateRigidBodies) // FUNCTION: SHH 0x10342350 // FUNCTION: SHH360 0x824054d0
 {
 
 
@@ -2703,11 +2703,11 @@ void IObject::Mtx_SetWorld(const TMatrix4& _input, bool bUpdateRigidBodies) // F
 
 
 
-
-
-
+#ifdef _XBOX
 	ASSERTMSG(_input.ValidNumbers(), TErrorString("Mtx_SetWorld on object of type %s, id 0x%08x [<%.2f %.2f %.2f> <%.2f %.2f %.2f> <%.2f %.2f %.2f> <%.2f %.2f %.2f>]", GetScriptName(), id, _input.rx.x, _input.rx.y, _input.rx.z, _input.ry.x, _input.ry.y, _input.ry.z, _input.rz.x, _input.rz.y, _input.rz.z, _input.rl.x, _input.rl.y, _input.rl.z));
-
+#else
+	ASSERTMSG(_input.ValidNumbers(), TErrorString("Mtx_SetWorld on object of type %s, id 0x%08x [<%.2f %.2f %.2f> <%.2f %.2f %.2f> <%.2f %.2f %.2f> <%.2f %.2f %.2f>]", GetScriptName(), id, _input.rx.x, _input.rx.y, _input.rx.z, _input.ry.x, _input.ry.y, _input.ry.z, _input.rz.x, _input.rz.y, _input.rz.z, _input.rl.x, _input.rl.y, _input.rl.z));
+#endif
 
 
 
@@ -2737,10 +2737,11 @@ void IObject::Mtx_SetWorld(const TMatrix4& _input, bool bUpdateRigidBodies) // F
 
 	bool bPositionChanged = m_matrix.rl != input.rl;
 
-
-
-
+#ifdef _XBOX
+	if (bPositionChanged && !m_sectorLocked)
+#else
 	if (!TGO::RunningEditor() && bPositionChanged)
+#endif
 	{
 #ifndef _XBOX
 		if (unk15D)
@@ -2752,7 +2753,6 @@ void IObject::Mtx_SetWorld(const TMatrix4& _input, bool bUpdateRigidBodies) // F
 		if (gGame)
 			gGame->m_pManagerObject->AddToDirtySectorList(this);
 	}
-
 
 
 	m_matrix = input;

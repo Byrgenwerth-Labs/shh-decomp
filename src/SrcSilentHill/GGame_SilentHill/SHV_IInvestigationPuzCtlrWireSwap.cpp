@@ -24,21 +24,21 @@
 #include "../../Slayer/Engine/eGraphics/VisualHints/RndVisualHint_Texture.h"
 // flags: /D RND_EXTERNAL
 
-void IInvestigationPuzzle_WireSwap::PuzzleStateMachineMessage(TPuzzleStateMachineMessage* pMessage) // FUNCTION: SHH 0x10e8c020 // STUB: SHH360 0x82b79e58
+void IInvestigationPuzzle_WireSwap::PuzzleStateMachineMessage(TPuzzleStateMachineMessage* pMessage) // FUNCTION: SHH 0x10e8c020 // FUNCTION: SHH360 0x82b79e58
 {
 	TPuzzleWireSwapActionMessage* pActionMessage = rtti_cast<TPuzzleWireSwapActionMessage>(pMessage);
 	if (pActionMessage)
 	{
 		pActionMessage->m_bStartActionDelay = true;
 
-
 		if (!m_startLocation.IsValidLocation() && pActionMessage->m_location.IsValidLocation())
 		{
-
-
+#ifdef _XBOX
 			ASSERT(pActionMessage->m_location.GetYCoord() == 0);
+#else
+			ASSERT(pActionMessage->m_location.GetYCoord() == 0);
+#endif
 			Log(TString("Starting Move - State (%d)", m_eMoveState));
-
 			StartMove(pActionMessage->m_location);
 		}
 		else
@@ -328,8 +328,9 @@ bool IInvestigationPuzzle_WireSwap::Swap(const TXML2DGridLocation& from, const T
 
 
 
-bool IInvestigationPuzzle_WireSwap::Move(const TXML2DGridLocation& to) // FUNCTION: SHH 0x10e8e250 // STUB: SHH360 0x82b6bb20
+bool IInvestigationPuzzle_WireSwap::Move(const TXML2DGridLocation& to) // FUNCTION: SHH 0x10e8e250 // FUNCTION: SHH360 0x82b6bb20
 {
+#ifndef _XBOX
 	if ((!static_cast<unsigned char>(IStandard->base.pIF->pDynamicParams->inputstream) || static_cast<IMouseCursor*>(IMouseCursor::GetSingleton())->IsCursorEnabled()) && m_eMoveState == MOVE_STATE_WAITING_FOR_MOVE)
 	{
 		IInvestigationFocusPoint* pFP = m_pInvestigation->GetActiveFocusPoint();
@@ -341,8 +342,7 @@ bool IInvestigationPuzzle_WireSwap::Move(const TXML2DGridLocation& to) // FUNCTI
 			Swap(m_startLocation, location);
 		}
 	}
-
-
+#endif
 
 	m_eMoveState = MOVE_STATE_FADING_OUT_ALREADY_ATTACHED;
 	return true;
@@ -469,16 +469,19 @@ bool IInvestigationPuzzle_WireSwap::DoesThisInputCauseAction(TInvestigationInput
 	return false;
 }
 
-void IInvestigationPuzzle_WireSwap::ActionStart() // FUNCTION: SHH 0x10e8e720 // STUB: SHH360 0x82b7a000
+void IInvestigationPuzzle_WireSwap::ActionStart() // FUNCTION: SHH 0x10e8e720 // FUNCTION: SHH360 0x82b7a000
 {
 	switch (m_LastInput)
 	{
 	case INPUT_LSTICK_LT: case INPUT_LSTICK_RT: case INPUT_LDPAD_LT: case INPUT_LDPAD_RT: case INPUT_RSTICK_LT: case INPUT_RSTICK_RT:
+#ifndef _XBOX
 		if (static_cast<unsigned char>(IStandard->base.pIF->pDynamicParams->inputstream) && !static_cast<IMouseCursor*>(IMouseCursor::GetSingleton())->IsCursorEnabled())
+#endif
 			SelectNextConnector();
 		break;
 	case INPUT_ACTION:
 	{
+#ifndef _XBOX
 		if ((!static_cast<unsigned char>(IStandard->base.pIF->pDynamicParams->inputstream) || static_cast<IMouseCursor*>(IMouseCursor::GetSingleton())->IsCursorEnabled()) && m_eMoveState == MOVE_STATE_WAITING)
 		{
 			float x, y;
@@ -499,9 +502,12 @@ void IInvestigationPuzzle_WireSwap::ActionStart() // FUNCTION: SHH 0x10e8e720 //
 				break;
 			}
 		}
+#endif
 		IInvestigationFocusPoint* pFP = m_pInvestigation->GetActiveFocusPoint();
 		TXML2DGridLocation currentFPlocation = pFP->GetState()->GetLocation();
+#ifndef _XBOX
 		if ((static_cast<unsigned char>(IStandard->base.pIF->pDynamicParams->inputstream) && !static_cast<IMouseCursor*>(IMouseCursor::GetSingleton())->IsCursorEnabled()) || IsCursorInBounds(pFP))
+#endif
 		{
 			switch (m_eMoveState)
 			{
@@ -585,13 +591,7 @@ void IInvestigationPuzzle_WireSwap::SelectNextConnector() // FUNCTION: SHH 0x10e
 
 
 
-
-
-
-
-
-
-void IInvestigationPuzzle_WireSwap::SwitchToUpperConnectors() // FUNCTION: SHH 0x10e8ed40 // STUB: SHH360 0x82b72858
+void IInvestigationPuzzle_WireSwap::SwitchToUpperConnectors() // FUNCTION: SHH 0x10e8ed40 // FUNCTION: SHH360 0x82b72858
 {
 	IInvestigationFocusPoint* pFP = m_pInvestigation->GetActiveFocusPoint();
 	if (!pFP)
@@ -610,6 +610,9 @@ void IInvestigationPuzzle_WireSwap::SwitchToUpperConnectors() // FUNCTION: SHH 0
 
 	if (GetPuzzleControllerData()->m_nSwitchState == TXMLWireSwapPuzzleControllerData::SWITCH_ON || GetPuzzleControllerData()->m_nSwitchState == TXMLWireSwapPuzzleControllerData::SWITCH_TURN_ON)
 	{
+#ifdef _XBOX
+		Log(TString("Flipping switch off"));
+#endif
 		GetPuzzleControllerData()->m_nSwitchState = TXMLWireSwapPuzzleControllerData::SWITCH_TURN_OFF;
 		GetPuzzleControllerData()->HighlightLights();
 		GetPuzzleControllerData()->HighlightSwitch(10.0f, false);
@@ -632,9 +635,6 @@ void IInvestigationPuzzle_WireSwap::SwitchToUpperConnectors() // FUNCTION: SHH 0
 
 	m_startLocation.SetInvalidLocation();
 }
-
-
-
 
 
 

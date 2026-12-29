@@ -275,11 +275,7 @@ static void NavFaceObjOverlapCallback(TAIAStarNodeNavMeshFace* pFaceNode, void* 
 
 
 
-
-
-
-
-TNavMeshOccupier::TNavMeshOccupier() : // FUNCTION: SHH 0x1032ca40 // STUB: SHH360 0x823f8128
+TNavMeshOccupier::TNavMeshOccupier() : // FUNCTION: SHH 0x1032ca40 // FUNCTION: SHH360 0x823f8128
 	m_bNMUpdateOnce(false),
 	m_bNMUpdateEveryTick(false),
 	m_bManagedTick(false),
@@ -289,7 +285,11 @@ TNavMeshOccupier::TNavMeshOccupier() : // FUNCTION: SHH 0x1032ca40 // STUB: SHH3
 	m_NavFaceSearch(),
 	m_AStarCallback_FaceBlocked(&m_NavFaceSearch),
 	m_AStarCallback_AABBOverlap(&m_NavFaceSearch),
+#ifdef _XBOX
+	m_TickTimerUnBlock(s_nUnblockTimerOffset == 30u ? (s_nUnblockTimerOffset = 0) : ++s_nUnblockTimerOffset),
+#else
 	m_TickTimerUnBlock(s_nUnblockTimerOffset == 30 ? (s_nUnblockTimerOffset = 0) : ++s_nUnblockTimerOffset),
+#endif
 	m_TickTimerReTest(-1),
 	m_bDoUnBlocking(false),
 	m_bForceUpdateIfMoving(false),

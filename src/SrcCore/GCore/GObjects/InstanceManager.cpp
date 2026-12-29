@@ -90,7 +90,7 @@ unsigned char* TInstanceManager::GetInstanceData(IInstance* pInstance, int& nSiz
 	return pReturn;
 }
 
-bool TInstanceManager::SetInstanceData(IInstance* pInstance, unsigned char* pData, int nSize) // FUNCTION: SHH 0x10310c60 // STUB: SHH360 0x823d7df0
+bool TInstanceManager::SetInstanceData(IInstance* pInstance, unsigned char* pData, int nSize) // FUNCTION: SHH 0x10310c60 // FUNCTION: SHH360 0x823d7df0
 {
 
 
@@ -100,10 +100,10 @@ bool TInstanceManager::SetInstanceData(IInstance* pInstance, unsigned char* pDat
 	if (!StdFile::GetError(fileHandle))
 	{
 		TArchiveReadFile aArchive(fileHandle, false);
-
-
+#ifdef _XBOX
+		aArchive.SetRequiresEndianSwap(true);
+#endif
 		pInstance->Serialize(aArchive);
-
 
 		bSuccess = true;
 		StdFile::MemoryFileClose(fileHandle);
@@ -131,7 +131,7 @@ unsigned char* TInstanceManager::GetInstanceDataForTransmission(IInstance* pInst
 	return pReturn;
 }
 
-IInstance* TInstanceManager::CreateInstanceFromTransmissionData(unsigned char* pData, int nSize) // FUNCTION: SHH 0x10310de0 // STUB: SHH360 0x823d7f38
+IInstance* TInstanceManager::CreateInstanceFromTransmissionData(unsigned char* pData, int nSize) // FUNCTION: SHH 0x10310de0 // FUNCTION: SHH360 0x823d7f38
 {
 
 
@@ -141,10 +141,10 @@ IInstance* TInstanceManager::CreateInstanceFromTransmissionData(unsigned char* p
 	if (!StdFile::GetError(fileHandle))
 	{
 
-
-
-
 		TArchiveReadFile aArchive(fileHandle, false);
+#ifdef _XBOX
+		aArchive.SetRequiresEndianSwap(true);
+#endif
 
 		aArchive << pNewInst;
 		StdFile::MemoryFileClose(fileHandle);
@@ -528,7 +528,7 @@ TProperty* TInstanceManager::ShareProperty(TProperty* pProperty, bool& bShared) 
 
 
 
-TScriptDef::TScriptDef(const char* pszScript, const char* pszScriptParent, unsigned int nScriptSize, int isMultiplayerInstance) // FUNCTION: SHH 0x10311ce0 // STUB: SHH360 0x823e8550
+TScriptDef::TScriptDef(const char* pszScript, const char* pszScriptParent, unsigned int nScriptSize, int isMultiplayerInstance) // FUNCTION: SHH 0x10311ce0 // FUNCTION: SHH360 0x823e8550
 {
 	ASSERT(StrLen(pszScript) < sizeof(m_szScript));
 	StrCpy(m_szScript, pszScript);
@@ -553,13 +553,13 @@ TScriptDef::TScriptDef(const char* pszScript, const char* pszScriptParent, unsig
 	m_pScriptDefChild = 0;
 	m_isMultiplayerInstance = isMultiplayerInstance;
 	m_pInstanceDefault = 0;
+#ifdef _XBOX
+	m_pObjectFirst = 0;
+	m_pObjectLast = 0;
+#endif
 	m_bMayContainPropertyInstances = false;
 	m_bIsPersistent = false;
 }
-
-
-
-
 
 
 

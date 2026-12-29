@@ -3150,7 +3150,7 @@ void ICharacter::DumpCapsules() // FUNCTION: SHH 0x1051f860 // FUNCTION: SHH360 
 		TGO::Object_Delete(pCapsules);
 	pCapsules = 0;
 }
-void ICharacter::ToggleInputStreamId() // FUNCTION: SHH 0x1051f8a0 // STUB: SHH360 0x82537988
+void ICharacter::ToggleInputStreamId() // FUNCTION: SHH 0x1051f8a0 // FUNCTION: SHH360 0x82537988
 {
 #ifdef _XBOX
 	if (QueryInputStreamId() == INPUT_STREAM_INVALID)
@@ -3292,20 +3292,20 @@ IPickup* ICharacter::LoadInventoryItem(TTypeInfoPrim inventoryID, unsigned int s
 	}
 	if (pPickup->ExceedsMaximum(this)) { IPickup* pOther = Inventory()->Find(pPickup->GetTypeInfo()); if (pOther) { if (state == 2) Inventory()->Equip(pOther, false, false); TGO::Object_Delete(pPickup); return NULL; } }
 	pPickup->SetDroppable(bDrop); switch (state) { case 2: Inventory()->Equip(pPickup, false, false); break; case 0: Inventory()->Pack(pPickup); break; case 1: Inventory()->Wear(pPickup, false); break; } return pPickup; }
-void ICharacter::SetInputStreamId(int id) // FUNCTION: SHH 0x10520070 // STUB: SHH360 0x82531068
+void ICharacter::SetInputStreamId(int id) // FUNCTION: SHH 0x10520070 // FUNCTION: SHH360 0x82531068
 {
 	inputId = id;
+#ifdef _XBOX
+	static_cast<TCommandManager*>(TCommandManager::GetSingleton())->BindToStream(this, INPUT_STREAM(id));
+#else
 	static_cast<TCommandManager*>(TCommandManager::GetSingleton())->BindToStream(this, id);
+#endif
 }
-
-
 void ICharacter::InitInLevel() // FUNCTION: SHH 0x105200a0 // FUNCTION: SHH360 0x8254bb28
 {
 	if (Disabled())
 		return;
-
 	physics::SetAllocationMark(6);
-
 	if (GetAI())
 		GetAI()->InitInLevel();
 
@@ -3949,7 +3949,7 @@ void ICharacter::Event_Die(TEventParams_Die& params) // FUNCTION: SHH 0x10521f30
 	if (TGO::GetPlayer() == this && !TGO::GodMode())
 		DieAsPlayer(params);
 }
-void ICharacter::Event_Delete() // FUNCTION: SHH 0x10522020 // STUB: SHH360 0x82531160
+void ICharacter::Event_Delete() // FUNCTION: SHH 0x10522020 // FUNCTION: SHH360 0x82531160
 {
 
 	TAITools::HandleDeadAI(GetAI(), false);
@@ -3964,11 +3964,11 @@ void ICharacter::Event_Delete() // FUNCTION: SHH 0x10522020 // STUB: SHH360 0x82
 
 
 
-
-
-
-
+#ifdef _XBOX
+	static_cast<TCommandManager*>(TCommandManager::GetSingleton())->BindToStream(this, INPUT_STREAM_INVALID);
+#else
 	static_cast<TCommandManager*>(TCommandManager::GetSingleton())->BindToStream(this, 4);
+#endif
 
 	IObject::Event_Delete();
 }

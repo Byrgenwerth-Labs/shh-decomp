@@ -410,6 +410,9 @@ public:
 	const TCommandState& GetCommandStateDirect(unsigned char stream, unsigned char command, bool fBuffered, unsigned int ulBackTicks); // commandmanager.cpp:1472
 	void AddBinding(unsigned char stream, unsigned char command, unsigned char device, unsigned char bDevID, unsigned char object, unsigned char bBinding, float rMinRange, float rMaxRange, float rScaler); // commandmanager.cpp:534
 	void SetBinding(unsigned char stream, unsigned char command, unsigned char device, unsigned char bDevID, unsigned char object, unsigned char bBinding, float rMinRange, float rMaxRange, float rScaler); // commandmanager.cpp:478
+#ifdef _XBOX
+	void BindToStream(ICharacter* pPlayer, INPUT_STREAM stream);
+#endif
 	void BindToStream(ICharacter* pPlayer, unsigned char stream); // commandmanager.cpp:1085
 	void BindToStream(IObject* pChar, unsigned char stream); // commandmanager.cpp:1119
 	bool GetStreamDeviceInfo(unsigned char stream, unsigned char* pDevice, unsigned char* pbDevID); // commandmanager.cpp:2067

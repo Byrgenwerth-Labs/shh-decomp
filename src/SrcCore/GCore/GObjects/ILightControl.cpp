@@ -31,15 +31,15 @@ const char* g_LightControlString[2] = { "Light Control", "Light Projector Exclus
 
 
 
-TResource<TRndWorld> GetRndWorld() // FUNCTION: SHH 0x1029efa0 // STUB: SHH360 0x82382410
+TResource<TRndWorld> GetRndWorld() // FUNCTION: SHH 0x1029efa0 // FUNCTION: SHH360 0x82382410
 {
+#ifndef _XBOX
 	if (TGO::RunningEditor())
 		return TRndWorld::GetWorld();
+#endif
 
 	return TRndWorld::GetWorld(); // NOTE: both PC branches use the renderer's world.
 }
-
-
 
 
 
@@ -151,7 +151,7 @@ void ILightControl::LinkSectors() // FUNCTION: SHH 0x1029f450 // FUNCTION: SHH36
 
 
 
-void ILightControl::LinkSectors(TControlledLight& light, IObject* pCaller) // FUNCTION: SHH 0x1029f4b0 // STUB: SHH360 0x82383d28
+void ILightControl::LinkSectors(TControlledLight& light, IObject* pCaller) // FUNCTION: SHH 0x1029f4b0 // FUNCTION: SHH360 0x82383d28
 {
 	TResource<TRndWorld> World = GetRndWorld();
 	if (!World.IsPtrValid())
@@ -270,7 +270,7 @@ void ILightControl::LinkResources(TControlledLight& light, IObject* pCaller, boo
 
 
 
-void ILightControl::ProcessLightExclusion() // FUNCTION: SHH 0x1029fdd0 // STUB: SHH360 0x82387670
+void ILightControl::ProcessLightExclusion() // FUNCTION: SHH 0x1029fdd0 // FUNCTION: SHH360 0x82387670
 {
 	TResource<TRndWorld> World = GetRndWorld();
 	if (!World.IsPtrValid())
@@ -365,7 +365,7 @@ void ILightControl::ProcessLightExclusion() // FUNCTION: SHH 0x1029fdd0 // STUB:
 
 
 
-TRndMeshStatic* ILightControl::GetMesh(const TString& MeshName) // FUNCTION: SHH 0x102a06c0 // STUB: SHH360 0x823842e8
+TRndMeshStatic* ILightControl::GetMesh(const TString& MeshName) // FUNCTION: SHH 0x102a06c0 // FUNCTION: SHH360 0x823842e8
 {
 	char* pName = StrChr(*MeshName, ':');
 	TResource<TRndWorld> World = GetRndWorld();
@@ -444,7 +444,7 @@ TRndLight* ILightControl::GetLight(const TIDString& LightName, TRndSector* pSect
 
 
 
-TRndLight* ILightControl::GetLight(const TString& LightName) // FUNCTION: SHH 0x102a0a00 // STUB: SHH360 0x82383388
+TRndLight* ILightControl::GetLight(const TString& LightName) // FUNCTION: SHH 0x102a0a00 // FUNCTION: SHH360 0x82383388
 {
 	TRndLight* pResult = 0;
 	char* pColon = StrChr(*LightName, ':');

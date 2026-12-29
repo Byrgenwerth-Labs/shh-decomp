@@ -1473,13 +1473,13 @@ INSTANCE_IMPLEMENT(ICharacterSpawnLocation, IEntity) // FUNCTION: SHH 0x10266f40
 
 
 
-ICharacterSpawnLocation::ICharacterSpawnLocation() // FUNCTION: SHH 0x10266fc0 // STUB: SHH360 0x8235dc20
+ICharacterSpawnLocation::ICharacterSpawnLocation() // FUNCTION: SHH 0x10266fc0 // FUNCTION: SHH360 0x8235dc20
 {
 	m_manager = static_cast<ICharacterManager*>(0);
+#ifndef _XBOX
 	m_sectorLocked = false;
+#endif
 }
-
-
 
 
 
@@ -1489,17 +1489,17 @@ ICharacterSpawnLocation::~ICharacterSpawnLocation() // FUNCTION: SHH 0x10267080 
 }
 
 
-
-bool ICharacterSpawnLocation::Init() // FUNCTION: SHH 0x102670e0 // STUB: SHH360 0x82352020
+bool ICharacterSpawnLocation::Init() // FUNCTION: SHH 0x102670e0 // FUNCTION: SHH360 0x82352020
 {
-
-
-
-
+#ifdef _XBOX
 	ASSERTMSG(NULL, TString("A ICharacterSpawnLocation is attempting to initialize. This should have been stripped at export. See Gary."));
+#else
+	ASSERTMSG(NULL,
+		TString("A ICharacterSpawnLocation is attempting to initialize. "
+			"This should have been stripped at export. See Gary."));
+#endif
 	return false;
 }
-
 void ICharacterSpawnLocation::Prop_Serialize() // FUNCTION: SHH 0x102671b0 // FUNCTION: SHH360 0x82365558
 {
 	TScriptDef* pScriptDef = GetClassScriptDef();
@@ -3181,7 +3181,7 @@ template TReceiveTriggerEvent* placement_new<TReceiveTriggerEvent, TReceiveTrigg
 template IInstance* TScriptDefTemplate<ICharacterSpawnLocation>::CreateInstance();
 // FUNCTION: SHH 0x1027fb50 ?GetTypeInfo@?$TScriptDefTemplate@UICharacterSpawnLocation@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82354820
 template TTypeInfoPrim TScriptDefTemplate<ICharacterSpawnLocation>::GetTypeInfo();
-// FUNCTION: SHH 0x1027fb80 ?CreateDefaultInstance@?$TScriptDefTemplate@UICharacterSpawnLocation@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x8235e548
+// FUNCTION: SHH 0x1027fb80 ?CreateDefaultInstance@?$TScriptDefTemplate@UICharacterSpawnLocation@@@@MAEPAUIInstance@@XZ // FUNCTION: SHH360 0x8235e548
 template IInstance* TScriptDefTemplate<ICharacterSpawnLocation>::CreateDefaultInstance();
 // FUNCTION: SHH 0x1027fd20 ??_G?$TScriptDefTemplate@UICharacterSpawnLocation@@@@UAEPAXI@Z // FUNCTION: SHH360 0x823523c0
 // FUNCTION: SHH 0x1027fd70 ?CreateInstance@?$TScriptDefTemplate@UICharacterManager@@@@UAEPAUIInstance@@XZ // FUNCTION: SHH360 0x823522e8

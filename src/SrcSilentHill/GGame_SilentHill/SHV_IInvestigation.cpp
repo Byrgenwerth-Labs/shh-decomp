@@ -185,7 +185,7 @@ void IInvestigation::RemoveActiveInvestigation(IInvestigation* pInvestigation) /
 	s_m_dActiveInvestigations.Remove(pInvestigation);
 }
 
-IInvestigation::IInvestigation() // FUNCTION: SHH 0x10e51e00 // STUB: SHH360 0x82b4b700
+IInvestigation::IInvestigation() // FUNCTION: SHH 0x10e51e00 // FUNCTION: SHH360 0x82b4b700
 	: m_eState(INVESTIGATION_STATE_OFF)
 	, m_bInterrupted(false)
 	, m_highlightedAction(IInvestigationFocusPoint::TYPE_NONE)
@@ -195,7 +195,9 @@ IInvestigation::IInvestigation() // FUNCTION: SHH 0x10e51e00 // STUB: SHH360 0x8
 	, m_input(INPUT_NONE)
 	, m_idsInvitationMsg(TIDStringLiteral("IDS_INVESTIGATION_INVITE"))
 	, m_fFocusAngleCOS(0.0f)
+#ifndef _XBOX
 	, m_bPrevFlashlightState(false)
+#endif
 	, m_bFlashlightStateSaved(false)
 	, m_fSelectionLockoutTimer(0.0f)
 	, m_FocusPointSelectionMode(FP_SELECTION_MODE_LOOK)
@@ -210,7 +212,9 @@ IInvestigation::IInvestigation() // FUNCTION: SHH 0x10e51e00 // STUB: SHH360 0x8
 	, m_nLightBrightness(0)
 	, m_nAcceptanceAngle(60)
 	, m_PuzzleController(0)
+#ifndef _XBOX
 	, m_nCountDown(0)
+#endif
 	, m_pItemQueuedForFP(0)
 	, m_pRigMesh(0)
 {
@@ -265,9 +269,7 @@ bool IInvestigation::UseItemExternally(IWeapon* pItem) // FUNCTION: SHH 0x10e522
 	if (pInvestigation)
 	{
 		if (!pInvestigation->IsInvitingToFocusPoint())
-		{
 			return pInvestigation->UseItemOnAllFP(pItem);
-		}
 		else
 		{
 			if (pInvestigation->GetActiveFocusPoint()->GetAction() != IInvestigationFocusPoint::TYPE_PLACE)
@@ -280,22 +282,21 @@ bool IInvestigation::UseItemExternally(IWeapon* pItem) // FUNCTION: SHH 0x10e522
 	}
 	return false;
 }
-
-
-
-
-
-
-
-
-
-bool IInvestigation::PlaceItem(IWeapon* pItem) // FUNCTION: SHH 0x10e52810 // STUB: SHH360 0x82b48818
+bool IInvestigation::PlaceItem(IWeapon* pItem) // FUNCTION: SHH 0x10e52810 // FUNCTION: SHH360 0x82b48818
 {
+#ifdef _XBOX // Keep the assertion on its recorded line in each build.
 	IInvestigation* pInvestigation = GetActiveInvestigation();
 	if (pInvestigation && !pInvestigation->m_pItemQueuedForFP)
 	{
 		IInvestigationFocusPoint* pFP = pInvestigation->GetActiveFocusPoint();
 		ASSERT(pFP);
+#else
+	IInvestigation* pInvestigation = GetActiveInvestigation();
+	if (pInvestigation && !pInvestigation->m_pItemQueuedForFP)
+	{
+		IInvestigationFocusPoint* pFP = pInvestigation->GetActiveFocusPoint();
+		ASSERT(pFP);
+#endif
 		if (CanUseItemNow() && pInvestigation->CharWithinAcceptableAngle())
 		{
 			IInvestigationFocusState_Place* pPlaceState = static_cast<IInvestigationFocusState_Place*>(pFP->GetState());
@@ -316,7 +317,6 @@ bool IInvestigation::PlaceItem(IWeapon* pItem) // FUNCTION: SHH 0x10e52810 // ST
 	}
 	return false;
 }
-
 bool IInvestigation::UseItem(IWeapon* pItem) // FUNCTION: SHH 0x10e526a0 // FUNCTION: SHH360 0x82b4e2c0
 {
 	IInvestigation* pInvestigation = GetActiveInvestigation();
@@ -390,14 +390,7 @@ bool IInvestigation::UseItem(IWeapon* pItem) // FUNCTION: SHH 0x10e526a0 // FUNC
 
 
 
-
-
-
-
-
-
-
-void IInvestigation::Prop_Serialize() // FUNCTION: SHH 0x10e52ee0 // STUB: SHH360 0x82b4f4d0
+void IInvestigation::Prop_Serialize() // FUNCTION: SHH 0x10e52ee0 // FUNCTION: SHH360 0x82b4f4d0
 {
 	ITriggerBound::Prop_Serialize();
 	TScriptDef* pDef = GetClassScriptDef();
@@ -426,7 +419,15 @@ void IInvestigation::Prop_Serialize() // FUNCTION: SHH 0x10e52ee0 // STUB: SHH36
 	pProp = pDef->Prop_AddMesh("Setup Rig", m_RiggingMeshSpec.m_file.GetPath(), m_RiggingMeshSpec, 0);
 	pProp->nSlayEdPropType = 2;
 	pProp->SetHelpText("Alignment Rigging for setup");
+#ifdef _XBOX // The two builds record different source lines for the property.
 	pProp = pDef->Prop_AddGrpList_("Animations", m_dSequences, 256, 0, __FILE__, __LINE__);
+#else
+	pProp = pDef->Prop_AddGrpList_("Animations",
+		m_dSequences,
+		256,
+		0,
+		__FILE__, __LINE__);
+#endif
 	pProp->SetHelpText("Add each animation sequences that you want to use for this investigation");
 	pProp = pDef->Prop_AddInstPtr("Puzzle Controller", m_PuzzleController, 0);
 	pProp->SetHelpText("Puzzle Controller if there are any focus points that are for a puzzle.");
@@ -435,21 +436,17 @@ void IInvestigation::Prop_Serialize() // FUNCTION: SHH 0x10e52ee0 // STUB: SHH36
 	m_NoTriggerWhenOccupied = false;
 	m_untriggerUponExit = true;
 }
-
-
 void IInvestigation::HasBeenUnTriggered() // FUNCTION: SHH 0x10e53900 // FUNCTION: SHH360 0x82b4a750
 {
 	RemoveActiveInvestigation(this);
 	Character_ClearInvestigationBound();
 	RemoveInvitation();
 	m_lastHighlightedAction = IInvestigationFocusPoint::TYPE_NONE;
-
 	if (m_eState != INVESTIGATION_STATE_EXIT)
 	{
 		RestoreCamera();
 		StopFlashlight();
 	}
-
 	m_eState = INVESTIGATION_STATE_OFF;
 	DeactivateTick();
 	Character_EndTween();
@@ -487,37 +484,40 @@ bool IInvestigation::UpdateActiveFPAction() // FUNCTION: SHH 0x10e557a0 // FUNCT
 	return m_highlightedAction != eSavedLastAction;
 }
 
-void IInvestigation::PlayerInput_Action() // FUNCTION: SHH 0x10e55aa0 // STUB: SHH360 0x82b46a50
+void IInvestigation::PlayerInput_Action() // FUNCTION: SHH 0x10e55aa0 // FUNCTION: SHH360 0x82b46a50
 {
 	if (m_pItemQueuedForFP)
 		return;
+#ifndef _XBOX
 	if (m_fSelectionLockoutTimer > 0.0f)
 		return;
-
+#endif
 	m_input = INPUT_ACTION;
 	if (GetActiveFocusPoint() && m_eState == INVESTIGATION_STATE_WAIT_FOR_ACTION)
 		GetActiveFocusPoint()->PlayerInput(m_input);
 }
 
-void IInvestigation::PlayerInput_Action2() // FUNCTION: SHH 0x10e55b20 // STUB: SHH360 0x82b46a90
+void IInvestigation::PlayerInput_Action2() // FUNCTION: SHH 0x10e55b20 // FUNCTION: SHH360 0x82b46a90
 {
 	if (m_pItemQueuedForFP)
 		return;
+#ifndef _XBOX
 	if (m_fSelectionLockoutTimer > 0.0f)
 		return;
-
+#endif
 	m_input = INPUT_ACTION2;
 	if (GetActiveFocusPoint() && m_eState == INVESTIGATION_STATE_WAIT_FOR_ACTION)
 		GetActiveFocusPoint()->PlayerInput(m_input);
 }
 
-void IInvestigation::PlayerInput_Back() // FUNCTION: SHH 0x10e55ba0 // STUB: SHH360 0x82b46ad0
+void IInvestigation::PlayerInput_Back() // FUNCTION: SHH 0x10e55ba0 // FUNCTION: SHH360 0x82b46ad0
 {
 	if (m_pItemQueuedForFP)
 		return;
+#ifndef _XBOX
 	if (m_fSelectionLockoutTimer > 0.0f)
 		return;
-
+#endif
 	m_input = INPUT_BACK;
 	if (GetActiveFocusPoint() && m_eState == INVESTIGATION_STATE_WAIT_FOR_ACTION)
 		GetActiveFocusPoint()->PlayerInput(m_input);
@@ -738,6 +738,7 @@ void IInvestigation::Tick(const TGTickParams& params) // FUNCTION: SHH 0x10e5397
 		Ghost();
 		m_eState = INVESTIGATION_STATE_EXIT;
 	}
+#ifndef _XBOX
 	else if (CurrentlyActive() && TGO::GetPlayer()->IsDeathInitiated())
 	{
 		DisableAllFocusPoints();
@@ -750,6 +751,7 @@ void IInvestigation::Tick(const TGTickParams& params) // FUNCTION: SHH 0x10e5397
 		Ghost();
 		m_eState = INVESTIGATION_STATE_EXIT;
 	}
+#endif
 
 	if (m_fSelectionLockoutTimer > 0.0f)
 		m_fSelectionLockoutTimer -= params.elapsed;
@@ -1654,11 +1656,12 @@ static const unsigned char COMMAND_MOUSE_RIGHT_CLICK = 80;
 
 static void ExtractDirection(unsigned int input, E_DIRECTION& dir, int shift);
 
-void IInvestigation::ReceiveMessage(int MessageId, TScriptMessage* pScriptMessage) // FUNCTION: SHH 0x10e58d90 // STUB: SHH360 0x82b4ed50
+void IInvestigation::ReceiveMessage(int MessageId, TScriptMessage* pScriptMessage) // FUNCTION: SHH 0x10e58d90 // FUNCTION: SHH360 0x82b4ed50
 {
 	switch (MessageId)
 	{
 	case SCRIPT_MESSAGE_INVESTIGATION_EVENT_INPUT:
+#ifndef _XBOX
 		if (!IStandard->base.pIF->pDynamicParams->inputstream || static_cast<IMouseCursor*>(IMouseCursor::GetSingleton())->IsCursorEnabled())
 		{
 			const TCommandState& state = static_cast<TCommandManager*>(TCommandManager::GetSingleton())->GetCommandState(IStandard->base.pIF->pDynamicParams->inputstream, COMMAND_MOUSE_LEFT_CLICK, false, 0);
@@ -1710,6 +1713,7 @@ void IInvestigation::ReceiveMessage(int MessageId, TScriptMessage* pScriptMessag
 			}
 		}
 		else
+#endif
 		{
 			TDualUlongMessage* pMsg = static_cast<TDualUlongMessage*>(pScriptMessage);
 			if (pMsg)
@@ -1771,10 +1775,6 @@ static void ExtractDirection(unsigned int input, E_DIRECTION& dir, int shift) //
 	else if (input & (1 << shift))
 		dir = RIGHT;
 }
-
-
-
-
 
 
 
@@ -2259,10 +2259,12 @@ void IInvestigation::SystemInput_Interrupt() // FUNCTION: SHH 0x10e56000 // FUNC
 
 
 
-void IInvestigation::SelectNewFocus(IInvestigationFocusPoint* pObj) // FUNCTION: SHH 0x10e57ee0 // STUB: SHH360 0x82b46d08
+void IInvestigation::SelectNewFocus(IInvestigationFocusPoint* pObj) // FUNCTION: SHH 0x10e57ee0 // FUNCTION: SHH360 0x82b46d08
 {
+#ifndef _XBOX
 	if (m_pActiveFocusPoint == pObj)
 		return;
+#endif
 	if (m_pLastFP)
 	{
 		m_pLastFP = m_pActiveFocusPoint;
@@ -2279,8 +2281,6 @@ void IInvestigation::SelectNewFocus(IInvestigationFocusPoint* pObj) // FUNCTION:
 	}
 	SetInputLockoutTimer();
 }
-
-
 
 
 
@@ -2803,12 +2803,6 @@ void IInvestigation::AddFocusPoint(IInvestigationFocusPoint* pFP) // FUNCTION: S
 
 
 
-
-
-
-
-
-
 void IInvestigation::PreCache() // FUNCTION: SHH 0x10e59420 // FUNCTION: SHH360 0x82b47e78
 {
 
@@ -2848,12 +2842,18 @@ void IInvestigation::GhostAllPlacedItems() // FUNCTION: SHH 0x10e59570 // FUNCTI
 
 #include "../../Slayer/Engine/eGraphics/Geometry/rndModel.h"
 
+#ifdef _XBOX
+static const float DEGREES_TO_RADIANS = 0.017453292f;
+#else
 static const double DEGREES_TO_RADIANS = 0.017453292f;
+#endif
 
-void IInvestigation::InitInLevel() // FUNCTION: SHH 0x10e53200 // STUB: SHH360 0x82b48de8
+void IInvestigation::InitInLevel() // FUNCTION: SHH 0x10e53200 // FUNCTION: SHH360 0x82b48de8
 {
+#ifndef _XBOX
 	m_pItemQueuedForFP = 0;
 	m_fSelectionLockoutTimer = 0.0f;
+#endif
 	m_fFocusAngleCOS = MCos(static_cast<float>(m_fFocusAngle * DEGREES_TO_RADIANS));
 
 	if (m_pRigMesh && m_pRigMesh->m_pModel != 0)
