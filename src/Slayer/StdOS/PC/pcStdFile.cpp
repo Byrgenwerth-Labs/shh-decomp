@@ -5,6 +5,7 @@
 #include <direct.h>
 #include <io.h>
 #include <stdlib.h>
+// flags-x360: /GS-
 
 
 
@@ -63,17 +64,16 @@
 
 
 
-
-bool Dir_SetRoot(const char* pszRoot) // FUNCTION: SHH 0x10c15ad0 // STUB: SHH360 0x82c537f0
+bool Dir_SetRoot(const char* pszRoot) // FUNCTION: SHH 0x10c15ad0 // FUNCTION: SHH360 0x82c537f0
 {
 
 	char szRoot[_MAX_PATH];
 
+#ifdef _XBOX
+	StrCpy(szRoot, pszRoot && *pszRoot ? pszRoot : "D:\\");
+#else
 	_fullpath(szRoot, pszRoot, sizeof(szRoot));
-
-
-
-
+#endif
 
 
 
@@ -87,29 +87,29 @@ bool Dir_SetRoot(const char* pszRoot) // FUNCTION: SHH 0x10c15ad0 // STUB: SHH36
 	return true;
 }
 
-bool Dir_Create(const TFileName& dir) // FUNCTION: SHH 0x10c15b70 // STUB: SHH360 0x82c53860
+bool Dir_Create(const TFileName& dir) // FUNCTION: SHH 0x10c15b70 // FUNCTION: SHH360 0x82c53860
 {
 	return _mkdir(dir.GetFullFilePath()) == 0;
 }
 
-bool Dir_Delete(const TFileName& dir) // FUNCTION: SHH 0x10c15b90 // STUB: SHH360 0x82c53890
+bool Dir_Delete(const TFileName& dir) // FUNCTION: SHH 0x10c15b90 // FUNCTION: SHH360 0x82c53890
 {
 	return _rmdir(dir.GetFullFilePath()) == 0;
 }
 
-bool Dir_Change(const TFileName& dir) // FUNCTION: SHH 0x10c15bb0 // STUB: SHH360 0x82c538c0
+bool Dir_Change(const TFileName& dir) // FUNCTION: SHH 0x10c15bb0 // FUNCTION: SHH360 0x82c538c0
 {
 
 
 
 
+#ifdef _XBOX
+	return false;
+#else
 	return _chdir(dir.GetFullFilePath()) == 0;
+#endif
 
 }
-
-
-
-
 
 
 
@@ -256,7 +256,7 @@ bool Dir_Find(TArray<TRefFile *>& dDstList, const TFileName& filespec, bool getF
 
 }
 
-bool Dir_FindSorted(TArray<TRefFile *>& dDstList, const TString& filespec, bool getFiles, bool getDirs, bool getHidden) // FUNCTION: SHH 0x10c15e40 // STUB: SHH360 0x82c53fb8
+bool Dir_FindSorted(TArray<TRefFile *>& dDstList, const TString& filespec, bool getFiles, bool getDirs, bool getHidden) // FUNCTION: SHH 0x10c15e40 // FUNCTION: SHH360 0x82c53fb8
 {
 	bool found = Dir_Find(dDstList, filespec, getFiles, getDirs, getHidden);
 	if (found)
@@ -281,26 +281,26 @@ bool Dir_FindSorted(TArray<TRefFile *>& dDstList, const TString& filespec, bool 
 	return found;
 }
 
-bool Dir_GetCurrent(TString& dir) // FUNCTION: SHH 0x10c15fc0 // STUB: SHH360 0x82c538f8
+bool Dir_GetCurrent(TString& dir) // FUNCTION: SHH 0x10c15fc0 // FUNCTION: SHH360 0x82c538f8
 {
+#ifdef _XBOX
+	dir = "d:";
+#else
 	char path[256];
 	_getcwd(path, sizeof(path));
 	dir = path;
+#endif
 	return true;
-
-
-
-
 
 }
 
 #include <StdDynArray.hpp>
 
-// FUNCTION: SHH 0x10c16140 ?Add@?$TArray@PAUTRefFile@@@@QAEHABQAUTRefFile@@@Z // STUB: SHH360 0x82c53ce8
-// FUNCTION: SHH 0x10c162a0 ?Expand@?$TArray@PAUTRefFile@@@@AAEXH@Z // STUB: SHH360 0x82c53c40
-// FUNCTION: SHH 0x10c16340 ?MoveToNewBuffer@?$TArray@PAUTRefFile@@@@AAEXXZ // STUB: SHH360 0x82c53a98
-// FUNCTION: SHH 0x10c163f0 ?SetAllocLength@?$TArray@PAUTRefFile@@@@QAEXH@Z // STUB: SHH360 0x82c53b28
-// FUNCTION: SHH 0x10c165a0 ?Allocate@?$TArray@PAUTRefFile@@@@CAPAPAUTRefFile@@H@Z // STUB: SHH360 0x82c53938
-// FUNCTION: SHH 0x10c165f0 ?Erase@?$TArray@PAUTRefFile@@@@QAEXPAPAUTRefFile@@0@Z // STUB: SHH360 0x82c539d0
+// FUNCTION: SHH 0x10c16140 ?Add@?$TArray@PAUTRefFile@@@@QAEHABQAUTRefFile@@@Z // FUNCTION: SHH360 0x82c53ce8
+// FUNCTION: SHH 0x10c162a0 ?Expand@?$TArray@PAUTRefFile@@@@AAEXH@Z // FUNCTION: SHH360 0x82c53c40
+// FUNCTION: SHH 0x10c16340 ?MoveToNewBuffer@?$TArray@PAUTRefFile@@@@AAEXXZ // FUNCTION: SHH360 0x82c53a98
+// FUNCTION: SHH 0x10c163f0 ?SetAllocLength@?$TArray@PAUTRefFile@@@@QAEXH@Z // FUNCTION: SHH360 0x82c53b28
+// FUNCTION: SHH 0x10c165a0 ?Allocate@?$TArray@PAUTRefFile@@@@CAPAPAUTRefFile@@H@Z // FUNCTION: SHH360 0x82c53938
+// FUNCTION: SHH 0x10c165f0 ?Erase@?$TArray@PAUTRefFile@@@@QAEXPAPAUTRefFile@@0@Z // FUNCTION: SHH360 0x82c539d0
 
 template void TArray<TRefFile*>::Erase(TRefFile** first, TRefFile** last);

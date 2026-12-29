@@ -42,7 +42,7 @@ TArray<TString> TGameManager::m_dCustomConstantCommand;
 
 
 
-void THavokUtilInterface::CreateHavokNativeFile(int type, TString, TString, bool, bool) // FUNCTION: SHH 0x10f6a510 // STUB: SHH360 0x829f4888
+void THavokUtilInterface::CreateHavokNativeFile(int type, TString, TString, bool, bool) // FUNCTION: SHH 0x10f6a510 // FUNCTION: SHH360 0x829f4888
 {
 }
 
@@ -52,7 +52,7 @@ void THavokUtilInterface::CreateHavokNativeFile(int type, TString, TString, bool
 
 
 
-void THavokUtilInterfaceGame::CreateHavokNativeFile(int type, TString source, TString destination, bool overwrite, bool compress) // FUNCTION: SHH 0x10f6aa90 // STUB: SHH360 0x829f4b98
+void THavokUtilInterfaceGame::CreateHavokNativeFile(int type, TString source, TString destination, bool overwrite, bool compress) // FUNCTION: SHH 0x10f6aa90 // FUNCTION: SHH360 0x829f4b98
 {
 	_CreateHavokNativeFile(type, source, destination, overwrite, compress);
 }
@@ -136,10 +136,17 @@ void TGameManager::Init(int argc, const char** argv) // FUNCTION: SHH 0x10f69500
 	IStandard->base.pIF->pStaticParams = new TStaticParams;
 	IStandard->base.pIF->pDynamicParams = new TDynamicParams;
 
+#ifdef _XBOX
+	IStandard->base.pIF->pStaticParams->version_major = 5;
+	IStandard->base.pIF->pStaticParams->version_minor = 18;
+	IStandard->base.pIF->pStaticParams->pVersion_Name = "Silent Hill";
+	IStandard->base.pIF->pStaticParams->pVersion_SubString = "Changelist: #342572";
+#else
 	IStandard->base.pIF->pStaticParams->version_major = 6;
 	IStandard->base.pIF->pStaticParams->version_minor = 28;
 	IStandard->base.pIF->pStaticParams->pVersion_Name = "Silent Hill";
 	IStandard->base.pIF->pStaticParams->pVersion_SubString = "Changelist: #633214";
+#endif
 	AddConstants();
 
 	for (int i = 0; i < argc; ++i)
@@ -149,6 +156,9 @@ void TGameManager::Init(int argc, const char** argv) // FUNCTION: SHH 0x10f69500
 	Mem_PopCategory("Console");
 	IStandard->base.pIF->pStaticParams->sessionName.ReplaceCharacter('_', ' ');
 
+#ifdef _XBOX
+	Dir_SetRoot("");
+#else
 	char executablePath[256];
 	strcpy(executablePath, __argv[0]);
 	TString exeDir = executablePath;
@@ -167,7 +177,7 @@ void TGameManager::Init(int argc, const char** argv) // FUNCTION: SHH 0x10f69500
 	{
 		Dir_SetRoot(*(exeDir + "..\\Engine\\"));
 	}
-
+#endif
 	IStandard->base.pIF->pDynamicParams->InitConsole();
 	LoadConstants();
 	IStandard->base.pIF->lpConsole->ParseCommandLine(m_parameters);
@@ -258,23 +268,13 @@ void TGameManager::Init(int argc, const char** argv) // FUNCTION: SHH 0x10f69500
 
 
 
-
-
-
-
-
-
-
-
-
-
-void TGameManager::ReInit() // FUNCTION: SHH 0x10f69d70 // STUB: SHH360 0x829f48c0
+void TGameManager::ReInit() // FUNCTION: SHH 0x10f69d70 // FUNCTION: SHH360 0x829f48c0
 {
 	SetupGameSpecificModules();
 }
 
 
-void TGameManager::Destroy() // FUNCTION: SHH 0x10f69d80 // STUB: SHH360 0x829f4c08
+void TGameManager::Destroy() // FUNCTION: SHH 0x10f69d80 // FUNCTION: SHH360 0x829f4c08
 {
 	if (IStandard->base.pIF->pStaticParams)
 	{
@@ -344,7 +344,7 @@ void TGameManager::Destroy() // FUNCTION: SHH 0x10f69d80 // STUB: SHH360 0x829f4
 
 
 
-bool TGameManager::Load(bool firstTime, const bool firstTimeLoad) // FUNCTION: SHH 0x10f69f00 // STUB: SHH360 0x829f4980
+bool TGameManager::Load(bool firstTime, const bool firstTimeLoad) // FUNCTION: SHH 0x10f69f00 // FUNCTION: SHH360 0x829f4980
 {
 	IStandard->base.pIF->pSaxParser = TSaxParser::CreateParser(SAX_PARSIFAL);
 	IStandard->base.pIF->pXMLPropertySystem = new TXMLPropertyArchiveHandler;
@@ -367,7 +367,7 @@ bool TGameManager::Load(bool firstTime, const bool firstTimeLoad) // FUNCTION: S
 
 
 
-bool TGameManager::Unload(bool done) // FUNCTION: SHH 0x10f69fd0 // STUB: SHH360 0x829f4a30
+bool TGameManager::Unload(bool done) // FUNCTION: SHH 0x10f69fd0 // FUNCTION: SHH360 0x829f4a30
 {
 	TSaxParser::DestroyParser(IStandard->base.pIF->pSaxParser);
 	IStandard->base.pIF->pSaxParser = 0;
@@ -419,7 +419,7 @@ bool TGameManager::CloseThreads() // FUNCTION: SHH 0x10f6a120
 	StdFile::ShutdownAsyncDiscAccessThread();
 	return true;
 }
-inline TDynamicParams::TDynamicParams() // FUNCTION: SHH 0x10f6a570 // STUB: SHH360 0x829f4040
+inline TDynamicParams::TDynamicParams() // FUNCTION: SHH 0x10f6a570 // FUNCTION: SHH360 0x829f4040
 {
 	Defaults();
 }
@@ -440,4 +440,4 @@ inline TStaticParams::TStaticParams() // FUNCTION: SHH 0x10f6a620 // STUB: SHH36
 TStaticParams::~TStaticParams() // FUNCTION: SHH 0x10f6ab50 // STUB: SHH360 0x829f4290
 {
 }
-// FUNCTION: SHH 0x10f6aed0 ??_GTDynamicParams@@IAEPAXI@Z // STUB: SHH360 0x829f4918
+// FUNCTION: SHH 0x10f6aed0 ??_GTDynamicParams@@IAEPAXI@Z // FUNCTION: SHH360 0x829f4918

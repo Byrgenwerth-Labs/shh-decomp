@@ -191,6 +191,10 @@ private:
 	TCriticalSection m_streamJobListCritSec; /* +0x268 */
 	TString m_currentExternalJobName; /* +0x2A8 */
 	static TStreamManager::TStreamingTransactionTrail StreamingTransactions[64];
+#ifdef _XBOX
+	unsigned char* m_pCompressionBuffer; /* +0x2AC */
+	unsigned char* m_pDecompressionBuffer; /* +0x2B0 */
+#endif
 	void*(*m_LoadCallback[45])(TArchive&, int, const TFileName&, void*); /* +0x2AC */
 	void (*m_UnloadCallback[45])(void*); /* +0x360 */
 	void (*m_InitCallback[45])(void*); /* +0x414 */

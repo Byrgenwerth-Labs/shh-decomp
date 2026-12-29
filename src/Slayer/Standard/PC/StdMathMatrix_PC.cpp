@@ -1,10 +1,10 @@
+#ifndef _XBOX
 #include "StdMathMatrix.h"
 #include "StdMathPlane.h"
 #include "StdAssert.h"
 #include "Standard.h"
 #include "StdTypes.h"
 // path: Slayer\Standard\pc\StdMathMatrix_PC.cpp
-
 
 
 
@@ -268,3 +268,4 @@ void Matrix4Inverse(TMatrix4* pDst, const TMatrix4* pSrc) // FUNCTION: SHH 0x10c
 
 
 }
+#endif

@@ -4,7 +4,7 @@
 #include "NetTools.h"
 #include "../../Standard/StdAssert.h"
 #include "../../Standard/StdSimple.h"
-
+// flags-x360: /Od /Ob0 /EHsc /GS-
 bool net_tools::TSocket_Implement::m_winsockInitialized; // GLOBAL: SHH 0x11eb3c80
 int net_tools::TSocket_Implement::m_socketCount; // GLOBAL: SHH 0x11eb3c84
 
@@ -14,11 +14,11 @@ namespace { const unsigned int ReceivePeek = 1; }
 
 
 
-void net_tools::Init() // FUNCTION: SHH 0x111b8840 // STUB: SHH360 0x829f5f60
+void net_tools::Init() // FUNCTION: SHH 0x111b8840 // FUNCTION: SHH360 0x829f5f60
 {
 }
 
-void net_tools::Shutdown() // FUNCTION: SHH 0x111b8850 // STUB: SHH360 0x829f5f68
+void net_tools::Shutdown() // FUNCTION: SHH 0x111b8850 // FUNCTION: SHH360 0x829f5f68
 {
 }
 
@@ -45,7 +45,7 @@ void net_tools::Shutdown() // FUNCTION: SHH 0x111b8850 // STUB: SHH360 0x829f5f6
 
 
 
-int net_tools::TSocket_Implement::GetOSHandle() const // FUNCTION: SHH 0x111bacd0 // STUB: SHH360 0x829f83c8
+int net_tools::TSocket_Implement::GetOSHandle() const // FUNCTION: SHH 0x111bacd0 // FUNCTION: SHH360 0x829f83c8
 { return m_socket; }
 
 
@@ -68,12 +68,12 @@ int net_tools::TSocket_Implement::GetOSHandle() const // FUNCTION: SHH 0x111bacd
 
 
 
-net_tools::TSocket* net_tools::socket::Open(net_tools::EAddressFamily domain, net_tools::ESocketType socketType, net_tools::EProtocolType protocolType) // FUNCTION: SHH 0x111b8860 // STUB: SHH360 0x829f5f78
+net_tools::TSocket* net_tools::socket::Open(net_tools::EAddressFamily domain, net_tools::ESocketType socketType, net_tools::EProtocolType protocolType) // FUNCTION: SHH 0x111b8860 // FUNCTION: SHH360 0x829f5f78
 {
 	return new TSocket_Implement(domain, socketType, protocolType);
 }
 
-void net_tools::socket::Close(net_tools::TSocket* socket) // FUNCTION: SHH 0x111b88e0 // STUB: SHH360 0x829f6020
+void net_tools::socket::Close(net_tools::TSocket* socket) // FUNCTION: SHH 0x111b88e0 // FUNCTION: SHH360 0x829f6020
 {
 	delete socket;
 }
@@ -86,21 +86,21 @@ void net_tools::socket::Close(net_tools::TSocket* socket) // FUNCTION: SHH 0x111
 
 
 
-net_tools::TSocket_Implement::TSocket_Implement(net_tools::EAddressFamily domain, net_tools::ESocketType socketType, net_tools::EProtocolType protocolType) : TSocket(domain, socketType, protocolType), m_socket(INVALID_SOCKET) // FUNCTION: SHH 0x111b8920 // STUB: SHH360 0x829f6090
+net_tools::TSocket_Implement::TSocket_Implement(net_tools::EAddressFamily domain, net_tools::ESocketType socketType, net_tools::EProtocolType protocolType) : TSocket(domain, socketType, protocolType), m_socket(INVALID_SOCKET) // FUNCTION: SHH 0x111b8920 // FUNCTION: SHH360 0x829f6090
 {
 
 
 	++m_socketCount;
 	Winsock_OpenSocket();
 }
-net_tools::TSocket_Implement::~TSocket_Implement() // FUNCTION: SHH 0x111b89b0 // STUB: SHH360 0x829f6150
+net_tools::TSocket_Implement::~TSocket_Implement() // FUNCTION: SHH 0x111b89b0 // FUNCTION: SHH360 0x829f6150
 {
 	--m_socketCount;
 	if (IsOpen())
 		Close();
 }
 
-net_tools::TSocket* net_tools::TSocket_Implement::Accept() const // FUNCTION: SHH 0x111b8a30 // STUB: SHH360 0x829f6200
+net_tools::TSocket* net_tools::TSocket_Implement::Accept() const // FUNCTION: SHH 0x111b8a30 // FUNCTION: SHH360 0x829f6200
 {
 	ASSERTMSG(IsOpen(), TString("Socket is not opened"));
 
@@ -128,7 +128,7 @@ net_tools::TSocket* net_tools::TSocket_Implement::Accept() const // FUNCTION: SH
 
 }
 
-bool net_tools::TSocket_Implement::Bind(int localPort) // FUNCTION: SHH 0x111b8c40 // STUB: SHH360 0x829f64c0
+bool net_tools::TSocket_Implement::Bind(int localPort) // FUNCTION: SHH 0x111b8c40 // FUNCTION: SHH360 0x829f64c0
 {
 	if (m_socket < 0)
 		return false;
@@ -155,7 +155,7 @@ bool net_tools::TSocket_Implement::Bind(int localPort) // FUNCTION: SHH 0x111b8c
 
 }
 
-void net_tools::TSocket_Implement::Close() // FUNCTION: SHH 0x111b8db0 // STUB: SHH360 0x829f6698
+void net_tools::TSocket_Implement::Close() // FUNCTION: SHH 0x111b8db0 // FUNCTION: SHH360 0x829f6698
 {
 	ASSERTMSG(IsOpen(), TString("Socket is not opened"));
 
@@ -173,7 +173,7 @@ void net_tools::TSocket_Implement::Close() // FUNCTION: SHH 0x111b8db0 // STUB: 
 	Winsock_Shutdown();
 
 }
-sockaddr_in net_tools::CreateSocketAddr(const net_tools::TIPEndPoint& endPoint) // FUNCTION: SHH 0x111b8ee0 // STUB: SHH360 0x829f6818
+sockaddr_in net_tools::CreateSocketAddr(const net_tools::TIPEndPoint& endPoint) // FUNCTION: SHH 0x111b8ee0 // FUNCTION: SHH360 0x829f6818
 {
 	sockaddr_in addr;
 	MemSet(&addr, 0, sizeof(addr));
@@ -182,7 +182,7 @@ sockaddr_in net_tools::CreateSocketAddr(const net_tools::TIPEndPoint& endPoint) 
 	addr.sin_addr.s_addr = htonl(endPoint.GetAddr().GetAddr());
 	return addr;
 }
-bool net_tools::TSocket_Implement::Connect(const net_tools::TIPEndPoint& remoteEndPoint) // FUNCTION: SHH 0x111b8f60 // STUB: SHH360 0x829f68d0
+bool net_tools::TSocket_Implement::Connect(const net_tools::TIPEndPoint& remoteEndPoint) // FUNCTION: SHH 0x111b8f60 // FUNCTION: SHH360 0x829f68d0
 {
 	ASSERTMSG(IsOpen(), TString("Socket is not opened"));
 	ASSERTMSG(!m_connected, TString("Socket is already connected to remote host"));
@@ -201,7 +201,7 @@ bool net_tools::TSocket_Implement::Connect(const net_tools::TIPEndPoint& remoteE
 
 }
 
-bool net_tools::TSocket_Implement::Listen(int maxBackLog) // FUNCTION: SHH 0x111b9140 // STUB: SHH360 0x829f6b90
+bool net_tools::TSocket_Implement::Listen(int maxBackLog) // FUNCTION: SHH 0x111b9140 // FUNCTION: SHH360 0x829f6b90
 {
 	ASSERTMSG(IsOpen(), TString("Socket is not opened"));
 	ASSERTMSG(!m_listening, TString("Socket is already listening"));
@@ -218,13 +218,13 @@ bool net_tools::TSocket_Implement::Listen(int maxBackLog) // FUNCTION: SHH 0x111
 
 }
 
-int net_tools::TSocket_Implement::Receive(char* dst, int offset, int size, unsigned int flags) // FUNCTION: SHH 0x111b92f0 // STUB: SHH360 0x829f6de0
+int net_tools::TSocket_Implement::Receive(char* dst, int offset, int size, unsigned int flags) // FUNCTION: SHH 0x111b92f0 // FUNCTION: SHH360 0x829f6de0
 {
 	ASSERTMSG(IsOpen(), TString("Socket is not opened"));
 	return recv(m_socket, dst + offset, size, Winsock_GetSocketFlags(flags));
 }
 
-int net_tools::TSocket_Implement::ReceiveFrom(char* dst, int offset, int size, net_tools::TIPEndPoint& fromEndPoint, unsigned int flags) // FUNCTION: SHH 0x111b93e0 // STUB: SHH360 0x829f6f18
+int net_tools::TSocket_Implement::ReceiveFrom(char* dst, int offset, int size, net_tools::TIPEndPoint& fromEndPoint, unsigned int flags) // FUNCTION: SHH 0x111b93e0 // FUNCTION: SHH360 0x829f6f18
 {
 	ASSERTMSG(IsOpen(), TString("Socket is not opened"));
 
@@ -244,20 +244,20 @@ int net_tools::TSocket_Implement::ReceiveFrom(char* dst, int offset, int size, n
 		return 0;
 }
 
-int net_tools::TSocket_Implement::Send(const char* src, int offset, int size, unsigned int flags) // FUNCTION: SHH 0x111b9550 // STUB: SHH360 0x829f70e0
+int net_tools::TSocket_Implement::Send(const char* src, int offset, int size, unsigned int flags) // FUNCTION: SHH 0x111b9550 // FUNCTION: SHH360 0x829f70e0
 {
 	ASSERTMSG(IsOpen(), TString("Socket is not opened"));
 	return send(m_socket, src + offset, size, Winsock_GetSocketFlags(flags));
 }
 
-int net_tools::TSocket_Implement::SendTo(const char* src, int offset, int size, const net_tools::TIPEndPoint& remoteEndPoint, unsigned int flags) // FUNCTION: SHH 0x111b9640 // STUB: SHH360 0x829f7218
+int net_tools::TSocket_Implement::SendTo(const char* src, int offset, int size, const net_tools::TIPEndPoint& remoteEndPoint, unsigned int flags) // FUNCTION: SHH 0x111b9640 // FUNCTION: SHH360 0x829f7218
 {
 	ASSERTMSG(IsOpen(), TString("Socket is not opened"));
 	sockaddr_in addr = CreateSocketAddr(remoteEndPoint);
 	return sendto(m_socket, src + offset, size, Winsock_GetSocketFlags(flags), reinterpret_cast<sockaddr*>(&addr), sizeof(addr));
 }
 
-void net_tools::TSocket_Implement::Shutdown(net_tools::TSocket::EShutdownType how) // FUNCTION: SHH 0x111b9780 // STUB: SHH360 0x829f7410
+void net_tools::TSocket_Implement::Shutdown(net_tools::TSocket::EShutdownType how) // FUNCTION: SHH 0x111b9780 // FUNCTION: SHH360 0x829f7410
 {
 	ASSERTMSG(IsOpen(), TString("Socket is not opened"));
 	switch (how)
@@ -268,7 +268,7 @@ void net_tools::TSocket_Implement::Shutdown(net_tools::TSocket::EShutdownType ho
 	}
 }
 
-void net_tools::TSocket_Implement::SetBlocking(bool blocking) // FUNCTION: SHH 0x111b9890 // STUB: SHH360 0x829f7580
+void net_tools::TSocket_Implement::SetBlocking(bool blocking) // FUNCTION: SHH 0x111b9890 // FUNCTION: SHH360 0x829f7580
 {
 	ASSERTMSG(IsOpen(), TString("Socket is not opened"));
 	unsigned long mode = !blocking;
@@ -276,17 +276,17 @@ void net_tools::TSocket_Implement::SetBlocking(bool blocking) // FUNCTION: SHH 0
 	m_blocking = blocking;
 }
 
-bool net_tools::TSocket_Implement::IsOpen() const // FUNCTION: SHH 0x111b9980 // STUB: SHH360 0x829f76b0
+bool net_tools::TSocket_Implement::IsOpen() const // FUNCTION: SHH 0x111b9980 // FUNCTION: SHH360 0x829f76b0
 {
 	return m_socket != INVALID_SOCKET;
 }
 
-bool net_tools::TSocket_Implement::IsValid() const // FUNCTION: SHH 0x111b99a0 // STUB: SHH360 0x829f76d8
+bool net_tools::TSocket_Implement::IsValid() const // FUNCTION: SHH 0x111b99a0 // FUNCTION: SHH360 0x829f76d8
 {
 	return IsOpen() && !ConnectionDropped();
 }
 
-bool net_tools::TSocket_Implement::ConnectionDropped() const // FUNCTION: SHH 0x111b99f0 // STUB: SHH360 0x829f7750
+bool net_tools::TSocket_Implement::ConnectionDropped() const // FUNCTION: SHH 0x111b99f0 // FUNCTION: SHH360 0x829f7750
 {
 	if (Poll(SELECT_Read, 0) && GetAvailable() == 0)
 		return true;
@@ -296,13 +296,13 @@ bool net_tools::TSocket_Implement::ConnectionDropped() const // FUNCTION: SHH 0x
 
 }
 
-void net_tools::TSocket_Implement::SetBroadcast(bool broadcast) // FUNCTION: SHH 0x111b9a30 // STUB: SHH360 0x829f77c8
+void net_tools::TSocket_Implement::SetBroadcast(bool broadcast) // FUNCTION: SHH 0x111b9a30 // FUNCTION: SHH360 0x829f77c8
 {
 	char opt = broadcast ? 1 : 0;
 	setsockopt(m_socket, SOL_SOCKET, SO_BROADCAST, &opt, sizeof(opt));
 }
 
-int net_tools::TSocket_Implement::GetAvailable() const // FUNCTION: SHH 0x111b9a70 // STUB: SHH360 0x829f7830
+int net_tools::TSocket_Implement::GetAvailable() const // FUNCTION: SHH 0x111b9a70 // FUNCTION: SHH360 0x829f7830
 {
 	ASSERTMSG(IsOpen(), TString("Socket is not opened"));
 	unsigned long amount = 0;
@@ -310,7 +310,7 @@ int net_tools::TSocket_Implement::GetAvailable() const // FUNCTION: SHH 0x111b9a
 	return amount;
 }
 
-bool net_tools::TSocket_Implement::Poll(net_tools::TSocket::ESelectMode mode, int microSeconds) const // FUNCTION: SHH 0x111b9b50 // STUB: SHH360 0x829f7950
+bool net_tools::TSocket_Implement::Poll(net_tools::TSocket::ESelectMode mode, int microSeconds) const // FUNCTION: SHH 0x111b9b50 // FUNCTION: SHH360 0x829f7950
 {
 
 	fd_set set;
@@ -347,7 +347,7 @@ bool net_tools::TSocket_Implement::Poll(net_tools::TSocket::ESelectMode mode, in
 
 }
 
-void net_tools::TSocket_Implement::Winsock_Startup() // FUNCTION: SHH 0x111b9d40 // STUB: SHH360 0x829f7b58
+void net_tools::TSocket_Implement::Winsock_Startup() // FUNCTION: SHH 0x111b9d40 // FUNCTION: SHH360 0x829f7b58
 {
 
 
@@ -369,12 +369,12 @@ void net_tools::TSocket_Implement::Winsock_Startup() // FUNCTION: SHH 0x111b9d40
 
 }
 
-void net_tools::TSocket_Implement::Winsock_Shutdown() // FUNCTION: SHH 0x111b9e00 // STUB: SHH360 0x829f7c18
+void net_tools::TSocket_Implement::Winsock_Shutdown() // FUNCTION: SHH 0x111b9e00 // FUNCTION: SHH360 0x829f7c18
 {
 	WSACleanup();
 }
 
-void net_tools::TSocket_Implement::Winsock_OpenSocket() // FUNCTION: SHH 0x111b9e20 // STUB: SHH360 0x829f7c48
+void net_tools::TSocket_Implement::Winsock_OpenSocket() // FUNCTION: SHH 0x111b9e20 // FUNCTION: SHH360 0x829f7c48
 {
 	ASSERTMSG(!IsOpen(), TString("Attempting to open the socket twice"));
 
@@ -436,25 +436,32 @@ void net_tools::TSocket_Implement::Winsock_OpenSocket() // FUNCTION: SHH 0x111b9
 
 }
 
-unsigned int net_tools::TSocket_Implement::Winsock_GetSocketFlags(unsigned int flags) // FUNCTION: SHH 0x111ba220 // STUB: SHH360 0x829f81a8
+unsigned int net_tools::TSocket_Implement::Winsock_GetSocketFlags(unsigned int flags) // FUNCTION: SHH 0x111ba220 // FUNCTION: SHH360 0x829f81a8
 {
 
 	unsigned int wsFlags = 0;
+#ifndef _XBOX
 	if (flags & ReceivePeek)
 		wsFlags |= MSG_PEEK;
+#endif
 
 	return wsFlags;
 
 
 }
 
-void net_tools::TSocket_Implement::PopulateLocalEndPoint() // FUNCTION: SHH 0x111ba250 // STUB: SHH360 0x829f81c0
+void net_tools::TSocket_Implement::PopulateLocalEndPoint() // FUNCTION: SHH 0x111ba250 // FUNCTION: SHH360 0x829f81c0
 {
 	if (m_socket)
 	{
 		sockaddr_in addr;
 		int addrLen = sizeof(addr);
 		int result = getsockname(m_socket, reinterpret_cast<sockaddr*>(&addr), &addrLen);
+#ifdef _XBOX
+		XNADDR xboxAddress;
+		XNetGetTitleXnAddr(&xboxAddress);
+		m_localEndPoint = TIPEndPoint(xboxAddress.ina.s_addr, addr.sin_port);
+#else
 		if (result)
 		{
 			result = WSAGetLastError();
@@ -484,6 +491,7 @@ void net_tools::TSocket_Implement::PopulateLocalEndPoint() // FUNCTION: SHH 0x11
 		}
 
 		m_localEndPoint = TIPEndPoint(htonl(addr.sin_addr.s_addr), htons(addr.sin_port));
+#endif
 	}
 
 
@@ -502,5 +510,5 @@ void net_tools::TSocket_Implement::PopulateLocalEndPoint() // FUNCTION: SHH 0x11
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x111bac90 ??_GTSocket@net_tools@@MAEPAXI@Z // STUB: SHH360 0x829f8380
-// FUNCTION: SHH 0x111bacf0 ??_ETSocket_Implement@net_tools@@UAEPAXI@Z // STUB: SHH360 0x829f83d8
+// FUNCTION: SHH 0x111bac90 ??_GTSocket@net_tools@@MAEPAXI@Z // FUNCTION: SHH360 0x829f8380
+// FUNCTION: SHH 0x111bacf0 ??_ETSocket_Implement@net_tools@@UAEPAXI@Z // FUNCTION: SHH360 0x829f83d8

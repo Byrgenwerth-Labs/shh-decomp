@@ -1,3 +1,4 @@
+#ifndef _XBOX
 // flags: /GS /Ob0 /GR -/arch:SSE2 /Oy-
 #include <winsock2.h>
 #include <windows.h>
@@ -13,7 +14,6 @@
 #include "../../Standard/StdMathTrig.h"
 #include "../../StdOS/StdThreading.h"
 #include "../../StdOS/PC/StdThreading_PCXbox.h"
-
 using namespace net_tools;
 
 namespace
@@ -720,3 +720,4 @@ TNetStream* TGameNetDebugClient::GetBinaryStream() // FUNCTION: SHH 0x111b76e0
 // FUNCTION: SHH 0x111b8030 ?GetStream@TTCPClient@net_tools@@QAEPAUTNetStream@2@XZ
 // FUNCTION: SHH 0x111b7e10 ??_GTThread@@QAEPAXI@Z
 // FUNCTION: SHH 0x111b7fa0 ??_GTTCPClient@net_tools@@QAEPAXI@Z
+#endif

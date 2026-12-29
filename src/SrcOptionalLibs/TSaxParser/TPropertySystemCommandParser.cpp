@@ -4,7 +4,11 @@
 #include "../../Slayer/Standard/StdDynArray.hpp"
 #include "../../Slayer/Standard/StdTextReader.h"
 #include "../../Slayer/Standard/TSaxNode.h"
+#ifdef _XBOX
+#include <xtl.h>
+#else
 #include <windows.h>
+#endif
 
 
 
@@ -12,25 +16,21 @@
 
 
 
-
-
-
-
-TPropertySystemCommandParser::TPropertySystemXMLParser::TPropertySystemXMLParser(TArray<TPropertyPair>& dProps) : m_dProps(dProps) // FUNCTION: SHH 0x10cc0660 // STUB: SHH360 0x829d5278
+TPropertySystemCommandParser::TPropertySystemXMLParser::TPropertySystemXMLParser(TArray<TPropertyPair>& dProps) : m_dProps(dProps) // FUNCTION: SHH 0x10cc0660 // FUNCTION: SHH360 0x829d5278
 {
 }
 
 
 
 
-TPropertySystemCommandParser::TPropertySystemXMLParser::~TPropertySystemXMLParser() // FUNCTION: SHH 0x10cc06f0 // STUB: SHH360 0x829d4f48
+TPropertySystemCommandParser::TPropertySystemXMLParser::~TPropertySystemXMLParser() // FUNCTION: SHH 0x10cc06f0 // FUNCTION: SHH360 0x829d4f48
 {
 }
 
 
 
 
-bool TPropertySystemCommandParser::TPropertySystemXMLParser::Event_StartDocument() // FUNCTION: SHH 0x10cc0770 // STUB: SHH360 0x829d4fb0
+bool TPropertySystemCommandParser::TPropertySystemXMLParser::Event_StartDocument() // FUNCTION: SHH 0x10cc0770 // FUNCTION: SHH360 0x829d4fb0
 {
 	m_bIgnoreNextElement = true;
 	return true;
@@ -38,14 +38,14 @@ bool TPropertySystemCommandParser::TPropertySystemXMLParser::Event_StartDocument
 
 
 
-bool TPropertySystemCommandParser::TPropertySystemXMLParser::Event_EndDocument() // FUNCTION: SHH 0x10cc0790 // STUB: SHH360 0x829d4fc8
+bool TPropertySystemCommandParser::TPropertySystemXMLParser::Event_EndDocument() // FUNCTION: SHH 0x10cc0790 // FUNCTION: SHH360 0x829d4fc8
 {
 	return true;
 }
 
 
 
-bool TPropertySystemCommandParser::TPropertySystemXMLParser::Event_StartElement(const TSaxNode& node) // FUNCTION: SHH 0x10cc07a0 // STUB: SHH360 0x829d4fd0
+bool TPropertySystemCommandParser::TPropertySystemXMLParser::Event_StartElement(const TSaxNode& node) // FUNCTION: SHH 0x10cc07a0 // FUNCTION: SHH360 0x829d4fd0
 {
 	if (m_bIgnoreNextElement)
 		m_bIgnoreNextElement = false;
@@ -74,13 +74,13 @@ bool TPropertySystemCommandParser::TPropertySystemXMLParser::Event_EndElement(co
 
 
 
-bool TPropertySystemCommandParser::TPropertySystemXMLParser::Event_StringLiteral(const TString& stringLiteral) // FUNCTION: SHH 0x10cc0880 // STUB: SHH360 0x829d5038
+bool TPropertySystemCommandParser::TPropertySystemXMLParser::Event_StringLiteral(const TString& stringLiteral) // FUNCTION: SHH 0x10cc0880 // FUNCTION: SHH360 0x829d5038
 {
 	m_currentElementString.Append(stringLiteral);
 	return true;
 }
 
-void TPropertySystemCommandParser::TPropertySystemXMLParser::Event_Error(TSaxXMLHandlerInterface::ErrorCodes errorCode, const TString& errorString) // FUNCTION: SHH 0x10cc08a0 // STUB: SHH360 0x829d5060
+void TPropertySystemCommandParser::TPropertySystemXMLParser::Event_Error(TSaxXMLHandlerInterface::ErrorCodes errorCode, const TString& errorString) // FUNCTION: SHH 0x10cc08a0 // FUNCTION: SHH360 0x829d5060
 {
 	ASSERTMSG(FALSE, errorString);
 }
@@ -88,7 +88,7 @@ void TPropertySystemCommandParser::TPropertySystemXMLParser::Event_Error(TSaxXML
 
 
 
-bool TPropertySystemCommandParser::ParseCommandLine(unsigned int argc, const char** argv, TArray<TPropertyPair>& dProps) // FUNCTION: SHH 0x10cc0950 // STUB: SHH360 0x829d59e8
+bool TPropertySystemCommandParser::ParseCommandLine(unsigned int argc, const char** argv, TArray<TPropertyPair>& dProps) // FUNCTION: SHH 0x10cc0950 // FUNCTION: SHH360 0x829d59e8
 {
 	for (unsigned int i = 0; i < argc; i++)
 	{
@@ -108,7 +108,7 @@ bool TPropertySystemCommandParser::ParseCommandLine(unsigned int argc, const cha
 
 
 
-bool TPropertySystemCommandParser::ParsePropertyXML(TTextReader* pPropertyText, TArray<TPropertyPair>& dProps) // FUNCTION: SHH 0x10cc0aa0 // STUB: SHH360 0x829d5330
+bool TPropertySystemCommandParser::ParsePropertyXML(TTextReader* pPropertyText, TArray<TPropertyPair>& dProps) // FUNCTION: SHH 0x10cc0aa0 // FUNCTION: SHH360 0x829d5330
 {
 	if (!pPropertyText || !pPropertyText->nBuffer)
 		return false;
@@ -126,14 +126,14 @@ bool TPropertySystemCommandParser::ParsePropertyXML(TTextReader* pPropertyText, 
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x10cc0c90 ??_ETPropertySystemXMLParser@TPropertySystemCommandParser@@UAEPAXI@Z // STUB: SHH360 0x829d52c8
-// FUNCTION: SHH 0x10cc0cd0 ??1TPropertyPair@@QAE@XZ // STUB: SHH360 0x829d4f10
-// FUNCTION: SHH 0x10cc0d30 ?Add@?$TArray@UTPropertyPair@@@@QAEHABUTPropertyPair@@@Z // STUB: SHH360 0x829d5880
-// FUNCTION: SHH 0x10cc0f70 ?Expand@?$TArray@UTPropertyPair@@@@AAEXH@Z // STUB: SHH360 0x829d57d8
-// FUNCTION: SHH 0x10cc1010 ?MoveToNewBuffer@?$TArray@UTPropertyPair@@@@AAEXXZ // STUB: SHH360 0x829d5650
-// FUNCTION: SHH 0x10cc1090 ?SetAllocLength@?$TArray@UTPropertyPair@@@@QAEXH@Z // STUB: SHH360 0x829d56e0
-// FUNCTION: SHH 0x10cc1200 ?Allocate@?$TArray@UTPropertyPair@@@@CAPAUTPropertyPair@@H@Z // STUB: SHH360 0x829d5150
-// FUNCTION: SHH 0x10cc1250 ??$UninitializedCopy@PAUTPropertyPair@@PAU1@@opt@@YAXPAUTPropertyPair@@00@Z // STUB: SHH360 0x829d5518
-// FUNCTION: SHH 0x10cc1330 ?Erase@?$TArray@UTPropertyPair@@@@QAEXPAUTPropertyPair@@0@Z // STUB: SHH360 0x829d5548
-// FUNCTION: SHH 0x10cc1430 ??$Destroy@PAUTPropertyPair@@@opt@@YAXPAUTPropertyPair@@0@Z // STUB: SHH360 0x829d54e8
-// FUNCTION: SHH 0x10cc14e0 ??$MoveOpt@PAUTPropertyPair@@PAU1@@detail@opt@@YAXPAUTPropertyPair@@00U?$IsPODTag@$0A@@01@@Z // STUB: SHH360 0x829d5478
+// FUNCTION: SHH 0x10cc0c90 ??_ETPropertySystemXMLParser@TPropertySystemCommandParser@@UAEPAXI@Z // FUNCTION: SHH360 0x829d52c8
+// FUNCTION: SHH 0x10cc0cd0 ??1TPropertyPair@@QAE@XZ // FUNCTION: SHH360 0x829d4f10
+// FUNCTION: SHH 0x10cc0d30 ?Add@?$TArray@UTPropertyPair@@@@QAEHABUTPropertyPair@@@Z // FUNCTION: SHH360 0x829d5880
+// FUNCTION: SHH 0x10cc0f70 ?Expand@?$TArray@UTPropertyPair@@@@AAEXH@Z // FUNCTION: SHH360 0x829d57d8
+// FUNCTION: SHH 0x10cc1010 ?MoveToNewBuffer@?$TArray@UTPropertyPair@@@@AAEXXZ // FUNCTION: SHH360 0x829d5650
+// FUNCTION: SHH 0x10cc1090 ?SetAllocLength@?$TArray@UTPropertyPair@@@@QAEXH@Z // FUNCTION: SHH360 0x829d56e0
+// FUNCTION: SHH 0x10cc1200 ?Allocate@?$TArray@UTPropertyPair@@@@CAPAUTPropertyPair@@H@Z // FUNCTION: SHH360 0x829d5150
+// FUNCTION: SHH 0x10cc1250 ??$UninitializedCopy@PAUTPropertyPair@@PAU1@@opt@@YAXPAUTPropertyPair@@00@Z // FUNCTION: SHH360 0x829d5518
+// FUNCTION: SHH 0x10cc1330 ?Erase@?$TArray@UTPropertyPair@@@@QAEXPAUTPropertyPair@@0@Z // FUNCTION: SHH360 0x829d5548
+// FUNCTION: SHH 0x10cc1430 ??$Destroy@PAUTPropertyPair@@@opt@@YAXPAUTPropertyPair@@0@Z // FUNCTION: SHH360 0x829d54e8
+// FUNCTION: SHH 0x10cc14e0 ??$MoveOpt@PAUTPropertyPair@@PAU1@@detail@opt@@YAXPAUTPropertyPair@@00U?$IsPODTag@$0A@@01@@Z // FUNCTION: SHH360 0x829d5478

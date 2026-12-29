@@ -48,7 +48,9 @@ struct TAssetTree {
 		}; // sizeof 0x44
 		TArray<PackageSystem::TAssetTree::TAssetSubtree::TSubEntry> dRootDirectories; /* +0x000 */
 	}; // sizeof 0x20
+#ifndef _XBOX
 	void SlayEd_QueryTypeTree(TAssetSubtree& output, unsigned int type) const;
+#endif
 	void XML_Serialize(TXMLPropertyFormatter& formatter); // assettree.cpp:507
 	void SerializeBinary(TArchive& archive); // assettree.cpp:299
 	bool Scan(PackageSystem::Helpers::TScanContext& context); // assettree.cpp:665
@@ -72,7 +74,9 @@ protected:
 		void XML_Serialize(TXMLPropertyFormatter& formatter); // assettree.cpp:534
 		int SerializeBinary(TArchive& archive, PackageSystem::TAssetTree* pParentTree, THashAllocator<unsigned short>* pAllocator); // assettree.cpp:394
 		void BuildHash(THashAllocator<unsigned short>*);
+#ifndef _XBOX
 		THashMulti<const char*>* m_pDirectoryHash; /* +0x0B4 */ // PC-only index keyed by directory. Name inferred.
+#endif
 	}; // sizeof 0xB8
 	PackageSystem::TAssetTree::TAssetGroup m_dGroup[RESOURCETYPE_COUNT_SAFETYMARGIN]; /* +0x004 */
 	THashString<unsigned short,317> m_groupHashes[RESOURCETYPE_COUNT_SAFETYMARGIN]; /* +0x2BDC */
@@ -82,7 +86,9 @@ protected:
 	THashAllocator<unsigned short>* m_pHashAllocator; /* +0x15DDC */
 	unsigned int m_timeAndDateSerialized; /* +0x15DE0 */
 private:
+#ifndef _XBOX
 	bool SlayEd_QueryTypeSubtree(unsigned int type, TAssetSubtree::TSubEntry& entry) const;
+#endif
 	bool ReadConfiguration(PackageSystem::Helpers::TScanContext& context) const; // assettree.cpp:697
 	bool ScanTree(PackageSystem::Helpers::TScanContext& context) const; // assettree.cpp:732
 	bool FindDuplicates(PackageSystem::Helpers::TScanContext& context, int typeIndex, TArray<PackageSystem::Helpers::TPathFilePair>& allFilesOfType) const; // assettree.cpp:908

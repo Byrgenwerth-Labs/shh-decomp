@@ -250,8 +250,12 @@ protected:
 	bool LoadFromGlobalPakFile(const TStdFileHandle* pakHandle, TResource_Base* resource, TTextReaderParams* textReaderParams, int& bytesRead); // stdglobalresource.cpp:1307
 	bool LoadFromLevelPakFile(const TStdFileHandle* pakHandle, TResource_Base* resource, TTextReaderParams* textReaderParams, int& bytesRead); // stdglobalresource.cpp:1352
 	THash<TResource_Base *> m_resourceHash; /* +0x004 */
+#ifdef _XBOX
+	enum { MAX_RESOURCES = 9500 };
+#else
 	enum { MAX_RESOURCES = 10000 };
-	TResource_Base m_resources[MAX_RESOURCES]; /* +0x020, PC capacity */
+#endif
+	TResource_Base m_resources[MAX_RESOURCES]; /* +0x020, subsequent offsets for PC */
 	unsigned int m_numResources; /* +0x142460 */
 	unsigned int m_startOfType[RESOURCETYPE_COUNT]; /* +0x142464 */
 	bool m_isPrecaching; /* +0x142518 */
@@ -393,6 +397,7 @@ protected:
 	bool (*m_fnQueryLooseAssetPath)(const char*, unsigned int, TFileName*); /* +0x142838 */
 	void (*m_pResPreLoadCallback)(TResource_Base&); /* +0x14283C */
 	void (*m_pResPostLoadCallback)(TResource_Base&); /* +0x142840 */
+#ifndef _XBOX
 private:
 	TCriticalSection unk142844;
 	TCriticalSection unk142884;
@@ -400,6 +405,7 @@ private:
 	bool unk142904;
 	bool unk142905;
 	bool unk142906;
+#endif
 public:
 	int m_suspendStreamingCount; /* +0x142908 */
 	enum EThreadContext
@@ -418,12 +424,6 @@ public:
 	static void AddAssetForDelete(TResource_Base* pBase); // stdglobalresource.cpp:3306
 	static void DeleteDeferredAssets(); // stdglobalresource.cpp:3315
 }; // sizeof 0x142B38 on PC
-
-
-
-
-
-
 
 
 

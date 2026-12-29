@@ -2,7 +2,11 @@
 #include "StdFileSystem.h"
 #include "StdDynArray.hpp"
 #include "StdSimple.h"
+#ifdef _XBOX
+#include <xtl.h>
+#else
 #include <windows.h>
+#endif
 
 // GLOBAL: SHH 0x11a513f0
 TStdFileHandle TFileHandleMgr::m_pool[32];
@@ -33,11 +37,7 @@ TStdFileHandle TFileHandleMgr::m_pool[32];
 
 
 
-
-
-
-
-TStdFileHandle::TStdFileHandle() // FUNCTION: SHH 0x100b4ac0 // STUB: SHH360 0x82c12098
+TStdFileHandle::TStdFileHandle() // FUNCTION: SHH 0x100b4ac0 // FUNCTION: SHH360 0x82c12098
 {
 
 
@@ -51,7 +51,7 @@ TStdFileHandle::TStdFileHandle() // FUNCTION: SHH 0x100b4ac0 // STUB: SHH360 0x8
 
 
 
-bool TStdFileHandle::IsValid() // FUNCTION: SHH 0x100b4b40 // STUB: SHH360 0x82c11430
+bool TStdFileHandle::IsValid() // FUNCTION: SHH 0x100b4b40 // FUNCTION: SHH360 0x82c11430
 {
 	return m_fileReferenceId != -1 && m_requestId != -1;
 }
@@ -104,7 +104,7 @@ void TStdFileHandle::Reset() // FUNCTION: SHH 0x100b4b80 // The field stores agr
 
 
 
-TFileHandleMgr::TFileHandleMgr() : m_bInitialized(false) // FUNCTION: SHH 0x100b4ce0 // STUB: SHH360 0x82c11f08
+TFileHandleMgr::TFileHandleMgr() : m_bInitialized(false) // FUNCTION: SHH 0x100b4ce0 // FUNCTION: SHH360 0x82c11f08
 {
 
 }
@@ -170,7 +170,7 @@ const TStdFileHandle* TFileHandleMgr::RequestHandle() // FUNCTION: SHH 0x100b4dd
 
 
 
-void TFileHandleMgr::ReleaseHandle(const TStdFileHandle* fileHandle) // FUNCTION: SHH 0x100b4f00 // STUB: SHH360 0x82c11f60
+void TFileHandleMgr::ReleaseHandle(const TStdFileHandle* fileHandle) // FUNCTION: SHH 0x100b4f00 // FUNCTION: SHH360 0x82c11f60
 {
 	TStdFileHandle* pHandle = const_cast<TStdFileHandle*>(fileHandle);
 	pHandle->Reset();
@@ -219,7 +219,7 @@ void TFileHandleMgr::FreeUncompressedBlock(unsigned char* data) // FUNCTION: SHH
 	ASSERTMSG(FALSE, TString("Block not found in uncompressed list."));
 }
 
-void TFileHandleMgr::MoveToActiveList(TStdFileHandle* pHandle) // FUNCTION: SHH 0x100b5210 // STUB: SHH360 0x82c114f0
+void TFileHandleMgr::MoveToActiveList(TStdFileHandle* pHandle) // FUNCTION: SHH 0x100b5210 // FUNCTION: SHH360 0x82c114f0
 {
 	if (m_pFreeList == pHandle)
 		m_pFreeList = m_pFreeList->m_pNext;
@@ -233,7 +233,7 @@ void TFileHandleMgr::MoveToActiveList(TStdFileHandle* pHandle) // FUNCTION: SHH 
 
 }
 
-void TFileHandleMgr::MoveToFreeList(TStdFileHandle* pHandle) // FUNCTION: SHH 0x100b5270 // STUB: SHH360 0x82c11530
+void TFileHandleMgr::MoveToFreeList(TStdFileHandle* pHandle) // FUNCTION: SHH 0x100b5270 // FUNCTION: SHH360 0x82c11530
 {
 	if (pHandle->m_pPrev)
 		pHandle->m_pPrev->m_pNext = pHandle->m_pNext;
@@ -262,18 +262,18 @@ void TFileHandleMgr::MoveToFreeList(TStdFileHandle* pHandle) // FUNCTION: SHH 0x
 
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x100b5ae0 ??_E?$TArray@E@@UAEPAXI@Z
-// FUNCTION: SHH 0x100b5b20 ??_G?$TArray@PAUTUncompressedBlock@TFileHandleMgr@@@@UAEPAXI@Z // STUB: SHH360 0x82c11c30
-// FUNCTION: SHH 0x100b6170 ??1TStdFileHandle@@QAE@XZ // STUB: SHH360 0x82c11e28
+// FUNCTION: SHH 0x100b5b20 ??_G?$TArray@PAUTUncompressedBlock@TFileHandleMgr@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82c11c30
+// FUNCTION: SHH 0x100b6170 ??1TStdFileHandle@@QAE@XZ // FUNCTION: SHH360 0x82c11e28
 
 // FUNCTION: SHH 0x100b5660 ?Reset@?$TArray@E@@QAEXXZ
-// FUNCTION: SHH 0x100b5800 ??0?$TArray@PAUTUncompressedBlock@TFileHandleMgr@@@@QAE@XZ // STUB: SHH360 0x82c11588
-// FUNCTION: SHH 0x100b5880 ?OnHeapSwitch@?$TArray@PAUTUncompressedBlock@TFileHandleMgr@@@@UAEXXZ // STUB: SHH360 0x82c115e0
-// FUNCTION: SHH 0x100b58c0 ?OnHeapReset@?$TArray@PAUTUncompressedBlock@TFileHandleMgr@@@@UAEXXZ // STUB: SHH360 0x82c11bc8
-// FUNCTION: SHH 0x100b5980 ?Add@?$TArray@PAUTUncompressedBlock@TFileHandleMgr@@@@QAEHABQAUTUncompressedBlock@TFileHandleMgr@@@Z // STUB: SHH360 0x82c12118
-// FUNCTION: SHH 0x100b5b60 ??1?$TArray@PAUTUncompressedBlock@TFileHandleMgr@@@@UAE@XZ // STUB: SHH360 0x82c11b50
-// FUNCTION: SHH 0x100b5c50 ?At@?$TArray@PAUTUncompressedBlock@TFileHandleMgr@@@@QAEAAPAUTUncompressedBlock@TFileHandleMgr@@H@Z // STUB: SHH360 0x82c11638
-// FUNCTION: SHH 0x100b5d40 ?Expand@?$TArray@PAUTUncompressedBlock@TFileHandleMgr@@@@AAEXH@Z // STUB: SHH360 0x82c11ff0
-// FUNCTION: SHH 0x100b5de0 ?MoveToNewBuffer@?$TArray@PAUTUncompressedBlock@TFileHandleMgr@@@@AAEXXZ // STUB: SHH360 0x82c11c80
-// FUNCTION: SHH 0x100b5e90 ?SetAllocLength@?$TArray@PAUTUncompressedBlock@TFileHandleMgr@@@@QAEXH@Z // STUB: SHH360 0x82c11d10
-// FUNCTION: SHH 0x100b6040 ?Allocate@?$TArray@PAUTUncompressedBlock@TFileHandleMgr@@@@CAPAPAUTUncompressedBlock@TFileHandleMgr@@H@Z // STUB: SHH360 0x82c116c0
-// FUNCTION: SHH 0x100b6090 ?Erase@?$TArray@PAUTUncompressedBlock@TFileHandleMgr@@@@QAEXPAPAUTUncompressedBlock@TFileHandleMgr@@0@Z // STUB: SHH360 0x82c11888
+// FUNCTION: SHH 0x100b5800 ??0?$TArray@PAUTUncompressedBlock@TFileHandleMgr@@@@QAE@XZ // FUNCTION: SHH360 0x82c11588
+// FUNCTION: SHH 0x100b5880 ?OnHeapSwitch@?$TArray@PAUTUncompressedBlock@TFileHandleMgr@@@@UAEXXZ // FUNCTION: SHH360 0x82c115e0
+// FUNCTION: SHH 0x100b58c0 ?OnHeapReset@?$TArray@PAUTUncompressedBlock@TFileHandleMgr@@@@UAEXXZ // FUNCTION: SHH360 0x82c11bc8
+// FUNCTION: SHH 0x100b5980 ?Add@?$TArray@PAUTUncompressedBlock@TFileHandleMgr@@@@QAEHABQAUTUncompressedBlock@TFileHandleMgr@@@Z // FUNCTION: SHH360 0x82c12118
+// FUNCTION: SHH 0x100b5b60 ??1?$TArray@PAUTUncompressedBlock@TFileHandleMgr@@@@UAE@XZ // FUNCTION: SHH360 0x82c11b50
+// FUNCTION: SHH 0x100b5c50 ?At@?$TArray@PAUTUncompressedBlock@TFileHandleMgr@@@@QAEAAPAUTUncompressedBlock@TFileHandleMgr@@H@Z // FUNCTION: SHH360 0x82c11638
+// FUNCTION: SHH 0x100b5d40 ?Expand@?$TArray@PAUTUncompressedBlock@TFileHandleMgr@@@@AAEXH@Z // FUNCTION: SHH360 0x82c11ff0
+// FUNCTION: SHH 0x100b5de0 ?MoveToNewBuffer@?$TArray@PAUTUncompressedBlock@TFileHandleMgr@@@@AAEXXZ // FUNCTION: SHH360 0x82c11c80
+// FUNCTION: SHH 0x100b5e90 ?SetAllocLength@?$TArray@PAUTUncompressedBlock@TFileHandleMgr@@@@QAEXH@Z // FUNCTION: SHH360 0x82c11d10
+// FUNCTION: SHH 0x100b6040 ?Allocate@?$TArray@PAUTUncompressedBlock@TFileHandleMgr@@@@CAPAPAUTUncompressedBlock@TFileHandleMgr@@H@Z // FUNCTION: SHH360 0x82c116c0
+// FUNCTION: SHH 0x100b6090 ?Erase@?$TArray@PAUTUncompressedBlock@TFileHandleMgr@@@@QAEXPAPAUTUncompressedBlock@TFileHandleMgr@@0@Z // FUNCTION: SHH360 0x82c11888

@@ -102,7 +102,6 @@ void TRndShaderPak::Load(const char* pakPath) // FUNCTION: SHH 0x111551f0 // STU
 
 
 
-
 		MEM_VERIFY("TRndShaderPak::Load");
 	}
 	Close();
@@ -122,8 +121,10 @@ bool TRndShaderPak::Open(const char* pakPath) // FUNCTION: SHH 0x11155700 // STU
 	bool bLowQualityShaders = false;
 	if (IStandard && IStandard->base.pIF && IStandard->base.pIF->pDynamicParams)
 		bLowQualityShaders = IStandard->base.pIF->pDynamicParams->LowQualityShaders;
+#ifndef _XBOX
 	if (IStandard->base.pIF->pStaticParams->relaunch)
 		bLowQualityShaders = IStandard->base.pIF->pStaticParams->reloadLowQualityShaders;
+#endif
 	if (bLowQualityShaders)
 		pak = TString("Pak\\PC\\%s", s_shaderPakFileLOW).GetBufPtr();
 	else
@@ -155,7 +156,6 @@ bool TRndShaderPak::Open(const char* pakPath) // FUNCTION: SHH 0x11155700 // STU
 	}
 	return true;
 }
-
 
 void TRndShaderPak::ReadEntry(const char* filename, char* buffer) // FUNCTION: SHH 0x11155b80 // STUB: SHH360 0x82973028
 {

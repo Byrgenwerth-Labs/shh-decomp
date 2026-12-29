@@ -128,7 +128,7 @@ bool TInputDeviceXboxController::CanUnblock(TInputData& data) // FUNCTION: SHH 0
 
 
 
-inline void TInputDeviceConvertThumbstickValue(short sThumbstickValueX, short sThumbstickValueY, float& thumbstickValueXOut, float& thumbstickValueYOut) // FUNCTION: SHH 0x10f47e20 // STUB: SHH360 0x829dcc28
+inline void TInputDeviceConvertThumbstickValue(short sThumbstickValueX, short sThumbstickValueY, float& thumbstickValueXOut, float& thumbstickValueYOut) // FUNCTION: SHH 0x10f47e20 // FUNCTION: SHH360 0x829dcc28
 {
 
 	float axisX = static_cast<float>(sThumbstickValueX) * kThumbstickScale;
@@ -242,14 +242,14 @@ bool TInputDeviceXboxController::Poll() // FUNCTION: SHH 0x10f46c60 // STUB: SHH
 	return true;
 }
 
-TXNAControllerManager::TXNAControllerManager() // FUNCTION: SHH 0x10f47030 // STUB: SHH360 0x829dd008
+TXNAControllerManager::TXNAControllerManager() // FUNCTION: SHH 0x10f47030 // FUNCTION: SHH360 0x829dd008
 	: m_ulPortCount(XUSER_MAX_COUNT), m_ulControllerState(0), m_ulControllerInsertions(0), m_ulControllerRemovals(0)
 {
 	for (unsigned int port = 0; port < XUSER_MAX_COUNT; port++)
 		m_ulControllerStatus[port] = 0;
 }
 
-TXNAControllerManager::~TXNAControllerManager() // FUNCTION: SHH 0x10f470a0 // STUB: SHH360 0x829dd040
+TXNAControllerManager::~TXNAControllerManager() // FUNCTION: SHH 0x10f470a0 // FUNCTION: SHH360 0x829dd040
 {
 }
 
@@ -407,7 +407,7 @@ void TXNAControllerManager::HandleDeviceChanges(TArray<TInputDevice*>& devices, 
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x10f47c40 ??_ETInputDevice_Xbox@@UAEPAXI@Z // STUB: SHH360 0x829dd1b0
 // FUNCTION: SHH 0x10f47c80 ??_GTInputDeviceXboxController@@UAEPAXI@Z // STUB: SHH360 0x829de010
-// FUNCTION: SHH 0x10f481f0 ??_ETXNAControllerManager@@UAEPAXI@Z // STUB: SHH360 0x829dd218
+// FUNCTION: SHH 0x10f481f0 ??_ETXNAControllerManager@@UAEPAXI@Z // FUNCTION: SHH360 0x829dd218
 
 TObjectState* TInputDeviceXboxController::GetObjectState(INPUT_OBJECT object, unsigned int ulIdentifier) // FUNCTION: SHH 0x10f46b90
 {
@@ -426,14 +426,14 @@ TObjectState* TInputDeviceXboxController::GetObjectState(INPUT_OBJECT object, un
 		return 0;
 	return &m_dStates.At(ulIdentifier + CONTROLLER_AXES);
 }
-// FUNCTION: SHH 0x10f48230 ?SetLength@?$TArray@UTObjectState@@@@QAEXHABUTObjectState@@@Z // STUB: SHH360 0x829ddea0
-// FUNCTION: SHH 0x10f48340 ?SetLength@?$TArray@PAUTInputDevice@@@@QAEXHABQAUTInputDevice@@@Z // STUB: SHH360 0x829ddd50
-// FUNCTION: SHH 0x10f48440 ?At@?$TArray@UTObjectState@@@@QAEAAUTObjectState@@H@Z // STUB: SHH360 0x829dd050
-// FUNCTION: SHH 0x10f48530 ?Erase@?$TArray@UTObjectState@@@@QAEXPAUTObjectState@@0@Z // STUB: SHH360 0x829dd810
-// FUNCTION: SHH 0x10f48640 ?Expand@?$TArray@UTObjectState@@@@AAEXH@Z // STUB: SHH360 0x829dddf8
-// FUNCTION: SHH 0x10f486e0 ?Erase@?$TArray@PAUTInputDevice@@@@QAEXPAPAUTInputDevice@@0@Z // STUB: SHH360 0x829dd8d8
-// FUNCTION: SHH 0x10f487c0 ?Expand@?$TArray@PAUTInputDevice@@@@AAEXH@Z // STUB: SHH360 0x829ddb28
-// FUNCTION: SHH 0x10f48860 ?SetAllocLength@?$TArray@UTObjectState@@@@QAEXH@Z // STUB: SHH360 0x829ddbd0
-// FUNCTION: SHH 0x10f48aa0 ?SetAllocLength@?$TArray@PAUTInputDevice@@@@QAEXH@Z // STUB: SHH360 0x829dd980
-// FUNCTION: SHH 0x10f48c50 ?Allocate@?$TArray@UTObjectState@@@@CAPAUTObjectState@@H@Z // STUB: SHH360 0x829dd0e0
-// FUNCTION: SHH 0x10f48ca0 ?Allocate@?$TArray@PAUTInputDevice@@@@CAPAPAUTInputDevice@@H@Z // STUB: SHH360 0x829dd110
+// FUNCTION: SHH 0x10f48230 ?SetLength@?$TArray@UTObjectState@@@@QAEXHABUTObjectState@@@Z // FUNCTION: SHH360 0x829ddea0
+// FUNCTION: SHH 0x10f48340 ?SetLength@?$TArray@PAUTInputDevice@@@@QAEXHABQAUTInputDevice@@@Z // FUNCTION: SHH360 0x829ddd50
+// FUNCTION: SHH 0x10f48440 ?At@?$TArray@UTObjectState@@@@QAEAAUTObjectState@@H@Z // FUNCTION: SHH360 0x829dd050
+// FUNCTION: SHH 0x10f48530 ?Erase@?$TArray@UTObjectState@@@@QAEXPAUTObjectState@@0@Z // FUNCTION: SHH360 0x829dd810
+// FUNCTION: SHH 0x10f48640 ?Expand@?$TArray@UTObjectState@@@@AAEXH@Z // FUNCTION: SHH360 0x829dddf8
+// FUNCTION: SHH 0x10f486e0 ?Erase@?$TArray@PAUTInputDevice@@@@QAEXPAPAUTInputDevice@@0@Z // FUNCTION: SHH360 0x829dd8d8
+// FUNCTION: SHH 0x10f487c0 ?Expand@?$TArray@PAUTInputDevice@@@@AAEXH@Z // FUNCTION: SHH360 0x829ddb28
+// FUNCTION: SHH 0x10f48860 ?SetAllocLength@?$TArray@UTObjectState@@@@QAEXH@Z // FUNCTION: SHH360 0x829ddbd0
+// FUNCTION: SHH 0x10f48aa0 ?SetAllocLength@?$TArray@PAUTInputDevice@@@@QAEXH@Z // FUNCTION: SHH360 0x829dd980
+// FUNCTION: SHH 0x10f48c50 ?Allocate@?$TArray@UTObjectState@@@@CAPAUTObjectState@@H@Z // FUNCTION: SHH360 0x829dd0e0
+// FUNCTION: SHH 0x10f48ca0 ?Allocate@?$TArray@PAUTInputDevice@@@@CAPAPAUTInputDevice@@H@Z // FUNCTION: SHH360 0x829dd110

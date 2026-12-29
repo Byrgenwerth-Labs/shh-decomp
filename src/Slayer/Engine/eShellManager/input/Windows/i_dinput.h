@@ -1,8 +1,10 @@
 #ifndef I_DINPUT_H
 #define I_DINPUT_H
 
+#ifndef _XBOX
 #include <windows.h>
 #include <dinput.h>
+#endif
 #include "../i_xnainput.h"
 
 struct TIF_Input_Implement : public TIF_Input
@@ -24,9 +26,12 @@ public:
 	virtual void Update(int lMinFrames);
 	virtual unsigned int GetDebugKeys(unsigned char** lplpcKeys);
 	virtual bool SetMotorSpeed(INPUT_DEVICE device, unsigned char bDevID, float rMotor1, float rMotor2);
+#ifndef _XBOX
 	bool CreateController(const DIDEVICEINSTANCEA* lpddi);
+#endif
 };
 
+#ifndef _XBOX
 struct TInputDevice_DI : public TInputDevice
 {
 protected:
@@ -75,5 +80,6 @@ public:
 	virtual TObjectState* GetObjectState(INPUT_OBJECT object, unsigned int ulIdentifier);
 	virtual bool CanUnblock(TInputData& data);
 };
+#endif
 
 #endif

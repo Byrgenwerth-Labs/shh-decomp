@@ -16,7 +16,7 @@ struct cvar
 	cvar() : OnChange(0), m_fPack(false), m_description(0) {}
 	virtual void getstring(TString* lpstrValue) const = 0;
 	virtual void setstring(const TString& strValue) = 0;
-	virtual const char* GetType() const { return "unknown"; } // FUNCTION: SHH 0x10f58890 // STUB: SHH360 0x829df840
+	virtual const char* GetType() const { return "unknown"; } // FUNCTION: SHH 0x10f58890 // FUNCTION: SHH360 0x829df840
 };
 
 template<class T>
@@ -36,7 +36,7 @@ struct cvfloat : public cvar_type<float>
 	cvfloat(float* lprValue) : cvar_type<float>(lprValue), m_rMin(-1e38f), m_rMax(1e38f) {}
 	virtual void setstring(const TString& strValue);
 	virtual void getstring(TString* lpstrValue) const;
-	virtual const char* GetType() const { return "number"; } // FUNCTION: SHH 0x10f58e00 // STUB: SHH360 0x829e2318
+	virtual const char* GetType() const { return "number"; } // FUNCTION: SHH 0x10f58e00 // FUNCTION: SHH360 0x829e2318
 };
 
 struct cvint : public cvar_type<int>
@@ -47,7 +47,7 @@ struct cvint : public cvar_type<int>
 	cvint(int* lpiValue) : cvar_type<int>(lpiValue), m_iMin(INT_MIN + 2), m_iMax(INT_MAX) {}
 	virtual void setstring(const TString& strValue);
 	virtual void getstring(TString* lpstrValue) const;
-	virtual const char* GetType() const { return "number"; } // FUNCTION: SHH 0x10f58f50 // STUB: SHH360 0x829e24d0
+	virtual const char* GetType() const { return "number"; } // FUNCTION: SHH 0x10f58f50 // FUNCTION: SHH360 0x829e24d0
 };
 
 struct cvbool : public cvar_type<bool>
@@ -55,7 +55,7 @@ struct cvbool : public cvar_type<bool>
 	cvbool(bool* lpfValue) : cvar_type<bool>(lpfValue) {}
 	virtual void setstring(const TString& strValue);
 	virtual void getstring(TString* lpstrValue) const;
-	virtual const char* GetType() const { return "boolean"; } // FUNCTION: SHH 0x10f58a70 // STUB: SHH360 0x829e2640
+	virtual const char* GetType() const { return "boolean"; } // FUNCTION: SHH 0x10f58a70 // FUNCTION: SHH360 0x829e2640
 };
 
 template<class T>
@@ -68,7 +68,7 @@ inline void cvar_type<T>::setstring(const TString&)
 }
 #include "../../../Standard/StdSimple.h"
 #include "../../../Standard/StdMathTrig.h"
-inline void cvfloat::setstring(const TString& strValue) { // FUNCTION: SHH 0x10f58bd0 // STUB: SHH360 0x829e2328
+inline void cvfloat::setstring(const TString& strValue) { // FUNCTION: SHH 0x10f58bd0 // FUNCTION: SHH360 0x829e2328
 	ASSERT(m_lpLink);
 	*m_lpLink = AToF(*strValue);
 
@@ -82,7 +82,7 @@ inline void cvfloat::setstring(const TString& strValue) { // FUNCTION: SHH 0x10f
 }
 
 
-inline void cvfloat::getstring(TString* lpstrValue) const { // FUNCTION: SHH 0x10f58d80 // STUB: SHH360 0x829e22a0
+inline void cvfloat::getstring(TString* lpstrValue) const { // FUNCTION: SHH 0x10f58d80 // FUNCTION: SHH360 0x829e22a0
 	ASSERT(m_lpLink);
 	lpstrValue->Set("%f", *m_lpLink);
 }
@@ -102,14 +102,14 @@ inline void cvfloat::getstring(TString* lpstrValue) const { // FUNCTION: SHH 0x1
 
 
 
-inline void cvint::setstring(const TString& strValue) // FUNCTION: SHH 0x10f58e20 // STUB: SHH360 0x829e24e0
+inline void cvint::setstring(const TString& strValue) // FUNCTION: SHH 0x10f58e20 // FUNCTION: SHH360 0x829e24e0
 {
 	ASSERT(m_lpLink);
 	*m_lpLink = AToI(*strValue);
 	cvar_type<int>::setstring(strValue);
 }
 
-inline void cvint::getstring(TString* lpstrValue) const // FUNCTION: SHH 0x10f58ee0 // STUB: SHH360 0x829e2460
+inline void cvint::getstring(TString* lpstrValue) const // FUNCTION: SHH 0x10f58ee0 // FUNCTION: SHH360 0x829e2460
 {
 	ASSERT(m_lpLink);
 	lpstrValue->Set("%d", *m_lpLink);
@@ -125,7 +125,7 @@ inline void cvint::getstring(TString* lpstrValue) const // FUNCTION: SHH 0x10f58
 
 
 
-inline void cvbool::setstring(const TString& strValue) // FUNCTION: SHH 0x10f588b0 // STUB: SHH360 0x829e2650
+inline void cvbool::setstring(const TString& strValue) // FUNCTION: SHH 0x10f588b0 // FUNCTION: SHH360 0x829e2650
 {
 	ASSERT(m_lpLink);
 	if (!StrICmp(*strValue, "true"))
@@ -144,7 +144,7 @@ inline void cvbool::setstring(const TString& strValue) // FUNCTION: SHH 0x10f588
 
 
 
-inline void cvbool::getstring(TString* lpstrValue) const // FUNCTION: SHH 0x10f589e0 // STUB: SHH360 0x829e25b0
+inline void cvbool::getstring(TString* lpstrValue) const // FUNCTION: SHH 0x10f589e0 // FUNCTION: SHH360 0x829e25b0
 {
 	ASSERT(m_lpLink);
 	lpstrValue->Set("%s", *m_lpLink ? "true" : "false");
@@ -157,17 +157,17 @@ struct cvstring : public cvar_type<TString>
 	cvstring(TString* lpcValue) : cvar_type<TString>(lpcValue) {}
 	virtual void setstring(const TString& strValue);
 	virtual void getstring(TString* lpstrValue) const;
-	virtual const char* GetType() const { return "string"; } // FUNCTION: SHH 0x10f58bb0 // STUB: SHH360 0x829e27e8
+	virtual const char* GetType() const { return "string"; } // FUNCTION: SHH 0x10f58bb0 // FUNCTION: SHH360 0x829e27e8
 };
 
-inline void cvstring::setstring(const TString& strValue) // FUNCTION: SHH 0x10f58a90 // STUB: SHH360 0x829e27f8
+inline void cvstring::setstring(const TString& strValue) // FUNCTION: SHH 0x10f58a90 // FUNCTION: SHH360 0x829e27f8
 {
 	ASSERT(m_lpLink);
 	*m_lpLink = strValue;
 	cvar_type<TString>::setstring(strValue);
 }
 
-inline void cvstring::getstring(TString* lpstrValue) const // FUNCTION: SHH 0x10f58b40 // STUB: SHH360 0x829e2780
+inline void cvstring::getstring(TString* lpstrValue) const // FUNCTION: SHH 0x10f58b40 // FUNCTION: SHH360 0x829e2780
 {
 	ASSERT(m_lpLink);
 	*lpstrValue = *m_lpLink;
@@ -182,9 +182,9 @@ struct cvcolor : public cvar_type<TColor>
 	cvcolor(TColor* lpstrValue) : cvar_type<TColor>(lpstrValue) {}
 	virtual void setstring(const TString& strValue);
 	virtual void getstring(TString* lpstrValue) const;
-	virtual const char* GetType() const { return "color"; } // FUNCTION: SHH 0x10f59550 // STUB: SHH360 0x829e2940
+	virtual const char* GetType() const { return "color"; } // FUNCTION: SHH 0x10f59550 // FUNCTION: SHH360 0x829e2940
 };
-inline void cvcolor::setstring(const TString& strValue) { // FUNCTION: SHH 0x10f58f70 // STUB: SHH360 0x829e2950
+inline void cvcolor::setstring(const TString& strValue) { // FUNCTION: SHH 0x10f58f70 // FUNCTION: SHH360 0x829e2950
 	ASSERT(m_lpLink);
 
 	char pszBuffer[4];
@@ -247,7 +247,7 @@ inline void cvcolor::setstring(const TString& strValue) { // FUNCTION: SHH 0x10f
 
 
 
-inline void cvcolor::getstring(TString* lpstrValue) const // FUNCTION: SHH 0x10f594b0 // STUB: SHH360 0x829e28c0
+inline void cvcolor::getstring(TString* lpstrValue) const // FUNCTION: SHH 0x10f594b0 // FUNCTION: SHH360 0x829e28c0
 {
 	ASSERT(m_lpLink);
 	if (lpstrValue)

@@ -1,3 +1,4 @@
+#ifndef _XBOX
 #include "StdMem_CallstackHelper.h"
 #include "StdMem_Helper.h"
 #include "StdString.h"
@@ -24,7 +25,6 @@ static DWORD (WINAPI *pSymSetOptions)(DWORD);
 static DWORD64 (WINAPI *pSymGetModuleBase64)(HANDLE, DWORD64);
 
 static char s_szSymbolPath[2048];
-
 
 
 
@@ -562,3 +562,4 @@ char* BuildSymbolPath() // FUNCTION: SHH 0x10cb3d80
 void WriteAddressData(void*, int, int, int, void**) // FUNCTION: SHH 0x10cb41f0
 {
 }
+#endif

@@ -105,7 +105,7 @@ void GAMEMODULES::GameInitString(float& elapse, unsigned int& flags) // FUNCTION
 }
 
 
-void GAMEMODULES::GameInitWeatherSystem(float& elapse, unsigned int& flags) // FUNCTION: SHH 0x10f6b540 // STUB: SHH360 0x829f5298
+void GAMEMODULES::GameInitWeatherSystem(float& elapse, unsigned int& flags) // FUNCTION: SHH 0x10f6b540 // FUNCTION: SHH360 0x829f5298
 {
 	if (!s_pWeatherManager)
 		s_pWeatherManager = new TRndWeatherManager;
@@ -115,7 +115,7 @@ void GAMEMODULES::GameInitWeatherSystem(float& elapse, unsigned int& flags) // F
 }
 
 
-void GAMEMODULES::GameUnInitWeatherSystem(float& elapse, unsigned int& flags) // FUNCTION: SHH 0x10f6b5d0 // STUB: SHH360 0x829f5360
+void GAMEMODULES::GameUnInitWeatherSystem(float& elapse, unsigned int& flags) // FUNCTION: SHH 0x10f6b5d0 // FUNCTION: SHH360 0x829f5360
 {
 	delete s_pWeatherManager;
 	s_pWeatherManager = 0;

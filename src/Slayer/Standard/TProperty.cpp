@@ -13,7 +13,7 @@ enum
 	PROPERTY_READ_ONLY_MASK = 0x0011, PROPERTY_STATIC = 0x8000
 };
 
-TProperty::TProperty() // FUNCTION: SHH 0x100c7840 // STUB: SHH360 0x827d7840
+TProperty::TProperty() // FUNCTION: SHH 0x100c7840 // FUNCTION: SHH360 0x827d7840
 {
 
 	offset = 0;
@@ -21,7 +21,9 @@ TProperty::TProperty() // FUNCTION: SHH 0x100c7840 // STUB: SHH360 0x827d7840
 	pszDesc = "";
 	flags = 0;
 	nSlayEdPropType = 0;
+#ifndef _XBOX
 	pszHelpText = "";
+#endif
 	nInstanceCount = 0;
 	pPropertySystemOwner = 0;
 	pHashNext = 0;
@@ -29,15 +31,13 @@ TProperty::TProperty() // FUNCTION: SHH 0x100c7840 // STUB: SHH360 0x827d7840
 	m_pPropertyNext = 0;
 
 
-
-
 }
 
-TProperty::~TProperty() // FUNCTION: SHH 0x100c7b00 // STUB: SHH360 0x827d7888
+TProperty::~TProperty() // FUNCTION: SHH 0x100c7b00 // FUNCTION: SHH360 0x827d7888
 {
 }
 
-TProperty* TProperty::GetFirstProperty() // FUNCTION: SHH 0x100c7b10 // STUB: SHH360 0x827d7898
+TProperty* TProperty::GetFirstProperty() // FUNCTION: SHH 0x100c7b10 // FUNCTION: SHH360 0x827d7898
 {
 	return pPropertySystemOwner->GetFirstProperty();
 }
@@ -45,12 +45,12 @@ TProperty* TProperty::GetFirstProperty() // FUNCTION: SHH 0x100c7b10 // STUB: SH
 
 
 
-void TProperty::SetFirstProperty(TProperty* pProperty) // FUNCTION: SHH 0x100c7b20 // STUB: SHH360 0x827d78b0
+void TProperty::SetFirstProperty(TProperty* pProperty) // FUNCTION: SHH 0x100c7b20 // FUNCTION: SHH360 0x827d78b0
 {
 	pPropertySystemOwner->SetFirstProperty(pProperty);
 }
 
-void TProperty::Register() // FUNCTION: SHH 0x100c7b30 // STUB: SHH360 0x827d78c8
+void TProperty::Register() // FUNCTION: SHH 0x100c7b30 // FUNCTION: SHH360 0x827d78c8
 {
 	CRASH_TRACE();
 
@@ -109,7 +109,7 @@ bool TProperty::Unregister() // FUNCTION: SHH 0x100c7bf0 // STUB: SHH360 0x827d7
 
 }
 
-void TProperty::UnregisterPropertyArray(TArray<TProperty*>& aPropertyArray) // FUNCTION: SHH 0x100c9a50 // STUB: SHH360 0x827d9478
+void TProperty::UnregisterPropertyArray(TArray<TProperty*>& aPropertyArray) // FUNCTION: SHH 0x100c9a50 // FUNCTION: SHH360 0x827d9478
 {
 	CRASH_TRACE();
 
@@ -124,7 +124,7 @@ void TProperty::UnregisterPropertyArray(TArray<TProperty*>& aPropertyArray) // F
 	aPropertyArray.Clear();
 }
 
-TProperty* TProperty::FindProperty(TArray<TProperty*>& aPropertyArray, int nOffset, bool bScanChildren) // FUNCTION: SHH 0x100c8f20 // STUB: SHH360 0x827d8800
+TProperty* TProperty::FindProperty(TArray<TProperty*>& aPropertyArray, int nOffset, bool bScanChildren) // FUNCTION: SHH 0x100c8f20 // FUNCTION: SHH360 0x827d8800
 {
 	CRASH_TRACE();
 
@@ -151,7 +151,7 @@ TProperty* TProperty::FindProperty(TArray<TProperty*>& aPropertyArray, int nOffs
 
 
 
-TProperty* TProperty::FindProperty(TArray<TProperty*>& aPropertyArray, const char* pszDescription, bool bScanChildren) // FUNCTION: SHH 0x100c9020 // STUB: SHH360 0x827d8930
+TProperty* TProperty::FindProperty(TArray<TProperty*>& aPropertyArray, const char* pszDescription, bool bScanChildren) // FUNCTION: SHH 0x100c9020 // FUNCTION: SHH360 0x827d8930
 {
 	CRASH_TRACE();
 
@@ -178,7 +178,7 @@ TProperty* TProperty::FindProperty(TArray<TProperty*>& aPropertyArray, const cha
 
 
 
-void TProperty::Init(short _offset, const char* _pszDesc, unsigned short _flags) // FUNCTION: SHH 0x100c7d20 // STUB: SHH360 0x827d7aa0
+void TProperty::Init(short _offset, const char* _pszDesc, unsigned short _flags) // FUNCTION: SHH 0x100c7d20 // FUNCTION: SHH360 0x827d7aa0
 {
 	if (_pszDesc)
 		pszDesc = _pszDesc;
@@ -188,7 +188,7 @@ void TProperty::Init(short _offset, const char* _pszDesc, unsigned short _flags)
 	flags = _flags;
 }
 
-void TProperty::InitProperty(const TProperty* pProperty) // FUNCTION: SHH 0x100c7d50 // STUB: SHH360 0x827d7ab8
+void TProperty::InitProperty(const TProperty* pProperty) // FUNCTION: SHH 0x100c7d50 // FUNCTION: SHH360 0x827d7ab8
 {
 	CRASH_TRACE();
 
@@ -196,15 +196,15 @@ void TProperty::InitProperty(const TProperty* pProperty) // FUNCTION: SHH 0x100c
 
 	maxItem = pProperty->maxItem;
 	nSlayEdPropType = pProperty->nSlayEdPropType;
+#ifndef _XBOX
 	pszHelpText = pProperty->pszHelpText;
+#endif
 	pPropertySystemOwner = pProperty->pPropertySystemOwner;
-
-
 
 
 }
 
-TProperty* TProperty::DuplicateProperty() const // FUNCTION: SHH 0x100c7e30 // STUB: SHH360 0x827d7b48
+TProperty* TProperty::DuplicateProperty() const // FUNCTION: SHH 0x100c7e30 // FUNCTION: SHH360 0x827d7b48
 {
 	CRASH_TRACE();
 
@@ -215,15 +215,15 @@ TProperty* TProperty::DuplicateProperty() const // FUNCTION: SHH 0x100c7e30 // S
 }
 
 
-const char* TProperty::GetHelpText() // FUNCTION: SHH 0x100c7ee0 // STUB: SHH360 0x827d7be0
+const char* TProperty::GetHelpText() // FUNCTION: SHH 0x100c7ee0 // FUNCTION: SHH360 0x827d7be0
 {
 
+#ifdef _XBOX
+	return 0;
+#else
 	return pszHelpText;
-
-
-
+#endif
 }
-
 
 
 
@@ -253,7 +253,7 @@ bool TProperty::Equals(const TProperty* pProperty, bool bCompareDesc) const // F
 
 }
 
-void TProperty::SetToDefault(void* aPropertyDataPtr, void* aPropertyDataPtrDefault, short nArrayIndex) // FUNCTION: SHH 0x100c8020 // STUB: SHH360 0x827d7cf0
+void TProperty::SetToDefault(void* aPropertyDataPtr, void* aPropertyDataPtrDefault, short nArrayIndex) // FUNCTION: SHH 0x100c8020 // FUNCTION: SHH360 0x827d7cf0
 {
 	CRASH_TRACE();
 
@@ -286,12 +286,12 @@ void TProperty::SetToDefault(void* aPropertyDataPtr, void* aPropertyDataPtrDefau
 
 
 
-TArray<TProperty *>* TProperty::GetChildren() // FUNCTION: SHH 0x100c8220 // STUB: SHH360 0x827d7e48
+TArray<TProperty *>* TProperty::GetChildren() // FUNCTION: SHH 0x100c8220 // FUNCTION: SHH360 0x827d7e48
 {
 	return 0;
 }
 
-bool TProperty::IsEqual(void* aPropertyDataPtr, TProperty* pProperty2, void* aPropertyDataPtr2, void* aPropertyDataPtrDefault, short nArrayIndex) // FUNCTION: SHH 0x100c8230 // STUB: SHH360 0x827d7e50
+bool TProperty::IsEqual(void* aPropertyDataPtr, TProperty* pProperty2, void* aPropertyDataPtr2, void* aPropertyDataPtrDefault, short nArrayIndex) // FUNCTION: SHH 0x100c8230 // FUNCTION: SHH360 0x827d7e50
 {
 	CRASH_TRACE();
 
@@ -329,7 +329,7 @@ bool TProperty::IsEqual(void* aPropertyDataPtr, TProperty* pProperty2, void* aPr
 	return bEqual;
 }
 
-bool TProperty::IsEqualItem(void* aPropertyDataPtr, TProperty* pProperty2, void* aPropertyDataPtr2, void* aPropertyDataPtrDefault, short nArrayIndex) // FUNCTION: SHH 0x100c83f0 // STUB: SHH360 0x827d8000
+bool TProperty::IsEqualItem(void* aPropertyDataPtr, TProperty* pProperty2, void* aPropertyDataPtr2, void* aPropertyDataPtrDefault, short nArrayIndex) // FUNCTION: SHH 0x100c83f0 // FUNCTION: SHH360 0x827d8000
 {
 	CRASH_TRACE();
 
@@ -374,7 +374,7 @@ bool TProperty::IsEqualItem(void* aPropertyDataPtr, TProperty* pProperty2, void*
 
 
 
-bool TProperty::IsSameAsDefault(void* aPropertyDataPtr, void* aPropertyDataPtrDefault, short nArrayIndex) // FUNCTION: SHH 0x100c8650 // STUB: SHH360 0x827d81a0
+bool TProperty::IsSameAsDefault(void* aPropertyDataPtr, void* aPropertyDataPtrDefault, short nArrayIndex) // FUNCTION: SHH 0x100c8650 // FUNCTION: SHH360 0x827d81a0
 {
 
 	CRASH_TRACE();
@@ -384,18 +384,18 @@ bool TProperty::IsSameAsDefault(void* aPropertyDataPtr, void* aPropertyDataPtrDe
 }
 
 
-TString TProperty::GetConstraintsString() const // FUNCTION: SHH 0x100c8760 // STUB: SHH360 0x827d8270
+TString TProperty::GetConstraintsString() const // FUNCTION: SHH 0x100c8760 // FUNCTION: SHH360 0x827d8270
 {
 	return maxItem ? TString("(max items: %d)", maxItem) : TString();
 }
 
-void TProperty::SerializeProperty(TArchive& aArchive, void* aPropertyDataPtr, void* aPropertyDataPtrDefault, short nArrayIndex) // FUNCTION: SHH 0x100c8850 // STUB: SHH360 0x827d8318
+void TProperty::SerializeProperty(TArchive& aArchive, void* aPropertyDataPtr, void* aPropertyDataPtrDefault, short nArrayIndex) // FUNCTION: SHH 0x100c8850 // FUNCTION: SHH360 0x827d8318
 {
 	CRASH_TRACE();
 	CRASH_TRACE_LABEL(pszDesc);
 	Serialize(aArchive, aPropertyDataPtr, aPropertyDataPtrDefault, nArrayIndex);
 }
-void TProperty::ConstrainProperty(void* aPropertyDataPtr, short nArrayIndex) // FUNCTION: SHH 0x100c8940 // STUB: SHH360 0x827d83d0
+void TProperty::ConstrainProperty(void* aPropertyDataPtr, short nArrayIndex) // FUNCTION: SHH 0x100c8940 // FUNCTION: SHH360 0x827d83d0
 {
 	CRASH_TRACE();
 	CRASH_TRACE_LABEL(pszDesc);
@@ -405,7 +405,7 @@ void TProperty::ConstrainProperty(void* aPropertyDataPtr, short nArrayIndex) // 
 
 
 
-void TProperty_GroupInterface::SetConstraints(const TArray<TProperty *>& aPropertyArray) // FUNCTION: SHH 0x100c9ca0 // STUB: SHH360 0x827d9718
+void TProperty_GroupInterface::SetConstraints(const TArray<TProperty *>& aPropertyArray) // FUNCTION: SHH 0x100c9ca0 // FUNCTION: SHH360 0x827d9718
 {
 	int nCount = aPropertyArray.Length();
 
@@ -413,7 +413,7 @@ void TProperty_GroupInterface::SetConstraints(const TArray<TProperty *>& aProper
 		dChild.Add(aPropertyArray[i]->DuplicateProperty());
 }
 
-void TProperty_GroupInterface::InitProperty(const TProperty* pProperty) // FUNCTION: SHH 0x100c8a30 // STUB: SHH360 0x827d8478
+void TProperty_GroupInterface::InitProperty(const TProperty* pProperty) // FUNCTION: SHH 0x100c8a30 // FUNCTION: SHH360 0x827d8478
 {
 	TProperty::InitProperty(pProperty);
 
@@ -421,27 +421,27 @@ void TProperty_GroupInterface::InitProperty(const TProperty* pProperty) // FUNCT
 	m_bDestroyChildren = static_cast<const TProperty_GroupInterface*>(pProperty)->m_bDestroyChildren;
 }
 
-int TProperty_GroupInterface::GetValidChildCount(void* const aPropertyDataPtr, short nArrayIndex) const // FUNCTION: SHH 0x100c8e10 // STUB: SHH360 0x827d8690
+int TProperty_GroupInterface::GetValidChildCount(void* const aPropertyDataPtr, short nArrayIndex) const // FUNCTION: SHH 0x100c8e10 // FUNCTION: SHH360 0x827d8690
 {
 	return dChild.Length();
 }
 
-bool TProperty_GroupInterface::IsChildValid(int nIndex, void* const aPropertyDataPtr, short nArrayIndex) const // FUNCTION: SHH 0x100c8a70 // STUB: SHH360 0x827d84d0
+bool TProperty_GroupInterface::IsChildValid(int nIndex, void* const aPropertyDataPtr, short nArrayIndex) const // FUNCTION: SHH 0x100c8a70 // FUNCTION: SHH360 0x827d84d0
 {
 	return true;
 }
 
-TArray<TProperty *>* TProperty_GroupInterface::GetChildren() // FUNCTION: SHH 0x100c8a80 // STUB: SHH360 0x827d84d8
+TArray<TProperty *>* TProperty_GroupInterface::GetChildren() // FUNCTION: SHH 0x100c8a80 // FUNCTION: SHH360 0x827d84d8
 {
 	return &dChild;
 }
 
-TString TProperty_GroupInterface::GetString(void* const aPropertyDataPtr, short nArrayIndex) const // FUNCTION: SHH 0x100c8a90 // STUB: SHH360 0x827d84e0
+TString TProperty_GroupInterface::GetString(void* const aPropertyDataPtr, short nArrayIndex) const // FUNCTION: SHH 0x100c8a90 // FUNCTION: SHH360 0x827d84e0
 {
 	return TString("%d Properties", GetValidChildCount(aPropertyDataPtr, nArrayIndex));
 }
 
-bool TProperty_GroupInterface::IsEqualItem(void* aPropertyDataPtr, TProperty* pProperty2, void* aPropertyDataPtr2, void* aPropertyDataPtrDefault, short nArrayIndex) // FUNCTION: SHH 0x100c9130 // STUB: SHH360 0x827d8a70
+bool TProperty_GroupInterface::IsEqualItem(void* aPropertyDataPtr, TProperty* pProperty2, void* aPropertyDataPtr2, void* aPropertyDataPtrDefault, short nArrayIndex) // FUNCTION: SHH 0x100c9130 // FUNCTION: SHH360 0x827d8a70
 {
 	bool bReturn = false;
 	TProperty_GroupInterface* pPropertyGroup2 = rtti_cast<TProperty_GroupInterface>(pProperty2);
@@ -482,7 +482,7 @@ bool TProperty_GroupInterface::IsEqualItem(void* aPropertyDataPtr, TProperty* pP
 	return bReturn;
 }
 
-void TProperty_GroupInterface::UpdateRefLinks(void* const aPropertyDataPtr, THash<unsigned char*>& aRefLinkHash, int nRefType) // FUNCTION: SHH 0x100c9300 // STUB: SHH360 0x827d8c90
+void TProperty_GroupInterface::UpdateRefLinks(void* const aPropertyDataPtr, THash<unsigned char*>& aRefLinkHash, int nRefType) // FUNCTION: SHH 0x100c9300 // FUNCTION: SHH360 0x827d8c90
 {
 	int nItem = 0;
 	int nItems = maxItem ? GetListLength(aPropertyDataPtr) : 1;
@@ -496,7 +496,7 @@ void TProperty_GroupInterface::UpdateRefLinks(void* const aPropertyDataPtr, THas
 		}
 	}
 }
-bool TProperty_GroupInterface::IsRef(void* const aPropertyDataPtr, unsigned char* nRef, int nRefType) // FUNCTION: SHH 0x100c9400 // STUB: SHH360 0x827d8df0
+bool TProperty_GroupInterface::IsRef(void* const aPropertyDataPtr, unsigned char* nRef, int nRefType) // FUNCTION: SHH 0x100c9400 // FUNCTION: SHH360 0x827d8df0
 {
 	bool bRef = false;
 	int nItem = 0;
@@ -518,7 +518,7 @@ bool TProperty_GroupInterface::IsRef(void* const aPropertyDataPtr, unsigned char
 }
 
 
-void TProperty_GroupInterface::UpdateRef(void* const aPropertyDataPtr, unsigned char* nRefOld, unsigned char* nRefNew, int nRefType) // FUNCTION: SHH 0x100c9540 // STUB: SHH360 0x827d8f70
+void TProperty_GroupInterface::UpdateRef(void* const aPropertyDataPtr, unsigned char* nRefOld, unsigned char* nRefNew, int nRefType) // FUNCTION: SHH 0x100c9540 // FUNCTION: SHH360 0x827d8f70
 {
 	int nItem = 0;
 	int nItems = maxItem ? GetListLength(aPropertyDataPtr) : 1;
@@ -532,7 +532,7 @@ void TProperty_GroupInterface::UpdateRef(void* const aPropertyDataPtr, unsigned 
 		}
 	}
 }
-void TProperty_GroupInterface::AccumulateRef(void* const aPropertyDataPtr, TArray<unsigned char*>& aRefArray, int nRefType) // FUNCTION: SHH 0x100c9640 // STUB: SHH360 0x827d90d8
+void TProperty_GroupInterface::AccumulateRef(void* const aPropertyDataPtr, TArray<unsigned char*>& aRefArray, int nRefType) // FUNCTION: SHH 0x100c9640 // FUNCTION: SHH360 0x827d90d8
 {
 	int nItem = 0;
 	int nItems = maxItem ? GetListLength(aPropertyDataPtr) : 1;
@@ -546,7 +546,7 @@ void TProperty_GroupInterface::AccumulateRef(void* const aPropertyDataPtr, TArra
 		}
 	}
 }
-void TProperty_GroupInterface::SerializeItem(TArchive& aArchive, void* aPropertyDataPtr, void* aPropertyDataPtrDefault) // FUNCTION: SHH 0x100c9d00 // STUB: SHH360 0x827d97e8
+void TProperty_GroupInterface::SerializeItem(TArchive& aArchive, void* aPropertyDataPtr, void* aPropertyDataPtrDefault) // FUNCTION: SHH 0x100c9d00 // FUNCTION: SHH360 0x827d97e8
 {
 	if (aPropertyDataPtr)
 	{
@@ -616,7 +616,7 @@ void TProperty_GroupInterface::SerializeItem(TArchive& aArchive, void* aProperty
 		}
 	}
 }
-void TProperty_GroupInterface::ConstrainItem(void* aPropertyDataPtr) // FUNCTION: SHH 0x100c9740 // STUB: SHH360 0x827d9238
+void TProperty_GroupInterface::ConstrainItem(void* aPropertyDataPtr) // FUNCTION: SHH 0x100c9740 // FUNCTION: SHH360 0x827d9238
 {
 	if (aPropertyDataPtr)
 	{
@@ -636,16 +636,16 @@ void TProperty_GroupInterface::ConstrainItem(void* aPropertyDataPtr) // FUNCTION
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x100c8de0 ??_GTProperty@@UAEPAXI@Z // STUB: SHH360 0x827d8648
+// FUNCTION: SHH 0x100c8de0 ??_GTProperty@@UAEPAXI@Z // FUNCTION: SHH360 0x827d8648
 // FUNCTION: SHH 0x100c98d0 ??_G?$TArray@PAUTProperty@@@@UAEPAXI@Z
 
+#ifndef _XBOX
 TProperty* TProperty::SetHelpText(const char* pHelpText) // FUNCTION: SHH 0x100c7ef0
 {
 	pszHelpText = pHelpText;
 	return this;
 }
-
-
+#endif
 
 
 
@@ -680,27 +680,27 @@ template TProperty_GroupInterface* rtti_cast<TProperty_GroupInterface>(TRTTI*);
 // FUNCTION: SHH 0x100c8ae0 ??0?$TArray@PAUTProperty@@@@QAE@XZ
 // FUNCTION: SHH 0x100c8b10 ?OnHeapSwitch@?$TArray@PAUTProperty@@@@UAEXXZ
 // FUNCTION: SHH 0x100c8b30 ?Length@?$TArray@PAUTProperty@@@@QBEHXZ
-// FUNCTION: SHH 0x100c8b40 ??$rtti_cast@UTProperty_GroupInterface@@@@YAPAUTProperty_GroupInterface@@PAUTRTTI@@@Z // STUB: SHH360 0x827d86a0
-// FUNCTION: SHH 0x100c8b80 ?IsPtrType@?$type_utils@PAUTProperty@@@@SA_NXZ // STUB: SHH360 0x827d8540
-// FUNCTION: SHH 0x100c8b90 ?IsInGlobalHeap@?$type_utils@PAUTProperty@@@@SA_NPBUTProperty@@@Z // STUB: SHH360 0x827d8548
+// FUNCTION: SHH 0x100c8b40 ??$rtti_cast@UTProperty_GroupInterface@@@@YAPAUTProperty_GroupInterface@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x827d86a0
+// FUNCTION: SHH 0x100c8b80 ?IsPtrType@?$type_utils@PAUTProperty@@@@SA_NXZ // FUNCTION: SHH360 0x827d8540
+// FUNCTION: SHH 0x100c8b90 ?IsInGlobalHeap@?$type_utils@PAUTProperty@@@@SA_NPBUTProperty@@@Z // FUNCTION: SHH360 0x827d8548
 // FUNCTION: SHH 0x100c8ba0 ?Begin@?$TArray@PAUTProperty@@@@QAEPAPAUTProperty@@XZ
 // FUNCTION: SHH 0x100c8bb0 ?End@?$TArray@PAUTProperty@@@@QAEPAPAUTProperty@@XZ
 // FUNCTION: SHH 0x100c8bc0 ?At@?$TArray@PAUTProperty@@@@QAEAAPAUTProperty@@H@Z
-// FUNCTION: SHH 0x100c8c80 ?At@?$TArray@PAUTProperty@@@@QBEABQAUTProperty@@H@Z // STUB: SHH360 0x827d8550
-// FUNCTION: SHH 0x100c8d40 ?Allocate@?$TArray@PAUTProperty@@@@CAPAPAUTProperty@@H@Z // STUB: SHH360 0x827d85d8
+// FUNCTION: SHH 0x100c8c80 ?At@?$TArray@PAUTProperty@@@@QBEABQAUTProperty@@H@Z // FUNCTION: SHH360 0x827d8550
+// FUNCTION: SHH 0x100c8d40 ?Allocate@?$TArray@PAUTProperty@@@@CAPAPAUTProperty@@H@Z // FUNCTION: SHH360 0x827d85d8
 // FUNCTION: SHH 0x100c8d70 ??$DestroyOpt@PAPAUTProperty@@@detail@opt@@YAXPAPAUTProperty@@0U?$IsPODTag@$00@01@@Z
-// FUNCTION: SHH 0x100c8d80 ??$UninitializedCopyOpt@PAPAUTProperty@@PAPAU1@@detail@opt@@YAXPAPAUTProperty@@00U?$IsPODTag@$00@01@@Z // STUB: SHH360 0x827d8600
-// FUNCTION: SHH 0x100c8db0 ??$MoveOpt@PAUTProperty@@@detail@opt@@YAXPAPAUTProperty@@00U?$IsPODTag@$00@01@@Z // STUB: SHH360 0x827d8628
+// FUNCTION: SHH 0x100c8d80 ??$UninitializedCopyOpt@PAPAUTProperty@@PAPAU1@@detail@opt@@YAXPAPAUTProperty@@00U?$IsPODTag@$00@01@@Z // FUNCTION: SHH360 0x827d8600
+// FUNCTION: SHH 0x100c8db0 ??$MoveOpt@PAUTProperty@@@detail@opt@@YAXPAPAUTProperty@@00U?$IsPODTag@$00@01@@Z // FUNCTION: SHH360 0x827d8628
 // FUNCTION: SHH 0x100c8e20 ??A?$TArray@PAUTProperty@@@@QAEAAPAUTProperty@@H@Z
-// FUNCTION: SHH 0x100c8e30 ??A?$TArray@PAUTProperty@@@@QBEABQAUTProperty@@H@Z // STUB: SHH360 0x827d8698
+// FUNCTION: SHH 0x100c8e30 ??A?$TArray@PAUTProperty@@@@QBEABQAUTProperty@@H@Z // FUNCTION: SHH360 0x827d8698
 // FUNCTION: SHH 0x100c8e40 ??$Destroy@PAPAUTProperty@@@opt@@YAXPAPAUTProperty@@0@Z
-// FUNCTION: SHH 0x100c8e50 ??$UninitializedCopy@PAPAUTProperty@@PAPAU1@@opt@@YAXPAPAUTProperty@@00@Z // STUB: SHH360 0x827d8710
-// FUNCTION: SHH 0x100c8e80 ?Erase@?$TArray@PAUTProperty@@@@QAEXPAPAUTProperty@@0@Z // STUB: SHH360 0x827d8738
-// FUNCTION: SHH 0x100c8ef0 ??$Move@PAPAUTProperty@@PAPAU1@@opt@@YAXPAPAUTProperty@@00@Z // STUB: SHH360 0x827d87e0
+// FUNCTION: SHH 0x100c8e50 ??$UninitializedCopy@PAPAUTProperty@@PAPAU1@@opt@@YAXPAPAUTProperty@@00@Z // FUNCTION: SHH360 0x827d8710
+// FUNCTION: SHH 0x100c8e80 ?Erase@?$TArray@PAUTProperty@@@@QAEXPAPAUTProperty@@0@Z // FUNCTION: SHH360 0x827d8738
+// FUNCTION: SHH 0x100c8ef0 ??$Move@PAPAUTProperty@@PAPAU1@@opt@@YAXPAPAUTProperty@@00@Z // FUNCTION: SHH360 0x827d87e0
 // FUNCTION: SHH 0x100c97b0 ??1?$TArray@PAUTProperty@@@@UAE@XZ
 // FUNCTION: SHH 0x100c9850 ?Clear@?$TArray@PAUTProperty@@@@QAEXXZ
 // FUNCTION: SHH 0x100c9880 ?OnHeapReset@?$TArray@PAUTProperty@@@@UAEXXZ
-// FUNCTION: SHH 0x100c9900 ?MoveToNewBuffer@?$TArray@PAUTProperty@@@@AAEXXZ // STUB: SHH360 0x827d92d0
-// FUNCTION: SHH 0x100c9960 ?SetAllocLength@?$TArray@PAUTProperty@@@@QAEXH@Z // STUB: SHH360 0x827d9360
-// FUNCTION: SHH 0x100c9b40 ?Expand@?$TArray@PAUTProperty@@@@AAEXH@Z // STUB: SHH360 0x827d9590
-// FUNCTION: SHH 0x100c9bb0 ?Add@?$TArray@PAUTProperty@@@@QAEHABQAUTProperty@@@Z // STUB: SHH360 0x827d9638
+// FUNCTION: SHH 0x100c9900 ?MoveToNewBuffer@?$TArray@PAUTProperty@@@@AAEXXZ // FUNCTION: SHH360 0x827d92d0
+// FUNCTION: SHH 0x100c9960 ?SetAllocLength@?$TArray@PAUTProperty@@@@QAEXH@Z // FUNCTION: SHH360 0x827d9360
+// FUNCTION: SHH 0x100c9b40 ?Expand@?$TArray@PAUTProperty@@@@AAEXH@Z // FUNCTION: SHH360 0x827d9590
+// FUNCTION: SHH 0x100c9bb0 ?Add@?$TArray@PAUTProperty@@@@QAEHABQAUTProperty@@@Z // FUNCTION: SHH360 0x827d9638

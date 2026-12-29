@@ -1,3 +1,6 @@
+#ifdef _XBOX
+#include "Slayer/Standard/StdStringTable.h"
+#endif
 #include "Slayer/Standard/StdHashString.h"
 #include "Slayer/Standard/TXMLPropertyFormatter.h"
 #include "AssetTree.h"
@@ -43,34 +46,31 @@ namespace
 }
 TAssetTree::TAssetTree()
 	: m_foundDuplicates(false), m_dSubdirectory(0), m_nSubdirectory(0),
-	  m_timeAndDateSerialized(0), m_fileStringTable(2048, 64) // FUNCTION: SHH 0x10bceca0 // STUB: SHH360 0x82ea7290
+	  m_timeAndDateSerialized(0), m_fileStringTable(2048, 64) // FUNCTION: SHH 0x10bceca0 // FUNCTION: SHH360 0x82ea7290
 {
-
 	m_pHashAllocator = new THashAllocator<unsigned short>(0);
-
 
 	for (int i = 0; i < RESOURCETYPE_COUNT_SAFETYMARGIN; ++i)
 		m_dGroup[i].m_pHash = &m_groupHashes[i];
 }
 
-
-
-TAssetTree::~TAssetTree() // FUNCTION: SHH 0x10bcee20 // STUB: SHH360 0x82ea65c0
+TAssetTree::~TAssetTree() // FUNCTION: SHH 0x10bcee20 // FUNCTION: SHH360 0x82ea65c0
 {
 	for (int i = 0; i < RESOURCETYPE_COUNT_SAFETYMARGIN; ++i)
 	{
 		m_groupHashes[i].Clear();
+#ifndef _XBOX
 		if (m_dGroup[i].m_pDirectoryHash)
 			delete m_dGroup[i].m_pDirectoryHash;
+#endif
 	}
-
 	if (m_dSubdirectory)
 		delete[] m_dSubdirectory;
 	delete m_pHashAllocator;
 	m_pHashAllocator = 0;
 }
 
-bool TAssetTree::QueryAssetExists(const char* pName, unsigned int type) const // FUNCTION: SHH 0x10bcefc0 // STUB: SHH360 0x82ea5420
+bool TAssetTree::QueryAssetExists(const char* pName, unsigned int type) const // FUNCTION: SHH 0x10bcefc0 // FUNCTION: SHH360 0x82ea5420
 {
 	ASSERTMSG(type<RESOURCETYPE_COUNT_SAFETYMARGIN, "Resource type out of range!");
 
@@ -83,7 +83,7 @@ bool TAssetTree::QueryAssetExists(const char* pName, unsigned int type) const //
 	return false;
 }
 
-bool TAssetTree::QueryAssetPath(const char* pName, unsigned int type, TFileName& output) const // FUNCTION: SHH 0x10bcf0a0 // STUB: SHH360 0x82ea54d0
+bool TAssetTree::QueryAssetPath(const char* pName, unsigned int type, TFileName& output) const // FUNCTION: SHH 0x10bcf0a0 // FUNCTION: SHH360 0x82ea54d0
 {
 	ASSERTMSG(type<RESOURCETYPE_COUNT_SAFETYMARGIN, "Resource type out of range!");
 
@@ -106,6 +106,9 @@ bool TAssetTree::QueryAssetPath(const char* pName, unsigned int type, TFileName&
 	}
 	return false;
 }
+
+
+
 
 void TAssetTree::QueryWildcards(const char* pName, unsigned int type, TArray<TFileName>& dName) const // FUNCTION: SHH 0x10bcf1e0 // STUB: SHH360 0x82ea82a8
 {
@@ -161,7 +164,7 @@ void TAssetTree::QueryWildcards(const char* pName, unsigned int type, TArray<TFi
 	}
 }
 
-void TAssetTree::QueryAll(TArray<const char*>& dOutput, unsigned int type) const // FUNCTION: SHH 0x10bcf760 // STUB: SHH360 0x82ea8818
+void TAssetTree::QueryAll(TArray<const char*>& dOutput, unsigned int type) const // FUNCTION: SHH 0x10bcf760 // FUNCTION: SHH360 0x82ea8818
 {
 	m_dGroup[type].m_pHash->AccumulateNames(dOutput);
 }
@@ -228,10 +231,7 @@ void TAssetTree::QueryAll(TArray<const char*>& dOutput, unsigned int type) const
 
 
 
-
-
-
-unsigned int TAssetTree::QueryAssetTimestamp(const char* pName, unsigned int type) const // FUNCTION: SHH 0x10bcfa90 // STUB: SHH360 0x82ea55e0
+unsigned int TAssetTree::QueryAssetTimestamp(const char* pName, unsigned int type) const // FUNCTION: SHH 0x10bcfa90 // FUNCTION: SHH360 0x82ea55e0
 {
 	ASSERTMSG(type<RESOURCETYPE_COUNT_SAFETYMARGIN, "Resource type out of range!");
 	ASSERTMSG(QueryAssetExists(pName, type), "Resource does not exist!");
@@ -243,19 +243,19 @@ unsigned int TAssetTree::QueryAssetTimestamp(const char* pName, unsigned int typ
 }
 
 
-const char* TAssetTree::QueryAssetDesc(unsigned int type) const // FUNCTION: SHH 0x10bcfc00 // STUB: SHH360 0x82ea32f8
+const char* TAssetTree::QueryAssetDesc(unsigned int type) const // FUNCTION: SHH 0x10bcfc00 // FUNCTION: SHH360 0x82ea32f8
 {
 	ASSERTMSG(type<RESOURCETYPE_COUNT_SAFETYMARGIN, "Resource type out of range!");
 	return m_dGroup[type].m_typeDescription;
 }
 
-const char* TAssetTree::QueryAssetExt(unsigned int type) const // FUNCTION: SHH 0x10bcfcb0 // STUB: SHH360 0x82ea3378
+const char* TAssetTree::QueryAssetExt(unsigned int type) const // FUNCTION: SHH 0x10bcfcb0 // FUNCTION: SHH360 0x82ea3378
 {
 	ASSERTMSG(type<RESOURCETYPE_COUNT_SAFETYMARGIN, "Resource type out of range!");
 	return m_dGroup[type].m_typeExtension;
 }
 
-bool TAssetTree::QueryTypeExt(const char* pszExt, unsigned int& outResType) const // FUNCTION: SHH 0x10bcfd60 // STUB: SHH360 0x82ea33f8
+bool TAssetTree::QueryTypeExt(const char* pszExt, unsigned int& outResType) const // FUNCTION: SHH 0x10bcfd60 // FUNCTION: SHH360 0x82ea33f8
 {
 	for (int i = 0; i < RESOURCETYPE_COUNT_SAFETYMARGIN; ++i)
 	{
@@ -269,7 +269,7 @@ bool TAssetTree::QueryTypeExt(const char* pszExt, unsigned int& outResType) cons
 }
 
 
-char* TAssetTree::BuildSubPath(const short index, const unsigned int strLength) const // FUNCTION: SHH 0x10bcfdc0 // STUB: SHH360 0x82ea3458
+char* TAssetTree::BuildSubPath(const short index, const unsigned int strLength) const // FUNCTION: SHH 0x10bcfdc0 // FUNCTION: SHH360 0x82ea3458
 {
 
 	char* pPath;
@@ -295,7 +295,7 @@ char* TAssetTree::BuildSubPath(const short index, const unsigned int strLength) 
 
 
 
-void TAssetTree::SerializeBinary(TArchive& archive) // FUNCTION: SHH 0x10bcfeb0 // STUB: SHH360 0x82ea9790
+void TAssetTree::SerializeBinary(TArchive& archive) // FUNCTION: SHH 0x10bcfeb0 // FUNCTION: SHH360 0x82ea9790
 {
 	unsigned int nTotalFilesPos;
 	unsigned int magicNum = ASSET_TREE_HEADER_MAGICNUM;
@@ -390,7 +390,7 @@ void TAssetTree::SerializeBinary(TArchive& archive) // FUNCTION: SHH 0x10bcfeb0 
 }
 
 
-int TAssetTree::TAssetGroup::SerializeBinary(TArchive& archive, TAssetTree* pParentTree, THashAllocator<unsigned short>* pAllocator) // FUNCTION: SHH 0x10bd0510 // STUB: SHH360 0x82ea8828
+int TAssetTree::TAssetGroup::SerializeBinary(TArchive& archive, TAssetTree* pParentTree, THashAllocator<unsigned short>* pAllocator) // FUNCTION: SHH 0x10bd0510 // FUNCTION: SHH360 0x82ea8828
 {
 	int numFiles = 0;
 	unsigned int magicNum = ASSET_TREE_GROUP_MAGICNUM;
@@ -433,12 +433,13 @@ int TAssetTree::TAssetGroup::SerializeBinary(TArchive& archive, TAssetTree* pPar
 
 
 
-
 		else
 		{
 
+#ifndef _XBOX
 			m_pDirectoryHash = new THashMulti<const char*>;
 			m_pDirectoryHash->SetDivisor(DIRECTORY_HASH_DIVISOR);
+#endif
 			int nFileDirPairs = 0;
 			archive << nFileDirPairs;
 
@@ -454,9 +455,10 @@ int TAssetTree::TAssetGroup::SerializeBinary(TArchive& archive, TAssetTree* pPar
 				item.SerializeBinary(archive, pParentTree, iFileIdx + i);
 				m_timeStamps.Add(item.m_Timestamp);
 				m_pHash->Insert(item.m_szFilename, static_cast<unsigned short>(item.m_Index));
+#ifndef _XBOX
 				m_pDirectoryHash->Insert(item.m_Index, item.m_szFilename);
+#endif
 			}
-
 		}
 
 	}
@@ -464,12 +466,10 @@ int TAssetTree::TAssetGroup::SerializeBinary(TArchive& archive, TAssetTree* pPar
 	return numFiles;
 }
 
-void TAssetTree::TFileDirPair::SerializeBinary(TArchive& archive, TAssetTree* pParentTree, unsigned short iFileIdx) // FUNCTION: SHH 0x10bd09f0 // STUB: SHH360 0x82ea5700
+void TAssetTree::TFileDirPair::SerializeBinary(TArchive& archive, TAssetTree* pParentTree, unsigned short iFileIdx) // FUNCTION: SHH 0x10bd09f0 // FUNCTION: SHH360 0x82ea5700
 {
 	unsigned int magicNum = ASSET_TREE_FILEDIR_MAGICNUM;
 	archive << magicNum;
-
-
 	if (archive.IsReading())
 		ASSERTMSG(magicNum == ASSET_TREE_FILEDIR_MAGICNUM, "Invalid header for asset FileDir pair!");
 
@@ -503,7 +503,7 @@ void TAssetTree::TSubdirectory::SerializeBinary(TArchive& archive, TAssetTree* p
 }
 
 
-void TAssetTree::XML_Serialize(TXMLPropertyFormatter& formatter) // FUNCTION: SHH 0x10bd0ca0 // STUB: SHH360 0x82eabf88
+void TAssetTree::XML_Serialize(TXMLPropertyFormatter& formatter) // FUNCTION: SHH 0x10bd0ca0 // FUNCTION: SHH360 0x82eabf88
 {
 	if (formatter.XML_IsReading())
 	{
@@ -530,7 +530,7 @@ void TAssetTree::XML_Serialize(TXMLPropertyFormatter& formatter) // FUNCTION: SH
 
 
 
-void TAssetTree::TAssetGroup::XML_Serialize(TXMLPropertyFormatter& formatter) // FUNCTION: SHH 0x10bd0ee0 // STUB: SHH360 0x82eab5f8
+void TAssetTree::TAssetGroup::XML_Serialize(TXMLPropertyFormatter& formatter) // FUNCTION: SHH 0x10bd0ee0 // FUNCTION: SHH360 0x82eab5f8
 {
 
 
@@ -582,15 +582,17 @@ void TAssetTree::TAssetGroup::XML_Serialize(TXMLPropertyFormatter& formatter) //
 			m_pHash = new THashString<unsigned short, 317>;
 
 
+#ifndef _XBOX
 			m_pDirectoryHash = new THashMulti<const char*>;
 			m_pDirectoryHash->SetDivisor(DIRECTORY_HASH_DIVISOR);
-
-
+#endif
 			for (int i = 0; i < fileList.Length(); ++i)
 			{
 				m_pHash->Insert(m_stringTable[i], static_cast<unsigned short>(fileList[i].m_Index));
+#ifndef _XBOX
 				// The XML directory hash stores string-table indices as pointer values.
 				m_pDirectoryHash->Insert(fileList[i].m_Index, reinterpret_cast<const char*>(i));
+#endif
 			}
 		}
 
@@ -612,8 +614,6 @@ void TAssetTree::TSubdirectory::XML_Serialize(TXMLPropertyFormatter& formatter) 
 	}
 	formatter.XML_Attr("Parent", m_idxParent);
 }
-
-
 
 void TAssetTree::TFileDirPair::XML_Serialize(TXMLPropertyFormatter& formatter) // FUNCTION: SHH 0x10bd1580 // The attribute calls agree, but the stack reservation and this offset differ. // FUNCTION: SHH360 0x82ea9e60
 {
@@ -1079,7 +1079,7 @@ bool TAssetTree::ConvertContext(TScanContext& context) // FUNCTION: SHH 0x10bd2d
 }
 
 
-
+#ifndef _XBOX
 void TAssetTree::SlayEd_QueryTypeTree(TAssetSubtree& output, unsigned int type) const // FUNCTION: SHH 0x10bcf790
 {
 	for (unsigned int i = 0; i < static_cast<unsigned int>(m_nSubdirectory); ++i)
@@ -1133,11 +1133,12 @@ bool TAssetTree::SlayEd_QueryTypeSubtree(unsigned int type, TAssetSubtree::TSubE
 	}
 	return bFound;
 }
+#endif
 
-
-
-
-TAssetTree::TAssetGroup::TAssetGroup() : m_pHash(0), m_stringTable(256, 64), m_pDirectoryHash(0) // FUNCTION: SHH 0x10bd4bc0 // STUB: SHH360 0x82ea7218
+TAssetTree::TAssetGroup::TAssetGroup() : m_pHash(0), m_stringTable(256, 64) // FUNCTION: SHH 0x10bd4bc0 // FUNCTION: SHH360 0x82ea7218
+#ifndef _XBOX
+	, m_pDirectoryHash(0)
+#endif
 {
 	m_typeDescription[0] = 0;
 	m_typeExtension[0] = 0;
@@ -1147,7 +1148,6 @@ TAssetTree::TAssetGroup::~TAssetGroup() // FUNCTION: SHH 0x10bd4c90 // FUNCTION:
 {
 	m_pHash = 0;
 }
-
 
 
 
@@ -1260,8 +1260,8 @@ bool TAssetTree::FoundDuplicates() const
 // FUNCTION: SHH 0x10bd9690 ??$Destroy@PAUTFileDirPair@TAssetTree@PackageSystem@@@opt@@YAXPAUTFileDirPair@TAssetTree@PackageSystem@@0@Z // FUNCTION: SHH360 0x82ea5f70
 // FUNCTION: SHH 0x10bd9700 ??$XML_ElementList@UTSubdirectory@TAssetTree@PackageSystem@@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDPAUTSubdirectory@TAssetTree@PackageSystem@@AAHH@Z // XML reader dispatch and element construction differ. // FUNCTION: SHH360 0x82eaa128
 // FUNCTION: SHH 0x10bd97c0 ??$XML_ElementList@UTSubdirectory@TAssetTree@PackageSystem@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDPAUTSubdirectory@TAssetTree@PackageSystem@@AAHH@Z // XML writer child construction and stream state differ. // FUNCTION: SHH360 0x82eaa250
-// FUNCTION: SHH 0x10bd9980 ??$XML_ElementList@UTAssetGroup@TAssetTree@PackageSystem@@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDPAUTAssetGroup@TAssetTree@PackageSystem@@AAHH@Z // XML reader dispatch and element construction differ. // STUB: SHH360 0x82eabbb8
-// FUNCTION: SHH 0x10bd9a40 ??$XML_ElementList@UTAssetGroup@TAssetTree@PackageSystem@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDPAUTAssetGroup@TAssetTree@PackageSystem@@AAHH@Z // XML writer child construction and stream state differ. // STUB: SHH360 0x82eabcd8
+// FUNCTION: SHH 0x10bd9980 ??$XML_ElementList@UTAssetGroup@TAssetTree@PackageSystem@@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDPAUTAssetGroup@TAssetTree@PackageSystem@@AAHH@Z // XML reader dispatch and element construction differ. // FUNCTION: SHH360 0x82eabbb8
+// FUNCTION: SHH 0x10bd9a40 ??$XML_ElementList@UTAssetGroup@TAssetTree@PackageSystem@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDPAUTAssetGroup@TAssetTree@PackageSystem@@AAHH@Z // XML writer child construction and stream state differ. // FUNCTION: SHH360 0x82eabcd8
 // FUNCTION: SHH 0x10bd9c00 ??$XML_ElementList@UTFileDirPair@TAssetTree@PackageSystem@@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTFileDirPair@TAssetTree@PackageSystem@@@@H@Z // XML reader dispatch and element construction differ. // FUNCTION: SHH360 0x82eaa440
 // FUNCTION: SHH 0x10bd9da0 ??$XML_ElementList@UTFileDirPair@TAssetTree@PackageSystem@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTFileDirPair@TAssetTree@PackageSystem@@@@H@Z // XML reader dispatch and element construction differ. // FUNCTION: SHH360 0x82eaa5d8
 // FUNCTION: SHH 0x10bd9ec0 ??$XML_ElementList@UTFileDirPair@TAssetTree@PackageSystem@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTFileDirPair@TAssetTree@PackageSystem@@@@H@Z // XML writer child construction and stream state differ. // FUNCTION: SHH360 0x82eaa740
@@ -1365,9 +1365,11 @@ template THashNode<PackageSystem::TDuplicateTracker*>* THashAllocator<PackageSys
 template int TArray<TString>::Sort_CmpProc_LessThan(TString const*, TString const*);
 template void TArray<PackageSystem::Helpers::TPathFilePair>::OnHeapSwitch();
 template void TArray<PackageSystem::Helpers::TPathFilePair>::OnHeapReset();
+#ifndef _XBOX
 template void TArray<PackageSystem::TAssetTree::TAssetSubtree::TSubEntry>::OnHeapSwitch();
 template void TArray<PackageSystem::TAssetTree::TAssetSubtree::TSubEntry>::OnHeapReset();
 template int TArray<PackageSystem::TAssetTree::TAssetSubtree::TSubEntry>::Add(PackageSystem::TAssetTree::TAssetSubtree::TSubEntry const&);
+#endif
 template void TArray<PackageSystem::TAssetTree::TSubdirectory>::OnHeapSwitch();
 template void TArray<PackageSystem::TAssetTree::TSubdirectory>::OnHeapReset();
 template void TArray<PackageSystem::TDirectoryTree::TSubDirPair>::OnHeapSwitch();
@@ -1388,8 +1390,10 @@ template PackageSystem::Helpers::TFileTimePair& TArray<PackageSystem::Helpers::T
 template PackageSystem::Helpers::TPathFilePair& TArray<PackageSystem::Helpers::TPathFilePair>::At(int);
 template void TArray<PackageSystem::Helpers::TFileTimePair>::OnHeapSwitch();
 template void TArray<PackageSystem::Helpers::TFileTimePair>::OnHeapReset();
+#ifndef _XBOX
 template void TArray<PackageSystem::TAssetTree::TAssetSubtree::TSubEntry>::Expand(int);
 template void TArray<PackageSystem::TAssetTree::TAssetSubtree::TSubEntry>::MoveToNewBuffer();
+#endif
 template THashNodeMulti<const char*>* THashMulti<const char*>::GetNewNode();
 template void TArray<PackageSystem::TAssetTree::TFileDirPair>::Expand(int);
 template void TArray<PackageSystem::TAssetTree::TFileDirPair>::MoveToNewBuffer();
@@ -1397,19 +1401,25 @@ template void TArray<PackageSystem::TDuplicateTracker*>::Clear();
 template PackageSystem::TDuplicateTracker*& TArray<PackageSystem::TDuplicateTracker*>::At(int);
 template void TArray<PackageSystem::TDuplicateTracker*>::Expand(int);
 template void TArray<PackageSystem::TDuplicateTracker*>::MoveToNewBuffer();
+#ifndef _XBOX
 template void TArray<PackageSystem::TAssetTree::TAssetSubtree::TSubEntry>::Add(const TArray<PackageSystem::TAssetTree::TAssetSubtree::TSubEntry>&);
 template void TArray<PackageSystem::TAssetTree::TAssetSubtree::TSubEntry>::SetAllocLength(int);
 template PackageSystem::TAssetTree::TAssetSubtree::TSubEntry* TArray<PackageSystem::TAssetTree::TAssetSubtree::TSubEntry>::Allocate(int);
+#endif
 template void THashMulti<const char*>::Clear();
 template void TArray<PackageSystem::TAssetTree::TFileDirPair>::SetLength(int, PackageSystem::TAssetTree::TFileDirPair const&);
 template void TArray<PackageSystem::TAssetTree::TFileDirPair>::SetAllocLength(int);
 template void TArray<PackageSystem::TDuplicateTracker*>::SetAllocLength(int);
 template PackageSystem::TDuplicateTracker** TArray<PackageSystem::TDuplicateTracker*>::Allocate(int);
+#ifndef _XBOX
 template void TArray<PackageSystem::TAssetTree::TAssetSubtree::TSubEntry>::Erase(PackageSystem::TAssetTree::TAssetSubtree::TSubEntry*, PackageSystem::TAssetTree::TAssetSubtree::TSubEntry*);
+#endif
 template void THashMulti<const char*>::FreeNode(THashNodeMulti<const char*>*);
 template void TArray<PackageSystem::TAssetTree::TFileDirPair>::Erase(PackageSystem::TAssetTree::TFileDirPair*, PackageSystem::TAssetTree::TFileDirPair*);
 template void TArray<PackageSystem::TDuplicateTracker*>::Erase(PackageSystem::TDuplicateTracker**, PackageSystem::TDuplicateTracker**);
+#ifndef _XBOX
 template void TArray<PackageSystem::TAssetTree::TAssetSubtree::TSubEntry>::Reset();
+#endif
 template void TArray<PackageSystem::Helpers::TFileTimePair>::Reset();
 template void TArray<PackageSystem::Helpers::TFileTimePair>::Add(const TArray<PackageSystem::Helpers::TFileTimePair>&);
 template int TArray<PackageSystem::Helpers::TFileTimePair>::Add(PackageSystem::Helpers::TFileTimePair const&);

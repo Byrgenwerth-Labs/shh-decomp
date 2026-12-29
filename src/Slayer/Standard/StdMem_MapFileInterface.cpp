@@ -5,7 +5,11 @@
 #include "StdMem_Track.h"
 #include <stdio.h>
 #include <string.h>
+#ifdef _XBOX
+#include <xtl.h>
+#else
 #include <windows.h>
+#endif
 
 // GLOBAL: SHH 0x11a72490
 TStdMem_MapFileInterface::TStackEntry* TStdMem_MapFileInterface::m_pEntryHead;
@@ -20,10 +24,6 @@ unsigned int TStdMem_MapFileInterface::m_preferredLoadAddress;
 
 // Bytes read by the Win32 map-file reader.
 static DWORD s_dummy;
-
-
-
-
 
 
 
@@ -222,7 +222,7 @@ void TStdMem_MapFileInterface::ProcessMapFile(const char* szMapFile, unsigned in
 
 
 
-bool IsHex(char c) // FUNCTION: SHH 0x10103f00 // STUB: SHH360 0x827e12a8
+bool IsHex(char c) // FUNCTION: SHH 0x10103f00 // FUNCTION: SHH360 0x827e12a8
 {
 	if ((c >= '0' && c <= '9')
 		|| (c >= 'a' && c <= 'f')
@@ -235,7 +235,7 @@ bool IsHex(char c) // FUNCTION: SHH 0x10103f00 // STUB: SHH360 0x827e12a8
 
 
 
-bool TStdMem_MapFileInterface::ProcessLine(const char* szLine, unsigned int nLineLen, TStackEntry& entry) // FUNCTION: SHH 0x10103f50 // STUB: SHH360 0x827e12f0
+bool TStdMem_MapFileInterface::ProcessLine(const char* szLine, unsigned int nLineLen, TStackEntry& entry) // FUNCTION: SHH 0x10103f50 // FUNCTION: SHH360 0x827e12f0
 {
 	if (nLineLen == 0)
 	{
@@ -603,7 +603,7 @@ bool TStdMem_MapFileInterface::ProcessLine(const char* szLine, unsigned int nLin
 
 
 
-void TStdMem_MapFileInterface::GetCallstackInfoForAddresses(const char* szMapFile, unsigned int* pAddresses, unsigned int nNumAddresses, TStackEntry* pDestEntries) // FUNCTION: SHH 0x10104570 // STUB: SHH360 0x827e1b60
+void TStdMem_MapFileInterface::GetCallstackInfoForAddresses(const char* szMapFile, unsigned int* pAddresses, unsigned int nNumAddresses, TStackEntry* pDestEntries) // FUNCTION: SHH 0x10104570 // FUNCTION: SHH360 0x827e1b60
 {
 	ProcessMapFile(szMapFile, pAddresses, nNumAddresses, pDestEntries);
 }

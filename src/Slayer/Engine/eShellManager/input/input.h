@@ -4,10 +4,8 @@
 #include "../../../Standard/StdAssert.h"
 #include "../../../Standard/StdDynArray.hpp"
 #include "../../../Standard/StdSimple.h"
-
 enum { MAX_INPUT_FRAMES = 60 };
 enum { MAX_NUM_KEYS = 256 };
-
 typedef unsigned char INPUT_DEVICE;
 enum
 {
@@ -17,23 +15,26 @@ enum
 	INPUT_DEVICE_CONTROLLER = 2,
 	INPUT_DEVICE_COUNT = 3
 };
-
+#ifdef _XBOX
+enum INPUT_OBJECT
+{
+	INPUT_OBJECT_INVALID = -1,
+#else
 typedef unsigned char INPUT_OBJECT;
 enum
 {
 	INPUT_OBJECT_INVALID = 0xff,
+#endif
 	INPUT_OBJECT_KEY = 0,
 	INPUT_OBJECT_AXIS = 1,
 	INPUT_OBJECT_BUTTON = 2,
 	INPUT_OBJECT_COUNT = 3
 };
-
 enum
 {
 	CONTROLLER_AXES = 6,
 	CONTROLLER_BUTTONS = 32
 };
-
 struct __declspec(align(16)) TInputData
 {
 	union
@@ -82,7 +83,6 @@ struct __declspec(align(16)) TInputData
 		CONTROLLER.m_rgrButtons[index] = static_cast<unsigned char>(value * 255.0f);
 	}
 };
-
 struct TObjectState
 {
 	int m_lOn;

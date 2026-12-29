@@ -1,7 +1,11 @@
 #ifndef EXCEPTIONS_H
 #define EXCEPTIONS_H
 
+#ifdef _XBOX
+#include <xtl.h>
+#else
 #include <windows.h>
+#endif
 #include "../TExceptionHandlerBase.h"
 
 struct TExceptionHandler : public TExceptionHandlerBase

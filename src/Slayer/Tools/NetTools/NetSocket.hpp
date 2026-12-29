@@ -61,7 +61,7 @@ struct TSocket
 	virtual int GetAvailable() const = 0;
 	virtual int GetOSHandle() const;
 
-	bool IsConnected() const { return m_connected; } // FUNCTION: SHH 0x111b8550 // STUB: SHH360 0x829f5d10
+	bool IsConnected() const { return m_connected; } // FUNCTION: SHH 0x111b8550 // FUNCTION: SHH360 0x829f5d10
 	bool IsListening() const { return m_listening; }
 	bool IsBlocking() const { return m_blocking; }
 	const TIPEndPoint& GetLocalEndPoint() const { return m_localEndPoint; }
@@ -87,12 +87,12 @@ protected:
 inline TSocket::TSocket(EAddressFamily domain, ESocketType socketType, EProtocolType protocolType)
 	: m_connected(false), m_listening(false), m_blocking(true),
 	  m_domain(domain), m_socketType(socketType), m_protocolType(protocolType),
-	  m_localEndPoint(TIPEndPoint::None()), m_remoteEndPoint(TIPEndPoint::None()) // FUNCTION: SHH 0x111babb0 // STUB: SHH360 0x829f8248
+	  m_localEndPoint(TIPEndPoint::None()), m_remoteEndPoint(TIPEndPoint::None()) // FUNCTION: SHH 0x111babb0 // FUNCTION: SHH360 0x829f8248
 {
 }
 
-inline TSocket::~TSocket() {} // FUNCTION: SHH 0x111bac70 // STUB: SHH360 0x829f8368
-inline int TSocket::GetOSHandle() const { return 0; } // FUNCTION: SHH 0x111bac60 // STUB: SHH360 0x829f8358
+inline TSocket::~TSocket() {} // FUNCTION: SHH 0x111bac70 // FUNCTION: SHH360 0x829f8368
+inline int TSocket::GetOSHandle() const { return 0; } // FUNCTION: SHH 0x111bac60 // FUNCTION: SHH360 0x829f8358
 
 namespace socket
 {

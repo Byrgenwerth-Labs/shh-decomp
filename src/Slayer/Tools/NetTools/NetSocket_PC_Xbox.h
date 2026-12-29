@@ -1,7 +1,11 @@
 #ifndef NETSOCKET_PC_XBOX_H
 #define NETSOCKET_PC_XBOX_H
 
+#ifdef _XBOX
+#include <xtl.h>
+#else
 #include <winsock2.h>
+#endif
 #include "NetSocket.hpp"
 
 namespace net_tools

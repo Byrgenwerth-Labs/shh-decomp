@@ -10,8 +10,8 @@ bool ___AssertAutoFail(const char* pFile, int line, const char* pCondition);
 
 // The macro's name is not recorded; ASSERTMSG is invented. ___s_bIgnore is the recorded name of its static.
 #ifdef _XBOX
-#define ASSERTMSG(condition, msg) { if (condition) {} else ___AssertFail(__FILE__, __LINE__, msg, #condition); }
-#define ASSERT(condition) { if (condition) {} else ___AssertAutoFail(__FILE__, __LINE__, #condition); }
+#define ASSERTMSG(condition, msg) { if (!(condition)) ___AssertFail(__FILE__, __LINE__, msg, #condition); }
+#define ASSERT(condition) { if (!(condition)) ___AssertAutoFail(__FILE__, __LINE__, #condition); }
 #else
 #define ASSERTMSG(condition, msg) \
 	{ \

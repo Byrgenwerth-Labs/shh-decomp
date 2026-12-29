@@ -1,8 +1,12 @@
 #ifndef I_XNAINPUT_H
 #define I_XNAINPUT_H
 
+#ifdef _XBOX
+#include <xtl.h>
+#else
 #include <windows.h>
 #include <XInput.h>
+#endif
 #include "input.h"
 
 struct TIF_Input_Implement;

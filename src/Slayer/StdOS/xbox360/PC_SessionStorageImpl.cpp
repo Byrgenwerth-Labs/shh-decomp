@@ -1,3 +1,4 @@
+#ifndef _XBOX
 #include <windows.h>
 #include <shlobj.h>
 #include <algorithm>
@@ -5,7 +6,6 @@
 #include "StdFileName.h"
 #include "../PC/pcStdFile.h"
 #include "../StdGlobalSessionStorage.h"
-
 namespace Sessions
 {
 
@@ -796,3 +796,4 @@ template void TArray<Sessions::TSessionPreview>::SetAllocLength(int);
 template Sessions::TSessionPreview* TArray<Sessions::TSessionPreview>::Allocate(int);
 // FUNCTION: SHH 0x10c159b0 ?Erase@?$TArray@UTSessionPreview@Sessions@@@@QAEXPAUTSessionPreview@Sessions@@0@Z
 template void TArray<Sessions::TSessionPreview>::Erase(Sessions::TSessionPreview*, Sessions::TSessionPreview*);
+#endif

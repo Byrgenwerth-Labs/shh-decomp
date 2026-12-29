@@ -280,7 +280,7 @@ protected:
 
 struct TSessionStorageManager
 {
-	TSessionStorageManager(TLoadSaveInterface* pInterface) : m_pInterface(pInterface) {}
+	TSessionStorageManager(TLoadSaveInterface* pInterface) : m_pInterface(pInterface) {} // FUNCTION: SHH360 0x82c56720
 	virtual void Init() = 0;
 	virtual void Tick() = 0;
 	virtual void GetPreviews(int, int) = 0;
@@ -289,7 +289,7 @@ struct TSessionStorageManager
 	virtual void DeleteGame(const char*, int, int) = 0;
 	virtual bool IsDeviceConnected(int) = 0;
 	virtual bool IsUserSignedIn(int) = 0;
-	virtual void OnUserSignedOut(int userId) {} // FUNCTION: SHH 0x10c14310 // STUB: SHH360 0x82c56738
+	virtual void OnUserSignedOut(int userId) {} // FUNCTION: SHH 0x10c14310 // FUNCTION: SHH360 0x82c56738
 	virtual void SetActiveUser(int) = 0;
 	virtual void RegisterAchievement(unsigned int) = 0;
 	virtual void RichPresence(unsigned int, unsigned int, bool) = 0;
@@ -298,7 +298,7 @@ struct TSessionStorageManager
 	virtual TSessionReturnCode SelectDevice(int, unsigned int, bool) = 0;
 	virtual TSessionReturnCode SignInCurrentUser() = 0;
 	virtual void GetCurrentDateAndTime(TSessionDateTime&) = 0;
-	virtual int GetUserSetting(int userId, TUserSetting settingIndex) { return 0; } // FUNCTION: SHH 0x10c14320 // STUB: SHH360 0x82c56740
+	virtual int GetUserSetting(int userId, TUserSetting settingIndex) { return 0; } // FUNCTION: SHH 0x10c14320 // FUNCTION: SHH360 0x82c56740
 	TLoadSaveInterface* GetInterface() const;
 
 protected:

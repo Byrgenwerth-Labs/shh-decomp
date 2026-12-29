@@ -177,7 +177,7 @@ inline void TRGB::Set(float _r, float _g, float _b) // FUNCTION: SHH 0x10c944e0 
 	b = _b;
 }
 
-inline void TRGB::Set(unsigned short nColor) // FUNCTION: SHH 0x10c94510 // STUB: SHH360 0x827c9118
+inline void TRGB::Set(unsigned short nColor) // FUNCTION: SHH 0x10c94510 // FUNCTION: SHH360 0x827c9118
 {
 	r = (nColor >> 11) / 31.0f;
 	// NOTE: The original masks green with 0x2f.
@@ -185,7 +185,7 @@ inline void TRGB::Set(unsigned short nColor) // FUNCTION: SHH 0x10c94510 // STUB
 	b = (nColor & 0x1f) / 31.0f;
 }
 
-inline void TRGB::Set(unsigned int nColor) // FUNCTION: SHH 0x10c94580 // STUB: SHH360 0x827c9198
+inline void TRGB::Set(unsigned int nColor) // FUNCTION: SHH 0x10c94580 // FUNCTION: SHH360 0x827c9198
 {
 	r = (nColor >> 16) / 255.0f;
 	g = ((nColor >> 8) & 0xff) / 255.0f;
@@ -215,7 +215,7 @@ inline TRGB TRGB::operator*(float fMul) const // FUNCTION: SHH 0x10297710 // FUN
 	return TRGB(r * fMul, g * fMul, b * fMul);
 }
 
-inline unsigned short TRGB::ConvertToShort() const // FUNCTION: SHH 0x10c945f0 // STUB: SHH360 0x827c9200
+inline unsigned short TRGB::ConvertToShort() const // FUNCTION: SHH 0x10c945f0 // FUNCTION: SHH360 0x827c9200
 {
 	unsigned short nRed = static_cast<unsigned short>(r * 31.0f);
 	unsigned short nGreen = static_cast<unsigned short>(g * 63.0f);
@@ -223,7 +223,7 @@ inline unsigned short TRGB::ConvertToShort() const // FUNCTION: SHH 0x10c945f0 /
 	return ((nRed * 64 + nGreen) * 32) + nBlue;
 }
 
-inline unsigned int TRGB::ConvertToLong() const // FUNCTION: SHH 0x10c94650 // STUB: SHH360 0x827c9268
+inline unsigned int TRGB::ConvertToLong() const // FUNCTION: SHH 0x10c94650 // FUNCTION: SHH360 0x827c9268
 {
 	return ((((0xff00 + static_cast<unsigned int>(r * 255.0f)) << 8)
 		+ static_cast<unsigned int>(g * 255.0f)) << 8)

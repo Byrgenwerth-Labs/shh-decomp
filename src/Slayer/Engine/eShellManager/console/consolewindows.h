@@ -58,7 +58,7 @@ inline int ClampConsoleExtent(int extent)
 		return extent;
 }
 
-inline void TConsoleWindow::SetExtent(int w, int h) // FUNCTION: SHH 0x10f62770 // STUB: SHH360 0x829df768
+inline void TConsoleWindow::SetExtent(int w, int h) // FUNCTION: SHH 0x10f62770 // FUNCTION: SHH360 0x829df768
 {
 	m_vExtent.x = float(ClampConsoleExtent<100>(w));
 	m_vExtent.y = float(ClampConsoleExtent<50>(h));

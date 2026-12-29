@@ -4,7 +4,13 @@
 #include "../../Standard/StdFilePlatformData.h"
 #include "../../Standard/StdString.h"
 #include "../TExceptionHandlerBase.h"
+#ifdef _XBOX
+#include <xtl.h>
+#undef FindClose
+static const DWORD INVALID_FILE_ATTRIBUTES = (DWORD)-1;
+#else
 #include <windows.h>
+#endif
 #include <direct.h>
 #include <io.h>
 #include "../../Standard/StdAssert.h"
@@ -28,12 +34,6 @@ bool IsDirtyDiscError(int error) // FUNCTION: SHH 0x10cbd230
 void DiskEjected() // FUNCTION: SHH 0x10cbd250
 {
 }
-
-
-
-
-
-
 
 
 
@@ -83,7 +83,7 @@ static void CALLBACK FileCallback(DWORD dwErrorCode, DWORD dwNumberOfBytesTransf
 	pFileData->m_isBusy = false;
 }
 
-unsigned int TFileDiscAccess::ConvertToStdFileAttributes(unsigned int systemAttr) // FUNCTION: SHH 0x10cbd260 // STUB: SHH360 0x82c54518
+unsigned int TFileDiscAccess::ConvertToStdFileAttributes(unsigned int systemAttr) // FUNCTION: SHH 0x10cbd260 // FUNCTION: SHH360 0x82c54518
 {
 	unsigned int stdFileAttr = 0;
 	stdFileAttr |= (systemAttr & FILE_ATTRIBUTE_ARCHIVE) ? StdFileArchive : 0;
@@ -100,7 +100,7 @@ unsigned int TFileDiscAccess::ConvertToStdFileAttributes(unsigned int systemAttr
 
 
 
-unsigned int TFileDiscAccess::ConvertFromStdFileAttributes(unsigned int stdFileAttr) // FUNCTION: SHH 0x10cbd2f0 // STUB: SHH360 0x82c54550
+unsigned int TFileDiscAccess::ConvertFromStdFileAttributes(unsigned int stdFileAttr) // FUNCTION: SHH 0x10cbd2f0 // FUNCTION: SHH360 0x82c54550
 {
 	unsigned int systemAttr = 0;
 	systemAttr |= (stdFileAttr & StdFileArchive) ? FILE_ATTRIBUTE_ARCHIVE : 0;
@@ -488,12 +488,12 @@ int TFileDiscAccess::SetFilePointerSync(TAsyncFileData* pFileData, int numBytes)
 
 
 
-char* StdOSFile::GetHostRoot() // FUNCTION: SHH 0x10cbe5a0 // STUB: SHH360 0x82c55240
+char* StdOSFile::GetHostRoot() // FUNCTION: SHH 0x10cbe5a0 // FUNCTION: SHH360 0x82c55240
 {
 	return "";
 }
 
-void StdOSFile::ConvertPathSeparators(const char* pRoot, char* pConverted, unsigned int rootLen) // FUNCTION: SHH 0x10cbe5b0 // STUB: SHH360 0x82c55250
+void StdOSFile::ConvertPathSeparators(const char* pRoot, char* pConverted, unsigned int rootLen) // FUNCTION: SHH 0x10cbe5b0 // FUNCTION: SHH360 0x82c55250
 {
 	StrCpy(pConverted, pRoot);
 
@@ -515,11 +515,11 @@ void StdOSFile::ConvertPathSeparators(const char* pRoot, char* pConverted, unsig
 
 
 
-void StdOSFile::GetCurrentWorkingDirectory(char* pBuffer, int buffSize) // FUNCTION: SHH 0x10cbe610 // STUB: SHH360 0x82c552c0
+void StdOSFile::GetCurrentWorkingDirectory(char* pBuffer, int buffSize) // FUNCTION: SHH 0x10cbe610 // FUNCTION: SHH360 0x82c552c0
 {
+#ifndef _XBOX
 	_getcwd(pBuffer, buffSize);
-
-
+#endif
 
 
 }
@@ -754,16 +754,16 @@ void StdOSFile::Close(void* fileHandle) // FUNCTION: SHH 0x10cbe8b0 // STUB: SHH
 
 
 
-bool StdOSFile::Lock(void* fileHandle) // FUNCTION: SHH 0x10cbe8c0 // STUB: SHH360 0x82c554e0
+bool StdOSFile::Lock(void* fileHandle) // FUNCTION: SHH 0x10cbe8c0 // FUNCTION: SHH360 0x82c554e0
 {
+#ifndef _XBOX
 	if (!LockFile(fileHandle, 0, 0, MAXDWORD, 0))
 	{
 		DWORD error = GetLastError();
 		return false;
 	}
+#endif
 	return true;
-
-
 
 
 }
@@ -772,16 +772,16 @@ bool StdOSFile::Lock(void* fileHandle) // FUNCTION: SHH 0x10cbe8c0 // STUB: SHH3
 
 
 
-bool StdOSFile::Unlock(void* fileHandle) // FUNCTION: SHH 0x10cbe8f0 // STUB: SHH360 0x82c554e8
+bool StdOSFile::Unlock(void* fileHandle) // FUNCTION: SHH 0x10cbe8f0 // FUNCTION: SHH360 0x82c554e8
 {
+#ifndef _XBOX
 	if (!UnlockFile(fileHandle, 0, 0, MAXDWORD, 0))
 	{
 		DWORD error = GetLastError();
 		return false;
 	}
+#endif
 	return true;
-
-
 
 
 }
@@ -921,8 +921,6 @@ unsigned int StdOSFile::TimeAndDate(const char* pFilename) // FUNCTION: SHH 0x10
 	StdFile::FindClose(nHandle);
 	return static_cast<unsigned int>(findData.time_write);
 
-
-
 }
 
 __int64 StdOSFile::TimeAndDate(const char* pFilename, FileData* pFileData) // FUNCTION: SHH 0x10cbeb00 // STUB: SHH360 0x82c55660
@@ -934,7 +932,11 @@ __int64 StdOSFile::TimeAndDate(const char* pFilename, FileData* pFileData) // FU
 	if (hFindFile == INVALID_HANDLE_VALUE)
 		return 0;
 
+#ifdef _XBOX
+	::CloseHandle(hFindFile);
+#else
 	::FindClose(hFindFile);
+#endif
 	if (pFileData)
 	{
 		MemSet(pFileData, 0, sizeof(*pFileData));
@@ -1019,8 +1021,6 @@ __int64 StdOSFile::TimeAndDate(const char* pFilename, FileData* pFileData) // FU
 
 
 
-
-
 		ASSERT(bGotTime);
 		pFileData->size = (static_cast<__int64>(findData.nFileSizeHigh) << 32) + findData.nFileSizeLow;
 		StrNCpy(pFileData->name, findData.cFileName, sizeof(pFileData->name));
@@ -1038,7 +1038,7 @@ __int64 StdOSFile::TimeAndDate(const char* pFilename, FileData* pFileData) // FU
 
 }
 
-bool StdOSFile::GetReadOnly(const char* pFilename) // FUNCTION: SHH 0x10cbecc0 // STUB: SHH360 0x82c55790
+bool StdOSFile::GetReadOnly(const char* pFilename) // FUNCTION: SHH 0x10cbecc0 // FUNCTION: SHH360 0x82c55790
 {
 	DWORD attr = GetFileAttributesA(pFilename);
 	if (attr == INVALID_FILE_ATTRIBUTES)
@@ -1046,7 +1046,7 @@ bool StdOSFile::GetReadOnly(const char* pFilename) // FUNCTION: SHH 0x10cbecc0 /
 	return (attr & FILE_ATTRIBUTE_READONLY) != 0;
 
 }
-bool StdOSFile::SetReadOnly(const char* pFilename, bool bReadOnly) // FUNCTION: SHH 0x10cbecf0 // STUB: SHH360 0x82c557d0
+bool StdOSFile::SetReadOnly(const char* pFilename, bool bReadOnly) // FUNCTION: SHH 0x10cbecf0 // FUNCTION: SHH360 0x82c557d0
 {
 	DWORD attr = GetFileAttributesA(pFilename);
 	if (attr == INVALID_FILE_ATTRIBUTES)
@@ -1059,24 +1059,24 @@ bool StdOSFile::SetReadOnly(const char* pFilename, bool bReadOnly) // FUNCTION: 
 
 }
 
-bool StdOSFile::Rename(const char* pFilename, const char* pNewName) // FUNCTION: SHH 0x10cbed40 // STUB: SHH360 0x82c55840
+bool StdOSFile::Rename(const char* pFilename, const char* pNewName) // FUNCTION: SHH 0x10cbed40 // FUNCTION: SHH360 0x82c55840
 {
 	return MoveFileExA(pFilename, pNewName, MOVEFILE_REPLACE_EXISTING) != FALSE;
 }
 
-bool StdOSFile::Copy(const char* pFilename, const char* pCopyName, bool bOverwrite) // FUNCTION: SHH 0x10cbed60 // STUB: SHH360 0x82c55870
+bool StdOSFile::Copy(const char* pFilename, const char* pCopyName, bool bOverwrite) // FUNCTION: SHH 0x10cbed60 // FUNCTION: SHH360 0x82c55870
 {
 	return CopyFileA(pFilename, pCopyName, !bOverwrite) != FALSE;
 
 }
 
-bool StdOSFile::Delete(const char* pFilename) // FUNCTION: SHH 0x10cbed90 // STUB: SHH360 0x82c558a8
+bool StdOSFile::Delete(const char* pFilename) // FUNCTION: SHH 0x10cbed90 // FUNCTION: SHH360 0x82c558a8
 {
 	return DeleteFileA(pFilename) != FALSE;
 }
 
 
-int StdOSFile::FindFirst(const char* pszFilename, _finddata64i32_t* pFindData) // FUNCTION: SHH 0x10cbedb0 // STUB: SHH360 0x82c558d8
+int StdOSFile::FindFirst(const char* pszFilename, _finddata64i32_t* pFindData) // FUNCTION: SHH 0x10cbedb0 // FUNCTION: SHH360 0x82c558d8
 {
 	bool enabled = TExceptionHandlerBase::IsExceptionHandlingEnabled();
 	TExceptionHandlerBase::EnableExceptionHandling(false);
@@ -1085,7 +1085,7 @@ int StdOSFile::FindFirst(const char* pszFilename, _finddata64i32_t* pFindData) /
 	return handle;
 }
 
-int StdOSFile::FindNext(int nHandle, _finddata64i32_t* pFindData) // FUNCTION: SHH 0x10cbedf0 // STUB: SHH360 0x82c55920
+int StdOSFile::FindNext(int nHandle, _finddata64i32_t* pFindData) // FUNCTION: SHH 0x10cbedf0 // FUNCTION: SHH360 0x82c55920
 {
 	bool enabled = TExceptionHandlerBase::IsExceptionHandlingEnabled();
 	TExceptionHandlerBase::EnableExceptionHandling(false);

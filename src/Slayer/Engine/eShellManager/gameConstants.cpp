@@ -8,11 +8,11 @@
 #include "../../StdGlobal/EGInterface.h"
 #include "../../StdGlobal/StdGlobalParams.h"
 
-
-
-
-
-
+#ifdef _XBOX
+#define DEFAULT_CONFIG_FILE "default_xbox360.cfg"
+#else
+#define DEFAULT_CONFIG_FILE "default_pc.cfg"
+#endif
 
 
 
@@ -27,23 +27,23 @@
 
 
 
-
 void TGameManager::AddConstants() // FUNCTION: SHH 0x10f62850 // STUB: SHH360 0x829ef6a0
 {
+#ifndef _XBOX
 	SET_GAME_CONSTANT(Static, relaunch, "relaunch", false);
 	SET_GAME_CONSTANT_RANGE(Static, reloadVidResWidth, "reloadVidResWidth", 0, INT_MIN + 2, INT_MAX);
 	SET_GAME_CONSTANT_RANGE(Static, reloadVidResHeight, "reloadVidResHeight", 0, INT_MIN + 2, INT_MAX);
 	SET_GAME_CONSTANT_RANGE(Static, reloadRefresh, "reloadRefresh", 0, INT_MIN + 2, INT_MAX);
 	SET_GAME_CONSTANT(Static, reloadFullScreen, "reloadFullScreen", true);
 	SET_GAME_CONSTANT(Static, reloadLowQualityShaders, "reloadLowQualityShaders", false);
+#endif
 	SET_GAME_CONSTANT(Static, strLevelName, "map", "");
 
 
-
 	SET_GAME_CONSTANT(Static, strPlayerName, "player", "");
+#ifndef _XBOX
 	SET_GAME_CONSTANT(Static, GoToLauncherOnCrash, "GoToLauncherOnCrash", true);
-
-
+#endif
 
 	SET_GAME_CONSTANT_RANGE(Static, playerMesh, "playerMesh", -1, INT_MIN + 2, INT_MAX);
 
@@ -192,9 +192,9 @@ void TGameManager::AddConstants() // FUNCTION: SHH 0x10f62850 // STUB: SHH360 0x
 
 
 	SET_GAME_CONSTANT_RANGE(Static, nextmap, "nextmap", 0, INT_MIN + 2, INT_MAX);
+#ifndef _XBOX
 	SET_GAME_CONSTANT(Static, ExitAfterLoad, "ExitAfterLoad", false);
-
-
+#endif
 
 	SET_GAME_CONSTANT(Static, secretSwitch, "secretSwitch", false);
 
@@ -354,9 +354,9 @@ void TGameManager::AddConstants() // FUNCTION: SHH 0x10f62850 // STUB: SHH360 0x
 
 
 	SET_GAME_CONSTANT(Static, minimizeWarnings, "minwarn", false);
+#ifndef _XBOX
 	SET_GAME_CONSTANT(Static, ignoreAborts, "ignoreAborts", false);
-
-
+#endif
 
 	SET_GAME_CONSTANT(Static, preserveBackBuffer, "preservebackbuffer", false);
 
@@ -897,10 +897,11 @@ void TGameManager::AddConstants() // FUNCTION: SHH 0x10f62850 // STUB: SHH360 0x
 
 	SET_GAME_CONSTANT(Static, strLevelAudioConfig, "levelAudioConfig", "");
 
-
 	SET_GAME_CONSTANT_RANGE(Static, minFileSizeforCompression, "minFileSizeforCompression", INT_MAX, INT_MIN + 2, INT_MAX);
+#ifndef _XBOX
 	SET_GAME_CONSTANT(Static, totallySweetHack_CamX, "totallySweetHack_CamX", false);
 	SET_GAME_CONSTANT(Static, totallySweetHack_CamY, "totallySweetHack_CamY", false);
+#endif
 }
 #undef SET_GAME_CONSTANT_RANGE
 #undef SET_GAME_CONSTANT
@@ -925,7 +926,6 @@ void TConstantContainer::Add(const char* const name, const char* const value) //
 
 bool TConstantContainer::AddConstant(const char* const name, bool* varRef) // FUNCTION: SHH 0x10f65240 // FUNCTION: SHH360 0x829ef2b8
 {
-
 
 	if (m_Constants.Find(name))
 		return false;
@@ -1100,9 +1100,9 @@ void TConstantContainer::SetValue(const char* const name, const char* const valu
 
 }
 
-void TGameManager::LoadConstants() // FUNCTION: SHH 0x10f65a50 // STUB: SHH360 0x829f19d0
+void TGameManager::LoadConstants() // FUNCTION: SHH 0x10f65a50 // FUNCTION: SHH360 0x829f19d0
 {
-	const TStdFileHandle* fileHandle = StdFile::Open(ReadAccess, "default_pc.cfg", false);
+	const TStdFileHandle* fileHandle = StdFile::Open(ReadAccess, DEFAULT_CONFIG_FILE, false);
 	if (StdFile::GetError(fileHandle))
 		return;
 	unsigned int size = StdFile::Length(fileHandle);

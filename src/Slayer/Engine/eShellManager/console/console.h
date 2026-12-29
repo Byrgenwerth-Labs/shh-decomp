@@ -22,8 +22,8 @@ struct TConsole : public TConsoleWindow, public TConsoleBase
 		TString m_strText;
 		TArray<TConsole::TTextWrap::TWrapInfo> m_dInfo;
 		TTextWrap(int iWidth = 0, float rScale = 1.0f) : m_iWidth(iWidth), m_rScale(rScale) {}
-		virtual ~TTextWrap() {} // FUNCTION: SHH 0x10f5a9a0 // STUB: SHH360 0x829e6888
-		void SetWidth(int iWidth) // FUNCTION: SHH 0x10f5a920 // STUB: SHH360 0x829ebfb8
+		virtual ~TTextWrap() {} // FUNCTION: SHH 0x10f5a9a0 // FUNCTION: SHH360 0x829e6888
+		void SetWidth(int iWidth) // FUNCTION: SHH 0x10f5a920 // FUNCTION: SHH360 0x829ebfb8
 		{
 			m_iWidth = iWidth;
 			if (!m_strText.IsEmpty())
@@ -73,13 +73,13 @@ struct TConsole : public TConsoleWindow, public TConsoleBase
 	virtual bool GetActive();
 	virtual bool GetMini();
 	virtual void SetActive(bool fActive, bool bMini);
-	virtual TVector2 GetTextExtents() const { return m_vTextExtent; } // FUNCTION: SHH 0x10f5a720 // STUB: SHH360 0x829e87a8
+	virtual TVector2 GetTextExtents() const { return m_vTextExtent; } // FUNCTION: SHH 0x10f5a720 // FUNCTION: SHH360 0x829e87a8
 	virtual void SetCommandLine(const char* commandLine);
-	virtual TConsoleWindow* GetMovingWindow() const { return m_lpMoving; } // FUNCTION: SHH 0x10f5a760 // STUB: SHH360 0x829e87c0
+	virtual TConsoleWindow* GetMovingWindow() const { return m_lpMoving; } // FUNCTION: SHH 0x10f5a760 // FUNCTION: SHH360 0x829e87c0
 	virtual void SetMovingWindow(TConsoleWindow* lpControl);
-	virtual TConsoleWindow* GetSizingWindow() const { return m_lpSizing; } // FUNCTION: SHH 0x10f5a780 // STUB: SHH360 0x829e87c8
-	virtual void SetSizingWindow(TConsoleWindow* lpControl) { m_lpSizing = lpControl; } // FUNCTION: SHH 0x10f5a7a0 // STUB: SHH360 0x829e87d0
-	virtual TConsoleWindow* GetConsoleWindow() { return this; } // FUNCTION: SHH 0x10f5a7c0 // STUB: SHH360 0x829e87d8
+	virtual TConsoleWindow* GetSizingWindow() const { return m_lpSizing; } // FUNCTION: SHH 0x10f5a780 // FUNCTION: SHH360 0x829e87c8
+	virtual void SetSizingWindow(TConsoleWindow* lpControl) { m_lpSizing = lpControl; } // FUNCTION: SHH 0x10f5a7a0 // FUNCTION: SHH360 0x829e87d0
+	virtual TConsoleWindow* GetConsoleWindow() { return this; } // FUNCTION: SHH 0x10f5a7c0 // FUNCTION: SHH360 0x829e87d8
 	const char* GetCommandLine();
 	virtual void SetExtent(int w, int h);
 	const TArray<TString>& GetHistory();
@@ -153,8 +153,8 @@ private:
 	TConsole::VariableImpl m_Variables;
 	TConsole::CommandImpl m_Commands;
 public:
-	virtual TConsoleInterface::TVariableContainer& Variables() { return m_Variables; } // FUNCTION: SHH 0x10f5a7e0 // STUB: SHH360 0x829e87e0
-	virtual TConsoleInterface::TCommandContainer& Commands() { return m_Commands; } // FUNCTION: SHH 0x10f5a800 // STUB: SHH360 0x829e87e8
+	virtual TConsoleInterface::TVariableContainer& Variables() { return m_Variables; } // FUNCTION: SHH 0x10f5a7e0 // FUNCTION: SHH360 0x829e87e0
+	virtual TConsoleInterface::TCommandContainer& Commands() { return m_Commands; } // FUNCTION: SHH 0x10f5a800 // FUNCTION: SHH360 0x829e87e8
 };
 
 #endif

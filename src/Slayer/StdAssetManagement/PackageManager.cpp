@@ -1,3 +1,6 @@
+#ifdef _XBOX
+#include "Slayer/Standard/StdStringTable.h"
+#endif
 #include "PackageManager.h"
 #include "../Standard/StdAssert.h"
 #include "../Standard/StdDynArray.hpp"
@@ -10,10 +13,7 @@
 using namespace PackageSystem;
 // GLOBAL: SHH 0x11b7a35b
 bool TPackage::m_InToolMode;
-
-
-
-
+// flags-x360: /GS-
 
 
 
@@ -37,7 +37,7 @@ void PackageSystem::TPackage::SetEngineMode() // FUNCTION: SHH 0x10be4320 // FUN
 
 
 
-bool TPackage::XML_Serialize(const char* filename, TPackage& package, const TAssetTree* tree, bool serializeChildren) // FUNCTION: SHH 0x10be43c0 // STUB: SHH360 0x82eb70c0
+bool TPackage::XML_Serialize(const char* filename, TPackage& package, const TAssetTree* tree, bool serializeChildren) // FUNCTION: SHH 0x10be43c0 // FUNCTION: SHH360 0x82eb70c0
 {
 	ASSERTMSG(serializeChildren ? tree!=NULL : TRUE, "Can't serialize children without a valid AssetTree!");
 	if (serializeChildren)
@@ -60,7 +60,7 @@ bool TPackage::XML_Serialize(const char* filename, TPackage& package, const TAss
 	return Serialize(filename, "AssetPackage", package, false);
 }
 
-bool TPackage::XML_Deserialize(const char* filename, TPackage*& pPackage, const TAssetTree* tree, bool serializeChildren) // FUNCTION: SHH 0x10be4610 // STUB: SHH360 0x82eb6b38
+bool TPackage::XML_Deserialize(const char* filename, TPackage*& pPackage, const TAssetTree* tree, bool serializeChildren) // FUNCTION: SHH 0x10be4610 // FUNCTION: SHH360 0x82eb6b38
 {
 	ASSERTMSG(serializeChildren ? tree!=NULL : TRUE, "Can't serialize children without a valid AssetTree!");
 
@@ -100,7 +100,7 @@ bool TPackage::XML_Deserialize(const char* filename, TPackage*& pPackage, const 
 }
 
 
-void TPackage::XML_Serialize(TXMLPropertyFormatter& formatter) // FUNCTION: SHH 0x10be49b0 // STUB: SHH360 0x82eb56d8
+void TPackage::XML_Serialize(TXMLPropertyFormatter& formatter) // FUNCTION: SHH 0x10be49b0 // FUNCTION: SHH360 0x82eb56d8
 {
 	if (formatter.XML_IsReading())
 		OptimizeStrings(); // Retail optimizes the existing string table when reading.
@@ -278,7 +278,7 @@ bool PackageSystem::TPackage::Create(const PackageSystem::TAssetTree* tree, cons
 }
 
 
-bool TPackage::AddPackage(const char* name, TPackage* parent) // FUNCTION: SHH 0x10be5870 // STUB: SHH360 0x82eb6db8
+bool TPackage::AddPackage(const char* name, TPackage* parent) // FUNCTION: SHH 0x10be5870 // FUNCTION: SHH360 0x82eb6db8
 {
 	ASSERTMSG(m_InToolMode, "No editing in non-tool mode!");
 	ASSERTMSG(m_pAssetTree, "Create the package with a valid asset tree!");
@@ -431,7 +431,7 @@ bool TPackage::RemoveAsset(const char* name, const RESOURCETYPE type, const shor
 
 
 
-void TPackage::OptimizeStrings() // FUNCTION: SHH 0x10be6380 // STUB: SHH360 0x82eb35c8
+void TPackage::OptimizeStrings() // FUNCTION: SHH 0x10be6380 // FUNCTION: SHH360 0x82eb35c8
 {
 	ASSERTMSG(m_stringTable.StringCount()>0, "Don't know what we're doing here!  Internal logic error!");
 
@@ -493,8 +493,8 @@ void TPackage::OptimizeStrings() // FUNCTION: SHH 0x10be6380 // STUB: SHH360 0x8
 // FUNCTION: SHH 0x10be79d0 ?OnHeapSwitch@?$TArray@PAUTPackage@PackageSystem@@@@UAEXXZ // FUNCTION: SHH360 0x82eafe98
 // FUNCTION: SHH 0x10be7a10 ?OnHeapReset@?$TArray@PAUTPackage@PackageSystem@@@@UAEXXZ // FUNCTION: SHH360 0x82eb1158
 // FUNCTION: SHH 0x10be7ad0 ?Add@?$TArray@PAUTPackage@PackageSystem@@@@QAEHABQAUTPackage@PackageSystem@@@Z // FUNCTION: SHH360 0x82eb2ac0
-// FUNCTION: SHH 0x10be7c30 ??$Serialize@UTPackage@PackageSystem@@@PackageSystem@@YA_NPBD0AAUTPackage@0@_N@Z // STUB: SHH360 0x82eb6fb8
-// FUNCTION: SHH 0x10be7e10 ??$Deserialize@UTPackage@PackageSystem@@@PackageSystem@@YA_NPBD0AAUTPackage@0@_N@Z // STUB: SHH360 0x82eb6830
+// FUNCTION: SHH 0x10be7c30 ??$Serialize@UTPackage@PackageSystem@@@PackageSystem@@YA_NPBD0AAUTPackage@0@_N@Z // FUNCTION: SHH360 0x82eb6fb8
+// FUNCTION: SHH 0x10be7e10 ??$Deserialize@UTPackage@PackageSystem@@@PackageSystem@@YA_NPBD0AAUTPackage@0@_N@Z // FUNCTION: SHH360 0x82eb6830
 // FUNCTION: SHH 0x10be82c0 ??1?$TArray@UTAssetRefSerializer@TPackage@PackageSystem@@@@UAE@XZ // FUNCTION: SHH360 0x82eb3978
 // FUNCTION: SHH 0x10be83c0 ?OnHeapSwitch@?$TArray@UTAssetRefSerializer@TPackage@PackageSystem@@@@UAEXXZ // FUNCTION: SHH360 0x82eaff58
 // FUNCTION: SHH 0x10be8400 ?OnHeapReset@?$TArray@UTAssetRefSerializer@TPackage@PackageSystem@@@@UAEXXZ // FUNCTION: SHH360 0x82eb3a20

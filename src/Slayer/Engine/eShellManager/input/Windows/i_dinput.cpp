@@ -1,3 +1,4 @@
+#ifndef _XBOX
 // include: c:\slayer\PC\Slayer\standard
 // include: c:\slayer\pc\slayer\engine\eshellmanager\input\windows\..
 #include <input.h>
@@ -17,7 +18,6 @@ namespace
 	const unsigned char BUTTON_PRESSED = 0x80;
 	const unsigned int DEBUG_KEY_FIRST_DELAY = 25;
 	const unsigned int DEBUG_KEY_REPEAT_DELAY = 2;
-
 	// GLOBAL: SHH 0x11df47c8
 	HWND s_hWnd;
 	// GLOBAL: SHH 0x11df47cc
@@ -861,3 +861,4 @@ template void TArray<TInputDevice*>::MoveToNewBuffer();
 template TCircularQueue<unsigned char, 60>::TCircularQueue();
 template void TCircularQueue<unsigned char, 60>::Add(const unsigned char&);
 template unsigned char& TCircularQueue<unsigned char, 60>::operator[](int);
+#endif

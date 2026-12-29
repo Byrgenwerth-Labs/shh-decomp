@@ -210,13 +210,13 @@ float TTickTime::m_tickTime = 1.0f / 60.0f;
 
 
 
-
-
-
-// FUNCTION: SHH 0x10c94450 // ORIGINAL-ASM: original PC inline __asm SSE probe (checked _mm_empty() and <xmmintrin.h> under /O2 /Ob2: _mm_empty omits movaps xmm0,xmm1 and any __m128 is dead-code eliminated while forcing and esp,-16; retail emits unaligned movaps xmm0,xmm1 + emms; X360 skips lines 216-233); needs owner ruling on counting ORIGINAL-ASM functions // STUB: SHH360 0x827c8fc0
+// FUNCTION: SHH 0x10c94450 // ORIGINAL-ASM: original PC inline __asm SSE probe (checked _mm_empty() and <xmmintrin.h> under /O2 /Ob2: _mm_empty omits movaps xmm0,xmm1 and any __m128 is dead-code eliminated while forcing and esp,-16; retail emits unaligned movaps xmm0,xmm1 + emms; X360 skips lines 216-233); needs owner ruling on counting ORIGINAL-ASM functions // FUNCTION: SHH360 0x827c8fc0
 // ORIGINAL-ASM: SSE capability probe executes movaps + emms under SEH
 bool QuerySSE()
 {
+#ifdef _XBOX
+	return true;
+#else
 	// The original probe executes SSE under a structured exception handler.
 	__try
 	{
@@ -231,4 +231,5 @@ bool QuerySSE()
 	{
 		return false;
 	}
+#endif
 }

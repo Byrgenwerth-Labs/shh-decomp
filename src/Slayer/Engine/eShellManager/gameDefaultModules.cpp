@@ -32,16 +32,16 @@
 #include "../eGraphics/Helpers/Rnd2DPrim.h"
 #include "../eGraphics/Helpers/Rnd3DPrim.h"
 #include "../../Standard/StdMemory.h"
+#ifdef _XBOX
+#include <xtl.h>
+#else
 #include <windows.h>
+#endif
 #include "../eGraphics/Geometry/RndIMM.h"
 #include "../eGraphics/VisualHints/RndVisualHint.h"
 #include "../../../SrcCore/GCore/GObjects/GO.h"
 #include "../../../SrcCore/GCore/IUIManager.h"
 #include "../../../SrcCore/GCore/GameLoadLog.h"
-
-
-
-
 // GLOBAL: SHH 0x11df4d9c
 bool g_ShuttingDown;
 
@@ -92,13 +92,13 @@ void GAMEMODULES::GameInitInput(float& elapse, unsigned int& flags) // FUNCTION:
 
 
 
-void GAMEMODULES::GameInitNetwork(float& elapse, unsigned int& flags) // FUNCTION: SHH 0x10f66e10 // STUB: SHH360 0x829f20f0
+void GAMEMODULES::GameInitNetwork(float& elapse, unsigned int& flags) // FUNCTION: SHH 0x10f66e10 // FUNCTION: SHH360 0x829f20f0
 {
 	TNetwork::Allocate();
 }
 
 
-void GAMEMODULES::GameUnInitNetwork(float& elapse, unsigned int& flags) // FUNCTION: SHH 0x10f66e20 // STUB: SHH360 0x829f20f8
+void GAMEMODULES::GameUnInitNetwork(float& elapse, unsigned int& flags) // FUNCTION: SHH 0x10f66e20 // FUNCTION: SHH360 0x829f20f8
 {
 	TNetwork::Deallocate();
 }
@@ -304,7 +304,7 @@ void GAMEMODULES::GameInitResourceManager(float& elapse, unsigned int& flags) //
 
 
 
-void GAMEMODULES::GameUnInitResourceManager(float& elapse, unsigned int& flags) // FUNCTION: SHH 0x10f67970 // STUB: SHH360 0x829f24c0
+void GAMEMODULES::GameUnInitResourceManager(float& elapse, unsigned int& flags) // FUNCTION: SHH 0x10f67970 // FUNCTION: SHH360 0x829f24c0
 {
 	if (IStandard->base.pIF->pRes)
 	{
@@ -313,7 +313,7 @@ void GAMEMODULES::GameUnInitResourceManager(float& elapse, unsigned int& flags) 
 	}
 }
 
-void GAMEMODULES::GameInitPackMode(float& elapse, unsigned int& flags) // FUNCTION: SHH 0x10f679d0 // STUB: SHH360 0x829f2520
+void GAMEMODULES::GameInitPackMode(float& elapse, unsigned int& flags) // FUNCTION: SHH 0x10f679d0 // FUNCTION: SHH360 0x829f2520
 {
 
 
@@ -363,14 +363,13 @@ void GAMEMODULES::GameUnInitStreamManager(float& elapse, unsigned int& flags) //
 
 
 
-void GAMEMODULES::GameInitFileSystem(float& elapse, unsigned int& flags) // FUNCTION: SHH 0x10f67c90 // STUB: SHH360 0x829f2748
+void GAMEMODULES::GameInitFileSystem(float& elapse, unsigned int& flags) // FUNCTION: SHH 0x10f67c90 // FUNCTION: SHH360 0x829f2748
 {
 
 
 
 
 }
-
 
 void GAMEMODULES::GameInitResolution(float& elapse, unsigned int& flags) // FUNCTION: SHH 0x10f67ca0 // STUB: SHH360 0x829f2750
 {
@@ -381,19 +380,21 @@ void GAMEMODULES::GameInitResolution(float& elapse, unsigned int& flags) // FUNC
 	window.m_hWnd = TShellInterface::GetInterface()->GetWindowHandle();
 	window.m_hInst = TShellInterface::GetInterface()->GetInstanceHandle();
 	TShellInterface::GetInterface()->GetWindowRectangle(window.m_winPos);
+#ifndef _XBOX
 	if (window.m_fullscreen)
 	{
 		SetWindowLong((HWND)window.m_hWnd, GWL_STYLE, WS_POPUP | WS_SYSMENU | WS_VISIBLE);
 	}
-
+#endif
 	int w = IStandard->base.pIF->pDynamicParams->ScreenResWidth;
 	int h = IStandard->base.pIF->pDynamicParams->ScreenResHeight;
+#ifndef _XBOX
 	if (IStandard->base.pIF->pStaticParams->relaunch)
 	{
 		w = IStandard->base.pIF->pStaticParams->reloadVidResWidth;
 		h = IStandard->base.pIF->pStaticParams->reloadVidResHeight;
 	}
-
+#endif
 	TRndDeviceManagerParams params;
 	params.m_screenWidth = w;
 	params.m_screenHeight = h;
@@ -406,16 +407,17 @@ void GAMEMODULES::GameInitResolution(float& elapse, unsigned int& flags) // FUNC
 	params.m_convertTriStripsIntoTriLists = IStandard->base.pIF->pStaticParams->convertTriStripsIntoTriLists;
 	params.m_disableVSync = IStandard->base.pIF->pStaticParams->disableVSync;
 	params.m_maxStackPoolPreAllocMem = 0x40000;
-
 	bool bLowQualityShaders = false;
 	if (IStandard && IStandard->base.pIF && IStandard->base.pIF->pDynamicParams)
 	{
 		bLowQualityShaders = IStandard->base.pIF->pDynamicParams->LowQualityShaders;
 	}
+#ifndef _XBOX
 	if (IStandard->base.pIF->pStaticParams->relaunch)
 	{
 		bLowQualityShaders = IStandard->base.pIF->pStaticParams->reloadLowQualityShaders;
 	}
+#endif
 	if (bLowQualityShaders)
 	{
 		params.m_buffFmt = RND_PIXELFORMAT_32BIT_INTEGER;
@@ -668,8 +670,6 @@ void GAMEMODULES::GameInitResolution(float& elapse, unsigned int& flags) // FUNC
 
 
 
-
-
 void GAMEMODULES::GameUnInitResolution(float& elapse, unsigned int& flags) // FUNCTION: SHH 0x10f67fb0 // STUB: SHH360 0x829f2990
 {
 	g_ShuttingDown = true;
@@ -680,7 +680,7 @@ void GAMEMODULES::GameUnInitResolution(float& elapse, unsigned int& flags) // FU
 
 
 
-void GAMEMODULES::GameInitConsole(float& elapse, unsigned int& flags) // FUNCTION: SHH 0x10f67fd0 // STUB: SHH360 0x829f2998
+void GAMEMODULES::GameInitConsole(float& elapse, unsigned int& flags) // FUNCTION: SHH 0x10f67fd0 // FUNCTION: SHH360 0x829f2998
 {
 
 
@@ -692,7 +692,7 @@ void GAMEMODULES::GameInitConsole(float& elapse, unsigned int& flags) // FUNCTIO
 }
 
 
-void GAMEMODULES::GameInitSystemComponent(float& elapse, unsigned int& flags) // FUNCTION: SHH 0x10f67fe0 // STUB: SHH360 0x829f3a40
+void GAMEMODULES::GameInitSystemComponent(float& elapse, unsigned int& flags) // FUNCTION: SHH 0x10f67fe0 // FUNCTION: SHH360 0x829f3a40
 {
 
 
@@ -715,7 +715,7 @@ void GAMEMODULES::GameInitSystemComponent(float& elapse, unsigned int& flags) //
 }
 
 
-void GAMEMODULES::GameUnInitSystemComponent(float& elapse, unsigned int& flags) // FUNCTION: SHH 0x10f68080 // STUB: SHH360 0x829f29a0
+void GAMEMODULES::GameUnInitSystemComponent(float& elapse, unsigned int& flags) // FUNCTION: SHH 0x10f68080 // FUNCTION: SHH360 0x829f29a0
 {
 
 
@@ -734,7 +734,7 @@ void GAMEMODULES::GameUnInitSystemComponent(float& elapse, unsigned int& flags) 
 }
 
 
-void GAMEMODULES::GameInitFirstMap(float& elapse, unsigned int& flags) // FUNCTION: SHH 0x10f680d0 // STUB: SHH360 0x829f2a00
+void GAMEMODULES::GameInitFirstMap(float& elapse, unsigned int& flags) // FUNCTION: SHH 0x10f680d0 // FUNCTION: SHH360 0x829f2a00
 {
 	gGame->LoadFirstMap();
 }
@@ -744,18 +744,18 @@ void GAMEMODULES::GameInitFirstMap(float& elapse, unsigned int& flags) // FUNCTI
 
 
 
-void GAMEMODULES::GameUpdateResourceManager(float& elapse, unsigned int& flags) // FUNCTION: SHH 0x10f680e0 // STUB: SHH360 0x829f2a10
+void GAMEMODULES::GameUpdateResourceManager(float& elapse, unsigned int& flags) // FUNCTION: SHH 0x10f680e0 // FUNCTION: SHH360 0x829f2a10
 {
 	if (IStandard->base.pIF->pRes)
 		IStandard->base.pIF->pRes->Tick(elapse, flags);
 }
 
-void GAMEMODULES::GameUpdateStreaming(float& elapse, unsigned int& flags) // FUNCTION: SHH 0x10f68110 // STUB: SHH360 0x829f2a40
+void GAMEMODULES::GameUpdateStreaming(float& elapse, unsigned int& flags) // FUNCTION: SHH 0x10f68110 // FUNCTION: SHH360 0x829f2a40
 {
 	if (IStandard->base.pIF->pStreamMgr)
 		IStandard->base.pIF->pStreamMgr->Tick(elapse, flags);
 }
-void GAMEMODULES::GameUpdateInput(float& elapse, unsigned int& flags) // FUNCTION: SHH 0x10f68140 // STUB: SHH360 0x829f2a70
+void GAMEMODULES::GameUpdateInput(float& elapse, unsigned int& flags) // FUNCTION: SHH 0x10f68140 // FUNCTION: SHH360 0x829f2a70
 {
 	float time = TGameManager::GetPrevInputElapsed() + TGameManager::GetElapsed();
 	int tickCount = int(time / (1.0f / 60.0f));
@@ -798,7 +798,7 @@ void GAMEMODULES::GameUpdateInput(float& elapse, unsigned int& flags) // FUNCTIO
 
 
 
-void GAMEMODULES::GameUpdateConsole(float& elapse, unsigned int& flags) // FUNCTION: SHH 0x10f681e0 // STUB: SHH360 0x829f2b20
+void GAMEMODULES::GameUpdateConsole(float& elapse, unsigned int& flags) // FUNCTION: SHH 0x10f681e0 // FUNCTION: SHH360 0x829f2b20
 {
 
 
@@ -827,7 +827,7 @@ void GAMEMODULES::GameUpdateDisplay(float& elapse, unsigned int& flags) // FUNCT
 	previousClocks = TTimerManager::GetClocks();
 }
 
-void* TPackFile::Resource_Load(TArchive& archive, int archiveLength, const TFileName& filename, void* pExtendedData) // FUNCTION: SHH 0x10f68820 // STUB: SHH360 0x829f1fd8
+void* TPackFile::Resource_Load(TArchive& archive, int archiveLength, const TFileName& filename, void* pExtendedData) // FUNCTION: SHH 0x10f68820 // FUNCTION: SHH360 0x829f1fd8
 {
 	TPackFile* pPack = reinterpret_cast<TPackFile*>(new unsigned char[archiveLength]);
 	archive.Serialize(pPack, archiveLength);
@@ -835,7 +835,7 @@ void* TPackFile::Resource_Load(TArchive& archive, int archiveLength, const TFile
 	return pPack;
 }
 
-void TPackFile::Resource_Unload(void* pData) // FUNCTION: SHH 0x10f68880 // STUB: SHH360 0x829f2038
+void TPackFile::Resource_Unload(void* pData) // FUNCTION: SHH 0x10f68880 // FUNCTION: SHH360 0x829f2038
 {
 	delete[] static_cast<unsigned char*>(pData);
 }

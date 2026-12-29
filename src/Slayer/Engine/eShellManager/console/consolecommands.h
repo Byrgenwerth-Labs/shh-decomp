@@ -6,13 +6,13 @@
 
 struct TConsoleCommandHelp : public TConsoleCommand
 {
-	virtual const char* GetDescription() const { return "Get a list of available commands"; } // FUNCTION: SHH 0x10f58790 // STUB: SHH360 0x829e2ce0
+	virtual const char* GetDescription() const { return "Get a list of available commands"; } // FUNCTION: SHH 0x10f58790 // FUNCTION: SHH360 0x829e2ce0
 	virtual bool Execute(const TArray<TString>& dArgs);
 };
 
 struct TConsoleCommandListVars : public TConsoleCommand
 {
-	virtual const char* GetDescription() const { return "Get a list of available console variables"; } // FUNCTION: SHH 0x10f587b0 // STUB: SHH360 0x829e2d40
+	virtual const char* GetDescription() const { return "Get a list of available console variables"; } // FUNCTION: SHH 0x10f587b0 // FUNCTION: SHH360 0x829e2d40
 	virtual bool Execute(const TArray<TString>& dArgs);
 };
 
@@ -48,13 +48,13 @@ struct TConsoleCommandSizeWindow : public TConsoleCommand
 
 struct TConsoleCommandSavePrefs : public TConsoleCommand
 {
-	virtual const char* GetDescription() const { return "Save out preferences"; } // FUNCTION: SHH 0x10f587d0 // STUB: SHH360 0x829e2da0
+	virtual const char* GetDescription() const { return "Save out preferences"; } // FUNCTION: SHH 0x10f587d0 // FUNCTION: SHH360 0x829e2da0
 	virtual bool Execute(const TArray<TString>& dArgs);
 };
 
 struct TConsoleCommandSaveVars : public TConsoleCommand
 {
-	virtual const char* GetDescription() const { return "Save out console variables"; } // FUNCTION: SHH 0x10f587f0 // STUB: SHH360 0x829e2e00
+	virtual const char* GetDescription() const { return "Save out console variables"; } // FUNCTION: SHH 0x10f587f0 // FUNCTION: SHH360 0x829e2e00
 	virtual bool Execute(const TArray<TString>& dArgs);
 };
 

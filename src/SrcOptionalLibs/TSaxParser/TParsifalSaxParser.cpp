@@ -2,7 +2,11 @@
 #include "../../Slayer/Standard/StdAssert.h"
 #include "../../Slayer/Standard/TSaxNode.h"
 #include "../../Slayer/Standard/TXMLAttribute.h"
+#ifdef _XBOX
+#include <xtl.h>
+#else
 #include <windows.h>
+#endif
 #define XMLCH_DEFINED
 typedef char XMLCH;
 #include "../../3rdparty/parsifallib/src/parsifal.h"
@@ -24,18 +28,14 @@ typedef char XMLCH;
 
 
 
-
-
-
-
-TParsifalSaxParser::TParsifalSaxParser() : m_pParsifalParser(0), m_bParserRequiresReset(true) // FUNCTION: SHH 0x10f6bcc0 // STUB: SHH360 0x82c4ff30
+TParsifalSaxParser::TParsifalSaxParser() : m_pParsifalParser(0), m_bParserRequiresReset(true) // FUNCTION: SHH 0x10f6bcc0 // FUNCTION: SHH360 0x82c4ff30
 {
 }
 
 
 
 
-TParsifalSaxParser::~TParsifalSaxParser() // FUNCTION: SHH 0x10f6bcf0 // STUB: SHH360 0x82c50208
+TParsifalSaxParser::~TParsifalSaxParser() // FUNCTION: SHH 0x10f6bcf0 // FUNCTION: SHH360 0x82c50208
 {
 	FreeParser();
 }
@@ -43,7 +43,7 @@ TParsifalSaxParser::~TParsifalSaxParser() // FUNCTION: SHH 0x10f6bcf0 // STUB: S
 
 
 
-bool TParsifalSaxParser::Init() // FUNCTION: SHH 0x10f6bd50 // STUB: SHH360 0x82c50688
+bool TParsifalSaxParser::Init() // FUNCTION: SHH 0x10f6bd50 // FUNCTION: SHH360 0x82c50688
 {
 	if (!m_pParsifalParser)
 	{
@@ -74,7 +74,7 @@ bool TParsifalSaxParser::Init() // FUNCTION: SHH 0x10f6bd50 // STUB: SHH360 0x82
 
 
 
-bool TParsifalSaxParser::Parse(TSaxXMLHandlerInterface* pEventHandler, const char* pDataBuffer, int nDataBufferSize) // FUNCTION: SHH 0x10f6be90 // STUB: SHH360 0x82c50368
+bool TParsifalSaxParser::Parse(TSaxXMLHandlerInterface* pEventHandler, const char* pDataBuffer, int nDataBufferSize) // FUNCTION: SHH 0x10f6be90 // FUNCTION: SHH360 0x82c50368
 {
 
 	if (m_bParserRequiresReset)
@@ -107,7 +107,7 @@ bool TParsifalSaxParser::Parse(TSaxXMLHandlerInterface* pEventHandler, const cha
 
 
 
-bool TParsifalSaxParser::FreeParser() // FUNCTION: SHH 0x10f6c030 // STUB: SHH360 0x82c4ff80
+bool TParsifalSaxParser::FreeParser() // FUNCTION: SHH 0x10f6c030 // FUNCTION: SHH360 0x82c4ff80
 {
 
 	if (m_pParsifalParser)
@@ -125,7 +125,7 @@ bool TParsifalSaxParser::FreeParser() // FUNCTION: SHH 0x10f6c030 // STUB: SHH36
 
 
 
-bool TParsifalSaxParser::SetParserParameters() // FUNCTION: SHH 0x10f6c070 // STUB: SHH360 0x82c4ffd0
+bool TParsifalSaxParser::SetParserParameters() // FUNCTION: SHH 0x10f6c070 // FUNCTION: SHH360 0x82c4ffd0
 {
 	if (m_pParsifalParser)
 		return true;
@@ -136,7 +136,7 @@ bool TParsifalSaxParser::SetParserParameters() // FUNCTION: SHH 0x10f6c070 // ST
 
 
 
-int TParsifalSaxParser::Parsifal_StartDocument(void* pUserData) // FUNCTION: SHH 0x10f6c090 // STUB: SHH360 0x82c4ffe8
+int TParsifalSaxParser::Parsifal_StartDocument(void* pUserData) // FUNCTION: SHH 0x10f6c090 // FUNCTION: SHH360 0x82c4ffe8
 {
 	TParsifalSaxParser* pParser = static_cast<TParsifalSaxParser*>(pUserData);
 	return pParser->Send_StartDocumentEvent() ? XML_OK : XML_ABORT;
@@ -146,7 +146,7 @@ int TParsifalSaxParser::Parsifal_StartDocument(void* pUserData) // FUNCTION: SHH
 
 
 
-int TParsifalSaxParser::Parsifal_EndDocument(void* pUserData) // FUNCTION: SHH 0x10f6c0b0 // STUB: SHH360 0x82c50018
+int TParsifalSaxParser::Parsifal_EndDocument(void* pUserData) // FUNCTION: SHH 0x10f6c0b0 // FUNCTION: SHH360 0x82c50018
 {
 	TParsifalSaxParser* pParser = static_cast<TParsifalSaxParser*>(pUserData);
 	return pParser->Send_EndDocumentEvent() ? XML_OK : XML_ABORT;
@@ -156,7 +156,7 @@ int TParsifalSaxParser::Parsifal_EndDocument(void* pUserData) // FUNCTION: SHH 0
 
 
 
-int TParsifalSaxParser::Parsifal_StartElementHandler(void* pUserData, const char* pUri, const char* pLocalName, const char* pQName, tagXMLVECTOR* atts) // FUNCTION: SHH 0x10f6c0d0 // STUB: SHH360 0x82c50530
+int TParsifalSaxParser::Parsifal_StartElementHandler(void* pUserData, const char* pUri, const char* pLocalName, const char* pQName, tagXMLVECTOR* atts) // FUNCTION: SHH 0x10f6c0d0 // FUNCTION: SHH360 0x82c50530
 {
 
 
@@ -209,7 +209,7 @@ int TParsifalSaxParser::Parsifal_StartElementHandler(void* pUserData, const char
 
 
 
-int TParsifalSaxParser::Parsifal_EndElementHandler(void* pUserData, const char* pUri, const char* pLocalName, const char* pQName) // FUNCTION: SHH 0x10f6c250 // STUB: SHH360 0x82c50048
+int TParsifalSaxParser::Parsifal_EndElementHandler(void* pUserData, const char* pUri, const char* pLocalName, const char* pQName) // FUNCTION: SHH 0x10f6c250 // FUNCTION: SHH360 0x82c50048
 {
 
 
@@ -222,7 +222,7 @@ int TParsifalSaxParser::Parsifal_EndElementHandler(void* pUserData, const char* 
 
 
 
-int TParsifalSaxParser::Parsifal_CharactersHandler(void* pUserData, const char* pChars, int cbSize) // FUNCTION: SHH 0x10f6c2d0 // STUB: SHH360 0x82c500a8
+int TParsifalSaxParser::Parsifal_CharactersHandler(void* pUserData, const char* pChars, int cbSize) // FUNCTION: SHH 0x10f6c2d0 // FUNCTION: SHH360 0x82c500a8
 {
 
 
@@ -239,7 +239,7 @@ int TParsifalSaxParser::Parsifal_CharactersHandler(void* pUserData, const char* 
 
 
 
-void TParsifalSaxParser::Parsifal_ErrorHandler(tagXMLPARSER* parser) // FUNCTION: SHH 0x10f6c350 // STUB: SHH360 0x82c50130
+void TParsifalSaxParser::Parsifal_ErrorHandler(tagXMLPARSER* parser) // FUNCTION: SHH 0x10f6c350 // FUNCTION: SHH360 0x82c50130
 {
 
 
@@ -254,7 +254,7 @@ void TParsifalSaxParser::Parsifal_ErrorHandler(tagXMLPARSER* parser) // FUNCTION
 
 
 
-int TParsifalSaxParser::Parsifal_CharBufferHandler(unsigned char* buf, int cBytes, int* cBytesActual, void* pInputData) // FUNCTION: SHH 0x10f6c3d0 // STUB: SHH360 0x82c50268
+int TParsifalSaxParser::Parsifal_CharBufferHandler(unsigned char* buf, int cBytes, int* cBytesActual, void* pInputData) // FUNCTION: SHH 0x10f6c3d0 // FUNCTION: SHH360 0x82c50268
 {
 	TCharBuffer* pBuffer = static_cast<TCharBuffer*>(pInputData);
 	*cBytesActual = pBuffer->WriteToBuffer(buf, cBytes);
@@ -269,7 +269,7 @@ int TParsifalSaxParser::Parsifal_CharBufferHandler(unsigned char* buf, int cByte
 
 
 
-TParsifalSaxParser::TCharBuffer::TCharBuffer(const char* pBuffer, int bufSize) : m_pBuffer(pBuffer), m_bufferSize(bufSize), m_currentBufIndex(0) // FUNCTION: SHH 0x10f6c410 // STUB: SHH360 0x82c50188
+TParsifalSaxParser::TCharBuffer::TCharBuffer(const char* pBuffer, int bufSize) : m_pBuffer(pBuffer), m_bufferSize(bufSize), m_currentBufIndex(0) // FUNCTION: SHH 0x10f6c410 // FUNCTION: SHH360 0x82c50188
 {
 }
 
@@ -279,7 +279,7 @@ TParsifalSaxParser::TCharBuffer::TCharBuffer(const char* pBuffer, int bufSize) :
 
 
 
-int TParsifalSaxParser::TCharBuffer::WriteToBuffer(unsigned char* buf, int cBytes) // FUNCTION: SHH 0x10f6c440 // STUB: SHH360 0x82c501a0
+int TParsifalSaxParser::TCharBuffer::WriteToBuffer(unsigned char* buf, int cBytes) // FUNCTION: SHH 0x10f6c440 // FUNCTION: SHH360 0x82c501a0
 {
 	int endIndex = cBytes + m_currentBufIndex;
 	const char* pSource = m_pBuffer + m_currentBufIndex;
@@ -301,6 +301,6 @@ int TParsifalSaxParser::TCharBuffer::WriteToBuffer(unsigned char* buf, int cByte
 }
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x10f6c6e0 ??_ETParsifalSaxParser@@EAEPAXI@Z // STUB: SHH360 0x82c502e8
+// FUNCTION: SHH 0x10f6c6e0 ??_ETParsifalSaxParser@@EAEPAXI@Z // FUNCTION: SHH360 0x82c502e8
 // FUNCTION: SHH 0x10f6c720 ??0?$TArray@UTXMLAttribute@@@@QAE@XZ
-// FUNCTION: SHH 0x10f6c7a0 ?Clear@?$TArray@UTXMLAttribute@@@@QAEXXZ // STUB: SHH360 0x82c504e8
+// FUNCTION: SHH 0x10f6c7a0 ?Clear@?$TArray@UTXMLAttribute@@@@QAEXXZ // FUNCTION: SHH360 0x82c504e8

@@ -1,7 +1,9 @@
 // Exceptions.cpp -- Windows exception filtering, map symbols and stack reports.
 #define _WIN32_WINNT 0x0501
 #include "Exceptions.h"
+#ifndef _XBOX
 #include <imagehlp.h>
+#endif
 #include <io.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -10,6 +12,11 @@
 #include "../../Standard/StdSimple.h"
 #include "../../Standard/StdTimer.h"
 #include "../../StdGlobal/EGInterface.h"
+#ifdef _XBOX
+#include <xbdm.h>
+#include "../../StdGlobal/StdGlobalParams.h"
+#include "../../Standard/StdAssert.h"
+#else
 struct TDllInfo
 {
 	TDllInfo(char* name) : Name(name) {}
@@ -37,7 +44,12 @@ struct TFunctionInfo
 TArray<TDllInfo> MapFileModules; // GLOBAL: SHH 0x11b7b74c
 TArray<TFunctionInfo> MapFileFunctions; // GLOBAL: SHH 0x11b7b76c
 
+#endif
 static LPTOP_LEVEL_EXCEPTION_FILTER s_previousFilter;
+#ifdef _XBOX
+void ParseMapFile(char* filename, int count, unsigned long* addresses);
+EXCEPTION_DISPOSITION _except_handler(EXCEPTION_RECORD*, void*, CONTEXT*, void*);
+#else
 static BOOL (WINAPI* s_symCleanup)(HANDLE);
 static BOOL (WINAPI* s_stackWalk)(DWORD, HANDLE, HANDLE, LPSTACKFRAME, PVOID, PREAD_PROCESS_MEMORY_ROUTINE,
 	PFUNCTION_TABLE_ACCESS_ROUTINE, PGET_MODULE_BASE_ROUTINE, PTRANSLATE_ADDRESS_ROUTINE);
@@ -51,9 +63,10 @@ long GetFuncIndex(unsigned int section, unsigned int offset, unsigned int dllInd
 long GetFuncIndex(unsigned long address);
 void LoadMapFile(char* filename);
 void ImagehlpStackWalk(CONTEXT* context);
+#endif
 extern "C" void* _ReturnAddress(); // <intrin.h>
 #pragma intrinsic(_ReturnAddress)
-char* GetExceptionName(unsigned int Code) // FUNCTION: SHH 0x10c0c820 // STUB: SHH360 0x82c51de0
+char* GetExceptionName(unsigned int Code) // FUNCTION: SHH 0x10c0c820 // FUNCTION: SHH360 0x82c51de0
 {
 	switch (Code)
 	{
@@ -115,9 +128,33 @@ TString LogFunctionName(TString MingleName) // FUNCTION: SHH 0x10c0ca70 // STUB:
 
 
 
+#ifdef _XBOX
+	if (MingleName[0] != '?')
+		return MingleName;
+
+	char functionName[256], className[256];
+	int length = MingleName.Length();
+	int i = 1, j = 0;
+	while (i < length && MingleName[i] != '@')
+		functionName[j++] = MingleName[i++];
+	functionName[j] = 0;
+
+	j = 0;
+	if (i < length && MingleName[i + 1] != '@')
+	{
+		++i;
+		while (i < length && MingleName[i] != '@')
+			className[j++] = MingleName[i++];
+	}
+	className[j] = 0;
+	if (className[0])
+		return TString("%s::%s", className, functionName);
+	return TString(functionName);
+#else
 	char functionName[256];
 	return UnDecorateSymbolName(*MingleName, functionName, sizeof(functionName), UNDNAME_COMPLETE)
 		? TString(functionName) : MingleName;
+#endif
 
 
 
@@ -147,6 +184,7 @@ TString LogFunctionName(TString MingleName) // FUNCTION: SHH 0x10c0ca70 // STUB:
 
 
 
+#ifndef _XBOX
 long GetDllModuleIndex(char* moduleName) // FUNCTION: SHH 0x10c0cb90
 {
 	for (int i = 0; i < MapFileModules.Length(); ++i)
@@ -1287,136 +1325,29 @@ void ImagehlpStackWalk(CONTEXT* context) // FUNCTION: SHH 0x10c0ece0 // Follows 
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-void LogCallStack(unsigned long CrashPtr, void* ESP_MAX, unsigned int ExceptionCode) // FUNCTION: SHH 0x10c0e230 // ORIGINAL-ASM: original PC inline __asm reading esp (checked _alloca(0), _AddressOfReturnAddress and VC8 intrin.h under /Od /Ob1: none emits mov [ebp-1ch],esp; X360 Exceptions.cpp:1330-1364 captures PPC r1 for PPC frame walk); needs owner ruling on counting ORIGINAL-ASM functions // STUB: SHH360 0x82c52c68
+#endif
+void LogCallStack(unsigned long CrashPtr, void* ESP_MAX, unsigned int ExceptionCode) // FUNCTION: SHH 0x10c0e230 // ORIGINAL-ASM: original PC inline __asm reading esp (checked _alloca(0), _AddressOfReturnAddress and VC8 intrin.h under /Od /Ob1: none emits mov [ebp-1ch],esp; X360 Exceptions.cpp:1330-1364 captures PPC r1 for PPC frame walk); needs owner ruling on counting ORIGINAL-ASM functions // FUNCTION: SHH360 0x82c52c68 // ORIGINAL-ASM: PPC frame walk saves r1 at entry.
 {
+#ifdef _XBOX
+	unsigned long* stack_ptr;
+	// The PPC stack back chain starts at r1.
+	__asm { stw r1, stack_ptr }
+	unsigned long* currStackPtr = stack_ptr;
+	int traceDepth = 0;
+	unsigned long stackList[20];
+	int foundCrashFunction = 0;
+	while (traceDepth < 20 && currStackPtr)
+	{
+		unsigned long currInstructionPtr = currStackPtr[-2];
+		unsigned long* prevStackPtr = reinterpret_cast<unsigned long*>(*currStackPtr);
+		if (currInstructionPtr == CrashPtr)
+			foundCrashFunction = 1;
+		if (foundCrashFunction)
+			stackList[traceDepth++] = currInstructionPtr;
+		currStackPtr = prevStackPtr;
+	}
+	ParseMapFile("d:\\slayer_r.map", traceDepth, stackList);
+#else
 	unsigned long* stack_ptr;
 	__asm mov stack_ptr, esp
 	unsigned long* stackTop = static_cast<unsigned long*>(ESP_MAX);
@@ -1459,6 +1390,7 @@ void LogCallStack(unsigned long CrashPtr, void* ESP_MAX, unsigned int ExceptionC
 		}
 		stack_ptr++;
 	}
+#endif
 }
 
 
@@ -1521,17 +1453,7 @@ void LogCallStack(unsigned long CrashPtr, void* ESP_MAX, unsigned int ExceptionC
 
 
 
-
-
-
-
-
-
-
-
-
-
-
+#ifndef _XBOX
 EXCEPTION_DISPOSITION __cdecl _except_handler(EXCEPTION_RECORD* record, void*, CONTEXT* context, void*) // FUNCTION: SHH 0x10c0f550
 {
 	LoadAllMapFiles();
@@ -1545,10 +1467,12 @@ EXCEPTION_DISPOSITION __cdecl _except_handler(EXCEPTION_RECORD* record, void*, C
 	exit(1);
 	return ExceptionContinueSearch;
 }
+#endif
 
 
 long WINAPI SlayerExceptionHandler(EXCEPTION_POINTERS* ExceptionInfo) // FUNCTION: SHH 0x10c0f680 // STUB: SHH360 0x82c53230
 {
+#ifndef _XBOX
 	static bool active = false;
 	if (active)
 	{
@@ -1558,6 +1482,7 @@ long WINAPI SlayerExceptionHandler(EXCEPTION_POINTERS* ExceptionInfo) // FUNCTIO
 	active = true;
 	printf("!!! EXCEPTION HANDLER STARTED !!!");
 	IStandard->base.pLog(TErrorString("!!! EXCEPTION HANDLER STARTED !!!").GetBuffer());
+#endif
 
 	if (!TExceptionHandler::IsDebuggerPresent() && TExceptionHandler::IsExceptionHandlingEnabled())
 	{
@@ -1594,9 +1519,20 @@ long WINAPI SlayerExceptionHandler(EXCEPTION_POINTERS* ExceptionInfo) // FUNCTIO
 	return EXCEPTION_CONTINUE_SEARCH;
 }
 
-void TestExceptionHandler() // FUNCTION: SHH 0x10c0fa10 // ORIGINAL-ASM: original PC inline __asm reading esp/ebp with uninitialized ctx bug (checked _alloca(0), _AddressOfReturnAddress and VC8 intrin.h under /Od /Ob1: none emits mov [ebp-18h],esp or mov [ebp-8],ebp; X360 Exceptions.cpp:1508-1537 uses GetThreadContext); needs owner ruling on counting ORIGINAL-ASM functions // STUB: SHH360 0x82c536e8
+void TestExceptionHandler() // FUNCTION: SHH 0x10c0fa10 // ORIGINAL-ASM: original PC inline __asm reading esp/ebp with uninitialized ctx bug (checked _alloca(0), _AddressOfReturnAddress and VC8 intrin.h under /Od /Ob1: none emits mov [ebp-18h],esp or mov [ebp-8],ebp; X360 Exceptions.cpp:1508-1537 uses GetThreadContext); needs owner ruling on counting ORIGINAL-ASM functions // FUNCTION: SHH360 0x82c536e8
 {
 	EXCEPTION_RECORD* record = new EXCEPTION_RECORD;
+#ifdef _XBOX
+	record->ExceptionAddress = _ReturnAddress();
+	record->ExceptionCode = EXCEPTION_ACCESS_VIOLATION;
+	record->ExceptionFlags = 0;
+	CONTEXT* ctx = new CONTEXT;
+	memset(ctx, 0, sizeof(CONTEXT));
+	_except_handler(record, record->ExceptionAddress, ctx, 0);
+	ASSERT(0);
+	delete record;
+	delete ctx;
+#else
 	DWORD callSite = reinterpret_cast<DWORD>(_ReturnAddress());
 	DWORD faultAddress = callSite;
 	DWORD savedEsp;
@@ -1612,6 +1548,7 @@ void TestExceptionHandler() // FUNCTION: SHH 0x10c0fa10 // ORIGINAL-ASM: origina
 	ctx->Esp = savedEsp;
 	_except_handler(record, record->ExceptionAddress, ctx, 0);
 	delete record;
+#endif
 }
 
 
@@ -1631,15 +1568,21 @@ void TestExceptionHandler() // FUNCTION: SHH 0x10c0fa10 // ORIGINAL-ASM: origina
 
 
 
-unsigned char* TExceptionHandler::GetExceptionHandler() // FUNCTION: SHH 0x10c0fac0 // STUB: SHH360 0x82c537b0
+unsigned char* TExceptionHandler::GetExceptionHandler() // FUNCTION: SHH 0x10c0fac0 // FUNCTION: SHH360 0x82c537b0
 {
 	return reinterpret_cast<unsigned char*>(_except_handler);
 }
 
 
-bool TExceptionHandler::IsDebuggerPresent() // FUNCTION: SHH 0x10c0fad0 // STUB: SHH360 0x82c52d40
+bool TExceptionHandler::IsDebuggerPresent() // FUNCTION: SHH 0x10c0fad0 // FUNCTION: SHH360 0x82c52d40
 {
+#ifdef _XBOX
+	if (IStandard->base.pIF->pDynamicParams->debuggerAbsent)
+		return false;
+	return DmIsDebuggerPresent() != FALSE;
+#else
 	return ::IsDebuggerPresent();
+#endif
 
 
 
@@ -1650,12 +1593,12 @@ bool TExceptionHandler::IsDebuggerPresent() // FUNCTION: SHH 0x10c0fad0 // STUB:
 
 
 
-void TSlayerDefaultExceptionHandler::InitDefaultExceptionHandler() // FUNCTION: SHH 0x10c0fae0 // STUB: SHH360 0x82c537c0
+void TSlayerDefaultExceptionHandler::InitDefaultExceptionHandler() // FUNCTION: SHH 0x10c0fae0 // FUNCTION: SHH360 0x82c537c0
 {
 	s_previousFilter = SetUnhandledExceptionFilter(SlayerExceptionHandler);
 }
 
-void TSlayerDefaultExceptionHandler::DeinitDefaultExceptionHandler() // FUNCTION: SHH 0x10c0fb00 // STUB: SHH360 0x82c52da0
+void TSlayerDefaultExceptionHandler::DeinitDefaultExceptionHandler() // FUNCTION: SHH 0x10c0fb00 // FUNCTION: SHH360 0x82c52da0
 {
 	if (s_previousFilter)
 	{
@@ -1744,6 +1687,7 @@ void TSlayerDefaultExceptionHandler::DeinitDefaultExceptionHandler() // FUNCTION
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x10c11a30 ??_E?$TArray@UTFunctionInfo@@@@UAEPAXI@Z
 // FUNCTION: SHH 0x10c11d10 ??_G?$TArray@UTDllInfo@@@@UAEPAXI@Z
+#ifndef _XBOX
 void ReportCallStack() // FUNCTION: SHH 0x10c0f900
 {
 	CONTEXT context;
@@ -1753,3 +1697,4 @@ void ReportCallStack() // FUNCTION: SHH 0x10c0f900
 	ImagehlpStackWalk(&context);
 	Log(TErrorString("---------------------------------------------------------"));
 }
+#endif

@@ -2,19 +2,19 @@
 #include "TUUEncoder.h"
 #include "StdAssert.h"
 
-static const char encodeTable[] = "`!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_";
-
-enum
+#ifdef _XBOX
+static const char encodeTable[64] =
 {
-	UU_BYTES_PER_LINE = 45,
-	UU_LINE_OVERHEAD = 3,
-	UU_HEADER_ALLOWANCE = 272,
-	UU_TRAILER_ALLOWANCE = 8
+	'`', '!', '"', '#', '$', '%', '&', '\'', '(', ')', '*', '+', ',', '-', '.', '/',
+	'0', '1', '2', '3', '4', '5', '6', '7', '8', '9', ':', ';', '<', '=', '>', '?',
+	'@', 'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O',
+	'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z', '[', '\\', ']', '^', '_',
 };
-
+#else
+static const char encodeTable[] = "`!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_";
+#endif
+enum { UU_BYTES_PER_LINE = 45, UU_LINE_OVERHEAD = 3, UU_HEADER_ALLOWANCE = 272, UU_TRAILER_ALLOWANCE = 8 };
 // Adapted from ATL's atlenc.h UUEncode and UUDecode; the local names follow it.
-
-
 int TUUEncoder::UUEncodeGetRequiredLength(int nSrcLen) // FUNCTION: SHH 0x10108150 // FUNCTION: SHH360 0x827e8d00
 {
 	int nDestLen = nSrcLen * 4 / 3;
@@ -32,7 +32,7 @@ int TUUEncoder::UUDecodeGetRequiredLength(int nSrcLen) // FUNCTION: SHH 0x101081
 }
 
 
-bool TUUEncoder::UUEncode(const unsigned char* pbSrcData, int nSrcLen, char* pszDest, int* pnDestLen) // FUNCTION: SHH 0x101081b0 // STUB: SHH360 0x827e8f50
+bool TUUEncoder::UUEncode(const unsigned char* pbSrcData, int nSrcLen, char* pszDest, int* pnDestLen) // FUNCTION: SHH 0x101081b0 // FUNCTION: SHH360 0x827e8f50
 {
 	bool bSuccess = false;
 
