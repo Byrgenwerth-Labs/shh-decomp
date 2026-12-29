@@ -298,9 +298,13 @@ void TAIAttackMgr::UpdateCurrentAttack(float fElapsed) // FUNCTION: SHH 0x105e6a
 
 
 
-bool TAIAttackMgr::UpdateAttack(float fElapsed) // FUNCTION: SHH 0x105e6c90 // STUB: SHH360 0x825c2580
+bool TAIAttackMgr::UpdateAttack(float fElapsed) // FUNCTION: SHH 0x105e6c90 // FUNCTION: SHH360 0x825c2580
 {
+#ifdef _XBOX
+	if (m_pAI->GetBrain()->Get_TargetLastVisibleTime() < TAITools::GetElapsedTime() - 2.0f)
+#else
 	if (TAITools::GetElapsedTime() - 2.0 > m_pAI->GetBrain()->Get_TargetLastVisibleTime())
+#endif
 	{
 		return false;
 	}
@@ -322,10 +326,6 @@ bool TAIAttackMgr::UpdateAttack(float fElapsed) // FUNCTION: SHH 0x105e6c90 // S
 				const TAITrans& trans = dTransList[i];
 				TAttackInfo attackInfo;
 				GetInfo(trans.pSequence, attackInfo);
-
-
-
-
 
 
 

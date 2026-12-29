@@ -548,18 +548,19 @@ bool TAIStateStalk::SelectDir_RadiusLimits(EAIStalkMode& eStalkMode) // FUNCTION
 
 
 
-bool TAIStateStalk::SelectDir_IdleMovement(EAIStalkMode& eStalkMode) // FUNCTION: SHH 0x106d9a50 // STUB: SHH360 0x82667ca8
+bool TAIStateStalk::SelectDir_IdleMovement(EAIStalkMode& eStalkMode) // FUNCTION: SHH 0x106d9a50 // FUNCTION: SHH360 0x82667ca8
 {
 	// Every few seconds the stalker picks a new motion.
-
+#ifdef _XBOX
+	if (m_fNextMotionChangeTime <= TAITools::GetElapsedTime())
+#else
 	if (TAITools::GetElapsedTime() >= m_fNextMotionChangeTime)
+#endif
 	{
 		float fMinTime = m_pAI->GetAttributes()->Get_StalkMotionChangeTimeMin();
 		float fMaxTime = m_pAI->GetAttributes()->Get_StalkMotionChangeTimeMax();
 		m_fNextMotionChangeTime = TAITools::GetElapsedTime() + TGO::RandInRange(fMinTime, fMaxTime);
-
 		// A stalker that can attack in melee uses its own idle chance.
-
 		float fIdleChance;
 
 		if (m_pAI->GetBrain()->Get_CanAttackMelee())
@@ -571,12 +572,20 @@ bool TAIStateStalk::SelectDir_IdleMovement(EAIStalkMode& eStalkMode) // FUNCTION
 			fIdleChance = m_pAI->GetAttributes()->Get_StalkIdlePercentage();
 		}
 
+#ifdef _XBOX
+		if (TGO::Rand(1.0f) < fIdleChance)
+#else
 		if (fIdleChance > TGO::Rand(1.0f))
+#endif
 		{
 			eStalkMode = STALK_Idle;
 			return true;
 		}
+#ifdef _XBOX
+		else if (TGO::Rand(1.0f) < m_pAI->GetAttributes()->Get_EncroachmentAggression())
+#else
 		else if (m_pAI->GetAttributes()->Get_EncroachmentAggression() > TGO::Rand(1.0f))
+#endif
 		{
 			eStalkMode = STALK_Approach;
 			return true;
@@ -599,15 +608,6 @@ bool TAIStateStalk::SelectDir_IdleMovement(EAIStalkMode& eStalkMode) // FUNCTION
 
 	return false;
 }
-
-
-
-
-
-
-
-
-
 
 bool TAIStateStalk::SelectDir_Attacking(EAIStalkMode& eStalkMode) // FUNCTION: SHH 0x106d9c00 // FUNCTION: SHH360 0x82667df0
 {

@@ -214,7 +214,7 @@ void TTransform::ApplyRotateParallelToPlane(const TPlane& tpOrig, const TPlane& 
 	ApplyRotateParallelToPlane(TVector(tpOrig.n), TVector(tpNew.n));
 }
 
-void TTransform::ApplyRotateParallelToPlane(const TVector& vOrig, const TVector& vNew) // FUNCTION: SHH 0x10c908e0 // STUB: SHH360 0x827c4df8
+void TTransform::ApplyRotateParallelToPlane(const TVector& vOrig, const TVector& vNew) // FUNCTION: SHH 0x10c908e0 // FUNCTION: SHH360 0x827c4df8
 {
 	if (!vOrig.Compare(vNew, 0.00005f))
 	{
@@ -255,7 +255,7 @@ void TTransform::ApplyRotateParallelToPlane(const TVector& vOrig, const TVector&
 
 
 
-void TTransform::ApplyRotateNormal(const TVector& vOrig, const TVector& vNew) // FUNCTION: SHH 0x10c90000 // STUB: SHH360 0x827c4810
+void TTransform::ApplyRotateNormal(const TVector& vOrig, const TVector& vNew) // FUNCTION: SHH 0x10c90000 // FUNCTION: SHH360 0x827c4810
 {
 	if (!vOrig.Compare(vNew, 0.00005f))
 	{

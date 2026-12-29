@@ -671,7 +671,7 @@ inline int TAIDatabaseMgr::GetNumActivities() { return m_nNumActivities; }
 
 
 
-inline void TAIDB_NavMeshFlagsRecord::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10667ea0 // STUB: SHH360 0x82610170
+inline void TAIDB_NavMeshFlagsRecord::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10667ea0 // FUNCTION: SHH360 0x82610170
 {
 	TXMLCustomFieldContainer::XML_Serialize(f);
 

@@ -19,15 +19,15 @@ TAIDatabaseMgr* TAIDatabaseMgr::s_pDBMGR = 0;
 
 // GLOBAL: SHH 0x11a9d678
 TArray<TAIObjectBase*> TAIDatabaseMgr::s_dNotifyOnRefresh;
+// cwd-x360: SrcCore\GCore
+// include-x360: ..\..
+#ifdef _XBOX
+#include <Slayer\standard\StdBitField.h>
+#endif
 #include "AIMgr.h"
 #include "GObjects/AI.h"
 #include "AIAttributes.h"
 static inline TEInterface* IEngine() { return IStandard->base.pIF; }
-
-
-
-
-
 
 
 
@@ -942,7 +942,7 @@ bool TAIDatabaseMgr::LoadNavMeshFlagData(const char* filename) // FUNCTION: SHH 
 	return bSuccess;
 }
 
-bool TAIDB_NavMeshFlagsRecord::LoadFromGroupList(const TSurfaceEdgePropertyManager::TPropertyGroupList& groupList) // FUNCTION: SHH 0x1062dcc0 // STUB: SHH360 0x82602568
+bool TAIDB_NavMeshFlagsRecord::LoadFromGroupList(const TSurfaceEdgePropertyManager::TPropertyGroupList& groupList) // FUNCTION: SHH 0x1062dcc0 // FUNCTION: SHH360 0x82602568
 {
 	TXMLNavmeshFacePropGroup propGroupFaces;
 	TXMLNavmeshFacePropGroup propGroupChars;
@@ -2638,7 +2638,7 @@ inline void TAIXMLActivity::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION:
 // FUNCTION: SHH360 0x825ef480 ?GetRegisteredAIList@TAIMgr@@SAPAU?$TArray@PAUTAI@@@@XZ
 // FUNCTION: SHH360 0x825ef490 ??0TXMLNavmeshFacePropFlag@@QAA@XZ
 // FUNCTION: SHH360 0x825ef4c8 ??0TXMLNavmeshEdgePropFlag@@QAA@XZ
-// STUB: SHH360 0x825ef500 ?Set@?$TBitField@$0EA@@@QAAXII@Z
+// FUNCTION: SHH360 0x825ef500 ?Set@?$TBitField@$0EA@@@QAAXII@Z
 // FUNCTION: SHH360 0x825ef5a0 ?GetDivisor@?$THash@PAUTAIDB_ActionRecord@@@@QBAIXZ
 // FUNCTION: SHH360 0x825ef5a8 ?Length@?$THash@PAUTAIDB_ActionRecord@@@@QBAHXZ
 // FUNCTION: SHH360 0x825ef5b0 ?Length@?$THash@PAUTAIDB_StimulusRecord@@@@QBAHXZ

@@ -347,7 +347,7 @@ namespace
 	const float edgeTolerance = 0.010000001f;
 	const unsigned int NAVM_FLAG_NAMES_VERSION = 0x000b0007;
 }
-bool TNavMesh::EdgesMatch(TVector& Va1, TVector& Va2, TVector& Vb1, TVector& Vb2) // FUNCTION: SHH 0x108a76c0 // STUB: SHH360 0x827a5a00
+bool TNavMesh::EdgesMatch(TVector& Va1, TVector& Va2, TVector& Vb1, TVector& Vb2) // FUNCTION: SHH 0x108a76c0 // FUNCTION: SHH360 0x827a5a00
 {
 	if ((Va1.Compare(Vb1, edgeTolerance) && Va2.Compare(Vb2, edgeTolerance))
 		|| (Va1.Compare(Vb2, edgeTolerance) && Va2.Compare(Vb1, edgeTolerance)))

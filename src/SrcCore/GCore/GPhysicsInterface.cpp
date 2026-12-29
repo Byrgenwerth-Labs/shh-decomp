@@ -2,15 +2,16 @@
 // include-x360: ..
 #ifdef _XBOX
 #include <GHavokPhysics\HavokPhysicsManager.h>
+#include <GHavokPhysics\HavokCollisionSystem.h>
 #else
 #include <HavokPhysicsManager.h>
+#include <HavokCollisionSystem.h>
 #endif
 #include "StdDynArray.hpp"
 #include "GOPhysics.h"
 #include "../GHavokPhysics/HavokWorld.h"
 #include "../GHavokPhysics/HavokCollisionTests.h"
 #include "../../Slayer/Engine/eGraphics/system/rndDeviceManager.h"
-#include <HavokCollisionSystem.h>
 #include "IObject.h"
 #include "StdMem_Track.h"
 // include: c:\slayer\PC\SrcCore\GHavokPhysics
@@ -30,7 +31,6 @@ static bool SimpleSceneRayTrace(const TVector& from, const TVector& to) // FUNCT
 	physics::tests::TWorldTraceOutput output;
 	return physics::tests::LineTrace(output, from, to, 1 << PHYSICS_CLASS_SCENE, 0);
 }
-
 
 
 void physics::InitPhysics(IObject* object, const physics::TObjectParams& params) // FUNCTION: SHH 0x10223190 // FUNCTION: SHH360 0x82320a30
@@ -390,7 +390,7 @@ namespace physics { struct TRigidBody; }
 template physics::TRigidBody*& TArray<physics::TRigidBody*>::At(int);
 template physics::TRigidBody* const& TArray<physics::TRigidBody*>::At(int)const ;
 
-// FUNCTION: SHH 0x10224430 ?SetPostVelocityDelta@TObjectInterface@physics@@QAEXABUTVector@@@Z // STUB: SHH360 0x82320910
+// FUNCTION: SHH 0x10224430 ?SetPostVelocityDelta@TObjectInterface@physics@@QAEXABUTVector@@@Z // FUNCTION: SHH360 0x82320910
 
 
 

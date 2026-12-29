@@ -112,6 +112,7 @@ inline void TMatrix4::Set(const TMatrix3& pMat, const TVector& pLoc)
 	rl = pLoc;
 }
 
+#ifndef _XBOX
 inline void TMatrix4::Identity()
 {
 	rx.Set(1.0f, 0.0f, 0.0f);
@@ -120,7 +121,7 @@ inline void TMatrix4::Identity()
 	rl.Set(0.0f, 0.0f, 0.0f);
 }
 
-inline void TMatrix3::Identity() // FUNCTION: SHH 0x1021bed0 // FUNCTION: SHH360 0x823152a0
+inline void TMatrix3::Identity() // FUNCTION: SHH 0x1021bed0
 {
 	rx.Set(1.0f, 0.0f, 0.0f);
 	ry.Set(0.0f, 1.0f, 0.0f);
@@ -137,6 +138,7 @@ inline void TMatrix4::Normalize()
 	ry = yAxis;
 }
 
+#endif
 inline TArchive& operator<<(TArchive& archive, TMatrix3& matrix) // FUNCTION: SHH 0x110201f0 // FUNCTION: SHH360 0x828486f0
 {
 	archive.LabelBegin("TMatrix3");
@@ -209,7 +211,8 @@ inline bool TMatrix4::operator==(const TMatrix4& src) const
 	return true;
 }
 
-inline void TMatrix3::InsertScale(const TVector& vSrc) // FUNCTION: SHH 0x107af350 // FUNCTION: SHH360 0x826e8b38
+#ifndef _XBOX
+inline void TMatrix3::InsertScale(const TVector& vSrc) // FUNCTION: SHH 0x107af350
 {
 	rx *= vSrc.x;
 	ry *= vSrc.y;
@@ -220,8 +223,14 @@ inline void TMatrix4::InsertScale(const TVector& vSrc)
 {
 	Get_Matrix3()->InsertScale(vSrc);
 }
+#endif
 inline bool TMatrix4::operator!=(const TMatrix4& src) const { if (rx != src.rx) return true; if (ry != src.ry) return true; if (rz != src.rz) return true; if (rl != src.rl) return true; return false; } // FUNCTION: SHH 0x102e0f70 // FUNCTION: SHH360 0x8239b348
-inline TVector TMatrix3::operator*(const TVector& p) const
+#ifdef _XBOX
+__forceinline
+#else
+inline
+#endif
+TVector TMatrix3::operator*(const TVector& p) const
 {
 	TVector result;
 	Matrix3Transform(&result, this, &p);

@@ -7894,7 +7894,7 @@ const char* TConsoleDebugDisplayAnimatedCamera::QuadrantToRomanNumeral(int quadr
 
 
 
-void TConsoleDebugDisplayAnimatedCamera::DrawDebugInfo(const TRectangle& rect, const TVector2& vTextExtent) // FUNCTION: SHH 0x1017ff50 // STUB: SHH360 0x822a98c0
+void TConsoleDebugDisplayAnimatedCamera::DrawDebugInfo(const TRectangle& rect, const TVector2& vTextExtent) // FUNCTION: SHH 0x1017ff50 // FUNCTION: SHH360 0x822a98c0
 {
 	TRGBA useColor(1.0f, 1.0f, 1.0f, 1.0f);
 
@@ -7956,12 +7956,20 @@ void TConsoleDebugDisplayAnimatedCamera::DrawDebugInfo(const TRectangle& rect, c
 			// Retail uses the same elapsed value for the elapsed and animation-time columns.
 
 			IStandard->base.pIF->lpConsole->DrawDebugString(m_hDbgWnd, TString("Animation total: %.2f secs   elapsed: %.2f (%.2f%c)  anim time: %.2f [frame %d]   Anim to dur ratio: %.2f",
+#ifdef _XBOX
+				camstate.m_animTotal, camstate.m_animElapsed, camstate.m_animUnit * 100.0f, '%', camstate.m_animElapsed,
+#else
 				camstate.m_animTotal, camstate.m_animElapsed, camstate.m_animUnit * 100.0, '%', camstate.m_animElapsed,
+#endif
 				(int)(camstate.m_animElapsed * (float)TTickTime::m_tps), camstate.m_animToDurRatio).GetBufPtr(), vOffset, useColor, DBGALIGN_LEFT);
 			vOffset.y += vTextExtent.y;
 
 
+#ifdef _XBOX
+			IStandard->base.pIF->lpConsole->DrawDebugString(m_hDbgWnd, *TString("Cur tween blend: %.2f%c", camstate.m_tweenUnit * 100.0f, '%'), vOffset, useColor, DBGALIGN_LEFT);
+#else
 			IStandard->base.pIF->lpConsole->DrawDebugString(m_hDbgWnd, *TString("Cur tween blend: %.2f%c", camstate.m_tweenUnit * 100.0, '%'), vOffset, useColor, DBGALIGN_LEFT);
+#endif
 			vOffset.y += vTextExtent.y;
 
 
@@ -7996,14 +8004,6 @@ void TConsoleDebugDisplayAnimatedCamera::DrawDebugInfo(const TRectangle& rect, c
 				case ITP_SLOWFASTSLOW: interpStr = "SlowFastSlow"; break;
 				default: interpStr = "???"; break;
 				}
-
-
-
-
-
-
-
-
 
 
 				TString attemptStr("%s path: %d result: %s | Begin/End Quad = %s/%s | Coll: %s | blend in/out: %.2f/%.2f interp: %s",

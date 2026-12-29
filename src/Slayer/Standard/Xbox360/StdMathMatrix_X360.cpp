@@ -106,7 +106,7 @@ void Matrix3Inverse(TMatrix3* pDst, const TMatrix3* pSrc) // FUNCTION: SHH360 0x
 }
 
 
-void Matrix4Inverse(TMatrix4* pDst, const TMatrix4* pSrc) // STUB: SHH360 0x82bf8aa8 // The cofactor products use different floating-point operands.
+void Matrix4Inverse(TMatrix4* pDst, const TMatrix4* pSrc) // FUNCTION: SHH360 0x82bf8aa8
 {
 	pDst->rx.x = pSrc->rx.x;
 	pDst->rx.y = pSrc->ry.x;
@@ -120,8 +120,8 @@ void Matrix4Inverse(TMatrix4* pDst, const TMatrix4* pSrc) // STUB: SHH360 0x82bf
 	pDst->rz.y = pSrc->ry.z;
 	pDst->rz.z = pSrc->rz.z;
 
-	pDst->rl.x = -(pDst->rx.x * pSrc->rl.x + pDst->ry.x * pSrc->rl.y + pDst->rz.x * pSrc->rl.z);
-	pDst->rl.y = -(pDst->rx.y * pSrc->rl.x + pDst->ry.y * pSrc->rl.y + pDst->rz.y * pSrc->rl.z);
-	pDst->rl.z = -(pDst->rx.z * pSrc->rl.x + pDst->ry.z * pSrc->rl.y + pDst->rz.z * pSrc->rl.z);
+	pDst->rl.x = -((pDst->rx.x * pSrc->rl.x) + (pDst->ry.x * pSrc->rl.y) + (pDst->rz.x * pSrc->rl.z));
+	pDst->rl.y = -((pDst->rx.y * pSrc->rl.x) + (pDst->ry.y * pSrc->rl.y) + (pDst->rz.y * pSrc->rl.z));
+	pDst->rl.z = -((pDst->rx.z * pSrc->rl.x) + (pDst->ry.z * pSrc->rl.y) + (pDst->rz.z * pSrc->rl.z));
 }
 #endif

@@ -682,7 +682,7 @@ TVector TGO::RandInUnitSphere() // FUNCTION: SHH 0x10212450 // FUNCTION: SHH360 
 
 
 
-TVector TGO::InterpolateNormal(const TVector& normal1, const TVector& normal2, float t) // FUNCTION: SHH 0x10212470 // STUB: SHH360 0x82319d40
+TVector TGO::InterpolateNormal(const TVector& normal1, const TVector& normal2, float t) // FUNCTION: SHH 0x10212470 // FUNCTION: SHH360 0x82319d40
 {
 	TVector cross = normal1 % normal2;
 	if (cross.IsZero())

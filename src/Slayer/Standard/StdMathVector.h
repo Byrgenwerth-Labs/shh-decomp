@@ -315,8 +315,12 @@ __declspec(align(16)) struct TVector4
 	}
 	TVector4 Abs() const
 	{
+#ifdef _XBOX
+		return TVector4(MAbs(x), MAbs(y), MAbs(z), MAbs(w));
+#else
 		return TVector4(x < 0.0f ? -x : x, y < 0.0f ? -y : y,
 			z < 0.0f ? -z : z, w < 0.0f ? -w : w);
+#endif
 	}
 
 	float& operator[](int index) { return (&x)[index]; }

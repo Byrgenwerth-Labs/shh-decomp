@@ -51,7 +51,7 @@ TAIGoalReactToWeaponDrawn::~TAIGoalReactToWeaponDrawn() // FUNCTION: SHH 0x10689
 
 
 
-void TAIGoalReactToWeaponDrawn::CalculateGoalRelevance() // FUNCTION: SHH 0x106898d0 // STUB: SHH360 0x82634a90
+void TAIGoalReactToWeaponDrawn::CalculateGoalRelevance() // FUNCTION: SHH 0x106898d0 // FUNCTION: SHH360 0x82634a90
 {
 
 
@@ -78,7 +78,11 @@ void TAIGoalReactToWeaponDrawn::CalculateGoalRelevance() // FUNCTION: SHH 0x1068
 
 
 	float fFactTime = (float)pFact->GetTime();
+#ifdef _XBOX
+	if (fFactTime < TAITools::GetElapsedTime() - 0.5f)
+#else
 	if (TAITools::GetElapsedTime() - 0.5 > fFactTime)
+#endif
 	{
 
 		ClearGoalRelevance();
@@ -87,10 +91,6 @@ void TAIGoalReactToWeaponDrawn::CalculateGoalRelevance() // FUNCTION: SHH 0x1068
 
 	m_fGoalRelevance = m_pGoalRecord->fIntrinsicRelevance;
 }
-
-
-
-
 
 
 

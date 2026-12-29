@@ -50,10 +50,14 @@ TAIGoalSatisfyInterest::~TAIGoalSatisfyInterest() // FUNCTION: SHH 0x10689f40 //
 
 
 
-void TAIGoalSatisfyInterest::CalculateGoalRelevance() // FUNCTION: SHH 0x10689f60 // STUB: SHH360 0x82635130
+void TAIGoalSatisfyInterest::CalculateGoalRelevance() // FUNCTION: SHH 0x10689f60 // FUNCTION: SHH360 0x82635130
 {
 
+#ifdef _XBOX
+	if (m_pAI->GetBrain()->Get_CurrentGoal() == this && m_nBestHintID != -1 && m_nBestHintID != m_pAI->GetWorldState()->GetWSProp(WSK_AtNode)->m_nWSValue)
+#else
 	if (m_pAI->GetBrain()->Get_CurrentGoal() == this && m_nBestHintID != -1 && m_nBestHintID != m_pAI->GetWorldState()->GetWSProp(WSK_AtNode)->m_hWSValue)
+#endif
 	{
 
 		m_fGoalRelevance = m_pAI->GetAttributes()->Get_GoalRelevance(m_pGoalRecord->eGoalType);
@@ -65,10 +69,6 @@ void TAIGoalSatisfyInterest::CalculateGoalRelevance() // FUNCTION: SHH 0x10689f6
 		ClearGoalRelevance();
 		return;
 	}
-
-
-
-
 	m_fGoalRelevance = m_pAI->GetAttributes()->Get_GoalRelevance(m_pGoalRecord->eGoalType);
 }
 
@@ -94,16 +94,16 @@ void TAIGoalSatisfyInterest::SetWSSatisfaction(TAIWorldState& worldState) // FUN
 
 
 
-bool TAIGoalSatisfyInterest::IsWSSatisfied(TAIWorldState& worldState) // FUNCTION: SHH 0x1068a090 // STUB: SHH360 0x82634f58
+bool TAIGoalSatisfyInterest::IsWSSatisfied(TAIWorldState& worldState) // FUNCTION: SHH 0x1068a090 // FUNCTION: SHH360 0x82634f58
 {
 	TAIWorldStateProperty* pProp = worldState.GetWSProp(WSK_UsingNode, TAITools::GetAIObjectID(m_pAI));
+#ifdef _XBOX
+	if (pProp && pProp->m_hWSValue && pProp->m_hWSValue == m_nCurrentHintID)
+#else
 	if (pProp && pProp->m_nWSValue && pProp->m_nWSValue == m_nCurrentHintID)
+#endif
 		return true;
 	return false;
-
-
-
-
 
 }
 

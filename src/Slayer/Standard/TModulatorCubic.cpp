@@ -19,21 +19,21 @@ TModulatorCubic::~TModulatorCubic() // FUNCTION: SHH 0x100f6f10 // FUNCTION: SHH
 
 }
 
-void TModulatorCubic::GenerateTable() // FUNCTION: SHH 0x100f72b0 // STUB: SHH360 0x827daf10
+void TModulatorCubic::GenerateTable() // FUNCTION: SHH 0x100f72b0 // FUNCTION: SHH360 0x827daf10
 {
 	spline.InterpolationAxis(2);
 	spline.SetTimeToX();
-
 	for (int i = 0; i < (int)sizeof(m_LookupTable) - 1; ++i)
 	{
 		float fTime = (float)i / (sizeof(m_LookupTable) - 1);
+#ifdef _XBOX
+		int nValue = (int)(GetSplineValue(fTime) * 255.0);
+#else
 		int nValue = (int)(GetSplineValue(fTime) * 255.0f);
+#endif
 		m_LookupTable[i] = (unsigned char)MClamp(nValue, 0, 255);
 	}
 	m_LookupTable[sizeof(m_LookupTable) - 1] = m_LookupTable[sizeof(m_LookupTable) - 2];
-
-
-
 }
 
 void TModulatorCubic::AppendKnot(int nKnot, float x, float y) // FUNCTION: SHH 0x100f6f80 // FUNCTION: SHH360 0x827daca8

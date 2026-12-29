@@ -3737,7 +3737,7 @@ template void TArray<TCommandConfigRecord>::Erase(TCommandConfigRecord*, TComman
 // FUNCTION: SHH 0x101146b0 ??_GTInstRenderDataLink@@UAEPAXI@Z
 
 // Inline and compiler-generated functions emitted in this object.
-// STUB: SHH360 0x82256248 ?MATan@@YAMMM@Z
+// FUNCTION: SHH360 0x82256248 ?MATan@@YAMMM@Z
 // FUNCTION: SHH360 0x822562c0 ?Get_Matrix3@TMatrix4@@QBAPBUTMatrix3@@XZ
 // FUNCTION: SHH360 0x82256380 ?Input@TEInterface@@QAAPAUTIF_Input@@XZ
 // FUNCTION: SHH360 0x82256388 ?GetRTTIName@IObject@@SAPBDXZ

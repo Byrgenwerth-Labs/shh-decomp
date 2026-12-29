@@ -148,7 +148,7 @@ struct TArchiveReadFile : public TArchive
 	TArchiveReadFile(const TStdFileHandle* const& fileHandle, bool bReset);
 	virtual ~TArchiveReadFile();
 	virtual bool IsReading();
-	virtual void SetRequiresEndianSwap(bool requiresSwap) { m_requiresEndianSwap = requiresSwap; } // FUNCTION: SHH 0x100aafb0 // STUB: SHH360 0x823d7b38
+	virtual void SetRequiresEndianSwap(bool requiresSwap) { m_requiresEndianSwap = requiresSwap; } // FUNCTION: SHH 0x100aafb0 // FUNCTION: SHH360 0x823d7b38
 	virtual bool GetRequiresEndianSwap() const;
 	virtual TArchive& operator<<(bool& v);
 	virtual TArchive& operator<<(int& v);

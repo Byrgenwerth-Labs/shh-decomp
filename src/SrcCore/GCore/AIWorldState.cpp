@@ -385,7 +385,7 @@ void TAIWorldState::CopyWorldState(TAIWorldState& worldState) // FUNCTION: SHH 0
 
 
 
-unsigned int TAIWorldState::GetNumWorldStateDifferences(const TAIWorldState& worldStateB) // FUNCTION: SHH 0x1061fd70 // STUB: SHH360 0x825e6928
+unsigned int TAIWorldState::GetNumWorldStateDifferences(const TAIWorldState& worldStateB) // FUNCTION: SHH 0x1061fd70 // FUNCTION: SHH360 0x825e6928
 {
 	unsigned int nDifferences = 0;
 	bool bIsASet;
@@ -397,7 +397,11 @@ unsigned int TAIWorldState::GetNumWorldStateDifferences(const TAIWorldState& wor
 
 		if (bIsASet && bIsBSet)
 		{
+#ifdef _XBOX
+			if (m_WSProps[iProp].m_hWSValue != worldStateB.m_WSProps[iProp].m_hWSValue ||
+#else
 			if (m_WSProps[iProp].m_nWSValue != worldStateB.m_WSProps[iProp].m_nWSValue ||
+#endif
 				m_WSProps[iProp].m_eWSType != worldStateB.m_WSProps[iProp].m_eWSType)
 			{
 				++nDifferences;
@@ -408,10 +412,6 @@ unsigned int TAIWorldState::GetNumWorldStateDifferences(const TAIWorldState& wor
 			++nDifferences;
 		}
 	}
-
-
-
-
 
 	return nDifferences;
 }
@@ -425,7 +425,7 @@ unsigned int TAIWorldState::GetNumWorldStateDifferences(const TAIWorldState& wor
 
 
 
-unsigned int TAIWorldState::GetNumUnsatisfiedWorldStateProps(const TAIWorldState& worldStateB) // FUNCTION: SHH 0x1061fe70 // STUB: SHH360 0x825e6a80
+unsigned int TAIWorldState::GetNumUnsatisfiedWorldStateProps(const TAIWorldState& worldStateB) // FUNCTION: SHH 0x1061fe70 // FUNCTION: SHH360 0x825e6a80
 {
 	unsigned int nUnsatisfied = 0;
 	for (int iProp = 0; iProp < TAITools::GetNumWorldStateProps(); ++iProp)
@@ -439,16 +439,16 @@ unsigned int TAIWorldState::GetNumUnsatisfiedWorldStateProps(const TAIWorldState
 		{
 			++nUnsatisfied;
 		}
+#ifdef _XBOX
+		else if (m_WSProps[iProp].m_hWSValue != worldStateB.m_WSProps[iProp].m_hWSValue ||
+#else
 		else if (m_WSProps[iProp].m_nWSValue != worldStateB.m_WSProps[iProp].m_nWSValue ||
+#endif
 			m_WSProps[iProp].m_eWSType != worldStateB.m_WSProps[iProp].m_eWSType)
 		{
 			++nUnsatisfied;
 		}
 	}
-
-
-
-
 
 	return nUnsatisfied;
 }

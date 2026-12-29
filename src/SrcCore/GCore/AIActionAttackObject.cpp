@@ -92,7 +92,7 @@ void TAIActionAttackObject::DeactivateAction(TAI* pAI) // FUNCTION: SHH 0x106788
 
 
 
-bool TAIActionAttackObject::ValidateContextPreconditions(TAI* pAI, TAIWorldState& worldStateGoal, bool bIsPlanning) // FUNCTION: SHH 0x10678820 // STUB: SHH360 0x82629290
+bool TAIActionAttackObject::ValidateContextPreconditions(TAI* pAI, TAIWorldState& worldStateGoal, bool bIsPlanning) // FUNCTION: SHH 0x10678820 // FUNCTION: SHH360 0x82629290
 {
 
 
@@ -104,7 +104,11 @@ bool TAIActionAttackObject::ValidateContextPreconditions(TAI* pAI, TAIWorldState
 
 
 	TAIWorldStateProperty* pProp = worldStateGoal.GetWSProp(WSK_ObjectDestroyed);
+#ifdef _XBOX
+	if (!pProp || pProp->m_hWSValue == 0)
+#else
 	if (!pProp || pProp->m_nWSValue == 0)
+#endif
 	{
 		return false;
 	}
@@ -115,10 +119,6 @@ bool TAIActionAttackObject::ValidateContextPreconditions(TAI* pAI, TAIWorldState
 	{
 		return false;
 	}
-
-
-
-
 	if (pAI->GetBrain()->Get_DistanceToEnemy() < pAI->GetAttributes()->Get_MinDistForRangedAttacks())
 	{
 		return false;

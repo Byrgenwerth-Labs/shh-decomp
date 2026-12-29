@@ -233,11 +233,15 @@ void TAIActivity::Deactivate() // FUNCTION: SHH 0x106dd1f0 // FUNCTION: SHH360 0
 
 
 
-bool TAIActivity::Update() // FUNCTION: SHH 0x106dd210 // STUB: SHH360 0x8266a300
+bool TAIActivity::Update() // FUNCTION: SHH 0x106dd210 // FUNCTION: SHH360 0x8266a300
 {
 	ClearDeadMembers();
 
+#ifdef _XBOX
+	if (m_fExpirationTime != 0.0 && m_fExpirationTime <= TAITools::GetElapsedTime())
+#else
 	if (m_fExpirationTime != 0.0 && TAITools::GetElapsedTime() >= m_fExpirationTime)
+#endif
 	{
 		return false;
 	}
@@ -245,10 +249,6 @@ bool TAIActivity::Update() // FUNCTION: SHH 0x106dd210 // STUB: SHH360 0x8266a30
 	m_fNextUpdateTime = TAITools::GetElapsedTime() + m_pActivityRecord->fUpdateRate;
 	return true;
 }
-
-
-
-
 
 
 

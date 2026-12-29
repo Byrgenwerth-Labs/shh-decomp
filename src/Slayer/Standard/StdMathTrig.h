@@ -110,7 +110,11 @@ inline float MATan(const float pX, const float pY)
 {
 	float angle = atan2f(pY, pX);
 	if (angle < 0.0f)
+#ifdef _XBOX
+		return angle + 6.28318530717958647692f;
+#else
 		return angle + (double)6.28318530717958647692f;
+#endif
 	else
 		return angle;
 }

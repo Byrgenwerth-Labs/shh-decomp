@@ -33,7 +33,7 @@ void TMatrix4::WriteToLog(const char* prefix) // FUNCTION: SHH 0x1007fd30 // FUN
 }
 
 
-void Matrix3TransformList(TVector* pDst, const TMatrix3* pMat, const TVector* pVector, int pCount, int srcPitch) // FUNCTION: SHH 0x100810f0 // STUB: SHH360 0x827bd980
+void Matrix3TransformList(TVector* pDst, const TMatrix3* pMat, const TVector* pVector, int pCount, int srcPitch) // FUNCTION: SHH 0x100810f0 // FUNCTION: SHH360 0x827bd980
 {
 	if (pDst == pVector)
 	{
@@ -115,7 +115,7 @@ bool Matrix4Equals(const TMatrix4& mat1, const TMatrix4& mat2) // FUNCTION: SHH 
 }
 
 
-bool Matrix4Compare(const TMatrix4& mat1, const TMatrix4& mat2, float fEpsilon) // FUNCTION: SHH 0x10080020 // STUB: SHH360 0x827bd118
+bool Matrix4Compare(const TMatrix4& mat1, const TMatrix4& mat2, float fEpsilon) // FUNCTION: SHH 0x10080020 // FUNCTION: SHH360 0x827bd118
 {
 	if (!mat1.rx.Compare(mat2.rx, fEpsilon))
 		return false;
@@ -190,7 +190,7 @@ bool TMatrix3Methods::BuildInverse(const TMatrix3& in, TMatrix3& tmInverse) // F
 
 
 
-TVector TMatrix3Methods::SolveLinearEquation(const TVector& v1, const TMatrix3& tm1, const TMatrix3& tm2) // FUNCTION: SHH 0x10081260 // STUB: SHH360 0x827be0c0
+TVector TMatrix3Methods::SolveLinearEquation(const TVector& v1, const TMatrix3& tm1, const TMatrix3& tm2) // FUNCTION: SHH 0x10081260 // FUNCTION: SHH360 0x827be0c0
 {
 	TMatrix3 inverse;
 	BuildInverse(tm1, inverse);
@@ -469,7 +469,7 @@ bool TMatrix4::IsEqualTo(const TMatrix4& other, float threshold) // FUNCTION: SH
 // FUNCTION: SHH 0x100802f0 ?Determinant33@TInline@?1??BuildInverse@TMatrix3Methods@@SA_NABUTMatrix3@@AAU4@@Z@SANNNNNNNNNN@Z // FUNCTION: SHH360 0x827bd3c8
 // FUNCTION: SHH 0x100803d0 ?BuildInverse@TInline@?1??0TMatrix3Methods@@SA_NABUTMatrix3@@AAU3@@Z@SA_N01@Z // FUNCTION: SHH360 0x827bd410
 // FUNCTION: SHH 0x10080f30 ??LTVector@@QBE?AU0@ABU0@@Z // FUNCTION: SHH360 0x82289960
-// FUNCTION: SHH 0x10080fe0 ??DTMatrix3@@QBE?AUTVector@@ABU1@@Z // STUB: SHH360 0x822a0ed8
+// FUNCTION: SHH 0x10080fe0 ??DTMatrix3@@QBE?AUTVector@@ABU1@@Z // FUNCTION: SHH360 0x822a0ed8
 // FUNCTION: SHH 0x10081010 ??0TMatrix4@@QAE@_N@Z // FUNCTION: SHH360 0x822d0958
 
 // FUNCTION: SHH360 0x83193938 static ??__E?IDENTITY@TMatrix3@@2U1@B@@YAXXZ

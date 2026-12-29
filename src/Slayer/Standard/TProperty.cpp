@@ -68,7 +68,7 @@ void TProperty::Register() // FUNCTION: SHH 0x100c7b30 // FUNCTION: SHH360 0x827
 
 	++nInstanceCount;
 }
-bool TProperty::Unregister() // FUNCTION: SHH 0x100c7bf0 // STUB: SHH360 0x827d7988
+bool TProperty::Unregister() // FUNCTION: SHH 0x100c7bf0 // FUNCTION: SHH360 0x827d7988
 {
 	CRASH_TRACE();
 	bool bExists = true;
@@ -79,8 +79,13 @@ bool TProperty::Unregister() // FUNCTION: SHH 0x100c7bf0 // STUB: SHH360 0x827d7
 	ASSERT(nInstanceCount >= 0);
 	if (nInstanceCount == 0)
 	{
+#ifdef _XBOX
+		TProperty* pNext = m_pPropertyNext;
+		TProperty* pPrev = m_pPropertyPrev;
+#else
 		TProperty* pPrev = m_pPropertyPrev;
 		TProperty* pNext = m_pPropertyNext;
+#endif
 		if (GetFirstProperty() == this)
 			SetFirstProperty(pNext);
 
@@ -96,11 +101,6 @@ bool TProperty::Unregister() // FUNCTION: SHH 0x100c7bf0 // STUB: SHH360 0x827d7
 	}
 
 	return bExists;
-
-
-
-
-
 
 
 

@@ -325,7 +325,7 @@ TQuat MQuatConjugate(const TQuat& q) // FUNCTION: SHH 0x10087a10 // FUNCTION: SH
 
 
 
-TQuat MQuatLogN(const TQuat& q) // FUNCTION: SHH 0x10087a60 // STUB: SHH360 0x827c1290
+TQuat MQuatLogN(const TQuat& q) // FUNCTION: SHH 0x10087a60 // FUNCTION: SHH360 0x827c1290
 {
 	TQuat qq;
 	float scale = MSqrt(q.x * q.x + q.y * q.y + q.z * q.z);
@@ -397,23 +397,23 @@ inline float Tbl_ACos(const float* tbl, float input) // FUNCTION: SHH 0x100864e0
 
 
 
-inline float Tbl_Sin(const float* tbl, float input) // FUNCTION: SHH 0x10086610 // STUB: SHH360 0x827c0858
+inline float Tbl_Sin(const float* tbl, float input) // FUNCTION: SHH 0x10086610 // FUNCTION: SHH360 0x827c0858
 {
 	const float samplesPerRadian = (TABLE_LEN_SIN - 2) / QUAT_PI;
+#ifdef _XBOX
+	input *= samplesPerRadian;
+	int lookup = (int)input;
+	float fraction = input - lookup;
+	lookup &= TABLE_LEN_SIN - 1;
+	return (1.0f - fraction) * tbl[lookup] + fraction * tbl[lookup + 1];
+#else
 	input *= (double)samplesPerRadian;
 	int lookup = (int)input;
 	float fraction = input - lookup;
 	lookup &= TABLE_LEN_SIN - 1;
 	return (1.0 - fraction) * tbl[lookup] + fraction * tbl[lookup + 1];
+#endif
 }
-
-
-
-
-
-
-
-
 
 
 
@@ -1287,24 +1287,24 @@ TMatrix4 MMatrixFromQuatConjugate(const TQuat& q) // FUNCTION: SHH 0x10089dd0 //
 	return MMatrixFromQuat(~q);
 }
 
-TMatrix3 MMatrix3FromQuat(const TQuat& q) // FUNCTION: SHH 0x10086780 // STUB: SHH360 0x827c09e0
+TMatrix3 MMatrix3FromQuat(const TQuat& q) // FUNCTION: SHH 0x10086780 // FUNCTION: SHH360 0x827c09e0
 {
+#ifdef _XBOX
+	TMatrix4 tmp;
+	q.MakeMatrix(tmp);
+	TMatrix3 result;
+	result.rx = tmp.rx;
+	result.ry = tmp.ry;
+	result.rz = tmp.rz;
+	return result;
+#else
 	TMatrix4 mat;
 	q.MakeMatrix(mat);
 	TMatrix3 result;
 	result = *mat.Get_Matrix3();
 	return result;
+#endif
 }
-
-
-
-
-
-
-
-
-
-
 
 TMatrix4 MMatrixFromAxisAng(float ang, const TVector& axis) // FUNCTION: SHH 0x10089e40 // FUNCTION: SHH360 0x827c20d0
 {
@@ -1465,7 +1465,7 @@ void MQuatMAXToSlayer(TQuat& Quat) // FUNCTION: SHH 0x1008a1e0 // FUNCTION: SHH3
 // FUNCTION: SHH 0x10086e80 ??0TVector4@@QAE@MMMM@Z
 // FUNCTION: SHH 0x10086ec0 ??0TVector4@@QAE@ABU0@@Z // A user-defined TVector4 copy constructor would prevent the existing renderer aggregate initializers from compiling. // FUNCTION: SHH360 0x827c0d38
 // FUNCTION: SHH 0x10086ef0 ??GTVector4@@QBE?AU0@XZ // FUNCTION: SHH360 0x827c0d60
-// FUNCTION: SHH 0x10086f40 ?Abs@TVector4@@QBE?AU1@XZ // STUB: SHH360 0x827c0d98
+// FUNCTION: SHH 0x10086f40 ?Abs@TVector4@@QBE?AU1@XZ // FUNCTION: SHH360 0x827c0d98
 // FUNCTION: SHH 0x10086fe0 ??DTMatrix4@@QBE?AU0@ABU0@@Z
 // FUNCTION: SHH 0x10087010 ??DTMatrix4@@QBE?AUTVector@@ABU1@@Z
 // FUNCTION: SHH 0x10087040 ??0TIdentityQuat@@QAE@XZ // FUNCTION: SHH360 0x827c0de0

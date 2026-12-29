@@ -81,11 +81,15 @@ inline float TPlane::operator*(const TVector& pVec) const // FUNCTION: SHH 0x105
 	return dot - d;
 #endif
 }
-inline bool TPlane::IsPointInside(const TVector& v, float fEpsilon) const // FUNCTION: SHH 0x10c8b2c0 // STUB: SHH360 0x827bc130
+inline bool TPlane::IsPointInside(const TVector& v, float fEpsilon) const // FUNCTION: SHH 0x10c8b2c0 // FUNCTION: SHH360 0x827bc130
 {
+#ifdef _XBOX
+	return Dot(n, v) < d + fEpsilon;
+#else
 	TVector normal(n.x, n.y, n.z);
 	float dot = v.x * normal.x + v.y * normal.y + v.z * normal.z;
 	return dot < d + fEpsilon;
+#endif
 }
 
 inline void TPlane::ProjectPoint(TVector& vPoint) const // FUNCTION: SHH 0x105092d0 // FUNCTION: SHH360 0x82527a68

@@ -416,7 +416,7 @@ void TVisualDebugger::RenderCtrlF1Style() // FUNCTION: SHH 0x10f88720 // FUNCTIO
 }
 
 
-void TVisualDebugger::Render(int flags) // FUNCTION: SHH 0x10f88d00 // STUB: SHH360 0x829bb828
+void TVisualDebugger::Render(int flags) // FUNCTION: SHH 0x10f88d00 // FUNCTION: SHH360 0x829bb828
 {
 	if (!flags)
 	{

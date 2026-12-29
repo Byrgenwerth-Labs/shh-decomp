@@ -14,7 +14,7 @@
 #include "AIStimulusMgr.h"
 #include "AIDatabase.h"
 #include "GObjects/AI.h"
-#include "StdTimer.h"
+#include "GCoreTimers.h"
 #include "StdMathMatrix.h"
 
 
@@ -734,7 +734,7 @@ void TAIStimulusMgr::IgnoreStimulusByTarget(unsigned int hAI, EAIStimulusType eS
 
 
 
-void TAIStimulusMgr::Update() // FUNCTION: SHH 0x1060d550 // STUB: SHH360 0x825db148
+void TAIStimulusMgr::Update() // FUNCTION: SHH 0x1060d550 // FUNCTION: SHH360 0x825db148
 {
 
 	float fCurTime = TAITools::GetElapsedTime();
@@ -821,9 +821,9 @@ void TAIStimulusMgr::Update() // FUNCTION: SHH 0x1060d550 // STUB: SHH360 0x825d
 
 
 
-	TTimerManager::PushTimer(__FILE__, __LINE__, "_SensingList");
+	GCORE_PUSH_TIMER("_SensingList");
 	UpdateSensingList();
-	TTimerManager::PopTimer(__FILE__, __LINE__);
+	GCORE_POP_TIMER();
 
 	m_bStimulusCriticalSection = false;
 }

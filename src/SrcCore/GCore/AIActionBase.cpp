@@ -342,7 +342,7 @@ bool TAIActionBase::ValidateAction(TAI* pAI) // FUNCTION: SHH 0x10679030 // FUNC
 
 
 
-bool TAIActionBase::CanSolvePlanWS(TAI* pAI, TAIWorldState& worldStateCur, TAIWorldState& worldStateGoal) // FUNCTION: SHH 0x10679050 // STUB: SHH360 0x826298d8
+bool TAIActionBase::CanSolvePlanWS(TAI* pAI, TAIWorldState& worldStateCur, TAIWorldState& worldStateGoal) // FUNCTION: SHH 0x10679050 // FUNCTION: SHH360 0x826298d8
 {
 	TAIWorldStateProperty* pEffect;
 	TAIWorldStateProperty* pPropCur;
@@ -360,7 +360,11 @@ bool TAIActionBase::CanSolvePlanWS(TAI* pAI, TAIWorldState& worldStateCur, TAIWo
 		pPropGoal = worldStateGoal.GetWSProp(pEffect->m_eWSKey, pAI->GetHOBJECT());
 		if (pPropCur && pPropGoal)
 		{
+#ifdef _XBOX
+			if (pPropCur->m_hWSValue != pPropGoal->m_hWSValue ||
+#else
 			if (pPropCur->m_nWSValue != pPropGoal->m_nWSValue ||
+#endif
 				pPropCur->m_eWSType != pPropGoal->m_eWSType)
 			{
 				return true;
@@ -370,10 +374,6 @@ bool TAIActionBase::CanSolvePlanWS(TAI* pAI, TAIWorldState& worldStateCur, TAIWo
 
 	return false;
 }
-
-
-
-
 
 
 

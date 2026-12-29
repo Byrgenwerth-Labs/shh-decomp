@@ -96,16 +96,16 @@ void TAIGoalFlee::SetWSSatisfaction(TAIWorldState& worldState) // FUNCTION: SHH 
 	unsigned int subjectID = TAITools::GetAIObjectID(pAI);
 	worldState.SetWSProp(WSK_UsingNode, subjectID, WST_HObject, m_pFleeHint->id);
 }
-bool TAIGoalFlee::IsWSSatisfied(TAIWorldState& worldState) // FUNCTION: SHH 0x106873c0 // STUB: SHH360 0x82633220
+bool TAIGoalFlee::IsWSSatisfied(TAIWorldState& worldState) // FUNCTION: SHH 0x106873c0 // FUNCTION: SHH360 0x82633220
 {
 	TAIWorldStateProperty* pProp = worldState.GetWSProp(WSK_UsingNode);
+#ifdef _XBOX
+	if (m_pFleeHint && pProp && pProp->m_hWSValue == m_pFleeHint->id)
+#else
 	if (m_pFleeHint && pProp && pProp->m_nWSValue == m_pFleeHint->id)
+#endif
 		return true;
 	return false;
-
-
-
-
 
 
 }

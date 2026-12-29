@@ -430,7 +430,7 @@ void TAIAStarStorageNavMeshFace::ClearVisitedNodeFlags() // FUNCTION: SHH 0x105d
 
 
 
-unsigned int TAIAStarMapNavMeshFaceStraightPath::GetAStarNeighbor(TAI* pAI, TAIAStarNodeNavMeshFace* pNode, int iNeighbor, TAIAStarStorageNavMeshFace* pStorage) // FUNCTION: SHH 0x105dc230 // STUB: SHH360 0x825b8818
+unsigned int TAIAStarMapNavMeshFaceStraightPath::GetAStarNeighbor(TAI* pAI, TAIAStarNodeNavMeshFace* pNode, int iNeighbor, TAIAStarStorageNavMeshFace* pStorage) // FUNCTION: SHH 0x105dc230 // FUNCTION: SHH360 0x825b8818
 {
 	TNavMesh* pNavMesh = TNavMesh::GetInstance();
 	TNMFace* pFace = pNavMesh->GetFace(pNode->m_FaceNode);
@@ -471,12 +471,12 @@ unsigned int TAIAStarMapNavMeshFaceStraightPath::GetAStarNeighbor(TAI* pAI, TAIA
 
 
 
-
-
-
-
 		unsigned int iEdge = INT_MAX;
+#ifdef _XBOX
+		unsigned int iFound = 0;
+#else
 		int iFound = 0;
+#endif
 
 		for (unsigned int i = 0; i < TNMFace::EDGE_COUNT; ++i)
 		{
