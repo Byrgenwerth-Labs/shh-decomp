@@ -671,7 +671,7 @@ void ICoverHint::CalculateCoverFlags() // FUNCTION: SHH 0x106c2820 // FUNCTION: 
 		m_coverFlags |= COVERFLAG_Standing;
 }
 
-void ICoverHint::GetFavoredDirection(TAI* pAI, const THintUsageRequest* pRequest, const THintUsageResponse* pResponse, bool& bFavorLeft, bool& bFavorRight, bool& bFavorCenter) // FUNCTION: SHH 0x106c2c40 // STUB: SHH360 0x82658680
+void ICoverHint::GetFavoredDirection(TAI* pAI, const THintUsageRequest* pRequest, const THintUsageResponse* pResponse, bool& bFavorLeft, bool& bFavorRight, bool& bFavorCenter) // FUNCTION: SHH 0x106c2c40 // FUNCTION: SHH360 0x82658680
 {
 	if (m_coverFlags & (COVERFLAG_Left | COVERFLAG_Right))
 	{

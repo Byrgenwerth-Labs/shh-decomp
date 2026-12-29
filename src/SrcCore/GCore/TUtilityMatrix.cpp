@@ -30,7 +30,7 @@ TMatrix4 TUtilityMatrix::GetCharMtx() const // FUNCTION: SHH 0x10894b70 // FUNCT
 
 }
 
-TMatrix4 TUtilityMatrix::GetCharMtxWithCamPitch() const // FUNCTION: SHH 0x10894bf0 // STUB: SHH360 0x827a2a40
+TMatrix4 TUtilityMatrix::GetCharMtxWithCamPitch() const // FUNCTION: SHH 0x10894bf0 // FUNCTION: SHH360 0x827a2a40
 {
 	TMatrix4 mat(true);
 	if (m_pChar && m_pObj)

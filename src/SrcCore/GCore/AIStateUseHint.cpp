@@ -255,7 +255,7 @@ bool TAIStateUseHint::TasksComplete() const // FUNCTION: SHH 0x106da990 // FUNCT
 
 
 
-bool TAIStateUseHint::IsFacingComplete() const // FUNCTION: SHH 0x106da9c0 // STUB: SHH360 0x82669290
+bool TAIStateUseHint::IsFacingComplete() const // FUNCTION: SHH 0x106da9c0 // FUNCTION: SHH360 0x82669290
 {
 	if (!m_pUseHint)
 	{
@@ -788,7 +788,7 @@ void TAIStateUseHint::ClearHintTask() // FUNCTION: SHH 0x106dbcc0 // FUNCTION: S
 
 
 
-void TAIStateUseHint::Interact_ShiftZ(const TAIHintDependency::TAIHintDependencyInfo_Interact* pTask) // FUNCTION: SHH 0x106dbdb0 // STUB: SHH360 0x82669638
+void TAIStateUseHint::Interact_ShiftZ(const TAIHintDependency::TAIHintDependencyInfo_Interact* pTask) // FUNCTION: SHH 0x106dbdb0 // FUNCTION: SHH360 0x82669638
 {
 	if (pTask && m_pUseHint && MAbs(pTask->m_fShiftOnZAfterIMSUse) > 0.0f)
 	{

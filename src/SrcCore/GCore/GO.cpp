@@ -1171,7 +1171,7 @@ TVector TGO::GetEyeLocation(IObject* pObject) // FUNCTION: SHH 0x10213bb0 // STU
 }
 
 
-TVector TGO::GetEyeDirection(IObject* pObject) // FUNCTION: SHH 0x10213e80 // STUB: SHH360 0x8231a368
+TVector TGO::GetEyeDirection(IObject* pObject) // FUNCTION: SHH 0x10213e80 // FUNCTION: SHH360 0x8231a368
 {
 	ASSERTMSG(pObject, TErrorString("You are passing a NULL object to a TGO interface function '%s'", "GetEyeLocation"));
 
@@ -1772,7 +1772,7 @@ void TGO::ResetCamera(float resetTime) // FUNCTION: SHH 0x102153e0 // Awaiting b
 
 
 
-bool TGO::TestCollision_LineTrace(physics::tests::TWorldTraceOutput& output, const TVector& p1, const TVector& p2, float radius, unsigned int physicsClass, IObject** pHitObject, TArray<IObject*>* pdpIgnore) // FUNCTION: SHH 0x10215400 // STUB: SHH360 0x82317448
+bool TGO::TestCollision_LineTrace(physics::tests::TWorldTraceOutput& output, const TVector& p1, const TVector& p2, float radius, unsigned int physicsClass, IObject** pHitObject, TArray<IObject*>* pdpIgnore) // FUNCTION: SHH 0x10215400 // FUNCTION: SHH360 0x82317448
 {
 	ASSERTMSG((p1).ValidNumbers(), TErrorString("Invalid Vector: %.2f, %.2f, %.2f - Line %i - %s", (p1).x, (p1).y, (p1).z, __LINE__, __FILE__));
 	ASSERTMSG((p2).ValidNumbers(), TErrorString("Invalid Vector: %.2f, %.2f, %.2f - Line %i - %s", (p2).x, (p2).y, (p2).z, __LINE__, __FILE__));
@@ -1794,7 +1794,7 @@ bool TGO::TestCollision_LineTrace(physics::tests::TWorldTraceOutput& output, con
 
 
 
-bool TGO::ProjectileLineTrace(TArray<physics::tests::TWorldTraceOutput>& dOutputs, const TVector& p1, const TVector& p2, float radius, unsigned int physicsClass, TArray<IObject*>* pdpObjectsHits, TArray<IObject*>* pdpIgnore) // FUNCTION: SHH 0x10215600 // STUB: SHH360 0x8231c4f8
+bool TGO::ProjectileLineTrace(TArray<physics::tests::TWorldTraceOutput>& dOutputs, const TVector& p1, const TVector& p2, float radius, unsigned int physicsClass, TArray<IObject*>* pdpObjectsHits, TArray<IObject*>* pdpIgnore) // FUNCTION: SHH 0x10215600 // FUNCTION: SHH360 0x8231c4f8
 {
 	ASSERTMSG((p1).ValidNumbers(), TErrorString("Invalid Vector: %.2f, %.2f, %.2f - Line %i - %s", (p1).x, (p1).y, (p1).z, __LINE__, __FILE__));
 	ASSERTMSG((p2).ValidNumbers(), TErrorString("Invalid Vector: %.2f, %.2f, %.2f - Line %i - %s", (p2).x, (p2).y, (p2).z, __LINE__, __FILE__));
@@ -1824,7 +1824,7 @@ bool TGO::ProjectileLineTrace(TArray<physics::tests::TWorldTraceOutput>& dOutput
 
 
 
-bool TGO::TestCollision_LineTrace(TCollision& coll, const TVector& p1, const TVector& p2, float radius, unsigned int physicsClass, IObject** pHitObject, TArray<IObject*>* pdpIgnore) // FUNCTION: SHH 0x10215840 // STUB: SHH360 0x82318d58
+bool TGO::TestCollision_LineTrace(TCollision& coll, const TVector& p1, const TVector& p2, float radius, unsigned int physicsClass, IObject** pHitObject, TArray<IObject*>* pdpIgnore) // FUNCTION: SHH 0x10215840 // FUNCTION: SHH360 0x82318d58
 {
 	ASSERTMSG((p1).ValidNumbers(), TErrorString("Invalid Vector: %.2f, %.2f, %.2f - Line %i - %s", (p1).x, (p1).y, (p1).z, __LINE__, __FILE__));
 	ASSERTMSG((p2).ValidNumbers(), TErrorString("Invalid Vector: %.2f, %.2f, %.2f - Line %i - %s", (p2).x, (p2).y, (p2).z, __LINE__, __FILE__));
@@ -1855,7 +1855,7 @@ bool TGO::TestCollision_LineTrace(TCollision& coll, const TVector& p1, const TVe
 
 
 
-bool TGO::TestCollision_LineTrace(IObject* pTestAgainst, physics::tests::TWorldTraceOutput& output, const TVector& p1, const TVector& p2, float radius, unsigned int nPhysicsClassesToTestFor, bool bCollideIfGhosted) // FUNCTION: SHH 0x10215aa0 // STUB: SHH360 0x82317658
+bool TGO::TestCollision_LineTrace(IObject* pTestAgainst, physics::tests::TWorldTraceOutput& output, const TVector& p1, const TVector& p2, float radius, unsigned int nPhysicsClassesToTestFor, bool bCollideIfGhosted) // FUNCTION: SHH 0x10215aa0 // FUNCTION: SHH360 0x82317658
 {
 	ASSERTMSG((p1).ValidNumbers(), TErrorString("Invalid Vector: %.2f, %.2f, %.2f - Line %i - %s", (p1).x, (p1).y, (p1).z, __LINE__, __FILE__));
 	ASSERTMSG((p2).ValidNumbers(), TErrorString("Invalid Vector: %.2f, %.2f, %.2f - Line %i - %s", (p2).x, (p2).y, (p2).z, __LINE__, __FILE__));
@@ -1872,7 +1872,7 @@ bool TGO::TestCollision_LineTrace(IObject* pTestAgainst, physics::tests::TWorldT
 
 
 
-bool TGO::TestCollision_LineTrace(IObject* pTestAgainst, TCollision& coll, const TVector& p1, const TVector& p2, float radius, unsigned int nPhysicsClassesToTestFor, bool bCollideIfGhosted) // FUNCTION: SHH 0x10215c80 // STUB: SHH360 0x82318fd8
+bool TGO::TestCollision_LineTrace(IObject* pTestAgainst, TCollision& coll, const TVector& p1, const TVector& p2, float radius, unsigned int nPhysicsClassesToTestFor, bool bCollideIfGhosted) // FUNCTION: SHH 0x10215c80 // FUNCTION: SHH360 0x82318fd8
 {
 	ASSERTMSG((p1).ValidNumbers(), TErrorString("Invalid Vector: %.2f, %.2f, %.2f - Line %i - %s", (p1).x, (p1).y, (p1).z, __LINE__, __FILE__));
 	ASSERTMSG((p2).ValidNumbers(), TErrorString("Invalid Vector: %.2f, %.2f, %.2f - Line %i - %s", (p2).x, (p2).y, (p2).z, __LINE__, __FILE__));
@@ -1894,7 +1894,7 @@ bool TGO::TestCollision_LineTrace(IObject* pTestAgainst, TCollision& coll, const
 
 
 
-bool TGO::TestCollision_CylinderTrace(TCollision& coll, const TVector& p1, const TVector& p2, float radius, float height, unsigned int physicsClass, IObject** pHitObject, TArray<IObject*>* pdpIgnore) // FUNCTION: SHH 0x10215ed0 // STUB: SHH360 0x82319248
+bool TGO::TestCollision_CylinderTrace(TCollision& coll, const TVector& p1, const TVector& p2, float radius, float height, unsigned int physicsClass, IObject** pHitObject, TArray<IObject*>* pdpIgnore) // FUNCTION: SHH 0x10215ed0 // FUNCTION: SHH360 0x82319248
 {
 	ASSERTMSG((p2 - p1).Length() < 100000.0f, TErrorString("TestCollision_CylinderTrace distance exceeds 100,000 inches.  Movement from (%.2f %.2f %.2f) to (%.2f %.2f %.2f)", p1.x, p1.y, p1.z, p2.x, p2.y, p2.z));
 

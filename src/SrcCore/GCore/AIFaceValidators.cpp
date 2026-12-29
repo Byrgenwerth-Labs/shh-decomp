@@ -218,7 +218,7 @@ bool TAIFaceValidator_NotDisabled::Validate(TAI* pAI, const TNMFaceLocater& face
 
 
 
-bool TAIFaceValidator_Safe::Validate(TAI* pAI, const TVector& vFrom, const TVector& vTo, float& fPenaltyCostMultiplier) // FUNCTION: SHH 0x105e43e0 // STUB: SHH360 0x825bcf48
+bool TAIFaceValidator_Safe::Validate(TAI* pAI, const TVector& vFrom, const TVector& vTo, float& fPenaltyCostMultiplier) // FUNCTION: SHH 0x105e43e0 // FUNCTION: SHH360 0x825bcf48
 {
 
 

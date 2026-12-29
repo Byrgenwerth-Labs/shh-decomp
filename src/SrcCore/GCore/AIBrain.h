@@ -381,7 +381,7 @@ public:
 	bool Get_SelectAction() const { return m_bSelectAction; }
 	bool Get_InvalidatePlan() const { return m_bInvalidatePlan; }
 	void Set_LastGoalRelevanceCalcTime(float fTime) { m_fLastGoalRelevanceCalcTime = fTime; }
-	void Set_LastEvaluationTime(float fTime) { m_fLastEvaluationTime = fTime; } void Set_DestPos(const TVector& vDest) { ASSERTMSG(vDest.ValidNumbers(), "Destination is invalid!"); m_vDest = vDest; } // FUNCTION: SHH 0x106d6dd0 // STUB: SHH360 0x82665a30
+	void Set_LastEvaluationTime(float fTime) { m_fLastEvaluationTime = fTime; } void Set_DestPos(const TVector& vDest) { ASSERTMSG(vDest.ValidNumbers(), "Destination is invalid!"); m_vDest = vDest; } // FUNCTION: SHH 0x106d6dd0 // FUNCTION: SHH360 0x82665a30
 	void Set_GoalSetID(unsigned int nGoalSetID) { m_nGoalSetID = nGoalSetID; }
 	void Set_ActionSetID(unsigned int nActionSetID) { m_nActionSetID = nActionSetID; }
 	void Set_TargetSelectionActionSetID(unsigned int nActionSetID) { m_nTargetSelectionActionSetID = nActionSetID; }

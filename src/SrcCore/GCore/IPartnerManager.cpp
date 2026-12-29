@@ -96,7 +96,7 @@ IPartnerManager::~IPartnerManager() // FUNCTION: SHH 0x106cb1d0 // FUNCTION: SHH
 
 }
 
-bool IPartnerManager::Init() // FUNCTION: SHH 0x106cb270 // STUB: SHH360 0x8265f2a8
+bool IPartnerManager::Init() // FUNCTION: SHH 0x106cb270 // FUNCTION: SHH360 0x8265f2a8
 {
 	if (!Parent::Init())
 		return false;

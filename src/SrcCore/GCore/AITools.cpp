@@ -810,7 +810,7 @@ void TAITools::ApplyVerticalDisregardToPoint(TAI* pAI, TVector& vPos) // FUNCTIO
 	}
 }
 
-EAIAttackQuadrant TAITools::GetNearestQuadrant(unsigned int source, unsigned int target) // FUNCTION: SHH 0x10613060 // STUB: SHH360 0x825df018
+EAIAttackQuadrant TAITools::GetNearestQuadrant(unsigned int source, unsigned int target) // FUNCTION: SHH 0x10613060 // FUNCTION: SHH360 0x825df018
 {
 	EAIAttackQuadrant eQuad = QUADRANT_INVALID;
 	IObject* pSource = TGO::GetObject(source, false);

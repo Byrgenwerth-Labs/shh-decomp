@@ -404,7 +404,7 @@ void TAIAStarStorageNavMesh::ClearVisitedNodeFlags() // FUNCTION: SHH 0x105d9890
 
 
 
-unsigned int TAIAStarMapNavMeshPathFind::GetAStarNeighbor(TAI* pAI, TAIAStarNodeNavMesh* pNode, int iNeighbor, TAIAStarStorageNavMesh* pStorage) // FUNCTION: SHH 0x105d98f0 // STUB: SHH360 0x825b6010
+unsigned int TAIAStarMapNavMeshPathFind::GetAStarNeighbor(TAI* pAI, TAIAStarNodeNavMesh* pNode, int iNeighbor, TAIAStarStorageNavMesh* pStorage) // FUNCTION: SHH 0x105d98f0 // FUNCTION: SHH360 0x825b6010
 {
 
 

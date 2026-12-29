@@ -92,7 +92,7 @@ unsigned int TAIMovementControllerAvoidCharacters::Evaluate(bool bControllersByp
 
 
 
-unsigned int TAIMovementControllerAvoidCharacters::TestForCharacterAvoidance(bool bControllersBypassed) // FUNCTION: SHH 0x1069bad0 // STUB: SHH360 0x826405d0
+unsigned int TAIMovementControllerAvoidCharacters::TestForCharacterAvoidance(bool bControllersBypassed) // FUNCTION: SHH 0x1069bad0 // FUNCTION: SHH360 0x826405d0
 {
 	ICharacter* pCharacter = NULL;
 
@@ -237,13 +237,13 @@ unsigned int TAIMovementControllerAvoidCharacters::TestForCharacterAvoidance(boo
 			float fDistToCharacterSq = fDistToCharacter * fDistToCharacter;
 
 			TVector vFinalPos = vDest;
+#ifdef _XBOX
+			if (fDistToDest > fDistToCharacter * 2.0f)
+#else
 			if (fDistToCharacter * 2.0f < fDistToDest)
+#endif
 				vFinalPos = vMyPosition + vToDest.Normal() * (fDistToCharacter + fOtherCharRadius + m_pAI->GetCharacter()->GetPrimaryBoundRadius() * 2.0f);
 			vFinalPos += m_pAI->GetOrientationPlane().n * pCharacter->GetPrimaryBoundRadius() * 2.0f;
-
-
-
-
 			TVector vLeftOfMovement = (vToCharacter.Normal() % m_pAI->GetOrientationPlane().n).Normal();
 			TVector vTestToLeft = vCharPos + vLeftOfMovement * fOtherCharRadius * 4.0f;
 			TVector vTestToRight = vCharPos + vLeftOfMovement * fOtherCharRadius * -4.0f;

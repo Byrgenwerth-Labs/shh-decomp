@@ -12077,7 +12077,7 @@ template TAIPathNode const& TArray<TAIPathNode>::At(int) const;
 // FUNCTION: SHH360 0x822a0e20 ??$placement_new@UTNetworkInfo@@U1@@@YAPAUTNetworkInfo@@PAXABU0@@Z
 // FUNCTION: SHH360 0x822a0e88 ??$placement_new@UTTriggerInfo@@U1@@@YAPAUTTriggerInfo@@PAXABU0@@Z
 // FUNCTION: SHH360 0x822a0ea0 ?GetTypeInfo@TRTTI@@UBA?AUTTypeInfoPrim@@XZ
-// STUB: SHH360 0x822a0f80 ??DTMatrix4@@QBA?AUTVector@@ABU1@@Z
+// FUNCTION: SHH360 0x822a0f80 ??DTMatrix4@@QBA?AUTVector@@ABU1@@Z
 // FUNCTION: SHH360 0x822a1008 ??0TColor@@QAA@ABUTRGBA@@@Z
 // FUNCTION: SHH360 0x822a1310 ?GetRTTI@IDirector@@SA?AUTTypeInfoPrim@@XZ
 // FUNCTION: SHH360 0x822a1348 ?GetNumSlots@TGMAnimMesh@@QBAHXZ

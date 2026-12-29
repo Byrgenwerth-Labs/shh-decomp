@@ -48,7 +48,7 @@ struct TMatrix4 {
 	void ExtractScale(TVector* pDst);
 	void WriteToLog(const char* prefix);
 	bool IsEqualTo(const TMatrix4& other, float threshold);
-	bool ValidNumbers() const { return rx.ValidNumbers() && ry.ValidNumbers() && rz.ValidNumbers() && rl.ValidNumbers(); } // FUNCTION: SHH 0x1021bc10 // STUB: SHH360 0x82315128
+	bool ValidNumbers() const { return rx.ValidNumbers() && ry.ValidNumbers() && rz.ValidNumbers() && rl.ValidNumbers(); } // FUNCTION: SHH 0x1021bc10 // FUNCTION: SHH360 0x82315128
 	TArchive& Serialize(TArchive& archive);
 	static const TMatrix4 IDENTITY;
 	void InsertScale(const TVector& vSrc);
@@ -171,13 +171,17 @@ void Matrix4LookAt(TMatrix4& mOut, const TVector& vEyeLoc, const TVector& vAtLoc
 void Matrix3Construct(TMatrix3& dst, float xRot, float yRot, float zRot);
 void Matrix4Construct(TMatrix4& dst, float xRot, float yRot, float zRot, const TVector& translation);
 
-inline TArchive& TMatrix4::Serialize(TArchive& archive) // FUNCTION: SHH 0x100d0dd0 // STUB: SHH360 0x8236a2e8
+inline TArchive& TMatrix4::Serialize(TArchive& archive) // FUNCTION: SHH 0x100d0dd0 // FUNCTION: SHH360 0x8236a2e8
 {
 	archive.LabelBegin("TMatrix4");
+#ifdef _XBOX
+	archive << rx << ry << rz << rl;
+#else
 	archive << rx;
 	archive << ry;
 	archive << rz;
 	archive << rl;
+#endif
 	archive.LabelEnd();
 	return archive;
 }
@@ -223,5 +227,9 @@ inline TVector TMatrix3::operator*(const TVector& p) const
 	Matrix3Transform(&result, this, &p);
 	return result;
 }
+
+#ifdef _XBOX
+#include "./xbox360/StdMathMatrix_x360.hpp"
+#endif
 
 #endif

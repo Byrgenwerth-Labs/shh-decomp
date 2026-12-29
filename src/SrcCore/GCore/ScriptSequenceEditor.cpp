@@ -808,16 +808,6 @@ void TInGameSequenceEditor::DrawDebugInfo(const TRectangle& rectangle, const TVe
 
 
 
-
-
-
-
-
-
-
-
-
-
 bool TInGameSequenceEditor::SetVariableStateCharacterSelect() // FUNCTION: SHH 0x1085aff0 // FUNCTION: SHH360 0x82779868
 {
 	if (m_pSelectedCharacter)
@@ -839,7 +829,7 @@ bool TInGameSequenceEditor::SetVariableStateCharacterSelect() // FUNCTION: SHH 0
 	return true;
 }
 
-bool TInGameSequenceEditor::SetVariableStateCharacterSelected() // FUNCTION: SHH 0x1085b380 // STUB: SHH360 0x8277c738
+bool TInGameSequenceEditor::SetVariableStateCharacterSelected() // FUNCTION: SHH 0x1085b380 // FUNCTION: SHH360 0x8277c738
 {
 	GetSelectedCharacter()->m_script->ExecuteTransition(GetSelectedCharacter()->m_script->GetDefaultSequence(), 0, 0, 0, 6, 0.0f, false, true);
 	GetSelectedCharacter()->m_script->SetEditorTick(true);
@@ -849,6 +839,15 @@ bool TInGameSequenceEditor::SetVariableStateCharacterSelected() // FUNCTION: SHH
 	ICameraControlManager* pCamera = TGO::Interface_MasterCamera();
 	if (pCamera)
 	{
+#ifdef _XBOX
+		TMatrix4 charMat = GetSelectedCharacter()->Mtx_GetWorld();
+		TVector charLocation = charMat.rl;
+		charMat.rl = TVector::ZERO;
+		TVector cameraLocation = charLocation + charMat * m_initialCameraOffset;
+		charLocation = charLocation + TVector::UNITY * 0.5f * GetSelectedCharacter()->GetPrimaryBoundHeight();
+		TMatrix4 cameraMatrix = ConstructLookatMatrix(cameraLocation, charLocation, charMat, false);
+		pCamera->Mtx_SetWorld(cameraMatrix, true);
+#else
 		TMatrix4 charMtx = GetSelectedCharacter()->Mtx_GetWorld();
 		TVector pos;
 		pos.x = charMtx.rl.x;
@@ -865,6 +864,7 @@ bool TInGameSequenceEditor::SetVariableStateCharacterSelected() // FUNCTION: SHH
 		pos = pos + TVector::UNITY * 0.5f * GetSelectedCharacter()->GetPrimaryBoundHeight();
 		TMatrix4 camMtx = ConstructLookatMatrix(camPos, pos, charMtx, false);
 		pCamera->Mtx_SetWorld(camMtx, true);
+#endif
 		TGO::Interface_MasterCamera()->Debug_SetCameraLocked(true);
 	}
 	if (m_bCharacterChanged)

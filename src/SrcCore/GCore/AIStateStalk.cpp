@@ -314,7 +314,7 @@ void TAIStateStalk::SelectStalkZone(TAI* pAI, TAI* pTargetAI, EAIAttackQuadrant 
 
 
 
-TVector TAIStateStalk::GetStalkModeDirection(EAIStalkMode dir) // FUNCTION: SHH 0x106d8d30 // STUB: SHH360 0x82668038
+TVector TAIStateStalk::GetStalkModeDirection(EAIStalkMode dir) // FUNCTION: SHH 0x106d8d30 // FUNCTION: SHH360 0x82668038
 {
 	unsigned int hTarget = m_pAI->GetBrain()->Get_TargetObject();
 	TVector vTargetPos;

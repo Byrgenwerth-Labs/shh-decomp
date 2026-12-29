@@ -284,7 +284,7 @@ bool TAIMovement::IsAtDest(const TVector& vDest, float fUnitsThreshold) // FUNCT
 
 
 
-void TAIMovement::CalculateMovement() // FUNCTION: SHH 0x10696d60 // STUB: SHH360 0x8263f180
+void TAIMovement::CalculateMovement() // FUNCTION: SHH 0x10696d60 // FUNCTION: SHH360 0x8263f180
 {
 	if (TAITools::GetLastDelta() > m_pAI->GetAttributes()->Get_Nav_AllowSplineElapsedMax())
 		++m_nFramesAboveSplineMax;

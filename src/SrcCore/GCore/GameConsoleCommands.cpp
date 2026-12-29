@@ -1869,7 +1869,7 @@ bool TConsoleMoveto::Execute(const TArray<TString>& dArguments) // FUNCTION: SHH
 }
 
 
-bool TConsoleFace::Execute(const TArray<TString>& dArguments) // FUNCTION: SHH 0x10151c60 // STUB: SHH360 0x8228e5a0
+bool TConsoleFace::Execute(const TArray<TString>& dArguments) // FUNCTION: SHH 0x10151c60 // FUNCTION: SHH360 0x8228e5a0
 {
 	if (dArguments.Length() < 4)
 	{

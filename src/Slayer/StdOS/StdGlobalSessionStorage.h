@@ -171,7 +171,7 @@ inline TSessionPreview::TSessionPreview(const char* fileName, const char* displa
 
 struct TSaveGameData
 {
-	TSaveGameData(const char* fileName, const unsigned short* displayName, int displayNameLength, unsigned int dataSize) // FUNCTION: SHH 0x10ee6200 // STUB: SHH360 0x82ba5750
+	TSaveGameData(const char* fileName, const unsigned short* displayName, int displayNameLength, unsigned int dataSize) // FUNCTION: SHH 0x10ee6200 // FUNCTION: SHH360 0x82ba5750
 		: m_dataSize(dataSize)
 	{
 

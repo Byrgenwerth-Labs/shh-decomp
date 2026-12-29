@@ -790,7 +790,7 @@ bool TAIAttackMgr::EnemyIsHelpless() // FUNCTION: SHH 0x105e8af0 // FUNCTION: SH
 }
 
 
-bool TAIAttackMgr::AttackAllowed() // FUNCTION: SHH 0x105e8cc0 // STUB: SHH360 0x825bf6c8
+bool TAIAttackMgr::AttackAllowed() // FUNCTION: SHH 0x105e8cc0 // FUNCTION: SHH360 0x825bf6c8
 {
 
 

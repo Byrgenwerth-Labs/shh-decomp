@@ -1400,7 +1400,7 @@ void MQuatScale(TQuat& out, const TQuat& q, float scale) // FUNCTION: SHH 0x1008
 
 
 
-bool MQuatValid(TQuat& q) // FUNCTION: SHH 0x10086d70 // STUB: SHH360 0x827c0cb8
+bool MQuatValid(TQuat& q) // FUNCTION: SHH 0x10086d70 // FUNCTION: SHH360 0x827c0cb8
 {
 	if (!MValidFloat(q.x) || !MValidFloat(q.y) || !MValidFloat(q.z) || !MValidFloat(q.w))
 		return false;

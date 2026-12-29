@@ -276,7 +276,7 @@ bool TAIActionAttack::SafeToAttack(TAI* pAI, const TVector* pvAltFromPos) // FUN
 
 }
 
-bool TAIActionAttack::PartnerInWay(TAI* pAI, TAI* pSquadPartner, const TVector& vMyPos, const TVector& vToTarget, float fDistToTargetSq) // FUNCTION: SHH 0x10676d10 // STUB: SHH360 0x82627e88
+bool TAIActionAttack::PartnerInWay(TAI* pAI, TAI* pSquadPartner, const TVector& vMyPos, const TVector& vToTarget, float fDistToTargetSq) // FUNCTION: SHH 0x10676d10 // FUNCTION: SHH360 0x82627e88
 {
 	if (pSquadPartner)
 	{

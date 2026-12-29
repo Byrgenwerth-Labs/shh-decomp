@@ -71,7 +71,7 @@ TDialogueInputFuncTable TDialogueEngine::TypeFuncTable[] = // GLOBAL: SHH 0x118e
 
 
 
-TTalker::TTalker(ICharacter* p, ICharacter* player) // FUNCTION: SHH 0x10145230 // STUB: SHH360 0x82286488
+TTalker::TTalker(ICharacter* p, ICharacter* player) // FUNCTION: SHH 0x10145230 // FUNCTION: SHH360 0x82286488
 {
 	m_pCharacter = p;
 	m_offset = p->Mtx_GetPosition() - player->Mtx_GetPosition();
@@ -505,7 +505,7 @@ void TDialogueEngine::TickCharacterDialogue(float deltaTime, ICharacter* p) // F
 
 
 
-bool TDialogueEngine::InitiateCinematicTTP(ICharacter* pTalker, bool testIfAvailable) // FUNCTION: SHH 0x101463e0 // STUB: SHH360 0x822871c8
+bool TDialogueEngine::InitiateCinematicTTP(ICharacter* pTalker, bool testIfAvailable) // FUNCTION: SHH 0x101463e0 // FUNCTION: SHH360 0x822871c8
 {
 	ASSERTMSG(pTalker, TErrorString("Invalid ptr InitiateCinematicTTP()"));
 	if (!pTalker)

@@ -394,7 +394,7 @@ void TCollisionBound::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList, unsi
 	}
 }
 
-bool TCollisionBound::ContainsWorldPoint(const TVector& v) const // FUNCTION: SHH 0x1021edb0 // Verify the transformed-vector copy. // STUB: SHH360 0x8231ff40
+bool TCollisionBound::ContainsWorldPoint(const TVector& v) const // FUNCTION: SHH 0x1021edb0 // FUNCTION: SHH360 0x8231ff40
 {	if (m_pOwner)
 	{
 		TMatrix4 inverse;

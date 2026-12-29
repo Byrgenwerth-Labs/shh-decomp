@@ -71,11 +71,15 @@ inline void TPlane::Compute(const TVector& v1, const TVector& v2, const TVector&
 	}
 }
 
-inline float TPlane::operator*(const TVector& pVec) const // FUNCTION: SHH 0x10509390 // STUB: SHH360 0x82527a38
+inline float TPlane::operator*(const TVector& pVec) const // FUNCTION: SHH 0x10509390 // FUNCTION: SHH360 0x82527a38
 {
+#ifdef _XBOX
+	return Dot(n, pVec) - d;
+#else
 	TVector normal(n);
 	float dot = normal ^ pVec;
 	return dot - d;
+#endif
 }
 inline bool TPlane::IsPointInside(const TVector& v, float fEpsilon) const // FUNCTION: SHH 0x10c8b2c0 // STUB: SHH360 0x827bc130
 {
@@ -84,7 +88,7 @@ inline bool TPlane::IsPointInside(const TVector& v, float fEpsilon) const // FUN
 	return dot < d + fEpsilon;
 }
 
-inline void TPlane::ProjectPoint(TVector& vPoint) const // FUNCTION: SHH 0x105092d0 // STUB: SHH360 0x82527a68
+inline void TPlane::ProjectPoint(TVector& vPoint) const // FUNCTION: SHH 0x105092d0 // FUNCTION: SHH360 0x82527a68
 {
 	vPoint -= TVector(n * (*this * vPoint));
 }

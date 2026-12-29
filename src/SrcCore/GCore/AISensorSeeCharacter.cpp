@@ -387,7 +387,7 @@ bool TAISensorSeeCharacter::DoComplexCheck(TAIStimulusRecord* pRecord, float& fR
 
 
 
-bool TAISensorSeeCharacter::CheckVisibility(const TVector& vMyPos, float fSeeDistSq, unsigned int hObject, bool bHostile) // FUNCTION: SHH 0x10693650 // STUB: SHH360 0x8263af28
+bool TAISensorSeeCharacter::CheckVisibility(const TVector& vMyPos, float fSeeDistSq, unsigned int hObject, bool bHostile) // FUNCTION: SHH 0x10693650 // FUNCTION: SHH360 0x8263af28
 {
 
 

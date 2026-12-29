@@ -3,9 +3,9 @@
 
 #include <math.h>
 #include "StdMathInclude.h"
-
-
-
+#ifdef _XBOX
+#include <stdio.h>
+#endif
 
 
 
@@ -215,13 +215,13 @@ inline float MLog(const float value) // FUNCTION: SHH360 0x8271cdd0
 
 
 
-inline bool MValidFloat(const float value) // FUNCTION: SHH 0x100858f0 // STUB: SHH360 0x82314f58
+inline bool MValidFloat(const float value) // FUNCTION: SHH 0x100858f0 // FUNCTION: SHH360 0x82314f58
 {
-
-
-
-
+#ifdef _XBOX
+	bool isValid;
+#else
 	bool isValid = true;
+#endif
 
 
 
@@ -244,24 +244,31 @@ inline bool MValidFloat(const float value) // FUNCTION: SHH 0x100858f0 // STUB: 
 		isValid = false;
 		break;
 	default:
-
-
-
-
 		if (value != value) isValid = false;
+#ifdef _XBOX
+		else isValid = true;
+#endif
 	}
 
-
-
+#ifdef _XBOX
+	if (!isValid)
+	{
+		unsigned int sign = fi.i >> 31;
+		unsigned int exponent = (fi.i >> 23) & 0xff;
+		unsigned int mantissa = fi.i & 0x7fffff;
+		printf("Invalid float (%f) %x (EXP = %x, MANTISSA = %x, SIGN = %d)\n", value, fi.i, exponent, mantissa, sign);
+	}
+	return isValid;
+#else
 	if (isValid)
 		return true;
 
 	unsigned int sign = fi.i >> 31;
 	unsigned int exponent = (fi.i >> 23) & 0xff;
 	unsigned int mantissa = fi.i & 0x7fffff;
-	// The X360 debug build reports an invalid float with these; the PC build has no report.
 
 	return false;
+#endif
 }
 
 inline int MFloor(float f)

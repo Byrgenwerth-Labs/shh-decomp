@@ -179,7 +179,7 @@ inline TStrTable::~TStrTable()
 
 
 
-inline void TStrTable::TrackNullString() // FUNCTION: SHH 0x107010c0 // STUB: SHH360 0x82682218
+inline void TStrTable::TrackNullString() // FUNCTION: SHH 0x107010c0 // FUNCTION: SHH360 0x82682218
 {
 	ASSERT(m_dString.Length() == 0);
 	m_trackNullString = true;

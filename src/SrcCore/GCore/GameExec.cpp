@@ -1818,7 +1818,7 @@ void TGame::UniversalInput() // FUNCTION: SHH 0x101c1610 // FUNCTION: SHH360 0x8
 
 
 
-void TGame::FrameUpdate_Input(float elapsed, bool isActive) // FUNCTION: SHH 0x101c19d0 // STUB: SHH360 0x822f0be0 // The Xbox compiler inlines TVector::Normalize in the camera search.
+void TGame::FrameUpdate_Input(float elapsed, bool isActive) // FUNCTION: SHH 0x101c19d0 // FUNCTION: SHH360 0x822f0be0
 {
 	if (!m_pSelectedPlayer)
 	{

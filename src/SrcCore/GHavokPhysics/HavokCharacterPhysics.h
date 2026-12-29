@@ -136,7 +136,7 @@ protected:
 	TGMAttachment* GetAttachment() { ASSERTMSG(m_pSetupData, TString("Invalid access TBoundShape not yet inited in functionName")); return m_pSetupData->GetAttachment(); } // FUNCTION: SHH 0x10f750c0 // FUNCTION: SHH360 0x829a7948
 	const TMatrix4& GetOffset() { ASSERTMSG(m_pSetupData, TString("Invalid access TBoundShape not yet inited in functionName")); return m_pSetupData->GetOffset(); } // FUNCTION: SHH 0x10f752f0 // FUNCTION: SHH360 0x829a79f0
 	int GetBoneIndex() { ASSERTMSG(m_pSetupData, TString("Invalid access TBoundShape not yet inited in functionName")); return m_pSetupData->GetBoneIndex(); } // FUNCTION: SHH 0x10f75520 // FUNCTION: SHH360 0x829a7a98
-	EBoundType GetBoundType() { ASSERTMSG(m_pSetupData, TString("Invalid access TBoundShape not yet inited in functionName")); return m_pSetupData->GetBoundType(); } // FUNCTION: SHH 0x10575080 // STUB: SHH360 0x825695a0
+	EBoundType GetBoundType() { ASSERTMSG(m_pSetupData, TString("Invalid access TBoundShape not yet inited in functionName")); return m_pSetupData->GetBoundType(); } // FUNCTION: SHH 0x10575080 // FUNCTION: SHH360 0x825695a0
 	physics::TBoundShapeSetupData* GetSetupData() { return m_pSetupData; }
 public:
 
@@ -148,8 +148,8 @@ public:
 	bool BoundInited() { return m_pSetupData != 0; }
 	void GetSlayerTransform(TMatrix4& chararacterLocalTransform); // havokcharacterphysics.cpp:272
 	bool BoundValid() { return (m_operationFlags & BOUNDSHAPE_FLAG_VALID) > 0; }
-	bool BoundUpdating() { ASSERTMSG(((m_operationFlags != BOUNDSHAPE_FLAG_NONE)&&(m_operationFlags & BOUNDSHAPE_FLAG_VALID)), TString("USE OF PROTECTED FLAG IN BOUND SHAPE functionName")); return (m_operationFlags & BOUNDSHAPE_FLAG_UPDATING) > 0; } // FUNCTION: SHH 0x10574a50 // STUB: SHH360 0x82569648
-	bool BoundInPhantom() { ASSERTMSG(((m_operationFlags != BOUNDSHAPE_FLAG_NONE)&&(m_operationFlags & BOUNDSHAPE_FLAG_VALID)), TString("USE OF PROTECTED FLAG IN BOUND SHAPE functionName")); return (m_operationFlags & BOUNDSHAPE_FLAG_IN_PHANTOM) > 0; } // FUNCTION: SHH 0x10574cf0 // STUB: SHH360 0x82569708
+	bool BoundUpdating() { ASSERTMSG(((m_operationFlags != BOUNDSHAPE_FLAG_NONE)&&(m_operationFlags & BOUNDSHAPE_FLAG_VALID)), TString("USE OF PROTECTED FLAG IN BOUND SHAPE functionName")); return (m_operationFlags & BOUNDSHAPE_FLAG_UPDATING) > 0; } // FUNCTION: SHH 0x10574a50 // FUNCTION: SHH360 0x82569648
+	bool BoundInPhantom() { ASSERTMSG(((m_operationFlags != BOUNDSHAPE_FLAG_NONE)&&(m_operationFlags & BOUNDSHAPE_FLAG_VALID)), TString("USE OF PROTECTED FLAG IN BOUND SHAPE functionName")); return (m_operationFlags & BOUNDSHAPE_FLAG_IN_PHANTOM) > 0; } // FUNCTION: SHH 0x10574cf0 // FUNCTION: SHH360 0x82569708
 	PHYSICS_CLASS GetPhysicsClass() const { return m_pSetupData->GetPhysicsClass(); }
 	unsigned int GetGroupID() { ASSERTMSG(m_pSetupData, TString("Invalid access TBoundShape not yet inited in functionName")); return m_pSetupData->GetGroupID(); } // FUNCTION: SHH 0x10f75fd0 // FUNCTION: SHH360 0x829a7b78
 	void UpdateBoundOffset(const TMatrix4& offset); // havokcharacterphysics.cpp:336
@@ -177,12 +177,12 @@ protected:
 public:
 
 	bool BoundValid() const { return m_pBoundShape && m_pBoundShape->BoundValid(); }
-	bool BoundUpdating() const { ASSERTMSG(m_pTransformShape && m_pBoundShape, TString("TBoundTransform referenced without initialization")); return m_pBoundShape->BoundUpdating(); } // FUNCTION: SHH 0x10574930 // STUB: SHH360 0x825697c8
+	bool BoundUpdating() const { ASSERTMSG(m_pTransformShape && m_pBoundShape, TString("TBoundTransform referenced without initialization")); return m_pBoundShape->BoundUpdating(); } // FUNCTION: SHH 0x10574930 // FUNCTION: SHH360 0x825697c8
 	bool BoundInPhantom() const { return m_pBoundShape && m_pBoundShape->BoundInPhantom(); }
 	PHYSICS_CLASS GetPhysicsClass() const { ASSERTMSG(m_pTransformShape && m_pBoundShape, TString("TBoundTransform referenced without initialization")); return m_pBoundShape->GetPhysicsClass(); } // FUNCTION: SHH 0x10f75d80 // FUNCTION: SHH360 0x829a7dd8
-	EBoundType GetBoundType() const { ASSERTMSG(m_pTransformShape && m_pBoundShape, TString("TBoundTransform referenced without initialization")); return m_pBoundShape->GetBoundType(); } // FUNCTION: SHH 0x10574f60 // STUB: SHH360 0x825698c8
+	EBoundType GetBoundType() const { ASSERTMSG(m_pTransformShape && m_pBoundShape, TString("TBoundTransform referenced without initialization")); return m_pBoundShape->GetBoundType(); } // FUNCTION: SHH 0x10574f60 // FUNCTION: SHH360 0x825698c8
 	unsigned int GetGroupID() const { ASSERTMSG(m_pTransformShape && m_pBoundShape, TString("TBoundTransform referenced without initialization")); return m_pBoundShape->GetGroupID(); } // FUNCTION: SHH 0x10f75eb0 // FUNCTION: SHH360 0x829a7e90
-	void UpdateBoundOffset(const TMatrix4& offset) { ASSERTMSG(m_pTransformShape && m_pBoundShape, TString("TBoundTransform referenced without initialization")); m_pBoundShape->UpdateBoundOffset(offset); } // FUNCTION: SHH 0x105752e0 // STUB: SHH360 0x82569980
+	void UpdateBoundOffset(const TMatrix4& offset) { ASSERTMSG(m_pTransformShape && m_pBoundShape, TString("TBoundTransform referenced without initialization")); m_pBoundShape->UpdateBoundOffset(offset); } // FUNCTION: SHH 0x105752e0 // FUNCTION: SHH360 0x82569980
 	TBoundTransform() : m_pTransformShape(0), m_pBoundShape(0), m_myKey(0xffffffff) {}
 	~TBoundTransform() { RemoveBoundTransform(); } // FUNCTION: SHH 0x10f75c40 // FUNCTION: SHH360 0x829abb30
 	TBoundTransform(const physics::TBoundTransform& other); // havokcharacterphysics.cpp:402
@@ -218,25 +218,25 @@ public:
 	const hkpShapePhantom* GetPhantom() const { return m_pPhantom; }
 	int AddBoundShape(physics::TBoundShapeSetupData* pBoundShapeSetupData); // havokcharacterphysics.cpp:459
 
-	void RemoveBoundShape(int boundHandle) { ASSERTMSG((boundHandle < m_dBoundTransforms.Length())&&(boundHandle >= 0), TString("Invalid TBoundHandle in functionName")); m_dBoundTransforms.At(boundHandle).RemoveBoundTransform(); } // FUNCTION: SHH 0x105746b0 // STUB: SHH360 0x8256d360
+	void RemoveBoundShape(int boundHandle) { ASSERTMSG((boundHandle < m_dBoundTransforms.Length())&&(boundHandle >= 0), TString("Invalid TBoundHandle in functionName")); m_dBoundTransforms.At(boundHandle).RemoveBoundTransform(); } // FUNCTION: SHH 0x105746b0 // FUNCTION: SHH360 0x8256d360
 	bool AddBoundShapeToPhantom(int boundHandle); // havokcharacterphysics.cpp:485
 	void RemoveBoundShapeFromPhantom(int boundHandle); // havokcharacterphysics.cpp:545
-	void SetBoundUpdating(int boundHandle, bool bBoundUpdating) { ASSERTMSG((boundHandle < m_dBoundTransforms.Length())&&(boundHandle >= 0), TString("Invalid TBoundHandle in functionName")); m_dBoundTransforms.At(boundHandle).SetBoundUpdating(bBoundUpdating); } // FUNCTION: SHH 0x10574570 // STUB: SHH360 0x8256d408
+	void SetBoundUpdating(int boundHandle, bool bBoundUpdating) { ASSERTMSG((boundHandle < m_dBoundTransforms.Length())&&(boundHandle >= 0), TString("Invalid TBoundHandle in functionName")); m_dBoundTransforms.At(boundHandle).SetBoundUpdating(bBoundUpdating); } // FUNCTION: SHH 0x10574570 // FUNCTION: SHH360 0x8256d408
 	void ChangeFilterInfo(int boundHandle, PHYSICS_CLASS myClass); // havokcharacterphysics.cpp:675
 	PHYSICS_CLASS GetPhysicsClass(int boundHandle) const { return m_dBoundTransforms[boundHandle].GetPhysicsClass(); }
 	bool BoundShapeExists(int boundHandle); // havokcharacterphysics.cpp:565
-	bool BoundShapeInPhantom(int boundHandle) { ASSERTMSG((boundHandle < m_dBoundTransforms.Length())&&(boundHandle >= 0), TString("Invalid TBoundHandle in functionName")); return m_dBoundTransforms[boundHandle].BoundInPhantom(); } // FUNCTION: SHH 0x10574b80 // STUB: SHH360 0x8256d4b8
+	bool BoundShapeInPhantom(int boundHandle) { ASSERTMSG((boundHandle < m_dBoundTransforms.Length())&&(boundHandle >= 0), TString("Invalid TBoundHandle in functionName")); return m_dBoundTransforms[boundHandle].BoundInPhantom(); } // FUNCTION: SHH 0x10574b80 // FUNCTION: SHH360 0x8256d4b8
 	int NumberOfBoundShapes() const { return m_dBoundTransforms.Length(); }
 	void UpdateBounds(); // havokcharacterphysics.cpp:575
 	void RemoveAllBounds(); // havokcharacterphysics.cpp:590
 	int GetNumberOfBoundsInPhantom() { return m_numerOfBoundsInThePhantom; }
-	EBoundType GetBoundType(int boundHandle) { ASSERTMSG((boundHandle < m_dBoundTransforms.Length())&&(boundHandle >= 0), TString("Invalid TBoundHandle in functionName")); return m_dBoundTransforms[boundHandle].GetBoundType(); } // FUNCTION: SHH 0x10574e20 // STUB: SHH360 0x8256d580
+	EBoundType GetBoundType(int boundHandle) { ASSERTMSG((boundHandle < m_dBoundTransforms.Length())&&(boundHandle >= 0), TString("Invalid TBoundHandle in functionName")); return m_dBoundTransforms[boundHandle].GetBoundType(); } // FUNCTION: SHH 0x10574e20 // FUNCTION: SHH360 0x8256d580
 	void SetCharacerProxy(physics::TCharacterProxy* pProxyOwner) { ASSERTMSG(m_pProxyOwner == NULL, TString("TBoundShapeManager already has a character proxy")); m_pProxyOwner = pProxyOwner; } // FUNCTION: SHH 0x10f76380 // FUNCTION: SHH360 0x829a7f70
 	unsigned int GetGroupID(int boundHandle) { ASSERTMSG((boundHandle < m_dBoundTransforms.Length())&&(boundHandle >= 0), TString("Invalid TBoundHandle in functionName")); return m_dBoundTransforms[boundHandle].GetGroupID(); } // FUNCTION: SHH 0x10f760f0 // FUNCTION: SHH360 0x829aa8d0
 	void ChangeGroupFilterInfo(unsigned int groupID, PHYSICS_CLASS myClass); // havokcharacterphysics.cpp:633
 	bool GroupIDExists(unsigned int groupID); // havokcharacterphysics.cpp:644
-	bool BoundUpdating(int boundHandle) { ASSERTMSG((boundHandle < m_dBoundTransforms.Length())&&(boundHandle >= 0), TString("Invalid TBoundHandle in functionName")); return m_dBoundTransforms[boundHandle].BoundUpdating(); } // FUNCTION: SHH 0x105747f0 // STUB: SHH360 0x8256d628
-	void UpdateBoundOffset(int boundHandle, const TMatrix4& offset) { ASSERTMSG((boundHandle < m_dBoundTransforms.Length())&&(boundHandle >= 0), TString("Invalid TBoundHandle in functionName")); m_dBoundTransforms[boundHandle].UpdateBoundOffset(offset); } // FUNCTION: SHH 0x105751a0 // STUB: SHH360 0x8256d6d0
+	bool BoundUpdating(int boundHandle) { ASSERTMSG((boundHandle < m_dBoundTransforms.Length())&&(boundHandle >= 0), TString("Invalid TBoundHandle in functionName")); return m_dBoundTransforms[boundHandle].BoundUpdating(); } // FUNCTION: SHH 0x105747f0 // FUNCTION: SHH360 0x8256d628
+	void UpdateBoundOffset(int boundHandle, const TMatrix4& offset) { ASSERTMSG((boundHandle < m_dBoundTransforms.Length())&&(boundHandle >= 0), TString("Invalid TBoundHandle in functionName")); m_dBoundTransforms[boundHandle].UpdateBoundOffset(offset); } // FUNCTION: SHH 0x105751a0 // FUNCTION: SHH360 0x8256d6d0
 	TBoundShapeManager(IObject* pOwner, physics::TCharacterProxy* pProxyOwner)
 		: m_pPhantom(0), m_pOwner(pOwner), m_pProxyOwner(pProxyOwner), m_pListShape(0), m_numerOfBoundsInThePhantom(0)
 	{

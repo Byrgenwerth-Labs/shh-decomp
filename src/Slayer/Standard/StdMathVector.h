@@ -48,7 +48,10 @@ __declspec(align(16)) struct TVector {
 	void Zero() { x = 0.0f; y = 0.0f; z = 0.0f; } // stdmathvector_x360.hpp:196, emitted out of line at 0x1007b9d0
 	float Length() const; float LengthHoriz() const { return sqrtf(x * x + z * z); } // stdmathvector_x360.hpp:249 // FUNCTION: SHH 0x10480880 // FUNCTION: SHH360 0x824c47e0
 	bool Compare(const TVector& v, float fEpsilon) const;
-	bool ValidNumbers() const { return MValidFloat(x) && MValidFloat(y) && MValidFloat(z); } // FUNCTION: SHH 0x1021bcb0 // STUB: SHH360 0x82315008
+#ifdef _XBOX
+	__forceinline
+#endif
+	bool ValidNumbers() const { return MValidFloat(x) && MValidFloat(y) && MValidFloat(z); } // FUNCTION: SHH 0x1021bcb0 // FUNCTION: SHH360 0x82315008
 	float LengthSquared() const; float LengthHorizSquared() const { return x * x + z * z; } // stdmathvector_x360.hpp:202, :214
 	float operator[](int index) const { return (&x)[index]; } // FUNCTION: SHH 0x10c91940 // FUNCTION: SHH360 0x827c6d58
 	float operator^(const TVector& pSrc) const; TVector operator|(const TVector& v) const; TVector operator&(const TVector& v) const;
@@ -70,9 +73,13 @@ inline TVector TVector::operator*(float pMul) const
 	return TVector(x * pMul, y * pMul, z * pMul);
 }
 
-inline TVector& TVector::operator/=(float pDiv) // stdmathvector_x360.hpp:97 // FUNCTION: SHH 0x102e1320 // STUB: SHH360 0x8239b230
+inline TVector& TVector::operator/=(float pDiv) // stdmathvector_x360.hpp:97 // FUNCTION: SHH 0x102e1320 // FUNCTION: SHH360 0x8239b230
 {
+#ifdef _XBOX
+	float inverse = 1.0f / pDiv;
+#else
 	float inverse = 1.0 / pDiv;
+#endif
 	x *= inverse;
 	y *= inverse;
 	z *= inverse;
@@ -102,7 +109,12 @@ inline TVector& TVector::operator-=(float pSub) // FUNCTION: SHH 0x1110b6e0 // F
 }
 
 // Emitted out of line at 0x10133340 (DialogueEngine.obj).
-inline TVector TVector::Normal() const // FUNCTION: SHH 0x10133340 // FUNCTION: SHH360 0x8226bd30
+#ifdef _XBOX
+__forceinline
+#else
+inline
+#endif
+TVector TVector::Normal() const // FUNCTION: SHH 0x10133340 // FUNCTION: SHH360 0x8226bd30
 {
 	TVector ret(*this);
 	ret.Normalize();
@@ -120,7 +132,16 @@ inline float TVector::operator^(const TVector& pSrc) const // FUNCTION: SHH 0x10
 	return pSrc.x * x + pSrc.y * y + pSrc.z * z;
 }
 inline TVector TVector::operator-(float pSub) const { return TVector(x - pSub, y - pSub, z - pSub); } // FUNCTION: SHH 0x1100a420 // FUNCTION: SHH360 0x82826e78
-inline TVector TVector::operator/(float pDiv) const { float inverse = 1.0 / pDiv; return TVector(x * inverse, y * inverse, z * inverse); } // FUNCTION: SHH 0x10133270 // STUB: SHH360 0x8226bc98
+inline TVector TVector::operator/(float pDiv) const // FUNCTION: SHH 0x10133270 // FUNCTION: SHH360 0x8226bc98
+{
+#ifdef _XBOX
+	float inverse = 1.0f / pDiv;
+#else
+	float inverse = 1.0 / pDiv;
+#endif
+	return TVector(x * inverse, y * inverse, z * inverse);
+}
+
 inline TVector TVector::operator-(const TVector& pSrc) const
 {
 	return TVector(x - pSrc.x, y - pSrc.y, z - pSrc.z);
@@ -228,7 +249,12 @@ inline float TVectorP::operator^(const TVectorP& pSrc) const // FUNCTION: SHH 0x
 	return pSrc.x * x + pSrc.y * y + pSrc.z * z;
 }
 
-inline float TVector::Normalize() // FUNCTION: SHH 0x1007b5c0 // FUNCTION: SHH360 0x82267738
+#ifdef _XBOX
+__forceinline
+#else
+inline
+#endif
+float TVector::Normalize() // FUNCTION: SHH 0x1007b5c0 // FUNCTION: SHH360 0x82267738
 {
 	float length = x * x + y * y + z * z;
 	if (length == 0.0f)
