@@ -1,4 +1,33 @@
-# Silent Hill: Homecoming decompilation
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/readme/banner-dark.svg">
+  <img src="docs/readme/banner-light.svg" alt="Silent Hill: Homecoming. PC, 2008. The names were kept elsewhere. With the share of its functions and code matched so far." width="100%">
+</picture>
+
+<div align="center">
+
+*A matching decompilation of Silent Hill: Homecoming (PC, 2008; Double Helix),*<br>
+*C++ that the game's own compiler turns back into the same bytes*<br>
+*as the retail DLL, function by function.*
+
+</div>
+
+<div align="center">
+
+<sub>[status](docs/status.svg) &nbsp;·&nbsp; [the target](docs/target.md) &nbsp;·&nbsp; [the tools](docs/tools.md) &nbsp;·&nbsp; [the way in](AGENTS.md)</sub>
+
+</div>
+
+<br>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/readme/heading-how-it-works-dark.svg">
+  <img src="docs/readme/heading-how-it-works-light.svg" alt="How it works" width="100%">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/readme/how-it-works-dark.svg">
+  <img src="docs/readme/how-it-works-light.svg" alt="The source in src/ is compiled again with the original compiler and options, and compared with the original, function by function." width="100%">
+</picture>
 
 A matching decompilation of *Silent Hill: Homecoming* (PC, 2008; Double Helix's "Slayer" engine). The goal is C++
 source that the original compiler, given the original flags, turns into object code identical to the retail game
@@ -7,8 +36,6 @@ DLL `g_SilentHill.sgl`, function by function, and that reads like the code the o
 The repository holds only reconstructed source, the project's own tools and their configuration. It contains no
 game executable, asset, data or original source code; to build and check anything you need your own copy of the
 game files listed under [Inputs](#inputs).
-
-## How it works
 
 - **Target.** The retail DLL of the PC release of 2008-10-22: 76,516 game functions (14.1 MB of code) in 1,103
   objects, plus 11,590 library functions (Havok, CRT) that are not targets. The game code was built with Visual
@@ -35,23 +62,12 @@ Per-function progress is in [config/ledger.tsv](config/ledger.tsv) (written by `
 [![decmp](https://api.decmp.dev/badge/lemiur/shh-decomp.svg?measure=matched_code_percent&label=code)](https://decmp.dev/lemiur/shh-decomp)
 [![ByteMatch](https://bytematch.dev/lemiur/shh-decomp.svg?measure=matched_code_percent&label=code)](https://bytematch.dev/lemiur/shh-decomp)
 
-## Repository layout
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/readme/heading-quick-start-dark.svg">
+  <img src="docs/readme/heading-quick-start-light.svg" alt="Quick start" width="100%">
+</picture>
 
-| path | what |
-|---|---|
-| `src/` | reconstructed source, laid out as the original tree (`Slayer\`, `SrcCore\`, `SrcSilentHill\`, `3rdparty\`, ...) |
-| `shaders/` | reconstructed HLSL of the game's shaders, matched against its shader paks ([shaders](docs/shaders.md)) |
-| `config/target.tsv` | the contract: the retail files' SHA-256, image base, compiler flags, original build paths |
-| `config/ledger.tsv` | every annotated function's status and best score |
-| `config/vendored.tsv` | vendored third-party files and their upstream references |
-| `config/shaders.tsv` | the shader contract: the HLSL compiler and the shader paks' SHA-256 |
-| `config/local.example.tsv` | template for this machine's paths (`config/local.tsv`, not versioned) |
-| `tools/` | the project's tools, in C (`tools/c`), and the setup and build scripts |
-| `docs/` | [tools](docs/tools.md), [PDB reader](docs/pdb-tool.md), [target choice](docs/target.md), [lane brief](docs/lane-brief.md), [shaders](docs/shaders.md) |
-| `AGENTS.md` | the project guide: toolchain, annotations, gate, code rules, style, lanes, agents |
-| `.claude/skills/` | the matching skills the guide uses (matcher, decomp-code-rules, helper-recovery, wall-identifier, permute, orchestrator, codex) |
-
-## Inputs
+### Inputs
 
 Not in the repository, and needed on every machine. The tools check each file's SHA-256 against
 `config/target.tsv`.
@@ -64,7 +80,7 @@ Not in the repository, and needed on every machine. The tools check each file's 
 `_extracted\` is below the main checkout and ignored by git. To keep the files elsewhere, set `retail_dir` and
 `x360_dir` in `config/local.tsv`.
 
-## Setting up a machine
+### Setting up a machine
 
 Windows 10 or 11, x64. Install:
 
@@ -79,7 +95,7 @@ Windows 10 or 11, x64. Install:
 Then:
 
 ```bat
-git clone https://github.com/lemiur/shh-decomp.git
+git clone https://github.com/Byrgenwerth-Labs/shh-decomp.git
 cd shh-decomp
 tools\setup.cmd D:\path\to\your\archives
 ```
@@ -115,7 +131,7 @@ Notes:
   code (Tremor, miniLZO, Parsifal) go in the ignored `ref\` folder; without them, `rules` checks those files in
   full and the test that reads every reference fails. AGENTS.md, "Third-party code", lists where each comes from.
 
-## Working on a unit
+### Working on a unit
 
 The loop, with every tool in `build\tools\`:
 
@@ -132,7 +148,39 @@ The loop, with every tool in `build\tools\`:
 [AGENTS.md](AGENTS.md) has the annotation forms, the code rules, the style profile and the evidence for each
 compiler flag; [docs/tools.md](docs/tools.md) has every tool's options.
 
-## Working across machines and with others
+<table>
+<tr>
+<td>
+<details>
+<summary><b>The progress map</b></summary>
+
+<img src="docs/status.svg" alt="Progress map" width="780">
+
+<sub>Left: every function in address order; green is matched, yellow-green is open. Right: every source file, sized by its functions, filled from the bottom with its matched share.</sub>
+
+76,509 of 76,516 functions matched (99.99%), 14,097,510 of 14,103,613 bytes (99.96%).
+
+</details>
+<details>
+<summary><b>Repository layout</b></summary>
+
+| path | what |
+|---|---|
+| `src/` | reconstructed source, laid out as the original tree (`Slayer\`, `SrcCore\`, `SrcSilentHill\`, `3rdparty\`, ...) |
+| `shaders/` | reconstructed HLSL of the game's shaders, matched against its shader paks ([shaders](docs/shaders.md)) |
+| `config/target.tsv` | the contract: the retail files' SHA-256, image base, compiler flags, original build paths |
+| `config/ledger.tsv` | every annotated function's status and best score |
+| `config/vendored.tsv` | vendored third-party files and their upstream references |
+| `config/shaders.tsv` | the shader contract: the HLSL compiler and the shader paks' SHA-256 |
+| `config/local.example.tsv` | template for this machine's paths (`config/local.tsv`, not versioned) |
+| `tools/` | the project's tools, in C (`tools/c`), and the setup and build scripts |
+| `docs/` | [tools](docs/tools.md), [PDB reader](docs/pdb-tool.md), [target choice](docs/target.md), [lane brief](docs/lane-brief.md), [shaders](docs/shaders.md) |
+| `AGENTS.md` | the project guide: toolchain, annotations, gate, code rules, style, lanes, agents |
+| `.claude/skills/` | the matching skills the guide uses (matcher, decomp-code-rules, helper-recovery, wall-identifier, permute, orchestrator, codex) |
+
+</details>
+<details>
+<summary><b>Working across machines and with others</b></summary>
 
 - `main` on GitHub is the shared history. Pull before you start (`git pull --ff-only`) and push banked work soon
   after it is committed.
@@ -146,7 +194,9 @@ compiler flag; [docs/tools.md](docs/tools.md) has every tool's options.
   (`git config user.email`).
 - Generated output stays in the ignored `build\`; tools are written in C, not Python.
 
-## AI agents
+</details>
+<details>
+<summary><b>AI agents</b></summary>
 
 The project is set up to be worked on by coding agents as well as people.
 
@@ -158,7 +208,9 @@ The project is set up to be worked on by coding agents as well as people.
   layout, model choice and the `codex exec` recipe for Codex lanes, whose brief starts with
   [config/codex-preface.md](config/codex-preface.md).
 
-## Third-party code
+</details>
+<details>
+<summary><b>Third-party code</b></summary>
 
 Some units are third-party libraries the studio compiled into the game: Tremor (Xiph's integer Vorbis decoder),
 miniLZO, the Parsifal XML parser and the ubiqx MD4/MD5 code. Those files keep their original authors' copyright
@@ -170,3 +222,15 @@ shift.
 
 *Silent Hill* is a trademark of Konami Digital Entertainment. This is an unofficial research and preservation
 project with no affiliation to Konami or Double Helix Games.
+
+</details>
+<details>
+<summary><b>Contact</b></summary>
+
+Rights holders who have a concern about this repository can write to the e-mail address on
+[the organization's GitHub profile](https://github.com/Byrgenwerth-Labs).
+
+</details>
+</td>
+</tr>
+</table>
