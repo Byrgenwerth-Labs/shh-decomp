@@ -47,7 +47,7 @@ public:
 	TRndRadianceNode(const TRndColor& col);
 	TRndRadianceNode(const TRndRadianceNode&, const TRndRadianceNode&, const float);
 	void Clear();
-	static const TVector4* GetVectors() { return s_normals; }
+	static const TVector4* GetVectors() { return s_normals; } // FUNCTION: SHH360 0x82919df0 ?GetVectors@TRndRadianceNode@@SAPBUTVector4@@XZ
 };
 
 struct TRndRadianceColour;
@@ -285,7 +285,7 @@ inline TRndRadianceNodeHiRes::TRndRadianceNodeHiRes(const TRndRadianceNodeHiRes&
 		m_light[i] = TRndRadianceColourHiRes(node1.m_light[i], node2.m_light[i], weight);
 }
 
-inline const TRndColor TRndRadianceColourHiRes::GetRGB()
+inline const TRndColor TRndRadianceColourHiRes::GetRGB() // FUNCTION: SHH360 0x82942fc0 ?GetRGB@TRndRadianceColourHiRes@@QAA?BUTRndColor@@XZ
 {
 	return TRndColorConvert(m_r, m_g, m_b, 1.0f);
 }

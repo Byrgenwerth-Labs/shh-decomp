@@ -98,7 +98,7 @@ protected:
 	void ShowParticleLog();
 	int CreateParticles(float aElapsedTime, const TMatrix4& tmParent);
 	void CleanUpParticleGeom();
-	TRndParticleGeom* GetParticleGeom() { return m_pParticleGeom; }
+	TRndParticleGeom* GetParticleGeom() { return m_pParticleGeom; } // FUNCTION: SHH360 0x828371c8 ?GetParticleGeom@TFXParticleInstance@@IAAPAUTRndParticleGeom@@XZ
 public:
 	TFXParticleInstance();
 	TFXParticleInstance(TResource<TFXTemplate>& pTemplate);
@@ -136,7 +136,7 @@ public:
 	int GetLivingNormalParticleCount() const;
 	bool HasLivingParticles() const;
 	void ResetEmitter(bool bIsReplacingTemplate);
-	void ClearEmitter() { m_pEmitter = 0; }
+	void ClearEmitter() { m_pEmitter = 0; } // FUNCTION: SHH360 0x828347f8 ?ClearEmitter@TFXParticleInstance@@QAAXXZ
 	void SetMesh(TFXMeshInstance* pFXMeshInstance);
 	void SetMesh();
 	void Attach_Chunks(TArray<TMatrix4 *>* pdEmissionArray);

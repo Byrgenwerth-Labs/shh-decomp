@@ -49,7 +49,7 @@ struct TRndConcatBatch
 	TRndVertexBufferResource* m_currentVertexBuffer;
 	TRndConcatBatch::TRndGeometryBatch* m_pTriStrippedGeomBatch;
 	TRndConcatBatch::TRndGeometryBatch* m_pTriListGeomBatch;
-	void Clean()
+	void Clean() // FUNCTION: SHH360 0x82956520 ?Clean@TRndConcatBatch@@QAAXXZ
 	{
 		m_pTransformParent = 0;
 		m_currentVertexBuffer = 0;
@@ -100,8 +100,8 @@ struct TRndLightBatchMeshAssociation : public TRndLightBatch
 	TRndLightBatchMeshAssociation* m_pNext;
 
 	void AddRenderable(TRndSceneList* pRenderList, TRndMaterial* pMaterial, TRndRenderable* pRenderable);
-	void ClearRenderablesList() { m_pRenderableList = 0; }
-	void Init() { ClearBatch(); ClearRenderablesList(); m_pNext = 0; }
+	void ClearRenderablesList() { m_pRenderableList = 0; } // FUNCTION: SHH360 0x82956628 ?ClearRenderablesList@TRndLightBatchMeshAssociation@@QAAXXZ
+	void Init() { ClearBatch(); ClearRenderablesList(); m_pNext = 0; } // FUNCTION: SHH360 0x82956638 ?Init@TRndLightBatchMeshAssociation@@QAAXXZ
 };
 struct TRndStaticRenderable;
 struct TRndMaterial;
@@ -143,7 +143,7 @@ private:
 	TRndLightBatchMeshAssociation* m_pCurrentLightBatch;
 	TRndLightBatchMeshAssociation* m_pLightBatchNoLights;
 	static unsigned int s_maxSortingNodes;
-	void AddLightBatch(TRndLightBatchMeshAssociation* pNewBatch)
+	void AddLightBatch(TRndLightBatchMeshAssociation* pNewBatch) // FUNCTION: SHH360 0x82957168 ?AddLightBatch@TRndSortingAgent@@AAAXPAUTRndLightBatchMeshAssociation@@@Z
 	{
 		pNewBatch->m_refCounter = 1;
 		pNewBatch->ClearRenderablesList(); pNewBatch->m_pNext = 0;
@@ -173,8 +173,8 @@ public:
 	virtual ~TRndSortingAgent();
 	virtual void Execute();
 	void SetLightHint(TRndLight* pLight);
-	void SetExclusionFlags(const TRndSMData& flags) { m_exclusionFlags = flags; }
-	static void Init(unsigned int nodes) { s_maxSortingNodes = nodes; }
+	void SetExclusionFlags(const TRndSMData& flags) { m_exclusionFlags = flags; } // FUNCTION: SHH360 0x829486c0 ?SetExclusionFlags@TRndSortingAgent@@QAAXABUTRndSMData@@@Z
+	static void Init(unsigned int nodes) { s_maxSortingNodes = nodes; } // FUNCTION: SHH360 0x829647b8 ?Init@TRndSortingAgent@@SAXI@Z
 };
 
 #endif

@@ -204,3 +204,7 @@ void TRndTextureOperator_RenderImmToTexture::Execute() // FUNCTION: SHH 0x11075e
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x110763d0 ??_GTRndTextureOperator_RenderImmToTexture@@UAEPAXI@Z // FUNCTION: SHH360 0x8288d9e0
 // FUNCTION: SHH 0x11076620 ?SetVertexShader@TRndDriver@@SAXPAUTRndVShader@@@Z // FUNCTION: SHH360 0x8288c858
+
+// Xbox 360 inline and compiler-generated functions.
+// FUNCTION: SHH360 0x8288c7f8 ?SetVertexShader@D3DDevice@@QAAJPAUD3DVertexShader@@@Z
+// FUNCTION: SHH360 0x8288c8a0 ??0RenderImmToTextureBlitInfo@TRndTextureOperator_RenderImmToTexture@@QAA@XZ

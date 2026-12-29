@@ -4008,16 +4008,16 @@ void TRndPortalAgent::Execute() // FUNCTION: SHH 0x1111af30 // STUB: SHH360 0x82
 // FUNCTION: SHH 0x1111f3e0 ?Invert@TPlane@@QAEXXZ
 
 // FUNCTION: SHH 0x1111f870 ?New@?$TRndStructPool@UTRndSceneLink@@@@QAEPAUTRndSceneLink@@XZ // FUNCTION: SHH360 0x82937488
-// FUNCTION: SHH 0x1111f940 ?Free@?$TRndStructPool@UTRndSceneLink@@@@QAEXPAUTRndSceneLink@@@Z // STUB: SHH360 0x82934bf0
-// FUNCTION: SHH 0x1111fb10 ?Init@?$TRndStructPool@UTRndSceneLink@@@@QAEXII@Z // STUB: SHH360 0x82937500
+// FUNCTION: SHH 0x1111f940 ?Free@?$TRndStructPool@UTRndSceneLink@@@@QAEXPAUTRndSceneLink@@@Z // FUNCTION: SHH360 0x82934bf0
+// FUNCTION: SHH 0x1111fb10 ?Init@?$TRndStructPool@UTRndSceneLink@@@@QAEXII@Z // FUNCTION: SHH360 0x82937500
 // FUNCTION: SHH 0x1111fc90 ?Shutdown@?$TRndStructPool@UTRndSceneLink@@@@QAEXXZ // FUNCTION: SHH360 0x8293b778
 // FUNCTION: SHH 0x1111fd60 ?New@?$TRndStructPool@UTRndSceneLinkPair@@@@QAEPAUTRndSceneLinkPair@@XZ // FUNCTION: SHH360 0x829375d8
-// FUNCTION: SHH 0x1111fe50 ?Free@?$TRndStructPool@UTRndSceneLinkPair@@@@QAEXPAUTRndSceneLinkPair@@@Z // STUB: SHH360 0x82934ce0
-// FUNCTION: SHH 0x11120020 ?Init@?$TRndStructPool@UTRndSceneLinkPair@@@@QAEXII@Z // STUB: SHH360 0x82937670
+// FUNCTION: SHH 0x1111fe50 ?Free@?$TRndStructPool@UTRndSceneLinkPair@@@@QAEXPAUTRndSceneLinkPair@@@Z // FUNCTION: SHH360 0x82934ce0
+// FUNCTION: SHH 0x11120020 ?Init@?$TRndStructPool@UTRndSceneLinkPair@@@@QAEXII@Z // FUNCTION: SHH360 0x82937670
 // FUNCTION: SHH 0x111201c0 ?Shutdown@?$TRndStructPool@UTRndSceneLinkPair@@@@QAEXXZ // FUNCTION: SHH360 0x8293b7f8
 // FUNCTION: SHH 0x11120290 ?New@?$TRndStructPool@UTRndSceneLinkManager@@@@QAEPAUTRndSceneLinkManager@@XZ // FUNCTION: SHH360 0x82937748
-// FUNCTION: SHH 0x11120370 ?Free@?$TRndStructPool@UTRndSceneLinkManager@@@@QAEXPAUTRndSceneLinkManager@@@Z // STUB: SHH360 0x82934dd0
-// FUNCTION: SHH 0x11120530 ?Init@?$TRndStructPool@UTRndSceneLinkManager@@@@QAEXII@Z // STUB: SHH360 0x829377e0
+// FUNCTION: SHH 0x11120370 ?Free@?$TRndStructPool@UTRndSceneLinkManager@@@@QAEXPAUTRndSceneLinkManager@@@Z // FUNCTION: SHH360 0x82934dd0
+// FUNCTION: SHH 0x11120530 ?Init@?$TRndStructPool@UTRndSceneLinkManager@@@@QAEXII@Z // FUNCTION: SHH360 0x829377e0
 // FUNCTION: SHH 0x111206c0 ?Shutdown@?$TRndStructPool@UTRndSceneLinkManager@@@@QAEXXZ // FUNCTION: SHH360 0x8293b878
 
 template TRndSceneLink* TRndStructPool<TRndSceneLink>::New();
@@ -4058,3 +4058,32 @@ inline TRndConvexHull* TRndPortal::GetVolumeHull() // FUNCTION: SHH 0x1111f430 /
 	}
 	return m_pVolumeHull;
 }
+
+// Xbox 360 inline and compiler-generated functions.
+// FUNCTION: SHH360 0x829340d8 ?Get_Vector3@TPlane@@QAAPAUTVector@@XZ
+// FUNCTION: SHH360 0x829341e0 ??YTRndSectorList@@QAAXI@Z
+// FUNCTION: SHH360 0x82934268 ??0TRndSceneLinkPair@@QAA@XZ
+// FUNCTION: SHH360 0x829343e8 ??4TRndIntFloat@@QAAXM@Z
+// FUNCTION: SHH360 0x82934400 ?SetName@TRndPortalHull@@QAAXPBD@Z
+// FUNCTION: SHH360 0x82934980 ??0TRndPortalCachedEyeData@@QAA@XZ
+// FUNCTION: SHH360 0x82934cc8 ??0?$TRndStructPool@UTRndSceneLink@@@@QAA@XZ
+// FUNCTION: SHH360 0x82934db8 ??0?$TRndStructPool@UTRndSceneLinkPair@@@@QAA@XZ
+// FUNCTION: SHH360 0x82934ea8 ??0?$TRndStructPool@UTRndSceneLinkManager@@@@QAA@XZ
+// FUNCTION: SHH360 0x82934ec0 ??0TRndElement@?$TRndStructPool@UTRndSceneLink@@@@QAA@XZ
+// FUNCTION: SHH360 0x82934ed0 ??1TRndElement@?$TRndStructPool@UTRndSceneLink@@@@QAA@XZ
+// FUNCTION: SHH360 0x82934ed8 ??2TRndElement@?$TRndStructPool@UTRndSceneLink@@@@SAPAXIPAU01@@Z
+// FUNCTION: SHH360 0x82934ee0 ??3TRndElement@?$TRndStructPool@UTRndSceneLink@@@@SAXPAX@Z
+// FUNCTION: SHH360 0x82934ee8 ??0TRndElement@?$TRndStructPool@UTRndSceneLinkPair@@@@QAA@XZ
+// FUNCTION: SHH360 0x82934f00 ??1TRndElement@?$TRndStructPool@UTRndSceneLinkPair@@@@QAA@XZ
+// FUNCTION: SHH360 0x82934f08 ??2TRndElement@?$TRndStructPool@UTRndSceneLinkPair@@@@SAPAXIPAU01@@Z
+// FUNCTION: SHH360 0x82934f10 ??3TRndElement@?$TRndStructPool@UTRndSceneLinkPair@@@@SAXPAX@Z
+// FUNCTION: SHH360 0x82934f18 ??0TRndElement@?$TRndStructPool@UTRndSceneLinkManager@@@@QAA@XZ
+// FUNCTION: SHH360 0x82934f28 ??1TRndElement@?$TRndStructPool@UTRndSceneLinkManager@@@@QAA@XZ
+// FUNCTION: SHH360 0x82934f30 ??2TRndElement@?$TRndStructPool@UTRndSceneLinkManager@@@@SAPAXIPAU01@@Z
+// FUNCTION: SHH360 0x82934f38 ??3TRndElement@?$TRndStructPool@UTRndSceneLinkManager@@@@SAXPAX@Z
+// FUNCTION: SHH360 0x829378b0 ??_GTRndElement@?$TRndStructPool@UTRndSceneLink@@@@QAAPAXI@Z
+// FUNCTION: SHH360 0x829378b8 ??_GTRndElement@?$TRndStructPool@UTRndSceneLinkPair@@@@QAAPAXI@Z
+// FUNCTION: SHH360 0x829378c0 ??_GTRndElement@?$TRndStructPool@UTRndSceneLinkManager@@@@QAAPAXI@Z
+// FUNCTION: SHH360 0x8293b7b8 ??1?$TRndStructPool@UTRndSceneLink@@@@QAA@XZ
+// FUNCTION: SHH360 0x8293b838 ??1?$TRndStructPool@UTRndSceneLinkPair@@@@QAA@XZ
+// FUNCTION: SHH360 0x8293b8b8 ??1?$TRndStructPool@UTRndSceneLinkManager@@@@QAA@XZ

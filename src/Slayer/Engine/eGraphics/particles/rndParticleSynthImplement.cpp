@@ -3,7 +3,7 @@
 #include "StdMemory.h"
 #include "StdSimple.h"
 #include "../material/RndTexture.h"
-
+// flags-x360: /D RND_HINT_INTERNAL
 #include "StdDynArray.hpp"
 
 namespace { enum { TEMPLATE_CACHE_DIVISOR = 1009 }; }
@@ -777,6 +777,55 @@ const char* TParticleSynthSlayerInterface::QueryBlendShapeName(TResource<TRndMod
 
 
 
-// FUNCTION: SHH 0x10fe9e50 ?SetData@TRndImmStreamAPI@@QAEXPAX@Z // STUB: SHH360 0x82826658
+// FUNCTION: SHH 0x10fe9e50 ?SetData@TRndImmStreamAPI@@QAEXPAX@Z // FUNCTION: SHH360 0x82826658
 // FUNCTION: SHH 0x10fe9ed0 ?Set@TParticleStream@@QAEXABUTParticle@@@Z // STUB: SHH360 0x82826768
 // FUNCTION: SHH 0x10fea090 ?SetBits@TRndSMData@@AAEXI@Z // FUNCTION: SHH360 0x828262a0
+
+// Xbox 360 inline and compiler-generated functions.
+// FUNCTION: SHH360 0x82826018 ??HTVectorP@@QBA?AU0@M@Z
+// FUNCTION: SHH360 0x82826040 ??GTVectorP@@QBA?AU0@M@Z
+// FUNCTION: SHH360 0x82826280 ??0TRndPlaneCache@@QAA@XZ
+// FUNCTION: SHH360 0x828262b8 ??4TRndSMData@@QAAAAU0@I@Z
+// FUNCTION: SHH360 0x828262d0 ??0TRndSMData@@QAA@XZ
+// FUNCTION: SHH360 0x828262e8 ??4TRndThreadSafeFlags32@@QAAAAU0@I@Z
+// FUNCTION: SHH360 0x82826328 ??0TRndThreadSafeFlags32@@QAA@XZ
+// FUNCTION: SHH360 0x828265e8 ??0TRndSectorList@@QAA@XZ
+// FUNCTION: SHH360 0x828265f8 ?GetWorldTransform@TRndDynamicRenderable@@QAAAAUTMatrix4@@XZ
+// FUNCTION: SHH360 0x82826648 ?GetElementCount@TRndImmStream@@QAAIXZ
+// FUNCTION: SHH360 0x82826650 ??2TRndInstancedImmGeometry@@SAPAXI@Z
+// FUNCTION: SHH360 0x828268c0 ?SetInterface@TParticleSynthInterface@@SAXPAU1@@Z
+// FUNCTION: SHH360 0x82826940 ?GetParticleGroup@TParticleSynthSlayerInterface@@SAPAUTRndParticleGroup@@XZ
+// FUNCTION: SHH360 0x82826950 ??0TParticleSynthInterface@@QAA@XZ
+// FUNCTION: SHH360 0x82826a68 ??0TParticleStream@@QAA@XZ
+// FUNCTION: SHH360 0x82826a80 ??0?$TRndMergeableFlags@I@@QAA@XZ
+// FUNCTION: SHH360 0x82826a98 ??4?$TRndMergeableFlags@I@@QAAAAU0@I@Z
+// FUNCTION: SHH360 0x82826ab0 ??0?$TRndMergeableFlags@G@@QAA@XZ
+// FUNCTION: SHH360 0x82826ac8 ??4?$TRndMergeableFlags@G@@QAAAAU0@G@Z
+// FUNCTION: SHH360 0x82826ae0 ??0?$TResource@UTFXTemplate@@@@QAA@PAUTResource_Base@@@Z
+// FUNCTION: SHH360 0x82826ae8 ??0?$TResource@UTFXGroupTemplate@@@@QAA@PAUTResource_Base@@@Z
+// FUNCTION: SHH360 0x82826af0 ??Y?$TRndMergeableFlags@G@@QAAAAU0@G@Z
+// FUNCTION: SHH360 0x82826b20 ??Z?$TRndMergeableFlags@G@@QAAAAU0@G@Z
+// FUNCTION: SHH360 0x82826b50 ??0?$THash@PAUTResource_Base@@@@QAA@XZ
+// FUNCTION: SHH360 0x82826cb0 ?second@iterator@?$THash@PAUTResource_Base@@@@QBAAAPAUTResource_Base@@XZ
+// FUNCTION: SHH360 0x82826cc0 ??8iterator@?$THash@PAUTResource_Base@@@@QBA_NU01@@Z
+// FUNCTION: SHH360 0x82826cf0 ??0iterator@?$THash@PAUTResource_Base@@@@QAA@ABU01@@Z
+// FUNCTION: SHH360 0x82826d10 ??Eiterator@?$THash@PAUTResource_Base@@@@QAAAAU01@XZ
+// FUNCTION: SHH360 0x82826da0 ??$PreCache@UTRndModel@@@TResourceManager@@QAAXAAU?$TResource@UTRndModel@@@@ABUTIDString@@II@Z
+// FUNCTION: SHH360 0x82826de0 ??0iterator@?$THash@PAUTResource_Base@@@@QAA@PBU1@PAUTHashNode@1@H@Z
+// FUNCTION: SHH360 0x82826df0 ?FreeNode@?$THash@PAUTResource_Base@@@@IAAXPAUTHashNode@1@@Z
+// FUNCTION: SHH360 0x828273d8 ?Merge@?$TRndThreadSafeMergeableFlags@I@@QAAAAU1@XZ
+// FUNCTION: SHH360 0x82827420 ?Merge@?$TRndThreadSafeMergeableFlags@G@@QAAAAU1@XZ
+// FUNCTION: SHH360 0x82827628 ??0?$TRndThreadSafeMergeableFlags@G@@QAA@XZ
+// FUNCTION: SHH360 0x82827648 ??0?$TRndThreadSafeMergeableFlags@I@@QAA@XZ
+// FUNCTION: SHH360 0x82827dd0 ??Y?$TRndThreadSafeMergeableFlags@G@@QAAAAU0@G@Z
+// FUNCTION: SHH360 0x82827e40 ??Z?$TRndThreadSafeMergeableFlags@G@@QAAAAU0@G@Z
+// FUNCTION: SHH360 0x82827eb8 ??$PreCache@UTRndModel@@@TResourceManager@@QAAXAAU?$TResource@UTRndModel@@@@ABUTFileName@@II@Z
+// FUNCTION: SHH360 0x82827f18 ??Eiterator@?$THash@PAUTResource_Base@@@@QAA?AU01@H@Z
+// FUNCTION: SHH360 0x82827f68 ?Clear@?$THash@PAUTResource_Base@@@@QAAXXZ
+// FUNCTION: SHH360 0x82828af8 ??1TRndInstancedImmGeometry@@UAA@XZ
+// FUNCTION: SHH360 0x8282a370 ??0iterator@?$THash@PAUTResource_Base@@@@QAA@PBU1@@Z
+// FUNCTION: SHH360 0x8282a3b8 ?Purge@?$THash@PAUTResource_Base@@@@QAAXXZ
+// FUNCTION: SHH360 0x8282a530 ??1?$THash@PAUTResource_Base@@@@QAA@XZ
+// FUNCTION: SHH360 0x8282a570 ?end@?$THash@PAUTResource_Base@@@@QBA?AUiterator@1@XZ
+// FUNCTION: SHH360 0x8282a5b8 ?FindItem@?$THash@PAUTResource_Base@@@@QBA?AUiterator@1@I@Z
+// FUNCTION: SHH360 0x8282a7b8 ?Find@?$THash@PAUTResource_Base@@@@QAAPAUTResource_Base@@I@Z

@@ -25,6 +25,10 @@ private:
 	~TRndTextureProcedureList();
 
 	int m_ReferenceCount;
+#ifdef _XBOX
+	TArray<TRndTextureProcedure*> m_AddList;
+	TArray<TRndTextureProcedure*> m_RemoveList;
+#endif
 	TArray<TRndTextureProcedure*> m_ProcedureList;
 
 public:

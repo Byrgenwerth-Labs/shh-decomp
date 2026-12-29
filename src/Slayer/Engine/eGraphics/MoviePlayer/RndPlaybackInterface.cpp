@@ -8,16 +8,16 @@
 #include "StdMem_Track.h"
 #include "StdTrivialMemoryPool.h"
 #include "StdDynArray.hpp"
-struct TRndMovieFile
-{
-	static void* Resource_Load(TArchive& archive, int archiveLength, const TFileName& filename, void* pExtendedData);
-	static void Resource_Unload(void* pData);
-	TRndMovieFile();
-	~TRndMovieFile();
-	void LoadFromArchive(TArchiveReadFile& archive, int archiveLength);
-	void* m_pMovieFileData;
-	int m_movieFileSize;
-};
+#include "RndMovieFile.h"
+
+
+
+
+
+
+
+
+
 
 enum { PLAY_ALL_MOVIES = 1, PAUSE_ALL_MOVIES = 2 };
 
@@ -495,3 +495,39 @@ void TRndPlaybackInterface::RenderIntoBackBuffer() // FUNCTION: SHH 0x1117b6f0 /
 // FUNCTION: SHH 0x1117c920 ?SetAllocLength@?$TArray@PAUTRndPlaybackInterface@@@@QAEXH@Z // FUNCTION: SHH360 0x82999d18
 // FUNCTION: SHH 0x1117cad0 ?Allocate@?$TArray@PAUTRndPlaybackInterface@@@@CAPAPAUTRndPlaybackInterface@@H@Z // FUNCTION: SHH360 0x82998770
 // FUNCTION: SHH 0x1117cb20 ?Erase@?$TArray@PAUTRndPlaybackInterface@@@@QAEXPAPAUTRndPlaybackInterface@@0@Z // FUNCTION: SHH360 0x82998e40
+
+// Xbox 360 inline and compiler-generated functions.
+// FUNCTION: SHH360 0x82997f28 ??_GTRndMovieFile@@QAAPAXI@Z
+// FUNCTION: SHH360 0x82998130 ?SetPtr@?$TResource@UTRndMaterial@@@@QAAXPAUTRndMaterial@@@Z
+// FUNCTION: SHH360 0x82998140 ?second@iterator@?$THash@PAUTRndPlaybackInterface@@@@QBAAAPAUTRndPlaybackInterface@@XZ
+// FUNCTION: SHH360 0x829981e0 ??9iterator@?$THash@PAUTRndPlaybackInterface@@@@QBA_NU01@@Z
+// FUNCTION: SHH360 0x82998210 ??Diterator@?$TSList@PAUTRndPlaybackInterface@@@@QBAPAUTRndPlaybackInterface@@XZ
+// FUNCTION: SHH360 0x82998220 ??9iterator@?$TSList@PAUTRndPlaybackInterface@@@@QBAHU01@@Z
+// FUNCTION: SHH360 0x82998240 ??0iterator@?$TSList@PAUTRndPlaybackInterface@@@@QAA@ABU01@@Z
+// FUNCTION: SHH360 0x82998250 ??0iterator@?$TSList@PAUTRndPlaybackInterface@@@@QAA@PAU?$TNodeS_@PAUTRndPlaybackInterface@@@@@Z
+// FUNCTION: SHH360 0x82998258 ??0iterator@?$THash@PAUTRndPlaybackInterface@@@@QAA@ABU01@@Z
+// FUNCTION: SHH360 0x829982e0 ??0?$THash@PAUTRndPlaybackInterface@@@@QAA@XZ
+// FUNCTION: SHH360 0x82998430 ??0?$TSList@PAUTRndPlaybackInterface@@@@QAA@XZ
+// FUNCTION: SHH360 0x82998598 ?Length@?$TArray@PAUTRndPlaybackInterface@@@@QBAHXZ
+// FUNCTION: SHH360 0x829985a0 ??8iterator@?$THash@PAUTRndPlaybackInterface@@@@QBA_NU01@@Z
+// FUNCTION: SHH360 0x829986a0 ?Begin@?$TArray@PAUTRndPlaybackInterface@@@@QAAPAPAUTRndPlaybackInterface@@XZ
+// FUNCTION: SHH360 0x829986a8 ?End@?$TArray@PAUTRndPlaybackInterface@@@@QAAPAPAUTRndPlaybackInterface@@XZ
+// FUNCTION: SHH360 0x82998748 ??0iterator@?$THash@PAUTRndPlaybackInterface@@@@QAA@PBU1@PAUTHashNode@1@H@Z
+// FUNCTION: SHH360 0x82998758 ?IsPtrType@?$type_utils@PAUTRndPlaybackInterface@@@@SA_NXZ
+// FUNCTION: SHH360 0x82998760 ?IsInGlobalHeap@?$type_utils@PAUTRndPlaybackInterface@@@@SA_NPBUTRndPlaybackInterface@@@Z
+// FUNCTION: SHH360 0x82998768 ??$DestroyOpt@PAPAUTRndPlaybackInterface@@@detail@opt@@YAXPAPAUTRndPlaybackInterface@@0U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82998798 ??$UninitializedCopyOpt@PAPAUTRndPlaybackInterface@@PAPAU1@@detail@opt@@YAXPAPAUTRndPlaybackInterface@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x829987c0 ??$MoveOpt@PAUTRndPlaybackInterface@@@detail@opt@@YAXPAPAUTRndPlaybackInterface@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82998b00 ?begin@?$TSList@PAUTRndPlaybackInterface@@@@QBA?AUiterator@1@XZ
+// FUNCTION: SHH360 0x82998b10 ?end@?$TSList@PAUTRndPlaybackInterface@@@@QBA?AUiterator@1@XZ
+// FUNCTION: SHH360 0x82998b20 ??Eiterator@?$TSList@PAUTRndPlaybackInterface@@@@QAA?AU01@XZ
+// FUNCTION: SHH360 0x82998dc0 ??1?$TSList@PAUTRndPlaybackInterface@@@@QAA@XZ
+// FUNCTION: SHH360 0x82998dc8 ??A?$TArray@PAUTRndPlaybackInterface@@@@QAAAAPAUTRndPlaybackInterface@@H@Z
+// FUNCTION: SHH360 0x82998dd0 ?Purge@?$THash@PAUTRndPlaybackInterface@@@@QAAXXZ
+// FUNCTION: SHH360 0x82998e10 ??$Destroy@PAPAUTRndPlaybackInterface@@@opt@@YAXPAPAUTRndPlaybackInterface@@0@Z
+// FUNCTION: SHH360 0x82998e18 ??$UninitializedCopy@PAPAUTRndPlaybackInterface@@PAPAU1@@opt@@YAXPAPAUTRndPlaybackInterface@@00@Z
+// FUNCTION: SHH360 0x82998ee8 ??$Move@PAPAUTRndPlaybackInterface@@PAPAU1@@opt@@YAXPAPAUTRndPlaybackInterface@@00@Z
+// FUNCTION: SHH360 0x829997f0 ??_G?$TSList@PAUTRndPlaybackInterface@@@@QAAPAXI@Z
+// FUNCTION: SHH360 0x82999ab0 ??1?$THash@PAUTRndPlaybackInterface@@@@QAA@XZ
+// FUNCTION: SHH360 0x82999f30 ?begin@?$THash@PAUTRndPlaybackInterface@@@@QBA?AUiterator@1@XZ
+// FUNCTION: SHH360 0x82999f78 ?end@?$THash@PAUTRndPlaybackInterface@@@@QBA?AUiterator@1@XZ

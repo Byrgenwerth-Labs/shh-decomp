@@ -96,8 +96,8 @@ public:
 	TRndTexture* GetTexture(); // rnddynamictexture.h:166
 	TResource<TRndTexture>& GetTextureResourceHandle(); // rnddynamictexture.h:171
 	const char* GetName();
-	bool IsInternalTextureShared() const { return m_bInternalTextureShared; } // rnddynamictexture.h:182
-	TRndDynamicTextureMaskChannel GetMaskChannel() const { return m_TextureMaskChannel; } // rnddynamictexture.h:187
+	bool IsInternalTextureShared() const { return m_bInternalTextureShared; } // rnddynamictexture.h:182 // FUNCTION: SHH360 0x8288dee0 ?IsInternalTextureShared@TRndDynamicTexture@@QBA_NXZ
+	TRndDynamicTextureMaskChannel GetMaskChannel() const { return m_TextureMaskChannel; } // rnddynamictexture.h:187 // FUNCTION: SHH360 0x8288dee8 ?GetMaskChannel@TRndDynamicTexture@@QBA?AW4TRndDynamicTextureMaskChannel@@XZ
 	void SetMaskChannel(TRndDynamicTextureMaskChannel channel); // rnddynamictexture.h:192
 	static TRndPixelFormat GetInternalPixelFormat(TRndDynamicTextureFormat format); // rnddynamictexture.cpp:106
 	static bool IsInternallySharedFormat(TRndDynamicTextureFormat format); // rnddynamictexture.cpp:145
@@ -126,13 +126,13 @@ private:
 	unsigned int __ExternalTextureHashKey; /* +0x024 */
 }; // sizeof 0x28
 
-inline TResource<TRndTexture>& TRndDynamicTexture::GetTextureResourceHandle()
+inline TResource<TRndTexture>& TRndDynamicTexture::GetTextureResourceHandle() // FUNCTION: SHH360 0x82890878 ?GetTextureResourceHandle@TRndDynamicTexture@@QAAAAU?$TResource@UTRndTexture@@@@XZ
 {
 	__pTResourceHandle->SetPtr(m_pTexture);
 	return *__pTResourceHandle;
 }
 
-inline TRndTexture* TRndDynamicTexture::GetTexture()
+inline TRndTexture* TRndDynamicTexture::GetTexture() // FUNCTION: SHH360 0x82880cb8 ?GetTexture@TRndDynamicTexture@@QAAPAUTRndTexture@@XZ
 {
 	return m_pTexture;
 }
@@ -154,16 +154,16 @@ inline TRndDynamicTexture::~TRndDynamicTexture()
 	delete __pTResourceHandle;
 }
 
-inline void TRndDynamicTexture::SetTexture(TRndTexture* pTexture)
+inline void TRndDynamicTexture::SetTexture(TRndTexture* pTexture) // FUNCTION: SHH360 0x828814c0 ?SetTexture@TRndDynamicTexture@@QAAXPAUTRndTexture@@@Z
 {
 	m_pTexture = pTexture;
 	__pTResourceHandle->SetPtr(pTexture);
 }
 
-inline TRndDynamicTextureType TRndDynamicTexture::GetType() const { return m_Type; }
-inline unsigned int TRndDynamicTexture::GetReferenceCount() { return m_ReferenceCounter; }
-inline void TRndDynamicTexture::IncrementReferenceCount() { ++m_ReferenceCounter; }
+inline TRndDynamicTextureType TRndDynamicTexture::GetType() const { return m_Type; } // FUNCTION: SHH360 0x82880cb0 ?GetType@TRndDynamicTexture@@QBA?AW4TRndDynamicTextureType@@XZ
+inline unsigned int TRndDynamicTexture::GetReferenceCount() { return m_ReferenceCounter; } // FUNCTION: SHH360 0x82880cc0 ?GetReferenceCount@TRndDynamicTexture@@AAAIXZ
+inline void TRndDynamicTexture::IncrementReferenceCount() { ++m_ReferenceCounter; } // FUNCTION: SHH360 0x82880cc8 ?IncrementReferenceCount@TRndDynamicTexture@@AAAXXZ
 inline void TRndDynamicTexture::DecrementReferenceCount() { --m_ReferenceCounter; }
-inline void TRndDynamicTexture::SetMaskChannel(TRndDynamicTextureMaskChannel channel) { m_TextureMaskChannel = channel; }
+inline void TRndDynamicTexture::SetMaskChannel(TRndDynamicTextureMaskChannel channel) { m_TextureMaskChannel = channel; } // FUNCTION: SHH360 0x8288f428 ?SetMaskChannel@TRndDynamicTexture@@QAAXW4TRndDynamicTextureMaskChannel@@@Z
 
 #endif

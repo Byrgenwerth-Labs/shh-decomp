@@ -2,7 +2,7 @@
 #include "../material/RndTexture.h"
 #include "../../../StdGlobal/EGInterface.h"
 #include "../../../Standard/StdSimple.h"
-
+// flags-x360: /D RND_HINT_INTERNAL
 // GLOBAL: SHH 0x11e5b1cc
 TResource<TRndTexture> TRndVisualHintP_Debug::m_pWhiteTexture;
 TRndVisualHintP_Debug::TRndVisualHintP_Debug() // FUNCTION: SHH 0x1115b610 // FUNCTION: SHH360 0x82974b28

@@ -383,3 +383,24 @@ void TFXStripTemplate::ResourceFree(void* pData) // FUNCTION: SHH 0x1101d680 // 
 // FUNCTION: SHH 0x1101e950 ?SetAllocLength@?$TArray@UTStripFXSineWave@@@@QAEXH@Z // FUNCTION: SHH360 0x82847558
 // FUNCTION: SHH 0x1101ebc0 ?Allocate@?$TArray@UTStripFXSineWave@@@@CAPAUTStripFXSineWave@@H@Z // FUNCTION: SHH360 0x828467e0
 // FUNCTION: SHH 0x1101ec10 ?Erase@?$TArray@U?$TResource@UTRndTexture@@@@@@QAEXPAU?$TResource@UTRndTexture@@@@0@Z // FUNCTION: SHH360 0x82846a50
+
+// Xbox 360 inline and compiler-generated functions.
+// FUNCTION: SHH360 0x82846790 ?IsPtrType@?$type_utils@U?$TResource@UTRndTexture@@@@@@SA_NXZ
+// FUNCTION: SHH360 0x82846798 ?IsInGlobalHeap@?$type_utils@U?$TResource@UTRndTexture@@@@@@SA_NABU?$TResource@UTRndTexture@@@@@Z
+// FUNCTION: SHH360 0x828467a0 ?Begin@?$TArray@UTStripFXSineWave@@@@QBAPBUTStripFXSineWave@@XZ
+// FUNCTION: SHH360 0x828467a8 ?IsPtrType@?$type_utils@UTStripFXSineWave@@@@SA_NXZ
+// FUNCTION: SHH360 0x828467b0 ?IsInGlobalHeap@?$type_utils@UTStripFXSineWave@@@@SA_NABUTStripFXSineWave@@@Z
+// FUNCTION: SHH360 0x82846810 ??$placement_new@U?$TResource@UTRndTexture@@@@U1@@@YAPAU?$TResource@UTRndTexture@@@@PAXABU0@@Z
+// FUNCTION: SHH360 0x82846830 ??$placement_new@UTStripFXSineWave@@U1@@@YAPAUTStripFXSineWave@@PAXABU0@@Z
+// FUNCTION: SHH360 0x828468e8 ??0TFXModTexUVAttribute@@QAA@MM@Z
+// FUNCTION: SHH360 0x82846a30 ?End@?$TArray@UTStripFXSineWave@@@@QBAPBUTStripFXSineWave@@XZ
+// FUNCTION: SHH360 0x82846af8 ??$UninitializedCopyOpt@PAU?$TResource@UTRndTexture@@@@PAU1@@detail@opt@@YAXPAU?$TResource@UTRndTexture@@@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82846b28 ??$UninitializedCopyOpt@PAUTStripFXSineWave@@PAU1@@detail@opt@@YAXPAUTStripFXSineWave@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82846b70 ??$MoveOpt@PAU?$TResource@UTRndTexture@@@@PAU1@@detail@opt@@YAXPAU?$TResource@UTRndTexture@@@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82846ba0 ??$MoveOpt@PAUTStripFXSineWave@@PAU1@@detail@opt@@YAXPAUTStripFXSineWave@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82846d70 ??$UninitializedCopy@PAU?$TResource@UTRndTexture@@@@PAU1@@opt@@YAXPAU?$TResource@UTRndTexture@@@@00@Z
+// FUNCTION: SHH360 0x82846da0 ??$UninitializedCopy@PAUTStripFXSineWave@@PAU1@@opt@@YAXPAUTStripFXSineWave@@00@Z
+// FUNCTION: SHH360 0x82846df0 ??$Move@PAU?$TResource@UTRndTexture@@@@PAU1@@opt@@YAXPAU?$TResource@UTRndTexture@@@@00@Z
+// FUNCTION: SHH360 0x82846e20 ??$Move@PAUTStripFXSineWave@@PAU1@@opt@@YAXPAUTStripFXSineWave@@00@Z
+// FUNCTION: SHH360 0x82847a00 ?Reserve@?$TArray@UTStripFXSineWave@@@@QAAXH@Z
+// FUNCTION: SHH360 0x82848060 ??4TFXStripWaveDeformer@@QAAAAU0@ABU0@@Z

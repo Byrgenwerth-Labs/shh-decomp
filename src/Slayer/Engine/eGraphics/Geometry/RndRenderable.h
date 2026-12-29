@@ -62,7 +62,7 @@ RND_PROTECTED:
 	virtual void MapUnloadCleanup();
 	void SetRenderableType(TRndRenderableType type);
 	void SetTransformParent(const TRndDynamicRenderable* pParent) { m_pTransformParent = pParent; }
-	const TRndDynamicRenderable* GetTransformParent() const { return m_pTransformParent; }
+	const TRndDynamicRenderable* GetTransformParent() const { return m_pTransformParent; } // FUNCTION: SHH360 0x828519f0 ?GetTransformParent@TRndRenderable@@QBAPBUTRndDynamicRenderable@@XZ
 	void SetParent(const TRndStaticRenderable* pParent);
 	virtual void PrepareRender();
 	virtual void AddVisualHintToMaterial(const TResource<TRndMaterial>& pMaterial, TRndVisualHint* pHint);
@@ -75,8 +75,8 @@ RND_PROTECTED:
 	void MergeFlags();
 	void CopyFlags(const TRndRenderable* pTemplate);
 	void CopyAndMergeFlags(const TRndRenderable* pTemplate);
-	void SetLightmappedSortFlag() { m_sortFlags += 2; }
-	unsigned char GetLightmappedSortFlag() const { return static_cast<unsigned char>(m_sortFlags & 2); }
+	void SetLightmappedSortFlag() { m_sortFlags += 2; } // FUNCTION: SHH360 0x8285f610 ?SetLightmappedSortFlag@TRndRenderable@@QAAXXZ
+	unsigned char GetLightmappedSortFlag() const { return static_cast<unsigned char>(m_sortFlags & 2); } // FUNCTION: SHH360 0x8287ae70 ?GetLightmappedSortFlag@TRndRenderable@@QBAEXZ
 	void ClearLightmappedSortFlag();
 	void SetStaticlyLitSortFlag();
 	unsigned char GetStaticlyLitSortFlag() const;
@@ -97,8 +97,8 @@ RND_PROTECTED:
 	bool IsDisabledRadianceGrid() const;
 	void SetDisableBlendShapeFade();
 	void ClearDisableBlendShapeFade();
-	bool IsDisabledBlendShapeFade() const { return (m_stateFlags & 0x40) != 0; }
-	bool IsCullable() const { return (m_stateFlags & 0x80) != 0; }
+	bool IsDisabledBlendShapeFade() const { return (m_stateFlags & 0x40) != 0; } // FUNCTION: SHH360 0x8285f690 ?IsDisabledBlendShapeFade@TRndRenderable@@QBA_NXZ
+	bool IsCullable() const { return (m_stateFlags & 0x80) != 0; } // FUNCTION: SHH360 0x8292dbd0 ?IsCullable@TRndRenderable@@QBA_NXZ
 	void SetGroupedRenderFlag();
 	void DisableZPrePass();
 	void ClearGroupedRenderFlag();
@@ -112,7 +112,7 @@ RND_PROTECTED:
 	bool IsStaticProp() const;
 	void SetIsAWeatherBlocker();
 	bool IsAWeatherBlocker() const;
-	bool IsSectorable() const { return (m_stateFlags & 0x1000000) != 0; }
+	bool IsSectorable() const { return (m_stateFlags & 0x1000000) != 0; } // FUNCTION: SHH360 0x829379b0 ?IsSectorable@TRndRenderable@@QBA_NXZ
 	void SetAsParticle();
 	bool IsParticle() const;
 	bool IsProceduralGeometry() const;
@@ -186,7 +186,7 @@ inline void TRndRenderable::DisableZPrePass()
 	m_stateFlags += NO_Z_PREPASS;
 }
 
-inline bool TRndRenderable::IsInvisible() const
+inline bool TRndRenderable::IsInvisible() const // FUNCTION: SHH360 0x8287aed0 ?IsInvisible@TRndRenderable@@QBA_NXZ
 {
 	enum { INVISIBLE_FLAGS = 0x6 };
 	return (m_stateFlags & INVISIBLE_FLAGS) != 0;
@@ -204,8 +204,8 @@ inline void TRndRenderable::ClearGhostingStateFlag()
 	m_stateFlags -= GHOSTING;
 }
 
-inline unsigned int TRndRenderable::GetBoneGroupID() const { return m_boneGroupID; }
-inline bool TRndRenderable::IsStatic() const
+inline unsigned int TRndRenderable::GetBoneGroupID() const { return m_boneGroupID; } // FUNCTION: SHH360 0x828519f8 ?GetBoneGroupID@TRndRenderable@@QBAIXZ
+inline bool TRndRenderable::IsStatic() const // FUNCTION: SHH360 0x8285f6f0 ?IsStatic@TRndRenderable@@QBA_NXZ
 {
 	enum { STATIC_RENDERABLE = 0x10000 };
 	return (m_stateFlags & STATIC_RENDERABLE) != 0;
@@ -265,8 +265,8 @@ inline TRndRenderable::~TRndRenderable() // FUNCTION: SHH 0x10fe9b20 // STUB: SH
 
 
 
-inline void TRndRenderable::SetRenderableType(TRndRenderableType type) { m_type = type; }
-inline bool TRndRenderable::IsGroupedRender() const { return (m_stateFlags & 0x100) != 0; }
+inline void TRndRenderable::SetRenderableType(TRndRenderableType type) { m_type = type; } // FUNCTION: SHH360 0x82826418 ?SetRenderableType@TRndRenderable@@QAAXW4TRndRenderableType@@@Z
+inline bool TRndRenderable::IsGroupedRender() const { return (m_stateFlags & 0x100) != 0; } // FUNCTION: SHH360 0x82957a48 ?IsGroupedRender@TRndRenderable@@QBA_NXZ
 
 struct TRndStaticRenderable : public TRndRenderable
 {
@@ -322,12 +322,12 @@ struct TRndSectorList
 	unsigned int m_mask[2];
 	TRndSectorList() { m_mask[0] = 0xffffffff; m_mask[1] = 0xffffffff; }
 	void operator+=(unsigned int secId);
-	void Clear() { m_mask[0] = 0xffffffff; m_mask[1] = 0xffffffff; }
+	void Clear() { m_mask[0] = 0xffffffff; m_mask[1] = 0xffffffff; } // FUNCTION: SHH360 0x8291bb38 ?Clear@TRndSectorList@@QAAXXZ
 	unsigned int GetIndex(const unsigned int secIdx);
-	bool IsValid() { return m_mask[0] != 0xffffffff; }
+	bool IsValid() { return m_mask[0] != 0xffffffff; } // FUNCTION: SHH360 0x82934218 ?IsValid@TRndSectorList@@QAA_NXZ
 };
 
-inline unsigned int TRndSectorList::GetIndex(const unsigned int secIdx)
+inline unsigned int TRndSectorList::GetIndex(const unsigned int secIdx) // FUNCTION: SHH360 0x828aff70 ?GetIndex@TRndSectorList@@QAAII@Z
 {
 	unsigned int dwordIdx = secIdx >> 2;
 	unsigned int byteIdx = secIdx % 4;
@@ -349,7 +349,7 @@ struct TRndDynamicRenderable : public TRndStaticRenderable
 {
 protected:
 	TBoundSphere m_templateBoundSphere;
-	void SetTemplateBoundSphere(const TBoundSphere& bound) { m_templateBoundSphere = bound; }
+	void SetTemplateBoundSphere(const TBoundSphere& bound) { m_templateBoundSphere = bound; } // FUNCTION: SHH360 0x82866870 ?SetTemplateBoundSphere@TRndDynamicRenderable@@IAAXABUTBoundSphere@@@Z
 
 public:
 	TRndBoneData* m_pBoneData;
@@ -411,13 +411,13 @@ inline ERndRenderPass TRndRenderable::GetRenderPassIndex() // FUNCTION: SHH 0x11
 }
 
 // The opaque flag's value is inferred from the overdraw tint, which shows opaque and blended renderables apart.
-inline bool TRndRenderable::IsOpaque()
+inline bool TRndRenderable::IsOpaque() // FUNCTION: SHH360 0x82899430 ?IsOpaque@TRndRenderable@@QAA_NXZ
 {
 	enum { OPAQUE_RENDERABLE = 0x10000000 };
 	return (m_stateFlags & OPAQUE_RENDERABLE) != 0;
 }
 
-inline bool TRndRenderable::IsZPrePassable()
+inline bool TRndRenderable::IsZPrePassable() // FUNCTION: SHH360 0x82899490 ?IsZPrePassable@TRndRenderable@@QAA_NXZ
 {
 	enum { NO_Z_PREPASS = 0x20000000 };
 	return (m_stateFlags & NO_Z_PREPASS) == 0;
@@ -565,7 +565,7 @@ inline void TRndRenderable::CopyAndMergeFlags(const TRndRenderable* pTemplate) /
 }
 inline void TRndRenderable::SetIsAWeatherBlocker() { AddStateFlag(0x800000, 0); }
 inline void TRndRenderable::EnableFrustumCulling() { AddStateFlag(0x80, 0); }
-inline void TRndStaticRenderable::InitBoundSphereAndBoundBox(const TBoundSphere& sphere, const TBoundBox& box)
+inline void TRndStaticRenderable::InitBoundSphereAndBoundBox(const TBoundSphere& sphere, const TBoundBox& box) // FUNCTION: SHH360 0x828667c8 ?InitBoundSphereAndBoundBox@TRndStaticRenderable@@IAAXABUTBoundSphere@@ABUTBoundBox@@@Z
 {
 	for (int i = 0; i < RND_THREAD_BUFFER_COUNT; ++i)
 	{
@@ -575,9 +575,9 @@ inline void TRndStaticRenderable::InitBoundSphereAndBoundBox(const TBoundSphere&
 }
 inline void TRndRenderable::SetGroupedRenderFlag() { AddStateFlag(0x100, 0); }
 #include "../VisualHints/RndVisualHint_AddLight.h"
-inline bool TRndRenderable::IsRequiringRadianceAndLightingCalc() const { return (m_stateFlags & 0x10) != 0; }
-inline bool TRndRenderable::IsDisabledRadianceGrid() const { return (m_stateFlags & 0x20) != 0; }
-inline TRndVisualHintP_AddLight* TRndRenderable::VisualHintPersist_Light(const TRndLight* pLight, TRndTexture* pRadianceTexture, float beautyStrength, const unsigned int numRadianceLights)
+inline bool TRndRenderable::IsRequiringRadianceAndLightingCalc() const { return (m_stateFlags & 0x10) != 0; } // FUNCTION: SHH360 0x82943170 ?IsRequiringRadianceAndLightingCalc@TRndRenderable@@QBA_NXZ
+inline bool TRndRenderable::IsDisabledRadianceGrid() const { return (m_stateFlags & 0x20) != 0; } // FUNCTION: SHH360 0x829431d0 ?IsDisabledRadianceGrid@TRndRenderable@@QBA_NXZ
+inline TRndVisualHintP_AddLight* TRndRenderable::VisualHintPersist_Light(const TRndLight* pLight, TRndTexture* pRadianceTexture, float beautyStrength, const unsigned int numRadianceLights) // FUNCTION: SHH360 0x82942e90 ?VisualHintPersist_Light@TRndRenderable@@QAAPAUTRndVisualHintP_AddLight@@PBUTRndLight@@PAUTRndTexture@@MI@Z
 {
 	TRndVisualHintP_AddLight* pHint = new TRndVisualHintP_AddLight(pLight, pRadianceTexture, beautyStrength, numRadianceLights);
 	m_visualHints[RndThreadIndex()].Add(pHint);

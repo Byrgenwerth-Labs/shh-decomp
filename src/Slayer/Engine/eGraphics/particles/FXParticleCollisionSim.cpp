@@ -143,3 +143,9 @@ void TFXParticleCollisionSim::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x1
 
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x11026940 ??_GTFXParticleCollisionSim@@UAEPAXI@Z // FUNCTION: SHH360 0x8284d4e0
+
+// Xbox 360 inline and compiler-generated functions.
+// FUNCTION: SHH360 0x8284d138 ?GetRTTIName@TFXParticleSim@@SAPBDXZ
+// FUNCTION: SHH360 0x8284d188 ?GetRTTIName@TFXParticleCollisionSim@@SAPBDXZ
+// FUNCTION: SHH360 0x8284d2d8 ?GetRTTI@TFXParticleSim@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x8284d3a8 ?GetRTTI@TFXParticleCollisionSim@@SA?AUTTypeInfoPrim@@XZ

@@ -193,5 +193,6 @@ TRndGammaRamp::TRndGammaRamp(float gamma) // FUNCTION: SHH 0x1114e930 // FUNCTIO
 
 }
 
-
-
+// Xbox 360 inline and compiler-generated functions.
+// FUNCTION: SHH360 0x8296bd80 ??0TRndStateValue@@QAA@XZ
+// FUNCTION: SHH360 0x8296c8f8 ?StencilWriteMask_Set@TRndDriver@@SAXI@Z

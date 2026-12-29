@@ -45,7 +45,7 @@ struct TRndPlaybackInterface
 	virtual TRndTexture* GetCurrentFrame() = 0;
 	bool IsFullScreen();
 	bool IsBehindUI();
-	bool IsSoundEnabled() { return m_bSoundEnabled; }
+	bool IsSoundEnabled() { return m_bSoundEnabled; } // FUNCTION: SHH360 0x829930b0 ?IsSoundEnabled@TRndPlaybackInterface@@QAA_NXZ
 	void SetSoundEnabled(bool enabled) { m_bSoundEnabled = enabled; }
 protected:
 	virtual void Open() = 0;

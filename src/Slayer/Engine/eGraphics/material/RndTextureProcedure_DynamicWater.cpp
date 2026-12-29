@@ -62,14 +62,14 @@ TRndTextureProcedure_DynamicWater::TRndTextureProcedure_DynamicWater() // FUNCTI
 	  m_pPreviousSimTexture(0), m_pCurrentSimTexture(0), m_pCurrentHeightmap(0), m_NumSplats(0)
 { m_pInitializingTexture = TRndTexture::CreateFromAsset("black"); m_pDampeningTexture = TRndTexture::CreateFromAsset("white"); }
 
-TRndTextureProcedure_DynamicWater::~TRndTextureProcedure_DynamicWater() // FUNCTION: SHH 0x11079af0 // STUB: SHH360 0x82894e10
+TRndTextureProcedure_DynamicWater::~TRndTextureProcedure_DynamicWater() // FUNCTION: SHH 0x11079af0 // FUNCTION: SHH360 0x82894e10
 {
 	Release();
 }
 
 
 
-TRndTextureProcedure* TRndTextureProcedure_DynamicWater::CreateInstance() const // FUNCTION: SHH 0x11079b60 // STUB: SHH360 0x82891968
+TRndTextureProcedure* TRndTextureProcedure_DynamicWater::CreateInstance() const // FUNCTION: SHH 0x11079b60 // FUNCTION: SHH360 0x82891968
 {
 	TRndTextureProcedure_DynamicWater* pInstance = new TRndTextureProcedure_DynamicWater;
 	CopyBase(this, pInstance);
@@ -91,21 +91,21 @@ void TRndTextureProcedure_DynamicWater::XML_Serialize(TXMLPropertyFormatter& for
 
 
 
-void TRndTextureProcedure_DynamicWater::SynchronizeForMultithreadingInternal() // FUNCTION: SHH 0x11079bf0 // STUB: SHH360 0x828913a8
+void TRndTextureProcedure_DynamicWater::SynchronizeForMultithreadingInternal() // FUNCTION: SHH 0x11079bf0 // FUNCTION: SHH360 0x828913a8
 {
+#ifdef _XBOX
+	// The prototype copies the buffered entries back before publishing the count.
+	for (unsigned int i = 0; i < m_NumSplats; ++i)
+		m_Splats[i] = m_SplatsBuffered[i];
+	m_NumSplatsBuffered = m_NumSplats;
+	m_NumSplats = 0;
+#endif
 }
 
 
 
 
-
-
-
-
-
-
-
-void TRndTextureProcedure_DynamicWater::SetSimulationTimeStep(float time) // FUNCTION: SHH 0x11079c00 // STUB: SHH360 0x82891408
+void TRndTextureProcedure_DynamicWater::SetSimulationTimeStep(float time) // FUNCTION: SHH 0x11079c00 // FUNCTION: SHH360 0x82891408
 {
 	if (time != 0.0)
 		m_TimeStep = 1.0f / 6.0f;
@@ -125,27 +125,27 @@ void TRndTextureProcedure_DynamicWater::SetSimulationTimeStep(float time) // FUN
 
 
 
-void TRndTextureProcedure_DynamicWater::SetWaterFriction(float friction) // FUNCTION: SHH 0x11079c50 // STUB: SHH360 0x82891428
+void TRndTextureProcedure_DynamicWater::SetWaterFriction(float friction) // FUNCTION: SHH 0x11079c50 // FUNCTION: SHH360 0x82891428
 {
 	m_WaterFriction = friction;
 }
 
-void TRndTextureProcedure_DynamicWater::SetGravityDampening(float gravity) // FUNCTION: SHH 0x11079c70 // STUB: SHH360 0x82891430
+void TRndTextureProcedure_DynamicWater::SetGravityDampening(float gravity) // FUNCTION: SHH 0x11079c70 // FUNCTION: SHH360 0x82891430
 {
 	m_GravityDampening = gravity;
 }
 
-void TRndTextureProcedure_DynamicWater::SetReflectionDampening(float reflection) // FUNCTION: SHH 0x11079c90 // STUB: SHH360 0x82891438
+void TRndTextureProcedure_DynamicWater::SetReflectionDampening(float reflection) // FUNCTION: SHH 0x11079c90 // FUNCTION: SHH360 0x82891438
 {
 	m_ReflectionDampening = reflection;
 }
 
-void TRndTextureProcedure_DynamicWater::SetWaveSpeed(float waveSpeed) // FUNCTION: SHH 0x11079cb0 // STUB: SHH360 0x82891440
+void TRndTextureProcedure_DynamicWater::SetWaveSpeed(float waveSpeed) // FUNCTION: SHH 0x11079cb0 // FUNCTION: SHH360 0x82891440
 {
 	m_WaveSpeed = waveSpeed;
 }
 
-void TRndTextureProcedure_DynamicWater::SetSimulationSubframeCount(int subframes) // FUNCTION: SHH 0x11079cd0 // STUB: SHH360 0x82891448
+void TRndTextureProcedure_DynamicWater::SetSimulationSubframeCount(int subframes) // FUNCTION: SHH 0x11079cd0 // FUNCTION: SHH360 0x82891448
 {
 	m_SubframeCount = subframes < 1 ? 1 : (subframes > 6 ? 6 : subframes);
 }
@@ -172,7 +172,7 @@ static void ClearSurface(TRndTexture* pDest) // FUNCTION: SHH 0x11079de0 static 
 
 
 
-void TRndTextureProcedure_DynamicWater::SetControlTextures(TResource<TRndTexture> initializingTexture, TResource<TRndTexture> dampeningTexture) // FUNCTION: SHH 0x11079d20 // STUB: SHH360 0x82891478
+void TRndTextureProcedure_DynamicWater::SetControlTextures(TResource<TRndTexture> initializingTexture, TResource<TRndTexture> dampeningTexture) // FUNCTION: SHH 0x11079d20 // FUNCTION: SHH360 0x82891478
 {
 	m_pInitializingTexture = initializingTexture;
 	m_pDampeningTexture = dampeningTexture;
@@ -180,7 +180,7 @@ void TRndTextureProcedure_DynamicWater::SetControlTextures(TResource<TRndTexture
 
 
 
-void TRndTextureProcedure_DynamicWater::Init() // FUNCTION: SHH 0x11079d40 // STUB: SHH360 0x828926f0
+void TRndTextureProcedure_DynamicWater::Init() // FUNCTION: SHH 0x11079d40 // FUNCTION: SHH360 0x828926f0
 {
 	if (m_bInitialized)
 		return;
@@ -200,7 +200,7 @@ void TRndTextureProcedure_DynamicWater::Init() // FUNCTION: SHH 0x11079d40 // ST
 
 
 
-void TRndTextureProcedure_DynamicWater::Release() // FUNCTION: SHH 0x11079f30 // STUB: SHH360 0x82892770
+void TRndTextureProcedure_DynamicWater::Release() // FUNCTION: SHH 0x11079f30 // FUNCTION: SHH360 0x82892770
 {
 	if (!m_bInitialized)
 		return;
@@ -249,21 +249,21 @@ void TRndTextureProcedure_DynamicWater::UnloadShaders() // FUNCTION: SHH 0x1107a
 	}
 }
 
-TRndTexture* TRndTextureProcedure_DynamicWater::GetCurrentHeightmap() // FUNCTION: SHH 0x1107a0b0 // STUB: SHH360 0x82891590
+TRndTexture* TRndTextureProcedure_DynamicWater::GetCurrentHeightmap() // FUNCTION: SHH 0x1107a0b0 // FUNCTION: SHH360 0x82891590
 {
 	return m_pCurrentHeightmap->GetTexture();
 }
 
 
 
-TRndTexture* TRndTextureProcedure_DynamicWater::GetCurrentSimulationTexture() // FUNCTION: SHH 0x1107a0d0 // STUB: SHH360 0x828915a0
+TRndTexture* TRndTextureProcedure_DynamicWater::GetCurrentSimulationTexture() // FUNCTION: SHH 0x1107a0d0 // FUNCTION: SHH360 0x828915a0
 {
 	return m_pCurrentSimTexture->GetTexture();
 }
 
 
 
-TRndTexture* TRndTextureProcedure_DynamicWater::GetPreviousSimulationTexture() // FUNCTION: SHH 0x1107a0f0 // STUB: SHH360 0x828915b0
+TRndTexture* TRndTextureProcedure_DynamicWater::GetPreviousSimulationTexture() // FUNCTION: SHH 0x1107a0f0 // FUNCTION: SHH360 0x828915b0
 {
 	return m_pPreviousSimTexture->GetTexture();
 }
@@ -608,7 +608,7 @@ void TRndTextureProcedure_DynamicWater::ExecuteUpdate() // FUNCTION: SHH 0x1107a
 
 
 
-TRndDynamicTexture* TRndTextureProcedure_DynamicWater::GetOutputTextureInternal(int slotIndex) // FUNCTION: SHH 0x1107b0a0 // STUB: SHH360 0x82891690
+TRndDynamicTexture* TRndTextureProcedure_DynamicWater::GetOutputTextureInternal(int slotIndex) // FUNCTION: SHH 0x1107b0a0 // FUNCTION: SHH360 0x82891690
 {
 	switch (slotIndex)
 	{
@@ -623,22 +623,27 @@ TRndDynamicTexture* TRndTextureProcedure_DynamicWater::GetOutputTextureInternal(
 
 
 
-bool TRndTextureProcedure_DynamicWater::SplatsAreAvailable() // FUNCTION: SHH 0x1107b0e0 // STUB: SHH360 0x828916b8
+bool TRndTextureProcedure_DynamicWater::SplatsAreAvailable() // FUNCTION: SHH 0x1107b0e0 // FUNCTION: SHH360 0x828916b8
 {
 	return m_NumSplats < RND_TEXTUREPROCEDURE_DYNAMICWATER_MAXSPLATS;
 }
 
-int TRndTextureProcedure_DynamicWater::GetNumSplats() // FUNCTION: SHH 0x1107b100 // STUB: SHH360 0x828916d0
+int TRndTextureProcedure_DynamicWater::GetNumSplats() // FUNCTION: SHH 0x1107b100 // FUNCTION: SHH360 0x828916d0
 {
 	return m_NumSplats;
 }
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x1107b770 ??_GTRndTextureProcedure_DynamicWater@@UAEPAXI@Z // STUB: SHH360 0x82894e58
+// FUNCTION: SHH 0x1107b770 ??_GTRndTextureProcedure_DynamicWater@@UAEPAXI@Z // FUNCTION: SHH360 0x82894e58
 // FUNCTION: SHH 0x1107b720 ?XML_GetInstName@TRndTextureProcedure_DynamicWater@@UBEPBDXZ // FUNCTION: SHH360 0x82891948
 // FUNCTION: SHH 0x1107b740 ?GetOutputTextureSlotCount@TRndTextureProcedure_DynamicWater@@MAEIXZ // FUNCTION: SHH360 0x82891958
 // FUNCTION: SHH 0x1107b760 ?ExecuteVisible@TRndTextureProcedure_DynamicWater@@UAEXPAUTRndRenderable@@@Z // FUNCTION: SHH360 0x82891960
 // FUNCTION: SHH 0x1107b7b0 ?ClearFrameBuffer@TRndDriver@@SAXIUTColor@@MI@Z // STUB: SHH360 0x828910a0
 // FUNCTION: SHH 0x1107ba40 ?BeginGPUSample@TRndProfile@@SAXPBD@Z // FUNCTION: SHH360 0x82894cb0
 // FUNCTION: SHH 0x1107bb80 ?EndGPUSample@TRndProfile@@SAXXZ // FUNCTION: SHH360 0x82894d80
+
+// Xbox 360 inline and compiler-generated functions.
+// FUNCTION: SHH360 0x82891008 ?Clear@D3DDevice@@QAAJKPBU_D3DRECT@@KKMK@Z
+// FUNCTION: SHH360 0x82891030 ?InsertCallback@D3DDevice@@QAAJKP6AXK@ZK@Z
+// FUNCTION: SHH360 0x828916d8 ??0Splat@TRndTextureProcedure_DynamicWater@@QAA@XZ

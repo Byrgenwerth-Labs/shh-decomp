@@ -641,3 +641,18 @@ void TFXGroupTemplate::GetOptionsList(TOptionsList& options) // FUNCTION: SHH 0x
 // FUNCTION: SHH 0x110114f0 ?MoveToNewBuffer@?$TArray@PAUTFXEventMapper@@@@AAEXXZ // FUNCTION: SHH360 0x82840d98
 // FUNCTION: SHH 0x110115a0 ?SetAllocLength@?$TArray@PAUTFXEventMapper@@@@QAEXH@Z // FUNCTION: SHH360 0x82840e28
 // FUNCTION: SHH 0x11011750 ?Allocate@?$TArray@PAUTFXEventMapper@@@@CAPAPAUTFXEventMapper@@H@Z // FUNCTION: SHH360 0x82840260
+
+// Xbox 360 inline and compiler-generated functions.
+// FUNCTION: SHH360 0x828401a0 ?Length@?$TArray@PAUTFXEventMapper@@@@QBAHXZ
+// FUNCTION: SHH360 0x828401a8 ?IsPtrType@?$type_utils@PAUTFXEventMapper@@@@SA_NXZ
+// FUNCTION: SHH360 0x828401b0 ?IsInGlobalHeap@?$type_utils@PAUTFXEventMapper@@@@SA_NPBUTFXEventMapper@@@Z
+// FUNCTION: SHH360 0x828401b8 ?Begin@?$TArray@PAUTFXEventMapper@@@@QAAPAPAUTFXEventMapper@@XZ
+// FUNCTION: SHH360 0x828401c0 ?End@?$TArray@PAUTFXEventMapper@@@@QAAPAPAUTFXEventMapper@@XZ
+// FUNCTION: SHH360 0x82840288 ??$DestroyOpt@PAPAUTFXEventMapper@@@detail@opt@@YAXPAPAUTFXEventMapper@@0U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82840290 ??$UninitializedCopyOpt@PAPAUTFXEventMapper@@PAPAU1@@detail@opt@@YAXPAPAUTFXEventMapper@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x828402b8 ??$MoveOpt@PAUTFXEventMapper@@@detail@opt@@YAXPAPAUTFXEventMapper@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x828402e8 ??A?$TArray@PAUTFXEventMapper@@@@QAAAAPAUTFXEventMapper@@H@Z
+// FUNCTION: SHH360 0x828402f0 ??$Destroy@PAPAUTFXEventMapper@@@opt@@YAXPAPAUTFXEventMapper@@0@Z
+// FUNCTION: SHH360 0x828402f8 ??$UninitializedCopy@PAPAUTFXEventMapper@@PAPAU1@@opt@@YAXPAPAUTFXEventMapper@@00@Z
+// FUNCTION: SHH360 0x82840320 ??$Move@PAPAUTFXEventMapper@@PAPAU1@@opt@@YAXPAPAUTFXEventMapper@@00@Z
+// FUNCTION: SHH360 0x82841588 ??_GTFXGroupTemplate@@QAAPAXI@Z

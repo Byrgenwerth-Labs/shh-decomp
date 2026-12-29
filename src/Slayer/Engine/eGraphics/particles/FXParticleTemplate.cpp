@@ -1142,3 +1142,10 @@ template int TArraySorted<unsigned int, int>::Add(const int&, const unsigned int
 template int TArraySorted<unsigned int, int>::SearchItemIndex(const int&) const;
 // FUNCTION: SHH 0x1101c8a0 ?SearchItem@?$TArraySorted@IH@@IBEHABH@Z // FUNCTION: SHH360 0x82844860
 template int TArraySorted<unsigned int, int>::SearchItem(const int&) const;
+
+// Xbox 360 inline and compiler-generated functions.
+// FUNCTION: SHH360 0x82843da0 ?GetRTTIName@TFXParticleTemplate@@SAPBDXZ
+// FUNCTION: SHH360 0x82844770 ??0?$TArraySorted@IH@@QAA@XZ
+// FUNCTION: SHH360 0x82844788 ??1?$TArraySorted@IH@@QAA@XZ
+// FUNCTION: SHH360 0x82844900 ?GetRTTI@TFXParticleTemplate@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82845358 ?Contains@?$TArraySorted@IH@@QBA_NABH@Z

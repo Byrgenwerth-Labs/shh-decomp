@@ -50,8 +50,8 @@ private:
 	void AddToUsedList(TProcTextureNode* node);
 	void RemoveFromFreeList(TProcTextureNode* node);
 	void RemoveFromUsedList(TProcTextureNode* node);
-	TProcTextureNode* GetTopOfFreeList() { return m_HeadFreeListSentinal.pNext; }
-	TProcTextureNode* GetTopOfUsedList() { return m_HeadUsedListSentinal.pNext; }
+	TProcTextureNode* GetTopOfFreeList() { return m_HeadFreeListSentinal.pNext; } // FUNCTION: SHH360 0x82881100 ?GetTopOfFreeList@TRndDynamicTexturePool@@AAAPAUTProcTextureNode@@XZ
+	TProcTextureNode* GetTopOfUsedList() { return m_HeadUsedListSentinal.pNext; } // FUNCTION: SHH360 0x82881108 ?GetTopOfUsedList@TRndDynamicTexturePool@@AAAPAUTProcTextureNode@@XZ
 
 public:
 	~TRndDynamicTexturePool() { Deallocate(); }
@@ -340,13 +340,13 @@ inline void TRndDynamicTexturePool::RemoveFromList(TProcTextureNode* node)
 
 
 
-inline void TRndDynamicTexturePool::AddToFreeList(TProcTextureNode* node)
+inline void TRndDynamicTexturePool::AddToFreeList(TProcTextureNode* node) // FUNCTION: SHH360 0x82880fa0 ?AddToFreeList@TRndDynamicTexturePool@@AAAXPAUTProcTextureNode@@@Z
 {
 	AddToList(&m_HeadFreeListSentinal, node);
 	++m_NumOfFree;
 }
 
-inline void TRndDynamicTexturePool::AddToUsedList(TProcTextureNode* node)
+inline void TRndDynamicTexturePool::AddToUsedList(TProcTextureNode* node) // FUNCTION: SHH360 0x82880fe0 ?AddToUsedList@TRndDynamicTexturePool@@AAAXPAUTProcTextureNode@@@Z
 {
 	AddToList(&m_HeadUsedListSentinal, node);
 	++m_NumOfUsed;

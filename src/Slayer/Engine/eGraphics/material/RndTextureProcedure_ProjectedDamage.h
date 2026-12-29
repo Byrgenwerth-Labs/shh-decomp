@@ -65,7 +65,7 @@ inline unsigned int TRndTextureProcedure_ProjectedDamage::GetOutputTextureSlotCo
 	return 1;
 }
 
-inline TRndDynamicTexture* TRndTextureProcedure_ProjectedDamage::GetOutputTextureInternal(int slotIndex) // FUNCTION: SHH 0x1107cde0 // STUB: SHH360 0x828973d0
+inline TRndDynamicTexture* TRndTextureProcedure_ProjectedDamage::GetOutputTextureInternal(int slotIndex) // FUNCTION: SHH 0x1107cde0 // FUNCTION: SHH360 0x828973d0
 {
 	return m_ResultRenderTarget;
 }

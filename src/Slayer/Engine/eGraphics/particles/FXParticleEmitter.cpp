@@ -85,3 +85,9 @@ void TFXParticleEmitter::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x10feac
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x10feaec0 ??_ETFXParticleEmitter@@UAEPAXI@Z // FUNCTION: SHH360 0x8282b440
 // FUNCTION: SHH 0x10feaf00 ??4TFXModAttribute@@QAEAAU0@ABU0@@Z // FUNCTION: SHH360 0x8282b488
+
+// Xbox 360 inline and compiler-generated functions.
+// FUNCTION: SHH360 0x8282b108 ??0TFXModBehavior@@QAA@XZ
+// FUNCTION: SHH360 0x8282b168 ??4TRefLinkBase@@QAAAAU0@ABU0@@Z
+// FUNCTION: SHH360 0x8282b270 ??0TFXModMapper@@QAA@XZ
+// FUNCTION: SHH360 0x8282b300 ??4TFXModMapper@@QAAAAU0@ABU0@@Z

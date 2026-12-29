@@ -261,3 +261,6 @@ void TRndTextureOperator_OverrideModelRenderToTexture::EndBatch() // FUNCTION: S
 // FUNCTION: SHH 0x11077ad0 ?MarkForDeletion@TRndLight@@UAEXXZ // FUNCTION: SHH360 0x8288df20
 // FUNCTION: SHH 0x11077b30 ?GetLightID@TRndProjectorLight@@UAEIXZ // FUNCTION: SHH360 0x8288e088
 // FUNCTION: SHH 0x11077b80 ?GetTechnique@TRndProjectorLight@@UAE?AW4TRndLightTechnique@@XZ // FUNCTION: SHH360 0x8288e0d0
+
+// Xbox 360 inline and compiler-generated functions.
+// FUNCTION: SHH360 0x8288e2f8 ??_ETRndProjectorLight@@WMA@AAPAXI@Z

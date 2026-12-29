@@ -11,7 +11,7 @@
 
 
 
-inline TRndTexture* TRndDriver::GetRenderTarget(unsigned int rtIdx)
+inline TRndTexture* TRndDriver::GetRenderTarget(unsigned int rtIdx) // FUNCTION: SHH360 0x828b4f88 ?GetRenderTarget@TRndDriver@@SAPAUTRndTexture@@I@Z
 {
 	return TRndPlatformDriver::m_frameBuffer.m_buffer[rtIdx].m_pTexture;
 }

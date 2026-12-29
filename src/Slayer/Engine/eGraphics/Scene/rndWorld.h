@@ -36,7 +36,7 @@ public:
 	virtual ~TRndWorld();
 	virtual void SynchronizeForMultiThreading();
 	void PrepareForRendering();
-	void SectorValidityHasChanged() { m_bWorldIsDirty = true; }
+	void SectorValidityHasChanged() { m_bWorldIsDirty = true; } // FUNCTION: SHH360 0x82924720 ?SectorValidityHasChanged@TRndWorld@@QAAXXZ
 	const TFileName& GetFilename();
 	unsigned int GetNumOfSectors() { return m_nSectors; }
 	TResource<TRndSector> GetSector(unsigned int nIndex, bool bIncludeUnloaded = false);

@@ -31,7 +31,7 @@
 
 
 TRndTextureProcedure_Damage::TRndTextureProcedure_Damage()
-	: TRndTextureProcedure(TYPE_DAMAGE, 1, TIDString("UnNamed")), readUint(0), m_BlitMethod(ALPHA_DAMAGE_METHOD), m_pOriginalDestinationTexture(0), m_pResultRenderTarget(0), m_NumOfSplatsRendered(0), m_NumOfSplatTextures(0), m_ppSplatTexturePalette(0) // FUNCTION: SHH 0x11077bf0 // STUB: SHH360 0x8288ffb0
+	: TRndTextureProcedure(TYPE_DAMAGE, 1, TIDString("UnNamed")), readUint(0), m_BlitMethod(ALPHA_DAMAGE_METHOD), m_pOriginalDestinationTexture(0), m_pResultRenderTarget(0), m_NumOfSplatsRendered(0), m_NumOfSplatTextures(0), m_ppSplatTexturePalette(0) // FUNCTION: SHH 0x11077bf0 // FUNCTION: SHH360 0x8288ffb0
 {
 
 	m_pProcedureOutputData = new TRndTextureProcedureData;
@@ -40,7 +40,7 @@ TRndTextureProcedure_Damage::TRndTextureProcedure_Damage()
 
 
 
-TRndTextureProcedure_Damage::~TRndTextureProcedure_Damage() // FUNCTION: SHH 0x11077da0 // STUB: SHH360 0x82890110
+TRndTextureProcedure_Damage::~TRndTextureProcedure_Damage() // FUNCTION: SHH 0x11077da0 // FUNCTION: SHH360 0x82890110
 {
 	if (m_ppSplatTexturePalette)
 		delete[] m_ppSplatTexturePalette;
@@ -54,7 +54,7 @@ TRndTextureProcedure_Damage::~TRndTextureProcedure_Damage() // FUNCTION: SHH 0x1
 
 
 
-TRndTextureProcedure* TRndTextureProcedure_Damage::CreateInstance() const // FUNCTION: SHH 0x11077ea0 // STUB: SHH360 0x828901b8
+TRndTextureProcedure* TRndTextureProcedure_Damage::CreateInstance() const // FUNCTION: SHH 0x11077ea0 // FUNCTION: SHH360 0x828901b8
 {
 	TRndTextureProcedure_Damage* pNewProcedure = new TRndTextureProcedure_Damage;
 
@@ -113,7 +113,7 @@ TRndTextureProcedure_Damage::BlitMethod TRndTextureProcedure_Damage::GetBlitType
 }
 
 
-void TRndTextureProcedure_Damage::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x110781b0 // STUB: SHH360 0x82890510
+void TRndTextureProcedure_Damage::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x110781b0 // FUNCTION: SHH360 0x82890510
 {
 
 
@@ -176,13 +176,13 @@ void TRndTextureProcedure_Damage::XML_Serialize(TXMLPropertyFormatter& f) // FUN
 
 void TRndTextureProcedure_Damage::SynchronizeForMultithreadingInternal() // FUNCTION: SHH 0x11078460 // STUB: SHH360 0x828904a0
 {
-
-
-
+#ifdef _XBOX
+	m_SplatDataRenderBuffer.Clear();
+	m_SplatDataRenderBuffer.Insert(m_SplatDataRenderBuffer.begin(), m_SplatData.begin(), m_SplatData.end());
+#endif
 }
 
-
-unsigned int TRndTextureProcedure_Damage::GetSplatTextureIndex(unsigned int index) const // FUNCTION: SHH 0x11078470 // STUB: SHH360 0x8288f5e0
+unsigned int TRndTextureProcedure_Damage::GetSplatTextureIndex(unsigned int index) const // FUNCTION: SHH 0x11078470 // FUNCTION: SHH360 0x8288f5e0
 {
 	if (m_BlitMethod == ALPHA_DAMAGE_METHOD)
 
@@ -196,7 +196,7 @@ unsigned int TRndTextureProcedure_Damage::GetSplatTextureIndex(unsigned int inde
 
 
 
-void TRndTextureProcedure_Damage::AddSplat(const TRndTextureProcedure_Damage::SplatState& splat) // FUNCTION: SHH 0x110784a0 // STUB: SHH360 0x8288faa8
+void TRndTextureProcedure_Damage::AddSplat(const TRndTextureProcedure_Damage::SplatState& splat) // FUNCTION: SHH 0x110784a0 // FUNCTION: SHH360 0x8288faa8
 {
 	ASSERTMSG(GetSplatTextureIndex( splat.SplatTextureIndex )< m_NumOfSplatTextures, "Invalid splat texture index!");
 
@@ -205,7 +205,7 @@ void TRndTextureProcedure_Damage::AddSplat(const TRndTextureProcedure_Damage::Sp
 
 
 
-void TRndTextureProcedure_Damage::ClearSplats() // FUNCTION: SHH 0x11078560 // STUB: SHH360 0x8288f7e0
+void TRndTextureProcedure_Damage::ClearSplats() // FUNCTION: SHH 0x11078560 // FUNCTION: SHH360 0x8288f7e0
 {
 
 	m_SplatData.Clear();
@@ -220,7 +220,11 @@ void TRndTextureProcedure_Damage::ClearSplats() // FUNCTION: SHH 0x11078560 // S
 void TRndTextureProcedure_Damage::ExecuteUpdate() // FUNCTION: SHH 0x11078590 // STUB: SHH360 0x8288fb40
 {
 
+#ifdef _XBOX
+	TSList<SplatState>& splatData = m_SplatDataRenderBuffer;
+#else
 	TSList<SplatState>& splatData = m_SplatData;
+#endif
 
 
 
@@ -267,10 +271,6 @@ void TRndTextureProcedure_Damage::ExecuteUpdate() // FUNCTION: SHH 0x11078590 //
 				blitInfo.PtrSourceTexture = m_pResultRenderTarget;
 				blitInfo.PtrResultTexture = pResultTexture;
 				blitInfo.BlendAmount = splat.BlendAmount;
-
-
-
-
 
 
 
@@ -362,3 +362,22 @@ void TRndTextureProcedure_Damage::ExecuteUpdate() // FUNCTION: SHH 0x11078590 //
 template TSList<TRndTextureProcedure_Damage::SplatState>::~TSList();
 template void TSList<TRndTextureProcedure_Damage::SplatState>::Clear();
 template void TSList<TRndTextureProcedure_Damage::SplatState>::PushBack(const TRndTextureProcedure_Damage::SplatState&);
+
+// Xbox 360 inline and compiler-generated functions.
+// FUNCTION: SHH360 0x8288f430 ??0TRndTextureProcedureData@@QAA@XZ
+// FUNCTION: SHH360 0x8288f450 ??1TRndTextureProcedureData@@UAA@XZ
+// FUNCTION: SHH360 0x8288f4e8 ??0SplatState@TRndTextureProcedure_Damage@@QAA@XZ
+// FUNCTION: SHH360 0x8288f600 ??9iterator@?$TSList@USplatState@TRndTextureProcedure_Damage@@@@QBAHU01@@Z
+// FUNCTION: SHH360 0x8288f6b0 ??0iterator@?$TSList@USplatState@TRndTextureProcedure_Damage@@@@QAA@ABU01@@Z
+// FUNCTION: SHH360 0x8288f6c0 ??0iterator@?$TSList@USplatState@TRndTextureProcedure_Damage@@@@QAA@PAU?$TNodeS_@USplatState@TRndTextureProcedure_Damage@@@@@Z
+// FUNCTION: SHH360 0x8288f6c8 ??0?$TSList@USplatState@TRndTextureProcedure_Damage@@@@QAA@XZ
+// FUNCTION: SHH360 0x8288f740 ?Length@?$TSList@USplatState@TRndTextureProcedure_Damage@@@@QBAHXZ
+// FUNCTION: SHH360 0x8288f768 ??0?$TNodeS_@USplatState@TRndTextureProcedure_Damage@@@@QAA@XZ
+// FUNCTION: SHH360 0x8288f818 ?begin@?$TSList@USplatState@TRndTextureProcedure_Damage@@@@QBA?AUiterator@1@XZ
+// FUNCTION: SHH360 0x8288f828 ?end@?$TSList@USplatState@TRndTextureProcedure_Damage@@@@QBA?AUiterator@1@XZ
+// FUNCTION: SHH360 0x8288f838 ??Diterator@?$TSList@USplatState@TRndTextureProcedure_Damage@@@@QBA?AUSplatState@TRndTextureProcedure_Damage@@XZ
+// FUNCTION: SHH360 0x8288f8d0 ??Eiterator@?$TSList@USplatState@TRndTextureProcedure_Damage@@@@QAA?AU01@XZ
+// FUNCTION: SHH360 0x8288f790 ??8iterator@?$TSList@USplatState@TRndTextureProcedure_Damage@@@@QBAHU01@@Z
+// FUNCTION: SHH360 0x8288f7a8 ?GetNodeOfPrev@?$TSList@USplatState@TRndTextureProcedure_Damage@@@@QBAPAU?$TNodeS_@USplatState@TRndTextureProcedure_Damage@@@@PAU2@@Z
+// FUNCTION: SHH360 0x8288f990 ?Insert@?$TSList@USplatState@TRndTextureProcedure_Damage@@@@QAA?AUiterator@1@U21@ABUSplatState@TRndTextureProcedure_Damage@@@Z
+// FUNCTION: SHH360 0x8288fed8 ?Insert@?$TSList@USplatState@TRndTextureProcedure_Damage@@@@QAA?AUiterator@1@U21@00@Z

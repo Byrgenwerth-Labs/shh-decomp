@@ -7,7 +7,7 @@
 #include "../RndColor.h"
 #include "../system/RndMemory.h"
 #include "../material/RndTexture.h"
-
+// flags-x360: /D RND_HINT_INTERNAL
 // Name inferred from the constructor and destructor.
 static unsigned int s_refCounter; // GLOBAL: SHH 0x11e55f60
 static TMatrix4 s_lightMatrices[6]; // GLOBAL: SHH 0x11e55f70
@@ -609,3 +609,11 @@ void TRndRadianceAgent::Execute() // FUNCTION: SHH 0x111232b0 // STUB: SHH360 0x
 // FUNCTION: SHH 0x11123cb0 // FUNCTION: SHH360 0x82942f30
 
 // FUNCTION: SHH 0x11123d40 ?Shutdown@?$TRndStructPool@UTRndTexture@@@@QAEXXZ // FUNCTION: SHH360 0x82943598
+
+// Xbox 360 inline and compiler-generated functions.
+// FUNCTION: SHH360 0x82942e08 ?SetSunStrength@TRndVisualHintP_AddLight@@QAAXM@Z
+// FUNCTION: SHH360 0x829430a8 ??0?$TRndStructPool@UTRndTexture@@@@QAA@XZ
+// FUNCTION: SHH360 0x829430c0 ??1TRndElement@?$TRndStructPool@UTRndTexture@@@@QAA@XZ
+// FUNCTION: SHH360 0x829430c8 ??3TRndElement@?$TRndStructPool@UTRndTexture@@@@SAXPAX@Z
+// FUNCTION: SHH360 0x82943140 ??_GTRndElement@?$TRndStructPool@UTRndTexture@@@@QAAPAXI@Z
+// FUNCTION: SHH360 0x82943618 ??1?$TRndStructPool@UTRndTexture@@@@QAA@XZ

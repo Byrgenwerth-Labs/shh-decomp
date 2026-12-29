@@ -63,12 +63,12 @@ public:
 	static void UnloadShaders();
 };
 
-inline void TRndMotionBlurAgent::SetEnabled(bool enabled)
+inline void TRndMotionBlurAgent::SetEnabled(bool enabled) // FUNCTION: SHH360 0x8297fcc0 ?SetEnabled@TRndMotionBlurAgent@@QAAX_N@Z
 {
 	m_enabled = enabled;
 }
 
-inline void TRndMotionBlurAgent::SetCameraBlurMultiplier(float multiplier)
+inline void TRndMotionBlurAgent::SetCameraBlurMultiplier(float multiplier) // FUNCTION: SHH360 0x8297fcc8 ?SetCameraBlurMultiplier@TRndMotionBlurAgent@@QAAXM@Z
 {
 	m_cameraBlurMultiplier = multiplier;
 }

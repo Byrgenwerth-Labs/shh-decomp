@@ -16,14 +16,14 @@ private:
 	unsigned short m_aBehavior;
 public:
 	TFXModBehavior() { m_aBehavior = 0; }
-	unsigned short SetTime(int nMilliseconds) { m_aBehavior = static_cast<unsigned short>(nMilliseconds & 0x1FFF); return m_aBehavior; }
+	unsigned short SetTime(int nMilliseconds) { m_aBehavior = static_cast<unsigned short>(nMilliseconds & 0x1FFF); return m_aBehavior; } // FUNCTION: SHH360 0x82849280 ?SetTime@TFXModBehavior@@QAAGH@Z
 	unsigned short SetTime(float);
-	unsigned short GetTimeMS() const { return m_aBehavior & 0x1FFF; }
+	unsigned short GetTimeMS() const { return m_aBehavior & 0x1FFF; } // FUNCTION: SHH360 0x828370e0 ?GetTimeMS@TFXModBehavior@@QBAGXZ
 	float GetTimeFloat() const;
 	void Enable(unsigned short);
-	unsigned short GetEnabled() const { return m_aBehavior & 0xE000; }
-	unsigned short& GetBehavior() { return m_aBehavior; }
-	void FixLeftover() { if (m_aBehavior == 0xFFFF) m_aBehavior = 0; }
+	unsigned short GetEnabled() const { return m_aBehavior & 0xE000; } // FUNCTION: SHH360 0x828370f0 ?GetEnabled@TFXModBehavior@@QBAGXZ
+	unsigned short& GetBehavior() { return m_aBehavior; } // FUNCTION: SHH360 0x82849290 ?GetBehavior@TFXModBehavior@@QAAAAGXZ
+	void FixLeftover() { if (m_aBehavior == 0xFFFF) m_aBehavior = 0; } // FUNCTION: SHH360 0x82849298 ?FixLeftover@TFXModBehavior@@QAAXXZ
 };
 
 struct TFXModMapper : public TRefLinkBase
@@ -38,10 +38,10 @@ public:
 	TFXModMapper() : m_bModIndex(0), m_bBlendMode(0) {}
 
 	virtual void Serialize(TArchive& aArchive);
-	static void SetModAge(float fAge) { sm_fAge = fAge; }
-	static float GetModAge() { return sm_fAge; }
+	static void SetModAge(float fAge) { sm_fAge = fAge; } // FUNCTION: SHH360 0x82835dc0 ?SetModAge@TFXModMapper@@SAXM@Z
+	static float GetModAge() { return sm_fAge; } // FUNCTION: SHH360 0x828492b0 ?GetModAge@TFXModMapper@@SAMXZ
 	static void SetModNormalizedAge(float fNormalizedAge);
-	static float GetModNormalizedAge() { return sm_fNormalizedAge; }
+	static float GetModNormalizedAge() { return sm_fNormalizedAge; } // FUNCTION: SHH360 0x828492c0 ?GetModNormalizedAge@TFXModMapper@@SAMXZ
 
 };
 
@@ -66,19 +66,19 @@ public:
 	void operator=(float fValue) { SetAttribute(fValue, fValue); }
 
 	void Serialize(TArchive& aArchive);
-	void SetAttribute(float aMax, float aMin) { m_fMaximum = aMax; m_fMinimum = aMin; }
-	bool AlwaysZero() const { return m_fMaximum == 0.0f && ModMapCount() == 0; }
+	void SetAttribute(float aMax, float aMin) { m_fMaximum = aMax; m_fMinimum = aMin; } // FUNCTION: SHH360 0x8282b118 ?SetAttribute@TFXModAttribute@@QAAXMM@Z
+	bool AlwaysZero() const { return m_fMaximum == 0.0f && ModMapCount() == 0; } // FUNCTION: SHH360 0x82837100 ?AlwaysZero@TFXModAttribute@@QBA_NXZ
 	void SetMaximum(float val) { m_fMaximum = val; }
 	void SetMinimum(float val) { m_fMinimum = val; }
-	float GetMaximum() const { return m_fMaximum; }
-	float GetMinimum() const { return m_fMinimum; }
-	float& GetMaxField() { return m_fMaximum; }
-	float& GetMinField() { return m_fMinimum; }
-	int ModMapCount() const { return (m_ModMapper[0].m_bBlendMode & MOD_MAP_COUNT_MASK) >> MOD_MAP_COUNT_SHIFT; }
+	float GetMaximum() const { return m_fMaximum; } // FUNCTION: SHH360 0x82837138 ?GetMaximum@TFXModAttribute@@QBAMXZ
+	float GetMinimum() const { return m_fMinimum; } // FUNCTION: SHH360 0x82837140 ?GetMinimum@TFXModAttribute@@QBAMXZ
+	float& GetMaxField() { return m_fMaximum; } // FUNCTION: SHH360 0x82843368 ?GetMaxField@TFXModAttribute@@QAAAAMXZ
+	float& GetMinField() { return m_fMinimum; } // FUNCTION: SHH360 0x82843370 ?GetMinField@TFXModAttribute@@QAAAAMXZ
+	int ModMapCount() const { return (m_ModMapper[0].m_bBlendMode & MOD_MAP_COUNT_MASK) >> MOD_MAP_COUNT_SHIFT; } // FUNCTION: SHH360 0x8282baa0 ?ModMapCount@TFXModAttribute@@QBAHXZ
 	int AddModMapper(unsigned char nModIndex, unsigned char nBlendMode, float fScaler);
 	TFXModMapper* GetModMapper(int index);
 	bool DeleteModMapper(int index);
-	inline float Result() const { int nCount = ModMapCount(); if (nCount == 0) return m_fMaximum; return ComputeResult(nCount); }
+	inline float Result() const { int nCount = ModMapCount(); if (nCount == 0) return m_fMaximum; return ComputeResult(nCount); } // FUNCTION: SHH360 0x8282bab0 ?Result@TFXModAttribute@@QBAMXZ
 protected:
 	float ComputeResult(int nCount) const;
 
@@ -159,7 +159,7 @@ struct TFXModRGBAAttribute
 
 TArchive& operator<<(TArchive& aArchive, TFXModRGBAAttribute& V);
 
-inline void TFXModMapper::SetModNormalizedAge(float fNormalizedAge)
+inline void TFXModMapper::SetModNormalizedAge(float fNormalizedAge) // FUNCTION: SHH360 0x82835dd0 ?SetModNormalizedAge@TFXModMapper@@SAXM@Z
 {
 	sm_fNormalizedAge = fNormalizedAge;
 }

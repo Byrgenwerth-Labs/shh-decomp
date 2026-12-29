@@ -77,7 +77,7 @@ public:
 
 };
 
-inline TFXType TFXEventMapper::GetTemplateType()
+inline TFXType TFXEventMapper::GetTemplateType() // FUNCTION: SHH360 0x8282cc58 ?GetTemplateType@TFXEventMapper@@QAA?AW4TFXType@@XZ
 {
 	return m_aTemplateType;
 }

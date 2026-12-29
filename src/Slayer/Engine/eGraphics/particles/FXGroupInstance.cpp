@@ -1710,3 +1710,58 @@ template void TArray<TParticleGroupAssetTrack::TEntryGroup*>::Erase(TParticleGro
 // FUNCTION: SHH 0x10ff9c80 ?Clear@?$THashString@PAUTEntryGroup@TParticleGroupAssetTrack@@$0GF@@@QAEXXZ // FUNCTION: SHH360 0x8282e3f8
 // FUNCTION: SHH 0x10ff9dd0 ??1?$THashAllocator@PAUTEntryGroup@TParticleGroupAssetTrack@@@@QAE@XZ // FUNCTION: SHH360 0x8282d508
 // FUNCTION: SHH 0x10ff9e30 ?Free@?$THashAllocator@PAUTEntryGroup@TParticleGroupAssetTrack@@@@QAEPAU?$THashNode@PAUTEntryGroup@TParticleGroupAssetTrack@@@@PAU2@@Z // FUNCTION: SHH360 0x8282d618
+
+// Xbox 360 inline and compiler-generated functions.
+// FUNCTION: SHH360 0x8282cbe8 ?SetParticleGroup@TParticleSynthSlayerInterface@@SAXPAUTRndParticleGroup@@@Z
+// FUNCTION: SHH360 0x8282cc48 ?GetTemplate@TFXInstance@@QAAAAU?$TResource@UTFXTemplate@@@@XZ
+// FUNCTION: SHH360 0x8282ccc8 ??0TRefLinkBase@@QAA@ABU0@@Z
+// FUNCTION: SHH360 0x8282ccd8 ?GetRTTIName@TFXParticleInstance@@SAPBDXZ
+// FUNCTION: SHH360 0x8282cce8 ?GetDimensions@TFXParticleInstance@@QAAXAAUTVector@@AAM@Z
+// FUNCTION: SHH360 0x8282d070 ??0TEntryGroup@TParticleGroupAssetTrack@@QAA@XZ
+// FUNCTION: SHH360 0x8282d110 ?GetResourceBase@?$TResource@UTFXTemplate@@@@QAAPAUTResource_Base@@XZ
+// FUNCTION: SHH360 0x8282d118 ??0?$THashString@F$0GF@@@QAA@_NPAU?$THashAllocator@F@@@Z
+// FUNCTION: SHH360 0x8282d190 ??0?$THashString@PAUTEntryGroup@TParticleGroupAssetTrack@@$0GF@@@QAA@_NPAU?$THashAllocator@PAUTEntryGroup@TParticleGroupAssetTrack@@@@@Z
+// FUNCTION: SHH360 0x8282d2a8 ?Compare@?$THashString@F$0GF@@@QBA_NPBD0@Z
+// FUNCTION: SHH360 0x8282d3a8 ?Compare@?$THashString@PAUTEntryGroup@TParticleGroupAssetTrack@@$0GF@@@QBA_NPBD0@Z
+// FUNCTION: SHH360 0x8282d408 ??0?$THashNode@F@@QAA@XZ
+// FUNCTION: SHH360 0x8282d4f0 ??0?$THashNode@PAUTEntryGroup@TParticleGroupAssetTrack@@@@QAA@XZ
+// FUNCTION: SHH360 0x8282d6d0 ?Length@?$TArray@PAUTRndParticleGeom@@@@QBAHXZ
+// FUNCTION: SHH360 0x8282d770 ??0?$TArray@PAUTEntryGroup@TParticleGroupAssetTrack@@@@QAA@XZ
+// FUNCTION: SHH360 0x8282d7e8 ?Length@?$TArray@PAUTEntryGroup@TParticleGroupAssetTrack@@@@QBAHXZ
+// FUNCTION: SHH360 0x8282d7f0 ??1TEntryGroup@TParticleGroupAssetTrack@@QAA@XZ
+// FUNCTION: SHH360 0x8282d828 ?IsPtrType@?$type_utils@PAUTFXInstance@@@@SA_NXZ
+// FUNCTION: SHH360 0x8282d830 ?IsInGlobalHeap@?$type_utils@PAUTFXInstance@@@@SA_NPBUTFXInstance@@@Z
+// FUNCTION: SHH360 0x8282d838 ?IsPtrType@?$type_utils@PAUTEntryGroup@TParticleGroupAssetTrack@@@@SA_NXZ
+// FUNCTION: SHH360 0x8282d840 ?IsInGlobalHeap@?$type_utils@PAUTEntryGroup@TParticleGroupAssetTrack@@@@SA_NPBUTEntryGroup@TParticleGroupAssetTrack@@@Z
+// FUNCTION: SHH360 0x8282d848 ?Begin@?$TArray@PAUTRndParticleGeom@@@@QAAPAPAUTRndParticleGeom@@XZ
+// FUNCTION: SHH360 0x8282d850 ?End@?$TArray@PAUTRndParticleGeom@@@@QAAPAPAUTRndParticleGeom@@XZ
+// FUNCTION: SHH360 0x8282d890 ?Begin@?$TArray@PAUTFXInstance@@@@QAAPAPAUTFXInstance@@XZ
+// FUNCTION: SHH360 0x8282d898 ?End@?$TArray@PAUTFXInstance@@@@QAAPAPAUTFXInstance@@XZ
+// FUNCTION: SHH360 0x8282d938 ?Begin@?$TArray@PAUTEntryGroup@TParticleGroupAssetTrack@@@@QAAPAPAUTEntryGroup@TParticleGroupAssetTrack@@XZ
+// FUNCTION: SHH360 0x8282d940 ?End@?$TArray@PAUTEntryGroup@TParticleGroupAssetTrack@@@@QAAPAPAUTEntryGroup@TParticleGroupAssetTrack@@XZ
+// FUNCTION: SHH360 0x8282da90 ??$DestroyOpt@PAPAUTRndParticleGeom@@@detail@opt@@YAXPAPAUTRndParticleGeom@@0U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x8282da98 ??$UninitializedCopyOpt@PAPAUTRndParticleGeom@@PAPAU1@@detail@opt@@YAXPAPAUTRndParticleGeom@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x8282dac0 ??$MoveOpt@PAUTRndParticleGeom@@@detail@opt@@YAXPAPAUTRndParticleGeom@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x8282db08 ??$DestroyOpt@PAPAUTFXInstance@@@detail@opt@@YAXPAPAUTFXInstance@@0U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x8282db38 ??$DestroyOpt@PAPAUTEntryGroup@TParticleGroupAssetTrack@@@detail@opt@@YAXPAPAUTEntryGroup@TParticleGroupAssetTrack@@0U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x8282db40 ??$UninitializedCopyOpt@PAPAUTFXInstance@@PAPAU1@@detail@opt@@YAXPAPAUTFXInstance@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x8282db68 ??$UninitializedCopyOpt@PAPAUTEntryGroup@TParticleGroupAssetTrack@@PAPAU12@@detail@opt@@YAXPAPAUTEntryGroup@TParticleGroupAssetTrack@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x8282db90 ??$MoveOpt@PAUTFXInstance@@@detail@opt@@YAXPAPAUTFXInstance@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x8282dbb0 ??$MoveOpt@PAUTEntryGroup@TParticleGroupAssetTrack@@@detail@opt@@YAXPAPAUTEntryGroup@TParticleGroupAssetTrack@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x8282dc20 ??0TFXModMapper@@QAA@ABU0@@Z
+// FUNCTION: SHH360 0x8282dc48 ?GetRTTI@TFXParticleInstance@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x8282e200 ??_G?$THashAllocator@F@@QAAPAXI@Z
+// FUNCTION: SHH360 0x8282e278 ??_G?$THashAllocator@PAUTEntryGroup@TParticleGroupAssetTrack@@@@QAAPAXI@Z
+// FUNCTION: SHH360 0x8282e500 ??A?$TArray@PAUTFXInstance@@@@QAAAAPAUTFXInstance@@H@Z
+// FUNCTION: SHH360 0x8282e578 ??A?$TArray@PAUTEntryGroup@TParticleGroupAssetTrack@@@@QAAAAPAUTEntryGroup@TParticleGroupAssetTrack@@H@Z
+// FUNCTION: SHH360 0x8282e590 ??_GTEntryGroup@TParticleGroupAssetTrack@@QAAPAXI@Z
+// FUNCTION: SHH360 0x8282e5f0 ??$Destroy@PAPAUTRndParticleGeom@@@opt@@YAXPAPAUTRndParticleGeom@@0@Z
+// FUNCTION: SHH360 0x8282e5f8 ??$UninitializedCopy@PAPAUTRndParticleGeom@@PAPAU1@@opt@@YAXPAPAUTRndParticleGeom@@00@Z
+// FUNCTION: SHH360 0x8282e620 ??$Move@PAPAUTRndParticleGeom@@PAPAU1@@opt@@YAXPAPAUTRndParticleGeom@@00@Z
+// FUNCTION: SHH360 0x8282e640 ??$Destroy@PAPAUTFXInstance@@@opt@@YAXPAPAUTFXInstance@@0@Z
+// FUNCTION: SHH360 0x8282e648 ??$Destroy@PAPAUTEntryGroup@TParticleGroupAssetTrack@@@opt@@YAXPAPAUTEntryGroup@TParticleGroupAssetTrack@@0@Z
+// FUNCTION: SHH360 0x8282e650 ??$UninitializedCopy@PAPAUTFXInstance@@PAPAU1@@opt@@YAXPAPAUTFXInstance@@00@Z
+// FUNCTION: SHH360 0x8282e678 ??$UninitializedCopy@PAPAUTEntryGroup@TParticleGroupAssetTrack@@PAPAU12@@opt@@YAXPAPAUTEntryGroup@TParticleGroupAssetTrack@@00@Z
+// FUNCTION: SHH360 0x8282e6a0 ??$Move@PAPAUTFXInstance@@PAPAU1@@opt@@YAXPAPAUTFXInstance@@00@Z
+// FUNCTION: SHH360 0x8282e768 ??$Move@PAPAUTEntryGroup@TParticleGroupAssetTrack@@PAPAU12@@opt@@YAXPAPAUTEntryGroup@TParticleGroupAssetTrack@@00@Z
+// FUNCTION: SHH360 0x82832fb8 ?AccumulateData@?$THashString@PAUTEntryGroup@TParticleGroupAssetTrack@@$0GF@@@QBAXAAU?$TArray@PAUTEntryGroup@TParticleGroupAssetTrack@@@@@Z

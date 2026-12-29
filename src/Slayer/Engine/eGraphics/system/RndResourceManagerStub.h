@@ -9,7 +9,7 @@ struct TStreamManager;
 // Lets the renderer reach the resource manager without depending on it directly.
 struct TRndResourceManagerStub
 {
-	static void SetUseResourceManagerFlag(bool enable) // rndresourcemanagerstub.h:17
+	static void SetUseResourceManagerFlag(bool enable) // rndresourcemanagerstub.h:17 // FUNCTION: SHH360 0x829647a8 ?SetUseResourceManagerFlag@TRndResourceManagerStub@@SAX_N@Z
 	{
 		TResourceManager::s_bUseResourceManager = enable;
 	}

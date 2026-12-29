@@ -72,6 +72,10 @@ private:
 	unsigned int m_NumSplats;
 	enum { RND_TEXTUREPROCEDURE_DYNAMICWATER_MAXSPLATS = 64 };
 	Splat m_Splats[RND_TEXTUREPROCEDURE_DYNAMICWATER_MAXSPLATS];
+#ifdef _XBOX
+	unsigned int m_NumSplatsBuffered;
+	Splat m_SplatsBuffered[RND_TEXTUREPROCEDURE_DYNAMICWATER_MAXSPLATS];
+#endif
 	TRndTextureOperator_OverrideModelRenderToTexture m_projectionOperator;
 
 public:

@@ -5,7 +5,7 @@
 #include "Scene/rndLight.h"
 #include "RndVisualHint_AddLight.h"
 #include "RndVisualHint_RainSplash.h"
-#define RndThreadBufferIndex() 0
+#include "../system/rndDeviceManager.h"
 void TRndVisualHintManager::Init() // FUNCTION: SHH 0x11159f70 // FUNCTION: SHH360 0x82973d30
 {
 	for (int i = 0; i < RND_VISUALHINT_THREAD_BUFFER_COUNT; ++i)
@@ -16,31 +16,31 @@ void TRndVisualHintManager::Init() // FUNCTION: SHH 0x11159f70 // FUNCTION: SHH3
 }
 void TRndVisualHintManager::Clean() // FUNCTION: SHH 0x11159fb0 // STUB: SHH360 0x82973d58
 {
-	int threadIndex = RndThreadBufferIndex();
-	TRndVisualHintManagerLink* pLink = s_pTempLink[RndThreadBufferIndex()];
+	int threadIndex = RndThreadIndex();
+	TRndVisualHintManagerLink* pLink = s_pTempLink[RndThreadIndex()];
 	while (pLink)
 	{
 		pLink->m_pQueue->Clean();
 		pLink = pLink->m_pNext;
-
+// flags-x360: /D RND_HINT_INTERNAL
 	}
 
 
-	s_pTempLink[RndThreadBufferIndex()] = 0;
+	s_pTempLink[RndThreadIndex()] = 0;
 }
 TRndVisualHintManagerLink* TRndVisualHintManager::s_pTempLink[2];
 unsigned int TRndVisualHintManager::s_bIsValid[2];
-void TRndVisualHintManager::BeginFrame() // FUNCTION: SHH 0x11159ff0 // STUB: SHH360 0x82973e18
+void TRndVisualHintManager::BeginFrame() // FUNCTION: SHH 0x11159ff0 // FUNCTION: SHH360 0x82973e18
 {
-	++s_bIsValid[RndThreadBufferIndex()];
+	++s_bIsValid[RndThreadIndex()];
 }
 
 
-void TRndVisualHintManager::EndFrame() // FUNCTION: SHH 0x1115a010 // STUB: SHH360 0x82973e68
+void TRndVisualHintManager::EndFrame() // FUNCTION: SHH 0x1115a010 // FUNCTION: SHH360 0x82973e68
 {
-	ASSERTMSG(s_bIsValid[RndThreadBufferIndex()] > 0, "EndFrame() called without BeginFrame()!!");
+	ASSERTMSG(s_bIsValid[RndThreadIndex()] > 0, "EndFrame() called without BeginFrame()!!");
 
-	--s_bIsValid[RndThreadBufferIndex()];
+	--s_bIsValid[RndThreadIndex()];
 }
 
 
@@ -278,9 +278,9 @@ void TRndVisualHintManager::OnMapUnload() // FUNCTION: SHH 0x1115a650 // STUB: S
 
 
 
-void TRndRenderable::VisualHint_SetDebugWireFrame(bool w) // FUNCTION: SHH 0x1115a710 // STUB: SHH360 0x82974210
+void TRndRenderable::VisualHint_SetDebugWireFrame(bool w) // FUNCTION: SHH 0x1115a710 // FUNCTION: SHH360 0x82974210
 {
-	TRndVisualHintManager& hintManager = m_visualHints[RndThreadBufferIndex()];
+	TRndVisualHintManager& hintManager = m_visualHints[RndThreadIndex()];
 	TRndVisualHintP_Debug* pHint = static_cast<TRndVisualHintP_Debug*>(hintManager.GetFirstHintOfType(RND_VISUALHINT_DEBUG, RND_VISUALHINTLIFE_TEMPORARY));
 	if (!pHint)
 	{
@@ -293,9 +293,9 @@ void TRndRenderable::VisualHint_SetDebugWireFrame(bool w) // FUNCTION: SHH 0x111
 
 
 
-void TRndRenderable::VisualHint_SetDebugNoTexture(bool t) // FUNCTION: SHH 0x1115a7d0 // STUB: SHH360 0x829742e8
+void TRndRenderable::VisualHint_SetDebugNoTexture(bool t) // FUNCTION: SHH 0x1115a7d0 // FUNCTION: SHH360 0x829742e8
 {
-	TRndVisualHintManager& hintManager = m_visualHints[RndThreadBufferIndex()];
+	TRndVisualHintManager& hintManager = m_visualHints[RndThreadIndex()];
 	TRndVisualHintP_Debug* pHint = static_cast<TRndVisualHintP_Debug*>(hintManager.GetFirstHintOfType(RND_VISUALHINT_DEBUG, RND_VISUALHINTLIFE_TEMPORARY));
 	if (!pHint)
 	{
@@ -308,9 +308,9 @@ void TRndRenderable::VisualHint_SetDebugNoTexture(bool t) // FUNCTION: SHH 0x111
 
 
 
-void TRndRenderable::VisualHint_SetDebugNoLight(bool l) // FUNCTION: SHH 0x1115a890 // STUB: SHH360 0x829743c0
+void TRndRenderable::VisualHint_SetDebugNoLight(bool l) // FUNCTION: SHH 0x1115a890 // FUNCTION: SHH360 0x829743c0
 {
-	TRndVisualHintManager& hintManager = m_visualHints[RndThreadBufferIndex()];
+	TRndVisualHintManager& hintManager = m_visualHints[RndThreadIndex()];
 	TRndVisualHintP_Debug* pHint = static_cast<TRndVisualHintP_Debug*>(hintManager.GetFirstHintOfType(RND_VISUALHINT_DEBUG, RND_VISUALHINTLIFE_TEMPORARY));
 	if (!pHint)
 	{
@@ -324,7 +324,7 @@ void TRndRenderable::VisualHint_SetDebugNoLight(bool l) // FUNCTION: SHH 0x1115a
 
 
 void TRndRenderable::VisualHint_Light(const TRndLight* pLight, TRndProjectorLightShaderConstants* pProjectorConstants) // FUNCTION: SHH 0x1115a950 // STUB: SHH360 0x82974498
-{	TRndVisualHintManager& hintManager = m_visualHints[RndThreadBufferIndex()];
+{	TRndVisualHintManager& hintManager = m_visualHints[RndThreadIndex()];
 	TRndVisualHint* pHint = hintManager.GetTemporaryHintHead();
 	while (pHint)
 	{
@@ -467,3 +467,20 @@ TRndVisualHint* TRndVisualHintT_WeatherData::Duplicate()
 
 
 // FUNCTION: SHH 0x1115b500 ?Duplicate@TRndVisualHintT_WeatherData@@UAEPAUTRndVisualHint@@XZ // FUNCTION: SHH360 0x82973c50
+
+// Xbox 360 inline and compiler-generated functions.
+// FUNCTION: SHH360 0x82973858 ??0TRndVisualHintP_AddLight@@QAA@XZ
+// FUNCTION: SHH360 0x82973888 ??0TRndVisualHintT_AddLight@@QAA@PBUTRndLight@@PAUTRndTexture@@MPAUTRndColor@@M@Z
+// FUNCTION: SHH360 0x829738c0 ??1TRndVisualHintT_AddLight@@UAA@XZ
+// FUNCTION: SHH360 0x82973918 ??2TRndVisualHintT_AddLight@@SAPAXI@Z
+// FUNCTION: SHH360 0x82973980 ??0TRndVisualHintT_LightBatch@@QAA@PAUTRndLightBatch@@@Z
+// FUNCTION: SHH360 0x829739b0 ??1TRndVisualHintT_LightBatch@@UAA@XZ
+// FUNCTION: SHH360 0x829739c0 ??2TRndVisualHintT_LightBatch@@SAPAXI@Z
+// FUNCTION: SHH360 0x829739c8 ??3TRndVisualHintT_LightBatch@@SAXPAX@Z
+// FUNCTION: SHH360 0x829739f8 ??0TRndVisualHintT_Debug@@QAA@XZ
+// FUNCTION: SHH360 0x82973a40 ??1TRndVisualHintT_Debug@@UAA@XZ
+// FUNCTION: SHH360 0x82973a50 ??2TRndVisualHintT_Debug@@SAPAXI@Z
+// FUNCTION: SHH360 0x82973af8 ??0TRndVisualHintP_WeatherData@@QAA@ABUTVector@@ABUTVector2@@@Z
+// FUNCTION: SHH360 0x82973b60 ??1TRndVisualHintP_WeatherData@@UAA@XZ
+// FUNCTION: SHH360 0x82973c30 ??1TRndVisualHintT_WeatherData@@UAA@XZ
+// FUNCTION: SHH360 0x82973c40 ??2TRndVisualHintT_WeatherData@@SAPAXI@Z

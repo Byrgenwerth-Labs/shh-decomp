@@ -99,7 +99,7 @@ struct TRndCapsule
 	TVector m_previousSkinnedCenter[2];
 	TVector m_skinnedCenter[2];
 
-	bool IsAModelCapsule() const { return m_meshIndex == RND_CAPSULE_BELONGS_TO_MODEL_FLAG; }
+	bool IsAModelCapsule() const { return m_meshIndex == RND_CAPSULE_BELONGS_TO_MODEL_FLAG; } // FUNCTION: SHH360 0x82851a50 ?IsAModelCapsule@TRndCapsule@@QBA_NXZ
 };
 
 struct TRndModel : public TRndDynamicRenderable
@@ -128,7 +128,7 @@ protected:
 public:
 	const TResource<TRndTexture>& GetLightmap() const { return m_pLightmap; }
 	const char* GetName() const { return m_pName; } bool IsSkinned() const { return m_pBoneData != 0; } TRndBoneData* GetBoneData() const { return m_pBoneData; } TRndBlendShapeData* GetBlendShapeData() const { return m_pBlendShapeData; } TRndPSDData* GetPSDData() const { return m_pPSDData; } unsigned int GetNumPSDEntries() const { if (m_pPSDData) return m_pPSDData->m_numDriverBoneEntries; else return 0; } unsigned int GetNumBlendShapes() const { if (m_pBlendShapeData) return m_pBlendShapeData->m_numBlendShapes; else return 0; }
-	const TIDString& GetNameID() const { return m_name; }
+	const TIDString& GetNameID() const { return m_name; } // FUNCTION: SHH360 0x8291bb48 ?GetNameID@TRndModel@@QBAABUTIDString@@XZ
 	void SetNumMeshes(unsigned short numMeshes);
 	static TRndModel* LoadFromArchive(TArchive& archive, bool ignoreMaterials);
 	static TRndModel* LoadFromArchiveMemoryImage(TArchive& archive, bool ignoreMaterials);
@@ -175,7 +175,7 @@ public:
 	TRndGeometry* FindGeometryStaringAtIndexLocation(unsigned int indexLocation);
 	unsigned char* ConvertIndexBufferFromTriStripToTriList(unsigned char* pOriginalIndexBufferData, unsigned int numOriginalIndices, bool index16, unsigned int& convertedLength);
 	static void SkinPoint(const TRndBoneData* pBoneData, const unsigned int* pBoneIndices, const float* pSkinningWeights, const unsigned int* pSkinningIndices, unsigned int numInfluences, const TVector* pSrcPos, TVector* pOutPos);
-	void SkinCapsules(); bool HasCapsules() const { return m_pCapsules != 0; } unsigned short GetNumCapsules() const { return m_numCapsules; }
+	void SkinCapsules(); bool HasCapsules() const { return m_pCapsules != 0; } unsigned short GetNumCapsules() const { return m_numCapsules; } // FUNCTION: SHH360 0x8293fe28 ?HasCapsules@TRndModel@@QBA_NXZ
 	void RenderMeshLink(unsigned short base, unsigned short& linkTo);
 	void RenderMeshUnlink(unsigned short base, unsigned short& linkTo);
 	void RenderMeshUnlinkAll();
@@ -186,7 +186,7 @@ public:
 	void GetLocalBoundSphere(unsigned short meshIdx, TBoundSphere& sphere) const;
 	void GetLocalBoundBox(unsigned short meshIdx, TBoundBox& box) const; const TBoundSphere* GetBoundingSphere() { return &m_boundSphere[0]; } const TBoundBox* GetBoundingBox() { return &m_boundBox[0]; }
 	void GetCurrentBoundSphere(unsigned short meshIdx, TBoundSphere& sphere) const; void GetCurrentBoundBox(unsigned short meshIdx, TBoundBox& box) const;
-	bool ArePSDsEnabled() { return (m_stateFlags & 0x100000) == 0; } void ClearPSDs();
+	bool ArePSDsEnabled() { return (m_stateFlags & 0x100000) == 0; } void ClearPSDs(); // FUNCTION: SHH360 0x8286f840 ?ArePSDsEnabled@TRndModel@@QAA_NXZ
 	void ProcessPSDs();
 	bool SetMaterialVisibility(const TIDString& name, bool visible);
 	static void* Resource_Load(TArchive& archive, int archiveLength, const TFileName& filename, void* pExtendedData);

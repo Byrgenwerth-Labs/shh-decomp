@@ -40,7 +40,7 @@ public:
 	TRndWorldAgent();
 	virtual ~TRndWorldAgent();
 	virtual void Execute();
-	TRndMotionBlurAgent* GetMotionBlurAgent() { return &m_motionBlurAgent; }
+	TRndMotionBlurAgent* GetMotionBlurAgent() { return &m_motionBlurAgent; } // FUNCTION: SHH360 0x8297fcd0 ?GetMotionBlurAgent@TRndWorldAgent@@QAAPAUTRndMotionBlurAgent@@XZ
 };
 
 #endif

@@ -43,7 +43,7 @@ public:
 	TRndRenderAgent();
 	virtual ~TRndRenderAgent();
 	virtual void Execute();
-	bool DidWeRenderAnything() { return m_bRenderDataExists; }
+	bool DidWeRenderAnything() { return m_bRenderDataExists; } // FUNCTION: SHH360 0x82948698 ?DidWeRenderAnything@TRndRenderAgent@@QAA_NXZ
 	void SetRenderableInputList(const unsigned int idx, TRndSceneList* pList, const TRndMode mode, const bool bSkyBoxFudge);
 };
 

@@ -256,3 +256,6 @@ void TVelocitySpriteParticle::RenderParticles(TSimpleParticleMaterial* pMaterial
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x10fea9d0 ??_GTSimpleParticleSystem@@UAEPAXI@Z // FUNCTION: SHH360 0x8282b0b8
 
+// Xbox 360 inline and compiler-generated functions.
+// FUNCTION: SHH360 0x8282aa80 ??_GTSimpleParticleMaterial@@QAAPAXI@Z
+// FUNCTION: SHH360 0x8282ac90 ??8?$TResource@UTRndMaterial@@@@QBA_NABU0@@Z

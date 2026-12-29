@@ -159,7 +159,7 @@ struct TRndProjListGroup
 	bool Add(TRndProjectorLight* pProjector, unsigned int originalIndex, unsigned int desiredIndex);
 };
 
-inline void TRndAtlasOverlay::Clear()
+inline void TRndAtlasOverlay::Clear() // FUNCTION: SHH360 0x829489b0 ?Clear@TRndAtlasOverlay@@QAAXXZ
 {
 	for (int i = 0; i < 32; ++i)
 	{
@@ -206,7 +206,7 @@ struct TRndPersonalizedProjectorGroup
 	TRndProjectorLight* m_pSourceProjector;
 	TRndPersonalizedProjectorGroup::TCandidateLink* m_pCandidate;
 	TRndPersonalizedProjectorGroup* m_pNext;
-	void Init(TRndProjectorLight* pSourceProjector)
+	void Init(TRndProjectorLight* pSourceProjector) // FUNCTION: SHH360 0x82949098 ?Init@TRndPersonalizedProjectorGroup@@QAAXPAUTRndProjectorLight@@@Z
 	{
 		m_pSourceProjector = pSourceProjector;
 		m_pCandidate = 0;
@@ -274,7 +274,7 @@ inline TRndAtlasOverlay::TRndAtlasOverlay(unsigned int maxWidth, unsigned int ma
 	Reset(maxWidth, maxHeight, unitSize, xoffset, yoffset);
 }
 
-inline bool TRndAtlasOverlay::Reserve(const unsigned int x, const unsigned int y, const unsigned int width, const unsigned int height)
+inline bool TRndAtlasOverlay::Reserve(const unsigned int x, const unsigned int y, const unsigned int width, const unsigned int height) // FUNCTION: SHH360 0x82948b30 ?Reserve@TRndAtlasOverlay@@QAAXABU1@@Z
 {
 	unsigned int xOffset = (x - m_xOffset) >> m_texUnitsShift;
 	unsigned int yOffset = (y - m_yOffset) >> m_texUnitsShift;

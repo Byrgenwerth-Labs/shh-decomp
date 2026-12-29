@@ -56,7 +56,7 @@ private:
 	TRndLink** m_ppTail;
 public:
 	bool IsEmpty();
-	void Clear() { m_pHead = 0; m_ppTail = &m_pHead; }
+	void Clear() { m_pHead = 0; m_ppTail = &m_pHead; } // FUNCTION: SHH360 0x8291e308 ?Clear@TRndLinkManager@@QAAXXZ
 	TRndLinkManager() { m_pHead = 0; m_ppTail = &m_pHead; }
 	void AddLink(TRndLink* link);
 	void CreateAndAddLink(const void*);
@@ -66,10 +66,10 @@ public:
 	TRndLink** GetTailRef();
 	void RestoreTail(TRndLink**);
 	void AppendList(TRndLinkManager&);
-	TRndLink* BeginIterator() { s_pLink = m_pHead; s_ppLink = &m_pHead; s_ppNextLink = s_pLink ? &s_pLink->m_pNext : s_ppLink; return s_pLink; }
-	void EndIterator() { m_ppTail = s_pLink ? m_ppTail : s_ppLink; }
+	TRndLink* BeginIterator() { s_pLink = m_pHead; s_ppLink = &m_pHead; s_ppNextLink = s_pLink ? &s_pLink->m_pNext : s_ppLink; return s_pLink; } // FUNCTION: SHH360 0x82934310 ?BeginIterator@TRndLinkManager@@QAAPAUTRndLink@@XZ
+	void EndIterator() { m_ppTail = s_pLink ? m_ppTail : s_ppLink; } // FUNCTION: SHH360 0x82934340 ?EndIterator@TRndLinkManager@@QAAXXZ
 	TRndLink* GetElement();
-	TRndLink* NextElement() { s_ppLink = s_ppNextLink; s_pLink = *s_ppLink; s_ppNextLink = s_pLink ? &s_pLink->m_pNext : 0; return s_pLink; }
+	TRndLink* NextElement() { s_ppLink = s_ppNextLink; s_pLink = *s_ppLink; s_ppNextLink = s_pLink ? &s_pLink->m_pNext : 0; return s_pLink; } // FUNCTION: SHH360 0x82934370 ?NextElement@TRndLinkManager@@QAAPAUTRndLink@@XZ
 	void DeleteElement();
 	TRndLinkManager& operator=(TRndLinkManager&);
 	TRndLinkManager& operator+=(TRndLinkManager&);
@@ -104,7 +104,7 @@ public:
 	bool IsEmpty();
 	void Clear(); // rndscene.cpp:91
 	TRndSceneLinkManager() { m_pHead = 0; m_ppTail = &m_pHead; } // rndscene.h:171
-	void AddLink(TRndSceneLink* link)
+	void AddLink(TRndSceneLink* link) // FUNCTION: SHH360 0x8291bb70 ?AddLink@TRndSceneLinkManager@@QAAXPAUTRndSceneLink@@@Z
 	{
 		link->m_pNext = *m_ppTail;
 		*m_ppTail = link;
@@ -113,30 +113,30 @@ public:
 	void CreateAndAddLink(const void* pData, const TRndSceneLinkType); // rndscene.cpp:321
 	TRndSceneLink* RemoveLink(void* pData); // rndscene.cpp:413
 	TRndSceneLink* RemoveLink(TRndSceneLink* pDeleteLink); // rndscene.cpp:381
-	TRndSceneLink* GetHead() { return m_pHead; } // rndscene.h:185
+	TRndSceneLink* GetHead() { return m_pHead; } // rndscene.h:185 // FUNCTION: SHH360 0x8290b090 ?GetHead@TRndSceneLinkManager@@QAAPAUTRndSceneLink@@XZ
 	TRndSceneLink** GetTailRef() { return m_ppTail; }
 	void RestoreTail(TRndSceneLink**);
 	void AppendList(TRndSceneLinkManager& other) { if (other.m_pHead) { *m_ppTail = other.m_pHead; m_ppTail = other.m_ppTail; } } // rndscene.h:188
-	TRndSceneLink* BeginIterator()
+	TRndSceneLink* BeginIterator() // FUNCTION: SHH360 0x8291bba0 ?BeginIterator@TRndSceneLinkManager@@QAAPAUTRndSceneLink@@XZ
 	{
 		s_pLink = m_pHead;
 		s_ppLink = &m_pHead;
 		s_ppNextLink = s_pLink ? &s_pLink->m_pNext : s_ppLink;
 		return s_pLink;
 	}
-	void EndIterator()
+	void EndIterator() // FUNCTION: SHH360 0x8291bbd0 ?EndIterator@TRndSceneLinkManager@@QAAXXZ
 	{
 		m_ppTail = s_pLink ? m_ppTail : s_ppLink;
 	}
 	TRndSceneLink* GetElement();
-	TRndSceneLink* NextElement()
+	TRndSceneLink* NextElement() // FUNCTION: SHH360 0x8291bc00 ?NextElement@TRndSceneLinkManager@@QAAPAUTRndSceneLink@@XZ
 	{
 		s_ppLink = s_ppNextLink;
 		s_pLink = *s_ppLink;
 		s_ppNextLink = s_pLink ? &s_pLink->m_pNext : 0;
 		return s_pLink;
 	}
-	void DeleteElement()
+	void DeleteElement() // FUNCTION: SHH360 0x8291bc38 ?DeleteElement@TRndSceneLinkManager@@QAAXXZ
 	{
 		*s_ppLink = s_pLink->m_pNext;
 		s_ppNextLink = s_ppLink;
@@ -184,9 +184,9 @@ private:
 	TRndSceneLinkPair** m_ppTail;
 public:
 	bool IsEmpty();
-	void Clear() { m_pHead = 0; m_ppTail = &m_pHead; }
+	void Clear() { m_pHead = 0; m_ppTail = &m_pHead; } // FUNCTION: SHH360 0x829343a8 ?Clear@TRndSceneLinkPairManager@@QAAXXZ
 	TRndSceneLinkPairManager() { Clear(); }
-	void AddLink(TRndSceneLinkPair* link)
+	void AddLink(TRndSceneLinkPair* link) // FUNCTION: SHH360 0x8291bcb0 ?AddLink@TRndSceneLinkPairManager@@QAAXPAUTRndSceneLinkPair@@@Z
 	{
 		link->m_ppThis = m_ppTail;
 		*m_ppTail = link;
@@ -194,7 +194,7 @@ public:
 	}
 	void CreateAndAddLink(const void* pData1, const void* pData2, TRndSceneLinkType type);
 	void RemoveLink(TRndSceneLinkPair* link);
-	TRndSceneLinkPair* GetHead() { return m_pHead; }
+	TRndSceneLinkPair* GetHead() { return m_pHead; } // FUNCTION: SHH360 0x829343e0 ?GetHead@TRndSceneLinkPairManager@@QAAPAUTRndSceneLinkPair@@XZ
 	TRndSceneLinkPairManager& operator=(TRndSceneLinkPairManager& other);
 	TRndSceneLinkPairManager& operator+=(TRndSceneLinkPairManager& other);
 };
@@ -226,9 +226,9 @@ public:
 	void AddCamera(const TRndCamera* pCamera); // rndscene.cpp:100
 	bool AddRenderable(TRndRenderable* pRenderable, unsigned int addPerFrame); // rndscene.cpp:173
 	void AddLight(const void* pLight, TRndSceneLinkType type) { m_lightList.CreateAndAddLink(pLight, type); } // rndscene.h:346
-	void AddReflectionPlane(const void* pReflectionPlane, TRndSceneLinkType type) { m_reflectionPlaneList.CreateAndAddLink(pReflectionPlane, type); } // rndscene.h:347
+	void AddReflectionPlane(const void* pReflectionPlane, TRndSceneLinkType type) { m_reflectionPlaneList.CreateAndAddLink(pReflectionPlane, type); } // rndscene.h:347 // FUNCTION: SHH360 0x8292dab8 ?AddReflectionPlane@TRndSceneList@@QAAXPBXW4TRndSceneLinkType@@@Z
 	bool AddPersistentLight(const void* pLight); // rndscene.cpp:144
-	void AddMaterial(TRndMaterial* pMaterial) { m_renderableList.CreateAndAddLink(pMaterial, RND_SCENELINK_MATERIAL); } // rndscene.h:349
+	void AddMaterial(TRndMaterial* pMaterial) { m_renderableList.CreateAndAddLink(pMaterial, RND_SCENELINK_MATERIAL); } // rndscene.h:349 // FUNCTION: SHH360 0x829564d0 ?AddMaterial@TRndSceneList@@QAAXPAUTRndMaterial@@@Z
 	void AddConditionalNode(unsigned int nodeID, bool bSurvey, bool bBegin, TRndSceneLink* pOccludedLink); // rndscene.cpp:224
 public:
 	void Clear(); // rndscene.cpp:81
@@ -320,12 +320,12 @@ public:
 	static unsigned short GetLoadingScreenListID() { return m_loadingScreenId; } // rndscene.h:529
 }; // sizeof 0x1
 
-inline unsigned short TRndScene::GetNumActiveLists()
+inline unsigned short TRndScene::GetNumActiveLists() // FUNCTION: SHH360 0x8280a5a8 ?GetNumActiveLists@TRndScene@@SAGXZ
 {
 	return m_numActiveLists;
 }
 
-inline void TRndSceneLinkPairManager::RemoveLink(TRndSceneLinkPair* link)
+inline void TRndSceneLinkPairManager::RemoveLink(TRndSceneLinkPair* link) // FUNCTION: SHH360 0x829343b8 ?RemoveLink@TRndSceneLinkPairManager@@QAAXPAUTRndSceneLinkPair@@@Z
 {
 	TRndSceneLinkPair* pNextLink = link->m_pNext;
 	TRndSceneLinkPair** ppLink = link->m_ppThis;
@@ -469,7 +469,7 @@ inline TRndSceneList* TRndScene::GetSceneList(unsigned int group) // FUNCTION: S
 	return pList;
 }
 
-inline TRndAgent* TRndScene::GetAgent(unsigned int group)
+inline TRndAgent* TRndScene::GetAgent(unsigned int group) // FUNCTION: SHH360 0x8297fc60 ?GetAgent@TRndScene@@SAPAUTRndAgent@@I@Z
 {
 	ASSERT(group<RND_SCENE_MAX_LISTS);
 	return m_agentInput[group].m_pAgent;

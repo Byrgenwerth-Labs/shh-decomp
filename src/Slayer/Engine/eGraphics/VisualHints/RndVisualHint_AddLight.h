@@ -23,7 +23,7 @@ struct TRndLightBatch
 	unsigned short m_numPerPixelsUncapped;
 	TRndProjectorLightShaderConstants* m_pProjectorLights[5];
 	TRndPixelLight* m_pPerPixelLights[5];
-	void ClearBatch()
+	void ClearBatch() // FUNCTION: SHH360 0x829563b0 ?ClearBatch@TRndLightBatch@@QAAXXZ
 	{
 		m_projectorKey = 0;
 		m_perPixelKey = 0;
@@ -50,11 +50,11 @@ public:
 	TRndVisualHintP_AddLight() { m_lifespan = RND_VISUALHINTLIFE_PERSISTENT; }
 	TRndVisualHintP_AddLight(const TRndLight* pLight, TRndTexture* pRadianceTexture, float beautyStrength, unsigned int numAmbient);
 	virtual ~TRndVisualHintP_AddLight();
-	const TRndLight* GetLight() { return m_pLight; }
-	TRndColor* GetAmbient() { return m_pAmbient; }
-	TRndTexture* GetRadianceTexture() { return m_pRadianceTexture; }
-	float GetBeautyStrength() { return m_beautyStrength; }
-	float GetSunStrength() { return m_sunStrength; } void SetSunStrength(float sunStrength) { m_sunStrength = sunStrength; }
+	const TRndLight* GetLight() { return m_pLight; } // FUNCTION: SHH360 0x82942e10 ?GetLight@TRndVisualHintP_AddLight@@QAAPBUTRndLight@@XZ
+	TRndColor* GetAmbient() { return m_pAmbient; } // FUNCTION: SHH360 0x82898560 ?GetAmbient@TRndVisualHintP_AddLight@@QAAPAUTRndColor@@XZ
+	TRndTexture* GetRadianceTexture() { return m_pRadianceTexture; } // FUNCTION: SHH360 0x82973878 ?GetRadianceTexture@TRndVisualHintP_AddLight@@QAAPAUTRndTexture@@XZ
+	float GetBeautyStrength() { return m_beautyStrength; } // FUNCTION: SHH360 0x82973880 ?GetBeautyStrength@TRndVisualHintP_AddLight@@QAAMXZ
+	float GetSunStrength() { return m_sunStrength; } void SetSunStrength(float sunStrength) { m_sunStrength = sunStrength; } // FUNCTION: SHH360 0x829563a8 ?GetSunStrength@TRndVisualHintP_AddLight@@QAAMXZ
 };
 
 struct TRndVisualHintT_AddLight : public TRndVisualHintP_AddLight

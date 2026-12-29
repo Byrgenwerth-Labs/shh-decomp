@@ -1011,3 +1011,6 @@ void TRndWeatherParticleFog::RenderParticleFogToOffscreenBuffer(TRndCamera* pCam
 
 
 // FUNCTION: SHH 0x111826d0 ?OnMapLoad@TRndWeatherParticleSys@@UAEXXZ // FUNCTION: SHH360 0x8299bb00
+
+// Xbox 360 inline and compiler-generated functions.
+// FUNCTION: SHH360 0x8299ba38 ??0TConeParams@TRndWeatherParticleFog@@QAA@XZ

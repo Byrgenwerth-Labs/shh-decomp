@@ -744,3 +744,8 @@ void TRndDebug::DrawDebugKeys() // FUNCTION: SHH 0x1102c150 // STUB: SHH360 0x82
 
 	TRndFont::PopFont();
 }
+
+// Xbox 360 inline and compiler-generated functions.
+// FUNCTION: SHH360 0x8284e578 ??$MathMax@HM@@YAHHM@Z
+// FUNCTION: SHH360 0x8284e5b0 ??$MathMin@HM@@YAHHM@Z
+// FUNCTION: SHH360 0x8284e980 ??$MathRange@HMM@@YAHHMM@Z

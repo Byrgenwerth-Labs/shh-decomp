@@ -830,7 +830,7 @@ void TRndSortingAgent::AddPreviousBatchToRenderList() // FUNCTION: SHH 0x11139fa
 }
 
 
-inline void TRndConcatBatch::AddMaterialAndGeometry(TRndMaterial* pMaterial, TRndRenderable* pRenderable, TRndGeometry* pGeometry) // FUNCTION: SHH 0x1113f360 // STUB: SHH360 0x829570c8
+inline void TRndConcatBatch::AddMaterialAndGeometry(TRndMaterial* pMaterial, TRndRenderable* pRenderable, TRndGeometry* pGeometry) // FUNCTION: SHH 0x1113f360 // FUNCTION: SHH360 0x829570c8
 {
 	TRndGeometryBatch** ppBatch = pGeometry->m_primitiveType == D3DPT_TRIANGLELIST ? &m_pTriListGeomBatch : &m_pTriStrippedGeomBatch;
 	TRndGeometryBatch* pBatch = *ppBatch;
@@ -2087,5 +2087,16 @@ void TRndLightBatchMeshAssociation::AddRenderable(TRndSceneList* pRenderList, TR
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x1113e740 ??_ETRndSortingAgent@@UAEPAXI@Z // FUNCTION: SHH360 0x829574f0
 
-
-
+// Xbox 360 inline and compiler-generated functions.
+// FUNCTION: SHH360 0x829563d8 ??8TRndSMData@@QBA_NABU0@@Z
+// FUNCTION: SHH360 0x82956470 ?IsLightReceiver@TRndImmGeometry@@QAA_NXZ
+// FUNCTION: SHH360 0x82956508 ??YTRndSortNodeBias@@QAAXE@Z
+// FUNCTION: SHH360 0x82956538 ??0TRndConcatBatch@@QAA@XZ
+// FUNCTION: SHH360 0x82956550 ?ClearRenderablesList@TRndRenderableBatchPass@TRndLightBatchMeshAssociation@@QAAXXZ
+// FUNCTION: SHH360 0x82956778 ?AppendGeometry@TRndConcatenatedGeometry@@QAAXPAUTRndGeometry@@@Z
+// FUNCTION: SHH360 0x829567b0 ??2TRndConcatenatedGeometry@@SAPAXI@Z
+// FUNCTION: SHH360 0x82956900 ?Clear@TRndSortNodeShader@@QAAXXZ
+// FUNCTION: SHH360 0x82956910 ??0TRndSortNodeShader@@QAA@XZ
+// FUNCTION: SHH360 0x82956920 ?Init@TRndSortBand@@QAAXI@Z
+// FUNCTION: SHH360 0x829570b8 ??0TTmpBatchStuff@?1??AddPreviousBatchToRenderList@TRndSortingAgent@@AAAXXZ@QAA@PAUTRndGeometryBatch@TRndConcatBatch@@HH@Z
+// FUNCTION: SHH360 0x82957158 ?Init@TBoneSortGroup@?1??ProcessSkinnedModel@TRndSortingAgent@@AAAXPAUTRndModel@@PAUTRndSceneList@@1PAUTRndLight@@ABUTMatrix4@@IMI@Z@QAAXXZ

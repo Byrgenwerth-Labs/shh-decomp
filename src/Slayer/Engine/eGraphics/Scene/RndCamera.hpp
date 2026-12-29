@@ -47,7 +47,7 @@ struct TRndCameraVFX
 {
 	TRndVFXLink* m_pVFX;
 	TRndVFXLink** m_ppVFX;
-	void Reset()
+	void Reset() // FUNCTION: SHH360 0x8290ba98 ?Reset@TRndCameraVFX@@QAAXXZ
 	{
 		m_pVFX = 0;
 		m_ppVFX = &m_pVFX;
@@ -56,7 +56,7 @@ struct TRndCameraVFX
 	void AddVisualFX(TRndVFX* pFX);
 };
 
-inline TRndConvexHull& TRndCameraBase::GetFrustumHull(const bool forceUpdate)
+inline TRndConvexHull& TRndCameraBase::GetFrustumHull(const bool forceUpdate) // FUNCTION: SHH360 0x8284e4d0 ?GetFrustumHull@TRndCameraBase@@QAAAAUTRndConvexHull@@_N@Z
 {
 	if (m_bIsDirty || forceUpdate)
 		Update();
@@ -104,8 +104,8 @@ public:
 	TColor m_clearColour;
 	void ActivateVisualFX(const eFXPassType);
 	void Activate();
-	void ClearProjMatrix() { m_usageFlags &= ~0x10; m_bIsDirty = true; }
-	void SetProjMatrix(const TMatrix4x4& projMatrix) { m_projMatrix = projMatrix; m_usageFlags |= 0x10; }
+	void ClearProjMatrix() { m_usageFlags &= ~0x10; m_bIsDirty = true; } // FUNCTION: SHH360 0x82948220 ?ClearProjMatrix@TRndCamera@@QAAXXZ
+	void SetProjMatrix(const TMatrix4x4& projMatrix) { m_projMatrix = projMatrix; m_usageFlags |= 0x10; } // FUNCTION: SHH360 0x82948238 ?SetProjMatrix@TRndCamera@@QAAXABUTMatrix4x4@@@Z
 	virtual void SyncFromRenderer();
 	virtual void SyncToRenderer(TRndCameraBase* pOriginalBase);
 	TRndCamera* CloneAndSynchronize();
@@ -119,7 +119,7 @@ public:
 	void DebugControl();
 	void SetCamUsage(unsigned short camUsageFlags);
 	void SetDepthBias(const float bias) { m_depthBias = bias; }
-	void SetSlopeBias(const float bias) { m_slopeBias = bias; }
+	void SetSlopeBias(const float bias) { m_slopeBias = bias; } // FUNCTION: SHH360 0x82948270 ?SetSlopeBias@TRndCamera@@QAAXM@Z
 	void SetViewport(const TRectangle& dimensions);
 	void SetViewport(const int vx, const int vy, const int vwidth, const int vheight) { SetViewport(TRectangle((float)vx, (float)vy, (float)vwidth, (float)vheight)); }
 	void SetDepthRange(const float minz, const float maxz);
@@ -129,20 +129,20 @@ public:
 	void AddVisualFX(TRndVFX* pFX, const eFXPassType);
 	TRndVFX* GetVisualFX(TRndVFXType vfxType, const eFXPassType);
 	void RemoveVisualFX(const TRndVFX* pFX);
-	void SetRenderTarget(TRndTexture* pSurface) { m_pRenderBuffer = pSurface; }
+	void SetRenderTarget(TRndTexture* pSurface) { m_pRenderBuffer = pSurface; } // FUNCTION: SHH360 0x8288def0 ?SetRenderTarget@TRndCamera@@QAAXPAUTRndTexture@@@Z
 	void BuildFrustumBox(const float nearPlane, const float farPlane, TVector* pBox);
 	void BuildFrustumBox(TVector*);
-	TVector* GetFrustumBox() { if (m_bIsDirty) Update(); return m_frustumPoints; }
+	TVector* GetFrustumBox() { if (m_bIsDirty) Update(); return m_frustumPoints; } // FUNCTION: SHH360 0x8284e488 ?GetFrustumBox@TRndCamera@@QAAPAUTVector@@XZ
 	const TMatrix4x4& GetProjMatrix();
 	const TMatrix4x4& GetViewProjMatrix();
 	const TMatrix4x4& GetTransViewProjMatrix();
 	const TMatrix4x4& GetShaderTextureMatrix();
-	bool GetViewport(TRectangle& vp) { if (!(m_dependencyFlags & 2)) return false; vp = m_viewport; return true; }
-	TRndTexture* GetRenderTarget() { return m_pRenderBuffer; }
-	float GetDepthBias() const { return m_depthBias; }
-	float GetSlopeBias() const { return m_slopeBias; }
+	bool GetViewport(TRectangle& vp) { if (!(m_dependencyFlags & 2)) return false; vp = m_viewport; return true; } // FUNCTION: SHH360 0x828f0780 ?GetViewport@TRndCamera@@QAA_NAAUTRectangle@@@Z
+	TRndTexture* GetRenderTarget() { return m_pRenderBuffer; } // FUNCTION: SHH360 0x82877180 ?GetRenderTarget@TRndCamera@@QAAPAUTRndTexture@@XZ
+	float GetDepthBias() const { return m_depthBias; } // FUNCTION: SHH360 0x8290baf0 ?GetDepthBias@TRndCamera@@QBAMXZ
+	float GetSlopeBias() const { return m_slopeBias; } // FUNCTION: SHH360 0x82961888 ?GetSlopeBias@TRndCamera@@QBAMXZ
 	void GetViewportDepthScaleAndOffset(float&, float&);
-	const TColor& GetClearColor() { return m_clearColour; }
+	const TColor& GetClearColor() { return m_clearColour; } // FUNCTION: SHH360 0x82944a28 ?GetClearColor@TRndCamera@@QAAABUTColor@@XZ
 	bool ProjectAndClip(float&, TRectangle&, const TArray<TVector>&, TRectangle&, const bool);
 	bool ProjectWorld2Screen(TVector2& screenPoint, const TVector& worldPoint, const bool ignoreFrustrum);
 	void ProjectScreen2World(TVector& worldPoint, const TVector2& screenPoint, const bool clipNearDepth, const float depth);
@@ -178,7 +178,7 @@ inline const TMatrix4& TRndCameraBase::GetMatrix() const
 	return m_matrix;
 }
 
-inline const TMatrix4& TRndCameraBase::GetViewMatrix()
+inline const TMatrix4& TRndCameraBase::GetViewMatrix() // FUNCTION: SHH360 0x82912480 ?GetViewMatrix@TRndCameraBase@@QAAABUTMatrix4@@XZ
 {
 	if (m_bIsDirty)
 	{
@@ -187,7 +187,7 @@ inline const TMatrix4& TRndCameraBase::GetViewMatrix()
 	return m_viewMatrix;
 }
 
-inline const TMatrix4x4& TRndCamera::GetProjMatrix()
+inline const TMatrix4x4& TRndCamera::GetProjMatrix() // FUNCTION: SHH360 0x8292da70 ?GetProjMatrix@TRndCamera@@QAAABUTMatrix4x4@@XZ
 {
 	if (m_bIsDirty)
 	{
@@ -211,7 +211,7 @@ inline void TRndCamera::AddVisualFX(TRndVFX* pFX, const eFXPassType fxPass)
 	m_vfx[fxPass].AddVisualFX(pFX);
 }
 
-inline const TMatrix4x4& TRndCamera::GetViewProjMatrix()
+inline const TMatrix4x4& TRndCamera::GetViewProjMatrix() // FUNCTION: SHH360 0x82948278 ?GetViewProjMatrix@TRndCamera@@QAAABUTMatrix4x4@@XZ
 {
 	if (m_bIsDirty)
 		Update();

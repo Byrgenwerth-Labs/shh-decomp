@@ -70,7 +70,7 @@ public:
 	void Enable(bool enable) { m_enable = enable; }
 	void TurnOff();
 	void SetForce(bool force) { m_force = force; }
-	bool IsEnabled() { return m_enable; }
+	bool IsEnabled() { return m_enable; } // FUNCTION: SHH360 0x8299ad48 ?IsEnabled@TRndWeatherSnow@@QAA_NXZ
 	void Release();
 	virtual void OnMapUnload();
 	virtual void OnMapLoad();

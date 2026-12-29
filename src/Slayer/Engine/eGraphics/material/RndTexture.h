@@ -16,6 +16,13 @@ enum
 	RND_TEXTUREUSAGE_TEXTURE = 0x1,
 	RND_TEXTUREUSAGE_RENDERTARGET = 0x2, RND_TEXTUREUSAGE_COLORBUFFER = 0x2,
 	RND_TEXTUREUSAGE_DEPTHBUFFER = 0x4, RND_TEXTUREUSAGE_NORELEASEONDEACTIVATE = 0x8,
+#ifdef _XBOX
+	RND_TEXTUREUSAGE_RENDERTARGET_CACHED = 0x100, RND_TEXTUREUSAGE_DISABLEAUTOFLUSH = 0x1000,
+	RND_TEXTUREUSAGE_CANRESOLVE = 0x20000,
+	RND_TEXTUREUSAGE_RENDERTARGET_BOUND = 0x80, RND_TEXTUREUSAGE_READWRITE_MEMORY = 0x10000,
+	RND_TEXTUREUSAGE_JUSTALLOCATEHEADER = 0x2000, RND_TEXTUREUSAGE_WRITECOMBINED_MEMORY = 0x8000,
+	RND_TEXTUREUSAGE_DEPTHTEXTURECONTAINER = 0x200000, RND_TEXTUREUSAGE_MULTISAMPLE_2 = 0x800000,
+#endif
 	RND_TEXTUREUSAGE_DISCARD = 0x200, RND_TEXTUREUSAGE_ASSIGNEDTOATLAS = 0x800, RND_TEXTUREUSAGE_DISABLETILING = 0x1000000, RND_TEXTUREUSAGE_ALLOC_TEMPORARY = 0x2000000,
 	RND_TEXTUREUSAGE_DATABLOCKEXTERNALLYALLOCATED = 0x04000000
 };
@@ -45,7 +52,7 @@ enum TImageCompressionType
 struct TRndTexture
 {
 	static TResource<TRndTexture> CreateFromAsset(const char* assetName); // rndtexture.cpp:319
-	void SetAutoplay(bool bAuto) { m_bAutoplayAnimation = bAuto; }
+	void SetAutoplay(bool bAuto) { m_bAutoplayAnimation = bAuto; } // FUNCTION: SHH360 0x8289c620 ?SetAutoplay@TRndTexture@@QAAX_N@Z
 	void SetFrame(unsigned int frame) { m_bAutoplayAnimation = false; m_prevFrame = m_curFrame; m_curFrame = frame; }
 	void CalculateCurrentFrame();
 	TRndTexture();
@@ -56,6 +63,9 @@ struct TRndTexture
 	unsigned short NumFrames() const { return m_numFrames; } unsigned int GetFPS() const { return m_fps; }
 	void Allocate(const char* name, unsigned short width, unsigned short height, unsigned short depth,
 		TImageDimensionType dimType, TRndPixelFormat pixelFormat, unsigned int usageFlags, unsigned short mipLevels);
+#ifdef _XBOX
+	void AllocateResources(unsigned int& currentColOffset, unsigned int& currentZOffset);
+#endif
 	void Deallocate();
 	void BindDepth(TRndTexture* pDepth); void ReAllocate(unsigned short width, unsigned short height);
 	bool LoadFromArchive(TArchiveReadFile& archive);
@@ -71,11 +81,11 @@ struct TRndTexture
 	void SetDiscardFlag();
 	TRndPixelFormat PixelFormat() const;
 	void RawCopyToBuffer(unsigned int* destBuffer);
-	unsigned short MipCount() const { return m_numMipmaps; }
+	unsigned short MipCount() const { return m_numMipmaps; } // FUNCTION: SHH360 0x8287f6b8 ?MipCount@TRndTexture@@QBAGXZ
 	// These accessor names are inferred from the texture fields and their use in the depth pass.
 	TRndTexture* GetSharedDepthTexture() const { return m_pSharedDepth; }
 	unsigned int GetUsageFlags() const { return m_flags; }
-	TImageCompressionType GetCompressionType() { return m_compressionType; }
+	TImageCompressionType GetCompressionType() { return m_compressionType; } // FUNCTION: SHH360 0x8287f6b0 ?GetCompressionType@TRndTexture@@QAA?AW4TImageCompressionType@@XZ
 	void CopyBuffer(TRndTexture* pBuffer, TRectangle* pSrcArea, TRectangle* pDestArea);
 	void SetAutoFlush(const bool isEnabled);
 	static void CreateVolumeFromAssets(TArray<TString>& fileNames, TRndTexture* pVolumeTexture);
@@ -115,7 +125,7 @@ private:
 	void* m_pFileMemoryBlock;
 };
 
-inline TRndPixelFormat TRndTexture::PixelFormat() const
+inline TRndPixelFormat TRndTexture::PixelFormat() const // FUNCTION: SHH360 0x82969608 ?PixelFormat@TRndTexture@@QBA?AW4TRndPixelFormat@@XZ
 {
 	return m_pixelFormat;
 }
@@ -125,7 +135,7 @@ inline void TRndTexture::SetDiscardFlag()
 	m_flags |= RND_TEXTUREUSAGE_DISCARD;
 }
 
-inline void TRndTexture::SetAutoFlush(const bool isEnabled)
+inline void TRndTexture::SetAutoFlush(const bool isEnabled) // FUNCTION: SHH360 0x829481d8 ?SetAutoFlush@TRndTexture@@QAAX_N@Z
 {
 	enum { DISABLE_AUTO_FLUSH = 0x1000 };
 	if (isEnabled)

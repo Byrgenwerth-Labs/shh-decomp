@@ -62,7 +62,7 @@ private:
 	float m_OctaveBlendWeightsPhase;
 };
 
-inline bool TRndWeatherFog::GetEnabled() const
+inline bool TRndWeatherFog::GetEnabled() const // FUNCTION: SHH360 0x82960460 ?GetEnabled@TRndWeatherFog@@QBA_NXZ
 {
 	return m_Enabled;
 }

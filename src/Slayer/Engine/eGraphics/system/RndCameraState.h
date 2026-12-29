@@ -67,7 +67,7 @@ public:
 	static void SetViewport(const TRectangle& vp, const bool bIsScissored, const float minz, const float maxz);
 	static void SetRenderTarget(const TRndFrameBuffer& newFrameBuffer, const bool bSetViewport);
 	static void SetDepthMinMax(const float minz, const float maxz);
-	static const TMatrix4& GetCameraMatrix() { return s_cameraMtx; }
+	static const TMatrix4& GetCameraMatrix() { return s_cameraMtx; } // FUNCTION: SHH360 0x82877508 ?GetCameraMatrix@TRndCameraState@@SAABUTMatrix4@@XZ
 	static const TMatrix4& GetViewMatrix() { return s_viewMtx; }
 	static const TMatrix4& GetInvWorldViewMatrix();
 	static const TMatrix4& GetWorldViewMatrix();
@@ -80,17 +80,17 @@ public:
 	static const TMatrix4x4& GetProjectionMatrix() { return s_baseProjMtx; }
 	static const TMatrix4x4& GetScreenMatrix();
 	static const TMatrix4x4& GetScreenViewportMatrix();
-	static const TRectangle& GetViewport() { return s_viewport; }
+	static const TRectangle& GetViewport() { return s_viewport; } // FUNCTION: SHH360 0x82947720 ?GetViewport@TRndCameraState@@SAABUTRectangle@@XZ
 	static const TRectangle& GetHardwareViewport();
 	static const TVector4& GetViewportConstants() { return s_vpMtxConstants; }
-	static const TMatrix4x4& GetShaderCameraMatrix() { if (s_mtxDirty) Update(); return s_shaderCameraMtx; }
-	static const TMatrix4x4& GetShaderViewMatrix() { if (s_mtxDirty) Update(); return s_shaderViewMtx; }
+	static const TMatrix4x4& GetShaderCameraMatrix() { if (s_mtxDirty) Update(); return s_shaderCameraMtx; } // FUNCTION: SHH360 0x828eca10 ?GetShaderCameraMatrix@TRndCameraState@@SAABUTMatrix4x4@@XZ
+	static const TMatrix4x4& GetShaderViewMatrix() { if (s_mtxDirty) Update(); return s_shaderViewMtx; } // FUNCTION: SHH360 0x828b4fa0 ?GetShaderViewMatrix@TRndCameraState@@SAABUTMatrix4x4@@XZ
 	static const TMatrix4x4& GetShaderViewProjMatrix();
-	static const TMatrix4x4& GetShaderInvWorldViewMatrix() { if (s_mtxDirty) Update(); return s_shaderInvWorldViewMtx; }
-	static const TMatrix4x4& GetShaderWorldViewMatrix() { if (s_mtxDirty) Update(); return s_shaderWorldViewMtx; }
-	static const TMatrix4x4& GetShaderScreenMatrix() { if (s_mtxDirty) Update(); return s_shaderWorldViewProjMtx; }
+	static const TMatrix4x4& GetShaderInvWorldViewMatrix() { if (s_mtxDirty) Update(); return s_shaderInvWorldViewMtx; } // FUNCTION: SHH360 0x828ecab8 ?GetShaderInvWorldViewMatrix@TRndCameraState@@SAABUTMatrix4x4@@XZ
+	static const TMatrix4x4& GetShaderWorldViewMatrix() { if (s_mtxDirty) Update(); return s_shaderWorldViewMtx; } // FUNCTION: SHH360 0x828eca80 ?GetShaderWorldViewMatrix@TRndCameraState@@SAABUTMatrix4x4@@XZ
+	static const TMatrix4x4& GetShaderScreenMatrix() { if (s_mtxDirty) Update(); return s_shaderWorldViewProjMtx; } // FUNCTION: SHH360 0x82877518 ?GetShaderScreenMatrix@TRndCameraState@@SAABUTMatrix4x4@@XZ
 	static const TMatrix4x4& GetShaderScreenViewportMatrix() { if (s_mtxDirty) Update(); return s_shaderViewProjMatrixWithViewport; }
-	static const TMatrix4x4& GetShaderProjMatrix() { if (s_mtxDirty) Update(); return s_shaderProjMtx; }
+	static const TMatrix4x4& GetShaderProjMatrix() { if (s_mtxDirty) Update(); return s_shaderProjMtx; } // FUNCTION: SHH360 0x828eca48 ?GetShaderProjMatrix@TRndCameraState@@SAABUTMatrix4x4@@XZ
 	static const TRndTexture* GetRenderTarget(const int);
 	static const TRndTexture* GetDepthTarget();
 	static void GetDepthCoefficients(float& zMul, float& zAdd, float& minz, float& maxz);
@@ -100,7 +100,7 @@ public:
 	static void Init();
 	static void Clean();
 	static void ShutDown();
-	static TRndCameraBase* GetCurrentBase() { return s_pCurrentCamera; }
+	static TRndCameraBase* GetCurrentBase() { return s_pCurrentCamera; } // FUNCTION: SHH360 0x8292daf8 ?GetCurrentBase@TRndCameraState@@SAPAUTRndCameraBase@@XZ
 	static TRndCamera* GetCurrent();
 	static void PushCurrent(TRndCameraBase* pCamera);
 	static void PopCurrent();

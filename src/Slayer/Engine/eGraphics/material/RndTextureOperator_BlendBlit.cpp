@@ -383,3 +383,14 @@ void TRndTextureOperator_BlendBlit::Execute() // FUNCTION: SHH 0x11074320 // STU
 // FUNCTION: SHH 0x11075a10 ?StencilTestEnable_Set@TRndDriver@@SAXI@Z // FUNCTION: SHH360 0x82889ae0
 // FUNCTION: SHH 0x11075af0 ?SetPixelShader@TRndDriver@@SAXPAUTRndPShader@@@Z // FUNCTION: SHH360 0x8288a0c8
 // FUNCTION: SHH 0x11075b60 ??0TRectangle@@QAE@ABU0@@Z
+
+// Xbox 360 inline and compiler-generated functions.
+// FUNCTION: SHH360 0x828897e8 ?SetRenderTarget@D3DDevice@@QAAJKPAUD3DSurface@@@Z
+// FUNCTION: SHH360 0x82889810 ?SetDepthStencilSurface@D3DDevice@@QAAJPAUD3DSurface@@@Z
+// FUNCTION: SHH360 0x82889838 ?SetPixelShader@D3DDevice@@QAAJPAUD3DPixelShader@@@Z
+// FUNCTION: SHH360 0x82889860 ?GetPlatformSpecific@TRndTexture@@QBAABUTRndTexture_PlatformSpecific@@XZ
+// FUNCTION: SHH360 0x82889870 ?Clear@TRenderTarget@TRndFrameBuffer@@QAAXXZ
+// FUNCTION: SHH360 0x8288a110 ??0BlitInfo@TRndTextureOperator_BlendBlit@@QAA@XZ
+// FUNCTION: SHH360 0x8288a298 ??0?$TSList@PAUTRndTextureProcedureData@@@@QAA@XZ
+// FUNCTION: SHH360 0x8288c1e0 ??0TRndTextureProcedureDataList@@QAA@XZ
+// FUNCTION: SHH360 0x8288c258 ??0TRndTextureOperator@@QAA@XZ

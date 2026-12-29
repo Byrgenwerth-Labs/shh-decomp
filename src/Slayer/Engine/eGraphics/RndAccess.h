@@ -20,4 +20,14 @@ enum { RND_THREAD_BUFFER_COUNT = 1, RndOutBufferIndex = 0 };
 #define RND_PRIVATE public
 #endif
 
+// The X360 linker kept the game-side hint vtables from GameExec, IMovieTrigger and
+// the other hint users. The queue, debug, light and weather tables instead inherit
+// the public Duplicate from RndFont. RND_HINT_INTERNAL selects the renderer view
+// in the objects supplying those tables and the public virtual functions.
+#if defined(_XBOX) && !defined(RND_HINT_INTERNAL)
+#define RND_HINT_PROTECTED protected
+#else
+#define RND_HINT_PROTECTED RND_PROTECTED
+#endif
+
 #endif

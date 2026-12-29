@@ -58,3 +58,7 @@ TVector* TFXParticleEmitterChunk::GetDims() // FUNCTION: SHH 0x10feb400 // FUNCT
 // FUNCTION: SHH 0x10feb530 ??_ETFXParticleEmitterChunk@@UAEPAXI@Z // FUNCTION: SHH360 0x8282b740
 
 // FUNCTION: SHH 0x10feb580 ?At@?$TArray@PAUTMatrix4@@@@QAEAAPAUTMatrix4@@H@Z // FUNCTION: SHH360 0x8282b5e8
+
+// Xbox 360 inline and compiler-generated functions.
+// FUNCTION: SHH360 0x8282b730 ??1TFXParticleEmitterChunk@@UAA@XZ
+// FUNCTION: SHH360 0x8282b7a0 ??A?$TArray@PAUTMatrix4@@@@QAAAAPAUTMatrix4@@H@Z

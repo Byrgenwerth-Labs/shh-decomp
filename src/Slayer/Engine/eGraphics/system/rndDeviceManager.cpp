@@ -40,8 +40,12 @@ static TArray<TRndRenderable*> s_deadRenderables;
 enum { RND_DEFERRED_DEAD_LISTS = 1 };
 static TArray<TRndRenderable*> s_deferredDeadRenderables[RND_DEFERRED_DEAD_LISTS];
 static unsigned int s_deferredDeadRenderableIndex;
-// The PC renderer reserves category 25 for the dead-renderable queue.
-static const STD_CRITSEC_CATEGORY STD_CRITSEC_RENDERABLEDEADLIST_PC = static_cast<STD_CRITSEC_CATEGORY>(25);
+// The PC-only device lock precedes the renderer categories in STD_CRITSEC_CATEGORY.
+#ifdef _XBOX
+static const STD_CRITSEC_CATEGORY RND_CRITSEC_RENDERABLEDEADLIST = static_cast<STD_CRITSEC_CATEGORY>(24);
+#else
+static const STD_CRITSEC_CATEGORY RND_CRITSEC_RENDERABLEDEADLIST = STD_CRITSEC_RENDERABLEDEADLIST;
+#endif
 #include "../Components/rndWeatherFog.h"
 #include "../Components/rndWeatherParticleFog.h"
 #include "../Scene/RndRadianceAgent.h"
@@ -183,10 +187,6 @@ void VerifyStructSizesCorrect() // FUNCTION: SHH 0x11145d80 // FUNCTION: SHH360 
 	unsigned int sizeofTRndMeshDynamic = sizeof(TRndMeshDynamic);
 	unsigned int sizeofTRndMeshRef = sizeof(TRndMeshRef);
 	unsigned int sizeofTRndModel = sizeof(TRndModel);
-
-
-
-
 
 
 
@@ -474,16 +474,16 @@ bool TRndDeviceManager::Init(const TRndDeviceManagerParams& params, TRndWindowMa
 }
 
 
-void TRndDeviceManager::AddDeadRenderable(TRndRenderable* pRenderable) // FUNCTION: SHH 0x111476d0 // STUB: SHH360 0x82966278
+void TRndDeviceManager::AddDeadRenderable(TRndRenderable* pRenderable) // FUNCTION: SHH 0x111476d0 // FUNCTION: SHH360 0x82966278
 {
-	TCriticalSectionLocker lock(TCriticalSection::StdCriticalSection(STD_CRITSEC_RENDERABLEDEADLIST_PC));
+	TCriticalSectionLocker lock(TCriticalSection::StdCriticalSection(RND_CRITSEC_RENDERABLEDEADLIST));
 	s_deadRenderables.Add(pRenderable);
 
 }
 
 void TRndDeviceManager::DeleteDeadRenderables() // FUNCTION: SHH 0x11147740 // STUB: SHH360 0x829662c8
 {
-	TCriticalSectionLocker lock(TCriticalSection::StdCriticalSection(STD_CRITSEC_RENDERABLEDEADLIST_PC));
+	TCriticalSectionLocker lock(TCriticalSection::StdCriticalSection(RND_CRITSEC_RENDERABLEDEADLIST));
 
 	s_deferredDeadRenderableIndex = (s_deferredDeadRenderableIndex + 1) & (RND_DEFERRED_DEAD_LISTS - 1);
 
@@ -858,7 +858,7 @@ static void SyncRenderThreads() // FUNCTION: SHH 0x11147fe0 static SyncRenderThr
 
 bool RenderablesPendingDeletion() // FUNCTION: SHH 0x11147e20 // STUB: SHH360 0x82965628
 {
-	TCriticalSectionLocker lock(TCriticalSection::StdCriticalSection(STD_CRITSEC_RENDERABLEDEADLIST_PC));
+	TCriticalSectionLocker lock(TCriticalSection::StdCriticalSection(RND_CRITSEC_RENDERABLEDEADLIST));
 
 	if (s_deadRenderables.Length() > 0)
 		return true;

@@ -52,6 +52,9 @@ private:
 	TRndDynamicTexture* m_pResultRenderTarget;
 	unsigned int m_NumOfSplatsRendered;
 	TSList<SplatState> m_SplatData;
+#ifdef _XBOX
+	TSList<SplatState> m_SplatDataRenderBuffer;
+#endif
 	unsigned int m_NumOfSplatTextures;
 	TRndDynamicTexture** m_ppSplatTexturePalette;
 	TRndTextureOperator_BlendBlit m_BlendBlitOperator;

@@ -26,8 +26,8 @@ public:
 	static void InstantiateTemplatesForModel(TRndModel* renderable);
 	static void OnMapUnload();
 	static void SynchronizeForMultithreading() { GetInstance().SynchronizeForMultithreadingInternal(); }
-	static void BeginFrame() { GetInstance().BeginFrameInternal(); }
-	static void Update() { GetInstance().UpdateInternal(); }
+	static void BeginFrame() { GetInstance().BeginFrameInternal(); } // FUNCTION: SHH360 0x829646a0 ?BeginFrame@TRndTextureProcedureManager@@SAXXZ
+	static void Update() { GetInstance().UpdateInternal(); } // FUNCTION: SHH360 0x82942b88 ?Update@TRndTextureProcedureManager@@SAXXZ
 
 private:
 	static TRndTextureProcedureManager s_Instance;
@@ -54,17 +54,17 @@ private:
 	TArray<Association> m_Associations;
 	TArray<TRndTextureProcedure*> m_Procedures;
 	TArray<TRndTextureProcedureList*> m_Lists;
+#ifdef _XBOX
+	TArray<TRndTextureProcedure*> m_NewProcedures;
+	TArray<TRndTextureProcedureList*> m_NewLists;
+	TArray<Association> m_NewAssociations;
+#endif
 	TArray<ProcedureListTemplate> m_TemplateLists;
 
 	void UpdateInternal();
 	void BeginFrameInternal();
 	void SynchronizeForMultithreadingInternal();
 };
-
-
-
-
-
 
 
 

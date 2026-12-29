@@ -42,7 +42,7 @@ protected:
 	TRndVisualHint() { m_type = RND_VISUALHINT_NONE; m_lifespan = RND_VISUALHINTLIFE_INVALID; m_pNext = 0; }
 	eRndVisualHintType m_type;
 	eRndVisualHintLife m_lifespan;
-RND_PROTECTED:
+RND_HINT_PROTECTED:
 	virtual TRndVisualHint* Duplicate() { return this; }
 	virtual ~TRndVisualHint() {}
 public:
@@ -147,7 +147,7 @@ inline TRndVisualHintManager::~TRndVisualHintManager() // FUNCTION: SHH 0x10fe9a
 	m_threadIndex = -1;
 }
 
-inline eRndVisualHintType TRndVisualHint::GetType()
+inline eRndVisualHintType TRndVisualHint::GetType() // FUNCTION: SHH360 0x82877108 ?GetType@TRndVisualHint@@QAA?AW4eRndVisualHintType@@XZ
 {
 	return m_type;
 }
@@ -157,12 +157,12 @@ inline TRndVisualHint* TRndVisualHintQueue::GetHead() const
 	return m_pNext;
 }
 
-inline eRndVisualHintLife TRndVisualHint::GetLifespan()
+inline eRndVisualHintLife TRndVisualHint::GetLifespan() // FUNCTION: SHH360 0x829737b0 ?GetLifespan@TRndVisualHint@@QAA?AW4eRndVisualHintLife@@XZ
 {
 	return m_lifespan;
 }
 
-inline TRndVisualHintQueue& TRndVisualHintManager::GetQueue(eRndVisualHintLife lifeSpan)
+inline TRndVisualHintQueue& TRndVisualHintManager::GetQueue(eRndVisualHintLife lifeSpan) // FUNCTION: SHH360 0x82942cc0 ?GetQueue@TRndVisualHintManager@@QAAAAUTRndVisualHintQueue@@W4eRndVisualHintLife@@@Z
 {
 	return m_hintQueue[lifeSpan];
 }

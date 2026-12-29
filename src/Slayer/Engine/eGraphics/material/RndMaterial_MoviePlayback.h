@@ -37,6 +37,6 @@ public:
 
 inline unsigned int TRndMaterial_MoviePlayback::GetVersion() { return 1; } // FUNCTION: SHH 0x110b9f70 // FUNCTION: SHH360 0x828e11a8
 
-inline void TRndMaterial_MoviePlayback::SetMoviePlayer(TRndMoviePlayer* pMoviePlayer) { m_pMoviePlayer = pMoviePlayer; }
+inline void TRndMaterial_MoviePlayback::SetMoviePlayer(TRndMoviePlayer* pMoviePlayer) { m_pMoviePlayer = pMoviePlayer; } // FUNCTION: SHH360 0x82997e88 ?SetMoviePlayer@TRndMaterial_MoviePlayback@@QAAXPAUTRndMoviePlayer@@@Z
 
 #endif

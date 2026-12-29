@@ -31,7 +31,7 @@ protected:
 	bool m_bRenderedThisFrame;
 	virtual void PreRenderUpdateState() {} // FUNCTION: SHH 0x1081b280 // FUNCTION: SHH360 0x827435f8
 public:
-	bool IsEnabled() { return m_bIsEnabled; }
+	bool IsEnabled() { return m_bIsEnabled; } // FUNCTION: SHH360 0x8290baf8 ?IsEnabled@TRndVFX@@QAA_NXZ
 	static TRndImmGeometry* GetQuadMesh();
 	static void CopyBuffer(TRndTexture* pSrc, TRndTexture* pDest, TRectangle* pSrcRect, TRectangle* pDestRect, unsigned int rtIdx);
 	static void DrawQuad(float minU, float minV, float maxU, float maxV);
@@ -51,7 +51,7 @@ public:
 	virtual void Render() = 0;
 	virtual void Release() {} // FUNCTION: SHH 0x11160950 // FUNCTION: SHH360 0x82743600
 	virtual void SetActive(const bool bEnabled) { m_bIsEnabled = bEnabled; } // FUNCTION: SHH 0x1081b290 // FUNCTION: SHH360 0x82743608
-	TRndVFXType GetType() { return m_type; }
+	TRndVFXType GetType() { return m_type; } // FUNCTION: SHH360 0x8290bb00 ?GetType@TRndVFX@@QAA?AW4TRndVFXType@@XZ
 };
 
 struct TRndVFXLink

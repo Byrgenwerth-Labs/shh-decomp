@@ -85,7 +85,7 @@ struct TRndThreadSafeFlags32
 	TRndThreadSafeFlags32& operator&=(const unsigned int val) { m_flags[RndThreadIndex()] &= val; return *this; } // FUNCTION: SHH360 0x8291baa0
 	TRndThreadSafeFlags32& operator&=(const TRndThreadSafeFlags32& other) { const unsigned int threadIdx = RndThreadIndex(); m_flags[threadIdx] &= other.m_flags[threadIdx]; return *this; }
 	unsigned int operator[](const unsigned int);
-	unsigned int Flags() const { return m_flags[RndThreadIndex()]; }
+	unsigned int Flags() const { return m_flags[RndThreadIndex()]; } // FUNCTION: SHH360 0x8282cae0 ?Flags@TRndThreadSafeFlags32@@QBAIXZ
 	TRndThreadSafeFlags32& operator=(const unsigned int val) { m_flags[RndThreadIndex()] = val; return *this; }
 	TRndThreadSafeFlags32()
 	{
@@ -215,12 +215,12 @@ public:
 	static void SetLightmappingEnabled(bool enabled);
 	static void OnMapUnload();
 	static void EndRendering(void* pHWnd, TRectangle* pSourceRect, TRectangle* pDestRect);
-	static bool IsRendering() { return s_bIsRendering; }
+	static bool IsRendering() { return s_bIsRendering; } // FUNCTION: SHH360 0x82826388 ?IsRendering@TRndDisplayManager@@SA_NXZ
 	static void EnableConditionalNode(TRndConditionalNode* pNode);
 	static void RestoreHiDepthAndStencil();
 	static void EnableDebugRenderMode(TRndDebugMode mode) { m_currentDebugRenderMode += mode; }
 	static void DisableDebugRenderMode(TRndDebugMode mode) { m_currentDebugRenderMode -= mode; }
-	static unsigned int DebugRenderModeEnabled(TRndDebugMode mode) { return m_currentDebugRenderMode & mode; }
+	static unsigned int DebugRenderModeEnabled(TRndDebugMode mode) { return m_currentDebugRenderMode & mode; } // FUNCTION: SHH360 0x82828030 ?DebugRenderModeEnabled@TRndDisplayManager@@SAIW4TRndDebugMode@@@Z
 	static TRndTexture* GetBackBufferRenderTarget() { return m_pBackBufferRenderTarget; } static TRndTexture* GetDefaultDepthBuffer() { return m_pDefaultDepthBuffer; } static TRndCamera* GetDefault2DCamera() { return &s_default2DCamera; } static TRndCamera* GetDefaultScreenFXCamera() { return &s_defaultScreenFXCamera; }
 	static bool s_overrideSamplerFiltering; static unsigned int s_samplerStateMag; static unsigned int s_samplerStateMin; static unsigned int s_samplerStateMip; static float s_samplerMIPLODBias; static unsigned int s_samplerAnisotropy; static TResource<TRndTexture> m_pBlackCubeMap; static TResource<TRndTexture> m_pUpNormalMap; static TResource<TRndTexture> m_pBlackTexture; static TResource<TRndTexture> m_pWaterDebugTexture; static unsigned short s_currentFrameCount;
 	static void RequestBlurredBackBufferBands()

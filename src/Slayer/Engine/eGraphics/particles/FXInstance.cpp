@@ -173,3 +173,8 @@ TString TFXInstance::toString() const // FUNCTION: SHH 0x10ffa670 // FUNCTION: S
 // FUNCTION: SHH 0x10ffa9d0 ?Allocate@?$TParticlePool@UTMatrix4Data@TMatrix4List@@@@QAEPAUTMatrix4Data@TMatrix4List@@XZ // FUNCTION: SHH360 0x82834360
 // FUNCTION: SHH 0x10ffaae0 ?Free@?$TParticlePool@UTMatrix4Data@TMatrix4List@@@@QAEPAUTMatrix4Data@TMatrix4List@@PAU23@@Z // FUNCTION: SHH360 0x82834440
 // FUNCTION: SHH 0x10ffac20 ?GetIndex@?$TParticlePool@UTMatrix4Data@TMatrix4List@@@@QAEHPAUTMatrix4Data@TMatrix4List@@@Z // FUNCTION: SHH360 0x82834150
+
+// Xbox 360 inline and compiler-generated functions.
+// FUNCTION: SHH360 0x82833d08 ?Next@TMatrix4Data@TMatrix4List@@QAAPAU12@XZ
+// FUNCTION: SHH360 0x82833d48 ?GetMatrix@TMatrix4Data@TMatrix4List@@QAAAAUTMatrix4@@XZ
+// FUNCTION: SHH360 0x82833d50 ?GetMax@TMatrix4List@@SAHXZ

@@ -704,3 +704,10 @@ void TRndRadiance::LoadFromArchive(TArchive& archive) // FUNCTION: SHH 0x110f193
 
 // FUNCTION: SHH 0x110f2ef0 ??$array_pool_new@G@@YAPAGI@Z // FUNCTION: SHH360 0x8291a9d8
 // FUNCTION: SHH 0x110f2f50 ??$array_pool_new@UTRndRadianceNode@@@@YAPAUTRndRadianceNode@@I@Z // FUNCTION: SHH360 0x8291aa40
+
+// Xbox 360 inline and compiler-generated functions.
+// FUNCTION: SHH360 0x82919a00 ??0TRndRadianceColour@@QAA@XZ
+// FUNCTION: SHH360 0x82919aa0 ??0TRndNodeCoord@@QAA@HHH@Z
+// FUNCTION: SHH360 0x82919e08 ??0TRndRadianceColourHiRes@@QAA@MMM@Z
+// FUNCTION: SHH360 0x82919f30 ??0TRndRadianceNodeHiRes@@QAA@XZ
+// FUNCTION: SHH360 0x8291aab0 ??_FTQuat@@QAAXXZ

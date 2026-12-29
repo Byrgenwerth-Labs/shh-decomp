@@ -983,3 +983,11 @@ void TRndWorld::ClearTemporaryFlags() // FUNCTION: SHH 0x111017c0 // FUNCTION: S
 // FUNCTION: SHH 0x11102600 // STUB: SHH360 0x82924ae8
 // FUNCTION: SHH 0x11102740 // STUB: SHH360 0x82927eb8
 template bool TResource<TRndWorld>::Free(bool);
+
+// Xbox 360 inline and compiler-generated functions.
+// FUNCTION: SHH360 0x82924700 ??_5TRndSMData@@QAAAAU0@I@Z
+// FUNCTION: SHH360 0x82924808 ??$Lock@UTRndSector@@@TResourceManager@@QAA_NAAU?$TResource@UTRndSector@@@@PAUTTextReaderParams@@@Z
+// FUNCTION: SHH360 0x82924810 ??$GetResource@UTRndSector@@@TResourceManager@@QAAXAAU?$TResource@UTRndSector@@@@ABUTIDString@@I@Z
+// FUNCTION: SHH360 0x82924848 ??$PreCache@UTRndSector@@@TResourceManager@@QAAXAAU?$TResource@UTRndSector@@@@ABUTIDString@@II@Z
+// FUNCTION: SHH360 0x82924ba0 ??$GetResource@UTRndSector@@@TResourceManager@@QAAXAAU?$TResource@UTRndSector@@@@ABUTFileName@@I@Z
+// FUNCTION: SHH360 0x82924bf8 ??$PreCache@UTRndSector@@@TResourceManager@@QAAXAAU?$TResource@UTRndSector@@@@ABUTFileName@@II@Z

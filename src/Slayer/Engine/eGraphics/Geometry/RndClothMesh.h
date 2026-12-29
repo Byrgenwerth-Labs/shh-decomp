@@ -158,23 +158,23 @@ struct TRndClothMesh : public TRndClothMeshInterface
 	static void* operator new(unsigned int, const char*, int);
 };
 
+struct TRndModel;
 
+struct TRndCapsuleContainer
+{
+	TRndModel* m_pModel;
+	TRndCapsuleContainer* m_pNext;
+};
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+struct TRndClothDeferredJob
+{
+	TRndClothMesh* m_pMesh;
+	const TRndDynamicRenderable* m_pParentRenderable;
+	TRndGeometry* m_pGeometry;
+	unsigned short m_numIterations;
+	bool m_bTeleported;
+	TRndClothDeferredJob* m_pNext;
+};
 
 
 

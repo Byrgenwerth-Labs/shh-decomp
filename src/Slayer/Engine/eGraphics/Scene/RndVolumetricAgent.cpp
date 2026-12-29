@@ -967,3 +967,6 @@ void TRndVolumetricAgent::UnloadShaders() // FUNCTION: SHH 0x11141410 // STUB: S
 	TRndShaderLib::ReleasePShader(gpPShaderFullScreen);
 }
 // FUNCTION: SHH 0x11141a40 // FUNCTION: SHH360 0x8295fa28
+
+// Xbox 360 inline and compiler-generated functions.
+// FUNCTION: SHH360 0x8295d5c0 ??0TVolumetricRenderingPass@@QAA@XZ

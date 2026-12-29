@@ -1000,3 +1000,9 @@ void TRndScene::PostProcessRenderListsForMultiThreading(unsigned int optionalThr
 // FUNCTION: SHH 0x110f57f0 ??_GTRndSceneList@@UAEPAXI@Z // FUNCTION: SHH360 0x8291d1b8
 
 // Additional functions owned by this object.
+
+// Xbox 360 inline and compiler-generated functions.
+// FUNCTION: SHH360 0x8291bb50 ??0TRndSceneLink@@QAA@XZ
+// FUNCTION: SHH360 0x8291bb60 ??0TRndSceneLinkManager@@QAA@XZ
+// FUNCTION: SHH360 0x8291bc60 ??4TRndSceneLinkManager@@QAAAAU0@AAU0@@Z
+// FUNCTION: SHH360 0x8291bc90 ??YTRndSceneLinkManager@@QAAAAU0@AAU0@@Z

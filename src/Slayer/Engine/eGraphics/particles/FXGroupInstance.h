@@ -158,8 +158,8 @@ inline void TFXGroupInstance::SetGroupName(TString name) { const char* pName = *
 inline TString& TFXGroupInstance::GetGroupNameRef() { return m_strGroupName; }
 inline void TFXGroupInstance::SetOwnerNameDebug(TString name) { m_ownerNameDebug = name; }
 inline void TFXGroupInstance::SetAlwaysTickOffscreen(bool bTick) { m_alwaysTickOffscreen = bTick; }
-inline void TFXGroupInstance::ClearInstanceState() { m_bitInstanceState = 0; }
-inline void TFXGroupInstance::SetInstanceState(unsigned int nIndex) { m_bitInstanceState |= 1U << nIndex; }
-inline bool TFXGroupInstance::IsInstanceState(unsigned int nIndex) { return (m_bitInstanceState & (1U << nIndex)) != 0; }
+inline void TFXGroupInstance::ClearInstanceState() { m_bitInstanceState = 0; } // FUNCTION: SHH360 0x8282cc80 ?ClearInstanceState@TFXGroupInstance@@IAAXXZ
+inline void TFXGroupInstance::SetInstanceState(unsigned int nIndex) { m_bitInstanceState |= 1U << nIndex; } // FUNCTION: SHH360 0x8282cc90 ?SetInstanceState@TFXGroupInstance@@IAAXI@Z
+inline bool TFXGroupInstance::IsInstanceState(unsigned int nIndex) { return (m_bitInstanceState & (1U << nIndex)) != 0; } // FUNCTION: SHH360 0x8282cca8 ?IsInstanceState@TFXGroupInstance@@IAA_NI@Z
 
 #endif

@@ -216,3 +216,6 @@ void TRndProfile::OutputStats() // FUNCTION: SHH 0x1102ec60 // MATCH-PENDING: R1
 
 
 }
+
+// Xbox 360 inline and compiler-generated functions.
+// FUNCTION: SHH360 0x828515d0 ?BlockUntilIdle@D3DDevice@@QAAJXZ

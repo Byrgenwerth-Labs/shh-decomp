@@ -419,3 +419,15 @@ void TFXEffectsInstanceManager::FreeDynamicInstance(TFXInstance* pInstance) // F
 // FUNCTION: SHH 0x10ffc900 ?GetIndex@?$TEffectInstanceFixedPool@UTFXMeshInstance@@@@IAEHPAUTDustinIsShit@1@@Z
 // FUNCTION: SHH 0x10ffc990 ??3TDustinIsShit@?$TEffectInstanceFixedPool@UTFXParticleInstance@@@@SAXPAXPAU01@@Z
 // FUNCTION: SHH 0x10ffc9a0 ??3TDustinIsShit@?$TEffectInstanceFixedPool@UTFXMeshInstance@@@@SAXPAXPAU01@@Z
+
+// Xbox 360 inline and compiler-generated functions.
+// FUNCTION: SHH360 0x82834808 ?GetInstancePeak@TEffectsInstanceListData@@QAAHW4TFXType@@@Z
+// FUNCTION: SHH360 0x82834818 ?GetInstanceActive@TEffectsInstanceListData@@QAAHW4TFXType@@@Z
+// FUNCTION: SHH360 0x82834bc8 ?FastGet@?$TPersistentData@UTEffectsInstanceListData@@@@SAAAUTEffectsInstanceListData@@XZ
+// FUNCTION: SHH360 0x82834f28 ?Get_@?$TPersistentData@UTEffectsInstanceListData@@@@SAAAUTEffectsInstanceListData@@PBDH@Z
+// FUNCTION: SHH360 0x82835528 ?Get@?$TPersistentData@UTEffectsInstanceListData@@@@SAAAUTEffectsInstanceListData@@XZ
+// FUNCTION: SHH360 0x828355c0 ?SetParticleInstanceSize@TEffectsInstanceListData@@QAAXI@Z
+// FUNCTION: SHH360 0x828355c8 ?SetMeshInstanceSize@TEffectsInstanceListData@@QAAXI@Z
+// FUNCTION: SHH360 0x828359f8 ??0?$TEffectInstanceFixedPool@UTFXParticleInstance@@@@QAA@H@Z
+// FUNCTION: SHH360 0x82835a30 ??0?$TEffectInstanceFixedPool@UTFXMeshInstance@@@@QAA@H@Z
+// FUNCTION: SHH360 0x82835a68 ??_GTEffectsInstanceListData@@QAAPAXI@Z

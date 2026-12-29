@@ -366,9 +366,9 @@ void TRndCamera::DisableGPUClipPlane(unsigned char clipPlaneID) // FUNCTION: SHH
 }
 
 
-bool TRndCamera::GetGPUClipPlane(unsigned char clipPlaneID, TPlane& plane) // FUNCTION: SHH 0x110df320 // STUB: SHH360 0x8290bf18
+bool TRndCamera::GetGPUClipPlane(unsigned char clipPlaneID, TPlane& plane) // FUNCTION: SHH 0x110df320 // FUNCTION: SHH360 0x8290bf18
 {
-	if (m_gpuClipPlaneMask & (1U << clipPlaneID))
+	if (m_gpuClipPlaneMask & (1 << clipPlaneID))
 	{
 		plane = m_gpuClipPlanes[clipPlaneID];
 		return true;
@@ -1176,12 +1176,12 @@ TRndCamera* TRndCamera::CloneAndSynchronize() // FUNCTION: SHH 0x110e1a80 // STU
 // Additional functions owned by this object.
 
 
-// FUNCTION: SHH 0x110e3030 ?Free@?$TRndStructPool@UTRndCamID@@@@QAEXPAUTRndCamID@@@Z // STUB: SHH360 0x8290c488
+// FUNCTION: SHH 0x110e3030 ?Free@?$TRndStructPool@UTRndCamID@@@@QAEXPAUTRndCamID@@@Z // FUNCTION: SHH360 0x8290c488
 // FUNCTION: SHH 0x110e31f0 ??A?$TRndStructPool@UTRndCamID@@@@QAEAAUTRndCamID@@H@Z // STUB: SHH360 0x8290c560
-// FUNCTION: SHH 0x110e3360 ?Init@?$TRndStructPool@UTRndCamID@@@@QAEXII@Z // STUB: SHH360 0x8290d8c0
+// FUNCTION: SHH 0x110e3360 ?Init@?$TRndStructPool@UTRndCamID@@@@QAEXII@Z // FUNCTION: SHH360 0x8290d8c0
 // FUNCTION: SHH 0x110e3500 ?Shutdown@?$TRndStructPool@UTRndCamID@@@@QAEXXZ // FUNCTION: SHH360 0x8290eb60
-// FUNCTION: SHH 0x110e35d0 ?Free@?$TRndStructPool@UTRndCamera@@@@QAEXPAUTRndCamera@@@Z // STUB: SHH360 0x8290c698
-// FUNCTION: SHH 0x110e37b0 ?Init@?$TRndStructPool@UTRndCamera@@@@QAEXII@Z // STUB: SHH360 0x82910030
+// FUNCTION: SHH 0x110e35d0 ?Free@?$TRndStructPool@UTRndCamera@@@@QAEXPAUTRndCamera@@@Z // FUNCTION: SHH360 0x8290c698
+// FUNCTION: SHH 0x110e37b0 ?Init@?$TRndStructPool@UTRndCamera@@@@QAEXII@Z // FUNCTION: SHH360 0x82910030
 // FUNCTION: SHH 0x110e3980 ?Shutdown@?$TRndStructPool@UTRndCamera@@@@QAEXXZ // STUB: SHH360 0x82910108
 // FUNCTION: SHH 0x110e3a70 ?Clear@?$TArray@PAUTRndCamera@@@@QAEXXZ // FUNCTION: SHH360 0x8290ec98
 // FUNCTION: SHH 0x110e3af0 ?Add@?$TArray@PAUTRndCamera@@@@QAEHABQAUTRndCamera@@@Z // FUNCTION: SHH360 0x829101a8
@@ -1199,3 +1199,33 @@ TRndCamera* TRndCamera::CloneAndSynchronize() // FUNCTION: SHH 0x110e1a80 // STU
 // FUNCTION: SHH 0x110e3df0 ??$DuplicateFX@UTRndVFXCinemaFilters@@@@YAPAUTRndVFX@@PAUTRndVFXCinemaFilters@@@Z // FUNCTION: SHH360 0x8290ee40
 // FUNCTION: SHH 0x110e3ea0 ??$DuplicateFX@UTRndVFXDepthOfField@@@@YAPAUTRndVFX@@PAUTRndVFXDepthOfField@@@Z // FUNCTION: SHH360 0x8290eeb0
 // FUNCTION: SHH 0x110e3f50 ??$DuplicateFX@UTRndVFXFog@@@@YAPAUTRndVFX@@PAUTRndVFXFog@@@Z // FUNCTION: SHH360 0x8290ef58
+
+// Xbox 360 inline and compiler-generated functions.
+// FUNCTION: SHH360 0x8290ba60 ??0TRndProjection@@QAA@XZ
+// FUNCTION: SHH360 0x8290baa8 ??0TRndCamID@@QAA@XZ
+// FUNCTION: SHH360 0x8290c450 ?Alloc@?$TRndStructPool@UTRndCamID@@@@QAAPAUTRndCamID@@XZ
+// FUNCTION: SHH360 0x8290c648 ??0?$TRndStructPool@UTRndCamID@@@@QAA@XZ
+// FUNCTION: SHH360 0x8290c770 ??0?$TRndStructPool@UTRndCamera@@@@QAA@XZ
+// FUNCTION: SHH360 0x8290c788 ??0TRndElement@?$TRndStructPool@UTRndCamID@@@@QAA@XZ
+// FUNCTION: SHH360 0x8290c7b0 ??1TRndElement@?$TRndStructPool@UTRndCamID@@@@QAA@XZ
+// FUNCTION: SHH360 0x8290c7b8 ??2TRndElement@?$TRndStructPool@UTRndCamID@@@@SAPAXIPAU01@@Z
+// FUNCTION: SHH360 0x8290c7c0 ??3TRndElement@?$TRndStructPool@UTRndCamID@@@@SAXPAX@Z
+// FUNCTION: SHH360 0x8290c7c8 ??2TRndElement@?$TRndStructPool@UTRndCamera@@@@SAPAXIPAU01@@Z
+// FUNCTION: SHH360 0x8290c7d0 ??3TRndElement@?$TRndStructPool@UTRndCamera@@@@SAXPAX@Z
+// FUNCTION: SHH360 0x8290c850 ?Length@?$TArray@PAUTRndCamera@@@@QBAHXZ
+// FUNCTION: SHH360 0x8290c858 ??4TRndVFX@@QAAAAU0@ABU0@@Z
+// FUNCTION: SHH360 0x8290c888 ?IsPtrType@?$type_utils@PAUTRndCamera@@@@SA_NXZ
+// FUNCTION: SHH360 0x8290c890 ?IsInGlobalHeap@?$type_utils@PAUTRndCamera@@@@SA_NPBUTRndCamera@@@Z
+// FUNCTION: SHH360 0x8290c898 ?Begin@?$TArray@PAUTRndCamera@@@@QAAPAPAUTRndCamera@@XZ
+// FUNCTION: SHH360 0x8290c8a0 ?End@?$TArray@PAUTRndCamera@@@@QAAPAPAUTRndCamera@@XZ
+// FUNCTION: SHH360 0x8290c968 ??$DestroyOpt@PAPAUTRndCamera@@@detail@opt@@YAXPAPAUTRndCamera@@0U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x8290c9e8 ??$UninitializedCopyOpt@PAPAUTRndCamera@@PAPAU1@@detail@opt@@YAXPAPAUTRndCamera@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x8290ca10 ??$MoveOpt@PAUTRndCamera@@@detail@opt@@YAXPAPAUTRndCamera@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x8290d9a8 ??_GTRndElement@?$TRndStructPool@UTRndCamID@@@@QAAPAXI@Z
+// FUNCTION: SHH360 0x8290dad0 ??4TRndVFXMotionBlur@@QAAAAU0@ABU0@@Z
+// FUNCTION: SHH360 0x8290dd10 ??$Destroy@PAPAUTRndCamera@@@opt@@YAXPAPAUTRndCamera@@0@Z
+// FUNCTION: SHH360 0x8290dd90 ??$UninitializedCopy@PAPAUTRndCamera@@PAPAU1@@opt@@YAXPAPAUTRndCamera@@00@Z
+// FUNCTION: SHH360 0x8290de60 ??$Move@PAPAUTRndCamera@@PAPAU1@@opt@@YAXPAPAUTRndCamera@@00@Z
+// FUNCTION: SHH360 0x8290eba0 ??1?$TRndStructPool@UTRndCamID@@@@QAA@XZ
+// FUNCTION: SHH360 0x8290ff50 ??0TRndElement@?$TRndStructPool@UTRndCamera@@@@QAA@XZ
+// FUNCTION: SHH360 0x829101a0 ??1?$TRndStructPool@UTRndCamera@@@@QAA@XZ

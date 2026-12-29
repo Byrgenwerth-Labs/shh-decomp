@@ -22,7 +22,7 @@ public:
 	virtual ~TRndVisualHint_MotionBlurNudge() {}
 	static void* operator new(unsigned int size) { return TRndStackPool::Alloc(size, RND_MEM_ALIGN_16); }
 	static void operator delete(void* ptr) {}
-RND_PROTECTED:
+RND_HINT_PROTECTED:
 	virtual TRndVisualHint_MotionBlurNudge* Duplicate() // FUNCTION: SHH 0x10de3740 // FUNCTION: SHH360 0x82af04c8
 	{
 		TRndVisualHint_MotionBlurNudge* pHint = new TRndVisualHint_MotionBlurNudge(this);

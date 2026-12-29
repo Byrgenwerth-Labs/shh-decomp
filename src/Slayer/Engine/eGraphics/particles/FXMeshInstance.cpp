@@ -1,5 +1,5 @@
 // FXMeshInstance.cpp -- mesh effect instance state and rendering
-
+// flags-x360: /D RND_HINT_INTERNAL
 #include "FXMeshInstance.h"
 #include "FXMeshTemplate.h"
 #include "../Geometry/rndModel.h"
@@ -304,3 +304,9 @@ void TFXMeshInstance::FreeData() // FUNCTION: SHH 0x10ffca60
 // FUNCTION: SHH 0x10ffe280 ??1TRndVisualHint@@UAE@XZ // The visual-hint destructor and its emitting caller are unresolved.
 // FUNCTION: SHH 0x10ffe2a0 ?Init@TRndVisualHint_Tint@@QAEXMABUTRGBA@@0_N@Z // FUNCTION: SHH360 0x82835c58
 // FUNCTION: SHH 0x10ffe410 ?SetOpacityStateFlag@TRndRenderable@@QAEXMI@Z // FUNCTION: SHH360 0x828361b0
+
+// Xbox 360 inline and compiler-generated functions.
+// FUNCTION: SHH360 0x82835f60 ??0?$TResource@UTFXMeshTemplate@@@@QAA@PAUTResource_Base@@@Z
+// FUNCTION: SHH360 0x82835f68 ?IsPtrValid@?$TResource@UTFXMeshTemplate@@@@QBA_NXZ
+// FUNCTION: SHH360 0x82836290 ?GetRTTIName@TFXMeshInstance@@SAPBDXZ
+// FUNCTION: SHH360 0x828362c8 ?GetRTTI@TFXMeshInstance@@SA?AUTTypeInfoPrim@@XZ

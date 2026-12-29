@@ -16,7 +16,7 @@
 
 
 extern IDirect3D9* gpD3D;
-extern IDirect3DDevice9* gpD3DDevice;
+
 #include "../../system/rndDeviceManager.h"
 extern D3DPRESENT_PARAMETERS gD3DPresentParams;
 
@@ -36,20 +36,20 @@ inline void TRndDriver::BeginScene(bool bEnableAntiAliasing)
 	m_currentRenderMode = RND_MODE_NORMAL;
 }
 
-inline void TRndDriver::EnableClipPlane(unsigned int planeID, const TVector4& plane)
+inline void TRndDriver::EnableClipPlane(unsigned int planeID, const TVector4& plane) // FUNCTION: SHH360 0x829618d8 ?EnableClipPlane@TRndDriver@@SAXIABUTVector4@@@Z
 {
 	TRndPlatformDriver::m_clipPlaneFlags |= 1 << planeID;
 	gpD3DDevice->SetRenderState(D3DRS_CLIPPLANEENABLE, TRndPlatformDriver::m_clipPlaneFlags);
 	gpD3DDevice->SetClipPlane(planeID, reinterpret_cast<const float*>(&plane));
 }
 
-inline void TRndDriver::DisableClipPlane(unsigned int planeID)
+inline void TRndDriver::DisableClipPlane(unsigned int planeID) // FUNCTION: SHH360 0x82961928 ?DisableClipPlane@TRndDriver@@SAXI@Z
 {
 	TRndPlatformDriver::m_clipPlaneFlags &= ~(1 << planeID);
 	gpD3DDevice->SetRenderState(D3DRS_CLIPPLANEENABLE, TRndPlatformDriver::m_clipPlaneFlags);
 }
 
-inline void TRndDriver::SetInvertCulling(bool invert)
+inline void TRndDriver::SetInvertCulling(bool invert) // FUNCTION: SHH360 0x82961890 ?SetInvertCulling@TRndDriver@@SAX_N@Z
 {
 	TRndPlatformDriver::m_invertCulling = invert;
 }
@@ -410,7 +410,7 @@ inline void TRndDriver::SetVertexShader(TRndVShader* pVShader)
 			gpD3DDevice->SetVertexShader(0);
 	}
 }
-inline void TRndDriver::SetViewport(const int x, const int y, const int width, const int height, const float minz, const float maxz)
+inline void TRndDriver::SetViewport(const int x, const int y, const int width, const int height, const float minz, const float maxz) // FUNCTION: SHH360 0x82961950 ?SetViewport@TRndDriver@@CAXHHHHMM@Z
 {
 	TRndPlatformDriver::m_currentViewport.MinZ = minz;
 	TRndPlatformDriver::m_currentViewport.MaxZ = maxz;
@@ -420,7 +420,7 @@ inline void TRndDriver::SetViewport(const int x, const int y, const int width, c
 	TRndPlatformDriver::m_currentViewport.Height = height;
 	gpD3DDevice->SetViewport(&TRndPlatformDriver::m_currentViewport);
 }
-inline void TRndDriver::SetScissor(const int x, const int y, const int width, const int height)
+inline void TRndDriver::SetScissor(const int x, const int y, const int width, const int height) // FUNCTION: SHH360 0x82961988 ?SetScissor@TRndDriver@@CAXHHHH@Z
 {
 	TRndPlatformDriver::m_currentScissor.left = x;
 	TRndPlatformDriver::m_currentScissor.top = y;
@@ -451,7 +451,7 @@ inline void TRndDriver::SetIndices(TRndIndexBufferResource* pIB)
 	gpD3DDevice->SetIndices(pIB ? pIB->GetBuffer() : 0);
 }
 #endif
-inline void TRndDriver::SetVertexDeclaration(IDirect3DVertexDeclaration9* pVtxDecl)
+inline void TRndDriver::SetVertexDeclaration(IDirect3DVertexDeclaration9* pVtxDecl) // FUNCTION: SHH360 0x8285ef60 ?SetVertexDeclaration@TRndDriver@@SAXPAUD3DVertexDeclaration@@@Z
 {
 	if (TRndPlatformDriver::m_pVtxDecl != pVtxDecl)
 	{
@@ -546,7 +546,7 @@ inline void TRndDriver::ApplyQueuedGammaChangeIfAny() // FUNCTION: SHH 0x1116e90
 	TRndPlatformDriver::m_gammaRampChanged = false;
 }
 
-inline TRndTexture* TRndDriver::GetTexture(unsigned int samplerStage)
+inline TRndTexture* TRndDriver::GetTexture(unsigned int samplerStage) // FUNCTION: SHH360 0x828b5010 ?GetTexture@TRndDriver@@SAPAUTRndTexture@@I@Z
 {
 	enum { VERTEX_TEXTURE_STAGE = 0x80000000, NUM_PIXEL_TEXTURE_STAGES = 16 };
 	unsigned int cacheIndex = samplerStage;
@@ -558,7 +558,7 @@ inline TRndTexture* TRndDriver::GetTexture(unsigned int samplerStage)
 	return TRndPlatformDriver::m_samplers[cacheIndex].m_pTexture;
 }
 
-inline void TRndDriver::DisableVertexTexture(unsigned int stage)
+inline void TRndDriver::DisableVertexTexture(unsigned int stage) // FUNCTION: SHH360 0x828b5040 ?DisableVertexTexture@TRndDriver@@SAXI@Z
 {
 	enum { VERTEX_TEXTURE_STAGE = 0x80000000 };
 	DisableTexture(stage | VERTEX_TEXTURE_STAGE);

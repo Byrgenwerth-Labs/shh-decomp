@@ -23,7 +23,7 @@ namespace
 	private:
 		TArray<TRndFont::TUnicodeMap*> m_maps;
 	};
-
+// flags-x360: /D RND_HINT_INTERNAL
 	// GLOBAL: SHH 0x11dfc7dc
 	TUnicodeMapFactory* gpUnicodeMapFactory;
 
@@ -975,3 +975,101 @@ template TCharCoords* TArray<TCharCoords>::Allocate(int);
 // FUNCTION: SHH 0x10fe4e40 ?OnHeapSwitch@?$TArray@PAUTRndFont@@@@UAEXXZ // FUNCTION: SHH360 0x8281ade0
 // FUNCTION: SHH 0x10fe4e80 ?OnHeapReset@?$TArray@PAUTRndFont@@@@UAEXXZ // FUNCTION: SHH360 0x8281ca48
 // FUNCTION: SHH 0x10fe4f80 ??1?$TArray@PAUTRndFont@@@@UAE@XZ // FUNCTION: SHH360 0x8281c9d0
+
+// Xbox 360 inline and compiler-generated functions.
+// FUNCTION: SHH360 0x8281a970 ?_Fill@std@@YAXPAE0H@Z
+// FUNCTION: SHH360 0x8281a988 ??1TRndVisualHint@@UAA@XZ
+// FUNCTION: SHH360 0x8281a9f0 ??0TCharCoords@@QAA@HHHH@Z
+// FUNCTION: SHH360 0x8281aa08 ??ATCharCoords@@QBAHH@Z
+// FUNCTION: SHH360 0x8281ad10 ??0?$TArray@D@@QAA@XZ
+// FUNCTION: SHH360 0x8281ad68 ?OnHeapSwitch@?$TArray@D@@UAAXXZ
+// FUNCTION: SHH360 0x8281ae00 ?Length@?$TArray@PAUTRndFont@@@@QBAHXZ
+// FUNCTION: SHH360 0x8281ae08 ?Begin@?$TArray@PAUTRndFont@@@@QAAPAPAUTRndFont@@XZ
+// FUNCTION: SHH360 0x8281ae10 ?End@?$TArray@PAUTRndFont@@@@QAAPAPAUTRndFont@@XZ
+// FUNCTION: SHH360 0x8281af60 ?Length@?$TArray@PAUTUnicodeMap@TRndFont@@@@QBAHXZ
+// FUNCTION: SHH360 0x8281af68 ?Begin@?$TArray@PAUTUnicodeMap@TRndFont@@@@QAAPAPAUTUnicodeMap@TRndFont@@XZ
+// FUNCTION: SHH360 0x8281af70 ?End@?$TArray@PAUTUnicodeMap@TRndFont@@@@QAAPAPAUTUnicodeMap@TRndFont@@XZ
+// FUNCTION: SHH360 0x8281af88 ??0?$TArray@UTCharCoords@@@@QAA@XZ
+// FUNCTION: SHH360 0x8281b000 ?Length@?$TArray@UTCharCoords@@@@QBAHXZ
+// FUNCTION: SHH360 0x8281b018 ?IsPtrType@?$type_utils@UTNormalizedCharCoords@TRndFont@@@@SA_NXZ
+// FUNCTION: SHH360 0x8281b020 ?IsInGlobalHeap@?$type_utils@UTNormalizedCharCoords@TRndFont@@@@SA_NABUTNormalizedCharCoords@TRndFont@@@Z
+// FUNCTION: SHH360 0x8281b028 ?IsPtrType@?$type_utils@D@@SA_NXZ
+// FUNCTION: SHH360 0x8281b030 ?IsInGlobalHeap@?$type_utils@D@@SA_NABD@Z
+// FUNCTION: SHH360 0x8281b038 ?IsPtrType@?$type_utils@PAUTRndFont@@@@SA_NXZ
+// FUNCTION: SHH360 0x8281b040 ?IsInGlobalHeap@?$type_utils@PAUTRndFont@@@@SA_NPBUTRndFont@@@Z
+// FUNCTION: SHH360 0x8281b058 ?IsPtrType@?$type_utils@PAUTUnicodeMap@TRndFont@@@@SA_NXZ
+// FUNCTION: SHH360 0x8281b060 ?IsInGlobalHeap@?$type_utils@PAUTUnicodeMap@TRndFont@@@@SA_NPBUTUnicodeMap@TRndFont@@@Z
+// FUNCTION: SHH360 0x8281b068 ?IsPtrType@?$type_utils@UTCharCoords@@@@SA_NXZ
+// FUNCTION: SHH360 0x8281b070 ?IsInGlobalHeap@?$type_utils@UTCharCoords@@@@SA_NABUTCharCoords@@@Z
+// FUNCTION: SHH360 0x8281b078 ?Begin@?$TArray@UTNormalizedCharCoords@TRndFont@@@@QAAPAUTNormalizedCharCoords@TRndFont@@XZ
+// FUNCTION: SHH360 0x8281b108 ?Begin@?$TArray@D@@QAAPADXZ
+// FUNCTION: SHH360 0x8281b110 ?At@?$TArray@D@@QBAABDH@Z
+// FUNCTION: SHH360 0x8281b2d0 ??$PreCache@UTTextReader@@@TResourceManager@@QAAXAAU?$TResource@UTTextReader@@@@ABUTIDString@@II@Z
+// FUNCTION: SHH360 0x8281b310 ?Begin@?$TArray@UTCharCoords@@@@QAAPAUTCharCoords@@XZ
+// FUNCTION: SHH360 0x8281b318 ?End@?$TArray@UTCharCoords@@@@QAAPAUTCharCoords@@XZ
+// FUNCTION: SHH360 0x8281b3b8 ?Length@?$TArray@UTNormalizedCharCoords@TRndFont@@@@QBAHXZ
+// FUNCTION: SHH360 0x8281b3e8 ??$DestroyOpt@PAUTNormalizedCharCoords@TRndFont@@@detail@opt@@YAXPAUTNormalizedCharCoords@TRndFont@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x8281b3f0 ?Length@?$TArray@D@@QBAHXZ
+// FUNCTION: SHH360 0x8281b3f8 ?Allocate@?$TArray@D@@CAPADH@Z
+// FUNCTION: SHH360 0x8281b420 ??$DestroyOpt@PAD@detail@opt@@YAXPAD0U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x8281b428 ??$DestroyOpt@PAPAUTRndFont@@@detail@opt@@YAXPAPAUTRndFont@@0U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x8281b430 ??$UninitializedCopyOpt@PAPAUTRndFont@@PAPAU1@@detail@opt@@YAXPAPAUTRndFont@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x8281b458 ??$MoveOpt@PAUTRndFont@@@detail@opt@@YAXPAPAUTRndFont@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x8281b4f8 ??$DestroyOpt@PAPAUTUnicodeMap@TRndFont@@@detail@opt@@YAXPAPAUTUnicodeMap@TRndFont@@0U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x8281b500 ??$_Find@PAPAUTRndFont@@PAU1@@std@@YAPAPAUTRndFont@@PAPAU1@0ABQAU1@@Z
+// FUNCTION: SHH360 0x8281b528 ??$_Checked_assign_from_base@PAPAUTRndFont@@@std@@YAXAAPAPAUTRndFont@@ABQAPAU1@@Z
+// FUNCTION: SHH360 0x8281b560 ??$DestroyOpt@PAUTCharCoords@@@detail@opt@@YAXPAUTCharCoords@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x8281b578 ??$UninitializedCopyOpt@PADPAD@detail@opt@@YAXPAD00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x8281b5a0 ??$MoveOpt@D@detail@opt@@YAXPAD00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x8281b5b8 ??$_Checked_base@PAE@std@@YAPAEAAPAEU_Unchanged_checked_iterator_base_type_tag@0@@Z
+// FUNCTION: SHH360 0x8281b5d0 ??$UninitializedCopyOpt@PAPAUTUnicodeMap@TRndFont@@PAPAU12@@detail@opt@@YAXPAPAUTUnicodeMap@TRndFont@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x8281b5f8 ??$_Checked_base@PAPAUTRndFont@@@std@@YAPAPAUTRndFont@@AAPAPAU1@U_Unchanged_checked_iterator_base_type_tag@0@@Z
+// FUNCTION: SHH360 0x8281b618 ??$placement_new@UTNormalizedCharCoords@TRndFont@@U12@@@YAPAUTNormalizedCharCoords@TRndFont@@PAXABU01@@Z
+// FUNCTION: SHH360 0x8281b6c8 ??$MoveOpt@PAUTUnicodeMap@TRndFont@@@detail@opt@@YAXPAPAUTUnicodeMap@TRndFont@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x8281b6e8 ??$placement_new@UTCharCoords@@U1@@@YAPAUTCharCoords@@PAXABU0@@Z
+// FUNCTION: SHH360 0x8281b998 ??_F?$TResource@UTRndTexture@@@@QAAXXZ
+// FUNCTION: SHH360 0x8281bb00 ??A?$TArray@UTNormalizedCharCoords@TRndFont@@@@QBAABUTNormalizedCharCoords@TRndFont@@H@Z
+// FUNCTION: SHH360 0x8281bb08 ??A?$TArray@D@@QBAABDH@Z
+// FUNCTION: SHH360 0x8281bb30 ??$PreCache@UTTextReader@@@TResourceManager@@QAAXAAU?$TResource@UTTextReader@@@@ABUTFileName@@II@Z
+// FUNCTION: SHH360 0x8281bb90 ??A?$TArray@UTCharCoords@@@@QAAAAUTCharCoords@@H@Z
+// FUNCTION: SHH360 0x8281bb98 ?End@?$TArray@UTNormalizedCharCoords@TRndFont@@@@QAAPAUTNormalizedCharCoords@TRndFont@@XZ
+// FUNCTION: SHH360 0x8281bbb0 ??$Destroy@PAUTNormalizedCharCoords@TRndFont@@@opt@@YAXPAUTNormalizedCharCoords@TRndFont@@0@Z
+// FUNCTION: SHH360 0x8281bbb8 ?End@?$TArray@D@@QAAPADXZ
+// FUNCTION: SHH360 0x8281bbc8 ??$Destroy@PAD@opt@@YAXPAD0@Z
+// FUNCTION: SHH360 0x8281bbd0 ??$Destroy@PAPAUTRndFont@@@opt@@YAXPAPAUTRndFont@@0@Z
+// FUNCTION: SHH360 0x8281bbd8 ??$UninitializedCopy@PAPAUTRndFont@@PAPAU1@@opt@@YAXPAPAUTRndFont@@00@Z
+// FUNCTION: SHH360 0x8281bc00 ??$Move@PAPAUTRndFont@@PAPAU1@@opt@@YAXPAPAUTRndFont@@00@Z
+// FUNCTION: SHH360 0x8281bc28 ??$Destroy@PAPAUTUnicodeMap@TRndFont@@@opt@@YAXPAPAUTUnicodeMap@TRndFont@@0@Z
+// FUNCTION: SHH360 0x8281bc30 ??$Destroy@PAUTCharCoords@@@opt@@YAXPAUTCharCoords@@0@Z
+// FUNCTION: SHH360 0x8281bd00 ?Erase@?$TArray@D@@QAAXPAD0@Z
+// FUNCTION: SHH360 0x8281bd98 ??$UninitializedCopy@PADPAD@opt@@YAXPAD00@Z
+// FUNCTION: SHH360 0x8281bdc0 ??$Move@PADPAD@opt@@YAXPAD00@Z
+// FUNCTION: SHH360 0x8281be90 ??$_Checked_base@PAE@std@@YAPAEAAPAE@Z
+// FUNCTION: SHH360 0x8281bea8 ??$UninitializedCopy@PAPAUTUnicodeMap@TRndFont@@PAPAU12@@opt@@YAXPAPAUTUnicodeMap@TRndFont@@00@Z
+// FUNCTION: SHH360 0x8281bed0 ??$_Checked_base@PAPAUTRndFont@@@std@@YAPAPAUTRndFont@@AAPAPAU1@@Z
+// FUNCTION: SHH360 0x8281bfa0 ??$UninitializedCopyOpt@PAUTNormalizedCharCoords@TRndFont@@PAU12@@detail@opt@@YAXPAUTNormalizedCharCoords@TRndFont@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x8281bfe8 ??$MoveOpt@PAUTNormalizedCharCoords@TRndFont@@PAU12@@detail@opt@@YAXPAUTNormalizedCharCoords@TRndFont@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x8281c0d0 ??$Move@PAPAUTUnicodeMap@TRndFont@@PAPAU12@@opt@@YAXPAPAUTUnicodeMap@TRndFont@@00@Z
+// FUNCTION: SHH360 0x8281c0f0 ??$UninitializedCopyOpt@PAUTCharCoords@@PAU1@@detail@opt@@YAXPAUTCharCoords@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x8281c138 ??$MoveOpt@PAUTCharCoords@@PAU1@@detail@opt@@YAXPAUTCharCoords@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x8281c8f0 ??1?$TArray@D@@UAA@XZ
+// FUNCTION: SHH360 0x8281c968 ?OnHeapReset@?$TArray@D@@UAAXXZ
+// FUNCTION: SHH360 0x8281ce38 ??_G?$TArray@D@@UAAPAXI@Z
+// FUNCTION: SHH360 0x8281cfc8 ?SetAllocLength@?$TArray@D@@QAAXH@Z
+// FUNCTION: SHH360 0x8281d0c8 ?Expand@?$TArray@D@@AAAXH@Z
+// FUNCTION: SHH360 0x8281d170 ?MoveToNewBuffer@?$TArray@D@@AAAXXZ
+// FUNCTION: SHH360 0x8281d330 ??$fill@PAEH@std@@YAXPAE0ABH@Z
+// FUNCTION: SHH360 0x8281d478 ??$find@PAPAUTRndFont@@PAU1@@std@@YAPAPAUTRndFont@@PAPAU1@0ABQAU1@@Z
+// FUNCTION: SHH360 0x8281d4a0 ??$UninitializedCopy@PAUTNormalizedCharCoords@TRndFont@@PAU12@@opt@@YAXPAUTNormalizedCharCoords@TRndFont@@00@Z
+// FUNCTION: SHH360 0x8281d4f0 ??$Move@PAUTNormalizedCharCoords@TRndFont@@PAU12@@opt@@YAXPAUTNormalizedCharCoords@TRndFont@@00@Z
+// FUNCTION: SHH360 0x8281d738 ??$UninitializedCopy@PAUTCharCoords@@PAU1@@opt@@YAXPAUTCharCoords@@00@Z
+// FUNCTION: SHH360 0x8281d788 ??$Move@PAUTCharCoords@@PAU1@@opt@@YAXPAUTCharCoords@@00@Z
+// FUNCTION: SHH360 0x8281d9a0 ??1TUnicodeMap@TRndFont@@QAA@XZ
+// FUNCTION: SHH360 0x8281d9a8 ?Reserve@?$TArray@D@@QAAXH@Z
+// FUNCTION: SHH360 0x8281d9c0 ?Add@?$TArray@D@@QAAHABD@Z
+// FUNCTION: SHH360 0x8281da70 ?Erase@?$TArray@PAUTRndFont@@@@QAAXPAPAUTRndFont@@@Z
+// FUNCTION: SHH360 0x8281dba0 ?Erase@?$TArray@PAUTUnicodeMap@TRndFont@@@@QAAXPAPAUTUnicodeMap@TRndFont@@@Z
+// FUNCTION: SHH360 0x8281eb08 ??_GTUnicodeMap@TRndFont@@QAAPAXI@Z
+// FUNCTION: SHH360 0x8281eb58 ?Reserve@?$TArray@UTNormalizedCharCoords@TRndFont@@@@QAAXH@Z
+// FUNCTION: SHH360 0x8281ef20 ?Reserve@?$TArray@UTCharCoords@@@@QAAXH@Z
+// FUNCTION: SHH360 0x8281f370 ??_GTRndFont@@QAAPAXI@Z

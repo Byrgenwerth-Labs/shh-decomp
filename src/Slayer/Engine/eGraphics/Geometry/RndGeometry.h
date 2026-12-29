@@ -26,7 +26,10 @@ struct TRndGeometryBoundData
 struct TRndVtxFormat;
 #ifdef _XBOX
 #include "../platform_specific/dx9/RndResource_DX9.h"
+#include "../platform_specific/dx9/RndDriver_DX9.h"
 #else
+#include <d3d9.h>
+enum { RND_PRIMITIVE_TRILIST = D3DPT_TRIANGLELIST, RND_PRIMITIVE_TRISTRIP = D3DPT_TRIANGLESTRIP, RND_PRIMITIVE_MAXNUM = -1 };
 struct TRndVertexBufferResource; struct TRndIndexBufferResource;
 #endif
 typedef TRndVertexBufferResource* TRndVertexBufferHandle;
@@ -70,7 +73,11 @@ private: friend struct TRndMeshStatic; friend struct TRndMesh; friend struct TRn
 	unsigned int m_numVtxStreams;
 	TRndVtxStream* m_pVtxStreams;
 	bool m_useIndex16;
+#ifdef _XBOX
+	TRndPrimitiveType m_primitiveType;
+#else
 	unsigned int m_primitiveType;
+#endif
 	unsigned int m_numIndices;
 #ifndef _XBOX
 	unsigned int unk90; // Vertex count passed to the PC indexed draw.
@@ -85,10 +92,10 @@ public:
 	void LoadFromArchive(TArchive& archive);
 	void LoadBlendShapeData(TArchive& archive);
 	void LoadHackForVertexBufferSkinning();
-	void SetFlags(unsigned int flags) { m_flags |= flags; }
+	void SetFlags(unsigned int flags) { m_flags |= flags; } // FUNCTION: SHH360 0x828668a0 ?SetFlags@TRndGeometry@@QAAXI@Z
 	unsigned int GetFlags(unsigned int) const;
 	unsigned int GetNumVtx() const;
-	unsigned int GetNumVtxStreams() const { return m_numVtxStreams; }
+	unsigned int GetNumVtxStreams() const { return m_numVtxStreams; } // FUNCTION: SHH360 0x82928e40 ?GetNumVtxStreams@TRndGeometry@@QBAIXZ
 	const TRndVtxFormat* GetVtxFormat() const { return m_pVtxFormat; }
 	void SetColorStream(unsigned short, void*);
 	virtual void Render();

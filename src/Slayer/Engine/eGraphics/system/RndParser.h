@@ -123,9 +123,9 @@ public:
 	static TRndParserTokenType NextToken(const char* buffer);
 	static void SetCurrentBuffer(const char* buffer);
 	static const char* GetCurrentBuffer();
-	static int GetLastInteger() { return m_lastInteger; }
-	static float GetLastFloat() { return m_lastFloat; }
-	static char* GetLastString() { return m_pLastString; }
+	static int GetLastInteger() { return m_lastInteger; } // FUNCTION: SHH360 0x828771a8 ?GetLastInteger@TRndParser@@SAHXZ
+	static float GetLastFloat() { return m_lastFloat; } // FUNCTION: SHH360 0x828771b8 ?GetLastFloat@TRndParser@@SAMXZ
+	static char* GetLastString() { return m_pLastString; } // FUNCTION: SHH360 0x828771c8 ?GetLastString@TRndParser@@SAPADXZ
 protected:
 	TRndParser();
 	~TRndParser();

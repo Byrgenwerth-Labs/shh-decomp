@@ -36,7 +36,7 @@ struct TRndWeatherStats
 	bool m_IsIndoor;
 	unsigned int m_type;
 
-	void Reset()
+	void Reset() // FUNCTION: SHH360 0x8299ad50 ?Reset@TRndWeatherStats@@QAAXXZ
 	{
 		m_Intensity = 0.0f;
 		m_IsIndoor = false;
@@ -78,7 +78,7 @@ public:
 	TRndWeatherSnow& GetSnowManager() { return m_SnowMgr; }
 	TRndWeatherFog& GetFogManager() { return m_fog[0]; }
 	TRndWeatherParticleFog& GetParticleFogManager() { return m_particleFog; }
-	float GetIntensity() const { return m_intensity; }
+	float GetIntensity() const { return m_intensity; } // FUNCTION: SHH360 0x829a1458 ?GetIntensity@TRndWeatherManager@@QBAMXZ
 	const TVector& GetWind() const { return m_vWind; }
 	void SetIntensity(float intensityMin, float changeTimeMin, float changeTimeMax, float intensity) { m_intensityMgr.SetIntensity(intensityMin, changeTimeMin, changeTimeMax, intensity); }
 	void SetFogIntensity(float fogIntensity) {}

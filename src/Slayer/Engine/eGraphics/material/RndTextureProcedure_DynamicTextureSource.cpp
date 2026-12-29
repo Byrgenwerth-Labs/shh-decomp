@@ -18,13 +18,13 @@
 
 
 
-TRndTextureProcedure_DynamicTextureSource::TRndTextureProcedure_DynamicTextureSource(): // FUNCTION: SHH 0x11079320 // STUB: SHH360 0x82890890
+TRndTextureProcedure_DynamicTextureSource::TRndTextureProcedure_DynamicTextureSource(): // FUNCTION: SHH 0x11079320 // FUNCTION: SHH360 0x82890890
 	TRndTextureProcedure(TYPE_DYNAMICTEXTURESOURCE, 1, TIDString("UnNamed")),
 	m_SamplerIndex(0)
 {
 }
 
-TRndTextureProcedure_DynamicTextureSource::TRndTextureProcedure_DynamicTextureSource(TResource<TRndMaterial>& material, unsigned int samplerIndex): // FUNCTION: SHH 0x110793d0 // STUB: SHH360 0x82890970
+TRndTextureProcedure_DynamicTextureSource::TRndTextureProcedure_DynamicTextureSource(TResource<TRndMaterial>& material, unsigned int samplerIndex): // FUNCTION: SHH 0x110793d0 // FUNCTION: SHH360 0x82890970
 	TRndTextureProcedure(TYPE_DYNAMICTEXTURESOURCE, 1, TIDString("UnNamed")),
 	m_SamplerIndex(samplerIndex)
 {
@@ -48,7 +48,7 @@ void TRndTextureProcedure_DynamicTextureSource::ExecuteUpdate() // FUNCTION: SHH
 {
 }
 
-void TRndTextureProcedure_DynamicTextureSource::ExecuteVisible(TRndRenderable* renderable) { // FUNCTION: SHH 0x110794f0 // STUB: SHH360 0x82890ac0
+void TRndTextureProcedure_DynamicTextureSource::ExecuteVisible(TRndRenderable* renderable) { // FUNCTION: SHH 0x110794f0 // FUNCTION: SHH360 0x82890ac0
 	TRndDynamicTexture* pTexture = GetInputMapping(0).GetTexture();
 	if (pTexture) {
 		renderable->AddVisualHintToMaterial(m_Material,
@@ -66,3 +66,6 @@ TRndDynamicTexture* TRndTextureProcedure_DynamicTextureSource::GetOutputTextureI
 }
 
 // FUNCTION: SHH 0x11079800 ??_GTRndTextureProcedure_DynamicTextureSource@@UAEPAXI@Z // FUNCTION: SHH360 0x82890910
+
+// Xbox 360 inline and compiler-generated functions.
+// FUNCTION: SHH360 0x828907a0 ?GetTexture@InputMapping@TRndTextureProcedure@@QAAPAUTRndDynamicTexture@@XZ

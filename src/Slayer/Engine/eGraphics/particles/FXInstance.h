@@ -44,7 +44,7 @@ public:
 #endif
 	virtual TFXType GetType() const = 0;
 	virtual bool Init(TResource<TFXTemplate>&) { return true; } // FUNCTION: SHH 0x10ffa970 // FUNCTION: SHH360 0x82834258
-	unsigned char GetState() const { return m_aCurrentState; }
+	unsigned char GetState() const { return m_aCurrentState; } // FUNCTION: SHH360 0x82835de0 ?GetState@TFXInstance@@QBAEXZ
 	virtual bool SetTemplate(TResource<TFXTemplate>& pTemplate);
 	virtual void Reset(const TMatrix4& ptmParent);
 	virtual void SetRenderOptions(unsigned int) {}
@@ -57,10 +57,10 @@ public:
 	virtual int Render(const TMatrix4&, const TMatrix4&, float) = 0;
 	void SetActiveMatrix(const TMatrix4&);
 	const TMatrix4& GetActiveMatrix() const;
-	void SetOffset(TMatrix4* ptmOffset) { m_ptmOffset = ptmOffset; m_bPropUpdated = true; }
+	void SetOffset(TMatrix4* ptmOffset) { m_ptmOffset = ptmOffset; m_bPropUpdated = true; } // FUNCTION: SHH360 0x8282cc08 ?SetOffset@TFXInstance@@QAAXPAUTMatrix4@@@Z
 	TMatrix4* GetOffset();
 	void Scale(float fScaleAmount, bool bAbsolute);
-	void SetLockInstanceTime(float fTime) { m_fTimeToFreeze = fTime; }
+	void SetLockInstanceTime(float fTime) { m_fTimeToFreeze = fTime; } // FUNCTION: SHH360 0x8282cc40 ?SetLockInstanceTime@TFXInstance@@QAAXM@Z
 	TResource<TFXTemplate>& GetTemplate();
 	const TResource<TFXTemplate>& GetTemplate() const;
 	static const char* GetStateName(unsigned char aState);
@@ -87,7 +87,7 @@ public:
 inline TResource<TFXTemplate>& TFXInstance::GetTemplate() { return m_pTemplate; }
 inline const TResource<TFXTemplate>& TFXInstance::GetTemplate() const { return m_pTemplate; }
 
-inline void TFXInstance::Scale(float fScaleAmount, bool bAbsolute)
+inline void TFXInstance::Scale(float fScaleAmount, bool bAbsolute) // FUNCTION: SHH360 0x8282cc18 ?Scale@TFXInstance@@QAAXM_N@Z
 {
 	m_fScale = bAbsolute ? fScaleAmount : m_fScale * fScaleAmount;
 	m_bPropUpdated = true;

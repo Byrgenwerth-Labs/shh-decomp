@@ -841,3 +841,7 @@ void TRndWeatherSnow::SetSnowTexture(TResource<TRndTexture>& texture) // FUNCTIO
 
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x1118a8a0 ??_ETSnowParticleSystem@@UAEPAXI@Z // FUNCTION: SHH360 0x829a6568
+
+// Xbox 360 inline and compiler-generated functions.
+// FUNCTION: SHH360 0x829a4d08 ?GetSnowDensity@TRndWeatherSnow@@ABAMXZ
+// FUNCTION: SHH360 0x829a6558 ??1TSnowParticleSystem@@UAA@XZ

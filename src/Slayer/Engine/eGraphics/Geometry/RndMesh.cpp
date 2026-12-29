@@ -1552,3 +1552,15 @@ void TRndMeshRef::SynchronizeForMultiThreading() // FUNCTION: SHH 0x1104e1d0 // 
 
 template TRndGeometry* array_pool_new<TRndGeometry>(unsigned int);
 template TResource<TRndMaterial>* array_pool_new<TResource<TRndMaterial>>(unsigned int);
+
+// Xbox 360 inline and compiler-generated functions.
+// FUNCTION: SHH360 0x82866700 ??0TRndSMData@@QAA@I@Z
+// FUNCTION: SHH360 0x82866f60 ??4TRndGeometryBoundData@@QAAAAU0@ABU0@@Z
+// FUNCTION: SHH360 0x82866fc0 ??4TRndVisualHint@@QAAAAU0@ABU0@@Z
+// FUNCTION: SHH360 0x82867588 ??I?$TRndMergeableFlags@G@@QBAGG@Z
+// FUNCTION: SHH360 0x82867598 ?GetPtr@?$TResource@UTRndModel@@@@QBAPBUTRndModel@@XZ
+// FUNCTION: SHH360 0x82867c10 ??_F?$TResource@UTRndMaterial@@@@QAAXXZ
+// FUNCTION: SHH360 0x82867c20 ??4TRndVisualHintQueue@@QAAAAU0@ABU0@@Z
+// FUNCTION: SHH360 0x82868a20 ??I?$TRndThreadSafeMergeableFlags@G@@QBAGG@Z
+// FUNCTION: SHH360 0x82868db8 ??_ETRndMeshStatic@@WDE@AAPAXI@Z
+// FUNCTION: SHH360 0x82868e88 ??_ETRndMeshDynamic@@WEA@AAPAXI@Z

@@ -450,3 +450,5 @@ bool TFXEventMapper::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x1101f800 /
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x110201b0 ??_ETFXEventMapper@@UAEPAXI@Z // FUNCTION: SHH360 0x82848b70
 
+// Xbox 360 inline and compiler-generated functions.
+// FUNCTION: SHH360 0x82848a38 ??0TFXEventMap@@QAA@XZ

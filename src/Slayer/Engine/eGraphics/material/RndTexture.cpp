@@ -470,3 +470,8 @@ void TRndTexture::Resource_MapUnload(void* pData) // FUNCTION: SHH 0x11069b90 //
 // FUNCTION: SHH 0x1106a5a0 ?Allocate@?$TResource@UTRndTexture@@@@QAE_NW4RESOURCETYPE@@@Z // STUB: SHH360 0x8287fff8
 // FUNCTION: SHH 0x1106a7e0 ??$array_pool_new@PAE@@YAPAPAEI@Z // FUNCTION: SHH360 0x8287f9f8
 // FUNCTION: SHH 0x1106a840 ??$pool_new@UTRndTexture@@@@YAPAUTRndTexture@@XZ // FUNCTION: SHH360 0x8287fa60
+
+// Xbox 360 inline and compiler-generated functions.
+// FUNCTION: SHH360 0x8287f200 ?SwapEndian@TSYTImageHeader@@QAAXXZ
+// FUNCTION: SHH360 0x8287f4e0 ?IsPowerOf2Texture@TSYTImageHeader@@QBA_NXZ
+// FUNCTION: SHH360 0x8287f518 ?IsDivisibleBy4@TSYTImageHeader@@QBA_NI@Z

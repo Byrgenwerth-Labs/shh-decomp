@@ -27,3 +27,6 @@ void TRndVFXMotionBlur::SetCameraBlurMultiplier(float multiplier) // FUNCTION: S
 
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x11160af0 ??_ETRndVFXMotionBlur@@UAEPAXI@Z // FUNCTION: SHH360 0x8297fd40
+
+// Xbox 360 inline and compiler-generated functions.
+// FUNCTION: SHH360 0x8297fd20 ??1TRndVFXMotionBlur@@UAA@XZ

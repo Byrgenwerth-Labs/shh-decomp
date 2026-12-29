@@ -9,7 +9,7 @@
 enum
 {
 	RND_STACK_BANKS = 256,
-	RND_STACK_BUFFERS = 1,
+	RND_STACK_BUFFERS = RND_THREAD_BUFFER_COUNT == 2 ? 3 : 1,
 	RND_STACK_BACKGROUND_BUFFER = 2,
 	RND_MAX_HEAPS = 16,
 	RND_POOLS_PER_BLOCK = 128
@@ -279,12 +279,13 @@ inline void* TRndMemoryData::Pop() // FUNCTION: SHH 0x111533d0 // FUNCTION: SHH3
 
 
 
-
-
-static inline unsigned int GetStackBufferIndex()
+#include "rndDeviceManager.h"
+#ifndef _XBOX
+static inline unsigned int StackBufferIndex()
 {
 	return 0;
 }
+#endif
 
 
 
@@ -328,8 +329,7 @@ static inline unsigned int GetStackBufferIndex()
 
 
 
-
-void TRndMemory::OnMapUnload() // FUNCTION: SHH 0x11151270 // STUB: SHH360 0x8296ff20
+void TRndMemory::OnMapUnload() // FUNCTION: SHH 0x11151270 // FUNCTION: SHH360 0x8296ff20
 {
 	for (int i = 0; i < RND_STACK_BUFFERS; ++i)
 		s_memoryInstance[i].OnMapUnload();
@@ -344,6 +344,18 @@ void TRndMemory::OnMapUnload() // FUNCTION: SHH 0x11151270 // STUB: SHH360 0x829
 
 
 
+#ifdef _XBOX
+int StackBufferIndex() // FUNCTION: SHH360 0x8296f0c8
+{
+
+	bool bIsRenderThread = RndCurrentThreadID() == TRndDeviceManager::GetRenderThreadID();
+	bool bIsOwnerThread = TRndDeviceManager::GetOwnerThread() == RndCurrentThreadID();
+
+	ASSERTMSG((bIsRenderThread || bIsOwnerThread), "Cannot call from this thread!");
+
+	return RndThreadIndex() ? RND_STACK_BACKGROUND_BUFFER : s_stackMainBuffer;
+}
+#endif
 
 
 
@@ -357,25 +369,13 @@ void TRndMemory::OnMapUnload() // FUNCTION: SHH 0x11151270 // STUB: SHH360 0x829
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-void TRndStackPool::Init(unsigned int bankSize, unsigned int preAllocSize) // FUNCTION: SHH 0x111512e0 // STUB: SHH360 0x8296f178
+void TRndStackPool::Init(unsigned int bankSize, unsigned int preAllocSize) // FUNCTION: SHH 0x111512e0 // FUNCTION: SHH360 0x8296f178
 {
 	if (preAllocSize == 0)
 		preAllocSize = bankSize;
 
 	unsigned int bgSize = preAllocSize;
-	unsigned int mainSize = preAllocSize;
+	unsigned int mainSize = RND_THREAD_BUFFER_COUNT == 2 ? preAllocSize / 4 : preAllocSize;
 	for (int i = 0; i < RND_STACK_BUFFERS; ++i)
 		s_memoryInstance[i].Init(bankSize, i == RND_STACK_BACKGROUND_BUFFER ? bgSize : mainSize);
 
@@ -391,7 +391,7 @@ void TRndStackPool::Init(unsigned int bankSize, unsigned int preAllocSize) // FU
 
 
 
-void TRndStackPool::Shutdown() // FUNCTION: SHH 0x11151360 // STUB: SHH360 0x8296f1e8
+void TRndStackPool::Shutdown() // FUNCTION: SHH 0x11151360 // FUNCTION: SHH360 0x8296f1e8
 {
 	for (int i = 0; i < RND_STACK_BUFFERS; ++i)
 		s_memoryInstance[i].Shutdown();
@@ -400,12 +400,12 @@ void TRndStackPool::Shutdown() // FUNCTION: SHH 0x11151360 // STUB: SHH360 0x829
 
 
 
-void TRndStackPool::Clear() // FUNCTION: SHH 0x111513a0 // STUB: SHH360 0x8296f238
+void TRndStackPool::Clear() // FUNCTION: SHH 0x111513a0 // FUNCTION: SHH360 0x8296f238
 {
-	unsigned int index = GetStackBufferIndex();
+	unsigned int index = StackBufferIndex();
 	if (index != RND_STACK_BACKGROUND_BUFFER)
 	{
-		s_stackMainBuffer = (s_stackMainBuffer + 1) & (RND_STACK_BUFFERS - 1);
+		s_stackMainBuffer = (s_stackMainBuffer - 1) & (RND_THREAD_BUFFER_COUNT - 1);
 		index = s_stackMainBuffer;
 	}
 	s_memoryInstance[index].Clear();
@@ -418,19 +418,19 @@ void TRndStackPool::Clear() // FUNCTION: SHH 0x111513a0 // STUB: SHH360 0x8296f2
 
 void* TRndStackPool::Alloc(const unsigned int size, const eRndStackAlignment alignment) // FUNCTION: SHH 0x11151420 // STUB: SHH360 0x8296f2a0
 {
-	return s_memoryInstance[GetStackBufferIndex()].Alloc(size, alignment);
+	return s_memoryInstance[StackBufferIndex()].Alloc(size, alignment);
 }
 
 
 void* TRndStackPool::Push(const unsigned int size, const eRndStackAlignment alignment) // FUNCTION: SHH 0x11151490 // STUB: SHH360 0x8296f480
 {
-	return s_memoryInstance[GetStackBufferIndex()].Push(size, alignment);
+	return s_memoryInstance[StackBufferIndex()].Push(size, alignment);
 }
 
 
 void* TRndStackPool::Pop() // FUNCTION: SHH 0x111514c0 // STUB: SHH360 0x8296f680
 {
-	return s_memoryInstance[GetStackBufferIndex()].Pop();
+	return s_memoryInstance[StackBufferIndex()].Pop();
 }
 
 
@@ -550,7 +550,7 @@ TRndHeap::~TRndHeap() // FUNCTION: SHH 0x111519c0 // STUB: SHH360 0x829704f0
 
 
 
-void TRndHeap::Init(void* pHeapMem, unsigned int heapSize, unsigned int hiZSize) // FUNCTION: SHH 0x11151a80 // STUB: SHH360 0x82970558
+void TRndHeap::Init(void* pHeapMem, unsigned int heapSize, unsigned int hiZSize) // FUNCTION: SHH 0x11151a80 // FUNCTION: SHH360 0x82970558
 {
 	Mem_PushCategory("Rnd Heap", MEMORYGROUP_RENDERER_SYSTEM);
 	m_baseAddress = reinterpret_cast<unsigned int>(pHeapMem);
@@ -568,6 +568,10 @@ void TRndHeap::Init(void* pHeapMem, unsigned int heapSize, unsigned int hiZSize)
 	m_ppDeadPool = &m_pDeadPoolBottom->m_pNextDead;
 	if (!m_pThreadSafetyMutex)
 		m_pThreadSafetyMutex = new TMutex;
+#ifdef _XBOX
+	m_baseHiZSize = hiZSize;
+	m_pDeadPoolBottom->m_HiZSize = 0x5000;
+#endif
 	m_debugStats.m_memBudget = m_baseSize;
 	m_debugStats.m_memRemaining = heapSize;
 	m_debugStats.m_memFailed = 0;
@@ -578,10 +582,6 @@ void TRndHeap::Init(void* pHeapMem, unsigned int heapSize, unsigned int hiZSize)
 		m_debugStats.m_categoryStats[i].Clear();
 	Mem_PopCategory("Rnd Heap");
 }
-
-
-
-
 
 
 
@@ -683,7 +683,7 @@ void TRndHeap::OnMapUnload() // FUNCTION: SHH 0x11151c80 // FUNCTION: SHH360 0x8
 
 
 
-void TRndHeap::Shutdown() // FUNCTION: SHH 0x11151c90 // STUB: SHH360 0x82970090
+void TRndHeap::Shutdown() // FUNCTION: SHH 0x11151c90 // FUNCTION: SHH360 0x82970090
 {
 	while (m_pPoolBlocks)
 		FreePoolBlock(m_pPoolBlocks);
@@ -1514,7 +1514,7 @@ TRndHeap::TPoolBlock* TRndHeap::AllocPoolBlock() // FUNCTION: SHH 0x11152420 // 
 
 
 
-void TRndHeap::FreePoolBlock(TRndHeap::TPoolBlock* pBlock) // FUNCTION: SHH 0x111525e0 // STUB: SHH360 0x8296fdf0
+void TRndHeap::FreePoolBlock(TRndHeap::TPoolBlock* pBlock) // FUNCTION: SHH 0x111525e0 // FUNCTION: SHH360 0x8296fdf0
 {
 	TPoolBlock* pNext = pBlock->m_pNext;
 	if (pNext)
@@ -1533,7 +1533,7 @@ void TRndHeap::FreePoolBlock(TRndHeap::TPoolBlock* pBlock) // FUNCTION: SHH 0x11
 
 
 
-TRndHeap::TPoolBlock::TPoolBlock() // FUNCTION: SHH 0x11152640 // STUB: SHH360 0x8296fe28
+TRndHeap::TPoolBlock::TPoolBlock() // FUNCTION: SHH 0x11152640 // FUNCTION: SHH360 0x8296fe28
 {
 	m_pPool = new TRndPool[RND_POOLS_PER_BLOCK];
 	m_pNext = 0;
@@ -1567,8 +1567,20 @@ void TRndPool::Reset() // FUNCTION: SHH 0x11153ce0
 	m_pNextDead = 0;
 	m_pNeighbourPrev = 0;
 	m_pNeighbourNext = 0;
+#ifdef _XBOX
+	m_offsetEDRAMHiZ = 0;
+	m_HiZSize = 0;
+#endif
 	m_pCategoryStats = 0;
 }
 
 // FUNCTION: SHH 0x11153680 ??1TMutexSectionLocker@@QAE@XZ // STUB: SHH360 0x8296e7b0
 // FUNCTION: SHH 0x11153c50 ??_ETPoolBlock@TRndHeap@@QAEPAXI@Z // FUNCTION: SHH360 0x82970220
+
+// Xbox 360 inline and compiler-generated functions.
+// FUNCTION: SHH360 0x8296e7c8 ??0TRndPool@@AAA@XZ
+// FUNCTION: SHH360 0x8296e810 ?Clean@TRndStackBank@@QAAXXZ
+// FUNCTION: SHH360 0x8296e828 ??0TRndMemoryData@@QAA@XZ
+// FUNCTION: SHH360 0x8296e940 ?Clear@TRndMemoryData@@QAAXXZ
+// FUNCTION: SHH360 0x8296f818 ??0TRndHeapDebug@@QAA@XZ
+// FUNCTION: SHH360 0x8296f830 ?GetName@TRndHeapDebug@@QAAPBDXZ

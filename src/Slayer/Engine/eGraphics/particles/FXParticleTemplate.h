@@ -155,9 +155,9 @@ struct TFXParticleTemplate : public TFXTemplate
 	virtual void SetName(const char* pszName) { m_Description.Set("%s", pszName); } // FUNCTION: SHH 0x1101bf20 // FUNCTION: SHH360 0x82843dc8
 	virtual bool IsNamed(const char* pszNameToCheck) const { return StrICmp(*m_Description, pszNameToCheck) == 0; } // FUNCTION: SHH 0x1101bf50 // FUNCTION: SHH360 0x82844a40
 	virtual bool PreCache();
-	TResource<TRndTexture>& GetTexture() { return m_hndTexture; }
-	TResource<TRndTexture>& GetNormalMap() { return m_hndNormalTexture; }
-	TResource<TRndTexture>& GetHeightMap() { return m_hndHeightTexture; }
+	TResource<TRndTexture>& GetTexture() { return m_hndTexture; } // FUNCTION: SHH360 0x82837198 ?GetTexture@TFXParticleTemplate@@QAAAAU?$TResource@UTRndTexture@@@@XZ
+	TResource<TRndTexture>& GetNormalMap() { return m_hndNormalTexture; } // FUNCTION: SHH360 0x828371a0 ?GetNormalMap@TFXParticleTemplate@@QAAAAU?$TResource@UTRndTexture@@@@XZ
+	TResource<TRndTexture>& GetHeightMap() { return m_hndHeightTexture; } // FUNCTION: SHH360 0x828371a8 ?GetHeightMap@TFXParticleTemplate@@QAAAAU?$TResource@UTRndTexture@@@@XZ
 	virtual void Serialize(TArchive& aArchive);
 	static void* ResourceSerialize(TArchive& aArchive, int archiveLength, const TFileName& filename, void* pAppData);
 	static void ResourceFree(void* pData);

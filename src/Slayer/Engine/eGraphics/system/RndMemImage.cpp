@@ -348,3 +348,8 @@ void TRndMemImage::PatchGlobalPointers(TArchive& archive) // FUNCTION: SHH 0x111
 
 unsigned int TRndMemImage::s_pNumVTablePointers[8];
 unsigned int* TRndMemImage::s_ppVTablePointers[8];
+
+// Xbox 360 inline and compiler-generated functions.
+// FUNCTION: SHH360 0x8296da98 ??2TRndGeometry@@SAPAXIPAX@Z
+// FUNCTION: SHH360 0x8296daa8 ??2TRndModel@@SAPAXIPAX@Z
+// FUNCTION: SHH360 0x8296dab0 ??2TRndClothMesh@@SAPAXIPAX@Z

@@ -65,7 +65,7 @@ public:
 		return 0;
 	}
 	TRndTexture* GetStencilBuffer(eRndShadowMapID);
-	TRndTexture* GetRenderTarget(eRndShadowMapID destID) { return GetBuffer(destID); }
+	TRndTexture* GetRenderTarget(eRndShadowMapID destID) { return GetBuffer(destID); } // FUNCTION: SHH360 0x82914c98 ?GetRenderTarget@TRndShadowMapCache@@QAAPAUTRndTexture@@W4eRndShadowMapID@@@Z
 };
 
 struct TRndShadowMap;

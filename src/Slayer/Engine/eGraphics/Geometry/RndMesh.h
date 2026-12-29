@@ -171,7 +171,7 @@ public:
 	void MemoryImagePostLoad();
 	void SetupFlagsAndPatchClothMeshes();
 	void CreateFromTemplate(const TRndMeshStatic* pTemplate, const TResource<TRndModel>& pParentModel);
-	bool IsValidForCurrentCamera(TRndCameraBase* pCamera) const { return IsInvisible() ? false : IsMeshValidForCamera(pCamera); }
+	bool IsValidForCurrentCamera(TRndCameraBase* pCamera) const { return IsInvisible() ? false : IsMeshValidForCamera(pCamera); } // FUNCTION: SHH360 0x82937a10 ?IsValidForCurrentCamera@TRndMeshStatic@@QBA_NPAUTRndCameraBase@@@Z
 	virtual ~TRndMeshStatic();
 	virtual void Render();
 	virtual void PrepareRender();
@@ -231,14 +231,14 @@ public:
 	virtual bool IsCurrentlyVisibleToCamera() const; // override, rndmesh.cpp:166
 };
 
-inline const TIDString& TRndMesh::GetNameID() const { return m_name; }
+inline const TIDString& TRndMesh::GetNameID() const { return m_name; } // FUNCTION: SHH360 0x828668b8 ?GetNameID@TRndMesh@@QBAABUTIDString@@XZ
 inline unsigned int TRndMesh::GetFlags(unsigned int flags) const { return m_flags & flags; }
 
 inline const TRndMeshStatic* TRndMesh::GetTemplate() const { return m_pTemplate; }
 inline const char* TRndMesh::GetName() const { return m_pName; }
 inline unsigned short TRndMesh::GetNumGeometries() const { return m_numGeometries; }
 inline TRndGeometry* TRndMesh::GetGeometryList() const { return m_pGeometries; }
-inline TResource<TRndMaterial>* TRndMesh::GetMaterialList() const { return m_pMaterials; }
+inline TResource<TRndMaterial>* TRndMesh::GetMaterialList() const { return m_pMaterials; } // FUNCTION: SHH360 0x828668d8 ?GetMaterialList@TRndMesh@@QBAPAU?$TResource@UTRndMaterial@@@@XZ
 
 inline void TRndMeshStatic::PrepareRender() {} // FUNCTION: SHH 0x1104f5b0 // FUNCTION: SHH360 0x82868db0
 inline void TRndMeshDynamic::PrepareRender() {} // FUNCTION: SHH 0x1104f6c0 // FUNCTION: SHH360 0x82868e80

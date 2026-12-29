@@ -570,3 +570,21 @@ void TFXStripInstance::RenderStripDebug() // FUNCTION: SHH 0x1100c240 // FUNCTIO
 // FUNCTION: SHH 0x1100e510 ?Expand@?$TCircularArray@UTFXStripSegment@@@@QAEXH@Z // Recover circular array capacity rounding and wrapped data migration. // FUNCTION: SHH360 0x8283fec8
 // FUNCTION: SHH 0x1100e6a0 ??1?$TCircularArray@UTFXStripSegment@@@@QAE@XZ // FUNCTION: SHH360 0x8283dad0
 // FUNCTION: SHH 0x1100e6d0 ?Copy@?$TCircularArray@UTFXStripSegment@@@@QAEXABU1@@Z // FUNCTION: SHH360 0x8283dbc8
+
+// Xbox 360 inline and compiler-generated functions.
+// FUNCTION: SHH360 0x8283d708 ??0TFXStripBuildData@@QAA@XZ
+// FUNCTION: SHH360 0x8283d7e0 ?GetSize@?$TCircularArray@UTFXStripSegment@@@@QBAHXZ
+// FUNCTION: SHH360 0x8283d7e8 ??0?$TFXStripInterpolator@M@@QAA@XZ
+// FUNCTION: SHH360 0x8283d808 ??0?$TFXStripInterpolator@M@@QAA@ABM0M@Z
+// FUNCTION: SHH360 0x8283d8c0 ?IsActive@?$TFXStripInterpolator@M@@QBA_NXZ
+// FUNCTION: SHH360 0x8283d8c8 ??0?$TFXStripInterpolator@UTRGBA@@@@QAA@XZ
+// FUNCTION: SHH360 0x8283d990 ?IsActive@?$TFXStripInterpolator@UTRGBA@@@@QBA_NXZ
+// FUNCTION: SHH360 0x8283d998 ??Citerator@?$TCircularArray@UTFXStripSegment@@@@QBAPAUTFXStripSegment@@XZ
+// FUNCTION: SHH360 0x8283d9b8 ?GetPtr@?$TResource@UTFXStripTemplate@@@@QBAPBUTFXStripTemplate@@XZ
+// FUNCTION: SHH360 0x8283dad8 ?_PrevIndex@?$TCircularArray@UTFXStripSegment@@@@ABAII@Z
+// FUNCTION: SHH360 0x8283db80 ?IsFull@?$TCircularArray@UTFXStripSegment@@@@QBA_NXZ
+// FUNCTION: SHH360 0x8283dfc0 ?First@?$TCircularArray@UTFXStripSegment@@@@QBA?AUiterator@1@XZ
+// FUNCTION: SHH360 0x8283dfd0 ?Last@?$TCircularArray@UTFXStripSegment@@@@QBA?AUiterator@1@XZ
+// FUNCTION: SHH360 0x8283e148 ?IsEmpty@?$TArray@U?$TResource@UTRndTexture@@@@@@QBA_NXZ
+// FUNCTION: SHH360 0x8283e168 ??A?$TArray@U?$TResource@UTRndTexture@@@@@@QBAABU?$TResource@UTRndTexture@@@@H@Z
+// FUNCTION: SHH360 0x8283e248 ??4?$TCircularArray@UTFXStripSegment@@@@QAAAAU0@ABU0@@Z

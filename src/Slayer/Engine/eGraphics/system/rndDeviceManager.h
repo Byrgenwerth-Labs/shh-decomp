@@ -239,7 +239,7 @@ public:
 
 
 	static void SetRenderThreadID(unsigned int id); // rnddevicemanager.h:182
-	static bool IsReadyForRendering() { return s_bReadyForRendering; } // rnddevicemanager.h:183
+	static bool IsReadyForRendering() { return s_bReadyForRendering; } // rnddevicemanager.h:183 // FUNCTION: SHH360 0x82969610 ?IsReadyForRendering@TRndDeviceManager@@SA_NXZ
 	static void LoadShaders(); // rnddevicemanager.cpp:1657
 	static void UnloadShaders(); // rnddevicemanager.cpp:1706
 public:
@@ -274,7 +274,7 @@ public:
 
 
 	static float GetTimeMs(); // rnddevicemanager.h:217
-	static float GetTimeSecs() { return s_currentTimeSecs; } // rnddevicemanager.h:218
+	static float GetTimeSecs() { return s_currentTimeSecs; } // rnddevicemanager.h:218 // FUNCTION: SHH360 0x82877198 ?GetTimeSecs@TRndDeviceManager@@SAMXZ
 	static float GetTimeDeltaMs(); // rnddevicemanager.h:219
 	static float GetTimeDeltaSecs(); // rnddevicemanager.h:220
 	static void SetTimeDeltaMs(float currentTimeDeltaMs); // rnddevicemanager.cpp:729
@@ -300,10 +300,10 @@ public:
 	static unsigned int GetRenderThreadID();
 #endif
 
-	static bool CanSafelyDeleteRenderable() { return s_bDoingSafeDelete; } // rnddevicemanager.h:240
+	static bool CanSafelyDeleteRenderable() { return s_bDoingSafeDelete; } // rnddevicemanager.h:240 // FUNCTION: SHH360 0x828262d8 ?CanSafelyDeleteRenderable@TRndDeviceManager@@SA_NXZ
 	static void NotifyForSafeRenderableDeletion(bool);
 	static void SetOwnerThread(); // rnddevicemanager.cpp:541
-	static unsigned int GetOwnerThread() { return s_ownerThreadID; } // rnddevicemanager.h:243
+	static unsigned int GetOwnerThread() { return s_ownerThreadID; } // rnddevicemanager.h:243 // FUNCTION: SHH360 0x8291ba90 ?GetOwnerThread@TRndDeviceManager@@SAIXZ
 	static bool IsCurrentlyRendering();
 	static bool CreateShaderPak(); // rnddevicemanager.cpp:1765
 	static void LoadStartupShaders(); // rnddevicemanager.cpp:1755
@@ -328,7 +328,7 @@ protected:
 	float m_generatedFromGamma;
 };
 
-inline float TRndDeviceManager::GetTimeDeltaMs()
+inline float TRndDeviceManager::GetTimeDeltaMs() // FUNCTION: SHH360 0x828519e0 ?GetTimeDeltaMs@TRndDeviceManager@@SAMXZ
 {
 	return s_currentTimeDeltaMs;
 }

@@ -316,12 +316,12 @@ public:
 
 	TRndMaterialType GetType() { return m_type; } // rndmaterial.h:304
 	const TRndVtxFormat* GetVtxFormat() { return m_pVtxFormat; } // rndmaterial.h:305
-	const TRndVtxFormat* GetVtxFormatStatic() { return m_pVtxFormatStatic; } // rndmaterial.h:306
-	const TRndVtxFormat* GetVtxFormatStaticLightmapped() { return m_pVtxFormatStaticLightmapped; } // rndmaterial.h:307
+	const TRndVtxFormat* GetVtxFormatStatic() { return m_pVtxFormatStatic; } // rndmaterial.h:306 // FUNCTION: SHH360 0x82928e28 ?GetVtxFormatStatic@TRndMaterial@@QAAPBUTRndVtxFormat@@XZ
+	const TRndVtxFormat* GetVtxFormatStaticLightmapped() { return m_pVtxFormatStaticLightmapped; } // rndmaterial.h:307 // FUNCTION: SHH360 0x82928e30 ?GetVtxFormatStaticLightmapped@TRndMaterial@@QAAPBUTRndVtxFormat@@XZ
 	const TRndVtxFormat* GetVtxFormatSkinned();
-	TRndFinalBlendType GetFinalBlendMode() { return m_finalBlendMode; } // rndmaterial.h:309
+	TRndFinalBlendType GetFinalBlendMode() { return m_finalBlendMode; } // rndmaterial.h:309 // FUNCTION: SHH360 0x82928e38 ?GetFinalBlendMode@TRndMaterial@@QAA?AW4TRndFinalBlendType@@XZ
 
-	bool IsOpaque() { return m_finalBlendMode == RND_FINALBLEND_REPLACE; } // rndmaterial.h:311
+	bool IsOpaque() { return m_finalBlendMode == RND_FINALBLEND_REPLACE; } // rndmaterial.h:311 // FUNCTION: SHH360 0x82877150 ?IsOpaque@TRndMaterial@@QAA_NXZ
 	void SetUVVelocity(int, const TVector2&);
 	TVector2 GetUVVelocity(int) const;
 

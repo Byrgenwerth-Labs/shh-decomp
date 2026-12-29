@@ -4266,3 +4266,44 @@ template void TArray<TRndAtlasCache>::Expand(int);
 template void TArray<TRndAtlasCache>::MoveToNewBuffer();
 template void TArray<TRndAtlasCache>::Erase(TRndAtlasCache*, TRndAtlasCache*);
 template TRndAtlasCache* TArray<TRndAtlasCache>::Allocate(int);
+
+// Xbox 360 inline and compiler-generated functions.
+// FUNCTION: SHH360 0x82948420 ?SetResolution@TRndAtlas@@QAA_NH@Z
+// FUNCTION: SHH360 0x829484f0 ??0TRndSceneLinkPairManager@@QAA@XZ
+// FUNCTION: SHH360 0x82948500 ??1TRndShadowMap@@QAA@XZ
+// FUNCTION: SHH360 0x82948510 ?CopyBuffer@TRndShadowMapCache@@QAAXW4eRndShadowMapID@@W4eRndSurfaceUsage@@AAU1@01PAUTRectangle@@3@Z
+// FUNCTION: SHH360 0x829486a0 ?SetStaticObjectList@TRndPortalAgent@@QAAXPAPAUTRndSceneLinkManager@@_N@Z
+// FUNCTION: SHH360 0x829486b0 ?SetVisibilityThreshold@TRndPortalAgent@@QAAXW4ePlaneClipTest@@@Z
+// FUNCTION: SHH360 0x82948760 ??0TGridData@@QAA@XZ
+// FUNCTION: SHH360 0x82948878 ??0TRndSunlightGrid@@QAA@XZ
+// FUNCTION: SHH360 0x82948888 ??0TRndAtlasMap@@QAA@XZ
+// FUNCTION: SHH360 0x82948b00 ??0TRndAtlasOverlay@@QAA@IIIII@Z
+// FUNCTION: SHH360 0x82948e80 ??0TRndProjList@TRndProjListLOD@TRndProjListGroup@@QAA@XZ
+// FUNCTION: SHH360 0x82948e90 ?Add@TRndProjList@TRndProjListLOD@TRndProjListGroup@@QAAXPAUTRndProjectorLight@@@Z
+// FUNCTION: SHH360 0x82948fa0 ?Add@TRndProjListLOD@TRndProjListGroup@@QAA_NPAUTRndProjectorLight@@I@Z
+// FUNCTION: SHH360 0x82949148 ??0TRndAtlasCache@@QAA@PAUTRndTexture@@PAUTRndAtlas@@@Z
+// FUNCTION: SHH360 0x82949158 ??0TRndProjectorRegistry@@QAA@XZ
+// FUNCTION: SHH360 0x8294a8c8 ??0TBoxFace@?BK@??CalcClippedFrustumViewport@TRndShadowMapAgent@@AAAIPAUTRndCamera@@PAUTRndProjectorLight@@ABUTBoundSphere@@AAUTRectangle@@@Z@QAA@XZ
+// FUNCTION: SHH360 0x8294ae98 ??0?$TRndStructPool@UTRndShadowMap@@@@QAA@XZ
+// FUNCTION: SHH360 0x8294aeb0 ??1TRndElement@?$TRndStructPool@UTRndShadowMap@@@@QAA@XZ
+// FUNCTION: SHH360 0x8294aec0 ??3TRndElement@?$TRndStructPool@UTRndShadowMap@@@@SAXPAX@Z
+// FUNCTION: SHH360 0x8294aec8 ??0?$TArray@UTRndAtlasCache@@@@QAA@XZ
+// FUNCTION: SHH360 0x8294af40 ?Length@?$TArray@UTRndAtlasCache@@@@QBAHXZ
+// FUNCTION: SHH360 0x8294af48 ?IsPtrType@?$type_utils@UTRndAtlasCache@@@@SA_NXZ
+// FUNCTION: SHH360 0x8294af50 ?IsInGlobalHeap@?$type_utils@UTRndAtlasCache@@@@SA_NABUTRndAtlasCache@@@Z
+// FUNCTION: SHH360 0x8294af58 ?Begin@?$TArray@UTRndAtlasCache@@@@QAAPAUTRndAtlasCache@@XZ
+// FUNCTION: SHH360 0x8294af60 ?End@?$TArray@UTRndAtlasCache@@@@QAAPAUTRndAtlasCache@@XZ
+// FUNCTION: SHH360 0x8294b028 ??$DestroyOpt@PAUTRndAtlasCache@@@detail@opt@@YAXPAUTRndAtlasCache@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x8294b030 ??$placement_new@UTRndAtlasCache@@U1@@@YAPAUTRndAtlasCache@@PAXABU0@@Z
+// FUNCTION: SHH360 0x8294edb0 ??_GTRndElement@?$TRndStructPool@UTRndShadowMap@@@@QAAPAXI@Z
+// FUNCTION: SHH360 0x8294ee58 ??A?$TArray@UTRndAtlasCache@@@@QAAAAUTRndAtlasCache@@H@Z
+// FUNCTION: SHH360 0x8294ee60 ??$Destroy@PAUTRndAtlasCache@@@opt@@YAXPAUTRndAtlasCache@@0@Z
+// FUNCTION: SHH360 0x8294ef18 ??$UninitializedCopyOpt@PAUTRndAtlasCache@@PAU1@@detail@opt@@YAXPAUTRndAtlasCache@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x8294ef50 ??$MoveOpt@PAUTRndAtlasCache@@PAU1@@detail@opt@@YAXPAUTRndAtlasCache@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x8294ef88 ?IsRequiringShadowMapUpdate@TRndRenderable@@QBA_NXZ
+// FUNCTION: SHH360 0x82953478 ??$UninitializedCopy@PAUTRndAtlasCache@@PAU1@@opt@@YAXPAUTRndAtlasCache@@00@Z
+// FUNCTION: SHH360 0x829534b8 ??$Move@PAUTRndAtlasCache@@PAU1@@opt@@YAXPAUTRndAtlasCache@@00@Z
+// FUNCTION: SHH360 0x829534f8 ??0TRndShadowMapResource@@QAA@XZ
+// FUNCTION: SHH360 0x82953510 ??1TRndShadowMapResource@@QAA@XZ
+// FUNCTION: SHH360 0x82953548 ??_GTRndShadowMapResource@@QAAPAXI@Z
+// FUNCTION: SHH360 0x82953ca8 ?Reserve@?$TArray@UTRndAtlasCache@@@@QAAXH@Z

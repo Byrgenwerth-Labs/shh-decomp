@@ -21,7 +21,7 @@ RND_PROTECTED:
 	bool m_bSetVertexSampler;
 	TResource<TRndTexture> m_pTexture;
 	TRndColor m_textureReadMask;
-
+RND_HINT_PROTECTED:
 	virtual TRndVisualHint* Duplicate() { TRndVisualHintP_Texture* pNew = new TRndVisualHintP_Texture(m_pTexture, 0, false); return pNew; }
 };
 
@@ -46,7 +46,7 @@ struct TRndVisualHintT_Texture : public TRndVisualHintP_Texture
 	static void* operator new(unsigned int size);
 	static void operator delete(void* ptr);
 
-RND_PROTECTED:
+RND_HINT_PROTECTED:
 	virtual TRndVisualHint* Duplicate() { TRndVisualHintT_Texture* pNew = new TRndVisualHintT_Texture(m_pTexture, 0, false); return pNew; }
 };
 

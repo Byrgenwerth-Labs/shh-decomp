@@ -166,17 +166,17 @@ inline void TRndConvexHull::InitPlanesAndVertices(const unsigned int numPlanes, 
 		m_pVertices = pVertices;
 }
 
-inline TPlane& TRndConvexHull::Plane(const int index)
+inline TPlane& TRndConvexHull::Plane(const int index) // FUNCTION: SHH360 0x829340e0 ?Plane@TRndConvexHull@@QAAAAUTPlane@@H@Z
 {
 	return m_pPlanes[index];
 }
 
-inline const TPlane& TRndConvexHull::GetPlane(const int index) const
+inline const TPlane& TRndConvexHull::GetPlane(const int index) const // FUNCTION: SHH360 0x829340f0 ?GetPlane@TRndConvexHull@@QBAABUTPlane@@H@Z
 {
 	return m_pPlanes[index];
 }
 
-inline unsigned int TRndConvexHull::NumPlanes() const
+inline unsigned int TRndConvexHull::NumPlanes() const // FUNCTION: SHH360 0x82934100 ?NumPlanes@TRndConvexHull@@QBAIXZ
 {
 	return m_numPlanes;
 }
@@ -208,7 +208,7 @@ inline TRndConvexHull::~TRndConvexHull()
 }
 
 #include "../../../Standard/StdTrivialMemoryPool.h"
-inline void TRndConvexHull::InitPlanes(const unsigned int numPlanes, TPlane* pPlaneMemory)
+inline void TRndConvexHull::InitPlanes(const unsigned int numPlanes, TPlane* pPlaneMemory) // FUNCTION: SHH360 0x829104e8 ?InitPlanes@TRndConvexHull@@QAAXIPAUTPlane@@@Z
 {
 	m_numPlanes = static_cast<unsigned short>(numPlanes);
 	if (!pPlaneMemory && numPlanes)
@@ -220,7 +220,7 @@ inline void TRndConvexHull::InitPlanes(const unsigned int numPlanes, TPlane* pPl
 		m_pPlanes = pPlaneMemory;
 }
 
-inline void TRndConvexHull::InitVertices(unsigned int numVertices, TVector* pVertices)
+inline void TRndConvexHull::InitVertices(unsigned int numVertices, TVector* pVertices) // FUNCTION: SHH360 0x82910558 ?InitVertices@TRndConvexHull@@QAAXIPAUTVector@@@Z
 {
 	m_numVertices = static_cast<unsigned short>(numVertices);
 	if (!pVertices && numVertices)

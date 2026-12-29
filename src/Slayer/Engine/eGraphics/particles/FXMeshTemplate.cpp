@@ -288,3 +288,6 @@ void TFXMeshTemplate::GetTemplateOptions(TOptionsList& aOptionsList) // FUNCTION
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x11013ec0 ??_GTFXMeshTemplate@@UAEPAXI@Z // FUNCTION: SHH360 0x82842fb8
 
+// Xbox 360 inline and compiler-generated functions.
+// FUNCTION: SHH360 0x82842c68 ?GetRTTIName@TFXMeshTemplate@@SAPBDXZ
+// FUNCTION: SHH360 0x82842ca8 ?GetRTTI@TFXMeshTemplate@@SA?AUTTypeInfoPrim@@XZ

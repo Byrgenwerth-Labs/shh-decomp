@@ -4,6 +4,9 @@
 #include "../../RndMode.h"
 #ifdef _XBOX
 #include <xtl.h>
+extern bool g_bAllocatingSurface[16];
+void InitSurfacePool(unsigned int numSurfaces);
+void ShutdownSurfacePool();
 #endif
 
 struct TRndVShader;
@@ -49,6 +52,7 @@ struct TRndFrameBuffer;
 struct TRndSampler;
 struct TRndXBoxCopyStates;
 struct IDirect3DDevice9;
+extern IDirect3DDevice9* gpD3DDevice;
 struct TRndGammaRamp;
 struct TRndPlatformDriver
 {
@@ -76,14 +80,24 @@ protected:
 	static _D3DVIEWPORT9 m_currentViewport;
 	static tagRECT m_currentScissor;
 #ifdef _XBOX
+	static bool m_bTiledRendering;
+	static bool Resolve(unsigned int idx, TRndTexture* pSrcTexture, TRndTexture* pDestTexture, unsigned int mipLevel, unsigned int sliceID, struct TRectangle* pSrcArea, TRectangle* pDestArea);
+private:
+	static void FlagAsDirty(TRndTexture* pTexture, unsigned int renderTargetIndex);
+protected:
 	static void AllocateEDRAMForRenderTargets(const TRndFrameBuffer& newFrameBuffer);
 public:
+	static void InitEDRAM();
+	static void ShutdownEDRAM();
+	static bool FreeOldSurfaces();
+	static bool Evict(TRndTexture* pTexture, bool bPreserveContents, bool bIgnoreReferenceCounting);
+	static void EvictAll(bool bPreserveContents);
 	static bool AttemptResolve(TRndTexture* pSource, TRndTexture* pDest, struct TRectangle* pSourceRect, TRectangle* pDestRect);
 #else
 	static void CheckRenderTargetsAgainstTextures();
 #endif
 public:
-	static void ResetQueryCount() { m_queryIndex = 0; }
+	static void ResetQueryCount() { m_queryIndex = 0; } // FUNCTION: SHH360 0x82981650 ?ResetQueryCount@TRndPlatformDriver@@SAXXZ
 };
 
 #ifdef _XBOX
@@ -107,6 +121,12 @@ private:
 	static bool InternalSet(unsigned int state, unsigned int value);
 	static const _StateVal& Current(unsigned int state);
 public:
+	#ifdef _XBOX
+	static bool IsFencePending(unsigned int fenceId) // FUNCTION: SHH360 0x8298b2f0
+	{
+		return gpD3DDevice->IsFencePending(fenceId) != FALSE;
+	}
+#endif
 	static void ClearFrameBuffer(unsigned int clearFlags, TColor color, float depth, unsigned int stencil);
 	static void ApplyQueuedGammaChangeIfAny();
 	static bool Init();
@@ -146,7 +166,7 @@ public:
 	static void StencilTestEnable_Pop();
 	static void StencilTestEnable_Set(unsigned int isEnabled); static void PointSpriteEnable_Set(const unsigned int isEnabled);
 	static void ShutDown(); static unsigned int GetNewQueryIndex();
-	static TRndMode GetRenderMode() { return m_currentRenderMode; } static void SetRenderMode(TRndMode mode) { m_currentRenderMode = mode; } static TRndTexture* GetRenderTarget(unsigned int rtIdx);
+	static TRndMode GetRenderMode() { return m_currentRenderMode; } static void SetRenderMode(TRndMode mode) { m_currentRenderMode = mode; } static TRndTexture* GetRenderTarget(unsigned int rtIdx); // FUNCTION: SHH360 0x8285eed0 ?GetRenderMode@TRndDriver@@SA?AW4TRndMode@@XZ
 	static void SetVertexShader(TRndVShader* pShader);
 	static void SetPixelShader(TRndPShader* pShader);
 	static void SetStreamSource(const unsigned char streamNum, TRndVertexBufferResource* pVB, unsigned int offset, unsigned short stride);
@@ -172,7 +192,7 @@ public:
 	static void DepthTest_Pop();
 	static void RenderStates_PopAll();
 	static bool GetFrameBufferDimension(unsigned int& width, unsigned int& height);
-	static void SetPixelShaderConstant(unsigned int registerID, const float* pConstantData, int offset, int count, int elementSize); static void SetPixelShaderMatrix4x3(const unsigned int registerID, const float* pConstantData, const int offset, const int count) { SetPixelShaderConstant(registerID, pConstantData, offset, count, 3); }
+	static void SetPixelShaderConstant(unsigned int registerID, const float* pConstantData, int offset, int count, int elementSize); static void SetPixelShaderMatrix4x3(const unsigned int registerID, const float* pConstantData, const int offset, const int count) { SetPixelShaderConstant(registerID, pConstantData, offset, count, 3); } // FUNCTION: SHH360 0x828b5658 ?SetPixelShaderMatrix4x3@TRndDriver@@SAXIPBMHH@Z
 	static void SetVertexShaderConstant(unsigned int registerID, const float* pConstantData, int offset, int count, int elementSize); static void SetVertexShaderMatrix4x4(const unsigned int registerID, const float* pConstantData, const int offset, const int count) { SetVertexShaderConstant(registerID, pConstantData, offset, count, 4); } static void SetVertexShaderMatrix4x3(const unsigned int registerID, const float* pConstantData, const int offset, const int count) { SetVertexShaderConstant(registerID, pConstantData, offset, count, 3); }
 	static void SetPixelShaderVPOSToUVScaleConstant(unsigned int registerID, unsigned int bufferHeight,
 		unsigned int windowWidth, unsigned int windowHeight);

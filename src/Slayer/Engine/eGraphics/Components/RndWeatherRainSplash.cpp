@@ -529,3 +529,15 @@ void TRndRainSplash::AddSplash(const TVector& pos) // FUNCTION: SHH 0x11186b90 /
 
 // FUNCTION: SHH 0x111874c0 ?SetPointSprite@TRndImmStreamAPI@@QAEXABUTVectorP@@ABUTColor@@M@Z // STUB: SHH360 0x829a2ea8
 // FUNCTION: SHH 0x11187570 ?SetRenderPassHint_Particles@TRndRenderable@@QAEXXZ
+
+// Xbox 360 inline and compiler-generated functions.
+// FUNCTION: SHH360 0x829a2b80 ?Length@?$THash@PAUTRndModel@@@@QBAHXZ
+// FUNCTION: SHH360 0x829a2b88 ?second@iterator@?$THash@PAUTRndModel@@@@QBAAAPAUTRndModel@@XZ
+// FUNCTION: SHH360 0x829a2c28 ??0iterator@?$THash@PAUTRndModel@@@@QAA@ABU01@@Z
+// FUNCTION: SHH360 0x829a2c48 ??0?$THash@PAUTRndModel@@@@QAA@XZ
+// FUNCTION: SHH360 0x829a2d98 ??9iterator@?$THash@PAUTRndModel@@@@QBA_NU01@@Z
+// FUNCTION: SHH360 0x829a2e98 ??0iterator@?$THash@PAUTRndModel@@@@QAA@PBU1@PAUTHashNode@1@H@Z
+// FUNCTION: SHH360 0x829a3868 ?Purge@?$THash@PAUTRndModel@@@@QAAXXZ
+// FUNCTION: SHH360 0x829a3988 ??1TSplashParticleSystem@@UAA@XZ
+// FUNCTION: SHH360 0x829a4048 ?end@?$THash@PAUTRndModel@@@@QBA?AUiterator@1@XZ
+// FUNCTION: SHH360 0x829a4250 ?begin@?$THash@PAUTRndModel@@@@QBA?AUiterator@1@XZ

@@ -56,7 +56,7 @@ public:
 	TResource<TRndTexture>& GetNormalMap();
 	void SetDensityMap(TResource<TRndTexture>& pTex);
 	TResource<TRndTexture>& GetDensityMap();
-	void SetBrightness(const float brightness) { m_brightness = brightness; }
+	void SetBrightness(const float brightness) { m_brightness = brightness; } // FUNCTION: SHH360 0x829a1450 ?SetBrightness@TRndParticleGeom@@QAAXM@Z
 	float GetBrightness();
 	void SetRefractionScale(const float scale);
 	float GetRefractionScale();
@@ -74,27 +74,27 @@ public:
 };
 
 // The particle synth copies its render attributes into the geometry through these (X360 rndparticlegeom.h:71-111).
-inline void TRndParticleGeom::SetFrameCount(unsigned int FrameCount) { m_FrameCount = static_cast<unsigned short>(FrameCount); }
-inline void TRndParticleGeom::SetFrameCountAcross(unsigned int FrameCountAcross) { m_FrameCountAcross = static_cast<unsigned char>(FrameCountAcross); }
-inline void TRndParticleGeom::SetFrameCountDown(unsigned int FrameCountDown) { m_FrameCountDown = static_cast<unsigned char>(FrameCountDown); }
-inline void TRndParticleGeom::SetFadeMult(float fadeMult) { m_fadeMult = fadeMult; }
-inline void TRndParticleGeom::SetTexture(TResource<TRndTexture>& pTex) { m_pTexture = pTex; }
-inline void TRndParticleGeom::SetNormalMap(TResource<TRndTexture>& pTex) { m_pNormalMap = pTex; }
-inline void TRndParticleGeom::SetDensityMap(TResource<TRndTexture>& pTex) { m_pDensityMap = pTex; }
-inline void TRndParticleGeom::SetRefractionScale(const float scale) { m_refractionScale = scale; }
-inline void TRndParticleGeom::SetSpinOffset(const TVector& offset) { m_spinOffset = offset; }
-inline void TRndParticleGeom::SetDiffuseMultiplier(const TRndColor& col) { m_diffuseMultiplier = col; }
-inline void TRndParticleGeom::SetSpecularMultiplier(const TRndColor& col) { m_specularMultiplier = col; }
-inline void TRndParticleGeom::SetSpecularPower(const float pwr) { m_specularPower = pwr; }
-inline unsigned int TRndParticleGeom::GetFrameCountAcross() { return m_FrameCountAcross; }
-inline unsigned int TRndParticleGeom::GetFrameCountDown() { return m_FrameCountDown; }
-inline float TRndParticleGeom::GetFadeMult() const { return (m_fadeMult); }
-inline float TRndParticleGeom::GetBrightness() { return m_brightness; }
-inline float TRndParticleGeom::GetRefractionScale() { return m_refractionScale; }
-inline TResource<TRndTexture>& TRndParticleGeom::GetTexture() { return m_pTexture; }
-inline TResource<TRndTexture>& TRndParticleGeom::GetNormalMap() { return m_pNormalMap; }
-inline TResource<TRndTexture>& TRndParticleGeom::GetDensityMap() { return m_pDensityMap; }
-inline TVector& TRndParticleGeom::GetSpinOffset() { return m_spinOffset; }
+inline void TRndParticleGeom::SetFrameCount(unsigned int FrameCount) { m_FrameCount = static_cast<unsigned short>(FrameCount); } // FUNCTION: SHH360 0x828266c0 ?SetFrameCount@TRndParticleGeom@@QAAXI@Z
+inline void TRndParticleGeom::SetFrameCountAcross(unsigned int FrameCountAcross) { m_FrameCountAcross = static_cast<unsigned char>(FrameCountAcross); } // FUNCTION: SHH360 0x828266c8 ?SetFrameCountAcross@TRndParticleGeom@@QAAXI@Z
+inline void TRndParticleGeom::SetFrameCountDown(unsigned int FrameCountDown) { m_FrameCountDown = static_cast<unsigned char>(FrameCountDown); } // FUNCTION: SHH360 0x828266d0 ?SetFrameCountDown@TRndParticleGeom@@QAAXI@Z
+inline void TRndParticleGeom::SetFadeMult(float fadeMult) { m_fadeMult = fadeMult; } // FUNCTION: SHH360 0x828266d8 ?SetFadeMult@TRndParticleGeom@@QAAXM@Z
+inline void TRndParticleGeom::SetTexture(TResource<TRndTexture>& pTex) { m_pTexture = pTex; } // FUNCTION: SHH360 0x828266e0 ?SetTexture@TRndParticleGeom@@QAAXAAU?$TResource@UTRndTexture@@@@@Z
+inline void TRndParticleGeom::SetNormalMap(TResource<TRndTexture>& pTex) { m_pNormalMap = pTex; } // FUNCTION: SHH360 0x828266f0 ?SetNormalMap@TRndParticleGeom@@QAAXAAU?$TResource@UTRndTexture@@@@@Z
+inline void TRndParticleGeom::SetDensityMap(TResource<TRndTexture>& pTex) { m_pDensityMap = pTex; } // FUNCTION: SHH360 0x82826700 ?SetDensityMap@TRndParticleGeom@@QAAXAAU?$TResource@UTRndTexture@@@@@Z
+inline void TRndParticleGeom::SetRefractionScale(const float scale) { m_refractionScale = scale; } // FUNCTION: SHH360 0x82826710 ?SetRefractionScale@TRndParticleGeom@@QAAXM@Z
+inline void TRndParticleGeom::SetSpinOffset(const TVector& offset) { m_spinOffset = offset; } // FUNCTION: SHH360 0x82826718 ?SetSpinOffset@TRndParticleGeom@@QAAXABUTVector@@@Z
+inline void TRndParticleGeom::SetDiffuseMultiplier(const TRndColor& col) { m_diffuseMultiplier = col; } // FUNCTION: SHH360 0x82826730 ?SetDiffuseMultiplier@TRndParticleGeom@@QAAXABUTRndColor@@@Z
+inline void TRndParticleGeom::SetSpecularMultiplier(const TRndColor& col) { m_specularMultiplier = col; } // FUNCTION: SHH360 0x82826748 ?SetSpecularMultiplier@TRndParticleGeom@@QAAXABUTRndColor@@@Z
+inline void TRndParticleGeom::SetSpecularPower(const float pwr) { m_specularPower = pwr; } // FUNCTION: SHH360 0x82826760 ?SetSpecularPower@TRndParticleGeom@@QAAXM@Z
+inline unsigned int TRndParticleGeom::GetFrameCountAcross() { return m_FrameCountAcross; } // FUNCTION: SHH360 0x828ec9c8 ?GetFrameCountAcross@TRndParticleGeom@@QAAIXZ
+inline unsigned int TRndParticleGeom::GetFrameCountDown() { return m_FrameCountDown; } // FUNCTION: SHH360 0x828ec9d0 ?GetFrameCountDown@TRndParticleGeom@@QAAIXZ
+inline float TRndParticleGeom::GetFadeMult() const { return (m_fadeMult); } // FUNCTION: SHH360 0x828ec9d8 ?GetFadeMult@TRndParticleGeom@@QBAMXZ
+inline float TRndParticleGeom::GetBrightness() { return m_brightness; } // FUNCTION: SHH360 0x828ec9f8 ?GetBrightness@TRndParticleGeom@@QAAMXZ
+inline float TRndParticleGeom::GetRefractionScale() { return m_refractionScale; } // FUNCTION: SHH360 0x828eca00 ?GetRefractionScale@TRndParticleGeom@@QAAMXZ
+inline TResource<TRndTexture>& TRndParticleGeom::GetTexture() { return m_pTexture; } // FUNCTION: SHH360 0x828ec9e0 ?GetTexture@TRndParticleGeom@@QAAAAU?$TResource@UTRndTexture@@@@XZ
+inline TResource<TRndTexture>& TRndParticleGeom::GetNormalMap() { return m_pNormalMap; } // FUNCTION: SHH360 0x828ec9e8 ?GetNormalMap@TRndParticleGeom@@QAAAAU?$TResource@UTRndTexture@@@@XZ
+inline TResource<TRndTexture>& TRndParticleGeom::GetDensityMap() { return m_pDensityMap; } // FUNCTION: SHH360 0x828ec9f0 ?GetDensityMap@TRndParticleGeom@@QAAAAU?$TResource@UTRndTexture@@@@XZ
+inline TVector& TRndParticleGeom::GetSpinOffset() { return m_spinOffset; } // FUNCTION: SHH360 0x828eca08 ?GetSpinOffset@TRndParticleGeom@@QAAAAUTVector@@XZ
 
 struct TRndParticleGroup : public TRndDynamicRenderable
 {

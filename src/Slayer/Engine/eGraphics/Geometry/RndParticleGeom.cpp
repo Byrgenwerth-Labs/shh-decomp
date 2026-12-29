@@ -505,3 +505,10 @@ void TRndParticleGeom::OnMapUnload() // FUNCTION: SHH 0x1105a380
 // FUNCTION: SHH 0x1105b950 ?At@?$TArray@PAUTRndParticleGeom@@@@QAEAAPAUTRndParticleGeom@@H@Z // FUNCTION: SHH360 0x82874098
 // FUNCTION: SHH 0x1105ba40 ?Expand@?$TArray@PAUTRndParticleGeom@@@@AAEXH@Z // FUNCTION: SHH360 0x82875450
 // FUNCTION: SHH 0x1105bae0 ?MoveToNewBuffer@?$TArray@PAUTRndParticleGeom@@@@AAEXXZ // FUNCTION: SHH360 0x82875340
+
+// Xbox 360 inline and compiler-generated functions.
+// FUNCTION: SHH360 0x82873d80 ??0TRndColorConvert@@QAA@MMMM@Z
+// FUNCTION: SHH360 0x82873e40 ??BTRndImmStreamAPI@@IAAPAUTRndImmStream@@XZ
+// FUNCTION: SHH360 0x82874088 ?IsPtrType@?$type_utils@PAUTRndParticleGeom@@@@SA_NXZ
+// FUNCTION: SHH360 0x82874090 ?IsInGlobalHeap@?$type_utils@PAUTRndParticleGeom@@@@SA_NPBUTRndParticleGeom@@@Z
+// FUNCTION: SHH360 0x828744c8 ??1TRndParticleGeom@@UAA@XZ

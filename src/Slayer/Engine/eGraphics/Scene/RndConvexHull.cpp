@@ -659,3 +659,6 @@ void TRndConvexHull::LoadFromArchive(TArchive& archive) // FUNCTION: SHH 0x110e6
 
 // FUNCTION: SHH 0x110e7bd0 ??$array_pool_new@UTPlane@@@@YAPAUTPlane@@I@Z // FUNCTION: SHH360 0x82910418
 // FUNCTION: SHH 0x110e7c90 ??$array_pool_new@UTVector@@@@YAPAUTVector@@I@Z // FUNCTION: SHH360 0x82910480
+
+// Xbox 360 inline and compiler-generated functions.
+// FUNCTION: SHH360 0x82910728 ?TestPointsWithPlane@TRndConvexHull@@ABA?AW4ePlaneClipTest@@PBUTVector@@HAAUTPlane@@@Z

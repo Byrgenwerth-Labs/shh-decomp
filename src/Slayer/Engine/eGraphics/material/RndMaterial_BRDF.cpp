@@ -257,3 +257,6 @@ void TRndMaterial::SetStaticShadowmap(unsigned int textureID, TRndTexture* pText
 // FUNCTION: SHH 0x1107e520 static LoadMaterialShaders
 // FUNCTION: SHH 0x1107f0c0 static UnloadMaterialShaders
 // FUNCTION: SHH 0x1107f8e0 static SetMaterialShaders
+
+// Xbox 360 inline and compiler-generated functions.
+// FUNCTION: SHH360 0x82898538 ??0TRndColorConvert@@QAA@PBM@Z

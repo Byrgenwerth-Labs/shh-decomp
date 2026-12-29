@@ -8,7 +8,39 @@
 
 struct TColor; struct TRndColor; struct TRndImmPByte;
 struct TRndImmMaterial; struct TRndImmStream;
-struct TRndImmBankPool;
+enum eIMMBankType
+{
+	IMMBANKTYPE_VERTEX = 0,
+	IMMBANKTYPE_INDEX = 1,
+	IMMBANKTYPE_MAX = 2
+};
+#ifdef _XBOX
+enum { RND_IMM_NUM_BUFFER_SETS = TRndImmPlatformStream::BUFFER_COUNT };
+#else
+enum { RND_IMM_NUM_BUFFER_SETS = 1 };
+#endif
+enum { RND_IMM_MAX_BANKS = 33 };
+enum { IMMBUFFER_ONESHOT = 0, IMMBUFFER_STATIC = 1, IMMBUFFER_REUSABLE = 2, IMMBUFFER_EDITABLE = 4, IMMBUFFER_SHARED = 8 };
+
+struct TRndImmBank
+{
+	unsigned int m_allocatedSpace;
+	unsigned int m_totalSpace;
+	void* m_pBuffer;
+	void Create(int allocatedBytes, eIMMBankType bankType);
+	void Destroy(eIMMBankType bankType);
+};
+
+struct TRndImmBankPool
+{
+	TRndImmBank m_bank[RND_IMM_NUM_BUFFER_SETS][RND_IMM_MAX_BANKS];
+	unsigned short m_numBanksAllocated;
+	unsigned short m_bankType;
+	void Create(unsigned int allocatedBanks, int allocatedBytes, int remainderBytes, eIMMBankType bankType);
+	void Destroy();
+	void OnMapUnload();
+	unsigned int GetBuffer(unsigned int numElements, int elementSize, void** ppBuffer);
+};
 struct TRndImmHandleCoordinator;
 struct TRndInstancedImmGeometry;
 enum eRndCoordSystem;
@@ -36,7 +68,7 @@ struct TRndImmVtxFormat
 {
 	TRndVtxFormat* m_pVtxFormat;
 	TRndImmStreamFormat m_streamData;
-	void Destroy() { m_pVtxFormat = 0; } void SetFormat(TRndVtxFormat* pVtxFmt) { m_streamData.SetStreamFormat(pVtxFmt, 0); m_pVtxFormat = pVtxFmt; }
+	void Destroy() { m_pVtxFormat = 0; } void SetFormat(TRndVtxFormat* pVtxFmt) { m_streamData.SetStreamFormat(pVtxFmt, 0); m_pVtxFormat = pVtxFmt; } // FUNCTION: SHH360 0x82861f40 ?Destroy@TRndImmVtxFormat@@QAAXXZ
 };
 
 struct TRndImmStreamAPI : public TRndImmPlatformStream
@@ -61,13 +93,16 @@ protected: friend struct TRndParticleGeom;
 struct TRndImmStream : public TRndImmStreamAPI
 {
 private:
+#ifdef _XBOX
+	void SynchronizeForMultithreading(TRndImmStream& other);
+#endif
 	void Clean(); bool Create(); void* RawLock(unsigned int vertexCount); void UpdateEditable();
 	void Destroy(); void Prepare(unsigned int buffType, bool bMultiStripped, unsigned int numVerts, const TRndImmStreamFormat* pFormat);
 	static void Init(int memoryAllowance); void RawUnlock();
 	static void ShutDown();
 	static void OnMapUnload();
-public: static TRndImmBankPool s_bankPool[2][1];
-	static bool s_bDiscardDynamicBuffer[1];
+public: static TRndImmBankPool s_bankPool[2][RND_THREAD_BUFFER_COUNT];
+	static bool s_bDiscardDynamicBuffer[RND_THREAD_BUFFER_COUNT];
 	friend struct TRndImmGeometry;
 public: bool Lock(int rangeStart, int rangeLength); void Unlock(); void Share(TRndImmStream* pStream); void SetElementCount(const unsigned short num); unsigned int GetElementCount() { return m_numVertsAllocated; } // rndimm.hpp:243, rndimm.h:197
 };
@@ -92,7 +127,7 @@ public: virtual void Render();
 	virtual void SynchronizeForMultiThreading();
 
 protected:
-	TRndImmStream m_dataStream[1][2];
+	TRndImmStream m_dataStream[RND_THREAD_BUFFER_COUNT][IMMSTREAM_MAX];
 	TResource<TRndMaterial> m_pMaterial;
 	TRndImmMaterial* m_pImmMaterial;
 	TResource<TRndTexture> m_pLightmap;
@@ -130,14 +165,14 @@ public:
 	void SetBound(const TBoundSphere& bound); void SetDestroyIndexBufferCallback(void (*callBack)(void*, TRndPool*));
 	void AddSquare(const TVector&, const TVector&, const TVector&, const TVector&, const TColor&, const TColor&, const TColor&, const TColor&, const TVector2&, const TVector2&, const TVector2&, const TVector2&);
 	virtual void MarkForDeletion();
-	bool IsLightAsStatic(); const TMatrix4* GetWorldMtx() { return (m_flags & 0x4) ? &m_worldTransform[m_renderBufferIndex] : 0; } bool IsLightReceiver() { return (m_flags & 0x1) != 0; } // rndimm.h:382-383
+	bool IsLightAsStatic(); const TMatrix4* GetWorldMtx() { return (m_flags & 0x4) ? &m_worldTransform[m_renderBufferIndex] : 0; } bool IsLightReceiver() { return (m_flags & 0x1) != 0; } // rndimm.h:382-383 // FUNCTION: SHH360 0x82956440 ?GetWorldMtx@TRndImmGeometry@@QAAPBUTMatrix4@@XZ
 	void SetVertexFormat(const TRndVtxFormat* pFormat);
 	unsigned int GetPrimType() { return m_primType; } TResource<TRndMaterial>& GetMaterial() { return m_pMaterial; } bool SetMaterial(TResource<TRndMaterial> material) { SetMaterial(material, 0); return true; } bool SetMaterial(TRndTexture* pTexture, const unsigned int materialType, TRndFinalBlendType blendMode, TRndAlphaTestType alphaTestType, float alphaTestThreshold); bool SetMaterial(TResource<TRndTexture> pTexture, const unsigned int materialType, TRndFinalBlendType blendMode, TRndAlphaTestType alphaTestType, float alphaTestThreshold) { bool bRet; TRndImmMaterial* pImmMaterial = CreateMaterial(pTexture.GetPtr(), materialType, blendMode, alphaTestType, alphaTestThreshold); if (pImmMaterial) { SetMaterial(TResource<TRndMaterial>::Null, pImmMaterial); bRet = true; } else bRet = false; return bRet; }
 	TRndImmStream& GetStream(eIMMStream streamID) { return m_dataStream[m_renderBufferIndex][streamID]; } // rndimm.h:372
 	void AddToRenderList(int renderList, int sortGroup); TResource<TRndTexture> GetLightmap() const { return m_pLightmap; } void SetLightmap(const TResource<TRndTexture>& pLightmap) { m_pLightmap = pLightmap; }
 };
 
-inline bool TRndImmGeometry::IsLightAsStatic()
+inline bool TRndImmGeometry::IsLightAsStatic() // FUNCTION: SHH360 0x82898578 ?IsLightAsStatic@TRndImmGeometry@@QAA_NXZ
 {
 	enum { LIGHT_AS_STATIC = 0x2 };
 	return (m_flags & LIGHT_AS_STATIC) != 0;
@@ -209,41 +244,6 @@ inline TRndImmStreamAPI::operator TRndImmStream*()
 {
 	return static_cast<TRndImmStream*>(this);
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 

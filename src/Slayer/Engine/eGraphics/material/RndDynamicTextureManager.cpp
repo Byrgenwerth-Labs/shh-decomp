@@ -327,3 +327,22 @@ void TRndDynamicTextureManager::OnMapUnload() // FUNCTION: SHH 0x1106b7e0 // FUN
 // FUNCTION: SHH 0x1106d3c0 ?FindItem@?$THash@PAUTRndDynamicTexture@@@@QBE?AUiterator@1@I@Z // FUNCTION: SHH360 0x82881fb8
 // FUNCTION: SHH 0x1106d480 ?AllocNode@?$THash@PAUTRndDynamicTexture@@@@IAEPAUTHashNode@1@XZ // FUNCTION: SHH360 0x828813e0
 // FUNCTION: SHH 0x1106d500 ?FreeNode@?$THash@PAUTRndDynamicTexture@@@@IAEXPAUTHashNode@1@@Z // FUNCTION: SHH360 0x82881428
+
+// Xbox 360 inline and compiler-generated functions.
+// FUNCTION: SHH360 0x82880ce8 ?GetHashKey@TRndDynamicTextureManager@@CAIPBX@Z
+// FUNCTION: SHH360 0x82880cf0 ??0TProcTextureNode@@QAA@XZ
+// FUNCTION: SHH360 0x82880d08 ?GetTRndTexture@TProcTextureNode@@QAAPAUTRndTexture@@XZ
+// FUNCTION: SHH360 0x82880d28 ?GetDynamicTexture@TProcTextureNode@@QAAPAUTRndDynamicTexture@@XZ
+// FUNCTION: SHH360 0x82881170 ?second@iterator@?$THash@PAUTRndDynamicTexture@@@@QBAAAPAUTRndDynamicTexture@@XZ
+// FUNCTION: SHH360 0x82881210 ??9iterator@?$THash@PAUTRndDynamicTexture@@@@QBA_NU01@@Z
+// FUNCTION: SHH360 0x82881240 ??0iterator@?$THash@PAUTRndDynamicTexture@@@@QAA@ABU01@@Z
+// FUNCTION: SHH360 0x82881260 ??0?$THash@PAUTRndDynamicTexture@@@@QAA@XZ
+// FUNCTION: SHH360 0x828813b0 ??8iterator@?$THash@PAUTRndDynamicTexture@@@@QBA_NU01@@Z
+// FUNCTION: SHH360 0x828814b0 ??0iterator@?$THash@PAUTRndDynamicTexture@@@@QAA@PBU1@PAUTHashNode@1@H@Z
+// FUNCTION: SHH360 0x82881890 ?Purge@?$THash@PAUTRndDynamicTexture@@@@QAAXXZ
+// FUNCTION: SHH360 0x82881ac8 ??1?$THash@PAUTRndDynamicTexture@@@@QAA@XZ
+// FUNCTION: SHH360 0x82881b58 ??_GTRndDynamicTexture@@AAAPAXI@Z
+// FUNCTION: SHH360 0x82881f28 ?begin@?$THash@PAUTRndDynamicTexture@@@@QBA?AUiterator@1@XZ
+// FUNCTION: SHH360 0x82881f70 ?end@?$THash@PAUTRndDynamicTexture@@@@QBA?AUiterator@1@XZ
+// FUNCTION: SHH360 0x82882190 ??_GTProcTextureNode@@QAAPAXI@Z
+// FUNCTION: SHH360 0x82882b48 ??1TRndDynamicTexturePool@@QAA@XZ

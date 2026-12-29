@@ -57,10 +57,10 @@ struct TRndStateValue
 	_StateVal* m_pValue;
 
 	void Reset();
-	const _StateVal& Current() { return *m_pValue; } TRndStateValue() { Reset(); }
+	const _StateVal& Current() { return *m_pValue; } TRndStateValue() { Reset(); } // FUNCTION: SHH360 0x82877290 ?Current@TRndStateValue@@QAAABT_StateVal@@XZ
 };
 
-inline void TRndStateValue::Reset()
+inline void TRndStateValue::Reset() // FUNCTION: SHH360 0x8296bd58 ?Reset@TRndStateValue@@QAAXXZ
 {
 	for (unsigned int i = 0; i < 5; ++i)
 	{

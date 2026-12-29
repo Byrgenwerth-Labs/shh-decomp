@@ -62,7 +62,7 @@ public:
 	static void PackProjectorTextures();
 	static void InvalidateProjectorTextureAtlas(TRndProjectorLight* pProjector);
 	static void EnableProjectorRegistry(bool bIsEnabled);
-	void SetProceduralGeometryAgent(TRndProcGeometryAgent* pProcGeomAgent) { m_pProcGeomAgent = pProcGeomAgent; }
+	void SetProceduralGeometryAgent(TRndProcGeometryAgent* pProcGeomAgent) { m_pProcGeomAgent = pProcGeomAgent; } // FUNCTION: SHH360 0x82960658 ?SetProceduralGeometryAgent@TRndShadowMapAgent@@QAAXPAUTRndProcGeometryAgent@@@Z
 	void DoFullScreenPasses();
 	void ExecuteSceneManagement();
 	virtual void Execute();

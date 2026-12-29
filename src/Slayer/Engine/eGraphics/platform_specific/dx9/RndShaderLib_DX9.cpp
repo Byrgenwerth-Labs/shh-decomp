@@ -461,3 +461,7 @@ void TRndShaderLib::Reload() // FUNCTION: SHH 0x111717a0 // STUB: SHH360 0x82982
 
 
 }
+
+// Xbox 360 inline and compiler-generated functions.
+// FUNCTION: SHH360 0x82982220 ?CreateVertexShader@D3DDevice@@QAAJPBKPAPAUD3DVertexShader@@@Z
+// FUNCTION: SHH360 0x82982280 ?CreatePixelShader@D3DDevice@@QAAJPBKPAPAUD3DPixelShader@@@Z

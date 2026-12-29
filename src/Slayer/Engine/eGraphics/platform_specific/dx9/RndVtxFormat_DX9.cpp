@@ -537,3 +537,7 @@ unsigned int TRndVtxFormat::SwapVertexStreamEndian(void* streamVx) // FUNCTION: 
 
 
 }
+
+// Xbox 360 inline and compiler-generated functions.
+// FUNCTION: SHH360 0x82980e10 ?CreateVertexDeclaration@D3DDevice@@QAAJPBU_D3DVERTEXELEMENT9@@PAPAUD3DVertexDeclaration@@@Z
+// FUNCTION: SHH360 0x82980e70 ?Release@D3DResource@@QAAKXZ

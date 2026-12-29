@@ -1,6 +1,7 @@
 #ifndef RNDMEMORY_H
 #define RNDMEMORY_H
 
+#include "../RndAccess.h"
 #include "../../../Standard/StdAssert.h"
 #include "../../../Standard/StdMem_Track.h"
 
@@ -88,6 +89,10 @@ private:
 	unsigned int m_offset;
 	unsigned int m_size;
 	unsigned short m_alignment;
+#ifdef _XBOX
+	unsigned short m_offsetEDRAMHiZ;
+	unsigned short m_HiZSize;
+#endif
 	unsigned char m_heapID;
 	unsigned char m_numRefs;
 	TRndPool* m_pNextFree;
@@ -101,9 +106,16 @@ private:
 	void Reset();
 
 public:
+#ifdef _XBOX
+	void GetEDRAMAddress(unsigned int& colorTile, unsigned int& hizTile) // STUB: SHH360 0x8298e8b0 // The EDRAM allocation path that emits this inline is incomplete.
+	{
+		colorTile = m_offset;
+		hizTile = m_offsetEDRAMHiZ;
+	}
+#endif
 	void IncreaseRefCount();
 	void* GetAddress();
-	unsigned int GetSize() { return m_size; }
+	unsigned int GetSize() { return m_size; } // FUNCTION: SHH360 0x8296e808 ?GetSize@TRndPool@@QAAIXZ
 	void Free();
 };
 
@@ -125,6 +137,9 @@ private:
 
 	unsigned int m_baseAddress;
 	unsigned int m_baseSize;
+#ifdef _XBOX
+	unsigned int m_baseHiZSize;
+#endif
 	unsigned int m_id;
 	TRndHeapDebugStats m_debugStats;
 	TPoolBlock** m_ppNewPoolBlock;
@@ -198,7 +213,12 @@ class TRndStructPool
 	unsigned int m_flags;
 public:
 	T* GetHead(); T* GetNext(T* pData); T* New(); void Delete(T* pData);
+#ifdef _XBOX
+	// The prototype initializes m_flags in Init.
+	TRndStructPool() : m_pStack(0), m_pFree(0), m_numElements(0) {}
+#else
 	TRndStructPool() : m_pStack(0), m_pFree(0), m_numElements(0), m_flags(0) {}
+#endif
 	~TRndStructPool() { Shutdown(); }
 	T* Alloc();
 	void Free(T* pData);
@@ -206,7 +226,6 @@ public:
 	void Init(unsigned int numElements, unsigned int creationFlags);
 	void Shutdown();
 };
-
 
 
 
@@ -238,40 +257,6 @@ inline void TRndStructPool<T>::Shutdown()
 template <class T> inline T* TRndStructPool<T>::GetHead() { if (m_pStack) return &reinterpret_cast<TRndElement*>(m_pStack)->m_data; return 0; }
 template <class T> inline T* TRndStructPool<T>::GetNext(T* pData) { if (pData) { TRndElement* pElement = reinterpret_cast<TRndElement*>(pData); if (pElement->m_pNext) return &pElement->m_pNext->m_data; } return 0; }
 template <class T> inline bool TRndStructPool<T>::IsValid() { return m_pStack != 0; }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
@@ -391,60 +376,30 @@ inline T* TRndStructPool<T>::Alloc()
 	}
 	return 0;
 }
+
+
+
+
 template <class T> inline void TRndStructPool<T>::Delete(T* pData)
-{ if (pData && m_pStack) {
+{
+	if (pData && m_pStack) {
 		TRndElement* pElement = reinterpret_cast<TRndElement*>(pData);
+#ifdef _XBOX
 		ASSERTMSG(((pElement-((TRndElement*)m_pStack))<m_numElements), "Not a member!");
 		ASSERTMSG((pElement->m_status & ELEMENTSTAT_ALIVE)==ELEMENTSTAT_ALIVE, "Element already free!");
+#else
+
+
+
+
+
+
+		ASSERTMSG(((pElement-((TRndElement*)m_pStack))<m_numElements), "Not a member!");
+		ASSERTMSG((pElement->m_status & ELEMENTSTAT_ALIVE)==ELEMENTSTAT_ALIVE, "Element already free!");
+#endif
 		if (pElement->m_status & ELEMENTSTAT_DESTRUCTABLE)
 			delete pElement;
 		pElement->m_status = ELEMENTSTAT_DEAD;
-		pElement->m_pNext = m_pFree;
-		m_pFree = pElement;
-} }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-extern bool g_ShuttingDown; // gamemodules.h: a pool freed during shutdown skips its membership checks
-
-template <class T>
-inline void TRndStructPool<T>::Free(T* pData)
-{
-	if (pData && m_pStack)
-	{
-		TRndElement* pElement = reinterpret_cast<TRndElement*>(pData);
-		if (!g_ShuttingDown) {
-			ASSERTMSG(((pElement-((TRndElement*)m_pStack))<m_numElements), "Not a member!");
-			ASSERTMSG((pElement->m_status & ELEMENTSTAT_ALIVE)==ELEMENTSTAT_ALIVE, "Element already free!");
-		}
-		pElement->m_status &= ~ELEMENTSTAT_ALIVE;
 		pElement->m_pNext = m_pFree;
 		m_pFree = pElement;
 	}
@@ -458,18 +413,61 @@ inline void TRndStructPool<T>::Free(T* pData)
 
 
 
+
+
+
+
+
+#ifndef _XBOX
+extern bool g_ShuttingDown;
+#endif
+
 template <class T>
-inline T& TRndStructPool<T>::operator[](int index)
+inline void TRndStructPool<T>::Free(T* pData)
 {
+	if (pData && m_pStack)
+	{
+		TRndElement* pElement = reinterpret_cast<TRndElement*>(pData);
+#ifdef _XBOX
+		ASSERTMSG(((pElement-((TRndElement*)m_pStack))<m_numElements), "Not a member!");
+		ASSERTMSG((pElement->m_status & ELEMENTSTAT_ALIVE)==ELEMENTSTAT_ALIVE, "Element already free!");
+#else
+
+
+
+
+
+
+		// PC skips the membership checks during shutdown.
+		if (!g_ShuttingDown)
+		{
+			ASSERTMSG(((pElement-((TRndElement*)m_pStack))<m_numElements), "Not a member!");
+			ASSERTMSG((pElement->m_status & ELEMENTSTAT_ALIVE)==ELEMENTSTAT_ALIVE, "Element already free!");
+		}
+#endif
+		pElement->m_status &= ~ELEMENTSTAT_ALIVE;
+		pElement->m_pNext = m_pFree;
+		m_pFree = pElement;
+	}
+}
+
+template <class T> inline T& TRndStructPool<T>::operator[](int index) {
+#ifdef _XBOX
 	ASSERTMSG(m_flags & RND_STRUCTPOOLFLAG_ALLOWARRAYBACKDOOR, "Cannot access this as an array!");
 	ASSERTMSG(index >= 0 && index < m_numElements, "Array element out of range!");
+#else
+
+
+
+
+
+	ASSERTMSG(m_flags & RND_STRUCTPOOLFLAG_ALLOWARRAYBACKDOOR, "Cannot access this as an array!");
+	ASSERTMSG(index >= 0 && index < m_numElements, "Array element out of range!");
+#endif
 
 	TRndElement* pElement = &reinterpret_cast<TRndElement*>(m_pStack)[index];
 	return pElement->m_data;
 }
-
-
-
 
 
 
@@ -527,22 +525,25 @@ inline void TRndStructPool<T>::Reset()
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
 template <class T>
 inline void TRndStructPool<T>::Init(unsigned int numElements, unsigned int creationFlags)
 {
+#ifdef _XBOX
 	ASSERT(m_numElements==0);
+#else
+
+
+
+
+
+
+
+
+
+
+
+	ASSERT(m_numElements==0);
+#endif
 	m_pStack = new unsigned char[sizeof(TRndElement) * numElements];
 	m_numElements = numElements;
 	m_flags = creationFlags;

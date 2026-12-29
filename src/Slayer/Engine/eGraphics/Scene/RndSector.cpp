@@ -1624,3 +1624,14 @@ template TRndVertexLight* array_pool_new<TRndVertexLight>(unsigned int);
 template TRndPixelLight* array_pool_new<TRndPixelLight>(unsigned int);
 template TRndLightObjectCacheElement* array_pool_new<TRndLightObjectCacheElement>(unsigned int);
 template TRndRadiance* pool_new<TRndRadiance>();
+
+// Xbox 360 inline and compiler-generated functions.
+// FUNCTION: SHH360 0x8291e268 ??ITRndSMData@@QBAII@Z
+// FUNCTION: SHH360 0x8291e278 ??_4TRndSMData@@QAAAAU0@I@Z
+// FUNCTION: SHH360 0x8291e318 ??0TRndLinkManager@@QAA@XZ
+// FUNCTION: SHH360 0x8291e3a8 ??_GTRndConvexHull@@QAAPAXI@Z
+// FUNCTION: SHH360 0x8291e5a8 ??_GTRndRadiance@@QAAPAXI@Z
+// FUNCTION: SHH360 0x8291f148 ??0?$TResource@UTRndSector@@@@QAA@PAUTResource_Base@@@Z
+// FUNCTION: SHH360 0x8291fd30 ??_F?$TResource@UTRndSector@@@@QAAXXZ
+// FUNCTION: SHH360 0x8291fd40 ??0TRndSectorCubemapProbe@TRndSector@@QAA@XZ
+// FUNCTION: SHH360 0x829207c8 ??_F?$TResource@UTRndModel@@@@QAAXXZ

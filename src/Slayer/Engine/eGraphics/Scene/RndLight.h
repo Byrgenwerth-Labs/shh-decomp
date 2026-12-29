@@ -174,8 +174,8 @@ public:
 	}
 	void ScaleAtlasToViewport(const TRectangle& viewport, const TRndAtlas& srcAtlas) { m_whiteViewport.x = srcAtlas.m_whiteViewport.x + viewport.x * srcAtlas.m_whiteViewport.width; m_whiteViewport.y = srcAtlas.m_whiteViewport.y + viewport.y * srcAtlas.m_whiteViewport.height; m_whiteViewport.width = viewport.width * srcAtlas.m_whiteViewport.width; m_whiteViewport.height = viewport.height * srcAtlas.m_whiteViewport.height; m_colViewport.x = srcAtlas.m_colViewport.x + viewport.x * srcAtlas.m_colViewport.width; m_colViewport.y = srcAtlas.m_colViewport.y + viewport.y * srcAtlas.m_colViewport.height; m_colViewport.width = viewport.width * srcAtlas.m_colViewport.width; m_colViewport.height = viewport.height * srcAtlas.m_colViewport.height; }
 	bool SetResolution(int res);
-	void InvalidateStaticCache() { m_previousResolution = 0xff; }
-	void NewFrame() { if (m_weight > -1) m_weight--; m_previousResolution = m_resolution; m_resolution = 0xff; }
+	void InvalidateStaticCache() { m_previousResolution = 0xff; } // FUNCTION: SHH360 0x82948440 ?InvalidateStaticCache@TRndAtlas@@QAAXXZ
+	void NewFrame() { if (m_weight > -1) m_weight--; m_previousResolution = m_resolution; m_resolution = 0xff; } // FUNCTION: SHH360 0x82934238 ?NewFrame@TRndAtlas@@QAAXXZ
 };
 
 struct TRndProjectorLight;
@@ -256,7 +256,7 @@ public:
 	static void DeleteDeferredLights();
 	static void SychronizeRenderableAssociation();
 	static void Shutdown();
-	void SetParentSector(TRndSector* pSector) { m_pParentSector = pSector; }
+	void SetParentSector(TRndSector* pSector) { m_pParentSector = pSector; } // FUNCTION: SHH360 0x8291e300 ?SetParentSector@TRndLight@@QAAXPAUTRndSector@@@Z
 public:
 	void SetAffectsFlags(unsigned int affectsFlags) { m_flags &= ~0x60e; m_flags |= (affectsFlags & 0x60e); }
 	bool AddToRenderList(unsigned int groupBitVector);
@@ -336,11 +336,11 @@ public:
 	void SetOuter(float r);
 	void SetInner(float r);
 	void SetAttenuationType(TRndLightAttenuationType attenuationType, float power);
-	const TVector& GetPosition() { return m_matrix.rl; }
-	const TVector& GetDirection() { return m_matrix.rz; }
-	float GetRange() { return GetFarClip(); }
-	float GetOuter() { return GetFOV(); }
-	float GetInner() { return m_innerAngle; }
+	const TVector& GetPosition() { return m_matrix.rl; } // FUNCTION: SHH360 0x8284e550 ?GetPosition@TRndPixelLight@@QAAABUTVector@@XZ
+	const TVector& GetDirection() { return m_matrix.rz; } // FUNCTION: SHH360 0x828771f8 ?GetDirection@TRndPixelLight@@QAAABUTVector@@XZ
+	float GetRange() { return GetFarClip(); } // FUNCTION: SHH360 0x829124e0 ?GetRange@TRndPixelLight@@QAAMXZ
+	float GetOuter() { return GetFOV(); } // FUNCTION: SHH360 0x8299ba60 ?GetOuter@TRndPixelLight@@QAAMXZ
+	float GetInner() { return m_innerAngle; } // FUNCTION: SHH360 0x8299ba68 ?GetInner@TRndPixelLight@@QAAMXZ
 	virtual void MarkForDeletion();
 	virtual TRndLightTechnique GetTechnique() { return RND_LIGHT_TECHNIQUE_PERPIXEL; } // FUNCTION: SHH 0x110ed500 // FUNCTION: SHH360 0x82915960
 };
@@ -588,7 +588,7 @@ public:
 	void SetAttenuationType(TRndLightAttenuationType attenuationType, float power);
 	void SetBiasScale(const float);
 	void SetTexture(TResource<TRndTexture>);
-	TResource<TRndTexture>& GetTexture() { return m_pTexture; }
+	TResource<TRndTexture>& GetTexture() { return m_pTexture; } // FUNCTION: SHH360 0x829484e8 ?GetTexture@TRndProjectorLight@@QAAAAU?$TResource@UTRndTexture@@@@XZ
 	static void ResetProjectors();
 	virtual TRndLightTechnique GetTechnique() { return RND_LIGHT_TECHNIQUE_PROJECTOR; }
 };

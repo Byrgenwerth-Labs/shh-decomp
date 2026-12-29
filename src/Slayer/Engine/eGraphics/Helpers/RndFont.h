@@ -48,8 +48,8 @@ public:
 	static void DestroyDefault(); // rndfont.cpp:477
 	static TRndFont* CreateDefault(TResource<TRndTexture>& pTexture); // rndfont.cpp:488
 	static void LoadSelectDefault(); // rndfont.cpp:493
-	static void PushFont(void* handle) { s_lastFont = s_currentFont; SetFont(handle); }
-	static void PopFont() { SetFont(s_lastFont); }
+	static void PushFont(void* handle) { s_lastFont = s_currentFont; SetFont(handle); } // FUNCTION: SHH360 0x8284e528 ?PushFont@TRndFont@@SAXPAX@Z
+	static void PopFont() { SetFont(s_lastFont); } // FUNCTION: SHH360 0x8284e540 ?PopFont@TRndFont@@SAXXZ
 	static bool SetFont(void* fontHandle); // rndfont.cpp:517
 	static bool SetDefault(void* fontHandle); // rndfont.cpp:548
 	static void SetRenderList(const int);
@@ -103,21 +103,21 @@ private:
 	static int s_currentRenderList;
 };
 
-inline float TRndFont::CharWidth() const { return m_charWidth * m_MasterScale; }
-inline float TRndFont::CharHeight() const { return m_charHeight * m_MasterScale; }
-inline float TRndFont::Kerning() const { return m_Kerning * m_MasterScale; }
-inline int TRndFont::CharIndexByUnicode(unsigned short c) const
+inline float TRndFont::CharWidth() const { return m_charWidth * m_MasterScale; } // FUNCTION: SHH360 0x8281aa20 ?CharWidth@TRndFont@@QBAMXZ
+inline float TRndFont::CharHeight() const { return m_charHeight * m_MasterScale; } // FUNCTION: SHH360 0x8281aa48 ?CharHeight@TRndFont@@QBAMXZ
+inline float TRndFont::Kerning() const { return m_Kerning * m_MasterScale; } // FUNCTION: SHH360 0x8281aa70 ?Kerning@TRndFont@@QBAMXZ
+inline int TRndFont::CharIndexByUnicode(unsigned short c) const // FUNCTION: SHH360 0x8281f4d8 ?CharIndexByUnicode@TRndFont@@QBAHG@Z
 {
 	if (c < m_asciiMapSize)
 		return m_asciiMap[c];
 	else
 		return UnicodeCharLookup(c);
 }
-inline const TRndFont::TUV& TRndFont::NormalizedUVsByIndex(int charIndex) const
+inline const TRndFont::TUV& TRndFont::NormalizedUVsByIndex(int charIndex) const // FUNCTION: SHH360 0x8281c4c8 ?NormalizedUVsByIndex@TRndFont@@QBAAAY03$$CBMH@Z
 {
 	return m_normalizedCharCoords[charIndex].coords;
 }
-inline float TRndFont::ExactCharWidthByIndex(int charIndex) const
+inline float TRndFont::ExactCharWidthByIndex(int charIndex) const // FUNCTION: SHH360 0x8281c4d0 ?ExactCharWidthByIndex@TRndFont@@QBAMH@Z
 {
 	return m_naturalCharWidths[charIndex] * m_MasterScale;
 }

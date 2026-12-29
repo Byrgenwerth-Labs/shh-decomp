@@ -10,7 +10,7 @@
 #include "../../system/RndCameraState.hpp"
 #include "../../Geometry/RndVtxFormat.h"
 #include "StdStatistics.h"
-enum { IMM_BUFFER_OWNED = 1, IMM_BUFFER_SHARED = 8, IMMBUFFER_ONESHOT = 0, IMMBUFFER_STATIC = 1, IMMBUFFER_REUSABLE = 2, IMMBUFFER_EDITABLE = 4, IMMBUFFER_SHARED = 8 };
+enum { IMM_BUFFER_OWNED = IMMBUFFER_STATIC, IMM_BUFFER_SHARED = IMMBUFFER_SHARED };
 static void* DefaultCreateVertexBuffer(unsigned int count, unsigned int stride, unsigned int usageFlags, unsigned int memPool, unsigned int& bufferStart, TRndPool*&, TMutex**) // FUNCTION: SHH 0x11165e00 static DefaultCreateVertexBuffer
 {
 	bufferStart = 0;
@@ -88,9 +88,9 @@ void TRndImmGeometry::SetDestroyIndexBufferCallback(void (*callBack)(void*, TRnd
 	for (int i = 0; i < static_cast<int>(sizeof(m_dataStream) / sizeof(m_dataStream[0])); ++i)
 		m_dataStream[i][0].DestroyIndexBuffer = callBack;
 }
-enum eIMMBankType { IMMBANKTYPE_VERTEX = 0, IMMBANKTYPE_INDEX = 1, IMMBANKTYPE_MAX = 2 };
-struct TRndImmBank { unsigned int m_allocatedSpace; unsigned int m_totalSpace; void* m_pBuffer; void Create(int allocatedBytes, eIMMBankType bankType); void Destroy(eIMMBankType bankType); };
-struct TRndImmBankPool { TRndImmBank m_bank[1][33]; unsigned short m_numBanksAllocated; unsigned short m_bankType; void Create(unsigned int allocatedBanks, int allocatedBytes, int remainderBytes, eIMMBankType bankType); void Destroy(); void OnMapUnload(); unsigned int GetBuffer(unsigned int numElements, int elementSize, void** ppBuffer); };
+
+
+
 
 
 

@@ -2097,3 +2097,16 @@ inline void TRndMaterial::SetShadowmap(unsigned int textureID, TRndTexture* pTex
 
 // FUNCTION: SHH 0x11068560 ?IsResourceValid@?$TResource@UTRndTexture@@@@QBE_NXZ // FUNCTION: SHH360 0x8287e7b8
 // FUNCTION: SHH 0x11068610 ?IsLoaded@?$TResource@UTRndTexture@@@@QBE_NXZ // FUNCTION: SHH360 0x8287adb0
+
+// Xbox 360 inline and compiler-generated functions.
+// FUNCTION: SHH360 0x82876fc8 ?SetTexture@D3DDevice@@QAAJKPAUD3DBaseTexture@@@Z
+// FUNCTION: SHH360 0x82877000 ?SetSamplerState@D3DDevice@@QAAJKW4_D3DSAMPLERSTATETYPE@@K@Z
+// FUNCTION: SHH360 0x82877038 ?SetVertexShaderConstantF@D3DDevice@@QAAJIPBMK@Z
+// FUNCTION: SHH360 0x82877088 ?SetPixelShaderConstantF@D3DDevice@@QAAJIPBMK@Z
+// FUNCTION: SHH360 0x828770d8 floorf
+// FUNCTION: SHH360 0x828771d8 ?GetRenderableType@TRndRenderable@@QBA?AW4TRndRenderableType@@XZ
+// FUNCTION: SHH360 0x82877ce8 ?SetPixelShaderConstant@TRndDriver@@SAXIPBMHHH@Z
+// FUNCTION: SHH360 0x82879760 ?CanBeStreamed@?$TResource@UTRndTexture@@@@QBA_NXZ
+// FUNCTION: SHH360 0x82879790 ?IsMemoryValid@?$TResource@UTRndTexture@@@@IBA_NXZ
+// FUNCTION: SHH360 0x828797f8 ??$GetResource@UTRndMaterial@@@TResourceManager@@QAAXAAU?$TResource@UTRndMaterial@@@@ABUTIDString@@I@Z
+// FUNCTION: SHH360 0x8287ae18 ??$GetResource@UTRndMaterial@@@TResourceManager@@QAAXAAU?$TResource@UTRndMaterial@@@@ABUTFileName@@I@Z

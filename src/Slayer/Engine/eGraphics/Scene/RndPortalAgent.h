@@ -55,7 +55,7 @@ public:
 	}
 	~TRndPortalHull() {} // FUNCTION: SHH 0x1111ea90 // FUNCTION: SHH360 0x82934498
 	static void Destroy();
-	static void Reset()
+	static void Reset() // FUNCTION: SHH360 0x829344a0 ?Reset@TRndPortalHull@@SAXXZ
 	{
 		s_pPlaneStack = s_pPlaneStackBase;
 		s_pPositionStack = s_pPositionStackBase;
@@ -123,8 +123,8 @@ private:
 	void ClearVisibilityFlags();
 	void AssociateLightWithSectorsAndEnvironmentGeometry(TRndLight* pLight, TRndSector* pSector);
 public:
-	static const TVector& GetAllSectorsBottom() { return s_allSectorsBottom; }
-	static const TVector& GetAllSectorsTop() { return s_allSectorsTop; }
+	static const TVector& GetAllSectorsBottom() { return s_allSectorsBottom; } // FUNCTION: SHH360 0x829436d8 ?GetAllSectorsBottom@TRndPortalAgent@@SAABUTVector@@XZ
+	static const TVector& GetAllSectorsTop() { return s_allSectorsTop; } // FUNCTION: SHH360 0x829436e8 ?GetAllSectorsTop@TRndPortalAgent@@SAABUTVector@@XZ
 	static bool s_debugEnabledConditionalCull;
 	TRndPortalHull* m_pAntiHullStack;
 	int m_antiHullIndex;
@@ -138,7 +138,7 @@ public:
 	virtual void Execute();
 	void PreCacheStatic();
 	void PreCacheDynamic();
-	unsigned int GetSkyBoxSectors(TRndSector**& ppSkyboxSectors)
+	unsigned int GetSkyBoxSectors(TRndSector**& ppSkyboxSectors) // FUNCTION: SHH360 0x8292dac8 ?GetSkyBoxSectors@TRndPortalAgent@@QAAIAAPAPAUTRndSector@@@Z
 	{
 		ppSkyboxSectors = s_pSkyBoxSectors;
 		return s_numSkyboxSectors;
@@ -152,11 +152,11 @@ public:
 	unsigned int GetObjectSectors(TRndStaticRenderable* pRenderable, TRndSectorList& curSectors);
 	TRndPortalHull* GetHullBase(int& hullCount);
 	TRndPortalHull* GetAntiHullBase(int& hullCount);
-	unsigned int GetLODLevel() { return m_lodLevel; }
+	unsigned int GetLODLevel() { return m_lodLevel; } // FUNCTION: SHH360 0x8292dae0 ?GetLODLevel@TRndPortalAgent@@QAAIXZ
 	static void CacheSector(TRndSector* pSector, TBoundBox& worldBound);
-	static unsigned int GetNumValidSectors() { return s_validSectorCnt; }
+	static unsigned int GetNumValidSectors() { return s_validSectorCnt; } // FUNCTION: SHH360 0x8292dae8 ?GetNumValidSectors@TRndPortalAgent@@SAIXZ
 	static TRndSector* GetSector(TRndSectorList& secList, const unsigned int idx);
-	static void InvalidateSectorCache() { s_sectorCacheValid = false; }
+	static void InvalidateSectorCache() { s_sectorCacheValid = false; } // FUNCTION: SHH360 0x8291bce0 ?InvalidateSectorCache@TRndPortalAgent@@SAXXZ
 	static void FreeCachedSectorLight(TRndSector* pLightSector, bool bRemoveFromSectorList);
 	static void ResetLightAssociations();
 	static void CleanLightCache(TRndLight* pLight);
@@ -165,7 +165,7 @@ public:
 
 #include "../Geometry/RndRenderable.h"
 
-inline TRndSector* TRndPortalAgent::GetSector(TRndSectorList& secList, const unsigned int idx)
+inline TRndSector* TRndPortalAgent::GetSector(TRndSectorList& secList, const unsigned int idx) // FUNCTION: SHH360 0x828aff90 ?GetSector@TRndPortalAgent@@SAPAUTRndSector@@AAUTRndSectorList@@I@Z
 {
 	unsigned int secId = secList.GetIndex(idx);
 	return (secId != 0xFF) ? s_pSector[secId] : 0;

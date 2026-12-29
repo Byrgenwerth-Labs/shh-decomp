@@ -62,7 +62,7 @@ public:
 	int GetFadeDistance();
 	void SetPullDistance(float fDistance);
 	float GetPullDistance();
-	bool CanTickOffscreen() { return m_bTickOffScreen; }
+	bool CanTickOffscreen() { return m_bTickOffScreen; } // FUNCTION: SHH360 0x8282cc78 ?CanTickOffscreen@TFXGroupTemplate@@QAA_NXZ
 	void SetTickOffscreen(bool);
 	bool UseUIList();
 	void SetUseUIList(bool);

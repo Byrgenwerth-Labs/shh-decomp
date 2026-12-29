@@ -772,3 +772,6 @@ TRndMotionBlurAgent::MatrixCacheEntry* TRndMotionBlurAgent::GetEntryByRenderable
 
 
 // FUNCTION: SHH 0x1110dc00 // STUB: SHH360 0x829327a8
+
+// Xbox 360 inline and compiler-generated functions.
+// FUNCTION: SHH360 0x8292f7d0 ??0CameraInfo@TRndMotionBlurAgent@@QAA@XZ

@@ -684,3 +684,24 @@ template void TArray<TModulatorTableArchive>::MoveToNewBuffer();
 // FUNCTION: SHH 0x11025b70 ?Allocate@?$TArray@UTModulatorTableArchive@@@@CAPAUTModulatorTableArchive@@H@Z // FUNCTION: SHH360 0x8284aaa0
 // FUNCTION: SHH 0x11025bc0 ??$UninitializedCopy@PAUTModulatorTableArchive@@PAU1@@opt@@YAXPAUTModulatorTableArchive@@00@Z // FUNCTION: SHH360 0x8284bbd8
 // FUNCTION: SHH 0x11025c90 ??$Move@PAUTModulatorTableArchive@@PAU1@@opt@@YAXPAUTModulatorTableArchive@@00@Z // FUNCTION: SHH360 0x8284bc08
+
+// Xbox 360 inline and compiler-generated functions.
+// FUNCTION: SHH360 0x8284a6d0 ??0TModulatorTableArchive@@QAA@XZ
+// FUNCTION: SHH360 0x8284a840 ?FastGet@?$TPersistentData@UTFXModulatorManagerPersistent@@@@SAAAUTFXModulatorManagerPersistent@@XZ
+// FUNCTION: SHH360 0x8284a850 ?Get_@?$TPersistentData@UTFXModulatorManagerPersistent@@@@SAAAUTFXModulatorManagerPersistent@@PBDH@Z
+// FUNCTION: SHH360 0x8284a910 ?Length@?$TArray@UTModulatorTableArchive@@@@QBAHXZ
+// FUNCTION: SHH360 0x8284a918 ?Begin@?$TArray@UTModulatorTableArchive@@@@QAAPAUTModulatorTableArchive@@XZ
+// FUNCTION: SHH360 0x8284a920 ?End@?$TArray@UTModulatorTableArchive@@@@QAAPAUTModulatorTableArchive@@XZ
+// FUNCTION: SHH360 0x8284a9c0 ??0TModulatorTableArchive@@QAA@ABU0@@Z
+// FUNCTION: SHH360 0x8284aa38 ?IsPtrType@?$type_utils@UTModulatorTableArchive@@@@SA_NXZ
+// FUNCTION: SHH360 0x8284aa40 ?IsInGlobalHeap@?$type_utils@UTModulatorTableArchive@@@@SA_NABUTModulatorTableArchive@@@Z
+// FUNCTION: SHH360 0x8284aa48 ?Capacity@?$TArray@UTModulatorTableArchive@@@@QBAHXZ
+// FUNCTION: SHH360 0x8284aa50 ??$DestroyOpt@PAUTModulatorTableArchive@@@detail@opt@@YAXPAUTModulatorTableArchive@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x8284aac8 ??$placement_new@UTModulatorTableArchive@@U1@@@YAPAUTModulatorTableArchive@@PAXABU0@@Z
+// FUNCTION: SHH360 0x8284ab50 ??1TFXModulatorManagerPersistent@@QAA@XZ
+// FUNCTION: SHH360 0x8284ad70 ?Get@?$TPersistentData@UTFXModulatorManagerPersistent@@@@SAAAUTFXModulatorManagerPersistent@@XZ
+// FUNCTION: SHH360 0x8284adb8 ??_GTFXModulatorManagerPersistent@@QAAPAXI@Z
+// FUNCTION: SHH360 0x8284ae10 ??A?$TArray@UTModulatorTableArchive@@@@QAAAAUTModulatorTableArchive@@H@Z
+// FUNCTION: SHH360 0x8284ae18 ??$Destroy@PAUTModulatorTableArchive@@@opt@@YAXPAUTModulatorTableArchive@@0@Z
+// FUNCTION: SHH360 0x8284afd0 ??$UninitializedCopyOpt@PAUTModulatorTableArchive@@PAU1@@detail@opt@@YAXPAUTModulatorTableArchive@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x8284b060 ??$MoveOpt@PAUTModulatorTableArchive@@PAU1@@detail@opt@@YAXPAUTModulatorTableArchive@@00U?$IsPODTag@$0A@@01@@Z

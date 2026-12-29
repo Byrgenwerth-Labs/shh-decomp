@@ -92,11 +92,11 @@ public:
 	bool StreamContainsSkinningMatrices(unsigned short streamIdx);
 	unsigned int GetByteOffsetForUsage(TRndVtxAttributeUsage usage, unsigned short streamID, unsigned short ordinal) const;
 	unsigned int GetByteOffsetForUsageLastOrdinal(TRndVtxAttributeUsage usage, unsigned int& lastOrdinalCount, unsigned short streamID) const;
-	D3DVertexDeclaration* GetPlatformSpecificHandle() { return m_platformSpecificHandle; }
+	D3DVertexDeclaration* GetPlatformSpecificHandle() { return m_platformSpecificHandle; } // FUNCTION: SHH360 0x8285ee88 ?GetPlatformSpecificHandle@TRndVtxFormat@@QAAPAUD3DVertexDeclaration@@XZ
 	unsigned int SwapVertexStreamEndian(void* streamVx);
 };
 
-inline void TRndVtxFormat::RemoveReference()
+inline void TRndVtxFormat::RemoveReference() // FUNCTION: SHH360 0x828759c0 ?RemoveReference@TRndVtxFormat@@AAAXXZ
 {
 	if (m_refCount)
 	{
@@ -104,7 +104,7 @@ inline void TRndVtxFormat::RemoveReference()
 	}
 }
 
-inline unsigned int TRndVtxFormat::GetRefCount()
+inline unsigned int TRndVtxFormat::GetRefCount() // FUNCTION: SHH360 0x828759d8 ?GetRefCount@TRndVtxFormat@@AAAIXZ
 {
 	return m_refCount;
 }
@@ -126,7 +126,7 @@ struct TRndVtxAttribute
 		} a;
 	};
 
-	unsigned short GetByteLengthOfVtxAttributeSize() const
+	unsigned short GetByteLengthOfVtxAttributeSize() const // FUNCTION: SHH360 0x82861e50 ?GetByteLengthOfVtxAttributeSize@TRndVtxAttribute@@QBAGXZ
 	{
 		return gpVtxAttributeByteSizesLookupTable[m_size];
 	}

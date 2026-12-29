@@ -820,3 +820,9 @@ void TRndWeatherRain::SetTextures(TResource<TRndTexture>& diffuse, TResource<TRn
 
 
 // FUNCTION: SHH 0x11184d40 ?SetRenderPassHint_PostBackBufferBlur@TRndRenderable@@QAEXXZ
+
+// Xbox 360 inline and compiler-generated functions.
+// FUNCTION: SHH360 0x829a1460 ?Enable@TSimpleParticleMaterial@@QAAX_N@Z
+// FUNCTION: SHH360 0x829a1468 ?Reset@TSimpleParticleMaterial@@QAAXXZ
+// FUNCTION: SHH360 0x829a1480 ?GetNumParticlesUsed@TSimpleParticleMaterial@@QAAHXZ
+// FUNCTION: SHH360 0x829a2898 ??1TRainParticleSystem@@UAA@XZ

@@ -103,7 +103,7 @@ inline TFXStripSegment::TFXStripSegment()
 struct TFXStripBuildData
 {
 	TFXStripBuildData() : m_firstSeg(0) {}
-	void Reset(TFXStripSegment* firstSeg)
+	void Reset(TFXStripSegment* firstSeg) // FUNCTION: SHH360 0x8283d718 ?Reset@TFXStripBuildData@@QAAXPAUTFXStripSegment@@@Z
 	{
 		m_firstSeg = firstSeg;
 		m_lastU = 0.0f;

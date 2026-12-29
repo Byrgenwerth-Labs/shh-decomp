@@ -69,7 +69,7 @@ TRndGeometry::TRndGeometry() // FUNCTION: SHH 0x110411f0 // FUNCTION: SHH360 0x8
 	m_numVtxStreams = 0;
 	m_pVtxStreams = 0;
 	m_numPrimitives = 0;
-	m_primitiveType = D3DPT_TRIANGLELIST;
+	m_primitiveType = RND_PRIMITIVE_TRILIST;
 	m_pIndexBuffer = 0;
 	m_useIndex16 = false;
 	m_profileNumPolys = 0;
@@ -242,10 +242,10 @@ void TRndGeometry::MemoryImagePostLoad() // FUNCTION: SHH 0x110418a0 // STUB: SH
 	switch (ptcp)
 	{
 	case RND_PTCP_TRIANGLELIST:
-		m_primitiveType = D3DPT_TRIANGLELIST;
+		m_primitiveType = RND_PRIMITIVE_TRILIST;
 		break;
 	case RND_PTCP_TRIANGLESTRIP:
-		m_primitiveType = D3DPT_TRIANGLESTRIP;
+		m_primitiveType = RND_PRIMITIVE_TRISTRIP;
 		break;
 	default:
 
@@ -510,11 +510,11 @@ void TRndGeometry::LoadFromArchive(TArchive& archive) // FUNCTION: SHH 0x11041aa
 	switch (ptcp)
 	{
 	case RND_PTCP_TRIANGLELIST:
-		m_primitiveType = D3DPT_TRIANGLELIST;
+		m_primitiveType = RND_PRIMITIVE_TRILIST;
 		m_numPrimitives = numIndices / 3;
 		break;
 	case RND_PTCP_TRIANGLESTRIP:
-		m_primitiveType = D3DPT_TRIANGLESTRIP;
+		m_primitiveType = RND_PRIMITIVE_TRISTRIP;
 		m_numPrimitives = numIndices - 2;
 		break;
 	default:
@@ -594,7 +594,7 @@ void TRndGeometry::LoadFromArchive(TArchive& archive) // FUNCTION: SHH 0x11041aa
 				m_pIndexBuffer = TRndResourceManager::CreateIndexBuffer(numRealTriangles * 3 * sizeof(unsigned int), 0, D3DFMT_INDEX32, D3DPOOL_MANAGED, false);
 #endif
 				m_pIndexBuffer->Lock(0, 0, &indexBufferData, 0);
-				m_primitiveType = D3DPT_TRIANGLELIST;
+				m_primitiveType = RND_PRIMITIVE_TRILIST;
 				m_numPrimitives = numRealTriangles;
 				m_numIndices = numRealTriangles * 3;
 				unsigned int currentIndex = 0;
@@ -1026,7 +1026,7 @@ void TRndGeometry::Render() // FUNCTION: SHH 0x110431a0 // STUB: SHH360 0x828613
 		if (m_renderRangeCount == -1)
 			m_renderRangeCount = m_numPrimitives;
 #ifdef _XBOX
-		TRndDriver::DrawIndexedPrimitive(static_cast<TRndPrimitiveType>(m_primitiveType), 0, 0, m_numVtx, m_renderRangeStart, m_renderRangeCount);
+		TRndDriver::DrawIndexedPrimitive(m_primitiveType, 0, 0, m_numVtx, m_renderRangeStart, m_renderRangeCount);
 #else
 		TRndDriver::DrawIndexedPrimitive(m_primitiveType, 0, 0, unk90, m_renderRangeStart, m_renderRangeCount);
 #endif
@@ -1095,3 +1095,23 @@ void TRndGeometryRef::Render() // FUNCTION: SHH 0x11043df0 // FUNCTION: SHH360 0
 // FUNCTION: SHH 0x11044c00 ??$array_pool_new@UTRndBlendVector@@@@YAPAUTRndBlendVector@@I@Z // FUNCTION: SHH360 0x8285f540
 // FUNCTION: SHH 0x11044cc0 ??$array_pool_new@UTTRndMiniBBox@@@@YAPAUTTRndMiniBBox@@I@Z // FUNCTION: SHH360 0x8285f5a8
 // FUNCTION: SHH 0x11044d80 ??$array_pool_new@UTRndVtxStream@@@@YAPAUTRndVtxStream@@I@Z // FUNCTION: SHH360 0x8285f3b8
+
+// Xbox 360 inline and compiler-generated functions.
+// FUNCTION: SHH360 0x8285ec78 ?DrawPrimitive@D3DDevice@@QAAJW4_D3DPRIMITIVETYPE@@II@Z
+// FUNCTION: SHH360 0x8285ecc0 ?DrawIndexedPrimitive@D3DDevice@@QAAJW4_D3DPRIMITIVETYPE@@HIIII@Z
+// FUNCTION: SHH360 0x8285ed08 ?SetVertexDeclaration@D3DDevice@@QAAJPAUD3DVertexDeclaration@@@Z
+// FUNCTION: SHH360 0x8285ed30 ?SetStreamSource@D3DDevice@@QAAJIPAUD3DVertexBuffer@@II@Z
+// FUNCTION: SHH360 0x8285ed78 ?SetIndices@D3DDevice@@QAAJPAUD3DIndexBuffer@@@Z
+// FUNCTION: SHH360 0x8285eda0 ?Lock@D3DVertexBuffer@@QAAJIIPAPAXK@Z
+// FUNCTION: SHH360 0x8285ede0 ?Unlock@D3DVertexBuffer@@QAAJXZ
+// FUNCTION: SHH360 0x8285ee08 ?Lock@D3DIndexBuffer@@QAAJIIPAPAXK@Z
+// FUNCTION: SHH360 0x8285ee48 ?Unlock@D3DIndexBuffer@@QAAJXZ
+// FUNCTION: SHH360 0x8285ee90 ??0TRndBlendShapeMapper@@QAA@XZ
+// FUNCTION: SHH360 0x8285ef88 ?SetStreamSource@TRndDriver@@SAXEPAUD3DVertexBuffer@@IG@Z
+// FUNCTION: SHH360 0x8285efc8 ?SetIndices@TRndDriver@@SAXPAUD3DIndexBuffer@@W4TRndIndexStride@@@Z
+// FUNCTION: SHH360 0x8285efd8 ?DrawPrimitive@TRndDriver@@SAXW4TRndPrimitiveType@@HH@Z
+// FUNCTION: SHH360 0x8285f050 ?DrawIndexedPrimitive@TRndDriver@@SAXW4TRndPrimitiveType@@IIIIH@Z
+// FUNCTION: SHH360 0x8285f488 ??$array_pool_new@E@@YAPAEI@Z
+// FUNCTION: SHH360 0x8285f4d8 ??0TRndBlendVector@@QAA@XZ
+// FUNCTION: SHH360 0x8285f4e0 ??0TTRndMiniBBox@@QAA@XZ
+// FUNCTION: SHH360 0x82861cf8 ??1TRndGeometryRef@@UAA@XZ

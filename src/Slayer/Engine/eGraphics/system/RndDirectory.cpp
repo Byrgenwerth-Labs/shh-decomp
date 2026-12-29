@@ -511,3 +511,30 @@ bool TRndDirectory::GetPathOfFilename(TString& returnedPath, const TString& file
 // FUNCTION: SHH 0x1114b640 ?Find@?$THashString@W4TRndDirectoryStatus@@$0DOI@@@QBE_NAAW4TRndDirectoryStatus@@PBD@Z // FUNCTION: SHH360 0x829676b0
 // FUNCTION: SHH 0x1114b700 ?Replace@?$THashString@W4TRndDirectoryStatus@@$0DOI@@@QAEXPBDW4TRndDirectoryStatus@@@Z // FUNCTION: SHH360 0x82967748
 // FUNCTION: SHH 0x1114bea0 ?Allocate@?$THashAllocator@W4TRndDirectoryStatus@@@@QAEPAU?$THashNode@W4TRndDirectoryStatus@@@@XZ // FUNCTION: SHH360 0x82967090
+
+// Xbox 360 inline and compiler-generated functions.
+// FUNCTION: SHH360 0x82966c50 ??0?$THashString@UTString@@$0DOI@@@QAA@_NPAU?$THashAllocator@UTString@@@@@Z
+// FUNCTION: SHH360 0x82966cc8 ??0?$THashString@W4TRndDirectoryStatus@@$0DOI@@@QAA@_NPAU?$THashAllocator@W4TRndDirectoryStatus@@@@@Z
+// FUNCTION: SHH360 0x82966d40 ??1?$THashNode@UTString@@@@QAA@XZ
+// FUNCTION: SHH360 0x82966dd8 ?Compare@?$THashString@UTString@@$0DOI@@@QBA_NPBD0@Z
+// FUNCTION: SHH360 0x82966ec8 ?Compare@?$THashString@W4TRndDirectoryStatus@@$0DOI@@@QBA_NPBD0@Z
+// FUNCTION: SHH360 0x82966f28 ??0?$THashNode@UTString@@@@QAA@XZ
+// FUNCTION: SHH360 0x82966f68 ?Allocate@?$THashAllocator@UTString@@@@QAAPAU?$THashNode@UTString@@@@XZ
+// FUNCTION: SHH360 0x82966fe0 ?Free@?$THashAllocator@UTString@@@@QAAPAU?$THashNode@UTString@@@@PAU2@@Z
+// FUNCTION: SHH360 0x82967020 ??0?$THashNode@W4TRndDirectoryStatus@@@@QAA@XZ
+// FUNCTION: SHH360 0x82967148 ??_E?$THashNode@UTString@@@@QAAPAXI@Z
+// FUNCTION: SHH360 0x829671e8 ??$Serialize@UTAssetTree@PackageSystem@@@TXMLPropertyTextStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTAssetTree@PackageSystem@@AAUTArchive@@@Z
+// FUNCTION: SHH360 0x82967200 ??$Serialize@UTAssetTree@PackageSystem@@@TXMLPropertyBinaryStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTAssetTree@PackageSystem@@AAUTArchive@@@Z
+// FUNCTION: SHH360 0x82967208 ??$Serialize@UTAssetTree@PackageSystem@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTAssetTree@PackageSystem@@AAUTArchive@@@Z
+// FUNCTION: SHH360 0x82967210 ??$Deserialize@UTAssetTree@PackageSystem@@@TXMLPropertyBinaryStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTAssetTree@PackageSystem@@PBUTXMLPropNodeLink@@@Z
+// FUNCTION: SHH360 0x82967228 ??$Deserialize@UTAssetTree@PackageSystem@@@TXMLPropertyTextStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTAssetTree@PackageSystem@@PBUTXMLPropNodeLink@@@Z
+// FUNCTION: SHH360 0x82967240 ??$Deserialize@UTAssetTree@PackageSystem@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTAssetTree@PackageSystem@@PBUTXMLPropNodeLink@@@Z
+// FUNCTION: SHH360 0x829679b0 ??_G?$THashNode@UTString@@@@QAAPAXI@Z
+// FUNCTION: SHH360 0x82967a00 ??_G?$THashAllocator@W4TRndDirectoryStatus@@@@QAAPAXI@Z
+// FUNCTION: SHH360 0x82967a78 ??1?$THashAllocator@UTString@@@@QAA@XZ
+// FUNCTION: SHH360 0x82967b00 ??$Deserialize@UTAssetTree@PackageSystem@@@TXMLPropertyTextStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTAssetTree@PackageSystem@@PBUTXMLPropNodeLink@@@Z
+// FUNCTION: SHH360 0x82967cf8 ??_G?$THashAllocator@UTString@@@@QAAPAXI@Z
+// FUNCTION: SHH360 0x82967d98 ??$Deserialize@UTAssetTree@PackageSystem@@@TXMLPropertyFormatter@@AAAXPBDAAUTAssetTree@PackageSystem@@PBUTXMLPropNodeLink@@@Z
+// FUNCTION: SHH360 0x82967ff0 ??$XML_DeserializeText@UTAssetTree@PackageSystem@@@TXMLPropertyArchiveHandler@@QAA_NPBDAAUTAssetTree@PackageSystem@@AAUTTextReader@@PAUTSaxParserInterface@@@Z
+// FUNCTION: SHH360 0x829680b0 ??$Serialize@UTAssetTree@PackageSystem@@@TXMLPropertyTextStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTAssetTree@PackageSystem@@AAUTArchive@@@Z
+// FUNCTION: SHH360 0x82968518 ??$Serialize@UTAssetTree@PackageSystem@@@TXMLPropertyFormatter@@AAAXPBDAAUTAssetTree@PackageSystem@@AAUTArchive@@@Z

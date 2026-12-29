@@ -2486,3 +2486,15 @@ TFXParticleEmitterObject TFXParticleTemplate::GetEmitter() // FUNCTION: SHH 0x11
 	return m_Emitter;
 }
 // FUNCTION: SHH 0x1100aa70 ??C?$TResource@UTFXParticleTemplate@@@@QAEPAUTFXParticleTemplate@@XZ // The shared resource operator currently resolves to another object. Its lane-owned emission is still open. // STUB: SHH360 0x828387d8
+
+// Xbox 360 inline and compiler-generated functions.
+// FUNCTION: SHH360 0x82836e40 ?F2I@TRFNormal@@QAAEM@Z
+// FUNCTION: SHH360 0x82836f50 ?Clear@TParticlePage@@QAAXXZ
+// FUNCTION: SHH360 0x82836f68 ??0TParticlePage@@QAA@XZ
+// FUNCTION: SHH360 0x82836fb0 ?SetCollisionList@TModulatorFunction@@SAXPAM@Z
+// FUNCTION: SHH360 0x82836fc0 ?SetCollisionValue@TModulatorFunction@@SAXM@Z
+// FUNCTION: SHH360 0x82837178 ??0TFXParticleCommonParams@@QAA@XZ
+// FUNCTION: SHH360 0x828371b0 ?GetTemplate@TFXInstance@@QBAABU?$TResource@UTFXTemplate@@@@XZ
+// FUNCTION: SHH360 0x828373b0 ?ClearList@TParticlePageManager@@QAAXPAPAUTParticlePage@@@Z
+// FUNCTION: SHH360 0x82837490 ?Shutdown@TParticlePageManager@@QAAXXZ
+// FUNCTION: SHH360 0x828387b0 ?IsPtrValid@?$TResource@UTFXParticleTemplate@@@@QBA_NXZ

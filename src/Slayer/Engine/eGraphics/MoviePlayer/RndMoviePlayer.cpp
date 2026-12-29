@@ -1575,3 +1575,42 @@ void TRndMoviePlayer::FreeGlobals() // FUNCTION: SHH 0x111788d0
 // FUNCTION: SHH 0x1117a170 ?Remove@?$TSList@PAUTRndMoviePlayer@@@@QAE?AUiterator@1@U21@@Z // FUNCTION: SHH360 0x82996ee0
 
 template void TSList<TRndMoviePlayerPlatformSpecificData*>::PushBack(TRndMoviePlayerPlatformSpecificData* const&);
+
+// Xbox 360 inline and compiler-generated functions.
+// FUNCTION: SHH360 0x829930b8 ??0TRndMoviePlayerTextureFrame@@QAA@XZ
+// FUNCTION: SHH360 0x829945f0 ??Diterator@?$TSList@PAUTRndMoviePlayerPlatformSpecificData@@@@QBAPAUTRndMoviePlayerPlatformSpecificData@@XZ
+// FUNCTION: SHH360 0x82994600 ??9iterator@?$TSList@PAUTRndMoviePlayerPlatformSpecificData@@@@QBAHU01@@Z
+// FUNCTION: SHH360 0x82994620 ??Diterator@?$TSList@PAUTRndMoviePlayer@@@@QBAPAUTRndMoviePlayer@@XZ
+// FUNCTION: SHH360 0x82994630 ??9iterator@?$TSList@PAUTRndMoviePlayer@@@@QBAHU01@@Z
+// FUNCTION: SHH360 0x82994650 ??Diterator@?$TSList@PAUTRndTexture@@@@QBAPAUTRndTexture@@XZ
+// FUNCTION: SHH360 0x82994660 ??9iterator@?$TSList@PAUTRndTexture@@@@QBAHU01@@Z
+// FUNCTION: SHH360 0x82994680 ??0iterator@?$TSList@PAUTRndMoviePlayerPlatformSpecificData@@@@QAA@ABU01@@Z
+// FUNCTION: SHH360 0x82994690 ??0iterator@?$TSList@PAUTRndMoviePlayerPlatformSpecificData@@@@QAA@PAU?$TNodeS_@PAUTRndMoviePlayerPlatformSpecificData@@@@@Z
+// FUNCTION: SHH360 0x82994698 ??0iterator@?$TSList@PAUTRndMoviePlayer@@@@QAA@ABU01@@Z
+// FUNCTION: SHH360 0x829946a8 ??0iterator@?$TSList@PAUTRndMoviePlayer@@@@QAA@PAU?$TNodeS_@PAUTRndMoviePlayer@@@@@Z
+// FUNCTION: SHH360 0x829946b0 ??0iterator@?$TSList@PAUTRndTexture@@@@QAA@ABU01@@Z
+// FUNCTION: SHH360 0x829946c0 ??0iterator@?$TSList@PAUTRndTexture@@@@QAA@PAU?$TNodeS_@PAUTRndTexture@@@@@Z
+// FUNCTION: SHH360 0x829946c8 ??0?$TSList@PAUTRndMoviePlayerPlatformSpecificData@@@@QAA@XZ
+// FUNCTION: SHH360 0x829947b8 ??0?$TSList@PAUTRndMoviePlayer@@@@QAA@XZ
+// FUNCTION: SHH360 0x829948a8 ??0?$TSList@PAUTRndTexture@@@@QAA@XZ
+// FUNCTION: SHH360 0x82994998 ?GetNodeOf@?$TSList@PAUTRndMoviePlayerPlatformSpecificData@@@@QBAPAU?$TNodeS_@PAUTRndMoviePlayerPlatformSpecificData@@@@ABQAUTRndMoviePlayerPlatformSpecificData@@@Z
+// FUNCTION: SHH360 0x829949c8 ?GetNodeOf@?$TSList@PAUTRndMoviePlayer@@@@QBAPAU?$TNodeS_@PAUTRndMoviePlayer@@@@ABQAUTRndMoviePlayer@@@Z
+// FUNCTION: SHH360 0x829949f8 ?GetNodeOfPrev@?$TSList@PAUTRndMoviePlayerPlatformSpecificData@@@@QBAPAU?$TNodeS_@PAUTRndMoviePlayerPlatformSpecificData@@@@PAU2@@Z
+// FUNCTION: SHH360 0x82994a38 ?GetNodeOfPrev@?$TSList@PAUTRndMoviePlayer@@@@QBAPAU?$TNodeS_@PAUTRndMoviePlayer@@@@PAU2@@Z
+// FUNCTION: SHH360 0x82996d48 ?begin@?$TSList@PAUTRndMoviePlayerPlatformSpecificData@@@@QBA?AUiterator@1@XZ
+// FUNCTION: SHH360 0x82996d58 ?end@?$TSList@PAUTRndMoviePlayerPlatformSpecificData@@@@QBA?AUiterator@1@XZ
+// FUNCTION: SHH360 0x82996d68 ??Eiterator@?$TSList@PAUTRndMoviePlayerPlatformSpecificData@@@@QAA?AU01@XZ
+// FUNCTION: SHH360 0x82996d80 ?begin@?$TSList@PAUTRndMoviePlayer@@@@QBA?AUiterator@1@XZ
+// FUNCTION: SHH360 0x82996d90 ?end@?$TSList@PAUTRndMoviePlayer@@@@QBA?AUiterator@1@XZ
+// FUNCTION: SHH360 0x82996da0 ??Eiterator@?$TSList@PAUTRndMoviePlayer@@@@QAA?AU01@XZ
+// FUNCTION: SHH360 0x82996db8 ?begin@?$TSList@PAUTRndTexture@@@@QBA?AUiterator@1@XZ
+// FUNCTION: SHH360 0x82996dc8 ?end@?$TSList@PAUTRndTexture@@@@QBA?AUiterator@1@XZ
+// FUNCTION: SHH360 0x82996dd8 ??Eiterator@?$TSList@PAUTRndTexture@@@@QAA?AU01@XZ
+// FUNCTION: SHH360 0x82996df0 ??1?$TSList@PAUTRndMoviePlayerPlatformSpecificData@@@@QAA@XZ
+// FUNCTION: SHH360 0x82996df8 ?Contains@?$TSList@PAUTRndMoviePlayerPlatformSpecificData@@@@QBA_NABQAUTRndMoviePlayerPlatformSpecificData@@@Z
+// FUNCTION: SHH360 0x82996e38 ??1?$TSList@PAUTRndMoviePlayer@@@@QAA@XZ
+// FUNCTION: SHH360 0x82996e40 ??1?$TSList@PAUTRndTexture@@@@QAA@XZ
+// FUNCTION: SHH360 0x829971d8 ??_GTRndMoviePlayerPlatformSpecificData@@QAAPAXI@Z
+// FUNCTION: SHH360 0x82997228 ??_G?$TSList@PAUTRndMoviePlayer@@@@QAAPAXI@Z
+// FUNCTION: SHH360 0x82997278 ??_G?$TSList@PAUTRndMoviePlayerPlatformSpecificData@@@@QAAPAXI@Z
+// FUNCTION: SHH360 0x829972c8 ??_G?$TSList@PAUTRndTexture@@@@QAAPAXI@Z

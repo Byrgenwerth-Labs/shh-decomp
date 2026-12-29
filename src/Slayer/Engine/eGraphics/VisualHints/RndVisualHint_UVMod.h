@@ -51,7 +51,7 @@ public:
 	virtual ~TRndVisualHint_UVMod() {}
 	static void* operator new(unsigned int size) { return TRndStackPool::Alloc(size, RND_MEM_ALIGN_16); }
 	static void operator delete(void* ptr) {}
-RND_PROTECTED:
+RND_HINT_PROTECTED:
 	virtual TRndVisualHint* Duplicate()
 	{
 		TRndVisualHint_UVMod* pRet = new TRndVisualHint_UVMod(this);

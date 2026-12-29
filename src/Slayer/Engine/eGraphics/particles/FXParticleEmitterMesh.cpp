@@ -38,3 +38,6 @@ TResource<TRndModel>& TFXParticleEmitterMesh::GetMesh() // FUNCTION: SHH 0x10feb
 
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x10feb7c0 ??_ETFXParticleEmitterMesh@@UAEPAXI@Z // FUNCTION: SHH360 0x8282ba08
+
+// Xbox 360 inline and compiler-generated functions.
+// FUNCTION: SHH360 0x8282ba00 ??1TFXParticleEmitterMesh@@UAA@XZ

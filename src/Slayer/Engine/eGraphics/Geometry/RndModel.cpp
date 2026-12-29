@@ -23,7 +23,7 @@ TRndModel::TRndModel() // FUNCTION: SHH 0x110505c0 // FUNCTION: SHH360 0x8287257
 	m_numCapsules = 0;
 	m_pCapsules = 0;
 	m_pLightmap = 0;
-
+// flags-x360: /D RND_HINT_INTERNAL
 	for (int i = 0; i < static_cast<int>(sizeof(m_worldTransform) / sizeof(m_worldTransform[0])); ++i)
 	{
 		m_worldTransform[i].Identity();
@@ -520,7 +520,7 @@ TRndModel* TRndModel::LoadFromArchive(TArchive& archive, bool ignoreMaterials) /
 
 
 
-TRndGeometry* TRndModel::FindGeometryStaringAtIndexLocation(unsigned int indexLocation) // FUNCTION: SHH 0x11051c30 // STUB: SHH360 0x8286cea0
+TRndGeometry* TRndModel::FindGeometryStaringAtIndexLocation(unsigned int indexLocation) // FUNCTION: SHH 0x11051c30 // FUNCTION: SHH360 0x8286cea0
 {
 
 	for (unsigned int i = 0; i < m_numMeshes; ++i)
@@ -542,7 +542,7 @@ TRndGeometry* TRndModel::FindGeometryStaringAtIndexLocation(unsigned int indexLo
 #include "../system/RndDriver.h"
 
 
-unsigned char* TRndModel::ConvertIndexBufferFromTriStripToTriList(unsigned char* pOriginalIndexBufferData, unsigned int numOriginalIndices, bool index16, unsigned int& convertedLength) // FUNCTION: SHH 0x11051ce0 // STUB: SHH360 0x8286cf18
+unsigned char* TRndModel::ConvertIndexBufferFromTriStripToTriList(unsigned char* pOriginalIndexBufferData, unsigned int numOriginalIndices, bool index16, unsigned int& convertedLength) // FUNCTION: SHH 0x11051ce0 // FUNCTION: SHH360 0x8286cf18
 {
 	unsigned char* pNewIndexBufferData = NULL;
 	unsigned int numTriListTriangles = 0;
@@ -599,7 +599,7 @@ unsigned char* TRndModel::ConvertIndexBufferFromTriStripToTriList(unsigned char*
 
 
 
-		pGeometry->m_primitiveType = static_cast<unsigned int>(-1);
+		pGeometry->m_primitiveType = RND_PRIMITIVE_MAXNUM;
 		pGeometry->m_renderRangeStart = numTriListTriangles * 3;
 
 		for (unsigned int j = firstIndexLocation; j < lastIndexLocation - 2; j++)
@@ -914,7 +914,7 @@ TRndModel* TRndModel::LoadFromArchiveMemoryImage(TArchive& archive, bool ignoreM
 				{
 					pGeometry->m_pIndexBuffer = strippedIndexBuffer;
 					if (pGeometry->m_primitiveType == -1)
-						pGeometry->m_primitiveType = D3DPT_TRIANGLELIST;
+						pGeometry->m_primitiveType = RND_PRIMITIVE_TRILIST;
 				}
 				else
 				{
@@ -2592,3 +2592,8 @@ template TRndBlendShapeData* pool_new<TRndBlendShapeData>();
 template TRndPSDData* pool_new<TRndPSDData>();
 // FUNCTION: SHH 0x1105a080 ??$array_pool_new@UTRndCapsule@@@@YAPAUTRndCapsule@@I@Z // FUNCTION: SHH360 0x8286f6a8
 template TRndCapsule* array_pool_new<TRndCapsule>(unsigned int);
+
+// Xbox 360 inline and compiler-generated functions.
+// FUNCTION: SHH360 0x8286d200 ??4TResource_Base@@QAAAAU0@ABU0@@Z
+// FUNCTION: SHH360 0x8286dc78 ?GetResourceBase@?$TResource@UTRndTexture@@@@QAAPAUTResource_Base@@XZ
+// FUNCTION: SHH360 0x8286dc80 ?SetPtr@?$TResource@UTRndModel@@@@QAAXPAUTRndModel@@@Z

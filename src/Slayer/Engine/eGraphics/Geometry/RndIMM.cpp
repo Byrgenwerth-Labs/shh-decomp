@@ -8,41 +8,41 @@
 #include "../system/RndMemory.h"
 #include <d3d9.h>
 #include "RndVtxFormat.h"
-enum eIMMBankType
-{
-	IMMBANKTYPE_VERTEX = 0,
-	IMMBANKTYPE_INDEX = 1,
-	IMMBANKTYPE_MAX = 2
-};
+
+
+
+
+
+
 #include "../material/RndMaterial_IMM.h"
 enum
 {
-	RND_IMM_NUM_BUFFER_SETS = 1,
-	RND_IMM_MAX_BANKS = 33,
+
+
 	RND_IMM_UNUSED_ELEMENT = 255,
 	RND_IMM_UNUSED_HANDLE = 255,
 	RND_IMM_HAS_WORLD_MATRIX = 4
 };
 
-struct TRndImmBank
-{
-	unsigned int m_allocatedSpace;
-	unsigned int m_totalSpace;
-	void* m_pBuffer;
-	void Create(int allocatedBytes, eIMMBankType bankType);
-	void Destroy(eIMMBankType bankType);
-};
 
-struct TRndImmBankPool
-{
-	TRndImmBank m_bank[RND_IMM_NUM_BUFFER_SETS][RND_IMM_MAX_BANKS];
-	unsigned short m_numBanksAllocated;
-	unsigned short m_bankType;
-	void Create(unsigned int allocatedBanks, int allocatedBytes, int remainderBytes, eIMMBankType bankType);
-	void Destroy();
-	void OnMapUnload();
-	unsigned int GetBuffer(unsigned int numElements, int elementSize, void** ppBuffer);
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 struct TRndImmGeometryBatch
 {
@@ -96,14 +96,14 @@ struct TRndImmHandleCoordinator
 
 
 // GLOBAL: SHH 0x11dfd6c0
-TRndImmBankPool TRndImmStream::s_bankPool[IMMBANKTYPE_MAX][RND_IMM_NUM_BUFFER_SETS];
+TRndImmBankPool TRndImmStream::s_bankPool[IMMBANKTYPE_MAX][RND_THREAD_BUFFER_COUNT];
 // GLOBAL: SHH 0x11dfd9e4
-bool TRndImmStream::s_bDiscardDynamicBuffer[RND_IMM_NUM_BUFFER_SETS];
+bool TRndImmStream::s_bDiscardDynamicBuffer[RND_THREAD_BUFFER_COUNT];
 
 
-static unsigned int s_bankBufferIndex[RND_IMM_NUM_BUFFER_SETS];
+static unsigned int s_bankBufferIndex[RND_THREAD_BUFFER_COUNT];
 
-enum { RND_IMM_NUM_VTX_FORMATS = 7, IMMBUFFER_ONESHOT = 0, IMMBUFFER_STATIC = 1, IMMBUFFER_REUSABLE = 2, IMMBUFFER_EDITABLE = 4 };
+enum { RND_IMM_NUM_VTX_FORMATS = 7 };
 // GLOBAL: SHH 0x11dfda38
 TRndImmVtxFormat TRndImmGeometry::s_vtxFormats[RND_IMM_NUM_VTX_FORMATS];
 unsigned char TRndImmGeometry::s_vtxFmtLookup[8]; TMatrix4 TRndImmGeometry::s_coordSysMtx[3]; TRndImmPrim TRndImmGeometry::s_primTranslate[6];
@@ -147,7 +147,7 @@ TRndImmGeometryBatch::TRndImmGeometryBatch(unsigned int numHandles) // FUNCTION:
 }
 
 
-TRndImmGeometryBatch::~TRndImmGeometryBatch() // FUNCTION: SHH 0x11044f70 // STUB: SHH360 0x828620d8
+TRndImmGeometryBatch::~TRndImmGeometryBatch() // FUNCTION: SHH 0x11044f70 // FUNCTION: SHH360 0x828620d8
 {
 	TRndImmGeometry* pHandle = m_pHandles;
 	while (m_numHandles--)
@@ -196,7 +196,7 @@ void TRndImmBank::Destroy(eIMMBankType bankType) // FUNCTION: SHH 0x11045050 // 
 	m_totalSpace = 0;
 	m_pBuffer = 0;
 }
-void TRndImmBankPool::Create(const unsigned int allocatedBanks, const int allocatedBytes, const int remainderBytes, eIMMBankType bankType) // FUNCTION: SHH 0x110450a0 // STUB: SHH360 0x828621e0
+void TRndImmBankPool::Create(const unsigned int allocatedBanks, const int allocatedBytes, const int remainderBytes, eIMMBankType bankType) // FUNCTION: SHH 0x110450a0 // FUNCTION: SHH360 0x828621e0
 {
 	m_numBanksAllocated = static_cast<unsigned short>(allocatedBanks);
 	m_bankType = static_cast<unsigned short>(bankType);
@@ -215,7 +215,7 @@ void TRndImmBankPool::Create(const unsigned int allocatedBanks, const int alloca
 
 }
 
-void TRndImmBankPool::Destroy() // FUNCTION: SHH 0x11045150 // STUB: SHH360 0x82862270
+void TRndImmBankPool::Destroy() // FUNCTION: SHH 0x11045150 // FUNCTION: SHH360 0x82862270
 {
 	for (unsigned int i = 0; i < RND_IMM_NUM_BUFFER_SETS; ++i)
 	{
@@ -229,7 +229,7 @@ void TRndImmBankPool::Destroy() // FUNCTION: SHH 0x11045150 // STUB: SHH360 0x82
 }
 
 
-void TRndImmBankPool::OnMapUnload() // FUNCTION: SHH 0x110451d0 // STUB: SHH360 0x828622f8
+void TRndImmBankPool::OnMapUnload() // FUNCTION: SHH 0x110451d0 // FUNCTION: SHH360 0x828622f8
 {
 	for (unsigned int i = 0; i < RND_IMM_NUM_BUFFER_SETS; ++i)
 	{
@@ -250,9 +250,9 @@ void TRndImmBankPool::OnMapUnload() // FUNCTION: SHH 0x110451d0 // STUB: SHH360 
 }
 
 
-unsigned int TRndImmBankPool::GetBuffer(const unsigned int numElements, const int elementSize, void** ppBuffer) // FUNCTION: SHH 0x110452c0 // STUB: SHH360 0x82862390
+unsigned int TRndImmBankPool::GetBuffer(const unsigned int numElements, const int elementSize, void** ppBuffer) // FUNCTION: SHH 0x110452c0 // FUNCTION: SHH360 0x82862390
 {
-	const unsigned int bufferIndex = s_bankBufferIndex[0];
+	const unsigned int bufferIndex = s_bankBufferIndex[RndThreadIndex()];
 	for (unsigned short i = 0; i < m_numBanksAllocated; ++i)
 	{
 		TRndImmBank* pImmBank = &m_bank[bufferIndex][i];
@@ -308,9 +308,9 @@ unsigned int TRndImmBankPool::GetBuffer(const unsigned int numElements, const in
 
 }
 
-void TRndImmStream::Init(const int memoryAllowance) // FUNCTION: SHH 0x11045420 // STUB: SHH360 0x828624d8
+void TRndImmStream::Init(const int memoryAllowance) // FUNCTION: SHH 0x11045420 // FUNCTION: SHH360 0x828624d8
 {
-	for (int i = 0; i < RND_IMM_NUM_BUFFER_SETS; ++i)
+	for (int i = 0; i < RND_THREAD_BUFFER_COUNT; ++i)
 	{
 		unsigned int maxVertices;
 		unsigned int vertexBudget;
@@ -349,9 +349,9 @@ void TRndImmStream::Init(const int memoryAllowance) // FUNCTION: SHH 0x11045420 
 
 
 
-void TRndImmStream::ShutDown() // FUNCTION: SHH 0x11045540 // STUB: SHH360 0x828625a0
+void TRndImmStream::ShutDown() // FUNCTION: SHH 0x11045540 // FUNCTION: SHH360 0x828625a0
 {
-	for (int i = 0; i < RND_IMM_NUM_BUFFER_SETS; ++i)
+	for (int i = 0; i < RND_THREAD_BUFFER_COUNT; ++i)
 	{
 		s_bankPool[IMMBANKTYPE_VERTEX][i].Destroy();
 		s_bankPool[IMMBANKTYPE_INDEX][i].Destroy();
@@ -360,9 +360,9 @@ void TRndImmStream::ShutDown() // FUNCTION: SHH 0x11045540 // STUB: SHH360 0x828
 }
 
 
-void TRndImmStream::OnMapUnload() // FUNCTION: SHH 0x11045590 // STUB: SHH360 0x828625f8
+void TRndImmStream::OnMapUnload() // FUNCTION: SHH 0x11045590 // FUNCTION: SHH360 0x828625f8
 {
-	for (int i = 0; i < RND_IMM_NUM_BUFFER_SETS; ++i)
+	for (int i = 0; i < RND_THREAD_BUFFER_COUNT; ++i)
 	{
 		s_bankPool[IMMBANKTYPE_VERTEX][i].OnMapUnload();
 		s_bankPool[IMMBANKTYPE_INDEX][i].OnMapUnload();
@@ -374,7 +374,7 @@ void TRndImmStream::OnMapUnload() // FUNCTION: SHH 0x11045590 // STUB: SHH360 0x
 void TRndImmGeometry::Init(const int numHandles, const int numPreAllocHandles, const int numPreAllocMaterials, const int memoryAllowance, const int resolutionWidth, const int resolutionHeight, const int virtualScreenWidth, const int virtualScreenHeight) // FUNCTION: SHH 0x110455e0 // STUB: SHH360 0x82865558
 {
 	Mem_PushCategory("IMM Handles", MEMORYGROUP_RENDERER_SYSTEM);
-	for (int i = 0; i < RND_IMM_NUM_BUFFER_SETS; ++i)
+	for (int i = 0; i < RND_THREAD_BUFFER_COUNT; ++i)
 	{
 		TRndImmHandleCoordinator& coordinator = s_handleCoordinator[i];
 		TRndImmGeometryBatch* pGeomBatch = new TRndImmGeometryBatch(numPreAllocHandles);
@@ -386,7 +386,7 @@ void TRndImmGeometry::Init(const int numHandles, const int numPreAllocHandles, c
 	Mem_PopCategory("IMM Handles");
 
 	Mem_PushCategory("IMM Materials", MEMORYGROUP_RENDERER_SYSTEM);
-	for (int i = 0; i < RND_IMM_NUM_BUFFER_SETS; ++i)
+	for (int i = 0; i < RND_THREAD_BUFFER_COUNT; ++i)
 	{
 		TRndImmHandleCoordinator& coordinator = s_handleCoordinator[i];
 		TRndImmMaterialBatch* pMatBatch = new TRndImmMaterialBatch(numPreAllocMaterials);
@@ -466,8 +466,8 @@ void TRndImmGeometry::Init(const int numHandles, const int numPreAllocHandles, c
 	s_primTranslate[4].SetData(1, 1.0f, 0);
 	s_primTranslate[5].SetData(5, 1.0f, -2);
 
-	s_bankBufferIndex[0] = 0;
-	for (int i = 1; i < RND_IMM_NUM_BUFFER_SETS; ++i)
+	s_bankBufferIndex[RndThreadIndex()] = 0;
+	for (int i = 1; i < RND_THREAD_BUFFER_COUNT; ++i)
 	{
 		s_bankBufferIndex[i] = 0;
 	}
@@ -499,9 +499,9 @@ void TRndImmGeometry::Init(const int numHandles, const int numPreAllocHandles, c
 }
 
 
-void TRndImmGeometry::ShutDown() // FUNCTION: SHH 0x11045bf0 // STUB: SHH360 0x828663f8
+void TRndImmGeometry::ShutDown() // FUNCTION: SHH 0x11045bf0 // FUNCTION: SHH360 0x828663f8
 {
-	for (int i = 0; i < RND_IMM_NUM_BUFFER_SETS; ++i)
+	for (int i = 0; i < RND_THREAD_BUFFER_COUNT; ++i)
 	{
 		TRndImmHandleCoordinator& coordinator = s_handleCoordinator[i];
 
@@ -546,7 +546,7 @@ void TRndImmGeometry::OnMapUnload() // FUNCTION: SHH 0x11045d30 // STUB: SHH360 
 {
 	TCriticalSectionLocker lock(TCriticalSection::StdCriticalSection(STD_CRITSEC_IMMEDIATEMODE_HANDLE));
 
-	for (int i = 0; i < RND_IMM_NUM_BUFFER_SETS; ++i)
+	for (int i = 0; i < RND_THREAD_BUFFER_COUNT; ++i)
 	{
 		TRndImmHandleCoordinator& coord = s_handleCoordinator[i];
 
@@ -690,7 +690,7 @@ TRndImmGeometry::TRndImmGeometry() // FUNCTION: SHH 0x11046050 // STUB: SHH360 0
 	m_renderRangeStart = 0xffffffff;
 	m_renderRangeCount = 0xffffffff;
 
-	for (int i = 0; i < RND_IMM_NUM_BUFFER_SETS; ++i)
+	for (int i = 0; i < RND_THREAD_BUFFER_COUNT; ++i)
 	{
 		m_dataStream[i][IMMSTREAM_VERTEX].Clean();
 		m_dataStream[i][IMMSTREAM_CONTROL].Clean();
@@ -838,7 +838,7 @@ void TRndImmStreamFormat::SetStreamFormat(TRndVtxFormat* pVtxFormat, unsigned sh
 }
 
 
-void TRndImmGeometry::SetVertexFormat(const TRndVtxFormat* pFormat) // FUNCTION: SHH 0x11046610 // STUB: SHH360 0x82864408
+void TRndImmGeometry::SetVertexFormat(const TRndVtxFormat* pFormat) // FUNCTION: SHH 0x11046610 // FUNCTION: SHH360 0x82864408
 {
 	TRndVtxFormat* pVtxFormat = const_cast<TRndVtxFormat*>(pFormat);
 	TRndImmStream* pStreams = m_dataStream[m_renderBufferIndex];
@@ -857,7 +857,7 @@ void TRndImmGeometry::SetVertexFormat(const TRndVtxFormat* pFormat) // FUNCTION:
 }
 
 
-void TRndImmGeometry::SetWorldMtx(const TMatrix4* pMatrix) // FUNCTION: SHH 0x11046690 // STUB: SHH360 0x82864468
+void TRndImmGeometry::SetWorldMtx(const TMatrix4* pMatrix) // FUNCTION: SHH 0x11046690 // FUNCTION: SHH360 0x82864468
 {
 	if (m_coordSystem == RND3DCOORD)
 	{
@@ -1020,7 +1020,7 @@ TRndImmGeometry* TRndImmGeometry::CreateBatch(const unsigned int primType, const
 
 	TCriticalSectionLocker locker(TCriticalSection::StdCriticalSection(STD_CRITSEC_IMMEDIATEMODE_HANDLE));
 
-	const int poolIndex = 0;
+	const int poolIndex = RndThreadIndex();
 	TRndImmHandleCoordinator& coord = s_handleCoordinator[poolIndex];
 
 	// Out of free handles: chain another batch of them onto the coordinator.
@@ -1133,7 +1133,7 @@ void TRndImmGeometry::AddToRenderList(const int renderPipeID, const int numVerts
 
 void TRndImmGeometry::PrepareRender() // FUNCTION: SHH 0x11047310 // STUB: SHH360 0x82862928
 {
-	TRndCameraState::SetWorldMtx((m_flags & RND_IMM_HAS_WORLD_MATRIX) ? m_worldTransform : 0);
+	TRndCameraState::SetWorldMtx((m_flags & RND_IMM_HAS_WORLD_MATRIX) ? &m_worldTransform[RndOutBufferIndex] : 0);
 }
 
 
@@ -1143,7 +1143,7 @@ void TRndImmGeometry::SwapBuffers() // FUNCTION: SHH 0x110473a0 // STUB: SHH360 
 
 
 
-	const int poolIndex = 0;
+	const int poolIndex = RndThreadIndex();
 	unsigned int bufferSet = s_bankBufferIndex[poolIndex];
 	if (bufferSet == RND_IMM_NUM_BUFFER_SETS - 1)
 		bufferSet = 0;
@@ -1434,7 +1434,7 @@ TRndImm::TRndImmHelperData::TRndImmHelperData() // FUNCTION: SHH 0x11049510 // F
 {
 }
 
-TRndImm::TRndImmHelperData TRndImm::s_helperData[RND_IMM_NUM_BUFFER_SETS];
+TRndImm::TRndImmHelperData TRndImm::s_helperData[RND_THREAD_BUFFER_COUNT];
 
 
 // Out-of-line instances owned by this object.
@@ -1447,7 +1447,7 @@ TRndImmHandleCoordinator::TRndImmHandleCoordinator() // FUNCTION: SHH 0x11049460
 {
 	m_pFreeHandle = 0;
 	m_ppDeadHandle = 0;
-	for (int i = 0; i < RND_IMM_NUM_BUFFER_SETS; ++i)
+	for (int i = 0; i < RND_THREAD_BUFFER_COUNT; ++i)
 	{
 		m_pDeadHandle[i] = 0;
 	}
@@ -1457,4 +1457,20 @@ TRndImmHandleCoordinator::TRndImmHandleCoordinator() // FUNCTION: SHH 0x11049460
 	m_pMaterialBatch = 0;
 	m_ppMaterialBatch = &m_pMaterialBatch;
 }
-TRndImmHandleCoordinator TRndImmGeometry::s_handleCoordinator[RND_IMM_NUM_BUFFER_SETS];
+TRndImmHandleCoordinator TRndImmGeometry::s_handleCoordinator[RND_THREAD_BUFFER_COUNT];
+
+// Xbox 360 inline and compiler-generated functions.
+// FUNCTION: SHH360 0x82861e68 ??ITRndThreadSafeFlags32@@QBAII@Z
+// FUNCTION: SHH360 0x82861ea8 ??_5TRndThreadSafeFlags32@@QAAAAU0@I@Z
+// FUNCTION: SHH360 0x82861f98 ??2TRndImmGeometry@@SAPAXIPAX@Z
+// FUNCTION: SHH360 0x82862650 ??_GTRndImmGeometryBatch@@QAAPAXI@Z
+// FUNCTION: SHH360 0x828641c0 ??0?$TResource@UTRndMaterial_IMM@@@@QAA@PAUTResource_Base@@@Z
+// FUNCTION: SHH360 0x828641c8 ?IsPtrValid@?$TResource@UTRndMaterial_IMM@@@@QBA_NXZ
+// FUNCTION: SHH360 0x828641f0 ??0TRndImmStreamFormat@@QAA@XZ
+// FUNCTION: SHH360 0x82864308 ??0TRndImmStreamAPI@@QAA@XZ
+// FUNCTION: SHH360 0x82864d80 ??0TRndImmMaterial@@QAA@XZ
+// FUNCTION: SHH360 0x82864d90 ??_F?$TResource@UTRndMaterial_IMM@@@@QAAXXZ
+// FUNCTION: SHH360 0x82864e70 ?GetPtr@?$TResource@UTRndMaterial_IMM@@@@QAAPAUTRndMaterial_IMM@@XZ
+// FUNCTION: SHH360 0x82864fc8 ??0TRndImmStream@@QAA@XZ
+// FUNCTION: SHH360 0x828650c0 ??3TRndImmGeometry@@SAXPAX@Z
+// FUNCTION: SHH360 0x828661a0 ??_GTRndImmMaterialBatch@@QAAPAXI@Z

@@ -204,3 +204,6 @@ void TRndAgent::GetMeshLODSMFlags(TRndCameraBase* pCamera, const TRndStaticRende
 
 
 // FUNCTION: SHH 0x110de2f0 // FUNCTION: SHH360 0x8290b888
+
+// Xbox 360 inline and compiler-generated functions.
+// FUNCTION: SHH360 0x8290b098 ??0TRndAgentOutput@TRndAgent@@QAA@XZ

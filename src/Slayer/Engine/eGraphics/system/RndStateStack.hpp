@@ -14,7 +14,7 @@ inline bool TRndDriver::InternalSet(const unsigned int state, const unsigned int
 	return changed;
 }
 
-inline const _StateVal& TRndDriver::Current(const unsigned int state)
+inline const _StateVal& TRndDriver::Current(const unsigned int state) // FUNCTION: SHH360 0x82877448 ?Current@TRndDriver@@CAABT_StateVal@@I@Z
 {
 	return m_states[state & RND_STATE_ID_MASK].Current();
 }
@@ -144,7 +144,7 @@ inline bool TRndDriver::InternalPop(const unsigned int state)
 
 
 
-inline void TRndDriver::FillMode_Push() { InternalPush(RND_STID_FILLMODE); }
+inline void TRndDriver::FillMode_Push() { InternalPush(RND_STID_FILLMODE); } // FUNCTION: SHH360 0x82877470 ?FillMode_Push@TRndDriver@@SAXXZ
 
 
 
@@ -236,7 +236,7 @@ inline void TRndDriver::FillMode_Push() { InternalPush(RND_STID_FILLMODE); }
 
 
 
-inline void TRndDriver::BlendEnable_Push() { InternalPush(RND_STID_ALPHABLENDENABLE); }
+inline void TRndDriver::BlendEnable_Push() { InternalPush(RND_STID_ALPHABLENDENABLE); } // FUNCTION: SHH360 0x82877478 ?BlendEnable_Push@TRndDriver@@SAXXZ
 
 
 
@@ -262,6 +262,6 @@ inline void TRndDriver::BlendEnable_Push() { InternalPush(RND_STID_ALPHABLENDENA
 
 
 
-inline void TRndDriver::AlphaTestEnable_Push() { InternalPush(RND_STID_ALPHATESTENABLE); }
+inline void TRndDriver::AlphaTestEnable_Push() { InternalPush(RND_STID_ALPHATESTENABLE); } // FUNCTION: SHH360 0x82877480 ?AlphaTestEnable_Push@TRndDriver@@SAXXZ
 
 #endif

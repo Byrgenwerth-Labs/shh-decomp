@@ -1920,8 +1920,22 @@ TRndImmGeometry* TRndDecalAgent::CreateImmGeometry(TRndDecalInterface::DecalData
 // FUNCTION: SHH 0x1110be00 ??0Vertex@WorkFace@@QAE@XZ // FUNCTION: SHH360 0x829297d0
 // FUNCTION: SHH 0x1110bee0 ??0DecalVertexPool@@QAE@XZ // FUNCTION: SHH360 0x82929c58
 
-
-
-
-
-
+// Xbox 360 inline and compiler-generated functions.
+// FUNCTION: SHH360 0x82928ea8 ?SetLightmap@TRndImmGeometry@@QAAXABU?$TResource@UTRndTexture@@@@@Z
+// FUNCTION: SHH360 0x82928eb8 ?SetGeometry@DecalDataSet@TRndDecalInterface@@QAAXPAUTRndImmGeometry@@@Z
+// FUNCTION: SHH360 0x82928f10 ?GetGeometry@DecalDataSet@TRndDecalInterface@@QAAPAUTRndImmGeometry@@XZ
+// FUNCTION: SHH360 0x82928f18 ?GetDecalDataSetCount@TDecal@TRndDecalInterface@@QAAHXZ
+// FUNCTION: SHH360 0x82928fc0 ?HasBeenProcessed@TDecal@TRndDecalInterface@@QAA_NXZ
+// FUNCTION: SHH360 0x82929188 ?GetVertexCount@DecalVertexPool@@QAAHXZ
+// FUNCTION: SHH360 0x82929198 ?Reset@DecalVertexPool@@QAAXXZ
+// FUNCTION: SHH360 0x829291b0 ?GetVertices@DecalVertexPool@@QAAPAUVertex@1@XZ
+// FUNCTION: SHH360 0x82929260 ??0VertexDataSource@DecalWorkData@@QAA@XZ
+// FUNCTION: SHH360 0x829297d8 ??0WorkFace@@QAA@XZ
+// FUNCTION: SHH360 0x829297e0 ??8?$TResource@UTRndTexture@@@@QBA_NABU0@@Z
+// FUNCTION: SHH360 0x829297f8 ??DTVector4@@QBA?AU0@M@Z
+// FUNCTION: SHH360 0x82929830 ??HTVector4@@QBA?AU0@ABU0@@Z
+// FUNCTION: SHH360 0x82929878 ?Set@TPlane@@QAAXABUTVector@@0@Z
+// FUNCTION: SHH360 0x82929a08 ??0Vertex@DecalVertexPool@@QAA@XZ
+// FUNCTION: SHH360 0x82929ca0 ??0VisibilityArray@@QAA@XZ
+// FUNCTION: SHH360 0x82929cc8 ?Push@VisibilityArray@@QAA_N_N@Z
+// FUNCTION: SHH360 0x82929d38 ?IsVisible@VisibilityArray@@QAA_NI@Z

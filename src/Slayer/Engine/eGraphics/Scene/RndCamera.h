@@ -33,7 +33,7 @@ public:
 	TRndSMData& operator&=(const TRndSMData& mask);
 	bool operator==(unsigned int flag) const;
 	bool operator==(const TRndSMData& mask) const { return m_current[0] == mask.m_current[0] && m_current[1] == mask.m_current[1] && m_current[2] == mask.m_current[2] && m_current[3] == mask.m_current[3]; }
-	void SetBit(unsigned int bitNum)
+	void SetBit(unsigned int bitNum) // FUNCTION: SHH360 0x828666d8 ?SetBit@TRndSMData@@QAAXI@Z
 	{
 		unsigned int index = bitNum / 32;
 		unsigned int shift = bitNum - index * 32;
@@ -176,25 +176,25 @@ public:
 	}
 	const TMatrix4& GetMatrix() const;
 	const TMatrix4& GetViewMatrix();
-	float GetNearClip() const { return m_projection.m_near; }
-	float GetFarClip() const { return m_projection.m_far; }
-	void GetNearFarClip(float& nearClip, float& farClip) const { nearClip = m_projection.m_near; farClip = m_projection.m_far; }
+	float GetNearClip() const { return m_projection.m_near; } // FUNCTION: SHH360 0x8284e478 ?GetNearClip@TRndCameraBase@@QBAMXZ
+	float GetFarClip() const { return m_projection.m_far; } // FUNCTION: SHH360 0x8284e480 ?GetFarClip@TRndCameraBase@@QBAMXZ
+	void GetNearFarClip(float& nearClip, float& farClip) const { nearClip = m_projection.m_near; farClip = m_projection.m_far; } // FUNCTION: SHH360 0x828f0768 ?GetNearFarClip@TRndCameraBase@@QBAXAAM0@Z
 	float GetFOV() const { return m_projection.m_fov; }
-	unsigned char GetID()
+	unsigned char GetID() // FUNCTION: SHH360 0x8288e040 ?GetID@TRndCameraBase@@QAAEXZ
 	{
 		if (!m_pCamID)
 			AllocID();
 		return static_cast<unsigned char>(m_pCamID->m_val);
 	}
-	float GetAspectRatio() const { return m_projection.m_aspect; }
-	void GetDepthMinMax(float& zmin, float& zmax) const { zmin = m_projection.m_minz; zmax = m_projection.m_maxz; }
+	float GetAspectRatio() const { return m_projection.m_aspect; } // FUNCTION: SHH360 0x82944a20 ?GetAspectRatio@TRndCameraBase@@QBAMXZ
+	void GetDepthMinMax(float& zmin, float& zmax) const { zmin = m_projection.m_minz; zmax = m_projection.m_maxz; } // FUNCTION: SHH360 0x82961860 ?GetDepthMinMax@TRndCameraBase@@QBAXAAM0@Z
 	bool IsOrthogonal() const { return (m_usageFlags & RND_CAMERA_2D) != 0; }
-	bool IsProjector() const { return (m_usageFlags & RND_CAMERA_PROJECTOR) != 0; }
-	bool IsViewportScissored() const { return (m_usageFlags & 2) != 0; }
+	bool IsProjector() const { return (m_usageFlags & RND_CAMERA_PROJECTOR) != 0; } // FUNCTION: SHH360 0x8290b080 ?IsProjector@TRndCameraBase@@QBA_NXZ
+	bool IsViewportScissored() const { return (m_usageFlags & 2) != 0; } // FUNCTION: SHH360 0x82961878 ?IsViewportScissored@TRndCameraBase@@QBA_NXZ
 	bool Is2D() const { return (m_usageFlags & RND_CAMERA_2D) != 0; }
-	bool IsPointLight() const { return (m_usageFlags & RND_CAMERA_POINT_LIGHT) != 0; }
-	bool IsLight() const { return (m_usageFlags & (RND_CAMERA_PROJECTOR | RND_CAMERA_POINT_LIGHT)) != 0; }
-	bool IsReflection() const { return (m_usageFlags & RND_CAMERA_REFLECTION) != 0; } bool IsUnk8() const { return (m_usageFlags & RND_CAMERA_UNK8) != 0; }
+	bool IsPointLight() const { return (m_usageFlags & RND_CAMERA_POINT_LIGHT) != 0; } // FUNCTION: SHH360 0x82877170 ?IsPointLight@TRndCameraBase@@QBA_NXZ
+	bool IsLight() const { return (m_usageFlags & (RND_CAMERA_PROJECTOR | RND_CAMERA_POINT_LIGHT)) != 0; } // FUNCTION: SHH360 0x82866718 ?IsLight@TRndCameraBase@@QBA_NXZ
+	bool IsReflection() const { return (m_usageFlags & RND_CAMERA_REFLECTION) != 0; } bool IsUnk8() const { return (m_usageFlags & RND_CAMERA_UNK8) != 0; } // FUNCTION: SHH360 0x82866730 ?IsReflection@TRndCameraBase@@QBA_NXZ
 	ePlaneClipTest GetSphereVisibility(const TBoundSphere& sphere);
 	ePlaneClipTest GetSphereVisibility(const TBoundSphere&, unsigned char&);
 	ePlaneClipTest GetBoxVisibility(const TBoundBox& box);

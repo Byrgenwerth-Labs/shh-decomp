@@ -87,3 +87,7 @@ float TFXStripWaveDeformer::DeformSegment(TFXStripSegment& thisSeg, const TFXStr
 // FUNCTION: SHH 0x11027bc0 ??Fiterator@?$TCircularArray@UTFXStripSegment@@@@QAE?AU01@XZ // FUNCTION: SHH360 0x8284dd98
 // FUNCTION: SHH 0x11027c30 ??0?$TArray@UTStripFXSineWave@@@@QAE@XZ // FUNCTION: SHH360 0x8284dbb8
 // FUNCTION: SHH 0x11027cb0 ?At@?$TArray@UTStripFXSineWave@@@@QAEAAUTStripFXSineWave@@H@Z // FUNCTION: SHH360 0x8284dc10
+
+// Xbox 360 inline and compiler-generated functions.
+// FUNCTION: SHH360 0x8284dd70 ?GetPrev@iterator@?$TCircularArray@UTFXStripSegment@@@@QBA?AU12@XZ
+// FUNCTION: SHH360 0x8284ddc8 ??A?$TArray@UTStripFXSineWave@@@@QAAAAUTStripFXSineWave@@H@Z

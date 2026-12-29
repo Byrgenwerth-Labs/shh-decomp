@@ -532,3 +532,36 @@ unsigned int TRndShaderPak::GetEntrySize(const char* filename) // FUNCTION: SHH 
 // FUNCTION: SHH 0x11159d40 ?OnHeapSwitch@?$TArray@PAUTRndVShader@@@@UAEXXZ // FUNCTION: SHH360 0x82971a30
 // FUNCTION: SHH 0x11159d80 ?OnHeapReset@?$TArray@PAUTRndVShader@@@@UAEXXZ // FUNCTION: SHH360 0x829724e8
 // FUNCTION: SHH 0x11159e80 ??1?$TArray@PAUTRndVShader@@@@UAE@XZ // FUNCTION: SHH360 0x82972428
+
+// Xbox 360 inline and compiler-generated functions.
+// FUNCTION: SHH360 0x829719d0 ?Length@?$TArray@PAUTRndPShader@@@@QBAHXZ
+// FUNCTION: SHH360 0x82971a50 ?Length@?$TArray@PAUTRndVShader@@@@QBAHXZ
+// FUNCTION: SHH360 0x82971a58 ?second@iterator@?$THash@UTPakFileEntry@TRndShaderPak@@@@QBAAAUTPakFileEntry@TRndShaderPak@@XZ
+// FUNCTION: SHH360 0x82971a68 ??9iterator@?$THash@UTPakFileEntry@TRndShaderPak@@@@QBA_NU01@@Z
+// FUNCTION: SHH360 0x82971a98 ?IsPtrType@?$type_utils@PAUTRndPShader@@@@SA_NXZ
+// FUNCTION: SHH360 0x82971aa0 ?IsInGlobalHeap@?$type_utils@PAUTRndPShader@@@@SA_NPBUTRndPShader@@@Z
+// FUNCTION: SHH360 0x82971aa8 ?IsPtrType@?$type_utils@PAUTRndVShader@@@@SA_NXZ
+// FUNCTION: SHH360 0x82971ab0 ?IsInGlobalHeap@?$type_utils@PAUTRndVShader@@@@SA_NPBUTRndVShader@@@Z
+// FUNCTION: SHH360 0x82971ab8 ??0iterator@?$THash@UTPakFileEntry@TRndShaderPak@@@@QAA@ABU01@@Z
+// FUNCTION: SHH360 0x82971c38 ?Begin@?$TArray@PAUTRndPShader@@@@QAAPAPAUTRndPShader@@XZ
+// FUNCTION: SHH360 0x82971c40 ?End@?$TArray@PAUTRndPShader@@@@QAAPAPAUTRndPShader@@XZ
+// FUNCTION: SHH360 0x82971ce0 ?Begin@?$TArray@PAUTRndVShader@@@@QAAPAPAUTRndVShader@@XZ
+// FUNCTION: SHH360 0x82971ce8 ?End@?$TArray@PAUTRndVShader@@@@QAAPAPAUTRndVShader@@XZ
+// FUNCTION: SHH360 0x82971d88 ??0iterator@?$THash@UTPakFileEntry@TRndShaderPak@@@@QAA@PBU1@PAUTHashNode@1@H@Z
+// FUNCTION: SHH360 0x82971dc0 ??$DestroyOpt@PAPAUTRndPShader@@@detail@opt@@YAXPAPAUTRndPShader@@0U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82971df0 ??$DestroyOpt@PAPAUTRndVShader@@@detail@opt@@YAXPAPAUTRndVShader@@0U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82971df8 ??$UninitializedCopyOpt@PAPAUTRndPShader@@PAPAU1@@detail@opt@@YAXPAPAUTRndPShader@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82971e20 ??$UninitializedCopyOpt@PAPAUTRndVShader@@PAPAU1@@detail@opt@@YAXPAPAUTRndVShader@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82971e48 ??$MoveOpt@PAUTRndPShader@@@detail@opt@@YAXPAPAUTRndPShader@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82971e68 ??$MoveOpt@PAUTRndVShader@@@detail@opt@@YAXPAPAUTRndVShader@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82972030 ??A?$TArray@PAUTRndPShader@@@@QAAAAPAUTRndPShader@@H@Z
+// FUNCTION: SHH360 0x82972038 ??A?$TArray@PAUTRndVShader@@@@QAAAAPAUTRndVShader@@H@Z
+// FUNCTION: SHH360 0x82972090 ?Purge@?$THash@UTPakFileEntry@TRndShaderPak@@@@QAAXXZ
+// FUNCTION: SHH360 0x829720d0 ??$Destroy@PAPAUTRndPShader@@@opt@@YAXPAPAUTRndPShader@@0@Z
+// FUNCTION: SHH360 0x829720d8 ??$Destroy@PAPAUTRndVShader@@@opt@@YAXPAPAUTRndVShader@@0@Z
+// FUNCTION: SHH360 0x829720e0 ??$UninitializedCopy@PAPAUTRndPShader@@PAPAU1@@opt@@YAXPAPAUTRndPShader@@00@Z
+// FUNCTION: SHH360 0x82972108 ??$UninitializedCopy@PAPAUTRndVShader@@PAPAU1@@opt@@YAXPAPAUTRndVShader@@00@Z
+// FUNCTION: SHH360 0x829721d8 ??$Move@PAPAUTRndPShader@@PAPAU1@@opt@@YAXPAPAUTRndPShader@@00@Z
+// FUNCTION: SHH360 0x829722a0 ??$Move@PAPAUTRndVShader@@PAPAU1@@opt@@YAXPAPAUTRndVShader@@00@Z
+// FUNCTION: SHH360 0x829722c0 ??1?$THash@UTPakFileEntry@TRndShaderPak@@@@QAA@XZ
+// FUNCTION: SHH360 0x82972b70 ?end@?$THash@UTPakFileEntry@TRndShaderPak@@@@QBA?AUiterator@1@XZ

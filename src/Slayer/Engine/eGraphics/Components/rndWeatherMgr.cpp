@@ -292,3 +292,6 @@ void TRndWeatherManager::SetFogTexture(const char* textureRootName) // FUNCTION:
 // FUNCTION: SHH 0x1117e2f0 ??1TRndWthrWind@@QAE@XZ // FUNCTION: SHH360 0x8299ad30
 // FUNCTION: SHH 0x1117e300 ?OnMapUnload@TRndComponent@@UAEXXZ // FUNCTION: SHH360 0x8299ad20
 // FUNCTION: SHH 0x1117e310 ?OnMapLoad@TRndComponent@@UAEXXZ // FUNCTION: SHH360 0x8299ad28
+
+// Xbox 360 inline and compiler-generated functions.
+// FUNCTION: SHH360 0x8299ad00 ??0TRndComponent@@QAA@XZ

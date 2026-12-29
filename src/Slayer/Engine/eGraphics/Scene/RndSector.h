@@ -105,7 +105,7 @@ struct TRndSector : public TRndStaticRenderable
 	TRndSector();
 	virtual ~TRndSector();
 	const TIDString& GetName() const { return m_name; }
-	const TString& GetFileName() const { return m_fileName; }
+	const TString& GetFileName() const { return m_fileName; } // FUNCTION: SHH360 0x82924718 ?GetFileName@TRndSector@@QBAABUTString@@XZ
 	TRndSectorType GetSectorType() const;
 	virtual void VisualHint_SetDebugWireFrame(bool w);
 	virtual void VisualHint_SetDebugNoTexture(bool t);
@@ -134,7 +134,7 @@ struct TRndSector : public TRndStaticRenderable
 	TRndVertexLight* GetVertexLight(const int index);
 	TRndVertexLight* GetVertexLight(const TIDString& name);
 	TRndVertexLight* GetVertexLights();
-	int GetNumSectorCubemapProbes() { return m_numCubemapProbes; }
+	int GetNumSectorCubemapProbes() { return m_numCubemapProbes; } // FUNCTION: SHH360 0x828aff88 ?GetNumSectorCubemapProbes@TRndSector@@QAAHXZ
 	const TResource<TRndTexture>& GetClosestCubemap(const TVector& position);
 	int GetNumVisibilityHulls() { return m_numSectorHulls; }
 	TRndConvexHull* GetVisibilityHull(const int index);

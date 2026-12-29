@@ -47,14 +47,14 @@ public:
 	unsigned short GetNumOutputLists();
 	TRndSceneList* GetOutputList(unsigned short outputListIdx, unsigned short outputPassIdx);
 	virtual void Execute() = 0; // vtbl slot 1
-	void SetExecutionHints(const unsigned int hints) { m_executionHintFlags = hints; }
-	void SetCameraFlags(TRndSMData& eyeCameraFlags, TRndSMData& reflectionCameraFlags)
+	void SetExecutionHints(const unsigned int hints) { m_executionHintFlags = hints; } // FUNCTION: SHH360 0x82929130 ?SetExecutionHints@TRndAgent@@QAAXI@Z
+	void SetCameraFlags(TRndSMData& eyeCameraFlags, TRndSMData& reflectionCameraFlags) // FUNCTION: SHH360 0x82948648 ?SetCameraFlags@TRndAgent@@QAAXAAUTRndSMData@@0@Z
 	{
 		m_eyeCameraFlags = eyeCameraFlags;
 		m_reflectionCameraFlags = reflectionCameraFlags;
 	}
-	void SetClearHint(unsigned int clearFlags) { m_clearFlags = clearFlags; }
-	unsigned int GetExecutionHints() { return m_executionHintFlags; }
+	void SetClearHint(unsigned int clearFlags) { m_clearFlags = clearFlags; } // FUNCTION: SHH360 0x8291bcd8 ?SetClearHint@TRndAgent@@QAAXI@Z
+	unsigned int GetExecutionHints() { return m_executionHintFlags; } // FUNCTION: SHH360 0x8292dac0 ?GetExecutionHints@TRndAgent@@QAAIXZ
 };
 
 inline TRndAgent::TRndAgentOutput::TRndAgentOutput()

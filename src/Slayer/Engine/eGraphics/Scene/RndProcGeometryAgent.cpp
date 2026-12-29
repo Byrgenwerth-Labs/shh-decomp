@@ -30,21 +30,21 @@ static const unsigned int RND_GEOMETRY_CLOTH = 0x800;
 #include "../Geometry/RndClothMesh.h"
 #include "../system/RndDisplayManager.h"
 
-struct TRndCapsuleContainer
-{
-	TRndModel* m_pModel;
-	TRndCapsuleContainer* m_pNext;
-};
 
-struct TRndClothDeferredJob
-{
-	TRndClothMesh* m_pMesh;
-	const TRndDynamicRenderable* m_pParentRenderable;
-	TRndGeometry* m_pGeometry;
-	unsigned short m_numIterations;
-	bool m_bTeleported;
-	TRndClothDeferredJob* m_pNext;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 static TRndCapsuleContainer* s_pCapsules;
 static TRndCapsuleContainer** s_ppCapsules;
@@ -1042,3 +1042,17 @@ void TRndProcGeometryAgent::Execute() // FUNCTION: SHH 0x11121a40 // STUB: SHH36
 // FUNCTION: SHH 0x11122e50 ?GetNewNode@?$THashMulti@PAUTRndModel@@@@AAEPAU?$THashNodeMulti@PAUTRndModel@@@@XZ // FUNCTION: SHH360 0x82941370
 // FUNCTION: SHH 0x11122f00 ?FreeNode@?$THashMulti@PAUTRndModel@@@@AAEXPAU?$THashNodeMulti@PAUTRndModel@@@@@Z // FUNCTION: SHH360 0x82941d50
 // FUNCTION: SHH 0x11122fa0 ?Find@?$THashMulti@PAUTRndModel@@@@QBEPAU?$THashNodeMulti@PAUTRndModel@@@@IPAUTRndModel@@@Z // STUB: SHH360 0x82940a28
+
+// Xbox 360 inline and compiler-generated functions.
+// FUNCTION: SHH360 0x82940ad0 ??0?$THashNodeMulti@PAUTRndRenderable@@@@AAA@XZ
+// FUNCTION: SHH360 0x82940ad8 ??1?$THashNodeMulti@PAUTRndRenderable@@@@AAA@XZ
+// FUNCTION: SHH360 0x82940ae0 ??0?$THashNodeMulti@PAUTRndModel@@@@AAA@XZ
+// FUNCTION: SHH360 0x82940ae8 ??1?$THashNodeMulti@PAUTRndModel@@@@AAA@XZ
+// FUNCTION: SHH360 0x829412e0 ?Contains@?$THashMulti@PAUTRndRenderable@@@@QBA_NIPAUTRndRenderable@@@Z
+// FUNCTION: SHH360 0x82941310 ?Contains@?$THashMulti@PAUTRndModel@@@@QBA_NIPAUTRndModel@@@Z
+// FUNCTION: SHH360 0x82941448 ??_G?$THashNodeMulti@PAUTRndRenderable@@@@AAAPAXI@Z
+// FUNCTION: SHH360 0x82941488 ??_G?$THashNodeMulti@PAUTRndModel@@@@AAAPAXI@Z
+// FUNCTION: SHH360 0x829423a8 ?Purge@?$THashMulti@PAUTRndRenderable@@@@QAAXXZ
+// FUNCTION: SHH360 0x829424a0 ?Purge@?$THashMulti@PAUTRndModel@@@@QAAXXZ
+// FUNCTION: SHH360 0x82942828 ??_G?$THashMulti@PAUTRndRenderable@@@@QAAPAXI@Z
+// FUNCTION: SHH360 0x82942888 ??_G?$THashMulti@PAUTRndModel@@@@QAAPAXI@Z

@@ -904,3 +904,11 @@ void TRndCameraState::GetDepthCoefficientsForDepthTextureRendering(float& zMul, 
 
 
 }
+
+// Xbox 360 inline and compiler-generated functions.
+// FUNCTION: SHH360 0x829617a0 ?BeginScene@D3DDevice@@QAAJXZ
+// FUNCTION: SHH360 0x829617a8 ?EndScene@D3DDevice@@QAAJXZ
+// FUNCTION: SHH360 0x829617b0 ?SetViewport@D3DDevice@@QAAJPBU_D3DVIEWPORT9@@@Z
+// FUNCTION: SHH360 0x829617d8 ?SetRenderState@D3DDevice@@QAAJW4_D3DRENDERSTATETYPE@@K@Z
+// FUNCTION: SHH360 0x82961810 ?SetScissorRect@D3DDevice@@QAAJPBUtagRECT@@@Z
+// FUNCTION: SHH360 0x82961838 ?SetClipPlane@D3DDevice@@QAAJKPBM@Z

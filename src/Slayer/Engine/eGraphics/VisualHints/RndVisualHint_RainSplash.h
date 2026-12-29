@@ -31,21 +31,21 @@ struct TRndVisualHintP_WeatherData : public TRndVisualHint
 
 	virtual ~TRndVisualHintP_WeatherData() {}
 	bool IsBlockable() const { return m_blockerFlags != 0; }
-	unsigned int GetBlockableFlags() const { return m_blockerFlags; }
-	void SetBlockableFlags(unsigned int flags) { m_blockerFlags = flags; }
-	const TVector& GetGridCenter() const { return m_gridCenter; }
-	void SetGridCenter(const TVector& center) { m_gridCenter = center; }
+	unsigned int GetBlockableFlags() const { return m_blockerFlags; } // FUNCTION: SHH360 0x82943650 ?GetBlockableFlags@TRndVisualHintP_WeatherData@@QBAIXZ
+	void SetBlockableFlags(unsigned int flags) { m_blockerFlags = flags; } // FUNCTION: SHH360 0x829a1358 ?SetBlockableFlags@TRndVisualHintP_WeatherData@@QAAXI@Z
+	const TVector& GetGridCenter() const { return m_gridCenter; } // FUNCTION: SHH360 0x82943658 ?GetGridCenter@TRndVisualHintP_WeatherData@@QBAABUTVector@@XZ
+	void SetGridCenter(const TVector& center) { m_gridCenter = center; } // FUNCTION: SHH360 0x829a1360 ?SetGridCenter@TRndVisualHintP_WeatherData@@QAAXABUTVector@@@Z
 	const TVector2& GetOffset() const { return m_offset; }
-	void SetCameraHeight(float height) { m_cameraHeight = height; }
-	void SetProjectorLight(TRndProjectorLight* pLight) { m_pProjectorLight = pLight; }
-	void SetDepthTexture(TRndTexture* pTexture) { m_pDepthTexture = pTexture; }
-	void SetDepthToWorldCoefficients(const float* pCoeffs) { for (unsigned int i = 0; i < 4; ++i) m_depthToWorldCoefficients[i] = pCoeffs[i]; }
-	void SetProjToDepthCoefficients(const float* pCoeffs) { for (unsigned int i = 0; i < 4; ++i) m_projToDepthCoefficients[i] = pCoeffs[i]; }
-	const float* GetDepthToWorldCoefficients() const { return m_depthToWorldCoefficients; }
-	const float* GetProjToDepthCoefficients() const { return m_projToDepthCoefficients; }
-	float GetCameraHeight() const { return m_cameraHeight; }
-	TRndProjectorLight* GetProjectorLight() { return m_pProjectorLight; }
-	TRndTexture* GetDepthTexture() { return m_pDepthTexture; }
+	void SetCameraHeight(float height) { m_cameraHeight = height; } // FUNCTION: SHH360 0x82943668 ?SetCameraHeight@TRndVisualHintP_WeatherData@@QAAXM@Z
+	void SetProjectorLight(TRndProjectorLight* pLight) { m_pProjectorLight = pLight; } // FUNCTION: SHH360 0x82943660 ?SetProjectorLight@TRndVisualHintP_WeatherData@@QAAXPAUTRndProjectorLight@@@Z
+	void SetDepthTexture(TRndTexture* pTexture) { m_pDepthTexture = pTexture; } // FUNCTION: SHH360 0x82943670 ?SetDepthTexture@TRndVisualHintP_WeatherData@@QAAXPAUTRndTexture@@@Z
+	void SetDepthToWorldCoefficients(const float* pCoeffs) { for (unsigned int i = 0; i < 4; ++i) m_depthToWorldCoefficients[i] = pCoeffs[i]; } // FUNCTION: SHH360 0x82943678 ?SetDepthToWorldCoefficients@TRndVisualHintP_WeatherData@@QAAXPBM@Z
+	void SetProjToDepthCoefficients(const float* pCoeffs) { for (unsigned int i = 0; i < 4; ++i) m_projToDepthCoefficients[i] = pCoeffs[i]; } // FUNCTION: SHH360 0x829436a0 ?SetProjToDepthCoefficients@TRndVisualHintP_WeatherData@@QAAXPBM@Z
+	const float* GetDepthToWorldCoefficients() const { return m_depthToWorldCoefficients; } // FUNCTION: SHH360 0x828ec930 ?GetDepthToWorldCoefficients@TRndVisualHintP_WeatherData@@QBAPBMXZ
+	const float* GetProjToDepthCoefficients() const { return m_projToDepthCoefficients; } // FUNCTION: SHH360 0x828ec938 ?GetProjToDepthCoefficients@TRndVisualHintP_WeatherData@@QBAPBMXZ
+	float GetCameraHeight() const { return m_cameraHeight; } // FUNCTION: SHH360 0x828ec920 ?GetCameraHeight@TRndVisualHintP_WeatherData@@QBAMXZ
+	TRndProjectorLight* GetProjectorLight() { return m_pProjectorLight; } // FUNCTION: SHH360 0x828ec918 ?GetProjectorLight@TRndVisualHintP_WeatherData@@QAAPAUTRndProjectorLight@@XZ
+	TRndTexture* GetDepthTexture() { return m_pDepthTexture; } // FUNCTION: SHH360 0x828ec928 ?GetDepthTexture@TRndVisualHintP_WeatherData@@QAAPAUTRndTexture@@XZ
 };
 
 struct TRndVisualHintT_WeatherData : public TRndVisualHintP_WeatherData

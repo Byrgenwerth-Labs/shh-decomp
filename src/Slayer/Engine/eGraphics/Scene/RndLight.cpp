@@ -1626,11 +1626,11 @@ bool TRndProjectorLight::GenerateVisibleFrustumGeometry(TRndConvexHull& cameraHu
 
 
 // FUNCTION: SHH 0x110ed610 ??0TRndAtlas@@QAE@XZ // FUNCTION: SHH360 0x82914cc0
-// FUNCTION: SHH 0x110ed740 ?Free@?$TRndStructPool@UTRndProjectorLight@@@@QAEXPAUTRndProjectorLight@@@Z // STUB: SHH360 0x82914508
-// FUNCTION: SHH 0x110ed920 ?Init@?$TRndStructPool@UTRndProjectorLight@@@@QAEXII@Z // STUB: SHH360 0x82919598
+// FUNCTION: SHH 0x110ed740 ?Free@?$TRndStructPool@UTRndProjectorLight@@@@QAEXPAUTRndProjectorLight@@@Z // FUNCTION: SHH360 0x82914508
+// FUNCTION: SHH 0x110ed920 ?Init@?$TRndStructPool@UTRndProjectorLight@@@@QAEXII@Z // FUNCTION: SHH360 0x82919598
 // FUNCTION: SHH 0x110edaf0 ?Shutdown@?$TRndStructPool@UTRndProjectorLight@@@@QAEXXZ // FUNCTION: SHH360 0x82919808
-// FUNCTION: SHH 0x110edbd0 ?Free@?$TRndStructPool@UTRndPixelLight@@@@QAEXPAUTRndPixelLight@@@Z // STUB: SHH360 0x82914630
-// FUNCTION: SHH 0x110eddb0 ?Init@?$TRndStructPool@UTRndPixelLight@@@@QAEXII@Z // STUB: SHH360 0x82919420
+// FUNCTION: SHH 0x110edbd0 ?Free@?$TRndStructPool@UTRndPixelLight@@@@QAEXPAUTRndPixelLight@@@Z // FUNCTION: SHH360 0x82914630
+// FUNCTION: SHH 0x110eddb0 ?Init@?$TRndStructPool@UTRndPixelLight@@@@QAEXII@Z // FUNCTION: SHH360 0x82919420
 // FUNCTION: SHH 0x110edf80 ?Shutdown@?$TRndStructPool@UTRndPixelLight@@@@QAEXXZ // FUNCTION: SHH360 0x82919670
 // FUNCTION: SHH 0x110ee080 ?Clear@?$TArray@PAUTRndProjectorLight@@@@QAEXXZ // FUNCTION: SHH360 0x82917730
 // FUNCTION: SHH 0x110ee100 ?Reset@?$TArray@PAUTRndProjectorLight@@@@QAEXXZ // FUNCTION: SHH360 0x82917778
@@ -1671,3 +1671,66 @@ bool TRndProjectorLight::GenerateVisibleFrustumGeometry(TRndConvexHull& cameraHu
 // FUNCTION: SHH 0x110efe70 ?OnHeapSwitch@?$TArray@UTRndLightAssociation@@@@UAEXXZ // FUNCTION: SHH360 0x82914898
 // FUNCTION: SHH 0x110efeb0 ?OnHeapReset@?$TArray@UTRndLightAssociation@@@@UAEXXZ // FUNCTION: SHH360 0x82917a98
 // FUNCTION: SHH 0x110effd0 ??1?$TArray@UTRndLightAssociation@@@@UAE@XZ // FUNCTION: SHH360 0x829179d8
+
+// Xbox 360 inline and compiler-generated functions.
+// FUNCTION: SHH360 0x829124c8 ??0TRndLightObjectCache@@QAA@XZ
+// FUNCTION: SHH360 0x82912518 ??0TRndShadowMapCache@@QAA@XZ
+// FUNCTION: SHH360 0x82912548 ??0TRndProjectorRegisteryLink@@QAA@XZ
+// FUNCTION: SHH360 0x82912a68 ??0TRndLightAssociation@@QAA@PAUTRndRenderable@@PAUTRndLight@@@Z
+// FUNCTION: SHH360 0x829145e0 ??0?$TRndStructPool@UTRndProjectorLight@@@@QAA@XZ
+// FUNCTION: SHH360 0x82914708 ??0?$TRndStructPool@UTRndPixelLight@@@@QAA@XZ
+// FUNCTION: SHH360 0x82914720 ??2TRndElement@?$TRndStructPool@UTRndProjectorLight@@@@SAPAXIPAU01@@Z
+// FUNCTION: SHH360 0x82914728 ??3TRndElement@?$TRndStructPool@UTRndProjectorLight@@@@SAXPAX@Z
+// FUNCTION: SHH360 0x82914730 ??2TRndElement@?$TRndStructPool@UTRndPixelLight@@@@SAPAXIPAU01@@Z
+// FUNCTION: SHH360 0x82914738 ??3TRndElement@?$TRndStructPool@UTRndPixelLight@@@@SAXPAX@Z
+// FUNCTION: SHH360 0x829147b8 ?Length@?$TArray@PAUTRndProjectorLight@@@@QBAHXZ
+// FUNCTION: SHH360 0x82914838 ?Length@?$TArray@PAUTRndPixelLight@@@@QBAHXZ
+// FUNCTION: SHH360 0x829148b8 ?Length@?$TArray@UTRndLightAssociation@@@@QBAHXZ
+// FUNCTION: SHH360 0x82914920 ?IsPtrType@?$type_utils@PAUTRndProjectorLight@@@@SA_NXZ
+// FUNCTION: SHH360 0x82914928 ?IsInGlobalHeap@?$type_utils@PAUTRndProjectorLight@@@@SA_NPBUTRndProjectorLight@@@Z
+// FUNCTION: SHH360 0x82914930 ?IsPtrType@?$type_utils@PAUTRndPixelLight@@@@SA_NXZ
+// FUNCTION: SHH360 0x82914938 ?IsInGlobalHeap@?$type_utils@PAUTRndPixelLight@@@@SA_NPBUTRndPixelLight@@@Z
+// FUNCTION: SHH360 0x82914940 ?IsPtrType@?$type_utils@UTRndLightAssociation@@@@SA_NXZ
+// FUNCTION: SHH360 0x82914948 ?IsInGlobalHeap@?$type_utils@UTRndLightAssociation@@@@SA_NABUTRndLightAssociation@@@Z
+// FUNCTION: SHH360 0x82914950 ?Begin@?$TArray@PAUTRndProjectorLight@@@@QAAPAPAUTRndProjectorLight@@XZ
+// FUNCTION: SHH360 0x82914958 ?End@?$TArray@PAUTRndProjectorLight@@@@QAAPAPAUTRndProjectorLight@@XZ
+// FUNCTION: SHH360 0x829149f8 ?Begin@?$TArray@PAUTRndPixelLight@@@@QAAPAPAUTRndPixelLight@@XZ
+// FUNCTION: SHH360 0x82914a00 ?End@?$TArray@PAUTRndPixelLight@@@@QAAPAPAUTRndPixelLight@@XZ
+// FUNCTION: SHH360 0x82914aa0 ?Begin@?$TArray@UTRndLightAssociation@@@@QAAPAUTRndLightAssociation@@XZ
+// FUNCTION: SHH360 0x82914aa8 ?End@?$TArray@UTRndLightAssociation@@@@QAAPAUTRndLightAssociation@@XZ
+// FUNCTION: SHH360 0x82914b70 ??$DestroyOpt@PAPAUTRndProjectorLight@@@detail@opt@@YAXPAPAUTRndProjectorLight@@0U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82914ba0 ??$DestroyOpt@PAPAUTRndPixelLight@@@detail@opt@@YAXPAPAUTRndPixelLight@@0U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82914bd0 ??$DestroyOpt@PAUTRndLightAssociation@@@detail@opt@@YAXPAUTRndLightAssociation@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82914bd8 ??$UninitializedCopyOpt@PAPAUTRndProjectorLight@@PAPAU1@@detail@opt@@YAXPAPAUTRndProjectorLight@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82914c00 ??$MoveOpt@PAUTRndProjectorLight@@@detail@opt@@YAXPAPAUTRndProjectorLight@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82914c20 ??$UninitializedCopyOpt@PAPAUTRndPixelLight@@PAPAU1@@detail@opt@@YAXPAPAUTRndPixelLight@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82914c48 ??$MoveOpt@PAUTRndPixelLight@@@detail@opt@@YAXPAPAUTRndPixelLight@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82914c68 ??$placement_new@UTRndLightAssociation@@U1@@@YAPAUTRndLightAssociation@@PAXABU0@@Z
+// FUNCTION: SHH360 0x82914c90 ??_ETRndVertexLight@@WMA@AAPAXI@Z
+// FUNCTION: SHH360 0x82915968 ??_ETRndPixelLight@@WMA@AAPAXI@Z
+// FUNCTION: SHH360 0x829171a8 ??A?$TArray@PAUTRndProjectorLight@@@@QAAAAPAUTRndProjectorLight@@H@Z
+// FUNCTION: SHH360 0x829171b0 ??A?$TArray@PAUTRndPixelLight@@@@QAAAAPAUTRndPixelLight@@H@Z
+// FUNCTION: SHH360 0x829171b8 ??A?$TArray@UTRndLightAssociation@@@@QAAAAUTRndLightAssociation@@H@Z
+// FUNCTION: SHH360 0x829171c0 ??$Destroy@PAPAUTRndProjectorLight@@@opt@@YAXPAPAUTRndProjectorLight@@0@Z
+// FUNCTION: SHH360 0x829171c8 ??$Destroy@PAPAUTRndPixelLight@@@opt@@YAXPAPAUTRndPixelLight@@0@Z
+// FUNCTION: SHH360 0x829171d0 ??$Destroy@PAUTRndLightAssociation@@@opt@@YAXPAUTRndLightAssociation@@0@Z
+// FUNCTION: SHH360 0x82917280 ??$UninitializedCopy@PAPAUTRndProjectorLight@@PAPAU1@@opt@@YAXPAPAUTRndProjectorLight@@00@Z
+// FUNCTION: SHH360 0x829172a8 ??$Move@PAPAUTRndProjectorLight@@PAPAU1@@opt@@YAXPAPAUTRndProjectorLight@@00@Z
+// FUNCTION: SHH360 0x82917370 ??$UninitializedCopy@PAPAUTRndPixelLight@@PAPAU1@@opt@@YAXPAPAUTRndPixelLight@@00@Z
+// FUNCTION: SHH360 0x82917398 ??$Move@PAPAUTRndPixelLight@@PAPAU1@@opt@@YAXPAPAUTRndPixelLight@@00@Z
+// FUNCTION: SHH360 0x82917468 ??$UninitializedCopyOpt@PAUTRndLightAssociation@@PAU1@@detail@opt@@YAXPAUTRndLightAssociation@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x829174a0 ??$MoveOpt@PAUTRndLightAssociation@@PAU1@@detail@opt@@YAXPAUTRndLightAssociation@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82918090 ??$UninitializedCopy@PAUTRndLightAssociation@@PAU1@@opt@@YAXPAUTRndLightAssociation@@00@Z
+// FUNCTION: SHH360 0x829180d0 ??$Move@PAUTRndLightAssociation@@PAU1@@opt@@YAXPAUTRndLightAssociation@@00@Z
+// FUNCTION: SHH360 0x82918850 ?Reserve@?$TArray@PAUTRndLight@@@@QAAXH@Z
+// FUNCTION: SHH360 0x82918868 ?Reserve@?$TArray@PAUTRndProjectorLight@@@@QAAXH@Z
+// FUNCTION: SHH360 0x82918960 ?Reserve@?$TArray@PAUTRndPixelLight@@@@QAAXH@Z
+// FUNCTION: SHH360 0x829190a0 ??0TRndElement@?$TRndStructPool@UTRndPixelLight@@@@QAA@XZ
+// FUNCTION: SHH360 0x82919100 ??1TRndElement@?$TRndStructPool@UTRndPixelLight@@@@QAA@XZ
+// FUNCTION: SHH360 0x82919108 ?Reserve@?$TArray@UTRndLightAssociation@@@@QAAXH@Z
+// FUNCTION: SHH360 0x82919528 ??_GTRndElement@?$TRndStructPool@UTRndPixelLight@@@@QAAPAXI@Z
+// FUNCTION: SHH360 0x82919558 ??0TRndElement@?$TRndStructPool@UTRndProjectorLight@@@@QAA@XZ
+// FUNCTION: SHH360 0x82919590 ??1TRndElement@?$TRndStructPool@UTRndProjectorLight@@@@QAA@XZ
+// FUNCTION: SHH360 0x829196f0 ??1?$TRndStructPool@UTRndPixelLight@@@@QAA@XZ
+// FUNCTION: SHH360 0x829196f8 ??_GTRndElement@?$TRndStructPool@UTRndProjectorLight@@@@QAAPAXI@Z
+// FUNCTION: SHH360 0x82919888 ??1?$TRndStructPool@UTRndProjectorLight@@@@QAA@XZ

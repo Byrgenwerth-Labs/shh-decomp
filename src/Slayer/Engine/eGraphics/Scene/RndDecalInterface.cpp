@@ -146,3 +146,7 @@ void TRndDecalInterface::ClearDecals() // FUNCTION: SHH 0x110e83c0 // FUNCTION: 
 	for (unsigned int i = 0; i < s_MaxDecals; ++i)
 		m_Decals[i].Clear();
 }
+
+// Xbox 360 inline and compiler-generated functions.
+// FUNCTION: SHH360 0x82911bd0 ?IsFree@TDecal@TRndDecalInterface@@QAA_NXZ
+// FUNCTION: SHH360 0x82911cc8 ?IsBusy@TDecal@TRndDecalInterface@@QAA_NXZ

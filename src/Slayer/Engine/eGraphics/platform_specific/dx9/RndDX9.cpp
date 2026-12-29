@@ -127,3 +127,6 @@ unsigned int TRndPlatformDriver::m_queryIndex;
 unsigned int TRndPlatformDriver::m_clipPlaneFlags;
 TRndGammaRamp TRndPlatformDriver::m_lastGammaRamp(1.0f);
 bool TRndPlatformDriver::m_gammaRampChanged;
+
+// Xbox 360 inline and compiler-generated functions.
+// FUNCTION: SHH360 0x82980088 ??0TRndSampler@@QAA@XZ

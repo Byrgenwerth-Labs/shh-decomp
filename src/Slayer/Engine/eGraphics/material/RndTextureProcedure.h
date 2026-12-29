@@ -76,7 +76,13 @@ public:
 
 private:
 	TArray<InputMapping> m_InputMapping;
+#ifdef _XBOX
+	TArray<InputMapping> m_BufferedInputMapping;
+#endif
 	unsigned int m_Flags;
+#ifdef _XBOX
+	unsigned int m_BufferedFlags;
+#endif
 	ProcedureType m_Type;
 	TIDString m_Name;
 	unsigned int m_ReferenceCount;
@@ -97,12 +103,6 @@ inline TRndDynamicTexture* TRndTextureProcedure::InputMapping::GetTexture()
 		return 0;
 	return procedure->GetOutputTexture(outputSlot);
 }
-
-
-
-
-
-
 
 
 

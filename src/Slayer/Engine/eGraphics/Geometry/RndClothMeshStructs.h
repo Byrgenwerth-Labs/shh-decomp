@@ -9,8 +9,8 @@ struct TRndClothMeshVector : public TVector
 	TRndClothMeshVector(float pX, float pY, float pZ, float pW) { Set(pX, pY, pZ, pW); }
 	TRndClothMeshVector(const TVector& pSrc) { Set(pSrc); }
 	void Set(const TVector& pSrc) { x = pSrc.x; y = pSrc.y; z = pSrc.z; pad = pSrc.pad; } // FUNCTION: SHH 0x111643d0 // FUNCTION: SHH360 0x82851b30
-	void Set(float pX, float pY, float pZ, float pW) { x = pX; y = pY; z = pZ; pad = pW; }
-	void SetW(float w) { pad = w; }
+	void Set(float pX, float pY, float pZ, float pW) { x = pX; y = pY; z = pZ; pad = pW; } // FUNCTION: SHH360 0x82851b58 ?Set@TRndClothMeshVector@@QAAXMMMM@Z
+	void SetW(float w) { pad = w; } // FUNCTION: SHH360 0x82851b70 ?SetW@TRndClothMeshVector@@QAAXM@Z
 	float GetW() const { return pad; }
 	static float FloatMin(const float x, const float y);
 	static float FloatMax(const float x, const float y);
@@ -106,7 +106,7 @@ struct TRndClothMeshCollisionTriangle
 };
 
 
-inline float TRndClothMeshVector::FloatMin(const float x, const float y)
+inline float TRndClothMeshVector::FloatMin(const float x, const float y) // FUNCTION: SHH360 0x82851b78 ?FloatMin@TRndClothMeshVector@@SAMMM@Z
 {
 	if (x < y)
 		return x;
@@ -114,7 +114,7 @@ inline float TRndClothMeshVector::FloatMin(const float x, const float y)
 		return y;
 }
 
-inline float TRndClothMeshVector::FloatMax(const float x, const float y)
+inline float TRndClothMeshVector::FloatMax(const float x, const float y) // FUNCTION: SHH360 0x82851b88 ?FloatMax@TRndClothMeshVector@@SAMMM@Z
 {
 	if (x > y)
 		return x;

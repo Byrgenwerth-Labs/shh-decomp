@@ -625,5 +625,7 @@ void TRndMaterial_Particle::Render(TRndRenderable* pRenderable) // FUNCTION: SHH
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x110c52b0 ??_GTRndMaterial_Particle@@UAEPAXI@Z // FUNCTION: SHH360 0x828ed3a8
 
-
-
+// Xbox 360 inline and compiler-generated functions.
+// FUNCTION: SHH360 0x828ec8f8 ?Set@TVector4@@QAAXABUTVector@@M@Z
+// FUNCTION: SHH360 0x828ed288 ??0TVector4@@QAA@ABUTVector@@M@Z
+// FUNCTION: SHH360 0x828ed2b8 ??0TRndParticleMaterialGroup@@QAA@XZ

@@ -245,3 +245,6 @@ void TRndMaterial_IMM::Render(TRndRenderable* pRenderable) // FUNCTION: SHH 0x11
 
 	ResetDebugHints(pRenderable);
 }
+
+// Xbox 360 inline and compiler-generated functions.
+// FUNCTION: SHH360 0x828c01d8 ??0TRndImmVertexShaderBatch@@QAA@XZ
