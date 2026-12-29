@@ -732,4 +732,8 @@ inline bool TResourceManager::Unlock(TResource<T>& res, bool unlockAll, bool unl
 {
 	return Unlock(res.m_pResBase, unlockAll, unloadEvenIfPersistent);
 }
+#ifdef _XBOX
+int Decompress360File(void* pSourceBuffer, void* pDestBuffer, unsigned long sourceSize, unsigned long* destSize, void* pCompressionContext);
+#endif
+
 #endif

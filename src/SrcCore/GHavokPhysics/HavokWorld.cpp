@@ -20,6 +20,9 @@
 #include <EGlobalPhysicsClasses.h>
 #include "../../Slayer/Tools/HavokTools/HavokSerialization.h"
 #include "StdMem_Track.h"
+#ifdef _XBOX
+#include "StdMem_Manager.h"
+#endif
 #include "HavokShapeClasses.h"
 namespace physics
 { namespace import {
@@ -122,9 +125,6 @@ physics::TSectorShape::TSectorShape(const TMeshProps& props) // FUNCTION: SHH 0x
 		Warning(static_cast<TWarningCategory>(8), TString("Could not load sector collision data '%s'", props.GetMeshPath().GetBufPtr()));
 	}
 }
-
-
-
 
 
 
@@ -697,34 +697,34 @@ void physics::TWorld::DeallocateWorldCollision() // FUNCTION: SHH 0x10fa3430 // 
 	ClearAndDelete(m_bsp);
 	ClearAndDelete(m_sectorShapes);
 }
-void physics::TWorld::AllocateWorldCollision() // FUNCTION: SHH 0x10fa34c0 // STUB: SHH360 0x829cdd78
+void physics::TWorld::AllocateWorldCollision() // FUNCTION: SHH 0x10fa34c0 // FUNCTION: SHH360 0x829cdd78
 {
 	if (m_initializedDebugData)
 		return;
 	m_initializedDebugData = true;
 	SetAllocationMark(9);
-	for (int i = 0; i < m_sectorShapes.Length(); ++i)
+#ifdef _XBOX
+	unsigned int bytesFree;
+	StdMem::HeapInfo(StdMem::MemGetDefaultHeap(), NULL, NULL, &bytesFree, NULL, NULL);
+	if (bytesFree / (1024.0f * 1024.0f) >= 20.0f)
+#endif
 	{
-		const TSectorCollisionData* data = m_sectorShapes[i]->GetSectorData();
-		if (data)
+		for (int i = 0; i < m_sectorShapes.Length(); ++i)
 		{
-			debug::AssignSectorCollision(
-				m_worldRenderGeo,
-				data->m_vertexBuffer.Data(),
-				data->m_vertexBuffer.Length(),
-				data->m_indexBuffer.Data(),
-				data->m_indexBuffer.Length());
+			const TSectorCollisionData* data = m_sectorShapes[i]->GetSectorData();
+			if (data)
+			{
+				debug::AssignSectorCollision(
+					m_worldRenderGeo,
+					data->m_vertexBuffer.Data(),
+					data->m_vertexBuffer.Length(),
+					data->m_indexBuffer.Data(),
+					data->m_indexBuffer.Length());
+			}
 		}
 	}
 	ClearAllocationMark();
 }
-
-
-
-
-
-
-
 
 
 

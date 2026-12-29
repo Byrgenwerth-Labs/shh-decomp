@@ -36,20 +36,20 @@
 
 
 
-TPlatformDataFactory::TPlatformDataFactory() // FUNCTION: SHH 0x10c9dc30 // STUB: SHH360 0x827d7108
+TPlatformDataFactory::TPlatformDataFactory() // FUNCTION: SHH 0x10c9dc30 // FUNCTION: SHH360 0x827d7108
 {
 	for (int i = 0; i < MAX_DESTROY_COUNT; ++i)
 	{
 		m_destroyList[i].m_pData = 0;
 	}
+#ifndef _XBOX
 	Initialize();
+#endif
 }
 
 
 
-
-
-void* TPlatformDataFactory::Create(PlatformDataType type) // FUNCTION: SHH 0x10c9dcf0 // STUB: SHH360 0x827d7130
+void* TPlatformDataFactory::Create(PlatformDataType type) // FUNCTION: SHH 0x10c9dcf0 // FUNCTION: SHH360 0x827d7130
 {
 	switch (type)
 	{
@@ -57,22 +57,22 @@ void* TPlatformDataFactory::Create(PlatformDataType type) // FUNCTION: SHH 0x10c
 	{
 		TAsyncFileData* pFileData = new TAsyncFileData;
 		pFileData->m_initialized = false;
+#ifndef _XBOX
 		m_data.Insert(reinterpret_cast<unsigned int>(pFileData), TDataEntry(pFileData, type));
-
+#endif
 		return pFileData;
 	}
 	case PLATFORM_MEMORY_FILE:
 	{
 		TMemFileData* pFileData = new TMemFileData;
 		pFileData->m_initialized = false;
+#ifndef _XBOX
 		m_data.Insert(reinterpret_cast<unsigned int>(pFileData), TDataEntry(pFileData, type));
-
+#endif
 		return pFileData;
 	}
 	}
 	return 0;
-
-
 
 
 }
@@ -101,7 +101,7 @@ void TPlatformDataFactory::RegisterForDestroy(void* pData, PlatformDataType type
 
 
 
-void TPlatformDataFactory::Clean() // FUNCTION: SHH 0x10c9dec0 // STUB: SHH360 0x827d7288
+void TPlatformDataFactory::Clean() // FUNCTION: SHH 0x10c9dec0 // FUNCTION: SHH360 0x827d7288
 {
 	TCriticalSectionLocker lock(TCriticalSection::StdCriticalSection(STD_CRITSEC_GLOBAL));
 	TDestroyEntry* pCurrEntry = m_destroyList;
@@ -112,13 +112,17 @@ void TPlatformDataFactory::Clean() // FUNCTION: SHH 0x10c9dec0 // STUB: SHH360 0
 			if (pCurrEntry->m_type == PLATFORM_FILE)
 			{
 				TAsyncFileData* pData = static_cast<TAsyncFileData*>(pCurrEntry->m_pData);
+#ifndef _XBOX
 				m_data.Remove(reinterpret_cast<unsigned int>(pData));
+#endif
 				delete pData;
 			}
 			else
 			{
 				TMemFileData* pData = static_cast<TMemFileData*>(pCurrEntry->m_pData);
+#ifndef _XBOX
 				m_data.Remove(reinterpret_cast<unsigned int>(pData));
+#endif
 				delete pData;
 			}
 			pCurrEntry->m_pData = 0;
@@ -134,12 +138,8 @@ void TPlatformDataFactory::Clean() // FUNCTION: SHH 0x10c9dec0 // STUB: SHH360 0
 
 
 
-
-
-
-
 }
-
+#ifndef _XBOX
 void TPlatformDataFactory::Initialize() // FUNCTION: SHH 0x10c9dfc0
 {
 	if (m_data.GetDivisor() == 0)
@@ -179,6 +179,7 @@ void TPlatformDataFactory::OnMapUnload() // FUNCTION: SHH 0x10c9dff0
 	m_data.Clear();
 }
 
+#endif
 // FUNCTION: SHH 0x10c9e2a0 ??Eiterator@?$THash@UTDataEntry@TPlatformDataFactory@@@@QAE?AU01@H@Z
 
 // FUNCTION: SHH 0x10c9e310 ??0iterator@?$THash@UTDataEntry@TPlatformDataFactory@@@@QAE@PBU1@@Z

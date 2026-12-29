@@ -163,7 +163,7 @@ int StdFile::SetPackMode(const TStdFileHandle* fileHandle, bool bEnable) // FUNC
 	return 0;
 }
 
-
+#ifndef _XBOX
 int StdFile::SetStreamedMode(const TStdFileHandle* fileHandle, bool bEnable) // FUNCTION: SHH 0x100afc60
 {
 	if (!fileHandle)
@@ -173,10 +173,10 @@ int StdFile::SetStreamedMode(const TStdFileHandle* fileHandle, bool bEnable) // 
 		return -1;
 	}
 	TStdFileHandle* pWorkHandle = const_cast<TStdFileHandle*>(fileHandle);
-	pWorkHandle->m_bIsCompressed = bEnable; // PC stores streamed mode at +0x152 (X360 m_bIsCompressed).
+	pWorkHandle->m_bIsStreamed = bEnable;
 	return 0;
 }
-
+#endif
 
 
 
@@ -197,7 +197,7 @@ int StdFile::SetFileCompressionType(const TStdFileHandle* fileHandle, ECompressi
 					pWorkHandle->m_uncompressedBlock = 0;
 				}
 				TStdFileHandle* pHandle = const_cast<TStdFileHandle*>(fileHandle);
-				pHandle->unk153 = false;
+				pHandle->m_bIsCompressed = false;
 				pHandle->m_CompressionType = COMP_NONE;
 				return 0;
 			}
@@ -223,7 +223,7 @@ int StdFile::SetFileCompressionType(const TStdFileHandle* fileHandle, ECompressi
 			pWorkHandle->m_CompressionType = Type;
 			if (Type == COMP_NONE)
 			{
-				pWorkHandle->unk153 = false;
+				pWorkHandle->m_bIsCompressed = false;
 				if (pWorkHandle->m_bIsPakFile)
 				{
 					state.m_bResetForCompressedFile = false;
@@ -232,7 +232,7 @@ int StdFile::SetFileCompressionType(const TStdFileHandle* fileHandle, ECompressi
 			}
 			else
 			{
-				pWorkHandle->unk153 = true;
+				pWorkHandle->m_bIsCompressed = true;
 				if (pWorkHandle->m_bIsPakFile)
 					state.m_bResetForCompressedFile = true;
 			}
@@ -278,7 +278,7 @@ bool StdFile::InitCompressedFile(TStdFileHandle* pFileHandle, unsigned char* pDa
 		if (!pData)
 			return false;
 	}
-	pFileHandle->unk153 = true;
+	pFileHandle->m_bIsCompressed = true;
 	pFileHandle->m_pCompressedData = pData;
 	pFileHandle->m_memoryFileReadLength = Size;
 	pFileHandle->m_memoryFileReadPos = 0;
@@ -603,7 +603,7 @@ int StdFile::Seek(const TStdFileHandle* fileHandle, EStdFileSeekMode SeekPos, in
 	if (fileHandle)
 	{
 		TStdFileHandle* pWorkHandle = const_cast<TStdFileHandle*>(fileHandle);
-		if (pWorkHandle->unk153)
+		if (pWorkHandle->m_bIsCompressed)
 		{
 			switch (SeekPos)
 			{
@@ -711,7 +711,7 @@ int StdFile::Serialize(const TStdFileHandle* fileHandle, int buffSize, void* pBu
 	{
 		TStdFileHandle* pWorkHandle = const_cast<TStdFileHandle*>(fileHandle);
 		pWorkHandle->m_totalBytesSerialized += buffSize;
-		if (pWorkHandle->unk153)
+		if (pWorkHandle->m_bIsCompressed)
 		{
 			SerializeCompressed(pWorkHandle, buffSize, pBuff);
 		}
@@ -810,7 +810,7 @@ void StdFile::Close(const TStdFileHandle* fileHandle) // FUNCTION: SHH 0x100b130
 	if (fileHandle)
 	{
 		TStdFileHandle* pWorkHandle = const_cast<TStdFileHandle*>(fileHandle);
-		if (pWorkHandle->unk153)
+		if (pWorkHandle->m_bIsCompressed)
 		{
 			CloseCompressed(pWorkHandle);
 			SlayerFileSystem().m_fileHandleMgr.ReleaseHandle(fileHandle);
@@ -999,7 +999,7 @@ int StdFile::AsyncWrite(const TStdFileHandle* fileHandle, int buffSize, void* pB
 	{
 		TStdFileHandle* pWorkHandle = const_cast<TStdFileHandle*>(fileHandle);
 		pWorkHandle->m_totalBytesSerialized += buffSize;
-		if (pWorkHandle->unk153)
+		if (pWorkHandle->m_bIsCompressed)
 			Abort("Async writing of compressed files not yet supported.");
 		else if (pWorkHandle->m_bIsMemoryFile)
 			Abort("Async writing of memory files not yet supported.");
@@ -1169,7 +1169,7 @@ int StdFile::GetError(const TStdFileHandle* fileHandle) // FUNCTION: SHH 0x100b2
 		return -1;
 
 	ASSERTMSG(g_fileSystemInitialized, "File system not initialized!");
-	if (fileHandle->m_pSyncHandle || fileHandle->m_bIsMemoryFile || (fileHandle->m_syncReadMode && fileHandle->unk153))
+	if (fileHandle->m_pSyncHandle || fileHandle->m_bIsMemoryFile || (fileHandle->m_syncReadMode && fileHandle->m_bIsCompressed))
 		return 0;
 
 
@@ -1217,7 +1217,7 @@ const char* StdFile::GetFilePath(const TStdFileHandle* fileHandle) // FUNCTION: 
 	ASSERTMSG(g_fileSystemInitialized, "File system not initialized!");
 	if (fileHandle->m_bIsMemoryFile)
 		return "<memory file>";
-	if (fileHandle->m_pSyncHandle || fileHandle->unk153)
+	if (fileHandle->m_pSyncHandle || fileHandle->m_bIsCompressed)
 		return fileHandle->m_syncFullPath;
 
 
@@ -1245,7 +1245,7 @@ unsigned int StdFile::Length(const TStdFileHandle* fileHandle) // FUNCTION: SHH 
 	if (!fileHandle)
 		return 0;
 	ASSERTMSG(g_fileSystemInitialized, "File system not initialized!");
-	if (fileHandle->unk153)
+	if (fileHandle->m_bIsCompressed)
 	{
 		if (fileHandle->m_syncReadMode)
 			return fileHandle->m_memoryFileReadLength;
@@ -1306,7 +1306,7 @@ unsigned int StdFile::Pos(const TStdFileHandle* fileHandle) // FUNCTION: SHH 0x1
 		return 0;
 
 	ASSERTMSG(g_fileSystemInitialized, "File system not initialized!");
-	if (fileHandle->unk153)
+	if (fileHandle->m_bIsCompressed)
 		return fileHandle->m_memoryFileReadPos;
 	if (fileHandle->m_bIsMemoryFile)
 	{
@@ -1348,7 +1348,7 @@ bool StdFile::Eof(const TStdFileHandle* fileHandle) // FUNCTION: SHH 0x100b2d10 
 	if (!fileHandle)
 		return true;
 	ASSERTMSG(g_fileSystemInitialized, "File system not initialized!");
-	if (fileHandle->unk153)
+	if (fileHandle->m_bIsCompressed)
 	{
 		if (fileHandle->m_syncReadMode)
 			return fileHandle->m_memoryFileReadPos == fileHandle->m_memoryFileReadLength;

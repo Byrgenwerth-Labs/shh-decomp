@@ -30,10 +30,14 @@ struct TFileDiscAccess
 	void UpdateCurrentProcess();
 	void RegisterNextOp();
 	void UpdateLifetimes();
+#ifndef _XBOX
 	void OnMapUnload();
+#endif
 	unsigned long (*GetThreadProc())(void*);
 	void* GetThreadClass();
+#ifndef _XBOX
 	inline const bool& IsResetting() const { return m_bResetting; }
+#endif
 private:
 	TFileState& GetCurrentRequestFileState();
 	int LoadBlock();
@@ -66,7 +70,9 @@ private:
 	TFileRequestTable m_sortedRequestTable;
 	TDiscAccessThread* m_pThread;
 	TDiscAccessBufferPool m_bufferPool;
+#ifndef _XBOX
 	bool m_bResetting; // Name inferred from the PC map-unload path.
+#endif
 
 };
 

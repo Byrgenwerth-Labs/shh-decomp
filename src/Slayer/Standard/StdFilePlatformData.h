@@ -47,19 +47,24 @@ struct TPlatformDataFactory
 	void* Create(PlatformDataType type);
 	void RegisterForDestroy(void* pData, PlatformDataType type);
 	void Clean();
+#ifndef _XBOX
 	void Initialize();
 	void OnMapUnload();
+#endif
 
 private:
+#ifndef _XBOX
 	struct TDataEntry
 	{
 		void* m_pData;
 		PlatformDataType m_type;
 		TDataEntry() : m_pData(0), m_type(PLATFORM_FILE) {} TDataEntry(void* pData, PlatformDataType type) : m_pData(pData), m_type(type) {}
 	};
-
+#endif
 	TDestroyEntry m_destroyList[MAX_DESTROY_COUNT];
+#ifndef _XBOX
 	THash<TDataEntry> m_data;
+#endif
 };
 
 #endif

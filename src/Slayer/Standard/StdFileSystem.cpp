@@ -46,7 +46,7 @@ TFileSystem& SlayerFileSystem() // FUNCTION: SHH 0x100bb760 // FUNCTION: SHH360 
 
 
 
-void TFileSystem::Init() // FUNCTION: SHH 0x100bb770 // STUB: SHH360 0x82c13a20
+void TFileSystem::Init() // FUNCTION: SHH 0x100bb770 // FUNCTION: SHH360 0x82c13a20
 {
 	m_root[0] = 0;
 	if (!m_pWorkEvent)
@@ -64,7 +64,7 @@ void TFileSystem::Init() // FUNCTION: SHH 0x100bb770 // STUB: SHH360 0x82c13a20
 
 
 
-void TFileSystem::Destroy() // FUNCTION: SHH 0x100bb8d0 // STUB: SHH360 0x82c13cd8
+void TFileSystem::Destroy() // FUNCTION: SHH 0x100bb8d0 // FUNCTION: SHH360 0x82c13cd8
 {
 	delete m_pWorkEvent;
 	delete m_pTerminateEvent;
@@ -184,15 +184,17 @@ void TFileSystem::ConstructFullFilename(char* pBuffer, const char* pName, bool b
 // FUNCTION: SHH 0x100bbff0 ?FreeNode@?$THash@UTDataEntry@TPlatformDataFactory@@@@IAEXPAUTHashNode@1@@Z
 
 
-inline TFileSystem::TFileSystem() // FUNCTION: SHH 0x100bbd60 // STUB: SHH360 0x82c13d80
+inline TFileSystem::TFileSystem() // FUNCTION: SHH 0x100bbd60 // FUNCTION: SHH360 0x82c13d80
 {
 	m_pWorkEvent = 0;
 	m_pTerminateEvent = 0;
 	m_pDiscAccessThreadResumeWork = 0;
+#ifndef _XBOX
 	m_bDoingAsyncWork = false;
+#endif
 }
 
-inline TFileSystem::~TFileSystem() // FUNCTION: SHH 0x100bbe60 // STUB: SHH360 0x82c13de0
+inline TFileSystem::~TFileSystem() // FUNCTION: SHH 0x100bbe60 // FUNCTION: SHH360 0x82c13de0
 {
 }
 

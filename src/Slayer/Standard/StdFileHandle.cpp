@@ -60,7 +60,7 @@ bool TStdFileHandle::IsValid() // FUNCTION: SHH 0x100b4b40 // FUNCTION: SHH360 0
 
 
 
-void TStdFileHandle::Reset() // FUNCTION: SHH 0x100b4b80 // The field stores agree, but the retail frame reserves twenty additional bytes. // STUB: SHH360 0x82c11e30
+void TStdFileHandle::Reset() // FUNCTION: SHH 0x100b4b80 // The field stores agree, but the retail frame reserves twenty additional bytes. // FUNCTION: SHH360 0x82c11e30
 {
 	m_syncFullPath[0] = 0;
 	m_pSyncHandle = 0;
@@ -82,8 +82,10 @@ void TStdFileHandle::Reset() // FUNCTION: SHH 0x100b4b80 // The field stores agr
 	m_bInUse = false;
 
 	m_bIsPakFile = false;
+#ifndef _XBOX
+	m_bIsStreamed = false;
+#endif
 	m_bIsCompressed = false;
-	unk153 = false;
 	m_pCompressedData = 0;
 	m_uncompressedFileReadPos = 0;
 	m_numCompressedBlocks = 0;
@@ -97,8 +99,6 @@ void TStdFileHandle::Reset() // FUNCTION: SHH 0x100b4b80 // The field stores agr
 		m_uncompressedBlock = 0;
 	}
 }
-
-
 
 
 

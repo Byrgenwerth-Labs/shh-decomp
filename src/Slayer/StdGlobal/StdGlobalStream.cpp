@@ -37,16 +37,16 @@ static const float s_emulatedMegabytesPerSecond = 5.5f; // Emulated streaming ra
 
 #ifdef _XBOX
 #include <xtl.h>
+#include <xcompress.h>
+enum { COMPRESSION_BUFFER_SIZE = 4 * BYTES_PER_MEGABYTE, DECOMPRESSION_BUFFER_SIZE = 6 * BYTES_PER_MEGABYTE };
+static bool s_bTempHackForceShutdown;
+// GLOBAL: SHH360 0x836035e4
+void* g_StreamDecompressionContext;
 #else
 #include <windows.h>
 #endif
 
 TStreamManager::TStreamingTransactionTrail TStreamManager::StreamingTransactions[64];
-
-
-
-
-
 
 
 
@@ -971,22 +971,15 @@ void TStreamManager::BeginShutDown() // FUNCTION: SHH 0x10f2c260 // STUB: SHH360
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-void TStreamManager::CompleteShutDown() // FUNCTION: SHH 0x10f2c310 // STUB: SHH360 0x82a2ed00
+void TStreamManager::CompleteShutDown() // FUNCTION: SHH 0x10f2c310 // FUNCTION: SHH360 0x82a2ed00
 {
+#ifdef _XBOX
+	s_bDestroyThread = true;
+	if (m_pStreamMgrThread)
+		m_pStreamMgrThread->WaitForThread(INFINITE);
+	delete m_pStreamMgrThread;
+	m_pStreamMgrThread = NULL;
+#endif
 	delete [] m_pTempStreamBuffer;
 	m_pTempStreamBuffer = 0;
 	CleanupExternalJobs();
@@ -999,20 +992,6 @@ void TStreamManager::CompleteShutDown() // FUNCTION: SHH 0x10f2c310 // STUB: SHH
 	m_StreamingInstanceData.Reset();
 	m_validationWarnings.Reset();
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 void TStreamManager::FreeStreamBuckets() // FUNCTION: SHH 0x10f2c3e0 // FUNCTION: SHH360 0x82a2d4c8
@@ -1038,12 +1017,45 @@ void TStreamManager::FreeStreamBuckets() // FUNCTION: SHH 0x10f2c3e0 // FUNCTION
 
 
 
-
-TStreamManager::TStreamManager() // FUNCTION: SHH 0x10f2c4d0 // STUB: SHH360 0x82a2eeb8
+TStreamManager::TStreamManager() // FUNCTION: SHH 0x10f2c4d0 // FUNCTION: SHH360 0x82a2eeb8
 {
 	Mem_PushCategory("Streaming Compression Buffers", MEMORYGROUP_FIXED_OVERHEAD);
+
+#ifdef _XBOX
+
+
+	m_pCompressionBuffer = new unsigned char[COMPRESSION_BUFFER_SIZE];
+
+
+	m_pDecompressionBuffer = new unsigned char[DECOMPRESSION_BUFFER_SIZE];
+
+
+	XMEMCODEC_PARAMETERS_LZX CodecParams;
+	CodecParams.Flags = 0;
+	CodecParams.WindowSize = 256 * 1024;
+	CodecParams.CompressionPartitionSize = 512 * 1024;
+
+	if (FAILED(XMemCreateDecompressionContext(XMEMCODEC_LZX, &CodecParams, 0, &g_StreamDecompressionContext)))
+	{
+
+		Abort("Compression context could not be created. Game will not run with compressed assets.");
+		return;
+	}
+
+
+
+	Mem_PopCategory("Streaming Compression Buffers");
+#endif
 	s_pIOSyncEvent = new TSynchronizationEvent(true, true);
 	s_pStreamThreadSignal = new TSynchronizationEvent(false, true);
+
+#ifdef _XBOX
+	m_pStreamMgrThread = new TThread(StreamManagerThread, NULL, "StreamMgrThread", TThread::PRIORITY_NORMAL, 0, 256 * 1024, NULL);
+	m_pStreamMgrThread->AssignThreadToCPU(CPU_StreamingThread);
+	m_pStreamMgrThread->ChangePriority(TThread::PRIORITY_HIGH);
+	m_pStreamMgrThread->Resume();
+#endif
+
 	Init();
 }
 
@@ -1053,36 +1065,24 @@ TStreamManager::TStreamManager() // FUNCTION: SHH 0x10f2c4d0 // STUB: SHH360 0x8
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-TStreamManager::~TStreamManager() // FUNCTION: SHH 0x10f2c6b0 // STUB: SHH360 0x82a2f2a0
+TStreamManager::~TStreamManager() // FUNCTION: SHH 0x10f2c6b0 // FUNCTION: SHH360 0x82a2f2a0
 {
+#ifndef _XBOX
 	ASSERTMSG(IsShutdownComplete(), "Cannot delete the StreamMgr without first shutting it down!");
+#else
+	delete [] m_pCompressionBuffer;
+	m_pCompressionBuffer = NULL;
+	delete [] m_pDecompressionBuffer;
+	m_pDecompressionBuffer = NULL;
+	XMemDestroyDecompressionContext(g_StreamDecompressionContext);
+	ASSERTMSG(IsShutdownComplete(), "Cannot delete the StreamMgr without first shutting it down!");
+#endif
 	delete s_pIOSyncEvent;
 	s_pIOSyncEvent = 0;
 	delete s_pStreamThreadSignal;
 	s_pStreamThreadSignal = 0;
 	CompleteShutDown();
 }
-
-
-
-
-
-
-
-
 
 
 
@@ -2322,7 +2322,7 @@ int TStreamManager::GetNextStreamGroup() // FUNCTION: SHH 0x10f2eed0 // FUNCTION
 
 
 
-void TStreamManager::Update(float& elapsedTime, unsigned int& flags) // FUNCTION: SHH 0x10f2f180 // STUB: SHH360 0x82a2d5e8
+void TStreamManager::Update(float& elapsedTime, unsigned int& flags) // FUNCTION: SHH 0x10f2f180 // FUNCTION: SHH360 0x82a2d5e8
 {
 	if (m_bInitialLoadPhase && m_bAllowGroupActivation)
 		SynchronizeWithRender();
@@ -2366,9 +2366,19 @@ void TStreamManager::Update(float& elapsedTime, unsigned int& flags) // FUNCTION
 			if (m_bEmulateStreaming && elapsedTime > 0.0 && elapsedTime < 2.0)
 				m_performance.loadTime += elapsedTime;
 
+#ifdef _XBOX
+			int iLoops = 16;
+			while (iLoops || (!m_bInitialLoadPhase && !s_bTempHackForceShutdown && StateIsStreamThreadManaged(m_StreamingResourceState)))
+			{
+				if (iLoops)
+					--iLoops;
+				ProcessStreamingState();
+			}
+#else
 			int iLoops = 8;
 			while (iLoops--)
 				ProcessStreamingState();
+#endif
 		}
 	}
 
@@ -2380,23 +2390,13 @@ void TStreamManager::Update(float& elapsedTime, unsigned int& flags) // FUNCTION
 		SetCurrentStreamGroup(GetNextStreamGroup());
 
 		if (m_ShutDownState == SD_UnloadingStreamGroups && GetCurrentStreamGroup() == GlobalStreamingGroup)
+#ifdef _XBOX
+			m_ShutDownState = SD_EndingThread;
+#else
 			m_ShutDownState = SD_Complete;
+#endif
 	}
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
@@ -2529,70 +2529,48 @@ bool TStreamManager::StreamManagerThreadShouldExit() // FUNCTION: SHH 0x10f2f460
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-unsigned long TStreamManager::StreamManagerThread(void* pData) // FUNCTION: SHH 0x10f2f600 // STUB: SHH360 0x82a2d850
+unsigned long TStreamManager::StreamManagerThread(void* pData) // FUNCTION: SHH 0x10f2f600 // FUNCTION: SHH360 0x82a2d850
 {
+#ifdef _XBOX
+	unsigned int flags = 0;
+	unsigned __int64 timeMark = 60;
 
+	TResourceManager::s_streamingThread = Threading_GetCurrentThreadId();
+
+	while (!s_bDestroyThread)
+	{
+
+		s_pStreamThreadSignal->WaitDone();
+
+		do
+		{
+			s_bStreamThreadBusy = true;
+			float elapsed = TTimerManager::GetClocksDeltaAndConvertMs(timeMark) * 0.001f;
+			timeMark = TTimerManager::GetClocks();
+
+			TTimerManager::Update(-1);
+			TTimerManager::PushGroup(__FILE__, __LINE__, TIMERCAT_STREAMING);
+			if (IStandard->base.pIF)
+				IStandard->base.pIF->Stream()->Update(elapsed, flags);
+			TTimerManager::PopGroup(TIMERCAT_STREAMING);
+
+			if (IStandard->base.pIF)
+			{
+				TStreamManager* pStreamMgr = IStandard->base.pIF->Stream();
+				if (pStreamMgr && pStreamMgr->StreamManagerThreadShouldExit())
+					break;
+			}
+
+		} while (!s_bTempHackForceShutdown);
+
+
+		s_bStreamThreadBusy = false;
+		s_pStreamThreadSignal->Reset();
+	}
+
+	TResourceManager::s_streamingThread = 0;
+#endif
 	return 0;
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 }
 
 
@@ -2603,17 +2581,42 @@ unsigned long TStreamManager::StreamManagerThread(void* pData) // FUNCTION: SHH 
 
 
 
-void TStreamManager::Tick(float& elapsedTime, unsigned int& flags) // FUNCTION: SHH 0x10f2f610 // STUB: SHH360 0x82a25668
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+void TStreamManager::Tick(float& elapsedTime, unsigned int& flags) // FUNCTION: SHH 0x10f2f610 // FUNCTION: SHH360 0x82a25668
 {
+#ifndef _XBOX
 	Update(elapsedTime, flags);
-
-
+#endif
 }
 
 
 
-void TStreamManager::ProcessStreamingStateResourceOpen(TStreamManager::StreamingGroup& group) // FUNCTION: SHH 0x10f2f630 // STUB: SHH360 0x82a2c400
+void TStreamManager::ProcessStreamingStateResourceOpen(TStreamManager::StreamingGroup& group) // FUNCTION: SHH 0x10f2f630 // FUNCTION: SHH360 0x82a2c400
 {
+#ifdef _XBOX
+	s_pIOSyncEvent->WaitDone();
+#endif
 	if (m_bEmulateStreaming)
 	{
 		if (m_performance.loadTime > m_performance.fakeLoadTime)
@@ -2622,11 +2625,17 @@ void TStreamManager::ProcessStreamingStateResourceOpen(TStreamManager::Streaming
 	else if (m_bPackModeEnabled)
 	{
 		m_AsyncStreamingResult.bOperationComplete = false;
+#ifdef _XBOX
+		TString pakFilename("");
+#else
 		TString pakFilename("pak\\pc\\");
+#endif
 		pakFilename.Append(m_PakFilename.GetFile(REMOVE_EXT));
 		pakFilename.Append(TString("_%02d.pak", m_CurrentStreamingGroup));
 		m_AsyncFile = StdFile::Open(ReadAccess, *pakFilename, false);
+#ifndef _XBOX
 		StdFile::SetStreamedMode(m_AsyncFile, true);
+#endif
 		m_AsyncStreamingResult.TimeSpent = 0.0f;
 		m_AsyncStreamingResult.bOperationComplete = true;
 		m_AsyncStreamingResult.ErrorCode = StdFile::GetError(m_AsyncFile);
@@ -2673,9 +2682,15 @@ void TStreamManager::ProcessStreamingStateResourceOpen(TStreamManager::Streaming
 			IStandard->base.pIF->pRes->GetResourceFilename(m_pStreamingResource, fullPath);
 			m_AsyncStreamingResult.bOperationComplete = false;
 			if (m_pStreamingResource->m_type == RESOURCETYPE_MODEL && (!IStandard->base.pIF->pStaticParams || (IStandard->base.pIF->pStaticParams && !IStandard->base.pIF->pStaticParams->disableMemoryImages)))
+#ifdef _XBOX
+				fullPath.SetExt("x2_mdl");
+#else
 				fullPath.SetExt("pc_mdl");
+#endif
 			m_AsyncFile = StdFile::Open(ReadAccess, fullPath.GetFullFilePath(), false);
+#ifndef _XBOX
 			StdFile::SetStreamedMode(m_AsyncFile, true);
+#endif
 			m_AsyncStreamingResult.TimeSpent = 0.0f;
 			m_AsyncStreamingResult.bOperationComplete = true;
 			m_AsyncStreamingResult.ErrorCode = StdFile::GetError(m_AsyncFile);
@@ -2716,38 +2731,23 @@ void TStreamManager::ProcessStreamingStateResourceOpen(TStreamManager::Streaming
 
 
 
+#ifdef _XBOX
+void TStreamManager::ProcessStreamingStateResourceSeek(TStreamManager::StreamingGroup& group) // FUNCTION: SHH360 0x82a2c770
+{
+
+	s_pIOSyncEvent->WaitDone();
+
+	ASSERT(!m_bEmulateStreaming);
+#else
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-void TStreamManager::ProcessStreamingStateResourceSeek(TStreamManager::StreamingGroup& group) // FUNCTION: SHH 0x10f2fbf0 // STUB: SHH360 0x82a2c770
+void TStreamManager::ProcessStreamingStateResourceSeek(TStreamManager::StreamingGroup& group) // FUNCTION: SHH 0x10f2fbf0
 {
 
 
 
 	ASSERT(!m_bEmulateStreaming);
-
+#endif
 
 	if (m_AsyncStreamingResult.bOperationComplete)
 	{
@@ -2770,10 +2770,6 @@ void TStreamManager::ProcessStreamingStateResourceSeek(TStreamManager::Streaming
 
 			if (!m_pStreamingResource)
 			{
-
-
-
-
 
 				StdFile::Close(m_AsyncFile);
 
@@ -2800,15 +2796,10 @@ void TStreamManager::ProcessStreamingStateResourceSeek(TStreamManager::Streaming
 				}
 			}
 
-
-
 			else
 			{
 
 				m_AsyncStreamingResult.bOperationComplete = false;
-
-
-
 
 				m_AsyncStreamingResult.ErrorCode = StdFile::Seek(m_AsyncFile, SeekPosStart, m_pStreamingResource->m_pakFilePos);
 				m_AsyncStreamingResult.TimeSpent = 0.0f;
@@ -2827,12 +2818,21 @@ void TStreamManager::ProcessStreamingStateResourceSeek(TStreamManager::Streaming
 	}
 }
 
-void TStreamManager::ProcessStreamingStateResourceSerialize(TStreamManager::StreamingGroup& group) // FUNCTION: SHH 0x10f2fee0 // STUB: SHH360 0x82a296f8
+#ifdef _XBOX
+void TStreamManager::ProcessStreamingStateResourceSerialize(TStreamManager::StreamingGroup& group) // STUB: SHH360 0x82a296f8 // Xbox bucket assertion at 2879 overlaps the PC callback check at 2880.
+{
+	ASSERT(!m_bEmulateStreaming);
+	ASSERT(m_pStreamingResource != NULL);
+
+
+	s_pIOSyncEvent->WaitDone();
+#else
+void TStreamManager::ProcessStreamingStateResourceSerialize(TStreamManager::StreamingGroup& group) // FUNCTION: SHH 0x10f2fee0
 {
 
 	ASSERT(!m_bEmulateStreaming);
 	ASSERT(m_pStreamingResource != NULL);
-
+#endif
 	Mem_PushCategory("StreamingMisc", MEMORYGROUP_UNCATEGORIZED);
 
 	ECompressionMethod compType = (ECompressionMethod)((m_pStreamingResource->m_flags & RESOURCEFLAG_NO_DOWNRES) != 0);
@@ -2856,20 +2856,14 @@ void TStreamManager::ProcessStreamingStateResourceSerialize(TStreamManager::Stre
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+#ifdef _XBOX
+	if (m_pStreamingResource->m_type == RESOURCETYPE_MODEL)
+	{
+		if (IStandard->base.pIF->pStaticParams && IStandard->base.pIF->pStaticParams->disableMemoryImages)
+		{
+			archiveRead.SetRequiresEndianSwap(true);
+		}
+	}
 
 
 
@@ -2878,11 +2872,18 @@ void TStreamManager::ProcessStreamingStateResourceSerialize(TStreamManager::Stre
 
 
 	ASSERTMSG(m_LoadCallback[m_pStreamingResource->m_type] != NULL, TString("Streaming resource type %d is not yet implemented.", m_pStreamingResource->m_type));
+	if (m_LoadCallback) {
+		TFileName streamingResourceFilename;
+		TTrivialMemoryPool* pBuffer = m_Buckets[group.bucketIndex].pBuffer;
+		ASSERT(group.bucketIndex == m_Groups[m_pStreamingResource->m_streamGroup].bucketIndex);
+#else
+	ASSERTMSG(m_LoadCallback[m_pStreamingResource->m_type] != NULL, TString("Streaming resource type %d is not yet implemented.", m_pStreamingResource->m_type));
 	if (m_LoadCallback)
 	{
 		TFileName streamingResourceFilename;
 		TTrivialMemoryPool* pBuffer = m_Buckets[group.bucketIndex].pBuffer;
 		ASSERT(group.bucketIndex == m_Groups[m_pStreamingResource->m_streamGroup].bucketIndex);
+#endif
 		IStandard->base.pIF->pRes->GetResourceFilename(m_pStreamingResource, streamingResourceFilename);
 		IStandard->base.pIF->pRes->BeginStreamGroup(GetCurrentStreamGroup());
 		TTrivialMemoryPool::PushMemoryPool(pBuffer);
@@ -2905,23 +2906,103 @@ void TStreamManager::ProcessStreamingStateResourceSerialize(TStreamManager::Stre
 
 
 
-
-
-
-
+#ifdef _XBOX
+				ASSERTMSG(0, "Streaming debug resource");
+#else
 
 
 
 
 				ASSERTMSG(0, "Streaming debug resource");
+#endif
 		}
-
 		unsigned int nBytesUsed = pBuffer->Query_BytesUsed();
 		unsigned int nAssetBytesLoaded = 0;
 		unsigned int nAssetBytesAlloc = 0;
 		unsigned int nAssetDiscReadTime = 0;
 		unsigned int nAssetDecTime = 0;
 		unsigned int nAssetSerTime = 0;
+#ifdef _XBOX
+
+
+
+
+
+
+
+
+
+
+
+
+
+		if (m_pStreamingResource->m_type == RESOURCETYPE_TEXTURE && (m_pStreamingResource->m_flags & RESOURCEFLAG_ALREADY_DOWNRESSED))
+		{
+			unsigned __int64 start;
+			start = TTimerManager::GetClocks();
+			archiveRead.Serialize(m_pCompressionBuffer, m_pStreamingResource->m_fileSize);
+			nAssetDiscReadTime = TTimerManager::GetClocksDeltaAndConvertMs(start);
+
+			// The texture must fit in the streaming buffer before the load callback runs.
+
+			ASSERT(m_pStreamingResource->m_unCompressedSize < DECOMPRESSION_BUFFER_SIZE);
+
+
+			unsigned long dwUnCompFileSize = m_pStreamingResource->m_unCompressedSize;
+			unsigned long sourceSize = m_pStreamingResource->m_fileSize;
+
+
+			start = TTimerManager::GetClocks();
+			Decompress360File(m_pCompressionBuffer, m_pDecompressionBuffer, sourceSize, &dwUnCompFileSize, &g_StreamDecompressionContext);
+			nAssetDecTime = TTimerManager::GetClocksDeltaAndConvertMs(start);
+
+			start = TTimerManager::GetClocks();
+
+
+			const TStdFileHandle* hMemoryFile = StdFile::MemoryFileOpen(ReadAccess, m_pDecompressionBuffer, dwUnCompFileSize);
+			int size = StdFile::Length(hMemoryFile);
+			TArchiveReadFile UnCompressedTexture(hMemoryFile, false);
+
+
+			if (TResourceManager::QueryAssetEndianSwap(RESOURCETYPE_TEXTURE))
+				UnCompressedTexture.SetRequiresEndianSwap(true);
+
+
+			int pos = UnCompressedTexture.Pos();
+			m_pStreamingResource->m_pStreamedData = m_LoadCallback[RESOURCETYPE_TEXTURE](UnCompressedTexture, size, streamingResourceFilename, NULL);
+
+
+
+			StdFile::MemoryFileClose(hMemoryFile);
+			nAssetSerTime = TTimerManager::GetClocksDeltaAndConvertMs(start);
+		}
+		else if (nFileSize < DECOMPRESSION_BUFFER_SIZE)
+		{
+			const unsigned int blockSize = 64 * 1024;
+			unsigned __int64 start = TTimerManager::GetClocks();
+			unsigned int offset = 0;
+			unsigned int remaining = nFileSize;
+			while (remaining > blockSize)
+			{
+				archiveRead.Serialize(m_pDecompressionBuffer + offset, blockSize);
+				remaining -= blockSize;
+				offset += blockSize;
+			}
+			if (remaining)
+				archiveRead.Serialize(m_pDecompressionBuffer + offset, remaining);
+
+			nAssetDiscReadTime = TTimerManager::GetClocksDeltaAndConvertMs(start);
+			start = TTimerManager::GetClocks();
+			const TStdFileHandle* hMemFile = StdFile::MemoryFileOpen(ReadAccess, m_pDecompressionBuffer, nFileSize);
+			TArchiveReadFile memArchiveRead(hMemFile, false);
+			memArchiveRead.SetRequiresEndianSwap(archiveRead.GetRequiresEndianSwap());
+
+			m_pStreamingResource->m_pStreamedData = m_LoadCallback[m_pStreamingResource->m_type](memArchiveRead, nFileSize, streamingResourceFilename, NULL);
+			StdFile::MemoryFileClose(hMemFile);
+			nAssetSerTime = TTimerManager::GetClocksDeltaAndConvertMs(start);
+		}
+		else
+#endif
 		{
 			int pos = archiveRead.Pos();
 			m_pStreamingResource->m_pStreamedData = m_LoadCallback[m_pStreamingResource->m_type](archiveRead, nFileSize, streamingResourceFilename, NULL);
@@ -2945,10 +3026,12 @@ void TStreamManager::ProcessStreamingStateResourceSerialize(TStreamManager::Stre
 		if (m_bPackModeEnabled)
 			StdFile::SetFileCompressionType(m_AsyncFile, (ECompressionMethod)0);
 
+#ifndef _XBOX
 		float elapsed = TTimerManager::GetClocksDeltaAndConvertMs(m_performance.timeMark) / 1000.0;
 		m_performance.timeMark = TTimerManager::GetClocks();
 		if (!m_bEmulateStreaming)
 			m_performance.loadTime += elapsed;
+#endif
 	}
 
 	if (!m_bPackModeEnabled)
@@ -2987,89 +3070,6 @@ void TStreamManager::ProcessStreamingStateResourceSerialize(TStreamManager::Stre
 
 	Mem_PopCategory("StreamingMisc");
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
@@ -4270,13 +4270,15 @@ void TStreamManager::ForceShutDownImmediate() // FUNCTION: SHH 0x10f2f440
 	m_ShutDownState = SD_Complete;
 }
 
-bool TStreamManager::StateIsStreamThreadManaged(TStreamManager::eStreamingResourceState eState) // FUNCTION: SHH 0x10f2a490 // STUB: SHH360 0x82a24ed8
+bool TStreamManager::StateIsStreamThreadManaged(TStreamManager::eStreamingResourceState eState) // FUNCTION: SHH 0x10f2a490 // FUNCTION: SHH360 0x82a24ed8
 {
 	switch (eState)
 	{
 	case StreamingStateIdle:
 	case StreamingStateDeactivateGroup:
+#ifndef _XBOX
 	case StreamingStateWait:
+#endif
 	case StreamingStateResetGroup:
 	case StreamingStateActivateGroup:
 		return false;
@@ -4284,8 +4286,6 @@ bool TStreamManager::StateIsStreamThreadManaged(TStreamManager::eStreamingResour
 		return true;
 	}
 }
-
-
 
 
 

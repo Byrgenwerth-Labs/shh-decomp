@@ -50,7 +50,10 @@ namespace StdFile
 	int Seek(const TStdFileHandle* fileHandle, EStdFileSeekMode SeekPos, int offset);
 	void Init(const char* pRoot);
 	void ShutDown();
-	int SetPackMode(const TStdFileHandle* fileHandle, bool bEnable); int SetStreamedMode(const TStdFileHandle* fileHandle, bool bEnable);
+	int SetPackMode(const TStdFileHandle* fileHandle, bool bEnable);
+#ifndef _XBOX
+	int SetStreamedMode(const TStdFileHandle* fileHandle, bool bEnable);
+#endif
 	void AsyncClose(const TStdFileHandle* fileHandle, void (*callback)(StdFileCallbackResults&, void*), unsigned int priority, void* pCallbackData);
 	bool AsyncIsBusy(const TStdFileHandle* fileHandle);
 	const char* GetFilePath(const TStdFileHandle* fileHandle);
@@ -136,20 +139,17 @@ struct TArchiveMark
 
 
 
-
-
-
-
-
-
-
 struct TArchiveReadFile : public TArchive
 {
 	TArchiveReadFile(const TStdFileHandle* const& fileHandle, bool bReset);
 	virtual ~TArchiveReadFile();
 	virtual bool IsReading();
 	virtual void SetRequiresEndianSwap(bool requiresSwap) { m_requiresEndianSwap = requiresSwap; } // FUNCTION: SHH 0x100aafb0 // FUNCTION: SHH360 0x823d7b38
+#ifdef _XBOX
+	virtual bool GetRequiresEndianSwap() const { return m_requiresEndianSwap; } // FUNCTION: SHH360 0x827d2d08
+#else
 	virtual bool GetRequiresEndianSwap() const;
+#endif
 	virtual TArchive& operator<<(bool& v);
 	virtual TArchive& operator<<(int& v);
 	virtual TArchive& operator<<(unsigned int& v);

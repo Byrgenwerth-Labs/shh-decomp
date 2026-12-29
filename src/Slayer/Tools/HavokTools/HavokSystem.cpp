@@ -358,7 +358,7 @@ unsigned int GetTotalMemInUse() // FUNCTION: SHH 0x108b5930 // FUNCTION: SHH360 
 
 
 
-void GetFixedMemoryStats(TPhysicsMemoryStats& memStats, bool bLog) // FUNCTION: SHH 0x108b5980 // STUB: SHH360 0x827b5d90
+void GetFixedMemoryStats(TPhysicsMemoryStats& memStats, bool bLog) // FUNCTION: SHH 0x108b5980 // FUNCTION: SHH360 0x827b5d90
 {
 	if (g_pHavokMemoryManager)
 	{
@@ -372,12 +372,12 @@ void GetFixedMemoryStats(TPhysicsMemoryStats& memStats, bool bLog) // FUNCTION: 
 		memStats.nFreeBytes = stats.m_totalAvailable;
 		memStats.nLargestBlockBytes = stats.m_largestBlock;
 		memStats.nFixedMemSizeBytes = g_nFinalPoolSizeMB * 1024 * 1024;
+#ifndef _XBOX
 		memStats.nFreeBytes = 0; // The PC path clears both availability statistics after logging them.
 		memStats.nLargestBlockBytes = 0;
+#endif
 	}
 }
-
-
 
 
 

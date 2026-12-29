@@ -1126,12 +1126,12 @@ bool TArchive::GetRequiresEndianSwap() const // FUNCTION: SHH 0x100a8080 // FUNC
 
 
 
-
-bool TArchiveReadFile::GetRequiresEndianSwap() const // FUNCTION: SHH 0x100aafc0 // FUNCTION: SHH360 0x827d2d08
+#ifndef _XBOX
+bool TArchiveReadFile::GetRequiresEndianSwap() const // FUNCTION: SHH 0x100aafc0
 {
 	return m_requiresEndianSwap;
 }
-
+#endif
 
 
 

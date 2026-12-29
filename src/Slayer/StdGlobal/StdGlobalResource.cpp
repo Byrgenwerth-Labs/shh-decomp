@@ -817,7 +817,7 @@ TResource_Base* TResourceManager::AddResource(const TIDString& filename, unsigne
 
 					ASSERTMSG(hFile, TErrorString("The asset tree claims file '%s' exists, but this isn't found on disk!  Make sure you've run assetscanner on your latest \\engine folder", fullPath.GetFilePath(KEEP_EXT)));
 					size = StdFile::Length(hFile);
-					flags |= hFile->unk153 ? RESOURCEFLAG_NO_DOWNRES : 0;
+					flags |= hFile->m_bIsCompressed ? RESOURCEFLAG_NO_DOWNRES : 0;
 					StdFile::Close(hFile);
 				}
 				else
@@ -1204,49 +1204,49 @@ TResource_Base* TResourceManager::PreCache(const TIDString& filename, unsigned i
 	return resource;
 }
 
+#ifdef _XBOX
+#include <xcompress.h>
 
+int Decompress360File(void* pSourceBuffer, void* pDestBuffer, unsigned long sourceSize, unsigned long* destSize, void* pCompressionContext) // FUNCTION: SHH360 0x82a17df8
+{
+	XMEMDECOMPRESSION_CONTEXT DecompressionContext;
+	XMEMDECOMPRESSION_CONTEXT* pContext;
+	int destroyContext = 0;
 
+	if (!pCompressionContext)
+	{
+		DecompressionContext = NULL;
+		XMEMCODEC_PARAMETERS_LZX CodecParams;
+		CodecParams.Flags = 0;
+		CodecParams.WindowSize = 256 * 1024;
+		CodecParams.CompressionPartitionSize = 512 * 1024;
 
+		if (FAILED(XMemCreateDecompressionContext(XMEMCODEC_LZX, &CodecParams, 0, &DecompressionContext)))
+			return 0;
+		pContext = &DecompressionContext;
+		destroyContext = 1;
+	}
+	else
+		pContext = static_cast<XMEMDECOMPRESSION_CONTEXT*>(pCompressionContext);
+	if (!pDestBuffer)
+	{
+		if (destroyContext)
+			XMemDestroyDecompressionContext(*pContext);
+		return 0;
+	}
 
+	if (FAILED(XMemDecompress(*pContext, pDestBuffer, destSize, pSourceBuffer, sourceSize)))
+	{
+		if (destroyContext)
+			XMemDestroyDecompressionContext(*pContext);
+		return 0;
+	}
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+	if (destroyContext)
+		XMemDestroyDecompressionContext(*pContext);
+	return 1;
+}
+#endif
 
 
 
@@ -3633,7 +3633,7 @@ void TResourceManager::HandlePakCreation() // FUNCTION: SHH 0x10f1a810
 				if (QueryPath(pRes->m_filename.ToCharPtr(), pRes->m_type, fnFullPath))
 				{
 					const TStdFileHandle* hFile = StdFile::Open(ReadAccess, fnFullPath.GetFullFilePath(), false);
-					pRes->m_flags |= hFile->unk153 ? RESOURCEFLAG_NO_DOWNRES : 0;
+					pRes->m_flags |= hFile->m_bIsCompressed ? RESOURCEFLAG_NO_DOWNRES : 0;
 					StdFile::Close(hFile);
 					pRes->m_origSize = (float)StdFile::Length(fnFullPath.GetFullFilePath());
 				}

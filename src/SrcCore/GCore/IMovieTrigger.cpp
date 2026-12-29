@@ -294,13 +294,17 @@ bool IMovieTrigger::IsMoviePlaying() const // FUNCTION: SHH 0x10375dd0 // FUNCTI
 	return false;
 }
 
-bool IMovieTrigger::IsMovieFinished() const // FUNCTION: SHH 0x10375e10 // STUB: SHH360 0x8241a560
+bool IMovieTrigger::IsMovieFinished() const // FUNCTION: SHH 0x10375e10 // FUNCTION: SHH360 0x8241a560
 {
 	if (!IsMovieLoaded())
 		return true;
 	if (m_bLooping == true)
 		return false;
+#ifdef _XBOX
+	if (m_lastFrame == m_pMovieInterface->GetCurrentFrameNumber())
+#else
 	if (m_lastFrame == (int)m_pMovieInterface->GetCurrentFrameNumber())
+#endif
 		return true;
 	if (m_pMovieInterface->GetNumFrames() == m_pMovieInterface->GetCurrentFrameNumber())
 		return true;
@@ -340,10 +344,6 @@ void IMovieTrigger::UnTrigger() // FUNCTION: SHH 0x103748e0 // FUNCTION: SHH360 
 		SetManagerFlags(managerFlags & ~MANAGERFLAG_UNK8);
 	}
 }
-
-
-
-
 
 
 

@@ -4081,9 +4081,9 @@ bool TGame::InitGameInstance() // FUNCTION: SHH 0x101cc970 // STUB: SHH360 0x822
 	m_pNetworkManager = TGCoreInterface::GetGCoreInterface()->CreateNetworkManager();
 	m_pDialogueEngine = new TDialogueEngine();
 	m_pManager_Map = new TGameMapManager();
-
+#ifndef _XBOX
 	SlayerFileSystem().m_platformDataFactory.Initialize();
-
+#endif
 	ASSERT(m_pNetworkManager);
 	ASSERT(m_pDialogueEngine);
 
@@ -4531,12 +4531,16 @@ bool TGame::DoMapLoad(const char* szMapName, TString* pOutputMessage, bool bLog)
 		TIDString::OnMapUnload();
 		TTimerManager::OnMapUnload();
 		physics::OnMapUnload();
+#ifdef _XBOX
+		SlayerFileSystem().m_platformDataFactory.Clean();
+#else
 		SlayerFileSystem().m_pDiscAccessThreadResumeWork->Reset();
 		while (SlayerFileSystem().IsDoingAsyncWork())
 			Threading_Sleep(0.0f, false);
 		FileSystemDiscAccess().OnMapUnload();
 		SlayerFileSystem().m_platformDataFactory.OnMapUnload();
 		SlayerFileSystem().m_pDiscAccessThreadResumeWork->Set();
+#endif
 		ResetLevelHeap();
 		TTimerManager::OnHeapReset();
 		TCriticalSection::StdCriticalSection(STD_CRITSEC_HEAPSWITCH_AUDIO).Exit();
@@ -4565,10 +4569,6 @@ bool TGame::DoMapLoad(const char* szMapName, TString* pOutputMessage, bool bLog)
 		}
 		else
 		{
-
-
-
-
 
 
 

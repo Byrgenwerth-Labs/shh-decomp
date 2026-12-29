@@ -206,14 +206,16 @@ bool TAIActionApproachEnemy::ValidateContextPreconditions(TAI* pAI, TAIWorldStat
 
 
 
-bool TAIActionApproachEnemy::TargetInMeleeRange(TAI* pAI) // FUNCTION: SHH 0x10676370 // STUB: SHH360 0x82627768
+bool TAIActionApproachEnemy::TargetInMeleeRange(TAI* pAI) // FUNCTION: SHH 0x10676370 // FUNCTION: SHH360 0x82627768
 {
 
 	float fRange = pAI->GetCharacter()->GetPrimaryBoundRadius() * 2.0f;
 
-
-
+#ifdef _XBOX
+	if (pAI->GetBrain()->Get_TargetIsWalkable())
+#else
 	if (pAI->GetBrain()->Get_TargetVisibleFromEye())
+#endif
 	{
 		ICharacter* pTarget = TAITools::FastCharacterCast(pAI->GetBrain()->Get_TargetObject());
 		if (pTarget)
@@ -227,8 +229,6 @@ bool TAIActionApproachEnemy::TargetInMeleeRange(TAI* pAI) // FUNCTION: SHH 0x106
 
 	return true;
 }
-
-
 
 
 

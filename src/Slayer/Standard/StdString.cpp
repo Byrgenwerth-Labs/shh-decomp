@@ -656,23 +656,23 @@ void TString::GetDelimited(TArray<TString>& dList, char delimiter, bool keepEmpt
 	delete[] pTemp;
 }
 
-void TString::GetMultiDelimited(TArray<TString>& dList, int nDelimiters, char* delimiters, bool keepEmptyStrings) const // FUNCTION: SHH 0x1009e2c0 // STUB: SHH360 0x82c03660
+void TString::GetMultiDelimited(TArray<TString>& dList, int nDelimiters, char* delimiters, bool keepEmptyStrings) const // FUNCTION: SHH 0x1009e2c0 // FUNCTION: SHH360 0x82c03660
 {
 	char* pTemp = new char[Length() + 1];
 	const char* pSrc = GetBufPtr();
+#ifdef _XBOX
+	bool bInValue = false;
+	int bInQuote = 0, n = 0;
+#else
 	int n = 0;
 	bool bInValue = false;
 	int bInQuote = 0;
+#endif
 	char ch;
-
 	do
 	{
 		ch = *pSrc++;
-
-
-
 		if (ch == '"')
-
 			bInQuote = (bInQuote - 1) & 1;
 
 		bool bIsDelimiter = false;

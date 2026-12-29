@@ -79,7 +79,7 @@ TFileDiscAccess& FileSystemDiscAccess() // FUNCTION: SHH 0x100acf70 // STUB: SHH
 	ASSERTMSG(sg_pDFA != NULL, "Forgot to call FileSystemDiscAccessInit!");
 	return *sg_pDFA;
 }
-TDiscAccessThread::TDiscAccessThread() // FUNCTION: SHH 0x100ad010 // STUB: SHH360 0x82c0cb28
+TDiscAccessThread::TDiscAccessThread() // FUNCTION: SHH 0x100ad010 // FUNCTION: SHH360 0x82c0cb28
 {
 	m_events[0] = SlayerFileSystem().m_pWorkEvent;
 	m_events[1] = SlayerFileSystem().m_pTerminateEvent;
@@ -91,16 +91,20 @@ void TFileSystem::DoAsyncWork() // FUNCTION: SHH 0x100ad060 // STUB: SHH360 0x82
 {
 	do
 	{
+#ifndef _XBOX
 		SlayerFileSystem().SetDoingAsyncWork(true);
+#endif
 		FileSystemDiscAccess().ParseRequestTable();
 		if (!FileSystemDiscAccess().HaveRegisteredProcess())
 			FileSystemDiscAccess().RegisterNextOp();
 		FileSystemDiscAccess().UpdateCurrentProcess();
 		FileSystemDiscAccess().UpdateLifetimes();
 		SlayerFileSystem().m_stateTable.CleanDanglingStates();
+#ifndef _XBOX
 		SlayerFileSystem().SetDoingAsyncWork(false);
 		if (FileSystemDiscAccess().IsResetting())
 			break;
+#endif
 		SlayerFileSystem().m_pDiscAccessThreadResumeWork->WaitDone();
 		Threading_Sleep(0.03f, true);
 	} while (!gEventSleepFlags[0] || !gEventSleepFlags[1]);
@@ -111,14 +115,10 @@ void TFileSystem::DoAsyncWork() // FUNCTION: SHH 0x100ad060 // STUB: SHH360 0x82
 
 
 
-
-
-
-
 }
 
 
-void TDiscAccessThread::Shutdown() // FUNCTION: SHH 0x100ad140 // STUB: SHH360 0x82c0cb90
+void TDiscAccessThread::Shutdown() // FUNCTION: SHH 0x100ad140 // FUNCTION: SHH360 0x82c0cb90
 {
 	m_shutdownThread = true;
 	SlayerFileSystem().m_pWorkEvent->Set();
@@ -129,7 +129,7 @@ void TDiscAccessThread::Shutdown() // FUNCTION: SHH 0x100ad140 // STUB: SHH360 0
 
 
 
-unsigned long TDiscAccessThread::AsyncDiscAccessThread(void* pData) // FUNCTION: SHH 0x100ad160 // STUB: SHH360 0x82c0e4d8
+unsigned long TDiscAccessThread::AsyncDiscAccessThread(void* pData) // FUNCTION: SHH 0x100ad160 // FUNCTION: SHH360 0x82c0e4d8
 {
 
 
@@ -172,15 +172,15 @@ unsigned long TDiscAccessThread::AsyncDiscAccessThread(void* pData) // FUNCTION:
 
 
 
-TFileDiscAccess::TFileDiscAccess() // FUNCTION: SHH 0x100ad1e0 // STUB: SHH360 0x82c0cbc8
+TFileDiscAccess::TFileDiscAccess() // FUNCTION: SHH 0x100ad1e0 // FUNCTION: SHH360 0x82c0cbc8
 {
 
 	m_pThread = new TDiscAccessThread;
 	m_sortedRequestTable.Init();
+#ifndef _XBOX
 	m_bResetting = false;
+#endif
 }
-
-
 
 TFileDiscAccess::~TFileDiscAccess() // FUNCTION: SHH 0x100ad290 // FUNCTION: SHH360 0x82c0cc40
 {
@@ -195,7 +195,7 @@ TFileDiscAccess::~TFileDiscAccess() // FUNCTION: SHH 0x100ad290 // FUNCTION: SHH
 
 
 
-
+#ifndef _XBOX
 void TFileDiscAccess::OnMapUnload() // FUNCTION: SHH 0x100ad310
 {
 	SlayerFileSystem().m_pDiscAccessThreadResumeWork->Reset();
@@ -213,7 +213,7 @@ void TFileDiscAccess::OnMapUnload() // FUNCTION: SHH 0x100ad310
 	SlayerFileSystem().m_platformDataFactory.Clean();
 	m_bResetting = false;
 }
-
+#endif
 unsigned long (*TFileDiscAccess::GetThreadProc())(void*) // FUNCTION: SHH 0x100ad3d0 // FUNCTION: SHH360 0x82c0e560
 {
 	return TDiscAccessThread::AsyncDiscAccessThread;

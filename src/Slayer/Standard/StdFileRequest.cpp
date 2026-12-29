@@ -118,7 +118,7 @@ TFileRequest& TFileRequest::operator=(const TFileRequest& src) // FUNCTION: SHH 
 
 
 
-TFileRequestTable::TFileRequestTable() // FUNCTION: SHH 0x100b9a60 // STUB: SHH360 0x82c13098
+TFileRequestTable::TFileRequestTable() // FUNCTION: SHH 0x100b9a60 // FUNCTION: SHH360 0x82c13098
 {
 
 	for (int i = 0; i < MAX_REQUESTS; i++)
@@ -126,14 +126,14 @@ TFileRequestTable::TFileRequestTable() // FUNCTION: SHH 0x100b9a60 // STUB: SHH3
 
 	m_pEntries = 0;
 	m_pLastEntry = 0;
+#ifdef _XBOX
+	m_referenceIdxCounter = 0;
+	m_requestIdxCounter = 0;
+#else
 	m_referenceIdxCounter = 1;
 	m_requestIdxCounter = 1;
+#endif
 	m_pMutex = 0;
-
-
-
-
-
 }
 
 
@@ -250,7 +250,7 @@ TFileRequest* TFileRequestTable::FindFreeEntry() // FUNCTION: SHH 0x100b9d50 // 
 
 
 
-void TFileRequestTable::Insert(TFileRequest* pNewRequest, bool insertSorted) // FUNCTION: SHH 0x100b9df0 // STUB: SHH360 0x82c12780
+void TFileRequestTable::Insert(TFileRequest* pNewRequest, bool insertSorted) // FUNCTION: SHH 0x100b9df0 // FUNCTION: SHH360 0x82c12780
 {
 	if (insertSorted)
 	{

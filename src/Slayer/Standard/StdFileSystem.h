@@ -20,8 +20,10 @@ struct TFileSystem
 	const char* GetRoot() const { return m_root; }
 	void ConstructFullFilename(char* pBuffer, const char* pName, bool bHDD);
 	void DoAsyncWork();
+#ifndef _XBOX
 	inline void SetDoingAsyncWork(bool doingWork) { m_bDoingAsyncWork = doingWork; }
 	inline const bool& IsDoingAsyncWork() const { return m_bDoingAsyncWork; }
+#endif
 
 	char m_root[MAX_ROOT_LENGTH];
 	TFileHandleMgr m_fileHandleMgr;
@@ -31,7 +33,9 @@ struct TFileSystem
 	TSynchronizationEvent* m_pWorkEvent;
 	TSynchronizationEvent* m_pTerminateEvent;
 	TSynchronizationEvent* m_pDiscAccessThreadResumeWork;
+#ifndef _XBOX
 	bool m_bDoingAsyncWork; // Name inferred from DoAsyncWork.
+#endif
 };
 
 TFileSystem& SlayerFileSystem();

@@ -29,10 +29,9 @@ void LogInput(TArray<int>& dHullVecIndex, const TArray<TVector>& dVector, const 
 }
 
 
-void Geom_ConvexHull(TArray<int>& dHullVecIndex, const TArray<TVector>& dVector, const TPlane& plane, float EPS) // FUNCTION: SHH 0x10c93030 // STUB: SHH360 0x827c7c48
+void Geom_ConvexHull(TArray<int>& dHullVecIndex, const TArray<TVector>& dVector, const TPlane& plane, float EPS) // FUNCTION: SHH 0x10c93030 // STUB: SHH360 0x827c7c48 // Xbox spills and temporary strings use different stack slots.
 {
 	ASSERT(dVector.Length()>= 3);
-
 	dHullVecIndex.Clear();
 	int i;
 	TVector castDir, previous;
@@ -40,18 +39,19 @@ void Geom_ConvexHull(TArray<int>& dHullVecIndex, const TArray<TVector>& dVector,
 	float nx = plane.n.x;
 	float ny = plane.n.y;
 	float nz = plane.n.z;
+#ifdef _XBOX
+	if (nx < 0.0f) nx = -nx;
+	if (ny < 0.0f) ny = -ny;
+	if (nz < 0.0f) nz = -nz;
+#else
 	if (plane.n.x < 0.0f) nx = -plane.n.x;
 	if (plane.n.y < 0.0f) ny = -plane.n.y;
 	if (plane.n.z < 0.0f) nz = -plane.n.z;
-
-
-
-
+#endif
 	float minValue = 1.0e38f;
 	{
 		int minIdx = -1;
 		const TVector* pVertex;
-
 		if (nx > ny && nx > nz)
 		{
 			for (i = 0, pVertex = dVector.Data(); i < dVector.Length(); ++i, ++pVertex)
@@ -106,12 +106,16 @@ void Geom_ConvexHull(TArray<int>& dHullVecIndex, const TArray<TVector>& dVector,
 		if (j == i)
 			dSearch.Add(i);
 	}
-
 	bool started = false;
 	for (;;)
 	{
+#ifdef _XBOX
+		float bestDot = -2.0f;
+		int maxIdx = -1;
+#else
 		int maxIdx = -1;
 		float bestDot = -2.0f;
+#endif
 		float bestDistance = 0.0f;
 		TVector maxDelt;
 		int cond = 0;
@@ -121,9 +125,6 @@ void Geom_ConvexHull(TArray<int>& dHullVecIndex, const TArray<TVector>& dVector,
 			float length = delt.Normalize();
 			if (length == 0.0f) { cond = 1; continue; }
 			float dot = (castDir ^ delt);
-
-
-
 			bool bReplace = false;
 			if (dot > (bestDot - EPS) && dot < (bestDot + EPS))
 			{
@@ -146,7 +147,6 @@ void Geom_ConvexHull(TArray<int>& dHullVecIndex, const TArray<TVector>& dVector,
 				bestDistance = length;
 			}
 		}
-
 		if (maxIdx == -1)
 		{
 			LogInput(dHullVecIndex, dVector, plane, EPS);
@@ -172,7 +172,11 @@ void Geom_ConvexHull(TArray<int>& dHullVecIndex, const TArray<TVector>& dVector,
 	if (dHullVecIndex.Length() >= 3)
 	{
 		testPlane.Compute(dVector[dHullVecIndex[0]], dVector[dHullVecIndex[1]], dVector[dHullVecIndex[2]], 0.0f);
+#ifdef _XBOX
+		if ((TVector(plane.n) ^ TVector(testPlane.n)) < 0.0f)
+#else
 		if ((TVector(testPlane.n) ^ TVector(plane.n)) < 0.0f)
+#endif
 		{
 			int half = dHullVecIndex.Length() >> 1;
 			for (int j = 0; j < half; ++j)
@@ -183,11 +187,7 @@ void Geom_ConvexHull(TArray<int>& dHullVecIndex, const TArray<TVector>& dVector,
 			}
 		}
 	}
-
-
-
 }
-
 
 
 

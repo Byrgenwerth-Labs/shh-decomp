@@ -31,8 +31,10 @@ struct TStdFileHandle
 	int m_totalBytesSerialized;
 	bool m_bInUse;
 	bool m_bIsPakFile;
+#ifndef _XBOX
+	bool m_bIsStreamed;
+#endif
 	bool m_bIsCompressed;
-	bool unk153;
 	unsigned char* m_pCompressedData;
 	int m_uncompressedFileReadPos;
 	int m_numCompressedBlocks;

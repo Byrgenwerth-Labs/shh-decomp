@@ -195,7 +195,7 @@ int g_numBodies;
 
 
 
-physics::TRigidBody::TRigidBody(IObject* owner, const physics::TRigidBodyProps& props, hkpRigidBody* rb) // FUNCTION: SHH 0x10f9aec0 // STUB: SHH360 0x829c7bd0
+physics::TRigidBody::TRigidBody(IObject* owner, const physics::TRigidBodyProps& props, hkpRigidBody* rb) // FUNCTION: SHH 0x10f9aec0 // FUNCTION: SHH360 0x829c7bd0
 	: TCollisionRep(owner), m_keyframeTarget(true), m_keyframeDirty(false), m_linkedObject(0), m_meshRefIndex(0), m_props(props), m_identityTransform(false), m_ToSlayerTransform(true), m_InitialOffset(true), m_rigidBody(0), m_shape(0)
 {
 	m_PreStepNode.SetEntityNodeData(this);
@@ -224,19 +224,19 @@ physics::TRigidBody::TRigidBody(IObject* owner, const physics::TRigidBodyProps& 
 		m_rigidBody->setPositionAndRotation(ToHavokVector(RigidBodyWorld.rl), ToHavokRotation(RigidBodyWorld));
 	}
 	UpdateProps(m_props);
+#ifdef _XBOX
+	if (!m_rigidBody->isFixedOrKeyframed())
+	{
+		m_props.m_motionType = TRigidBodyProps::Dynamic;
+		m_rigidBody->m_collidable.setAllowedPenetrationDepth(0.05f);
+	}
+#else
 	if (m_props.m_motionType == TRigidBodyProps::Dynamic && !m_rigidBody->isFixedOrKeyframed())
 		m_rigidBody->m_collidable.setAllowedPenetrationDepth(0.05f);
+#endif
 	SetMotionType(m_props.m_motionType);
 	ClearAllocationMark();
 }
-
-
-
-
-
-
-
-
 
 
 
