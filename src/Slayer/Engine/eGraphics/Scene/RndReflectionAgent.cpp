@@ -684,7 +684,7 @@ void TRndReflectionAgent::CleanupData(TRndCameraCache* pCameraCache, TRndReflect
 
 
 
-void TRndReflectionAgent::Execute() // FUNCTION: SHH 0x11126520 // STUB: SHH360 0x82946070
+void TRndReflectionAgent::Execute() // FUNCTION: SHH 0x11126520 // STUB: SHH360 0x82946070 // Depth and stencil mask AND operands are reversed.
 {
 	for (unsigned int i = 0; i < MAX_REFLECTION_TEXTURES; ++i)
 	{
@@ -695,20 +695,24 @@ void TRndReflectionAgent::Execute() // FUNCTION: SHH 0x11126520 // STUB: SHH360 
 			TRndCameraState::BeginContext(0, false);
 
 			TRndCameraState::SetWorldMtx(0);
+#ifdef _XBOX
+			TRndCameraState::SetCameraMtx(TMatrix4::IDENTITY, TMatrix4::IDENTITY);
+#else
 			TRndCameraState::SetCameraMtx(TMatrix4::IDENTITY);
+#endif
 			TRndCameraState::SetProjectionMtx(TMatrix4x4::IDENTITY);
 
 			TRndDriver::AlphaTestEnable_Set(0);
 			TRndDriver::BlendEnable_Set(0);
-			TRndDriver::DepthFunc_Set(8);
-			TRndDriver::CullMode_Set(1);
+			TRndDriver::DepthFunc_Set(D3DCMP_ALWAYS);
+			TRndDriver::CullMode_Set(D3DCULL_NONE);
 			TRndDriver::DepthTest_Set(0, 0);
 
-			TRndDriver::SetSamplerState(0, (TRndSamplerState)0x10, 3);
-			TRndDriver::SetSamplerState(0, (TRndSamplerState)0x21, 3);
-			TRndDriver::SetSamplerState(0, (TRndSamplerState)0x54, 2);
-			TRndDriver::SetSamplerState(0, (TRndSamplerState)0x65, 2);
-			TRndDriver::SetSamplerState(0, (TRndSamplerState)0x76, 0);
+			TRndDriver::SetSamplerState(0, RND_SMP_ADDRESSU, D3DTADDRESS_CLAMP);
+			TRndDriver::SetSamplerState(0, RND_SMP_ADDRESSV, D3DTADDRESS_CLAMP);
+			TRndDriver::SetSamplerState(0, RND_SMP_MAGFILTER, D3DTEXF_LINEAR);
+			TRndDriver::SetSamplerState(0, RND_SMP_MINFILTER, D3DTEXF_LINEAR);
+			TRndDriver::SetSamplerState(0, RND_SMP_MIPFILTER, D3DTEXF_NONE);
 
 			TRndDriver::SetPixelShader(gpPShaderBlur);
 
@@ -754,10 +758,6 @@ void TRndReflectionAgent::Execute() // FUNCTION: SHH 0x11126520 // STUB: SHH360 
 		}
 	}
 }
-
-
-
-
 
 
 

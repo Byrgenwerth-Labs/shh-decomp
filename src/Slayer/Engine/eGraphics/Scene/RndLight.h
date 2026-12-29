@@ -262,7 +262,7 @@ public:
 	bool AddToRenderList(unsigned int groupBitVector);
 	void AddToRenderable(TRndRenderable* pRenderable);
 	void RemoveFromRenderable(TRndRenderable* pRenderable);
-	void SetActive(bool active);
+	void SetActive(bool active) { m_bEnabled[RndThreadIndex()] = active; }
 	bool IsActive() const { return m_bEnabled[RndThreadIndex()]; } bool IsRealTime() const { unsigned int flags = m_flags; if (m_flags & RND_LIGHT_FLAG_LIGHTMAPPED) flags &= ~RND_LIGHT_FLAG_AFFECTSSTATIC; if (flags & (RND_LIGHT_FLAG_AFFECTSSTATIC | RND_LIGHT_FLAG_AFFECTSCHARACTERS | RND_LIGHT_FLAG_AFFECTSPROPS | RND_LIGHT_FLAG_SUNLIGHT | RND_LIGHT_FLAG_AFFECTS_PARTICLES)) return true; return false; }
 	void SetColor(const TRGB& col) { m_color[RndThreadIndex()] = TRndColorConvert(col); } // rndlight.h:213
 	const TRndColor& GetColor() const { return m_color[RndThreadIndex()]; }
@@ -274,10 +274,6 @@ public:
 	virtual void MarkForDeletion() {}
 	virtual TRndLightTechnique GetTechnique() = 0;
 };
-inline void TRndLight::SetActive(bool active)
-{
-	m_bEnabled[RndThreadIndex()] = active;
-}
 struct TRndVertexLight : public TRndLight, public TRndCameraBase
 {
 protected:
@@ -303,9 +299,14 @@ public:
 	float GetRange() { return GetFarClip(); } float GetOuter() { return GetFOV(); } float GetInner() { return m_innerAngle; }
 	virtual TRndLightTechnique GetTechnique() { return RND_LIGHT_TECHNIQUE_PERVERTEX; } // FUNCTION: SHH 0x110ed290 // FUNCTION: SHH360 0x829133c0
 };
+
 struct TRndPixelLight : public TRndLight, public TRndCameraBase
 {
+#ifdef _XBOX // The shader key assertion is at 306 on Xbox and 308 on PC.
 	unsigned int GetShaderLightKey() { ASSERT(m_shaderLightKey != 0xFFFFFFFF); return m_shaderLightKey; }
+#else
+	unsigned int GetShaderLightKey() { ASSERT(m_shaderLightKey != 0xFFFFFFFF); return m_shaderLightKey; }
+#endif
 protected:
 	TPlane m_clipPlanes[6];
 	virtual void Update();
@@ -344,7 +345,6 @@ public:
 	virtual void MarkForDeletion();
 	virtual TRndLightTechnique GetTechnique() { return RND_LIGHT_TECHNIQUE_PERPIXEL; } // FUNCTION: SHH 0x110ed500 // FUNCTION: SHH360 0x82915960
 };
-
 
 
 

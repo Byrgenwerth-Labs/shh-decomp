@@ -279,7 +279,7 @@ TRndTexture* TRndTextureProcedure_DynamicWater::GetPreviousSimulationTexture() /
 
 
 
-void TRndTextureProcedure_DynamicWater::UpdateSimTextures() // FUNCTION: SHH 0x1107a110 // STUB: SHH360 0x828927e0
+void TRndTextureProcedure_DynamicWater::UpdateSimTextures() // FUNCTION: SHH 0x1107a110 // FUNCTION: SHH360 0x828927e0
 {
 
 	TRndDynamicTexture* pRenderTarget = TRndDynamicTextureManager::AcquireTexture(m_waterSimTextureFormat);
@@ -293,38 +293,42 @@ void TRndTextureProcedure_DynamicWater::UpdateSimTextures() // FUNCTION: SHH 0x1
 		pRenderTarget->GetTexture()->SetDiscardFlag();
 
 
+#ifdef _XBOX
+		TRndCameraState::SetRenderTarget(pRenderTarget->GetTexture(), true);
+#else
 		TRndCameraState::SetRenderTarget(TRndFrameBuffer(pRenderTarget->GetTexture(), true), true);
+#endif
 
 
 		TRndDriver::SetTexture(0, m_pCurrentSimTexture->GetTexture());
-		TRndDriver::SetSamplerState(0, RND_SMP_ADDRESSU, 1);
-		TRndDriver::SetSamplerState(0, RND_SMP_ADDRESSV, 1);
-		TRndDriver::SetSamplerState(0, RND_SMP_MIPFILTER, 0);
-		TRndDriver::SetSamplerState(0, RND_SMP_MAGFILTER, 1);
-		TRndDriver::SetSamplerState(0, RND_SMP_MINFILTER, 1);
+		TRndDriver::SetSamplerState(0, RND_SMP_ADDRESSU, D3DTADDRESS_WRAP);
+		TRndDriver::SetSamplerState(0, RND_SMP_ADDRESSV, D3DTADDRESS_WRAP);
+		TRndDriver::SetSamplerState(0, RND_SMP_MIPFILTER, D3DTEXF_NONE);
+		TRndDriver::SetSamplerState(0, RND_SMP_MAGFILTER, D3DTEXF_POINT);
+		TRndDriver::SetSamplerState(0, RND_SMP_MINFILTER, D3DTEXF_POINT);
 
 
 		TRndDriver::SetTexture(1, m_pPreviousSimTexture->GetTexture());
-		TRndDriver::SetSamplerState(1, RND_SMP_ADDRESSU, 1);
-		TRndDriver::SetSamplerState(1, RND_SMP_ADDRESSV, 1);
-		TRndDriver::SetSamplerState(1, RND_SMP_MIPFILTER, 0);
-		TRndDriver::SetSamplerState(1, RND_SMP_MAGFILTER, 1);
-		TRndDriver::SetSamplerState(1, RND_SMP_MINFILTER, 1);
+		TRndDriver::SetSamplerState(1, RND_SMP_ADDRESSU, D3DTADDRESS_WRAP);
+		TRndDriver::SetSamplerState(1, RND_SMP_ADDRESSV, D3DTADDRESS_WRAP);
+		TRndDriver::SetSamplerState(1, RND_SMP_MIPFILTER, D3DTEXF_NONE);
+		TRndDriver::SetSamplerState(1, RND_SMP_MAGFILTER, D3DTEXF_POINT);
+		TRndDriver::SetSamplerState(1, RND_SMP_MINFILTER, D3DTEXF_POINT);
 
 
 		if (m_pDampeningTexture.IsPtrValid())
 			TRndDriver::SetTexture(2, m_pDampeningTexture.GetPtr());
-		TRndDriver::SetSamplerState(2, RND_SMP_ADDRESSU, 1);
-		TRndDriver::SetSamplerState(2, RND_SMP_ADDRESSV, 1);
-		TRndDriver::SetSamplerState(2, RND_SMP_MIPFILTER, 0);
-		TRndDriver::SetSamplerState(2, RND_SMP_MAGFILTER, 2);
-		TRndDriver::SetSamplerState(2, RND_SMP_MINFILTER, 2);
+		TRndDriver::SetSamplerState(2, RND_SMP_ADDRESSU, D3DTADDRESS_WRAP);
+		TRndDriver::SetSamplerState(2, RND_SMP_ADDRESSV, D3DTADDRESS_WRAP);
+		TRndDriver::SetSamplerState(2, RND_SMP_MIPFILTER, D3DTEXF_NONE);
+		TRndDriver::SetSamplerState(2, RND_SMP_MAGFILTER, D3DTEXF_LINEAR);
+		TRndDriver::SetSamplerState(2, RND_SMP_MINFILTER, D3DTEXF_LINEAR);
 
 
 		TRndDriver::BlendEnable_Set(false);
 		TRndDriver::AlphaTestEnable_Set(false);
-		TRndDriver::CullMode_Set(1);
-		TRndDriver::DepthFunc_Set(8);
+		TRndDriver::CullMode_Set(D3DCULL_NONE);
+		TRndDriver::DepthFunc_Set(D3DCMP_ALWAYS);
 
 
 		TRndDriver::SetPixelShader(gs_pUpdateWaterSimPixelShader);
@@ -332,8 +336,13 @@ void TRndTextureProcedure_DynamicWater::UpdateSimTextures() // FUNCTION: SHH 0x1
 
 		float invRenderTargetWidthHeight[2];
 
+#ifdef _XBOX
+		invRenderTargetWidthHeight[0] = 1.0f / (float)pRenderTarget->GetTexture()->Width();
+		invRenderTargetWidthHeight[1] = 1.0f / (float)pRenderTarget->GetTexture()->Height();
+#else
 		invRenderTargetWidthHeight[0] = 1.0 / (float)pRenderTarget->GetTexture()->Width();
 		invRenderTargetWidthHeight[1] = 1.0 / (float)pRenderTarget->GetTexture()->Height();
+#endif
 
 		TRndDriver::SetPixelShaderConstant(0x68, invRenderTargetWidthHeight, 0, 1, 1);
 
@@ -342,16 +351,26 @@ void TRndTextureProcedure_DynamicWater::UpdateSimTextures() // FUNCTION: SHH 0x1
 
 		float verletFriction[2];
 
+#ifdef _XBOX
+		verletFriction[0] = 2.0f - m_WaterFriction;
+		verletFriction[1] = 1.0f - m_WaterFriction;
+#else
 		verletFriction[0] = 2.0 - m_WaterFriction;
 		verletFriction[1] = 1.0 - m_WaterFriction;
+#endif
 
 		TRndDriver::SetPixelShaderConstant(0x69, verletFriction, 0, 1, 1);
 
 		float temp = m_GravityDampening;
 		TRndDriver::SetPixelShaderConstant(0x6a, &temp, 0, 1, 1);
 
+#ifdef _XBOX
+		temp = 1.0f - m_ReflectionDampening;
+		temp = (temp < 0.0f) ? 0.0f : ((temp > 1.0f) ? 1.0f : temp);
+#else
 		temp = 1.0 - m_ReflectionDampening;
 		temp = (temp < 0.0) ? 0.0f : ((temp > 1.0) ? 1.0f : temp);
+#endif
 		TRndDriver::SetPixelShaderConstant(0x6b, &temp, 0, 1, 1);
 
 		TRndDriver::SetPixelShaderConstant(0x6c, &m_WaveSpeed, 0, 1, 1);
@@ -411,17 +430,17 @@ void TRndTextureProcedure_DynamicWater::UpdateSimTextures() // FUNCTION: SHH 0x1
 
 
 
-void TRndTextureProcedure_DynamicWater::UpdateHeightmap() // FUNCTION: SHH 0x1107a720 // STUB: SHH360 0x82893db0
+void TRndTextureProcedure_DynamicWater::UpdateHeightmap() // FUNCTION: SHH 0x1107a720 // FUNCTION: SHH360 0x82893db0
 {
 	TRndCameraState::PushCurrent(0);
 	TRndCameraState::BeginContext(0, false);
 
 	TRndDriver::SetTexture(0, m_pCurrentSimTexture->GetTexture());
-	TRndDriver::SetSamplerState(0, RND_SMP_ADDRESSU, 3);
-	TRndDriver::SetSamplerState(0, RND_SMP_ADDRESSV, 3);
-	TRndDriver::SetSamplerState(0, RND_SMP_MIPFILTER, 0);
-	TRndDriver::SetSamplerState(0, RND_SMP_MAGFILTER, 1);
-	TRndDriver::SetSamplerState(0, RND_SMP_MINFILTER, 1);
+	TRndDriver::SetSamplerState(0, RND_SMP_ADDRESSU, D3DTADDRESS_CLAMP);
+	TRndDriver::SetSamplerState(0, RND_SMP_ADDRESSV, D3DTADDRESS_CLAMP);
+	TRndDriver::SetSamplerState(0, RND_SMP_MIPFILTER, D3DTEXF_NONE);
+	TRndDriver::SetSamplerState(0, RND_SMP_MAGFILTER, D3DTEXF_POINT);
+	TRndDriver::SetSamplerState(0, RND_SMP_MINFILTER, D3DTEXF_POINT);
 
 	m_pCurrentHeightmap->GetTexture()->SetDiscardFlag();
 	TRndCameraState::SetRenderTarget(m_pCurrentHeightmap->GetTexture(), true);
@@ -429,8 +448,8 @@ void TRndTextureProcedure_DynamicWater::UpdateHeightmap() // FUNCTION: SHH 0x110
 
 	TRndDriver::BlendEnable_Set(false);
 	TRndDriver::AlphaTestEnable_Set(false);
-	TRndDriver::CullMode_Set(1);
-	TRndDriver::DepthFunc_Set(8);
+	TRndDriver::CullMode_Set(D3DCULL_NONE);
+	TRndDriver::DepthFunc_Set(D3DCMP_ALWAYS);
 	TRndDriver::SetPixelShader(gs_pUpdateHeightmapPixelShader);
 	TRndDriver::SetPixelShaderConstant(0x6e, &m_VertexDisplacementScale, 0, 1, 1);
 	TRndDriver::DepthTest_Set(false, false);
@@ -440,25 +459,6 @@ void TRndTextureProcedure_DynamicWater::UpdateHeightmap() // FUNCTION: SHH 0x110
 	TRndCameraState::SetRenderTarget(NULL, true);
 	TRndCameraState::PopCurrent();
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 void TRndTextureProcedure_DynamicWater::PeturbWater(TRndTextureProcedure_DynamicWater::Splat& newSplat) // FUNCTION: SHH 0x1107a920 // STUB: SHH360 0x828915c0
 {
 	if (m_TimeStep <= 0.0)

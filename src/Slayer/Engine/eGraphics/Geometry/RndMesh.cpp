@@ -391,7 +391,7 @@ void TRndMeshStatic::SetupFlagsAndPatchClothMeshes() // FUNCTION: SHH 0x1104b0a0
 
 
 
-void TRndMeshStatic::LoadFromArchive(TArchive& archive, TResource<TRndMaterial>* ppParentModelMaterials, bool ignoreMaterials) // FUNCTION: SHH 0x1104b1b0 // STUB: SHH360 0x82869208
+void TRndMeshStatic::LoadFromArchive(TArchive& archive, TResource<TRndMaterial>* ppParentModelMaterials, bool ignoreMaterials) // FUNCTION: SHH 0x1104b1b0 // FUNCTION: SHH360 0x82869208
 {
 	unsigned int meshTag;
 	archive << meshTag;
@@ -657,103 +657,103 @@ void TRndMeshStatic::LoadFromArchive(TArchive& archive, TResource<TRndMaterial>*
 		SetAsStaticProp();
 	else
 		SetAsProp();
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+#ifdef _XBOX
+	MergeFlags();
+#endif
 	if (m_pParent)
 	{
 		TRndRenderable* pParent = const_cast<TRndStaticRenderable*>(m_pParent);
 		while (pParent)
 		{
+#ifdef _XBOX
+			pParent->MergeFlags();
+#endif
 			pParent = const_cast<TRndStaticRenderable*>(pParent->m_pParent);
 		}
 	}
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 

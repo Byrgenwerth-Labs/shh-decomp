@@ -293,7 +293,7 @@ protected:
 public:
 	// Name inferred from ClearSceneManagementFlags.
 	const TRndSMData& GetSceneManagementFlags() const { return m_smFlags; }
-	void GetBoundSphere(TBoundSphere& bound) const { bound = m_boundSphere[RndThreadIndex()]; }
+	RND_FORCEINLINE void GetBoundSphere(TBoundSphere& bound) const { bound = m_boundSphere[RndThreadIndex()]; }
 	const TBoundSphere* GetBoundSphere() const { return &m_boundSphere[RndThreadIndex()]; }
 	void GetBoundBox(TBoundBox& bound) const { bound = m_boundBox[RndThreadIndex()]; }
 	RND_FORCEINLINE void SetBoundSphere(const TBoundSphere& bound) { const unsigned int threadIdx = RndThreadIndex(); m_boundSphere[threadIdx] = bound; m_stateFlags[threadIdx] += 0x400000; AddStateFlag(0x80, RndThreadIndex()); } // FUNCTION: SHH 0x10bf9780 // FUNCTION: SHH360 0x82827668
@@ -385,10 +385,14 @@ inline TRndDynamicRenderable::TRndDynamicRenderable() // FUNCTION: SHH 0x10fe918
 }
 
 // The pass is stored as one bit in the renderable's sort flags.
-inline ERndRenderPass TRndRenderable::GetRenderPassIndex() // FUNCTION: SHH 0x1113f450 // STUB: SHH360 0x829574a8
+RND_FORCEINLINE ERndRenderPass TRndRenderable::GetRenderPassIndex() // FUNCTION: SHH 0x1113f450 // FUNCTION: SHH360 0x829574a8
 {
 	enum { RENDER_PASS_MASK = 0x3c0, RENDER_PASS_SHIFT = 6 };
+#ifdef _XBOX
+	unsigned int passFlags = m_sortFlags[RndOutBufferIndex] & RENDER_PASS_MASK;
+#else
 	unsigned int passFlags = m_sortFlags[RndThreadIndex()] & RENDER_PASS_MASK;
+#endif
 	passFlags >>= RENDER_PASS_SHIFT;
 
 	unsigned int renderPass = 0;
@@ -625,10 +629,6 @@ struct TRndBoneData
 
 	void SetMatrix(unsigned int, TMatrix4&);
 };
-
-
-
-
 
 
 

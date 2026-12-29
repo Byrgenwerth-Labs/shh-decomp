@@ -271,7 +271,7 @@ void TRndDisplayManager::DeleteBlurredBackBufferBands() // FUNCTION: SHH 0x1114c
 
 
 
-void TRndDisplayManager::RenderPoissonBands(TRndTexture* pInitialSamplingTexture, TRndTexture** ppBandRenderTargets, unsigned int numBands) // FUNCTION: SHH 0x1114caf0 // STUB: SHH360 0x8296a5a0
+void TRndDisplayManager::RenderPoissonBands(TRndTexture* pInitialSamplingTexture, TRndTexture** ppBandRenderTargets, unsigned int numBands) // FUNCTION: SHH 0x1114caf0 // FUNCTION: SHH360 0x8296a5a0
 {
 	static const TVector2 poissonConstants[8] =
 	{
@@ -285,16 +285,17 @@ void TRndDisplayManager::RenderPoissonBands(TRndTexture* pInitialSamplingTexture
 		TVector2(0.574619f, 0.685879f)
 	};
 	TRndProfile::BeginGPUSample("RenderPoissonBands");
-
-
 	TRndCameraState::PushCurrent(NULL);
 	TRndCameraState::BeginContext(0, false);
 	{
 		static float s_shittyTest = 1.0f;
 		TRndCameraState::SetWorldMtx(NULL);
+#ifdef _XBOX
+		TRndCameraState::SetCameraMtx(TMatrix4::IDENTITY, TMatrix4::IDENTITY);
+#else
 		TRndCameraState::SetCameraMtx(TMatrix4::IDENTITY);
+#endif
 		TRndCameraState::SetProjectionMtx(TMatrix4x4::IDENTITY);
-
 
 		TRndDriver::AlphaTestEnable_Set(false);
 		TRndDriver::BlendEnable_Set(false);
@@ -307,7 +308,6 @@ void TRndDisplayManager::RenderPoissonBands(TRndTexture* pInitialSamplingTexture
 		TRndDriver::SetSamplerState(0, RND_SMP_MAGFILTER, D3DTEXF_LINEAR);
 		TRndDriver::SetSamplerState(0, RND_SMP_MINFILTER, D3DTEXF_LINEAR);
 		TRndDriver::SetSamplerState(0, RND_SMP_MIPFILTER, D3DTEXF_NONE);
-
 
 		TRndDriver::SetPixelShader(s_pBlurShader);
 

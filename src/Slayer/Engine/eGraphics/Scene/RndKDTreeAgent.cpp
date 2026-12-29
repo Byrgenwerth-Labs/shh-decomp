@@ -20,9 +20,9 @@ static inline bool IsDebugRenderModeSkipping(TRndCameraBase* pCamera, TRndDebugM
 {
 	return !pCamera->IsLight() && TRndDisplayManager::DebugRenderModeEnabled(mode);
 }
-
-
-
+#ifdef _XBOX
+#include "../Geometry/RndModel.hpp"
+#endif
 
 
 TRndKDTreeAgent::TRndKDTreeAgent() // FUNCTION: SHH 0x1110bf80 // FUNCTION: SHH360 0x8292db08
@@ -38,7 +38,7 @@ TRndKDTreeAgent::~TRndKDTreeAgent() // FUNCTION: SHH 0x1110bff0 // FUNCTION: SHH
 }
 
 
-void TRndKDTreeAgent::Execute() // FUNCTION: SHH 0x1110c010 // STUB: SHH360 0x8292dcb8
+void TRndKDTreeAgent::Execute() // FUNCTION: SHH 0x1110c010 // FUNCTION: SHH360 0x8292dcb8
 {
 
 	ASSERT(m_pPortalAgent);
@@ -128,7 +128,7 @@ void TRndKDTreeAgent::Execute() // FUNCTION: SHH 0x1110c010 // STUB: SHH360 0x82
 					unsigned int numModels = pSector->m_numModels;
 					TResource<TRndModel>* ppModel = pSector->m_pModels;
 
-					if (false)
+					if (TRndPortalAgent::s_debugEnabledConditionalCull && !bDisableConditionalCull)
 					{
 						if ((pSector->m_smFlags & sectorAddedMask) == 0)
 						{
@@ -207,14 +207,14 @@ void TRndKDTreeAgent::Execute() // FUNCTION: SHH 0x1110c010 // STUB: SHH360 0x82
 												(pMesh->m_smFlags & exclusionMask) == 0 &&
 												((meshFlags & 0x60) | sunOr) != 0)
 											{
-												const TBoundBox& meshBound = pMesh->m_boundBox[0];
+												const TBoundBox& meshBound = pMesh->m_boundBox[RndOutBufferIndex];
 												TRndPlaneCache& clipCache = pMesh->m_clipCache;
 												unsigned char clipCoherency = clipCache.GetPlane(camID);
 												unsigned char newClipCoherency = clipCoherency;
 
 												if (hull.TestBox(meshBound, newClipCoherency) & visibilityThreshold)
 												{
-													if (true)
+													if (!TRndPortalAgent::s_debugEnabledConditionalCull || bDisableConditionalCull)
 													{
 														pOutputList->AddRenderable(pMesh, 1);
 													}
@@ -240,7 +240,7 @@ void TRndKDTreeAgent::Execute() // FUNCTION: SHH 0x1110c010 // STUB: SHH360 0x82
 												(pMesh->m_smFlags & exclusionMask) == 0 &&
 												((meshFlags & 0x60) | sunOr) != 0)
 											{
-												if (true)
+												if (!TRndPortalAgent::s_debugEnabledConditionalCull || bDisableConditionalCull)
 												{
 													pOutputList->AddRenderable(pMesh, 1);
 												}
@@ -262,11 +262,11 @@ void TRndKDTreeAgent::Execute() // FUNCTION: SHH 0x1110c010 // STUB: SHH360 0x82
 											TRndPlaneCache& clipCache = pModel->m_clipCache;
 											unsigned char clipCoherency = clipCache.GetPlane(camID);
 											unsigned char newClipCoherency = clipCoherency;
-											const TBoundBox& box = pModel->m_boundBox[0];
+											const TBoundBox& box = pModel->m_boundBox[RndOutBufferIndex];
 
 											if (hull.TestBox(box, newClipCoherency) & visibilityThreshold)
 											{
-												if (true)
+												if (!TRndPortalAgent::s_debugEnabledConditionalCull || bDisableConditionalCull)
 												{
 													pOutputList->AddRenderable(&(*pModel), 1);
 												}
@@ -280,7 +280,7 @@ void TRndKDTreeAgent::Execute() // FUNCTION: SHH 0x1110c010 // STUB: SHH360 0x82
 										}
 										else
 										{
-											if (true)
+											if (!TRndPortalAgent::s_debugEnabledConditionalCull || bDisableConditionalCull)
 											{
 												pOutputList->AddRenderable(&(*pModel), 1);
 											}
@@ -313,7 +313,7 @@ void TRndKDTreeAgent::Execute() // FUNCTION: SHH 0x1110c010 // STUB: SHH360 0x82
 		++pHull;
 	}
 
-	if (false)
+	if (TRndPortalAgent::s_debugEnabledConditionalCull)
 	{
 		*ppVisibleSectors = pVisibleConditionalSectors;
 		TTmpLink* pSectorLink = pVisibleSectors;

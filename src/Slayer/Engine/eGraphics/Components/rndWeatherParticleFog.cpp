@@ -288,7 +288,7 @@ void TRndWeatherParticleFog::TParams::InterpolateConeParams(float front0to1) // 
 	m_interpCone.m_coneDensityScale = m_frontCone.m_coneDensityScale * front0to1 + m_sideCone.m_coneDensityScale * side0to1;
 }
 
-void TRndWeatherParticleFog::ApplyToBackBuffer() // FUNCTION: SHH 0x1117efb0 // STUB: SHH360 0x8299e780
+void TRndWeatherParticleFog::ApplyToBackBuffer() // FUNCTION: SHH 0x1117efb0 // STUB: SHH360 0x8299e780 // The flashlight direction dot product accumulates in a different order.
 {
 	static bool s_bDrawColorTexture = false;
 	if (!m_enable || s_disableEffectBecauseNothingIsVisible)
@@ -306,9 +306,12 @@ void TRndWeatherParticleFog::ApplyToBackBuffer() // FUNCTION: SHH 0x1117efb0 // 
 
 
 
-
 	TRndCameraState::SetWorldMtx(0);
+#ifdef _XBOX
+	TRndCameraState::SetCameraMtx(TMatrix4::IDENTITY, TMatrix4::IDENTITY);
+#else
 	TRndCameraState::SetCameraMtx(TMatrix4::IDENTITY);
+#endif
 	TRndCameraState::SetProjectionMtx(TMatrix4x4::IDENTITY);
 
 	TRndDriver::AlphaTestEnable_Set(0);
@@ -319,40 +322,44 @@ void TRndWeatherParticleFog::ApplyToBackBuffer() // FUNCTION: SHH 0x1117efb0 // 
 	TRndDriver::CullMode_Set(D3DCULL_NONE);
 	TRndDriver::DepthTest_Set(0, 0);
 
-
 	float divisor[4];
 	divisor[0] = m_theEffect.m_params.m_divisorMult;
+#ifdef _XBOX
+	if (divisor[0] < 0.25f) divisor[0] = 0.25f;
+#else
 	if (divisor[0] < 0.25) divisor[0] = 0.25f;
+#endif
 	divisor[1] = m_theEffect.m_params.m_divisorBase;
 	divisor[2] = m_theEffect.m_params.m_averageNumParts;
 	divisor[3] = m_theEffect.m_params.m_systemMaxAlpha;
 	TRndDriver::SetPixelShaderConstant(0x83, divisor, 0, 1, 1);
 
-
 	float partFogColor[3];
+#ifdef _XBOX
+	partFogColor[0] = m_theEffect.m_params.m_color.r / 255.0f;
+	partFogColor[1] = m_theEffect.m_params.m_color.g / 255.0f;
+
+	partFogColor[2] = m_theEffect.m_params.m_color.b / 255.0f;
+#else
 	partFogColor[0] = m_theEffect.m_params.m_color.r / 255.0;
 	partFogColor[1] = m_theEffect.m_params.m_color.g / 255.0;
 
 	partFogColor[2] = m_theEffect.m_params.m_color.b / 255.0;
+#endif
 
 	TRndDriver::SetPixelShaderConstant(0x84, partFogColor, 0, 1, 1);
-
 
 	float partFogDepthMult[3];
 	partFogDepthMult[0] = 1.0f;
 	partFogDepthMult[1] = 1.0f;
 	partFogDepthMult[2] = 1.0f;
 
-
 	TRndDriver::SetPixelShaderConstant(0x85, partFogDepthMult, 0, 1, 1);
 
 	unsigned int width = TRndDisplayManager::GetBackBufferRenderTarget()->Width();
 	unsigned int height = TRndDisplayManager::GetBackBufferRenderTarget()->Height();
 
-
-
 	TRndDriver::SetPixelShaderVPOSToUVScaleConstant(0x6f, height, width, height);
-
 
 	unsigned int peneWidth = m_pPenetrationBuffer->Width();
 	unsigned int peneHeight = m_pPenetrationBuffer->Height();
@@ -361,13 +368,15 @@ void TRndWeatherParticleFog::ApplyToBackBuffer() // FUNCTION: SHH 0x1117efb0 // 
 
 	TRndDriver::SetPixelShaderConstant(0x82, TRndVFX::s_currentDepthCoeffs, 0, 1, 1);
 
-
-
 	m_theEffect.m_params.InterpolateConeParams(MAbs(cameraMtx.rz ^ sm_flashlight_matrix.rz));
 
 	TRndVolumetricAgent::SetRangeRescaleConstant(0.005f, 0.0f, 0x71);
 
+#ifdef _XBOX
+	float densityAttenuationParams[4] = { (float)(1.0f / m_theEffect.m_params.m_interpCone.m_coneDensityScale), m_theEffect.m_params.m_interpCone.m_coneDensityPower, m_theEffect.m_params.m_interpCone.m_coneDensityClamp, 0.0f };
+#else
 	float densityAttenuationParams[4] = { (float)(1.0 / m_theEffect.m_params.m_interpCone.m_coneDensityScale), m_theEffect.m_params.m_interpCone.m_coneDensityPower, m_theEffect.m_params.m_interpCone.m_coneDensityClamp, 0.0f };
+#endif
 	TRndDriver::SetPixelShaderConstant(0x6c, densityAttenuationParams, 0, 1, 1);
 
 	TRndDriver::SetPixelShaderConstant(0, (const float*)&cameraMtx.rl, 0, 1, 1);
@@ -388,9 +397,6 @@ void TRndWeatherParticleFog::ApplyToBackBuffer() // FUNCTION: SHH 0x1117efb0 // 
 	TRndDriver::SetSamplerState(2, RND_SMP_ADDRESSU, D3DTADDRESS_CLAMP);
 	TRndDriver::SetSamplerState(2, RND_SMP_ADDRESSV, D3DTADDRESS_CLAMP);
 
-
-
-
 	TRndDriver::SetSamplerState(2, RND_SMP_MAGFILTER, D3DTEXF_LINEAR);
 	TRndDriver::SetSamplerState(2, RND_SMP_MINFILTER, D3DTEXF_LINEAR);
 
@@ -398,22 +404,16 @@ void TRndWeatherParticleFog::ApplyToBackBuffer() // FUNCTION: SHH 0x1117efb0 // 
 
 	TRndDriver::DisableTexture(3);
 
-
 	TRndVFX::DrawQuad(0.0f, 0.0f, 1.0f, 1.0f);
 	TRndProfile::EndGPUSample();
 
 	TRndCameraState::EndContext();
 	TRndCameraState::PopCurrent();
 
-
-
-
-
 	if (s_bDrawColorTexture)
 	{
 
 		TRndRectanglePrim vtxInfo;
-
 
 		vtxInfo.m_dSSVertex[0] = TVector2(64.0f, 64.0f);
 		vtxInfo.m_dSSVertex[1] = TVector2(320.0f, 64.0f);

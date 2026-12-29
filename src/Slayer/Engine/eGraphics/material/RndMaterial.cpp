@@ -1649,7 +1649,7 @@ void TRndMaterial::SetupFogConstants(const unsigned int fogCoeffReg, const unsig
 
 
 
-void TRndMaterial::EnableCommon(const unsigned int renderMode, const unsigned int eyePosReg, const unsigned int eyeDirReg, const unsigned int fogCoeffReg, const unsigned int fogColReg) // FUNCTION: SHH 0x11063c30 // STUB: SHH360 0x8287a320
+void TRndMaterial::EnableCommon(const unsigned int renderMode, const unsigned int eyePosReg, const unsigned int eyeDirReg, const unsigned int fogCoeffReg, const unsigned int fogColReg) // FUNCTION: SHH 0x11063c30 // FUNCTION: SHH360 0x8287a320
 {
 	switch (renderMode)
 	{
@@ -1731,11 +1731,11 @@ void TRndMaterial::EnableCommon(const unsigned int renderMode, const unsigned in
 		TRndDriver::AlphaTestEnable_Set(m_alphaTestMode != RND_ALPHATEST_NONE);
 		if (m_alphaTestMode == RND_ALPHATEST_LESS)
 		{
-			TRndDriver::AlphaFunc_Set(2, m_alphaTestThreshold);
+			TRndDriver::AlphaFunc_Set(D3DCMP_LESS, m_alphaTestThreshold);
 		}
 		else if (m_alphaTestMode == RND_ALPHATEST_GREATER)
 		{
-			TRndDriver::AlphaFunc_Set(7, m_alphaTestThreshold);
+			TRndDriver::AlphaFunc_Set(D3DCMP_GREATEREQUAL, m_alphaTestThreshold);
 		}
 
 		SetBlendMode(m_finalBlendMode);
@@ -1744,7 +1744,7 @@ void TRndMaterial::EnableCommon(const unsigned int renderMode, const unsigned in
 	}
 	else
 	{
-		TRndDriver::CullMode_Set(2);
+		TRndDriver::CullMode_Set(D3DCULL_CW);
 	}
 
 	ProcessUVModMapper();
@@ -1929,7 +1929,7 @@ void TRndMaterial::PrepareForLightmapping(const TRndRenderable* pRenderable, TRn
 
 
 
-void TRndMaterial::SetLights(TRndLightBatch* pLightBatch) // FUNCTION: SHH 0x11064850 // STUB: SHH360 0x8287dc20
+void TRndMaterial::SetLights(TRndLightBatch* pLightBatch) // FUNCTION: SHH 0x11064850 // STUB: SHH360 0x8287dc20 // Three indexed shader constant addresses have reversed add operands.
 {
 
 	s_numProjectorsUncapped = pLightBatch->m_numProjectorsUncapped;
@@ -1938,9 +1938,6 @@ void TRndMaterial::SetLights(TRndLightBatch* pLightBatch) // FUNCTION: SHH 0x110
 	s_numProjectors = 0;
 	s_numPerPixels = pLightBatch->m_numPerPixels;
 	s_bUseSunlight = false;
-
-
-
 
 	if (pLightBatch->m_numProjectors)
 	{
@@ -1958,16 +1955,17 @@ void TRndMaterial::SetLights(TRndLightBatch* pLightBatch) // FUNCTION: SHH 0x110
 		TRndProjectorLight* pProjectorLight = pConstants->m_pLight;
 		unsigned int projectorIndex = s_numProjectors + 1;
 
-
-
-
 		if (pProjectorLight->m_flags & (RND_LIGHT_FLAG_FAKE_SUNLIGHT | RND_LIGHT_FLAG_FADE_TO_FAKE_SUNLIGHT))
 		{
 			projectorIndex = 0;
 
 			s_bUseSunlight = true;
 			s_sunLightDirection = pProjectorLight->GetMatrix().rz;
+#ifdef _XBOX
+			s_sunLightColor = pProjectorLight->m_color[RndOutBufferIndex];
+#else
 			s_sunLightColor = pProjectorLight->GetColor();
+#endif
 			s_bAffectedBySunlight = true;
 		}
 		else
@@ -1988,25 +1986,28 @@ void TRndMaterial::SetLights(TRndLightBatch* pLightBatch) // FUNCTION: SHH 0x110
 		TRndDriver::SetPixelShaderConstant(5, &pConstants->m_shaderColPlusBorderScaleConstants.x, projectorIndex, 1, 1);
 		TRndDriver::SetPixelShaderConstant(15, &pConstants->m_shaderPosPlusDPMinConstants.x, projectorIndex, 1, 1);
 		TRndDriver::SetPixelShaderConstant(25, &pConstants->m_shaderDirPlusIsSunlightConstants.x, projectorIndex, 1, 1);
+#ifdef _XBOX
+		TRndDriver::SetPixelShaderMatrix4x4(55, reinterpret_cast<const float*>(&lightMatrix), projectorIndex, 1);
+#else
 		TRndDriver::SetPixelShaderConstant(55, reinterpret_cast<const float*>(&lightMatrix), projectorIndex, 1, 4);
+#endif
 		TRndDriver::SetPixelShaderConstant(35, &pConstants->m_shaderLightInfo1Constants.x, projectorIndex, 1, 1);
 		TRndDriver::SetPixelShaderConstant(45, &pConstants->m_shaderLightInfo2Constants.x, projectorIndex, 1, 1);
 		TRndDriver::SetPixelShaderConstant(90, &pConstants->m_shaderFilterConstants.x, 0, 1, 1);
 
-
 		s_lightShadowAttenuationFactors[projectorIndex] = pConstants->m_shaderLightShadowAttenuationFactors;
 	}
-
-
-
 
 	for (unsigned int i = 0; i < pLightBatch->m_numPerPixels; ++i)
 	{
 		TRndPixelLight* pPixelLight = pLightBatch->m_pPerPixelLights[i];
 		unsigned int perPixelIndex = i + 5;
 
-
+#ifdef _XBOX
+		TRndDriver::SetPixelShaderConstant(5, &pPixelLight->m_color[0].r, perPixelIndex, 1, 1);
+#else
 		TRndDriver::SetPixelShaderConstant(5, &pPixelLight->GetColor().r, perPixelIndex, 1, 1);
+#endif
 		TRndDriver::SetPixelShaderConstant(15, &pPixelLight->GetPosition().x, perPixelIndex, 1, 1);
 		TRndDriver::SetPixelShaderConstant(25, &pPixelLight->GetDirection().x, perPixelIndex, 1, 1);
 
@@ -2016,7 +2017,6 @@ void TRndMaterial::SetLights(TRndLightBatch* pLightBatch) // FUNCTION: SHH 0x110
 
 	{ static TIDString __s_statName("Light Combo Batches"); static TStatisticsManager::TStatisticsNode* __s_pStatNode = 0; __s_pStatNode = TStatisticsManager::Increment(__s_pStatNode, __s_statName, ESTATCATEGORY_RENDER_SCENE_MANAGEMENT, 1); }
 }
-
 
 
 
@@ -2081,7 +2081,7 @@ const TArray<char const *>& TRndMaterial::GetSortingGroupTypeStrings() // FUNCTI
 
 // FUNCTION: SHH 0x11068190 ?SetTexture2D@TRndMaterial@@SAXIPAUTRndTexture@@W4TRndUVAddressType@@1@Z // FUNCTION: SHH360 0x82879c28
 
-inline void TRndMaterial::SetShadowmap(unsigned int textureID, TRndTexture* pTexture) // FUNCTION: SHH 0x11068410 // FUNCTION: SHH360 0x8287b008
+RND_FORCEINLINE void TRndMaterial::SetShadowmap(unsigned int textureID, TRndTexture* pTexture) // FUNCTION: SHH 0x11068410 // FUNCTION: SHH360 0x8287b008
 {
 	if (TRndDisplayManager::DebugRenderModeEnabled(RND_DEBUGMODE_NULLSHADOWMAPS))
 		TRndDriver::DisableTexture(textureID);

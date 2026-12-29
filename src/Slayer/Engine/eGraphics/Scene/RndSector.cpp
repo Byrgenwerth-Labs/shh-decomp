@@ -210,7 +210,7 @@ bool TRndSector::AddToRenderList(unsigned int groupBitVector, unsigned int addPe
 
 #include "../../../Standard/StdMemory.h"
 #include "../../../Standard/StdTrivialMemoryPool.h"
-bool TRndSector::LoadFromArchive(TArchive& archive, TResource<TRndModel>* pModelList) // FUNCTION: SHH 0x110f64e0 // STUB: SHH360 0x829212b8
+bool TRndSector::LoadFromArchive(TArchive& archive, TResource<TRndModel>* pModelList) // FUNCTION: SHH 0x110f64e0 // FUNCTION: SHH360 0x829212b8
 {
 	archive.BeginEIFFMode();
 	archive.ChunkBegin("SCTR", 0xffffffff, 0xff, false);
@@ -479,12 +479,10 @@ bool TRndSector::LoadFromArchive(TArchive& archive, TResource<TRndModel>* pModel
 	archive.Serialize(modelIndices, m_numModels * sizeof(unsigned int));
 
 	TResource<TRndModel>* model = 0;
-
 	if (pModelList)
 		model = pModelList;
 	else
 		model = array_pool_new<TResource<TRndModel> >(numUniqueNames);
-
 	for (unsigned int i = 0; i < numUniqueNames; ++i)
 	{
 		char name[65];
@@ -492,11 +490,13 @@ bool TRndSector::LoadFromArchive(TArchive& archive, TResource<TRndModel>* pModel
 		name[64] = 0;
 		if (!pModelList)
 		{
+#ifdef _XBOX
+			if (IStandard->base.pIF->Res()->s_bUseResourceManager)
+#else
 			if (TResourceManager::s_bUseResourceManager)
+#endif
 			{
 				IStandard->base.pIF->Res()->PreCache(model[i], name, RESOURCETYPE_MODEL, 0);
-
-
 
 				IStandard->base.pIF->Res()->Lock(model[i].m_pResBase, 0);
 				if (!model[i].IsPtrValid())
@@ -905,7 +905,11 @@ bool TRndSector::LoadFromArchive(TArchive& archive, TResource<TRndModel>* pModel
 	TVector vMin(0.0f, 0.0f, 0.0f);
 	TVector vMax(0.0f, 0.0f, 0.0f);
 
+#ifdef _XBOX
+	int numModels = m_numModels;
+#else
 	unsigned int numModels = m_numModels;
+#endif
 	TResource<TRndModel>* pModels = m_pModels;
 	while (numModels--)
 
@@ -929,10 +933,6 @@ bool TRndSector::LoadFromArchive(TArchive& archive, TResource<TRndModel>* pModel
 		if (vModelMax.z > vMax.z) vMax.z = vModelMax.z;
 		++pModels;
 	}
-
-
-
-
 
 	for (int i = 0; i < RND_THREAD_BUFFER_COUNT; ++i)
 	{
@@ -1598,7 +1598,7 @@ void TRndSector::PrepareRender() // FUNCTION: SHH 0x110fca80 // FUNCTION: SHH360
 
 
 
-// FUNCTION: SHH 0x110fd9d0 ??D?$TResource@UTRndMaterial@@@@QAEAAUTRndMaterial@@XZ // STUB: SHH360 0x829203d8
+// FUNCTION: SHH 0x110fd9d0 ??D?$TResource@UTRndMaterial@@@@QAEAAUTRndMaterial@@XZ // FUNCTION: SHH360 0x829203d8
 // FUNCTION: SHH 0x110fda80 ?Allocate@?$TResource@UTRndSector@@@@QAE_NPAUTRndSector@@W4RESOURCETYPE@@@Z // The typed resource lookup, archive read, or streaming ownership path is incomplete. // STUB: SHH360 0x82920458
 // FUNCTION: SHH 0x110fdbc0 ?Free@?$TResource@UTRndSector@@@@QAE_N_N@Z // STUB: SHH360 0x82920c80
 template bool TResource<TRndSector>::Free(bool);

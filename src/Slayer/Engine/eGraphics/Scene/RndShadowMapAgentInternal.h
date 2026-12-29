@@ -15,26 +15,38 @@ struct TGridData
 	TRectangle m_staticAtlasArea;
 	TRectangle m_dynamicAtlasArea;
 	TGridData();
-	void SetWorldArea(const TRectangle& atlasViewport, const float worldWidth, const float worldHeight, const float worldUnits) // FUNCTION: SHH 0x11136620 // STUB: SHH360 0x82948768
+	void SetWorldArea(const TRectangle& atlasViewport, const float worldWidth, const float worldHeight, const float worldUnits) // FUNCTION: SHH 0x11136620 // STUB: SHH360 0x82948768 // The horizontal field of view multiply has reversed operands.
 	{
 		float centrex = atlasViewport.x + atlasViewport.width * 0.5f;
 		float centrey = atlasViewport.y + atlasViewport.height * 0.5f;
 		m_xOffset = (centrex - worldWidth * 0.5f) * worldUnits;
 		m_yOffset = (worldHeight * 0.5f - centrey) * worldUnits;
+#ifdef _XBOX
+		m_xFOV = atlasViewport.width * worldUnits;
+		m_yFOV = atlasViewport.height * worldUnits;
+#else
 		m_xFOV = static_cast<double>(atlasViewport.width) * worldUnits;
 		m_yFOV = static_cast<double>(atlasViewport.height) * worldUnits;
+#endif
 	}
-	void SetAtlasAreas(const TVector2& staticOffset, const TRectangle& dynamicOffsetAndDimension, const float gridTexels) // FUNCTION: SHH 0x11136740 // STUB: SHH360 0x829487c0
+	void SetAtlasAreas(const TVector2& staticOffset, const TRectangle& dynamicOffsetAndDimension, const float gridTexels) // FUNCTION: SHH 0x11136740 // FUNCTION: SHH360 0x829487c0
 	{
+#ifdef _XBOX
+		m_dynamicAtlasArea.x = dynamicOffsetAndDimension.x * gridTexels;
+		m_dynamicAtlasArea.y = dynamicOffsetAndDimension.y * gridTexels;
+		m_dynamicAtlasArea.width = dynamicOffsetAndDimension.width * gridTexels;
+		m_dynamicAtlasArea.height = dynamicOffsetAndDimension.height * gridTexels;
+		m_staticAtlasArea.x = staticOffset.x * gridTexels; m_staticAtlasArea.y = staticOffset.y * gridTexels;
+#else
 		m_dynamicAtlasArea.x = static_cast<double>(dynamicOffsetAndDimension.x) * gridTexels;
 		m_dynamicAtlasArea.y = static_cast<double>(dynamicOffsetAndDimension.y) * gridTexels;
 		m_dynamicAtlasArea.width = static_cast<double>(dynamicOffsetAndDimension.width) * gridTexels;
 		m_dynamicAtlasArea.height = static_cast<double>(dynamicOffsetAndDimension.height) * gridTexels;
 		m_staticAtlasArea.x = static_cast<double>(staticOffset.x) * gridTexels; m_staticAtlasArea.y = static_cast<double>(staticOffset.y) * gridTexels;
+#endif
 		m_staticAtlasArea.width = m_dynamicAtlasArea.width; m_staticAtlasArea.height = m_dynamicAtlasArea.height;
 	}
 };
-
 struct TRndProjectorLight;
 struct TRndShadowMapResource;
 struct TGridData;
@@ -57,7 +69,6 @@ struct TRndGridProj
 	}
 	void Allocate(TGridData& gridData);
 };
-
 struct TRndGridProj;
 struct TRndCamera;
 struct TRndProjectorLight;
@@ -70,14 +81,12 @@ struct TRndSunlightGrid
 	void Update(TRndCamera* pCamera, TRndProjectorLight* pMasterLight, unsigned int& numLights, TRndProjectorLight** ppLight);
 	void Free();
 };
-
 struct TRectangle;
 struct TRndAtlasMap : public TVector4
 {
 	TRndAtlasMap();
 	TRndAtlasMap(const TRectangle& atlasWorldMap, const TRectangle& atlasTextureMap);
 };
-
 struct TRectangle;
 struct TRndAtlasClamp : public TVector4
 {
@@ -86,7 +95,6 @@ struct TRndAtlasClamp : public TVector4
 	TRndAtlasClamp();
 	TRndAtlasClamp(const TRectangle& area);
 };
-
 struct TRndAtlasOverlay
 {
 	unsigned int m_allocFlag[32];
@@ -104,7 +112,6 @@ struct TRndAtlasOverlay
 	bool Alloc(const unsigned int width, const unsigned int height, unsigned int& allocX, unsigned int& allocY, bool bTopToBottom);
 	void Free(const unsigned int, const unsigned int, const unsigned int, const unsigned int);
 };
-
 struct TRndProjectorLight;
 struct TRndProjListGroup
 {
@@ -158,7 +165,6 @@ struct TRndProjListGroup
 	bool Demote(unsigned int index);
 	bool Add(TRndProjectorLight* pProjector, unsigned int originalIndex, unsigned int desiredIndex);
 };
-
 inline void TRndAtlasOverlay::Clear() // FUNCTION: SHH360 0x829489b0 ?Clear@TRndAtlasOverlay@@QAAXXZ
 {
 	for (int i = 0; i < 32; ++i)
@@ -166,12 +172,6 @@ inline void TRndAtlasOverlay::Clear() // FUNCTION: SHH360 0x829489b0 ?Clear@TRnd
 		m_allocFlag[i] = 0;
 	}
 }
-
-
-
-
-
-
 
 inline void TRndAtlasOverlay::Reset(unsigned int maxWidth, unsigned int maxHeight, unsigned int unitSize, unsigned int xoffset, unsigned int yoffset) // FUNCTION: SHH 0x11136b70 // FUNCTION: SHH360 0x829489d0
 {
@@ -239,18 +239,28 @@ inline TRndAtlasMap::TRndAtlasMap()
 {
 }
 
-inline TRndAtlasMap::TRndAtlasMap(const TRectangle& atlasWorldMap, const TRectangle& atlasTextureMap) // FUNCTION: SHH 0x11136850 // STUB: SHH360 0x82948890
+inline TRndAtlasMap::TRndAtlasMap(const TRectangle& atlasWorldMap, const TRectangle& atlasTextureMap) // FUNCTION: SHH 0x11136850 // STUB: SHH360 0x82948890 // The scale calculation reloads a world offset on Xbox.
 {
+#ifdef _XBOX
+	static const float worldSize = 9.0f;
+	static const float atlasSize = 6.0f;
+#else
 	static const double worldSize = 9.0;
 	static const double atlasSize = 6.0;
+#endif
 	float yoffsetworld = atlasWorldMap.y;
 	float yoffsetatlas = atlasTextureMap.y;
 	x = -atlasWorldMap.x / worldSize;
 	y = -yoffsetworld / worldSize;
 	z = atlasTextureMap.width * worldSize / (atlasWorldMap.width * atlasSize);
 	w = atlasTextureMap.height * worldSize / (atlasWorldMap.height * atlasSize);
+#ifdef _XBOX
+	x *= z;
+	y *= w;
+#else
 	x = static_cast<double>(x) * z;
 	y = static_cast<double>(y) * w;
+#endif
 	x += atlasTextureMap.x / atlasSize;
 	y += yoffsetatlas / atlasSize;
 }
@@ -259,14 +269,23 @@ inline TRndAtlasClamp::TRndAtlasClamp()
 {
 }
 
-inline TRndAtlasClamp::TRndAtlasClamp(const TRectangle& area) // FUNCTION: SHH 0x11136a10 // STUB: SHH360 0x82948930
+inline TRndAtlasClamp::TRndAtlasClamp(const TRectangle& area) // FUNCTION: SHH 0x11136a10 // FUNCTION: SHH360 0x82948930
 {
+#ifdef _XBOX
+	static const float atlasSize = 6.0f;
+	float offsety = area.y;
+	x = area.x / atlasSize + 0.5f / s_gridResTotalWidth;
+	y = offsety / atlasSize + 0.5f / s_gridResTotalHeight;
+	z = static_cast<float>(area.x + area.width) / atlasSize - 0.5f / s_gridResTotalWidth;
+	w = static_cast<float>(offsety + area.height) / atlasSize - 0.5f / s_gridResTotalHeight;
+#else
 	static const double atlasSize = 6.0;
 	float offsety = area.y;
 	x = area.x / atlasSize + 0.5 / s_gridResTotalWidth;
 	y = offsety / atlasSize + 0.5 / s_gridResTotalHeight;
 	z = static_cast<float>(area.x + static_cast<double>(area.width)) / atlasSize - 0.5 / s_gridResTotalWidth;
 	w = static_cast<float>(offsety + static_cast<double>(area.height)) / atlasSize - 0.5 / s_gridResTotalHeight;
+#endif
 }
 
 inline TRndAtlasOverlay::TRndAtlasOverlay(unsigned int maxWidth, unsigned int maxHeight, unsigned int unitSize, unsigned int xoffset, unsigned int yoffset)

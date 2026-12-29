@@ -80,11 +80,11 @@ inline void TRndSortBand::Init(unsigned int bias) {
 	m_pNodes = 0;
 	m_ppNodes = &m_pNodes;
 }
-inline TRndSortNodeBias::TRndSortNodeBias(float val) {
-	value = val * 8.0;
-	value += 8388608.0;
-	data -= 0x4a800000;
-}
+
+
+
+
+
 inline void TRndSortNodeBias::operator+=(unsigned char group) {
 	data += static_cast<unsigned int>(group) << 24;
 }
@@ -228,6 +228,15 @@ TRndSortingAgent::TRndSortingAgent() // FUNCTION: SHH 0x111393f0 // FUNCTION: SH
 
 
 
+inline TRndSortNodeBias::TRndSortNodeBias(float val) {
+#ifdef _XBOX
+	value = val * 8.0f + 8388608.0f;
+#else
+	value = val * 8.0;
+	value += 8388608.0;
+#endif
+	data -= 0x4a800000;
+}
 
 
 
@@ -249,19 +258,10 @@ TRndSortingAgent::TRndSortingAgent() // FUNCTION: SHH 0x111393f0 // FUNCTION: SH
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
+#ifdef _XBOX
+#include "../Geometry/RndModel.hpp"
+#include "../../../Standard/PC/StdMathMatrix_pc.hpp"
+#endif
 
 
 
@@ -863,7 +863,7 @@ inline void TRndConcatBatch::AddMaterialAndGeometry(TRndMaterial* pMaterial, TRn
 }
 
 
-inline void TRndSortingAgent::AddConcatenatedGeometry(TRndMaterial* pMaterial, TRndRenderable* pRenderable, TRndGeometry* pGeometry) // FUNCTION: SHH 0x1113f2d0 // FUNCTION: SHH360 0x82957cb8
+RND_FORCEINLINE void TRndSortingAgent::AddConcatenatedGeometry(TRndMaterial* pMaterial, TRndRenderable* pRenderable, TRndGeometry* pGeometry) // FUNCTION: SHH 0x1113f2d0 // FUNCTION: SHH360 0x82957cb8
 {
 	const TRndDynamicRenderable* pTransformParent = pRenderable->m_pTransformParent;
 	if (pTransformParent != m_concatenationData.m_pTransformParent || m_concatenationData.m_currentVertexBuffer != pGeometry->m_pVtxStreams[0].m_pVertexBuffer)
@@ -880,7 +880,7 @@ inline void TRndSortingAgent::AddConcatenatedGeometry(TRndMaterial* pMaterial, T
 #ifdef _XBOX
 __forceinline
 #endif
-void TRndSortingAgent::ProcessConcatenatedGeometry(TRndMaterial* pMaterial, TRndRenderable* pRenderable, TRndGeometry* pGeometry, TRndSceneList* pRenderListTranslucent) // FUNCTION: SHH 0x1113f1a0 // STUB: SHH360 0x82957d30
+void TRndSortingAgent::ProcessConcatenatedGeometry(TRndMaterial* pMaterial, TRndRenderable* pRenderable, TRndGeometry* pGeometry, TRndSceneList* pRenderListTranslucent) // FUNCTION: SHH 0x1113f1a0 // FUNCTION: SHH360 0x82957d30
 {
 	if ((m_executionHintFlags & 0x8000) && !pMaterial->PreProcessVisualHints(pRenderable))
 	{
@@ -1036,7 +1036,7 @@ void TRndSortingAgent::ProcessGeometry(TRndMaterial* pMaterial, TRndRenderable* 
 }
 #include "../Geometry/RndIMM.h"
 
-void TRndSortingAgent::ProcessIMMMesh(TRndStaticRenderable* pRenderable, TRndSceneList* pRenderListOpaque, TRndSceneList* pRenderListTranslucent, TRndLight* pCurrentLight, const TMatrix4& camMtx, unsigned int sortingHint) // FUNCTION: SHH 0x1113a2b0 // STUB: SHH360 0x82958268
+void TRndSortingAgent::ProcessIMMMesh(TRndStaticRenderable* pRenderable, TRndSceneList* pRenderListOpaque, TRndSceneList* pRenderListTranslucent, TRndLight* pCurrentLight, const TMatrix4& camMtx, unsigned int sortingHint) // FUNCTION: SHH 0x1113a2b0 // FUNCTION: SHH360 0x82958268
 {
 	TRndImmGeometry* pGeometry = static_cast<TRndImmGeometry*>(pRenderable);
 	TRndMaterial* pMaterial = &*pGeometry->GetMaterial();
@@ -1067,7 +1067,7 @@ void TRndSortingAgent::ProcessIMMMesh(TRndStaticRenderable* pRenderable, TRndSce
 }
 
 
-void TRndSortingAgent::ProcessIMMInstanceMesh(TRndStaticRenderable* pRenderable, TRndSceneList* pRenderListOpaque, TRndSceneList* pRenderListTranslucent, TRndLight* pCurrentLight, const TMatrix4& camMtx, unsigned int sortingHint) // FUNCTION: SHH 0x1113a660 // STUB: SHH360 0x829587e0
+void TRndSortingAgent::ProcessIMMInstanceMesh(TRndStaticRenderable* pRenderable, TRndSceneList* pRenderListOpaque, TRndSceneList* pRenderListTranslucent, TRndLight* pCurrentLight, const TMatrix4& camMtx, unsigned int sortingHint) // FUNCTION: SHH 0x1113a660 // FUNCTION: SHH360 0x829587e0
 {
 	TRndInstancedImmGeometry* pInstance = static_cast<TRndInstancedImmGeometry*>(pRenderable);
 	TRndImmGeometry* pGeometry = pInstance->m_pTemplateGeometry;
@@ -1082,7 +1082,7 @@ void TRndSortingAgent::ProcessIMMInstanceMesh(TRndStaticRenderable* pRenderable,
 }
 #include "../Geometry/RndParticleGeom.h"
 #include "../../../Standard/StdDynArray.hpp"
-void TRndSortingAgent::ProcessParticleGroup(TRndStaticRenderable* pRenderable, TRndSceneList* pRenderListOpaque, TRndSceneList* pRenderListTranslucent, TRndLight* pCurrentLight, const TMatrix4& camMtx, TRndSMData& camIDMask, TRndSMData& eyeMask, unsigned int sortingHint) // FUNCTION: SHH 0x1113a890 // STUB: SHH360 0x82958cb8
+void TRndSortingAgent::ProcessParticleGroup(TRndStaticRenderable* pRenderable, TRndSceneList* pRenderListOpaque, TRndSceneList* pRenderListTranslucent, TRndLight* pCurrentLight, const TMatrix4& camMtx, TRndSMData& camIDMask, TRndSMData& eyeMask, unsigned int sortingHint) // FUNCTION: SHH 0x1113a890 // STUB: SHH360 0x82958cb8 // Visibility mask loads and reductions are scheduled differently.
 {
 	TRndParticleGroup* pParticleGroup = static_cast<TRndParticleGroup*>(pRenderable);
 	const unsigned int numParticleInstances = pParticleGroup->GetNumParticles();
@@ -1105,7 +1105,7 @@ void TRndSortingAgent::ProcessParticleGroup(TRndStaticRenderable* pRenderable, T
 	TBoundSphere meshBound;
 	pRenderable->GetBoundSphere(meshBound);
 	TVector centrePos = camMtx * TVector(meshBound.m_center);
-	TArray<TRndParticleGeom*>& particleList = pParticleGroup->m_particle[0];
+	TArray<TRndParticleGeom*>& particleList = pParticleGroup->m_particle[RndOutBufferIndex];
 	s_usedSortingGroups.Clear();
 	for (unsigned int i = 0; i < numParticleInstances; ++i)
 	{
@@ -1236,7 +1236,7 @@ void TRndSortingAgent::ProcessMesh(TRndMeshStatic* pMesh, TRndSceneList* pRender
 }
 #include "../Geometry/rndModel.h"
 #include "../system/RndMemory.h"
-void TRndSortingAgent::ProcessSkinnedModel(TRndModel* pModel, TRndSceneList* pRenderListOpaque, TRndSceneList* pRenderListTranslucent, TRndLight* pCurrentLight, const TMatrix4& camMtx, const unsigned int shadowExclusion, const float sunStrength, unsigned int sortingHint) // FUNCTION: SHH 0x1113b4c0 // STUB: SHH360 0x8295a438
+void TRndSortingAgent::ProcessSkinnedModel(TRndModel* pModel, TRndSceneList* pRenderListOpaque, TRndSceneList* pRenderListTranslucent, TRndLight* pCurrentLight, const TMatrix4& camMtx, const unsigned int shadowExclusion, const float sunStrength, unsigned int sortingHint) // FUNCTION: SHH 0x1113b4c0 // FUNCTION: SHH360 0x8295a438
 {
 	struct TBoneSortGroup
 	{
@@ -1400,7 +1400,7 @@ void TRndSortingAgent::InvalidateLightBatches() // FUNCTION: SHH 0x1113beb0 // F
 }
 
 
-void TRndSortingAgent::AssignLightBatch(TRndStaticRenderable* pRenderable) // FUNCTION: SHH 0x1113bef0 // STUB: SHH360 0x82957258
+void TRndSortingAgent::AssignLightBatch(TRndStaticRenderable* pRenderable) // FUNCTION: SHH 0x1113bef0 // FUNCTION: SHH360 0x82957258
 {
 	RND_PUSH_TIMER("\"AssignLightBatch\"");
 	TRndVisualHintT_LightBatch* pHint = static_cast<TRndVisualHintT_LightBatch*>(pRenderable->m_visualHints[RndOutBufferIndex].GetFirstHintOfType(RND_VISUALHINT_LIGHTBATCH, RND_VISUALHINTLIFE_TEMPORARY));
@@ -1543,7 +1543,7 @@ struct TRndOcclusionGeometry
 
 
 
-void TRndSortingAgent::Execute() // FUNCTION: SHH 0x1113c220 // STUB: SHH360 0x8295baf0
+void TRndSortingAgent::Execute() // FUNCTION: SHH 0x1113c220 // FUNCTION: SHH360 0x8295baf0
 {
 	ClearOutputLists();
 
@@ -1574,9 +1574,9 @@ void TRndSortingAgent::Execute() // FUNCTION: SHH 0x1113c220 // STUB: SHH360 0x8
 	TRndOcclusionGeometry* pConditionalGeometryBase = static_cast<TRndOcclusionGeometry*>(TRndStackPool::Alloc(sizeof(TRndOcclusionGeometry) * 255, RND_MEM_ALIGN_16));
 	TRndOcclusionGeometry* pConditionalGeometry = pConditionalGeometryBase;
 	unsigned int lightExclusionFlags = 0;
+#ifndef _XBOX
 	unsigned short projectorConditionalID = 0;
-
-
+#endif
 
 	camIDMask.SetBit(pCamera->GetID());
 	eyeMask.SetBit(127);
@@ -1637,7 +1637,7 @@ void TRndSortingAgent::Execute() // FUNCTION: SHH 0x1113c220 // STUB: SHH360 0x8
 			if ((m_pCurrentLight->m_flags & RND_LIGHT_FLAG_LIGHTMAPPED) && !(m_pCurrentLight->m_flags & (RND_LIGHT_FLAG_SHADOWMAP_CONTAINS_STATIC | RND_LIGHT_FLAG_SHADOWMAP_CONTAINS_DYNAMIC | RND_LIGHT_FLAG_STENCIL_CONTAINS_DYNAMIC)))
 				s_defaultLightingFlags &= ~0x10000;
 
-
+#ifndef _XBOX
 			if (m_executionHintFlags & RND_EXEC_CONDITIONAL_CULL)
 			{
 				TRndProjectorLight* pProjector = static_cast<TRndProjectorLight*>(m_pCurrentLight);
@@ -1650,7 +1650,7 @@ void TRndSortingAgent::Execute() // FUNCTION: SHH 0x1113c220 // STUB: SHH360 0x8
 
 					GetOutputList(defaultOpaqueListOffset, 0)->AddConditionalNode(projectorConditionalID, false, true, 0);
 			}
-
+#endif
 		}
 		else
 		{
@@ -1690,16 +1690,17 @@ void TRndSortingAgent::Execute() // FUNCTION: SHH 0x1113c220 // STUB: SHH360 0x8
 			{
 
 				renderListOpaqueOffset = RND_SORTLIST_SKYBOX_OPAQUE;
+#ifdef _XBOX
+				renderListTranslucentOffset = RND_SORTLIST_SKYBOX_OPAQUE | (m_executionHintFlags & RND_EXEC_ZPREPASS);
+#else
 				renderListTranslucentOffset = RND_SORTLIST_SKYBOX_OPAQUE + ((m_executionHintFlags & RND_EXEC_ZPREPASS) != 0);
+#endif
 			}
 			else
 			{
-
 				renderListOpaqueOffset = defaultOpaqueListOffset;
 				renderListTranslucentOffset = defaultTranslucentListOffset;
 			}
-
-
 			bool bConditionalOpen = false;
 			TRndSceneLink* runner = pList->m_renderableList.GetHead();
 			float sunStrength = 0.0f;
@@ -1707,7 +1708,6 @@ void TRndSortingAgent::Execute() // FUNCTION: SHH 0x1113c220 // STUB: SHH360 0x8
 			TRndDynamicRenderable* pLastDynamicParent = 0;
 			TRndLight* pCurrentLight = 0;
 			bool bProcessIndividualMeshes = true;
-
 
 
 			if (m_pCurrentLight)
@@ -1841,7 +1841,7 @@ void TRndSortingAgent::Execute() // FUNCTION: SHH 0x1113c220 // STUB: SHH360 0x8
 						if (pCurrentLight && pCurrentLight->m_technique == RND_LIGHT_TECHNIQUE_PROJECTOR)
 							m_pCurrentProjectorShaderConstants = static_cast<TRndProjectorLight*>(pCurrentLight)->GetShaderConstants(pRenderable->IsStatic(), sunStrength);
 					}
-
+#ifndef _XBOX
 					bProcessIndividualMeshes = true;
 					if (!pTransformParent->IsStatic())
 					{
@@ -1852,8 +1852,8 @@ void TRndSortingAgent::Execute() // FUNCTION: SHH 0x1113c220 // STUB: SHH360 0x8
 							bProcessIndividualMeshes = false;
 						}
 					}
+#endif
 				}
-
 
 
 
@@ -2036,12 +2036,12 @@ void TRndSortingAgent::Execute() // FUNCTION: SHH 0x1113c220 // STUB: SHH360 0x8
 		GetOutputList(RND_SORTLIST_CONCATENATED_ZPREPASS, 0)->m_renderableList += m_alphaTestedZPrePassList;
 	}
 
-
+#ifndef _XBOX
 	if (projectorConditionalID)
 
 
 		GetOutputList(defaultTranslucentListOffset, 0)->AddConditionalNode(projectorConditionalID, false, false, 0);
-
+#endif
 
 
 	InvalidateLightBatches();

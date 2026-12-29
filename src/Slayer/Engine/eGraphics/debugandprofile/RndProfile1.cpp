@@ -54,7 +54,7 @@ void TRndProfile::SubtractChildTime(TRndProfile* pChild) // FUNCTION: SHH 0x1102
 }
 
 
-void TRndProfile::OutputStats() // FUNCTION: SHH 0x1102ec60 // MATCH-PENDING: R17, the empty dead conditional stands in for the X360 GPU-profiler BlockUntilIdle; without it every register is off by one, and the PC text is unknown // STUB: SHH360 0x82851700
+void TRndProfile::OutputStats() // FUNCTION: SHH 0x1102ec60 // MATCH-PENDING: R17, the empty dead conditional stands in for the X360 GPU-profiler BlockUntilIdle; without it every register is off by one, and the PC text is unknown // FUNCTION: SHH360 0x82851700
 {
 #ifdef _XBOX
 	if (TRndDisplayManager::DebugRenderModeEnabled(RND_DEBUGMODE_GPUPROFILER))
@@ -115,7 +115,11 @@ void TRndProfile::OutputStats() // FUNCTION: SHH 0x1102ec60 // MATCH-PENDING: R1
 		{
 			ETimerGroup timeGroup = TIMERCAT_INVALID;
 			if (pTmpNodes[i].m_bIsGPU)
+#ifdef _XBOX
+				timeGroup = TIMERCAT_GPUTHREAD;
+#else
 				timeGroup = TIMERCAT_RENDERTHREAD;
+#endif
 			TTimerManager::SetTimerExplicit(timeGroup, pTmpNodes[i].m_name, pTmpNodes[i].m_hits, pTmpNodes[i].m_accumulatedTicks, 0);
 		}
 

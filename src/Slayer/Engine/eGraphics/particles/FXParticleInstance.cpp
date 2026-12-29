@@ -2485,7 +2485,7 @@ TFXParticleEmitterObject TFXParticleTemplate::GetEmitter() // FUNCTION: SHH 0x11
 {
 	return m_Emitter;
 }
-// FUNCTION: SHH 0x1100aa70 ??C?$TResource@UTFXParticleTemplate@@@@QAEPAUTFXParticleTemplate@@XZ // The shared resource operator currently resolves to another object. Its lane-owned emission is still open. // STUB: SHH360 0x828387d8
+// FUNCTION: SHH 0x1100aa70 ??C?$TResource@UTFXParticleTemplate@@@@QAEPAUTFXParticleTemplate@@XZ // The shared resource operator currently resolves to another object. Its lane-owned emission is still open. // FUNCTION: SHH360 0x828387d8
 
 // Xbox 360 inline and compiler-generated functions.
 // FUNCTION: SHH360 0x82836e40 ?F2I@TRFNormal@@QAAEM@Z

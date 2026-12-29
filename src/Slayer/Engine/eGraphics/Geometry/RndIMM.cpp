@@ -1439,7 +1439,7 @@ TRndImm::TRndImmHelperData TRndImm::s_helperData[RND_THREAD_BUFFER_COUNT];
 
 // Out-of-line instances owned by this object.
 // FUNCTION: SHH 0x11048e30 ?SetColor@TRndImmStreamAPI@@QAEXIIII@Z // FUNCTION: SHH360 0x82861fa0
-// FUNCTION: SHH 0x11048e80 ??C?$TResource@UTRndMaterial_IMM@@@@QAEPAUTRndMaterial_IMM@@XZ // STUB: SHH360 0x82864da0
+// FUNCTION: SHH 0x11048e80 ??C?$TResource@UTRndMaterial_IMM@@@@QAEPAUTRndMaterial_IMM@@XZ // FUNCTION: SHH360 0x82864da0
 // FUNCTION: SHH 0x11048fe0 ?Allocate@?$TResource@UTRndMaterial_IMM@@@@QAE_NW4RESOURCETYPE@@@Z // STUB: SHH360 0x82864eb0
 // FUNCTION: SHH 0x110491c0 ?Free@?$TResource@UTRndMaterial_IMM@@@@QAE_N_N@Z // STUB: SHH360 0x82865408
 

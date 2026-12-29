@@ -68,14 +68,16 @@ void TRndTextureProcedure_ProjectedDamage::ExecuteInstructionClear(const TRndTex
 	TRndCameraState::PopCurrent();
 }
 
-
-
-void TRndTextureProcedure_ProjectedDamage::ExecuteInstructionRectangle(TRndTextureProcedure_ProjectedDamage::Instruction& instruction) // FUNCTION: SHH 0x1107c140 // STUB: SHH360 0x828961e8
+void TRndTextureProcedure_ProjectedDamage::ExecuteInstructionRectangle(TRndTextureProcedure_ProjectedDamage::Instruction& instruction) // FUNCTION: SHH 0x1107c140 // FUNCTION: SHH360 0x828961e8
 {
 	static TRndCamera camera2D(0xC);
 	TRndCameraState::PushCurrent(&camera2D);
 	TRndCameraState::BeginContext(0, false);
+#ifdef _XBOX
+	TRndCameraState::SetRenderTarget(m_ResultRenderTarget->GetTexture(), true);
+#else
 	TRndCameraState::SetRenderTarget(TRndFrameBuffer(m_ResultRenderTarget->GetTexture(), true), true);
+#endif
 	TRndImm::SetMaterial(instruction.m_Texture, 7, RND_FINALBLEND_ADD_ALPHA, RND_ALPHATEST_GREATER, 2.0f);
 	TRndImmStreamAPI* pStream = TRndImm::Begin(TRndScene::GetDefaultUI2DListID(), 1, 4, RND2DCOORD_VIRTUAL, 3);
 	if (pStream)
@@ -106,8 +108,6 @@ void TRndTextureProcedure_ProjectedDamage::ExecuteInstructionRectangle(TRndTextu
 	TRndCameraState::EndContext();
 	TRndCameraState::PopCurrent();
 }
-
-
 
 
 

@@ -2384,7 +2384,7 @@ void TRndPortalAgent::GatherDynamicObjectsAndCalcLOD() // FUNCTION: SHH 0x111159
 }
 
 
-void TRndPortalAgent::FilterObjects() // FUNCTION: SHH 0x11115a00 // MATCH-PENDING: R17, constant-false debug condition (X360 tests TRndPortalAgent::s_debugEnabledConditionalCull; PC compiled it out); owner ruling pending // STUB: SHH360 0x8293c028
+void TRndPortalAgent::FilterObjects() // FUNCTION: SHH 0x11115a00 // FUNCTION: SHH360 0x8293c028
 {
 	TRndCameraBase* pCamera = TRndCameraState::GetCurrentBase();
 	const bool bIsLight = pCamera->IsLight();
@@ -2464,7 +2464,11 @@ void TRndPortalAgent::FilterObjects() // FUNCTION: SHH 0x11115a00 // MATCH-PENDI
 
 
 									if (pTransformParent)
+#ifdef _XBOX
+										clipTest = hull.TestLocalBox(pTransformParent->GetWorldTransform(), boundBox, newClipCoherency);
+#else
 										clipTest = hull.TestLocalBox(pTransformParent->m_worldTransform[RndOutBufferIndex], boundBox, newClipCoherency);
+#endif
 									else
 										clipTest = hull.TestBox(boundBox, newClipCoherency);
 
@@ -2555,12 +2559,10 @@ void TRndPortalAgent::FilterObjects() // FUNCTION: SHH 0x11115a00 // MATCH-PENDI
 				TRndConvexHull& hull = pAntiHull->m_hull;
 				unsigned int camID = pCamera->GetID();
 
-
 				while (runner)
 				{
 
 					TRndStaticRenderable* pRenderable = static_cast<TRndStaticRenderable*>(runner->m_pData);
-
 
 					if (pRenderable->m_smFlags & exclusionMask)
 					{
@@ -2569,17 +2571,13 @@ void TRndPortalAgent::FilterObjects() // FUNCTION: SHH 0x11115a00 // MATCH-PENDI
 						unsigned char clipCoherency = clipCache.GetPlane(camID);
 						unsigned char newClipCoherency = clipCoherency;
 
-
 						if (hull.TestSphere(pRenderable->m_boundSphere[RndOutBufferIndex], newClipCoherency) == VISIBILITY_FULL)
 						{
 							pRenderable->m_smFlags &= camIDMask;
 
-
 							m_visibleDynamicRenderables.DeleteElement();
 						}
 					}
-
-
 
 					runner = m_visibleDynamicRenderables.NextElement();
 				}
@@ -2587,10 +2585,8 @@ void TRndPortalAgent::FilterObjects() // FUNCTION: SHH 0x11115a00 // MATCH-PENDI
 				m_visibleDynamicRenderables.EndIterator();
 			}
 
-
 			pAntiHull++;
 		}
-
 
 		SplitModelsIntoMeshesAndAddToOutputRenderLists(m_visibleDynamicRenderables.GetHead(), *GetOutputList(RND_PORTALLIST_MOTIONBLUR, 0), *GetOutputList(RND_PORTALLIST_PROCGEOMETRY, 0));
 	}
@@ -2611,8 +2607,14 @@ void TRndPortalAgent::FilterObjects() // FUNCTION: SHH 0x11115a00 // MATCH-PENDI
 			{
 
 				pStaticList = s_linkMgrPool.New();
-
+#ifdef _XBOX // Cache assertion at 2611 on Xbox and 2615 on PC.
 				ASSERTMSG(pStaticList, "Out of link memory for visibilty caching!");
+
+
+#else
+				ASSERTMSG(pStaticList, "Out of link memory for visibilty caching!");
+#endif
+
 
 				*m_ppStaticCache = pStaticList;
 			}
@@ -2681,17 +2683,15 @@ void TRndPortalAgent::FilterObjects() // FUNCTION: SHH 0x11115a00 // MATCH-PENDI
 			}
 		}
 
-
 		outputListStatic->m_renderableList += *pStaticOutput;
 	}
 	else
 		outputListStatic->m_renderableList.Clear();
 
-
 	if (!bIsLight)
 	{
 		// Retail PC folds this debug switch to false; the Xbox 360 debug build reads it.
-		if (false && s_debugEnabledConditionalCull)
+		if (s_debugEnabledConditionalCull)
 			outputListAll->m_renderableList = outputListDynamic->m_renderableList;
 		else
 		{

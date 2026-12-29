@@ -415,7 +415,7 @@ void TRndWorld::SectorIsValid(TRndSector* pValidSector) // FUNCTION: SHH 0x11100
 
 
 
-void TRndWorld::PrepareForRendering() // FUNCTION: SHH 0x11100cb0 // STUB: SHH360 0x82928008
+void TRndWorld::PrepareForRendering() // FUNCTION: SHH 0x11100cb0 // FUNCTION: SHH360 0x82928008
 {
 	if (this && m_bWorldIsDirty)
 	{
@@ -461,6 +461,12 @@ void TRndWorld::PrepareForRendering() // FUNCTION: SHH 0x11100cb0 // STUB: SHH36
 }
 
 
+#ifdef _XBOX
+#include "../Geometry/RndIMM.h"
+#include "../Geometry/RndModel.hpp"
+#include "../Helpers/Rnd2DPrim.h"
+#include "../system/RndMemory.h"
+#endif
 
 
 
@@ -472,256 +478,250 @@ void TRndWorld::PrepareForRendering() // FUNCTION: SHH 0x11100cb0 // STUB: SHH36
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-void TRndWorld::ConstructOcclusionGeometry() // FUNCTION: SHH 0x11100fb0 // STUB: SHH360 0x82925a80
+void TRndWorld::ConstructOcclusionGeometry() // FUNCTION: SHH 0x11100fb0 // FUNCTION: SHH360 0x82925a80
 {
+#ifdef _XBOX
+	enum { MAX_PORTAL_VERTICES = 256, BOX_VERTICES = 18 };
+	for (unsigned int i = 0; i < m_nSectors; ++i)
+	{
+		TRndSector* pReferencedSector = m_sectors[i].GetPtr();
+
+		if (pReferencedSector && pReferencedSector->m_type != RND_SECTOR_SKYBOX)
+		{
+			TVector* pVertices = static_cast<TVector*>(TRndStackPool::Push(MAX_PORTAL_VERTICES * sizeof(TVector), RND_MEM_ALIGN_16));
+			unsigned int numVertices = 0;
+
+			if (pVertices)
+			{
+				for (unsigned int j = 0; j < m_nSectors; ++j)
+				{
+					if (i == j)
+						continue;
+
+					TRndSector* pSector = m_sectors[j].GetPtr();
+
+					if (pSector)
+					{
+						unsigned int numPortals = pSector->m_numPortals;
+						TRndPortal* pPortal = pSector->m_pPortals;
+
+						while (numPortals--)
+						{
+							if (!StrICmp(pPortal->m_pAdjacentSectorName, *pReferencedSector->m_fileName))
+							{
+								// Original code assumes the portal fans fit in the fixed vertex buffer.
+								for (unsigned int k = 1; k < pPortal->m_numVertices - 1; ++k)
+								{
+									pVertices[numVertices++] = pPortal->m_pVertices[0];
+									pVertices[numVertices++] = pPortal->m_pVertices[k];
+									pVertices[numVertices++] = pPortal->m_pVertices[k + 1];
+								}
+							}
+
+							++pPortal;
+						}
+					}
+				}
+
+
+
+				if (pReferencedSector->m_pPortalGeometry)
+				{
+					pReferencedSector->m_pPortalGeometry->MarkForDeletion();
+					pReferencedSector->m_pPortalGeometry = NULL;
+				}
+
+
+				if (numVertices)
+				{
+					TRndImmGeometry* pGeometry = TRndImmGeometry::Create(0, numVertices * 2, 0, 1, RND3DCOORD);
+
+					if (pGeometry)
+					{
+
+						pGeometry->SetMaterial(NULL, 2, RND_FINALBLEND_REPLACE, RND_ALPHATEST_NONE, 2.0f);
+
+						TRndImmStream& vtxStream = pGeometry->GetStream(IMMSTREAM_VERTEX);
+
+						if (vtxStream.Lock(0, -1))
+						{
+							for (int j = 0; j < numVertices; ++j)
+							{
+								vtxStream.SetPosition(pVertices[j]);
+								vtxStream.SetColor(255, 255, 255, 255);
+								vtxStream.Next();
+							}
+							// Reverse the winding so the portal occludes from either side.
+							for (int j = numVertices - 1; j >= 0; --j)
+							{
+								vtxStream.SetPosition(pVertices[j]);
+								vtxStream.SetColor(255, 255, 255, 255);
+								vtxStream.Next();
+							}
+
+							vtxStream.Unlock();
+						}
+
+						pReferencedSector->m_pPortalGeometry = pGeometry;
+					}
+				}
+
+				TRndStackPool::Pop();
+			}
+
+
+			if (pReferencedSector->m_type == RND_SECTOR_OUTDOOR)
+			{
+				unsigned int numVertices = 0;
+				unsigned int numModels = pReferencedSector->m_numModels;
+				TResource<TRndModel>* ppModel = pReferencedSector->m_pModels;
+
+				while (numModels--)
+				{
+
+					TResource<TRndModel> pModel = *ppModel;
+
+
+					unsigned int numMeshes = pModel->m_numMeshes;
+					TRndMeshStatic* pMesh = pModel->m_pMeshes;
+
+					while (numMeshes--)
+					{
+						numVertices += BOX_VERTICES;
+						++pMesh;
+					}
+					++ppModel;
+				}
+				if (numVertices && !pReferencedSector->m_pHullGeometry)
+				{
+
+
+					TRndImmGeometry* pGeometry = TRndImmGeometry::Create(0x41, numVertices, 0, 1, RND3DCOORD);
+
+					if (pGeometry)
+					{
+						pGeometry->SetMaterial(NULL, 2, RND_FINALBLEND_REPLACE, RND_ALPHATEST_NONE, 2.0f);
+
+						TRndImmStream& vtxStream = pGeometry->GetStream(IMMSTREAM_VERTEX);
+
+						if (vtxStream.Lock(0, -1))
+						{
+
+							unsigned int numModels = pReferencedSector->m_numModels;
+							TResource<TRndModel>* ppModel = pReferencedSector->m_pModels;
+
+							while (numModels--)
+							{
+
+								TResource<TRndModel> pModel = *ppModel;
+								unsigned int numMeshes = pModel->m_numMeshes;
+								TRndMeshStatic* pMesh = pModel->m_pMeshes;
+
+
+								while (numMeshes--)
+								{
+									TBoundBox bound;
+
+									pMesh->GetBoundBox(bound);
+									TVector minBox = bound.m_vMin;
+									TVector maxBox = bound.m_vMax;
+
+
+
+									vtxStream.SetPosition(minBox.x, minBox.y, minBox.z);
+									vtxStream.SetColor(255, 255, 255, 255);
+									vtxStream.Next();
+
+									vtxStream.SetPosition(minBox.x, maxBox.y, minBox.z);
+									vtxStream.SetColor(255, 255, 255, 255);
+									vtxStream.Next();
+
+									vtxStream.SetPosition(minBox.x, minBox.y, maxBox.z);
+									vtxStream.SetColor(255, 255, 255, 255);
+									vtxStream.Next();
+
+									vtxStream.SetPosition(minBox.x, maxBox.y, maxBox.z);
+									vtxStream.SetColor(255, 255, 255, 255);
+									vtxStream.Next();
+
+
+									vtxStream.SetPosition(maxBox.x, minBox.y, maxBox.z);
+									vtxStream.SetColor(255, 255, 255, 255);
+									vtxStream.Next();
+
+									vtxStream.SetPosition(maxBox.x, maxBox.y, maxBox.z);
+									vtxStream.SetColor(255, 255, 255, 255);
+									vtxStream.Next();
+
+
+									vtxStream.SetPosition(maxBox.x, minBox.y, minBox.z);
+									vtxStream.SetColor(255, 255, 255, 255);
+									vtxStream.Next();
+
+									vtxStream.SetPosition(maxBox.x, maxBox.y, minBox.z);
+									vtxStream.SetColor(255, 255, 255, 255);
+									vtxStream.Next();
+
+
+									vtxStream.SetPosition(minBox.x, minBox.y, minBox.z);
+									vtxStream.SetColor(255, 255, 255, 255);
+									vtxStream.Next();
+
+									vtxStream.SetPosition(minBox.x, maxBox.y, minBox.z);
+									vtxStream.SetColor(255, 255, 255, 255);
+									vtxStream.NextAndBreakStrip();
+
+
+									vtxStream.SetPosition(maxBox.x, maxBox.y, minBox.z);
+									vtxStream.SetColor(255, 255, 255, 255);
+									vtxStream.Next();
+
+									vtxStream.SetPosition(maxBox.x, maxBox.y, maxBox.z);
+									vtxStream.SetColor(255, 255, 255, 255);
+									vtxStream.Next();
+
+									vtxStream.SetPosition(minBox.x, maxBox.y, minBox.z);
+									vtxStream.SetColor(255, 255, 255, 255);
+									vtxStream.Next();
+
+									vtxStream.SetPosition(minBox.x, maxBox.y, maxBox.z);
+									vtxStream.SetColor(255, 255, 255, 255);
+									vtxStream.NextAndBreakStrip();
+
+
+									vtxStream.SetPosition(maxBox.x, minBox.y, maxBox.z);
+									vtxStream.SetColor(255, 255, 255, 255);
+									vtxStream.Next();
+
+									vtxStream.SetPosition(maxBox.x, minBox.y, minBox.z);
+									vtxStream.SetColor(255, 255, 255, 255);
+									vtxStream.Next();
+
+									vtxStream.SetPosition(minBox.x, minBox.y, maxBox.z);
+									vtxStream.SetColor(255, 255, 255, 255);
+									vtxStream.Next();
+
+									vtxStream.SetPosition(minBox.x, minBox.y, minBox.z);
+									vtxStream.SetColor(255, 255, 255, 255);
+									vtxStream.NextAndBreakStrip();
+
+									++pMesh;
+								}
+
+								++ppModel;
+							}
+
+							vtxStream.Unlock();
+						}
+
+						pReferencedSector->m_pHullGeometry = pGeometry;
+					}
+				}
+			}
+		}
+	}
+#endif
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 

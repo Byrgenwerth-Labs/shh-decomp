@@ -125,7 +125,11 @@ private:
 public:
 	static const TVector& GetAllSectorsBottom() { return s_allSectorsBottom; } // FUNCTION: SHH360 0x829436d8 ?GetAllSectorsBottom@TRndPortalAgent@@SAABUTVector@@XZ
 	static const TVector& GetAllSectorsTop() { return s_allSectorsTop; } // FUNCTION: SHH360 0x829436e8 ?GetAllSectorsTop@TRndPortalAgent@@SAABUTVector@@XZ
+#ifdef _XBOX
 	static bool s_debugEnabledConditionalCull;
+#else
+	static const bool s_debugEnabledConditionalCull = false;
+#endif
 	TRndPortalHull* m_pAntiHullStack;
 	int m_antiHullIndex;
 	TRndPortalHull* m_pHullStack;

@@ -210,14 +210,18 @@ void TRndVFXHeatHaze::PreRenderUpdateState() // FUNCTION: SHH 0x1115fb70 // STUB
 
 
 
-void TRndVFXHeatHaze::Render() // FUNCTION: SHH 0x1115fba0 // STUB: SHH360 0x8297e060
+void TRndVFXHeatHaze::Render() // FUNCTION: SHH 0x1115fba0 // FUNCTION: SHH360 0x8297e060
 {
 	if (!TRndCameraState::GetCurrent() || !gs_pPerlinTexture.IsPtrValid())
 		return;
 
 	TRndCameraState::PushCurrent(TRndCameraState::GetCurrent());
 	TRndCameraState::BeginContext(0, false);
+#ifdef _XBOX
+	TRndCameraState::SetRenderTarget(TRndDisplayManager::GetBackBufferRenderTarget(), true);
+#else
 	TRndCameraState::SetRenderTarget(TRndFrameBuffer(TRndDisplayManager::GetBackBufferRenderTarget()), true);
+#endif
 
 	TRndDriver::SetVertexShader(gs_pVFXHeatHaze_VSPassThru);
 	TRndDriver::SetPixelShader(gs_pVFXHeatHaze_PS);
@@ -263,9 +267,15 @@ void TRndVFXHeatHaze::Render() // FUNCTION: SHH 0x1115fba0 // STUB: SHH360 0x829
 	TMatrix4 worldMatrix;
 	const TVector& eyePos = TRndCameraState::GetCurrent()->GetMatrix().rl;
 	worldMatrix.Identity();
+#ifdef _XBOX
+	worldMatrix.rl = eyePos;
+	TRndCameraState::SetWorldMtx(&worldMatrix);
+	TRndDriver::SetVertexShaderMatrix4x4(0, (const float*)&TRndCameraState::GetShaderScreenMatrix(), 0, 1);
+#else
 	worldMatrix.GetTranslation() = eyePos;
 	TRndCameraState::SetWorldMtx(&worldMatrix);
 	TRndDriver::SetVertexShaderConstant(0, (const float*)&TRndCameraState::GetShaderScreenMatrix(), 0, 1, 4);
+#endif
 
 	TRndDriver::RenderStates_SetToDefault();
 	TRndDriver::CullMode_Set(D3DCULL_NONE);
@@ -280,16 +290,6 @@ void TRndVFXHeatHaze::Render() // FUNCTION: SHH 0x1115fba0 // STUB: SHH360 0x829
 
 	TRndCameraState::EndContext();
 	TRndCameraState::PopCurrent();
-
-
-
-
-
-
-
-
-
-
 
 
 

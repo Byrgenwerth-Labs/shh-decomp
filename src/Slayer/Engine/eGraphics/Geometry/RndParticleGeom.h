@@ -105,7 +105,11 @@ struct TRndParticleGroup : public TRndDynamicRenderable
 	virtual void SynchronizeForMultiThreading();
 	TRndParticleGroup();
 	void SetLength(unsigned int length);
+#ifdef _XBOX
+	unsigned int GetNumParticles() { return m_particle[RndThreadIndex()].Length(); }
+#else
 	unsigned int GetNumParticles() { return m_particle[0].Length(); }
+#endif
 	void Clear();
 	virtual void MarkForDeletion();
 	void AddToRenderList(const int renderList);

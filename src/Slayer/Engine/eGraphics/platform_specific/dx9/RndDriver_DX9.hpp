@@ -580,30 +580,30 @@ inline void TRndDriver::SetVertexSamplerState(unsigned int samplerStage, TRndSam
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-inline unsigned int TRndDriver::GetNewQueryIndex() // FUNCTION: SHH 0x1113f4f0 // STUB: SHH360 0x82956810
+RND_FORCEINLINE unsigned int TRndDriver::GetNewQueryIndex() // FUNCTION: SHH 0x1113f4f0 // FUNCTION: SHH360 0x82956810
 {
 	unsigned short queryIndex = TRndPlatformDriver::m_queryIndex;
 
+#ifdef _XBOX
+	ASSERTMSG(queryIndex < RND_MAX_QUERIES, "Out of queries!");
+#else
+	// The PC driver records this check at line 602, the Xbox driver at 588.
+
+
+
+
+
+
+
+
+
+
 
 	ASSERTMSG(queryIndex < RND_MAX_QUERIES, "Out of queries!");
+#endif
 	TRndPlatformDriver::m_queryIndex++;
 	return queryIndex;
 }
-
 
 
 

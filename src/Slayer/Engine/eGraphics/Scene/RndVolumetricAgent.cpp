@@ -127,31 +127,22 @@ void TRndVolumetricAgent::SetupVolAttenParams(bool directionAttenEnabled, float 
 	float values[3] = { float(directionAttenEnabled != false), float(directionAttenEnabled == false), globalAtten0to1 };
 	TRndDriver::SetPixelShaderConstant(VOL_ATTENUATION_PARAMETERS, values, 0, 1, 1);
 }
-
-
-
-
-
-
-void TRndVolumetricAgent::PrepareForVolumetricRendering(TRndTexture* pPenetrationBuffer, unsigned int windowWidth, unsigned int windowHeight, float defaultminz, float defaultmaxz, float densityScale, float densityPower, float densityClamp, float attenuationRange, float attenuationPower, float currentRangeScale, float currentRangeShift, unsigned int volumetricDensityAttenParamsReg, unsigned int volLightAttenReg, unsigned int rangeRescaleReg) // FUNCTION: SHH 0x1113ffe0 // STUB: SHH360 0x8295da90
+void TRndVolumetricAgent::PrepareForVolumetricRendering(TRndTexture* pPenetrationBuffer, unsigned int windowWidth, unsigned int windowHeight, float defaultminz, float defaultmaxz, float densityScale, float densityPower, float densityClamp, float attenuationRange, float attenuationPower, float currentRangeScale, float currentRangeShift, unsigned int volumetricDensityAttenParamsReg, unsigned int volLightAttenReg, unsigned int rangeRescaleReg) // FUNCTION: SHH 0x1113ffe0 // FUNCTION: SHH360 0x8295da90
 {
 	pPenetrationBuffer->SetDiscardFlag();
+#ifdef _XBOX
+	TRndCameraState::SetRenderTarget(pPenetrationBuffer, false);
+#else
 	TRndCameraState::SetRenderTarget(TRndFrameBuffer(pPenetrationBuffer), false);
-
-
-
-
-
+#endif
 	TRndCameraState::SetViewport(TRectangle(0.0f, 0.0f, (float)windowWidth, (float)windowHeight), false, defaultminz, defaultmaxz);
 	TRndDriver::ClearFrameBuffer(1, TColor(255, 0, 0, 0), 1.0f, 0);
 	TRndDriver::SetDepthTexture(0, TRndDisplayManager::GetDefaultDepthBuffer(), false);
-
-	TRndDriver::BlendFunc_Set(2, 1, 2, 2, 1, 1);
+	TRndDriver::BlendFunc_Set(D3DBLEND_ONE, D3DBLENDOP_ADD, D3DBLEND_ONE, D3DBLEND_ONE, D3DBLENDOP_ADD, D3DBLEND_ZERO);
 	TRndDriver::BlendEnable_Set(1);
 	TRndDriver::DepthTest_Set(0, 0);
 	TRndDriver::AlphaTestEnable_Set(0);
 	TRndDriver::ZBias_Set(0.0f, 0.0f);
-
 	TRndDriver::SetVertexShader(gpVShaderFogBuffer);
 	TRndDriver::SetPixelShader(gpPShaderFogBuffer);
 
@@ -166,10 +157,18 @@ void TRndVolumetricAgent::PrepareForVolumetricRendering(TRndTexture* pPenetratio
 	TRndDriver::SetPixelShaderConstant(0, (const float*)&cameraMtx.rl, 0, 1, 1);
 	TRndDriver::SetPixelShaderVPOSToUVScaleConstant(0x6f, pPenetrationBuffer->Height(), windowWidth, windowHeight);
 
+#ifdef _XBOX
+	float densityAttenuationParams[4] = { (float)(1.0f / densityScale), densityPower, densityClamp, 0.0f };
+#else
 	float densityAttenuationParams[4] = { (float)(1.0 / densityScale), densityPower, densityClamp, 0.0f };
+#endif
 	TRndDriver::SetPixelShaderConstant(volumetricDensityAttenParamsReg, densityAttenuationParams, 0, 1, 1);
 
+#ifdef _XBOX
+	float lightAttenuationParams[4] = { (float)(1.0f / attenuationRange), attenuationPower, 0.0f, 0.0f };
+#else
 	float lightAttenuationParams[4] = { (float)(1.0 / attenuationRange), attenuationPower, 0.0f, 0.0f };
+#endif
 	TRndDriver::SetPixelShaderConstant(volLightAttenReg, lightAttenuationParams, 0, 1, 1);
 
 	SetRangeRescaleConstant(currentRangeScale, currentRangeShift, rangeRescaleReg);
@@ -183,42 +182,45 @@ void TRndVolumetricAgent::PrepareForVolumetricRendering(TRndTexture* pPenetratio
 	TRndDriver::SetPixelShaderConstant(0x73, fogVolConstants, 0, 1, 1);
 
 	float viewport[4] = {
+#ifdef _XBOX
+		(float)(1.0f / TRndCameraState::GetViewportConstants().x),
+		(float)(1.0f / TRndCameraState::GetViewportConstants().y),
+#else
 		(float)(1.0 / TRndCameraState::GetViewportConstants().x),
 		(float)(1.0 / TRndCameraState::GetViewportConstants().y),
+#endif
 		-TRndCameraState::GetViewportConstants().z,
 		-TRndCameraState::GetViewportConstants().w
 	};
 	const TMatrix4x4& projMatrix = TRndCameraState::GetProjectionMatrix();
+#ifdef _XBOX
+	float invProjectionScales[2] = { (float)(1.0f / projMatrix.rx.x), (float)(1.0f / projMatrix.ry.y) };
+#else
 	float invProjectionScales[2] = { (float)(1.0 / projMatrix.rx.x), (float)(1.0 / projMatrix.ry.y) };
+#endif
 
 	TRndDriver::SetPixelShaderConstant(0x74, viewport, 0, 1, 1);
 	TRndDriver::SetPixelShaderConstant(0x75, invProjectionScales, 0, 1, 1);
 
 	const TMatrix4x4& invViewMatrix = TRndCameraState::GetShaderCameraMatrix();
+#ifdef _XBOX
+	TRndDriver::SetPixelShaderMatrix4x4(0x76, (const float*)&invViewMatrix, 0, 1);
+#else
 	TRndDriver::SetPixelShaderConstant(0x76, (const float*)&invViewMatrix, 0, 1, 4);
+#endif
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
-void TRndVolumetricAgent::RenderIntoPenetrationBuffer(TRndRenderable* pRenderable, const TVector& origin, const TVector& shineDir, unsigned int volOriginReg, unsigned int writeoutMaskReg, unsigned int volumetricZReg) // FUNCTION: SHH 0x111404a0 // STUB: SHH360 0x8295e9c0
+void TRndVolumetricAgent::RenderIntoPenetrationBuffer(TRndRenderable* pRenderable, const TVector& origin, const TVector& shineDir, unsigned int volOriginReg, unsigned int writeoutMaskReg, unsigned int volumetricZReg) // FUNCTION: SHH 0x111404a0 // FUNCTION: SHH360 0x8295e9c0
 {
 	TRndDriver::SetPixelShaderConstant(volOriginReg, (const float*)&origin, 0, 1, 1);
-
 	pRenderable->PrepareRender();
-
 	TRndDriver::SetVertexShaderConstant(0, (const float*)&TRndCameraState::GetShaderScreenMatrix(), 0, 1, 4);
 	{
+#ifdef _XBOX
+		const TMatrix4* pWorldTransform = &((TRndDynamicRenderable*)pRenderable)->GetWorldTransform();
+#else
 		const TMatrix4* pWorldTransform = &((TRndDynamicRenderable*)pRenderable)->m_worldTransform[0];
+#endif
 		static TMatrix4x4 transposedWorldTransform;
 		transposedWorldTransform.rx.x = pWorldTransform->rx.x;
 		transposedWorldTransform.rx.y = pWorldTransform->ry.x;
@@ -234,17 +236,15 @@ void TRndVolumetricAgent::RenderIntoPenetrationBuffer(TRndRenderable* pRenderabl
 		transposedWorldTransform.rz.w = pWorldTransform->rl.z;
 		TRndDriver::SetVertexShaderConstant(4, (const float*)&transposedWorldTransform, 0, 1, 3);
 	}
-
 	TRndDriver::SetPixelShaderConstant(volumetricZReg, (const float*)&shineDir, 0, 1, 1);
-
 	static float maskAdditive[4] = { 1.0f, 0.0f, 0.0f, 0.0f };
 	TRndDriver::SetPixelShaderConstant(writeoutMaskReg, maskAdditive, 0, 1, 1);
-	TRndDriver::CullMode_Set(3);
+	TRndDriver::CullMode_Set(D3DCULL_CCW);
 	pRenderable->Render();
 
 	static float maskSubtractive[4] = { 0.0f, 1.0f, 0.0f, 0.0f };
 	TRndDriver::SetPixelShaderConstant(writeoutMaskReg, maskSubtractive, 0, 1, 1);
-	TRndDriver::CullMode_Set(2);
+	TRndDriver::CullMode_Set(D3DCULL_CW);
 	pRenderable->Render();
 }
 
@@ -372,13 +372,13 @@ void TRndVolumetricAgent::FitRenderPassIntoPrecisionRange(const TVolumetricRende
 
 
 
-
-
-
-
-float TRndVolumetricAgent::SimulatePixelShaderCalcs(TRndVolumetric* pVol, const TVector& worldPos, const TVector& eyePos) // FUNCTION: SHH 0x11140740 // STUB: SHH360 0x8295ed60
+float TRndVolumetricAgent::SimulatePixelShaderCalcs(TRndVolumetric* pVol, const TVector& worldPos, const TVector& eyePos) // FUNCTION: SHH 0x11140740 // FUNCTION: SHH360 0x8295ed60
 {
+#ifdef _XBOX
+	TMatrix4 worldMtx(pVol->GetWorldTransform());
+#else
 	TMatrix4 worldMtx(pVol->m_worldTransform[0]);
+#endif
 	TRndCameraState::SetWorldMtx(&worldMtx);
 	TVector4 pos;
 	pos.x = worldPos.x;
@@ -424,7 +424,7 @@ void TRndVolumetricAgent::CalcFinalPixelValueRange(TRndVolumetric* pVol, const T
 
 
 
-void TRndVolumetricAgent::RenderVolumetricPassIntoPenetrationBuffer(const TVolumetricRenderingPass* pVolumetricPass) // FUNCTION: SHH 0x11140830 // STUB: SHH360 0x8295f008
+void TRndVolumetricAgent::RenderVolumetricPassIntoPenetrationBuffer(const TVolumetricRenderingPass* pVolumetricPass) // FUNCTION: SHH 0x11140830 // FUNCTION: SHH360 0x8295f008
 {
 	for (unsigned int rendNdx = 0; rendNdx < pVolumetricPass->m_numRenderables; ++rendNdx)
 	{
@@ -436,22 +436,28 @@ void TRndVolumetricAgent::RenderVolumetricPassIntoPenetrationBuffer(const TVolum
 		TVector eyeToOrigin = origin - TRndCameraState::GetCameraMatrix().rl;
 		float planeDelta = TRndMaterial::s_fogVolFarPlane - TRndMaterial::s_fogVolNearPlane;
 		float len = eyeToOrigin.Length() - TRndMaterial::s_fogVolNearPlane;
+#ifdef _XBOX
+		float intensity = (planeDelta != 0.0f) ? (len / planeDelta) : 0.0f;
+		if (intensity > 1.0f)
+			intensity = 1.0f;
+		if (intensity < 0.0f)
+			intensity = 0.0f;
+		intensity = 1.0f - intensity;
+#else
 		float intensity = (planeDelta != 0.0) ? (len / planeDelta) : 0.0;
 		if (intensity > 1.0)
 			intensity = 1.0f;
 		if (intensity < 0.0)
 			intensity = 0.0f;
 		intensity = 1.0 - intensity;
+#endif
 
 		SetupVolAttenParams(true, intensity);
 		RenderIntoPenetrationBuffer(pVolumetric, origin, pVolumetric->GetShineDirection(), 0x68, 0x6e, 0x69);
 	}
 }
 
-
-
-
-void TRndVolumetricAgent::ApplyVolumetricPenetrationToBackBuffer(const TVolumetricRenderingPass* pVolumetricPass, unsigned int bufferHeight, unsigned int windowWidth, unsigned int windowHeight, float currentRangeScale) // FUNCTION: SHH 0x111409e0 // STUB: SHH360 0x8295f128
+void TRndVolumetricAgent::ApplyVolumetricPenetrationToBackBuffer(const TVolumetricRenderingPass* pVolumetricPass, unsigned int bufferHeight, unsigned int windowWidth, unsigned int windowHeight, float currentRangeScale) // FUNCTION: SHH 0x111409e0 // FUNCTION: SHH360 0x8295f128
 {
 	TRndCameraState::SetRenderTarget(TRndFrameBuffer(TRndDisplayManager::GetBackBufferRenderTarget(), false), true);
 	TRndDriver::SetPixelShader(gpPShaderFullScreen);
@@ -461,33 +467,27 @@ void TRndVolumetricAgent::ApplyVolumetricPenetrationToBackBuffer(const TVolumetr
 	TRndDriver::SetPixelShaderConstant(0x70, (const float*)&color, 0, 1, 1);
 
 	float densityAttenuationParams[4] = {
+#ifdef _XBOX
+		(1.0f / pVolumetricPass->m_densityScale) / currentRangeScale,
+#else
 		(float)(1.0 / pVolumetricPass->m_densityScale / currentRangeScale),
+#endif
 		pVolumetricPass->m_densityPower,
 		pVolumetricPass->m_densityClamp,
 		0.0f
 	};
 	TRndDriver::SetPixelShaderConstant(0x6c, densityAttenuationParams, 0, 1, 1);
 
-	TRndDriver::CullMode_Set(1);
+	TRndDriver::CullMode_Set(D3DCULL_NONE);
 	TRndDriver::BlendEnable_Set(1);
 	TRndDriver::SetTexture(1, gpPenetrationBuffer);
-	TRndDriver::SetSamplerState(1, (TRndSamplerState)0x10, 3);
-	TRndDriver::SetSamplerState(1, (TRndSamplerState)0x21, 3);
-	TRndDriver::SetSamplerState(1, (TRndSamplerState)0x54, 1);
-	TRndDriver::SetSamplerState(1, (TRndSamplerState)0x65, 1);
-	TRndDriver::SetSamplerState(1, (TRndSamplerState)0x76, 0);
+	TRndDriver::SetSamplerState(1, RND_SMP_ADDRESSU, D3DTADDRESS_CLAMP);
+	TRndDriver::SetSamplerState(1, RND_SMP_ADDRESSV, D3DTADDRESS_CLAMP);
+	TRndDriver::SetSamplerState(1, RND_SMP_MAGFILTER, D3DTEXF_POINT);
+	TRndDriver::SetSamplerState(1, RND_SMP_MINFILTER, D3DTEXF_POINT);
+	TRndDriver::SetSamplerState(1, RND_SMP_MIPFILTER, D3DTEXF_NONE);
 	TRndVFX::DrawQuad(0.0f, 0.0f, 1.0f, 1.0f);
 }
-
-
-
-
-
-
-
-
-
-
 
 
 

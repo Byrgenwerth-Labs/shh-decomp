@@ -278,7 +278,7 @@ void TRndGeometry::MemoryImagePostLoad() // FUNCTION: SHH 0x110418a0 // STUB: SH
 
 
 
-void TRndGeometry::LoadFromArchive(TArchive& archive) // FUNCTION: SHH 0x11041aa0 // STUB: SHH360 0x8285ff38
+void TRndGeometry::LoadFromArchive(TArchive& archive) // FUNCTION: SHH 0x11041aa0 // STUB: SHH360 0x8285ff38 // Vertex stream address calculations have reversed index operands.
 {
 	unsigned int tag;
 	archive << tag;
@@ -292,15 +292,20 @@ void TRndGeometry::LoadFromArchive(TArchive& archive) // FUNCTION: SHH 0x11041aa
 		archive << m_boneGroupID;
 		if (m_boneGroupID != -1)
 		{
-			m_stateFlags += 0x4001000;
+#ifdef _XBOX
+			enum { skinningFlags = 0x4001200 };
+#else
+			enum { skinningFlags = 0x4001000 };
+#endif
+			m_stateFlags += skinningFlags;
 			if (m_pParent)
 			{
 				TRndRenderable* pParent = const_cast<TRndStaticRenderable*>(m_pParent);
-				pParent->m_stateFlags += 0x4001000;
+				pParent->m_stateFlags += skinningFlags;
 				if (m_pParent->m_pParent)
 				{
 					pParent = const_cast<TRndStaticRenderable*>(pParent->m_pParent);
-					pParent->m_stateFlags += 0x4001000;
+					pParent->m_stateFlags += skinningFlags;
 				}
 			}
 		}
@@ -375,11 +380,6 @@ void TRndGeometry::LoadFromArchive(TArchive& archive) // FUNCTION: SHH 0x11041aa
 #else
 			m_pVtxStreams[i].m_pVertexBuffer = TRndResourceManager::CreateVertexBuffer(streamSize, 0, D3DPOOL_MANAGED, false);
 #endif
-
-
-
-
-
 
 
 
@@ -712,148 +712,148 @@ void TRndGeometry::LoadFromArchive(TArchive& archive) // FUNCTION: SHH 0x11041aa
 	{
 		SetLightmappedSortFlag();
 	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+#ifdef _XBOX
+	MergeFlags();
+#endif
 	if (m_pParent)
 	{
 		TRndRenderable* pParent = const_cast<TRndStaticRenderable*>(m_pParent);
+#ifdef _XBOX
+		pParent->MergeFlags();
+#endif
 		if (m_pParent->m_pParent)
 		{
 			pParent = const_cast<TRndStaticRenderable*>(pParent->m_pParent);
+#ifdef _XBOX
+			pParent->MergeFlags();
+#endif
 		}
 	}
+
+
+
 	LoadHackForVertexBufferSkinning();
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-void TRndGeometry::LoadHackForVertexBufferSkinning() // FUNCTION: SHH 0x11042fc0 // STUB: SHH360 0x8285f240
+void TRndGeometry::LoadHackForVertexBufferSkinning() // FUNCTION: SHH 0x11042fc0 // FUNCTION: SHH360 0x8285f240
 {
+#ifdef _XBOX
+	if (m_boneGroupID == -1)
+		return;
+
+	ASSERT(m_pVtxFormat);
+
+	// Keep the existing streams and append the matrices as a separate stream.
 
 
 
 
+	TRndVtxFormat::Begin(m_pVtxFormat->GetNumAttributes() + 2);
+
+
+	const TRndVtxAttribute* oldAttributes = m_pVtxFormat->GetAttributes();
+	int highestStreamID = 0;
+	for (int i = 0; i < m_pVtxFormat->GetNumAttributes(); ++i)
+	{
+		if (oldAttributes[i].m_usage != RND_VTXATTRIBUTEUSAGE_STREAMDELIMITER)
+		{
+			TRndVtxFormat::AddVtxAttribute(oldAttributes[i].m_usage, oldAttributes[i].m_size);
+		}
+		else
+		{
+			TRndVtxFormat::AddStreamDelimiter(oldAttributes[i].a.m_streamID);
+			if (oldAttributes[i].a.m_streamID > highestStreamID)
+				highestStreamID = oldAttributes[i].a.m_streamID;
+		}
+	}
+
+
+	TRndVtxFormat::AddStreamDelimiter(highestStreamID + 1);
 
 
 
+	TRndVtxFormat::AddVtxAttribute(RND_VTXATTRIBUTEUSAGE_SKINNINGMATRICES, RND_VTXATTRIBUTESIZE_FLOAT32_4);
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+	m_pVtxFormat = TRndVtxFormat::EndAndRegister(true);
+#endif
 }
 
 

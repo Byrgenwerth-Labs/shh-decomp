@@ -556,7 +556,7 @@ void TFXStripInstance::RenderStripDebug() // FUNCTION: SHH 0x1100c240 // FUNCTIO
 // FUNCTION: SHH 0x1100cd80 ?GetTypeInfo@TFXStripInstance@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x8283dd88
 // FUNCTION: SHH 0x1100cdb0 ?GetParentTypeInfo@TFXStripInstance@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x8283ddc0
 // FUNCTION: SHH 0x1100cde0 ?GetTypeName@TFXStripInstance@@UAEPBDXZ // FUNCTION: SHH360 0x8283dd78
-// FUNCTION: SHH 0x1100dd20 ??C?$TResource@UTFXStripTemplate@@@@QBEPBUTFXStripTemplate@@XZ // Recover the const resource dereference and its assertion site. // STUB: SHH360 0x8283dff0
+// FUNCTION: SHH 0x1100dd20 ??C?$TResource@UTFXStripTemplate@@@@QBEPBUTFXStripTemplate@@XZ // Recover the const resource dereference and its assertion site. // FUNCTION: SHH360 0x8283dff0
 // FUNCTION: SHH 0x1100ddd0 ?Tick@?$TFXStripInterpolator@M@@QAEXM@Z // FUNCTION: SHH360 0x8283d848
 // FUNCTION: SHH 0x1100de50 ?GetInterpolant@?$TFXStripInterpolator@M@@QBEMXZ // FUNCTION: SHH360 0x8283d880
 // FUNCTION: SHH 0x1100df00 ??0?$TFXStripInterpolator@UTRGBA@@@@QAE@ABUTRGBA@@0M@Z // FUNCTION: SHH360 0x8283d8e8

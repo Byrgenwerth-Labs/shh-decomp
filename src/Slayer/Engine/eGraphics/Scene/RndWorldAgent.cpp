@@ -10,9 +10,9 @@ TRndWorldAgent::TRndWorldAgent() // FUNCTION: SHH 0x11142380 // FUNCTION: SHH360
 	InitLists(1, 0, 1);
 	m_shadowMapAgent.SetProceduralGeometryAgent(&m_procGeometryAgent);
 }
-
-
-
+#ifdef _XBOX
+#include "../system/RndCameraState.hpp"
+#endif
 
 
 TRndWorldAgent::~TRndWorldAgent() // FUNCTION: SHH 0x111424e0 // FUNCTION: SHH360 0x82960728
@@ -140,7 +140,7 @@ void TRndWorldAgent::ExecuteZPrePassAndLightFrustumConditionalRendering(TRndCame
 #include "RndCamera.hpp"
 #include "../ViewportFX/RndVFXManager.h"
 
-void TRndWorldAgent::Execute() // FUNCTION: SHH 0x11142630 // MATCH-PENDING: R17, constant-false debug condition (X360 tests TRndPortalAgent::s_debugEnabledConditionalCull; PC compiled it out) and a zero sorting flag (X360 0x20); owner ruling pending // STUB: SHH360 0x82960870
+void TRndWorldAgent::Execute() // FUNCTION: SHH 0x11142630 // STUB: SHH360 0x82960870 // Xbox records the timer calls five lines earlier than PC.
 {
 	TRndSceneLink* camera = m_pInputLists[0]->m_cameraList.GetHead();
 
@@ -346,11 +346,11 @@ void TRndWorldAgent::Execute() // FUNCTION: SHH 0x11142630 // MATCH-PENDING: R17
 		sortingHints |= 0x100000;
 
 		if (!pCamera->IsReflection())
-			sortingHints |= 0; // X360 ORs 0x20 here; the PC flag is zero (R36)
+			sortingHints |= RND_EXEC_CONDITIONAL_CULL;
 
 		m_sortingAgent.SetExecutionHints(sortingHints);
 
-		if (false && TRndPortalAgent::s_debugEnabledConditionalCull)
+		if (TRndPortalAgent::s_debugEnabledConditionalCull)
 		{
 
 			m_sortingAgent.SetInputList(RND_SORTINPUTLIST_NORMAL0, &pCameraCacheRunner->m_pStatic);

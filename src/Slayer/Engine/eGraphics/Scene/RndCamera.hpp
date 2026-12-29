@@ -196,7 +196,7 @@ inline const TMatrix4x4& TRndCamera::GetProjMatrix() // FUNCTION: SHH360 0x8292d
 	return m_projMatrix;
 }
 
-inline const TMatrix4x4& TRndCamera::GetShaderTextureMatrix()
+RND_FORCEINLINE const TMatrix4x4& TRndCamera::GetShaderTextureMatrix()
 {
 	if (m_bIsDirty)
 		Update();

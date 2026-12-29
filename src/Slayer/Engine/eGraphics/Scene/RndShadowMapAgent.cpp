@@ -901,7 +901,7 @@ void TRndShadowMapAgent::SynchronizeRegisteredProjectors() // FUNCTION: SHH 0x11
 }
 
 
-void TRndShadowMapAgent::ResetEverything() // FUNCTION: SHH 0x11129080 // STUB: SHH360 0x82949798
+void TRndShadowMapAgent::ResetEverything() // FUNCTION: SHH 0x11129080 // STUB: SHH360 0x82949798 // Shadow grid statics have different offsets and several atlas sums have reversed operands.
 {
 	if (s_shadowMapScaleRequested != s_shadowMapScale)
 	{
@@ -917,15 +917,15 @@ void TRndShadowMapAgent::ResetEverything() // FUNCTION: SHH 0x11129080 // STUB: 
 			s_gridResResolution = SUN_ATLAS_BLOCK_SIZE;
 		s_gridResTexStep = s_gridResResolution >> 1;
 		const float gridResTexStep = static_cast<float>(s_gridResTexStep);
+#ifdef _XBOX
+		const float gridResTotalWidth = static_cast<float>(s_gridResTexStep) * 4.0f;
+		const float gridResTotalHeight = static_cast<float>(s_gridResTexStep) * 4.0f;
+#else
 		const float gridResTotalWidth = static_cast<float>(s_gridResTexStep) * 4.0;
 		const float gridResTotalHeight = static_cast<float>(s_gridResTexStep) * 4.0;
+#endif
 		TRndAtlasClamp::s_gridResTotalWidth = gridResTotalWidth;
 		TRndAtlasClamp::s_gridResTotalHeight = gridResTotalHeight;
-
-
-
-
-
 
 
 

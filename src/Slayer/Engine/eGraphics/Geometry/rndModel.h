@@ -36,7 +36,6 @@ struct TFileName;
 
 
 
-
 enum TRndPSDDriverBoneOperation
 {
 	RND_PSD_DRIVER_ROTATE_X = 0,
@@ -123,8 +122,10 @@ protected:
 	TResource<TRndTexture> m_pLightmap;
 	TResource<TRndModel> m_resource;
 	friend struct TRndShadowMapAgent; friend struct TRndProcGeometryAgent; friend struct TRndPortalAgent; friend struct TRndMeshStatic; friend struct TRndMeshRef; friend struct TRndClothMesh; friend struct TRndMemImage; friend struct TRndSector;
+#ifdef _XBOX
+	friend struct TRndWorld;
+#endif
 	TRndModel(const TRndModel&);
-
 public:
 	const TResource<TRndTexture>& GetLightmap() const { return m_pLightmap; }
 	const char* GetName() const { return m_pName; } bool IsSkinned() const { return m_pBoneData != 0; } TRndBoneData* GetBoneData() const { return m_pBoneData; } TRndBlendShapeData* GetBlendShapeData() const { return m_pBlendShapeData; } TRndPSDData* GetPSDData() const { return m_pPSDData; } unsigned int GetNumPSDEntries() const { if (m_pPSDData) return m_pPSDData->m_numDriverBoneEntries; else return 0; } unsigned int GetNumBlendShapes() const { if (m_pBlendShapeData) return m_pBlendShapeData->m_numBlendShapes; else return 0; }
@@ -157,7 +158,6 @@ public:
 	virtual void SetVisibilityForNormalCameras(bool bIsVisible);
 	virtual void SetVisibilityForReflectionCameras(bool bIsVisible);
 	virtual void LoadFromArchiveIntermediate(TArchive& archive, bool ignoreMaterials);
-
 	TArray<TRndLight*> m_dExclusionLights;
 	void GetMeshEntries(TArray<TRndMeshEntry>& dList) const;
 	unsigned short GetNumMeshes() const;
