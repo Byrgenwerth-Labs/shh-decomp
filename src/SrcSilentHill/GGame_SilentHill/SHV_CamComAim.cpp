@@ -796,7 +796,7 @@ void TCamComAim::BlendFinal(bool BlendingIn) // FUNCTION: SHH 0x10cf1730 // FUNC
 
 
 
-void TCamComAim::ReceiveMessage(int MessageId, TScriptMessage* pScriptMessage) // FUNCTION: SHH 0x10cf1740 // STUB: SHH360 0x82a55c10
+void TCamComAim::ReceiveMessage(int MessageId, TScriptMessage* pScriptMessage) // FUNCTION: SHH 0x10cf1740 // FUNCTION: SHH360 0x82a55c10
 {
 	if (pScriptMessage)
 	{
@@ -867,9 +867,12 @@ void TCamComAim::ReceiveMessage(int MessageId, TScriptMessage* pScriptMessage) /
 			else
 			{
 				--m_pathPointIndex;
+#ifdef _XBOX
+				float interpElapsedTime = GetInterpT(path, m_pathPointIndex) + deltaRange + m_interp.m_elapsed;
+#else
 				float interpElapsedTime = (m_interp.m_elapsed + deltaRange) + GetInterpT(path, m_pathPointIndex);
+#endif
 				bool bTickToEnd = true;
-
 				while (m_pathPointIndex > 0)
 				{
 					if (interpElapsedTime > 0.0f)
@@ -881,7 +884,6 @@ void TCamComAim::ReceiveMessage(int MessageId, TScriptMessage* pScriptMessage) /
 					--m_pathPointIndex;
 				}
 				SetUpInterp(m_interp, path, m_dWaypoints, m_pathPointIndex);
-
 				if (!bTickToEnd || interpElapsedTime > 0.0f)
 				{
 					m_interp.Tick(interpElapsedTime);
@@ -907,8 +909,6 @@ void TCamComAim::ReceiveMessage(int MessageId, TScriptMessage* pScriptMessage) /
 		}
 	}
 }
-
-
 
 
 

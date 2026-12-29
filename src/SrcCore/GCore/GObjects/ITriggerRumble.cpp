@@ -76,3 +76,6 @@ void ITriggerRumble::Prop_Serialize() // FUNCTION: SHH 0x104f5a60 // FUNCTION: S
 // FUNCTION: SHH360 0x8251a0a0 ??0?$TScriptDefTemplate@UITriggerRumble@@@@QAA@PBD0IH@Z
 // FUNCTION: SHH360 0x8251a0e8 ?GetRTTIName@ITriggerRumble@@SAPBDXZ
 // FUNCTION: SHH360 0x8251a220 ?GetRTTI@ITriggerRumble@@SA?AUTTypeInfoPrim@@XZ
+
+// FUNCTION: SHH360 0x83190f78 static ??__E__s_ITriggerRumbleScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832deb90 static ??__F__s_ITriggerRumbleScriptDef@@YAXXZ

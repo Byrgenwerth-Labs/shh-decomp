@@ -1034,3 +1034,6 @@ template TFXMeshTemplate* TResource<TFXMeshTemplate>::operator->();
 // FUNCTION: SHH360 0x826f90b0 ??$Destroy@PAPAUTMatrix4@@@opt@@YAXPAPAUTMatrix4@@0@Z
 // FUNCTION: SHH360 0x826f90b8 ??$UninitializedCopy@PAPAUTMatrix4@@PAPAU1@@opt@@YAXPAPAUTMatrix4@@00@Z
 // FUNCTION: SHH360 0x826f90e0 ??$Move@PAPAUTMatrix4@@PAPAU1@@opt@@YAXPAPAUTMatrix4@@00@Z
+
+// FUNCTION: SHH360 0x83193270 static ??__E__s_IFXGroupScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832df4e0 static ??__F__s_IFXGroupScriptDef@@YAXXZ

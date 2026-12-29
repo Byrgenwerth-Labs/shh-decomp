@@ -87,3 +87,6 @@ void IStatic::Prop_Serialize() // FUNCTION: SHH 0x1042c180 // FUNCTION: SHH360 0
 
 // FUNCTION: SHH360 0x824965b8 ??1?$TScriptDefTemplate@UIStatic@@@@UAA@XZ
 // FUNCTION: SHH360 0x82496778 ??0?$TScriptDefTemplate@UIStatic@@@@QAA@PBD0IH@Z
+
+// FUNCTION: SHH360 0x8318fd88 static ??__E__s_IStaticScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832de800 static ??__F__s_IStaticScriptDef@@YAXXZ

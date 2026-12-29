@@ -3187,3 +3187,8 @@ template void TArray<TCameraControlBlenderData>::MoveToNewBuffer();
 // FUNCTION: SHH360 0x824d3588 ??$XML_Element@UTPrimaryFocus@@@TXMLPropertyTextStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTPrimaryFocus@@11@Z
 // FUNCTION: SHH360 0x824d35e0 ??$XML_Element@UTPrimaryFocus@@@TXMLPropertyBinaryStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTPrimaryFocus@@11@Z
 // FUNCTION: SHH360 0x824d3798 ??$XML_Element@UTPrimaryFocus@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTPrimaryFocus@@11@Z
+
+// FUNCTION: SHH360 0x83190098 static ??__E?m_dFadedObjectIds@TCameraUtility@@2U?$TArray@H@@A@@YAXXZ
+// FUNCTION: SHH360 0x832de940 static ??__F?m_dFadedObjectIds@TCameraUtility@@2U?$TArray@H@@A@@YAXXZ
+// FUNCTION: SHH360 0x832de950 static ??__Fs_dFadedObjects@?1??Set_FadeOpacity@TCameraUtility@@SAXPAUIObject@@MM@Z@YAXXZ
+// FUNCTION: SHH360 0x832de960 static ??__FdIgnore@?1??TraceLineFadeObjects@TCameraUtility@@SA_NMABUTVector@@0M@Z@YAXXZ

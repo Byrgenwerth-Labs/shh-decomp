@@ -67,3 +67,6 @@ void ITriggerCinematicLoad::LoadCinematicAtIndex(int index) // FUNCTION: SHH 0x1
 // FUNCTION: SHH360 0x82ba44c8 ?GetRTTI@ITriggerCinematicLoad@@SA?AUTTypeInfoPrim@@XZ
 // FUNCTION: SHH360 0x82ba47a0 ??B?$IInstancePtr@UIStreamedCinematicManager@@@@QBAPAUIStreamedCinematicManager@@XZ
 // FUNCTION: SHH360 0x82ba47d8 ??C?$IInstancePtr@UIStreamedCinematicManager@@@@QBAPAUIStreamedCinematicManager@@XZ
+
+// FUNCTION: SHH360 0x83198840 static ??__E__s_ITriggerCinematicLoadScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832e0b18 static ??__F__s_ITriggerCinematicLoadScriptDef@@YAXXZ

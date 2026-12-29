@@ -699,3 +699,6 @@ template TScriptState_nightmare_death<char_script_Smog>::TScriptState_nightmare_
 // FUNCTION: SHH360 0x82d32038 ?GetRTTI@?$TScriptStateImpl@Uchar_script_Smog@@@scripting@@SA?AUTTypeInfoPrim@@XZ
 // FUNCTION: SHH360 0x82d314d8 ??1char_script_Smog@@UAA@XZ
 // FUNCTION: SHH360 0x82d32070 ??A?$TArray@PAUTScriptCharacter@scripting@@@@QAAAAPAUTScriptCharacter@scripting@@H@Z
+
+// FUNCTION: SHH360 0x831bc5b0 static ??__Etmp_cs_Smog_@@YAXXZ
+// FUNCTION: SHH360 0x832f6a58 static ??__FclassInfo@?1??SetupClassInfo@char_script_Smog@@UAAXXZ@YAXXZ

@@ -714,3 +714,6 @@ template void TScriptState_lurker_navigation<char_script_Lurker>::ExecuteNavigat
 // FUNCTION: SHH360 0x82d12940 ?GetRTTI@?$TScriptStateImpl@Uchar_script_Lurker@@@scripting@@SA?AUTTypeInfoPrim@@XZ
 // FUNCTION: SHH360 0x82d11b38 ??1char_script_Lurker@@UAA@XZ
 // FUNCTION: SHH360 0x82d11c70 ??0TAttachmentInfo@@QAA@HMMM@Z
+
+// FUNCTION: SHH360 0x831b8c68 static ??__Etmp_cs_Lurker_@@YAXXZ
+// FUNCTION: SHH360 0x832f40a0 static ??__FclassInfo@?1??SetupClassInfo@char_script_Lurker@@UAAXXZ@YAXXZ

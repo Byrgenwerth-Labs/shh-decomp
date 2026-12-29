@@ -350,30 +350,30 @@ TProperty* TScriptDef::Prop_AddInstPtrList(const char* pFieldName, TArray<IInsta
 
 
 
+// INSTANCE_DECLARE's accessors share the script definition registered for this class.
+// The macro names are reconstructed. __s_<Class>ScriptDef is the recorded symbol.
+#define INSTANCE_IMPLEMENT_SCRIPT_DEF(Class, pszParent, multiplayer) \
+	TScriptDefTemplate<Class> __s_##Class##ScriptDef(#Class, pszParent, sizeof(Class), multiplayer); \
+	TScriptDef* Class::GetClassScriptDef() { return &__s_##Class##ScriptDef; } \
+	TScriptDef* Class::GetScriptDef() { return &__s_##Class##ScriptDef; } \
+	unsigned int Class::GetScriptSize() { return sizeof(Class); } \
+	const char* Class::GetScriptName() const { return #Class; } \
+	IInstance* Class::GetSingleton() \
+	{ \
+		IInstance* pInstance = GetClassScriptDef()->m_pInstanceDefault; \
+		return (pInstance && (pInstance->managerFlags & MANAGERFLAG_SINGLETON)) ? pInstance : 0; \
+	}
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-#define INSTANCE_IMPLEMENT_ROOT(Class) INSTANCE_IMPLEMENT_NAMED(Class, 0) // the root of the script def tree: retail passes no parent
-// The members INSTANCE_DECLARE (IInstance.h) declares. The macro's name is not recorded; INSTANCE_IMPLEMENT
-// is invented. __s_<Class>ScriptDef is the recorded name of the script definition.
-#define INSTANCE_IMPLEMENT_NAMED(Class, pszParent) 	TScriptDefTemplate<Class> __s_##Class##ScriptDef(#Class, pszParent, sizeof(Class), 0); 	TScriptDef* Class::GetClassScriptDef() { return &__s_##Class##ScriptDef; } 	TScriptDef* Class::GetScriptDef() { return &__s_##Class##ScriptDef; } 	unsigned int Class::GetScriptSize() { return sizeof(Class); } 	const char* Class::GetScriptName() const { return #Class; } 	IInstance* Class::GetSingleton() 	{ 		IInstance* pInstance = GetClassScriptDef()->m_pInstanceDefault; 		return (pInstance && (pInstance->managerFlags & MANAGERFLAG_SINGLETON)) ? pInstance : 0; 	}
+#define INSTANCE_IMPLEMENT_NAMED(Class, pszParent) INSTANCE_IMPLEMENT_SCRIPT_DEF(Class, pszParent, 0)
+#define INSTANCE_IMPLEMENT_ROOT(Class) INSTANCE_IMPLEMENT_NAMED(Class, 0)
 #define INSTANCE_IMPLEMENT(Class, ParentClass) INSTANCE_IMPLEMENT_NAMED(Class, #ParentClass)
+
+#ifdef _XBOX
+#define INSTANCE_IMPLEMENT_STATIC_MULTIPLAYER(Class, ParentClass) INSTANCE_IMPLEMENT_SCRIPT_DEF(Class, #ParentClass, 1)
+#else
+#define INSTANCE_IMPLEMENT_STATIC_MULTIPLAYER(Class, ParentClass) INSTANCE_IMPLEMENT(Class, ParentClass)
+#endif
+
 template <class T>
 struct TScriptDefTemplate : public TScriptDef
 {

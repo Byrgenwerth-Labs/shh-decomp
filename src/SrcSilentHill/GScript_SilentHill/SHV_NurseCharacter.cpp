@@ -444,3 +444,6 @@ bool char_script_Nurse::Stalk_UpdateAIInput(TAIBrain& Brain) // FUNCTION: SHH 0x
 // FUNCTION: SHH360 0x82d63258 ?GetRTTI@?$TScriptStateImpl@Uchar_script_Nurse@@@scripting@@SA?AUTTypeInfoPrim@@XZ
 // FUNCTION: SHH360 0x82d616b8 ?Continue@TScriptData_FormationSector@@QAAXXZ
 // FUNCTION: SHH360 0x82d62430 ??1char_script_Nurse@@UAA@XZ
+
+// FUNCTION: SHH360 0x831c26d0 static ??__Etmp_cs_Nurse_@@YAXXZ
+// FUNCTION: SHH360 0x832fb148 static ??__FclassInfo@?1??SetupClassInfo@char_script_Nurse@@UAAXXZ@YAXXZ

@@ -133,7 +133,7 @@ void IAnimatedMesh::PreCache() // FUNCTION: SHH 0x1034bac0 // FUNCTION: SHH360 0
 
 
 
-bool IAnimatedMesh::Init() // FUNCTION: SHH 0x1034baf0 // STUB: SHH360 0x8240f0f8
+bool IAnimatedMesh::Init() // FUNCTION: SHH 0x1034baf0 // FUNCTION: SHH360 0x8240f0f8
 {
 	Mem_PushCategory("AnimatedMesh", MEMORYGROUP_ENVIRONMENT_ART);
 
@@ -1122,3 +1122,11 @@ template TGMAnimMesh* rtti_cast<TGMAnimMesh>(TRTTI*);
 // FUNCTION: SHH360 0x82411488 ??$Prop_AddGrp__@UTMesh_SequenceManager@@UTScriptDef@@@TPropertySystem@@IAAPAUTProperty@@PBDAAUTMesh_SequenceManager@@G0H@Z
 // FUNCTION: SHH360 0x82411518 ??$Prop_AddGrp_@UTMesh_SequenceManager@@@TScriptDef@@QAAPAUTProperty@@PBDAAUTMesh_SequenceManager@@G0H@Z
 // FUNCTION: SHH360 0x82410fe8 ?SlayEd_QueryDrawInfo@IAnimatedMesh@@QAAXAAU?$TArray@PAUTInstRenderData@@@@@Z
+
+// FUNCTION: SHH360 0x8240b468 ?VisualHint_SetDisableBlendShapeFade@TRndRenderable@@QAAX_N@Z
+// FUNCTION: SHH360 0x8318f4a8 static ??__E__s_IAnimatedMeshScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x8318f518 static ??__E?m_dSequenceList@IAnimatedMesh@@2U?$TArray@UTString@@@@A@@YAXXZ
+// FUNCTION: SHH360 0x832de690 static ??__FMessage_StopAnimation@?6??ReceiveMessage@IAnimatedMesh@@UAAXPAUTTriggerMessage@@@Z@YAXXZ
+// FUNCTION: SHH360 0x832de6a0 static ??__FMessage_StartAnimation@?1??ReceiveMessage@IAnimatedMesh@@UAAXPAUTTriggerMessage@@@Z@YAXXZ
+// FUNCTION: SHH360 0x832de6b0 static ??__F__s_IAnimatedMeshScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832de6c0 static ??__F?m_dSequenceList@IAnimatedMesh@@2U?$TArray@UTString@@@@A@@YAXXZ

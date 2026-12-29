@@ -909,3 +909,44 @@ SCRIPT_SEQUENCE_TICK(seq_Axe_Counter_Right, char_script_Human) // FUNCTION: SHH 
 
 
 SCRIPT_SEQUENCE_INSTANCE(seq_Axe_Counter_Right) // FUNCTION: SHH360 0x82df6708
+
+// FUNCTION: SHH360 0x831cdbf0 static ??__Eseq_Axe_Ground_QuickChop_inst@seq_Axe_Ground_QuickChop_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831cdc68 static ??__Eseq_Axe_Ground_QuickChop_Heavy_inst@seq_Axe_Ground_QuickChop_Heavy_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831cdce0 static ??__Eseq_Axe_Ground_HardChop_inst@seq_Axe_Ground_HardChop_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831cdd58 static ??__Eseq_Axe_Tail_QuickChop_inst@seq_Axe_Tail_QuickChop_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831cddd0 static ??__Eseq_Axe_Tail_QuickChop_Heavy_inst@seq_Axe_Tail_QuickChop_Heavy_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831cde48 static ??__Eseq_Axe_Light_1_inst@seq_Axe_Light_1_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831cdec0 static ??__Eseq_Axe_Light_2_inst@seq_Axe_Light_2_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831cdf38 static ??__Eseq_Axe_Heavy_1_inst@seq_Axe_Heavy_1_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831cdfb0 static ??__Eseq_Axe_Heavy_2_inst@seq_Axe_Heavy_2_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831ce028 static ??__Eseq_Axe_Heavy_3_inst@seq_Axe_Heavy_3_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831ce0a0 static ??__Eseq_Axe_Dodge_Duck_inst@seq_Axe_Dodge_Duck_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831ce118 static ??__Eseq_Axe_Dodge_Omni_inst@seq_Axe_Dodge_Omni_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831ce190 static ??__Eseq_Axe_Dodge_Left_inst@seq_Axe_Dodge_Left_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831ce208 static ??__Eseq_Axe_Dodge_Right_inst@seq_Axe_Dodge_Right_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831ce280 static ??__Eseq_Axe_Dodge_Forward_inst@seq_Axe_Dodge_Forward_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831ce2f8 static ??__Eseq_Axe_Dodge_Back_inst@seq_Axe_Dodge_Back_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831ce370 static ??__Eseq_Axe_Counter_Up_inst@seq_Axe_Counter_Up_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831ce3e8 static ??__Eseq_Axe_Counter_Down_inst@seq_Axe_Counter_Down_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831ce460 static ??__Eseq_Axe_Counter_Left_inst@seq_Axe_Counter_Left_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831ce4d8 static ??__Eseq_Axe_Counter_Right_inst@seq_Axe_Counter_Right_namespace@@YAXXZ
+// FUNCTION: SHH360 0x833034f0 static ??__Fseq_Axe_Ground_QuickChop_inst@seq_Axe_Ground_QuickChop_namespace@@YAXXZ
+// FUNCTION: SHH360 0x83303548 static ??__Fseq_Axe_Ground_QuickChop_Heavy_inst@seq_Axe_Ground_QuickChop_Heavy_namespace@@YAXXZ
+// FUNCTION: SHH360 0x833035a0 static ??__Fseq_Axe_Ground_HardChop_inst@seq_Axe_Ground_HardChop_namespace@@YAXXZ
+// FUNCTION: SHH360 0x833035f8 static ??__Fseq_Axe_Tail_QuickChop_inst@seq_Axe_Tail_QuickChop_namespace@@YAXXZ
+// FUNCTION: SHH360 0x83303650 static ??__Fseq_Axe_Tail_QuickChop_Heavy_inst@seq_Axe_Tail_QuickChop_Heavy_namespace@@YAXXZ
+// FUNCTION: SHH360 0x833036a8 static ??__Fseq_Axe_Light_1_inst@seq_Axe_Light_1_namespace@@YAXXZ
+// FUNCTION: SHH360 0x83303700 static ??__Fseq_Axe_Light_2_inst@seq_Axe_Light_2_namespace@@YAXXZ
+// FUNCTION: SHH360 0x83303758 static ??__Fseq_Axe_Heavy_1_inst@seq_Axe_Heavy_1_namespace@@YAXXZ
+// FUNCTION: SHH360 0x833037b0 static ??__Fseq_Axe_Heavy_2_inst@seq_Axe_Heavy_2_namespace@@YAXXZ
+// FUNCTION: SHH360 0x83303808 static ??__Fseq_Axe_Heavy_3_inst@seq_Axe_Heavy_3_namespace@@YAXXZ
+// FUNCTION: SHH360 0x83303860 static ??__Fseq_Axe_Dodge_Duck_inst@seq_Axe_Dodge_Duck_namespace@@YAXXZ
+// FUNCTION: SHH360 0x833038b8 static ??__Fseq_Axe_Dodge_Omni_inst@seq_Axe_Dodge_Omni_namespace@@YAXXZ
+// FUNCTION: SHH360 0x83303910 static ??__Fseq_Axe_Dodge_Left_inst@seq_Axe_Dodge_Left_namespace@@YAXXZ
+// FUNCTION: SHH360 0x83303968 static ??__Fseq_Axe_Dodge_Right_inst@seq_Axe_Dodge_Right_namespace@@YAXXZ
+// FUNCTION: SHH360 0x833039c0 static ??__Fseq_Axe_Dodge_Forward_inst@seq_Axe_Dodge_Forward_namespace@@YAXXZ
+// FUNCTION: SHH360 0x83303a18 static ??__Fseq_Axe_Dodge_Back_inst@seq_Axe_Dodge_Back_namespace@@YAXXZ
+// FUNCTION: SHH360 0x83303a70 static ??__Fseq_Axe_Counter_Up_inst@seq_Axe_Counter_Up_namespace@@YAXXZ
+// FUNCTION: SHH360 0x83303ac8 static ??__Fseq_Axe_Counter_Down_inst@seq_Axe_Counter_Down_namespace@@YAXXZ
+// FUNCTION: SHH360 0x83303b20 static ??__Fseq_Axe_Counter_Left_inst@seq_Axe_Counter_Left_namespace@@YAXXZ
+// FUNCTION: SHH360 0x83303b78 static ??__Fseq_Axe_Counter_Right_inst@seq_Axe_Counter_Right_namespace@@YAXXZ

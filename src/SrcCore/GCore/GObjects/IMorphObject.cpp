@@ -146,3 +146,6 @@ void IMorphObject::Event_OnEnd() // FUNCTION: SHH 0x102b0650 // STUB: SHH360 0x8
 // FUNCTION: SHH360 0x8238f9c0 ?GetRTTI@IMorphObject@@SA?AUTTypeInfoPrim@@XZ
 // FUNCTION: SHH360 0x8238fee8 ??B?$IInstancePtr@UIMaterialBlendControl@@@@QBAPAUIMaterialBlendControl@@XZ
 // FUNCTION: SHH360 0x82390128 ?SlayEd_QueryDrawInfo@IMorphObject@@QAAXAAU?$TArray@PAUTInstRenderData@@@@@Z
+
+// FUNCTION: SHH360 0x8318dd28 static ??__E__s_IMorphObjectScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832de0d0 static ??__F__s_IMorphObjectScriptDef@@YAXXZ

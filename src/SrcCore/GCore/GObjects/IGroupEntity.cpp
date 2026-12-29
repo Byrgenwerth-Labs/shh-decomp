@@ -48,3 +48,6 @@ void IGroupEntity::Tick_PostProcess() // FUNCTION: SHH 0x107b9ee0 // FUNCTION: S
 
 // FUNCTION: SHH360 0x826fa830 ??1?$TScriptDefTemplate@UIGroupEntity@@@@UAA@XZ
 // FUNCTION: SHH360 0x826fa9d0 ??0?$TScriptDefTemplate@UIGroupEntity@@@@QAA@PBD0IH@Z
+
+// FUNCTION: SHH360 0x831932e0 static ??__E__s_IGroupEntityScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832df4f0 static ??__F__s_IGroupEntityScriptDef@@YAXXZ

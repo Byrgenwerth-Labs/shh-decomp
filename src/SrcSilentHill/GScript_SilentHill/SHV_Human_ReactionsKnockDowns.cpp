@@ -659,3 +659,26 @@ SCRIPT_SEQUENCE_INSTANCE(seq_R4_ElectricFence_Front)
 // FUNCTION: SHH360 0x82e724b8 ??1seq_Death_FlopFront@seq_Death_FlopFront_namespace@@QAA@XZ
 // FUNCTION: SHH360 0x82e72570 ??1seq_Death_FlopBack@seq_Death_FlopBack_namespace@@QAA@XZ
 // FUNCTION: SHH360 0x82e72628 ??1seq_R4_ElectricFence_Front@seq_R4_ElectricFence_Front_namespace@@QAA@XZ
+
+// FUNCTION: SHH360 0x831e11c8 static ??__Eseq_R4_Hit_High_Front_inst@seq_R4_Hit_High_Front_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831e1240 static ??__Eseq_R4_Hit_High_Back_inst@seq_R4_Hit_High_Back_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831e12b8 static ??__Eseq_R4_Hit_Mid_Front_inst@seq_R4_Hit_Mid_Front_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831e1330 static ??__Eseq_R4_Hit_Low_Front_inst@seq_R4_Hit_Low_Front_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831e13a8 static ??__Eseq_R4_Hit_Low_Back_inst@seq_R4_Hit_Low_Back_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831e1420 static ??__Eseq_R4_Hit_Low_Left_inst@seq_R4_Hit_Low_Left_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831e1498 static ??__Eseq_R4_Hit_Low_Right_inst@seq_R4_Hit_Low_Right_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831e1510 static ??__Eseq_Death_inst@seq_Death_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831e1588 static ??__Eseq_Death_FlopFront_inst@seq_Death_FlopFront_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831e1600 static ??__Eseq_Death_FlopBack_inst@seq_Death_FlopBack_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831e1678 static ??__Eseq_R4_ElectricFence_Front_inst@seq_R4_ElectricFence_Front_namespace@@YAXXZ
+// FUNCTION: SHH360 0x83311828 static ??__Fseq_R4_Hit_High_Front_inst@seq_R4_Hit_High_Front_namespace@@YAXXZ
+// FUNCTION: SHH360 0x83311880 static ??__Fseq_R4_Hit_High_Back_inst@seq_R4_Hit_High_Back_namespace@@YAXXZ
+// FUNCTION: SHH360 0x833118d8 static ??__Fseq_R4_Hit_Mid_Front_inst@seq_R4_Hit_Mid_Front_namespace@@YAXXZ
+// FUNCTION: SHH360 0x83311930 static ??__Fseq_R4_Hit_Low_Front_inst@seq_R4_Hit_Low_Front_namespace@@YAXXZ
+// FUNCTION: SHH360 0x83311988 static ??__Fseq_R4_Hit_Low_Back_inst@seq_R4_Hit_Low_Back_namespace@@YAXXZ
+// FUNCTION: SHH360 0x833119e0 static ??__Fseq_R4_Hit_Low_Left_inst@seq_R4_Hit_Low_Left_namespace@@YAXXZ
+// FUNCTION: SHH360 0x83311a38 static ??__Fseq_R4_Hit_Low_Right_inst@seq_R4_Hit_Low_Right_namespace@@YAXXZ
+// FUNCTION: SHH360 0x83311a90 static ??__Fseq_Death_inst@seq_Death_namespace@@YAXXZ
+// FUNCTION: SHH360 0x83311ae8 static ??__Fseq_Death_FlopFront_inst@seq_Death_FlopFront_namespace@@YAXXZ
+// FUNCTION: SHH360 0x83311b40 static ??__Fseq_Death_FlopBack_inst@seq_Death_FlopBack_namespace@@YAXXZ
+// FUNCTION: SHH360 0x83311b98 static ??__Fseq_R4_ElectricFence_Front_inst@seq_R4_ElectricFence_Front_namespace@@YAXXZ

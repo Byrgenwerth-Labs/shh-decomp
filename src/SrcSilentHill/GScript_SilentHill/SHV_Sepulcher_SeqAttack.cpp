@@ -696,3 +696,46 @@ SCRIPT_SEQUENCE_TICK(seq_Sepul_Upr_RightSmash, char_script_Sepulcher) // FUNCTIO
 	c.Melee_OfferPerfectDefense("Dodge_R_Sepul", 34, 35, 20);
 
 SCRIPT_SEQUENCE_INSTANCE(seq_Sepul_Upr_RightSmash) // FUNCTION: SHH360 0x82d9eba0
+
+// FUNCTION: SHH360 0x831c86a0 static ??__Eseq_Sepul_Susp_LeftPunch_inst@seq_Sepul_Susp_LeftPunch_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831c8718 static ??__Eseq_Sepul_Susp_RightPunch_inst@seq_Sepul_Susp_RightPunch_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831c8790 static ??__Eseq_Sepul_Susp_RightBackhand_inst@seq_Sepul_Susp_RightBackhand_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831c8808 static ??__Eseq_Sepul_Susp_LeftBackhand_inst@seq_Sepul_Susp_LeftBackhand_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831c8880 static ??__Eseq_Sepul_Susp_Punch_Recovery_inst@seq_Sepul_Susp_Punch_Recovery_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831c88f8 static ??__Eseq_Sepul_Susp_Punch_Recovery_Out_inst@seq_Sepul_Susp_Punch_Recovery_Out_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831c8970 static ??__Eseq_Sepul_Susp_RecoilLeftPunch_inst@seq_Sepul_Susp_RecoilLeftPunch_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831c89e8 static ??__Eseq_Sepul_Susp_RecoilRightPunch_inst@seq_Sepul_Susp_RecoilRightPunch_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831c8a60 static ??__Eseq_Sepul_Susp_RecoilRightBackhand_inst@seq_Sepul_Susp_RecoilRightBackhand_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831c8ad8 static ??__Eseq_Sepul_Susp_RecoilLeftBackhand_inst@seq_Sepul_Susp_RecoilLeftBackhand_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831c8b50 static ??__Eseq_Sepul_Susp_GlassAttack_inst@seq_Sepul_Susp_GlassAttack_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831c8bc8 static ??__Eseq_Sepul_Susp_ClearAttack_inst@seq_Sepul_Susp_ClearAttack_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831c8c40 static ??__Eseq_Sepul_Upr_LeftPunch_inst@seq_Sepul_Upr_LeftPunch_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831c8cb8 static ??__Eseq_Sepul_Upr_RightPunch_inst@seq_Sepul_Upr_RightPunch_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831c8d30 static ??__Eseq_Sepul_Upr_RightBackhand_inst@seq_Sepul_Upr_RightBackhand_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831c8da8 static ??__Eseq_Sepul_Upr_LeftBackhand_inst@seq_Sepul_Upr_LeftBackhand_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831c8e20 static ??__Eseq_Sepul_Upr_RightSwipe_inst@seq_Sepul_Upr_RightSwipe_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831c8e98 static ??__Eseq_Sepul_Upr_LeftSlam_inst@seq_Sepul_Upr_LeftSlam_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831c8f10 static ??__Eseq_Sepul_Upr_RightSlam_inst@seq_Sepul_Upr_RightSlam_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831c8f88 static ??__Eseq_Sepul_Upr_LeftSmash_inst@seq_Sepul_Upr_LeftSmash_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831c9000 static ??__Eseq_Sepul_Upr_RightSmash_inst@seq_Sepul_Upr_RightSmash_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832ff6f8 static ??__Fseq_Sepul_Susp_LeftPunch_inst@seq_Sepul_Susp_LeftPunch_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832ff750 static ??__Fseq_Sepul_Susp_RightPunch_inst@seq_Sepul_Susp_RightPunch_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832ff7a8 static ??__Fseq_Sepul_Susp_RightBackhand_inst@seq_Sepul_Susp_RightBackhand_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832ff800 static ??__Fseq_Sepul_Susp_LeftBackhand_inst@seq_Sepul_Susp_LeftBackhand_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832ff858 static ??__Fseq_Sepul_Susp_Punch_Recovery_inst@seq_Sepul_Susp_Punch_Recovery_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832ff8b0 static ??__Fseq_Sepul_Susp_Punch_Recovery_Out_inst@seq_Sepul_Susp_Punch_Recovery_Out_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832ff908 static ??__Fseq_Sepul_Susp_RecoilLeftPunch_inst@seq_Sepul_Susp_RecoilLeftPunch_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832ff960 static ??__Fseq_Sepul_Susp_RecoilRightPunch_inst@seq_Sepul_Susp_RecoilRightPunch_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832ff9b8 static ??__Fseq_Sepul_Susp_RecoilRightBackhand_inst@seq_Sepul_Susp_RecoilRightBackhand_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832ffa10 static ??__Fseq_Sepul_Susp_RecoilLeftBackhand_inst@seq_Sepul_Susp_RecoilLeftBackhand_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832ffa68 static ??__Fseq_Sepul_Susp_GlassAttack_inst@seq_Sepul_Susp_GlassAttack_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832ffac0 static ??__Fseq_Sepul_Susp_ClearAttack_inst@seq_Sepul_Susp_ClearAttack_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832ffb18 static ??__Fseq_Sepul_Upr_LeftPunch_inst@seq_Sepul_Upr_LeftPunch_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832ffb70 static ??__Fseq_Sepul_Upr_RightPunch_inst@seq_Sepul_Upr_RightPunch_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832ffbc8 static ??__Fseq_Sepul_Upr_RightBackhand_inst@seq_Sepul_Upr_RightBackhand_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832ffc20 static ??__Fseq_Sepul_Upr_LeftBackhand_inst@seq_Sepul_Upr_LeftBackhand_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832ffc78 static ??__Fseq_Sepul_Upr_RightSwipe_inst@seq_Sepul_Upr_RightSwipe_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832ffcd0 static ??__Fseq_Sepul_Upr_LeftSlam_inst@seq_Sepul_Upr_LeftSlam_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832ffd28 static ??__Fseq_Sepul_Upr_RightSlam_inst@seq_Sepul_Upr_RightSlam_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832ffd80 static ??__Fseq_Sepul_Upr_LeftSmash_inst@seq_Sepul_Upr_LeftSmash_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832ffdd8 static ??__Fseq_Sepul_Upr_RightSmash_inst@seq_Sepul_Upr_RightSmash_namespace@@YAXXZ

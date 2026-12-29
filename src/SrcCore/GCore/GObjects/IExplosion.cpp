@@ -507,3 +507,6 @@ template TRegisterCapsule& TArray<TRegisterCapsule>::At(int);
 // FUNCTION: SHH360 0x82415750 ?GetRTTI@ICharacterCapsules@@SA?AUTTypeInfoPrim@@XZ
 // FUNCTION: SHH360 0x82415ca8 ??A?$TArray@UTRegisterCapsule@@@@QAAAAUTRegisterCapsule@@H@Z
 // FUNCTION: SHH360 0x82415cb0 ??$Prop_AddGrp_@UGSound@@@TScriptDef@@QAAPAUTProperty@@PBDAAUGSound@@G0H@Z
+
+// FUNCTION: SHH360 0x8318f5f8 static ??__E__s_IExplosionScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832de6e0 static ??__F__s_IExplosionScriptDef@@YAXXZ

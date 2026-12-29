@@ -55,3 +55,6 @@ void IStreamBucket::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList) // FUN
 
 // FUNCTION: SHH360 0x823951f0 ??1?$TScriptDefTemplate@UIStreamBucket@@@@UAA@XZ
 // FUNCTION: SHH360 0x823953c0 ??0?$TScriptDefTemplate@UIStreamBucket@@@@QAA@PBD0IH@Z
+
+// FUNCTION: SHH360 0x8318de78 static ??__E__s_IStreamBucketScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832de100 static ??__F__s_IStreamBucketScriptDef@@YAXXZ

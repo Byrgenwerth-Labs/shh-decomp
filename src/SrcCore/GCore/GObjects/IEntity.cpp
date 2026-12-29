@@ -54,3 +54,6 @@ void IEntity::SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList) // FUNCTION
 // Inline and compiler-generated functions emitted by this object.
 // FUNCTION: SHH360 0x823fab38 ??1?$TScriptDefTemplate@UIEntity@@@@UAA@XZ
 // FUNCTION: SHH360 0x823fac10 ??0?$TScriptDefTemplate@UIEntity@@@@QAA@PBD0IH@Z
+
+// FUNCTION: SHH360 0x8318f338 static ??__E__s_IEntityScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832de640 static ??__F__s_IEntityScriptDef@@YAXXZ

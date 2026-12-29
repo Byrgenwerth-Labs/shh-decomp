@@ -777,7 +777,7 @@ void TCinEvent_TextureSwap::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION:
 
 
 
-void TCinEvent_TextureSwap::Event_Trigger(IStreamedCinematicManager* cine) // FUNCTION: SHH 0x1074c770 // STUB: SHH360 0x826be900
+void TCinEvent_TextureSwap::Event_Trigger(IStreamedCinematicManager* cine) // FUNCTION: SHH 0x1074c770 // FUNCTION: SHH360 0x826be900
 {
 	if (!m_TextureHandle.IsPtrValid())
 		return;
@@ -971,7 +971,7 @@ void TCinEvent_EnableCulling::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTIO
 
 
 
-void TCinEvent_EnableCulling::Event_Trigger(IStreamedCinematicManager* __formal) // FUNCTION: SHH 0x1074d5f0 // STUB: SHH360 0x826bb768
+void TCinEvent_EnableCulling::Event_Trigger(IStreamedCinematicManager* __formal) // FUNCTION: SHH 0x1074d5f0 // FUNCTION: SHH360 0x826bb768
 {
 	IObject* pObject = TGO::GetObjectByName(m_ObjectName);
 	if (!pObject)
@@ -1444,3 +1444,5 @@ template ICinematicsPlayer* rtti_cast<ICinematicsPlayer>(TRTTI*);
 // FUNCTION: SHH360 0x826be8c0 ?AddAndGet@?$TArray@UTFootstepFrame@TCinEvent_PlayFootStep@@@@QAAAAUTFootstepFrame@TCinEvent_PlayFootStep@@ABU23@@Z
 // FUNCTION: SHH360 0x826c0068 ??$XML_SerializationDelegate@UTFootstepFrame@TCinEvent_PlayFootStep@@@@YAXAAUTFootstepFrame@TCinEvent_PlayFootStep@@AAUTXMLPropertyFormatter@@@Z
 // FUNCTION: SHH360 0x826c0600 ??$XML_ElementList@UTFootstepFrame@TCinEvent_PlayFootStep@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTFootstepFrame@TCinEvent_PlayFootStep@@@@H@Z
+
+// FUNCTION: SHH360 0x826b85f0 ?DisableFrustumCulling@TRndRenderable@@QAAXXZ

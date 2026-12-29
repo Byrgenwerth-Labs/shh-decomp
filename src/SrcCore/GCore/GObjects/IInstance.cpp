@@ -619,3 +619,9 @@ template void TXMLDataLoader::XML_SerializeBinaryOnlyIfNeeded<InstanceTemplates:
 // FUNCTION: SHH360 0x823fb828 ??$Deserialize@UTXMLPropertyTemplateContainer@InstanceTemplates@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTXMLPropertyTemplateContainer@InstanceTemplates@@PBUTXMLPropNodeLink@@@Z
 // FUNCTION: SHH360 0x823fb8b0 ??0TPropertyHandler@@QAA@XZ
 // FUNCTION: SHH360 0x823fbe80 ??$Deserialize@UTXMLPropertyTemplateContainer@InstanceTemplates@@@TXMLPropertyTextStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTXMLPropertyTemplateContainer@InstanceTemplates@@PBUTXMLPropNodeLink@@@Z
+
+// FUNCTION: SHH360 0x8318f3a8 static ??__E?sm_nSceneArchiveVersion@IInstance@@1IA@@YAXXZ
+// FUNCTION: SHH360 0x8318f3d0 static ??__E__s_IInstanceScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832de650 static ??__Fnone_id@?1??AssignTemplateProperties@IInstance@@QAAXXZ@YAXXZ
+// FUNCTION: SHH360 0x832de660 static ??__Fnone_id@?1??FindPropertyTemplate@IInstance@@QAAPBUTXMLPropertyTemplate@InstanceTemplates@@ABUTIDString@@@Z@YAXXZ
+// FUNCTION: SHH360 0x832de670 static ??__F__s_IInstanceScriptDef@@YAXXZ

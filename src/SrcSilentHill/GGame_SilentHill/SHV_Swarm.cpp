@@ -952,3 +952,6 @@ template TVector Smooth<TVector>(const TVector&, const TVector&, TVector&, float
 // FUNCTION: SHH360 0x82a4d848 ??$MoveBackwardsOpt@PAUTSwarmBone@TSwarmAttachmentManager@@PAU12@@detail@opt@@YAXPAUTSwarmBone@TSwarmAttachmentManager@@00U?$IsPODTag@$0A@@01@@Z
 // FUNCTION: SHH360 0x82a4d8e8 ??$UninitializedCopyOpt@PAUTSwarmBone@TSwarmAttachmentManager@@PAU12@@detail@opt@@YAXPAUTSwarmBone@TSwarmAttachmentManager@@00U?$IsPODTag@$0A@@01@@Z
 // FUNCTION: SHH360 0x82a4f860 ??$UninitializedCopy@PAUTSwarmBone@TSwarmAttachmentManager@@PAU12@@opt@@YAXPAUTSwarmBone@TSwarmAttachmentManager@@00@Z
+
+// FUNCTION: SHH360 0x83196518 static ??__E?sm_bones@TSwarmAttachmentManager@@1U?$TArray@UTSwarmBone@TSwarmAttachmentManager@@@@A@@YAXXZ
+// FUNCTION: SHH360 0x832e0450 static ??__F?sm_bones@TSwarmAttachmentManager@@1U?$TArray@UTSwarmBone@TSwarmAttachmentManager@@@@A@@YAXXZ

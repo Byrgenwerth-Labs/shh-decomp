@@ -2379,3 +2379,6 @@ template IInstance* TScriptDefTemplate<IWeapon>::CreateDefaultInstance();
 // FUNCTION: SHH360 0x824ac3c8 ??$Serialize@UTWeaponXMLPreCacher@@@TXMLPropertyBinaryStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTWeaponXMLPreCacher@@AAUTArchive@@@Z
 // FUNCTION: SHH360 0x824ac4a8 ??$Serialize@UTWeaponXMLPreCacher@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTWeaponXMLPreCacher@@AAUTArchive@@@Z
 // FUNCTION: SHH360 0x824ac4b0 ??$Deserialize@UTWeaponXMLPreCacher@@@TXMLPropertyTextStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTWeaponXMLPreCacher@@PBUTXMLPropNodeLink@@@Z
+
+// FUNCTION: SHH360 0x8318fe68 static ??__E__s_IWeaponScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832de8a0 static ??__F__s_IWeaponScriptDef@@YAXXZ

@@ -937,3 +937,42 @@ SCRIPT_SEQUENCE_TICK(seq_Nurse_LungeM13, char_script_Nurse) // FUNCTION: SHH 0x1
 	c.Melee_OfferPerfectDefense("Dodge_L", 29, 39, 5);
 
 SCRIPT_SEQUENCE_INSTANCE(seq_Nurse_LungeM13) // FUNCTION: SHH360 0x82d6ad00
+
+// FUNCTION: SHH360 0x831c2718 static ??__Eseq_Nurse_SliceLeft_inst@seq_Nurse_SliceLeft_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831c2790 static ??__Eseq_Nurse_SliceLeft_Trans_inst@seq_Nurse_SliceLeft_Trans_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831c2808 static ??__Eseq_Nurse_SliceLeft_Step_inst@seq_Nurse_SliceLeft_Step_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831c2880 static ??__Eseq_Nurse_SliceLeft_Rotate_inst@seq_Nurse_SliceLeft_Rotate_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831c28f8 static ??__Eseq_Nurse_SliceRight_inst@seq_Nurse_SliceRight_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831c2970 static ??__Eseq_Nurse_SliceRight_Step_inst@seq_Nurse_SliceRight_Step_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831c29e8 static ??__Eseq_Nurse_Lunge_inst@seq_Nurse_Lunge_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831c2a60 static ??__Eseq_Nurse_WalkF_Attack_inst@seq_Nurse_WalkF_Attack_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831c2ad8 static ??__Eseq_Nurse_WalkF_Attack2_inst@seq_Nurse_WalkF_Attack2_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831c2b50 static ??__Eseq_Nurse_WalkF_Attack3_inst@seq_Nurse_WalkF_Attack3_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831c2bc8 static ??__Eseq_Nurse_WalkF_Attack4_inst@seq_Nurse_WalkF_Attack4_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831c2c40 static ??__Eseq_Nurse_WalkF_Attack5_inst@seq_Nurse_WalkF_Attack5_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831c2cb8 static ??__Eseq_Nurse_WalkF_Attack6_inst@seq_Nurse_WalkF_Attack6_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831c2d30 static ??__Eseq_Nurse_Grapple_Attempt_inst@seq_Nurse_Grapple_Attempt_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831c2da8 static ??__Eseq_Nurse_SliceLeftM13_inst@seq_Nurse_SliceLeftM13_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831c2e20 static ??__Eseq_Nurse_SliceLeftM13_Step_inst@seq_Nurse_SliceLeftM13_Step_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831c2e98 static ??__Eseq_Nurse_SliceRightM13_inst@seq_Nurse_SliceRightM13_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831c2f10 static ??__Eseq_Nurse_SliceRightM13_Step_inst@seq_Nurse_SliceRightM13_Step_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831c2f88 static ??__Eseq_Nurse_LungeM13_inst@seq_Nurse_LungeM13_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832fb158 static ??__Fseq_Nurse_SliceLeft_inst@seq_Nurse_SliceLeft_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832fb1b0 static ??__Fseq_Nurse_SliceLeft_Trans_inst@seq_Nurse_SliceLeft_Trans_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832fb208 static ??__Fseq_Nurse_SliceLeft_Step_inst@seq_Nurse_SliceLeft_Step_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832fb260 static ??__Fseq_Nurse_SliceLeft_Rotate_inst@seq_Nurse_SliceLeft_Rotate_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832fb2b8 static ??__Fseq_Nurse_SliceRight_inst@seq_Nurse_SliceRight_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832fb310 static ??__Fseq_Nurse_SliceRight_Step_inst@seq_Nurse_SliceRight_Step_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832fb368 static ??__Fseq_Nurse_Lunge_inst@seq_Nurse_Lunge_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832fb3c0 static ??__Fseq_Nurse_WalkF_Attack_inst@seq_Nurse_WalkF_Attack_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832fb418 static ??__Fseq_Nurse_WalkF_Attack2_inst@seq_Nurse_WalkF_Attack2_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832fb470 static ??__Fseq_Nurse_WalkF_Attack3_inst@seq_Nurse_WalkF_Attack3_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832fb4c8 static ??__Fseq_Nurse_WalkF_Attack4_inst@seq_Nurse_WalkF_Attack4_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832fb520 static ??__Fseq_Nurse_WalkF_Attack5_inst@seq_Nurse_WalkF_Attack5_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832fb578 static ??__Fseq_Nurse_WalkF_Attack6_inst@seq_Nurse_WalkF_Attack6_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832fb5d0 static ??__Fseq_Nurse_Grapple_Attempt_inst@seq_Nurse_Grapple_Attempt_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832fb628 static ??__Fseq_Nurse_SliceLeftM13_inst@seq_Nurse_SliceLeftM13_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832fb680 static ??__Fseq_Nurse_SliceLeftM13_Step_inst@seq_Nurse_SliceLeftM13_Step_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832fb6d8 static ??__Fseq_Nurse_SliceRightM13_inst@seq_Nurse_SliceRightM13_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832fb730 static ??__Fseq_Nurse_SliceRightM13_Step_inst@seq_Nurse_SliceRightM13_Step_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832fb788 static ??__Fseq_Nurse_LungeM13_inst@seq_Nurse_LungeM13_namespace@@YAXXZ

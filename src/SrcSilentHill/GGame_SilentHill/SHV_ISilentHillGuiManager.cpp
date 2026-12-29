@@ -808,3 +808,10 @@ template IInstance* TScriptDefTemplate<_UI::ISilentHillLoadingScreenManager>::Cr
 // FUNCTION: SHH360 0x82a990c8 ?GetRTTI@ISilentHillLoadingScreenManager@_UI@@SA?AUTTypeInfoPrim@@XZ
 // FUNCTION: SHH360 0x82a99200 ?GetRTTI@TUISilentHillScriptInterface@_UI@@SA?AUTTypeInfoPrim@@XZ
 // FUNCTION: SHH360 0x82a99238 ?GetRTTI@TUISilentHillLoadingScreenScriptInterface@_UI@@SA?AUTTypeInfoPrim@@XZ
+
+// FUNCTION: SHH360 0x83196828 static ??__E__s_ISilentHillUIManagerScriptDef@_UI@@YAXXZ
+// FUNCTION: SHH360 0x83196898 static ??__E__s_ISilentHillShellManagerScriptDef@_UI@@YAXXZ
+// FUNCTION: SHH360 0x83196908 static ??__E__s_ISilentHillLoadingScreenManagerScriptDef@_UI@@YAXXZ
+// FUNCTION: SHH360 0x832e04d0 static ??__F__s_ISilentHillUIManagerScriptDef@_UI@@YAXXZ
+// FUNCTION: SHH360 0x832e04e0 static ??__F__s_ISilentHillShellManagerScriptDef@_UI@@YAXXZ
+// FUNCTION: SHH360 0x832e04f0 static ??__F__s_ISilentHillLoadingScreenManagerScriptDef@_UI@@YAXXZ

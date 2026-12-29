@@ -235,3 +235,8 @@ template IInstance* TScriptDefTemplate<ITriggerAIGoalEnabled>::CreateDefaultInst
 // FUNCTION: SHH360 0x82b32758 ??0?$TProperty_GroupList@UTGoalSwitch@ITriggerAIGoalEnabled@@@@QAA@XZ
 // FUNCTION: SHH360 0x82b32908 ?SlayEd_Init@ITriggerAIGoalEnabled@@QAAXXZ
 // FUNCTION: SHH360 0x82b32ce8 ??$Prop_AddGrpList_@UTGoalSwitch@ITriggerAIGoalEnabled@@@TScriptDef@@QAAPAUTProperty@@PBDAAU?$TArray@UTGoalSwitch@ITriggerAIGoalEnabled@@@@FG0H@Z
+
+// FUNCTION: SHH360 0x831979d8 static ??__E__s_ITriggerAIGoalEnabledScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x83197a48 static ??__E?s_dGoalNames@TGoalSwitch@ITriggerAIGoalEnabled@@2U?$TArray@PBD@@A@@YAXXZ
+// FUNCTION: SHH360 0x832e08a8 static ??__F__s_ITriggerAIGoalEnabledScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832e08b8 static ??__F?s_dGoalNames@TGoalSwitch@ITriggerAIGoalEnabled@@2U?$TArray@PBD@@A@@YAXXZ

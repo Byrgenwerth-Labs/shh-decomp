@@ -201,7 +201,7 @@ bool IClothMesh::IsClothMesh(TRndMeshStatic* pRndMesh) // FUNCTION: SHH 0x10eda1
 
 
 
-TRndMeshStatic* IClothMesh::FindRndClothMeshByName(const TRndModel* pRndModel, const TString& meshName) // FUNCTION: SHH 0x10eda300 // STUB: SHH360 0x82b9e680
+TRndMeshStatic* IClothMesh::FindRndClothMeshByName(const TRndModel* pRndModel, const TString& meshName) // FUNCTION: SHH 0x10eda300 // FUNCTION: SHH360 0x82b9e680
 {
 	for (int i = 0, count = pRndModel->GetNumMeshes(); i < count; ++i)
 	{
@@ -220,7 +220,7 @@ IClothMesh::~IClothMesh() // FUNCTION: SHH 0x10eda440 // FUNCTION: SHH360 0x82b9
 	m_pMesh = 0;
 }
 
-void IClothMesh::SetupMeshes() // FUNCTION: SHH 0x10eda520 // STUB: SHH360 0x82ba0438
+void IClothMesh::SetupMeshes() // FUNCTION: SHH 0x10eda520 // FUNCTION: SHH360 0x82ba0438
 {
 	Parent::SetupMeshes();
 
@@ -565,3 +565,6 @@ template void opt::detail::MoveOpt<TClothMesh*, TClothMesh*>(TClothMesh*, TCloth
 // FUNCTION: SHH360 0x82b9f378 ??$UninitializedCopyOpt@PAUTClothMesh@@PAU1@@detail@opt@@YAXPAUTClothMesh@@00U?$IsPODTag@$0A@@01@@Z
 // FUNCTION: SHH360 0x82b9f660 ??$Move@PAUTClothMesh@@PAU1@@opt@@YAXPAUTClothMesh@@00@Z
 // FUNCTION: SHH360 0x82ba03f8 ?AddAndGet@?$TArray@UTClothMesh@@@@QAAAAUTClothMesh@@ABU2@@Z
+
+// FUNCTION: SHH360 0x831986f0 static ??__E__s_IClothMeshScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832e0ae8 static ??__F__s_IClothMeshScriptDef@@YAXXZ

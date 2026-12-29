@@ -889,3 +889,6 @@ template IInstance* TScriptDefTemplate<ITriggerSequence>::CreateDefaultInstance(
 // FUNCTION: SHH360 0x8251de20 ??0?$TProperty_GroupList@UTAnimationEvent@@@@QAA@XZ
 // FUNCTION: SHH360 0x8251e338 ??$Prop_Controller_Add_@UTSequenceControllerItem@@@TScriptDef@@QAAPAUTProperty@@PBDAAUTSequenceControllerItem@@0H@Z
 // FUNCTION: SHH360 0x8251ec18 ??$Prop_AddGrpList_@UTAnimationEvent@@@TScriptDef@@QAAPAUTProperty@@PBDAAU?$TArray@UTAnimationEvent@@@@FG0H@Z
+
+// FUNCTION: SHH360 0x83190fe8 static ??__E__s_ITriggerSequenceScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832deba0 static ??__F__s_ITriggerSequenceScriptDef@@YAXXZ

@@ -175,3 +175,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_GA_Asph_Strug_Win) // FUNCTION: SHH 0x10a815b0 // FUN
 SCRIPT_SEQUENCE_TICK(seq_GA_Asph_Strug_Win, char_script_Asphyxia) // FUNCTION: SHH 0x10a81900 // FUNCTION: SHH360 0x82da7d38
 
 SCRIPT_SEQUENCE_INSTANCE(seq_GA_Asph_Strug_Win) // FUNCTION: SHH360 0x82da8a20
+
+// FUNCTION: SHH360 0x831ca038 static ??__Eseq_Asph_Grab_Attempt_inst@seq_Asph_Grab_Attempt_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831ca0b0 static ??__Eseq_GA_Asph_Grapple_inst@seq_GA_Asph_Grapple_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831ca128 static ??__Eseq_GA_Asph_GrappleP2_inst@seq_GA_Asph_GrappleP2_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831ca1a0 static ??__Eseq_GA_Asph_Strug_Lose_inst@seq_GA_Asph_Strug_Lose_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831ca218 static ??__Eseq_GA_Asph_Strug_Win_inst@seq_GA_Asph_Strug_Win_namespace@@YAXXZ
+// FUNCTION: SHH360 0x83300998 static ??__Fseq_Asph_Grab_Attempt_inst@seq_Asph_Grab_Attempt_namespace@@YAXXZ
+// FUNCTION: SHH360 0x833009f0 static ??__Fseq_GA_Asph_Grapple_inst@seq_GA_Asph_Grapple_namespace@@YAXXZ
+// FUNCTION: SHH360 0x83300a48 static ??__Fseq_GA_Asph_GrappleP2_inst@seq_GA_Asph_GrappleP2_namespace@@YAXXZ
+// FUNCTION: SHH360 0x83300aa0 static ??__Fseq_GA_Asph_Strug_Lose_inst@seq_GA_Asph_Strug_Lose_namespace@@YAXXZ
+// FUNCTION: SHH360 0x83300af8 static ??__Fseq_GA_Asph_Strug_Win_inst@seq_GA_Asph_Strug_Win_namespace@@YAXXZ

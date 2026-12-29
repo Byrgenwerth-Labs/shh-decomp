@@ -352,3 +352,6 @@ bool ITriggerInteract::SerializeSaveGame(TArchive& aArchive) // FUNCTION: SHH 0x
 // FUNCTION: SHH360 0x82518d08 ?GetRTTIName@ITriggerInteract@@SAPBDXZ
 // FUNCTION: SHH360 0x82519170 ??0?$TScriptDefTemplate@VITriggerInteract@@@@QAA@PBD0IH@Z
 // FUNCTION: SHH360 0x825193d8 ?GetRTTI@ITriggerInteract@@SA?AUTTypeInfoPrim@@XZ
+
+// FUNCTION: SHH360 0x83190f08 static ??__E__s_ITriggerInteractScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832deb80 static ??__F__s_ITriggerInteractScriptDef@@YAXXZ

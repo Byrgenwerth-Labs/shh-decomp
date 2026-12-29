@@ -3558,3 +3558,9 @@ template IInstance* TScriptDefTemplate<ICharacterManager>::CreateDefaultInstance
 // FUNCTION: SHH360 0x82369c10 ??$Prop_AddGrpList_@UTCharacterTemplate@@@TScriptDef@@QAAPAUTProperty@@PBDAAU?$TArray@UTCharacterTemplate@@@@FG0H@Z
 // FUNCTION: SHH360 0x82369c18 ??$Prop_AddGrpList_@UTSpawnLocation@@@TScriptDef@@QAAPAUTProperty@@PBDAAU?$TArray@UTSpawnLocation@@@@FG0H@Z
 // FUNCTION: SHH360 0x8236a098 ??$Prop_AddGrpList_@UTSpawnEngine@@@TScriptDef@@QAAPAUTProperty@@PBDAAU?$TArray@UTSpawnEngine@@@@FG0H@Z
+
+// FUNCTION: SHH360 0x82357620 ??$rtti_cast@UICharacterManager@@U1@@@YAPAUICharacterManager@@AAU?$IInstancePtr@UICharacterManager@@@@@Z
+// FUNCTION: SHH360 0x8318d698 static ??__E__s_ICharacterSpawnLocationScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x8318d708 static ??__E__s_ICharacterManagerScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832ddfe0 static ??__F__s_ICharacterSpawnLocationScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832ddff0 static ??__F__s_ICharacterManagerScriptDef@@YAXXZ

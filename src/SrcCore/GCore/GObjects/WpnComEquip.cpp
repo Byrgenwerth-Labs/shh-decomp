@@ -358,3 +358,8 @@ void TWeaponComponentEquip::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION:
 
 // FUNCTION: SHH360 0x824b7668 ?SetHandedness@IPickup@@QAAXH@Z
 // FUNCTION: SHH360 0x824b7598 static ValidateName
+
+// FUNCTION: SHH360 0x832de8c0 static ??__Fs_strAux2@?CH@??BeginAction@TWeaponComponentEquip@@UAA_NHPAX@Z@YAXXZ
+// FUNCTION: SHH360 0x832de8d0 static ??__Fs_strAux1@?CG@??BeginAction@TWeaponComponentEquip@@UAA_NHPAX@Z@YAXXZ
+// FUNCTION: SHH360 0x832de8e0 static ??__Fs_strLH@?BK@??BeginAction@TWeaponComponentEquip@@UAA_NHPAX@Z@YAXXZ
+// FUNCTION: SHH360 0x832de8f0 static ??__Fs_strRH@?BK@??BeginAction@TWeaponComponentEquip@@UAA_NHPAX@Z@YAXXZ

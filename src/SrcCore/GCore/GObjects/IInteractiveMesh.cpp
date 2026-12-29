@@ -4867,7 +4867,7 @@ void IInteractiveMesh::SetScrollingUVRate(float xRate, float yRate, int channel)
 }
 
 #include "IMovingProp.h"
-void IInteractiveMesh::InitInLevel() // FUNCTION: SHH 0x1039d7c0 // STUB: SHH360 0x82485eb8
+void IInteractiveMesh::InitInLevel() // FUNCTION: SHH 0x1039d7c0 // FUNCTION: SHH360 0x82485eb8
 {
 	IObject::InitInLevel();
 
@@ -4880,6 +4880,10 @@ void IInteractiveMesh::InitInLevel() // FUNCTION: SHH 0x1039d7c0 // STUB: SHH360
 		}
 	}
 
+#ifdef _XBOX
+	if (m_dLinkedMeshMap.Length())
+		SnapLinkedMeshes(false);
+#endif
 	if (m_bHasBeenUsed && m_pType->m_idsTypeName == TIDStringLiteral("FleshWall") && m_idsState == TIDStringLiteral("Done"))
 	{
 		SetState(TIDStringLiteral("Cut"), true, true);
@@ -4887,12 +4891,23 @@ void IInteractiveMesh::InitInLevel() // FUNCTION: SHH 0x1039d7c0 // STUB: SHH360
 		m_automaticStartAttachment = TIDStringLiteral("attachmentPoint1");
 		m_bTriggerMeshOnly = true;
 		AutomaticStartInteraction(true, true);
+#ifdef _XBOX
+		TGTickParams params;
+		params.elapsed = 0.061f;
+		m_objectAnimTime = m_objectAnimLength * 0.333f;
+		Tick(params);
+		m_objectAnimTime = m_objectAnimLength * 0.666f;
+		Tick(params);
+		m_objectAnimTime = m_objectAnimLength * 0.999f;
+		Tick(params);
+#else
 		m_objectAnimTime = m_objectAnimLength * 0.333f;
 		TickState(0.061f);
 		m_objectAnimTime = m_objectAnimLength * 0.666f;
 		TickState(0.061f);
 		m_objectAnimTime = m_objectAnimLength * 0.999f;
 		TickState(0.061f);
+#endif
 	}
 	else if (m_bHasBeenUsed && m_pType->m_idsTypeName == TIDStringLiteral("Camocloth") && m_idsState == TIDStringLiteral("Done"))
 	{
@@ -4914,12 +4929,23 @@ void IInteractiveMesh::InitInLevel() // FUNCTION: SHH 0x1039d7c0 // STUB: SHH360
 		UnsetTriggerList(m_dTriggerOnInterruptionFinish);
 		UnsetTriggerList(m_dTriggerOnObjectPercentage);
 		UnsetTriggerList(m_dTriggerOnCharacterPercentage);
+#ifdef _XBOX
+		TGTickParams params;
+		params.elapsed = 0.061f;
+		m_objectAnimTime = m_objectAnimLength * 0.333f;
+		Tick(params);
+		m_objectAnimTime = m_objectAnimLength * 0.666f;
+		Tick(params);
+		m_objectAnimTime = m_objectAnimLength * 0.999f;
+		Tick(params);
+#else
 		m_objectAnimTime = m_objectAnimLength * 0.333f;
 		TickState(0.061f);
 		m_objectAnimTime = m_objectAnimLength * 0.666f;
 		TickState(0.061f);
 		m_objectAnimTime = m_objectAnimLength * 0.999f;
 		TickState(0.061f);
+#endif
 	}
 	else if (m_bHasBeenUsed && m_pType->m_idsTypeName == TIDStringLiteral("WeakWallTearDown") && m_idsState == TIDStringLiteral("Done"))
 	{
@@ -4940,12 +4966,23 @@ void IInteractiveMesh::InitInLevel() // FUNCTION: SHH 0x1039d7c0 // STUB: SHH360
 		UnsetTriggerList(m_dTriggerOnInterruptionFinish);
 		UnsetTriggerList(m_dTriggerOnObjectPercentage);
 		UnsetTriggerList(m_dTriggerOnCharacterPercentage);
+#ifdef _XBOX
+		TGTickParams params;
+		params.elapsed = 0.061f;
+		m_objectAnimTime = m_objectAnimLength * 0.333f;
+		Tick(params);
+		m_objectAnimTime = m_objectAnimLength * 0.666f;
+		Tick(params);
+		m_objectAnimTime = m_objectAnimLength * 0.999f;
+		Tick(params);
+#else
 		m_objectAnimTime = m_objectAnimLength * 0.333f;
 		TickState(0.061f);
 		m_objectAnimTime = m_objectAnimLength * 0.666f;
 		TickState(0.061f);
 		m_objectAnimTime = m_objectAnimLength * 0.999f;
 		TickState(0.061f);
+#endif
 	}
 	else if (m_bHasBeenUsed && m_pType->m_idsTypeName == TIDStringLiteral("AxeWall") && (m_idsState == TIDStringLiteral("Swing2") || m_idsState == TIDStringLiteral("Swing3") || m_idsState == TIDStringLiteral("Done")))
 	{
@@ -4968,12 +5005,23 @@ void IInteractiveMesh::InitInLevel() // FUNCTION: SHH 0x1039d7c0 // STUB: SHH360
 			UnsetTriggerList(m_dTriggerOnInterruptionFinish);
 			UnsetTriggerList(m_dTriggerOnObjectPercentage);
 			UnsetTriggerList(m_dTriggerOnCharacterPercentage);
+#ifdef _XBOX
+			TGTickParams params;
+			params.elapsed = 0.061f;
+			m_objectAnimTime = m_objectAnimLength * 0.333f;
+			Tick(params);
+			m_objectAnimTime = m_objectAnimLength * 0.666f;
+			Tick(params);
+			m_objectAnimTime = m_objectAnimLength * 0.999f;
+			Tick(params);
+#else
 			m_objectAnimTime = m_objectAnimLength * 0.333f;
 			TickState(0.061f);
 			m_objectAnimTime = m_objectAnimLength * 0.666f;
 			TickState(0.061f);
 			m_objectAnimTime = m_objectAnimLength * 0.999f;
 			TickState(0.061f);
+#endif
 		}
 		else if (m_idsState == TIDStringLiteral("Swing3"))
 		{
@@ -4994,12 +5042,23 @@ void IInteractiveMesh::InitInLevel() // FUNCTION: SHH 0x1039d7c0 // STUB: SHH360
 			UnsetTriggerList(m_dTriggerOnInterruptionFinish);
 			UnsetTriggerList(m_dTriggerOnObjectPercentage);
 			UnsetTriggerList(m_dTriggerOnCharacterPercentage);
+#ifdef _XBOX
+			TGTickParams params;
+			params.elapsed = 0.061f;
+			m_objectAnimTime = m_objectAnimLength * 0.333f;
+			Tick(params);
+			m_objectAnimTime = m_objectAnimLength * 0.666f;
+			Tick(params);
+			m_objectAnimTime = m_objectAnimLength * 0.999f;
+			Tick(params);
+#else
 			m_objectAnimTime = m_objectAnimLength * 0.333f;
 			TickState(0.061f);
 			m_objectAnimTime = m_objectAnimLength * 0.666f;
 			TickState(0.061f);
 			m_objectAnimTime = m_objectAnimLength * 0.999f;
 			TickState(0.061f);
+#endif
 		}
 		if (m_idsState == TIDStringLiteral("Done"))
 		{
@@ -5020,12 +5079,23 @@ void IInteractiveMesh::InitInLevel() // FUNCTION: SHH 0x1039d7c0 // STUB: SHH360
 			UnsetTriggerList(m_dTriggerOnInterruptionFinish);
 			UnsetTriggerList(m_dTriggerOnObjectPercentage);
 			UnsetTriggerList(m_dTriggerOnCharacterPercentage);
+#ifdef _XBOX
+			TGTickParams params;
+			params.elapsed = 0.061f;
+			m_objectAnimTime = m_objectAnimLength * 0.333f;
+			Tick(params);
+			m_objectAnimTime = m_objectAnimLength * 0.666f;
+			Tick(params);
+			m_objectAnimTime = m_objectAnimLength * 0.999f;
+			Tick(params);
+#else
 			m_objectAnimTime = m_objectAnimLength * 0.333f;
 			TickState(0.061f);
 			m_objectAnimTime = m_objectAnimLength * 0.666f;
 			TickState(0.061f);
 			m_objectAnimTime = m_objectAnimLength * 0.999f;
 			TickState(0.061f);
+#endif
 		}
 	}
 	else if (m_bHasBeenUsed && m_pType->m_idsTypeName == TIDStringLiteral("PushObject") && m_idsState == TIDStringLiteral("Done"))
@@ -5052,12 +5122,23 @@ void IInteractiveMesh::InitInLevel() // FUNCTION: SHH 0x1039d7c0 // STUB: SHH360
 		UnsetTriggerList(m_dTriggerOnInterruptionFinish);
 		UnsetTriggerList(m_dTriggerOnObjectPercentage);
 		UnsetTriggerList(m_dTriggerOnCharacterPercentage);
+#ifdef _XBOX
+		TGTickParams params;
+		params.elapsed = 0.061f;
+		m_objectAnimTime = m_objectAnimLength * 0.333f;
+		Tick(params);
+		m_objectAnimTime = m_objectAnimLength * 0.666f;
+		Tick(params);
+		m_objectAnimTime = m_objectAnimLength * 0.999f;
+		Tick(params);
+#else
 		m_objectAnimTime = m_objectAnimLength * 0.333f;
 		TickState(0.061f);
 		m_objectAnimTime = m_objectAnimLength * 0.666f;
 		TickState(0.061f);
 		m_objectAnimTime = m_objectAnimLength * 0.999f;
 		TickState(0.061f);
+#endif
 	}
 	else if (m_bHasBeenUsed && m_pType->m_idsTypeName == TIDStringLiteral("PushBookCase") && m_idsState == TIDStringLiteral("Done"))
 	{
@@ -5078,12 +5159,23 @@ void IInteractiveMesh::InitInLevel() // FUNCTION: SHH 0x1039d7c0 // STUB: SHH360
 		UnsetTriggerList(m_dTriggerOnInterruptionFinish);
 		UnsetTriggerList(m_dTriggerOnObjectPercentage);
 		UnsetTriggerList(m_dTriggerOnCharacterPercentage);
+#ifdef _XBOX
+		TGTickParams params;
+		params.elapsed = 0.061f;
+		m_objectAnimTime = m_objectAnimLength * 0.333f;
+		Tick(params);
+		m_objectAnimTime = m_objectAnimLength * 0.666f;
+		Tick(params);
+		m_objectAnimTime = m_objectAnimLength * 0.999f;
+		Tick(params);
+#else
 		m_objectAnimTime = m_objectAnimLength * 0.333f;
 		TickState(0.061f);
 		m_objectAnimTime = m_objectAnimLength * 0.666f;
 		TickState(0.061f);
 		m_objectAnimTime = m_objectAnimLength * 0.999f;
 		TickState(0.061f);
+#endif
 	}
 	else if (m_bHasBeenUsed && m_pType->m_idsTypeName == TIDStringLiteral("ElectricLeverPull") && m_idsState == TIDStringLiteral("Done"))
 	{
@@ -5104,12 +5196,23 @@ void IInteractiveMesh::InitInLevel() // FUNCTION: SHH 0x1039d7c0 // STUB: SHH360
 		UnsetTriggerList(m_dTriggerOnInterruptionFinish);
 		UnsetTriggerList(m_dTriggerOnObjectPercentage);
 		UnsetTriggerList(m_dTriggerOnCharacterPercentage);
+#ifdef _XBOX
+		TGTickParams params;
+		params.elapsed = 0.061f;
+		m_objectAnimTime = m_objectAnimLength * 0.333f;
+		Tick(params);
+		m_objectAnimTime = m_objectAnimLength * 0.666f;
+		Tick(params);
+		m_objectAnimTime = m_objectAnimLength * 0.999f;
+		Tick(params);
+#else
 		m_objectAnimTime = m_objectAnimLength * 0.333f;
 		TickState(0.061f);
 		m_objectAnimTime = m_objectAnimLength * 0.666f;
 		TickState(0.061f);
 		m_objectAnimTime = m_objectAnimLength * 0.999f;
 		TickState(0.061f);
+#endif
 	}
 	else if (m_bHasBeenUsed && m_pType->m_idsTypeName == TIDStringLiteral("NormalBookCase") && m_idsState == TIDStringLiteral("Done"))
 	{
@@ -5133,12 +5236,23 @@ void IInteractiveMesh::InitInLevel() // FUNCTION: SHH 0x1039d7c0 // STUB: SHH360
 		UnsetTriggerList(m_dTriggerOnInterruptionFinish);
 		UnsetTriggerList(m_dTriggerOnObjectPercentage);
 		UnsetTriggerList(m_dTriggerOnCharacterPercentage);
+#ifdef _XBOX
+		TGTickParams params;
+		params.elapsed = 0.061f;
+		m_objectAnimTime = m_objectAnimLength * 0.333f;
+		Tick(params);
+		m_objectAnimTime = m_objectAnimLength * 0.666f;
+		Tick(params);
+		m_objectAnimTime = m_objectAnimLength * 0.999f;
+		Tick(params);
+#else
 		m_objectAnimTime = m_objectAnimLength * 0.333f;
 		TickState(0.061f);
 		m_objectAnimTime = m_objectAnimLength * 0.666f;
 		TickState(0.061f);
 		m_objectAnimTime = m_objectAnimLength * 0.999f;
 		TickState(0.061f);
+#endif
 	}
 	else if (m_bHasBeenUsed && (m_pType->m_idsTypeName == TIDStringLiteral("TwoWayDoor") || m_pType->m_idsTypeName == TIDStringLiteral("TwoWayDoorPush") || m_pType->m_idsTypeName == TIDStringLiteral("OneWayDoorLeft") || m_pType->m_idsTypeName == TIDStringLiteral("OneWayDoorRight")) && (m_idsState == TIDStringLiteral("OpenRight") || m_idsState == TIDStringLiteral("OpenLeft")))
 	{
@@ -5177,12 +5291,23 @@ void IInteractiveMesh::InitInLevel() // FUNCTION: SHH 0x1039d7c0 // STUB: SHH360
 		UnsetTriggerList(m_dTriggerOnInterruptionFinish);
 		UnsetTriggerList(m_dTriggerOnObjectPercentage);
 		UnsetTriggerList(m_dTriggerOnCharacterPercentage);
+#ifdef _XBOX
+		TGTickParams params;
+		params.elapsed = 0.061f;
+		m_objectAnimTime = m_objectAnimLength * 0.333f;
+		Tick(params);
+		m_objectAnimTime = m_objectAnimLength * 0.666f;
+		Tick(params);
+		m_objectAnimTime = m_objectAnimLength * 0.999f;
+		Tick(params);
+#else
 		m_objectAnimTime = m_objectAnimLength * 0.333f;
 		TickState(0.061f);
 		m_objectAnimTime = m_objectAnimLength * 0.666f;
 		TickState(0.061f);
 		m_objectAnimTime = m_objectAnimLength * 0.999f;
 		TickState(0.061f);
+#endif
 	}
 	else
 	{
@@ -5194,90 +5319,13 @@ void IInteractiveMesh::InitInLevel() // FUNCTION: SHH 0x1039d7c0 // STUB: SHH360
 		}
 	}
 
+#ifndef _XBOX
 	if (m_dLinkedMeshMap.Length())
 		SnapLinkedMeshes(false);
+#endif
 
 	UpdateNavmeshState(true);
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 TMeshAttachmentInfo::TAttachment* GetAtt(TMeshAttachmentInfo* info, TIDString& name) // FUNCTION: SHH 0x103a1d60 // FUNCTION: SHH360 0x824305b0
@@ -5380,14 +5428,6 @@ bool IInteractiveMesh::GetMount(const TIDString& MountName, TMatrix4& mat) // FU
 }
 
 
-
-
-
-
-
-
-
-
 void IInteractiveMesh::SnapLinkedMeshes(bool bJustContinous) // FUNCTION: SHH 0x103a22b0 // FUNCTION: SHH360 0x8246db10
 {
 	for (unsigned int i = 0, num = m_pState->m_dSnapLinkedMesh.Length(); i < num; ++i)
@@ -5438,16 +5478,6 @@ void IInteractiveMesh::ActivatePhysics(bool bEnable) // FUNCTION: SHH 0x103a24c0
 }
 
 
-
-
-
-
-
-
-
-
-
-
 void IInteractiveMesh::SlayEd_Init() // FUNCTION: SHH 0x103a25f0 // FUNCTION: SHH360 0x8247be50
 {
 	Parent::SlayEd_Init();
@@ -5456,12 +5486,6 @@ void IInteractiveMesh::SlayEd_Init() // FUNCTION: SHH 0x103a25f0 // FUNCTION: SH
 		return;
 	CreateSlayEdBounds();
 }
-
-
-
-
-
-
 
 
 void IInteractiveMesh::CreateSlayEdBounds() // FUNCTION: SHH 0x103a2650 // FUNCTION: SHH360 0x82427530
@@ -5536,30 +5560,6 @@ void IInteractiveMesh::CreateSlayEdBounds() // FUNCTION: SHH 0x103a2650 // FUNCT
 	}
 #endif
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
@@ -14465,3 +14465,8 @@ template bool TXMLDataLoader::XML_DeserializeDelegate<TMeshAttachmentInfo>(const
 // FUNCTION: SHH360 0x8246bd98 ??$Serialize@UTInteractiveMeshXML@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTInteractiveMeshXML@@AAUTArchive@@@Z
 // FUNCTION: SHH360 0x8246bdb8 ??$Deserialize@UTInteractiveMeshXML@@@TXMLPropertyTextStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTInteractiveMeshXML@@PBUTXMLPropNodeLink@@@Z
 // FUNCTION: SHH360 0x82425c28 static ValidateName
+
+// FUNCTION: SHH360 0x8318faa8 static ??__E__s_IInteractiveMeshScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x8318fb18 static ??__E__s_IInteractiveMeshTriggerScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832de790 static ??__F__s_IInteractiveMeshScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832de7a0 static ??__F__s_IInteractiveMeshTriggerScriptDef@@YAXXZ

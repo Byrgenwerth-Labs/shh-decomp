@@ -410,3 +410,24 @@ SCRIPT_SEQUENCE_EVENTS(seq_Asph_R2_Face) // FUNCTION: SHH 0x10a86c40 // FUNCTION
 SCRIPT_SEQUENCE_TICK(seq_Asph_R2_Face, char_script_Asphyxia) // FUNCTION: SHH 0x10a86e10 // FUNCTION: SHH360 0x82daba90
 
 SCRIPT_SEQUENCE_INSTANCE(seq_Asph_R2_Face) // FUNCTION: SHH360 0x82daccb0
+
+// FUNCTION: SHH360 0x831ca920 static ??__Eseq_Asph_R1_Front_inst@seq_Asph_R1_Front_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831ca998 static ??__Eseq_Asph_R2_Front_inst@seq_Asph_R2_Front_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831caa10 static ??__Eseq_Asph_R1_Left_inst@seq_Asph_R1_Left_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831caa88 static ??__Eseq_Asph_R1_Right_inst@seq_Asph_R1_Right_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831cab00 static ??__Eseq_Asph_R2_Tail_inst@seq_Asph_R2_Tail_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831cab78 static ??__Eseq_Asph_R1_Tail_inst@seq_Asph_R1_Tail_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831cabf0 static ??__Eseq_Asph_Stunned_Loop_inst@seq_Asph_Stunned_Loop_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831cac68 static ??__Eseq_Asph_R1_Face_inst@seq_Asph_R1_Face_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831cace0 static ??__Eseq_Asph_R_Stunned_inst@seq_Asph_R_Stunned_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831cad58 static ??__Eseq_Asph_R2_Face_inst@seq_Asph_R2_Face_namespace@@YAXXZ
+// FUNCTION: SHH360 0x83301020 static ??__Fseq_Asph_R1_Front_inst@seq_Asph_R1_Front_namespace@@YAXXZ
+// FUNCTION: SHH360 0x83301078 static ??__Fseq_Asph_R2_Front_inst@seq_Asph_R2_Front_namespace@@YAXXZ
+// FUNCTION: SHH360 0x833010d0 static ??__Fseq_Asph_R1_Left_inst@seq_Asph_R1_Left_namespace@@YAXXZ
+// FUNCTION: SHH360 0x83301128 static ??__Fseq_Asph_R1_Right_inst@seq_Asph_R1_Right_namespace@@YAXXZ
+// FUNCTION: SHH360 0x83301180 static ??__Fseq_Asph_R2_Tail_inst@seq_Asph_R2_Tail_namespace@@YAXXZ
+// FUNCTION: SHH360 0x833011d8 static ??__Fseq_Asph_R1_Tail_inst@seq_Asph_R1_Tail_namespace@@YAXXZ
+// FUNCTION: SHH360 0x83301230 static ??__Fseq_Asph_Stunned_Loop_inst@seq_Asph_Stunned_Loop_namespace@@YAXXZ
+// FUNCTION: SHH360 0x83301288 static ??__Fseq_Asph_R1_Face_inst@seq_Asph_R1_Face_namespace@@YAXXZ
+// FUNCTION: SHH360 0x833012e0 static ??__Fseq_Asph_R_Stunned_inst@seq_Asph_R_Stunned_namespace@@YAXXZ
+// FUNCTION: SHH360 0x83301338 static ??__Fseq_Asph_R2_Face_inst@seq_Asph_R2_Face_namespace@@YAXXZ

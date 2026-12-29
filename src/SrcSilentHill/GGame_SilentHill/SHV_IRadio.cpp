@@ -250,3 +250,8 @@ float ISilentHillRadio::GetVolumeIntensity(const TArray<IInstancePtr<IObject> >&
 // FUNCTION: SHH360 0x82aeeca0 ??0?$TScriptDefTemplate@UISilentHillRadio@@@@QAA@PBD0IH@Z
 // FUNCTION: SHH360 0x82aeef58 ?GetRTTI@ISilentHillRadioControl@@SA?AUTTypeInfoPrim@@XZ
 // FUNCTION: SHH360 0x82aef090 ?GetRTTI@ISilentHillRadio@@SA?AUTTypeInfoPrim@@XZ
+
+// FUNCTION: SHH360 0x831970e8 static ??__E__s_ISilentHillRadioControlScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x83197158 static ??__E__s_ISilentHillRadioScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832e0610 static ??__F__s_ISilentHillRadioControlScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832e0620 static ??__F__s_ISilentHillRadioScriptDef@@YAXXZ

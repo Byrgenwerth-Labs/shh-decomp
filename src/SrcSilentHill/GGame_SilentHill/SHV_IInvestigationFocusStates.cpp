@@ -279,3 +279,10 @@ template void TArray<TBlurJitter>::Erase(TBlurJitter*, TBlurJitter*);
 // FUNCTION: SHH360 0x82b5da20 ??$UninitializedCopyOpt@PAUTBlurJitter@@PAU1@@detail@opt@@YAXPAUTBlurJitter@@00U?$IsPODTag@$0A@@01@@Z
 // FUNCTION: SHH360 0x82b5da70 ??$MoveOpt@PAUTBlurJitter@@PAU1@@detail@opt@@YAXPAUTBlurJitter@@00U?$IsPODTag@$0A@@01@@Z
 // FUNCTION: SHH360 0x82b5de78 ?SlayEd_QueryDrawInfo@IInvestigationFocusState@@QAAXAAU?$TArray@PAUTInstRenderData@@@@@Z
+
+// FUNCTION: SHH360 0x83198160 static ??__E?m_idsAddToInventoryMsg@IInvestigationFocusState_Inspect@@0UTIDString@@A@@YAXXZ
+// FUNCTION: SHH360 0x831981a0 static ??__E?m_idsAddToInventoryMsg2@IInvestigationFocusState_Inspect@@0UTIDString@@A@@YAXXZ
+// FUNCTION: SHH360 0x831981e0 static ??__E?m_idsBackMsg@IInvestigationFocusState_Inspect@@0UTIDString@@A@@YAXXZ
+// FUNCTION: SHH360 0x832e0a08 static ??__F?m_idsAddToInventoryMsg@IInvestigationFocusState_Inspect@@0UTIDString@@A@@YAXXZ
+// FUNCTION: SHH360 0x832e0a18 static ??__F?m_idsAddToInventoryMsg2@IInvestigationFocusState_Inspect@@0UTIDString@@A@@YAXXZ
+// FUNCTION: SHH360 0x832e0a28 static ??__F?m_idsBackMsg@IInvestigationFocusState_Inspect@@0UTIDString@@A@@YAXXZ

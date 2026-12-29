@@ -256,3 +256,6 @@ template void TArray<TDeathCamSpecification::TAvailableCamera>::Erase(TDeathCamS
 // FUNCTION: SHH360 0x82a7f9b8 ??$MoveOpt@PAUTAvailableCamera@TDeathCamSpecification@@PAU12@@detail@opt@@YAXPAUTAvailableCamera@TDeathCamSpecification@@00U?$IsPODTag@$0A@@01@@Z
 // FUNCTION: SHH360 0x82a805d0 ??$UninitializedCopy@PAUTAvailableCamera@TDeathCamSpecification@@PAU12@@opt@@YAXPAUTAvailableCamera@TDeathCamSpecification@@00@Z
 // FUNCTION: SHH360 0x82a80610 ??$Move@PAUTAvailableCamera@TDeathCamSpecification@@PAU12@@opt@@YAXPAUTAvailableCamera@TDeathCamSpecification@@00@Z
+
+// FUNCTION: SHH360 0x831965f8 static ??__E__s_IDeathCamAnimManagerScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832e0480 static ??__F__s_IDeathCamAnimManagerScriptDef@@YAXXZ

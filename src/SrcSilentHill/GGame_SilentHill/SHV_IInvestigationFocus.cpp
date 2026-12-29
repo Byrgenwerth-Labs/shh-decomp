@@ -876,3 +876,6 @@ template TArray<TBlurJitter>::TArray();
 // FUNCTION: SHH360 0x82b507f8 ??0TInvestigationFocusState_PuzzleWirePlacement@@QAA@XZ
 // FUNCTION: SHH360 0x82b50840 ??0TInvestigationFocusState_PuzzleBlockSlider@@QAA@XZ
 // FUNCTION: SHH360 0x82b50890 ??0TInvestigationFocusState_PuzzleKeyPad@@QAA@XZ
+
+// FUNCTION: SHH360 0x831980f0 static ??__E__s_IInvestigationFocusPointScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832e09f8 static ??__F__s_IInvestigationFocusPointScriptDef@@YAXXZ

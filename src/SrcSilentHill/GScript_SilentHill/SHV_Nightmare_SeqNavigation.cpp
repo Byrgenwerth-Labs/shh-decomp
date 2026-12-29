@@ -193,3 +193,20 @@ SCRIPT_SEQUENCE_EVENTS(seq_Nightmare_TurnR_Stalk) // FUNCTION: SHH 0x10bc8dd0 //
 SCRIPT_SEQUENCE_TICK(seq_Nightmare_TurnR_Stalk, char_script_Nightmare) // FUNCTION: SHH 0x10bc8f30 // FUNCTION: SHH360 0x82e899a0
 
 SCRIPT_SEQUENCE_INSTANCE(seq_Nightmare_TurnR_Stalk) // FUNCTION: SHH360 0x82e8a668
+
+// FUNCTION: SHH360 0x831e4168 static ??__Eseq_Nightmare_Idle_inst@seq_Nightmare_Idle_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831e41e0 static ??__Eseq_Nightmare_Omni_Walk_inst@seq_Nightmare_Omni_Walk_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831e4258 static ??__Eseq_Nightmare_Omni_Run_inst@seq_Nightmare_Omni_Run_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831e42d0 static ??__Eseq_Nightmare_TurnL_inst@seq_Nightmare_TurnL_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831e4348 static ??__Eseq_Nightmare_TurnR_inst@seq_Nightmare_TurnR_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831e43c0 static ??__Eseq_Nightmare_Omni_Stalk_inst@seq_Nightmare_Omni_Stalk_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831e4438 static ??__Eseq_Nightmare_TurnL_Stalk_inst@seq_Nightmare_TurnL_Stalk_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831e44b0 static ??__Eseq_Nightmare_TurnR_Stalk_inst@seq_Nightmare_TurnR_Stalk_namespace@@YAXXZ
+// FUNCTION: SHH360 0x83313af0 static ??__Fseq_Nightmare_Idle_inst@seq_Nightmare_Idle_namespace@@YAXXZ
+// FUNCTION: SHH360 0x83313b48 static ??__Fseq_Nightmare_Omni_Walk_inst@seq_Nightmare_Omni_Walk_namespace@@YAXXZ
+// FUNCTION: SHH360 0x83313ba0 static ??__Fseq_Nightmare_Omni_Run_inst@seq_Nightmare_Omni_Run_namespace@@YAXXZ
+// FUNCTION: SHH360 0x83313bf8 static ??__Fseq_Nightmare_TurnL_inst@seq_Nightmare_TurnL_namespace@@YAXXZ
+// FUNCTION: SHH360 0x83313c50 static ??__Fseq_Nightmare_TurnR_inst@seq_Nightmare_TurnR_namespace@@YAXXZ
+// FUNCTION: SHH360 0x83313ca8 static ??__Fseq_Nightmare_Omni_Stalk_inst@seq_Nightmare_Omni_Stalk_namespace@@YAXXZ
+// FUNCTION: SHH360 0x83313d00 static ??__Fseq_Nightmare_TurnL_Stalk_inst@seq_Nightmare_TurnL_Stalk_namespace@@YAXXZ
+// FUNCTION: SHH360 0x83313d58 static ??__Fseq_Nightmare_TurnR_Stalk_inst@seq_Nightmare_TurnR_Stalk_namespace@@YAXXZ

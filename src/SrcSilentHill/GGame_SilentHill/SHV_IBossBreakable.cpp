@@ -610,3 +610,6 @@ template ChunkSystem::TBreakController* TArray<ChunkSystem::TBreakController>::A
 // FUNCTION: SHH360 0x82b258f0 ??0?$TProperty_GroupList@UTBreakController@ChunkSystem@@@@QAA@PBDH@Z
 // FUNCTION: SHH360 0x82b25d30 ??0?$TProperty_GroupList@UTBreakController@ChunkSystem@@@@QAA@XZ
 // FUNCTION: SHH360 0x82b26628 ??$Prop_AddGrpList_@UTBreakController@ChunkSystem@@@TScriptDef@@QAAPAUTProperty@@PBDAAU?$TArray@UTBreakController@ChunkSystem@@@@FG0H@Z
+
+// FUNCTION: SHH360 0x831975e8 static ??__E__s_IBossBreakableScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832e07d8 static ??__F__s_IBossBreakableScriptDef@@YAXXZ

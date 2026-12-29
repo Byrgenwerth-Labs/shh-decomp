@@ -63,3 +63,6 @@ void IPickupSilentHill::BeHeld(ICharacter* pCharacter, bool bShow) // FUNCTION: 
 // FUNCTION: SHH360 0x82aee288 ??1IPickupSilentHill@@UAA@XZ
 // FUNCTION: SHH360 0x82aee2d8 ??0?$TScriptDefTemplate@UIPickupSilentHill@@@@QAA@PBD0IH@Z
 // FUNCTION: SHH360 0x82aee548 ?GetRTTI@IPickupSilentHill@@SA?AUTTypeInfoPrim@@XZ
+
+// FUNCTION: SHH360 0x83197078 static ??__E__s_IPickupSilentHillScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832e0600 static ??__F__s_IPickupSilentHillScriptDef@@YAXXZ

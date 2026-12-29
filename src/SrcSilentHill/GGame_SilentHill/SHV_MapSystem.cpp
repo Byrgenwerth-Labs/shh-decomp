@@ -1178,3 +1178,18 @@ template void TXMLPropertyFormatter::Deserialize<TSilentHillMapDatabase>(char co
 // FUNCTION: SHH360 0x82ab8810 ??$Serialize@UTSilentHillMapDatabase@@@TXMLPropertyBinaryStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTSilentHillMapDatabase@@AAUTArchive@@@Z
 // FUNCTION: SHH360 0x82ab8918 ??$Serialize@UTSilentHillMapDatabase@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTSilentHillMapDatabase@@AAUTArchive@@@Z
 // FUNCTION: SHH360 0x82ab8938 ??$Deserialize@UTSilentHillMapDatabase@@@TXMLPropertyTextStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTSilentHillMapDatabase@@PBUTXMLPropNodeLink@@@Z
+
+// FUNCTION: SHH360 0x83196c88 static ??__E__s_IMapCornerScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x83196cf8 static ??__E__s_IMapPositionOffsetScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x83196d68 static ??__E__s_IMapNotationScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x83196dd8 static ??__E__s_ICurrentMapScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x83196e48 static ??__E__s_ISilentHillMapEntryTriggerScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x83196eb8 static ??__E__s_ISilentHillMapManagerScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x83196f28 static ??__E__s_ISilentHillTriggerMapScreenScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832e0570 static ??__F__s_IMapCornerScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832e0580 static ??__F__s_IMapPositionOffsetScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832e0590 static ??__F__s_IMapNotationScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832e05a0 static ??__F__s_ICurrentMapScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832e05b0 static ??__F__s_ISilentHillMapEntryTriggerScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832e05c0 static ??__F__s_ISilentHillMapManagerScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832e05d0 static ??__F__s_ISilentHillTriggerMapScreenScriptDef@@YAXXZ

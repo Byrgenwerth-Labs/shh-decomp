@@ -1592,3 +1592,6 @@ template void TArray<IInvestigationPuzzleController::TMeshFadeData>::OnHeapReset
 // FUNCTION: SHH360 0x82b65000 ?Reserve@?$TArray@UTXMLBlockSliderPiece@@@@QAAXH@Z
 // FUNCTION: SHH360 0x82b65218 ?AddAndGet@?$TArray@UTXMLBlockSliderPiece@@@@QAAAAUTXMLBlockSliderPiece@@ABU2@@Z
 // FUNCTION: SHH360 0x82b5ed58 ?SlayEd_Init@IInvestigationPuzzle_BlockSlider@@QAAXXZ
+
+// FUNCTION: SHH360 0x83198220 static ??__E__s_IInvestigationPuzzle_BlockSliderScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832e0a38 static ??__F__s_IInvestigationPuzzle_BlockSliderScriptDef@@YAXXZ

@@ -606,3 +606,6 @@ template void TScriptState_elle_navigation<char_script_Elle>::ExecuteNavigation(
 // FUNCTION: SHH360 0x82c9cd38 ?GetRTTI@?$TScriptStateImpl@Uchar_script_Elle@@@scripting@@SA?AUTTypeInfoPrim@@XZ
 // FUNCTION: SHH360 0x82c9b9a8 ?Set_MovementRigidity@TAIBrain@@QAAXM@Z
 // FUNCTION: SHH360 0x82c9dc98 ??1char_script_Elle@@UAA@XZ
+
+// FUNCTION: SHH360 0x831a80c0 static ??__Etmp_cs_Elle_@@YAXXZ
+// FUNCTION: SHH360 0x832e7dc8 static ??__FclassInfo@?1??SetupClassInfo@char_script_Elle@@UAAXXZ@YAXXZ

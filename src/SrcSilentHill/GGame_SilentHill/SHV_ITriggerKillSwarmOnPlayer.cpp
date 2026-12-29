@@ -47,3 +47,6 @@ const char* ITriggerKillSwarmOnPlayer::SlayEd_QueryDrawSpriteID() // FUNCTION: S
 // FUNCTION: SHH360 0x82b339e0 ??1?$TScriptDefTemplate@UITriggerKillSwarmOnPlayer@@@@UAA@XZ
 // FUNCTION: SHH360 0x82b33a60 ??0?$TScriptDefTemplate@UITriggerKillSwarmOnPlayer@@@@QAA@PBD0IH@Z
 // FUNCTION: SHH360 0x82b33a50 ?SlayEd_QueryDrawSpriteID@ITriggerKillSwarmOnPlayer@@QAAPBDXZ
+
+// FUNCTION: SHH360 0x83197c08 static ??__E__s_ITriggerKillSwarmOnPlayerScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832e08f8 static ??__F__s_ITriggerKillSwarmOnPlayerScriptDef@@YAXXZ

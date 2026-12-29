@@ -798,3 +798,5 @@ template void TArray<scripting::IMSChoice>::Erase(scripting::IMSChoice*, scripti
 // FUNCTION: SHH360 0x825a8b08 ??$MoveOpt@PAUIMSChoice@scripting@@PAU12@@detail@opt@@YAXPAUIMSChoice@scripting@@00U?$IsPODTag@$0A@@01@@Z
 // FUNCTION: SHH360 0x825a96c8 ??$UninitializedCopy@PAUIMSChoice@scripting@@PAU12@@opt@@YAXPAUIMSChoice@scripting@@00@Z
 // FUNCTION: SHH360 0x825a9718 ??$Move@PAUIMSChoice@scripting@@PAU12@@opt@@YAXPAUIMSChoice@scripting@@00@Z
+
+// FUNCTION: SHH360 0x832decf0 static ??__Fid_shadow@?1??Mesh_RenderUnlink@TScriptCharacter@scripting@@QAA_NABUTIDString@@@Z@YAXXZ

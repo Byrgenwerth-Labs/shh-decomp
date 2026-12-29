@@ -784,3 +784,6 @@ template void TXMLDataLoader::XML_SerializeBinaryOnlyIfNeeded<TProjectileManager
 // FUNCTION: SHH360 0x824f64e0 ??$Move@PAPAUTProjectileTemplate@@PAPAU1@@opt@@YAXPAPAUTProjectileTemplate@@00@Z
 // FUNCTION: SHH360 0x824f6500 ??$Deserialize@UTProjectileManager@@@TXMLPropertyTextStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTProjectileManager@@PBUTXMLPropNodeLink@@@Z
 // FUNCTION: SHH360 0x824f7fd0 ?Reserve@?$TArray@PAUTWeaponProjectile@@@@QAAXH@Z
+
+// FUNCTION: SHH360 0x83190728 static ??__E__s_TProjectileManagerScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832dea60 static ??__F__s_TProjectileManagerScriptDef@@YAXXZ

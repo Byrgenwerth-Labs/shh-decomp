@@ -768,3 +768,42 @@ SCRIPT_SEQUENCE_EVENTS(seq_Feral_BackMaul_Death_Idle_GA) // FUNCTION: SHH 0x1096
 SCRIPT_SEQUENCE_TICK(seq_Feral_BackMaul_Death_Idle_GA, char_script_Feral) // FUNCTION: SHH 0x1096f220 // FUNCTION: SHH360 0x82ce1cf0
 
 SCRIPT_SEQUENCE_INSTANCE(seq_Feral_BackMaul_Death_Idle_GA) // FUNCTION: SHH360 0x82ce43e8
+
+// FUNCTION: SHH360 0x831b1c90 static ??__Eseq_Feral_ArmMaul_Takedown_GA_inst@seq_Feral_ArmMaul_Takedown_GA_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831b1d08 static ??__Eseq_Feral_ArmMaul_Shake_GA_inst@seq_Feral_ArmMaul_Shake_GA_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831b1d80 static ??__Eseq_Feral_ArmMaul_Shake2_GA_inst@seq_Feral_ArmMaul_Shake2_GA_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831b1df8 static ??__Eseq_Feral_ArmMaul_React_GA_inst@seq_Feral_ArmMaul_React_GA_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831b1e70 static ??__Eseq_Feral_ArmMaul_React2_GA_inst@seq_Feral_ArmMaul_React2_GA_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831b1ee8 static ??__Eseq_Feral_ArmMaul_React3_GA_inst@seq_Feral_ArmMaul_React3_GA_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831b1f60 static ??__Eseq_Feral_ArmMaul_Knockoff_GA_inst@seq_Feral_ArmMaul_Knockoff_GA_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831b1fd8 static ??__Eseq_Feral_ArmMaul_Finisher_GA_inst@seq_Feral_ArmMaul_Finisher_GA_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831b2050 static ??__Eseq_Feral_ArmMaul_Death_Idle_GA_inst@seq_Feral_ArmMaul_Death_Idle_GA_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831b20c8 static ??__Eseq_Feral_FaceMaul_Takedown_GA_inst@seq_Feral_FaceMaul_Takedown_GA_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831b2140 static ??__Eseq_Feral_FaceMaul_Shake_GA_inst@seq_Feral_FaceMaul_Shake_GA_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831b21b8 static ??__Eseq_Feral_FaceMaul_Knockoff_GA_inst@seq_Feral_FaceMaul_Knockoff_GA_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831b2230 static ??__Eseq_Feral_FaceMaul_Finisher_GA_inst@seq_Feral_FaceMaul_Finisher_GA_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831b22a8 static ??__Eseq_Feral_FaceMaul_Death_Idle_GA_inst@seq_Feral_FaceMaul_Death_Idle_GA_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831b2320 static ??__Eseq_Feral_Back_Takedown_GA_inst@seq_Feral_Back_Takedown_GA_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831b2398 static ??__Eseq_Feral_Back_Shake_GA_inst@seq_Feral_Back_Shake_GA_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831b2410 static ??__Eseq_Feral_Back_Dismount_GA_inst@seq_Feral_Back_Dismount_GA_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831b2488 static ??__Eseq_Feral_Back_Finish_GA_inst@seq_Feral_Back_Finish_GA_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831b2500 static ??__Eseq_Feral_BackMaul_Death_Idle_GA_inst@seq_Feral_BackMaul_Death_Idle_GA_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832eeec0 static ??__Fseq_Feral_ArmMaul_Takedown_GA_inst@seq_Feral_ArmMaul_Takedown_GA_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832eef18 static ??__Fseq_Feral_ArmMaul_Shake_GA_inst@seq_Feral_ArmMaul_Shake_GA_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832eef70 static ??__Fseq_Feral_ArmMaul_Shake2_GA_inst@seq_Feral_ArmMaul_Shake2_GA_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832eefc8 static ??__Fseq_Feral_ArmMaul_React_GA_inst@seq_Feral_ArmMaul_React_GA_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832ef020 static ??__Fseq_Feral_ArmMaul_React2_GA_inst@seq_Feral_ArmMaul_React2_GA_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832ef078 static ??__Fseq_Feral_ArmMaul_React3_GA_inst@seq_Feral_ArmMaul_React3_GA_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832ef0d0 static ??__Fseq_Feral_ArmMaul_Knockoff_GA_inst@seq_Feral_ArmMaul_Knockoff_GA_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832ef128 static ??__Fseq_Feral_ArmMaul_Finisher_GA_inst@seq_Feral_ArmMaul_Finisher_GA_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832ef180 static ??__Fseq_Feral_ArmMaul_Death_Idle_GA_inst@seq_Feral_ArmMaul_Death_Idle_GA_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832ef1d8 static ??__Fseq_Feral_FaceMaul_Takedown_GA_inst@seq_Feral_FaceMaul_Takedown_GA_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832ef230 static ??__Fseq_Feral_FaceMaul_Shake_GA_inst@seq_Feral_FaceMaul_Shake_GA_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832ef288 static ??__Fseq_Feral_FaceMaul_Knockoff_GA_inst@seq_Feral_FaceMaul_Knockoff_GA_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832ef2e0 static ??__Fseq_Feral_FaceMaul_Finisher_GA_inst@seq_Feral_FaceMaul_Finisher_GA_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832ef338 static ??__Fseq_Feral_FaceMaul_Death_Idle_GA_inst@seq_Feral_FaceMaul_Death_Idle_GA_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832ef390 static ??__Fseq_Feral_Back_Takedown_GA_inst@seq_Feral_Back_Takedown_GA_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832ef3e8 static ??__Fseq_Feral_Back_Shake_GA_inst@seq_Feral_Back_Shake_GA_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832ef440 static ??__Fseq_Feral_Back_Dismount_GA_inst@seq_Feral_Back_Dismount_GA_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832ef498 static ??__Fseq_Feral_Back_Finish_GA_inst@seq_Feral_Back_Finish_GA_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832ef4f0 static ??__Fseq_Feral_BackMaul_Death_Idle_GA_inst@seq_Feral_BackMaul_Death_Idle_GA_namespace@@YAXXZ

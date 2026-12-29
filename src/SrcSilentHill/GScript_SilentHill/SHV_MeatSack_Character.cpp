@@ -207,3 +207,6 @@ void char_script_Meatsack::InitLocals() // FUNCTION: SHH 0x10abeff0 // FUNCTION:
 // FUNCTION: SHH360 0x82dcf570 ?GetRTTIName@?$TScriptStateImpl@Uchar_script_Meatsack@@@scripting@@SAPBDXZ
 // FUNCTION: SHH360 0x82dcfb60 ?GetRTTI@?$TScriptStateImpl@Uchar_script_Meatsack@@@scripting@@SA?AUTTypeInfoPrim@@XZ
 // FUNCTION: SHH360 0x82dcf438 ??1char_script_Meatsack@@UAA@XZ
+
+// FUNCTION: SHH360 0x831cd758 static ??__Etmp_cs_Meatsack_@@YAXXZ
+// FUNCTION: SHH360 0x833031e0 static ??__FclassInfo@?1??SetupClassInfo@char_script_Meatsack@@UAAXXZ@YAXXZ

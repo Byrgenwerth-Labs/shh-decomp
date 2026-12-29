@@ -214,3 +214,6 @@ template IInstance* TScriptDefTemplate<IMessenger>::CreateDefaultInstance();
 // FUNCTION: SHH360 0x82419958 ?GetRTTI@TTriggerMessage@@SA?AUTTypeInfoPrim@@XZ
 // FUNCTION: SHH360 0x82419af8 ?GetRTTI@TTriggerMessageBoolean@@SA?AUTTypeInfoPrim@@XZ
 // FUNCTION: SHH360 0x82419c90 ?GetRTTI@IMessenger@@SA?AUTTypeInfoPrim@@XZ
+
+// FUNCTION: SHH360 0x8318f798 static ??__E__s_IMessengerScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832de720 static ??__F__s_IMessengerScriptDef@@YAXXZ

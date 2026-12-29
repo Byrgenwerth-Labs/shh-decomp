@@ -483,3 +483,6 @@ template IInstance* TScriptDefTemplate<IMovingProp>::CreateDefaultInstance();
 // FUNCTION: SHH360 0x82494e08 ??1?$TScriptDefTemplate@UIMovingProp@@@@UAA@XZ
 // FUNCTION: SHH360 0x824952e8 ??0?$TScriptDefTemplate@UIMovingProp@@@@QAA@PBD0IH@Z
 // FUNCTION: SHH360 0x82495550 ??$?9UIObject@@@@YA_NABU?$IInstancePtr@UIObject@@@@H@Z
+
+// FUNCTION: SHH360 0x8318fd18 static ??__E__s_IMovingPropScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832de7f0 static ??__F__s_IMovingPropScriptDef@@YAXXZ

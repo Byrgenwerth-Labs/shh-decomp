@@ -22,3 +22,6 @@ SCRIPT_SEQUENCE_EVENTS(seq_IMS_Sheriff_Chair_Idle) // FUNCTION: SHH 0x1091f100 ?
 SCRIPT_SEQUENCE_TICK(seq_IMS_Sheriff_Chair_Idle, char_script_Sheriff) // FUNCTION: SHH 0x1091f1c0 ?InternalTick@seq_IMS_Sheriff_Chair_Idle@seq_IMS_Sheriff_Chair_Idle_namespace@@UAEXPAUTScriptCharacter@scripting@@M@Z // FUNCTION: SHH360 0x82ca87a8
 
 SCRIPT_SEQUENCE_INSTANCE(seq_IMS_Sheriff_Chair_Idle) // FUNCTION: SHH360 0x82ca8880
+
+// FUNCTION: SHH360 0x831aa400 static ??__Eseq_IMS_Sheriff_Chair_Idle_inst@seq_IMS_Sheriff_Chair_Idle_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832e9758 static ??__Fseq_IMS_Sheriff_Chair_Idle_inst@seq_IMS_Sheriff_Chair_Idle_namespace@@YAXXZ

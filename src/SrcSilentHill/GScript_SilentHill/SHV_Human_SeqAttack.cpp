@@ -100,3 +100,10 @@ SCRIPT_SEQUENCE_TICK(seq_Shotgun_AimBlend, char_script_Human) // FUNCTION: SHH 0
 	c.Ranged_UpdateAimBlend();
 
 SCRIPT_SEQUENCE_INSTANCE(seq_Shotgun_AimBlend) // FUNCTION: SHH360 0x82df09a0
+
+// FUNCTION: SHH360 0x831cda88 static ??__Eseq_Melee_AimBlend_inst@seq_Melee_AimBlend_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831cdb00 static ??__Eseq_Pistol_AimBlend_inst@seq_Pistol_AimBlend_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831cdb78 static ??__Eseq_Shotgun_AimBlend_inst@seq_Shotgun_AimBlend_namespace@@YAXXZ
+// FUNCTION: SHH360 0x833033e8 static ??__Fseq_Melee_AimBlend_inst@seq_Melee_AimBlend_namespace@@YAXXZ
+// FUNCTION: SHH360 0x83303440 static ??__Fseq_Pistol_AimBlend_inst@seq_Pistol_AimBlend_namespace@@YAXXZ
+// FUNCTION: SHH360 0x83303498 static ??__Fseq_Shotgun_AimBlend_inst@seq_Shotgun_AimBlend_namespace@@YAXXZ

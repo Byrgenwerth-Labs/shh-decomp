@@ -459,3 +459,32 @@ SCRIPT_SEQUENCE_TICK(seq_SAM_StunRecover_Atk, char_script_Siam) // FUNCTION: SHH
 	c.Melee_OfferPerfectDefense("DodgeRoll_B", 34, 34, 15);
 
 SCRIPT_SEQUENCE_INSTANCE(seq_SAM_StunRecover_Atk) // FUNCTION: SHH360 0x82d829d0
+
+// FUNCTION: SHH360 0x831c5a00 static ??__Eseq_SAM_Backhand_Left_inst@seq_SAM_Backhand_Left_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831c5a78 static ??__Eseq_SAM_Backhand_Right_inst@seq_SAM_Backhand_Right_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831c5af0 static ??__Eseq_SAM_SuperPunch_inst@seq_SAM_SuperPunch_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831c5b68 static ??__Eseq_SAM_HeadCrusher_inst@seq_SAM_HeadCrusher_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831c5be0 static ??__Eseq_SAM_LeftHook_inst@seq_SAM_LeftHook_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831c5c58 static ??__Eseq_SAM_LeftHook_Out_inst@seq_SAM_LeftHook_Out_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831c5cd0 static ??__Eseq_SAM_LeftHook_Combo_inst@seq_SAM_LeftHook_Combo_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831c5d48 static ??__Eseq_SAM_Charge_Atk_inst@seq_SAM_Charge_Atk_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831c5dc0 static ??__Eseq_SAM_GroundPummel_inst@seq_SAM_GroundPummel_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831c5e38 static ??__Eseq_SAM_Turn90_L_Atk_inst@seq_SAM_Turn90_L_Atk_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831c5eb0 static ??__Eseq_SAM_Turn180_L_Atk_inst@seq_SAM_Turn180_L_Atk_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831c5f28 static ??__Eseq_SAM_Turn90_R_Atk_inst@seq_SAM_Turn90_R_Atk_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831c5fa0 static ??__Eseq_SAM_Turn180_R_Atk_inst@seq_SAM_Turn180_R_Atk_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831c6018 static ??__Eseq_SAM_StunRecover_Atk_inst@seq_SAM_StunRecover_Atk_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832fd688 static ??__Fseq_SAM_Backhand_Left_inst@seq_SAM_Backhand_Left_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832fd6e0 static ??__Fseq_SAM_Backhand_Right_inst@seq_SAM_Backhand_Right_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832fd738 static ??__Fseq_SAM_SuperPunch_inst@seq_SAM_SuperPunch_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832fd790 static ??__Fseq_SAM_HeadCrusher_inst@seq_SAM_HeadCrusher_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832fd7e8 static ??__Fseq_SAM_LeftHook_inst@seq_SAM_LeftHook_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832fd840 static ??__Fseq_SAM_LeftHook_Out_inst@seq_SAM_LeftHook_Out_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832fd898 static ??__Fseq_SAM_LeftHook_Combo_inst@seq_SAM_LeftHook_Combo_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832fd8f0 static ??__Fseq_SAM_Charge_Atk_inst@seq_SAM_Charge_Atk_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832fd948 static ??__Fseq_SAM_GroundPummel_inst@seq_SAM_GroundPummel_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832fd9a0 static ??__Fseq_SAM_Turn90_L_Atk_inst@seq_SAM_Turn90_L_Atk_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832fd9f8 static ??__Fseq_SAM_Turn180_L_Atk_inst@seq_SAM_Turn180_L_Atk_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832fda50 static ??__Fseq_SAM_Turn90_R_Atk_inst@seq_SAM_Turn90_R_Atk_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832fdaa8 static ??__Fseq_SAM_Turn180_R_Atk_inst@seq_SAM_Turn180_R_Atk_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832fdb00 static ??__Fseq_SAM_StunRecover_Atk_inst@seq_SAM_StunRecover_Atk_namespace@@YAXXZ

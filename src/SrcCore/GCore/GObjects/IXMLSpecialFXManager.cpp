@@ -103,3 +103,6 @@ void IXMLSpecialFXTrigger::SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& list)
 
 // FUNCTION: SHH360 0x826afec8 ??1?$TScriptDefTemplate@UIXMLSpecialFXTrigger@@@@UAA@XZ
 // FUNCTION: SHH360 0x826b00a8 ??0?$TScriptDefTemplate@UIXMLSpecialFXTrigger@@@@QAA@PBD0IH@Z
+
+// FUNCTION: SHH360 0x83192da0 static ??__E__s_IXMLSpecialFXTriggerScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832df430 static ??__F__s_IXMLSpecialFXTriggerScriptDef@@YAXXZ

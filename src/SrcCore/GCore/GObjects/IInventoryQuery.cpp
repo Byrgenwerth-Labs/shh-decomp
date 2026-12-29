@@ -229,7 +229,7 @@ void IInventoryQuery::PreCache() // FUNCTION: SHH 0x10849700 // FUNCTION: SHH360
 
 
 
-void IInventoryQuery::Trigger() // FUNCTION: SHH 0x10849750 // STUB: SHH360 0x827702e8
+void IInventoryQuery::Trigger() // FUNCTION: SHH 0x10849750 // FUNCTION: SHH360 0x827702e8
 {
 
 
@@ -256,14 +256,16 @@ void IInventoryQuery::Trigger() // FUNCTION: SHH 0x10849750 // STUB: SHH360 0x82
 			if (!m_ItemName.IsEmpty())
 			{
 				if (m_ItemCount == 1)
+#ifdef _XBOX
+					IsSuccess = NULL != pInventory->FindByName(m_ItemName);
+#else
 					IsSuccess = pInventory->FindByName(m_ItemName) != 0;
+#endif
 				else
 					IsSuccess = m_ItemCount <= pInventory->FindItemCountByName(m_ItemName);
 			}
-
 			if (m_pPickup)
 				IsSuccess = pInventory->Contains(m_pPickup);
-
 			if (IsSuccess)
 			{
 				for (int i = 0, Count = m_dTriggerListOnTrue.Length(); i < Count; ++i)
@@ -276,7 +278,6 @@ void IInventoryQuery::Trigger() // FUNCTION: SHH 0x10849750 // STUB: SHH360 0x82
 			}
 		}
 		break;
-
 	case QUERY_PICKUP:
 		{
 			TCharacterInventory* pInventory = pCharacter->Inventory();
@@ -285,7 +286,6 @@ void IInventoryQuery::Trigger() // FUNCTION: SHH 0x10849750 // STUB: SHH360 0x82
 				Warning(WARNING_LevelDesign, TString("Character %s doesnt have any inventory.", *pCharacter->m_instanceName.ToString()));
 				return;
 			}
-
 			if (m_pPickup)
 			{
 				m_pPickup->SetCanPickup(true);
@@ -458,3 +458,6 @@ void IInventoryQuery::Trigger() // FUNCTION: SHH 0x10849750 // STUB: SHH360 0x82
 // FUNCTION: SHH360 0x827700f0 ?GetRTTIName@IInventoryQuery@@SAPBDXZ
 // FUNCTION: SHH360 0x82770228 ??0?$IInstancePtr@UIPickup@@@@QAA@H@Z
 // FUNCTION: SHH360 0x82770230 ?GetRTTI@IInventoryQuery@@SA?AUTTypeInfoPrim@@XZ
+
+// FUNCTION: SHH360 0x83193740 static ??__E__s_IInventoryQueryScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832df590 static ??__F__s_IInventoryQueryScriptDef@@YAXXZ

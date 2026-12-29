@@ -169,3 +169,12 @@ SCRIPT_SEQUENCE_EVENTS(seq_Saw_HeavyEnder_Nurse_GR) // FUNCTION: SHH 0x10a2bc30 
 SCRIPT_SEQUENCE_TICK(seq_Saw_HeavyEnder_Nurse_GR, char_script_Nurse) // FUNCTION: SHH 0x10a2c060 // FUNCTION: SHH360 0x82d6b818
 
 SCRIPT_SEQUENCE_INSTANCE(seq_Saw_HeavyEnder_Nurse_GR) // FUNCTION: SHH360 0x82d6c308
+
+// FUNCTION: SHH360 0x831c3078 static ??__Eseq_Alex_Finisher_Nurse_Knife_GR_inst@seq_Alex_Finisher_Nurse_Knife_GR_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831c30f0 static ??__Eseq_Alex_Finisher_Nurse_Pipe_GR_inst@seq_Alex_Finisher_Nurse_Pipe_GR_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831c3168 static ??__Eseq_Alex_Finisher_Nurse_Axe_GR_inst@seq_Alex_Finisher_Nurse_Axe_GR_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831c31e0 static ??__Eseq_Saw_HeavyEnder_Nurse_GR_inst@seq_Saw_HeavyEnder_Nurse_GR_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832fb838 static ??__Fseq_Alex_Finisher_Nurse_Knife_GR_inst@seq_Alex_Finisher_Nurse_Knife_GR_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832fb890 static ??__Fseq_Alex_Finisher_Nurse_Pipe_GR_inst@seq_Alex_Finisher_Nurse_Pipe_GR_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832fb8e8 static ??__Fseq_Alex_Finisher_Nurse_Axe_GR_inst@seq_Alex_Finisher_Nurse_Axe_GR_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832fb940 static ??__Fseq_Saw_HeavyEnder_Nurse_GR_inst@seq_Saw_HeavyEnder_Nurse_GR_namespace@@YAXXZ

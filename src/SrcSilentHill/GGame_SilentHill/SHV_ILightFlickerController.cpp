@@ -660,3 +660,6 @@ template IInstance* TScriptDefTemplate<ILightFlickerController>::CreateDefaultIn
 // FUNCTION: SHH360 0x82b2c008 ??$Move@PAUTFlickeringLight@ILightFlickerController@@PAU12@@opt@@YAXPAUTFlickeringLight@ILightFlickerController@@00@Z
 // FUNCTION: SHH360 0x82b2c7b8 ??$Prop_AddGrpList_@UTFlickeringLight@ILightFlickerController@@@TScriptDef@@QAAPAUTProperty@@PBDAAU?$TArray@UTFlickeringLight@ILightFlickerController@@@@FG0H@Z
 // FUNCTION: SHH360 0x82b2b058 ?SlayEd_QueryDrawInfo@ILightFlickerController@@QAAXAAU?$TArray@PAUTInstRenderData@@@@@Z
+
+// FUNCTION: SHH360 0x83197738 static ??__E__s_ILightFlickerControllerScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832e0848 static ??__F__s_ILightFlickerControllerScriptDef@@YAXXZ

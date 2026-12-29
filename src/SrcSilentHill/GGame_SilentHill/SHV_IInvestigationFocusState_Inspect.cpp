@@ -880,3 +880,5 @@ void IInvestigationFocusState_Inspect::TakeItem() // FUNCTION: SHH 0x10e6a3f0 //
 
 // FUNCTION: SHH360 0x82b56c08 ?SetCanPickup@IPickup@@QAAX_N@Z
 // FUNCTION: SHH360 0x82b57138 ??$MathRange@MMM@@YAMMMM@Z
+
+// FUNCTION: SHH360 0x82b576d8 ??$rtti_cast@UIPickup@@UIObject@@@@YAPAUIPickup@@AAU?$IInstancePtr@UIObject@@@@@Z

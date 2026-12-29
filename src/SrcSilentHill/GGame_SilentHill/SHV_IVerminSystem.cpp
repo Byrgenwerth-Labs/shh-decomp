@@ -2029,3 +2029,8 @@ template void TXMLPropertyFormatter::Deserialize<IVerminManager>(char const*, IV
 // FUNCTION: SHH360 0x82b99b40 ??$Serialize@UIVerminManager@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAUIVerminManager@@AAUTArchive@@@Z
 // FUNCTION: SHH360 0x82b99b60 ??$Deserialize@UIVerminManager@@@TXMLPropertyTextStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUIVerminManager@@PBUTXMLPropNodeLink@@@Z
 // FUNCTION: SHH360 0x82b8f730 static ValidateName
+
+// FUNCTION: SHH360 0x83198610 static ??__E__s_IVerminManagerScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x83198680 static ??__E__s_IVerminSystemScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832e0ac8 static ??__F__s_IVerminManagerScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832e0ad8 static ??__F__s_IVerminSystemScriptDef@@YAXXZ

@@ -2209,3 +2209,8 @@ template TProperty* TPropertySystem::Prop_AddGrpList__<TTextMessageBoundHull, TS
 // FUNCTION: SHH360 0x82aa90e0 ??$Move@PAUTTextMessageBoundSector@@PAU1@@opt@@YAXPAUTTextMessageBoundSector@@00@Z
 // FUNCTION: SHH360 0x82aa9c38 ??$Prop_AddGrpList_@UTTextMessageBoundSector@@@TScriptDef@@QAAPAUTProperty@@PBDAAU?$TArray@UTTextMessageBoundSector@@@@FG0H@Z
 // FUNCTION: SHH360 0x82a9d0e8 ?SlayEd_QueryDrawSpriteID@ISilentHillTextMessageBound@@QAAPBDXZ
+
+// FUNCTION: SHH360 0x831969e8 static ??__E__s_ISilentHillTextMessageBoundScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x83196a58 static ??__E__s_ISHTextMessageBoundManagerScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832e0510 static ??__F__s_ISilentHillTextMessageBoundScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832e0520 static ??__F__s_ISHTextMessageBoundManagerScriptDef@@YAXXZ

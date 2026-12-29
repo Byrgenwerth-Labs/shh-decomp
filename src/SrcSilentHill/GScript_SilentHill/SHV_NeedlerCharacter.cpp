@@ -477,3 +477,6 @@ void char_script_Needler::HandleWoundDamageType(bool& bHandled, EAICharClass& at
 // FUNCTION: SHH360 0x82d461d8 ?GetRTTIName@?$TScriptStateImpl@Uchar_script_Needler@@@scripting@@SAPBDXZ
 // FUNCTION: SHH360 0x82d46fa8 ?GetRTTI@?$TScriptStateImpl@Uchar_script_Needler@@@scripting@@SA?AUTTypeInfoPrim@@XZ
 // FUNCTION: SHH360 0x82d460a8 ??1char_script_Needler@@UAA@XZ
+
+// FUNCTION: SHH360 0x831bf4d8 static ??__Etmp_cs_Needler_@@YAXXZ
+// FUNCTION: SHH360 0x832f8cc8 static ??__FclassInfo@?1??SetupClassInfo@char_script_Needler@@UAAXXZ@YAXXZ

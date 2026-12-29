@@ -805,3 +805,6 @@ template TProperty* TScriptDef::Prop_AddInstPtr<IMapTrigger>(const char*, IInsta
 // FUNCTION: SHH360 0x826c8b20 ??B?$IInstancePtr@UIMapTrigger@@@@QBAPAUIMapTrigger@@XZ
 // FUNCTION: SHH360 0x826c8b28 ??C?$IInstancePtr@UIMapTrigger@@@@QBAPAUIMapTrigger@@XZ
 // FUNCTION: SHH360 0x826c91c0 ??$rtti_cast@UIMapTrigger@@UIObject@@@@YAPAUIMapTrigger@@AAU?$IInstancePtr@UIObject@@@@@Z
+
+// FUNCTION: SHH360 0x83193040 static ??__E__s_ICutsceneScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832df490 static ??__F__s_ICutsceneScriptDef@@YAXXZ

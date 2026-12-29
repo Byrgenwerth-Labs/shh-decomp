@@ -1610,3 +1610,6 @@ template TProperty* TPropertySystem::Prop_AddGrpList__<TLens_ReflectElement, TPr
 // FUNCTION: SHH360 0x826a67f0 ?SlayEd_Init@ILensFlare@@QAAXXZ
 // FUNCTION: SHH360 0x826a6800 ?SlayEd_Tick@ILensFlare@@QAAHM@Z
 // FUNCTION: SHH360 0x826a6808 ?SlayEd_Trigger@ILensFlare@@QAAXXZ
+
+// FUNCTION: SHH360 0x83192c50 static ??__E__s_ILensFlareScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832df400 static ??__F__s_ILensFlareScriptDef@@YAXXZ

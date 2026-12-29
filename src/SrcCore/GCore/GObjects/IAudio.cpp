@@ -379,3 +379,6 @@ template void opt::Move<IInstancePtr<IAudioBound>*, IInstancePtr<IAudioBound>*>(
 // FUNCTION: SHH360 0x824f01d0 ??$UninitializedCopy@PAU?$IInstancePtr@UIAudioBound@@@@PAU1@@opt@@YAXPAU?$IInstancePtr@UIAudioBound@@@@00@Z
 
 // FUNCTION: SHH360 0x824f0150 ??$rtti_cast@UIAudioBound@@UIObject@@@@YAPAUIAudioBound@@AAU?$IInstancePtr@UIObject@@@@@Z
+
+// FUNCTION: SHH360 0x83190488 static ??__E__s_IAudioScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832dea00 static ??__F__s_IAudioScriptDef@@YAXXZ

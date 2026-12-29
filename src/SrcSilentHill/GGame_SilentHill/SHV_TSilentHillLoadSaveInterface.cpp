@@ -823,3 +823,6 @@ const char* UNLOCKABLE_COSTUMES[] =
 // FUNCTION: SHH360 0x82ba67b8 ?GetRTTIName@ISilentHillLoadSaveManager@@SAPBDXZ
 // FUNCTION: SHH360 0x82ba68f0 ?GetRTTI@ISilentHillLoadSaveManager@@SA?AUTTypeInfoPrim@@XZ
 // FUNCTION: SHH360 0x82ba6ae0 ??_GTSilentHillSaveGameData@Sessions@@QAAPAXI@Z
+
+// FUNCTION: SHH360 0x831988b0 static ??__E__s_ISilentHillLoadSaveManagerScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832e0b28 static ??__F__s_ISilentHillLoadSaveManagerScriptDef@@YAXXZ

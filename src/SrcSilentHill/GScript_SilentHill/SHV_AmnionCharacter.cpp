@@ -548,3 +548,6 @@ void char_script_Amnion::ExecuteConditionalScripts(float elapsed) // FUNCTION: S
 // FUNCTION: SHH360 0x82daf240 ?GetRTTIName@?$TScriptStateImpl@Uchar_script_Amnion@@@scripting@@SAPBDXZ
 // FUNCTION: SHH360 0x82db0078 ?GetRTTI@?$TScriptStateImpl@Uchar_script_Amnion@@@scripting@@SA?AUTTypeInfoPrim@@XZ
 // FUNCTION: SHH360 0x82daf108 ??1char_script_Amnion@@UAA@XZ
+
+// FUNCTION: SHH360 0x831cadd0 static ??__Etmp_cs_Amnion_@@YAXXZ
+// FUNCTION: SHH360 0x83301390 static ??__FclassInfo@?1??SetupClassInfo@char_script_Amnion@@UAAXXZ@YAXXZ

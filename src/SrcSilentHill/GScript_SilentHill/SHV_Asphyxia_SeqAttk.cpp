@@ -319,3 +319,16 @@ SCRIPT_SEQUENCE_TICK(seq_Asph_OverheadSmash, char_script_Asphyxia) // FUNCTION: 
 	c.Melee_OfferPerfectDefense("DodgeRoll_BLR", 49, 50, 20);
 
 SCRIPT_SEQUENCE_INSTANCE(seq_Asph_OverheadSmash) // FUNCTION: SHH360 0x82da76b0
+
+// FUNCTION: SHH360 0x831c9d68 static ??__Eseq_Asph_SlashL_inst@seq_Asph_SlashL_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831c9de0 static ??__Eseq_Asph_SlashR_inst@seq_Asph_SlashR_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831c9e58 static ??__Eseq_Asph_SlashUp_inst@seq_Asph_SlashUp_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831c9ed0 static ??__Eseq_Asph_TailWhip_inst@seq_Asph_TailWhip_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831c9f48 static ??__Eseq_Asph_Scream_inst@seq_Asph_Scream_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831c9fc0 static ??__Eseq_Asph_OverheadSmash_inst@seq_Asph_OverheadSmash_namespace@@YAXXZ
+// FUNCTION: SHH360 0x83300788 static ??__Fseq_Asph_SlashL_inst@seq_Asph_SlashL_namespace@@YAXXZ
+// FUNCTION: SHH360 0x833007e0 static ??__Fseq_Asph_SlashR_inst@seq_Asph_SlashR_namespace@@YAXXZ
+// FUNCTION: SHH360 0x83300838 static ??__Fseq_Asph_SlashUp_inst@seq_Asph_SlashUp_namespace@@YAXXZ
+// FUNCTION: SHH360 0x83300890 static ??__Fseq_Asph_TailWhip_inst@seq_Asph_TailWhip_namespace@@YAXXZ
+// FUNCTION: SHH360 0x833008e8 static ??__Fseq_Asph_Scream_inst@seq_Asph_Scream_namespace@@YAXXZ
+// FUNCTION: SHH360 0x83300940 static ??__Fseq_Asph_OverheadSmash_inst@seq_Asph_OverheadSmash_namespace@@YAXXZ

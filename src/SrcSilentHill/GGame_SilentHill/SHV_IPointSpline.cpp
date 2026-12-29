@@ -2753,3 +2753,6 @@ void SplineCRRender(const float Increment, const TVector& ControlPoint0, const T
 // FUNCTION: SHH360 0x82b8cdc0 ??0?$TProperty_GroupList@UTStrippedIPointSpline@@@@QAA@PBDH@Z
 // FUNCTION: SHH360 0x82b8d228 ??0?$TProperty_GroupList@UTStrippedIPointSpline@@@@QAA@XZ
 // FUNCTION: SHH360 0x82b8f6d0 ??$Prop_AddGrpList_@UTStrippedIPointSpline@@@TScriptDef@@QAAPAUTProperty@@PBDAAU?$TArray@UTStrippedIPointSpline@@@@FG0H@Z
+
+// FUNCTION: SHH360 0x831985a0 static ??__E__s_ISplineManagerScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832e0ab8 static ??__F__s_ISplineManagerScriptDef@@YAXXZ

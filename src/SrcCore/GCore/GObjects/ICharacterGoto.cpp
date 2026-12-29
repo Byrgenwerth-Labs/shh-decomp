@@ -580,3 +580,6 @@ template TProperty* TScriptDef::Prop_AddInstPtr<ICharacterGoto>(const char*, IIn
 // FUNCTION: SHH360 0x826c0f70 ??B?$IInstancePtr@UICharacterGoto@@@@QBAPAUICharacterGoto@@XZ
 // FUNCTION: SHH360 0x826c0f78 ??C?$IInstancePtr@UICharacterGoto@@@@QBAPAUICharacterGoto@@XZ
 // FUNCTION: SHH360 0x826c1e08 ?Erase@?$TArray@U?$IInstancePtr@UICharacter@@@@@@QAAXPAU?$IInstancePtr@UICharacter@@@@@Z
+
+// FUNCTION: SHH360 0x83192e80 static ??__E__s_ICharacterGotoScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832df450 static ??__F__s_ICharacterGotoScriptDef@@YAXXZ

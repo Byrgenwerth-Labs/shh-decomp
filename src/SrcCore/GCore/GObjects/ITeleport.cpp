@@ -134,3 +134,6 @@ ICharacter* ITeleportTarget::GetCharacter() const // FUNCTION: SHH 0x103816a0 //
 // FUNCTION: SHH360 0x82423e88 ?GetRTTI@ITeleportTarget@@SA?AUTTypeInfoPrim@@XZ
 // FUNCTION: SHH360 0x82424390 ??$rtti_cast@UICharacter@@UIObject@@@@YAPAUICharacter@@AAU?$IInstancePtr@UIObject@@@@@Z
 // FUNCTION: SHH360 0x82424408 ??$rtti_cast@UIPointSpawnPlayer@@UIObject@@@@YAPAUIPointSpawnPlayer@@AAU?$IInstancePtr@UIObject@@@@@Z
+
+// FUNCTION: SHH360 0x8318f9c8 static ??__E__s_ITeleportTargetScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832de770 static ??__F__s_ITeleportTargetScriptDef@@YAXXZ

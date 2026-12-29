@@ -240,3 +240,22 @@ SCRIPT_SEQUENCE_EVENTS(seq_PH_Smash_Trans_Idle) // FUNCTION: SHH 0x10a64760 // F
 SCRIPT_SEQUENCE_TICK(seq_PH_Smash_Trans_Idle, char_script_PyramidHead) // FUNCTION: SHH 0x10a64870 // FUNCTION: SHH360 0x82d93798
 
 SCRIPT_SEQUENCE_INSTANCE(seq_PH_Smash_Trans_Idle) // FUNCTION: SHH360 0x82d94720
+
+// FUNCTION: SHH360 0x831c7e60 static ??__Eseq_PH_Idle_inst@seq_PH_Idle_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831c7ed8 static ??__Eseq_PH_2Hand_Idle_inst@seq_PH_2Hand_Idle_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831c7f50 static ??__Eseq_PH_RunF_inst@seq_PH_RunF_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831c7fc8 static ??__Eseq_PH_JogF_inst@seq_PH_JogF_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831c8040 static ??__Eseq_PH_2Hand_RunF_inst@seq_PH_2Hand_RunF_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831c80b8 static ??__Eseq_PH_WalkF_inst@seq_PH_WalkF_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831c8130 static ??__Eseq_PH_TurnR_inst@seq_PH_TurnR_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831c81a8 static ??__Eseq_PH_TurnL_inst@seq_PH_TurnL_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831c8220 static ??__Eseq_PH_Smash_Trans_Idle_inst@seq_PH_Smash_Trans_Idle_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832ff110 static ??__Fseq_PH_Idle_inst@seq_PH_Idle_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832ff168 static ??__Fseq_PH_2Hand_Idle_inst@seq_PH_2Hand_Idle_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832ff1c0 static ??__Fseq_PH_RunF_inst@seq_PH_RunF_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832ff218 static ??__Fseq_PH_JogF_inst@seq_PH_JogF_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832ff270 static ??__Fseq_PH_2Hand_RunF_inst@seq_PH_2Hand_RunF_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832ff2c8 static ??__Fseq_PH_WalkF_inst@seq_PH_WalkF_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832ff320 static ??__Fseq_PH_TurnR_inst@seq_PH_TurnR_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832ff378 static ??__Fseq_PH_TurnL_inst@seq_PH_TurnL_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832ff3d0 static ??__Fseq_PH_Smash_Trans_Idle_inst@seq_PH_Smash_Trans_Idle_namespace@@YAXXZ

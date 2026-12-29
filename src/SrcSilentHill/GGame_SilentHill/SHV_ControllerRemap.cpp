@@ -696,7 +696,7 @@ void ISilentHillControllerRemapManager::CreateBindingByCommand(COMMAND command, 
 	}
 }
 
-void ISilentHillControllerRemapManager::UpdateManagerByCommand(int command, unsigned char oldBinding, unsigned char newBinding) // STUB: SHH360 0x82b204b0 // The input header still declares INPUT_DEVICE as a byte.
+void ISilentHillControllerRemapManager::UpdateManagerByCommand(int command, unsigned char oldBinding, unsigned char newBinding) // FUNCTION: SHH360 0x82b204b0 // The input header still declares INPUT_DEVICE as a byte.
 {
 	INPUT_STREAM stream = INPUT_STREAM(GetInputStreamID());
 	TInputStream* pStream = static_cast<TCommandManager*>(TCommandManager::GetSingleton())->GetInputStream(stream);
@@ -704,7 +704,7 @@ void ISilentHillControllerRemapManager::UpdateManagerByCommand(int command, unsi
 		stream, COMMAND(command), pStream->m_device, oldBinding, newBinding);
 }
 
-void ISilentHillControllerRemapManager::UpdateManager() // STUB: SHH360 0x82b20e78 // UpdateManagerByCommand inlines the PC device type.
+void ISilentHillControllerRemapManager::UpdateManager() // FUNCTION: SHH360 0x82b20e78 // UpdateManagerByCommand inlines the PC device type.
 {
 	for (int i = 0, numBindings = m_dBindingList.Length(); i < numBindings; ++i)
 	{
@@ -940,3 +940,11 @@ template TSilentHillControllerBinding* TArray<TSilentHillControllerBinding>::All
 // FUNCTION: SHH360 0x82b20cd8 ?GetRTTI@ISilentHillControllerRemapManager@@SA?AUTTypeInfoPrim@@XZ
 // FUNCTION: SHH360 0x82b20d48 ??A?$TArray@UTSilentHillControllerBinding@@@@QAAAAUTSilentHillControllerBinding@@H@Z
 // FUNCTION: SHH360 0x82b20d50 ??A?$TArray@UTSilentHillControllerBinding@@@@QBAABUTSilentHillControllerBinding@@H@Z
+
+// FUNCTION: SHH360 0x82b20cb0 ??$placement_new@UTSilentHillControllerBinding@@U1@@@YAPAUTSilentHillControllerBinding@@PAXABU0@@Z
+// FUNCTION: SHH360 0x82b20e08 ??$UninitializedCopyOpt@PAUTSilentHillControllerBinding@@PAU1@@detail@opt@@YAXPAUTSilentHillControllerBinding@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82b20e40 ??$MoveOpt@PAUTSilentHillControllerBinding@@PAU1@@detail@opt@@YAXPAUTSilentHillControllerBinding@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x82b217d0 ??$UninitializedCopy@PAUTSilentHillControllerBinding@@PAU1@@opt@@YAXPAUTSilentHillControllerBinding@@00@Z
+// FUNCTION: SHH360 0x82b21810 ??$Move@PAUTSilentHillControllerBinding@@PAU1@@opt@@YAXPAUTSilentHillControllerBinding@@00@Z
+// FUNCTION: SHH360 0x83197578 static ??__E__s_ISilentHillControllerRemapManagerScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832e07c8 static ??__F__s_ISilentHillControllerRemapManagerScriptDef@@YAXXZ

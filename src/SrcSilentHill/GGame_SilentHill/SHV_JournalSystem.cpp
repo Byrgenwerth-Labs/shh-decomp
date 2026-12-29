@@ -471,3 +471,10 @@ template void TXMLPropertyFormatter::Deserialize<TSilentHillJournalDatabase>(cha
 // FUNCTION: SHH360 0x82ab0c38 ??$Serialize@UTSilentHillJournalDatabase@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTSilentHillJournalDatabase@@AAUTArchive@@@Z
 // FUNCTION: SHH360 0x82ab0c58 ??$Deserialize@UTSilentHillJournalDatabase@@@TXMLPropertyTextStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTSilentHillJournalDatabase@@PBUTXMLPropNodeLink@@@Z
 // FUNCTION: SHH360 0x82aad650 static ValidateName
+
+// FUNCTION: SHH360 0x83196b38 static ??__E__s_ISilentHillJournalTriggerScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x83196ba8 static ??__E__s_ISilentHillJournalManagerScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x83196c18 static ??__E__s_ISilentHillTriggerJournalScreenScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832e0540 static ??__F__s_ISilentHillJournalTriggerScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832e0550 static ??__F__s_ISilentHillJournalManagerScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832e0560 static ??__F__s_ISilentHillTriggerJournalScreenScriptDef@@YAXXZ

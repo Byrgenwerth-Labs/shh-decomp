@@ -388,3 +388,8 @@ template void TXMLPropertyFormatter::Deserialize<TSilentHillObjectiveDatabase>(c
 // FUNCTION: SHH360 0x82abceb8 ??$Serialize@UTSilentHillObjectiveDatabase@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTSilentHillObjectiveDatabase@@AAUTArchive@@@Z
 // FUNCTION: SHH360 0x82abced8 ??$Deserialize@UTSilentHillObjectiveDatabase@@@TXMLPropertyTextStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTSilentHillObjectiveDatabase@@PBUTXMLPropNodeLink@@@Z
 // FUNCTION: SHH360 0x82aba040 static ValidateName
+
+// FUNCTION: SHH360 0x83196f98 static ??__E__s_ISilentHillObjectiveTriggerScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x83197008 static ??__E__s_ISilentHillObjectiveManagerScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832e05e0 static ??__F__s_ISilentHillObjectiveTriggerScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832e05f0 static ??__F__s_ISilentHillObjectiveManagerScriptDef@@YAXXZ

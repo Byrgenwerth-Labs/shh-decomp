@@ -1381,3 +1381,48 @@ SCRIPT_SEQUENCE_TICK(seq_Amnion_BF_GroundTwoArmSmash, char_script_Amnion) // FUN
 
 
 SCRIPT_SEQUENCE_INSTANCE(seq_Amnion_BF_GroundTwoArmSmash) // FUNCTION: SHH360 0x82dbcb18
+
+// FUNCTION: SHH360 0x831cae18 static ??__Eseq_Amnion_HF_LArmSwipe_inst@seq_Amnion_HF_LArmSwipe_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831cae90 static ??__Eseq_Amnion_HF_RArmSwipe_inst@seq_Amnion_HF_RArmSwipe_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831caf08 static ??__Eseq_Amnion_HF_AcidSpit_inst@seq_Amnion_HF_AcidSpit_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831caf80 static ??__Eseq_Amnion_HF_RArmImpale_inst@seq_Amnion_HF_RArmImpale_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831caff8 static ??__Eseq_Amnion_HF_LArmImpale_ComboEnder_inst@seq_Amnion_HF_LArmImpale_ComboEnder_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831cb070 static ??__Eseq_Amnion_HF_RArmImpale_ComboEnder_inst@seq_Amnion_HF_RArmImpale_ComboEnder_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831cb0e8 static ??__Eseq_Amnion_HF_GroundAttack_inst@seq_Amnion_HF_GroundAttack_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831cb160 static ??__Eseq_Amnion_HF_GroundPoundStarter_inst@seq_Amnion_HF_GroundPoundStarter_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831cb1d8 static ??__Eseq_Amnion_HF_ClearOut_inst@seq_Amnion_HF_ClearOut_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831cb250 static ??__Eseq_Amnion_HF_ClearOutFake_inst@seq_Amnion_HF_ClearOutFake_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831cb2c8 static ??__Eseq_Amnion_BF_LArmSwipe_inst@seq_Amnion_BF_LArmSwipe_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831cb340 static ??__Eseq_Amnion_BF_RArmSwipe_inst@seq_Amnion_BF_RArmSwipe_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831cb3b8 static ??__Eseq_Amnion_BF_LBackHand_inst@seq_Amnion_BF_LBackHand_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831cb430 static ??__Eseq_Amnion_BF_LBackHandTurn_inst@seq_Amnion_BF_LBackHandTurn_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831cb4a8 static ??__Eseq_Amnion_BF_RBackHand_inst@seq_Amnion_BF_RBackHand_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831cb520 static ??__Eseq_Amnion_BF_RBackHandTurn_inst@seq_Amnion_BF_RBackHandTurn_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831cb598 static ??__Eseq_Amnion_BF_LArmSnap_inst@seq_Amnion_BF_LArmSnap_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831cb610 static ??__Eseq_Amnion_BF_RArmSnap_inst@seq_Amnion_BF_RArmSnap_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831cb688 static ??__Eseq_Amnion_BF_AcidSpit_inst@seq_Amnion_BF_AcidSpit_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831cb700 static ??__Eseq_Amnion_BF_TwoArmClose_inst@seq_Amnion_BF_TwoArmClose_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831cb778 static ??__Eseq_Amnion_BF_TwoArmSmash_inst@seq_Amnion_BF_TwoArmSmash_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831cb7f0 static ??__Eseq_Amnion_BF_GroundTwoArmSmash_inst@seq_Amnion_BF_GroundTwoArmSmash_namespace@@YAXXZ
+// FUNCTION: SHH360 0x833013a0 static ??__Fseq_Amnion_HF_LArmSwipe_inst@seq_Amnion_HF_LArmSwipe_namespace@@YAXXZ
+// FUNCTION: SHH360 0x833013f8 static ??__Fseq_Amnion_HF_RArmSwipe_inst@seq_Amnion_HF_RArmSwipe_namespace@@YAXXZ
+// FUNCTION: SHH360 0x83301450 static ??__Fseq_Amnion_HF_AcidSpit_inst@seq_Amnion_HF_AcidSpit_namespace@@YAXXZ
+// FUNCTION: SHH360 0x833014a8 static ??__Fseq_Amnion_HF_RArmImpale_inst@seq_Amnion_HF_RArmImpale_namespace@@YAXXZ
+// FUNCTION: SHH360 0x83301500 static ??__Fseq_Amnion_HF_LArmImpale_ComboEnder_inst@seq_Amnion_HF_LArmImpale_ComboEnder_namespace@@YAXXZ
+// FUNCTION: SHH360 0x83301558 static ??__Fseq_Amnion_HF_RArmImpale_ComboEnder_inst@seq_Amnion_HF_RArmImpale_ComboEnder_namespace@@YAXXZ
+// FUNCTION: SHH360 0x833015b0 static ??__Fseq_Amnion_HF_GroundAttack_inst@seq_Amnion_HF_GroundAttack_namespace@@YAXXZ
+// FUNCTION: SHH360 0x83301608 static ??__Fseq_Amnion_HF_GroundPoundStarter_inst@seq_Amnion_HF_GroundPoundStarter_namespace@@YAXXZ
+// FUNCTION: SHH360 0x83301660 static ??__Fseq_Amnion_HF_ClearOut_inst@seq_Amnion_HF_ClearOut_namespace@@YAXXZ
+// FUNCTION: SHH360 0x833016b8 static ??__Fseq_Amnion_HF_ClearOutFake_inst@seq_Amnion_HF_ClearOutFake_namespace@@YAXXZ
+// FUNCTION: SHH360 0x83301710 static ??__Fseq_Amnion_BF_LArmSwipe_inst@seq_Amnion_BF_LArmSwipe_namespace@@YAXXZ
+// FUNCTION: SHH360 0x83301768 static ??__Fseq_Amnion_BF_RArmSwipe_inst@seq_Amnion_BF_RArmSwipe_namespace@@YAXXZ
+// FUNCTION: SHH360 0x833017c0 static ??__Fseq_Amnion_BF_LBackHand_inst@seq_Amnion_BF_LBackHand_namespace@@YAXXZ
+// FUNCTION: SHH360 0x83301818 static ??__Fseq_Amnion_BF_LBackHandTurn_inst@seq_Amnion_BF_LBackHandTurn_namespace@@YAXXZ
+// FUNCTION: SHH360 0x83301870 static ??__Fseq_Amnion_BF_RBackHand_inst@seq_Amnion_BF_RBackHand_namespace@@YAXXZ
+// FUNCTION: SHH360 0x833018c8 static ??__Fseq_Amnion_BF_RBackHandTurn_inst@seq_Amnion_BF_RBackHandTurn_namespace@@YAXXZ
+// FUNCTION: SHH360 0x83301920 static ??__Fseq_Amnion_BF_LArmSnap_inst@seq_Amnion_BF_LArmSnap_namespace@@YAXXZ
+// FUNCTION: SHH360 0x83301978 static ??__Fseq_Amnion_BF_RArmSnap_inst@seq_Amnion_BF_RArmSnap_namespace@@YAXXZ
+// FUNCTION: SHH360 0x833019d0 static ??__Fseq_Amnion_BF_AcidSpit_inst@seq_Amnion_BF_AcidSpit_namespace@@YAXXZ
+// FUNCTION: SHH360 0x83301a28 static ??__Fseq_Amnion_BF_TwoArmClose_inst@seq_Amnion_BF_TwoArmClose_namespace@@YAXXZ
+// FUNCTION: SHH360 0x83301a80 static ??__Fseq_Amnion_BF_TwoArmSmash_inst@seq_Amnion_BF_TwoArmSmash_namespace@@YAXXZ
+// FUNCTION: SHH360 0x83301ad8 static ??__Fseq_Amnion_BF_GroundTwoArmSmash_inst@seq_Amnion_BF_GroundTwoArmSmash_namespace@@YAXXZ

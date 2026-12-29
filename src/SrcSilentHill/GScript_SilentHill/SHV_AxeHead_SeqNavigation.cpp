@@ -377,3 +377,34 @@ SCRIPT_SEQUENCE_EVENTS(seq_AxeHead_Omni_Stalk) // FUNCTION: SHH 0x1099dc60 // FU
 SCRIPT_SEQUENCE_TICK(seq_AxeHead_Omni_Stalk, char_script_AxeHead) // FUNCTION: SHH 0x1099dd70 // FUNCTION: SHH360 0x82d053a8
 
 SCRIPT_SEQUENCE_INSTANCE(seq_AxeHead_Omni_Stalk) // FUNCTION: SHH360 0x82d06ed8
+
+// FUNCTION: SHH360 0x831b6e68 static ??__Eseq_AxeHead_Idle_inst@seq_AxeHead_Idle_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831b6ee0 static ??__Eseq_AxeHead_Idle_B_inst@seq_AxeHead_Idle_B_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831b6f58 static ??__Eseq_AxeHead_Idle_C_inst@seq_AxeHead_Idle_C_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831b6fd0 static ??__Eseq_AxeHead_WalkF_1_inst@seq_AxeHead_WalkF_1_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831b7048 static ??__Eseq_AxeHead_WalkF_2_inst@seq_AxeHead_WalkF_2_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831b70c0 static ??__Eseq_AxeHead_WalkF_3_inst@seq_AxeHead_WalkF_3_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831b7138 static ??__Eseq_AxeHead_WalkF_4_inst@seq_AxeHead_WalkF_4_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831b71b0 static ??__Eseq_AxeHead_RunF_inst@seq_AxeHead_RunF_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831b7228 static ??__Eseq_AxeHead_Omni_Walk_inst@seq_AxeHead_Omni_Walk_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831b72a0 static ??__Eseq_AxeHead_Omni_Run_inst@seq_AxeHead_Omni_Run_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831b7318 static ??__Eseq_AxeHead_TurnL_inst@seq_AxeHead_TurnL_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831b7390 static ??__Eseq_AxeHead_TurnR_inst@seq_AxeHead_TurnR_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831b7408 static ??__Eseq_AxeHead_TurnL_Stalk_inst@seq_AxeHead_TurnL_Stalk_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831b7480 static ??__Eseq_AxeHead_TurnR_Stalk_inst@seq_AxeHead_TurnR_Stalk_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831b74f8 static ??__Eseq_AxeHead_Omni_Stalk_inst@seq_AxeHead_Omni_Stalk_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832f2aa0 static ??__Fseq_AxeHead_Idle_inst@seq_AxeHead_Idle_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832f2af8 static ??__Fseq_AxeHead_Idle_B_inst@seq_AxeHead_Idle_B_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832f2b50 static ??__Fseq_AxeHead_Idle_C_inst@seq_AxeHead_Idle_C_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832f2ba8 static ??__Fseq_AxeHead_WalkF_1_inst@seq_AxeHead_WalkF_1_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832f2c00 static ??__Fseq_AxeHead_WalkF_2_inst@seq_AxeHead_WalkF_2_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832f2c58 static ??__Fseq_AxeHead_WalkF_3_inst@seq_AxeHead_WalkF_3_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832f2cb0 static ??__Fseq_AxeHead_WalkF_4_inst@seq_AxeHead_WalkF_4_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832f2d08 static ??__Fseq_AxeHead_RunF_inst@seq_AxeHead_RunF_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832f2d60 static ??__Fseq_AxeHead_Omni_Walk_inst@seq_AxeHead_Omni_Walk_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832f2db8 static ??__Fseq_AxeHead_Omni_Run_inst@seq_AxeHead_Omni_Run_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832f2e10 static ??__Fseq_AxeHead_TurnL_inst@seq_AxeHead_TurnL_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832f2e68 static ??__Fseq_AxeHead_TurnR_inst@seq_AxeHead_TurnR_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832f2ec0 static ??__Fseq_AxeHead_TurnL_Stalk_inst@seq_AxeHead_TurnL_Stalk_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832f2f18 static ??__Fseq_AxeHead_TurnR_Stalk_inst@seq_AxeHead_TurnR_Stalk_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832f2f70 static ??__Fseq_AxeHead_Omni_Stalk_inst@seq_AxeHead_Omni_Stalk_namespace@@YAXXZ

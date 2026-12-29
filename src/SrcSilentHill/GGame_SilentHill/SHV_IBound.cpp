@@ -823,3 +823,6 @@ bool TInstRenderDataBoundHandlerSpecial::OnHandleUpdate(TInstHandleData* pInstHa
 // FUNCTION: SHH360 0x82b17ce0 ??0?$TScriptDefTemplate@UIBound@@@@QAA@PBD0IH@Z
 // FUNCTION: SHH360 0x82b194c0 ??1TInstRenderDataBoundHandler@@UAA@XZ
 // FUNCTION: SHH360 0x82b17cb8 ?SlayEd_QueryDrawSpriteID@IBound@@QAAPBDXZ
+
+// FUNCTION: SHH360 0x83197268 static ??__E__s_IBoundScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832e0758 static ??__F__s_IBoundScriptDef@@YAXXZ

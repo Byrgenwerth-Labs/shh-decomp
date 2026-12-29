@@ -321,3 +321,6 @@ template IInstance* TScriptDefTemplate<ISectorInfo>::CreateDefaultInstance();
 // FUNCTION: SHH360 0x82422a30 ??$MoveOpt@PAUTDelayedAction@TWaterProcess@@PAU12@@detail@opt@@YAXPAUTDelayedAction@TWaterProcess@@00U?$IsPODTag@$0A@@01@@Z
 // FUNCTION: SHH360 0x82422d30 ??$UninitializedCopy@PAUTDelayedAction@TWaterProcess@@PAU12@@opt@@YAXPAUTDelayedAction@TWaterProcess@@00@Z
 // FUNCTION: SHH360 0x82422d70 ??$Move@PAUTDelayedAction@TWaterProcess@@PAU12@@opt@@YAXPAUTDelayedAction@TWaterProcess@@00@Z
+
+// FUNCTION: SHH360 0x8318f958 static ??__E__s_ISectorInfoScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832de760 static ??__F__s_ISectorInfoScriptDef@@YAXXZ

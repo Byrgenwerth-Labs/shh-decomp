@@ -43,3 +43,8 @@ SCRIPT_SEQUENCE_EVENTS(seq_BareHands_Pack) // FUNCTION: SHH 0x10b070d0 // FUNCTI
 SCRIPT_SEQUENCE_TICK(seq_BareHands_Pack, char_script_Human) // FUNCTION: SHH 0x10b071f0 // FUNCTION: SHH360 0x82df77c8
 
 SCRIPT_SEQUENCE_INSTANCE(seq_BareHands_Pack) // FUNCTION: SHH360 0x82df7ad8
+
+// FUNCTION: SHH360 0x831ce550 static ??__Eseq_BareHands_Equip_inst@seq_BareHands_Equip_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831ce5c8 static ??__Eseq_BareHands_Pack_inst@seq_BareHands_Pack_namespace@@YAXXZ
+// FUNCTION: SHH360 0x83303bd0 static ??__Fseq_BareHands_Equip_inst@seq_BareHands_Equip_namespace@@YAXXZ
+// FUNCTION: SHH360 0x83303c28 static ??__Fseq_BareHands_Pack_inst@seq_BareHands_Pack_namespace@@YAXXZ

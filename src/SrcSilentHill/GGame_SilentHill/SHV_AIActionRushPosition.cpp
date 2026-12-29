@@ -235,3 +235,6 @@ void TAIActionRushPosition::DeactivateAction(TAI* pAI) // FUNCTION: SHH 0x10e02c
 
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x10e02dc0 ??_GTAIActionRushPosition@@UAEPAXI@Z // FUNCTION: SHH360 0x82b10568
+
+// FUNCTION: SHH360 0x83197228 static ??__E?AGGRESSIVE_ID@TAIActionRushPosition@@2UTIDString@@A@@YAXXZ
+// FUNCTION: SHH360 0x832e0738 static ??__F?AGGRESSIVE_ID@TAIActionRushPosition@@2UTIDString@@A@@YAXXZ

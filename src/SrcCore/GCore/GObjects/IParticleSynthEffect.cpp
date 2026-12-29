@@ -508,3 +508,6 @@ template TFXGroupTemplate* TResource<TFXGroupTemplate>::operator->();
 // FUNCTION: SHH360 0x826b1f28 ?GetRTTI@IGroupEntity@@SA?AUTTypeInfoPrim@@XZ
 // FUNCTION: SHH360 0x826b2550 ??$Prop_Controller_Add_@UTFXKeyTrait@@@TScriptDef@@QAAPAUTProperty@@PBDAAUTFXKeyTrait@@0H@Z
 // FUNCTION: SHH360 0x826b2570 ??$Prop_Controller_Add_@UTFXFileTrait@@@TScriptDef@@QAAPAUTProperty@@PBDAAUTFXFileTrait@@0H@Z
+
+// FUNCTION: SHH360 0x83192e10 static ??__E__s_IParticleSynthEffectScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832df440 static ??__F__s_IParticleSynthEffectScriptDef@@YAXXZ

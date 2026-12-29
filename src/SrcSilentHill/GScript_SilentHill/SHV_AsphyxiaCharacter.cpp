@@ -315,3 +315,6 @@ void char_script_Asphyxia::ExecuteConditionalScripts(float elapsed) // FUNCTION:
 // FUNCTION: SHH360 0x82da3af8 ?GetRTTIName@?$TScriptStateImpl@Uchar_script_Asphyxia@@@scripting@@SAPBDXZ
 // FUNCTION: SHH360 0x82da43f0 ?GetRTTI@?$TScriptStateImpl@Uchar_script_Asphyxia@@@scripting@@SA?AUTTypeInfoPrim@@XZ
 // FUNCTION: SHH360 0x82da39c0 ??1char_script_Asphyxia@@UAA@XZ
+
+// FUNCTION: SHH360 0x831c9d20 static ??__Etmp_cs_Asphyxia_@@YAXXZ
+// FUNCTION: SHH360 0x83300778 static ??__FclassInfo@?1??SetupClassInfo@char_script_Asphyxia@@UAAXXZ@YAXXZ

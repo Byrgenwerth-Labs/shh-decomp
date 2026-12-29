@@ -753,3 +753,6 @@ template ISilentHillPersistentData* rtti_cast<ISilentHillPersistentData>(TRTTI*)
 // FUNCTION: SHH360 0x82b2c830 ??1?$TScriptDefTemplate@UISilentHillPersistentData@@@@UAA@XZ
 // FUNCTION: SHH360 0x82b2d138 ??0?$TScriptDefTemplate@UISilentHillPersistentData@@@@QAA@PBD0IH@Z
 // FUNCTION: SHH360 0x82b2d2a8 ?GetRTTI@ISilentHillPersistentData@@SA?AUTTypeInfoPrim@@XZ
+
+// FUNCTION: SHH360 0x831977a8 static ??__E__s_ISilentHillPersistentDataScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832e0858 static ??__F__s_ISilentHillPersistentDataScriptDef@@YAXXZ

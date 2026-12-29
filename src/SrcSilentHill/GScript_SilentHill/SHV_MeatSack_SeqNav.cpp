@@ -99,3 +99,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_MeatSack_Death) // FUNCTION: SHH 0x10abf810 // FUNCTI
 SCRIPT_SEQUENCE_TICK(seq_MeatSack_Death, char_script_Meatsack) // FUNCTION: SHH 0x10abfa30 // FUNCTION: SHH360 0x82dd0000
 
 SCRIPT_SEQUENCE_INSTANCE(seq_MeatSack_Death) // FUNCTION: SHH360 0x82dd0760
+
+// FUNCTION: SHH360 0x831cd7a0 static ??__Eseq_MeatSack_Idle_inst@seq_MeatSack_Idle_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831cd818 static ??__Eseq_MeatSack_R1_inst@seq_MeatSack_R1_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831cd890 static ??__Eseq_MeatSack_R2_inst@seq_MeatSack_R2_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831cd908 static ??__Eseq_MeatSack_Raise_inst@seq_MeatSack_Raise_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831cd980 static ??__Eseq_MeatSack_Death_inst@seq_MeatSack_Death_namespace@@YAXXZ
+// FUNCTION: SHH360 0x833031f0 static ??__Fseq_MeatSack_Idle_inst@seq_MeatSack_Idle_namespace@@YAXXZ
+// FUNCTION: SHH360 0x83303248 static ??__Fseq_MeatSack_R1_inst@seq_MeatSack_R1_namespace@@YAXXZ
+// FUNCTION: SHH360 0x833032a0 static ??__Fseq_MeatSack_R2_inst@seq_MeatSack_R2_namespace@@YAXXZ
+// FUNCTION: SHH360 0x833032f8 static ??__Fseq_MeatSack_Raise_inst@seq_MeatSack_Raise_namespace@@YAXXZ
+// FUNCTION: SHH360 0x83303350 static ??__Fseq_MeatSack_Death_inst@seq_MeatSack_Death_namespace@@YAXXZ

@@ -3231,7 +3231,7 @@ TRndMaterialType FilterMaterial(TRndMeshStatic* pRndMesh, TRndMaterialType mater
 	return materialType;
 }
 
-TRndTextureProcedure_TextureHint* CreateTextureHintProcedure(TRndMeshStatic* pRndMesh, TRndModel* model) // FUNCTION: SHH 0x102d26c0 // STUB: SHH360 0x823a2890
+TRndTextureProcedure_TextureHint* CreateTextureHintProcedure(TRndMeshStatic* pRndMesh, TRndModel* model) // FUNCTION: SHH 0x102d26c0 // FUNCTION: SHH360 0x823a2890
 {
 	TResource<TRndMaterial> noMaterial;
 	TRndMaterialType materialType = RND_MATERIAL_NONE;
@@ -6011,3 +6011,6 @@ template void TXMLDataLoader::XML_SerializeBinaryOnlyIfNeeded<IWoundManager::TWo
 // FUNCTION: SHH360 0x823c61e0 ??$Serialize@UTWoundXML@IWoundManager@@@TXMLPropertyBinaryStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTWoundXML@IWoundManager@@AAUTArchive@@@Z
 // FUNCTION: SHH360 0x823c62c0 ??$Serialize@UTWoundXML@IWoundManager@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTWoundXML@IWoundManager@@AAUTArchive@@@Z
 // FUNCTION: SHH360 0x823c62c8 ??$Deserialize@UTWoundXML@IWoundManager@@@TXMLPropertyTextStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTWoundXML@IWoundManager@@PBUTXMLPropNodeLink@@@Z
+
+// FUNCTION: SHH360 0x8318dfc8 static ??__E__s_IWoundManagerScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832de130 static ??__F__s_IWoundManagerScriptDef@@YAXXZ

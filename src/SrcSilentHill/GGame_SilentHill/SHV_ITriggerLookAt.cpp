@@ -312,3 +312,8 @@ const char* ICharHeadTracker::SlayEd_QueryDrawSpriteID() // FUNCTION: SHH 0x10e3
 // FUNCTION: SHH360 0x82b35378 ?SlayEd_QueryDrawInfo@ICharHeadTracker@@QAAXAAU?$TArray@PAUTInstRenderData@@@@@Z
 
 // FUNCTION: SHH360 0x82b34a78 ??$rtti_cast@UICharacterSilentHill@@UICharacter@@@@YAPAUICharacterSilentHill@@AAU?$IInstancePtr@UICharacter@@@@@Z
+
+// FUNCTION: SHH360 0x83197c78 static ??__E__s_ITriggerLookAtScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x83197ce8 static ??__E__s_ICharHeadTrackerScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832e0908 static ??__F__s_ITriggerLookAtScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832e0918 static ??__F__s_ICharHeadTrackerScriptDef@@YAXXZ

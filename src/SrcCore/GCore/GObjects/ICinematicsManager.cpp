@@ -656,3 +656,6 @@ template int TArraySorted<TCinematicInfo, IObject*>::SearchItem(IObject* const&)
 // FUNCTION: SHH360 0x826c5878 ??$Move@PAUTCineEventInfo@@PAU1@@opt@@YAXPAUTCineEventInfo@@00@Z
 // FUNCTION: SHH360 0x826c5ae0 ?RemoveItem@?$TArray@PAUIStreamedCinematicManager@@@@QAA_NABQAUIStreamedCinematicManager@@@Z
 // FUNCTION: SHH360 0x826c5c00 ?Reserve@?$TArray@PAUICutscene@@@@QAAXH@Z
+
+// FUNCTION: SHH360 0x83192f60 static ??__E__s_ICinematicsManagerScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832df470 static ??__F__s_ICinematicsManagerScriptDef@@YAXXZ

@@ -460,3 +460,6 @@ template IInstance* TScriptDefTemplate<IGroundFogControl>::CreateDefaultInstance
 // FUNCTION: SHH360 0x82381358 ??B?$IInstancePtr@UIMesh@@@@QBAPAUIMesh@@XZ
 // FUNCTION: SHH360 0x82381360 ??C?$IInstancePtr@UIMesh@@@@QBAPAUIMesh@@XZ
 // FUNCTION: SHH360 0x82381c78 ?SlayEd_QueryDrawInfo@IGroundFogControl@@QAAXAAU?$TArray@PAUTInstRenderData@@@@@Z
+
+// FUNCTION: SHH360 0x8318db68 static ??__E__s_IGroundFogControlScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832de090 static ??__F__s_IGroundFogControlScriptDef@@YAXXZ

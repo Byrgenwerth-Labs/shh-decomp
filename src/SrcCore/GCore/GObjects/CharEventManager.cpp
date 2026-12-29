@@ -1131,3 +1131,6 @@ template void THashString<TFXHandle*, 101>::Insert(const char*, TFXHandle*);
 // FUNCTION: SHH360 0x82699c88 ??$Serialize@UTCharEventTree@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTCharEventTree@@AAUTArchive@@@Z
 // FUNCTION: SHH360 0x82699cd0 ??$Deserialize@UTCharEventTree@@@TXMLPropertyTextStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTCharEventTree@@PBUTXMLPropNodeLink@@@Z
 // FUNCTION: SHH360 0x8269a3c0 ??$XML_SerializeText@UTCharEventTree@@@TXMLPropertyArchiveHandler@@QAA_NPBDAAUTCharEventTree@@ABUTFileName@@PAUTSaxParserInterface@@@Z
+
+// FUNCTION: SHH360 0x83192b70 static ??__E?m_treeCache@TCharEventTreeSerializer@@0U?$TArray@PAUTCharEventTree@@@@A@@YAXXZ
+// FUNCTION: SHH360 0x832df3e0 static ??__F?m_treeCache@TCharEventTreeSerializer@@0U?$TArray@PAUTCharEventTree@@@@A@@YAXXZ

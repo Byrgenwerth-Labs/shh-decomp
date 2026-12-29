@@ -1283,3 +1283,5 @@ template TAIMovementControllerFormationBase::TFormationSector const& TArray<TAIM
 // FUNCTION: SHH360 0x82b14450 ??A?$TArray@UTFormationSector@TAIMovementControllerFormationBase@@@@QAAAAUTFormationSector@TAIMovementControllerFormationBase@@H@Z
 // FUNCTION: SHH360 0x82b14470 ??$Destroy@PAUTFormationSector@TAIMovementControllerFormationBase@@@opt@@YAXPAUTFormationSector@TAIMovementControllerFormationBase@@0@Z
 // FUNCTION: SHH360 0x82b15240 ?Reserve@?$TArray@PAUTAI@@@@QAAXH@Z
+
+// FUNCTION: SHH360 0x832e0748 static ??__FdParticipants@?BE@??EvaluateAsLeader@TAIMovementControllerFormationBase@@IAAIPAUTAISquad@@@Z@YAXXZ

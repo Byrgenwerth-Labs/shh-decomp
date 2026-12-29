@@ -3328,3 +3328,10 @@ IInvestigationFocusPoint* IInvestigation::GetNearestToCameraAim(TArray<IInvestig
 // FUNCTION: SHH360 0x82b4f4c8 ??$Prop_AddGrpList_@UTInvestigationAnimationEvent@@@TScriptDef@@QAAPAUTProperty@@PBDAAU?$TArray@UTInvestigationAnimationEvent@@@@FG0H@Z
 // FUNCTION: SHH360 0x82b46490 ?HighlightFocusPoint@IInvestigationFocusPoint@@QAAXXZ
 // FUNCTION: SHH360 0x82b4bb40 ?SlayEd_QueryDrawInfo@IInvestigation@@QAAXAAU?$TArray@PAUTInstRenderData@@@@@Z
+
+// FUNCTION: SHH360 0x83198030 static ??__E__s_IInvestigationScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x831980a0 static ??__E?m_idsScriptFn_Start@IInvestigation@@0UTIDString@@A@@YAXXZ
+// FUNCTION: SHH360 0x831980e0 static ??__E?s_m_dActiveInvestigations@IInvestigation@@0U?$TSList@PAUIInvestigation@@@@A@@YAXXZ
+// FUNCTION: SHH360 0x832e09c8 static ??__F?m_idsScriptFn_Start@IInvestigation@@0UTIDString@@A@@YAXXZ
+// FUNCTION: SHH360 0x832e09d8 static ??__F__s_IInvestigationScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832e09e8 static ??__F?s_m_dActiveInvestigations@IInvestigation@@0U?$TSList@PAUIInvestigation@@@@A@@YAXXZ

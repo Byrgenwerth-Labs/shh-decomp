@@ -180,3 +180,20 @@ SCRIPT_SEQUENCE_EVENTS(seq_Sepul_Upr_RotateR) // FUNCTION: SHH 0x10a76910 // FUN
 SCRIPT_SEQUENCE_TICK(seq_Sepul_Upr_RotateR, char_script_Sepulcher) // FUNCTION: SHH 0x10a76bc0 // FUNCTION: SHH360 0x82da0068
 
 SCRIPT_SEQUENCE_INSTANCE(seq_Sepul_Upr_RotateR) // FUNCTION: SHH360 0x82da0e80
+
+// FUNCTION: SHH360 0x831c92d0 static ??__Eseq_Sepul_Susp_Idle_inst@seq_Sepul_Susp_Idle_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831c9348 static ??__Eseq_Sepul_Susp_RotateL_inst@seq_Sepul_Susp_RotateL_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831c93c0 static ??__Eseq_Sepul_Susp_RotateR_inst@seq_Sepul_Susp_RotateR_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831c9438 static ??__Eseq_Sepul_Susp_Taunt1_inst@seq_Sepul_Susp_Taunt1_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831c94b0 static ??__Eseq_Sepul_Susp_Taunt2_inst@seq_Sepul_Susp_Taunt2_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831c9528 static ??__Eseq_Sepul_Upr_Idle_inst@seq_Sepul_Upr_Idle_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831c95a0 static ??__Eseq_Sepul_Upr_RotateL_inst@seq_Sepul_Upr_RotateL_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831c9618 static ??__Eseq_Sepul_Upr_RotateR_inst@seq_Sepul_Upr_RotateR_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832fffe8 static ??__Fseq_Sepul_Susp_Idle_inst@seq_Sepul_Susp_Idle_namespace@@YAXXZ
+// FUNCTION: SHH360 0x83300040 static ??__Fseq_Sepul_Susp_RotateL_inst@seq_Sepul_Susp_RotateL_namespace@@YAXXZ
+// FUNCTION: SHH360 0x83300098 static ??__Fseq_Sepul_Susp_RotateR_inst@seq_Sepul_Susp_RotateR_namespace@@YAXXZ
+// FUNCTION: SHH360 0x833000f0 static ??__Fseq_Sepul_Susp_Taunt1_inst@seq_Sepul_Susp_Taunt1_namespace@@YAXXZ
+// FUNCTION: SHH360 0x83300148 static ??__Fseq_Sepul_Susp_Taunt2_inst@seq_Sepul_Susp_Taunt2_namespace@@YAXXZ
+// FUNCTION: SHH360 0x833001a0 static ??__Fseq_Sepul_Upr_Idle_inst@seq_Sepul_Upr_Idle_namespace@@YAXXZ
+// FUNCTION: SHH360 0x833001f8 static ??__Fseq_Sepul_Upr_RotateL_inst@seq_Sepul_Upr_RotateL_namespace@@YAXXZ
+// FUNCTION: SHH360 0x83300250 static ??__Fseq_Sepul_Upr_RotateR_inst@seq_Sepul_Upr_RotateR_namespace@@YAXXZ

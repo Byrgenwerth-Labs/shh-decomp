@@ -263,3 +263,6 @@ void char_script_Feral::HandleWoundDamageType(bool& bHandled, EAICharClass& atta
 // FUNCTION: SHH360 0x82cd9000 ?GetRTTI@?$TScriptStateImpl@Uchar_script_Feral@@@scripting@@SA?AUTTypeInfoPrim@@XZ
 // FUNCTION: SHH360 0x82cd7d48 ?Set_Nav_UseSplines@TAIAttributes@@QAAX_N@Z
 // FUNCTION: SHH360 0x82cd8270 ??1char_script_Feral@@UAA@XZ
+
+// FUNCTION: SHH360 0x831b1360 static ??__Etmp_cs_Feral_@@YAXXZ
+// FUNCTION: SHH360 0x832ee828 static ??__FclassInfo@?1??SetupClassInfo@char_script_Feral@@UAAXXZ@YAXXZ

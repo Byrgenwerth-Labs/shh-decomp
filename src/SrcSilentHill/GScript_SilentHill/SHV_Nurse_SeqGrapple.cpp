@@ -28,3 +28,6 @@ SCRIPT_SEQUENCE_EVENTS(seq_Nurse_Grapple_GA) // FUNCTION: SHH 0x10a2a6c0 ?InitEv
 SCRIPT_SEQUENCE_TICK(seq_Nurse_Grapple_GA, char_script_Nurse) // FUNCTION: SHH 0x10a2a820 ?InternalTick@seq_Nurse_Grapple_GA@seq_Nurse_Grapple_GA_namespace@@UAEXPAUTScriptCharacter@scripting@@M@Z // FUNCTION: SHH360 0x82d6ae20
 
 SCRIPT_SEQUENCE_INSTANCE(seq_Nurse_Grapple_GA) // FUNCTION: SHH360 0x82d6af40
+
+// FUNCTION: SHH360 0x831c3000 static ??__Eseq_Nurse_Grapple_GA_inst@seq_Nurse_Grapple_GA_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832fb7e0 static ??__Fseq_Nurse_Grapple_GA_inst@seq_Nurse_Grapple_GA_namespace@@YAXXZ

@@ -254,3 +254,6 @@ void IMapTrigger::DoMapChange() // FUNCTION: SHH 0x104da190 // FUNCTION: SHH360 
 // Inline and compiler-generated functions emitted in this object.
 // FUNCTION: SHH360 0x82508848 ??1?$TScriptDefTemplate@UIMapTrigger@@@@UAA@XZ
 // FUNCTION: SHH360 0x82508e40 ??0?$TScriptDefTemplate@UIMapTrigger@@@@QAA@PBD0IH@Z
+
+// FUNCTION: SHH360 0x831909c8 static ??__E__s_IMapTriggerScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832deac0 static ??__F__s_IMapTriggerScriptDef@@YAXXZ

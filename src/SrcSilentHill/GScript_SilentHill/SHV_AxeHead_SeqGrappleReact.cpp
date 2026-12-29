@@ -183,3 +183,12 @@ SCRIPT_SEQUENCE_EVENTS(seq_Saw_HeavyEnder_Axehead_GR) // FUNCTION: SHH 0x10999dc
 SCRIPT_SEQUENCE_TICK(seq_Saw_HeavyEnder_Axehead_GR, char_script_AxeHead) // FUNCTION: SHH 0x1099a1f0 // FUNCTION: SHH360 0x82d03388
 
 SCRIPT_SEQUENCE_INSTANCE(seq_Saw_HeavyEnder_Axehead_GR) // FUNCTION: SHH360 0x82d04098
+
+// FUNCTION: SHH360 0x831b6940 static ??__Eseq_Alex_Finisher_AxeHead_Pipe_GR_inst@seq_Alex_Finisher_AxeHead_Pipe_GR_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831b69b8 static ??__Eseq_Alex_Finisher_AxeHead_Knife_GR_inst@seq_Alex_Finisher_AxeHead_Knife_GR_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831b6a30 static ??__Eseq_Alex_Finisher_AxeHead_Axe_GR_inst@seq_Alex_Finisher_AxeHead_Axe_GR_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831b6aa8 static ??__Eseq_Saw_HeavyEnder_Axehead_GR_inst@seq_Saw_HeavyEnder_Axehead_GR_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832f26d8 static ??__Fseq_Alex_Finisher_AxeHead_Pipe_GR_inst@seq_Alex_Finisher_AxeHead_Pipe_GR_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832f2730 static ??__Fseq_Alex_Finisher_AxeHead_Knife_GR_inst@seq_Alex_Finisher_AxeHead_Knife_GR_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832f2788 static ??__Fseq_Alex_Finisher_AxeHead_Axe_GR_inst@seq_Alex_Finisher_AxeHead_Axe_GR_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832f27e0 static ??__Fseq_Saw_HeavyEnder_Axehead_GR_inst@seq_Saw_HeavyEnder_Axehead_GR_namespace@@YAXXZ

@@ -541,3 +541,6 @@ template void TXMLPropertyBinaryStreamWriter::XML_ElementInstanceList<_UI::TTipI
 // FUNCTION: SHH360 0x82aac210 ?GetRTTI@TUITipScreenItem@_UI@@SA?AUTTypeInfoPrim@@XZ
 // FUNCTION: SHH360 0x82aac7d8 ?ClearImbeddedIcons@TUITipScreenItem@_UI@@IAAXXZ
 // FUNCTION: SHH360 0x82aa9ed8 ?SlayEd_QueryDrawSpriteID@ITip@@QAAPBDXZ
+
+// FUNCTION: SHH360 0x83196ac8 static ??__E__s_ITipScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832e0530 static ??__F__s_ITipScriptDef@@YAXXZ

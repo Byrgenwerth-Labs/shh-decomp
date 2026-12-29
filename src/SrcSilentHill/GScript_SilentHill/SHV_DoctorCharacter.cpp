@@ -221,3 +221,6 @@ void char_script_Doctor::ExecuteConditionalScripts(float elapsed) // FUNCTION: S
 // Deleting destructor frame differs around the inlined base destructors.
 // FUNCTION: SHH 0x1090d240 ??_Echar_script_Doctor@@UAEPAXI@Z // FUNCTION: SHH360 0x82c9b6b8
 // FUNCTION: SHH360 0x82c9b600 ??1char_script_Doctor@@UAA@XZ
+
+// FUNCTION: SHH360 0x831a8078 static ??__Etmp_cs_Doctor_@@YAXXZ
+// FUNCTION: SHH360 0x832e7db8 static ??__FclassInfo@?1??SetupClassInfo@char_script_Doctor@@UAAXXZ@YAXXZ

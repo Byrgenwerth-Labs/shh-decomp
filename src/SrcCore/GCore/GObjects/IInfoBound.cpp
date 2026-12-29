@@ -192,3 +192,6 @@ bool IInfoBound::GetDebugWatchInfo(TArray<TWatchText>& dList, unsigned int mode,
 // FUNCTION: SHH360 0x824175a0 ?GetRTTI@IInfoBound@@SA?AUTTypeInfoPrim@@XZ
 // FUNCTION: SHH360 0x82417760 ??A?$TArray@UTOverlapData@@@@QAAAAUTOverlapData@@H@Z
 // FUNCTION: SHH360 0x82417ab8 ?SlayEd_QueryDrawInfo@IInfoBound@@QAAXAAU?$TArray@PAUTInstRenderData@@@@@Z
+
+// FUNCTION: SHH360 0x8318f668 static ??__E__s_IInfoBoundScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832de6f0 static ??__F__s_IInfoBoundScriptDef@@YAXXZ

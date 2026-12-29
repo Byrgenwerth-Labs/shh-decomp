@@ -133,3 +133,12 @@ SCRIPT_SEQUENCE_EVENTS(seq_IMS_Elle_Car_UpsideDown) // FUNCTION: SHH 0x10914050 
 SCRIPT_SEQUENCE_TICK(seq_IMS_Elle_Car_UpsideDown, char_script_Elle) // FUNCTION: SHH 0x109141b0 // FUNCTION: SHH360 0x82c9f560
 
 SCRIPT_SEQUENCE_INSTANCE(seq_IMS_Elle_Car_UpsideDown) // FUNCTION: SHH360 0x82c9fee8
+
+// FUNCTION: SHH360 0x831a8450 static ??__Eseq_Elle_Chair_Stand_Idle_inst@seq_Elle_Chair_Stand_Idle_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831a84c8 static ??__Eseq_Elle_Chair_Stand_Look_inst@seq_Elle_Chair_Stand_Look_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831a8540 static ??__Eseq_Elle_Chair_Stand_HeadShake_inst@seq_Elle_Chair_Stand_HeadShake_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831a85b8 static ??__Eseq_IMS_Elle_Car_UpsideDown_inst@seq_IMS_Elle_Car_UpsideDown_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832e8040 static ??__Fseq_Elle_Chair_Stand_Idle_inst@seq_Elle_Chair_Stand_Idle_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832e8098 static ??__Fseq_Elle_Chair_Stand_Look_inst@seq_Elle_Chair_Stand_Look_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832e80f0 static ??__Fseq_Elle_Chair_Stand_HeadShake_inst@seq_Elle_Chair_Stand_HeadShake_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832e8148 static ??__Fseq_IMS_Elle_Car_UpsideDown_inst@seq_IMS_Elle_Car_UpsideDown_namespace@@YAXXZ

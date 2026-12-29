@@ -130,3 +130,6 @@ void ChunkSystem::TPhysicsBody::SetupExternalPhysics(ChunkSystem::TCachedChunkMe
 	m_collisionRep->SetLinearVelocity(m_velocity);
 	m_collisionRep->SetAngularVelocity(m_angularVelocity);
 }
+
+// FUNCTION: SHH360 0x831910c8 static ??__Em_globalProps@ChunkSystem@@YAXXZ
+// FUNCTION: SHH360 0x832debc0 static ??__Fm_globalProps@ChunkSystem@@YAXXZ

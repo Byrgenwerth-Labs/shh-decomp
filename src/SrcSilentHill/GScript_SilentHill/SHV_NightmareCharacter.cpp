@@ -606,3 +606,6 @@ void char_script_Nightmare::ExecuteConditionalScripts(float elapsed) // FUNCTION
 // FUNCTION: SHH360 0x82e87870 ??0?$TScriptStateImpl@Uchar_script_Nightmare@@@scripting@@QAA@PAUchar_script_Nightmare@@PBDIH@Z
 // FUNCTION: SHH360 0x82e878e8 ?GetRTTIName@?$TScriptStateImpl@Uchar_script_Nightmare@@@scripting@@SAPBDXZ
 // FUNCTION: SHH360 0x82e88758 ?GetRTTI@?$TScriptStateImpl@Uchar_script_Nightmare@@@scripting@@SA?AUTTypeInfoPrim@@XZ
+
+// FUNCTION: SHH360 0x831e4030 static ??__Etmp_cs_Nightmare_@@YAXXZ
+// FUNCTION: SHH360 0x83313a30 static ??__FclassInfo@?1??SetupClassInfo@char_script_Nightmare@@UAAXXZ@YAXXZ

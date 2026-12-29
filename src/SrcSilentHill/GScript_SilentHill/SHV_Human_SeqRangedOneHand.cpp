@@ -458,3 +458,40 @@ SCRIPT_SEQUENCE_EVENTS(seq_Pistol_Reload_1st) // FUNCTION: SHH 0x10b58470 // FUN
 SCRIPT_SEQUENCE_TICK(seq_Pistol_Reload_1st, char_script_Human) // FUNCTION: SHH 0x10b58750 // FUNCTION: SHH360 0x82e35348
 
 SCRIPT_SEQUENCE_INSTANCE(seq_Pistol_Reload_1st) // FUNCTION: SHH360 0x82e375a8
+
+// FUNCTION: SHH360 0x831d7e20 static ??__Eseq_Pistol_Idle_inst@seq_Pistol_Idle_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831d7e98 static ??__Eseq_Pistol_Idle_Look_inst@seq_Pistol_Idle_Look_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831d7f10 static ??__Eseq_Pistol_Idle_ToStalk_inst@seq_Pistol_Idle_ToStalk_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831d7f88 static ??__Eseq_Pistol_Idle_FromStalk_inst@seq_Pistol_Idle_FromStalk_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831d8000 static ??__Eseq_Pistol_OmniNavF_inst@seq_Pistol_OmniNavF_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831d8078 static ??__Eseq_Pistol_OmniNavB_inst@seq_Pistol_OmniNavB_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831d80f0 static ??__Eseq_Pistol_TurnL_inst@seq_Pistol_TurnL_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831d8168 static ??__Eseq_Pistol_TurnR_inst@seq_Pistol_TurnR_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831d81e0 static ??__Eseq_Pistol_Whip_inst@seq_Pistol_Whip_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831d8258 static ??__Eseq_Pistol_Aim_OmniNav_inst@seq_Pistol_Aim_OmniNav_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831d82d0 static ??__Eseq_Pistol_Idle_Hack_inst@seq_Pistol_Idle_Hack_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831d8348 static ??__Eseq_Pistol_Aim_TurnL_inst@seq_Pistol_Aim_TurnL_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831d83c0 static ??__Eseq_Pistol_Aim_TurnR_inst@seq_Pistol_Aim_TurnR_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831d8438 static ??__Eseq_Pistol_Fire_inst@seq_Pistol_Fire_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831d84b0 static ??__Eseq_Pistol_Equip_inst@seq_Pistol_Equip_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831d8528 static ??__Eseq_Pistol_Pack_inst@seq_Pistol_Pack_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831d85a0 static ??__Eseq_Pistol_Reload_3rd_inst@seq_Pistol_Reload_3rd_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831d8618 static ??__Eseq_Pistol_Reload_1st_inst@seq_Pistol_Reload_1st_namespace@@YAXXZ
+// FUNCTION: SHH360 0x8330abe0 static ??__Fseq_Pistol_Idle_inst@seq_Pistol_Idle_namespace@@YAXXZ
+// FUNCTION: SHH360 0x8330ac38 static ??__Fseq_Pistol_Idle_Look_inst@seq_Pistol_Idle_Look_namespace@@YAXXZ
+// FUNCTION: SHH360 0x8330ac90 static ??__Fseq_Pistol_Idle_ToStalk_inst@seq_Pistol_Idle_ToStalk_namespace@@YAXXZ
+// FUNCTION: SHH360 0x8330ace8 static ??__Fseq_Pistol_Idle_FromStalk_inst@seq_Pistol_Idle_FromStalk_namespace@@YAXXZ
+// FUNCTION: SHH360 0x8330ad40 static ??__Fseq_Pistol_OmniNavF_inst@seq_Pistol_OmniNavF_namespace@@YAXXZ
+// FUNCTION: SHH360 0x8330ad98 static ??__Fseq_Pistol_OmniNavB_inst@seq_Pistol_OmniNavB_namespace@@YAXXZ
+// FUNCTION: SHH360 0x8330adf0 static ??__Fseq_Pistol_TurnL_inst@seq_Pistol_TurnL_namespace@@YAXXZ
+// FUNCTION: SHH360 0x8330ae48 static ??__Fseq_Pistol_TurnR_inst@seq_Pistol_TurnR_namespace@@YAXXZ
+// FUNCTION: SHH360 0x8330aea0 static ??__Fseq_Pistol_Whip_inst@seq_Pistol_Whip_namespace@@YAXXZ
+// FUNCTION: SHH360 0x8330aef8 static ??__Fseq_Pistol_Aim_OmniNav_inst@seq_Pistol_Aim_OmniNav_namespace@@YAXXZ
+// FUNCTION: SHH360 0x8330af50 static ??__Fseq_Pistol_Idle_Hack_inst@seq_Pistol_Idle_Hack_namespace@@YAXXZ
+// FUNCTION: SHH360 0x8330afa8 static ??__Fseq_Pistol_Aim_TurnL_inst@seq_Pistol_Aim_TurnL_namespace@@YAXXZ
+// FUNCTION: SHH360 0x8330b000 static ??__Fseq_Pistol_Aim_TurnR_inst@seq_Pistol_Aim_TurnR_namespace@@YAXXZ
+// FUNCTION: SHH360 0x8330b058 static ??__Fseq_Pistol_Fire_inst@seq_Pistol_Fire_namespace@@YAXXZ
+// FUNCTION: SHH360 0x8330b0b0 static ??__Fseq_Pistol_Equip_inst@seq_Pistol_Equip_namespace@@YAXXZ
+// FUNCTION: SHH360 0x8330b108 static ??__Fseq_Pistol_Pack_inst@seq_Pistol_Pack_namespace@@YAXXZ
+// FUNCTION: SHH360 0x8330b160 static ??__Fseq_Pistol_Reload_3rd_inst@seq_Pistol_Reload_3rd_namespace@@YAXXZ
+// FUNCTION: SHH360 0x8330b1b8 static ??__Fseq_Pistol_Reload_1st_inst@seq_Pistol_Reload_1st_namespace@@YAXXZ

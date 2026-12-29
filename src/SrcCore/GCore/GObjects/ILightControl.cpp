@@ -1233,3 +1233,8 @@ template TProperty* TPropertySystem::Prop_AddGrpList__<ILightControl::TControlle
 // FUNCTION: SHH360 0x8238b130 ??$Prop_AddGrpList_@UTControlledLightExclusion@ILightControl@@@TScriptDef@@QAAPAUTProperty@@PBDAAU?$TArray@UTControlledLightExclusion@ILightControl@@@@FG0H@Z
 // FUNCTION: SHH360 0x82382420 ?SlayEd_QueryDrawSpriteID@ILightControl@@QAAPBDXZ
 // FUNCTION: SHH360 0x823874d8 ?SlayEd_QueryDrawInfo@ILightControl@@QAAXAAU?$TArray@PAUTInstRenderData@@@@@Z
+
+// FUNCTION: SHH360 0x8318dbd8 static ??__E__s_ILightControlScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x8318dc48 static ??__E__s_ISectorControlScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832de0a0 static ??__F__s_ILightControlScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832de0b0 static ??__F__s_ISectorControlScriptDef@@YAXXZ

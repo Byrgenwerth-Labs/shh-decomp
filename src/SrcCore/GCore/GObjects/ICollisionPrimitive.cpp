@@ -637,3 +637,6 @@ bool TCollisionPrimitiveShapeHandler::OnHandleUpdate(TInstHandleData* pInstHandl
 // FUNCTION: SHH360 0x8236c488 ??1TCollisionPrimitiveShapeHandler@@UAA@XZ
 // FUNCTION: SHH360 0x8236c490 ?Expand@?$TArray@PAUTInstRenderData@@@@AAAXH@Z
 // FUNCTION: SHH360 0x8236c710 ?Add@?$TArray@PAUTInstRenderData@@@@QAAHABQAUTInstRenderData@@@Z
+
+// FUNCTION: SHH360 0x8318d778 static ??__E__s_ICollisionPrimitiveScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832de000 static ??__F__s_ICollisionPrimitiveScriptDef@@YAXXZ

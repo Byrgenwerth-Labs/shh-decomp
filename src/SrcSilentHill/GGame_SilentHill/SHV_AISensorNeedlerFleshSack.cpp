@@ -298,3 +298,5 @@ bool TAISensorNeedlerFleshSack::CheckAggressionLevel() // FUNCTION: SHH 0x10dfc1
 // FUNCTION: SHH 0x10dfc6e0 ??_ETAISensorNeedlerFleshSack@@UAEPAXI@Z // FUNCTION: SHH360 0x82b0c2d0
 
 // FUNCTION: SHH360 0x82b0c050 ?GetAsString@TXMLCustomField@@QBAABUTString@@XZ
+
+// FUNCTION: SHH360 0x832e0718 static ??__FdIgnoreList@?9??CheckAimingAtFleshSack@TAISensorNeedlerFleshSack@@IAA_NXZ@YAXXZ

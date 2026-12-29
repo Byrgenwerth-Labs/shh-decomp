@@ -3033,3 +3033,6 @@ template void TXMLPropertyTextStreamWriter::XML_Element<TAreaInformation>(TXMLPr
 // FUNCTION: SHH360 0x82504008 ??$XML_Element@UTRoundTemplate@@@TXMLPropertyTextStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTRoundTemplate@@11@Z
 // FUNCTION: SHH360 0x82504060 ??$XML_Element@UTRoundTemplate@@@TXMLPropertyBinaryStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTRoundTemplate@@11@Z
 // FUNCTION: SHH360 0x82504218 ??$XML_Element@UTRoundTemplate@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTRoundTemplate@@11@Z
+
+// FUNCTION: SHH360 0x83190798 static ??__E__s_IBulletTracerStripFXScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832dea70 static ??__F__s_IBulletTracerStripFXScriptDef@@YAXXZ

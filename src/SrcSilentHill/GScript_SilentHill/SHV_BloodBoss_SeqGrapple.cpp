@@ -326,3 +326,18 @@ SCRIPT_SEQUENCE_EVENTS(seq_BloodBoss_Quad_StruggleSucceed_GA) // FUNCTION: SHH 0
 	SCRIPT_SEQUENCE_EVENT(seq_BloodBoss_Quad_StruggleSucceed_GA, char_script_BloodBoss, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x1094eb30 // FUNCTION: SHH360 0x82cca888
 SCRIPT_SEQUENCE_TICK(seq_BloodBoss_Quad_StruggleSucceed_GA, char_script_BloodBoss) // FUNCTION: SHH 0x1094eb50 // FUNCTION: SHH360 0x82cca890
 SCRIPT_SEQUENCE_INSTANCE(seq_BloodBoss_Quad_StruggleSucceed_GA) // FUNCTION: SHH360 0x82ccbb50
+
+// FUNCTION: SHH360 0x831aee58 static ??__Eseq_BloodBoss_Quad_CeilingGrab_Dive_inst@seq_BloodBoss_Quad_CeilingGrab_Dive_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831aeed0 static ??__Eseq_BloodBoss_Quad_CeilingGrab_DiveFail_inst@seq_BloodBoss_Quad_CeilingGrab_DiveFail_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831aef48 static ??__Eseq_BloodBoss_Quad_CeilingGrab_GA_inst@seq_BloodBoss_Quad_CeilingGrab_GA_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831aefc0 static ??__Eseq_BloodBoss_Quad_Struggle_GA_inst@seq_BloodBoss_Quad_Struggle_GA_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831af038 static ??__Eseq_BloodBoss_Quad_ReverseStruggle_GA_inst@seq_BloodBoss_Quad_ReverseStruggle_GA_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831af0b0 static ??__Eseq_BloodBoss_Quad_StruggleFail_GA_inst@seq_BloodBoss_Quad_StruggleFail_GA_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831af128 static ??__Eseq_BloodBoss_Quad_StruggleSucceed_GA_inst@seq_BloodBoss_Quad_StruggleSucceed_GA_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832ecd00 static ??__Fseq_BloodBoss_Quad_CeilingGrab_Dive_inst@seq_BloodBoss_Quad_CeilingGrab_Dive_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832ecd58 static ??__Fseq_BloodBoss_Quad_CeilingGrab_DiveFail_inst@seq_BloodBoss_Quad_CeilingGrab_DiveFail_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832ecdb0 static ??__Fseq_BloodBoss_Quad_CeilingGrab_GA_inst@seq_BloodBoss_Quad_CeilingGrab_GA_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832ece08 static ??__Fseq_BloodBoss_Quad_Struggle_GA_inst@seq_BloodBoss_Quad_Struggle_GA_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832ece60 static ??__Fseq_BloodBoss_Quad_ReverseStruggle_GA_inst@seq_BloodBoss_Quad_ReverseStruggle_GA_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832eceb8 static ??__Fseq_BloodBoss_Quad_StruggleFail_GA_inst@seq_BloodBoss_Quad_StruggleFail_GA_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832ecf10 static ??__Fseq_BloodBoss_Quad_StruggleSucceed_GA_inst@seq_BloodBoss_Quad_StruggleSucceed_GA_namespace@@YAXXZ

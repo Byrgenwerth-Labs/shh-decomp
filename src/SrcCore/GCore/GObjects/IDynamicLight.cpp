@@ -400,3 +400,11 @@ template IInstance* TScriptDefTemplate<IProjectorLight>::CreateDefaultInstance()
 // FUNCTION: SHH360 0x8237bd60 ?GetRTTI@IDynamicLight@@SA?AUTTypeInfoPrim@@XZ
 // FUNCTION: SHH360 0x8237bd98 ?GetRTTI@IOmniLight@@SA?AUTTypeInfoPrim@@XZ
 // FUNCTION: SHH360 0x8237bdd0 ?GetRTTI@IProjectorLight@@SA?AUTTypeInfoPrim@@XZ
+
+// FUNCTION: SHH360 0x8237b468 ?SetRange@TRndPixelLight@@QAAXM@Z
+// FUNCTION: SHH360 0x8318d938 static ??__E__s_IDynamicLightScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x8318d9a8 static ??__E__s_IOmniLightScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x8318da18 static ??__E__s_IProjectorLightScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832de040 static ??__F__s_IDynamicLightScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832de050 static ??__F__s_IOmniLightScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832de060 static ??__F__s_IProjectorLightScriptDef@@YAXXZ

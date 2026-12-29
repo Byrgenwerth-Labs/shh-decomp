@@ -239,3 +239,6 @@ template TPuzzleDigitLockStateMachineMessageRequestID* rtti_cast<TPuzzleDigitLoc
 // FUNCTION: SHH360 0x82b65a90 ??$UninitializedCopyOpt@PAU?$IInstancePtr@UIInvestigationPuzzle_DigitLock@@@@PAU1@@detail@opt@@YAXPAU?$IInstancePtr@UIInvestigationPuzzle_DigitLock@@@@00U?$IsPODTag@$0A@@01@@Z
 // FUNCTION: SHH360 0x82b65ac0 ??$MoveOpt@PAU?$IInstancePtr@UIInvestigationPuzzle_DigitLock@@@@PAU1@@detail@opt@@YAXPAU?$IInstancePtr@UIInvestigationPuzzle_DigitLock@@@@00U?$IsPODTag@$0A@@01@@Z
 // FUNCTION: SHH360 0x82b65dd0 ??$UninitializedCopy@PAU?$IInstancePtr@UIInvestigationPuzzle_DigitLock@@@@PAU1@@opt@@YAXPAU?$IInstancePtr@UIInvestigationPuzzle_DigitLock@@@@00@Z
+
+// FUNCTION: SHH360 0x83198290 static ??__E__s_IInvestigationPuzzle_DigitLockScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832e0a48 static ??__F__s_IInvestigationPuzzle_DigitLockScriptDef@@YAXXZ

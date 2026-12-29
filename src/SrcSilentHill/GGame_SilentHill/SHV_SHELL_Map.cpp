@@ -810,3 +810,6 @@ template IMapNotation* rtti_cast<IMapNotation>(TRTTI*);
 // FUNCTION: SHH360 0x82acb838 ??$Move@PAPAUIMapNotation@@PAPAU1@@opt@@YAXPAPAUIMapNotation@@00@Z
 // FUNCTION: SHH360 0x82accaf0 ?GetRTTIName@TUIMapScript@_UI@@SAPBDXZ
 // FUNCTION: SHH360 0x82accb10 ?GetRTTI@TUIMapScript@_UI@@SA?AUTTypeInfoPrim@@XZ
+
+// FUNCTION: SHH360 0x82acafc8 ?IsActive@TUIMapScript@_UI@@QBA_NXZ
+// FUNCTION: SHH360 0x82acafd0 ?IsZoomedIn@TUIMapScript@_UI@@IBA_NXZ

@@ -113,3 +113,12 @@ SCRIPT_SEQUENCE_EVENTS(seq_CINE_Doctor_Grieving_Dismissal) // FUNCTION: SHH 0x10
 SCRIPT_SEQUENCE_TICK(seq_CINE_Doctor_Grieving_Dismissal, char_script_Doctor) // FUNCTION: SHH 0x10908030 // FUNCTION: SHH360 0x82c96fe0
 
 SCRIPT_SEQUENCE_INSTANCE(seq_CINE_Doctor_Grieving_Dismissal) // FUNCTION: SHH360 0x82c976b0
+
+// FUNCTION: SHH360 0x831a6cc8 static ??__Eseq_CINE_Doctor_SelfMutilate_inst@seq_CINE_Doctor_SelfMutilate_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831a6d40 static ??__Eseq_CINE_Doctor_Grieving_01_inst@seq_CINE_Doctor_Grieving_01_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831a6db8 static ??__Eseq_CINE_Doctor_Grieving_02_inst@seq_CINE_Doctor_Grieving_02_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831a6e30 static ??__Eseq_CINE_Doctor_Grieving_Dismissal_inst@seq_CINE_Doctor_Grieving_Dismissal_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832e6f48 static ??__Fseq_CINE_Doctor_SelfMutilate_inst@seq_CINE_Doctor_SelfMutilate_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832e6fa0 static ??__Fseq_CINE_Doctor_Grieving_01_inst@seq_CINE_Doctor_Grieving_01_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832e6ff8 static ??__Fseq_CINE_Doctor_Grieving_02_inst@seq_CINE_Doctor_Grieving_02_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832e7050 static ??__Fseq_CINE_Doctor_Grieving_Dismissal_inst@seq_CINE_Doctor_Grieving_Dismissal_namespace@@YAXXZ

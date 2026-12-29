@@ -173,3 +173,18 @@ SCRIPT_SEQUENCE_TICK(seq_Elle_Scared_Look, char_script_Elle) // FUNCTION: SHH 0x
 
 
 SCRIPT_SEQUENCE_INSTANCE(seq_Elle_Scared_Look) // FUNCTION: SHH360 0x82c9f140
+
+// FUNCTION: SHH360 0x831a8108 static ??__Eseq_Elle_Help_inst@seq_Elle_Help_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831a8180 static ??__Eseq_Elle_Point_inst@seq_Elle_Point_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831a81f8 static ??__Eseq_Elle_Look_Around_inst@seq_Elle_Look_Around_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831a8270 static ??__Eseq_Elle_Scared_Fidget1_inst@seq_Elle_Scared_Fidget1_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831a82e8 static ??__Eseq_Elle_Scared_Fidget2_inst@seq_Elle_Scared_Fidget2_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831a8360 static ??__Eseq_Elle_Scared_Idle_inst@seq_Elle_Scared_Idle_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831a83d8 static ??__Eseq_Elle_Scared_Look_inst@seq_Elle_Scared_Look_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832e7dd8 static ??__Fseq_Elle_Help_inst@seq_Elle_Help_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832e7e30 static ??__Fseq_Elle_Point_inst@seq_Elle_Point_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832e7e88 static ??__Fseq_Elle_Look_Around_inst@seq_Elle_Look_Around_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832e7ee0 static ??__Fseq_Elle_Scared_Fidget1_inst@seq_Elle_Scared_Fidget1_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832e7f38 static ??__Fseq_Elle_Scared_Fidget2_inst@seq_Elle_Scared_Fidget2_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832e7f90 static ??__Fseq_Elle_Scared_Idle_inst@seq_Elle_Scared_Idle_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832e7fe8 static ??__Fseq_Elle_Scared_Look_inst@seq_Elle_Scared_Look_namespace@@YAXXZ

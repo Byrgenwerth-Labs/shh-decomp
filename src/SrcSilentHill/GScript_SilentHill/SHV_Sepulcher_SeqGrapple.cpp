@@ -144,3 +144,14 @@ SCRIPT_SEQUENCE_TICK(seq_GR_Sepul_GrappleRelease, char_script_Sepulcher) // FUNC
 
 SCRIPT_SEQUENCE_INSTANCE(seq_GR_Sepul_GrappleRelease) // FUNCTION: SHH360 0x82d9fb18
 // FUNCTION: SHH360 0x82d9ec58 ?SetCheckCollision@TAnimatedCameraPotentialPath@@QAAX_N@Z
+
+// FUNCTION: SHH360 0x831c9078 static ??__Eseq_Sepul_Grapple_Attempt_inst@seq_Sepul_Grapple_Attempt_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831c90f0 static ??__Eseq_GR_Sepul_GrappleLift_inst@seq_GR_Sepul_GrappleLift_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831c9168 static ??__Eseq_GR_Sepul_GrappleStruggleLoop_inst@seq_GR_Sepul_GrappleStruggleLoop_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831c91e0 static ??__Eseq_GR_Sepul_GrappleFinisher_inst@seq_GR_Sepul_GrappleFinisher_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831c9258 static ??__Eseq_GR_Sepul_GrappleRelease_inst@seq_GR_Sepul_GrappleRelease_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832ffe30 static ??__Fseq_Sepul_Grapple_Attempt_inst@seq_Sepul_Grapple_Attempt_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832ffe88 static ??__Fseq_GR_Sepul_GrappleLift_inst@seq_GR_Sepul_GrappleLift_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832ffee0 static ??__Fseq_GR_Sepul_GrappleStruggleLoop_inst@seq_GR_Sepul_GrappleStruggleLoop_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832fff38 static ??__Fseq_GR_Sepul_GrappleFinisher_inst@seq_GR_Sepul_GrappleFinisher_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832fff90 static ??__Fseq_GR_Sepul_GrappleRelease_inst@seq_GR_Sepul_GrappleRelease_namespace@@YAXXZ

@@ -2241,3 +2241,10 @@ template void TXMLDataLoader::XML_SerializeBinaryOnlyIfNeeded<TDialogueTreeData>
 // FUNCTION: SHH360 0x82a96298 ??$Serialize@UTDialogueTreeData@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTDialogueTreeData@@AAUTArchive@@@Z
 // FUNCTION: SHH360 0x82a962a0 ??$Deserialize@UTDialogueTreeData@@@TXMLPropertyTextStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTDialogueTreeData@@PBUTXMLPropNodeLink@@@Z
 // FUNCTION: SHH360 0x82a879a8 static ValidateName
+
+// FUNCTION: SHH360 0x831966d8 static ??__E__s_IDialogueTreeScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x83196748 static ??__E__s_IDialogueTreePointScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x831967b8 static ??__E__s_IDialogueTreeManagerScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832e04a0 static ??__F__s_IDialogueTreeScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832e04b0 static ??__F__s_IDialogueTreePointScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832e04c0 static ??__F__s_IDialogueTreeManagerScriptDef@@YAXXZ

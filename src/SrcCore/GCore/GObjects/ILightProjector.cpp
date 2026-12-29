@@ -309,3 +309,6 @@ template IInstance* TScriptDefTemplate<ILightProjector>::CreateDefaultInstance()
 // FUNCTION: SHH360 0x824ec268 ?GetRTTIName@ILightProjector@@SAPBDXZ
 // FUNCTION: SHH360 0x824ec3a0 ?GetRTTI@ILightProjector@@SA?AUTTypeInfoPrim@@XZ
 // FUNCTION: SHH360 0x824ec218 ?SlayEd_Init@ILightProjector@@QAAXXZ
+
+// FUNCTION: SHH360 0x831903a8 static ??__E__s_ILightProjectorScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832de9e0 static ??__F__s_ILightProjectorScriptDef@@YAXXZ

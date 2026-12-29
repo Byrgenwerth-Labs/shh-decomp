@@ -941,3 +941,6 @@ inline TActiveProfilerGuard::~TActiveProfilerGuard() { m_pCharacter->m_profile->
 // FUNCTION: SHH360 0x825735c0 ?GetProspect@TTargetFinder@@QBAPBUTGTargetProspect@@IH@Z
 // FUNCTION: SHH360 0x825739e8 ??$UninitializedCopy@PAUTFadeSequence@ICharacter@@PAU12@@opt@@YAXPAUTFadeSequence@ICharacter@@00@Z
 // FUNCTION: SHH360 0x82573a38 ??$Move@PAUTFadeSequence@ICharacter@@PAU12@@opt@@YAXPAUTFadeSequence@ICharacter@@00@Z
+
+// FUNCTION: SHH360 0x832dec80 static ??__FidHead@?HH@??Render_Debug@ICharacter@@UAAXABUTDebugDrawOptions@@@Z@YAXXZ
+// FUNCTION: SHH360 0x832dec90 static ??__FidBlendPivot@?BH@??Render_Debug@ICharacter@@UAAXABUTDebugDrawOptions@@@Z@YAXXZ

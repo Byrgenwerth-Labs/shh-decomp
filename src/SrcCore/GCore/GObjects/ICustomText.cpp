@@ -1507,3 +1507,10 @@ template void opt::detail::MoveOpt<TCustomText*, TCustomText*>(TCustomText*, TCu
 // FUNCTION: SHH360 0x82373048 ?SlayEd_QueryDrawInfo@ICustomTextPoint@@QAAXAAU?$TArray@PAUTInstRenderData@@@@@Z
 // FUNCTION: SHH360 0x82373258 ?SlayEd_QueryDrawInfo@ICustomTextManager@@QAAXAAU?$TArray@PAUTInstRenderData@@@@@Z
 // FUNCTION: SHH360 0x8236d558 ?SetPosition@TRndImmStreamAPI@@QAAXABUTVector@@@Z
+
+// FUNCTION: SHH360 0x8318d7e8 static ??__E__s_ICustomTextManagerScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x8318d858 static ??__E__s_ICustomTextPointScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x8318d8c8 static ??__Eg_FontNameMessages@@YAXXZ
+// FUNCTION: SHH360 0x832de010 static ??__F__s_ICustomTextManagerScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832de020 static ??__F__s_ICustomTextPointScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832de030 static ??__Fg_FontNameMessages@@YAXXZ

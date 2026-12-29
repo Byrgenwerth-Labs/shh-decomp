@@ -5745,3 +5745,8 @@ template void TScriptState_hurt_nav<char_script_Human>::ExecuteNavigation(float)
 // FUNCTION: SHH360 0x82de4760 ??0?$TScriptState_death@Uchar_script_Human@@@@QAA@PAUchar_script_Human@@@Z
 // FUNCTION: SHH360 0x82de4860 ??1?$TScriptState_death@Uchar_script_Human@@@@UAA@XZ
 // FUNCTION: SHH360 0x82de4990 ?GetRTTI@?$TScriptStateImpl@Uchar_script_Human@@@scripting@@SA?AUTTypeInfoPrim@@XZ
+
+// FUNCTION: SHH360 0x831cda40 static ??__Etmp_cs_Human_@@YAXXZ
+// FUNCTION: SHH360 0x833033b8 static ??__FclassInfo@?1??SetupClassInfo@char_script_Human@@UAAXXZ@YAXXZ
+// FUNCTION: SHH360 0x833033c8 static ??__FboneID@?4??Melee_UpdateAimBlend@char_script_Human@@QAAXXZ@YAXXZ
+// FUNCTION: SHH360 0x833033d8 static ??__FboneID@?CM@??Ranged_UpdateAimBlend@char_script_Human@@QAAXXZ@YAXXZ

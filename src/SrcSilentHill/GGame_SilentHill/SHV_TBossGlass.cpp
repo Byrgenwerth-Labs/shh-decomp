@@ -153,3 +153,6 @@ void TBossGlass::SetHitTarget(bool hit) // FUNCTION: SHH 0x10e4b130 // FUNCTION:
 
 // FUNCTION: SHH360 0x82b40f58 ??1?$TScriptDefTemplate@UTBossGlass@@@@UAA@XZ
 // FUNCTION: SHH360 0x82b41120 ??0?$TScriptDefTemplate@UTBossGlass@@@@QAA@PBD0IH@Z
+
+// FUNCTION: SHH360 0x83197fc0 static ??__E__s_TBossGlassScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832e09b8 static ??__F__s_TBossGlassScriptDef@@YAXXZ

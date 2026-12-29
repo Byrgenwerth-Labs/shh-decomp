@@ -331,3 +331,54 @@ SCRIPT_SEQUENCE_EVENTS(seq_Smog_Blister_Layer_Death_4) // FUNCTION: SHH 0x109e3c
 SCRIPT_SEQUENCE_TICK(seq_Smog_Blister_Layer_Death_4, char_script_Smog) // FUNCTION: SHH 0x109e3e30 // FUNCTION: SHH360 0x82d36a60
 
 SCRIPT_SEQUENCE_INSTANCE(seq_Smog_Blister_Layer_Death_4) // FUNCTION: SHH360 0x82d39348
+
+// FUNCTION: SHH360 0x831bca30 static ??__Eseq_Smog_Idle_Base1_inst@seq_Smog_Idle_Base1_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831bcaa8 static ??__Eseq_Smog_Idle_Base2_inst@seq_Smog_Idle_Base2_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831bcb20 static ??__Eseq_Smog_Idle_Base3_inst@seq_Smog_Idle_Base3_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831bcb98 static ??__Eseq_Smog_Idle_LeanL1_inst@seq_Smog_Idle_LeanL1_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831bcc10 static ??__Eseq_Smog_Idle_LeanL2_inst@seq_Smog_Idle_LeanL2_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831bcc88 static ??__Eseq_Smog_Idle_LeanL3_inst@seq_Smog_Idle_LeanL3_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831bcd00 static ??__Eseq_Smog_Idle_LeanL4_inst@seq_Smog_Idle_LeanL4_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831bcd78 static ??__Eseq_Smog_Idle_LeanR1_inst@seq_Smog_Idle_LeanR1_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831bcdf0 static ??__Eseq_Smog_Idle_LeanR2_inst@seq_Smog_Idle_LeanR2_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831bce68 static ??__Eseq_Smog_Idle_LeanR3_inst@seq_Smog_Idle_LeanR3_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831bcee0 static ??__Eseq_Smog_Idle_LeanR4_inst@seq_Smog_Idle_LeanR4_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831bcf58 static ??__Eseq_Smog_WalkF1_inst@seq_Smog_WalkF1_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831bcfd0 static ??__Eseq_Smog_WalkF2_inst@seq_Smog_WalkF2_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831bd048 static ??__Eseq_Smog_WalkF3_inst@seq_Smog_WalkF3_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831bd0c0 static ??__Eseq_Smog_WalkF4_inst@seq_Smog_WalkF4_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831bd138 static ??__Eseq_Smog_WalkF5_inst@seq_Smog_WalkF5_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831bd1b0 static ??__Eseq_Smog_WalkF6_inst@seq_Smog_WalkF6_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831bd228 static ??__Eseq_Smog_TurnL_inst@seq_Smog_TurnL_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831bd2a0 static ??__Eseq_Smog_TurnR_inst@seq_Smog_TurnR_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831bd318 static ??__Eseq_Smog_Blister_Layer_inst@seq_Smog_Blister_Layer_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831bd390 static ??__Eseq_Smog_Blister_Layer_Reaction_inst@seq_Smog_Blister_Layer_Reaction_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831bd408 static ??__Eseq_Smog_Blister_Layer_Death_inst@seq_Smog_Blister_Layer_Death_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831bd480 static ??__Eseq_Smog_Blister_Layer_Death_2_inst@seq_Smog_Blister_Layer_Death_2_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831bd4f8 static ??__Eseq_Smog_Blister_Layer_Death_3_inst@seq_Smog_Blister_Layer_Death_3_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831bd570 static ??__Eseq_Smog_Blister_Layer_Death_4_inst@seq_Smog_Blister_Layer_Death_4_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832f6d80 static ??__Fseq_Smog_Idle_Base1_inst@seq_Smog_Idle_Base1_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832f6dd8 static ??__Fseq_Smog_Idle_Base2_inst@seq_Smog_Idle_Base2_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832f6e30 static ??__Fseq_Smog_Idle_Base3_inst@seq_Smog_Idle_Base3_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832f6e88 static ??__Fseq_Smog_Idle_LeanL1_inst@seq_Smog_Idle_LeanL1_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832f6ee0 static ??__Fseq_Smog_Idle_LeanL2_inst@seq_Smog_Idle_LeanL2_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832f6f38 static ??__Fseq_Smog_Idle_LeanL3_inst@seq_Smog_Idle_LeanL3_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832f6f90 static ??__Fseq_Smog_Idle_LeanL4_inst@seq_Smog_Idle_LeanL4_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832f6fe8 static ??__Fseq_Smog_Idle_LeanR1_inst@seq_Smog_Idle_LeanR1_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832f7040 static ??__Fseq_Smog_Idle_LeanR2_inst@seq_Smog_Idle_LeanR2_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832f7098 static ??__Fseq_Smog_Idle_LeanR3_inst@seq_Smog_Idle_LeanR3_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832f70f0 static ??__Fseq_Smog_Idle_LeanR4_inst@seq_Smog_Idle_LeanR4_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832f7148 static ??__Fseq_Smog_WalkF1_inst@seq_Smog_WalkF1_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832f71a0 static ??__Fseq_Smog_WalkF2_inst@seq_Smog_WalkF2_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832f71f8 static ??__Fseq_Smog_WalkF3_inst@seq_Smog_WalkF3_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832f7250 static ??__Fseq_Smog_WalkF4_inst@seq_Smog_WalkF4_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832f72a8 static ??__Fseq_Smog_WalkF5_inst@seq_Smog_WalkF5_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832f7300 static ??__Fseq_Smog_WalkF6_inst@seq_Smog_WalkF6_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832f7358 static ??__Fseq_Smog_TurnL_inst@seq_Smog_TurnL_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832f73b0 static ??__Fseq_Smog_TurnR_inst@seq_Smog_TurnR_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832f7408 static ??__Fseq_Smog_Blister_Layer_inst@seq_Smog_Blister_Layer_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832f7460 static ??__Fseq_Smog_Blister_Layer_Reaction_inst@seq_Smog_Blister_Layer_Reaction_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832f74b8 static ??__Fseq_Smog_Blister_Layer_Death_inst@seq_Smog_Blister_Layer_Death_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832f7510 static ??__Fseq_Smog_Blister_Layer_Death_2_inst@seq_Smog_Blister_Layer_Death_2_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832f7568 static ??__Fseq_Smog_Blister_Layer_Death_3_inst@seq_Smog_Blister_Layer_Death_3_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832f75c0 static ??__Fseq_Smog_Blister_Layer_Death_4_inst@seq_Smog_Blister_Layer_Death_4_namespace@@YAXXZ

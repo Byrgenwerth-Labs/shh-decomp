@@ -132,3 +132,5 @@ void TAISensorPartnerIsInCombat::ClearFleeDesire() // FUNCTION: SHH 0x10dff040 /
 
 // FUNCTION: SHH360 0x82b0d9b0 ?Get_PrimaryPartner@TAIBrain@@QBAIXZ
 // FUNCTION: SHH360 0x82b0da00 ??1TAISensorPartnerIsInCombat@@UAA@XZ
+
+// FUNCTION: SHH360 0x832e0728 static ??__Fs_idsIsInCombat@?O@??UpdateSensor@TAISensorPartnerIsInCombat@@UAA_NXZ@YAXXZ

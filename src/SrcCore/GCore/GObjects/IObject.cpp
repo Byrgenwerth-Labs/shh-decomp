@@ -3499,3 +3499,8 @@ template THash<IInstance*>::iterator THash<IInstance*>::FindItem(unsigned int)co
 // FUNCTION: SHH360 0x82409500 ?Hier_GetChildren@IObject@@QAAHAAU?$TArray@U?$IInstancePtr@UIObject@@@@@@@Z
 // FUNCTION: SHH360 0x8240a7c8 ?Add@?$TArray@UTLightEffectInfo@@@@QAAHABUTLightEffectInfo@@@Z
 // FUNCTION: SHH360 0x8240ae08 ??$Prop_AddGrpList_@UTLightEffectInfo@@@TScriptDef@@QAAPAUTProperty@@PBDAAU?$TArray@UTLightEffectInfo@@@@FG0H@Z
+
+// FUNCTION: SHH360 0x823fe378 ?GetCurrentBoundSphere@TRndModel@@QBAXGAAUTBoundSphere@@@Z
+// FUNCTION: SHH360 0x823fe4d8 ?GetLocalBoundBox@TRndModel@@QBAXGAAUTBoundBox@@@Z
+// FUNCTION: SHH360 0x8318f438 static ??__E__s_IObjectScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832de680 static ??__F__s_IObjectScriptDef@@YAXXZ

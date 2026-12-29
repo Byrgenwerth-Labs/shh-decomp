@@ -266,3 +266,6 @@ template IInstance* TScriptDefTemplate<IShellCasingManager>::CreateDefaultInstan
 // FUNCTION: SHH360 0x823351b0 ??0TRigidBodyProps@physics@@QAA@W4PHYSICS_CLASS@@@Z
 // FUNCTION: SHH360 0x82335260 ?GetRTTI@IShellCasingManager@@SA?AUTTypeInfoPrim@@XZ
 // FUNCTION: SHH360 0x82335848 ??_GTResource_Base@@QAAPAXI@Z
+
+// FUNCTION: SHH360 0x8318d4d8 static ??__E__s_IShellCasingManagerScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832ddf80 static ??__F__s_IShellCasingManagerScriptDef@@YAXXZ

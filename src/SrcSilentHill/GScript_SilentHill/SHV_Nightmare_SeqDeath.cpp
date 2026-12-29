@@ -83,3 +83,8 @@ SCRIPT_SEQUENCE_EVENTS(seq_Nightmare_DeathShort) // FUNCTION: SHH 0x10bc7d60 // 
 SCRIPT_SEQUENCE_TICK(seq_Nightmare_DeathShort, char_script_Nightmare) // FUNCTION: SHH 0x10bc7f10 // FUNCTION: SHH360 0x82e89398
 
 SCRIPT_SEQUENCE_INSTANCE(seq_Nightmare_DeathShort) // FUNCTION: SHH360 0x82e89770
+
+// FUNCTION: SHH360 0x831e4078 static ??__Eseq_Nightmare_Death_inst@seq_Nightmare_Death_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831e40f0 static ??__Eseq_Nightmare_DeathShort_inst@seq_Nightmare_DeathShort_namespace@@YAXXZ
+// FUNCTION: SHH360 0x83313a40 static ??__Fseq_Nightmare_Death_inst@seq_Nightmare_Death_namespace@@YAXXZ
+// FUNCTION: SHH360 0x83313a98 static ??__Fseq_Nightmare_DeathShort_inst@seq_Nightmare_DeathShort_namespace@@YAXXZ

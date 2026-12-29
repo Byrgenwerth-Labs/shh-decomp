@@ -410,3 +410,32 @@ SCRIPT_SEQUENCE_TICK(seq_Asph_Idle_Forced, char_script_Asphyxia) // FUNCTION: SH
 
 
 SCRIPT_SEQUENCE_INSTANCE(seq_Asph_Idle_Forced) // FUNCTION: SHH360 0x82dab360
+
+// FUNCTION: SHH360 0x831ca290 static ??__Eseq_Asph_Idle_inst@seq_Asph_Idle_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831ca308 static ??__Eseq_Asph_Hand_Layer_inst@seq_Asph_Hand_Layer_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831ca380 static ??__Eseq_Asph_WalkF_inst@seq_Asph_WalkF_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831ca3f8 static ??__Eseq_Asph_WalkF_Head_inst@seq_Asph_WalkF_Head_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831ca470 static ??__Eseq_Asph_WalkB_inst@seq_Asph_WalkB_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831ca4e8 static ??__Eseq_Asph_WalkB_Head_inst@seq_Asph_WalkB_Head_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831ca560 static ??__Eseq_Asph_WalkF_Forced_inst@seq_Asph_WalkF_Forced_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831ca5d8 static ??__Eseq_Asph_WalkB_Forced_inst@seq_Asph_WalkB_Forced_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831ca650 static ??__Eseq_Asph_TurnL_inst@seq_Asph_TurnL_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831ca6c8 static ??__Eseq_Asph_TurnR_inst@seq_Asph_TurnR_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831ca740 static ??__Eseq_Asph_Taunt_inst@seq_Asph_Taunt_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831ca7b8 static ??__Eseq_Asph_Taunt2_inst@seq_Asph_Taunt2_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831ca830 static ??__Eseq_Asph_Taunt3_inst@seq_Asph_Taunt3_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831ca8a8 static ??__Eseq_Asph_Idle_Forced_inst@seq_Asph_Idle_Forced_namespace@@YAXXZ
+// FUNCTION: SHH360 0x83300b50 static ??__Fseq_Asph_Idle_inst@seq_Asph_Idle_namespace@@YAXXZ
+// FUNCTION: SHH360 0x83300ba8 static ??__Fseq_Asph_Hand_Layer_inst@seq_Asph_Hand_Layer_namespace@@YAXXZ
+// FUNCTION: SHH360 0x83300c00 static ??__Fseq_Asph_WalkF_inst@seq_Asph_WalkF_namespace@@YAXXZ
+// FUNCTION: SHH360 0x83300c58 static ??__Fseq_Asph_WalkF_Head_inst@seq_Asph_WalkF_Head_namespace@@YAXXZ
+// FUNCTION: SHH360 0x83300cb0 static ??__Fseq_Asph_WalkB_inst@seq_Asph_WalkB_namespace@@YAXXZ
+// FUNCTION: SHH360 0x83300d08 static ??__Fseq_Asph_WalkB_Head_inst@seq_Asph_WalkB_Head_namespace@@YAXXZ
+// FUNCTION: SHH360 0x83300d60 static ??__Fseq_Asph_WalkF_Forced_inst@seq_Asph_WalkF_Forced_namespace@@YAXXZ
+// FUNCTION: SHH360 0x83300db8 static ??__Fseq_Asph_WalkB_Forced_inst@seq_Asph_WalkB_Forced_namespace@@YAXXZ
+// FUNCTION: SHH360 0x83300e10 static ??__Fseq_Asph_TurnL_inst@seq_Asph_TurnL_namespace@@YAXXZ
+// FUNCTION: SHH360 0x83300e68 static ??__Fseq_Asph_TurnR_inst@seq_Asph_TurnR_namespace@@YAXXZ
+// FUNCTION: SHH360 0x83300ec0 static ??__Fseq_Asph_Taunt_inst@seq_Asph_Taunt_namespace@@YAXXZ
+// FUNCTION: SHH360 0x83300f18 static ??__Fseq_Asph_Taunt2_inst@seq_Asph_Taunt2_namespace@@YAXXZ
+// FUNCTION: SHH360 0x83300f70 static ??__Fseq_Asph_Taunt3_inst@seq_Asph_Taunt3_namespace@@YAXXZ
+// FUNCTION: SHH360 0x83300fc8 static ??__Fseq_Asph_Idle_Forced_inst@seq_Asph_Idle_Forced_namespace@@YAXXZ

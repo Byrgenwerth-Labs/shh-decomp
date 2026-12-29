@@ -427,3 +427,46 @@ SCRIPT_SEQUENCE_EVENTS(seq_Swarm_OnFront_Getup) // FUNCTION: SHH 0x109d5ab0 // F
 	SCRIPT_SEQUENCE_EVENT(seq_Swarm_OnFront_Getup, char_script_Swarm, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x109d5ba0 // FUNCTION: SHH360 0x82d2c410
 SCRIPT_SEQUENCE_TICK(seq_Swarm_OnFront_Getup, char_script_Swarm) // FUNCTION: SHH 0x109d5bc0 // FUNCTION: SHH360 0x82d2c418
 SCRIPT_SEQUENCE_INSTANCE(seq_Swarm_OnFront_Getup) // FUNCTION: SHH360 0x82d2ea80
+
+// FUNCTION: SHH360 0x831bb638 static ??__Eseq_Swarm_IMS_JumpSixFeet_inst@seq_Swarm_IMS_JumpSixFeet_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831bb6b0 static ??__Eseq_Swarm_IMS_3ftLedge_Vault_inst@seq_Swarm_IMS_3ftLedge_Vault_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831bb728 static ??__Eseq_Swarm_IMS_8fWall_JumpDown_inst@seq_Swarm_IMS_8fWall_JumpDown_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831bb7a0 static ??__Eseq_Swarm_IMS_8fWall_CrawlDown_inst@seq_Swarm_IMS_8fWall_CrawlDown_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831bb818 static ??__Eseq_Swarm_IMS_8fWall_FlyDown_inst@seq_Swarm_IMS_8fWall_FlyDown_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831bb890 static ??__Eseq_Swarm_IMS_8fWall_JumpUp_inst@seq_Swarm_IMS_8fWall_JumpUp_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831bb908 static ??__Eseq_Swarm_IMS_8fWall_FlyUp_inst@seq_Swarm_IMS_8fWall_FlyUp_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831bb980 static ??__Eseq_Swarm_IMS_12fWall_JumpDown_inst@seq_Swarm_IMS_12fWall_JumpDown_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831bb9f8 static ??__Eseq_Swarm_IMS_12fWall_CrawlDown_inst@seq_Swarm_IMS_12fWall_CrawlDown_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831bba70 static ??__Eseq_Swarm_IMS_12fWall_FlyDown_inst@seq_Swarm_IMS_12fWall_FlyDown_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831bbae8 static ??__Eseq_Swarm_IMS_5fWall_Emerge_inst@seq_Swarm_IMS_5fWall_Emerge_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831bbb60 static ??__Eseq_Swarm_IMS_Ceiling_Emerge_inst@seq_Swarm_IMS_Ceiling_Emerge_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831bbbd8 static ??__Eseq_Swarm_IMS_2fFloorLip_Emerge_inst@seq_Swarm_IMS_2fFloorLip_Emerge_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831bbc50 static ??__Eseq_Swarm_IMS_16in8in_Gap_Squeeze_inst@seq_Swarm_IMS_16in8in_Gap_Squeeze_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831bbcc8 static ??__Eseq_Swarm_Incubator_Idle_inst@seq_Swarm_Incubator_Idle_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831bbd40 static ??__Eseq_Swarm_Incubator_Leap_inst@seq_Swarm_Incubator_Leap_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831bbdb8 static ??__Eseq_Swarm_Stunned_OnBack_inst@seq_Swarm_Stunned_OnBack_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831bbe30 static ??__Eseq_Swarm_Stunned_OnBack_Death_inst@seq_Swarm_Stunned_OnBack_Death_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831bbea8 static ??__Eseq_Swarm_OnBack_Getup_inst@seq_Swarm_OnBack_Getup_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831bbf20 static ??__Eseq_Swarm_Stunned_OnFront_inst@seq_Swarm_Stunned_OnFront_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831bbf98 static ??__Eseq_Swarm_OnFront_Getup_inst@seq_Swarm_OnFront_Getup_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832f5f00 static ??__Fseq_Swarm_IMS_JumpSixFeet_inst@seq_Swarm_IMS_JumpSixFeet_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832f5f58 static ??__Fseq_Swarm_IMS_3ftLedge_Vault_inst@seq_Swarm_IMS_3ftLedge_Vault_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832f5fb0 static ??__Fseq_Swarm_IMS_8fWall_JumpDown_inst@seq_Swarm_IMS_8fWall_JumpDown_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832f6008 static ??__Fseq_Swarm_IMS_8fWall_CrawlDown_inst@seq_Swarm_IMS_8fWall_CrawlDown_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832f6060 static ??__Fseq_Swarm_IMS_8fWall_FlyDown_inst@seq_Swarm_IMS_8fWall_FlyDown_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832f60b8 static ??__Fseq_Swarm_IMS_8fWall_JumpUp_inst@seq_Swarm_IMS_8fWall_JumpUp_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832f6110 static ??__Fseq_Swarm_IMS_8fWall_FlyUp_inst@seq_Swarm_IMS_8fWall_FlyUp_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832f6168 static ??__Fseq_Swarm_IMS_12fWall_JumpDown_inst@seq_Swarm_IMS_12fWall_JumpDown_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832f61c0 static ??__Fseq_Swarm_IMS_12fWall_CrawlDown_inst@seq_Swarm_IMS_12fWall_CrawlDown_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832f6218 static ??__Fseq_Swarm_IMS_12fWall_FlyDown_inst@seq_Swarm_IMS_12fWall_FlyDown_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832f6270 static ??__Fseq_Swarm_IMS_5fWall_Emerge_inst@seq_Swarm_IMS_5fWall_Emerge_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832f62c8 static ??__Fseq_Swarm_IMS_Ceiling_Emerge_inst@seq_Swarm_IMS_Ceiling_Emerge_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832f6320 static ??__Fseq_Swarm_IMS_2fFloorLip_Emerge_inst@seq_Swarm_IMS_2fFloorLip_Emerge_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832f6378 static ??__Fseq_Swarm_IMS_16in8in_Gap_Squeeze_inst@seq_Swarm_IMS_16in8in_Gap_Squeeze_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832f63d0 static ??__Fseq_Swarm_Incubator_Idle_inst@seq_Swarm_Incubator_Idle_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832f6428 static ??__Fseq_Swarm_Incubator_Leap_inst@seq_Swarm_Incubator_Leap_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832f6480 static ??__Fseq_Swarm_Stunned_OnBack_inst@seq_Swarm_Stunned_OnBack_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832f64d8 static ??__Fseq_Swarm_Stunned_OnBack_Death_inst@seq_Swarm_Stunned_OnBack_Death_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832f6530 static ??__Fseq_Swarm_OnBack_Getup_inst@seq_Swarm_OnBack_Getup_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832f6588 static ??__Fseq_Swarm_Stunned_OnFront_inst@seq_Swarm_Stunned_OnFront_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832f65e0 static ??__Fseq_Swarm_OnFront_Getup_inst@seq_Swarm_OnFront_Getup_namespace@@YAXXZ

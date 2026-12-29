@@ -122,3 +122,10 @@ void IFlashlightControl::HandleAction(IFlashlightControl::E_ACTION eAction) // F
 // FUNCTION: SHH360 0x82b270b0 ?GetRTTIName@IFlashlightControl@@SAPBDXZ
 // FUNCTION: SHH360 0x82b271d8 ??0?$TScriptDefTemplate@UIFlashlightControl@@@@QAA@PBD0IH@Z
 // FUNCTION: SHH360 0x82b27458 ?GetRTTI@IFlashlightControl@@SA?AUTTypeInfoPrim@@XZ
+
+// FUNCTION: SHH360 0x831976c8 static ??__E__s_IFlashlightControlScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832e07f8 static ??__Fs_turnOff@?1??HandleAction@IFlashlightControl@@AAAXW4E_ACTION@1@@Z@YAXXZ
+// FUNCTION: SHH360 0x832e0808 static ??__Fs_turnOn@?1??HandleAction@IFlashlightControl@@AAAXW4E_ACTION@1@@Z@YAXXZ
+// FUNCTION: SHH360 0x832e0818 static ??__Fs_restore@?1??HandleAction@IFlashlightControl@@AAAXW4E_ACTION@1@@Z@YAXXZ
+// FUNCTION: SHH360 0x832e0828 static ??__Fs_block@?1??HandleAction@IFlashlightControl@@AAAXW4E_ACTION@1@@Z@YAXXZ
+// FUNCTION: SHH360 0x832e0838 static ??__F__s_IFlashlightControlScriptDef@@YAXXZ

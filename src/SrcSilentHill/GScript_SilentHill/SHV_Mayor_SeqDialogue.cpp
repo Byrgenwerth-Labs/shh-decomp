@@ -198,3 +198,44 @@ SCRIPT_SEQUENCE(seq_MYR_B_M_PointDismiss, char_script_Mayor, "MYR_B_M_PointDismi
 SCRIPT_SEQUENCE(seq_MYR_B_M_ShrugVar, char_script_Mayor, "MYR_B_M_ShrugVar", sq_idx_MYR_B_M_ShrugVar) SCRIPT_SEQUENCE_INIT(seq_MYR_B_M_ShrugVar) m_defaultCategory.Set(_sqcat_fullycommitted); m_ScriptBinds.Add(TString("levelM05")); m_animName = "MYR_Reg_Medm_Shrg2"; m_speed = 1.0f; SCRIPT_SEQUENCE_EVENTS(seq_MYR_B_M_ShrugVar) SCRIPT_SEQUENCE_EVENT(seq_MYR_B_M_ShrugVar, char_script_Mayor, TDummyCondition condition, ) SCRIPT_SEQUENCE_EVENT(seq_MYR_B_M_ShrugVar, char_script_Mayor, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Inventory_EquipID(c.Weapon_GetID("M05_WineBottle"), true, 0, false);) SCRIPT_SEQUENCE_EVENT(seq_MYR_B_M_ShrugVar, char_script_Mayor, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.Blend(sq_idx_Mayor_Drunk_Dialogue_Idle, 0, 10, false);) SCRIPT_SEQUENCE_TICK(seq_MYR_B_M_ShrugVar, char_script_Mayor) SCRIPT_SEQUENCE_INSTANCE(seq_MYR_B_M_ShrugVar) short sq_idx_MYR_B_M_Shrug; // FUNCTION: SHH 0x10926cf0 // FUNCTION: SHH 0x10926d40 // FUNCTION: SHH 0x10926dd0 // FUNCTION: SHH 0x10926e50 // FUNCTION: SHH 0x10926e70 // FUNCTION: SHH 0x10926eb0 // FUNCTION: SHH 0x10926ee0 // FUNCTION: SHH360 0x82caecf0 // FUNCTION: SHH360 0x82caf6c8 // FUNCTION: SHH360 0x82cadf88 // FUNCTION: SHH360 0x82cad338 // FUNCTION: SHH360 0x82cad340 // FUNCTION: SHH360 0x82cad390 // FUNCTION: SHH360 0x82cad3b0 // FUNCTION: SHH360 0x82caed58
 SCRIPT_SEQUENCE(seq_MYR_B_M_Shrug, char_script_Mayor, "MYR_B_M_Shrug", sq_idx_MYR_B_M_Shrug) SCRIPT_SEQUENCE_INIT(seq_MYR_B_M_Shrug) m_defaultCategory.Set(_sqcat_fullycommitted); m_ScriptBinds.Add(TString("levelM05")); m_animName = "MYR_Reg_Medm_Shrg"; m_speed = 1.0f; SCRIPT_SEQUENCE_EVENTS(seq_MYR_B_M_Shrug) SCRIPT_SEQUENCE_EVENT(seq_MYR_B_M_Shrug, char_script_Mayor, TDummyCondition condition, ) SCRIPT_SEQUENCE_EVENT(seq_MYR_B_M_Shrug, char_script_Mayor, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Inventory_EquipID(c.Weapon_GetID("M05_WineBottle"), true, 0, false);) SCRIPT_SEQUENCE_EVENT(seq_MYR_B_M_Shrug, char_script_Mayor, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.Blend(sq_idx_Mayor_Drunk_Dialogue_Idle, 0, 10, false);) SCRIPT_SEQUENCE_TICK(seq_MYR_B_M_Shrug, char_script_Mayor) SCRIPT_SEQUENCE_INSTANCE(seq_MYR_B_M_Shrug) short sq_idx_MYR_B_M_ShrugWaveDismiss; // FUNCTION: SHH 0x10926f10 // FUNCTION: SHH 0x10926f60 // FUNCTION: SHH 0x10926ff0 // FUNCTION: SHH 0x10927070 // FUNCTION: SHH 0x10927090 // FUNCTION: SHH 0x109270d0 // FUNCTION: SHH 0x10927100 // FUNCTION: SHH360 0x82caeda8 // FUNCTION: SHH360 0x82caf738 // FUNCTION: SHH360 0x82cae010 // FUNCTION: SHH360 0x82cad3b8 // FUNCTION: SHH360 0x82cad3c0 // FUNCTION: SHH360 0x82cad410 // FUNCTION: SHH360 0x82cad430 // FUNCTION: SHH360 0x82caee10
 SCRIPT_SEQUENCE(seq_MYR_B_M_ShrugWaveDismiss, char_script_Mayor, "MYR_B_M_ShrugWaveDismiss", sq_idx_MYR_B_M_ShrugWaveDismiss) SCRIPT_SEQUENCE_INIT(seq_MYR_B_M_ShrugWaveDismiss) m_defaultCategory.Set(_sqcat_fullycommitted); m_ScriptBinds.Add(TString("levelM05")); m_animName = "MYR_Reg_Medm_ShrgWaveDismiss"; m_speed = 1.0f; SCRIPT_SEQUENCE_EVENTS(seq_MYR_B_M_ShrugWaveDismiss) SCRIPT_SEQUENCE_EVENT(seq_MYR_B_M_ShrugWaveDismiss, char_script_Mayor, TDummyCondition condition, ) SCRIPT_SEQUENCE_EVENT(seq_MYR_B_M_ShrugWaveDismiss, char_script_Mayor, TAnimEventCondition condition(TAnimEventCondition::Enter), c.Inventory_EquipID(c.Weapon_GetID("M05_WineBottle"), true, 0, false);) SCRIPT_SEQUENCE_EVENT(seq_MYR_B_M_ShrugWaveDismiss, char_script_Mayor, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.Blend(sq_idx_Mayor_Drunk_Dialogue_Idle, 0, 10, false);) SCRIPT_SEQUENCE_TICK(seq_MYR_B_M_ShrugWaveDismiss, char_script_Mayor) SCRIPT_SEQUENCE_INSTANCE(seq_MYR_B_M_ShrugWaveDismiss) // FUNCTION: SHH 0x10927130 // FUNCTION: SHH 0x10927180 // FUNCTION: SHH 0x10927210 // FUNCTION: SHH 0x10927290 // FUNCTION: SHH 0x109272b0 // FUNCTION: SHH 0x109272f0 // FUNCTION: SHH 0x10927320 // FUNCTION: SHH360 0x82caee60 // FUNCTION: SHH360 0x82caf7a8 // FUNCTION: SHH360 0x82cae098 // FUNCTION: SHH360 0x82cad438 // FUNCTION: SHH360 0x82cad440 // FUNCTION: SHH360 0x82cad490 // FUNCTION: SHH360 0x82cad4b0 // FUNCTION: SHH360 0x82caeec8
+
+// FUNCTION: SHH360 0x831aae68 static ??__Eseq_Mayor_Drunk_Idle1_inst@seq_Mayor_Drunk_Idle1_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831aaee0 static ??__Eseq_Mayor_Drunk_Idle2_inst@seq_Mayor_Drunk_Idle2_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831aaf58 static ??__Eseq_Mayor_Drunk_Idle3_inst@seq_Mayor_Drunk_Idle3_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831aafd0 static ??__Eseq_Mayor_Drunk_Idle4_inst@seq_Mayor_Drunk_Idle4_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831ab048 static ??__Eseq_Mayor_Turn_180_inst@seq_Mayor_Turn_180_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831ab0c0 static ??__Eseq_Mayor_Drunk_Dialogue_Idle_inst@seq_Mayor_Drunk_Dialogue_Idle_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831ab138 static ??__Eseq_MYR_C_M_LookR_inst@seq_MYR_C_M_LookR_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831ab1b0 static ??__Eseq_MYR_C_S_HeadBobble_inst@seq_MYR_C_S_HeadBobble_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831ab228 static ??__Eseq_MYR_B_L_LeftHandSwingUp_inst@seq_MYR_B_L_LeftHandSwingUp_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831ab2a0 static ??__Eseq_MYR_B_L_Shrug_inst@seq_MYR_B_L_Shrug_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831ab318 static ??__Eseq_MYR_B_M_HeadNod_inst@seq_MYR_B_M_HeadNod_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831ab390 static ??__Eseq_MYR_B_M_LeanF_HeadBobble_inst@seq_MYR_B_M_LeanF_HeadBobble_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831ab408 static ??__Eseq_MYR_B_M_LookL_inst@seq_MYR_B_M_LookL_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831ab480 static ??__Eseq_MYR_B_M_LookR_inst@seq_MYR_B_M_LookR_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831ab4f8 static ??__Eseq_MYR_B_M_LookR_HeadBobble_inst@seq_MYR_B_M_LookR_HeadBobble_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831ab570 static ??__Eseq_MYR_B_M_LeanF_HeadBobbleVar_inst@seq_MYR_B_M_LeanF_HeadBobbleVar_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831ab5e8 static ??__Eseq_MYR_B_M_PointDismiss_inst@seq_MYR_B_M_PointDismiss_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831ab660 static ??__Eseq_MYR_B_M_ShrugVar_inst@seq_MYR_B_M_ShrugVar_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831ab6d8 static ??__Eseq_MYR_B_M_Shrug_inst@seq_MYR_B_M_Shrug_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831ab750 static ??__Eseq_MYR_B_M_ShrugWaveDismiss_inst@seq_MYR_B_M_ShrugWaveDismiss_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832e9eb0 static ??__Fseq_Mayor_Drunk_Idle1_inst@seq_Mayor_Drunk_Idle1_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832e9f08 static ??__Fseq_Mayor_Drunk_Idle2_inst@seq_Mayor_Drunk_Idle2_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832e9f60 static ??__Fseq_Mayor_Drunk_Idle3_inst@seq_Mayor_Drunk_Idle3_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832e9fb8 static ??__Fseq_Mayor_Drunk_Idle4_inst@seq_Mayor_Drunk_Idle4_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832ea010 static ??__Fseq_Mayor_Turn_180_inst@seq_Mayor_Turn_180_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832ea068 static ??__Fseq_Mayor_Drunk_Dialogue_Idle_inst@seq_Mayor_Drunk_Dialogue_Idle_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832ea0c0 static ??__Fseq_MYR_C_M_LookR_inst@seq_MYR_C_M_LookR_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832ea118 static ??__Fseq_MYR_C_S_HeadBobble_inst@seq_MYR_C_S_HeadBobble_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832ea170 static ??__Fseq_MYR_B_L_LeftHandSwingUp_inst@seq_MYR_B_L_LeftHandSwingUp_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832ea1c8 static ??__Fseq_MYR_B_L_Shrug_inst@seq_MYR_B_L_Shrug_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832ea220 static ??__Fseq_MYR_B_M_HeadNod_inst@seq_MYR_B_M_HeadNod_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832ea278 static ??__Fseq_MYR_B_M_LeanF_HeadBobble_inst@seq_MYR_B_M_LeanF_HeadBobble_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832ea2d0 static ??__Fseq_MYR_B_M_LookL_inst@seq_MYR_B_M_LookL_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832ea328 static ??__Fseq_MYR_B_M_LookR_inst@seq_MYR_B_M_LookR_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832ea380 static ??__Fseq_MYR_B_M_LookR_HeadBobble_inst@seq_MYR_B_M_LookR_HeadBobble_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832ea3d8 static ??__Fseq_MYR_B_M_LeanF_HeadBobbleVar_inst@seq_MYR_B_M_LeanF_HeadBobbleVar_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832ea430 static ??__Fseq_MYR_B_M_PointDismiss_inst@seq_MYR_B_M_PointDismiss_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832ea488 static ??__Fseq_MYR_B_M_ShrugVar_inst@seq_MYR_B_M_ShrugVar_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832ea4e0 static ??__Fseq_MYR_B_M_Shrug_inst@seq_MYR_B_M_Shrug_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832ea538 static ??__Fseq_MYR_B_M_ShrugWaveDismiss_inst@seq_MYR_B_M_ShrugWaveDismiss_namespace@@YAXXZ

@@ -714,3 +714,6 @@ template TControllerInterface<unsigned int, TSequenceControllerItem>::~TControll
 // FUNCTION: SHH360 0x82515f60 ??4?$IInstancePtr@UIPickup@@@@QAAAAU0@PAUIPickup@@@Z
 // FUNCTION: SHH360 0x82516028 ?GetRTTI@ITriggerActivate@@SA?AUTTypeInfoPrim@@XZ
 // FUNCTION: SHH360 0x825183f0 ?SlayEd_QueryDrawInfo@ITriggerActivate@@QAAXAAU?$TArray@PAUTInstRenderData@@@@@Z
+
+// FUNCTION: SHH360 0x83190e98 static ??__E__s_ITriggerActivateScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832deb70 static ??__F__s_ITriggerActivateScriptDef@@YAXXZ

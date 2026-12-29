@@ -828,7 +828,7 @@ void TFlashlight::SnapInterpToTarget() // FUNCTION: SHH 0x10e4ec60 // FUNCTION: 
 	m_IterpMtx.ElapseToTarget();
 }
 
-void TFlashlight::SetProjectorPosition() // FUNCTION: SHH 0x10e4ec80 // STUB: SHH360 0x82b42fc8
+void TFlashlight::SetProjectorPosition() // FUNCTION: SHH 0x10e4ec80 // FUNCTION: SHH360 0x82b42fc8
 {
 	TVector vDir = m_CurTargetMtx.rl - m_CurSourceMtx.rl;
 	vDir.Normalize();
@@ -843,7 +843,7 @@ TVector TFlashlight::GetLightDirection() // FUNCTION: SHH 0x10e4ed40 // FUNCTION
 	return (m_CurTargetMtx.rl - m_CurSourceMtx.rl).Normal();
 }
 
-void TFlashlight::SetOmniPosition() // FUNCTION: SHH 0x10e4ed80 // STUB: SHH360 0x82b45248
+void TFlashlight::SetOmniPosition() // FUNCTION: SHH 0x10e4ed80 // FUNCTION: SHH360 0x82b45248
 {
 	TVector vFrom(m_CurSourceMtx.rl);
 	TMatrix4 mat;

@@ -556,3 +556,34 @@ SCRIPT_SEQUENCE_EVENTS(seq_OnFront_GetUp_Handspring) // FUNCTION: SHH 0x10b9edd0
 	SCRIPT_SEQUENCE_EVENT(seq_OnFront_GetUp_Handspring, char_script_Human, TFrameRangeCondition condition(77, -1, -1), c.Melee_OfferDefenses();) // FUNCTION: SHH 0x10b9f020 // FUNCTION: SHH360 0x82e6b308
 SCRIPT_SEQUENCE_TICK(seq_OnFront_GetUp_Handspring, char_script_Human) // FUNCTION: SHH 0x10b9f050 // FUNCTION: SHH360 0x82e6b320
 SCRIPT_SEQUENCE_INSTANCE(seq_OnFront_GetUp_Handspring) // FUNCTION: SHH360 0x82e6d5e0
+
+// FUNCTION: SHH360 0x831e0ac0 static ??__Eseq_OnBack_Idle_inst@seq_OnBack_Idle_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831e0b38 static ??__Eseq_OnFront_Idle_inst@seq_OnFront_Idle_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831e0bb0 static ??__Eseq_OnBack_Death_inst@seq_OnBack_Death_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831e0c28 static ??__Eseq_OnFront_Death_inst@seq_OnFront_Death_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831e0ca0 static ??__Eseq_OnBack_Dead_inst@seq_OnBack_Dead_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831e0d18 static ??__Eseq_OnFront_Dead_inst@seq_OnFront_Dead_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831e0d90 static ??__Eseq_R_OnBack_inst@seq_R_OnBack_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831e0e08 static ??__Eseq_R_OnFront_inst@seq_R_OnFront_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831e0e80 static ??__Eseq_OnBack_GetUp_180_inst@seq_OnBack_GetUp_180_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831e0ef8 static ??__Eseq_OnBack_GetUp_inst@seq_OnBack_GetUp_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831e0f70 static ??__Eseq_OnFront_GetUp_inst@seq_OnFront_GetUp_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831e0fe8 static ??__Eseq_OnBack_GetUp_Fast_inst@seq_OnBack_GetUp_Fast_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831e1060 static ??__Eseq_OnFront_GetUp_Fast_inst@seq_OnFront_GetUp_Fast_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831e10d8 static ??__Eseq_OnBack_GetUp_Handspring_inst@seq_OnBack_GetUp_Handspring_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831e1150 static ??__Eseq_OnFront_GetUp_Handspring_inst@seq_OnFront_GetUp_Handspring_namespace@@YAXXZ
+// FUNCTION: SHH360 0x83311300 static ??__Fseq_OnBack_Idle_inst@seq_OnBack_Idle_namespace@@YAXXZ
+// FUNCTION: SHH360 0x83311358 static ??__Fseq_OnFront_Idle_inst@seq_OnFront_Idle_namespace@@YAXXZ
+// FUNCTION: SHH360 0x833113b0 static ??__Fseq_OnBack_Death_inst@seq_OnBack_Death_namespace@@YAXXZ
+// FUNCTION: SHH360 0x83311408 static ??__Fseq_OnFront_Death_inst@seq_OnFront_Death_namespace@@YAXXZ
+// FUNCTION: SHH360 0x83311460 static ??__Fseq_OnBack_Dead_inst@seq_OnBack_Dead_namespace@@YAXXZ
+// FUNCTION: SHH360 0x833114b8 static ??__Fseq_OnFront_Dead_inst@seq_OnFront_Dead_namespace@@YAXXZ
+// FUNCTION: SHH360 0x83311510 static ??__Fseq_R_OnBack_inst@seq_R_OnBack_namespace@@YAXXZ
+// FUNCTION: SHH360 0x83311568 static ??__Fseq_R_OnFront_inst@seq_R_OnFront_namespace@@YAXXZ
+// FUNCTION: SHH360 0x833115c0 static ??__Fseq_OnBack_GetUp_180_inst@seq_OnBack_GetUp_180_namespace@@YAXXZ
+// FUNCTION: SHH360 0x83311618 static ??__Fseq_OnBack_GetUp_inst@seq_OnBack_GetUp_namespace@@YAXXZ
+// FUNCTION: SHH360 0x83311670 static ??__Fseq_OnFront_GetUp_inst@seq_OnFront_GetUp_namespace@@YAXXZ
+// FUNCTION: SHH360 0x833116c8 static ??__Fseq_OnBack_GetUp_Fast_inst@seq_OnBack_GetUp_Fast_namespace@@YAXXZ
+// FUNCTION: SHH360 0x83311720 static ??__Fseq_OnFront_GetUp_Fast_inst@seq_OnFront_GetUp_Fast_namespace@@YAXXZ
+// FUNCTION: SHH360 0x83311778 static ??__Fseq_OnBack_GetUp_Handspring_inst@seq_OnBack_GetUp_Handspring_namespace@@YAXXZ
+// FUNCTION: SHH360 0x833117d0 static ??__Fseq_OnFront_GetUp_Handspring_inst@seq_OnFront_GetUp_Handspring_namespace@@YAXXZ

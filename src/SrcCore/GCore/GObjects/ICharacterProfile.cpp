@@ -212,3 +212,6 @@ template IInstance* TScriptDefTemplate<IActiveCharacterProfileManager>::CreateDe
 // FUNCTION: SHH360 0x82572448 ??A?$TArray@PAUTCharacterProfile@@@@QAAAAPAUTCharacterProfile@@H@Z
 // FUNCTION: SHH360 0x82572450 ??$UninitializedCopy@PAPAUTCharacterProfile@@PAPAU1@@opt@@YAXPAPAUTCharacterProfile@@00@Z
 // FUNCTION: SHH360 0x82572478 ??$Move@PAPAUTCharacterProfile@@PAPAU1@@opt@@YAXPAPAUTCharacterProfile@@00@Z
+
+// FUNCTION: SHH360 0x831913e0 static ??__E__s_IActiveCharacterProfileManagerScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832dec70 static ??__F__s_IActiveCharacterProfileManagerScriptDef@@YAXXZ

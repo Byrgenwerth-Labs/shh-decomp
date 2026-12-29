@@ -3260,3 +3260,5 @@ void scripting::TScriptCharacter::Stun_SetTargetDamageMultiplier(float multi, in
 // FUNCTION: SHH360 0x825a1200 ??$sort_heap@PAUTGTargetProspect@@UTSortProspectsStalk@@@std@@YAXPAUTGTargetProspect@@0UTSortProspectsStalk@@@Z
 // FUNCTION: SHH360 0x825a1330 ??$sort@PAUTGTargetProspect@@UTSortProspectsStalk@@@std@@YAXPAUTGTargetProspect@@0UTSortProspectsStalk@@@Z
 // FUNCTION: SHH360 0x825a1498 ??$SortProspects@UTSortProspectsStalk@@@TTargetFinder@@QAAXIAAUTSortProspectsStalk@@@Z
+
+// FUNCTION: SHH360 0x832dece0 static ??__Fs_dPreviousSelections@?1??GetStalkTarget@TScriptCharacter@scripting@@QAAH_N@Z@YAXXZ

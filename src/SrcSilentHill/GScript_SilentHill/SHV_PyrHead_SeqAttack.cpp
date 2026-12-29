@@ -181,3 +181,14 @@ SCRIPT_SEQUENCE_TICK(seq_PH_Slice_Right, char_script_PyramidHead) // FUNCTION: S
 	c.Melee_OfferPerfectDefense("DodgeRoll_R", 100, 104, 5);
 
 SCRIPT_SEQUENCE_INSTANCE(seq_PH_Slice_Right) // FUNCTION: SHH360 0x82d93010
+
+// FUNCTION: SHH360 0x831c7b90 static ??__Eseq_PH_StabUp_inst@seq_PH_StabUp_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831c7c08 static ??__Eseq_PH_StabForward_inst@seq_PH_StabForward_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831c7c80 static ??__Eseq_PH_Smash_inst@seq_PH_Smash_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831c7cf8 static ??__Eseq_PH_Slice_Left_inst@seq_PH_Slice_Left_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831c7d70 static ??__Eseq_PH_Slice_Right_inst@seq_PH_Slice_Right_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832fef00 static ??__Fseq_PH_StabUp_inst@seq_PH_StabUp_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832fef58 static ??__Fseq_PH_StabForward_inst@seq_PH_StabForward_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832fefb0 static ??__Fseq_PH_Smash_inst@seq_PH_Smash_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832ff008 static ??__Fseq_PH_Slice_Left_inst@seq_PH_Slice_Left_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832ff060 static ??__Fseq_PH_Slice_Right_inst@seq_PH_Slice_Right_namespace@@YAXXZ

@@ -209,3 +209,6 @@ void char_script_Mayor::ExecuteConditionalScripts(float elapsed) // FUNCTION: SH
 // Deleting destructor frame differs around the inlined base destructors.
 // FUNCTION: SHH 0x10924630 ??_Gchar_script_Mayor@@UAEPAXI@Z // FUNCTION: SHH360 0x82cac6a0
 // FUNCTION: SHH360 0x82cac5e8 ??1char_script_Mayor@@UAA@XZ
+
+// FUNCTION: SHH360 0x831aae20 static ??__Etmp_cs_Mayor_@@YAXXZ
+// FUNCTION: SHH360 0x832e9ea0 static ??__FclassInfo@?1??SetupClassInfo@char_script_Mayor@@UAAXXZ@YAXXZ

@@ -590,3 +590,54 @@ SCRIPT_SEQUENCE_EVENTS(seq_Female_Cough_Layer) // FUNCTION: SHH 0x10bbee20 // FU
 SCRIPT_SEQUENCE_TICK(seq_Female_Cough_Layer, char_script_Human) // FUNCTION: SHH 0x10bbeef0 // FUNCTION: SHH360 0x82e817d0
 
 SCRIPT_SEQUENCE_INSTANCE(seq_Female_Cough_Layer) // FUNCTION: SHH360 0x82e845f0
+
+// FUNCTION: SHH360 0x831e3478 static ??__Eseq_Female_R2_Hit_High_Front_inst@seq_Female_R2_Hit_High_Front_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831e34f0 static ??__Eseq_Female_R2_Hit_High_Back_inst@seq_Female_R2_Hit_High_Back_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831e3568 static ??__Eseq_Female_R2_Hit_High_Left_inst@seq_Female_R2_Hit_High_Left_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831e35e0 static ??__Eseq_Female_R2_Hit_High_Right_inst@seq_Female_R2_Hit_High_Right_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831e3658 static ??__Eseq_Female_R3_Hit_High_Front_inst@seq_Female_R3_Hit_High_Front_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831e36d0 static ??__Eseq_Female_R3_Hit_High_Back_inst@seq_Female_R3_Hit_High_Back_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831e3748 static ??__Eseq_Female_R3_Hit_High_Left_inst@seq_Female_R3_Hit_High_Left_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831e37c0 static ??__Eseq_Female_R3_Hit_High_Right_inst@seq_Female_R3_Hit_High_Right_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831e3838 static ??__Eseq_Female_R4_Hit_High_Front_inst@seq_Female_R4_Hit_High_Front_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831e38b0 static ??__Eseq_Female_R4_Hit_High_Front_Left_inst@seq_Female_R4_Hit_High_Front_Left_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831e3928 static ??__Eseq_Female_R4_Hit_High_Front_Right_inst@seq_Female_R4_Hit_High_Front_Right_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831e39a0 static ??__Eseq_Female_R4_Hit_High_Back_inst@seq_Female_R4_Hit_High_Back_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831e3a18 static ??__Eseq_Female_R4_Hit_High_Back_Left_inst@seq_Female_R4_Hit_High_Back_Left_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831e3a90 static ??__Eseq_Female_R4_Hit_High_Back_Right_inst@seq_Female_R4_Hit_High_Back_Right_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831e3b08 static ??__Eseq_Female_OnBack_Idle_inst@seq_Female_OnBack_Idle_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831e3b80 static ??__Eseq_Female_OnFront_Idle_inst@seq_Female_OnFront_Idle_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831e3bf8 static ??__Eseq_Female_OnBack_Dead_inst@seq_Female_OnBack_Dead_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831e3c70 static ??__Eseq_Female_OnFront_Dead_inst@seq_Female_OnFront_Dead_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831e3ce8 static ??__Eseq_Female_R_OnBack_inst@seq_Female_R_OnBack_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831e3d60 static ??__Eseq_Female_R_OnFront_inst@seq_Female_R_OnFront_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831e3dd8 static ??__Eseq_Female_OnBack_GetUp_inst@seq_Female_OnBack_GetUp_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831e3e50 static ??__Eseq_Female_OnFront_GetUp_inst@seq_Female_OnFront_GetUp_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831e3ec8 static ??__Eseq_Female_OnBack_GetUp_Fast_inst@seq_Female_OnBack_GetUp_Fast_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831e3f40 static ??__Eseq_Female_OnFront_GetUp_Fast_inst@seq_Female_OnFront_GetUp_Fast_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831e3fb8 static ??__Eseq_Female_Cough_Layer_inst@seq_Female_Cough_Layer_namespace@@YAXXZ
+// FUNCTION: SHH360 0x83313198 static ??__Fseq_Female_R2_Hit_High_Front_inst@seq_Female_R2_Hit_High_Front_namespace@@YAXXZ
+// FUNCTION: SHH360 0x833131f0 static ??__Fseq_Female_R2_Hit_High_Back_inst@seq_Female_R2_Hit_High_Back_namespace@@YAXXZ
+// FUNCTION: SHH360 0x83313248 static ??__Fseq_Female_R2_Hit_High_Left_inst@seq_Female_R2_Hit_High_Left_namespace@@YAXXZ
+// FUNCTION: SHH360 0x833132a0 static ??__Fseq_Female_R2_Hit_High_Right_inst@seq_Female_R2_Hit_High_Right_namespace@@YAXXZ
+// FUNCTION: SHH360 0x833132f8 static ??__Fseq_Female_R3_Hit_High_Front_inst@seq_Female_R3_Hit_High_Front_namespace@@YAXXZ
+// FUNCTION: SHH360 0x83313350 static ??__Fseq_Female_R3_Hit_High_Back_inst@seq_Female_R3_Hit_High_Back_namespace@@YAXXZ
+// FUNCTION: SHH360 0x833133a8 static ??__Fseq_Female_R3_Hit_High_Left_inst@seq_Female_R3_Hit_High_Left_namespace@@YAXXZ
+// FUNCTION: SHH360 0x83313400 static ??__Fseq_Female_R3_Hit_High_Right_inst@seq_Female_R3_Hit_High_Right_namespace@@YAXXZ
+// FUNCTION: SHH360 0x83313458 static ??__Fseq_Female_R4_Hit_High_Front_inst@seq_Female_R4_Hit_High_Front_namespace@@YAXXZ
+// FUNCTION: SHH360 0x833134b0 static ??__Fseq_Female_R4_Hit_High_Front_Left_inst@seq_Female_R4_Hit_High_Front_Left_namespace@@YAXXZ
+// FUNCTION: SHH360 0x83313508 static ??__Fseq_Female_R4_Hit_High_Front_Right_inst@seq_Female_R4_Hit_High_Front_Right_namespace@@YAXXZ
+// FUNCTION: SHH360 0x83313560 static ??__Fseq_Female_R4_Hit_High_Back_inst@seq_Female_R4_Hit_High_Back_namespace@@YAXXZ
+// FUNCTION: SHH360 0x833135b8 static ??__Fseq_Female_R4_Hit_High_Back_Left_inst@seq_Female_R4_Hit_High_Back_Left_namespace@@YAXXZ
+// FUNCTION: SHH360 0x83313610 static ??__Fseq_Female_R4_Hit_High_Back_Right_inst@seq_Female_R4_Hit_High_Back_Right_namespace@@YAXXZ
+// FUNCTION: SHH360 0x83313668 static ??__Fseq_Female_OnBack_Idle_inst@seq_Female_OnBack_Idle_namespace@@YAXXZ
+// FUNCTION: SHH360 0x833136c0 static ??__Fseq_Female_OnFront_Idle_inst@seq_Female_OnFront_Idle_namespace@@YAXXZ
+// FUNCTION: SHH360 0x83313718 static ??__Fseq_Female_OnBack_Dead_inst@seq_Female_OnBack_Dead_namespace@@YAXXZ
+// FUNCTION: SHH360 0x83313770 static ??__Fseq_Female_OnFront_Dead_inst@seq_Female_OnFront_Dead_namespace@@YAXXZ
+// FUNCTION: SHH360 0x833137c8 static ??__Fseq_Female_R_OnBack_inst@seq_Female_R_OnBack_namespace@@YAXXZ
+// FUNCTION: SHH360 0x83313820 static ??__Fseq_Female_R_OnFront_inst@seq_Female_R_OnFront_namespace@@YAXXZ
+// FUNCTION: SHH360 0x83313878 static ??__Fseq_Female_OnBack_GetUp_inst@seq_Female_OnBack_GetUp_namespace@@YAXXZ
+// FUNCTION: SHH360 0x833138d0 static ??__Fseq_Female_OnFront_GetUp_inst@seq_Female_OnFront_GetUp_namespace@@YAXXZ
+// FUNCTION: SHH360 0x83313928 static ??__Fseq_Female_OnBack_GetUp_Fast_inst@seq_Female_OnBack_GetUp_Fast_namespace@@YAXXZ
+// FUNCTION: SHH360 0x83313980 static ??__Fseq_Female_OnFront_GetUp_Fast_inst@seq_Female_OnFront_GetUp_Fast_namespace@@YAXXZ
+// FUNCTION: SHH360 0x833139d8 static ??__Fseq_Female_Cough_Layer_inst@seq_Female_Cough_Layer_namespace@@YAXXZ

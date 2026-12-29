@@ -98,7 +98,7 @@ void ITextureSwap::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList) // FUNC
 
 
 
-void ITextureSwap::Trigger() // FUNCTION: SHH 0x10382700 // STUB: SHH360 0x82425158
+void ITextureSwap::Trigger() // FUNCTION: SHH 0x10382700 // FUNCTION: SHH360 0x82425158
 {
 	if (!m_TextureHandle.IsPtrValid() || m_pObject.GetPtr() == 0)
 		return;
@@ -183,3 +183,6 @@ void ITextureSwap::Trigger() // FUNCTION: SHH 0x10382700 // STUB: SHH360 0x82425
 // FUNCTION: SHH360 0x82424c28 ?GetRTTI@ITextureSwap@@SA?AUTTypeInfoPrim@@XZ
 // FUNCTION: SHH360 0x82424a88 ?SlayEd_QueryDrawSpriteID@ITextureSwap@@QAAPBDXZ
 // FUNCTION: SHH360 0x82425928 ?SlayEd_QueryDrawInfo@ITextureSwap@@QAAXAAU?$TArray@PAUTInstRenderData@@@@@Z
+
+// FUNCTION: SHH360 0x8318fa38 static ??__E__s_ITextureSwapScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832de780 static ??__F__s_ITextureSwapScriptDef@@YAXXZ

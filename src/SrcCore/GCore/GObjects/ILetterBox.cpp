@@ -197,3 +197,6 @@ bool ILetterBox::IsClosed() const // FUNCTION: SHH 0x104b09b0 // FUNCTION: SHH36
 // FUNCTION: SHH360 0x824edaa0 ?GetRTTIName@ILetterBox@@SAPBDXZ
 // FUNCTION: SHH360 0x824edcc0 ??0?$TScriptDefTemplate@UILetterBox@@@@QAA@PBD0IH@Z
 // FUNCTION: SHH360 0x824edf28 ?GetRTTI@ILetterBox@@SA?AUTTypeInfoPrim@@XZ
+
+// FUNCTION: SHH360 0x83190418 static ??__E__s_ILetterBoxScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832de9f0 static ??__F__s_ILetterBoxScriptDef@@YAXXZ

@@ -227,3 +227,28 @@ SCRIPT_SEQUENCE_EVENTS(seq_Swarm_Scurry_Left) // FUNCTION: SHH 0x109d8050 // FUN
 SCRIPT_SEQUENCE_TICK(seq_Swarm_Scurry_Left, char_script_Swarm) // FUNCTION: SHH 0x109d8160 // FUNCTION: SHH360 0x82d2f148
 	c.Rotate_FaceTarget(c.stalkTarget, 250.0f, 0, 0.0f);
 SCRIPT_SEQUENCE_INSTANCE(seq_Swarm_Scurry_Left) // FUNCTION: SHH360 0x82d305b8
+
+// FUNCTION: SHH360 0x831bc010 static ??__Eseq_Swarm_Idle_inst@seq_Swarm_Idle_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831bc088 static ??__Eseq_Swarm_Idle_Sniff_inst@seq_Swarm_Idle_Sniff_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831bc100 static ??__Eseq_Swarm_WalkF_inst@seq_Swarm_WalkF_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831bc178 static ??__Eseq_Swarm_Leap_inst@seq_Swarm_Leap_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831bc1f0 static ??__Eseq_Swarm_OmniFlyF_inst@seq_Swarm_OmniFlyF_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831bc268 static ??__Eseq_Swarm_Land_inst@seq_Swarm_Land_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831bc2e0 static ??__Eseq_Swarm_Fall_inst@seq_Swarm_Fall_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831bc358 static ??__Eseq_Swarm_FallLand_inst@seq_Swarm_FallLand_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831bc3d0 static ??__Eseq_Swarm_Jump_Right_inst@seq_Swarm_Jump_Right_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831bc448 static ??__Eseq_Swarm_Jump_Left_inst@seq_Swarm_Jump_Left_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831bc4c0 static ??__Eseq_Swarm_Scurry_Right_inst@seq_Swarm_Scurry_Right_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831bc538 static ??__Eseq_Swarm_Scurry_Left_inst@seq_Swarm_Scurry_Left_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832f6638 static ??__Fseq_Swarm_Idle_inst@seq_Swarm_Idle_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832f6690 static ??__Fseq_Swarm_Idle_Sniff_inst@seq_Swarm_Idle_Sniff_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832f66e8 static ??__Fseq_Swarm_WalkF_inst@seq_Swarm_WalkF_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832f6740 static ??__Fseq_Swarm_Leap_inst@seq_Swarm_Leap_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832f6798 static ??__Fseq_Swarm_OmniFlyF_inst@seq_Swarm_OmniFlyF_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832f67f0 static ??__Fseq_Swarm_Land_inst@seq_Swarm_Land_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832f6848 static ??__Fseq_Swarm_Fall_inst@seq_Swarm_Fall_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832f68a0 static ??__Fseq_Swarm_FallLand_inst@seq_Swarm_FallLand_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832f68f8 static ??__Fseq_Swarm_Jump_Right_inst@seq_Swarm_Jump_Right_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832f6950 static ??__Fseq_Swarm_Jump_Left_inst@seq_Swarm_Jump_Left_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832f69a8 static ??__Fseq_Swarm_Scurry_Right_inst@seq_Swarm_Scurry_Right_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832f6a00 static ??__Fseq_Swarm_Scurry_Left_inst@seq_Swarm_Scurry_Left_namespace@@YAXXZ

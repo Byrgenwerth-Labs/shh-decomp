@@ -470,3 +470,11 @@ template bool TBitField<65>::IsSet(unsigned int) const;
 // FUNCTION: SHH360 0x82625688 ??A?$TArray@UTBoundBox@@@@QBAABUTBoundBox@@H@Z
 // FUNCTION: SHH360 0x82625690 ??A?$TArray@UTNMFaceSector@@@@QBAABUTNMFaceSector@@H@Z
 // FUNCTION: SHH360 0x826256a0 ??A?$TArray@UTNMArea@@@@QAAAAUTNMArea@@H@Z
+
+// FUNCTION: SHH360 0x832def70 static ??__FdLineList@?4??RenderFaces@TNavMeshRenderer@@IAAXXZ@YAXXZ
+// FUNCTION: SHH360 0x832def80 static ??__FdPoints@?4??RenderFaces@TNavMeshRenderer@@IAAXXZ@YAXXZ
+// FUNCTION: SHH360 0x832def90 static ??__FdRedLineList@?1??RenderSectors@TNavMeshRenderer@@IAAXXZ@YAXXZ
+// FUNCTION: SHH360 0x832defa0 static ??__FdRedLineList@?1??RenderEdges@TNavMeshRenderer@@IAAXXZ@YAXXZ
+// FUNCTION: SHH360 0x832defb0 static ??__FdGrayLineList@?1??RenderEdges@TNavMeshRenderer@@IAAXXZ@YAXXZ
+// FUNCTION: SHH360 0x832defc0 static ??__FdLineList@?1??RenderEdges@TNavMeshRenderer@@IAAXXZ@YAXXZ
+// FUNCTION: SHH360 0x832defd0 static ??__FdNodes@?1??RenderNodes@TNavMeshRenderer@@IAAXXZ@YAXXZ

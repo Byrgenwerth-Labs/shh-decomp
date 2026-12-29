@@ -43,3 +43,6 @@ const char* ITriggerDifficulty::SlayEd_QueryDrawSpriteID() // FUNCTION: SHH 0x10
 // FUNCTION: SHH360 0x82b33600 ??1?$TScriptDefTemplate@UITriggerDifficulty@@@@UAA@XZ
 // FUNCTION: SHH360 0x82b33730 ??0?$TScriptDefTemplate@UITriggerDifficulty@@@@QAA@PBD0IH@Z
 // FUNCTION: SHH360 0x82b33720 ?SlayEd_QueryDrawSpriteID@ITriggerDifficulty@@QAAPBDXZ
+
+// FUNCTION: SHH360 0x83197b98 static ??__E__s_ITriggerDifficultyScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832e08e8 static ??__F__s_ITriggerDifficultyScriptDef@@YAXXZ

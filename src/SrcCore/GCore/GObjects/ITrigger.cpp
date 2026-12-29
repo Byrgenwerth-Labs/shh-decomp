@@ -2347,3 +2347,22 @@ inline bool TInstRenderDataTriggerBoundHandler::OnHandleUpdate(TInstHandleData* 
 // FUNCTION: SHH360 0x82514c30 ??$UninitializedCopyOpt@PAUTCinematicTriggerData@@PAU1@@detail@opt@@YAXPAUTCinematicTriggerData@@00U?$IsPODTag@$0A@@01@@Z
 // FUNCTION: SHH360 0x82514e90 ??$Move@PAUTCinematicTriggerData@@PAU1@@opt@@YAXPAUTCinematicTriggerData@@00@Z
 // FUNCTION: SHH360 0x82515620 ??$Prop_AddGrpList_@UTCinematicTriggerData@@@TScriptDef@@QAAPAUTProperty@@PBDAAU?$TArray@UTCinematicTriggerData@@@@FG0H@Z
+
+// FUNCTION: SHH360 0x83190aa8 static ??__E__s_ITriggerScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x83190b18 static ??__E__s_ITriggerMultiScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x83190b88 static ??__E__s_ITriggerBoundScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x83190bf8 static ??__E__s_ITriggerVisibleScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x83190c68 static ??__E__s_ITriggerAnimChangerScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x83190cd8 static ??__E__s_IFilterCounterScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x83190d48 static ??__E__s_ITriggerMessageScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x83190db8 static ??__E__s_ITriggerCinematicsScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x83190e28 static ??__E__s_IInventoryTriggerScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832deae0 static ??__F__s_ITriggerScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832deaf0 static ??__F__s_ITriggerMultiScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832deb00 static ??__F__s_ITriggerBoundScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832deb10 static ??__F__s_ITriggerVisibleScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832deb20 static ??__F__s_ITriggerAnimChangerScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832deb30 static ??__F__s_IFilterCounterScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832deb40 static ??__F__s_ITriggerMessageScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832deb50 static ??__F__s_ITriggerCinematicsScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832deb60 static ??__F__s_IInventoryTriggerScriptDef@@YAXXZ

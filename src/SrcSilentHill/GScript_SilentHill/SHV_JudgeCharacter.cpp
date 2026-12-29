@@ -229,3 +229,6 @@ void char_script_Judge::ExecuteConditionalScripts(float elapsed) // FUNCTION: SH
 // Deleting destructor frame differs around the inlined base destructors.
 // FUNCTION: SHH 0x10928990 ??_Gchar_script_Judge@@UAEPAXI@Z // FUNCTION: SHH360 0x82cafdf0
 // FUNCTION: SHH360 0x82cafd38 ??1char_script_Judge@@UAA@XZ
+
+// FUNCTION: SHH360 0x831ab7c8 static ??__Etmp_cs_Judge_@@YAXXZ
+// FUNCTION: SHH360 0x832ea590 static ??__FclassInfo@?1??SetupClassInfo@char_script_Judge@@UAAXXZ@YAXXZ

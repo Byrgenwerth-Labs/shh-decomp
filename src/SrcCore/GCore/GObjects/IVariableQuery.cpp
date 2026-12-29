@@ -1407,3 +1407,8 @@ template IInstance* TScriptDefTemplate<IVariableQuery>::CreateDefaultInstance();
 // FUNCTION: SHH360 0x82775e50 ??$Move@PAUTVariableQuery@IVariableQuery@@PAU12@@opt@@YAXPAUTVariableQuery@IVariableQuery@@00@Z
 // FUNCTION: SHH360 0x827765c0 ??$Prop_AddGrpList_@UTVariableQuery@IVariableQuery@@@TScriptDef@@QAAPAUTProperty@@PBDAAU?$TArray@UTVariableQuery@IVariableQuery@@@@FG0H@Z
 // FUNCTION: SHH360 0x82772eb8 ?SlayEd_QueryDrawSpriteID@IVariableQuery@@QAAPBDXZ
+
+// FUNCTION: SHH360 0x83193820 static ??__E__s_IVariableQueryScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x83193890 static ??__E?s_dVariable1Array@IVariableQuery@@1U?$TArray@UTString@@@@A@@YAXXZ
+// FUNCTION: SHH360 0x832df5b0 static ??__F__s_IVariableQueryScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832df5c0 static ??__F?s_dVariable1Array@IVariableQuery@@1U?$TArray@UTString@@@@A@@YAXXZ

@@ -218,3 +218,48 @@ template void TArray<scripting::TLinkedSequence>::OnHeapReset();
 // FUNCTION: SHH 0x108dc3d0 ??1TSequence@scripting@@QAE@XZ // FUNCTION: SHH360 0x82c730f0
 // FUNCTION: SHH360 0x82c6f150 ??0TAnimEventCondition@scripting@@QAA@W4Type@01@@Z
 // FUNCTION: SHH360 0x82c6f158 ??0TDummyCondition@scripting@@QAA@XZ
+
+// FUNCTION: SHH360 0x8319fd20 static ??__Eseq_Alex_Pipe_Finish_Axehead_Attempt_inst@seq_Alex_Pipe_Finish_Axehead_Attempt_namespace@@YAXXZ
+// FUNCTION: SHH360 0x8319fd98 static ??__Eseq_Alex_Knife_Finish_Axehead_Attempt_inst@seq_Alex_Knife_Finish_Axehead_Attempt_namespace@@YAXXZ
+// FUNCTION: SHH360 0x8319fe10 static ??__Eseq_Alex_AmnionFinisherStart_inst@seq_Alex_AmnionFinisherStart_namespace@@YAXXZ
+// FUNCTION: SHH360 0x8319fe88 static ??__Eseq_Alex_Knife_Finish_Feral_Attempt_inst@seq_Alex_Knife_Finish_Feral_Attempt_namespace@@YAXXZ
+// FUNCTION: SHH360 0x8319ff00 static ??__Eseq_Alex_Pipe_Finish_Feral_Attempt_inst@seq_Alex_Pipe_Finish_Feral_Attempt_namespace@@YAXXZ
+// FUNCTION: SHH360 0x8319ff78 static ??__Eseq_Alex_Axe_Finish_Feral_Attempt_inst@seq_Alex_Axe_Finish_Feral_Attempt_namespace@@YAXXZ
+// FUNCTION: SHH360 0x8319fff0 static ??__Eseq_Alex_Axe_Finish_Axehead_Attempt_inst@seq_Alex_Axe_Finish_Axehead_Attempt_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831a0068 static ??__Eseq_Alex_Knife_Finish_Nurse_Attempt_inst@seq_Alex_Knife_Finish_Nurse_Attempt_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831a00e0 static ??__Eseq_Alex_Pipe_Finish_Nurse_Attempt_inst@seq_Alex_Pipe_Finish_Nurse_Attempt_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831a0158 static ??__Eseq_Alex_Axe_Finish_Nurse_Attempt_inst@seq_Alex_Axe_Finish_Nurse_Attempt_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831a01d0 static ??__Eseq_Alex_Knife_Finish_Needler_Attempt_inst@seq_Alex_Knife_Finish_Needler_Attempt_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831a0248 static ??__Eseq_Alex_Pipe_Finish_Needler_Attempt_inst@seq_Alex_Pipe_Finish_Needler_Attempt_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831a02c0 static ??__Eseq_Alex_Axe_Finish_Needler_Attempt_inst@seq_Alex_Axe_Finish_Needler_Attempt_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831a0338 static ??__Eseq_Alex_Knife_Finish_Siam_Attempt_inst@seq_Alex_Knife_Finish_Siam_Attempt_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831a03b0 static ??__Eseq_Alex_Pipe_Finish_Siam_Attempt_inst@seq_Alex_Pipe_Finish_Siam_Attempt_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831a0428 static ??__Eseq_Alex_Axe_Finish_Siam_Attempt_inst@seq_Alex_Axe_Finish_Siam_Attempt_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831a04a0 static ??__Eseq_Alex_Knife_Finish_Smog_Attempt_inst@seq_Alex_Knife_Finish_Smog_Attempt_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831a0518 static ??__Eseq_Alex_Pipe_Finish_Smog_Attempt_inst@seq_Alex_Pipe_Finish_Smog_Attempt_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831a0590 static ??__Eseq_Alex_Axe_Finish_Smog_Attempt_inst@seq_Alex_Axe_Finish_Smog_Attempt_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831a0608 static ??__Eseq_Alex_Knife_Finish_Order_Attempt_inst@seq_Alex_Knife_Finish_Order_Attempt_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831a0680 static ??__Eseq_Alex_Pipe_Finish_Order_Attempt_inst@seq_Alex_Pipe_Finish_Order_Attempt_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831a06f8 static ??__Eseq_Alex_Axe_Finish_Order_Attempt_inst@seq_Alex_Axe_Finish_Order_Attempt_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832e1db0 static ??__Fseq_Alex_Pipe_Finish_Axehead_Attempt_inst@seq_Alex_Pipe_Finish_Axehead_Attempt_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832e1e08 static ??__Fseq_Alex_Knife_Finish_Axehead_Attempt_inst@seq_Alex_Knife_Finish_Axehead_Attempt_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832e1e60 static ??__Fseq_Alex_AmnionFinisherStart_inst@seq_Alex_AmnionFinisherStart_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832e1eb8 static ??__Fseq_Alex_Knife_Finish_Feral_Attempt_inst@seq_Alex_Knife_Finish_Feral_Attempt_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832e1f10 static ??__Fseq_Alex_Pipe_Finish_Feral_Attempt_inst@seq_Alex_Pipe_Finish_Feral_Attempt_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832e1f68 static ??__Fseq_Alex_Axe_Finish_Feral_Attempt_inst@seq_Alex_Axe_Finish_Feral_Attempt_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832e1fc0 static ??__Fseq_Alex_Axe_Finish_Axehead_Attempt_inst@seq_Alex_Axe_Finish_Axehead_Attempt_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832e2018 static ??__Fseq_Alex_Knife_Finish_Nurse_Attempt_inst@seq_Alex_Knife_Finish_Nurse_Attempt_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832e2070 static ??__Fseq_Alex_Pipe_Finish_Nurse_Attempt_inst@seq_Alex_Pipe_Finish_Nurse_Attempt_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832e20c8 static ??__Fseq_Alex_Axe_Finish_Nurse_Attempt_inst@seq_Alex_Axe_Finish_Nurse_Attempt_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832e2120 static ??__Fseq_Alex_Knife_Finish_Needler_Attempt_inst@seq_Alex_Knife_Finish_Needler_Attempt_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832e2178 static ??__Fseq_Alex_Pipe_Finish_Needler_Attempt_inst@seq_Alex_Pipe_Finish_Needler_Attempt_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832e21d0 static ??__Fseq_Alex_Axe_Finish_Needler_Attempt_inst@seq_Alex_Axe_Finish_Needler_Attempt_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832e2228 static ??__Fseq_Alex_Knife_Finish_Siam_Attempt_inst@seq_Alex_Knife_Finish_Siam_Attempt_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832e2280 static ??__Fseq_Alex_Pipe_Finish_Siam_Attempt_inst@seq_Alex_Pipe_Finish_Siam_Attempt_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832e22d8 static ??__Fseq_Alex_Axe_Finish_Siam_Attempt_inst@seq_Alex_Axe_Finish_Siam_Attempt_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832e2330 static ??__Fseq_Alex_Knife_Finish_Smog_Attempt_inst@seq_Alex_Knife_Finish_Smog_Attempt_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832e2388 static ??__Fseq_Alex_Pipe_Finish_Smog_Attempt_inst@seq_Alex_Pipe_Finish_Smog_Attempt_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832e23e0 static ??__Fseq_Alex_Axe_Finish_Smog_Attempt_inst@seq_Alex_Axe_Finish_Smog_Attempt_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832e2438 static ??__Fseq_Alex_Knife_Finish_Order_Attempt_inst@seq_Alex_Knife_Finish_Order_Attempt_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832e2490 static ??__Fseq_Alex_Pipe_Finish_Order_Attempt_inst@seq_Alex_Pipe_Finish_Order_Attempt_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832e24e8 static ??__Fseq_Alex_Axe_Finish_Order_Attempt_inst@seq_Alex_Axe_Finish_Order_Attempt_namespace@@YAXXZ

@@ -16,7 +16,7 @@ IChangeClipPlane::IChangeClipPlane() : m_fNearClipValue(0.0f), m_fFarClipValue(0
 
 }
 
-void IChangeClipPlane::Trigger() // FUNCTION: SHH 0x10e27f60 // STUB: SHH360 0x82b26e80
+void IChangeClipPlane::Trigger() // FUNCTION: SHH 0x10e27f60 // FUNCTION: SHH360 0x82b26e80
 {
 	Parent::Trigger();
 
@@ -43,7 +43,7 @@ void IChangeClipPlane::Trigger() // FUNCTION: SHH 0x10e27f60 // STUB: SHH360 0x8
 	}
 }
 
-void IChangeClipPlane::UnTrigger() // FUNCTION: SHH 0x10e28050 // STUB: SHH360 0x82b26850
+void IChangeClipPlane::UnTrigger() // FUNCTION: SHH 0x10e28050 // FUNCTION: SHH360 0x82b26850
 {
 	Parent::UnTrigger();
 
@@ -80,3 +80,6 @@ void IChangeClipPlane::Prop_Serialize() // FUNCTION: SHH 0x10e280e0 // FUNCTION:
 // FUNCTION: SHH360 0x82b26828 ?GetRTTIName@IChangeClipPlane@@SAPBDXZ
 // FUNCTION: SHH360 0x82b26a30 ??0?$TScriptDefTemplate@UIChangeClipPlane@@@@QAA@PBD0IH@Z
 // FUNCTION: SHH360 0x82b26cc0 ?GetRTTI@IChangeClipPlane@@SA?AUTTypeInfoPrim@@XZ
+
+// FUNCTION: SHH360 0x83197658 static ??__E__s_IChangeClipPlaneScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832e07e8 static ??__F__s_IChangeClipPlaneScriptDef@@YAXXZ

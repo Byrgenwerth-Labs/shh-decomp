@@ -198,3 +198,12 @@ SCRIPT_SEQUENCE_EVENTS(seq_Saw_HeavyEnder_Feral_GR) // FUNCTION: SHH 0x10971720 
 SCRIPT_SEQUENCE_TICK(seq_Saw_HeavyEnder_Feral_GR, char_script_Feral) // FUNCTION: SHH 0x10971b50 // FUNCTION: SHH360 0x82ce4cc0
 
 SCRIPT_SEQUENCE_INSTANCE(seq_Saw_HeavyEnder_Feral_GR) // FUNCTION: SHH360 0x82ce5760
+
+// FUNCTION: SHH360 0x831b2578 static ??__Eseq_Alex_Finisher_Feral_Knife_GR_inst@seq_Alex_Finisher_Feral_Knife_GR_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831b25f0 static ??__Eseq_Alex_Finisher_Feral_Pipe_GR_inst@seq_Alex_Finisher_Feral_Pipe_GR_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831b2668 static ??__Eseq_Alex_Finisher_Feral_Axe_GR_inst@seq_Alex_Finisher_Feral_Axe_GR_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831b26e0 static ??__Eseq_Saw_HeavyEnder_Feral_GR_inst@seq_Saw_HeavyEnder_Feral_GR_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832ef548 static ??__Fseq_Alex_Finisher_Feral_Knife_GR_inst@seq_Alex_Finisher_Feral_Knife_GR_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832ef5a0 static ??__Fseq_Alex_Finisher_Feral_Pipe_GR_inst@seq_Alex_Finisher_Feral_Pipe_GR_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832ef5f8 static ??__Fseq_Alex_Finisher_Feral_Axe_GR_inst@seq_Alex_Finisher_Feral_Axe_GR_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832ef650 static ??__Fseq_Saw_HeavyEnder_Feral_GR_inst@seq_Saw_HeavyEnder_Feral_GR_namespace@@YAXXZ

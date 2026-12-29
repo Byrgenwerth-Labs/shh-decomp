@@ -430,3 +430,6 @@ template TProperty* TScriptDef::Prop_AddInstPtrList<ICharacter>(const char*, TAr
 // FUNCTION: SHH360 0x82505c98 ??$MoveOpt@PAUTTrackObject@IPain@@PAU12@@detail@opt@@YAXPAUTTrackObject@IPain@@00U?$IsPODTag@$0A@@01@@Z
 // FUNCTION: SHH360 0x82506260 ??$UninitializedCopy@PAUTTrackObject@IPain@@PAU12@@opt@@YAXPAUTTrackObject@IPain@@00@Z
 // FUNCTION: SHH360 0x825062b0 ??$Move@PAUTTrackObject@IPain@@PAU12@@opt@@YAXPAUTTrackObject@IPain@@00@Z
+
+// FUNCTION: SHH360 0x83190878 static ??__E__s_IPainScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832dea90 static ??__F__s_IPainScriptDef@@YAXXZ

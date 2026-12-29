@@ -1081,3 +1081,8 @@ template IInstance* TScriptDefTemplate<TXMLSpecialFXManager>::CreateDefaultInsta
 // FUNCTION: SHH360 0x8275ab90 ??$XML_DeserializeText@UTXMLEffectsGroupManager@@@TXMLPropertyArchiveHandler@@QAA_NPBDAAUTXMLEffectsGroupManager@@AAUTTextReader@@PAUTSaxParserInterface@@@Z
 // FUNCTION: SHH360 0x8275af60 ??$XML_DeserializeText@UTXMLEffectsGroupManager@@@TXMLPropertyArchiveHandler@@QAA_NPBDAAUTXMLEffectsGroupManager@@AAUTArchive@@HPAUTSaxParserInterface@@@Z
 // FUNCTION: SHH360 0x8275b148 ??$XML_Deserialize@UTXMLEffectsGroupManager@@@TXMLDataLoader@@SA_NPBDAAUTXMLEffectsGroupManager@@ABUTFileName@@_N@Z
+
+// FUNCTION: SHH360 0x82743ab8 ?InterpolateValue@TXMLSpecialFX@@IAAHHHM@Z
+// FUNCTION: SHH360 0x82748b58 ??$XML_DeserializeDelegate@UTXMLEffectsGroupManager@@@TXMLDataLoader@@SA_NPBDAAUTXMLEffectsGroupManager@@ABUTFileName@@IP6APAXAAUTArchive@@H2PAX@Z@Z
+// FUNCTION: SHH360 0x83193510 static ??__E__s_TXMLSpecialFXManagerScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832df540 static ??__F__s_TXMLSpecialFXManagerScriptDef@@YAXXZ

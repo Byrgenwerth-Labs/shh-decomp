@@ -272,3 +272,12 @@ void IRigidBodyObjectImpulse::Trigger() // FUNCTION: SHH 0x1030b680 // FUNCTION:
 // FUNCTION: SHH360 0x823d3970 ?GetRTTI@IRigidBodyObjectImpulse@@SA?AUTTypeInfoPrim@@XZ
 // FUNCTION: SHH360 0x823d4318 ??1IPhysicsEnabler@@UAA@XZ
 // FUNCTION: SHH360 0x823d44f0 ??1IRigidBodyObjectImpulse@@UAA@XZ
+
+// FUNCTION: SHH360 0x8318e038 static ??__E__s_IPhysicsEnablerScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x8318e0a8 static ??__E__s_IRigidBodyRadialImpulseScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x8318e118 static ??__E__s_IRigidBodyLineImpulseScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x8318e188 static ??__E__s_IRigidBodyObjectImpulseScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832de140 static ??__F__s_IPhysicsEnablerScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832de150 static ??__F__s_IRigidBodyRadialImpulseScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832de160 static ??__F__s_IRigidBodyLineImpulseScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832de170 static ??__F__s_IRigidBodyObjectImpulseScriptDef@@YAXXZ

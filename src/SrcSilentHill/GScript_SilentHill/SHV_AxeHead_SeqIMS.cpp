@@ -176,3 +176,18 @@ SCRIPT_SEQUENCE_EVENTS(seq_AxeHead_IMS_12ftJumpDown) // FUNCTION: SHH 0x1099b910
 SCRIPT_SEQUENCE_TICK(seq_AxeHead_IMS_12ftJumpDown, char_script_AxeHead) // FUNCTION: SHH 0x1099baa0 // FUNCTION: SHH360 0x82d04308
 
 SCRIPT_SEQUENCE_INSTANCE(seq_AxeHead_IMS_12ftJumpDown) // FUNCTION: SHH360 0x82d04ed8
+
+// FUNCTION: SHH360 0x831b6b20 static ??__Eseq_AxeHead_IMS_Vault_ThreeFeet_inst@seq_AxeHead_IMS_Vault_ThreeFeet_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831b6b98 static ??__Eseq_AxeHead_IMS_JumpSixFeet_inst@seq_AxeHead_IMS_JumpSixFeet_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831b6c10 static ??__Eseq_AxeHead_IMS_4ftClimbUp_inst@seq_AxeHead_IMS_4ftClimbUp_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831b6c88 static ??__Eseq_AxeHead_IMS_4ftJumpDown_inst@seq_AxeHead_IMS_4ftJumpDown_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831b6d00 static ??__Eseq_AxeHead_IMS_8ftClimbUp_inst@seq_AxeHead_IMS_8ftClimbUp_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831b6d78 static ??__Eseq_AxeHead_IMS_8ftJumpDown_inst@seq_AxeHead_IMS_8ftJumpDown_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831b6df0 static ??__Eseq_AxeHead_IMS_12ftJumpDown_inst@seq_AxeHead_IMS_12ftJumpDown_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832f2838 static ??__Fseq_AxeHead_IMS_Vault_ThreeFeet_inst@seq_AxeHead_IMS_Vault_ThreeFeet_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832f2890 static ??__Fseq_AxeHead_IMS_JumpSixFeet_inst@seq_AxeHead_IMS_JumpSixFeet_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832f28e8 static ??__Fseq_AxeHead_IMS_4ftClimbUp_inst@seq_AxeHead_IMS_4ftClimbUp_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832f2940 static ??__Fseq_AxeHead_IMS_4ftJumpDown_inst@seq_AxeHead_IMS_4ftJumpDown_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832f2998 static ??__Fseq_AxeHead_IMS_8ftClimbUp_inst@seq_AxeHead_IMS_8ftClimbUp_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832f29f0 static ??__Fseq_AxeHead_IMS_8ftJumpDown_inst@seq_AxeHead_IMS_8ftJumpDown_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832f2a48 static ??__Fseq_AxeHead_IMS_12ftJumpDown_inst@seq_AxeHead_IMS_12ftJumpDown_namespace@@YAXXZ

@@ -691,3 +691,6 @@ template void TXMLDataLoader::XML_SerializeBinaryOnlyIfNeeded<TCollisionSoundEnt
 // FUNCTION: SHH360 0x8276c898 ??$Serialize@UTCollisionSoundEntry@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTCollisionSoundEntry@@AAUTArchive@@@Z
 // FUNCTION: SHH360 0x8276c8b8 ??$Deserialize@UTCollisionSoundEntry@@@TXMLPropertyTextStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTCollisionSoundEntry@@PBUTXMLPropNodeLink@@@Z
 // FUNCTION: SHH360 0x82765f10 static ValidateName
+
+// FUNCTION: SHH360 0x83193580 static ??__E__s_ICollisionSoundManagerScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832df550 static ??__F__s_ICollisionSoundManagerScriptDef@@YAXXZ

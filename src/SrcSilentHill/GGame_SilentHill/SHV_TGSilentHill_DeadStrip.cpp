@@ -335,3 +335,5 @@ void TGSilentHillInterface::UnDeadstrip(bool bAlwaysTrue) // FUNCTION: SHH 0x10d
 // FUNCTION: SHH360 0x82afcd60 ?OnHeapReset@?$TArray@UTVermin@IVerminManager@@@@UAAXXZ
 // FUNCTION: SHH360 0x82afcdf0 ??_E?$TArray@UTVermin@IVerminManager@@@@UAAPAXI@Z
 // FUNCTION: SHH360 0x82afce40 ??1IVerminManager@@UAA@XZ
+
+// FUNCTION: SHH360 0x82afaaa0 ?End@?$TArray@UTSilentHillControllerBinding@@@@QAAPAUTSilentHillControllerBinding@@XZ

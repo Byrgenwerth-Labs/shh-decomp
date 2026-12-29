@@ -465,3 +465,6 @@ void char_script_Swarm::Swarm_Death_UpdateState() // FUNCTION: SHH 0x109c7f00 //
 // FUNCTION: SHH360 0x82d220c8 ?Set_StalkIdlePercentage@TAIAttributes@@QAAXM@Z
 // FUNCTION: SHH360 0x82d220d0 ?Get_FlyingCharacter@TAIAttributesSHV@@QAA_NXZ
 // FUNCTION: SHH360 0x82d23d58 ??1char_script_Swarm@@UAA@XZ
+
+// FUNCTION: SHH360 0x831ba8d0 static ??__Etmp_cs_Swarm_@@YAXXZ
+// FUNCTION: SHH360 0x832f5550 static ??__FclassInfo@?1??SetupClassInfo@char_script_Swarm@@UAAXXZ@YAXXZ

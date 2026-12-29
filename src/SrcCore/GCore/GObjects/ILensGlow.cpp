@@ -384,3 +384,6 @@ template IInstance* TScriptDefTemplate<ILensGlow>::CreateDefaultInstance();
 // FUNCTION: SHH360 0x826ae7e0 ??$Prop_AddGrp_@UTGlow@@@TScriptDef@@QAAPAUTProperty@@PBDAAUTGlow@@G0H@Z
 // FUNCTION: SHH360 0x826ad950 ?SlayEd_Init@ILensGlow@@QAAXXZ
 // FUNCTION: SHH360 0x826aef80 ?SlayEd_QueryDrawInfo@ILensGlow@@QAAXAAU?$TArray@PAUTInstRenderData@@@@@Z
+
+// FUNCTION: SHH360 0x83192cc0 static ??__E__s_ILensGlowScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832df410 static ??__F__s_ILensGlowScriptDef@@YAXXZ

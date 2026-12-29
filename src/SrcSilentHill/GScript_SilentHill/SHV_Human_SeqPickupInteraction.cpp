@@ -286,3 +286,20 @@ SCRIPT_SEQUENCE_EVENTS(seq_Two_Handed_Drop) // FUNCTION: SHH 0x10b46c40 // FUNCT
 SCRIPT_SEQUENCE_TICK(seq_Two_Handed_Drop, char_script_Human) // FUNCTION: SHH 0x10b46da0 // FUNCTION: SHH360 0x82e28f10
 
 SCRIPT_SEQUENCE_INSTANCE(seq_Two_Handed_Drop) // FUNCTION: SHH360 0x82e29c20
+
+// FUNCTION: SHH360 0x831d6890 static ??__Eseq_One_Handed_Pickup_Ground_inst@seq_One_Handed_Pickup_Ground_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831d6908 static ??__Eseq_One_Handed_Pickup_High_inst@seq_One_Handed_Pickup_High_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831d6980 static ??__Eseq_One_Handed_Pickup_Table_inst@seq_One_Handed_Pickup_Table_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831d69f8 static ??__Eseq_One_Handed_Drop_inst@seq_One_Handed_Drop_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831d6a70 static ??__Eseq_Two_Handed_Pickup_Ground_inst@seq_Two_Handed_Pickup_Ground_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831d6ae8 static ??__Eseq_Two_Handed_Pickup_High_inst@seq_Two_Handed_Pickup_High_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831d6b60 static ??__Eseq_Two_Handed_Pickup_Table_inst@seq_Two_Handed_Pickup_Table_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831d6bd8 static ??__Eseq_Two_Handed_Drop_inst@seq_Two_Handed_Drop_namespace@@YAXXZ
+// FUNCTION: SHH360 0x83309c10 static ??__Fseq_One_Handed_Pickup_Ground_inst@seq_One_Handed_Pickup_Ground_namespace@@YAXXZ
+// FUNCTION: SHH360 0x83309c68 static ??__Fseq_One_Handed_Pickup_High_inst@seq_One_Handed_Pickup_High_namespace@@YAXXZ
+// FUNCTION: SHH360 0x83309cc0 static ??__Fseq_One_Handed_Pickup_Table_inst@seq_One_Handed_Pickup_Table_namespace@@YAXXZ
+// FUNCTION: SHH360 0x83309d18 static ??__Fseq_One_Handed_Drop_inst@seq_One_Handed_Drop_namespace@@YAXXZ
+// FUNCTION: SHH360 0x83309d70 static ??__Fseq_Two_Handed_Pickup_Ground_inst@seq_Two_Handed_Pickup_Ground_namespace@@YAXXZ
+// FUNCTION: SHH360 0x83309dc8 static ??__Fseq_Two_Handed_Pickup_High_inst@seq_Two_Handed_Pickup_High_namespace@@YAXXZ
+// FUNCTION: SHH360 0x83309e20 static ??__Fseq_Two_Handed_Pickup_Table_inst@seq_Two_Handed_Pickup_Table_namespace@@YAXXZ
+// FUNCTION: SHH360 0x83309e78 static ??__Fseq_Two_Handed_Drop_inst@seq_Two_Handed_Drop_namespace@@YAXXZ

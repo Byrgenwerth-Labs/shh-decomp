@@ -166,3 +166,18 @@ SCRIPT_SEQUENCE_EVENTS(seq_IMS_Alex_Winning_Reverse_GR) // FUNCTION: SHH 0x10932
 SCRIPT_SEQUENCE_TICK(seq_IMS_Alex_Winning_Reverse_GR, char_script_Judge) // FUNCTION: SHH 0x109324d0 // FUNCTION: SHH360 0x82cb72b8
 
 SCRIPT_SEQUENCE_INSTANCE(seq_IMS_Alex_Winning_Reverse_GR) // FUNCTION: SHH360 0x82cb7d30
+
+// FUNCTION: SHH360 0x831ad340 static ??__Eseq_IMS_Alex_Chair_Idle_GR_inst@seq_IMS_Alex_Chair_Idle_GR_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831ad3b8 static ??__Eseq_IMS_Alex_Chair_Struggle_Straps_GR_inst@seq_IMS_Alex_Chair_Struggle_Straps_GR_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831ad430 static ??__Eseq_IMS_Alex_Chair_Straps_Reverse_GR_inst@seq_IMS_Alex_Chair_Straps_Reverse_GR_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831ad4a8 static ??__Eseq_IMS_Alex_Losing_GR_inst@seq_IMS_Alex_Losing_GR_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831ad520 static ??__Eseq_IMS_Alex_Losing_Reverse_GR_inst@seq_IMS_Alex_Losing_Reverse_GR_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831ad598 static ??__Eseq_IMS_Alex_Winning_GR_inst@seq_IMS_Alex_Winning_GR_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831ad610 static ??__Eseq_IMS_Alex_Winning_Reverse_GR_inst@seq_IMS_Alex_Winning_Reverse_GR_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832eb990 static ??__Fseq_IMS_Alex_Chair_Idle_GR_inst@seq_IMS_Alex_Chair_Idle_GR_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832eb9e8 static ??__Fseq_IMS_Alex_Chair_Struggle_Straps_GR_inst@seq_IMS_Alex_Chair_Struggle_Straps_GR_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832eba40 static ??__Fseq_IMS_Alex_Chair_Straps_Reverse_GR_inst@seq_IMS_Alex_Chair_Straps_Reverse_GR_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832eba98 static ??__Fseq_IMS_Alex_Losing_GR_inst@seq_IMS_Alex_Losing_GR_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832ebaf0 static ??__Fseq_IMS_Alex_Losing_Reverse_GR_inst@seq_IMS_Alex_Losing_Reverse_GR_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832ebb48 static ??__Fseq_IMS_Alex_Winning_GR_inst@seq_IMS_Alex_Winning_GR_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832ebba0 static ??__Fseq_IMS_Alex_Winning_Reverse_GR_inst@seq_IMS_Alex_Winning_Reverse_GR_namespace@@YAXXZ

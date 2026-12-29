@@ -1177,3 +1177,8 @@ void char_script_BloodBoss::ExecuteConditionalScripts(float elapsed) // FUNCTION
 // FUNCTION: SHH360 0x82cbfef8 ??0?$TScriptStateImpl@Uchar_script_BloodBoss@@@scripting@@QAA@PAUchar_script_BloodBoss@@PBDIH@Z
 // FUNCTION: SHH360 0x82cbff70 ?GetRTTIName@?$TScriptStateImpl@Uchar_script_BloodBoss@@@scripting@@SAPBDXZ
 // FUNCTION: SHH360 0x82cc1750 ?GetRTTI@?$TScriptStateImpl@Uchar_script_BloodBoss@@@scripting@@SA?AUTTypeInfoPrim@@XZ
+
+// FUNCTION: SHH360 0x82cbfd90 ??1char_script_Nightmare@@UAA@XZ
+// FUNCTION: SHH360 0x82cbfe38 ??1char_script_BloodBoss@@UAA@XZ
+// FUNCTION: SHH360 0x831ae1e0 static ??__Etmp_cs_BloodBoss_@@YAXXZ
+// FUNCTION: SHH360 0x832ec400 static ??__FclassInfo@?1??SetupClassInfo@char_script_BloodBoss@@UAAXXZ@YAXXZ

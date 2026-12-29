@@ -757,3 +757,8 @@ template void opt::detail::MoveOpt<TUVScrollMesh*, TUVScrollMesh*>(TUVScrollMesh
 // FUNCTION: SHH360 0x8239a970 ??$Move@PAUTUVScrollMesh@@PAU1@@opt@@YAXPAUTUVScrollMesh@@00@Z
 // FUNCTION: SHH360 0x8239b140 ??$Prop_AddGrpList_@UTUVScrollMesh@@@TScriptDef@@QAAPAUTProperty@@PBDAAU?$TArray@UTUVScrollMesh@@@@FG0H@Z
 // FUNCTION: SHH360 0x82396538 ?SlayEd_QueryDrawSpriteID@IUVScrollControl@@QAAPBDXZ
+
+// FUNCTION: SHH360 0x82398bc8 static ?InitScrollMesh@@YAXPAUTUVScrollMesh@@@Z
+// FUNCTION: SHH360 0x82399850 ?SlayEd_QueryDrawInfo@IUVScrollControl@@QAAXAAU?$TArray@PAUTInstRenderData@@@@@Z
+// FUNCTION: SHH360 0x8318df58 static ??__E__s_IUVScrollControlScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832de120 static ??__F__s_IUVScrollControlScriptDef@@YAXXZ

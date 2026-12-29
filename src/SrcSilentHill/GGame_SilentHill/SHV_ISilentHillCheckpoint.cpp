@@ -378,3 +378,10 @@ template IInstance* TScriptDefTemplate<ISilentHillGameOver>::CreateDefaultInstan
 // FUNCTION: SHH360 0x82b2f6f8 ?GetParentTypeInfo@TInstRenderDataCylinder@@UBA?AUTTypeInfoPrim@@XZ
 // FUNCTION: SHH360 0x82b2f730 ?GetRTTI@ISilentHillCheckpoint@@SA?AUTTypeInfoPrim@@XZ
 // FUNCTION: SHH360 0x82b2f768 ?GetRTTI@ISilentHillSavePoint@@SA?AUTTypeInfoPrim@@XZ
+
+// FUNCTION: SHH360 0x83197818 static ??__E__s_ISilentHillCheckpointScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x83197888 static ??__E__s_ISilentHillSavePointScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x831978f8 static ??__E__s_ISilentHillGameOverScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832e0868 static ??__F__s_ISilentHillCheckpointScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832e0878 static ??__F__s_ISilentHillSavePointScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832e0888 static ??__F__s_ISilentHillGameOverScriptDef@@YAXXZ

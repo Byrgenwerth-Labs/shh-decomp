@@ -145,3 +145,50 @@ SCRIPT_SEQUENCE_EVENTS(seq_Lillian_Crucified_Idle) // FUNCTION: SHH 0x109363f0 /
 SCRIPT_SEQUENCE_TICK(seq_Lillian_Crucified_Idle, char_script_Lillian) // FUNCTION: SHH 0x10936510 // FUNCTION: SHH360 0x82cb8bd8
 
 SCRIPT_SEQUENCE_INSTANCE(seq_Lillian_Crucified_Idle) // FUNCTION: SHH360 0x82cba860
+
+// FUNCTION: SHH360 0x831ad6d0 static ??__Eseq_LIL_RockingChair_Idle_inst@seq_LIL_RockingChair_Idle_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831ad748 static ??__Eseq_LIL_RockingChair_Rock_inst@seq_LIL_RockingChair_Rock_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831ad7c0 static ??__Eseq_LIL_Rocking_Trans_Idle_inst@seq_LIL_Rocking_Trans_Idle_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831ad838 static ??__Eseq_LIL_HeadBobble_inst@seq_LIL_HeadBobble_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831ad8b0 static ??__Eseq_LIL_HeadBobbleVar_inst@seq_LIL_HeadBobbleVar_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831ad928 static ??__Eseq_LIL_HeadNod_inst@seq_LIL_HeadNod_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831ad9a0 static ??__Eseq_LIL_HeadShake_inst@seq_LIL_HeadShake_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831ada18 static ??__Eseq_LIL_HeadShakeVar_inst@seq_LIL_HeadShakeVar_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831ada90 static ??__Eseq_LIL_HeadShakeBobble_inst@seq_LIL_HeadShakeBobble_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831adb08 static ??__Eseq_LIL_HeadTiltBobble_inst@seq_LIL_HeadTiltBobble_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831adb80 static ??__Eseq_LIL_HeadTiltHold_inst@seq_LIL_HeadTiltHold_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831adbf8 static ??__Eseq_LIL_HeadTiltR_inst@seq_LIL_HeadTiltR_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831adc70 static ??__Eseq_LIL_LookL_inst@seq_LIL_LookL_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831adce8 static ??__Eseq_LIL_LookL_Var_inst@seq_LIL_LookL_Var_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831add60 static ??__Eseq_LIL_LookL_HeadBobble_inst@seq_LIL_LookL_HeadBobble_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831addd8 static ??__Eseq_LIL_LookL_HeadShake_inst@seq_LIL_LookL_HeadShake_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831ade50 static ??__Eseq_LIL_LookR_inst@seq_LIL_LookR_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831adec8 static ??__Eseq_LIL_LookR_Var_inst@seq_LIL_LookR_Var_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831adf40 static ??__Eseq_LIL_NodDownUpOnce_inst@seq_LIL_NodDownUpOnce_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831adfb8 static ??__Eseq_LIL_SlightHeadBobble_inst@seq_LIL_SlightHeadBobble_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831ae030 static ??__Eseq_LIL_HeadDownHold_inst@seq_LIL_HeadDownHold_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831ae0a8 static ??__Eseq_LIL_HeadDownShake_inst@seq_LIL_HeadDownShake_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831ae120 static ??__Eseq_Lillian_Crucified_Idle_inst@seq_Lillian_Crucified_Idle_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832ebc08 static ??__Fseq_LIL_RockingChair_Idle_inst@seq_LIL_RockingChair_Idle_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832ebc60 static ??__Fseq_LIL_RockingChair_Rock_inst@seq_LIL_RockingChair_Rock_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832ebcb8 static ??__Fseq_LIL_Rocking_Trans_Idle_inst@seq_LIL_Rocking_Trans_Idle_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832ebd10 static ??__Fseq_LIL_HeadBobble_inst@seq_LIL_HeadBobble_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832ebd68 static ??__Fseq_LIL_HeadBobbleVar_inst@seq_LIL_HeadBobbleVar_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832ebdc0 static ??__Fseq_LIL_HeadNod_inst@seq_LIL_HeadNod_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832ebe18 static ??__Fseq_LIL_HeadShake_inst@seq_LIL_HeadShake_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832ebe70 static ??__Fseq_LIL_HeadShakeVar_inst@seq_LIL_HeadShakeVar_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832ebec8 static ??__Fseq_LIL_HeadShakeBobble_inst@seq_LIL_HeadShakeBobble_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832ebf20 static ??__Fseq_LIL_HeadTiltBobble_inst@seq_LIL_HeadTiltBobble_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832ebf78 static ??__Fseq_LIL_HeadTiltHold_inst@seq_LIL_HeadTiltHold_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832ebfd0 static ??__Fseq_LIL_HeadTiltR_inst@seq_LIL_HeadTiltR_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832ec028 static ??__Fseq_LIL_LookL_inst@seq_LIL_LookL_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832ec080 static ??__Fseq_LIL_LookL_Var_inst@seq_LIL_LookL_Var_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832ec0d8 static ??__Fseq_LIL_LookL_HeadBobble_inst@seq_LIL_LookL_HeadBobble_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832ec130 static ??__Fseq_LIL_LookL_HeadShake_inst@seq_LIL_LookL_HeadShake_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832ec188 static ??__Fseq_LIL_LookR_inst@seq_LIL_LookR_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832ec1e0 static ??__Fseq_LIL_LookR_Var_inst@seq_LIL_LookR_Var_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832ec238 static ??__Fseq_LIL_NodDownUpOnce_inst@seq_LIL_NodDownUpOnce_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832ec290 static ??__Fseq_LIL_SlightHeadBobble_inst@seq_LIL_SlightHeadBobble_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832ec2e8 static ??__Fseq_LIL_HeadDownHold_inst@seq_LIL_HeadDownHold_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832ec340 static ??__Fseq_LIL_HeadDownShake_inst@seq_LIL_HeadDownShake_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832ec398 static ??__Fseq_Lillian_Crucified_Idle_inst@seq_Lillian_Crucified_Idle_namespace@@YAXXZ

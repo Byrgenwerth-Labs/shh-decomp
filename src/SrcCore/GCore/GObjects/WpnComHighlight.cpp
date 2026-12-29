@@ -290,7 +290,7 @@ void TWeaponComponentHighlight::RemoveHighlight() // FUNCTION: SHH 0x1045f730 //
 
 
 
-void TWeaponComponentHighlight::SetTint() // FUNCTION: SHH 0x1045f8b0 // STUB: SHH360 0x824b9298
+void TWeaponComponentHighlight::SetTint() // FUNCTION: SHH 0x1045f8b0 // FUNCTION: SHH360 0x824b9298
 {
 	if (m_meshIDX != 0xffff)
 	{

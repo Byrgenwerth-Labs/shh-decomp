@@ -158,3 +158,5 @@ template void TXMLPropertyTextStreamWriter::XML_ElementList<TWeaponRecoilData>(T
 // FUNCTION: SHH360 0x82baa3f8 ?AddAndGet@?$TArray@UTWeaponRecoilData@@@@QAAAAUTWeaponRecoilData@@ABU2@@Z
 // FUNCTION: SHH360 0x82baa498 ??$XML_SerializationDelegate@UTWeaponRecoilData@@@@YAXAAUTWeaponRecoilData@@AAUTXMLPropertyFormatter@@@Z
 // FUNCTION: SHH360 0x82baa9d8 ??$XML_ElementList@UTWeaponRecoilData@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTWeaponRecoilData@@@@H@Z
+
+// FUNCTION: SHH360 0x832e0b38 static ??__FidsAny@?8??Event_Bump@TWeaponComponentWallRecoil@@UAAXABUTEventParams_Bump@@AAUTEventOutput_Bump@@@Z@YAXXZ

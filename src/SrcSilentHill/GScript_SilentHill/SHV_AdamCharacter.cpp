@@ -215,3 +215,6 @@ void char_script_Adam::ExecuteConditionalScripts(float elapsed) // FUNCTION: SHH
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x10937bf0 ??_Gchar_script_Adam@@UAEPAXI@Z // FUNCTION: SHH360 0x82cbbc18
 // FUNCTION: SHH360 0x82cbbb60 ??1char_script_Adam@@UAA@XZ
+
+// FUNCTION: SHH360 0x831ae198 static ??__Etmp_cs_Adam_@@YAXXZ
+// FUNCTION: SHH360 0x832ec3f0 static ??__FclassInfo@?1??SetupClassInfo@char_script_Adam@@UAAXXZ@YAXXZ

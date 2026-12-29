@@ -437,3 +437,44 @@ SCRIPT_SEQUENCE_EVENTS(seq_Josh_Beckon3) // FUNCTION: SHH 0x109231e0 // FUNCTION
 SCRIPT_SEQUENCE_TICK(seq_Josh_Beckon3, char_script_Joshua) // FUNCTION: SHH 0x109232f0 // FUNCTION: SHH360 0x82caa098
 
 SCRIPT_SEQUENCE_INSTANCE(seq_Josh_Beckon3) // FUNCTION: SHH360 0x82cac0a0
+
+// FUNCTION: SHH360 0x831aa4c0 static ??__Eseq_Josh_WalkF_inst@seq_Josh_WalkF_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831aa538 static ??__Eseq_Josh_RunF_inst@seq_Josh_RunF_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831aa5b0 static ??__Eseq_Josh_TurnL_90_inst@seq_Josh_TurnL_90_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831aa628 static ??__Eseq_Josh_TurnR_90_inst@seq_Josh_TurnR_90_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831aa6a0 static ??__Eseq_Josh_TurnL_180_inst@seq_Josh_TurnL_180_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831aa718 static ??__Eseq_Josh_TurnR_180_inst@seq_Josh_TurnR_180_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831aa790 static ??__Eseq_Josh_TurnR_180_torun_inst@seq_Josh_TurnR_180_torun_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831aa808 static ??__Eseq_Josh_TurnR_90_ToRun_inst@seq_Josh_TurnR_90_ToRun_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831aa880 static ??__Eseq_Josh_TurnL_90_ToRun_inst@seq_Josh_TurnL_90_ToRun_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831aa8f8 static ??__Eseq_Josh_Idle_inst@seq_Josh_Idle_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831aa970 static ??__Eseq_Josh_Idle_Look1_inst@seq_Josh_Idle_Look1_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831aa9e8 static ??__Eseq_Josh_Idle_Look2_inst@seq_Josh_Idle_Look2_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831aaa60 static ??__Eseq_Josh_Idle_Sway_inst@seq_Josh_Idle_Sway_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831aaad8 static ??__Eseq_Josh_Cower_inst@seq_Josh_Cower_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831aab50 static ??__Eseq_Josh_Cower_To_Idle_inst@seq_Josh_Cower_To_Idle_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831aabc8 static ??__Eseq_Josh_Drawing_inst@seq_Josh_Drawing_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831aac40 static ??__Eseq_Josh_Drawing_To_Idle_inst@seq_Josh_Drawing_To_Idle_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831aacb8 static ??__Eseq_Josh_Beckon1_inst@seq_Josh_Beckon1_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831aad30 static ??__Eseq_Josh_Beckon2_inst@seq_Josh_Beckon2_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831aada8 static ??__Eseq_Josh_Beckon3_inst@seq_Josh_Beckon3_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832e97c0 static ??__Fseq_Josh_WalkF_inst@seq_Josh_WalkF_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832e9818 static ??__Fseq_Josh_RunF_inst@seq_Josh_RunF_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832e9870 static ??__Fseq_Josh_TurnL_90_inst@seq_Josh_TurnL_90_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832e98c8 static ??__Fseq_Josh_TurnR_90_inst@seq_Josh_TurnR_90_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832e9920 static ??__Fseq_Josh_TurnL_180_inst@seq_Josh_TurnL_180_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832e9978 static ??__Fseq_Josh_TurnR_180_inst@seq_Josh_TurnR_180_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832e99d0 static ??__Fseq_Josh_TurnR_180_torun_inst@seq_Josh_TurnR_180_torun_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832e9a28 static ??__Fseq_Josh_TurnR_90_ToRun_inst@seq_Josh_TurnR_90_ToRun_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832e9a80 static ??__Fseq_Josh_TurnL_90_ToRun_inst@seq_Josh_TurnL_90_ToRun_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832e9ad8 static ??__Fseq_Josh_Idle_inst@seq_Josh_Idle_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832e9b30 static ??__Fseq_Josh_Idle_Look1_inst@seq_Josh_Idle_Look1_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832e9b88 static ??__Fseq_Josh_Idle_Look2_inst@seq_Josh_Idle_Look2_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832e9be0 static ??__Fseq_Josh_Idle_Sway_inst@seq_Josh_Idle_Sway_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832e9c38 static ??__Fseq_Josh_Cower_inst@seq_Josh_Cower_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832e9c90 static ??__Fseq_Josh_Cower_To_Idle_inst@seq_Josh_Cower_To_Idle_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832e9ce8 static ??__Fseq_Josh_Drawing_inst@seq_Josh_Drawing_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832e9d40 static ??__Fseq_Josh_Drawing_To_Idle_inst@seq_Josh_Drawing_To_Idle_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832e9d98 static ??__Fseq_Josh_Beckon1_inst@seq_Josh_Beckon1_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832e9df0 static ??__Fseq_Josh_Beckon2_inst@seq_Josh_Beckon2_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832e9e48 static ??__Fseq_Josh_Beckon3_inst@seq_Josh_Beckon3_namespace@@YAXXZ

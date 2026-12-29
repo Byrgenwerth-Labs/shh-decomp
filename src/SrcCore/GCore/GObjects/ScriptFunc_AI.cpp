@@ -1492,3 +1492,6 @@ template void TArray<TAIBranch*>::Erase(TAIBranch**, TAIBranch**);
 // FUNCTION: SHH360 0x8258ebf8 ??$Move@PAPAUTAIBranch@@PAPAU1@@opt@@YAXPAPAUTAIBranch@@00@Z
 // FUNCTION: SHH360 0x8258ec80 ?GetMySequence@TScriptCharacter@scripting@@QBAABUTSequenceMapping@2@F@Z
 // FUNCTION: SHH360 0x8258fbb0 ??$Move@PAUTAICounterRule@@PAU1@@opt@@YAXPAUTAICounterRule@@00@Z
+
+// FUNCTION: SHH360 0x832decc0 static ??__FinvalidAggression@?3??AI_GetAggressionLevel@TScriptCharacter@scripting@@QAAABUTIDString@@XZ@YAXXZ
+// FUNCTION: SHH360 0x832decd0 static ??__FdummyString@?7??AI_GetInterestPointType@TScriptCharacter@scripting@@QAAABUTIDString@@XZ@YAXXZ

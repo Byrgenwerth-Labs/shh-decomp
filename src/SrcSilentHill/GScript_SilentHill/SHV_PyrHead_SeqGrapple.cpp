@@ -33,3 +33,6 @@ SCRIPT_SEQUENCE_EVENTS(seq_PH_Grapple) // FUNCTION: SHH 0x10a631f0 ?InitEvents@s
 SCRIPT_SEQUENCE_TICK(seq_PH_Grapple, char_script_PyramidHead) // FUNCTION: SHH 0x10a63390 ?InternalTick@seq_PH_Grapple@seq_PH_Grapple_namespace@@UAEXPAUTScriptCharacter@scripting@@M@Z // FUNCTION: SHH360 0x82d93100
 
 SCRIPT_SEQUENCE_INSTANCE(seq_PH_Grapple) // FUNCTION: SHH360 0x82d93240
+
+// FUNCTION: SHH360 0x831c7de8 static ??__Eseq_PH_Grapple_inst@seq_PH_Grapple_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832ff0b8 static ??__Fseq_PH_Grapple_inst@seq_PH_Grapple_namespace@@YAXXZ

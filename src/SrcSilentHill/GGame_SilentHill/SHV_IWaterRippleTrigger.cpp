@@ -293,7 +293,7 @@ template TWaterRippleCharacterData* placement_new<TWaterRippleCharacterData, TWa
 
 
 
-void IWaterRippleTrigger::Trigger() // FUNCTION: SHH 0x10e3cf50 // STUB: SHH360 0x82b383d8
+void IWaterRippleTrigger::Trigger() // FUNCTION: SHH 0x10e3cf50 // FUNCTION: SHH360 0x82b383d8
 {
 	if (m_SimulationIsAllocated)
 		return;
@@ -618,7 +618,7 @@ bool IWaterRippleTrigger::Init() // FUNCTION: SHH 0x10e3c730 // FUNCTION: SHH360
 
 
 
-TRndRenderable* IWaterRippleTrigger::GetRenderable() // FUNCTION: SHH 0x10e3ecc0 // STUB: SHH360 0x82b37ae8
+TRndRenderable* IWaterRippleTrigger::GetRenderable() // FUNCTION: SHH 0x10e3ecc0 // FUNCTION: SHH360 0x82b37ae8
 {
 	TRndRenderable* pRenderable = 0;
 	TResource_Base* pResource = 0;
@@ -989,3 +989,9 @@ template TWaterRippleParticleData* TArray<TWaterRippleParticleData>::Allocate(in
 // FUNCTION: SHH360 0x82b39f98 ??0?$TProperty_GroupList@UTWaterRippleParticleData@@@@QAA@PBDH@Z
 // FUNCTION: SHH360 0x82b3a408 ??0?$TProperty_GroupList@UTWaterRippleParticleData@@@@QAA@XZ
 // FUNCTION: SHH360 0x82b3b838 ??$Prop_AddGrpList_@UTWaterRippleParticleData@@@TScriptDef@@QAAPAUTProperty@@PBDAAU?$TArray@UTWaterRippleParticleData@@@@FG0H@Z
+
+// FUNCTION: SHH360 0x82b358d0 ?GetCurrentBoundBox@TRndModel@@QBAXGAAUTBoundBox@@@Z
+// FUNCTION: SHH360 0x83197d58 static ??__E__s_IWaterRippleTriggerScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x83197dc8 static ??__E__s_IWaterRipplePointScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832e0928 static ??__F__s_IWaterRippleTriggerScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832e0938 static ??__F__s_IWaterRipplePointScriptDef@@YAXXZ

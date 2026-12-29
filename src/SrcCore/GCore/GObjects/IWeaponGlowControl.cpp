@@ -100,3 +100,6 @@ void IWeaponGlowControl::UnTrigger() // FUNCTION: SHH 0x1044df30 // FUNCTION: SH
 // FUNCTION: SHH360 0x824adc80 ?MoveToNewBuffer@?$TArray@_N@@AAAXXZ
 // FUNCTION: SHH360 0x824ade60 ?Add@?$TArray@_N@@QAAHAB_N@Z
 // FUNCTION: SHH360 0x824ae120 ?SlayEd_QueryDrawInfo@IWeaponGlowControl@@QAAXAAU?$TArray@PAUTInstRenderData@@@@@Z
+
+// FUNCTION: SHH360 0x8318fed8 static ??__E__s_IWeaponGlowControlScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832de8b0 static ??__F__s_IWeaponGlowControlScriptDef@@YAXXZ

@@ -340,3 +340,34 @@ SCRIPT_SEQUENCE_EVENTS(seq_Alex_HeadPain_Out) // FUNCTION: SHH 0x10b08e00 // FUN
 SCRIPT_SEQUENCE_TICK(seq_Alex_HeadPain_Out, char_script_Human) // FUNCTION: SHH 0x10b08f10 // FUNCTION: SHH360 0x82df7fa0
 
 SCRIPT_SEQUENCE_INSTANCE(seq_Alex_HeadPain_Out) // FUNCTION: SHH360 0x82df9780
+
+// FUNCTION: SHH360 0x831ce640 static ??__Eseq_Human_R1_Fear_inst@seq_Human_R1_Fear_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831ce6b8 static ??__Eseq_Human_R2_Fear_inst@seq_Human_R2_Fear_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831ce730 static ??__Eseq_Human_R3_Fear_In_inst@seq_Human_R3_Fear_In_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831ce7a8 static ??__Eseq_Human_R3_Fear_Loop_inst@seq_Human_R3_Fear_Loop_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831ce820 static ??__Eseq_Human_R3_Fear_Out_inst@seq_Human_R3_Fear_Out_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831ce898 static ??__Eseq_Human_Cower_In_inst@seq_Human_Cower_In_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831ce910 static ??__Eseq_Human_Cower_Loop_inst@seq_Human_Cower_Loop_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831ce988 static ??__Eseq_Human_Cower_Out_inst@seq_Human_Cower_Out_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831cea00 static ??__Eseq_Human_Gesture_PointAhead_inst@seq_Human_Gesture_PointAhead_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831cea78 static ??__Eseq_Human_Gesture_PointDown_inst@seq_Human_Gesture_PointDown_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831ceaf0 static ??__Eseq_Human_Gesture_Halt_inst@seq_Human_Gesture_Halt_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831ceb68 static ??__Eseq_Human_Gesture_Follow_inst@seq_Human_Gesture_Follow_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831cebe0 static ??__Eseq_Alex_Push_Button_inst@seq_Alex_Push_Button_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831cec58 static ??__Eseq_Alex_HeadPain_In_inst@seq_Alex_HeadPain_In_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831cecd0 static ??__Eseq_Alex_HeadPain_Out_inst@seq_Alex_HeadPain_Out_namespace@@YAXXZ
+// FUNCTION: SHH360 0x83303c80 static ??__Fseq_Human_R1_Fear_inst@seq_Human_R1_Fear_namespace@@YAXXZ
+// FUNCTION: SHH360 0x83303cd8 static ??__Fseq_Human_R2_Fear_inst@seq_Human_R2_Fear_namespace@@YAXXZ
+// FUNCTION: SHH360 0x83303d30 static ??__Fseq_Human_R3_Fear_In_inst@seq_Human_R3_Fear_In_namespace@@YAXXZ
+// FUNCTION: SHH360 0x83303d88 static ??__Fseq_Human_R3_Fear_Loop_inst@seq_Human_R3_Fear_Loop_namespace@@YAXXZ
+// FUNCTION: SHH360 0x83303de0 static ??__Fseq_Human_R3_Fear_Out_inst@seq_Human_R3_Fear_Out_namespace@@YAXXZ
+// FUNCTION: SHH360 0x83303e38 static ??__Fseq_Human_Cower_In_inst@seq_Human_Cower_In_namespace@@YAXXZ
+// FUNCTION: SHH360 0x83303e90 static ??__Fseq_Human_Cower_Loop_inst@seq_Human_Cower_Loop_namespace@@YAXXZ
+// FUNCTION: SHH360 0x83303ee8 static ??__Fseq_Human_Cower_Out_inst@seq_Human_Cower_Out_namespace@@YAXXZ
+// FUNCTION: SHH360 0x83303f40 static ??__Fseq_Human_Gesture_PointAhead_inst@seq_Human_Gesture_PointAhead_namespace@@YAXXZ
+// FUNCTION: SHH360 0x83303f98 static ??__Fseq_Human_Gesture_PointDown_inst@seq_Human_Gesture_PointDown_namespace@@YAXXZ
+// FUNCTION: SHH360 0x83303ff0 static ??__Fseq_Human_Gesture_Halt_inst@seq_Human_Gesture_Halt_namespace@@YAXXZ
+// FUNCTION: SHH360 0x83304048 static ??__Fseq_Human_Gesture_Follow_inst@seq_Human_Gesture_Follow_namespace@@YAXXZ
+// FUNCTION: SHH360 0x833040a0 static ??__Fseq_Alex_Push_Button_inst@seq_Alex_Push_Button_namespace@@YAXXZ
+// FUNCTION: SHH360 0x833040f8 static ??__Fseq_Alex_HeadPain_In_inst@seq_Alex_HeadPain_In_namespace@@YAXXZ
+// FUNCTION: SHH360 0x83304150 static ??__Fseq_Alex_HeadPain_Out_inst@seq_Alex_HeadPain_Out_namespace@@YAXXZ

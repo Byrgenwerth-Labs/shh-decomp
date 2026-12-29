@@ -503,3 +503,10 @@ template IPointWarp::TWarpData* TArray<IPointWarp::TWarpData>::Insert(IPointWarp
 // FUNCTION: SHH360 0x824c2800 ??$Add@PBUTLightEffectInfo@@@?$TArray@UTLightEffectInfo@@@@QAAXPBUTLightEffectInfo@@0@Z
 // FUNCTION: SHH360 0x824c3488 ?Add@?$TArray@UTLightEffectInfo@@@@QAAXABU1@@Z
 // FUNCTION: SHH360 0x824c34f8 ??4?$TArray@UTLightEffectInfo@@@@QAAAAU0@ABU0@@Z
+
+// FUNCTION: SHH360 0x8318ff48 static ??__E__s_IPointScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x8318ffb8 static ??__E__s_IPointWarpScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x83190028 static ??__E__s_IPointSpawnPlayerScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832de910 static ??__F__s_IPointScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832de920 static ??__F__s_IPointWarpScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832de930 static ??__F__s_IPointSpawnPlayerScriptDef@@YAXXZ

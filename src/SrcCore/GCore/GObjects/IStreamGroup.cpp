@@ -136,3 +136,6 @@ void IStreamGroup::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList) // FUNC
 // FUNCTION: SHH360 0x823958a8 ??0?$TScriptDefTemplate@UIStreamGroup@@@@QAA@PBD0IH@Z
 // FUNCTION: SHH360 0x82395a18 ??0?$IInstancePtr@UIStreamBucket@@@@QAA@XZ
 // FUNCTION: SHH360 0x82395a30 ??4?$IInstancePtr@UIStreamBucket@@@@QAAAAU0@PAUIStreamBucket@@@Z
+
+// FUNCTION: SHH360 0x8318dee8 static ??__E__s_IStreamGroupScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832de110 static ??__F__s_IStreamGroupScriptDef@@YAXXZ

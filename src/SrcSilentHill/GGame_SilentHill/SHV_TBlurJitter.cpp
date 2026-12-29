@@ -39,7 +39,7 @@ void TBlurJitter::Reset() // FUNCTION: SHH 0x10df0da0 // FUNCTION: SHH360 0x82b0
 	m_pTGMMesh = 0;
 }
 
-void TBlurJitter::Start() // FUNCTION: SHH 0x10df0dc0 // STUB: SHH360 0x82b052d0
+void TBlurJitter::Start() // FUNCTION: SHH 0x10df0dc0 // FUNCTION: SHH360 0x82b052d0
 {
 	TGMMesh* pTGMMesh = GetTGMMesh();
 
@@ -90,7 +90,7 @@ void TBlurJitter::Stop(TGMMesh* pTGMMesh) // FUNCTION: SHH 0x10df0f80 // FUNCTIO
 	m_pIMesh = pOldIMesh; m_pTGMMesh = pOldTGMMesh;
 }
 
-void TBlurJitter::Stop() // FUNCTION: SHH 0x10df0fd0 // STUB: SHH360 0x82b05460
+void TBlurJitter::Stop() // FUNCTION: SHH 0x10df0fd0 // FUNCTION: SHH360 0x82b05460
 {
 	if (m_pIMesh)
 	{

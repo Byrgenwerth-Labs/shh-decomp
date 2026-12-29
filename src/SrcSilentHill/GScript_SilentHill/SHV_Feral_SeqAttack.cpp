@@ -1209,3 +1209,42 @@ SCRIPT_SEQUENCE_EVENTS(seq_Feral_QuickBite) // FUNCTION: SHH 0x10969080 // FUNCT
 SCRIPT_SEQUENCE_TICK(seq_Feral_QuickBite, char_script_Feral) // FUNCTION: SHH 0x10969490 // FUNCTION: SHH360 0x82cdc578
 	c.Melee_OfferPerfectDefense("Dodge_L", 14, 24, 5);
 SCRIPT_SEQUENCE_INSTANCE(seq_Feral_QuickBite) // FUNCTION: SHH360 0x82cdfb98
+
+// FUNCTION: SHH360 0x831b13a8 static ??__Eseq_Feral_Grapple_Attempt_inst@seq_Feral_Grapple_Attempt_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831b1420 static ??__Eseq_Feral_BackGrapple_Attempt_inst@seq_Feral_BackGrapple_Attempt_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831b1498 static ??__Eseq_Feral_Grapple_Attempt_StalkRight_inst@seq_Feral_Grapple_Attempt_StalkRight_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831b1510 static ??__Eseq_Feral_Grapple_Attempt_StalkLeft_inst@seq_Feral_Grapple_Attempt_StalkLeft_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831b1588 static ??__Eseq_Feral_Knockdown_AttemptL_inst@seq_Feral_Knockdown_AttemptL_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831b1600 static ??__Eseq_Feral_Knockdown_AttemptR_inst@seq_Feral_Knockdown_AttemptR_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831b1678 static ??__Eseq_Feral_ClawSwipe_inst@seq_Feral_ClawSwipe_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831b16f0 static ??__Eseq_Feral_ClawSwipe_StalkLeft_inst@seq_Feral_ClawSwipe_StalkLeft_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831b1768 static ??__Eseq_Feral_ClawSwipe_StalkRight_inst@seq_Feral_ClawSwipe_StalkRight_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831b17e0 static ??__Eseq_Feral_HeadButt_Left_inst@seq_Feral_HeadButt_Left_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831b1858 static ??__Eseq_Feral_HeadButt_Right_inst@seq_Feral_HeadButt_Right_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831b18d0 static ??__Eseq_Feral_RunF_Attack_inst@seq_Feral_RunF_Attack_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831b1948 static ??__Eseq_Feral_RunF_Attack2_inst@seq_Feral_RunF_Attack2_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831b19c0 static ??__Eseq_Feral_Chomp_Left_inst@seq_Feral_Chomp_Left_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831b1a38 static ??__Eseq_Feral_Chomp_Right_inst@seq_Feral_Chomp_Right_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831b1ab0 static ??__Eseq_Feral_Howl_inst@seq_Feral_Howl_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831b1b28 static ??__Eseq_Feral_Charge_inst@seq_Feral_Charge_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831b1ba0 static ??__Eseq_Feral_Charge1_inst@seq_Feral_Charge1_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831b1c18 static ??__Eseq_Feral_QuickBite_inst@seq_Feral_QuickBite_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832ee838 static ??__Fseq_Feral_Grapple_Attempt_inst@seq_Feral_Grapple_Attempt_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832ee890 static ??__Fseq_Feral_BackGrapple_Attempt_inst@seq_Feral_BackGrapple_Attempt_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832ee8e8 static ??__Fseq_Feral_Grapple_Attempt_StalkRight_inst@seq_Feral_Grapple_Attempt_StalkRight_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832ee940 static ??__Fseq_Feral_Grapple_Attempt_StalkLeft_inst@seq_Feral_Grapple_Attempt_StalkLeft_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832ee998 static ??__Fseq_Feral_Knockdown_AttemptL_inst@seq_Feral_Knockdown_AttemptL_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832ee9f0 static ??__Fseq_Feral_Knockdown_AttemptR_inst@seq_Feral_Knockdown_AttemptR_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832eea48 static ??__Fseq_Feral_ClawSwipe_inst@seq_Feral_ClawSwipe_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832eeaa0 static ??__Fseq_Feral_ClawSwipe_StalkLeft_inst@seq_Feral_ClawSwipe_StalkLeft_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832eeaf8 static ??__Fseq_Feral_ClawSwipe_StalkRight_inst@seq_Feral_ClawSwipe_StalkRight_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832eeb50 static ??__Fseq_Feral_HeadButt_Left_inst@seq_Feral_HeadButt_Left_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832eeba8 static ??__Fseq_Feral_HeadButt_Right_inst@seq_Feral_HeadButt_Right_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832eec00 static ??__Fseq_Feral_RunF_Attack_inst@seq_Feral_RunF_Attack_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832eec58 static ??__Fseq_Feral_RunF_Attack2_inst@seq_Feral_RunF_Attack2_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832eecb0 static ??__Fseq_Feral_Chomp_Left_inst@seq_Feral_Chomp_Left_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832eed08 static ??__Fseq_Feral_Chomp_Right_inst@seq_Feral_Chomp_Right_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832eed60 static ??__Fseq_Feral_Howl_inst@seq_Feral_Howl_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832eedb8 static ??__Fseq_Feral_Charge_inst@seq_Feral_Charge_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832eee10 static ??__Fseq_Feral_Charge1_inst@seq_Feral_Charge1_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832eee68 static ??__Fseq_Feral_QuickBite_inst@seq_Feral_QuickBite_namespace@@YAXXZ

@@ -127,3 +127,6 @@ return "toggleai";
 // FUNCTION: SHH360 0x82b305d0 ?GetRTTIName@IToggleAIEnabled@@SAPBDXZ
 // FUNCTION: SHH360 0x82b30708 ??$Prop_AddInstPtrList@UICharacter@@@TScriptDef@@QAAPAUTProperty@@PBDAAU?$TArray@U?$IInstancePtr@UICharacter@@@@@@FGABU?$TArray@UTTypeInfoPrim@@@@@Z
 // FUNCTION: SHH360 0x82b30728 ?GetRTTI@IToggleAIEnabled@@SA?AUTTypeInfoPrim@@XZ
+
+// FUNCTION: SHH360 0x83197968 static ??__E__s_IToggleAIEnabledScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832e0898 static ??__F__s_IToggleAIEnabledScriptDef@@YAXXZ

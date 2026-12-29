@@ -378,3 +378,24 @@ SCRIPT_SEQUENCE_EVENTS(seq_AxeHead_Crouch_Attack) // FUNCTION: SHH 0x10995d00 //
 SCRIPT_SEQUENCE_TICK(seq_AxeHead_Crouch_Attack, char_script_AxeHead) // FUNCTION: SHH 0x109960d0 // FUNCTION: SHH360 0x82cffc70
 
 SCRIPT_SEQUENCE_INSTANCE(seq_AxeHead_Crouch_Attack) // FUNCTION: SHH360 0x82d017a8
+
+// FUNCTION: SHH360 0x831b6238 static ??__Eseq_AxeHead_SliceUp_inst@seq_AxeHead_SliceUp_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831b62b0 static ??__Eseq_AxeHead_SliceLeft_inst@seq_AxeHead_SliceLeft_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831b6328 static ??__Eseq_AxeHead_SliceRight_inst@seq_AxeHead_SliceRight_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831b63a0 static ??__Eseq_AxeHead_ClawSwipe_inst@seq_AxeHead_ClawSwipe_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831b6418 static ??__Eseq_AxeHead_GrappleAttempt_inst@seq_AxeHead_GrappleAttempt_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831b6490 static ??__Eseq_AxeHead_Scream_inst@seq_AxeHead_Scream_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831b6508 static ??__Eseq_AxeHead_Desperation_inst@seq_AxeHead_Desperation_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831b6580 static ??__Eseq_AxeHead_DoorChop_inst@seq_AxeHead_DoorChop_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831b65f8 static ??__Eseq_AxeHead_Crouch_Idle_inst@seq_AxeHead_Crouch_Idle_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831b6670 static ??__Eseq_AxeHead_Crouch_Attack_inst@seq_AxeHead_Crouch_Attack_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832f21b0 static ??__Fseq_AxeHead_SliceUp_inst@seq_AxeHead_SliceUp_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832f2208 static ??__Fseq_AxeHead_SliceLeft_inst@seq_AxeHead_SliceLeft_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832f2260 static ??__Fseq_AxeHead_SliceRight_inst@seq_AxeHead_SliceRight_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832f22b8 static ??__Fseq_AxeHead_ClawSwipe_inst@seq_AxeHead_ClawSwipe_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832f2310 static ??__Fseq_AxeHead_GrappleAttempt_inst@seq_AxeHead_GrappleAttempt_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832f2368 static ??__Fseq_AxeHead_Scream_inst@seq_AxeHead_Scream_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832f23c0 static ??__Fseq_AxeHead_Desperation_inst@seq_AxeHead_Desperation_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832f2418 static ??__Fseq_AxeHead_DoorChop_inst@seq_AxeHead_DoorChop_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832f2470 static ??__Fseq_AxeHead_Crouch_Idle_inst@seq_AxeHead_Crouch_Idle_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832f24c8 static ??__Fseq_AxeHead_Crouch_Attack_inst@seq_AxeHead_Crouch_Attack_namespace@@YAXXZ

@@ -320,3 +320,6 @@ template IInstance* TScriptDefTemplate<ISilentHillStreamTrigger>::CreateDefaultI
 // FUNCTION: SHH360 0x82ba29e8 ??0?$IInstancePtr@UIStreamGroup@@@@QAA@H@Z
 // FUNCTION: SHH360 0x82ba2a80 ?GetRTTI@ISilentHillStreamTrigger@@SA?AUTTypeInfoPrim@@XZ
 // FUNCTION: SHH360 0x82ba31a0 ??A?$TArray@U?$IInstancePtr@UIStreamGroup@@@@@@QAAAAU?$IInstancePtr@UIStreamGroup@@@@H@Z
+
+// FUNCTION: SHH360 0x831987d0 static ??__E__s_ISilentHillStreamTriggerScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832e0b08 static ??__F__s_ISilentHillStreamTriggerScriptDef@@YAXXZ

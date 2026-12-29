@@ -1270,3 +1270,5 @@ template TProperty* TPropertySystem::Prop_AddData<TDirectorItemListImpl>(const c
 // FUNCTION: SHH360 0x826cdca0 ?GetRTTIName@IStreamedCinematicManager@@SAPBDXZ
 // FUNCTION: SHH360 0x826cdcd0 ?GetRTTI@IStreamedCinematicManager@@SA?AUTTypeInfoPrim@@XZ
 // FUNCTION: SHH360 0x826cf078 ??4TItemList@TDirectorItem@@QAAAAU01@ABU01@@Z
+
+// FUNCTION: SHH360 0x832df4a0 static ??__F__s_IDirectorScriptDef@@YAXXZ

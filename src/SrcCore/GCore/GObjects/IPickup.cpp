@@ -3398,3 +3398,14 @@ template TGlobalCue& TArray<TGlobalCue>::At(int);
 // FUNCTION: SHH360 0x82498fd0 ??0TFXEvent@@QAA@W4EParticleEventMsg@@HABUTVector@@1@Z
 // FUNCTION: SHH360 0x8249b040 ??A?$TArray@UTCapsuleDef@@@@QBAABUTCapsuleDef@@H@Z
 // FUNCTION: SHH360 0x8249b048 ??A?$TArray@UTGlobalCue@@@@QAAAAUTGlobalCue@@H@Z
+
+// FUNCTION: SHH360 0x8318fdf8 static ??__E__s_IPickupScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832de810 static ??__FPickupSound@?1??SetDefaultPickupSound@IPickup@@UAAXXZ@YAXXZ
+// FUNCTION: SHH360 0x832de820 static ??__Fid@?1??AttachToCharacter@IPickup@@UAAXPAUICharacter@@ABUTMatrix4@@F@Z@YAXXZ
+// FUNCTION: SHH360 0x832de830 static ??__Fid@?1??AttachToObject@IPickup@@UAAXPAUIObject@@ABUTMatrix4@@@Z@YAXXZ
+// FUNCTION: SHH360 0x832de840 static ??__Fid@?4??Attach@IPickup@@UAAXABUTIDString@@ABUTMatrix4@@@Z@YAXXZ
+// FUNCTION: SHH360 0x832de850 static ??__FidAttAux2@?CF@??Position@IPickup@@UAAXXZ@YAXXZ
+// FUNCTION: SHH360 0x832de860 static ??__FidAttAux1@?CE@??Position@IPickup@@UAAXXZ@YAXXZ
+// FUNCTION: SHH360 0x832de870 static ??__FidAttLH@?BE@??Position@IPickup@@UAAXXZ@YAXXZ
+// FUNCTION: SHH360 0x832de880 static ??__FidAttRH@?BE@??Position@IPickup@@UAAXXZ@YAXXZ
+// FUNCTION: SHH360 0x832de890 static ??__F__s_IPickupScriptDef@@YAXXZ

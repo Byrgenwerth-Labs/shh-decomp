@@ -1936,3 +1936,6 @@ void TGSilentHillInterface::PlayOutroMovie() // FUNCTION: SHH 0x10deb420 // FUNC
 // FUNCTION: SHH360 0x82b04860 ??$Move@PAUTAIDB_AttributeSetRecordSHV@@PAU1@@opt@@YAXPAUTAIDB_AttributeSetRecordSHV@@00@Z
 // FUNCTION: SHH360 0x82b04b68 ?Reserve@?$TArray@UTAIDB_AttributeSetRecordSHV@@@@QAAXH@Z
 // FUNCTION: SHH360 0x82b04da0 ?AddAndGet@?$TArray@UTAIDB_AttributeSetRecordSHV@@@@QAAAAUTAIDB_AttributeSetRecordSHV@@ABU2@@Z
+
+// FUNCTION: SHH360 0x831971c8 static ??__Eg_GSilentHillInterface@@YAXXZ
+// FUNCTION: SHH360 0x832e0640 static ??__Fg_GSilentHillInterface@@YAXXZ

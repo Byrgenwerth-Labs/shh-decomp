@@ -392,3 +392,22 @@ SCRIPT_SEQUENCE_TICK(seq_Smog_SmokeBurst, char_script_Smog) // FUNCTION: SHH 0x1
 	c.Melee_OfferPerfectDefense("DodgeRoll_B", 62, 62, 47);
 
 SCRIPT_SEQUENCE_INSTANCE(seq_Smog_SmokeBurst) // FUNCTION: SHH360 0x82d35c88
+
+// FUNCTION: SHH360 0x831bc5f8 static ??__Eseq_Smog_RibAttack_inst@seq_Smog_RibAttack_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831bc670 static ??__Eseq_Smog_RibAttack_Desperation_inst@seq_Smog_RibAttack_Desperation_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831bc6e8 static ??__Eseq_Smog_BellowAttack_In_inst@seq_Smog_BellowAttack_In_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831bc760 static ??__Eseq_Smog_BellowAttack_inst@seq_Smog_BellowAttack_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831bc7d8 static ??__Eseq_Smog_BellowAttack_Out_inst@seq_Smog_BellowAttack_Out_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831bc850 static ??__Eseq_Smog_BellowAttack_AimBlends_inst@seq_Smog_BellowAttack_AimBlends_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831bc8c8 static ??__Eseq_Smog_Taunt_Vomit_inst@seq_Smog_Taunt_Vomit_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831bc940 static ??__Eseq_Smog_VomitBlast_inst@seq_Smog_VomitBlast_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831bc9b8 static ??__Eseq_Smog_SmokeBurst_inst@seq_Smog_SmokeBurst_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832f6a68 static ??__Fseq_Smog_RibAttack_inst@seq_Smog_RibAttack_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832f6ac0 static ??__Fseq_Smog_RibAttack_Desperation_inst@seq_Smog_RibAttack_Desperation_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832f6b18 static ??__Fseq_Smog_BellowAttack_In_inst@seq_Smog_BellowAttack_In_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832f6b70 static ??__Fseq_Smog_BellowAttack_inst@seq_Smog_BellowAttack_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832f6bc8 static ??__Fseq_Smog_BellowAttack_Out_inst@seq_Smog_BellowAttack_Out_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832f6c20 static ??__Fseq_Smog_BellowAttack_AimBlends_inst@seq_Smog_BellowAttack_AimBlends_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832f6c78 static ??__Fseq_Smog_Taunt_Vomit_inst@seq_Smog_Taunt_Vomit_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832f6cd0 static ??__Fseq_Smog_VomitBlast_inst@seq_Smog_VomitBlast_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832f6d28 static ??__Fseq_Smog_SmokeBurst_inst@seq_Smog_SmokeBurst_namespace@@YAXXZ

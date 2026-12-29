@@ -1054,7 +1054,7 @@ bool IMesh::LoadMesh() // FUNCTION: SHH 0x1041a6e0 // FUNCTION: SHH360 0x8248885
 	}
 }
 
-void IMesh::SetupMeshes() // FUNCTION: SHH 0x1041c4d0 // STUB: SHH360 0x8248eee0
+void IMesh::SetupMeshes() // FUNCTION: SHH 0x1041c4d0 // FUNCTION: SHH360 0x8248eee0
 {
 	if (!m_meshLinks.IsEmpty())
 		return;
@@ -1132,7 +1132,7 @@ void IMesh::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList) // FUNCTION: S
 	m_breakController.SlayEd_QueryDrawInfo(this, dList);
 }
 
-void IMeshVariationManager::InitMeshVariation(IMesh* pIMesh) // FUNCTION: SHH 0x1041fa70 // STUB: SHH360 0x82493c18
+void IMeshVariationManager::InitMeshVariation(IMesh* pIMesh) // FUNCTION: SHH 0x1041fa70 // FUNCTION: SHH360 0x82493c18
 {
 	if (!m_bInited && !InitXML())
 		return;
@@ -1991,3 +1991,13 @@ bool IMesh::GetDebugWatchInfo(TArray<TWatchText>& dList, unsigned int mode, TVec
 // FUNCTION: SHH360 0x82492320 ??$Serialize@UTXML@IMeshVariationManager@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTXML@IMeshVariationManager@@AAUTArchive@@@Z
 // FUNCTION: SHH360 0x82492340 ??$Deserialize@UTXML@IMeshVariationManager@@@TXMLPropertyTextStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTXML@IMeshVariationManager@@PBUTXMLPropNodeLink@@@Z
 // FUNCTION: SHH360 0x82494840 ?SlayEd_Init@IMesh@@QAAXXZ
+
+// FUNCTION: SHH360 0x82488440 ?GetLocalBoundSphere@TRndModel@@QBAXGAAUTBoundSphere@@@Z
+// FUNCTION: SHH360 0x8318fb88 static ??__E__s_IMeshScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x8318fbf8 static ??__Es_idsDefaultVariation@@YAXXZ
+// FUNCTION: SHH360 0x8318fc38 static ??__E?m_meshProperties@IMesh@@1UTPropertyList@mesh@@A@@YAXXZ
+// FUNCTION: SHH360 0x8318fca8 static ??__E__s_IMeshVariationManagerScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832de7b0 static ??__Fs_idsDefaultVariation@@YAXXZ
+// FUNCTION: SHH360 0x832de7c0 static ??__F__s_IMeshScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832de7d0 static ??__F__s_IMeshVariationManagerScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832de7e0 static ??__F?m_meshProperties@IMesh@@1UTPropertyList@mesh@@A@@YAXXZ

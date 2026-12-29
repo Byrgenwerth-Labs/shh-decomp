@@ -396,3 +396,6 @@ void IScreenShake::SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList) // FUN
 // FUNCTION: SHH360 0x824eaeb0 ??_GTPerlinNoise@@QAAPAXI@Z
 // FUNCTION: SHH360 0x824eafe0 ??0?$TScriptDefTemplate@UIScreenShake@@@@QAA@PBD0IH@Z
 // FUNCTION: SHH360 0x824eb280 ?GetRTTI@IScreenShake@@SA?AUTTypeInfoPrim@@XZ
+
+// FUNCTION: SHH360 0x83190338 static ??__E__s_IScreenShakeScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832de9d0 static ??__F__s_IScreenShakeScriptDef@@YAXXZ

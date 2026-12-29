@@ -183,3 +183,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_BloodBoss_Pipe_QuadStunStab_GR) // FUNCTION: SHH 0x10
 SCRIPT_SEQUENCE_TICK(seq_BloodBoss_Pipe_QuadStunStab_GR, char_script_BloodBoss) // FUNCTION: SHH 0x109509b0 // FUNCTION: SHH360 0x82ccc2b0
 
 SCRIPT_SEQUENCE_INSTANCE(seq_BloodBoss_Pipe_QuadStunStab_GR) // FUNCTION: SHH360 0x82ccce40
+
+// FUNCTION: SHH360 0x831af1a0 static ??__Eseq_BloodBoss_Pipe_BiPry_Into_GR_inst@seq_BloodBoss_Pipe_BiPry_Into_GR_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831af218 static ??__Eseq_BloodBoss_Pipe_BiPry_Struggle_GR_inst@seq_BloodBoss_Pipe_BiPry_Struggle_GR_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831af290 static ??__Eseq_BloodBoss_Pipe_BiPry_Suc_GR_inst@seq_BloodBoss_Pipe_BiPry_Suc_GR_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831af308 static ??__Eseq_BloodBoss_Pipe_BiPry_Fail_GR_inst@seq_BloodBoss_Pipe_BiPry_Fail_GR_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831af380 static ??__Eseq_BloodBoss_Pipe_QuadStunStab_GR_inst@seq_BloodBoss_Pipe_QuadStunStab_GR_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832ecf68 static ??__Fseq_BloodBoss_Pipe_BiPry_Into_GR_inst@seq_BloodBoss_Pipe_BiPry_Into_GR_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832ecfc0 static ??__Fseq_BloodBoss_Pipe_BiPry_Struggle_GR_inst@seq_BloodBoss_Pipe_BiPry_Struggle_GR_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832ed018 static ??__Fseq_BloodBoss_Pipe_BiPry_Suc_GR_inst@seq_BloodBoss_Pipe_BiPry_Suc_GR_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832ed070 static ??__Fseq_BloodBoss_Pipe_BiPry_Fail_GR_inst@seq_BloodBoss_Pipe_BiPry_Fail_GR_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832ed0c8 static ??__Fseq_BloodBoss_Pipe_QuadStunStab_GR_inst@seq_BloodBoss_Pipe_QuadStunStab_GR_namespace@@YAXXZ

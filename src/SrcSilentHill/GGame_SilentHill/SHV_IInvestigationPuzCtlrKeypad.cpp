@@ -1321,3 +1321,8 @@ void TXMLKeypadPuzzleControllerData::HighlightButtons(TXMLKeypadButton* m_pHighl
 // FUNCTION: SHH360 0x82b6a648 ??$XML_SerializationDelegate@UTXMLKeypadButton@@@@YAXAAUTXMLKeypadButton@@AAUTXMLPropertyFormatter@@@Z
 // FUNCTION: SHH360 0x82b6af60 ??$XML_ElementList@UTXMLKeypadButton@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTXMLKeypadButton@@@@H@Z
 // FUNCTION: SHH360 0x82b6b0a0 ?AddAndGet@?$TArray@UTXMLKeypadButton@@@@QAAAAUTXMLKeypadButton@@ABU2@@Z
+
+// FUNCTION: SHH360 0x83198300 static ??__E__s_IInvestigationPuzzle_KeypadScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x83198370 static ??__E?s_dVariableArray@IInvestigationPuzzle_Keypad@@1U?$TArray@UTString@@@@A@@YAXXZ
+// FUNCTION: SHH360 0x832e0a58 static ??__F__s_IInvestigationPuzzle_KeypadScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832e0a68 static ??__F?s_dVariableArray@IInvestigationPuzzle_Keypad@@1U?$TArray@UTString@@@@A@@YAXXZ

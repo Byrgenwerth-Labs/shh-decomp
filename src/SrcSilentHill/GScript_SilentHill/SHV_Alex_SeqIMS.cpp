@@ -830,3 +830,26 @@ SCRIPT_SEQUENCE_INSTANCE(seq_IMS_Alex_Winning_Reverse_GA)
 // FUNCTION: SHH360 0x82e8d628 ??1seq_IMS_Alex_Losing_Reverse_GA@seq_IMS_Alex_Losing_Reverse_GA_namespace@@QAA@XZ
 // FUNCTION: SHH360 0x82e8d6e0 ??1seq_IMS_Alex_Winning_GA@seq_IMS_Alex_Winning_GA_namespace@@QAA@XZ
 // FUNCTION: SHH360 0x82e8d798 ??1seq_IMS_Alex_Winning_Reverse_GA@seq_IMS_Alex_Winning_Reverse_GA_namespace@@QAA@XZ
+
+// FUNCTION: SHH360 0x831e4528 static ??__Eseq_Gurney_Struggle_Pre_Idle_inst@seq_Gurney_Struggle_Pre_Idle_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831e45a0 static ??__Eseq_Gurney_Struggle_Idle_inst@seq_Gurney_Struggle_Idle_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831e4618 static ??__Eseq_Gurney_Struggle_inst@seq_Gurney_Struggle_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831e4690 static ??__Eseq_Gurney_Struggle_Success_inst@seq_Gurney_Struggle_Success_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831e4708 static ??__Eseq_IMS_Alex_Chair_Idle_GA_inst@seq_IMS_Alex_Chair_Idle_GA_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831e4780 static ??__Eseq_IMS_Alex_Chair_Struggle_Straps_GA_inst@seq_IMS_Alex_Chair_Struggle_Straps_GA_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831e47f8 static ??__Eseq_IMS_Alex_Chair_Straps_Reverse_GA_inst@seq_IMS_Alex_Chair_Straps_Reverse_GA_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831e4870 static ??__Eseq_IMS_Alex_Losing_GA_inst@seq_IMS_Alex_Losing_GA_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831e48e8 static ??__Eseq_IMS_Alex_Losing_Reverse_GA_inst@seq_IMS_Alex_Losing_Reverse_GA_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831e4960 static ??__Eseq_IMS_Alex_Winning_GA_inst@seq_IMS_Alex_Winning_GA_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831e49d8 static ??__Eseq_IMS_Alex_Winning_Reverse_GA_inst@seq_IMS_Alex_Winning_Reverse_GA_namespace@@YAXXZ
+// FUNCTION: SHH360 0x83313db0 static ??__Fseq_Gurney_Struggle_Pre_Idle_inst@seq_Gurney_Struggle_Pre_Idle_namespace@@YAXXZ
+// FUNCTION: SHH360 0x83313e08 static ??__Fseq_Gurney_Struggle_Idle_inst@seq_Gurney_Struggle_Idle_namespace@@YAXXZ
+// FUNCTION: SHH360 0x83313e60 static ??__Fseq_Gurney_Struggle_inst@seq_Gurney_Struggle_namespace@@YAXXZ
+// FUNCTION: SHH360 0x83313eb8 static ??__Fseq_Gurney_Struggle_Success_inst@seq_Gurney_Struggle_Success_namespace@@YAXXZ
+// FUNCTION: SHH360 0x83313f10 static ??__Fseq_IMS_Alex_Chair_Idle_GA_inst@seq_IMS_Alex_Chair_Idle_GA_namespace@@YAXXZ
+// FUNCTION: SHH360 0x83313f68 static ??__Fseq_IMS_Alex_Chair_Struggle_Straps_GA_inst@seq_IMS_Alex_Chair_Struggle_Straps_GA_namespace@@YAXXZ
+// FUNCTION: SHH360 0x83313fc0 static ??__Fseq_IMS_Alex_Chair_Straps_Reverse_GA_inst@seq_IMS_Alex_Chair_Straps_Reverse_GA_namespace@@YAXXZ
+// FUNCTION: SHH360 0x83314018 static ??__Fseq_IMS_Alex_Losing_GA_inst@seq_IMS_Alex_Losing_GA_namespace@@YAXXZ
+// FUNCTION: SHH360 0x83314070 static ??__Fseq_IMS_Alex_Losing_Reverse_GA_inst@seq_IMS_Alex_Losing_Reverse_GA_namespace@@YAXXZ
+// FUNCTION: SHH360 0x833140c8 static ??__Fseq_IMS_Alex_Winning_GA_inst@seq_IMS_Alex_Winning_GA_namespace@@YAXXZ
+// FUNCTION: SHH360 0x83314120 static ??__Fseq_IMS_Alex_Winning_Reverse_GA_inst@seq_IMS_Alex_Winning_Reverse_GA_namespace@@YAXXZ

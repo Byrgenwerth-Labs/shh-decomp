@@ -98,3 +98,6 @@ void IEnabler::SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList) // FUNCTIO
 
 // FUNCTION: SHH360 0x82507eb8 ??1?$TScriptDefTemplate@UIEnabler@@@@UAA@XZ
 // FUNCTION: SHH360 0x82507fa8 ??0?$TScriptDefTemplate@UIEnabler@@@@QAA@PBD0IH@Z
+
+// FUNCTION: SHH360 0x83190958 static ??__E__s_IEnablerScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832deab0 static ??__F__s_IEnablerScriptDef@@YAXXZ

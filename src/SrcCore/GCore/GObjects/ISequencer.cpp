@@ -324,3 +324,6 @@ template IInstance* TScriptDefTemplate<ISequencer_x>::CreateDefaultInstance();
 // FUNCTION: SHH360 0x8250ba18 ??$UninitializedCopyOpt@PAUTSeqReference@ISequencer_x@@PAU12@@detail@opt@@YAXPAUTSeqReference@ISequencer_x@@00U?$IsPODTag@$0A@@01@@Z
 // FUNCTION: SHH360 0x8250bc80 ??$Move@PAUTSeqReference@ISequencer_x@@PAU12@@opt@@YAXPAUTSeqReference@ISequencer_x@@00@Z
 // FUNCTION: SHH360 0x8250c470 ??$Prop_AddGrpList_@UTSeqReference@ISequencer_x@@@TScriptDef@@QAAPAUTProperty@@PBDAAU?$TArray@UTSeqReference@ISequencer_x@@@@FG0H@Z
+
+// FUNCTION: SHH360 0x83190a38 static ??__E__s_ISequencer_xScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832dead0 static ??__F__s_ISequencer_xScriptDef@@YAXXZ

@@ -1085,3 +1085,11 @@ template IInteractiveMesh* rtti_cast<IInteractiveMesh>(TRTTI*);
 // FUNCTION: SHH360 0x823f7998 ?GetFace@TNMArea@@QAAPAUTNMFace@@G@Z
 // FUNCTION: SHH360 0x823f7f90 ??$UninitializedCopy@PAUTNMFaceLocater@@PAU1@@opt@@YAXPAUTNMFaceLocater@@00@Z
 // FUNCTION: SHH360 0x823f80e8 ??$Move@PAUTNMFaceLocater@@PAU1@@opt@@YAXPAUTNMFaceLocater@@00@Z
+
+// FUNCTION: SHH360 0x832de5d0 static ??__FidsStateOpenRight@?BG@??ProcessBlockedNodes@TNavMeshOccupier@@QAAXPAUIObject@@@Z@YAXXZ
+// FUNCTION: SHH360 0x832de5e0 static ??__FidsStateOpenLeft@?BG@??ProcessBlockedNodes@TNavMeshOccupier@@QAAXPAUIObject@@@Z@YAXXZ
+// FUNCTION: SHH360 0x832de5f0 static ??__Ffaceverts@?M@??NavFaceObjOverlapCallback@@YAXPAUTAIAStarNodeNavMeshFace@@PAX@Z@YAXXZ
+// FUNCTION: SHH360 0x832de600 static ??__Ffaceverts@?3??FindNearestFace@TNavMeshOccupier@@QAAXPAUIObject@@@Z@YAXXZ
+// FUNCTION: SHH360 0x832de610 static ??__FdUniqueEdges@?1??ProcessBlockedNodes@TNavMeshOccupier@@QAAXPAUIObject@@@Z@YAXXZ
+// FUNCTION: SHH360 0x832de620 static ??__FdFacePathNodes@?1??ProcessBlockedNodes@TNavMeshOccupier@@QAAXPAUIObject@@@Z@YAXXZ
+// FUNCTION: SHH360 0x832de630 static ??__FdNodes@?1??ResetBlockedFaces@TNavMeshOccupier@@QAAXPAUIObject@@@Z@YAXXZ

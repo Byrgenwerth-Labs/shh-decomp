@@ -357,3 +357,32 @@ SCRIPT_SEQUENCE_EVENTS(seq_Female_Point) // FUNCTION: SHH 0x10b89de0 // FUNCTION
 SCRIPT_SEQUENCE_TICK(seq_Female_Point, char_script_Human) // FUNCTION: SHH 0x10b89fa0 // FUNCTION: SHH360 0x82e5c0d8
 
 SCRIPT_SEQUENCE_INSTANCE(seq_Female_Point) // FUNCTION: SHH360 0x82e5d680
+
+// FUNCTION: SHH360 0x831deae0 static ??__Eseq_Female_Idle_inst@seq_Female_Idle_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831deb58 static ??__Eseq_Female_Look_inst@seq_Female_Look_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831debd0 static ??__Eseq_Female_Omni_NavF_inst@seq_Female_Omni_NavF_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831dec48 static ??__Eseq_Female_Omni_NavB_inst@seq_Female_Omni_NavB_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831decc0 static ??__Eseq_Female_TurnL_inst@seq_Female_TurnL_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831ded38 static ??__Eseq_Female_TurnR_inst@seq_Female_TurnR_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831dedb0 static ??__Eseq_Female_Death_inst@seq_Female_Death_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831dee28 static ??__Eseq_Female_Cine_Gesture_Help_inst@seq_Female_Cine_Gesture_Help_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831deea0 static ??__Eseq_Female_Cine_Gesture_Point_inst@seq_Female_Cine_Gesture_Point_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831def18 static ??__Eseq_Female_Cine_Cower_In_inst@seq_Female_Cine_Cower_In_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831def90 static ??__Eseq_Female_Cine_Cower_Loop_inst@seq_Female_Cine_Cower_Loop_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831df008 static ??__Eseq_Female_Cine_Cower_Out_inst@seq_Female_Cine_Cower_Out_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831df080 static ??__Eseq_Female_Duck_inst@seq_Female_Duck_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831df0f8 static ??__Eseq_Female_Point_inst@seq_Female_Point_namespace@@YAXXZ
+// FUNCTION: SHH360 0x8330fba0 static ??__Fseq_Female_Idle_inst@seq_Female_Idle_namespace@@YAXXZ
+// FUNCTION: SHH360 0x8330fbf8 static ??__Fseq_Female_Look_inst@seq_Female_Look_namespace@@YAXXZ
+// FUNCTION: SHH360 0x8330fc50 static ??__Fseq_Female_Omni_NavF_inst@seq_Female_Omni_NavF_namespace@@YAXXZ
+// FUNCTION: SHH360 0x8330fca8 static ??__Fseq_Female_Omni_NavB_inst@seq_Female_Omni_NavB_namespace@@YAXXZ
+// FUNCTION: SHH360 0x8330fd00 static ??__Fseq_Female_TurnL_inst@seq_Female_TurnL_namespace@@YAXXZ
+// FUNCTION: SHH360 0x8330fd58 static ??__Fseq_Female_TurnR_inst@seq_Female_TurnR_namespace@@YAXXZ
+// FUNCTION: SHH360 0x8330fdb0 static ??__Fseq_Female_Death_inst@seq_Female_Death_namespace@@YAXXZ
+// FUNCTION: SHH360 0x8330fe08 static ??__Fseq_Female_Cine_Gesture_Help_inst@seq_Female_Cine_Gesture_Help_namespace@@YAXXZ
+// FUNCTION: SHH360 0x8330fe60 static ??__Fseq_Female_Cine_Gesture_Point_inst@seq_Female_Cine_Gesture_Point_namespace@@YAXXZ
+// FUNCTION: SHH360 0x8330feb8 static ??__Fseq_Female_Cine_Cower_In_inst@seq_Female_Cine_Cower_In_namespace@@YAXXZ
+// FUNCTION: SHH360 0x8330ff10 static ??__Fseq_Female_Cine_Cower_Loop_inst@seq_Female_Cine_Cower_Loop_namespace@@YAXXZ
+// FUNCTION: SHH360 0x8330ff68 static ??__Fseq_Female_Cine_Cower_Out_inst@seq_Female_Cine_Cower_Out_namespace@@YAXXZ
+// FUNCTION: SHH360 0x8330ffc0 static ??__Fseq_Female_Duck_inst@seq_Female_Duck_namespace@@YAXXZ
+// FUNCTION: SHH360 0x83310018 static ??__Fseq_Female_Point_inst@seq_Female_Point_namespace@@YAXXZ

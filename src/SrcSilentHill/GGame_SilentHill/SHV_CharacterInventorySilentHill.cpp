@@ -197,3 +197,5 @@ bool TCharacterInventorySilentHill::IsHeldItem_NeedRemove(IPickup* aboutToEquip)
 
 // FUNCTION: SHH360 0x82aedb88 ?IsLoading@TCharacterInventory@@QBA_NXZ
 // FUNCTION: SHH360 0x82aedbb0 ??0TGrabPickupMessage@@QAA@XZ
+
+// FUNCTION: SHH360 0x82aedbd0 ?DisableMotionBlur@TRndRenderable@@QAAXXZ

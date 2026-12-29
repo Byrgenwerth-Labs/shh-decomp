@@ -713,3 +713,56 @@ SCRIPT_SEQUENCE_EVENTS(seq_Rifle_Reload_1st) // FUNCTION: SHH 0x10b5eb90 // FUNC
 	SCRIPT_SEQUENCE_EVENT(seq_Rifle_Reload_1st, char_script_Human, TFrameRangeCondition condition(51, -1, -1), ) // FUNCTION: SHH 0x10b5ee50 // FUNCTION: SHH360 0x82e38408
 SCRIPT_SEQUENCE_TICK(seq_Rifle_Reload_1st, char_script_Human) // FUNCTION: SHH 0x10b5ee70 // FUNCTION: SHH360 0x82e38410
 SCRIPT_SEQUENCE_INSTANCE(seq_Rifle_Reload_1st) // FUNCTION: SHH360 0x82e3b3a8
+
+// FUNCTION: SHH360 0x831d8690 static ??__Eseq_Shotgun_Idle_inst@seq_Shotgun_Idle_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831d8708 static ??__Eseq_Shotgun_Idle_Look_inst@seq_Shotgun_Idle_Look_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831d8780 static ??__Eseq_Shotgun_Idle_ToStalk_inst@seq_Shotgun_Idle_ToStalk_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831d87f8 static ??__Eseq_Shotgun_Idle_FromStalk_inst@seq_Shotgun_Idle_FromStalk_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831d8870 static ??__Eseq_Shotgun_OmniNavF_inst@seq_Shotgun_OmniNavF_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831d88e8 static ??__Eseq_Shotgun_OmniNavB_inst@seq_Shotgun_OmniNavB_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831d8960 static ??__Eseq_Shotgun_TurnL_inst@seq_Shotgun_TurnL_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831d89d8 static ??__Eseq_Shotgun_TurnR_inst@seq_Shotgun_TurnR_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831d8a50 static ??__Eseq_Shotgun_TurnL90_inst@seq_Shotgun_TurnL90_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831d8ac8 static ??__Eseq_Shotgun_TurnL180_inst@seq_Shotgun_TurnL180_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831d8b40 static ??__Eseq_Shotgun_TurnR90_inst@seq_Shotgun_TurnR90_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831d8bb8 static ??__Eseq_Shotgun_TurnR180_inst@seq_Shotgun_TurnR180_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831d8c30 static ??__Eseq_Shotgun_Butt_inst@seq_Shotgun_Butt_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831d8ca8 static ??__Eseq_Shotgun_Hook_inst@seq_Shotgun_Hook_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831d8d20 static ??__Eseq_Shotgun_Block_inst@seq_Shotgun_Block_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831d8d98 static ??__Eseq_Shotgun_Aim_OmniNav_inst@seq_Shotgun_Aim_OmniNav_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831d8e10 static ??__Eseq_Shotgun_Aim_TurnL_inst@seq_Shotgun_Aim_TurnL_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831d8e88 static ??__Eseq_Shotgun_Aim_TurnR_inst@seq_Shotgun_Aim_TurnR_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831d8f00 static ??__Eseq_Shotgun_Fire_inst@seq_Shotgun_Fire_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831d8f78 static ??__Eseq_Rifle_Fire_inst@seq_Rifle_Fire_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831d8ff0 static ??__Eseq_Shotgun_Equip_inst@seq_Shotgun_Equip_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831d9068 static ??__Eseq_Shotgun_Pack_inst@seq_Shotgun_Pack_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831d90e0 static ??__Eseq_Shotgun_Reload_3rd_inst@seq_Shotgun_Reload_3rd_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831d9158 static ??__Eseq_Shotgun_Reload_1st_inst@seq_Shotgun_Reload_1st_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831d91d0 static ??__Eseq_Rifle_Reload_3rd_inst@seq_Rifle_Reload_3rd_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831d9248 static ??__Eseq_Rifle_Reload_1st_inst@seq_Rifle_Reload_1st_namespace@@YAXXZ
+// FUNCTION: SHH360 0x8330b210 static ??__Fseq_Shotgun_Idle_inst@seq_Shotgun_Idle_namespace@@YAXXZ
+// FUNCTION: SHH360 0x8330b268 static ??__Fseq_Shotgun_Idle_Look_inst@seq_Shotgun_Idle_Look_namespace@@YAXXZ
+// FUNCTION: SHH360 0x8330b2c0 static ??__Fseq_Shotgun_Idle_ToStalk_inst@seq_Shotgun_Idle_ToStalk_namespace@@YAXXZ
+// FUNCTION: SHH360 0x8330b318 static ??__Fseq_Shotgun_Idle_FromStalk_inst@seq_Shotgun_Idle_FromStalk_namespace@@YAXXZ
+// FUNCTION: SHH360 0x8330b370 static ??__Fseq_Shotgun_OmniNavF_inst@seq_Shotgun_OmniNavF_namespace@@YAXXZ
+// FUNCTION: SHH360 0x8330b3c8 static ??__Fseq_Shotgun_OmniNavB_inst@seq_Shotgun_OmniNavB_namespace@@YAXXZ
+// FUNCTION: SHH360 0x8330b420 static ??__Fseq_Shotgun_TurnL_inst@seq_Shotgun_TurnL_namespace@@YAXXZ
+// FUNCTION: SHH360 0x8330b478 static ??__Fseq_Shotgun_TurnR_inst@seq_Shotgun_TurnR_namespace@@YAXXZ
+// FUNCTION: SHH360 0x8330b4d0 static ??__Fseq_Shotgun_TurnL90_inst@seq_Shotgun_TurnL90_namespace@@YAXXZ
+// FUNCTION: SHH360 0x8330b528 static ??__Fseq_Shotgun_TurnL180_inst@seq_Shotgun_TurnL180_namespace@@YAXXZ
+// FUNCTION: SHH360 0x8330b580 static ??__Fseq_Shotgun_TurnR90_inst@seq_Shotgun_TurnR90_namespace@@YAXXZ
+// FUNCTION: SHH360 0x8330b5d8 static ??__Fseq_Shotgun_TurnR180_inst@seq_Shotgun_TurnR180_namespace@@YAXXZ
+// FUNCTION: SHH360 0x8330b630 static ??__Fseq_Shotgun_Butt_inst@seq_Shotgun_Butt_namespace@@YAXXZ
+// FUNCTION: SHH360 0x8330b688 static ??__Fseq_Shotgun_Hook_inst@seq_Shotgun_Hook_namespace@@YAXXZ
+// FUNCTION: SHH360 0x8330b6e0 static ??__Fseq_Shotgun_Block_inst@seq_Shotgun_Block_namespace@@YAXXZ
+// FUNCTION: SHH360 0x8330b738 static ??__Fseq_Shotgun_Aim_OmniNav_inst@seq_Shotgun_Aim_OmniNav_namespace@@YAXXZ
+// FUNCTION: SHH360 0x8330b790 static ??__Fseq_Shotgun_Aim_TurnL_inst@seq_Shotgun_Aim_TurnL_namespace@@YAXXZ
+// FUNCTION: SHH360 0x8330b7e8 static ??__Fseq_Shotgun_Aim_TurnR_inst@seq_Shotgun_Aim_TurnR_namespace@@YAXXZ
+// FUNCTION: SHH360 0x8330b840 static ??__Fseq_Shotgun_Fire_inst@seq_Shotgun_Fire_namespace@@YAXXZ
+// FUNCTION: SHH360 0x8330b898 static ??__Fseq_Rifle_Fire_inst@seq_Rifle_Fire_namespace@@YAXXZ
+// FUNCTION: SHH360 0x8330b8f0 static ??__Fseq_Shotgun_Equip_inst@seq_Shotgun_Equip_namespace@@YAXXZ
+// FUNCTION: SHH360 0x8330b948 static ??__Fseq_Shotgun_Pack_inst@seq_Shotgun_Pack_namespace@@YAXXZ
+// FUNCTION: SHH360 0x8330b9a0 static ??__Fseq_Shotgun_Reload_3rd_inst@seq_Shotgun_Reload_3rd_namespace@@YAXXZ
+// FUNCTION: SHH360 0x8330b9f8 static ??__Fseq_Shotgun_Reload_1st_inst@seq_Shotgun_Reload_1st_namespace@@YAXXZ
+// FUNCTION: SHH360 0x8330ba50 static ??__Fseq_Rifle_Reload_3rd_inst@seq_Rifle_Reload_3rd_namespace@@YAXXZ
+// FUNCTION: SHH360 0x8330baa8 static ??__Fseq_Rifle_Reload_1st_inst@seq_Rifle_Reload_1st_namespace@@YAXXZ

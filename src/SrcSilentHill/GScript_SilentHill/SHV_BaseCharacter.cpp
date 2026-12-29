@@ -4572,3 +4572,6 @@ template TScriptState_interaction<char_script_BaseCharacter>::TScriptState_inter
 // FUNCTION: SHH360 0x82dd6a08 ??1?$TScriptState_interaction@Uchar_script_BaseCharacter@@@@UAA@XZ
 // FUNCTION: SHH360 0x82dd6a98 ?GetRTTI@?$TScriptStateImpl@Uchar_script_BaseCharacter@@@scripting@@SA?AUTTypeInfoPrim@@XZ
 // FUNCTION: SHH360 0x82dd6bb0 ?GetState@TScriptCharacter@scripting@@QBAPAUTScriptState@2@H@Z
+
+// FUNCTION: SHH360 0x831cd9f8 static ??__Etmp_cs_BaseCharacter_@@YAXXZ
+// FUNCTION: SHH360 0x833033a8 static ??__FclassInfo@?1??SetupClassInfo@char_script_BaseCharacter@@UAAXXZ@YAXXZ

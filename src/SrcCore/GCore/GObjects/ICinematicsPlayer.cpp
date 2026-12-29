@@ -188,3 +188,6 @@ int ICinematicsPlayer::SlayEd_Tick(float fElapsed) // FUNCTION: SHH 0x1075d7e0
 
 // FUNCTION: SHH360 0x826c7640 ??1?$TScriptDefTemplate@UICinematicsPlayer@@@@UAA@XZ
 // FUNCTION: SHH360 0x826c79d8 ??0?$TScriptDefTemplate@UICinematicsPlayer@@@@QAA@PBD0IH@Z
+
+// FUNCTION: SHH360 0x83192fd0 static ??__E__s_ICinematicsPlayerScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832df480 static ??__F__s_ICinematicsPlayerScriptDef@@YAXXZ

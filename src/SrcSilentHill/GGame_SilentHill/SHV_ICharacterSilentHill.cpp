@@ -1325,3 +1325,6 @@ template IInstancePtr<IDialogueTree>::~IInstancePtr();
 // FUNCTION: SHH360 0x82a3e748 ??_GTObjectTrackingInfo@@QAAPAXI@Z
 // FUNCTION: SHH360 0x82a3ef08 ??$DestroyOpt@PAUTObjectTrackingInfo@@@detail@opt@@YAXPAUTObjectTrackingInfo@@0U?$IsPODTag@$0A@@01@@Z
 // FUNCTION: SHH360 0x82a3f008 ??$Destroy@PAUTObjectTrackingInfo@@@opt@@YAXPAUTObjectTrackingInfo@@0@Z
+
+// FUNCTION: SHH360 0x83195948 static ??__E__s_ICharacterSilentHillScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832e02a0 static ??__F__s_ICharacterSilentHillScriptDef@@YAXXZ

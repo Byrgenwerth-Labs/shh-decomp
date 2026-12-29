@@ -527,3 +527,6 @@ template IInstance* TScriptDefTemplate<ChunkSystem::IChunkSystemManager>::Create
 // FUNCTION: SHH360 0x82529268 ??$Move@PAPAUTCachedChunkMesh@ChunkSystem@@PAPAU12@@opt@@YAXPAPAUTCachedChunkMesh@ChunkSystem@@00@Z
 // FUNCTION: SHH360 0x82529b40 ??0TChunkMeshCache@ChunkSystem@@QAA@XZ
 // FUNCTION: SHH360 0x82529d58 ?Reserve@?$TArray@PAUTChunk@ChunkSystem@@@@QAAXH@Z
+
+// FUNCTION: SHH360 0x83191058 static ??__E__s_IChunkSystemManagerScriptDef@ChunkSystem@@YAXXZ
+// FUNCTION: SHH360 0x832debb0 static ??__F__s_IChunkSystemManagerScriptDef@ChunkSystem@@YAXXZ

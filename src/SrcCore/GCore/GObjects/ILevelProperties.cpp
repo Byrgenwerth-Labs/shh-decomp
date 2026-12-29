@@ -878,3 +878,8 @@ template void TXMLDataLoader::XML_SerializeBinaryOnlyIfNeeded<TXMLEffectsGroupMa
 // FUNCTION: SHH360 0x82418ca8 ??0TLevelPropertiesPersistent@@QAA@XZ
 // FUNCTION: SHH360 0x82418d00 ??1TLevelPropertiesPersistent@@QAA@XZ
 // FUNCTION: SHH360 0x82419250 ??_GTLevelPropertiesPersistent@@QAAPAXI@Z
+
+// FUNCTION: SHH360 0x8318f6d8 static ??__E?sm_aSystemsManagerItem@TLevelPropertiesData@@2U?$TSystemsManagerItem@UTLevelPropertiesData@@U1@@@A@@YAXXZ
+// FUNCTION: SHH360 0x8318f728 static ??__E__s_ILevelPropertiesScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832de700 static ??__F?sm_aSystemsManagerItem@TLevelPropertiesData@@2U?$TSystemsManagerItem@UTLevelPropertiesData@@U1@@@A@@YAXXZ
+// FUNCTION: SHH360 0x832de710 static ??__F__s_ILevelPropertiesScriptDef@@YAXXZ

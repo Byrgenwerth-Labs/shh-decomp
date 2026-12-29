@@ -108,3 +108,14 @@ SCRIPT_SEQUENCE_EVENTS(seq_AxeHead_Suspend_FinisherB_GA) // FUNCTION: SHH 0x1099
 	SCRIPT_SEQUENCE_EVENT(seq_AxeHead_Suspend_FinisherB_GA, char_script_AxeHead, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10997a70 // FUNCTION: SHH360 0x82d01d40
 SCRIPT_SEQUENCE_TICK(seq_AxeHead_Suspend_FinisherB_GA, char_script_AxeHead) // FUNCTION: SHH 0x10997a90 // FUNCTION: SHH360 0x82d01d48
 SCRIPT_SEQUENCE_INSTANCE(seq_AxeHead_Suspend_FinisherB_GA) // FUNCTION: SHH360 0x82d02618
+
+// FUNCTION: SHH360 0x831b66e8 static ??__Eseq_AxeHead_Suspend_Grab_GA_inst@seq_AxeHead_Suspend_Grab_GA_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831b6760 static ??__Eseq_AxeHead_Suspend_Loop_GA_inst@seq_AxeHead_Suspend_Loop_GA_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831b67d8 static ??__Eseq_AxeHead_Suspend_Release_GA_inst@seq_AxeHead_Suspend_Release_GA_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831b6850 static ??__Eseq_AxeHead_Suspend_FinisherA_GA_inst@seq_AxeHead_Suspend_FinisherA_GA_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831b68c8 static ??__Eseq_AxeHead_Suspend_FinisherB_GA_inst@seq_AxeHead_Suspend_FinisherB_GA_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832f2520 static ??__Fseq_AxeHead_Suspend_Grab_GA_inst@seq_AxeHead_Suspend_Grab_GA_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832f2578 static ??__Fseq_AxeHead_Suspend_Loop_GA_inst@seq_AxeHead_Suspend_Loop_GA_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832f25d0 static ??__Fseq_AxeHead_Suspend_Release_GA_inst@seq_AxeHead_Suspend_Release_GA_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832f2628 static ??__Fseq_AxeHead_Suspend_FinisherA_GA_inst@seq_AxeHead_Suspend_FinisherA_GA_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832f2680 static ??__Fseq_AxeHead_Suspend_FinisherB_GA_inst@seq_AxeHead_Suspend_FinisherB_GA_namespace@@YAXXZ

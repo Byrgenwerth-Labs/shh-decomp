@@ -16,3 +16,6 @@ void IInvestigationPuzzle_ObjPlacement::Prop_Serialize() // FUNCTION: SHH 0x10e8
 
 // FUNCTION: SHH360 0x82b6b5d8 ??1?$TScriptDefTemplate@UIInvestigationPuzzle_ObjPlacement@@@@UAA@XZ
 // FUNCTION: SHH360 0x82b6b650 ??0?$TScriptDefTemplate@UIInvestigationPuzzle_ObjPlacement@@@@QAA@PBD0IH@Z
+
+// FUNCTION: SHH360 0x831983e0 static ??__E__s_IInvestigationPuzzle_ObjPlacementScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832e0a78 static ??__F__s_IInvestigationPuzzle_ObjPlacementScriptDef@@YAXXZ

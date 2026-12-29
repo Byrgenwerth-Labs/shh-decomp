@@ -130,3 +130,8 @@ void ITriggerAISound::LoadStimulusTypes() // FUNCTION: SHH 0x10e38070 // FUNCTIO
 // FUNCTION: SHH360 0x82b333a8 ?Reserve@?$TArray@PBD@@QAAXH@Z
 // FUNCTION: SHH360 0x82b33470 ?SlayEd_QueryDrawInfo@ITriggerAISound@@QAAXAAU?$TArray@PAUTInstRenderData@@@@@Z
 // FUNCTION: SHH360 0x82b33538 ?SlayEd_Select@ITriggerAISound@@QAAX_N@Z
+
+// FUNCTION: SHH360 0x83197ab8 static ??__E__s_ITriggerAISoundScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x83197b28 static ??__E?sm_dStimTypeNames@ITriggerAISound@@1U?$TArray@PBD@@A@@YAXXZ
+// FUNCTION: SHH360 0x832e08c8 static ??__F__s_ITriggerAISoundScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832e08d8 static ??__F?sm_dStimTypeNames@ITriggerAISound@@1U?$TArray@PBD@@A@@YAXXZ

@@ -780,3 +780,6 @@ template void TXMLDataLoader::XML_SerializeBinaryOnlyIfNeeded<TXMLPuzzleControll
 // FUNCTION: SHH360 0x82b7bc18 ??$UninitializedCopyOpt@PAUTMeshMovementData@IInvestigationPuzzleController@@PAU12@@detail@opt@@YAXPAUTMeshMovementData@IInvestigationPuzzleController@@00U?$IsPODTag@$0A@@01@@Z
 // FUNCTION: SHH360 0x82b7bc68 ??$Move@PAUTMeshFadeData@IInvestigationPuzzleController@@PAU12@@opt@@YAXPAUTMeshFadeData@IInvestigationPuzzleController@@00@Z
 // FUNCTION: SHH360 0x82b7bcb8 ??$MoveOpt@PAUTMeshMovementData@IInvestigationPuzzleController@@PAU12@@detail@opt@@YAXPAUTMeshMovementData@IInvestigationPuzzleController@@00U?$IsPODTag@$0A@@01@@Z
+
+// FUNCTION: SHH360 0x83198530 static ??__E__s_IInvestigationPuzzleControllerScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832e0aa8 static ??__F__s_IInvestigationPuzzleControllerScriptDef@@YAXXZ

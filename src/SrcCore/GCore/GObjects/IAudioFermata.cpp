@@ -227,3 +227,6 @@ void IAudioFermata::SetVolume(float fVolume) // FUNCTION: SHH 0x104b6180 // FUNC
 // FUNCTION: SHH360 0x824f1438 ?GetRTTIName@IAudioFermata@@SAPBDXZ
 // FUNCTION: SHH360 0x824f1598 ??0?$TScriptDefTemplate@UIAudioFermata@@@@QAA@PBD0IH@Z
 // FUNCTION: SHH360 0x824f1818 ?GetRTTI@IAudioFermata@@SA?AUTTypeInfoPrim@@XZ
+
+// FUNCTION: SHH360 0x83190568 static ??__E__s_IAudioFermataScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832dea20 static ??__F__s_IAudioFermataScriptDef@@YAXXZ

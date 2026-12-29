@@ -2015,3 +2015,56 @@ TCharacterInformation Info_Amnion =
 // FUNCTION: SHH360 0x82a4a9f8 ?GetRTTI@IAmnion@@SA?AUTTypeInfoPrim@@XZ
 // FUNCTION: SHH360 0x82a4aa30 ??0IAmnion@@QAA@XZ
 // FUNCTION: SHH360 0x82a4aba0 ??1IAmnion@@UAA@XZ
+
+// FUNCTION: SHH360 0x831959b8 static ??__E__s_IAlexScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x83195a28 static ??__E__s_IElleScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x83195a98 static ??__E__s_ISheriffScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x83195b08 static ??__E__s_IDoctorScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x83195b78 static ??__E__s_ICurtisScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x83195be8 static ??__E__s_IJoshuaScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x83195c58 static ??__E__s_IAdamScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x83195cc8 static ??__E__s_IMayorScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x83195d38 static ??__E__s_IJudgeScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x83195da8 static ??__E__s_ILillianScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x83195e18 static ??__E__s_INightmareCharacterScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x83195e88 static ??__E__s_IFeralScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x83195ef8 static ??__E__s_IAxeHeadScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x83195f68 static ??__E__s_ILurkerScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x83195fd8 static ??__E__s_ISwarmScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x83196048 static ??__E__s_ISmogScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x831960b8 static ??__E__s_INeedlerScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x83196128 static ??__E__s_INurseScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x83196198 static ??__E__s_IOrderScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x83196208 static ??__E__s_ISiamScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x83196278 static ??__E__s_IPyramidHeadScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x831962e8 static ??__E__s_ISepulcherScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x83196358 static ??__E__s_IMeatsackScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x831963c8 static ??__E__s_IBloodBossScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x83196438 static ??__E__s_IAsphyxiaScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x831964a8 static ??__E__s_IAmnionScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832e02b0 static ??__F__s_IAlexScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832e02c0 static ??__F__s_IElleScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832e02d0 static ??__F__s_ISheriffScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832e02e0 static ??__F__s_IDoctorScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832e02f0 static ??__F__s_ICurtisScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832e0300 static ??__F__s_IJoshuaScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832e0310 static ??__F__s_IAdamScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832e0320 static ??__F__s_IMayorScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832e0330 static ??__F__s_IJudgeScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832e0340 static ??__F__s_ILillianScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832e0350 static ??__F__s_INightmareCharacterScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832e0360 static ??__F__s_IFeralScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832e0370 static ??__F__s_IAxeHeadScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832e0380 static ??__F__s_ILurkerScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832e0390 static ??__F__s_ISwarmScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832e03a0 static ??__F__s_ISmogScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832e03b0 static ??__F__s_INeedlerScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832e03c0 static ??__F__s_INurseScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832e03d0 static ??__F__s_IOrderScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832e03e0 static ??__F__s_ISiamScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832e03f0 static ??__F__s_IPyramidHeadScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832e0400 static ??__F__s_ISepulcherScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832e0410 static ??__F__s_IMeatsackScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832e0420 static ??__F__s_IBloodBossScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832e0430 static ??__F__s_IAsphyxiaScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832e0440 static ??__F__s_IAmnionScriptDef@@YAXXZ

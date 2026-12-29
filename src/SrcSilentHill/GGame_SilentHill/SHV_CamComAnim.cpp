@@ -655,3 +655,6 @@ template TCamComAnim::TCameraAnim* TArray<TCamComAnim::TCameraAnim>::Allocate(in
 // FUNCTION: SHH360 0x82a5c330 ??$XML_SerializationDelegate@UTCameraAnim@TCamComAnim@@@@YAXAAUTCameraAnim@TCamComAnim@@AAUTXMLPropertyFormatter@@@Z
 // FUNCTION: SHH360 0x82a5c8b0 ??$XML_ElementList@UTCameraAnim@TCamComAnim@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTCameraAnim@TCamComAnim@@@@H@Z
 // FUNCTION: SHH360 0x82a598b8 ??1ITriggerCamComAnim@@UAA@XZ
+
+// FUNCTION: SHH360 0x83196588 static ??__E__s_ITriggerCamComAnimScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832e0460 static ??__F__s_ITriggerCamComAnimScriptDef@@YAXXZ

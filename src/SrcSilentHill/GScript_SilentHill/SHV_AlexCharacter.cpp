@@ -2880,3 +2880,11 @@ template void TScriptState_stalk<char_script_Alex>::SetAnim();
 // FUNCTION: SHH360 0x82c6e8e8 ?Internal_AddWatch@TScrWatch@@SAXHPAXAAHPADAAU?$TArray@UTScrWatch@@@@@Z
 // FUNCTION: SHH360 0x82c6e930 ?Internal_AddWatch@TScrWatch@@SAXHPAXAAMPADAAU?$TArray@UTScrWatch@@@@@Z
 // FUNCTION: SHH360 0x82c6e978 ?Internal_AddWatch@TScrWatch@@SAXHPAXAAUScriptTimer@@PADAAU?$TArray@UTScrWatch@@@@@Z
+
+// FUNCTION: SHH360 0x8319fc18 static ??__EVariable_elevatorBrokenL@@YAXXZ
+// FUNCTION: SHH360 0x8319fc58 static ??__EVariable_elevatorBrokenR@@YAXXZ
+// FUNCTION: SHH360 0x8319fc98 static ??__EVariable_elevatorBrokenF@@YAXXZ
+// FUNCTION: SHH360 0x8319fcd8 static ??__Etmp_cs_Alex_@@YAXXZ
+// FUNCTION: SHH360 0x832e1d80 static ??__FVariable_elevatorBrokenR@@YAXXZ
+// FUNCTION: SHH360 0x832e1d90 static ??__FVariable_elevatorBrokenF@@YAXXZ
+// FUNCTION: SHH360 0x832e1da0 static ??__FclassInfo@?1??SetupClassInfo@char_script_Alex@@UAAXXZ@YAXXZ

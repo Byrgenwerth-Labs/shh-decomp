@@ -440,3 +440,10 @@ template IInstance* TScriptDefTemplate<IToggleCharacterInvincible>::CreateDefaul
 // FUNCTION: SHH360 0x8276e398 ?GetRTTI@IHealthQuery@@SA?AUTTypeInfoPrim@@XZ
 // FUNCTION: SHH360 0x8276e3d0 ?GetRTTI@IHealthChange@@SA?AUTTypeInfoPrim@@XZ
 // FUNCTION: SHH360 0x8276e408 ?GetRTTI@IToggleCharacterInvincible@@SA?AUTTypeInfoPrim@@XZ
+
+// FUNCTION: SHH360 0x831935f0 static ??__E__s_IHealthQueryScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x83193660 static ??__E__s_IHealthChangeScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x831936d0 static ??__E__s_IToggleCharacterInvincibleScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832df560 static ??__F__s_IHealthQueryScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832df570 static ??__F__s_IHealthChangeScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832df580 static ??__F__s_IToggleCharacterInvincibleScriptDef@@YAXXZ

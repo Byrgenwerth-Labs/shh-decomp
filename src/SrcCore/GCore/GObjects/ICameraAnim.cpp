@@ -814,3 +814,6 @@ void IAnimCamManager::SetLooping(bool bLooping) // FUNCTION: SHH 0x1048bd10 // F
 // FUNCTION: SHH360 0x824d5578 ??$DestroyOpt@PAUTCamAnim@IAnimCamManager@@@detail@opt@@YAXPAUTCamAnim@IAnimCamManager@@0U?$IsPODTag@$0A@@01@@Z
 // FUNCTION: SHH360 0x824d55c8 ??$UninitializedCopyOpt@PAUTCamAnim@IAnimCamManager@@PAU12@@detail@opt@@YAXPAUTCamAnim@IAnimCamManager@@00U?$IsPODTag@$0A@@01@@Z
 // FUNCTION: SHH360 0x824d5ed8 ??$Move@PAUTCamAnim@IAnimCamManager@@PAU12@@opt@@YAXPAUTCamAnim@IAnimCamManager@@00@Z
+
+// FUNCTION: SHH360 0x83190108 static ??__E__s_IAnimCamManagerScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832de970 static ??__F__s_IAnimCamManagerScriptDef@@YAXXZ

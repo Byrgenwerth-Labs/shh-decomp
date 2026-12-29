@@ -501,3 +501,32 @@ SCRIPT_SEQUENCE_EVENTS(seq_Amnion_BF_Throw_GR) // FUNCTION: SHH 0x108f5680 // FU
 SCRIPT_SEQUENCE_TICK(seq_Amnion_BF_Throw_GR, char_script_Alex) // FUNCTION: SHH 0x108f5880 // FUNCTION: SHH360 0x82c87408
 
 SCRIPT_SEQUENCE_INSTANCE(seq_Amnion_BF_Throw_GR) // FUNCTION: SHH360 0x82c88d10
+
+// FUNCTION: SHH360 0x831a4730 static ??__Eseq_BloodBoss_Quad_CeilingGrab_GR_inst@seq_BloodBoss_Quad_CeilingGrab_GR_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831a47a8 static ??__Eseq_BloodBoss_Quad_Struggle_GR_inst@seq_BloodBoss_Quad_Struggle_GR_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831a4820 static ??__Eseq_BloodBoss_Quad_ReverseStruggle_GR_inst@seq_BloodBoss_Quad_ReverseStruggle_GR_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831a4898 static ??__Eseq_BloodBoss_Quad_StruggleFail_GR_inst@seq_BloodBoss_Quad_StruggleFail_GR_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831a4910 static ??__Eseq_BloodBoss_Quad_StruggleSucceed_GR_inst@seq_BloodBoss_Quad_StruggleSucceed_GR_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831a4988 static ??__Eseq_GR_Asph_Grapple_inst@seq_GR_Asph_Grapple_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831a4a00 static ??__Eseq_GR_Asph_GrappleP2_inst@seq_GR_Asph_GrappleP2_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831a4a78 static ??__Eseq_GR_Asph_Strug_Win_inst@seq_GR_Asph_Strug_Win_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831a4af0 static ??__Eseq_GR_Asph_Strug_Lose_inst@seq_GR_Asph_Strug_Lose_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831a4b68 static ??__Eseq_GA_Sepul_GrappleLift_inst@seq_GA_Sepul_GrappleLift_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831a4be0 static ??__Eseq_GA_Sepul_GrappleStruggleLoop_inst@seq_GA_Sepul_GrappleStruggleLoop_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831a4c58 static ??__Eseq_GA_Sepul_GrappleFinisher_inst@seq_GA_Sepul_GrappleFinisher_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831a4cd0 static ??__Eseq_GA_Sepul_GrappleRelease_inst@seq_GA_Sepul_GrappleRelease_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831a4d48 static ??__Eseq_Amnion_BF_Throw_GR_inst@seq_Amnion_BF_Throw_GR_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832e5400 static ??__Fseq_BloodBoss_Quad_CeilingGrab_GR_inst@seq_BloodBoss_Quad_CeilingGrab_GR_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832e5458 static ??__Fseq_BloodBoss_Quad_Struggle_GR_inst@seq_BloodBoss_Quad_Struggle_GR_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832e54b0 static ??__Fseq_BloodBoss_Quad_ReverseStruggle_GR_inst@seq_BloodBoss_Quad_ReverseStruggle_GR_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832e5508 static ??__Fseq_BloodBoss_Quad_StruggleFail_GR_inst@seq_BloodBoss_Quad_StruggleFail_GR_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832e5560 static ??__Fseq_BloodBoss_Quad_StruggleSucceed_GR_inst@seq_BloodBoss_Quad_StruggleSucceed_GR_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832e55b8 static ??__Fseq_GR_Asph_Grapple_inst@seq_GR_Asph_Grapple_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832e5610 static ??__Fseq_GR_Asph_GrappleP2_inst@seq_GR_Asph_GrappleP2_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832e5668 static ??__Fseq_GR_Asph_Strug_Win_inst@seq_GR_Asph_Strug_Win_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832e56c0 static ??__Fseq_GR_Asph_Strug_Lose_inst@seq_GR_Asph_Strug_Lose_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832e5718 static ??__Fseq_GA_Sepul_GrappleLift_inst@seq_GA_Sepul_GrappleLift_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832e5770 static ??__Fseq_GA_Sepul_GrappleStruggleLoop_inst@seq_GA_Sepul_GrappleStruggleLoop_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832e57c8 static ??__Fseq_GA_Sepul_GrappleFinisher_inst@seq_GA_Sepul_GrappleFinisher_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832e5820 static ??__Fseq_GA_Sepul_GrappleRelease_inst@seq_GA_Sepul_GrappleRelease_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832e5878 static ??__Fseq_Amnion_BF_Throw_GR_inst@seq_Amnion_BF_Throw_GR_namespace@@YAXXZ

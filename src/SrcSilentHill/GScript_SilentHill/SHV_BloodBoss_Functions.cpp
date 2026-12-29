@@ -653,3 +653,6 @@ void char_script_BloodBoss::UpdateBBAmbientFX() // FUNCTION: SHH 0x109398d0 // F
 		c.rBloodDripFXNextSpawnTime = (float)c.giRandom(1, 5);
 	}
 }
+
+// FUNCTION: SHH360 0x82cbbf20 ?Set_OuterAttackZoneRadius@TAIAttributes@@QAAXM@Z
+// FUNCTION: SHH360 0x82cbbf28 ?Set_InnerAttackZoneRadius@TAIAttributes@@QAAXM@Z

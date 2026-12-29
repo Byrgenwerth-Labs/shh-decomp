@@ -676,3 +676,7 @@ template TProperty* TPropertySystem::Prop_AddGrpList__<TBreakableInclusionItem, 
 // FUNCTION: SHH360 0x824140b8 ??0?$TProperty_GroupList@UTBreakableInclusionItem@@@@QAA@PBDH@Z
 // FUNCTION: SHH360 0x824144f0 ??0?$TProperty_GroupList@UTBreakableInclusionItem@@@@QAA@XZ
 // FUNCTION: SHH360 0x82414df8 ??$Prop_AddGrpList_@UTBreakableInclusionItem@@@TScriptDef@@QAAPAUTProperty@@PBDAAU?$TArray@UTBreakableInclusionItem@@@@FG0H@Z
+
+// FUNCTION: SHH360 0x824128d0 ??$rtti_cast@UIWeapon@@UIObject@@@@YAPAUIWeapon@@AAU?$IInstancePtr@UIObject@@@@@Z
+// FUNCTION: SHH360 0x8318f588 static ??__E__s_IBreakableScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832de6d0 static ??__F__s_IBreakableScriptDef@@YAXXZ

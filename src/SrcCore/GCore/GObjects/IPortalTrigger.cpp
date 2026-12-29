@@ -384,3 +384,8 @@ template TProperty_GroupList<TSectorPortalEntry>* rtti_cast<TProperty_GroupList<
 // FUNCTION: SHH360 0x82394ab8 ??0?$TProperty_GroupList@UTSectorPortalEntry@@@@QAA@XZ
 // FUNCTION: SHH360 0x82395188 ??$Prop_AddGrpList_@UTSectorPortalEntry@@@TScriptDef@@QAAPAUTProperty@@PBDAAU?$TArray@UTSectorPortalEntry@@@@FG0H@Z
 // FUNCTION: SHH360 0x82392968 ?SlayEd_QueryDrawSpriteID@IPortalTrigger@@QAAPBDXZ
+
+// FUNCTION: SHH360 0x8318dd98 static ??__E?s_dLevelSectorPortalList@TSectorPortalEntry@@2U?$TArray@UTString@@@@A@@YAXXZ
+// FUNCTION: SHH360 0x8318de08 static ??__E__s_IPortalTriggerScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832de0e0 static ??__F__s_IPortalTriggerScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832de0f0 static ??__F?s_dLevelSectorPortalList@TSectorPortalEntry@@2U?$TArray@UTString@@@@A@@YAXXZ

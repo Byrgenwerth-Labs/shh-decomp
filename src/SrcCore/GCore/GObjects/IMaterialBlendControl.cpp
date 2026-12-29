@@ -157,7 +157,7 @@ void IMaterialBlendControl::InitInLevel() // FUNCTION: SHH 0x102aaad0 // FUNCTIO
 
 
 
-void IMaterialBlendControl::FindMeshes() // FUNCTION: SHH 0x102ab000 // STUB: SHH360 0x8238d490
+void IMaterialBlendControl::FindMeshes() // FUNCTION: SHH 0x102ab000 // FUNCTION: SHH360 0x8238d490
 {
 	for (int i = 0, Count = m_dMaterialBlendMesh.Length(); i < Count; ++i)
 	{
@@ -709,3 +709,6 @@ template void opt::detail::MoveOpt(TMaterialBlendMesh*, TMaterialBlendMesh*, TMa
 // FUNCTION: SHH360 0x8238eee8 ??$Move@PAUTMaterialBlendMesh@@PAU1@@opt@@YAXPAUTMaterialBlendMesh@@00@Z
 // FUNCTION: SHH360 0x8238f6b8 ??$Prop_AddGrpList_@UTMaterialBlendMesh@@@TScriptDef@@QAAPAUTProperty@@PBDAAU?$TArray@UTMaterialBlendMesh@@@@FG0H@Z
 // FUNCTION: SHH360 0x8238b4e8 ?SlayEd_QueryDrawSpriteID@IMaterialBlendControl@@QAAPBDXZ
+
+// FUNCTION: SHH360 0x8318dcb8 static ??__E__s_IMaterialBlendControlScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832de0c0 static ??__F__s_IMaterialBlendControlScriptDef@@YAXXZ

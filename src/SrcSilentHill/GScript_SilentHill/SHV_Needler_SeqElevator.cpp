@@ -248,3 +248,18 @@ SCRIPT_SEQUENCE_EVENTS(seq_NDL_Elev_Breakthrough_Attempt) // FUNCTION: SHH 0x10a
 SCRIPT_SEQUENCE_TICK(seq_NDL_Elev_Breakthrough_Attempt, char_script_Needler) // FUNCTION: SHH 0x10a031b0 // FUNCTION: SHH360 0x82d4ec08
 
 SCRIPT_SEQUENCE_INSTANCE(seq_NDL_Elev_Breakthrough_Attempt) // FUNCTION: SHH360 0x82d4fc78
+
+// FUNCTION: SHH360 0x831bff70 static ??__Eseq_NDL_IMS_Elev_JumpSide_inst@seq_NDL_IMS_Elev_JumpSide_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831bffe8 static ??__Eseq_NDL_IMS_Elev_JumpFront_inst@seq_NDL_IMS_Elev_JumpFront_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831c0060 static ??__Eseq_NDL_Elev_Idle_inst@seq_NDL_Elev_Idle_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831c00d8 static ??__Eseq_NDL_Elev_StabL_inst@seq_NDL_Elev_StabL_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831c0150 static ??__Eseq_NDL_Elev_StabF_inst@seq_NDL_Elev_StabF_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831c01c8 static ??__Eseq_NDL_R1_Elevator_inst@seq_NDL_R1_Elevator_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831c0240 static ??__Eseq_NDL_Elev_Breakthrough_Attempt_inst@seq_NDL_Elev_Breakthrough_Attempt_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832f9468 static ??__Fseq_NDL_IMS_Elev_JumpSide_inst@seq_NDL_IMS_Elev_JumpSide_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832f94c0 static ??__Fseq_NDL_IMS_Elev_JumpFront_inst@seq_NDL_IMS_Elev_JumpFront_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832f9518 static ??__Fseq_NDL_Elev_Idle_inst@seq_NDL_Elev_Idle_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832f9570 static ??__Fseq_NDL_Elev_StabL_inst@seq_NDL_Elev_StabL_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832f95c8 static ??__Fseq_NDL_Elev_StabF_inst@seq_NDL_Elev_StabF_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832f9620 static ??__Fseq_NDL_R1_Elevator_inst@seq_NDL_R1_Elevator_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832f9678 static ??__Fseq_NDL_Elev_Breakthrough_Attempt_inst@seq_NDL_Elev_Breakthrough_Attempt_namespace@@YAXXZ

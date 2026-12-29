@@ -801,3 +801,48 @@ SCRIPT_SEQUENCE_EVENTS(seq_GA_NDL_Grab_Win) // FUNCTION: SHH 0x109ff8b0 // FUNCT
 SCRIPT_SEQUENCE_TICK(seq_GA_NDL_Grab_Win, char_script_Needler) // FUNCTION: SHH 0x109ff9c0 // FUNCTION: SHH360 0x82d4a368
 
 SCRIPT_SEQUENCE_INSTANCE(seq_GA_NDL_Grab_Win) // FUNCTION: SHH360 0x82d4e190
+
+// FUNCTION: SHH360 0x831bf520 static ??__Eseq_Needler_LegL_Stab_inst@seq_Needler_LegL_Stab_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831bf598 static ??__Eseq_Needler_LegR_Swipe_inst@seq_Needler_LegR_Swipe_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831bf610 static ??__Eseq_Needler_LegL_AttackL_inst@seq_Needler_LegL_AttackL_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831bf688 static ??__Eseq_Needler_LegR_AttackR_inst@seq_Needler_LegR_AttackR_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831bf700 static ??__Eseq_NDL_HeavyLegAtk_Start_inst@seq_NDL_HeavyLegAtk_Start_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831bf778 static ??__Eseq_NDL_HeavyLegAtk_Walk_inst@seq_NDL_HeavyLegAtk_Walk_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831bf7f0 static ??__Eseq_NDL_HeavyLegAtk_inst@seq_NDL_HeavyLegAtk_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831bf868 static ??__Eseq_NDL_RaiseUp_inst@seq_NDL_RaiseUp_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831bf8e0 static ??__Eseq_NDL_Kill_Order_Walk_inst@seq_NDL_Kill_Order_Walk_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831bf958 static ??__Eseq_NDL_Kill_Order_Walk2_inst@seq_NDL_Kill_Order_Walk2_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831bf9d0 static ??__Eseq_NDL_BackLeg_Stab_inst@seq_NDL_BackLeg_Stab_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831bfa48 static ??__Eseq_NDL_LeapF_Start_inst@seq_NDL_LeapF_Start_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831bfac0 static ??__Eseq_NDL_LeapF_Attack_inst@seq_NDL_LeapF_Attack_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831bfb38 static ??__Eseq_NDL_Kill_Start_inst@seq_NDL_Kill_Start_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831bfbb0 static ??__Eseq_NDL_Kill_LeapF_inst@seq_NDL_Kill_LeapF_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831bfc28 static ??__Eseq_Needler_Ceil_Drop_inst@seq_Needler_Ceil_Drop_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831bfca0 static ??__Eseq_Needler_Ceil_Attk_inst@seq_Needler_Ceil_Attk_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831bfd18 static ??__Eseq_NDL_Grab_Attempt_inst@seq_NDL_Grab_Attempt_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831bfd90 static ??__Eseq_GA_NDL_Grab_Connect_inst@seq_GA_NDL_Grab_Connect_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831bfe08 static ??__Eseq_GA_NDL_Grab_Struggle_inst@seq_GA_NDL_Grab_Struggle_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831bfe80 static ??__Eseq_GA_NDL_Grab_Fail_inst@seq_GA_NDL_Grab_Fail_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831bfef8 static ??__Eseq_GA_NDL_Grab_Win_inst@seq_GA_NDL_Grab_Win_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832f8cd8 static ??__Fseq_Needler_LegL_Stab_inst@seq_Needler_LegL_Stab_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832f8d30 static ??__Fseq_Needler_LegR_Swipe_inst@seq_Needler_LegR_Swipe_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832f8d88 static ??__Fseq_Needler_LegL_AttackL_inst@seq_Needler_LegL_AttackL_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832f8de0 static ??__Fseq_Needler_LegR_AttackR_inst@seq_Needler_LegR_AttackR_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832f8e38 static ??__Fseq_NDL_HeavyLegAtk_Start_inst@seq_NDL_HeavyLegAtk_Start_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832f8e90 static ??__Fseq_NDL_HeavyLegAtk_Walk_inst@seq_NDL_HeavyLegAtk_Walk_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832f8ee8 static ??__Fseq_NDL_HeavyLegAtk_inst@seq_NDL_HeavyLegAtk_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832f8f40 static ??__Fseq_NDL_RaiseUp_inst@seq_NDL_RaiseUp_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832f8f98 static ??__Fseq_NDL_Kill_Order_Walk_inst@seq_NDL_Kill_Order_Walk_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832f8ff0 static ??__Fseq_NDL_Kill_Order_Walk2_inst@seq_NDL_Kill_Order_Walk2_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832f9048 static ??__Fseq_NDL_BackLeg_Stab_inst@seq_NDL_BackLeg_Stab_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832f90a0 static ??__Fseq_NDL_LeapF_Start_inst@seq_NDL_LeapF_Start_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832f90f8 static ??__Fseq_NDL_LeapF_Attack_inst@seq_NDL_LeapF_Attack_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832f9150 static ??__Fseq_NDL_Kill_Start_inst@seq_NDL_Kill_Start_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832f91a8 static ??__Fseq_NDL_Kill_LeapF_inst@seq_NDL_Kill_LeapF_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832f9200 static ??__Fseq_Needler_Ceil_Drop_inst@seq_Needler_Ceil_Drop_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832f9258 static ??__Fseq_Needler_Ceil_Attk_inst@seq_Needler_Ceil_Attk_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832f92b0 static ??__Fseq_NDL_Grab_Attempt_inst@seq_NDL_Grab_Attempt_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832f9308 static ??__Fseq_GA_NDL_Grab_Connect_inst@seq_GA_NDL_Grab_Connect_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832f9360 static ??__Fseq_GA_NDL_Grab_Struggle_inst@seq_GA_NDL_Grab_Struggle_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832f93b8 static ??__Fseq_GA_NDL_Grab_Fail_inst@seq_GA_NDL_Grab_Fail_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832f9410 static ??__Fseq_GA_NDL_Grab_Win_inst@seq_GA_NDL_Grab_Win_namespace@@YAXXZ

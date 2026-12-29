@@ -551,3 +551,6 @@ bool char_script_AxeHead::Nav_SelectWalkSequence(short& sequence) // FUNCTION: S
 // FUNCTION: SHH360 0x82cfd1a0 ?GetRTTIName@?$TScriptStateImpl@Uchar_script_AxeHead@@@scripting@@SAPBDXZ
 // FUNCTION: SHH360 0x82cfe0d8 ?GetRTTI@?$TScriptStateImpl@Uchar_script_AxeHead@@@scripting@@SA?AUTTypeInfoPrim@@XZ
 // FUNCTION: SHH360 0x82cfd048 ??1char_script_AxeHead@@UAA@XZ
+
+// FUNCTION: SHH360 0x831b61f0 static ??__Etmp_cs_AxeHead_@@YAXXZ
+// FUNCTION: SHH360 0x832f21a0 static ??__FclassInfo@?1??SetupClassInfo@char_script_AxeHead@@UAAXXZ@YAXXZ

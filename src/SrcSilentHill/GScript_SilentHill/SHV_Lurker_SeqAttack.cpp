@@ -236,3 +236,14 @@ SCRIPT_SEQUENCE_TICK(seq_Lurker_Leap, char_script_Lurker) // FUNCTION: SHH 0x109
 	c.Melee_OfferPerfectDefense("Dodge_L_LRK", 27, -1, 15);
 
 SCRIPT_SEQUENCE_INSTANCE(seq_Lurker_Leap) // FUNCTION: SHH360 0x82d15c08
+
+// FUNCTION: SHH360 0x831b8cb0 static ??__Eseq_Lurker_Scratch_Left_inst@seq_Lurker_Scratch_Left_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831b8d28 static ??__Eseq_Lurker_Scratch_Right_inst@seq_Lurker_Scratch_Right_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831b8da0 static ??__Eseq_Lurker_Swipe_Left_inst@seq_Lurker_Swipe_Left_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831b8e18 static ??__Eseq_Lurker_Swipe_Right_inst@seq_Lurker_Swipe_Right_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831b8e90 static ??__Eseq_Lurker_Leap_inst@seq_Lurker_Leap_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832f40b0 static ??__Fseq_Lurker_Scratch_Left_inst@seq_Lurker_Scratch_Left_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832f4108 static ??__Fseq_Lurker_Scratch_Right_inst@seq_Lurker_Scratch_Right_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832f4160 static ??__Fseq_Lurker_Swipe_Left_inst@seq_Lurker_Swipe_Left_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832f41b8 static ??__Fseq_Lurker_Swipe_Right_inst@seq_Lurker_Swipe_Right_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832f4210 static ??__Fseq_Lurker_Leap_inst@seq_Lurker_Leap_namespace@@YAXXZ

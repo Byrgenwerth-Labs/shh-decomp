@@ -2448,3 +2448,8 @@ template void TXMLPropertyTextStreamWriter::XML_Element<TXMLWirePuzzleOnOffData>
 // FUNCTION: SHH360 0x82b77d88 ??$UninitializedCopyOpt@PAU?$TArray@UTXMLWirePuzzleMeshData@@@@PAU1@@detail@opt@@YAXPAU?$TArray@UTXMLWirePuzzleMeshData@@@@00U?$IsPODTag@$0A@@01@@Z
 // FUNCTION: SHH360 0x82b77e48 ??$MoveOpt@PAU?$TArray@UTXMLWirePuzzleMeshData@@@@PAU1@@detail@opt@@YAXPAU?$TArray@UTXMLWirePuzzleMeshData@@@@00U?$IsPODTag@$0A@@01@@Z
 // FUNCTION: SHH360 0x82b73a20 ?SlayEd_QueryDrawInfo@IInvestigationPuzzle_WireUnhide@@QAAXAAU?$TArray@PAUTInstRenderData@@@@@Z
+
+// FUNCTION: SHH360 0x83198450 static ??__E__s_IInvestigationPuzzle_WireSwapScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x831984c0 static ??__E__s_IInvestigationPuzzle_WireUnhideScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832e0a88 static ??__F__s_IInvestigationPuzzle_WireSwapScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832e0a98 static ??__F__s_IInvestigationPuzzle_WireUnhideScriptDef@@YAXXZ

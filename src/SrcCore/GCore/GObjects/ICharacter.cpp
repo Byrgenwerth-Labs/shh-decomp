@@ -847,7 +847,7 @@ void ICharacterVariationManager::GetPartList(TIDString idsCharName, TArray<TIDSt
 	}
 }
 
-bool ICharacterVariationManager::IsPartOn(ICharacter* pChar, TIDString idsMeshPartName) // FUNCTION: SHH 0x105148f0 // STUB: SHH360 0x8253ae38
+bool ICharacterVariationManager::IsPartOn(ICharacter* pChar, TIDString idsMeshPartName) // FUNCTION: SHH 0x105148f0 // FUNCTION: SHH360 0x8253ae38
 {
 	if (!pChar->m_pCharacterVarition)
 		return false;
@@ -2376,7 +2376,7 @@ TCharacterInventory* ICharacter::SpawnInventory() // FUNCTION: SHH 0x1051c1e0 //
 
 
 
-void ICharacter::PreCache() // FUNCTION: SHH 0x1051c260 // STUB: SHH360 0x82552e40
+void ICharacter::PreCache() // FUNCTION: SHH 0x1051c260 // FUNCTION: SHH360 0x82552e40
 {
 	if (!pBaseInformation)
 		return;
@@ -2459,6 +2459,7 @@ void ICharacter::PreCache() // FUNCTION: SHH 0x1051c260 // STUB: SHH360 0x82552e
 		IStandard->base.pIF->pRes->PreCache(characterBoneGroupXMLFile, RESOURCETYPE_XML, 0);
 
 	int initialMeshIdentifier = m_MeshIdentifier;
+#ifndef _XBOX
 	unsigned int numMeshes = 0;
 	for (int i = 0; i < MAX_MESHES; ++i)
 	{
@@ -2466,16 +2467,20 @@ void ICharacter::PreCache() // FUNCTION: SHH 0x1051c260 // STUB: SHH360 0x82552e
 			continue;
 		++numMeshes;
 	}
-
+#endif
 	for (int i = 0; i < MAX_MESHES; ++i)
 	{
 		if (!pBaseInformation->m_dMeshData[i].m_Description)
 			continue;
 		Set_Mesh(i);
+#ifdef _XBOX
+		IStandard->base.pIF->pRes->PreCache(m_meshSpec.m_file.GetFile(REMOVE_EXT), RESOURCETYPE_MODEL, 0x2000);
+#else
 		unsigned int precacheFlags = 0;
 		if (numMeshes > 1 && i > 0)
 			precacheFlags |= 0x2000;
 		TResource_Base* pModel = IStandard->base.pIF->pRes->PreCache(m_meshSpec.m_file.GetFile(REMOVE_EXT), RESOURCETYPE_MODEL, precacheFlags);
+#endif
 		IStandard->base.pIF->pRes->PreCache(m_meshSpec.m_file.GetFile(REMOVE_EXT), RESOURCETYPE_HAVOK_COLLISION, 0);
 		IStandard->base.pIF->pRes->PreCache(m_meshSpec.m_file.GetFile(REMOVE_EXT), RESOURCETYPE_HAVOK_DATA, 0);
 		if (IStandard->base.pIF->pStaticParams && IStandard->base.pIF->pStaticParams->enableBinaryXML &&
@@ -2549,11 +2554,6 @@ void ICharacter::PreCache() // FUNCTION: SHH 0x1051c260 // STUB: SHH360 0x82552e
 	static_cast<IWoundManager*>(IWoundManager::GetSingleton())->PreCacheCharacterWounds(pTempScript);
 	delete pTempScript; }
 }
-
-
-
-
-
 
 
 
@@ -9578,3 +9578,18 @@ inline void TReaction::SwapDefenderAttacker() // FUNCTION: SHH 0x1053af20 // FUN
 // FUNCTION: SHH360 0x8255f420 ??$Serialize@UTXML@ICharacterVariationManager@@@TXMLPropertyBinaryStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTXML@ICharacterVariationManager@@AAUTArchive@@@Z
 // FUNCTION: SHH360 0x8255f500 ??$Serialize@UTXML@ICharacterVariationManager@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTXML@ICharacterVariationManager@@AAUTArchive@@@Z
 // FUNCTION: SHH360 0x8255f508 ??$Deserialize@UTXML@ICharacterVariationManager@@@TXMLPropertyTextStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTXML@ICharacterVariationManager@@PBUTXMLPropNodeLink@@@Z
+
+// FUNCTION: SHH360 0x83191100 static ??__E?g_initialCharacterBoundOffset@ICharacter@@2UTVector@@A@@YAXXZ
+// FUNCTION: SHH360 0x83191130 static ??__Eg_CharacterLoadInfoCache@@YAXXZ
+// FUNCTION: SHH360 0x83191188 static ??__Eg_CharacterBoneInfoCache@@YAXXZ
+// FUNCTION: SHH360 0x831911e0 static ??__E__s_IModifyCharacterScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x83191250 static ??__E__s_ICharacterVariationManagerScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x831912c0 static ??__Eg_idsDefault@@YAXXZ
+// FUNCTION: SHH360 0x83191300 static ??__E__s_ICharacterScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832debe0 static ??__FidsError2@?1??GetMappedBoneName@ICharacterVariationManager@@QAAXAAUTIDString@@U2@1@Z@YAXXZ
+// FUNCTION: SHH360 0x832debf0 static ??__FidsError1@?1??GetMappedBoneName@ICharacterVariationManager@@QAAXAAUTIDString@@U2@1@Z@YAXXZ
+// FUNCTION: SHH360 0x832dec00 static ??__F__s_IModifyCharacterScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832dec10 static ??__F__s_ICharacterVariationManagerScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832dec20 static ??__F__s_ICharacterScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832dec30 static ??__Fg_CharacterLoadInfoCache@@YAXXZ
+// FUNCTION: SHH360 0x832dec40 static ??__Fg_CharacterBoneInfoCache@@YAXXZ

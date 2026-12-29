@@ -3327,3 +3327,5 @@ template void TTargetFinder::SortProspects<TSortProspectsStalkStateSHV>(TArray<T
 // FUNCTION: SHH360 0x82af96b8 ??$SortCharacters@UTSortProspectsStalkStateSHV@@@TTargetFinder@@QAAXAAUTSortProspectsStalkStateSHV@@@Z
 // FUNCTION: SHH360 0x82af3030 ?GetRTTI@char_script_BaseCharacter@@SA?AUTTypeInfoPrim@@XZ
 // FUNCTION: SHH360 0x82af37d8 ??$rtti_cast@Uchar_script_BaseCharacter@@@@YAPAUchar_script_BaseCharacter@@PAUTRTTI@@@Z
+
+// FUNCTION: SHH360 0x832e0630 static ??__Fs_adamCollision@?5??Weapon_GetFirstHitTypeAccurate@char_script_BaseCharacter@@UAAHABUTVector@@0M@Z@YAXXZ

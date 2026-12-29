@@ -908,3 +908,7 @@ template TMeshCapsuleInfo::TCapsule const** TArray<TMeshCapsuleInfo::TCapsule co
 // FUNCTION: SHH360 0x825668a8 ?Reserve@?$TArray@PBUTCapsule@TMeshCapsuleInfo@@@@QAAXH@Z
 // FUNCTION: SHH360 0x82567290 ?SeqCollision_MarkForDisable@TCharState@@QAAXPAUIObject@@@Z
 // FUNCTION: SHH360 0x82567f28 ?Reserve@?$TArray@UTOffensiveCapsuleState@ICharacterCapsules@@@@QAAXH@Z
+
+// FUNCTION: SHH360 0x83191370 static ??__E__s_ICharacterCapsulesScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832dec50 static ??__F__s_ICharacterCapsulesScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832dec60 static ??__FignoreList@?6??UpdateOffensive@ICharacterCapsules@@AAAXABUTGTickParams@@@Z@YAXXZ

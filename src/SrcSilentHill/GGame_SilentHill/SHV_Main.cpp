@@ -59,7 +59,7 @@ TManager_SilentHill::~TManager_SilentHill() // FUNCTION: SHH 0x10dd9120 // FUNCT
 	TAnimationAPI::Shutdown();
 }
 static inline TEInterface* IEngine() { return IStandard->base.pIF; }
-bool IntroMoviePlayingCallback() // FUNCTION: SHH 0x10dd9170 // STUB: SHH360 0x82af01b0
+bool IntroMoviePlayingCallback() // FUNCTION: SHH 0x10dd9170 // FUNCTION: SHH360 0x82af01b0
 {
 	TInputDevice* pKeyboard = IEngine()->pInput->GetDevice(INPUT_DEVICE_KEYBOARD, 0);
 	if (pKeyboard)

@@ -306,3 +306,5 @@ bool TWeaponComponentAmmoSource::ShouldReloadWeapon(IWeapon* pWeapon) // FUNCTIO
 
 // FUNCTION: SHH360 0x82ba8320 ?GetRTTIName@TWeaponComponentAmmoSource@@SAPBDXZ
 // FUNCTION: SHH360 0x82ba8340 ?GetRTTI@TWeaponComponentAmmoSource@@SA?AUTTypeInfoPrim@@XZ
+
+// FUNCTION: SHH360 0x82ba7d00 ??$rtti_cast@UIMesh@@UIObject@@@@YAPAUIMesh@@AAU?$IInstancePtr@UIObject@@@@@Z

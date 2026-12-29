@@ -650,3 +650,6 @@ template IInstance* TScriptDefTemplate<ICameraControlManagerSilentHill>::CreateD
 // FUNCTION: SHH360 0x82a85040 ??$Prop_Controller_Add_@UTSHVCamComFlashlight@@@TScriptDef@@QAAPAUTProperty@@PBDAAUTSHVCamComFlashlight@@0H@Z
 // FUNCTION: SHH360 0x82a85348 ?Reserve@?$TArray@PAUTDeathCamPos@TCamComBulletCamMode@@@@QAAXH@Z
 // FUNCTION: SHH360 0x82a85ae8 ?Reserve@?$TArray@UTBehavior@TCamComGrapple@@@@QAAXH@Z
+
+// FUNCTION: SHH360 0x83196668 static ??__E__s_ICameraControlManagerSilentHillScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832e0490 static ??__F__s_ICameraControlManagerSilentHillScriptDef@@YAXXZ

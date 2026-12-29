@@ -959,3 +959,12 @@ template void TXMLPropertyFormatter::Deserialize<TSilentHillRichPresenceDatabase
 // FUNCTION: SHH360 0x82b3f688 ??$Deserialize@UTSilentHillRichPresenceDatabase@@@TXMLPropertyTextStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTSilentHillRichPresenceDatabase@@PBUTXMLPropNodeLink@@@Z
 // FUNCTION: SHH360 0x82b3e320 ?SlayEd_QueryDrawInfo@ISilentHillRichPresence@@QAAXAAU?$TArray@PAUTInstRenderData@@@@@Z
 // FUNCTION: SHH360 0x82b3bab8 static ValidateName
+
+// FUNCTION: SHH360 0x83197e38 static ??__E__s_ISilentHillRichPresenceScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x83197ea8 static ??__E?m_Database@ISilentHillRichPresence@@0UTSilentHillRichPresenceDatabase@@A@@YAXXZ
+// FUNCTION: SHH360 0x83197ee0 static ??__E?m_dRichPresenceList@ISilentHillRichPresence@@0U?$TArray@PBD@@A@@YAXXZ
+// FUNCTION: SHH360 0x83197f50 static ??__E?m_dLocationList@ISilentHillRichPresence@@0U?$TArray@PBD@@A@@YAXXZ
+// FUNCTION: SHH360 0x832e0948 static ??__F__s_ISilentHillRichPresenceScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832e0958 static ??__F?m_dRichPresenceList@ISilentHillRichPresence@@0U?$TArray@PBD@@A@@YAXXZ
+// FUNCTION: SHH360 0x832e0968 static ??__F?m_dLocationList@ISilentHillRichPresence@@0U?$TArray@PBD@@A@@YAXXZ
+// FUNCTION: SHH360 0x832e0978 static ??__F?m_Database@ISilentHillRichPresence@@0UTSilentHillRichPresenceDatabase@@A@@YAXXZ

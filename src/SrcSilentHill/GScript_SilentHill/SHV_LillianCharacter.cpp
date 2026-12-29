@@ -229,3 +229,6 @@ void char_script_Lillian::ExecuteConditionalScripts(float elapsed) // FUNCTION: 
 // Deleting destructor frame differs around the inlined base destructors.
 // FUNCTION: SHH 0x10933360 ??_Gchar_script_Lillian@@UAEPAXI@Z // FUNCTION: SHH360 0x82cb83c0
 // FUNCTION: SHH360 0x82cb8308 ??1char_script_Lillian@@UAA@XZ
+
+// FUNCTION: SHH360 0x831ad688 static ??__Etmp_cs_Lillian_@@YAXXZ
+// FUNCTION: SHH360 0x832ebbf8 static ??__FclassInfo@?1??SetupClassInfo@char_script_Lillian@@UAAXXZ@YAXXZ

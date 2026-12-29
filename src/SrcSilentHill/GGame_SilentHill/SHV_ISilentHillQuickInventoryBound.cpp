@@ -317,3 +317,6 @@ template IInstance* TScriptDefTemplate<ISilentHillQuickInventoryBound>::CreateDe
 // FUNCTION: SHH360 0x82a9c0e0 ??0?$TProperty_GroupList@UTQuickInventoryBoundData@@@@QAA@PBDH@Z
 // FUNCTION: SHH360 0x82a9c578 ??0?$TProperty_GroupList@UTQuickInventoryBoundData@@@@QAA@XZ
 // FUNCTION: SHH360 0x82a9cd78 ??$Prop_AddGrpList_@UTQuickInventoryBoundData@@@TScriptDef@@QAAPAUTProperty@@PBDAAU?$TArray@UTQuickInventoryBoundData@@@@FG0H@Z
+
+// FUNCTION: SHH360 0x83196978 static ??__E__s_ISilentHillQuickInventoryBoundScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832e0500 static ??__F__s_ISilentHillQuickInventoryBoundScriptDef@@YAXXZ

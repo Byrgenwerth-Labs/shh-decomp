@@ -1250,3 +1250,6 @@ template void TArray<TCharScript_Render::TGroup*>::Erase(TCharScript_Render::TGr
 // FUNCTION: SHH360 0x82582900 ??$DestroyOpt@PAUTRule_PickupRule@@@detail@opt@@YAXPAUTRule_PickupRule@@0U?$IsPODTag@$0A@@01@@Z
 // FUNCTION: SHH360 0x82582990 ??$DestroyOpt@PAUTRule_LayerRule@@@detail@opt@@YAXPAUTRule_LayerRule@@0U?$IsPODTag@$0A@@01@@Z
 // FUNCTION: SHH360 0x825830f0 ??_GTCharScript_Render@@QAAPAXI@Z
+
+// FUNCTION: SHH360 0x832deca0 static ??__Fid@?4??UpdateGroupHitPoints@TCharScript_LocalHealth@@QAA_NABUTIDString@@M@Z@YAXXZ
+// FUNCTION: SHH360 0x832decb0 static ??__Fid@?9??UnblockPartDestruction@TCharScript_LocalHealth@@QAA_NABUTIDString@@@Z@YAXXZ

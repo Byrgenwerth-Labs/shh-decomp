@@ -211,3 +211,6 @@ template bool TResource<TFXStripTemplate>::Free(bool);
 // FUNCTION: SHH360 0x826af3b0 ?IsPtrValid@?$TResource@UTFXStripTemplate@@@@QBA_NXZ
 // FUNCTION: SHH360 0x826af4a8 ??0?$TScriptDefTemplate@UIStripFX@@@@QAA@PBD0IH@Z
 // FUNCTION: SHH360 0x826af618 ?GetRTTI@TFXStripTracer@@SA?AUTTypeInfoPrim@@XZ
+
+// FUNCTION: SHH360 0x83192d30 static ??__E__s_IStripFXScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832df420 static ??__F__s_IStripFXScriptDef@@YAXXZ

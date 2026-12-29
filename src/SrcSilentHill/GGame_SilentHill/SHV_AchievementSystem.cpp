@@ -770,3 +770,16 @@ template void TXMLDataLoader::XML_SerializeBinaryOnlyIfNeeded<TSilentHillAchieve
 // FUNCTION: SHH360 0x82b1ecb8 ??$Serialize@UTSilentHillAchievementsDatabase@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTSilentHillAchievementsDatabase@@AAUTArchive@@@Z
 // FUNCTION: SHH360 0x82b1ecd8 ??$Deserialize@UTSilentHillAchievementsDatabase@@@TXMLPropertyTextStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTSilentHillAchievementsDatabase@@PBUTXMLPropNodeLink@@@Z
 // FUNCTION: SHH360 0x82b1a858 static ValidateName
+
+// FUNCTION: SHH360 0x831972d8 static ??__E__s_ISilentHillAchievementScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x83197348 static ??__E__s_ISilentHillCostumeUnlockTriggerScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x831973b8 static ??__E__s_ISilentHillCreditsTriggerScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x83197428 static ??__E__s_ISilentHillTriggerSavePromptScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x83197498 static ??__E__s_ISilentHillSubtitleTriggerScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x83197508 static ??__EdDescAchievements@@YAXXZ
+// FUNCTION: SHH360 0x832e0768 static ??__F__s_ISilentHillAchievementScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832e0778 static ??__F__s_ISilentHillCostumeUnlockTriggerScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832e0788 static ??__F__s_ISilentHillCreditsTriggerScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832e0798 static ??__F__s_ISilentHillTriggerSavePromptScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832e07a8 static ??__F__s_ISilentHillSubtitleTriggerScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832e07b8 static ??__FdDescAchievements@@YAXXZ

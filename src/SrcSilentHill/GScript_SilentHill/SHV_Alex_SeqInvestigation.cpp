@@ -527,3 +527,32 @@ SCRIPT_SEQUENCE_EVENTS(seq_Alex_Investigation_Enter_WheelOfFate) // FUNCTION: SH
 SCRIPT_SEQUENCE_TICK(seq_Alex_Investigation_Enter_WheelOfFate, char_script_Alex) // FUNCTION: SHH 0x108f8950 // FUNCTION: SHH360 0x82c89d10
 
 SCRIPT_SEQUENCE_INSTANCE(seq_Alex_Investigation_Enter_WheelOfFate) // FUNCTION: SHH360 0x82c8b730
+
+// FUNCTION: SHH360 0x831a4dc0 static ??__Eseq_Alex_Investigation_Enter_WorkBench_inst@seq_Alex_Investigation_Enter_WorkBench_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831a4e38 static ??__Eseq_Alex_Investigation_Enter_Desk_Slider_Puzzle_inst@seq_Alex_Investigation_Enter_Desk_Slider_Puzzle_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831a4eb0 static ??__Eseq_Alex_Investigation_Enter_ToiletTub_inst@seq_Alex_Investigation_Enter_ToiletTub_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831a4f28 static ??__Eseq_Alex_Investigation_Enter_Keypad_Standing_inst@seq_Alex_Investigation_Enter_Keypad_Standing_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831a4fa0 static ??__Eseq_Alex_Investigation_Enter_XRay_Standing_inst@seq_Alex_Investigation_Enter_XRay_Standing_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831a5018 static ??__Eseq_Alex_Investigation_Enter_CoffinPuzzle_inst@seq_Alex_Investigation_Enter_CoffinPuzzle_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831a5090 static ??__Eseq_Alex_Investigation_Enter_Bookshelf_inst@seq_Alex_Investigation_Enter_Bookshelf_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831a5108 static ??__Eseq_Alex_Investigation_Enter_FoundCross_inst@seq_Alex_Investigation_Enter_FoundCross_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831a5180 static ??__Eseq_Alex_Investigation_Enter_IronCurtain_inst@seq_Alex_Investigation_Enter_IronCurtain_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831a51f8 static ??__Eseq_Alex_Investigation_Enter_Table_inst@seq_Alex_Investigation_Enter_Table_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831a5270 static ??__Eseq_Alex_Investigation_Enter_WallLook_inst@seq_Alex_Investigation_Enter_WallLook_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831a52e8 static ??__Eseq_Alex_Investigation_Enter_KnifeBench_inst@seq_Alex_Investigation_Enter_KnifeBench_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831a5360 static ??__Eseq_Alex_Investigation_Enter_KnifeBench2_inst@seq_Alex_Investigation_Enter_KnifeBench2_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831a53d8 static ??__Eseq_Alex_Investigation_Enter_WheelOfFate_inst@seq_Alex_Investigation_Enter_WheelOfFate_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832e58d0 static ??__Fseq_Alex_Investigation_Enter_WorkBench_inst@seq_Alex_Investigation_Enter_WorkBench_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832e5928 static ??__Fseq_Alex_Investigation_Enter_Desk_Slider_Puzzle_inst@seq_Alex_Investigation_Enter_Desk_Slider_Puzzle_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832e5980 static ??__Fseq_Alex_Investigation_Enter_ToiletTub_inst@seq_Alex_Investigation_Enter_ToiletTub_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832e59d8 static ??__Fseq_Alex_Investigation_Enter_Keypad_Standing_inst@seq_Alex_Investigation_Enter_Keypad_Standing_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832e5a30 static ??__Fseq_Alex_Investigation_Enter_XRay_Standing_inst@seq_Alex_Investigation_Enter_XRay_Standing_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832e5a88 static ??__Fseq_Alex_Investigation_Enter_CoffinPuzzle_inst@seq_Alex_Investigation_Enter_CoffinPuzzle_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832e5ae0 static ??__Fseq_Alex_Investigation_Enter_Bookshelf_inst@seq_Alex_Investigation_Enter_Bookshelf_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832e5b38 static ??__Fseq_Alex_Investigation_Enter_FoundCross_inst@seq_Alex_Investigation_Enter_FoundCross_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832e5b90 static ??__Fseq_Alex_Investigation_Enter_IronCurtain_inst@seq_Alex_Investigation_Enter_IronCurtain_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832e5be8 static ??__Fseq_Alex_Investigation_Enter_Table_inst@seq_Alex_Investigation_Enter_Table_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832e5c40 static ??__Fseq_Alex_Investigation_Enter_WallLook_inst@seq_Alex_Investigation_Enter_WallLook_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832e5c98 static ??__Fseq_Alex_Investigation_Enter_KnifeBench_inst@seq_Alex_Investigation_Enter_KnifeBench_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832e5cf0 static ??__Fseq_Alex_Investigation_Enter_KnifeBench2_inst@seq_Alex_Investigation_Enter_KnifeBench2_namespace@@YAXXZ
+// FUNCTION: SHH360 0x832e5d48 static ??__Fseq_Alex_Investigation_Enter_WheelOfFate_inst@seq_Alex_Investigation_Enter_WheelOfFate_namespace@@YAXXZ

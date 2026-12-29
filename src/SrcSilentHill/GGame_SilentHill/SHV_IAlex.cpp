@@ -212,7 +212,7 @@ void IAlex::LoadCostume() // FUNCTION: SHH 0x10cc9950 // FUNCTION: SHH360 0x82a3
 	m_pCostumeModel->CreateFromTemplate(pTemplate, 0);
 }
 
-void IAlex::ReplaceModelWithCostume() // FUNCTION: SHH 0x10cc9b00 // STUB: SHH360 0x82a38c00
+void IAlex::ReplaceModelWithCostume() // FUNCTION: SHH 0x10cc9b00 // FUNCTION: SHH360 0x82a38c00
 {
 	if (m_sCostumeIndex == 0)
 		return;
@@ -393,17 +393,28 @@ void IAlex::XML_Serialize(InstanceTemplates::TXMLPropertyTemplate& t) // FUNCTIO
 
 
 
-
-
-
-
 #include "../../SrcCore/GCore/GObjects/IPoint.h"
 #include "../../SrcCore/GCore/VariableSystem.h"
 #include "../../SrcCore/GCore/VariableDefinition.h"
 #include "../GScript_SilentHill/SHV_ScriptMessage.h"
 
-void IAlex::InitInLevel() // FUNCTION: SHH 0x10cc9da0 // STUB: SHH360 0x82a3ada0
+void IAlex::InitInLevel() // FUNCTION: SHH 0x10cc9da0 // FUNCTION: SHH360 0x82a3ada0
 {
+#ifdef _XBOX
+	LoadCostume();
+
+	ReplaceModelWithCostume();
+
+	ICharacterSilentHill::InitInLevel();
+
+	IObject* pPlayer = TGO::GetPlayer(); // R36: unused, a dead store retail keeps
+
+	LoadPickupsFromRelaunch();
+	UpgradePickupsFromRelaunch();
+
+	TCharacterInventory* pInventory = Inventory();
+	ASSERT(pInventory);
+#else
 	if (m_dLightEffects.IsEmpty())
 	{
 		TArray<IPointSpawnPlayer*> dSpawnPoints;
@@ -418,21 +429,10 @@ void IAlex::InitInLevel() // FUNCTION: SHH 0x10cc9da0 // STUB: SHH360 0x82a3ada0
 		}
 	}
 
-
-
-
-
-
-
-
-
-
 	LoadCostume();
-
 	ReplaceModelWithCostume();
 
 	ICharacterSilentHill::InitInLevel();
-
 	IObject* pPlayer = TGO::GetPlayer(); // R36: unused, a dead store retail keeps
 
 	LoadPickupsFromRelaunch();
@@ -440,7 +440,7 @@ void IAlex::InitInLevel() // FUNCTION: SHH 0x10cc9da0 // STUB: SHH360 0x82a3ada0
 
 	TCharacterInventory* pInventory = Inventory();
 	ASSERT(pInventory);
-
+#endif
 	TString mapName;
 	TGO::Map_QueryName(mapName);
 	int levelIndex = 15;
@@ -1565,3 +1565,5 @@ template void TXMLPropertyTextStreamWriter::XML_Element<TAlexFlashlight>(TXMLPro
 // FUNCTION: SHH360 0x82a3a190 ??$DestroyOpt@PAUTSwarmBone@TSwarmAttachmentManager@@@detail@opt@@YAXPAUTSwarmBone@TSwarmAttachmentManager@@0U?$IsPODTag@$0A@@01@@Z
 // FUNCTION: SHH360 0x82a3abc8 ?OnMapUnload@TSwarmAttachmentManager@@SAXXZ
 // FUNCTION: SHH360 0x82a3c2d8 ?AddUnique@?$TArray@PAUTRndLight@@@@QAAHABQAUTRndLight@@@Z
+
+// FUNCTION: SHH360 0x832e0290 static ??__FtidRenderFlashlight@?1??ReceiveMessage@IAlex@@UAAXPAUTTriggerMessage@@@Z@YAXXZ

@@ -124,3 +124,10 @@ SCRIPT_SEQUENCE_EVENTS(seq_Amnion_BF_Throw_GA) // FUNCTION: SHH 0x10aa23d0 // FU
 SCRIPT_SEQUENCE_TICK(seq_Amnion_BF_Throw_GA, char_script_Amnion) // FUNCTION: SHH 0x10aa25b0 // FUNCTION: SHH360 0x82dbd058
 
 SCRIPT_SEQUENCE_INSTANCE(seq_Amnion_BF_Throw_GA) // FUNCTION: SHH360 0x82dbd8b0
+
+// FUNCTION: SHH360 0x831cb868 static ??__Eseq_Amnion_BF_ThrowAttempt_inst@seq_Amnion_BF_ThrowAttempt_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831cb8e0 static ??__Eseq_Amnion_BF_GroundThrowAttempt_inst@seq_Amnion_BF_GroundThrowAttempt_namespace@@YAXXZ
+// FUNCTION: SHH360 0x831cb958 static ??__Eseq_Amnion_BF_Throw_GA_inst@seq_Amnion_BF_Throw_GA_namespace@@YAXXZ
+// FUNCTION: SHH360 0x83301b30 static ??__Fseq_Amnion_BF_ThrowAttempt_inst@seq_Amnion_BF_ThrowAttempt_namespace@@YAXXZ
+// FUNCTION: SHH360 0x83301b88 static ??__Fseq_Amnion_BF_GroundThrowAttempt_inst@seq_Amnion_BF_GroundThrowAttempt_namespace@@YAXXZ
+// FUNCTION: SHH360 0x83301be0 static ??__Fseq_Amnion_BF_Throw_GA_inst@seq_Amnion_BF_Throw_GA_namespace@@YAXXZ

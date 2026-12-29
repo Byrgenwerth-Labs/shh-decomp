@@ -546,3 +546,5 @@ template void TArray<TCamComGrapple::TBehavior>::Erase(TCamComGrapple::TBehavior
 // FUNCTION: SHH360 0x82a77f80 ??$MoveOpt@PAUTBehavior@TCamComGrapple@@PAU12@@detail@opt@@YAXPAUTBehavior@TCamComGrapple@@00U?$IsPODTag@$0A@@01@@Z
 // FUNCTION: SHH360 0x82a78128 ?GetRTTIName@TCamComGrapple@@SAPBDXZ
 // FUNCTION: SHH360 0x82a78160 ?GetRTTI@TCamComGrapple@@SA?AUTTypeInfoPrim@@XZ
+
+// FUNCTION: SHH360 0x832e0470 static ??__FallowedBehaviors@?1??ExecuteBestBehavior@TCamComGrapple@@QAA_N_N@Z@YAXXZ

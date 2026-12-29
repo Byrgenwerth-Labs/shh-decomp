@@ -509,3 +509,6 @@ bool IRumbleRecorder::StopRumble(unsigned char stream, const char* pName) // FUN
 // FUNCTION: SHH360 0x82421608 ??$placement_new@UTRecordedRumble@@U1@@@YAPAUTRecordedRumble@@PAXABU0@@Z
 // FUNCTION: SHH360 0x824217e8 ??$UninitializedCopyOpt@PAUTRecordedRumble@@PAU1@@detail@opt@@YAXPAUTRecordedRumble@@00U?$IsPODTag@$0A@@01@@Z
 // FUNCTION: SHH360 0x82421838 ??$MoveOpt@PAUTRecordedRumble@@PAU1@@detail@opt@@YAXPAUTRecordedRumble@@00U?$IsPODTag@$0A@@01@@Z
+
+// FUNCTION: SHH360 0x8318f8e8 static ??__E__s_IRumbleRecorderScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832de750 static ??__F__s_IRumbleRecorderScriptDef@@YAXXZ

@@ -1833,3 +1833,8 @@ template TProperty* TPropertySystem::Prop_AddGrpList__<TLensFlareStripped, TScri
 // FUNCTION: SHH360 0x82703f00 ??$Prop_AddGrpList_@UTLightEffectInstance@@@TScriptDef@@QAAPAUTProperty@@PBDAAU?$TArray@UTLightEffectInstance@@@@FG0H@Z
 // FUNCTION: SHH360 0x82703f08 ??$Prop_AddGrpList_@UTLensFlareStripped@@@TScriptDef@@QAAPAUTProperty@@PBDAAU?$TArray@UTLensFlareStripped@@@@FG0H@Z
 // FUNCTION: SHH360 0x82704a28 ??$Prop_AddGrpList_@UTLightEffectTemplate@@@TScriptDef@@QAAPAUTProperty@@PBDAAU?$TArray@UTLightEffectTemplate@@@@FG0H@Z
+
+// FUNCTION: SHH360 0x83193350 static ??__E__s_ILightEffectsManagerScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x831933c0 static ??__E__s_ILightEffectScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832df500 static ??__F__s_ILightEffectsManagerScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832df510 static ??__F__s_ILightEffectScriptDef@@YAXXZ

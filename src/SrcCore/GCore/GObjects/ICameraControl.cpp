@@ -151,7 +151,7 @@ const char* ICameraControlManager::s_MASTERCAMERA_MODE_NAMES[4] =
 };
 #include "GOTypes.h"
 #include "CommandManager.h"
-ICameraControlManager::ICameraControlManager() // FUNCTION: SHH 0x1048da50 // STUB: SHH360 0x824e59f0
+ICameraControlManager::ICameraControlManager() // FUNCTION: SHH 0x1048da50 // FUNCTION: SHH360 0x824e59f0
 	: m_CameraMode(0), m_SlayEdCameraSlowMode(false), m_Debug_IsCameraLocked(false),
 	  m_Debug_LockedInObjectCamera(false), m_DebugKeyHeld(false), m_LockDebugCameraChange(false),
 	  m_InputStreamWasLocked(false), m_Debug_LockedCameraMatrix(true), m_Debug_ObjectCameraFocusId(0),
@@ -3673,3 +3673,13 @@ template void TXMLDataLoader::XML_SerializeBinaryOnlyIfNeeded<ICameraControl>(IC
 // FUNCTION: SHH360 0x824da9b8 ??$Serialize@UICameraControl@@@TXMLPropertyBinaryStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUICameraControl@@AAUTArchive@@@Z
 // FUNCTION: SHH360 0x824da9d0 ??$Serialize@UICameraControl@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAUICameraControl@@AAUTArchive@@@Z
 // FUNCTION: SHH360 0x824dd280 ??$Deserialize@UICameraControl@@@TXMLPropertyTextStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUICameraControl@@PBUTXMLPropNodeLink@@@Z
+
+// FUNCTION: SHH360 0x83190178 static ??__E__s_ICameraControlManagerScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x831901e8 static ??__E__s_ICameraControlScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x83190258 static ??__E__s_ICameraControlHelperScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x831902c8 static ??__E__s_ICameraControlTriggerBoundScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832de980 static ??__FCameraModeName@?1??Debug_GetCameraModeName@ICameraControlManager@@QAAPBDXZ@YAXXZ
+// FUNCTION: SHH360 0x832de990 static ??__F__s_ICameraControlManagerScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832de9a0 static ??__F__s_ICameraControlScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832de9b0 static ??__F__s_ICameraControlHelperScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x832de9c0 static ??__F__s_ICameraControlTriggerBoundScriptDef@@YAXXZ
