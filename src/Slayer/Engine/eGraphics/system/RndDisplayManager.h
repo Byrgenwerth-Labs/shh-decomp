@@ -48,7 +48,7 @@ struct TRndThreadSafeMergeableFlags
 #ifdef _XBOX
 	TRndMergeableFlags<T> m_flags[2];
 	T Flags() const { return m_flags[RndThreadIndex()].m_sumFlags; } // FUNCTION: SHH360 0x82940458
-	T operator&(const T val) const { return m_flags[RndThreadIndex()] & val; }
+	__forceinline T operator&(const T val) const { return m_flags[RndThreadIndex()] & val; }
 	TRndThreadSafeMergeableFlags& operator+=(const T val) { m_flags[RndThreadIndex()] += val; return *this; }
 	TRndThreadSafeMergeableFlags& operator-=(const T val) { m_flags[RndThreadIndex()] -= val; return *this; }
 	TRndThreadSafeMergeableFlags& operator=(const T val) { m_flags[RndThreadIndex()] = val; return *this; }
@@ -220,7 +220,7 @@ public:
 	static void RestoreHiDepthAndStencil();
 	static void EnableDebugRenderMode(TRndDebugMode mode) { m_currentDebugRenderMode += mode; }
 	static void DisableDebugRenderMode(TRndDebugMode mode) { m_currentDebugRenderMode -= mode; }
-	static unsigned int DebugRenderModeEnabled(TRndDebugMode mode) { return m_currentDebugRenderMode & mode; } // FUNCTION: SHH360 0x82828030 ?DebugRenderModeEnabled@TRndDisplayManager@@SAIW4TRndDebugMode@@@Z
+	static RND_FORCEINLINE unsigned int DebugRenderModeEnabled(TRndDebugMode mode) { return m_currentDebugRenderMode & mode; } // FUNCTION: SHH360 0x82828030 ?DebugRenderModeEnabled@TRndDisplayManager@@SAIW4TRndDebugMode@@@Z
 	static TRndTexture* GetBackBufferRenderTarget() { return m_pBackBufferRenderTarget; } static TRndTexture* GetDefaultDepthBuffer() { return m_pDefaultDepthBuffer; } static TRndCamera* GetDefault2DCamera() { return &s_default2DCamera; } static TRndCamera* GetDefaultScreenFXCamera() { return &s_defaultScreenFXCamera; }
 	static bool s_overrideSamplerFiltering; static unsigned int s_samplerStateMag; static unsigned int s_samplerStateMin; static unsigned int s_samplerStateMip; static float s_samplerMIPLODBias; static unsigned int s_samplerAnisotropy; static TResource<TRndTexture> m_pBlackCubeMap; static TResource<TRndTexture> m_pUpNormalMap; static TResource<TRndTexture> m_pBlackTexture; static TResource<TRndTexture> m_pWaterDebugTexture; static unsigned short s_currentFrameCount;
 	static void RequestBlurredBackBufferBands()

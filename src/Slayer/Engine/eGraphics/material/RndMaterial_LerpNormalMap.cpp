@@ -89,7 +89,7 @@ void TRndMaterial_LerpNormalMap::LoadFromArchive(TArchive& archive, bool ignoreT
 	delete[] static_cast<char*>(pParameterBlock);
 }
 
-void TRndMaterial_LerpNormalMap::Enable() // FUNCTION: SHH 0x110b1450 // STUB: SHH360 0x828d6398
+void TRndMaterial_LerpNormalMap::Enable() // FUNCTION: SHH 0x110b1450 // FUNCTION: SHH360 0x828d6398
 {
 	const TRndMode mode = TRndDriver::GetRenderMode();
 	float normalAndParallaxScale[2];
@@ -120,14 +120,14 @@ void TRndMaterial_LerpNormalMap::Enable() // FUNCTION: SHH 0x110b1450 // STUB: S
 		normalAndParallaxScale[0] = m_normalMapScale[1];
 		normalAndParallaxScale[1] = m_parallaxScale[1];
 		TRndDriver::SetPixelShaderConstant(110, normalAndParallaxScale, 0, 1, 1);
-
-		if (m_specularPower[0] < 1.0)
-			m_specularPower[0] = 1.0f;
+#ifndef _XBOX
+		if (m_specularPower[0] < 1.0) m_specularPower[0] = 1.0f;
+#endif
 		TRndDriver::SetPixelShaderConstant(107, &m_specularPower[0], 0, 1, 1);
-		if (m_specularPower[1] < 1.0)
-			m_specularPower[1] = 1.0f;
+#ifndef _XBOX
+		if (m_specularPower[1] < 1.0) m_specularPower[1] = 1.0f;
+#endif
 		TRndDriver::SetPixelShaderConstant(111, &m_specularPower[1], 0, 1, 1);
-
 		if (!m_pTextures[1]->m_containsOnlyColor)
 			mEnableParallaxSelfIllum[0] = 1.0f;
 		else
@@ -206,7 +206,7 @@ inline void TRndMaterial_LerpNormalMap::ProcessVisualHints(TRndRenderable* pRend
 #undef RND_VISUALHINT_PROCESS_LERP
 }
 
-void TRndMaterial_LerpNormalMap::Render(TRndRenderable* pRenderable) // FUNCTION: SHH 0x110b1b20 // STUB: SHH360 0x828d9030
+void TRndMaterial_LerpNormalMap::Render(TRndRenderable* pRenderable) // FUNCTION: SHH 0x110b1b20 // FUNCTION: SHH360 0x828d9030
 {
 	const TRndRenderableType renderableType = pRenderable->GetRenderableType();
 	const TRndMode mode = TRndDriver::GetRenderMode();

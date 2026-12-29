@@ -398,7 +398,7 @@ void TRndMaterial_Particle::LoadFromArchive(TArchive& archive, bool ignoreTextur
 
 
 
-void TRndMaterial_Particle::Enable() // FUNCTION: SHH 0x110c3830 // STUB: SHH360 0x828ed408
+void TRndMaterial_Particle::Enable() // FUNCTION: SHH 0x110c3830 // FUNCTION: SHH360 0x828ed408
 {
 
 	s_bAffectedBySunlight = false;
@@ -412,8 +412,13 @@ void TRndMaterial_Particle::Enable() // FUNCTION: SHH 0x110c3830 // STUB: SHH360
 		// and the fade distance, which Render fills in per renderable.
 		TRndTexture* pDepthBuffer = TRndDisplayManager::m_pDefaultDepthBuffer;
 		SetTextureDepth(4, pDepthBuffer);
+#ifdef _XBOX
+		s_softParticleConstants[0] = 1.0f / (static_cast<float>(pDepthBuffer->Width()) - 1.0f);
+		s_softParticleConstants[1] = 1.0f / (static_cast<float>(pDepthBuffer->Height()) - 1.0f);
+#else
 		s_softParticleConstants[0] = 1.0 / (static_cast<float>(pDepthBuffer->Width()) - 1.0);
 		s_softParticleConstants[1] = 1.0 / (static_cast<float>(pDepthBuffer->Height()) - 1.0);
+#endif
 		s_softParticleConstants[2] = 0.0f;
 
 		float depthCoefficients[4];
@@ -421,11 +426,6 @@ void TRndMaterial_Particle::Enable() // FUNCTION: SHH 0x110c3830 // STUB: SHH360
 		TRndDriver::SetPixelShaderConstant(109, depthCoefficients, 0, 1, 1);
 	}
 }
-
-
-
-
-
 
 
 

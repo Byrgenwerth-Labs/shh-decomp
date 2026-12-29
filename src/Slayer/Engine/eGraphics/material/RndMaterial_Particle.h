@@ -79,7 +79,7 @@ struct TRndParticleMaterialGroup
 
 void TRndMaterial_Particle_SetConstant();
 
-inline void TRndMaterial::SetTextureDepth(unsigned int textureID, TRndTexture* pTexture) // RndMaterial.hpp:335
+RND_FORCEINLINE void TRndMaterial::SetTextureDepth(unsigned int textureID, TRndTexture* pTexture) // RndMaterial.hpp:335
 {
 	TRndDriver::SetDepthTexture(textureID, pTexture, false);
 }

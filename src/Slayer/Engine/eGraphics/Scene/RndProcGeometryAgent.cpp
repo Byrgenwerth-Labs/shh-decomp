@@ -1026,22 +1026,22 @@ void TRndProcGeometryAgent::Execute() // FUNCTION: SHH 0x11121a40 // STUB: SHH36
 // FUNCTION: SHH 0x11122350 ??_ETProcVtxBuffer@TRndProcGeometryVtxBank@@QAEPAXI@Z // FUNCTION: SHH360 0x82940af0
 
 // Additional functions owned by this object.
-// FUNCTION: SHH 0x11122410 ??0?$THashMulti@PAUTRndRenderable@@@@QAE@P6APAXH@ZP6AXPAXH@Z_N@Z // STUB: SHH360 0x829404f0
+// FUNCTION: SHH 0x11122410 ??0?$THashMulti@PAUTRndRenderable@@@@QAE@P6APAXH@ZP6AXPAXH@Z_N@Z // FUNCTION: SHH360 0x829404f0
 // FUNCTION: SHH 0x11122530 ??1?$THashMulti@PAUTRndRenderable@@@@QAE@XZ // FUNCTION: SHH360 0x82942768
-// FUNCTION: SHH 0x11122580 ?SetDivisor@?$THashMulti@PAUTRndRenderable@@@@QAEXI@Z // STUB: SHH360 0x82940590
-// FUNCTION: SHH 0x111226c0 ?Insert@?$THashMulti@PAUTRndRenderable@@@@QAEXIPAUTRndRenderable@@@Z // STUB: SHH360 0x82941ae8
+// FUNCTION: SHH 0x11122580 ?SetDivisor@?$THashMulti@PAUTRndRenderable@@@@QAEXI@Z // FUNCTION: SHH360 0x82940590
+// FUNCTION: SHH 0x111226c0 ?Insert@?$THashMulti@PAUTRndRenderable@@@@QAEXIPAUTRndRenderable@@@Z // FUNCTION: SHH360 0x82941ae8
 // FUNCTION: SHH 0x11122780 ?Clear@?$THashMulti@PAUTRndRenderable@@@@QAEXXZ // FUNCTION: SHH360 0x829422f0
-// FUNCTION: SHH 0x11122830 ??0?$THashMulti@PAUTRndModel@@@@QAE@P6APAXH@ZP6AXPAXH@Z_N@Z // STUB: SHH360 0x82940648
+// FUNCTION: SHH 0x11122830 ??0?$THashMulti@PAUTRndModel@@@@QAE@P6APAXH@ZP6AXPAXH@Z_N@Z // FUNCTION: SHH360 0x82940648
 // FUNCTION: SHH 0x11122950 ??1?$THashMulti@PAUTRndModel@@@@QAE@XZ // FUNCTION: SHH360 0x829427a8
-// FUNCTION: SHH 0x111229a0 ?SetDivisor@?$THashMulti@PAUTRndModel@@@@QAEXI@Z // STUB: SHH360 0x829406e8
-// FUNCTION: SHH 0x11122ae0 ?Insert@?$THashMulti@PAUTRndModel@@@@QAEXIPAUTRndModel@@@Z // STUB: SHH360 0x82941ba0
+// FUNCTION: SHH 0x111229a0 ?SetDivisor@?$THashMulti@PAUTRndModel@@@@QAEXI@Z // FUNCTION: SHH360 0x829406e8
+// FUNCTION: SHH 0x11122ae0 ?Insert@?$THashMulti@PAUTRndModel@@@@QAEXIPAUTRndModel@@@Z // FUNCTION: SHH360 0x82941ba0
 // FUNCTION: SHH 0x11122ba0 ?Clear@?$THashMulti@PAUTRndModel@@@@QAEXXZ // FUNCTION: SHH360 0x829423e8
 // FUNCTION: SHH 0x11122c50 ?GetNewNode@?$THashMulti@PAUTRndRenderable@@@@AAEPAU?$THashNodeMulti@PAUTRndRenderable@@@@XZ // FUNCTION: SHH360 0x82941340
 // FUNCTION: SHH 0x11122d00 ?FreeNode@?$THashMulti@PAUTRndRenderable@@@@AAEXPAU?$THashNodeMulti@PAUTRndRenderable@@@@@Z // FUNCTION: SHH360 0x82941d10
-// FUNCTION: SHH 0x11122da0 ?Find@?$THashMulti@PAUTRndRenderable@@@@QBEPAU?$THashNodeMulti@PAUTRndRenderable@@@@IPAUTRndRenderable@@@Z // STUB: SHH360 0x829409a0
+// FUNCTION: SHH 0x11122da0 ?Find@?$THashMulti@PAUTRndRenderable@@@@QBEPAU?$THashNodeMulti@PAUTRndRenderable@@@@IPAUTRndRenderable@@@Z // FUNCTION: SHH360 0x829409a0
 // FUNCTION: SHH 0x11122e50 ?GetNewNode@?$THashMulti@PAUTRndModel@@@@AAEPAU?$THashNodeMulti@PAUTRndModel@@@@XZ // FUNCTION: SHH360 0x82941370
 // FUNCTION: SHH 0x11122f00 ?FreeNode@?$THashMulti@PAUTRndModel@@@@AAEXPAU?$THashNodeMulti@PAUTRndModel@@@@@Z // FUNCTION: SHH360 0x82941d50
-// FUNCTION: SHH 0x11122fa0 ?Find@?$THashMulti@PAUTRndModel@@@@QBEPAU?$THashNodeMulti@PAUTRndModel@@@@IPAUTRndModel@@@Z // STUB: SHH360 0x82940a28
+// FUNCTION: SHH 0x11122fa0 ?Find@?$THashMulti@PAUTRndModel@@@@QBEPAU?$THashNodeMulti@PAUTRndModel@@@@IPAUTRndModel@@@Z // FUNCTION: SHH360 0x82940a28
 
 // Xbox 360 inline and compiler-generated functions.
 // FUNCTION: SHH360 0x82940ad0 ??0?$THashNodeMulti@PAUTRndRenderable@@@@AAA@XZ

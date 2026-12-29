@@ -1898,7 +1898,7 @@ void TRndMaterial::CommonRender(TRndRenderable* pRenderable, const unsigned int 
 
 
 
-void TRndMaterial::PrepareForLightmapping(const TRndRenderable* pRenderable, TRndRenderableType renderableType, bool& bUseLightmaps) // FUNCTION: SHH 0x11064760 // STUB: SHH360 0x8287e9d0
+void TRndMaterial::PrepareForLightmapping(const TRndRenderable* pRenderable, TRndRenderableType renderableType, bool& bUseLightmaps) // FUNCTION: SHH 0x11064760 // FUNCTION: SHH360 0x8287e9d0
 {
 	if (pRenderable->GetLightmappedSortFlag() && TRndDisplayManager::s_useLightmaps)
 	{
@@ -2079,9 +2079,9 @@ const TArray<char const *>& TRndMaterial::GetSortingGroupTypeStrings() // FUNCTI
 
 
 
-// FUNCTION: SHH 0x11068190 ?SetTexture2D@TRndMaterial@@SAXIPAUTRndTexture@@W4TRndUVAddressType@@1@Z // STUB: SHH360 0x82879c28
+// FUNCTION: SHH 0x11068190 ?SetTexture2D@TRndMaterial@@SAXIPAUTRndTexture@@W4TRndUVAddressType@@1@Z // FUNCTION: SHH360 0x82879c28
 
-inline void TRndMaterial::SetShadowmap(unsigned int textureID, TRndTexture* pTexture) // FUNCTION: SHH 0x11068410 // STUB: SHH360 0x8287b008
+inline void TRndMaterial::SetShadowmap(unsigned int textureID, TRndTexture* pTexture) // FUNCTION: SHH 0x11068410 // FUNCTION: SHH360 0x8287b008
 {
 	if (TRndDisplayManager::DebugRenderModeEnabled(RND_DEBUGMODE_NULLSHADOWMAPS))
 		TRndDriver::DisableTexture(textureID);

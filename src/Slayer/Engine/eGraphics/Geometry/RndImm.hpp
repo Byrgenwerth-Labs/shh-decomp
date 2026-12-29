@@ -3,7 +3,7 @@
 #include "RndVtxFormat.h"
 // The inline material setters, the TRndImm begin/end pair and the vertex writers of TRndImmStreamAPI. The bodies
 // sit on the lines of the original header (rndimm.hpp in the X360 PDB), which the asserts record.
-inline bool TRndImmGeometry::SetMaterial(TRndTexture* pTexture, const unsigned int materialType, TRndFinalBlendType blendMode, TRndAlphaTestType alphaTestType, float alphaTestThreshold)
+RND_FORCEINLINE bool TRndImmGeometry::SetMaterial(TRndTexture* pTexture, const unsigned int materialType, TRndFinalBlendType blendMode, TRndAlphaTestType alphaTestType, float alphaTestThreshold)
 {
 	TRndImmMaterial* pImmMaterial = CreateMaterial(pTexture, materialType, blendMode, alphaTestType, alphaTestThreshold);
 
@@ -32,9 +32,9 @@ inline bool TRndImmGeometry::SetMaterial(TRndTexture* pTexture, const unsigned i
 
 
 
-inline TRndImmStreamAPI* TRndImm::Begin(const int renderPipeID, const unsigned int primType, const int maxVertices, const eRndCoordSystem coordSystem, const unsigned int vtxComponents) // FUNCTION: SHH 0x10199a40 // STUB: SHH360 0x822a1038
+RND_FORCEINLINE TRndImmStreamAPI* TRndImm::Begin(const int renderPipeID, const unsigned int primType, const int maxVertices, const eRndCoordSystem coordSystem, const unsigned int vtxComponents) // FUNCTION: SHH 0x10199a40 // STUB: SHH360 0x822a1038
 {
-	TRndImmHelperData& tmpData = s_helperData[0]; // the PC build has one buffer set
+	TRndImmHelperData& tmpData = s_helperData[RndThreadIndex()];
 	ASSERT(tmpData.m_pIMMGeom==NULL);
 
 
@@ -78,9 +78,9 @@ inline TRndImmStreamAPI* TRndImm::Begin(const int renderPipeID, const unsigned i
 
 
 
-inline void TRndImm::SetMaterial(TRndTexture* pTexture, const unsigned int materialType, TRndFinalBlendType blendType, TRndAlphaTestType alphaTestType, float alphaTestThreshold) // FUNCTION: SHH 0x107d5fa0 // STUB: SHH360 0x8270bb90
+RND_FORCEINLINE void TRndImm::SetMaterial(TRndTexture* pTexture, const unsigned int materialType, TRndFinalBlendType blendType, TRndAlphaTestType alphaTestType, float alphaTestThreshold) // FUNCTION: SHH 0x107d5fa0 // STUB: SHH360 0x8270bb90
 {
-	TRndImmHelperData& tmpData = s_helperData[0]; // the PC build has one buffer set
+	TRndImmHelperData& tmpData = s_helperData[RndThreadIndex()];
 	ASSERT(tmpData.m_pIMMGeom==NULL);
 	ASSERT(materialType != IMMMATERIAL_INVALID);
 
@@ -94,9 +94,9 @@ inline void TRndImm::SetMaterial(TRndTexture* pTexture, const unsigned int mater
 
 
 
-inline void TRndImm::SetMaterial(TResource<TRndTexture> pTexture, const unsigned int materialType, TRndFinalBlendType blendType, TRndAlphaTestType alphaTestType, float alphaTestThreshold) // FUNCTION: SHH 0x10199c60 // STUB: SHH360 0x822a11c0
+RND_FORCEINLINE void TRndImm::SetMaterial(TResource<TRndTexture> pTexture, const unsigned int materialType, TRndFinalBlendType blendType, TRndAlphaTestType alphaTestType, float alphaTestThreshold) // FUNCTION: SHH 0x10199c60 // STUB: SHH360 0x822a11c0
 {
-	TRndImmHelperData& tmpData = s_helperData[0]; // the PC build has one buffer set
+	TRndImmHelperData& tmpData = s_helperData[RndThreadIndex()];
 	ASSERT(tmpData.m_pIMMGeom==NULL);
 	ASSERT(materialType != IMMMATERIAL_INVALID);
 
@@ -110,9 +110,9 @@ inline void TRndImm::SetMaterial(TResource<TRndTexture> pTexture, const unsigned
 
 
 
-inline void TRndImm::SetMaterial(TResource<TRndMaterial> pMaterial) // FUNCTION: SHH 0x102e2340 // STUB: SHH360 0x8239f3a0
+RND_FORCEINLINE void TRndImm::SetMaterial(TResource<TRndMaterial> pMaterial) // FUNCTION: SHH 0x102e2340 // STUB: SHH360 0x8239f3a0
 {
-	TRndImmHelperData& tmpData = s_helperData[0]; // the PC build has one buffer set
+	TRndImmHelperData& tmpData = s_helperData[RndThreadIndex()];
 	ASSERT(tmpData.m_pIMMGeom==NULL);
 	ASSERT(pMaterial.IsPtrValid());
 
@@ -123,9 +123,9 @@ inline void TRndImm::SetMaterial(TResource<TRndMaterial> pMaterial) // FUNCTION:
 
 
 
-inline void TRndImm::End() // FUNCTION: SHH 0x10199d80 // STUB: SHH360 0x82297f28
+RND_FORCEINLINE void TRndImm::End() // FUNCTION: SHH 0x10199d80 // STUB: SHH360 0x82297f28
 {
-	TRndImmHelperData& tmpData = s_helperData[0]; // the PC build has one buffer set
+	TRndImmHelperData& tmpData = s_helperData[RndThreadIndex()];
 	ASSERT(tmpData.m_pIMMGeom);
 	ASSERT(tmpData.m_pIMMStream);
 
@@ -140,9 +140,9 @@ inline void TRndImm::End() // FUNCTION: SHH 0x10199d80 // STUB: SHH360 0x82297f2
 
 
 
-inline void TRndImm::EndAndRenderNow() // FUNCTION: SHH 0x1107cf10 // STUB: SHH360 0x828957d8
+RND_FORCEINLINE void TRndImm::EndAndRenderNow() // FUNCTION: SHH 0x1107cf10 // FUNCTION: SHH360 0x828957d8
 {
-	TRndImmHelperData& tmpData = s_helperData[0];
+	TRndImmHelperData& tmpData = s_helperData[RndThreadIndex()];
 	ASSERT(tmpData.m_pIMMGeom);
 	ASSERT(tmpData.m_pIMMStream);
 
@@ -189,9 +189,9 @@ struct TRndImmPByte
 
 
 
-inline void TRndImm::SetWorldMtx(const TMatrix4* pMatrix) // FUNCTION: SHH 0x10288720 // STUB: SHH360 0x8236d470
+RND_FORCEINLINE void TRndImm::SetWorldMtx(const TMatrix4* pMatrix) // FUNCTION: SHH 0x10288720 // STUB: SHH360 0x8236d470
 {
-	TRndImmHelperData& tmpData = s_helperData[0]; // the PC build has one buffer set
+	TRndImmHelperData& tmpData = s_helperData[RndThreadIndex()];
 	ASSERT(tmpData.m_pIMMGeom);
 
 	tmpData.m_pIMMGeom->SetWorldMtx(pMatrix);
@@ -199,9 +199,9 @@ inline void TRndImm::SetWorldMtx(const TMatrix4* pMatrix) // FUNCTION: SHH 0x102
 
 
 
-inline void TRndImm::SetDebugVisualHintWireFrame(bool w)
+RND_FORCEINLINE void TRndImm::SetDebugVisualHintWireFrame(bool w)
 {
-	TRndImmHelperData& tmpData = s_helperData[0]; // the PC build has one buffer set
+	TRndImmHelperData& tmpData = s_helperData[RndThreadIndex()];
 	ASSERT(tmpData.m_pIMMGeom);
 	tmpData.m_pIMMGeom->VisualHint_SetDebugWireFrame(w);
 }
@@ -229,9 +229,9 @@ inline void TRndImm::SetDebugVisualHintWireFrame(bool w)
 
 
 #include "../VisualHints/RndVisualHint_Texture.h"
-inline void TRndImm::SetTextureOverride(TResource<TRndTexture>& pTexture)
+RND_FORCEINLINE void TRndImm::SetTextureOverride(TResource<TRndTexture>& pTexture)
 {
-	TRndImmHelperData& tmpData = s_helperData[0]; // the PC build has one buffer set
+	TRndImmHelperData& tmpData = s_helperData[RndThreadIndex()];
 	ASSERT(tmpData.m_pIMMGeom);
 
 	tmpData.m_pIMMGeom->VisualHint_Texture(pTexture, TResource<TRndMaterial>::Null, 0, false);
@@ -276,7 +276,7 @@ inline void TRndImmStream::SetElementCount(const unsigned short num)
 
 
 
-inline void TRndImmStreamAPI::Next() // FUNCTION: SHH 0x10199e50 // FUNCTION: SHH360 0x82297ff0
+RND_FORCEINLINE void TRndImmStreamAPI::Next() // FUNCTION: SHH 0x10199e50 // FUNCTION: SHH360 0x82297ff0
 {
 
 	ASSERT(m_pBuffer);
@@ -303,7 +303,7 @@ inline void TRndImmStreamAPI::Next() // FUNCTION: SHH 0x10199e50 // FUNCTION: SH
 }
 
 
-inline void TRndImmStreamAPI::BreakStrip()
+RND_FORCEINLINE void TRndImmStreamAPI::BreakStrip()
 {
 
 	ASSERT(m_bIsMultiStrip);
@@ -313,7 +313,7 @@ inline void TRndImmStreamAPI::BreakStrip()
 }
 
 
-inline void TRndImmStreamAPI::NextAndBreakStrip()
+RND_FORCEINLINE void TRndImmStreamAPI::NextAndBreakStrip()
 {
 
 	ASSERT(m_pBuffer);
@@ -326,7 +326,7 @@ inline void TRndImmStreamAPI::NextAndBreakStrip()
 
 
 
-inline void TRndImmStreamAPI::SetPosition(float x, float y, float z) // FUNCTION: SHH 0x10199fe0 // FUNCTION: SHH360 0x82298108
+RND_FORCEINLINE void TRndImmStreamAPI::SetPosition(float x, float y, float z) // FUNCTION: SHH 0x10199fe0 // FUNCTION: SHH360 0x82298108
 {
 	const TRndImmVtxElementData& element = m_format.m_element[RND_VTXATTRIBUTEUSAGE_POSITION][0];
 
@@ -343,13 +343,13 @@ inline void TRndImmStreamAPI::SetPosition(float x, float y, float z) // FUNCTION
 }
 
 
-inline void TRndImmStreamAPI::SetPosition(const TVector& pos)
+RND_FORCEINLINE void TRndImmStreamAPI::SetPosition(const TVector& pos)
 {
 	SetPosition(pos.x, pos.y, pos.z);
 }
 
 
-inline void TRndImmStreamAPI::SetUV(float u, float v) // FUNCTION: SHH 0x1019a0d0 // FUNCTION: SHH360 0x822981c0
+RND_FORCEINLINE void TRndImmStreamAPI::SetUV(float u, float v) // FUNCTION: SHH 0x1019a0d0 // FUNCTION: SHH360 0x822981c0
 {
 	const TRndImmVtxElementData& element = m_format.m_element[RND_VTXATTRIBUTEUSAGE_TEXCOORD][0];
 
@@ -365,7 +365,7 @@ inline void TRndImmStreamAPI::SetUV(float u, float v) // FUNCTION: SHH 0x1019a0d
 }
 
 
-inline void TRndImmStreamAPI::SetUV(const TVector2& uv)
+RND_FORCEINLINE void TRndImmStreamAPI::SetUV(const TVector2& uv)
 {
 	SetUV(uv.x, uv.y);
 }

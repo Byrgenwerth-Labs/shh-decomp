@@ -527,7 +527,7 @@ void TRndRainSplash::AddSplash(const TVector& pos) // FUNCTION: SHH 0x11186b90 /
 // FUNCTION: SHH 0x11187cc0 ?AllocNode@?$THash@PAUTRndModel@@@@IAEPAUTHashNode@1@@XZ // FUNCTION: SHH360 0x829a2dc8
 // FUNCTION: SHH 0x11187d40 ?FreeNode@?$THash@PAUTRndModel@@@@IAEXPAUTHashNode@1@@Z // FUNCTION: SHH360 0x829a2e10
 
-// FUNCTION: SHH 0x111874c0 ?SetPointSprite@TRndImmStreamAPI@@QAEXABUTVectorP@@ABUTColor@@M@Z // STUB: SHH360 0x829a2ea8
+// FUNCTION: SHH 0x111874c0 ?SetPointSprite@TRndImmStreamAPI@@QAEXABUTVectorP@@ABUTColor@@M@Z // FUNCTION: SHH360 0x829a2ea8
 // FUNCTION: SHH 0x11187570 ?SetRenderPassHint_Particles@TRndRenderable@@QAEXXZ
 
 // Xbox 360 inline and compiler-generated functions.

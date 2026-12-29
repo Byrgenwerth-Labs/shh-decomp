@@ -1371,7 +1371,7 @@ bool TRndSector::RemoveFromAllRenderLists() // FUNCTION: SHH 0x110fada0 // FUNCT
 }
 
 
-void TRndSector::SetEnabled(bool isEnabled) // FUNCTION: SHH 0x110fadc0 // The world resource checks and registry lock reserve a different inline frame. // STUB: SHH360 0x8291ff28
+void TRndSector::SetEnabled(bool isEnabled) // FUNCTION: SHH 0x110fadc0 // FUNCTION: SHH360 0x8291ff28
 {
 	if (isEnabled)
 	{

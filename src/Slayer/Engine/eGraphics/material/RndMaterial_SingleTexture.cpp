@@ -68,7 +68,7 @@ void TRndMaterial_SingleTexture::LoadFromArchive(TArchive& archive, bool ignoreT
 
 
 
-void TRndMaterial_SingleTexture::Enable() // FUNCTION: SHH 0x110cf610 // STUB: SHH360 0x828fadd0
+void TRndMaterial_SingleTexture::Enable() // FUNCTION: SHH 0x110cf610 // FUNCTION: SHH360 0x828fadd0
 {
 	const TRndMode mode = TRndDriver::GetRenderMode();
 
@@ -132,7 +132,7 @@ inline void TRndMaterial_SingleTexture::ProcessVisualHints(TRndRenderable* pRend
 
 
 
-void TRndMaterial_SingleTexture::Render(TRndRenderable* pRenderable) // FUNCTION: SHH 0x110cf890 // STUB: SHH360 0x828fcf60
+void TRndMaterial_SingleTexture::Render(TRndRenderable* pRenderable) // FUNCTION: SHH 0x110cf890 // FUNCTION: SHH360 0x828fcf60
 {
 	const TRndRenderableType renderableType = pRenderable->GetRenderableType();
 	const TRndMode mode = TRndDriver::GetRenderMode();

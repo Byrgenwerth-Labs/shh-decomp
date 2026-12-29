@@ -323,7 +323,7 @@ void TRndMaterial_LerpMaskSkin::LoadFromArchive(TArchive& archive, bool ignoreTe
 
 
 
-void TRndMaterial_LerpMaskSkin::Enable() // FUNCTION: SHH 0x110ad0a0 // STUB: SHH360 0x828d1e70
+void TRndMaterial_LerpMaskSkin::Enable() // FUNCTION: SHH 0x110ad0a0 // FUNCTION: SHH360 0x828d1e70
 {
 	const TRndMode mode = TRndDriver::GetRenderMode();
 	float normalAndParallaxScale0[2];
@@ -368,13 +368,13 @@ void TRndMaterial_LerpMaskSkin::Enable() // FUNCTION: SHH 0x110ad0a0 // STUB: SH
 		TRndDriver::SetPixelShaderConstant(114, m_subsurfaceWidth, 0, 1, 1);
 		TRndDriver::SetPixelShaderConstant(116, m_rimPower, 0, 1, 1);
 		TRndDriver::SetPixelShaderConstant(117, m_rimMagnitude, 0, 1, 1);
-
+#ifndef _XBOX
 		if (m_specularPower[0] < 1.0)
 			m_specularPower[0] = 1.0f;
 		if (m_specularPower[1] < 1.0)
 			m_specularPower[1] = 1.0f;
+#endif
 		TRndDriver::SetPixelShaderConstant(115, m_specularPower, 0, 1, 1);
-
 		TRndDriver::SetPixelShaderConstant(118, m_subsurfacePowers, 0, 1, 1);
 		TRndDriver::SetPixelShaderConstant(119, &m_transmissionColor[0].r, 0, 1, 1);
 		TRndDriver::SetPixelShaderConstant(120, &m_transmissionColor[1].r, 0, 1, 1);
@@ -501,7 +501,7 @@ inline void TRndMaterial_LerpMaskSkin::ProcessVisualHints(TRndRenderable* pRende
 	TRndDriver::SetPixelShaderConstant(124, &shadowAttenuationParams[0].x, 0, 5, 1);
 }
 
-inline void TRndMaterial_LerpMaskSkin::ProcessVisualHintsShadowPass(TRndRenderable* pRenderable) // FUNCTION: SHH 0x110b0030 // STUB: SHH360 0x828d4b60
+inline void TRndMaterial_LerpMaskSkin::ProcessVisualHintsShadowPass(TRndRenderable* pRenderable) // FUNCTION: SHH 0x110b0030 // FUNCTION: SHH360 0x828d4b60
 {
 	if (m_pTextures)
 	{
@@ -530,7 +530,7 @@ inline void TRndMaterial_LerpMaskSkin::ProcessVisualHintsShadowPass(TRndRenderab
 	TRndDriver::SetPixelShaderConstant(110, &m_textureReadMask.r, 0, 1, 1);
 }
 
-void TRndMaterial_LerpMaskSkin::Render(TRndRenderable* pRenderable) // FUNCTION: SHH 0x110adb00 // STUB: SHH360 0x828d5108
+void TRndMaterial_LerpMaskSkin::Render(TRndRenderable* pRenderable) // FUNCTION: SHH 0x110adb00 // FUNCTION: SHH360 0x828d5108
 {
 	const TRndRenderableType renderableType = pRenderable->GetRenderableType();
 	const TRndMode mode = TRndDriver::GetRenderMode();

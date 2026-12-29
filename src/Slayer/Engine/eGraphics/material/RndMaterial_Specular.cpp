@@ -73,7 +73,7 @@ void TRndMaterial_Specular::LoadFromArchive(TArchive& archive, bool ignoreTextur
 	delete[] static_cast<char*>(pParameterBlock);
 }
 
-void TRndMaterial_Specular::Enable() // FUNCTION: SHH 0x110d5680 // STUB: SHH360 0x82901d28
+void TRndMaterial_Specular::Enable() // FUNCTION: SHH 0x110d5680 // FUNCTION: SHH360 0x82901d28
 {
 	const TRndMode mode = TRndDriver::GetRenderMode();
 	float normalAndParallaxScale[2];
@@ -93,11 +93,11 @@ void TRndMaterial_Specular::Enable() // FUNCTION: SHH 0x110d5680 // STUB: SHH360
 
 		normalAndParallaxScale[1] = m_parallaxScale;
 		TRndDriver::SetPixelShaderConstant(106, normalAndParallaxScale, 0, 1, 1);
-
+#ifndef _XBOX
 		if (m_specularPower < 1.0)
 			m_specularPower = 1.0f;
+#endif
 		TRndDriver::SetPixelShaderConstant(107, &m_specularPower, 0, 1, 1);
-
 		if (!m_pTextures[1]->m_containsOnlyColor)
 			mEnableParallaxSelfIllum[0] = 1.0f;
 		else
@@ -151,7 +151,7 @@ inline void TRndMaterial_Specular::ProcessVisualHints(TRndRenderable* pRenderabl
 
 
 
-void TRndMaterial_Specular::Render(TRndRenderable* pRenderable) // FUNCTION: SHH 0x110d5a20 // STUB: SHH360 0x82903c00
+void TRndMaterial_Specular::Render(TRndRenderable* pRenderable) // FUNCTION: SHH 0x110d5a20 // FUNCTION: SHH360 0x82903c00
 {
 	const TRndRenderableType renderableType = pRenderable->GetRenderableType();
 	const TRndMode mode = TRndDriver::GetRenderMode();

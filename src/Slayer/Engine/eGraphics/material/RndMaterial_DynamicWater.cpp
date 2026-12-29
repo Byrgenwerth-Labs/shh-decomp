@@ -239,7 +239,7 @@ void TRndMaterial_DynamicWater::UnloadShaders() // FUNCTION: SHH 0x11096cd0 // F
 }
 
 
-void TRndMaterial_DynamicWater::Enable() // FUNCTION: SHH 0x110973a0 // STUB: SHH360 0x828b5fb0
+void TRndMaterial_DynamicWater::Enable() // FUNCTION: SHH 0x110973a0 // FUNCTION: SHH360 0x828b5fb0
 {
 	const TRndMode mode = TRndDriver::GetRenderMode();
 
@@ -268,10 +268,14 @@ void TRndMaterial_DynamicWater::Enable() // FUNCTION: SHH 0x110973a0 // STUB: SH
 				continue;
 			if (m_pTextures[i].IsPtrValid())
 			{
+#ifdef _XBOX
+				SetTexture2D(i, m_pTextures[i].GetPtr(), m_pUAddressModes[i], m_pVAddressModes[i]);
+#else
 				if (i != REFLECTION_CUBE_SAMPLER)
 					SetTexture2D(i, m_pTextures[i].GetPtr(), m_pUAddressModes[i], m_pVAddressModes[i]);
 				else
 					SetTextureCube(i, m_pTextures[i].GetPtr(), RND_UVADDRESS_WRAP, RND_UVADDRESS_WRAP, RND_UVADDRESS_WRAP);
+#endif
 			}
 			TRndDriver::SetSamplerState(i, RND_SMP_MIPFILTER, D3DTEXF_LINEAR);
 			TRndDriver::SetSamplerState(i, RND_SMP_MAGFILTER, D3DTEXF_LINEAR);
@@ -300,12 +304,12 @@ void TRndMaterial_DynamicWater::Enable() // FUNCTION: SHH 0x110973a0 // STUB: SH
 		TRndDriver::SetPixelShaderConstant(105, &heightClamp, 0, 1, 1);
 		TRndDriver::SetPixelShaderConstant(106, &m_diffuseMultiplier.r, 0, 1, 1);
 		TRndDriver::SetPixelShaderConstant(107, &m_specularMultiplier.r, 0, 1, 1);
-
+#ifndef _XBOX
 		if (m_specularPower < 1.0)
 			m_specularPower = 1.0f;
+#endif
 		TRndDriver::SetPixelShaderConstant(108, &m_specularPower, 0, 1, 1);
 		TRndDriver::SetPixelShaderConstant(109, &m_refractionDisplacement, 0, 1, 1);
-
 		TRndDriver::SetPixelShaderVPOSToUVScaleConstant(110, TRndDriver::GetRenderTarget(0)->Height(), TRndDriver::GetRenderTarget(0)->Width(), TRndDriver::GetRenderTarget(0)->Height());
 		const TMatrix4x4& transViewMatrix = TRndCameraState::GetShaderViewMatrix();
 		TRndDriver::SetPixelShaderMatrix4x3(111, &transViewMatrix.rx.x, 0, 1);
@@ -386,11 +390,7 @@ void TRndMaterial_DynamicWater::Enable() // FUNCTION: SHH 0x110973a0 // STUB: SH
 
 
 
-
-
-
-
-inline void TRndMaterial_DynamicWater::ProcessVisualHints(TRndRenderable* pRenderable, bool& bUseSunlight, unsigned int& numProjectors, unsigned int& numPerPixels, bool& bUseLightmaps, bool& bLightAsStatic) // FUNCTION: SHH 0x11098d40 // STUB: SHH360 0x828b7460
+RND_FORCEINLINE void TRndMaterial_DynamicWater::ProcessVisualHints(TRndRenderable* pRenderable, bool& bUseSunlight, unsigned int& numProjectors, unsigned int& numPerPixels, bool& bUseLightmaps, bool& bLightAsStatic) // FUNCTION: SHH 0x11098d40 // STUB: SHH360 0x828b7460
 {
 	SetTexture2D(SimulationPixelTextureSlotIndex, m_DefaultSimTexture.GetPtr(), RND_UVADDRESS_CLAMP, RND_UVADDRESS_CLAMP);
 #include "RndVisualHintProcess.hpp"

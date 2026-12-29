@@ -93,7 +93,7 @@ void TFXEventMap::GetEventMsgName(EParticleEventMsg aMsg, TString& strMsgName) /
 
 
 // TFXEventMap::GetEventMsgID
-EParticleEventMsg TFXEventMap::GetEventMsgID(const TString& strName) // FUNCTION: SHH 0x1101f150 // STUB: SHH360 0x82848a58
+EParticleEventMsg TFXEventMap::GetEventMsgID(const TString& strName) // FUNCTION: SHH 0x1101f150 // FUNCTION: SHH360 0x82848a58
 {
 	EParticleEventMsg aResult = PEM_NONE;
 	TString strMsgName;

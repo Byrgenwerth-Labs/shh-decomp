@@ -104,7 +104,7 @@ void TRndMaterial_GroundFog::LoadFromArchive(TArchive& archive, bool ignoreTextu
 }
 
 
-void TRndMaterial_GroundFog::Enable() // FUNCTION: SHH 0x1109b430 // STUB: SHH360 0x828bbec8
+void TRndMaterial_GroundFog::Enable() // FUNCTION: SHH 0x1109b430 // FUNCTION: SHH360 0x828bbec8
 {
 	const TRndMode mode = TRndDriver::GetRenderMode();
 	EnableCommon(mode, 0, 1, 211, 94);
@@ -124,7 +124,11 @@ void TRndMaterial_GroundFog::Enable() // FUNCTION: SHH 0x1109b430 // STUB: SHH36
 		float depthCoefficients[4];
 		TRndCameraState::GetDepthCoefficients(depthCoefficients[0], depthCoefficients[1], depthCoefficients[2], depthCoefficients[3]);
 		float invViewDistMaxAlpha[4];
+#ifdef _XBOX
+		invViewDistMaxAlpha[0] = 1.0f / m_maxViewDistance;
+#else
 		invViewDistMaxAlpha[0] = 1.0 / m_maxViewDistance;
+#endif
 		invViewDistMaxAlpha[1] = m_maxFogAlpha;
 		TRndDriver::SetPixelShaderConstant(105, invViewDistMaxAlpha, 0, 1, 1);
 		TRndDriver::SetPixelShaderConstant(106, depthCoefficients, 0, 1, 1);
@@ -132,8 +136,13 @@ void TRndMaterial_GroundFog::Enable() // FUNCTION: SHH 0x1109b430 // STUB: SHH36
 		float normalParallaxScreenScale[4];
 		normalParallaxScreenScale[0] = m_normalMapScale;
 		normalParallaxScreenScale[1] = m_parallaxScale;
+#ifdef _XBOX
+		normalParallaxScreenScale[2] = 1.0f / (static_cast<float>(pDepthMap->Width()) - 1.0f);
+		normalParallaxScreenScale[3] = 1.0f / (static_cast<float>(pDepthMap->Height()) - 1.0f);
+#else
 		normalParallaxScreenScale[2] = 1.0 / (static_cast<float>(pDepthMap->Width()) - 1.0);
 		normalParallaxScreenScale[3] = 1.0 / (static_cast<float>(pDepthMap->Height()) - 1.0);
+#endif
 		TRndDriver::SetPixelShaderConstant(107, normalParallaxScreenScale, 0, 1, 1);
 
 		TMatrix4x4 transInvHole;
@@ -152,9 +161,16 @@ void TRndMaterial_GroundFog::Enable() // FUNCTION: SHH 0x1109b430 // STUB: SHH36
 			TMatrix4 holeInvMatrix;
 			Matrix4Inverse(&holeInvMatrix, &holeMatrix);
 
+#ifdef _XBOX
+			TMatrix4 textureProjectionMtx;
+			textureProjectionMtx.Identity();
+			textureProjectionMtx.rx.x = 1.0f / m_size;
+			textureProjectionMtx.rz.z = -1.0f / m_size;
+#else
 			TMatrix4 textureProjectionMtx(true);
 			textureProjectionMtx.rx.x = 1.0 / m_size;
 			textureProjectionMtx.rz.z = -1.0 / m_size;
+#endif
 			textureProjectionMtx.rl = TVector(0.5f, 0.0f, 0.5f);
 			holeInvMatrix = holeInvMatrix * textureProjectionMtx;
 
@@ -226,22 +242,6 @@ void TRndMaterial_GroundFog::Enable() // FUNCTION: SHH 0x1109b430 // STUB: SHH36
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 void TRndMaterial_GroundFog::AttachToRenderable(TRndRenderable* pRenderable) // FUNCTION: SHH 0x1109c1f0 // FUNCTION: SHH360 0x828bb470
 {
 	AttachCommonToRenderable(pRenderable);
@@ -264,7 +264,7 @@ void TRndMaterial_GroundFog::DetachFromRenderable(TRndRenderable* pRenderable) /
 
 
 
-inline void TRndMaterial_GroundFog::ProcessVisualHints(TRndRenderable* pRenderable, bool& bUseSunlight, unsigned int& numProjectors, unsigned int& numPerPixels, bool& bUseLightmaps, bool& bLightAsStatic) // FUNCTION: SHH 0x1109cd10 // STUB: SHH360 0x828bd6c0
+RND_FORCEINLINE void TRndMaterial_GroundFog::ProcessVisualHints(TRndRenderable* pRenderable, bool& bUseSunlight, unsigned int& numProjectors, unsigned int& numPerPixels, bool& bUseLightmaps, bool& bLightAsStatic) // FUNCTION: SHH 0x1109cd10 // STUB: SHH360 0x828bd6c0
 {
 #define RND_VISUALHINT_PROCESS_GROUNDFOG
 #include "RndVisualHintProcess.hpp"

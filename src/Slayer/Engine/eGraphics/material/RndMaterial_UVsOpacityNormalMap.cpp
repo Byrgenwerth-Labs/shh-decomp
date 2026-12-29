@@ -75,7 +75,7 @@ void TRndMaterial_UVsOpacityNormalMap::LoadFromArchive(TArchive& archive, bool i
 	delete[] static_cast<char*>(pParameterBlock);
 }
 
-void TRndMaterial_UVsOpacityNormalMap::Enable() // FUNCTION: SHH 0x110db700 // STUB: SHH360 0x82908888
+void TRndMaterial_UVsOpacityNormalMap::Enable() // FUNCTION: SHH 0x110db700 // FUNCTION: SHH360 0x82908888
 {
 	const TRndMode mode = TRndDriver::GetRenderMode();
 	float normalAndParallaxScale[2];
@@ -98,11 +98,11 @@ void TRndMaterial_UVsOpacityNormalMap::Enable() // FUNCTION: SHH 0x110db700 // S
 		normalAndParallaxScale[0] = m_normalMapScale;
 		normalAndParallaxScale[1] = m_parallaxScale;
 		TRndDriver::SetPixelShaderConstant(106, normalAndParallaxScale, 0, 1, 1);
-
+#ifndef _XBOX
 		if (m_specularPower < 1.0)
 			m_specularPower = 1.0f;
+#endif
 		TRndDriver::SetPixelShaderConstant(107, &m_specularPower, 0, 1, 1);
-
 		if (!m_pTextures[1]->m_containsOnlyColor)
 			mEnableParallaxSelfIllum[0] = 1.0f;
 		else
@@ -157,7 +157,7 @@ inline void TRndMaterial_UVsOpacityNormalMap::ProcessVisualHints(TRndRenderable*
 
 
 
-void TRndMaterial_UVsOpacityNormalMap::Render(TRndRenderable* pRenderable) // FUNCTION: SHH 0x110dbb30 // STUB: SHH360 0x8290adb8
+void TRndMaterial_UVsOpacityNormalMap::Render(TRndRenderable* pRenderable) // FUNCTION: SHH 0x110dbb30 // FUNCTION: SHH360 0x8290adb8
 {
 	const TRndRenderableType renderableType = pRenderable->GetRenderableType();
 	const TRndMode mode = TRndDriver::GetRenderMode();

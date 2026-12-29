@@ -75,7 +75,7 @@ void TRndMaterial_NormalMapWithBRDF::LoadFromArchive(TArchive& archive, bool ign
 	delete[] static_cast<char*>(pParameterBlock);
 }
 
-void TRndMaterial_NormalMapWithBRDF::Enable() // FUNCTION: SHH 0x110be070 // STUB: SHH360 0x828e56c0
+void TRndMaterial_NormalMapWithBRDF::Enable() // FUNCTION: SHH 0x110be070 // FUNCTION: SHH360 0x828e56c0
 {
 	const TRndMode mode = TRndDriver::GetRenderMode();
 	float normalAndParallaxScale[2];
@@ -156,7 +156,7 @@ inline void TRndMaterial_NormalMapWithBRDF::ProcessVisualHints(TRndRenderable* p
 
 
 
-void TRndMaterial_NormalMapWithBRDF::Render(TRndRenderable* pRenderable) // FUNCTION: SHH 0x110be4b0 // STUB: SHH360 0x828e7ec8
+void TRndMaterial_NormalMapWithBRDF::Render(TRndRenderable* pRenderable) // FUNCTION: SHH 0x110be4b0 // FUNCTION: SHH360 0x828e7ec8
 {
 	const TRndRenderableType renderableType = pRenderable->GetRenderableType();
 	const TRndMode mode = TRndDriver::GetRenderMode();

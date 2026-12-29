@@ -180,12 +180,21 @@
 				case 4: color = TVector(1.0f, 0.0f, 1.0f); break;
 				case 5: color = TVector(1.0f, 0.0f, 0.0f); break;
 				}
+#ifdef _XBOX
+				TRndMaterial::s_finalTintDebug[0].r = color.x / 2.0f;
+				TRndMaterial::s_finalTintDebug[0].g = color.y / 2.0f;
+				TRndMaterial::s_finalTintDebug[0].b = color.z / 2.0f;
+				TRndMaterial::s_finalTintDebug[1].r = color.x / 4.0f;
+				TRndMaterial::s_finalTintDebug[1].g = color.y / 4.0f;
+				TRndMaterial::s_finalTintDebug[1].b = color.z / 4.0f;
+#else
 				TRndMaterial::s_finalTintDebug[0].r = color.x / 2.0;
 				TRndMaterial::s_finalTintDebug[0].g = color.y / 2.0;
 				TRndMaterial::s_finalTintDebug[0].b = color.z / 2.0;
 				TRndMaterial::s_finalTintDebug[1].r = color.x / 4.0;
 				TRndMaterial::s_finalTintDebug[1].g = color.y / 4.0;
 				TRndMaterial::s_finalTintDebug[1].b = color.z / 4.0;
+#endif
 			}
 			else
 			{
@@ -278,7 +287,11 @@
 	TRndDriver::SetPixelShaderConstant(PS_AMBIENT_TINT, &ambientTint.r, 0, 1, 1);
 	TRndDriver::SetPixelShaderConstant(PS_AMBIENT_ADD, &pAmbientTint[1].r, 0, 1, 1);
 	TRndDriver::SetVertexShaderConstant(VS_AMBIENT_NODE, &pAmbientNode->r, 0, 6, 1);
+#ifdef _XBOX
+	TRndDriver::SetVertexShaderMatrix4x2(VS_UV_MATRIX, &uvs[0].x, 0, 4);
+#else
 	TRndDriver::SetVertexShaderConstant(VS_UV_MATRIX, &uvs[0].x, 0, 4, 2);
+#endif
 
 	TRndDriver::SetTexture(0, pTexture.GetPtr());
 	TRndMaterial::s_pLastTexture = pTexture.GetPtr();

@@ -89,7 +89,7 @@ void TRndMaterial_LerpNormalMapWithBRDF::LoadFromArchive(TArchive& archive, bool
 	delete[] static_cast<char*>(pParameterBlock);
 }
 
-void TRndMaterial_LerpNormalMapWithBRDF::Enable() // FUNCTION: SHH 0x110b49b0 // STUB: SHH360 0x828da288
+void TRndMaterial_LerpNormalMapWithBRDF::Enable() // FUNCTION: SHH 0x110b49b0 // FUNCTION: SHH360 0x828da288
 {
 	const TRndMode mode = TRndDriver::GetRenderMode();
 	float normalAndParallaxScale[2];
@@ -204,7 +204,7 @@ inline void TRndMaterial_LerpNormalMapWithBRDF::ProcessVisualHints(TRndRenderabl
 #undef RND_VISUALHINT_PROCESS_LERP
 }
 
-void TRndMaterial_LerpNormalMapWithBRDF::Render(TRndRenderable* pRenderable) // FUNCTION: SHH 0x110b4f80 // STUB: SHH360 0x828dda10
+void TRndMaterial_LerpNormalMapWithBRDF::Render(TRndRenderable* pRenderable) // FUNCTION: SHH 0x110b4f80 // FUNCTION: SHH360 0x828dda10
 {
 	const TRndRenderableType renderableType = pRenderable->GetRenderableType();
 	const TRndMode mode = TRndDriver::GetRenderMode();

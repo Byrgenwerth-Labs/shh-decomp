@@ -542,7 +542,7 @@ void TRndImmGeometry::ShutDown() // FUNCTION: SHH 0x11045bf0 // FUNCTION: SHH360
 }
 
 
-void TRndImmGeometry::OnMapUnload() // FUNCTION: SHH 0x11045d30 // STUB: SHH360 0x828661f0
+void TRndImmGeometry::OnMapUnload() // FUNCTION: SHH 0x11045d30 // FUNCTION: SHH360 0x828661f0
 {
 	TCriticalSectionLocker lock(TCriticalSection::StdCriticalSection(STD_CRITSEC_IMMEDIATEMODE_HANDLE));
 
@@ -746,7 +746,7 @@ void TRndImmGeometry::FreeVtxData() // FUNCTION: SHH 0x11046330 // STUB: SHH360 
 }
 
 
-inline void TRndImmGeometry::FreeMaterial() // FUNCTION: SHH 0x11048d90 // STUB: SHH360 0x828626a0
+inline void TRndImmGeometry::FreeMaterial() // FUNCTION: SHH 0x11048d90 // FUNCTION: SHH360 0x828626a0
 {
 	if (m_pImmMaterial)
 	{
@@ -1137,7 +1137,7 @@ void TRndImmGeometry::PrepareRender() // FUNCTION: SHH 0x11047310 // STUB: SHH36
 }
 
 
-void TRndImmGeometry::SwapBuffers() // FUNCTION: SHH 0x110473a0 // STUB: SHH360 0x828629b8
+void TRndImmGeometry::SwapBuffers() // FUNCTION: SHH 0x110473a0 // FUNCTION: SHH360 0x828629b8
 {
 	TCriticalSectionLocker lock(TCriticalSection::StdCriticalSection(STD_CRITSEC_IMMEDIATEMODE_HANDLE));
 
@@ -1362,9 +1362,9 @@ TRndImmMaterialBatch::~TRndImmMaterialBatch() // FUNCTION: SHH 0x11047a00 // FUN
 
 
 
-void TRndImm::AddSquare(const TVector& p0, const TVector& p1, const TVector& p2, const TVector& p3, const TColor& c0, const TColor& c1, const TColor& c2, const TColor& c3, const TVector2& uv0, const TVector2& uv1, const TVector2& uv2, const TVector2& uv3) // FUNCTION: SHH 0x11047b60 // STUB: SHH360 0x82862d20
+void TRndImm::AddSquare(const TVector& p0, const TVector& p1, const TVector& p2, const TVector& p3, const TColor& c0, const TColor& c1, const TColor& c2, const TColor& c3, const TVector2& uv0, const TVector2& uv1, const TVector2& uv2, const TVector2& uv3) // FUNCTION: SHH 0x11047b60 // FUNCTION: SHH360 0x82862d20
 {
-	TRndImmHelperData& helperData = s_helperData[0];
+	TRndImmHelperData& helperData = s_helperData[RndThreadIndex()];
 	TRndImmStreamAPI* pStream = helperData.m_pIMMStream;
 
 	pStream->SetPosition(p0.x, p0.y, p0.z);
@@ -1389,7 +1389,7 @@ void TRndImm::AddSquare(const TVector& p0, const TVector& p1, const TVector& p2,
 }
 
 
-void TRndImmGeometry::AddSquare(const TVector& p0, const TVector& p1, const TVector& p2, const TVector& p3, const TColor& c0, const TColor& c1, const TColor& c2, const TColor& c3, const TVector2& uv0, const TVector2& uv1, const TVector2& uv2, const TVector2& uv3) // FUNCTION: SHH 0x11047d90 // STUB: SHH360 0x82863598
+void TRndImmGeometry::AddSquare(const TVector& p0, const TVector& p1, const TVector& p2, const TVector& p3, const TColor& c0, const TColor& c1, const TColor& c2, const TColor& c3, const TVector2& uv0, const TVector2& uv1, const TVector2& uv2, const TVector2& uv3) // FUNCTION: SHH 0x11047d90 // FUNCTION: SHH360 0x82863598
 {
 	TRndImmStreamAPI* pStream = &GetStream(IMMSTREAM_VERTEX);
 
@@ -1438,7 +1438,7 @@ TRndImm::TRndImmHelperData TRndImm::s_helperData[RND_THREAD_BUFFER_COUNT];
 
 
 // Out-of-line instances owned by this object.
-// FUNCTION: SHH 0x11048e30 ?SetColor@TRndImmStreamAPI@@QAEXIIII@Z // STUB: SHH360 0x82861fa0
+// FUNCTION: SHH 0x11048e30 ?SetColor@TRndImmStreamAPI@@QAEXIIII@Z // FUNCTION: SHH360 0x82861fa0
 // FUNCTION: SHH 0x11048e80 ??C?$TResource@UTRndMaterial_IMM@@@@QAEPAUTRndMaterial_IMM@@XZ // STUB: SHH360 0x82864da0
 // FUNCTION: SHH 0x11048fe0 ?Allocate@?$TResource@UTRndMaterial_IMM@@@@QAE_NW4RESOURCETYPE@@@Z // STUB: SHH360 0x82864eb0
 // FUNCTION: SHH 0x110491c0 ?Free@?$TResource@UTRndMaterial_IMM@@@@QAE_N_N@Z // STUB: SHH360 0x82865408

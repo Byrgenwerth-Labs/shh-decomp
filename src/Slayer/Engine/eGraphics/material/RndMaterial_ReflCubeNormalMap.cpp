@@ -93,7 +93,7 @@ void TRndMaterial_ReflCubeNormalMap::LoadFromArchive(TArchive& archive, bool ign
 	delete[] static_cast<char*>(pParameterBlock);
 }
 
-void TRndMaterial_ReflCubeNormalMap::Enable() // FUNCTION: SHH 0x110c9330 // STUB: SHH360 0x828f2b18
+void TRndMaterial_ReflCubeNormalMap::Enable() // FUNCTION: SHH 0x110c9330 // FUNCTION: SHH360 0x828f2b18
 {
 	const TRndMode mode = TRndDriver::GetRenderMode();
 	float normalAndParallaxScale[2];
@@ -117,11 +117,11 @@ void TRndMaterial_ReflCubeNormalMap::Enable() // FUNCTION: SHH 0x110c9330 // STU
 		normalAndParallaxScale[0] = m_normalMapScale;
 		normalAndParallaxScale[1] = m_parallaxScale;
 		TRndDriver::SetPixelShaderConstant(107, normalAndParallaxScale, 0, 1, 1);
-
+#ifndef _XBOX
 		if (m_specularPower < 1.0)
 			m_specularPower = 1.0f;
+#endif
 		TRndDriver::SetPixelShaderConstant(108, &m_specularPower, 0, 1, 1);
-
 		if (!m_pTextures[1]->m_containsOnlyColor)
 			mEnableParallaxSelfIllum[0] = 1.0f;
 		else
@@ -175,7 +175,7 @@ inline void TRndMaterial_ReflCubeNormalMap::ProcessVisualHints(TRndRenderable* p
 #include "RndVisualHintProcess.hpp"
 }
 
-void TRndMaterial_ReflCubeNormalMap::Render(TRndRenderable* pRenderable) // FUNCTION: SHH 0x110c9770 // STUB: SHH360 0x828f50a0
+void TRndMaterial_ReflCubeNormalMap::Render(TRndRenderable* pRenderable) // FUNCTION: SHH 0x110c9770 // FUNCTION: SHH360 0x828f50a0
 {
 	const TRndRenderableType renderableType = pRenderable->GetRenderableType();
 	const TRndMode mode = TRndDriver::GetRenderMode();

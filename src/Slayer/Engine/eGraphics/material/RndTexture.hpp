@@ -1,6 +1,6 @@
 #ifndef RNDTEXTURE_HPP
 #define RNDTEXTURE_HPP
-
+#include "../RndAccess.h"
 #include "RndTexture.h"
 #include "../system/rndDeviceManager.h"
 
@@ -15,7 +15,7 @@
 
 
 
-inline void TRndTexture::CalculateCurrentFrame() // FUNCTION: SHH 0x11067450 // FUNCTION: SHH360 0x82877200
+RND_FORCEINLINE void TRndTexture::CalculateCurrentFrame() // FUNCTION: SHH 0x11067450 // FUNCTION: SHH360 0x82877200
 {
 	if (NumFrames() > 1 && m_bAutoplayAnimation)
 	{

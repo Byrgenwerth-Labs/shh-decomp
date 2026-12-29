@@ -15,7 +15,7 @@ inline bool TRndMaterial::PreProcessVisualHints(TRndRenderable* pRenderable) // 
 	return !pRenderable->IsInvisible();
 }
 #include "../system/rndDeviceManager.h"
-inline void TRndMaterial::SetBlendMode(const TRndFinalBlendType blendMode) // FUNCTION: SHH 0x11067770 // STUB: SHH360 0x82879978
+RND_FORCEINLINE void TRndMaterial::SetBlendMode(const TRndFinalBlendType blendMode) // FUNCTION: SHH 0x11067770 // FUNCTION: SHH360 0x82879978
 {
 	const TRndMaterialBlendParams& blendParams = s_blendParams[blendMode];
 	TRndDriver::BlendEnable_Set(blendMode != RND_FINALBLEND_REPLACE);
@@ -54,8 +54,9 @@ inline void TRndMaterial::ProcessUVModMapper() // FUNCTION: SHH 0x110677d0 // ST
 #include "../Scene/RndCamera.hpp"
 #include "../system/RndCameraState.hpp"
 
-inline void TRndMaterial::PrepareForShadowMappingRender(const unsigned int mode, const unsigned int const_shadowScale, const unsigned int const_shadowBias, const unsigned int const_shadowPixTest, const unsigned int const_uvBias) // FUNCTION: SHH 0x1107ff80 // STUB: SHH360 0x828994f8
+RND_FORCEINLINE void TRndMaterial::PrepareForShadowMappingRender(const unsigned int mode, const unsigned int const_shadowScale, const unsigned int const_shadowBias, const unsigned int const_shadowPixTest, const unsigned int const_uvBias) // FUNCTION: SHH 0x1107ff80 // FUNCTION: SHH360 0x828994f8
 {
+#ifndef _XBOX
 	TRndDriver::DisableTexture(14);
 	TRndDriver::DisableTexture(15);
 
@@ -90,8 +91,7 @@ inline void TRndMaterial::PrepareForShadowMappingRender(const unsigned int mode,
 		shadowBias[1] = 0.0f;
 		TRndDriver::SetPixelShaderConstant(const_shadowBias, shadowBias, 0, 1, 1);
 	}
-
-
+#endif
 
 
 
@@ -117,7 +117,7 @@ inline void TRndMaterial::PrepareForShadowMappingRender(const unsigned int mode,
 
 
 
-inline void TRndMaterial::SetCommonDepthCoefficients(const unsigned int commonDepthCoefficientsReg) // FUNCTION: SHH 0x110806a0 // FUNCTION: SHH360 0x82898ba0
+RND_FORCEINLINE void TRndMaterial::SetCommonDepthCoefficients(const unsigned int commonDepthCoefficientsReg) // FUNCTION: SHH 0x110806a0 // FUNCTION: SHH360 0x82898ba0
 {
 	float depthCoefficients[4];
 	TRndCameraState::GetDepthCoefficientsForDepthTextureRendering(depthCoefficients[0], depthCoefficients[1], depthCoefficients[2], depthCoefficients[3]);
@@ -127,7 +127,7 @@ inline void TRndMaterial::SetCommonDepthCoefficients(const unsigned int commonDe
 
 
 
-inline TRndMaterialGeomHint TRndMaterial::ObjectMode(TRndRenderable* pRenderable) // FUNCTION: SHH 0x110807d0 // STUB: SHH360 0x82899968
+RND_FORCEINLINE TRndMaterialGeomHint TRndMaterial::ObjectMode(TRndRenderable* pRenderable) // FUNCTION: SHH 0x110807d0 // FUNCTION: SHH360 0x82899968
 {
 	// Name inferred from the flag's precedence over geometry type.
 	enum { FORCE_DYNAMIC_LIGHTING = 0x800 };
@@ -162,7 +162,7 @@ inline TRndMaterialGeomHint TRndMaterial::ObjectMode(TRndRenderable* pRenderable
 
 
 
-inline void TRndMaterial::ApplyDebugLighting(const bool bDisableLighting, const unsigned int ambientTintAndLerp,
+RND_FORCEINLINE void TRndMaterial::ApplyDebugLighting(const bool bDisableLighting, const unsigned int ambientTintAndLerp,
 	const unsigned int ambientAdd, bool& bUseSunlight, unsigned int& numProjectors, unsigned int& numPerPixels) // FUNCTION: SHH 0x11080890 // FUNCTION: SHH360 0x82898c40
 {
 	if (bDisableLighting)
@@ -220,7 +220,7 @@ inline void TRndMaterial::ApplyDebugLighting(const bool bDisableLighting, const 
 // The Direct3D address mode of each TRndUVAddressType; RND_UVADDRESS_NONE clamps. Defined in RndMaterial.cpp.
 extern unsigned int gpUVAddressConversionTable[RND_UVADDRESS_NUMTYPES];
 
-inline void TRndMaterial::SetTexture2D(unsigned int textureID, TRndTexture* pTexture, TRndUVAddressType uAddressType, TRndUVAddressType vAddressType)
+RND_FORCEINLINE void TRndMaterial::SetTexture2D(unsigned int textureID, TRndTexture* pTexture, TRndUVAddressType uAddressType, TRndUVAddressType vAddressType)
 {
 	TRndDriver::SetTexture(textureID, pTexture);
 	TRndDriver::SetSamplerState(textureID, RND_SMP_ADDRESSU, gpUVAddressConversionTable[uAddressType]);
@@ -332,18 +332,14 @@ inline void TRndMaterial::SetTexture2D(unsigned int textureID, TRndTexture* pTex
 
 
 
-
-
-
-
-
-
-
-
-inline void TRndMaterial::SetTextureCube(unsigned int textureID, TRndTexture* pTexture, TRndUVAddressType uAddressType, TRndUVAddressType vAddressType, TRndUVAddressType wAddressType)
+RND_FORCEINLINE void TRndMaterial::SetTextureCube(unsigned int textureID, TRndTexture* pTexture, TRndUVAddressType uAddressType, TRndUVAddressType vAddressType, TRndUVAddressType wAddressType)
 {
+#ifdef _XBOX
+	TRndDriver::SetTexture(textureID, pTexture);
+#else
 	TRndTexture* pCubeTexture = (pTexture->m_dimensionType == ST_TEXTUREDIMENSION_CUBE) ? pTexture : TRndDisplayManager::m_pBlackCubeMap.GetPtr();
 	TRndDriver::SetTexture(textureID, pCubeTexture);
+#endif
 	TRndDriver::SetSamplerState(textureID, RND_SMP_ADDRESSU, D3DTADDRESS_CLAMP);
 	TRndDriver::SetSamplerState(textureID, RND_SMP_ADDRESSV, D3DTADDRESS_CLAMP);
 	TRndDriver::SetSamplerState(textureID, RND_SMP_ADDRESSW, D3DTADDRESS_CLAMP);
@@ -361,7 +357,11 @@ inline void TRndMaterial::SetTextureCube(unsigned int textureID, TRndTexture* pT
 		TRndDriver::SetSamplerState(textureID, RND_SMP_MAGFILTER, pTexture->m_magFilter);
 		TRndDriver::SetSamplerState(textureID, RND_SMP_MINFILTER, pTexture->m_minFilter);
 		TRndDriver::SetSamplerState(textureID, RND_SMP_MIPFILTER, pTexture->m_mipFilter);
+#ifdef _XBOX
+		TRndDriver::SetSamplerState(textureID, RND_SMP_MIPLODBIAS, static_cast<int>(pTexture->m_mipLODBias));
+#else
 		TRndDriver::SetSamplerState(textureID, RND_SMP_MIPLODBIAS, static_cast<int>(TRndDisplayManager::s_samplerMIPLODBias));
+#endif
 		TRndDriver::SetSamplerState(textureID, RND_SMP_MAXANISOTROPY, pTexture->m_maxAnistropy);
 	}
 }
@@ -369,7 +369,7 @@ inline void TRndMaterial::SetTextureCube(unsigned int textureID, TRndTexture* pT
 #include "../Scene/RndPortalAgent.h"
 #include "../Scene/RndSector.h"
 
-inline void TRndMaterial::SetTextureDynamicCubemap(unsigned int textureID, TRndRenderable* pRenderable) // FUNCTION: SHH 0x11094700 // STUB: SHH360 0x828b1168
+RND_FORCEINLINE void TRndMaterial::SetTextureDynamicCubemap(unsigned int textureID, TRndRenderable* pRenderable) // FUNCTION: SHH 0x11094700 // STUB: SHH360 0x828b1168
 {
 	TRndDynamicRenderable* pParent = const_cast<TRndDynamicRenderable*>(pRenderable->GetTransformParent());
 	if (pParent && !pParent->IsStatic())

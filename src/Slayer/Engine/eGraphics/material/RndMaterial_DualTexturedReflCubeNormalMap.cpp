@@ -90,7 +90,7 @@ void TRndMaterial_DualTexturedReflCubeNormalMap::LoadFromArchive(TArchive& archi
 	delete[] static_cast<char*>(pParameterBlock);
 }
 
-void TRndMaterial_DualTexturedReflCubeNormalMap::Enable() // FUNCTION: SHH 0x11093730 // STUB: SHH360 0x828b18e8
+void TRndMaterial_DualTexturedReflCubeNormalMap::Enable() // FUNCTION: SHH 0x11093730 // FUNCTION: SHH360 0x828b18e8
 {
 	const TRndMode mode = TRndDriver::GetRenderMode();
 	float normalAndParallaxScale[2];
@@ -115,11 +115,11 @@ void TRndMaterial_DualTexturedReflCubeNormalMap::Enable() // FUNCTION: SHH 0x110
 		normalAndParallaxScale[0] = m_normalMapScale;
 		normalAndParallaxScale[1] = m_parallaxScale;
 		TRndDriver::SetPixelShaderConstant(107, normalAndParallaxScale, 0, 1, 1);
-
+#ifndef _XBOX
 		if (m_specularPower < 1.0)
 			m_specularPower = 1.0f;
+#endif
 		TRndDriver::SetPixelShaderConstant(108, &m_specularPower, 0, 1, 1);
-
 		if (!m_pTextures[1]->m_containsOnlyColor)
 			mEnableParallaxSelfIllum[0] = 1.0f;
 		else
@@ -176,7 +176,7 @@ inline void TRndMaterial_DualTexturedReflCubeNormalMap::ProcessVisualHints(TRndR
 #include "RndVisualHintProcess.hpp"
 }
 
-void TRndMaterial_DualTexturedReflCubeNormalMap::Render(TRndRenderable* pRenderable) // FUNCTION: SHH 0x11093be0 // STUB: SHH360 0x828b41a8
+void TRndMaterial_DualTexturedReflCubeNormalMap::Render(TRndRenderable* pRenderable) // FUNCTION: SHH 0x11093be0 // FUNCTION: SHH360 0x828b41a8
 {
 	const TRndRenderableType renderableType = pRenderable->GetRenderableType();
 	const TRndMode mode = TRndDriver::GetRenderMode();
@@ -216,7 +216,7 @@ void TRndMaterial_DualTexturedReflCubeNormalMap::Render(TRndRenderable* pRendera
 }
 
 // FUNCTION: SHH 0x11094490 ??_GTRndMaterial_DualTexturedReflCubeNormalMap@@UAEPAXI@Z // FUNCTION: SHH360 0x828b10f8
-// FUNCTION: SHH 0x110944d0 ?SetTextureCube@TRndMaterial@@SAXIPAUTRndTexture@@W4TRndUVAddressType@@11@Z // STUB: SHH360 0x828b0458
+// FUNCTION: SHH 0x110944d0 ?SetTextureCube@TRndMaterial@@SAXIPAUTRndTexture@@W4TRndUVAddressType@@11@Z // FUNCTION: SHH360 0x828b0458
 // FUNCTION: SHH 0x110927b0 static LoadMaterialShaders
 // FUNCTION: SHH 0x11093350 static UnloadMaterialShaders
 // FUNCTION: SHH 0x11093da0 static SetMaterialShaders

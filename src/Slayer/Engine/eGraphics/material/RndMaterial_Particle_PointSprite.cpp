@@ -54,7 +54,7 @@ void TRndMaterial_Particle_PointSprite::LoadFromArchive(TArchive& archive, bool 
 
 
 
-void TRndMaterial_Particle_PointSprite::Enable() // FUNCTION: SHH 0x110c6f80 // STUB: SHH360 0x828f0a28
+void TRndMaterial_Particle_PointSprite::Enable() // FUNCTION: SHH 0x110c6f80 // FUNCTION: SHH360 0x828f0a28
 {
 	if (TRndDriver::GetRenderMode() == RND_MODE_NORMAL)
 	{
@@ -69,16 +69,16 @@ void TRndMaterial_Particle_PointSprite::Enable() // FUNCTION: SHH 0x110c6f80 // 
 		SetTextureDepth(4, pDepthBuffer);
 
 		float scaleQ1Q2[4];
+#ifdef _XBOX
+		scaleQ1Q2[0] = 1.0f / (static_cast<float>(pDepthBuffer->Width()) - 1.0f);
+		scaleQ1Q2[1] = 1.0f / (static_cast<float>(pDepthBuffer->Height()) - 1.0f);
+#else
 		scaleQ1Q2[0] = 1.0 / (static_cast<float>(pDepthBuffer->Width()) - 1.0);
 		scaleQ1Q2[1] = 1.0 / (static_cast<float>(pDepthBuffer->Height()) - 1.0);
+#endif
 		TRndDriver::SetPixelShaderConstant(108, scaleQ1Q2, 0, 1, 1);
 	}
 }
-
-
-
-
-
 
 
 

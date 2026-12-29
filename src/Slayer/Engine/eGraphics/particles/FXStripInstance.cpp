@@ -460,7 +460,7 @@ void TFXStripInstance::RecordSegment(const TFXStripSegment& curSeg, const TFXStr
 
 
 
-void TFXStripInstance::RenderStrip(const TVector& cameraPos) // FUNCTION: SHH 0x1100bb60 // STUB: SHH360 0x8283f660
+void TFXStripInstance::RenderStrip(const TVector& cameraPos) // FUNCTION: SHH 0x1100bb60 // FUNCTION: SHH360 0x8283f660
 {
 	if (m_segList.GetSize() < 2)
 		return;

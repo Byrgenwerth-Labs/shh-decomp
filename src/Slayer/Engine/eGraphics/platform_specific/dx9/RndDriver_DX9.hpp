@@ -1,6 +1,6 @@
 #ifndef RNDDRIVER_DX9_HPP
 #define RNDDRIVER_DX9_HPP
-
+#include "../../RndAccess.h"
 #include "RndDriver_DX9.h"
 #include "RndShaderLib_DX9.h"
 #include "RndResource_DX9.h"
@@ -107,7 +107,7 @@ static inline unsigned int GetDriverTextureStageIndex(unsigned int samplerStage)
 	return stageIndex;
 }
 
-inline void TRndDriver::SetTexture(unsigned int samplerStage, TRndTexture* pTexture) // FUNCTION: SHH 0x11067320 // STUB: SHH360 0x82877d88
+RND_FORCEINLINE void TRndDriver::SetTexture(unsigned int samplerStage, TRndTexture* pTexture) // FUNCTION: SHH 0x11067320 // FUNCTION: SHH360 0x82877d88
 {
 	TRndPlatformDriver::m_samplers[GetInternalTextureStageIndex(samplerStage)].m_pTexture = pTexture;
 
@@ -116,8 +116,8 @@ inline void TRndDriver::SetTexture(unsigned int samplerStage, TRndTexture* pText
 		pTexture->CalculateCurrentFrame();
 #ifdef _XBOX
 		pTexture->m_platformSpecific.SetActiveHandle(pTexture->m_curFrame);
-		enum { RENDER_TARGET_BOUND = 1 << 7, WRITE_COMBINED_MEMORY = 1 << 15, READ_WRITE_MEMORY = 1 << 16, CAN_RESOLVE = 1 << 17, DISABLE_AUTO_FLUSH = 1 << 12 };
-		if ((pTexture->m_flags & (RENDER_TARGET_BOUND | WRITE_COMBINED_MEMORY | READ_WRITE_MEMORY | CAN_RESOLVE)) && !(pTexture->m_flags & DISABLE_AUTO_FLUSH))
+		if ((pTexture->m_flags & (RND_TEXTUREUSAGE_RENDERTARGET_BOUND | RND_TEXTUREUSAGE_CANRESOLVE)) &&
+			!(pTexture->m_flags & RND_TEXTUREUSAGE_DISABLEAUTOFLUSH))
 			TRndPlatformDriver::AttemptResolve(pTexture, pTexture, 0, 0);
 		gpD3DDevice->SetTexture(GetDriverTextureStageIndex(samplerStage), pTexture->m_platformSpecific.m_ActivepDX9Handle->GetResource());
 #else
@@ -130,7 +130,7 @@ inline void TRndDriver::SetTexture(unsigned int samplerStage, TRndTexture* pText
 	gpD3DDevice->SetTexture(GetDriverTextureStageIndex(samplerStage), 0);
 }
 
-inline void TRndDriver::SetDepthTexture(unsigned int samplerStage, TRndTexture* pTexture, bool bPS3UseRawTexture) // FUNCTION: SHH 0x1109cc80 // STUB: SHH360 0x828bac68
+RND_FORCEINLINE void TRndDriver::SetDepthTexture(unsigned int samplerStage, TRndTexture* pTexture, bool bPS3UseRawTexture) // FUNCTION: SHH 0x1109cc80 // FUNCTION: SHH360 0x828bac68
 {
 	SetTexture(samplerStage, pTexture);
 	if (pTexture)
@@ -143,13 +143,13 @@ inline void TRndDriver::SetDepthTexture(unsigned int samplerStage, TRndTexture* 
 	}
 }
 
-inline void TRndDriver::DisableTexture(unsigned int stage) // FUNCTION: SHH 0x110684c0 // FUNCTION: SHH360 0x82877f98
+RND_FORCEINLINE void TRndDriver::DisableTexture(unsigned int stage) // FUNCTION: SHH 0x110684c0 // FUNCTION: SHH360 0x82877f98
 {
 	TRndPlatformDriver::m_samplers[GetInternalTextureStageIndex(stage)].m_pTexture = 0;
 	gpD3DDevice->SetTexture(GetDriverTextureStageIndex(stage), 0);
 }
 
-inline void TRndDriver::SetSamplerState(unsigned int samplerStage, TRndSamplerState samplerState, int stateVal) // FUNCTION: SHH 0x11068330 // FUNCTION: SHH360 0x82877ef8
+RND_FORCEINLINE void TRndDriver::SetSamplerState(unsigned int samplerStage, TRndSamplerState samplerState, int stateVal) // FUNCTION: SHH 0x11068330 // FUNCTION: SHH360 0x82877ef8
 {
 	enum { SAMPLER_STATE_INDEX_MASK = 0xF, SAMPLER_STATE_D3D_SHIFT = 4 };
 	TRndSampler& sampler = TRndPlatformDriver::m_samplers[GetInternalTextureStageIndex(samplerStage)];
@@ -192,12 +192,12 @@ inline void TRndDriver::SetSamplerState(unsigned int samplerStage, TRndSamplerSt
 
 
 
-inline void TRndDriver::SetVertexTexture(unsigned int stage, TRndTexture* pTexture)
+inline void TRndDriver::SetVertexTexture(unsigned int stage, TRndTexture* pTexture) // FUNCTION: SHH360 0x828985c8
 {
 	enum { VERTEX_TEXTURE_STAGE = 0x80000000 };
 	SetTexture(stage | VERTEX_TEXTURE_STAGE, pTexture);
 }
-inline void TRndDriver::SetVertexShaderConstant(const unsigned int registerID, const float* pConstantData,
+RND_FORCEINLINE void TRndDriver::SetVertexShaderConstant(const unsigned int registerID, const float* pConstantData,
 	const int offset, const int count, const int elementSize) // FUNCTION: SHH 0x110765c0 // FUNCTION: SHH360 0x82877c80
 {
 	const int registerOffset = offset * elementSize;
@@ -205,7 +205,7 @@ inline void TRndDriver::SetVertexShaderConstant(const unsigned int registerID, c
 	gpD3DDevice->SetVertexShaderConstantF(registerID + registerOffset, pConstantData, registerCount);
 }
 
-inline void TRndDriver::SetPixelShaderConstant(const unsigned int registerID, const float* pConstantData,
+RND_FORCEINLINE void TRndDriver::SetPixelShaderConstant(const unsigned int registerID, const float* pConstantData,
 	const int offset, const int count, const int elementSize)
 {
 	const int registerOffset = offset * elementSize;
@@ -307,10 +307,6 @@ inline bool TRndDriver::GetFrameBufferDimension(unsigned int& width, unsigned in
 
 inline void TRndDriver::SetFrameBuffer(const TRndFrameBuffer& newFrameBuffer)
 {
-
-
-
-
 
 
 	unsigned int colorMaskBit = 1;
@@ -475,6 +471,10 @@ __forceinline void TRndDriver::DrawIndexedPrimitive(TRndPrimitiveType primType, 
 
 
 
+
+
+
+
 inline unsigned int TRndDriver::InsertFence() // FUNCTION: SHH360 0x8293fe80
 {
 
@@ -564,15 +564,11 @@ inline void TRndDriver::DisableVertexTexture(unsigned int stage) // FUNCTION: SH
 	DisableTexture(stage | VERTEX_TEXTURE_STAGE);
 }
 
-inline void TRndDriver::SetVertexSamplerState(unsigned int samplerStage, TRndSamplerState samplerState, int stateVal)
+inline void TRndDriver::SetVertexSamplerState(unsigned int samplerStage, TRndSamplerState samplerState, int stateVal) // FUNCTION: SHH360 0x828b50b0
 {
 	enum { VERTEX_TEXTURE_STAGE = 0x80000000 };
 	SetSamplerState(samplerStage | VERTEX_TEXTURE_STAGE, samplerState, stateVal);
 }
-
-
-
-
 
 
 
@@ -607,6 +603,10 @@ inline unsigned int TRndDriver::GetNewQueryIndex() // FUNCTION: SHH 0x1113f4f0 /
 	TRndPlatformDriver::m_queryIndex++;
 	return queryIndex;
 }
+
+
+
+
 
 #include "../../../../Standard/StdColor.h"
 inline void TRndDriver::ClearFrameBuffer(unsigned int clearFlags, TColor color, float depth, unsigned int stencil)

@@ -120,7 +120,7 @@ void TRndMaterial_DisplacedNormalMap::LoadFromArchive(TArchive& archive, bool ig
 	delete[] static_cast<char*>(pParameterBlock);
 }
 
-void TRndMaterial_DisplacedNormalMap::Enable() // FUNCTION: SHH 0x11083080 // STUB: SHH360 0x8289d800
+void TRndMaterial_DisplacedNormalMap::Enable() // FUNCTION: SHH 0x11083080 // FUNCTION: SHH360 0x8289d800
 {
 	const TRndMode mode = TRndDriver::GetRenderMode();
 	float normalAndParallaxScale[2];
@@ -142,11 +142,11 @@ void TRndMaterial_DisplacedNormalMap::Enable() // FUNCTION: SHH 0x11083080 // ST
 		normalAndParallaxScale[0] = m_normalMapScale;
 		normalAndParallaxScale[1] = m_parallaxScale;
 		TRndDriver::SetPixelShaderConstant(106, normalAndParallaxScale, 0, 1, 1);
-
+#ifndef _XBOX
 		if (m_specularPower < 1.0)
 			m_specularPower = 1.0f;
+#endif
 		TRndDriver::SetPixelShaderConstant(107, &m_specularPower, 0, 1, 1);
-
 		if (!m_pTextures[1]->m_containsOnlyColor)
 			mEnableParallaxSelfIllum[0] = 1.0f;
 		else
@@ -157,8 +157,13 @@ void TRndMaterial_DisplacedNormalMap::Enable() // FUNCTION: SHH 0x11083080 // ST
 
 		displacementMapParams[0] = m_pTextures[3].GetPtr()->Width();
 		displacementMapParams[1] = m_pTextures[3].GetPtr()->Height();
+#ifdef _XBOX
+		displacementMapParams[2] = 1.0f / displacementMapParams[0];
+		displacementMapParams[3] = 1.0f / displacementMapParams[1];
+#else
 		displacementMapParams[2] = 1.0 / displacementMapParams[0];
 		displacementMapParams[3] = 1.0 / displacementMapParams[1];
+#endif
 		TRndDriver::SetPixelShaderConstant(109, displacementMapParams, 0, 1, 1);
 	}
 	else
@@ -175,11 +180,6 @@ void TRndMaterial_DisplacedNormalMap::Enable() // FUNCTION: SHH 0x11083080 // ST
 			SetTexture2D(2, m_pTextures[3].GetPtr(), m_pUAddressModes[3], m_pVAddressModes[3]);
 	}
 }
-
-
-
-
-
 
 
 
@@ -338,7 +338,7 @@ inline void TRndMaterial_DisplacedNormalMap::ProcessVisualHints(TRndRenderable* 
 
 
 
-inline void TRndMaterial_DisplacedNormalMap::ProcessVisualHintsShadowPass(TRndRenderable* pRenderable) // FUNCTION: SHH 0x11085c90 // STUB: SHH360 0x8289d360
+inline void TRndMaterial_DisplacedNormalMap::ProcessVisualHintsShadowPass(TRndRenderable* pRenderable) // FUNCTION: SHH 0x11085c90 // FUNCTION: SHH360 0x8289d360
 {
 
 
@@ -478,7 +478,7 @@ bool TRndMaterial_DisplacedNormalMap::PreProcessVisualHints(TRndRenderable* pRen
 
 
 
-void TRndMaterial_DisplacedNormalMap::Render(TRndRenderable* pRenderable) // FUNCTION: SHH 0x110838c0 // STUB: SHH360 0x828a0468
+void TRndMaterial_DisplacedNormalMap::Render(TRndRenderable* pRenderable) // FUNCTION: SHH 0x110838c0 // FUNCTION: SHH360 0x828a0468
 {
 	const TRndRenderableType renderableType = pRenderable->GetRenderableType();
 	const TRndMode mode = TRndDriver::GetRenderMode();

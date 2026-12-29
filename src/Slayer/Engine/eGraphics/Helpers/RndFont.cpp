@@ -666,7 +666,7 @@ namespace
 }
 
 template <class T>
-inline bool TRndFont::RenderString(const TVector2& position, const T* string, const TColor& color, float scaleX, float scaleY, int nChars, eRndCoordSystem coordSystem, int renderList) // FUNCTION: SHH 0x10fe1300 // FUNCTION: SHH 0x10fe1b70 // STUB: SHH360 0x8281f618 // STUB: SHH360 0x82820288
+inline bool TRndFont::RenderString(const TVector2& position, const T* string, const TColor& color, float scaleX, float scaleY, int nChars, eRndCoordSystem coordSystem, int renderList) // FUNCTION: SHH 0x10fe1300 // FUNCTION: SHH 0x10fe1b70 // FUNCTION: SHH360 0x8281f618 // FUNCTION: SHH360 0x82820288
 {
 	// Static font drawing can dispatch through a null current font.
 	if (!this)
@@ -939,7 +939,7 @@ template void TArray<TCharCoords>::OnHeapSwitch();
 template void TArray<TCharCoords>::OnHeapReset();
 // FUNCTION: SHH 0x10fe11a0 ?Add@?$TArray@UTCharCoords@@@@QAEHABUTCharCoords@@@Z // STUB: SHH360 0x8281ef38
 template int TArray<TCharCoords>::Add(const TCharCoords&);
-// FUNCTION: SHH 0x10fe1880 ?SetTextureOverride@TRndImm@@SAXAAU?$TResource@UTRndTexture@@@@@Z // STUB: SHH360 0x8281b9a8
+// FUNCTION: SHH 0x10fe1880 ?SetTextureOverride@TRndImm@@SAXAAU?$TResource@UTRndTexture@@@@@Z // FUNCTION: SHH360 0x8281b9a8
 // FUNCTION: SHH 0x10fe19a0 ?Duplicate@TRndVisualHint@@UAEPAU1@XZ // FUNCTION: SHH360 0x8281a980
 // FUNCTION: SHH 0x10fe1a00 ?Duplicate@TRndVisualHintP_Texture@@UAEPAUTRndVisualHint@@XZ // FUNCTION: SHH360 0x8281b830
 // FUNCTION: SHH 0x10fe1ab0 ?Duplicate@TRndVisualHintT_Texture@@UAEPAUTRndVisualHint@@XZ // FUNCTION: SHH360 0x8281b8e0

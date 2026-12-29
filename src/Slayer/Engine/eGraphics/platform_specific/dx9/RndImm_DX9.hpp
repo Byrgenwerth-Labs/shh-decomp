@@ -6,7 +6,7 @@
 #include "StdColor.h"
 #include "../../RndColor.h"
 
-inline void TRndImmStreamAPI::SetColor(const TColor& col) // FUNCTION: SHH 0x1019a2b0 // FUNCTION: SHH360 0x82298330
+RND_FORCEINLINE void TRndImmStreamAPI::SetColor(const TColor& col) // FUNCTION: SHH 0x1019a2b0 // FUNCTION: SHH360 0x82298330
 {
 	const TRndImmVtxElementData& element = m_format.m_element[RND_VTXATTRIBUTEUSAGE_COLOR][0];
 
@@ -20,12 +20,12 @@ inline void TRndImmStreamAPI::SetColor(const TColor& col) // FUNCTION: SHH 0x101
 
 }
 
-inline void TRndImmStreamAPI::SetColor(const TRGBA& col) // FUNCTION: SHH 0x1019a1a0 // STUB: SHH360 0x822983a8
+RND_FORCEINLINE void TRndImmStreamAPI::SetColor(const TRGBA& col) // FUNCTION: SHH 0x1019a1a0 // STUB: SHH360 0x822983a8
 {
 	SetColor(TColor(((unsigned int)(col.a * 255.0f) << 24) | ((unsigned int)(col.r * 255.0f) << 16) | ((unsigned int)(col.g * 255.0f) << 8) | (unsigned int)(col.b * 255.0f)));
 }
 
-inline void TRndImmStreamAPI::SetColor(const unsigned int r, const unsigned int g, const unsigned int b, const unsigned int a)
+RND_FORCEINLINE void TRndImmStreamAPI::SetColor(const unsigned int r, const unsigned int g, const unsigned int b, const unsigned int a)
 {
 	SetColor(TColor((a << 24) | (r << 16) | (g << 8) | b));
 }

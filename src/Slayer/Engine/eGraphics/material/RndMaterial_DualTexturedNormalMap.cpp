@@ -77,7 +77,7 @@ void TRndMaterial_DualTexturedNormalMap::LoadFromArchive(TArchive& archive, bool
 	delete[] static_cast<char*>(pParameterBlock);
 }
 
-void TRndMaterial_DualTexturedNormalMap::Enable() // FUNCTION: SHH 0x1108d590 // STUB: SHH360 0x828a98b8
+void TRndMaterial_DualTexturedNormalMap::Enable() // FUNCTION: SHH 0x1108d590 // FUNCTION: SHH360 0x828a98b8
 {
 	const TRndMode mode = TRndDriver::GetRenderMode();
 	float normalAndParallaxScale[2];
@@ -100,11 +100,11 @@ void TRndMaterial_DualTexturedNormalMap::Enable() // FUNCTION: SHH 0x1108d590 //
 		normalAndParallaxScale[0] = m_normalMapScale;
 		normalAndParallaxScale[1] = m_parallaxScale;
 		TRndDriver::SetPixelShaderConstant(106, normalAndParallaxScale, 0, 1, 1);
-
+#ifndef _XBOX
 		if (m_specularPower < 1.0)
 			m_specularPower = 1.0f;
+#endif
 		TRndDriver::SetPixelShaderConstant(107, &m_specularPower, 0, 1, 1);
-
 		if (!m_pTextures[2]->m_containsOnlyColor)
 			mEnableParallaxSelfIllum[0] = 1.0f;
 		else
@@ -161,7 +161,7 @@ inline void TRndMaterial_DualTexturedNormalMap::ProcessVisualHints(TRndRenderabl
 
 
 
-void TRndMaterial_DualTexturedNormalMap::Render(TRndRenderable* pRenderable) // FUNCTION: SHH 0x1108d9c0 // STUB: SHH360 0x828abde8
+void TRndMaterial_DualTexturedNormalMap::Render(TRndRenderable* pRenderable) // FUNCTION: SHH 0x1108d9c0 // FUNCTION: SHH360 0x828abde8
 {
 	const TRndRenderableType renderableType = pRenderable->GetRenderableType();
 	const TRndMode mode = TRndDriver::GetRenderMode();

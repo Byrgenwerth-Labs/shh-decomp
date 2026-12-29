@@ -715,7 +715,7 @@ void TRndShadowMapAgent::RegisterProjector(TRndProjectorLight* pLight, bool bSyn
 }
 
 
-void TRndShadowMapAgent::UnregisterProjector(TRndProjectorLight* pLight) // FUNCTION: SHH 0x11128d30 // STUB: SHH360 0x829496d0
+void TRndShadowMapAgent::UnregisterProjector(TRndProjectorLight* pLight) // FUNCTION: SHH 0x11128d30 // FUNCTION: SHH360 0x829496d0
 {
 	if (s_bRegistryEnabled)
 	{

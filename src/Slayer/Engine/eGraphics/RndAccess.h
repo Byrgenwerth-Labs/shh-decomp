@@ -1,6 +1,13 @@
 #ifndef RNDACCESS_H
 #define RNDACCESS_H
 
+// The XDK expands these renderer helpers even in large callers. Macro name inferred.
+#ifdef _XBOX
+#define RND_FORCEINLINE __forceinline
+#else
+#define RND_FORCEINLINE inline
+#endif
+
 // The renderer keeps separate game and render thread buffers on Xbox 360.
 #ifdef _XBOX
 enum { RND_THREAD_BUFFER_COUNT = 2, RndOutBufferIndex = 1 };

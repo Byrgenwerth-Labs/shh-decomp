@@ -78,7 +78,7 @@ void TRndMaterial_Mirror::LoadFromArchive(TArchive& archive, bool ignoreTextures
 	delete[] static_cast<char*>(pParameterBlock);
 }
 
-void TRndMaterial_Mirror::Enable() // FUNCTION: SHH 0x110b7ce0 // STUB: SHH360 0x828dec10
+void TRndMaterial_Mirror::Enable() // FUNCTION: SHH 0x110b7ce0 // FUNCTION: SHH360 0x828dec10
 {
 	const TRndMode mode = TRndDriver::GetRenderMode();
 
@@ -167,7 +167,7 @@ inline void TRndMaterial_Mirror::ProcessVisualHints(TRndRenderable* pRenderable,
 
 
 
-void TRndMaterial_Mirror::Render(TRndRenderable* pRenderable) // FUNCTION: SHH 0x110b8140 // STUB: SHH360 0x828e0b90
+void TRndMaterial_Mirror::Render(TRndRenderable* pRenderable) // FUNCTION: SHH 0x110b8140 // FUNCTION: SHH360 0x828e0b90
 {
 	const TRndRenderableType renderableType = pRenderable->GetRenderableType();
 	const TRndMode mode = TRndDriver::GetRenderMode();

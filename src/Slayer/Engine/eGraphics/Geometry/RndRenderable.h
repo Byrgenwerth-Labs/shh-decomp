@@ -205,7 +205,7 @@ inline void TRndRenderable::ClearGhostingStateFlag()
 }
 
 inline unsigned int TRndRenderable::GetBoneGroupID() const { return m_boneGroupID; } // FUNCTION: SHH360 0x828519f8 ?GetBoneGroupID@TRndRenderable@@QBAIXZ
-inline bool TRndRenderable::IsStatic() const // FUNCTION: SHH360 0x8285f6f0 ?IsStatic@TRndRenderable@@QBA_NXZ
+RND_FORCEINLINE bool TRndRenderable::IsStatic() const // FUNCTION: SHH360 0x8285f6f0 ?IsStatic@TRndRenderable@@QBA_NXZ
 {
 	enum { STATIC_RENDERABLE = 0x10000 };
 	return (m_stateFlags & STATIC_RENDERABLE) != 0;
@@ -411,13 +411,13 @@ inline ERndRenderPass TRndRenderable::GetRenderPassIndex() // FUNCTION: SHH 0x11
 }
 
 // The opaque flag's value is inferred from the overdraw tint, which shows opaque and blended renderables apart.
-inline bool TRndRenderable::IsOpaque() // FUNCTION: SHH360 0x82899430 ?IsOpaque@TRndRenderable@@QAA_NXZ
+RND_FORCEINLINE bool TRndRenderable::IsOpaque() // FUNCTION: SHH360 0x82899430 ?IsOpaque@TRndRenderable@@QAA_NXZ
 {
 	enum { OPAQUE_RENDERABLE = 0x10000000 };
 	return (m_stateFlags & OPAQUE_RENDERABLE) != 0;
 }
 
-inline bool TRndRenderable::IsZPrePassable() // FUNCTION: SHH360 0x82899490 ?IsZPrePassable@TRndRenderable@@QAA_NXZ
+RND_FORCEINLINE bool TRndRenderable::IsZPrePassable() // FUNCTION: SHH360 0x82899490 ?IsZPrePassable@TRndRenderable@@QAA_NXZ
 {
 	enum { NO_Z_PREPASS = 0x20000000 };
 	return (m_stateFlags & NO_Z_PREPASS) == 0;

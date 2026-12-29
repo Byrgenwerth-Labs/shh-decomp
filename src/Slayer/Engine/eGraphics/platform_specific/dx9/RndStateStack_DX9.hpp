@@ -1,6 +1,6 @@
 #ifndef RNDSTATESTACK_DX9_HPP
 #define RNDSTATESTACK_DX9_HPP
-
+#include "../../RndAccess.h"
 #include "../../system/RndStateStack.hpp"
 #include "../../RndColor.h"
 #include "../../../../Standard/StdColor.h"
@@ -248,7 +248,7 @@ inline void TRndDriver::BlendColor_Set(const TRndColor& color) // FUNCTION: SHH 
 	}
 }
 
-inline void TRndDriver::BlendEnable_Set(const unsigned int isEnabled) // FUNCTION: SHH 0x11067220 // FUNCTION: SHH360 0x82877ba0
+RND_FORCEINLINE void TRndDriver::BlendEnable_Set(const unsigned int isEnabled) // FUNCTION: SHH 0x11067220 // FUNCTION: SHH360 0x82877ba0
 {
 	if (InternalSet(RND_STID_ALPHABLENDENABLE, isEnabled))
 	{
@@ -395,12 +395,10 @@ inline void TRndDriver::FillMode_Set(unsigned int mode) // FUNCTION: SHH 0x11067
 	}
 }
 
-inline void TRndDriver::BlendFunc_Set(unsigned int srcColEquation, unsigned int colOp, unsigned int destColEquation, unsigned int srcAlphaEquation, unsigned int alphaOp, unsigned int destAlphaEquation) // FUNCTION: SHH 0x11067bf0 // STUB: SHH360 0x82877628
+RND_FORCEINLINE void TRndDriver::BlendFunc_Set(unsigned int srcColEquation, unsigned int colOp, unsigned int destColEquation, unsigned int srcAlphaEquation, unsigned int alphaOp, unsigned int destAlphaEquation) // FUNCTION: SHH 0x11067bf0 // FUNCTION: SHH360 0x82877628
 {
 	if (InternalSet(RND_STID_BLENDOP, colOp))
-	{
 		gpD3DDevice->SetRenderState(D3DRS_BLENDOP, colOp);
-	}
 	if (InternalSet(RND_STID_ALPHABLENDOP, alphaOp))
 	{
 		gpD3DDevice->SetRenderState(D3DRS_BLENDOPALPHA, alphaOp);
@@ -409,6 +407,9 @@ inline void TRndDriver::BlendFunc_Set(unsigned int srcColEquation, unsigned int 
 	{
 		gpD3DDevice->SetRenderState(D3DRS_SRCBLEND, srcColEquation);
 		gpD3DDevice->SetRenderState(D3DRS_DESTBLEND, destColEquation);
+#ifdef _XBOX
+		gpD3DDevice->SetRenderState(D3DRS_HIGHPRECISIONBLENDENABLE, TRUE);
+#endif
 	}
 	if (InternalSet(RND_STID_ALPHASRCBLEND, srcAlphaEquation) | InternalSet(RND_STID_ALPHADESTBLEND, destAlphaEquation))
 	{
@@ -416,7 +417,6 @@ inline void TRndDriver::BlendFunc_Set(unsigned int srcColEquation, unsigned int 
 		gpD3DDevice->SetRenderState(D3DRS_DESTBLENDALPHA, destAlphaEquation);
 	}
 }
-
 // The reference arrives as 0..1 and Direct3D wants 0..255.
 inline void TRndDriver::AlphaFunc_Set(unsigned int compareMode, float ref) // FUNCTION: SHH 0x11067e90 // STUB: SHH360 0x82877798
 {

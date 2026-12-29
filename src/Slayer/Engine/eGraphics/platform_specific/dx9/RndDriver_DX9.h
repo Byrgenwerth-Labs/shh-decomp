@@ -194,6 +194,12 @@ public:
 	static bool GetFrameBufferDimension(unsigned int& width, unsigned int& height);
 	static void SetPixelShaderConstant(unsigned int registerID, const float* pConstantData, int offset, int count, int elementSize); static void SetPixelShaderMatrix4x3(const unsigned int registerID, const float* pConstantData, const int offset, const int count) { SetPixelShaderConstant(registerID, pConstantData, offset, count, 3); } // FUNCTION: SHH360 0x828b5658 ?SetPixelShaderMatrix4x3@TRndDriver@@SAXIPBMHH@Z
 	static void SetVertexShaderConstant(unsigned int registerID, const float* pConstantData, int offset, int count, int elementSize); static void SetVertexShaderMatrix4x4(const unsigned int registerID, const float* pConstantData, const int offset, const int count) { SetVertexShaderConstant(registerID, pConstantData, offset, count, 4); } static void SetVertexShaderMatrix4x3(const unsigned int registerID, const float* pConstantData, const int offset, const int count) { SetVertexShaderConstant(registerID, pConstantData, offset, count, 3); }
+#ifdef _XBOX
+	static void SetVertexShaderMatrix4x2(const unsigned int registerID, const float* pConstantData, const int offset, const int count) // FUNCTION: SHH360 0x82898b38
+	{
+		SetVertexShaderConstant(registerID, pConstantData, offset, count, 2);
+	}
+#endif
 	static void SetPixelShaderVPOSToUVScaleConstant(unsigned int registerID, unsigned int bufferHeight,
 		unsigned int windowWidth, unsigned int windowHeight);
 };
@@ -247,12 +253,6 @@ public:
 	TRndFrameBuffer() { Clear(); }
 	TRndFrameBuffer(TRndTexture* pTexture, const bool bUseBoundDepth = true);
 };
-
-
-
-
-
-
 
 
 

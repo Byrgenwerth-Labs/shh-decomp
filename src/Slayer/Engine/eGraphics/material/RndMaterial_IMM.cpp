@@ -129,7 +129,7 @@ void TRndMaterial_IMM::LoadFromArchive(TArchive& archive, bool ignoreTextures) /
 
 	delete[] static_cast<char*>(pParameterBlock);
 }
-void TRndMaterial_IMM::Enable() // FUNCTION: SHH 0x1109e440 // STUB: SHH360 0x828c04c8
+void TRndMaterial_IMM::Enable() // FUNCTION: SHH 0x1109e440 // FUNCTION: SHH360 0x828c04c8
 {
 	const TRndMode mode = TRndDriver::GetRenderMode();
 
@@ -202,7 +202,7 @@ inline void TRndMaterial_IMM::ProcessVisualHints(TRndRenderable* pRenderable, bo
 #include "RndVisualHintProcess.hpp"
 }
 
-void TRndMaterial_IMM::Render(TRndRenderable* pRenderable) // FUNCTION: SHH 0x1109e6c0 // STUB: SHH360 0x828c2658
+void TRndMaterial_IMM::Render(TRndRenderable* pRenderable) // FUNCTION: SHH 0x1109e6c0 // FUNCTION: SHH360 0x828c2658
 {
 	const TRndRenderableType renderableType = pRenderable->GetRenderableType();
 	const TRndMode mode = TRndDriver::GetRenderMode();
@@ -212,13 +212,11 @@ void TRndMaterial_IMM::Render(TRndRenderable* pRenderable) // FUNCTION: SHH 0x11
 	unsigned int numPerPixels = 0;
 	bool bUseLightmaps = false;
 	bool bLightAsStatic = false;
-
 	if (mode == RND_MODE_NORMAL)
 	{
 		ProcessVisualHints(pRenderable, bUseSunlight, numProjectors, numPerPixels, bUseLightmaps, bLightAsStatic);
 		PrepareForLightmapping(pRenderable, renderableType, bUseLightmaps);
 	}
-
 	bool bDisableLighting = false;
 	if (ApplyDebugHints(pRenderable, bDisableLighting))
 	{
@@ -226,7 +224,6 @@ void TRndMaterial_IMM::Render(TRndRenderable* pRenderable) // FUNCTION: SHH 0x11
 		ApplyDebugLighting(bDisableLighting, PS_AMBIENT_TINT_AND_LERP, PS_AMBIENT_ADD, bUseSunlight, numProjectors, numPerPixels);
 		// The immediate material always binds the first geometry mode's shaders.
 		const TRndMaterialGeomHint objectMode = ObjectMode(pRenderable);
-
 		if (m_pTextures && m_pTextures[0].IsPtrValid())
 		{
 			TRndDriver::SetVertexShader(pVertexShaders[0].m_pVShaderTextured);
@@ -237,8 +234,11 @@ void TRndMaterial_IMM::Render(TRndRenderable* pRenderable) // FUNCTION: SHH 0x11
 			TRndDriver::SetVertexShader(pVertexShaders[0].m_pVShaderUntextured);
 			TRndDriver::SetPixelShader(pPShaderUntextured);
 		}
-
+#ifdef _XBOX
+		enum { VS_WORLD_VIEW_PROJ = 0, VS_WORLD = 4, VS_SKINNING = -1, VS_FOG = 93 };
+#else
 		enum { VS_WORLD_VIEW_PROJ = 0, VS_WORLD = 4, VS_SKINNING = 14, VS_FOG = 93 };
+#endif
 		CommonRender(pRenderable, VS_WORLD_VIEW_PROJ, VS_WORLD, VS_SKINNING, VS_FOG);
 		pRenderable->Render();
 	}

@@ -78,7 +78,7 @@ void TRndMaterial_BRDF::LoadFromArchive(TArchive& archive, bool ignoreTextures) 
 
 
 
-void TRndMaterial_BRDF::Enable() // FUNCTION: SHH 0x1107f410 // STUB: SHH360 0x82899a40
+void TRndMaterial_BRDF::Enable() // FUNCTION: SHH 0x1107f410 // FUNCTION: SHH360 0x82899a40
 {
 	const TRndMode mode = TRndDriver::GetRenderMode();
 	float normalAndParallaxScale[2];
@@ -153,7 +153,7 @@ inline void TRndMaterial_BRDF::ProcessVisualHints(TRndRenderable* pRenderable, b
 
 
 
-void TRndMaterial_BRDF::Render(TRndRenderable* pRenderable) // FUNCTION: SHH 0x1107f7d0 // STUB: SHH360 0x8289bf10
+void TRndMaterial_BRDF::Render(TRndRenderable* pRenderable) // FUNCTION: SHH 0x1107f7d0 // FUNCTION: SHH360 0x8289bf10
 {
 	const TRndRenderableType renderableType = pRenderable->GetRenderableType();
 	const TRndMode mode = TRndDriver::GetRenderMode();

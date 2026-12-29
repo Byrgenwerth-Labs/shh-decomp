@@ -83,7 +83,7 @@ void TRndMaterial_Skin::LoadFromArchive(TArchive& archive, bool ignoreTextures) 
 	delete[] static_cast<char*>(pParameterBlock);
 }
 
-void TRndMaterial_Skin::Enable() // FUNCTION: SHH 0x110d2540 // STUB: SHH360 0x828fe200
+void TRndMaterial_Skin::Enable() // FUNCTION: SHH 0x110d2540 // FUNCTION: SHH360 0x828fe200
 {
 	const TRndMode mode = TRndDriver::GetRenderMode();
 	float normalAndParallaxScale[2];
@@ -108,11 +108,11 @@ void TRndMaterial_Skin::Enable() // FUNCTION: SHH 0x110d2540 // STUB: SHH360 0x8
 		normalAndParallaxScale[0] = m_normalMapScale;
 		normalAndParallaxScale[1] = m_parallaxScale;
 		TRndDriver::SetPixelShaderConstant(106, normalAndParallaxScale, 0, 1, 1);
-
+#ifndef _XBOX
 		if (m_specularPower < 1.0)
 			m_specularPower = 1.0f;
+#endif
 		TRndDriver::SetPixelShaderConstant(107, &m_specularPower, 0, 1, 1);
-
 		rimAndSubsurfaceParams[0] = m_rimLightingWidth;
 		rimAndSubsurfaceParams[1] = m_rimLightingWraparound;
 		rimAndSubsurfaceParams[2] = m_subsurfaceLightingWidth;
@@ -184,7 +184,7 @@ inline void TRndMaterial_Skin::ProcessVisualHints(TRndRenderable* pRenderable, b
 
 
 
-void TRndMaterial_Skin::Render(TRndRenderable* pRenderable) // FUNCTION: SHH 0x110d2a10 // STUB: SHH360 0x82900b28
+void TRndMaterial_Skin::Render(TRndRenderable* pRenderable) // FUNCTION: SHH 0x110d2a10 // FUNCTION: SHH360 0x82900b28
 {
 	const TRndRenderableType renderableType = pRenderable->GetRenderableType();
 	const TRndMode mode = TRndDriver::GetRenderMode();
