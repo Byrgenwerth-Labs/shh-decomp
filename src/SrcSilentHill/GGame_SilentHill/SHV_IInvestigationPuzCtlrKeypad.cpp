@@ -662,7 +662,7 @@ void IInvestigationPuzzle_Keypad::UnGhost() // FUNCTION: SHH 0x10e86030 // FUNCT
 	GhostButtons(false);
 }
 
-void IInvestigationPuzzle_Keypad::GhostButtons(bool bHidden) // FUNCTION: SHH 0x10e86050 // STUB: SHH360 0x82b68df8
+void IInvestigationPuzzle_Keypad::GhostButtons(bool bHidden) // FUNCTION: SHH 0x10e86050 // FUNCTION: SHH360 0x82b68df8
 {
 	TXMLFocusPointGrid& focusPointGrid = GetPuzzleControllerData()->GetFocusPointGrid();
 	const TArray<TXMLFocusPointref>& focusRefs = focusPointGrid.GetFocusPointRefs();

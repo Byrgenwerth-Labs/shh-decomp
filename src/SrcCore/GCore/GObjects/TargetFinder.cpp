@@ -16,7 +16,7 @@
 #undef GetObject
 #endif
 #include "GCoreReal.h"
-
+#include "../GCoreTimers.h"
 
 
 
@@ -286,15 +286,15 @@ bool TTargetFinder::AddPickupProspect(IObject* pObject, TGTargetProspect& prospe
 
 
 
-void TTargetFinder::FindProspects(unsigned int mode, TArray<TGTargetProspect>& dProspects, unsigned int type) // FUNCTION: SHH 0x106eaf30 // STUB: SHH360 0x82674648
+void TTargetFinder::FindProspects(unsigned int mode, TArray<TGTargetProspect>& dProspects, unsigned int type) // FUNCTION: SHH 0x106eaf30 // FUNCTION: SHH360 0x82674648
 {
-	TTimerManager::PushTimer(__FILE__, __LINE__, "FindProspects");
+	GCORE_PUSH_TIMER("FindProspects");
 	dProspects.Clear();
 
 	TGTargeterTransform aTransform;
 	aTransform.pos = m_pMe->Mtx_GetWorld().rl;
 	Matrix3Inverse(&aTransform.invRotation, m_pMe->Mtx_GetWorld().Get_Matrix3());
-
+	TGTargetProspect aProspect;
 	switch (mode)
 	{
 	case 0:
@@ -310,10 +310,10 @@ void TTargetFinder::FindProspects(unsigned int mode, TArray<TGTargetProspect>& d
 			}
 			else
 			{
-				const TArray<unsigned int>& dEnemies = m_pMe->GetAI()->GetWorkingMemory()->GetCachedEnemies(m_pMe->GetAI());
-				for (int i = 0; i < dEnemies.Length(); i++)
+				const TArray<unsigned int>& dChar = m_pMe->GetAI()->GetWorkingMemory()->GetCachedEnemies(m_pMe->GetAI());
+				for (int i = 0; i < dChar.Length(); i++)
 				{
-					AddCharacterProspect(TGO::GetObject(dEnemies[i], false), aTransform, dProspects);
+					AddCharacterProspect(TGO::GetObject(dChar[i], false), aTransform, dProspects);
 				}
 			}
 		}
@@ -335,17 +335,17 @@ void TTargetFinder::FindProspects(unsigned int mode, TArray<TGTargetProspect>& d
 		TGO::List_GetNearObject(m_dObjectList, m_proximity[1], 0x4000);
 		for (int i = 0; i < m_dObjectList.Length(); i++)
 		{
-			IObject* pObj = m_dObjectList.At(i);
-			TGTargetProspect aProspect;
+			IObject* pObject = m_dObjectList.At(i);
+
 			aProspect.type = GTARGETTYPE_NONE;
-			pObj->GetAsTarget(aProspect, m_pMe, aTransform);
+			pObject->GetAsTarget(aProspect, m_pMe, aTransform);
 			if (aProspect.type & GTARGETTYPE_PICKUP)
 			{
-				AddPickupProspect(pObj, aProspect, dProspects);
+				AddPickupProspect(pObject, aProspect, dProspects);
 			}
 			else if (aProspect.type & GTARGETTYPE_TRIGGERACTIVATE)
 			{
-				ITriggerActivate* trigger = rtti_cast<ITriggerActivate>(pObj);
+				ITriggerActivate* trigger = rtti_cast<ITriggerActivate>(pObject);
 
 
 
@@ -379,7 +379,7 @@ void TTargetFinder::FindProspects(unsigned int mode, TArray<TGTargetProspect>& d
 
 
 
-	TTimerManager::PopTimer(__FILE__, __LINE__);
+	GCORE_POP_TIMER();
 }
 
 ICharacter* TTargetFinder::GetCharacterTarget() const // FUNCTION: SHH 0x106eb570 // FUNCTION: SHH360 0x82673870

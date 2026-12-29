@@ -62,15 +62,26 @@ protected:
 	TXML2DGridLocation m_location;
 	IInvestigationFocusPoint* m_pFP;
 	TString m_name;
+#ifndef _XBOX
 	TInstRenderDataSphere* unk10; // PC editor render data
+#endif
 
 public:
+#ifdef _XBOX
+	TXMLFocusPointref(const TString& name = TString("DefaultName"))
+		: m_pFP(0), m_name(name) {}
+	TXMLFocusPointref(const TXML2DGridLocation& location, const TString& name)
+		: m_location(location), m_pFP(0), m_name(name) {}
+	TXMLFocusPointref(int x, int y, const TString& name)
+		: m_location(x, y), m_pFP(0), m_name(name) {}
+#else
 	TXMLFocusPointref(const TString& name = TString("DefaultName"))
 		: m_pFP(0), m_name(name), unk10(0) {}
 	TXMLFocusPointref(const TXML2DGridLocation& location, const TString& name)
 		: m_location(location), m_pFP(0), m_name(name), unk10(0) {}
 	TXMLFocusPointref(int x, int y, const TString& name)
 		: m_location(x, y), m_pFP(0), m_name(name), unk10(0) {}
+#endif
 	bool ValidateData(int maxX, int maxY);
 	bool CheckName(const TXMLFocusPointref& other) const { return m_name != other.m_name; }
 	bool CheckLocation(const TXMLFocusPointref& other) const { return !(m_location == other.m_location); }
@@ -81,7 +92,9 @@ public:
 	const TXML2DGridLocation& GetLocation() const { return m_location; }
 	void SetLocation(const TXML2DGridLocation& location) { m_location = location; }
 	void SetLocation(int x, int y) { m_location.Set(x, y); }
+#ifndef _XBOX
 	void SlayEdRender(TArray<TInstRenderData*>& renderData, const TMatrix4& worldMat, float scaleX, float scaleY);
+#endif
 	void DebugRender();
 	const TString& GetName() { return m_name; }
 	IInvestigationFocusPoint* GetFocusPoint() const { return m_pFP; }

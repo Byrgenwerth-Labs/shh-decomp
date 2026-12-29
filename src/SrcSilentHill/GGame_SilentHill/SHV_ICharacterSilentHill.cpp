@@ -451,9 +451,13 @@ void ICharacterSilentHill::UpdateAccuracy() // FUNCTION: SHH 0x10cd3840 // FUNCT
 
 
 
-void ICharacterSilentHill::SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList) // FUNCTION: SHH 0x10cd38c0 // STUB: SHH360 0x82a3eb00
+void ICharacterSilentHill::SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList) // FUNCTION: SHH 0x10cd38c0 // FUNCTION: SHH360 0x82a3eb00
 {
+#ifdef _XBOX
+	IObject::SlayEd_QueryDrawInfo(dList);
+#else
 	ICharacter::SlayEd_QueryDrawInfo(dList);
+#endif
 
 	for (int i = 0, nItems = dList.Length(); i < nItems; i++)
 	{
@@ -465,10 +469,6 @@ void ICharacterSilentHill::SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList
 		}
 	}
 }
-
-
-
-
 void ICharacterSilentHill::Respawn(TEventParams_Die& params) // FUNCTION: SHH 0x10cd3960 // FUNCTION: SHH360 0x82a3cb40
 {
 	ICharacter::Respawn(params);

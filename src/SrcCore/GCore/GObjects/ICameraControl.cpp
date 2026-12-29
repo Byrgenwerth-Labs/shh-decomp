@@ -403,9 +403,14 @@ void ICameraControlManager::Debug_AdjustFrozenCamera(float time, TMatrix4& mat) 
 
 
 #include "../GameInfoManager.h"
+#ifdef _XBOX
+static const int INVALID_CAMERA_COMMAND = -1;
+#else
+static const int INVALID_CAMERA_COMMAND = COMMAND_COUNT;
+#endif
 
 
-void ICameraControlManager::Debug_CameraCheck(float elapsed) // FUNCTION: SHH 0x1048eb40 // STUB: SHH360 0x824e7518
+void ICameraControlManager::Debug_CameraCheck(float elapsed) // FUNCTION: SHH 0x1048eb40 // FUNCTION: SHH360 0x824e7518
 {
 	m_MovementScale = MClamp(m_MovementScale, 0.0f, 10.0f);
 	m_RotationScale = MClamp(m_RotationScale, 0.0f, 10.0f);
@@ -413,35 +418,35 @@ void ICameraControlManager::Debug_CameraCheck(float elapsed) // FUNCTION: SHH 0x
 	if (elapsed <= 0.0f)
 		return;
 
-	unsigned char nInputStream = static_cast<unsigned char>(IStandard->base.pIF->pDynamicParams->inputstream);
+	TInputStreamId nInputStream = static_cast<TInputStreamId>(IStandard->base.pIF->pDynamicParams->inputstream);
 	TGameInfoManager* pGameInfoManager = TGameInfoManager::GetSingleton();
 	TCommandManager* pCommandManager = static_cast<TCommandManager*>(TCommandManager::GetSingleton());
 
-	if (pGameInfoManager->m_DEBUG_CameraCommand_MoveUp != COMMAND_COUNT && pCommandManager->GetCommandState(nInputStream, pGameInfoManager->m_DEBUG_CameraCommand_MoveUp, false, 0).m_Info.m_on &&
-		pGameInfoManager->m_DEBUG_CameraCommand_MoveDown != COMMAND_COUNT && pCommandManager->GetCommandState(nInputStream, pGameInfoManager->m_DEBUG_CameraCommand_MoveDown, false, 0).m_Info.m_on &&
-		pGameInfoManager->m_DEBUG_CameraCommand_SpeedUp != COMMAND_COUNT && pCommandManager->GetCommandState(nInputStream, pGameInfoManager->m_DEBUG_CameraCommand_SpeedUp, false, 0).m_Info.m_on &&
-		pGameInfoManager->m_DEBUG_CameraCommand_SpeedDown != COMMAND_COUNT && pCommandManager->GetCommandState(nInputStream, pGameInfoManager->m_DEBUG_CameraCommand_SpeedDown, false, 0).m_Info.m_on)
+	if (pGameInfoManager->m_DEBUG_CameraCommand_MoveUp != INVALID_CAMERA_COMMAND && pCommandManager->GetCommandState(nInputStream, TCommandId(pGameInfoManager->m_DEBUG_CameraCommand_MoveUp), false, 0).m_Info.m_on &&
+		pGameInfoManager->m_DEBUG_CameraCommand_MoveDown != INVALID_CAMERA_COMMAND && pCommandManager->GetCommandState(nInputStream, TCommandId(pGameInfoManager->m_DEBUG_CameraCommand_MoveDown), false, 0).m_Info.m_on &&
+		pGameInfoManager->m_DEBUG_CameraCommand_SpeedUp != INVALID_CAMERA_COMMAND && pCommandManager->GetCommandState(nInputStream, TCommandId(pGameInfoManager->m_DEBUG_CameraCommand_SpeedUp), false, 0).m_Info.m_on &&
+		pGameInfoManager->m_DEBUG_CameraCommand_SpeedDown != INVALID_CAMERA_COMMAND && pCommandManager->GetCommandState(nInputStream, TCommandId(pGameInfoManager->m_DEBUG_CameraCommand_SpeedDown), false, 0).m_Info.m_on)
 	{
 		ICharacter* pPlayer = rtti_cast<ICharacter>(TGO::GetPlayer());
-		if (pPlayer && !static_cast<TCommandManager*>(TCommandManager::GetSingleton())->IsInputStreamLocked(pPlayer->inputId))
+		if (pPlayer && !static_cast<TCommandManager*>(TCommandManager::GetSingleton())->IsInputStreamLocked(TInputStreamId(pPlayer->inputId)))
 		{
 			m_InputStreamWasLocked = true;
-			static_cast<TCommandManager*>(TCommandManager::GetSingleton())->LockInputStream(pPlayer->inputId, true, true);
+			static_cast<TCommandManager*>(TCommandManager::GetSingleton())->LockInputStream(TInputStreamId(pPlayer->inputId), true, true);
 		}
 		m_LockDebugCameraChange = true;
 
-		if (pGameInfoManager->m_DEBUG_CameraCommand_LightToggle != COMMAND_COUNT && pCommandManager->GetCommandState(nInputStream, pGameInfoManager->m_DEBUG_CameraCommand_LightToggle, false, 0).m_Info.m_FirstOn)
+		if (pGameInfoManager->m_DEBUG_CameraCommand_LightToggle != INVALID_CAMERA_COMMAND && pCommandManager->GetCommandState(nInputStream, TCommandId(pGameInfoManager->m_DEBUG_CameraCommand_LightToggle), false, 0).m_Info.m_FirstOn)
 		{
 			Debug_SetCameraLocked(!Debug_IsCameraLocked());
 		}
-		else if (pGameInfoManager->m_DEBUG_CameraCommand_ShowCollision != COMMAND_COUNT && pCommandManager->GetCommandState(nInputStream, pGameInfoManager->m_DEBUG_CameraCommand_ShowCollision, false, 0).m_Info.m_FirstOn)
+		else if (pGameInfoManager->m_DEBUG_CameraCommand_ShowCollision != INVALID_CAMERA_COMMAND && pCommandManager->GetCommandState(nInputStream, TCommandId(pGameInfoManager->m_DEBUG_CameraCommand_ShowCollision), false, 0).m_Info.m_FirstOn)
 		{
 			if (m_CameraMode == 1)
 				Debug_SetCameraMode(0);
 			else
 				Debug_SetCameraMode(1);
 		}
-		else if (pGameInfoManager->m_DEBUG_CameraCommand_WiredOrShaded != COMMAND_COUNT && pCommandManager->GetCommandState(nInputStream, pGameInfoManager->m_DEBUG_CameraCommand_WiredOrShaded, false, 0).m_Info.m_FirstOn)
+		else if (pGameInfoManager->m_DEBUG_CameraCommand_WiredOrShaded != INVALID_CAMERA_COMMAND && pCommandManager->GetCommandState(nInputStream, TCommandId(pGameInfoManager->m_DEBUG_CameraCommand_WiredOrShaded), false, 0).m_Info.m_FirstOn)
 		{
 			if (m_CameraMode == 2)
 				Debug_SetCameraMode(0);
@@ -449,25 +454,20 @@ void ICameraControlManager::Debug_CameraCheck(float elapsed) // FUNCTION: SHH 0x
 				Debug_SetCameraMode(2);
 		}
 	}
-	else if (!((pGameInfoManager->m_DEBUG_CameraCommand_MoveUp != COMMAND_COUNT && pCommandManager->GetCommandState(nInputStream, pGameInfoManager->m_DEBUG_CameraCommand_MoveUp, false, 0).m_Info.m_on) ||
-		(pGameInfoManager->m_DEBUG_CameraCommand_MoveDown != COMMAND_COUNT && pCommandManager->GetCommandState(nInputStream, pGameInfoManager->m_DEBUG_CameraCommand_MoveDown, false, 0).m_Info.m_on) ||
-		(pGameInfoManager->m_DEBUG_CameraCommand_SpeedUp != COMMAND_COUNT && pCommandManager->GetCommandState(nInputStream, pGameInfoManager->m_DEBUG_CameraCommand_SpeedUp, false, 0).m_Info.m_on) ||
-		(pGameInfoManager->m_DEBUG_CameraCommand_SpeedDown != COMMAND_COUNT && pCommandManager->GetCommandState(nInputStream, pGameInfoManager->m_DEBUG_CameraCommand_SpeedDown, false, 0).m_Info.m_on)))
+	else if (!((pGameInfoManager->m_DEBUG_CameraCommand_MoveUp != INVALID_CAMERA_COMMAND && pCommandManager->GetCommandState(nInputStream, TCommandId(pGameInfoManager->m_DEBUG_CameraCommand_MoveUp), false, 0).m_Info.m_on) ||
+		(pGameInfoManager->m_DEBUG_CameraCommand_MoveDown != INVALID_CAMERA_COMMAND && pCommandManager->GetCommandState(nInputStream, TCommandId(pGameInfoManager->m_DEBUG_CameraCommand_MoveDown), false, 0).m_Info.m_on) ||
+		(pGameInfoManager->m_DEBUG_CameraCommand_SpeedUp != INVALID_CAMERA_COMMAND && pCommandManager->GetCommandState(nInputStream, TCommandId(pGameInfoManager->m_DEBUG_CameraCommand_SpeedUp), false, 0).m_Info.m_on) ||
+		(pGameInfoManager->m_DEBUG_CameraCommand_SpeedDown != INVALID_CAMERA_COMMAND && pCommandManager->GetCommandState(nInputStream, TCommandId(pGameInfoManager->m_DEBUG_CameraCommand_SpeedDown), false, 0).m_Info.m_on)))
 	{
 		m_LockDebugCameraChange = false;
 		ICharacter* pPlayer = rtti_cast<ICharacter>(TGO::GetPlayer());
 		if (pPlayer && m_CameraMode == 0 && m_InputStreamWasLocked)
 		{
 			m_InputStreamWasLocked = false;
-			static_cast<TCommandManager*>(TCommandManager::GetSingleton())->LockInputStream(pPlayer->inputId, false, false);
+			static_cast<TCommandManager*>(TCommandManager::GetSingleton())->LockInputStream(TInputStreamId(pPlayer->inputId), false, false);
 		}
 	}
 }
-
-
-
-
-
 
 
 
@@ -777,7 +777,7 @@ bool ICameraControlManager::Debug_ObjectCameraUpdate_UpdateFocus() // FUNCTION: 
 
 
 
-void ICameraControlManager::Debug_CameraUpdate(float elapsed, TMatrix4& CameraMatrix) // FUNCTION: SHH 0x104910c0 // STUB: SHH360 0x824e8268
+void ICameraControlManager::Debug_CameraUpdate(float elapsed, TMatrix4& CameraMatrix) // FUNCTION: SHH 0x104910c0 // FUNCTION: SHH360 0x824e8268
 {
 	if (elapsed <= 0.0f)
 		return;
@@ -809,19 +809,19 @@ void ICameraControlManager::Debug_CameraUpdate(float elapsed, TMatrix4& CameraMa
 	TVector move(0.0f, 0.0f, 0.0f);
 	TVector2 rot(0.0f, 0.0f);
 
-	unsigned char nInputStream = static_cast<unsigned char>(IStandard->base.pIF->pDynamicParams->inputstream);
+	TInputStreamId nInputStream = static_cast<TInputStreamId>(IStandard->base.pIF->pDynamicParams->inputstream);
 	TGameInfoManager* pGameInfoManager = TGameInfoManager::GetSingleton();
 	TCommandManager* pCommandManager = static_cast<TCommandManager*>(TCommandManager::GetSingleton());
 
-	if (pGameInfoManager->m_DEBUG_CameraCommand_Forward != COMMAND_COUNT &&
-		pGameInfoManager->m_DEBUG_CameraCommand_Back != COMMAND_COUNT &&
-		pGameInfoManager->m_DEBUG_CameraCommand_Left != COMMAND_COUNT &&
-		pGameInfoManager->m_DEBUG_CameraCommand_Right != COMMAND_COUNT)
+	if (pGameInfoManager->m_DEBUG_CameraCommand_Forward != INVALID_CAMERA_COMMAND &&
+		pGameInfoManager->m_DEBUG_CameraCommand_Back != INVALID_CAMERA_COMMAND &&
+		pGameInfoManager->m_DEBUG_CameraCommand_Left != INVALID_CAMERA_COMMAND &&
+		pGameInfoManager->m_DEBUG_CameraCommand_Right != INVALID_CAMERA_COMMAND)
 	{
-		const TCommandState& ComForward = pCommandManager->GetCommandState(nInputStream, pGameInfoManager->m_DEBUG_CameraCommand_Forward, false, 0);
-		const TCommandState& ComBack = pCommandManager->GetCommandState(nInputStream, pGameInfoManager->m_DEBUG_CameraCommand_Back, false, 0);
-		const TCommandState& ComLeft = pCommandManager->GetCommandState(nInputStream, pGameInfoManager->m_DEBUG_CameraCommand_Left, false, 0);
-		const TCommandState& ComRight = pCommandManager->GetCommandState(nInputStream, pGameInfoManager->m_DEBUG_CameraCommand_Right, false, 0);
+		const TCommandState& ComForward = pCommandManager->GetCommandState(nInputStream, TCommandId(pGameInfoManager->m_DEBUG_CameraCommand_Forward), false, 0);
+		const TCommandState& ComBack = pCommandManager->GetCommandState(nInputStream, TCommandId(pGameInfoManager->m_DEBUG_CameraCommand_Back), false, 0);
+		const TCommandState& ComLeft = pCommandManager->GetCommandState(nInputStream, TCommandId(pGameInfoManager->m_DEBUG_CameraCommand_Left), false, 0);
+		const TCommandState& ComRight = pCommandManager->GetCommandState(nInputStream, TCommandId(pGameInfoManager->m_DEBUG_CameraCommand_Right), false, 0);
 
 		if (MAbs(ComForward.m_Info.m_value) > 0.1f)
 			move.z = (ComForward.m_Info.m_value > 0.0f ? 1.0f : -1.0f) * (ComForward.m_Info.m_value * ComForward.m_Info.m_value);
@@ -838,11 +838,11 @@ void ICameraControlManager::Debug_CameraUpdate(float elapsed, TMatrix4& CameraMa
 		Warning(WARNING_Scripting, TString("Commands in engine\\gameinfo\\GameInfo.xml are missing. Commands: CameraCommand_Forward, CameraCommand_Back, CameraCommand_Left, CameraCommand_Right."));
 	}
 
-	if (pGameInfoManager->m_DEBUG_CameraCommand_CameraX != COMMAND_COUNT &&
-		pGameInfoManager->m_DEBUG_CameraCommand_CameraY != COMMAND_COUNT)
+	if (pGameInfoManager->m_DEBUG_CameraCommand_CameraX != INVALID_CAMERA_COMMAND &&
+		pGameInfoManager->m_DEBUG_CameraCommand_CameraY != INVALID_CAMERA_COMMAND)
 	{
-		const TCommandState& ComCameraX = pCommandManager->GetCommandState(nInputStream, pGameInfoManager->m_DEBUG_CameraCommand_CameraX, false, 0);
-		const TCommandState& ComCameraY = pCommandManager->GetCommandState(nInputStream, pGameInfoManager->m_DEBUG_CameraCommand_CameraY, false, 0);
+		const TCommandState& ComCameraX = pCommandManager->GetCommandState(nInputStream, TCommandId(pGameInfoManager->m_DEBUG_CameraCommand_CameraX), false, 0);
+		const TCommandState& ComCameraY = pCommandManager->GetCommandState(nInputStream, TCommandId(pGameInfoManager->m_DEBUG_CameraCommand_CameraY), false, 0);
 
 		if (MAbs(ComCameraX.m_Info.m_value) > 0.1f)
 			rot.x = -((ComCameraX.m_Info.m_value > 0.0f ? 1.0f : -1.0f) * (ComCameraX.m_Info.m_value * ComCameraX.m_Info.m_value));
@@ -855,11 +855,11 @@ void ICameraControlManager::Debug_CameraUpdate(float elapsed, TMatrix4& CameraMa
 		Warning(WARNING_Scripting, TString("Commands in engine\\gameinfo\\GameInfo.xml are missing. Commands: CameraCommand_CameraX, CameraCommand_CameraY."));
 	}
 
-	if (pGameInfoManager->m_DEBUG_CameraCommand_MoveUp != COMMAND_COUNT &&
-		pGameInfoManager->m_DEBUG_CameraCommand_MoveDown != COMMAND_COUNT)
+	if (pGameInfoManager->m_DEBUG_CameraCommand_MoveUp != INVALID_CAMERA_COMMAND &&
+		pGameInfoManager->m_DEBUG_CameraCommand_MoveDown != INVALID_CAMERA_COMMAND)
 	{
-		const TCommandState& ComMoveUp = pCommandManager->GetCommandState(nInputStream, pGameInfoManager->m_DEBUG_CameraCommand_MoveUp, false, 0);
-		const TCommandState& ComMoveDown = pCommandManager->GetCommandState(nInputStream, pGameInfoManager->m_DEBUG_CameraCommand_MoveDown, false, 0);
+		const TCommandState& ComMoveUp = pCommandManager->GetCommandState(nInputStream, TCommandId(pGameInfoManager->m_DEBUG_CameraCommand_MoveUp), false, 0);
+		const TCommandState& ComMoveDown = pCommandManager->GetCommandState(nInputStream, TCommandId(pGameInfoManager->m_DEBUG_CameraCommand_MoveDown), false, 0);
 
 		if (MAbs(ComMoveUp.m_Info.m_value) > 0.1f)
 			move.y = (ComMoveUp.m_Info.m_value > 0.0f ? 1.0f : -1.0f) * (ComMoveUp.m_Info.m_value * ComMoveUp.m_Info.m_value);
@@ -871,12 +871,12 @@ void ICameraControlManager::Debug_CameraUpdate(float elapsed, TMatrix4& CameraMa
 		Warning(WARNING_Scripting, TString("Commands in engine\\gameinfo\\GameInfo.xml are missing. Commands: CameraCommand_MoveUp, CameraCommand_MoveDown."));
 	}
 
-	if (pGameInfoManager->m_DEBUG_CameraCommand_SpeedUp != COMMAND_COUNT &&
-		pCommandManager->GetCommandState(nInputStream, pGameInfoManager->m_DEBUG_CameraCommand_SpeedUp, false, 0).m_Info.m_on)
+	if (pGameInfoManager->m_DEBUG_CameraCommand_SpeedUp != INVALID_CAMERA_COMMAND &&
+		pCommandManager->GetCommandState(nInputStream, TCommandId(pGameInfoManager->m_DEBUG_CameraCommand_SpeedUp), false, 0).m_Info.m_on)
 		m_MovementScale = 10.0f;
 
-	if (pGameInfoManager->m_DEBUG_CameraCommand_SpeedDown != COMMAND_COUNT &&
-		pCommandManager->GetCommandState(nInputStream, pGameInfoManager->m_DEBUG_CameraCommand_SpeedDown, false, 0).m_Info.m_on)
+	if (pGameInfoManager->m_DEBUG_CameraCommand_SpeedDown != INVALID_CAMERA_COMMAND &&
+		pCommandManager->GetCommandState(nInputStream, TCommandId(pGameInfoManager->m_DEBUG_CameraCommand_SpeedDown), false, 0).m_Info.m_on)
 	{
 		m_RotationScale = 0.1f;
 		m_MovementScale = 0.1f;

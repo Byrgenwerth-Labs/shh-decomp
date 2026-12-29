@@ -83,7 +83,8 @@ void ChunkSystem::TPhysicsBody::UpdateSimulation(float elapsed) // FUNCTION: SHH
 		m_state = STATE_AtRest;
 }
 
-void ChunkSystem::TPhysicsBody::SetupExternalPhysics(ChunkSystem::TCachedChunkMesh* chunkMesh) // FUNCTION: SHH 0x1050d580 // MATCH-PENDING: R17, the code-free `if (0) {}` stands where X360 _d lines 103-109 have no code; without it the registers after CreateRigidBodyFromData rotate one step off // STUB: SHH360 0x8252b7b8
+// FUNCTION: SHH 0x1050d580 // MATCH-PENDING: R17, the code-free `if (0) {}` stands where X360 _d lines 103-109 have no code; without it the registers after CreateRigidBodyFromData rotate one step off
+void ChunkSystem::TPhysicsBody::SetupExternalPhysics(ChunkSystem::TCachedChunkMesh* chunkMesh) // FUNCTION: SHH360 0x8252b7b8
 {
 	if (m_collisionRep)
 		return;
@@ -91,7 +92,11 @@ void ChunkSystem::TPhysicsBody::SetupExternalPhysics(ChunkSystem::TCachedChunkMe
 	physics::TRigidBodyProps props(PHYSICS_CLASS_DEBRIS);
 
 	props.m_data.m_angularDamping = 0.2f;
+#ifdef _XBOX
+	props.m_data.m_linearDamping = (1.0f - m_commonProps->m_gravityScale) * 9.8f;
+#else
 	props.m_data.m_linearDamping = (1.0 - m_commonProps->m_gravityScale) * 9.8f;
+#endif
 
 	TMatrix4 world = MMatrixFromQuat(m_orientation);
 	world.rl = m_position;
@@ -107,7 +112,9 @@ void ChunkSystem::TPhysicsBody::SetupExternalPhysics(ChunkSystem::TCachedChunkMe
 			m_collisionRep = pMgr->GetPhysics()->CreateRigidBodyFromData(pMesh->GetName(), props, chunkMesh->GetMesh()->m_pCollisionFileData.GetPtr());
 		}
 	}
+#ifndef _XBOX
 	if (0) {}
+#endif
 	if (!m_collisionRep)
 	{
 		props.m_data.m_mass = m_props.m_mass;

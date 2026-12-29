@@ -28,7 +28,7 @@ struct TXMLEffectsGroup;
 #endif
 #include "../GameInfoManager.h"
 #include "CommandManager.h"
-#include "StdTimer.h"
+#include "../GCoreTimers.h"
 #include <limits.h>
 #include "ICameraControl.h"
 #include "../../../Slayer/Engine/eGraphics/Scene/RndCamera.hpp"
@@ -148,10 +148,10 @@ void ILevelProperties::SerializeProperties(TArchive& aArchive) // FUNCTION: SHH 
 	}
 	IInstance::SerializeProperties(aArchive);
 }
-bool ILevelProperties::Init() // FUNCTION: SHH 0x1035ca60 // STUB: SHH360 0x824187e0
+bool ILevelProperties::Init() // FUNCTION: SHH 0x1035ca60 // FUNCTION: SHH360 0x824187e0
 {
 	Mem_PushCategory("Global reaction tables", MEMORYGROUP_PROGRAMMING);
-	TTimerManager::PushTimer(__FILE__, __LINE__, "LoadLevelReactionTables");
+	GCORE_PUSH_TIMER("LoadLevelReactionTables");
 
 	m_pReactionTable = TReactionTable::Cache("r_environment", 2);
 	m_pProjectileTable = TReactionTable::Cache("R_Projectile", 0);
@@ -164,7 +164,7 @@ bool ILevelProperties::Init() // FUNCTION: SHH 0x1035ca60 // STUB: SHH360 0x8241
 		m_pProjectileTable->InitAfterLoad();
 	if (m_pReactionTable)
 		m_pReactionTable->InitAfterLoad();
-	TTimerManager::PopTimer(__FILE__, __LINE__);
+	GCORE_POP_TIMER();
 	Mem_PopCategory("Global reaction tables");
 
 	TGO::RecomputeSceneAmbient();

@@ -72,12 +72,12 @@ void ITip::Prop_Serialize() // FUNCTION: SHH 0x10d6b0d0 // FUNCTION: SHH360 0x82
 	GetClassScriptDef()->Prop_AddDrp("Cancel Command", reinterpret_cast<unsigned int&>(m_cancelCommand), 0, TIP_COMMANDS, sizeof(TIP_COMMANDS) / sizeof(TIP_COMMANDS[0]) - 1)->SetHelpText("The command that can dismiss the ITip");
 }
 
-bool ITip::Init() // FUNCTION: SHH 0x10d6b200 // STUB: SHH360 0x82aa9ff8
+bool ITip::Init() // FUNCTION: SHH 0x10d6b200 // FUNCTION: SHH360 0x82aa9ff8
 {
 	if (!Parent::Init())
 		return false;
 
-	if (!static_cast<TCommandManager*>(TCommandManager::GetSingleton())->StringToCommand(reinterpret_cast<unsigned char*>(&m_cancelCommand), TIP_COMMANDS[m_cancelCommand]))
+	if (!static_cast<TCommandManager*>(TCommandManager::GetSingleton())->StringToCommand(reinterpret_cast<TCommandId*>(&m_cancelCommand), TIP_COMMANDS[m_cancelCommand]))
 		m_cancelCommand = -1;
 
 	return true;
@@ -271,7 +271,7 @@ void _UI::TUITipScreenItem::Render() // FUNCTION: SHH 0x10d6bdc0 // FUNCTION: SH
 }
 
 
-void _UI::TUITipScreenItem::RenderTipIcons() // FUNCTION: SHH 0x10d6be10 // STUB: SHH360 0x82aab300
+void _UI::TUITipScreenItem::RenderTipIcons() // FUNCTION: SHH 0x10d6be10 // FUNCTION: SHH360 0x82aab300
 {
 	unsigned int renderFlags = 12;
 	TVector basePos;
@@ -285,15 +285,37 @@ void _UI::TUITipScreenItem::RenderTipIcons() // FUNCTION: SHH 0x10d6be10 // STUB
 		case 0:
 			break;
 		case 2:
+#ifdef _XBOX
+			pos.x -= (float)GetLineWidth(m_dImbeddedIcons[i]->lineNumber) / 2.0f;
+#else
 			pos.x -= (float)GetLineWidth(m_dImbeddedIcons[i]->lineNumber) / 2.0;
+#endif
 			break;
 		case 1:
 			pos.x -= GetLineWidth(m_dImbeddedIcons[i]->lineNumber);
 			break;
 		case 3:
+#ifdef _XBOX
+			pos.x -= (float)GetWidth() / 2.0f;
+#else
 			pos.x -= (float)GetWidth() / 2.0;
+#endif
 			break;
 		}
+#ifdef _XBOX
+		switch (GetVerticalJustification())
+		{
+		case 0:
+			pos.y += GetLineSpacing() * (GetHeightScale() * m_dImbeddedIcons[i]->lineNumber);
+			break;
+		case 2:
+			pos.y -= GetLineSpacing() * (GetHeightScale() * (GetNumberLines() / 2.0f - m_dImbeddedIcons[i]->lineNumber));
+			break;
+		case 1:
+			pos.y -= GetLineSpacing() * (GetHeightScale() * (GetNumberLines() - m_dImbeddedIcons[i]->lineNumber));
+			break;
+		}
+#else
 		switch (GetVerticalJustification())
 		{
 		case 0:
@@ -306,6 +328,7 @@ void _UI::TUITipScreenItem::RenderTipIcons() // FUNCTION: SHH 0x10d6be10 // STUB
 			pos.y -= (GetLineSpacing() * GetHeightScale()) * (GetNumberLines() - m_dImbeddedIcons[i]->lineNumber);
 			break;
 		}
+#endif
 		pos += basePos;
 		TUISimpleRenderParameters params;
 		params.Create(tex, renderFlags, 1, pos, (float)tex->CreationWidth(), (float)tex->CreationHeight(), GetRenderAlpha(), RenderPost3D());

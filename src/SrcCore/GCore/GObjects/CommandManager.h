@@ -384,6 +384,8 @@ public:
 	const TCommandState& GetCommandState(INPUT_STREAM stream, COMMAND command, bool fBuffered, unsigned int ulBackTicks);
 	const TCommandState& GetCommandStateDirect(INPUT_STREAM stream, COMMAND command, bool fBuffered, unsigned int ulBackTicks);
 	void FlushStream(INPUT_STREAM stream, bool fBlock);
+	bool IsInputStreamLocked(INPUT_STREAM stream);
+	bool GetActive(INPUT_STREAM stream);
 	void LockInputStream(INPUT_STREAM stream, bool fLock, bool fBlock);
 	void IgnoreCommandUntilRelease(INPUT_STREAM stream, COMMAND command, bool ignore);
 	void SetRumbleDirect(INPUT_STREAM stream, float motor1, float motor2);

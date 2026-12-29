@@ -80,7 +80,7 @@ void IInvestigationPuzzle_WireSwap::PuzzleStateMachineMessage(TPuzzleStateMachin
 
 
 
-void IInvestigationPuzzle_WireSwap::InitInLevel() // FUNCTION: SHH 0x10e8c380 // STUB: SHH360 0x82b78830
+void IInvestigationPuzzle_WireSwap::InitInLevel() // FUNCTION: SHH 0x10e8c380 // FUNCTION: SHH360 0x82b78830
 {
 	IInvestigationPuzzleController::InitInLevel();
 
@@ -2301,7 +2301,7 @@ int TXMLWireSwapPuzzleControllerData::GetSolutionCount() // FUNCTION: SHH 0x10e9
 	return count;
 }
 
-void TXMLWireSwapPuzzleControllerData::FlipFlopActiveFocusPoints() // FUNCTION: SHH 0x10e92b80 // STUB: SHH360 0x82b6fe08
+void TXMLWireSwapPuzzleControllerData::FlipFlopActiveFocusPoints() // FUNCTION: SHH 0x10e92b80 // FUNCTION: SHH360 0x82b6fe08
 {
 	for (int i = GetFocusPointGrid().GetFocusPointRefs().Length() - 1; i >= 0; --i)
 	{

@@ -44,7 +44,7 @@ bool ICinematicsManager::Init() // FUNCTION: SHH 0x10758ae0 // FUNCTION: SHH360 
 
 
 
-bool ICinematicsManager::DoesUserWantToSkip() // FUNCTION: SHH 0x10758b00 // STUB: SHH360 0x826c3f98
+bool ICinematicsManager::DoesUserWantToSkip() // FUNCTION: SHH 0x10758b00 // FUNCTION: SHH360 0x826c3f98
 {
 	if (IsSkipCommandOn() && !m_bSkipCommandOnLastTick)
 	{
@@ -53,16 +53,16 @@ bool ICinematicsManager::DoesUserWantToSkip() // FUNCTION: SHH 0x10758b00 // STU
 		{
 			TCommandState* pCommandState = NULL;
 			enum { COMMAND_KICK = 5, COMMAND_GAME_START = 22, COMMAND_UI_START = 48 };
-			static_cast<TCommandManager*>(TCommandManager::GetSingleton())->FlushStream(static_cast<unsigned char>(pPlayer->inputId), true);
-			static_cast<TCommandManager*>(TCommandManager::GetSingleton())->IgnoreCommandUntilRelease(static_cast<unsigned char>(pPlayer->inputId), GetSkipCommand(), true);
+			static_cast<TCommandManager*>(TCommandManager::GetSingleton())->FlushStream(static_cast<TInputStreamId>(pPlayer->inputId), true);
+			static_cast<TCommandManager*>(TCommandManager::GetSingleton())->IgnoreCommandUntilRelease(static_cast<TInputStreamId>(pPlayer->inputId), GetSkipCommand(), true);
 
 
 
 
 
-			static_cast<TCommandManager*>(TCommandManager::GetSingleton())->IgnoreCommandUntilRelease(static_cast<unsigned char>(pPlayer->inputId), COMMAND_GAME_START, true);
-			static_cast<TCommandManager*>(TCommandManager::GetSingleton())->IgnoreCommandUntilRelease(static_cast<unsigned char>(pPlayer->inputId), COMMAND_KICK, true);
-			static_cast<TCommandManager*>(TCommandManager::GetSingleton())->IgnoreCommandUntilRelease(static_cast<unsigned char>(pPlayer->inputId), COMMAND_UI_START, true);
+			static_cast<TCommandManager*>(TCommandManager::GetSingleton())->IgnoreCommandUntilRelease(static_cast<TInputStreamId>(pPlayer->inputId), TCommandId(COMMAND_GAME_START), true);
+			static_cast<TCommandManager*>(TCommandManager::GetSingleton())->IgnoreCommandUntilRelease(static_cast<TInputStreamId>(pPlayer->inputId), TCommandId(COMMAND_KICK), true);
+			static_cast<TCommandManager*>(TCommandManager::GetSingleton())->IgnoreCommandUntilRelease(static_cast<TInputStreamId>(pPlayer->inputId), TCommandId(COMMAND_UI_START), true);
 		}
 
 		return true;
@@ -70,12 +70,12 @@ bool ICinematicsManager::DoesUserWantToSkip() // FUNCTION: SHH 0x10758b00 // STU
 
 	return false;
 }
-bool ICinematicsManager::IsSkipCommandOn() // FUNCTION: SHH 0x10758bf0 // STUB: SHH360 0x826c4088
+bool ICinematicsManager::IsSkipCommandOn() // FUNCTION: SHH 0x10758bf0 // FUNCTION: SHH360 0x826c4088
 {
+#ifndef _XBOX
 	if (m_fader.IsFading() || m_fader.IsFadedOut())
 		return false;
-
-
+#endif
 
 
 
@@ -85,7 +85,7 @@ bool ICinematicsManager::IsSkipCommandOn() // FUNCTION: SHH 0x10758bf0 // STUB: 
 	ICharacter* pPlayer = static_cast<ICharacter*>(TGO::GetPlayer());
 	if (pPlayer && pPlayer->inputId != -1)
 	{
-		const TCommandState& CommandState = static_cast<TCommandManager*>(TCommandManager::GetSingleton())->GetCommandState(static_cast<unsigned char>(pPlayer->inputId), GetSkipCommand(), false, 0);
+		const TCommandState& CommandState = static_cast<TCommandManager*>(TCommandManager::GetSingleton())->GetCommandState(static_cast<TInputStreamId>(pPlayer->inputId), GetSkipCommand(), false, 0);
 
 		if (CommandState.m_Info.m_on)
 		{
@@ -96,9 +96,9 @@ bool ICinematicsManager::IsSkipCommandOn() // FUNCTION: SHH 0x10758bf0 // STUB: 
 	{
 		for (int i = 0; i < INPUT_STREAM_COUNT; i++)
 		{
-			if (static_cast<TCommandManager*>(TCommandManager::GetSingleton())->GetActive(static_cast<unsigned char>(i)))
+			if (static_cast<TCommandManager*>(TCommandManager::GetSingleton())->GetActive(static_cast<TInputStreamId>(i)))
 			{
-				const TCommandState& CommandState = static_cast<TCommandManager*>(TCommandManager::GetSingleton())->GetCommandState(static_cast<unsigned char>(i), GetSkipCommand(), false, 0);
+				const TCommandState& CommandState = static_cast<TCommandManager*>(TCommandManager::GetSingleton())->GetCommandState(static_cast<TInputStreamId>(i), GetSkipCommand(), false, 0);
 				if (CommandState.m_Info.m_on)
 					return true;
 			}
@@ -119,11 +119,16 @@ unsigned char ICinematicsManager::GetSkipCommand() // FUNCTION: SHH 0x10758d60
 	return SKIP_CUTSCENE;
 }
 #endif
-void ICinematicsManager::Tick(const TGTickParams& params) // FUNCTION: SHH 0x10758d70 // STUB: SHH360 0x826c6c08
+void ICinematicsManager::Tick(const TGTickParams& params) // FUNCTION: SHH 0x10758d70 // FUNCTION: SHH360 0x826c6c08
 {
 	for (int ii = 0; ii < m_dEvent.Length(); ii++)
 	{
+#ifdef _XBOX
+		TCineEventInfo& event = m_dEvent.At(ii);
+		event.fTimeSince = params.elapsed + event.fTimeSince;
+#else
 		m_dEvent.At(ii).fTimeSince += params.elapsed;
+#endif
 
 		if (m_dEvent[ii].fTimeSince > 20.0f)
 		{
@@ -242,11 +247,6 @@ void ICinematicsManager::Tick(const TGTickParams& params) // FUNCTION: SHH 0x107
 	m_fader.Tick(TGO::Time_GetTrueElapsed());
 	m_bSkipCommandOnLastTick = IsSkipCommandOn();
 }
-
-
-
-
-
 
 
 

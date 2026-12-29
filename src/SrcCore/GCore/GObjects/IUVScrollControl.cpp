@@ -383,7 +383,7 @@ void IUVScrollControl::EndScroll() // FUNCTION: SHH 0x102b9a50 // The revised lo
 
 
 
-void IUVScrollControl::ProcessEvents(TCineList& List, TMatrix3& Matrix, void (*ProcessEventFunction)(float, TCine_Event*, TCine_Event*, TMatrix3&)) // FUNCTION: SHH 0x102b9ac0 // STUB: SHH360 0x823979b8
+void IUVScrollControl::ProcessEvents(TCineList& List, TMatrix3& Matrix, void (*ProcessEventFunction)(float, TCine_Event*, TCine_Event*, TMatrix3&)) // FUNCTION: SHH 0x102b9ac0 // FUNCTION: SHH360 0x823979b8
 {
 	TCineList::TEventIterator i = List.Begin();
 	TCineList::TEventIterator iEnd;
@@ -399,16 +399,21 @@ void IUVScrollControl::ProcessEvents(TCineList& List, TMatrix3& Matrix, void (*P
 		TCine_Interp* pEvent = rtti_cast<TCine_Interp>(*i);
 		if (!pEvent)
 			continue;
-
-
-
-
+#ifdef _XBOX
+		if (m_Timer <= pEvent->GetBeginTime() && m_Timer > pLastEvent->GetBeginTime())
+#else
 		if (pEvent->GetBeginTime() >= m_Timer && m_Timer > pLastEvent->GetBeginTime())
+#endif
 		{
 
 			float fScale = (m_Timer - pLastEvent->GetBeginTime()) / (pEvent->GetBeginTime() - pLastEvent->GetBeginTime());
+#ifdef _XBOX
+			float SmoothScale = (sinf((fScale * 180.0f - 90.0f) * DEGREES_TO_RADIANS) + 1.0f) * 0.5f;
+			float Blend = fScale < 0.5f ? pLastEvent->m_fTimeInterp : pEvent->m_fTimeInterp;
+#else
 			float SmoothScale = (sinf((fScale * 180.0 - 90.0) * DEGREES_TO_RADIANS) + 1.0) * 0.5;
 			float Blend = fScale < 0.5 ? pLastEvent->m_fTimeInterp : pEvent->m_fTimeInterp;
+#endif
 
 			float Scale = SmoothScale * Blend + fScale * (1.0f - Blend);
 
@@ -420,11 +425,6 @@ void IUVScrollControl::ProcessEvents(TCineList& List, TMatrix3& Matrix, void (*P
 		pLastEvent = pEvent;
 	}
 }
-
-
-
-
-
 void IUVScrollControl::ProcessPositionEvent(float Scale, TCine_Event* pPrevEvent, TCine_Event* pEvent, TMatrix3& Matrix) // FUNCTION: SHH 0x102b9cf0 // STUB: SHH360 0x82397078
 {
 	ASSERT( ( cineDiffusePosition == pEvent->GetEventType() ) || ( cineSpecularPosition == pEvent->GetEventType() ) || ( cineNormalPosition == pEvent->GetEventType() ) || ( cineAlphaPosition == pEvent->GetEventType() ) );

@@ -1015,7 +1015,7 @@ void IVerminSystem::TVermin::Tick(float elapsed) // FUNCTION: SHH 0x10ec4da0 // 
 
 
 }
-void IVerminSystem::TVermin::GroundReact() // FUNCTION: SHH 0x10ec7a20 // STUB: SHH360 0x82b9b690
+void IVerminSystem::TVermin::GroundReact() // FUNCTION: SHH 0x10ec7a20 // FUNCTION: SHH360 0x82b9b690
 {
 	m_bReact = false;
 	m_bStayInStateUntilReact = false;
@@ -1024,7 +1024,11 @@ void IVerminSystem::TVermin::GroundReact() // FUNCTION: SHH 0x10ec7a20 // STUB: 
 
 	TMatrix4 BoundMatrix = m_pBound->Mtx_GetWorld();
 	TVector offset = BoundMatrix.ry * 0.001f;
+#ifdef _XBOX
+	TPlane groundPlane(BoundMatrix.ry, BoundMatrix.rl + offset);
+#else
 	TPlane groundPlane(BoundMatrix.ry, BoundMatrix.GetTranslation() + offset);
+#endif
 
 	TVector path0;
 	path0 = s_playerMat.rl;
@@ -1059,7 +1063,11 @@ void IVerminSystem::TVermin::GroundReact() // FUNCTION: SHH 0x10ec7a20 // STUB: 
 			m_pBound = pBound;
 			BoundMatrix = m_pBound->Mtx_GetWorld();
 			offset = BoundMatrix.ry * 0.001f;
+#ifdef _XBOX
+			groundPlane.Set(BoundMatrix.ry, BoundMatrix.rl + offset);
+#else
 			groundPlane.Set(BoundMatrix.ry, BoundMatrix.GetTranslation() + offset);
+#endif
 		}
 	}
 	else
@@ -1067,7 +1075,11 @@ void IVerminSystem::TVermin::GroundReact() // FUNCTION: SHH 0x10ec7a20 // STUB: 
 		m_pBound = pBound;
 		BoundMatrix = m_pBound->Mtx_GetWorld();
 		offset = BoundMatrix.ry * 0.001f;
+#ifdef _XBOX
+		groundPlane.Set(BoundMatrix.ry, BoundMatrix.rl + offset);
+#else
 		groundPlane.Set(BoundMatrix.ry, BoundMatrix.GetTranslation() + offset);
+#endif
 	}
 
 	TVector up2;
@@ -1143,18 +1155,6 @@ IVerminSystem::IVerminSystem() // FUNCTION: SHH 0x10ec83c0 // FUNCTION: SHH360 0
 IVerminSystem::~IVerminSystem() // FUNCTION: SHH 0x10ec8480 // FUNCTION: SHH360 0x82b952f0
 {
 }
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 

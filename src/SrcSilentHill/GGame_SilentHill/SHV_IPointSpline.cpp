@@ -1058,7 +1058,7 @@ bool TSplineCR::Init() // FUNCTION: SHH 0x10ead9b0 // FUNCTION: SHH360 0x82b8a72
 	return true;
 }
 
-void TSplineCR::ComputeArcLengths() // FUNCTION: SHH 0x10eae110 // STUB: SHH360 0x82b848d0
+void TSplineCR::ComputeArcLengths() // FUNCTION: SHH 0x10eae110 // FUNCTION: SHH360 0x82b848d0
 {
 	if (m_bArcLengthsCalculated)
 		return;
@@ -1066,7 +1066,11 @@ void TSplineCR::ComputeArcLengths() // FUNCTION: SHH 0x10eae110 // STUB: SHH360 
 	m_bArcLengthsCalculated = true;
 	m_totalLength = 0.0f;
 
+#ifdef _XBOX
+	for (unsigned int i = 0, num = m_dpControlPoints.Length() - 3; i < num; ++i)
+#else
 	for (unsigned int i = 0, num = NumSegments(); i < num; ++i)
+#endif
 	{
 		m_dpControlPoints[i + 1]->SetFirstEighthDistance(SplineCRArcLength(0.0f, 0.125f, m_dpControlPoints[i]->m_position, m_dpControlPoints[i + 1]->m_position, m_dpControlPoints[i + 2]->m_position, m_dpControlPoints[i + 3]->m_position, 0.00001f));
 		m_dpControlPoints[i + 1]->SetSecondEighthDistance(SplineCRArcLength(0.125f, 0.25f, m_dpControlPoints[i]->m_position, m_dpControlPoints[i + 1]->m_position, m_dpControlPoints[i + 2]->m_position, m_dpControlPoints[i + 3]->m_position, 0.00001f));
