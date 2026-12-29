@@ -30,7 +30,7 @@ static bool s_bRegistryEnabled = true; // GLOBAL: SHH 0x11901058
 static bool s_bLightMappedSunlight = true; // GLOBAL: SHH 0x11901059
 static TRndAtlas s_whiteTextureAtlas; // GLOBAL: SHH 0x11e562a0
 static TRndShadowMapCache s_gridProjCache[3]; // GLOBAL: SHH 0x11e56320
-static TRndProjectorRegistry s_projectorRegistry[2]; // GLOBAL: SHH 0x11e56540
+static TRndProjectorRegistry s_projectorRegistry[RND_THREAD_BUFFER_COUNT + 1]; // GLOBAL: SHH 0x11e56540
 static TRectangle s_masterLightViewport; // GLOBAL: SHH 0x11e56c90
 static float s_parallelDepthBias = 1.0f; // GLOBAL: SHH 0x11901070
 static float s_parallelSlopeBias = 4.5f; // GLOBAL: SHH 0x11901074
@@ -350,7 +350,7 @@ static void OutputLightStatistics(TRndLight* pLight, TRndSceneLinkType lightType
 	}
 }
 
-static TRndPersonalizedProjectorGroup* GetPersonalizedProjectorGroup(TRndProjectorLight* pProjector) // FUNCTION: SHH 0x1112d8e0 static GetPersonalizedProjectorGroup
+static TRndPersonalizedProjectorGroup* GetPersonalizedProjectorGroup(TRndProjectorLight* pProjector) // FUNCTION: SHH 0x1112d8e0 static GetPersonalizedProjectorGroup // FUNCTION: SHH360 0x82949170 static ?GetPersonalizedProjectorGroup@@YAPAUTRndPersonalizedProjectorGroup@@PAUTRndProjectorLight@@@Z
 {
 	TRndPersonalizedProjectorGroup* pGroup = s_pPersonalizedProjectorGroups;
 	while (pGroup)
@@ -642,9 +642,9 @@ void TRndShadowMapAgent::EnableProjectorRegistry(bool bIsEnabled) // FUNCTION: S
 }
 
 
-void TRndShadowMapAgent::InvalidateProjectorTextureAtlas(TRndProjectorLight* pProjector) // FUNCTION: SHH 0x11128c50 // STUB: SHH360 0x82949580
+void TRndShadowMapAgent::InvalidateProjectorTextureAtlas(TRndProjectorLight* pProjector) // FUNCTION: SHH 0x11128c50 // FUNCTION: SHH360 0x82949580
 {
-	s_projectorRegistry[0].m_mergeStateFlags = 1;
+	s_projectorRegistry[RndThreadIndex()].m_mergeStateFlags = 1;
 
 
 
@@ -669,20 +669,29 @@ void TRndShadowMapAgent::InvalidateProjectorTextureAtlas(TRndProjectorLight* pPr
 }
 
 
-void TRndShadowMapAgent::RegisterProjector(TRndProjectorLight* pLight, bool bSynchronizeMe, int threadList, bool bJustLink) // FUNCTION: SHH 0x11128c60 // STUB: SHH360 0x829495d0
+void TRndShadowMapAgent::RegisterProjector(TRndProjectorLight* pLight, bool bSynchronizeMe, int threadList, bool bJustLink) // FUNCTION: SHH 0x11128c60 // FUNCTION: SHH360 0x829495d0
 {
 	if (s_bRegistryEnabled)
 	{
 		TCriticalSectionLocker locker(TCriticalSection::StdCriticalSection(STD_CRITSEC_PROJECTORREGISTRY));
 		if (threadList == -1)
 		{
-			threadList = 0;
+			threadList = RndThreadIndex();
 		}
 		TRndProjectorRegisteryLink& regLink = pLight->m_registryLink[threadList];
 		if (!regLink.m_ppThis)
 		{
 			TRndProjectorRegistry& projectorRegistry = s_projectorRegistry[threadList];
 			unsigned int syncFlags = bSynchronizeMe != false;
+#ifdef _XBOX
+			if (!bSynchronizeMe)
+			{
+				if (!pLight->GetCloneRef())
+					pLight->CloneAndSynchronize();
+				syncFlags = 3;
+			}
+#endif
+
 			const unsigned int updateFlags = 1;
 			pLight->m_registryThread = threadList;
 			*projectorRegistry.m_ppRegisteredProjectors = pLight;
@@ -692,15 +701,6 @@ void TRndShadowMapAgent::RegisterProjector(TRndProjectorLight* pLight, bool bSyn
 			projectorRegistry.m_mergeStateFlags = updateFlags;
 		}
 	}
-
-
-
-
-
-
-
-
-
 
 
 
@@ -747,7 +747,7 @@ void TRndShadowMapAgent::UnregisterProjector(TRndProjectorLight* pLight) // FUNC
 }
 
 
-void TRndShadowMapAgent::SynchronizeRegisteredProjectors() // FUNCTION: SHH 0x11128e00 // STUB: SHH360 0x8294b1e0
+void TRndShadowMapAgent::SynchronizeRegisteredProjectors() // FUNCTION: SHH 0x11128e00 // FUNCTION: SHH360 0x8294b1e0
 {
 
 
@@ -760,8 +760,8 @@ void TRndShadowMapAgent::SynchronizeRegisteredProjectors() // FUNCTION: SHH 0x11
 
 	TRndProjectorRegistry& mainThreadRegistry = s_projectorRegistry[0];
 	// R36: The PC build uses the main-thread registry for both input lists.
-	TRndProjectorRegistry& renderThreadRegistry = s_projectorRegistry[0];
-	TRndProjectorRegistry& mergedThreadRegistry = s_projectorRegistry[1];
+	TRndProjectorRegistry& renderThreadRegistry = s_projectorRegistry[RndOutBufferIndex];
+	TRndProjectorRegistry& mergedThreadRegistry = s_projectorRegistry[RND_THREAD_BUFFER_COUNT];
 	unsigned int mergeState = mainThreadRegistry.m_mergeStateFlags | renderThreadRegistry.m_mergeStateFlags;
 	renderThreadRegistry.m_mergeStateFlags = 0;
 	mainThreadRegistry.m_mergeStateFlags = 0;
@@ -772,34 +772,58 @@ void TRndShadowMapAgent::SynchronizeRegisteredProjectors() // FUNCTION: SHH 0x11
 	{
 		mergedThreadRegistry.m_ppRegisteredProjectors = &mergedThreadRegistry.m_pRegisteredProjectors;
 		mergedThreadRegistry.m_numRegisteredProjectors = 0;
+#ifdef _XBOX
+		for (unsigned int threadID = 0; threadID < RND_THREAD_BUFFER_COUNT; ++threadID)
+		{
+			TRndProjectorRegistry& threadRegistry = s_projectorRegistry[threadID];
+			TRndProjectorLight* pProjector = threadRegistry.m_pRegisteredProjectors;
 
 
+			while (pProjector)
+			{
+				TRndProjectorRegisteryLink& regSrcLink = pProjector->m_registryLink[threadID];
+
+				if (regSrcLink.m_synchronizeFlags & 1)
+				{
+					TRndProjectorLight* pDestProjector = pProjector;
+					if (regSrcLink.m_synchronizeFlags & 2)
+					{
+						enum { RndInBufferIndex = 0 };
+
+						ASSERTMSG(threadID == RndInBufferIndex, "Eh?");
+						pDestProjector = static_cast<TRndProjectorLight*>(pProjector->GetCloneRef());
+					}
+					TRndProjectorRegisteryLink& regDestLink = pDestProjector->m_registryLink[RND_THREAD_BUFFER_COUNT];
+					regDestLink.m_ppThis = mergedThreadRegistry.m_ppRegisteredProjectors;
+					regDestLink.m_pNext = 0;
+					*mergedThreadRegistry.m_ppRegisteredProjectors = pDestProjector;
+					mergedThreadRegistry.m_ppRegisteredProjectors = &regDestLink.m_pNext;
+
+					TRndProjectorLight* pClone = static_cast<TRndProjectorLight*>(pProjector->GetCloneRef());
+					if (pClone)
+						pClone->SyncToRenderer(pProjector);
+
+					if (pProjector->m_type == RND_LIGHT_OMNI)
+						mergedThreadRegistry.m_numRegisteredProjectors += OMNI_PROJECTOR_FACES;
+					else
+						++mergedThreadRegistry.m_numRegisteredProjectors;
+				}
+				pProjector = regSrcLink.m_pNext;
+			}
+		}
+
+
+#else
 		TRndProjectorRegistry& threadRegistry = s_projectorRegistry[0];
 		TRndProjectorLight* pProjector = threadRegistry.m_pRegisteredProjectors;
-
-
 		while (pProjector)
 		{
 			TRndProjectorRegisteryLink& regSrcLink = pProjector->m_registryLink[0];
 			TRndProjectorRegisteryLink& regDestLink = pProjector->m_registryLink[1];
-
-
-
-
-
 			regDestLink.m_ppThis = mergedThreadRegistry.m_ppRegisteredProjectors;
 			regDestLink.m_pNext = 0;
-
-
 			*mergedThreadRegistry.m_ppRegisteredProjectors = pProjector;
 			mergedThreadRegistry.m_ppRegisteredProjectors = &regDestLink.m_pNext;
-
-
-
-
-
-
-
 			if (pProjector->m_type == RND_LIGHT_OMNI)
 			{
 				mergedThreadRegistry.m_numRegisteredProjectors += OMNI_PROJECTOR_FACES;
@@ -808,35 +832,11 @@ void TRndShadowMapAgent::SynchronizeRegisteredProjectors() // FUNCTION: SHH 0x11
 			{
 				++mergedThreadRegistry.m_numRegisteredProjectors;
 			}
-
-
-
-
-
-
-
-
-
-
 			pProjector = regSrcLink.m_pNext;
 		}
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+#endif
 
 
 
@@ -870,7 +870,7 @@ void TRndShadowMapAgent::SynchronizeRegisteredProjectors() // FUNCTION: SHH 0x11
 
 			unsigned int numFaces = 1;
 			TRndProjectorLight** ppSubProjector = pProjector->m_pSubLight;
-			unsigned int& synchronizeFlags = pProjector->m_registryLink[1].m_synchronizeFlags;
+			unsigned int& synchronizeFlags = pProjector->m_registryLink[RND_THREAD_BUFFER_COUNT].m_synchronizeFlags;
 			if (pProjector->m_type == RND_LIGHT_OMNI)
 				numFaces = OMNI_PROJECTOR_FACES;
 
@@ -894,7 +894,7 @@ void TRndShadowMapAgent::SynchronizeRegisteredProjectors() // FUNCTION: SHH 0x11
 
 
 
-			pProjector = pProjector->m_registryLink[1].m_pNext;
+			pProjector = pProjector->m_registryLink[RND_THREAD_BUFFER_COUNT].m_pNext;
 		}
 	}
 
@@ -1383,11 +1383,11 @@ unsigned int TRndShadowMapAgent::UpdateGridProjectors(TRndCamera* pCamera, TRndP
 }
 void TRndShadowMapAgent::UpdateGlobalProjector() // FUNCTION: SHH 0x1112a940 // FUNCTION: SHH360 0x8294a8b8
 {
+#ifdef _XBOX
+	s_bResetShadowGrid = false;
+#else
 	s_bUpdateGlobalProjector = false;
-
-
-
-
+#endif
 
 
 
@@ -2275,7 +2275,7 @@ TRndPersonalizedProjectorGroup::TCandidateLink* TRndShadowMapAgent::AddPersonali
 
 
 
-void TRndShadowMapAgent::AddModelToPersonalizedList(TRndModel* pModel, TRndSMData& inclusionFlags) // FUNCTION: SHH 0x1112eca0 // STUB: SHH360 0x8294a8d0
+void TRndShadowMapAgent::AddModelToPersonalizedList(TRndModel* pModel, TRndSMData& inclusionFlags) // FUNCTION: SHH 0x1112eca0 // FUNCTION: SHH360 0x8294a8d0
 {
 	unsigned char i;
 	for (i = 0; i < s_numPersonalizedClubMembers; ++i)
@@ -2286,17 +2286,17 @@ void TRndShadowMapAgent::AddModelToPersonalizedList(TRndModel* pModel, TRndSMDat
 			break;
 		}
 	}
-	if (i == s_numPersonalizedClubMembers)
-	{
+	if (i == s_numPersonalizedClubMembers) {
+#ifndef _XBOX
 		ASSERTMSG(s_numPersonalizedClubMembers < RND_MAX_PERSONALIZED_MEMBERS, "Too many personalized models!");
+#else
+
+		ASSERTMSG(s_numPersonalizedClubMembers < RND_MAX_PERSONALIZED_MEMBERS, "Too many personalized models!");
+#endif
 		s_personalizedClubMember[i].m_pModel = pModel;
 		s_personalizedClubMember[i].m_inclusionFlags = inclusionFlags;
 		++s_numPersonalizedClubMembers;
 	}
-
-
-
-
 
 }
 
@@ -2504,9 +2504,9 @@ static inline void RenderTextureToColorAtlas(bool bAllocateFromAtlas, TArray<TRn
 }
 
 
-void TRndShadowMapAgent::PackProjectorTextures() // FUNCTION: SHH 0x1112ef90 // STUB: SHH360 0x82954ef8
+void TRndShadowMapAgent::PackProjectorTextures() // FUNCTION: SHH 0x1112ef90 // FUNCTION: SHH360 0x82954ef8
 {
-	TRndProjectorRegistry& projectorRegistry = s_projectorRegistry[1];
+	TRndProjectorRegistry& projectorRegistry = s_projectorRegistry[RND_THREAD_BUFFER_COUNT];
 	static bool s_bDrawColorTexture = false;
 
 	s_ppProjectorList = static_cast<TRndProjectorLight**>(TRndStackPool::Alloc(projectorRegistry.m_numRegisteredProjectors * sizeof(TRndProjectorLight*), RND_MEM_ALIGN_16));
@@ -2546,18 +2546,18 @@ void TRndShadowMapAgent::PackProjectorTextures() // FUNCTION: SHH 0x1112ef90 // 
 					numProjectorsAdded++;
 				}
 
-				pProjector = pProjector->m_registryLink[1].m_pNext;
+				pProjector = pProjector->m_registryLink[RND_THREAD_BUFFER_COUNT].m_pNext;
 			}
+#ifndef _XBOX
+			ASSERTMSG(numProjectorsAdded == projectorCount, "Num projectors found doesn't match the num projectors registered!!");
+#else
 
 			ASSERTMSG(numProjectorsAdded == projectorCount, "Num projectors found doesn't match the num projectors registered!!");
-
-
+#endif
 			bool done = false;
-
 			while (!done)
 			{
 				done = true;
-
 				for (int i = 0; i < projectorCount - 1; i++)
 				{
 					TRndProjectorLight* pProjector1 = s_ppProjectorList[i];
@@ -2589,7 +2589,7 @@ void TRndShadowMapAgent::PackProjectorTextures() // FUNCTION: SHH 0x1112ef90 // 
 
 			while (pProjector)
 			{
-				unsigned int syncFlags = pProjector->m_registryLink[1].m_synchronizeFlags;
+				unsigned int syncFlags = pProjector->m_registryLink[RND_THREAD_BUFFER_COUNT].m_synchronizeFlags;
 
 				if (syncFlags & 4)
 				{
@@ -2613,10 +2613,10 @@ void TRndShadowMapAgent::PackProjectorTextures() // FUNCTION: SHH 0x1112ef90 // 
 					}
 
 
-					pProjector->m_registryLink[1].m_synchronizeFlags &= ~4;
+					pProjector->m_registryLink[RND_THREAD_BUFFER_COUNT].m_synchronizeFlags &= ~4;
 				}
 
-				pProjector = pProjector->m_registryLink[1].m_pNext;
+				pProjector = pProjector->m_registryLink[RND_THREAD_BUFFER_COUNT].m_pNext;
 			}
 
 			bAllocateFromAtlas = false;
@@ -3718,7 +3718,7 @@ void TRndShadowMapAgent::PrepPersistentObjectListForThisProjector(TRndProjectorL
 }
 
 
-void TRndShadowMapAgent::GatherVisibleObjects(TRndLight* pLight, const TRndSceneLinkType lightType) // FUNCTION: SHH 0x11132680 // STUB: SHH360 0x829526e0
+void TRndShadowMapAgent::GatherVisibleObjects(TRndLight* pLight, const TRndSceneLinkType lightType) // FUNCTION: SHH 0x11132680 // FUNCTION: SHH360 0x829526e0
 {
 	if (lightType == RND_SCENELINK_STATIC_LIGHT)
 	{
@@ -3915,7 +3915,6 @@ void TRndShadowMapAgent::GatherVisibleObjects(TRndLight* pLight, const TRndScene
 
 
 
-
 				if (pProjectorLight == s_pSunlightFarProjector)
 				{
 					pProjectorLight->SetFOV(oldFOV);
@@ -3924,7 +3923,12 @@ void TRndShadowMapAgent::GatherVisibleObjects(TRndLight* pLight, const TRndScene
 					pProjectorLight->SetMatrix(oldMatrix);
 					pProjectorLight->m_flags &= ~0x400000;
 				}
+#ifndef _XBOX
 				ASSERTMSG(pProjectorLight->m_atlas.m_pColorTexture, TErrorString("Projector '%s' has not been synchronized correctly!", pProjectorLight->m_pName));
+#else
+
+				ASSERTMSG(pProjectorLight->m_atlas.m_pColorTexture, TErrorString("Projector '%s' has not been synchronized correctly!", pProjectorLight->m_pName));
+#endif
 			}
 			else
 			{
@@ -3933,10 +3937,6 @@ void TRndShadowMapAgent::GatherVisibleObjects(TRndLight* pLight, const TRndScene
 			TRndCameraState::PopCurrent();
 		}
 	}
-
-
-
-
 
 
 
@@ -4007,7 +4007,7 @@ void TRndShadowMapAgent::ExecuteSceneManagement() // FUNCTION: SHH 0x11133170 //
 }
 
 
-void TRndShadowMapAgent::Execute() // FUNCTION: SHH 0x11133260 // STUB: SHH360 0x82953100
+void TRndShadowMapAgent::Execute() // FUNCTION: SHH 0x11133260 // FUNCTION: SHH360 0x82953100
 {
 	ClearSharedShadowMap();
 
@@ -4083,9 +4083,9 @@ void TRndShadowMapAgent::Execute() // FUNCTION: SHH 0x11133260 // STUB: SHH360 0
 	s_pPersonalizedProjectorGroups = 0;
 	s_numPersonalizedProjectors = 0;
 	s_totalRes = 0;
-
-
-
+#ifdef _XBOX
+	TRndPlatformDriver::EvictAll(true);
+#endif
 
 
 

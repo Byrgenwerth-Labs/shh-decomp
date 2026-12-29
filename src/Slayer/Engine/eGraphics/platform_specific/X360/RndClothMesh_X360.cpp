@@ -1281,25 +1281,22 @@ static inline void ApplyTriangleTaperedCapsuleConstraintPrivateInlined(
 
 
 
-void TRndClothMesh::ApplyTriangleTaperedCapsuleConstraintPrivate(const TRndClothMeshTaperedCapsule* pConstraint) // STUB: SHH360 0x82987f28 // Prefetch addressing and vector load order differ.
+void TRndClothMesh::ApplyTriangleTaperedCapsuleConstraintPrivate(const TRndClothMeshTaperedCapsule* pConstraint) // FUNCTION: SHH360 0x82987f28
 {
 
-	TRndClothMeshVector* pPositions = m_pNewPositions;
-	TRndClothMeshCollisionTriangle* pTriangle = m_pCollisionTriangles;
+	TRndClothMeshVector* __restrict pNewPositions = m_pNewPositions;
+	TRndClothMeshCollisionTriangle* __restrict pCollisionTriangles = m_pCollisionTriangles;
 
 
-	__dcbt(0, pPositions);
-	__dcbt(0, pTriangle);
-	__dcbt(128, pPositions);
-	__dcbt(128, pTriangle);
-	__dcbt(256, pPositions);
-	__dcbt(256, pTriangle);
+	__dcbt(0, m_pNewPositions);
+	__dcbt(0, m_pCollisionTriangles);
+	__dcbt(128, m_pNewPositions);
+	__dcbt(128, m_pCollisionTriangles);
+	__dcbt(256, m_pNewPositions);
+	__dcbt(256, m_pCollisionTriangles);
 
 
-
-
-
-
+	const unsigned int sizeOfVector = sizeof(TRndClothMeshVector);
 
 
 
@@ -1317,14 +1314,17 @@ void TRndClothMesh::ApplyTriangleTaperedCapsuleConstraintPrivate(const TRndCloth
 
 
 
-	__vector4 vEndPoint0 = __lvx(pConstraint, 0);
-	__vector4 vEndPoint1 = __lvx(pConstraint, 16);
+
+
+
+	__vector4 vCenter0 = __lvx(pConstraint, 0);
+	__vector4 vCenter1 = __lvx(pConstraint, 16);
 
 	__vector4 vZero = __vspltisw(0);
-	__vector4 vRadius0 = __vspltw(vEndPoint0, 3);
-	__vector4 vRadius1 = __vspltw(vEndPoint1, 3);
+	__vector4 vRadius0 = __vspltw(vCenter0, 3);
+	__vector4 vRadius1 = __vspltw(vCenter1, 3);
 
-	__vector4 vAxis = __vsubfp(vEndPoint1, vEndPoint0);
+	__vector4 vAxis = __vsubfp(vCenter1, vCenter0);
 	__vector4 vLengthSquared = __vmsum3fp(vAxis, vAxis);
 	__vector4 vInverseLength = __vrsqrtefp(vLengthSquared);
 	__vector4 vCapLength = __vmulfp(vLengthSquared, vInverseLength);
@@ -1337,35 +1337,36 @@ void TRndClothMesh::ApplyTriangleTaperedCapsuleConstraintPrivate(const TRndCloth
 
 
 
-	for (unsigned int i = m_numOfCollisionTriangles; i; --i, ++pTriangle)
+	for (unsigned int i = 0; i < m_numOfCollisionTriangles; ++i)
 	{
-		TRndClothMeshVector* pPos0 = &pPositions[pTriangle->m_indices[0]];
-		TRndClothMeshVector* pPos1 = &pPositions[pTriangle->m_indices[1]];
-		TRndClothMeshVector* pPos2 = &pPositions[pTriangle->m_indices[2]];
+
+		const unsigned int i00 = pCollisionTriangles->m_indices[0] * sizeOfVector;
+		const unsigned int i01 = pCollisionTriangles->m_indices[1] * sizeOfVector;
+		const unsigned int i02 = pCollisionTriangles->m_indices[2] * sizeOfVector;
 
 
-		__vector4 vNewPos00 = __lvx(pPos0, 0);
-		__vector4 vNewPos01 = __lvx(pPos1, 0);
-		__vector4 vNewPos02 = __lvx(pPos2, 0);
 
+
+
+		__vector4 vNewPos00 = __lvx(pNewPositions, i00);
+		__vector4 vNewPos01 = __lvx(pNewPositions, i01);
+		__vector4 vNewPos02 = __lvx(pNewPositions, i02);
 
 		__vector4 vOutPos01;
 		__vector4 vOutPos02;
 
-
-
-
-		ApplyTriangleTaperedCapsuleConstraintPrivateInlined(vZero, vRadius0, vRadius1, vEndPoint0,
+		ApplyTriangleTaperedCapsuleConstraintPrivateInlined(vZero, vRadius0, vRadius1, vCenter0,
 			vAxisNormalized, vInverseLength, vCapLength, vNewPos00, vNewPos01, vNewPos02, vOutPos01, vOutPos02);
 
 
+		__stvx(vOutPos01, pNewPositions, i01);
+		__stvx(vOutPos02, pNewPositions, i02);
 
-		__stvx(vOutPos01, pPos1, 0);
 
-
-		__stvx(vOutPos02, pPos2, 0);
+		++pCollisionTriangles;
 	}
 }
+
 
 
 

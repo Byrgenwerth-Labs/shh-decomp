@@ -1268,7 +1268,7 @@ void TRndInstancedImmGeometry::SynchronizeForMultiThreading() // FUNCTION: SHH 0
 
 
 
-TRndImmMaterialBatch::TRndImmMaterialBatch(unsigned int numMaterials) // FUNCTION: SHH 0x11047710 // STUB: SHH360 0x828651a0
+TRndImmMaterialBatch::TRndImmMaterialBatch(unsigned int numMaterials) // FUNCTION: SHH 0x11047710 // FUNCTION: SHH360 0x828651a0
 {
 	TRndImmMaterial* pImmMat = new TRndImmMaterial[numMaterials];
 	TResource<TRndMaterial_IMM>* pMat = new TResource<TRndMaterial_IMM>[numMaterials];
@@ -1280,8 +1280,13 @@ TRndImmMaterialBatch::TRndImmMaterialBatch(unsigned int numMaterials) // FUNCTIO
 	{
 		m_pImmMaterials = pImmMat;
 		m_pMaterials = pMat;
+#ifdef _XBOX
+		int cnt = numMaterials - 1;
+		while (cnt--)
+#else
 		unsigned int numLinks = numMaterials - 1;
 		while (numLinks--)
+#endif
 		{
 			TRndImmMaterial* pNext = pImmMat + 1;
 			pMat->Allocate(RESOURCETYPE_MATERIAL);
@@ -1311,11 +1316,6 @@ TRndImmMaterialBatch::TRndImmMaterialBatch(unsigned int numMaterials) // FUNCTIO
 		m_pImmMaterials = 0;
 		m_pMaterials = 0;
 	}
-
-
-
-
-
 
 
 

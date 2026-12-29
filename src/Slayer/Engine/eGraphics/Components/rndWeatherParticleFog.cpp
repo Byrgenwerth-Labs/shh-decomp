@@ -9,42 +9,52 @@
 #include "../Geometry/RndImm.hpp"
 #include "../Helpers/Rnd2DPrim.h"
 #include "../../../Standard/StdMathTrig.h"
-bool TRndWeatherParticleFog::m_enable; TMatrix4 TRndWeatherParticleFog::sm_cameraMatrix;
+TMatrix4 TRndWeatherParticleFog::sm_cameraMatrix;
 TRndWeatherParticleFog::TSubEffect TRndWeatherParticleFog::m_theEffect;
-int TRndWeatherParticleFog::sm_cameraCut;
-
-TRndImmGeometry* TRndWeatherParticleFog::m_pImmGeom;
-TRndImmGeometry* TRndWeatherParticleFog::m_pConeGeom;
-TRndTexture* TRndWeatherParticleFog::m_pOffscreenBuffer;
-TRndTexture* TRndWeatherParticleFog::m_pPenetrationBuffer;
-
 static TRndRenderTargetGroup* s_pRenderTargetGroup;
-
+TRndColor TRndWeatherParticleFog::sm_flashlight_color;
 #ifdef _XBOX
 static TRndVShader* g_pPartVShader = NULL;
 static TRndPShader* g_pPartPShader = NULL;
 static TRndVShader* g_pQuadVShader = NULL;
 static TRndPShader* g_pQuadPShader = NULL;
+TRndImmGeometry* TRndWeatherParticleFog::m_pImmGeom = NULL;
+TRndImmGeometry* TRndWeatherParticleFog::m_pConeGeom = NULL;
+float TRndWeatherParticleFog::sm_flashlight_range = 0.0f;
+TRndLightAttenuationType TRndWeatherParticleFog::sm_flashlight_attenType = RND_LIGHT_ATTENUATION_NONE;
+bool TRndWeatherParticleFog::sm_flashlight_on = false;
+bool TRndWeatherParticleFog::sm_flashlight_delayThisFrame = false;
+static bool sm_flashlightRendered = false;
+static bool s_disableEffectBecauseNothingIsVisible = false;
+int TRndWeatherParticleFog::sm_cameraCut = 0;
+TRndTexture* TRndWeatherParticleFog::m_pOffscreenBuffer = NULL;
+TRndTexture* TRndWeatherParticleFog::m_pPenetrationBuffer = NULL;
+bool TRndWeatherParticleFog::m_enable = false;
 #else
+bool TRndWeatherParticleFog::m_enable;
+int TRndWeatherParticleFog::sm_cameraCut;
+TRndImmGeometry* TRndWeatherParticleFog::m_pImmGeom;
+TRndImmGeometry* TRndWeatherParticleFog::m_pConeGeom;
+TRndTexture* TRndWeatherParticleFog::m_pOffscreenBuffer;
+TRndTexture* TRndWeatherParticleFog::m_pPenetrationBuffer;
 static TRndVShader* g_pPartVShader;
 static TRndPShader* g_pPartPShader;
 static TRndVShader* g_pQuadVShader;
 static TRndPShader* g_pQuadPShader;
+float TRndWeatherParticleFog::sm_flashlight_range;
+TRndLightAttenuationType TRndWeatherParticleFog::sm_flashlight_attenType;
+bool TRndWeatherParticleFog::sm_flashlight_on;
+bool TRndWeatherParticleFog::sm_flashlight_delayThisFrame;
+static bool sm_flashlightRendered;
+static bool s_disableEffectBecauseNothingIsVisible;
 #endif
 TVector TRndWeatherParticleFog::sm_flashlight_pos(0.0f, 0.0f, 0.0f);
 TVector TRndWeatherParticleFog::sm_flashlight_dir(0.0f, 0.0f, 1.0f);
-float TRndWeatherParticleFog::sm_flashlight_range;
 float TRndWeatherParticleFog::sm_flashlight_inner = 1.0f;
 float TRndWeatherParticleFog::sm_flashlight_outer = 1.0f;
-TRndColor TRndWeatherParticleFog::sm_flashlight_color;
-TRndLightAttenuationType TRndWeatherParticleFog::sm_flashlight_attenType;
 float TRndWeatherParticleFog::sm_flashlight_attenPower = 1.0f;
 TMatrix4 TRndWeatherParticleFog::sm_flashlight_matrix(true);
-bool TRndWeatherParticleFog::sm_flashlight_on;
-bool TRndWeatherParticleFog::sm_flashlight_delayThisFrame;
 float TRndWeatherParticleFog::sm_flashlight_intensity0to1 = 1.0f;
-static bool sm_flashlightRendered;
-static bool s_disableEffectBecauseNothingIsVisible;
 #include "rndWeatherMgr.h"
 #include "../Scene/RndCamera.hpp"
 
@@ -56,16 +66,6 @@ static bool s_disableEffectBecauseNothingIsVisible;
 
 int TRndWeatherParticleFog::sm_coneRadial = 20;
 TVector TRndWeatherParticleFog::sm_cameraCutPos(0.0f, 0.0f, 0.0f);
-
-
-
-
-
-
-
-
-
-
 
 
 
@@ -849,7 +849,7 @@ void TRndWeatherParticleFog::DoAllRendering(TRndCamera* pCamera) // FUNCTION: SH
 
 }
 
-void TRndWeatherParticleFog::RenderParticleFogToOffscreenBuffer(TRndCamera* pCamera) // FUNCTION: SHH 0x111812d0 // STUB: SHH360 0x8299f9b8
+void TRndWeatherParticleFog::RenderParticleFogToOffscreenBuffer(TRndCamera* pCamera) // FUNCTION: SHH 0x111812d0 // FUNCTION: SHH360 0x8299f9b8
 {
 	if (!m_enable)
 		return;
@@ -940,12 +940,12 @@ void TRndWeatherParticleFog::RenderParticleFogToOffscreenBuffer(TRndCamera* pCam
 		TRndDriver::SetPixelShader(g_pPartPShader);
 		TRndDriver::SetVertexShader(g_pPartVShader);
 
+#ifdef _XBOX
+		TRndMaterial::CommonRender(m_pImmGeom, 0, 4, -1, 0x5d);
+#else
 		TRndMaterial::CommonRender(m_pImmGeom, 0, 4, 0xe, 0x5d);
+#endif
 		TRndDriver::SetPixelShaderConstant(0x82, TRndVFX::s_currentDepthCoeffs, 0, 1, 1);
-
-
-
-
 		m_pImmGeom->Render();
 
 

@@ -1117,3 +1117,4 @@ void TRndGeometryRef::Render() // FUNCTION: SHH 0x11043df0 // FUNCTION: SHH360 0
 // FUNCTION: SHH360 0x82861cf8 ??1TRndGeometryRef@@UAA@XZ
 
 // FUNCTION: SHH360 0x8285ec50 static D3DDevice_SetStreamSource_Inline
+// FUNCTION: SHH360 0x832dfa48 static ??__F__s_statName@?7??Render@TRndGeometry@@UAAXXZ@YAXXZ

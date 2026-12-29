@@ -95,7 +95,7 @@ TRndTextureOperator* TRndTextureOperator_BlendBlit::CreateInstance() const // FU
 
 
 
-void TRndTextureOperator_BlendBlit::CopyBufferAlphaMask(TRndTexture* pSrc, TRndTexture* pDest, TRndDynamicTextureMaskChannel colorReadMask, TRndDynamicTextureMaskChannel colorWriteMask) // FUNCTION: SHH 0x11074110 // STUB: SHH360 0x8288a918
+void TRndTextureOperator_BlendBlit::CopyBufferAlphaMask(TRndTexture* pSrc, TRndTexture* pDest, TRndDynamicTextureMaskChannel colorReadMask, TRndDynamicTextureMaskChannel colorWriteMask) // FUNCTION: SHH 0x11074110 // STUB: SHH360 0x8288a918 // The color mask OR has reversed operands.
 {
 	TRndCameraState::PushCurrent(0);
 	TRndCameraState::BeginContext(0, false);
@@ -108,7 +108,11 @@ void TRndTextureOperator_BlendBlit::CopyBufferAlphaMask(TRndTexture* pSrc, TRndT
 	TRndDriver::SetPixelShader(m_pPxlShader_CopyColorWithMask);
 
 
+#ifdef _XBOX
+	TRndCameraState::SetRenderTarget(pDest, true);
+#else
 	TRndCameraState::SetRenderTarget(TRndFrameBuffer(pDest, true), true);
+#endif
 
 
 	TRndDriver::BlendEnable_Set(false);
@@ -134,13 +138,9 @@ void TRndTextureOperator_BlendBlit::CopyBufferAlphaMask(TRndTexture* pSrc, TRndT
 
 
 
-
-
-
-
 }
 
-void TRndTextureOperator_BlendBlit::Execute() // FUNCTION: SHH 0x11074320 // STUB: SHH360 0x8288b330
+void TRndTextureOperator_BlendBlit::Execute() // FUNCTION: SHH 0x11074320 // FUNCTION: SHH360 0x8288b330
 {
 	ASSERTMSG(m_blitInitialized == TRUE, "You need to setup the blit before calling execute!");
 
@@ -224,7 +224,11 @@ void TRndTextureOperator_BlendBlit::Execute() // FUNCTION: SHH 0x11074320 // STU
 	TRndDriver::SetPixelShaderConstant(106, uvScale, 0, 1, 1);
 
 
+#ifdef _XBOX
+	TRndCameraState::SetRenderTarget(pRenderTarget, false);
+#else
 	TRndCameraState::SetRenderTarget(TRndFrameBuffer(pRenderTarget, true), false);
+#endif
 
 
 	TRndDriver::BlendEnable_Set(false);
@@ -373,13 +377,13 @@ void TRndTextureOperator_BlendBlit::Execute() // FUNCTION: SHH 0x11074320 // STU
 // FUNCTION: SHH 0x11074e00 ?Clear@TRndFrameBuffer@@QAEXXZ // FUNCTION: SHH360 0x82889890
 // FUNCTION: SHH 0x11074e90 ?PushCurrent@TRndCameraState@@SAXPAUTRndCameraBase@@@Z // FUNCTION: SHH360 0x828898d0
 // FUNCTION: SHH 0x11074f10 ?PopCurrent@TRndCameraState@@SAXXZ // FUNCTION: SHH360 0x82889958
-// FUNCTION: SHH 0x11074f80 ?SetRenderTarget@TRndCameraState@@SAXABUTRndFrameBuffer@@_N@Z // STUB: SHH360 0x8288a3f0
-// FUNCTION: SHH 0x11075120 ?SetViewport@TRndCameraState@@SAXABUTRectangle@@_NMM@Z // STUB: SHH360 0x828899c8
+// FUNCTION: SHH 0x11074f80 ?SetRenderTarget@TRndCameraState@@SAXABUTRndFrameBuffer@@_N@Z // FUNCTION: SHH360 0x8288a3f0
+// FUNCTION: SHH 0x11075120 ?SetViewport@TRndCameraState@@SAXABUTRectangle@@_NMM@Z // FUNCTION: SHH360 0x828899c8
 
-// FUNCTION: SHH 0x11075420 ?SetRenderTarget@TRndFrameBuffer@@QAEXIPAUTRndTexture@@IW4eRndCubeFaceID@@_N@Z // STUB: SHH360 0x82889b68
+// FUNCTION: SHH 0x11075420 ?SetRenderTarget@TRndFrameBuffer@@QAEXIPAUTRndTexture@@IW4eRndCubeFaceID@@_N@Z // FUNCTION: SHH360 0x82889b68
 // FUNCTION: SHH 0x11075540 ?SetPixelShaderConstant@TRndDriver@@SAXIPBMHHH@Z
 // FUNCTION: SHH 0x110755a0 ?GetFrameBufferDimension@TRndDriver@@SA_NAAI0@Z // FUNCTION: SHH360 0x82889ce8
-// FUNCTION: SHH 0x11075630 ?SetFrameBuffer@TRndDriver@@CAXABUTRndFrameBuffer@@@Z // STUB: SHH360 0x82889d40
+// FUNCTION: SHH 0x11075630 ?SetFrameBuffer@TRndDriver@@CAXABUTRndFrameBuffer@@@Z // FUNCTION: SHH360 0x82889d40
 // FUNCTION: SHH 0x11075a10 ?StencilTestEnable_Set@TRndDriver@@SAXI@Z // FUNCTION: SHH360 0x82889ae0
 // FUNCTION: SHH 0x11075af0 ?SetPixelShader@TRndDriver@@SAXPAUTRndPShader@@@Z // FUNCTION: SHH360 0x8288a0c8
 // FUNCTION: SHH 0x11075b60 ??0TRectangle@@QAE@ABU0@@Z

@@ -1107,7 +1107,7 @@ bool SphereCullTriangle(const DecalWorkData& workData, const WorkFace& face) // 
 
 
 
-void ReadFaceVertexComponents(const DecalWorkData& workData, WorkFace& face) // FUNCTION: SHH 0x11105270 // STUB: SHH360 0x82929480
+void ReadFaceVertexComponents(const DecalWorkData& workData, WorkFace& face) // FUNCTION: SHH 0x11105270 // FUNCTION: SHH360 0x82929480
 {
 
 
@@ -1119,12 +1119,14 @@ void ReadFaceVertexComponents(const DecalWorkData& workData, WorkFace& face) // 
 			unsigned char* bytes = face.m_vertexBases[workData.vAmbientColor.streamIndex][vertexIndex] + workData.vAmbientColor.offset;
 
 
-
-
 			float t;
 
 			for (int i = 0; i < 4; ++i)
+#ifdef _XBOX
+				(&face.m_vertices[vertexIndex].m_ambientColor.x)[i] = static_cast<float>(bytes[3 - i]) / 255.0f;
+#else
 				(&face.m_vertices[vertexIndex].m_ambientColor.x)[i] = static_cast<float>(bytes[i]) / 255.0f;
+#endif
 
 
 
@@ -1160,11 +1162,15 @@ void ReadFaceVertexComponents(const DecalWorkData& workData, WorkFace& face) // 
 
 
 
-
-
+#ifdef _XBOX
+			face.m_vertices[vertexIndex].m_normal.x = static_cast<float>(bytes[3]);
+			face.m_vertices[vertexIndex].m_normal.y = static_cast<float>(bytes[2]);
+			face.m_vertices[vertexIndex].m_normal.z = static_cast<float>(bytes[1]);
+#else
 			face.m_vertices[vertexIndex].m_normal.x = static_cast<float>(bytes[0]);
 			face.m_vertices[vertexIndex].m_normal.y = static_cast<float>(bytes[1]);
 			face.m_vertices[vertexIndex].m_normal.z = static_cast<float>(bytes[2]);
+#endif
 			face.m_vertices[vertexIndex].m_normal *= 1.0f / 127.0f;
 			face.m_vertices[vertexIndex].m_normal -= 1.0f;
 		}
@@ -1174,25 +1180,21 @@ void ReadFaceVertexComponents(const DecalWorkData& workData, WorkFace& face) // 
 	{
 		for (unsigned int vertexIndex = 0; vertexIndex != 3; ++vertexIndex)
 		{
-
 			unsigned int fourBytes = *reinterpret_cast<const unsigned int*>(face.m_vertexBases[workData.vAmbientVector.streamIndex][vertexIndex] + workData.vAmbientVector.offset);
 			unsigned char* bytes = reinterpret_cast<unsigned char*>(&fourBytes);
-
-
-
-
-
-
+#ifdef _XBOX
+			face.m_vertices[vertexIndex].m_ambientVector.x = static_cast<float>(bytes[3]);
+			face.m_vertices[vertexIndex].m_ambientVector.y = static_cast<float>(bytes[2]);
+			face.m_vertices[vertexIndex].m_ambientVector.z = static_cast<float>(bytes[1]);
+#else
 			face.m_vertices[vertexIndex].m_ambientVector.x = static_cast<float>(bytes[0]);
 			face.m_vertices[vertexIndex].m_ambientVector.y = static_cast<float>(bytes[1]);
 			face.m_vertices[vertexIndex].m_ambientVector.z = static_cast<float>(bytes[2]);
+#endif
 			face.m_vertices[vertexIndex].m_ambientVector *= 1.0f / 127.0f;
 			face.m_vertices[vertexIndex].m_ambientVector -= 1.0f;
 		}
 	}
-
-
-
 	if (workData.vLightmapUV.offset != DecalWorkData::VertexDataSource::invalidOffset)
 	{
 		for (int i = 0; i < 3; ++i)
@@ -1203,8 +1205,6 @@ void ReadFaceVertexComponents(const DecalWorkData& workData, WorkFace& face) // 
 		}
 	}
 }
-
-
 
 void ClipTriangles(const DecalWorkData& workData, const WorkFace& face, WorkFace::Vertex* targetBuffer, unsigned int& finalNumberOfVertices) // FUNCTION: SHH 0x11105620 // STUB: SHH360 0x8292b1a8
 {

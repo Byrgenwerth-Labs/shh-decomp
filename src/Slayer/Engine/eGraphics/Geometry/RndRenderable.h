@@ -186,7 +186,7 @@ RND_FORCEINLINE void TRndRenderable::DisableZPrePass()
 	m_stateFlags += NO_Z_PREPASS;
 }
 
-inline bool TRndRenderable::IsInvisible() const // FUNCTION: SHH360 0x8287aed0 ?IsInvisible@TRndRenderable@@QBA_NXZ
+RND_FORCEINLINE bool TRndRenderable::IsInvisible() const // FUNCTION: SHH360 0x8287aed0 ?IsInvisible@TRndRenderable@@QBA_NXZ
 {
 	enum { INVISIBLE_FLAGS = 0x6 };
 	return (m_stateFlags & INVISIBLE_FLAGS) != 0;
@@ -361,7 +361,7 @@ public:
 	TRndDynamicRenderable();
 	void SetWorldTransform(const TMatrix4& matrix, const TVector& scale);
 	void SetUpMatrix() const;
-	TMatrix4& GetWorldTransform() { return m_worldTransform[RndThreadIndex()]; }
+	RND_FORCEINLINE TMatrix4& GetWorldTransform() { return m_worldTransform[RndThreadIndex()]; }
 	const TMatrix4& GetWorldTransform() const { return m_worldTransform[RndThreadIndex()]; } TRndVisualHintP_AddLight* GetRadianceHint(); const TBoundSphere& GetTemplateBoundSphere() const { return m_templateBoundSphere; } TMatrix4* GetBoneMatrices() const; float* GetBlendShapeWeights();
 };
 
@@ -856,7 +856,7 @@ inline void TRndDynamicRenderable::SetWorldTransform(const TMatrix4& worldTransf
 
 
 
-inline TMatrix4* TRndDynamicRenderable::GetBoneMatrices() const { ASSERT(m_pBoneData); return m_pBoneData->m_pBoneMatrices[RndThreadIndex()]; }
+RND_FORCEINLINE TMatrix4* TRndDynamicRenderable::GetBoneMatrices() const { ASSERT(m_pBoneData); return m_pBoneData->m_pBoneMatrices[RndThreadIndex()]; }
 #include "../VisualHints/RndVisualHint_RainSplash.h"
 inline void TRndRenderable::VisualHintPersist_WeatherData(const TVector& gridCenter, const TVector2& offset) // FUNCTION: SHH 0x11184c00 // FUNCTION: SHH360 0x829a1378
 {

@@ -151,7 +151,7 @@ void TRndTextureProcedure_DynamicWater::SetSimulationSubframeCount(int subframes
 }
 
 
-static void ClearSurface(TRndTexture* pDest) // FUNCTION: SHH 0x11079de0 static ClearSurface
+static void ClearSurface(TRndTexture* pDest) // FUNCTION: SHH 0x11079de0 static ClearSurface // FUNCTION: SHH360 0x828919d8 static ?ClearSurface@@YAXPAUTRndTexture@@@Z
 {
 	TRndCameraState::PushCurrent(0);
 	TRndCameraState::BeginContext(0, false);
@@ -547,7 +547,7 @@ void TRndTextureProcedure_DynamicWater::PeturbWaterPrivate(TRndTextureProcedure_
 
 
 
-void TRndTextureProcedure_DynamicWater::ExecuteUpdate() // FUNCTION: SHH 0x1107aeb0 // STUB: SHH360 0x82895218
+void TRndTextureProcedure_DynamicWater::ExecuteUpdate() // FUNCTION: SHH 0x1107aeb0 // FUNCTION: SHH360 0x82895218
 {
 	if (!m_bInitialized)
 		Init();
@@ -557,7 +557,11 @@ void TRndTextureProcedure_DynamicWater::ExecuteUpdate() // FUNCTION: SHH 0x1107a
 	static TStatisticsManager::TStatisticsNode* pStat;
 	static TIDString statName("Water Simulation Update");
 	pStat = TStatisticsManager::Increment(pStat, statName, ESTATCATEGORY_RENDER_WATERSIMULATIONS, 1);
+#ifdef _XBOX
+	int numSplats = m_NumSplatsBuffered;
+#else
 	int numSplats = m_NumSplats;
+#endif
 	for (int i = 0; i < m_SubframeCount; ++i)
 	{
 		TRndProfile::BeginGPUSample("Dynamic Water Splats");
@@ -581,16 +585,12 @@ void TRndTextureProcedure_DynamicWater::ExecuteUpdate() // FUNCTION: SHH 0x1107a
 	TRndProfile::BeginGPUSample("Dynamic Water Vertex Texture Copy");
 	UpdateHeightmap();
 	TRndProfile::EndGPUSample();
+#ifdef _XBOX
+	m_NumSplatsBuffered = 0;
+#else
 	m_NumSplats = 0;
+#endif
 }
-
-
-
-
-
-
-
-
 
 
 
@@ -639,7 +639,7 @@ int TRndTextureProcedure_DynamicWater::GetNumSplats() // FUNCTION: SHH 0x1107b10
 // FUNCTION: SHH 0x1107b720 ?XML_GetInstName@TRndTextureProcedure_DynamicWater@@UBEPBDXZ // FUNCTION: SHH360 0x82891948
 // FUNCTION: SHH 0x1107b740 ?GetOutputTextureSlotCount@TRndTextureProcedure_DynamicWater@@MAEIXZ // FUNCTION: SHH360 0x82891958
 // FUNCTION: SHH 0x1107b760 ?ExecuteVisible@TRndTextureProcedure_DynamicWater@@UAEXPAUTRndRenderable@@@Z // FUNCTION: SHH360 0x82891960
-// FUNCTION: SHH 0x1107b7b0 ?ClearFrameBuffer@TRndDriver@@SAXIUTColor@@MI@Z // STUB: SHH360 0x828910a0
+// FUNCTION: SHH 0x1107b7b0 ?ClearFrameBuffer@TRndDriver@@SAXIUTColor@@MI@Z // FUNCTION: SHH360 0x828910a0
 // FUNCTION: SHH 0x1107ba40 ?BeginGPUSample@TRndProfile@@SAXPBD@Z // FUNCTION: SHH360 0x82894cb0
 // FUNCTION: SHH 0x1107bb80 ?EndGPUSample@TRndProfile@@SAXXZ // FUNCTION: SHH360 0x82894d80
 

@@ -843,12 +843,17 @@ void TRndCameraState::UpdateInternal() // FUNCTION: SHH 0x11144f40 // STUB: SHH3
 }
 
 
-void TRndCameraState::SetDepthMinMax(const float minz, const float maxz) // FUNCTION: SHH 0x11145340 // STUB: SHH360 0x82962fe0
+void TRndCameraState::SetDepthMinMax(const float minz, const float maxz) // FUNCTION: SHH 0x11145340 // FUNCTION: SHH360 0x82962fe0
 {
 	s_zMin = minz;
 	s_zMax = maxz;
+#ifdef _XBOX
+	float vpminz = 1.0f - minz;
+	float vpmaxz = 1.0f - maxz;
+#else
 	float vpminz = minz;
 	float vpmaxz = maxz;
+#endif
 	TRndDriver::SetViewport((int)s_usedViewport.x, (int)s_usedViewport.y, (int)s_usedViewport.width, (int)s_usedViewport.height, vpminz, vpmaxz);
 	CalcDepthRangeCoeffs();
 
@@ -861,41 +866,36 @@ void TRndCameraState::SetDepthMinMax(const float minz, const float maxz) // FUNC
 
 
 
-
-
-
-
-
 }
 
 
-void TRndCameraState::GetDepthCoefficients(float& zMul, float& zAdd, float& minz, float& maxz) // FUNCTION: SHH 0x11145410 // STUB: SHH360 0x829620e8
+void TRndCameraState::GetDepthCoefficients(float& zMul, float& zAdd, float& minz, float& maxz) // FUNCTION: SHH 0x11145410 // FUNCTION: SHH360 0x829620e8
 {
+#ifdef _XBOX
+	minz = 1.0f - s_zMax;
+	maxz = 1.0f - s_zMin;
+#else
 	minz = s_zMin;
 	maxz = s_zMax;
+#endif
 	zMul = s_zMatrixScale;
 	zAdd = s_zMatrixOffset;
 
-
-
-
-
-
 }
 
 
-void TRndCameraState::GetDepthCoefficientsForDepthTextureRendering(float& zMul, float& zAdd, float& minz, float& maxz) // FUNCTION: SHH 0x11145460 // STUB: SHH360 0x82962130
+void TRndCameraState::GetDepthCoefficientsForDepthTextureRendering(float& zMul, float& zAdd, float& minz, float& maxz) // FUNCTION: SHH 0x11145460 // FUNCTION: SHH360 0x82962130
 {
+#ifdef _XBOX
+	minz = 1.0f - s_zMin;
+	maxz = 1.0f - s_zMax;
+#else
 	minz = s_zMin;
 	maxz = s_zMax;
+#endif
 	zMul = s_vpDepthScale;
 	zAdd = s_vpDepthOffset;
 	minz = s_zMinForDepthTextureRendering;
-
-
-
-
-
 
 
 

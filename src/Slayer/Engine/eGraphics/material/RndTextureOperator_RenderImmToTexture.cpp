@@ -91,7 +91,7 @@ TRndTextureOperator* TRndTextureOperator_RenderImmToTexture::CreateInstance() co
 
 
 
-void TRndTextureOperator_RenderImmToTexture::Execute() // FUNCTION: SHH 0x11075ed0 // STUB: SHH360 0x8288caf0
+void TRndTextureOperator_RenderImmToTexture::Execute() // FUNCTION: SHH 0x11075ed0 // FUNCTION: SHH360 0x8288caf0
 {
 
 	TRndTexture* pRenderTarget = m_blitInfo.PtrResultTexture->GetTexture();

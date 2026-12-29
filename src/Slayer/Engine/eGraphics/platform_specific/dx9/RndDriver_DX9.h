@@ -64,6 +64,12 @@ protected:
 	static unsigned int m_curDriver;
 	static unsigned int m_sceneDepth;
 	static bool m_bAllowAntiAliasing;
+#ifdef _XBOX
+	static __vector4 m_tileClearColor;
+	static float m_tileClearDepth;
+	static unsigned int m_tileClearStencil;
+	static bool m_bCleartile;
+#endif
 	static unsigned int m_queryIndex;
 	static unsigned int m_clipPlaneFlags;
 	static TRndGammaRamp m_lastGammaRamp;
@@ -87,7 +93,13 @@ public:
 	static void AddDeferredFence(volatile unsigned int* pDeferredFence); // volatile: Slayer_r.pdb TRndPlatformDriver::AddDeferredFence
 	static unsigned int CreateRenderTarget(unsigned int width, unsigned int height, unsigned int format, unsigned int sampleFormat, unsigned int sampleQuality, D3DSurface** ppSurface, unsigned int colorLocation);
 	static unsigned int CreateDepthStencil(unsigned int width, unsigned int height, unsigned int format, unsigned int sampleFormat, unsigned int sampleQuality, D3DSurface** ppSurface, unsigned int colorLocation, unsigned int hiZLocation);
+	static void PushCopyStates();
+	static void PopCopyStates();
 	static void InitEDRAM();
+	static void ClearFrameBufferDirtyFlag(const unsigned int renderTargetIndex) // FUNCTION: SHH360 0x828898b0
+	{
+		m_frameBufferFlags &= ~(1 << renderTargetIndex);
+	}
 	static void ShutdownEDRAM();
 	static bool FreeOldSurfaces();
 	static bool Evict(TRndTexture* pTexture, bool bPreserveContents, bool bIgnoreReferenceCounting);
@@ -172,6 +184,10 @@ public:
 	static void SetStreamSource(const unsigned char streamNum, TRndVertexBufferResource* pVB, unsigned int offset, unsigned short stride);
 #ifdef _XBOX
 	static void SetIndices(D3DIndexBuffer* handle, TRndIndexStride idxType);
+	static void SetPixelShaderMatrix4x4(const unsigned int registerID, const float* pConstantData, const int offset, const int count)
+	{
+		SetPixelShaderConstant(registerID, pConstantData, offset, count, 4);
+	}
 #else
 	static void SetStreamSourceFreq(const unsigned char streamNum, unsigned int freq);
 	static void SetIndices(TRndIndexBufferResource* pIB);
@@ -309,21 +325,7 @@ public:
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-inline TRndFrameBuffer::TRndFrameBuffer(TRndTexture* pTexture, const bool bUseBoundDepth) // FUNCTION: SHH 0x11076410 // STUB: SHH360 0x8288a2a8
+inline TRndFrameBuffer::TRndFrameBuffer(TRndTexture* pTexture, const bool bUseBoundDepth) // FUNCTION: SHH 0x11076410 // FUNCTION: SHH360 0x8288a2a8
 {
 	Clear();
 	SetRenderTarget(0, pTexture, 0, RND_CUBEFACE_FIRST, bUseBoundDepth);

@@ -5,7 +5,7 @@
 #include "../../RndColor.h"
 #include "../../../../Standard/StdColor.h"
 
-inline void TRndDriver::SeparateAlphaBlendEnable_Set(unsigned int isEnabled) // FUNCTION: SHH 0x1114ed00 // STUB: SHH360 0x8292f610
+RND_FORCEINLINE void TRndDriver::SeparateAlphaBlendEnable_Set(unsigned int isEnabled) // FUNCTION: SHH 0x1114ed00 // FUNCTION: SHH360 0x8292f610
 {
 	if (InternalSet(RND_STID_SEPARATEALPHABLENDENABLE, isEnabled))
 	{
@@ -179,7 +179,7 @@ inline void TRndDriver::StencilTestEnable_Pop() // FUNCTION: SHH 0x1114fc00 // F
 	InternalPop(RND_STID_REQUESTED_STENCILENABLE);
 }
 
-inline void TRndDriver::DepthTest_Pop() // FUNCTION: SHH 0x1114f210 // FUNCTION: SHH360 0x8296c010
+RND_FORCEINLINE void TRndDriver::DepthTest_Pop() // FUNCTION: SHH 0x1114f210 // FUNCTION: SHH360 0x8296c010
 {
 	if (InternalPop(RND_STID_ZTESTENABLE))
 	{
@@ -264,7 +264,7 @@ RND_FORCEINLINE void TRndDriver::AlphaTestEnable_Set(const unsigned int isEnable
 	}
 }
 
-inline void TRndDriver::DepthFunc_Set(const unsigned int val) // FUNCTION: SHH 0x11075bb0 // FUNCTION: SHH360 0x82889a98
+RND_FORCEINLINE void TRndDriver::DepthFunc_Set(const unsigned int val) // FUNCTION: SHH 0x11075bb0 // FUNCTION: SHH360 0x82889a98
 {
 	if (InternalSet(RND_STID_ZFUNC, val))
 	{
@@ -321,10 +321,12 @@ RND_FORCEINLINE void TRndDriver::DepthTest_Set(const unsigned int enable, const 
 	InternalSet(RND_STID_REQUESTED_ZWRITEENABLE, compare);
 }
 
-inline void TRndDriver::ColorWrite_Set(unsigned int rtidx, unsigned int mask) // FUNCTION: SHH 0x11075230 // STUB: SHH360 0x82877850
+RND_FORCEINLINE void TRndDriver::ColorWrite_Set(unsigned int rtidx, unsigned int mask) // FUNCTION: SHH 0x11075230 // STUB: SHH360 0x82877850
 {
+#ifndef _XBOX
 	if (rtidx != 0)
 		return;
+#endif
 	unsigned int enableMask = 0 - ((TRndPlatformDriver::m_colourEnableMask >> rtidx) & 1);
 	unsigned int writeMask = mask & enableMask;
 	if (InternalSet(RND_STID_COLORWRITEENABLE0 + rtidx, writeMask))
@@ -356,7 +358,7 @@ inline void TRndDriver::ColorWrite_Set(unsigned int rtidx, unsigned int mask) //
 	InternalSet(RND_STID_REQUESTED_COLORWRITEENABLE0 + rtidx, mask);
 }
 
-inline void TRndDriver::StencilTestEnable_Set(unsigned int isEnabled)
+RND_FORCEINLINE void TRndDriver::StencilTestEnable_Set(unsigned int isEnabled)
 {
 	unsigned int masked = isEnabled & TRndPlatformDriver::m_depthEnableMask;
 	if (InternalSet(RND_STID_STENCILENABLE, masked))
@@ -403,13 +405,7 @@ RND_FORCEINLINE void TRndDriver::BlendFunc_Set(unsigned int srcColEquation, unsi
 	{
 		gpD3DDevice->SetRenderState(D3DRS_BLENDOPALPHA, alphaOp);
 	}
-#ifdef _XBOX
-	const bool srcColChanged = InternalSet(RND_STID_SRCBLEND, srcColEquation);
-	const bool destColChanged = InternalSet(RND_STID_DESTBLEND, destColEquation);
-	if (srcColChanged | destColChanged)
-#else
 	if (InternalSet(RND_STID_SRCBLEND, srcColEquation) | InternalSet(RND_STID_DESTBLEND, destColEquation))
-#endif
 	{
 		gpD3DDevice->SetRenderState(D3DRS_SRCBLEND, srcColEquation);
 		gpD3DDevice->SetRenderState(D3DRS_DESTBLEND, destColEquation);
@@ -417,13 +413,7 @@ RND_FORCEINLINE void TRndDriver::BlendFunc_Set(unsigned int srcColEquation, unsi
 		gpD3DDevice->SetRenderState(D3DRS_HIGHPRECISIONBLENDENABLE, TRUE);
 #endif
 	}
-#ifdef _XBOX
-	const bool srcAlphaChanged = InternalSet(RND_STID_ALPHASRCBLEND, srcAlphaEquation);
-	const bool destAlphaChanged = InternalSet(RND_STID_ALPHADESTBLEND, destAlphaEquation);
-	if (srcAlphaChanged | destAlphaChanged)
-#else
 	if (InternalSet(RND_STID_ALPHASRCBLEND, srcAlphaEquation) | InternalSet(RND_STID_ALPHADESTBLEND, destAlphaEquation))
-#endif
 	{
 		gpD3DDevice->SetRenderState(D3DRS_SRCBLENDALPHA, srcAlphaEquation);
 		gpD3DDevice->SetRenderState(D3DRS_DESTBLENDALPHA, destAlphaEquation);

@@ -444,55 +444,55 @@ void TRndPlatformDriver::EvictAll(bool bPreserveContents) // FUNCTION: SHH360 0x
 
 
 
-void TRndPlatformDriver::AllocateEDRAMForRenderTargets(const TRndFrameBuffer& newFrameBuffer) // STUB: SHH360 0x8298f6b0 // The XDK schedules the allocation and surface creation paths differently.
+void TRndPlatformDriver::AllocateEDRAMForRenderTargets(const TRndFrameBuffer& newFrameBuffer) // STUB: SHH360 0x8298f6b0 // The XDK merges the color and depth surface creation exit paths.
 {
 
-	unsigned int oldBufferFlags = m_frameBuffer.m_bufferSetFlags;
-	unsigned int oldIdx = 0;
+	unsigned int currentBufferFlags = m_frameBuffer.m_bufferSetFlags;
+	unsigned int idx = 0;
 
-	while (oldBufferFlags)
+	while (currentBufferFlags)
 	{
-		if (oldBufferFlags & 1)
+		if (currentBufferFlags & 1)
 		{
-			TRndTexture* pTexture = m_frameBuffer.m_buffer[oldIdx].m_pTexture;
+			TRndFrameBuffer::TRenderTarget& currentBuffer = m_frameBuffer.m_buffer[idx];
+			TRndTexture* pCurrentTexture = currentBuffer.m_pTexture;
 
 
+			FlagAsDirty(pCurrentTexture, idx);
 
-			FlagAsDirty(pTexture, oldIdx);
-
-			bool bReleaseDepth = true;
+			bool bRefDecrement = true;
 
 
-			if (!(pTexture->m_flags & RND_TEXTUREUSAGE_ALLOC_PERSISTENT))
+			if (!(pCurrentTexture->m_flags & RND_TEXTUREUSAGE_ALLOC_PERSISTENT))
 			{
+				const TRndFrameBuffer::TRenderTarget& newBuffer = newFrameBuffer.m_buffer[idx];
+				TRndTexture* pNewTexture = newBuffer.m_pTexture;
 
 
-
-
-				if (pTexture != newFrameBuffer.m_buffer[oldIdx].m_pTexture)
+				if (pCurrentTexture != pNewTexture)
 				{
-					Evict(pTexture, true, false);
-					bReleaseDepth = false;
+					Evict(pCurrentTexture, true, false);
+					bRefDecrement = false;
 				}
-				else if (m_frameBuffer.m_buffer[oldIdx].m_description != newFrameBuffer.m_buffer[oldIdx].m_description)
+				else if (currentBuffer.m_description != newBuffer.m_description)
 				{
-					if (!(pTexture->m_flags & RND_TEXTUREUSAGE_DISABLEAUTOFLUSH))
-						AttemptResolve(pTexture, pTexture, NULL, NULL);
+					if (!(pCurrentTexture->m_flags & RND_TEXTUREUSAGE_DISABLEAUTOFLUSH))
+						AttemptResolve(pCurrentTexture, pCurrentTexture, NULL, NULL);
 				}
 			}
-
-			if (pTexture->m_pSharedDepth && bReleaseDepth)
+			TRndTexture* pDepthTexture = pCurrentTexture->m_pSharedDepth;
+			if (pDepthTexture && bRefDecrement)
 			{
-				unsigned short& refCount = pTexture->m_pSharedDepth->m_platformSpecific.m_renderTargetRefCounter;
+				unsigned short& refCount = pDepthTexture->m_platformSpecific.m_renderTargetRefCounter;
 				if (refCount)
 					--refCount;
 			}
 
-			pTexture->m_flags &= ~RND_TEXTUREUSAGE_RENDERTARGET_BOUND;
+			pCurrentTexture->m_flags &= ~RND_TEXTUREUSAGE_RENDERTARGET_BOUND;
 		}
 
-		oldBufferFlags >>= 1;
-		++oldIdx;
+		currentBufferFlags >>= 1;
+		++idx;
 	}
 	enum { RENDER_TARGET_MASK = 0x1f };
 	m_frameBufferWriteable &= ~RENDER_TARGET_MASK;
@@ -508,41 +508,41 @@ void TRndPlatformDriver::AllocateEDRAMForRenderTargets(const TRndFrameBuffer& ne
 		if (newBufferFlags & 1)
 		{
 
-
-			TRndTexture* pTexture = newFrameBuffer.m_buffer[newIdx].m_pTexture;
-			TRndTexture_PlatformSpecific& platform = pTexture->m_platformSpecific;
-			TRndEDRAMCache* pLocation = platform.m_pEDRAMLocation;
+			const TRndFrameBuffer::TRenderTarget& renderTarget = newFrameBuffer.m_buffer[newIdx];
+			TRndTexture* pTexture = renderTarget.m_pTexture;
+			TRndTexture_PlatformSpecific& platformData = pTexture->m_platformSpecific;
+			TRndEDRAMCache* pCache = platformData.m_pEDRAMLocation;
 			pTexture->m_flags &= ~RND_TEXTUREUSAGE_DISCARD;
 			pTexture->m_flags |= RND_TEXTUREUSAGE_RENDERTARGET_BOUND;
 
 
 
-			if (pLocation || !(pTexture->m_flags & RND_TEXTUREUSAGE_DEPTHTEXTURECONTAINER))
+			if (pCache || !(pTexture->m_flags & RND_TEXTUREUSAGE_DEPTHTEXTURECONTAINER))
 			{
-				if (!pLocation)
+				if (!pCache)
 				{
-					unsigned int height = pTexture->Height();
-					D3DMULTISAMPLE_TYPE sampleFormat = D3DMULTISAMPLE_NONE;
+					unsigned int surfaceHeight = pTexture->Height();
+					D3DMULTISAMPLE_TYPE multiSampleType = D3DMULTISAMPLE_NONE;
 
 
 
 					if (m_bAllowAntiAliasing)
 					{
-						sampleFormat = (D3DMULTISAMPLE_TYPE)platform.m_multiSampleFormat;
+						multiSampleType = (D3DMULTISAMPLE_TYPE)platformData.m_multiSampleFormat;
 
 
-						if (sampleFormat == D3DMULTISAMPLE_2_SAMPLES)
+						if (multiSampleType == D3DMULTISAMPLE_2_SAMPLES)
 						{
 
-							height = XGNextMultiple(pTexture->Height() / 2, 32);
+							surfaceHeight = XGNextMultiple(pTexture->Height() / 2, 32);
 						}
 					}
 
-					unsigned int colorTileSize = XGSurfaceSize(pTexture->Width(), height, (D3DFORMAT)platform.m_renderTargetFormat, sampleFormat);
-					unsigned int hizTileSize = XGHierarchicalZSize(pTexture->Width(), pTexture->Height(), sampleFormat);
-					bool bAllocHiZ = (pTexture->m_flags & RND_TEXTUREUSAGE_COLORBUFFER) == 0;
-					eRndAllocationPolicy allocPolicy = (pTexture->m_flags & RND_TEXTUREUSAGE_COLORBUFFER) ? RND_MEM_ALLOC_FROMTOP : RND_MEM_ALLOC_FROMBOTTOM;
-
+					unsigned int colorTileSize = XGSurfaceSize(pTexture->Width(), surfaceHeight, (D3DFORMAT)platformData.m_renderTargetFormat, multiSampleType);
+					unsigned int hizTileSize = XGHierarchicalZSize(pTexture->Width(), pTexture->Height(), multiSampleType);
+					unsigned int bIsColorBuffer = pTexture->m_flags & RND_TEXTUREUSAGE_COLORBUFFER;
+					eRndAllocationPolicy allocPolicy = bIsColorBuffer ? RND_MEM_ALLOC_FROMTOP : RND_MEM_ALLOC_FROMBOTTOM;
+					bool bAllocHiZ = !bIsColorBuffer;
 					TRndPool* pAllocation = s_pEDRAMHeap->AllocEDRAM(colorTileSize, hizTileSize, allocPolicy, bAllocHiZ);
 
 
@@ -559,25 +559,25 @@ void TRndPlatformDriver::AllocateEDRAMForRenderTargets(const TRndFrameBuffer& ne
 
 
 
-					unsigned int colorLocation, hiZLocation;
-					pAllocation->GetEDRAMAddress(colorLocation, hiZLocation);
+					unsigned int colorTile, hiZTile;
+					pAllocation->GetEDRAMAddress(colorTile, hiZTile);
 					if (!bAllocHiZ)
-						hiZLocation = 0;
+						hiZTile = 0;
 
 
-					pLocation = &s_liveSurfaces[s_numLiveSurfaces++];
+					pCache = &s_liveSurfaces[s_numLiveSurfaces++];
 
-					pLocation->m_pTexture = pTexture;
-					pLocation->m_pPool = pAllocation;
-					platform.m_pEDRAMLocation = pLocation;
+					pCache->m_pTexture = pTexture;
+					pCache->m_pPool = pAllocation;
+					platformData.m_pEDRAMLocation = pCache;
 
 
 					unsigned int retVal;
 
 					if (pTexture->m_flags & RND_TEXTUREUSAGE_COLORBUFFER)
-						retVal = CreateRenderTarget(pTexture->Width(), height, platform.m_renderTargetFormat, sampleFormat, 0, &platform.m_pRenderTargetSurfaceHandle, colorLocation);
+						retVal = CreateRenderTarget(pTexture->Width(), surfaceHeight, platformData.m_renderTargetFormat, multiSampleType, 0, &platformData.m_pRenderTargetSurfaceHandle, colorTile);
 					else
-						retVal = CreateDepthStencil(pTexture->Width(), height, platform.m_renderTargetFormat, sampleFormat, 0, &platform.m_pRenderTargetSurfaceHandle, colorLocation, hiZLocation);
+						retVal = CreateDepthStencil(pTexture->Width(), surfaceHeight, platformData.m_renderTargetFormat, multiSampleType, 0, &platformData.m_pRenderTargetSurfaceHandle, colorTile, hiZTile);
 
 					if (retVal != D3D_OK)
 					{
@@ -585,9 +585,9 @@ void TRndPlatformDriver::AllocateEDRAMForRenderTargets(const TRndFrameBuffer& ne
 						while (!FreeOldSurfaces()) {}
 
 						if (pTexture->m_flags & RND_TEXTUREUSAGE_COLORBUFFER)
-							retVal = CreateRenderTarget(pTexture->Width(), height, platform.m_renderTargetFormat, sampleFormat, 0, &platform.m_pRenderTargetSurfaceHandle, colorLocation);
+							retVal = CreateRenderTarget(pTexture->Width(), surfaceHeight, platformData.m_renderTargetFormat, multiSampleType, 0, &platformData.m_pRenderTargetSurfaceHandle, colorTile);
 						else
-							retVal = CreateDepthStencil(pTexture->Width(), height, platform.m_renderTargetFormat, sampleFormat, 0, &platform.m_pRenderTargetSurfaceHandle, colorLocation, hiZLocation);
+							retVal = CreateDepthStencil(pTexture->Width(), surfaceHeight, platformData.m_renderTargetFormat, multiSampleType, 0, &platformData.m_pRenderTargetSurfaceHandle, colorTile, hiZTile);
 
 						ASSERTMSG(retVal == D3D_OK, "Couldn't allocate D3D surface!!!");
 					}
@@ -597,23 +597,23 @@ void TRndPlatformDriver::AllocateEDRAMForRenderTargets(const TRndFrameBuffer& ne
 						if (retVal == D3D_OK)
 						{
 
-							if (height != pTexture->Height())
+							if (surfaceHeight != pTexture->Height())
 							{
-								retVal = CreateDepthStencil(pTexture->Width(), pTexture->Height(), platform.m_renderTargetFormat, sampleFormat, 0, &platform.m_pZPrePassSurfaceHandle, colorLocation, hiZLocation);
+								retVal = CreateDepthStencil(pTexture->Width(), pTexture->Height(), platformData.m_renderTargetFormat, multiSampleType, 0, &platformData.m_pZPrePassSurfaceHandle, colorTile, hiZTile);
 
 								if (retVal != D3D_OK)
 								{
 
 									while (!FreeOldSurfaces()) {}
 
-									retVal = CreateDepthStencil(pTexture->Width(), pTexture->Height(), platform.m_renderTargetFormat, sampleFormat, 0, &platform.m_pZPrePassSurfaceHandle, colorLocation, hiZLocation);
+									retVal = CreateDepthStencil(pTexture->Width(), pTexture->Height(), platformData.m_renderTargetFormat, multiSampleType, 0, &platformData.m_pZPrePassSurfaceHandle, colorTile, hiZTile);
 
 									ASSERTMSG(retVal == D3D_OK, "Couldn't allocate D3D surface!!!");
 								}
 							}
 							else
 							{
-								platform.m_pZPrePassSurfaceHandle = platform.m_pRenderTargetSurfaceHandle;
+								platformData.m_pZPrePassSurfaceHandle = platformData.m_pRenderTargetSurfaceHandle;
 							}
 						}
 					}
@@ -627,18 +627,18 @@ void TRndPlatformDriver::AllocateEDRAMForRenderTargets(const TRndFrameBuffer& ne
 
 
 
-				pLocation->m_mipLevel = newFrameBuffer.m_buffer[newIdx].m_mipLevel;
-				pLocation->m_faceID = newFrameBuffer.m_buffer[newIdx].m_faceID;
+				pCache->m_mipLevel = renderTarget.m_mipLevel;
+				pCache->m_faceID = renderTarget.m_faceID;
 			}
 
-
-			if (pTexture->m_pSharedDepth)
+			TRndTexture* pSharedDepth = pTexture->m_pSharedDepth;
+			if (pSharedDepth)
 			{
 
-				pTexture->m_pSharedDepth->m_platformSpecific.m_renderTargetRefCounter++;
+				pSharedDepth->m_platformSpecific.m_renderTargetRefCounter++;
 			}
 
-			platform.m_renderTargetIndex = newIdx;
+			platformData.m_renderTargetIndex = newIdx;
 		}
 
 		newBufferFlags >>= 1;

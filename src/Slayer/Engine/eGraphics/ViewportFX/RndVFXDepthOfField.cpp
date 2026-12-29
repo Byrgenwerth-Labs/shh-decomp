@@ -12,12 +12,13 @@
 #include "../../../Standard/StdMathTrig.h"
 
 #ifdef _XBOX
-static TRndRenderTargetGroup* s_pRenderTargetGroup = NULL;
 static TRndTexture* s_pBlurQuarter = NULL;
 static TRndTexture* s_pBlurSixteenth[2] = {};
-static unsigned int gs_shadersReferenceCounter = 0;
+static TRndTexture* gpBackbuffer = NULL;
 static TRndVShader* gs_pVShaders[1] = {};
 static TRndPShader* gs_pPShaders[4] = {};
+static TRndRenderTargetGroup* s_pRenderTargetGroup = NULL;
+static unsigned int gs_shadersReferenceCounter = 0;
 #else
 static TRndRenderTargetGroup* s_pRenderTargetGroup;
 static TRndTexture* s_pBlurQuarter;
@@ -80,11 +81,13 @@ static const char* gs_pPShaderNames[] =
 
 
 
-
-
-void TRndVFXDepthOfField::PreAllocateTextures() // FUNCTION: SHH 0x1115ddc0 // STUB: SHH360 0x8297aa38
+void TRndVFXDepthOfField::PreAllocateTextures() // FUNCTION: SHH 0x1115ddc0 // FUNCTION: SHH360 0x8297aa38
 {
+#ifndef _XBOX
 	ASSERTMSG(!s_pRenderTargetGroup, "We already have a texture group!");
+#else
+	ASSERTMSG(!s_pRenderTargetGroup, "We already have a texture group!");
+#endif
 	s_pRenderTargetGroup = TRndRenderTargetGroup::CreateAndOpen();
 	if (s_pRenderTargetGroup)
 	{
@@ -111,24 +114,21 @@ void TRndVFXDepthOfField::PreAllocateTextures() // FUNCTION: SHH 0x1115ddc0 // S
 
 
 
-
-
-
 }
 
 
-void TRndVFXDepthOfField::Init() // FUNCTION: SHH 0x1115dfa0 // STUB: SHH360 0x8297ada0
+void TRndVFXDepthOfField::Init() // FUNCTION: SHH 0x1115dfa0 // FUNCTION: SHH360 0x8297ada0
 {
 	if (gs_shadersReferenceCounter == 0)
 	{
 		Mem_PushCategory("TRndVFXDepthOfField", MEMORYGROUP_RENDERER_SYSTEM);
 		LoadShaders();
+#ifdef _XBOX
+		gpBackbuffer = TRndDisplayManager::GetBackBufferRenderTarget();
+#endif
 		Mem_PopCategory("TRndVFXDepthOfField");
 	}
 	++gs_shadersReferenceCounter;
-
-
-
 
 
 
@@ -216,23 +216,23 @@ TRndVFXDepthOfField::TRndVFXDepthOfField() // FUNCTION: SHH 0x1115e120 // FUNCTI
 }
 
 
-
-void TRndVFXDepthOfField::Render() // FUNCTION: SHH 0x1115e190 // the four render targets are implicit TRndFrameBuffer conversions (X360 _d one line each); MCeiling copies its result through a temp (X360 _d line 300); needs the X360 `const unsigned int` setter parameters in RndStateStack_DX9.hpp // STUB: SHH360 0x8297af88
+void TRndVFXDepthOfField::Render() // FUNCTION: SHH 0x1115e190 // STUB: SHH360 0x8297af88 // Operand order differs in the inlined render state updates.
 {
 	if (m_DOFPower <= 0.0)
 		return;
-
 	TRndProfile::BeginGPUSample("DepthOfField");
 	if (!m_bRenderedThisFrame)
 	{
 		const TMatrix4x4& projectionMatrix = TRndCameraState::GetCurrent()->GetProjMatrix(); // R36: Updates the dirty camera before switching contexts.
-
 		s_pRenderTargetGroup->Enable();
 		TRndCameraState::PushCurrent(NULL);
 		TRndCameraState::BeginContext(0, false);
-
 		TRndCameraState::SetWorldMtx(NULL);
+#ifdef _XBOX
+		TRndCameraState::SetCameraMtx(TMatrix4::IDENTITY, TMatrix4::IDENTITY);
+#else
 		TRndCameraState::SetCameraMtx(TMatrix4::IDENTITY);
+#endif
 		TRndCameraState::SetProjectionMtx(TMatrix4x4::IDENTITY);
 
 		TRndDriver::AlphaTestEnable_Set(false);
@@ -240,43 +240,59 @@ void TRndVFXDepthOfField::Render() // FUNCTION: SHH 0x1115e190 // the four rende
 		TRndDriver::DepthFunc_Set(D3DCMP_NEVER);
 		TRndDriver::CullMode_Set(D3DCULL_NONE);
 		TRndDriver::DepthTest_Set(false, false);
-
 		TRndDriver::SetSamplerState(0, RND_SMP_ADDRESSU, D3DTADDRESS_CLAMP);
 		TRndDriver::SetSamplerState(0, RND_SMP_ADDRESSV, D3DTADDRESS_CLAMP);
 		TRndDriver::SetSamplerState(0, RND_SMP_MAGFILTER, D3DTEXF_LINEAR);
 		TRndDriver::SetSamplerState(0, RND_SMP_MINFILTER, D3DTEXF_LINEAR);
 		TRndDriver::SetSamplerState(0, RND_SMP_MIPFILTER, D3DTEXF_NONE);
-
 		TRndDriver::SetSamplerState(1, RND_SMP_ADDRESSU, D3DTADDRESS_CLAMP);
 		TRndDriver::SetSamplerState(1, RND_SMP_ADDRESSV, D3DTADDRESS_CLAMP);
 		TRndDriver::SetSamplerState(1, RND_SMP_MAGFILTER, D3DTEXF_POINT);
 		TRndDriver::SetSamplerState(1, RND_SMP_MINFILTER, D3DTEXF_POINT);
 		TRndDriver::SetSamplerState(1, RND_SMP_MIPFILTER, D3DTEXF_NONE);
-
 		enum { PS_DEPTH_COEFFS = 0, PS_INV_WIDTH_HEIGHT = 1, PS_PLANE_DISTANCES = 2 };
 		// The shader reads three plane values and two texel-size values from these registers.
 		float planeDistances[4];
+#ifdef _XBOX
+		if (m_focusPlane > m_nearPlane) planeDistances[0] = 1.0f / (m_focusPlane - m_nearPlane); else planeDistances[0] = 0.0f;
+		planeDistances[1] = m_focusPlane;
+		if (m_farPlane > m_focusPlane) planeDistances[2] = 1.0f / (m_farPlane - m_focusPlane); else planeDistances[2] = 0.0f;
+#else
 		if (m_focusPlane > m_nearPlane) planeDistances[0] = 1.0 / (m_focusPlane - m_nearPlane); else planeDistances[0] = 0.0f;
 		planeDistances[1] = m_focusPlane;
 		if (m_farPlane > m_focusPlane) planeDistances[2] = 1.0 / (m_farPlane - m_focusPlane); else planeDistances[2] = 0.0f;
+#endif
 		TRndDriver::SetPixelShaderConstant(PS_PLANE_DISTANCES, planeDistances, 0, 1, 1);
 		TRndDriver::SetPixelShaderConstant(PS_DEPTH_COEFFS, s_currentDepthCoeffs, 0, 1, 1);
 		TRndDriver::SetDepthTexture(2, TRndDisplayManager::GetDefaultDepthBuffer(), false);
-
 		float invWidthHeight[4];
+#ifdef _XBOX
+		invWidthHeight[0] = 1.0f / float(TRndDisplayManager::GetBackBufferRenderTarget()->Width());
+		invWidthHeight[1] = 1.0f / float(TRndDisplayManager::GetBackBufferRenderTarget()->Height());
+#else
 		invWidthHeight[0] = 1.0 / float(TRndDisplayManager::GetBackBufferRenderTarget()->Width());
 		invWidthHeight[1] = 1.0 / float(TRndDisplayManager::GetBackBufferRenderTarget()->Height());
+#endif
 		TRndDriver::SetPixelShader(gs_pPShaders[1]);
 		TRndDriver::SetPixelShaderConstant(PS_INV_WIDTH_HEIGHT, invWidthHeight, 0, 1, 1);
+#ifdef _XBOX
+		TRndDriver::SetTexture(0, gpBackbuffer);
+#else
 		TRndDriver::SetTexture(0, TRndDisplayManager::GetBackBufferRenderTarget());
+#endif
 
 		s_pBlurQuarter->SetDiscardFlag();
 		TRndCameraState::SetRenderTarget(s_pBlurQuarter, true);
 
 		DrawQuad(0.0f, 0.0f, 1.0f, 1.0f);
 
+#ifdef _XBOX
+		invWidthHeight[0] = 2.0f / float(TRndDisplayManager::GetBackBufferRenderTarget()->Width());
+		invWidthHeight[1] = 2.0f / float(TRndDisplayManager::GetBackBufferRenderTarget()->Height());
+#else
 		invWidthHeight[0] = 2.0 / float(TRndDisplayManager::GetBackBufferRenderTarget()->Width());
 		invWidthHeight[1] = 2.0 / float(TRndDisplayManager::GetBackBufferRenderTarget()->Height());
+#endif
 		TRndDriver::SetPixelShader(gs_pPShaders[0]);
 		TRndDriver::SetPixelShaderConstant(PS_INV_WIDTH_HEIGHT, invWidthHeight, 0, 1, 1);
 		TRndDriver::SetSamplerState(1, RND_SMP_MIPFILTER, D3DTEXF_NONE);
@@ -286,26 +302,27 @@ void TRndVFXDepthOfField::Render() // FUNCTION: SHH 0x1115e190 // the four rende
 		TRndCameraState::SetRenderTarget(s_pBlurSixteenth[0], true);
 
 		DrawQuad(0.0f, 0.0f, 1.0f, 1.0f);
-
-
 		int passesRequired = MCeiling(m_DOFPower * m_DOFPower / 0.7071068f);
 		int blurCount = 0;
 		int destinationBlurIndex = 1;
 		TRndDriver::SetPixelShader(gs_pPShaders[2]);
+#ifdef _XBOX
+		invWidthHeight[0] = 4.0f / float(TRndDisplayManager::GetBackBufferRenderTarget()->Width());
+		invWidthHeight[1] = 4.0f / float(TRndDisplayManager::GetBackBufferRenderTarget()->Height());
+#else
 		invWidthHeight[0] = 4.0 / float(TRndDisplayManager::GetBackBufferRenderTarget()->Width());
 		invWidthHeight[1] = 4.0 / float(TRndDisplayManager::GetBackBufferRenderTarget()->Height());
+#endif
 		TRndDriver::SetPixelShaderConstant(PS_INV_WIDTH_HEIGHT, invWidthHeight, 0, 1, 1);
 		while (blurCount < passesRequired)
 		{
 			TRndDriver::SetTexture(1, s_pBlurSixteenth[!destinationBlurIndex]);
 			s_pBlurSixteenth[destinationBlurIndex]->SetDiscardFlag();
 			TRndCameraState::SetRenderTarget(s_pBlurSixteenth[destinationBlurIndex], true);
-
 			DrawQuad(0.0f, 0.0f, 1.0f, 1.0f);
 			++blurCount;
 			destinationBlurIndex = !destinationBlurIndex;
 		}
-
 		TRndDriver::SetSamplerState(1, RND_SMP_ADDRESSU, D3DTADDRESS_CLAMP);
 		TRndDriver::SetSamplerState(1, RND_SMP_ADDRESSV, D3DTADDRESS_CLAMP);
 		TRndDriver::SetSamplerState(1, RND_SMP_MAGFILTER, D3DTEXF_LINEAR);
@@ -313,7 +330,11 @@ void TRndVFXDepthOfField::Render() // FUNCTION: SHH 0x1115e190 // the four rende
 		TRndDriver::SetSamplerState(1, RND_SMP_MIPFILTER, D3DTEXF_NONE);
 		TRndDriver::SetTexture(1, s_pBlurSixteenth[!destinationBlurIndex]);
 		TRndDriver::SetPixelShader(gs_pPShaders[3]);
+#ifdef _XBOX
+		gpBackbuffer->SetDiscardFlag();
+#else
 		TRndDisplayManager::GetBackBufferRenderTarget()->SetDiscardFlag();
+#endif
 		TRndCameraState::SetRenderTarget(TRndDisplayManager::GetBackBufferRenderTarget(), true);
 
 		DrawQuad(0.0f, 0.0f, 1.0f, 1.0f);
@@ -367,13 +388,9 @@ void TRndVFXDepthOfField::Render() // FUNCTION: SHH 0x1115e190 // the four rende
 
 
 
-
-
 }
 
-
-
-void TRndVFXDepthOfField::Release() // FUNCTION: SHH 0x1115eae0 // STUB: SHH360 0x8297ae18
+void TRndVFXDepthOfField::Release() // FUNCTION: SHH 0x1115eae0 // FUNCTION: SHH360 0x8297ae18
 {
 	if (gs_shadersReferenceCounter)
 		--gs_shadersReferenceCounter;

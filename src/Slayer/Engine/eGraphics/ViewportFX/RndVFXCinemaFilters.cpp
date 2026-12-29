@@ -24,8 +24,13 @@ struct TRndBloomBand
 	{
 		width = w;
 		height = h;
+#ifdef _XBOX
+		invWidth = 1.0f / static_cast<int>(w);
+		invHeight = 1.0f / static_cast<int>(h);
+#else
 		invWidth = static_cast<float>(1.0 / static_cast<float>(static_cast<int>(w)));
 		invHeight = static_cast<float>(1.0 / static_cast<float>(static_cast<int>(h)));
+#endif
 		format = f;
 		pTexture = 0;
 	}
@@ -45,16 +50,29 @@ static const char* s_mainShaderNames[] =
 	"PS_Main1000", "PS_Main1001", "PS_Main1010", "PS_Main1011",
 	"PS_Main1100", "PS_Main1101", "PS_Main1110", "PS_Main1111"
 };
+#ifdef _XBOX
+static unsigned int s_numBloomBands = 0;
+static TRndVShader* s_pVShaders[1] = {};
+static TRndPShader* s_pMainShaders[16] = {};
+static TRndPShader* s_pFilterShaders[6] = {};
+static unsigned int s_referenceCount = 0;
+static TRndTexture* s_pAverageLuminanceTexture = NULL;
+static TRndTexture* s_pDampenedLuminanceTexture = NULL;
+static TRndTexture* s_pTonemappedLuminanceTexture = NULL;
+static TRndRenderTargetGroup* s_pRenderTargetGroup = NULL;
+static TRndBloomBand s_backBuffer;
+#else
 static TRndVShader* s_pVShaders[1];
 static TRndPShader* s_pFilterShaders[6];
 static TRndPShader* s_pMainShaders[16];
 static unsigned int s_referenceCount;
-static TVector2 s_noiseOffsets[CINEMA_FILTER_NOISE_FRAMES];
 static TRndRenderTargetGroup* s_pRenderTargetGroup;
 static TRndTexture* s_pAverageLuminanceTexture;
 static TRndTexture* s_pDampenedLuminanceTexture;
 static TRndTexture* s_pTonemappedLuminanceTexture;
 static unsigned int s_numBloomBands;
+#endif
+static TVector2 s_noiseOffsets[CINEMA_FILTER_NOISE_FRAMES];
 static TRndBloomBand s_bloomBands[RND_BLOOM_MAXTEXTUREBANDS];
 
 #include "../platform_specific/dx9/RndDriver_DX9.hpp"
@@ -120,33 +138,11 @@ static TVector4 g_PoissonScaled[8];
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+#ifdef _XBOX
+static const TRndPixelFormat luminanceFormat = RND_PIXELFORMAT_32BIT_HDR;
+#else
+static const TRndPixelFormat luminanceFormat = RND_PIXELFORMAT_64BIT_HALF;
+#endif
 
 
 
@@ -162,7 +158,11 @@ static TVector4 g_PoissonScaled[8];
 
 enum { RND_NUM_CINEMA_FILTER_PS = 16 };
 // Picks the PS_Main permutation for the enabled filters; s_mainShaderNames spell the bits in this order.
+#ifdef _XBOX
+static __forceinline TRndPShader* GetFinalCombineShader(bool toneMap, bool colorTint, bool brightnessContrast, bool filmGrain)
+#else
 static TRndPShader* GetFinalCombineShader(bool toneMap, bool colorTint, bool brightnessContrast, bool filmGrain) // FUNCTION: SHH 0x1115d590 static GetFinalCombineShader
+#endif
 {
 	const unsigned int toneMapBit = 8;
 	const unsigned int colorTintBit = 4;
@@ -183,8 +183,8 @@ static TRndPShader* GetFinalCombineShader(bool toneMap, bool colorTint, bool bri
 
 
 
-// The cinema-filter shader selection helper needs recovery.
-void TRndVFXCinemaFilters::PreAllocateTextures() // FUNCTION: SHH 0x1115b830 // STUB: SHH360 0x82975578
+
+void TRndVFXCinemaFilters::PreAllocateTextures() // FUNCTION: SHH 0x1115b830 // STUB: SHH360 0x82975578 // The two texture allocation assertions are one line later on Xbox.
 {
 	ASSERTMSG(!s_pRenderTargetGroup, "We already have a texture group!");
 	unsigned int width = TRndDisplayManager::GetBackBufferRenderTarget()->Width();
@@ -213,12 +213,12 @@ void TRndVFXCinemaFilters::PreAllocateTextures() // FUNCTION: SHH 0x1115b830 // 
 	unsigned int lumWidth = s_bloomBands[s_numBloomBands - 1].width;
 	unsigned int lumHeight = s_bloomBands[s_numBloomBands - 1].height;
 	s_pDampenedLuminanceTexture = new TRndTexture;
-	s_pDampenedLuminanceTexture->Allocate("Dampened Luminance Texture", lumWidth, lumHeight, 1, ST_TEXTUREDIMENSION_2D, RND_PIXELFORMAT_64BIT_HALF, RND_TEXTUREUSAGE_TEXTURE | RND_TEXTUREUSAGE_RENDERTARGET, 1);
+	s_pDampenedLuminanceTexture->Allocate("Dampened Luminance Texture", lumWidth, lumHeight, 1, ST_TEXTUREDIMENSION_2D, luminanceFormat, RND_TEXTUREUSAGE_TEXTURE | RND_TEXTUREUSAGE_RENDERTARGET, 1);
 	s_pRenderTargetGroup = TRndRenderTargetGroup::CreateAndOpen();
 	if (s_pRenderTargetGroup)
 	{
-		s_pAverageLuminanceTexture = s_pRenderTargetGroup->PreAllocate("Average Luminance Texture", lumWidth, lumHeight, 1, ST_TEXTUREDIMENSION_2D, RND_PIXELFORMAT_64BIT_HALF, RND_TEXTUREUSAGE_TEXTURE | RND_TEXTUREUSAGE_RENDERTARGET, 1);
-		s_pTonemappedLuminanceTexture = s_pRenderTargetGroup->PreAllocate("Tonemapped Luminance Texture", lumWidth, lumHeight, 1, ST_TEXTUREDIMENSION_2D, RND_PIXELFORMAT_64BIT_HALF, RND_TEXTUREUSAGE_TEXTURE | RND_TEXTUREUSAGE_RENDERTARGET, 1);
+		s_pAverageLuminanceTexture = s_pRenderTargetGroup->PreAllocate("Average Luminance Texture", lumWidth, lumHeight, 1, ST_TEXTUREDIMENSION_2D, luminanceFormat, RND_TEXTUREUSAGE_TEXTURE | RND_TEXTUREUSAGE_RENDERTARGET, 1);
+		s_pTonemappedLuminanceTexture = s_pRenderTargetGroup->PreAllocate("Tonemapped Luminance Texture", lumWidth, lumHeight, 1, ST_TEXTUREDIMENSION_2D, luminanceFormat, RND_TEXTUREUSAGE_TEXTURE | RND_TEXTUREUSAGE_RENDERTARGET, 1);
 		for (unsigned int i = 0; i < s_numBloomBands; ++i)
 		{
 			TRndBloomBand* pBand = &s_bloomBands[i];
@@ -274,18 +274,18 @@ void TRndVFXCinemaFilters::PreAllocateTextures() // FUNCTION: SHH 0x1115b830 // 
 
 
 
-
-
-
-
-
-
-
 void TRndVFXCinemaFilters::Init() // FUNCTION: SHH 0x1115bc60 // STUB: SHH360 0x82975200
 {
 	if (!s_referenceCount)
 	{
 		Mem_PushCategory("TRndVFXCinemaFilters", MEMORYGROUP_RENDERER_SYSTEM);
+#ifdef _XBOX
+		TRndTexture* pBackBuffer = TRndDisplayManager::GetBackBufferRenderTarget();
+		s_backBuffer = TRndBloomBand(pBackBuffer->Width(), pBackBuffer->Height(), pBackBuffer->PixelFormat());
+
+
+		s_backBuffer.pTexture = pBackBuffer;
+#endif
 		TVector2* pOffset = s_noiseOffsets;
 		for (int i = 0; i < CINEMA_FILTER_NOISE_FRAMES; ++i)
 		{
@@ -309,7 +309,7 @@ void TRndVFXCinemaFilters::Init() // FUNCTION: SHH 0x1115bc60 // STUB: SHH360 0x
 
 }
 
-void TRndVFXCinemaFilters::LoadShaders() // FUNCTION: SHH 0x1115bdc0 // STUB: SHH360 0x82975380
+void TRndVFXCinemaFilters::LoadShaders() // FUNCTION: SHH 0x1115bdc0 // FUNCTION: SHH360 0x82975380
 {
 	for (unsigned short i = 0; i < 1; ++i)
 		s_pVShaders[i] = TRndShaderLib::GetVShaderByName("M_Common", s_vShaderNames[i]);
@@ -320,7 +320,7 @@ void TRndVFXCinemaFilters::LoadShaders() // FUNCTION: SHH 0x1115bdc0 // STUB: SH
 
 }
 
-void TRndVFXCinemaFilters::UnloadShaders() // FUNCTION: SHH 0x1115bea0 // STUB: SHH360 0x82975448
+void TRndVFXCinemaFilters::UnloadShaders() // FUNCTION: SHH 0x1115bea0 // FUNCTION: SHH360 0x82975448
 {
 	for (unsigned short i = 0; i < 1; ++i)
 	{
@@ -407,7 +407,7 @@ void TRndVFXCinemaFilters::PreRenderUpdateState() // FUNCTION: SHH 0x1115c1b0 //
 
 
 
-void TRndVFXCinemaFilters::Release() // FUNCTION: SHH 0x1115c240 // STUB: SHH360 0x82975a28
+void TRndVFXCinemaFilters::Release() // FUNCTION: SHH 0x1115c240 // FUNCTION: SHH360 0x82975a28
 {
 	if (s_referenceCount)
 		--s_referenceCount;
@@ -482,25 +482,21 @@ void TRndVFXCinemaFilters::Release() // FUNCTION: SHH 0x1115c240 // STUB: SHH360
 
 
 
-
-
-
-
-
-
-
-void TRndVFXCinemaFilters::SetFilmGrainParams(TResource<TRndTexture>& noiseTexture, float intensity, float xScale, float yScale, float frameRate) // FUNCTION: SHH 0x1115c440 // STUB: SHH360 0x82975548
+void TRndVFXCinemaFilters::SetFilmGrainParams(TResource<TRndTexture>& noiseTexture, float intensity, float xScale, float yScale, float frameRate) // FUNCTION: SHH 0x1115c440 // FUNCTION: SHH360 0x82975548
 {
 	m_grainIntensity = intensity;
 	m_pFilmGrainNoiseTexture = noiseTexture;
+#ifdef _XBOX
+	m_grainWidthScale = 1.0f / xScale;
+	m_grainHeightScale = 1.0f / yScale;
+	m_grainFrameTime = 1.0f / frameRate;
+#else
 	m_grainWidthScale = 1.0 / xScale;
 	m_grainHeightScale = 1.0 / yScale;
 	m_grainFrameTime = 1.0 / frameRate;
+#endif
 }
-
-
-
-void TRndVFXCinemaFilters::CalculateBloomTexturesAndCombine() // FUNCTION: SHH 0x1115c4d0 // STUB: SHH360 0x82975bc0
+void TRndVFXCinemaFilters::CalculateBloomTexturesAndCombine() // FUNCTION: SHH 0x1115c4d0 // STUB: SHH360 0x82975bc0 // Bloom filter arithmetic and render state operands differ.
 {
 	if (m_enableBloom)
 	{
@@ -512,7 +508,11 @@ void TRndVFXCinemaFilters::CalculateBloomTexturesAndCombine() // FUNCTION: SHH 0
 		else
 			params[0] = 1000.0f;
 		TRndDriver::SetPixelShaderConstant(2, params, 0, 1, 1);
+#ifdef _XBOX
+		TRndDriver::SetTexture(0, s_backBuffer.pTexture);
+#else
 		TRndDriver::SetTexture(0, TRndDisplayManager::GetBackBufferRenderTarget());
+#endif
 		TRndDriver::SetSamplerState(0, RND_SMP_MAGFILTER, D3DTEXF_POINT);
 		TRndDriver::SetSamplerState(0, RND_SMP_MINFILTER, D3DTEXF_POINT);
 		TRndDriver::DisableTexture(1);
@@ -545,7 +545,11 @@ void TRndVFXCinemaFilters::CalculateBloomTexturesAndCombine() // FUNCTION: SHH 0
 		}
 		TRndProfile::EndGPUSample();
 
+#ifdef _XBOX
+		TRndCameraState::SetRenderTarget(TRndFrameBuffer(s_backBuffer.pTexture, false), true);
+#else
 		TRndCameraState::SetRenderTarget(TRndFrameBuffer(TRndDisplayManager::GetBackBufferRenderTarget(), false), true);
+#endif
 		TRndDriver::SetPixelShader(s_pFilterShaders[4]);
 		params[0] = m_bloomBand1Intensity;
 		params[1] = m_bloomBand2Intensity;
@@ -589,16 +593,7 @@ void TRndVFXCinemaFilters::CalculateBloomTexturesAndCombine() // FUNCTION: SHH 0
 
 
 
-
-
-
-
-
-
-
-
-
-void TRndVFXCinemaFilters::CalculateAverageLuminanceTexture() // FUNCTION: SHH 0x1115c910 // STUB: SHH360 0x82977658
+void TRndVFXCinemaFilters::CalculateAverageLuminanceTexture() // FUNCTION: SHH 0x1115c910 // STUB: SHH360 0x82977658 // Two render state mask operations reverse their operands.
 {
 	unsigned int firstBandID = 3;
 	TRndProfile::BeginGPUSample("Tonemap_Downsample");
@@ -729,24 +724,24 @@ void TRndVFXCinemaFilters::CalculateAverageLuminanceTexture() // FUNCTION: SHH 0
 
 
 
-
-
-void TRndVFXCinemaFilters::Render() // FUNCTION: SHH 0x1115cd80 // STUB: SHH360 0x82979030
+void TRndVFXCinemaFilters::Render() // FUNCTION: SHH 0x1115cd80 // STUB: SHH360 0x82979030 // The inlined shader index assertion is one line later on Xbox.
 {
 	float params[4];
 	if (s_bRefreshAll)
 		gFirstFrame = true;
-
 	if (TRndDisplayManager::DebugRenderModeEnabled(RND_DEBUGMODE_NOHDR) && TRndDisplayManager::DebugRenderModeEnabled(RND_DEBUGMODE_NOCOLORCONTROL))
 		return;
-
 	if (m_bRenderedThisFrame == false)
 	{
 		s_pRenderTargetGroup->Enable();
 		TRndCameraState::PushCurrent(NULL);
 		TRndCameraState::BeginContext(0, false);
 		TRndCameraState::SetWorldMtx(NULL);
+#ifdef _XBOX
+		TRndCameraState::SetCameraMtx(TMatrix4::IDENTITY, TMatrix4::IDENTITY);
+#else
 		TRndCameraState::SetCameraMtx(TMatrix4::IDENTITY);
+#endif
 		TRndCameraState::SetProjectionMtx(TMatrix4x4::IDENTITY);
 
 		TRndDriver::AlphaTestEnable_Set(false);
@@ -780,7 +775,11 @@ void TRndVFXCinemaFilters::Render() // FUNCTION: SHH 0x1115cd80 // STUB: SHH360 
 		}
 
 		// Keep a copy of the scene; the final combine reads it while writing the back buffer.
+#ifdef _XBOX
+		s_bloomBands[0].pTexture->CopyBuffer(s_backBuffer.pTexture, NULL, NULL);
+#else
 		s_bloomBands[0].pTexture->CopyBuffer(TRndDisplayManager::m_pBackBufferRenderTarget, NULL, NULL);
+#endif
 
 		if (m_enableToneMap)
 		{

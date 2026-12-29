@@ -8,6 +8,16 @@ struct TRndRenderable;
 struct TProcessedSkinnedRenderable;
 #ifdef _XBOX
 #include "../platform_specific/dx9/RndResource_DX9.h"
+struct TProcessedSkinnedRenderable
+{
+	TRndRenderable* renderable;
+	D3DVertexBuffer* vbHandle;
+	unsigned int vbOffset;
+	int numberOfMatrices;
+
+	TProcessedSkinnedRenderable()
+		: renderable(NULL), vbHandle(NULL), vbOffset(0), numberOfMatrices(0) {}
+};
 #else
 struct TRndVertexBufferResource;
 #endif

@@ -37,7 +37,7 @@ public:
 #include "../../system/RndMemory.h"
 #include "RndDriver_DX9.hpp"
 
-inline void TRndProfile::BeginGPUSample(const char* name)
+RND_FORCEINLINE void TRndProfile::BeginGPUSample(const char* name)
 {
 	if (TRndDisplayManager::DebugRenderModeEnabled((TRndDebugMode)0x80000))
 	{
@@ -75,7 +75,7 @@ inline void TRndProfile::EndSample()
 	m_accumulatedTicks = ticks - m_ticks;
 }
 
-inline void TRndProfile::EndGPUSample()
+RND_FORCEINLINE void TRndProfile::EndGPUSample()
 {
 	if (TRndDisplayManager::DebugRenderModeEnabled((TRndDebugMode)0x80000))
 	{

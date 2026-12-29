@@ -1141,7 +1141,7 @@ void TRndPortalAgent::PutObjectsInSectors() // FUNCTION: SHH 0x11110470 // STUB:
 }
 #include "../debugandprofile/RndDebug.h"
 
-void TRndPortalAgent::CacheSector(TRndSector* pSector, TBoundBox& worldBound) // FUNCTION: SHH 0x11110820 // STUB: SHH360 0x82938708
+void TRndPortalAgent::CacheSector(TRndSector* pSector, TBoundBox& worldBound) // FUNCTION: SHH 0x11110820 // FUNCTION: SHH360 0x82938708
 {
 	pSector->ClearSceneManagementFlags();
 
@@ -1153,15 +1153,12 @@ void TRndPortalAgent::CacheSector(TRndSector* pSector, TBoundBox& worldBound) //
 			TRndDebug::DrawSectorBoxes(pSector);
 		}
 
-
 		if (pSector->m_bApplyAmbientTint)
 		{
 			const TRGB& ambientTint = pSector->m_ambientTint;
 			const TRGB& ambientOffset = pSector->m_ambientAdd;
 			unsigned int numModels = pSector->m_numModels;
 			TResource<TRndModel>* pModelArray = pSector->m_pModels;
-
-
 
 			while (numModels--)
 			{
@@ -1170,8 +1167,6 @@ void TRndPortalAgent::CacheSector(TRndSector* pSector, TBoundBox& worldBound) //
 				++pModelArray;
 			}
 		}
-
-
 
 		if (!pSector->IsInvisible())
 		{
@@ -1194,13 +1189,18 @@ void TRndPortalAgent::CacheSector(TRndSector* pSector, TBoundBox& worldBound) //
 	}
 	else
 	{
+#ifdef _XBOX
 		ASSERTMSG(s_numSkyboxSectors < RND_SKYBOXSECTORS_MAX, "Too many skybox sectors!");
+#else
+
+
+		ASSERTMSG(s_numSkyboxSectors < RND_SKYBOXSECTORS_MAX, "Too many skybox sectors!");
+#endif
 		s_pSkyBoxSectors[s_numSkyboxSectors++] = pSector;
 	}
 }
 void TRndPortalAgent::PreCacheStatic() // FUNCTION: SHH 0x11110a40 // STUB: SHH360 0x8293f2e0
 {
-
 
 
 	RND_PUSH_TIMER("Portal_PreCache");
@@ -1516,20 +1516,20 @@ void TRndPortalAgent::CreateSunLight() // FUNCTION: SHH 0x11111a10 // FUNCTION: 
 	}
 }
 
-
-void TRndPortalAgent::PushHullStack(TRndSector** ppSector, const unsigned int numSectors, TRndConvexHull& hull, unsigned int sectorVisibilityFlags) // FUNCTION: SHH 0x11111b40 // STUB: SHH360 0x82935b48
+void TRndPortalAgent::PushHullStack(TRndSector** ppSector, const unsigned int numSectors, TRndConvexHull& hull, unsigned int sectorVisibilityFlags) // FUNCTION: SHH 0x11111b40 // FUNCTION: SHH360 0x82935b48
 {
-
-
+#ifdef _XBOX
+	ASSERTMSG(m_hullStackDepth < RND_PORTAL_STACK_DEPTH, "Hull stack too deep!");
+#else
 
 
 	ASSERTMSG(m_hullStackDepth < RND_PORTAL_STACK_DEPTH, "Hull stack too deep!");
+#endif
 	m_hullIndexStack[m_hullStackDepth].m_hullIndex = m_hullIndex;
 	m_hullIndexStack[m_hullStackDepth].m_antiHullIndex = m_antiHullIndex;
 	++m_hullStackDepth;
 	++m_hullIndex;
 	m_pHullStack[m_hullIndex].Init(ppSector, numSectors, hull, sectorVisibilityFlags);
-
 }
 
 
@@ -1770,17 +1770,12 @@ TRndPortalHull* TRndPortalAgent::ConstructPortalHull(TRndPortal* pParentPortal, 
 }
 
 
-TRndPortalHull* TRndPortalAgent::ConstructAntiPortalHull(const TVector& eye, const float cosTheta, TVector* pInPoints, const int numInPoints, const TRndConvexHull& eyeHull, const bool isEnabled, const char* pName) // FUNCTION: SHH 0x11112a80 // STUB: SHH360 0x82939608
+TRndPortalHull* TRndPortalAgent::ConstructAntiPortalHull(const TVector& eye, const float cosTheta, TVector* pInPoints, const int numInPoints, const TRndConvexHull& eyeHull, const bool isEnabled, const char* pName) // FUNCTION: SHH 0x11112a80 // FUNCTION: SHH360 0x82939608
 {
-
 	if (m_antiHullIndex >= MAX_PORTAL_HULLS - 1)
 		return 0;
-
 	++m_antiHullIndex;
 	TRndPortalHull* pHull = &m_pAntiHullStack[m_antiHullIndex];
-
-
-
 
 	TVector p1 = *pInPoints++;
 	TVector firstPoint = p1;
@@ -1790,8 +1785,13 @@ TRndPortalHull* TRndPortalAgent::ConstructAntiPortalHull(const TVector& eye, con
 	TRndConvexHull& hull = pHull->m_hull;
 	unsigned int numEyePlanes = eyeHull.NumPlanes();
 	const TPlane& nearPlane = eyeHull.GetPlane(numEyePlanes - 2);
+#ifdef _XBOX
 	ASSERT(numInPoints >= 3);
+#else
 
+
+	ASSERT(numInPoints >= 3);
+#endif
 
 
 

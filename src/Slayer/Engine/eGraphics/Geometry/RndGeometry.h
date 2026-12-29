@@ -51,6 +51,9 @@ struct TRndGeometry : public TRndRenderable
 {
 	friend struct TRndModel;
 	friend struct TRndProcGeometryAgent;
+#ifdef _XBOX
+	friend struct TRndMotionBlurAgent;
+#endif
 	friend struct TRndSortingAgent;
 	friend struct TRndConcatBatch;
 	friend struct TRndConcatenatedGeometry;

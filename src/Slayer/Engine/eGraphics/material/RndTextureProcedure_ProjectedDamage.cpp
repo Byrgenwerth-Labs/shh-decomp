@@ -56,7 +56,7 @@ void TRndTextureProcedure_ProjectedDamage::SynchronizeForMultithreadingInternal(
 
 
 
-void TRndTextureProcedure_ProjectedDamage::ExecuteInstructionClear(const TRndTextureProcedure_ProjectedDamage::Instruction& instruction) // FUNCTION: SHH 0x1107c040 // STUB: SHH360 0x82895990
+void TRndTextureProcedure_ProjectedDamage::ExecuteInstructionClear(const TRndTextureProcedure_ProjectedDamage::Instruction& instruction) // FUNCTION: SHH 0x1107c040 // FUNCTION: SHH360 0x82895990
 {
 	static TRndCamera camera2D(0xC);
 	TRndCameraState::PushCurrent(&camera2D);

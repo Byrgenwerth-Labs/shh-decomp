@@ -7,12 +7,12 @@
 #include "../../../Standard/StdMathHomogeneousMatrix.h"
 
 
-
-
-
-
-
-
+#ifdef _XBOX
+inline const TRectangle& TRndCameraState::GetHardwareViewport() // FUNCTION: SHH360 0x8292f5e0
+{
+	return s_usedViewport;
+}
+#endif
 RND_FORCEINLINE TRndCamera* TRndCameraState::GetCurrent()
 {
 	if (s_pCurrentCamera)
@@ -42,7 +42,7 @@ RND_FORCEINLINE void TRndCameraState::PopCurrent()
 	s_pCurrentCamera = *s_ppCurrentCamera;
 }
 
-inline void TRndCameraState::SetViewport(const TRectangle& vp, const bool bIsScissored, const float minz, const float maxz)
+RND_FORCEINLINE void TRndCameraState::SetViewport(const TRectangle& vp, const bool bIsScissored, const float minz, const float maxz)
 {
 	unsigned int hwFlags;
 	if (bIsScissored)
@@ -60,11 +60,16 @@ inline void TRndCameraState::SetViewport(const TRectangle& vp, const bool bIsSci
 	s_zMin = minz;
 	s_zMax = maxz;
 	UpdateInternal();
+#ifdef _XBOX
+	s_widthScale = 1.0f / s_viewport.width;
+	s_heightScale = 1.0f / s_viewport.height;
+#else
 	s_widthScale = (float)(1.0 / s_viewport.width);
 	s_heightScale = (float)(1.0 / s_viewport.height);
+#endif
 }
 
-inline void TRndCameraState::SetRenderTarget(const TRndFrameBuffer& newFrameBuffer, const bool bSetViewport)
+RND_FORCEINLINE void TRndCameraState::SetRenderTarget(const TRndFrameBuffer& newFrameBuffer, const bool bSetViewport)
 {
 	for (unsigned int i = 0; i < 5; ++i)
 	{
@@ -105,10 +110,15 @@ RND_FORCEINLINE void TRndCameraState::SetWorldMtx(const TMatrix4* pMatrix) // FU
 	}
 }
 
-inline void TRndCameraState::CalcDepthRangeCoeffs()
+RND_FORCEINLINE void TRndCameraState::CalcDepthRangeCoeffs()
 {
+#ifdef _XBOX
+	float minz = 1.0f - s_zMin;
+	float maxz = 1.0f - s_zMax;
+#else
 	float minz = s_zMin;
 	float maxz = s_zMax;
+#endif
 	float zScale = (float)(maxz - minz);
 	float zOffset = minz;
 	TMatrix4x4 depthMtx;
@@ -125,14 +135,18 @@ inline void TRndCameraState::CalcDepthRangeCoeffs()
 	s_vpDepthOffset = zOffset;
 }
 
-inline void TRndCameraState::SetCameraMtx(const TMatrix4& matrix)
+RND_FORCEINLINE void TRndCameraState::SetCameraMtx(const TMatrix4& matrix)
 {
 	s_cameraMtx = matrix;
+#ifdef _XBOX
+	Matrix4Inverse(&s_viewMtx, &matrix);
+#else
 	s_viewMtx = matrix;
+#endif
 	s_mtxDirty |= 2;
 }
 
-inline void TRndCameraState::SetProjectionMtx(const TMatrix4x4& matrix)
+RND_FORCEINLINE void TRndCameraState::SetProjectionMtx(const TMatrix4x4& matrix)
 {
 	s_mtxDirty |= 4;
 	s_baseProjMtx = matrix;
@@ -147,7 +161,7 @@ inline void TRndCameraState::SetProjectionMtx(const TMatrix4x4& matrix)
 	}
 }
 
-inline void TRndCameraState::SetCameraMtx(const TMatrix4& camMatrix, const TMatrix4& viewMatrix)
+RND_FORCEINLINE void TRndCameraState::SetCameraMtx(const TMatrix4& camMatrix, const TMatrix4& viewMatrix)
 {
 	s_cameraMtx = camMatrix;
 	s_viewMtx = viewMatrix;

@@ -9,12 +9,12 @@ IDirect3D9* gpD3D;
 IDirect3DDevice9* gpD3DDevice;
 bool TRndPlatformDriver::m_bAllowAntiAliasing;
 bool TRndPlatformDriver::m_invertCulling;
-
-
-
-
-
-
+#ifdef _XBOX
+__vector4 TRndPlatformDriver::m_tileClearColor;
+float TRndPlatformDriver::m_tileClearDepth = 1.0f;
+unsigned int TRndPlatformDriver::m_tileClearStencil;
+bool TRndPlatformDriver::m_bCleartile;
+#endif
 
 
 
