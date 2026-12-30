@@ -265,7 +265,7 @@ public:
 	void SetActive(bool active) { m_bEnabled[RndThreadIndex()] = active; }
 	bool IsActive() const { return m_bEnabled[RndThreadIndex()]; } bool IsRealTime() const { unsigned int flags = m_flags; if (m_flags & RND_LIGHT_FLAG_LIGHTMAPPED) flags &= ~RND_LIGHT_FLAG_AFFECTSSTATIC; if (flags & (RND_LIGHT_FLAG_AFFECTSSTATIC | RND_LIGHT_FLAG_AFFECTSCHARACTERS | RND_LIGHT_FLAG_AFFECTSPROPS | RND_LIGHT_FLAG_SUNLIGHT | RND_LIGHT_FLAG_AFFECTS_PARTICLES)) return true; return false; }
 	RND_FORCEINLINE void SetColor(const TRGB& col) { m_color[RndThreadIndex()] = TRndColorConvert(col); } // rndlight.h:213
-	const TRndColor& GetColor() const { return m_color[RndThreadIndex()]; }
+	RND_FORCEINLINE const TRndColor& GetColor() const { return m_color[RndThreadIndex()]; }
 	TRndLightAttenuationType GetAttenuationType() const { return m_attenuationType; }
 	float GetAttenuationPower() const { return m_attenuationPower; }
 	void SetName(const char* pName);

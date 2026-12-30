@@ -140,7 +140,7 @@ public: TRndRenderableType GetRenderableType() const { return m_type; }
 	bool IsCharacter() const;
 	void DisablePixelLightReceiving();
 	void DisableProjectorLightReceiving();
-	void EnableMotionBlur() { AddStateFlag(0x2000000, RndThreadIndex()); }
+	RND_FORCEINLINE void EnableMotionBlur() { AddStateFlag(0x2000000, RndThreadIndex()); }
 	void DisableMotionBlur() { RemoveStateFlag(0x2000000, RndThreadIndex()); }
 	bool IsMotionBlurred() const;
 	virtual void SetAsCharacter();
@@ -864,5 +864,5 @@ inline void TRndRenderable::VisualHintPersist_WeatherData(const TVector& gridCen
 }
 
 
-inline float* TRndDynamicRenderable::GetBlendShapeWeights() { ASSERT(m_pBlendShapeData); return m_pBlendShapeData->m_pBlendShapeWeights[RndThreadIndex()]; }
+RND_FORCEINLINE float* TRndDynamicRenderable::GetBlendShapeWeights() { ASSERT(m_pBlendShapeData); return m_pBlendShapeData->m_pBlendShapeWeights[RndThreadIndex()]; }
 #endif

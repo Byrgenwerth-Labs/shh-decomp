@@ -1,19 +1,30 @@
 #include "bindstrings.h"
 
 // GLOBAL: SHH 0x118e22ec
+// GLOBAL: SHH360 0x8333cb04
 const char* g_rgpszInputDevices[] =
 {
-	"KEYBOARD", "MOUSE", "CONTROLLER", "DEVICE_INVALID"
+	"KEYBOARD", "MOUSE", "CONTROLLER",
+#ifndef _XBOX
+	"DEVICE_INVALID"
+#endif
 };
 
 // GLOBAL: SHH 0x118e22fc
+// GLOBAL: SHH360 0x8333cc44
 const char* g_rgpszBindAxes[] =
 {
+#ifdef _XBOX
+	"AXIS_INVALID", "AXIS_X", "AXIS_Y", "AXIS_Z", "AXIS_RX", "AXIS_RY",
+	"AXIS_RZ", "SENSOR_X", "SENSOR_Y", "SENSOR_Z", "SENSOR_G", "PS_BUTTON"
+#else
 	"AXIS_X", "AXIS_Y", "AXIS_Z", "AXIS_RX", "AXIS_RY",
 	"AXIS_RZ", "AXIS_INVALID"
+#endif
 };
 
 // GLOBAL: SHH 0x118e2318
+// GLOBAL: SHH360 0x8333cb10
 const char* g_rgpszCommands[] =
 {
 	"COMMAND_FORWARD", "COMMAND_BACKWARD", "COMMAND_LEFT", "COMMAND_RIGHT", "COMMAND_PUNCH",
@@ -31,10 +42,13 @@ const char* g_rgpszCommands[] =
 	"COMMAND_WEAPON_PACK", "COMMAND_TURNLEFT", "COMMAND_TURNRIGHT", "COMMAND_CLIMB_UP", "COMMAND_CLIMB_DOWN",
 	"COMMAND_TOGGLEHELD", "COMMAND_CHANGEWEAPONMODE", "COMMAND_LEFT_THUMBSTICK_BUTTON", "COMMAND_RIGHT_THUMBSTICK_BUTTON", "COMMAND_SKIP_CUTSCENE",
 	"COMMAND_TOGGLERUN", "COMMAND_CROUCH", "COMMAND_SENSOR_X", "COMMAND_SENSOR_Y", "COMMAND_SENSOR_Z",
-	"COMMAND_SENSOR_G", "COMMAND_PS", "COMMAND_MOUSE_X", "COMMAND_MOUSE_Y", "COMMAND_MOUSE_LEFT_CLICK",
+	"COMMAND_SENSOR_G", "COMMAND_PS",
+#ifndef _XBOX
+	"COMMAND_MOUSE_X", "COMMAND_MOUSE_Y", "COMMAND_MOUSE_LEFT_CLICK",
 	"COMMAND_MOUSE_RIGHT_CLICK", "COMMAND_WEAPON_1", "COMMAND_WEAPON_2", "COMMAND_WEAPON_3", "COMMAND_WEAPON_4",
 	"COMMAND_WEAPON_5", "COMMAND_WEAPON_6", "COMMAND_WEAPON_7", "COMMAND_WEAPON_8", "COMMAND_SWEET_HACK_TURN_LEFT",
 	"COMMAND_SWEET_HACK_TURN_RIGHT", "COMMAND_SWEET_HACK_LOOK_UP", "COMMAND_SWEET_HACK_LOOK_DOWN", "COMMAND_INVALID"
+#endif
 };
 
 // GLOBAL: SHH 0x118e2490
@@ -45,15 +59,22 @@ const char* g_rgpszBindPrettyAxes[] =
 };
 
 // GLOBAL: SHH 0x118e24b0
+// GLOBAL: SHH360 0x8333cc78
 const char* g_rgpszBindButtons[] =
 {
+#ifdef _XBOX
+	"BUTTON_INVALID",
+#endif
 	"BUTTON_0", "BUTTON_1", "BUTTON_2", "BUTTON_3", "BUTTON_4",
 	"BUTTON_5", "BUTTON_6", "BUTTON_7", "BUTTON_8", "BUTTON_9",
 	"BUTTON_10", "BUTTON_11", "BUTTON_12", "BUTTON_13", "BUTTON_14",
-	"BUTTON_15", "BUTTON_16", "BUTTON_17", "BUTTON_18", "BUTTON_19",
+	"BUTTON_15", "BUTTON_16", "BUTTON_17",
+#ifndef _XBOX
+	"BUTTON_18", "BUTTON_19",
 	"BUTTON_20", "BUTTON_21", "BUTTON_22", "BUTTON_23", "BUTTON_24",
 	"BUTTON_25", "BUTTON_26", "BUTTON_27", "BUTTON_28", "BUTTON_29",
 	"BUTTON_30", "BUTTON_31", "BUTTON_INVALID"
+#endif
 };
 
 // GLOBAL: SHH 0x118e2538
@@ -119,6 +140,7 @@ const char* g_rgpszBindPrettyKeys[] =
 };
 
 // GLOBAL: SHH 0x118e2940
+// GLOBAL: SHH360 0x8333ccc8
 const char* g_rgpszBindKeys[] =
 {
 	0, "KEY_ESCAPE", "KEY_1", "KEY_2", "KEY_3",
@@ -165,7 +187,10 @@ const char* g_rgpszBindKeys[] =
 	"KEY_RIGHT", 0, "KEY_END", "KEY_DOWN", "KEY_NEXT",
 	"KEY_INSERT", "KEY_DELETE", 0, 0, 0,
 	0, 0, 0, 0, "KEY_LWIN",
-	"KEY_RWIN", "KEY_APPS", "KEY_INVALID"
+	"KEY_RWIN", "KEY_APPS",
+#ifndef _XBOX
+	"KEY_INVALID"
+#endif
 };
 
 
@@ -385,31 +410,31 @@ const char** GetBindKeysStringArray() // FUNCTION: SHH 0x10108870 // FUNCTION: S
 }
 
 
-int GetSizeOfInpuDevicesStringArray() // FUNCTION: SHH 0x10108880 // STUB: SHH360 0x82256188
+int GetSizeOfInpuDevicesStringArray() // FUNCTION: SHH 0x10108880 // FUNCTION: SHH360 0x82256188
 {
 	return sizeof(g_rgpszInputDevices);
 }
 
 
-int GetSizeOfInpuCommandsStringArray() // FUNCTION: SHH 0x10108890 // STUB: SHH360 0x82256190
+int GetSizeOfInpuCommandsStringArray() // FUNCTION: SHH 0x10108890 // FUNCTION: SHH360 0x82256190
 {
 	return sizeof(g_rgpszCommands);
 }
 
 
-int GetSizeOfBindAxesStringArray() // FUNCTION: SHH 0x101088a0 // STUB: SHH360 0x82256198
+int GetSizeOfBindAxesStringArray() // FUNCTION: SHH 0x101088a0 // FUNCTION: SHH360 0x82256198
 {
 	return sizeof(g_rgpszBindAxes);
 }
 
 
-int GetSizeOfBindButtonsStringArray() // FUNCTION: SHH 0x101088b0 // STUB: SHH360 0x822561a0
+int GetSizeOfBindButtonsStringArray() // FUNCTION: SHH 0x101088b0 // FUNCTION: SHH360 0x822561a0
 {
 	return sizeof(g_rgpszBindButtons);
 }
 
 
-int GetSizeOfBindKeysStringArray() // FUNCTION: SHH 0x101088c0 // STUB: SHH360 0x822561a8
+int GetSizeOfBindKeysStringArray() // FUNCTION: SHH 0x101088c0 // FUNCTION: SHH360 0x822561a8
 {
 	return sizeof(g_rgpszBindKeys);
 }

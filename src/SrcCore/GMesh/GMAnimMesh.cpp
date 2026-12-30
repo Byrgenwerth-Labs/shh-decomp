@@ -687,7 +687,7 @@ void TGMAnimMesh::ForceIKUpdate() // FUNCTION: SHH 0x10bf1a60 // FUNCTION: SHH36
 
 #include "../../Slayer/StdGlobal/StdGlobalParams.h"
 #include "../GCore/GObjects/GO.h"
-void TGMAnimMesh::Update_Base(const TMatrix4& modelToWorld, float elapsed, float scale, const TVector& vRndBoundOffset) // FUNCTION: SHH 0x10befa00 // STUB: SHH360 0x82e938c0 // Xbox inlines GetBlendShapeWeights and its blend shape data assertion.
+void TGMAnimMesh::Update_Base(const TMatrix4& modelToWorld, float elapsed, float scale, const TVector& vRndBoundOffset) // FUNCTION: SHH 0x10befa00 // FUNCTION: SHH360 0x82e938c0 // Xbox inlines GetBlendShapeWeights and its blend shape data assertion.
 {
 
 	if (TGO::InTimeFreezeMode() && elapsed == 0.0f && !m_cinematicAnim.IsPtrValid())

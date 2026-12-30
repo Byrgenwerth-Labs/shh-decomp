@@ -1,5 +1,7 @@
+// flags-x360: /GS-
 #ifdef _XBOX
 #include <xtl.h>
+#include <stdio.h>
 #endif
 #include "StdFilePC.h"
 #include "../../Standard/StdFileDiscAccess.h"
@@ -35,8 +37,6 @@ bool IsDirtyDiscError(int error) // FUNCTION: SHH 0x10cbd230
 void DiskEjected() // FUNCTION: SHH 0x10cbd250
 {
 }
-
-
 
 
 
@@ -529,20 +529,19 @@ void StdOSFile::GetCurrentWorkingDirectory(char* pBuffer, int buffSize) // FUNCT
 
 
 
-int StdOSFile::GetFileLength(void* fp) // FUNCTION: SHH 0x10cbe630 // STUB: SHH360 0x82c552c8
+int StdOSFile::GetFileLength(void* fp) // FUNCTION: SHH 0x10cbe630 // FUNCTION: SHH360 0x82c552c8
 {
+#ifndef _XBOX
 	int size = GetFileSize(fp, 0);
+#else
+	FILE* file = static_cast<FILE*>(fp);
+	int pos = ftell(file);
+	fseek(file, 0, SEEK_END);
+	int size = ftell(file);
+	fseek(file, pos, SEEK_SET);
+#endif
+
 	return size;
-
-
-
-
-
-
-
-
-
-
 }
 
 
@@ -550,8 +549,10 @@ int StdOSFile::GetFileLength(void* fp) // FUNCTION: SHH 0x10cbe630 // STUB: SHH3
 
 
 
-int StdOSFile::GetFileLength(const char* pName) // FUNCTION: SHH 0x10cbe650 // STUB: SHH360 0x82c55318
+
+int StdOSFile::GetFileLength(const char* pName) // FUNCTION: SHH 0x10cbe650 // FUNCTION: SHH360 0x82c55318
 {
+#ifndef _XBOX
 	HANDLE fileHandle = CreateFileA(pName, GENERIC_READ, FILE_SHARE_READ | FILE_SHARE_WRITE, 0, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, 0);
 	if (!fileHandle || fileHandle == INVALID_HANDLE_VALUE)
 	{
@@ -559,36 +560,34 @@ int StdOSFile::GetFileLength(const char* pName) // FUNCTION: SHH 0x10cbe650 // S
 		if (IsDirtyDiscError(error)) {}
 		return -1;
 	}
-
 	int size = GetFileSize(fileHandle, 0);
-#ifdef _XBOX
-	::CloseHandle(fileHandle);
-#else
 	CloseHandle(fileHandle);
+#else
+	FILE* fileHandle = fopen(pName, "rb");
+	if (!fileHandle)
+		return -1;
+	fseek(fileHandle, 0, SEEK_END);
+	int size = ftell(fileHandle);
+	fclose(fileHandle);
 #endif
+
 	return size;
-
 }
 
 
-
-
-
-
-bool StdOSFile::Exists(const char* pName, bool bHdd) // FUNCTION: SHH 0x10cbe6c0 // STUB: SHH360 0x82c55390
+bool StdOSFile::Exists(const char* pName, bool bHdd) // FUNCTION: SHH 0x10cbe6c0 // FUNCTION: SHH360 0x82c55390
 {
+#ifndef _XBOX
 	return _access(pName, 0) != -1;
+#else
 
+	FILE* fp = fopen(pName, "rb");
+	if (!fp)
+		return false;
 
-
-
-
-
-
-
-
-
-
+	fclose(fp);
+	return true;
+#endif
 }
 
 
@@ -596,8 +595,10 @@ bool StdOSFile::Exists(const char* pName, bool bHdd) // FUNCTION: SHH 0x10cbe6c0
 
 
 
-bool StdOSFile::IsEOF(void* fileHandle) // FUNCTION: SHH 0x10cbe6e0 // STUB: SHH360 0x82c553d8
+
+bool StdOSFile::IsEOF(void* fileHandle) // FUNCTION: SHH 0x10cbe6e0 // FUNCTION: SHH360 0x82c553d8
 {
+#ifndef _XBOX
 	unsigned int nPosition;
 	DWORD fileSize = GetFileSize(fileHandle, 0);
 	Tell(fileHandle, nPosition);
@@ -605,12 +606,10 @@ bool StdOSFile::IsEOF(void* fileHandle) // FUNCTION: SHH 0x10cbe6e0 // STUB: SHH
 		return false;
 	else
 		return true;
+#else
 
-
-
-
-
-
+	return feof(static_cast<FILE*>(fileHandle)) != 0;
+#endif
 }
 
 
@@ -619,9 +618,11 @@ bool StdOSFile::IsEOF(void* fileHandle) // FUNCTION: SHH 0x10cbe6e0 // STUB: SHH
 
 
 
-int StdOSFile::ReadFileIntoBuffer(const char* pName, void* pData, int size) // FUNCTION: SHH 0x10cbe720 // STUB: SHH360 0x82c55408
+
+int StdOSFile::ReadFileIntoBuffer(const char* pName, void* pData, int size) // FUNCTION: SHH 0x10cbe720 // FUNCTION: SHH360 0x82c55408
 {
 	int result = 0;
+#ifndef _XBOX
 	HANDLE fileHandle = CreateFileA(pName, GENERIC_READ, FILE_SHARE_READ | FILE_SHARE_WRITE, 0, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, 0);
 	if (fileHandle == INVALID_HANDLE_VALUE)
 	{
@@ -639,30 +640,28 @@ int StdOSFile::ReadFileIntoBuffer(const char* pName, void* pData, int size) // F
 			DWORD error = GetLastError();
 			result = -1;
 		}
-#ifdef _XBOX
-		::CloseHandle(fileHandle);
-#else
 		CloseHandle(fileHandle);
-#endif
 	}
+#else
+
+
+
+
+	// The Xbox read reports open errors only, even on a short read.
+	FILE* fileHandle = fopen(pName, "rb");
+
+	if (fileHandle)
+	{
+		fread(pData, size, 1, fileHandle);
+		fclose(fileHandle);
+	}
+	else
+	{
+		result = ERROR_FILE_NOT_FOUND;
+	}
+#endif
+
 	return result;
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 }
 
 
@@ -670,8 +669,10 @@ int StdOSFile::ReadFileIntoBuffer(const char* pName, void* pData, int size) // F
 
 
 
-void* StdOSFile::Open(EStdFileAccess AccessMode, const char* pName, bool bHdd) // FUNCTION: SHH 0x10cbe7b0 // STUB: SHH360 0x82c55470
+
+void* StdOSFile::Open(EStdFileAccess AccessMode, const char* pName, bool bHdd) // FUNCTION: SHH 0x10cbe7b0 // FUNCTION: SHH360 0x82c55470
 {
+#ifndef _XBOX
 	HANDLE fileHandle = 0;
 	switch (AccessMode)
 	{
@@ -710,43 +711,42 @@ void* StdOSFile::Open(EStdFileAccess AccessMode, const char* pName, bool bHdd) /
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-
-
-
-
-
-
-void StdOSFile::Close(void* fileHandle) // FUNCTION: SHH 0x10cbe8b0 // STUB: SHH360 0x82c554d8
-{
-#ifdef _XBOX
-	::CloseHandle(fileHandle);
 #else
-	CloseHandle(fileHandle);
-#endif
+	const char* mode = "";
 
+	switch (AccessMode)
+	{
+	case ReadAccess:
+		mode = "rb";
+		break;
+	case AppendAccess:
+		mode = "ab";
+		break;
+	case WriteAccess:
+	case CreateAccess:
+		mode = "wb";
+		break;
+	}
+	return fopen(pName, mode);
+#endif
 }
+
+
+
+
+
+
+
+
+void StdOSFile::Close(void* fileHandle) // FUNCTION: SHH 0x10cbe8b0 // FUNCTION: SHH360 0x82c554d8
+{
+#ifndef _XBOX
+	CloseHandle(fileHandle);
+#else
+	fclose(static_cast<FILE*>(fileHandle));
+#endif
+}
+
 
 
 
@@ -791,9 +791,10 @@ bool StdOSFile::Unlock(void* fileHandle) // FUNCTION: SHH 0x10cbe8f0 // FUNCTION
 
 
 
-int StdOSFile::Seek(void* fileHandle, EStdFileSeekMode SeekMode, int offset) // FUNCTION: SHH 0x10cbe920 // STUB: SHH360 0x82c554f0
+int StdOSFile::Seek(void* fileHandle, EStdFileSeekMode SeekMode, int offset) // FUNCTION: SHH 0x10cbe920 // FUNCTION: SHH360 0x82c554f0
 {
 	int position = 0;
+#ifndef _XBOX
 	switch (SeekMode)
 	{
 	case SeekPosStart:
@@ -806,24 +807,23 @@ int StdOSFile::Seek(void* fileHandle, EStdFileSeekMode SeekMode, int offset) // 
 		position = SetFilePointer(fileHandle, offset, 0, FILE_END);
 		break;
 	}
+#else
+	FILE* fp = static_cast<FILE*>(fileHandle);
+	switch (SeekMode)
+	{
+	case SeekPosStart:
+		position = fseek(fp, offset, SEEK_SET);
+		break;
+	case SeekPosCurr:
+		position = fseek(fp, offset, SEEK_CUR);
+		break;
+	case SeekPosEnd:
+		position = fseek(fp, offset, SEEK_END);
+		break;
+	}
+#endif
+
 	return position;
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 }
 
 
@@ -832,9 +832,10 @@ int StdOSFile::Seek(void* fileHandle, EStdFileSeekMode SeekMode, int offset) // 
 
 
 
-int StdOSFile::Tell(void* fileHandle, unsigned int& Pos) // FUNCTION: SHH 0x10cbe9a0 // STUB: SHH360 0x82c55530
+int StdOSFile::Tell(void* fileHandle, unsigned int& Pos) // FUNCTION: SHH 0x10cbe9a0 // FUNCTION: SHH360 0x82c55530
 {
 	int result = 0;
+#ifndef _XBOX
 	Pos = SetFilePointer(fileHandle, 0, 0, FILE_CURRENT);
 	if (Pos == INVALID_SET_FILE_POINTER)
 	{
@@ -842,15 +843,13 @@ int StdOSFile::Tell(void* fileHandle, unsigned int& Pos) // FUNCTION: SHH 0x10cb
 		DWORD error = GetLastError();
 		result = error;
 	}
+#else
+
+
+	Pos = ftell(static_cast<FILE*>(fileHandle));
+#endif
+
 	return result;
-
-
-
-
-
-
-
-
 }
 
 
@@ -858,46 +857,47 @@ int StdOSFile::Tell(void* fileHandle, unsigned int& Pos) // FUNCTION: SHH 0x10cb
 
 
 
-int StdOSFile::ReadSync(void* fileHandle, unsigned int numBytes, void* pBuffer) // FUNCTION: SHH 0x10cbe9f0 // STUB: SHH360 0x82c55568
+
+int StdOSFile::ReadSync(void* fileHandle, unsigned int numBytes, void* pBuffer) // FUNCTION: SHH 0x10cbe9f0 // FUNCTION: SHH360 0x82c55568
 {
+#ifndef _XBOX
 	DWORD bytesRead;
 	if (!ReadFile(fileHandle, pBuffer, numBytes, &bytesRead, 0))
 	{
 		DWORD error = GetLastError();
 		return error;
 	}
+#else
+	// The Xbox synchronous I/O calls discard the CRT transfer count.
+
+	fread(pBuffer, numBytes, 1, static_cast<FILE*>(fileHandle));
+#endif
+
 	return 0;
-
-
-
-
-
-
-
-
 }
 
 
 
 
 
-int StdOSFile::WriteSync(void* fileHandle, unsigned int numBytes, void* pBuffer) // FUNCTION: SHH 0x10cbea30 // STUB: SHH360 0x82c55598
+
+int StdOSFile::WriteSync(void* fileHandle, unsigned int numBytes, void* pBuffer) // FUNCTION: SHH 0x10cbea30 // FUNCTION: SHH360 0x82c55598
 {
+#ifndef _XBOX
 	DWORD bytesWritten;
 	if (!WriteFile(fileHandle, pBuffer, numBytes, &bytesWritten, 0))
 	{
 		DWORD error = GetLastError();
 		return error;
 	}
+#else
+	fwrite(pBuffer, numBytes, 1, static_cast<FILE*>(fileHandle));
+#endif
 	return 0;
-
-
-
-
-
 }
 
-unsigned int StdOSFile::TimeAndDate(const TStdFileHandle* fileHandle) // FUNCTION: SHH 0x10cbea70 // STUB: SHH360 0x82c555c8
+
+unsigned int StdOSFile::TimeAndDate(const TStdFileHandle* fileHandle) // FUNCTION: SHH 0x10cbea70 // FUNCTION: SHH360 0x82c555c8
 {
 	int nHandle;
 	_finddata64i32_t findData;
@@ -911,7 +911,7 @@ unsigned int StdOSFile::TimeAndDate(const TStdFileHandle* fileHandle) // FUNCTIO
 
 }
 
-unsigned int StdOSFile::TimeAndDate(const char* pFilename) // FUNCTION: SHH 0x10cbeac0 // STUB: SHH360 0x82c55618
+unsigned int StdOSFile::TimeAndDate(const char* pFilename) // FUNCTION: SHH 0x10cbeac0 // FUNCTION: SHH360 0x82c55618
 {
 	int nHandle;
 	_finddata64i32_t findData;
@@ -923,7 +923,7 @@ unsigned int StdOSFile::TimeAndDate(const char* pFilename) // FUNCTION: SHH 0x10
 
 }
 
-__int64 StdOSFile::TimeAndDate(const char* pFilename, FileData* pFileData) // FUNCTION: SHH 0x10cbeb00 // STUB: SHH360 0x82c55660
+__int64 StdOSFile::TimeAndDate(const char* pFilename, FileData* pFileData) // FUNCTION: SHH 0x10cbeb00 // STUB: SHH360 0x82c55660 // The Xbox time conversion assertion is at 940, PC at 1024.
 {
 	__int64 fileTime;
 	HANDLE hFindFile;

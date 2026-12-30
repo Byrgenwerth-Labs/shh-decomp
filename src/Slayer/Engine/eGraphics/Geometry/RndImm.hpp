@@ -177,12 +177,12 @@ struct TRndImmPByte
 #endif
 	}
 
-	TRndImmPByte(const TVector4& nrm) // FUNCTION: SHH 0x101b1280 // STUB: SHH360 0x822cf668
+	TRndImmPByte(const TVector4& nrm) // FUNCTION: SHH 0x101b1280 // FUNCTION: SHH360 0x822cf668
 	{
-		m_dataUlong = (static_cast<unsigned char>(nrm.w * 255.0) << 24)
-			| (static_cast<unsigned char>(nrm.z * 127.5 + 127.5) << 16)
-			| (static_cast<unsigned char>(nrm.y * 127.5 + 127.5) << 8)
-			| static_cast<unsigned char>(nrm.x * 127.5 + 127.5);
+		m_dataUlong = (static_cast<unsigned char>(nrm.w * TRndScalar(255.0)) << 24)
+			| (static_cast<unsigned char>((nrm.z * TRndScalar(127.5)) + TRndScalar(127.5)) << 16)
+			| (static_cast<unsigned char>((nrm.y * TRndScalar(127.5)) + TRndScalar(127.5)) << 8)
+			| static_cast<unsigned char>((nrm.x * TRndScalar(127.5)) + TRndScalar(127.5));
 	}
 };
 

@@ -437,7 +437,7 @@ void TDecal::Kill() // FUNCTION: SHH 0x101ad7a0 // FUNCTION: SHH360 0x822cfa48
 	m_bIsAlive = false;
 }
 
-void TDecal::CreateDecalGeom(const TDecalSurfaceParams* pParams, int sequenceNumber) // FUNCTION: SHH 0x101ad7c0 // STUB: SHH360 0x822d1e98 // Xbox inlines the four-component TRndImmPByte constructor for each basis vector.
+void TDecal::CreateDecalGeom(const TDecalSurfaceParams* pParams, int sequenceNumber) // FUNCTION: SHH 0x101ad7c0 // FUNCTION: SHH360 0x822d1e98 // Xbox inlines the four-component TRndImmPByte constructor for each basis vector.
 {
 
 	TQuat q;

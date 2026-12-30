@@ -31,7 +31,7 @@ RND_FORCEINLINE void TRndModel::SetVisible(bool bActive)
 	else SetGhostingStateFlag();
 }
 
-inline void TRndModel::GetLocalBoundSphere(unsigned short meshIdx, TBoundSphere& sphere) const
+RND_FORCEINLINE void TRndModel::GetLocalBoundSphere(unsigned short meshIdx, TBoundSphere& sphere) const
 {
 	GetMesh(meshIdx)->GetTemplate()->GetBoundSphere(sphere);
 }

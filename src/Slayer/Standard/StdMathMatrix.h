@@ -206,7 +206,12 @@ namespace opt
 	template <> struct IsPOD<TMatrix4> : public detail::IsPODTrue {};
 }
 
-inline bool TMatrix4::operator==(const TMatrix4& src) const
+#ifdef _XBOX
+__forceinline
+#else
+inline
+#endif
+bool TMatrix4::operator==(const TMatrix4& src) const
 {
 	if (rx != src.rx)
 		return false;
