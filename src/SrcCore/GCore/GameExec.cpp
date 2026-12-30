@@ -1105,12 +1105,33 @@ void TGame::WaitForInitialStreamGroups() // FUNCTION: SHH 0x101bfdd0 // FUNCTION
 	}
 }
 
-
-
-
-void TGame::CreateLevelHeap() // FUNCTION: SHH 0x101bfe70 // Verify heap activation and container notification. // STUB: SHH360 0x822dabd0
+#ifdef _XBOX
+#include "StdMem_Manager.h"
+#endif
+void TGame::CreateLevelHeap() // FUNCTION: SHH 0x101bfe70 // FUNCTION: SHH360 0x822dabd0
 {
+#ifdef _XBOX
+	unsigned int dynamicHeapSize;
+	unsigned int wastedHeapSize;
+	unsigned int totalBytes, persistentUsed;
+	unsigned int inUseBytes, freeBytes;
+
+	Mem_PushCategory("DynamicHeap", MEMORYGROUP_FIXED_OVERHEAD);
+	StdMem::THeap* pPersistentHeap = static_cast<StdMem::THeap*>(StdMem::MemSwitchFromPersistentToDynamicHeap(&dynamicHeapSize, &wastedHeapSize));
+	Mem_PopCategory("DynamicHeap");
+	ASSERT(pPersistentHeap != NULL);
+	Log("Dynamic (level) heap created inside persistent (global) heap.");
+
+	StdMem::HeapInfo(pPersistentHeap, &totalBytes, &persistentUsed, &freeBytes, NULL, NULL);
+
+	Log(*TString("Persistent (global) heap size locked at: %.2f MB (%d bytes), %.2f MB (%d bytes) wasted.", totalBytes / 1048576.0f, totalBytes, freeBytes / 1048576.0f, freeBytes));
+
+	StdMem::HeapInfo(StdMem::MemGetDefaultHeap(), &totalBytes, &inUseBytes, &freeBytes, NULL, NULL);
+
+	Log(*TString("Dynamic (level) heap: %.2f MB (%d bytes).", totalBytes / 1048576.0f, totalBytes));
+#else
 	Mem_ActivateLevelHeap();
+#endif
 	TStdContainerManager::GetInstance()->OnHeapSwitch();
 }
 
@@ -1183,29 +1204,8 @@ void TGame::CreateLevelHeap() // FUNCTION: SHH 0x101bfe70 // Verify heap activat
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 // TGame::ResetLevelHeap
-void TGame::ResetLevelHeap() // FUNCTION: SHH 0x101bfe90 // STUB: SHH360 0x822e30b0
+void TGame::ResetLevelHeap() // FUNCTION: SHH 0x101bfe90 // FUNCTION: SHH360 0x822e30b0
 {
 	IStandard->base.pLog("Resetting level heap.");
 
@@ -1216,11 +1216,11 @@ void TGame::ResetLevelHeap() // FUNCTION: SHH 0x101bfe90 // STUB: SHH360 0x822e3
 	Mem_ReportAndClearLevelHeapAllocations();
 
 
-
-
-
-
+#ifdef _XBOX
+	StdMem::HeapTune(StdMem::MemGetDefaultHeap(), true, true, true, NULL, NULL);
+#else
 	g_MemHeapTracker.ResetLevelHeap();
+#endif
 
 
 

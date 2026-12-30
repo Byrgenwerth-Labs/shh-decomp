@@ -1091,7 +1091,7 @@ int TConsoleDebugDisplayGOAP::MessageSortFunction(const TAIDebugMsg** p1, const 
 static const char* s_aiDebugStateNames[] = { "Min", "Trce", "Pln", "Tgt", "Sns", "Trns", "Nav", NULL };
 
 
-void TConsoleDebugDisplayGOAP::DrawDebugInfo(const TRectangle& rcArea, const TVector2& vTextExtent) // FUNCTION: SHH 0x1015c5b0 // STUB: SHH360 0x822c4278
+void TConsoleDebugDisplayGOAP::DrawDebugInfo(const TRectangle& rcArea, const TVector2& vTextExtent) // FUNCTION: SHH 0x1015c5b0 // FUNCTION: SHH360 0x822c4278
 {
 	if (IEngine()->Input()->DebugKeyState(DIK_K) == 1)
 	{
@@ -1264,7 +1264,11 @@ void TConsoleDebugDisplayGOAP::DrawDebugInfo(const TRectangle& rcArea, const TVe
 	}
 
 	memset(szBuffer, 0, sizeof(szBuffer));
+#ifdef _XBOX
+	sprintf(szBuffer, "Confidence:   %.2f", pAI->GetBrain()->Get_Confidence() - 100.0f);
+#else
 	sprintf(szBuffer, "Confidence:   %.2f", pAI->GetBrain()->Get_Confidence() - 100.0);
+#endif
 	IStandard->base.pIF->lpConsole->DrawDebugString(m_hDbgWnd, szBuffer, vOffset, TColor(255, 255, 255, 255), DBGALIGN_LEFT); vOffset.y += vTextExtent.y;
 
 	memset(szBuffer, 0, sizeof(szBuffer));
@@ -1405,15 +1409,28 @@ void TConsoleDebugDisplayGOAP::DrawDebugInfo(const TRectangle& rcArea, const TVe
 	TAITarget* pTarget = NULL;
 	int nNumMessages = 0; // R36: never read; the X360 _d build has the same local
 
+#ifdef _XBOX
+	vOffset.y += 20.0f;
+
+	for (unsigned int i = 0; s_aiDebugStateNames[i]; i++)
+#else
 	vOffset.y += 20.0;
 
 	for (int i = 0; s_aiDebugStateNames[i]; i++)
+#endif
 	{
 		float fWidth = TRndFont::GetASCIIStringWidth(NULL, s_aiDebugStateNames[i], 0.5f);
+#ifdef _XBOX
+		if (i == m_eState)
+			{ IStandard->base.pIF->lpConsole->DrawDebugString(m_hDbgWnd, s_aiDebugStateNames[i], vOffset, TColor(255, 255, 255, 0), DBGALIGN_LEFT); vOffset.y += vTextExtent.y; vOffset.y -= vTextExtent.y; vOffset.x += fWidth + 20.0f; }
+		else
+			{ IStandard->base.pIF->lpConsole->DrawDebugString(m_hDbgWnd, s_aiDebugStateNames[i], vOffset, TColor(255, 221, 221, 221), DBGALIGN_LEFT); vOffset.y += vTextExtent.y; vOffset.y -= vTextExtent.y; vOffset.x += fWidth + 20.0f; }
+#else
 		if (i == m_eState)
 			{ IStandard->base.pIF->lpConsole->DrawDebugString(m_hDbgWnd, s_aiDebugStateNames[i], vOffset, TColor(255, 255, 255, 0), DBGALIGN_LEFT); vOffset.y += vTextExtent.y; vOffset.y -= vTextExtent.y; vOffset.x += fWidth + 20.0; }
 		else
 			{ IStandard->base.pIF->lpConsole->DrawDebugString(m_hDbgWnd, s_aiDebugStateNames[i], vOffset, TColor(255, 221, 221, 221), DBGALIGN_LEFT); vOffset.y += vTextExtent.y; vOffset.y -= vTextExtent.y; vOffset.x += fWidth + 20.0; }
+#endif
 	}
 
 	vOffset.x = 300.0f;
@@ -1647,7 +1664,11 @@ void TConsoleDebugDisplayGOAP::DrawDebugInfo(const TRectangle& rcArea, const TVe
 		if (path.GetLength() > 0)
 		{
 			TMatrix4 mOffset(TMatrix4::IDENTITY);
+#ifdef _XBOX
+			mOffset.rl.y += 4.0f;
+#else
 			mOffset.rl.y += 4.0;
+#endif
 			TVector vPrevLocation = pAI->GetPosition();
 			TVector vPrevLocationNO = pAI->GetPosition();
 			TNM_PathNode* pPrevNode = NULL;
@@ -1681,21 +1702,41 @@ void TConsoleDebugDisplayGOAP::DrawDebugInfo(const TRectangle& rcArea, const TVe
 			const TBezierCurve& spline = pAI->GetMovement()->GetMovementSpline();
 			TMatrix4 mDrawFrom(TMatrix4::IDENTITY);
 			mDrawFrom.rl = spline.GetStartPoint();
+#ifdef _XBOX
+			mDrawFrom.rl.y += 6.0f;
+#else
 			mDrawFrom.rl.y += 6.0;
+#endif
 			TRnd3DPrim::Sphere(mDrawFrom, 3.0f, TRGB(1.0f, 0.0f, 0.0f), 6, 6, true, false, -1);
 			mDrawFrom.rl = spline.GetEndPoint();
+#ifdef _XBOX
+			mDrawFrom.rl.y += 6.0f;
+#else
 			mDrawFrom.rl.y += 6.0;
+#endif
 			TRnd3DPrim::Sphere(mDrawFrom, 3.0f, TRGB(0.0f, 0.0f, 1.0f), 6, 6, true, false, -1);
 			mDrawFrom.rl = spline.GetFirstTangentPoint();
+#ifdef _XBOX
+			mDrawFrom.rl.y += 6.0f;
+#else
 			mDrawFrom.rl.y += 6.0;
+#endif
 			TRnd3DPrim::Sphere(mDrawFrom, 4.0f, TRGB(0.5f, 0.5f, 0.5f), 6, 6, true, false, -1);
 			mDrawFrom.rl = spline.GetSecondTangentPoint();
+#ifdef _XBOX
+			mDrawFrom.rl.y += 6.0f;
+#else
 			mDrawFrom.rl.y += 6.0;
+#endif
 			TRnd3DPrim::Sphere(mDrawFrom, 4.0f, TRGB(0.0f, 0.0f, 0.0f), 6, 6, true, false, -1);
 			for (float t = 0.0f; t < 1.0; t += 0.1f)
 			{
 				spline.GetPointAtT(t, mDrawFrom.rl);
+#ifdef _XBOX
+				mDrawFrom.rl.y += 6.0f;
+#else
 				mDrawFrom.rl.y += 6.0;
+#endif
 				TRnd3DPrim::Sphere(mDrawFrom, 0.5f, TRGB(0.0f, 1.0f, 0.0f), 6, 6, true, false, -1);
 			}
 		}
@@ -1706,15 +1747,24 @@ void TConsoleDebugDisplayGOAP::DrawDebugInfo(const TRectangle& rcArea, const TVe
 
 		TVector vLineStart = pAI->GetPosition();
 		TVector vLineEnd = vLineStart + pAI->GetBrain()->Get_MoveDir().Normal() * 12.0f;
+#ifdef _XBOX
+		vLineStart.y += 12.0f;
+		vLineEnd.y += 12.0f;
+#else
 		vLineStart.y += 12.0;
 		vLineEnd.y += 12.0;
+#endif
 		TRnd3DPrim::Line(vLineStart, vLineEnd, 2.0f, TRGBA(1.0f, 1.0f, 1.0f, 1.0f), false, -1);
 
 		if (pAI->GetBrain()->Get_NavStatus() == NAV_Set)
 		{
 			vLineStart = pAI->GetPosition();
 			vLineEnd = vDest;
+#ifdef _XBOX
+			vLineStart.y += 24.0f;
+#else
 			vLineStart.y += 24.0;
+#endif
 			vLineEnd.y = vLineStart.y;
 			TRnd3DPrim::Line(vLineStart, vLineEnd, 2.0f, TRGBA(1.0f, 0.0f, 0.0f, 1.0f), false, -1);
 		}
@@ -1723,8 +1773,13 @@ void TConsoleDebugDisplayGOAP::DrawDebugInfo(const TRectangle& rcArea, const TVe
 		{
 			vLineStart = pAI->GetPosition();
 			vLineEnd = pAI->GetMovement()->GetMovementDest();
+#ifdef _XBOX
+			vLineEnd.y += 12.0f;
+			vLineStart.y += 12.0f;
+#else
 			vLineEnd.y += 12.0;
 			vLineStart.y += 12.0;
+#endif
 			TRnd3DPrim::Line(vLineStart, vLineEnd, 2.0f, TRGBA(1.0f, 0.0f, 1.0f, 0.0f), false, -1);
 		}
 
@@ -1737,61 +1792,6 @@ void TConsoleDebugDisplayGOAP::DrawDebugInfo(const TRectangle& rcArea, const TVe
 		break;
 	}
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
@@ -2547,7 +2547,7 @@ void TConsoleLayeredAnimationDebugInfo::DrawCharDebug(TVector2& vOffset, ICharac
 }
 
 
-void TConsoleDebugDisplayDebugInfo::DrawCharDebug(TVector2& vOffset, ICharacter* lpCharacter, bool isPrimary, const TVector2& vTextExtent) // FUNCTION: SHH 0x10168240 // STUB: SHH360 0x822b6ae8
+void TConsoleDebugDisplayDebugInfo::DrawCharDebug(TVector2& vOffset, ICharacter* lpCharacter, bool isPrimary, const TVector2& vTextExtent) // FUNCTION: SHH 0x10168240 // FUNCTION: SHH360 0x822b6ae8
 {
 
 	char szBuf[256];
@@ -2610,19 +2610,19 @@ void TConsoleDebugDisplayDebugInfo::DrawCharDebug(TVector2& vOffset, ICharacter*
 		TMatrix4 matrix_toPrimary;
 		Matrix4Inverse(&matrix_toPrimary, &matrixPrimary);
 		TVector localVec = matrix_toPrimary * vectorSecondary;
+#ifdef _XBOX
+		float angle = MATan(localVec.x, localVec.z) * 57.29578f - 90.0f;
+		if (angle < 0.0f)
+			angle += 360.0f;
+#else
 		float angle = MATan(localVec.x, localVec.z) * 57.29578f - 90.0;
 		if (angle < 0.0)
 			angle += 360.0;
+#endif
 		sprintf(szBuf, "Dist: %6.1f in, Angle: %4.1f dgs", distance, angle);
 		IStandard->base.pIF->lpConsole->DrawDebugString(m_hDbgWnd, szBuf, vOffset, TColor(255, 255, 255, 255), DBGALIGN_LEFT);
 		vOffset.y += vTextExtent.y;
 	}
-
-
-
-
-
-
 
 
 
@@ -3232,7 +3232,7 @@ void TConsoleDebugDisplayTimer::PostRender() // FUNCTION: SHH 0x1016a980 // Veri
 	m_dBarRect.Clear();
 	m_dBarColor.Clear();
 }
-void TConsoleDebugDisplayTimer::DrawTimer(const TRectangle& rcArea, TVector2& vOffset, int depth, TTimer* pMgr, const TVector2& vTextExtent, float minTime, int maxDepth, TTimer* pHighlight) // FUNCTION: SHH 0x1016aa30 // STUB: SHH360 0x822c8a08
+void TConsoleDebugDisplayTimer::DrawTimer(const TRectangle& rcArea, TVector2& vOffset, int depth, TTimer* pMgr, const TVector2& vTextExtent, float minTime, int maxDepth, TTimer* pHighlight) // FUNCTION: SHH 0x1016aa30 // FUNCTION: SHH360 0x822c8a08
 {
 	if (!pMgr->enabled)
 		return;
@@ -3258,7 +3258,11 @@ void TConsoleDebugDisplayTimer::DrawTimer(const TRectangle& rcArea, TVector2& vO
 			MemSet(szBuf, ' ', depth);
 			int height = (int)vTextExtent.y - 1;
 			FastTimerString(szBuf + depth, frameTime, averageCount, pMgr->desc, pMgr->depth > 1);
+#ifdef _XBOX
+			float fps = frameTime > 0.01f ? 1000.0f / frameTime : 0.0f;
+#else
 			float fps = frameTime > 0.01f ? 1000.0 / frameTime : 0.0;
+#endif
 			if (depth == 0 && StrIStr(pMgr->desc, "root") && fps > 0.0 && fps < 120.0)
 				StrCat(szBuf, TString(" (%6.2f fps)", fps).GetBufPtr());
 
@@ -3272,33 +3276,24 @@ void TConsoleDebugDisplayTimer::DrawTimer(const TRectangle& rcArea, TVector2& vO
 				color.Set(255, 200, 40, 40);
 			IStandard->base.pIF->lpConsole->DrawDebugString(m_hDbgWnd, szBuf, vTmp, color, DBGALIGN_LEFT);
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 			if (pMgr->depth == 1 && maxDepth == 1)
 			{
 				bool overBudget = false; // RULE-EXCEPTION: R36, retail computes this flag without reading it.
 				if (m_budget[pMgr->group] != 0.0)
 					overBudget = pMgr->results.aveTime > m_budget[pMgr->group];
+#ifdef _XBOX
+				float budget = m_budget[pMgr->group] / 33.0f;
+				float bar = pMgr->results.aveTime / 33.0f;
+				int widthBudget = (int)(budget * 66.0f);
+				int widthBar = (int)(bar * 66.0f);
+				TRectangle rect;
+				rect.x = (int)vOffset.x + rcArea.x + 150.0f;
+#else
 				int widthBudget = (int)(m_budget[pMgr->group] / 33.0 * 66.0);
 				int widthBar = (int)(pMgr->results.aveTime / 33.0 * 66.0);
 				TRectangle rect;
 				rect.x = (int)vOffset.x + rcArea.x + 150.0;
+#endif
 				rect.y = (int)vOffset.y + rcArea.y;
 				rect.width = MMin(widthBar, widthBudget);
 				rect.height = height - 1;
@@ -3321,8 +3316,13 @@ void TConsoleDebugDisplayTimer::DrawTimer(const TRectangle& rcArea, TVector2& vO
 					m_dBarRect.Add(over);
 				}
 				rect.width = 1.0f;
+#ifdef _XBOX
+				rect.y -= 1.0f;
+				rect.height += 2.0f;
+#else
 				rect.y -= 1.0;
 				rect.height += 2.0;
+#endif
 				m_dBarColor.Add(TColor(128, 255, 255, 255));
 				m_dBarRect.Add(rect);
 				rect.x += widthBudget;
@@ -4218,31 +4218,7 @@ void TConsoleDebugDisplayNetwork::AddNewNetworkEvent(const int playerId, const T
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-void TConsoleDebugDisplayReaction::DrawDebugInfo(const TRectangle& rcArea, const TVector2& vTextExtent) // FUNCTION: SHH 0x1016e310 // STUB: SHH360 0x822b7d00
+void TConsoleDebugDisplayReaction::DrawDebugInfo(const TRectangle& rcArea, const TVector2& vTextExtent) // FUNCTION: SHH 0x1016e310 // FUNCTION: SHH360 0x822b7d00
 {
 	TVector2 vOffset(0.0f, 0.0f);
 	if (gGame->m_pUI->nReaction == 0)
@@ -4312,12 +4288,24 @@ void TConsoleDebugDisplayReaction::DrawDebugInfo(const TRectangle& rcArea, const
 				vOffset.y += vTextExtent.y;
 			}
 		}
+#ifdef _XBOX
+		vOffset.y += vTextExtent.y * 2.0f;
+#else
 		vOffset.y += vTextExtent.y * 2.0;
+#endif
 		IStandard->base.pIF->lpConsole->DrawDebugString(m_hDbgWnd, "----------------------------------------------------------------------", vOffset, TColor(255, 255, 255, 255), DBGALIGN_LEFT);
+#ifdef _XBOX
+		vOffset.y += vTextExtent.y * 2.0f;
+#else
 		vOffset.y += vTextExtent.y * 2.0;
+#endif
 		const TReactionDesc& desc = gGame->m_pUI->dReaction[gGame->m_pUI->nReaction - 1];
 		IStandard->base.pIF->lpConsole->DrawDebugString(m_hDbgWnd, TString("%s attacks %s:", desc.attacker.GetBufPtr(), desc.defender.GetBufPtr()).GetBufPtr(), vOffset, TColor(255, 255, 255, 255), DBGALIGN_LEFT);
+#ifdef _XBOX
+		vOffset.y += vTextExtent.y * 2.0f;
+#else
 		vOffset.y += vTextExtent.y * 2.0;
+#endif
 		const TReactionDescDetailed* pDetailed = &TGO::GetDetailedReaction();
 		TString moveTypeString;
 		for (int i = 0; i < pDetailed->moveTypes.Length(); i++)
@@ -4346,7 +4334,11 @@ void TConsoleDebugDisplayReaction::DrawDebugInfo(const TRectangle& rcArea, const
 		}
 		IStandard->base.pIF->lpConsole->DrawDebugString(m_hDbgWnd, TString("%-20s %-20s", "Defender Types", defenderClassString.GetBufPtr()).GetBufPtr(), vOffset, TColor(255, 255, 255, 255), DBGALIGN_LEFT);
 		vOffset.y += vTextExtent.y;
+#ifdef _XBOX
+		vOffset.y += vTextExtent.y * 2.0f;
+#else
 		vOffset.y += vTextExtent.y * 2.0;
+#endif
 		if (pDetailed->reaction_table)
 			IStandard->base.pIF->lpConsole->DrawDebugString(m_hDbgWnd, TString("%-20s %-20s %-15s", "Reaction", pDetailed->reaction.GetBufPtr(), pDetailed->reaction_table->GetName()).GetBufPtr(), vOffset, TColor(255, 255, 255, 255), DBGALIGN_LEFT);
 		else
@@ -4451,14 +4443,22 @@ void TConsoleDebugDisplayReaction::DrawDebugInfo(const TRectangle& rcArea, const
 			int flag = 1 << i;
 			if (flag & pDetailed->rankFlags)
 			{
+#ifdef _XBOX
+				ranks.Append(TString(TGCoreInterface::GetGCoreInterface()->ConvertRankToString(i)));
+#else
 				const char* pRank = TGCoreInterface::GetGCoreInterface()->ConvertRankToString(i);
 				ranks.Append(TString(pRank));
+#endif
 				ranks.Append(' ');
 			}
 			if (pDetailed->modifiedRankFlags != -1 && (flag & pDetailed->modifiedRankFlags))
 			{
+#ifdef _XBOX
+				modifiedRanks.Append(TString(TGCoreInterface::GetGCoreInterface()->ConvertRankToString(i)));
+#else
 				const char* pRank = TGCoreInterface::GetGCoreInterface()->ConvertRankToString(i);
 				modifiedRanks.Append(TString(pRank));
+#endif
 				modifiedRanks.Append(' ');
 			}
 		}
@@ -4517,7 +4517,7 @@ void TConsoleDebugDisplayReaction::DrawDebugInfo(const TRectangle& rcArea, const
 		vOffset.y += vTextExtent.y;
 	}
 }
-void TConsoleDebugInput::DrawDebugInfo(const TRectangle& rcArea, const TVector2& vTextExtent) // FUNCTION: SHH 0x10171f40 // STUB: SHH360 0x8229a158
+void TConsoleDebugInput::DrawDebugInfo(const TRectangle& rcArea, const TVector2& vTextExtent) // FUNCTION: SHH 0x10171f40 // FUNCTION: SHH360 0x8229a158
 {
 	static const char* buttonName[] =
 	{
@@ -4532,19 +4532,11 @@ void TConsoleDebugInput::DrawDebugInfo(const TRectangle& rcArea, const TVector2&
 
 
 
+#ifdef _XBOX
+	INPUT_STREAM stream = static_cast<INPUT_STREAM>(static_cast<ICharacter*>(TGO::GetPlayer())->inputId);
+#else
 	unsigned char stream = static_cast<ICharacter*>(TGO::GetPlayer())->inputId;
-
-
-
-
-
-
-
-
-
-
-
-
+#endif
 
 
 
@@ -4573,11 +4565,19 @@ void TConsoleDebugInput::DrawDebugInfo(const TRectangle& rcArea, const TVector2&
 		sprintf(buff, "%-10s", buttonName[i]);
 
 
+#ifdef _XBOX
+		const TCommandState& CommandState = static_cast<TCommandManager*>(TCommandManager::GetSingleton())->GetCommandStateDirect(stream, static_cast<COMMAND>(i), true, 0);
+#else
 		const TCommandState& CommandState = static_cast<TCommandManager*>(TCommandManager::GetSingleton())->GetCommandStateDirect(stream, i, true, 0);
+#endif
 
 		for (int j = 0; j < MAX_INPUT_FRAMES && j < 30; j++)
 		{
+#ifdef _XBOX
+			if (static_cast<TCommandManager*>(TCommandManager::GetSingleton())->GetCommandStateDirect(stream, static_cast<COMMAND>(i), true, j).m_Info.m_on > 0)
+#else
 			if (static_cast<TCommandManager*>(TCommandManager::GetSingleton())->GetCommandStateDirect(stream, i, true, j).m_Info.m_on > 0)
+#endif
 			{
 				buff[++c] = '*';
 				bTriggered = true;
@@ -4743,16 +4743,12 @@ void TConsoleDebugInput::DrawDebugInfo(const TRectangle& rcArea, const TVector2&
 
 
 
-
-
-
-
-
-
-
-
 	{
+#ifdef _XBOX
+		int NumberOfStickTaps = static_cast<TCommandManager*>(TCommandManager::GetSingleton())->StickTaps(static_cast<INPUT_STREAM>(IEngine()->pDynamicParams->inputstream), 0.0f, 45.0f, 1, 60, 10, 59, false, false, 0);
+#else
 		int NumberOfStickTaps = static_cast<TCommandManager*>(TCommandManager::GetSingleton())->StickTaps(IEngine()->pDynamicParams->inputstream, 0.0f, 45.0f, 1, 60, 10, 59, false, false, 0);
+#endif
 
 		sprintf(buff, "stick taps: %d", NumberOfStickTaps);
 
@@ -4760,16 +4756,12 @@ void TConsoleDebugInput::DrawDebugInfo(const TRectangle& rcArea, const TVector2&
 		IStandard->base.pIF->lpConsole->DrawDebugString(m_hDbgWnd, buff, vOffset, TColor(255, 255, 255, 0), DBGALIGN_LEFT);
 	}
 
-
-
-
-
-
-
-
-
 	{
+#ifdef _XBOX
+		int NumberOfPunchTaps = static_cast<TCommandManager*>(TCommandManager::GetSingleton())->CommandTaps(static_cast<INPUT_STREAM>(IEngine()->pDynamicParams->inputstream), static_cast<COMMAND>(4), 1, 1, 59, false, 0);
+#else
 		int NumberOfPunchTaps = static_cast<TCommandManager*>(TCommandManager::GetSingleton())->CommandTaps(IEngine()->pDynamicParams->inputstream, 4, 1, 1, 59, false, 0);
+#endif
 
 		sprintf(buff, "punch taps: %d", NumberOfPunchTaps);
 
@@ -4818,7 +4810,11 @@ void TConsoleDebugInput::DrawDebugInfo(const TRectangle& rcArea, const TVector2&
 
 		for (int j = 0; j < MAX_INPUT_FRAMES && j < 15; j++)
 		{
+#ifdef _XBOX
+			const TCommandState& CameraStickX = static_cast<TCommandManager*>(TCommandManager::GetSingleton())->GetCommandState(stream, static_cast<COMMAND>(19), true, InputTick);
+#else
 			const TCommandState& CameraStickX = static_cast<TCommandManager*>(TCommandManager::GetSingleton())->GetCommandState(stream, 19, true, InputTick);
+#endif
 
 			if (MAbs(CameraStickX.m_Info.m_value) >= 0.01f)
 			{
@@ -4864,7 +4860,11 @@ void TConsoleDebugInput::DrawDebugInfo(const TRectangle& rcArea, const TVector2&
 
 		for (int j = 0; j < MAX_INPUT_FRAMES && j < 15; j++)
 		{
+#ifdef _XBOX
+			const TCommandState& CameraStickY = static_cast<TCommandManager*>(TCommandManager::GetSingleton())->GetCommandState(stream, static_cast<COMMAND>(20), true, InputTick);
+#else
 			const TCommandState& CameraStickY = static_cast<TCommandManager*>(TCommandManager::GetSingleton())->GetCommandState(stream, 20, true, InputTick);
+#endif
 
 			if (MAbs(CameraStickY.m_Info.m_value) >= 0.01f)
 			{
@@ -7010,10 +7010,10 @@ void TConsoleDebugGPUPerfTracking::DrawDebugInfo(const TRectangle& rcArea, const
 
 
 
-
-
-
-
+#ifdef _XBOX
+#include "StdMem_Manager.h"
+#include "StdStrHashNode.h"
+#endif
 
 TConsoleDebugDisplayMemory::TConsoleDebugDisplayMemory() // FUNCTION: SHH 0x1017cd40 // FUNCTION: SHH360 0x8229b1c0
 {
@@ -7028,162 +7028,82 @@ TConsoleDebugDisplayMemory::TConsoleDebugDisplayMemory() // FUNCTION: SHH 0x1017
 void TConsoleDebugDisplayMemory::PostRender() // FUNCTION: SHH 0x1017ce60 // FUNCTION: SHH360 0x8229b300
 {
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-void TConsoleDebugDisplayMemory::Report(void (*output)(const char*, bool, bool), int groupIndex) // FUNCTION: SHH 0x1017ce70 // STUB: SHH360 0x822a31d0
+void TConsoleDebugDisplayMemory::Report(void (*output)(const char*, bool, bool), int groupIndex) // FUNCTION: SHH 0x1017ce70 // FUNCTION: SHH360 0x822a31d0
 {
 	MemReport Report;
 	Mem_GetAllocationStats(Report);
 	int i;
 	float fByteToMB = 1.0f / (1024.0f * 1024.0f);
 	float fMByte = 1024.0f * 1024.0f; // Unused in the original.
+
+
+
+
+
+
+
 	physics::TPhysicsMemoryStats physMemStats;
 	physics::GetFixedMemoryStats(physMemStats, false);
+#ifdef _XBOX
+	char szDisplayBuffer[128];
+
+
+	bool bDynamicHeap = StdMem::MemGetPersistentHeap() != StdMem::MemGetDefaultHeap();
+	{
+		int draw_x = (int)(s_pGlobal->windowArea.x + s_pGlobal->vOffset.x);
+		float inUse = (float)(bDynamicHeap ? Report.DynamicHeapInUse : Report.PersistentHeapInUse);
+		float heapSize = (float)(bDynamicHeap ? Report.DynamicHeapSize : Report.PersistentHeapSize);
+
+
+		s_pGlobal->percentageBar[1] = TRectangle((float)draw_x, s_pGlobal->windowArea.y + s_pGlobal->vOffset.y + 1.0f - s_pGlobal->vTextExtent.y, 100.0f, s_pGlobal->vTextExtent.y - 3.0f);
+
+		s_pGlobal->percentage[1] = 1.0f - inUse / heapSize;
+	}
+
+	if (bDynamicHeap)
+	{
+		sprintf(szDisplayBuffer, "Persistent Heap: %.2f MB, %.2f MB wasted", Report.PersistentHeapSize * fByteToMB, Report.PersistentHeapFree * fByteToMB);
+		output(szDisplayBuffer, false, false);
+		sprintf(szDisplayBuffer, "%.2f MB used out of %.2f MB in Dynamic Heap", Report.DynamicHeapInUse * fByteToMB, Report.DynamicHeapSize * fByteToMB);
+		output(szDisplayBuffer, false, false);
+		sprintf(szDisplayBuffer, "=== Avail: %.2f MB, Lg: %.2f", Report.DynamicHeapFree * fByteToMB, Report.LargestBlockFree * fByteToMB);
+		output(szDisplayBuffer, false, false);
+	}
+	else
+	{
+		sprintf(szDisplayBuffer, "%.2f MB used out of %.2f in Heap", Report.PersistentHeapInUse * fByteToMB, Report.PersistentHeapSize * fByteToMB);
+		// R36: The available-memory line overwrites the heap usage before output.
+		sprintf(szDisplayBuffer, "=== Avail: %.2f MB, Lg: %.2f", Report.PersistentHeapFree * fByteToMB, Report.LargestBlockFree * fByteToMB);
+		output(szDisplayBuffer, false, false);
+	}
+
+	sprintf(szDisplayBuffer, "=== %.2f MB Havok mem avail of %.2f, Lg: %.2f", physMemStats.nFreeBytes * fByteToMB, physMemStats.nFixedMemSizeBytes * fByteToMB, physMemStats.nLargestBlockBytes * fByteToMB);
+	output(szDisplayBuffer, false, false);
+#endif
 	float pBudget[MEMORYGROUP_MAX];
 	TGCoreInterface::GetGCoreInterface()->QueryMemoryBudgets(pBudget, false, false);
+#ifndef _XBOX
 	char szDisplayBuffer[128];
+#endif
 	unsigned int numRndHeaps = 0;
+
+
+
+
 	for (i = 0; i < numRndHeaps + MEMORYGROUP_MAX; i++)
 	{
 		bool error = false;
+
 		if (i < MEMORYGROUP_MAX)
 		{
+
 			unsigned int bytesInUse = Report.GroupStats[i].TotalBytes;
+
+
+
+
+
+
 			sprintf(szDisplayBuffer, "%-2s[%7.3f", (groupIndex == i) ? TString("%d", i).GetBufPtr() : "", bytesInUse * fByteToMB);
 			if (pBudget[i] != 0.0)
 			{
@@ -7191,15 +7111,26 @@ void TConsoleDebugDisplayMemory::Report(void (*output)(const char*, bool, bool),
 				if (pBudget[i] != 0.0 && bytesInUse * fByteToMB > pBudget[i])
 					error = true;
 			}
+#ifdef _XBOX
+
+
+			sprintf(szDisplayBuffer + StrLen(szDisplayBuffer), ", %2dk %s]", Report.GroupStats[i].TotalAllocs >> 10, G_GetMemoryGroupName((TMemoryGroup)i));
+#else
 			sprintf(szDisplayBuffer + StrLen(szDisplayBuffer), ", %2dk %s]", Report.GroupStats[i].TotalAllocs >> 10, GetBudgetMemoryGroupName((TMemoryGroup)i));
+#endif
 			output(szDisplayBuffer, error, false);
 			if (groupIndex != i && groupIndex != -1)
 				continue;
 			for (int j = 0; j < Report.NumCategories; j++)
 			{
+
+
 				const TMemoryCategory* pCategory = Report.pCategory[j];
 				if (pCategory->current && pCategory->group == i)
 				{
+
+
+
 					sprintf(szDisplayBuffer, "    %6.3f (%3dk) %s", pCategory->current * fByteToMB, pCategory->countAllocs >> 10, pCategory->pDisplayName[0] ? pCategory->pDisplayName : pCategory->pName);
 					output(szDisplayBuffer, false, false);
 				}
@@ -7210,7 +7141,10 @@ void TConsoleDebugDisplayMemory::Report(void (*output)(const char*, bool, bool),
 			int index = i - MEMORYGROUP_MAX;
 			TRndHeapDebugStats rndMemStats;
 			TRndHeap::GetHeapStats(index, rndMemStats);
+
 			sprintf(szDisplayBuffer, "%-2s[%7.3f", (groupIndex == i) ? TString("%d", i).GetBufPtr() : "", (rndMemStats.m_memBudget - rndMemStats.m_memRemaining + rndMemStats.m_memFailed) * fByteToMB);
+
+
 			sprintf(szDisplayBuffer + StrLen(szDisplayBuffer), " / %5.1f", rndMemStats.m_memBudget * fByteToMB);
 			if (rndMemStats.m_memFailed)
 				error = true;
@@ -7218,24 +7152,46 @@ void TConsoleDebugDisplayMemory::Report(void (*output)(const char*, bool, bool),
 			output(szDisplayBuffer, error, true);
 			if (groupIndex != i && groupIndex != -1)
 				continue;
+
+
 			for (unsigned int k = 0; k < rndMemStats.m_numCategoryStats; k++)
 			{
+
+
+
+
+
+
+
 				sprintf(szDisplayBuffer, "    %6.3f (%3dk) %s", rndMemStats.m_categoryStats[k].m_allocSize * fByteToMB, rndMemStats.m_categoryStats[k].m_numAllocs >> 10, rndMemStats.m_categoryStats[k].m_pName);
 				output(szDisplayBuffer, false, true);
 			}
 		}
 	}
+
+
+
+
 	bool bSelected = (groupIndex == numRndHeaps + MEMORYGROUP_MAX);
+
+
+
 	sprintf(szDisplayBuffer, "%-2s[%7.3f of %7.3f <Havok Memory Pool>]", bSelected ? TString("%d", i).GetBufPtr() : "", (float)(physMemStats.nUsedBytes * fByteToMB), (float)(physMemStats.nFixedMemSizeBytes * fByteToMB));
 	output(szDisplayBuffer, false, false);
+
 	if (bSelected)
 	{
 		for (unsigned int j = 0; j < physMemStats.nNumCategories; j++)
 		{
+
+
 			sprintf(szDisplayBuffer, "    %6.3f %s", physMemStats.nBytesPerCat[j] * fByteToMB, physMemStats.aCategoryNames[j]);
+
 			output(szDisplayBuffer, false, false);
 		}
 	}
+
+
 	unsigned int newsOld = s_pGlobal->news;
 	unsigned int deletesOld = s_pGlobal->deletes;
 	Mem_QueryAllocations(&s_pGlobal->news, &s_pGlobal->deletes);
@@ -7246,11 +7202,17 @@ void TConsoleDebugDisplayMemory::Report(void (*output)(const char*, bool, bool),
 	s_pGlobal->m_alloc_count++;
 	if (s_pGlobal->m_alloc_count > 32)
 		s_pGlobal->m_alloc_count = 32;
+
 	pAllocTrack->nString = nString;
 	pAllocTrack->nTotal = s_pGlobal->news - newsOld;
+#ifdef _XBOX
+	int allocCount = 0;
+	int strCount = 0;
+#else
 	int allocCount;
 	int strCount;
 	strCount = allocCount = 0;
+#endif
 	for (int k = 0; k < s_pGlobal->m_alloc_count; k++)
 	{
 		int index = s_pGlobal->m_alloc_queue + 31 - k; // The original computes the ring index but sums m_dAlloc[k].
@@ -7258,11 +7220,49 @@ void TConsoleDebugDisplayMemory::Report(void (*output)(const char*, bool, bool),
 		strCount += s_pGlobal->m_dAlloc[k].nString;
 		allocCount += s_pGlobal->m_dAlloc[k].nTotal;
 	}
+#ifdef _XBOX
+	sprintf(szDisplayBuffer, "=== %.3f Megs PEAK", g_memoryPeakAllocation * fByteToMB);
+	output(szDisplayBuffer, false, false);
+
+	sprintf(szDisplayBuffer, "=== %.3f Megs Stolen Before Game Start", Report.TotalMemStolen * fByteToMB);
+	output(szDisplayBuffer, false, false);
+
+	sprintf(szDisplayBuffer, "=== %.3f Megs Mem Tracking Overhead (%d bpa)", Report.TotalAllocations * Report.DebugBytesPerAlloc * fByteToMB, Report.DebugBytesPerAlloc);
+	output(szDisplayBuffer, false, false);
+
+	{
+		unsigned int bytesInUse, stringsInUse;
+		unsigned int numLargeBlocks, numMedBlocks, numSmallBlocks;
+		unsigned int numLargeAllocated, numMedAllocated, numSmallAllocated;
+		unsigned int bytesWasted, largeStringBytes;
+
+
+		StringsManager::GetDebugInfo(bytesInUse, stringsInUse, numLargeBlocks, numMedBlocks, numSmallBlocks,
+			numLargeAllocated, numMedAllocated, numSmallAllocated, bytesWasted, largeStringBytes);
+		if (stringsInUse)
+		{
+
+			sprintf(szDisplayBuffer, "=== Strings: [%d active, %.2fmb, lg %.2fmb]", stringsInUse, bytesInUse * fByteToMB, largeStringBytes * fByteToMB);
+			output(szDisplayBuffer, false, false);
+
+
+			sprintf(szDisplayBuffer, "             %d/%d lg, %d/%d md, %d/%d sm, %.2fmb waste",
+				numLargeAllocated, numLargeBlocks, numMedAllocated, numMedBlocks, numSmallAllocated, numSmallBlocks, bytesWasted * fByteToMB);
+			output(szDisplayBuffer, false, false);
+		}
+	}
+#endif
+
+
 	sprintf(szDisplayBuffer, "AllocPerFrame : %d", allocCount / s_pGlobal->m_alloc_count);
 	output(szDisplayBuffer, false, false);
+
 	sprintf(szDisplayBuffer, "StringPerFrame: %d", strCount / s_pGlobal->m_alloc_count);
 	output(szDisplayBuffer, false, false);
 }
+
+
+
 void TConsoleDebugDisplayMemory::ReportLog(const char* pBuffer, bool flagerror, bool rsxMemory) // FUNCTION: SHH 0x1017d9c0 // FUNCTION: SHH360 0x8229b338
 {
 	TColor okCol = rsxMemory ? TColor(255, 255, 255, 0) : TColor(255, 255, 255, 255);

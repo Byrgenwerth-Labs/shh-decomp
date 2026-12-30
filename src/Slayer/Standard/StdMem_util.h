@@ -80,6 +80,9 @@ namespace StdSystemMemTracker
 
 short Mem_GetRefinementCategory();
 void Mem_SetRefinementCategory(short category);
+#ifdef _XBOX
+extern unsigned int g_memoryPeakAllocation;
+#endif
 extern unsigned int g_memoryPeakAllocation_Physical;
 struct MemReport
 {

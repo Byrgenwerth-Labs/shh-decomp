@@ -310,29 +310,29 @@ void Geom_ConvexHull(TArray<int>& dHullVecIndex, const TArray<TVector>& dVector,
 
 
 
-void Geom_ConvexHull(TArray<int>& dHullVecIndex, const TArray<TVector>& dVector, const TArray<int>& dSourceIndex, const TPlane& plane, float EPS) // FUNCTION: SHH 0x10c942e0 // STUB: SHH360 0x827c8cb8
+void Geom_ConvexHull(TArray<int>& dHullVecIndex, const TArray<TVector>& dVector, const TArray<int>& dSourceIndex, const TPlane& plane, float EPS) // FUNCTION: SHH 0x10c942e0 // FUNCTION: SHH360 0x827c8cb8
 {
 
 	TArray<TVector> dMinVector;
 	int* pRemap = new int[dSourceIndex.Length()];
+#ifdef _XBOX
+	int i;
+	for (i = 0; i < dSourceIndex.Length(); ++i)
+#else
 	for (int i = 0; i < dSourceIndex.Length(); ++i)
+#endif
 	{
 		dMinVector.Add(dVector[dSourceIndex[i]]);
 		pRemap[i] = dSourceIndex[i];
 	}
 	Geom_ConvexHull(dHullVecIndex, dMinVector, plane, EPS);
+#ifdef _XBOX
+	for (i = 0; i < dHullVecIndex.Length(); ++i)
+#else
 	for (int i = 0; i < dHullVecIndex.Length(); ++i)
+#endif
 		dHullVecIndex[i] = pRemap[dHullVecIndex[i]];
 	// RULE-EXCEPTION: R36, the retail implementation leaves the remap allocation outstanding.
-
-
-
-
-
-
-
-
-
 
 }
 float Geom_PolyArea(const TArray<TVector>& dVector) // FUNCTION: SHH 0x10c92540 // STUB: SHH360 0x827c7410
