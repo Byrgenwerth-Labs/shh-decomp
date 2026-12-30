@@ -498,7 +498,7 @@ bool char_script_BaseCharacter::AI_IsAwareOfLight() // FUNCTION: SHH 0x10ddb2f0 
 	return false;
 }
 
-bool char_script_BaseCharacter::AI_IsInFlashlight() // FUNCTION: SHH 0x10ddb3a0 // STUB: SHH360 0x82af4480
+bool char_script_BaseCharacter::AI_IsInFlashlight() // FUNCTION: SHH 0x10ddb3a0 // FUNCTION: SHH360 0x82af4480
 {
 
 

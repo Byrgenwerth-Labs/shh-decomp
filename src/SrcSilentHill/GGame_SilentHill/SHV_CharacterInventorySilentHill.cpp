@@ -111,7 +111,7 @@ bool TCharacterInventorySilentHill::Drop(int EntityId) // FUNCTION: SHH 0x10dd68
 
 
 
-void TCharacterInventorySilentHill::Drop(IPickup* pPickup) // FUNCTION: SHH 0x10dd6900 // STUB: SHH360 0x82aedeb8
+void TCharacterInventorySilentHill::Drop(IPickup* pPickup) // FUNCTION: SHH 0x10dd6900 // FUNCTION: SHH360 0x82aedeb8
 {
 	if (!pPickup->CanBeDropped())
 		return;
@@ -125,7 +125,7 @@ void TCharacterInventorySilentHill::Drop(IPickup* pPickup) // FUNCTION: SHH 0x10
 
 
 
-bool TCharacterInventorySilentHill::Pack(IPickup* pPickup) // FUNCTION: SHH 0x10dd69b0 // STUB: SHH360 0x82aedf58
+bool TCharacterInventorySilentHill::Pack(IPickup* pPickup) // FUNCTION: SHH 0x10dd69b0 // FUNCTION: SHH360 0x82aedf58
 {
 	IPickup* pHeldItem = m_pHeldItem;
 	if (!TCharacterInventory::Pack(pPickup))

@@ -184,7 +184,7 @@ void scripting::TScriptCharacter::GetFacingToTarget(int id, TVector* pDir) // FU
 	}
 }
 
-bool scripting::TScriptCharacter::IsCharacterInFrustum(int id) // FUNCTION: SHH 0x105b81b0 // STUB: SHH360 0x8259fa60
+bool scripting::TScriptCharacter::IsCharacterInFrustum(int id) // FUNCTION: SHH 0x105b81b0 // FUNCTION: SHH360 0x8259fa60
 {
 	ICameraControlManager* pCamManager = rtti_cast<ICameraControlManager>(TGO::GetCamera());
 	TRndCamera* pCamera = pCamManager ? pCamManager->GetRenderCamera() : NULL;
