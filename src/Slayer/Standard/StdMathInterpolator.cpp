@@ -18,7 +18,7 @@
 
 
 
-TInterpolator::TInterpolator(float tickTime) // FUNCTION: SHH 0x1007c6b0 // STUB: SHH360 0x82bf7d88
+TInterpolator::TInterpolator(float tickTime) // FUNCTION: SHH 0x1007c6b0 // FUNCTION: SHH360 0x82bf7d88
 {
 	m_anyDelta = false;
 	m_matrix.Identity();
@@ -38,7 +38,7 @@ void TInterpolator::Reset(const TMatrix4& matrix) // FUNCTION: SHH 0x1007bb60 //
 }
 
 
-void TInterpolator::Reset(float tickTime, const TMatrix4& matrix) // FUNCTION: SHH 0x1007bc20 // STUB: SHH360 0x82bf7870
+void TInterpolator::Reset(float tickTime, const TMatrix4& matrix) // FUNCTION: SHH 0x1007bc20 // FUNCTION: SHH360 0x82bf7870
 {
 	Reset(matrix);
 	SetInterpTime(tickTime);
@@ -140,17 +140,17 @@ void TInterpolator::GetDebugInfo(TMatrix4& curmat, TVector& from, TVector& to, f
 	t = m_tNow;
 }
 
-
-
-
-
-TInterpolateVector::TInterpolateVector(float tickTime) // FUNCTION: SHH 0x1007c0c0 // STUB: SHH360 0x82bf7b98
+TInterpolateVector::TInterpolateVector(float tickTime) // FUNCTION: SHH 0x1007c0c0 // FUNCTION: SHH360 0x82bf7b98
 {
 	m_anyDelta = false;
 	m_current.Zero();
 	m_tEnd = tickTime;
 	m_tNow = 0.0f;
+#ifdef _XBOX
+	m_tEndRcp = 1.0f / tickTime;
+#else
 	m_tEndRcp = 1.0 / tickTime;
+#endif
 	m_from.Zero();
 	m_to.Zero();
 }

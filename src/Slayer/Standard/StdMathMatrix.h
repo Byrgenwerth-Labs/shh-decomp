@@ -15,6 +15,9 @@ struct TMatrix4 {
 	TVector rz; /* +0x020 */
 	TVector rl; /* +0x030 */
 	TMatrix4() {}
+#ifdef _XBOX
+	__forceinline
+#endif
 	TMatrix4(bool bIdentity) { if (bIdentity) Identity(); }
 	TMatrix4(const TMatrix4& src) : rx(src.rx), ry(src.ry), rz(src.rz), rl(src.rl) {}
 	TMatrix4(const TMatrix4x4& src); TMatrix4& operator=(const TMatrix4x4& src);
@@ -72,7 +75,12 @@ __forceinline TMatrix4& TMatrix4::operator*=(const TMatrix4& p)
 	return *this;
 }
 
-inline TVector TMatrix4::operator*(const TVector& vec) const
+#ifdef _XBOX
+__forceinline
+#else
+inline
+#endif
+TVector TMatrix4::operator*(const TVector& vec) const
 {
 	TVector result;
 	Matrix4Transform(&result, this, &vec);
@@ -224,7 +232,24 @@ inline void TMatrix4::InsertScale(const TVector& vSrc)
 	Get_Matrix3()->InsertScale(vSrc);
 }
 #endif
-inline bool TMatrix4::operator!=(const TMatrix4& src) const { if (rx != src.rx) return true; if (ry != src.ry) return true; if (rz != src.rz) return true; if (rl != src.rl) return true; return false; } // FUNCTION: SHH 0x102e0f70 // FUNCTION: SHH360 0x8239b348
+#ifdef _XBOX
+__forceinline
+#else
+inline
+#endif
+bool TMatrix4::operator!=(const TMatrix4& src) const // FUNCTION: SHH 0x102e0f70 // FUNCTION: SHH360 0x8239b348
+{
+	if (rx != src.rx)
+		return true;
+	if (ry != src.ry)
+		return true;
+	if (rz != src.rz)
+		return true;
+	if (rl != src.rl)
+		return true;
+	return false;
+}
+
 #ifdef _XBOX
 __forceinline
 #else

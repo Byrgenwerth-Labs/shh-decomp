@@ -215,7 +215,7 @@ void ISearchHint::Prop_Serialize() // FUNCTION: SHH 0x106d3050 // FUNCTION: SHH3
 	GetClassScriptDef()->Prop_AddFlt("Min. Travel Distance", m_fMinTravelDistance, 0, 0.0f, FLT_MAX)->SetHelpText("If non-zero, the AI will not select this search hint if he's already within this radius of it.");
 }
 
-void ISearchHint::SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList) // FUNCTION: SHH 0x106d3200 // STUB: SHH360 0x82664570
+void ISearchHint::SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList) // FUNCTION: SHH 0x106d3200 // FUNCTION: SHH360 0x82664570
 {
 	Parent::SlayEd_QueryDrawInfo(dList);
 

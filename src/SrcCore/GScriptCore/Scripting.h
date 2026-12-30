@@ -196,36 +196,89 @@ struct TBitField
 	TBitField(unsigned int a, unsigned int b)
 	{
 		MemSet(m_BitArray, 0, sizeof(m_BitArray));
+#ifdef _XBOX
+		Set(a, b);
+#else
 		Set(a);
 		Set(b);
+#endif
 	}
-	TBitField(unsigned int a, unsigned int b, unsigned int c)
+	TBitField(unsigned int a, unsigned int b, unsigned int c) // FUNCTION: SHH360 0x82c6a308
 	{
 		MemSet(m_BitArray, 0, sizeof(m_BitArray));
+#ifdef _XBOX
+		Set(a, b, c);
+#else
 		Set(a);
 		Set(b);
 		Set(c);
+#endif
 	}
 	TBitField(unsigned int a, unsigned int b, unsigned int c, unsigned int d)
 	{
 		MemSet(m_BitArray, 0, sizeof(m_BitArray));
+#ifdef _XBOX
+		Set(a, b, c, d);
+#else
+		Set(a);
+		Set(b);
+		Set(c);
+		Set(d);
+#endif
+	}
+	TBitField(unsigned int a, unsigned int b, unsigned int c, unsigned int d, unsigned int e)
+	{
+		MemSet(m_BitArray, 0, sizeof(m_BitArray));
+#ifdef _XBOX
+		Set(a, b, c, d, e);
+#else
+		Set(a);
+		Set(b);
+		Set(c);
+		Set(d);
+		Set(e);
+#endif
+	}
+	TBitField(unsigned int a, unsigned int b, unsigned int c, unsigned int d, unsigned int e, unsigned int f)
+	{
+		MemSet(m_BitArray, 0, sizeof(m_BitArray));
+#ifdef _XBOX
+		Set(a, b, c, d, e, f);
+#else
+		Set(a);
+		Set(b);
+		Set(c);
+		Set(d);
+		Set(e);
+		Set(f);
+#endif
+	}
+	void Set(unsigned int bit);
+	void Set(unsigned int a, unsigned int b) { Set(a); Set(b); } // FUNCTION: SHH360 0x82562928
+#ifdef _XBOX
+	void Set(unsigned int a, unsigned int b, unsigned int c)
+	{
+		Set(a);
+		Set(b);
+		Set(c);
+	}
+	void Set(unsigned int a, unsigned int b, unsigned int c, unsigned int d)
+	{
 		Set(a);
 		Set(b);
 		Set(c);
 		Set(d);
 	}
-	TBitField(unsigned int a, unsigned int b, unsigned int c, unsigned int d, unsigned int e)
+	void Set(unsigned int a, unsigned int b, unsigned int c, unsigned int d, unsigned int e)
 	{
-		MemSet(m_BitArray, 0, sizeof(m_BitArray));
 		Set(a);
 		Set(b);
 		Set(c);
 		Set(d);
 		Set(e);
 	}
-	TBitField(unsigned int a, unsigned int b, unsigned int c, unsigned int d, unsigned int e, unsigned int f)
+	void Set(unsigned int a, unsigned int b, unsigned int c, unsigned int d, unsigned int e, unsigned int f)
 	{
-		MemSet(m_BitArray, 0, sizeof(m_BitArray));
 		Set(a);
 		Set(b);
 		Set(c);
@@ -233,8 +286,7 @@ struct TBitField
 		Set(e);
 		Set(f);
 	}
-	void Set(unsigned int bit);
-	void Set(unsigned int a, unsigned int b) { Set(a); Set(b); }
+#endif
 	void Set(const TBitField& other) { for (unsigned int i = 0; i < sizeof(m_BitArray) / sizeof(m_BitArray[0]); ++i) m_BitArray[i] |= other.m_BitArray[i]; }
 	void Unset(unsigned int bit); void Unset(const TBitField& other) { for (unsigned int i = 0; i < sizeof(m_BitArray) / sizeof(m_BitArray[0]); ++i) m_BitArray[i] &= ~other.m_BitArray[i]; }
 	void SetBasedOnUsageMask(const TBitField& usageMask, const TBitField& newValues) { for (unsigned int i = 0; i < sizeof(m_BitArray) / sizeof(m_BitArray[0]); ++i) { m_BitArray[i] &= ~usageMask.m_BitArray[i]; m_BitArray[i] |= (newValues.m_BitArray[i] & usageMask.m_BitArray[i]); } }

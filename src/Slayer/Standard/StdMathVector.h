@@ -365,7 +365,12 @@ inline TVector4 TVector4::operator/(float pDiv) const // stdmathvector_x360.hpp:
 	return TVector4(x * reciprocal, y * reciprocal, z * reciprocal, w * reciprocal);
 }
 
-inline bool TVector4::IsZero() const // FUNCTION: SHH 0x102e87f0 // FUNCTION: SHH360 0x8239b2a8
+#ifdef _XBOX
+__forceinline
+#else
+inline
+#endif
+bool TVector4::IsZero() const // FUNCTION: SHH 0x102e87f0 // FUNCTION: SHH360 0x8239b2a8
 {
 	return x == 0.0 && y == 0.0 && z == 0.0 && w == 0.0;
 }

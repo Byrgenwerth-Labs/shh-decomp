@@ -220,7 +220,7 @@ inline void TCylinderBound::XML_Serialize(TXMLPropertyFormatter& f)
 
 
 template <>
-inline void XML_SerializationDelegate<TMatrix4>(TMatrix4& matrix, TXMLPropertyFormatter& f) // FUNCTION: SHH 0x102e7540 // STUB: SHH360 0x823b7c88
+inline void XML_SerializationDelegate<TMatrix4>(TMatrix4& matrix, TXMLPropertyFormatter& f) // FUNCTION: SHH 0x102e7540 // FUNCTION: SHH360 0x823b7c88
 {
 	f.XML_Element("math:Vector3", matrix.rx, "rx");
 	f.XML_Element("math:Vector3", matrix.ry, "ry");

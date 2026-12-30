@@ -82,7 +82,7 @@ TMatrix4 TUtilityMatrix::GetRootMtx() const // FUNCTION: SHH 0x10894fc0 // FUNCT
 }
 
 
-void TUtilityMatrix::SetObject(const IObject* pNewObj) // FUNCTION: SHH 0x10895030 // STUB: SHH360 0x827a31b8
+void TUtilityMatrix::SetObject(const IObject* pNewObj) // FUNCTION: SHH 0x10895030 // FUNCTION: SHH360 0x827a31b8
 {
 	if (m_pObj != 0 && (m_eMode == OBJ_REL_MTX || m_eMode == CHAR_REL_WITH_CAM_PITCH_MTX))
 		ConvertToWorldRelative();
@@ -108,7 +108,7 @@ void TUtilityMatrix::SetObject(const IObject* pNewObj) // FUNCTION: SHH 0x108950
 
 }
 
-void TUtilityMatrix::SetCharacter(const ICharacter* pNewChar) // FUNCTION: SHH 0x10895220 // STUB: SHH360 0x827a32e0
+void TUtilityMatrix::SetCharacter(const ICharacter* pNewChar) // FUNCTION: SHH 0x10895220 // FUNCTION: SHH360 0x827a32e0
 {
 	if (m_pChar != 0 && (m_eMode == CHAR_REL_MTX || m_eMode == CHAR_JOINT_REL_MTX))
 		ConvertToWorldRelative();
@@ -138,7 +138,7 @@ void TUtilityMatrix::SetCharacter(const ICharacter* pNewChar) // FUNCTION: SHH 0
 
 }
 
-void TUtilityMatrix::SetObjectAndCharacter(const IObject* pNewObj, const ICharacter* pNewChar) // FUNCTION: SHH 0x10895470 // STUB: SHH360 0x827a3438
+void TUtilityMatrix::SetObjectAndCharacter(const IObject* pNewObj, const ICharacter* pNewChar) // FUNCTION: SHH 0x10895470 // FUNCTION: SHH360 0x827a3438
 {
 	if (m_pObj != 0 && m_eMode == OBJ_REL_MTX)
 	{
@@ -163,7 +163,7 @@ void TUtilityMatrix::SetObjectAndCharacter(const IObject* pNewObj, const ICharac
 
 }
 
-void TUtilityMatrix::SetCharacterAndJoint(const ICharacter* pNewChar, const int nJointID) // FUNCTION: SHH 0x10895600 // STUB: SHH360 0x827a3568
+void TUtilityMatrix::SetCharacterAndJoint(const ICharacter* pNewChar, const int nJointID) // FUNCTION: SHH 0x10895600 // FUNCTION: SHH360 0x827a3568
 {
 	if (m_pChar != 0 && (m_eMode == CHAR_REL_MTX || m_eMode == CHAR_JOINT_REL_MTX))
 		ConvertToWorldRelative();

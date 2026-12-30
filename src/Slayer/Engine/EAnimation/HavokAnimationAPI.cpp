@@ -173,13 +173,13 @@ int TAnimationAPI::Skel_GetBoneCount(void* hAnim) // FUNCTION: SHH 0x10fbcda0 //
 	return instance->GetNumBones();
 }
 
-int TAnimationAPI::Skel_GetBoneParent(void* hAnim, int boneIndex) // FUNCTION: SHH 0x10fbcdd0 // STUB: SHH360 0x8223f718
+int TAnimationAPI::Skel_GetBoneParent(void* hAnim, int boneIndex) // FUNCTION: SHH 0x10fbcdd0 // FUNCTION: SHH360 0x8223f718
 {
 	THavokSkeletonInst* instance = static_cast<THavokSkeletonInst*>(hAnim);
 	return instance->GetBoneParentIndex(boneIndex);
 }
 
-void TAnimationAPI::Skel_GetBoneTransformInWorldSpace(void* hAnim, int boneIndex, TMatrix4& transform) // FUNCTION: SHH 0x10fbe0f0 // STUB: SHH360 0x822409a8
+void TAnimationAPI::Skel_GetBoneTransformInWorldSpace(void* hAnim, int boneIndex, TMatrix4& transform) // FUNCTION: SHH 0x10fbe0f0 // FUNCTION: SHH360 0x822409a8
 {
 	transform = Skel_GetWorldMatrices(hAnim)[boneIndex];
 }
@@ -1319,7 +1319,7 @@ void TAnimationAPI::Skel_GetBoneRefPoseS(void* hAnim, int boneIndex, TVector& tr
 	hInst->GetBoneRefPoseS(boneIndex, transform);
 }
 
-void TAnimationAPI::Skel_GetBoneRefPoseR(void* hAnim, int boneIndex, TQuat& transform) // FUNCTION: SHH 0x10fbe7b0 // The compiled body has a different extent from retail. // STUB: SHH360 0x82241ad0
+void TAnimationAPI::Skel_GetBoneRefPoseR(void* hAnim, int boneIndex, TQuat& transform) // FUNCTION: SHH 0x10fbe7b0 // The compiled body has a different extent from retail. // FUNCTION: SHH360 0x82241ad0
 {
 	THavokSkeletonInst* hInst = static_cast<THavokSkeletonInst*>(hAnim);
 	ASSERT(hInst != NULL);
@@ -1527,7 +1527,7 @@ void HavokAnimationAPI::THavokSkeletonData::AttachBoneGroup(const char* name, co
 	AttachBoneGroup(TIDString(name), TString(skeletonName));
 }
 
-void HavokAnimationAPI::THavokSkeletonData::RegisterSkeletonWithBoneGroupManager(const char* skeletonName) // FUNCTION: SHH 0x10fc2860 // STUB: SHH360 0x82246090
+void HavokAnimationAPI::THavokSkeletonData::RegisterSkeletonWithBoneGroupManager(const char* skeletonName) // FUNCTION: SHH 0x10fc2860 // FUNCTION: SHH360 0x82246090
 {
 	RegisterSkeletonWithBoneGroupManager(TString(skeletonName));
 }
@@ -1686,7 +1686,7 @@ int HavokAnimationAPI::THavokSkeletonData::GetBoneIndex(const char* boneName) //
 	return -1;
 }
 
-bool HavokAnimationAPI::THavokSkeletonData::GetBoneGroupTCBAnimTarget(const TIDString& name, TCBoneAnimTarget& target) // FUNCTION: SHH 0x10fc2800 // STUB: SHH360 0x82245fb0
+bool HavokAnimationAPI::THavokSkeletonData::GetBoneGroupTCBAnimTarget(const TIDString& name, TCBoneAnimTarget& target) // FUNCTION: SHH 0x10fc2800 // FUNCTION: SHH360 0x82245fb0
 {
 	const int handle = TBoneGroupManager::Instance()->GetBoneGroupInstanceHandle(name, this);
 	if (handle != -1)
@@ -4154,7 +4154,7 @@ void TAnimationAPI::ReleaseSkeletonInstance(void* hAnim) // FUNCTION: SHH 0x10fb
 	}
 }
 
-TIDString TAnimationAPI::Skel_GetBoneName(void* hAnim, int boneIndex) // FUNCTION: SHH 0x10fbcd00 // STUB: SHH360 0x8223f610
+TIDString TAnimationAPI::Skel_GetBoneName(void* hAnim, int boneIndex) // FUNCTION: SHH 0x10fbcd00 // FUNCTION: SHH360 0x8223f610
 {
 	THavokSkeletonInst* hInst = static_cast<THavokSkeletonInst*>(hAnim);
 	return TIDString(hInst->GetBoneName(boneIndex));
@@ -4310,7 +4310,15 @@ bool TAnimationAPI::BoneGroupExists(const TString& name, void* skeleton) // FUNC
 // FUNCTION: SHH360 0x8223d8c8 ?GetModelToWorldTM@THavokSkeletonInst@HavokAnimationAPI@@QAAABUTMatrix4@@XZ
 // FUNCTION: SHH360 0x8223d948 ?GetBoneIndex@THavokSkeletonInst@HavokAnimationAPI@@QAAHPBD@Z
 // FUNCTION: SHH360 0x8223d980 ?GetBoneIndex@THavokSkeletonInst@HavokAnimationAPI@@QAAHABUTIDString@@@Z
-// FUNCTION: SHH360 0x8223d9b8 ?GetBoneParentIndex@THavokSkeletonInst@HavokAnimationAPI@@QAAHH@Z
+
+#ifdef _XBOX
+// Skel_GetBoneParent expands this accessor. The IK solver calls its out-of-line copy.
+__forceinline int HavokAnimationAPI::THavokSkeletonInst::GetBoneParentIndex(int boneId) // FUNCTION: SHH360 0x8223d9b8
+{
+	return m_pSkeletonData->GetBoneParentIndex(boneId);
+}
+#endif
+
 // FUNCTION: SHH360 0x8223da30 ?GetParentIndices@THavokSkeletonInst@HavokAnimationAPI@@QBAPAHXZ
 // FUNCTION: SHH360 0x8223da60 ?GetSkeletonData@THavokSkeletonInst@HavokAnimationAPI@@QBA?AU?$TResource@UTHavokSkeletonData@HavokAnimationAPI@@@@XZ
 // FUNCTION: SHH360 0x8223da70 ?GetGameplayMatrices@THavokSkeletonInst@HavokAnimationAPI@@QBAPBUTMatrix4@@XZ

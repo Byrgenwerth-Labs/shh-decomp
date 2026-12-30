@@ -353,7 +353,7 @@ TAIStimulusRecord* TAIStimulusMgr::AllocateStimulusRecord() // FUNCTION: SHH 0x1
 
 
 
-unsigned int TAIStimulusMgr::RegisterStimulus(const TAIStimulusRecordCreateStruct& desc) // FUNCTION: SHH 0x1060c760 // STUB: SHH360 0x825db4b8
+unsigned int TAIStimulusMgr::RegisterStimulus(const TAIStimulusRecordCreateStruct& desc) // FUNCTION: SHH 0x1060c760 // FUNCTION: SHH360 0x825db4b8
 {
 
 	if (m_bStimulusCriticalSection)

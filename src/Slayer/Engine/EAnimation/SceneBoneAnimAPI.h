@@ -257,6 +257,9 @@ int Skel_GetBoneIndex(void* hAnim, const TIDString& boneName);
 int Skel_GetBoneIndex(void* hAnim, const char* boneName);
 int Skel_GetBoneCount(void* hAnim);
 int Skel_GetBoneParent(void* hAnim, int boneIndex);
+#ifdef _XBOX
+__forceinline
+#endif
 const TMatrix4* Skel_GetWorldMatrices(void* hAnim);
 int Anim_GetCameraInfoNodes(TResource<HavokAnimationAPI::THavokAnimData> animHandle, const TAnimCameraInfo** nodes);
 float Anim_GetLength(TResource<HavokAnimationAPI::THavokAnimData> animHandle); const char* Anim_GetName(TResource<HavokAnimationAPI::THavokAnimData> animHandle);

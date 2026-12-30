@@ -316,7 +316,7 @@ inline TBoneGroupInstance* TBoneGroupManager::GetBoneGroupInstance(const int& bo
 }
 
 #ifdef _XBOX
-inline TBoneGroupManager* TBoneGroupManager::Instance() // FUNCTION: SHH360 0x8222a838
+__forceinline TBoneGroupManager* TBoneGroupManager::Instance() // FUNCTION: SHH360 0x8222a838
 {
 	if (!ms_pInstance)
 	{

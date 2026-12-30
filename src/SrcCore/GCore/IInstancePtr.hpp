@@ -499,7 +499,11 @@ inline bool operator!=(T* lhs, const IInstancePtr<T>& rhs) {
 
 template <class T>
 inline bool operator!=(const IInstancePtr<T>& lhs, int rhs) {
+#ifdef _XBOX
+	return (int)lhs.GetPtr() != rhs;
+#else
 	return lhs.GetPtr() != (T*)rhs;
+#endif
 }
 
 #endif

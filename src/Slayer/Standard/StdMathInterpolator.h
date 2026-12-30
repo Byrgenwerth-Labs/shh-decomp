@@ -84,7 +84,11 @@ inline bool TInterpolator::IsActive()
 inline void TInterpolator::SetInterpTime(float tickTime)
 {
 	m_tEnd = tickTime;
+#ifdef _XBOX
+	m_tEndRcp = 1.0f / m_tEnd;
+#else
 	m_tEndRcp = 1.0 / m_tEnd;
+#endif
 }
 
 #endif

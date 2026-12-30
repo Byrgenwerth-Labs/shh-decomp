@@ -182,7 +182,7 @@ physics::TShape physics::EndCustomShape(physics::TShapeCreator* creator) // FUNC
 	return TShape(shape);
 }
 
-hkpShape* physics::ApplyTransform(hkpShape* shape, const TMatrix4& tm) // FUNCTION: SHH 0x10f9ee20 // STUB: SHH360 0x829c9518
+hkpShape* physics::ApplyTransform(hkpShape* shape, const TMatrix4& tm) // FUNCTION: SHH 0x10f9ee20 // FUNCTION: SHH360 0x829c9518
 {
 	if (tm != TMatrix4::IDENTITY)
 	{

@@ -78,6 +78,9 @@ struct THavokSkeletonData
 	bool GetBoneGroupTCBAnimTarget(const TString&, TCBoneAnimTarget&);
 	bool GetBoneGroupTCBAnimTarget(const TIDString&, TCBoneAnimTarget&);
 	void RegisterSkeletonWithBoneGroupManager(const char*);
+#ifdef _XBOX
+	__forceinline
+#endif
 	void RegisterSkeletonWithBoneGroupManager(const TString&);
 	void MapHavokBones(int, const char**, int, const char**, const char*);
 	void MapPSDDriverBones(const TRndBoneData*, TResource<TRndModel>&);
@@ -168,6 +171,9 @@ struct THavokSkeletonInst
 	void SetBonePoseLocalSpace(int, const hkQsTransform&);
 	void SetBonePoseModelSpace(int, const hkQsTransform&, int);
 	void GetBoneRefPoseS(int boneIndex, TVector& transform) { m_pSkeletonData->GetBoneRefPoseS(boneIndex, transform); }
+#ifdef _XBOX
+	__forceinline
+#endif
 	void GetBoneRefPoseR(int boneIndex, TQuat& transform) { m_pSkeletonData->GetBoneRefPoseR(boneIndex, transform); }
 	void GetBoneRefPoseT(int boneIndex, TVector& transform) { m_pSkeletonData->GetBoneRefPoseT(boneIndex, transform); }
 	void GetBoneRefPoseM(int boneIndex, TMatrix4& transform) { m_pSkeletonData->GetBoneRefPoseM(boneIndex, transform); }
@@ -182,12 +188,6 @@ private:
 	TAnimationAPI::TAnimationCallback* m_pAnimationCallbackHead; 
 	static TArray<float> s_TempWeights;
 };
-
-
-
-
-
-
 
 
 
@@ -245,15 +245,22 @@ inline TResource<THavokSkeletonData> THavokSkeletonInst::GetSkeletonData() const
 	return m_pSkeletonData;
 }
 
-inline const char* THavokSkeletonInst::GetBoneName(int boneId) // FUNCTION: SHH 0x10fca3a0 // FUNCTION: SHH360 0x8223d8d0
+#ifdef _XBOX
+__forceinline
+#else
+inline
+#endif
+const char* THavokSkeletonInst::GetBoneName(int boneId) // FUNCTION: SHH 0x10fca3a0 // FUNCTION: SHH360 0x8223d8d0
 {
 	return m_pSkeletonData->GetBoneName(boneId);
 }
 
+#ifndef _XBOX
 inline int THavokSkeletonInst::GetBoneParentIndex(int boneId)
 {
 	return m_pSkeletonData->GetBoneParentIndex(boneId);
 }
+#endif
 
 void Init();
 void Shutdown();

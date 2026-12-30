@@ -3458,7 +3458,7 @@ void TGame::RenderVersion() // FUNCTION: SHH 0x101ca4f0 // FUNCTION: SHH360 0x82
 	}
 }
 #undef VERSION_TEXT_SCALE
-void TGame::GetCameraWorldTransform(float elapsed) // FUNCTION: SHH 0x101ca8e0 // STUB: SHH360 0x822e34f0
+void TGame::GetCameraWorldTransform(float elapsed) // FUNCTION: SHH 0x101ca8e0 // FUNCTION: SHH360 0x822e34f0
 {
 	ICameraControlManager* pCameraManager = rtti_cast<ICameraControlManager>(TGO::GetCamera());
 	if (pCameraManager)

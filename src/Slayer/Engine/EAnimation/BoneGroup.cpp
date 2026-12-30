@@ -589,7 +589,7 @@ TBoneGroupInstance& TBoneGroupInstance::operator=(const TBoneGroupInstance& othe
 
 
 
-void TBoneGroupInstance::CreateTCBoneAnimTarget() // FUNCTION: SHH 0x10fa8470 // STUB: SHH360 0x82224008
+void TBoneGroupInstance::CreateTCBoneAnimTarget() // FUNCTION: SHH 0x10fa8470 // FUNCTION: SHH360 0x82224008
 {
 	ASSERTMSG(!m_pAnimTarget, TString("TCBoneAnimTarget already exists in bone group &s for skeleton", TBoneGroupManager::Instance()->GetBoneGroupSkeletonData(m_iSkeletonData).GetBoneGroup(m_iBoneGroup).GetName().ToCharPtr()));
 	m_pAnimTarget = new TCBoneAnimTarget;

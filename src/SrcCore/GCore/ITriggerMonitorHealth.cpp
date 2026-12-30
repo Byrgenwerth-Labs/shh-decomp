@@ -46,7 +46,7 @@ bool ITriggerMonitorHealth::Init() // FUNCTION: SHH 0x106d4a90 // FUNCTION: SHH3
 	return true;
 }
 
-void ITriggerMonitorHealth::Trigger() // FUNCTION: SHH 0x106d4b40 // STUB: SHH360 0x82665630
+void ITriggerMonitorHealth::Trigger() // FUNCTION: SHH 0x106d4b40 // FUNCTION: SHH360 0x82665630
 {
 	if (m_pEnableCharacter != 0)
 	{
