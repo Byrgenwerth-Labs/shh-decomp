@@ -63,8 +63,8 @@ const char* ExplosionTriggerTypeStrings[3] = { "contact", "timer", "proximity" }
 #include "../../GHavokPhysics/HavokRigidBodyApi.h"
 #include "../../GHavokPhysics/HavokCharacterProxyApi.h"
 #include "GCoreReal.h"
-
-
+#include "../GCoreTimers.h"
+#include "StdPlatformGuard.h"
 
 
 
@@ -1025,6 +1025,11 @@ void TWeaponProjectile::UpdateTracerTrail(TVector& v1, TVector& v2) // FUNCTION:
 }
 
 
+#ifdef _XBOX
+void TWeaponProjectile::OnHitSomething(TVector& v1, TVector& v2, physics::tests::TWorldTraceOutput& coll, IObject* pObject, TArray<IObject*>& dpIgnore, float rElapsed) // FUNCTION: SHH360 0x824ff670
+{
+	GCORE_PUSH_TIMER("OnHitSomething");
+#else
 
 
 
@@ -1037,14 +1042,10 @@ void TWeaponProjectile::UpdateTracerTrail(TVector& v1, TVector& v2) // FUNCTION:
 
 
 
-
-
-
-
-
-
-void TWeaponProjectile::OnHitSomething(TVector& v1, TVector& v2, physics::tests::TWorldTraceOutput& coll, IObject* pObject, TArray<IObject*>& dpIgnore, float rElapsed) // FUNCTION: SHH 0x104c4350 // STUB: SHH360 0x824ff670
-{	TTimerManager::PushTimer(__FILE__, __LINE__, "OnHitSomething");
+void TWeaponProjectile::OnHitSomething(TVector& v1, TVector& v2, physics::tests::TWorldTraceOutput& coll, IObject* pObject, TArray<IObject*>& dpIgnore, float rElapsed) // FUNCTION: SHH 0x104c4350
+{
+	GCORE_PUSH_TIMER("OnHitSomething");
+#endif
 	ICharacter* pChar = 0;
 	ICharacterCapsules* pCaps = 0;
 	if (m_templateData->m_RoundInfo.m_TracerRate > 0.0f)
@@ -1119,39 +1120,36 @@ void TWeaponProjectile::OnHitSomething(TVector& v1, TVector& v2, physics::tests:
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-					TTimerManager::PopTimer(__FILE__, __LINE__);
+#ifdef _XBOX
+					GCORE_POP_TIMER();
 					return;
 				}
 			}
 		}
-		TTimerManager::PopTimer(__FILE__, __LINE__);
+		GCORE_POP_TIMER();
 
-		TTimerManager::PushTimer(__FILE__, __LINE__, "OnHitSomething_SecondHalf");
+		GCORE_PUSH_TIMER("OnHitSomething_SecondHalf");
+#else
+
+
+
+
+
+
+
+					GCORE_POP_TIMER();
+					return;
+				}
+			}
+		}
+		GCORE_POP_TIMER();
+#endif
+		STD_PC_ONLY(GCORE_PUSH_TIMER("OnHitSomething_SecondHalf");)
 		TProjectileManager::GetInstance()->SetCollidingObject(pObject);
-		if (pChar)
-		{
+		if (pChar) {
 			TProjectileManager::GetInstance()->SetCollidingObject(pChar);
 			IObject* pOwner = TGO::GetObject(m_ownerID, false);
-			if (pChar->Health_Get() > 0.0f)
-			{
+			if (pChar->Health_Get() > 0.0f) {
 				TAttackCollision data;
 				data.m_pAttacker = pOwner;
 				data.m_pDefender = pChar;
@@ -1163,35 +1161,44 @@ void TWeaponProjectile::OnHitSomething(TVector& v1, TVector& v2, physics::tests:
 				data.m_damageOverride = dmgToApply;
 				data.m_attackerWorldPoint = coll.m_details.contactPoint;
 				data.m_attackerWorldVelocity = m_direction;
-				data.m_attackRankFlags = 0;
-				data.m_attackPowerLevel = 0;
+				data.m_attackRankFlags = 0; data.m_attackPowerLevel = 0;
 				TRegisterCapsule* cap = pChar->QueryCapsule(coll.m_rep);
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+#ifdef _XBOX
 				ASSERTMSG(!pCaps || cap, "Projectile hit capsules but could not retrieve hit capsule");
 				data.m_boneData.Set(0, cap);
 				pChar->Reaction_Call(0, data, 0);
 			}
-		}
-		else
-		{
-			if (dmgToApply > 0.0f)
-			{
+		} else {
+			if (dmgToApply > 0.0f) {
 				TGDamage damage;
 				damage.pObject = pObject;
 				damage.pObjectAttacker = TGO::GetObject(m_ownerID, false);
+				damage.damage = dmgToApply;
+				damage.vImpactPoint = coll.m_details.contactPoint;
+				damage.vImpactVelocity = impulse;
+				damage.m_physicsRep = coll.m_rep;
+				TGO::Object_Damage(pObject, damage);
+			}
+#else
+				ASSERTMSG(!pCaps || cap, "Projectile hit capsules but could not retrieve hit capsule");
+				data.m_boneData.Set(0, cap);
+				pChar->Reaction_Call(0, data, 0);
+			}
+		} else {
+			if (dmgToApply > 0.0f) {
+				TGDamage damage;
+#endif
+#ifdef _XBOX
+			TEventParams_ProjImpact params;
+			params.typeId = m_templateData->m_TypeId;
+			params.impactNormal = coll.m_details.normal;
+			params.impactLocation = coll.m_details.contactPoint;
+			params.impactSurfaceMaterialId = coll.m_details.m_surfaceMaterialId;
+			GCORE_PUSH_TIMER("EventImpact");
+			TProjectileManager::GetInstance()->Event_Impact(params);
+			GCORE_POP_TIMER();
+#else
+				damage.pObject = pObject; damage.pObjectAttacker = TGO::GetObject(m_ownerID, false);
 				damage.damage = dmgToApply;
 				damage.vImpactPoint = coll.m_details.contactPoint;
 				damage.vImpactVelocity = impulse;
@@ -1203,16 +1210,10 @@ void TWeaponProjectile::OnHitSomething(TVector& v1, TVector& v2, physics::tests:
 			params.impactNormal = coll.m_details.normal;
 			params.impactLocation = coll.m_details.contactPoint;
 			params.impactSurfaceMaterialId = coll.m_details.m_surfaceMaterialId;
-
-
-
-
-
-
-
-			TTimerManager::PushTimer(__FILE__, __LINE__, "EventImpact");
+			GCORE_PUSH_TIMER("EventImpact");
 			TProjectileManager::GetInstance()->Event_Impact(params);
-			TTimerManager::PopTimer(__FILE__, __LINE__);
+			GCORE_POP_TIMER();
+#endif
 		}
 		dpIgnore.Add(pObject);
 	}
@@ -1253,43 +1254,35 @@ void TWeaponProjectile::OnHitSomething(TVector& v1, TVector& v2, physics::tests:
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-		TTimerManager::PushTimer(__FILE__, __LINE__, "EventImpact");
+#ifdef _XBOX
+		GCORE_PUSH_TIMER("EventImpact");
 		TProjectileManager::GetInstance()->Event_Impact(params);
-		TTimerManager::PopTimer(__FILE__, __LINE__);
+		GCORE_POP_TIMER();
+#else
+
+
+
+
+
+
+
+
+
+
+
+
+		GCORE_PUSH_TIMER("EventImpact");
+		TProjectileManager::GetInstance()->Event_Impact(params);
+		GCORE_POP_TIMER();
+#endif
 	}
-	if (!pObject)
-	{
+	if (!pObject) {
 		physics::TRigidBody* pRigidBody = rtti_cast<physics::TRigidBody>(coll.m_rep);
-		if (pRigidBody && pRigidBody->GetProps().m_motionType == physics::TRigidBodyProps::Fixed)
-		{
+		if (pRigidBody && pRigidBody->GetProps().m_motionType == physics::TRigidBodyProps::Fixed) {
 			if (!m_templateData->m_decalClassId.IsEmpty())
-			{
 				((IGameDecalManager*)IGameDecalManager::GetSingleton())->CreateDecal(
-					m_templateData->m_decalClassId,
-					coll.m_details.contactPoint,
-					coll.m_details.normal,
-					coll.m_details.m_surfaceMaterialId,
-					0,
-					TVector(0.0f, 0.0f, 0.0f));
-			}
+					m_templateData->m_decalClassId, coll.m_details.contactPoint, coll.m_details.normal,
+					coll.m_details.m_surfaceMaterialId, 0, TVector(0.0f, 0.0f, 0.0f));
 		}
 	}
 	Detonate();
@@ -1302,6 +1295,7 @@ void TWeaponProjectile::OnHitSomething(TVector& v1, TVector& v2, physics::tests:
 		int ticks_hold = 4;
 		int ticks_fadeout = 4;
 	}
+	STD_XBOX_ONLY(GCORE_POP_TIMER();)
 
 
 
@@ -1311,9 +1305,14 @@ void TWeaponProjectile::OnHitSomething(TVector& v1, TVector& v2, physics::tests:
 
 
 
-	TTimerManager::PopTimer(__FILE__, __LINE__);
+
+
+
+
+
+
+	STD_PC_ONLY(GCORE_POP_TIMER();)
 }
-
 bool TWeaponProjectile::QueryAttackerClassify(TArray<TString>& dList) const // FUNCTION: SHH 0x104c5710 // Awaiting byte comparison for the classifier's array insertion. // FUNCTION: SHH360 0x82500070
 {
 	dList.Add(m_templateData->m_strName);
@@ -1325,11 +1324,9 @@ bool TWeaponProjectile::QueryReactionClassify(TArray<TString>& dList) const // F
 	return true;
 }
 void TWeaponProjectile::Render_Debug() // FUNCTION: SHH 0x104c5770 // FUNCTION: SHH360 0x824faaf8
-{
-}
+{}
 void TWeaponProjectile::RenderSetup(const TGTickParams& params) // FUNCTION: SHH 0x104c5780 // FUNCTION: SHH360 0x824fab00
-{
-}
+{}
 void GetRBBounds(TArray<TMeshBoundInfo::TBound const *>& dBound, const TMeshBoundInfo::TRigidBodySerialized* rigidBody) // FUNCTION: SHH 0x104c5790 // FUNCTION: SHH360 0x824feeb8
 {
 	for (int i = 0; i < rigidBody->m_boundingBoxes.Length(); i++)
@@ -1345,22 +1342,25 @@ void GetRBBounds(TArray<TMeshBoundInfo::TBound const *>& dBound, const TMeshBoun
 	for (int i = 0; i < rigidBody->m_boundingHulls.Length(); i++)
 		dBound.Add(&rigidBody->m_boundingHulls[i]);
 }
+void TWeaponProjectile::SetData(const TWeaponProjectileTemplate* data, IObject* pobjOrigin, const TProjectileInfo& origin, IObject* pobjTarget, const TProjectileInfo& target, int lFXType, IObject* pobjOwner) { // FUNCTION: SHH 0x104c5940 // FUNCTION: SHH360 0x824fd288
+#ifdef _XBOX
+	GCORE_PUSH_TIMER("ProjectileSetData");
+	TMatrix4 mOrigin;
+	if (pobjOrigin)
+	{
+		TProjectileManager::GetOrigin(&mOrigin, pobjOrigin, origin);
+	}
+	else
+	{
+		mOrigin.Identity();
+		mOrigin.rl = origin.offset;
 
 
 
+		ASSERT(!origin.m_pAttach && !target.bAngledShot && !(target.bUseDirection && !target.m_bWorldDirection));
+#else
 
-
-
-
-
-
-
-
-
-
-void TWeaponProjectile::SetData(const TWeaponProjectileTemplate* data, IObject* pobjOrigin, const TProjectileInfo& origin, IObject* pobjTarget, const TProjectileInfo& target, int lFXType, IObject* pobjOwner) // FUNCTION: SHH 0x104c5940 // STUB: SHH360 0x824fd288
-{
-	TTimerManager::PushTimer(__FILE__, __LINE__, "ProjectileSetData");
+	GCORE_PUSH_TIMER("ProjectileSetData");
 
 	TMatrix4 mOrigin;
 	if (pobjOrigin)
@@ -1374,6 +1374,7 @@ void TWeaponProjectile::SetData(const TWeaponProjectileTemplate* data, IObject* 
 
 
 		ASSERT(!origin.m_pAttach && !target.bAngledShot && !(target.bUseDirection && !target.m_bWorldDirection));
+#endif
 	}
 	TVector vAxis;
 	TProjectileManager::GetAxis(&vAxis, mOrigin, pobjTarget, target);
@@ -1468,6 +1469,9 @@ void TWeaponProjectile::SetData(const TWeaponProjectileTemplate* data, IObject* 
 
 
 
+#ifdef _XBOX
+	GCORE_POP_TIMER();
+#else
 
 
 
@@ -1482,13 +1486,9 @@ void TWeaponProjectile::SetData(const TWeaponProjectileTemplate* data, IObject* 
 
 
 
-
-
-
-
-	TTimerManager::PopTimer(__FILE__, __LINE__);
+	GCORE_POP_TIMER();
+#endif
 }
-
 
 
 

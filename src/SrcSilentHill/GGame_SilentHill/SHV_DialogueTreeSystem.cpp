@@ -740,39 +740,13 @@ void TDialogueTreeData::Close() // FUNCTION: SHH 0x10d41b30 // FUNCTION: SHH360 
 
 
 
-
 void TDialogueTreeData::SetActiveTopic(TIDString name) // FUNCTION: SHH 0x10d41cb0 // FUNCTION: SHH360 0x82a94c88
 {
 	TDialogueTreeTopic* pTopic = GetTopic(name);
 	SetActiveTopic(pTopic);
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-void TDialogueTreeData::SetActiveTopic(TDialogueTreeTopic* pTopic) // FUNCTION: SHH 0x10d41d30 // STUB: SHH360 0x82a93ac8
+#ifdef _XBOX
+void TDialogueTreeData::SetActiveTopic(TDialogueTreeTopic* pTopic) // FUNCTION: SHH360 0x82a93ac8
 {
 	ASSERT(pTopic);
 	if (pTopic->HasAvailableNonExitResponse())
@@ -790,14 +764,40 @@ void TDialogueTreeData::SetActiveTopic(TDialogueTreeTopic* pTopic) // FUNCTION: 
 }
 
 
-void TDialogueTreeData::SetActiveConversation(TIDString name) // FUNCTION: SHH 0x10d41dd0 // STUB: SHH360 0x82a90418
+void TDialogueTreeData::SetActiveConversation(TIDString name) // FUNCTION: SHH360 0x82a90418
 {
 	TDialogueTreeConversation* pConversation = GetConversation(name);
 
 	ASSERTMSG(pConversation != NULL, TString("Trying to activate invalid conversation %s please fix the Dialogue Trigger xml", name.ToCharPtr()));
-	SetActiveConversation(pConversation);
+#else
+
+
+void TDialogueTreeData::SetActiveTopic(TDialogueTreeTopic* pTopic) // FUNCTION: SHH 0x10d41d30
+{
+	ASSERT(pTopic);
+	if (pTopic->HasAvailableNonExitResponse())
+	{
+		m_pActiveTopic = pTopic;
+		m_pActiveTopic->Activate();
+	}
+	else
+	{
+		if (IDialogueTreeManager::Instance()->GetActiveTree())
+		{
+			IObject::GlobalSendTrigger(IDialogueTreeManager::Instance()->GetActiveTree(), true, 0, false, 0, false);
+		}
+	}
 }
 
+
+void TDialogueTreeData::SetActiveConversation(TIDString name) // FUNCTION: SHH 0x10d41dd0
+{
+	TDialogueTreeConversation* pConversation = GetConversation(name);
+
+	ASSERTMSG(pConversation != NULL, TString("Trying to activate invalid conversation %s please fix the Dialogue Trigger xml", name.ToCharPtr()));
+#endif
+	SetActiveConversation(pConversation);
+}
 
 void TDialogueTreeData::SetActiveConversation(TDialogueTreeConversation* pConversation) // FUNCTION: SHH 0x10d41ef0 // STUB: SHH360 0x82a8bb60
 {

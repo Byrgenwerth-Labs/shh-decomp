@@ -623,27 +623,28 @@ void TNavMeshOccupier::ProcessBlockedNodes(IObject* pObj) // FUNCTION: SHH 0x103
 
 #ifdef _XBOX
 	GCORE_POP_TIMER();
-#else
-
-
-
-
-
-
-
-
-
-
-
-	GCORE_POP_TIMER();
-#endif
 }
 
 
 
-void TNavMeshOccupier::ResetBlockedFaces(IObject* pObj) // FUNCTION: SHH 0x1032f4c0 // STUB: SHH360 0x823f8a88
+
+void TNavMeshOccupier::ResetBlockedFaces(IObject* pObj) // FUNCTION: SHH360 0x823f8a88
 {
 	GCORE_PUSH_TIMER("ResetBlockedFaces");
+#else
+
+
+
+	GCORE_POP_TIMER();
+
+}
+
+
+
+void TNavMeshOccupier::ResetBlockedFaces(IObject* pObj) // FUNCTION: SHH 0x1032f4c0
+{
+	GCORE_PUSH_TIMER("ResetBlockedFaces");
+#endif
 	TNavMesh* pNavMesh = TNavMesh::GetInstance();
 	TNMArea* pArea = 0;
 	static TArray<unsigned int> dNodes;
@@ -684,10 +685,9 @@ void TNavMeshOccupier::ResetBlockedFaces(IObject* pObj) // FUNCTION: SHH 0x1032f
 		}
 	}
 	m_BlockedFaces.Clear();
-
-
-
-
+#ifdef _XBOX
+	GCORE_POP_TIMER();
+#else
 
 
 
@@ -700,8 +700,8 @@ void TNavMeshOccupier::ResetBlockedFaces(IObject* pObj) // FUNCTION: SHH 0x1032f
 
 
 	GCORE_POP_TIMER();
+#endif
 }
-
 
 void TNavMeshOccupier::UnBlockNavMesh(IObject* pObj) // FUNCTION: SHH 0x1032fa90 // STUB: SHH360 0x823f8ef8
 {
@@ -926,28 +926,28 @@ float TNavMeshOccupier::GetObjectMass(IObject* pObj) // FUNCTION: SHH 0x103302b0
 
 	return fMass;
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-bool TNavMeshOccupier::IsMoving(IObject* pObj) // FUNCTION: SHH 0x10330410 // STUB: SHH360 0x823f7b80
+#ifdef _XBOX
+bool TNavMeshOccupier::IsMoving(IObject* pObj) // FUNCTION: SHH360 0x823f7b80
 {
 	ASSERT(pObj);
+#else
+
+
+
+
+
+
+
+
+
+bool TNavMeshOccupier::IsMoving(IObject* pObj) // FUNCTION: SHH 0x10330410
+{
+	ASSERT(pObj);
+#endif
 	if (!m_bUseRigidBodyVel)
 	{
 		return pObj->GetVelocity().LengthSquared() > 0.1f;
 	}
-
 	if (!pObj || !pObj->m_physicsRep)
 		return false;
 

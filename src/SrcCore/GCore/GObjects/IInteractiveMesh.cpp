@@ -6307,59 +6307,8 @@ void IInteractiveMesh::Deactivate() // FUNCTION: SHH 0x103a6c60 // FUNCTION: SHH
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+#include "PC/StdMathMatrix_pc.hpp"
+#include "StdMathLineSeg.h"
 
 
 
@@ -6386,57 +6335,20 @@ void IInteractiveMesh::ResetState() // FUNCTION: SHH 0x103a75c0 // FUNCTION: SHH
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-#include "PC/StdMathMatrix_pc.hpp"
-void IInteractiveMesh::Prop_Serialize() // FUNCTION: SHH 0x103a6cb0 // STUB: SHH360 0x82464388 // The Xbox group lists use different source lines and registration order.
+void IInteractiveMesh::Prop_Serialize() // FUNCTION: SHH 0x103a6cb0 // FUNCTION: SHH360 0x82464388
 {
 	IMesh::Prop_Serialize();
-#ifndef _XBOX
-	if (!m_dTypeNames.Length())
-		m_dTypeNames.Add(TIDStringLiteral("None"));
-	if (!m_dStateNames.Length())
-		m_dStateNames.Add(TIDStringLiteral("None"));
-	if (!m_dAvailableProfileNames.Length())
-		m_dAvailableProfileNames.Add(TIDStringLiteral("None"));
-#endif
-
-
 #ifdef _XBOX
 	GetClassScriptDef()->Prop_AddIDStr("Mesh Type", m_idsType, 0)->SetHelpText("Select the Type of mesh");
 	GetClassScriptDef()->Prop_AddIDStr("Mesh State", m_idsState, 0)->SetHelpText("Select the start State of mesh");
 	GetClassScriptDef()->Prop_AddIDStrList("Selectable Profile", m_dProfileName, 0x10, 0)->SetHelpText("Add this profile to this IMS");
-#else
-	GetClassScriptDef()->Prop_AddDataDrpIDStr("Mesh Type", m_idsType, 0, m_dTypeNames)->SetHelpText("Select the Type of mesh")->nSlayEdPropType = 2;
-	GetClassScriptDef()->Prop_AddDataDrpIDStr("Mesh State", m_idsState, 0, m_dStateNames)->SetHelpText("Select the start State of mesh")->nSlayEdPropType = 2;
-	GetClassScriptDef()->Prop_AddDataDrpIDStrList("Selectable Profile", m_dProfileName, 0x10, 0, m_dAvailableProfileNames)->SetHelpText("Add this profile to this IMS")->nSlayEdPropType = 2;
-#endif
-#ifndef _XBOX
-	GetClassScriptDef()->Prop_AddBool("ShowProxy", m_bShowProxy, 0)->SetHelpText("Render the Proxy if it has one")->nSlayEdPropType = 2;
-#endif
+
+
+
+
+
+
+
 	GetClassScriptDef()->Prop_AddBool("Should Always Tick", m_bShouldAlwaysTick, 0)->SetHelpText("Only set this to true if this IMS MUST tick all the time.");
 	GetClassScriptDef()->Prop_AddBool("Force Load All Types", m_bForceAllTypeAssetLoad, 0)->SetHelpText("Turn this to True if you want to switch this IMS's type at runtime. This forces all the assets for every Type of this IMS to be loaded. Only use this if you plan on switching Types with as this this take up memory needlessly if not used.");
 	GetClassScriptDef()->Prop_AddBool("Can Player Use", m_bCanPlayerUse, 0)->SetHelpText("Can the player use this object.");
@@ -6459,9 +6371,97 @@ void IInteractiveMesh::Prop_Serialize() // FUNCTION: SHH 0x103a6cb0 // STUB: SHH
 	GetClassScriptDef()->Prop_AddGrpList_("Trigger On Interruption Finish", m_dTriggerOnInterruptionFinish, 0x20, 0, __FILE__, __LINE__)->SetHelpText("Sent on Interuption finish")->nSlayEdPropType = 2;
 	GetClassScriptDef()->Prop_AddGrpList_("Trigger On Object Anim Percentage", m_dTriggerOnObjectPercentage, 0x20, 0, __FILE__, __LINE__)->SetHelpText("Sent on object animations percentage")->nSlayEdPropType = 2;
 	GetClassScriptDef()->Prop_AddGrpList_("Trigger On Character Anim Percentage", m_dTriggerOnCharacterPercentage, 0x20, 0, __FILE__, __LINE__)->SetHelpText("Sent on character animation percentage")->nSlayEdPropType = 2;
+#else
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	if (!m_dTypeNames.Length())
+		m_dTypeNames.Add(TIDStringLiteral("None"));
+	if (!m_dStateNames.Length())
+		m_dStateNames.Add(TIDStringLiteral("None"));
+	if (!m_dAvailableProfileNames.Length())
+		m_dAvailableProfileNames.Add(TIDStringLiteral("None"));
+
+
+
+
+
+
+
+
+
+	GetClassScriptDef()->Prop_AddDataDrpIDStr("Mesh Type", m_idsType, 0, m_dTypeNames)->SetHelpText("Select the Type of mesh")->nSlayEdPropType = 2;
+	GetClassScriptDef()->Prop_AddDataDrpIDStr("Mesh State", m_idsState, 0, m_dStateNames)->SetHelpText("Select the start State of mesh")->nSlayEdPropType = 2;
+	GetClassScriptDef()->Prop_AddDataDrpIDStrList("Selectable Profile", m_dProfileName, 0x10, 0, m_dAvailableProfileNames)->SetHelpText("Add this profile to this IMS")->nSlayEdPropType = 2;
+
+
+	GetClassScriptDef()->Prop_AddBool("ShowProxy", m_bShowProxy, 0)->SetHelpText("Render the Proxy if it has one")->nSlayEdPropType = 2;
+
+	GetClassScriptDef()->Prop_AddBool("Should Always Tick", m_bShouldAlwaysTick, 0)->SetHelpText("Only set this to true if this IMS MUST tick all the time.");
+	GetClassScriptDef()->Prop_AddBool("Force Load All Types", m_bForceAllTypeAssetLoad, 0)->SetHelpText("Turn this to True if you want to switch this IMS's type at runtime. This forces all the assets for every Type of this IMS to be loaded. Only use this if you plan on switching Types with as this this take up memory needlessly if not used.");
+	GetClassScriptDef()->Prop_AddBool("Can Player Use", m_bCanPlayerUse, 0)->SetHelpText("Can the player use this object.");
+	GetClassScriptDef()->Prop_AddBool("Can NPC Use", m_bCanNPCUse, 0)->SetHelpText("Can an NPC use this object.");
+	GetClassScriptDef()->Prop_AddInt("Number of Successful Uses", m_numTimesCanBeUsed, 0, INT_MIN, INT_MAX)->SetHelpText("This how many times this object can be sucessfully used. NOTE: default is -1 which mean infinite.");
+	GetClassScriptDef()->Prop_AddGrpList_("Linked Meshes", m_dLinkedMeshMap, 0x20, 0, __FILE__, __LINE__)->SetHelpText("Link meshes that should animate with this object.")->nSlayEdPropType = 2;
+	GetClassScriptDef()->Prop_AddBool("Check XML Inventory Requirements", m_bCheckXMLRequirements, 0)->SetHelpText("If True This IMS will check any requirement XML has set by default. If false it will only check the inventory requirement set by the LD.");
+	GetClassScriptDef()->Prop_AddGrpList_("Inventory Requirement", m_dRequirements, 0x20, 0, __FILE__, __LINE__)->SetHelpText("Inventory requirements to use this IMS.")->nSlayEdPropType = 2;
+	GetClassScriptDef()->Prop_AddGrpList_("Override Attachment", m_dAttachmentOverrideBound, 0x20, 0, __FILE__, __LINE__)->SetHelpText("Overrides the state bounds values to use these values.")->nSlayEdPropType = 2;
+	GetClassScriptDef()->Prop_AddGrpList_("Override Feedback", m_dAttachmentOverrideFeedback, 0x20, 0, __FILE__, __LINE__)->SetHelpText("Overrides the state bounds feedback to use these values.")->nSlayEdPropType = 2;
+	GetClassScriptDef()->Prop_AddGrpList_("Trigger On State Start", m_dTriggerOnStartState, 0x20, 0, __FILE__, __LINE__)->SetHelpText("Sent on start of the specific state.")->nSlayEdPropType = 2;
+	GetClassScriptDef()->Prop_AddGrpList_("Trigger On State End", m_dTriggerOnEndState, 0x20, 0, __FILE__, __LINE__)->SetHelpText("Sent on the change of the specific state.")->nSlayEdPropType = 2;
+	GetClassScriptDef()->Prop_AddGrpList_("Trigger On Start", m_dTriggerOnStart, 0x20, 0, __FILE__, __LINE__)->SetHelpText("Sent on any start.")->nSlayEdPropType = 2;
+	GetClassScriptDef()->Prop_AddGrpList_("Trigger On Successful Start", m_dTriggerOnSucessfulStart, 0x20, 0, __FILE__, __LINE__)->SetHelpText("Sent only on sucessfull sequence start")->nSlayEdPropType = 2;
+	GetClassScriptDef()->Prop_AddGrpList_("Trigger On Failed Start", m_dTriggerOnFailedStart, 0x20, 0, __FILE__, __LINE__)->SetHelpText("Sent only on failed sequence start")->nSlayEdPropType = 2;
+	GetClassScriptDef()->Prop_AddGrpList_("Trigger On Finish", m_dTriggerOnFinish, 0x20, 0, __FILE__, __LINE__)->SetHelpText("Sent on any Finish")->nSlayEdPropType = 2;
+	GetClassScriptDef()->Prop_AddGrpList_("Trigger On Successful Finish", m_dTriggerOnSucessfulFinish, 0x20, 0, __FILE__, __LINE__)->SetHelpText("Sent only on sucessful sequence finish")->nSlayEdPropType = 2;
+	GetClassScriptDef()->Prop_AddGrpList_("Trigger On Failed Finish", m_dTriggerOnFailedFinish, 0x20, 0, __FILE__, __LINE__)->SetHelpText("Sent only on failed sequence finish")->nSlayEdPropType = 2;
+	GetClassScriptDef()->Prop_AddGrpList_("Trigger On Interruption", m_dTriggerOnInterruption, 0x20, 0, __FILE__, __LINE__)->SetHelpText("Sent on an interuption")->nSlayEdPropType = 2;
+	GetClassScriptDef()->Prop_AddGrpList_("Trigger On Interruption Finish", m_dTriggerOnInterruptionFinish, 0x20, 0, __FILE__, __LINE__)->SetHelpText("Sent on Interuption finish")->nSlayEdPropType = 2;
+	GetClassScriptDef()->Prop_AddGrpList_("Trigger On Object Anim Percentage", m_dTriggerOnObjectPercentage, 0x20, 0, __FILE__, __LINE__)->SetHelpText("Sent on object animations percentage")->nSlayEdPropType = 2;
+	GetClassScriptDef()->Prop_AddGrpList_("Trigger On Character Anim Percentage", m_dTriggerOnCharacterPercentage, 0x20, 0, __FILE__, __LINE__)->SetHelpText("Sent on character animation percentage")->nSlayEdPropType = 2;
+#endif
 	GetClassScriptDef()->Prop_AddInstPtr("Chain Next IMS", m_pNextIMS, 0)->SetHelpText("The character using the current IMS will be copied into the IInteractiveMeshTrigger this points to and then it is triggered")->nSlayEdPropType = 2;
 }
-#include "StdMathLineSeg.h"
 bool IInteractiveMesh::ReadyToUse(ICharacter* pChar, bool& bAutoStarting, bool& bAlign, float& HorizontalDist, float& Angle, scripting::TScriptCharacter::ReplicatedControls& Controls, bool& bHasReq, bool& bHasFailSequence, float FullSpeedDist, float FullSpeedAngle) // FUNCTION: SHH 0x103a7620 // FUNCTION: SHH360 0x8246f008
 {
 	bHasReq = true;

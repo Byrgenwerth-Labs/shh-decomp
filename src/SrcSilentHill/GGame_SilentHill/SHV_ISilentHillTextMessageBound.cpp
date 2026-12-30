@@ -66,7 +66,7 @@ void TTextMessageBoundData::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: 
 INSTANCE_IMPLEMENT(ISilentHillTextMessageBound, IBound) // FUNCTION: SHH 0x10d5a740 // FUNCTION: SHH 0x10d5a750 // FUNCTION: SHH 0x10d5a760 // FUNCTION: SHH 0x10d5a770 // FUNCTION: SHH 0x10d5a780 // FUNCTION: SHH360 0x82a9d050 // FUNCTION: SHH360 0x82a9d060 // FUNCTION: SHH360 0x82a9d070 // FUNCTION: SHH360 0x82a9d078 // FUNCTION: SHH360 0x82a9d088
 // GLOBAL: SHH 0x11de9f68
 ISilentHillTextMessageBound* ISilentHillTextMessageBound::m_spCurrentBound = 0;
-
+#include "SHV_Platform.h"
 
 
 
@@ -732,39 +732,39 @@ ISHTextMessageBoundManager::ISHTextMessageBoundManager() // FUNCTION: SHH 0x10d5
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-void ISHTextMessageBoundManager::Prop_Serialize() // FUNCTION: SHH 0x10d5cb70 // STUB: SHH360 0x82aa9c40
+void ISHTextMessageBoundManager::Prop_Serialize() // FUNCTION: SHH 0x10d5cb70 // FUNCTION: SHH360 0x82aa9c40
 {
 	IObject::Prop_Serialize();
-	GetClassScriptDef()->Prop_AddGrpList_("SectorData", m_dSectors, 256, 0, __FILE__, __LINE__);
-	GetClassScriptDef()->Prop_AddGrpList_("BoundData", m_dBounds, 256, 0, __FILE__, __LINE__);
+	SHV_XBOX_ONLY(GetClassScriptDef()->Prop_AddGrpList_("SectorData", m_dSectors, 256, 0, __FILE__, __LINE__);)
+	SHV_XBOX_ONLY(GetClassScriptDef()->Prop_AddGrpList_("BoundData", m_dBounds, 256, 0, __FILE__, __LINE__);)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	SHV_PC_ONLY(GetClassScriptDef()->Prop_AddGrpList_("SectorData", m_dSectors, 256, 0, __FILE__, __LINE__);)
+	SHV_PC_ONLY(GetClassScriptDef()->Prop_AddGrpList_("BoundData", m_dBounds, 256, 0, __FILE__, __LINE__);)
 }
 
 bool ISHTextMessageBoundManager::SlayEd_BorrowData(IObject* pObject) // FUNCTION: SHH 0x10d5cc00 // FUNCTION: SHH360 0x82aa98b8

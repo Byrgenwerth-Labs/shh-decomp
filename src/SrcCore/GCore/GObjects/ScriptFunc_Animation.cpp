@@ -29,7 +29,7 @@
 #include "CharacterInventory.h"
 #include "IPickup.h"
 #undef GetObject
-
+#include "StdPlatformGuard.h"
 #include "StdBitField.h"
 #include "../AIAttackMgr.h"
 #include "../AIMgr.h"
@@ -976,21 +976,21 @@ float scripting::TScriptCharacter::Anim_GetSpeed(int slot) // FUNCTION: SHH 0x10
 }
 void scripting::TScriptCharacter::Anim_SetSpeed(float speed, int slot) // FUNCTION: SHH 0x105a5560 // FUNCTION: SHH360 0x82590e30
 {
-#ifdef _XBOX
-	ASSERT(speed > -1000.0f && speed < 1000.0f);
-#else
 
-	ASSERT(speed > -1000.0f && speed < 1000.0f);
-#endif
+	STD_XBOX_ONLY(ASSERT(speed > -1000.0f && speed < 1000.0f);)
+
+
+	STD_PC_ONLY(ASSERT(speed > -1000.0f && speed < 1000.0f);)
 	m_frameManagers[slot].SetSpeed(speed);
 }
+void scripting::TScriptCharacter::Anim_SetTargetSpeed(int target, float speed, int slot) { // FUNCTION: SHH 0x105a55d0 // FUNCTION: SHH360 0x82595ea8
+	STD_XBOX_ONLY(ASSERTMSG(0, "Anim_SetTargetSpeed is not implemented yet.");)
+	STD_XBOX_ONLY(ICharacter* pTarget = rtti_cast<ICharacter>(TGO::GetObject(target, false));)
 
-void scripting::TScriptCharacter::Anim_SetTargetSpeed(int target, float speed, int slot) // FUNCTION: SHH 0x105a55d0 // STUB: SHH360 0x82595ea8
-{
-	ASSERTMSG(0, "Anim_SetTargetSpeed is not implemented yet.");
+	STD_PC_ONLY(ASSERTMSG(0, "Anim_SetTargetSpeed is not implemented yet.");) STD_XBOX_ONLY(ASSERT(pTarget);)
 
-	ICharacter* pTarget = rtti_cast<ICharacter>(TGO::GetObject(target, false));
-	ASSERT(pTarget);
+	STD_PC_ONLY(ICharacter* pTarget = rtti_cast<ICharacter>(TGO::GetObject(target, false));)
+	STD_PC_ONLY(ASSERT(pTarget);)
 
 	if (pTarget)
 		pTarget->m_script->m_frameManagers[slot].SetSpeed(speed);
@@ -1003,16 +1003,16 @@ bool scripting::TScriptCharacter::SlotIsTweening(int slot) // FUNCTION: SHH 0x10
 
 	ASSERT(slot >= 0 && slot < MaxSequences);
 #endif
-	if (m_sequences[slot] && m_frameManagers[slot].IsTweening())
-		return true;
-
+	if (m_sequences[slot] && m_frameManagers[slot].IsTweening()) return true;
 	return false;
 }
-
-bool scripting::TScriptCharacter::SlotIsTweeningOut(int slot) // FUNCTION: SHH 0x105a5770 // STUB: SHH360 0x82590f60
-{
+bool scripting::TScriptCharacter::SlotIsTweeningOut(int slot) { // FUNCTION: SHH 0x105a5770 // FUNCTION: SHH360 0x82590f60
+#ifdef _XBOX
 	ASSERT(slot >= 0 && slot < MaxSequences);
+#else
 
+	ASSERT(slot >= 0 && slot < MaxSequences);
+#endif
 	if (m_sequences[slot] && m_frameManagers[slot].IsTweeningOut())
 		return true;
 	return false;

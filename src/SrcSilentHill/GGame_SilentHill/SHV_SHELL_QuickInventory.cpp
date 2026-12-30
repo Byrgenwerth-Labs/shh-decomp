@@ -867,60 +867,6 @@ bool _UI::TUIInventoryWheelScript::UseCurrentItem() // FUNCTION: SHH 0x10dbc1c0 
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 bool _UI::TUIInventoryWheelScript::UseHealthItem(int healthItemIndex) // FUNCTION: SHH 0x10dbd180 // FUNCTION: SHH360 0x82ae0c88
 {
 	if (healthItemIndex < 0 || healthItemIndex >= 2)
@@ -976,7 +922,9 @@ void _UI::TUIInventoryWheelScript::ClearNodeList() // FUNCTION: SHH 0x10dbe110 /
 		m_dNodeList[i].Clear();
 }
 
-void _UI::TUIInventoryWheelScript::PopulateNodeList() // FUNCTION: SHH 0x10dbe150 // STUB: SHH360 0x82ae1780
+
+#ifdef _XBOX
+void _UI::TUIInventoryWheelScript::PopulateNodeList() // FUNCTION: SHH360 0x82ae1780
 {
 	ICharacter* pCharacter = rtti_cast<ICharacter>(TGO::GetPlayer());
 	if (!pCharacter)
@@ -1006,8 +954,60 @@ void _UI::TUIInventoryWheelScript::PopulateNodeList() // FUNCTION: SHH 0x10dbe15
 		m_dNodeList[currentItemIndex].SetItem(pWeapon, pWeaponInfo);
 		++currentItemIndex;
 		ASSERT(currentItemIndex < (_NUMBER_OF_INVENTORY_NODES - 1));
-	}
+#else
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+void _UI::TUIInventoryWheelScript::PopulateNodeList() // FUNCTION: SHH 0x10dbe150
+{
+	ICharacter* pCharacter = rtti_cast<ICharacter>(TGO::GetPlayer());
+	if (!pCharacter)
+		return;
+
+	TArray<IPickup*> dInventoryList = pCharacter->Inventory()->Items();
+	int currentItemIndex = 0;
+
+	for (int i = 0, listLength = dInventoryList.Length(); i < listLength; ++i)
+	{
+		IWeapon* pWeapon = rtti_cast<IWeapon>(dInventoryList[i]);
+		if (!pWeapon)
+			continue;
+
+		TArray<TWeaponComponentBase*> dComponents;
+		pWeapon->GetComponents("SHVInfo", dComponents);
+		if (dComponents.Length() == 0)
+			continue;
+
+		TWeaponComponentSHVInfo* pWeaponInfo = rtti_cast<TWeaponComponentSHVInfo>(dComponents[0]);
+		if (!pWeaponInfo)
+			continue;
+
+		if (!pWeaponInfo->IsQuickInventoryItem())
+			continue;
+
+		m_dNodeList[currentItemIndex].SetItem(pWeapon, pWeaponInfo);
+		++currentItemIndex;
+		ASSERT(currentItemIndex < (_NUMBER_OF_INVENTORY_NODES - 1));
+#endif
+	}
 	IWeapon* pSerum = rtti_cast<IWeapon>(pCharacter->Inventory()->FindByName("serum"));
 	if (pSerum)
 	{

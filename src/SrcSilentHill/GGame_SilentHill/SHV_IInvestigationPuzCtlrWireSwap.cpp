@@ -1240,99 +1240,8 @@ bool TXMLWireSwapPuzzleControllerData::Init() // FUNCTION: SHH 0x10e915e0 // FUN
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-bool TXMLWireSwapPuzzleControllerData::CreateFocusPoints(IInvestigation* pInvestigationObject) // FUNCTION: SHH 0x10e91e10 // STUB: SHH360 0x82b6c668
+#ifdef _XBOX
+bool TXMLWireSwapPuzzleControllerData::CreateFocusPoints(IInvestigation* pInvestigationObject) // FUNCTION: SHH360 0x82b6c668
 {
 	ASSERT(pInvestigationObject);
 	bool bSuccess = m_focusPointGrid.CreateFocusPoints(m_eFocusPointType, pInvestigationObject);
@@ -1341,7 +1250,7 @@ bool TXMLWireSwapPuzzleControllerData::CreateFocusPoints(IInvestigation* pInvest
 	return bSuccess;
 }
 
-void TXMLWireSwapPuzzleControllerData::ProcessMeshData(const TArray<TXMLWirePuzzleMeshData>& meshData) // FUNCTION: SHH 0x10e92040 // FUNCTION: SHH360 0x82b7a1b8
+void TXMLWireSwapPuzzleControllerData::ProcessMeshData(const TArray<TXMLWirePuzzleMeshData>& meshData) // FUNCTION: SHH360 0x82b7a1b8
 {
 	for (int i = meshData.Length() - 1; i >= 0; --i)
 	{
@@ -1352,7 +1261,7 @@ void TXMLWireSwapPuzzleControllerData::ProcessMeshData(const TArray<TXMLWirePuzz
 	}
 }
 
-int TXMLWireSwapPuzzleControllerData::GetWireVariation(int wireindex) // FUNCTION: SHH 0x10e92130 // FUNCTION: SHH360 0x82b6f928
+int TXMLWireSwapPuzzleControllerData::GetWireVariation(int wireindex) // FUNCTION: SHH360 0x82b6f928
 {
 	int xDifference;
 	if (m_wires[wireindex].m_to.IsValidLocation())
@@ -1399,12 +1308,103 @@ int TXMLWireSwapPuzzleControllerData::GetWireVariation(int wireindex) // FUNCTIO
 
 
 
-TGMMesh* TXMLWireSwapPuzzleControllerData::GetMesh(int xDifference, int ExcludeVariation, bool bHidden) // FUNCTION: SHH 0x10e922d0 // STUB: SHH360 0x82b781c8
+TGMMesh* TXMLWireSwapPuzzleControllerData::GetMesh(int xDifference, int ExcludeVariation, bool bHidden) // FUNCTION: SHH360 0x82b781c8
 {
 	m_dMeshPool.SetLength(m_meshData.Length(), TArray<TGMMesh*>());
 	int adjustedXDifference = xDifference + 1;
 	ASSERT(adjustedXDifference >= 0 && m_meshData[adjustedXDifference].Length() >= 0);
+#else
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+bool TXMLWireSwapPuzzleControllerData::CreateFocusPoints(IInvestigation* pInvestigationObject) // FUNCTION: SHH 0x10e91e10
+{
+	ASSERT(pInvestigationObject);
+	bool bSuccess = m_focusPointGrid.CreateFocusPoints(m_eFocusPointType, pInvestigationObject);
+	m_pSwithFPRef = new TXMLFocusPointref(-1, 0, TString("Switch"));
+	bSuccess &= m_pSwithFPRef->CreateFocusPoints(TYPE_PUZZLE_WIRE_SWAP, pInvestigationObject, TMatrix4::IDENTITY);
+	return bSuccess;
+}
+
+void TXMLWireSwapPuzzleControllerData::ProcessMeshData(const TArray<TXMLWirePuzzleMeshData>& meshData) // FUNCTION: SHH 0x10e92040
+{
+	for (int i = meshData.Length() - 1; i >= 0; --i)
+	{
+		int adjustedXDiff = meshData[i].m_xDifference + 1;
+		if (m_meshData.Length() <= adjustedXDiff)
+			m_meshData.SetLength(adjustedXDiff + 1, TArray<TXMLWirePuzzleMeshData>());
+		m_meshData[adjustedXDiff].Add(meshData[i]);
+	}
+}
+
+int TXMLWireSwapPuzzleControllerData::GetWireVariation(int wireindex) // FUNCTION: SHH 0x10e92130
+{
+	int xDifference;
+	if (m_wires[wireindex].m_to.IsValidLocation())
+		xDifference = MAbs(m_wires[wireindex].m_from.GetXCoord() - m_wires[wireindex].m_to.GetXCoord());
+	else
+		xDifference = -1;
+
+	int adjustedXDifference = xDifference + 1;
+	if (m_wires[wireindex].m_pMesh)
+	{
+		const char* szMeshName = m_wires[wireindex].m_pMesh->GetName();
+		for (int i = 0; i < m_meshData[adjustedXDifference].Length(); ++i)
+		{
+			const char* szDataName = m_meshData[adjustedXDifference][i].m_meshName.GetBufPtr();
+			if (StrICmp(szMeshName, szDataName) == 0)
+				return i;
+		}
+	}
+	return -1;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+TGMMesh* TXMLWireSwapPuzzleControllerData::GetMesh(int xDifference, int ExcludeVariation, bool bHidden) // FUNCTION: SHH 0x10e922d0
+{
+	m_dMeshPool.SetLength(m_meshData.Length(), TArray<TGMMesh*>());
+	int adjustedXDifference = xDifference + 1;
+	ASSERT(adjustedXDifference >= 0 && m_meshData[adjustedXDifference].Length() >= 0);
+#endif
 	int index = TGO::RandInt(m_meshData[adjustedXDifference].Length());
 	if (ExcludeVariation != -1 && index == ExcludeVariation)
 	{

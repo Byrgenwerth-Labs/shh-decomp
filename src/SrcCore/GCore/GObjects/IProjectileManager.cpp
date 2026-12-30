@@ -3,7 +3,7 @@
 #include "../../GScriptCore/ProjectileMacro.h"
 #include "StdDynArray.hpp"
 #include "StdMemory.h"
-#include "StdTimer.h"
+#include "../GCoreTimers.h"
 #include "StdSimple.h"
 #include "../../GScriptCore/ScriptAPIDefs.h"
 #include "TWeaponProjectile.h"
@@ -105,20 +105,6 @@ bool TProjectileManager::PreCache(unsigned int ulTemplate) // FUNCTION: SHH 0x10
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 TProjectileManager* TProjectileManager::GetInstance() // FUNCTION: SHH 0x104bb900 // FUNCTION: SHH360 0x824f5460
 {
 	return static_cast<TProjectileManager*>(GetSingleton());
@@ -139,12 +125,26 @@ bool TProjectileManager::Init() // FUNCTION: SHH 0x104bb910 // FUNCTION: SHH360 
 
 
 
-
-void TProjectileManager::GetOrigin(TMatrix4* pmOrigin, IObject* pobjOrigin, const TProjectileInfo& origin) // FUNCTION: SHH 0x104bb960 // STUB: SHH360 0x824f5d88
+#ifdef _XBOX
+void TProjectileManager::GetOrigin(TMatrix4* pmOrigin, IObject* pobjOrigin, const TProjectileInfo& origin) // FUNCTION: SHH360 0x824f5d88
 {
 	ASSERT(pobjOrigin);
 	ASSERT(pmOrigin);
+#else
 
+
+
+
+
+
+
+
+
+void TProjectileManager::GetOrigin(TMatrix4* pmOrigin, IObject* pobjOrigin, const TProjectileInfo& origin) // FUNCTION: SHH 0x104bb960
+{
+	ASSERT(pobjOrigin);
+	ASSERT(pmOrigin);
+#endif
 	*pmOrigin = pobjOrigin->Mtx_GetWorld();
 
 	if (!origin.boneName.IsEmpty())
@@ -160,12 +160,6 @@ void TProjectileManager::GetOrigin(TMatrix4* pmOrigin, IObject* pobjOrigin, cons
 
 	pmOrigin->rl += *pmOrigin->Get_Matrix3() * origin.offset;
 }
-
-
-
-
-
-
 
 void TProjectileManager::GetAxis(TVector* pvAxis, const TMatrix4& mOrigin, IObject* pobjTarget, const TProjectileInfo& target) // FUNCTION: SHH 0x104bbcf0 // FUNCTION: SHH360 0x824f5fc0
 {
@@ -201,15 +195,8 @@ void TProjectileManager::GetAxis(TVector* pvAxis, const TMatrix4& mOrigin, IObje
 		*pvAxis = mOrigin.rz;
 }
 
-
-
-
-
-
 void TProjectileManager::Event_CutsceneStart() // FUNCTION: SHH 0x104bbfd0 // FUNCTION: SHH360 0x824f8890
 {
-
-
 	int numProjectiles = m_dpProjectiles.Length();
 	for (int i = numProjectiles - 1; i >= 0; --i)
 	{
@@ -219,27 +206,33 @@ void TProjectileManager::Event_CutsceneStart() // FUNCTION: SHH 0x104bbfd0 // FU
 		pDeleted->Reset();
 		m_dpDeadProjectiles.Add(pDeleted);
 	}
-
-
 	m_dpProjectiles.Clear();
 }
 
-void TProjectileManager::Tick(const TGTickParams& params) // FUNCTION: SHH 0x104bc0b0 // STUB: SHH360 0x824f8a28
+
+
+
+void TProjectileManager::Tick(const TGTickParams& params) // FUNCTION: SHH 0x104bc0b0 // FUNCTION: SHH360 0x824f8a28
 {
+	STD_XBOX_ONLY(GCORE_PUSH_TIMER("LOSProjectiles");)
 
 
-	TTimerManager::PushTimer(__FILE__, __LINE__, "LOSProjectiles");
 
 
 
+
+
+
+
+
+
+
+
+	STD_PC_ONLY(GCORE_PUSH_TIMER("LOSProjectiles");)
 	int numProjectiles = m_dpProjectiles.Length();
-
-	for (int i = numProjectiles - 1; i >= 0; --i)
-	{
-		if (m_dpProjectiles[i]->m_bDeleteMe)
-		{
-			if (m_dpProjectiles[i]->IsLightOff())
-			{
+	for (int i = numProjectiles - 1; i >= 0; --i) {
+		if (m_dpProjectiles[i]->m_bDeleteMe) {
+			if (m_dpProjectiles[i]->IsLightOff()) {
 				if (m_dpProjectiles[i]->GetCollisionRep())
 					physics::collision::DeletePhysicsEntity(m_dpProjectiles[i]->GetCollisionRep());
 				TWeaponProjectile* pDeleted = m_dpProjectiles[i];
@@ -252,24 +245,30 @@ void TProjectileManager::Tick(const TGTickParams& params) // FUNCTION: SHH 0x104
 				m_dpProjectiles[i]->FadeLight();
 		}
 	}
-
 	m_dpProjectiles.SetLength(numProjectiles, 0);
-
 	for (int i = 0; i < m_dpProjectiles.Length(); ++i)
-	{
 		if (!m_dpProjectiles[i]->Tick(params.elapsed))
 			m_dpProjectiles[i]->m_bDeleteMe = true;
-	}
-
-	if (m_dpProjectiles.IsEmpty())
-	{
+	if (m_dpProjectiles.IsEmpty()) {
 		m_bPlayingSounds = false;
 		m_bPlayingFX = false;
 	}
+	STD_XBOX_ONLY(GCORE_POP_TIMER();)
 
-	TTimerManager::PopTimer(__FILE__, __LINE__);
+
+
+
+
+
+
+
+
+
+
+
+
+	STD_PC_ONLY(GCORE_POP_TIMER();)
 }
-
 void TProjectileManager::Render_Debug() // FUNCTION: SHH 0x104bc2f0 // FUNCTION: SHH360 0x824f6570
 {
 	if (IStandard->base.pIF->pDynamicParams->drawProjectiles)
@@ -278,61 +277,57 @@ void TProjectileManager::Render_Debug() // FUNCTION: SHH 0x104bc2f0 // FUNCTION:
 			m_dpProjectiles[i]->Render_Debug();
 	}
 }
-
-
-
-
 void TProjectileManager::LoadTemplates() // FUNCTION: SHH 0x104bc370 // FUNCTION: SHH360 0x824f6208
 {
 	if (m_dpTemplates.Length() == 0)
-	{
 		LoadProjectileXML();
-	}
 }
-
-
 void TProjectileManager::LoadProjectileXML() // FUNCTION: SHH 0x104bc3a0 // FUNCTION: SHH360 0x824fa560
 {
 	TFileName xmlfile("gameinfo\\weapons\\projectiles.xml", LOWERCASE);
 	TXMLDataLoader::XML_Deserialize("Projectiles", *this, xmlfile, true);
 }
-
-
 void TProjectileManager::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x104bc400 // FUNCTION: SHH360 0x824f9960
 {
-
-
-
 	f.XML_ElementInstanceList(TProjectileTemplateController(), tempProjTemplates, 0x7fffffff);
 	if (f.XML_IsReading())
 	{
 		for (int i = 0; i < tempProjTemplates.Length(); ++i)
-		{
 			AddTemplate(i, tempProjTemplates[i]);
-		}
 	}
 }
 
-void TProjectileManager::AddTemplate(unsigned int ulTemplate, TProjectileTemplate* pData) // FUNCTION: SHH 0x104bc4b0 // STUB: SHH360 0x824f9310
+
+#ifdef _XBOX
+void TProjectileManager::AddTemplate(unsigned int ulTemplate, TProjectileTemplate* pData) // FUNCTION: SHH360 0x824f9310
 {
 	ASSERT(pData);
+#else
 
 
+
+
+
+
+
+
+
+
+void TProjectileManager::AddTemplate(unsigned int ulTemplate, TProjectileTemplate* pData) // FUNCTION: SHH 0x104bc4b0
+{
+	ASSERT(pData);
+#endif
 	if (m_dpTemplates.Length() <= ulTemplate)
 	{
-
 		int nOldLength = m_dpTemplates.Length();
 		m_dpTemplates.SetLength(ulTemplate + 1, 0);
-
 		m_dpszTemplates.SetLength(ulTemplate + 1, 0);
-
 		for (int i = nOldLength; i < m_dpTemplates.Length(); i++)
 		{
 			m_dpTemplates[i] = 0;
 			m_dpszTemplates[i] = "(Undefined)";
 		}
 	}
-
 	pData->m_TypeId = ulTemplate;
 	m_dpTemplates[ulTemplate] = pData;
 	m_dpszTemplates[ulTemplate] = *pData->m_strName;
@@ -340,7 +335,6 @@ void TProjectileManager::AddTemplate(unsigned int ulTemplate, TProjectileTemplat
 void TProjectileManager::Event_Impact(const TEventParams_ProjImpact& params) // FUNCTION: SHH 0x104bc5f0 // FUNCTION: SHH360 0x824f6648
 {
 	const TBaseProperty* pMaterial = TSurfaceEdgePropertyManager::GetInstance()->GetBaseProperty(params.impactSurfaceMaterialId);
-
 	if (pMaterial && pMaterial->GetType() == PROPERTY_FACE_HAVOK && !m_bPlayingSounds && !m_bPlayingFX)
 	{
 		TMatrix4 pos(true);
@@ -352,11 +346,9 @@ void TProjectileManager::Event_Impact(const TEventParams_ProjImpact& params) // 
 			pos.rx = pos.rz % g_vY;
 		pos.ry = pos.rz % pos.rx;
 		pos.rl = params.impactLocation;
-
 		const THavokFaceProperty* pSurfaceMaterial = static_cast<const THavokFaceProperty*>(pMaterial);
 		const TProjectileTemplate& Template = *m_dpTemplates[params.typeId];
 		TFXHandle* pFX = 0;
-
 		if (Template.m_idsName == TIDStringLiteral("PISTOL_BULLET"))
 		{
 			m_bPlayingSounds = TSoundAPI::GetSingleton()->PlayAndForget(BULLET_IMPACT_SOUND_BANK, pSurfaceMaterial->m_bulletImpactSound, 0, &pos, 0);
@@ -377,7 +369,6 @@ void TProjectileManager::Event_Impact(const TEventParams_ProjImpact& params) // 
 			m_bPlayingSounds = TSoundAPI::GetSingleton()->PlayAndForget(BULLET_IMPACT_SOUND_BANK, pSurfaceMaterial->m_laserImpactSound, 0, &pos, 0);
 			pFX = IFXHandleManager::SpawnTransientEffect(pSurfaceMaterial->m_idsLaserImpactVFX);
 		}
-
 		if (pFX)
 		{
 			m_bPlayingFX = true;
@@ -389,18 +380,27 @@ void TProjectileManager::Event_Impact(const TEventParams_ProjImpact& params) // 
 
 
 
-
-
-
-
-IObject* TProjectileManager::Spawn(unsigned int ulTemplate, IObject* pobjOrigin, const TProjectileInfo& origin, IObject* pTarget, const TProjectileInfo& target, int lFXType, IObject* pobjOwner, IProjectileFX* pExplosion) // FUNCTION: SHH 0x104bcf10 // STUB: SHH360 0x824f6b18
+IObject* TProjectileManager::Spawn(unsigned int ulTemplate, IObject* pobjOrigin, const TProjectileInfo& origin, IObject* pTarget, const TProjectileInfo& target, int lFXType, IObject* pobjOwner, IProjectileFX* pExplosion) // FUNCTION: SHH 0x104bcf10 // FUNCTION: SHH360 0x824f6b18
 {
-
 
 	if (!m_pReactionTable)
 	{
 		m_pReactionTable = TReactionTable::Cache("R_Projectile", 0);
-		ASSERT(m_pReactionTable);
+		STD_XBOX_ONLY(ASSERT(m_pReactionTable);)
+
+
+
+
+
+
+
+
+
+
+
+
+
+		STD_PC_ONLY(ASSERT(m_pReactionTable);)
 
 		m_pReactionTable->InitAfterLoad();
 	}

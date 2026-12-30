@@ -30,7 +30,7 @@ template scripting::TScriptStateImpl<char_script_Human>::TScriptStateImpl(char_s
 // FUNCTION: SHH 0x10afd1b0 ?Construct@?$TScriptCharacterDefImpl@Uchar_script_Human@@@scripting@@UAEPAUTScriptCharacter@2@XZ // FUNCTION: SHH360 0x82de8900
 template char_script_BloodBoss* rtti_cast<char_script_BloodBoss>(TRTTI*);
 template scripting::TScriptCharacter* scripting::TScriptCharacterDefImpl<char_script_Human>::Construct();
-
+#include "StdPlatformGuard.h"
 // FUNCTION: SHH 0x10afa950 ?Init@?$TScriptState_idle@Uchar_script_Human@@@@UAEXXZ // FUNCTION: SHH360 0x82de42e8
 template void TScriptState_idle<char_script_Human>::Init();
 // FUNCTION: SHH 0x10afa970 ?Enter@?$TScriptState_idle@Uchar_script_Human@@@@UAEXXZ // FUNCTION: SHH360 0x82de42f0
@@ -5613,66 +5613,7 @@ void char_script_Human::Interact_ProcessAction() // FUNCTION: SHH 0x10af0130 // 
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-void char_script_Human::Interact_EquipPickupFromWorld() // FUNCTION: SHH 0x10af0c50 // STUB: SHH360 0x82de84e0
+void char_script_Human::Interact_EquipPickupFromWorld() // FUNCTION: SHH 0x10af0c50 // FUNCTION: SHH360 0x82de84e0
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Human);
 	bool bSuccess = false;
@@ -5688,7 +5629,66 @@ void char_script_Human::Interact_EquipPickupFromWorld() // FUNCTION: SHH 0x10af0
 			switch (c.IV.Grab_EquipType)
 			{
 			default:
-				ASSERTMSG(0, TString("The equip type of the Pickup being grabbed is invalid."));
+				STD_XBOX_ONLY(ASSERTMSG(0, TString("The equip type of the Pickup being grabbed is invalid."));)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+				STD_PC_ONLY(ASSERTMSG(0, TString("The equip type of the Pickup being grabbed is invalid."));)
 				break;
 			case 1:
 			case 2:

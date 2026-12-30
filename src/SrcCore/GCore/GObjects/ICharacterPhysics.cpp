@@ -1874,28 +1874,8 @@ void ICharacter::InitCharacterAndCombatBounds() // FUNCTION: SHH 0x1056d570 // F
 		m_worldCollisionRep->Disable();
 	else m_worldCollisionRep->Enable();
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-void ICharacter::SetCombatBoundRadius(float radius) // FUNCTION: SHH 0x1056e010 // STUB: SHH360 0x82570490
+#ifdef _XBOX
+void ICharacter::SetCombatBoundRadius(float radius) // FUNCTION: SHH360 0x82570490
 {
 	if (!m_worldCollisionRep || (m_bUsingSecondaryCombatHandle && !BoundInWorld(m_combatBoundSecondaryHandle)) ||
 		(!m_bUsingSecondaryCombatHandle && !BoundInWorld(m_characterBoundHandle)) ||
@@ -1903,7 +1883,27 @@ void ICharacter::SetCombatBoundRadius(float radius) // FUNCTION: SHH 0x1056e010 
 		return;
 
 	ASSERTMSG((radius>0), "Combat bound radius must be greater than 0");
+#else
 
+
+
+
+
+
+
+
+
+
+
+void ICharacter::SetCombatBoundRadius(float radius) // FUNCTION: SHH 0x1056e010
+{
+	if (!m_worldCollisionRep || (m_bUsingSecondaryCombatHandle && !BoundInWorld(m_combatBoundSecondaryHandle)) ||
+		(!m_bUsingSecondaryCombatHandle && !BoundInWorld(m_characterBoundHandle)) ||
+		m_combatBoundType == BOUND_TYPE_INVALID || m_combatBoundType == BOUND_TYPE_NONE)
+		return;
+
+	ASSERTMSG((radius>0), "Combat bound radius must be greater than 0");
+#endif
 	TVector ep1, ep2;
 	if (m_bUsingSecondaryCombatHandle)
 	{

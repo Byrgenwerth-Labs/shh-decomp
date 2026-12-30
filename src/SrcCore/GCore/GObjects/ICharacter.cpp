@@ -117,8 +117,8 @@ const char* pWatchDesc[] =
 	"Physics",
 	NULL
 };
-
-
+#include "../GCoreTimers.h"
+#include "StdPlatformGuard.h"
 
 
 
@@ -2199,39 +2199,39 @@ bool ICharacter::SerializePersistentData(TArchive& aArchive) // FUNCTION: SHH 0x
 
 	return aArchive.errorMessage == 0;
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-TRegisterCapsule* ICharacter::QueryCapsule(int index) // FUNCTION: SHH 0x1051b9d0 // STUB: SHH360 0x8253c348
+#ifdef _XBOX
+TRegisterCapsule* ICharacter::QueryCapsule(int index) // FUNCTION: SHH360 0x8253c348
 {
 	ASSERT(pCapsules);
 	ASSERTMSG(index >= 0 && index < pCapsules->m_dList.Length(), TErrorString("Your capsule index is out of bounds!"));
 	return &pCapsules->m_dList[index];
 }
 
-TRegisterCapsule* ICharacter::QueryCapsule(const physics::TCollisionRep* rep) // FUNCTION: SHH 0x1051bae0 // STUB: SHH360 0x82530b60
+TRegisterCapsule* ICharacter::QueryCapsule(const physics::TCollisionRep* rep) // FUNCTION: SHH360 0x82530b60
 {
 	ASSERT(pCapsules);
 	return pCapsules->GetRegisterCapsule(rep);
 }
+#else
 
+
+
+
+
+
+TRegisterCapsule* ICharacter::QueryCapsule(int index) // FUNCTION: SHH 0x1051b9d0
+{
+	ASSERT(pCapsules);
+	ASSERTMSG(index >= 0 && index < pCapsules->m_dList.Length(), TErrorString("Your capsule index is out of bounds!"));
+	return &pCapsules->m_dList[index];
+}
+
+TRegisterCapsule* ICharacter::QueryCapsule(const physics::TCollisionRep* rep) // FUNCTION: SHH 0x1051bae0
+{
+	ASSERT(pCapsules);
+	return pCapsules->GetRegisterCapsule(rep);
+}
+#endif
 
 
 
@@ -2593,40 +2593,8 @@ void ICharacter::PreCache() // FUNCTION: SHH 0x1051c260 // FUNCTION: SHH360 0x82
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-void ICharacter::StreamingCallbackLoad(TResource_Base* pMasterResource, void* pThisInstance, void* pData) // FUNCTION: SHH 0x1051d490 // STUB: SHH360 0x82530c30
+#ifdef _XBOX
+void ICharacter::StreamingCallbackLoad(TResource_Base* pMasterResource, void* pThisInstance, void* pData) // FUNCTION: SHH360 0x82530c30
 {
 	Mem_PushCategory("Stream_CharLoad", MEMORYGROUP_PROGRAMMING);
 	ICharacter* pCharacter = static_cast<ICharacter*>(pThisInstance);
@@ -2644,13 +2612,45 @@ void ICharacter::StreamingCallbackLoad(TResource_Base* pMasterResource, void* pT
 
 
 
-void ICharacter::StreamingCallbackActivate(TResource_Base* pMasterResource, void* pThisInstance, void* pData) // FUNCTION: SHH 0x1051d600 // STUB: SHH360 0x825614d8
+void ICharacter::StreamingCallbackActivate(TResource_Base* pMasterResource, void* pThisInstance, void* pData) // FUNCTION: SHH360 0x825614d8
 {
 	Mem_PushCategory("Stream_CharAct", MEMORYGROUP_PROGRAMMING);
 	ICharacter* pCharacter = static_cast<ICharacter*>(pThisInstance); ASSERT(pCharacter != NULL);
 	ASSERTMSG(pCharacter->m_pMesh != NULL, TErrorString("Invalid mesh for character \"%s\"", pCharacter->m_instanceName.ToCharPtr()));
 	ASSERT(pMasterResource != NULL && pMasterResource->m_type == RESOURCETYPE_MODEL);
+#else
 
+
+
+
+
+
+
+void ICharacter::StreamingCallbackLoad(TResource_Base* pMasterResource, void* pThisInstance, void* pData) // FUNCTION: SHH 0x1051d490
+{
+	Mem_PushCategory("Stream_CharLoad", MEMORYGROUP_PROGRAMMING);
+	ICharacter* pCharacter = static_cast<ICharacter*>(pThisInstance);
+	ASSERT(pCharacter != NULL);
+	ASSERTMSG(pCharacter->m_pMesh != NULL, TErrorString("Invalid mesh for character \"%s\"", pCharacter->m_instanceName.ToCharPtr()));
+	ASSERT(pMasterResource != NULL && pMasterResource->m_type == RESOURCETYPE_MODEL);
+
+
+
+	IStandard->base.pIF->pRes->BeginStreamGroup(pMasterResource->m_streamGroup);
+	pCharacter->Load_Mesh();
+	IStandard->base.pIF->pRes->EndStreamGroup();
+	Mem_PopCategory("Stream_CharLoad");
+}
+
+
+
+void ICharacter::StreamingCallbackActivate(TResource_Base* pMasterResource, void* pThisInstance, void* pData) // FUNCTION: SHH 0x1051d600
+{
+	Mem_PushCategory("Stream_CharAct", MEMORYGROUP_PROGRAMMING);
+	ICharacter* pCharacter = static_cast<ICharacter*>(pThisInstance); ASSERT(pCharacter != NULL);
+	ASSERTMSG(pCharacter->m_pMesh != NULL, TErrorString("Invalid mesh for character \"%s\"", pCharacter->m_instanceName.ToCharPtr()));
+	ASSERT(pMasterResource != NULL && pMasterResource->m_type == RESOURCETYPE_MODEL);
+#endif
 	pCharacter->m_pMesh->m_pModel.m_pResBase->m_flags |= (Threading_GetCurrentThreadId() == TResourceManager::s_streamingThread) ? 4 : 2;
 
 	if (pCharacter->m_pMesh->m_pModel.IsPtrValid())
@@ -3029,6 +3029,9 @@ bool ICharacter::InitScriptMinimal() // FUNCTION: SHH 0x1051ee50 // FUNCTION: SH
 
 
 
+bool ICharacter::InitScript() // FUNCTION: SHH 0x1051f0c0 // FUNCTION: SHH360 0x8254f3b0
+{
+	STD_XBOX_ONLY(GCORE_PUSH_TIMER("InitCharCSVTables");)
 
 
 
@@ -3060,17 +3063,12 @@ bool ICharacter::InitScriptMinimal() // FUNCTION: SHH 0x1051ee50 // FUNCTION: SH
 
 
 
-
-
-bool ICharacter::InitScript() // FUNCTION: SHH 0x1051f0c0 // STUB: SHH360 0x8254f3b0
-{	TTimerManager::PushTimer(__FILE__, __LINE__, "InitCharCSVTables");
-	TReactionTable* pBodyTable = 0;
-	TReactionTable* pGrappleTable = 0;
+	STD_PC_ONLY(GCORE_PUSH_TIMER("InitCharCSVTables");)
+	TReactionTable *pBodyTable = 0, *pGrappleTable = 0;
 	TArray<TReactionTable*> pReactionTable;
 	TArray<TAttackTable*> pAttackTable;
 	TArray<TDodgeTable*> pDodgeTable;
-	if (!TGO::InShellMode())
-	{
+	if (!TGO::InShellMode()) {
 		pBodyTable = TReactionTable::Cache(m_script->GetClassInfo()->m_bodyTable, 1);
 		for (int i = 0; i < m_script->GetClassInfo()->m_reactionTable.Length(); ++i)
 			pReactionTable.Add(TReactionTable::Cache(m_script->GetClassInfo()->m_reactionTable[i], 0));
@@ -3080,18 +3078,16 @@ bool ICharacter::InitScript() // FUNCTION: SHH 0x1051f0c0 // STUB: SHH360 0x8254
 		for (int i = 0; i < m_script->GetClassInfo()->m_dodgeTable.Length(); ++i)
 			pDodgeTable.Add(TDodgeTable::Cache(m_script->GetClassInfo()->m_dodgeTable[i], m_script, (unsigned char)i));
 	}
-	if (m_pLoadInfo)
-	{
+	if (m_pLoadInfo) {
 		TTimerManager::SetTimer("InitCharXMLTables");
-		for (int i = 0, num = m_pLoadInfo->m_eventFiles.Length(); i < num; ++i)
-		{
+		for (int i = 0, num = m_pLoadInfo->m_eventFiles.Length(); i < num; ++i) {
 			TCharEventManager* pEventManager = TCharEventManager::Create(m_pLoadInfo->m_eventFiles[i], this);
 			if (pEventManager) m_eventManagers.Add(pEventManager);
 		}
 		Mem_PushCategory("Footsteps", (TMemoryGroup)7);
 		m_pFootstepManager = new TFootstepManager(this, m_pLoadInfo->m_customFootstepRuleFile);
 		Mem_PopCategory("Footsteps");
-	}
+	}	STD_XBOX_ONLY(GCORE_POP_TIMER();)
 
 
 
@@ -3119,7 +3115,11 @@ bool ICharacter::InitScript() // FUNCTION: SHH 0x1051f0c0 // STUB: SHH360 0x8254
 
 
 
-	TTimerManager::PopTimer(__FILE__, __LINE__);
+
+
+
+
+	STD_PC_ONLY(GCORE_POP_TIMER();)
 	m_script->m_attackTable = pAttackTable;
 	for (int i = 0; i < pReactionTable.Length(); ++i) m_script->m_reactTable.Add(pReactionTable[i]);
 	m_script->m_dodgeTable = pDodgeTable;
@@ -3200,10 +3200,6 @@ void ICharacter::Event_UnTouch(const TEventParams_UnTouch& params) // FUNCTION: 
 void ICharacter::DynamicSpawnSetIndex(int index) // FUNCTION: SHH 0x1051fbe0 // FUNCTION: SHH360 0x82530ef0
 {
 }
-
-
-
-
 void ICharacter::SetPlayerHealth(void* lpvData) // FUNCTION: SHH 0x1051fbf0 // FUNCTION: SHH360 0x82530ef8
 {
 	ICharacter* pChar;
@@ -3227,10 +3223,7 @@ void ICharacter::SetTargetHealth(void* lpvData) // FUNCTION: SHH 0x1051fc60 // F
 	pChar = TGO::GetSecondaryCharacter();
 	if (pChar)
 		pChar->m_health.current = (float)value;
-
 }
-
-
 void ICharacter::SetTargetMaxHealth(void* lpvData) // FUNCTION: SHH 0x1051fc90 // FUNCTION: SHH360 0x82530fd8
 {
 	ICharacter* pChar;
@@ -3242,7 +3235,6 @@ void ICharacter::SetTargetMaxHealth(void* lpvData) // FUNCTION: SHH 0x1051fc90 /
 		pChar->m_health.max = pChar->m_health.current;
 	}
 }
-
 void ICharacter::SetPlayerUnlimitedAmmo(void* lpvData) // FUNCTION: SHH 0x1051fce0 // FUNCTION: SHH360 0x82531028
 {
 	ICharacter* pChar;
@@ -3251,32 +3243,8 @@ void ICharacter::SetPlayerUnlimitedAmmo(void* lpvData) // FUNCTION: SHH 0x1051fc
 	pChar->SetUnlimitedAmmo(nValue == 1);
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-IPickup* ICharacter::LoadInventoryItem(TTypeInfoPrim inventoryID, unsigned int state, bool bDrop) // FUNCTION: SHH 0x1051fd10 // STUB: SHH360 0x8253c7d0
+#ifdef _XBOX
+IPickup* ICharacter::LoadInventoryItem(TTypeInfoPrim inventoryID, unsigned int state, bool bDrop) // FUNCTION: SHH360 0x8253c7d0
 {
 	IObject* pObject = TGO::Object_Spawn(inventoryID, NULL, TMatrix4(true));
 	if (!pObject)
@@ -3288,6 +3256,39 @@ IPickup* ICharacter::LoadInventoryItem(TTypeInfoPrim inventoryID, unsigned int s
 	if (!pPickup)
 	{
 		ASSERTMSG(FALSE, TErrorString("You are trying to load an inventory item which is not an IPickup."));
+#else
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+IPickup* ICharacter::LoadInventoryItem(TTypeInfoPrim inventoryID, unsigned int state, bool bDrop) // FUNCTION: SHH 0x1051fd10
+{
+	IObject* pObject = TGO::Object_Spawn(inventoryID, NULL, TMatrix4(true));
+	if (!pObject)
+	{
+		Warning(WARNING_EnvironmentalArt, TString("Could not spawn object - maybe mesh is missing."));
+		return NULL;
+	}
+	IPickup* pPickup = rtti_cast<IPickup>(pObject);
+	if (!pPickup)
+	{
+		ASSERTMSG(FALSE, TErrorString("You are trying to load an inventory item which is not an IPickup."));
+#endif
 		return NULL;
 	}
 	if (pPickup->ExceedsMaximum(this)) { IPickup* pOther = Inventory()->Find(pPickup->GetTypeInfo()); if (pOther) { if (state == 2) Inventory()->Equip(pOther, false, false); TGO::Object_Delete(pPickup); return NULL; } }
@@ -3308,7 +3309,6 @@ void ICharacter::InitInLevel() // FUNCTION: SHH 0x105200a0 // FUNCTION: SHH360 0
 	physics::SetAllocationMark(6);
 	if (GetAI())
 		GetAI()->InitInLevel();
-
 	TArray<TString> dList;
 	dList.Add(m_meshSpec.m_file.GetFile(REMOVE_EXT));
 
@@ -3732,43 +3732,6 @@ void ICharacter::InformLeavingSequence(const scripting::TSequence* pSequence, in
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 void ICharacter::Event_HearNoise(TEventParams_HearNoise& params) // FUNCTION: SHH 0x105219a0 // FUNCTION: SHH360 0x825310f0
 {
 }
@@ -3787,9 +3750,46 @@ void ICharacter::Event_TakeDamage(TEventParams_TakeDamage& params) // FUNCTION: 
 	if (!CanDieFromDamage(params.m_pDamage))
 		params.m_bDestroyObject = false;
 }
-void ICharacter::Event_ScriptFrame(int frame) // FUNCTION: SHH 0x10521960 // STUB: SHH360 0x825310d8
+
+
+
+
+
+void ICharacter::Event_ScriptFrame(int frame) // FUNCTION: SHH 0x10521960 // FUNCTION: SHH360 0x825310d8
 {
-	ASSERT(0);
+	STD_XBOX_ONLY(ASSERT(0);)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	STD_PC_ONLY(ASSERT(0);)
 }
 
 
@@ -4244,41 +4244,41 @@ void ICharacter::Event_ReceivedMessage_Script(TScriptMessage* pMessage) // FUNCT
 {
 	ASSERTMSG(pMessage->m_Size, TErrorString("Size of message structure must be initialized"));
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-void ICharacter::Cine_AdjustAnimationSpeed(float fElapsed) // FUNCTION: SHH 0x105231c0 // STUB: SHH360 0x825314f0
+void ICharacter::Cine_AdjustAnimationSpeed(float fElapsed) // FUNCTION: SHH 0x105231c0 // FUNCTION: SHH360 0x825314f0
 {
-	ASSERTMSG(m_pCinematics, TErrorString("NULL m_pCinematics. Internal Error. Tell Michel."));
+	STD_XBOX_ONLY(ASSERTMSG(m_pCinematics, TErrorString("NULL m_pCinematics. Internal Error. Tell Michel."));)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	STD_PC_ONLY(ASSERTMSG(m_pCinematics, TErrorString("NULL m_pCinematics. Internal Error. Tell Michel."));)
 }
 
 void ICharacter::Cine_Tick(float fElapsed) // FUNCTION: SHH 0x105232e0 // FUNCTION: SHH360 0x82538238
@@ -4568,42 +4568,7 @@ void ICharacter::Teleport(const TMatrix4& matrix, bool affectRotation, bool affe
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-void ICharacter::Teleport_TargetRelative(unsigned int nTargetID, float distance, float targetAngle, float angleFOV, int nDelayTicks) // FUNCTION: SHH 0x10524050 // STUB: SHH360 0x8253d4f0
+void ICharacter::Teleport_TargetRelative(unsigned int nTargetID, float distance, float targetAngle, float angleFOV, int nDelayTicks) // FUNCTION: SHH 0x10524050 // FUNCTION: SHH360 0x8253d4f0
 {
 	if (nDelayTicks)
 	{
@@ -4640,8 +4605,8 @@ void ICharacter::Teleport_TargetRelative(unsigned int nTargetID, float distance,
 
 
 
-
 		bool bTeleportOK = false;
+#ifdef _XBOX
 		ASSERTMSG((vTargetDestination).ValidNumbers(), TErrorString("Invalid Vector: %.2f, %.2f, %.2f - Line %i - %s", (vTargetDestination).x, (vTargetDestination).y, (vTargetDestination).z, __LINE__, __FILE__));
 		if (CheckTeleportOK(pTarget, this, vTargetDestination))
 		{
@@ -4658,6 +4623,41 @@ void ICharacter::Teleport_TargetRelative(unsigned int nTargetID, float distance,
 
 
 
+			ASSERTMSG((vTargetDestination).ValidNumbers(), TErrorString("Invalid Vector: %.2f, %.2f, %.2f - Line %i - %s", (vTargetDestination).x, (vTargetDestination).y, (vTargetDestination).z, __LINE__, __FILE__));
+			if (CheckTeleportOK(pTarget, this, vTargetDestination))
+			{
+				bTeleportOK = true;
+			}
+			else
+			{
+
+				tmFacing = TRotation(TVector(0.0f, 1.0f, 0.0f), angle - 90.0f).ToMatrix();
+				vTargetDestination = Phys_GetGroundPosition(pTarget->Mtx_GetPosition() + (tmFacing * vTargetFacing) * distance);
+
+
+
+
+
+
+				ASSERTMSG((vTargetDestination).ValidNumbers(), TErrorString("Invalid Vector: %.2f, %.2f, %.2f - Line %i - %s", (vTargetDestination).x, (vTargetDestination).y, (vTargetDestination).z, __LINE__, __FILE__));
+#else
+
+		ASSERTMSG((vTargetDestination).ValidNumbers(), TErrorString("Invalid Vector: %.2f, %.2f, %.2f - Line %i - %s", (vTargetDestination).x, (vTargetDestination).y, (vTargetDestination).z, __LINE__, __FILE__));
+		if (CheckTeleportOK(pTarget, this, vTargetDestination)) {
+			bTeleportOK = true;
+		}
+		else {
+			tmFacing = TRotation(TVector(0.0f, 1.0f, 0.0f), angle + 90.0f).ToMatrix();
+			vTargetDestination = Phys_GetGroundPosition(pTarget->Mtx_GetPosition() + (tmFacing * vTargetFacing) * distance);
+#endif
+#ifdef _XBOX
+				if (CheckTeleportOK(pTarget, this, vTargetDestination)) {
+					bTeleportOK = true;
+				} else {
+					tmFacing = TRotation(TVector(0.0f, 1.0f, 0.0f), angle + 180.0f).ToMatrix();
+					vTargetDestination = Phys_GetGroundPosition(pTarget->Mtx_GetPosition() + (tmFacing * vTargetFacing) * distance);
+					ASSERTMSG((vTargetDestination).ValidNumbers(), TErrorString("Invalid Vector: %.2f, %.2f, %.2f - Line %i - %s", (vTargetDestination).x, (vTargetDestination).y, (vTargetDestination).z, __LINE__, __FILE__));
+#else
 			ASSERTMSG((vTargetDestination).ValidNumbers(), TErrorString("Invalid Vector: %.2f, %.2f, %.2f - Line %i - %s", (vTargetDestination).x, (vTargetDestination).y, (vTargetDestination).z, __LINE__, __FILE__));
 			if (CheckTeleportOK(pTarget, this, vTargetDestination))
 			{
@@ -4692,11 +4692,11 @@ void ICharacter::Teleport_TargetRelative(unsigned int nTargetID, float distance,
 
 
 					ASSERTMSG((vTargetDestination).ValidNumbers(), TErrorString("Invalid Vector: %.2f, %.2f, %.2f - Line %i - %s", (vTargetDestination).x, (vTargetDestination).y, (vTargetDestination).z, __LINE__, __FILE__));
+#endif
 					bTeleportOK = CheckTeleportOK(pTarget, this, vTargetDestination);
 				}
 			}
 		}
-
 		if (bTeleportOK)
 		{
 
@@ -4940,60 +4940,60 @@ bool ICharacter::TriggerToSequence(scripting::TSequence* pSequence, float tweenT
 	return true;
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-void ICharacter::Momentum_ConvertOldSystem(bool horiz, bool vert) // FUNCTION: SHH 0x105265d0 // STUB: SHH360 0x8254c078
+void ICharacter::Momentum_ConvertOldSystem(bool horiz, bool vert) // FUNCTION: SHH 0x105265d0 // FUNCTION: SHH360 0x8254c078
 {
 	IObject* pAttacker = TGO::GetObject(m_unconvertedMomentumAttacker, false);
-
 	if (!pAttacker)
 		return;
-
 	if (m_unconvertedMomentumVector.IsZero())
 		return;
-
 	if (pState->IsCurCategory(4))
 	{
-
 		m_unconvertedMomentumVector.Normalize();
 		m_unconvertedMomentumVector *= m_unconvertedMomentumBlockValue;
 	}
-
 	if (!(pScriptData->flags & 1) || (vert && m_unconvertedMomentumVector.y > 0.0f))
 	{
 		const TMatrix4& attackerMatrix = pAttacker->Mtx_GetWorld();
+		AddVelocity(attackerMatrix.rx * m_unconvertedMomentumVector.x +
+			attackerMatrix.ry * m_unconvertedMomentumVector.y +
+			attackerMatrix.rz * m_unconvertedMomentumVector.z);
+		STD_XBOX_ONLY(ASSERTMSG((GetVelocity()).ValidNumbers(), TErrorString("Invalid Vector: %.2f, %.2f, %.2f - Line %i - %s", (GetVelocity()).x, (GetVelocity()).y, (GetVelocity()).z, __LINE__, __FILE__));)
 
 
 
-		AddVelocity(attackerMatrix.rx * m_unconvertedMomentumVector.x + attackerMatrix.ry * m_unconvertedMomentumVector.y + attackerMatrix.rz * m_unconvertedMomentumVector.z);
-		ASSERTMSG((GetVelocity()).ValidNumbers(), TErrorString("Invalid Vector: %.2f, %.2f, %.2f - Line %i - %s", (GetVelocity()).x, (GetVelocity()).y, (GetVelocity()).z, __LINE__, __FILE__));
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+		STD_PC_ONLY(ASSERTMSG((GetVelocity()).ValidNumbers(), TErrorString("Invalid Vector: %.2f, %.2f, %.2f - Line %i - %s", (GetVelocity()).x, (GetVelocity()).y, (GetVelocity()).z, __LINE__, __FILE__));)
 	}
 	else
 	{
@@ -5174,7 +5174,7 @@ bool ICharacter::QueryAttackerClassify(TArray<TString>& dList) const // FUNCTION
 	return false;
 }
 
-bool ICharacter::Reaction_Call(const TEventParams_Bump* params, TAttackCollision& data, scripting::TSequence** ppSequence) // FUNCTION: SHH 0x10527a70 // STUB: SHH360 0x82555bb0
+bool ICharacter::Reaction_Call(const TEventParams_Bump* params, TAttackCollision& data, scripting::TSequence** ppSequence) // FUNCTION: SHH 0x10527a70 // FUNCTION: SHH360 0x82555bb0
 {
 
 	if (m_bInvincible)
@@ -5192,42 +5192,7 @@ bool ICharacter::Reaction_Call(const TEventParams_Bump* params, TAttackCollision
 	if (!m_bReactionsInCinematics && TGO::Cine_IsCutsceneRunning())
 		return true;
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+#ifdef _XBOX
 	ASSERT(data.m_pDefender == this);
 
 	if (TGO::GetPrimaryCharacter() == this && TGO::GodMode())
@@ -5256,6 +5221,41 @@ bool ICharacter::Reaction_Call(const TEventParams_Bump* params, TAttackCollision
 			if (pBrain->Get_BlockCount() < pBrain->Get_HitCountBeforeBlowback())
 			{
 				scripting::TSequence* guardSequence = m_script->FindSequence(GetAI()->GetAttributes()->Get_GuardSequence());
+				ASSERTMSG(guardSequence != NULL, TErrorString("Guard Sequence %s can't be found.", GetAI()->GetAttributes()->Get_GuardSequence().ToCharPtr()));
+				if (guardSequence)
+					m_script->ExecuteTransition(guardSequence, 4, 4, 0, 6, 1.0f, false, true);
+				pBrain->Increment_GuardErosionTimer(GetAI()->GetAttributes()->Get_GuardResetIncrementTime());
+				if (pBrain->Get_GuardErosionTimer() > GetAI()->GetAttributes()->Get_GuardErosionTimeCap())
+					pBrain->Set_GuardErosionTimer(GetAI()->GetAttributes()->Get_GuardErosionTimeCap());
+#else
+	ASSERT(data.m_pDefender == this);
+	if (TGO::GetPrimaryCharacter() == this && TGO::GodMode())
+		return true;
+	ICharacter* pAttacker = rtti_cast<ICharacter>(data.m_pAttacker);
+	if (pAttacker && pAttacker != this && !pAttacker->pState->IsCurCategory(30) && IsAIControlled())
+	{
+		TAIBrain* pBrain = GetAI()->GetBrain();
+		if (TAITools::CheckGuardLogic(GetAI()))
+		{
+			if (pState->IsCurCategory(18))
+				return false;
+			pBrain->Increment_BlockCount();
+			if (pBrain->Get_BlockCount() < pBrain->Get_HitCountBeforeBlowback())
+			{
+				scripting::TSequence* guardSequence = m_script->FindSequence(GetAI()->GetAttributes()->Get_GuardSequence());
+#endif
+#ifdef _XBOX
+				return false;
+			}
+		}
+		if (TAITools::CheckBlowbackLogic(GetAI())) {
+			if (pState->IsCurCategory(18)) return false;
+			GetAI()->GetAttackMgr()->ResetAutoBlockVars();
+			scripting::TSequence* blowbackSequence = m_script->FindSequence(GetAI()->GetAttributes()->Get_BlowbackSequence());
+			ASSERTMSG(blowbackSequence != NULL, TErrorString("Blowback Sequence %s can't be found.", GetAI()->GetAttributes()->Get_BlowbackSequence().ToCharPtr()));
+#else
+
+
 				ASSERTMSG(guardSequence != NULL, TErrorString("Guard Sequence %s can't be found.", GetAI()->GetAttributes()->Get_GuardSequence().ToCharPtr()));
 
 
@@ -5288,57 +5288,57 @@ bool ICharacter::Reaction_Call(const TEventParams_Bump* params, TAttackCollision
 			GetAI()->GetAttackMgr()->ResetAutoBlockVars();
 			scripting::TSequence* blowbackSequence = m_script->FindSequence(GetAI()->GetAttributes()->Get_BlowbackSequence());
 			ASSERTMSG(blowbackSequence != NULL, TErrorString("Blowback Sequence %s can't be found.", GetAI()->GetAttributes()->Get_BlowbackSequence().ToCharPtr()));
-			if (blowbackSequence)
-				m_script->ExecuteTransition(blowbackSequence, 4, 4, 0, 6, 1.0f, false, true);
-
-
-
-
-
-
-
+#endif
+			if (blowbackSequence) m_script->ExecuteTransition(blowbackSequence, 4, 4, 0, 6, 1.0f, false, true);
 			return false;
 		}
 	}
-
-
-
-
-
-
-
 	ICharacter* pAttackerCharacter = data.m_pAttacker ? data.m_pAttacker->GetAttackOwningCharacter() : NULL;
-	if (!data.m_pAttackerCharacter)
-		data.m_pAttackerCharacter = pAttackerCharacter;
-
-
-
-
-
-
-
-
-	if (pAttackerCharacter && pAttackerCharacter->Cine_IsPlaying())
-		pAttackerCharacter->pScriptData->m_pTargetFinder->SetTarget(GetID());
-
-
-
-	m_hitsThisSequence++;
-	if (m_hitsThisSequence > 1 && pState->IsCurCategory(20, 15))
-		return false;
-
-
-
-	TMatrix4 transform;
-	Matrix4Inverse(&transform, &data.m_pDefender->Mtx_GetWorld());
-	TVector defenderLocalHitPos;
-	Matrix4Transform(&defenderLocalHitPos, &transform, &data.m_attackerWorldPoint);
-	TVector defenderLocalHitVelocity;
-	Matrix3Transform(&defenderLocalHitVelocity, transform.Get_Matrix3(), &data.m_attackerWorldVelocity);
+	if (!data.m_pAttackerCharacter) data.m_pAttackerCharacter = pAttackerCharacter;
+	if (pAttackerCharacter && pAttackerCharacter->Cine_IsPlaying()) pAttackerCharacter->pScriptData->m_pTargetFinder->SetTarget(GetID());
+	if (++m_hitsThisSequence > 1 && pState->IsCurCategory(20, 15)) return false;
+	TMatrix4 transform; Matrix4Inverse(&transform, &data.m_pDefender->Mtx_GetWorld());
+	TVector defenderLocalHitPos; Matrix4Transform(&defenderLocalHitPos, &transform, &data.m_attackerWorldPoint);
+	TVector defenderLocalHitVelocity; Matrix3Transform(&defenderLocalHitVelocity, transform.Get_Matrix3(), &data.m_attackerWorldVelocity);
 	const TRegisterCapsule* pDefenderCapsule = data.m_boneData.m_pDefenderCapsule;
 	SetDialogHitZone(defenderLocalHitPos, pDefenderCapsule);
 	unsigned int reactionPosition = data.m_pDefender->Reaction_QueryHitLocation(pAttackerCharacter, defenderLocalHitPos, defenderLocalHitVelocity, pDefenderCapsule);
-	ASSERTMSG(reactionPosition, TErrorString("Internal Error - Tell Michel Bad reactionPosition."));
+	STD_XBOX_ONLY(ASSERTMSG(reactionPosition, TErrorString("Internal Error - Tell Michel Bad reactionPosition."));)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	STD_PC_ONLY(ASSERTMSG(reactionPosition, TErrorString("Internal Error - Tell Michel Bad reactionPosition."));)
 
 	data.m_reactionPosition = reactionPosition;
 
@@ -6779,43 +6779,8 @@ bool ICharacter::GetCameraShotLocation(TMatrix4& m) // FUNCTION: SHH 0x1052dd70 
 	return true;
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-bool ICharacter::SetTargetingBone(short boneIndex) // FUNCTION: SHH 0x1052ddb0 // STUB: SHH360 0x82531ea0
+#ifdef _XBOX
+bool ICharacter::SetTargetingBone(short boneIndex) // FUNCTION: SHH360 0x82531ea0
 {
 	ASSERTMSG(boneIndex >= 0, TErrorString("Cannot find targeting bone %d. Targeting bone will not be changed!", boneIndex));
 
@@ -6827,7 +6792,7 @@ bool ICharacter::SetTargetingBone(short boneIndex) // FUNCTION: SHH 0x1052ddb0 /
 	return boneIndex >= 0;
 }
 
-bool ICharacter::SetTargetingBone(const char* name) // FUNCTION: SHH 0x1052de70 // STUB: SHH360 0x825389f8
+bool ICharacter::SetTargetingBone(const char* name) // FUNCTION: SHH360 0x825389f8
 {
 	short boneIndex;
 
@@ -6843,10 +6808,45 @@ bool ICharacter::SetTargetingBone(const char* name) // FUNCTION: SHH 0x1052de70 
 	return boneIndex >= 0;
 }
 
-void ICharacter::ResetTargetingBone() // FUNCTION: SHH 0x1052df70 // STUB: SHH360 0x82538aa8
+void ICharacter::ResetTargetingBone() // FUNCTION: SHH360 0x82538aa8
 {
 	ASSERTMSG(m_pBoneInfo != NULL, "No bone info to reset the targeting bone to!");
+#else
 
+
+
+bool ICharacter::SetTargetingBone(short boneIndex) // FUNCTION: SHH 0x1052ddb0
+{
+	ASSERTMSG(boneIndex >= 0, TErrorString("Cannot find targeting bone %d. Targeting bone will not be changed!", boneIndex));
+
+	if (boneIndex >= 0)
+
+		m_idTargetingBone = boneIndex;
+
+
+	return boneIndex >= 0;
+}
+
+bool ICharacter::SetTargetingBone(const char* name) // FUNCTION: SHH 0x1052de70
+{
+	short boneIndex;
+
+	GetBoneIndex(TIDStringLiteral(name), boneIndex);
+
+	ASSERTMSG(boneIndex >= 0, TErrorString("Cannot find targeting bone %s. Targeting bone will not be changed!", name));
+
+	if (boneIndex >= 0)
+
+		m_idTargetingBone = boneIndex;
+
+
+	return boneIndex >= 0;
+}
+
+void ICharacter::ResetTargetingBone() // FUNCTION: SHH 0x1052df70
+{
+	ASSERTMSG(m_pBoneInfo != NULL, "No bone info to reset the targeting bone to!");
+#endif
 	if (m_pBoneInfo)
 
 		GetBoneIndex(m_pBoneInfo->m_targetingBone, m_idTargetingBone);
@@ -7156,43 +7156,8 @@ void ICharacter::Health_Change(float delta, bool overrideGodeMode, IObject* pAtt
 	}
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-TGMAttachment* ICharacter::Attachment_Add(const TIDString& strName, const TMatrix4& worldPosition) // FUNCTION: SHH 0x1052ebf0 // STUB: SHH360 0x825321f0
+#ifdef _XBOX
+TGMAttachment* ICharacter::Attachment_Add(const TIDString& strName, const TMatrix4& worldPosition) // FUNCTION: SHH360 0x825321f0
 {
 	ASSERTMSG(0, "ICharacter::Attachment_Add is horribly broken.");
 	return 0;
@@ -7222,12 +7187,47 @@ TGMAttachment* ICharacter::Attachment_Add(const TIDString& strName, const TMatri
 
 
 
-TGMAttachment* ICharacter::Attachment_AddWorld(const TIDString& strName, const TMatrix4& worldPosition, short boneIndex) // FUNCTION: SHH 0x1052ec90 // STUB: SHH360 0x82532268
+TGMAttachment* ICharacter::Attachment_AddWorld(const TIDString& strName, const TMatrix4& worldPosition, short boneIndex) // FUNCTION: SHH360 0x82532268
 {
 	ASSERTMSG(0, "ICharacter::Attachment_AddWorld is horribly broken.");
+#else
+
+TGMAttachment* ICharacter::Attachment_Add(const TIDString& strName, const TMatrix4& worldPosition) // FUNCTION: SHH 0x1052ebf0
+{
+	ASSERTMSG(0, "ICharacter::Attachment_Add is horribly broken.");
 	return 0;
 }
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+TGMAttachment* ICharacter::Attachment_AddWorld(const TIDString& strName, const TMatrix4& worldPosition, short boneIndex) // FUNCTION: SHH 0x1052ec90
+{
+	ASSERTMSG(0, "ICharacter::Attachment_AddWorld is horribly broken.");
+#endif
+	return 0;
+}
 
 ICharacter* ICharacter::GetEnemy(bool bIncludeSearchEnemy) // FUNCTION: SHH 0x1052ede0 // FUNCTION: SHH360 0x8253ee28
 {

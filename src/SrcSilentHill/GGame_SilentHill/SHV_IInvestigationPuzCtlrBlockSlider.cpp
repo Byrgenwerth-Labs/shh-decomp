@@ -575,83 +575,7 @@ void TXMLBlockSliderPiece::PreCacheDataFromXML() // FUNCTION: SHH 0x10e79660 // 
 }
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-bool TXMLBlockSliderPiece::ValidateXMLData() // FUNCTION: SHH 0x10e79b20 // FUNCTION: SHH360 0x82b5edc0
-{
-	return m_location.IsValidLocation() && m_shape.ValidateXMLData();
-}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-void TXMLBlockSliderPiece::CreateXMLAssets() // FUNCTION: SHH 0x10e796d0 // STUB: SHH360 0x82b5fd98
+void TXMLBlockSliderPiece::CreateXMLAssets() // FUNCTION: SHH 0x10e796d0 // FUNCTION: SHH360 0x82b5fd98
 {
 	m_shape.CreateXMLAssets();
 	m_meshSpec.m_file.Set(m_meshName);
@@ -660,6 +584,82 @@ void TXMLBlockSliderPiece::CreateXMLAssets() // FUNCTION: SHH 0x10e796d0 // STUB
 	m_pMesh->m_pModel->AddToRenderList(TRndScene::GetDefaultWorldListID(), 0);
 	switch (m_eOrientation)
 	{
+#ifdef _XBOX
+	case DEG0: Matrix4Construct(m_renderMatrix, m_rotationOffset.x, m_rotationOffset.y, m_rotationOffset.z, TVector(0.0f, 0.0f, 0.0f));
+		ASSERT(m_renderMatrix.ValidNumbers());
+		break;
+	case DEG90:
+		Matrix4Construct(m_renderMatrix, m_rotationOffset.x, m_rotationOffset.y, m_rotationOffset.z + 1.5707963705062866f, TVector(0.0f, 0.0f, 0.0f));
+
+
+		ASSERT(m_renderMatrix.ValidNumbers());
+		break;
+	case DEG180:
+		Matrix4Construct(m_renderMatrix, m_rotationOffset.x, m_rotationOffset.y, m_rotationOffset.z + 3.1415927410125732f, TVector(0.0f, 0.0f, 0.0f));
+
+
+		ASSERT(m_renderMatrix.ValidNumbers());
+		break;
+	case DEG270:
+		Matrix4Construct(m_renderMatrix, m_rotationOffset.x, m_rotationOffset.y, m_rotationOffset.z + 4.7123889923095703f, TVector(0.0f, 0.0f, 0.0f));
+
+
+		ASSERT(m_renderMatrix.ValidNumbers());
+		break;
+	default:
+
+
+		ASSERT(FALSE);
+#else
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 	case DEG0:
 		Matrix4Construct(m_renderMatrix, m_rotationOffset.x, m_rotationOffset.y, m_rotationOffset.z, TVector(0.0f, 0.0f, 0.0f));
 		ASSERT(m_renderMatrix.ValidNumbers());
@@ -686,14 +686,14 @@ void TXMLBlockSliderPiece::CreateXMLAssets() // FUNCTION: SHH 0x10e796d0 // STUB
 
 
 		ASSERT(FALSE);
+#endif
 		break;
 	}
 }
-
-
-
-
-
+bool TXMLBlockSliderPiece::ValidateXMLData() // FUNCTION: SHH 0x10e79b20 // FUNCTION: SHH360 0x82b5edc0
+{
+	return m_location.IsValidLocation() && m_shape.ValidateXMLData();
+}
 
 
 bool TXMLBlockSliderPiece::ThisPieceOccupiesThisPosition(const TXML2DGridLocation& location) // FUNCTION: SHH 0x10e79b80 // STUB: SHH360 0x82b5ee28

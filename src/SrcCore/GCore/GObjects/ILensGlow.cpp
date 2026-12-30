@@ -273,31 +273,31 @@ void ILensGlow::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList) // FUNCTIO
 	}
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-TVector ILensGlow::GetInterpolatedPosition(int nIdx, int nCount, float fDistance, const TMatrix4& tmObject) // FUNCTION: SHH 0x10739df0 // STUB: SHH360 0x826ae4a8
+#ifdef _XBOX
+TVector ILensGlow::GetInterpolatedPosition(int nIdx, int nCount, float fDistance, const TMatrix4& tmObject) // FUNCTION: SHH360 0x826ae4a8
 {
 	ASSERT(nCount > 0);
+#else
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+TVector ILensGlow::GetInterpolatedPosition(int nIdx, int nCount, float fDistance, const TMatrix4& tmObject) // FUNCTION: SHH 0x10739df0
+{
+	ASSERT(nCount > 0);
+#endif
 	TVector vPosition;
 	if (nCount == 1)
 		vPosition = tmObject.GetTranslation();

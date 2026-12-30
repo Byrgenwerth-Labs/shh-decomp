@@ -695,48 +695,7 @@ void IInvestigationPuzzle_Keypad::GhostButtons(bool bHidden) // FUNCTION: SHH 0x
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-void TXMLKeypadPuzzleControllerData::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10e86500 // STUB: SHH360 0x82b6b3d0
+void TXMLKeypadPuzzleControllerData::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10e86500 // FUNCTION: SHH360 0x82b6b3d0
 {
 	TXMLPuzzleControllerData::XML_Serialize(f);
 	f.XML_Attr("ButtonPressTime", m_buttonPressTime);
@@ -756,7 +715,48 @@ void TXMLKeypadPuzzleControllerData::XML_Serialize(TXMLPropertyFormatter& f) // 
 	f.XML_Attr("HighlightTextureSpec", m_hightlightTextureSpec);
 	f.XML_Attr("HighlightTextureDiff", m_hightlightTextureDiff);
 	f.XML_ElementList("Button", m_buttons, INT_MAX);
-	ASSERTMSG(m_buttons.Length() == 11, TString("Keypad puzzle has %d buttons should be 11", m_buttons.Length()));
+	SHV_XBOX_ONLY(ASSERTMSG(m_buttons.Length() == 11, TString("Keypad puzzle has %d buttons should be 11", m_buttons.Length()));)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	SHV_PC_ONLY(ASSERTMSG(m_buttons.Length() == 11, TString("Keypad puzzle has %d buttons should be 11", m_buttons.Length()));)
 }
 
 void TXMLKeypadPuzzleControllerData::Clear() // FUNCTION: SHH 0x10e86770 // FUNCTION: SHH360 0x82b6a1f0

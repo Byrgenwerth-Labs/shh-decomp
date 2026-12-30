@@ -7,7 +7,7 @@
 #include "../../GScriptCore/ScriptTimer.h"
 #include "IRumbleRecorder.h"
 #include "PC/StdMathMatrix_pc.hpp"
-
+#include "StdPlatformGuard.h"
 
 
 
@@ -226,25 +226,25 @@ float scripting::TScriptCharacter::grCtrlAngle(float x, float z) // FUNCTION: SH
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-float scripting::TScriptCharacter::AngleBetween2d(const TVector& A, const TVector& B) // FUNCTION: SHH 0x105bd570 // STUB: SHH360 0x825a23c8
+float scripting::TScriptCharacter::AngleBetween2d(const TVector& A, const TVector& B) // FUNCTION: SHH 0x105bd570 // FUNCTION: SHH360 0x825a23c8
 {
 
-	ASSERTMSG((A).ValidNumbers(), TErrorString("Invalid Vector: %.2f, %.2f, %.2f - Line %i - %s", A.x, A.y, A.z, __LINE__, __FILE__));
-	ASSERTMSG((B).ValidNumbers(), TErrorString("Invalid Vector: %.2f, %.2f, %.2f - Line %i - %s", B.x, B.y, B.z, __LINE__, __FILE__));
+	STD_XBOX_ONLY(ASSERTMSG((A).ValidNumbers(), TErrorString("Invalid Vector: %.2f, %.2f, %.2f - Line %i - %s", A.x, A.y, A.z, __LINE__, __FILE__));)
+	STD_XBOX_ONLY(ASSERTMSG((B).ValidNumbers(), TErrorString("Invalid Vector: %.2f, %.2f, %.2f - Line %i - %s", B.x, B.y, B.z, __LINE__, __FILE__));)
+
+
+
+
+
+
+
+
+
+
+
+
+	STD_PC_ONLY(ASSERTMSG((A).ValidNumbers(), TErrorString("Invalid Vector: %.2f, %.2f, %.2f - Line %i - %s", A.x, A.y, A.z, __LINE__, __FILE__));)
+	STD_PC_ONLY(ASSERTMSG((B).ValidNumbers(), TErrorString("Invalid Vector: %.2f, %.2f, %.2f - Line %i - %s", B.x, B.y, B.z, __LINE__, __FILE__));)
 	float theta1 = MATan(A.x, A.z);
 	float theta2 = MATan(B.x, B.z);
 	float angle = theta1 - theta2;
@@ -952,28 +952,7 @@ float scripting::TScriptCharacter::grCtrl_CameraZ(int backtick) // FUNCTION: SHH
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-float scripting::TScriptCharacter::grCtrl_Speed(int backtick) // FUNCTION: SHH 0x105bf770 // STUB: SHH360 0x825a3ff0
+float scripting::TScriptCharacter::grCtrl_Speed(int backtick) // FUNCTION: SHH 0x105bf770 // FUNCTION: SHH360 0x825a3ff0
 {
 
 
@@ -982,8 +961,29 @@ float scripting::TScriptCharacter::grCtrl_Speed(int backtick) // FUNCTION: SHH 0
 	float rX = grCtrl_X(backtick);
 	float rZ = grCtrl_Z(backtick);
 
-	ASSERTMSG(MValidFloat(rX), TErrorString("Ctrl speed compute x: %.2f", rX));
-	ASSERTMSG(MValidFloat(rZ), TErrorString("Ctrl speed compute z: %.2f", rZ));
+	STD_XBOX_ONLY(ASSERTMSG(MValidFloat(rX), TErrorString("Ctrl speed compute x: %.2f", rX));)
+	STD_XBOX_ONLY(ASSERTMSG(MValidFloat(rZ), TErrorString("Ctrl speed compute z: %.2f", rZ));)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	STD_PC_ONLY(ASSERTMSG(MValidFloat(rX), TErrorString("Ctrl speed compute x: %.2f", rX));)
+	STD_PC_ONLY(ASSERTMSG(MValidFloat(rZ), TErrorString("Ctrl speed compute z: %.2f", rZ));)
 
 	return MathMin(1.0f, sqrtf(rX * rX + rZ * rZ));
 

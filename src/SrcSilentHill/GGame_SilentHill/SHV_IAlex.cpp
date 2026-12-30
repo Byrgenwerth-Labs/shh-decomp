@@ -1024,135 +1024,8 @@ void IAlex::Event_CineEnd() // FUNCTION: SHH 0x10ccd410 // FUNCTION: SHH360 0x82
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-void IAlex::RestoreInventroy() // FUNCTION: SHH 0x10ccd4d0 // STUB: SHH360 0x82a38e88
+#ifdef _XBOX
+void IAlex::RestoreInventroy() // FUNCTION: SHH360 0x82a38e88
 {
 	TString mapName;
 	TGO::Map_QueryName(mapName);
@@ -1215,10 +1088,138 @@ void IAlex::RestoreInventroy() // FUNCTION: SHH 0x10ccd4d0 // STUB: SHH360 0x82a
 
 
 
-void IAlex::RestoreInventoryItem(const TString& sWeaponName) // FUNCTION: SHH 0x10ccda30 // STUB: SHH360 0x82a37dd8
+void IAlex::RestoreInventoryItem(const TString& sWeaponName) // FUNCTION: SHH360 0x82a37dd8
 {
 	TCharacterInventory* pInventory = Inventory();
 	ASSERT(pInventory);
+#else
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+void IAlex::RestoreInventroy() // FUNCTION: SHH 0x10ccd4d0
+{
+	TString mapName;
+	TGO::Map_QueryName(mapName);
+
+	if (StrICmp(*mapName, "M06_SGTown3") == 0)
+	{
+		TCharacterInventory* pInventory = Inventory();
+		ASSERT(pInventory);
+		if (pInventory->FindByName("largeknife") == 0)
+			LoadInventoryItem(TWeaponManager::GetInstance()->GetWeaponID("largeknife"), 0, false, true);
+
+		if (pInventory->FindByName("pipe") == 0)
+		{
+			LoadInventoryItem(TWeaponManager::GetInstance()->GetWeaponID("pipe"), 0, false, true);
+			LinkWeaponUpgrade(TWeaponManager::GetInstance()->GetWeaponID("pipe"), TWeaponManager::GetInstance()->GetWeaponID("crowbar"));
+		}
+
+		if (pInventory->FindByName("axe") == 0)
+			LoadInventoryItem(TWeaponManager::GetInstance()->GetWeaponID("axe"), 0, false, true);
+
+		if (pInventory->FindByName("pistol") == 0)
+			LoadInventoryItem(TWeaponManager::GetInstance()->GetWeaponID("pistol"), 0, false, true);
+	}
+
+
+
+	else if (StrICmp(*mapName, "M14_Lair") == 0)
+	{
+		TCharacterInventory* pInventory = Inventory();
+		ASSERT(pInventory);
+		if (pInventory->FindByName("largeknife") == 0)
+		{
+			LoadInventoryItem(TWeaponManager::GetInstance()->GetWeaponID("largeknife"), 0, false, true);
+			LoadInventoryItem(TWeaponManager::GetInstance()->GetWeaponID("ceremonialdagger"), 0, false, true);
+		}
+		if (pInventory->FindByName("pipe") == 0)
+		{
+			LoadInventoryItem(TWeaponManager::GetInstance()->GetWeaponID("pipe"), 0, false, true);
+			LinkWeaponUpgrade(TWeaponManager::GetInstance()->GetWeaponID("pipe"), TWeaponManager::GetInstance()->GetWeaponID("crowbar"));
+		}
+		if (pInventory->FindByName("axe") == 0)
+		{
+			LoadInventoryItem(TWeaponManager::GetInstance()->GetWeaponID("axe"), 0, false, true);
+			LinkWeaponUpgrade(TWeaponManager::GetInstance()->GetWeaponID("axe"), TWeaponManager::GetInstance()->GetWeaponID("pulaskiaxe"));
+		}
+		if (pInventory->FindByName("pistol") == 0)
+			LoadInventoryItem(TWeaponManager::GetInstance()->GetWeaponID("pistol"), 0, false, true);
+		if (pInventory->FindByName("shotgun") == 0)
+			LoadInventoryItem(TWeaponManager::GetInstance()->GetWeaponID("shotgun"), 0, false, true);
+	}
+}
+
+
+
+
+
+
+
+
+
+
+
+void IAlex::RestoreInventoryItem(const TString& sWeaponName) // FUNCTION: SHH 0x10ccda30
+{
+	TCharacterInventory* pInventory = Inventory();
+	ASSERT(pInventory);
+#endif
 	if (TIDString(sWeaponName) == TIDString("largeknife"))
 	{
 		if (pInventory->FindByName("largeknife") == 0)
@@ -1269,7 +1270,6 @@ void IAlex::RestoreInventoryItem(const TString& sWeaponName) // FUNCTION: SHH 0x
 			LoadInventoryItem(TWeaponManager::GetInstance()->GetWeaponID("saw"), 0, false, true);
 	}
 }
-
 
 
 
