@@ -487,7 +487,7 @@ TRndDecalAgent::~TRndDecalAgent() // FUNCTION: SHH 0x11102bd0 // FUNCTION: SHH36
 
 
 
-void TRndDecalAgent::Execute() // FUNCTION: SHH 0x11102c30 // STUB: SHH360 0x8292d3e8
+void TRndDecalAgent::Execute() // FUNCTION: SHH 0x11102c30 // FUNCTION: SHH360 0x8292d3e8
 {
 
 
