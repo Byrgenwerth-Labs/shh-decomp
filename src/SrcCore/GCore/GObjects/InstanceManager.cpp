@@ -1,6 +1,7 @@
 // cwd-x360: SrcCore\GCore
 // include-x360: ..\..
 #ifdef _XBOX
+#include <Slayer\standard\StdHash.h>
 #include <Slayer\standard\StdHashString.h>
 #else
 #include "StdHashString.h"
@@ -60,7 +61,6 @@ IInstance* TInstanceManager::DuplicateInstance(IInstance* pInstance) { // FUNCTI
 	if (pDuplicate)
 	{
 		int nSize;
-
 		unsigned char* data = GetInstanceData(pInstance, nSize);
 
 		if (data)
@@ -1900,7 +1900,7 @@ extern "C" void Inst_Term() // FUNCTION: SHH 0x10316390 // FUNCTION: SHH360 0x82
 // FUNCTION: SHH 0x1031f450 ?At@?$TArray@PAUTProperty_FlagBit@@@@QAEAAPAUTProperty_FlagBit@@H@Z // FUNCTION: SHH360 0x823da890
 // FUNCTION: SHH 0x1031f540 ?Reset@?$TArray@PAUTScriptDef@@@@QAEXXZ // FUNCTION: SHH360 0x823df9a8
 // FUNCTION: SHH 0x1031f680 ?Sort@?$TArray@PAUTScriptDef@@@@QAEXHHP6AHPBQAUTScriptDef@@0@Z@Z // FUNCTION: SHH360 0x823da9c0
-// FUNCTION: SHH 0x1031f790 ?SetDivisor@?$THash@PAUTScriptDef@@@@QAEXI@Z // STUB: SHH360 0x823daa70
+// FUNCTION: SHH 0x1031f790 ?SetDivisor@?$THash@PAUTScriptDef@@@@QAEXI@Z // FUNCTION: SHH360 0x823daa70
 // FUNCTION: SHH 0x1031fab0 ?SetLength@?$TArray@UTGMMeshSpec@@@@QAEXHABUTGMMeshSpec@@@Z // FUNCTION: SHH360 0x823e76c8
 // FUNCTION: SHH 0x1031fbf0 ?At@?$TArray@UTGMMeshSpec@@@@QAEAAUTGMMeshSpec@@H@Z // FUNCTION: SHH360 0x823dac00
 // FUNCTION: SHH 0x1031fdd0 ?Expand@?$TArray@UTGMMeshSpec@@@@AAEXH@Z // FUNCTION: SHH360 0x823e5938

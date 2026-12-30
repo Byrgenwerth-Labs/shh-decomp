@@ -60,7 +60,7 @@ public:
 	float GetBrightness();
 	void SetRefractionScale(const float scale);
 	float GetRefractionScale();
-	void SetParticleCount(const unsigned int num) { GetStream(IMMSTREAM_CONTROL).SetElementCount(num); } // rndparticlegeom.h:98
+	void SetParticleCount(const unsigned int num) { GetStream(IMMSTREAM_CONTROL).SetElementCount(num); } // rndparticlegeom.h:98 // FUNCTION: SHH360 0x826a5538
 	unsigned int GetParticleCount();
 	void SetSpinOffset(const TVector& offset);
 	TVector& GetSpinOffset();

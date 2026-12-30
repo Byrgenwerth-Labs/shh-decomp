@@ -17,7 +17,7 @@
 #include "IPickup.h"
 #include "ICharacter.h"
 #include "../../../Slayer/Standard/StdTime.h"
-
+// flags-x360: /D RND_EXTERNAL
 static inline TEInterface* IEngine() { return IStandard->base.pIF; }
 INSTANCE_IMPLEMENT(IAnimatedMesh, IMesh) // FUNCTION: SHH 0x1034b550 // FUNCTION: SHH 0x1034b560 // FUNCTION: SHH 0x1034b570 // FUNCTION: SHH 0x1034b580 // FUNCTION: SHH 0x1034b590 // FUNCTION: SHH360 0x8240b4d0 // FUNCTION: SHH360 0x8240b4e0 // FUNCTION: SHH360 0x8240b4f0 // FUNCTION: SHH360 0x8240b4f8 // FUNCTION: SHH360 0x8240b508
 

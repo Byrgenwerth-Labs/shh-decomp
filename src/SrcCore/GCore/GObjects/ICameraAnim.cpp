@@ -646,7 +646,7 @@ bool IAnimCamManager::IsObscured(int cam, int camAnimNdx, ICharacter* pCharacter
 
 
 
-float IAnimCamManager::GetTotalObscuredTime(int cam, int camAnimNdx, ICharacter* pCharacter, float rayLength) // FUNCTION: SHH 0x1048b380 // STUB: SHH360 0x824d6878
+float IAnimCamManager::GetTotalObscuredTime(int cam, int camAnimNdx, ICharacter* pCharacter, float rayLength) // FUNCTION: SHH 0x1048b380 // FUNCTION: SHH360 0x824d6878
 {
 	if (camAnimNdx > GetNumPaths(cam))
 	{ ASSERTMSG(FALSE, "IAnimCamManager::GetTotalObscuredTime: out of range path.");
@@ -684,7 +684,12 @@ float IAnimCamManager::GetTotalObscuredTime(int cam, int camAnimNdx, ICharacter*
 			{
 				TAnimationAPI::Skel_GetOriginTransformForAnimInModelSpace(pCharacter->pState->GetCurrentSequence()->GetAnim(), t, ExtractedMotion, true);
 			}
+#ifdef _XBOX
+			camMtx = camMtx * ExtractedMotion;
+			TVector NewCharacterPosition = ExtractedMotion * CharacterPosition;
+#else
 			TVector NewCharacterPosition = CharacterPosition;
+#endif
 			TAnimCamTraceCollPt& collPt = TConsoleDebugDisplayAnimatedCamera::GetNextTraceCollPt();
 			collPt.m_CameraPosition = camMtx.rl;
 			collPt.m_CharacterPosition = NewCharacterPosition;

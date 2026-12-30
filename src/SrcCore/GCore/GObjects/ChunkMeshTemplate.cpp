@@ -107,7 +107,7 @@ void ChunkSystem::TChunkMeshTemplate::Cleanup() // FUNCTION: SHH 0x10502ef0 // F
 	}
 }
 
-bool ChunkSystem::TChunkMeshTemplate::Init() // FUNCTION: SHH 0x10503040 // STUB: SHH360 0x825253b0
+bool ChunkSystem::TChunkMeshTemplate::Init() // FUNCTION: SHH 0x10503040 // FUNCTION: SHH360 0x825253b0
 {
 	if (!StrLen(m_meshSpec.m_file.GetFile(REMOVE_EXT)))
 		return false;

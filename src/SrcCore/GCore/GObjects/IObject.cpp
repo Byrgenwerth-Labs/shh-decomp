@@ -1984,7 +1984,7 @@ void IObject::Render_DebugAttachments(const TDebugDrawOptions& options) // FUNCT
 		}
 	}
 }
-void IObject::Render_Debug(const TDebugDrawOptions& options) // FUNCTION: SHH 0x1033fa30 // STUB: SHH360 0x82407fb0
+void IObject::Render_Debug(const TDebugDrawOptions& options) // FUNCTION: SHH 0x1033fa30 // FUNCTION: SHH360 0x82407fb0
 {
 
 	if (options.drawBoundingSpheres && Mesh() && Mesh()->m_pModel.IsPtrValid())
@@ -2959,20 +2959,20 @@ void IObject::Event_CineEnd() // FUNCTION: SHH 0x10342b80 // FUNCTION: SHH360 0x
 
 
 
-bool IObject::Phys_GetAABB(TBoundBox& bound) // FUNCTION: SHH 0x10342bb0 // STUB: SHH360 0x82405908
+bool IObject::Phys_GetAABB(TBoundBox& bound) // FUNCTION: SHH 0x10342bb0 // FUNCTION: SHH360 0x82405908
 {
 
 	TGMMesh* pMesh = Mesh();
 	if (pMesh && pMesh->m_pModel.IsResourceValid())
 	{
+#ifdef _XBOX
+		bound = *pMesh->m_pModel->GetBoundingBox();
+#else
 		pMesh->m_pModel->GetBoundBox(bound);
-
-
+#endif
 		TVector corners[8];
 		bound.GenerateCornerVectors(corners);
 		bound.Reset();
-
-
 
 		for (int i = 0; i < 8; i++)
 		{

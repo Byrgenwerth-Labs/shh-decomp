@@ -373,7 +373,7 @@ void TWeaponComponentHighlight::TickFade(float elapsed) // FUNCTION: SHH 0x1045f
 // FUNCTION: SHH 0x10460450 ?GetTypeName@TWeaponComponentHighlight@@UAEPBDXZ // Needs the corresponding declaration, inline body or caller. // FUNCTION: SHH360 0x824b8898
 // FUNCTION: SHH 0x104604b0 ?Clamp@TRGBA@@QAEXXZ // FUNCTION: SHH360 0x824b84c0
 // FUNCTION: SHH 0x10460630 ??XTRGBA@@QAEAAU0@M@Z // FUNCTION: SHH360 0x824b8558
-// FUNCTION: SHH 0x104606e0 ?VisualHint_Tint@TRndRenderable@@QAEXMABUTRGBA@@0_N@Z // STUB: SHH360 0x824b8c18
+// FUNCTION: SHH 0x104606e0 ?VisualHint_Tint@TRndRenderable@@QAEXMABUTRGBA@@0_N@Z // FUNCTION: SHH360 0x824b8c18
 
 // FUNCTION: SHH360 0x824b86a0 ?IsOn@TOnOffCycle@@QAA_NXZ
 // FUNCTION: SHH360 0x824b86b0 ?IsOff@TOnOffCycle@@QAA_NXZ

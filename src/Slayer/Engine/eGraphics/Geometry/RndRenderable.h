@@ -140,7 +140,7 @@ public: TRndRenderableType GetRenderableType() const { return m_type; }
 	bool IsCharacter() const;
 	void DisablePixelLightReceiving();
 	void DisableProjectorLightReceiving();
-	RND_FORCEINLINE void EnableMotionBlur() { AddStateFlag(0x2000000, RndThreadIndex()); }
+	RND_FORCEINLINE void EnableMotionBlur() { AddStateFlag(0x2000000, RndThreadIndex()); } // FUNCTION: SHH360 0x8252f868
 	void DisableMotionBlur() { RemoveStateFlag(0x2000000, RndThreadIndex()); }
 	bool IsMotionBlurred() const;
 	virtual void SetAsCharacter();
@@ -295,7 +295,7 @@ public:
 	const TRndSMData& GetSceneManagementFlags() const { return m_smFlags; }
 	RND_FORCEINLINE void GetBoundSphere(TBoundSphere& bound) const { bound = m_boundSphere[RndThreadIndex()]; }
 	const TBoundSphere* GetBoundSphere() const { return &m_boundSphere[RndThreadIndex()]; }
-	void GetBoundBox(TBoundBox& bound) const { bound = m_boundBox[RndThreadIndex()]; }
+	RND_FORCEINLINE void GetBoundBox(TBoundBox& bound) const { bound = m_boundBox[RndThreadIndex()]; }
 	RND_FORCEINLINE void SetBoundSphere(const TBoundSphere& bound) { const unsigned int threadIdx = RndThreadIndex(); m_boundSphere[threadIdx] = bound; m_stateFlags[threadIdx] += 0x400000; AddStateFlag(0x80, RndThreadIndex()); } // FUNCTION: SHH 0x10bf9780 // FUNCTION: SHH360 0x82827668
 	RND_FORCEINLINE void SetBoundBox(const TBoundBox& bound) { const unsigned int threadIdx = RndThreadIndex(); m_boundBox[threadIdx] = bound; m_stateFlags[threadIdx] += 0x400000; AddStateFlag(0x80, RndThreadIndex()); } // FUNCTION: SHH360 0x82853858
 };
@@ -503,8 +503,18 @@ inline void TRndRenderable::MarkForDeletion() {} // FUNCTION: SHH 0x10fe90f0 // 
 inline void TRndStaticRenderable::CalculateLODAndBlendScale(const TMatrix4& camMtx, float verticalScale) {} // FUNCTION: SHH 0x10fe9100 // FUNCTION: SHH360 0x82828730
 inline const TRndSMData* TRndStaticRenderable::GetLightReceiverExclusionFlags() { return 0; } // FUNCTION: SHH 0x10fe9160 // FUNCTION: SHH360 0x82828750
 inline const TRndSMData* TRndStaticRenderable::GetShadowCasterExclusionFlags() { return 0; } // FUNCTION: SHH 0x10fe9170 // FUNCTION: SHH360 0x82828758
-inline void TRndRenderable::VisualHint_SetDisableBlendShapeFade(bool disable) { if (disable) AddStateFlag(0x40, RndThreadIndex()); else RemoveStateFlag(0x40, RndThreadIndex()); } // X360 rndrenderable.h:514
-inline void TRndRenderable::SetOpacityStateFlag(const float opacity, const unsigned int threadIndex)
+#ifdef _XBOX
+RND_FORCEINLINE void TRndRenderable::SetDisableBlendShapeFade() { AddStateFlag(0x40, RndThreadIndex()); } // FUNCTION: SHH360 0x8240b3d8
+RND_FORCEINLINE void TRndRenderable::ClearDisableBlendShapeFade() { RemoveStateFlag(0x40, RndThreadIndex()); } // FUNCTION: SHH360 0x8240b420
+inline void TRndRenderable::VisualHint_SetDisableBlendShapeFade(bool disable)
+{
+	if (disable) SetDisableBlendShapeFade();
+	else ClearDisableBlendShapeFade();
+}
+#else
+inline void TRndRenderable::VisualHint_SetDisableBlendShapeFade(bool disable) { if (disable) AddStateFlag(0x40, RndThreadIndex()); else RemoveStateFlag(0x40, RndThreadIndex()); }
+#endif
+RND_FORCEINLINE void TRndRenderable::SetOpacityStateFlag(const float opacity, const unsigned int threadIndex)
 {
 	unsigned int transparentFlag = (opacity < 1.0) ? 1 : 0;
 	unsigned int invisibleFlag = (opacity < 0.01f) ? 2 : 0;
@@ -803,39 +813,29 @@ struct TRndBoneData
 
 
 
+#ifdef _XBOX
+RND_FORCEINLINE void TRndRenderable::SetCalcRadianceAndLightingFlag() { AddStateFlag(0x10, RndThreadIndex()); } // FUNCTION: SHH360 0x82334c98
+RND_FORCEINLINE void TRndRenderable::SetMovingFlag() // FUNCTION: SHH360 0x82334ce0
+{
+	AddStateFlag(0x8, RndThreadIndex());
+	SetCalcRadianceAndLightingFlag();
+}
+#endif
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-inline void TRndDynamicRenderable::SetWorldTransform(const TMatrix4& worldTransform, const TVector& vRenderBoundOffset) // FUNCTION: SHH 0x1023bda0 // STUB: SHH360 0x82335398
+inline void TRndDynamicRenderable::SetWorldTransform(const TMatrix4& worldTransform, const TVector& vRenderBoundOffset) // FUNCTION: SHH 0x1023bda0 // STUB: SHH360 0x82335398 // Bound sphere transform differs in the order of the multiply-adds.
 {
 	const unsigned int threadIndex = RndThreadIndex();
 	TMatrix4& worldMtx = m_worldTransform[threadIndex];
 
 	if ((worldTransform.rl - worldMtx.rl).LengthSquared() > 0.001f)
 	{
+#ifdef _XBOX
+		SetMovingFlag();
+#else
 		AddStateFlag(0x8, threadIndex);
 		AddStateFlag(0x10, threadIndex);
+#endif
 	}
-
-
-
-
 	TVector modelScale;
 	worldTransform.Get_Matrix3()->RetrieveScale(&modelScale);
 	m_boundSphere[threadIndex].m_center = worldTransform * (m_templateBoundSphere.GetCenter() + vRenderBoundOffset);

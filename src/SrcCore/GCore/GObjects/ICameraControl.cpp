@@ -744,7 +744,7 @@ const char* ICameraControlManager::Debug_ObjectCameraUpdate_GetFocusMeshName() /
 
 
 
-bool ICameraControlManager::Debug_ObjectCameraUpdate_UpdateFocus() // FUNCTION: SHH 0x10490da0 // STUB: SHH360 0x824dadf0 // The focus offset uses a different component load order.
+bool ICameraControlManager::Debug_ObjectCameraUpdate_UpdateFocus() // FUNCTION: SHH 0x10490da0 // FUNCTION: SHH360 0x824dadf0
 {
 	if (!m_Debug_ObjectCameraFocusId)
 		return false;
@@ -762,7 +762,11 @@ bool ICameraControlManager::Debug_ObjectCameraUpdate_UpdateFocus() // FUNCTION: 
 
 	TRndModel* pModel = pMesh->m_pModel.GetPtr();
 
+#ifdef _XBOX
+	m_Debug_Focus = pObject->Mtx_GetWorld() * pModel->GetTemplateBoundSphere().GetCenter();
+#else
 	m_Debug_Focus = pObject->Mtx_GetWorld() * TVector(pModel->GetTemplateBoundSphere().m_center);
+#endif
 	m_Debug_Zoom = pModel->GetTemplateBoundSphere().GetRadius();
 
 	m_Debug_Pitch = 0.0f;
@@ -770,10 +774,6 @@ bool ICameraControlManager::Debug_ObjectCameraUpdate_UpdateFocus() // FUNCTION: 
 
 	return true;
 }
-
-
-
-
 
 
 

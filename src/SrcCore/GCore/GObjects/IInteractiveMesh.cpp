@@ -4518,7 +4518,12 @@ void TInteractiveRequirements::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTI
 	f.XML_ElementList("SuccessItem", m_dSucessItem, INT_MAX);
 	f.XML_ElementList("FailedItem", m_dFailedItem, INT_MAX);
 }
-TInteractiveTriggerList::TInteractiveTriggerList() : m_pObject(0), m_bUntrigger(false), m_bOnce(true), m_percentage(0.0f), m_bTriggered(false) // FUNCTION: SHH 0x1039b310 // STUB: SHH360 0x8242c570
+TInteractiveTriggerList::TInteractiveTriggerList() // FUNCTION: SHH 0x1039b310 // FUNCTION: SHH360 0x8242c570
+	:
+#ifndef _XBOX
+	m_pObject(0),
+#endif
+	m_bUntrigger(false), m_bOnce(true), m_percentage(0.0f), m_bTriggered(false)
 {
 	m_idsStateName = TIDStringLiteral("Any");
 	m_idsAttachmentName = TIDStringLiteral("Any");
@@ -4531,13 +4536,9 @@ void TInteractiveTriggerList::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION
 	pScriptDef->Prop_AddFlt("Percent Complete", m_percentage, 0, 0.0f, 100.0f);
 #ifndef _XBOX
 	if (!m_dStateNames.Length())
-	{
 		m_dStateNames.Add(TIDStringLiteral("Any"));
-	}
 	if (!m_dAttachmentNames.Length())
-	{
 		m_dAttachmentNames.Add(TIDStringLiteral("Any"));
-	}
 #endif
 #ifdef _XBOX
 	pScriptDef->Prop_AddIDStr("Mesh State", m_idsStateName, 0)->SetHelpText("Set what Mesh State this should be in to trigger this.");
@@ -4547,7 +4548,6 @@ void TInteractiveTriggerList::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION
 	pScriptDef->Prop_AddDataDrpIDStr("Attachment", m_idsAttachmentName, 0, m_dAttachmentNames)->SetHelpText("Set what Attachment this should be in to trigger this.");
 #endif
 }
-
 
 void TInteractiveRequirements::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x1039a6f0 // STUB: SHH360 0x8245ed20 // The item list records an earlier source line on Xbox.
 {
@@ -9762,7 +9762,7 @@ void IInteractiveMesh::StopChangeStateChunks() // FUNCTION: SHH 0x103bb9c0 // FU
 	}
 }
 #include "IWoundManager.h"
-void IInteractiveMesh::SetupChunk(TInteractivePlayState& ChunkState) // FUNCTION: SHH 0x103bba50 // STUB: SHH360 0x824752e8
+void IInteractiveMesh::SetupChunk(TInteractivePlayState& ChunkState) // FUNCTION: SHH 0x103bba50 // FUNCTION: SHH360 0x824752e8
 {
 	TInteractiveChunk* pChunkTemplate = ChunkState.m_pChunkTemplate;
 	for (unsigned int i = 0, numi = pChunkTemplate->m_chunkDef.m_template.GetNumMeshes(); i < numi; ++i)
@@ -9784,7 +9784,6 @@ void IInteractiveMesh::SetupChunk(TInteractivePlayState& ChunkState) // FUNCTION
 		{
 			i = numi;
 		}
-
 		TMatrix4 mat;
 		GetMount(pChunkTemplate->m_idsMountName, mat);
 		mat.rl.Zero();
@@ -9797,6 +9796,11 @@ void IInteractiveMesh::SetupChunk(TInteractivePlayState& ChunkState) // FUNCTION
 			randVel.z = 1.0f - TGO::Rand(2.0f);
 			randVel.y = TGO::Rand(pChunkTemplate->m_randomVelocityVerticalBias);
 			randVel.Normalize();
+#ifdef _XBOX
+			randVel *= pChunkTemplate->m_randomVelocityHorizontal +
+				(pChunkTemplate->m_randomVelocityHorizontalDeviation - TGO::Rand(pChunkTemplate->m_randomVelocityHorizontalDeviation) * 2.0f);
+			LinearVelocity += randVel;
+#else
 			float speed = pChunkTemplate->m_randomVelocityHorizontal + (pChunkTemplate->m_randomVelocityHorizontalDeviation - TGO::Rand(pChunkTemplate->m_randomVelocityHorizontalDeviation) * 2.0f);
 			randVel.x *= speed;
 			randVel.y *= speed;
@@ -9804,8 +9808,8 @@ void IInteractiveMesh::SetupChunk(TInteractivePlayState& ChunkState) // FUNCTION
 			LinearVelocity.x += randVel.x;
 			LinearVelocity.y += randVel.y;
 			LinearVelocity.z += randVel.z;
+#endif
 		}
-
 		ChunkSystem::TSpawningChunk chunk = ChunkSystem::IChunkSystemManager::Instance()->ChunkSpawnBegin();
 		ChunkSystem::TChunk* pChunk = chunk.Inst();
 		pChunkTemplate->m_chunkDef.m_template.SetupChunk(pChunk, meshIndex, 0);
@@ -9824,14 +9828,12 @@ void IInteractiveMesh::CheckMeshStateChunks() // FUNCTION: SHH 0x103bc1c0 // FUN
 {
 	if (!m_pState->m_bContinueStateChunksDuringInteraction && m_imsState != IMS_STATE_ACTIVE)
 		return;
-
 	for (unsigned int i = 0, numi = m_dMeshStateChunkState.Length(); i < numi; ++i)
 	{
 		TInteractivePlayState& playState = m_dMeshStateChunkState.At(i);
 		int index = playState.m_index;
 		if (index < 0)
 			continue;
-
 		if (!playState.m_pChunk)
 		{
 			SetupChunk(playState);
@@ -9844,8 +9846,6 @@ void IInteractiveMesh::CheckMeshStateChunks() // FUNCTION: SHH 0x103bc1c0 // FUN
 		}
 	}
 }
-
-
 void IInteractiveMesh::StopAttachmentChunks() // FUNCTION: SHH 0x103bc2d0 // FUNCTION: SHH360 0x82432748
 {
 	for (unsigned int i = 0, numChunks = m_dAttachmentChunkState.Length(); i < numChunks; ++i)

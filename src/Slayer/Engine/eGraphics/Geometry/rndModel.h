@@ -68,7 +68,7 @@ struct TRndPSDData
 	// The PC pose data holds one driver-angle buffer.
 	float* m_pDriverBoneAngles[RND_THREAD_BUFFER_COUNT];
 
-	void SetPSDDriverBoneAngle(unsigned int idx, const float angle) { m_pDriverBoneAngles[0][idx] = angle; }
+	RND_FORCEINLINE void SetPSDDriverBoneAngle(unsigned int idx, const float angle) { m_pDriverBoneAngles[RndThreadIndex()][idx] = angle; } // FUNCTION: SHH360 0x8223dc80
 };
 
 struct TRndCapsule
@@ -184,7 +184,9 @@ public:
 	void EnableHiResSunLighting() { m_flags |= 8; }
 	void DisableHiResSunLighting() { m_flags &= ~8; }
 	void GetLocalBoundSphere(unsigned short meshIdx, TBoundSphere& sphere) const;
-	void GetLocalBoundBox(unsigned short meshIdx, TBoundBox& box) const; const TBoundSphere* GetBoundingSphere() { return &m_boundSphere[0]; } const TBoundBox* GetBoundingBox() { return &m_boundBox[0]; }
+	void GetLocalBoundBox(unsigned short meshIdx, TBoundBox& box) const;
+	RND_FORCEINLINE const TBoundSphere* GetBoundingSphere() { return &m_boundSphere[RndThreadIndex()]; } // FUNCTION: SHH360 0x824b9b70
+	RND_FORCEINLINE const TBoundBox* GetBoundingBox() { return &m_boundBox[RndThreadIndex()]; } // FUNCTION: SHH360 0x823fe318
 	void GetCurrentBoundSphere(unsigned short meshIdx, TBoundSphere& sphere) const; void GetCurrentBoundBox(unsigned short meshIdx, TBoundBox& box) const;
 	RND_FORCEINLINE bool ArePSDsEnabled() { return (m_stateFlags & 0x100000) == 0; } void ClearPSDs(); // FUNCTION: SHH360 0x8286f840 ?ArePSDsEnabled@TRndModel@@QAA_NXZ
 	void ProcessPSDs();
@@ -197,8 +199,6 @@ public:
 
 unsigned int CalcLODBit(float inputScale, float& blendScale);
 float CalcLODScale(TRndStaticRenderable* pRenderable, const TMatrix4& camMtx, float yProj);
-
-
 
 
 

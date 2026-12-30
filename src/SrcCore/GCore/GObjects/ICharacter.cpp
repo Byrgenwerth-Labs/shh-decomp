@@ -2946,7 +2946,7 @@ bool ICharacter::Init() // FUNCTION: SHH 0x1051dd70 // FUNCTION: SHH360 0x825618
 		m_pMesh->m_pModel->SetAsCharacter();
 		m_pMesh->m_pModel->AddToRenderList(TRndScene::GetDefaultWorldListID(), 0);
 #ifdef _XBOX
-		m_pMesh->m_pModel->AddStateFlag(0x2000000, RndThreadIndex());
+		m_pMesh->m_pModel->EnableMotionBlur();
 #else
 		m_pMesh->m_pModel->AddStateFlag(0x2000000, 0);
 #endif

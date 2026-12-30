@@ -232,12 +232,12 @@ public:
 };
 
 inline const TIDString& TRndMesh::GetNameID() const { return m_name; } // FUNCTION: SHH360 0x828668b8 ?GetNameID@TRndMesh@@QBAABUTIDString@@XZ
-inline unsigned int TRndMesh::GetFlags(unsigned int flags) const { return m_flags & flags; }
+inline unsigned int TRndMesh::GetFlags(unsigned int flags) const { return m_flags & flags; } // FUNCTION: SHH360 0x828668c0
 
 inline const TRndMeshStatic* TRndMesh::GetTemplate() const { return m_pTemplate; }
 inline const char* TRndMesh::GetName() const { return m_pName; }
 inline unsigned short TRndMesh::GetNumGeometries() const { return m_numGeometries; }
-inline TRndGeometry* TRndMesh::GetGeometryList() const { return m_pGeometries; }
+inline TRndGeometry* TRndMesh::GetGeometryList() const { return m_pGeometries; } // FUNCTION: SHH360 0x828668d0
 inline TResource<TRndMaterial>* TRndMesh::GetMaterialList() const { return m_pMaterials; } // FUNCTION: SHH360 0x828668d8 ?GetMaterialList@TRndMesh@@QBAPAU?$TResource@UTRndMaterial@@@@XZ
 
 inline void TRndMeshStatic::PrepareRender() {} // FUNCTION: SHH 0x1104f5b0 // FUNCTION: SHH360 0x82868db0

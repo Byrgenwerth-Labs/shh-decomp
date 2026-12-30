@@ -226,7 +226,7 @@ bool IFXGroup::GetDebugWatchInfo(TArray<TWatchText>& dList, unsigned int mode, T
 	return true;
 }
 
-void IFXGroup::Render_UpdateAttachmentBoundSphere() // FUNCTION: SHH 0x107b5180 // STUB: SHH360 0x826f85f8
+void IFXGroup::Render_UpdateAttachmentBoundSphere() // FUNCTION: SHH 0x107b5180 // FUNCTION: SHH360 0x826f85f8
 {
 	IObject* pAttachedTo = TGO::GetObject(m_nObjectID, false);
 	if (!pAttachedTo)

@@ -25,7 +25,7 @@ RND_FORCEINLINE TRndMeshStatic* TRndModel::GetMesh(unsigned short meshIdx) const
 
 
 
-RND_FORCEINLINE void TRndModel::SetVisible(bool bActive)
+RND_FORCEINLINE void TRndModel::SetVisible(bool bActive) // FUNCTION: SHH360 0x8237eb50
 {
 	if (bActive) ClearGhostingStateFlag();
 	else SetGhostingStateFlag();
@@ -41,12 +41,12 @@ RND_FORCEINLINE void TRndModel::GetLocalBoundBox(unsigned short meshIdx, TBoundB
 	GetMesh(meshIdx)->GetTemplate()->GetBoundBox(box);
 }
 
-inline void TRndModel::GetCurrentBoundBox(unsigned short meshIdx, TBoundBox& box) const
+RND_FORCEINLINE void TRndModel::GetCurrentBoundBox(unsigned short meshIdx, TBoundBox& box) const
 {
 	GetMesh(meshIdx)->GetBoundBox(box);
 }
 
-inline void TRndModel::GetCurrentBoundSphere(unsigned short meshIdx, TBoundSphere& sphere) const
+RND_FORCEINLINE void TRndModel::GetCurrentBoundSphere(unsigned short meshIdx, TBoundSphere& sphere) const
 {
 	GetMesh(meshIdx)->GetBoundSphere(sphere);
 }
@@ -62,7 +62,7 @@ struct TRndMeshEntry
 
 
 
-inline void TRndModel::GetMeshEntries(TArray<TRndMeshEntry>& dList) const
+RND_FORCEINLINE void TRndModel::GetMeshEntries(TArray<TRndMeshEntry>& dList) const
 {
 
 

@@ -12,7 +12,7 @@
 #include "../../../Slayer/Engine/eGraphics/Scene/RndScene.h"
 #include "GO.h"
 // include: c:\slayer\pc\slayer\stdglobal
-
+// flags-x360: /D RND_EXTERNAL
 
 void TShellCasing::Init(int ndxInCasingsArray, TResource<TRndModel>& pModelTemplate, const TMatrix4& startMtx, const TVector& startLinVel, const TVector& startAngVel, float cylRadius, float cylHeight, float stopTime, float deathTime, float mass, float friction, float angularDamping, float linearDamping, const TString& sfxName, float minVelForSfx, float restitution) // FUNCTION: SHH 0x1023af60 // FUNCTION: SHH360 0x823358a0
 {

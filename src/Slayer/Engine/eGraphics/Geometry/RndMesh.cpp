@@ -28,7 +28,11 @@ TRndMeshStatic::~TRndMeshStatic() // FUNCTION: SHH 0x11049630 // FUNCTION: SHH36
 
 bool TRndMeshStatic::IsCurrentlyVisibleToCamera() const // FUNCTION: SHH 0x110496c0 // FUNCTION: SHH360 0x828668e0
 {
+#ifdef _XBOX
+	if (GetFlags(MESH_SEPARATE_VISIBILITY))
+#else
 	if (m_flags & MESH_SEPARATE_VISIBILITY)
+#endif
 	{
 		TRndSMData mask(0);
 		mask.SetBit(PC_CURRENT_CAMERA);
@@ -36,10 +40,6 @@ bool TRndMeshStatic::IsCurrentlyVisibleToCamera() const // FUNCTION: SHH 0x11049
 	}
 	return m_pParent->IsCurrentlyVisibleToCamera();
 }
-
-
-
-
 
 
 bool TRndMesh::IsMeshValidForCamera(TRndCameraBase* pCamera) const // FUNCTION: SHH 0x11049780 // FUNCTION: SHH360 0x82866910
@@ -800,7 +800,11 @@ RND_FORCEINLINE void TRndMesh::_CreateFromTemplate(const TRndMeshStatic* pTempla
 		m_pClothMesh = 0;
 
 	m_pGeometries = new TRndGeometry[m_numGeometries];
+#ifdef _XBOX
+	TRndGeometry* pSrcGeom = pTemplate->GetGeometryList();
+#else
 	TRndGeometry* pSrcGeom = pTemplate->m_pGeometries;
+#endif
 	for (unsigned short i = 0; i < m_numGeometries; ++i)
 	{
 		m_pGeometries[i] = pSrcGeom[i];
@@ -815,10 +819,6 @@ RND_FORCEINLINE void TRndMesh::_CreateFromTemplate(const TRndMeshStatic* pTempla
 	m_flags |= RND_MESH_FLAG_IS_INSTANCE;
 	m_pTemplate = pTemplate;
 }
-
-
-
-
 
 
 

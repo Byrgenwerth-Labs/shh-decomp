@@ -1,14 +1,14 @@
+// cwd-x360: SrcCore\GCore
+// include-x360: ..\..
+#ifdef _XBOX
+#include <Slayer\standard\StdHash.h>
+#endif
 #include "CharScriptProfiler.h"
 #include "StdDynArray.hpp"
 #include "StdTimer.h"
 #include "StdAssert.h"
 
 enum { INVALID_HASHID = -1 };
-
-
-
-
-
 
 
 
@@ -87,7 +87,7 @@ int TCharScriptProfiler::Find(const char* key, bool insertIfNotFound) // FUNCTIO
 // FUNCTION: SHH 0x10593490 ?Insert@?$THash@H@@QAE_NIH@Z // FUNCTION: SHH360 0x82584b80
 // FUNCTION: SHH 0x10593520 ?Find@?$THash@H@@QAE_NAAHI@Z // FUNCTION: SHH360 0x82584fe8
 // FUNCTION: SHH 0x10593680 ??Eiterator@?$THash@H@@QAE?AU01@H@Z // FUNCTION: SHH360 0x82584c30
-// FUNCTION: SHH 0x105937c0 ?SetDivisor@?$THash@H@@QAEXI@Z // STUB: SHH360 0x82584920
+// FUNCTION: SHH 0x105937c0 ?SetDivisor@?$THash@H@@QAEXI@Z // FUNCTION: SHH360 0x82584920
 // FUNCTION: SHH 0x105939a0 ?FindItem@?$THash@H@@QBE?AUiterator@1@I@Z // FUNCTION: SHH360 0x82584e88
 // FUNCTION: SHH 0x10593a60 ?AllocNode@?$THash@H@@IAEPAUTHashNode@1@XZ // FUNCTION: SHH360 0x82584a48
 template THash<int>::THash(unsigned int);

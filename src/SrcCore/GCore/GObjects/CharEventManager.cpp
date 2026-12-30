@@ -1,6 +1,7 @@
 // cwd-x360: SrcCore\GCore
 // include-x360: ..\..
 #ifdef _XBOX
+#include <Slayer\standard\StdHash.h>
 #include <Slayer\standard\StdHashString.h>
 #else
 #include "Slayer/standard/StdHashString.h"
@@ -41,7 +42,6 @@ void TCharEventTree::PreCache() // FUNCTION: SHH 0x107151e0 // FUNCTION: SHH360 
 	for (int i = 0; i < m_events.Length(); ++i)
 		m_events[i]->PreCache();
 }
-
 
 
 void TCharEventTree::Init(TCharEventManager* pParent) // FUNCTION: SHH 0x10715240 // FUNCTION: SHH360 0x82694740
@@ -771,7 +771,7 @@ template void TArray<TArray<TCharEventManager::THashTemplate<GSound*>::TPair>*>:
 template void TArray<TArray<TCharEventManager::THashTemplate<GSound*>::TPair>*>::Expand(int);
 // FUNCTION: SHH 0x10720170 ?MoveToNewBuffer@?$TArray@PAU?$TArray@UTPair@?$THashTemplate@PAUGSound@@@TCharEventManager@@@@@@AAEXXZ // FUNCTION: SHH360 0x82696030
 template void TArray<TArray<TCharEventManager::THashTemplate<GSound*>::TPair>*>::MoveToNewBuffer();
-// FUNCTION: SHH 0x10720220 ?SetDivisor@?$THash@PAU?$TArray@UTPair@?$THashTemplate@PAUGSound@@@TCharEventManager@@@@@@QAEXI@Z // STUB: SHH360 0x82691c88
+// FUNCTION: SHH 0x10720220 ?SetDivisor@?$THash@PAU?$TArray@UTPair@?$THashTemplate@PAUGSound@@@TCharEventManager@@@@@@QAEXI@Z // FUNCTION: SHH360 0x82691c88
 template void THash<TArray<TCharEventManager::THashTemplate<GSound*>::TPair>*>::SetDivisor(unsigned int);
 // FUNCTION: SHH 0x10720540 ?FreeNode@?$THash@PAU?$TArray@UTPair@?$THashTemplate@PAUGSound@@@TCharEventManager@@@@@@IAEXPAUTHashNode@1@@Z // FUNCTION: SHH360 0x82691df8
 template void THash<TArray<TCharEventManager::THashTemplate<GSound*>::TPair>*>::FreeNode(THash<TArray<TCharEventManager::THashTemplate<GSound*>::TPair>*>::THashNode*);
