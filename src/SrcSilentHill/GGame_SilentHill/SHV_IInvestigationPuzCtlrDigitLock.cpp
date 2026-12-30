@@ -72,7 +72,6 @@ bool IInvestigationPuzzle_DigitLock::TestForSolution() // FUNCTION: SHH 0x10e812
 		ASSERTMSG(m_dDigitPuzzles[0], TString("Digit lock puzzle has no master puzzle controllers."));
 		m_dDigitPuzzles[0]->RequestSolutionTest();
 	}
-
 	return m_bIsMasterPuzzleFocusPointSolved;
 }
 
@@ -83,10 +82,6 @@ void IInvestigationPuzzle_DigitLock::PuzzleStateMachineMessage(TPuzzleStateMachi
 	if (pDigitMessage)
 	{
 		m_dSolutionTrackers[pDigitMessage->m_id] = pDigitMessage->m_bSolved;
-
-
-
-
 		if (pDigitMessage->m_bSolved || m_bSolved)
 		{
 			m_bSolved = true;
@@ -117,21 +112,18 @@ bool IInvestigationPuzzle_DigitLock::IsCursorInBounds(IInvestigationFocusPoint* 
 {
 	int i = 0; // the original counts and discards; the test itself is not written
 	i++;
-
 	return false;
 }
 
-bool IInvestigationPuzzle_DigitLock::Init() // FUNCTION: SHH 0x10e81600 // STUB: SHH360 0x82b66750
+bool IInvestigationPuzzle_DigitLock::Init() // FUNCTION: SHH 0x10e81600 // FUNCTION: SHH360 0x82b66750
 {
 	if (!IInvestigationPuzzleController::Init())
-	{
 		return false;
-	}
-
 	if (!m_bIsMasterPuzzle)
 	{
 		m_bDisableOnSuccess = false;
 	}
+#ifdef _XBOX
 	else
 	{
 		for (int i = m_dDigitPuzzles.Length() - 1; i >= 0; --i)
@@ -139,6 +131,15 @@ bool IInvestigationPuzzle_DigitLock::Init() // FUNCTION: SHH 0x10e81600 // STUB:
 			ASSERTMSG(!m_dDigitPuzzles[i]->IsMasterPuzzle(), TString("Digit lock puzzle has multiple master puzzles this can lead to unexpected behavior please choose a single master puzzle"));
 			m_dDigitPuzzles.At(i)->AddMasterPuzzle(this);
 		}
+#else
+	else
+	{
+		for (int i = m_dDigitPuzzles.Length() - 1; i >= 0; --i)
+		{
+			ASSERTMSG(!m_dDigitPuzzles[i]->IsMasterPuzzle(), TString("Digit lock puzzle has multiple master puzzles this can lead to unexpected behavior please choose a single master puzzle"));
+			m_dDigitPuzzles.At(i)->AddMasterPuzzle(this);
+		}
+#endif
 	}
 	return true;
 }
@@ -161,7 +162,6 @@ void IInvestigationPuzzle_DigitLock::RequestSolutionTest() // FUNCTION: SHH 0x10
 {
 	if (m_bTestingForSolution)
 		return;
-
 
 
 	if (m_bIsMasterPuzzle)
@@ -242,3 +242,8 @@ template TPuzzleDigitLockStateMachineMessageRequestID* rtti_cast<TPuzzleDigitLoc
 
 // FUNCTION: SHH360 0x83198290 static ??__E__s_IInvestigationPuzzle_DigitLockScriptDef@@YAXXZ
 // FUNCTION: SHH360 0x832e0a48 static ??__F__s_IInvestigationPuzzle_DigitLockScriptDef@@YAXXZ
+
+#ifdef _XBOX
+// FUNCTION: SHH360 0x82b66358 ?Push@?$TArray@_N@@QAAXAB_N@Z
+template void TArray<bool>::Push(bool const&);
+#endif

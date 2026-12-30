@@ -112,8 +112,8 @@ void TCamComCombatSHV::TSHVCamComCombatPath::XML_Serialize(TXMLPropertyFormatter
 	if (f.XML_IsReading())
 		m_dPath.Sort(TSHVCamComCombatPathPoint::ComparePathPoints);
 }
-
-bool TCamComCombatSHV::TSHVCamComCombatPath::CheckPath(TArray<TSHVCamComCombatWaypoint>& dWaypoints) // FUNCTION: SHH 0x10d0d460 // STUB: SHH360 0x82a66c88
+#define ASSERT_PATH_LIMIT(location, limit) ASSERTMSG(MathIsEqual(location,limit,EPSILON), TErrorString("Ivalid Path Specified in CamComCombat path locations must occupy the entire path"))
+bool TCamComCombatSHV::TSHVCamComCombatPath::CheckPath(TArray<TSHVCamComCombatWaypoint>& dWaypoints) // FUNCTION: SHH 0x10d0d460 // FUNCTION: SHH360 0x82a66c88
 {
 	for (int i = m_dPath.Length() - 1; i >= 0; --i)
 	{
@@ -126,11 +126,11 @@ bool TCamComCombatSHV::TSHVCamComCombatPath::CheckPath(TArray<TSHVCamComCombatWa
 
 	TSHVCamComCombatPathPoint& pathPoint = m_dPath[m_dPath.Length() - 1];
 	TSHVCamComCombatWaypoint& waypoint = dWaypoints[pathPoint.m_waypointIndex];
-
-	ASSERTMSG(MathIsEqual(pathPoint.m_locationInRange,m_rangeMax,EPSILON), TErrorString("Ivalid Path Specified in CamComCombat path locations must occupy the entire path"));
-	ASSERTMSG(MathIsEqual(m_dPath[0].m_locationInRange,m_rangeMin,EPSILON), TErrorString("Ivalid Path Specified in CamComCombat path locations must occupy the entire path"));
-	ICharacter* pCharacter = rtti_cast<ICharacter>(TGO::GetPlayer());
-	ASSERT(pCharacter);
+	SHV_XBOX_ONLY(ASSERT_PATH_LIMIT(pathPoint.m_locationInRange,m_rangeMax);)
+	SHV_PC_ONLY(ASSERT_PATH_LIMIT(pathPoint.m_locationInRange,m_rangeMax);) SHV_XBOX_ONLY(ASSERT_PATH_LIMIT(m_dPath[0].m_locationInRange,m_rangeMin);)
+	SHV_PC_ONLY(ASSERT_PATH_LIMIT(m_dPath[0].m_locationInRange,m_rangeMin);)
+	ICharacter* pCharacter = rtti_cast<ICharacter>(TGO::GetPlayer()); SHV_XBOX_ONLY(ASSERT(pCharacter);)
+	SHV_PC_ONLY(ASSERT(pCharacter);)
 	float playerRadiusSquared = pCharacter->GetPrimaryBoundRadius();
 	playerRadiusSquared *= playerRadiusSquared;
 	float xzDistanceSquared = waypoint.m_offset.x * waypoint.m_offset.x + waypoint.m_offset.z * waypoint.m_offset.z;
@@ -141,7 +141,7 @@ bool TCamComCombatSHV::TSHVCamComCombatPath::CheckPath(TArray<TSHVCamComCombatWa
 	m_bPathValid = true;
 	return true;
 }
-
+#undef ASSERT_PATH_LIMIT
 
 
 
@@ -701,7 +701,7 @@ void TCamComCombatSHV::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 
 		}
 	}
 }
-void TCamComCombatSHV::ModifyCameraData(TCamData& modified, TControlInput& input, bool firstTime) // FUNCTION: SHH 0x10d10590 // STUB: SHH360 0x82a6cde8 // The prototype inlines the player matrix transforms before tracing.
+void TCamComCombatSHV::ModifyCameraData(TCamData& modified, TControlInput& input, bool firstTime) // FUNCTION: SHH 0x10d10590 // FUNCTION: SHH360 0x82a6cde8
 {
 
 	ICharacter* pPlayer = rtti_cast<ICharacter>(TGO::GetPlayer());
@@ -722,7 +722,8 @@ void TCamComCombatSHV::ModifyCameraData(TCamData& modified, TControlInput& input
 			m_smoothedPlayerZ = Smooth(m_smoothedPlayerZ, playerMat.rz, m_playerZSmoothingVelocity, m_playerZSmoothing, modified.m_elapsed);
 			m_smoothedPlayerZ.Normalize();
 			playerMat.rz = m_smoothedPlayerZ;
-			playerMat.rx = playerMat.GetRY() % playerMat.GetRZ();
+			SHV_XBOX_ONLY(playerMat.rx = playerMat.ry % playerMat.rz;)
+			SHV_PC_ONLY(playerMat.rx = playerMat.GetRY() % playerMat.GetRZ();)
 			playerMat.rx.Normalize();
 		}
 	}
@@ -731,7 +732,8 @@ void TCamComCombatSHV::ModifyCameraData(TCamData& modified, TControlInput& input
 		m_smoothedPlayerZ = Smooth(m_smoothedPlayerZ, playerMat.rz, m_playerZSmoothingVelocity, m_playerZSmoothing, modified.m_elapsed);
 		m_smoothedPlayerZ.Normalize();
 		playerMat.rz = m_smoothedPlayerZ;
-		playerMat.rx = playerMat.GetRY() % playerMat.GetRZ();
+		SHV_XBOX_ONLY(playerMat.rx = playerMat.ry % playerMat.rz;)
+		SHV_PC_ONLY(playerMat.rx = playerMat.GetRY() % playerMat.GetRZ();)
 		playerMat.rx.Normalize();
 	}
 
@@ -742,8 +744,6 @@ void TCamComCombatSHV::ModifyCameraData(TCamData& modified, TControlInput& input
 		TVector boneOffsetDelta = followBoneMat.rl - m_followBoneOffset;
 		m_followBoneDeltaSmoothed = Smooth(m_followBoneDeltaSmoothed, boneOffsetDelta, m_followBoneDeltaVelocity, m_boneFollowSmoothing, modified.m_elapsed);
 	}
-
-
 
 	UpdateTargetAndPathInfo();
 	TArray<IObject*> dIgnoreArray;
@@ -1093,18 +1093,14 @@ bool TCamComCombatSHV::SetUsePath(const TIDString& pathName) // FUNCTION: SHH 0x
 	m_currentPathIndex = -1;
 	return false;
 }
-void TCamComCombatSHV::SetTarget(ICharacter* pPlayer, ICharacter* pTarget) // FUNCTION: SHH 0x10d13d60 // STUB: SHH360 0x82a6ac58
+void TCamComCombatSHV::SetTarget(ICharacter* pPlayer, ICharacter* pTarget) // FUNCTION: SHH 0x10d13d60 // FUNCTION: SHH360 0x82a6ac58
 {
 	TBitField<96> playerCategory = pPlayer->pState->CurCategoryWithOverrides();
 	TBitField<96> targetCategory = pTarget->pState->CurCategoryWithOverrides();
 	TIDString currentPath = TIDStringLiteral("INVALIDIDSNAMEADDSOMEEXTRACHARS");
 	if (m_currentTargetIndex >= 0)
-	{
 		if (m_dTargets[m_currentTargetIndex].m_name == TIDString(pTarget->pBaseInformation->m_ScriptName))
-		{
 			m_dTargets[m_currentTargetIndex].GetCurrentPath(playerCategory, targetCategory, currentPath);
-		}
-	}
 	if (currentPath == TIDStringLiteral("INVALIDIDSNAMEADDSOMEEXTRACHARS"))
 	{
 		m_currentTargetIndex = -1;
@@ -1115,9 +1111,7 @@ void TCamComCombatSHV::SetTarget(ICharacter* pPlayer, ICharacter* pTarget) // FU
 		if (m_dTargets[i].m_name == TIDString(pTarget->pBaseInformation->m_ScriptName))
 		{
 			if (m_dTargets[i].GetCurrentPath(playerCategory, targetCategory, currentPath))
-			{
 				m_currentTargetIndex = i;
-			}
 			else
 			{
 				currentPath = m_defualtPath;
@@ -1125,6 +1119,12 @@ void TCamComCombatSHV::SetTarget(ICharacter* pPlayer, ICharacter* pTarget) // FU
 			}
 		}
 	}
+#ifdef _XBOX
+	if (!SetUsePath(currentPath))
+		ASSERT(FALSE);
+#else
+
+
 	if (!SetUsePath(currentPath))
 	{
 
@@ -1132,6 +1132,7 @@ void TCamComCombatSHV::SetTarget(ICharacter* pPlayer, ICharacter* pTarget) // FU
 
 		ASSERT(FALSE);
 	}
+#endif
 }
 TVector TCamComCombatSHV::GetPathBasePosition() // FUNCTION: SHH 0x10d14250 // FUNCTION: SHH360 0x82a68588
 {
@@ -1195,10 +1196,6 @@ void TCamComCombatSHV::FindClosestPointOnPathAndSetT(const TVector& position) //
 	m_t = MClamp(m_t, oldT, 1.0f);
 }
 
-
-
-
-
 float TCamComCombatSHV::GetCollisionTraceRadius() // FUNCTION: SHH 0x10d14d00 // FUNCTION: SHH360 0x82a68ed0
 {
 
@@ -1229,7 +1226,6 @@ TVector TCamComCombatSHV::GetCurrentEndPathPointPosition() // FUNCTION: SHH 0x10
 	if (m_currentPathIndex >= 0 && m_dPathSets[m_currentPathIndex].GetNumberOfPathPoints(m_dPaths) > 0)
 	{
 		int index = m_dPathSets[m_currentPathIndex].GetStartPointIndexByTValue(m_t, m_dPaths);
-
 		if (index >= 0)
 			return m_dPathSets[m_currentPathIndex].GetPositionByPathPointIndex(index + 1, m_dWaypoints, m_dPaths);
 
@@ -1260,10 +1256,7 @@ void TCamComCombatSHV::GoToNextPathPosition() // FUNCTION: SHH 0x10d15050 // FUN
 	}
 }
 
-
-
-
-void TCamComCombatSHV::GoToPreviousPathPosition() // FUNCTION: SHH 0x10d152c0 // STUB: SHH360 0x82a69318
+void TCamComCombatSHV::GoToPreviousPathPosition() // FUNCTION: SHH 0x10d152c0 // FUNCTION: SHH360 0x82a69318
 {
 	if (m_currentPathIndex >= 0 && m_dPathSets[m_currentPathIndex].GetNumberOfPathPoints(m_dPaths) > 0)
 	{
@@ -1278,6 +1271,13 @@ void TCamComCombatSHV::GoToPreviousPathPosition() // FUNCTION: SHH 0x10d152c0 //
 		}
 		else
 		{
+#ifdef _XBOX
+			int numberOfPathPoints = m_dPathSets[m_currentPathIndex].GetNumberOfPathPoints(m_dPaths);
+			ASSERT(numberOfPathPoints != 0);
+			if (numberOfPathPoints == 1)
+				m_t = 0.0f;
+#else
+
 			int numberOfPathPoints = m_dPathSets[m_currentPathIndex].GetNumberOfPathPoints(m_dPaths);
 
 
@@ -1285,11 +1285,11 @@ void TCamComCombatSHV::GoToPreviousPathPosition() // FUNCTION: SHH 0x10d152c0 //
 			ASSERT(numberOfPathPoints != 0);
 			if (numberOfPathPoints == 1)
 				m_t = 0.0f;
+#endif
 			m_t = m_dPathSets[m_currentPathIndex].GetLocationInRangeByPathPointIndex(numberOfPathPoints - 2, m_dPaths) / m_dPathSets[m_currentPathIndex].GetPathLength(m_dPaths);
 		}
 	}
 }
-
 TVector TCamComCombatSHV::GetPathPointPositionByIndex(int index) // FUNCTION: SHH 0x10d154d0 // FUNCTION: SHH360 0x82a69468
 {
 	if (m_currentPathIndex >= 0 && m_dPathSets[m_currentPathIndex].GetNumberOfPathPoints(m_dPaths) > 0)

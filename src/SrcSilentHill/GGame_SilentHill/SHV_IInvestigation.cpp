@@ -652,7 +652,6 @@ bool IInvestigation::IsSwipeInitiated() // FUNCTION: SHH 0x10e58270 // FUNCTION:
 		(m_highlightedAction == IInvestigationFocusPoint::TYPE_TAKE ||
 		 m_highlightedAction == IInvestigationFocusPoint::TYPE_MOVE);
 }
-
 void IInvestigation::SendSurpriseTriggers() // FUNCTION: SHH 0x10e582c0 // FUNCTION: SHH360 0x82b494d0
 {
 	for (int i = 0; i < m_dSurpriseTriggerList.Length(); ++i)
@@ -663,7 +662,6 @@ void IInvestigation::SendSurpriseTriggers() // FUNCTION: SHH 0x10e582c0 // FUNCT
 			SendTrigger(m_dSurpriseTriggerList.At(i).GetPtr(), false);
 	}
 }
-
 void IInvestigation::SendExitTriggers() // FUNCTION: SHH 0x10e58370 // FUNCTION: SHH360 0x82b49618
 {
 	for (int i = 0; i < m_dExitTriggerList.Length(); ++i)
@@ -674,32 +672,26 @@ void IInvestigation::SendExitTriggers() // FUNCTION: SHH 0x10e58370 // FUNCTION:
 			SendTrigger(m_dExitTriggerList.At(i).GetPtr(), false);
 	}
 }
-
 void IInvestigation::HideInactiveInvitations() // FUNCTION: SHH 0x10e58420 // FUNCTION: SHH360 0x82b46e60
 {
 }
-
 void IInvestigation::HideAllInvitations() // FUNCTION: SHH 0x10e58430 // FUNCTION: SHH360 0x82b46e68
 {
 }
-
 void IInvestigation::RemoveInvitation() // FUNCTION: SHH 0x10e58500 // FUNCTION: SHH360 0x82b46ed8
 {
 	m_InvitationMgr.Pop();
 }
-
 void IInvestigation::RestoreCamera() // FUNCTION: SHH 0x10e58520 // FUNCTION: SHH360 0x82b46ee0
 {
 	TGO::GetCameraManager()->UnTriggerDefaultCamera("Investigation");
 }
-
 void IInvestigation::StartFirstPersonCamera() // FUNCTION: SHH 0x10e58540 // FUNCTION: SHH360 0x82b46f18
 {
 	// The original looks up the camera before triggering it by name.
 	ICameraControl* pCamera = TGO::GetCameraManager()->FindDefaultCamera("Investigation");
 	TGO::GetCameraManager()->TriggerDefaultCamera("Investigation", false, true);
 }
-
 unsigned int IInvestigation::NumActiveFocusPoints() // FUNCTION: SHH 0x10e58760 // FUNCTION: SHH360 0x82b49760
 {
 	unsigned int nCount = 0;
@@ -711,7 +703,6 @@ unsigned int IInvestigation::NumActiveFocusPoints() // FUNCTION: SHH 0x10e58760 
 	}
 	return nCount;
 }
-
 bool IInvestigation::PerformAction() // FUNCTION: SHH 0x10e58a00 // FUNCTION: SHH360 0x82b47018
 {
 	if (GetActiveFocusPoint() && !GetActiveFocusPoint()->IsPerformingAction())
@@ -721,14 +712,24 @@ bool IInvestigation::PerformAction() // FUNCTION: SHH 0x10e58a00 // FUNCTION: SH
 	}
 	return false;
 }
-
-void IInvestigation::Tick(const TGTickParams& params) // FUNCTION: SHH 0x10e53970 // STUB: SHH360 0x82b4f2f8
+void IInvestigation::Tick(const TGTickParams& params) // FUNCTION: SHH 0x10e53970 // FUNCTION: SHH360 0x82b4f2f8
 {
+#ifdef _XBOX
+	TScopeTimer st_IInvestigation_Tick(__FILE__, __LINE__, "IInvestigation_Tick");
+
+	if (CurrentlyActive() && !InvitingOrOff() && TGO::Cine_IsCutsceneRunning())
+	{
+
+		DisableAllFocusPoints();
+
+		Character_EndTween();
+#else
 	TScopeTimer st_IInvestigation_Tick(__FILE__, __LINE__, "IInvestigation_Tick");
 	if (CurrentlyActive() && !InvitingOrOff() && TGO::Cine_IsCutsceneRunning())
 	{
 		DisableAllFocusPoints();
 		Character_EndTween();
+#endif
 		RemoveInvitation();
 		m_lastHighlightedAction = IInvestigationFocusPoint::TYPE_NONE;
 		StopFlashlight();
@@ -752,7 +753,6 @@ void IInvestigation::Tick(const TGTickParams& params) // FUNCTION: SHH 0x10e5397
 		m_eState = INVESTIGATION_STATE_EXIT;
 	}
 #endif
-
 	if (m_fSelectionLockoutTimer > 0.0f)
 		m_fSelectionLockoutTimer -= params.elapsed;
 	else
@@ -3341,3 +3341,8 @@ IInvestigationFocusPoint* IInvestigation::GetNearestToCameraAim(TArray<IInvestig
 // FUNCTION: SHH360 0x832e09e8 static ??__F?s_m_dActiveInvestigations@IInvestigation@@0U?$TSList@PAUIInvestigation@@@@A@@YAXXZ
 // FUNCTION: SHH360 0x82b47f50 ?Set@?$TBitField@$0GA@@@QAAXIIIIII@Z
 // FUNCTION: SHH360 0x82b49f40 ??0?$TBitField@$0GA@@@QAA@IIIIII@Z
+
+#ifdef _XBOX
+// FUNCTION: SHH360 0x82b47878 ?end@?$TSList@PAUIInvestigation@@@@QBA?AUiterator@1@XZ
+template TSList<IInvestigation*>::iterator TSList<IInvestigation*>::end()const ;
+#endif

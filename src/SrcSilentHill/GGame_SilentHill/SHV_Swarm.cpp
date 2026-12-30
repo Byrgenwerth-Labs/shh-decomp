@@ -6,9 +6,9 @@
 #include "GO.h"
 #include "StdAssert.h"
 #include "SHV_IType.h"
+#include "SHV_Platform.h"
 TArray<TSwarmAttachmentManager::TSwarmBone> TSwarmAttachmentManager::sm_bones;
 bool TSwarmAttachmentManager::sm_bonesSetup = false;
-
 bool TSwarmAttachmentManager::TSwarmBone::IsOccupied() // FUNCTION: SHH 0x10ce9020 // FUNCTION: SHH360 0x82a4ccd8
 {
 	if (GetOccupant() == 0)
@@ -259,7 +259,7 @@ int TSwarmAttachmentManager::GetNextAttachment(bool available, int startingSwarm
 
 
 
-bool TSwarmAttachmentManager::Attach() // FUNCTION: SHH 0x10ce98f0 // STUB: SHH360 0x82a4e2f8
+bool TSwarmAttachmentManager::Attach() // FUNCTION: SHH 0x10ce98f0 // FUNCTION: SHH360 0x82a4e2f8
 {
 	int bone = m_flyingToBone;
 	if (bone < 0 || bone >= sm_bones.Length())
@@ -282,15 +282,15 @@ bool TSwarmAttachmentManager::Attach() // FUNCTION: SHH 0x10ce98f0 // STUB: SHH3
 
 		ICharacter* pMe = rtti_cast<ICharacter>(TGO::GetObject(m_ownerID, false));
 		ASSERT(pMe);
-		if (!pMe)
-			return false;
-
+		SHV_PC_ONLY(if (!pMe) return false;)
 		TCommit_FlyToTarget* pPhys = rtti_cast<TCommit_FlyToTarget>(pMe->m_pPhysicsControl);
+		SHV_XBOX_ONLY(ASSERT(pPhys);)
+#ifndef _XBOX
 
 		ASSERT(pPhys);
 		if (!pPhys)
 			return false;
-
+#endif
 		pPhys->Attach();
 		theBone.SetOccupant(m_ownerID);
 		return true;
@@ -341,33 +341,33 @@ void TSwarmAttachmentManager::ClaimOrUnClaimBone(bool claim, int bone) // FUNCTI
 	else
 		theBone.SetClaimed(0);
 }
-
-
-
-
-
-
-
-bool TSwarmAttachmentManager::StartFlyingToAttachment(int bone, float travelTimeInSecs) // FUNCTION: SHH 0x10ce9dd0 // STUB: SHH360 0x82a4e648
+bool TSwarmAttachmentManager::StartFlyingToAttachment(int bone, float travelTimeInSecs) // FUNCTION: SHH 0x10ce9dd0 // FUNCTION: SHH360 0x82a4e648
 {
+#ifdef _XBOX
 	ASSERTMSG(bone >= 0 && bone < sm_bones.Length(), "invalid bone id in TSwarmAttachmentManager::StartFlyingToAttachment");
 	if (bone < 0 || bone >= sm_bones.Length())
 		return false;
-
 	TSwarmBone& theBone = sm_bones[bone];
 	m_flyingToBone = bone;
-
-
-
-	ASSERT(!theBone.IsOccupied() || (theBone.GetClaimed() != 0 && theBone.GetClaimed() == m_ownerID));
+#else
+	ASSERTMSG(bone >= 0 && bone < sm_bones.Length(), "invalid bone id in TSwarmAttachmentManager::StartFlyingToAttachment");
+	if (bone < 0 || bone >= sm_bones.Length()) return false;
+#endif
+	SHV_XBOX_ONLY(ASSERT(!theBone.IsOccupied() || (theBone.GetClaimed() != 0 && theBone.GetClaimed() == m_ownerID));)
+	SHV_PC_ONLY(TSwarmBone& theBone = sm_bones[bone];)
+	SHV_XBOX_ONLY(theBone.SetClaimed(m_ownerID);)
+	SHV_PC_ONLY(m_flyingToBone = bone;)
+	SHV_XBOX_ONLY(ICharacter* pMe = rtti_cast<ICharacter>(TGO::GetObject(m_ownerID, false));)
+	SHV_XBOX_ONLY(ASSERT(pMe);)
+	SHV_PC_ONLY(ASSERT(!theBone.IsOccupied() || (theBone.GetClaimed() != 0 && theBone.GetClaimed() == m_ownerID));)
+#ifndef _XBOX
 	theBone.SetClaimed(m_ownerID);
-
 
 	ICharacter* pMe = rtti_cast<ICharacter>(TGO::GetObject(m_ownerID, false));
 	ASSERT(pMe);
 	if (!pMe)
 		return false;
-
+#endif
 	pMe->Phys_RemoveController();
 	pMe->m_pPhysicsControl = new TCommit_FlyToTarget(pMe, travelTimeInSecs, theBone.GetBoneName(), TGO::GetPlayer()->GetID());
 	return true;

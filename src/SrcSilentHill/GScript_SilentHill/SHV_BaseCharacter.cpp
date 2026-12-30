@@ -2649,18 +2649,14 @@ int char_script_BaseCharacter::AnimCam_PreferLastPath(int AnimCamID, int nLastPa
 
 
 
-
 void char_script_BaseCharacter::Nav_UpdateFootsteps() // FUNCTION: SHH 0x10accf90 // FUNCTION: SHH360 0x82dd7290
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_BaseCharacter);
-
-
 	if (c.GetCharacterClass(0) == CHARCLASS_Needler)
 		c.SetFootstepState("Needler_Walk");
 
 	else if (!(c.replicatedControls.ctrlSpeed < c.Walk_Stick_Min) || (c.GetCurrentState() && c.GetCurrentState()->GetScore() == 10) || c.IsSqCat(_sqcat_dodge, -1))
 	{
-
 		if (c.GetCharacterClass(0) == CHARCLASS_Order)
 			c.SetFootstepState("Order_Walk");
 		else
@@ -2670,14 +2666,7 @@ void char_script_BaseCharacter::Nav_UpdateFootsteps() // FUNCTION: SHH 0x10accf9
 		c.SetFootstepState("Idle");
 }
 
-
-
-
-
-
-
-
-void char_script_BaseCharacter::Nav_UpdateStickControl() // FUNCTION: SHH 0x10acd0b0 // STUB: SHH360 0x82ddad90
+void char_script_BaseCharacter::Nav_UpdateStickControl() // FUNCTION: SHH 0x10acd0b0 // FUNCTION: SHH360 0x82ddad90
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_BaseCharacter);
 	const bool bBumpAllowNav = c.bBump_DetectionAllowed ? c.bBump_AllowNav : 1;
@@ -2707,10 +2696,22 @@ void char_script_BaseCharacter::Nav_UpdateStickControl() // FUNCTION: SHH 0x10ac
 		rAnimSpeedMin = c.Precision_Anim_Speed_Min;
 		rAnimSpeedMax = c.Precision_Anim_Speed_Max;
 		break;
+#ifdef _XBOX
 	case 4: rAnimSpeedMin = c.Splash_Anim_Speed_Min; rAnimSpeedMax = c.Splash_Anim_Speed_Max; break;
 	case 5: rAnimSpeedMin = c.Wade_Anim_Speed_Min; rAnimSpeedMax = c.Wade_Anim_Speed_Max; break;
 	default:
 		ASSERT(0);
+#else
+	case 4:
+		rAnimSpeedMin = c.Splash_Anim_Speed_Min;
+		rAnimSpeedMax = c.Splash_Anim_Speed_Max;
+		break;
+	case 5:
+		rAnimSpeedMin = c.Wade_Anim_Speed_Min;
+		rAnimSpeedMax = c.Wade_Anim_Speed_Max;
+		break;
+	default: ASSERT(0);
+#endif
 		break;
 	}
 	if (c.GetCurrentState() && c.GetCurrentState()->GetScore() == 2)
@@ -2726,7 +2727,6 @@ void char_script_BaseCharacter::Nav_UpdateStickControl() // FUNCTION: SHH 0x10ac
 			rAnimSpeedMax = c.Walk_Anim_Speed_Max;
 		}
 	}
-
 
 
 

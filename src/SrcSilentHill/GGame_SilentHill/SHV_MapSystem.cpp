@@ -374,16 +374,6 @@ void ICurrentMap::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x10d76b30 // P
 	m_pMapNotationMesh = new TMapNotationMesh("map_blue_arrow");
 }
 
-
-
-
-
-
-
-
-
-
-
 void ICurrentMap::PreCache() // FUNCTION: SHH 0x10d76c00 // FUNCTION: SHH360 0x82ab2df8
 {
 	m_pMapNotationMesh->PreCache();
@@ -396,14 +386,24 @@ void ICurrentMap::PreCache() // FUNCTION: SHH 0x10d76c00 // FUNCTION: SHH360 0x8
 
 
 
-
-
-
-bool ICurrentMap::Init() // FUNCTION: SHH 0x10d76c30 // STUB: SHH360 0x82ab5e80
+bool ICurrentMap::Init() // FUNCTION: SHH 0x10d76c30 // FUNCTION: SHH360 0x82ab5e80
 {
 	if (!IObject::Init())
 		return false;
 	m_pMapNotationMesh->Init();
+#ifdef _XBOX
+	ASSERTMSG(m_pUpperLeftCorner, TString("UpperLeftCorner not set for ICurrentMap"));
+	ASSERTMSG(m_pLowerRightCorner, TString("LowerRightCorner not set for ICurrentMap"));
+
+	if (m_bSetAsCurrentMapAtStartup == true)
+	{
+		ASSERTMSG(m_spCurrentMap == NULL, TString("Multiple instances of ICurrentMap are set as Current Map At Startup"));
+		m_spCurrentMap = this;
+	}
+
+	return true;
+#else
+
 	ASSERTMSG(m_pUpperLeftCorner, TString("UpperLeftCorner not set for ICurrentMap"));
 	ASSERTMSG(m_pLowerRightCorner, TString("LowerRightCorner not set for ICurrentMap"));
 
@@ -413,8 +413,8 @@ bool ICurrentMap::Init() // FUNCTION: SHH 0x10d76c30 // STUB: SHH360 0x82ab5e80
 		m_spCurrentMap = this;
 	}
 	return true;
+#endif
 }
-
 
 
 

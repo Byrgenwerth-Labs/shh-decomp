@@ -828,19 +828,14 @@ _UI::ILoadingScreenManager* TGSilentHillInterface::CreateLoadingScreen() // FUNC
 
 
 
-
 void TGSilentHillInterface::AddRelaunchParameters(const TString&) // FUNCTION: SHH 0x10de9610 // FUNCTION: SHH360 0x82afe758
 {
 }
-
-
 
 void TGSilentHillInterface::GetRelaunchParameters(TArray<TString>& dOutputParam, TArray<TString>& dClearParam, const TString& mapname) // FUNCTION: SHH 0x10de9620 // FUNCTION: SHH360 0x82afe760
 {
 	TGCoreInterface::GetRelaunchParameters(dOutputParam, dClearParam, mapname);
 }
-
-
 
 bool TGSilentHillInterface::GetDefaultPlayerMeshPath(TFileName& playerMeshFileName) // FUNCTION: SHH 0x10de9650 // FUNCTION: SHH360 0x82afe768
 {
@@ -850,27 +845,32 @@ bool TGSilentHillInterface::GetDefaultPlayerMeshPath(TFileName& playerMeshFileNa
 	return true;
 }
 
-
-
 bool TGSilentHillInterface::GetDefaultPlayerScript(TString& data) // FUNCTION: SHH 0x10de96a0 // FUNCTION: SHH360 0x82afe7d0
 {
 	data = "SilentHill";
 	return true;
 }
 
-
-
 const char** TGSilentHillInterface::GetEnvAttackNames() { return g_envAttackNames; } // FUNCTION: SHH 0x10de96c0 // FUNCTION: SHH360 0x82afe800
 TGSilentHillInterface* TGSilentHillInterface::GetInterface() { return &g_GSilentHillInterface; } // FUNCTION: SHH 0x10de96d0 // FUNCTION: SHH360 0x82afe810
 
 static inline TEInterface* IEngine() { return IStandard->base.pIF; }
 
-
-
-
-IWeapon* TGSilentHillInterface::SpawnWeapon(const char* TypeName) // FUNCTION: SHH 0x10de96e0 // STUB: SHH360 0x82b00ad0
+IWeapon* TGSilentHillInterface::SpawnWeapon(const char* TypeName) // FUNCTION: SHH 0x10de96e0 // FUNCTION: SHH360 0x82b00ad0
 {
 	IWeapon* pWeaponCreated = 0;
+#ifdef _XBOX
+	IEngine()->pRes->BeginDebugLock();
+
+	int id = TWeaponManager::GetInstance()->GetWeaponIDAdd(TypeName);
+	if (id != -1)
+	{
+		pWeaponCreated = TWeaponManager::GetInstance()->GetWeaponClone(id);
+		ASSERT(pWeaponCreated);
+	}
+
+	IEngine()->pRes->EndDebugLock();
+#else
 	IEngine()->pRes->BeginDebugLock();
 	int id = TWeaponManager::GetInstance()->GetWeaponIDAdd(TypeName);
 	if (id != -1)
@@ -879,6 +879,7 @@ IWeapon* TGSilentHillInterface::SpawnWeapon(const char* TypeName) // FUNCTION: S
 		ASSERT(pWeaponCreated);
 	}
 	IEngine()->pRes->EndDebugLock();
+#endif
 	if (!pWeaponCreated)
 		return 0;
 	IObject* pPlayer = TGO::GetPrimaryCharacter();
@@ -899,7 +900,6 @@ IWeapon* TGSilentHillInterface::SpawnWeapon(const char* TypeName) // FUNCTION: S
 	pWeaponCreated->UnGhost();
 	return pWeaponCreated;
 }
-
 
 
 

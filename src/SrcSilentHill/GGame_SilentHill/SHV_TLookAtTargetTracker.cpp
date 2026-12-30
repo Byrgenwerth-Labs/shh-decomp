@@ -677,3 +677,8 @@ template TObjectTrackingInfo* TArray<TObjectTrackingInfo>::Allocate(int);
 // FUNCTION: SHH360 0x82b06508 ??$UninitializedCopyOpt@PAUTObjectTrackingInfo@@PAU1@@detail@opt@@YAXPAUTObjectTrackingInfo@@00U?$IsPODTag@$0A@@01@@Z
 // FUNCTION: SHH360 0x82b06ca0 ?GetRTTIName@TLookAtTargetTracker@@SAPBDXZ
 // FUNCTION: SHH360 0x82b06cc0 ?GetRTTI@TLookAtTargetTracker@@SA?AUTTypeInfoPrim@@XZ
+
+#ifdef _XBOX
+// FUNCTION: SHH360 0x82b07010 ?Erase@?$TArray@UTObjectTrackingInfo@@@@QAAXPAUTObjectTrackingInfo@@@Z
+template void TArray<TObjectTrackingInfo>::Erase(TObjectTrackingInfo*);
+#endif

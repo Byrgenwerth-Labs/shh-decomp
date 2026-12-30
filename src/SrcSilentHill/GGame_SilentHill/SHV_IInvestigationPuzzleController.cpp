@@ -783,3 +783,8 @@ template void TXMLDataLoader::XML_SerializeBinaryOnlyIfNeeded<TXMLPuzzleControll
 
 // FUNCTION: SHH360 0x83198530 static ??__E__s_IInvestigationPuzzleControllerScriptDef@@YAXXZ
 // FUNCTION: SHH360 0x832e0aa8 static ??__F__s_IInvestigationPuzzleControllerScriptDef@@YAXXZ
+
+#ifdef _XBOX
+// FUNCTION: SHH360 0x82b7b0a0 ??A?$TArray@U?$IInstancePtr@UIInvestigationFocusPoint@@@@@@QBAABU?$IInstancePtr@UIInvestigationFocusPoint@@@@H@Z
+template IInstancePtr<IInvestigationFocusPoint> const& TArray<IInstancePtr<IInvestigationFocusPoint> >::operator[](int)const ;
+#endif

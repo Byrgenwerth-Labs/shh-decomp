@@ -16,7 +16,9 @@ struct TXMLWirePuzzleMeshData
 	TString m_meshName;
 	int m_xDifference;
 	TGMMeshSpec m_meshSpec;
+#ifndef _XBOX
 	TXMLWirePuzzleMeshData() : m_xDifference(0) {}
+#endif
 	void XML_Serialize(TXMLPropertyFormatter& f);
 	void CreateXMLAssets();
 	void PreCacheDataFromXML();

@@ -1285,3 +1285,8 @@ template TAIMovementControllerFormationBase::TFormationSector const& TArray<TAIM
 // FUNCTION: SHH360 0x82b15240 ?Reserve@?$TArray@PAUTAI@@@@QAAXH@Z
 
 // FUNCTION: SHH360 0x832e0748 static ??__FdParticipants@?BE@??EvaluateAsLeader@TAIMovementControllerFormationBase@@IAAIPAUTAISquad@@@Z@YAXXZ
+
+#ifdef _XBOX
+// FUNCTION: SHH360 0x82b14458 ??A?$TArray@UTFormationSector@TAIMovementControllerFormationBase@@@@QBAABUTFormationSector@TAIMovementControllerFormationBase@@H@Z
+template TAIMovementControllerFormationBase::TFormationSector const& TArray<TAIMovementControllerFormationBase::TFormationSector>::operator[](int)const ;
+#endif

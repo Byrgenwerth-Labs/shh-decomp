@@ -182,21 +182,27 @@ void TSilentHillPersistentDataManager::GatherPersistentData() // FUNCTION: SHH 0
 	StdFile::MemoryFileClose(fileHandle);
 }
 
-void TSilentHillPersistentDataManager::GatherSettings() // FUNCTION: SHH 0x10e2f950 // STUB: SHH360 0x82b2dc48 // The size assertion uses line 201 on Xbox and 195 on PC.
+void TSilentHillPersistentDataManager::GatherSettings() // FUNCTION: SHH 0x10e2f950 // FUNCTION: SHH360 0x82b2dc48 // The size assertion uses line 201 on Xbox and 195 on PC.
 {
 #ifdef _XBOX
-	if (IStandard->base.pIF->pStaticParams->SpecialDemoMode == 3 || IStandard->base.pIF->pStaticParams->SpecialDemoMode == 4)
-		return;
+	if (IStandard->base.pIF->pStaticParams->SpecialDemoMode == 3 || IStandard->base.pIF->pStaticParams->SpecialDemoMode == 4) return;
 #endif
 	const TStdFileHandle* fileHandle = StdFile::MemoryFileOpen(WriteAccess, 0, 0);
 	TArchiveWriteFile archive(fileHandle, false);
+#ifndef _XBOX
 	SerializeSettings(archive);
 	unsigned int archiveLength = fileHandle->m_dMemoryFile.Length();
 	ASSERTMSG(archiveLength <= m_dataSize, TString("Serialization data does not fit in Persistent Data, need to increase size."));
+#else
+	SerializeSettings(archive);
+
+
+	unsigned int archiveLength = fileHandle->m_dMemoryFile.Length();
+	ASSERTMSG(archiveLength <= m_dataSize, TString("Serialization data does not fit in Persistent Data, need to increase size."));
+#endif
 	MemCpy(m_persistentData, StdFile::MemoryFileQueryData(fileHandle), archiveLength);
 	StdFile::MemoryFileClose(fileHandle);
 }
-
 
 void TSilentHillPersistentDataManager::DistributePersistentData() // FUNCTION: SHH 0x10e2faf0 // FUNCTION: SHH360 0x82b2e970
 {
@@ -256,12 +262,6 @@ void TSilentHillPersistentDataManager::SerializeSettings(TArchive& archive) // F
 
 void TSilentHillPersistentDataManager::SerializeRelevantParams(TArchive& archive) // FUNCTION: SHH 0x10e2fd50 // FUNCTION: SHH360 0x82b2c9c0
 {
-
-
-
-
-
-
 	archive << ISilentHillRadio::s_bToggledOn;
 	archive << TFlashlight::m_bOn;
 	archive << IAlex::m_sCostumeIndex;

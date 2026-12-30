@@ -96,7 +96,7 @@ template void TArray<TDeathCamSpecification*>::Clear();
 template void TArray<TDeathCamSpecification*>::OnHeapSwitch();
 template void TArray<TDeathCamSpecification*>::OnHeapReset();
 
-bool TDeathCamSpecification::TAvailableCamera::IsObscured(ICharacter* pCharacter) // FUNCTION: SHH 0x10d33070 // STUB: SHH360 0x82a7fb50
+bool TDeathCamSpecification::TAvailableCamera::IsObscured(ICharacter* pCharacter) // FUNCTION: SHH 0x10d33070 // FUNCTION: SHH360 0x82a7fb50
 {
 	IAnimCamManager* pAnimCam = static_cast<IAnimCamManager*>(IAnimCamManager::GetSingleton());
 	float duration = pAnimCam->GetDuration(m_handle);
@@ -120,7 +120,11 @@ bool TDeathCamSpecification::TAvailableCamera::IsObscured(ICharacter* pCharacter
 		TMatrix4 relTM;
 		static_cast<IAnimCamManager*>(IAnimCamManager::GetSingleton())->GetTimeData(m_handle, t, relTM, camFOV, 0);
 		relTM.rl *= pCharacter->Render_GetScale();
+#ifdef _XBOX
+		newMat.rl += (pCharacter->Render_GetOffset() + pCharacter->Mtx_GetPosition()) - expectedPos;
+#else
 		newMat.rl += (pCharacter->Mtx_GetPosition() + pCharacter->Render_GetOffset()) - expectedPos;
+#endif
 		relTM *= newMat;
 		camMtx = relTM;
 		TMatrix4 mtxChar;
@@ -150,10 +154,6 @@ bool TDeathCamSpecification::TAvailableCamera::IsObscured(ICharacter* pCharacter
 	}
 	return false;
 }
-
-
-
-
 
 
 

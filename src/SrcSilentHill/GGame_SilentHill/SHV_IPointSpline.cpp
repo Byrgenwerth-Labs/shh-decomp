@@ -1227,24 +1227,24 @@ float TSplineCR::ArcLength(float Time1, float Time2) // FUNCTION: SHH 0x10eb07d0
 		Time2 = numCombinedSegments - SPLINE_TIME_EPSILON;
 	return ArcLength(Time2) - ArcLength(Time1);
 }
-
-float TSplineCR::ArcLength(float Time) // FUNCTION: SHH 0x10eb08f0 // STUB: SHH360 0x82b8e2c8
+float TSplineCR::ArcLength(float Time) // FUNCTION: SHH 0x10eb08f0 // FUNCTION: SHH360 0x82b8e2c8
 {
 	if (!m_bInited && !Init())
 		return 0.0f;
-
 	if (!m_bArcLengthsCalculated)
 		ComputeArcLengths();
-
 	if (Time < 0.0)
 		Time = 0.0f;
-
 	unsigned int numSegments = NumSegments();
 	if (Time >= numSegments)
 	{
 		if (m_pNextSpline)
 			return ArcLength() + m_pNextSpline->ArcLength(Time - numSegments);
+#ifdef _XBOX
+		Time = numSegments - 0.001f;
+#else
 		Time = numSegments - SPLINE_TIME_EPSILON;
+#endif
 	}
 	unsigned int seg = (unsigned int)Time;
 	float t = Time - seg;

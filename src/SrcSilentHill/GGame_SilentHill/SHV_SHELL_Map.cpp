@@ -813,3 +813,8 @@ template IMapNotation* rtti_cast<IMapNotation>(TRTTI*);
 
 // FUNCTION: SHH360 0x82acafc8 ?IsActive@TUIMapScript@_UI@@QBA_NXZ
 // FUNCTION: SHH360 0x82acafd0 ?IsZoomedIn@TUIMapScript@_UI@@IBA_NXZ
+
+#ifdef _XBOX
+// FUNCTION: SHH360 0x82acc418 ??$rtti_cast@UIMapNotation@@UIObject@@@@YAPAUIMapNotation@@AAU?$IInstancePtr@UIObject@@@@@Z
+template IMapNotation* rtti_cast<IMapNotation, IObject>(IInstancePtr<IObject>&);
+#endif

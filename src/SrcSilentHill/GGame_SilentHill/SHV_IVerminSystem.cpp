@@ -690,7 +690,7 @@ bool IVerminSystem::TVermin::SetState(TIDString stateName) // FUNCTION: SHH 0x10
 	return true;
 }
 
-void IVerminSystem::TVermin::Tick(float elapsed) // FUNCTION: SHH 0x10ec4da0 // STUB: SHH360 0x82b9c680 // The Xbox squared lengths accumulate the vector components in a different order.
+void IVerminSystem::TVermin::Tick(float elapsed) // FUNCTION: SHH 0x10ec4da0 // FUNCTION: SHH360 0x82b9c680
 {
 	static bool bUpdateBase = true;
 	static bool bUpdateSlotAnimTime = true;
@@ -763,14 +763,14 @@ void IVerminSystem::TVermin::Tick(float elapsed) // FUNCTION: SHH 0x10ec4da0 // 
 				if (!m_pXMLState->m_idsAnimationName.IsEmpty())
 				{
 					m_animTimer += elapsed * velocity * m_speed * m_pXMLState->m_animationMultiplier * m_realInverseScale;
-					while (m_pXMLState->m_animationLength > 0.0 && m_animTimer > m_pXMLState->m_animationLength)
+					while (m_pXMLState->m_animationLength > GCORE_REAL(0.0) && m_animTimer > m_pXMLState->m_animationLength)
 						m_animTimer -= m_pXMLState->m_animationLength;
 
-					if (m_pXMLState->m_animationLength > 0.0 && bUpdateSlotAnimTime)
+					if (m_pXMLState->m_animationLength > GCORE_REAL(0.0) && bUpdateSlotAnimTime)
 						m_pMesh->UpdateSlotAnimTime(0, m_animTimer * TTickTime::m_tps, false, 1.0f, elapsed);
 				}
 
-				if (m_pXMLState->m_animationLength > 0.0 && bUpdateBase)
+				if (m_pXMLState->m_animationLength > GCORE_REAL(0.0) && bUpdateBase)
 					m_pMesh->Update_Base(m_matWorld, elapsed, m_scale, TVector::ZERO);
 			}
 			else if (bUpdateBase)
@@ -935,14 +935,14 @@ void IVerminSystem::TVermin::Tick(float elapsed) // FUNCTION: SHH 0x10ec4da0 // 
 					if (!m_pXMLState->m_idsAnimationName.IsEmpty())
 					{
 						m_animTimer += elapsed * velocity * m_speed * m_pXMLState->m_animationMultiplier * m_realInverseScale;
-						while (m_pXMLState->m_animationLength > 0.0 && m_animTimer > m_pXMLState->m_animationLength)
+						while (m_pXMLState->m_animationLength > GCORE_REAL(0.0) && m_animTimer > m_pXMLState->m_animationLength)
 							m_animTimer -= m_pXMLState->m_animationLength;
 
-						if (m_pXMLState->m_animationLength > 0.0 && bUpdateSlotAnimTime)
+						if (m_pXMLState->m_animationLength > GCORE_REAL(0.0) && bUpdateSlotAnimTime)
 							m_pMesh->UpdateSlotAnimTime(0, m_animTimer * TTickTime::m_tps, false, 1.0f, elapsed);
 					}
 
-					if (m_pXMLState->m_animationLength > 0.0 && bUpdateBase)
+					if (m_pXMLState->m_animationLength > GCORE_REAL(0.0) && bUpdateBase)
 						m_pMesh->Update_Base(m_matWorld, elapsed, m_scale, TVector::ZERO);
 				}
 				else if (bUpdateBase)

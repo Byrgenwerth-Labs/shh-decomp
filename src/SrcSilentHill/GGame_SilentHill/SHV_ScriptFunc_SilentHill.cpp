@@ -1066,7 +1066,7 @@ bool char_script_BaseCharacter::Weapon_HasAmmo() // FUNCTION: SHH 0x10ddcb80 // 
 	return false;
 }
 
-bool char_script_BaseCharacter::Weapon_WillHitFriendly(float range, float angle) // FUNCTION: SHH 0x10ddcc00 // STUB: SHH360 0x82af78d0
+bool char_script_BaseCharacter::Weapon_WillHitFriendly(float range, float angle) // FUNCTION: SHH 0x10ddcc00 // FUNCTION: SHH360 0x82af78d0
 {
 	TMatrix4 myMtx = m_owner->Mtx_GetWorld();
 	TArray<IObject*> dChars;
@@ -1079,7 +1079,11 @@ bool char_script_BaseCharacter::Weapon_WillHitFriendly(float range, float angle)
 			if ((vDir ^ myMtx.rz) > 0.0)
 			{
 				vDir.Normalize();
+#ifdef _XBOX
+				float fDot = Dot(myMtx.rz, vDir);
+#else
 				float fDot = myMtx.rz.x * vDir.x + myMtx.rz.y * vDir.y + myMtx.rz.z * vDir.z;
+#endif
 				float fCos = cosf(fDot);
 				if (MAbs(fCos) <= cosf(angle * RADIANS_PER_DEGREE))
 					return true;
@@ -1102,10 +1106,6 @@ int char_script_BaseCharacter::Weapon_GetFirstHitType(const TVector& vFrom, cons
 		return -1;
 	return GetCharacterStanceTowardAlex(rtti_cast<ICharacter>(pHitObject));
 }
-
-
-
-
 
 
 int char_script_BaseCharacter::Weapon_GetFirstHitTypeAccurate(const TVector& vFrom, const TVector& vTo, float fRadius) // FUNCTION: SHH 0x10ddd0b0 // FUNCTION: SHH360 0x82af9050
@@ -2665,19 +2665,20 @@ void char_script_BaseCharacter::Investigation_GhostAllPlaceItems() // FUNCTION: 
 
 
 
-float char_script_BaseCharacter::GetRotationAnimAmountComplete(float targetRotation) // FUNCTION: SHH 0x10de11c0 // STUB: SHH360 0x82af69f8
+float char_script_BaseCharacter::GetRotationAnimAmountComplete(float targetRotation) // FUNCTION: SHH 0x10de11c0 // FUNCTION: SHH360 0x82af69f8
 {
 	float targetRad = targetRotation * 0.0174532925f;
+#ifdef _XBOX
 	ICharacter* pBossChar = rtti_cast<ICharacter>(m_owner);
-
-
-
-
-
-
 	ASSERT(pBossChar);
 	if (!pBossChar)
 		return 0.0f;
+#else
+	ICharacter* pBossChar = rtti_cast<ICharacter>(m_owner);
+	ASSERT(pBossChar);
+	if (!pBossChar)
+		return 0.0f;
+#endif
 
 	TMatrix4 mtx1(true);
 	TMatrix4 mtx2(true);
@@ -2697,16 +2698,15 @@ float char_script_BaseCharacter::GetRotationAnimAmountComplete(float targetRotat
 	float delta = 0.0f;
 	TRotation curRot(curQuat);
 	TRotation startRot(startQuat);
+#ifdef _XBOX
+	delta = curRot.angle - startRot.angle;
+	float ratio = MAbs(delta) / targetRotation;
+#else
 	delta = (double)curRot.angle - (double)startRot.angle;
 	float ratio = MAbs(delta) / (double)targetRotation;
+#endif
 	return ratio;
 }
-
-
-
-
-
-
 
 
 

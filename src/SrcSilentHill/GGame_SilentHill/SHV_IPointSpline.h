@@ -508,7 +508,7 @@ inline void SplineCRDeviation(const float time, const TArray<TControlPoint*>& dp
 	SplineCRDeviation(t, segment, dpControlPoints, DeviationUp, DeviationDown, DeviationRight, DeviationLeft);
 }
 
-inline float SplineCRArcLength(const float t1, const float t2, const TVector& ControlPoint0, const TVector& ControlPoint1, const TVector& ControlPoint2, const TVector& ControlPoint3, const float Increment) // FUNCTION: SHH 0x10ebb270 // STUB: SHH360 0x82b81a30
+inline float SplineCRArcLength(const float t1, const float t2, const TVector& ControlPoint0, const TVector& ControlPoint1, const TVector& ControlPoint2, const TVector& ControlPoint3, const float Increment) // FUNCTION: SHH 0x10ebb270 // FUNCTION: SHH360 0x82b81a30
 {
 	float length = 0.0f;
 	bool first = true;
@@ -517,12 +517,21 @@ inline float SplineCRArcLength(const float t1, const float t2, const TVector& Co
 	float t = t1;
 	while (t <= t2)
 	{
+#ifdef _XBOX
+		p2 = SplineCRInterp(t, ControlPoint0, ControlPoint1, ControlPoint2, ControlPoint3);
+		if (!first)
+			length += (p2 - p1).Length();
+		else
+			first = false;
+		p1 = p2;
+#else
 		p1 = SplineCRInterp(t, ControlPoint0, ControlPoint1, ControlPoint2, ControlPoint3);
 		if (!first)
 			length += (p1 - p2).Length();
 		else
 			first = false;
 		p2 = p1;
+#endif
 		t += Increment;
 	}
 	return length;

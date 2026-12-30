@@ -31,14 +31,17 @@ void ITriggerCinematicLoad::Prop_Serialize() // FUNCTION: SHH 0x10ee2130 // FUNC
 	pProp->SetHelpText("Attach to a streamed IStreamedCinematicManager (w/ 'CinematicOrder' != 0).  When this ITriggerCinematicLoad is triggered, the attached cinematic will be loaded asynchronously and made ready to play.");
 }
 
-void ITriggerCinematicLoad::Trigger() // FUNCTION: SHH 0x10ee2180 // STUB: SHH360 0x82ba48b0
+void ITriggerCinematicLoad::Trigger() // FUNCTION: SHH 0x10ee2180 // FUNCTION: SHH360 0x82ba48b0
 {
 	Parent::Trigger();
-
 	if (m_pTriggerCinematic)
 	{
 		int cinematicOrder = m_pTriggerCinematic->GetCinematicOrder();
+#ifdef _XBOX
+		LoadCinematicAtIndex(cinematicOrder);
+#else
 		LoadCinematicAtIndex(cinematicOrder - 1);
+#endif
 	}
 }
 
@@ -46,10 +49,7 @@ void ITriggerCinematicLoad::LoadCinematicAtIndex(int index) // FUNCTION: SHH 0x1
 {
 	if (index && GetCinematicLoader())
 		GetCinematicLoader()->LoadNext(index, true);
-
-
 }
-
 
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x10ee23b0 ??_EITriggerCinematicLoad@@UAEPAXI@Z // FUNCTION: SHH360 0x82ba47e0

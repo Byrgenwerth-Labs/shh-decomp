@@ -20,29 +20,29 @@ TConsoleDebugDisplayGrappleCam::TConsoleDebugDisplayGrappleCam() // FUNCTION: SH
 	m_prevElapsed = 9999999.0f;
 }
 
-void TConsoleDebugDisplayGrappleCam::DrawDebugInfo(const TRectangle& __formal, const TVector2& vTextExtent) // FUNCTION: SHH 0x10df4620 // STUB: SHH360 0x82b07f40
+void TConsoleDebugDisplayGrappleCam::DrawDebugInfo(const TRectangle& __formal, const TVector2& vTextExtent) // FUNCTION: SHH 0x10df4620 // FUNCTION: SHH360 0x82b07f40
 {
 	TVector2 vOffset(0.0f, 0.0f);
-
 	TMatrix4 playerMtx = TGO::GetPlayer()->Mtx_GetWorld();
+#ifdef _XBOX
+	playerMtx.rl.Zero();
+#else
 	playerMtx.rl.Set(0.0f, 0.0f, 0.0f);
+#endif
 	TMatrix4 mtx;
 	Matrix4Inverse(&mtx, &playerMtx);
 	TVector offset = (*mtx.Get_Matrix3()) * (TGO::GetCamera()->Mtx_GetPosition() - TGO::GetPlayer()->Mtx_GetPosition());
 	IStandard->base.pIF->lpConsole->DrawDebugString(m_hDbgWnd, TString("Relative to player: Offset(%.3f,%.3f,%.3f)", offset.x, offset.y, offset.z).GetBufPtr(), vOffset, TRGBA(0.8f, 0.8f, 0.8f, 1.0f), DBGALIGN_LEFT);
 	vOffset.y += vTextExtent.y;
-
 	TCamComGrapple* pGrapple = rtti_cast<TCamComGrapple>(TGO::GetCameraManager()->GetPrimaryCamera()->FindComponent(0x20));
 	if (pGrapple)
 	{
 		if (pGrapple->m_elapsedTime < m_prevElapsed)
 			m_selectionIndex = 0;
 		m_prevElapsed = pGrapple->m_elapsedTime;
-
 		int count = 0;
 		IStandard->base.pIF->lpConsole->DrawDebugString(m_hDbgWnd, TString("Time: %.3f, %.3f", pGrapple->m_elapsedTime, pGrapple->m_activeBehavior.m_tweenTime).GetBufPtr(), vOffset, TRGBA(0.8f, 0.8f, 0.8f, 1.0f), DBGALIGN_LEFT);
 		vOffset.y += vTextExtent.y;
-
 		for (int i = 0; i < TCamComGrapple::MaxPriority; ++i)
 		{
 			const TArray<TCamComGrapple::TBehavior>& behaviors = pGrapple->m_behaviors[i];

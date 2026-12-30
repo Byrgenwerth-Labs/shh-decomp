@@ -318,16 +318,6 @@ bool IInvestigationPuzzle_WireSwap::Swap(const TXML2DGridLocation& from, const T
 	return true;
 }
 
-
-
-
-
-
-
-
-
-
-
 bool IInvestigationPuzzle_WireSwap::Move(const TXML2DGridLocation& to) // FUNCTION: SHH 0x10e8e250 // FUNCTION: SHH360 0x82b6bb20
 {
 #ifndef _XBOX
@@ -348,9 +338,7 @@ bool IInvestigationPuzzle_WireSwap::Move(const TXML2DGridLocation& to) // FUNCTI
 	return true;
 }
 
-
-
-bool IInvestigationPuzzle_WireSwap::ProcessMove(float elapsed) // FUNCTION: SHH 0x10e8e320 // STUB: SHH360 0x82b73650
+bool IInvestigationPuzzle_WireSwap::ProcessMove(float elapsed) // FUNCTION: SHH 0x10e8e320 // FUNCTION: SHH360 0x82b73650
 {
 	if (!AMeshIsFading())
 	{
@@ -362,25 +350,37 @@ bool IInvestigationPuzzle_WireSwap::ProcessMove(float elapsed) // FUNCTION: SHH 
 			GetPuzzleControllerData()->GetFocusPointGrid().GetFocusPointRef(m_startLocation)->GetFocusPoint()->GetState()->PuzzleControllerMessage(&message);
 
 			GetPuzzleControllerData()->FlipFlopActiveFocusPoints();
-
 			TXML2DGridLocation loc = GetPuzzleControllerData()->GetWire(m_startLocation)->m_to;
 			if (!loc.IsValidLocation())
 			{
 				loc = m_startLocation;
 				loc.SetYCoord(1);
 			}
-
 			if (loc.IsValidLocation())
 			{
 				IInvestigationFocusPoint* pFP = GetPuzzleControllerData()->GetFocusPointGrid().GetFocusPointRef(loc)->GetFocusPoint();
 				m_pInvestigation->SelectNewFocus(pFP);
 			}
-
-
 			m_eMoveState = MOVE_STATE_INVITE_CONNECT;
 		}
 		break;
+#ifdef _XBOX
+		case MOVE_STATE_FADING_OUT_ALREADY_ATTACHED:
+			m_eMoveState = MOVE_STATE_FADING_IN_NEW_ATTACHED;
+			break;
 
+		case MOVE_STATE_FADING_IN_NEW_ATTACHED:
+		{
+
+			TWireSwapMessageActionOver message;
+			TXMLWirePuzzleWireData* wire = GetPuzzleControllerData()->GetWire(m_startLocation);
+			ASSERT(wire);
+
+			GetPuzzleControllerData()->GetFocusPointGrid().GetFocusPointRef(wire->m_to)->GetFocusPoint()->GetState()->PuzzleControllerMessage(&message);
+
+			SwitchToUpperConnectors();
+		}
+#else
 		case MOVE_STATE_FADING_OUT_ALREADY_ATTACHED:
 			m_eMoveState = MOVE_STATE_FADING_IN_NEW_ATTACHED;
 			break;
@@ -396,10 +396,10 @@ bool IInvestigationPuzzle_WireSwap::ProcessMove(float elapsed) // FUNCTION: SHH 
 			GetPuzzleControllerData()->GetFocusPointGrid().GetFocusPointRef(wire->m_to)->GetFocusPoint()->GetState()->PuzzleControllerMessage(&message);
 			SwitchToUpperConnectors();
 		}
+#endif
 		break;
 		}
 	}
-
 
 
 	return true;
@@ -757,7 +757,13 @@ bool IInvestigationPuzzle_WireSwap::TestForSolution() // FUNCTION: SHH 0x10e8f62
 	return m_bSolved;
 }
 
-IInvestigationPuzzle_WireSwap::IInvestigationPuzzle_WireSwap() : m_nDisplayState(0), m_ActionTimer(0.0f), m_pWiringBox(0), m_eMoveState(MOVE_STATE_DISPLAY_INVITE) // FUNCTION: SHH 0x10e8f7a0 // STUB: SHH360 0x82b755e0
+IInvestigationPuzzle_WireSwap::IInvestigationPuzzle_WireSwap() // FUNCTION: SHH 0x10e8f7a0 // FUNCTION: SHH360 0x82b755e0
+	: m_nDisplayState(0),
+#ifndef _XBOX
+	  m_ActionTimer(0.0f),
+	  m_pWiringBox(0),
+#endif
+	  m_eMoveState(MOVE_STATE_DISPLAY_INVITE)
 {
 	m_bTickAlways = true;
 	m_pXMLData = new TXMLWireSwapPuzzleControllerData;
@@ -768,13 +774,7 @@ IInvestigationPuzzle_WireSwap::IInvestigationPuzzle_WireSwap() : m_nDisplayState
 	unk331 = true;
 #endif
 
-
 }
-
-
-
-
-
 
 
 
@@ -1880,9 +1880,9 @@ template void opt::Destroy<TXMLWirePuzzleConnectorData*>(TXMLWirePuzzleConnector
 template TXMLWirePuzzleOnOffData& TArray<TXMLWirePuzzleOnOffData>::At(int);
 // FUNCTION: SHH 0x10e9a110 ??$Destroy@PAUTXMLWirePuzzleOnOffData@@@opt@@YAXPAUTXMLWirePuzzleOnOffData@@0@Z // FUNCTION: SHH360 0x82b721b0
 template void opt::Destroy<TXMLWirePuzzleOnOffData*>(TXMLWirePuzzleOnOffData*, TXMLWirePuzzleOnOffData*);
-// FUNCTION: SHH 0x10e9a5b0 ??$XML_ElementList@UTXMLWirePuzzleMeshData@@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTXMLWirePuzzleMeshData@@@@H@Z // STUB: SHH360 0x82b75d38
+// FUNCTION: SHH 0x10e9a5b0 ??$XML_ElementList@UTXMLWirePuzzleMeshData@@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTXMLWirePuzzleMeshData@@@@H@Z // FUNCTION: SHH360 0x82b75d38
 template void TXMLPropertyTextStreamReader::XML_ElementList<TXMLWirePuzzleMeshData>(TXMLPropertyFormatter&, char const*, TArray<TXMLWirePuzzleMeshData>&, int);
-// FUNCTION: SHH 0x10e9a7d0 ??$XML_ElementList@UTXMLWirePuzzleMeshData@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTXMLWirePuzzleMeshData@@@@H@Z // STUB: SHH360 0x82b75ef0
+// FUNCTION: SHH 0x10e9a7d0 ??$XML_ElementList@UTXMLWirePuzzleMeshData@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTXMLWirePuzzleMeshData@@@@H@Z // FUNCTION: SHH360 0x82b75ef0
 template void TXMLPropertyBinaryStreamReader::XML_ElementList<TXMLWirePuzzleMeshData>(TXMLPropertyFormatter&, char const*, TArray<TXMLWirePuzzleMeshData>&, int);
 // FUNCTION: SHH 0x10e9ab20 ??$XML_ElementList@UTXMLWirePuzzleWireData@@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTXMLWirePuzzleWireData@@@@H@Z // FUNCTION: SHH360 0x82b76318
 template void TXMLPropertyTextStreamReader::XML_ElementList<TXMLWirePuzzleWireData>(TXMLPropertyFormatter&, char const*, TArray<TXMLWirePuzzleWireData>&, int);

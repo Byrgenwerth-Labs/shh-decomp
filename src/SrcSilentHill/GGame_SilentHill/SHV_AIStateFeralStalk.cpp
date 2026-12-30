@@ -466,3 +466,8 @@ void TAIStateFeralStalk::DebugText(TArray<TString>& debugText, TAI* pAI) const /
 // FUNCTION: SHH360 0x82b09bb8 ?Get_PreferredStalkDirection@TAIBrain@@QBA?AW4EAIStalkMode@@XZ
 // FUNCTION: SHH360 0x82b09bc0 ?Set_PreferredStalkDirection@TAIBrain@@QAAXW4EAIStalkMode@@@Z
 // FUNCTION: SHH360 0x82b0a388 ?Contains@?$TMap@IUTXMLCustomField@@@@QBA_NABI@Z
+
+#ifdef _XBOX
+// FUNCTION: SHH360 0x82b09ea8 ?Data@?$TArray@I@@QAAPAIXZ
+template unsigned int* TArray<unsigned int>::Data();
+#endif
