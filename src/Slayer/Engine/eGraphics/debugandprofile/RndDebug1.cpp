@@ -1,3 +1,4 @@
+// flags-x360: /GS-
 #include "RndDebug.h"
 #include "../Helpers/Rnd3DPrim.h"
 #include "../../../Standard/StdMathMatrix.h"
@@ -45,7 +46,6 @@ void TRndDebug::DrawLightFrustum(TRndLight* pLight, const TRGBA& debugCol) // FU
 		dPoint.Add(frustumBox[6]);
 		dPoint.Add(frustumBox[3]);
 		dPoint.Add(frustumBox[7]);
-
 		if (pLight->m_flags & (RND_LIGHT_FLAG_SUNLIGHT | RND_LIGHT_FLAG_SUNLIGHT_ATLASTECH))
 			TRnd3DPrim::List(dPoint, CONTEXTPRIM_LINELIST, TRGBA(1.0f, 1.0f, 0.5f, 0.1f), 0.5f, false, -1);
 		else if (pLight->m_flags & (RND_LIGHT_FLAG_SHADOWMAP_CONTAINS_STATIC | RND_LIGHT_FLAG_SHADOWMAP_CONTAINS_DYNAMIC))
@@ -109,7 +109,7 @@ void TRndDebug::DrawLightFrustum(TRndLight* pLight, const TRGBA& debugCol) // FU
 }
 
 
-void TRndDebug::DrawLightName(TRndCamera* pCamera, TRndLight* pLight, const TRGBA& debugCol) // FUNCTION: SHH 0x11028450 // STUB: SHH360 0x8284e5e8
+void TRndDebug::DrawLightName(TRndCamera* pCamera, TRndLight* pLight, const TRGBA& debugCol) // FUNCTION: SHH 0x11028450 // FUNCTION: SHH360 0x8284e5e8
 {
 #ifdef _XBOX
 	const TRndColor& lightCol = pLight->m_color[RndOutBufferIndex];

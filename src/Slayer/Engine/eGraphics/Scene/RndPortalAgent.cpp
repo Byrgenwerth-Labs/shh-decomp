@@ -548,15 +548,15 @@ void TRndPortalAgent::FreeCachedSectorLight(TRndSector* pLightSector, bool bRemo
 	}
 }
 
-
-
-
-
-
+#ifdef _XBOX
+void TRndPortalAgent::GatherLightHulls(TRndLight* pLight, TRndSector* pSector) // STUB: SHH360 0x8293d858 // Link exhaustion assertions are four lines earlier on Xbox.
+{
+#else
 void TRndPortalAgent::AssociateLightWithSectorsAndEnvironmentGeometry(TRndLight* pLight, TRndSector* pSector) // FUNCTION: SHH 0x1110ea50
 {
 	if (!pLight->IsRealTime())
 		return;
+#endif
 	TRndCameraBase* pCameraBase;
 	TRndConvexHull* pFrustum;
 	float yProjection;
@@ -802,7 +802,7 @@ void TRndPortalAgent::AssociateLightWithSectorsAndEnvironmentGeometry(TRndLight*
 }
 
 
-void TRndPortalAgent::GatherLights(const TVector& worldCentre, const float worldRadius) // FUNCTION: SHH 0x1110f640 // STUB: SHH360 0x8293e580
+void TRndPortalAgent::GatherLights(const TVector& worldCentre, const float worldRadius) // FUNCTION: SHH 0x1110f640 // STUB: SHH360 0x8293e580 // Xbox uses different matrix temporaries and assertion lines.
 {
 	unsigned int sectorCnt = s_sectorCnt;
 	TRndSector** ppSector = s_pSector;
@@ -914,9 +914,11 @@ void TRndPortalAgent::GatherLights(const TVector& worldCentre, const float world
 								pLightFace->GetEditableMatrix().rz = result.rz;
 								pLightFace->GetEditableMatrix().rl = pProjectorLight->GetMatrix().rl;
 							}
-
-
+#ifdef _XBOX
+							GatherLightHulls(pLightFace, pSector);
+#else
 							AssociateLightWithSectorsAndEnvironmentGeometry(pLightFace, pSector);
+#endif
 							CleanHullStack(true);
 						}
 
@@ -924,8 +926,6 @@ void TRndPortalAgent::GatherLights(const TVector& worldCentre, const float world
 					}
 				}
 			}
-
-
 			pProjectorLight++;
 		}
 
@@ -933,16 +933,16 @@ void TRndPortalAgent::GatherLights(const TVector& worldCentre, const float world
 		{
 			unsigned int numPixelLights = pSector->m_numPixelLights;
 			TRndPixelLight* pPixelLights = pSector->m_pPixelLights;
-
 			while (numPixelLights--)
 			{
+#ifdef _XBOX
+				GatherLightHulls(pPixelLights, pSector);
+#else
 				AssociateLightWithSectorsAndEnvironmentGeometry(pPixelLights, pSector);
+#endif
 				CleanHullStack(true);
-
 				pPixelLights++;
 			}
-
-
 			pSector->m_smFlags |= 4;
 		}
 
@@ -966,36 +966,32 @@ void TRndPortalAgent::GatherLights(const TVector& worldCentre, const float world
 				unsigned int numSubProjectors = 1;
 				TRndProjectorLight* pProjectorLight = (TRndProjectorLight*)pLight;
 				TRndProjectorLight** ppLightFace = pProjectorLight->m_pSubLight;
-
-
 				pProjectorLight->m_atlas.NewFrame();
-
 				if (pProjectorLight->m_type == RND_LIGHT_OMNI)
 					numSubProjectors = 6;
-
 				for (unsigned int side = 0; side < numSubProjectors; side++)
 				{
 					TRndProjectorLight* pLightFace = *ppLightFace;
-
 					if (pLightFace)
 					{
 						if (side > 0)
 						{
 							TMatrix3 rotational, result;
-
 							rotational.rx = pProjectorLight->GetMatrix().rx;
 							rotational.ry = pProjectorLight->GetMatrix().ry;
 							rotational.rz = pProjectorLight->GetMatrix().rz;
-
 							Matrix3Mul(&result, &s_orientationMtx[side], &rotational);
-
 							pLightFace->GetEditableMatrix().rx = result.rx;
 							pLightFace->GetEditableMatrix().ry = result.ry;
 							pLightFace->GetEditableMatrix().rz = result.rz;
 							pLightFace->GetEditableMatrix().rl = pProjectorLight->GetMatrix().rl;
 						}
 
+#ifdef _XBOX
+						GatherLightHulls(pLightFace, 0);
+#else
 						AssociateLightWithSectorsAndEnvironmentGeometry(pLightFace, 0);
+#endif
 						CleanHullStack(true);
 					}
 					ppLightFace++;
@@ -1003,7 +999,11 @@ void TRndPortalAgent::GatherLights(const TVector& worldCentre, const float world
 			}
 			else if (pLight->m_technique == RND_LIGHT_TECHNIQUE_PERPIXEL)
 			{
+#ifdef _XBOX
+				GatherLightHulls(pLight, 0);
+#else
 				AssociateLightWithSectorsAndEnvironmentGeometry(pLight, 0);
+#endif
 				CleanHullStack(true);
 			}
 		}
@@ -1338,14 +1338,18 @@ void TRndPortalAgent::PreCacheDynamic() // FUNCTION: SHH 0x11111230 // STUB: SHH
 	RND_POP_TIMER();
 }
 
-void TRndPortalAgent::ProcessSkyBox() // FUNCTION: SHH 0x11111370 // STUB: SHH360 0x82938920
+void TRndPortalAgent::ProcessSkyBox() // FUNCTION: SHH 0x11111370 // FUNCTION: SHH360 0x82938920
 {
 	for (unsigned int i = 0; i < s_numSkyboxSectors; i++)
 	{
 		TRndSector* pSector = s_pSkyBoxSectors[i];
 		TRndCamera* pCamera = TRndCameraState::GetCurrent();
 		float farClip = pCamera->GetFarClip();
+#ifdef _XBOX
+		int numModels = pSector->m_numModels;
+#else
 		unsigned int numModels = pSector->m_numModels;
+#endif
 		TResource<TRndModel>* pModelArray = pSector->m_pModels;
 		TVector camPos = pCamera->GetMatrix().GetTranslation();
 		while (numModels--)
@@ -1353,7 +1357,7 @@ void TRndPortalAgent::ProcessSkyBox() // FUNCTION: SHH 0x11111370 // STUB: SHH36
 			TResource<TRndModel>& pModel = *pModelArray;
 			const TBoundSphere& sphere = pModel->GetTemplateBoundSphere();
 			float radius = sphere.GetRadius();
-			float scale = (farClip - 10.0) / radius;
+			float scale = (farClip - TRndScalar(10.0f)) / radius;
 			TVector offset = camPos - sphere.GetCenter() * scale;
 			TMatrix4 worldMtx(TVector(scale, 0.0f, 0.0f), TVector(0.0f, scale, 0.0f), TVector(0.0f, 0.0f, scale), offset);
 			pModel->SetWorldTransform(worldMtx, TVector::ZERO);
@@ -1363,10 +1367,6 @@ void TRndPortalAgent::ProcessSkyBox() // FUNCTION: SHH 0x11111370 // STUB: SHH36
 	}
 	for (unsigned int i = 0; i < s_sectorCnt; i++)
 		s_pSector[i]->m_smFlags &= ~0x1420;
-
-
-
-
 
 
 
@@ -1491,11 +1491,7 @@ void TRndPortalAgent::CreateSunLight() // FUNCTION: SHH 0x11111a10 // FUNCTION: 
 
 
 		unsigned int numLights = TRndShadowMapAgent::UpdateGridProjectors(TRndCameraState::GetCurrent(), s_pSunLight, pLightList, s_bCacheSunlightSectors);
-
 		ePlaneClipTest oldVisThresh = m_visibilityThreshold;
-
-
-
 		TRndProjectorLight* pPreviousSunLight = s_pSunLight;
 		for (int i = 0; i < numLights; ++i)
 		{
@@ -1506,7 +1502,11 @@ void TRndPortalAgent::CreateSunLight() // FUNCTION: SHH 0x11111a10 // FUNCTION: 
 		{
 			m_visibilityThreshold = VISIBILITY_NOT_INVISIBLE;
 			CleanHullStack(false);
+#ifdef _XBOX
+			GatherLightHulls(pLightList[i], 0);
+#else
 			AssociateLightWithSectorsAndEnvironmentGeometry(pLightList[i], 0);
+#endif
 		}
 		m_visibilityThreshold = oldVisThresh;
 	}

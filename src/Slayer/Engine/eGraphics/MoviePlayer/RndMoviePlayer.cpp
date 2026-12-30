@@ -1,3 +1,4 @@
+// flags-x360: /GS-
 #include "RndMoviePlayer.h"
 #include "../material/RndTexture.h"
 #include "../platform_specific/dx9/RndShaderLib_DX9.h"
@@ -50,19 +51,18 @@ TRndPShader* TRndMoviePlayer::m_pPxlShader_RenderCompositeMovieFrameNoAlpha;
 TSList<TRndMoviePlayer*>* TRndMoviePlayer::m_pMoviePlayerList;
 TSList<TRndMoviePlayerPlatformSpecificData*>* TRndMoviePlayer::m_pPlatformSpecficDataList;
 TSList<TRndTexture*>* TRndMoviePlayer::m_pTexturesToBeDeletedList;
+#ifdef _XBOX
+#include "../../../StdAudio/Compat/TSoundAPI.h"
+#else
 bool TRndMoviePlayer::m_bAllIOIsSuspended;
+#endif
 
 
 
 
 
 
-
-
-
-
-
-TRndMoviePlayerPlatformSpecificData::TRndMoviePlayerPlatformSpecificData() // FUNCTION: SHH 0x111757c0 // STUB: SHH360 0x82993108
+TRndMoviePlayerPlatformSpecificData::TRndMoviePlayerPlatformSpecificData() // FUNCTION: SHH 0x111757c0 // FUNCTION: SHH360 0x82993108
 {
 	m_bHasAlpha = false;
 	m_BinkHandle = NULL;
@@ -74,10 +74,10 @@ TRndMoviePlayerPlatformSpecificData::TRndMoviePlayerPlatformSpecificData() // FU
 	m_Status = 0;
 	m_ReferenceCount = 0;
 	m_pParent = NULL;
-
+#ifndef _XBOX
 	for (unsigned int i = 0; i < 4; ++i)
 		m_pDecodeTextures[i] = NULL;
-
+#endif
 	m_Status |= RND_PLATFORMMOVIE_STATUS_CLOSED;
 	m_Status &= ~RND_PLATFORMMOVIE_STATUS_OPEN;
 }
@@ -95,44 +95,44 @@ TRndMoviePlayerPlatformSpecificData::~TRndMoviePlayerPlatformSpecificData() // F
 	Close();
 }
 
-
-
-void TRndMoviePlayerPlatformSpecificData::Open(const char* pFilename, bool bSoundEnabled, bool bOpenFromMemoryFile) // FUNCTION: SHH 0x111758c0 // MATCH-PENDING: R17, one code-free statement (line 242) at X360 _d lines 169-224 (no code there; owner ruling 2026-12-11) // STUB: SHH360 0x82993148
+void TRndMoviePlayerPlatformSpecificData::Open(const char* pFilename, bool bSoundEnabled, bool bOpenFromMemoryFile) // FUNCTION: SHH 0x111758c0 // MATCH-PENDING: R17, one code-free statement (line 242) at X360 _d lines 169-224 (no code there; owner ruling 2026-12-11) // FUNCTION: SHH360 0x82993148
 {
+#ifdef _XBOX
+	ASSERT(m_BinkHandle == NULL);
 
 
-
-
+	ASSERT(! ( m_Status & RND_PLATFORMMOVIEPLAYER_STATUS_OPENED ));
+#else
 
 	ASSERT(m_BinkHandle == NULL);
 
 
 	ASSERT(! ( m_Status & RND_PLATFORMMOVIEPLAYER_STATUS_OPENED ));
-
+#endif
 	if (bSoundEnabled)
 	{
-		unsigned int trackIDs[RND_BINKSOUNDTRACK_NUMTRACKS] = { 0, 1, 2, 3, 4, 5 };
+		unsigned int trackIDsToPlay[RND_BINKSOUNDTRACK_NUMTRACKS] = { 0, 1, 2, 3, 4, 5 };
+#ifdef _XBOX
+
+
+		int retVal = BinkSetSoundSystem(BinkOpenXAudio, 0);
+		ASSERT(retVal != 0);
 
 
 
+		BinkSetSoundTrack(RND_BINKSOUNDTRACK_NUMTRACKS, trackIDsToPlay);
 
 
 
-
-
-
-
-
-
-
+#else
 		int retVal = BinkSetSoundSystem(BinkOpenDirectSound, 0);
 		ASSERT(retVal != 0);
+#endif
 	}
 	else
 	{
 		BinkSetSoundTrack(0, NULL);
 	}
-
 	unsigned int flags = 0x104400;
 	if (bOpenFromMemoryFile)
 		m_BinkHandle = BinkOpen(pFilename, flags | BINKFROMMEMORY);
@@ -142,28 +142,29 @@ void TRndMoviePlayerPlatformSpecificData::Open(const char* pFilename, bool bSoun
 
 
 
+	// Tracks are ordered front, surround, low-frequency and center.
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+#ifdef _XBOX
 	ASSERTMSG(m_BinkHandle != NULL, "Unable to open movie!");
+	if (bSoundEnabled)
+	{
+		unsigned int bins[2];
+		bins[0] = 0;
+		BinkSetMixBins(m_BinkHandle, 0, bins, 1);
+		bins[0] = 1;
+		BinkSetMixBins(m_BinkHandle, 1, bins, 1);
+		bins[0] = 4;
+		BinkSetMixBins(m_BinkHandle, 2, bins, 1);
+		bins[0] = 5;
+		BinkSetMixBins(m_BinkHandle, 3, bins, 1);
+		bins[0] = 3;
+		BinkSetMixBins(m_BinkHandle, 4, bins, 1);
+		bins[0] = 2;
+		BinkSetMixBins(m_BinkHandle, 5, bins, 1);
+	}
+#else
+	ASSERTMSG(m_BinkHandle != NULL, "Unable to open movie!");
+#endif
 
 
 
@@ -220,24 +221,23 @@ void TRndMoviePlayerPlatformSpecificData::Open(const char* pFilename, bool bSoun
 
 
 
+#ifdef _XBOX
+	// Xbox decodes directly into the two registered texture sets.
+	BinkGetFrameBuffersInfo(m_BinkHandle, &m_BinkBuffers);
 
+	ASSERT(m_BinkBuffers.TotalFrames == 2);
 
 
 
+	AllocateTexturesForBink();
 
 
 
+	BinkRegisterFrameBuffers(m_BinkHandle, &m_BinkBuffers);
 
 
-
-
-
-
-
-
-
-
-
+	BinkControlBackgroundIO(m_BinkHandle, BINKBGIORESUME);
+#else
 
 	if (0) {}
 
@@ -247,13 +247,13 @@ void TRndMoviePlayerPlatformSpecificData::Open(const char* pFilename, bool bSoun
 	AllocateTexturesForBink();
 	BinkRegisterFrameBuffers(m_BinkHandle, &m_BinkBuffers);
 	BinkControlBackgroundIO(m_BinkHandle, BINKBGIOSUSPEND);
+#endif
 	m_Status |= RND_PLATFORMMOVIE_STATUS_OPEN;
 	m_Status &= ~RND_PLATFORMMOVIE_STATUS_CLOSED;
-	m_Status |= RND_PLATFORMMOVIE_STATUS_FRAME_READY; m_Status &= ~RND_PLATFORMMOVIE_STATUS_DONE; }
-
-
-
-void TRndMoviePlayerPlatformSpecificData::OpenPreview(const char* pFilename, unsigned int& width, unsigned int& height, unsigned int& numFrames, float& frameRate, bool bOpenFromMemoryFile) // FUNCTION: SHH 0x11175b40 // STUB: SHH360 0x829933a8
+	m_Status |= RND_PLATFORMMOVIE_STATUS_FRAME_READY;
+	m_Status &= ~RND_PLATFORMMOVIE_STATUS_DONE;
+}
+void TRndMoviePlayerPlatformSpecificData::OpenPreview(const char* pFilename, unsigned int& width, unsigned int& height, unsigned int& numFrames, float& frameRate, bool bOpenFromMemoryFile) // FUNCTION: SHH 0x11175b40 // FUNCTION: SHH360 0x829933a8
 {
 	BinkSetSoundTrack(0, NULL);
 	enum { RND_BINK_PREVIEW_FLAGS = 0x08204400 };
@@ -266,9 +266,9 @@ void TRndMoviePlayerPlatformSpecificData::OpenPreview(const char* pFilename, uns
 
 
 
-
-
-
+#ifdef _XBOX
+	ASSERTMSG(binkHandle != NULL, "Bink was unable to load movie! Make sure the movie you're trying to load exists on disk!");
+#else
 
 
 
@@ -301,6 +301,7 @@ void TRndMoviePlayerPlatformSpecificData::OpenPreview(const char* pFilename, uns
 
 	ASSERTMSG(binkHandle != NULL, "Bink was unable to load movie! Make sure the movie you're trying to load exists on disk!");
 	if (binkHandle)
+#endif
 	{
 		width = binkHandle->Width;
 		height = binkHandle->Height;
@@ -308,7 +309,6 @@ void TRndMoviePlayerPlatformSpecificData::OpenPreview(const char* pFilename, uns
 		frameRate = static_cast<float>(binkHandle->FrameRate / binkHandle->FrameRateDiv);
 		BinkClose(binkHandle);
 	}
-
 
 
 
@@ -362,7 +362,7 @@ void TRndMoviePlayerPlatformSpecificData::Seek(unsigned int frameNum) // FUNCTIO
 
 }
 
-void TRndMoviePlayerPlatformSpecificData::SetVolume(unsigned int track, float volume) // FUNCTION: SHH 0x11175d90 // STUB: SHH360 0x829935a0
+void TRndMoviePlayerPlatformSpecificData::SetVolume(unsigned int track, float volume) // FUNCTION: SHH 0x11175d90 // STUB: SHH360 0x829935a0 // Xbox and PC embed different assertion or timer lines.
 {
 
 
@@ -392,7 +392,7 @@ void TRndMoviePlayerPlatformSpecificData::SetVolume(unsigned int track, float vo
 }
 
 
-void TRndMoviePlayerPlatformSpecificData::Close() // FUNCTION: SHH 0x11175e10 // STUB: SHH360 0x82994a78
+void TRndMoviePlayerPlatformSpecificData::Close() // FUNCTION: SHH 0x11175e10 // FUNCTION: SHH360 0x82994a78
 {
 
 	PrintUsageInformation();
@@ -413,7 +413,7 @@ void TRndMoviePlayerPlatformSpecificData::Close() // FUNCTION: SHH 0x11175e10 //
 			}
 		}
 	}
-
+#ifndef _XBOX
 	for (unsigned int i = 0; i < 4; ++i)
 	{
 		if (m_pDecodeTextures[i])
@@ -422,7 +422,7 @@ void TRndMoviePlayerPlatformSpecificData::Close() // FUNCTION: SHH 0x11175e10 //
 			m_pDecodeTextures[i] = NULL;
 		}
 	}
-
+#endif
 	m_Status = 0;
 	m_Status |= RND_PLATFORMMOVIE_STATUS_CLOSED;
 	m_Status &= ~RND_PLATFORMMOVIE_STATUS_OPEN;
@@ -441,7 +441,7 @@ void TRndMoviePlayerPlatformSpecificData::Close() // FUNCTION: SHH 0x11175e10 //
 
 
 }
-void TRndMoviePlayerPlatformSpecificData::DecodeNextFrame() // FUNCTION: SHH 0x11175fb0 // STUB: SHH360 0x82993628
+void TRndMoviePlayerPlatformSpecificData::DecodeNextFrame() // FUNCTION: SHH 0x11175fb0 // STUB: SHH360 0x82993628 // Xbox and PC embed different assertion or timer lines.
 {
 
 
@@ -465,7 +465,9 @@ void TRndMoviePlayerPlatformSpecificData::DecodeNextFrame() // FUNCTION: SHH 0x1
 
 		if (m_Status & RND_PLATFORMMOVIE_STATUS_FRAME_READY)
 		{
+#ifndef _XBOX
 			LockTexturesForBink();
+#endif
 			BinkDoFrame(m_BinkHandle);
 			while (BinkShouldSkip(m_BinkHandle))
 			{
@@ -477,20 +479,18 @@ void TRndMoviePlayerPlatformSpecificData::DecodeNextFrame() // FUNCTION: SHH 0x1
 				else
 					break;
 			}
-
+#ifdef _XBOX
+			FlushCacheForGPU();
+#else
 			UnlockTexturesForBink();
 			CopyDecompressedFrameToRenderableFrame();
+#endif
 			if (m_BinkHandle->FrameNum != m_BinkHandle->Frames)
 				BinkNextFrame(m_BinkHandle);
-
 			m_Status &= ~RND_PLATFORMMOVIE_STATUS_FRAME_READY;
 			m_Status |= RND_PLATFORMMOVIE_STATUS_FRAME_DECODED;
 		}
 	}
-
-
-
-
 
 
 
@@ -608,9 +608,11 @@ unsigned int TRndMoviePlayerPlatformSpecificData::GetCurrentFrameNumber() const 
 
 
 
-void TRndMoviePlayer::DecodeNextFrame() // FUNCTION: SHH 0x11176c30 // STUB: SHH360 0x82996f80
+void TRndMoviePlayer::DecodeNextFrame() // FUNCTION: SHH 0x11176c30 // FUNCTION: SHH360 0x82996f80
 {
+#ifndef _XBOX
 	if (m_pPlatformSpecficDataList)
+#endif
 	{
 		for (TSList<TRndMoviePlayerPlatformSpecificData*>::iterator it = m_pPlatformSpecficDataList->begin();
 		     it != m_pPlatformSpecficDataList->end(); ++it)
@@ -621,12 +623,10 @@ void TRndMoviePlayer::DecodeNextFrame() // FUNCTION: SHH 0x11176c30 // STUB: SHH
 		}
 	}
 
-
-
 }
 
 
-static void GetMovieFilePath(const char* pMovieFilename, TString& outPath) // FUNCTION: SHH 0x11177690 static GetMovieFilePath
+static void GetMovieFilePath(const char* pMovieFilename, TString& outPath) // FUNCTION: SHH 0x11177690 static GetMovieFilePath // FUNCTION: SHH360 0x82994b00 static GetMovieFilePath
 {
 	TFileName absoluteFileName;
 	IStandard->base.pIF->Res()->QueryPath(pMovieFilename, RESOURCETYPE_BINK_MOVIE, absoluteFileName);
@@ -652,7 +652,7 @@ static void GetMovieFilePath(const char* pMovieFilename, TString& outPath) // FU
 
 
 
-void TRndMoviePlayer::SynchronizeAndUpdateMovies() // FUNCTION: SHH 0x11176cb0 // STUB: SHH360 0x82997450
+void TRndMoviePlayer::SynchronizeAndUpdateMovies() // FUNCTION: SHH 0x11176cb0 // STUB: SHH360 0x82997450 // Xbox and PC embed different assertion or timer lines.
 {	RND_PUSH_TIMER("SynchronizeAndUpdateMovies");
 
 
@@ -841,15 +841,15 @@ void TRndMoviePlayer::SynchronizeAndUpdateMovies() // FUNCTION: SHH 0x11176cb0 /
 
 		TRndMoviePlayer* pParentMoviePlayer = pPlatformSpecificData->m_pParent;
 
-
-
-
+#ifdef _XBOX
+		unsigned int frameID = pPlatformSpecificData->GetFinishedFrameID();
 		for (unsigned int i = 0; i < 4; i++)
-
+			pParentMoviePlayer->m_currentFrame.RenderedFrame[i] = pPlatformSpecificData->m_PtrMovieFrame[frameID][i];
+#else
+		for (unsigned int i = 0; i < 4; i++)
 			pParentMoviePlayer->m_currentFrame.RenderedFrame[i] = pPlatformSpecificData->m_pDecodeTextures[i];
+#endif
 	}
-
-
 
 
 
@@ -966,7 +966,7 @@ void TRndMoviePlayer::RenderFinalCompositeFrame(TRndMoviePlayerTextureFrame& com
 
 
 }
-void TRndMoviePlayer::RenderAllCompositeFrames() // FUNCTION: SHH 0x111779b0 // STUB: SHH360 0x82996fe0
+void TRndMoviePlayer::RenderAllCompositeFrames() // FUNCTION: SHH 0x111779b0 // STUB: SHH360 0x82996fe0 // Xbox and PC embed different assertion or timer lines.
 {
 	RND_PUSH_TIMER("RenderAllCompositeFrames");
 	for (TSList<TRndMoviePlayer*>::iterator it = m_pMoviePlayerList->begin(); it != m_pMoviePlayerList->end(); ++it)
@@ -995,7 +995,7 @@ void TRndMoviePlayer::RenderAllCompositeFrames() // FUNCTION: SHH 0x111779b0 // 
 }
 
 
-void TRndMoviePlayer::RenderIntoBackBuffer() // FUNCTION: SHH 0x11177a90 // STUB: SHH360 0x82995c68
+void TRndMoviePlayer::RenderIntoBackBuffer() // FUNCTION: SHH 0x11177a90 // STUB: SHH360 0x82995c68 // Xbox and PC embed different assertion or timer lines.
 {
 	ASSERT(m_bIsFullScreen == TRUE);
 
@@ -1136,13 +1136,15 @@ unsigned int TRndMoviePlayer::GetLowestFilledIOBufferPercentage() // FUNCTION: S
 
 
 
-void TRndMoviePlayer::SetSuspendAllMovieIO(bool bSuspend) // FUNCTION: SHH 0x11177ec0 // STUB: SHH360 0x82997118
+void TRndMoviePlayer::SetSuspendAllMovieIO(bool bSuspend) // FUNCTION: SHH 0x11177ec0 // FUNCTION: SHH360 0x82997118
 {
 	unsigned int command = BINKBGIOSUSPEND;
 	if (!bSuspend)
 		command = BINKBGIORESUME;
+#ifndef _XBOX
 	m_bAllIOIsSuspended = bSuspend;
 	if (m_pPlatformSpecficDataList)
+#endif
 	{
 		for (TSList<TRndMoviePlayerPlatformSpecificData*>::iterator it = m_pPlatformSpecficDataList->begin();
 		     it != m_pPlatformSpecficDataList->end(); ++it)
@@ -1151,13 +1153,13 @@ void TRndMoviePlayer::SetSuspendAllMovieIO(bool bSuspend) // FUNCTION: SHH 0x111
 			BinkControlBackgroundIO(pData->m_BinkHandle, command);
 		}
 	}
-
 }
-
-bool TRndMoviePlayer::AreThereActiveMoviesPlaying() // FUNCTION: SHH 0x11177f60 // STUB: SHH360 0x82997188
+bool TRndMoviePlayer::AreThereActiveMoviesPlaying() // FUNCTION: SHH 0x11177f60 // FUNCTION: SHH360 0x82997188
 {
 	bool playing = false;
+#ifndef _XBOX
 	if (m_pPlatformSpecficDataList)
+#endif
 	{
 		for (TSList<TRndMoviePlayerPlatformSpecificData*>::iterator it = m_pPlatformSpecficDataList->begin();
 		     it != m_pPlatformSpecficDataList->end(); ++it)
@@ -1173,9 +1175,7 @@ bool TRndMoviePlayer::AreThereActiveMoviesPlaying() // FUNCTION: SHH 0x11177f60 
 	}
 	return playing;
 }
-
-
-TRndMoviePlayer::TRndMoviePlayer() // FUNCTION: SHH 0x11178000 // STUB: SHH360 0x82996a50
+TRndMoviePlayer::TRndMoviePlayer() // FUNCTION: SHH 0x11178000 // FUNCTION: SHH360 0x82996a50
 {
 	m_playerCommand = 0;
 	m_movieFilename = NULL;
@@ -1199,7 +1199,7 @@ TRndMoviePlayer::TRndMoviePlayer() // FUNCTION: SHH 0x11178000 // STUB: SHH360 0
 
 
 }
-TRndMoviePlayer::~TRndMoviePlayer() // FUNCTION: SHH 0x11178190 // STUB: SHH360 0x82997ba8
+TRndMoviePlayer::~TRndMoviePlayer() // FUNCTION: SHH 0x11178190 // STUB: SHH360 0x82997ba8 // Xbox and PC embed different assertion or timer lines.
 {
 	ASSERT(m_pPlatformSpecficDataList->Contains(m_pPlatformSpecficData));
 	m_pPlatformSpecficDataList->Remove(m_pPlatformSpecficData);
@@ -1270,9 +1270,11 @@ void TRndMoviePlayer::UnloadShaders() // FUNCTION: SHH 0x111784e0 // FUNCTION: S
 
 }
 
-void TRndMoviePlayer::Shutdown() // FUNCTION: SHH 0x11178520 // STUB: SHH360 0x82997ca8
+void TRndMoviePlayer::Shutdown() // FUNCTION: SHH 0x11178520 // FUNCTION: SHH360 0x82997ca8
 {
+#ifndef _XBOX
 	SetSuspendAllMovieIO(true);
+#endif
 	if (m_pMoviePlayerList)
 	{
 		for (TSList<TRndMoviePlayer*>::iterator it = m_pMoviePlayerList->begin(); it != m_pMoviePlayerList->end(); ++it)
@@ -1308,24 +1310,22 @@ void TRndMoviePlayer::Shutdown() // FUNCTION: SHH 0x11178520 // STUB: SHH360 0x8
 	UnloadShaders();
 
 
-
-
-
-
 }
 
 
-void TRndMoviePlayer::OnMapLoad() // FUNCTION: SHH 0x111788e0 // STUB: SHH360 0x829942b0
+void TRndMoviePlayer::OnMapLoad() // FUNCTION: SHH 0x111788e0 // FUNCTION: SHH360 0x829942b0
 {
+#ifdef _XBOX
+	TSoundAPI::GetSingleton()->InitializeLowLevelAudio();
+#endif
 }
-void TRndMoviePlayer::OnMapUnload() // FUNCTION: SHH 0x111788f0 // STUB: SHH360 0x82997e10
+void TRndMoviePlayer::OnMapUnload() // FUNCTION: SHH 0x111788f0 // FUNCTION: SHH360 0x82997e10
 {
 	DeleteDeferredTextures();
+#ifdef _XBOX
+	TSoundAPI::GetSingleton()->ShutdownLowLevelAudio();
+#endif
 }
-
-
-
-
 void TRndMoviePlayer::BinkDummyOpen() // FUNCTION: SHH 0x111787d0
 {
 	TString path;
@@ -1336,10 +1336,10 @@ void TRndMoviePlayer::BinkDummyOpen() // FUNCTION: SHH 0x111787d0
 	ASSERTMSG(binkHandle != NULL, "Bink was unable to load movie! Make sure the movie you're trying to load exists on disk!");
 	BinkClose(binkHandle);
 }
-
 void TRndMoviePlayer::DeleteDeferredTextures() // FUNCTION: SHH 0x11178900 // FUNCTION: SHH360 0x82997318
 {
-	for (TSList<TRndTexture*>::iterator it = m_pTexturesToBeDeletedList->begin(); it != m_pTexturesToBeDeletedList->end(); ++it)
+	for (TSList<TRndTexture*>::iterator it = m_pTexturesToBeDeletedList->begin();
+	     it != m_pTexturesToBeDeletedList->end(); ++it)
 	{
 		TRndTexture* pTexture = *it;
 		pTexture->Deallocate();
@@ -1418,7 +1418,7 @@ void TRndMoviePlayer::Pause() // FUNCTION: SHH 0x11178b80 // FUNCTION: SHH360 0x
 
 
 
-void TRndMoviePlayer::Seek(unsigned int frameNum) // FUNCTION: SHH 0x11178bb0 // STUB: SHH360 0x829943b0
+void TRndMoviePlayer::Seek(unsigned int frameNum) // FUNCTION: SHH 0x11178bb0 // STUB: SHH360 0x829943b0 // Xbox and PC embed different assertion or timer lines.
 {
 
 

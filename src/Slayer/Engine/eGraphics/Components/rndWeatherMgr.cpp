@@ -233,26 +233,26 @@ bool TRndWeatherManager::Render(TRndCamera* camera) // FUNCTION: SHH 0x1117de00 
 
 
 
-void TRndWeatherManager::SetSplashPoint(const TVector& pos, const TVector& nrm) // FUNCTION: SHH 0x1117deb0 // STUB: SHH360 0x8299b5f8
+void TRndWeatherManager::SetSplashPoint(const TVector& pos, const TVector& nrm) // FUNCTION: SHH 0x1117deb0 // FUNCTION: SHH360 0x8299b5f8
 {
 	const TVector wind(m_vWind);
+#ifdef _XBOX
+	const float fDot = Dot(nrm, wind);
+	if (fDot < 0.0f)
+#else
 	const float fDot = nrm ^ wind;
 	if (fDot < 0.0)
+#endif
 	{
 		m_RainMgr.GetRainSplashManager().AddSplash(pos);
 	}
 }
 
-
-
-
-
-
 void TRndWeatherManager::SynchronizeForMultithreading() // FUNCTION: SHH 0x1117df40 // FUNCTION: SHH360 0x8299b218
 {
 #ifdef _XBOX
 	if (m_enable)
-		m_fog[1] = m_fog[0];
+		GetRenderThreadFogData() = GetGameThreadFogData();
 #endif
 }
 

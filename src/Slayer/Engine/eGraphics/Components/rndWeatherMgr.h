@@ -76,6 +76,10 @@ public:
 	void SetSnowTextures(TResource<TRndTexture> texture);
 	void SetRainTextures(TResource<TRndTexture> diffuse, TResource<TRndTexture> normal, TResource<TRndTexture> splash);
 	TRndWeatherSnow& GetSnowManager() { return m_SnowMgr; }
+#ifdef _XBOX
+	TRndWeatherFog& GetGameThreadFogData() { return m_fog[0]; }
+	TRndWeatherFog& GetRenderThreadFogData() { return m_fog[1]; }
+#endif
 	TRndWeatherFog& GetFogManager() { return m_fog[0]; }
 	TRndWeatherParticleFog& GetParticleFogManager() { return m_particleFog; }
 	float GetIntensity() const { return m_intensity; } // FUNCTION: SHH360 0x829a1458 ?GetIntensity@TRndWeatherManager@@QBAMXZ

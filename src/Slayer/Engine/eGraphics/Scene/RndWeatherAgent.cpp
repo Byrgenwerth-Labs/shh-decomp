@@ -21,16 +21,16 @@ TRndWeatherAgent::~TRndWeatherAgent() // FUNCTION: SHH 0x11142210 // FUNCTION: S
 
 
 
-void TRndWeatherAgent::Execute() // FUNCTION: SHH 0x11142290 // STUB: SHH360 0x82960530
+void TRndWeatherAgent::Execute() // FUNCTION: SHH 0x11142290 // FUNCTION: SHH360 0x82960530
 {
+#ifdef _XBOX
+	if (g_pRndWeatherMgr && g_pRndWeatherMgr->GetRenderThreadFogData().GetEnabled())
+		g_pRndWeatherMgr->GetRenderThreadFogData().Render(TRndCameraState::GetCurrent());
+#else
 	if (g_pRndWeatherMgr && g_pRndWeatherMgr->GetFogManager().GetEnabled())
 		g_pRndWeatherMgr->GetFogManager().Render(TRndCameraState::GetCurrent());
+#endif
 }
-
-
-
-
-
 
 
 

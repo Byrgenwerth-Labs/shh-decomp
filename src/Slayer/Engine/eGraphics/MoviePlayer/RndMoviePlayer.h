@@ -14,7 +14,9 @@ struct TRndMoviePlayerPlatformSpecificData
 	unsigned int m_Status;
 	unsigned int m_ReferenceCount;
 	TRndMoviePlayer* m_pParent;
+#ifndef _XBOX
 	TRndTexture* m_pDecodeTextures[4]; // Inferred name for the PC decode textures.
+#endif
 
 	TRndMoviePlayerPlatformSpecificData();
 	~TRndMoviePlayerPlatformSpecificData();
@@ -37,10 +39,11 @@ private:
 	void AllocateTexturesForBink();
 #ifdef _XBOX
 	void FlushCacheForGPU();
-#endif
+#else
 	void LockTexturesForBink();
 	void UnlockTexturesForBink();
 	void CopyDecompressedFrameToRenderableFrame();
+#endif
 };
 struct TRndPShader;
 
@@ -110,7 +113,9 @@ private:
 	static void Shutdown();
 	static void BinkDummyOpen();
 	static void FreeGlobals();
+#ifndef _XBOX
 	static bool m_bAllIOIsSuspended;
+#endif
 	static void SynchronizeAndUpdateMovies();
 	static void DecodeNextFrame();
 	static void RenderAllCompositeFrames();

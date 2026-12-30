@@ -434,7 +434,7 @@ static int ClipLinesToPlane(TVector* pInPoints, const int numInPoints, TPlane& p
 
 
 
-int TRndConvexHull::TestCoplanarPolygonAndClip(TVector* pInPoints, const int numInPoints, TVector* pOutPoints, TRndPortal* pPortal, int numTestPlanes) const // FUNCTION: SHH 0x110e6090 // STUB: SHH360 0x82911048
+int TRndConvexHull::TestCoplanarPolygonAndClip(TVector* pInPoints, const int numInPoints, TVector* pOutPoints, TRndPortal* pPortal, int numTestPlanes) const // FUNCTION: SHH 0x110e6090 // FUNCTION: SHH360 0x82911048
 {
 	TPlane* pPlane = m_pPlanes;
 	unsigned int numPlanes = (numTestPlanes < 0) ? m_numPlanes : numTestPlanes;
@@ -445,15 +445,24 @@ int TRndConvexHull::TestCoplanarPolygonAndClip(TVector* pInPoints, const int num
 		TPlane portalPlane = pPortal->m_plane;
 		TVector normal(portalPlane.n);
 		portalPlane.n *= -1.0f;
+#ifdef _XBOX
+		portalPlane.d *= -1.0f;
+#else
 		portalPlane.d = static_cast<float>(portalPlane.d * -1.0);
+#endif
 		float distance = portalPlane.DistanceToPlane(center);
 		if (distance >= radius)
 			return 0;
 	}
 
 	TVector* pSrc = pInPoints;
-	int numPoints = numInPoints;
-	int toggle = 0;
+#ifdef _XBOX
+	unsigned int numClipPoints = numInPoints;
+	unsigned int clipVectorIndex = 0;
+#else
+	int numClipPoints = numInPoints;
+	int clipVectorIndex = 0;
+#endif
 	unsigned int planeMask = (1 << numPlanes) - 1;
 	TVector* pClipVectors[2];
 	pClipVectors[0] = static_cast<TVector*>(TRndStackPool::Push(numInPoints * sizeof(TVector) * 3, RND_MEM_ALIGN_16));
@@ -462,35 +471,26 @@ int TRndConvexHull::TestCoplanarPolygonAndClip(TVector* pInPoints, const int num
 	for (unsigned int i = 0; i < numPlanes; ++i)
 	{
 		unsigned int nextMask = planeMask >> 1;
-		toggle = (toggle + 1) & 1;
-		TVector* pDst = pClipVectors[toggle];
+		clipVectorIndex = (clipVectorIndex + 1) & 1;
+		TVector* pDst = pClipVectors[clipVectorIndex];
 		if (nextMask == 0)
 			pDst = pOutPoints;
-		numPoints = ClipLinesToPlane(pSrc, numPoints, *pPlane, pDst);
-		if (numPoints == 0)
+		numClipPoints = ClipLinesToPlane(pSrc, numClipPoints, *pPlane, pDst);
+		if (numClipPoints == 0)
 		{
 			TRndStackPool::Pop();
 			TRndStackPool::Pop();
 			return 0;
 		}
-		pSrc = pClipVectors[toggle];
+		pSrc = pClipVectors[clipVectorIndex];
 		planeMask = nextMask;
 		++pPlane;
 	}
 
 	TRndStackPool::Pop();
 	TRndStackPool::Pop();
-	return numPoints;
+	return numClipPoints;
 }
-
-
-
-
-
-
-
-
-
 
 
 

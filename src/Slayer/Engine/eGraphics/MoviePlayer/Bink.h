@@ -128,7 +128,12 @@ extern "C"
 	__declspec(dllimport) void __stdcall BinkSetSoundTrack(unsigned int trackCount, unsigned int* tracks);
 	__declspec(dllimport) BINK* __stdcall BinkOpen(const char* filename, unsigned int flags);
 	__declspec(dllimport) int __stdcall BinkGetRects(BINK* bink, unsigned int flags);
+#ifdef _XBOX
+	void* __stdcall BinkOpenXAudio(unsigned int param);
+	void __stdcall BinkSetMixBins(BINK* bink, unsigned int track, unsigned int* bins, unsigned int count);
+#else
 	__declspec(dllimport) void* __stdcall BinkOpenDirectSound(unsigned int param);
+#endif
 	__declspec(dllimport) int __stdcall BinkSetSoundSystem(BINKSNDSYSOPEN open, unsigned int param);
 	__declspec(dllimport) void __stdcall BinkGetFrameBuffersInfo(BINK* bink, BINKFRAMEBUFFERS* fbset);
 	__declspec(dllimport) void __stdcall BinkRegisterFrameBuffers(BINK* bink, BINKFRAMEBUFFERS* fbset);
