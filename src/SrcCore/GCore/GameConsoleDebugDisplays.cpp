@@ -12303,3 +12303,5 @@ template TAIPathNode const& TArray<TAIPathNode>::At(int) const;
 // FUNCTION: SHH360 0x832ddd28 static ??__FdMatch@?1??ShowGroup@TConsoleDebugDisplayStatistics@@QAAXW4EStatCategory@@AAUTVector2@@ABU3@@Z@YAXXZ
 // FUNCTION: SHH360 0x832ddd58 static ??__F?m_dNetworkInfo@TConsoleDebugDisplayNetwork@@0U?$TArray@UTNetworkInfo@@@@A@@YAXXZ
 // FUNCTION: SHH360 0x832ddd68 static ??__F?m_dTriggers@TConsoleDebugDisplayTrigger@@0U?$TArray@UTTriggerInfo@@@@A@@YAXXZ
+// FUNCTION: SHH360 0x82297590 ??0TRectangle@@QAA@MMMM@Z
+// FUNCTION: SHH360 0x822985e0 ?GetInputStream@TCommandManager@@QAAPAUTInputStream@@W4INPUT_STREAM@@@Z

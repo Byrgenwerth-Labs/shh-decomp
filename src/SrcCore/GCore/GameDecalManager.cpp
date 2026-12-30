@@ -19,7 +19,7 @@
 #include <limits.h>
 #include "XMLDataLoader.h"
 #include "../../Slayer/Engine/eGraphics/Scene/RndDecalInterface.h"
-#include "StdTimer.h"
+#include "GCoreTimers.h"
 #include "../../Slayer/StdGlobal/StdGlobalParticleEvents.h"
 #include "StdMathMatrix.h"
 #include "StdMathTrig.h"
@@ -28,7 +28,7 @@
 #include "StdMathTransform.h"
 // include: c:\slayer\pc\slayer\stdglobal
 #include "../../Slayer/Standard/PC/StdMathMatrix_pc.hpp"
-
+#include "GCoreReal.h"
 
 
 
@@ -287,7 +287,7 @@ void TDecal::Render() // FUNCTION: SHH 0x101ace70 // FUNCTION: SHH360 0x822d0c30
 
 
 
-bool TDecalTemplate::SetupDecal(TDecal& theDecal, int sequenceNumber, const TVector& worldPos, const TVector& normal, unsigned int surfaceMaterialId, const TVector& ownerFacing) // FUNCTION: SHH 0x101acee0 // STUB: SHH360 0x822d1990
+bool TDecalTemplate::SetupDecal(TDecal& theDecal, int sequenceNumber, const TVector& worldPos, const TVector& normal, unsigned int surfaceMaterialId, const TVector& ownerFacing) // FUNCTION: SHH 0x101acee0 // STUB: SHH360 0x822d1990 // The projected vectors still differ in multiply-add order.
 {
 
 
@@ -326,7 +326,7 @@ bool TDecalTemplate::SetupDecal(TDecal& theDecal, int sequenceNumber, const TVec
 
 
 
-	TTimerManager::PushTimer(__FILE__, __LINE__, "NewDecalSystem");
+	GCORE_PUSH_TIMER("NewDecalSystem");
 
 	if (theDecal.m_material != TResource<TRndMaterial>::Null)
 	{
@@ -365,7 +365,7 @@ bool TDecalTemplate::SetupDecal(TDecal& theDecal, int sequenceNumber, const TVec
 
 		TRndDecalInterface::AddDecal(theDecal.m_worldPos + theDecal.m_normal * (depth / (double)1.2f), theDecal.m_normal * -1.0f, up, depth * 2.0, theDecal.m_Width, theDecal.m_Height, surfaceNormalACosTolerance, includeNegativeTolerance, theDecal.m_material, lifetimeMS, fadeTimeMS, allowMerge);
 	}
-	TTimerManager::PopTimer(__FILE__, __LINE__);
+	GCORE_POP_TIMER();
 
 
 
@@ -437,7 +437,7 @@ void TDecal::Kill() // FUNCTION: SHH 0x101ad7a0 // FUNCTION: SHH360 0x822cfa48
 	m_bIsAlive = false;
 }
 
-void TDecal::CreateDecalGeom(const TDecalSurfaceParams* pParams, int sequenceNumber) // FUNCTION: SHH 0x101ad7c0 // STUB: SHH360 0x822d1e98
+void TDecal::CreateDecalGeom(const TDecalSurfaceParams* pParams, int sequenceNumber) // FUNCTION: SHH 0x101ad7c0 // STUB: SHH360 0x822d1e98 // Xbox inlines the four-component TRndImmPByte constructor for each basis vector.
 {
 
 	TQuat q;
@@ -471,10 +471,10 @@ void TDecal::CreateDecalGeom(const TDecalSurfaceParams* pParams, int sequenceNum
 
 	Mat.rl = m_worldPos + m_normal * offset;
 
-	V0 = X * (m_Width / 2.0) + Z * (m_Height / 2.0);
-	V1 = X * (m_Width / 2.0) - Z * (m_Height / 2.0);
-	V2 = -(X * (m_Width / 2.0)) - Z * (m_Height / 2.0);
-	V3 = -(X * (m_Width / 2.0)) + Z * (m_Height / 2.0);
+	V0 = X * (m_Width / GCORE_REAL(2.0)) + Z * (m_Height / GCORE_REAL(2.0));
+	V1 = X * (m_Width / GCORE_REAL(2.0)) - Z * (m_Height / GCORE_REAL(2.0));
+	V2 = -(X * (m_Width / GCORE_REAL(2.0))) - Z * (m_Height / GCORE_REAL(2.0));
+	V3 = -(X * (m_Width / GCORE_REAL(2.0))) + Z * (m_Height / GCORE_REAL(2.0));
 
 
 

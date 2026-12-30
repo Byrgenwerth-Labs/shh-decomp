@@ -231,6 +231,11 @@ protected:
 	TColor m_markerColor; /* +0x09C */
 }; // sizeof 0xA0
 
+#ifdef _XBOX
+inline void TTimeScrubber::SetMarker(unsigned int frame) { m_dMarkers.Add(frame); } // FUNCTION: SHH360 0x8277da18
+
+inline void TTimeScrubber::RemoveMarker(unsigned int frame) { m_dMarkers.RemoveItem(frame); } // FUNCTION: SHH360 0x8277da48
+#endif
 struct TInGameSequenceEditorCommand : public TI_C_D_D_CommandList
 {
 	virtual bool HasInputBeenUsed() const; // override, scriptsequenceeditor.cpp:3091
@@ -548,11 +553,6 @@ public:
 protected:
 	virtual void CopyThis(TI_C_D_D_Base* other); // override, scriptsequenceeditor.cpp:2824
 }; // sizeof 0x18
-
-
-
-
-
 
 
 

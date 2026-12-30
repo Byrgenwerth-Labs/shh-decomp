@@ -27,7 +27,7 @@ static inline TEInterface* IEngine() { return IStandard->base.pIF; }
 // include: c:\slayer\PC
 #include "GSound.h"
 #include "../../Slayer/Engine/eGraphics/Helpers/Rnd3DPrim.h"
-
+#include "GCoreReal.h"
 bool TGameFacialAnimation::m_bHeadTrackDebug = false;
 bool TGameFacialAnimation::m_bFacialDebug = false;
 
@@ -315,13 +315,6 @@ TGameFacialAnimation::TGameFacialAnimation() // FUNCTION: SHH 0x108735e0 // FUNC
 
 
 
-
-
-
-
-
-
-
 TGameFacialAnimation::~TGameFacialAnimation() // FUNCTION: SHH 0x10873df0 // FUNCTION: SHH360 0x8278ef98
 {
 	delete m_pFacialAnimation;
@@ -331,7 +324,7 @@ TGameFacialAnimation::~TGameFacialAnimation() // FUNCTION: SHH 0x10873df0 // FUN
 
 
 
-bool TGameFacialAnimation::Init(TGMAnimMesh* owner, const char* EyeBalls, const char* EyeBrows, const char* Eyes, const char* Mouth, const char* Head) // FUNCTION: SHH 0x10873ea0 // STUB: SHH360 0x82790bc0
+bool TGameFacialAnimation::Init(TGMAnimMesh* owner, const char* EyeBalls, const char* EyeBrows, const char* Eyes, const char* Mouth, const char* Head) // FUNCTION: SHH 0x10873ea0 // FUNCTION: SHH360 0x82790bc0
 {
 	if (owner && !m_initialized)
 	{
@@ -345,10 +338,17 @@ bool TGameFacialAnimation::Init(TGMAnimMesh* owner, const char* EyeBalls, const 
 
 		if (m_EmotionSystem.m_bInitialized)
 		{
+#ifdef _XBOX
+			m_CurrentMood = m_EmotionSystem.m_aFacialMoods[0];
+			m_CurrentMood.Init();
+			m_NextMood = m_EmotionSystem.m_aFacialMoods[0];
+			m_NextMood.Init();
+#else
 			m_CurrentMood = m_EmotionSystem.m_aFacialMoods.At(0);
 			m_CurrentMood.Init();
 			m_NextMood = m_EmotionSystem.m_aFacialMoods.At(0);
 			m_NextMood.Init();
+#endif
 			m_durationActive = false;
 			m_durationRemaining = 0.0f;
 		}
@@ -545,7 +545,7 @@ void TGameFacialAnimation::RestoreFromHandAnimation(float tweenTime) // FUNCTION
 
 
 
-void TGameFacialAnimation::TickPhonemePlayback(float elapsed) // FUNCTION: SHH 0x10874a40 // STUB: SHH360 0x8278d0d8
+void TGameFacialAnimation::TickPhonemePlayback(float elapsed) // FUNCTION: SHH 0x10874a40 // FUNCTION: SHH360 0x8278d0d8
 {
 	if (m_pPhonemeData)
 	{
@@ -593,14 +593,16 @@ void TGameFacialAnimation::TickPhonemePlayback(float elapsed) // FUNCTION: SHH 0
 
 						if (m_bInDipthong)
 						{
-							float fChangeTime = static_cast<float>((fNextTime - m_fDipthongStart) / 3.0 + m_fDipthongStart);
+							float fChangeTime = static_cast<float>((fNextTime - m_fDipthongStart) / GCORE_REAL(3.0) + m_fDipthongStart);
 							if (m_fCurrentTime < fChangeTime)
 								return;
 						}
 
 						float fConstantTween = 0.05f;
 						float fPctTween = 0.35f;
+#ifndef _XBOX
 						float fTweenTime = 0.06f;
+#endif
 
 						if (m_phonemeInfo[iCurrentViseme].m_iColumn <= 1 && eCurrentType != PHNTYPE_GLIDE)
 						{
@@ -612,19 +614,25 @@ void TGameFacialAnimation::TickPhonemePlayback(float elapsed) // FUNCTION: SHH 0
 						{
 							fConstantTween = 0.15f;
 							fPctTween = 0.35f;
+#ifndef _XBOX
 							fTweenTime = 0.078f;
+#endif
 						}
 						else if (eCurrentVisibility == PHNVIS_INVISIBLE && !bNewWord)
 						{
 							fConstantTween = 0.2f;
 							fPctTween = 0.35f;
+#ifndef _XBOX
 							fTweenTime = 0.078f;
+#endif
 						}
 						else if (iCurrentViseme == 'x' || iCurrentViseme == 'X')
 						{
 							fConstantTween = 0.2f;
 							fPctTween = 0.35f;
+#ifndef _XBOX
 							fTweenTime = 0.096f;
+#endif
 						}
 
 						float fPhonemeLength = fNextTime - m_fCurrentTime;
@@ -634,7 +642,12 @@ void TGameFacialAnimation::TickPhonemePlayback(float elapsed) // FUNCTION: SHH 0
 							fPctTween = 0.16f;
 							if (m_bInDipthong)
 							{
+#ifdef _XBOX
+								if (fPhonemeLength > 0.01f)
+									Set(FACIAL_GROUP_MOUTH, m_phonemeInfo[iCurrentViseme].m_iSecondFrame, fPhonemeLength, 0.0f, true);
+#else
 								Set(3, m_phonemeInfo[iCurrentViseme].m_iSecondFrame, 0.05f, 0.0f, true);
+#endif
 								m_bInDipthong = false;
 								return;
 							}
@@ -649,7 +662,14 @@ void TGameFacialAnimation::TickPhonemePlayback(float elapsed) // FUNCTION: SHH 0
 							m_bInDipthong = false;
 						}
 
+#ifdef _XBOX
+						if (fPhonemeLength > 0.2f)
+							fPhonemeLength = 0.2f;
+						float fTweenTime = fPhonemeLength * fPctTween + fConstantTween;
+						if (fTweenTime > 0.01f || bForce)
+#else
 						if (fTweenTime >= 0.05f || bForce)
+#endif
 						{
 							SetViseme(iCurrentViseme, fTweenTime);
 						}
@@ -698,27 +718,7 @@ void TGameFacialAnimation::TickPhonemePlayback(float elapsed) // FUNCTION: SHH 0
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-bool TGameFacialAnimation::TickPhoneme() // FUNCTION: SHH 0x10874f60 // STUB: SHH360 0x8278b918
+bool TGameFacialAnimation::TickPhoneme() // FUNCTION: SHH 0x10874f60 // FUNCTION: SHH360 0x8278b918
 {
 	bool bChanged = false;
 	int iOld = m_iCurrentPhoneme;
@@ -783,7 +783,7 @@ bool TGameFacialAnimation::TickPhoneme() // FUNCTION: SHH 0x10874f60 // STUB: SH
 
 
 
-bool TGameFacialAnimation::TickWord() // FUNCTION: SHH 0x108752d0 // STUB: SHH360 0x8278a658
+bool TGameFacialAnimation::TickWord() // FUNCTION: SHH 0x108752d0 // FUNCTION: SHH360 0x8278a658
 {
 	bool bNewWord = false;
 	int lastWordIndex = m_iCurrentWord; // RULE-EXCEPTION: R17, the original retains the starting word index.
@@ -1043,11 +1043,7 @@ void TGameFacialAnimation::PlaySequence(TString strSequence, unsigned char iSpee
 
 
 
-
-
-
-
-void TGameFacialAnimation::TickEmotion(float elapsed) // FUNCTION: SHH 0x10875ed0 // STUB: SHH360 0x8278fb20
+void TGameFacialAnimation::TickEmotion(float elapsed) // FUNCTION: SHH 0x10875ed0 // FUNCTION: SHH360 0x8278fb20
 {
 	if (m_EmotionSystem.m_bInitialized && m_pFacialAnimation)
 	{
@@ -1057,7 +1053,11 @@ void TGameFacialAnimation::TickEmotion(float elapsed) // FUNCTION: SHH 0x10875ed
 			m_durationRemaining -= elapsed;
 			if (m_durationRemaining <= 0.0f)
 			{
+#ifdef _XBOX
+				m_NextMood = m_EmotionSystem.m_aFacialMoods[0];
+#else
 				m_NextMood = m_EmotionSystem.m_aFacialMoods.At(0);
+#endif
 				if (m_rampOutInTime == 0.0f)
 				{
 					m_rampOutInTime = 0.25f;
@@ -1748,7 +1748,7 @@ template void TXMLPropertyTextStreamReader::Deserialize<TEmotionSystem>(TXMLProp
 // FUNCTION: SHH 0x1087bf30 ??4TEmotionSystem@@QAEAAU0@ABU0@@Z
 
 // Inline and compiler-generated functions emitted in this object.
-// STUB: SHH360 0x82789cc8 ?GetTime@TPhoneme@@QAAMXZ
+// FUNCTION: SHH360 0x82789cc8 ?GetTime@TPhoneme@@QAAMXZ
 // FUNCTION: SHH360 0x82789cf0 ?GetSizeOfWordData@TPhonemeData@@QAAGXZ
 // FUNCTION: SHH360 0x82789d20 ?GetPhonemeCount@TPhonemeData@@QAAGXZ
 // FUNCTION: SHH360 0x82789f48 ?XML_GetName@TEmotionSystem_Expression@@SAPBDXZ

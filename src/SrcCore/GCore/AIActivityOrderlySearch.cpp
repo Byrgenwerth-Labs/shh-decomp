@@ -491,7 +491,7 @@ bool TAIActivityOrderlySearch::AllCharactersReachedPoint() // FUNCTION: SHH 0x10
 
 
 
-void TAIActivityOrderlySearch::IgnoreMember(TAI* pAI) // FUNCTION: SHH 0x106e15d0 // STUB: SHH360 0x8266d678
+void TAIActivityOrderlySearch::IgnoreMember(TAI* pAI) // FUNCTION: SHH 0x106e15d0 // FUNCTION: SHH360 0x8266d678
 {
 	Parent::IgnoreMember(pAI);
 
@@ -510,14 +510,14 @@ void TAIActivityOrderlySearch::IgnoreMember(TAI* pAI) // FUNCTION: SHH 0x106e15d
 		m_pPointAI = 0;
 		if (m_dSearchingAI.Length() > 0)
 		{
+#ifdef _XBOX
+			m_pPointAI = m_dSearchingAI[0];
+#else
 			m_pPointAI = m_dSearchingAI.At(0);
+#endif
 		}
 	}
 }
-
-
-
-
 
 
 

@@ -1668,14 +1668,20 @@ const char* HavokAnimationAPI::THavokAnimData::GetFacialBoneName(int boneIndex) 
 	return GetBoneName(boneIndex, m_pHKAnimContainer->m_animations[m_facialAnimIndex]);
 }
 
-void HavokAnimationAPI::SlayerTM2MayaTM(TMatrix4& transform) // FUNCTION: SHH 0x10fc0000 // STUB: SHH360 0x822430a8
+void HavokAnimationAPI::SlayerTM2MayaTM(TMatrix4& transform) // FUNCTION: SHH 0x10fc0000 // FUNCTION: SHH360 0x822430a8
 {
+#ifdef _XBOX
+	transform.rx.y *= -1.0f;
+	transform.rx.z *= -1.0f;
+	transform.ry.x *= -1.0f;
+	transform.rz.x *= -1.0f;
+#else
 	transform.rx.y *= -1.0;
 	transform.rx.z *= -1.0;
 	transform.ry.x *= -1.0;
 	transform.rz.x *= -1.0;
+#endif
 }
-
 int HavokAnimationAPI::THavokSkeletonData::GetBoneIndex(const char* boneName) // FUNCTION: SHH 0x10fc23c0 // FUNCTION: SHH360 0x82245af8
 {
 	for (int boneIndex = 0; boneIndex < m_numBones; ++boneIndex)
@@ -1685,7 +1691,6 @@ int HavokAnimationAPI::THavokSkeletonData::GetBoneIndex(const char* boneName) //
 	}
 	return -1;
 }
-
 bool HavokAnimationAPI::THavokSkeletonData::GetBoneGroupTCBAnimTarget(const TIDString& name, TCBoneAnimTarget& target) // FUNCTION: SHH 0x10fc2800 // FUNCTION: SHH360 0x82245fb0
 {
 	const int handle = TBoneGroupManager::Instance()->GetBoneGroupInstanceHandle(name, this);
@@ -1697,7 +1702,6 @@ bool HavokAnimationAPI::THavokSkeletonData::GetBoneGroupTCBAnimTarget(const TIDS
 	}
 	return false;
 }
-
 // Descriptive name for the file-local Havok matrix conversion.
 static void HavokMatrixToSlayer(const float* matrix, TMatrix4& transform) // FUNCTION: SHH 0x10fbf240 static HavokMatrixToSlayer
 {
@@ -1706,25 +1710,21 @@ static void HavokMatrixToSlayer(const float* matrix, TMatrix4& transform) // FUN
 	transform.rz.Set(matrix[8], matrix[9], matrix[10]);
 	transform.rl.Set(matrix[12], matrix[13], matrix[14]);
 }
-
 void HavokAnimationAPI::THavokSkeletonData::GetBoneRefPoseS(int boneIndex, TVector& scale) // FUNCTION: SHH 0x10fc3020 // FUNCTION: SHH360 0x82246850
 {
 	hkVector4& boneScale = m_pHKSkeleton->m_referencePose[boneIndex].m_scale;
 	scale.Set(boneScale(0), boneScale(1), boneScale(2));
 }
-
 void HavokAnimationAPI::THavokSkeletonData::GetBoneRefPoseR(int boneIndex, TQuat& rotation) // FUNCTION: SHH 0x10fc30b0 // FUNCTION: SHH360 0x82246888
 {
 	hkVector4& boneRotation = m_pHKSkeleton->m_referencePose[boneIndex].m_rotation.m_vec;
 	rotation.Set(boneRotation(0), boneRotation(1), boneRotation(2), -boneRotation(3));
 }
-
 void HavokAnimationAPI::THavokSkeletonData::GetBoneRefPoseT(int boneIndex, TVector& translation) // FUNCTION: SHH 0x10fc3170 // FUNCTION: SHH360 0x822468c8
 {
 	hkVector4& boneTranslation = m_pHKSkeleton->m_referencePose[boneIndex].m_translation;
 	translation.Set(boneTranslation(0), boneTranslation(1), boneTranslation(2));
 }
-
 void HavokAnimationAPI::THavokSkeletonData::GetBoneRefPoseM(int boneIndex, TMatrix4& transform) // FUNCTION: SHH 0x10fc3200 // FUNCTION: SHH360 0x82246900
 {
 	float matrix[16];
@@ -2377,7 +2377,7 @@ const char* HavokAnimationAPI::THavokAnimData::GetBoneName(int iBone, const hkaS
 
 
 
-void HavokAnimationAPI::ExtractEulerFunc(TEulerRotationOrder eRotOrder, const hkQuaternion& q, TVector& E) // FUNCTION: SHH 0x10fc00b0 // STUB: SHH360 0x82243148
+void HavokAnimationAPI::ExtractEulerFunc(TEulerRotationOrder eRotOrder, const hkQuaternion& q, TVector& E) // FUNCTION: SHH 0x10fc00b0 // FUNCTION: SHH360 0x82243148
 {
 	hkVector4 zero(0.0f, 0.0f, 0.0f, 0.0f);
 	hkTransform tm(q, zero);

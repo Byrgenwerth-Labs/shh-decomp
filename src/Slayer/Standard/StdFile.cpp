@@ -219,7 +219,7 @@ void TArchiveReadFile::SetSerializeBufferConstraint(void* pBuffer, unsigned int 
 }
 
 
-void TArchiveReadFile::ConstrainSerializeToBuffer(void* pOutputBuffer, int bytesToRead, TConstraintBuffer& Stream) // FUNCTION: SHH 0x100a9c70 // STUB: SHH360 0x827d1df8
+void TArchiveReadFile::ConstrainSerializeToBuffer(void* pOutputBuffer, int bytesToRead, TConstraintBuffer& Stream) // FUNCTION: SHH 0x100a9c70 // FUNCTION: SHH360 0x827d1df8
 {
 	if (bytesToRead <= 0)
 		return;
@@ -282,19 +282,19 @@ void TArchiveReadFile::ConstrainSerializeToBuffer(void* pOutputBuffer, int bytes
 	}
 }
 
-void TArchiveReadFile::ConstrainSerializeToTime(TConstraintTime& Time) // FUNCTION: SHH 0x100a85b0 // STUB: SHH360 0x827d0b90
+void TArchiveReadFile::ConstrainSerializeToTime(TConstraintTime& Time) // FUNCTION: SHH 0x100a85b0 // FUNCTION: SHH360 0x827d0b90
 {
+#ifdef _XBOX
+	const float elapsed = TTimerManager::GetClocksDeltaAndConvertMs(Time.startMark) / 1000.0f;
+#else
 	const float elapsed = TTimerManager::GetClocksDeltaAndConvertMs(Time.startMark) / 1000.0;
+#endif
 	if (elapsed > Time.duration)
 	{
 		Threading_Sleep(1.0f, false);
 		Time.startMark = TTimerManager::GetClocks();
 	}
 }
-
-
-
-
 void TArchiveReadFile::Serialize(void* pBuffer, int len) // FUNCTION: SHH 0x100a9eb0 // FUNCTION: SHH360 0x827d1fd8
 {
 	if (m_pConstraintBuffer)

@@ -315,15 +315,15 @@ void TEmotionSystem_Expression::Play() // FUNCTION: SHH 0x10cb94b0 // FUNCTION: 
 	for (int i = 0; i < 5; i++)
 		m_pPoses[i] = 0;
 }
-
-
-
-
-float TEmotionSystem_Expression::GetCurrentTween(unsigned char iChannel) // FUNCTION: SHH 0x10cb9510 // STUB: SHH360 0x827e6408
+float TEmotionSystem_Expression::GetCurrentTween(unsigned char iChannel) // FUNCTION: SHH 0x10cb9510 // FUNCTION: SHH360 0x827e6408
 {
 	if (m_pPoses[iChannel])
 	{
+#ifdef _XBOX
+		return m_pPoses[iChannel]->m_iTween / 1000.0f / (m_iSpeed / 100.0f);
+#else
 		return m_pPoses[iChannel]->m_iTween / 1000.0 / (m_iSpeed / 100.0);
+#endif
 	}
 	else
 	{
@@ -341,16 +341,16 @@ float TEmotionSystem_Expression::GetCurrentFrame(unsigned char iChannel) // FUNC
 
 }
 
-float TEmotionSystem_Expression::GetCurrentWeight(unsigned char iChannel) // FUNCTION: SHH 0x10cb95b0 // STUB: SHH360 0x827e64b8
+float TEmotionSystem_Expression::GetCurrentWeight(unsigned char iChannel) // FUNCTION: SHH 0x10cb95b0 // FUNCTION: SHH360 0x827e64b8
 {
 	if (m_pPoses[iChannel])
+#ifdef _XBOX
+		return m_pPoses[iChannel]->m_iWeight / 256.0f;
+#else
 		return m_pPoses[iChannel]->m_iWeight / 256.0;
+#endif
 	return 0.0f;
-
-
-
 }
-
 TEmotionSystem_FacialSequence* TEmotionSystem::GetSequenceByName(TIDString strSequence) // FUNCTION: SHH 0x10cb9600 // Open. The lookup and return calls agree, but the retail stack frame is larger. // FUNCTION: SHH360 0x827e75e8
 {
 	unsigned short i = static_cast<unsigned short>(-1);
@@ -395,7 +395,7 @@ float TEmotionSystem_FacialMood::GetPoseFrame(short iChannel) // FUNCTION: SHH 0
 
 
 
-float TEmotionSystem_FacialMood::GetPoseWeight(short iChannel) // FUNCTION: SHH 0x10cb9850 // STUB: SHH360 0x827e6d30
+float TEmotionSystem_FacialMood::GetPoseWeight(short iChannel) // FUNCTION: SHH 0x10cb9850 // FUNCTION: SHH360 0x827e6d30
 {
 	if (m_iCurrentExpressionIndex[iChannel] >= 0)
 	{

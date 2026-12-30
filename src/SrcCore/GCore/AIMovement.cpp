@@ -529,39 +529,39 @@ void TAIMovement::UpdateMovementStatus() // FUNCTION: SHH 0x10697660 // FUNCTION
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-void TAIMovement::CalculateStickInput_Standard() // FUNCTION: SHH 0x10697670 // STUB: SHH360 0x8263d738
+void TAIMovement::CalculateStickInput_Standard() // FUNCTION: SHH 0x10697670 // FUNCTION: SHH360 0x8263d738
 {
+
+
+
 	const TVector& vDest = m_vDest;
 	TVector vAbsoluteDir = vDest - m_pAI->GetPosition();
 	m_pAI->GetOrientationPlane().ProjectVector(vAbsoluteDir, vAbsoluteDir);
 	vAbsoluteDir.Normalize();
+#ifdef _XBOX
 	ASSERTMSG(vAbsoluteDir.ValidNumbers(), "Invalid stick input.");
+#else
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	ASSERTMSG(vAbsoluteDir.ValidNumbers(), "Invalid stick input.");
+#endif
 	m_pAI->GetBrain()->Set_MovementDir(vAbsoluteDir);
 }
-
 
 
 

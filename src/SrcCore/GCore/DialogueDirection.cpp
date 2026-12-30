@@ -18,7 +18,7 @@
 #include "../GMesh/GMMesh.h"
 #include "../../Slayer/Standard/StdPhoneme.h"
 #include "GObjects/XMLSpecialFXManager.h"
-
+#include "GCoreReal.h"
 
 
 
@@ -85,7 +85,7 @@ static inline int ClampStartWord(unsigned short startAfterWord, int lastWord)
 	return startAfterWord <= lastWord ? startAfterWord : lastWord;
 }
 
-void TDialogueEvent::QueryEvent(int index, float startTime, float currentTime, float delta, TDialogueEngine& engine) // FUNCTION: SHH 0x1011e300 // STUB: SHH360 0x82266e08
+void TDialogueEvent::QueryEvent(int index, float startTime, float currentTime, float delta, TDialogueEngine& engine) // FUNCTION: SHH 0x1011e300 // FUNCTION: SHH360 0x82266e08
 {
 	float elapsed = currentTime - startTime;
 
@@ -105,7 +105,7 @@ void TDialogueEvent::QueryEvent(int index, float startTime, float currentTime, f
 			{
 				unsigned short startAfterWord = ClampStartWord(static_cast<unsigned short>(m_startAfterWord), pPhonemeData->GetWordCount() - 1);
 				TPhonemeWord* word = pPhonemeData->GetWord(startAfterWord);
-				m_startTime = MMin(static_cast<float>(word->GetStartTime() + 1.0), word->GetFinishTime());
+				m_startTime = MMin(static_cast<float>(word->GetStartTime() + GCORE_REAL(1.0)), word->GetFinishTime());
 			}
 
 			if (m_startTime == 0.0f)
@@ -119,7 +119,11 @@ void TDialogueEvent::QueryEvent(int index, float startTime, float currentTime, f
 						wordCount++;
 				}
 				float duration = engine.Playing[i].StopTime - engine.Playing[i].StartTime;
+#ifdef _XBOX
+				m_startTime = (static_cast<float>(MMin(wordCount, m_startAfterWord)) / wordCount) * duration;
+#else
 				m_startTime = static_cast<float>((duration / static_cast<float>(wordCount)) * static_cast<float>(MMin(wordCount, m_startAfterWord)));
+#endif
 
 				if (!engine.m_bSkipping)
 				{
@@ -134,7 +138,11 @@ void TDialogueEvent::QueryEvent(int index, float startTime, float currentTime, f
 		}
 	}
 
+#ifdef _XBOX
+	if (m_startTime <= elapsed && ((m_duration <= 0.0f && m_startTime > elapsed - delta) || (m_duration > 0.0f && m_startTime + m_duration > elapsed)))
+#else
 	if (m_startTime <= elapsed && ((m_duration <= 0.0f && m_startTime > elapsed - delta) || (m_duration > 0.0f && elapsed < m_startTime + m_duration)))
+#endif
 	{
 		switch (m_type)
 		{
@@ -145,14 +153,6 @@ void TDialogueEvent::QueryEvent(int index, float startTime, float currentTime, f
 				break;
 			if (index == engine.CurrentLineIndex)
 			{
-
-
-
-
-
-
-
-
 				ASSERTMSG(m_index >= 0 && m_index < engine.DialogueDirections.m_cameraDirections.Length(), TErrorString("Camera direction index %d out of bounds!", m_index));
 				const TCameraDirection& CD = engine.DialogueDirections.m_cameraDirections[m_index];
 				if (&CD != engine.CurrentCameraDirection)
@@ -614,8 +614,8 @@ template TDialogueLine& TArray<TDialogueLine>::At(int);
 template TDialoguePlaying& TArray<TDialoguePlaying>::At(int);
 
 // Inline and compiler-generated functions emitted in this object.
-// STUB: SHH360 0x822652f8 ?GetStartTime@TPhonemeWord@@QAAMXZ
-// STUB: SHH360 0x82265320 ?GetFinishTime@TPhonemeWord@@QAAMXZ
+// FUNCTION: SHH360 0x822652f8 ?GetStartTime@TPhonemeWord@@QAAMXZ
+// FUNCTION: SHH360 0x82265320 ?GetFinishTime@TPhonemeWord@@QAAMXZ
 // FUNCTION: SHH360 0x82265348 ?GetWordCount@TPhonemeData@@QAAGXZ
 // FUNCTION: SHH360 0x82265370 ?ShouldHeadTrackDuringGestures@TGameFacialAnimation@@QBA_NXZ
 // FUNCTION: SHH360 0x82265378 ?GetDefaultSequenceCategory@TSequence@scripting@@QBAABU?$TBitField@$0GA@@@XZ

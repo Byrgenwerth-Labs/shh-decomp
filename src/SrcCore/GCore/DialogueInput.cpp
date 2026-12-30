@@ -20,11 +20,11 @@ ICharacter* gPlayer; // GLOBAL: SHH 0x11a729fc
 #include "GObjects/CharScriptImplement.h"
 #include "AIBrain.h"
 #include "StdAssert.h"
+#include "GCoreReal.h"
 TTalker* gTalker; // GLOBAL: SHH 0x11a729f0
 bool gbBlockTTP; // GLOBAL: SHH 0x11a729f8
 bool gbUse; // GLOBAL: SHH 0x11a729f9
 bool bNoActionLevel; // GLOBAL: SHH 0x11a72a00
-
 struct TDialogueInputFuncTable
 {
 	int m_typeIndex;
@@ -222,7 +222,7 @@ void L_GetSortedTalkerList(ICharacter* player, TArray<IObject*>& dList, TArray<T
 
 
 
-ICharacter* TDialogueEngine::GetTalkToCharacter(ICharacter* player) // FUNCTION: SHH 0x10145760 // STUB: SHH360 0x82287f18
+ICharacter* TDialogueEngine::GetTalkToCharacter(ICharacter* player) // FUNCTION: SHH 0x10145760 // FUNCTION: SHH360 0x82287f18
 {
 	TArray<TTalker> dTalkerList;
 	TArray<IObject*> dList;
@@ -242,9 +242,15 @@ ICharacter* TDialogueEngine::GetTalkToCharacter(ICharacter* player) // FUNCTION:
 		{
 			if (talker.m_distance < t.m_triggerRange)
 			{
-				if ((float)t.m_facing * 0.5 > talker.m_facingAngle)
+#ifdef _XBOX
+				if (talker.m_facingAngle < (float)t.m_facing * GCORE_REAL(0.5))
 				{
-					if ((float)t.m_playerFacing * 0.5 > talker.m_playerFacingAngle)
+					if (talker.m_playerFacingAngle < (float)t.m_playerFacing * GCORE_REAL(0.5))
+#else
+				if ((float)t.m_facing * GCORE_REAL(0.5) > talker.m_facingAngle)
+				{
+					if ((float)t.m_playerFacing * GCORE_REAL(0.5) > talker.m_playerFacingAngle)
+#endif
 					{
 						if (!talker.m_pCharacter->GetEnemy(true))
 						{
@@ -256,21 +262,15 @@ ICharacter* TDialogueEngine::GetTalkToCharacter(ICharacter* player) // FUNCTION:
 			}
 		}
 	}
-
 	return 0;
 }
-
-
-
 void TDialogueEngine::DialogueInputTick(float deltaTime) // FUNCTION: SHH 0x10145990 // FUNCTION: SHH360 0x82288200
 {
 	if (!m_bEnabled)
 		return;
-
 	gPlayer = rtti_cast<ICharacter>(TGO::GetPlayer());
 	if (!gPlayer || ICutscene::GetCurrent() || m_bSkipping)
 		return;
-
 	bNoActionLevel = false;
 	ILevelProperties* pLevel = ILevelProperties::GetGlobalInstance();
 	if (pLevel)

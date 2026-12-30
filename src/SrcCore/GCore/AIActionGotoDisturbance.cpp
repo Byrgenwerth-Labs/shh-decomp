@@ -12,7 +12,7 @@
 #ifdef _XBOX
 #include "StdBitField.h"
 #endif
-
+#include "GCoreReal.h"
 
 
 
@@ -97,14 +97,14 @@ void TAIActionGotoDisturbance::SetDynPlanWSPreconditions(TAI* pAI, TAIWorldState
 
 
 
-float GetDisturbanceDistanceThreshold(TAI* pAI) // FUNCTION: SHH 0x1067b500 // STUB: SHH360 0x8262b480
+float GetDisturbanceDistanceThreshold(TAI* pAI) // FUNCTION: SHH 0x1067b500 // FUNCTION: SHH360 0x8262b480
 {
-	float fThreshold = (MMax((float)(pAI->m_pCharacter->GetPrimaryBoundRadius() * 4.0), 48.0f));
+	float fThreshold = (MMax((float)(pAI->m_pCharacter->GetPrimaryBoundRadius() * GCORE_REAL(4.0)), 48.0f));
 	return fThreshold;
 
 }
 
-void TAIActionGotoDisturbance::ActivateAction(TAI* pAI, TAIWorldState& worldState) // FUNCTION: SHH 0x1067b570 // STUB: SHH360 0x8262b6d8
+void TAIActionGotoDisturbance::ActivateAction(TAI* pAI, TAIWorldState& worldState) // FUNCTION: SHH 0x1067b570 // FUNCTION: SHH360 0x8262b6d8
 {
 	Parent::ActivateAction(pAI, worldState);
 

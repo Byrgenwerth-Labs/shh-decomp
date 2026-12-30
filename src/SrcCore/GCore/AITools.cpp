@@ -34,7 +34,7 @@
 #include "../GMesh/GMMesh.h"
 #include "StdMathBound.h"
 #undef GetObject
-
+#include "GCoreReal.h"
 unsigned int TAITools::m_nRayCastCount = 0;
 unsigned int TAITools::m_nNumWorldStateProps = 0;
 
@@ -1699,7 +1699,7 @@ TVector TAITools::ClosestPointOnLineToPosition(const TVector& vStart, const TVec
 
 
 
-bool TAITools::GetObjectExtents(unsigned int hObject, TArray<TVector>& dExtents, const TVector& vFromPos) // FUNCTION: SHH 0x106152f0 // STUB: SHH360 0x825e0630
+bool TAITools::GetObjectExtents(unsigned int hObject, TArray<TVector>& dExtents, const TVector& vFromPos) // FUNCTION: SHH 0x106152f0 // FUNCTION: SHH360 0x825e0630
 {
 	IObject* pObject = TGO::GetObject(hObject, false);
 	ICharacter* pChar = FastCharacterCast(pObject);
@@ -1733,7 +1733,7 @@ bool TAITools::GetObjectExtents(unsigned int hObject, TArray<TVector>& dExtents,
 				TVector vRight = vForward % TVector::UNITY;
 				dExtents.Add(vAABBCenter);
 
-				unsigned int nNumIterations = (unsigned int)(Ceil((vMax - vMin).Length() * 0.5) / 60.0);
+				unsigned int nNumIterations = (unsigned int)(Ceil((vMax - vMin).Length() * GCORE_REAL(0.5)) / GCORE_REAL(60.0));
 				TVector vDirection = vRight * 5.0f;
 				for (int iIter = 1; iIter <= nNumIterations; ++iIter)
 				{

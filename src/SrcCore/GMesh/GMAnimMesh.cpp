@@ -687,7 +687,7 @@ void TGMAnimMesh::ForceIKUpdate() // FUNCTION: SHH 0x10bf1a60 // FUNCTION: SHH36
 
 #include "../../Slayer/StdGlobal/StdGlobalParams.h"
 #include "../GCore/GObjects/GO.h"
-void TGMAnimMesh::Update_Base(const TMatrix4& modelToWorld, float elapsed, float scale, const TVector& vRndBoundOffset) // FUNCTION: SHH 0x10befa00 // STUB: SHH360 0x82e938c0
+void TGMAnimMesh::Update_Base(const TMatrix4& modelToWorld, float elapsed, float scale, const TVector& vRndBoundOffset) // FUNCTION: SHH 0x10befa00 // STUB: SHH360 0x82e938c0 // Xbox inlines GetBlendShapeWeights and its blend shape data assertion.
 {
 
 	if (TGO::InTimeFreezeMode() && elapsed == 0.0f && !m_cinematicAnim.IsPtrValid())
@@ -778,9 +778,11 @@ void TGMAnimMesh::Update_Base(const TMatrix4& modelToWorld, float elapsed, float
 		{
 			m_pModel->VisualHint_SetDisableBlendShapeFade(true);
 			m_pSkeletonState->RemoveAllReps();
-
+#ifdef _XBOX
+			m_slots[0].SetFullBoneGroup(this, m_slots);
+#else
 			m_slots.At(0).SetFullBoneGroup(this, m_slots);
-
+#endif
 			if (m_slots.Length() >= CBG_HEAD)
 			{
 				if (m_slots[CBG_EYEBALLS].m_active)
@@ -804,43 +806,44 @@ void TGMAnimMesh::Update_Base(const TMatrix4& modelToWorld, float elapsed, float
 					m_slots[CBG_MOUTH].AddAnimReps(m_pSkeletonState, m_bIsBlinking, m_bIsTalking);
 				}
 			}
-
+#ifdef _XBOX
+			TAnimationAPI::TAnimationRep rep(m_cinematicAnim, m_slots[0].GetBoneGroup(), 0.0f, 1.0f);
+#else
 			TAnimationAPI::TAnimationRep rep(m_cinematicAnim, m_slots.At(0).GetBoneGroup(), 0.0f, 1.0f);
-
+#endif
 
 			float duration = TAnimationAPI::Anim_GetLength(m_cinematicAnim);
 			m_cinematicAnimTime = MClamp(m_cinematicAnimTime, 0.0f, duration);
 
 			rep.SetTime(m_cinematicAnimTime);
 
-
 			rep.SetWeight(1.0f);
 
 			m_pSkeletonState->AddRep(rep);
-
 			if (m_slots.Length() >= CBG_HEAD)
 			{
-
 				if (TAnimationAPI::Anim_HasFacialAnimData(m_cinematicAnim))
 				{
+#ifdef _XBOX
+					TAnimationAPI::TAnimationRep repFacialBrows(m_cinematicAnim, m_slots[CBG_EYEBROWS].GetBoneGroup(), 0.0f, 1.0f);
+					TAnimationAPI::TAnimationRep repFacialBalls(m_cinematicAnim, m_slots[CBG_EYEBALLS].GetBoneGroup(), 0.0f, 1.0f);
+					TAnimationAPI::TAnimationRep repFacialEyeLids(m_cinematicAnim, m_slots[CBG_EYES].GetBoneGroup(), 0.0f, 1.0f);
+					TAnimationAPI::TAnimationRep repFacialMouth(m_cinematicAnim, m_slots[CBG_MOUTH].GetBoneGroup(), 0.0f, 1.0f);
+#else
 					TAnimationAPI::TAnimationRep repFacialBrows(m_cinematicAnim, m_slots.At(CBG_EYEBROWS).GetBoneGroup(), 0.0f, 1.0f);
 					TAnimationAPI::TAnimationRep repFacialBalls(m_cinematicAnim, m_slots.At(CBG_EYEBALLS).GetBoneGroup(), 0.0f, 1.0f);
 					TAnimationAPI::TAnimationRep repFacialEyeLids(m_cinematicAnim, m_slots.At(CBG_EYES).GetBoneGroup(), 0.0f, 1.0f);
 					TAnimationAPI::TAnimationRep repFacialMouth(m_cinematicAnim, m_slots.At(CBG_MOUTH).GetBoneGroup(), 0.0f, 1.0f);
+#endif
 
 					repFacialBrows.SetTime(m_cinematicAnimTime);
 					repFacialBalls.SetTime(m_cinematicAnimTime);
 					repFacialEyeLids.SetTime(m_cinematicAnimTime);
 					repFacialMouth.SetTime(m_cinematicAnimTime);
-
 					repFacialBrows.SetWeight(1.0f - m_slots[CBG_EYEBROWS].m_tweenInOutWeight);
 					repFacialBalls.SetWeight(1.0f - m_slots[CBG_EYEBALLS].m_tweenInOutWeight);
 					repFacialEyeLids.SetWeight(1.0f - m_slots[CBG_EYES].m_tweenInOutWeight);
 					repFacialMouth.SetWeight(1.0f - m_slots[CBG_MOUTH].m_tweenInOutWeight);
-
-
-
-
 
 					repFacialBrows.SetIsFacialFlag(true);
 					repFacialBalls.SetIsFacialFlag(true);
@@ -858,18 +861,15 @@ void TGMAnimMesh::Update_Base(const TMatrix4& modelToWorld, float elapsed, float
 		{
 
 			m_pModel->VisualHint_SetDisableBlendShapeFade(true);
-
-
+#ifdef _XBOX
+			m_slots[0].SetOrUpdateFullBoneGroup(this, m_slots);
+#else
 			m_slots.At(0).SetOrUpdateFullBoneGroup(this, m_slots);
-
-
-
-
+#endif
 
 			UpdateSkeletonStateAnimReps();
 		}
 	}
-
 	TTimerManager::SetTimer("HavokAnimUpdate");
 
 	if (!m_bSkipSkeletonUpdate)

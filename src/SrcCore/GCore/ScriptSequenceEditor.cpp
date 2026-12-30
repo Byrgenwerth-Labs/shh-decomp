@@ -277,7 +277,7 @@ bool TInGameSequenceEditor::Init() // FUNCTION: SHH 0x10856d00 // STUB: SHH360 0
 
 
 
-void TInGameSequenceEditor::DrawDebugInfo(const TRectangle& rectangle, const TVector2& textExtent) // FUNCTION: SHH 0x10857920 // STUB: SHH360 0x82784ef8 // Xbox inlines the camera offset transform and uses different temporary slots.
+void TInGameSequenceEditor::DrawDebugInfo(const TRectangle& rectangle, const TVector2& textExtent) // FUNCTION: SHH 0x10857920 // FUNCTION: SHH360 0x82784ef8
 {
 
 	m_bIgnoreEvents = false;
@@ -529,14 +529,6 @@ void TInGameSequenceEditor::DrawDebugInfo(const TRectangle& rectangle, const TVe
 
 
 
-
-
-
-
-
-
-
-
 		if ((m_moveEventForwardtCommand.On(true) || m_moveEventForwardtCommand.Held(true)) && TGO::Interface_MasterCamera()->Debug_IsCameraLocked())
 		{
 			MoveSelectedEvents(1);
@@ -559,28 +551,40 @@ void TInGameSequenceEditor::DrawDebugInfo(const TRectangle& rectangle, const TVe
 
 
 
-
-
-
-
 		if (m_bPlayFromCursor && m_currentPlayFromCursorFrame == -1)
 		{
 			m_currentPlayFromCursorFrame = m_timeScrubber.GetCurrentFrame();
+#ifdef _XBOX
+			m_timeScrubber.SetMarker(m_currentPlayFromCursorFrame);
+#else
 			m_timeScrubber.m_dMarkers.Add(m_currentPlayFromCursorFrame);
+#endif
 		}
 		else if (!m_bPlayFromCursor && m_currentPlayFromCursorFrame != -1)
 		{
+#ifdef _XBOX
+			m_timeScrubber.RemoveMarker(m_currentPlayFromCursorFrame);
+#else
 			m_timeScrubber.m_dMarkers.RemoveItem(m_currentPlayFromCursorFrame);
+#endif
 			m_currentPlayFromCursorFrame = -1;
 		}
 		if (m_bPlayToCursor && m_currentPlayToCursorFrame == -1)
 		{
 			m_currentPlayToCursorFrame = m_timeScrubber.GetCurrentFrame();
+#ifdef _XBOX
+			m_timeScrubber.SetMarker(m_currentPlayToCursorFrame);
+#else
 			m_timeScrubber.m_dMarkers.Add(m_currentPlayToCursorFrame);
+#endif
 		}
 		else if (!m_bPlayToCursor && m_currentPlayToCursorFrame != -1)
 		{
+#ifdef _XBOX
+			m_timeScrubber.RemoveMarker(m_currentPlayToCursorFrame);
+#else
 			m_timeScrubber.m_dMarkers.RemoveItem(m_currentPlayToCursorFrame);
+#endif
 			m_currentPlayToCursorFrame = -1;
 		}
 
@@ -618,10 +622,6 @@ void TInGameSequenceEditor::DrawDebugInfo(const TRectangle& rectangle, const TVe
 		if (m_deleteEventCommand.On(true))
 			DeleteSelectedEvents();
 		break;
-
-
-
-
 
 
 	case EDITALLSEUQENCESSTATE:

@@ -31,13 +31,13 @@ namespace _UI { struct TUILightScreenItem; }
 #include "../GMesh/GMMeshSpec.h"
 #include "../GMesh/GMAnimMesh.h"
 #include "../../Slayer/Engine/eGraphics/VisualHints/RndVisualHint_Lerp.h"
+#include "GCoreReal.h"
 // flags-x360: /D RND_EXTERNAL
 // flags: /D RND_EXTERNAL
 namespace _UI
 {
 const char* FINALBLEND_TYPES[] = { "RND_FINALBLEND_REPLACE", "RND_FINALBLEND_ALPHA", "RND_FINALBLEND_MULTIPLY", "RND_FINALBLEND_ADD", "RND_FINALBLEND_SUBTRACT", "RND_FINALBLEND_ADD_ALPHA", "RND_FINALBLEND_MULTIPLY_ADD", NULL };
 }
-
 
 _UI::TUIScreenItem::TUIScreenItem(_UI::TUIScreenItem* pParent, _UI::TUIScreen* pScreen) // FUNCTION: SHH 0x107fabf0 // FUNCTION: SHH360 0x82732a90
 	: m_position(0.0f, 0.0f, 0.0f), m_alpha(1.0f), m_bVisible(true)
@@ -1649,16 +1649,16 @@ void _UI::TUIHeavyTextureScreenItem::SetUV(float minU, float maxU, float minV, f
 	m_lowerRightV = maxV;
 }
 
-void _UI::ScaleForResolution(TVector& screenPositon) // FUNCTION: SHH 0x108002c0 // STUB: SHH360 0x8272e650
+void _UI::ScaleForResolution(TVector& screenPositon) // FUNCTION: SHH 0x108002c0 // FUNCTION: SHH360 0x8272e650
 {
-	float scale = (float)IStandard->base.pIF->pDynamicParams->ScreenResWidth / 1280.0;
-
+#ifdef _XBOX
+	float scale = (float)IStandard->base.pIF->pStaticParams->vidRes / GCORE_REAL(1280.0);
+#else
+	float scale = (float)IStandard->base.pIF->pDynamicParams->ScreenResWidth / GCORE_REAL(1280.0);
+#endif
 	screenPositon.x *= scale;
 	screenPositon.y *= scale;
 }
-
-
-
 
 
 
@@ -1726,7 +1726,7 @@ void _UI::TUILightScreenItem::Init() // FUNCTION: SHH 0x108005d0 // STUB: SHH360
 
 
 
-void _UI::TUILightScreenItem::Tick(float elapsed) // FUNCTION: SHH 0x10800690 // STUB: SHH360 0x827318e8
+void _UI::TUILightScreenItem::Tick(float elapsed) // FUNCTION: SHH 0x10800690 // FUNCTION: SHH360 0x827318e8
 {
 	TUIScreenItem::Tick(elapsed);
 

@@ -1500,3 +1500,4 @@ template void TSList<TGameNetDebugAttachedClient*>::Clear();
 // FUNCTION: SHH360 0x832ddeb8 static ??__FdFloatTokens@?BK@??ProcessInternalCommand@TGameNetDebugServer@@IAA_NPAUTGameNetDebugAttachedClient@@ABUTString@@@Z@YAXXZ
 // FUNCTION: SHH360 0x832ddec8 static ??__FdFloatTokens@?9??ProcessInternalCommand@TGameNetDebugServer@@IAA_NPAUTGameNetDebugAttachedClient@@ABUTString@@@Z@YAXXZ
 // FUNCTION: SHH360 0x832dded8 static ??__FdTokens@?1??ProcessInternalCommand@TGameNetDebugServer@@IAA_NPAUTGameNetDebugAttachedClient@@ABUTString@@@Z@YAXXZ
+// FUNCTION: SHH360 0x8230d550 ?IsGameReinitializing@TResourceManager@@QAA_NXZ

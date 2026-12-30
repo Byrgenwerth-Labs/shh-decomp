@@ -18,9 +18,9 @@ static inline TEInterface* IEngine()
 #define MAX_BUFFERED_EVENTS MAX_INPUT_FRAMES
 #include "IRumbleRecorder.h"
 #include "../../Slayer/Engine/eGraphics/system/rndDeviceManager.h"
+#include "GCoreReal.h"
 float autoValue1 = 0.0f;
 float autoValue2 = 0.0f;
-
 
 
 
@@ -3100,7 +3100,7 @@ void TRumble::ApplyEnvelope() // FUNCTION: SHH 0x1010f7c0 // Verify the attack a
 	}
 }
 
-void TRumble::Play() // FUNCTION: SHH 0x1010f8b0 // STUB: SHH360 0x82257c80
+void TRumble::Play() // FUNCTION: SHH 0x1010f8b0 // FUNCTION: SHH360 0x82257c80
 {
 	float rMotor1 = m_rForce;
 	float rMotor2 = m_rForce;
@@ -3108,9 +3108,9 @@ void TRumble::Play() // FUNCTION: SHH 0x1010f8b0 // STUB: SHH360 0x82257c80
 
 
 	if (m_rPan > 0.0)
-		rMotor1 *= 1.0 - m_rPan;
+		rMotor1 *= GCORE_REAL(1.0) - m_rPan;
 	if (m_rPan < 0.0)
-		rMotor2 *= 1.0 + m_rPan;
+		rMotor2 *= GCORE_REAL(1.0) + m_rPan;
 
 	IEngine()->Input()->SetMotorSpeed(m_device, m_bDevID, rMotor1, rMotor2);
 }

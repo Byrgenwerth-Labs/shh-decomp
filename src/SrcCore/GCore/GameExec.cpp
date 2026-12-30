@@ -6724,3 +6724,4 @@ template bool TResource<TRndModel>::IsResourceValid() const;
 
 // FUNCTION: SHH360 0x832dddb8 static ??__F__s_statName@?EC@??Render@TGame@@QAAX_N0M@Z@YAXXZ
 // FUNCTION: SHH360 0x822d9958 static ValidateName
+// FUNCTION: SHH360 0x822de970 ??0TColor@@QAA@ABUTRGB@@@Z

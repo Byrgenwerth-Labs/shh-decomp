@@ -52,17 +52,29 @@ struct TPhonemeData
 
 inline float TPhonemeWord::GetStartTime()
 {
+#ifdef _XBOX
+	return static_cast<float>(startTime) / 1000.0f;
+#else
 	return static_cast<float>(static_cast<float>(startTime) / 1000.0);
+#endif
 }
 
 inline float TPhonemeWord::GetFinishTime()
 {
+#ifdef _XBOX
+	return static_cast<float>(finishTime) / 1000.0f;
+#else
 	return static_cast<float>(static_cast<float>(finishTime) / 1000.0);
+#endif
 }
 
 inline float TPhoneme::GetTime()
 {
+#ifdef _XBOX
+	return static_cast<float>(time) / 1000.0f;
+#else
 	return static_cast<float>(static_cast<float>(time) / 1000.0);
+#endif
 }
 
 #endif
