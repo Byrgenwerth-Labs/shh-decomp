@@ -1,11 +1,12 @@
+// cwd-x360: SrcCore\GMesh
+// include-x360: ..\..
+#ifdef _XBOX
+#include <slayer\standard\TXMLPropertyFormatter.h> // FUNCTION: SHH360 0x82e97888 static ValidateName
+#endif
 #include "GMBoneGroup.h"
 #include "StdDynArray.hpp"
 #include "StdSequenceOptimizers.hpp"
 #include "TXMLPropertyFormatter.hpp"
-#include "StdSimple.h"
-#include "StdMem_Track.h"
-#include "XMLDataLoader.h"
-#include "StdFileName.h"
 #include "../../Slayer/StdGlobal/EGInterface.h"
 const TIDString& BONE_GROUP_NAMES(int index) // FUNCTION: SHH 0x10bfebb0 // FUNCTION: SHH360 0x82e98598
 {
@@ -40,11 +41,10 @@ const TIDString& BONE_GROUP_NAMES(int index) // FUNCTION: SHH 0x10bfebb0 // FUNC
 		TIDStringLiteral("AUX6"),
 		TIDString()
 	};
-
 	ASSERT(index>=0 && index<sizeof(BONE_GROUP_NAMES)/sizeof(BONE_GROUP_NAMES[0]));
 	return BONE_GROUP_NAMES[index];
 }
-
+#include "XMLDataLoader.h"
 TBoneNameSerializer::TBoneGroupList* TGMBoneGroupFactory::m_pBoneGroupList = 0;
 TArray<TGMBoneGroupFactory::TBoneGroupsEntry> TGMBoneGroupFactory::m_boneGroups;
 

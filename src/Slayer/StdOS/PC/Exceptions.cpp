@@ -1,4 +1,4 @@
-// Exceptions.cpp -- Windows exception filtering, map symbols and stack reports.
+// flags-x360: /GS-
 #define _WIN32_WINNT 0x0501
 #include "Exceptions.h"
 #ifndef _XBOX
@@ -16,13 +16,13 @@
 #include <xbdm.h>
 #include "../../StdGlobal/StdGlobalParams.h"
 #include "../../Standard/StdAssert.h"
+#include "../../Standard/StdMem_CallstackHelper.h"
 #else
 struct TDllInfo
 {
 	TDllInfo(char* name) : Name(name) {}
 	TString Name;
 };
-
 struct TFunctionInfo
 {
 	TFunctionInfo(const char* name, unsigned int address, unsigned int dllIndex, unsigned int section, unsigned int offset)
@@ -47,8 +47,16 @@ TArray<TFunctionInfo> MapFileFunctions; // GLOBAL: SHH 0x11b7b76c
 #endif
 static LPTOP_LEVEL_EXCEPTION_FILTER s_previousFilter;
 #ifdef _XBOX
-void ParseMapFile(char* filename, int count, unsigned long* addresses);
-EXCEPTION_DISPOSITION _except_handler(EXCEPTION_RECORD*, void*, CONTEXT*, void*);
+struct LogEntry
+{
+	char functionName[128];
+	unsigned int baseAddress;
+	unsigned int offset;
+	unsigned int segment;
+	unsigned int address;
+};
+
+void BootLauncher();
 #else
 static BOOL (WINAPI* s_symCleanup)(HANDLE);
 static BOOL (WINAPI* s_stackWalk)(DWORD, HANDLE, HANDLE, LPSTACKFRAME, PVOID, PREAD_PROCESS_MEMORY_ROUTINE,
@@ -1168,162 +1176,154 @@ void LogOtherCrashInfo() // FUNCTION: SHH360 0x82c52440
 	}
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+void ParseMapFile(char* name, int stackCount, unsigned long* stack) // STUB: SHH360 0x82c52630 // The short name copy reverses the indexed load operands.
+{
+	unsigned int segment, offset, address;
+	char buffer[1024];
+	char tokenlist[64][256];
+	unsigned int update_address = 0;
+	char lastName[128];
+	char* buf;
+	char* tok;
+	int tokencount;
+	int functionsFound = 0;
+	int HereComeSegments = 0;
+	LogEntry logEntries[20];
+	// LogCallStack captures at most twenty stack entries.
+	for (int i = 0; i < stackCount; ++i)
+	{
+		logEntries[i].functionName[0] = 0;
+		logEntries[i].address = stack[i];
+	}
+
+	unsigned int lastAddress = 0;
+
+	FILE* f = fopen(name, "rb");
+	if (!f)
+	{
+		IStandard->base.pLog(TErrorString("LoadMapFile, can't open %s", name).GetBuffer());
+		return;
+	}
+
+	int HereComesAddress = 0;
+	// Match each stack address with the preceding public symbol.
+	while (!feof(f) && functionsFound < stackCount)
+	{
+		if (fgets(buffer, sizeof(buffer), f))
+		{
+			buf = buffer;
+			tokencount = 0;
+			while (*buf)
+			{
+				while (*buf == ' ' || *buf == '\t' || *buf == '\r' || *buf == '\n')
+					buf++;
+				if (isalpha(*buf) || *buf == '_' || *buf == '\\' || *buf == '$' || *buf == '?' || *buf == '@')
+				{
+					tok = tokenlist[tokencount];
+					while (*buf != ' ' && (isalnum(*buf) || *buf == '_' || *buf == '@' || *buf == '\\' || *buf == '$' || *buf == '?'))
+						*tok++ = *buf++;
+					*tok++ = 0;
+					tokencount++;
+				}
+				else if (isdigit(*buf))
+				{
+					tok = tokenlist[tokencount];
+					while (isalnum(*buf))
+						*tok++ = *buf++;
+					*tok++ = 0;
+					tokencount++;
+				}
+				else if (*buf)
+				{
+					tok = tokenlist[tokencount++];
+					*tok++ = *buf++;
+					*tok++ = 0;
+				}
+			}
+			if (HereComesAddress)
+			{
+				// The first blank line follows the header, the second ends the list.
+				if (tokencount == 0)
+				{
+					HereComesAddress--;
+				}
+				else
+				{
+					sscanf(tokenlist[0], "%x", &segment);
+					sscanf(tokenlist[2], "%x", &offset);
+					sscanf(tokenlist[4], "%x", &address);
+
+					for (int i = 0; i < stackCount; ++i)
+					{
+						if (logEntries[i].address >= lastAddress && logEntries[i].address < address)
+						{
+							// The original records the next symbol's address
+							// along with the preceding symbol's name.
+							++functionsFound;
+							logEntries[i].baseAddress = address;
+							logEntries[i].segment = segment;
+							logEntries[i].offset = offset;
+							strcpy(logEntries[i].functionName, lastName);
+						}
+					}
+
+					lastAddress = address;
+					if (strlen(tokenlist[3]) < sizeof(lastName))
+						strcpy(lastName, tokenlist[3]);
+					else
+					{
+						strncpy(lastName, tokenlist[3], sizeof(lastName) - 1);
+						lastName[sizeof(lastName) - 1] = 0;
+					}
+				}
+			}
+			else if (tokencount > 2)
+			{
+
+				if (_stricmp(tokenlist[0], "Preferred") == 0 && _stricmp(tokenlist[1], "load") == 0)
+				{
+					if (update_address)
+					{
+						sscanf(tokenlist[4], "%x", &address);
+						IStandard->base.pLog(TErrorString("  DLL prefered address %x", address).GetBuffer());
+						update_address -= address;
+					}
+				}
+				else if (_stricmp(tokenlist[0], "Address") == 0 && _stricmp(tokenlist[1], "Publics") == 0)
+					HereComesAddress = 2;
+				else if (_stricmp(tokenlist[0], "Start") == 0)
+					HereComeSegments = 1; // The original never tests this flag.
+			}
+		}
+	}
+	fclose(f);
+
+	bool mainFound = false;
+
+	for (int i = stackCount - 1; i >= 0; --i)
+	{
+		if (logEntries[i].functionName[0])
+		{
+			if (mainFound)
+			{
+				if (i > 0)
+				{
+					IStandard->base.pLog(TErrorString("%s + 0x%X", *LogFunctionName(logEntries[i].functionName),
+						logEntries[i].baseAddress - logEntries[i].address).GetBuffer());
+				}
+				else
+				{
+					IStandard->base.pLog(TErrorString("TOS=>%s + 0x%X", *LogFunctionName(logEntries[i].functionName),
+						logEntries[i].baseAddress - logEntries[i].address).GetBuffer());
+				}
+			}
+			else if (!_memicmp(logEntries[i].functionName, "main", 4))
+				mainFound = true;
+		}
+		else
+			IStandard->base.pLog(TErrorString("0x%08X <Unknown function>", logEntries[i].address).GetBuffer());
+	}
+}
 
 #endif
 void LogCallStack(unsigned long CrashPtr, void* ESP_MAX, unsigned int ExceptionCode) // FUNCTION: SHH 0x10c0e230 // ORIGINAL-ASM: original PC inline __asm reading esp (checked _alloca(0), _AddressOfReturnAddress and VC8 intrin.h under /Od /Ob1: none emits mov [ebp-1ch],esp; X360 Exceptions.cpp:1330-1364 captures PPC r1 for PPC frame walk); needs owner ruling on counting ORIGINAL-ASM functions // FUNCTION: SHH360 0x82c52c68 // ORIGINAL-ASM: PPC frame walk saves r1 at entry.
@@ -1393,55 +1393,55 @@ void LogCallStack(unsigned long CrashPtr, void* ESP_MAX, unsigned int ExceptionC
 #endif
 }
 
+#ifdef _XBOX
+EXCEPTION_DISPOSITION _except_handler(EXCEPTION_RECORD* ExceptionRecord, void* EstablisherFrame, CONTEXT* ContextRecord, void* DispatcherContext) // FUNCTION: SHH360 0x82c52de0
+{
+	IStandard->base.pLog(TErrorString("-------------------------------------").GetBuffer());
+	IStandard->base.pLog(TErrorString("<MSG TYPE=3>").GetBuffer());
 
+	IStandard->base.pLog(TErrorString("EXCEPTION: 0x%X - %s", ExceptionRecord->ExceptionCode, GetExceptionName(ExceptionRecord->ExceptionCode)).GetBuffer());
+	IStandard->base.pLog(TErrorString("-------------------------------------").GetBuffer());
+	IStandard->base.pLog(TErrorString("MAP FILE STACK").GetBuffer());
+	IStandard->base.pLog(TErrorString("-------------------------------------").GetBuffer());
 
+	LogCallStack(reinterpret_cast<unsigned long>(ExceptionRecord->ExceptionAddress), EstablisherFrame, ExceptionRecord->ExceptionCode);
+	IStandard->base.pLog(TErrorString("-------------------------------------").GetBuffer());
+	IStandard->base.pLog(TErrorString("SLAYER MAP STACK").GetBuffer());
+	IStandard->base.pLog(TErrorString("-------------------------------------").GetBuffer());
 
+	unsigned int aAddr[10];
+	char szTemp[512];
+	char szBuffer[1024];
+	TStdMem_MapFileInterface::TStackEntry entries[10];
 
+	aAddr[0] = ContextRecord->Iar;
+	unsigned int* frame = reinterpret_cast<unsigned int*>(ContextRecord->Gpr1);
+	frame = reinterpret_cast<unsigned int*>(*frame);
 
+	// The saved link register is eight bytes below the caller's stack pointer.
+	for (int i = 1; i < 10 && frame; ++i)
+	{
+		aAddr[i] = frame[-2];
+		frame = reinterpret_cast<unsigned int*>(*frame);
+	}
 
+	TStdMem_MapFileInterface::GetCallstackInfoForAddresses("d:\\slayer_r.map", aAddr, 10, entries);
 
+	for (unsigned int i = 0; i < 10; ++i)
+	{
+		sprintf(szTemp, "<0x%8x> %-30s [+%xh]", aAddr[i], entries[i].m_functionName, entries[i].m_addressOffset);
+		sprintf(szBuffer, "%s %30s", szTemp, entries[i].m_moduleName);
+		IStandard->base.pLog(szBuffer);
+		printf(szBuffer); // The original passes the formatted stack entry as the format string.
+	}
+	IStandard->base.pLog(TErrorString("-------------------------------------").GetBuffer());
 
+	LogOtherCrashInfo();
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+	BootLauncher();
+	return ExceptionContinueSearch;
+}
+#endif
 
 
 

@@ -1,21 +1,21 @@
+// include: c:\slayer\PC
+#ifdef _XBOX
+#include "Slayer/Standard/TXMLPropertyFormatter.h" // FUNCTION: SHH360 0x82bb9d28 static ValidateName
+#include <TXMLPropertyFormatter.hpp>
+#endif
 #include "StdAudioDecoder.h"
 #include "../../StdAudioPlayer.h"
 #include "../../StdAudioEvent.h"
 #include "../../StdAudioPatch.h"
 #include "../../StdAudioPlug.h"
 #include "../../StdAudioGroup.h"
-#include "../../../Standard/StdMemory.h"
 #include "StdAudioDebug.h"
 #include "../../StdAudioFilter.h"
-namespace
-{
+namespace {
 // Inferred name for the decoder's unset length and offset.
 const double unknownTime = -1.0;
-
 enum { SA_DEFAULT_DECODER_INPUT_PATCH_LENGTH = 32768 };
 }
-
-
 StdAudio::StdAudioDecoder::StdAudioDecoder() // FUNCTION: SHH 0x10c31b80 // FUNCTION: SHH360 0x82bb9fe8
 {
 	m_pbInput = 0;

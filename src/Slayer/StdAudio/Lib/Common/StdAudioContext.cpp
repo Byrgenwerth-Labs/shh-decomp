@@ -1,15 +1,15 @@
+#ifdef _XBOX
+#include "Slayer/Standard/TXMLPropertyFormatter.h" // FUNCTION: SHH360 0x82bb3868 static ValidateName
+#endif
 #include "StdHashMulti.h"
 #include "StdAudioContext.h"
 #include <slayer/standard/TXMLPropertyFormatter.hpp>
 #include "StdAudioEvent.h"
 #include "StdAudioEventPool.h"
 #include "StdAudioFactory.h"
-#include "StdAudioLockAuto.h"
 #include "StdAudioMemory.h"
 #include "StdAudioReaper.h"
 #include "StdAudioSpeaker.h"
-#include "../../../Standard/StdSimple.h"
-#include "../../../Standard/StdMemory.h"
 #include "../../../StdGlobal/EGInterface.h"
 #include "../../../Standard/StdTimer.h"
 #include "../PC-Win32/StdAudioClockPCWin32.h"
@@ -17,9 +17,9 @@
 // include: c:\slayer\PC\Slayer\Standard
 using namespace StdAudio;
 // include: c:\slayer\pc\slayer\stdaudio
-// GLOBAL: SHH 0x11b7bfc0
-StdAudioContext* StdAudio::g_pDefaultStdAudioContext;
+StdAudioContext* StdAudio::g_pDefaultStdAudioContext; // GLOBAL: SHH 0x11b7bfc0
 // include: c:\slayer\pc
+#include "StdAudioLockAuto.h"
 namespace {
 const int CONTEXT_ID = 0xFF00; const int FIRST_STATIC_ID = 0x10F00;
 const int FIRST_DYNAMIC_ID = 0x11F00; const unsigned int NUM_STARTUP_PASSES = 5;

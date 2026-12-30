@@ -1280,8 +1280,7 @@ void TTimerManagerContext::LogTimer(TArray<TTimer*>& dOutTimer, TTimer* pTimer, 
 				(pTimer->ownedInfo.time + childrenTime) * 0.001f, pTimer->ownedInfo.count,
 				pTimer->ownedInfo.time * 0.001f, pTimer->desc));
 		else
-			display.Append(TString("%6.3f x%3d  '%s'",
-				pTimer->ownedInfo.time * 0.001f, pTimer->ownedInfo.count, pTimer->desc));
+			display.Append(TString("%6.3f x%3d  '%s'", pTimer->ownedInfo.time * 0.001f, pTimer->ownedInfo.count, pTimer->desc));
 		if (pFileHandle)
 			StdFile::Serialize(*pFileHandle, display.Length(), (void*)display.GetBufPtr());
 		else
@@ -1298,7 +1297,8 @@ void TTimerManagerContext::LogTimer(TArray<TTimer*>& dOutTimer, TTimer* pTimer, 
 		}
 	}
 }
-bool TTimerManagerContext::GetTimerStack(const char** dDesc, int& count, int maxCount) // FUNCTION: SHH 0x10c1b620 // STUB: SHH360 0x82c5d528 // Xbox assertions occur 106 lines later than on PC.
+#ifndef _XBOX
+bool TTimerManagerContext::GetTimerStack(const char** dDesc, int& count, int maxCount) // FUNCTION: SHH 0x10c1b620
 {
 	count = 0;
 	ASSERT(maxCount);
@@ -1309,10 +1309,6 @@ bool TTimerManagerContext::GetTimerStack(const char** dDesc, int& count, int max
 	}
 	for (int i = iTimerStackCount - 1; i >= 0 && count < maxCount; --i)
 	{
-#ifdef _XBOX
-		dDesc[count] = dStack[i]->desc;
-		++count;
-#else
 		if (dStack[i])
 		{
 			dDesc[count] = dStack[i]->desc;
@@ -1323,14 +1319,10 @@ bool TTimerManagerContext::GetTimerStack(const char** dDesc, int& count, int max
 			dDesc[count] = "Invalid timer";
 			++count;
 		}
-#endif
 	}
 	return true;
 }
-
-
-
-
+#endif
 
 float TTimerManagerContext::SumChildrenTime(TTimer* pTimer) // FUNCTION: SHH 0x10c1b1e0 // FUNCTION: SHH360 0x82c5d4a8
 {
@@ -1343,8 +1335,6 @@ float TTimerManagerContext::SumChildrenTime(TTimer* pTimer) // FUNCTION: SHH 0x1
 	}
 	return total;
 }
-
-
 
 
 
@@ -1413,14 +1403,24 @@ bool TTimerManagerContext::SetProfileTimerName(const char* pName) // FUNCTION: S
 	return pProfileTimer != 0;
 }
 
-
-
-
-
-
-
-
-
+#ifdef _XBOX
+bool TTimerManagerContext::GetTimerStack(const char** dDesc, int& count, int maxCount) // FUNCTION: SHH360 0x82c5d528
+{
+	count = 0;
+	ASSERT(maxCount);
+	if (pCurrent)
+	{
+		dDesc[count] = pCurrent->desc;
+		++count;
+	}
+	for (int i = iTimerStackCount - 1; i >= 0 && count < maxCount; --i)
+	{
+		dDesc[count] = dStack[i]->desc;
+		++count;
+	}
+	return true;
+}
+#endif
 
 
 

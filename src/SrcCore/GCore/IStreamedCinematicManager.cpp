@@ -1372,8 +1372,6 @@ exitTick:
 	const int nSubtitles = m_subtitleLines.Length(); // R36: The PC build leaves the subtitle count unused.
 }
 
-
-
 void IStreamedCinematicManager::Pre_ElapseDirector() // FUNCTION: SHH 0x1076e510 // FUNCTION: SHH360 0x826d2370
 {
 	if (!IsPlaying())
@@ -1388,7 +1386,6 @@ void IStreamedCinematicManager::Pre_ElapseDirector() // FUNCTION: SHH 0x1076e510
 		}
 	}
 }
-
 
 void IStreamedCinematicManager::ClearStreamedCinematic() // FUNCTION: SHH 0x1076e5b0 // FUNCTION: SHH360 0x826d4948
 {
@@ -1421,13 +1418,11 @@ void IStreamedCinematicManager::InitStreamedCinematic() // FUNCTION: SHH 0x1076e
 		TIDString idName(pName);
 		bool isDuplicate = false;
 		for (int j = 0, n = m_dObject.Length(); j < n; ++j)
-		{
 			if (m_dObject[j].m_name == idName)
 			{
 				isDuplicate = true;
 				break;
 			}
-		}
 		if (isDuplicate)
 			continue;
 		pObject = TGO::GetObjectByName(idName);
@@ -1468,6 +1463,37 @@ void IStreamedCinematicManager::InitStreamedCinematic() // FUNCTION: SHH 0x1076e
 	}
 }
 
+#ifdef _XBOX
+void IStreamedCinematicManager::LoadEventManager(const TString& resource) // STUB: SHH360 0x826d10b8
+{
+	if (!m_pEventManager)
+	{
+		m_pEventManager = TCinEventManager::Create(resource, this);
+		ASSERTMSG(m_pEventManager, TErrorString("Failed to load queried CinEvent XML file '%s'", *resource));
+	}
+}
+void IStreamedCinematicManager::PreCacheEventManager(const TString& resource) // STUB: SHH360 0x826d1160
+{
+	m_pEventManager = TCinEventManager::Create(resource, this);
+	ASSERTMSG(m_pEventManager, TErrorString("Failed to load queried CinEvent XML file '%s' during precache", *resource));
+}
+bool IStreamedCinematicManager::PlayStreamedCinematic() // FUNCTION: SHH360 0x826d65a8
+{
+	if (m_cinematicOrder > 0)
+		static_cast<ICinematicLoader*>(ICinematicLoader::GetSingleton())->EnsureLoaded(m_cinematicOrder - 1);
+	if (!HasCinematic())
+		return true;
+	m_iTick = 0;
+	m_cineMusic.Reset();
+	if (m_assetData.IsPtrValid())
+	{
+		if (!m_looping)
+		{
+			if (IsStreamingCinePlaying() && !m_playingIndex)
+				return false;
+			ASSERT(!IsStreamingCinePlaying() || m_playingIndex);
+		}
+#else
 
 
 
@@ -1483,33 +1509,7 @@ void IStreamedCinematicManager::InitStreamedCinematic() // FUNCTION: SHH 0x1076e
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-void IStreamedCinematicManager::LoadEventManager(const TString& resource) // FUNCTION: SHH 0x1076eb30 // STUB: SHH360 0x826d10b8
+void IStreamedCinematicManager::LoadEventManager(const TString& resource) // FUNCTION: SHH 0x1076eb30
 {
 	if (!m_pEventManager)
 	{
@@ -1518,7 +1518,7 @@ void IStreamedCinematicManager::LoadEventManager(const TString& resource) // FUN
 		ASSERTMSG(m_pEventManager, TErrorString("Failed to load queried CinEvent XML file '%s'", *resource));
 	}
 }
-void IStreamedCinematicManager::PreCacheEventManager(const TString& resource) // FUNCTION: SHH 0x1076ec20 // STUB: SHH360 0x826d1160
+void IStreamedCinematicManager::PreCacheEventManager(const TString& resource) // FUNCTION: SHH 0x1076ec20
 {
 	m_pEventManager = TCinEventManager::Create(resource, this);
 
@@ -1584,9 +1584,9 @@ void IStreamedCinematicManager::PreCacheEventManager(const TString& resource) //
 
 
 
-bool IStreamedCinematicManager::PlayStreamedCinematic() // FUNCTION: SHH 0x1076ed00 // STUB: SHH360 0x826d65a8
+bool IStreamedCinematicManager::PlayStreamedCinematic() // FUNCTION: SHH 0x1076ed00
 {
-#ifndef _XBOX
+
 	if (!m_strCinematicStream.IsEmpty() && ContainsCameraData())
 	{
 		_UI::IUIManager* pUI = _UI::IUIManager::Instance();
@@ -1596,7 +1596,7 @@ bool IStreamedCinematicManager::PlayStreamedCinematic() // FUNCTION: SHH 0x1076e
 			return false;
 		}
 	}
-#endif
+
 	if (m_cinematicOrder > 0)
 		static_cast<ICinematicLoader*>(ICinematicLoader::GetSingleton())->EnsureLoaded(m_cinematicOrder - 1);
 
@@ -1612,6 +1612,7 @@ bool IStreamedCinematicManager::PlayStreamedCinematic() // FUNCTION: SHH 0x1076e
 				return false;
 			ASSERT(!IsStreamingCinePlaying() || m_playingIndex);
 		}
+#endif
 		if (m_played && !m_retriggerable)
 			return false;
 

@@ -20,7 +20,7 @@ const float DefaultVolumeMax = 0.0f;
 
 
 
-StdAudio::StdAudioGain::StdAudioGain() // FUNCTION: SHH 0x10c3d030 // STUB: SHH360 0x82bc12f8
+StdAudio::StdAudioGain::StdAudioGain() // FUNCTION: SHH 0x10c3d030 // FUNCTION: SHH360 0x82bc12f8
 {
 
 	m_fVolume = DefaultVolume;
@@ -46,7 +46,7 @@ StdAudio::StdAudioGain::~StdAudioGain() // FUNCTION: SHH 0x10c3d140 // FUNCTION:
 {
 }
 
-StdAudio::SA_ERROR StdAudio::StdAudioGain::PollControlPatches() // FUNCTION: SHH 0x10c3d1b0 // STUB: SHH360 0x82bc13f0
+StdAudio::SA_ERROR StdAudio::StdAudioGain::PollControlPatches() // FUNCTION: SHH 0x10c3d1b0 // FUNCTION: SHH360 0x82bc13f0
 {
 	m_fVolumeEnd = m_fVolume + m_fRandomVolMod;
 	m_fVolumeStart = m_fVolumeEnd;
@@ -63,17 +63,17 @@ StdAudio::SA_ERROR StdAudio::StdAudioGain::PollControlPatches() // FUNCTION: SHH
 	m_fVolumeEnd = StdAudioMath::DecibelsToVoltage(m_fVolumeEnd) * m_fPause;
 	if (m_pPauseTrimmer && !m_pPauseTrimmer->IsSlewing())
 	{
+#ifdef _XBOX
+		if (m_fPause == DefaultVolume && m_State == SA_PROCESS_PAUSING)
+#else
 		if (m_fPause == 0.0 && m_State == SA_PROCESS_PAUSING)
+#endif
 			m_State = SA_PROCESS_PAUSE;
 		if (m_fPause == 1.0 && m_State == SA_PROCESS_UNPAUSING)
 			m_State = SA_PROCESS_PLAY;
 	}
 	return SA_ERROR_OK;
 }
-
-
-
-
 StdAudio::SA_ERROR StdAudio::StdAudioGain::Attach() // FUNCTION: SHH 0x10c3d3b0 // FUNCTION: SHH360 0x82bc15a0
 {
 	m_ppfInput = CacheInputPatch<StdAudioPatchFloat>("Input");
@@ -106,7 +106,7 @@ StdAudio::SA_ERROR StdAudio::StdAudioGain::Detach() // FUNCTION: SHH 0x10c3d4d0 
 
 }
 
-StdAudio::SA_ERROR StdAudio::StdAudioGain::ProcessEvent(StdAudio::StdAudioEvent* pCurrentEvent) // FUNCTION: SHH 0x10c3d540 // STUB: SHH360 0x82bc1dd0
+StdAudio::SA_ERROR StdAudio::StdAudioGain::ProcessEvent(StdAudio::StdAudioEvent* pCurrentEvent) // FUNCTION: SHH 0x10c3d540 // FUNCTION: SHH360 0x82bc1dd0
 {
 	switch (pCurrentEvent->m_EventType)
 	{
@@ -282,7 +282,7 @@ StdAudio::SA_ERROR StdAudio::StdAudioGain::ProcessEvent(StdAudio::StdAudioEvent*
 
 
 
-unsigned int StdAudio::StdAudioGain::CalculateRequestedInputSamples(unsigned int nActualOutputSamples) // FUNCTION: SHH 0x10c3da20 // STUB: SHH360 0x82bc1720
+unsigned int StdAudio::StdAudioGain::CalculateRequestedInputSamples(unsigned int nActualOutputSamples) // FUNCTION: SHH 0x10c3da20 // FUNCTION: SHH360 0x82bc1720
 {
 	if (m_fVolumeStart != m_fVolumeEnd)
 		m_fVolumeAccel = (m_fVolumeEnd - m_fVolumeStart) / nActualOutputSamples;
@@ -296,7 +296,7 @@ unsigned int StdAudio::StdAudioGain::CalculateRequestedInputSamples(unsigned int
 }
 
 
-void StdAudio::StdAudioGain::Render(unsigned int& nActualInputSamples, float*& pfInput, unsigned int& nActualOutputSamples, float*& pfOutput) // FUNCTION: SHH 0x10c3da90 // STUB: SHH360 0x82bc1770
+void StdAudio::StdAudioGain::Render(unsigned int& nActualInputSamples, float*& pfInput, unsigned int& nActualOutputSamples, float*& pfOutput) // FUNCTION: SHH 0x10c3da90 // FUNCTION: SHH360 0x82bc1770
 {
 	float fVolume = m_fVolumeStart;
 	if (fVolume == 0.0)
@@ -427,7 +427,7 @@ void StdAudio::StdAudioGain::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION
 }
 
 
-void StdAudio::StdAudioGain::SerializeProperties(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10c3e0c0 // The existing XML_Attr dispatch expands differently from the retail stream helpers. // STUB: SHH360 0x82bc2248
+void StdAudio::StdAudioGain::SerializeProperties(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10c3e0c0 // The existing XML_Attr dispatch expands differently from the retail stream helpers. // FUNCTION: SHH360 0x82bc2248
 {
 	bool bReadOrBinary = f.XML_IsReading() || f.XML_IsBinary();
 	if (bReadOrBinary || m_fVolume != DefaultVolume)

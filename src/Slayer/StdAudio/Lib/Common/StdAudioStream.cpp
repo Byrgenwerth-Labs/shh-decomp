@@ -1,3 +1,7 @@
+// include: c:\slayer\PC
+#ifdef _XBOX
+#include "Slayer/Standard/TXMLPropertyFormatter.h" // FUNCTION: SHH360 0x82bd8f40 static ValidateName
+#endif
 #include "../../StdAudioPlayer.h"
 #include "../../StdAudioEvent.h"
 #include "../../StdAudioContext.h"
@@ -6,17 +10,13 @@
 #include "StdAudioDebug.h"
 #include "StdAudioLockAuto.h"
 #include "../../../Standard/StdFileRequest.h"
-#include "../../../Standard/StdMemory.h"
-#include "../../../Standard/StdFileName.h"
 #include "../../../StdGlobal/EGInterface.h"
 #include <TXMLPropertyFormatter.hpp>
 #include "../../StdAudioFilter.h"
 using namespace StdAudio;
 namespace StdAudio {
-// GLOBAL: SHH 0x11b7ce74
-unsigned int s_nStreams = 0;
-// GLOBAL: SHH 0x11b7ce88
-StdAudioLock s_lStreamCount; }
+unsigned int s_nStreams = 0; // GLOBAL: SHH 0x11b7ce74
+StdAudioLock s_lStreamCount; } // GLOBAL: SHH 0x11b7ce88
 StdAudio::StdAudioStream::StdAudioStream() // FUNCTION: SHH 0x10c5f930 // FUNCTION: SHH360 0x82bd9df0
 {
 	m_Length = 0;

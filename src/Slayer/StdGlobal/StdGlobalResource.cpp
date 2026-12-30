@@ -555,37 +555,29 @@ void TResourceManager::HandleMissingStreamingResource(const TIDString filename, 
 
 	ASSERTMSG(flags & RESOURCEFLAG_STREAMING, TErrorString("How did \"%s\" get to be considered a missing streaming resource?", resourceName.GetBufPtr()));
 #endif
-
 	flags &= ~RESOURCEFLAG_STREAMING;
 	streamGroup = GlobalStreamingGroup;
-
 	if (type == RESOURCETYPE_MATERIAL || type == RESOURCETYPE_TEXTURE)
 	{
-
 		TString message(*TString("\"%s\" was set to stream, but this resource can not be found.", resourceName.GetBufPtr()));
-
 		message.Append(*TString(" We will use the global \"%s\" resource instead.", type == RESOURCETYPE_MATERIAL ? "missing_material" : "missing_texture"));
 		IStandard->base.pIF->pStreamMgr->StreamingLog(message);
 		Log(message.GetBufPtr());
 	}
 	else
 	{
-
 		Abort(TErrorString("Streaming resource \"%s\" not found! There is no way to load or stream this resource!", resourceName.GetBufPtr()));
 	}
-
 }
 
 void TResourceManager::PreCacheDependencies(TResource_Base& resource) // FUNCTION: SHH 0x10f12db0 // FUNCTION: SHH360 0x82a23ca8
 {
 	if (resource.m_pakFilePos)
 		return;
-
 	TArray<TFileDependency> fileDependencies;
 	BeginStreamGroup(resource.m_streamGroup);
 	GetDependencies(&resource, fileDependencies);
 	EndStreamGroup();
-
 	int numDeps = fileDependencies.Length();
 	for (int i = 0; i < numDeps; ++i)
 	{
@@ -596,7 +588,6 @@ void TResourceManager::PreCacheDependencies(TResource_Base& resource) // FUNCTIO
 		EndStreamGroup();
 		if (pRes)
 			continue;
-
 		if (dep.m_iFileType != RESOURCETYPE_GAT && dep.m_iFileType != RESOURCETYPE_HAVOK_COLLISION && dep.m_iFileType != RESOURCETYPE_HAVOK_DATA)
 		{
 			TFileName fullPath;
@@ -636,15 +627,11 @@ void TResourceManager::PreCacheDependencies(TResource_Base& resource) // FUNCTIO
 TResource_Base* TResourceManager::FindResource(const TIDString& filename, unsigned int type) // FUNCTION: SHH 0x10f13230 // FUNCTION: SHH360 0x82a1dc60
 {
 	TResource_Base* pResult = 0;
-	if (filename.IsEmpty())
-		return pResult;
-
+	if (filename.IsEmpty()) return pResult;
 	unsigned int key = (unsigned int)(filename.ToUlong() + type);
 	pResult = m_resourceHash.Find(key);
-
 	if (pResult)
 		return pResult;
-
 	if (IStandard->base.pIF->pStaticParams && IStandard->base.pIF->pStaticParams->enableStreaming)
 	{
 		int streamGroup = QueryStreamingGroup();
@@ -655,6 +642,35 @@ TResource_Base* TResourceManager::FindResource(const TIDString& filename, unsign
 	}
 	return pResult;
 }
+#ifdef _XBOX
+void TResourceManager::AddResourceBatch(TArray<TResource_Base>& dBatchResources) // FUNCTION: SHH360 0x82a1a718
+{
+	if (m_numResources + dBatchResources.Length() >= MAX_RESOURCES)
+	{
+		Abort(TErrorString("Reached maximum number of resources (%d).", MAX_RESOURCES));
+		return;
+	}
+	TTimerManager::XboxPushTimer(__FILE__, __LINE__, "AddResFromPakEntry");
+	MemCpy(&m_resources[m_numResources], &dBatchResources[0], sizeof(TResource_Base) * dBatchResources.Length());
+	for (unsigned int iRes = 0; iRes < (unsigned int)dBatchResources.Length(); ++iRes)
+	{
+		TResource_Base& res = dBatchResources[iRes];
+		unsigned int key = (unsigned int)(res.m_filename.ToUlong() + res.m_type +
+			(unsigned int)((res.m_streamGroup + 1) << RESOURCE_KEY_GROUP_SHIFT));
+		m_resourceHash.Insert(key, &res);
+	}
+	m_numResources += dBatchResources.Length();
+
+
+
+
+
+
+
+
+	TTimerManager::XboxPopTimer(__FILE__, __LINE__);
+}
+#else
 
 
 
@@ -699,23 +715,7 @@ TResource_Base* TResourceManager::FindResource(const TIDString& filename, unsign
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-void TResourceManager::AddResourceBatch(TArray<TResource_Base>& dBatchResources) // FUNCTION: SHH 0x10f13350 // STUB: SHH360 0x82a1a718
+void TResourceManager::AddResourceBatch(TArray<TResource_Base>& dBatchResources) // FUNCTION: SHH 0x10f13350
 {
 	if (m_numResources + dBatchResources.Length() >= MAX_RESOURCES)
 	{
@@ -742,7 +742,7 @@ void TResourceManager::AddResourceBatch(TArray<TResource_Base>& dBatchResources)
 
 	TTimerManager::PopTimer(__FILE__, __LINE__);
 }
-
+#endif
 
 
 TResource_Base* TResourceManager::AddResource(const TIDString& filename, unsigned int type, unsigned int flags) // FUNCTION: SHH 0x10f13530 // STUB: SHH360 0x82a1a8d8

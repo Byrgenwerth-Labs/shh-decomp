@@ -1,3 +1,8 @@
+// include: c:\slayer\PC
+#ifdef _XBOX
+#include "Slayer/Standard/TXMLPropertyFormatter.h" // FUNCTION: SHH360 0x82bd7f48 static ValidateName
+#include <TXMLPropertyFormatter.hpp>
+#endif
 #include "StdAudioSpeaker.h"
 #include "../../StdAudioGroup.h"
 #include "../../StdAudioPatch.h"
@@ -11,11 +16,6 @@ namespace
 // Inferred name for the default output string.
 const char defaultOutputName[] = "Default Output";
 }
-
-
-
-
-
 
 
 

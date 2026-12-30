@@ -1,3 +1,7 @@
+// include: c:\slayer\PC
+#ifdef _XBOX
+#include "Slayer/Standard/TXMLPropertyFormatter.h" // FUNCTION: SHH360 0x82bc46b8 static ValidateName
+#endif
 #include "../../StdAudioContext.h"
 #include <TXMLPropertyFormatter.hpp>
 #include "../../StdAudioCue.h"
@@ -12,13 +16,9 @@
 #include "StdAudioDebug.h"
 #include "StdAudioDecoder.h"
 #include "StdAudioSpeaker.h"
-
 using namespace StdAudio;
-
 static unsigned int s_nItems; // GLOBAL: SHH 0x11b7c58c
-
-namespace
-{
+namespace {
 const unsigned int ADLER_MODULUS = 65521;
 const unsigned int ADLER_BLOCK_LENGTH = 5550;
 const unsigned int DEFAULT_ITEM_PRIORITY = 127;
