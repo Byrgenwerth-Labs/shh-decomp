@@ -174,6 +174,9 @@ class hkpHingeConstraintData : public hkpConstraintData
 {
 public:
 	hkpHingeConstraintData();
+#ifdef _XBOX
+	void setInBodySpace(const hkVector4& pivotA, const hkVector4& pivotB, const hkVector4& axisA, const hkVector4& axisB);
+#endif
 	void setInWorldSpace(const hkTransform& bodyATransform, const hkTransform& bodyBTransform, const hkVector4& pivot, const hkVector4& axis);
 
 	struct Atoms
@@ -218,6 +221,9 @@ class hkpLimitedHingeConstraintData : public hkpConstraintData
 {
 public:
 	hkpLimitedHingeConstraintData();
+#ifdef _XBOX
+	void setAngularLimitsTauFactor(float tau) { m_atoms.m_angLimit.m_angularLimitsTauFactor = tau; }
+#endif
 	void setInBodySpace(const hkVector4& pivotA, const hkVector4& pivotB, const hkVector4& axisA, const hkVector4& axisB, const hkVector4& axisAPerp, const hkVector4& axisBPerp);
 	void setMinAngularLimit(float rad) { m_atoms.m_angLimit.m_minAngle = rad; }
 	void setMaxAngularLimit(float rad) { m_atoms.m_angLimit.m_maxAngle = rad; }
@@ -311,6 +317,21 @@ class hkpRagdollConstraintData : public hkpConstraintData
 {
 public:
 	hkpRagdollConstraintData();
+#ifdef _XBOX
+	void setInBodySpace(const hkVector4& pivotA, const hkVector4& pivotB, const hkVector4& planeAxisA, const hkVector4& planeAxisB, const hkVector4& twistAxisA, const hkVector4& twistAxisB);
+	void setMaxFrictionTorque(float torque);
+	void setTwistMinAngularLimit(float rad) { m_atoms.m_twistLimit.m_minAngle = rad; }
+	void setTwistMaxAngularLimit(float rad) { m_atoms.m_twistLimit.m_maxAngle = rad; }
+	void setPlaneMinAngularLimit(float rad) { m_atoms.m_planesLimit.m_minAngle = rad; }
+	void setPlaneMaxAngularLimit(float rad) { m_atoms.m_planesLimit.m_maxAngle = rad; }
+	void setConeAngularLimit(float rad) { m_atoms.m_coneLimit.m_maxAngle = rad; }
+	void setAngularLimitsTauFactor(float tau)
+	{
+		m_atoms.m_twistLimit.m_angularLimitsTauFactor = tau;
+		m_atoms.m_coneLimit.m_angularLimitsTauFactor = tau;
+		m_atoms.m_planesLimit.m_angularLimitsTauFactor = tau;
+	}
+#endif
 	hkpConstraintMotor* getPlaneMotor() const;
 	hkpConstraintMotor* getConeMotor() const;
 	hkpConstraintMotor* getTwistMotor() const;
@@ -333,6 +354,9 @@ class hkpBallAndSocketConstraintData : public hkpConstraintData
 {
 public:
 	hkpBallAndSocketConstraintData();
+#ifdef _XBOX
+	void setInBodySpace(const hkVector4& pivotA, const hkVector4& pivotB);
+#endif
 	void setInWorldSpace(const hkTransform& bodyATransform, const hkTransform& bodyBTransform, const hkVector4& pivot);
 	struct Atoms
 	{

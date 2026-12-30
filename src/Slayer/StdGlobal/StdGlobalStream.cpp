@@ -31,10 +31,10 @@ struct TDuplicateResource
 };
 
 static const char* g_groupStateNames[7] = { "In Memory", "Loading", "Triggered", "Unloaded", "Unload", "Nothing" };
-static const char s_lineEnd[] = "\r\n"; // One unpooled copy at 0x1174840c serves StreamingLog and EnableStreaming.
+static const char pStreamingLogFileName[] = "streaming.log";
+static const char pStreamingLogLineFeed[] = { '\r', '\n' };
 enum { BYTES_PER_MEGABYTE = 1024 * 1024 };
 static const float s_emulatedMegabytesPerSecond = 5.5f; // Emulated streaming rate; unpooled at 0x11748410.
-
 #ifdef _XBOX
 #include <xtl.h>
 #include <xcompress.h>
@@ -178,42 +178,42 @@ TStreamManager::TStreamingTransactionTrail TStreamManager::StreamingTransactions
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-void TStreamManager::StreamingLog(TString logString) // FUNCTION: SHH 0x10f2a3e0 // STUB: SHH360 0x82a24e10
+void TStreamManager::StreamingLog(TString logString) // FUNCTION: SHH 0x10f2a3e0 // FUNCTION: SHH360 0x82a24e10
 {
+
+
 	if (m_bStreamLogEnabled)
 	{
-		const TStdFileHandle* logFile = StdFile::Open(AppendAccess, "streaming.log", true);
-		if (logFile)
-		{
+		const TStdFileHandle* pLogFile = StdFile::Open(AppendAccess, pStreamingLogFileName, true);
 
-			StdFile::Serialize(logFile, logString.Length(), (void*)*logString);
-			StdFile::Serialize(logFile, sizeof(s_lineEnd) - 1, (void*)s_lineEnd);
-			StdFile::Close(logFile);
+		STD_XBOX_ONLY(ASSERTMSG(pLogFile != NULL, "Couldn't open streaming.log file");)
+		if (pLogFile)
+		{
+			StdFile::Serialize(pLogFile, logString.Length(), (void*)*logString);
+			StdFile::Serialize(pLogFile, sizeof(pStreamingLogLineFeed), (void*)pStreamingLogLineFeed);
+			StdFile::Close(pLogFile);
 		}
 	}
+
+
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -1547,7 +1547,7 @@ bool TStreamManager::GroupIsInitiallyLoaded(int groupIndex) // FUNCTION: SHH 0x1
 }
 
 
-void TStreamManager::EnableStreaming(bool bEnable, bool bEmulate, bool bFromPak, bool bLogEnabled) // FUNCTION: SHH 0x10f2dde0 // STUB: SHH360 0x82a251e8
+void TStreamManager::EnableStreaming(bool bEnable, bool bEmulate, bool bFromPak, bool bLogEnabled) // FUNCTION: SHH 0x10f2dde0 // FUNCTION: SHH360 0x82a251e8
 {
 	m_bStreamingEnabled = bEnable;
 	m_bStreamLogEnabled = bLogEnabled != 0;
@@ -1595,7 +1595,7 @@ void TStreamManager::EnableStreaming(bool bEnable, bool bEmulate, bool bFromPak,
 
 	if (bLogEnabled)
 	{
-		const TStdFileHandle* pLogFile = StdFile::Open(CreateAccess, "streaming.log", false);
+		const TStdFileHandle* pLogFile = StdFile::Open(CreateAccess, pStreamingLogFileName, false);
 
 		if (!pLogFile)
 		{
@@ -1605,8 +1605,8 @@ void TStreamManager::EnableStreaming(bool bEnable, bool bEmulate, bool bFromPak,
 		else
 		{
 			StdFile::Serialize(pLogFile, startMessage.Length(), const_cast<char*>(*startMessage));
-			StdFile::Serialize(pLogFile, sizeof(s_lineEnd) - 1, (void*)s_lineEnd);
-			StdFile::Serialize(pLogFile, sizeof(s_lineEnd) - 1, (void*)s_lineEnd);
+			StdFile::Serialize(pLogFile, sizeof(pStreamingLogLineFeed), (void*)pStreamingLogLineFeed);
+			StdFile::Serialize(pLogFile, sizeof(pStreamingLogLineFeed), (void*)pStreamingLogLineFeed);
 			StdFile::Close(pLogFile);
 		}
 	}
@@ -1799,7 +1799,7 @@ void TStreamManager::SortStreamingResources(TArray<TResource_Base *>& Resources)
 
 
 
-void TStreamManager::CatalogStreamingResources(TArray<TResource_Base *>& Resources, TArray<TStreamManager::StreamingResourceCatalog>& Catalog) // FUNCTION: SHH 0x10f2e510 // STUB: SHH360 0x82a2fd48
+void TStreamManager::CatalogStreamingResources(TArray<TResource_Base *>& Resources, TArray<TStreamManager::StreamingResourceCatalog>& Catalog) // FUNCTION: SHH 0x10f2e510 // FUNCTION: SHH360 0x82a2fd48
 {
 	SortStreamingResources(Resources);
 
