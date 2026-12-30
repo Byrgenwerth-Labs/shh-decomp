@@ -1,3 +1,5 @@
+// cwd-x360: SrcCore\GCore
+// include-x360: ..\..
 #include <Slayer\standard\TPropertySystem.h>
 #include "StdDynArray.hpp"
 #include "TInstRenderData.h"
@@ -23,8 +25,6 @@ enum
 	SEQUENCE_RANDOM,
 	SEQUENCE_RANDOM_PICK_ALL
 };
-
-
 INSTANCE_IMPLEMENT(ITriggerSequence, IEntity) // FUNCTION: SHH 0x104f62b0 // FUNCTION: SHH 0x104f62c0 // FUNCTION: SHH 0x104f62d0 // FUNCTION: SHH 0x104f62e0 // FUNCTION: SHH 0x104f62f0 // FUNCTION: SHH360 0x8251a900 // FUNCTION: SHH360 0x8251a910 // FUNCTION: SHH360 0x8251a920 // FUNCTION: SHH360 0x8251a928 // FUNCTION: SHH360 0x8251a938
 
 
@@ -776,7 +776,7 @@ template TSequenceControllerItem* TControllerItemInterface<TSequenceControllerIt
 template TAnimationEvent& TArray<TAnimationEvent>::At(int);
 // FUNCTION: SHH 0x104fa6d0 ?Sort@?$TArray@PBD@@QAEXHHP6AHPBQBD0@Z@Z // FUNCTION: SHH360 0x8251adc0
 template void TArray<char const*>::Sort(int, int, int (__cdecl*)(char const* const*, char const* const*));
-// FUNCTION: SHH 0x104fa7e0 ??$Prop_AddGrpList__@UTAnimationEvent@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTAnimationEvent@@@@FG0H@Z // STUB: SHH360 0x8251ea08
+// FUNCTION: SHH 0x104fa7e0 ??$Prop_AddGrpList__@UTAnimationEvent@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTAnimationEvent@@@@FG0H@Z // FUNCTION: SHH360 0x8251ea08
 template TProperty* TPropertySystem::Prop_AddGrpList__<TAnimationEvent, TScriptDef>(const char*, TArray<TAnimationEvent>&, short, unsigned short, const char*, int);
 // FUNCTION: SHH 0x104fab30 ??1?$TProperty_GroupList@UTAnimationEvent@@@@UAE@XZ // FUNCTION: SHH360 0x8251d928
 // FUNCTION: SHH 0x104fab50 ??1TAnimationEvent@@QAE@XZ // FUNCTION: SHH360 0x8251b2d0

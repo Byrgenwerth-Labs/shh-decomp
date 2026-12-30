@@ -25,9 +25,9 @@ template IInstancePtr<ICameraControlHelper>::~IInstancePtr();
 // FUNCTION: SHH 0x10483120 ??1?$IInstancePtr@UICameraControl@@@@QAE@XZ // FUNCTION: SHH360 0x824c5bc0
 template IInstancePtr<ICameraControl>::~IInstancePtr();
 // include: c:\slayer\PC
-// FUNCTION: SHH 0x104832e0 ??$Prop_AddGrpList__@UTPrimaryFocus@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTPrimaryFocus@@@@FG0H@Z // STUB: SHH360 0x824d19d0
+// FUNCTION: SHH 0x104832e0 ??$Prop_AddGrpList__@UTPrimaryFocus@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTPrimaryFocus@@@@FG0H@Z // FUNCTION: SHH360 0x824d19d0
 template TProperty* TPropertySystem::Prop_AddGrpList__<TPrimaryFocus, TScriptDef>(const char*, TArray<TPrimaryFocus>&, short, unsigned short, const char*, int);
-// FUNCTION: SHH 0x10483c40 ??$Prop_AddGrpList__@UTCameraControlBlenderData@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTCameraControlBlenderData@@@@FG0H@Z // STUB: SHH360 0x824d07e8
+// FUNCTION: SHH 0x10483c40 ??$Prop_AddGrpList__@UTCameraControlBlenderData@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTCameraControlBlenderData@@@@FG0H@Z // FUNCTION: SHH360 0x824d07e8
 template TProperty* TPropertySystem::Prop_AddGrpList__<TCameraControlBlenderData, TScriptDef>(const char*, TArray<TCameraControlBlenderData>&, short, unsigned short, const char*, int);
 // FUNCTION: SHH 0x10482520 ??$XML_Element@UTObjectPoint@@@TXMLPropertyFormatter@@QAEXPBDAAUTObjectPoint@@00@Z // FUNCTION: SHH360 0x824d26a8
 // FUNCTION: SHH 0x10484870 ??$XML_Element@UTObjectPoint@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAUTObjectPoint@@11@Z // FUNCTION: SHH360 0x824d24e8

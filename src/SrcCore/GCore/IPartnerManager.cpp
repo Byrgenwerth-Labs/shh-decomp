@@ -1,3 +1,5 @@
+// cwd-x360: SrcCore\GCore
+// include-x360: ..\..
 #include "StdDynArray.hpp"
 #include <Slayer\standard\TPropertySystem.h>
 #include "IPartnerManager.h"
@@ -20,8 +22,6 @@ TArray<IPartnerManager*> IPartnerManager::s_dPartnerManagers; // GLOBAL: SHH 0x1
 #include "AIBrain.h"
 #include "GObjects/TInstRenderData.h"
 INSTANCE_IMPLEMENT(IPartnerManager, IEntity) // FUNCTION: SHH 0x106cafd0 // FUNCTION: SHH 0x106cafe0 // FUNCTION: SHH 0x106caff0 // FUNCTION: SHH 0x106cb000 // FUNCTION: SHH 0x106cb010 // FUNCTION: SHH360 0x8265e120 // FUNCTION: SHH360 0x8265e130 // FUNCTION: SHH360 0x8265e140 // FUNCTION: SHH360 0x8265e148 // FUNCTION: SHH360 0x8265e158
-
-
 
 
 
@@ -679,7 +679,7 @@ template void TArray<TPartnerCheckpointInfo>::SetAllocLength(int);
 // FUNCTION: SHH 0x106cff50 ??$Move@PAUTPartnerCheckpointInfo@@PAU1@@opt@@YAXPAUTPartnerCheckpointInfo@@00@Z // FUNCTION: SHH360 0x826601c8
 // FUNCTION: SHH 0x106ce180 ??$Prop_AddInstPtr@UIPartnerCheckpoint@@@TScriptDef@@QAEPAUTProperty@@PBDAAU?$IInstancePtr@UIPartnerCheckpoint@@@@G@Z // FUNCTION: SHH360 0x826613d0
 template TProperty* TScriptDef::Prop_AddInstPtr<IPartnerCheckpoint>(const char*, IInstancePtr<IPartnerCheckpoint>&, unsigned short);
-// FUNCTION: SHH 0x106ce6f0 ??$Prop_AddGrpList__@UTPartnerCheckpointInfo@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTPartnerCheckpointInfo@@@@FG0H@Z // STUB: SHH360 0x82661c60
+// FUNCTION: SHH 0x106ce6f0 ??$Prop_AddGrpList__@UTPartnerCheckpointInfo@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTPartnerCheckpointInfo@@@@FG0H@Z // FUNCTION: SHH360 0x82661c60
 template TProperty* TPropertySystem::Prop_AddGrpList__<TPartnerCheckpointInfo, TScriptDef>(const char*, TArray<TPartnerCheckpointInfo>&, short, unsigned short, const char*, int);
 
 // Inline and compiler-generated functions emitted in this object.

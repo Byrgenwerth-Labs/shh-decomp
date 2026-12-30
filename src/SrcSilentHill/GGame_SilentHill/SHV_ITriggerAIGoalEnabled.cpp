@@ -1,3 +1,5 @@
+// cwd-x360: SrcSilentHill\GGame_SilentHill
+// include-x360: ..\..\Slayer
 #include <standard\TPropertySystem.h>
 #include "SHV_ITriggerAIGoalEnabled.h"
 #include "StdDynArray.hpp"
@@ -18,8 +20,6 @@ struct TRTTI;
 // GLOBAL: SHH 0x11dedb60
 TArray<const char*> ITriggerAIGoalEnabled::TGoalSwitch::s_dGoalNames;
 INSTANCE_IMPLEMENT(ITriggerAIGoalEnabled, IEntity) // FUNCTION: SHH 0x10e355e0 // FUNCTION: SHH 0x10e355f0 // FUNCTION: SHH 0x10e35600 // FUNCTION: SHH 0x10e35610 // FUNCTION: SHH 0x10e35620 // FUNCTION: SHH360 0x82b30d90 // FUNCTION: SHH360 0x82b30da0 // FUNCTION: SHH360 0x82b30db0 // FUNCTION: SHH360 0x82b30db8 // FUNCTION: SHH360 0x82b30dc8
-
-
 
 ITriggerAIGoalEnabled::ITriggerAIGoalEnabled() // FUNCTION: SHH 0x10e35660 // FUNCTION: SHH360 0x82b31940
 {
@@ -120,7 +120,7 @@ void ITriggerAIGoalEnabled::CheckGoalNamesLoaded() // FUNCTION: SHH 0x10e35b90 /
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x10e35eb0 ??_GITriggerAIGoalEnabled@@UAEPAXI@Z // FUNCTION: SHH360 0x82b32210
 // FUNCTION: SHH 0x10e361a0 ??_G?$TArray@UTGoalSwitch@ITriggerAIGoalEnabled@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82b31628
-// FUNCTION: SHH 0x10e362d0 ??$Prop_AddGrpList__@UTGoalSwitch@ITriggerAIGoalEnabled@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTGoalSwitch@ITriggerAIGoalEnabled@@@@FG0H@Z // STUB: SHH360 0x82b32910
+// FUNCTION: SHH 0x10e362d0 ??$Prop_AddGrpList__@UTGoalSwitch@ITriggerAIGoalEnabled@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTGoalSwitch@ITriggerAIGoalEnabled@@@@FG0H@Z // FUNCTION: SHH360 0x82b32910
 // FUNCTION: SHH 0x10e365b0 ??1?$TProperty_GroupList@UTGoalSwitch@ITriggerAIGoalEnabled@@@@UAE@XZ // FUNCTION: SHH360 0x82b322f8
 // FUNCTION: SHH 0x10e36f50 ??_E?$TProperty_GroupList@UTGoalSwitch@ITriggerAIGoalEnabled@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82b326d8
 // FUNCTION: SHH 0x10e36f90 ??_G?$TPropertyTemplateBase@U?$TProperty_GroupList@UTGoalSwitch@ITriggerAIGoalEnabled@@@@UTGoalSwitch@ITriggerAIGoalEnabled@@UTProperty_GroupInterface@@PAU23@@@UAEPAXI@Z // FUNCTION: SHH360 0x82b320e8

@@ -1,5 +1,11 @@
+// cwd-x360: SrcCore\GCore
+// include-x360: ..\..
 // include: c:\slayer\PC
+#ifdef _XBOX
+#include <Slayer\standard\TPropertySystem.h>
+#else
 #include "Slayer/standard/TPropertySystem.h"
+#endif
 #include "StdDynArray.hpp"
 #include "IInstancePtr.hpp"
 #include "ICharacter.h"
@@ -40,12 +46,6 @@ static const char* s_playModeValues[] = {
 #ifdef _XBOX
 #include "StdBitField.h"
 #endif
-
-
-
-
-
-
 
 
 
@@ -1693,8 +1693,8 @@ template void* TControllerItemInterface<TAIHintDependency::TAIHintDependencyInfo
 template void* TControllerItemInterface<TAIHintDependency::TAIHintDependencyInfo_Pause>::PropConstructor();
 // FUNCTION: SHH 0x106b5000 ?PropConstructor@?$TControllerItemInterface@UTAIHintDependencyInfo_Interact@TAIHintDependency@@@@SAPAXXZ // FUNCTION: SHH360 0x8264fb28
 template void* TControllerItemInterface<TAIHintDependency::TAIHintDependencyInfo_Interact>::PropConstructor();
-// FUNCTION: SHH 0x106b5110 ??$Prop_AddGrpList__@UTAIHintDependency@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTAIHintDependency@@@@FG0H@Z // STUB: SHH360 0x82652778
-// FUNCTION: SHH 0x106b5460 ??$Prop_AddGrpList__@UTLiveObjectData@IAIHint@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTLiveObjectData@IAIHint@@@@FG0H@Z // STUB: SHH360 0x82651a90
+// FUNCTION: SHH 0x106b5110 ??$Prop_AddGrpList__@UTAIHintDependency@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTAIHintDependency@@@@FG0H@Z // FUNCTION: SHH360 0x82652778
+// FUNCTION: SHH 0x106b5460 ??$Prop_AddGrpList__@UTLiveObjectData@IAIHint@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTLiveObjectData@IAIHint@@@@FG0H@Z // FUNCTION: SHH360 0x82651a90
 // FUNCTION: SHH 0x106b7640 ??$Prop_Controller_Add__@UTAIHintDependencyInfo_PlaySequence@TAIHintDependency@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAUTAIHintDependencyInfo_PlaySequence@TAIHintDependency@@P6APAXXZP6AXPAX@Z0H@Z // FUNCTION: SHH360 0x8264df50
 // FUNCTION: SHH 0x106b7740 ??$Prop_Controller_Add__@UTAIHintDependencyInfo_Pause@TAIHintDependency@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAUTAIHintDependencyInfo_Pause@TAIHintDependency@@P6APAXXZP6AXPAX@Z0H@Z // FUNCTION: SHH360 0x8264e018
 // FUNCTION: SHH 0x106b7840 ??$Prop_Controller_Add__@UTAIHintDependencyInfo_Interact@TAIHintDependency@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAUTAIHintDependencyInfo_Interact@TAIHintDependency@@P6APAXXZP6AXPAX@Z0H@Z // FUNCTION: SHH360 0x8264e0e0

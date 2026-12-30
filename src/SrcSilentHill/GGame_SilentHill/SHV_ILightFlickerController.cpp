@@ -1,3 +1,5 @@
+// cwd-x360: SrcSilentHill\GGame_SilentHill
+// include-x360: ..\..\Slayer
 #include <standard\TPropertySystem.h>
 #include "StdDynArray.hpp"
 #include "SHV_ILightFlickerController.h"
@@ -11,7 +13,6 @@
 #include "../../SrcCore/GCore/GObjects/GO.h"
 #include "StdAssert.h"
 // include: c:\slayer\PC\Slayer
-
 static const char* s_szPhaseTypeNames[] =
 {
 	"Strobe",
@@ -21,7 +22,6 @@ static const char* s_szPhaseTypeNames[] =
 	"Ramp Down"
 };
 INSTANCE_IMPLEMENT(ILightFlickerController, IEntity) // FUNCTION: SHH 0x10e29240 // FUNCTION: SHH 0x10e29250 // FUNCTION: SHH 0x10e29260 // FUNCTION: SHH 0x10e29270 // FUNCTION: SHH 0x10e29280 // FUNCTION: SHH360 0x82b27870 // FUNCTION: SHH360 0x82b27880 // FUNCTION: SHH360 0x82b27890 // FUNCTION: SHH360 0x82b27898 // FUNCTION: SHH360 0x82b278a8
-
 ILightFlickerController::ILightFlickerController() // FUNCTION: SHH 0x10e292c0 // FUNCTION: SHH360 0x82b2ad30
 {
 }
@@ -596,8 +596,8 @@ template TTypeInfoPrim TScriptDefTemplate<ILightFlickerController>::GetTypeInfo(
 // FUNCTION: SHH 0x10e2ef20 ?CreateDefaultInstance@?$TScriptDefTemplate@UILightFlickerController@@@@MAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82b2b198
 template IInstance* TScriptDefTemplate<ILightFlickerController>::CreateDefaultInstance();
 
-// FUNCTION: SHH 0x10e2b760 ??$Prop_AddGrpList__@UTFlickeringLight@ILightFlickerController@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTFlickeringLight@ILightFlickerController@@@@FG0H@Z // STUB: SHH360 0x82b2c410
-// FUNCTION: SHH 0x10e2ba80 ??$Prop_AddGrpList__@UTFlickerPhase@ILightFlickerController@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTFlickerPhase@ILightFlickerController@@@@FG0H@Z // STUB: SHH360 0x82b2b320
+// FUNCTION: SHH 0x10e2b760 ??$Prop_AddGrpList__@UTFlickeringLight@ILightFlickerController@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTFlickeringLight@ILightFlickerController@@@@FG0H@Z // FUNCTION: SHH360 0x82b2c410
+// FUNCTION: SHH 0x10e2ba80 ??$Prop_AddGrpList__@UTFlickerPhase@ILightFlickerController@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTFlickerPhase@ILightFlickerController@@@@FG0H@Z // FUNCTION: SHH360 0x82b2b320
 // FUNCTION: SHH 0x10e2d340 ??4TFlickeringLight@ILightFlickerController@@QAEAAU01@ABU01@@Z // FUNCTION: SHH360 0x82b2bae0
 // FUNCTION: SHH 0x10e2d470 ??_G?$TProperty_GroupList@UTFlickerPhase@ILightFlickerController@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82b2a9f8
 // FUNCTION: SHH 0x10e2d4b0 ??_G?$TPropertyTemplateBase@U?$TProperty_GroupList@UTFlickeringLight@ILightFlickerController@@@@UTFlickeringLight@ILightFlickerController@@UTProperty_GroupInterface@@PAU23@@@UAEPAXI@Z // FUNCTION: SHH360 0x82b29970

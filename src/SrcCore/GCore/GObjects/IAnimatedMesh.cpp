@@ -1,3 +1,5 @@
+// cwd-x360: SrcCore\GCore
+// include-x360: ..\..
 // include: c:\slayer\PC
 #include <Slayer\standard\TPropertySystem.h>
 #include "StdDynArray.hpp"
@@ -22,8 +24,6 @@ static inline TEInterface* IEngine() { return IStandard->base.pIF; }
 INSTANCE_IMPLEMENT(IAnimatedMesh, IMesh) // FUNCTION: SHH 0x1034b550 // FUNCTION: SHH 0x1034b560 // FUNCTION: SHH 0x1034b570 // FUNCTION: SHH 0x1034b580 // FUNCTION: SHH 0x1034b590 // FUNCTION: SHH360 0x8240b4d0 // FUNCTION: SHH360 0x8240b4e0 // FUNCTION: SHH360 0x8240b4f0 // FUNCTION: SHH360 0x8240b4f8 // FUNCTION: SHH360 0x8240b508
 
 TArray<TString> IAnimatedMesh::m_dSequenceList; // GLOBAL: SHH 0x11a950fc
-
-
 
 
 
@@ -1046,9 +1046,9 @@ template int TArray<TMesh_Sequence>::Add(TMesh_Sequence const&);
 // FUNCTION: SHH 0x10352190 ?MoveToNewBuffer@?$TArray@UTMesh_Sequence@@@@AAEXXZ // FUNCTION: SHH360 0x8240ee40
 template void TArray<TMesh_Sequence>::MoveToNewBuffer();
 
-// FUNCTION: SHH 0x1034f3f0 ??$Prop_AddGrpList__@UTMesh_HitReaction@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTMesh_HitReaction@@@@FG0H@Z // STUB: SHH360 0x824108f0
+// FUNCTION: SHH 0x1034f3f0 ??$Prop_AddGrpList__@UTMesh_HitReaction@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTMesh_HitReaction@@@@FG0H@Z // FUNCTION: SHH360 0x824108f0
 template TProperty* TPropertySystem::Prop_AddGrpList__<TMesh_HitReaction, TScriptDef>(const char*, TArray<TMesh_HitReaction>&, short, unsigned short, const char*, int);
-// FUNCTION: SHH 0x1034f730 ??$Prop_AddGrpList__@UTMesh_Sequence@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTMesh_Sequence@@@@FG0H@Z // STUB: SHH360 0x82411028
+// FUNCTION: SHH 0x1034f730 ??$Prop_AddGrpList__@UTMesh_Sequence@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTMesh_Sequence@@@@FG0H@Z // FUNCTION: SHH360 0x82411028
 template TProperty* TPropertySystem::Prop_AddGrpList__<TMesh_Sequence, TScriptDef>(const char*, TArray<TMesh_Sequence>&, short, unsigned short, const char*, int);
 // FUNCTION: SHH 0x103511e0 ??_G?$TProperty_GroupList@UTMesh_HitReaction@@@@UAEPAXI@Z // FUNCTION: SHH360 0x8240fdd8
 // FUNCTION: SHH 0x1034ef20 ??$rtti_cast@UTGMAnimMesh@@@@YAPAUTGMAnimMesh@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x8240c240

@@ -8950,7 +8950,7 @@ template void TXMLPropertyFormatter::XML_ElementList(const char*, TArray<ICharac
 template void TXMLPropertyFormatter::XML_ElementList(const char*, TArray<ICharacterVariationManager::TXML::TCharacter::TVariation::TIfPartOff>&, int);
 // FUNCTION: SHH 0x10542c00 ??$XML_ElementList@UTIfPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTIfPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@H@Z // FUNCTION: SHH360 0x8255bef0
 template void TXMLPropertyFormatter::XML_ElementList(const char*, TArray<ICharacterVariationManager::TXML::TCharacter::TVariation::TIfPartOn>&, int);
-// FUNCTION: SHH 0x10548c80 ??$Prop_AddGrpList__@UTCharacterModification@IModifyCharacter@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTCharacterModification@IModifyCharacter@@@@FG0H@Z // STUB: SHH360 0x8254d5a0
+// FUNCTION: SHH 0x10548c80 ??$Prop_AddGrpList__@UTCharacterModification@IModifyCharacter@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTCharacterModification@IModifyCharacter@@@@FG0H@Z // FUNCTION: SHH360 0x8254d5a0
 // FUNCTION: SHH 0x1055c580 ??0?$TDataCache@UTCharacterLoadInfo@@@@QAE@XZ // FUNCTION: SHH360 0x82542ca0
 // FUNCTION: SHH 0x1055c930 ??0?$TDataCache@UTCharacterBoneInfo@@@@QAE@XZ // FUNCTION: SHH360 0x82542d10
 // FUNCTION: SHH 0x1053d280 ??$XML_ChildValue@UTString@@@TXMLPropertyFormatter@@QAEXPBDAAUTString@@@Z // FUNCTION: SHH360 0x82546630

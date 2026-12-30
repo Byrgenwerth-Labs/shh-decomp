@@ -150,7 +150,7 @@ void TGrappleManager::FlipAttackerAndDefender() // FUNCTION: SHH 0x106e5c20 // F
 
 	while (m_partners.Length())
 	{
-		m_partners.RemoveItem(m_partners.Front());
+		SHV_XBOX_ONLY(m_partners.RemoveItem(*m_partners.Begin());) SHV_PC_ONLY(m_partners.RemoveItem(m_partners.Front());)
 		if (m_partners.IsEmpty() && m_self->pState)
 		{
 			m_self->pState->RemoveCatOverrideFromCur(0x10);
@@ -359,16 +359,17 @@ void TGrappleManager::ReleaseAll() // FUNCTION: SHH 0x106e6a50 // FUNCTION: SHH3
 	}
 	while (m_partners.Length())
 	{
+#ifdef _XBOX
+		ReleasePartner(*m_partners.Begin());
+#else
 		ReleasePartner(m_partners.Front());
+#endif
 	}
 	m_enabled = false;
 	if (m_self->Health_Get() > 0.0f && m_self->m_deathCountdown <= 0.0)
 	{
 		m_self->Phys_SetCharacterCollisions(true);
 	}
-
-
-
 }
 
 void TGrappleManager::ReleasePartner(int partnerId) // FUNCTION: SHH 0x106e6b90 // FUNCTION: SHH360 0x82671a40
@@ -390,7 +391,6 @@ void TGrappleManager::ReleasePartner(int partnerId) // FUNCTION: SHH 0x106e6b90 
 		}
 		m_driver = false;
 	}
-
 
 
 

@@ -1,5 +1,6 @@
 // cwd-x360: SrcSilentHill\GGame_SilentHill
 // include-x360: ..\..
+// include-x360: ..\..\Slayer
 #include <standard\TPropertySystem.h>
 #ifdef _XBOX
 #include <SrcCore\GCore\GObjects\InstanceManager.h>
@@ -49,7 +50,6 @@ static TMatrix4 s_cameraMat;
 #include "../../Slayer/Engine/eGraphics/Geometry/RndModel.h"
 #include "StdMathQuat.h"
 #include "GCoreReal.h"
-
 
 
 
@@ -1713,7 +1713,7 @@ template TProperty* TProperty_GroupList<IVerminSystem::TVerminTemplate>::NewProp
 template void* TProperty_GroupList<IVerminSystem::TVerminTemplate>::GetPropertyDataPtrForItem(void* const, short)const ;
 // FUNCTION: SHH 0x10ed3220 ?GetValue@?$TProperty_GroupList@UTVerminTemplate@IVerminSystem@@@@UBEPAUTVerminTemplate@IVerminSystem@@QAXF@Z // FUNCTION: SHH360 0x82b93dd0
 template IVerminSystem::TVerminTemplate* TProperty_GroupList<IVerminSystem::TVerminTemplate>::GetValue(void* const, short)const ;
-// FUNCTION: SHH 0x10ed23c0 ??$Prop_AddGrpList__@UTVerminTemplate@IVerminSystem@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTVerminTemplate@IVerminSystem@@@@FG0H@Z // STUB: SHH360 0x82b98540
+// FUNCTION: SHH 0x10ed23c0 ??$Prop_AddGrpList__@UTVerminTemplate@IVerminSystem@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTVerminTemplate@IVerminSystem@@@@FG0H@Z // FUNCTION: SHH360 0x82b98540
 template TProperty* TPropertySystem::Prop_AddGrpList__<IVerminSystem::TVerminTemplate, TScriptDef>(const char*, TArray<IVerminSystem::TVerminTemplate>&, short, unsigned short, const char*, int);
 // FUNCTION: SHH 0x10ed32c0 ?SetValue@?$TProperty_GroupList@UTVerminTemplate@IVerminSystem@@@@UAEXPAXABQAUTVerminTemplate@IVerminSystem@@F@Z // FUNCTION: SHH360 0x82b96d38
 template void TProperty_GroupList<IVerminSystem::TVerminTemplate>::SetValue(void*, IVerminSystem::TVerminTemplate* const&, short);

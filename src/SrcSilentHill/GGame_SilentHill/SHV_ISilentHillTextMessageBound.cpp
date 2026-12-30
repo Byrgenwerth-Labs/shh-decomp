@@ -2083,13 +2083,13 @@ template IInstance* TScriptDefTemplate<ISHTextMessageBoundManager>::CreateDefaul
 // FUNCTION: SHH 0x10d6a5c0 ??$MoveOpt@PAUTTextMessageBoundHull@@PAU1@@detail@opt@@YAXPAUTTextMessageBoundHull@@00U?$IsPODTag@$0A@@01@@Z // FUNCTION: SHH360 0x82aa6d08
 // FUNCTION: SHH 0x10d6a690 ??$MoveOpt@PAUTTextMessageBoundSector@@PAU1@@detail@opt@@YAXPAUTTextMessageBoundSector@@00U?$IsPODTag@$0A@@01@@Z // FUNCTION: SHH360 0x82aa8f90
 // FUNCTION: SHH 0x10d6a760 ??$MoveOpt@PAUTTextMessageBound@@PAU1@@detail@opt@@YAXPAUTTextMessageBound@@00U?$IsPODTag@$0A@@01@@Z // FUNCTION: SHH360 0x82aa7428
-// FUNCTION: SHH 0x10d63f60 ??$Prop_AddGrpList__@UTTextMessageBoundData@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTTextMessageBoundData@@@@FG0H@Z // STUB: SHH360 0x82aa4d68
+// FUNCTION: SHH 0x10d63f60 ??$Prop_AddGrpList__@UTTextMessageBoundData@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTTextMessageBoundData@@@@FG0H@Z // FUNCTION: SHH360 0x82aa4d68
 template TProperty* TPropertySystem::Prop_AddGrpList__<TTextMessageBoundData, TScriptDef>(const char*, TArray<TTextMessageBoundData>&, short, unsigned short, const char*, int);
 // FUNCTION: SHH 0x10d64490 ??$Prop_AddGrpList__@UTTextMessageBoundSector@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTTextMessageBoundSector@@@@FG0H@Z // STUB: SHH360 0x82aa94b8
 template TProperty* TPropertySystem::Prop_AddGrpList__<TTextMessageBoundSector, TScriptDef>(const char*, TArray<TTextMessageBoundSector>&, short, unsigned short, const char*, int);
-// FUNCTION: SHH 0x10d647b0 ??$Prop_AddGrpList__@UTTextMessageBound@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTTextMessageBound@@@@FG0H@Z // STUB: SHH360 0x82aa8710
+// FUNCTION: SHH 0x10d647b0 ??$Prop_AddGrpList__@UTTextMessageBound@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTTextMessageBound@@@@FG0H@Z // FUNCTION: SHH360 0x82aa8710
 template TProperty* TPropertySystem::Prop_AddGrpList__<TTextMessageBound, TScriptDef>(const char*, TArray<TTextMessageBound>&, short, unsigned short, const char*, int);
-// FUNCTION: SHH 0x10d64bb0 ??$Prop_AddGrpList__@UTTextMessageBoundHull@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTTextMessageBoundHull@@@@FG0H@Z // STUB: SHH360 0x82aa8098
+// FUNCTION: SHH 0x10d64bb0 ??$Prop_AddGrpList__@UTTextMessageBoundHull@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTTextMessageBoundHull@@@@FG0H@Z // FUNCTION: SHH360 0x82aa8098
 template TProperty* TPropertySystem::Prop_AddGrpList__<TTextMessageBoundHull, TScriptDef>(const char*, TArray<TTextMessageBoundHull>&, short, unsigned short, const char*, int);
 
 // Compiler-generated in this object:

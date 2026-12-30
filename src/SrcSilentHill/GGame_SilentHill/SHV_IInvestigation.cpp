@@ -1,5 +1,6 @@
 // cwd-x360: SrcSilentHill\GGame_SilentHill
 // include-x360: ..\..
+// include-x360: ..\..\Slayer
 #ifdef _XBOX
 #include <Slayer\standard\StdBitField.h>
 #endif
@@ -154,7 +155,6 @@ TInvestigationAnimationEvent::TInvestigationAnimationEvent() : m_TweenValue(12.0
 	m_controller.LimitToSpecificCharacter(*m_LimitToChar);
 	m_controller.LimitToSpecificAnimations("Alex_Investigation_Enter_");
 }
-
 void TInvestigationAnimationEvent::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x10e59b80 // FUNCTION: SHH360 0x82b470e0
 {
 	m_controller.Prop_SerializeSequenceController(pScriptDef, "Animation", "m_controller");
@@ -889,7 +889,7 @@ template TSList<IInvestigation*>::iterator TSList<IInvestigation*>::Remove(TSLis
 template void TSList<IInvestigation*>::Clear();
 // FUNCTION: SHH 0x10e5c460 ??$Prop_AddInstPtrList@UIInvestigationFocusPoint@@@TScriptDef@@QAEPAUTProperty@@PBDAAU?$TArray@U?$IInstancePtr@UIInvestigationFocusPoint@@@@@@FG@Z // FUNCTION: SHH360 0x82b4c540
 // FUNCTION: SHH 0x10e5c520 ??$Prop_AddInstPtr@UIInvestigationPuzzleController@@@TScriptDef@@QAEPAUTProperty@@PBDAAU?$IInstancePtr@UIInvestigationPuzzleController@@@@G@Z // FUNCTION: SHH360 0x82b4c5f0
-// FUNCTION: SHH 0x10e5cf00 ??$Prop_AddGrpList__@UTInvestigationAnimationEvent@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTInvestigationAnimationEvent@@@@FG0H@Z // STUB: SHH360 0x82b4ef00
+// FUNCTION: SHH 0x10e5cf00 ??$Prop_AddGrpList__@UTInvestigationAnimationEvent@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTInvestigationAnimationEvent@@@@FG0H@Z // FUNCTION: SHH360 0x82b4ef00
 // FUNCTION: SHH 0x10e5e000 ??_E?$TPropertyTemplateBase@U?$TProperty_GroupList@UTInvestigationAnimationEvent@@@@UTInvestigationAnimationEvent@@UTProperty_GroupInterface@@PAU2@@@UAEPAXI@Z // FUNCTION: SHH360 0x82b4b498
 // FUNCTION: SHH 0x10e5f030 ??$Move@PAUTInvestigationAnimationEvent@@PAU1@@opt@@YAXPAUTInvestigationAnimationEvent@@00@Z // FUNCTION: SHH360 0x82b4ad08
 // FUNCTION: SHH 0x10e5f0c0 ??$placement_new@UTInvestigationAnimationEvent@@U1@@@YAPAUTInvestigationAnimationEvent@@PAXABU0@@Z // FUNCTION: SHH360 0x82b484f0

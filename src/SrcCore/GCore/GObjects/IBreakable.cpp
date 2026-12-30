@@ -1,3 +1,5 @@
+// cwd-x360: SrcCore\GCore
+// include-x360: ..\..
 #include "StdDynArray.hpp"
 #include <Slayer\standard\TPropertySystem.h>
 #include "IBreakable.h"
@@ -8,9 +10,7 @@
 #include "../../../Slayer/StdGlobal/EGInterface.h"
 #include "../../GMesh/GMMesh.h"
 #include "TargetFinder.h"
-
 // include: c:\slayer\PC
-
 #include "StdMathBound.h"
 #include "../../../Slayer/Engine/eGraphics/Geometry/rndModel.h"
 
@@ -643,7 +643,7 @@ template void opt::detail::MoveOpt<TBreakableInclusionItem*, TBreakableInclusion
 #include "IProjectileManager.h"
 // FUNCTION: SHH 0x10355d30 ??$rtti_cast@UTProjectileManager@@@@YAPAUTProjectileManager@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x82412120
 template TProjectileManager* rtti_cast<TProjectileManager>(TRTTI*);
-// FUNCTION: SHH 0x10355f70 ??$Prop_AddGrpList__@UTBreakableInclusionItem@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTBreakableInclusionItem@@@@FG0H@Z // Bytes match; the referent at +0xca is a __FILE__ string (c:\slayer\pc\srccore\gcore\gobje...) that the unit's path spelling must reproduce. // STUB: SHH360 0x824149f0
+// FUNCTION: SHH 0x10355f70 ??$Prop_AddGrpList__@UTBreakableInclusionItem@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTBreakableInclusionItem@@@@FG0H@Z // Bytes match; the referent at +0xca is a __FILE__ string (c:\slayer\pc\srccore\gcore\gobje...) that the unit's path spelling must reproduce. // FUNCTION: SHH360 0x824149f0
 template TProperty* TPropertySystem::Prop_AddGrpList__<TBreakableInclusionItem, TScriptDef>(const char*, TArray<TBreakableInclusionItem>&, short, unsigned short, const char*, int);
 
 // FUNCTION: SHH360 0x82411648 ?IsDead@IBreakable@@QBA_NXZ

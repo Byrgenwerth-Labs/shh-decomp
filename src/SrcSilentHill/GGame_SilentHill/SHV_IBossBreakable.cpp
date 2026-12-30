@@ -1,3 +1,5 @@
+// cwd-x360: SrcSilentHill\GGame_SilentHill
+// include-x360: ..\..
 #include "StdDynArray.hpp"
 #include <Slayer\standard\TPropertySystem.h>
 #include "../../SrcCore/GCore/GObjects/BreakProperties.h"
@@ -20,8 +22,6 @@
 #include "../../SrcCore/GCore/GObjects/ICharacter.h"
 // include: c:\slayer\PC
 #include "../../Slayer/StdGlobal/StdGlobalParams.h"
-
-
 INSTANCE_IMPLEMENT(IBossBreakable, IDynamicMesh) // FUNCTION: SHH 0x10e22ea0 // FUNCTION: SHH 0x10e22eb0 // FUNCTION: SHH 0x10e22ec0 // FUNCTION: SHH 0x10e22ed0 // FUNCTION: SHH 0x10e22ee0 // FUNCTION: SHH360 0x82b22b30 // FUNCTION: SHH360 0x82b22b40 // FUNCTION: SHH360 0x82b22b50 // FUNCTION: SHH360 0x82b22b58 // FUNCTION: SHH360 0x82b22b68
 
 
@@ -583,7 +583,7 @@ template ChunkSystem::TBreakController* TArray<ChunkSystem::TBreakController>::A
 // FUNCTION: SHH 0x10e27c40 ?GetTypeInfo@?$TScriptDefTemplate@UIBossBreakable@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82b23150
 // FUNCTION: SHH 0x10e27c70 ?CreateDefaultInstance@?$TScriptDefTemplate@UIBossBreakable@@@@MAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82b26140
 // FUNCTION: SHH 0x10e27e10 ??_G?$TScriptDefTemplate@UIBossBreakable@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82b22d00
-// FUNCTION: SHH 0x10e262f0 ??$Prop_AddGrpList__@UTBreakController@ChunkSystem@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTBreakController@ChunkSystem@@@@FG0H@Z // STUB: SHH360 0x82b26238
+// FUNCTION: SHH 0x10e262f0 ??$Prop_AddGrpList__@UTBreakController@ChunkSystem@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTBreakController@ChunkSystem@@@@FG0H@Z // FUNCTION: SHH360 0x82b26238
 // FUNCTION: SHH 0x10e27110 ??_G?$TPropertyTemplateBase@U?$TProperty_GroupList@UTBreakController@ChunkSystem@@@@UTBreakController@ChunkSystem@@UTProperty_GroupInterface@@PAU23@@@UAEPAXI@Z // FUNCTION: SHH360 0x82b25120
 // FUNCTION: SHH 0x10e27a00 ??$Move@PAUTBreakController@ChunkSystem@@PAU12@@opt@@YAXPAUTBreakController@ChunkSystem@@00@Z // FUNCTION: SHH360 0x82b24548
 

@@ -6343,7 +6343,7 @@ template bool TXMLPropertyArchiveHandler::XML_DeserializeText<TSpecialFXXMLPreCa
 // FUNCTION: SHH 0x101ddea0 ?GetInstance@TGameNetDebugServer@@SAPAU1@XZ // FUNCTION: SHH360 0x822da378
 // FUNCTION: SHH 0x101e1eb0 ?IsResourceValid@?$TResource@UTRndModel@@@@QBE_NXZ // FUNCTION: SHH360 0x822e3f28
 template bool TResource<TRndModel>::IsResourceValid() const;
-// FUNCTION: SHH 0x101de0d0 ?VisualHint_Tint@TRndRenderable@@QAEXMABUTRGB@@0_N@Z // STUB: SHH360 0x822deaa8
+// FUNCTION: SHH 0x101de0d0 ?VisualHint_Tint@TRndRenderable@@QAEXMABUTRGB@@0_N@Z // FUNCTION: SHH360 0x822deaa8
 // FUNCTION: SHH 0x101de1c0 ??0TRndVisualHint_Tint@@QAE@MABUTRGB@@0_N@Z // FUNCTION: SHH360 0x822d9e00
 // FUNCTION: SHH 0x101de340 ?Duplicate@TRndVisualHint@@MAEPAU1@XZ // FUNCTION: SHH360 0x822d9cf8
 // FUNCTION: SHH 0x101de360 ??1TRndVisualHint@@MAE@XZ // FUNCTION: SHH360 0x822d9d00

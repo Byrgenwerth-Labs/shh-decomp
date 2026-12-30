@@ -1,3 +1,5 @@
+// cwd-x360: SrcSilentHill\GGame_SilentHill
+// include-x360: ..\..\Slayer
 #include <standard\TPropertySystem.h>
 // include: c:\slayer\PC\Slayer
 #include "SHV_IWaterRippleTrigger.h"
@@ -44,12 +46,10 @@ IWaterRipplePoint::IWaterRipplePoint() // FUNCTION: SHH 0x10e3bcb0 // FUNCTION: 
 	m_interval = 0.0f;
 	m_rippleFrequency = 3.0f;
 }
-
 void IWaterRipplePoint::Trigger() // FUNCTION: SHH 0x10e3be80 // FUNCTION: SHH360 0x82b35cc0
 {
 	SetManagerFlags(managerFlags | MANAGERFLAG_UNK8);
 }
-
 void IWaterRipplePoint::UnTrigger() // FUNCTION: SHH 0x10e3bea0 // FUNCTION: SHH360 0x82b35cd0
 {
 	m_period = -1.0f;
@@ -835,7 +835,7 @@ void IWaterRippleTrigger::Prop_Serialize() // FUNCTION: SHH 0x10e3f510 // FUNCTI
 	pProperty->SetHelpText("The name of a reflection plane from the level that should be dynamically updated to match the prop this trigger affects.");
 }
 
-// FUNCTION: SHH 0x10e41e90 ??$Prop_AddGrpList__@UTWaterRippleParticleData@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTWaterRippleParticleData@@@@FG0H@Z // STUB: SHH360 0x82b3b300
+// FUNCTION: SHH 0x10e41e90 ??$Prop_AddGrpList__@UTWaterRippleParticleData@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTWaterRippleParticleData@@@@FG0H@Z // FUNCTION: SHH360 0x82b3b300
 
 // FUNCTION: SHH 0x10e40ce0 ??0Splat@TRndTextureProcedure_DynamicWater@@QAE@XZ
 // Compiler-generated in this object:

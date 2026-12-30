@@ -1,3 +1,5 @@
+// cwd-x360: SrcCore\GCore
+// include-x360: ..\..
 #include "AIEvents.h"
 #include "StdDynArray.hpp"
 #include "TProperty.h"
@@ -38,8 +40,6 @@ const char* s_AIEventNamesCore[] =
 	"Can't Path To Enemy",
 	0
 };
-
-
 
 
 
@@ -442,9 +442,9 @@ void TAIEventHandler::ExecuteIfValid(TAI* pAI) // FUNCTION: SHH 0x105f7610 // FU
 
 	m_bExecuted = true;
 }
-// FUNCTION: SHH 0x105f8a40 ??$Prop_AddGrpList__@UTAIEventHandler@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTAIEventHandler@@@@FG0H@Z // STUB: SHH360 0x825cf000
-// FUNCTION: SHH 0x105f8da0 ??$Prop_AddGrpList__@UTAIConditionProps@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTAIConditionProps@@@@FG0H@Z // STUB: SHH360 0x825cda60
-// FUNCTION: SHH 0x105f91a0 ??$Prop_AddGrpList__@UTAITriggerBase@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTAITriggerBase@@@@FG0H@Z // STUB: SHH360 0x825cdc88
+// FUNCTION: SHH 0x105f8a40 ??$Prop_AddGrpList__@UTAIEventHandler@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTAIEventHandler@@@@FG0H@Z // FUNCTION: SHH360 0x825cf000
+// FUNCTION: SHH 0x105f8da0 ??$Prop_AddGrpList__@UTAIConditionProps@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTAIConditionProps@@@@FG0H@Z // FUNCTION: SHH360 0x825cda60
+// FUNCTION: SHH 0x105f91a0 ??$Prop_AddGrpList__@UTAITriggerBase@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTAITriggerBase@@@@FG0H@Z // FUNCTION: SHH360 0x825cdc88
 // FUNCTION: SHH 0x105f7ba0 ?GetInstance@TAIConditionMgr@@SAPAU1@XZ // FUNCTION: SHH360 0x825c8e80
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x105f7b30 ??1TAIEventDef@@QAE@XZ // FUNCTION: SHH360 0x825c9ca0

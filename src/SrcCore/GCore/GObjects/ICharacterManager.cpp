@@ -1,5 +1,11 @@
+// cwd-x360: SrcCore\GCore
+// include-x360: ..\..
 // include: c:\slayer\PC
+#ifdef _XBOX
+#include <Slayer\standard\TPropertySystem.h>
+#else
 #include "Slayer/standard/TPropertySystem.h"
+#endif
 #include "StdDynArray.hpp"
 #include "../IInstancePtr.hpp"
 #include "ICharacter.h"
@@ -35,7 +41,6 @@ TLogEngine* g_logEventEngine;
 TLogEngine* g_logErrorEngine;
 // GLOBAL: SHH 0x118e3d24
 const char* g_strTriggerType[] = { "Trigger", "UnTrigger" };
-
 // GLOBAL: SHH 0x118e3d40
 const char* g_strEventType[] =
 {
@@ -46,7 +51,6 @@ const char* g_strEventType[] =
 	"On All Killed",
 	"On Each Killed",
 };
-
 // GLOBAL: SHH 0x118e3d30
 const char* g_strTriggerCommand[] = { "Pause Spawn Engines", "Resume Spawn Engines", "Adjust 'Shutdown' Counts" };
 
@@ -65,10 +69,6 @@ TRGBA g_spawnDebugColors[6] =
 	TRGBA(1.0f, 1.0f, 1.0f, 0.0f),
 	TRGBA(1.0f, 1.0f, 1.0f, 1.0f)
 };
-
-
-
-
 
 
 
@@ -2648,11 +2648,11 @@ template void TArray<TManagedCharacter>::Expand(int);
 template void TArray<TManagedCharacter>::MoveToNewBuffer();
 // FUNCTION: SHH 0x10272770 ?At@?$TArray@UTReceiveTriggerEvent@@@@QAEAAUTReceiveTriggerEvent@@H@Z // FUNCTION: SHH360 0x82353668
 template TReceiveTriggerEvent& TArray<TReceiveTriggerEvent>::At(int);
-// FUNCTION: SHH 0x10272860 ??$Prop_AddGrpList__@UTTriggerEvent@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTTriggerEvent@@@@FG0H@Z // STUB: SHH360 0x82362da0
-// FUNCTION: SHH 0x10272b80 ??$Prop_AddGrpList__@UTCharacterTemplate@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTCharacterTemplate@@@@FG0H@Z // STUB: SHH360 0x823692e0
-// FUNCTION: SHH 0x10272ea0 ??$Prop_AddGrpList__@UTSpawnEngine@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTSpawnEngine@@@@FG0H@Z // STUB: SHH360 0x82369c20
-// FUNCTION: SHH 0x102731c0 ??$Prop_AddGrpList__@UTReceiveTriggerEvent@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTReceiveTriggerEvent@@@@FG0H@Z // STUB: SHH360 0x82362fb0
-// FUNCTION: SHH 0x102734e0 ??$Prop_AddGrpList__@UTSpawnLocation@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTSpawnLocation@@@@FG0H@Z // STUB: SHH360 0x823694e0
+// FUNCTION: SHH 0x10272860 ??$Prop_AddGrpList__@UTTriggerEvent@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTTriggerEvent@@@@FG0H@Z // FUNCTION: SHH360 0x82362da0
+// FUNCTION: SHH 0x10272b80 ??$Prop_AddGrpList__@UTCharacterTemplate@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTCharacterTemplate@@@@FG0H@Z // FUNCTION: SHH360 0x823692e0
+// FUNCTION: SHH 0x10272ea0 ??$Prop_AddGrpList__@UTSpawnEngine@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTSpawnEngine@@@@FG0H@Z // FUNCTION: SHH360 0x82369c20
+// FUNCTION: SHH 0x102731c0 ??$Prop_AddGrpList__@UTReceiveTriggerEvent@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTReceiveTriggerEvent@@@@FG0H@Z // FUNCTION: SHH360 0x82362fb0
+// FUNCTION: SHH 0x102734e0 ??$Prop_AddGrpList__@UTSpawnLocation@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTSpawnLocation@@@@FG0H@Z // FUNCTION: SHH360 0x823694e0
 // FUNCTION: SHH 0x102738a0 ??1?$TProperty_GroupList@UTTriggerEvent@@@@UAE@XZ // FUNCTION: SHH360 0x8235ee18
 template TProperty_GroupList<TTriggerEvent>::~TProperty_GroupList();
 // FUNCTION: SHH 0x102738c0 ??1?$TProperty_GroupList@UTCharacterTemplate@@@@UAE@XZ // FUNCTION: SHH360 0x8235ee70

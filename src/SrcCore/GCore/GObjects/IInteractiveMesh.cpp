@@ -13671,19 +13671,19 @@ template TProperty* TScriptDef::Prop_AddInstPtrList<IPickup>(const char*, TArray
 template TProperty* TScriptDef::Prop_AddInstPtr<IInteractiveMeshTrigger>(const char*, IInstancePtr<IInteractiveMeshTrigger>&, unsigned short);
 // FUNCTION: SHH 0x103e56f0 ??$Prop_AddInstPtr@UIInteractiveMesh@@@TScriptDef@@QAEPAUTProperty@@PBDAAU?$IInstancePtr@UIInteractiveMesh@@@@G@Z // FUNCTION: SHH360 0x8243b550
 template TProperty* TScriptDef::Prop_AddInstPtr<IInteractiveMesh>(const char*, IInstancePtr<IInteractiveMesh>&, unsigned short);
-// FUNCTION: SHH 0x103f16a0 ??$Prop_AddGrpList__@UTInteractiveRequiredItem@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTInteractiveRequiredItem@@@@FG0H@Z // STUB: SHH360 0x8245cd28
+// FUNCTION: SHH 0x103f16a0 ??$Prop_AddGrpList__@UTInteractiveRequiredItem@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTInteractiveRequiredItem@@@@FG0H@Z // FUNCTION: SHH360 0x8245cd28
 template TProperty* TPropertySystem::Prop_AddGrpList__<TInteractiveRequiredItem, TScriptDef>(const char*, TArray<TInteractiveRequiredItem>&, short, unsigned short, const char*, int);
-// FUNCTION: SHH 0x103f19c0 ??$Prop_AddGrpList__@UTInteractiveItem@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTInteractiveItem@@@@FG0H@Z // STUB: SHH360 0x8245bd98
+// FUNCTION: SHH 0x103f19c0 ??$Prop_AddGrpList__@UTInteractiveItem@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTInteractiveItem@@@@FG0H@Z // FUNCTION: SHH360 0x8245bd98
 template TProperty* TPropertySystem::Prop_AddGrpList__<TInteractiveItem, TScriptDef>(const char*, TArray<TInteractiveItem>&, short, unsigned short, const char*, int);
-// FUNCTION: SHH 0x103f3060 ??$Prop_AddGrpList__@UTLinkedMeshMapEntry@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTLinkedMeshMapEntry@@@@FG0H@Z // STUB: SHH360 0x82444700
+// FUNCTION: SHH 0x103f3060 ??$Prop_AddGrpList__@UTLinkedMeshMapEntry@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTLinkedMeshMapEntry@@@@FG0H@Z // FUNCTION: SHH360 0x82444700
 template TProperty* TPropertySystem::Prop_AddGrpList__<TLinkedMeshMapEntry, TScriptDef>(const char*, TArray<TLinkedMeshMapEntry>&, short, unsigned short, const char*, int);
-// FUNCTION: SHH 0x103f3390 ??$Prop_AddGrpList__@UTInteractiveRequirements@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTInteractiveRequirements@@@@FG0H@Z // STUB: SHH360 0x82463578
+// FUNCTION: SHH 0x103f3390 ??$Prop_AddGrpList__@UTInteractiveRequirements@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTInteractiveRequirements@@@@FG0H@Z // FUNCTION: SHH360 0x82463578
 template TProperty* TPropertySystem::Prop_AddGrpList__<TInteractiveRequirements, TScriptDef>(const char*, TArray<TInteractiveRequirements>&, short, unsigned short, const char*, int);
-// FUNCTION: SHH 0x103f36b0 ??$Prop_AddGrpList__@UTInteractiveAttachmentOverrideBound@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTInteractiveAttachmentOverrideBound@@@@FG0H@Z // STUB: SHH360 0x82444910
+// FUNCTION: SHH 0x103f36b0 ??$Prop_AddGrpList__@UTInteractiveAttachmentOverrideBound@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTInteractiveAttachmentOverrideBound@@@@FG0H@Z // FUNCTION: SHH360 0x82444910
 template TProperty* TPropertySystem::Prop_AddGrpList__<TInteractiveAttachmentOverrideBound, TScriptDef>(const char*, TArray<TInteractiveAttachmentOverrideBound>&, short, unsigned short, const char*, int);
-// FUNCTION: SHH 0x103f3a70 ??$Prop_AddGrpList__@UTInteractiveAttachmentOverrideFeedback@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTInteractiveAttachmentOverrideFeedback@@@@FG0H@Z // STUB: SHH360 0x82459a00
+// FUNCTION: SHH 0x103f3a70 ??$Prop_AddGrpList__@UTInteractiveAttachmentOverrideFeedback@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTInteractiveAttachmentOverrideFeedback@@@@FG0H@Z // FUNCTION: SHH360 0x82459a00
 template TProperty* TPropertySystem::Prop_AddGrpList__<TInteractiveAttachmentOverrideFeedback, TScriptDef>(const char*, TArray<TInteractiveAttachmentOverrideFeedback>&, short, unsigned short, const char*, int);
-// FUNCTION: SHH 0x103f3d90 ??$Prop_AddGrpList__@UTInteractiveTriggerList@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTInteractiveTriggerList@@@@FG0H@Z // STUB: SHH360 0x824406d0
+// FUNCTION: SHH 0x103f3d90 ??$Prop_AddGrpList__@UTInteractiveTriggerList@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTInteractiveTriggerList@@@@FG0H@Z // FUNCTION: SHH360 0x824406d0
 template TProperty* TPropertySystem::Prop_AddGrpList__<TInteractiveTriggerList, TScriptDef>(const char*, TArray<TInteractiveTriggerList>&, short, unsigned short, const char*, int);
 
 TInstRenderData3DText::TInstRenderData3DText(const char* strText, const TVector2& vOffset) // FUNCTION: SHH 0x103d80d0

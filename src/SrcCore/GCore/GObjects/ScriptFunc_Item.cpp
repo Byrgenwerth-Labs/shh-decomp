@@ -842,7 +842,7 @@ bool scripting::TScriptCharacter::Weapon_UpgradeClipSize(const char* weaponName,
 		if (dComponentList.Length() > 0)
 		{
 #ifdef _XBOX
-			TWeaponComponentAmmo* pAmmo = static_cast<TWeaponComponentAmmo*>(dComponentList.Front());
+			TWeaponComponentAmmo* pAmmo = static_cast<TWeaponComponentAmmo*>(*dComponentList.Begin());
 #else
 			TWeaponComponentAmmo* pAmmo = static_cast<TWeaponComponentAmmo*>(dComponentList.At(0));
 #endif

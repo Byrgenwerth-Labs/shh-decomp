@@ -421,7 +421,7 @@ template void TArray<INavMeshSwitch::TNavMeshSwitchEvent>::OnHeapReset();
 template INavMeshSwitch::TNavMeshSwitchEvent& TArray<INavMeshSwitch::TNavMeshSwitchEvent>::At(int);
 // FUNCTION: SHH 0x106c6e10 ??$Destroy@PAUTNavMeshSwitchEvent@INavMeshSwitch@@@opt@@YAXPAUTNavMeshSwitchEvent@INavMeshSwitch@@0@Z
 template void opt::Destroy<INavMeshSwitch::TNavMeshSwitchEvent*>(INavMeshSwitch::TNavMeshSwitchEvent*, INavMeshSwitch::TNavMeshSwitchEvent*);
-// FUNCTION: SHH 0x106c6ec0 ??$Prop_AddGrpList__@UTNavMeshSwitchEvent@INavMeshSwitch@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTNavMeshSwitchEvent@INavMeshSwitch@@@@FG0H@Z // STUB: SHH360 0x8265c520
+// FUNCTION: SHH 0x106c6ec0 ??$Prop_AddGrpList__@UTNavMeshSwitchEvent@INavMeshSwitch@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTNavMeshSwitchEvent@INavMeshSwitch@@@@FG0H@Z // FUNCTION: SHH360 0x8265c520
 // FUNCTION: SHH 0x106c7220 ??1?$TProperty_GroupList@UTNavMeshSwitchEvent@INavMeshSwitch@@@@UAE@XZ // FUNCTION: SHH360 0x8265b088
 template TProperty_GroupList<INavMeshSwitch::TNavMeshSwitchEvent>::~TProperty_GroupList();
 // FUNCTION: SHH 0x106c7240 ??1TNavMeshSwitchEvent@INavMeshSwitch@@QAE@XZ

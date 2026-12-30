@@ -1,3 +1,5 @@
+// cwd-x360: SrcCore\GCore
+// include-x360: ..\..
 // include: c:\slayer\PC
 // include: c:\slayer\pc\slayer\stdglobal
 #include <Slayer\standard\TPropertySystem.h>
@@ -344,8 +346,6 @@ void IMovieTrigger::UnTrigger() // FUNCTION: SHH 0x103748e0 // FUNCTION: SHH360 
 		SetManagerFlags(managerFlags & ~MANAGERFLAG_UNK8);
 	}
 }
-
-
 
 
 
@@ -923,7 +923,7 @@ void IMovieTrigger::SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList) // FU
 // FUNCTION: SHH 0x1037a520 ?GetTypeInfo@?$TScriptDefTemplate@UIMovieTrigger@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x8241b2f0
 // FUNCTION: SHH 0x1037a550 ?CreateDefaultInstance@?$TScriptDefTemplate@UIMovieTrigger@@@@MAEPAUIInstance@@XZ // FUNCTION: SHH360 0x8241e5c0
 // FUNCTION: SHH 0x1037a6f0 ??_E?$TScriptDefTemplate@UIMovieTrigger@@@@UAEPAXI@Z // FUNCTION: SHH360 0x8241a808
-// FUNCTION: SHH 0x10378930 ??$Prop_AddGrpList__@UTMovieMesh@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTMovieMesh@@@@FG0H@Z // STUB: SHH360 0x8241f080
+// FUNCTION: SHH 0x10378930 ??$Prop_AddGrpList__@UTMovieMesh@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTMovieMesh@@@@FG0H@Z // FUNCTION: SHH360 0x8241f080
 // FUNCTION: SHH 0x10378c70 ??1TMovieMesh@@QAE@XZ
 // FUNCTION: SHH 0x10379840 ??4TMovieMesh@@QAEAAU0@ABU0@@Z // FUNCTION: SHH360 0x8241e728
 // FUNCTION: SHH 0x103798d0 ??_G?$TPropertyTemplateBase@U?$TProperty_GroupList@UTMovieMesh@@@@UTMovieMesh@@UTProperty_GroupInterface@@PAU2@@@UAEPAXI@Z // FUNCTION: SHH360 0x8241bde8

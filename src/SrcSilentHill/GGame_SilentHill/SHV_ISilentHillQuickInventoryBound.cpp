@@ -289,7 +289,7 @@ template IInstance* TScriptDefTemplate<ISilentHillQuickInventoryBound>::CreateDe
 // FUNCTION: SHH 0x10d58370 ?IsTypeOf@IBound@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x82a9bce8
 // FUNCTION: SHH 0x10d5a010 ??$UninitializedCopy@PAUTQuickInventoryBoundData@@PAU1@@opt@@YAXPAUTQuickInventoryBoundData@@00@Z // FUNCTION: SHH360 0x82a9b348
 // FUNCTION: SHH 0x10d5a0f0 ??$MoveOpt@PAUTQuickInventoryBoundData@@PAU1@@detail@opt@@YAXPAUTQuickInventoryBoundData@@00U?$IsPODTag@$0A@@01@@Z // FUNCTION: SHH360 0x82a9b1e0
-// FUNCTION: SHH 0x10d58980 ??$Prop_AddGrpList__@UTQuickInventoryBoundData@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTQuickInventoryBoundData@@@@FG0H@Z // STUB: SHH360 0x82a9c9e8
+// FUNCTION: SHH 0x10d58980 ??$Prop_AddGrpList__@UTQuickInventoryBoundData@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTQuickInventoryBoundData@@@@FG0H@Z // FUNCTION: SHH360 0x82a9c9e8
 
 // FUNCTION: SHH360 0x82a9a7f8 ??1?$TScriptDefTemplate@UISilentHillQuickInventoryBound@@@@UAA@XZ
 // FUNCTION: SHH360 0x82a9a968 ??0?$TScriptDefTemplate@UISilentHillQuickInventoryBound@@@@QAA@PBD0IH@Z

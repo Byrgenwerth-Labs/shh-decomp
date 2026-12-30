@@ -1,3 +1,5 @@
+// cwd-x360: SrcCore\GCore
+// include-x360: ..\..
 #include <Slayer\standard\TPropertySystem.h>
 #include "StdDynArray.hpp"
 #include "ILightControl.h"
@@ -11,9 +13,7 @@
 // include: c:\slayer\PC
 #include "../../../Slayer/Engine/eGraphics/Geometry/RndModel.hpp"
 #include "StdMathInclude.h"
-
 INSTANCE_IMPLEMENT(ILightControl, IEntity) // FUNCTION: SHH 0x1029ef20 // FUNCTION: SHH 0x1029ef30 // FUNCTION: SHH 0x1029ef40 // FUNCTION: SHH 0x1029ef50 // FUNCTION: SHH 0x1029ef60 // FUNCTION: SHH360 0x823823a8 // FUNCTION: SHH360 0x823823b8 // FUNCTION: SHH360 0x823823c8 // FUNCTION: SHH360 0x823823d0 // FUNCTION: SHH360 0x823823e0
-
 
 
 
@@ -1117,11 +1117,11 @@ template IInstance* TScriptDefTemplate<ISectorControl>::CreateDefaultInstance();
 // FUNCTION: SHH 0x102a30e0 ??GTRGB@@QBE?AU0@ABU0@@Z // FUNCTION: SHH360 0x82382210
 // FUNCTION: SHH 0x102a3f80 ??$Prop_AddInstPtr@UIDynamicLight@@@TScriptDef@@QAEPAUTProperty@@PBDAAU?$IInstancePtr@UIDynamicLight@@@@G@Z // FUNCTION: SHH360 0x82388168
 template TProperty* TScriptDef::Prop_AddInstPtr<IDynamicLight>(const char*, IInstancePtr<IDynamicLight>&, unsigned short);
-// FUNCTION: SHH 0x102a4840 ??$Prop_AddGrpList__@UTControlledLight@ILightControl@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTControlledLight@ILightControl@@@@FG0H@Z // STUB: SHH360 0x82389f88
+// FUNCTION: SHH 0x102a4840 ??$Prop_AddGrpList__@UTControlledLight@ILightControl@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTControlledLight@ILightControl@@@@FG0H@Z // FUNCTION: SHH360 0x82389f88
 template TProperty* TPropertySystem::Prop_AddGrpList__<ILightControl::TControlledLight, TScriptDef>(const char*, TArray<ILightControl::TControlledLight>&, short, unsigned short, const char*, int);
-// FUNCTION: SHH 0x102a4b80 ??$Prop_AddGrpList__@UTControlledLightExclusion@ILightControl@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTControlledLightExclusion@ILightControl@@@@FG0H@Z // STUB: SHH360 0x8238ad88
+// FUNCTION: SHH 0x102a4b80 ??$Prop_AddGrpList__@UTControlledLightExclusion@ILightControl@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTControlledLightExclusion@ILightControl@@@@FG0H@Z // FUNCTION: SHH360 0x8238ad88
 template TProperty* TPropertySystem::Prop_AddGrpList__<ILightControl::TControlledLightExclusion, TScriptDef>(const char*, TArray<ILightControl::TControlledLightExclusion>&, short, unsigned short, const char*, int);
-// FUNCTION: SHH 0x102a4ed0 ??$Prop_AddGrpList__@UTSector@ISectorControl@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTSector@ISectorControl@@@@FG0H@Z // STUB: SHH360 0x823895f0
+// FUNCTION: SHH 0x102a4ed0 ??$Prop_AddGrpList__@UTSector@ISectorControl@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTSector@ISectorControl@@@@FG0H@Z // FUNCTION: SHH360 0x823895f0
 // FUNCTION: SHH 0x102a5390 ??1TSector@ISectorControl@@QAE@XZ // FUNCTION: SHH360 0x82382e68
 // FUNCTION: SHH 0x102a75a0 ??4TControlledLight@ILightControl@@QAEAAU01@ABU01@@Z // FUNCTION: SHH360 0x82383928
 // FUNCTION: SHH 0x102a7730 ??4TControlledLightExclusion@ILightControl@@QAEAAU01@ABU01@@Z // FUNCTION: SHH360 0x8238a468

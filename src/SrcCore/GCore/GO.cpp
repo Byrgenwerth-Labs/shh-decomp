@@ -1442,7 +1442,7 @@ bool TGO::GetWorldBoundBox(TBoundBox& aWorldBound) // FUNCTION: SHH 0x10214a00 /
 
 
 
-bool TGO::InViewFrustum(const TVector& position, float radius) // FUNCTION: SHH 0x10214a10 // STUB: SHH360 0x82316ed8
+bool TGO::InViewFrustum(const TVector& position, float radius) // FUNCTION: SHH 0x10214a10 // FUNCTION: SHH360 0x82316ed8
 {
 	if (!TRndCamera::GetCurrent()) return false;
 
@@ -1461,7 +1461,7 @@ bool TGO::InViewFrustum(const TBoundBox& box) // FUNCTION: SHH 0x10214ac0 // STU
 }
 
 
-bool TGO::InViewFrustumEntirely(const TVector& position, float radius) // FUNCTION: SHH 0x10214b00 // STUB: SHH360 0x82317030
+bool TGO::InViewFrustumEntirely(const TVector& position, float radius) // FUNCTION: SHH 0x10214b00 // FUNCTION: SHH360 0x82317030
 {
 	if (!TRndCamera::GetCurrent()) return false;
 

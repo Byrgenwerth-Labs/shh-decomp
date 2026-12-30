@@ -2121,7 +2121,7 @@ bool TSplineCR::PrependControlPoint(TVector& Position, const TVector& Up, bool b
 // FUNCTION: SHH 0x10ebb170 ??_EISplineManager@@UAEPAXI@Z // FUNCTION: SHH360 0x82b8d310
 // FUNCTION: SHH 0x10ebe300 ??$Prop_AddInstPtr@UIPointSpline@@@TScriptDef@@QAEPAUTProperty@@PBDAAU?$IInstancePtr@UIPointSpline@@@@G@Z
 // FUNCTION: SHH 0x10ebe910 ??0TStrippedIPointSpline@@QAE@ABU0@@Z // FUNCTION: SHH360 0x82b83920
-// FUNCTION: SHH 0x10ebf480 ??$Prop_AddGrpList__@UTStrippedIPointSpline@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTStrippedIPointSpline@@@@FG0H@Z // STUB: SHH360 0x82b8f1c8
+// FUNCTION: SHH 0x10ebf480 ??$Prop_AddGrpList__@UTStrippedIPointSpline@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTStrippedIPointSpline@@@@FG0H@Z // FUNCTION: SHH360 0x82b8f1c8
 // FUNCTION: SHH 0x10ec0330 ??_E?$TPropertyTemplateBase@U?$TProperty_GroupList@UTStrippedIPointSpline@@@@UTStrippedIPointSpline@@UTProperty_GroupInterface@@PAU2@@@UAEPAXI@Z // FUNCTION: SHH360 0x82b89968
 // FUNCTION: SHH 0x10ec0910 ??$UninitializedCopy@PAUTStrippedIPointSpline@@PAU1@@opt@@YAXPAUTStrippedIPointSpline@@00@Z // FUNCTION: SHH360 0x82b88cd0
 // FUNCTION: SHH 0x10ec0f50 ??$Move@PAUTStrippedIPointSpline@@PAU1@@opt@@YAXPAUTStrippedIPointSpline@@00@Z // FUNCTION: SHH360 0x82b88d00

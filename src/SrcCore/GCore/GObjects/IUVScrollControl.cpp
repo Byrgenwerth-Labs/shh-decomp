@@ -1,3 +1,5 @@
+// cwd-x360: SrcCore\GCore
+// include-x360: ..\..
 #include <Slayer\standard\TPropertySystem.h>
 #include "StdDynArray.hpp"
 #include "IUVScrollControl.h"
@@ -25,8 +27,6 @@ IUVScrollControl::IUVScrollControl() // FUNCTION: SHH 0x102b88b0 // FUNCTION: SH
 {
 	m_Timer = 0.0f;
 }
-
-
 
 
 IUVScrollControl::~IUVScrollControl() // FUNCTION: SHH 0x102b8920 // FUNCTION: SHH360 0x8239a278
@@ -679,7 +679,7 @@ template void opt::UninitializedCopy<TUVScrollMesh*, TUVScrollMesh*>(TUVScrollMe
 // FUNCTION: SHH 0x102be050 ??$MoveOpt@PAUTUVScrollMesh@@PAU1@@detail@opt@@YAXPAUTUVScrollMesh@@00U?$IsPODTag@$0A@@01@@Z // Verify the record copy and destructor referents. // FUNCTION: SHH360 0x8239a7f8
 template void opt::detail::MoveOpt<TUVScrollMesh*, TUVScrollMesh*>(TUVScrollMesh*, TUVScrollMesh*, TUVScrollMesh*, opt::detail::IsPODTag<false>);
 
-// FUNCTION: SHH 0x102bbeb0 ??$Prop_AddGrpList__@UTUVScrollMesh@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTUVScrollMesh@@@@FG0H@Z // STUB: SHH360 0x8239ad80
+// FUNCTION: SHH 0x102bbeb0 ??$Prop_AddGrpList__@UTUVScrollMesh@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTUVScrollMesh@@@@FG0H@Z // FUNCTION: SHH360 0x8239ad80
 // FUNCTION: SHH 0x102baea0 ??0TRndVisualHint_UVMod@@QAE@ABUTMatrix3@@I@Z // FUNCTION: SHH360 0x82396cb8
 // FUNCTION: SHH 0x102bb0c0 ??3TRndVisualHint_UVMod@@SAXPAX@Z // FUNCTION: SHH360 0x82396f98
 // FUNCTION: SHH 0x102bb0d0 ?Duplicate@TRndVisualHint_UVMod@@MAEPAUTRndVisualHint@@XZ // FUNCTION: SHH360 0x82396fa0

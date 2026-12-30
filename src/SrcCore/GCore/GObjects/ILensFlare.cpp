@@ -1,3 +1,5 @@
+// cwd-x360: SrcCore\GCore
+// include-x360: ..\..
 #include <Slayer\standard\TPropertySystem.h>
 #include "StdDynArray.hpp"
 #include "ILensFlare.h"
@@ -37,7 +39,6 @@ void TLens_GlowElement::Prop_Serialize(TPropertySystem* pPropertySystem) // FUNC
 	pPropertySystem->Prop_AddInt("Frame", m_nFrame, 0, 0, 64)->SetHelpText("Texture Frame")->nSlayEdPropType = 3;
 	pPropertySystem->Prop_AddFlt("Size", m_fSize, 0, 0.0f, 1000.0f)->SetHelpText("Size")->nSlayEdPropType = 3;
 }
-
 bool TLens_GlowElement::Serialize(TArchive& aArchive, TString& strError) // FUNCTION: SHH 0x1072e390 // FUNCTION: SHH360 0x826a5898
 {
 	aArchive << m_fSize;
@@ -46,7 +47,6 @@ bool TLens_GlowElement::Serialize(TArchive& aArchive, TString& strError) // FUNC
 	aArchive << m_nFrame;
 	aArchive << m_fAlpha;
 	aArchive << m_rgbTint;
-
 	return true;
 }
 
@@ -1544,9 +1544,9 @@ template IInstance* TScriptDefTemplate<ILensFlare>::CreateDefaultInstance();
 // FUNCTION: SHH 0x10734220 ?GetIndex@?$TParticlePool@UTFXParticleBasic@@@@QAEHPAUTFXParticleBasic@@@Z // FUNCTION: SHH360 0x826a69e8
 // FUNCTION: SHH 0x107342b0 ?Allocate@?$TParticlePool@UTFXParticleBasic@@@@QAEPAUTFXParticleBasic@@XZ // FUNCTION: SHH360 0x826a6a78
 // FUNCTION: SHH 0x10734390 ?FreeChain@?$TParticlePool@UTFXParticleBasic@@@@QAEXPAUTFXParticleBasic@@@Z // FUNCTION: SHH360 0x826a6b30
-// FUNCTION: SHH 0x10735640 ??$Prop_AddGrpList__@UTLens_GlowElement@@UTPropertySystem@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTLens_GlowElement@@@@FG0H@Z // STUB: SHH360 0x826accd8
+// FUNCTION: SHH 0x10735640 ??$Prop_AddGrpList__@UTLens_GlowElement@@UTPropertySystem@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTLens_GlowElement@@@@FG0H@Z // FUNCTION: SHH360 0x826accd8
 template TProperty* TPropertySystem::Prop_AddGrpList__<TLens_GlowElement, TPropertySystem>(const char*, TArray<TLens_GlowElement>&, short, unsigned short, const char*, int);
-// FUNCTION: SHH 0x10735a60 ??$Prop_AddGrpList__@UTLens_ReflectElement@@UTPropertySystem@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTLens_ReflectElement@@@@FG0H@Z // STUB: SHH360 0x826acf20
+// FUNCTION: SHH 0x10735a60 ??$Prop_AddGrpList__@UTLens_ReflectElement@@UTPropertySystem@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTLens_ReflectElement@@@@FG0H@Z // FUNCTION: SHH360 0x826acf20
 template TProperty* TPropertySystem::Prop_AddGrpList__<TLens_ReflectElement, TPropertySystem>(const char*, TArray<TLens_ReflectElement>&, short, unsigned short, const char*, int);
 // FUNCTION: SHH 0x10737170 ??4TLens_GlowElement@@QAEAAU0@ABU0@@Z // FUNCTION: SHH360 0x826a71d0
 // FUNCTION: SHH 0x10737200 ??_G?$TProperty_GroupList@UTLens_ReflectElement@@@@UAEPAXI@Z // FUNCTION: SHH360 0x826ac888

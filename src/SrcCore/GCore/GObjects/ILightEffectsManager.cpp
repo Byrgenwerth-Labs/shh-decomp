@@ -1,3 +1,5 @@
+// cwd-x360: SrcCore\GCore
+// include-x360: ..\..
 #include <Slayer\standard\TPropertySystem.h>
 #include "StdDynArray.hpp"
 #include "ILightEffectsManagerEntity.h"
@@ -7,15 +9,13 @@
 #include "../../../Slayer/Engine/eGraphics/Scene/RndLight.hpp"
 #include "../../GMesh/GMMesh.h"
 const unsigned int INVALID_LIGHT_EFFECT_ID = 999999;
-enum ELightEffectState
-{
+enum ELightEffectState {
 	LIGHT_EFFECT_ON, LIGHT_EFFECT_FADE_OUT, LIGHT_EFFECT_OFF, LIGHT_EFFECT_FADE_IN,
 	LIGHT_EFFECT_PULSE_UP, LIGHT_EFFECT_PULSE_DOWN, LIGHT_EFFECT_FADE_OUT_PULSE_UP, LIGHT_EFFECT_FADE_OUT_PULSE_DOWN
 };
 TLightEffectTemplate::TLightEffectTemplate() // FUNCTION: SHH 0x107ba420 // FUNCTION: SHH360 0x826fc5e0
 	: m_fBoundingSphere(25.0f)
-{
-}
+{}
 bool TLightEffectTemplate::Init() // FUNCTION: SHH 0x107ba4a0 // FUNCTION: SHH360 0x826fb168
 {
 	m_aLightEffect.Init();
@@ -1738,11 +1738,11 @@ template IInstance* TScriptDefTemplate<ILightEffect>::CreateDefaultInstance();
 
 // FUNCTION: SHH 0x107c2350 ??$Prop_AddInstPtr@UILightEffectsManager@@@TScriptDef@@QAEPAUTProperty@@PBDAAU?$IInstancePtr@UILightEffectsManager@@@@G@Z // FUNCTION: SHH360 0x82701b58
 template TProperty* TScriptDef::Prop_AddInstPtr<ILightEffectsManager>(const char*, IInstancePtr<ILightEffectsManager>&, unsigned short);
-// FUNCTION: SHH 0x107c3400 ??$Prop_AddGrpList__@UTLightEffectTemplate@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTLightEffectTemplate@@@@FG0H@Z // STUB: SHH360 0x82704680
+// FUNCTION: SHH 0x107c3400 ??$Prop_AddGrpList__@UTLightEffectTemplate@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTLightEffectTemplate@@@@FG0H@Z // FUNCTION: SHH360 0x82704680
 template TProperty* TPropertySystem::Prop_AddGrpList__<TLightEffectTemplate, TScriptDef>(const char*, TArray<TLightEffectTemplate>&, short, unsigned short, const char*, int);
-// FUNCTION: SHH 0x107c37c0 ??$Prop_AddGrpList__@UTLightEffectInstance@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTLightEffectInstance@@@@FG0H@Z // STUB: SHH360 0x82703248
+// FUNCTION: SHH 0x107c37c0 ??$Prop_AddGrpList__@UTLightEffectInstance@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTLightEffectInstance@@@@FG0H@Z // FUNCTION: SHH360 0x82703248
 template TProperty* TPropertySystem::Prop_AddGrpList__<TLightEffectInstance, TScriptDef>(const char*, TArray<TLightEffectInstance>&, short, unsigned short, const char*, int);
-// FUNCTION: SHH 0x107c3b80 ??$Prop_AddGrpList__@UTLensFlareStripped@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTLensFlareStripped@@@@FG0H@Z // STUB: SHH360 0x82703448
+// FUNCTION: SHH 0x107c3b80 ??$Prop_AddGrpList__@UTLensFlareStripped@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTLensFlareStripped@@@@FG0H@Z // FUNCTION: SHH360 0x82703448
 template TProperty* TPropertySystem::Prop_AddGrpList__<TLensFlareStripped, TScriptDef>(const char*, TArray<TLensFlareStripped>&, short, unsigned short, const char*, int);
 // FUNCTION: SHH 0x107c3f30 ??0TLightEffectInstance@@QAE@ABU0@@Z // FUNCTION: SHH360 0x826fcb30
 // FUNCTION: SHH 0x107c4230 ??4TLightEffectInstance@@QAEAAU0@ABU0@@Z // FUNCTION: SHH360 0x826fccf0

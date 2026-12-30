@@ -1,3 +1,5 @@
+// cwd-x360: SrcCore\GCore
+// include-x360: ..\..\Slayer\standard
 #include <TPropertySystem.h>
 #include "IVariableQuery.h"
 #include "InstanceManager.h"
@@ -11,7 +13,6 @@ TArray<TString> IVariableQuery::s_dVariable1Array;
 #include <limits.h>
 #include "../VariableSystem.h"
 #include "TInstRenderData.h"
-
 // Query mode values follow the retail registration table.
 enum
 {
@@ -23,7 +24,6 @@ enum
 	QUERY_MATH_VARIABLE,
 	QUERY_RANDOM
 };
-
 // GLOBAL: SHH 0x118e93f8
 const char* g_QueryTypeString[] =
 {
@@ -1262,7 +1262,7 @@ template IVariableQuery::TVariableQuery& TArray<IVariableQuery::TVariableQuery>:
 // FUNCTION: SHH 0x10851f50 ??$Destroy@PAUTVariableQuery@IVariableQuery@@@opt@@YAXPAUTVariableQuery@IVariableQuery@@0@Z // FUNCTION: SHH360 0x82775108
 template void opt::Destroy<IVariableQuery::TVariableQuery*>(IVariableQuery::TVariableQuery*, IVariableQuery::TVariableQuery*);
 
-// FUNCTION: SHH 0x10851fb0 ??$Prop_AddGrpList__@UTVariableQuery@IVariableQuery@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTVariableQuery@IVariableQuery@@@@FG0H@Z // STUB: SHH360 0x82776248
+// FUNCTION: SHH 0x10851fb0 ??$Prop_AddGrpList__@UTVariableQuery@IVariableQuery@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTVariableQuery@IVariableQuery@@@@FG0H@Z // FUNCTION: SHH360 0x82776248
 
 // FUNCTION: SHH 0x108522d0 ??1?$TProperty_GroupList@UTVariableQuery@IVariableQuery@@@@UAE@XZ // FUNCTION: SHH360 0x82774778
 template TProperty_GroupList<IVariableQuery::TVariableQuery>::~TProperty_GroupList();

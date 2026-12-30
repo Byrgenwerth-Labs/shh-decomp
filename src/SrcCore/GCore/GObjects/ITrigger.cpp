@@ -1,3 +1,5 @@
+// cwd-x360: SrcCore\GCore
+// include-x360: ..\..
 #include <Slayer\standard\TPropertySystem.h>
 #include "ITrigger.h"
 #include "InstanceManager.h"
@@ -32,8 +34,6 @@ struct TInstRenderDataTriggerBoundHandler : public TInstRenderDataHandler { TIns
 #include "../../../Slayer/StdGlobal/StdGlobalParams.h"
 #include "ICharacterCapsules.h"
 #include "GCoreReal.h"
-
-
 
 void TTriggerObjectList::Prop_Serialize(const char* pszName, TScriptDef* pScriptDef) // FUNCTION: SHH 0x104de2e0 // FUNCTION: SHH360 0x82512ae0
 {
@@ -2152,7 +2152,7 @@ template IInstance* TScriptDefTemplate<IInventoryTrigger>::CreateDefaultInstance
 // FUNCTION: SHH 0x104edd20 ??_G?$TScriptDefTemplate@UITriggerCinematics@@@@UAEPAXI@Z // FUNCTION: SHH360 0x8250dd68
 // FUNCTION: SHH 0x104ee0c0 ??_E?$TScriptDefTemplate@UIInventoryTrigger@@@@UAEPAXI@Z // FUNCTION: SHH360 0x8250ddb8
 
-// FUNCTION: SHH 0x104ea470 ??$Prop_AddGrpList__@UTCinematicTriggerData@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTCinematicTriggerData@@@@FG0H@Z // STUB: SHH360 0x82515290
+// FUNCTION: SHH 0x104ea470 ??$Prop_AddGrpList__@UTCinematicTriggerData@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTCinematicTriggerData@@@@FG0H@Z // FUNCTION: SHH360 0x82515290
 template TProperty* TPropertySystem::Prop_AddGrpList__<TCinematicTriggerData, TScriptDef>(const char*, TArray<TCinematicTriggerData>&, short, unsigned short, const char*, int);
 // FUNCTION: SHH 0x104eb3f0 ??_G?$TPropertyTemplateBase@U?$TProperty_GroupList@UTCinematicTriggerData@@@@UTCinematicTriggerData@@UTProperty_GroupInterface@@PAU2@@@UAEPAXI@Z // FUNCTION: SHH360 0x82510878
 

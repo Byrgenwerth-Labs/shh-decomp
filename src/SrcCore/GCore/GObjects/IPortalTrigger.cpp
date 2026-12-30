@@ -1,3 +1,5 @@
+// cwd-x360: SrcCore\GCore
+// include-x360: ..\..
 #include "StdDynArray.hpp"
 #include <Slayer\standard\TPropertySystem.h>
 #include "IPortalTrigger.h"
@@ -18,8 +20,6 @@ TArray<TString> TSectorPortalEntry::s_dLevelSectorPortalList; // GLOBAL: SHH 0x1
 TSectorPortalEntry::TSectorPortalEntry() : m_IsEnabled(true), m_SectorIndex(-1) // FUNCTION: SHH 0x102b3a80 // FUNCTION: SHH360 0x823928a0
 {
 }
-
-
 void TSectorPortalEntry::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x102b3af0 // FUNCTION: SHH360 0x82394c78
 {
 	if (s_dLevelSectorPortalList.Length() == 0)
@@ -359,7 +359,7 @@ template TProperty_GroupList<TSectorPortalEntry>* rtti_cast<TProperty_GroupList<
 // FUNCTION: SHH 0x102b6bc0 ??_E?$TScriptDefTemplate@UIPortalTrigger@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82392ac0
 
 // FUNCTION: SHH 0x102b4a30 ??_EIPortalTrigger@@UAEPAXI@Z // FUNCTION: SHH360 0x82394590
-// FUNCTION: SHH 0x102b4ee0 ??$Prop_AddGrpList__@UTSectorPortalEntry@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTSectorPortalEntry@@@@FG0H@Z // STUB: SHH360 0x82394d28
+// FUNCTION: SHH 0x102b4ee0 ??$Prop_AddGrpList__@UTSectorPortalEntry@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTSectorPortalEntry@@@@FG0H@Z // FUNCTION: SHH360 0x82394d28
 
 // FUNCTION: SHH360 0x823928f8 ??1?$TScriptDefTemplate@UIPortalTrigger@@@@UAA@XZ
 // FUNCTION: SHH360 0x82392990 ??0?$TScriptDefTemplate@UIPortalTrigger@@@@QAA@PBD0IH@Z
