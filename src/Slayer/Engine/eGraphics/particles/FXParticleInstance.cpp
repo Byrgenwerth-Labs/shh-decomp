@@ -4,7 +4,7 @@
 #include "StdMem_Track.h"
 #include "StdDynArray.hpp"
 enum { FXPARTICLE_FIRST_TICK = 1 }; // Inferred name for the flag set by Reset and ResetAge.
-
+#include "StdPlatformGuard.h"
 // GLOBAL: SHH 0x11dfcfb0
 static TParticlePageManager gParticlePageManager;
 bool TFXParticleInstance::sm_processAttributeUsingLUTTime;
@@ -388,28 +388,6 @@ TRGB TFXParticleInstance::CalcColor(float fColorPosition) // FUNCTION: SHH 0x110
 	return cReturn;
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 void TFXParticleInstance::ChangeState(unsigned char aState, float fTimeToChange) // FUNCTION: SHH 0x10ffebd0 // FUNCTION: SHH360 0x82838e28
 {
 	unsigned char oldState = GetState();
@@ -484,7 +462,6 @@ bool TFXParticleInstance::Init(TResource<TFXTemplate>& pTemplate) // FUNCTION: S
 {
 	return SetTemplate(pTemplate);
 }
-
 void TFXParticleInstance::ResetEmitter(bool bIsReplacingTemplate) // FUNCTION: SHH 0x10ffee40 // The reset and geometry-emitter reattachment are present. The inline resource access reserves a different frame. // FUNCTION: SHH360 0x82838fc0
 {
 	if (m_pEmitter && m_pEmitter->GetClassType() != tecGeometry)
@@ -513,7 +490,8 @@ void TFXParticleInstance::SetMesh() // FUNCTION: SHH 0x10ffef10 // FUNCTION: SHH
 		pEmitter->Copy(&pParticleTemplate->m_Emitter);
 	}
 }
-void TFXParticleInstance::SetMesh(TFXMeshInstance* pFXMeshInstance) // FUNCTION: SHH 0x10ffefe0 // STUB: SHH360 0x82839108
+#ifdef _XBOX
+void TFXParticleInstance::SetMesh(TFXMeshInstance* pFXMeshInstance) // FUNCTION: SHH360 0x82839108
 {
 	ASSERTMSG(pFXMeshInstance, TString("TFXParticleInstance::SetMesh() was passed an invalid TFXMeshInstance pointer! - DAM"));
 
@@ -534,138 +512,160 @@ void TFXParticleInstance::SetMesh(TFXMeshInstance* pFXMeshInstance) // FUNCTION:
 
 
 			ASSERTMSG(m_pEmitter, TString("TFXParticleInstance::SetMesh() - Error creating TParticleTrivialMeshEmitter! - DAM"));
-		}
-
-		UpdateEmitter(reinterpret_cast<TResource<TFXParticleTemplate>&>(GetTemplate()));
-	}
-}
-
-void TFXParticleInstance::Attach_Chunks(TArray<TMatrix4 *>* pdEmissionArray) // FUNCTION: SHH 0x10fff2a0 // FUNCTION: SHH360 0x82837780
+#else
+void TFXParticleInstance::SetMesh(TFXMeshInstance* pFXMeshInstance) // FUNCTION: SHH 0x10ffefe0
 {
+	ASSERTMSG(pFXMeshInstance, TString("TFXParticleInstance::SetMesh() was passed an invalid TFXMeshInstance pointer! - DAM"));
+
+
+
 	if (m_pEmitter && m_pEmitter->GetClassType() != tecGeometry)
 	{
 		delete m_pEmitter;
 		m_pEmitter = 0;
 	}
+
+	TResource<TFXMeshTemplate> pMeshTemplate = pFXMeshInstance->GetTemplate().GetResourceBase();
+	if (pMeshTemplate.IsPtrValid())
+	{
+		if (pMeshTemplate->m_pModelTemplate.IsPtrValid())
+		{
+			m_pEmitter = new TFXParticleEmitterTrivialMesh(pFXMeshInstance);
+
+
+			ASSERTMSG(m_pEmitter, TString("TFXParticleInstance::SetMesh() - Error creating TParticleTrivialMeshEmitter! - DAM"));
+#endif
+		}
+
+		UpdateEmitter(reinterpret_cast<TResource<TFXParticleTemplate>&>(GetTemplate()));
+	}
+}
+void TFXParticleInstance::Attach_Chunks(TArray<TMatrix4 *>* pdEmissionArray) // FUNCTION: SHH 0x10fff2a0 // FUNCTION: SHH360 0x82837780
+{
+	if (m_pEmitter && m_pEmitter->GetClassType() != tecGeometry)
+	{
+		delete m_pEmitter; m_pEmitter = 0;
+	}
 	m_pEmitter = new TFXParticleEmitterChunk(pdEmissionArray);
 	UpdateEmitter(reinterpret_cast<TResource<TFXParticleTemplate>&>(GetTemplate()));
-
-
-
-
 }
-
-void TFXParticleInstance::SetBone(short nBoneIndex) // FUNCTION: SHH 0x10fff3a0 // FUNCTION: SHH360 0x82837838
-{
-	m_nBoneIndex = nBoneIndex;
-}
-
+void TFXParticleInstance::SetBone(short nBoneIndex) { m_nBoneIndex = nBoneIndex; } // FUNCTION: SHH 0x10fff3a0 // FUNCTION: SHH360 0x82837838
 void TFXParticleInstance::Reset(const TMatrix4& ptmParent) // FUNCTION: SHH 0x10fff3c0 // FUNCTION: SHH360 0x828392c8
 {
 	TFXInstance::Reset(ptmParent);
 	FreeParticles();
 	ResetEmitter(true);
-	m_Age = 0.0f;
-	m_TotalParticlesCreated = 0;
-	m_nLivingParticleCount = 0;
-	m_EmissionRemainder = 0.0f;
-	m_miscFlags = 0;
-	m_miscFlags |= FXPARTICLE_FIRST_TICK;
-	m_nNormalLiving = 0;
-	m_nRenderedParticleCount = 0;
-
-
-
-
+	m_Age = 0.0f; m_TotalParticlesCreated = 0;
+	m_nLivingParticleCount = 0; m_EmissionRemainder = 0.0f;
+	m_miscFlags = 0; m_miscFlags |= FXPARTICLE_FIRST_TICK;
+	m_nNormalLiving = 0; m_nRenderedParticleCount = 0;
 }
-
 void TFXParticleInstance::ResetAge() // FUNCTION: SHH 0x10fff470 // FUNCTION: SHH360 0x82837840
 {
-	m_Age = 0.0f;
-	m_EmissionRemainder = 0.0f;
-	m_miscFlags |= FXPARTICLE_FIRST_TICK;
+	m_Age = 0.0f; m_EmissionRemainder = 0.0f; m_miscFlags |= FXPARTICLE_FIRST_TICK;
 }
-
-TParticleRenderAttributes* TFXParticleInstance::GetRenderAttribs(EParticleList aList) // FUNCTION: SHH 0x10fff4c0 // STUB: SHH360 0x82839370
+TParticleRenderAttributes* TFXParticleInstance::GetRenderAttribs(EParticleList aList) // FUNCTION: SHH 0x10fff4c0 // FUNCTION: SHH360 0x82839370
 {
-	ASSERT(GetTemplate().IsPtrValid());
+	STD_XBOX_ONLY(ASSERT(GetTemplate().IsPtrValid());)
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	STD_PC_ONLY(ASSERT(GetTemplate().IsPtrValid());)
 	TResource<TFXParticleTemplate>& pParticleTemplate = reinterpret_cast<TResource<TFXParticleTemplate>&>(GetTemplate());
-
 	sm_RenderAttribs.m_BlendMode = pParticleTemplate->m_ParticleParams.m_BlendMode;
 	sm_RenderAttribs.m_AlignMode = pParticleTemplate->m_CommonParams.m_OrientMode;
 	sm_RenderAttribs.m_TextureHandle = pParticleTemplate->GetTexture();
 	sm_RenderAttribs.m_pNormalMap = pParticleTemplate->GetNormalMap();
 	sm_RenderAttribs.m_pHeightMap = pParticleTemplate->GetHeightMap();
 	sm_RenderAttribs.m_pParticleGeom = GetParticleGeom();
-
 	sm_RenderAttribs.m_diffuseTint = pParticleTemplate->m_ParticleParams.m_diffuseTint;
 	sm_RenderAttribs.m_specularTint = pParticleTemplate->m_ParticleParams.m_specularTint;
 	sm_RenderAttribs.m_specularPower = pParticleTemplate->m_ParticleParams.m_specularPower;
 	sm_RenderAttribs.m_refractionScale = pParticleTemplate->m_ParticleParams.m_refractionScale;
-
 	switch (aList)
 	{
 #ifdef _XBOX
 	case EPL_Main:   sm_RenderAttribs.m_ParticleCount = GetLivingParticleCount(); break;
 	case EPL_Normal: sm_RenderAttribs.m_ParticleCount = GetLivingNormalParticleCount(); break;
 #else
-	case EPL_Main:
-		sm_RenderAttribs.m_ParticleCount = m_nLivingParticleCount;
-		break;
-	case EPL_Normal:
-		sm_RenderAttribs.m_ParticleCount = m_nNormalLiving;
-		break;
+	case EPL_Main:   sm_RenderAttribs.m_ParticleCount = m_nLivingParticleCount; break;
+	case EPL_Normal: sm_RenderAttribs.m_ParticleCount = m_nNormalLiving; break;
 #endif
 	}
-
 	sm_RenderAttribs.m_SpinCenter = pParticleTemplate->m_ParticleParams.m_SpinOffset * -1.0f;
 	sm_RenderAttribs.m_nTexFrameCount = static_cast<int>(pParticleTemplate->m_ParticleParams.m_TextureFrame.GetMaximum());
 	sm_RenderAttribs.m_nTexFrameCountAcross = static_cast<unsigned char>(pParticleTemplate->m_TextureFrameWidth);
 	sm_RenderAttribs.m_nTexFrameCountDown = static_cast<unsigned char>(pParticleTemplate->m_TextureFrameHeight);
 	sm_RenderAttribs.m_renderFlags = 0;
-	if (pParticleTemplate->m_ParticleParams.m_Flags & 0x10)
-		sm_RenderAttribs.m_renderFlags |= 0x2;
-	if (pParticleTemplate->m_ParticleParams.m_Flags & 0x4)
-		sm_RenderAttribs.m_renderFlags |= 0x1;
-	if (pParticleTemplate->m_ParticleParams.m_Flags & 0x2000)
-		sm_RenderAttribs.m_renderFlags |= 0x20;
-	if (pParticleTemplate->m_ParticleParams.m_Flags & 0x4000)
-		sm_RenderAttribs.m_renderFlags |= 0x40;
-	if (pParticleTemplate->m_ParticleParams.m_Flags & 0x8000)
-		sm_RenderAttribs.m_renderFlags |= 0x80;
+	if (pParticleTemplate->m_ParticleParams.m_Flags & 0x10) sm_RenderAttribs.m_renderFlags |= 0x2;
+	if (pParticleTemplate->m_ParticleParams.m_Flags & 0x4) sm_RenderAttribs.m_renderFlags |= 0x1;
+	if (pParticleTemplate->m_ParticleParams.m_Flags & 0x2000) sm_RenderAttribs.m_renderFlags |= 0x20;
+	if (pParticleTemplate->m_ParticleParams.m_Flags & 0x4000) sm_RenderAttribs.m_renderFlags |= 0x40;
+	if (pParticleTemplate->m_ParticleParams.m_Flags & 0x8000) sm_RenderAttribs.m_renderFlags |= 0x80;
 	return &sm_RenderAttribs;
 }
 
 void TFXParticleInstance::UpdateEmitter(TResource<TFXParticleTemplate> pParticleTemplate) // FUNCTION: SHH 0x10fff800 // Emitter selection and copy are present. The enum switch and resource spills still differ. // FUNCTION: SHH360 0x82839630
 {
 	if (!pParticleTemplate.IsPtrValid())
-	{
-		m_pEmitter = 0;
-		return;
-	}
-
+	{ m_pEmitter = 0; return; }
 	if (!m_pEmitter)
 		m_pEmitter = &pParticleTemplate->m_Emitter;
 	else
 	{
 		switch (m_pEmitter->GetClassType())
 		{
-		case tecGeometry:
-			m_pEmitter = &pParticleTemplate->m_Emitter;
-			break;
+		case tecGeometry: m_pEmitter = &pParticleTemplate->m_Emitter; break;
 		case tecMesh:
-		case tecChunks:
-			m_pEmitter->Copy(&pParticleTemplate->m_Emitter);
-			break;
+		case tecChunks: m_pEmitter->Copy(&pParticleTemplate->m_Emitter); break;
 		}
 	}
 }
-
-bool TFXParticleInstance::SetTemplate(TResource<TFXTemplate>& pTemplate) // FUNCTION: SHH 0x10fff8d0 // STUB: SHH360 0x828396e8
+bool TFXParticleInstance::SetTemplate(TResource<TFXTemplate>& pTemplate) // FUNCTION: SHH 0x10fff8d0 // FUNCTION: SHH360 0x828396e8
 {
-	ASSERTMSG(pTemplate.IsPtrValid(), TString("TFXParticleInstance::SetTemplate() passed in INVALID template ptr! -DAM"));
-	ASSERTMSG(pTemplate->GetType() == FXPARTICLE, TString("TFXParticleInstance::SetTemplate() passed in '%s' template ptr!", TParticleSynthInterface::GetTypeName(pTemplate->GetType())));
+
+	STD_XBOX_ONLY(ASSERTMSG(pTemplate.IsPtrValid(), TString("TFXParticleInstance::SetTemplate() passed in INVALID template ptr! -DAM"));)
+	STD_XBOX_ONLY(ASSERTMSG(pTemplate->GetType() == FXPARTICLE, TString("TFXParticleInstance::SetTemplate() passed in '%s' template ptr!", TParticleSynthInterface::GetTypeName(pTemplate->GetType())));)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	STD_PC_ONLY(ASSERTMSG(pTemplate.IsPtrValid(), TString("TFXParticleInstance::SetTemplate() passed in INVALID template ptr! -DAM"));)
+	STD_PC_ONLY(ASSERTMSG(pTemplate->GetType() == FXPARTICLE, TString("TFXParticleInstance::SetTemplate() passed in '%s' template ptr!", TParticleSynthInterface::GetTypeName(pTemplate->GetType())));)
 
 	bool bResult = TFXInstance::SetTemplate(pTemplate); // original quirk: return value unused, function returns true
 	TResource<TFXParticleTemplate>& pParticleTemplate = reinterpret_cast<TResource<TFXParticleTemplate>&>(GetTemplate());
@@ -1309,31 +1309,9 @@ void TFXParticleInstance::ProcessAttribute(TParticlePage* pParticleList, TFXModA
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 }
 
-bool TFXParticleInstance::TestParticle(TParticle& particleTest, TParticle* pOtherParticle, TFXParticleTemplate* pTemplate, float aElapsedTime, const TVector& vMovementDiff, const TVector& vMovementNorm) // FUNCTION: SHH 0x11001dc0 // STUB: SHH360 0x8283a990
+bool TFXParticleInstance::TestParticle(TParticle& particleTest, TParticle* pOtherParticle, TFXParticleTemplate* pTemplate, float aElapsedTime, const TVector& vMovementDiff, const TVector& vMovementNorm) // FUNCTION: SHH 0x11001dc0 // FUNCTION: SHH360 0x8283a990
 {
 	TFXParticleLivingParams* pLife = &pTemplate->m_ParticleParams;
 	float fScaledTime = aElapsedTime * m_fScale;
@@ -1375,7 +1353,29 @@ bool TFXParticleInstance::TestParticle(TParticle& particleTest, TParticle* pOthe
 
 		float fParticleAge = particleTest.wsAge * particleTest.wsLifetimeRcp;
 
-		ASSERTMSG((fParticleAge >= 0.0f), TString("TFXParticleInstance::UpdateParticles particle age (%f) is out of range (0.0 - 1.0)", fParticleAge));
+		STD_XBOX_ONLY(ASSERTMSG((fParticleAge >= 0.0f), TString("TFXParticleInstance::UpdateParticles particle age (%f) is out of range (0.0 - 1.0)", fParticleAge));)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+		STD_PC_ONLY(ASSERTMSG((fParticleAge >= 0.0f), TString("TFXParticleInstance::UpdateParticles particle age (%f) is out of range (0.0 - 1.0)", fParticleAge));)
 
 		TFXModMapper::SetModAge(particleTest.wsAge);
 		TFXModMapper::SetModNormalizedAge(fParticleAge);
@@ -1389,7 +1389,7 @@ bool TFXParticleInstance::TestParticle(TParticle& particleTest, TParticle* pOthe
 
 		if (!(pLife->m_Flags & 0x40))
 		{
-			particleTest.wsFrame = static_cast<unsigned char>(pLife->m_TextureFrame.Result());
+			particleTest.wsFrame = static_cast<int>(pLife->m_TextureFrame.Result());
 
 			if (particleTest.wsFrame == static_cast<int>(pLife->m_TextureFrame.GetMaximum()))
 			{
@@ -1437,20 +1437,20 @@ bool TFXParticleInstance::TestParticle(TParticle& particleTest, TParticle* pOthe
 			else
 			{
 				particleTest.wsVel.y -= pLife->m_Weight.Result() * fScaledTime;
-
 				if (pLife->m_Flags & 2)
 				{
-
 					float reciprocalSqrt = LENGTH_RECIPROCAL(particleTest.wsVel);
+#ifdef _XBOX
+					float moveFactor = reciprocalSqrt * (fScaledTime * pLife->m_Velocity.Result());
+#else
 					float moveFactor = pLife->m_Velocity.Result() * fScaledTime * reciprocalSqrt;
+#endif
 					particleTest.wsPt += particleTest.wsVel * moveFactor;
 				}
 				else
 				{
-
 					particleTest.wsPt += particleTest.wsVel * aElapsedTime;
 				}
-
 				if (pLife->m_Flags & 0x10)
 				{
 					particleTest.wsPt -= vMovementDiff;
@@ -1479,9 +1479,9 @@ bool TFXParticleInstance::TestParticle(TParticle& particleTest, TParticle* pOthe
 			{
 
 				float invertAge = 1.0f - fParticleAge;
-				particleTest.wsColor.r = static_cast<unsigned char>(pCreator->m_ColorTable[0].r * invertAge + pLife->m_EndColor.r * fParticleAge);
-				particleTest.wsColor.g = static_cast<unsigned char>(pCreator->m_ColorTable[0].g * invertAge + pLife->m_EndColor.g * fParticleAge);
-				particleTest.wsColor.b = static_cast<unsigned char>(pCreator->m_ColorTable[0].b * invertAge + pLife->m_EndColor.b * fParticleAge);
+				particleTest.wsColor.r = static_cast<int>(pCreator->m_ColorTable[0].r * invertAge + pLife->m_EndColor.r * fParticleAge);
+				particleTest.wsColor.g = static_cast<int>(pCreator->m_ColorTable[0].g * invertAge + pLife->m_EndColor.g * fParticleAge);
+				particleTest.wsColor.b = static_cast<int>(pCreator->m_ColorTable[0].b * invertAge + pLife->m_EndColor.b * fParticleAge);
 			}
 			else
 			{
@@ -1496,15 +1496,15 @@ bool TFXParticleInstance::TestParticle(TParticle& particleTest, TParticle* pOthe
 				colorTemp.g = colorTemp.g * invertAge + pLife->m_EndColor.g * fParticleAge;
 				colorTemp.b = colorTemp.b * invertAge + pLife->m_EndColor.b * fParticleAge;
 
-				particleTest.wsColor.Set(static_cast<unsigned char>(colorTemp.r), static_cast<unsigned char>(colorTemp.g), static_cast<unsigned char>(colorTemp.b));
+				particleTest.wsColor.Set(static_cast<int>(colorTemp.r), static_cast<int>(colorTemp.g), static_cast<int>(colorTemp.b));
 			}
 		}
 
 
 
-		int alpha = pLife->m_Alpha.Result() * 255.0;
+		int alpha = pLife->m_Alpha.Result() * TRndScalar(255.0);
 
-		if (alpha & 0xffffff00)
+		if (alpha & ~0xff)
 		{
 			if (alpha < 0)
 			{
@@ -1565,8 +1565,6 @@ bool TFXParticleInstance::TestParticle(TParticle& particleTest, TParticle* pOthe
 
 void TFXParticleInstance::PostRenderPages() // FUNCTION: SHH 0x110031f0 // FUNCTION: SHH360 0x82838690
 {
-
-
 }
 
 void TFXParticleInstance::RenderPages(TRndCamera* pCamera, TParticlePage* pPages, int maxParticles) // FUNCTION: SHH 0x11003200 // FUNCTION: SHH360 0x8283b268
@@ -1586,8 +1584,6 @@ void TFXParticleInstance::RenderPages(TRndCamera* pCamera, TParticlePage* pPages
 	if (!pGeom) return;
 
 	TResource<TFXParticleTemplate>& pTemplate = reinterpret_cast<TResource<TFXParticleTemplate>&>(GetTemplate());
-
-
 	if (pTemplate->GetTexture().IsPtrValid() && pTemplate->GetTexture()->NumFrames() > 1)
 	{
 		TResource<TRndTexture>& pTexture = pTemplate->GetTexture();
@@ -1595,13 +1591,9 @@ void TFXParticleInstance::RenderPages(TRndCamera* pCamera, TParticlePage* pPages
 		unsigned int frames = pTexture->NumFrames();
 		pTexture->SetFrame(static_cast<unsigned int>(m_Age * pTexture->m_fps) % pTexture->NumFrames());
 	}
-
-
 	TRndImmStream& vtx2 = pGeom->GetStream(IMMSTREAM_CONTROL);
 	bool lockStatus = vtx2.Lock(0, -1);
 	TVector minPos(1e20f, 1e20f, 1e20f), maxPos(-1e20f, -1e20f, -1e20f);
-
-
 	if (!lockStatus)
 	{
 		return;
@@ -1615,15 +1607,11 @@ void TFXParticleInstance::RenderPages(TRndCamera* pCamera, TParticlePage* pPages
 	}
 
 	bool extentsValid = false;
-
-
 	for (TParticlePage* pCurrPage = pPages; pCurrPage; pCurrPage = pCurrPage->m_pNext)
 	{
 		TParticle* pFirstParticle = pCurrPage->m_particles;
 		TParticle* pParticle = pFirstParticle;
 		int n;
-
-
 		for (n = 0, pParticle = pFirstParticle; n < pCurrPage->m_numActive; n++, pParticle++)
 		{
 
@@ -1633,18 +1621,12 @@ void TFXParticleInstance::RenderPages(TRndCamera* pCamera, TParticlePage* pPages
 				TParticleStream control;
 
 				control.Set(*pParticle);
-
-
 				if (wireframe)
 				{
 					control.m_vColor = PARTICLE_STREAM_COLOR(TColor(255, 0, 255, 0));
 				}
-
-
 				vtx2.SetData(&control);
 				vtx2.Next();
-
-
 				float size = pParticle->wsSize * TRndScalar(0.5);
 				TVector pos(pParticle->wsPt);
 				TVector posmin = pos - size;
@@ -1670,8 +1652,6 @@ void TFXParticleInstance::RenderPages(TRndCamera* pCamera, TParticlePage* pPages
 	}
 
 	vtx2.Unlock();
-
-
 	if (extentsValid)
 	{
 		TVector center = (maxPos + minPos) * 0.5f;
@@ -1683,16 +1663,34 @@ void TFXParticleInstance::RenderPages(TRndCamera* pCamera, TParticlePage* pPages
 	Render(pCamera->GetMatrix(), TMatrix4(true), 1.0f, 0);
 }
 
-
-
-void TFXParticleInstance::UpdateParticles(float aElapsedTime, EParticleList aList, const TVector& vMovementDiff, const TVector& vMovementNorm) // FUNCTION: SHH 0x11003b70 // STUB: SHH360 0x8283c1a8
+void TFXParticleInstance::UpdateParticles(float aElapsedTime, EParticleList aList, const TVector& vMovementDiff, const TVector& vMovementNorm) // FUNCTION: SHH 0x11003b70 // STUB: SHH360 0x8283c1a8 // Xbox schedules the velocity and position arithmetic differently.
 {
-	RND_PUSH_TIMER("TFXParticleInstance::UpdateParticles");
-	ASSERT(GetTemplate().IsPtrValid());
+	STD_XBOX_ONLY(RND_PUSH_TIMER("TFXParticleInstance::UpdateParticles");)
+	STD_XBOX_ONLY(ASSERT(GetTemplate().IsPtrValid());)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	STD_PC_ONLY(RND_PUSH_TIMER("TFXParticleInstance::UpdateParticles");)
+	STD_PC_ONLY(ASSERT(GetTemplate().IsPtrValid());)
 
 	TResource<TFXParticleTemplate>& pTemplate = reinterpret_cast<TResource<TFXParticleTemplate>&>(GetTemplate());
-
-
 	TParticlePage* pParticleList = NULL;
 	TParticlePage** ppPageList;
 	if (aList == EPL_Main)
@@ -1705,35 +1703,27 @@ void TFXParticleInstance::UpdateParticles(float aElapsedTime, EParticleList aLis
 	}
 
 	pParticleList = *ppPageList;
-
-
 	unsigned char applyColorMod = 0;
-
 	if (m_colorMod.r != 0xff)
 	{
 		applyColorMod |= 1;
 	}
-
 	if (m_colorMod.g != 0xff)
 	{
 		applyColorMod |= 2;
 	}
-
 	if (m_colorMod.b != 0xff)
 	{
 		applyColorMod |= 4;
 	}
 
 	unsigned int colorMod_r, colorMod_g, colorMod_b;
-
 	if (applyColorMod)
 	{
 		colorMod_r = m_colorMod.r;
 		colorMod_g = m_colorMod.g;
 		colorMod_b = m_colorMod.b;
 	}
-
-
 	if (pTemplate->GetTexture().IsPtrValid() && pTemplate->GetTexture()->NumFrames() > 1)
 	{
 		TResource<TRndTexture>& pTexture = pTemplate->GetTexture();
@@ -1744,29 +1734,17 @@ void TFXParticleInstance::UpdateParticles(float aElapsedTime, EParticleList aLis
 
 	if (pParticleList)
 	{
-
 		static float particleResult[TParticlePage::PARTICLES_PER_PAGE];
 		static float particleTemp[TParticlePage::PARTICLES_PER_PAGE];
 		float fScaledTime = aElapsedTime * m_fScale;
 
 		TRGB colorTemp;
-
 		float fParticleAge;
 		float tColorPortion;
-
-
-
 		float finvSysLifeSpan = 1.0f / pTemplate->m_CommonParams.m_SystemLifespan; // R36: never read (an X360 _d local).
-
-
 		TFXParticleCreationParams* pCreator = &pTemplate->m_CreationParams;
 		TFXParticleLivingParams* pLife = &pTemplate->m_ParticleParams;
-
-
 		// Retire particles whose lifetime is over; collided particles move to the normal list.
-
-
-
 		TParticlePage* pCurrPage = *ppPageList;
 
 		while (pCurrPage)
@@ -1780,25 +1758,20 @@ void TFXParticleInstance::UpdateParticles(float aElapsedTime, EParticleList aLis
 				pParticle->wsAge += aElapsedTime;
 
 				bool forceDeleteParticle = false;
-
-
-
 				if (aList == EPL_Main && (pParticle->flags & 9) && m_pNormalPageList)
 				{
-
 					TParticle* pNewParticle = gParticlePageManager.AddParticle(&m_pNormalPageList);
 
 
+
+
+
+#ifdef _XBOX
 					ASSERT(pNewParticle);
-
 					*pNewParticle = *pParticle;
-
 					forceDeleteParticle = true;
-
 					m_nNormalLiving++;
 				}
-
-
 				if (pParticle->wsAge >= pParticle->wsLifetime || forceDeleteParticle)
 				{
 					if (pTemplate->GetEmitter().GetLiveUntilUntrigger() == 0 || forceDeleteParticle)
@@ -1807,37 +1780,60 @@ void TFXParticleInstance::UpdateParticles(float aElapsedTime, EParticleList aLis
 						m_nLivingParticleCount--;
 					}
 					else
-					{
-
 						pParticle->wsAge = pParticle->wsLifetime;
-					}
 				}
 				else
-				{
 					pParticle++;
-				}
 			}
-
 
 			pCurrPage = pNextPage;
 		}
+#else
+					ASSERT(pNewParticle);
+					*pNewParticle = *pParticle;
+					forceDeleteParticle = true;
+					m_nNormalLiving++;
+				}
+#endif
+#ifdef _XBOX
+
+
+
 
 
 		if (*ppPageList == NULL)
 		{
 			RND_POP_TIMER();
+#else
+				if (pParticle->wsAge >= pParticle->wsLifetime || forceDeleteParticle)
+				{
+					if (pTemplate->GetEmitter().GetLiveUntilUntrigger() == 0 || forceDeleteParticle)
+					{
+						gParticlePageManager.DeleteParticle(pCurrPage, pParticle);
+						m_nLivingParticleCount--;
+					}
+					else
+						pParticle->wsAge = pParticle->wsLifetime;
+				}
+				else
+					pParticle++;
+			}
+			pCurrPage = pNextPage;
+		}
+		if (*ppPageList == NULL)
+		{
+
+
+
+			RND_POP_TIMER();
+#endif
 			return;
 		}
-
-
 		TRndParticleGeom* pGeom = m_pParticleGeom;
 		TRndImmStream& vtx2 = pGeom->GetStream(IMMSTREAM_CONTROL);
 		TVector minPos(1e20f, 1e20f, 1e20f), maxPos(-1e20f, -1e20f, -1e20f);
 		int requiredElements = m_nLivingParticleCount;
 		bool lockStatus = vtx2.Lock(0, -1);
-
-
-
 		if (!lockStatus)
 		{
 			requiredElements = 0;
@@ -1847,11 +1843,8 @@ void TFXParticleInstance::UpdateParticles(float aElapsedTime, EParticleList aLis
 		{
 			requiredElements = vtx2.GetElementCount();
 		}
-
 		m_nRenderedParticleCount = 0;
-
 		bool wireframe = false;
-
 		if (IEngine()->pDynamicParams)
 		{
 			wireframe = IEngine()->pDynamicParams->conRenderOptions.wire;
@@ -1865,8 +1858,6 @@ void TFXParticleInstance::UpdateParticles(float aElapsedTime, EParticleList aLis
 			TParticle* pFirstParticle = pCurrPage->m_particles;
 			TParticle* pParticle = pFirstParticle;
 			int n;
-
-
 			for (n = 0; n < pCurrPage->m_numActive; n++, pParticle++)
 			{
 
@@ -1875,8 +1866,6 @@ void TFXParticleInstance::UpdateParticles(float aElapsedTime, EParticleList aLis
 			}
 
 			TModulatorFunction::SetCollisionList(collisionList);
-
-
 			TFXParticleSim* pSim = pTemplate->m_Simulation;
 
 			while (pSim)
@@ -1890,8 +1879,6 @@ void TFXParticleInstance::UpdateParticles(float aElapsedTime, EParticleList aLis
 
 				pSim = pSim->Next();
 			}
-
-
 			ProcessAttribute(pCurrPage, &pLife->m_AspectRatio, particleResult, particleTemp);
 
 			for (n = 0, pParticle = pFirstParticle; n < pCurrPage->m_numActive; n++, pParticle++)
@@ -1917,7 +1904,7 @@ void TFXParticleInstance::UpdateParticles(float aElapsedTime, EParticleList aLis
 
 				for (n = 0, pParticle = pFirstParticle; n < pCurrPage->m_numActive; n++, pParticle++)
 				{
-					pParticle->wsFrame = static_cast<unsigned char>(particleResult[n]);
+					pParticle->wsFrame = static_cast<int>(particleResult[n]);
 
 					if (pParticle->wsFrame >= maxFrame)
 					{
@@ -1925,16 +1912,12 @@ void TFXParticleInstance::UpdateParticles(float aElapsedTime, EParticleList aLis
 					}
 				}
 			}
-
-
 			ProcessAttribute(pCurrPage, &pLife->m_Weight, particleResult, particleTemp);
 
 			for (n = 0, pParticle = pFirstParticle; n < pCurrPage->m_numActive; n++, pParticle++)
 			{
 				pParticle->wsVel.y -= particleResult[n] * fScaledTime;
 			}
-
-
 			ProcessAttribute(pCurrPage, &pLife->m_SpinRate, particleResult, particleTemp);
 
 			for (n = 0, pParticle = pFirstParticle; n < pCurrPage->m_numActive; n++, pParticle++)
@@ -1956,8 +1939,6 @@ void TFXParticleInstance::UpdateParticles(float aElapsedTime, EParticleList aLis
 					pParticle->wsRotation = nDelta;
 				}
 			}
-
-
 			if (m_livingAfterUntriggter)
 			{
 				sm_processAttributeUsingLUTTime = true;
@@ -1967,9 +1948,9 @@ void TFXParticleInstance::UpdateParticles(float aElapsedTime, EParticleList aLis
 
 			for (n = 0, pParticle = pFirstParticle; n < pCurrPage->m_numActive; n++, pParticle++)
 			{
-				int alpha = particleResult[n] * 255.0;
+				int alpha = particleResult[n] * TRndScalar(255.0);
 
-				if (alpha & 0xffffff00)
+				if (alpha & ~0xff)
 				{
 					if (alpha < 0)
 					{
@@ -1988,14 +1969,33 @@ void TFXParticleInstance::UpdateParticles(float aElapsedTime, EParticleList aLis
 
 			sm_processAttributeUsingLUTTime = false;
 
-
-
-
 			for (n = 0, pParticle = pFirstParticle; n < pCurrPage->m_numActive; n++, pParticle++)
 			{
 				fParticleAge = pParticle->wsAge * pParticle->wsLifetimeRcp;
 
-				ASSERTMSG((fParticleAge >= 0.0f) && (fParticleAge <= 1.0f), TString("TFXParticleInstance::UpdateParticles particle age (%f) is out of range (0.0 - 1.0)", fParticleAge));
+				STD_XBOX_ONLY(ASSERTMSG((fParticleAge >= 0.0f) && (fParticleAge <= 1.0f), TString("TFXParticleInstance::UpdateParticles particle age (%f) is out of range (0.0 - 1.0)", fParticleAge));)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+				STD_PC_ONLY(ASSERTMSG((fParticleAge >= 0.0f) && (fParticleAge <= 1.0f), TString("TFXParticleInstance::UpdateParticles particle age (%f) is out of range (0.0 - 1.0)", fParticleAge));)
 
 				if (!(pParticle->flags & 1))
 				{
@@ -2006,28 +2006,21 @@ void TFXParticleInstance::UpdateParticles(float aElapsedTime, EParticleList aLis
 					{
 						if (pLife->m_Flags & 2)
 						{
-
 							float reciprocalSqrt = LENGTH_RECIPROCAL(pParticle->wsVel);
-
 							TFXModMapper::SetModAge(pParticle->wsAge);
 							TFXModMapper::SetModNormalizedAge(fParticleAge);
-
+#ifdef _XBOX
+							float moveFactor = reciprocalSqrt * (fScaledTime * pLife->m_Velocity.Result());
+#else
 							float moveFactor = pLife->m_Velocity.Result() * fScaledTime * reciprocalSqrt;
-
-
-
+#endif
 							pParticle->wsPt += pParticle->wsVel * moveFactor;
 						}
 						else
-						{
-
 							pParticle->wsPt += pParticle->wsVel * aElapsedTime;
-						}
 
 						if (pLife->m_Flags & 0x10)
-						{
 							pParticle->wsPt += vMovementDiff;
-						}
 
 						if (pLife->m_Flags & 0x80)
 						{
@@ -2046,30 +2039,24 @@ void TFXParticleInstance::UpdateParticles(float aElapsedTime, EParticleList aLis
 				{
 					if (pCreator->m_ColorTableCount == 1)
 					{
-
 						float invertAge = 1.0f - fParticleAge;
-						pParticle->wsColor.r = static_cast<unsigned char>(pCreator->m_ColorTable[0].r * invertAge + pLife->m_EndColor.r * fParticleAge);
-						pParticle->wsColor.g = static_cast<unsigned char>(pCreator->m_ColorTable[0].g * invertAge + pLife->m_EndColor.g * fParticleAge);
-						pParticle->wsColor.b = static_cast<unsigned char>(pCreator->m_ColorTable[0].b * invertAge + pLife->m_EndColor.b * fParticleAge);
+						pParticle->wsColor.r = static_cast<int>(pCreator->m_ColorTable[0].r * invertAge + pLife->m_EndColor.r * fParticleAge);
+						pParticle->wsColor.g = static_cast<int>(pCreator->m_ColorTable[0].g * invertAge + pLife->m_EndColor.g * fParticleAge);
+						pParticle->wsColor.b = static_cast<int>(pCreator->m_ColorTable[0].b * invertAge + pLife->m_EndColor.b * fParticleAge);
 					}
 					else
 					{
 						tColorPortion = pParticle->wsColorStart * (1.0f / 65535.0f);
-
 						colorTemp = CalcColor(tColorPortion);
-
-
 						float invertAge = 1.0f - fParticleAge;
 						colorTemp.r = colorTemp.r * invertAge + pLife->m_EndColor.r * fParticleAge;
 						colorTemp.g = colorTemp.g * invertAge + pLife->m_EndColor.g * fParticleAge;
 						colorTemp.b = colorTemp.b * invertAge + pLife->m_EndColor.b * fParticleAge;
-
-						pParticle->wsColor.r = static_cast<unsigned char>(colorTemp.r);
-						pParticle->wsColor.g = static_cast<unsigned char>(colorTemp.g);
-						pParticle->wsColor.b = static_cast<unsigned char>(colorTemp.b);
+						pParticle->wsColor.r = static_cast<int>(colorTemp.r);
+						pParticle->wsColor.g = static_cast<int>(colorTemp.g);
+						pParticle->wsColor.b = static_cast<int>(colorTemp.b);
 					}
 				}
-
 				if (applyColorMod)
 				{
 					if (applyColorMod & 1)
@@ -2086,29 +2073,21 @@ void TFXParticleInstance::UpdateParticles(float aElapsedTime, EParticleList aLis
 					}
 				}
 
-
 				if (requiredElements && pParticle->wsColor.a)
 				{
-
 					TParticleStream control;
-
 					control.Set(*pParticle);
-
 
 					if (wireframe)
 					{
 						control.m_vColor = PARTICLE_STREAM_COLOR(TColor(255, 0, 255, 0));
 					}
-
-
 					vtx2.SetData(&control);
 					vtx2.Next();
 					m_nRenderedParticleCount++;
-
 					requiredElements--;
 
-
-					float size = pParticle->wsSize * 0.5;
+					float size = pParticle->wsSize * TRndScalar(0.5);
 					TVector pos(pParticle->wsPt);
 					TVector posmin = pos - size;
 					TVector posmax = pos + size;
@@ -2134,7 +2113,6 @@ void TFXParticleInstance::UpdateParticles(float aElapsedTime, EParticleList aLis
 
 		vtx2.Unlock();
 
-
 		if (extentsValid)
 		{
 			TVector center = (maxPos + minPos) * 0.5f;
@@ -2143,43 +2121,65 @@ void TFXParticleInstance::UpdateParticles(float aElapsedTime, EParticleList aLis
 			m_systemCenter = center;
 		}
 	}
-
+#ifdef _XBOX
 	RND_POP_TIMER();
 }
 
-bool TFXParticleInstance::IsFinished() const // FUNCTION: SHH 0x11005d20 // FUNCTION: SHH360 0x82838698
+bool TFXParticleInstance::IsFinished() const // FUNCTION: SHH360 0x82838698
 {
 	return TFXInstance::IsFinished() && (m_nLivingParticleCount + m_nNormalLiving == 0);
 }
 
-void TFXParticleInstance::Finish(float fTimeToFinish) // FUNCTION: SHH 0x11005d70 // FUNCTION: SHH360 0x828386f8
+void TFXParticleInstance::Finish(float fTimeToFinish) // FUNCTION: SHH360 0x828386f8
 {
 	TFXInstance::Finish(fTimeToFinish);
 }
 
-bool TFXParticleInstance::HasLivingParticles() const // FUNCTION: SHH 0x11005d90 // FUNCTION: SHH360 0x82838700
+bool TFXParticleInstance::HasLivingParticles() const // FUNCTION: SHH360 0x82838700
 {
 	return (m_nLivingParticleCount + m_nNormalLiving) != 0;
 }
 
-bool TFXParticleInstance::IsActive() const // FUNCTION: SHH 0x11005dc0 // STUB: SHH360 0x8283b7a0
+bool TFXParticleInstance::IsActive() const // FUNCTION: SHH360 0x8283b7a0
+{
+	ASSERTMSG(GetTemplate().IsPtrValid(), TString("Template does NOT exist/is NOT loaded!  -DAM"));
+#else
+	RND_POP_TIMER();
+}
+#endif
+#ifdef _XBOX
+	return GetState() == FXACTIVE || m_aNextState == FXACTIVATE || m_nLivingParticleCount + m_nNormalLiving > 0;
+}
+
+void TFXParticleInstance::FreeDependents() // FUNCTION: SHH360 0x82838728
+{ FreeParticles(); }
+int TFXParticleInstance::Tick(float fElapsedTime, const TMatrix4& tmParent, const TVector& vMovementDiff, const TVector& vMovementNorm, bool bPositionDirty) // FUNCTION: SHH360 0x8283d198
+{
+	TFXInstance::Tick(fElapsedTime, tmParent);
+	ASSERT(GetTemplate().IsPtrValid());
+#else
+bool TFXParticleInstance::IsFinished() const { return TFXInstance::IsFinished() && (m_nLivingParticleCount + m_nNormalLiving == 0); } // FUNCTION: SHH 0x11005d20
+void TFXParticleInstance::Finish(float fTimeToFinish) { TFXInstance::Finish(fTimeToFinish); } // FUNCTION: SHH 0x11005d70
+bool TFXParticleInstance::HasLivingParticles() const { return (m_nLivingParticleCount + m_nNormalLiving) != 0; } // FUNCTION: SHH 0x11005d90
+
+bool TFXParticleInstance::IsActive() const // FUNCTION: SHH 0x11005dc0
 {
 	ASSERTMSG(GetTemplate().IsPtrValid(), TString("Template does NOT exist/is NOT loaded!  -DAM"));
 	return GetState() == FXACTIVE || m_aNextState == FXACTIVATE || m_nLivingParticleCount + m_nNormalLiving > 0;
 }
 
-void TFXParticleInstance::FreeDependents() // FUNCTION: SHH 0x11005f10 // FUNCTION: SHH360 0x82838728
-{
-	FreeParticles();
-}
 
-int TFXParticleInstance::Tick(float fElapsedTime, const TMatrix4& tmParent, const TVector& vMovementDiff, const TVector& vMovementNorm, bool bPositionDirty) // FUNCTION: SHH 0x11005f30 // STUB: SHH360 0x8283d198 // The Xbox template assertion precedes the PC one by 22 lines.
+
+
+
+void TFXParticleInstance::FreeDependents() // FUNCTION: SHH 0x11005f10
+{ FreeParticles(); }
+
+int TFXParticleInstance::Tick(float fElapsedTime, const TMatrix4& tmParent, const TVector& vMovementDiff, const TVector& vMovementNorm, bool bPositionDirty) // FUNCTION: SHH 0x11005f30
 {
 	TFXInstance::Tick(fElapsedTime, tmParent);
-
-
 	ASSERT(GetTemplate().IsPtrValid());
-
+#endif
 
 	TResource<TFXParticleTemplate>& pTemplate = reinterpret_cast<TResource<TFXParticleTemplate>&>(GetTemplate());
 

@@ -17,24 +17,6 @@ inline void TEffectInstanceFixedPool<T>::Init(int nCount)
 }
 
 template <class T>
-inline void TEffectInstanceFixedPool<T>::Reset()
-{
-	ASSERTMSG(m_nCount > 3, TString("TEffectInstanceFixedPool::Reset() - The fixed pool only has %d elements!  Are you CRAZY?!?  Why do you even need a fixed pool?  -DAM", m_nCount));
-
-	T* pItem = m_pMasterList;
-	pItem->SetIndices(INVALID_INDEX, 1);
-
-	for (int i = 1; i < m_nCount - 1; ++i)
-		pItem[i].SetIndices(static_cast<unsigned short>(i - 1), static_cast<unsigned short>(i + 1));
-
-	pItem[m_nCount - 1].SetIndices(static_cast<unsigned short>(m_nCount - 2), INVALID_INDEX);
-
-	m_nActive = 0;
-	m_nAllocated = 0;
-	m_nFreed = 0;
-}
-
-template <class T>
 inline void TEffectInstanceFixedPool<T>::Clear()
 {
 	if (m_pMasterList && !Mem_DataIsInGlobalHeap(m_pMasterList))

@@ -53,27 +53,27 @@ inline TRndReflectionPlane::~TRndReflectionPlane() // FUNCTION: SHH 0x110fcd50 /
 	}
 }
 
-inline void TRndReflectionPlane::Setup(const TMatrix4& matrix, float width, float height) // FUNCTION: SHH 0x111020f0 // STUB: SHH360 0x82924c58
+inline void TRndReflectionPlane::Setup(const TMatrix4& matrix, float width, float height) // FUNCTION: SHH 0x111020f0 // FUNCTION: SHH360 0x82924c58
 {
 	m_matrix = matrix;
 	m_width = width;
 	m_height = height;
 
-	m_pVertices[0].x = (float)(-m_width * 0.5);
+	m_pVertices[0].x = (float)(-m_width * TRndScalar(0.5));
 	m_pVertices[0].y = 0.0f;
-	m_pVertices[0].z = (float)(m_height * 0.5);
+	m_pVertices[0].z = (float)(m_height * TRndScalar(0.5));
 
-	m_pVertices[1].x = (float)(m_width * 0.5);
+	m_pVertices[1].x = (float)(m_width * TRndScalar(0.5));
 	m_pVertices[1].y = 0.0f;
-	m_pVertices[1].z = (float)(m_height * 0.5);
+	m_pVertices[1].z = (float)(m_height * TRndScalar(0.5));
 
-	m_pVertices[2].x = (float)(m_width * 0.5);
+	m_pVertices[2].x = (float)(m_width * TRndScalar(0.5));
 	m_pVertices[2].y = 0.0f;
-	m_pVertices[2].z = (float)(-m_height * 0.5);
+	m_pVertices[2].z = (float)(-m_height * TRndScalar(0.5));
 
-	m_pVertices[3].x = (float)(-m_width * 0.5);
+	m_pVertices[3].x = (float)(-m_width * TRndScalar(0.5));
 	m_pVertices[3].y = 0.0f;
-	m_pVertices[3].z = (float)(-m_height * 0.5);
+	m_pVertices[3].z = (float)(-m_height * TRndScalar(0.5));
 
 	m_pVertices[0] = m_matrix * m_pVertices[0];
 	m_pVertices[1] = m_matrix * m_pVertices[1];

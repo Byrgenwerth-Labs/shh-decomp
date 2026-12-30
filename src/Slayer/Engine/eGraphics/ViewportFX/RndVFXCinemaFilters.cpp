@@ -159,9 +159,9 @@ static const TRndPixelFormat luminanceFormat = RND_PIXELFORMAT_64BIT_HALF;
 enum { RND_NUM_CINEMA_FILTER_PS = 16 };
 // Picks the PS_Main permutation for the enabled filters; s_mainShaderNames spell the bits in this order.
 #ifdef _XBOX
-static __forceinline TRndPShader* GetFinalCombineShader(bool toneMap, bool colorTint, bool brightnessContrast, bool filmGrain)
+static __forceinline TRndPShader* GetMainCinemaFilterShader(bool bEnableTonemap, bool bEnableColorControl, bool bEnableContrastAndBrightness, bool bEnableFilmGrain) // FUNCTION: SHH360 0x82975168 static GetMainCinemaFilterShader
 #else
-static TRndPShader* GetFinalCombineShader(bool toneMap, bool colorTint, bool brightnessContrast, bool filmGrain) // FUNCTION: SHH 0x1115d590 static GetFinalCombineShader
+static TRndPShader* GetFinalCombineShader(bool bEnableTonemap, bool bEnableColorControl, bool bEnableContrastAndBrightness, bool bEnableFilmGrain) // FUNCTION: SHH 0x1115d590 static GetFinalCombineShader
 #endif
 {
 	const unsigned int toneMapBit = 8;
@@ -169,18 +169,18 @@ static TRndPShader* GetFinalCombineShader(bool toneMap, bool colorTint, bool bri
 	const unsigned int contrastBit = 2;
 	const unsigned int filmGrainBit = 1;
 	unsigned int index = 0;
-	if (toneMap)
+	if (bEnableTonemap)
 		index |= toneMapBit;
-	if (colorTint)
+	if (bEnableColorControl)
 		index |= colorTintBit;
-	if (brightnessContrast)
+	if (bEnableContrastAndBrightness)
 		index |= contrastBit;
-	if (filmGrain)
+	if (bEnableFilmGrain)
 		index |= filmGrainBit;
-	ASSERT(index < RND_NUM_CINEMA_FILTER_PS);
+	STD_PC_ONLY(ASSERT(index < RND_NUM_CINEMA_FILTER_PS);)
+	STD_XBOX_ONLY(ASSERT(index < RND_NUM_CINEMA_FILTER_PS);)
 	return s_pMainShaders[index];
 }
-
 
 
 
@@ -724,7 +724,7 @@ void TRndVFXCinemaFilters::CalculateAverageLuminanceTexture() // FUNCTION: SHH 0
 
 
 
-void TRndVFXCinemaFilters::Render() // FUNCTION: SHH 0x1115cd80 // STUB: SHH360 0x82979030 // The inlined shader index assertion is one line later on Xbox.
+void TRndVFXCinemaFilters::Render() // FUNCTION: SHH 0x1115cd80 // FUNCTION: SHH360 0x82979030
 {
 	float params[4];
 	if (s_bRefreshAll)
@@ -789,7 +789,11 @@ void TRndVFXCinemaFilters::Render() // FUNCTION: SHH 0x1115cd80 // STUB: SHH360 
 		TRndProfile::BeginGPUSample("Back buffer tonemap calibration");
 		TRndCameraState::SetRenderTarget(TRndFrameBuffer(TRndDisplayManager::GetBackBufferRenderTarget(), false), true);
 
+#ifdef _XBOX
+		TRndPShader* pFinalCombineShader = GetMainCinemaFilterShader(m_enableToneMap, m_enableTint, m_enableBrightness, m_enableGrain);
+#else
 		TRndPShader* pFinalCombineShader = GetFinalCombineShader(m_enableToneMap, m_enableTint, m_enableBrightness, m_enableGrain);
+#endif
 		TRndDriver::SetPixelShader(pFinalCombineShader);
 
 		if (!TRndDisplayManager::DebugRenderModeEnabled(RND_DEBUGMODE_NOCOLORCONTROL) && m_enableBrightness && !m_enableTint)

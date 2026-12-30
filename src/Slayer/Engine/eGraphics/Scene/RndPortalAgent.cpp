@@ -3581,7 +3581,7 @@ unsigned int TRndPortalAgent::GetCameraSectors(TRndCameraBase* pCamera, TRndSect
 }
 
 
-unsigned int TRndPortalAgent::GetObjectSectors(TRndStaticRenderable* pRenderable, TRndSectorList& curSectors) // FUNCTION: SHH 0x1111a0b0 // STUB: SHH360 0x8293b0b0
+unsigned int TRndPortalAgent::GetObjectSectors(TRndStaticRenderable* pRenderable, TRndSectorList& curSectors) // FUNCTION: SHH 0x1111a0b0 // FUNCTION: SHH360 0x8293b0b0
 {
 
 	unsigned int numSectors = 0;
@@ -3595,10 +3595,11 @@ unsigned int TRndPortalAgent::GetObjectSectors(TRndStaticRenderable* pRenderable
 		curSectors = newSectorList;
 		return 1;
 	}
-
-
-
+#ifdef _XBOX
+	const TBoundSphere& bound = pRenderable->m_boundSphere[RndOutBufferIndex];
+#else
 	const TBoundSphere& bound = *pRenderable->GetBoundSphere();
+#endif
 	unsigned int numIndoorCandidates = 0;
 	unsigned int numOutdoorCandidates = 0;
 	unsigned char coherency = RND_PLANECACHE_UNKNOWN_PLANE;
@@ -3606,7 +3607,6 @@ unsigned int TRndPortalAgent::GetObjectSectors(TRndStaticRenderable* pRenderable
 	float radius = bound.m_radius;
 	unsigned int indoorCandidateList[RND_SECTORLIST_MAXOVERLAP];
 	unsigned int outdoorCandidateList[RND_SECTORLIST_MAXOVERLAP];
-
 
 
 
@@ -3633,11 +3633,11 @@ unsigned int TRndPortalAgent::GetObjectSectors(TRndStaticRenderable* pRenderable
 
 			else if (numHulls == 1 || j > 0)
 			{
+				STD_XBOX_ONLY(ASSERTMSG((numOutdoorCandidates+numIndoorCandidates) < RND_SECTORLIST_MAXOVERLAP, "Object in too many sectors!");)
 
 
 
-
-				ASSERTMSG((numOutdoorCandidates+numIndoorCandidates) < RND_SECTORLIST_MAXOVERLAP, "Object in too many sectors!");
+				STD_PC_ONLY(ASSERTMSG((numOutdoorCandidates+numIndoorCandidates) < RND_SECTORLIST_MAXOVERLAP, "Object in too many sectors!");)
 				pSector->m_smFlags |= SECTOR_VISIBILITY_OBJECT_CANDIDATE;
 				if (pSector->m_type == RND_SECTOR_OUTDOOR)
 				{
@@ -3692,8 +3692,12 @@ unsigned int TRndPortalAgent::GetObjectSectors(TRndStaticRenderable* pRenderable
 					if ((bOutdoor && pAdjacentSector->m_type == RND_SECTOR_INDOOR) || !bOutdoor)
 					{
 						TPlane portalPlane = pPortal->m_plane;
+#ifdef _XBOX
+						portalPlane.n *= -1.0f;
+						portalPlane.d *= -1.0f;
+#else
 						portalPlane.Invert();
-
+#endif
 						float distance = portalPlane.DistanceToPlane(centre);
 						if (distance < radius && distance >= -radius)
 						{
@@ -3702,17 +3706,13 @@ unsigned int TRndPortalAgent::GetObjectSectors(TRndStaticRenderable* pRenderable
 							{
 
 
-
-
-
-
-
-
-
-
 								pAdjacentSector->m_smFlags |= SECTOR_VISIBILITY_OBJECT_CANDIDATE;
 
-								ASSERTMSG(numSectors < RND_SECTORLIST_MAXOVERLAP, "Object in too many sectors!");
+								STD_XBOX_ONLY(ASSERTMSG(numSectors < RND_SECTORLIST_MAXOVERLAP, "Object in too many sectors!");)
+
+
+
+								STD_PC_ONLY(ASSERTMSG(numSectors < RND_SECTORLIST_MAXOVERLAP, "Object in too many sectors!");)
 
 								pAdjacentSector->m_smFlags |= SECTOR_VISIBILITY_OBJECT_CANDIDATE; // set twice, as in retail and the X360 build
 
@@ -3748,11 +3748,11 @@ unsigned int TRndPortalAgent::GetObjectSectors(TRndStaticRenderable* pRenderable
 
 
 
+							STD_XBOX_ONLY(ASSERTMSG(numSectors < RND_SECTORLIST_MAXOVERLAP, "Object in too many sectors!");)
 
 
 
-
-							ASSERTMSG(numSectors < RND_SECTORLIST_MAXOVERLAP, "Object in too many sectors!");
+							STD_PC_ONLY(ASSERTMSG(numSectors < RND_SECTORLIST_MAXOVERLAP, "Object in too many sectors!");)
 							newSectorList += i;
 							++numSectors;
 							break;
@@ -4035,7 +4035,10 @@ template void TRndStructPool<TRndSceneLinkManager>::Free(TRndSceneLinkManager*);
 template void TRndStructPool<TRndSceneLinkManager>::Init(unsigned int, unsigned int);
 template void TRndStructPool<TRndSceneLinkManager>::Shutdown();
 
-RND_FORCEINLINE TRndConvexHull* TRndPortal::GetVolumeHull() // FUNCTION: SHH 0x1111f430 // STUB: SHH360 0x82937a80
+#ifndef _XBOX
+inline
+#endif
+TRndConvexHull* TRndPortal::GetVolumeHull() // FUNCTION: SHH 0x1111f430 // STUB: SHH360 0x82937a80
 {
 	if (!m_pVolumeHull)
 	{

@@ -19,7 +19,7 @@ TRndParticleGroup* TParticleSynthSlayerInterface::s_particleGroup;
 #include "../Geometry/RndParticleGeom.h"
 #include "../material/RndMaterial_Particle.h"
 #include "../RndTimers.h"
-
+#include "StdPlatformGuard.h"
 const TRndParticleInstanceAttributes* TParticleSynthSlayerInterface::s_pInstanceAttributes;
 bool TParticleSynthSlayerInterface::s_shouldApplyNoSectoringHint;
 
@@ -139,20 +139,20 @@ TResource_Base* TParticleSynthSlayerInterface::ReadThroughTemplateCache(const ch
 
 
 
-
-
-
-
-
-int TParticleSynthSlayerInterface::Render(const TParticle* pList, TParticleRenderAttributes& attributes, IInstance* piInstance, const TMatrix4& tmWorldToCamera, const TMatrix4& tmObject, unsigned short renderList, bool bWireframe, bool linear) // FUNCTION: SHH 0x10fe55a0 // STUB: SHH360 0x82828b48
+int TParticleSynthSlayerInterface::Render(const TParticle* pList, TParticleRenderAttributes& attributes, IInstance* piInstance, const TMatrix4& tmWorldToCamera, const TMatrix4& tmObject, unsigned short renderList, bool bWireframe, bool linear) // FUNCTION: SHH 0x10fe55a0 // FUNCTION: SHH360 0x82828b48
 {
 	if (TRndDisplayManager::DebugRenderModeEnabled(RND_DEBUGMODE_NOPARTICLES)) return 0;
 	if (!pList) return 0;
 	if (!attributes.m_ParticleCount) return 0;
 	if (!attributes.m_pParticleGeom) return 0;
 
-	TTimerManager::PushGroup(__FILE__, __LINE__, TIMERCAT_FX);
-	RND_PUSH_TIMER("ParticleSynthRender");
+	STD_XBOX_ONLY(TTimerManager::PushGroup(__FILE__, __LINE__, TIMERCAT_FX);)
+	STD_XBOX_ONLY(RND_PUSH_TIMER("ParticleSynthRender");)
+
+
+
+	STD_PC_ONLY(TTimerManager::PushGroup(__FILE__, __LINE__, TIMERCAT_FX);)
+	STD_PC_ONLY(RND_PUSH_TIMER("ParticleSynthRender");)
 
 	TRndParticleGeom* pGeom = attributes.m_pParticleGeom;
 
@@ -245,7 +245,7 @@ int TParticleSynthSlayerInterface::Render(const TParticle* pList, TParticleRende
 		{
 			if (attributes.m_ParticleCount)
 			{
-				float size = pParticle->wsSize * 0.5;
+				float size = pParticle->wsSize * TRndScalar(0.5);
 
 				minPos = pParticle->wsPt - size;
 				maxPos = pParticle->wsPt + size;
@@ -291,7 +291,7 @@ int TParticleSynthSlayerInterface::Render(const TParticle* pList, TParticleRende
 						vtx2.Next();
 
 
-						float psize = pParticle->wsSize * 0.5;
+						float psize = pParticle->wsSize * TRndScalar(0.5);
 						TVector pos(pParticle->wsPt);
 						TVector posmin = pos - psize;
 						TVector posmax = pos + psize;
@@ -356,7 +356,6 @@ int TParticleSynthSlayerInterface::Render(const TParticle* pList, TParticleRende
 					pInstancedParticle->SetRenderPassHint_PostBackBufferBlur();
 				else
 					pInstancedParticle->SetRenderPassHint_Particles();
-
 				pInstancedParticle->SetBoundSphere(bound);
 				pInstancedParticle->AddToRenderList(renderList);
 			}
@@ -364,19 +363,20 @@ int TParticleSynthSlayerInterface::Render(const TParticle* pList, TParticleRende
 		else
 		{
 			if (bLocallySectored) pGeom->MakeSectorable();
-
 			pGeom->SetBoundSphere(bound);
-
 			TRndParticleGroup* fxGroup = GetParticleGroup();
-
 			if (fxGroup)
 				fxGroup->AddToGroup(pGeom, renderList);
 			else
 				pGeom->AddToRenderList(renderList, -1);
 		}
 	}
+	STD_XBOX_ONLY(RND_POP_TIMER();)
 
-	RND_POP_TIMER();
+
+
+
+	STD_PC_ONLY(RND_POP_TIMER();)
 	TTimerManager::PopGroup(TIMERCAT_FX);
 
 	return attributes.m_ParticleCount;
@@ -713,25 +713,25 @@ int TParticleSynthSlayerInterface::QueryBlendShapeCount(TResource<TRndModel>& pR
 }
 
 
-
-
-
-
-const char* TParticleSynthSlayerInterface::QueryBlendShapeName(TResource<TRndModel>& pRndModel, int idx) const // FUNCTION: SHH 0x10fe7d70 // STUB: SHH360 0x82827ca0
+const char* TParticleSynthSlayerInterface::QueryBlendShapeName(TResource<TRndModel>& pRndModel, int idx) const // FUNCTION: SHH 0x10fe7d70 // FUNCTION: SHH360 0x82827ca0
 {
-
-
+#ifdef _XBOX
 	ASSERTMSG(pRndModel.IsPtrValid(), TString("Invalid pRndModel."));
-
+	const TRndBlendShapeData* pBlendShapeData = pRndModel->GetBlendShapeData();
+	if (pBlendShapeData)
+	{
+#endif
+	STD_PC_ONLY(ASSERTMSG(pRndModel.IsPtrValid(), TString("Invalid pRndModel."));) STD_XBOX_ONLY(ASSERTMSG(idx < pBlendShapeData->m_numBlendShapes, TString("Blend shape name query out of bounds."));)
+#ifndef _XBOX
 	const TRndBlendShapeData* pBlendShapeData = pRndModel->GetBlendShapeData();
 	if (pBlendShapeData)
 	{
 		ASSERTMSG(idx < pBlendShapeData->m_numBlendShapes, TString("Blend shape name query out of bounds."));
+#endif
 		return pBlendShapeData->m_pBlendShapeNames[idx];
 	}
 	return 0;
 }
-
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x10fe8b50 ??_ETParticleSynthInterface@@UAEPAXI@Z // FUNCTION: SHH360 0x828268f8
 // FUNCTION: SHH 0x10fe8c10 ??_GTParticleSynthSlayerInterface@@UAEPAXI@Z // FUNCTION: SHH360 0x8282a848

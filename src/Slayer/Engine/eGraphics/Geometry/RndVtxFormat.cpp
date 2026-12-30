@@ -324,18 +324,6 @@ TRndVtxFormat* TRndVtxFormat::Register(bool createPlatformData, const TRndVtxAtt
 	return pVtxFormat;
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
 TRndVtxFormat* TRndVtxFormat::LoadFromArchive(TArchive& archive, bool addToDB) // FUNCTION: SHH 0x1105c610 // FUNCTION: SHH360 0x82875eb0
 {
 	unsigned short numAttributes;
@@ -349,13 +337,9 @@ TRndVtxFormat* TRndVtxFormat::LoadFromArchive(TArchive& archive, bool addToDB) /
 		archive << attributeSize;
 		s_pVtxAttributes[i].m_usage = static_cast<TRndVtxAttributeUsage>(usage);
 		if (s_pVtxAttributes[i].m_usage == RND_VTXATTRIBUTEUSAGE_STREAMDELIMITER)
-		{
 			s_pVtxAttributes[i].a.m_streamID = static_cast<unsigned char>(attributeSize);
-		}
 		else
-		{
 			s_pVtxAttributes[i].m_size = static_cast<TRndVtxAttributeSize>(attributeSize);
-		}
 	}
 	TRndVtxFormat* pFormat = 0;
 	if (addToDB)
@@ -369,23 +353,8 @@ TRndVtxFormat* TRndVtxFormat::LoadFromArchive(TArchive& archive, bool addToDB) /
 	}
 	return pFormat;
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-void TRndVtxFormat::AddVtxAttribute(TRndVtxAttributeUsage usage, TRndVtxAttributeSize size) // FUNCTION: SHH 0x1105c750 // STUB: SHH360 0x82875fc0
+#ifdef _XBOX
+void TRndVtxFormat::AddVtxAttribute(TRndVtxAttributeUsage usage, TRndVtxAttributeSize size) // FUNCTION: SHH360 0x82875fc0
 {
 	ASSERTMSG(s_numVtxAttributes, TString("Cannot set vertex attribute - attributes not allocated"));
 	ASSERTMSG(s_currentAttributeID < s_numVtxAttributes, TString("Tried to add too many attributes"));
@@ -396,7 +365,7 @@ void TRndVtxFormat::AddVtxAttribute(TRndVtxAttributeUsage usage, TRndVtxAttribut
 
 
 
-void TRndVtxFormat::AddStreamDelimiter(unsigned short streamIdx) // FUNCTION: SHH 0x1105c910 // STUB: SHH360 0x828760f0
+void TRndVtxFormat::AddStreamDelimiter(unsigned short streamIdx) // FUNCTION: SHH360 0x828760f0
 {
 	ASSERTMSG(s_numVtxAttributes, TString("Cannot set vertex attribute - attributes not allocated"));
 	ASSERTMSG(s_currentAttributeID < s_numVtxAttributes, TString("Tried to add too many attributes"));
@@ -405,6 +374,38 @@ void TRndVtxFormat::AddStreamDelimiter(unsigned short streamIdx) // FUNCTION: SH
 	s_pVtxAttributes[s_currentAttributeID].a.m_sizeBytes = 0;
 	++s_currentAttributeID;
 }
+#else
+
+
+
+
+
+
+
+
+
+
+void TRndVtxFormat::AddVtxAttribute(TRndVtxAttributeUsage usage, TRndVtxAttributeSize size) // FUNCTION: SHH 0x1105c750
+{
+	ASSERTMSG(s_numVtxAttributes, TString("Cannot set vertex attribute - attributes not allocated"));
+	ASSERTMSG(s_currentAttributeID < s_numVtxAttributes, TString("Tried to add too many attributes"));
+	s_pVtxAttributes[s_currentAttributeID].m_usage = usage;
+	s_pVtxAttributes[s_currentAttributeID].m_size = size;
+	++s_currentAttributeID;
+}
+
+
+
+void TRndVtxFormat::AddStreamDelimiter(unsigned short streamIdx) // FUNCTION: SHH 0x1105c910
+{
+	ASSERTMSG(s_numVtxAttributes, TString("Cannot set vertex attribute - attributes not allocated"));
+	ASSERTMSG(s_currentAttributeID < s_numVtxAttributes, TString("Tried to add too many attributes"));
+	s_pVtxAttributes[s_currentAttributeID].m_usage = RND_VTXATTRIBUTEUSAGE_STREAMDELIMITER;
+	s_pVtxAttributes[s_currentAttributeID].a.m_streamID = static_cast<unsigned char>(streamIdx);
+	s_pVtxAttributes[s_currentAttributeID].a.m_sizeBytes = 0;
+	++s_currentAttributeID;
+}
+#endif
 
 
 

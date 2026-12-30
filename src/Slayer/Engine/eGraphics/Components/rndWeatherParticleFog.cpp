@@ -57,7 +57,7 @@ TMatrix4 TRndWeatherParticleFog::sm_flashlight_matrix(true);
 float TRndWeatherParticleFog::sm_flashlight_intensity0to1 = 1.0f;
 #include "rndWeatherMgr.h"
 #include "../Scene/RndCamera.hpp"
-
+#include "StdPlatformGuard.h"
 #include "../system/RndCameraState.hpp"
 #include "../system/RndDisplayManager.h"
 #include "../platform_specific/dx9/RndProfile_DX9.hpp"
@@ -66,49 +66,6 @@ float TRndWeatherParticleFog::sm_flashlight_intensity0to1 = 1.0f;
 
 int TRndWeatherParticleFog::sm_coneRadial = 20;
 TVector TRndWeatherParticleFog::sm_cameraCutPos(0.0f, 0.0f, 0.0f);
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 TRndWeatherParticleFog::TParams::TParams() // FUNCTION: SHH 0x1117e320 // FUNCTION: SHH360 0x8299c110
 	: m_color(255.0f, 255.0f, 255.0f),
 	  m_minSize(10.0f), m_maxSize(100.0f), m_fadeInTime(2.0f),
@@ -437,12 +394,55 @@ void TRndWeatherParticleFog::Refresh(const float elapsedTime) // FUNCTION: SHH 0
 {
 }
 
-void TRndWeatherParticleFog::PullLightParamsFromFlashlight(TRndPixelLight* pFlashLight, bool isOn, float intensity0to1) // FUNCTION: SHH 0x1117f8d0 // STUB: SHH360 0x8299bbf0
+void TRndWeatherParticleFog::PullLightParamsFromFlashlight(TRndPixelLight* pFlashLight, bool isOn, float intensity0to1) // FUNCTION: SHH 0x1117f8d0 // FUNCTION: SHH360 0x8299bbf0
 {
 
 
 
-	ASSERT(pFlashLight);
+	STD_XBOX_ONLY(ASSERT(pFlashLight);)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	STD_PC_ONLY(ASSERT(pFlashLight);)
 	if (!pFlashLight)
 		return;
 	sm_flashlight_pos = pFlashLight->GetPosition();
@@ -469,17 +469,11 @@ TRndWeatherParticleFog::TSubEffect::TSubEffect() // FUNCTION: SHH 0x1117fa60 // 
 TRndWeatherParticleFog::TSubEffect::~TSubEffect() // FUNCTION: SHH 0x1117fad0 // FUNCTION: SHH360 0x8299bda0
 {
 	m_pTexture.m_pResBase = 0;
-
-
-
-
 }
 
 void TRndWeatherParticleFog::TSubEffect::TickSubEffect(float elapsedTime, bool hardReset) // FUNCTION: SHH 0x1117faf0 // FUNCTION: SHH360 0x8299cf90
 {
 	m_numFogParticles = MMin(MAX_FOG_PARTICLES, m_params.m_numParticles);
-
-
 	TBoundSphere bs;
 	int numVisible = 0;
 	for (TFogParticle* pPart = m_particles; pPart - 1 != &m_particles[m_numFogParticles - 1]; pPart++)
@@ -489,61 +483,37 @@ void TRndWeatherParticleFog::TSubEffect::TickSubEffect(float elapsedTime, bool h
 		if (pPart->m_visible)
 		{
 			pPart->m_visible = TRndCamera::GetCurrent()->GetSphereVisibility(bs) != VISIBILITY_INVISIBLE;
-
 			TVector camToPart = pPart->m_pos - sm_cameraMatrix.rl;
-
 			float d = camToPart ^ sm_cameraMatrix.rz;
 			pPart->m_visible &= (d > 0.0f);
 			if (pPart->m_visible)
-
 				numVisible++;
 		}
-
-
 	}
-
-
 	TFogParticle* pThisPart = m_particles; // never read: the loop below declares its own pThisPart (original quirk, X360 _d line 464)
-
 	s_disableEffectBecauseNothingIsVisible = true;
-
 	const TParams& p = m_params;
 	TPlane cameraPlane(sm_cameraMatrix.rz, sm_cameraMatrix.rl);
-
 	for (TFogParticle* pThisPart = m_particles; pThisPart - 1 != &m_particles[p.m_numParticles - 1]; pThisPart++)
 	{
 		if (hardReset || !pThisPart->m_visible || pThisPart->m_distFromCamera >= p.m_farFadeoutBegin + p.m_farFadeoutDepth)
 		{
-
 			pThisPart->m_visible = true;
 			pThisPart->m_alpha = hardReset ? 1.0f : 0.0f;
 			pThisPart->m_color = p.m_color;
 			pThisPart->m_size = TRndWeatherManager::RandInRange(p.m_minSize, p.m_maxSize);
-
 			TVector local;
-
 			local.z = TRndWeatherManager::RandInRange(0.0f, p.m_halfDistribSizeNear.z);
 			float localZUnit = local.z / p.m_halfDistribSizeNear.z;
-
-
 			float halfX = p.m_halfDistribSizeNear.x + (p.m_halfDistribSizeFar.x - p.m_halfDistribSizeNear.x) * localZUnit;
 			float halfY = p.m_halfDistribSizeNear.y + (p.m_halfDistribSizeFar.y - p.m_halfDistribSizeNear.y) * localZUnit;
-
 			local.x = TRndWeatherManager::RandInRange(-halfX, halfX);
 			local.y = TRndWeatherManager::RandInRange(-halfY, halfY);
-
 			pThisPart->m_pos = sm_cameraMatrix * local;
-
 			if (p.m_worldYFadeoutHeight > 0.0f && pThisPart->m_pos.y > p.m_worldYFadeoutBegin)
-
 				pThisPart->m_pos.y = p.m_worldYFadeoutBegin;
-
-
-
 			TVector vWind;
-
 			if (p.m_windDir < 0.0f)
-
 				vWind = g_pRndWeatherMgr->GetWind();
 
 			else
@@ -554,37 +524,28 @@ void TRndWeatherParticleFog::TSubEffect::TickSubEffect(float elapsedTime, bool h
 				vWind.z = s;
 				vWind.y = 0.0f;
 			}
-
 			pThisPart->m_vel = vWind;
 			pThisPart->m_vel.y = TRndWeatherManager::RandInRange(p.m_minVel.y, p.m_maxVel.y);
 			pThisPart->m_vel.Normalize();
 			pThisPart->m_vel *= TRndWeatherManager::RandInRange(p.m_minSpeed, p.m_maxSpeed);
-
 
 			pThisPart->m_rotation = TRndWeatherManager::RandInRange(0.0f, 6.2831855f);
 			pThisPart->m_rotSpeed = TRndWeatherManager::RandInRange(p.m_minRotSpeed, p.m_maxRotSpeed);
 		}
 		else
 		{
-
 			pThisPart->m_pos += pThisPart->m_vel * elapsedTime;
 			pThisPart->m_rotation += pThisPart->m_rotSpeed * elapsedTime;
 		}
-
 		if (pThisPart->m_visible)
 		{
-
-
 			TVector posNoY = pThisPart->m_pos;
 			posNoY.y = sm_cameraMatrix.rl.y;
-
 			pThisPart->m_distFromCamera = cameraPlane.DistanceToPlane(posNoY);
 			if (pThisPart->m_distFromCamera < 0.0f)
 				pThisPart->m_distFromCamera = 0.0f;
 		}
-
 		float myMax = p.m_maxAlpha;
-
 		if (pThisPart->m_distFromCamera < p.m_nearFadeoutBegin)
 		{
 			float factor = 1.0f - (p.m_nearFadeoutBegin - pThisPart->m_distFromCamera) / p.m_nearFadeoutDepth;
@@ -592,7 +553,6 @@ void TRndWeatherParticleFog::TSubEffect::TickSubEffect(float elapsedTime, bool h
 			if (factor > 1.0f) factor = 1.0f;
 			myMax = p.m_maxAlpha * factor;
 		}
-
 		if (pThisPart->m_distFromCamera > p.m_farFadeoutBegin)
 		{
 			float factor = (pThisPart->m_distFromCamera - p.m_farFadeoutBegin) / p.m_farFadeoutDepth;
@@ -600,10 +560,8 @@ void TRndWeatherParticleFog::TSubEffect::TickSubEffect(float elapsedTime, bool h
 			if (factor > 1.0f) factor = 1.0f;
 			myMax = p.m_maxAlpha * (1.0f - factor);
 		}
-
 		float worldFade = myMax;
 		if (p.m_worldYFadeoutHeight > 0.0f &&
-
 			pThisPart->m_pos.y > p.m_worldYFadeoutBegin)
 		{
 			worldFade = 1.0f - (pThisPart->m_pos.y - p.m_worldYFadeoutBegin) / p.m_worldYFadeoutHeight;
@@ -613,18 +571,12 @@ void TRndWeatherParticleFog::TSubEffect::TickSubEffect(float elapsedTime, bool h
 				pThisPart->m_visible = false;
 			}
 		}
-
 		if (worldFade < myMax) myMax = worldFade;
-
 		float partAlpha = pThisPart->m_alpha;
-
 		if (partAlpha < myMax)
 			partAlpha += myMax * (p.m_fadeInTime != 0.0f ? elapsedTime / p.m_fadeInTime : TRndScalar(1.0));
-
 		if (partAlpha > myMax)
 			partAlpha = myMax;
-
-
 		if (partAlpha > 0.0f)
 			s_disableEffectBecauseNothingIsVisible = false;
 
@@ -675,22 +627,70 @@ void TRndWeatherParticleFog::TSubEffect::Reset() // FUNCTION: SHH 0x11180980 // 
 		m_pImmGeom = 0;
 	}
 
-
 }
 
 
-
-
-
-
-
-
-
-
-
-void TRndWeatherParticleFog::CreateOffscreenBuffer() // FUNCTION: SHH 0x111809e0 // STUB: SHH360 0x8299be88
+void TRndWeatherParticleFog::CreateOffscreenBuffer() // FUNCTION: SHH 0x111809e0 // FUNCTION: SHH360 0x8299be88
 {
-	ASSERTMSG(!s_pRenderTargetGroup, "We already have a texture group!");
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	STD_XBOX_ONLY(ASSERTMSG(!s_pRenderTargetGroup, "We already have a texture group!");)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	STD_PC_ONLY(ASSERTMSG(!s_pRenderTargetGroup, "We already have a texture group!");)
 	s_pRenderTargetGroup = TRndRenderTargetGroup::CreateAndOpen();
 	if (s_pRenderTargetGroup)
 	{

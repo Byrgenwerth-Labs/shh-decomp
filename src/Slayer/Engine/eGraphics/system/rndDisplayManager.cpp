@@ -42,7 +42,7 @@ TResource<TRndTexture> TRndDisplayManager::m_pBlackCubeMap;
 TResource<TRndTexture> TRndDisplayManager::m_pBlackTexture;
 TResource<TRndTexture> TRndDisplayManager::m_pWhiteTexture;
 TResource<TRndTexture> TRndDisplayManager::m_pWaterDebugTexture;
-
+#include "StdPlatformGuard.h"
 unsigned int TRndDisplayManager::s_samplerStateMag = 2;
 unsigned int TRndDisplayManager::s_samplerStateMin = 2;
 unsigned int TRndDisplayManager::s_samplerStateMip = 2;
@@ -678,24 +678,16 @@ bool TRndDisplayManager::CaptureScreen(const TFileName& fn) // FUNCTION: SHH 0x1
 	delete[] pData;
 	return result;
 }
-
-
-
-
-
-
 bool TRndDisplayManager::CaptureScreenHighResolution(const TFileName& name, unsigned int multiples) // FUNCTION: SHH 0x1114d6e0 // STUB: SHH360 0x8296b530
 {
 	bool cc = !DebugRenderModeEnabled(RND_DEBUGMODE_NOCOLORCONTROL);
 	bool hdr = !DebugRenderModeEnabled(RND_DEBUGMODE_NOHDR);
-
 	if (cc)
 		EnableDebugRenderMode(RND_DEBUGMODE_NOCOLORCONTROL);
 	if (hdr)
 		EnableDebugRenderMode(RND_DEBUGMODE_NOHDR);
 
 	TRndCamera* pCamera = (TRndCamera*)TRndScene::GetSceneList(0)->m_cameraList.GetHead()->m_pData;
-
 	TRectangle oldRect;
 	pCamera->GetViewport(oldRect);
 	float oldAspect = pCamera->GetAspectRatio();
@@ -706,7 +698,6 @@ bool TRndDisplayManager::CaptureScreenHighResolution(const TFileName& name, unsi
 	unsigned int* singleBuffer = new unsigned int[w * h];
 	unsigned int* finalBuffer = new unsigned int[w * h * multiples * multiples];
 
-
 	TRndDeviceManager::BeginFrame();
 
 	for (unsigned int j = 0; j < multiples; ++j)
@@ -715,10 +706,7 @@ bool TRndDisplayManager::CaptureScreenHighResolution(const TFileName& name, unsi
 		{
 			pCamera->SetViewport(-(int)i * w, -(int)j * h, w * multiples, h * multiples);
 
-
 			BeginRendering();
-
-
 			if (i != multiples - 1 || j != multiples - 1)
 			{
 				for (unsigned int k = 0; k < TRndScene::GetNumActiveLists(); ++k)
@@ -730,76 +718,88 @@ bool TRndDisplayManager::CaptureScreenHighResolution(const TFileName& name, unsi
 					TRndScene::Execute(k, true);
 			}
 
-
 			EndRendering(NULL, NULL, NULL);
 
-
-
 			m_pDefaultBackBuffer->RawCopyToBuffer(singleBuffer);
-
 			for (unsigned int x = 0; x < w; ++x)
 			{
 				for (unsigned int y = 0; y < h; ++y)
-
 					finalBuffer[(j * h + y) * w * multiples + i * w + x] = singleBuffer[y * w + x];
-
 			}
 		}
 	}
 
-
 	TRndDeviceManager::EndFrame();
-
 	pCamera->SetViewport(oldRect);
 	pCamera->SetAspectRatio(oldAspect);
 
-	ASSERT(m_pDefaultBackBuffer);
-	ASSERT(m_pDefaultBackBuffer->PixelFormat()==RND_PIXELFORMAT_32BIT_INTEGER);
 
 
+
+
+
+
+	STD_XBOX_ONLY(ASSERT(m_pDefaultBackBuffer);)
+	STD_XBOX_ONLY(ASSERT(m_pDefaultBackBuffer->PixelFormat()==RND_PIXELFORMAT_32BIT_INTEGER);)
+
+
+
+
+
+
+
+
+
+
+
+
+	STD_PC_ONLY(ASSERT(m_pDefaultBackBuffer);)
+	STD_PC_ONLY(ASSERT(m_pDefaultBackBuffer->PixelFormat()==RND_PIXELFORMAT_32BIT_INTEGER);)
 	bool result = SaveTGAToFile((unsigned char*)finalBuffer, w * multiples, h * multiples, name);
-
-
 	delete[] singleBuffer;
 	delete[] finalBuffer;
-
-
-
 	// R36: the original restores the colour-control mode twice.
-	if (cc)
-		DisableDebugRenderMode(RND_DEBUGMODE_NOCOLORCONTROL);
-	if (cc)
-		DisableDebugRenderMode(RND_DEBUGMODE_NOCOLORCONTROL);
-	if (hdr)
-		DisableDebugRenderMode(RND_DEBUGMODE_NOHDR);
+	if (cc) DisableDebugRenderMode(RND_DEBUGMODE_NOCOLORCONTROL);
+	if (cc) DisableDebugRenderMode(RND_DEBUGMODE_NOCOLORCONTROL);
+	if (hdr) DisableDebugRenderMode(RND_DEBUGMODE_NOHDR);
 	return result;
 }
-
-
-
-
-
-unsigned int TRndDisplayManager::GetFrameDataSize() // FUNCTION: SHH 0x1114db70 // STUB: SHH360 0x82969f78
+unsigned int TRndDisplayManager::GetFrameDataSize() // FUNCTION: SHH 0x1114db70 // FUNCTION: SHH360 0x82969f78
 {
+#ifdef _XBOX
 	ASSERT(m_pDefaultBackBuffer);
 	ASSERT(m_pDefaultBackBuffer->PixelFormat()==RND_PIXELFORMAT_32BIT_INTEGER);
+
+	return m_pDefaultBackBuffer->Width() * m_pDefaultBackBuffer->Height() * sizeof(unsigned int);
+}
+
+void TRndDisplayManager::GetFrameBuffer(unsigned char* pData) // FUNCTION: SHH360 0x8296a008
+{
+#endif
+
+
+
+
+
+	ASSERT(m_pDefaultBackBuffer);
+	ASSERT(m_pDefaultBackBuffer->PixelFormat()==RND_PIXELFORMAT_32BIT_INTEGER);
+
+
+#ifdef _XBOX
+	m_pDefaultBackBuffer->RawCopyToBuffer(reinterpret_cast<unsigned int*>(pData));
+}
+#else
 	return m_pDefaultBackBuffer->Width() * m_pDefaultBackBuffer->Height() * sizeof(unsigned int);
 }
 
 
-
-
-
-
-
-
-void TRndDisplayManager::GetFrameBuffer(unsigned char* pData) // FUNCTION: SHH 0x1114dc10 // STUB: SHH360 0x8296a008
+void TRndDisplayManager::GetFrameBuffer(unsigned char* pData) // FUNCTION: SHH 0x1114dc10
 {
 	ASSERT(m_pDefaultBackBuffer);
 	ASSERT(m_pDefaultBackBuffer->PixelFormat()==RND_PIXELFORMAT_32BIT_INTEGER);
 	m_pDefaultBackBuffer->RawCopyToBuffer(reinterpret_cast<unsigned int*>(pData));
 }
-
+#endif
 
 
 void TRndDisplayManager::SetLightmappingEnabled(bool enabled) // FUNCTION: SHH 0x1114dca0 // FUNCTION: SHH360 0x8296a080

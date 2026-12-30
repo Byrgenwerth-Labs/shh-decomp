@@ -822,25 +822,15 @@ void TRndMoviePlayer::SynchronizeAndUpdateMovies() // FUNCTION: SHH 0x11176cb0 /
 		{
 
 			ASSERT( ( pPlatformSpecificData->m_Status & RND_PLATFORMMOVIEPLAYER_STATUS_OPENED ) );
-
-
 			for (unsigned int i = 0; i < 6; i++)
 				pPlatformSpecificData->SetVolume(i, pMoviePlayer->m_currentVolume);
-
-
 			pMoviePlayer->m_playerCommand &= ~RND_MOVIEPLAYER_COMMAND_SETVOLUME;
 		}
 	}
-
-
 	for (TSList<TRndMoviePlayerPlatformSpecificData*>::iterator iter = m_pPlatformSpecficDataList->begin(); iter != m_pPlatformSpecficDataList->end(); ++iter)
 	{
-
 		TRndMoviePlayerPlatformSpecificData* pPlatformSpecificData = *iter;
-
-
 		TRndMoviePlayer* pParentMoviePlayer = pPlatformSpecificData->m_pParent;
-
 #ifdef _XBOX
 		unsigned int frameID = pPlatformSpecificData->GetFinishedFrameID();
 		for (unsigned int i = 0; i < 4; i++)
@@ -850,65 +840,22 @@ void TRndMoviePlayer::SynchronizeAndUpdateMovies() // FUNCTION: SHH 0x11176cb0 /
 			pParentMoviePlayer->m_currentFrame.RenderedFrame[i] = pPlatformSpecificData->m_pDecodeTextures[i];
 #endif
 	}
-
-
-
-
-
-
-
-
-
-
 	for (TSList<TRndMoviePlayerPlatformSpecificData*>::iterator iter = m_pPlatformSpecficDataList->begin(); iter != m_pPlatformSpecficDataList->end(); ++iter)
 	{
-
 		TRndMoviePlayerPlatformSpecificData* pPlatformSpecificData = *iter;
-
-
 		TRndMoviePlayer* pParentMoviePlayer = pPlatformSpecificData->m_pParent;
-
-
 		if (pPlatformSpecificData->m_Status & RND_PLATFORMMOVIE_STATUS_FRAME_DECODED)
 		{
-
 			pParentMoviePlayer->m_playerCommand |= RND_MOVIEPLAYER_COMMAND_COMPOSITE;
-
-
 			pPlatformSpecificData->m_Status &= ~RND_PLATFORMMOVIE_STATUS_FRAME_DECODED;
 		}
 	}
-
-
-
-
-
-
+#ifdef _XBOX
 	RND_POP_TIMER();
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-void TRndMoviePlayer::RenderFinalCompositeFrame(TRndMoviePlayerTextureFrame& componentFrames, TRndTexture* pOutputCompositeFrame, bool bHasAlpha) // FUNCTION: SHH 0x11177710 // FUNCTION: SHH360 0x82994b80
+void TRndMoviePlayer::RenderFinalCompositeFrame(TRndMoviePlayerTextureFrame& componentFrames, TRndTexture* pOutputCompositeFrame, bool bHasAlpha) // FUNCTION: SHH360 0x82994b80
 {
-	float tintBrightnessContrastAlphaAmounts[4];
-	float tintColor[4];
 	TRndCameraState::PushCurrent(NULL);
 	TRndCameraState::BeginContext(0, false);
 	for (unsigned int i = 0; i < 4; ++i)
@@ -921,52 +868,105 @@ void TRndMoviePlayer::RenderFinalCompositeFrame(TRndMoviePlayerTextureFrame& com
 		TRndDriver::SetSamplerState(i, RND_SMP_MINFILTER, D3DTEXF_POINT);
 	}
 	pOutputCompositeFrame->SetDiscardFlag();
-
 	TRndCameraState::SetRenderTarget(pOutputCompositeFrame, true);
-
-
 	TRndDriver::BlendEnable_Set(false);
 	TRndDriver::AlphaTestEnable_Set(false);
 	TRndDriver::CullMode_Set(D3DCULL_NONE);
 	TRndDriver::DepthFunc_Set(D3DCMP_ALWAYS);
-
 	if (!bHasAlpha)
 		TRndDriver::SetPixelShader(m_pPxlShader_RenderCompositeMovieFrameNoAlpha);
 	else
 		TRndDriver::SetPixelShader(m_pPxlShader_RenderCompositeMovieFrame);
+	DrawMovieQuad();
+	TRndCameraState::SetRenderTarget(NULL, true);
+	TRndCameraState::PopCurrent();
+}
+#else
 
 
+	RND_POP_TIMER();
+}
+#endif
+#ifdef _XBOX
+void TRndMoviePlayer::RenderAllCompositeFrames() // FUNCTION: SHH360 0x82996fe0
+{
+
+
+	RND_PUSH_TIMER("RenderAllCompositeFrames");
+	for (TSList<TRndMoviePlayer*>::iterator it = m_pMoviePlayerList->begin(); it != m_pMoviePlayerList->end(); ++it)
+	{
+		TRndMoviePlayer* pMovie = *it;
+		if (!pMovie->m_bIsFullScreen && (pMovie->m_playerCommand & RND_MOVIEPLAYER_COMMAND_COMPOSITE))
+		{
+			pMovie->RenderFinalCompositeFrame(pMovie->m_currentFrame, pMovie->m_pFinalCompositeTexture, pMovie->m_pPlatformSpecficData->m_bHasAlpha);
+			pMovie->m_playerCommand &= ~RND_MOVIEPLAYER_COMMAND_COMPOSITE;
+		}
+	}
+
+
+
+
+
+
+
+
+
+
+
+	RND_POP_TIMER();
+}
+
+
+
+
+void TRndMoviePlayer::RenderIntoBackBuffer() // FUNCTION: SHH360 0x82995c68
+{
+	ASSERT(m_bIsFullScreen == TRUE);
+
+	RND_PUSH_TIMER("RenderIntoBackBuffer");
+#else
+void TRndMoviePlayer::RenderFinalCompositeFrame(TRndMoviePlayerTextureFrame& componentFrames, TRndTexture* pOutputCompositeFrame, bool bHasAlpha) // FUNCTION: SHH 0x11177710
+{
+	float tintBrightnessContrastAlphaAmounts[4], tintColor[4];
+	TRndCameraState::PushCurrent(NULL);
+	TRndCameraState::BeginContext(0, false);
+	for (unsigned int i = 0; i < 4; ++i)
+	{
+		TRndDriver::SetTexture(i, componentFrames.RenderedFrame[i]);
+		TRndDriver::SetSamplerState(i, RND_SMP_ADDRESSU, D3DTADDRESS_CLAMP);
+		TRndDriver::SetSamplerState(i, RND_SMP_ADDRESSV, D3DTADDRESS_CLAMP);
+		TRndDriver::SetSamplerState(i, RND_SMP_MIPFILTER, D3DTEXF_NONE);
+		TRndDriver::SetSamplerState(i, RND_SMP_MAGFILTER, D3DTEXF_POINT);
+		TRndDriver::SetSamplerState(i, RND_SMP_MINFILTER, D3DTEXF_POINT);
+	}
+	pOutputCompositeFrame->SetDiscardFlag();
+	TRndCameraState::SetRenderTarget(pOutputCompositeFrame, true);
+	TRndDriver::BlendEnable_Set(false);
+	TRndDriver::AlphaTestEnable_Set(false);
+	TRndDriver::CullMode_Set(D3DCULL_NONE);
+	TRndDriver::DepthFunc_Set(D3DCMP_ALWAYS);
+	if (!bHasAlpha)
+		TRndDriver::SetPixelShader(m_pPxlShader_RenderCompositeMovieFrameNoAlpha);
+	else
+		TRndDriver::SetPixelShader(m_pPxlShader_RenderCompositeMovieFrame);
 	tintBrightnessContrastAlphaAmounts[0] = m_tintAmount;
 	tintBrightnessContrastAlphaAmounts[1] = m_brightness;
 	tintBrightnessContrastAlphaAmounts[2] = m_contrast;
 	tintBrightnessContrastAlphaAmounts[3] = m_alpha;
 	TRndDriver::SetPixelShaderConstant(PS_MOVIE_ADJUSTMENTS, tintBrightnessContrastAlphaAmounts, 0, 1, 1);
-
-
 	tintColor[0] = m_tintColor.r;
 	tintColor[1] = m_tintColor.g;
 	tintColor[2] = m_tintColor.b;
 	tintColor[3] = 1.0f;
 	TRndDriver::SetPixelShaderConstant(PS_MOVIE_TINT, tintColor, 0, 1, 1);
-
 	TRndDriver::DepthTest_Set(false, false);
-	TRndDriver::ColorWrite_Set(0, D3DCOLORWRITEENABLE_RED | D3DCOLORWRITEENABLE_GREEN |
-		D3DCOLORWRITEENABLE_BLUE | D3DCOLORWRITEENABLE_ALPHA);
+	TRndDriver::ColorWrite_Set(0, D3DCOLORWRITEENABLE_RED | D3DCOLORWRITEENABLE_GREEN | D3DCOLORWRITEENABLE_BLUE | D3DCOLORWRITEENABLE_ALPHA);
 	TRndVFX::DrawQuad(0.0f, 0.0f, 1.0f, 1.0f);
 	TRndCameraState::EndContext();
-
 	TRndCameraState::SetRenderTarget(NULL, true);
 	TRndCameraState::PopCurrent();
-
-
-
-
-
-
-
-
 }
-void TRndMoviePlayer::RenderAllCompositeFrames() // FUNCTION: SHH 0x111779b0 // STUB: SHH360 0x82996fe0 // Xbox and PC embed different assertion or timer lines.
+void TRndMoviePlayer::RenderAllCompositeFrames() // FUNCTION: SHH 0x111779b0
 {
 	RND_PUSH_TIMER("RenderAllCompositeFrames");
 	for (TSList<TRndMoviePlayer*>::iterator it = m_pMoviePlayerList->begin(); it != m_pMoviePlayerList->end(); ++it)
@@ -995,12 +995,23 @@ void TRndMoviePlayer::RenderAllCompositeFrames() // FUNCTION: SHH 0x111779b0 // 
 }
 
 
-void TRndMoviePlayer::RenderIntoBackBuffer() // FUNCTION: SHH 0x11177a90 // STUB: SHH360 0x82995c68 // Xbox and PC embed different assertion or timer lines.
+void TRndMoviePlayer::RenderIntoBackBuffer() // FUNCTION: SHH 0x11177a90
 {
 	ASSERT(m_bIsFullScreen == TRUE);
 
 	RND_PUSH_TIMER("RenderIntoBackBuffer");
+#endif
+#ifdef _XBOX
+	TRndTexture* pBackBufferRenderTarget = TRndDisplayManager::GetBackBufferRenderTarget();
+	TRndCameraState::PushCurrent(NULL);
+	TRndCameraState::BeginContext(0, false);
+	TRndCameraState::SetRenderTarget(pBackBufferRenderTarget, true);
 
+	DrawBackBufferQuad();
+	TRndCameraState::PopCurrent();
+	m_playerCommand &= ~RND_MOVIEPLAYER_COMMAND_COMPOSITE;
+	RND_POP_TIMER();
+#else
 	float tintBrightnessContrastAlphaAmounts[4];
 	float tintColor[4];
 
@@ -1075,20 +1086,9 @@ void TRndMoviePlayer::RenderIntoBackBuffer() // FUNCTION: SHH 0x11177a90 // STUB
 
 
 
-
-
-
-
-
-
-
-
-
-
-
 	RND_POP_TIMER();
+#endif
 }
-
 
 
 
@@ -1551,6 +1551,65 @@ TRndTexture* TRndMoviePlayer::GetCurrentFrame() // FUNCTION: SHH 0x11178e60 // F
 {
 	return m_pFinalCompositeTexture;
 }
+
+#ifdef _XBOX
+__forceinline void TRndMoviePlayer::DrawBackBufferQuad()
+{
+	for (unsigned int i = 0; i < 4; ++i)
+	{
+		TRndDriver::SetTexture(i, m_currentFrame.RenderedFrame[i]);
+		TRndDriver::SetSamplerState(i, RND_SMP_ADDRESSU, D3DTADDRESS_CLAMP);
+		TRndDriver::SetSamplerState(i, RND_SMP_ADDRESSV, D3DTADDRESS_CLAMP);
+		TRndDriver::SetSamplerState(i, RND_SMP_MIPFILTER, D3DTEXF_NONE);
+		TRndDriver::SetSamplerState(i, RND_SMP_MAGFILTER, D3DTEXF_POINT);
+		TRndDriver::SetSamplerState(i, RND_SMP_MINFILTER, D3DTEXF_POINT);
+	}
+
+	if (m_enableAlphaBlend)
+	{
+		TRndDriver::BlendEnable_Set(true);
+		TRndDriver::BlendFunc_Set(D3DBLEND_SRCALPHA, D3DBLENDOP_ADD, D3DBLEND_INVSRCALPHA,
+			D3DBLEND_ONE, D3DBLENDOP_ADD, D3DBLEND_ZERO);
+	}
+	else
+	{
+		TRndDriver::BlendEnable_Set(false);
+		TRndDriver::AlphaTestEnable_Set(false);
+	}
+	TRndDriver::CullMode_Set(D3DCULL_NONE);
+	TRndDriver::DepthFunc_Set(D3DCMP_ALWAYS);
+
+	if (!m_pPlatformSpecficData->m_bHasAlpha)
+		TRndDriver::SetPixelShader(m_pPxlShader_RenderCompositeMovieFrameNoAlpha);
+	else
+		TRndDriver::SetPixelShader(m_pPxlShader_RenderCompositeMovieFrame);
+	DrawMovieQuad();
+}
+
+__forceinline void TRndMoviePlayer::DrawMovieQuad()
+{
+	float tintBrightnessContrastAlphaAmounts[4];
+	float tintColor[4];
+	tintBrightnessContrastAlphaAmounts[0] = m_tintAmount;
+	tintBrightnessContrastAlphaAmounts[1] = m_brightness;
+	tintBrightnessContrastAlphaAmounts[2] = m_contrast;
+	tintBrightnessContrastAlphaAmounts[3] = m_alpha;
+	TRndDriver::SetPixelShaderConstant(PS_MOVIE_ADJUSTMENTS, tintBrightnessContrastAlphaAmounts, 0, 1, 1);
+
+
+	tintColor[0] = m_tintColor.r;
+	tintColor[1] = m_tintColor.g;
+	tintColor[2] = m_tintColor.b;
+	tintColor[3] = 1.0f;
+	TRndDriver::SetPixelShaderConstant(PS_MOVIE_TINT, tintColor, 0, 1, 1);
+
+	TRndDriver::DepthTest_Set(false, false);
+	TRndDriver::ColorWrite_Set(0, D3DCOLORWRITEENABLE_RED | D3DCOLORWRITEENABLE_GREEN |
+		D3DCOLORWRITEENABLE_BLUE | D3DCOLORWRITEENABLE_ALPHA);
+	TRndVFX::DrawQuad(0.0f, 0.0f, 1.0f, 1.0f);
+	TRndCameraState::EndContext();
+}
+#endif
 
 
 

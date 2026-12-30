@@ -12,7 +12,7 @@
 #include "../../../../StdGlobal/EGInterface.h"
 #include "../../../../StdGlobal/StdGlobalParams.h"
 #include "../../system/RndShaderPak.h"
-
+// flags-x360: /GS-
 enum
 {
 	RNDDX9_SHADERLIB_MAX_VSHADERS = 1024,
@@ -24,16 +24,16 @@ unsigned short TRndShaderLib::m_maxDynamicPShaderIdx;
 TRndVShader TRndShaderLib::m_pVShaders[1024];
 TRndPShader TRndShaderLib::m_pPShaders[8192];
 static inline TEInterface* IEngine() { return IStandard->base.pIF; }
-
-
-
-
-
-
-
-
-
-
+#ifndef _XBOX
+static __forceinline const TStdFileHandle* OpenPixelShaderFile(char* pFilenameAndFunctionEntryName, const char* pFullFilename, const char* pFunctionName)
+{
+	StrCpy(pFilenameAndFunctionEntryName, pFullFilename);
+	StrCat(pFilenameAndFunctionEntryName, "_");
+	StrCat(pFilenameAndFunctionEntryName, pFunctionName);
+	StrCat(pFilenameAndFunctionEntryName, ".pso");
+	return StdFile::Open(ReadAccess, pFilenameAndFunctionEntryName, false);
+}
+#endif
 
 void TRndShaderLib::Init() // FUNCTION: SHH 0x1116fd10 // FUNCTION: SHH360 0x82982ec8
 {
@@ -210,74 +210,58 @@ TRndPShader* TRndShaderLib::GetPShaderByName(const char* pFilename, const char* 
 		m_maxDynamicPShaderIdx = firstUnusedShaderSlot;
 	++m_pPShaders[firstUnusedShaderSlot].m_numRefs;
 	return &m_pPShaders[firstUnusedShaderSlot];
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 }
 
-void TRndShaderLib::LoadPixelShaderIntoSlot(int slot, const char* pFilename, const char* pFunctionName) // FUNCTION: SHH 0x111708f0 // STUB: SHH360 0x82982680
+
+
+
+
+
+
+
+
+
+#ifdef _XBOX
+static inline HRESULT CreatePixelShader(char* pShaderData, TRndPShader& shader)
+{
+	Mem_PushCategory("Shaders", (TMemoryGroup)8);
+	HRESULT res = gpD3DDevice->CreatePixelShader((const DWORD*)pShaderData, &shader.m_pDX9Handle);
+	Mem_PopCategory("Shaders");
+	return res;
+}
+#endif
+
+void TRndShaderLib::LoadPixelShaderIntoSlot(int slot, const char* pFilename, const char* pFunctionName) // FUNCTION: SHH 0x111708f0 // FUNCTION: SHH360 0x82982680
 {
 	m_pPShaders[slot].m_pFilename = pFilename;
 	m_pPShaders[slot].m_pFunctionName = pFunctionName;
-
 	char pFullFilename[512];
 	pFullFilename[0] = 0;
 	if (TRndDeviceManager::s_shaderPath[0])
 		StrCat(pFullFilename, TRndDeviceManager::s_shaderPath);
-
+#ifdef _XBOX
+	StrCat(pFullFilename, "XBOX360\\");
+#else
 	bool bLowQualityShaders = false;
 	if (IStandard && IStandard->base.pIF && IStandard->base.pIF->pDynamicParams)
 		bLowQualityShaders = IStandard->base.pIF->pDynamicParams->LowQualityShaders;
-#ifndef _XBOX
 	if (IStandard->base.pIF->pStaticParams->relaunch)
 		bLowQualityShaders = IStandard->base.pIF->pStaticParams->reloadLowQualityShaders;
-#endif
-
 	if (bLowQualityShaders)
 		StrCat(pFullFilename, "DX9_Low\\");
 	else
 		StrCat(pFullFilename, "DX9\\");
+#endif
 	StrCat(pFullFilename, pFilename);
-
 	char pFilenameAndFunctionEntryName[512];
 	char* pShaderData;
-
 	if (IStandard && IEngine() && IEngine()->pStaticParams && IEngine()->pStaticParams->setPackMode)
 	{
 		StrCpy(pFilenameAndFunctionEntryName, pFilename);
 		StrCat(pFilenameAndFunctionEntryName, "_");
 		StrCat(pFilenameAndFunctionEntryName, pFunctionName);
-
 		unsigned int fileSize = TRndShaderPak::GetEntrySize(pFilenameAndFunctionEntryName);
+#ifdef _XBOX
 
 
 		ASSERTMSG(fileSize, TString("Could not open pixel shader file from pak: %s", pFilenameAndFunctionEntryName));
@@ -295,6 +279,22 @@ void TRndShaderLib::LoadPixelShaderIntoSlot(int slot, const char* pFilename, con
 
 
 		ASSERTMSG(fileHandle, TString("Could not open pixel shader file: %s!", pFilenameAndFunctionEntryName));
+#else
+		ASSERTMSG(fileSize, TString("Could not open pixel shader file from pak: %s", pFilenameAndFunctionEntryName));
+		pShaderData = new char[fileSize]; TRndShaderPak::ReadEntry(pFilenameAndFunctionEntryName, pShaderData);
+	} else {
+#endif
+#ifdef _XBOX
+		TArchiveReadFile shaderArchive(fileHandle, false);
+		unsigned int fileSize = shaderArchive.Length(); pShaderData = new char[fileSize];
+		shaderArchive.Serialize(pShaderData, fileSize);
+		StdFile::Close(fileHandle);
+	}
+	HRESULT res = CreatePixelShader(pShaderData, m_pPShaders[slot]);
+	ASSERTMSG(res == D3D_OK, TString("Couldnt create pixel shader"));
+#else
+		const TStdFileHandle* fileHandle = OpenPixelShaderFile(pFilenameAndFunctionEntryName, pFullFilename, pFunctionName);
+		ASSERTMSG(fileHandle, TString("Could not open pixel shader file: %s!", pFilenameAndFunctionEntryName));
 		TArchiveReadFile shaderArchive(fileHandle, false);
 		unsigned int fileSize = shaderArchive.Length();
 		pShaderData = new char[fileSize];
@@ -310,27 +310,10 @@ void TRndShaderLib::LoadPixelShaderIntoSlot(int slot, const char* pFilename, con
 	ASSERTMSG(res == D3D_OK, TString("Couldnt create pixel shader"));
 	if (res != D3D_OK)
 		Abort(TErrorString("Failed to create pixel shader because we ran out of video memory. Try decreasing the quality settings."));
+#endif
 	delete[] pShaderData;
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-void TRndShaderLib::LoadVertexShaderIntoSlot(int slot, const char* pFilename, const char* pFunctionName) // FUNCTION: SHH 0x11170f80 // STUB: SHH360 0x829829a8
+void TRndShaderLib::LoadVertexShaderIntoSlot(int slot, const char* pFilename, const char* pFunctionName) // FUNCTION: SHH 0x11170f80 // FUNCTION: SHH360 0x829829a8
 {
 	m_pVShaders[slot].m_pFilename = pFilename;
 	m_pVShaders[slot].m_pFunctionName = pFunctionName;
@@ -340,18 +323,20 @@ void TRndShaderLib::LoadVertexShaderIntoSlot(int slot, const char* pFilename, co
 	if (TRndDeviceManager::s_shaderPath[0])
 		StrCat(pFullFilename, TRndDeviceManager::s_shaderPath);
 
+#ifdef _XBOX
+	StrCat(pFullFilename, "XBOX360\\");
+#else
 	bool bLowQualityShaders = false;
 	if (IStandard && IStandard->base.pIF && IStandard->base.pIF->pDynamicParams)
 		bLowQualityShaders = IStandard->base.pIF->pDynamicParams->LowQualityShaders;
-#ifndef _XBOX
 	if (IStandard->base.pIF->pStaticParams->relaunch)
 		bLowQualityShaders = IStandard->base.pIF->pStaticParams->reloadLowQualityShaders;
-#endif
 
 	if (bLowQualityShaders)
 		StrCat(pFullFilename, "DX9_Low\\");
 	else
 		StrCat(pFullFilename, "DX9\\");
+#endif
 	StrCat(pFullFilename, pFilename);
 
 	char pFilenameAndFunctionEntryName[512];
@@ -364,22 +349,37 @@ void TRndShaderLib::LoadVertexShaderIntoSlot(int slot, const char* pFilename, co
 		StrCat(pFilenameAndFunctionEntryName, pFunctionName);
 
 		unsigned int fileSize = TRndShaderPak::GetEntrySize(pFilenameAndFunctionEntryName);
+#ifdef _XBOX
+
+
+		ASSERTMSG(fileSize, TString("Could not open vertex shader file from pak: %s", pFilenameAndFunctionEntryName));
+		pShaderData = new char[fileSize];
+		TRndShaderPak::ReadEntry(pFilenameAndFunctionEntryName, pShaderData);
+	}
+	else
+	{
+		StrCpy(pFilenameAndFunctionEntryName, pFullFilename);
+		StrCat(pFilenameAndFunctionEntryName, "_");
+		StrCat(pFilenameAndFunctionEntryName, pFunctionName);
+		StrCat(pFilenameAndFunctionEntryName, ".vso");
+		const TStdFileHandle* fileHandle = StdFile::Open(ReadAccess, pFilenameAndFunctionEntryName, false);
+
+
+		ASSERTMSG(fileHandle, TString("Could not open vertex shader file %s!", pFilenameAndFunctionEntryName));
+		TArchiveReadFile shaderArchive(fileHandle, false);
+		unsigned int fileSize = shaderArchive.Length();
+		pShaderData = new char[fileSize];
+		shaderArchive.Serialize(pShaderData, fileSize);
+		StdFile::Close(fileHandle);
+	}
+	Mem_PushCategory("Shaders", (TMemoryGroup)8);
+	HRESULT res = gpD3DDevice->CreateVertexShader((const DWORD*)pShaderData, &m_pVShaders[slot].m_pDX9Handle);
+	Mem_PopCategory("Shaders");
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
+	ASSERTMSG(res == D3D_OK, TString("Couldnt create vertex shader"));
+#else
 
 
 
@@ -415,9 +415,9 @@ void TRndShaderLib::LoadVertexShaderIntoSlot(int slot, const char* pFilename, co
 	ASSERTMSG(res == D3D_OK, TString("Couldnt create vertex shader"));
 	if (res != D3D_OK)
 		Abort(TErrorString("Failed to create vertex shader because we ran out of video memory. Try decreasing the quality settings."));
+#endif
 	delete[] pShaderData;
 }
-
 
 
 
@@ -435,8 +435,12 @@ void TRndShaderLib::ReleasePShader(TRndPShader* pPShader) // FUNCTION: SHH 0x111
 
 
 
-void TRndShaderLib::Reload() // FUNCTION: SHH 0x111717a0 // STUB: SHH360 0x82982de0
+
+void TRndShaderLib::Reload() // FUNCTION: SHH 0x111717a0 // FUNCTION: SHH360 0x82982de0
 {
+#ifdef _XBOX
+	gpD3DDevice->BlockUntilIdle();
+#endif
 	CleanupUnusedVShaders();
 	CleanupUnusedPShaders();
 

@@ -104,6 +104,10 @@ private:
 	bool bDoNotRemoveFromGlobalList;
 	TRndMoviePlayerPlatformSpecificData* m_pPlatformSpecficData;
 	virtual void RenderIntoBackBuffer();
+#ifdef _XBOX
+	void DrawBackBufferQuad();
+	void DrawMovieQuad();
+#endif
 	void RenderFinalCompositeFrame(TRndMoviePlayerTextureFrame& componentFrames, TRndTexture* pOutputCompositeFrame, bool bHasAlpha);
 	static TRndPShader* m_pPxlShader_RenderCompositeMovieFrame;
 	static TRndPShader* m_pPxlShader_RenderCompositeMovieFrameNoAlpha;

@@ -533,32 +533,32 @@ int TFXGroupInstance::DoTick(float fElapsed, const TMatrix4& ptmParent, const TV
 
 
 
-void TFXGroupInstance::UnLock() // FUNCTION: SHH 0x10ff0330 // STUB: SHH360 0x8282dc80
+void TFXGroupInstance::UnLock() // FUNCTION: SHH 0x10ff0330 // FUNCTION: SHH360 0x8282dc80
 {
 	if (IEngine()->pStaticParams && m_paGroup.IsPtrValid())
 	{
+
+
+
 		TFXEventMapper* pEventMapper = 0;
 		for (int i = 0, iTotal = m_paGroup->GetEventMapperCount(); i < iTotal; ++i)
 		{
 			pEventMapper = m_paGroup->GetEventMapper(i);
-			if (pEventMapper)
+
+			if (pEventMapper && pEventMapper->m_pTemplate.IsPtrValid())
 			{
-				if (pEventMapper->m_pTemplate.IsPtrValid())
-				{
+
+				bool ret = IStandard->base.pIF->Res()->Unlock(pEventMapper->m_pTemplate.m_pResBase, false, false);
+				STD_XBOX_ONLY(ASSERT(ret);)
 
 
-
-
-
-
-					bool ret = IStandard->base.pIF->Res()->Unlock(pEventMapper->m_pTemplate.m_pResBase, false, false);
-					ASSERT(ret);
-				}
+				STD_PC_ONLY(ASSERT(ret);)
 			}
 		}
+		bool ret = IStandard->base.pIF->Res()->Unlock(m_paGroup.m_pResBase, false, false); STD_XBOX_ONLY(ASSERT(ret);)
 
-		bool ret = IStandard->base.pIF->Res()->Unlock(m_paGroup.m_pResBase, false, false);
-		ASSERT(ret);
+
+		STD_PC_ONLY(ASSERT(ret);)
 		m_paGroup = 0;
 	}
 }
