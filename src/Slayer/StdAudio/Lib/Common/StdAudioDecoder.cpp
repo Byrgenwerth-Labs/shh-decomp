@@ -247,7 +247,6 @@ StdAudio::SA_ERROR StdAudio::StdAudioDecoder::Attach() // FUNCTION: SHH 0x10c323
 
 
 
-
 }
 StdAudio::SA_ERROR StdAudio::StdAudioDecoder::Detach() // FUNCTION: SHH 0x10c32390 // FUNCTION: SHH360 0x82bb9c38
 {
@@ -272,8 +271,14 @@ StdAudio::SA_ERROR StdAudio::StdAudioDecoder::KickInputPatch() // FUNCTION: SHH 
 		m_pbInput->Unlock();
 		return SA_ERROR_OK;
 	}
+#ifdef _XBOX
 	STDAUDIO_DEBUG("Input patch could not be locked for heartbeat");
 	return SA_ERROR_CANNOT_LOCK;
+#else
+	// PC retail diagnostic lives four lines below X360.
+	STDAUDIO_DEBUG("Input patch could not be locked for heartbeat");
+	return SA_ERROR_CANNOT_LOCK;
+#endif
 }
 
 

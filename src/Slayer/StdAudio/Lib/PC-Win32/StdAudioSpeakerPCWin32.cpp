@@ -5,7 +5,6 @@
 #include "../../StdAudioPatch.h"
 #include "../../StdAudioFilter.h"
 using namespace StdAudio;
-
 namespace StdAudio
 {
 // GLOBAL: SHH 0x11b7d5a0

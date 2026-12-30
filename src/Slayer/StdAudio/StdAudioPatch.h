@@ -55,16 +55,13 @@ public:
 	SA_ERROR QueryOutputBuffer(const unsigned int, T**, unsigned int&, bool);
 	SA_ERROR ReleaseOutputBuffer();
 	unsigned int GetHunger();
-	bool HasWriters();
-	bool HasReaders();
-	bool IsSendingOutput();
-	bool IsReceivingInput();
+	bool HasWriters(); bool HasReaders();
+	bool IsSendingOutput(); bool IsReceivingInput();
 	SA_ERROR Dump();
 	virtual ~StdAudioPatchBase()
 	{
 #ifndef _XBOX
-		if (unk5C)
-		{
+		if (unk5C) {
 			STDAUDIO_DEBUG("Patch destroyed while I/O operation is pending:");
 			DumpToDebug();
 		}
@@ -86,6 +83,11 @@ public:
 	virtual SA_ERROR Detach();
 	virtual void XML_Serialize(TXMLPropertyFormatter& f);
 };
+
+
+
+
+
 
 enum { SA_MAX_PATCH_READERS = 16 };
 
@@ -267,12 +269,17 @@ inline SA_ERROR StdAudioPatchBase<T>::AcquireOutputBuffer(const unsigned int req
 
 
 
+#ifdef _XBOX
+template <class T> inline SA_ERROR StdAudioPatchBase<T>::AcquireInputBuffer(unsigned int requestedSize, T** inputBuffer, unsigned int& actualSize) {
+	++m_nWriters;
+	if (m_nWriters > SA_MAX_PATCH_READERS) STDAUDIO_DEBUG("Maximum patch writers exceeded");
+#else
 template <class T>
 inline SA_ERROR StdAudioPatchBase<T>::AcquireInputBuffer(unsigned int requestedSize, T** inputBuffer, unsigned int& actualSize)
 {
-	++m_nWriters;
-	if (m_nWriters > SA_MAX_PATCH_READERS)
+	++m_nWriters; if (m_nWriters > SA_MAX_PATCH_READERS)
 		STDAUDIO_DEBUG("Maximum patch writers exceeded");
+#endif
 
 	if (!IsBufferEnabled())
 		EnableBuffer();
@@ -458,17 +465,17 @@ inline SA_ERROR StdAudioPatchBase<T>::AcquireInputBuffer(unsigned int requestedS
 
 
 
-
-
-
-
-
+#ifdef _XBOX
+template <class T> inline SA_ERROR StdAudioPatchBase<T>::ReleaseInputBuffer() {
+	m_nWriters--;
+	if (m_nWriters > SA_MAX_PATCH_READERS) STDAUDIO_DEBUG("Maximum patch writers exceeded");
+#else
 template <class T>
 inline SA_ERROR StdAudioPatchBase<T>::ReleaseInputBuffer()
 {
-	m_nWriters--;
-	if (m_nWriters > SA_MAX_PATCH_READERS)
+	m_nWriters--; if (m_nWriters > SA_MAX_PATCH_READERS)
 		STDAUDIO_DEBUG("Maximum patch writers exceeded");
+#endif
 	return SA_ERROR_OK;
 }
 
@@ -650,26 +657,26 @@ inline SA_ERROR StdAudioPatchBase<T>::ReleaseInputBuffer()
 
 
 
-
-
-
-
-template <class T>
-inline SA_ERROR StdAudioPatchBase<T>::ReleaseOutputBuffer() // FUNCTION: SHH 0x10c386e0 // FUNCTION: SHH360 0x82bbdad8
+template <class T> inline SA_ERROR StdAudioPatchBase<T>::ReleaseOutputBuffer() // FUNCTION: SHH 0x10c386e0 // FUNCTION: SHH360 0x82bbdad8
 {
 	m_nReaders--;
-	if (m_nReaders == UINT_MAX)
-	{
-		STDAUDIO_DEBUG("Spurious ReleaseOutputBuffer() -- ignored");
-		m_nReaders = 0;
-		return SA_ERROR_OK;
-	}
+	STD_XBOX_ONLY(if (m_nReaders == UINT_MAX) { STDAUDIO_DEBUG("Spurious ReleaseOutputBuffer() -- ignored"); m_nReaders = 0; return SA_ERROR_OK; })
+#ifdef _XBOX
+	if (m_nReaders > SA_MAX_PATCH_READERS) {
+#else
+	if (m_nReaders == UINT_MAX) {
+#endif
+		STD_PC_ONLY(STDAUDIO_DEBUG("Spurious ReleaseOutputBuffer() -- ignored"); m_nReaders = 0; return SA_ERROR_OK; })
+		STD_XBOX_ONLY(STDAUDIO_DEBUG("Maximum patch readers exceeded"); })
+#ifdef _XBOX
+	return SA_ERROR_OK;
+#else
 	if (m_nReaders > SA_MAX_PATCH_READERS)
 	{
-
 		STDAUDIO_DEBUG("Maximum patch readers exceeded");
 	}
 	return SA_ERROR_OK;
+#endif
 }
 
 
@@ -782,7 +789,11 @@ inline SA_ERROR StdAudioPatchBase<T>::Reset()
 	if (m_BufferLengthThisCycle)
 	{
 		for (unsigned int i = 0; i < m_BufferLengthThisCycle; ++i)
+#ifdef _XBOX
 			*m_Buffer[i] = T();
+#else
+			*m_Buffer.GetElement(i) = T();
+#endif
 	}
 	return StdAudioProcess::Reset();
 }

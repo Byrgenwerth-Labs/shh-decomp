@@ -113,9 +113,7 @@ SA_ERROR StdAudioProcess::EnqueueEvent(StdAudioEvent& theEvent) // FUNCTION: SHH
 {
 	if (!m_bIsProcess)
 	{
-#ifndef _XBOX
-		STDAUDIO_DEBUG("Attempting to enqueue event to item; releasing event");
-#endif
+		STD_PC_ONLY(STDAUDIO_DEBUG("Attempting to enqueue event to item; releasing event");)
 		m_pContext->ReleaseEvent(&theEvent);
 		return SA_ERROR_OK;
 	}
@@ -157,7 +155,10 @@ SA_ERROR StdAudioProcess::EnqueueEvent(StdAudioEvent& theEvent) // FUNCTION: SHH
 
 
 
-		STDAUDIO_DEBUG("StdAudio event group failure; request will be dropped");
+
+
+		STD_XBOX_ONLY(STDAUDIO_DEBUG("StdAudio event group failure; request will be dropped");)
+		STD_PC_ONLY(STDAUDIO_DEBUG("StdAudio event group failure; request will be dropped");)
 		return SA_ERROR_EVENT_IN_USE;
 	}
 
@@ -165,8 +166,8 @@ SA_ERROR StdAudioProcess::EnqueueEvent(StdAudioEvent& theEvent) // FUNCTION: SHH
 	pEventGroup->InsertLockless(theEvent.m_Id);
 	if (IsError(m_pContext->InsertToEventsPending(m_Id)))
 	{
-
-		STDAUDIO_DEBUG("Could not insert into events pending list");
+		STD_XBOX_ONLY(STDAUDIO_DEBUG("Could not insert into events pending list");)
+		STD_PC_ONLY(STDAUDIO_DEBUG("Could not insert into events pending list");)
 	}
 
 
@@ -175,7 +176,6 @@ SA_ERROR StdAudioProcess::EnqueueEvent(StdAudioEvent& theEvent) // FUNCTION: SHH
 	pEventGroup->Unlock();
 	return SA_ERROR_OK;
 }
-
 
 
 
@@ -205,7 +205,8 @@ SA_ERROR StdAudioProcess::DequeueEvent(StdAudioEvent** theEvent) // FUNCTION: SH
 
 
 
-		STDAUDIO_DEBUG(TString("Event group contention for item %d: processing will be delayed one heartbeat", m_Id).GetBufPtr());
+		STD_XBOX_ONLY(STDAUDIO_DEBUG(TString("Event group contention for item %d: processing will be delayed one heartbeat", m_Id).GetBufPtr());)
+		STD_PC_ONLY(STDAUDIO_DEBUG(TString("Event group contention for item %d: processing will be delayed one heartbeat", m_Id).GetBufPtr());)
 		DumpToDebug();
 		*theEvent = 0;
 		return SA_WARNING_EVENT_GROUP_BUSY;
@@ -232,7 +233,6 @@ SA_ERROR StdAudioProcess::DequeueEvent(StdAudioEvent** theEvent) // FUNCTION: SH
 	pEventGroup->Unlock();
 	return SA_ERROR_OK;
 }
-
 
 
 
@@ -283,34 +283,39 @@ SA_ERROR StdAudioProcess::ProcessEvents() // FUNCTION: SHH 0x10c543c0 // FUNCTIO
 #ifndef _XBOX
 		if (!StdAudioMemory::IsValid(pCurrentEvent))
 		{
-
+			// PC invalid-event diagnostic sits at line 289.
+			// X360 omits the StdAudioMemory::IsValid check.
+			// Keep both retail __LINE__ values aligned.
 			STDAUDIO_DEBUG("Invalid event pointer, discarding; memory may be corrupted");
 			return SA_ERROR_OUT_OF_EVENTS;
 		}
 #endif
 		if (!m_bIsAttached && pCurrentEvent->m_EventType != SA_EVENT_STOP)
 		{
-			SA_ERROR result = Attach();
-			if (IsError(result))
-			{
-				STDAUDIO_DEBUG(*TString("Couldn't attach for process %d; event discarded", m_Id));
-				m_pContext->ReleaseEvent(pCurrentEvent);
-				return result;
-			}
-		}
-
-
-		// Retail retains an empty switch on m_EventType from diagnostics.
-		switch (pCurrentEvent->m_EventType) {}
-		result &= ProcessEvent(pCurrentEvent);
-		m_pContext->ReleaseEvent(pCurrentEvent);
-		++nEventsProcessed;
-		DequeueEvent(&pCurrentEvent);
+			SA_ERROR result = Attach(); if (IsError(result)) {
+				STD_XBOX_ONLY(STDAUDIO_DEBUG(*TString("Couldn't attach for process %d; event discarded", m_Id));)
+				STD_XBOX_ONLY(m_pContext->ReleaseEvent(pCurrentEvent);)
+				STD_XBOX_ONLY(return result; })
+		STD_XBOX_ONLY(})
+		STD_XBOX_ONLY(switch (pCurrentEvent->m_EventType) {})
+		STD_XBOX_ONLY(result &= ProcessEvent(pCurrentEvent);)
+		STD_XBOX_ONLY(m_pContext->ReleaseEvent(pCurrentEvent);)
+		STD_XBOX_ONLY(++nEventsProcessed; DequeueEvent(&pCurrentEvent);)
+				STD_PC_ONLY(STDAUDIO_DEBUG(*TString("Couldn't attach for process %d; event discarded", m_Id));)
+				STD_PC_ONLY(m_pContext->ReleaseEvent(pCurrentEvent);)
+				STD_PC_ONLY(return result; })
+		STD_PC_ONLY(})
+		STD_PC_ONLY(switch (pCurrentEvent->m_EventType) {})
+		STD_PC_ONLY(result &= ProcessEvent(pCurrentEvent);)
+		STD_PC_ONLY(m_pContext->ReleaseEvent(pCurrentEvent);)
+		STD_PC_ONLY(++nEventsProcessed; DequeueEvent(&pCurrentEvent);)
 	}
-
 	m_bEventsEnqueuedLastTick.Set(false);
 	return static_cast<SA_ERROR>(result);
 }
+
+
+
 
 
 
@@ -357,36 +362,32 @@ SA_ERROR StdAudioProcess::Reset() // FUNCTION: SHH 0x10c54670 // FUNCTION: SHH36
 
 
 
+
+
+
 unsigned int StdAudioProcess::CountPlugs(int idPlugs) // FUNCTION: SHH 0x10c54680 // FUNCTION: SHH360 0x82bd2140
 {
 	StdAudioGroup* pGroup = LockTurn<StdAudioGroup>(idPlugs);
 	if (IsError(pGroup))
 		return 0;
-
-	if (pGroup->m_Type != SA_ITEM_GROUP)
-	{
-
-
-
-
-
-
-
+#ifdef _XBOX
+	if (pGroup->m_Type != SA_ITEM_GROUP) {
 		STDAUDIO_DEBUG("Tried to count the number of plugs in a thing that's not a group!");
-		return 0;
-	}
-
-
+		return 0; }
 	unsigned int nLength = pGroup->LengthLockless();
 	pGroup->Unlock();
 	return nLength;
+#else
+	if (pGroup->m_Type != SA_ITEM_GROUP)
+	{
+		STDAUDIO_DEBUG("Tried to count the number of plugs in a thing that's not a group!");
+		return 0;
+	}
+	unsigned int nLength = pGroup->LengthLockless();
+	pGroup->Unlock();
+	return nLength;
+#endif
 }
-
-
-
-
-
-
 
 
 
@@ -658,34 +659,33 @@ SA_ERROR StdAudioProcess::AttachTo(int idDownstreamProcess) // FUNCTION: SHH 0x1
 		}
 	}
 
+	// Failure path unlocks both groups before reporting the attach failure.
+
+
+
+
+
+
+
+
+
+
+
+
+#ifdef _XBOX
 	pOutputPlug->Unlock();
 	pOutputPlugs->Unlock();
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 	STDAUDIO_DEBUG(*TString("Attach %d to %d failed", m_Id, idDownstreamProcess));
 	return SA_ERROR_CANNOT_ATTACH;
+#else
+	pOutputPlug->Unlock();
+	pOutputPlugs->Unlock();
+	// PC retail diagnostic sits seven lines below X360.
+	// Keep both retail __LINE__ values aligned.
+	STDAUDIO_DEBUG(*TString("Attach %d to %d failed", m_Id, idDownstreamProcess));
+	return SA_ERROR_CANNOT_ATTACH;
+#endif
 }
-
-
-
-
-
-
-
-
 
 
 
@@ -968,34 +968,34 @@ SA_ERROR StdAudioProcess::InsertToPossessions(int idToInsert) // FUNCTION: SHH 0
 		return SA_ERROR_CANNOT_LOCK;
 	if (pgPossessions->m_Type != SA_ITEM_POSSESSIONS)
 	{
-		STDAUDIO_DEBUG("Possession group incorrect");
-		pgPossessions->Unlock();
-		return SA_ERROR_NOT_AN_ITEM;
-	}
-	if (pgPossessions->ContainsLockless(idToInsert))
-	{
-
-
-		STDAUDIO_DEBUG("Item already exists in possessions, skipping insert");
-		pgPossessions->Unlock();
-		return SA_ERROR_OK;
-	}
-	eResult = pgPossessions->InsertLockless(idToInsert);
-	if (IsError(eResult))
-	{
-
-		STDAUDIO_DEBUG("Cannot insert item into possessions");
-		pgPossessions->Unlock();
-		return eResult;
-	}
-	pgPossessions->Unlock();
-	return SA_ERROR_OK;
+		STD_XBOX_ONLY(STDAUDIO_DEBUG("Possession group incorrect");)
+		STD_XBOX_ONLY(pgPossessions->Unlock();)
+		STD_XBOX_ONLY(return SA_ERROR_NOT_AN_ITEM;)
+	STD_XBOX_ONLY(})
+	STD_XBOX_ONLY(if (pgPossessions->ContainsLockless(idToInsert)))
+	STD_XBOX_ONLY({)
+		// Keep X360 (971/979/987) and PC (978/986/994) diagnostics aligned.
+		STD_PC_ONLY(STDAUDIO_DEBUG("Possession group incorrect"); pgPossessions->Unlock(); return SA_ERROR_NOT_AN_ITEM; })
+		STD_XBOX_ONLY(STDAUDIO_DEBUG("Item already exists in possessions, skipping insert");)
+		STD_XBOX_ONLY(pgPossessions->Unlock();)
+		STD_XBOX_ONLY(return SA_ERROR_OK;)
+	STD_XBOX_ONLY(})
+	STD_XBOX_ONLY(eResult = pgPossessions->InsertLockless(idToInsert);)
+	STD_XBOX_ONLY(if (IsError(eResult)) {)
+	STD_PC_ONLY(if (pgPossessions->ContainsLockless(idToInsert)) {)
+		STD_PC_ONLY(STDAUDIO_DEBUG("Item already exists in possessions, skipping insert"); pgPossessions->Unlock(); return SA_ERROR_OK; })
+		STD_XBOX_ONLY(STDAUDIO_DEBUG("Cannot insert item into possessions");)
+		STD_XBOX_ONLY(pgPossessions->Unlock();)
+		STD_XBOX_ONLY(return eResult; })
+	STD_XBOX_ONLY(pgPossessions->Unlock(); return SA_ERROR_OK;)
+	STD_PC_ONLY(eResult = pgPossessions->InsertLockless(idToInsert);)
+	STD_PC_ONLY(if (IsError(eResult)))
+	STD_PC_ONLY({)
+		STD_PC_ONLY(STDAUDIO_DEBUG("Cannot insert item into possessions");)
+		STD_PC_ONLY(pgPossessions->Unlock();)
+		STD_PC_ONLY(return eResult; })
+	STD_PC_ONLY(pgPossessions->Unlock(); return SA_ERROR_OK;)
 }
-
-
-
-
-
 
 
 
@@ -1019,40 +1019,46 @@ SA_ERROR StdAudioProcess::RemoveFromPossessions(int idToRemove) // FUNCTION: SHH
 		return SA_ERROR_CANNOT_LOCK;
 	if (pgPossessions->m_Type != SA_ITEM_POSSESSIONS)
 	{
-		STDAUDIO_DEBUG("Possession group incorrect");
-		pgPossessions->Unlock();
-		return SA_ERROR_NOT_AN_ITEM;
-	}
-	eResult = pgPossessions->RemoveLockless(idToRemove);
-	if (IsError(eResult))
-	{
-
-		STDAUDIO_DEBUG("Cannot remove item from possessions");
-		pgPossessions->Unlock();
-		return eResult;
-	}
-	pgPossessions->Unlock();
-	return SA_ERROR_OK;
+		STD_XBOX_ONLY(STDAUDIO_DEBUG("Possession group incorrect");)
+		STD_XBOX_ONLY(pgPossessions->Unlock();)
+		STD_XBOX_ONLY(return SA_ERROR_NOT_AN_ITEM;)
+	STD_XBOX_ONLY(})
+	STD_XBOX_ONLY(eResult = pgPossessions->RemoveLockless(idToRemove);)
+	STD_XBOX_ONLY(if (IsError(eResult)))
+	STD_XBOX_ONLY({)
+		STD_PC_ONLY(STDAUDIO_DEBUG("Possession group incorrect"); pgPossessions->Unlock(); return SA_ERROR_NOT_AN_ITEM; })
+		STD_XBOX_ONLY(STDAUDIO_DEBUG("Cannot remove item from possessions");)
+		STD_XBOX_ONLY(pgPossessions->Unlock();)
+		STD_XBOX_ONLY(return eResult; })
+	STD_XBOX_ONLY(pgPossessions->Unlock(); return SA_ERROR_OK;)
+	STD_PC_ONLY(eResult = pgPossessions->RemoveLockless(idToRemove);)
+	STD_PC_ONLY(if (IsError(eResult)))
+	STD_PC_ONLY({)
+		STD_PC_ONLY(STDAUDIO_DEBUG("Cannot remove item from possessions");)
+		STD_PC_ONLY(pgPossessions->Unlock();)
+		STD_PC_ONLY(return eResult; })
+	STD_PC_ONLY(pgPossessions->Unlock(); return SA_ERROR_OK;)
 }
 
+bool StdAudioProcess::DoesProduceSound() { return false; } // FUNCTION: SHH 0x10c55850 // FUNCTION: SHH360 0x82bd1a10
 
 
 
 
-bool StdAudioProcess::DoesProduceSound() // FUNCTION: SHH 0x10c55850 // FUNCTION: SHH360 0x82bd1a10
-{
-	return false;
-}
-float StdAudioProcess::GetPlugControlVariable(StdAudioString plugName) const // FUNCTION: SHH 0x10c55860 // FUNCTION: SHH360 0x82bd2c88
-{
-	STDAUDIO_DEBUG(*TString("Unable to find control variable for plug '%s'", *plugName));
-	return 0.0f;
-}
+STD_XBOX_ONLY(float StdAudioProcess::GetPlugControlVariable(StdAudioString plugName) const { STDAUDIO_DEBUG(*TString("Unable to find control variable for plug '%s'", *plugName)); return 0.0f; }) // FUNCTION: SHH360 0x82bd2c88
 
-void StdAudioProcess::SetPlugControlVariable(StdAudioString plugName, float value) // FUNCTION: SHH 0x10c55930 // FUNCTION: SHH360 0x82bd2d10
-{
-	STDAUDIO_DEBUG(*TString("Unable to find control variable for plug '%s'", *plugName));
-}
+
+
+
+
+STD_XBOX_ONLY(void StdAudioProcess::SetPlugControlVariable(StdAudioString plugName, float value) { STDAUDIO_DEBUG(*TString("Unable to find control variable for plug '%s'", *plugName)); }) // FUNCTION: SHH360 0x82bd2d10
+STD_PC_ONLY(float StdAudioProcess::GetPlugControlVariable(StdAudioString plugName) const { STDAUDIO_DEBUG(*TString("Unable to find control variable for plug '%s'", *plugName)); return 0.0f; }) // FUNCTION: SHH 0x10c55860
+
+
+
+
+
+STD_PC_ONLY(void StdAudioProcess::SetPlugControlVariable(StdAudioString plugName, float value) { STDAUDIO_DEBUG(*TString("Unable to find control variable for plug '%s'", *plugName)); }) // FUNCTION: SHH 0x10c55930
 
 
 

@@ -41,8 +41,10 @@ TSoundAPI::TSoundAPI() // FUNCTION: SHH 0x10c7f3c0 // __DATE__ and __TIME__ comp
 	m_fSavedAmbientTrimmer = -1.0f;
 
 
-	STDAUDIO_DEBUG(*TString("[StdAudio] Release mode, built on %s %s", __DATE__, __TIME__));
-	StdAudioMemory::Initialize();
+	STD_XBOX_ONLY(STDAUDIO_DEBUG(*TString("[StdAudio] Release mode, built on %s %s", __DATE__, __TIME__));)
+	STD_XBOX_ONLY(StdAudioMemory::Initialize();)
+	STD_PC_ONLY(STDAUDIO_DEBUG(*TString("[StdAudio] Release mode, built on %s %s", __DATE__, __TIME__));)
+	STD_PC_ONLY(StdAudioMemory::Initialize();)
 
 	memory::TScopeMemTracker track("ConfigCue Name Hash", MEMORYGROUP_AUDIO);
 	m_ConfigCueNameHash.SetDivisor(1024);
@@ -63,8 +65,6 @@ TSoundAPI::TSoundAPI() // FUNCTION: SHH 0x10c7f3c0 // __DATE__ and __TIME__ comp
 
 
 }
-
-
 
 
 TSoundAPI::~TSoundAPI() // FUNCTION: SHH 0x10c7f670 // FUNCTION: SHH360 0x82bf32e0
@@ -223,9 +223,13 @@ bool TSoundAPI::SetPreCaching(bool bIsPreCaching) // FUNCTION: SHH 0x10c7faa0 //
 	// The original leaves eResult unset when there is no context.
 	return !IsError(eResult);
 }
+
 bool TSoundAPI::InitializeEngine() // FUNCTION: SHH 0x10c7fae0 // FUNCTION: SHH360 0x82bf0318
-{
+{ STD_XBOX_ONLY(STDAUDIO_DEBUG("InitializeEngine");)
+	// PC retail logs InitializeEngine at line 231 (X360 at line 228).
+#ifndef _XBOX
 	STDAUDIO_DEBUG("InitializeEngine");
+#endif
 	if (!m_pContext)
 	{
 		m_pContext = new StdAudioContext;
@@ -247,11 +251,7 @@ bool TSoundAPI::InitializeEngine() // FUNCTION: SHH 0x10c7fae0 // FUNCTION: SHH3
 	}
 	ResetGlobalConfiguration();
 	return m_pContext != NULL;
-
 }
-
-
-
 
 
 bool TSoundAPI::PlayLoadingMusic() // FUNCTION: SHH 0x10c7fcc0 // FUNCTION: SHH360 0x82bf04d0
@@ -276,10 +276,10 @@ bool TSoundAPI::PlayLoadingMusic() // FUNCTION: SHH 0x10c7fcc0 // FUNCTION: SHH3
 
 
 
-
-
-		STDAUDIO_DEBUG("Cannot attach loading theme");
-		return false;
+		STD_PC_ONLY(STDAUDIO_DEBUG("Cannot attach loading theme");)
+		STD_PC_ONLY(return false;)
+		STD_XBOX_ONLY(STDAUDIO_DEBUG("Cannot attach loading theme");)
+		STD_XBOX_ONLY(return false;)
 	}
 	pPlayer->Detach();
 
@@ -295,18 +295,18 @@ bool TSoundAPI::PlayLoadingMusic() // FUNCTION: SHH 0x10c7fcc0 // FUNCTION: SHH3
 
 
 
-
-
-		STDAUDIO_DEBUG("Cannot find volume input plug on gain");
-		return false;
+		STD_PC_ONLY(STDAUDIO_DEBUG("Cannot find volume input plug on gain");)
+		STD_PC_ONLY(return false;)
+		STD_XBOX_ONLY(STDAUDIO_DEBUG("Cannot find volume input plug on gain");)
+		STD_XBOX_ONLY(return false;)
 	}
-
 	StdAudioPlug* ppInputGainVolume = s_pLoadingContext->LockTurn<StdAudioPlug>(idGainVolume);
 	if (IsError(ppInputGainVolume))
 	{
-
-		STDAUDIO_DEBUG("Cannot lock volume plug");
-		return false;
+		STD_PC_ONLY(STDAUDIO_DEBUG("Cannot lock volume plug");)
+		STD_PC_ONLY(return false;)
+		STD_XBOX_ONLY(STDAUDIO_DEBUG("Cannot lock volume plug");)
+		STD_XBOX_ONLY(return false;)
 	}
 	ppInputGainVolume->Unlock();
 
@@ -429,15 +429,14 @@ void TSoundAPI::UnloadConfigurations() // FUNCTION: SHH 0x10c80660 // FUNCTION: 
 }
 
 
-
 void TSoundAPI::AddConfiguration(StdAudio::StdAudioConfiguration* pConfig) // FUNCTION: SHH 0x10c806e0 // MATCH-PENDING: R17, six code-free statements (lines 440-441) at X360 _d lines 443-449 (no code there; owner ruling 2026-12-11) // FUNCTION: SHH360 0x82bf3960
 {
 	if (Mem_DataIsInGlobalHeap(pConfig))
 	{
-		if (m_pGlobalConfiguration)
-			STDAUDIO_DEBUG("Already registered another audio configuration as global!");
-		else
-			m_pGlobalConfiguration = pConfig;
+		STD_PC_ONLY(if (m_pGlobalConfiguration) STDAUDIO_DEBUG("Already registered another audio configuration as global!");)
+		STD_PC_ONLY(else m_pGlobalConfiguration = pConfig;)
+		STD_XBOX_ONLY(if (m_pGlobalConfiguration) STDAUDIO_DEBUG("Already registered another audio configuration as global!");)
+		STD_XBOX_ONLY(else m_pGlobalConfiguration = pConfig;)
 	}
 #ifndef _XBOX
 	if (0) {} if (0) {} if (0) {}
@@ -612,7 +611,14 @@ unsigned int TSoundAPI::CueCompletionCallback(StdAudio::StdAudioCue* pCompletedC
 	return 0;
 
 }
-void TSoundAPI::DeleteCue(unsigned int handle) // FUNCTION: SHH 0x10c80df0 // FUNCTION: SHH360 0x82bf08a8
+
+
+#ifdef _XBOX
+void TSoundAPI::DeleteCue(unsigned int handle) { ASSERT(m_pContext != NULL); // FUNCTION: SHH360 0x82bf08a8
+	if (m_pContext) { StdAudioCue* pCue = m_pContext->LockTurn<StdAudioCue>(handle);
+		if (!IsError(pCue)) { pCue->Detach(); pCue->DeleteDependents(); delete pCue; } } }
+#else
+void TSoundAPI::DeleteCue(unsigned int handle) // FUNCTION: SHH 0x10c80df0
 {
 	ASSERT(m_pContext != NULL);
 
@@ -627,6 +633,7 @@ void TSoundAPI::DeleteCue(unsigned int handle) // FUNCTION: SHH 0x10c80df0 // FU
 		}
 	}
 }
+#endif
 
 
 
@@ -737,16 +744,16 @@ void TSoundAPI::UpdateGlobalProperty(const TString& szName, const TString& szPro
 
 void* TSoundAPI::Resource_LoadConfiguration(TArchive& archive, int archiveLength, const TFileName& filename, void* pvExtendedData) // FUNCTION: SHH 0x10c81530 // FUNCTION: SHH360 0x82bf4248
 {
+	STD_XBOX_ONLY(const char* pFilename = filename.GetFile(REMOVE_EXT); TString errorString; StdAudioConfigFile* pFile;)
+	STD_XBOX_ONLY(memory::TScopeMemTracker track("StdAudioConfiguration", MEMORYGROUP_AUDIO);)
+	STD_XBOX_ONLY(pFile = static_cast<StdAudioConfigFile*>(__Mem_Allocate(archiveLength, 16, __FILE__, __LINE__));)
+#ifndef _XBOX
 	const char* pFilename = filename.GetFile(REMOVE_EXT);
 	TString errorString;
 	StdAudioConfigFile* pFile;
 	memory::TScopeMemTracker track("StdAudioConfiguration", MEMORYGROUP_AUDIO);
-
-
-
-
-
 	pFile = static_cast<StdAudioConfigFile*>(__Mem_Allocate(archiveLength, 16, __FILE__, __LINE__));
+#endif
 	if (pFile)
 	{
 		archive.Serialize(pFile, archiveLength);
@@ -884,15 +891,14 @@ void TSoundAPI::StopAllSounds() // FUNCTION: SHH 0x10c81ca0 // FUNCTION: SHH360 
 
 }
 
-
-
-bool TSoundAPI::ShutdownEngine() // FUNCTION: SHH 0x10c81cb0 // FUNCTION: SHH360 0x82bf0ae8
+#ifdef _XBOX
+bool TSoundAPI::ShutdownEngine() { // FUNCTION: SHH360 0x82bf0ae8
+	STDAUDIO_DEBUG(*TString("Shutting down audio engine"));
+	if (m_pContext) { delete m_pContext; m_pContext = NULL; StdAudioMemory::ResetHeap(); }
+	return true; }
+#else
+bool TSoundAPI::ShutdownEngine() // FUNCTION: SHH 0x10c81cb0
 {
-
-
-
-
-
 	STDAUDIO_DEBUG(*TString("Shutting down audio engine"));
 	if (m_pContext) {
 		delete m_pContext;
@@ -901,6 +907,7 @@ bool TSoundAPI::ShutdownEngine() // FUNCTION: SHH 0x10c81cb0 // FUNCTION: SHH360
 	}
 	return true;
 }
+#endif
 void TSoundAPI::SetListenerMatrix(const TMatrix4& camera) // FUNCTION: SHH 0x10c81da0 // FUNCTION: SHH360 0x82bef358
 {
 	if (mpListener && m_pSpeaker)
@@ -1327,7 +1334,6 @@ bool TSoundAPI::PauseSound(const unsigned int handle, const bool bPause) // FUNC
 }
 
 
-
 bool TSoundAPI::SetSoundEmitterPosition(const unsigned int handle, const TMatrix4& position) // FUNCTION: SHH 0x10c82b50 // FUNCTION: SHH360 0x82bf0c80
 {
 	if (!m_pContext)
@@ -1341,19 +1347,20 @@ bool TSoundAPI::SetSoundEmitterPosition(const unsigned int handle, const TMatrix
 #endif
 	if (IsError(pCue))
 		return false;
+#ifdef _XBOX
+	if (pCue->m_Type != SA_ITEM_CUE) { pCue->Unlock(); STDAUDIO_DEBUG(*TString("SetSoundEmitterPosition() item %d not a cue", handle)); return false; }
+	pCue->SetPosition(position.GetTranslation()); pCue->Unlock(); return false;
+#else
 	if (pCue->m_Type != SA_ITEM_CUE)
 	{
 		pCue->Unlock();
-
-
-
-
 		STDAUDIO_DEBUG(*TString("SetSoundEmitterPosition() item %d not a cue", handle));
 		return false;
 	}
 	pCue->SetPosition(position.GetTranslation());
 	pCue->Unlock();
 	return false; // The compatibility API returns false even after repositioning the cue.
+#endif
 }
 bool TSoundAPI::SetSoundEmitterParams(const unsigned int handle, const TSoundEmitterParams& params) // FUNCTION: SHH 0x10c82cb0 // FUNCTION: SHH360 0x82bef490
 {
@@ -1367,8 +1374,6 @@ bool TSoundAPI::SetSoundEmitterVelocity(const unsigned int handle, TVector& velo
 }
 
 
-void* TSoundAPI::Resource_LoadOggVorbis(TArchive& archive, int archiveLength, const TFileName& filename, void* pExtendedData) // FUNCTION: SHH 0x10c82cd0 // FUNCTION: SHH360 0x82bef4a0
-{
 
 
 
@@ -1380,13 +1385,14 @@ void* TSoundAPI::Resource_LoadOggVorbis(TArchive& archive, int archiveLength, co
 
 
 
-
-
-
-
-
-
-	Mem_PushCategory("Ogg Vorbis in-memory", MEMORYGROUP_AUDIO);
+#ifdef _XBOX
+void* TSoundAPI::Resource_LoadOggVorbis(TArchive& archive, int archiveLength, const TFileName& filename, void* pExtendedData) { Mem_PushCategory("Ogg Vorbis in-memory", MEMORYGROUP_AUDIO); // FUNCTION: SHH360 0x82bef4a0
+	int* pData = static_cast<int*>(__Mem_Allocate(archiveLength + sizeof(*pData), 16, __FILE__, __LINE__)); Mem_PopCategory("Ogg Vorbis in-memory");
+	if (pData) { *pData = archiveLength; archive.Serialize(pData + 1, archiveLength); return pData; }
+	Warning(WARNING_Audio, TString("Unable to create Ogg Vorbis in memory sample (%s)!", filename.GetFile(REMOVE_EXT))); return NULL; }
+#else
+void* TSoundAPI::Resource_LoadOggVorbis(TArchive& archive, int archiveLength, const TFileName& filename, void* pExtendedData) // FUNCTION: SHH 0x10c82cd0
+{ Mem_PushCategory("Ogg Vorbis in-memory", MEMORYGROUP_AUDIO);
 	int* pData = static_cast<int*>(__Mem_Allocate(archiveLength + sizeof(*pData), 16, __FILE__, __LINE__));
 	Mem_PopCategory("Ogg Vorbis in-memory");
 	if (pData)
@@ -1399,6 +1405,7 @@ void* TSoundAPI::Resource_LoadOggVorbis(TArchive& archive, int archiveLength, co
 	Warning(WARNING_Audio, TString("Unable to create Ogg Vorbis in memory sample (%s)!", filename.GetFile(REMOVE_EXT)));
 	return NULL;
 }
+#endif
 void TSoundAPI::Resource_UnloadOggVorbis(void* pvData) // FUNCTION: SHH 0x10c82e10 // FUNCTION: SHH360 0x82bef5b8
 {
 	if (pvData)

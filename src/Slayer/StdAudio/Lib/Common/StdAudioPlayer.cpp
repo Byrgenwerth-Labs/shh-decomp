@@ -171,12 +171,15 @@ SA_ERROR StdAudioPlayer::DetermineFormatTypeFromFileName(StdAudioString fileName
 	// NOTE: The PC build forces Ogg decoding before the extension checks.
 	m_FormatType = SA_PATCH_OGG;
 	return SA_ERROR_OK;
+
 	if (fileName.IsEmpty())
 		return SA_ERROR_NULL_POINTER;
+
 	char cNameBuffer[512];
 	char* pNameBuffer = cNameBuffer;
 	const char* pFileName = *fileName;
 	while (*pFileName && *pFileName++ != '.') {}
+
 	if (!*pFileName)
 	{
 		STDAUDIO_DEBUG("Could not find extension in file name");
@@ -262,9 +265,6 @@ SA_ERROR StdAudioPlayer::CreateDecoder() // FUNCTION: SHH 0x10c4e5c0 // FUNCTION
 	ppbInput->Unlock();
 	return SA_ERROR_OK;
 }
-
-
-
 
 
 
@@ -500,6 +500,7 @@ SA_ERROR StdAudioPlayer::ProcessEvent(StdAudioEvent* pCurrentEvent) // FUNCTION:
 
 
 
+
 SA_ERROR StdAudioPlayer::Detach() // FUNCTION: SHH 0x10c4eea0 // FUNCTION: SHH360 0x82bcda90
 {
 	if (m_bIsAttached && m_pSource)
@@ -515,8 +516,8 @@ SA_ERROR StdAudioPlayer::Detach() // FUNCTION: SHH 0x10c4eea0 // FUNCTION: SHH36
 			case SA_ITEM_NONE:
 				break;
 			default:
-
-				STDAUDIO_DEBUG("Unrecognized source type");
+				STD_XBOX_ONLY(STDAUDIO_DEBUG("Unrecognized source type");)
+				STD_PC_ONLY(STDAUDIO_DEBUG("Unrecognized source type");)
 				break;
 		}
 	}
@@ -534,7 +535,6 @@ SA_ERROR StdAudioPlayer::Detach() // FUNCTION: SHH 0x10c4eea0 // FUNCTION: SHH36
 	return eResult;
 #endif
 }
-
 
 
 SA_ERROR StdAudioPlayer::SetLoopCount(int nLoopCount) // FUNCTION: SHH 0x10c4efc0 // FUNCTION: SHH360 0x82bcdb50
@@ -723,10 +723,83 @@ void StdAudioPlayer::DeleteDependents() // FUNCTION: SHH360 0x82bcde00
 	Detach();
 	StdAudioGroup::DeleteDependents();
 }
+
+
+
+void StdAudioPlayer::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH360 0x82bcea60
+{
+	StdAudioGroup::XML_Serialize(f);
+	f.XML_Attr("LoopCount", m_nLoopCount);
+	f.XML_Attr("IsStreaming", m_bIsStreaming);
+	f.XML_Attr("Source", reinterpret_cast<unsigned int&>(m_Source));
+	f.XML_Attr("Patch", reinterpret_cast<unsigned int&>(m_Patch));
+	f.XML_Attr("Decoder", reinterpret_cast<unsigned int&>(m_Decoder));
+	if (f.XML_IsReading())
+	{
+		STDAUDIO_DEBUG("Setting name to temp id!");
+		TString name(*m_FileName); f.XML_Attr("FileName", name); m_FileName = name.GetBufPtr();
+	}
+	else
+	{
+		TString fileName;
+		if (!m_FileName.IsEmpty()) { TFileName tfnFile(*m_FileName, LOWERCASE); fileName = tfnFile.GetFile(REMOVE_EXT); }
+		f.XML_Attr("FileName", fileName);
+	}
+	f.XML_EnumAttr("MinorFormatType", reinterpret_cast<unsigned int&>(m_FormatType), g_MinorPatchFormatTypeMap);
+}
 #else
-#include "../PC-Win32/StdAudioPlayerDependents.inl"
-#endif
-void StdAudioPlayer::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10c4f920 // FUNCTION: SHH360 0x82bcea60
+SA_ERROR StdAudioPlayer::DeleteDependents() // FUNCTION: SHH 0x10c4f6c0
+{
+	StdAudioStream* pStream = static_cast<StdAudioStream*>(m_pSource);
+	if (m_pSource && m_pSource->m_Type == SA_ITEM_STREAM)
+	{
+		pStream->m_bIsDetaching.Set(true);
+		{
+			StdAudioLockAuto autoLock(pStream->m_Lock);
+			if (pStream->m_bIsOpening.Get() || pStream->m_bIsReadPending.Get())
+			{
+				StdAudioDecoder* pDecoder; { StdAudioLockAuto readLock(pStream->m_lReadIssue);
+					unk7C.Set(true); // The I/O thread completes the deferred destruction.
+					STDAUDIO_DEBUG("Scheduling destroy from I/O thread:");
+					DumpToDebug();
+					pDecoder = m_pDecoder;
+					if (pDecoder)
+					{
+						SA_ERROR eResult = pDecoder->LockTurn();
+						if (IsError(eResult))
+						{
+
+
+
+
+							STDAUDIO_DEBUG("Decoder not lockable during scheduled destroy");
+							return SA_INFORMATION_ALREADY_INITIALIZED;
+						}
+						pDecoder->Stop();
+						pDecoder->Detach();
+						pDecoder->Unlock();
+					}
+				}
+				pStream->Stop();
+				pStream->Detach();
+				return SA_INFORMATION_ALREADY_INITIALIZED;
+			}
+		}
+		Detach();
+		return DestroyDependents();
+	}
+	Detach();
+	return DestroyDependents();
+}
+
+SA_ERROR StdAudioPlayer::DestroyDependents() // FUNCTION: SHH 0x10c4f6a0
+{
+	return StdAudioGroup::DeleteDependents();
+}
+
+
+
+void StdAudioPlayer::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10c4f920
 {
 	StdAudioGroup::XML_Serialize(f);
 	f.XML_Attr("LoopCount", m_nLoopCount);
@@ -753,6 +826,7 @@ void StdAudioPlayer::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x
 	}
 	f.XML_EnumAttr("MinorFormatType", reinterpret_cast<unsigned int&>(m_FormatType), g_MinorPatchFormatTypeMap);
 }
+#endif
 
 
 

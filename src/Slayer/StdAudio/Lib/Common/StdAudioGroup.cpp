@@ -552,6 +552,11 @@ SA_ERROR StdAudioGroup::Detach() // FUNCTION: SHH 0x10c3f7d0 // FUNCTION: SHH360
 
 
 
+
+
+
+
+
 #ifdef _XBOX
 void StdAudioGroup::DeleteDependents() // FUNCTION: SHH360 0x82bc3510
 #else
@@ -566,16 +571,11 @@ SA_ERROR StdAudioGroup::DeleteDependents() // FUNCTION: SHH 0x10c3f8b0
 		StdAudioItem* pItem = LockTurn<StdAudioProcess>(id);
 		if (!IsError(pItem))
 		{
-			if (id != pItem->m_Id)
-
-
-
-
-
-				STDAUDIO_DEBUG("Incorrect id lookup -- hash table corrupted?!");
 #ifdef _XBOX
+			if (id != pItem->m_Id) STDAUDIO_DEBUG("Incorrect id lookup -- hash table corrupted?!");
 			pItem->DeleteDependents();
 #else
+			if (id != pItem->m_Id) STDAUDIO_DEBUG("Incorrect id lookup -- hash table corrupted?!");
 			SA_ERROR result = pItem->DeleteDependents();
 			if (result == SA_INFORMATION_ALREADY_INITIALIZED)
 			{

@@ -85,15 +85,20 @@ struct StdAudioContext : public StdAudioTimeline
 					STDAUDIO_DEBUG("Could not unlock hash lock");
 					return reinterpret_cast<T*>(lockStatus);
 				}
-
 				return reinterpret_cast<T*>(status);
 			}
 			lockStatus = m_HashLock.Unlock();
 			if (IsError(lockStatus))
 			{
+#ifdef _XBOX
 				STDAUDIO_DEBUG("Could not unlock hash lock");
 				return reinterpret_cast<T*>(lockStatus);
 			}
+#else
+				STDAUDIO_DEBUG("Could not unlock hash lock");
+				return reinterpret_cast<T*>(lockStatus);
+			}
+#endif
 			return static_cast<T*>(pItem);
 		}
 		return reinterpret_cast<T*>(SA_ERROR_NOT_FOUND);

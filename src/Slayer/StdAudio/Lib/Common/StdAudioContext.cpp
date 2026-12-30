@@ -116,13 +116,15 @@ StdAudioContext::StdAudioContext() // FUNCTION: SHH 0x10c29090 // FUNCTION: SHH3
 
 
 
-	for (int t = 0; t < NUM_STARTUP_PASSES; t++)
-		Heartbeat();
+#ifdef _XBOX
+	for (int t = 0; t < NUM_STARTUP_PASSES; t++) Heartbeat();
 	if (IsError(m_pHeart->Start()))
 		STDAUDIO_DEBUG("Error starting heartbeat; sounds will be unavaible");
-
-
-
+#else
+	for (int t = 0; t < NUM_STARTUP_PASSES; t++) Heartbeat();
+	if (IsError(m_pHeart->Start()))
+		STDAUDIO_DEBUG("Error starting heartbeat; sounds will be unavaible");
+#endif
 	for (int t = 0; t < NUM_STARTUP_PASSES; t++)
 		StdAudioRest::Rest();
 
@@ -144,9 +146,7 @@ StdAudioContext::StdAudioContext() // FUNCTION: SHH 0x10c29090 // FUNCTION: SHH3
 
 	SetFermata(false);
 }
-
 #include "../../StdAudioCoder.h"
-
 
 StdAudioContext::~StdAudioContext() // FUNCTION: SHH 0x10c296c0 // FUNCTION: SHH360 0x82bb6678
 {
@@ -228,11 +228,19 @@ StdAudioContext::~StdAudioContext() // FUNCTION: SHH 0x10c296c0 // FUNCTION: SHH
 		}
 		else
 		{
-			if (!IsError(idCurrent))
-			{
+#ifdef _XBOX
+			if (!IsError(idCurrent)) {
 				RemoveLockless(idCurrent);
 				STDAUDIO_DEBUG(*TString("Could not lock item %d for destruction: item may be leaked if heap is not reset now", idCurrent));
 			}
+#else
+			if (!IsError(idCurrent))
+			{
+				RemoveLockless(idCurrent);
+				// PC destruction diagnostic sits seven lines below X360.
+				STDAUDIO_DEBUG(*TString("Could not lock item %d for destruction: item may be leaked if heap is not reset now", idCurrent));
+			}
+#endif
 		}
 	}
 
@@ -261,14 +269,6 @@ StdAudioContext::~StdAudioContext() // FUNCTION: SHH 0x10c296c0 // FUNCTION: SHH
 
 
 
-
-
-
-
-
-
-
-
 }
 
 
@@ -286,10 +286,18 @@ bool StdAudioContext::GetPreCaching() // FUNCTION: SHH 0x10c29ca0 // FUNCTION: S
 }
 SA_ERROR StdAudioContext::EnqueueEvent(StdAudioEvent& theEvent) // FUNCTION: SHH 0x10c29cc0 // FUNCTION: SHH360 0x82bb5790
 {
+#ifdef _XBOX
+	m_pContext->ReleaseEvent(&theEvent); STDAUDIO_DEBUG("Context cannot process events");
+	m_bEventsEnqueuedLastTick.Set(false);
+	return SA_ERROR_CANNOT_ATTACH;
+#else
 	m_pContext->ReleaseEvent(&theEvent);
+	// PC diagnostic sits seven lines below X360.
+	// Keep both retail __LINE__ values aligned.
 	STDAUDIO_DEBUG("Context cannot process events");
 	m_bEventsEnqueuedLastTick.Set(false);
 	return SA_ERROR_CANNOT_ATTACH;
+#endif
 }
 
 
@@ -306,40 +314,32 @@ SA_ERROR StdAudioContext::Insert(StdAudioItem* itemToInsert) // FUNCTION: SHH 0x
 
 
 
-
-
-
-
-
-
-
-
-			STDAUDIO_DEBUG("Could not insert item into context");
-			m_HashLock.Unlock();
-			return status;
-		}
-		StdAudioRest::Rest();
-	}
-
-	if (IsError(status))
-
-		STDAUDIO_DEBUG("Could not lock hash table for insert");
-
-	Mem_PushCategory("Hash table", MEMORYGROUP_AUDIO);
-	m_ItemHash.Insert(itemToInsert->m_Id, itemToInsert);
-	StdAudioString name = itemToInsert->GetName();
-	if (name != EMPTY_NAME && name != "Input" && name != "Output" && name != "None")
-		m_NameHash.Insert(itemToInsert->GetName().GetHash(), itemToInsert->m_Id);
+			STD_XBOX_ONLY(STDAUDIO_DEBUG("Could not insert item into context");)
+			STD_XBOX_ONLY(m_HashLock.Unlock();)
+			STD_XBOX_ONLY(return status;)
+		STD_XBOX_ONLY(})
+		STD_XBOX_ONLY(StdAudioRest::Rest();)
+	STD_XBOX_ONLY(})
+	STD_XBOX_ONLY(if (IsError(status)))
+			STD_PC_ONLY(STDAUDIO_DEBUG("Could not insert item into context"); m_HashLock.Unlock(); return status; })
+		STD_PC_ONLY(StdAudioRest::Rest(); })
+		STD_XBOX_ONLY(STDAUDIO_DEBUG("Could not lock hash table for insert");)
+	STD_XBOX_ONLY(Mem_PushCategory("Hash table", MEMORYGROUP_AUDIO);)
+	STD_XBOX_ONLY(m_ItemHash.Insert(itemToInsert->m_Id, itemToInsert);)
+	STD_XBOX_ONLY(StdAudioString name = itemToInsert->GetName();)
+	STD_XBOX_ONLY(if (name != EMPTY_NAME && name != "Input" && name != "Output" && name != "None"))
+		STD_XBOX_ONLY(m_NameHash.Insert(itemToInsert->GetName().GetHash(), itemToInsert->m_Id);)
+	STD_PC_ONLY(if (IsError(status)))
+		STD_PC_ONLY(STDAUDIO_DEBUG("Could not lock hash table for insert");)
+	STD_PC_ONLY(Mem_PushCategory("Hash table", MEMORYGROUP_AUDIO);)
+	STD_PC_ONLY(m_ItemHash.Insert(itemToInsert->m_Id, itemToInsert);)
+	STD_PC_ONLY(StdAudioString name = itemToInsert->GetName();)
+	STD_PC_ONLY(if (name != EMPTY_NAME && name != "Input" && name != "Output" && name != "None"))
+		STD_PC_ONLY(m_NameHash.Insert(itemToInsert->GetName().GetHash(), itemToInsert->m_Id);)
 	Mem_PopCategory("Hash table");
 	m_HashLock.Unlock();
 	return SA_ERROR_OK;
 }
-
-
-
-
-
-
 
 
 
@@ -358,41 +358,39 @@ SA_ERROR StdAudioContext::Remove(StdAudioItem* itemToRemove) // FUNCTION: SHH 0x
 
 
 
-	if (IsError(status))
-		STDAUDIO_DEBUG("Could not lock hash table for remove");
-
-	while (IsError(status = StdAudioGroup::Remove(itemToRemove)))
-	{
-		if (status != SA_ERROR_CANNOT_LOCK)
-		{
-			STDAUDIO_DEBUG("Could not remove item from context");
-			m_HashLock.Unlock();
-			return status;
-		}
-		StdAudioRest::Rest();
-	}
-
-
+	STD_XBOX_ONLY(if (IsError(status)))
+		STD_XBOX_ONLY(STDAUDIO_DEBUG("Could not lock hash table for remove");)
+	STD_XBOX_ONLY(while (IsError(status = StdAudioGroup::Remove(itemToRemove))))
+	STD_XBOX_ONLY({)
+		STD_XBOX_ONLY(if (status != SA_ERROR_CANNOT_LOCK))
+		STD_XBOX_ONLY({)
+	STD_PC_ONLY(if (IsError(status)))
+			STD_XBOX_ONLY(STDAUDIO_DEBUG("Could not remove item from context"); m_HashLock.Unlock(); return status; })
+		STD_PC_ONLY(STDAUDIO_DEBUG("Could not lock hash table for remove");)
+		STD_XBOX_ONLY(StdAudioRest::Rest(); })
+	STD_PC_ONLY(while (IsError(status = StdAudioGroup::Remove(itemToRemove))))
+	STD_PC_ONLY({)
+		STD_PC_ONLY(if (status != SA_ERROR_CANNOT_LOCK))
+		STD_PC_ONLY({)
+			STD_PC_ONLY(STDAUDIO_DEBUG("Could not remove item from context"); m_HashLock.Unlock(); return status; })
+		STD_PC_ONLY(StdAudioRest::Rest(); })
 	if (m_ItemHash.Contains(itemToRemove->m_Id))
 	{
 		StdAudioItem* pItem = m_ItemHash.Find(itemToRemove->m_Id)->Get();
-		if (pItem != itemToRemove)
-			STDAUDIO_DEBUG("Item hash table collision: multiple items with same ID");
-		if (pItem)
-			m_ItemHash.Remove(itemToRemove->m_Id, itemToRemove);
-	}
-	if (m_NameHash.Contains(itemToRemove->GetName().GetHash(), itemToRemove->m_Id))
-		m_NameHash.Remove(itemToRemove->GetName().GetHash(), itemToRemove->m_Id);
-	m_HashLock.Unlock();
-	return SA_ERROR_OK;
+		STD_XBOX_ONLY(if (pItem != itemToRemove) STDAUDIO_DEBUG("Item hash table collision: multiple items with same ID");)
+		STD_XBOX_ONLY(if (pItem) m_ItemHash.Remove(itemToRemove->m_Id, itemToRemove); })
+	STD_XBOX_ONLY(if (m_NameHash.Contains(itemToRemove->GetName().GetHash(), itemToRemove->m_Id)))
+		STD_XBOX_ONLY(m_NameHash.Remove(itemToRemove->GetName().GetHash(), itemToRemove->m_Id);)
+	STD_XBOX_ONLY(m_HashLock.Unlock();)
+	STD_XBOX_ONLY(return SA_ERROR_OK;)
+		STD_PC_ONLY(if (pItem != itemToRemove))
+			STD_PC_ONLY(STDAUDIO_DEBUG("Item hash table collision: multiple items with same ID");)
+		STD_PC_ONLY(if (pItem) m_ItemHash.Remove(itemToRemove->m_Id, itemToRemove); })
+	STD_PC_ONLY(if (m_NameHash.Contains(itemToRemove->GetName().GetHash(), itemToRemove->m_Id)))
+		STD_PC_ONLY(m_NameHash.Remove(itemToRemove->GetName().GetHash(), itemToRemove->m_Id);)
+	STD_PC_ONLY(m_HashLock.Unlock();)
+	STD_PC_ONLY(return SA_ERROR_OK;)
 }
-
-
-
-
-
-
-
 
 
 SA_ERROR StdAudioContext::RemoveFromHashLockless(int id) // FUNCTION: SHH 0x10c2a2a0 // FUNCTION: SHH360 0x82bb6c30
@@ -416,44 +414,46 @@ SA_ERROR StdAudioContext::RemoveFromHashLockless(int id) // FUNCTION: SHH 0x10c2
 
 
 
+
+
+
 SA_ERROR StdAudioContext::ScheduleIDForRemoval(int id) // FUNCTION: SHH 0x10c2a3e0 // FUNCTION: SHH360 0x82bb6d10
 {
 	if (!m_pgPendingRemovals)
 	{
-
-		STDAUDIO_DEBUG("Cannot schedule ID for removal; shutting down context now?");
-		return SA_ERROR_NOT_AN_ITEM;
-	}
-	SA_ERROR eResult = SA_ERROR_OK;
-	while ((eResult = m_HashLock.Lock(id)) == SA_ERROR_CANNOT_LOCK)
-		StdAudioRest::Rest();
-
-
-
-	if (IsError(eResult))
-		STDAUDIO_DEBUG("Could not lock hash table for remove");
-	while ((eResult = m_pgPendingRemovals->Insert(id)) == SA_ERROR_CANNOT_LOCK)
-		StdAudioRest::Rest();
-	StdAudioItem* pItem = 0;
-	if (m_ItemHash.Contains(id))
-	{
-		pItem = m_ItemHash.Find(id)->Get();
-
-
-
-		if (pItem->m_Id != id)
-			STDAUDIO_DEBUG("Item hash table collision: multiple items with same ID");
-		if (pItem)
-			m_ItemHash.Remove(id, pItem);
-	}
-	if (pItem && m_NameHash.Contains(pItem->GetName().GetHash(), id))
-		m_NameHash.Remove(pItem->GetName().GetHash(), id);
-	m_HashLock.Unlock();
-	return SA_ERROR_OK;
+		STD_XBOX_ONLY(STDAUDIO_DEBUG("Cannot schedule ID for removal; shutting down context now?"); return SA_ERROR_NOT_AN_ITEM; })
+	STD_XBOX_ONLY(SA_ERROR eResult = SA_ERROR_OK;)
+	STD_XBOX_ONLY(while ((eResult = m_HashLock.Lock(id)) == SA_ERROR_CANNOT_LOCK))
+		STD_XBOX_ONLY(StdAudioRest::Rest();)
+	// Keep X360 (424/434/445) and PC (431/441/452) diagnostics aligned.
+	// Both branches execute the same lock-and-schedule sequence.
+	// PC shutdown diagnostic sits at line 431.
+		STD_PC_ONLY(STDAUDIO_DEBUG("Cannot schedule ID for removal; shutting down context now?"); return SA_ERROR_NOT_AN_ITEM; })
+	STD_PC_ONLY(SA_ERROR eResult = SA_ERROR_OK;)
+	STD_XBOX_ONLY(if (IsError(eResult)))
+		STD_XBOX_ONLY(STDAUDIO_DEBUG("Could not lock hash table for remove");)
+	STD_XBOX_ONLY(while ((eResult = m_pgPendingRemovals->Insert(id)) == SA_ERROR_CANNOT_LOCK))
+		STD_XBOX_ONLY(StdAudioRest::Rest();)
+	STD_PC_ONLY(while ((eResult = m_HashLock.Lock(id)) == SA_ERROR_CANNOT_LOCK))
+		STD_PC_ONLY(StdAudioRest::Rest();)
+	STD_XBOX_ONLY(StdAudioItem* pItem = 0;)
+	STD_PC_ONLY(if (IsError(eResult)))
+		STD_PC_ONLY(STDAUDIO_DEBUG("Could not lock hash table for remove");)
+	STD_XBOX_ONLY(if (m_ItemHash.Contains(id)) { pItem = m_ItemHash.Find(id)->Get();)
+	STD_PC_ONLY(while ((eResult = m_pgPendingRemovals->Insert(id)) == SA_ERROR_CANNOT_LOCK) StdAudioRest::Rest();)
+	STD_XBOX_ONLY(if (pItem->m_Id != id))
+		STD_XBOX_ONLY(STDAUDIO_DEBUG("Item hash table collision: multiple items with same ID");)
+	STD_XBOX_ONLY(if (pItem) m_ItemHash.Remove(id, pItem); })
+	STD_XBOX_ONLY(if (pItem && m_NameHash.Contains(pItem->GetName().GetHash(), id)) m_NameHash.Remove(pItem->GetName().GetHash(), id);)
+	STD_XBOX_ONLY(m_HashLock.Unlock(); return SA_ERROR_OK;)
+	STD_PC_ONLY(StdAudioItem* pItem = 0;)
+	STD_PC_ONLY(if (m_ItemHash.Contains(id)) { pItem = m_ItemHash.Find(id)->Get();)
+		STD_PC_ONLY(if (pItem->m_Id != id))
+			STD_PC_ONLY(STDAUDIO_DEBUG("Item hash table collision: multiple items with same ID");)
+		STD_PC_ONLY(if (pItem) m_ItemHash.Remove(id, pItem); })
+	STD_PC_ONLY(if (pItem && m_NameHash.Contains(pItem->GetName().GetHash(), id)) m_NameHash.Remove(pItem->GetName().GetHash(), id);)
+	STD_PC_ONLY(m_HashLock.Unlock(); return SA_ERROR_OK;)
 }
-
-
-
 
 
 
@@ -466,23 +466,28 @@ SA_ERROR StdAudioContext::ExecutePendingRemovals() // FUNCTION: SHH 0x10c2a720 /
 	{
 
 
-		STDAUDIO_DEBUG("Cannot execute pending removals -- context shutting down?");
-		return SA_ERROR_NOT_AN_ITEM;
-	}
-	SA_ERROR eResult;
-	while ((eResult = m_HashLock.Lock(m_Id)) == SA_ERROR_CANNOT_LOCK)
-		StdAudioRest::Rest();
-
-	if (IsError(eResult))
-		STDAUDIO_DEBUG("Could not lock hash table for remove");
-
-	if (IsError(m_pgPendingRemovals->LockTurn()))
-	{
-		STDAUDIO_DEBUG("Could not hard lock pending removals group");
-		return SA_ERROR_CANNOT_LOCK;
-	}
-
-
+		STD_XBOX_ONLY(STDAUDIO_DEBUG("Cannot execute pending removals -- context shutting down?"); return SA_ERROR_NOT_AN_ITEM; })
+	STD_XBOX_ONLY(SA_ERROR eResult;)
+	STD_XBOX_ONLY(while ((eResult = m_HashLock.Lock(m_Id)) == SA_ERROR_CANNOT_LOCK))
+		STD_XBOX_ONLY(StdAudioRest::Rest();)
+	// Keep X360 (469/477/481) and PC (476/484/488) diagnostics aligned.
+	// Both branches acquire m_HashLock and lock m_pgPendingRemovals.
+	// PC shutdown diagnostic sits at line 476.
+		STD_PC_ONLY(STDAUDIO_DEBUG("Cannot execute pending removals -- context shutting down?"); return SA_ERROR_NOT_AN_ITEM; })
+	STD_XBOX_ONLY(if (IsError(eResult)) STDAUDIO_DEBUG("Could not lock hash table for remove");)
+	STD_PC_ONLY(SA_ERROR eResult;)
+	STD_XBOX_ONLY(if (IsError(m_pgPendingRemovals->LockTurn())))
+	STD_XBOX_ONLY({)
+		STD_XBOX_ONLY(STDAUDIO_DEBUG("Could not hard lock pending removals group"); return SA_ERROR_CANNOT_LOCK; })
+	STD_PC_ONLY(while ((eResult = m_HashLock.Lock(m_Id)) == SA_ERROR_CANNOT_LOCK) StdAudioRest::Rest();)
+	STD_PC_ONLY(if (IsError(eResult)))
+		STD_PC_ONLY(STDAUDIO_DEBUG("Could not lock hash table for remove");)
+	STD_PC_ONLY(if (IsError(m_pgPendingRemovals->LockTurn())))
+	STD_PC_ONLY({)
+		// PC pending-removals lock diagnostic sits at line 488.
+		STD_PC_ONLY(STDAUDIO_DEBUG("Could not hard lock pending removals group");)
+		STD_PC_ONLY(return SA_ERROR_CANNOT_LOCK;)
+	STD_PC_ONLY(})
 	m_pgPendingRemovals->Sort();
 	unsigned int nContextReadIndex = 0;
 	unsigned int nContextWriteIndex = 0;
@@ -512,76 +517,71 @@ SA_ERROR StdAudioContext::ExecutePendingRemovals() // FUNCTION: SHH 0x10c2a720 /
 
 			while (idCurrentPendingRemoval > (idContextCurrent = GetLockless(nContextReadIndex)))
 			{
-
-
-
-
-
-				if (idContextCurrent < idContextLast)
-					STDAUDIO_DEBUG("Context not in sorted order -- apparently need to call Sort() on context before executing pending removals!");
-
-
-				idContextLast = idContextCurrent;
-
-				if (nContextReadIndex != nContextWriteIndex)
-
-					m_Group[nContextWriteIndex] = m_Group[nContextReadIndex];
-				++nContextWriteIndex;
-
-				++nContextReadIndex;
-
-				if (nContextReadIndex >= nContextLength)
-				{
-					STDAUDIO_DEBUG("Walked off the edge of the context; apparently couldn't find certain IDs to destroy");
-					break;
-				}
-			}
-
-			if (idCurrentPendingRemoval != 0)
-			{
-				if (idCurrentPendingRemoval != idContextCurrent)
-					STDAUDIO_DEBUG(*TString("Could not find item %d in context; ignoring removal request", idCurrentPendingRemoval));
-				else
-				{
-					++nTotalRemovals;
-
-					++nContextReadIndex;
-				}
-			}
-			else
-			{
-				if (nContextReadIndex != nContextWriteIndex)
-
-					m_Group[nContextWriteIndex] = m_Group[nContextReadIndex];
-
-
-				++nContextWriteIndex;
-
-				++nContextReadIndex;
-			}
+				STD_XBOX_ONLY(if (idContextCurrent < idContextLast))
+					STD_XBOX_ONLY(STDAUDIO_DEBUG("Context not in sorted order -- apparently need to call Sort() on context before executing pending removals!");)
+				STD_XBOX_ONLY(idContextLast = idContextCurrent;)
+				STD_XBOX_ONLY(if (nContextReadIndex != nContextWriteIndex))
+					STD_XBOX_ONLY(m_Group[nContextWriteIndex] = m_Group[nContextReadIndex];)
+				STD_XBOX_ONLY(++nContextWriteIndex;)
+				STD_XBOX_ONLY(++nContextReadIndex;)
+				STD_PC_ONLY(if (idContextCurrent < idContextLast))
+					STD_PC_ONLY(STDAUDIO_DEBUG("Context not in sorted order -- apparently need to call Sort() on context before executing pending removals!");)
+				STD_PC_ONLY(idContextLast = idContextCurrent;)
+				STD_PC_ONLY(if (nContextReadIndex != nContextWriteIndex))
+					STD_PC_ONLY(m_Group[nContextWriteIndex] = m_Group[nContextReadIndex];)
+				STD_PC_ONLY(++nContextWriteIndex; ++nContextReadIndex;)
+				STD_XBOX_ONLY(if (nContextReadIndex >= nContextLength))
+				STD_XBOX_ONLY({)
+					STD_XBOX_ONLY(STDAUDIO_DEBUG("Walked off the edge of the context; apparently couldn't find certain IDs to destroy"); break; })
+			STD_XBOX_ONLY(})
+			STD_XBOX_ONLY(if (idCurrentPendingRemoval != 0))
+			STD_XBOX_ONLY({)
+				STD_XBOX_ONLY(if (idCurrentPendingRemoval != idContextCurrent))
+				STD_PC_ONLY(if (nContextReadIndex >= nContextLength))
+				STD_PC_ONLY({)
+					STD_PC_ONLY(STDAUDIO_DEBUG("Walked off the edge of the context; apparently couldn't find certain IDs to destroy"); break; })
+					STD_XBOX_ONLY(STDAUDIO_DEBUG(*TString("Could not find item %d in context; ignoring removal request", idCurrentPendingRemoval));)
+				STD_XBOX_ONLY(else { ++nTotalRemovals; ++nContextReadIndex; } })
+			STD_XBOX_ONLY(else { if (nContextReadIndex != nContextWriteIndex) m_Group[nContextWriteIndex] = m_Group[nContextReadIndex]; ++nContextWriteIndex; ++nContextReadIndex; })
+			STD_PC_ONLY(})
+			STD_PC_ONLY(if (idCurrentPendingRemoval != 0))
+			STD_PC_ONLY({)
+				STD_PC_ONLY(if (idCurrentPendingRemoval != idContextCurrent))
+					STD_PC_ONLY(STDAUDIO_DEBUG(*TString("Could not find item %d in context; ignoring removal request", idCurrentPendingRemoval));)
+				STD_PC_ONLY(else)
+				STD_PC_ONLY({)
+					STD_PC_ONLY(++nTotalRemovals;)
+					STD_PC_ONLY(++nContextReadIndex;)
+				STD_PC_ONLY(})
+			STD_PC_ONLY(})
+			STD_PC_ONLY(else)
+			STD_PC_ONLY({)
+				STD_PC_ONLY(if (nContextReadIndex != nContextWriteIndex))
+					STD_PC_ONLY(m_Group[nContextWriteIndex] = m_Group[nContextReadIndex];)
+				STD_PC_ONLY(++nContextWriteIndex;)
+				STD_PC_ONLY(++nContextReadIndex;)
+			STD_PC_ONLY(})
 #ifndef _XBOX
 			if (0) {}
 #endif
-
-
-
 		}
 	}
-	if (nTotalRemovals != nPendingRemovalsLength)
-		STDAUDIO_DEBUG(*TString("Couldn't delete pending removals from context (wanted %d, got %d)", nPendingRemovalsLength, nTotalRemovals));
-	if (nTotalRemovals != 0)
-	{
-		m_Group.Erase(m_Group.End() - nTotalRemovals, m_Group.End());
-		m_pgPendingRemovals->PurgeLockless();
-	}
+	// Keep X360 (571) and PC (578) removal-count diagnostics aligned.
+#ifdef _XBOX
+	if (nTotalRemovals != nPendingRemovalsLength) STDAUDIO_DEBUG(*TString("Couldn't delete pending removals from context (wanted %d, got %d)", nPendingRemovalsLength, nTotalRemovals));
+	if (nTotalRemovals != 0) { m_Group.Erase(m_Group.End() - nTotalRemovals, m_Group.End()); m_pgPendingRemovals->PurgeLockless(); }
 	m_pgPendingRemovals->Unlock();
 	m_HashLock.Unlock();
 	return SA_ERROR_OK;
+#else
+	if (nTotalRemovals != nPendingRemovalsLength)
+		STDAUDIO_DEBUG(*TString("Couldn't delete pending removals from context (wanted %d, got %d)", nPendingRemovalsLength, nTotalRemovals));
+	if (nTotalRemovals != 0) { m_Group.Erase(m_Group.End() - nTotalRemovals, m_Group.End()); m_pgPendingRemovals->PurgeLockless(); }
+	m_pgPendingRemovals->Unlock();
+	m_HashLock.Unlock();
+	return SA_ERROR_OK;
+#endif
 }
-
-
-
-
 
 
 
@@ -639,21 +639,21 @@ int StdAudioContext::Find(const StdAudioString& nameToFind) // FUNCTION: SHH 0x1
 	SA_ERROR status;
 	while ((status = m_HashLock.Lock(m_Id)) == SA_ERROR_CANNOT_LOCK)
 		StdAudioRest::Rest();
-	if (IsError(status))
-		STDAUDIO_DEBUG("Could not lock hash table for find");
-
-	if (!m_NameHash.Contains(key))
-	{
-		m_HashLock.Unlock();
-		return SA_ERROR_NOT_FOUND;
-	}
+#ifdef _XBOX
+	if (IsError(status)) STDAUDIO_DEBUG("Could not lock hash table for find");
+	if (!m_NameHash.Contains(key)) { m_HashLock.Unlock(); return SA_ERROR_NOT_FOUND; }
 	int id = m_NameHash.Find(key)->Get();
 	m_HashLock.Unlock();
 	return id;
+#else
+	if (IsError(status))
+		STDAUDIO_DEBUG("Could not lock hash table for find");
+	if (!m_NameHash.Contains(key)) { m_HashLock.Unlock(); return SA_ERROR_NOT_FOUND; }
+	int id = m_NameHash.Find(key)->Get();
+	m_HashLock.Unlock();
+	return id;
+#endif
 }
-
-
-
 
 
 
@@ -669,22 +669,22 @@ SA_ERROR StdAudioContext::FindAll(const StdAudioString& nameToFind, StdAudioArra
 	SA_ERROR status;
 	while ((status = m_HashLock.Lock(m_Id)) == SA_ERROR_CANNOT_LOCK)
 		StdAudioRest::Rest();
-	if (IsError(status))
-	{
-		STDAUDIO_DEBUG("Could not lock hash table for find");
-		return SA_ERROR_CANNOT_LOCK;
-	}
+#ifdef _XBOX
+	if (IsError(status)) {
+		STDAUDIO_DEBUG("Could not lock hash table for find"); return SA_ERROR_CANNOT_LOCK; }
 	THashNodeMulti<int>* pNode = m_NameHash.Find(key);
-	while (pNode)
-	{
-		idList.Add(pNode->Get());
-		pNode = pNode->GetNextWithKey(key);
-	}
+	while (pNode) { idList.Add(pNode->Get()); pNode = pNode->GetNextWithKey(key); }
 	m_HashLock.Unlock();
 	return idList.Length() > 0 ? SA_ERROR_OK : SA_ERROR_NOT_FOUND;
+#else
+	if (IsError(status)) {
+		STDAUDIO_DEBUG("Could not lock hash table for find"); return SA_ERROR_CANNOT_LOCK; }
+	THashNodeMulti<int>* pNode = m_NameHash.Find(key);
+	while (pNode) { idList.Add(pNode->Get()); pNode = pNode->GetNextWithKey(key); }
+	m_HashLock.Unlock();
+	return idList.Length() > 0 ? SA_ERROR_OK : SA_ERROR_NOT_FOUND;
+#endif
 }
-
-
 
 
 

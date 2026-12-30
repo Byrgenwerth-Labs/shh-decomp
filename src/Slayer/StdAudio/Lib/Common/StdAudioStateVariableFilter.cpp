@@ -64,8 +64,8 @@ StdAudio::SA_ERROR StdAudio::StdAudioStateVariableFilter::PollControlPatches() /
 	if (m_fFrequency < 0.0)
 		m_fFrequency = 0.0f;
 
-	if (m_fQ < defaultQ)
-		m_fQ = defaultQ;
+	STD_XBOX_ONLY(if (m_fQ < defaultQ) m_fQ = defaultQ;)
+	STD_PC_ONLY(if (m_fQ < 0.5) m_fQ = 0.5f;)
 
 	return SA_ERROR_OK;
 }

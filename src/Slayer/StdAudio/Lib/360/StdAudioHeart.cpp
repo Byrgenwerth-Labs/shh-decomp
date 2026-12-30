@@ -112,8 +112,10 @@ unsigned long StdAudio::StdAudioHeartbeat(void* pData) // FUNCTION: SHH 0x10c408
 
 
 
-		TTimerManager::PushGroup(__FILE__, __LINE__, TIMERCAT_AUDIO);
-		STDAUDIO_PUSH_TIMER("StdAudioMasterHeartbeat");
+		STD_XBOX_ONLY(TTimerManager::PushGroup(__FILE__, __LINE__, TIMERCAT_AUDIO);)
+		STD_XBOX_ONLY(STDAUDIO_PUSH_TIMER("StdAudioMasterHeartbeat");)
+		STD_PC_ONLY(TTimerManager::PushGroup(__FILE__, __LINE__, TIMERCAT_AUDIO);)
+		STD_PC_ONLY(STDAUDIO_PUSH_TIMER("StdAudioMasterHeartbeat");)
 		if (pHeart->m_pContext)
 			pHeart->m_pContext->ResetCounters();
 
@@ -123,18 +125,18 @@ unsigned long StdAudio::StdAudioHeartbeat(void* pData) // FUNCTION: SHH 0x10c408
 		while (pHeart->m_pContext
 			&& !pHeart->m_bIsDying.Get()
 			&& !StdAudioHeart::m_bForceThreadContinuation.Get()
-#ifdef _XBOX
-			&& nPumpsSoFar++ < 200
-#else
-			&& nPumpsSoFar++ < 100
-#endif
+			&& nPumpsSoFar++ < STD_XBOX_ONLY(200) STD_PC_ONLY(100)
 			&& pHeart->m_pDefaultOutput->GetHunger() < 111)
 		{
 			if (pHeart->m_pContext)
+			{
 				pHeart->m_pContext->Heartbeat();
+			}
 		}
-		STDAUDIO_POP_TIMER();
-		STDAUDIO_PUSH_TIMER("StdAudioReaper");
+		STD_XBOX_ONLY(STDAUDIO_POP_TIMER();)
+		STD_XBOX_ONLY(STDAUDIO_PUSH_TIMER("StdAudioReaper");)
+		STD_PC_ONLY(STDAUDIO_POP_TIMER();)
+		STD_PC_ONLY(STDAUDIO_PUSH_TIMER("StdAudioReaper");)
 		fReapTime = static_cast<float>(clock.Get());
 
 		if (!pHeart->m_bIsDying.Get() && pHeart->m_pContext && pHeart->m_pContext->m_pReaper)
@@ -143,10 +145,10 @@ unsigned long StdAudio::StdAudioHeartbeat(void* pData) // FUNCTION: SHH 0x10c408
 		}
 
 
-
-
-		STDAUDIO_POP_TIMER();
-		TTimerManager::PopGroup(TIMERCAT_AUDIO);
+		STD_XBOX_ONLY(STDAUDIO_POP_TIMER();)
+		STD_XBOX_ONLY(TTimerManager::PopGroup(TIMERCAT_AUDIO);)
+		STD_PC_ONLY(STDAUDIO_POP_TIMER();)
+		STD_PC_ONLY(TTimerManager::PopGroup(TIMERCAT_AUDIO);)
 		fCurrentTime = static_cast<float>(clock.Get());
 		fActualTime = fCurrentTime - fLastTime;
 
@@ -172,10 +174,9 @@ unsigned long StdAudio::StdAudioHeartbeat(void* pData) // FUNCTION: SHH 0x10c408
 
 
 
-		if (fActualTime > 500000.0)
-		{
-			STDAUDIO_DEBUG(*TString("Overslept!  Actual wait = %f us", fActualTime));
-		}
+		STD_XBOX_ONLY(if (fActualTime > 500000.0) STDAUDIO_DEBUG(*TString("Overslept!  Actual wait = %f us", fActualTime));)
+		STD_PC_ONLY(if (fActualTime > 500000.0))
+			STD_PC_ONLY(STDAUDIO_DEBUG(*TString("Overslept!  Actual wait = %f us", fActualTime));)
 	}
 
 	pHeart->m_bIsDead.Set(true);
@@ -185,17 +186,17 @@ unsigned long StdAudio::StdAudioHeartbeat(void* pData) // FUNCTION: SHH 0x10c408
 
 
 
+
+
+
+
 StdAudio::SA_ERROR StdAudio::StdAudioHeart::Start() // FUNCTION: SHH 0x10c40c20 // FUNCTION: SHH360 0x82bc42c8
 {
 	m_pDefaultOutput = LockTurn<StdAudioSpeaker>(SA_DEFAULT_OUTPUT_ID);
-	if (IsError(m_pDefaultOutput))
-
-
-
-
-		STDAUDIO_DEBUG("Could not lock default output; heartbeat will not occur; no sounds will be heard");
-	else
-		m_pDefaultOutput->Unlock();
+	STD_XBOX_ONLY(if (IsError(m_pDefaultOutput)) STDAUDIO_DEBUG("Could not lock default output; heartbeat will not occur; no sounds will be heard"); else m_pDefaultOutput->Unlock();)
+	STD_PC_ONLY(if (IsError(m_pDefaultOutput)))
+		STD_PC_ONLY(STDAUDIO_DEBUG("Could not lock default output; heartbeat will not occur; no sounds will be heard");)
+	STD_PC_ONLY(else m_pDefaultOutput->Unlock();)
 	unsigned long dResult;
 	unsigned long dThreadId;
 	m_Thread = new TThread(StdAudioHeartbeat, this, "StdAudio Engine", TThread::PRIORITY_HIGH,
@@ -248,12 +249,11 @@ StdAudio::SA_ERROR StdAudio::StdAudioHeart::Start() // FUNCTION: SHH 0x10c40c20 
 
 
 
-
-	STDAUDIO_DEBUG("Heartbeat started");
-	return SA_ERROR_OK;
+	STD_XBOX_ONLY(STDAUDIO_DEBUG("Heartbeat started");)
+	STD_XBOX_ONLY(return SA_ERROR_OK;)
+	STD_PC_ONLY(STDAUDIO_DEBUG("Heartbeat started");)
+	STD_PC_ONLY(return SA_ERROR_OK;)
 }
-
-
 
 
 
@@ -275,10 +275,11 @@ StdAudio::SA_ERROR StdAudio::StdAudioHeart::Stop() // FUNCTION: SHH 0x10c40e50 /
 		Sleep(1);
 	if (nDeathWatch >= maxTries)
 	{
-		STDAUDIO_DEBUG("Death knell timeout; heartbeat thread was externally terminated");
-		return SA_ERROR_OK;
+		STD_XBOX_ONLY(STDAUDIO_DEBUG("Death knell timeout; heartbeat thread was externally terminated");)
+		STD_XBOX_ONLY(return SA_ERROR_OK;)
+		STD_PC_ONLY(STDAUDIO_DEBUG("Death knell timeout; heartbeat thread was externally terminated");)
+		STD_PC_ONLY(return SA_ERROR_OK;)
 	}
-
 	if (m_Thread)
 	{
 		delete m_Thread;
@@ -290,8 +291,9 @@ StdAudio::SA_ERROR StdAudio::StdAudioHeart::Stop() // FUNCTION: SHH 0x10c40e50 /
 		CloseHandle(m_Timer);
 		m_Timer = 0;
 	}
-	if (!m_bIsDying.Get())
-		STDAUDIO_DEBUG("Heartbeat terminated");
+	STD_XBOX_ONLY(if (!m_bIsDying.Get()) STDAUDIO_DEBUG("Heartbeat terminated");)
+	STD_PC_ONLY(if (!m_bIsDying.Get()))
+		STD_PC_ONLY(STDAUDIO_DEBUG("Heartbeat terminated");)
 	return SA_ERROR_OK;
 }
 

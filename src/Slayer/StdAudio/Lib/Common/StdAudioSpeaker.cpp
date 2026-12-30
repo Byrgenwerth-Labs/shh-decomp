@@ -151,7 +151,11 @@ StdAudio::SA_ERROR StdAudio::StdAudioSpeaker::CalculateEarCoefficientsFromAngle(
 	}
 	return SA_ERROR_OK;
 }
-StdAudio::SA_ERROR StdAudio::StdAudioSpeaker::CreatePatchAndPlug(StdAudioString sBaseName, unsigned int nChannels, StdAudioPatchFloat** hpfNewPatch, StdAudioPlug** hpgNewPlug, StdAudioGroup* pInputPlugs) // FUNCTION: SHH 0x10c5dac0 // FUNCTION: SHH360 0x82bd8168
+
+
+
+#ifdef _XBOX
+StdAudio::SA_ERROR StdAudio::StdAudioSpeaker::CreatePatchAndPlug(StdAudioString sBaseName, unsigned int nChannels, StdAudioPatchFloat** hpfNewPatch, StdAudioPlug** hpgNewPlug, StdAudioGroup* pInputPlugs) // FUNCTION: SHH360 0x82bd8168
 {
 	*hpfNewPatch = new StdAudioPatchFloat;
 	(*hpfNewPatch)->Lock();
@@ -165,10 +169,6 @@ StdAudio::SA_ERROR StdAudio::StdAudioSpeaker::CreatePatchAndPlug(StdAudioString 
 		(*hpfNewPatch)->SetInputAlignment(nChannels);
 		(*hpfNewPatch)->SetOutputAlignment(nChannels);
 	}
-#ifndef _XBOX
-	if (nChannels == 1)
-		(*hpfNewPatch)->SetOutputAlignment(1);
-#endif
 	(*hpfNewPatch)->m_MinorType.m_BitsPerSample = 32;
 	(*hpfNewPatch)->m_MinorType.m_SampleRate = 44100;
 	(*hpfNewPatch)->Unlock();
@@ -190,11 +190,8 @@ StdAudio::SA_ERROR StdAudio::StdAudioSpeaker::CreatePatchAndPlug(StdAudioString 
 		STDAUDIO_DEBUG("Don't know that patch type during creation");
 		break;
 	}
-
 	InsertToPossessions((*hpfNewPatch)->m_Id);
-#ifdef _XBOX
 	(*hpfNewPatch)->Play();
-#endif
 	*hpgNewPlug = new StdAudioPlug;
 	(*hpgNewPlug)->SetName(SA_NAME_DEFAULT_OUTPUT_PLUGS[nChannels]);
 	InsertToPossessions((*hpgNewPlug)->m_Id);
@@ -207,6 +204,39 @@ StdAudio::SA_ERROR StdAudio::StdAudioSpeaker::CreatePatchAndPlug(StdAudioString 
 	m_pInputPlugs->InsertLockless((*hpgNewPlug)->m_Id);
 	return SA_ERROR_OK;
 }
+#else
+StdAudio::SA_ERROR StdAudio::StdAudioSpeaker::CreatePatchAndPlug(StdAudioString sBaseName, unsigned int nChannels, StdAudioPatchFloat** hpfNewPatch, StdAudioPlug** hpgNewPlug, StdAudioGroup* pInputPlugs) // FUNCTION: SHH 0x10c5dac0
+{
+	*hpfNewPatch = new StdAudioPatchFloat;
+	(*hpfNewPatch)->Lock(); (*hpfNewPatch)->m_bSerializeInContext = false;
+	(*hpfNewPatch)->SetName(SA_NAME_DEFAULT_OUTPUT_PATCHES[nChannels]);
+	(*hpfNewPatch)->Resize(nChannels * DEFAULT_BUFFER_LENGTH);
+	(*hpfNewPatch)->m_MinorType.m_Intrinsic = SA_INTRINSIC_FLOAT; (*hpfNewPatch)->m_MinorType.m_NumChannels = static_cast<unsigned char>(nChannels);
+	if (nChannels > 2) { (*hpfNewPatch)->SetInputAlignment(nChannels); (*hpfNewPatch)->SetOutputAlignment(nChannels); }
+	if (nChannels == 1) (*hpfNewPatch)->SetOutputAlignment(1);
+	(*hpfNewPatch)->m_MinorType.m_BitsPerSample = 32; (*hpfNewPatch)->m_MinorType.m_SampleRate = 44100; (*hpfNewPatch)->Unlock();
+	switch (nChannels)
+	{
+	case 1: (*hpfNewPatch)->SetID(0x10700); break;
+	case 2: (*hpfNewPatch)->SetID(0x10701); break;
+	case 6: (*hpfNewPatch)->SetID(0x10702); break;
+	case 8: (*hpfNewPatch)->SetID(0x10703); break;
+	default: STDAUDIO_DEBUG("Don't know that patch type during creation"); break;
+	}
+	InsertToPossessions((*hpfNewPatch)->m_Id);
+	*hpgNewPlug = new StdAudioPlug;
+	(*hpgNewPlug)->SetName(SA_NAME_DEFAULT_OUTPUT_PLUGS[nChannels]);
+	InsertToPossessions((*hpgNewPlug)->m_Id);
+	(*hpgNewPlug)->m_MajorType = (*hpfNewPatch)->m_MajorType;
+	(*hpgNewPlug)->m_MinorType = (*hpfNewPatch)->m_MinorType;
+	(*hpgNewPlug)->m_Patch = (*hpfNewPatch)->m_Id;
+	(*hpgNewPlug)->m_Process = m_Id;
+	(*hpgNewPlug)->m_bSerializeInContext = false;
+	(*hpgNewPlug)->m_bIsInput = true;
+	m_pInputPlugs->InsertLockless((*hpgNewPlug)->m_Id);
+	return SA_ERROR_OK;
+}
+#endif
 
 
 

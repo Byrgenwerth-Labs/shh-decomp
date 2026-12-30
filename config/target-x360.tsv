@@ -1,0 +1,17 @@
+# The contract: the Xbox 360 prototype binary (2008-06-19, Slayer_r.exe, XDK 6534 cl 14.00.6502).
+# key	value
+module	SHH360
+arch	ppc
+flags_directive	// flags-x360:
+binary	Slayer_r.exe
+binary_sha256	2c964a5eed93446b61317e50d588c0af83ce971c635e65a655fc7c344909801e
+map	Slayer_r.map
+map_sha256	b1db8d5ab8d0db8dfc883f9ace4b8fe4536d5edd693d8694acac5031ab25bbf7
+image_base	0x82000000
+# XDK 6534 flags (verified on NM_Face, StdFileName, IMapTrigger, StdMathMatrix: 128/140 exact with /O2 /Ob2 /EHs-c- /GS /fp:fast).
+cflags	/nologo /c /O2 /Ob2 /Oi /Gy /MT /GF /EHs-c- /GR- /GS /fp:fast /W0 /D _XBOX /D XBOX /D NDEBUG
+# Original build root from __FILE__ strings ("c:\slayer\main\Slayer\Standard\StdFileName.cpp").
+orig_root	c:\slayer\main
+include_dirs	c:\slayer\main\srccore\gcore\gobjects;c:\slayer\main\slayer\standard
+x360_pdb_sha256	8ab26b767c60be33140adebad9f41806677832fec14c7aa69e26b92b6ab4812a
+x360_map_sha256	b1db8d5ab8d0db8dfc883f9ace4b8fe4536d5edd693d8694acac5031ab25bbf7

@@ -244,28 +244,26 @@ StdAudio::SA_ERROR StdAudio::StdAudioDecoderOGG::CheckType() // FUNCTION: SHH 0x
 
 
 
-
-
+#ifdef _XBOX
+			// X360 diagnostic sits at line 249.
 			STDAUDIO_DEBUG("Impedance change without connected patch -- request will not propagate");
 			return SA_INFORMATION_IMPEDANCE_CHANGED;
 		}
 	}
-
 	return SA_ERROR_OK;
+#else
+			// PC diagnostic sits eleven lines below X360.
+			// Keep the two retail __LINE__ values aligned via platform guards.
+			// First, check that the output patch is detached before warning.
+			// Then emit the retail diagnostic at line 260.
+			// Finally report SA_INFORMATION_IMPEDANCE_CHANGED.
+			STDAUDIO_DEBUG("Impedance change without connected patch -- request will not propagate");
+			return SA_INFORMATION_IMPEDANCE_CHANGED;
+		}
+	}
+	return SA_ERROR_OK;
+#endif
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
@@ -360,75 +358,77 @@ StdAudio::SA_ERROR StdAudio::StdAudioDecoderOGG::ReleaseAllMemoryPools() // FUNC
 	}
 	return SA_ERROR_OK;
 }
+
+
 StdAudio::SA_ERROR StdAudio::StdAudioDecoderOGG::ValidateOggVorbisOpen(unsigned int eResult) // FUNCTION: SHH 0x10c331e0 // FUNCTION: SHH360 0x82bba4b0
 {
 	switch (eResult)
 	{
-		case OV_EREAD:
-			STDAUDIO_DEBUG("Media returned error");
-			break;
-		case OV_ENOTVORBIS:
-			STDAUDIO_DEBUG("Not a Vorbis bitstream");
-			break;
-		case OV_EVERSION:
-			STDAUDIO_DEBUG("Vorbis version mismatch");
-			break;
-		case OV_EBADHEADER:
-			STDAUDIO_DEBUG("Invalid bitstream header");
-			break;
-		case OV_EFAULT:
-			STDAUDIO_DEBUG("Internal stack corruption");
-			break;
-		default:
-			STDAUDIO_DEBUG("Undocumented Ogg Vorbis error");
-			break;
+		// Keep X360 (368..383) and PC (379..394) case diagnostics at their retail lines.
+		STD_XBOX_ONLY(case OV_EREAD: STDAUDIO_DEBUG("Media returned error");)
+			STD_XBOX_ONLY(break;)
+		STD_XBOX_ONLY(case OV_ENOTVORBIS:)
+			STD_XBOX_ONLY(STDAUDIO_DEBUG("Not a Vorbis bitstream");)
+			STD_XBOX_ONLY(break;)
+		STD_XBOX_ONLY(case OV_EVERSION:)
+			STD_XBOX_ONLY(STDAUDIO_DEBUG("Vorbis version mismatch");)
+			STD_XBOX_ONLY(break;)
+		STD_XBOX_ONLY(case OV_EBADHEADER:)
+			STD_XBOX_ONLY(STDAUDIO_DEBUG("Invalid bitstream header");)
+			STD_XBOX_ONLY(break;)
+		STD_PC_ONLY(case OV_EREAD: STDAUDIO_DEBUG("Media returned error"); break;)
+		STD_XBOX_ONLY(case OV_EFAULT: STDAUDIO_DEBUG("Internal stack corruption"); break;)
+		STD_PC_ONLY(case OV_ENOTVORBIS:)
+			STD_PC_ONLY(STDAUDIO_DEBUG("Not a Vorbis bitstream");)
+		STD_XBOX_ONLY(default: STDAUDIO_DEBUG("Undocumented Ogg Vorbis error"); break;)
+			STD_PC_ONLY(break;)
+		STD_PC_ONLY(case OV_EVERSION: STDAUDIO_DEBUG("Vorbis version mismatch");)
+			STD_PC_ONLY(break;)
+		STD_PC_ONLY(case OV_EBADHEADER:)
+			STD_PC_ONLY(STDAUDIO_DEBUG("Invalid bitstream header");)
+			STD_PC_ONLY(break;)
+		STD_PC_ONLY(case OV_EFAULT:)
+			STD_PC_ONLY(STDAUDIO_DEBUG("Internal stack corruption");)
+			STD_PC_ONLY(break;)
+		STD_PC_ONLY(default:)
+			STD_PC_ONLY(STDAUDIO_DEBUG("Undocumented Ogg Vorbis error");)
+			STD_PC_ONLY(break;)
 	}
 	return SA_ERROR_PATCH_EMPTY;
 }
-
 StdAudio::SA_ERROR StdAudio::StdAudioDecoderOGG::ValidateOggVorbisRead(unsigned int nBytesDecoded) // FUNCTION: SHH 0x10c333c0 // FUNCTION: SHH360 0x82bba650
 {
 	switch (nBytesDecoded)
 	{
 		case 0:
-			if (m_pParentPlayer && !m_pParentPlayer->WillLoop())
-				GiveUp();
+			if (m_pParentPlayer && !m_pParentPlayer->WillLoop()) GiveUp();
 			return SA_INFORMATION_OGG_END_OF_SOURCE;
-		case OV_HOLE:
-			ReleasePatches();
-			if (m_pParentPlayer && !m_pParentPlayer->WillLoop())
-				GiveUp();
-
-
-
-
-
-
-
-
+#ifdef _XBOX
+		case OV_HOLE: ReleasePatches();
+			if (m_pParentPlayer && !m_pParentPlayer->WillLoop()) GiveUp();
 			STDAUDIO_DEBUG("OGG: Interruption in the data stream");
 			return SA_WARNING_OGG_HOLE;
 		case OV_EBADLINK:
-
-
+			// X360 OV_EBADLINK diagnostic sits at line 414.
+			// Keep the two retail __LINE__ values aligned via platform guards.
 			STDAUDIO_DEBUG("OGG: Invalid or corrupt stream section");
 			GiveUp();
 			return SA_ERROR_PATCH_EMPTY;
+#else
+		case OV_HOLE: ReleasePatches();
+			if (m_pParentPlayer && !m_pParentPlayer->WillLoop()) GiveUp();
+			STDAUDIO_DEBUG("OGG: Interruption in the data stream");
+			return SA_WARNING_OGG_HOLE;
+		case OV_EBADLINK:
+			// PC OV_EBADLINK diagnostic sits at line 425.
+			// Keep the two retail __LINE__ values aligned via platform guards.
+			STDAUDIO_DEBUG("OGG: Invalid or corrupt stream section");
+			GiveUp();
+			return SA_ERROR_PATCH_EMPTY;
+#endif
 	}
 	return SA_ERROR_OK;
 }
-
-
-
-
-
-
-
-
-
-
-
-
 namespace
 {
 // Inferred name: retail and the X360 build both load this factor from the object's own constant data, not from a pooled literal.
@@ -448,9 +448,9 @@ StdAudio::SA_ERROR StdAudio::StdAudioDecoderOGG::Heartbeat(const double& timeToW
 	unsigned int nActualOutputSamples;
 	StdAudioPatchMinorType* pMinor = 0;
 	unsigned int nRequestedInputSamples;
+#ifdef _XBOX
 	GetOutputType(&pMajor, &pMinor);
-	if (!pMajor || !pMinor)
-		return SA_ERROR_CANNOT_ATTACH;
+	if (!pMajor || !pMinor) return SA_ERROR_CANNOT_ATTACH;
 	nRequestedOutputSamples = DetermineFramesToProcess(timeToWork) * pMinor->m_NumChannels;
 	if (!m_pbInput || !m_pfOutput)
 		return SA_ERROR_CANNOT_ATTACH;
@@ -459,8 +459,19 @@ StdAudio::SA_ERROR StdAudio::StdAudioDecoderOGG::Heartbeat(const double& timeToW
 	if (IsError(m_pfOutput->Lock()))
 	{
 		STDAUDIO_DEBUG("Ogg output not lockable");
-		return SA_ERROR_CANNOT_LOCK;
-	}
+		return SA_ERROR_CANNOT_LOCK; }
+#else
+	GetOutputType(&pMajor, &pMinor);
+	if (!pMajor || !pMinor) return SA_ERROR_CANNOT_ATTACH;
+	nRequestedOutputSamples = DetermineFramesToProcess(timeToWork) * pMinor->m_NumChannels;
+	if (!m_pbInput || !m_pfOutput) return SA_ERROR_CANNOT_ATTACH;
+	if (m_bZombie.Get())
+		return SA_WARNING_ZOMBIE_PROCESS;
+	if (IsError(m_pfOutput->Lock()))
+	{
+		STDAUDIO_DEBUG("Ogg output not lockable");
+		return SA_ERROR_CANNOT_LOCK; }
+#endif
 	m_pfOutput->AcquireInputBuffer(nRequestedOutputSamples, &pfOut, nActualOutputSamples);
 	if (!nActualOutputSamples)
 	{
@@ -512,7 +523,6 @@ StdAudio::SA_ERROR StdAudio::StdAudioDecoderOGG::Heartbeat(const double& timeToW
 #ifndef _XBOX
 			if (0) {}
 #endif
-			if (!*reinterpret_cast<unsigned int*>(m_pbCurrentInput))
 
 
 
@@ -535,36 +545,37 @@ StdAudio::SA_ERROR StdAudio::StdAudioDecoderOGG::Heartbeat(const double& timeToW
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-				STDAUDIO_DEBUG(*TString("Ogg decoder %d received an empty opening buffer from upstream", m_Id));
-
-			eResult = ov_open_callbacks(this, m_pVorbisFile, m_pbCurrentInput, m_nActualInputSamples, StdAudioDecoderOGGCallbacks);
+			STD_XBOX_ONLY(if (!*reinterpret_cast<unsigned int*>(m_pbCurrentInput)))
+				STD_XBOX_ONLY(STDAUDIO_DEBUG(*TString("Ogg decoder %d received an empty opening buffer from upstream", m_Id));)
+			STD_XBOX_ONLY(eResult = ov_open_callbacks(
+				this,
+				m_pVorbisFile,
+				m_pbCurrentInput,
+				m_nActualInputSamples,
+				StdAudioDecoderOGGCallbacks);)
+			STD_XBOX_ONLY(if (eResult))
+			STD_XBOX_ONLY({)
+			// Keep X360 and PC opening diagnostics at their retail lines.
+			STD_PC_ONLY(if (!*reinterpret_cast<unsigned int*>(m_pbCurrentInput)))
+				STD_PC_ONLY(STDAUDIO_DEBUG(*TString("Ogg decoder %d received an empty opening buffer from upstream", m_Id));)
+				STD_XBOX_ONLY(STDAUDIO_DEBUG(*TString("Decoder %d cannot parse OGG file", m_Id)); ValidateOggVorbisOpen(eResult); ReleasePatches(); GiveUp(); return SA_ERROR_PATCH_EMPTY; })
+#ifndef _XBOX
+			eResult = ov_open_callbacks(
+				this,
+				m_pVorbisFile,
+				m_pbCurrentInput,
+				m_nActualInputSamples,
+				StdAudioDecoderOGGCallbacks);
 			if (eResult)
 			{
-
-
-
-
-
-
-
+				// PC parse-failure diagnostic sits at line 572.
 				STDAUDIO_DEBUG(*TString("Decoder %d cannot parse OGG file", m_Id));
 				ValidateOggVorbisOpen(eResult);
 				ReleasePatches();
 				GiveUp();
 				return SA_ERROR_PATCH_EMPTY;
 			}
-
+#endif
 			m_tOffset = 0.0;
 			eCheck = CheckType();
 			switch (eCheck)
@@ -578,33 +589,32 @@ StdAudio::SA_ERROR StdAudio::StdAudioDecoderOGG::Heartbeat(const double& timeToW
 				case SA_ERROR_OK:
 					m_bIsOpening = false;
 					break;
-
 				default:
-
-
-
-
-
-
-
-
-
-
-
-					STDAUDIO_DEBUG("Ogg type check failed");
-					ReleasePatches();
-					GiveUp();
-					return eCheck;
-			}
-		}
-
-		if (nActualOutputSamples % pMinor->m_NumChannels)
-		{
-			STDAUDIO_DEBUG(*TString("Ogg sample output not alignable; aborting playback on %s", m_pParentPlayer->GetFileName()));
-			ReleasePatches();
-			GiveUp();
-		}
-
+					// Keep X360 (594/603) and PC (605/614) diagnostics at their retail lines.
+					STD_XBOX_ONLY(STDAUDIO_DEBUG("Ogg type check failed");)
+					STD_XBOX_ONLY(ReleasePatches();)
+					STD_XBOX_ONLY(GiveUp();)
+					STD_XBOX_ONLY(return eCheck;)
+			STD_XBOX_ONLY(})
+		STD_XBOX_ONLY(})
+		STD_XBOX_ONLY(if (nActualOutputSamples % pMinor->m_NumChannels))
+		STD_XBOX_ONLY({)
+			// X360 sample-alignment diagnostic sits at line 603.
+			STD_XBOX_ONLY(STDAUDIO_DEBUG(*TString("Ogg sample output not alignable; aborting playback on %s", m_pParentPlayer->GetFileName())); ReleasePatches(); GiveUp(); })
+					// PC default branch of switch(eCheck) sits at line 605.
+					STD_PC_ONLY(STDAUDIO_DEBUG("Ogg type check failed");)
+					STD_PC_ONLY(ReleasePatches();)
+					STD_PC_ONLY(GiveUp();)
+					STD_PC_ONLY(return eCheck;)
+			STD_PC_ONLY(})
+		STD_PC_ONLY(})
+		STD_PC_ONLY(if (nActualOutputSamples % pMinor->m_NumChannels))
+		STD_PC_ONLY({)
+			// PC sample-alignment diagnostic sits at line 614.
+			STD_PC_ONLY(STDAUDIO_DEBUG(*TString("Ogg sample output not alignable; aborting playback on %s", m_pParentPlayer->GetFileName()));)
+			STD_PC_ONLY(ReleasePatches();)
+			STD_PC_ONLY(GiveUp();)
+		STD_PC_ONLY(})
 		nBytesDecoded = ov_read(m_pVorbisFile, m_pVorbisBuffer, nActualOutputSamples * sizeof(short), reinterpret_cast<int*>(&nLogicalBitstream));
 		StdAudioPoolSet(0);
 		eCheck = ValidateOggVorbisRead(nBytesDecoded);
@@ -640,53 +650,54 @@ StdAudio::SA_ERROR StdAudio::StdAudioDecoderOGG::Heartbeat(const double& timeToW
 
 
 
-
-
-
-
-
-
-
-
-
-
-				STDAUDIO_DEBUG("Out of pool memory");
-				GiveUp();
-			}
-			m_pParentPlayer->DecoderLooped();
-			continue;
-		}
-
-		if (eCheck == SA_INFORMATION_OGG_END_OF_SOURCE)
-		{
-			if (m_pParentPlayer)
-				m_pParentPlayer->Stop();
-			break;
-		}
-
+				STD_XBOX_ONLY(STDAUDIO_DEBUG("Out of pool memory");)
+				STD_XBOX_ONLY(GiveUp();)
+			STD_XBOX_ONLY(})
+			STD_XBOX_ONLY(m_pParentPlayer->DecoderLooped();)
+			STD_XBOX_ONLY(continue;)
+		STD_XBOX_ONLY(})
+		STD_XBOX_ONLY(if (eCheck == SA_INFORMATION_OGG_END_OF_SOURCE))
+		STD_XBOX_ONLY({)
+			STD_XBOX_ONLY(if (m_pParentPlayer))
+				STD_XBOX_ONLY(m_pParentPlayer->Stop();)
+			STD_XBOX_ONLY(break; })
+				STD_PC_ONLY(STDAUDIO_DEBUG("Out of pool memory");)
+				STD_PC_ONLY(GiveUp();)
+			STD_PC_ONLY(})
+			STD_PC_ONLY(m_pParentPlayer->DecoderLooped();)
+			STD_PC_ONLY(continue;)
+		STD_PC_ONLY(})
+		STD_PC_ONLY(if (eCheck == SA_INFORMATION_OGG_END_OF_SOURCE))
+		STD_PC_ONLY({)
+			STD_PC_ONLY(if (m_pParentPlayer))
+				STD_PC_ONLY(m_pParentPlayer->Stop();)
+			STD_PC_ONLY(break;)
+		STD_PC_ONLY(})
 		if (IsError(eCheck))
 		{
-
-
-
-
-
-
-
-
-
-			STDAUDIO_DEBUG("Ogg read check failed");
-			ReleasePatches();
-			return SA_ERROR_PATCH_EMPTY;
-		}
-
-		if (nBytesDecoded > nActualOutputSamples * sizeof(short) * pMinor->m_NumChannels)
-		{
-			STDAUDIO_DEBUG(*TString("Huge buffer returned from OGG: %d bytes requested, giving up on this source", nBytesDecoded));
-			ReleasePatches();
-			GiveUp();
-			return SA_ERROR_PATCH_EMPTY;
-		}
+			STD_XBOX_ONLY(STDAUDIO_DEBUG("Ogg read check failed");)
+			STD_XBOX_ONLY(ReleasePatches();)
+			STD_XBOX_ONLY(return SA_ERROR_PATCH_EMPTY;)
+		STD_XBOX_ONLY(})
+		STD_XBOX_ONLY(if (nBytesDecoded > nActualOutputSamples * sizeof(short) * pMinor->m_NumChannels))
+		STD_XBOX_ONLY({)
+			// X360 huge-buffer diagnostic sits at line 685.
+			STD_XBOX_ONLY(STDAUDIO_DEBUG(*TString("Huge buffer returned from OGG: %d bytes requested, giving up on this source", nBytesDecoded));)
+			STD_XBOX_ONLY(ReleasePatches();)
+			STD_XBOX_ONLY(GiveUp();)
+			STD_XBOX_ONLY(return SA_ERROR_PATCH_EMPTY; })
+			STD_PC_ONLY(STDAUDIO_DEBUG("Ogg read check failed");)
+			STD_PC_ONLY(ReleasePatches();)
+			STD_PC_ONLY(return SA_ERROR_PATCH_EMPTY;)
+		STD_PC_ONLY(})
+		STD_PC_ONLY(if (nBytesDecoded > nActualOutputSamples * sizeof(short) * pMinor->m_NumChannels))
+		STD_PC_ONLY({)
+			// PC huge-buffer diagnostic sits at line 696.
+			STD_PC_ONLY(STDAUDIO_DEBUG(*TString("Huge buffer returned from OGG: %d bytes requested, giving up on this source", nBytesDecoded));)
+			STD_PC_ONLY(ReleasePatches();)
+			STD_PC_ONLY(GiveUp();)
+			STD_PC_ONLY(return SA_ERROR_PATCH_EMPTY;)
+		STD_PC_ONLY(})
 
 		nSamplesDecoded = nBytesDecoded / sizeof(short);
 		float fConvertInt16ToFloatVoltage = s_fInt16ToFloatVoltage;

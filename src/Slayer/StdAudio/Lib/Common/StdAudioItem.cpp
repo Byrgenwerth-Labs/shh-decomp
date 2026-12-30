@@ -98,28 +98,29 @@ StdAudioItem::StdAudioItem() // FUNCTION: SHH 0x10c412b0 // FUNCTION: SHH360 0x8
 
 StdAudioItem::~StdAudioItem() // FUNCTION: SHH 0x10c41420 // FUNCTION: SHH360 0x82bc4d58
 {
+#ifdef _XBOX
+	if (!m_pContext)
+		STDAUDIO_DEBUG("Item never associated with a context!");
+	if (m_pContext && m_Id > m_pContext->m_NextAvailableId)
+	{
+		STDAUDIO_DEBUG("m_Id is insane!  Memory stomp?!");
+	}
+#else
 	if (!m_pContext)
 	{
 		STDAUDIO_DEBUG("Item never associated with a context!");
 	}
 	if (m_pContext && m_Id > m_pContext->m_NextAvailableId)
 		STDAUDIO_DEBUG("m_Id is insane!  Memory stomp?!");
-
+#endif
 	if (m_pContext && m_Type != SA_ITEM_CONTEXT)
 		m_pContext->HandleRemoval(this);
-
 	Lock();
 	// The PC destructor reads the size even though it no longer logs it.
 	unsigned int nSize = m_Size;
 	m_Id = SA_ERROR_NOT_AN_ITEM;
 	m_pContext = 0;
 }
-
-
-
-
-
-
 
 int StdAudioItem::MoveToContext(StdAudioContext& context, THashMulti<int>& idHash) // FUNCTION: SHH 0x10c41580 // FUNCTION: SHH360 0x82bc48a0
 {
@@ -138,28 +139,27 @@ int StdAudioItem::MoveToContext(StdAudioContext& context, THashMulti<int>& idHas
 	}
 	return m_Id;
 }
-#ifndef _XBOX
-#include "../PC-Win32/StdAudioChecksum.inl"
-#endif
-
 
 SA_ERROR StdAudioItem::Lock() // FUNCTION: SHH 0x10c41720 // FUNCTION: SHH360 0x82bc4928
 {
 	return m_Lock.Lock(m_Id);
 }
 
-SA_ERROR StdAudioItem::LockTurn() // FUNCTION: SHH 0x10c41740 // FUNCTION: SHH360 0x82bc4938
+
+
+
+
+#ifdef _XBOX
+SA_ERROR StdAudioItem::LockTurn() // FUNCTION: SHH360 0x82bc4938
 {
 	if (!m_Id)
 	{
-
-
 		STDAUDIO_DEBUG("Attempting to lock a null item!");
 		return SA_ERROR_NOT_AN_ITEM;
 	}
 	if (IsError(m_Id))
 	{
-
+		// X360 invalid-item diagnostic sits at line 163.
 		STDAUDIO_DEBUG("Attempting to lock an invalid item!");
 		return static_cast<SA_ERROR>(m_Id);
 	}
@@ -173,26 +173,26 @@ SA_ERROR StdAudioItem::LockTurn() // FUNCTION: SHH 0x10c41740 // FUNCTION: SHH36
 		}
 		StdAudioRest::Rest();
 	}
-
-#ifndef _XBOX
-	if (IsError(m_Id))
-	{
-		STDAUDIO_DEBUG("Locked an invalid item -- possible stomp on the lock");
-		return static_cast<SA_ERROR>(m_Id);
-	}
-#endif
 	return status;
 }
-SA_ERROR StdAudioItem::Unlock() // FUNCTION: SHH 0x10c418e0 // FUNCTION: SHH360 0x82bc4a48
-{
-	return m_Lock.Unlock();
-}
+#endif
+SA_ERROR StdAudioItem::Unlock() { return m_Lock.Unlock(); } // FUNCTION: SHH 0x10c418e0 // FUNCTION: SHH360 0x82bc4a48
 SA_ERROR StdAudioItem::Lock(const StdAudioString nameToFind) // FUNCTION: SHH 0x10c41900 // FUNCTION: SHH360 0x82bc4a50
 {
-	if (m_Name == nameToFind)
-		return m_Lock.Lock(m_Id);
+	if (m_Name == nameToFind) return m_Lock.Lock(m_Id);
 	return SA_ERROR_NOT_FOUND;
 }
+int StdAudioItem::Find(const int idToFind) // FUNCTION: SHH 0x10c41990 // FUNCTION: SHH360 0x82bc4ac8
+{
+	if (m_Id == idToFind) return m_Id;
+	return SA_ERROR_NOT_FOUND;
+}
+int StdAudioItem::Find(const StdAudioString nameToFind) // FUNCTION: SHH 0x10c419c0 // FUNCTION: SHH360 0x82bc4ae0
+{
+	if (m_Name == nameToFind) return m_Id;
+	return SA_ERROR_NOT_FOUND;
+}
+#ifdef _XBOX
 template <class T>
 T* StdAudioItem::Lock(int idToFind)
 {
@@ -209,147 +209,223 @@ T* StdAudioItem::Lock(int idToFind)
 	}
 	return pItem;
 }
+#endif
 
-int StdAudioItem::Find(const int idToFind) // FUNCTION: SHH 0x10c41990 // FUNCTION: SHH360 0x82bc4ac8
+
+
+#ifndef _XBOX
+SA_ERROR StdAudioItem::LockTurn() // FUNCTION: SHH 0x10c41740
 {
-	if (m_Id == idToFind)
-		return m_Id;
-	return SA_ERROR_NOT_FOUND;
-}
-
-int StdAudioItem::Find(const StdAudioString nameToFind) // FUNCTION: SHH 0x10c419c0 // FUNCTION: SHH360 0x82bc4ae0
-{
-	if (m_Name == nameToFind)
-		return m_Id;
-	return SA_ERROR_NOT_FOUND;
-}
-
-SA_ERROR StdAudioItem::SetName(StdAudioString newName) // FUNCTION: SHH 0x10c41a50 // FUNCTION: SHH360 0x82bc4b48
-{
-	if (m_Type != SA_ITEM_CONTEXT)
-		m_pContext->Remove(this);
-
-	m_Name = newName;
-
-	if (m_Type != SA_ITEM_CONTEXT)
-		m_pContext->Insert(this);
-	return SA_ERROR_OK;
-}
-
-
-
-
-
-
-
-
-
-
-SA_ERROR StdAudioItem::SetID(int id) // FUNCTION: SHH 0x10c41ae0 // FUNCTION: SHH360 0x82bc4bc8
-{
-	if (m_Type != SA_ITEM_CONTEXT)
+	if (!m_Id)
 	{
-		if (IsError(m_pContext->Remove(this)))
-		{
-			STDAUDIO_DEBUG("SetID could not remove previous ID from context");
-		}
+		STDAUDIO_DEBUG("Attempting to lock a null item!");
+		return SA_ERROR_NOT_AN_ITEM;
 	}
+	if (IsError(m_Id))
+	{
+		// PC invalid-item diagnostic sits at line 227.
+		STDAUDIO_DEBUG("Attempting to lock an invalid item!");
+		return static_cast<SA_ERROR>(m_Id);
+	}
+	SA_ERROR status;
+	// Spin until the lock is acquired or the item becomes invalid.
+	while ((status = m_Lock.Lock(m_Id)) == SA_ERROR_CANNOT_LOCK)
+	{
+		if (IsError(m_Id))
+		{
+			STDAUDIO_DEBUG("Attempting to lock an invalid item!");
+			return static_cast<SA_ERROR>(m_Id);
+		}
+		StdAudioRest::Rest();
+	}
+	// Verify the item was not invalidated while waiting on the lock.
+	if (IsError(m_Id))
+	{
+		// PC lock-stomp diagnostic sits at line 245.
+		STDAUDIO_DEBUG("Locked an invalid item -- possible stomp on the lock");
+		return static_cast<SA_ERROR>(m_Id);
+	}
+	return status;
+}
+#else
+SA_ERROR StdAudioItem::SetID(int id) // FUNCTION: SHH360 0x82bc4bc8
+{
+	if (m_Type != SA_ITEM_CONTEXT) { if (IsError(m_pContext->Remove(this))) {
+		STDAUDIO_DEBUG("SetID could not remove previous ID from context");
+	} }
 	m_Id = id;
 	if (m_Type != SA_ITEM_CONTEXT)
 	{
 		if (IsError(m_pContext->Insert(this)))
+		{
 			STDAUDIO_DEBUG("SetID could not insert new ID into context");
+		}
 	}
 	return SA_ERROR_OK;
 }
+#endif
 
+
+
+
+#ifndef _XBOX
+template <class T>
+T* StdAudioItem::Lock(int idToFind)
+{
+	if (!m_pContext)
+		return reinterpret_cast<T*>(SA_ERROR_NO_CONTEXT);
+	if (IsError(idToFind) || !idToFind)
+		return reinterpret_cast<T*>(SA_ERROR_NOT_AN_ITEM);
+	T* pItem = m_pContext->Lock<T>(idToFind);
+	if (IsError(pItem))
+		return pItem;
+	if (idToFind != pItem->m_Id)
+	{
+		STDAUDIO_DEBUG("Id mismatch!");
+	}
+	return pItem;
+}
+#endif
+SA_ERROR StdAudioItem::SetName(StdAudioString newName) // FUNCTION: SHH 0x10c41a50 // FUNCTION: SHH360 0x82bc4b48
+{
+	if (m_Type != SA_ITEM_CONTEXT)
+		m_pContext->Remove(this);
+	m_Name = newName;
+	if (m_Type != SA_ITEM_CONTEXT)
+		m_pContext->Insert(this);
+	return SA_ERROR_OK;
+}
 StdAudioString StdAudioItem::GetName() // FUNCTION: SHH 0x10c41bd0 // FUNCTION: SHH360 0x82bc4ca8
 {
 	if (m_Name.IsEmpty())
 		return StdAudioString(s_EmptyName);
 	return m_Name;
 }
-
 SA_ERROR StdAudioItem::SetPriority(unsigned int nPriority) // FUNCTION: SHH 0x10c41c30 // FUNCTION: SHH360 0x82bc4d10
 {
 	m_nPriority = static_cast<unsigned char>(nPriority);
 	return SA_ERROR_OK;
 }
-
 unsigned int StdAudioItem::GetPriority() // FUNCTION: SHH 0x10c41c50 // FUNCTION: SHH360 0x82bc4d20
 {
 	return m_nPriority;
 }
-
 SA_ERROR StdAudioItem::CreatePossessions() // FUNCTION: SHH 0x10c41c70 // FUNCTION: SHH360 0x82bc4d28
 {
 	m_bPossessionsCreated = true;
 	return SA_ERROR_OK;
 }
-
 bool StdAudioItem::PossessionsExist() // FUNCTION: SHH 0x10c41c90 // FUNCTION: SHH360 0x82bc4d40
 {
 	return m_bPossessionsCreated;
 }
 
-void StdAudioItem::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10c41cb0 // The existing XML_Attr dispatch expands differently from the retail stream helpers. // FUNCTION: SHH360 0x82bc9748
+
+#ifndef _XBOX
+SA_ERROR StdAudioItem::SetID(int id) // FUNCTION: SHH 0x10c41ae0
 {
-	int oldId = m_Id;
-	if (f.XML_IsReading() && m_Type != SA_ITEM_CONTEXT)
-		m_pContext->Remove(this);
-
-	if (!f.XML_IsReading())
+	if (m_Type != SA_ITEM_CONTEXT)
 	{
-		TString name(*m_Name);
-		f.XML_Attr("Name", name);
-		m_Name = name.GetBufPtr();
+		if (IsError(m_pContext->Remove(this)))
+			STDAUDIO_DEBUG("SetID could not remove previous ID from context");
 	}
-	if (m_Name == "None")
-		m_Name = s_EmptyName;
+	m_Id = id;
+	if (m_Type != SA_ITEM_CONTEXT)
+	{
+		if (IsError(m_pContext->Insert(this)))
+		{
+			STDAUDIO_DEBUG("SetID could not insert new ID into context");
+		}
+	}
+	return SA_ERROR_OK;
+}
+#else
+void StdAudioItem::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH360 0x82bc9748
+{
+	int oldId = m_Id; if (f.XML_IsReading() && m_Type != SA_ITEM_CONTEXT) m_pContext->Remove(this);
+	if (!f.XML_IsReading()) { TString name(*m_Name); f.XML_Attr("Name", name); m_Name = name.GetBufPtr(); }
+	if (m_Name == "None") m_Name = s_EmptyName;
+	f.XML_Attr("ID", reinterpret_cast<unsigned int&>(m_Id));
+	f.XML_Attr("Priority", reinterpret_cast<unsigned int&>(m_nPriority));
+	if (f.XML_IsReading() && m_Type != SA_ITEM_CONTEXT) { StdAudioItem* pItem = LockTurn<StdAudioItem>(m_Id);
+		if (!IsError(pItem) && pItem != this) { if (m_Type != pItem->m_Type)
+			STDAUDIO_DEBUG(*TString("Object type changed during serialization on item %d", m_Id));
+			delete pItem;
+		}
+		else if (!IsError(pItem))
+		{
+			pItem->Unlock();
+		}
+		m_pContext->Insert(this);
+	}
+}
+#endif
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+#ifdef _XBOX
+void StdAudioItem::DumpToDebug() // FUNCTION: SHH360 0x82bc4e70
+{
+	STDAUDIO_DEBUG(*TString("id %d, name %s, type %s", m_Id, m_Name != "" ? *m_Name : "None", g_ItemTypeMap[m_Type]));
+}
+#else
+unsigned long StdAudio::StdAudioAdlerChecksum(const char* pData, unsigned int length) // FUNCTION: SHH 0x10c41600
+{
+	unsigned long a = 1;
+	unsigned long b = 0;
+	while (length > 0)
+	{
+		unsigned int n = length > ADLER_BLOCK_LENGTH ? ADLER_BLOCK_LENGTH : length;
+		length -= n;
+		do { a += *pData++; b += a; } while (--n);
+		a %= ADLER_MODULUS;
+		b %= ADLER_MODULUS;
+	}
+	return (b << 16) | a;
+}
+unsigned int StdAudioItem::CalculateChecksum() // FUNCTION: SHH 0x10c416a0
+{
+	// The original starts the checksum after its own field and uses the recorded item size.
+	return StdAudioAdlerChecksum(reinterpret_cast<const char*>(&m_Lock), m_Size);
+}
+SA_ERROR StdAudioItem::UpdateChecksum() // FUNCTION: SHH 0x10c416d0
+{
+	m_Checksum = CalculateChecksum();
+	return SA_ERROR_OK;
+}
+SA_ERROR StdAudioItem::VerifyChecksum() // FUNCTION: SHH 0x10c416f0
+{
+	if (CalculateChecksum() != m_Checksum)
+		return SA_ERROR_CHECKSUM_FAILED;
+	return SA_ERROR_OK;
+}
+void StdAudioItem::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10c41cb0 // The existing XML_Attr dispatch expands differently from the retail stream helpers.
+{
+	int oldId = m_Id; if (f.XML_IsReading() && m_Type != SA_ITEM_CONTEXT) m_pContext->Remove(this);
+	if (!f.XML_IsReading()) { TString name(*m_Name); f.XML_Attr("Name", name); m_Name = name.GetBufPtr(); }
+	if (m_Name == "None") m_Name = s_EmptyName;
 	f.XML_Attr("ID", reinterpret_cast<unsigned int&>(m_Id));
 	// The PC serializer passes both fields through the unsigned integer attribute overload.
 	f.XML_Attr("Priority", reinterpret_cast<unsigned int&>(m_nPriority));
-
-	if (f.XML_IsReading() && m_Type != SA_ITEM_CONTEXT)
-	{
-		StdAudioItem* pItem = LockTurn<StdAudioItem>(m_Id);
-		if (!IsError(pItem) && pItem != this)
-		{
-			if (m_Type != pItem->m_Type)
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-				STDAUDIO_DEBUG(*TString("Object type changed during serialization on item %d", m_Id));
+	if (f.XML_IsReading() && m_Type != SA_ITEM_CONTEXT) { StdAudioItem* pItem = LockTurn<StdAudioItem>(m_Id);
+		if (!IsError(pItem) && pItem != this) { if (m_Type != pItem->m_Type)
+			STDAUDIO_DEBUG(*TString("Object type changed during serialization on item %d", m_Id));
 			delete pItem;
 		}
 		else if (!IsError(pItem))
@@ -380,10 +456,11 @@ void StdAudioItem::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10
 
 
 
-void StdAudioItem::DumpToDebug() // FUNCTION: SHH 0x10c41f60 // FUNCTION: SHH360 0x82bc4e70
+void StdAudioItem::DumpToDebug() // FUNCTION: SHH 0x10c41f60
 {
 	STDAUDIO_DEBUG(*TString("id %d, name %s, type %s", m_Id, m_Name != "" ? *m_Name : "None", g_ItemTypeMap[m_Type]));
 }
+#endif
 
 // FUNCTION: SHH 0x10c42530 ??_GStdAudioItem@StdAudio@@UAEPAXI@Z // FUNCTION: SHH360 0x82bc7f58
 // FUNCTION: SHH 0x10c42570 ??$Lock@UStdAudioGroup@StdAudio@@@StdAudioItem@StdAudio@@QAEPAUStdAudioGroup@1@H@Z // FUNCTION: SHH360 0x82bc7fa8
