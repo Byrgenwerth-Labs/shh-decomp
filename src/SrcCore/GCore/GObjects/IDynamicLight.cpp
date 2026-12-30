@@ -158,7 +158,7 @@ void IOmniLight::Prop_Serialize() // FUNCTION: SHH 0x10295e50 // FUNCTION: SHH36
 	IDynamicLight::Prop_Serialize();
 }
 
-bool IOmniLight::Init() // FUNCTION: SHH 0x10295ea0 // STUB: SHH360 0x8237cb30
+bool IOmniLight::Init() // FUNCTION: SHH 0x10295ea0 // FUNCTION: SHH360 0x8237cb30
 {
 	if (!IDynamicLight::Init())
 		return false;

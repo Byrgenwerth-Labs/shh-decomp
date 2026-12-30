@@ -20,7 +20,7 @@ INSTANCE_IMPLEMENT(IInvestigationPuzzle_Keypad, IInvestigationPuzzleController) 
 // GLOBAL: SHH 0x11def83c
 TArray<TString> IInvestigationPuzzle_Keypad::s_dVariableArray;
 static inline TEInterface* IEngine() { return IStandard->base.pIF; }
-
+#include "GCoreReal.h"
 
 
 
@@ -334,15 +334,16 @@ void IInvestigationPuzzle_Keypad::SetSolutionFromVariables() // FUNCTION: SHH 0x
 
 
 
-
-
-
-
-void IInvestigationPuzzle_Keypad::PressButton(const TXML2DGridLocation& location) // FUNCTION: SHH 0x10e84880 // STUB: SHH360 0x82b68a48
+void IInvestigationPuzzle_Keypad::PressButton(const TXML2DGridLocation& location) // FUNCTION: SHH 0x10e84880 // FUNCTION: SHH360 0x82b68a48
 {
 	m_pButton = GetPuzzleControllerData()->GetButton(location);
+#ifdef _XBOX
 	ASSERT(m_pButton);
-	TVector offset(0.0f, 0.0f, GetPuzzleControllerData()->m_offsetDistance * -1.0);
+#else
+
+	ASSERT(m_pButton);
+#endif
+	TVector offset(0.0f, 0.0f, GetPuzzleControllerData()->m_offsetDistance * -GCORE_REAL(1.0));
 	TMatrix4 oldLocation = m_pButton->m_pMesh->m_pModel->GetWorldTransform();
 	TMatrix4 newLocation = oldLocation;
 	TVector worldOffset;
@@ -352,7 +353,6 @@ void IInvestigationPuzzle_Keypad::PressButton(const TXML2DGridLocation& location
 	m_bMeshMovementPaused = true;
 	m_bInAction = true;
 }
-
 void IInvestigationPuzzle_Keypad::UnpressButton() // FUNCTION: SHH 0x10e84a60 // STUB: SHH360 0x82b67bf0
 {
 	ASSERT(m_pButton);

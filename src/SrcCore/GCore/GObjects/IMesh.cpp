@@ -1484,7 +1484,7 @@ bool IMeshVariationManager::InitXML() // FUNCTION: SHH 0x1041f340 // FUNCTION: S
 
 
 
-bool IMesh::ModifiesPath(const unsigned char& flags, const TVector& v1, const TVector& v2) // FUNCTION: SHH 0x1041e3a0 // STUB: SHH360 0x8248a888
+bool IMesh::ModifiesPath(const unsigned char& flags, const TVector& v1, const TVector& v2) // FUNCTION: SHH 0x1041e3a0 // FUNCTION: SHH360 0x8248a888
 {
 	TCollision coll;
 	if (flags & 2)
@@ -1504,13 +1504,13 @@ bool IMesh::ModifiesPath(const unsigned char& flags, const TVector& v1, const TV
 	if (v1.z < pos.z - 100.0f && v2.z < pos.z - 100.0f)
 		return false;
 
-
-
-
-
+#ifdef _XBOX
 	ASSERTMSG((v1).ValidNumbers(), TErrorString("Invalid Vector: %.2f, %.2f, %.2f - Line %i - %s", (v1).x, (v1).y, (v1).z, __LINE__, __FILE__));
 	ASSERTMSG((v2).ValidNumbers(), TErrorString("Invalid Vector: %.2f, %.2f, %.2f - Line %i - %s", (v2).x, (v2).y, (v2).z, __LINE__, __FILE__));
-
+#else
+	ASSERTMSG((v1).ValidNumbers(), TErrorString("Invalid Vector: %.2f, %.2f, %.2f - Line %i - %s", (v1).x, (v1).y, (v1).z, __LINE__, __FILE__));
+	ASSERTMSG((v2).ValidNumbers(), TErrorString("Invalid Vector: %.2f, %.2f, %.2f - Line %i - %s", (v2).x, (v2).y, (v2).z, __LINE__, __FILE__));
+#endif
 	TCollision ground1, ground2;
 	if (!TGO::TestCollision_LineTrace(ground1, v1 + TVector(0.0f, 6.0f, 0.0f), v1 - TVector(0.0f, 120.0f, 0.0f), 0.0f, 0x6001c, 0, 0))
 		return false;
@@ -1522,13 +1522,13 @@ bool IMesh::ModifiesPath(const unsigned char& flags, const TVector& v1, const TV
 
 	ground1.contactPoint.y += 12.0f;
 	ground2.contactPoint.y += 12.0f;
-
-
-
-
+#ifdef _XBOX
 	ASSERTMSG((ground1.contactPoint).ValidNumbers(), TErrorString("Invalid Vector: %.2f, %.2f, %.2f - Line %i - %s", (ground1.contactPoint).x, (ground1.contactPoint).y, (ground1.contactPoint).z, __LINE__, __FILE__));
 	ASSERTMSG((ground2.contactPoint).ValidNumbers(), TErrorString("Invalid Vector: %.2f, %.2f, %.2f - Line %i - %s", (ground2.contactPoint).x, (ground2.contactPoint).y, (ground2.contactPoint).z, __LINE__, __FILE__));
-
+#else
+	ASSERTMSG((ground1.contactPoint).ValidNumbers(), TErrorString("Invalid Vector: %.2f, %.2f, %.2f - Line %i - %s", (ground1.contactPoint).x, (ground1.contactPoint).y, (ground1.contactPoint).z, __LINE__, __FILE__));
+	ASSERTMSG((ground2.contactPoint).ValidNumbers(), TErrorString("Invalid Vector: %.2f, %.2f, %.2f - Line %i - %s", (ground2.contactPoint).x, (ground2.contactPoint).y, (ground2.contactPoint).z, __LINE__, __FILE__));
+#endif
 	if (TGO::TestCollision_LineTrace(this, coll, ground1.contactPoint, ground2.contactPoint, 8.0f, -1, false))
 		return true;
 	coll.Reset();

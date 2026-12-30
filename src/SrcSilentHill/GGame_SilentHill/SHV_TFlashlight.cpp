@@ -878,7 +878,7 @@ void TFlashlight::SetOmniPosition() // FUNCTION: SHH 0x10e4ed80 // FUNCTION: SHH
 	}
 }
 
-void TFlashlight::SetPerPixelSpotPosition() // FUNCTION: SHH 0x10e4f190 // STUB: SHH360 0x82b431d8
+void TFlashlight::SetPerPixelSpotPosition() // FUNCTION: SHH 0x10e4f190 // FUNCTION: SHH360 0x82b431d8
 {
 	m_pSpotLight->SetPosition(m_CurSourceMtx.rl);
 	m_pSpotLight->SetDirection(m_CurDirection);

@@ -27,15 +27,15 @@ IInvestigationPuzzle_BlockSlider::~IInvestigationPuzzle_BlockSlider() // FUNCTIO
 }
 
 #include "SHV_UIScript.h"
+#ifdef _XBOX
+#include "SHV_SHELL_GameScript.h"
+#endif
 #include "StdMathBound.h"
 #include "../../Slayer/Engine/eGraphics/Geometry/rndModel.h"
 void IInvestigationPuzzle_BlockSlider::Prop_Serialize() // FUNCTION: SHH 0x10e76900 // FUNCTION: SHH360 0x82b5ec90
 {
 	Parent::Prop_Serialize();
 }
-
-
-
 
 
 
@@ -1223,7 +1223,7 @@ void IInvestigationPuzzle_BlockSlider::Tick(const TGTickParams& params) // FUNCT
 		IInvestigationPuzzleController::End();
 }
 
-void IInvestigationPuzzle_BlockSlider::DisplayActions() // FUNCTION: SHH 0x10e76be0 // STUB: SHH360 0x82b60ff0
+void IInvestigationPuzzle_BlockSlider::DisplayActions() // FUNCTION: SHH 0x10e76be0 // FUNCTION: SHH360 0x82b60ff0
 {
 	if (m_bSolved)
 	{
@@ -1234,8 +1234,15 @@ void IInvestigationPuzzle_BlockSlider::DisplayActions() // FUNCTION: SHH 0x10e76
 			m_nDisplayState = 0;
 			break;
 		}
+#ifdef _XBOX
+		return;
+#endif
 	}
+#ifdef _XBOX
+	if (!IsThisControllerActive())
+#else
 	else if (!IsThisControllerActive())
+#endif
 	{
 		switch (m_nDisplayState)
 		{
@@ -1244,10 +1251,17 @@ void IInvestigationPuzzle_BlockSlider::DisplayActions() // FUNCTION: SHH 0x10e76
 			m_nDisplayState = 0;
 			break;
 		}
+#ifdef _XBOX
+		return;
+#endif
 	}
+#ifndef _XBOX
 	else
+#endif
 	{
+#ifndef _XBOX
 		_UI::IUIManager* pUI = _UI::IUIManager::Instance();
+#endif
 		TIDString tidsItemSelect("IDS_INVESTIGATION_SLIDER_SELECT");
 		TIDString tidsItemMove("IDS_INVESTIGATION_SLIDER_MOVE");
 		TIDString tidsBack("IDS_INVESTIGATION_WIRE_BACK");
@@ -1255,6 +1269,13 @@ void IInvestigationPuzzle_BlockSlider::DisplayActions() // FUNCTION: SHH 0x10e76
 		{
 		case 0:
 			m_nDisplayState = 1;
+#ifdef _XBOX
+			TArray<TUIHelpButtonData> dButtonList;
+			dButtonList.Add(TUIHelpButtonData(0, tidsItemMove));
+			dButtonList.Add(TUIHelpButtonData(20, tidsItemSelect));
+			dButtonList.Add(TUIHelpButtonData(6, tidsBack));
+			static_cast<_UI::ISilentHillUIManager*>(_UI::ISilentHillUIManager::GetSingleton())->GetSilentHillUIScript()->HelpButton_Activate(dButtonList);
+#endif
 			break;
 		}
 	}
@@ -1278,9 +1299,13 @@ void IInvestigationPuzzle_BlockSlider::HighlightPiece(const TGTickParams& params
 	}
 }
 
+#ifdef _XBOX
+static const float DEGREES_TO_RADIANS = 0.017453292f;
+#else
 static const double DEGREES_TO_RADIANS = 0.017453292f;
+#endif
 
-void TXMLBlockSliderPiece::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10e794b0 // STUB: SHH360 0x82b63a20
+void TXMLBlockSliderPiece::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10e794b0 // FUNCTION: SHH360 0x82b63a20
 {
 	f.XML_Attr("MeshName", m_meshName);
 	f.XML_Element("PieceShape", m_shape);

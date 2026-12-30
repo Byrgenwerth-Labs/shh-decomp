@@ -297,41 +297,42 @@ bool TSwarmAttachmentManager::Attach() // FUNCTION: SHH 0x10ce98f0 // STUB: SHH3
 	}
 	return false;
 }
-
-
-
-
-
-
-bool TSwarmAttachmentManager::DetachBugOnAttachment(int bone) // FUNCTION: SHH 0x10ce9b80 // STUB: SHH360 0x82a4e480
+bool TSwarmAttachmentManager::DetachBugOnAttachment(int bone) // FUNCTION: SHH 0x10ce9b80 // FUNCTION: SHH360 0x82a4e480
 {
+#ifdef _XBOX
+	if (bone < 0) return false;
+	ASSERTMSG(bone >= 0 && bone < sm_bones.Length(), "invalid bone id in TSwarmAttachmentManager::DetachBugOnAttachment");
+#else
 	if (bone < 0)
 		return false;
-	ASSERTMSG(bone >= 0 && bone < sm_bones.Length(), "invalid bone id in TSwarmAttachmentManager::DetachBugOnAttachment");
+
+	ASSERTMSG(bone >= 0 && bone < sm_bones.Length(),
+		"invalid bone id in TSwarmAttachmentManager::DetachBugOnAttachment");
+#endif
 	if (bone < 0 || bone >= sm_bones.Length())
 		return false;
 	TSwarmBone& theBone = sm_bones[bone];
 	if (theBone.GetClaimed())
 	{
 		ICharacter* pBug = rtti_cast<ICharacter>(TGO::GetObject(theBone.GetClaimed(), false));
-		if (pBug)
-			pBug->Phys_RemoveController();
+		if (pBug) pBug->Phys_RemoveController();
 	}
 	theBone.SetOccupant(0);
 	theBone.SetClaimed(0);
 	m_flyingToBone = -1;
 	return true;
 }
-
-
-
-
-
-
-
-void TSwarmAttachmentManager::ClaimOrUnClaimBone(bool claim, int bone) // FUNCTION: SHH 0x10ce9cd0 // STUB: SHH360 0x82a4e578
+void TSwarmAttachmentManager::ClaimOrUnClaimBone(bool claim, int bone) // FUNCTION: SHH 0x10ce9cd0 // FUNCTION: SHH360 0x82a4e578
 {
+#ifdef _XBOX
 	ASSERTMSG(bone >= 0 && bone < sm_bones.Length(), "invalid bone id in TSwarmAttachmentManager::ClaimOrUnClaimBone");
+#else
+
+
+
+	ASSERTMSG(bone >= 0 && bone < sm_bones.Length(),
+		"invalid bone id in TSwarmAttachmentManager::ClaimOrUnClaimBone");
+#endif
 	if (bone < 0 || bone >= sm_bones.Length())
 		return;
 	TSwarmBone& theBone = sm_bones[bone];
@@ -340,7 +341,6 @@ void TSwarmAttachmentManager::ClaimOrUnClaimBone(bool claim, int bone) // FUNCTI
 	else
 		theBone.SetClaimed(0);
 }
-
 
 
 

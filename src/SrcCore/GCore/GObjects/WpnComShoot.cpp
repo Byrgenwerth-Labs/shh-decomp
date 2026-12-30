@@ -18,7 +18,7 @@
 #include "StdMathMatrix.h"
 #include "../../GMesh/GMAttachment.h"
 #include "../../GMesh/GMMesh.h"
-
+#include "GCoreReal.h"
 
 
 
@@ -61,7 +61,7 @@ TWeaponComponentShoot::~TWeaponComponentShoot() // FUNCTION: SHH 0x104673e0 // F
 
 
 
-bool TWeaponComponentShoot::BeginAction(const int actionToFulfill, void* actionData) // FUNCTION: SHH 0x10467530 // STUB: SHH360 0x824bdba8
+bool TWeaponComponentShoot::BeginAction(const int actionToFulfill, void* actionData) // FUNCTION: SHH 0x10467530 // FUNCTION: SHH360 0x824bdba8
 {
 	switch (actionToFulfill)
 	{
@@ -109,21 +109,33 @@ bool TWeaponComponentShoot::BeginAction(const int actionToFulfill, void* actionD
 			bool bFound = false;
 			for (; iRangeIndex < m_ShootRangeInformation.Length(); ++iRangeIndex)
 			{
+#ifdef _XBOX
+				if (fDistSq < m_ShootRangeInformation[iRangeIndex].m_RangeLimit * m_ShootRangeInformation[iRangeIndex].m_RangeLimit)
+#else
 				if (m_ShootRangeInformation[iRangeIndex].m_RangeLimit * m_ShootRangeInformation[iRangeIndex].m_RangeLimit > fDistSq)
+#endif
 				{
 					bFound = true;
 					break;
 				}
 			}
 
+#ifdef _XBOX
+			if (!bFound)
+				ammoInfo.m_accuracy = TGO::GetPlayer() == GetOwner() ? 1.0f : 0.0f;
+			else
+#else
 			if (iRangeIndex >= 0 && iRangeIndex < m_ShootRangeInformation.Length())
+#endif
 			{
 				ammoInfo.m_accuracy = m_ShootRangeInformation[iRangeIndex].m_AccuracyInRange * GetOwner()->m_accuracyMod.GetCur() * fAccuracyMod * pChar->GetAI()->GetAttributes()->Get_Accuracy();
 			}
+#ifndef _XBOX
 			else
 			{
 				ammoInfo.m_accuracy = pChar->GetAI()->GetAttributes()->Get_Accuracy();
 			}
+#endif
 
 			pChar->SetAccuracy(ammoInfo.m_accuracy);
 
@@ -172,18 +184,6 @@ bool TWeaponComponentShoot::BeginAction(const int actionToFulfill, void* actionD
 	}
 	return true;
 }
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
@@ -404,17 +404,7 @@ void TWeaponComponentShoot::InitInLevel() // FUNCTION: SHH 0x10468230 // FUNCTIO
 
 
 
-
-
-
-
-
-
-
-
-
-
-bool TWeaponComponentShoot::Question(eWeaponQuestions questionAsked, void* questionData) // FUNCTION: SHH 0x104683f0 // STUB: SHH360 0x824be1c8
+bool TWeaponComponentShoot::Question(eWeaponQuestions questionAsked, void* questionData) // FUNCTION: SHH 0x104683f0 // FUNCTION: SHH360 0x824be1c8
 {
 	switch (questionAsked)
 	{
@@ -457,6 +447,7 @@ bool TWeaponComponentShoot::Question(eWeaponQuestions questionAsked, void* quest
 			}
 		}
 		break;
+#ifdef _XBOX
 	case WEAPON_QUESTION_MUZZLEVELOCITY:
 		if (questionData)
 		{
@@ -466,6 +457,16 @@ bool TWeaponComponentShoot::Question(eWeaponQuestions questionAsked, void* quest
 				TWeaponProjectileTemplate* pTemplate = static_cast<TWeaponProjectileTemplate*>(TProjectileManager::GetInstance()->GetTemplate(m_AmmoUsedID));
 
 				ASSERT(pTemplate);
+#else
+	case WEAPON_QUESTION_MUZZLEVELOCITY:
+		if (questionData)
+		{
+			TWeaponMuzzleVelocityQuestionInfo* muzzleInfo = static_cast<TWeaponMuzzleVelocityQuestionInfo*>(questionData);
+			if (muzzleInfo->fireGroup == GetFireGroup())
+			{
+				TWeaponProjectileTemplate* pTemplate = static_cast<TWeaponProjectileTemplate*>(TProjectileManager::GetInstance()->GetTemplate(m_AmmoUsedID));
+				ASSERT(pTemplate);
+#endif
 				muzzleInfo->m_out_velocity = pTemplate->m_MuzzleVelocity;
 			}
 		}
@@ -534,7 +535,6 @@ bool TWeaponComponentShoot::Question(eWeaponQuestions questionAsked, void* quest
 
 
 
-
 bool TWeaponComponentShoot::ReInitialize() // FUNCTION: SHH 0x10468780 // FUNCTION: SHH360 0x824bd510
 {
 	return true;
@@ -576,33 +576,33 @@ void TWeaponComponentShoot::PreCache(TXMLPropertyFormatter& f) // FUNCTION: SHH 
 	f.XML_Attr("MuzzleFX", muzzleFX);
 	IFXHandleManager::PreCacheEffect(TIDString(muzzleFX));
 }
-
-
-
-
-
-
-
-
-
-
-void TWeaponComponentShoot::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x104688b0 // STUB: SHH360 0x824bf218
+void TWeaponComponentShoot::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x104688b0 // FUNCTION: SHH360 0x824bf218
 {
 	f.XML_Attr("FireGroup", m_FireGroup);
 	f.XML_Attr("FiringRate", RoundsPerSec);
 
 	if (f.XML_IsReading())
 	{
+#ifdef _XBOX
 		if (RoundsPerSec > 0)
 		{
-			m_FiringRate = 1.0 / (float)RoundsPerSec;
+			m_FiringRate = GCORE_REAL(1.0) / (float)RoundsPerSec;
 		}
 		else
 		{
 			ASSERTMSG(FALSE, "No Firing Rate Specified in the shoot component");
+#else
+
+		if (RoundsPerSec > 0)
+		{
+			m_FiringRate = GCORE_REAL(1.0) / (float)RoundsPerSec;
+		}
+		else
+		{
+			ASSERTMSG(FALSE, "No Firing Rate Specified in the shoot component");
+#endif
 		}
 	}
-
 	f.XML_Attr("AmmoIDUsed", m_AmmoUsedID);
 	f.XML_Attr("AmmoPerShot", m_AmmoPerShot);
 	f.XML_ElementList("ShootRangeInfo", m_ShootRangeInformation, 0x7fffffff);

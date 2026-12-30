@@ -217,7 +217,7 @@ bool scripting::TScriptCharacter::L_Target_IsInIntendedAngle(ICharacter* pChar, 
 	return minAngle <= angle && maxAngle >= angle;
 }
 
-bool scripting::TScriptCharacter::L_Target_IsInRange(const TVector& targetPos, float distMin, float distMax, float vertMin, float vertMax, int targetable) // FUNCTION: SHH 0x105a2aa0 // STUB: SHH360 0x82593158
+bool scripting::TScriptCharacter::L_Target_IsInRange(const TVector& targetPos, float distMin, float distMax, float vertMin, float vertMax, int targetable) // FUNCTION: SHH 0x105a2aa0 // FUNCTION: SHH360 0x82593158
 {
 
 
@@ -227,17 +227,17 @@ bool scripting::TScriptCharacter::L_Target_IsInRange(const TVector& targetPos, f
 	diff.y = 0.0f;
 	float xzDistSq = diff.LengthSquared();
 
-
-
 	if (vertMin <= yDist && vertMax >= yDist)
 	{
 		float minRangeSq = distMin * distMin;
 		float maxRangeSq = distMax * distMax;
-
 		if (xzDistSq < minRangeSq && !(targetable & 0x40000000))
 			return false;
-
+#ifdef _XBOX
+		if (xzDistSq > maxRangeSq && !(targetable & (1 << 31)))
+#else
 		if (xzDistSq > maxRangeSq && !(targetable & 0x80000000))
+#endif
 			return false;
 
 		return true;
@@ -648,15 +648,15 @@ bool scripting::TScriptCharacter::CinematicMode() // FUNCTION: SHH 0x105a4770 //
 
 	return m_owner->Cine_IsPlaying() || static_cast<ILetterBox*>(ILetterBox::GetSingleton())->IsClosed();
 }
-
 bool scripting::TScriptCharacter::OnSpline() // FUNCTION: SHH 0x105a47e0 // FUNCTION: SHH360 0x82590bb0
 {
 	return m_owner->Cine_IsOnSpline();
 }
-
-void scripting::TScriptCharacter::ForceTransParameters(int forceTween, int forceSkip, float forceAnimSpeed) // FUNCTION: SHH 0x105a4810 // Pending comparison with the retail body. // STUB: SHH360 0x82590bc8
+void scripting::TScriptCharacter::ForceTransParameters(int forceTween, int forceSkip, float forceAnimSpeed) // FUNCTION: SHH 0x105a4810 // FUNCTION: SHH360 0x82590bc8
 {
+#ifndef _XBOX
 	if (!m_scriptData || !m_scriptData->pState) return;
+#endif
 	m_scriptData->pState->m_iForceTweenTime = forceTween;
 	m_scriptData->pState->m_iForceSkipTime = forceSkip;
 	m_scriptData->pState->m_iForceTweenAnimSpeed = forceAnimSpeed;
@@ -974,16 +974,16 @@ float scripting::TScriptCharacter::Anim_GetSpeed(int slot) // FUNCTION: SHH 0x10
 {
 	return m_frameManagers[slot].GetSpeed();
 }
-
-
-
-
-void scripting::TScriptCharacter::Anim_SetSpeed(float speed, int slot) // FUNCTION: SHH 0x105a5560 // STUB: SHH360 0x82590e30
+void scripting::TScriptCharacter::Anim_SetSpeed(float speed, int slot) // FUNCTION: SHH 0x105a5560 // FUNCTION: SHH360 0x82590e30
 {
+#ifdef _XBOX
 	ASSERT(speed > -1000.0f && speed < 1000.0f);
+#else
+
+	ASSERT(speed > -1000.0f && speed < 1000.0f);
+#endif
 	m_frameManagers[slot].SetSpeed(speed);
 }
-
 
 void scripting::TScriptCharacter::Anim_SetTargetSpeed(int target, float speed, int slot) // FUNCTION: SHH 0x105a55d0 // STUB: SHH360 0x82595ea8
 {
@@ -993,16 +993,16 @@ void scripting::TScriptCharacter::Anim_SetTargetSpeed(int target, float speed, i
 	ASSERT(pTarget);
 
 	if (pTarget)
-
 		pTarget->m_script->m_frameManagers[slot].SetSpeed(speed);
-
-
 }
-
-bool scripting::TScriptCharacter::SlotIsTweening(int slot) // FUNCTION: SHH 0x105a56e0 // STUB: SHH360 0x82590eb8
+bool scripting::TScriptCharacter::SlotIsTweening(int slot) // FUNCTION: SHH 0x105a56e0 // FUNCTION: SHH360 0x82590eb8
 {
+#ifdef _XBOX
 	ASSERT(slot >= 0 && slot < MaxSequences);
+#else
 
+	ASSERT(slot >= 0 && slot < MaxSequences);
+#endif
 	if (m_sequences[slot] && m_frameManagers[slot].IsTweening())
 		return true;
 
@@ -1050,7 +1050,7 @@ bool scripting::TScriptCharacter::Target_CurSequence_IsCategories(const TBitFiel
 	return DoCategoryCheck(target, categories, slot);
 }
 
-bool scripting::TScriptCharacter::DoCategoryCheck(ICharacter* pTarget, const TBitField<96>& categories, int slot) // FUNCTION: SHH 0x105a58f0 // STUB: SHH360 0x82591008
+bool scripting::TScriptCharacter::DoCategoryCheck(ICharacter* pTarget, const TBitField<96>& categories, int slot) // FUNCTION: SHH 0x105a58f0 // FUNCTION: SHH360 0x82591008
 {
 	if (!pTarget)
 		return false;
@@ -1067,18 +1067,18 @@ bool scripting::TScriptCharacter::DoCategoryCheck(ICharacter* pTarget, const TBi
 	}
 	else
 	{
-
-
-
-
+#ifdef _XBOX
 		ASSERT(slot >= 0);
 		ASSERT(slot < MaxSequences);
+#else
+		ASSERT(slot >= 0);
+		ASSERT(slot < MaxSequences);
+#endif
 		if (pTarget->m_script->m_sequences[slot] && pTarget->m_script->m_scriptData->pState->IsCategory(pTarget->m_script->m_sequences[slot], categories))
 			return true;
 	}
 	return false;
 }
-
 bool scripting::TScriptCharacter::Target_CurSequence_IsSeqIndex(short seqIndex, int optionalID) // FUNCTION: SHH 0x105a5a30 // FUNCTION: SHH360 0x82596048
 {
 
@@ -1256,21 +1256,21 @@ bool scripting::TScriptCharacter::Target_CurState(const char* name) // FUNCTION:
 }
 
 
-void scripting::TScriptCharacter::Rotate_TowardsFacing(const TVector& facing, float speed, bool forceLeftTurn, bool forceRightTurn) // FUNCTION: SHH 0x105a6280 // STUB: SHH360 0x82591140
+void scripting::TScriptCharacter::Rotate_TowardsFacing(const TVector& facing, float speed, bool forceLeftTurn, bool forceRightTurn) // FUNCTION: SHH 0x105a6280 // FUNCTION: SHH360 0x82591140
 {
-
-
-
+#ifdef _XBOX
+	ASSERT( MValidFloat( speed ) );
+#else
 
 	ASSERT( MValidFloat( speed ) );
+#endif
 	m_scriptData->nav.vScriptDir = facing;
 	m_scriptData->nav.fScriptOffset = 0.0f;
 	m_scriptData->nav.fScriptSpeed = speed * 0.017453292f;
 	m_scriptData->nav.iScriptDir = forceLeftTurn ? -1 : (forceRightTurn ? 1 : 0);
 }
 
-
-bool scripting::TScriptCharacter::Rotate_FaceTarget(int idToFace, float degreesPerSecond, int priority, float offsetAngle) // FUNCTION: SHH 0x105a6360 // STUB: SHH360 0x825966e0
+bool scripting::TScriptCharacter::Rotate_FaceTarget(int idToFace, float degreesPerSecond, int priority, float offsetAngle) // FUNCTION: SHH 0x105a6360 // FUNCTION: SHH360 0x825966e0
 {
 	if (idToFace == 0)
 		return false;
@@ -1318,12 +1318,12 @@ bool scripting::TScriptCharacter::Rotate_FaceTarget(int idToFace, float degreesP
 
 
 
-
-
-
+#ifdef _XBOX
+	ASSERTMSG(MValidFloat(fTicks), "Rotate_FaceTarget() - degreesPerSecond is probably 0, causing a divide by 0. Hooray!");
+#else
 
 	ASSERTMSG(MValidFloat(fTicks), "Rotate_FaceTarget() - degreesPerSecond is probably 0, causing a divide by 0. Hooray!");
-
+#endif
 	short nTicks = static_cast<short>(TTickTime::TimeToTicks(fTicks) + 1);
 	if (nTicks > 254)
 		nTicks = 254;
@@ -1335,12 +1335,12 @@ bool scripting::TScriptCharacter::Rotate_FaceTarget(int idToFace, float degreesP
 
 
 
-
-
-
+#ifdef _XBOX
+	ASSERTMSG(idToFace != m_owner->GetID(), TErrorString("func.Rotate_FaceTarget() Targeting Self. id: %i. Type: %s. Tell Kevin", idToFace, *m_owner->m_className));
+#else
 
 	ASSERTMSG(idToFace != m_owner->GetID(), TErrorString("func.Rotate_FaceTarget() Targeting Self. id: %i. Type: %s. Tell Kevin", idToFace, *m_owner->m_className));
-
+#endif
 	THoming homing;
 	homing.idTarget = idToFace;
 	homing.boneIndex = pCharTarget ? pCharTarget->GetTargetingBoneIndex() : -1;
@@ -1364,14 +1364,14 @@ bool scripting::TScriptCharacter::Rotate_FaceTarget(int idToFace, float degreesP
 
 
 
-bool scripting::TScriptCharacter::Rotate_FaceTargetNowWithMaxRotation_tm(int idToFace, float degreesPerSecond, float maxAngle, int priority, float offsetAngle) // FUNCTION: SHH 0x105a6960 // STUB: SHH360 0x82593418
+bool scripting::TScriptCharacter::Rotate_FaceTargetNowWithMaxRotation_tm(int idToFace, float degreesPerSecond, float maxAngle, int priority, float offsetAngle) // FUNCTION: SHH 0x105a6960 // FUNCTION: SHH360 0x82593418
 {
-
-
-
+#ifdef _XBOX
+	ASSERTMSG(maxAngle >= 0.0f, "Can't have negative maximum angles.");
+#else
 
 	ASSERTMSG(maxAngle >= 0.0f, "Can't have negative maximum angles.");
-
+#endif
 	if (idToFace == 0)
 		return false;
 
@@ -1406,12 +1406,12 @@ bool scripting::TScriptCharacter::Rotate_FaceTargetNowWithMaxRotation_tm(int idT
 
 
 
-
-
-
+#ifdef _XBOX
+	ASSERTMSG(MValidFloat(fTicks), "Rotate_FaceTargetNowWithMaxRotation_tm() - degreesPerSecond is probably 0, causing a divide by 0. Hooray!");
+#else
 
 	ASSERTMSG(MValidFloat(fTicks), "Rotate_FaceTargetNowWithMaxRotation_tm() - degreesPerSecond is probably 0, causing a divide by 0. Hooray!");
-
+#endif
 	if (absDelta - maxAngle > 0.0f)
 	{
 		float duration = fTicks * TTickTime::m_tickTime;
@@ -1426,12 +1426,12 @@ bool scripting::TScriptCharacter::Rotate_FaceTargetNowWithMaxRotation_tm(int idT
 
 
 
-
-
-
+#ifdef _XBOX
+	ASSERTMSG(idToFace != m_owner->GetID(), TErrorString("Rotate_FaceTargetNowWithMaxRotation_tm() Targeting Self. id: %i. Type: %s. Tell Kevin", idToFace, *m_owner->m_className));
+#else
 
 	ASSERTMSG(idToFace != m_owner->GetID(), TErrorString("Rotate_FaceTargetNowWithMaxRotation_tm() Targeting Self. id: %i. Type: %s. Tell Kevin", idToFace, *m_owner->m_className));
-
+#endif
 	THoming homing;
 	homing.idTarget = idToFace;
 	homing.m_homeTime = fTicks * TTickTime::m_tickTime;
@@ -2249,22 +2249,22 @@ float scripting::TScriptCharacter::Target_DistanceSquared(int TargetId, float dx
 	diff.y = 0.0f;
 	return diff.LengthSquared();
 }
-
-bool scripting::TScriptCharacter::Target_DistanceWithin(float rThreshold, int TargetId) // FUNCTION: SHH 0x105a8c40 // STUB: SHH360 0x825940e0
+bool scripting::TScriptCharacter::Target_DistanceWithin(float rThreshold, int TargetId) // FUNCTION: SHH 0x105a8c40 // FUNCTION: SHH360 0x825940e0
 {
+#ifdef _XBOX
+	return Target_DistanceSquared(TargetId, 0.0f, 0.0f, 0.0f) < rThreshold * rThreshold;
+#else
 	const float rThresholdSquared = rThreshold * rThreshold;
-
 	return rThresholdSquared > Target_DistanceSquared(TargetId, 0.0f, 0.0f, 0.0f);
+#endif
 }
-
 bool scripting::TScriptCharacter::Target_DistanceBeyond(float rThreshold, int TargetId) // FUNCTION: SHH 0x105a8ca0 // FUNCTION: SHH360 0x82594138
 {
 	const float rThresholdSquared = rThreshold * rThreshold;
 
 	return Target_DistanceSquared(TargetId, 0.0f, 0.0f, 0.0f) > rThresholdSquared;
 }
-
-bool scripting::TScriptCharacter::Target_DistanceBetween(float rMinThreshold, float rMaxThreshold, int TargetId) // FUNCTION: SHH 0x105a8d10 // STUB: SHH360 0x82594190
+bool scripting::TScriptCharacter::Target_DistanceBetween(float rMinThreshold, float rMaxThreshold, int TargetId) // FUNCTION: SHH 0x105a8d10 // FUNCTION: SHH360 0x82594190
 {
 	return Target_DistanceBeyond(rMinThreshold, TargetId) && Target_DistanceWithin(rMaxThreshold, TargetId);
 }
@@ -2576,7 +2576,7 @@ bool scripting::TScriptCharacter::AI_Trans(bool inputCondition, short seqIndex, 
 	return AI_Trans(inputCondition, seqIndex, tween, skip, target, TIDString(), bias, 0.0f, false);
 }
 
-bool scripting::TScriptCharacter::AI_Trans(bool inputCondition, short seqIndex, int tween, int skip, int targetable, const TIDString& pPreferredTargetBone, float bias, float tweenAnimSpeed, bool testStraightPath) // FUNCTION: SHH 0x105aa220 // STUB: SHH360 0x8259be58 // Two assertion lines and a vector addition differ.
+bool scripting::TScriptCharacter::AI_Trans(bool inputCondition, short seqIndex, int tween, int skip, int targetable, const TIDString& pPreferredTargetBone, float bias, float tweenAnimSpeed, bool testStraightPath) // FUNCTION: SHH 0x105aa220 // FUNCTION: SHH360 0x8259be58
 {
 
 
@@ -2633,14 +2633,14 @@ bool scripting::TScriptCharacter::AI_Trans(bool inputCondition, short seqIndex, 
 	{
 
 
-
-
-
+#ifdef _XBOX
+		ASSERTMSG(FALSE, TErrorString("Can't find %s in attack table ( table_attack ) for %s.", pSequence->GetName(), pChar->GetScriptName()));
+#else
 
 		ASSERTMSG(FALSE, TErrorString("Can't find %s in attack table ( table_attack ) for %s.", pSequence->GetName(), pChar->GetScriptName()));
+#endif
 		return false;
 	}
-
 
 	bool bValid = true;
 	if (!bIsAI && !pChar->m_script->m_scriptData->pState->IsCurCategory(1) && pInfo->states != 0 && !(curStateId & pInfo->states))
@@ -2700,8 +2700,12 @@ bool scripting::TScriptCharacter::AI_Trans(bool inputCondition, short seqIndex, 
 	{
 		TVector offset;
 		pSequence->GetAnimTranslationDelta(offset);
+#ifdef _XBOX
+		TVector destination = pChar->Mtx_GetPosition() + pChar->Mtx_GetWorld().rz * offset;
+#else
 		const TVector& fwd = pChar->Mtx_GetWorld().rz;
 		TVector destination = pChar->Mtx_GetPosition() + TVector(fwd.x * offset.x, fwd.y * offset.y, fwd.z * offset.z);
+#endif
 
 		if (!TAIMgr::GetPathFinder()->StraightPathExists(pChar->GetAI(), destination, 0, 0))
 		{
@@ -2711,10 +2715,6 @@ bool scripting::TScriptCharacter::AI_Trans(bool inputCondition, short seqIndex, 
 			return false;
 		}
 	}
-
-
-
-
 
 	if (bValid)
 	{
@@ -2824,11 +2824,12 @@ bool scripting::TScriptCharacter::AI_Trans(bool inputCondition, short seqIndex, 
 
 
 
-
-
-
+#ifdef _XBOX
+				ASSERT(nProspects == pTargeter->NumProspects(GTARGETMODE_COMBAT));
+#else
 
 				ASSERT(nProspects == pTargeter->NumProspects(GTARGETMODE_COMBAT));
+#endif
 				if (nProspects) {
 					const TGTargetProspect* pProspect = pTargeter->GetProspect(GTARGETMODE_COMBAT, 0);
 					if (L_CheckAttack(trans, m_owner, pInfo, pProspect, 120.0f, 0.0f, pPreferredTargetBone, targetable)) {
@@ -2848,7 +2849,6 @@ bool scripting::TScriptCharacter::AI_Trans(bool inputCondition, short seqIndex, 
 			}
 		}
 	}
-
 	if (IStandard->base.pIF->pDynamicParams->logTransInfo)
 		Log("EXIT: AI_Trans not accepted.");
 	return false;
@@ -2980,17 +2980,17 @@ void scripting::TScriptCharacter::Setup3AnimBlend(float ratio) // FUNCTION: SHH 
 	TStyle::SetParams3Anim(ratio);
 }
 
-
-void scripting::TScriptCharacter::Setup4AnimBlend(float movex, float movey, float& lastx, float& lasty, float innerRadius, float elapsed, float smoothness) // FUNCTION: SHH 0x105abeb0 // Verify the retail assertion and source line. // STUB: SHH360 0x82591950
+void scripting::TScriptCharacter::Setup4AnimBlend(float movex, float movey, float& lastx, float& lasty, float innerRadius, float elapsed, float smoothness) // FUNCTION: SHH 0x105abeb0 // FUNCTION: SHH360 0x82591950
 {
-
-
+#ifdef _XBOX
+	ASSERT(0);
+#else
 
 	ASSERT(0);
+#endif
 }
 void scripting::TScriptCharacter::Setup4AnimAndCenterBlend(float movex, float movey, float& lastx, float& lasty, float innerRadius, float elapsed, float smoothness) // FUNCTION: SHH 0x105abef0 // FUNCTION: SHH360 0x82591968
 {
-
 
 
 
@@ -3252,26 +3252,26 @@ void scripting::TScriptCharacter::UpdateBlendRatio(int slot, float weight) // FU
 		m_sequences[slot]->GetStyleData()->UpdateWeight(playstate, weight);
 }
 
-
-
-
-
-void scripting::TScriptCharacter::UpdateGrappleTargetBlendRatio(int slot, float weight) // FUNCTION: SHH 0x105acbc0 // STUB: SHH360 0x82597420
+void scripting::TScriptCharacter::UpdateGrappleTargetBlendRatio(int slot, float weight) // FUNCTION: SHH 0x105acbc0 // FUNCTION: SHH360 0x82597420
 {
+#ifdef _XBOX
 	ASSERT(!ScriptFunc_GetStreamMode());
+#else
 
+	ASSERT(!ScriptFunc_GetStreamMode());
+#endif
 	ICharacter* pTarget = 0;
-
-
-
 
 	pTarget = m_scriptData->m_grappleManager->GetPartner(0);
 
 	if (!pTarget)
 		pTarget = rtti_cast<ICharacter>(TGO::GetObject(m_scriptData->m_pTargetFinder->GetTarget(), false));
+#ifdef _XBOX
+	ASSERT((pTarget != NULL) && !pTarget->Disabled());
+#else
 
 	ASSERT((pTarget != NULL) && !pTarget->Disabled());
-
+#endif
 	pTarget->m_script->UpdateBlendRatio(slot, weight);
 }
 void scripting::TScriptCharacter::GetPositionOfTarget(int id, TVector* vec) // FUNCTION: SHH 0x105accb0 // FUNCTION: SHH360 0x825974e8
@@ -3659,15 +3659,15 @@ void scripting::TScriptCharacter::AnimCam_Stop() // FUNCTION: SHH 0x105adf20 // 
 
 }
 
-
-
-
-
-bool scripting::TScriptCharacter::AnimCam_IsPathObscured(int handle, int path, float rayLength0to1) // FUNCTION: SHH 0x105adf50 // STUB: SHH360 0x82592030
+bool scripting::TScriptCharacter::AnimCam_IsPathObscured(int handle, int path, float rayLength0to1) // FUNCTION: SHH 0x105adf50 // FUNCTION: SHH360 0x82592030
 {
+#ifdef _XBOX
 	ASSERT(handle != -1);
-	if (handle == -1)
-		return false;
+#else
+
+	ASSERT(handle != -1);
+#endif
+	if (handle == -1) return false;
 	return static_cast<IAnimCamManager*>(IAnimCamManager::GetSingleton())->IsObscured(handle, path, m_owner, 0.1f, rayLength0to1);
 }
 int scripting::TScriptCharacter::AnimCam_GetNumPaths(int handle) // FUNCTION: SHH 0x105adfd0 // STUB: SHH360 0x825920c0

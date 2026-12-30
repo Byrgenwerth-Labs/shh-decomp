@@ -111,7 +111,7 @@ void ILightFlickerController::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& ren
 		m_dFlickeringLights.At(i).SlayEd_QueryDrawInfo(renderList, this);
 }
 
-void ILightFlickerController::TFlickeringLight::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& renderList, ILightFlickerController* pOwner) // FUNCTION: SHH 0x10e297c0 // STUB: SHH360 0x82b29d58
+void ILightFlickerController::TFlickeringLight::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& renderList, ILightFlickerController* pOwner) // FUNCTION: SHH 0x10e297c0 // FUNCTION: SHH360 0x82b29d58
 {
 	ILightControl::LinkSectors(m_light, pOwner);
 	ILightControl::LinkResources(m_light, pOwner, false);

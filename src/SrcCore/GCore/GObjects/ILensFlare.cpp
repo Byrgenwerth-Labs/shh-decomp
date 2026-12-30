@@ -353,7 +353,7 @@ void TLensFlare::PreCache() // FUNCTION: SHH 0x1072f6c0 // FUNCTION: SHH360 0x82
 	}
 }
 
-bool TLensFlare::Init_LensFlare() // FUNCTION: SHH 0x1072f830 // STUB: SHH360 0x826a9a08
+bool TLensFlare::Init_LensFlare() // FUNCTION: SHH 0x1072f830 // FUNCTION: SHH360 0x826a9a08
 {
 	if (!ILensFlare::Init_Pool(m_pGlowList, m_aGlow.m_dGlowElements.Length()))
 		Warning(WARNING_Programming, TString("Could not create requested Lens-Glows particle pool."));

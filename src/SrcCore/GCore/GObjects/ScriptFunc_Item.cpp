@@ -1011,7 +1011,7 @@ bool scripting::TScriptCharacter::Condition(int type) // FUNCTION: SHH 0x105c3b9
 
 }
 
-bool scripting::TScriptCharacter::Fire(int style) // FUNCTION: SHH 0x105c3bf0 // STUB: SHH360 0x825a6e68
+bool scripting::TScriptCharacter::Fire(int style) // FUNCTION: SHH 0x105c3bf0 // FUNCTION: SHH360 0x825a6e68
 {
 	if (ScriptFunc_GetStreamMode())
 		return false;
@@ -1023,10 +1023,15 @@ bool scripting::TScriptCharacter::Fire(int style) // FUNCTION: SHH 0x105c3bf0 //
 	IObject* pObj = TGO::GetObject(m_scriptData->m_pTargetFinder->GetTarget(), false);
 	ICharacter* pChar = rtti_cast<ICharacter>(pObj);
 	TVector objPos;
+#ifdef _XBOX
+	TMatrix4 M;
+#endif
 	if (pChar)
 	{
 		short bone = pChar->m_idTargetingBone;
+#ifndef _XBOX
 		TMatrix4 M;
+#endif
 		TAnimationAPI::Skel_GetBoneTransformInWorldSpace(pChar->m_pMesh->GetSkelInst(), bone, M);
 		objPos = M.rl;
 	}
@@ -1045,12 +1050,7 @@ bool scripting::TScriptCharacter::Fire(int style) // FUNCTION: SHH 0x105c3bf0 //
 	pHeldItem->FireEvent(style, objPos);
 	return true;
 }
-
-
-
-
-
-bool scripting::TScriptCharacter::Fire(int group, int mode, int style) // FUNCTION: SHH 0x105c3ea0 // STUB: SHH360 0x825a7040
+bool scripting::TScriptCharacter::Fire(int group, int mode, int style) // FUNCTION: SHH 0x105c3ea0 // FUNCTION: SHH360 0x825a7040
 {
 	if (ScriptFunc_GetStreamMode())
 		return false;
@@ -1062,10 +1062,15 @@ bool scripting::TScriptCharacter::Fire(int group, int mode, int style) // FUNCTI
 	IObject* pObj = TGO::GetObject(m_scriptData->m_pTargetFinder->GetTarget(), false);
 	ICharacter* pChar = rtti_cast<ICharacter>(pObj);
 	TVector objPos;
+#ifdef _XBOX
+	TMatrix4 M;
+#endif
 	if (pChar)
 	{
 		short bone = pChar->m_idTargetingBone;
+#ifndef _XBOX
 		TMatrix4 M;
+#endif
 		TAnimationAPI::Skel_GetBoneTransformInWorldSpace(pChar->m_pMesh->GetSkelInst(), bone, M);
 		objPos = M.rl;
 	}
@@ -1084,11 +1089,6 @@ bool scripting::TScriptCharacter::Fire(int group, int mode, int style) // FUNCTI
 	pHeldItem->FireEvent(group, mode, style, objPos);
 	return true;
 }
-
-
-
-
-
 bool scripting::TScriptCharacter::Weapon_HasRangedComponent(int weaponID) // FUNCTION: SHH 0x105c4150 // FUNCTION: SHH360 0x825a7228
 {
 	IPickup* pWeapon = rtti_cast<IPickup>(TGO::GetObject(weaponID, false));

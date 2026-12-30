@@ -2104,7 +2104,7 @@ void IInvestigationPuzzle_WireUnhide::SlayEd_QueryDrawInfo(TArray<TInstRenderDat
 	dList.Add(new TInstRenderData3DText(str, TVector2(12.0f, 3.0f)));
 }
 
-void IInvestigationPuzzle_WireSwap::DisplayActions() // FUNCTION: SHH 0x10e8f9c0 // STUB: SHH360 0x82b74318
+void IInvestigationPuzzle_WireSwap::DisplayActions() // FUNCTION: SHH 0x10e8f9c0 // FUNCTION: SHH360 0x82b74318
 {
 	if (!IInvestigation::GetActiveInvestigation())
 		return;
@@ -2141,11 +2141,19 @@ void IInvestigationPuzzle_WireSwap::DisplayActions() // FUNCTION: SHH 0x10e8f9c0
 	{
 	case MOVE_STATE_DISPLAY_INVITE:
 		m_nDisplayState = 1;
+#ifndef _XBOX
 		if (static_cast<unsigned char>(IStandard->base.pIF->pDynamicParams->inputstream) && !static_cast<IMouseCursor*>(IMouseCursor::GetSingleton())->IsCursorEnabled())
+#endif
 		{
 			TArray<TUIHelpButtonData> dButtonList;
+#ifdef _XBOX
+			dButtonList.Add(TUIHelpButtonData(0, tidsWireSrc));
+#endif
 			dButtonList.Add(TUIHelpButtonData(5, tidsWireSel));
 			dButtonList.Add(TUIHelpButtonData(4, tidsSwitch));
+#ifdef _XBOX
+			dButtonList.Add(TUIHelpButtonData(6, tidsWireBack));
+#endif
 			static_cast<_UI::ISilentHillUIManager*>(_UI::ISilentHillUIManager::GetSingleton())->GetSilentHillUIScript()->HelpButton_Activate(dButtonList);
 		}
 		m_eMoveState = MOVE_STATE_WAITING;
@@ -2161,10 +2169,18 @@ void IInvestigationPuzzle_WireSwap::DisplayActions() // FUNCTION: SHH 0x10e8f9c0
 		break;
 	case MOVE_STATE_INVITE_CONNECT:
 		m_nDisplayState = 2;
+#ifndef _XBOX
 		if (!static_cast<unsigned char>(IStandard->base.pIF->pDynamicParams->inputstream) || static_cast<IMouseCursor*>(IMouseCursor::GetSingleton())->IsCursorEnabled())
+#endif
 		{
 			TArray<TUIHelpButtonData> dButtonList;
+#ifdef _XBOX
+			dButtonList.Add(TUIHelpButtonData(0, tidsWireDst));
+#endif
 			dButtonList.Add(TUIHelpButtonData(5, tidsWireConnect));
+#ifdef _XBOX
+			dButtonList.Add(TUIHelpButtonData(6, tidsWireBack));
+#endif
 			static_cast<_UI::ISilentHillUIManager*>(_UI::ISilentHillUIManager::GetSingleton())->GetSilentHillUIScript()->HelpButton_Activate(dButtonList);
 		}
 		m_eMoveState = MOVE_STATE_WAITING_FOR_MOVE;

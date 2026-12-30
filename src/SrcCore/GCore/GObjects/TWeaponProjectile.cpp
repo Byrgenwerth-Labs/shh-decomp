@@ -28,7 +28,11 @@
 #include "TFXStripTracer.h"
 #include "IFXHandleManager.h"
 #include "../../../Slayer/StdGlobal/StdGlobalParticleEvents.h"
+#ifdef _XBOX
+static const float DEGREES_TO_RADIANS = 0.017453292f;
+#else
 static const double DEGREES_TO_RADIANS = 0.017453292f;
+#endif
 // GLOBAL: SHH 0x118e4eec
 const char* ExplosionTriggerTypeStrings[3] = { "contact", "timer", "proximity" };
 #include "IWeapon.h"
@@ -58,10 +62,6 @@ const char* ExplosionTriggerTypeStrings[3] = { "contact", "timer", "proximity" }
 #include "GameDecalManager.h"
 #include "../../GHavokPhysics/HavokRigidBodyApi.h"
 #include "../../GHavokPhysics/HavokCharacterProxyApi.h"
-
-
-
-
 
 
 
@@ -141,7 +141,7 @@ void TWeaponProjectileTemplate::UpdateProjectile(TWeaponProjectile* proj, float 
 {
 	m_RoundInfo.UpdateProjectile(proj, elapsed);
 }
-void TWeaponProjectileTemplate::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x104c3280 // STUB: SHH360 0x82504300
+void TWeaponProjectileTemplate::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x104c3280 // FUNCTION: SHH360 0x82504300
 {
 
 

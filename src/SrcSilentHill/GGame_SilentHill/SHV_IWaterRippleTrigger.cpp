@@ -169,13 +169,13 @@ IWaterRippleTrigger::~IWaterRippleTrigger() // FUNCTION: SHH 0x10e3c4f0 // FUNCT
 	ShutdownSimulation();
 }
 
-void IWaterRipplePoint::Tick(const TGTickParams& params) // FUNCTION: SHH 0x10e3bef0 // STUB: SHH360 0x82b35cf8
+void IWaterRipplePoint::Tick(const TGTickParams& params) // FUNCTION: SHH 0x10e3bef0 // FUNCTION: SHH360 0x82b35cf8
 {
 	m_interval += params.elapsed;
 	float fDropInterval = 3.0f;
 	if (m_dropFrequency > 0.0)
 	{
-		fDropInterval = 1.0 / m_dropFrequency;
+		fDropInterval = GCORE_REAL(1.0) / m_dropFrequency;
 	}
 	if (m_interval > fDropInterval)
 	{

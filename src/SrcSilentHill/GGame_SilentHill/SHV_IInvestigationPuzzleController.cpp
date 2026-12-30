@@ -476,16 +476,17 @@ void IInvestigationPuzzleController::InitInLevel() // FUNCTION: SHH 0x10ea1800 /
 			for (int i = m_dPuzzleFPList.Length() - 1; i >= 0; --i)
 				m_dPuzzleFPList.At(i)->Deactivate();
 		}
-
 		SendSuccessTriggers();
 	}
 }
-
-void IInvestigationPuzzleController::MoveMesh(TGMMesh* pMesh, const TMatrix4& from, const TMatrix4& to, float moveTime) // FUNCTION: SHH 0x10ea18b0 // STUB: SHH360 0x82b7dfd8
+void IInvestigationPuzzleController::MoveMesh(TGMMesh* pMesh, const TMatrix4& from, const TMatrix4& to, float moveTime) // FUNCTION: SHH 0x10ea18b0 // FUNCTION: SHH360 0x82b7dfd8
 {
 	TMeshMovementData newData;
-
+#ifdef _XBOX
 	ASSERT(pMesh);
+#else
+	ASSERT(pMesh);
+#endif
 	newData.m_meshMovementTimer = 0.0f;
 	newData.m_meshMovementTime = moveTime;
 	newData.m_pCurrentlyMovingMesh = pMesh;
@@ -497,7 +498,6 @@ void IInvestigationPuzzleController::ProcessMeshMovement(float elapsed) // FUNCT
 {
 	if (m_bMeshMovementPaused)
 		return;
-
 
 
 	for (int i = m_dMeshMovementData.Length() - 1; i >= 0; --i)
@@ -523,22 +523,22 @@ bool IInvestigationPuzzleController::MeshMoving(TGMMesh* pMesh) // FUNCTION: SHH
 		if (m_dMeshMovementData[i].m_pCurrentlyMovingMesh == pMesh)
 			return true;
 	}
-
 	return false;
 }
-
-void IInvestigationPuzzleController::FadeMesh(TGMMesh* pMesh, bool bFadeOut, float fadeOutTime) // FUNCTION: SHH 0x10ea1be0 // STUB: SHH360 0x82b7db88
+void IInvestigationPuzzleController::FadeMesh(TGMMesh* pMesh, bool bFadeOut, float fadeOutTime) // FUNCTION: SHH 0x10ea1be0 // FUNCTION: SHH360 0x82b7db88
 {
 	TMeshFadeData newData;
-
+#ifdef _XBOX
 	ASSERT(pMesh);
+#else
+	ASSERT(pMesh);
+#endif
 	newData.m_meshFadeOutTimer = 0.0f;
 	newData.m_meshFadeOutTime = fadeOutTime;
 	newData.m_pCurrentlyFadingOutMesh = pMesh;
 	newData.m_bFadingOut = bFadeOut;
 	m_dMeshFadeData.Add(newData);
 }
-
 void IInvestigationPuzzleController::ProcessMeshFade(float elapsed) // FUNCTION: SHH 0x10ea1c60 // STUB: SHH360 0x82b7c5c8
 {
 	for (int i = m_dMeshFadeData.Length() - 1; i >= 0; --i)

@@ -1622,7 +1622,7 @@ void IObject::Cine_CalculateDeltaMatrix(TMatrix4* pDeltaMatrix, float fElapsed) 
 	else
 		pDeltaMatrix->Identity();
 }
-void IObject::Cine_Tick(float fElapsed) // FUNCTION: SHH 0x1033e860 // STUB: SHH360 0x82407c28
+void IObject::Cine_Tick(float fElapsed) // FUNCTION: SHH 0x1033e860 // FUNCTION: SHH360 0x82407c28
 {
 	if (m_pCinematics)
 	{
@@ -1731,15 +1731,15 @@ void IObject::Cine_Tick(float fElapsed) // FUNCTION: SHH 0x1033e860 // STUB: SHH
 				m_pCinematics->m_cinematicSpeed = 0.0f;
 
 			m_enableGravity = bEnableGravity;
+#ifdef _XBOX
+			m_pCinematics->m_bPositionLocked = CINE_UPDATEMODE_LOCKED == eTranslationMode;
+			m_pCinematics->m_bOrientationLocked = CINE_UPDATEMODE_LOCKED == eOrientationMode;
+#else
 			m_pCinematics->m_bPositionLocked = eTranslationMode == CINE_UPDATEMODE_LOCKED;
 			m_pCinematics->m_bOrientationLocked = eOrientationMode == CINE_UPDATEMODE_LOCKED;
+#endif
 		}
-
-
-
-
 		m_pCinematics->Elapse(fElapsed);
-
 		if (m_nCineState != CINESTATE_DIRECTOR_PLAYING && Cine_IsFinished())
 
 			Cine_Play(CINESTATE_STOP, false);
@@ -2450,27 +2450,27 @@ void IObject::SynchronizeRigidBodies(const TMatrix4& mNewWorld, bool bTeleportBo
 			pBody->Teleport(mBodyMtxWorldNew);
 		}
 
-
 		const TArray<physics::TPhantom*>& phantoms = GetPhysics()->GetPhantoms();
 		for (int i = 0; i < phantoms.Length(); i++)
 		{
 			physics::TPhantom* pPhantom = phantoms[i];
-
 			pPhantom->Teleport(mCurMtx, false);
 		}
 	}
 }
-void IObject::SetVelocity(const TVector& incoming) // FUNCTION: SHH 0x10341160 // STUB: SHH360 0x823ff280
+void IObject::SetVelocity(const TVector& incoming) // FUNCTION: SHH 0x10341160 // FUNCTION: SHH360 0x823ff280
 {
-
 	if (!incoming.ValidNumbers())
 	{
 		Log(TString("Invalid Vector - < %f, %f, %f >", incoming.x, incoming.y, incoming.z));
+#ifdef _XBOX
 		ASSERTMSG((incoming).ValidNumbers(), TErrorString("Invalid Vector: %.2f, %.2f, %.2f - Line %i - %s", incoming.x, incoming.y, incoming.z, __LINE__, __FILE__));
+#else
+		ASSERTMSG((incoming).ValidNumbers(), TErrorString("Invalid Vector: %.2f, %.2f, %.2f - Line %i - %s", incoming.x, incoming.y, incoming.z, __LINE__, __FILE__));
+#endif
 	}
 	else
 	{
-
 		m_velocity = incoming;
 	}
 }

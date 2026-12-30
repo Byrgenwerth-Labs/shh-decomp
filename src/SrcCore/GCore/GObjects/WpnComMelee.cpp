@@ -143,7 +143,7 @@ bool TWeaponComponentMelee::EndAction(const int actionToFinish) // FUNCTION: SHH
 
 
 
-void TWeaponComponentMelee::Event_Bump(const TEventParams_Bump& params, TEventOutput_Bump& output) // FUNCTION: SHH 0x10460b50 // STUB: SHH360 0x824ba8c8
+void TWeaponComponentMelee::Event_Bump(const TEventParams_Bump& params, TEventOutput_Bump& output) // FUNCTION: SHH 0x10460b50 // FUNCTION: SHH360 0x824ba8c8
 {
 	if (m_bOnMoreTick || (GetInUse() && GetOwner()->m_currentState == WEAPONSTATE_USE))
 	{
@@ -168,20 +168,20 @@ void TWeaponComponentMelee::Event_Bump(const TEventParams_Bump& params, TEventOu
 					if (!pCollideCapsule)
 						return;
 
-
-
-
-
-
-
-
-
-
-
-
 					ICharacter* pCharacter = pCapsules->m_pOwner;
+#ifdef _XBOX
 					ASSERTMSG(pCharacter, "Null character.");
+#else
 
+
+
+
+
+
+
+
+					ASSERTMSG(pCharacter, "Null character.");
+#endif
 					const TCapsuleDef& def = pCapsules->DefensiveCapsule(pCollideCapsule->index);
 
 					if (pCollideCapsule->valid)
@@ -217,23 +217,14 @@ void TWeaponComponentMelee::Event_Bump(const TEventParams_Bump& params, TEventOu
 						TAttackCollision data;
 
 						data.m_pAttacker = GetOwner();
-
 						data.m_pAttackerCharacter = pOwner;
-
 						data.m_pDefender = pCharacter;
-
 						data.m_pAttackSequence = GetOwner()->GetAttackSequence();
-
 						data.m_attackerLabel = GetOwner()->GetAttackLabel();
-
 						data.m_pSpecialReactionTable = GetOwner()->UseReactionTable();
-
 						data.m_pUseWeaponTable = NULL;
-
 						data.m_attackerWorldPoint = GetOwner()->Mtx_GetPosition();
-
 						data.m_attackerWorldVelocity = params.m_incomingVelocity;
-
 
 						if (data.m_pAttackerCharacter)
 						{
@@ -253,9 +244,7 @@ void TWeaponComponentMelee::Event_Bump(const TEventParams_Bump& params, TEventOu
 						if (GetOwner()->GetAttackSequence() && data.m_pAttackerCharacter->pScriptData->pState->IsCategory(GetOwner()->GetAttackSequence(), _sqcat_onehit))
 							GetOwner()->ClearAttackData();
 
-
 						m_HitObjectIDs.Add(pCharacter->GetID());
-
 
 						if (GetOwner()->GetEventProcessor() && GetOwner()->AllowFXImpact())
 						{
@@ -265,10 +254,21 @@ void TWeaponComponentMelee::Event_Bump(const TEventParams_Bump& params, TEventOu
 						if (!pOwner || pOwner->GetAI()->Targets(pCharacter, false))
 						{
 
+#ifdef _XBOX
 							TGDamage damage;
 							damage.vImpactVelocity = params.m_incomingVelocity;
 							ASSERTMSG((damage.vImpactVelocity).ValidNumbers(), TErrorString("Invalid Vector: %.2f, %.2f, %.2f - Line %i - %s", (damage.vImpactVelocity).x, (damage.vImpactVelocity).y, (damage.vImpactVelocity).z, __LINE__, __FILE__));
-
+#else
+							TGDamage damage;
+							damage.vImpactVelocity = params.m_incomingVelocity;
+							ASSERTMSG((damage.vImpactVelocity).ValidNumbers(),
+								TErrorString("Invalid Vector: %.2f, %.2f, %.2f - Line %i - %s",
+									(damage.vImpactVelocity).x,
+									(damage.vImpactVelocity).y,
+									(damage.vImpactVelocity).z,
+									__LINE__,
+									__FILE__));
+#endif
 							damage.damage = m_WpnAtkHitSelfDamage;
 							damage.pObject = GetOwner();
 							damage.pObjectAttacker = GetOwner();
@@ -295,7 +295,6 @@ void TWeaponComponentMelee::Event_Bump(const TEventParams_Bump& params, TEventOu
 
 					GetOwner()->Parent_Bump(params, output);
 
-
 					ICharacter* pAtkChar = GetOwner()->CharacterOwner();
 
 					if (!pAtkChar)
@@ -305,26 +304,16 @@ void TWeaponComponentMelee::Event_Bump(const TEventParams_Bump& params, TEventOu
 						return;
 					}
 
-
 					TAttackInfo attackInfo;
-
 					TAttackTable* pAttackTable = NULL;
-
 					const scripting::TSequence* atkSeq = GetOwner()->GetAttackSequence();
-
 
 					const scripting::TScriptCharacter* pScrAttacker = pAtkChar->m_script;
 
 					int attackIndex = atkSeq ? pAtkChar->pState->pInterpreter->GetSequenceData(atkSeq->GetSeqIndex())->attackTableEntry : -1;
 
 
-
-
 					int mode = atkSeq ? pAtkChar->pState->pInterpreter->GetSequenceData(atkSeq->GetSeqIndex())->tableIndex : 0;
-
-
-
-
 
 					TString AttackLabel = GetOwner()->GetAttackLabel();
 					if (!AttackLabel.IsEmpty())
@@ -352,10 +341,21 @@ void TWeaponComponentMelee::Event_Bump(const TEventParams_Bump& params, TEventOu
 					m_HitObjectIDs.Add(params.m_pTouched->GetID());
 
 
+#ifdef _XBOX
 					TGDamage damage;
 					damage.vImpactVelocity = params.m_incomingVelocity;
 					ASSERTMSG((damage.vImpactVelocity).ValidNumbers(), TErrorString("Invalid Vector: %.2f, %.2f, %.2f - Line %i - %s", (damage.vImpactVelocity).x, (damage.vImpactVelocity).y, (damage.vImpactVelocity).z, __LINE__, __FILE__));
-
+#else
+					TGDamage damage;
+					damage.vImpactVelocity = params.m_incomingVelocity;
+					ASSERTMSG((damage.vImpactVelocity).ValidNumbers(),
+						TErrorString("Invalid Vector: %.2f, %.2f, %.2f - Line %i - %s",
+							(damage.vImpactVelocity).x,
+							(damage.vImpactVelocity).y,
+							(damage.vImpactVelocity).z,
+							__LINE__,
+							__FILE__));
+#endif
 					damage.damage = attackInfo.damage;
 					damage.pObject = params.m_pTouched;
 					damage.pObjectAttacker = GetOwner();
