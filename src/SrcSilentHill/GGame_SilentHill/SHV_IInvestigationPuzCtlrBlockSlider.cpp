@@ -25,7 +25,7 @@ IInvestigationPuzzle_BlockSlider::~IInvestigationPuzzle_BlockSlider() // FUNCTIO
 	delete m_pDebugInfo;
 	m_pDebugInfo = 0;
 }
-
+#include "SHV_Platform.h"
 #include "SHV_UIScript.h"
 #ifdef _XBOX
 #include "SHV_SHELL_GameScript.h"
@@ -901,9 +901,9 @@ void IInvestigationPuzzle_BlockSlider::End() // FUNCTION: SHH 0x10e77c10 // FUNC
 	SendAllTriggers();
 }
 
-void IInvestigationPuzzle_BlockSlider::SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList) // FUNCTION: SHH 0x10e77f70
+void IInvestigationPuzzle_BlockSlider::SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList) // FUNCTION: SHH 0x10e77f70 // FUNCTION: SHH360 0x82b5ed30
 {
-	Parent::SlayEd_QueryDrawInfo(dList);
+	SHV_XBOX_ONLY(IObject::SlayEd_QueryDrawInfo(dList);) SHV_PC_ONLY(Parent::SlayEd_QueryDrawInfo(dList);)
 	TGO::RunningEngine();
 }
 

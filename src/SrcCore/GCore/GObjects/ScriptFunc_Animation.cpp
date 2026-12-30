@@ -4015,3 +4015,10 @@ void scripting::TScriptCharacter::Teleport(const TVector& vPosWorld) // FUNCTION
 // FUNCTION: SHH360 0x8259bbd8 ??$SortCharacters@UTSortProspectsDefault@@@TTargetFinder@@QAAXAAUTSortProspectsDefault@@@Z
 // FUNCTION: SHH360 0x8259bbe8 ??$SortProspects@UTSortProspectsDefault@@@TTargetFinder@@QAAXIAAUTSortProspectsDefault@@@Z
 // FUNCTION: SHH360 0x8259bbf8 ??$UninitializedCopy@PAUTRule_LayerRule@@PAU1@@opt@@YAXPAUTRule_LayerRule@@00@Z
+
+#ifdef _XBOX
+// FUNCTION: SHH360 0x82594ca0 ??A?$TArray@UTSequenceMapping@scripting@@@@QAAAAUTSequenceMapping@scripting@@H@Z
+template scripting::TSequenceMapping& TArray<scripting::TSequenceMapping>::operator[](int);
+// FUNCTION: SHH360 0x82594ca8 ??A?$TArray@UTAICounterRule@@@@QAAAAUTAICounterRule@@H@Z
+template TAICounterRule& TArray<TAICounterRule>::operator[](int);
+#endif

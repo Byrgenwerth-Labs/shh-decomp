@@ -497,7 +497,7 @@ void ITrigger::HandleStandardUnTrigger(TArray<IInstancePtr<IObject> >& dList) //
 }
 
 
-bool ITrigger::ShouldObjectRespondToTrigger() // FUNCTION: SHH 0x104df840 // STUB: SHH360 0x8250efd0
+bool ITrigger::ShouldObjectRespondToTrigger() // FUNCTION: SHH 0x104df840 // FUNCTION: SHH360 0x8250efd0
 {
 	if (Ghosted())
 		return false;
@@ -505,7 +505,11 @@ bool ITrigger::ShouldObjectRespondToTrigger() // FUNCTION: SHH 0x104df840 // STU
 	if (!EnablerEnabled())
 		return false;
 
+#ifdef _XBOX
+	if (m_pPreviousTrigger == 0)
+#else
 	if (!m_pPreviousTrigger)
+#endif
 		return true;
 
 	for (IObject* pScan = m_pPreviousTrigger; pScan; pScan = pScan->m_pPreviousTrigger)
@@ -532,10 +536,6 @@ bool ITrigger::SerializeSaveGame(TArchive& aArchive) // FUNCTION: SHH 0x104df910
 	aArchive << m_bTimedTriggerActive;
 	return true;
 }
-
-
-
-
 
 
 

@@ -653,3 +653,46 @@ template IInstance* TScriptDefTemplate<ICameraControlManagerSilentHill>::CreateD
 
 // FUNCTION: SHH360 0x83196668 static ??__E__s_ICameraControlManagerSilentHillScriptDef@@YAXXZ
 // FUNCTION: SHH360 0x832e0490 static ??__F__s_ICameraControlManagerSilentHillScriptDef@@YAXXZ
+
+#ifdef _XBOX
+// FUNCTION: SHH360 0x82a84c88 ??$Prop_Controller_Add_@UTCamComFocus@@@TScriptDef@@QAAPAUTProperty@@PBDAAUTCamComFocus@@P6APAXXZP6AXPAX@Z0H@Z
+template TProperty* TScriptDef::Prop_Controller_Add_(const char*, TCamComFocus&, void* (*)(), void (*)(void*), const char*, int);
+// FUNCTION: SHH360 0x82a84c90 ??$Prop_Controller_Add_@UTCamComBulletCamMode@@@TScriptDef@@QAAPAUTProperty@@PBDAAUTCamComBulletCamMode@@P6APAXXZP6AXPAX@Z0H@Z
+template TProperty* TScriptDef::Prop_Controller_Add_(const char*, TCamComBulletCamMode&, void* (*)(), void (*)(void*), const char*, int);
+// FUNCTION: SHH360 0x82a84c98 ??$Prop_Controller_Add_@UTCamComConstantBlur@@@TScriptDef@@QAAPAUTProperty@@PBDAAUTCamComConstantBlur@@P6APAXXZP6AXPAX@Z0H@Z
+template TProperty* TScriptDef::Prop_Controller_Add_(const char*, TCamComConstantBlur&, void* (*)(), void (*)(void*), const char*, int);
+// FUNCTION: SHH360 0x82a84ca0 ??$Prop_Controller_Add_@UTCamComAlignedMelee@@@TScriptDef@@QAAPAUTProperty@@PBDAAUTCamComAlignedMelee@@P6APAXXZP6AXPAX@Z0H@Z
+template TProperty* TScriptDef::Prop_Controller_Add_(const char*, TCamComAlignedMelee&, void* (*)(), void (*)(void*), const char*, int);
+// FUNCTION: SHH360 0x82a84ca8 ??$Prop_Controller_Add_@UTCamComAnchor@@@TScriptDef@@QAAPAUTProperty@@PBDAAUTCamComAnchor@@P6APAXXZP6AXPAX@Z0H@Z
+template TProperty* TScriptDef::Prop_Controller_Add_(const char*, TCamComAnchor&, void* (*)(), void (*)(void*), const char*, int);
+// FUNCTION: SHH360 0x82a84cb0 ??$Prop_Controller_Add_@UTCamComAim@@@TScriptDef@@QAAPAUTProperty@@PBDAAUTCamComAim@@P6APAXXZP6AXPAX@Z0H@Z
+template TProperty* TScriptDef::Prop_Controller_Add_(const char*, TCamComAim&, void* (*)(), void (*)(void*), const char*, int);
+// FUNCTION: SHH360 0x82a84cb8 ??$Prop_Controller_Add_@UTCamComNavigationSHV@@@TScriptDef@@QAAPAUTProperty@@PBDAAUTCamComNavigationSHV@@P6APAXXZP6AXPAX@Z0H@Z
+template TProperty* TScriptDef::Prop_Controller_Add_(const char*, TCamComNavigationSHV&, void* (*)(), void (*)(void*), const char*, int);
+// FUNCTION: SHH360 0x82a84cc0 ??$Prop_Controller_Add_@UTCamComCombatSHV@@@TScriptDef@@QAAPAUTProperty@@PBDAAUTCamComCombatSHV@@P6APAXXZP6AXPAX@Z0H@Z
+template TProperty* TScriptDef::Prop_Controller_Add_(const char*, TCamComCombatSHV&, void* (*)(), void (*)(void*), const char*, int);
+// FUNCTION: SHH360 0x82a84cc8 ??$Prop_Controller_Add_@UTCamComAnim@@@TScriptDef@@QAAPAUTProperty@@PBDAAUTCamComAnim@@P6APAXXZP6AXPAX@Z0H@Z
+template TProperty* TScriptDef::Prop_Controller_Add_(const char*, TCamComAnim&, void* (*)(), void (*)(void*), const char*, int);
+// FUNCTION: SHH360 0x82a84cd0 ??$Prop_Controller_Add_@UTCamComInterpPosOverride@@@TScriptDef@@QAAPAUTProperty@@PBDAAUTCamComInterpPosOverride@@P6APAXXZP6AXPAX@Z0H@Z
+template TProperty* TScriptDef::Prop_Controller_Add_(const char*, TCamComInterpPosOverride&, void* (*)(), void (*)(void*), const char*, int);
+// FUNCTION: SHH360 0x82a84cd8 ??$Prop_Controller_Add_@UTCamComPlayerOpacity@@@TScriptDef@@QAAPAUTProperty@@PBDAAUTCamComPlayerOpacity@@P6APAXXZP6AXPAX@Z0H@Z
+template TProperty* TScriptDef::Prop_Controller_Add_(const char*, TCamComPlayerOpacity&, void* (*)(), void (*)(void*), const char*, int);
+// FUNCTION: SHH360 0x82a84ce0 ??$Prop_Controller_Add_@UTCamComCockpitHat@@@TScriptDef@@QAAPAUTProperty@@PBDAAUTCamComCockpitHat@@P6APAXXZP6AXPAX@Z0H@Z
+template TProperty* TScriptDef::Prop_Controller_Add_(const char*, TCamComCockpitHat&, void* (*)(), void (*)(void*), const char*, int);
+// FUNCTION: SHH360 0x82a84ce8 ??$Prop_Controller_Add_@UTCamComGrapple@@@TScriptDef@@QAAPAUTProperty@@PBDAAUTCamComGrapple@@P6APAXXZP6AXPAX@Z0H@Z
+template TProperty* TScriptDef::Prop_Controller_Add_(const char*, TCamComGrapple&, void* (*)(), void (*)(void*), const char*, int);
+// FUNCTION: SHH360 0x82a84cf0 ??$Prop_Controller_Add_@UTCamComUnroller@@@TScriptDef@@QAAPAUTProperty@@PBDAAUTCamComUnroller@@P6APAXXZP6AXPAX@Z0H@Z
+template TProperty* TScriptDef::Prop_Controller_Add_(const char*, TCamComUnroller&, void* (*)(), void (*)(void*), const char*, int);
+// FUNCTION: SHH360 0x82a84cf8 ??$Prop_Controller_Add_@UTCamComRunBob@@@TScriptDef@@QAAPAUTProperty@@PBDAAUTCamComRunBob@@P6APAXXZP6AXPAX@Z0H@Z
+template TProperty* TScriptDef::Prop_Controller_Add_(const char*, TCamComRunBob&, void* (*)(), void (*)(void*), const char*, int);
+// FUNCTION: SHH360 0x82a84d00 ??$Prop_Controller_Add_@UTCamComConstPosFocOffset@@@TScriptDef@@QAAPAUTProperty@@PBDAAUTCamComConstPosFocOffset@@P6APAXXZP6AXPAX@Z0H@Z
+template TProperty* TScriptDef::Prop_Controller_Add_(const char*, TCamComConstPosFocOffset&, void* (*)(), void (*)(void*), const char*, int);
+// FUNCTION: SHH360 0x82a84d08 ??$Prop_Controller_Add_@UTCamComInvestigation@@@TScriptDef@@QAAPAUTProperty@@PBDAAUTCamComInvestigation@@P6APAXXZP6AXPAX@Z0H@Z
+template TProperty* TScriptDef::Prop_Controller_Add_(const char*, TCamComInvestigation&, void* (*)(), void (*)(void*), const char*, int);
+// FUNCTION: SHH360 0x82a84d10 ??$Prop_Controller_Add_@UTSHVCamComFirstPerson@@@TScriptDef@@QAAPAUTProperty@@PBDAAUTSHVCamComFirstPerson@@P6APAXXZP6AXPAX@Z0H@Z
+template TProperty* TScriptDef::Prop_Controller_Add_(const char*, TSHVCamComFirstPerson&, void* (*)(), void (*)(void*), const char*, int);
+// FUNCTION: SHH360 0x82a84d18 ??$Prop_Controller_Add_@UTSHVCamComSepulcherBossCam@@@TScriptDef@@QAAPAUTProperty@@PBDAAUTSHVCamComSepulcherBossCam@@P6APAXXZP6AXPAX@Z0H@Z
+template TProperty* TScriptDef::Prop_Controller_Add_(const char*, TSHVCamComSepulcherBossCam&, void* (*)(), void (*)(void*), const char*, int);
+// FUNCTION: SHH360 0x82a84d20 ??$Prop_Controller_Add_@UTSHVCamComFlashlight@@@TScriptDef@@QAAPAUTProperty@@PBDAAUTSHVCamComFlashlight@@P6APAXXZP6AXPAX@Z0H@Z
+template TProperty* TScriptDef::Prop_Controller_Add_(const char*, TSHVCamComFlashlight&, void* (*)(), void (*)(void*), const char*, int);
+#endif

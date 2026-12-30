@@ -36,7 +36,7 @@
 #include "../../../Slayer/StdGlobal/EGInterface.h"
 #include "../../../Slayer/StdGlobal/StdGlobalParams.h"
 #include "GCoreReal.h"
-
+#include "../../../SrcSilentHill/GGame_SilentHill/SHV_Platform.h"
 
 
 
@@ -272,12 +272,12 @@ void ICharacter::SetFriction(float friction) // FUNCTION: SHH 0x10567020 // FUNC
 	m_bFrictionSnap = false;
 }
 
-bool ICharacter::VerticalIntersection(ICharacter* pCharacter, TVector& horizontalDelta) // FUNCTION: SHH 0x10567050 // STUB: SHH360 0x82569be0
+bool ICharacter::VerticalIntersection(ICharacter* pCharacter, TVector& horizontalDelta) // FUNCTION: SHH 0x10567050 // FUNCTION: SHH360 0x82569be0
 {
 
 
-
-	ASSERT(pCharacter);
+	SHV_XBOX_ONLY(ASSERT(pCharacter);)
+	SHV_PC_ONLY(ASSERT(pCharacter);)
 
 
 
@@ -391,14 +391,14 @@ void ICharacter::Event_ProcessProxyConstraints(const hkArray<hkpRootCdPoint>& ma
 
 }
 
-void ICharacter::Event_PreProxyPhysics(float elapsed, TVector& desiredVelocity, TVector& deltaVelocity) // FUNCTION: SHH 0x10567570 // STUB: SHH360 0x8256dad8
+void ICharacter::Event_PreProxyPhysics(float elapsed, TVector& desiredVelocity, TVector& deltaVelocity) // FUNCTION: SHH 0x10567570 // FUNCTION: SHH360 0x8256dad8
 {
 	TVector Movement(0.0f, 0.0f, 0.0f);
 
-
-	GCORE_PUSH_TIMER("Movement_Drop");
-	Movement_Drop(Movement);
-	GCORE_POP_TIMER();
+	SHV_XBOX_ONLY(GCORE_PUSH_TIMER("Movement_Drop");)
+	SHV_PC_ONLY(GCORE_PUSH_TIMER("Movement_Drop");)
+	Movement_Drop(Movement); SHV_XBOX_ONLY(GCORE_POP_TIMER();)
+	SHV_PC_ONLY(GCORE_POP_TIMER();)
 
 	if (m_characterBoundsFilter != PHYSICS_CLASS_DISABLED_CHARACTER)
 		deltaVelocity += Movement;

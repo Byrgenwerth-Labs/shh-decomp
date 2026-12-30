@@ -18,7 +18,7 @@
 #undef GetObject
 #include "ICharacterCapsules.h"
 #include "../../GScriptCore/ScriptCharacter.h"
-
+#include "../../../SrcSilentHill/GGame_SilentHill/SHV_Platform.h"
 
 
 
@@ -127,10 +127,10 @@ void TGrappleManager::GrabTarget(bool bKeepAtSameHeights, bool bDontAllowAttaker
 	Grab(targetId, bKeepAtSameHeights, bDontAllowAttakerMovement, bSetMinimumY, bSetMaximumXZ);
 }
 
-void TGrappleManager::FlipAttackerAndDefender() // FUNCTION: SHH 0x106e5c20 // Check the assertion and script-category relocations with match.exe. // STUB: SHH360 0x826731d0
-{
-	ASSERT(m_partners.Length() == 1);
-	ASSERT(IsDriver());
+void TGrappleManager::FlipAttackerAndDefender() // FUNCTION: SHH 0x106e5c20 // FUNCTION: SHH360 0x826731d0
+{ SHV_XBOX_ONLY(ASSERT(m_partners.Length() == 1);)
+	SHV_PC_ONLY(ASSERT(m_partners.Length() == 1);) SHV_XBOX_ONLY(ASSERT(IsDriver());)
+	SHV_PC_ONLY(ASSERT(IsDriver());)
 
 	if (m_partners.Length() != 1)
 		return;
@@ -173,8 +173,8 @@ void TGrappleManager::FlipAttackerAndDefender() // FUNCTION: SHH 0x106e5c20 // C
 	pDriver->pScriptData->m_grappleManager->Grab(m_self->GetID(), m_bKeepAtSameHeights, m_bDontAllowAttakerMovement, m_bSetMinimumY, false);
 
 	TCommit_GrappleFollow* pGrappleFollow = rtti_cast<TCommit_GrappleFollow>(m_self->m_pPhysicsControl);
-
-	ASSERT(pGrappleFollow);
+	SHV_XBOX_ONLY(ASSERT(pGrappleFollow);)
+	SHV_PC_ONLY(ASSERT(pGrappleFollow);)
 }
 
 void TGrappleManager::Grab(int targetId, bool bKeepAtSameHeights, bool bDontAllowAttakerMovement, bool bSetMinimumY, bool bSetMaximumXZ) // FUNCTION: SHH 0x106e5f10 // FUNCTION: SHH360 0x82672d40

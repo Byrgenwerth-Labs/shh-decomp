@@ -66,8 +66,8 @@ enum { UpdateHierarchy = 0x10000 };
 enum { MANAGERFLAG_UNK4000 = 0x4000 };
 #include "PC/StdMathMatrix_pc.hpp"
 
-
-
+#include "../GCoreTimers.h"
+#include "../../../SrcSilentHill/GGame_SilentHill/SHV_Platform.h"
 
 
 
@@ -247,9 +247,9 @@ TObjectTickData::TObjectTickData() // FUNCTION: SHH 0x10339ca0 // FUNCTION: SHH3
 	m_oldLocation.x = 1.0e38f;
 }
 
-IObject::~IObject() // FUNCTION: SHH 0x10339d60 // STUB: SHH360 0x82407148
+IObject::~IObject() // FUNCTION: SHH 0x10339d60 // FUNCTION: SHH360 0x82407148
 {
-	GetScriptDef()->Object_Remove(this);
+	SHV_PC_ONLY(GetScriptDef()->Object_Remove(this);)
 
 	delete m_bindSector;
 
@@ -279,17 +279,17 @@ IObject::~IObject() // FUNCTION: SHH 0x10339d60 // STUB: SHH360 0x82407148
 	}
 
 	delete m_pObjectTickData;
-
 	delete m_pMatrixRelativeToParent;
 	m_pMatrixRelativeToParent = 0;
-
 	if (m_pNavMeshBlocker)
 	{
-		TTimerManager::PushTimer(__FILE__, __LINE__, "NavMeshBlocker_Unblock");
-
-		m_pNavMeshBlocker->UnBlockNavMesh(this);
-		m_pNavMeshBlocker->UnregisterBlocker();
-		TTimerManager::PopTimer(__FILE__, __LINE__);
+		SHV_XBOX_ONLY(GCORE_PUSH_TIMER("NavMeshBlocker_Unblock");)
+		SHV_XBOX_ONLY(m_pNavMeshBlocker->UnBlockNavMesh(this);)
+		SHV_PC_ONLY(GCORE_PUSH_TIMER("NavMeshBlocker_Unblock");)
+		SHV_PC_ONLY(m_pNavMeshBlocker->UnBlockNavMesh(this);)
+		SHV_XBOX_ONLY(m_pNavMeshBlocker->UnregisterBlocker(); GCORE_POP_TIMER();)
+		SHV_PC_ONLY(m_pNavMeshBlocker->UnregisterBlocker();)
+		SHV_PC_ONLY(GCORE_POP_TIMER();)
 		delete m_pNavMeshBlocker;
 		m_pNavMeshBlocker = 0;
 	}
@@ -397,7 +397,7 @@ void IObject::SlayEd_Transform(TMatrix4x4& tm) // FUNCTION: SHH 0x1033abb0
 #endif
 
 
-void IObject::SetupNavMeshOccupier() // FUNCTION: SHH 0x1033abf0 // STUB: SHH360 0x823fe9c0
+void IObject::SetupNavMeshOccupier() // FUNCTION: SHH 0x1033abf0 // FUNCTION: SHH360 0x823fe9c0
 {
 	if (m_pNavMeshBlocker)
 		return;
@@ -415,12 +415,12 @@ void IObject::SetupNavMeshOccupier() // FUNCTION: SHH 0x1033abf0 // STUB: SHH360
 
 			m_pNavMeshBlocker->RegisterObject(this);
 		}
-
-
-		TTimerManager::PushTimer(__FILE__, __LINE__, "NavMeshBlocker_Tick1");
-		if (m_pNavMeshBlocker)
-			m_pNavMeshBlocker->Tick(this);
-		TTimerManager::PopTimer(__FILE__, __LINE__);
+		SHV_XBOX_ONLY(GCORE_PUSH_TIMER("NavMeshBlocker_Tick1");)
+		SHV_XBOX_ONLY(if (m_pNavMeshBlocker) m_pNavMeshBlocker->Tick(this);)
+		SHV_PC_ONLY(GCORE_PUSH_TIMER("NavMeshBlocker_Tick1");)
+		SHV_XBOX_ONLY(GCORE_POP_TIMER();)
+		SHV_PC_ONLY(if (m_pNavMeshBlocker) m_pNavMeshBlocker->Tick(this);)
+		SHV_PC_ONLY(GCORE_POP_TIMER();)
 	}
 
 }
@@ -981,9 +981,7 @@ bool IObject::IsInstanceRef(IInstance* pInstance, unsigned int nUpdateTypes) // 
 	return bIsRef || IInstance::IsInstanceRef(pInstance, nUpdateTypes);
 }
 
-
-
-void IObject::UpdateInstanceRef(IInstance* pInstanceOld, IInstance* pInstanceNew, unsigned int nUpdateTypes) // FUNCTION: SHH 0x1033cda0 // STUB: SHH360 0x824025a0
+void IObject::UpdateInstanceRef(IInstance* pInstanceOld, IInstance* pInstanceNew, unsigned int nUpdateTypes) // FUNCTION: SHH 0x1033cda0 // FUNCTION: SHH360 0x824025a0
 {
 	if (nUpdateTypes & UpdateHierarchy)
 	{
@@ -991,13 +989,15 @@ void IObject::UpdateInstanceRef(IInstance* pInstanceOld, IInstance* pInstanceNew
 		{
 			if (m_dChildren[i] == pInstanceOld)
 			{
-				ASSERT(rtti_cast<IObject>(pInstanceOld));
-				rtti_cast<IObject>(pInstanceOld)->Hier_SetParent(0);
-
-				if (pInstanceNew)
-				{
-					ASSERT(rtti_cast<IObject>(pInstanceNew));
-					rtti_cast<IObject>(pInstanceNew)->Hier_SetParent(this);
+				SHV_XBOX_ONLY(ASSERT(rtti_cast<IObject>(pInstanceOld));)
+				SHV_XBOX_ONLY(rtti_cast<IObject>(pInstanceOld)->Hier_SetParent(0);)
+				SHV_PC_ONLY(ASSERT(rtti_cast<IObject>(pInstanceOld));)
+				SHV_PC_ONLY(rtti_cast<IObject>(pInstanceOld)->Hier_SetParent(0);)
+				if (pInstanceNew) {
+					SHV_XBOX_ONLY(ASSERT(rtti_cast<IObject>(pInstanceNew));)
+					SHV_XBOX_ONLY(rtti_cast<IObject>(pInstanceNew)->Hier_SetParent(this);)
+					SHV_PC_ONLY(ASSERT(rtti_cast<IObject>(pInstanceNew));)
+					SHV_PC_ONLY(rtti_cast<IObject>(pInstanceNew)->Hier_SetParent(this);)
 				}
 			}
 		}
@@ -1858,7 +1858,7 @@ bool IObject::Cine_IsFinished() // FUNCTION: SHH 0x1033f2c0 // FUNCTION: SHH360 
 
 
 
-void IObject::Tick(const TGTickParams& params) // FUNCTION: SHH 0x1033f3a0 // STUB: SHH360 0x82402a20
+void IObject::Tick(const TGTickParams& params) // FUNCTION: SHH 0x1033f3a0 // FUNCTION: SHH360 0x82402a20
 {
 	if (m_useTickVelocities)
 	{
@@ -1918,10 +1918,7 @@ void IObject::Tick(const TGTickParams& params) // FUNCTION: SHH 0x1033f3a0 // ST
 	}
 
 	if (m_pCinematics && m_nCineState != CINESTATE_DIRECTOR_PLAYING && static_cast<ICinematicsManager*>(ICinematicsManager::GetSingleton())->IsPaused(this))
-
 		m_pCinematics->PausedTick();
-
-
 
 	if (m_pNavMeshBlocker)
 	{
@@ -1930,15 +1927,18 @@ void IObject::Tick(const TGTickParams& params) // FUNCTION: SHH 0x1033f3a0 // ST
 		{
 			if ((managerFlags & MANAGERFLAG_UNK100) > 0)
 			{
-				TTimerManager::PushTimer(__FILE__, __LINE__, "NavMeshBlocker_Tick_Chars");
-				m_pNavMeshBlocker->Tick(this);
-				TTimerManager::PopTimer(__FILE__, __LINE__);
-			}
-			else
-			{
-				TTimerManager::PushTimer(__FILE__, __LINE__, "NavMeshBlocker_Tick_Other");
-				m_pNavMeshBlocker->Tick(this);
-				TTimerManager::PopTimer(__FILE__, __LINE__);
+				// The Xbox timer sites precede the PC sites by two lines.
+				SHV_XBOX_ONLY(GCORE_PUSH_TIMER("NavMeshBlocker_Tick_Chars");)
+				SHV_XBOX_ONLY(m_pNavMeshBlocker->Tick(this);)
+				SHV_XBOX_ONLY(GCORE_POP_TIMER();) SHV_PC_ONLY(GCORE_PUSH_TIMER("NavMeshBlocker_Tick_Chars");)
+				SHV_PC_ONLY(m_pNavMeshBlocker->Tick(this);)
+				SHV_PC_ONLY(GCORE_POP_TIMER();)
+			} else {
+				SHV_XBOX_ONLY(GCORE_PUSH_TIMER("NavMeshBlocker_Tick_Other");)
+				SHV_XBOX_ONLY(m_pNavMeshBlocker->Tick(this);)
+				SHV_XBOX_ONLY(GCORE_POP_TIMER();) SHV_PC_ONLY(GCORE_PUSH_TIMER("NavMeshBlocker_Tick_Other");)
+				SHV_PC_ONLY(m_pNavMeshBlocker->Tick(this);)
+				SHV_PC_ONLY(GCORE_POP_TIMER();)
 			}
 		}
 	}

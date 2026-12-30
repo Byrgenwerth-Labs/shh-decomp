@@ -2,14 +2,16 @@
 // include-x360: ..\..
 #ifdef _XBOX
 #include <Slayer\standard\StdHash.h>
+#include <Slayer\standard\StdRTTI.h>
 #include <Slayer\standard\StdHashString.h>
 #else
 #include "StdHashString.h"
+#include "Slayer/standard/StdRTTI.h"
 #endif
 // include: c:\slayer\PC
-#include "Slayer/standard/StdRTTI.h"
 #include "InstanceManager.h"
 #include "TInstancePropertyTemplate.h"
+#include "../../../SrcSilentHill/GGame_SilentHill/SHV_Platform.h"
 #include "StdHash.h"
 #include "TProperty.h"
 #include "StdContainerManager.h"
@@ -62,11 +64,9 @@ IInstance* TInstanceManager::DuplicateInstance(IInstance* pInstance) { // FUNCTI
 	{
 		int nSize;
 		unsigned char* data = GetInstanceData(pInstance, nSize);
-
 		if (data)
 			SetInstanceData(pDuplicate, data, nSize);
 	}
-
 	return pDuplicate;
 }
 
@@ -1084,12 +1084,12 @@ void TScriptDef::ClearAllProperties() // FUNCTION: SHH 0x10313af0 // FUNCTION: S
 	}
 }
 
-void TScriptDef::Object_Add(IObject* pObject) // FUNCTION: SHH 0x10313b40 // STUB: SHH360 0x823d89e0
+void TScriptDef::Object_Add(IObject* pObject) // FUNCTION: SHH 0x10313b40 // FUNCTION: SHH360 0x823d89e0
 {
 
-
-	ASSERT(!pObject->m_pObjectPrev);
-	ASSERT(!pObject->m_pObjectNext);
+	SHV_XBOX_ONLY(ASSERT(!pObject->m_pObjectPrev);)
+	SHV_PC_ONLY(ASSERT(!pObject->m_pObjectPrev);) SHV_XBOX_ONLY(ASSERT(!pObject->m_pObjectNext);)
+	SHV_PC_ONLY(ASSERT(!pObject->m_pObjectNext);)
 
 	if (!m_pObjectFirst)
 		m_pObjectFirst = pObject;
@@ -1131,7 +1131,7 @@ void TScriptDef::Object_Remove(IObject* pObject) // FUNCTION: SHH 0x10313c10 // 
 }
 
 
-void TScriptDef::Object_QueryList(TArray<IObject *>& aObjectList, bool bIncludeChildren) // FUNCTION: SHH 0x10313cb0 // STUB: SHH360 0x823e43c8
+void TScriptDef::Object_QueryList(TArray<IObject *>& aObjectList, bool bIncludeChildren) // FUNCTION: SHH 0x10313cb0 // FUNCTION: SHH360 0x823e43c8
 {
 	enum { MAX_SCRIPTDEF = 256 };
 	TScriptDef* dStack[MAX_SCRIPTDEF];
@@ -1149,8 +1149,8 @@ void TScriptDef::Object_QueryList(TArray<IObject *>& aObjectList, bool bIncludeC
 		{
 			dStack[nStack++] = pScriptDef;
 
-
-			ASSERT(nStack < MAX_SCRIPTDEF);
+			SHV_XBOX_ONLY(ASSERT(nStack < MAX_SCRIPTDEF);)
+			SHV_PC_ONLY(ASSERT(nStack < MAX_SCRIPTDEF);)
 		}
 	}
 }
@@ -1293,31 +1293,31 @@ void TScriptDef::SetFirstProperty(TProperty* pProperty) { // FUNCTION: SHH 0x103
 bool TScriptDef::IgnoreDropListAsserts() { // FUNCTION: SHH 0x103141f0 // Awaiting byte verification of the pointer-to-bool conversion. // FUNCTION: SHH360 0x823d8c40
 	return static_cast<bool>(IStandard->base.pIF->pStaticParams);
 }
-
-
-TProperty* TScriptDef::Prop_AddTfmInst(const char* pFieldName, TMatrix4& matrix, unsigned short flags) // FUNCTION: SHH 0x10314210 // Retail expands the transform-property destructor inline. // STUB: SHH360 0x823e4480
+#define ASSERT_PROPERTY_DEFINITION() ASSERTMSG(IsPropertyBeingDefined(), TString("You can't create a property now!")) // Reconstructed property registration check.
+TProperty* TScriptDef::Prop_AddTfmInst(const char* pFieldName, TMatrix4& matrix, unsigned short flags) // FUNCTION: SHH 0x10314210 // Retail expands the transform-property destructor inline. // FUNCTION: SHH360 0x823e4480
 {
-	ASSERTMSG(IsPropertyBeingDefined(), TString("You can't create a property now!"));
+	SHV_XBOX_ONLY(ASSERT_PROPERTY_DEFINITION();)
+	SHV_PC_ONLY(ASSERT_PROPERTY_DEFINITION();)
 	TInstanceProperty_TransformInstance aProperty;
 	TProperty* pProperty = &aProperty;
 	Prop_StandardPropertyAdd(pProperty, &matrix, pFieldName, flags, 0);
 	return pProperty;
 }
 
-
-TProperty* TScriptDef::Prop_AddTfmInstList(const char* pFieldName, TArray<TMatrix4>& matrix, short nMaxItems, unsigned short flags) // FUNCTION: SHH 0x10314350 // Retail expands the transform-property destructor inline. // STUB: SHH360 0x823e4588
+TProperty* TScriptDef::Prop_AddTfmInstList(const char* pFieldName, TArray<TMatrix4>& matrix, short nMaxItems, unsigned short flags) // FUNCTION: SHH 0x10314350 // Retail expands the transform-property destructor inline. // FUNCTION: SHH360 0x823e4588
 {
-	ASSERTMSG(IsPropertyBeingDefined(), TString("You can't create a property now!"));
+	SHV_XBOX_ONLY(ASSERT_PROPERTY_DEFINITION();)
+	SHV_PC_ONLY(ASSERT_PROPERTY_DEFINITION();)
 	TInstanceProperty_TransformInstance aProperty;
 	TProperty* pProperty = &aProperty;
 	Prop_StandardPropertyAdd(pProperty, &matrix, pFieldName, flags, nMaxItems);
 	return pProperty;
 }
 
-
-TProperty* TScriptDef::Prop_AddInst__(const char* pFieldName, int& field, bool bID, unsigned short flags, const TArray<TTypeInfoPrim>& aRuntimeIDList) // FUNCTION: SHH 0x10314490 // STUB: SHH360 0x823e1188
+TProperty* TScriptDef::Prop_AddInst__(const char* pFieldName, int& field, bool bID, unsigned short flags, const TArray<TTypeInfoPrim>& aRuntimeIDList) // FUNCTION: SHH 0x10314490 // FUNCTION: SHH360 0x823e1188
 {
-	ASSERTMSG(IsPropertyBeingDefined(), TString("You can't create a property now!"));
+	SHV_XBOX_ONLY(ASSERT_PROPERTY_DEFINITION();)
+	SHV_PC_ONLY(ASSERT_PROPERTY_DEFINITION();)
 	TInstanceProperty_Instance aProperty;
 	TProperty* pProperty = &aProperty;
 	static_cast<TInstanceProperty_Instance*>(pProperty)->SetConstraints(aRuntimeIDList, bID);
@@ -1325,10 +1325,10 @@ TProperty* TScriptDef::Prop_AddInst__(const char* pFieldName, int& field, bool b
 	return pProperty;
 }
 
-
-TProperty* TScriptDef::Prop_AddInstList__(const char* pFieldName, TArray<int>& field, bool bID, short nMaxItems, unsigned short flags, const TArray<TTypeInfoPrim>& aRuntimeIDList) // FUNCTION: SHH 0x10314610 // STUB: SHH360 0x823e12b0
+TProperty* TScriptDef::Prop_AddInstList__(const char* pFieldName, TArray<int>& field, bool bID, short nMaxItems, unsigned short flags, const TArray<TTypeInfoPrim>& aRuntimeIDList) // FUNCTION: SHH 0x10314610 // FUNCTION: SHH360 0x823e12b0
 {
-	ASSERTMSG(IsPropertyBeingDefined(), TString("You can't create a property now!"));
+	SHV_XBOX_ONLY(ASSERT_PROPERTY_DEFINITION();)
+	SHV_PC_ONLY(ASSERT_PROPERTY_DEFINITION();)
 	TInstanceProperty_Instance aProperty;
 	TProperty* pProperty = &aProperty;
 	static_cast<TInstanceProperty_Instance*>(pProperty)->SetConstraints(aRuntimeIDList, bID);
@@ -1368,10 +1368,10 @@ TProperty* TScriptDef::Prop_AddClassList(const char* pFieldName, TArray<TTypeInf
 }
 
 
-
-TProperty* TScriptDef::Prop_AddClass(const char* pFieldName, TTypeInfoPrim& field, unsigned short flags, const TArray<TTypeInfoPrim>& aRuntimeIDList) // FUNCTION: SHH 0x103149a0 // STUB: SHH360 0x823e4690
+TProperty* TScriptDef::Prop_AddClass(const char* pFieldName, TTypeInfoPrim& field, unsigned short flags, const TArray<TTypeInfoPrim>& aRuntimeIDList) // FUNCTION: SHH 0x103149a0 // FUNCTION: SHH360 0x823e4690
 {
-	ASSERTMSG(IsPropertyBeingDefined(), TString("You can't create a property now!"));
+	SHV_XBOX_ONLY(ASSERT_PROPERTY_DEFINITION();)
+	SHV_PC_ONLY(ASSERT_PROPERTY_DEFINITION();)
 	TInstanceProperty_Class aProperty;
 	TProperty* pProperty = &aProperty;
 	static_cast<TInstanceProperty_Class*>(pProperty)->SetConstraints(aRuntimeIDList);
@@ -1379,10 +1379,10 @@ TProperty* TScriptDef::Prop_AddClass(const char* pFieldName, TTypeInfoPrim& fiel
 	return pProperty;
 }
 
-
-TProperty* TScriptDef::Prop_AddClassList(const char* pFieldName, TArray<TTypeInfoPrim>& field, short nMaxItems, unsigned short flags, const TArray<TTypeInfoPrim>& aRuntimeIDList) // FUNCTION: SHH 0x10314b00 // STUB: SHH360 0x823e47b0
+TProperty* TScriptDef::Prop_AddClassList(const char* pFieldName, TArray<TTypeInfoPrim>& field, short nMaxItems, unsigned short flags, const TArray<TTypeInfoPrim>& aRuntimeIDList) // FUNCTION: SHH 0x10314b00 // FUNCTION: SHH360 0x823e47b0
 {
-	ASSERTMSG(IsPropertyBeingDefined(), TString("You can't create a property now!"));
+	SHV_XBOX_ONLY(ASSERT_PROPERTY_DEFINITION();)
+	SHV_PC_ONLY(ASSERT_PROPERTY_DEFINITION();)
 	TInstanceProperty_Class aProperty;
 	TProperty* pProperty = &aProperty;
 	static_cast<TInstanceProperty_Class*>(pProperty)->SetConstraints(aRuntimeIDList);
@@ -1390,10 +1390,10 @@ TProperty* TScriptDef::Prop_AddClassList(const char* pFieldName, TArray<TTypeInf
 	return pProperty;
 }
 
-
-TProperty* TScriptDef::Prop_AddMesh(const char* pFieldName, const char* pszPath, TGMMeshSpec& field, unsigned short flags) // FUNCTION: SHH 0x10314c60 // The mesh-property constructor and destructor boundaries differ. // STUB: SHH360 0x823e14f0
+TProperty* TScriptDef::Prop_AddMesh(const char* pFieldName, const char* pszPath, TGMMeshSpec& field, unsigned short flags) // FUNCTION: SHH 0x10314c60 // The mesh-property constructor and destructor boundaries differ. // FUNCTION: SHH360 0x823e14f0
 {
-	ASSERTMSG(IsPropertyBeingDefined(), TString("You can't create a property now!"));
+	SHV_XBOX_ONLY(ASSERT_PROPERTY_DEFINITION();)
+	SHV_PC_ONLY(ASSERT_PROPERTY_DEFINITION();)
 	TInstanceProperty_Mesh aProperty;
 	TProperty* pProperty = &aProperty;
 	static_cast<TInstanceProperty_Mesh*>(pProperty)->pszPath = pszPath;
@@ -1402,10 +1402,10 @@ TProperty* TScriptDef::Prop_AddMesh(const char* pFieldName, const char* pszPath,
 	return pProperty;
 }
 
-
-TProperty* TScriptDef::Prop_AddMeshList(const char* pFieldName, const char* pszPath, TArray<TGMMeshSpec>& field, short nMaxItems, unsigned short flags) // FUNCTION: SHH 0x10314dd0 // The mesh-property constructor and destructor boundaries differ. // STUB: SHH360 0x823e1628
+TProperty* TScriptDef::Prop_AddMeshList(const char* pFieldName, const char* pszPath, TArray<TGMMeshSpec>& field, short nMaxItems, unsigned short flags) // FUNCTION: SHH 0x10314dd0 // The mesh-property constructor and destructor boundaries differ. // FUNCTION: SHH360 0x823e1628
 {
-	ASSERTMSG(IsPropertyBeingDefined(), TString("You can't create a property now!"));
+	SHV_XBOX_ONLY(ASSERT_PROPERTY_DEFINITION();)
+	SHV_PC_ONLY(ASSERT_PROPERTY_DEFINITION();)
 	TInstanceProperty_Mesh aProperty;
 	TProperty* pProperty = &aProperty;
 	static_cast<TInstanceProperty_Mesh*>(pProperty)->pszPath = pszPath;
@@ -1414,10 +1414,10 @@ TProperty* TScriptDef::Prop_AddMeshList(const char* pFieldName, const char* pszP
 	return pProperty;
 }
 
-
-TProperty* TScriptDef::Prop_AddMapMesh(const char* pFieldName, const char* pszPath, TGMMeshSpec& field, unsigned short flags) // FUNCTION: SHH 0x10314f40 // The map-mesh property constructor and destructor boundaries differ. // STUB: SHH360 0x823e1768
+TProperty* TScriptDef::Prop_AddMapMesh(const char* pFieldName, const char* pszPath, TGMMeshSpec& field, unsigned short flags) // FUNCTION: SHH 0x10314f40 // The map-mesh property constructor and destructor boundaries differ. // FUNCTION: SHH360 0x823e1768
 {
-	ASSERTMSG(IsPropertyBeingDefined(), TString("You can't create a property now!"));
+	SHV_XBOX_ONLY(ASSERT_PROPERTY_DEFINITION();)
+	SHV_PC_ONLY(ASSERT_PROPERTY_DEFINITION();)
 	TInstanceProperty_MapMesh aProperty;
 	TProperty* pProperty = &aProperty;
 	static_cast<TInstanceProperty_MapMesh*>(pProperty)->pszPath = pszPath;
@@ -1426,10 +1426,10 @@ TProperty* TScriptDef::Prop_AddMapMesh(const char* pFieldName, const char* pszPa
 	return pProperty;
 }
 
-
-TProperty* TScriptDef::Prop_AddSnd(const char* pFieldName, const char* pszPath, const char* pszInitialFolder, TString& field, unsigned short flags) // FUNCTION: SHH 0x103150c0 // The sound-property constructor and destructor boundaries differ. // STUB: SHH360 0x823e6658
+TProperty* TScriptDef::Prop_AddSnd(const char* pFieldName, const char* pszPath, const char* pszInitialFolder, TString& field, unsigned short flags) // FUNCTION: SHH 0x103150c0 // The sound-property constructor and destructor boundaries differ. // FUNCTION: SHH360 0x823e6658
 {
-	ASSERTMSG(IsPropertyBeingDefined(), TString("You can't create a property now!"));
+	SHV_XBOX_ONLY(ASSERT_PROPERTY_DEFINITION();)
+	SHV_PC_ONLY(ASSERT_PROPERTY_DEFINITION();)
 	TInstanceProperty_Sound aProperty;
 	TProperty* pProperty = &aProperty;
 	static_cast<TInstanceProperty_Sound*>(pProperty)->pszPath = pszPath;
@@ -1438,10 +1438,10 @@ TProperty* TScriptDef::Prop_AddSnd(const char* pFieldName, const char* pszPath, 
 	return pProperty;
 }
 
-
-TProperty* TScriptDef::Prop_AddSndList(const char* pFieldName, const char* pszPath, const char* pszInitialFolder, TArray<TString>& field, short nMaxItems, unsigned short flags) // FUNCTION: SHH 0x10315220 // The sound-property constructor and destructor boundaries differ. // STUB: SHH360 0x823e6790
+TProperty* TScriptDef::Prop_AddSndList(const char* pFieldName, const char* pszPath, const char* pszInitialFolder, TArray<TString>& field, short nMaxItems, unsigned short flags) // FUNCTION: SHH 0x10315220 // The sound-property constructor and destructor boundaries differ. // FUNCTION: SHH360 0x823e6790
 {
-	ASSERTMSG(IsPropertyBeingDefined(), TString("You can't create a property now!"));
+	SHV_XBOX_ONLY(ASSERT_PROPERTY_DEFINITION();)
+	SHV_PC_ONLY(ASSERT_PROPERTY_DEFINITION();)
 	TInstanceProperty_Sound aProperty;
 	TProperty* pProperty = &aProperty;
 	static_cast<TInstanceProperty_Sound*>(pProperty)->pszPath = pszPath;
@@ -1450,10 +1450,10 @@ TProperty* TScriptDef::Prop_AddSndList(const char* pFieldName, const char* pszPa
 	return pProperty;
 }
 
-
-TProperty* TScriptDef::Prop_AddMusic(const char* pFieldName, const char* pszPath, const char* pszInitialFolder, TString& field, unsigned short flags) // FUNCTION: SHH 0x10315380 // The music-property constructor and destructor boundaries differ. // STUB: SHH360 0x823e68c8
+TProperty* TScriptDef::Prop_AddMusic(const char* pFieldName, const char* pszPath, const char* pszInitialFolder, TString& field, unsigned short flags) // FUNCTION: SHH 0x10315380 // The music-property constructor and destructor boundaries differ. // FUNCTION: SHH360 0x823e68c8
 {
-	ASSERTMSG(IsPropertyBeingDefined(), TString("You can't create a property now!"));
+	SHV_XBOX_ONLY(ASSERT_PROPERTY_DEFINITION();)
+	SHV_PC_ONLY(ASSERT_PROPERTY_DEFINITION();)
 	TInstanceProperty_Music aProperty;
 	TProperty* pProperty = &aProperty;
 	static_cast<TInstanceProperty_Music*>(pProperty)->pszPath = pszPath;
@@ -1462,10 +1462,10 @@ TProperty* TScriptDef::Prop_AddMusic(const char* pFieldName, const char* pszPath
 	return pProperty;
 }
 
-
-TProperty* TScriptDef::Prop_AddMusicList(const char* pFieldName, const char* pszPath, const char* pszInitialFolder, TArray<TString>& field, short nMaxItems, unsigned short flags) // FUNCTION: SHH 0x103154e0 // The music-property constructor and destructor boundaries differ. // STUB: SHH360 0x823e6a00
+TProperty* TScriptDef::Prop_AddMusicList(const char* pFieldName, const char* pszPath, const char* pszInitialFolder, TArray<TString>& field, short nMaxItems, unsigned short flags) // FUNCTION: SHH 0x103154e0 // The music-property constructor and destructor boundaries differ. // FUNCTION: SHH360 0x823e6a00
 {
-	ASSERTMSG(IsPropertyBeingDefined(), TString("You can't create a property now!"));
+	SHV_XBOX_ONLY(ASSERT_PROPERTY_DEFINITION();)
+	SHV_PC_ONLY(ASSERT_PROPERTY_DEFINITION();)
 	TInstanceProperty_Music aProperty;
 	TProperty* pProperty = &aProperty;
 	static_cast<TInstanceProperty_Music*>(pProperty)->pszPath = pszPath;
@@ -1474,10 +1474,10 @@ TProperty* TScriptDef::Prop_AddMusicList(const char* pFieldName, const char* psz
 	return pProperty;
 }
 
-
-TProperty* TScriptDef::Prop_AddRes(const char* pFieldName, const char* pszPath, const char* pszInitialFolder, const char* pszExt, TString& field, unsigned short flags) // FUNCTION: SHH 0x10315640 // The resource-string property cleanup differs. // STUB: SHH360 0x823e6b38
+TProperty* TScriptDef::Prop_AddRes(const char* pFieldName, const char* pszPath, const char* pszInitialFolder, const char* pszExt, TString& field, unsigned short flags) // FUNCTION: SHH 0x10315640 // The resource-string property cleanup differs. // FUNCTION: SHH360 0x823e6b38
 {
-	ASSERTMSG(IsPropertyBeingDefined(), TString("You can't create a property now!"));
+	SHV_XBOX_ONLY(ASSERT_PROPERTY_DEFINITION();)
+	SHV_PC_ONLY(ASSERT_PROPERTY_DEFINITION();)
 	TInstanceProperty_ResourceString aProperty;
 	TProperty* pProperty = &aProperty;
 	static_cast<TInstanceProperty_ResourceString*>(pProperty)->pszPath = pszPath;
@@ -1487,10 +1487,10 @@ TProperty* TScriptDef::Prop_AddRes(const char* pFieldName, const char* pszPath, 
 	return pProperty;
 }
 
-
-TProperty* TScriptDef::Prop_AddResList(const char* pFieldName, const char* pszPath, const char* pszInitialFolder, const char* pszExt, TArray<TString>& field, short nMaxItems, unsigned short flags) // FUNCTION: SHH 0x103157a0 // The resource-string property cleanup differs. // STUB: SHH360 0x823e6c68
+TProperty* TScriptDef::Prop_AddResList(const char* pFieldName, const char* pszPath, const char* pszInitialFolder, const char* pszExt, TArray<TString>& field, short nMaxItems, unsigned short flags) // FUNCTION: SHH 0x103157a0 // The resource-string property cleanup differs. // FUNCTION: SHH360 0x823e6c68
 {
-	ASSERTMSG(IsPropertyBeingDefined(), TString("You can't create a property now!"));
+	SHV_XBOX_ONLY(ASSERT_PROPERTY_DEFINITION();)
+	SHV_PC_ONLY(ASSERT_PROPERTY_DEFINITION();)
 	TInstanceProperty_ResourceString aProperty;
 	TProperty* pProperty = &aProperty;
 	static_cast<TInstanceProperty_ResourceString*>(pProperty)->pszPath = pszPath;
@@ -1500,10 +1500,10 @@ TProperty* TScriptDef::Prop_AddResList(const char* pFieldName, const char* pszPa
 	return pProperty;
 }
 
-
-TProperty* TScriptDef::Prop_AddComp(const char* pFieldName, TString& field, unsigned short flags, ESceneComponentType eSceneComponentType) // FUNCTION: SHH 0x10315900 // STUB: SHH360 0x823e48d0
+TProperty* TScriptDef::Prop_AddComp(const char* pFieldName, TString& field, unsigned short flags, ESceneComponentType eSceneComponentType) // FUNCTION: SHH 0x10315900 // FUNCTION: SHH360 0x823e48d0
 {
-	ASSERTMSG(IsPropertyBeingDefined(), TString("You can't create a property now!"));
+	SHV_XBOX_ONLY(ASSERT_PROPERTY_DEFINITION();)
+	SHV_PC_ONLY(ASSERT_PROPERTY_DEFINITION();)
 	TInstanceProperty_Component aProperty;
 	TProperty* pProperty = &aProperty;
 	static_cast<TInstanceProperty_Component*>(pProperty)->m_eSceneComponentType = eSceneComponentType;
@@ -1511,10 +1511,10 @@ TProperty* TScriptDef::Prop_AddComp(const char* pFieldName, TString& field, unsi
 	return pProperty;
 }
 
-
-TProperty* TScriptDef::Prop_AddCompList(const char* pFieldName, TArray<TString>& field, short nMaxItems, unsigned short flags, ESceneComponentType eSceneComponentType) // FUNCTION: SHH 0x10315a40 // STUB: SHH360 0x823e49e0
+TProperty* TScriptDef::Prop_AddCompList(const char* pFieldName, TArray<TString>& field, short nMaxItems, unsigned short flags, ESceneComponentType eSceneComponentType) // FUNCTION: SHH 0x10315a40 // FUNCTION: SHH360 0x823e49e0
 {
-	ASSERTMSG(IsPropertyBeingDefined(), TString("You can't create a property now!"));
+	SHV_XBOX_ONLY(ASSERT_PROPERTY_DEFINITION();)
+	SHV_PC_ONLY(ASSERT_PROPERTY_DEFINITION();)
 	TInstanceProperty_Component aProperty;
 	TProperty* pProperty = &aProperty;
 	static_cast<TInstanceProperty_Component*>(pProperty)->m_eSceneComponentType = eSceneComponentType;
@@ -1522,20 +1522,20 @@ TProperty* TScriptDef::Prop_AddCompList(const char* pFieldName, TArray<TString>&
 	return pProperty;
 }
 
-
-TProperty* TScriptDef::Prop_AddPNG(const char* pFieldName, int& field, unsigned short flags) // FUNCTION: SHH 0x10315b90 // STUB: SHH360 0x823e4af0
+TProperty* TScriptDef::Prop_AddPNG(const char* pFieldName, int& field, unsigned short flags) // FUNCTION: SHH 0x10315b90 // FUNCTION: SHH360 0x823e4af0
 {
-	ASSERTMSG(IsPropertyBeingDefined(), TString("You can't create a property now!"));
+	SHV_XBOX_ONLY(ASSERT_PROPERTY_DEFINITION();)
+	SHV_PC_ONLY(ASSERT_PROPERTY_DEFINITION();)
 	TInstanceProperty_PathNodeGroups aProperty;
 	TProperty* pProperty = &aProperty;
 	Prop_StandardPropertyAdd(pProperty, &field, pFieldName, flags, 0);
 	return pProperty;
 }
 
-
-TProperty* TScriptDef::Prop_AddPNGList(const char* pFieldName, TArray<int>& field, short nMaxItems, unsigned short flags) // FUNCTION: SHH 0x10315cd0 // STUB: SHH360 0x823e4bf0
+TProperty* TScriptDef::Prop_AddPNGList(const char* pFieldName, TArray<int>& field, short nMaxItems, unsigned short flags) // FUNCTION: SHH 0x10315cd0 // FUNCTION: SHH360 0x823e4bf0
 {
-	ASSERTMSG(IsPropertyBeingDefined(), TString("You can't create a property now!"));
+	SHV_XBOX_ONLY(ASSERT_PROPERTY_DEFINITION();)
+	SHV_PC_ONLY(ASSERT_PROPERTY_DEFINITION();)
 	TInstanceProperty_PathNodeGroups aProperty;
 	TProperty* pProperty = &aProperty;
 	Prop_StandardPropertyAdd(pProperty, &field, pFieldName, flags, nMaxItems);
@@ -1543,20 +1543,20 @@ TProperty* TScriptDef::Prop_AddPNGList(const char* pFieldName, TArray<int>& fiel
 }
 
 
-TProperty* TScriptDef::Prop_AddFlgBit(const char* pFieldName, unsigned int& field, unsigned short flags, unsigned int nMask) // FUNCTION: SHH 0x10315e10 // STUB: SHH360 0x823e18a0
+TProperty* TScriptDef::Prop_AddFlgBit(const char* pFieldName, unsigned int& field, unsigned short flags, unsigned int nMask) // FUNCTION: SHH 0x10315e10 // FUNCTION: SHH360 0x823e18a0
 {
 	if (m_ignoreFlagAdds)
-	{
-		ASSERT(m_flagsQuickProp);
+	{ SHV_XBOX_ONLY(ASSERT(m_flagsQuickProp);)
+		SHV_PC_ONLY(ASSERT(m_flagsQuickProp);)
 		return verify_cast<TProperty_Flags>(m_flagsQuickProp)->dBitList[m_flagsQuickIdx++];
 	}
 	return TPropertySystem::Prop_AddFlgBit(pFieldName, field, flags, nMask);
 }
 
-
-TProperty* TScriptDef::Prop_AddFlg_Begin_(const char* pFieldName, unsigned int& field, unsigned short flags, const char* pFile, int line) // FUNCTION: SHH 0x10315f00 // STUB: SHH360 0x823e7b68
+TProperty* TScriptDef::Prop_AddFlg_Begin_(const char* pFieldName, unsigned int& field, unsigned short flags, const char* pFile, int line) // FUNCTION: SHH 0x10315f00 // FUNCTION: SHH360 0x823e7b68
 {
-	ASSERTMSG(IsPropertyBeingDefined(), TString("You can't create a property now!"));
+	SHV_XBOX_ONLY(ASSERT_PROPERTY_DEFINITION();)
+	SHV_PC_ONLY(ASSERT_PROPERTY_DEFINITION();)
 	TProperty_Flags aProperty(pFile, line);
 	TProperty* pProperty = &aProperty;
 	if (Prop_StandardPropertyAdd(pProperty, &field, pFieldName, flags, 0))
@@ -1574,10 +1574,10 @@ TProperty* TScriptDef::Prop_AddFlg_Begin_(const char* pFieldName, unsigned int& 
 }
 
 
-
-TProperty* TScriptDef::Prop_AddFlgList_Begin_(const char* pFieldName, TArray<unsigned int>& field, short nMaxItems, unsigned short flags, const char* pFile, int line) // FUNCTION: SHH 0x10316110 // STUB: SHH360 0x823e7d30
+TProperty* TScriptDef::Prop_AddFlgList_Begin_(const char* pFieldName, TArray<unsigned int>& field, short nMaxItems, unsigned short flags, const char* pFile, int line) // FUNCTION: SHH 0x10316110 // FUNCTION: SHH360 0x823e7d30
 {
-	ASSERTMSG(IsPropertyBeingDefined(), TString("You can't create a property now!"));
+	SHV_XBOX_ONLY(ASSERT_PROPERTY_DEFINITION();)
+	SHV_PC_ONLY(ASSERT_PROPERTY_DEFINITION();)
 	TProperty_Flags aProperty(pFile, line);
 	TProperty* pProperty = &aProperty;
 	if (Prop_StandardPropertyAdd(pProperty, &field, pFieldName, flags, nMaxItems))
@@ -1593,7 +1593,7 @@ TProperty* TScriptDef::Prop_AddFlgList_Begin_(const char* pFieldName, TArray<uns
 	}
 	return pProperty;
 }
-
+#undef ASSERT_PROPERTY_DEFINITION
 
 
 void TScriptDef::Prop_AddFlg_End() // FUNCTION: SHH 0x10316320 // FUNCTION: SHH360 0x823d8c60
@@ -2458,3 +2458,15 @@ template THash<TScriptDef*>::THashNode* THash<TScriptDef*>::AllocNode();
 // FUNCTION: SHH360 0x823e5a88 ?GetTypeInfo@TProperty_EngineResource@@UBA?AUTTypeInfoPrim@@XZ
 // FUNCTION: SHH360 0x823e5ac0 ?IsTypeOf@TProperty_EngineResource@@UBA_NUTTypeInfoPrim@@@Z
 // FUNCTION: SHH360 0x823e5b50 ?GetParentTypeInfo@TProperty_EngineResource@@UBA?AUTTypeInfoPrim@@XZ
+
+// FUNCTION: SHH360 0x823de4e0 ?IsEqualItem@?$TPropertyTemplateBase@UTProperty_Transform@@UTMatrix4@@UTProperty@@U2@@@MAA_NPAXPAUTProperty@@00F@Z
+// FUNCTION: SHH360 0x823e5200 ??$?6UTMatrix4@@@@YAAAUTArchive@@AAU0@AAU?$TArray@UTMatrix4@@@@@Z
+
+// FUNCTION: SHH360 0x823df840 ??$verify_cast@UTProperty_Flags@@@@YAPAUTProperty_Flags@@PAUTRTTI@@@Z
+
+#ifdef _XBOX
+// FUNCTION: SHH360 0x823da6b0 ?Data@?$TArray@PAUTScriptDef@@@@QAAPAPAUTScriptDef@@XZ
+template TScriptDef** TArray<TScriptDef*>::Data();
+// FUNCTION: SHH360 0x823da6b8 ?Data@?$TArray@PAE@@QAAPAPAEXZ
+template unsigned char** TArray<unsigned char*>::Data();
+#endif

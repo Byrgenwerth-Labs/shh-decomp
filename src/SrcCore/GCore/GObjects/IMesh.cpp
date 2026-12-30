@@ -28,7 +28,7 @@
 #include "IInteractiveMesh.h"
 #include "TInstRenderData.h"
 #include "../../GMesh/GMAnimMesh.h"
-
+#include "../../../SrcSilentHill/GGame_SilentHill/SHV_Platform.h"
 static const char* s_pTextureVariationName[4] = { "[Default]", "_var01", "_var02", NULL };
 static const char* s_pTextureSuffix = NULL;
 static const TIDString s_idsDefaultVariation = TIDStringLiteral("Default");
@@ -371,11 +371,15 @@ namespace physics
 {
 namespace helpers
 {
-float CalculateMeshMass(TGMMesh* pMesh) // FUNCTION: SHH 0x1041ed80 // STUB: SHH360 0x8248aec0
+float CalculateMeshMass(TGMMesh* pMesh) // FUNCTION: SHH 0x1041ed80 // FUNCTION: SHH360 0x8248aec0
 {
 	TBoundSphere sphere;
 	pMesh->m_pModel->GetLocalBoundSphere(pMesh->m_baseMesh, sphere);
+#ifdef _XBOX
+	return (sphere.m_radius * 2.0f / 12.0f) * 4.5f;
+#else
 	return (sphere.m_radius * 2.0f / 12.0 * 10.0) * 0.45f;
+#endif
 }
 
 TVector CalculateCenterOfMass(TGMMesh* pMesh) // FUNCTION: SHH 0x1041ee50 // FUNCTION: SHH360 0x8248b050
@@ -392,14 +396,7 @@ TVector CalculateCenterOfMass(TGMMesh* pMesh) // FUNCTION: SHH 0x1041ee50 // FUN
 
 
 
-
-
-
-
-
-
-
-physics::TRigidBody* IMesh::InitBounds(IObject* inst, TGMMesh* mesh, PHYSICS_CLASS physicsFlags, unsigned int collisionMode, bool alwaysAllowResize, bool autoGenBounds) // FUNCTION: SHH 0x10419490 // STUB: SHH360 0x8248b5b0 // The prototype reports lines 449-451 for the three bounds assertions.
+physics::TRigidBody* IMesh::InitBounds(IObject* inst, TGMMesh* mesh, PHYSICS_CLASS physicsFlags, unsigned int collisionMode, bool alwaysAllowResize, bool autoGenBounds) // FUNCTION: SHH 0x10419490 // FUNCTION: SHH360 0x8248b5b0
 {
 	if (!inst || !mesh)
 		return NULL;
@@ -449,9 +446,12 @@ physics::TRigidBody* IMesh::InitBounds(IObject* inst, TGMMesh* mesh, PHYSICS_CLA
 			TVector halfExtents = (boundBox.m_vMax - boundBox.m_vMin) * 0.5;
 			TVector centerPoint = (boundBox.m_vMax + boundBox.m_vMin) * 0.5;
 
-			ASSERTMSG(halfExtents.x > 0.0f, TErrorString("Bound of mesh %s has a bad Width and will cause a Havok crash. Width = %.4f", mesh->m_pModel->GetName(), halfExtents.x));
-			ASSERTMSG(halfExtents.y > 0.0f, TErrorString("Bound of mesh %s has a bad Height and will cause a Havok crash. Height = %.4f", mesh->m_pModel->GetName(), halfExtents.y));
-			ASSERTMSG(halfExtents.z > 0.0f, TErrorString("Bound of mesh %s has a bad Depth and will cause a Havok crash. Depth = %.4f", mesh->m_pModel->GetName(), halfExtents.z));
+			SHV_XBOX_ONLY(ASSERTMSG(halfExtents.x > 0.0f, TErrorString("Bound of mesh %s has a bad Width and will cause a Havok crash. Width = %.4f", mesh->m_pModel->GetName(), halfExtents.x));)
+			SHV_XBOX_ONLY(ASSERTMSG(halfExtents.y > 0.0f, TErrorString("Bound of mesh %s has a bad Height and will cause a Havok crash. Height = %.4f", mesh->m_pModel->GetName(), halfExtents.y));)
+			SHV_XBOX_ONLY(ASSERTMSG(halfExtents.z > 0.0f, TErrorString("Bound of mesh %s has a bad Depth and will cause a Havok crash. Depth = %.4f", mesh->m_pModel->GetName(), halfExtents.z));)
+			SHV_PC_ONLY(ASSERTMSG(halfExtents.x > 0.0f, TErrorString("Bound of mesh %s has a bad Width and will cause a Havok crash. Width = %.4f", mesh->m_pModel->GetName(), halfExtents.x));)
+			SHV_PC_ONLY(ASSERTMSG(halfExtents.y > 0.0f, TErrorString("Bound of mesh %s has a bad Height and will cause a Havok crash. Height = %.4f", mesh->m_pModel->GetName(), halfExtents.y));)
+			SHV_PC_ONLY(ASSERTMSG(halfExtents.z > 0.0f, TErrorString("Bound of mesh %s has a bad Depth and will cause a Havok crash. Depth = %.4f", mesh->m_pModel->GetName(), halfExtents.z));)
 
 			physics::TBoxProps autoGenBox(halfExtents);
 			props.m_data = meshInst->m_physicsProps;
@@ -690,16 +690,16 @@ void IMesh::Ghost() // FUNCTION: SHH 0x1041b920 // FUNCTION: SHH360 0x8248cc90
 	SetVisible(false);
 }
 
-
-
-
-void IMesh::StreamingCallbackLoad(TResource_Base* pMasterResource, void* pThisInstance, void* pData) // FUNCTION: SHH 0x1041ae80 // STUB: SHH360 0x82488c78
+void IMesh::StreamingCallbackLoad(TResource_Base* pMasterResource, void* pThisInstance, void* pData) // FUNCTION: SHH 0x1041ae80 // FUNCTION: SHH360 0x82488c78
 {
 	Mem_PushCategory("Stream_MeshLoad", MEMORYGROUP_PROGRAMMING);
 	IMesh* pMesh = (IMesh*)pThisInstance;
-	ASSERT(pMesh != NULL);
-	ASSERTMSG(pMesh->m_pMesh != NULL, TErrorString("Invalid mesh pointer for \"%s\"", pMesh->m_instanceName.ToCharPtr()));
-	ASSERT(pMasterResource != NULL && pMasterResource->m_type == RESOURCETYPE_MODEL);
+	SHV_XBOX_ONLY(ASSERT(pMesh != NULL);)
+	SHV_XBOX_ONLY(ASSERTMSG(pMesh->m_pMesh != NULL, TErrorString("Invalid mesh pointer for \"%s\"", pMesh->m_instanceName.ToCharPtr()));)
+	SHV_XBOX_ONLY(ASSERT(pMasterResource != NULL && pMasterResource->m_type == RESOURCETYPE_MODEL);)
+	SHV_PC_ONLY(ASSERT(pMesh != NULL);)
+	SHV_PC_ONLY(ASSERTMSG(pMesh->m_pMesh != NULL, TErrorString("Invalid mesh pointer for \"%s\"", pMesh->m_instanceName.ToCharPtr()));)
+	SHV_PC_ONLY(ASSERT(pMasterResource != NULL && pMasterResource->m_type == RESOURCETYPE_MODEL);)
 	IStandard->base.pIF->pRes->BeginStreamGroup(pMasterResource->m_streamGroup);
 	pMesh->m_pMesh->Load(pMesh->mesh);
 	IStandard->base.pIF->pRes->EndStreamGroup();
@@ -707,16 +707,16 @@ void IMesh::StreamingCallbackLoad(TResource_Base* pMasterResource, void* pThisIn
 }
 
 
-
-
-
-void IMesh::StreamingCallbackActivate(TResource_Base* pMasterResource, void* pThisInstance, void* pData) // FUNCTION: SHH 0x1041b000 // STUB: SHH360 0x82494940
+void IMesh::StreamingCallbackActivate(TResource_Base* pMasterResource, void* pThisInstance, void* pData) // FUNCTION: SHH 0x1041b000 // FUNCTION: SHH360 0x82494940
 {
 	Mem_PushCategory("Stream_MeshActivate", MEMORYGROUP_PROGRAMMING);
 	IMesh* pMesh = (IMesh*)pThisInstance;
-	ASSERT(pMesh != NULL);
-	ASSERT(pMasterResource != NULL && pMasterResource->m_type == RESOURCETYPE_MODEL);
-	ASSERTMSG(pMesh->m_pMesh != NULL, TErrorString("Invalid mesh pointer for \"%s\"", pMesh->m_instanceName.ToCharPtr()));
+	SHV_XBOX_ONLY(ASSERT(pMesh != NULL);)
+	SHV_XBOX_ONLY(ASSERT(pMasterResource != NULL && pMasterResource->m_type == RESOURCETYPE_MODEL);)
+	SHV_XBOX_ONLY(ASSERTMSG(pMesh->m_pMesh != NULL, TErrorString("Invalid mesh pointer for \"%s\"", pMesh->m_instanceName.ToCharPtr()));)
+	SHV_PC_ONLY(ASSERT(pMesh != NULL);)
+	SHV_PC_ONLY(ASSERT(pMasterResource != NULL && pMasterResource->m_type == RESOURCETYPE_MODEL);)
+	SHV_PC_ONLY(ASSERTMSG(pMesh->m_pMesh != NULL, TErrorString("Invalid mesh pointer for \"%s\"", pMesh->m_instanceName.ToCharPtr()));)
 	pMesh->m_pMesh->m_pModel.m_pResBase->m_flags |= (Threading_GetCurrentThreadId() == TResourceManager::s_streamingThread) ? 4 : 2;
 	if (pMesh->m_IsVisible && pMesh->m_pMesh->m_pModel.IsPtrValid())
 	{
@@ -775,16 +775,16 @@ void IMesh::StreamingCallbackActivate(TResource_Base* pMasterResource, void* pTh
 
 
 
-
-
-
-void IMesh::StreamingCallbackDeactivate(TResource_Base* pMasterResource, void* pThisInstance, void* pData) // FUNCTION: SHH 0x1041b340 // STUB: SHH360 0x8248bc60
+void IMesh::StreamingCallbackDeactivate(TResource_Base* pMasterResource, void* pThisInstance, void* pData) // FUNCTION: SHH 0x1041b340 // FUNCTION: SHH360 0x8248bc60
 {
 	Mem_PushCategory("Stream_MeshDeactivate", MEMORYGROUP_PROGRAMMING);
 	IMesh* pMesh = (IMesh*)pThisInstance;
-	ASSERT(pMesh != NULL);
-	ASSERTMSG(pMesh->m_pMesh != NULL, TErrorString("Invalid mesh pointer for \"%s\"", pMesh->m_instanceName.ToCharPtr()));
-	ASSERT(pMasterResource != NULL && pMasterResource->m_type == RESOURCETYPE_MODEL);
+	SHV_XBOX_ONLY(ASSERT(pMesh != NULL);)
+	SHV_XBOX_ONLY(ASSERTMSG(pMesh->m_pMesh != NULL, TErrorString("Invalid mesh pointer for \"%s\"", pMesh->m_instanceName.ToCharPtr()));)
+	SHV_XBOX_ONLY(ASSERT(pMasterResource != NULL && pMasterResource->m_type == RESOURCETYPE_MODEL);)
+	SHV_PC_ONLY(ASSERT(pMesh != NULL);)
+	SHV_PC_ONLY(ASSERTMSG(pMesh->m_pMesh != NULL, TErrorString("Invalid mesh pointer for \"%s\"", pMesh->m_instanceName.ToCharPtr()));)
+	SHV_PC_ONLY(ASSERT(pMasterResource != NULL && pMasterResource->m_type == RESOURCETYPE_MODEL);)
 	pMesh->m_pMesh->HandleStreamingUnload();
 	pMesh->DeleteMeshes();
 	if (pMesh->m_meshLinks.IsEmpty())
@@ -813,16 +813,16 @@ void IMesh::StreamingCallbackDeactivate(TResource_Base* pMasterResource, void* p
 
 
 
-
-
-
-void IMesh::StreamingCallbackUnload(TResource_Base* pMasterResource, void* pThisInstance, void* pData) // FUNCTION: SHH 0x1041b510 // STUB: SHH360 0x8248a068
+void IMesh::StreamingCallbackUnload(TResource_Base* pMasterResource, void* pThisInstance, void* pData) // FUNCTION: SHH 0x1041b510 // FUNCTION: SHH360 0x8248a068
 {
 	Mem_PushCategory("Stream_MeshUnload", MEMORYGROUP_PROGRAMMING);
 	IMesh* pMesh = (IMesh*)pThisInstance;
-	ASSERT(pMesh != NULL);
-	ASSERTMSG(pMesh->m_pMesh != NULL, TErrorString("Invalid mesh pointer for \"%s\"", pMesh->m_instanceName.ToCharPtr()));
-	ASSERT(pMasterResource != NULL && pMasterResource->m_type == RESOURCETYPE_MODEL);
+	SHV_XBOX_ONLY(ASSERT(pMesh != NULL);)
+	SHV_XBOX_ONLY(ASSERTMSG(pMesh->m_pMesh != NULL, TErrorString("Invalid mesh pointer for \"%s\"", pMesh->m_instanceName.ToCharPtr()));)
+	SHV_XBOX_ONLY(ASSERT(pMasterResource != NULL && pMasterResource->m_type == RESOURCETYPE_MODEL);)
+	SHV_PC_ONLY(ASSERT(pMesh != NULL);)
+	SHV_PC_ONLY(ASSERTMSG(pMesh->m_pMesh != NULL, TErrorString("Invalid mesh pointer for \"%s\"", pMesh->m_instanceName.ToCharPtr()));)
+	SHV_PC_ONLY(ASSERT(pMasterResource != NULL && pMasterResource->m_type == RESOURCETYPE_MODEL);)
 	TResource_Base* pResBase = pMesh->m_pMesh->m_pModel.GetResourceBase();
 	static_cast<TRndModel*>(pResBase->m_pData)->ReleaseStreamingInstance();
 	Mem_PopCategory("Stream_MeshUnload");

@@ -2269,7 +2269,7 @@ TString TCameraControlBlenderData::GetDebugString() // FUNCTION: SHH 0x1047b520 
 }
 
 
-int TCameraControlBlenderData::ScoreBlender(ICameraControl* owner, ICameraControl* from, ICameraControl* to) // FUNCTION: SHH 0x1047b5d0 // STUB: SHH360 0x824ca9e8
+int TCameraControlBlenderData::ScoreBlender(ICameraControl* owner, ICameraControl* from, ICameraControl* to) // FUNCTION: SHH 0x1047b5d0 // FUNCTION: SHH360 0x824ca9e8
 {
 	int score = -1;
 
@@ -2279,16 +2279,16 @@ int TCameraControlBlenderData::ScoreBlender(ICameraControl* owner, ICameraContro
 		m_specificCameraName.Empty();
 	}
 
-
-
-
-
 	if (owner == from)
 	{
 		if (m_dir == BLEND_OUT || m_dir == BLEND_INANDOUT)
 			if (m_specificCamera == to)
 				score = 3;
+#ifdef _XBOX
+			else if (m_specificCamera == 0)
+#else
 			else if (!m_specificCamera)
+#endif
 				score = 1;
 
 		if (m_bScoreBoost)
@@ -2300,7 +2300,11 @@ int TCameraControlBlenderData::ScoreBlender(ICameraControl* owner, ICameraContro
 
 			if (m_specificCamera == from)
 				score = 4;
+#ifdef _XBOX
+			else if (m_specificCamera == 0)
+#else
 			else if (!m_specificCamera)
+#endif
 				score = 2;
 	}
 
@@ -2308,10 +2312,6 @@ int TCameraControlBlenderData::ScoreBlender(ICameraControl* owner, ICameraContro
 
 	return score;
 }
-
-
-
-
 
 
 
@@ -3192,3 +3192,12 @@ template void TArray<TCameraControlBlenderData>::MoveToNewBuffer();
 // FUNCTION: SHH360 0x832de940 static ??__F?m_dFadedObjectIds@TCameraUtility@@2U?$TArray@H@@A@@YAXXZ
 // FUNCTION: SHH360 0x832de950 static ??__Fs_dFadedObjects@?1??Set_FadeOpacity@TCameraUtility@@SAXPAUIObject@@MM@Z@YAXXZ
 // FUNCTION: SHH360 0x832de960 static ??__FdIgnore@?1??TraceLineFadeObjects@TCameraUtility@@SA_NMABUTVector@@0M@Z@YAXXZ
+
+// FUNCTION: SHH360 0x824c9030 ??$InterpolateArbitrary@UTVector@@@TGO@@SA?AUTVector@@ABU1@0M@Z
+
+// FUNCTION: SHH360 0x824c90d0 ??$?8UICameraControl@@@@YA_NABU?$IInstancePtr@UICameraControl@@@@H@Z
+
+#ifdef _XBOX
+// FUNCTION: SHH360 0x824cac98 ??$rtti_cast@UIObject@@UICameraControlHelper@@@@YAPAUIObject@@AAU?$IInstancePtr@UICameraControlHelper@@@@@Z
+template IObject* rtti_cast<IObject, ICameraControlHelper>(IInstancePtr<ICameraControlHelper>&);
+#endif

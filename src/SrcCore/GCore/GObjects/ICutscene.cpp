@@ -240,16 +240,16 @@ void ICutscene::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList) // FUNCTIO
 
 
 
-
-
-
-
-bool ICutscene::Init() // FUNCTION: SHH 0x1075f1f0 // STUB: SHH360 0x826c9bb8
+bool ICutscene::Init() // FUNCTION: SHH 0x1075f1f0 // FUNCTION: SHH360 0x826c9bb8
 {
 
 
 
+#ifdef _XBOX
+	if (m_pMapTrigger == 0 && m_nSkipMode == 1) // Load Level
+#else
 	if (!m_pMapTrigger && m_nSkipMode == 1) // Load Level
+#endif
 	{
 		for (int i = m_dTriggerUponSkip.Length() - 1; i >= 0; --i)
 		{

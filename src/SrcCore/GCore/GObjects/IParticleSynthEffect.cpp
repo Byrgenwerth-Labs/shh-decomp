@@ -511,3 +511,10 @@ template TFXGroupTemplate* TResource<TFXGroupTemplate>::operator->();
 
 // FUNCTION: SHH360 0x83192e10 static ??__E__s_IParticleSynthEffectScriptDef@@YAXXZ
 // FUNCTION: SHH360 0x832df440 static ??__F__s_IParticleSynthEffectScriptDef@@YAXXZ
+
+#ifdef _XBOX
+// FUNCTION: SHH360 0x826b1c58 ??$Prop_Controller_Add_@UTFXKeyTrait@@@TScriptDef@@QAAPAUTProperty@@PBDAAUTFXKeyTrait@@P6APAXXZP6AXPAX@Z0H@Z
+template TProperty* TScriptDef::Prop_Controller_Add_(const char*, TFXKeyTrait&, void* (*)(), void (*)(void*), const char*, int);
+// FUNCTION: SHH360 0x826b1c60 ??$Prop_Controller_Add_@UTFXFileTrait@@@TScriptDef@@QAAPAUTProperty@@PBDAAUTFXFileTrait@@P6APAXXZP6AXPAX@Z0H@Z
+template TProperty* TScriptDef::Prop_Controller_Add_(const char*, TFXFileTrait&, void* (*)(), void (*)(void*), const char*, int);
+#endif

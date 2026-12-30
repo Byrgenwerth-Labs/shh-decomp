@@ -3683,3 +3683,40 @@ template void TXMLDataLoader::XML_SerializeBinaryOnlyIfNeeded<ICameraControl>(IC
 // FUNCTION: SHH360 0x832de9a0 static ??__F__s_ICameraControlScriptDef@@YAXXZ
 // FUNCTION: SHH360 0x832de9b0 static ??__F__s_ICameraControlHelperScriptDef@@YAXXZ
 // FUNCTION: SHH360 0x832de9c0 static ??__F__s_ICameraControlTriggerBoundScriptDef@@YAXXZ
+
+#ifdef _XBOX
+// FUNCTION: SHH360 0x824e02a0 ??$Prop_Controller_Add_@UTCamComPrimaryFocusList@@@TScriptDef@@QAAPAUTProperty@@PBDAAUTCamComPrimaryFocusList@@P6APAXXZP6AXPAX@Z0H@Z
+template TProperty* TScriptDef::Prop_Controller_Add_(const char*, TCamComPrimaryFocusList&, void* (*)(), void (*)(void*), const char*, int);
+// FUNCTION: SHH360 0x824e02a8 ??$Prop_Controller_Add_@UTCamComPositioning@@@TScriptDef@@QAAPAUTProperty@@PBDAAUTCamComPositioning@@P6APAXXZP6AXPAX@Z0H@Z
+template TProperty* TScriptDef::Prop_Controller_Add_(const char*, TCamComPositioning&, void* (*)(), void (*)(void*), const char*, int);
+// FUNCTION: SHH360 0x824e02b0 ??$Prop_Controller_Add_@UTCamComConstrainDistance@@@TScriptDef@@QAAPAUTProperty@@PBDAAUTCamComConstrainDistance@@P6APAXXZP6AXPAX@Z0H@Z
+template TProperty* TScriptDef::Prop_Controller_Add_(const char*, TCamComConstrainDistance&, void* (*)(), void (*)(void*), const char*, int);
+// FUNCTION: SHH360 0x824e02b8 ??$Prop_Controller_Add_@UTCamComConstrainPosition@@@TScriptDef@@QAAPAUTProperty@@PBDAAUTCamComConstrainPosition@@P6APAXXZP6AXPAX@Z0H@Z
+template TProperty* TScriptDef::Prop_Controller_Add_(const char*, TCamComConstrainPosition&, void* (*)(), void (*)(void*), const char*, int);
+// FUNCTION: SHH360 0x824e02c0 ??$Prop_Controller_Add_@UTCamComConstrainRotation@@@TScriptDef@@QAAPAUTProperty@@PBDAAUTCamComConstrainRotation@@P6APAXXZP6AXPAX@Z0H@Z
+template TProperty* TScriptDef::Prop_Controller_Add_(const char*, TCamComConstrainRotation&, void* (*)(), void (*)(void*), const char*, int);
+// FUNCTION: SHH360 0x824e02c8 ??$Prop_Controller_Add_@UTCamComConstrainFOV@@@TScriptDef@@QAAPAUTProperty@@PBDAAUTCamComConstrainFOV@@P6APAXXZP6AXPAX@Z0H@Z
+template TProperty* TScriptDef::Prop_Controller_Add_(const char*, TCamComConstrainFOV&, void* (*)(), void (*)(void*), const char*, int);
+// FUNCTION: SHH360 0x824e02d0 ??$Prop_Controller_Add_@UTCamComControlOrientation@@@TScriptDef@@QAAPAUTProperty@@PBDAAUTCamComControlOrientation@@P6APAXXZP6AXPAX@Z0H@Z
+template TProperty* TScriptDef::Prop_Controller_Add_(const char*, TCamComControlOrientation&, void* (*)(), void (*)(void*), const char*, int);
+// FUNCTION: SHH360 0x824e02d8 ??$Prop_Controller_Add_@UTCamComControlPivot@@@TScriptDef@@QAAPAUTProperty@@PBDAAUTCamComControlPivot@@P6APAXXZP6AXPAX@Z0H@Z
+template TProperty* TScriptDef::Prop_Controller_Add_(const char*, TCamComControlPivot&, void* (*)(), void (*)(void*), const char*, int);
+// FUNCTION: SHH360 0x824e02e0 ??$Prop_Controller_Add_@UTCamComCollideGeometry@@@TScriptDef@@QAAPAUTProperty@@PBDAAUTCamComCollideGeometry@@P6APAXXZP6AXPAX@Z0H@Z
+template TProperty* TScriptDef::Prop_Controller_Add_(const char*, TCamComCollideGeometry&, void* (*)(), void (*)(void*), const char*, int);
+// FUNCTION: SHH360 0x824e02e8 ??$Prop_Controller_Add_@UTCamComSmoothing@@@TScriptDef@@QAAPAUTProperty@@PBDAAUTCamComSmoothing@@P6APAXXZP6AXPAX@Z0H@Z
+template TProperty* TScriptDef::Prop_Controller_Add_(const char*, TCamComSmoothing&, void* (*)(), void (*)(void*), const char*, int);
+// FUNCTION: SHH360 0x824e02f0 ??$Prop_Controller_Add_@UTCamComFraming@@@TScriptDef@@QAAPAUTProperty@@PBDAAUTCamComFraming@@P6APAXXZP6AXPAX@Z0H@Z
+template TProperty* TScriptDef::Prop_Controller_Add_(const char*, TCamComFraming&, void* (*)(), void (*)(void*), const char*, int);
+// FUNCTION: SHH360 0x824e02f8 ??$Prop_Controller_Add_@UTCamComLookAhead@@@TScriptDef@@QAAPAUTProperty@@PBDAAUTCamComLookAhead@@P6APAXXZP6AXPAX@Z0H@Z
+template TProperty* TScriptDef::Prop_Controller_Add_(const char*, TCamComLookAhead&, void* (*)(), void (*)(void*), const char*, int);
+// FUNCTION: SHH360 0x824e0300 ??$Prop_Controller_Add_@UTCamComBlending@@@TScriptDef@@QAAPAUTProperty@@PBDAAUTCamComBlending@@P6APAXXZP6AXPAX@Z0H@Z
+template TProperty* TScriptDef::Prop_Controller_Add_(const char*, TCamComBlending&, void* (*)(), void (*)(void*), const char*, int);
+// FUNCTION: SHH360 0x824e0308 ??$Prop_Controller_Add_@UTCamComFirstPerson@@@TScriptDef@@QAAPAUTProperty@@PBDAAUTCamComFirstPerson@@P6APAXXZP6AXPAX@Z0H@Z
+template TProperty* TScriptDef::Prop_Controller_Add_(const char*, TCamComFirstPerson&, void* (*)(), void (*)(void*), const char*, int);
+// FUNCTION: SHH360 0x824e0310 ??$Prop_Controller_Add_@UTCamComAnimatedCamera@@@TScriptDef@@QAAPAUTProperty@@PBDAAUTCamComAnimatedCamera@@P6APAXXZP6AXPAX@Z0H@Z
+template TProperty* TScriptDef::Prop_Controller_Add_(const char*, TCamComAnimatedCamera&, void* (*)(), void (*)(void*), const char*, int);
+// FUNCTION: SHH360 0x824e0318 ??$Prop_Controller_Add_@UTCamComOmniNavigation@@@TScriptDef@@QAAPAUTProperty@@PBDAAUTCamComOmniNavigation@@P6APAXXZP6AXPAX@Z0H@Z
+template TProperty* TScriptDef::Prop_Controller_Add_(const char*, TCamComOmniNavigation&, void* (*)(), void (*)(void*), const char*, int);
+// FUNCTION: SHH360 0x824dbc60 ??A?$TArray@U?$IInstancePtr@UIScreenShake@@@@@@QAAAAU?$IInstancePtr@UIScreenShake@@@@H@Z
+template IInstancePtr<IScreenShake>& TArray<IInstancePtr<IScreenShake> >::operator[](int);
+#endif

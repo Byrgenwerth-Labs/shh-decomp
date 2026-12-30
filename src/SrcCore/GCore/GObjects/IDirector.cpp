@@ -67,15 +67,15 @@ void TDirectorItem::TItemList::Init(TDirectorItem::TItemList& aRuntimeList) // F
 	}
 }
 
-void TDirectorItem::TItemList::Reorder(TDirectorItem* pItemChild, TDirectorItem* pItemAfter) // FUNCTION: SHH 0x10761d50 // STUB: SHH360 0x826ce8b8
+void TDirectorItem::TItemList::Reorder(TDirectorItem* pItemChild, TDirectorItem* pItemAfter) // FUNCTION: SHH 0x10761d50 // FUNCTION: SHH360 0x826ce8b8
 {
+#ifdef _XBOX
+	RemoveItem(pItemChild);
+#else
 	Remove(Idx(pItemChild));
+#endif
 	InsertAtIndex(Idx(pItemAfter) + 1, pItemChild);
 }
-
-
-
-
 
 
 
@@ -1272,3 +1272,7 @@ template TProperty* TPropertySystem::Prop_AddData<TDirectorItemListImpl>(const c
 // FUNCTION: SHH360 0x826cf078 ??4TItemList@TDirectorItem@@QAAAAU01@ABU01@@Z
 
 // FUNCTION: SHH360 0x832df4a0 static ??__F__s_IDirectorScriptDef@@YAXXZ
+
+// FUNCTION: SHH360 0x831930b0 static ??__E__s_IDirectorScriptDef@@YAXXZ
+
+// FUNCTION: SHH360 0x826ccad0 ?RemoveItem@?$TArray@PAUTDirectorItem@@@@QAA_NABQAUTDirectorItem@@@Z

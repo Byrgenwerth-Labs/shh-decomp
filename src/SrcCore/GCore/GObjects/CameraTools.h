@@ -1,18 +1,25 @@
 #ifndef CAMERATOOLS_H
 #define CAMERATOOLS_H
 #include "GOTypes.h"
+#include "GCoreReal.h"
 template <class T> void TemplateZero(T& vel);
 
 template <class T>
 inline T Smooth(const T& from, const T& to, T& vel, float smoothTime, float elapsed)
 {
-	if (0.0 == smoothTime)
+	if (GCORE_REAL(0.0) == smoothTime)
 	{
 		return to;
 	}
+#ifdef _XBOX
+	float omega = 2.0f / smoothTime;
+	float x = omega * elapsed;
+	float exp = 1.0f / (1.0f + x + 0.48f * x * x + 0.235f * x * x * x);
+#else
 	float omega = (float)(2.0 / smoothTime);
 	float x = (float)((double)omega * elapsed);
 	float exp = (float)(1.0 / (1.0 + x + 0.48f * (double)x * x + 0.235f * (double)x * x * x));
+#endif
 	T change = from - to;
 	T temp = (vel + change * omega) * elapsed;
 	vel = (vel - temp * omega) * exp;
@@ -58,13 +65,6 @@ void SpinViewAroundY(float deg, TVector& v);
 float ConvertFOV(float horizAngle);
 TMatrix4 ConstructLookatMatrix(const TVector& orig, const TVector& target, const TMatrix4& oldMatrix, bool useOldMtxForRoll);
 float GetVectorAngleOnPlane(const TVector& v1, const TVector& v2, const TVector& normal);
-
-
-
-
-
-
-
 
 
 

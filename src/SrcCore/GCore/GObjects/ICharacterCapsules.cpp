@@ -912,3 +912,8 @@ template TMeshCapsuleInfo::TCapsule const** TArray<TMeshCapsuleInfo::TCapsule co
 // FUNCTION: SHH360 0x83191370 static ??__E__s_ICharacterCapsulesScriptDef@@YAXXZ
 // FUNCTION: SHH360 0x832dec50 static ??__F__s_ICharacterCapsulesScriptDef@@YAXXZ
 // FUNCTION: SHH360 0x832dec60 static ??__FignoreList@?6??UpdateOffensive@ICharacterCapsules@@AAAXABUTGTickParams@@@Z@YAXXZ
+
+#ifdef _XBOX
+// FUNCTION: SHH360 0x82564360 ??A?$TArray@PBUTCapsule@TMeshCapsuleInfo@@@@QAAAAPBUTCapsule@TMeshCapsuleInfo@@H@Z
+template const TMeshCapsuleInfo::TCapsule*& TArray<const TMeshCapsuleInfo::TCapsule*>::operator[](int);
+#endif

@@ -2760,3 +2760,5 @@ void SplineCRRender(const float Increment, const TVector& ControlPoint0, const T
 
 // FUNCTION: SHH360 0x831985a0 static ??__E__s_ISplineManagerScriptDef@@YAXXZ
 // FUNCTION: SHH360 0x832e0ab8 static ??__F__s_ISplineManagerScriptDef@@YAXXZ
+
+// FUNCTION: SHH360 0x82b7fe98 ?GetOptions@TGSilentHillInterface@@QAAAAUTSilentHillOptions@@XZ

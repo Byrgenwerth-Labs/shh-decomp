@@ -1093,3 +1093,12 @@ template IInteractiveMesh* rtti_cast<IInteractiveMesh>(TRTTI*);
 // FUNCTION: SHH360 0x832de610 static ??__FdUniqueEdges@?1??ProcessBlockedNodes@TNavMeshOccupier@@QAAXPAUIObject@@@Z@YAXXZ
 // FUNCTION: SHH360 0x832de620 static ??__FdFacePathNodes@?1??ProcessBlockedNodes@TNavMeshOccupier@@QAAXPAUIObject@@@Z@YAXXZ
 // FUNCTION: SHH360 0x832de630 static ??__FdNodes@?1??ResetBlockedFaces@TNavMeshOccupier@@QAAXPAUIObject@@@Z@YAXXZ
+
+#ifdef _XBOX
+// FUNCTION: SHH360 0x823f75d0 ??A?$TArray@UTNMFaceLocater@@@@QAAAAUTNMFaceLocater@@H@Z
+template TNMFaceLocater& TArray<TNMFaceLocater>::operator[](int);
+// FUNCTION: SHH360 0x823f75d8 ??A?$TArray@UTNMEdge@@@@QAAAAUTNMEdge@@H@Z
+template TNMEdge& TArray<TNMEdge>::operator[](int);
+// FUNCTION: SHH360 0x823f75e0 ??A?$TArray@UTNMFace@@@@QAAAAUTNMFace@@H@Z
+template TNMFace& TArray<TNMFace>::operator[](int);
+#endif

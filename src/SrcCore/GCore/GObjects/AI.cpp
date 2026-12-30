@@ -1,3 +1,5 @@
+// cwd-x360: SrcCore\GCore
+// include-x360: ..\..
 #include "StdDynArray.hpp"
 #include "StdSequenceOptimizers.hpp"
 #include "GameCharState.h"
@@ -29,13 +31,11 @@
 #undef GetObject
 #endif
 // include: c:\slayer\PC
+#ifdef _XBOX
+#include <Slayer\standard\StdBitField.h>
+#else
 #include "Slayer/standard/StdBitField.h"
-
-
-
-
-
-
+#endif
 
 
 
@@ -1430,3 +1430,5 @@ template void opt::Destroy<TAI::SequenceWithChance*>(TAI::SequenceWithChance*, T
 // FUNCTION: SHH360 0x825b1578 ??_GSequenceWithChance@TAI@@QAAPAXI@Z
 // FUNCTION: SHH360 0x825b1670 ??$Move@PAPAUTDodgeEntry@@PAPAU1@@opt@@YAXPAPAUTDodgeEntry@@00@Z
 // FUNCTION: SHH360 0x825b21f8 ??$DestroyOpt@PAUSequenceWithChance@TAI@@@detail@opt@@YAXPAUSequenceWithChance@TAI@@0U?$IsPODTag@$0A@@01@@Z
+
+// FUNCTION: SHH360 0x825b04a8 ?IsDefaultSequenceCategory@TSequence@scripting@@QBA_NI@Z

@@ -892,3 +892,8 @@ template IInstance* TScriptDefTemplate<ITriggerSequence>::CreateDefaultInstance(
 
 // FUNCTION: SHH360 0x83190fe8 static ??__E__s_ITriggerSequenceScriptDef@@YAXXZ
 // FUNCTION: SHH360 0x832deba0 static ??__F__s_ITriggerSequenceScriptDef@@YAXXZ
+
+#ifdef _XBOX
+// FUNCTION: SHH360 0x8251e048 ??$Prop_Controller_Add_@UTSequenceControllerItem@@@TScriptDef@@QAAPAUTProperty@@PBDAAUTSequenceControllerItem@@P6APAXXZP6AXPAX@Z0H@Z
+template TProperty* TScriptDef::Prop_Controller_Add_(const char*, TSequenceControllerItem&, void* (*)(), void (*)(void*), const char*, int);
+#endif

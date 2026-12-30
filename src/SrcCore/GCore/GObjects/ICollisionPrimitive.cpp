@@ -643,3 +643,8 @@ template TInstRenderData*& TArray<TInstRenderData*>::operator[](int);
 
 // FUNCTION: SHH360 0x8318d778 static ??__E__s_ICollisionPrimitiveScriptDef@@YAXXZ
 // FUNCTION: SHH360 0x832de000 static ??__F__s_ICollisionPrimitiveScriptDef@@YAXXZ
+
+#ifdef _XBOX
+// FUNCTION: SHH360 0x8236af08 ??A?$TArray@PAUTInstHandleData@@@@QAAAAPAUTInstHandleData@@H@Z
+template TInstHandleData*& TArray<TInstHandleData*>::operator[](int);
+#endif

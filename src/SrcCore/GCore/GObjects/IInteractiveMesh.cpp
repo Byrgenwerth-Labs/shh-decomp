@@ -14476,3 +14476,10 @@ template bool TXMLDataLoader::XML_DeserializeDelegate<TMeshAttachmentInfo>(const
 // FUNCTION: SHH360 0x8318fb18 static ??__E__s_IInteractiveMeshTriggerScriptDef@@YAXXZ
 // FUNCTION: SHH360 0x832de790 static ??__F__s_IInteractiveMeshScriptDef@@YAXXZ
 // FUNCTION: SHH360 0x832de7a0 static ??__F__s_IInteractiveMeshTriggerScriptDef@@YAXXZ
+
+#ifdef _XBOX
+// FUNCTION: SHH360 0x8242cf80 ??A?$TArray@UTAttachment@TMeshAttachmentInfo@@@@QAAAAUTAttachment@TMeshAttachmentInfo@@H@Z
+template TMeshAttachmentInfo::TAttachment& TArray<TMeshAttachmentInfo::TAttachment>::operator[](int);
+// FUNCTION: SHH360 0x8242d1f8 ??A?$TArray@UTAIPathNode@@@@QAAAAUTAIPathNode@@H@Z
+template TAIPathNode& TArray<TAIPathNode>::operator[](int);
+#endif

@@ -274,17 +274,17 @@ void TTriggerEvent::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x10
 
 
 
-void TTriggerEvent::Validate(IObject* pObject) // FUNCTION: SHH 0x102621a0 // STUB: SHH360 0x82361308
+void TTriggerEvent::Validate(IObject* pObject) // FUNCTION: SHH 0x102621a0 // FUNCTION: SHH360 0x82361308
 {
+#ifdef _XBOX
+	if (m_pTriggerTarget == 0)
+#else
 	if (!m_pTriggerTarget)
+#endif
 		g_logErrorEngine->Add("    ERROR: Trigger target pointer is not set!", true, pObject);
 	if (m_number == 0 && (m_eventType == ET_NSPAWN || m_eventType == ET_NKILLED))
 		g_logErrorEngine->Add("    ERROR: Trigger type requires a non-zero 'number' setting!", true, pObject);
 }
-
-
-
-
 
 bool TTriggerEvent::TestTrigger(TTriggerThrottle& tt, bool bSpawned) // FUNCTION: SHH 0x10262230 // FUNCTION: SHH360 0x823640b0
 {
@@ -935,7 +935,11 @@ ICharacter* TCharacterTemplate::Spawn(TSpawnLocation* pLocation) // FUNCTION: SH
 	ICharacter* pCharacter = rtti_cast<ICharacter>(TGO::Object_SpawnBegin(m_nRuntimeID));
 	TInstanceManager::SetInstanceData(pCharacter, m_pTemplateData, m_nTemplateSize);
 	pCharacter->SetID(-1);
+#ifdef _XBOX
+	TGO::Object_SpawnEnd(pCharacter, 0, pLocation->GetMat(), true);
+#else
 	TGO::Object_SpawnEnd(pCharacter, 0, pLocation->m_mat, true);
+#endif
 	if (pLocation->m_pTriggerWhenSpawned)
 		pCharacter->m_pTriggerWhenSpawned = pLocation->m_pTriggerWhenSpawned;
 	pCharacter->Dynamic_Spawn(m_pCharacter);
@@ -943,10 +947,6 @@ ICharacter* TCharacterTemplate::Spawn(TSpawnLocation* pLocation) // FUNCTION: SH
 	IStandard->base.pIF->pRes->EndStreamGroup();
 	return pCharacter;
 }
-
-
-
-
 
 
 
@@ -1152,13 +1152,15 @@ void TSpawnEngine::Reset() // FUNCTION: SHH 0x10265be0 // FUNCTION: SHH360 0x823
 	m_bTriggered = false;
 }
 
-
-
 void TSpawnEngine::Tick(float totalElapsed, bool bJustUpdateState) // FUNCTION: SHH 0x10265c60 // FUNCTION: SHH360 0x82367e08
 {
 	m_lastState = m_bDisabled ? STE_DISABLED : (!m_bTriggered ? STE_UNTRIGGERED : (m_deferred ? STE_DEFERRING : STE_NORMAL));
 
+#ifdef _XBOX
+	if (m_bTriggered && !m_bDisabled && !bJustUpdateState && !Blocked() && totalElapsed >= m_nextSpawnTime)
+#else
 	if (m_bTriggered && !m_bDisabled && !bJustUpdateState && !m_triggerThrottle.Blocked() && totalElapsed >= m_nextSpawnTime)
+#endif
 	{
 		if (m_deferred > 0 || !m_bOnlySpawnEveryTrigger || m_triggerReceivedCount > 0)
 		{
@@ -1177,8 +1179,6 @@ void TSpawnEngine::Tick(float totalElapsed, bool bJustUpdateState) // FUNCTION: 
 		}
 	}
 }
-
-
 
 
 
@@ -1955,8 +1955,6 @@ void ICharacterManager::Tick(const TGTickParams& params) // FUNCTION: SHH 0x1026
 
 
 
-
-
 int ICharacterManager::FindCharacter(int id) // FUNCTION: SHH 0x10269250 // FUNCTION: SHH360 0x82356b10
 {
 	for (unsigned int i = 0, max = m_dManagedCharacters.Length(); i < max; ++i)
@@ -1984,16 +1982,18 @@ void ICharacterManager::AddCharacter(ICharacter* pCharacter, TCharacterTemplate*
 		pEngine->IncSpawned();
 		pTemplate->IncSpawned();
 		pLocation->IncSpawned();
+#ifdef _XBOX
+		IncSpawned();
+#else
 		pLocation->m_lastState = STE_SPAWN;
 		m_triggerThrottle.IncSpawned();
+#endif
 		pCharacter->SetHordeManager(this);
 
 		if (g_logEventEngine)
 			g_logEventEngine->Add(TString("SPAWN:%.2f [Engine:%d Template:%d Location:%d] '%s'", m_elapsed, FindEngineIndex(pEngine), FindTemplateIndex(pTemplate), FindLocationIndex(pLocation), pTemplate->m_pCharacter->m_instanceName.ToCharPtr()), false, 0);
 	}
 }
-
-
 
 void ICharacterManager::RemoveCharacter(unsigned int index) // FUNCTION: SHH 0x10269460 // FUNCTION: SHH360 0x823657a0
 {
@@ -3564,3 +3564,10 @@ template IInstance* TScriptDefTemplate<ICharacterManager>::CreateDefaultInstance
 // FUNCTION: SHH360 0x8318d708 static ??__E__s_ICharacterManagerScriptDef@@YAXXZ
 // FUNCTION: SHH360 0x832ddfe0 static ??__F__s_ICharacterSpawnLocationScriptDef@@YAXXZ
 // FUNCTION: SHH360 0x832ddff0 static ??__F__s_ICharacterManagerScriptDef@@YAXXZ
+
+// FUNCTION: SHH360 0x82364c28 ?IncSpawned@TSpawnLocation@@QAAXXZ
+
+// FUNCTION: SHH360 0x823549c0 ??$?8UIObject@@@@YA_NABU?$IInstancePtr@UIObject@@@@H@Z
+// FUNCTION: SHH360 0x82351df8 ?GetMat@TSpawnLocation@@QAAAAUTMatrix4@@XZ
+// FUNCTION: SHH360 0x82355470 ?Blocked@TSpawnEngine@@QAA_NXZ
+// FUNCTION: SHH360 0x82364d60 ?IncSpawned@ICharacterManager@@QAAXXZ

@@ -2230,7 +2230,7 @@ template IInstance* TScriptDefTemplate<IWeapon>::CreateDefaultInstance();
 // FUNCTION: SHH 0x10448bd0 ??$XML_ElementInstanceList@UTWeaponComponentBase@@UTWeaponComponentController@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@ABUTWeaponComponentController@@AAU?$TArray@PAUTWeaponComponentBase@@@@H@Z // FUNCTION: SHH360 0x824a6008
 // FUNCTION: SHH 0x10448dd0 ??$XML_ElementInstanceList@UTWeaponComponentBase@@UTWeaponComponentController@@@TXMLPropertyBinaryStreamWriter@@QAEXAAUTXMLPropertyFormatter@@ABUTWeaponComponentController@@AAU?$TArray@PAUTWeaponComponentBase@@@@H@Z // FUNCTION: SHH360 0x824a14c0
 // FUNCTION: SHH 0x10443420 ?Update@?$TSmoother@M@@QAEXM@Z // FUNCTION: SHH360 0x824a1190
-// FUNCTION: SHH 0x104465a0 ??$Smooth@M@@YAMABM0AAMMM@Z // STUB: SHH360 0x8249f4b0
+// FUNCTION: SHH 0x104465a0 ??$Smooth@M@@YAMABM0AAMMM@Z // FUNCTION: SHH360 0x8249f4b0
 
 // FUNCTION: SHH360 0x8249e368 ?GetOwner@TCollisionRep@physics@@QBAPBUIObject@@XZ
 // FUNCTION: SHH360 0x8249e370 ?GetRTTIName@TBreakChunkTrait@ChunkSystem@@SAPBDXZ

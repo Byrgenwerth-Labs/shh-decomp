@@ -382,3 +382,8 @@ template void opt::Move<IInstancePtr<IAudioBound>*, IInstancePtr<IAudioBound>*>(
 
 // FUNCTION: SHH360 0x83190488 static ??__E__s_IAudioScriptDef@@YAXXZ
 // FUNCTION: SHH360 0x832dea00 static ??__F__s_IAudioScriptDef@@YAXXZ
+
+#ifdef _XBOX
+// FUNCTION: SHH360 0x824eff40 ??A?$TArray@U?$IInstancePtr@UIAudioBound@@@@@@QAAAAU?$IInstancePtr@UIAudioBound@@@@H@Z
+template IInstancePtr<IAudioBound>& TArray<IInstancePtr<IAudioBound> >::operator[](int);
+#endif

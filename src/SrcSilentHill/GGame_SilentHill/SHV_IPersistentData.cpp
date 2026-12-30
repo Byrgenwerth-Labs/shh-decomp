@@ -756,3 +756,5 @@ template ISilentHillPersistentData* rtti_cast<ISilentHillPersistentData>(TRTTI*)
 
 // FUNCTION: SHH360 0x831977a8 static ??__E__s_ISilentHillPersistentDataScriptDef@@YAXXZ
 // FUNCTION: SHH360 0x832e0858 static ??__F__s_ISilentHillPersistentDataScriptDef@@YAXXZ
+
+// FUNCTION: SHH360 0x82b2d2e0 ??_GTSilentHillPersistentDataManager@@QAAPAXI@Z

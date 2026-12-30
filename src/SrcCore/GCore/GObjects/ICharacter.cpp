@@ -9594,3 +9594,10 @@ inline void TReaction::SwapDefenderAttacker() // FUNCTION: SHH 0x1053af20 // FUN
 // FUNCTION: SHH360 0x832dec30 static ??__Fg_CharacterLoadInfoCache@@YAXXZ
 // FUNCTION: SHH360 0x832dec40 static ??__Fg_CharacterBoneInfoCache@@YAXXZ
 // FUNCTION: SHH360 0x8252f798 static ValidateName
+
+#ifdef _XBOX
+// FUNCTION: SHH360 0x825396c0 ??A?$TArray@UTScrWatch@@@@QBAABUTScrWatch@@H@Z
+template TScrWatch const& TArray<TScrWatch>::operator[](int) const;
+// FUNCTION: SHH360 0x82539760 ??A?$TArray@UTRule_LayerRuleData@@@@QAAAAUTRule_LayerRuleData@@H@Z
+template TRule_LayerRuleData& TArray<TRule_LayerRuleData>::operator[](int);
+#endif

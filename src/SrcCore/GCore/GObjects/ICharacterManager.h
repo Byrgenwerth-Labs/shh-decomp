@@ -277,7 +277,6 @@ struct TTriggerThrottle
 
 
 
-
 struct TSpawnLocation
 {
 	TSpawnLocation();
@@ -286,7 +285,11 @@ struct TSpawnLocation
 	void Prop_Serialize(TScriptDef* pScriptDef);
 
 	void Reset() { m_triggerThrottle.Reset(); }
+#ifdef _XBOX
+	void IncSpawned() { m_triggerThrottle.IncSpawned(); m_lastState = STE_SPAWN; }
+#else
 	void IncSpawned() { m_triggerThrottle.IncSpawned(); }
+#endif
 	void IncKilled() { m_triggerThrottle.IncKilled(); }
 	bool InitSequence(ICharacter* pCharacter) { return m_postSpawnSettings.InitSequence(pCharacter); }
 	bool InitGoto(ICharacter* pCharacter) { return m_postSpawnSettings.InitGoto(pCharacter); }
@@ -320,9 +323,6 @@ struct TSpawnLocation
 	int m_numId;
 	IInstancePtr<IObject> m_pTriggerWhenSpawned;
 };
-
-
-
 
 
 

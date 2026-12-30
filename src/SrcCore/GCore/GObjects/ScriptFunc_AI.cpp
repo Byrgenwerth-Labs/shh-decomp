@@ -1495,3 +1495,10 @@ template void TArray<TAIBranch*>::Erase(TAIBranch**, TAIBranch**);
 
 // FUNCTION: SHH360 0x832decc0 static ??__FinvalidAggression@?3??AI_GetAggressionLevel@TScriptCharacter@scripting@@QAAABUTIDString@@XZ@YAXXZ
 // FUNCTION: SHH360 0x832decd0 static ??__FdummyString@?7??AI_GetInterestPointType@TScriptCharacter@scripting@@QAAABUTIDString@@XZ@YAXXZ
+
+#ifdef _XBOX
+// FUNCTION: SHH360 0x8258ea48 ??A?$TArray@UTSequenceMapping@scripting@@@@QBAABUTSequenceMapping@scripting@@H@Z
+template scripting::TSequenceMapping const& TArray<scripting::TSequenceMapping>::operator[](int) const;
+// FUNCTION: SHH360 0x8258ea50 ??A?$TArray@PAUIPartnerManager@@@@QBAABQAUIPartnerManager@@H@Z
+template IPartnerManager* const& TArray<IPartnerManager*>::operator[](int) const;
+#endif

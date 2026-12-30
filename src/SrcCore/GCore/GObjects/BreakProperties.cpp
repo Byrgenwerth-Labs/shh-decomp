@@ -507,3 +507,10 @@ template void* TControllerItemInterface<ChunkSystem::TMultiStageBreakChunkTrait>
 // FUNCTION: SHH360 0x82521cc8 ??$Prop_Controller_Add_@UTMultiStageBreakChunkTrait@ChunkSystem@@@TScriptDef@@QAAPAUTProperty@@PBDAAUTMultiStageBreakChunkTrait@ChunkSystem@@0H@Z
 // FUNCTION: SHH360 0x82521d98 ??$Move@PAUTChunkMeshTemplate@ChunkSystem@@PAU12@@opt@@YAXPAUTChunkMeshTemplate@ChunkSystem@@00@Z
 // FUNCTION: SHH360 0x825228e8 ??$Prop_AddGrpList_@UTChunkMeshTemplate@ChunkSystem@@@TScriptDef@@QAAPAUTProperty@@PBDAAU?$TArray@UTChunkMeshTemplate@ChunkSystem@@@@FG0H@Z
+
+#ifdef _XBOX
+// FUNCTION: SHH360 0x825200b0 ??$Prop_Controller_Add_@UTBreakChunkTrait@ChunkSystem@@@TScriptDef@@QAAPAUTProperty@@PBDAAUTBreakChunkTrait@ChunkSystem@@P6APAXXZP6AXPAX@Z0H@Z
+template TProperty* TScriptDef::Prop_Controller_Add_(const char*, ChunkSystem::TBreakChunkTrait&, void* (*)(), void (*)(void*), const char*, int);
+// FUNCTION: SHH360 0x825200b8 ??$Prop_Controller_Add_@UTMultiStageBreakChunkTrait@ChunkSystem@@@TScriptDef@@QAAPAUTProperty@@PBDAAUTMultiStageBreakChunkTrait@ChunkSystem@@P6APAXXZP6AXPAX@Z0H@Z
+template TProperty* TScriptDef::Prop_Controller_Add_(const char*, ChunkSystem::TMultiStageBreakChunkTrait&, void* (*)(), void (*)(void*), const char*, int);
+#endif

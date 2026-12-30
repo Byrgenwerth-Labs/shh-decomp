@@ -665,3 +665,8 @@ template void detail::WriteArrayHeader<TCinematic*>(TArchive&, const TArray<TCin
 // FUNCTION: SHH360 0x826f4a90 ??$UninitializedCopy@PAPAUTCinematic@@PAPAU1@@opt@@YAXPAPAUTCinematic@@00@Z
 // FUNCTION: SHH360 0x826f4ab8 ??$Move@PAPAUTCinematic@@PAPAU1@@opt@@YAXPAPAUTCinematic@@00@Z
 // FUNCTION: SHH360 0x826f59b8 ?Clear@?$TArray@PAUTCine_Event@@@@QAAXXZ
+
+#ifdef _XBOX
+// FUNCTION: SHH360 0x826f46d0 ?Data@?$TArray@PAUTCine_Event@@@@QAAPAPAUTCine_Event@@XZ
+template TCine_Event** TArray<TCine_Event*>::Data();
+#endif

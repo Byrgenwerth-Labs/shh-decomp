@@ -1,4 +1,5 @@
 #include "TargetHoming.h"
+#include "GCoreReal.h"
 #include "StdMathMatrix.h"
 #include "StdMathTransform.h"
 #include "GO.h"
@@ -35,7 +36,6 @@ inline float TTargetHomer::NormalizeAngle(float angle)
 	m_distance = 0.0f;
 	m_rotationOffset = 0.0f;
 	m_rotationRemaining = false;
-
 }
 
 TMatrix4 TTargetHomer::GetTargetMatrix(IObject* pObject) // FUNCTION: SHH 0x106ec620 // FUNCTION: SHH360 0x82674fb8
@@ -207,10 +207,10 @@ void TTargetHomer::ApplyMovement(const TVector& movement, const TVector& facing,
 inline float TTargetHomer::SmoothScale(float scale)
 {
 	float sq = scale * scale;
-	return sq * 3.0 - sq * 2.0 * scale;
+	return sq * GCORE_REAL(3.0) - sq * GCORE_REAL(2.0) * scale;
 }
 
-void TTargetHomer::Tick(float elapsed) // FUNCTION: SHH 0x106ed350 // STUB: SHH360 0x826754c0
+void TTargetHomer::Tick(float elapsed) // FUNCTION: SHH 0x106ed350 // STUB: SHH360 0x826754c0 // One scalar multiply has reversed operands on Xbox.
 {
 	if (m_pMe->pScriptData->m_grappleManager->IsGrappling())
 		UnlockTarget();
@@ -252,8 +252,8 @@ void TTargetHomer::Tick(float elapsed) // FUNCTION: SHH 0x106ed350 // STUB: SHH3
 			TRotation finalRot;
 			if (m_rotationRemaining)
 			{
-				float scale = SmoothScale(m_rotateElapsed * (1.0 / m_rotateDuration));
-				float prevScale = SmoothScale(m_rotatePrevElapsed * (1.0 / m_rotateDuration));
+				float scale = SmoothScale(m_rotateElapsed * (GCORE_REAL(1.0) / m_rotateDuration));
+				float prevScale = SmoothScale(m_rotatePrevElapsed * (GCORE_REAL(1.0) / m_rotateDuration));
 
 				TVector deltaVector = targetMatrix.rl - matrix.rl;
 				float endDelta = MATan(deltaVector.x, deltaVector.z) + m_rotationOffset - m_endAngle;
@@ -268,8 +268,8 @@ void TTargetHomer::Tick(float elapsed) // FUNCTION: SHH 0x106ed350 // STUB: SHH3
 			TVector finalMove(0.0f, 0.0f, 0.0f);
 			if (m_distance >= 0.0)
 			{
-				float scale = SmoothScale(m_moveElapsed * (1.0 / m_moveDuration));
-				float prevScale = SmoothScale(m_movePrevElapsed * (1.0 / m_moveDuration));
+				float scale = SmoothScale(m_moveElapsed * (GCORE_REAL(1.0) / m_moveDuration));
+				float prevScale = SmoothScale(m_movePrevElapsed * (GCORE_REAL(1.0) / m_moveDuration));
 
 				m_prevMoveDist = m_moveDist;
 				TVector targetDelta = targetMatrix.rl - m_lastTargetPos;
@@ -293,3 +293,5 @@ void TTargetHomer::Tick(float elapsed) // FUNCTION: SHH 0x106ed350 // STUB: SHH3
 }
 
 // FUNCTION: SHH360 0x82674e18 ?NormalizeAngle@TTargetHomer@@IAAMM@Z
+
+// FUNCTION: SHH360 0x82674df0 ?SmoothScale@TTargetHomer@@IAAMM@Z

@@ -387,3 +387,8 @@ template IInstance* TScriptDefTemplate<ILensGlow>::CreateDefaultInstance();
 
 // FUNCTION: SHH360 0x83192cc0 static ??__E__s_ILensGlowScriptDef@@YAXXZ
 // FUNCTION: SHH360 0x832df410 static ??__F__s_ILensGlowScriptDef@@YAXXZ
+
+#ifdef _XBOX
+// FUNCTION: SHH360 0x826adac8 ??$InterpolateArbitrary@E@TGO@@SAEABE0M@Z
+template unsigned char TGO::InterpolateArbitrary(const unsigned char&, const unsigned char&, float);
+#endif

@@ -1,6 +1,6 @@
 #ifndef TKEYFRAME_H
 #define TKEYFRAME_H
-
+#include "GCoreReal.h"
 #include "StdMathMatrix.h"
 #include "StdMathSpline.h"
 #include "StdString.h"
@@ -74,7 +74,7 @@ struct TKeyData
 
 
 	float GetTension() const
-	{ return static_cast<float>(data.m_bTension) / 255.0;
+	{ return static_cast<float>(data.m_bTension) / GCORE_REAL(255.0);
 	}
 
 
@@ -84,7 +84,7 @@ struct TKeyData
 
 
 	float GetContinuity() const
-	{ return static_cast<float>(data.m_bContinuity) / 255.0;
+	{ return static_cast<float>(data.m_bContinuity) / GCORE_REAL(255.0);
 	}
 
 
@@ -94,7 +94,7 @@ struct TKeyData
 
 
 	float GetBias() const
-	{ return static_cast<float>(data.m_bBias) / 255.0;
+	{ return static_cast<float>(data.m_bBias) / GCORE_REAL(255.0);
 	}
 };
 

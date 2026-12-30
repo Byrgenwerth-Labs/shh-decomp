@@ -478,3 +478,8 @@ template bool TBitField<65>::IsSet(unsigned int) const;
 // FUNCTION: SHH360 0x832defb0 static ??__FdGrayLineList@?1??RenderEdges@TNavMeshRenderer@@IAAXXZ@YAXXZ
 // FUNCTION: SHH360 0x832defc0 static ??__FdLineList@?1??RenderEdges@TNavMeshRenderer@@IAAXXZ@YAXXZ
 // FUNCTION: SHH360 0x832defd0 static ??__FdNodes@?1??RenderNodes@TNavMeshRenderer@@IAAXXZ@YAXXZ
+
+#ifdef _XBOX
+// FUNCTION: SHH360 0x82625698 ??A?$TArray@UTNMEdgeAtr@@@@QAAAAUTNMEdgeAtr@@H@Z
+template TNMEdgeAtr& TArray<TNMEdgeAtr>::operator[](int);
+#endif

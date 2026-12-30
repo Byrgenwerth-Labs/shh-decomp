@@ -50,7 +50,7 @@ IBound::IBound() // FUNCTION: SHH 0x10e0e440 // FUNCTION: SHH360 0x82b17c28
 	m_BoundType = 2;
 	managerFlags = 0xC0;
 }
-void IBound::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList) // FUNCTION: SHH 0x10e0e4d0
+void IBound::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList) // FUNCTION: SHH 0x10e0e4d0 // FUNCTION: SHH360 0x82b19518
 {
 	dList.Add(new TInstRenderDataBoundHandler(this));
 	dList.Add(new TInstRenderDataDirection(TInstRenderDataDirection::showDir_zPos));

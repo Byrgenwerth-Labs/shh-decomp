@@ -506,11 +506,15 @@ void IWaterRippleTrigger::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList) 
 	dList.Add(pBox);
 }
 
-void IWaterRippleTrigger::UpdateActiveCharacterList() // FUNCTION: SHH 0x10e3dba0 // STUB: SHH360 0x82b3a758
+void IWaterRippleTrigger::UpdateActiveCharacterList() // FUNCTION: SHH 0x10e3dba0 // FUNCTION: SHH360 0x82b3a758
 {
 	for (int i = m_dActiveCharacterList.Length() - 1; i > -1; --i)
 	{
+#ifdef _XBOX
+		if (m_dActiveCharacterList[i].m_pCharacter == 0)
+#else
 		if (!m_dActiveCharacterList[i].m_pCharacter)
+#endif
 		{
 			m_dActiveCharacterList.Remove(i);
 			continue;
@@ -532,7 +536,7 @@ void IWaterRippleTrigger::UpdateActiveCharacterList() // FUNCTION: SHH 0x10e3dba
 	}
 }
 
-TResource<TRndModel> IWaterRippleTrigger::GetModel() // FUNCTION: SHH 0x10e3e9f0 // STUB: SHH360 0x82b37898
+TResource<TRndModel> IWaterRippleTrigger::GetModel() // FUNCTION: SHH 0x10e3e9f0 // FUNCTION: SHH360 0x82b37898
 {
 	if (m_pWaterMesh)
 		return m_pWaterMesh->Mesh()->m_pModel;
@@ -541,11 +545,16 @@ TResource<TRndModel> IWaterRippleTrigger::GetModel() // FUNCTION: SHH 0x10e3e9f0
 		int colonPos = m_SceneMeshName.FindNext(":", 0, false);
 		TString sectorName = m_SceneMeshName.Mid(0, colonPos);
 		TString meshName = m_SceneMeshName.Mid(colonPos + 1, m_SceneMeshName.Length() - colonPos - 1);
+#ifdef _XBOX
+		unsigned short meshIndex;
+#endif
 		TResource<TRndModel> pRndModel;
 		TResource<TRndSector> pSector = TRndWorld::GetWorld()->GetSectorByName(TIDString(sectorName));
 		if (pSector.IsPtrValid())
 		{
+#ifndef _XBOX
 			unsigned short meshIndex;
+#endif
 			for (int i = 0, numModels = pSector->GetModelCount(); i < numModels; ++i)
 			{
 				pRndModel = pSector->GetModel(i);
@@ -602,15 +611,6 @@ bool IWaterRippleTrigger::Init() // FUNCTION: SHH 0x10e3c730 // FUNCTION: SHH360
 	}
 	return true;
 }
-
-
-
-
-
-
-
-
-
 
 
 
@@ -678,7 +678,7 @@ TRndRenderable* IWaterRippleTrigger::GetRenderable() // FUNCTION: SHH 0x10e3ecc0
 	return pRenderable;
 }
 
-void IWaterRippleTrigger::Tick(const TGTickParams& params) // FUNCTION: SHH 0x10e3de60 // STUB: SHH360 0x82b3aa10
+void IWaterRippleTrigger::Tick(const TGTickParams& params) // FUNCTION: SHH 0x10e3de60 // FUNCTION: SHH360 0x82b3aa10
 {
 	if (!m_SimulationIsAllocated)
 	{
@@ -708,8 +708,13 @@ void IWaterRippleTrigger::Tick(const TGTickParams& params) // FUNCTION: SHH 0x10
 		IWaterRipplePoint* pPoint = rtti_cast<IWaterRipplePoint>(dNearbyRipplePoints[i]);
 		if (!pPoint->IsDripping())
 			continue;
+#ifdef _XBOX
+		AddSplat(pPoint->Mtx_GetWorld().GetTranslation() + TVector(0.0f, 100.0f, 0.0f),
+			TVector(0.0f, -1.0f, 0.0f), pPoint->GetWidth(), pPoint->GetPower() * phase);
+#else
 		float fRadius = pPoint->GetWidth();
 		AddSplat(pPoint->Mtx_GetWorld().GetTranslation() + TVector(0.0f, 100.0f, 0.0f), TVector(0.0f, -1.0f, 0.0f), fRadius, pPoint->GetPower() * phase);
+#endif
 		static bool debugDraw = false;
 		if (debugDraw)
 		{
@@ -750,11 +755,6 @@ void IWaterRippleTrigger::Tick(const TGTickParams& params) // FUNCTION: SHH 0x10
 		pProc->SetFlag(TRndTextureProcedure::EXECUTE_THIS_FRAME, true);
 	}
 }
-
-
-
-
-
 
 
 
@@ -995,3 +995,5 @@ template TWaterRippleParticleData* TArray<TWaterRippleParticleData>::Allocate(in
 // FUNCTION: SHH360 0x83197dc8 static ??__E__s_IWaterRipplePointScriptDef@@YAXXZ
 // FUNCTION: SHH360 0x832e0928 static ??__F__s_IWaterRippleTriggerScriptDef@@YAXXZ
 // FUNCTION: SHH360 0x832e0938 static ??__F__s_IWaterRipplePointScriptDef@@YAXXZ
+
+// FUNCTION: SHH360 0x82b36e90 ??$?8UICharacter@@@@YA_NABU?$IInstancePtr@UICharacter@@@@H@Z

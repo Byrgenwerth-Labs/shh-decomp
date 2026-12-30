@@ -53,7 +53,7 @@ static short GetBoneIndex(int objectId, const TIDString& boneName) // FUNCTION: 
 	}
 	return -1;
 }
-static TVector GetBonePosition(int objectId, short index, const TVector& offset) // FUNCTION: SHH 0x10d252c0 static GetBonePosition
+static TVector GetBonePosition(int objectId, short index, const TVector& offset) // FUNCTION: SHH 0x10d252c0 static GetBonePosition // FUNCTION: SHH360 0x82a77140 static GetBonePosition
 {
 	ICharacter* c = rtti_cast<ICharacter>(TGO::GetObject(objectId, false));
 	if (c)
@@ -62,11 +62,15 @@ static TVector GetBonePosition(int objectId, short index, const TVector& offset)
 		{
 			const TMatrix4& mtx = c->Mtx_GetWorld();
 			if (offset.IsNonZero())
+#ifdef _XBOX
+				return mtx * offset;
+#else
 			{
 				TVector v;
 				Matrix4Transform(&v, &mtx, &offset);
 				return v;
 			}
+#endif
 			return mtx.rl;
 		}
 		else
@@ -74,11 +78,15 @@ static TVector GetBonePosition(int objectId, short index, const TVector& offset)
 			TMatrix4 boneMtx;
 			TAnimationAPI::Skel_GetBoneTransformInWorldSpace(c->m_pMesh->GetSkelInst(), index, boneMtx);
 			if (offset.IsNonZero())
+#ifdef _XBOX
+				return boneMtx * offset;
+#else
 			{
 				TVector v;
 				Matrix4Transform(&v, &boneMtx, &offset);
 				return v;
 			}
+#endif
 			return boneMtx.rl;
 		}
 	}
@@ -110,7 +118,6 @@ void TCamComGrapple::AddBehavior(float tweenTime, TINTERPTYPE interpolation, int
 		ClearBehaviors();
 		m_executed = false;
 	}
-
 	TBehaviorData _data1 = data1;
 	TBehaviorData _data2 = data2;
 	if (_data1.m_type == BEHAVIOR_TranslateRelative)
@@ -126,7 +133,6 @@ void TCamComGrapple::AddTranslateBehavior(const TVector& delta, float tweenTime,
 	AddBehavior(tweenTime, interpolation, priority, slotFlags, TBehaviorData(BEHAVIOR_Translate, 0, TIDString(""), delta));
 }
 
-
 void TCamComGrapple::AddTranslateToBehavior(int objectId, const TIDString& boneName, const TVector& boneOffset, float tweenTime, TINTERPTYPE interpolation, int priority, unsigned int slotFlags) // FUNCTION: SHH 0x10d255e0 // FUNCTION: SHH360 0x82a793b0
 {
 	AddBehavior(tweenTime, interpolation, priority, slotFlags, TBehaviorData(BEHAVIOR_TranslateTo, objectId, boneName, boneOffset));
@@ -135,7 +141,6 @@ void TCamComGrapple::AddRotateBehavior(const TVector& rotation, float tweenTime,
 {
 	AddBehavior(tweenTime, interpolation, priority, slotFlags, TBehaviorData(BEHAVIOR_Rotate, 0, TIDString(""), rotation));
 }
-
 
 void TCamComGrapple::AddFocusToBehavior(int objectId, const TIDString& boneName, const TVector& boneOffset, float roll, float tweenTime, TINTERPTYPE interpolation, int priority, unsigned int slotFlags) // FUNCTION: SHH 0x10d256d0 // FUNCTION: SHH360 0x82a79540
 {
@@ -219,17 +224,12 @@ void TCamComGrapple::Trigger() // FUNCTION: SHH 0x10d25b50 // FUNCTION: SHH360 0
 {
 }
 
-
-
-
-
 void TCamComGrapple::UnTrigger() // FUNCTION: SHH 0x10d25b60 // FUNCTION: SHH360 0x82a78380
 {
 	m_activeBehavior.Reset();
 	m_activeBehavior.m_slotFlags = -1;
 	ClearBehaviors();
 }
-
 
 void TCamComGrapple::ModifyCameraData(TCamData& modified, TControlInput& input, bool firstTime) // FUNCTION: SHH 0x10d25b90 // FUNCTION: SHH360 0x82a783c0
 {

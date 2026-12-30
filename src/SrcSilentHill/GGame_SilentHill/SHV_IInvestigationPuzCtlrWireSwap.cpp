@@ -2469,3 +2469,5 @@ template void TXMLPropertyTextStreamWriter::XML_Element<TXMLWirePuzzleOnOffData>
 // FUNCTION: SHH360 0x831984c0 static ??__E__s_IInvestigationPuzzle_WireUnhideScriptDef@@YAXXZ
 // FUNCTION: SHH360 0x832e0a88 static ??__F__s_IInvestigationPuzzle_WireSwapScriptDef@@YAXXZ
 // FUNCTION: SHH360 0x832e0a98 static ??__F__s_IInvestigationPuzzle_WireUnhideScriptDef@@YAXXZ
+
+// FUNCTION: SHH360 0x82b6eb78 ??0TXMLWirePuzzleMeshData@@QAA@XZ

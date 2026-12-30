@@ -926,3 +926,5 @@ template IFXGroup* rtti_cast<IFXGroup>(TRTTI*);
 
 // FUNCTION: SHH360 0x83192be0 static ??__E__s_IFXHandleManagerScriptDef@@YAXXZ
 // FUNCTION: SHH360 0x832df3f0 static ??__F__s_IFXHandleManagerScriptDef@@YAXXZ
+
+// FUNCTION: SHH360 0x826a40e8 ?RemoveItem@?$TArray@PAUTFXHandle@@@@QAA_NABQAUTFXHandle@@@Z

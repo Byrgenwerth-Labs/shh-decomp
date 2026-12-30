@@ -638,3 +638,10 @@ template void TArray<TCharState::TCatOverrideEntry>::Erase(TCharState::TCatOverr
 // FUNCTION: SHH360 0x8257a8e0 ??$Destroy@PAUTAITrans@@@opt@@YAXPAUTAITrans@@0@Z
 // FUNCTION: SHH360 0x8257a9d0 ??$UninitializedCopyOpt@PAUTCatOverrideEntry@TCharState@@PAU12@@detail@opt@@YAXPAUTCatOverrideEntry@TCharState@@00U?$IsPODTag@$0A@@01@@Z
 // FUNCTION: SHH360 0x8257aa30 ??$MoveOpt@PAUTCatOverrideEntry@TCharState@@PAU12@@detail@opt@@YAXPAUTCatOverrideEntry@TCharState@@00U?$IsPODTag@$0A@@01@@Z
+
+#ifdef _XBOX
+// FUNCTION: SHH360 0x8257a200 ?Data@?$TArray@UTIDString@@@@QBAPBUTIDString@@XZ
+template TIDString const* TArray<TIDString>::Data() const;
+// FUNCTION: SHH360 0x8257a8a0 ??A?$TArray@UTAITrans@@@@QAAAAUTAITrans@@H@Z
+template TAITrans& TArray<TAITrans>::operator[](int);
+#endif

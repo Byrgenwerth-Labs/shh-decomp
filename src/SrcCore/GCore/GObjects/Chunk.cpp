@@ -382,3 +382,8 @@ template ChunkSystem::TCachedChunkMesh* const& TArray<ChunkSystem::TCachedChunkM
 // FUNCTION: SHH360 0x82522de8 ??_GTChunkEffect@ChunkSystem@@QAAPAXI@Z
 // FUNCTION: SHH360 0x82523708 ?GetChunkMesh@IChunkSystemManager@ChunkSystem@@QBAPAUTCachedChunkMesh@2@H@Z
 // FUNCTION: SHH360 0x82523238 ?MakeRenderMatrix@TChunk@ChunkSystem@@QBAXAAUTMatrix4@@@Z
+
+#ifdef _XBOX
+// FUNCTION: SHH360 0x82523700 ??A?$TArray@PAUTCachedChunkMesh@ChunkSystem@@@@QBAABQAUTCachedChunkMesh@ChunkSystem@@H@Z
+template ChunkSystem::TCachedChunkMesh* const& TArray<ChunkSystem::TCachedChunkMesh*>::operator[](int) const;
+#endif

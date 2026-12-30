@@ -113,7 +113,7 @@ void TKeyframe::InsertKey(const TKeyData& aKeyData) // FUNCTION: SHH 0x10328be0 
 }
 
 
-void TKeyframe::AddToSpline(const TKeyData& aKeyData) // FUNCTION: SHH 0x10328d30 // STUB: SHH360 0x823f33d8
+void TKeyframe::AddToSpline(const TKeyData& aKeyData) // FUNCTION: SHH 0x10328d30 // FUNCTION: SHH360 0x823f33d8
 {
 	TKBParameters aParameters;
 	aParameters.tension = aKeyData.GetTension();
@@ -566,3 +566,7 @@ template TKeyData* placement_new<TKeyData, TKeyData>(void*, const TKeyData&);
 // FUNCTION: SHH360 0x823f4d68 ??$Move@PAUTKeyData@@PAU1@@opt@@YAXPAUTKeyData@@00@Z
 // FUNCTION: SHH360 0x823f4f20 ??$ClearAndDelete@U?$TArray@PAUT_Keyframe@@@@@@YAXAAU?$TArray@PAUT_Keyframe@@@@@Z
 // FUNCTION: SHH360 0x823f5690 ??0TKBPosSpline@@QAA@XZ
+
+// FUNCTION: SHH360 0x823f32b8 ?GetTension@TKeyData@@QBAMXZ
+// FUNCTION: SHH360 0x823f32e0 ?GetContinuity@TKeyData@@QBAMXZ
+// FUNCTION: SHH360 0x823f3308 ?GetBias@TKeyData@@QBAMXZ
