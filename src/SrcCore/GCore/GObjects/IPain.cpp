@@ -1,3 +1,4 @@
+#include "GCoreReal.h"
 #include "IPain.h"
 #include "InstanceManager.h"
 #include "StdDynArray.hpp"
@@ -20,7 +21,6 @@ static const char* s_pDamageModeDesc[] = {
 };
 // macro expansion (lines 28-28): IPain::GetClassScriptDef, IPain::GetScriptDef, IPain::GetScriptSize, IPain::GetScriptName, IPain::GetSingleton
 INSTANCE_IMPLEMENT(IPain, IEntity) // FUNCTION: SHH 0x104d4ca0 // FUNCTION: SHH 0x104d4cb0 // FUNCTION: SHH 0x104d4cc0 // FUNCTION: SHH 0x104d4cd0 // FUNCTION: SHH 0x104d4ce0 // FUNCTION: SHH360 0x82505678 // FUNCTION: SHH360 0x82505688 // FUNCTION: SHH360 0x82505698 // FUNCTION: SHH360 0x825056a0 // FUNCTION: SHH360 0x825056b0
-
 IPain::IPain() // FUNCTION: SHH 0x104d4d20 // FUNCTION: SHH360 0x82506578
 	: m_AffectsTargetOnTrigger(false)
 	, m_pTargetOnTrigger(0)
@@ -134,7 +134,7 @@ bool IPain::QueryReactionClassify(TArray<TString>& dList) const // FUNCTION: SHH
 	return true;
 }
 
-void IPain::Tick(const TGTickParams& params) // FUNCTION: SHH 0x104d55a0 // STUB: SHH360 0x82506810 // The instant attack checks object IDs in a different order.
+void IPain::Tick(const TGTickParams& params) // FUNCTION: SHH 0x104d55a0 // FUNCTION: SHH360 0x82506810
 {
 	Parent::Tick(params);
 	if (m_enabled)
@@ -179,7 +179,7 @@ void IPain::Tick(const TGTickParams& params) // FUNCTION: SHH 0x104d55a0 // STUB
 						continue;
 					m_dDamaging[i].m_pSequence = 0;
 					m_dDamaging[i].m_timeUntilAttack -= params.elapsed;
-					if (m_dDamaging[i].m_timeUntilAttack < 0.0)
+					if (m_dDamaging[i].m_timeUntilAttack < GCORE_REAL(0.0))
 					{
 						m_dDamaging[i].m_timeUntilAttack = m_attackDelay;
 						TGDamage damage;

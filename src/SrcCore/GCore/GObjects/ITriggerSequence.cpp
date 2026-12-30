@@ -666,9 +666,10 @@ TSequenceControllerItem::TSequenceControllerItem(const TString& name, const TStr
 }
 
 
-void TSequenceControllerItem::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x104f8d70 // STUB: SHH360 0x8251d778
+void TSequenceControllerItem::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x104f8d70 // FUNCTION: SHH360 0x8251d778
 {
 	TArray<const char*> seqList;
+#ifndef _XBOX
 	if (TGO::RunningEditor())
 	{
 		TArray<const char*> dAnimations;
@@ -689,6 +690,7 @@ void TSequenceControllerItem::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION
 		ITriggerSequence::SortCharList(seqList);
 	}
 	else
+#endif
 	{
 		seqList.Add("None");
 	}
@@ -697,8 +699,6 @@ void TSequenceControllerItem::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION
 	pProp->nSlayEdPropType = 2;
 	pProp->SetHelpText("This is the sequence name.");
 }
-
-
 
 
 

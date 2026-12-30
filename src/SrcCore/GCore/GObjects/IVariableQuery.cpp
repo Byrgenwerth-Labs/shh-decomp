@@ -682,8 +682,9 @@ IVariableQuery::TVariableQuery::~TVariableQuery() // FUNCTION: SHH 0x1084e2f0 //
 
 
 
-void IVariableQuery::TVariableQuery::SlayEd_QueryDrawInfo(IVariableQuery* pVariableQuery, TArray<TInstRenderData*>& dList) // FUNCTION: SHH 0x1084e3b0 // STUB: SHH360 0x82772ed0
+void IVariableQuery::TVariableQuery::SlayEd_QueryDrawInfo(IVariableQuery* pVariableQuery, TArray<TInstRenderData*>& dList) // FUNCTION: SHH 0x1084e3b0 // FUNCTION: SHH360 0x82772ed0
 {
+#ifndef _XBOX
 	char szName[256];
 	const TArray<TVariableDefinition>& dDefList = TVariableSystem::GetInstance()->GetDefinitionList();
 	m_VariableType = 0;
@@ -791,9 +792,8 @@ void IVariableQuery::TVariableQuery::SlayEd_QueryDrawInfo(IVariableQuery* pVaria
 	}
 	if (m_dVariable2Array.IsEmpty())
 		m_dVariable2Array.Add("none");
+#endif
 }
-
-
 
 
 

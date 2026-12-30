@@ -1250,14 +1250,14 @@ void ILensFlare::SlayEd_Trigger() // FUNCTION: SHH 0x107323f0
 }
 
 
-TMatrix4 ILensFlare::GetInterpolatedMatrix(int ii) // FUNCTION: SHH 0x10732400 // STUB: SHH360 0x826a7d40
+TMatrix4 ILensFlare::GetInterpolatedMatrix(int ii) // FUNCTION: SHH 0x10732400 // FUNCTION: SHH360 0x826a7d40
 {
 	TMatrix4 tm(Mtx_GetWorld());
 	if (m_fLength > 0.0f && m_nQuantity > 1 && ii < m_nQuantity)
 	{
 		TVector vEnd = tm * TVector(0.0f, 0.0f, m_fLength);
 		TVector vDelta = vEnd - tm.rl;
-		vDelta *= (float)(1.0 / (float)(m_nQuantity - 1));
+		vDelta *= (float)(GCORE_REAL(1.0) / (float)(m_nQuantity - 1));
 		tm.rl = Mtx_GetWorld().rl + vDelta * (float)ii;
 	}
 

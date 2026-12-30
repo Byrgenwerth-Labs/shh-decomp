@@ -614,7 +614,7 @@ TFXHandle* IFXHandleManager::SpawnHandleImpl(IFXGroup* pGroup, IObject* pOwner) 
 	return 0;
 }
 
-void IFXHandleManager::ReleaseHandleImpl(TFXHandle*& pFX, bool forceRelease) // FUNCTION: SHH 0x1072c4d0 // STUB: SHH360 0x826a4360
+void IFXHandleManager::ReleaseHandleImpl(TFXHandle*& pFX, bool forceRelease) // FUNCTION: SHH 0x1072c4d0 // FUNCTION: SHH360 0x826a4360
 {
 	if (!pFX)
 		return;
@@ -629,15 +629,15 @@ void IFXHandleManager::ReleaseHandleImpl(TFXHandle*& pFX, bool forceRelease) // 
 	else
 	{
 		FreeHandle(pFX);
+#ifdef _XBOX
+		m_activeFX.RemoveItem(pFX);
+#else
 		TArray<TFXHandle*>& activeFX = m_activeFX;
 		activeFX.Remove(activeFX.Idx(pFX));
+#endif
 	}
 	pFX = 0;
 }
-
-
-
-
 
 
 

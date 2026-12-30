@@ -4,23 +4,23 @@
 #include "StdMathTrig.h"
 #include "../../../Slayer/StdGlobal/EGInterface.h"
 #include "../../../Slayer/StdGlobal/StdGlobalParams.h"
+#ifdef _XBOX
+#define kPi (3.14159265358979323846f)
+#define kTwoPi (6.28318530717958647692f)
+#define kNegativePi (-3.14159265358979323846f)
+#define kControlDeadZone (0.1f)
+#define kControlInputRange (0.8f)
+#else
 static const double kPi = 3.14159265358979323846f;
 static const double kTwoPi = 6.28318530717958647692f;
 static const double kNegativePi = -3.14159265358979323846f;
 static const double kControlDeadZone = 0.1f;
 static const double kControlInputRange = 0.8f;
+#endif
 #include "GCoreReal.h"
 
 
-
-
-
-
-
-
-
-
-float TCameraTools::RadianDiff(const float& A, const float& B) // FUNCTION: SHH 0x10487cc0 // STUB: SHH360 0x824d3968
+float TCameraTools::RadianDiff(const float& A, const float& B) // FUNCTION: SHH 0x10487cc0 // FUNCTION: SHH360 0x824d3968
 {
 
 	float diff = A - B;
@@ -34,13 +34,13 @@ float TCameraTools::RadianDiff(const float& A, const float& B) // FUNCTION: SHH 
 
 
 
-float TCameraTools::RadianAdd(const float& A, const float& B) // FUNCTION: SHH 0x10487d40 // STUB: SHH360 0x824d39b8
+float TCameraTools::RadianAdd(const float& A, const float& B) // FUNCTION: SHH 0x10487d40 // FUNCTION: SHH360 0x824d39b8
 {
 
 	float angle = A + B;
 	if (angle > kTwoPi)
 		angle -= kTwoPi;
-	else if (angle < 0.0)
+	else if (angle < GCORE_REAL(0.0))
 		angle += kTwoPi;
 	return angle;
 }
@@ -49,11 +49,11 @@ float TCameraTools::RadianAdd(const float& A, const float& B) // FUNCTION: SHH 0
 
 
 
-float TCameraTools::RadianClamp(float A) // FUNCTION: SHH 0x10487dc0 // STUB: SHH360 0x824d39f8
+float TCameraTools::RadianClamp(float A) // FUNCTION: SHH 0x10487dc0 // FUNCTION: SHH360 0x824d39f8
 {
 	if (A > kTwoPi)
 		A -= kTwoPi;
-	else if (A < 0.0)
+	else if (A < GCORE_REAL(0.0))
 		A += kTwoPi;
 	return A;
 }
@@ -172,22 +172,22 @@ void TCameraTools::GetYawPitchFromVector(TVector& camVec, TVector& vec, float* y
 }
 
 
-float TCameraTools::CameraControlValue(float oldVal) // FUNCTION: SHH 0x10488290 // STUB: SHH360 0x824d3b60
+float TCameraTools::CameraControlValue(float oldVal) // FUNCTION: SHH 0x10488290 // FUNCTION: SHH360 0x824d3b60
 {
-	float sign = oldVal < 0.0 ? -1.0f : 1.0f;
+	float sign = oldVal < GCORE_REAL(0.0) ? -1.0f : 1.0f;
 	float value;
 	float vala;
 	float valb;
 
-	oldVal = (oldVal < 0.0 ? -oldVal : oldVal) - kControlDeadZone;
+	oldVal = (oldVal < GCORE_REAL(0.0) ? -oldVal : oldVal) - kControlDeadZone;
 
-	if (oldVal > 0.0)
+	if (oldVal > GCORE_REAL(0.0))
 	{
 		oldVal /= kControlInputRange;
 		vala = sign * oldVal * oldVal * oldVal;
 		valb = vala * oldVal;
 		value = sign * kControlDeadZone +
-			(1.0 - IStandard->base.pIF->pDynamicParams->rangedAimWeight) * vala +
+			(GCORE_REAL(1.0) - IStandard->base.pIF->pDynamicParams->rangedAimWeight) * vala +
 			(IStandard->base.pIF->pDynamicParams->rangedAimWeight) * valb;
 	}
 	else

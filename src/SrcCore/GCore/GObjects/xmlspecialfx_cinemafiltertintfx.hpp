@@ -1,6 +1,6 @@
 #ifndef XMLSPECIALFX_CINEMAFILTERTINTFX_HPP
 #define XMLSPECIALFX_CINEMAFILTERTINTFX_HPP
-
+#include "GCoreReal.h"
 #include "XMLSpecialFXObjects.h"
 #include "StdColor.h"
 
@@ -97,12 +97,12 @@ inline void TCinemaFilterTintFX::Dbg_Serialize(TDbgXmlPropertyReader& f) // FUNC
 	XML_SerializeCommon(f);
 }
 
-inline void TCinemaFilterTintFX::SetRnDEffect(TRndVFX* pFX) // FUNCTION: SHH 0x10365650 // STUB: SHH360 0x82744738
+inline void TCinemaFilterTintFX::SetRnDEffect(TRndVFX* pFX) // FUNCTION: SHH 0x10365650 // FUNCTION: SHH360 0x82744738
 {
 	TRndVFXCinemaFilters* pCF = static_cast<TRndVFXCinemaFilters*>(pFX);
 	pCF->SetActiveTint(m_enable);
 	pCF->SetTintAmount(m_tintAmount);
-	pCF->SetTintColor(m_tintColor.r / 255.0, m_tintColor.g / 255.0, m_tintColor.b / 255.0);
+	pCF->SetTintColor(m_tintColor.r / GCORE_REAL(255.0), m_tintColor.g / GCORE_REAL(255.0), m_tintColor.b / GCORE_REAL(255.0));
 }
 
 inline bool TCinemaFilterTintFX::Interpolate(TXMLSpecialFX* pTargetFXState, TXMLSpecialFX* pPrevEntry, float MixRatio) // FUNCTION: SHH 0x103657b0 // FUNCTION: SHH360 0x82744840

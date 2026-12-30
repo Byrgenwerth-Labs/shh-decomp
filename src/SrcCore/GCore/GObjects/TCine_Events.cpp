@@ -1062,14 +1062,18 @@ void TCine_Trigger::AccumulateRef(TArray<unsigned char*>& aRefArray, unsigned in
 	}
 }
 
-TString TCine_Trigger::GetValue() // FUNCTION: SHH 0x10779020 // STUB: SHH360 0x826e0180
+TString TCine_Trigger::GetValue() // FUNCTION: SHH 0x10779020 // FUNCTION: SHH360 0x826e0180
 {
 
 	if (m_dTriggerObjects.Length() > 0)
 	{
 		if (m_dTriggerObjects.Length() == 1)
 		{
+#ifdef _XBOX
+			return TString("%s (%d)%s", m_dTriggerObjects[0]->m_instanceName.ToCharPtr(), m_dTriggerObjects[0]->GetID(), m_bUntrigger ? " [Untrigger]" : "");
+#else
 			return TString("%s (%d)%s", m_dTriggerObjects.At(0)->m_instanceName.ToCharPtr(), m_dTriggerObjects.At(0)->GetID(), m_bUntrigger ? " [Untrigger]" : "");
+#endif
 		}
 		else
 			return TString("[%d objects] %s", m_dTriggerObjects.Length(), m_bUntrigger ? " [Untrigger]" : "");
@@ -1080,11 +1084,7 @@ TString TCine_Trigger::GetValue() // FUNCTION: SHH 0x10779020 // STUB: SHH360 0x
 
 
 
-
-
-
-
-bool TCine_Trigger::DoEvent(IObject* pOwner, float fBeginTime, float fEndTime) // FUNCTION: SHH 0x10779170 // STUB: SHH360 0x826e0338
+bool TCine_Trigger::DoEvent(IObject* pOwner, float fBeginTime, float fEndTime) // FUNCTION: SHH 0x10779170 // FUNCTION: SHH360 0x826e0338
 {
 	if (m_dTriggerObjects.Length())
 	{
@@ -1099,10 +1099,12 @@ bool TCine_Trigger::DoEvent(IObject* pOwner, float fBeginTime, float fEndTime) /
 				if (!m_bDontTriggerWhenSkipping || !TGO::Cine_IsCutsceneSkipping())
 					IObject::GlobalSendTrigger(pTriggerObject, m_bUntrigger, pOwner, false, 0, false);
 			}
+#ifndef _XBOX
 			else if (TGO::RunningEditor() && !m_bUntrigger)
 			{
 				pTriggerObject->SlayEd_Trigger();
 			}
+#endif
 		}
 
 		if (IStandard->base.pIF->pStaticParams && m_bUntriggerAtEndOfCutscene)
@@ -1111,8 +1113,6 @@ bool TCine_Trigger::DoEvent(IObject* pOwner, float fBeginTime, float fEndTime) /
 
 	return false;
 }
-
-
 
 
 

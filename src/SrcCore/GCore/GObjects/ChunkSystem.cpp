@@ -273,8 +273,6 @@ void IChunkSystemManager::Render_Debug(const TDebugDrawOptions& options) // FUNC
 			m_activeChunks[i]->Render_Bounds();
 }
 
-
-
 int IChunkSystemManager::CacheChunkMesh(const TGMMesh* pMesh, const TGMMeshSpec& meshSpec, int iSegment, bool bOwnMesh) // FUNCTION: SHH 0x1050a2e0 // The original-unit byte and referent check is pending. // FUNCTION: SHH360 0x8252a978
 {
 	return m_meshCache.Cache(pMesh, meshSpec, iSegment, bOwnMesh);
@@ -285,7 +283,7 @@ void IChunkSystemManager::ReleaseChunkMesh(int handle) // FUNCTION: SHH 0x1050a3
 	m_meshCache.Release(handle);
 }
 
-TSpawningChunk IChunkSystemManager::ChunkSpawnBegin() // FUNCTION: SHH 0x1050a330 // The allocation and recycling paths still need the retail temporary layout. // STUB: SHH360 0x8252a100
+TSpawningChunk IChunkSystemManager::ChunkSpawnBegin() // FUNCTION: SHH 0x1050a330 // FUNCTION: SHH360 0x8252a100
 {
 	TChunk* pSpawnedChunk = 0;
 	TChunk* pChunk = m_chunkPool.Alloc();
@@ -296,9 +294,11 @@ TSpawningChunk IChunkSystemManager::ChunkSpawnBegin() // FUNCTION: SHH 0x1050a33
 	}
 	else if (!m_activeChunks.IsEmpty())
 	{
-
-
+#ifdef _XBOX
+		TChunk* pOldChunk = m_activeChunks[0];
+#else
 		TChunk* pOldChunk = m_activeChunks.At(0);
+#endif
 		m_activeChunks.Remove(0);
 		pOldChunk->Reset();
 		pSpawnedChunk = pOldChunk;

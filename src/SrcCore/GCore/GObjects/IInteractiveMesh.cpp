@@ -174,9 +174,10 @@ TInstRenderDataAttachmentHandler::TInstRenderDataAttachmentHandler() // FUNCTION
 {
 }
 
-TInstRenderDataAttachmentHandler::TInstRenderDataAttachmentHandler(TInteractiveMeshBound* pBound) // FUNCTION: SHH 0x103842a0 // STUB: SHH360 0x82434258
+TInstRenderDataAttachmentHandler::TInstRenderDataAttachmentHandler(TInteractiveMeshBound* pBound) // FUNCTION: SHH 0x103842a0 // FUNCTION: SHH360 0x82434258
 	: m_pBound(pBound)
 {
+#ifndef _XBOX
 	TVector offset;
 	offset = m_pBound->m_AttOffset + m_pBound->m_offset;
 	if (m_pBound->m_bound.m_idsType == TIDStringLiteral("Cylinder"))
@@ -214,9 +215,8 @@ TInstRenderDataAttachmentHandler::TInstRenderDataAttachmentHandler(TInteractiveM
 	pText->m_alwaysDraw = false;
 	pText->m_nFilter = RENDER_LIGHT;
 	m_aInstRenderDataArray.Add(pText);
+#endif
 }
-
-
 
 
 

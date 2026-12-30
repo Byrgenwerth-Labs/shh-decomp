@@ -116,7 +116,7 @@ bool IInstance::IsDefaultTemplateProperty(const TProperty* prop) // FUNCTION: SH
 
 
 
-void IInstance::Prop_Serialize() // FUNCTION: SHH 0x10334c40 // MATCH-PENDING: R17, XML_Deserialize uses !StrICmp and nested tests. X360 separates the tests but does not establish the comparison spelling. // STUB: SHH360 0x823fd9e0
+void IInstance::Prop_Serialize() // FUNCTION: SHH 0x10334c40 // MATCH-PENDING: R17, XML_Deserialize uses !StrICmp and nested tests. X360 separates the tests but does not establish the comparison spelling. // FUNCTION: SHH360 0x823fd9e0
 {
 	GetClassScriptDef()->Prop_AddInt("ID", id, 0x18, -1, 2000000000);
 	GetClassScriptDef()->Prop_AddIDStr("Name", m_instanceName, 8);
@@ -148,6 +148,9 @@ void IInstance::Prop_Serialize() // FUNCTION: SHH 0x10334c40 // MATCH-PENDING: R
 		}
 	}
 
+#ifdef _XBOX
+	GetClassScriptDef()->Prop_AddIDStr("Template", m_templateName, 0);
+#else
 	static TArray<TIDString> templateNames;
 	static TIDString none_id = TIDStringLiteral(g_szDefaultTemplateName);
 	templateNames.Clear();
@@ -169,11 +172,8 @@ void IInstance::Prop_Serialize() // FUNCTION: SHH 0x10334c40 // MATCH-PENDING: R
 	}
 
 	GetClassScriptDef()->Prop_AddDrpIDStr("Template", m_templateName, 0x40, templateNames)->nSlayEdPropType = 2;
+#endif
 }
-
-
-
-
 
 
 

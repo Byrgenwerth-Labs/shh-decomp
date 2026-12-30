@@ -342,11 +342,11 @@ inline TParticlePool<TFXParticleBasic>* TGO::ParticlePool()
 {
 	return &s_MasterParticleList;
 }
-
+#include "GCoreReal.h"
 template <class T>
 T TGO::InterpolateArbitrary(const T& from, const T& to, float t)
 {
-	return from * (1.0 - t) + to * t;
+	return from * (GCORE_REAL(1.0) - t) + to * t;
 }
 
 #include "../../../Slayer/Standard/StdMathTrig.h"

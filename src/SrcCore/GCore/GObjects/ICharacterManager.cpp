@@ -25,6 +25,10 @@
 #include "GameCharState.h"
 #include "../../GScriptCore/ScriptCharacter.h"
 #include "IMessenger.h"
+#include "GCoreReal.h"
+#ifdef _XBOX
+#include "StdBitField.h"
+#endif
 // GLOBAL: SHH 0x11a91a88
 TLogEngine* g_logEventEngine;
 // GLOBAL: SHH 0x11a91a8c
@@ -61,10 +65,6 @@ TRGBA g_spawnDebugColors[6] =
 	TRGBA(1.0f, 1.0f, 1.0f, 0.0f),
 	TRGBA(1.0f, 1.0f, 1.0f, 1.0f)
 };
-
-
-
-
 
 
 
@@ -621,7 +621,7 @@ bool TPostSpawnSettings::InitCinematic(ICharacter* pCharacter) // FUNCTION: SHH 
 }
 
 
-bool TPostSpawnSettings::InitContainToRegion(ICharacter* pCharacter) // FUNCTION: SHH 0x10263200 // STUB: SHH360 0x82355a40
+bool TPostSpawnSettings::InitContainToRegion(ICharacter* pCharacter) // FUNCTION: SHH 0x10263200 // FUNCTION: SHH360 0x82355a40
 {
 	if (!m_dRandomContainRegions.Length())
 		return false;
@@ -631,20 +631,20 @@ bool TPostSpawnSettings::InitContainToRegion(ICharacter* pCharacter) // FUNCTION
 	IContainmentRegion* pRegion = m_dRandomContainRegions[m_iPrevRegion];
 	if (pRegion)
 	{
+#ifdef _XBOX
+		if (!m_bDelayContainmentUntilTriggered)
+			pRegion->TriggerCharacter(pCharacter);
+		else
+			pRegion->AssignCharacter(pCharacter);
+#else
 		pRegion->AssignCharacter(pCharacter);
 		if (!m_bDelayContainmentUntilTriggered && pRegion->IsEnabled())
 			pRegion->Trigger();
+#endif
 		return true;
 	}
 	return false;
 }
-
-
-
-
-
-
-
 
 
 
@@ -746,7 +746,7 @@ void TSpawnLocation::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x1
 
 
 
-bool TSpawnLocation::TestTemplate(TCharacterTemplate* pTemplate, bool bOnlyUseExclusiveCharacter, bool bSpawnOnscreenOK) // FUNCTION: SHH 0x10263e30 // STUB: SHH360 0x82355af0
+bool TSpawnLocation::TestTemplate(TCharacterTemplate* pTemplate, bool bOnlyUseExclusiveCharacter, bool bSpawnOnscreenOK) // FUNCTION: SHH 0x10263e30 // FUNCTION: SHH360 0x82355af0
 {
 	if (m_bDisabled)
 		return false;
@@ -756,11 +756,15 @@ bool TSpawnLocation::TestTemplate(TCharacterTemplate* pTemplate, bool bOnlyUseEx
 		m_specificTemplate != pTemplate)
 		return false;
 
-	if (m_spawnDistance > 0.0)
+	if (m_spawnDistance > GCORE_REAL(0.0))
 	{
 		float distSq = (TGO::GetPlayer()->Mtx_GetPosition() - m_mat.rl).LengthSquared();
 
+#ifdef _XBOX
+		if (distSq < m_spawnDistance * m_spawnDistance)
+#else
 		if (m_spawnDistance * m_spawnDistance > distSq)
+#endif
 		{
 			return false;
 		}
@@ -772,7 +776,7 @@ bool TSpawnLocation::TestTemplate(TCharacterTemplate* pTemplate, bool bOnlyUseEx
 	{
 		ICharacter* pCharacter = pTemplate->m_pCharacter;
 		TVector center(m_mat.rl);
-		float height = pCharacter->GetDefaultHeight() * 0.5;
+		float height = pCharacter->GetDefaultHeight() * GCORE_REAL(0.5);
 		center.y += height;
 		float radius = MathMax(height, pCharacter->GetDefaultRadius());
 		return !TGO::InViewFrustum(center, radius);
@@ -790,10 +794,6 @@ float TSpawnLocation::CalcDistanceToPoint(TVector& pos) // FUNCTION: SHH 0x10264
 	m_distanceToPoint *= 1.0f + TGO::Rand(1.0f);
 	return m_distanceToPoint;
 }
-
-
-
-
 void TSpawnLocation::GetDebugStrings(TArray<TColorString>& dStrings) // FUNCTION: SHH 0x10264090 // FUNCTION: SHH360 0x82361858
 {
 	m_colorFlash.Set(g_spawnDebugColors[m_lastState]);
@@ -1302,10 +1302,14 @@ int TSpawnEngine::GetNextClosestLocationIndex(int currentIndex) // FUNCTION: SHH
 
 static inline int WrapIndex(int value, int total)
 {
+#ifdef _XBOX
+	return (value % total) + (value < 0 ? total : 0);
+#else
 	return (value % total) + (((value >= 0) - 1) & total);
+#endif
 }
 
-int TSpawnEngine::Spawn(bool bFirstTime, unsigned int numToSpawn) // FUNCTION: SHH 0x10266310 // STUB: SHH360 0x823664e8
+int TSpawnEngine::Spawn(bool bFirstTime, unsigned int numToSpawn) // FUNCTION: SHH 0x10266310 // FUNCTION: SHH360 0x823664e8
 {
 	int deferred = 0;
 	for (unsigned int i = 0; i < numToSpawn; ++i)
@@ -1398,10 +1402,6 @@ spawned:;
 	}
 	return deferred;
 }
-
-
-
-
 
 
 
@@ -2221,7 +2221,7 @@ void ICharacterManager::UpdateList() // FUNCTION: SHH 0x10269b40 // FUNCTION: SH
 }
 
 
-float ICharacterManager::ScoreCharacter(ICharacter* pCharacter) // FUNCTION: SHH 0x10269e60 // STUB: SHH360 0x823546d8
+float ICharacterManager::ScoreCharacter(ICharacter* pCharacter) // FUNCTION: SHH 0x10269e60 // FUNCTION: SHH360 0x823546d8
 {
 	float score = 0.0f;
 
@@ -2229,16 +2229,16 @@ float ICharacterManager::ScoreCharacter(ICharacter* pCharacter) // FUNCTION: SHH
 		return score;
 
 	float distance = (pCharacter->Mtx_GetPosition() - TGO::GetPlayer()->Mtx_GetPosition()).Length();
-	if (distance < 100.0)
+	if (distance < GCORE_REAL(100.0))
 		return score;
 
 	score += MathMin(50.0f, distance * 0.05f);
 
-	if (GetAverageVelocity().LengthSquared() < 10.0)
-		score += 20.0;
+	if (GetAverageVelocity().LengthSquared() < GCORE_REAL(10.0))
+		score += GCORE_REAL(20.0);
 
 	if (!TGO::WasRenderedThisFrame(pCharacter))
-		score += 10.0;
+		score += GCORE_REAL(10.0);
 
 	return score;
 }

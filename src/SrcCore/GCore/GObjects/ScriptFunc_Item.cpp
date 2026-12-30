@@ -348,14 +348,22 @@ bool scripting::TScriptCharacter::Inventory_EquipID(const int PickupId, bool bIn
 	return true;
 }
 
-bool scripting::TScriptCharacter::Inventory_Contains(const char* name) // FUNCTION: SHH 0x105c2120 // STUB: SHH360 0x825a55b0
+bool scripting::TScriptCharacter::Inventory_Contains(const char* name) // FUNCTION: SHH 0x105c2120 // FUNCTION: SHH360 0x825a55b0
 {
+#ifdef _XBOX
+	return NULL != m_owner->Inventory()->FindByName(TString(name));
+#else
 	return m_owner->Inventory()->FindByName(TString(name)) != 0;
+#endif
 }
 
-bool scripting::TScriptCharacter::Inventory_ContainsID(const int PickupId) // FUNCTION: SHH 0x105c21b0 // STUB: SHH360 0x825a5628
+bool scripting::TScriptCharacter::Inventory_ContainsID(const int PickupId) // FUNCTION: SHH 0x105c21b0 // FUNCTION: SHH360 0x825a5628
 {
+#ifdef _XBOX
+	return NULL != m_owner->Inventory()->Find(PickupId, 0);
+#else
 	return m_owner->Inventory()->Find(PickupId, 0) != 0;
+#endif
 }
 
 
@@ -568,14 +576,6 @@ scripting::TSequence* scripting::TScriptCharacter::Interact_GetSequence() // FUN
 
 	return pSeq;
 }
-
-
-
-
-
-
-
-
 
 
 

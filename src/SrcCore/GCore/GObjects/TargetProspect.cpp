@@ -6,27 +6,27 @@
 #include "../../GScriptCore/Scripting.h"
 #include "../../../Slayer/Standard/StdMathTrig.h"
 #include <float.h>
-
+#include "GCoreReal.h"
+#ifdef _XBOX
+#include "StdBitField.h"
+#endif
 #ifdef GetObject
 #undef GetObject
 #endif
-
 // FUNCTION: SHH 0x106ef220 ?MAbs@@YAFF@Z // FUNCTION: SHH360 0x82675a78
-
-float TSortProspectsDefault::Score(TGTargetProspect& pTarg) // FUNCTION: SHH 0x106ee360 // STUB: SHH360 0x82675aa8
+float TSortProspectsDefault::Score(TGTargetProspect& pTarg) // FUNCTION: SHH 0x106ee360 // FUNCTION: SHH360 0x82675aa8
 {
 	IObject* pObj = TGO::GetObject(pTarg.id, false);
 	float distScore = FLT_MAX;
 	float angleScore = 0.0f;
 	float stateScore = 0.0f;
-
 	if (pObj)
 	{
 		distScore = pTarg.xzDistSq;
 		float maxDist = 300.0f;
 		if (pTarg.xzDistSq > maxDist * maxDist)
 		{
-			distScore *= 2.0;
+			distScore *= GCORE_REAL(2.0);
 		}
 
 		if (pTarg.type == GTARGETTYPE_CHARACTER)
@@ -34,26 +34,26 @@ float TSortProspectsDefault::Score(TGTargetProspect& pTarg) // FUNCTION: SHH 0x1
 			ICharacter* pChar = static_cast<ICharacter*>(pObj);
 			if (pChar->pState->pLocals->isStunned)
 			{
-				stateScore += 3000.0;
+				stateScore += GCORE_REAL(3000.0);
 			}
 			else if (pChar->pState->IsCurCategory(_sqcat_reaction))
 			{
-				stateScore += 2000.0;
+				stateScore += GCORE_REAL(2000.0);
 			}
 
 			if (pChar->pState->IsCurCategory(_sqcat_knockdown, _sqcat_knockedfacedown))
 			{
-				stateScore += 5000.0;
+				stateScore += GCORE_REAL(5000.0);
 			}
 
 			if (pChar->IsDeathInitiated())
 			{
-				stateScore += 10000.0;
+				stateScore += GCORE_REAL(10000.0);
 			}
 
 			if (pChar->pState->IsCurCategory(_sqcat_attack))
 			{
-				stateScore -= 1000.0;
+				stateScore -= GCORE_REAL(1000.0);
 			}
 
 			if (pMe == TGO::GetPlayer())
@@ -70,10 +70,10 @@ float TSortProspectsDefault::Score(TGTargetProspect& pTarg) // FUNCTION: SHH 0x1
 					TVector vDir = mtx * vCtrl;
 					TVector vToTarget = pChar->Mtx_GetPosition() - pMe->Mtx_GetPosition();
 					float dot = vDir.Normal() ^ vToTarget.Normal();
-					if (dot > 0.0)
+					if (dot > GCORE_REAL(0.0))
 					{
-						distScore -= dot * 4000.0 + 4000.0;
-						angleScore -= dot * 4000.0 + 4000.0;
+						distScore -= dot * GCORE_REAL(4000.0) + GCORE_REAL(4000.0);
+						angleScore -= dot * GCORE_REAL(4000.0) + GCORE_REAL(4000.0);
 						stateScore = 0.0f;
 					}
 				}
@@ -89,11 +89,11 @@ float TSortProspectsDefault::Score(TGTargetProspect& pTarg) // FUNCTION: SHH 0x1
 			IPickup* pPickup = static_cast<IPickup*>(pObj);
 			if (pPickup->ExceedsMaximum(pMe))
 			{
-				stateScore += 5000.0;
+				stateScore += GCORE_REAL(5000.0);
 			}
 			else
 			{
-				stateScore -= 5000.0;
+				stateScore -= GCORE_REAL(5000.0);
 			}
 		}
 	}

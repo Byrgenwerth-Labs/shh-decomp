@@ -430,7 +430,7 @@ bool IObject::InitRequest() // FUNCTION: SHH 0x1033ada0 // FUNCTION: SHH360 0x82
 	return Init();
 }
 
-bool IObject::Init() // FUNCTION: SHH 0x1033adc0 // STUB: SHH360 0x82404610
+bool IObject::Init() // FUNCTION: SHH 0x1033adc0 // FUNCTION: SHH360 0x82404610
 {
 
 	m_matrix.Normalize();
@@ -438,10 +438,10 @@ bool IObject::Init() // FUNCTION: SHH 0x1033adc0 // STUB: SHH360 0x82404610
 	if (managerFlags & 0x40)
 		physics::InitPhysics(this);
 
-
-
-
-#ifndef _XBOX
+#ifdef _XBOX
+	if (m_tieToSector && m_tieToSector->m_sectorLocked)
+		m_sectorLocked = true;
+#else
 	if (m_tieToSector && m_tieToSector->unk15D)
 		unk15D = true;
 #endif

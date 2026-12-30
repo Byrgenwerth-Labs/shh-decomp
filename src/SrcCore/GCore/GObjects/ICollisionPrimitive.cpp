@@ -81,7 +81,7 @@ const char* ICollisionPrimitive::SlayEd_QueryDrawSpriteID() // FUNCTION: SHH 0x1
 
 
 
-void ICollisionPrimitive::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList) // FUNCTION: SHH 0x10280300 // STUB: SHH360 0x8236c898
+void ICollisionPrimitive::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList) // FUNCTION: SHH 0x10280300 // FUNCTION: SHH360 0x8236c898
 {
 	dList.Add(new TCollisionPrimitiveShapeHandler(this));
 
@@ -93,7 +93,7 @@ void ICollisionPrimitive::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList) 
 
 
 
-void ICollisionPrimitive::Prop_Serialize() // FUNCTION: SHH 0x102803a0 // STUB: SHH360 0x8236ca00
+void ICollisionPrimitive::Prop_Serialize() // FUNCTION: SHH 0x102803a0 // FUNCTION: SHH360 0x8236ca00
 {
 	IObject::Prop_Serialize();
 
@@ -154,11 +154,11 @@ void ICollisionPrimitive::Prop_Serialize() // FUNCTION: SHH 0x102803a0 // STUB: 
 
 
 
-
-
-
-
+#ifdef _XBOX
+	pSD->Prop_AddStr("Collision Filter Name", m_MyClassName, 0)->SetHelpText("Refer to the wiki page http://wiki/index.php/CollisionFilters for info.");
+#else
 	pSD->Prop_AddDrpStr("Collision Filter Name", m_MyClassName, 0, g_CollisionFilterMapName, PHYSICS_CLASS_MAX)->SetHelpText("Refer to the wiki page http://wiki/index.php/CollisionFilters for info.");
+#endif
 #ifndef _XBOX
 	if (TGO::RunningEditor())
 	{
@@ -434,19 +434,17 @@ template int TArray<TWatchText>::Add(TWatchText const&);
 template void TArray<TWatchText>::MoveToNewBuffer();
 // FUNCTION: SHH 0x10284150 ?SetAllocLength@?$TArray@UTWatchText@@@@QAEXH@Z // FUNCTION: SHH360 0x8236c5c8
 template void TArray<TWatchText>::SetAllocLength(int);
-
 // FUNCTION: SHH 0x102845d0 ?CreateInstance@?$TScriptDefTemplate@UICollisionPrimitive@@@@UAEPAUIInstance@@XZ // FUNCTION: SHH360 0x8236a4f8
 // FUNCTION: SHH 0x10284750 ?GetTypeInfo@?$TScriptDefTemplate@UICollisionPrimitive@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x8236add0
 // FUNCTION: SHH 0x10284780 ?CreateDefaultInstance@?$TScriptDefTemplate@UICollisionPrimitive@@@@MAEPAUIInstance@@XZ // FUNCTION: SHH360 0x8236ae08
 // FUNCTION: SHH 0x10284920 ??_G?$TScriptDefTemplate@UICollisionPrimitive@@@@UAEPAXI@Z // FUNCTION: SHH360 0x8236a5d0
-
 // FUNCTION: SHH 0x10283d60 ??0TInstHandleData@@QAE@XZ
 // FUNCTION: SHH 0x10283dc0 ??_GTCollisionPrimitiveShapeHandler@@UAEPAXI@Z // FUNCTION: SHH360 0x8236c6c0
 
-TCollisionPrimitiveShapeHandler::TCollisionPrimitiveShapeHandler(ICollisionPrimitive* pBound) // FUNCTION: SHH 0x10281b30 // STUB: SHH360 0x8236c438
+TCollisionPrimitiveShapeHandler::TCollisionPrimitiveShapeHandler(ICollisionPrimitive* pBound) // FUNCTION: SHH 0x10281b30 // FUNCTION: SHH360 0x8236c438
 {
 	m_pBound = pBound;
-
+#ifndef _XBOX
 	switch (m_pBound->GetBoundType())
 	{
 	case 1:
@@ -498,10 +496,12 @@ TCollisionPrimitiveShapeHandler::TCollisionPrimitiveShapeHandler(ICollisionPrimi
 		}
 		break;
 	}
+#endif
 }
 
-bool TCollisionPrimitiveShapeHandler::OnHandleUpdate(TInstHandleData* pInstHandleData) // FUNCTION: SHH 0x10282950 // STUB: SHH360 0x8236a490
+bool TCollisionPrimitiveShapeHandler::OnHandleUpdate(TInstHandleData* pInstHandleData) // FUNCTION: SHH 0x10282950 // FUNCTION: SHH360 0x8236a490
 {
+#ifndef _XBOX
 	switch (m_pBound->GetBoundType())
 	{
 	case 1:
@@ -566,7 +566,7 @@ bool TCollisionPrimitiveShapeHandler::OnHandleUpdate(TInstHandleData* pInstHandl
 		}
 		break;
 	}
-
+#endif
 	return true;
 }
 
@@ -606,6 +606,9 @@ bool TCollisionPrimitiveShapeHandler::OnHandleUpdate(TInstHandleData* pInstHandl
 // FUNCTION: SHH360 0x8236aa78 ?getType@hkpShape@@QBA?AW4hkpShapeType@@XZ
 // FUNCTION: SHH360 0x8236ac58 ??1ICollisionPrimitive@@UAA@XZ
 // FUNCTION: SHH360 0x8236af00 ??A?$TArray@PAUTInstRenderData@@@@QAAAAPAUTInstRenderData@@H@Z
+#ifdef _XBOX
+template TInstRenderData*& TArray<TInstRenderData*>::operator[](int);
+#endif
 // FUNCTION: SHH360 0x8236af10 ?IsEmpty@?$TArray@PAUTRigidBody@physics@@@@QBA_NXZ
 // FUNCTION: SHH360 0x8236af30 ??$Destroy@PAPAUTInstRenderData@@@opt@@YAXPAPAUTInstRenderData@@0@Z
 // FUNCTION: SHH360 0x8236af38 ??$Destroy@PAPAUTInstHandleData@@@opt@@YAXPAPAUTInstHandleData@@0@Z

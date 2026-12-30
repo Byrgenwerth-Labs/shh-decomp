@@ -264,11 +264,7 @@ void IAudio::UpdateTriggers(float fElapsed) // FUNCTION: SHH 0x104b39f0 // FUNCT
 
 
 
-
-
-
-
-void IAudio::DisplayDebugInfo() // FUNCTION: SHH 0x104b3b40 // STUB: SHH360 0x824f02d8
+void IAudio::DisplayDebugInfo() // FUNCTION: SHH 0x104b3b40 // FUNCTION: SHH360 0x824f02d8
 {
 	if (mSound.IsValid())
 	{
@@ -279,7 +275,11 @@ void IAudio::DisplayDebugInfo() // FUNCTION: SHH 0x104b3b40 // STUB: SHH360 0x82
 			{
 				if (mBoundList.At(i) != NULL)
 				{
+#ifdef _XBOX
+					IAudioBound* pAudioBound = rtti_cast<IAudioBound>(mBoundList.At(i));
+#else
 					IAudioBound* pAudioBound = rtti_cast<IAudioBound>(mBoundList.At(i).GetPtr());
+#endif
 					if (pAudioBound)
 					{
 						pAudioBound->DisplayDebugInfo();

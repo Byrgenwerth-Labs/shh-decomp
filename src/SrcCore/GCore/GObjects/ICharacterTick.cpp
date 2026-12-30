@@ -31,7 +31,7 @@ inline TActiveProfilerGuard::~TActiveProfilerGuard() { m_pCharacter->m_profile->
 #include "StdMathTrig.h"
 #endif
 #include "GCoreReal.h"
-
+#include "GCoreMatrix.h"
 
 
 
@@ -68,11 +68,11 @@ bool IsQuatNotIdentity(const TQuat& q) // FUNCTION: SHH 0x1057eed0 // FUNCTION: 
 
 
 
-bool ICharacter::GetAnimTickMovement(float dt, TVector& translation, TRotation& rotation) // FUNCTION: SHH 0x1057ef30 // STUB: SHH360 0x825768b8
+bool ICharacter::GetAnimTickMovement(float dt, TVector& translation, TRotation& rotation) // FUNCTION: SHH 0x1057ef30 // FUNCTION: SHH360 0x825768b8
 {
 	TQuat Q(false);
 	TVector T;
-	TMatrix4 charmat;
+	GCORE_UNINITIALIZED_MATRIX(charmat);
 	charmat = Mtx_GetWorld();
 	m_pMesh->ComputeAccumulatedMatrixDelta(Q, T, charmat, dt, m_animTranslationOnlyScalingFactor);
 
@@ -88,10 +88,10 @@ bool ICharacter::GetAnimTickMovement(float dt, TVector& translation, TRotation& 
 	if (IsQuatNotIdentity(Q))
 	{
 		rotation.Set(Q);
-		if (Q.y < 0.0)
+		if (Q.y < GCORE_REAL(0.0))
 		{
 			rotation.axis *= -1.0f;
-			rotation.angle *= -1.0;
+			rotation.angle *= -GCORE_REAL(1.0);
 		}
 	}
 	else

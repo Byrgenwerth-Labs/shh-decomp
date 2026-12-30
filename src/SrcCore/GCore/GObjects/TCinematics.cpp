@@ -310,16 +310,12 @@ int TCinematics::Find(const char* pszItem) // FUNCTION: SHH 0x107b1ec0 // FUNCTI
 }
 
 
-
-
-
-
 TVector TCinematics::GetPivot() // FUNCTION: SHH 0x107b1f80 // FUNCTION: SHH360 0x826f4d80
 {
 	return GetCurrentCinematic()->GetPivot();
 }
 
-void TCinematics::Transform(TMatrix4x4& tm) // FUNCTION: SHH 0x107b1fc0 // STUB: SHH360 0x826f4dd8
+void TCinematics::Transform(TMatrix4x4& tm) // FUNCTION: SHH 0x107b1fc0 // FUNCTION: SHH360 0x826f4dd8
 {
 	TCinematicList& aCinematicList = GetCinematicList();
 	TMatrix4x4 tmNorm(tm);
@@ -331,7 +327,11 @@ void TCinematics::Transform(TMatrix4x4& tm) // FUNCTION: SHH 0x107b1fc0 // STUB:
 
 	for (int ii = 0, iTotal = aCinematicList.Length(); ii < iTotal; ++ii)
 	{
+#ifdef _XBOX
+		TCinematic* pCinematic = aCinematicList[ii];
+#else
 		TCinematic* pCinematic = aCinematicList.At(ii);
+#endif
 		if (pCinematic)
 		{
 			pCinematic->Transform(tmNorm);

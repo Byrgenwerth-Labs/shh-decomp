@@ -1,3 +1,4 @@
+#include "GCoreReal.h"
 #include "IMovingProp.h"
 #include "InstanceManager.h"
 #include "StdDynArray.hpp"
@@ -32,7 +33,6 @@ static const char* s_actionFlagNames[] =
 	"Move Positive Only",
 	"Move Negative Only",
 };
-
 
 
 
@@ -384,12 +384,12 @@ void IMovingProp::Mtx_SetWorld(const TMatrix4& input, bool bUpdateRigidBodies) /
 	IMesh::Mtx_SetWorld(input, bUpdateRigidBodies);
 }
 
-void IMovingProp::GenerateBound(TMeshBoundInfo::TBox& bound, TGMMesh* mesh) // FUNCTION: SHH 0x1042ace0 // STUB: SHH360 0x824960b0
+void IMovingProp::GenerateBound(TMeshBoundInfo::TBox& bound, TGMMesh* mesh) // FUNCTION: SHH 0x1042ace0 // FUNCTION: SHH360 0x824960b0
 {
 	TBoundBox boundBox;
 	mesh->m_pModel->GetLocalBoundBox(mesh->m_baseMesh, boundBox);
 	bound.m_dims = boundBox.m_vMax - boundBox.m_vMin;
-	bound.m_offset.Set((boundBox.m_vMax.x + boundBox.m_vMin.x) * 0.5, (boundBox.m_vMax.y + boundBox.m_vMin.y) * 0.5, (boundBox.m_vMax.z + boundBox.m_vMin.z) * 0.5);
+	bound.m_offset.Set((boundBox.m_vMax.x + boundBox.m_vMin.x) * GCORE_REAL(0.5), (boundBox.m_vMax.y + boundBox.m_vMin.y) * GCORE_REAL(0.5), (boundBox.m_vMax.z + boundBox.m_vMin.z) * GCORE_REAL(0.5));
 	bound.m_transform.Identity();
 }
 

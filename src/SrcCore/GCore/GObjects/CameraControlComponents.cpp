@@ -2133,14 +2133,14 @@ TString THelperBound::GetDebugString() // FUNCTION: SHH 0x1047ad60 // FUNCTION: 
 
 
 
-
-
-
-
-void TControlInput::Interpolate(TControlInput& to, float t) // FUNCTION: SHH 0x1047ae80 // STUB: SHH360 0x824ca7b8
+void TControlInput::Interpolate(TControlInput& to, float t) // FUNCTION: SHH 0x1047ae80 // FUNCTION: SHH360 0x824ca7b8
 {
+#ifdef _XBOX
+    m_moveInput = TGO::InterpolateArbitrary(m_moveInput, to.m_moveInput, t);
+#else
     TVector moveInput = m_moveInput * (1.0 - t) + to.m_moveInput * t;
     m_moveInput = moveInput;
+#endif
     m_rotInput = TGO::InterpolateArbitrary(m_rotInput, to.m_rotInput, t);
     m_fovZoom = TGO::InterpolateArbitrary(m_fovZoom, to.m_fovZoom, t);
 }
@@ -2812,7 +2812,7 @@ void TCamComFirstPerson::GetDebugStrings(TArray<TColorString>& dStrings) // FUNC
 }
 
 
-// FUNCTION: SHH 0x10482660 ??$InterpolateArbitrary@UTVector2@@@TGO@@SA?AUTVector2@@ABU1@0M@Z // STUB: SHH360 0x824c5e10
+// FUNCTION: SHH 0x10482660 ??$InterpolateArbitrary@UTVector2@@@TGO@@SA?AUTVector2@@ABU1@0M@Z // FUNCTION: SHH360 0x824c5e10
 
 // GLOBAL: SHH 0x11a98bb8
 TArray<int> TCameraUtility::m_dFadedObjectIds;

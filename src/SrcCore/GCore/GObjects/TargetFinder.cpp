@@ -121,7 +121,7 @@ void TTargetFinder::UpdateCharacters() // FUNCTION: SHH 0x106ea0b0 // STUB: SHH3
 
 }
 
-int TTargetFinder::GetClosestTarget(const TVector& direction, float cosAngle, int excludeTarget) // FUNCTION: SHH 0x106ea600 // STUB: SHH360 0x82673698
+int TTargetFinder::GetClosestTarget(const TVector& direction, float cosAngle, int excludeTarget) // FUNCTION: SHH 0x106ea600 // FUNCTION: SHH360 0x82673698
 {
 	float bestDot = -1.0f;
 	int bestTarget = 0;
@@ -137,16 +137,16 @@ int TTargetFinder::GetClosestTarget(const TVector& direction, float cosAngle, in
 				if (dot > cosAngle && (vDir ^ direction) > 0.0f && dot > bestDot)
 				{
 					bestDot = dot;
+#ifdef _XBOX
+					bestTarget = m_dCharacters[i].id;
+#else
 					bestTarget = m_dCharacters.At(i).id;
+#endif
 				}
 			}
 		}
 	}
 	return bestTarget;
-
-
-
-
 
 
 

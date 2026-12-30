@@ -97,6 +97,7 @@ static const char* g_pCharacterTextureSuffix = 0;
 #include "HitLocations.h"
 #include "../../../Slayer/StdAudio/Compat/TSoundAPI.h"
 #include "../../../Slayer/StdGlobal/StdGlobalIDStringTable.h"
+#include "GCoreReal.h"
 const char* pWatchDesc[] =
 {
 	"Standard",
@@ -116,7 +117,6 @@ const char* pWatchDesc[] =
 	"Physics",
 	NULL
 };
-
 
 
 
@@ -2339,7 +2339,7 @@ bool ICharacter::InitMinimal() // FUNCTION: SHH 0x1051bb40 // STUB: SHH360 0x825
 	return true;
 }
 
-bool ICharacter::SetHeadBoneIndex(const TIDString& bonename) // FUNCTION: SHH 0x1051c0d0 // STUB: SHH360 0x825374b8
+bool ICharacter::SetHeadBoneIndex(const TIDString& bonename) // FUNCTION: SHH 0x1051c0d0 // FUNCTION: SHH360 0x825374b8
 {
 	if (m_headtrackmgr.HeadBoneIndex() == -1)
 	{
@@ -2347,13 +2347,21 @@ bool ICharacter::SetHeadBoneIndex(const TIDString& bonename) // FUNCTION: SHH 0x
 		GetBoneIndex(bonename, headBoneIndex);
 		m_headtrackmgr.HeadBoneIndex(headBoneIndex);
 	}
+#ifdef _XBOX
+	return -1 != m_headtrackmgr.HeadBoneIndex();
+#else
 	return m_headtrackmgr.HeadBoneIndex() != -1;
+#endif
 }
-bool ICharacter::SetChestBoneIndex(const TIDString& bonename) // FUNCTION: SHH 0x1051c140 // STUB: SHH360 0x82537518
+bool ICharacter::SetChestBoneIndex(const TIDString& bonename) // FUNCTION: SHH 0x1051c140 // FUNCTION: SHH360 0x82537518
 {
 	if (m_chestBoneIndex == -1)
 		GetBoneIndex(bonename, m_chestBoneIndex);
+#ifdef _XBOX
+	return -1 != m_chestBoneIndex;
+#else
 	return m_chestBoneIndex != -1;
+#endif
 }
 bool ICharacter::SetTargetingBoneIndex(const TIDString& bonename) // FUNCTION: SHH 0x1051c190 // FUNCTION: SHH360 0x82537570
 {
@@ -2365,14 +2373,6 @@ TCharacterInventory* ICharacter::SpawnInventory() // FUNCTION: SHH 0x1051c1e0 //
 {
 	return new TCharacterInventory(this);
 }
-
-
-
-
-
-
-
-
 
 
 
@@ -3691,11 +3691,15 @@ void ICharacter::InformEnteringSequence(const scripting::TSequence* pSequence, i
 
 
 
-void ICharacter::InformLeavingSequence(const scripting::TSequence* pSequence, int slot) // FUNCTION: SHH 0x10521720 // STUB: SHH360 0x8254be20
+void ICharacter::InformLeavingSequence(const scripting::TSequence* pSequence, int slot) // FUNCTION: SHH 0x10521720 // FUNCTION: SHH360 0x8254be20
 {
 	m_hitScriptExecute = TIDString();
 	m_script->wallSplat = 0;
+#ifdef _XBOX
+	if (pCapsules && slot == 0)
+#else
 	if (pCapsules && slot == 0 && !PlayingCinematic() && !Ghosted())
+#endif
 	{
 		pCapsules->Cap_OffenseStatusAll(false);
 		pCapsules->Cap_DefenseStatusAll(true);
@@ -3714,10 +3718,6 @@ void ICharacter::InformLeavingSequence(const scripting::TSequence* pSequence, in
 		m_eventManagers[i]->ExitSequence(slot);
 	m_buddyCharacterID = 0;
 }
-
-
-
-
 
 
 
@@ -4421,7 +4421,7 @@ void ICharacter::DeathBegin(float delayTime) // FUNCTION: SHH 0x10523800 // FUNC
 	m_deathCountdown = delayTime;
 }
 
-void ICharacter::InstantKill(IObject* pKilledBy) // FUNCTION: SHH 0x10523840 // STUB: SHH360 0x8253d348
+void ICharacter::InstantKill(IObject* pKilledBy) // FUNCTION: SHH 0x10523840 // FUNCTION: SHH360 0x8253d348
 {
 	if (m_bInvincible)
 		return;
@@ -4449,14 +4449,14 @@ void ICharacter::InstantKill(IObject* pKilledBy) // FUNCTION: SHH 0x10523840 // 
 	}
 	if (m_physicsRep && m_physicsRep->GetCharacterProxy())
 		m_physicsRep->GetCharacterProxy()->SetEnabled(false);
+#ifndef _XBOX
 	TAITools::HandleDeadAI(GetAI(), false);
+#endif
 	if (m_delayDestroy != -1.0)
 	{
 		TGO::Object_DestroyDelayed(this, m_delayDestroy + fadeTime + 0.1f, TGDamage());
 	}
 }
-
-
 
 
 
@@ -6588,17 +6588,22 @@ bool ICharacter::ObjectInFOV(IObject* pObject, float angleDirection, float angle
 
 
 
-bool ICharacter::VectorInFOVForScript(const TVector& target, float angleDirection, float angleRange, bool bUseHeadAlignment) // FUNCTION: SHH 0x1052d430 // STUB: SHH360 0x82543490
+#ifdef _XBOX
+#define RADIANS_TO_DEGREES (57.29577951308232f)
+#else
+static const double RADIANS_TO_DEGREES = 57.29577951308232f;
+#endif
+bool ICharacter::VectorInFOVForScript(const TVector& target, float angleDirection, float angleRange, bool bUseHeadAlignment) // FUNCTION: SHH 0x1052d430 // FUNCTION: SHH360 0x82543490
 {
-	if (angleRange >= 360.0)
+	if (angleRange >= GCORE_REAL(360.0))
 		return true;
 
-	float hAngleRange = angleRange * 0.5;
+	float hAngleRange = angleRange * GCORE_REAL(0.5);
 	float minAngle = -hAngleRange;
 	float maxAngle = hAngleRange;
 
 	TVector delta = target - Mtx_GetWorld().rl;
-	float angle = MATan(delta.x, delta.z) * (double)57.29577951308232f;
+	float angle = MATan(delta.x, delta.z) * RADIANS_TO_DEGREES;
 
 	TVector path(Mtx_GetWorld().rz);
 	if (bUseHeadAlignment)
@@ -6610,26 +6615,21 @@ bool ICharacter::VectorInFOVForScript(const TVector& target, float angleDirectio
 		path.Normalize();
 	}
 
-	float charAngle = MATan(path.x, path.z) * (double)57.29577951308232f;
+	float charAngle = MATan(path.x, path.z) * RADIANS_TO_DEGREES;
 	float diffAngle = angle - charAngle;
-	diffAngle = 360.0 - diffAngle;
+	diffAngle = GCORE_REAL(360.0) - diffAngle;
 	diffAngle -= angleDirection;
 
-	while (diffAngle > 180.0)
-		diffAngle -= 360.0;
-	while (diffAngle < -180.0)
-		diffAngle += 360.0;
+	while (diffAngle > GCORE_REAL(180.0))
+		diffAngle -= GCORE_REAL(360.0);
+	while (diffAngle < -GCORE_REAL(180.0))
+		diffAngle += GCORE_REAL(360.0);
 
 	if (minAngle <= diffAngle && maxAngle >= diffAngle)
 		return true;
 
 	return false;
 }
-
-
-
-
-
 
 
 
@@ -7932,14 +7932,12 @@ void ICharacter::EnableAllIK(bool bEnable) // FUNCTION: SHH 0x10531950 // FUNCTI
 	if (m_pMesh)
 		m_pMesh->m_updateIK = bEnable;
 }
-void ICharacter::Singleton_OnMapEvent(const char* szMapName, IObject::EMapEvent eEvent, unsigned int flags) // FUNCTION: SHH 0x10531980 // STUB: SHH360 0x82551090
+void ICharacter::Singleton_OnMapEvent(const char* szMapName, IObject::EMapEvent eEvent, unsigned int flags) // FUNCTION: SHH 0x10531980 // FUNCTION: SHH360 0x82551090
 {
 	if (eEvent == MAPEVENT_Unload)
 	{
 		if (this != TGO::GetPlayer())
-		{
 			DumpCapsules();
-		}
 		else
 		{
 			g_CharacterLoadInfoCache.OnMapUnload();
@@ -7952,8 +7950,10 @@ void ICharacter::Singleton_OnMapEvent(const char* szMapName, IObject::EMapEvent 
 			m_worldCollisionRep = 0;
 		}
 		m_ddGrowingBound.Reset();
+#ifndef _XBOX
 		m_deathCountdown = 0.0f;
 		m_delayDestroy = 0.0f;
+#endif
 		if (ai)
 			ai->CleanupLevelData();
 		Phys_RemoveController();

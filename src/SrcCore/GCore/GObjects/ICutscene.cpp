@@ -132,8 +132,10 @@ bool ICutscene::SkipCutscene() // FUNCTION: SHH 0x1075e170 // FUNCTION: SHH360 0
 
 
 
-ICutscene::ICutscene() // FUNCTION: SHH 0x1075e1b0 // STUB: SHH360 0x826c96b8
+ICutscene::ICutscene() // FUNCTION: SHH 0x1075e1b0 // FUNCTION: SHH360 0x826c96b8
+#ifndef _XBOX
 	: m_bPendingTrigger(false)
+#endif
 {
 	m_playerItemFadeMode = 2;
 	m_nState = CUTSCENE_STOPPED;
@@ -161,8 +163,6 @@ ICutscene::ICutscene() // FUNCTION: SHH 0x1075e1b0 // STUB: SHH360 0x826c96b8
 	m_bAllowCombat = false;
 	m_bCanSleep = false;
 }
-
-
 
 
 
@@ -276,8 +276,9 @@ bool ICutscene::Init() // FUNCTION: SHH 0x1075f1f0 // STUB: SHH360 0x826c9bb8
 }
 
 
-void ICutscene::Tick(const TGTickParams& params) // FUNCTION: SHH 0x1075f3d0 // STUB: SHH360 0x826c81b0
+void ICutscene::Tick(const TGTickParams& params) // FUNCTION: SHH 0x1075f3d0 // FUNCTION: SHH360 0x826c81b0
 {
+#ifndef _XBOX
 	if (m_bPendingTrigger)
 	{
 		_UI::IUIManager* pUIManager = _UI::IUIManager::Instance();
@@ -288,7 +289,6 @@ void ICutscene::Tick(const TGTickParams& params) // FUNCTION: SHH 0x1075f3d0 // 
 		}
 		return;
 	}
-
 	if (m_nState == CUTSCENE_PLAYING)
 	{
 		_UI::IUIManager* pUIManager = _UI::IUIManager::Instance();
@@ -301,7 +301,7 @@ void ICutscene::Tick(const TGTickParams& params) // FUNCTION: SHH 0x1075f3d0 // 
 				SkipCutscene();
 		}
 	}
-
+#endif
 	if (m_nTicksUntilStop > 0)
 	{
 		--m_nTicksUntilStop;
@@ -334,8 +334,9 @@ bool L_PlayIfPlayerIsDead(IObject* obj) // FUNCTION: SHH 0x1075f780 // The direc
 	return true;
 }
 
-void ICutscene::Trigger() // FUNCTION: SHH 0x1075f7c0 // STUB: SHH360 0x826c8c60
+void ICutscene::Trigger() // FUNCTION: SHH 0x1075f7c0 // FUNCTION: SHH360 0x826c8c60
 {
+#ifndef _XBOX
 	static bool s_bPauseHack = false;
 	if (s_bPauseHack)
 	{
@@ -344,14 +345,13 @@ void ICutscene::Trigger() // FUNCTION: SHH 0x1075f7c0 // STUB: SHH360 0x826c8c60
 		if (pPauseController)
 			pPauseController->Trigger(0);
 	}
-
 	_UI::IUIManager* pUIManager = _UI::IUIManager::Instance();
 	if (pUIManager->GetScreenList()->GetCurrentScreen()->GetName() != TIDStringLiteral("HUD"))
 	{
 		m_bPendingTrigger = true;
 		return;
 	}
-
+#endif
 	if (TGO::GetPlayer() && TGO::GetPlayer()->m_health.current <= 0.0f)
 	{
 		for (int i = 0; i < m_dPassthroughTrigger.Length(); ++i)
