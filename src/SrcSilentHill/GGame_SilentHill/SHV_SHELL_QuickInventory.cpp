@@ -301,7 +301,7 @@ void _UI::TUIInventoryWheelScript::OnMapUnload() // FUNCTION: SHH 0x10dba820 // 
 }
 
 
-void _UI::TUIInventoryWheelScript::Tick(float elapsed) // FUNCTION: SHH 0x10dba850 // STUB: SHH360 0x82ae2088 // Both inlined IsAvailable checks use cmplwi where Xbox uses cmpwi.
+void _UI::TUIInventoryWheelScript::Tick(float elapsed) // FUNCTION: SHH 0x10dba850 // FUNCTION: SHH360 0x82ae2088
 {
 	if (elapsed == 0.0f)
 		return;
@@ -514,7 +514,7 @@ void _UI::TUIInventoryWheelScript::ClearInspectionMode() // FUNCTION: SHH 0x10db
 		pController->Trigger(0);
 }
 
-void _UI::TUIInventoryWheelScript::UpdateCurrentItemTitle() // FUNCTION: SHH 0x10dbb4b0 // STUB: SHH360 0x82ae1078
+void _UI::TUIInventoryWheelScript::UpdateCurrentItemTitle() // FUNCTION: SHH 0x10dbb4b0 // FUNCTION: SHH360 0x82ae1078
 {
 	TUITextScreenItem* pTitle = rtti_cast<TUITextScreenItem>(GetScriptInterface()->GetManager()->GetScreenList()->GetScreen(TIDStringLiteral("HUD"))->GetScreenItem("QuickInventory_CurrentItem_Title"));
 	if (pTitle)
@@ -536,7 +536,7 @@ void _UI::TUIInventoryWheelScript::UpdateCurrentItemTitle() // FUNCTION: SHH 0x1
 	}
 }
 
-int _UI::TUIInventoryWheelScript::GetClosestSelectedIndex(int index) const // FUNCTION: SHH 0x10dbb670 // STUB: SHH360 0x82ae0110
+int _UI::TUIInventoryWheelScript::GetClosestSelectedIndex(int index) const // FUNCTION: SHH 0x10dbb670 // FUNCTION: SHH360 0x82ae0110
 {
 	if (m_dNodeList[index].IsAvailable())
 		return index;
@@ -629,7 +629,7 @@ int _UI::TUIInventoryWheelScript::GetSelectedIndex() const // FUNCTION: SHH 0x10
 	}
 }
 
-int _UI::TUIInventoryWheelScript::GetNumberOfActiveNodes() const // FUNCTION: SHH 0x10dbbd70 // STUB: SHH360 0x82ae01e8
+int _UI::TUIInventoryWheelScript::GetNumberOfActiveNodes() const // FUNCTION: SHH 0x10dbbd70 // FUNCTION: SHH360 0x82ae01e8
 {
 	int nActive = 0;
 	for (int i = 0; i < 12; i++)
@@ -714,7 +714,7 @@ void _UI::TUIInventoryWheelScript::AnimateSelectedWeapon(int nodeIndex) // FUNCT
 }
 
 
-bool _UI::TUIInventoryWheelScript::UseCurrentItem() // FUNCTION: SHH 0x10dbc1c0 // STUB: SHH360 0x82ae0260
+bool _UI::TUIInventoryWheelScript::UseCurrentItem() // FUNCTION: SHH 0x10dbc1c0 // FUNCTION: SHH360 0x82ae0260
 {
 	if (m_currentSelectedIndex == -1)
 		return false;

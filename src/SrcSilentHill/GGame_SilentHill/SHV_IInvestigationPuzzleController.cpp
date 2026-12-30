@@ -539,7 +539,7 @@ void IInvestigationPuzzleController::FadeMesh(TGMMesh* pMesh, bool bFadeOut, flo
 	newData.m_bFadingOut = bFadeOut;
 	m_dMeshFadeData.Add(newData);
 }
-void IInvestigationPuzzleController::ProcessMeshFade(float elapsed) // FUNCTION: SHH 0x10ea1c60 // STUB: SHH360 0x82b7c5c8
+void IInvestigationPuzzleController::ProcessMeshFade(float elapsed) // FUNCTION: SHH 0x10ea1c60 // FUNCTION: SHH360 0x82b7c5c8
 {
 	for (int i = m_dMeshFadeData.Length() - 1; i >= 0; --i)
 	{

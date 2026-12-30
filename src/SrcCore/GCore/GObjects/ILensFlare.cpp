@@ -871,7 +871,7 @@ void TLensFlare::UpdateLens(float fTimeElapsed, const TMatrix4& tmCamera) // FUN
 }
 
 
-void TLensFlare::UpdatePosition(const TMatrix4& tmMatrix) // FUNCTION: SHH 0x10731310 // STUB: SHH360 0x826a62f8
+void TLensFlare::UpdatePosition(const TMatrix4& tmMatrix) // FUNCTION: SHH 0x10731310 // FUNCTION: SHH360 0x826a62f8
 {
 	if (m_tmMatrix != tmMatrix)
 	{
@@ -1296,7 +1296,7 @@ bool ILensFlare::Init() // FUNCTION: SHH 0x107325b0 // FUNCTION: SHH360 0x826aa6
 
 
 
-void ILensFlare::RenderSetup(const TGTickParams& params) // FUNCTION: SHH 0x107325f0 // STUB: SHH360 0x826a92a0
+void ILensFlare::RenderSetup(const TGTickParams& params) // FUNCTION: SHH 0x107325f0 // FUNCTION: SHH360 0x826a92a0
 {
 
 	if (m_pLensFlare)

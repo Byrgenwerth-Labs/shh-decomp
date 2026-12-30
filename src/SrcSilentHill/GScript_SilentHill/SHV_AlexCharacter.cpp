@@ -1336,7 +1336,7 @@ void char_script_Alex::AnimCam_StopFinisherCam() // FUNCTION: SHH 0x108c7910 // 
 
 
 
-void char_script_Alex::Camera_UpdateMode() // FUNCTION: SHH 0x108c7980 // STUB: SHH360 0x82c6d040
+void char_script_Alex::Camera_UpdateMode() // FUNCTION: SHH 0x108c7980 // FUNCTION: SHH360 0x82c6d040
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Alex);
 
@@ -2150,7 +2150,7 @@ template void TScriptState_lookat<char_script_Alex>::Enter();
 template void TScriptState_lookat<char_script_Alex>::Exit();
 // FUNCTION: SHH 0x108cc4f0 ?SetAnim@?$TScriptState_lookat@Uchar_script_Alex@@@@UAEXXZ // FUNCTION: SHH360 0x82c67a80
 template void TScriptState_lookat<char_script_Alex>::SetAnim();
-// FUNCTION: SHH 0x108cc530 ?ScoreControl@?$TScriptState_lookat@Uchar_script_Alex@@@@UAE_NXZ // STUB: SHH360 0x82c6a4b8
+// FUNCTION: SHH 0x108cc530 ?ScoreControl@?$TScriptState_lookat@Uchar_script_Alex@@@@UAE_NXZ // FUNCTION: SHH360 0x82c6a4b8
 template bool TScriptState_lookat<char_script_Alex>::ScoreControl();
 // FUNCTION: SHH 0x108cc680 ?ExecuteNavigation@?$TScriptState_lookat@Uchar_script_Alex@@@@UAEXM@Z // FUNCTION: SHH360 0x82c67a98
 template void TScriptState_lookat<char_script_Alex>::ExecuteNavigation(float);
@@ -2166,7 +2166,7 @@ template void TScriptState_stalk<char_script_Alex>::Init();
 template void TScriptState_stalk<char_script_Alex>::Enter();
 // FUNCTION: SHH 0x108cc810 ?Exit@?$TScriptState_stalk@Uchar_script_Alex@@@@UAEXXZ // FUNCTION: SHH360 0x82c67c30
 template void TScriptState_stalk<char_script_Alex>::Exit();
-// FUNCTION: SHH 0x108cce10 ?ExecuteNavigation@?$TScriptState_stalk@Uchar_script_Alex@@@@UAEXM@Z // STUB: SHH360 0x82c6a9f8
+// FUNCTION: SHH 0x108cce10 ?ExecuteNavigation@?$TScriptState_stalk@Uchar_script_Alex@@@@UAEXM@Z // FUNCTION: SHH360 0x82c6a9f8
 template void TScriptState_stalk<char_script_Alex>::ExecuteNavigation(float);
 // FUNCTION: SHH 0x108cd410 ?DuringCommitted@?$TScriptState_stalk@Uchar_script_Alex@@@@UAEXM@Z // FUNCTION: SHH360 0x82c67e78
 template void TScriptState_stalk<char_script_Alex>::DuringCommitted(float);
@@ -2180,7 +2180,7 @@ template void TScriptState_precision<char_script_Alex>::Enter();
 template void TScriptState_precision<char_script_Alex>::Exit();
 // FUNCTION: SHH 0x108cd730 ?SetAnim@?$TScriptState_precision@Uchar_script_Alex@@@@UAEXXZ // FUNCTION: SHH360 0x82c68170
 template void TScriptState_precision<char_script_Alex>::SetAnim();
-// FUNCTION: SHH 0x108cdef0 ?DuringCommitted@?$TScriptState_precision@Uchar_script_Alex@@@@UAEXM@Z // STUB: SHH360 0x82c6b0c8
+// FUNCTION: SHH 0x108cdef0 ?DuringCommitted@?$TScriptState_precision@Uchar_script_Alex@@@@UAEXM@Z // FUNCTION: SHH360 0x82c6b0c8
 template void TScriptState_precision<char_script_Alex>::DuringCommitted(float);
 // FUNCTION: SHH 0x108cded0 ?ExecuteMoves@?$TScriptState_precision@Uchar_script_Alex@@@@UAEXM@Z // FUNCTION: SHH360 0x82c68190
 template void TScriptState_precision<char_script_Alex>::ExecuteMoves(float);

@@ -116,7 +116,7 @@ bool IGroundFogControl::Init() // FUNCTION: SHH 0x1029cdf0 // FUNCTION: SHH360 0
 
 
 
-void IGroundFogControl::InitInLevel() // FUNCTION: SHH 0x1029ce80 // STUB: SHH360 0x82381448
+void IGroundFogControl::InitInLevel() // FUNCTION: SHH 0x1029ce80 // FUNCTION: SHH360 0x82381448
 {
 	IObject::InitInLevel();
 
@@ -170,7 +170,7 @@ void IGroundFogControl::InitInLevel() // FUNCTION: SHH 0x1029ce80 // STUB: SHH36
 
 
 
-void IGroundFogControl::Tick(const TGTickParams& params) // FUNCTION: SHH 0x1029d290 // STUB: SHH360 0x82381810
+void IGroundFogControl::Tick(const TGTickParams& params) // FUNCTION: SHH 0x1029d290 // FUNCTION: SHH360 0x82381810
 {
 	IObject::Tick(params);
 
@@ -357,7 +357,7 @@ void IGroundFogControl::Tick(const TGTickParams& params) // FUNCTION: SHH 0x1029
 
 
 
-void IGroundFogControl::Trigger() // FUNCTION: SHH 0x1029dac0 // STUB: SHH360 0x82381b58
+void IGroundFogControl::Trigger() // FUNCTION: SHH 0x1029dac0 // FUNCTION: SHH360 0x82381b58
 {
 	IObject::Trigger();
 

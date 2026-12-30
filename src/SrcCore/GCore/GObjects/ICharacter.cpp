@@ -905,7 +905,7 @@ bool ICharacterVariationManager::IsPartOn(ICharacter* pChar, TIDString idsMeshPa
 }
 
 
-void ICharacterVariationManager::TurnPartOn(ICharacter* pChar, TIDString idsMeshPartName) // FUNCTION: SHH 0x10514b20 // STUB: SHH360 0x8253b160
+void ICharacterVariationManager::TurnPartOn(ICharacter* pChar, TIDString idsMeshPartName) // FUNCTION: SHH 0x10514b20 // FUNCTION: SHH360 0x8253b160
 {
 	if (!pChar->m_pCharacterVarition)
 		return;
@@ -930,7 +930,7 @@ void ICharacterVariationManager::TurnPartOn(ICharacter* pChar, TIDString idsMesh
 }
 
 
-void ICharacterVariationManager::TurnPartOff(ICharacter* pChar, TIDString idsMeshPartName) // FUNCTION: SHH 0x10514d20 // STUB: SHH360 0x8253b480
+void ICharacterVariationManager::TurnPartOff(ICharacter* pChar, TIDString idsMeshPartName) // FUNCTION: SHH 0x10514d20 // FUNCTION: SHH360 0x8253b480
 {
 	if (!pChar->m_pCharacterVarition)
 		return;

@@ -2388,7 +2388,7 @@ void IPickup::Inventory_UnGhost() // FUNCTION: SHH 0x104326c0 // FUNCTION: SHH36
 	s_bInventoryGhosting = false;
 }
 
-void IPickup::Ghost() // FUNCTION: SHH 0x10432710 // STUB: SHH360 0x8249c778
+void IPickup::Ghost() // FUNCTION: SHH 0x10432710 // FUNCTION: SHH360 0x8249c778
 {
 	if (!s_bInventoryGhosting)
 		m_bGhostedByInventory = false;
@@ -2425,7 +2425,7 @@ void IPickup::Ghost() // FUNCTION: SHH 0x10432710 // STUB: SHH360 0x8249c778
 
 }
 
-void IPickup::UnGhost() // FUNCTION: SHH 0x10432840 // STUB: SHH360 0x8249c888
+void IPickup::UnGhost() // FUNCTION: SHH 0x10432840 // FUNCTION: SHH360 0x8249c888
 {
 	if (!s_bInventoryGhosting)
 		m_bGhostedByInventory = false;

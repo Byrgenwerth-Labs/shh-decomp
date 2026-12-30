@@ -337,7 +337,7 @@ void TProjectileManager::AddTemplate(unsigned int ulTemplate, TProjectileTemplat
 	m_dpTemplates[ulTemplate] = pData;
 	m_dpszTemplates[ulTemplate] = *pData->m_strName;
 }
-void TProjectileManager::Event_Impact(const TEventParams_ProjImpact& params) // FUNCTION: SHH 0x104bc5f0 // STUB: SHH360 0x824f6648
+void TProjectileManager::Event_Impact(const TEventParams_ProjImpact& params) // FUNCTION: SHH 0x104bc5f0 // FUNCTION: SHH360 0x824f6648
 {
 	const TBaseProperty* pMaterial = TSurfaceEdgePropertyManager::GetInstance()->GetBaseProperty(params.impactSurfaceMaterialId);
 

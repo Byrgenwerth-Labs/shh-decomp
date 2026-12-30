@@ -127,7 +127,7 @@ void TCamComAlignedMelee::InterpRelOffsets() // FUNCTION: SHH 0x10cf89c0 // FUNC
 }
 
 
-void TCamComAlignedMelee::ModifyCameraData(TCamData& modified, TControlInput& input, bool bFirstTime) // FUNCTION: SHH 0x10cf8e00 // MATCH-PENDING: R17, one code-free statement (line 139) at X360 _d lines 139-142 (no code there; owner ruling 2026-12-11) // STUB: SHH360 0x82a57cc0
+void TCamComAlignedMelee::ModifyCameraData(TCamData& modified, TControlInput& input, bool bFirstTime) // FUNCTION: SHH 0x10cf8e00 // MATCH-PENDING: R17, one code-free statement (line 139) at X360 _d lines 139-142 (no code there; owner ruling 2026-12-11) // FUNCTION: SHH360 0x82a57cc0
 {
 	if (m_pOwner && !m_pOwner->m_bTriggered)
 		return;

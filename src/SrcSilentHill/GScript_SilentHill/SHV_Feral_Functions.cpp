@@ -152,7 +152,7 @@ void char_script_Feral::ExecuteConditionalScripts(float elapsed) // FUNCTION: SH
 
 
 
-void char_script_Feral::Stalk_UpdateState() // FUNCTION: SHH 0x1095e050 // STUB: SHH360 0x82cd76e8
+void char_script_Feral::Stalk_UpdateState() // FUNCTION: SHH 0x1095e050 // FUNCTION: SHH360 0x82cd76e8
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Feral);
 	if (IMS_IsUsingIMS(0))

@@ -510,7 +510,7 @@ TRndLight* ILightControl::GetLight(const TString& LightName) // FUNCTION: SHH 0x
 
 
 
-void ILightControl::Tick(const TGTickParams& params) // FUNCTION: SHH 0x102a0df0 // STUB: SHH360 0x82384590
+void ILightControl::Tick(const TGTickParams& params) // FUNCTION: SHH 0x102a0df0 // FUNCTION: SHH360 0x82384590
 {
 	IObject::Tick(params);
 

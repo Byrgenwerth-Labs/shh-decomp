@@ -53,7 +53,7 @@ void TScriptFX::GetReactionMatrix(TMatrix4& wmOut, const TScriptFX::TCollisionIn
 
 
 
-bool TScriptFX::SpawnParticleFX(const TReactionExt& data, const TAttackCollisionBoneData* pBoneData, const TScriptFX::TCollisionInfo& info) // FUNCTION: SHH 0x105d0350 // STUB: SHH360 0x825af848
+bool TScriptFX::SpawnParticleFX(const TReactionExt& data, const TAttackCollisionBoneData* pBoneData, const TScriptFX::TCollisionInfo& info) // FUNCTION: SHH 0x105d0350 // FUNCTION: SHH360 0x825af848
 {
 	s_lastError = 0;
 

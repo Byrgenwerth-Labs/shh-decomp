@@ -37,7 +37,7 @@ void IDynamicLight::Prop_Serialize() // FUNCTION: SHH 0x10295340 // FUNCTION: SH
 	GetClassScriptDef()->Prop_AddFlt("Attachment Offset Z", m_attachmentOffset.z, 0, -1e38f, 1e38f);
 }
 
-bool IDynamicLight::Init() { // FUNCTION: SHH 0x10295500 // STUB: SHH360 0x8237c830
+bool IDynamicLight::Init() { // FUNCTION: SHH 0x10295500 // FUNCTION: SHH360 0x8237c830
 	if (!IObject::Init())
 		return false;
 
@@ -91,7 +91,7 @@ void IDynamicLight::InitInLevel() // FUNCTION: SHH 0x10295640 // FUNCTION: SHH36
 	}
 }
 
-void IDynamicLight::RenderSetup(const TGTickParams& params) // FUNCTION: SHH 0x10295910 // STUB: SHH360 0x8237b580
+void IDynamicLight::RenderSetup(const TGTickParams& params) // FUNCTION: SHH 0x10295910 // FUNCTION: SHH360 0x8237b580
 {
 	m_light->AddToRenderList(TRndScene::GetDefaultWorldListID());
 }
@@ -166,7 +166,7 @@ bool IOmniLight::Init() // FUNCTION: SHH 0x10295ea0 // FUNCTION: SHH360 0x8237cb
 	return true;
 }
 
-void IOmniLight::RenderSetup(const TGTickParams& params) // FUNCTION: SHH 0x10295f00 // STUB: SHH360 0x8237cbf8
+void IOmniLight::RenderSetup(const TGTickParams& params) // FUNCTION: SHH 0x10295f00 // FUNCTION: SHH360 0x8237cbf8
 {
 	TMatrix4 lightMatrix(Mtx_GetWorld());
 
@@ -265,7 +265,7 @@ bool IProjectorLight::Init() // FUNCTION: SHH 0x102965b0 // FUNCTION: SHH360 0x8
 	return true;
 }
 
-void IProjectorLight::RenderSetup(const TGTickParams& params) // FUNCTION: SHH 0x102968d0 // STUB: SHH360 0x8237d0d0
+void IProjectorLight::RenderSetup(const TGTickParams& params) // FUNCTION: SHH 0x102968d0 // FUNCTION: SHH360 0x8237d0d0
 {
 	TMatrix4 lightMatrix(Mtx_GetWorld());
 

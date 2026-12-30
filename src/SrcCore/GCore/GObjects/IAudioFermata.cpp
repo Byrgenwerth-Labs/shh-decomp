@@ -167,7 +167,7 @@ void IAudioFermata::UpdateTriggers(float fElapsed) // FUNCTION: SHH 0x104b5eb0 /
 	}
 }
 
-void IAudioFermata::DisplayDebugInfo() // FUNCTION: SHH 0x104b5fb0 // STUB: SHH360 0x824f1ac8
+void IAudioFermata::DisplayDebugInfo() // FUNCTION: SHH 0x104b5fb0 // FUNCTION: SHH360 0x824f1ac8
 {
 	switch (m_triggerType)
 	{

@@ -238,7 +238,7 @@ void IInvestigationPuzzle_WireSwap::GrabSnapshot() // FUNCTION: SHH 0x10e8d550 /
 		m_Snapshot.Add(pWire->m_to);
 	}
 }
-bool IInvestigationPuzzle_WireSwap::Swap(const TXML2DGridLocation& from, const TXML2DGridLocation& to) // FUNCTION: SHH 0x10e8d5d0 // STUB: SHH360 0x82b79580
+bool IInvestigationPuzzle_WireSwap::Swap(const TXML2DGridLocation& from, const TXML2DGridLocation& to) // FUNCTION: SHH 0x10e8d5d0 // FUNCTION: SHH360 0x82b79580
 {
 	TXMLWirePuzzleWireData* pToWire = GetPuzzleControllerData()->GetWireByToLocation(to);
 	TXMLWirePuzzleWireData* pFromWire = GetPuzzleControllerData()->GetWire(from);

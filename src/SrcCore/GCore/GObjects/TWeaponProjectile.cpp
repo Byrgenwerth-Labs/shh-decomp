@@ -2245,7 +2245,7 @@ void TAreaInformation::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 
 	f.XML_Attr("Opacity", m_Opacity);
 }
 
-void TRoundBehaviorLight::BeginUpdate(TWeaponProjectile* proj) // FUNCTION: SHH 0x104c9820 // STUB: SHH360 0x824fab58
+void TRoundBehaviorLight::BeginUpdate(TWeaponProjectile* proj) // FUNCTION: SHH 0x104c9820 // FUNCTION: SHH360 0x824fab58
 {
 	if (!proj->GetLight())
 	{
@@ -2268,7 +2268,7 @@ void TRoundBehaviorLight::BeginUpdate(TWeaponProjectile* proj) // FUNCTION: SHH 
 
 
 
-void TRoundBehaviorLight::UpdateProjectile(TWeaponProjectile* proj, float elapsed) // FUNCTION: SHH 0x104c9aa0 // STUB: SHH360 0x824facc8
+void TRoundBehaviorLight::UpdateProjectile(TWeaponProjectile* proj, float elapsed) // FUNCTION: SHH 0x104c9aa0 // FUNCTION: SHH360 0x824facc8
 {
 	if (proj->GetLightFadeUp())
 	{
@@ -2363,7 +2363,7 @@ TRoundBehaviorExplosive::TRoundBehaviorExplosive() // FUNCTION: SHH 0x104ca030 /
 
 
 
-void TRoundBehaviorExplosive::BeginUpdate(TWeaponProjectile* proj) // FUNCTION: SHH 0x104ca090 // STUB: SHH360 0x824fdfa8
+void TRoundBehaviorExplosive::BeginUpdate(TWeaponProjectile* proj) // FUNCTION: SHH 0x104ca090 // FUNCTION: SHH360 0x824fdfa8
 {
 	if (proj->m_bDeleteMe)
 		return;

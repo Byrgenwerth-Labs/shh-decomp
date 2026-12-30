@@ -265,7 +265,7 @@ void ChunkSystem::TChunk::AssignMesh(int meshHandle) // FUNCTION: SHH 0x10501830
 	}
 }
 
-void ChunkSystem::TChunk::SetupMeshBounds(unsigned short meshIndex, TResource<TRndModel>& meshIF) // FUNCTION: SHH 0x10501b80 // STUB: SHH360 0x82523798
+void ChunkSystem::TChunk::SetupMeshBounds(unsigned short meshIndex, TResource<TRndModel>& meshIF) // FUNCTION: SHH 0x10501b80 // FUNCTION: SHH360 0x82523798
 {
 	meshIF->GetLocalBoundBox(meshIndex, m_localBound);
 

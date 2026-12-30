@@ -119,7 +119,7 @@ bool IBreakable::SerializePersistentData(TArchive& aArchive) // FUNCTION: SHH 0x
 
 
 
-bool IBreakable::Init() // FUNCTION: SHH 0x103533e0 // STUB: SHH360 0x82412320
+bool IBreakable::Init() // FUNCTION: SHH 0x103533e0 // FUNCTION: SHH360 0x82412320
 {
 	Mem_PushCategory("Breakable", MEMORYGROUP_LEVEL_DESIGN);
 	if (!IDynamicMesh::Init())

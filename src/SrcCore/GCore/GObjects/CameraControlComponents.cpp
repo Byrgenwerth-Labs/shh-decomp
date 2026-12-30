@@ -598,7 +598,7 @@ void TCamComConstrainPosition::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTIO
 
 
 void TCamComConstrainPosition::XML_Serialize(TXMLPropertyFormatter& formatter) {} // FUNCTION: SHH 0x10473ea0 // FUNCTION: SHH360 0x824c4bc0
-void TCamComConstrainPosition::ModifyCameraData(TCamData& modified, TControlInput& input, bool bFirstTime) // FUNCTION: SHH 0x10473eb0 // STUB: SHH360 0x824c96b8
+void TCamComConstrainPosition::ModifyCameraData(TCamData& modified, TControlInput& input, bool bFirstTime) // FUNCTION: SHH 0x10473eb0 // FUNCTION: SHH360 0x824c96b8
 {
 	GCORE_PUSH_TIMER("CAMCOM_CONSTRAINPOSITION_MODIFYCAMERADATA");
 
@@ -1743,7 +1743,7 @@ void TObjectPoint::XML_Serialize(TXMLPropertyFormatter& formatter) // FUNCTION: 
 
 
 
-bool TObjectPoint::Init() // FUNCTION: SHH 0x10479060 // STUB: SHH360 0x824ca1d8
+bool TObjectPoint::Init() // FUNCTION: SHH 0x10479060 // FUNCTION: SHH360 0x824ca1d8
 {
 	if (m_bUsePlayer)
 		m_pObject = TGO::GetPlayer();

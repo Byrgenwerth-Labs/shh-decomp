@@ -390,7 +390,7 @@ void ILightFlickerController::TFlickeringLight::Tick(float fElapsed) // FUNCTION
 }
 
 
-void ILightFlickerController::TFlickeringLight::SetLightIntensity(float fZeroToOne) // FUNCTION: SHH 0x10e2a5a0 // STUB: SHH360 0x82b28460
+void ILightFlickerController::TFlickeringLight::SetLightIntensity(float fZeroToOne) // FUNCTION: SHH 0x10e2a5a0 // FUNCTION: SHH360 0x82b28460
 {
 	TRndLight* pRndLight = 0;
 	if (m_light.m_LightInstance)

@@ -75,11 +75,11 @@ template void TScriptState_navigation<char_script_Human>::Enter();
 template void TScriptState_navigation<char_script_Human>::Exit();
 // FUNCTION: SHH 0x10afbd20 ?ExecuteMoves@?$TScriptState_navigation@Uchar_script_Human@@@@UAEXM@Z // FUNCTION: SHH360 0x82de4518
 template void TScriptState_navigation<char_script_Human>::ExecuteMoves(float);
-// FUNCTION: SHH 0x10afbd40 ?DuringCommitted@?$TScriptState_navigation@Uchar_script_Human@@@@UAEXM@Z // STUB: SHH360 0x82de6c78
+// FUNCTION: SHH 0x10afbd40 ?DuringCommitted@?$TScriptState_navigation@Uchar_script_Human@@@@UAEXM@Z // FUNCTION: SHH360 0x82de6c78
 template void TScriptState_navigation<char_script_Human>::DuringCommitted(float);
-// FUNCTION: SHH 0x10afb0c0 ?ScoreControl@?$TScriptState_navigation@Uchar_script_Human@@@@UAE_NXZ // STUB: SHH360 0x82de6670
+// FUNCTION: SHH 0x10afb0c0 ?ScoreControl@?$TScriptState_navigation@Uchar_script_Human@@@@UAE_NXZ // FUNCTION: SHH360 0x82de6670
 template bool TScriptState_navigation<char_script_Human>::ScoreControl();
-// FUNCTION: SHH 0x10afacf0 ?SetAnim@?$TScriptState_navigation@Uchar_script_Human@@@@UAEXXZ // STUB: SHH360 0x82de6480
+// FUNCTION: SHH 0x10afacf0 ?SetAnim@?$TScriptState_navigation@Uchar_script_Human@@@@UAEXXZ // FUNCTION: SHH360 0x82de6480
 template void TScriptState_navigation<char_script_Human>::SetAnim();
 // FUNCTION: SHH 0x10afd040 ??_G?$TScriptState_navigation@Uchar_script_Human@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82de48b8
 template TScriptState_navigation<char_script_Human>::TScriptState_navigation(char_script_Human*);
@@ -93,7 +93,7 @@ template void TScriptState_hurt_nav<char_script_Human>::Exit();
 template bool TScriptState_hurt_nav<char_script_Human>::ScoreControl();
 // FUNCTION: SHH 0x10afcd80 ?ExecuteMoves@?$TScriptState_hurt_nav@Uchar_script_Human@@@@UAEXM@Z // FUNCTION: SHH360 0x82de4748
 template void TScriptState_hurt_nav<char_script_Human>::ExecuteMoves(float);
-// FUNCTION: SHH 0x10afcda0 ?DuringCommitted@?$TScriptState_hurt_nav@Uchar_script_Human@@@@UAEXM@Z // STUB: SHH360 0x82de71e0
+// FUNCTION: SHH 0x10afcda0 ?DuringCommitted@?$TScriptState_hurt_nav@Uchar_script_Human@@@@UAEXM@Z // FUNCTION: SHH360 0x82de71e0
 template void TScriptState_hurt_nav<char_script_Human>::DuringCommitted(float);
 // FUNCTION: SHH 0x10afbf00 ?SetAnim@?$TScriptState_hurt_nav@Uchar_script_Human@@@@UAEXXZ // FUNCTION: SHH360 0x82de45f0
 template void TScriptState_hurt_nav<char_script_Human>::SetAnim();
@@ -452,13 +452,13 @@ void char_script_Human::Interact_DetectActionDoubleTap() // FUNCTION: SHH 0x10ae
 	}
 }
 
-bool char_script_Human::Nav_DefenseValid() // FUNCTION: SHH 0x10ae6460 // STUB: SHH360 0x82de7358
+bool char_script_Human::Nav_DefenseValid() // FUNCTION: SHH 0x10ae6460 // FUNCTION: SHH360 0x82de7358
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Human);
 	return !c.IV.IsBusy() && c.tCoughTimer.time == 0.0f && !c.IsSqCat(TBitField<96>(_sqcat_attack, _sqcat_reaction, _sqcat_grab, _sqcat_grabreact, _sqcat_block, _sqcat_counter), 0) && c.tDefenseDelayTimer <= 0;
 }
 
-bool char_script_Human::Nav_HurtStateNeeded() // FUNCTION: SHH 0x10ae6390 // STUB: SHH360 0x82de7270
+bool char_script_Human::Nav_HurtStateNeeded() // FUNCTION: SHH 0x10ae6390 // FUNCTION: SHH360 0x82de7270
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Human);
 	if (c.Dialogue_IsActive())
@@ -466,7 +466,7 @@ bool char_script_Human::Nav_HurtStateNeeded() // FUNCTION: SHH 0x10ae6390 // STU
 	return (c.Health_GetPercentage() < 25.0 || c.IsInInfoBound(3, 0, 0, 0)) && !c.IsSqCat(TBitField<96>(_sqcat_attack, _sqcat_reaction, _sqcat_grab, _sqcat_grabreact, _sqcat_block, _sqcat_counter), 0);
 }
 
-void char_script_Human::Item_UpdateEquipmentStatus() // FUNCTION: SHH 0x10af11b0 // STUB: SHH360 0x82de86e0
+void char_script_Human::Item_UpdateEquipmentStatus() // FUNCTION: SHH 0x10af11b0 // FUNCTION: SHH360 0x82de86e0
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Human);
 	c.IV.InMeleeSqCat = c.IsSqCat(TBitField<96>(_sqcat_attack, _sqcat_reaction, _sqcat_grab, _sqcat_grabreact, _sqcat_block, _sqcat_counter), 0);
@@ -1582,7 +1582,7 @@ bool char_script_Human::Melee_DefenseValid() // FUNCTION: SHH 0x10ae7d80 // FUNC
 	return true;
 }
 
-bool char_script_Human::Interact_ValidateStatusAndInput() // FUNCTION: SHH 0x10aefd90 // STUB: SHH360 0x82de8350
+bool char_script_Human::Interact_ValidateStatusAndInput() // FUNCTION: SHH 0x10aefd90 // FUNCTION: SHH360 0x82de8350
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Human);
 	if (c.IV.IsBusy())
@@ -5424,7 +5424,7 @@ bool char_script_Human::Script_ExecuteScript(const TIDString& ScriptName, void* 
 
 
 
-void char_script_Human::Interact_ProcessAction() // FUNCTION: SHH 0x10af0130 // STUB: SHH360 0x82dee380
+void char_script_Human::Interact_ProcessAction() // FUNCTION: SHH 0x10af0130 // FUNCTION: SHH360 0x82dee380
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Human);
 	const bool bIsPlayerAlex = c.Player_Controlled() && c.GetID() == c.GetPlayerID() && c.AI_GetCharClass() == 1;

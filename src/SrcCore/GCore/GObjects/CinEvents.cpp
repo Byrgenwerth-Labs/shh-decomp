@@ -907,7 +907,7 @@ void TCinEvent_ShowSubMesh::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION:
 
 
 
-void TCinEvent_ShowSubMesh::Event_Trigger(IStreamedCinematicManager* pCine) // FUNCTION: SHH 0x1074d110 // STUB: SHH360 0x826bc458
+void TCinEvent_ShowSubMesh::Event_Trigger(IStreamedCinematicManager* pCine) // FUNCTION: SHH 0x1074d110 // FUNCTION: SHH360 0x826bc458
 {
 	IObject* pObject = TGO::GetObjectByName(m_ObjectName);
 	if (!pObject)

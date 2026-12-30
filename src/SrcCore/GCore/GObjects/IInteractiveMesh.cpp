@@ -84,7 +84,7 @@ void GetCharacterClasses(TArray<EAICharClass>& dCharacterClass, TArray<TString>&
 		}
 	}
 }
-void ModfiyMeshParts(IInteractiveMesh* pIMesh, TArray<TInteractiveMeshModify>& dMeshModify, float LowFrame, float HighFrame) // FUNCTION: SHH 0x10383c70 // STUB: SHH360 0x8242e240
+void ModfiyMeshParts(IInteractiveMesh* pIMesh, TArray<TInteractiveMeshModify>& dMeshModify, float LowFrame, float HighFrame) // FUNCTION: SHH 0x10383c70 // FUNCTION: SHH360 0x8242e240
 {
 	for (unsigned int i = 0, numi = dMeshModify.Length(); i < numi; ++i)
 	{
@@ -5343,7 +5343,7 @@ TMeshAttachmentInfo::TAttachment* GetAtt(TMeshAttachmentInfo* info, TIDString& n
 	return 0;
 }
 
-bool IInteractiveMesh::OffsetMatrixFromMount(TInteractiveMeshMount* pMeshMount, TMatrix4& mountTM) // FUNCTION: SHH 0x103a1dd0 // STUB: SHH360 0x82427378
+bool IInteractiveMesh::OffsetMatrixFromMount(TInteractiveMeshMount* pMeshMount, TMatrix4& mountTM) // FUNCTION: SHH 0x103a1dd0 // FUNCTION: SHH360 0x82427378
 {
 	TMatrix4 matRes;
 	if (pMeshMount->m_offset != TMatrix4::IDENTITY)

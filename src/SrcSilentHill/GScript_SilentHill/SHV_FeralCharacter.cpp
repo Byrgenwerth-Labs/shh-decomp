@@ -148,7 +148,7 @@ bool char_script_Feral::IsMoveConditionMet(unsigned int moveCondition, float dam
 
 }
 
-void char_script_Feral::ExecuteCommonMoves(float elapsed) // FUNCTION: SHH 0x10960550 // STUB: SHH360 0x82cd9d08
+void char_script_Feral::ExecuteCommonMoves(float elapsed) // FUNCTION: SHH 0x10960550 // FUNCTION: SHH360 0x82cd9d08
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Feral); parent::ExecuteCommonMoves(elapsed);
 	if (!c.AI_FriendlyInWayOfTarget(c.stalkTarget, 30.0f))
@@ -220,7 +220,7 @@ void char_script_Feral::HandleWoundDamageType(bool& bHandled, EAICharClass& atta
 // FUNCTION: SHH 0x10961150 ?Exit@?$TScriptState_feral_idle@Uchar_script_Feral@@@@UAEXXZ // FUNCTION: SHH360 0x82cd8ac0
 // FUNCTION: SHH 0x10961170 ?SetAnim@?$TScriptState_feral_idle@Uchar_script_Feral@@@@UAEXXZ // FUNCTION: SHH360 0x82cd8ac8
 // FUNCTION: SHH 0x109611b0 ?ScoreControl@?$TScriptState_feral_idle@Uchar_script_Feral@@@@UAE_NXZ // FUNCTION: SHH360 0x82cd8ae8
-// FUNCTION: SHH 0x109611d0 ?ExecuteNavigation@?$TScriptState_feral_idle@Uchar_script_Feral@@@@UAEXM@Z // STUB: SHH360 0x82cd9320
+// FUNCTION: SHH 0x109611d0 ?ExecuteNavigation@?$TScriptState_feral_idle@Uchar_script_Feral@@@@UAEXM@Z // FUNCTION: SHH360 0x82cd9320
 // FUNCTION: SHH 0x10961e20 ?ExecuteMoves@?$TScriptState_feral_idle@Uchar_script_Feral@@@@UAEXM@Z // FUNCTION: SHH360 0x82cd8af0
 // FUNCTION: SHH 0x10961e40 ?DuringCommitted@?$TScriptState_feral_idle@Uchar_script_Feral@@@@UAEXM@Z // FUNCTION: SHH360 0x82cd8af8
 // FUNCTION: SHH 0x10961e60 ?Init@?$TScriptState_feral_navigation@Uchar_script_Feral@@@@UAEXXZ // FUNCTION: SHH360 0x82cd8b40

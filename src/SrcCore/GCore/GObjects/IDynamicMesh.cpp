@@ -110,7 +110,7 @@ void IDynamicMesh::Event_Bump(const TEventParams_Bump& bump, TEventOutput_Bump& 
 		}
 	}
 }
-void IDynamicMesh::Ghost() // FUNCTION: SHH 0x102990d0 // STUB: SHH360 0x8237eec0
+void IDynamicMesh::Ghost() // FUNCTION: SHH 0x102990d0 // FUNCTION: SHH360 0x8237eec0
 {
 	IMesh::Ghost();
 
@@ -122,7 +122,7 @@ void IDynamicMesh::Ghost() // FUNCTION: SHH 0x102990d0 // STUB: SHH360 0x8237eec
 		m_pMesh->m_pModel->SetVisible(false);
 	}
 }
-void IDynamicMesh::UnGhost() // FUNCTION: SHH 0x102991b0 // STUB: SHH360 0x8237efa0
+void IDynamicMesh::UnGhost() // FUNCTION: SHH 0x102991b0 // FUNCTION: SHH360 0x8237efa0
 {
 	IMesh::UnGhost();
 

@@ -117,7 +117,7 @@ void IMorphObject::UnTrigger() // FUNCTION: SHH 0x102b05e0 // FUNCTION: SHH360 0
 
 
 
-void IMorphObject::Event_OnEnd() // FUNCTION: SHH 0x102b0650 // STUB: SHH360 0x82390040
+void IMorphObject::Event_OnEnd() // FUNCTION: SHH 0x102b0650 // FUNCTION: SHH360 0x82390040
 {
 	if (!m_pMorphedMesh)
 		return;

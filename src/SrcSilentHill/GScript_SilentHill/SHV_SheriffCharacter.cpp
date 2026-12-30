@@ -424,7 +424,7 @@ template bool TScriptState_precision<char_script_Sheriff>::ScoreControl();
 template void TScriptState_precision<char_script_Sheriff>::ExecuteNavigation(float);
 // FUNCTION: SHH 0x10916220 ?ExecuteMoves@?$TScriptState_precision@Uchar_script_Sheriff@@@@UAEXM@Z // FUNCTION: SHH360 0x82ca0820
 template void TScriptState_precision<char_script_Sheriff>::ExecuteMoves(float);
-// FUNCTION: SHH 0x10916240 ?DuringCommitted@?$TScriptState_precision@Uchar_script_Sheriff@@@@UAEXM@Z // STUB: SHH360 0x82ca1380
+// FUNCTION: SHH 0x10916240 ?DuringCommitted@?$TScriptState_precision@Uchar_script_Sheriff@@@@UAEXM@Z // FUNCTION: SHH360 0x82ca1380
 template void TScriptState_precision<char_script_Sheriff>::DuringCommitted(float);
 // FUNCTION: SHH 0x10916330 ??_G?$TScriptState_precision@Uchar_script_Sheriff@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82ca0880
 template TScriptState_precision<char_script_Sheriff>::TScriptState_precision(char_script_Sheriff*);

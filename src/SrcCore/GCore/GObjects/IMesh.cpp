@@ -665,7 +665,7 @@ void IMesh::PreCache() // FUNCTION: SHH 0x1041ac90 // FUNCTION: SHH360 0x82488ae
 	m_breakController.PreCache();
 }
 
-void IMesh::SetVisible(bool Enable) // FUNCTION: SHH 0x1041b7c0 // STUB: SHH360 0x8248ca78
+void IMesh::SetVisible(bool Enable) // FUNCTION: SHH 0x1041b7c0 // FUNCTION: SHH360 0x8248ca78
 {
 	if (!m_meshLinks.Length())
 	{

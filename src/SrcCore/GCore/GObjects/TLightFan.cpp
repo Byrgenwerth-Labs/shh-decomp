@@ -22,7 +22,7 @@ TLightFanProjector::~TLightFanProjector() // FUNCTION: SHH 0x107c9c30 // FUNCTIO
 	Clear();
 }
 
-void TLightFanProjector::Init() // FUNCTION: SHH 0x107c9c80 // STUB: SHH360 0x827058e0
+void TLightFanProjector::Init() // FUNCTION: SHH 0x107c9c80 // FUNCTION: SHH360 0x827058e0
 {
 	if (!m_strSpotLightTexture.IsEmpty() && TGO::RunningEngine())
 	{

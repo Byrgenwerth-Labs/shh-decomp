@@ -698,7 +698,7 @@ TSpawnLocation::~TSpawnLocation() // FUNCTION: SHH 0x10263a90 // FUNCTION: SHH36
 
 
 
-void TSpawnLocation::Init(ICharacterManager* pManager, int index) // FUNCTION: SHH 0x10263b30 // STUB: SHH360 0x82361748
+void TSpawnLocation::Init(ICharacterManager* pManager, int index) // FUNCTION: SHH 0x10263b30 // FUNCTION: SHH360 0x82361748
 {
 	m_manager = pManager;
 	m_errors.SetName(TString("Location %d", index));

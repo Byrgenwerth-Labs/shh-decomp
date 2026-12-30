@@ -476,7 +476,7 @@ template IInstance* TScriptDefTemplate<IMovingProp>::CreateInstance();
 template TTypeInfoPrim TScriptDefTemplate<IMovingProp>::GetTypeInfo();
 // FUNCTION: SHH 0x1042bcd0 ?CreateDefaultInstance@?$TScriptDefTemplate@UIMovingProp@@@@MAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82495408
 template IInstance* TScriptDefTemplate<IMovingProp>::CreateDefaultInstance();
-// FUNCTION: SHH 0x1042b9a0 ?SlayEd_CanBeStreamed@IMovingProp@@UAE_NXZ // STUB: SHH360 0x824958d0
+// FUNCTION: SHH 0x1042b9a0 ?SlayEd_CanBeStreamed@IMovingProp@@UAE_NXZ // FUNCTION: SHH360 0x824958d0
 // FUNCTION: SHH 0x1042ba60 ??$Prop_AddInstPtr@UISectorInfo@@@TScriptDef@@QAEPAUTProperty@@PBDAAU?$IInstancePtr@UISectorInfo@@@@G@Z // FUNCTION: SHH360 0x824962b0
 
 // FUNCTION: SHH360 0x82494da8 powf

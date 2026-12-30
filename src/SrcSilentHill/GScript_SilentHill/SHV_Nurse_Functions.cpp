@@ -432,7 +432,7 @@ bool char_script_Nurse::Idle_SelectAlert() // FUNCTION: SHH 0x10a1be50 // FUNCTI
 
 
 
-void char_script_Nurse::Stalk_UpdateState() // FUNCTION: SHH 0x10a1bf30 // STUB: SHH360 0x82d60e88
+void char_script_Nurse::Stalk_UpdateState() // FUNCTION: SHH 0x10a1bf30 // FUNCTION: SHH360 0x82d60e88
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Nurse);
 	int iStartFrame = 0;

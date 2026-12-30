@@ -59,7 +59,7 @@ void ITriggerForceTarget::UnTriggerCharacter(ICharacter* pCharacter) // FUNCTION
 	}
 }
 
-void ITriggerForceTarget::Trigger() // FUNCTION: SHH 0x106d3c80 // STUB: SHH360 0x82664960
+void ITriggerForceTarget::Trigger() // FUNCTION: SHH 0x106d3c80 // FUNCTION: SHH360 0x82664960
 {
 
 

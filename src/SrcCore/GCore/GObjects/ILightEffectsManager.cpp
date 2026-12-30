@@ -180,7 +180,7 @@ bool TLightEffectInstance::ChangeTemplate(const TLightEffectInstance& inst) // F
 	return ChangeTemplate(inst.m_templateName);
 }
 
-bool TLightEffectInstance::ChangeTemplate(const TString& TemplateName) // FUNCTION: SHH 0x107bb040 // STUB: SHH360 0x826fd220
+bool TLightEffectInstance::ChangeTemplate(const TString& TemplateName) // FUNCTION: SHH 0x107bb040 // FUNCTION: SHH360 0x826fd220
 {
 	if (!m_pLightManager)
 		return false;
@@ -423,7 +423,7 @@ void TLightEffectInfo::UnGhost() // FUNCTION: SHH 0x107bbf40 // FUNCTION: SHH360
 	pInstance->UnGhost();
 }
 
-bool TLightEffectInfo::Init() // FUNCTION: SHH 0x107bbfc0 // STUB: SHH360 0x826ff8f0
+bool TLightEffectInfo::Init() // FUNCTION: SHH 0x107bbfc0 // FUNCTION: SHH360 0x826ff8f0
 {
 	if (m_templateName.IsEmpty())
 		return false;

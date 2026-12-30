@@ -339,7 +339,7 @@ bool _UI::TUICombatWheelScript::ShouldWheelTick() const // FUNCTION: SHH 0x10d86
 	return true;
 }
 
-void _UI::TUICombatWheelScript::Tick(float elapsed) // FUNCTION: SHH 0x10d86740 // STUB: SHH360 0x82ac2840 // Both inlined IsAvailable checks use cmplwi where Xbox uses cmpwi.
+void _UI::TUICombatWheelScript::Tick(float elapsed) // FUNCTION: SHH 0x10d86740 // FUNCTION: SHH360 0x82ac2840
 {
 	if (elapsed == 0.0f)
 		return;
@@ -855,7 +855,7 @@ void _UI::TUICombatWheelScript::ClearInspectionMode() // FUNCTION: SHH 0x10d876e
 		pController->Trigger(0);
 }
 
-void _UI::TUICombatWheelScript::UpdateCurrentItemTitle() // FUNCTION: SHH 0x10d87840 // STUB: SHH360 0x82ac16d0
+void _UI::TUICombatWheelScript::UpdateCurrentItemTitle() // FUNCTION: SHH 0x10d87840 // FUNCTION: SHH360 0x82ac16d0
 {
 	TUITextScreenItem* pTitleScreenItem = rtti_cast<TUITextScreenItem>(GetScriptInterface()->GetManager()->GetScreenList()->GetScreen(TIDStringLiteral("HUD"))->GetScreenItem("CombatWheel_CurrentItem_Title"));
 
@@ -992,7 +992,7 @@ bool _UI::TUICombatWheelScript::IsRadioAvailable() // FUNCTION: SHH 0x10d87fd0 /
 	return variableDef.m_bValue;
 }
 
-int _UI::TUICombatWheelScript::GetClosestSelectedIndex(int index) const // FUNCTION: SHH 0x10d88190 // STUB: SHH360 0x82abfb88
+int _UI::TUICombatWheelScript::GetClosestSelectedIndex(int index) const // FUNCTION: SHH 0x10d88190 // FUNCTION: SHH360 0x82abfb88
 {
 	if (m_dNodeList[index].IsAvailable())
 		return index;
@@ -1105,7 +1105,7 @@ int _UI::TUICombatWheelScript::GetIndexOfWeapon(IInstancePtr<IWeapon> pWeapon) c
 	return -1;
 }
 
-int _UI::TUICombatWheelScript::GetNumberOfActiveNodes() const // FUNCTION: SHH 0x10d88a30 // STUB: SHH360 0x82abfcd0
+int _UI::TUICombatWheelScript::GetNumberOfActiveNodes() const // FUNCTION: SHH 0x10d88a30 // FUNCTION: SHH360 0x82abfcd0
 {
 	int count = 0;
 
@@ -1150,7 +1150,7 @@ void _UI::TUICombatWheelScript::TurnOnWheel(bool bLockOn) // FUNCTION: SHH 0x10d
 		pTurnOnController->Trigger(0);
 }
 
-void _UI::TUICombatWheelScript::TurnOffWheel(bool bEquipSelectedItem) // FUNCTION: SHH 0x10d88b80 // STUB: SHH360 0x82ac2618
+void _UI::TUICombatWheelScript::TurnOffWheel(bool bEquipSelectedItem) // FUNCTION: SHH 0x10d88b80 // FUNCTION: SHH360 0x82ac2618
 {
 	ClearInspectionMode();
 
@@ -1184,7 +1184,7 @@ void _UI::TUICombatWheelScript::TurnOffWheel(bool bEquipSelectedItem) // FUNCTIO
 	}
 }
 
-void _UI::TUICombatWheelScript::TurnOnController(int nodeIndex) // FUNCTION: SHH 0x10d88c80 // STUB: SHH360 0x82ac1a40
+void _UI::TUICombatWheelScript::TurnOnController(int nodeIndex) // FUNCTION: SHH 0x10d88c80 // FUNCTION: SHH360 0x82ac1a40
 {
 	if (nodeIndex < 0 || !m_dNodeList[nodeIndex].IsAvailable())
 		return;
@@ -1192,7 +1192,7 @@ void _UI::TUICombatWheelScript::TurnOnController(int nodeIndex) // FUNCTION: SHH
 	m_dNodeList[nodeIndex].TurnOn();
 }
 
-void _UI::TUICombatWheelScript::TurnOffController(int nodeIndex) // FUNCTION: SHH 0x10d88cd0 // STUB: SHH360 0x82ac1a90
+void _UI::TUICombatWheelScript::TurnOffController(int nodeIndex) // FUNCTION: SHH 0x10d88cd0 // FUNCTION: SHH360 0x82ac1a90
 {
 	if (nodeIndex < 0 || !m_dNodeList[nodeIndex].IsAvailable())
 		return;
@@ -1200,7 +1200,7 @@ void _UI::TUICombatWheelScript::TurnOffController(int nodeIndex) // FUNCTION: SH
 	m_dNodeList[nodeIndex].TurnOff();
 }
 
-void _UI::TUICombatWheelScript::AnimateSelectedWeapon(int nodeIndex) // FUNCTION: SHH 0x10d88d20 // STUB: SHH360 0x82ac1ae0
+void _UI::TUICombatWheelScript::AnimateSelectedWeapon(int nodeIndex) // FUNCTION: SHH 0x10d88d20 // FUNCTION: SHH360 0x82ac1ae0
 {
 	if (nodeIndex < 0 || !m_dNodeList[nodeIndex].IsAvailable())
 		return;
@@ -1214,7 +1214,7 @@ void _UI::TUICombatWheelScript::AnimateSelectedWeapon(int nodeIndex) // FUNCTION
 
 
 
-void _UI::TUICombatWheelScript::SendEquipMessageToScript(int nodeIndex, bool& bAlreadyEquipped) // FUNCTION: SHH 0x10d88d70 // STUB: SHH360 0x82ac0940
+void _UI::TUICombatWheelScript::SendEquipMessageToScript(int nodeIndex, bool& bAlreadyEquipped) // FUNCTION: SHH 0x10d88d70 // FUNCTION: SHH360 0x82ac0940
 {
 	if (nodeIndex < 0 || !m_dNodeList[nodeIndex].IsAvailable())
 		return;

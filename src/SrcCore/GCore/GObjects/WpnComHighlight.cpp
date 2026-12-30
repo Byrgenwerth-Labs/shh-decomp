@@ -232,7 +232,7 @@ bool TWeaponComponentHighlight::Question(eWeaponQuestions questionAsked, void* q
 	return false;
 }
 
-void TWeaponComponentHighlight::DisplayHighlight(bool bOneTick) // FUNCTION: SHH 0x1045f5b0 // STUB: SHH360 0x824b8e58
+void TWeaponComponentHighlight::DisplayHighlight(bool bOneTick) // FUNCTION: SHH 0x1045f5b0 // FUNCTION: SHH360 0x824b8e58
 {
 	if (m_meshIDX != 0xffff)
 	{
@@ -259,7 +259,7 @@ void TWeaponComponentHighlight::DisplayHighlight(bool bOneTick) // FUNCTION: SHH
 }
 
 
-void TWeaponComponentHighlight::RemoveHighlight() // FUNCTION: SHH 0x1045f730 // STUB: SHH360 0x824b9078
+void TWeaponComponentHighlight::RemoveHighlight() // FUNCTION: SHH 0x1045f730 // FUNCTION: SHH360 0x824b9078
 {
 	if (m_meshIDX != 0xffff)
 	{

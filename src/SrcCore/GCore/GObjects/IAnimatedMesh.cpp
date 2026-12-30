@@ -457,7 +457,7 @@ void IAnimatedMesh::Event_CineEnd() // FUNCTION: SHH 0x1034c8d0 // FUNCTION: SHH
 
 
 
-void IAnimatedMesh::RemoveHighlight() // FUNCTION: SHH 0x1034c8f0 // STUB: SHH360 0x8240d018
+void IAnimatedMesh::RemoveHighlight() // FUNCTION: SHH 0x1034c8f0 // FUNCTION: SHH360 0x8240d018
 {
 	unsigned short meshIDX = 0xFFFF;
 

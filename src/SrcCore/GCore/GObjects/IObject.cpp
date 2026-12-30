@@ -502,7 +502,7 @@ bool IObject::Init() // FUNCTION: SHH 0x1033adc0 // STUB: SHH360 0x82404610
 
 	return true;
 }
-void IObject::SetRenderEnabled(bool value) // FUNCTION: SHH 0x1033b040 // STUB: SHH360 0x824022a0
+void IObject::SetRenderEnabled(bool value) // FUNCTION: SHH 0x1033b040 // FUNCTION: SHH360 0x824022a0
 {
 	TGMMesh* pMesh = Mesh();
 	if (pMesh && pMesh->m_pModel.IsPtrValid())
@@ -2990,7 +2990,7 @@ bool IObject::Phys_GetAABB(TBoundBox& bound) // FUNCTION: SHH 0x10342bb0 // STUB
 	return false;
 }
 // The second product goes through an explicit TVector temporary (X360 _d line 3000 is 4 instructions longer than 2999).
-bool IObject::Phys_GetOBB(TBoundBox& bound) // FUNCTION: SHH 0x10342db0 // STUB: SHH360 0x82401288
+bool IObject::Phys_GetOBB(TBoundBox& bound) // FUNCTION: SHH 0x10342db0 // FUNCTION: SHH360 0x82401288
 {
 	TGMMesh* pMesh = Mesh();
 	if (pMesh && pMesh->m_pModel != NULL)
@@ -3088,7 +3088,7 @@ bool IObject::IsLightExcluded(TRndLight* pLight) // FUNCTION: SHH 0x10343380 // 
 	return false;
 }
 
-int IObject::GetStreamGroupIndexForObject(IObject* pObject) // FUNCTION: SHH 0x10343440 // STUB: SHH360 0x82403b70
+int IObject::GetStreamGroupIndexForObject(IObject* pObject) // FUNCTION: SHH 0x10343440 // FUNCTION: SHH360 0x82403b70
 {
 	int nIndex = -1;
 

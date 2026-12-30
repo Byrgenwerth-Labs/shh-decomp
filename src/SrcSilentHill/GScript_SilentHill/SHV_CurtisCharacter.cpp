@@ -30,7 +30,7 @@ template void TScriptState_stalk<char_script_Curtis>::Enter();
 template void TScriptState_stalk<char_script_Curtis>::Exit();
 // FUNCTION: SHH 0x108fdc30 ?SetAnim@?$TScriptState_stalk@Uchar_script_Curtis@@@@UAEXXZ // FUNCTION: SHH360 0x82c8ec40
 template void TScriptState_stalk<char_script_Curtis>::SetAnim();
-// FUNCTION: SHH 0x108fe190 ?ExecuteNavigation@?$TScriptState_stalk@Uchar_script_Curtis@@@@UAEXM@Z // STUB: SHH360 0x82c8f400
+// FUNCTION: SHH 0x108fe190 ?ExecuteNavigation@?$TScriptState_stalk@Uchar_script_Curtis@@@@UAEXM@Z // FUNCTION: SHH360 0x82c8f400
 template void TScriptState_stalk<char_script_Curtis>::ExecuteNavigation(float);
 
 static scripting::TScriptCharacterDefImpl<char_script_Curtis> tmp_cs_Curtis_("Curtis"); // FUNCTION: SHH360 0x82c8e620

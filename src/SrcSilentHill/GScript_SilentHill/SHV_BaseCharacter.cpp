@@ -2065,7 +2065,7 @@ void char_script_BaseCharacter::ExecuteFirstScriptTick(float elapsed) // FUNCTIO
 
 
 
-void char_script_BaseCharacter::ExecuteConditionalScripts(float elapsed) // FUNCTION: SHH 0x10aca900 // STUB: SHH360 0x82ddaae8
+void char_script_BaseCharacter::ExecuteConditionalScripts(float elapsed) // FUNCTION: SHH 0x10aca900 // FUNCTION: SHH360 0x82ddaae8
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_BaseCharacter);
 	if (c.Health_GetPoints() > 0.0f)
@@ -3679,7 +3679,7 @@ void char_script_BaseCharacter::Idle_UpdateAIInput(TAIBrain& Brain, float rClose
 
 
 
-void char_script_BaseCharacter::Stalk_UpdateState() // FUNCTION: SHH 0x10ad2880 // STUB: SHH360 0x82ddb3e8
+void char_script_BaseCharacter::Stalk_UpdateState() // FUNCTION: SHH 0x10ad2880 // FUNCTION: SHH360 0x82ddb3e8
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_BaseCharacter);
 	if ((c.IsSqCat(TBitField<96>(_sqcat_grab, _sqcat_grabreact), 0) || c.IsSqCat(_sqcat_groundAttack, -1))
@@ -3727,7 +3727,7 @@ void char_script_BaseCharacter::Stalk_UpdateState() // FUNCTION: SHH 0x10ad2880 
 
 
 
-bool char_script_BaseCharacter::Stalk_UpdateAndValidateTarget() // FUNCTION: SHH 0x10ad2bb0 // STUB: SHH360 0x82dd9280
+bool char_script_BaseCharacter::Stalk_UpdateAndValidateTarget() // FUNCTION: SHH 0x10ad2bb0 // FUNCTION: SHH360 0x82dd9280
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_BaseCharacter);
 	const bool bIsPlayer = c.bCharacterIsAlex && c.Player_Controlled() && c.GetID() == c.GetPlayerID();

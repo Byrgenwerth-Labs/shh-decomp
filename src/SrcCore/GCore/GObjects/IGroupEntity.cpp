@@ -16,7 +16,7 @@ void IGroupEntity::UpdateLastPosition() // FUNCTION: SHH 0x107b9dd0 // FUNCTION:
 	m_bPositionDirty = false;
 }
 
-void IGroupEntity::Tick_PreProcess() // FUNCTION: SHH 0x107b9e10 // STUB: SHH360 0x826fad18
+void IGroupEntity::Tick_PreProcess() // FUNCTION: SHH 0x107b9e10 // FUNCTION: SHH360 0x826fad18
 {
 	if (Mtx_GetWorld() != m_tmLastPosition)
 	{

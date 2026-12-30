@@ -571,7 +571,7 @@ template void TScriptState_stalk<char_script_Order>::Exit();
 template void TScriptState_stalk<char_script_Order>::SetAnim();
 // FUNCTION: SHH 0x108fab30 ?ScoreControl@?$TScriptState_stalk@Uchar_script_Order@@@@UAE_NXZ // FUNCTION: SHH360 0x82c8ccc8
 template bool TScriptState_stalk<char_script_Order>::ScoreControl();
-// FUNCTION: SHH 0x108faf00 ?ExecuteNavigation@?$TScriptState_stalk@Uchar_script_Order@@@@UAEXM@Z // STUB: SHH360 0x82c8d4b8
+// FUNCTION: SHH 0x108faf00 ?ExecuteNavigation@?$TScriptState_stalk@Uchar_script_Order@@@@UAEXM@Z // FUNCTION: SHH360 0x82c8d4b8
 template void TScriptState_stalk<char_script_Order>::ExecuteNavigation(float);
 // FUNCTION: SHH 0x108fb020 ?ExecuteMoves@?$TScriptState_stalk@Uchar_script_Order@@@@UAEXM@Z // FUNCTION: SHH360 0x82c8c340
 template void TScriptState_stalk<char_script_Order>::ExecuteMoves(float);
@@ -593,7 +593,7 @@ template bool TScriptState_precision<char_script_Order>::ScoreControl();
 template void TScriptState_precision<char_script_Order>::ExecuteNavigation(float);
 // FUNCTION: SHH 0x108fbfc0 ?ExecuteMoves@?$TScriptState_precision@Uchar_script_Order@@@@UAEXM@Z // FUNCTION: SHH360 0x82c8c7a0
 template void TScriptState_precision<char_script_Order>::ExecuteMoves(float);
-// FUNCTION: SHH 0x108fbfe0 ?DuringCommitted@?$TScriptState_precision@Uchar_script_Order@@@@UAEXM@Z // STUB: SHH360 0x82c8d928
+// FUNCTION: SHH 0x108fbfe0 ?DuringCommitted@?$TScriptState_precision@Uchar_script_Order@@@@UAEXM@Z // FUNCTION: SHH360 0x82c8d928
 template void TScriptState_precision<char_script_Order>::DuringCommitted(float);
 // FUNCTION: SHH 0x108fc110 ??_G?$TScriptState_precision@Uchar_script_Order@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82c8c848
 template TScriptState_precision<char_script_Order>::TScriptState_precision(char_script_Order*);

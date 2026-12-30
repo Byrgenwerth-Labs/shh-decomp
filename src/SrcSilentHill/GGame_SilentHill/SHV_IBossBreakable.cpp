@@ -207,7 +207,7 @@ void IBossBreakable::Prop_Serialize() // FUNCTION: SHH 0x10e24000 // FUNCTION: S
 
 
 
-void IBossBreakable::Trigger() // FUNCTION: SHH 0x10e24170 // STUB: SHH360 0x82b23878
+void IBossBreakable::Trigger() // FUNCTION: SHH 0x10e24170 // FUNCTION: SHH360 0x82b23878
 {
 	TGDamage damage = m_breakController.CreateBreakDamage(this, 0);
 	TEventParams_Die params;

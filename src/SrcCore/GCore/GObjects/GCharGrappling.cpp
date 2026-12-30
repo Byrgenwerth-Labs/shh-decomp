@@ -739,7 +739,7 @@ ICharacter* TCommit_GrappleFollow::GetDriver() const // FUNCTION: SHH 0x106e8740
 }
 
 
-void TCommit_GrappleFollow::Render_Debug(const TDebugDrawOptions& options) // FUNCTION: SHH 0x106e8770 // STUB: SHH360 0x82671598
+void TCommit_GrappleFollow::Render_Debug(const TDebugDrawOptions& options) // FUNCTION: SHH 0x106e8770 // FUNCTION: SHH360 0x82671598
 {
 	ICharacter* pDriver = GetDriver();
 	if (pDriver && pCharacter->pState->IsCurCategory(0x10))

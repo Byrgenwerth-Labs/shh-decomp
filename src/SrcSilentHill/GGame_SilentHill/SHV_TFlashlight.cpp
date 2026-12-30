@@ -85,7 +85,7 @@ void TFlashlightOmniProperties::XML_Serialize(TXMLPropertyFormatter& f) // FUNCT
 	f.XML_Attr("AlwaysOn", m_bAlwaysOn);
 }
 
-void TFlashlightOmniProperties::SynchronizeOmniRenderState(bool bStateOn) // FUNCTION: SHH 0x10e4bd20 // STUB: SHH360 0x82b44008
+void TFlashlightOmniProperties::SynchronizeOmniRenderState(bool bStateOn) // FUNCTION: SHH 0x10e4bd20 // FUNCTION: SHH360 0x82b44008
 {
 	bool bTurnOnExclusive = false;
 	bool bTurnOffExclusive = false;
@@ -762,7 +762,7 @@ void TFlashlight::GetTarget(TVector& vFrom, TVector& vTo) // FUNCTION: SHH 0x10e
 	}
 }
 
-void TFlashlight::UpdateAllLightPositions() // FUNCTION: SHH 0x10e4e720 // STUB: SHH360 0x82b45650
+void TFlashlight::UpdateAllLightPositions() // FUNCTION: SHH 0x10e4e720 // FUNCTION: SHH360 0x82b45650
 {
 	if (TGO::IsGameFrozen() && !TGO::IsFrozenTimeStepped())
 		return;
@@ -912,7 +912,7 @@ void TFlashlight::UpdateLightEffectsStates() // FUNCTION: SHH 0x10e4f2a0 // FUNC
 	}
 }
 
-void TFlashlight::TickOmniFlicker() // FUNCTION: SHH 0x10e4f320 // STUB: SHH360 0x82b41c08
+void TFlashlight::TickOmniFlicker() // FUNCTION: SHH 0x10e4f320 // FUNCTION: SHH360 0x82b41c08
 {
 	TRGB color = m_omniProp.m_color * m_omniProp.m_currentBrightness;
 	if (m_aProjProps.m_bRandomFlicker)
@@ -926,7 +926,7 @@ void TFlashlight::TickOmniFlicker() // FUNCTION: SHH 0x10e4f320 // STUB: SHH360 
 	m_pSpotLight->SetColor(color);
 }
 
-void TFlashlight::SetInterpTargetMode(bool val) // FUNCTION: SHH 0x10e4f4e0 // STUB: SHH360 0x82b41d48
+void TFlashlight::SetInterpTargetMode(bool val) // FUNCTION: SHH 0x10e4f4e0 // FUNCTION: SHH360 0x82b41d48
 {
 	m_bInterpTarget = val;
 	m_IterpMtx.SetInterpTime(m_interpTime);

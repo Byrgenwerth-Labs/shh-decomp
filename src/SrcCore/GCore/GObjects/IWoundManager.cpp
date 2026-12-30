@@ -3264,7 +3264,7 @@ TRndTextureProcedure_TextureHint* CreateTextureHintProcedure(TRndMeshStatic* pRn
 
 
 
-bool IWoundManager::TCharacterDecalInstance::Init(ICharacter* pChar, TIDString idsCharacterDecal, const TMatrix4& matWorldImpact, short boneIndex) // FUNCTION: SHH 0x102d2820 // STUB: SHH360 0x823ce140
+bool IWoundManager::TCharacterDecalInstance::Init(ICharacter* pChar, TIDString idsCharacterDecal, const TMatrix4& matWorldImpact, short boneIndex) // FUNCTION: SHH 0x102d2820 // FUNCTION: SHH360 0x823ce140
 {
 	m_pCharacterDecal = static_cast<IWoundManager*>(IWoundManager::GetSingleton())->FindCharacterDecal(idsCharacterDecal);
 	if (!m_pCharacterDecal)
