@@ -690,7 +690,7 @@ bool IVerminSystem::TVermin::SetState(TIDString stateName) // FUNCTION: SHH 0x10
 	return true;
 }
 
-void IVerminSystem::TVermin::Tick(float elapsed) // FUNCTION: SHH 0x10ec4da0 // STUB: SHH360 0x82b9c680
+void IVerminSystem::TVermin::Tick(float elapsed) // FUNCTION: SHH 0x10ec4da0 // STUB: SHH360 0x82b9c680 // Vector reductions and the options accessor assertion differ.
 {
 	static bool bUpdateBase = true;
 	static bool bUpdateSlotAnimTime = true;
@@ -859,7 +859,7 @@ void IVerminSystem::TVermin::Tick(float elapsed) // FUNCTION: SHH 0x10ec4da0 // 
 			while (m_pathTimer > 1.0)
 			{
 				bEndPath = true;
-				m_pathTimer -= 1.0;
+				m_pathTimer -= GCORE_REAL(1.0);
 			}
 
 			if (bEndPath)

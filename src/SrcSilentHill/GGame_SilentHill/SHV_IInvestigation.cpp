@@ -925,7 +925,7 @@ void IInvestigation::UnGhost() // FUNCTION: SHH 0x10e54920 // FUNCTION: SHH360 0
 inline bool IInvestigation::ActiveFPHasChanged() { return m_pLastFP != m_pActiveFocusPoint; }
 inline void IInvestigation::AcceptNewFP() { m_pLastFP = m_pActiveFocusPoint; m_lastHighlightedAction = m_pActiveFocusPoint->GetAction(); }
 
-void IInvestigation::ProcessState(float elapsed) // FUNCTION: SHH 0x10e54a20 // STUB: SHH360 0x82b4e3f8
+void IInvestigation::ProcessState(float elapsed) // FUNCTION: SHH 0x10e54a20 // FUNCTION: SHH360 0x82b4e3f8
 {
 	bool bDone = false;
 	if (CheckForExternalActions())
@@ -1038,7 +1038,9 @@ void IInvestigation::ProcessState(float elapsed) // FUNCTION: SHH 0x10e54a20 // 
 		case INVESTIGATION_STATE_BEGIN_MOVING_PLAYER_INTO_POSITION:
 			Character_BeginTween();
 			Character_StopHeadTracking();
+#ifndef _XBOX
 			SetInputLockoutTimer();
+#endif
 			m_eState = NextState();
 			break;
 
@@ -1149,12 +1151,14 @@ void IInvestigation::ProcessState(float elapsed) // FUNCTION: SHH 0x10e54a20 // 
 						break;
 					}
 					m_eState = NextState();
+#ifndef _XBOX
 					if ((!static_cast<unsigned char>(IStandard->base.pIF->pDynamicParams->inputstream) ||
 						static_cast<IMouseCursor*>(IMouseCursor::GetSingleton())->IsCursorEnabled()) &&
 						m_highlightedAction != IInvestigationFocusPoint::TYPE_PUZZLE_BLOCK_SLIDER)
 					{
 						_UI::IUIManager::Instance()->EnableCursor();
 					}
+#endif
 					if (m_eState == INVESTIGATION_STATE_PERFORM_PUZZLE_CONTROLLER_ACTION)
 						bDone = false;
 				}
@@ -1203,6 +1207,9 @@ void IInvestigation::ProcessState(float elapsed) // FUNCTION: SHH 0x10e54a20 // 
 			break;
 
 		case INVESTIGATION_STATE_END_FIRST_PERSON:
+#ifdef _XBOX
+			Log(TString("IInvestigation::INVESTIGATION_STATE_END_FIRST_PERSON"));
+#endif
 			Character_EndTween();
 			RemoveInvitation();
 			m_lastHighlightedAction = IInvestigationFocusPoint::TYPE_NONE;
@@ -1217,6 +1224,9 @@ void IInvestigation::ProcessState(float elapsed) // FUNCTION: SHH 0x10e54a20 // 
 			break;
 
 		case INVESTIGATION_STATE_EXIT:
+#ifdef _XBOX
+			Log(TString("IInvestigation::INVESTIGATION_STATE_EXIT"));
+#endif
 			bDone = true;
 			Character_EndTween();
 			HasBeenUnTriggered();
@@ -1236,16 +1246,6 @@ void IInvestigation::ProcessState(float elapsed) // FUNCTION: SHH 0x10e54a20 // 
 
 	m_input = INPUT_NONE;
 }
-
-
-
-
-
-
-
-
-
-
 
 
 
@@ -1433,7 +1433,7 @@ bool IInvestigation::UseItemOnAllFP(IWeapon* pItem) // FUNCTION: SHH 0x10e523e0 
 	return false;
 }
 
-bool IInvestigation::FindActiveFocusPoint(bool bSelectClosestToCamera) // FUNCTION: SHH 0x10e55810 // STUB: SHH360 0x82b4ccc8
+bool IInvestigation::FindActiveFocusPoint(bool bSelectClosestToCamera) // FUNCTION: SHH 0x10e55810 // FUNCTION: SHH360 0x82b4ccc8
 {
 	if (m_FocusPointSelectionMode != FP_SELECTION_MODE_LOOK)
 	{
@@ -1452,7 +1452,11 @@ bool IInvestigation::FindActiveFocusPoint(bool bSelectClosestToCamera) // FUNCTI
 				if (bSelectClosestToCamera)
 					pNewFP = GetNearestToCameraAim(active);
 				else
+#ifdef _XBOX
+					pNewFP = active[0];
+#else
 					pNewFP = active.At(0);
+#endif
 			}
 			SetNewActiveFP(pNewFP);
 		}
@@ -1469,7 +1473,11 @@ bool IInvestigation::FindActiveFocusPoint(bool bSelectClosestToCamera) // FUNCTI
 			if (bSelectClosestToCamera)
 				pNewFP = GetNearestToCameraAim(active);
 			else
+#ifdef _XBOX
+				pNewFP = active[0];
+#else
 				pNewFP = active.At(0);
+#endif
 		}
 		SetNewActiveFP(pNewFP);
 		UpdateActiveFPAction();
@@ -1775,14 +1783,6 @@ static void ExtractDirection(unsigned int input, E_DIRECTION& dir, int shift) //
 	else if (input & (1 << shift))
 		dir = RIGHT;
 }
-
-
-
-
-
-
-
-
 
 
 

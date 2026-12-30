@@ -46,7 +46,7 @@ static inline TEInterface* IEngine() { return IStandard->base.pIF; }
 #include "../../../Slayer/Engine/eGraphics/material/RndTextureProcedureManager.h"
 #include "Geometry/RndIMM.h"
 #include "PC/StdMathMatrix_pc.hpp"
-
+#include "GCoreReal.h"
 
 
 
@@ -1311,7 +1311,7 @@ IWoundManager::TInstance::~TInstance() // FUNCTION: SHH 0x102c4760 // FUNCTION: 
 	Kill();
 }
 
-bool IWoundManager::TInstance::Init(ICharacter* pChar, TWoundXML::TBase* pBase, const TMatrix4& matWorldImpact, short boneIndex) // FUNCTION: SHH 0x102c47c0 // STUB: SHH360 0x823a06c0
+bool IWoundManager::TInstance::Init(ICharacter* pChar, TWoundXML::TBase* pBase, const TMatrix4& matWorldImpact, short boneIndex) // FUNCTION: SHH 0x102c47c0 // STUB: SHH360 0x823a06c0 // The prototype inlines the offset matrix comparison.
 {
 	if (!pChar || !pBase)
 		return false;
@@ -1468,7 +1468,7 @@ bool IWoundManager::TInstance::Init(ICharacter* pChar, TWoundXML::TBase* pBase, 
 
 
 			float len = toBone.Normalize();
-			toBone = toBone * (len * 0.5);
+			toBone = toBone * (len * GCORE_REAL(0.5));
 			m_matWorldImpact.rl += toBone;
 			toBone = matBone.rl - m_matWorldImpact.rl;
 

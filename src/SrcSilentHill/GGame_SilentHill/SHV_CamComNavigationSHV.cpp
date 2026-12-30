@@ -10,25 +10,25 @@
 #include <limits.h>
 #include "StdMathTrig.h"
 #include "IObject.h"
-static const double RADIANS_TO_DEGREES = (float)(180.0 / 3.14159265358979323846);
+#include "GCoreReal.h"
 #include "CamComAnimatedCamera.h"
 #include "../GScript_SilentHill/SHV_ScriptMessage.h"
 #include "../../Slayer/Standard/PC/StdMathMatrix_pc.hpp"
 #include "StdMathPlane.h"
-static const double DEGREES_TO_RADIANS = (float)(3.14159265358979323846 / 180.0);
 #include "ICameraControl.h"
 #include "SHV_CamComAnim.h"
 #include "../../Slayer/StdGlobal/EGInterface.h"
 #include "../../Slayer/StdGlobal/StdGlobalParams.h"
 #include "../../SrcCore/GCore/MouseCursor.h"
+
+#ifdef _XBOX
+static const float RADIANS_TO_DEGREES = (float)(180.0 / 3.14159265358979323846);
+static const float DEGREES_TO_RADIANS = (float)(3.14159265358979323846 / 180.0);
+#else
+static const double RADIANS_TO_DEGREES = (float)(180.0 / 3.14159265358979323846);
+static const double DEGREES_TO_RADIANS = (float)(3.14159265358979323846 / 180.0);
 static float s_fMousePitchSensitivity = 1400.0f;
-
-
-
-
-
-
-
+#endif
 
 
 
@@ -108,7 +108,7 @@ void TCamComNavigationSHV::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: 
 
 
 
-void TCamComNavigationSHV::ModifyCameraData(TCamData& modified, TControlInput& input, bool firstTime) // FUNCTION: SHH 0x10d2adf0 // STUB: SHH360 0x82a7b510
+void TCamComNavigationSHV::ModifyCameraData(TCamData& modified, TControlInput& input, bool firstTime) // FUNCTION: SHH 0x10d2adf0 // STUB: SHH360 0x82a7b510 // The prototype inlines both initial offset transforms.
 {
 
 	float Elapsed = TGO::Time_GetModifiedElapsed();
@@ -186,15 +186,18 @@ void TCamComNavigationSHV::ModifyCameraData(TCamData& modified, TControlInput& i
 		}
 	}
 
-
 	if (m_resetTimer >= m_resetTime)
 	{
-
+#ifdef _XBOX
+		if (MAbs(input.m_rotInput.y) > 0.2f)
+#else
 		if (MAbs(input.m_rotInput.y) > 0.2f || (!IStandard->base.pIF->pDynamicParams->inputstream ||
 			static_cast<IMouseCursor*>(IMouseCursor::GetSingleton())->IsCursorEnabled()))
+#endif
 		{
 
 			float VertScale;
+#ifndef _XBOX
 			if (!IStandard->base.pIF->pDynamicParams->inputstream || static_cast<IMouseCursor*>(IMouseCursor::GetSingleton())->IsCursorEnabled())
 				VertScale = MAbs(input.m_rotInput.y * s_fMousePitchSensitivity * Elapsed);
 			else
@@ -202,7 +205,9 @@ void TCamComNavigationSHV::ModifyCameraData(TCamData& modified, TControlInput& i
 
 			if (IStandard->base.pIF->pDynamicParams->cameraInvertFirstVert)
 				VertScale *= -1.0;
-
+#else
+			VertScale = input.m_rotInput.y * input.m_rotInput.y * 60.0f * Elapsed;
+#endif
 
 			if (input.m_rotInput.y > 0.0)
 				m_TargetPitch = TCameraTools::AddRate(m_TargetPitch, m_PitchMax, VertScale);
@@ -212,15 +217,13 @@ void TCamComNavigationSHV::ModifyCameraData(TCamData& modified, TControlInput& i
 			m_TargetPitch = MClamp(m_TargetPitch, m_PitchMin, m_PitchMax);
 		}
 
+#ifndef _XBOX
 		if (!IStandard->base.pIF->pDynamicParams->inputstream || static_cast<IMouseCursor*>(IMouseCursor::GetSingleton())->IsCursorEnabled())
 			m_Pitch = m_TargetPitch;
 		else
+#endif
 			m_Pitch = Smooth(m_Pitch, m_TargetPitch, m_PitchSmoothing, 0.1f, Elapsed);
 	}
-
-
-
-
 	else
 	{
 
@@ -246,9 +249,6 @@ void TCamComNavigationSHV::ModifyCameraData(TCamData& modified, TControlInput& i
 	}
 	m_Yaw = Smooth(m_Yaw, PlayerYaw, m_YawSmoothing, 0.1f, Elapsed);
 
-
-
-
 	{
 
 		float PitchRadians = m_Pitch * DEGREES_TO_RADIANS;
@@ -260,7 +260,7 @@ void TCamComNavigationSHV::ModifyCameraData(TCamData& modified, TControlInput& i
 		Direction.z = MSin(m_Yaw) * Scale;
 
 		float Length = Direction.Length();
-		Direction *= 1.0 / Length;
+		Direction *= GCORE_REAL(1.0) / Length;
 
 
 
@@ -295,7 +295,7 @@ void TCamComNavigationSHV::ModifyCameraData(TCamData& modified, TControlInput& i
 
 
 		TVector CeilingPoint(PlayerMatrix.rl);
-		CeilingPoint.y += 90.0;
+		CeilingPoint.y += GCORE_REAL(90.0);
 
 		TPlane CeilingPlane(TVector(0.0f, -1.0f, 0.0f), CeilingPoint);
 
@@ -307,7 +307,7 @@ void TCamComNavigationSHV::ModifyCameraData(TCamData& modified, TControlInput& i
 
 
 			TVector LowestPoint(PlayerMatrix.rl);
-			LowestPoint.y += 24.0;
+			LowestPoint.y += GCORE_REAL(24.0);
 
 			TPlane LowestPlane(TVector(0.0f, 1.0f, 0.0f), LowestPoint);
 
@@ -394,12 +394,12 @@ void TCamComNavigationSHV::ModifyCameraData(TCamData& modified, TControlInput& i
 	}
 	else
 	{
-		modified.m_roll *= 0.5;
+		modified.m_roll *= GCORE_REAL(0.5);
 		modified.m_foc = m_CameraFocusWorking;
 		modified.m_pos = m_CameraPositionWorking;
 	}
 }
-void TCamComNavigationSHV::Trigger() // FUNCTION: SHH 0x10d2c8e0 // STUB: SHH360 0x82a7c200
+void TCamComNavigationSHV::Trigger() // FUNCTION: SHH 0x10d2c8e0 // FUNCTION: SHH360 0x82a7c200
 {
 	m_Pitch = MASin(TGO::GetCamera()->Mtx_GetWorld().rz.y) * RADIANS_TO_DEGREES;
 	ResetVariables();
@@ -434,7 +434,7 @@ void TCamComNavigationSHV::Reset(TCamData& camData, float resetTime) // FUNCTION
 
 
 
-void TCamComNavigationSHV::ResetVariables() // FUNCTION: SHH 0x10d2c9e0 // STUB: SHH360 0x82a7ad68
+void TCamComNavigationSHV::ResetVariables() // FUNCTION: SHH 0x10d2c9e0 // STUB: SHH360 0x82a7ad68 // The player matrix loads are scheduled differently.
 {
 	IObject* pPlayer = TGO::GetPlayer();
 	if (!pPlayer)
@@ -461,7 +461,7 @@ void TCamComNavigationSHV::ResetVariables() // FUNCTION: SHH 0x10d2c9e0 // STUB:
 	Direction.y = MSin(PitchRadians);
 	Direction.z = MSin(m_Yaw) * Scale;
 	float Length = Direction.Length();
-	Direction *= 1.0 / Length;
+	Direction *= GCORE_REAL(1.0) / Length;
 	m_CameraFocus = PlayerMatrix * m_InitialOffset;
 	m_CameraPosition = m_CameraFocus + Direction * -m_CameraDistance;
 
@@ -478,7 +478,7 @@ void TCamComNavigationSHV::ResetVariables() // FUNCTION: SHH 0x10d2c9e0 // STUB:
 
 
 	TVector CeilingPoint(PlayerMatrix.rl);
-	CeilingPoint.y += 90.0;
+	CeilingPoint.y += GCORE_REAL(90.0);
 
 	TPlane CeilingPlane(TVector(0.0f, -1.0f, 0.0f), CeilingPoint);
 
@@ -487,7 +487,7 @@ void TCamComNavigationSHV::ResetVariables() // FUNCTION: SHH 0x10d2c9e0 // STUB:
 	if (!CeilingPlane.IntersectLineSegment(&m_CameraPosition, m_CameraFocus, m_CameraPosition))
 	{
 		TVector LowestPoint(PlayerMatrix.rl);
-		LowestPoint.y += 24.0;
+		LowestPoint.y += GCORE_REAL(24.0);
 
 		TPlane LowestPlane(TVector(0.0f, 1.0f, 0.0f), LowestPoint);
 		LowestPlane.IntersectLineSegment(&m_CameraPosition, m_CameraFocus, m_CameraPosition);

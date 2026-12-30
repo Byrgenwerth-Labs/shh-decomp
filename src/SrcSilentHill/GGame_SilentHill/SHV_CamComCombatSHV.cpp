@@ -701,7 +701,7 @@ void TCamComCombatSHV::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 
 		}
 	}
 }
-void TCamComCombatSHV::ModifyCameraData(TCamData& modified, TControlInput& input, bool firstTime) // FUNCTION: SHH 0x10d10590 // STUB: SHH360 0x82a6cde8
+void TCamComCombatSHV::ModifyCameraData(TCamData& modified, TControlInput& input, bool firstTime) // FUNCTION: SHH 0x10d10590 // STUB: SHH360 0x82a6cde8 // The prototype inlines the player matrix transforms before tracing.
 {
 
 	ICharacter* pPlayer = rtti_cast<ICharacter>(TGO::GetPlayer());
@@ -828,6 +828,28 @@ void TCamComCombatSHV::ModifyCameraData(TCamData& modified, TControlInput& input
 		{
 			TVector collisionPosition = GetCurrentPosition();
 			bool bFoundAnotherCollision = false;
+#ifdef _XBOX
+			int numSegments = GetNumberOfPathPoints() - 1;
+			for (int i = currentStartIndex; i < numSegments; ++i)
+			{
+				TVector startPosition = GetPathPointPositionByIndex(i);
+				TVector endPosition = GetPathPointPositionByIndex(i + 1);
+				TArray<physics::tests::TWorldTraceOutput> dOutputs;
+				if (TGO::ProjectileLineTrace(dOutputs, playerMat * startPosition, playerMat * endPosition, 0.0f, 0x2081c, 0, &dIgnoreArray))
+				{
+					float maxT = -1.0f;
+					for (int j = 0, count = dOutputs.Length(); j < count; ++j)
+					{
+						if (dOutputs[j].m_details.t > maxT)
+						{
+							bFoundAnotherCollision = true;
+							maxT = dOutputs[j].m_details.t;
+							collisionPosition = dOutputs[j].m_details.contactPoint;
+						}
+					}
+				}
+			}
+#else
 			for (int i = GetNumberOfPathPoints() - 2; i >= 0; --i)
 			{
 				TVector startPosition = GetPathPointPositionByIndex(i);
@@ -840,6 +862,7 @@ void TCamComCombatSHV::ModifyCameraData(TCamData& modified, TControlInput& input
 					break;
 				}
 			}
+#endif
 			if (bFoundAnotherCollision)
 			{
 				TMatrix4 playerMatInv;
@@ -865,29 +888,6 @@ void TCamComCombatSHV::ModifyCameraData(TCamData& modified, TControlInput& input
 		m_pathInterpolationTimer -= modified.m_elapsed;
 	}
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 

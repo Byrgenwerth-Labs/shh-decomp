@@ -262,7 +262,7 @@ void _UI::TCheatCodeChecker::Update() // FUNCTION: SHH 0x10dc2f00 // FUNCTION: S
 }
 
 
-void _UI::TUISaveGameScript::StartLoadGame() // FUNCTION: SHH 0x10dc47d0 // STUB: SHH360 0x82ae3600
+void _UI::TUISaveGameScript::StartLoadGame() // FUNCTION: SHH 0x10dc47d0 // FUNCTION: SHH360 0x82ae3600
 {
 	if (m_eSaveGameState == SaveGameState_Loading)
 		return;
@@ -279,16 +279,16 @@ void _UI::TUISaveGameScript::StartLoadGame() // FUNCTION: SHH 0x10dc47d0 // STUB
 
 	m_eSaveGameState = SaveGameState_Loading;
 
+#ifdef _XBOX
+	if (Sessions::TSilentHillLoadSaveInterface::Instance()->LoadCurrentGame(IsShellVersion()) != Sessions::SRC_Pending)
+#else
 	if (Sessions::TSilentHillLoadSaveInterface::Instance()->LoadCurrentGame(IsShellVersion() && !m_bSelectedNewGame) != Sessions::SRC_Pending)
+#endif
 		return;
 
 	if (m_eSaveGameState == SaveGameState_Loading)
 		QUEUE_POPUP_MESSAGE("IDS_SHELL_ACCESSING_SAVE_GAME", -1.0f, PopupType_Automatic, PopupState_Confirmed, "SaveGameScript", "SaveGameScript", "FinishLoadGame", "");
 }
-
-
-
-
 
 
 
@@ -656,13 +656,7 @@ void _UI::TUISaveGameScript::OnTryToLoadAgain() // FUNCTION: SHH 0x10dc47b0 // F
 
 
 
-
-
-
-
-
-
-void _UI::TUISaveGameScript::OnLoadGameSuccess() // FUNCTION: SHH 0x10dc6e30 // STUB: SHH360 0x82ae39a0
+void _UI::TUISaveGameScript::OnLoadGameSuccess() // FUNCTION: SHH 0x10dc6e30 // FUNCTION: SHH360 0x82ae39a0
 {
 	GetSilentHillScriptInterface()->PopupMessage_AdjustTime(TIDStringLiteral("IDS_SHELL_ACCESSING_SAVE_GAME"), m_popupMessageTimer);
 
@@ -671,11 +665,17 @@ void _UI::TUISaveGameScript::OnLoadGameSuccess() // FUNCTION: SHH 0x10dc6e30 // 
 	{
 		if (m_bSelectedNewGame)
 		{
+#ifdef _XBOX
+			QUEUE_POPUP_MESSAGE("IDS_SHELL_CORRUPT_LOAD_NEW_GAME", -1.0f, PopupType_Decision, PopupState_Denied, "SaveGameScript", "SaveGameScript", "ContinueWithoutSaving", "TryToSaveAgain");
+#else
 			QUEUE_POPUP_MESSAGE("IDS_SHELL_CORRUPT_LOAD_NEW_GAME", -1.0f, PopupType_Decision, PopupState_Denied, "SaveGameScript", "SaveGameScript", "ContinueWithoutSaving", "ConfirmCorruptLoad");
+#endif
 			ClearSaveGameState();
 			return;
 		}
+#ifndef _XBOX
 		else if (IsShellVersion()) { QUEUE_POPUP_MESSAGE("IDS_SHELL_CORRUPT_LOAD", -1.0f, PopupType_Confirmation, PopupState_Confirmed, "SaveGameScript", "SaveGameScript", "", ""); }
+#endif
 		else
 		{
 			QUEUE_POPUP_MESSAGE("IDS_SHELL_CORRUPT_LOAD_OVERWRITE", -1.0f, PopupType_Decision, PopupState_Denied, "SaveGameScript", "SaveGameScript", "ConfirmCorruptLoadOverwrite", "ContinueWithoutSaving");
@@ -684,7 +684,7 @@ void _UI::TUISaveGameScript::OnLoadGameSuccess() // FUNCTION: SHH 0x10dc6e30 // 
 	}
 }
 
-void _UI::TUISaveGameScript::FinishLoadGame() // FUNCTION: SHH 0x10dc74f0 // STUB: SHH360 0x82ae70c8
+void _UI::TUISaveGameScript::FinishLoadGame() // FUNCTION: SHH 0x10dc74f0 // FUNCTION: SHH360 0x82ae70c8
 {
 	if (m_eSaveGameState != SaveGameState_Loading)
 		return;
@@ -696,7 +696,10 @@ void _UI::TUISaveGameScript::FinishLoadGame() // FUNCTION: SHH 0x10dc74f0 // STU
 
 
 		if (TUIStartScreenScript::m_bYoungAlexUnlocked)
-			Sessions::TSilentHillLoadSaveInterface::Instance()->GetGameData()->SetCostume(0, true); Sessions::TSilentHillLoadSaveInterface::Instance()->CopyGameDataToCostumeData();
+			Sessions::TSilentHillLoadSaveInterface::Instance()->GetGameData()->SetCostume(0, true);
+#ifndef _XBOX
+		Sessions::TSilentHillLoadSaveInterface::Instance()->CopyGameDataToCostumeData();
+#endif
 	}
 	else
 	{
@@ -819,9 +822,6 @@ bool _UI::TUISaveGameScript::CopySlotToCurrentData(int slotIndex) // FUNCTION: S
 
 	return true;
 }
-
-
-
 
 
 
@@ -1163,8 +1163,12 @@ void _UI::TUISaveGameScript::OnGuideDeactivated() // FUNCTION: SHH 0x10dc3470 //
 		}
 	}
 }
-void _UI::TUIStartScreenScript::Tick(float elapsed) // FUNCTION: SHH 0x10dcb1d0 // STUB: SHH360 0x82ae82c8
+void _UI::TUIStartScreenScript::Tick(float elapsed) // FUNCTION: SHH 0x10dcb1d0 // FUNCTION: SHH360 0x82ae82c8
 {
+#ifdef _XBOX
+	const COMMAND COMMAND_UI_SELECT = (COMMAND)46;
+	const COMMAND COMMAND_UI_START = (COMMAND)48;
+#endif
 	if (!GetSilentHillScriptInterface()->IsScreenActive(TIDStringLiteral("SplashScreen")))
 		return;
 	if (m_bDisabled)
@@ -1175,6 +1179,19 @@ void _UI::TUIStartScreenScript::Tick(float elapsed) // FUNCTION: SHH 0x10dcb1d0 
 		m_timeUntilCanEndAttract -= elapsed;
 		if (m_timeUntilCanEndAttract < 0.0)
 		{
+#ifdef _XBOX
+			for (int i = 0; i < 4; ++i)
+			{
+				INPUT_STREAM stream = (INPUT_STREAM)i;
+				if (!static_cast<TCommandManager*>(TCommandManager::GetSingleton())->GetActive(stream))
+					continue;
+				if (TGO::GetButton(COMMAND_UI_START, stream, true) || TGO::GetButton(COMMAND_UI_SELECT, stream, true))
+				{
+					EndAttractMode();
+					return;
+				}
+			}
+#else
 			if (static_cast<TCommandManager*>(TCommandManager::GetSingleton())->IsAnyKeyboardKeyDown() ||
 				static_cast<TCommandManager*>(TCommandManager::GetSingleton())->IsAnyMouseButtonDown() ||
 				static_cast<TCommandManager*>(TCommandManager::GetSingleton())->IsAnyControllerButtonDown())
@@ -1182,6 +1199,7 @@ void _UI::TUIStartScreenScript::Tick(float elapsed) // FUNCTION: SHH 0x10dcb1d0 
 				EndAttractMode();
 				return;
 			}
+#endif
 		}
 		return;
 	}
@@ -1214,6 +1232,14 @@ void _UI::TUIStartScreenScript::Tick(float elapsed) // FUNCTION: SHH 0x10dcb1d0 
 
 	for (int i = 0; i < 4; ++i)
 	{
+#ifdef _XBOX
+		INPUT_STREAM stream = (INPUT_STREAM)i;
+		if (!static_cast<TCommandManager*>(TCommandManager::GetSingleton())->GetActive(stream))
+			continue;
+
+		if (TGO::GetButton(COMMAND_UI_START, stream, true))
+		{
+#else
 		if (!static_cast<TCommandManager*>(TCommandManager::GetSingleton())->GetActive(i))
 			continue;
 
@@ -1225,6 +1251,7 @@ void _UI::TUIStartScreenScript::Tick(float elapsed) // FUNCTION: SHH 0x10dcb1d0 
 			unsigned char binding = static_cast<TCommandManager*>(TCommandManager::GetSingleton())->GetKeyboardKeyDown(devIdx);
 			if (binding == 0xcb || binding == 0xcd || binding == 0xc8 || binding == 0xd0)
 				continue;
+#endif
 
 			if (IStandard->base.pIF->pStaticParams->SpecialDemoMode != 0)
 			{
@@ -1233,11 +1260,13 @@ void _UI::TUIStartScreenScript::Tick(float elapsed) // FUNCTION: SHH 0x10dcb1d0 
 					TGO::Map_Set(TParamsMapSet("M01_Nightmare", -1));
 					return;
 				}
+#ifndef _XBOX
 				else if (IStandard->base.pIF->pStaticParams->SpecialDemoMode == 5)
 				{
 					TGO::Map_Set(TParamsMapSet("M05_Hotel", -1));
 					return;
 				}
+#endif
 			}
 
 			if (!Sessions::TSilentHillLoadSaveInterface::Instance()->IsUserSignedIn(i))
@@ -1247,6 +1276,9 @@ void _UI::TUIStartScreenScript::Tick(float elapsed) // FUNCTION: SHH 0x10dcb1d0 
 			}
 
 			Sessions::TSilentHillLoadSaveInterface::Instance()->SetUserAsCurrent(i);
+#ifdef _XBOX
+			IStandard->base.pIF->pDynamicParams->inputstream = i;
+#endif
 
 			TUIController* pController = rtti_cast<TUIController>(GetScriptInterface()->GetManager()->GetScreenList()->GetScreen(TIDStringLiteral("SplashScreen"))->GetController("SwitchToStartScreen"));
 			if (pController)
@@ -1377,7 +1409,7 @@ void _UI::TUIStartScreenScript::EndAttractMode() // FUNCTION: SHH 0x10dcb100 // 
 		pController->Trigger(0);
 }
 
-void _UI::TUISaveGameScript::OnLoadGameFailed(int returnCode) // FUNCTION: SHH 0x10dc4ea0 // STUB: SHH360 0x82ae5708
+void _UI::TUISaveGameScript::OnLoadGameFailed(int returnCode) // FUNCTION: SHH 0x10dc4ea0 // FUNCTION: SHH360 0x82ae5708
 {
 	GetSilentHillScriptInterface()->PopupMessage_AdjustTime(TIDStringLiteral("IDS_SHELL_ACCESSING_SAVE_GAME"), m_popupMessageTimer);
 
@@ -1441,14 +1473,20 @@ void _UI::TUISaveGameScript::OnLoadGameFailed(int returnCode) // FUNCTION: SHH 0
 	{
 		if (m_bSelectedNewGame)
 		{
+#ifdef _XBOX
+			QUEUE_POPUP_MESSAGE("IDS_SHELL_CORRUPT_LOAD_NEW_GAME", -1.0f, PopupType_Decision, PopupState_Denied, "SaveGameScript", "SaveGameScript", "ContinueWithoutSaving", "TryToSaveAgain");
+#else
 			QUEUE_POPUP_MESSAGE("IDS_SHELL_CORRUPT_LOAD_NEW_GAME", -1.0f, PopupType_Decision, PopupState_Denied, "SaveGameScript", "SaveGameScript", "ContinueWithoutSaving", "ConfirmCorruptLoad");
+#endif
 			ClearSaveGameState();
 			return;
 		}
+#ifndef _XBOX
 		else if (IsShellVersion())
 		{
 			QUEUE_POPUP_MESSAGE("IDS_SHELL_CORRUPT_LOAD", -1.0f, PopupType_Confirmation, PopupState_Confirmed, "SaveGameScript", "SaveGameScript", "", "");
 		}
+#endif
 		else
 		{
 			QUEUE_POPUP_MESSAGE("IDS_SHELL_CORRUPT_LOAD_OVERWRITE", -1.0f, PopupType_Decision, PopupState_Denied, "SaveGameScript", "SaveGameScript", "ConfirmCorruptLoadOverwrite", "ContinueWithoutSaving");
@@ -1460,14 +1498,20 @@ void _UI::TUISaveGameScript::OnLoadGameFailed(int returnCode) // FUNCTION: SHH 0
 	{
 		if (m_bSelectedNewGame)
 		{
+#ifdef _XBOX
+			QUEUE_POPUP_MESSAGE("IDS_SHELL_CORRUPT_LOAD_NEW_GAME", -1.0f, PopupType_Decision, PopupState_Denied, "SaveGameScript", "SaveGameScript", "ContinueWithoutSaving", "TryToSaveAgain");
+#else
 			QUEUE_POPUP_MESSAGE("IDS_SHELL_CORRUPT_LOAD_NEW_GAME", -1.0f, PopupType_Decision, PopupState_Denied, "SaveGameScript", "SaveGameScript", "ContinueWithoutSaving", "ConfirmCorruptLoad");
+#endif
 			ClearSaveGameState();
 			return;
 		}
+#ifndef _XBOX
 		else if (IsShellVersion())
 		{
 			QUEUE_POPUP_MESSAGE("IDS_SHELL_CORRUPT_LOAD", -1.0f, PopupType_Confirmation, PopupState_Confirmed, "SaveGameScript", "SaveGameScript", "", "");
 		}
+#endif
 		else
 		{
 			QUEUE_POPUP_MESSAGE("IDS_SHELL_CORRUPT_LOAD_OVERWRITE", -1.0f, PopupType_Decision, PopupState_Denied, "SaveGameScript", "SaveGameScript", "ConfirmCorruptLoadOverwrite", "ContinueWithoutSaving");

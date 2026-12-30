@@ -24,7 +24,7 @@ inline TActiveProfilerGuard::TActiveProfilerGuard(ICharacter* pCharacter, EActiv
 #include "CharScriptImplement.h"
 #include "TargetFinder.h"
 #include "../AIAttributes.h"
-
+#include "GCoreReal.h"
 
 
 
@@ -118,7 +118,7 @@ TVector ICharacter::Render_GetPosition() // FUNCTION: SHH 0x10577200 // FUNCTION
 
 
 
-void ICharacter::Render_Debug(const TDebugDrawOptions& options) // FUNCTION: SHH 0x10577240 // MATCH-PENDING: R17, two code-free statements (lines 555-556) at X360 _d lines 537-556 (no code there; owner ruling 2026-12-11) // STUB: SHH360 0x82574318
+void ICharacter::Render_Debug(const TDebugDrawOptions& options) // FUNCTION: SHH 0x10577240 // MATCH-PENDING: R17, two code-free statements (lines 555-556) at X360 _d lines 537-556 (no code there; owner ruling 2026-12-11) // STUB: SHH360 0x82574318 // The prototype expands the identity matrix constructor for the sight line.
 {
 	TTimerManager::PushGroup(__FILE__, __LINE__, TIMERCAT_DEBUG);
 
@@ -163,7 +163,7 @@ void ICharacter::Render_Debug(const TDebugDrawOptions& options) // FUNCTION: SHH
 		GetHeadBoneWorldMatrix(m);
 
 		float radius = GetAI()->GetSightRange();
-		float angle = GetAI()->GetAttributes()->Get_SightFOV() * 0.5;
+		float angle = GetAI()->GetAttributes()->Get_SightFOV() * GCORE_REAL(0.5);
 
 		TMatrix4 sightMatrix = GetSightMatrix();
 
@@ -176,7 +176,7 @@ void ICharacter::Render_Debug(const TDebugDrawOptions& options) // FUNCTION: SHH
 
 
 
-		float shift = angle / 4.0;
+		float shift = angle / GCORE_REAL(4.0);
 		while (angle > 0.0)
 		{
 			float cosAngle = radius * cos(angle * 0.017453292f);
@@ -195,7 +195,7 @@ void ICharacter::Render_Debug(const TDebugDrawOptions& options) // FUNCTION: SHH
 
 
 
-		angle = GetAI()->GetAttributes()->Get_SightFOVVertical() * 0.5;
+		angle = GetAI()->GetAttributes()->Get_SightFOVVertical() * GCORE_REAL(0.5);
 		while (angle > 0.0)
 		{
 			float cosAngle = radius * cos(angle * 0.017453292f);
@@ -232,7 +232,7 @@ void ICharacter::Render_Debug(const TDebugDrawOptions& options) // FUNCTION: SHH
 				dLink.Add(v1);
 				TVector v2 = BoneMatrix.rl - v1;
 				float len = v2.Length();
-				v2 *= 1.0 / len * MathMax(0.5f, len - 0.5f);
+				v2 *= GCORE_REAL(1.0) / len * MathMax(0.5f, len - 0.5f);
 				dLink.Add(v1 + v2);
 			}
 
@@ -285,7 +285,7 @@ void ICharacter::Render_Debug(const TDebugDrawOptions& options) // FUNCTION: SHH
 			p.y += GetPrimaryBoundHeight();
 		else
 		{
-			p.y += GetPrimaryBoundHeight() * 0.5;
+			p.y += GetPrimaryBoundHeight() * GCORE_REAL(0.5);
 			p -= vz * 36.0f;
 		}
 
@@ -327,14 +327,14 @@ void ICharacter::Render_Debug(const TDebugDrawOptions& options) // FUNCTION: SHH
 
 		for (int x = -10; x <= 10; ++x)
 		{
-			TVector v1(p.x + options.drawGrid * x, p.y, p.z - options.drawGrid * 10.0);
-			TVector v2(p.x + options.drawGrid * x, p.y, p.z + options.drawGrid * 10.0);
+			TVector v1(p.x + options.drawGrid * x, p.y, p.z - options.drawGrid * GCORE_REAL(10.0));
+			TVector v2(p.x + options.drawGrid * x, p.y, p.z + options.drawGrid * GCORE_REAL(10.0));
 			TRnd3DPrim::Line(TMatrix4(true), v1, v2, 0.5f, TRGBA(1.0f, 0.0f, 0.0f, 1.0f), false, -1);
 		}
 		for (int z = -10; z <= 10; ++z)
 		{
-			TVector v1(p.x - options.drawGrid * 10.0, p.y, p.z + options.drawGrid * z);
-			TVector v2(p.x + options.drawGrid * 10.0, p.y, p.z + options.drawGrid * z);
+			TVector v1(p.x - options.drawGrid * GCORE_REAL(10.0), p.y, p.z + options.drawGrid * z);
+			TVector v2(p.x + options.drawGrid * GCORE_REAL(10.0), p.y, p.z + options.drawGrid * z);
 			TRnd3DPrim::Line(TMatrix4(true), v1, v2, 0.5f, TRGBA(1.0f, 0.0f, 0.0f, 1.0f), false, -1);
 		}
 	}
@@ -531,7 +531,7 @@ void ICharacter::Render_Debug(const TDebugDrawOptions& options) // FUNCTION: SHH
 		TMatrix4 manaShield;
 		short headBone = TAnimationAPI::Skel_GetBoneIndex(m_pMesh->GetSkelInst(), idHead);
 		TAnimationAPI::Skel_GetBoneTransformInWorldSpace(m_pMesh->GetSkelInst(), headBone, manaShield);
-		manaShield.rl.y += 16.0;
+		manaShield.rl.y += GCORE_REAL(16.0);
 
 		TRnd3DPrim::Sphere(manaShield, 5.0f, TRGBA(0.5f, 1.0f, 1.0f, 0.0f), 10, 10, false, false, -1);
 	}

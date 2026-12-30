@@ -831,7 +831,7 @@ void TCamComOmniNavigation::CombatAdjust() // FUNCTION: SHH 0x1082b2a0 // FUNCTI
 
 
 
-void TCamComOmniNavigation::AdjustCamera(bool bForceMoveFocus) // FUNCTION: SHH 0x1082b500 // STUB: SHH360 0x82761890
+void TCamComOmniNavigation::AdjustCamera(bool bForceMoveFocus) // FUNCTION: SHH 0x1082b500 // STUB: SHH360 0x82761890 // The wall turn rate uses separate multiplications in the prototype.
 {
 
 
@@ -956,15 +956,15 @@ void TCamComOmniNavigation::AdjustCamera(bool bForceMoveFocus) // FUNCTION: SHH 
 
 
 
-
-
-
-
-
 	if (!InDebugMode())
 	{
+#ifdef _XBOX
+		INPUT_STREAM is = pPlayer ? (INPUT_STREAM)pPlayer->QueryInputStreamId() : INPUT_STREAM_0;
+		bool bPlayerMoving = TGO::GetControl((COMMAND)7, is) > 0.2f;
+#else
 		unsigned char eIS = pPlayer ? (unsigned char)pPlayer->QueryInputStreamId() : INPUT_STREAM_0;
 		bool bPlayerMoving = TGO::GetControl(7, eIS) > 0.2f;
+#endif
 		TVector move = g_vZero;
 		if (bPlayerMoving)
 		{

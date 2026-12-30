@@ -540,7 +540,7 @@ void ICharacter::TickGrowingBounds(float elapsed) // FUNCTION: SHH 0x10580320 //
 
 
 
-void ICharacter::Tick(const TGTickParams& params) // FUNCTION: SHH 0x105807f0 // MATCH-PENDING: R17, one code-free statement (line 658) at X360 _d lines 647-658 (no code there; owner ruling 2026-12-11) // STUB: SHH360 0x82577e08
+void ICharacter::Tick(const TGTickParams& params) // FUNCTION: SHH 0x105807f0 // MATCH-PENDING: R17, one code-free statement (line 658) at X360 _d lines 647-658 (no code there; owner ruling 2026-12-11) // STUB: SHH360 0x82577e08 // One fadds has reversed operands.
 {
 	TScopeTimer st_ICharacterTick(__FILE__, __LINE__, "ICharacterTick");
 
@@ -692,15 +692,15 @@ void ICharacter::Tick(const TGTickParams& params) // FUNCTION: SHH 0x105807f0 //
 	ASSERTMSG((GetVelocity()).ValidNumbers(), TErrorString("Invalid Vector: %.2f, %.2f, %.2f - Line %i - %s", GetVelocity().x, GetVelocity().y, GetVelocity().z, __LINE__, __FILE__));
 	HandleCharacterBumping(params.elapsed);
 
-	TTimerManager::PushTimer(__FILE__, __LINE__, "TickPhysicsController");
+	GCORE_PUSH_TIMER("TickPhysicsController");
 	if (m_pPhysicsControl)
 		TickPhysicsController(params.elapsed);
-	TTimerManager::PopTimer(__FILE__, __LINE__);
+	GCORE_POP_TIMER();
 
 
-	TTimerManager::PushTimer(__FILE__, __LINE__, "MiscPhysics");
+	GCORE_PUSH_TIMER("MiscPhysics");
 	TickPhysics(params);
-	TTimerManager::PopTimer(__FILE__, __LINE__);
+	GCORE_POP_TIMER();
 
 	TickDialog();
 

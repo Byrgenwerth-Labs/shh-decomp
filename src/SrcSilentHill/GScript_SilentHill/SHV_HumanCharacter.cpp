@@ -4302,7 +4302,7 @@ void char_script_Human::Melee_SelectTargetBone(TVector& vSourcePos, TVector& vTa
 #include "SHV_SepulcherCharacter.h"
 
 
-void char_script_Human::Melee_UpdateAimBlend() // FUNCTION: SHH 0x10aebb30 // STUB: SHH360 0x82ded980
+void char_script_Human::Melee_UpdateAimBlend() // FUNCTION: SHH 0x10aebb30 // STUB: SHH360 0x82ded980 // The bone name loads and two floating-point additions are scheduled differently.
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Human);
 	if (c.stalkTarget && c.TargetHealth_GetPoints(c.stalkTarget) > 0.0f)
@@ -4402,7 +4402,7 @@ void char_script_Human::Melee_UpdateAimBlend() // FUNCTION: SHH 0x10aebb30 // ST
 					vTargetPos = c.GetBonePosByIndex(iBoneOne, c.stalkTarget);
 					TVector vTargetPos2 = c.GetBonePosByIndex(iBoneTwo, c.stalkTarget);
 					if (iTargBone == c.BossTargetBoneTen)
-						vTargetPos2.y -= 40.0;
+						vTargetPos2.y -= GCORE_REAL(40.0);
 					if (iTargBone == c.BossTargetBoneTwo || iTargBone == c.BossTargetBoneFive)
 					{
 						TVector v1; v1 = TVector(vTargetPos2.x - vTargetPos.x, vTargetPos2.y - vTargetPos.y, vTargetPos2.z - vTargetPos.z);
@@ -4436,7 +4436,7 @@ void char_script_Human::Melee_UpdateAimBlend() // FUNCTION: SHH 0x10aebb30 // ST
 		}
 		else if (c.GetCharacterClass(c.stalkTarget) == CHARCLASS_Feral)
 		{
-			vTargetPos.y -= 20.0;
+			vTargetPos.y -= GCORE_REAL(20.0);
 		}
 
 		if (bTargetDisplayed)
@@ -4451,8 +4451,8 @@ void char_script_Human::Melee_UpdateAimBlend() // FUNCTION: SHH 0x10aebb30 // ST
 				c.bMarkerBob_Dir = false;
 			rSpherePosOffset += c.rMarkerBob_Height;
 			TVector vSpherePos(c.rTargetWorldPosX, c.rTargetWorldPosY + rSpherePosOffset, c.rTargetWorldPosZ);
-			TVector vLineBottomPos(vSpherePos.x, vSpherePos.y + 2.5, vSpherePos.z);
-			TVector vLineTopPos(vLineBottomPos.x, vLineBottomPos.y + 10.0, vLineBottomPos.z);
+			TVector vLineBottomPos(vSpherePos.x, vSpherePos.y + GCORE_REAL(2.5), vSpherePos.z);
+			TVector vLineTopPos(vLineBottomPos.x, vLineBottomPos.y + GCORE_REAL(10.0), vLineBottomPos.z);
 			TRGB color(1.0f, 1.0f, 1.0f);
 			if (c.AI_IsDisabled())
 			{
@@ -4466,13 +4466,13 @@ void char_script_Human::Melee_UpdateAimBlend() // FUNCTION: SHH 0x10aebb30 // ST
 					c.bMarkerColor_Dir = true;
 				else if (c.rMarkerColor_Scaler == 1.0)
 					c.bMarkerColor_Dir = false;
-				color = TRGB(c.rMarkerColor_Scaler, 1.0 - c.rMarkerColor_Scaler, 0.0f);
+				color = TRGB(c.rMarkerColor_Scaler, GCORE_REAL(1.0) - c.rMarkerColor_Scaler, 0.0f);
 			}
 			c.ScriptDebug_Line(vLineBottomPos, vLineTopPos, 1.0f, color);
 			c.ScriptDebug_Sphere(vSpherePos, 1.0f, color);
 		}
 
-		if (MAbs(vTargetPos.y - c.vMeleeAimPos.y) <= 20.0)
+		if (MAbs(vTargetPos.y - c.vMeleeAimPos.y) <= GCORE_REAL(20.0))
 			vTargetPos.y = c.vMeleeAimPos.y;
 		else
 			c.vMeleeAimPos = vTargetPos;

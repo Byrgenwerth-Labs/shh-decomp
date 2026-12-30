@@ -761,7 +761,7 @@ void ICharacterVariationManager::TXML::TCharacter::XML_Serialize(TXMLPropertyFor
 
 
 
-void ICharacterVariationManager::TXML::TCharacter::CreateLodNames(ICharacter* pChar) // FUNCTION: SHH 0x10513fa0 // STUB: SHH360 0x8255a048
+void ICharacterVariationManager::TXML::TCharacter::CreateLodNames(ICharacter* pChar) // FUNCTION: SHH 0x10513fa0 // FUNCTION: SHH360 0x8255a048
 {
 	m_meshNames.Add(pChar->m_pMesh->GetNameID());
 	for (unsigned short i = 0, numi = pChar->m_pMesh->m_pModel->GetNumMeshes(); i < numi; ++i)
@@ -773,6 +773,34 @@ void ICharacterVariationManager::TXML::TCharacter::CreateLodNames(ICharacter* pC
 			const char* pName = pRndMesh->GetName();
 			TString name(pName);
 			int place = name.InStr("_LOD");
+#ifdef _XBOX
+			if (place == -1)
+			{
+				TLod& lod = m_dCharacterParts.AddAndGet(TLod());
+				lod.m_idsMeshPartName = TIDStringLiteral(pName);
+				lod.m_dMeshPartLodNames.Add(lod.m_idsMeshPartName);
+			}
+			else
+			{
+				name.SetLength(place);
+				TIDString idsName(name);
+				bool bFound = false;
+				for (unsigned int j = 0, numj = m_dCharacterParts.Length(); !bFound && j < numj; ++j)
+				{
+					if (idsName == m_dCharacterParts[j].m_idsMeshPartName)
+					{
+						bFound = true;
+						m_dCharacterParts[j].m_dMeshPartLodNames.Add(TIDStringLiteral(pName));
+					}
+				}
+				if (!bFound)
+				{
+					TLod& lod = m_dCharacterParts.AddAndGet(TLod());
+					lod.m_idsMeshPartName = idsName;
+					lod.m_dMeshPartLodNames.Add(TIDStringLiteral(pName));
+				}
+			}
+#else
 			if (place == -1) place = name.InStr("LOD");
 			if (place == -1)
 			{
@@ -801,7 +829,11 @@ void ICharacterVariationManager::TXML::TCharacter::CreateLodNames(ICharacter* pC
 					TIDString idsLodName(pName); lod.m_dMeshPartLodNames.Add(idsLodName);
 				}
 			}
-		} } }
+#endif
+		}
+	}
+}
+
 bool ICharacterVariationManager::PartExists(ICharacter* pChar, TIDString idsMeshPartName) // FUNCTION: SHH 0x105145a0 // FUNCTION: SHH360 0x8253ad18
 {
 	if (!pChar->m_pCharacterVarition)
@@ -1286,38 +1318,6 @@ float ICharacter::GetDefaultRadius() // FUNCTION: SHH 0x10516720 // FUNCTION: SH
 {
 	return pBaseInformation ? (float)pBaseInformation->m_characterBoundDefaultRadius : 0.0f;
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 

@@ -1489,7 +1489,7 @@ TInteractiveAttachmentOverrideBound::TInteractiveAttachmentOverrideBound() : m_b
 }
 
 
-void TInteractiveAttachmentOverrideBound::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x1038b690 // STUB: SHH360 0x82426298
+void TInteractiveAttachmentOverrideBound::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x1038b690 // FUNCTION: SHH360 0x82426298
 {
 #ifndef _XBOX
 	if (!m_dStateNames.Length())
@@ -1498,8 +1498,8 @@ void TInteractiveAttachmentOverrideBound::Prop_Serialize(TScriptDef* pScriptDef)
 		m_dAttachmentNames.Add(TIDStringLiteral("Any"));
 #endif
 #ifdef _XBOX
-	pScriptDef->Prop_AddIDStr("State", m_idsStateName, 0)->SetHelpText("Select the State")->nSlayEdPropType = SLAYED_UPDATE_DRAW_INFO;
-	pScriptDef->Prop_AddIDStr("Attachment", m_idsAttachmentName, 0)->SetHelpText("Select the Attachment")->nSlayEdPropType = SLAYED_UPDATE_DRAW_INFO;
+	pScriptDef->Prop_AddIDStr("State", m_idsStateName, 0)->SetHelpText("Select the State");
+	pScriptDef->Prop_AddIDStr("Attachment", m_idsAttachmentName, 0)->SetHelpText("Select the Attachment");
 #else
 	pScriptDef->Prop_AddDataDrpIDStr("State", m_idsStateName, 0, m_dStateNames)->SetHelpText("Select the State")->nSlayEdPropType = SLAYED_UPDATE_DRAW_INFO;
 	pScriptDef->Prop_AddDataDrpIDStr("Attachment", m_idsAttachmentName, 0, m_dAttachmentNames)->SetHelpText("Select the Attachment")->nSlayEdPropType = SLAYED_UPDATE_DRAW_INFO;
@@ -1626,7 +1626,7 @@ TInteractiveAttachmentOverrideFeedback::TInteractiveAttachmentOverrideFeedback()
 }
 
 
-void TInteractiveAttachmentOverrideFeedback::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x1038c5e0 // STUB: SHH360 0x82426648
+void TInteractiveAttachmentOverrideFeedback::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x1038c5e0 // FUNCTION: SHH360 0x82426648
 {
 #ifndef _XBOX
 	if (!m_dStateNames.Length())
@@ -1635,8 +1635,8 @@ void TInteractiveAttachmentOverrideFeedback::Prop_Serialize(TScriptDef* pScriptD
 		m_dAttachmentNames.Add(TIDStringLiteral("Any"));
 #endif
 #ifdef _XBOX
-	pScriptDef->Prop_AddIDStr("State", m_idsStateName, 0)->SetHelpText("Select the State")->nSlayEdPropType = SLAYED_UPDATE_DRAW_INFO;
-	pScriptDef->Prop_AddIDStr("Attachment", m_idsAttachmentName, 0)->SetHelpText("Select the Attachment")->nSlayEdPropType = SLAYED_UPDATE_DRAW_INFO;
+	pScriptDef->Prop_AddIDStr("State", m_idsStateName, 0)->SetHelpText("Select the State");
+	pScriptDef->Prop_AddIDStr("Attachment", m_idsAttachmentName, 0)->SetHelpText("Select the Attachment");
 #else
 	pScriptDef->Prop_AddDataDrpIDStr("State", m_idsStateName, 0, m_dStateNames)->SetHelpText("Select the State")->nSlayEdPropType = SLAYED_UPDATE_DRAW_INFO;
 	pScriptDef->Prop_AddDataDrpIDStr("Attachment", m_idsAttachmentName, 0, m_dAttachmentNames)->SetHelpText("Select the Attachment")->nSlayEdPropType = SLAYED_UPDATE_DRAW_INFO;
@@ -4341,7 +4341,7 @@ TInteractiveItem::TInteractiveItem() // FUNCTION: SHH 0x10399fe0 // FUNCTION: SH
 {
 }
 
-void TInteractiveItem::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x1039a050 // STUB: SHH360 0x8243f0e0
+void TInteractiveItem::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x1039a050 // FUNCTION: SHH360 0x8243f0e0
 {
 	pScriptDef->Prop_AddClassList("Item Type Requirement", m_dItemType, 16, 0, IPickup::GetRTTI())->SetHelpText("Type of IPickup Item");
 
@@ -4352,11 +4352,11 @@ void TInteractiveItem::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0
 
 
 
-
-
+#ifndef _XBOX
 	if (TGO::RunningEditor())
 		pScriptDef->Prop_AddDynDrpStrList("Weapon Name Requirement", m_dWeaponName, 16, 0, TWeaponManager::GetInstance()->GetAllWeaponsList())->SetHelpText("The Name of the IWeapon");
 	else
+#endif
 		pScriptDef->Prop_AddStrList("Weapon Name Requirement", m_dWeaponName, 16, 0)->SetHelpText("The Name of the IWeapon");
 	pScriptDef->Prop_AddInstPtrList("Specific Item Requirement", m_dpSpecificItem, 16, 0)->SetHelpText("Specific IPickup or IWeapon placed in the level.");
 }
@@ -4549,7 +4549,7 @@ void TInteractiveTriggerList::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION
 }
 
 
-void TInteractiveRequirements::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x1039a6f0 // STUB: SHH360 0x8245ed20
+void TInteractiveRequirements::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x1039a6f0 // STUB: SHH360 0x8245ed20 // The item list records an earlier source line on Xbox.
 {
 #ifndef _XBOX
 	if (!m_dStateNames.Length())
@@ -4558,8 +4558,8 @@ void TInteractiveRequirements::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTIO
 		m_dAttachmentNames.Add(TIDStringLiteral("Any"));
 #endif
 #ifdef _XBOX
-	pScriptDef->Prop_AddIDStr("State", m_idsStateName, 0)->SetHelpText("Select the State")->nSlayEdPropType = 2;
-	pScriptDef->Prop_AddIDStr("Attachment", m_idsAttachmentName, 0)->SetHelpText("Select the Attachment")->nSlayEdPropType = 2;
+	pScriptDef->Prop_AddIDStr("State", m_idsStateName, 0)->SetHelpText("Select the State");
+	pScriptDef->Prop_AddIDStr("Attachment", m_idsAttachmentName, 0)->SetHelpText("Select the Attachment");
 #else
 	pScriptDef->Prop_AddDataDrpIDStr("State", m_idsStateName, 0, m_dStateNames)->SetHelpText("Select the State")->nSlayEdPropType = 2;
 	pScriptDef->Prop_AddDataDrpIDStr("Attachment", m_idsAttachmentName, 0, m_dAttachmentNames)->SetHelpText("Select the Attachment")->nSlayEdPropType = 2;
@@ -6208,10 +6208,14 @@ int IInteractiveMesh::SlayEd_Tick(float fElapsed) // FUNCTION: SHH 0x103a6740 //
 }
 
 
-void IInteractiveMesh::Trigger() // FUNCTION: SHH 0x103a67b0 // STUB: SHH360 0x824854b0
+void IInteractiveMesh::Trigger() // FUNCTION: SHH 0x103a67b0 // FUNCTION: SHH360 0x824854b0
 {
 	Parent::Trigger();
+#ifdef _XBOX
+	ICharacter* pChar = rtti_cast<ICharacter>(m_pPreviousTrigger);
+#else
 	ICharacter* pChar = rtti_cast<ICharacter>((IObject*)m_pPreviousTrigger);
+#endif
 	if (pChar)
 	{
 		TVector vCharPos = pChar->Mtx_GetPosition();
@@ -6234,10 +6238,6 @@ void IInteractiveMesh::Trigger() // FUNCTION: SHH 0x103a67b0 // STUB: SHH360 0x8
 		StartInteraction(pChar->GetID(), -1, nStateIndex, nBestIndex, false, false);
 	}
 }
-
-
-
-
 
 void IInteractiveMesh::Ghost() // FUNCTION: SHH 0x103a6a40 // FUNCTION: SHH360 0x8243b048
 {
@@ -6412,7 +6412,7 @@ void IInteractiveMesh::ResetState() // FUNCTION: SHH 0x103a75c0 // FUNCTION: SHH
 
 
 #include "PC/StdMathMatrix_pc.hpp"
-void IInteractiveMesh::Prop_Serialize() // FUNCTION: SHH 0x103a6cb0 // STUB: SHH360 0x82464388
+void IInteractiveMesh::Prop_Serialize() // FUNCTION: SHH 0x103a6cb0 // STUB: SHH360 0x82464388 // The Xbox group lists use different source lines and registration order.
 {
 	IMesh::Prop_Serialize();
 #ifndef _XBOX
@@ -6426,9 +6426,9 @@ void IInteractiveMesh::Prop_Serialize() // FUNCTION: SHH 0x103a6cb0 // STUB: SHH
 
 
 #ifdef _XBOX
-	GetClassScriptDef()->Prop_AddIDStr("Mesh Type", m_idsType, 0)->SetHelpText("Select the Type of mesh")->nSlayEdPropType = 2;
-	GetClassScriptDef()->Prop_AddIDStr("Mesh State", m_idsState, 0)->SetHelpText("Select the start State of mesh")->nSlayEdPropType = 2;
-	GetClassScriptDef()->Prop_AddIDStrList("Selectable Profile", m_dProfileName, 0x10, 0)->SetHelpText("Add this profile to this IMS")->nSlayEdPropType = 2;
+	GetClassScriptDef()->Prop_AddIDStr("Mesh Type", m_idsType, 0)->SetHelpText("Select the Type of mesh");
+	GetClassScriptDef()->Prop_AddIDStr("Mesh State", m_idsState, 0)->SetHelpText("Select the start State of mesh");
+	GetClassScriptDef()->Prop_AddIDStrList("Selectable Profile", m_dProfileName, 0x10, 0)->SetHelpText("Add this profile to this IMS");
 #else
 	GetClassScriptDef()->Prop_AddDataDrpIDStr("Mesh Type", m_idsType, 0, m_dTypeNames)->SetHelpText("Select the Type of mesh")->nSlayEdPropType = 2;
 	GetClassScriptDef()->Prop_AddDataDrpIDStr("Mesh State", m_idsState, 0, m_dStateNames)->SetHelpText("Select the start State of mesh")->nSlayEdPropType = 2;
@@ -11276,7 +11276,7 @@ const TInteractiveMeshNPCSettings& IInteractiveMesh::GetNPCSettings() const // F
 	return m_pType->m_NPCSettings;
 }
 
-void IInteractiveMesh::UpdateNavmeshState(bool bFirstInit) // FUNCTION: SHH 0x103c3550 // STUB: SHH360 0x82437048
+void IInteractiveMesh::UpdateNavmeshState(bool bFirstInit) // FUNCTION: SHH 0x103c3550 // STUB: SHH360 0x82437048 // The end position transform reverses the multiply operands of one fmadds.
 {
 	if (!TNavMesh::GetSingleton())
 		return;
@@ -11318,8 +11318,14 @@ void IInteractiveMesh::UpdateNavmeshState(bool bFirstInit) // FUNCTION: SHH 0x10
 			}
 			if (bFound)
 			{
+#ifdef _XBOX
+				TVector vStartWorld, vEndWorld;
+				Matrix4Transform(&vStartWorld, &Mtx_GetWorld(), &vStartPosLocal);
+				Matrix4Transform(&vEndWorld, &Mtx_GetWorld(), &vEndPosLocal);
+#else
 				TVector vStartWorld = Mtx_GetWorld() * vStartPosLocal;
 				TVector vEndWorld = Mtx_GetWorld() * vEndPosLocal;
+#endif
 				TAIPath path;
 				if (TAIMgr::GetPathFinder()->FindPath(((ICharacter*)TGO::GetPlayer())->GetAI(), vStartWorld, vEndWorld, path, PATHTYPE_INVALID))
 				{
@@ -11352,7 +11358,7 @@ IInteractiveMeshTrigger::IInteractiveMeshTrigger() : m_pIMS(0), m_bActivateObjec
 	m_idsChangeState = TIDStringLiteral("None");
 }
 
-void IInteractiveMeshTrigger::Prop_Serialize() // FUNCTION: SHH 0x103c3cb0 // STUB: SHH360 0x8243fbf0
+void IInteractiveMeshTrigger::Prop_Serialize() // FUNCTION: SHH 0x103c3cb0 // FUNCTION: SHH360 0x8243fbf0
 {
 	Parent::Prop_Serialize();
 #ifndef _XBOX
@@ -11374,8 +11380,8 @@ void IInteractiveMeshTrigger::Prop_Serialize() // FUNCTION: SHH 0x103c3cb0 // ST
 	GetClassScriptDef()->Prop_AddBool("Disallow NPC to Use", m_bDisallowNPCUse, 0)->SetHelpText("Set this and the IMS will no longer allow the player to use it.");
 	GetClassScriptDef()->Prop_AddBool("Interrupt", m_bInterrupt, 0)->SetHelpText("This will interupt anyone using the IMS. In other words if any character is using the IMS they will disengage.");
 #ifdef _XBOX
-	GetClassScriptDef()->Prop_AddIDStr("Change To Type", m_idsChangeType, 0)->SetHelpText("Select the Type of mesh. NOTE: to change the type you MUST choose a state")->nSlayEdPropType = SLAYED_UPDATE_DRAW_INFO;
-	GetClassScriptDef()->Prop_AddIDStr("Change To State", m_idsChangeState, 0)->SetHelpText("Select the State of mesh")->nSlayEdPropType = SLAYED_UPDATE_DRAW_INFO;
+	GetClassScriptDef()->Prop_AddIDStr("Change To Type", m_idsChangeType, 0)->SetHelpText("Select the Type of mesh. NOTE: to change the type you MUST choose a state");
+	GetClassScriptDef()->Prop_AddIDStr("Change To State", m_idsChangeState, 0)->SetHelpText("Select the State of mesh");
 #else
 	GetClassScriptDef()->Prop_AddDataDrpIDStr("Change To Type", m_idsChangeType, 0, m_dTypeNames)->SetHelpText("Select the Type of mesh. NOTE: to change the type you MUST choose a state")->nSlayEdPropType = SLAYED_UPDATE_DRAW_INFO;
 	GetClassScriptDef()->Prop_AddDataDrpIDStr("Change To State", m_idsChangeState, 0, m_dStateNames)->SetHelpText("Select the State of mesh")->nSlayEdPropType = SLAYED_UPDATE_DRAW_INFO;

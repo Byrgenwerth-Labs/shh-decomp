@@ -424,11 +424,15 @@ void TNavMeshOccupier::BlockNavMesh(IObject* pObj) // FUNCTION: SHH 0x1032d250 /
 
 
 
-void TNavMeshOccupier::ProcessBlockedNodes(IObject* pObj) // FUNCTION: SHH 0x1032ddc0 // STUB: SHH360 0x823f91b0
+void TNavMeshOccupier::ProcessBlockedNodes(IObject* pObj) // FUNCTION: SHH 0x1032ddc0 // FUNCTION: SHH360 0x823f91b0
 {
 	GCORE_PUSH_TIMER("ProcessBlockedNodes");
 	TNavMesh* pNavMesh = TNavMesh::GetInstance();
 	TCollision coll;
+#ifdef _XBOX
+	TVector vMidPoint;
+	TVector vEdgeDir;
+#endif
 	bool bFoundValid = false;
 	static TArray<unsigned int> dFacePathNodes;
 	TArray<TNM_PathNode>& dPathNodes = TNMPathNodeManager::GetPathNodeList();
@@ -470,6 +474,49 @@ void TNavMeshOccupier::ProcessBlockedNodes(IObject* pObj) // FUNCTION: SHH 0x103
 				}
 			}
 			pNode->m_flags &= ~1;
+#ifdef _XBOX
+			const TVector& v1 = pArea->m_VertList[edge.m_nV[0]];
+			const TVector& v2 = pArea->m_VertList[edge.m_nV[1]];
+			vMidPoint = v1 + (v2 - v1) * 0.5f;
+			bool bAllowNodeBlockage = true;
+			IObject* pHitObj = 0;
+			int testPhysicsFlags = 0x18;
+			if (TGO::TestCollision_LineTrace(coll, vMidPoint, vMidPoint + TVector(0.0f, 36.0f, 0.0f), m_fNodeShiftEdgeBuffer, testPhysicsFlags, &pHitObj, 0))
+			{
+				bFoundValid = false;
+				vEdgeDir = (v2 - v1).Normal();
+				TVector vPoint1 = v1 + vEdgeDir * m_fNodeShiftEdgeBuffer;
+				TVector vPoint2 = v2 + (-vEdgeDir) * m_fNodeShiftEdgeBuffer;
+				TVector vPointAux = TVector::ZERO;
+				if (pObj->managerFlags & 0x4000)
+				{
+					static TIDString idsStateOpenLeft = TIDStringLiteral("OpenLeft");
+					static TIDString idsStateOpenRight = TIDStringLiteral("OpenRight");
+					IInteractiveMesh* pIMS = rtti_cast<IInteractiveMesh>(pObj);
+					if (pIMS && pIMS->m_pMeshAttachment &&
+						(pIMS->m_idsState == idsStateOpenLeft || pIMS->m_idsState == idsStateOpenRight))
+					{
+						bAllowNodeBlockage = false;
+						TMatrix4 mIMSWorld = pIMS->m_pMeshAttachment->GetWorld();
+						TVector vEdge1 = v1;
+						TVector vEdge2 = v2;
+						vEdge1.y = vEdge2.y = 0.0f;
+						TVector vIMS1 = mIMSWorld.rl - mIMSWorld.rx * 500.0f;
+						TVector vIMS2 = mIMSWorld.rl + mIMSWorld.rx * 500.0f;
+						vIMS1.y = vIMS2.y = 0.0f;
+						TLineSegment segEdge(vEdge1, vEdge2);
+						TLineSegment segIMS(vIMS1, vIMS2);
+						TVector vIntersectPos;
+						if (segEdge.Intersect(segIMS, vIntersectPos))
+						{
+							vIntersectPos.y = v1.y;
+							vPointAux = vIntersectPos;
+						}
+					}
+				}
+				TVector vValidPos;
+				if (vPointAux.IsNonZero() && !TGO::TestCollision_LineTrace(coll, vPointAux, vPointAux + TVector(0.0f, 36.0f, 0.0f), m_fNodeShiftEdgeBuffer, testPhysicsFlags, &pHitObj, 0))
+#else
 			unsigned int nV1 = edge.m_nV[0];
 			TVector& v1 = pArea->m_VertList.At(nV1);
 			unsigned int nV2 = edge.m_nV[1];
@@ -492,10 +539,10 @@ void TNavMeshOccupier::ProcessBlockedNodes(IObject* pObj) // FUNCTION: SHH 0x103
 					}
 				}
 			}
-			bool bCanBlock = true;
+			bool bAllowNodeBlockage = true;
 			IObject* pHitObj = 0;
-			unsigned int collFlags = 0x18;
-			if (bOpenDoor || TGO::TestCollision_LineTrace(coll, vMidPoint, vMidPoint + TVector(0.0f, 36.0f, 0.0f), m_fNodeShiftEdgeBuffer, collFlags, &pHitObj, 0))
+			unsigned int testPhysicsFlags = 0x18;
+			if (bOpenDoor || TGO::TestCollision_LineTrace(coll, vMidPoint, vMidPoint + TVector(0.0f, 36.0f, 0.0f), m_fNodeShiftEdgeBuffer, testPhysicsFlags, &pHitObj, 0))
 			{
 				bFoundValid = false;
 				vEdgeDir = (v2 - v1).Normal();
@@ -504,7 +551,7 @@ void TNavMeshOccupier::ProcessBlockedNodes(IObject* pObj) // FUNCTION: SHH 0x103
 				TVector vPointAux = TVector::ZERO;
 				if (bOpenDoor)
 				{
-					bCanBlock = false;
+					bAllowNodeBlockage = false;
 					TMatrix4 mIMSWorld = pIMS->m_pMeshAttachment->GetWorld();
 					TVector vEdge1 = v1;
 					TVector vEdge2 = v2;
@@ -522,17 +569,18 @@ void TNavMeshOccupier::ProcessBlockedNodes(IObject* pObj) // FUNCTION: SHH 0x103
 					}
 				}
 				TVector vValidPos;
-				if (vPointAux.IsNonZero() && !TGO::TestCollision_LineTrace(coll, vPointAux, vPointAux + TVector(0.0f, 36.0f, 0.0f), m_fNodeShiftEdgeBuffer * 0.5f, collFlags, &pHitObj, 0))
+				if (vPointAux.IsNonZero() && !TGO::TestCollision_LineTrace(coll, vPointAux, vPointAux + TVector(0.0f, 36.0f, 0.0f), m_fNodeShiftEdgeBuffer * 0.5f, testPhysicsFlags, &pHitObj, 0))
+#endif
 				{
 					bFoundValid = true;
 					vValidPos = vPointAux;
 				}
-				else if (!TGO::TestCollision_LineTrace(coll, vPoint1, vPoint1 + TVector(0.0f, 36.0f, 0.0f), m_fNodeShiftEdgeBuffer, collFlags, &pHitObj, 0))
+				else if (!TGO::TestCollision_LineTrace(coll, vPoint1, vPoint1 + TVector(0.0f, 36.0f, 0.0f), m_fNodeShiftEdgeBuffer, testPhysicsFlags, &pHitObj, 0))
 				{
 					bFoundValid = true;
 					vValidPos = vPoint1;
 				}
-				else if (!TGO::TestCollision_LineTrace(coll, vPoint2, vPoint2 + TVector(0.0f, 36.0f, 0.0f), m_fNodeShiftEdgeBuffer, collFlags, &pHitObj, 0))
+				else if (!TGO::TestCollision_LineTrace(coll, vPoint2, vPoint2 + TVector(0.0f, 36.0f, 0.0f), m_fNodeShiftEdgeBuffer, testPhysicsFlags, &pHitObj, 0))
 				{
 					bFoundValid = true;
 					vValidPos = vPoint2;
@@ -542,7 +590,7 @@ void TNavMeshOccupier::ProcessBlockedNodes(IObject* pObj) // FUNCTION: SHH 0x103
 					pNode->m_vLocation = vValidPos;
 					pNode->m_flags |= 4;
 				}
-				else if (bCanBlock)
+				else if (bAllowNodeBlockage)
 				{
 					pNode->m_flags |= 1;
 				}
@@ -573,57 +621,9 @@ void TNavMeshOccupier::ProcessBlockedNodes(IObject* pObj) // FUNCTION: SHH 0x103
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+#ifdef _XBOX
+	GCORE_POP_TIMER();
+#else
 
 
 
@@ -636,8 +636,8 @@ void TNavMeshOccupier::ProcessBlockedNodes(IObject* pObj) // FUNCTION: SHH 0x103
 
 
 	GCORE_POP_TIMER();
+#endif
 }
-
 
 
 
@@ -1086,8 +1086,8 @@ template IInteractiveMesh* rtti_cast<IInteractiveMesh>(TRTTI*);
 // FUNCTION: SHH360 0x823f7f90 ??$UninitializedCopy@PAUTNMFaceLocater@@PAU1@@opt@@YAXPAUTNMFaceLocater@@00@Z
 // FUNCTION: SHH360 0x823f80e8 ??$Move@PAUTNMFaceLocater@@PAU1@@opt@@YAXPAUTNMFaceLocater@@00@Z
 
-// FUNCTION: SHH360 0x832de5d0 static ??__FidsStateOpenRight@?BG@??ProcessBlockedNodes@TNavMeshOccupier@@QAAXPAUIObject@@@Z@YAXXZ
-// FUNCTION: SHH360 0x832de5e0 static ??__FidsStateOpenLeft@?BG@??ProcessBlockedNodes@TNavMeshOccupier@@QAAXPAUIObject@@@Z@YAXXZ
+// FUNCTION: SHH360 0x832de5d0 static ??__FidsStateOpenRight@?BJ@??ProcessBlockedNodes@TNavMeshOccupier@@QAAXPAUIObject@@@Z@YAXXZ
+// FUNCTION: SHH360 0x832de5e0 static ??__FidsStateOpenLeft@?BJ@??ProcessBlockedNodes@TNavMeshOccupier@@QAAXPAUIObject@@@Z@YAXXZ
 // FUNCTION: SHH360 0x832de5f0 static ??__Ffaceverts@?M@??NavFaceObjOverlapCallback@@YAXPAUTAIAStarNodeNavMeshFace@@PAX@Z@YAXXZ
 // FUNCTION: SHH360 0x832de600 static ??__Ffaceverts@?3??FindNearestFace@TNavMeshOccupier@@QAAXPAUIObject@@@Z@YAXXZ
 // FUNCTION: SHH360 0x832de610 static ??__FdUniqueEdges@?1??ProcessBlockedNodes@TNavMeshOccupier@@QAAXPAUIObject@@@Z@YAXXZ

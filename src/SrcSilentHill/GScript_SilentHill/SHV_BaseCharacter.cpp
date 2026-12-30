@@ -2892,7 +2892,7 @@ float char_script_BaseCharacter::Nav_UpdateAccel(float rCurNav, float rLastNav) 
 static float s_fMouseTurnScale = 2800.0f;
 #endif
 static float s_fMouseHorizScale = -80.0f;
-void char_script_BaseCharacter::Nav_UpdateRotation() // FUNCTION: SHH 0x10acdc70 // STUB: SHH360 0x82dd7f78
+void char_script_BaseCharacter::Nav_UpdateRotation() // FUNCTION: SHH 0x10acdc70 // STUB: SHH360 0x82dd7f78 // The prototype inlines the six-category bit field constructor and calls Set once.
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_BaseCharacter);
 	const bool bPlayerControlled = c.Player_Controlled();
@@ -2974,7 +2974,7 @@ void char_script_BaseCharacter::Nav_UpdateRotation() // FUNCTION: SHH 0x10acdc70
 				float extraRotation = 0.0f;
 				if (bStickInNavState && bBumpAllowNav)
 				{
-					extraRotation = c.GetElapsed() * c.replicatedControls.ctrlX * 100.0 * 0.05f;
+					extraRotation = c.GetElapsed() * c.replicatedControls.ctrlX * GCORE_REAL(100.0) * 0.05f;
 					c.RotateFacing(extraRotation);
 					c.SetIntendedFacingDir(c.grCharFacingDir(0));
 				}
@@ -3064,6 +3064,18 @@ void char_script_BaseCharacter::Nav_UpdateRotation() // FUNCTION: SHH 0x10acdc70
 		{
 			c.SetTurnScale((rAbsAngleDelta / 180.0f) * rCtrlSpeed);
 		}
+#ifdef _XBOX
+		if (c.GetTurnScale() == 0.0f)
+		{
+			c.ResetIntendedFacingDir();
+			c.Turn_Duration = 0;
+		}
+		else if (c.IsCurSequence(c.sTurnL_Precision) || c.IsCurSequence(c.sTurnR_Precision) || c.IsCurSequence(c.sTurnL_Stalk) || c.IsCurSequence(c.sTurnR_Stalk) || c.IsCurSequence(c.sTurnL_Hurt) || c.IsCurSequence(c.sTurnR_Hurt) || c.IsCurSequence(c.sTurnL_Wade) || c.IsCurSequence(c.sTurnR_Wade) || c.IsCurSequence(c.sTurnL) || c.IsCurSequence(c.sTurnR))
+		{
+			const float rAnimSpeed = (bPlayerControlled && bCameraLocked) ? 2.0f : ((c.Turn_AnimSpeed_Max - c.Turn_AnimSpeed_Min) * c.GetTurnScale() + c.Turn_AnimSpeed_Min);
+			c.Anim_SetSpeed(rAnimSpeed, 0);
+		}
+#endif
 		float rSpeedMin = 0.0f;
 		float rSpeedRange = 0.0f;
 		if (c.replicatedControls.ctrlSpeed < c.Walk_Stick_Min)
@@ -3102,6 +3114,7 @@ void char_script_BaseCharacter::Nav_UpdateRotation() // FUNCTION: SHH 0x10acdc70
 			rTurnSpeed = c.GetTurnScale() * rSpeedRange + rSpeedMin;
 		}
 		c.SetTurnSpeed(rTurnSpeed);
+#ifndef _XBOX
 		if (c.GetTurnScale() == 0.0f)
 		{
 			c.ResetIntendedFacingDir();
@@ -3112,6 +3125,7 @@ void char_script_BaseCharacter::Nav_UpdateRotation() // FUNCTION: SHH 0x10acdc70
 			const float rAnimSpeed = (bPlayerControlled && bCameraLocked) ? 2.0 : ((c.Turn_AnimSpeed_Max - c.Turn_AnimSpeed_Min) * c.GetTurnScale() + c.Turn_AnimSpeed_Min);
 			c.Anim_SetSpeed(rAnimSpeed, 0);
 		}
+#endif
 		if (!c.IsSqCat(TBitField<96>(_sqcat_attack, _sqcat_reaction, _sqcat_grab, _sqcat_grabreact, _sqcat_block, _sqcat_counter), 0) && rAbsAngleDelta != 0.0f)
 		{
 			if (c.GetCurrentState() && c.GetCurrentState()->GetScore() == 6 && c.PrecisionMode == 0)
@@ -3120,10 +3134,14 @@ void char_script_BaseCharacter::Nav_UpdateRotation() // FUNCTION: SHH 0x10acdc70
 				vIntendedFacing.y = 0.0f;
 				c.SetIntendedFacingDir(vIntendedFacing);
 			}
+#ifdef _XBOX
+			c.Rotate_TowardsFacing(c.IntendedFacingDir(), c.GetTurnSpeed(), false, false);
+#else
 			if (MAbs(c.AI_GetAngleToFacing(c.IntendedFacingDir())) > 5.0f)
 			{
 				c.Rotate_TowardsFacing(c.IntendedFacingDir(), c.GetTurnSpeed(), false, false);
 			}
+#endif
 		}
 	}
 	if (!bInPrecision)
@@ -3174,12 +3192,6 @@ void char_script_BaseCharacter::Nav_UpdateBlendRatio() // FUNCTION: SHH 0x10acf8
 	c.Nav_UpdateOmniBlend();
 
 
-
-
-
-
-
-
 }
 
 
@@ -3219,18 +3231,6 @@ bool char_script_BaseCharacter::Nav_PushCharacters(float rNudgeDist, float rRadi
 		dCharacters[i]->Phys_Nudge(vNudgeDir.x, 0.0f, vNudgeDir.z);
 	}
 	return bPushedACharacter;
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
