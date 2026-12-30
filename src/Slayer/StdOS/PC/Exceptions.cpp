@@ -1123,50 +1123,50 @@ void ImagehlpStackWalk(CONTEXT* context) // FUNCTION: SHH 0x10c0ece0 // Follows 
 
 
 
+#else
+void LogOtherCrashInfo() // FUNCTION: SHH360 0x82c52440
+{
+	if (TTimerManager::GetTimerContext())
+	{
+		const char* dDesc[3];
+		int count;
+		TTimerManager::GetTimerStack(dDesc, count, 3);
+		for (int i = 0; i < count; ++i)
+		{
+			IStandard->base.pLog(TErrorString("TMR %s\r\n", dDesc[i]).GetBuffer());
+		}
+	}
 
+	{
+		const char* dDesc[2];
+		int count;
+		G_GetMemoryStack(dDesc, count, 2);
+		for (int i = 0; i < count; ++i)
+		{
+			IStandard->base.pLog(TErrorString("MEM %s\r\n", dDesc[i]).GetBuffer());
+		}
+	}
 
+	if (IStandard->base.pIF->context.m_crashArea == CRASH_UNDEFINED)
+	{
+		IStandard->base.pLog(TErrorString("[?]\r\n").GetBuffer());
+	}
+	else
+	{
+		IStandard->base.pLog(TErrorString("[%d, %s, 0x%08X]\r\n",
+			IStandard->base.pIF->context.m_crashArea,
+			IStandard->base.pIF->context.m_pCrashData,
+			IStandard->base.pIF->context.m_crashId).GetBuffer());
+	}
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+	if (IStandard->base.pIF->tickCrashId)
+	{
+		IStandard->base.pLog(TErrorString("TCK[%d, %s, 0x%08X]\r\n",
+			IStandard->base.pIF->tickCrashArea,
+			IStandard->base.pIF->pTickCrashName ? IStandard->base.pIF->pTickCrashName : "?",
+			IStandard->base.pIF->tickCrashId).GetBuffer());
+	}
+}
 
 
 
@@ -1447,12 +1447,6 @@ void LogCallStack(unsigned long CrashPtr, void* ESP_MAX, unsigned int ExceptionC
 
 
 
-
-
-
-
-
-
 #ifndef _XBOX
 EXCEPTION_DISPOSITION __cdecl _except_handler(EXCEPTION_RECORD* record, void*, CONTEXT* context, void*) // FUNCTION: SHH 0x10c0f550
 {
@@ -1486,8 +1480,12 @@ long WINAPI SlayerExceptionHandler(EXCEPTION_POINTERS* ExceptionInfo) // FUNCTIO
 
 	if (!TExceptionHandler::IsDebuggerPresent() && TExceptionHandler::IsExceptionHandlingEnabled())
 	{
+#ifdef _XBOX
+		TExceptionHandledEnabled handling(false);
+#else
 		bool wasEnabled = TExceptionHandler::IsExceptionHandlingEnabled();
 		TExceptionHandler::EnableExceptionHandling(false);
+#endif
 		switch (ExceptionInfo->ExceptionRecord->ExceptionCode)
 		{
 		case EXCEPTION_ACCESS_VIOLATION:
@@ -1513,8 +1511,10 @@ long WINAPI SlayerExceptionHandler(EXCEPTION_POINTERS* ExceptionInfo) // FUNCTIO
 		case EXCEPTION_STACK_OVERFLOW:
 			_except_handler(ExceptionInfo->ExceptionRecord, ExceptionInfo->ExceptionRecord->ExceptionAddress, ExceptionInfo->ContextRecord, 0);
 			break;
-}
+		}
+#ifndef _XBOX
 		TExceptionHandler::EnableExceptionHandling(wasEnabled);
+#endif
 	}
 	return EXCEPTION_CONTINUE_SEARCH;
 }

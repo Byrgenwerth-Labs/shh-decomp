@@ -2619,8 +2619,180 @@ bool TConsoleCommandAddAmmoToWeapon::Execute(const TArray<TString>& dArgs) // FU
 
 
 
+#ifdef _XBOX
+#include "../../Slayer/StdOS/PC/StdThreading_PCXbox.h"
+#include <direct.h>
+#include <stdio.h>
+
+struct TDiskAccess
+{
+	bool execute;
+	int success;
+	char copySrc[128];
+	char copyDst[128];
+	char makeDir[128];
+	char seekFile[128];
+
+	TDiskAccess() // FUNCTION: SHH360 0x82288d60
+	{
+		MemSet(this, 0, sizeof(*this));
+	}
+	static unsigned long Execute(void* lpParameter);
+};
+
+// GLOBAL: SHH360 0x83428e80
+TDiskAccess g_disk; // FUNCTION: SHH360 0x8318ce60 static ??__Eg_disk@@YAXXZ
+
+static void L_MakeDir(char* buffer) // FUNCTION: SHH360 0x82288d98 static L_MakeDir
+{
+	if (_mkdir(buffer) != 0)
+	{
+		char newBuffer[256];
+		StrCpy(newBuffer, buffer);
+		int i = StrLen(newBuffer) - 1;
+		while (i >= 0 && newBuffer[i] != '\\')
+			--i;
+		if (i >= 0)
+			newBuffer[i] = 0;
+		// The original retries even if there was no parent separator.
+		L_MakeDir(newBuffer);
+		_mkdir(buffer);
+	}
+}
+unsigned long TDiskAccess::Execute(void* lpParameter) // FUNCTION: SHH360 0x82288e50
+{
+	for (;;)
+	{
+		if (g_disk.execute)
+		{
+			if (g_disk.copySrc[0])
+			{
+				if (CopyFile(g_disk.copySrc, g_disk.copyDst, false))
+					++g_disk.success;
+				g_disk.copySrc[0] = 0;
+			}
+			else if (g_disk.makeDir[0])
+			{
+				++g_disk.success;
+				L_MakeDir(g_disk.makeDir);
+				g_disk.makeDir[0] = 0;
+			}
+			else if (g_disk.seekFile[0])
+			{
+				if (FILE* file = fopen(g_disk.seekFile, "rb"))
+				{
+					fclose(file);
+					++g_disk.success;
+				}
+				g_disk.seekFile[0] = 0;
+			}
+		}
+		else
+			Sleep(20); // The original leaves execute set after a request.
+	}
+}
 
 
+// A single worker serves the disk commands for the lifetime of the game.
+
+bool TConsoleCommandDisk::Execute(const TArray<TString>& dArguments) // FUNCTION: SHH360 0x82294490
+{
+	static bool initialized = false;
+	if (!initialized)
+	{
+		new TThread(TDiskAccess::Execute, 0, "Xbox360 DiskAccess Thread", TThread::PRIORITY_NORMAL, 0, 16384, 0);
+		initialized = true;
+	}
+
+	if (dArguments.Length() >= 2)
+	{
+		if (StrICmp(*dArguments[1], "dir") == 0)
+		{
+			TString find("d:\\");
+			if (dArguments.Length() >= 3)
+				find = dArguments[2];
+
+			TArray<TRefFile*> dFile;
+			IStandard->base.pIF->lpConsole->printf(TString("Directory of '%s'", *find));
+
+			if (Dir_Find(dFile, TString("%s*.*", *find), true, true, false))
+			{
+				for (int i = 0; i < dFile.Length(); ++i)
+				{
+					if (dFile[i]->attr & TRefFile::Directory)
+						IStandard->base.pIF->lpConsole->printf(TString("[%s]", *dFile[i]->name));
+					else
+						IStandard->base.pIF->lpConsole->printf(dFile[i]->name);
+				}
+				ClearAndDelete(dFile);
+			}
+			else
+				IStandard->base.pIF->lpConsole->printf("--> Unable to search dir");
+
+			return true;
+		}
+
+		if (StrICmp(*dArguments[1], "copy") == 0)
+		{
+			if (dArguments.Length() < 3)
+			{
+				IStandard->base.pIF->lpConsole->printf("No file to copy has been specified!");
+				return true;
+			}
+
+			TString src("d:\\%s", *dArguments[2]);
+			TString dst("z:\\%s", *dArguments[2]);
+			StrCpy(g_disk.copySrc, *src);
+			StrCpy(g_disk.copyDst, *dst);
+			g_disk.execute = true;
+
+			IStandard->base.pIF->lpConsole->printf("--> Launched file copy");
+			return true;
+		}
+
+		if (StrICmp(*dArguments[1], "md") == 0)
+		{
+			if (dArguments.Length() < 3)
+			{
+				IStandard->base.pIF->lpConsole->printf("No directory to create has been specified!");
+				return true;
+			}
+
+			TString src("z:\\%s", *dArguments[2]);
+			StrCpy(g_disk.makeDir, *src);
+			g_disk.execute = true;
+
+			IStandard->base.pIF->lpConsole->printf("--> Launched make directory");
+			return true;
+		}
+
+		if (StrICmp(*dArguments[1], "seek") == 0)
+		{
+			if (dArguments.Length() < 3)
+			{
+				IStandard->base.pIF->lpConsole->printf("No file to seek has been specified!");
+				return true;
+			}
+
+			StrCpy(g_disk.seekFile, *dArguments[2]);
+			g_disk.execute = true;
+
+			IStandard->base.pIF->lpConsole->printf("--> Launched seek");
+			return true;
+		}
+	}
+
+	IStandard->base.pIF->lpConsole->printf("Disk commands:");
+	IStandard->base.pIF->lpConsole->printf("...dir");
+	IStandard->base.pIF->lpConsole->printf("...copy");
+	IStandard->base.pIF->lpConsole->printf("...md");
+	IStandard->base.pIF->lpConsole->printf("...seek");
+
+	IStandard->base.pIF->lpConsole->printf(TString("[%d successful commands]", g_disk.success));
+
+	return true;
+}
+#endif
 #include "StdHashString.h"
 #include "StdDynArray.hpp"
 #include "StdContainerManager.h"

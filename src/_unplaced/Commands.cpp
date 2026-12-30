@@ -78,6 +78,173 @@ const TIDString g_idsCommandSkipCutscene = TIDStringLiteral("COMMAND_SKIP_CUTSCE
 const TIDString g_idsCommandToggleRun = TIDStringLiteral("COMMAND_TOGGLERUN");
 const TIDString g_idsCommandCrouch = TIDStringLiteral("COMMAND_CROUCH");
 
+#ifdef _XBOX
+COMMAND TIDStringToCommand(const TIDString& idsCommand) // FUNCTION: SHH360 0x823d51b8
+{
+	if (idsCommand == g_idsCommandInvalid) return COMMAND_INVALID;
+	else if (idsCommand == g_idsCommandForward) return COMMAND_FORWARD;
+	else if (idsCommand == g_idsCommandBackward) return COMMAND_BACKWARD;
+	else if (idsCommand == g_idsCommandLeft) return COMMAND_LEFT;
+	else if (idsCommand == g_idsCommandRight) return COMMAND_RIGHT;
+	else if (idsCommand == g_idsCommandPunch) return COMMAND_PUNCH;
+	else if (idsCommand == g_idsCommandKick) return COMMAND_KICK;
+	else if (idsCommand == g_idsCommandJump) return COMMAND_JUMP;
+	else if (idsCommand == g_idsCommandStalk) return COMMAND_STALK;
+	else if (idsCommand == g_idsCommandBlock) return COMMAND_BLOCK;
+	else if (idsCommand == g_idsCommandUse) return COMMAND_USE;
+	else if (idsCommand == g_idsCommandReload) return COMMAND_RELOAD;
+	else if (idsCommand == g_idsCommandInventory) return COMMAND_INVENTORY;
+	else if (idsCommand == g_idsCommandInventoryPrev) return COMMAND_INVENTORY_PREV;
+	else if (idsCommand == g_idsCommandInventoryNext) return COMMAND_INVENTORY_NEXT;
+	else if (idsCommand == g_idsCommandInventoryUse) return COMMAND_INVENTORY_USE;
+	else if (idsCommand == g_idsCommandInventoryExamine) return COMMAND_INVENTORY_EXAMINE;
+	else if (idsCommand == g_idsCommandInventorySelect) return COMMAND_INVENTORY_SELECT;
+	else if (idsCommand == g_idsCommandInventoryExit) return COMMAND_INVENTORY_EXIT;
+	else if (idsCommand == g_idsCommandCamera) return COMMAND_CAMERA;
+	else if (idsCommand == g_idsCommandCameraX) return COMMAND_CAMERA_X;
+	else if (idsCommand == g_idsCommandCameraY) return COMMAND_CAMERA_Y;
+	else if (idsCommand == g_idsCommandCameraZ) return COMMAND_CAMERA_Z;
+	else if (idsCommand == g_idsCommandGameStart) return COMMAND_GAME_START;
+	else if (idsCommand == g_idsCommandGameBack) return COMMAND_GAME_BACK;
+	else if (idsCommand == g_idsCommandExt1) return COMMAND_EXT_1;
+	else if (idsCommand == g_idsCommandExt2) return COMMAND_EXT_2;
+
+	else if (idsCommand == g_idsCommandExt3) return COMMAND_EXT_3;
+	else if (idsCommand == g_idsCommandExt4) return COMMAND_EXT_4;
+	else if (idsCommand == g_idsCommandExt5) return COMMAND_EXT_5;
+	else if (idsCommand == g_idsCommandExt6) return COMMAND_EXT_6;
+
+	else if (idsCommand == g_idsCommandExt7) return COMMAND_EXT_7;
+	else if (idsCommand == g_idsCommandExt8) return COMMAND_EXT_8;
+
+	else if (idsCommand == g_idsCommandPeekLeft) return COMMAND_PEEK_LEFT;
+	else if (idsCommand == g_idsCommandPeekRight) return COMMAND_PEEK_RIGHT;
+	else if (idsCommand == g_idsCommandRoll) return COMMAND_ROLL;
+
+	else if (idsCommand == g_idsCommandCameraLeft) return COMMAND_CAMERA_LEFT;
+	else if (idsCommand == g_idsCommandCameraRight) return COMMAND_CAMERA_RIGHT;
+	else if (idsCommand == g_idsCommandShowHud) return COMMAND_SHOWHUD;
+	else if (idsCommand == g_idsCommandUILeft) return COMMAND_UI_LEFT;
+	else if (idsCommand == g_idsCommandUIRight) return COMMAND_UI_RIGHT;
+	else if (idsCommand == g_idsCommandUIUp) return COMMAND_UI_UP;
+	else if (idsCommand == g_idsCommandUIDown) return COMMAND_UI_DOWN;
+	else if (idsCommand == g_idsCommandUISelect) return COMMAND_UI_SELECT;
+	else if (idsCommand == g_idsCommandUIDelete) return COMMAND_UI_DELETE;
+	else if (idsCommand == g_idsCommandUIStart) return COMMAND_UI_START;
+	else if (idsCommand == g_idsCommandUIBack) return COMMAND_UI_BACK;
+	else if (idsCommand == g_idsCommandUITabNext) return COMMAND_UI_TABNEXT;
+	else if (idsCommand == g_idsCommandUITabPrev) return COMMAND_UI_TABPREV;
+	else if (idsCommand == g_idsCommandUIBlack) return COMMAND_UI_BLACK;
+	else if (idsCommand == g_idsCommandUIWhite) return COMMAND_UI_WHITE;
+	else if (idsCommand == g_idsCommandUIX) return COMMAND_UI_X;
+	else if (idsCommand == g_idsCommandUIY) return COMMAND_UI_Y;
+	else if (idsCommand == g_idsCommandUIStickDown) return COMMAND_UI_STICKDOWN;
+
+	else if (idsCommand == g_idsCommandWeaponPrev) return COMMAND_WEAPON_PREV;
+	else if (idsCommand == g_idsCommandWeaponNext) return COMMAND_WEAPON_NEXT;
+	else if (idsCommand == g_idsCommandWeaponSelect) return COMMAND_WEAPON_SELECT;
+	else if (idsCommand == g_idsCommandWeaponPack) return COMMAND_WEAPON_PACK;
+	else if (idsCommand == g_idsCommandTurnLeft) return COMMAND_TURNLEFT;
+	else if (idsCommand == g_idsCommandTurnRight) return COMMAND_TURNRIGHT;
+
+	else if (idsCommand == g_idsCommandClimbUp) return COMMAND_CLIMB_UP;
+	else if (idsCommand == g_idsCommandClimbDown) return COMMAND_CLIMB_DOWN;
+
+	else if (idsCommand == g_idsCommandToggleHeld) return COMMAND_TOGGLEHELD;
+	else if (idsCommand == g_idsCommandChangeWeaponMode) return COMMAND_CHANGEWEAPONMODE;
+
+	else if (idsCommand == g_idsCommandLeftThumbStickButton) return COMMAND_LEFT_THUMBSTICK_BUTTON;
+	else if (idsCommand == g_idsCommandRightThumbStickButton) return COMMAND_RIGHT_THUMBSTICK_BUTTON;
+	else if (idsCommand == g_idsCommandSkipCutscene) return COMMAND_SKIP_CUTSCENE;
+	else if (idsCommand == g_idsCommandToggleRun) return COMMAND_TOGGLERUN;
+	else if (idsCommand == g_idsCommandCrouch) return COMMAND_CROUCH;
+
+	else return COMMAND_INVALID;
+}
+
+const TIDString& CommandToTIDString(COMMAND command) // FUNCTION: SHH360 0x823d61f8
+{
+	if (command == COMMAND_INVALID) return g_idsCommandInvalid;
+	else if (command == COMMAND_FORWARD) return g_idsCommandForward;
+	else if (command == COMMAND_BACKWARD) return g_idsCommandBackward;
+	else if (command == COMMAND_LEFT) return g_idsCommandLeft;
+	else if (command == COMMAND_RIGHT) return g_idsCommandRight;
+	else if (command == COMMAND_PUNCH) return g_idsCommandPunch;
+	else if (command == COMMAND_KICK) return g_idsCommandKick;
+	else if (command == COMMAND_JUMP) return g_idsCommandJump;
+	else if (command == COMMAND_STALK) return g_idsCommandStalk;
+	else if (command == COMMAND_BLOCK) return g_idsCommandBlock;
+	else if (command == COMMAND_USE) return g_idsCommandUse;
+	else if (command == COMMAND_RELOAD) return g_idsCommandReload;
+	else if (command == COMMAND_INVENTORY) return g_idsCommandInventory;
+	else if (command == COMMAND_INVENTORY_PREV) return g_idsCommandInventoryPrev;
+	else if (command == COMMAND_INVENTORY_NEXT) return g_idsCommandInventoryNext;
+	else if (command == COMMAND_INVENTORY_USE) return g_idsCommandInventoryUse;
+	else if (command == COMMAND_INVENTORY_EXAMINE) return g_idsCommandInventoryExamine;
+	else if (command == COMMAND_INVENTORY_SELECT) return g_idsCommandInventorySelect;
+	else if (command == COMMAND_INVENTORY_EXIT) return g_idsCommandInventoryExit;
+	else if (command == COMMAND_CAMERA) return g_idsCommandCamera;
+	else if (command == COMMAND_CAMERA_X) return g_idsCommandCameraX;
+	else if (command == COMMAND_CAMERA_Y) return g_idsCommandCameraY;
+	else if (command == COMMAND_CAMERA_Z) return g_idsCommandCameraZ;
+	else if (command == COMMAND_GAME_START) return g_idsCommandGameStart;
+	else if (command == COMMAND_GAME_BACK) return g_idsCommandGameBack;
+	else if (command == COMMAND_EXT_1) return g_idsCommandExt1;
+	else if (command == COMMAND_EXT_2) return g_idsCommandExt2;
+
+	else if (command == COMMAND_EXT_3) return g_idsCommandExt3;
+	else if (command == COMMAND_EXT_4) return g_idsCommandExt4;
+	else if (command == COMMAND_EXT_5) return g_idsCommandExt5;
+	else if (command == COMMAND_EXT_6) return g_idsCommandExt6;
+
+	else if (command == COMMAND_EXT_7) return g_idsCommandExt7;
+	else if (command == COMMAND_EXT_8) return g_idsCommandExt8;
+
+	else if (command == COMMAND_PEEK_LEFT) return g_idsCommandPeekLeft;
+	else if (command == COMMAND_PEEK_RIGHT) return g_idsCommandPeekRight;
+	else if (command == COMMAND_ROLL) return g_idsCommandRoll;
+
+	else if (command == COMMAND_CAMERA_LEFT) return g_idsCommandCameraLeft;
+	else if (command == COMMAND_CAMERA_RIGHT) return g_idsCommandCameraRight;
+	else if (command == COMMAND_SHOWHUD) return g_idsCommandShowHud;
+	else if (command == COMMAND_UI_LEFT) return g_idsCommandUILeft;
+	else if (command == COMMAND_UI_RIGHT) return g_idsCommandUIRight;
+	else if (command == COMMAND_UI_UP) return g_idsCommandUIUp;
+	else if (command == COMMAND_UI_DOWN) return g_idsCommandUIDown;
+	else if (command == COMMAND_UI_SELECT) return g_idsCommandUISelect;
+	else if (command == COMMAND_UI_DELETE) return g_idsCommandUIDelete;
+	else if (command == COMMAND_UI_START) return g_idsCommandUIStart;
+	else if (command == COMMAND_UI_BACK) return g_idsCommandUIBack;
+	else if (command == COMMAND_UI_TABNEXT) return g_idsCommandUITabNext;
+	else if (command == COMMAND_UI_TABPREV) return g_idsCommandUITabPrev;
+	else if (command == COMMAND_UI_BLACK) return g_idsCommandUIBlack;
+	else if (command == COMMAND_UI_WHITE) return g_idsCommandUIWhite;
+	else if (command == COMMAND_UI_X) return g_idsCommandUIX;
+	else if (command == COMMAND_UI_Y) return g_idsCommandUIY;
+	else if (command == COMMAND_UI_STICKDOWN) return g_idsCommandUIStickDown;
+
+	else if (command == COMMAND_WEAPON_PREV) return g_idsCommandWeaponPrev;
+	else if (command == COMMAND_WEAPON_NEXT) return g_idsCommandWeaponNext;
+	else if (command == COMMAND_WEAPON_SELECT) return g_idsCommandWeaponSelect;
+	else if (command == COMMAND_WEAPON_PACK) return g_idsCommandWeaponPack;
+	else if (command == COMMAND_TURNLEFT) return g_idsCommandTurnLeft;
+	else if (command == COMMAND_TURNRIGHT) return g_idsCommandTurnRight;
+
+	else if (command == COMMAND_CLIMB_UP) return g_idsCommandClimbUp;
+	else if (command == COMMAND_CLIMB_DOWN) return g_idsCommandClimbDown;
+
+	else if (command == COMMAND_TOGGLEHELD) return g_idsCommandToggleHeld;
+	else if (command == COMMAND_CHANGEWEAPONMODE) return g_idsCommandChangeWeaponMode;
+
+	else if (command == COMMAND_LEFT_THUMBSTICK_BUTTON) return g_idsCommandLeftThumbStickButton;
+	else if (command == COMMAND_RIGHT_THUMBSTICK_BUTTON) return g_idsCommandRightThumbStickButton;
+	else if (command == COMMAND_SKIP_CUTSCENE) return g_idsCommandSkipCutscene;
+	else if (command == COMMAND_TOGGLERUN) return g_idsCommandToggleRun;
+	else if (command == COMMAND_CROUCH) return g_idsCommandCrouch;
+
+	else return g_idsCommandInvalid;
+}
+#else
 const TIDString g_idsCommandMouseX = TIDStringLiteral("COMMAND_MOUSE_X");
 const TIDString g_idsCommandMouseY = TIDStringLiteral("COMMAND_MOUSE_Y");
 const TIDString g_idsCommandMouseLeftClick = TIDStringLiteral("COMMAND_MOUSE_LEFT_CLICK");
@@ -276,6 +443,7 @@ const TIDString& CommandToTIDString(unsigned char cmd) // FUNCTION: SHH 0x1030e0
 	else if (cmd == 0x5c) return s_idsCommand_0x5c;
 	else return g_idsCommandInvalid;
 }
+#endif
 
 // FUNCTION: SHH360 0x8318e1f8 static ??__Eg_idsCommandInvalid@@YAXXZ
 // FUNCTION: SHH360 0x8318e238 static ??__Eg_idsCommandForward@@YAXXZ

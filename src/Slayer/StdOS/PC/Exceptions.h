@@ -20,6 +20,25 @@ struct TSlayerDefaultExceptionHandler
 	static void DeinitDefaultExceptionHandler();
 };
 
+#ifdef _XBOX
+struct TExceptionHandledEnabled
+{
+	TExceptionHandledEnabled(bool bEnabled) // FUNCTION: SHH360 0x82c51d88
+	{
+		m_bEnabled = TExceptionHandlerBase::IsExceptionHandlingEnabled();
+		TExceptionHandlerBase::EnableExceptionHandling(bEnabled);
+	}
+
+	~TExceptionHandledEnabled() // FUNCTION: SHH360 0x82c51dd8
+	{
+		TExceptionHandlerBase::EnableExceptionHandling(m_bEnabled);
+	}
+
+protected:
+	bool m_bEnabled;
+};
+#endif
+
 void LoadAllMapFiles();
 void ReportCallStack();
 long WINAPI SlayerExceptionHandler(EXCEPTION_POINTERS* ExceptionInfo);

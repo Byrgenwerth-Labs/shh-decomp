@@ -4614,3 +4614,4 @@ __forceinline int HavokAnimationAPI::THavokSkeletonInst::GetBoneParentIndex(int 
 // FUNCTION: SHH360 0x8223c6e0 ??2hkaPose@@SAPAXI@Z
 // FUNCTION: SHH360 0x8223c788 ?setFlag@hkaPose@@ABAXHC@Z
 // FUNCTION: SHH360 0x8223c7a0 ?clearFlag@hkaPose@@ABAXHC@Z
+// FUNCTION: SHH360 0x8223dc70 ?GetRenderThreadID@TRndDeviceManager@@SAIXZ

@@ -1,7 +1,7 @@
 #ifndef STDMEM_INTERNAL_H
 #define STDMEM_INTERNAL_H
 #ifdef _XBOX
-
+#include "StdAssert.h"
 extern unsigned int MIN_ALIGN;
 
 namespace StdMem
@@ -245,6 +245,26 @@ TItem* item_find(TPool* pool);
 
 
 
+struct THeapStats
+{
+	unsigned int m_numPhysicalBytes;
+	unsigned int m_numLogBytes;
+	unsigned int m_numInuseBlocks;
+	unsigned int m_numCachedBlocks;
+	unsigned int m_numAnchorBlocks;
+	unsigned int m_numSmallFreeBlocks;
+	unsigned int m_numLargeFreeBlocks;
+	unsigned int m_numUnsortedFreeBlocks;
+	unsigned int m_numTempFreeBlocks;
+	unsigned int m_numOverheadBytes;
+	unsigned int m_numInuseBytes;
+	unsigned int m_numCachedBytes;
+	unsigned int m_numFreeBytes;
+	unsigned int m_maxFreeBlocks;
+	unsigned int m_numInternalFragBytes;
+	unsigned int m_numExternalFragBytes;
+	unsigned int m_numFailedAllocs;
+};
 
 
 
@@ -374,35 +394,15 @@ TItem* item_find(TPool* pool);
 
 
 
+inline bool is_aligned(const void* ptr, unsigned int align);
+inline TBlock* ptr_to_block(const void* ptr);
+inline unsigned int inuse_block_get_type(const TBlock* block);
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+inline bool ptr_is_heap_block(const void* ptr) // FUNCTION: SHH360 0x82c45530
+{
+	ASSERT(is_aligned(ptr, __alignof(size_t)));
+	return inuse_block_get_type(ptr_to_block(ptr)) == BLOCK_NORMAL;
+}
 
 
 
@@ -520,10 +520,10 @@ inline bool is_aligned(unsigned int address, unsigned int align) // FUNCTION: SH
 	return (address & (align - 1)) == 0;
 }
 
-
-
-
-
+inline bool is_aligned(const void* ptr, unsigned int align) // FUNCTION: SHH360 0x82c43928
+{
+	return is_aligned(reinterpret_cast<unsigned int>(ptr), align);
+}
 
 
 
@@ -604,10 +604,10 @@ inline bool inuse_block_is_efrag(const TBlock* block) // FUNCTION: SHH360 0x827d
 
 }
 
-
-
-
-
+inline THeap* inuse_block_get_heap(const TBlock* block) // FUNCTION: SHH360 0x82c43968
+{
+	return reinterpret_cast<THeap*>(block->m_freePrevSize & ~(CHUNK_TAG | BLOCK_INUSE | BLOCK_EFRAG));
+}
 
 
 inline unsigned int inuse_block_get_prev_size(const TBlock* block) // FUNCTION: SHH360 0x827ddea0
@@ -642,6 +642,21 @@ inline void inuse_block_set_temp(TBlock* block) // FUNCTION: SHH360 0x827ddee8
 
 }
 
+inline bool inuse_block_is_temp(const TBlock* block) // FUNCTION: SHH360 0x82c43978
+{
+	return (block->m_inuse.m_prevSize & BLOCK_TEMP) != 0;
+}
+
+
+
+inline bool inuse_block_check(const TBlock* block, bool check_crc) // FUNCTION: SHH360 0x82c43988
+{
+	if (is_valid_heap(inuse_block_get_heap(block)) && inuse_block_get_type(block) == BLOCK_NORMAL)
+	{
+		return true;
+	}
+	return false;
+}
 
 
 
@@ -659,40 +674,25 @@ inline void inuse_block_set_temp(TBlock* block) // FUNCTION: SHH360 0x827ddee8
 
 
 
+inline void* item_to_ptr(const TItem* item) // FUNCTION: SHH360 0x82c439e0
+{
+	return const_cast<TItem*>(item + 1);
+}
 
+inline TItem* ptr_to_item(const void* ptr) // FUNCTION: SHH360 0x82c439e8
+{
+	return static_cast<TItem*>(const_cast<void*>(ptr)) - 1;
+}
 
+inline bool item_is_inuse(const TItem* item) // FUNCTION: SHH360 0x82c439f0
+{
+	return (reinterpret_cast<unsigned int>(item->m_pChunk) & BLOCK_INUSE) != 0;
+}
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+inline bool chunk_contains_pool(const TChunk* chunk, const TPool* pool) // FUNCTION: SHH360 0x82c43a00
+{
+	return pool == round_up2(chunk + 1, __alignof(TPool));
+}
 
 
 

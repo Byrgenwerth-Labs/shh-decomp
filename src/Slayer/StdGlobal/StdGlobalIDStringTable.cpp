@@ -168,10 +168,6 @@ private:
 
 
 
-
-
-
-
 inline void TStringTable_Implementation::TNameTable::AccumulateKeys(TArray<TIDString>& result) // FUNCTION: SHH 0x10ef5330
 {
 	result.Reserve(result.Length() + m_Index.Length());
@@ -196,7 +192,11 @@ namespace localization
 {
 namespace
 {
+#ifdef _XBOX
+TIDString ParseTextTableEntry(const unsigned short* const lineBegin, const unsigned short* const lineEnd, const unsigned short*& textBegin);
+#else
 TIDString ParseTextTableEntry(const unsigned short* const lineBegin, const unsigned short* const lineEnd, const unsigned short*& textBegin, bool& bReplace);
+#endif
 }
 
 void TTextTable::Append(TArchive& a, int length, const TFileName& fn) // FUNCTION: SHH 0x10ef2430 // STUB: SHH360 0x82a04a08
@@ -207,7 +207,6 @@ void TTextTable::Append(TArchive& a, int length, const TFileName& fn) // FUNCTIO
 	TArray<unsigned short> buffer;
 	unsigned short tag;
 	a << tag;
-
 	if (tag == 0xfeff)
 	{
 		if ((length -= 2) == 0)
@@ -227,7 +226,6 @@ void TTextTable::Append(TArchive& a, int length, const TFileName& fn) // FUNCTIO
 			buffer[i] = tmp[i];
 		}
 	}
-
 	// First pass: count the records and the text they need.
 	int tableEntriesCount = 0;
 	int numBytes = 0;
@@ -240,17 +238,18 @@ void TTextTable::Append(TArchive& a, int length, const TFileName& fn) // FUNCTIO
 		{
 			ParseLine(lineBegin, end, lineEnd, nextLineBegin);
 			SkipWhiteSpace(lineBegin, end);
-
-			// Skip blank lines and comments.
 			if (lineBegin == lineEnd)
 				continue;
 			if (*lineBegin == '#')
 				continue;
-
 			++tableEntriesCount;
-			bool bReplace = false;
 			const unsigned short* textBegin;
+#ifdef _XBOX
+			TIDString id = ParseTextTableEntry(lineBegin, lineEnd, textBegin);
+#else
+			bool bReplace = false;
 			TIDString id = ParseTextTableEntry(lineBegin, lineEnd, textBegin, bReplace);
+#endif
 			if (id.IsEmpty())
 				continue;
 			if (*textBegin == '#')
@@ -260,10 +259,8 @@ void TTextTable::Append(TArchive& a, int length, const TFileName& fn) // FUNCTIO
 			++numBytes; // terminator
 		}
 	}
-
 	m_Text.Reserve(tableEntriesCount);
 	m_Data.Reserve(numBytes);
-
 	// Second pass: store the records.
 	int lineCounter = 0;
 	{
@@ -275,19 +272,22 @@ void TTextTable::Append(TArchive& a, int length, const TFileName& fn) // FUNCTIO
 		{
 			ParseLine(lineBegin, end, lineEnd, nextLineBegin);
 			SkipWhiteSpace(lineBegin, end);
-
-			// Skip blank lines and comments.
 			if (lineBegin == lineEnd)
 				continue;
 			if (*lineBegin == '#')
 				continue;
-
-			bool bReplace = false;
 			const unsigned short* textBegin;
+#ifdef _XBOX
+			TIDString id = ParseTextTableEntry(lineBegin, lineEnd, textBegin);
+#else
+			bool bReplace = false;
 			TIDString id = ParseTextTableEntry(lineBegin, lineEnd, textBegin, bReplace);
+#endif
 			if (id.IsEmpty())
 			{
 				printf("bad tag at line %d\n", lineCounter + 1);
+
+
 				ASSERTMSG(0, TErrorString("Bad text table entry line %d, %s, %s", lineCounter + 1, TErrorString(lineEnd - lineBegin, reinterpret_cast<const char*>(lineBegin)).GetBuffer(), fn.GetAllComponents()));
 				continue;
 			}
@@ -295,15 +295,17 @@ void TTextTable::Append(TArchive& a, int length, const TFileName& fn) // FUNCTIO
 			if (*textBegin == '#')
 				++textBegin;
 
-			// For a repeated tag, a replacing entry overwrites the earlier record; otherwise the new record copies it.
+			// On PC a replacement tag overwrites the earlier record.
 			TRecord record(id, m_Data.Length(), lineCounter);
 			for (int i = 0; i < m_Text.Length(); ++i)
 			{
 				if (m_Text[i].id == record.id)
 				{
+#ifndef _XBOX
 					if (bReplace)
 						m_Text[i] = record;
 					else
+#endif
 						record = m_Text[i];
 					break;
 				}
@@ -317,12 +319,13 @@ void TTextTable::Append(TArchive& a, int length, const TFileName& fn) // FUNCTIO
 
 	m_Text.SetAllocLength(m_Text.Length());
 	m_Data.SetAllocLength(m_Data.Length());
+#ifdef _XBOX
+	Std::Sort(m_Text.Begin(), m_Text.End());
+#else
 	std::sort(m_Text.Begin(), m_Text.End());
+#endif
 }
 
-}
-namespace localization
-{
 TText TTextTable::operator[](const TIDString& id) const // FUNCTION: SHH 0x10ef2eb0 // FUNCTION: SHH360 0x82a00b80
 {
 	unsigned int length = m_Text.Length();
@@ -348,7 +351,11 @@ TText TTextTable::operator[](const TIDString& id) const // FUNCTION: SHH 0x10ef2
 namespace
 {
 // Reads the "[tag]" that starts a text table line. A tag ending in "_PC" replaces the entry of the plain tag.
+#ifdef _XBOX
+TIDString ParseTextTableEntry(const unsigned short* const lineBegin, const unsigned short* const lineEnd, const unsigned short*& textBegin) // FUNCTION: SHH360 0x829fec08
+#else
 TIDString ParseTextTableEntry(const unsigned short* const lineBegin, const unsigned short* const lineEnd, const unsigned short*& textBegin, bool& bReplace) // FUNCTION: SHH 0x10ef2070
+#endif
 {
 	TIDString result;
 	if (*lineBegin != '[')
@@ -373,6 +380,17 @@ TIDString ParseTextTableEntry(const unsigned short* const lineBegin, const unsig
 		*conv = static_cast<char>(*j);
 	*conv = 0;
 
+#ifdef _XBOX
+	char* pUnderscore = StrRChr(tag, '_');
+	if (pUnderscore)
+	{
+		XVIDEO_MODE mode;
+		XGetVideoMode(&mode);
+		if ((mode.VideoStandard == XC_VIDEO_STANDARD_PAL_I && StrCmp(pUnderscore, "_UKXBOX") == 0) ||
+			StrCmp(pUnderscore, "_XBOX360") == 0)
+			*pUnderscore = 0;
+	}
+#else
 	bReplace = false;
 	char* pUnderscore = StrRChr(tag, '_');
 	if (pUnderscore && StrCmp(pUnderscore, "_PC") == 0)
@@ -380,6 +398,7 @@ TIDString ParseTextTableEntry(const unsigned short* const lineBegin, const unsig
 		*pUnderscore = 0;
 		bReplace = true;
 	}
+#endif
 
 	++i;
 	SkipWhiteSpace(i, lineEnd);
@@ -433,9 +452,12 @@ inline void TStringTable_Implementation::TNameTable::Append(TTextReader& r) // F
 		m_Data[appendPosition] = '\0';
 		++appendPosition;
 	}
+#ifdef _XBOX
+	Std::Sort(m_Index.Begin(), m_Index.End());
+#else
 	std::sort(m_Index.Begin(), m_Index.End());
+#endif
 }
-
 
 inline const char* TStringTable_Implementation::TNameTable::operator[](const TIDString& key) const // FUNCTION: SHH 0x10ef5120
 {
@@ -446,22 +468,6 @@ inline const char* TStringTable_Implementation::TNameTable::operator[](const TID
 		return &m_Data[0];
 	return &m_Data[i->idx];
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 inline void TStringTable_Implementation::TNameTable::ReserveMemory(TTextReader& r) // FUNCTION: SHH 0x10ef4a80
 {
@@ -483,13 +489,7 @@ inline void TStringTable_Implementation::TNameTable::ReserveMemory(TTextReader& 
 }
 
 
-
-
-
-
-
-
-inline bool TStringTable_Implementation::TNameTable::L_ReadString(TTextReader& r, char* pOutput, char* outputTag, int& dataLen, unsigned int& scanLine) // FUNCTION: SHH 0x10ef4bb0
+inline bool TStringTable_Implementation::TNameTable::L_ReadString(TTextReader& r, char* pOutput, char* outputTag, int& dataLen, unsigned int& scanLine) // FUNCTION: SHH 0x10ef4bb0 // FUNCTION: SHH360 0x829fee50
 {
 	const char* pc0 = r.GetLineString(scanLine, 0);
 	if (!pc0 || *pc0 == '#' || *pc0 != '[')
@@ -513,6 +513,27 @@ inline bool TStringTable_Implementation::TNameTable::L_ReadString(TTextReader& r
 	int len = pcTmp - szID;
 
 
+#ifdef _XBOX
+	ASSERTMSG(len < MAX_TAG_LEN, TErrorString("String table tags can't be longer than %d bytes, but found string '%s'", len, szID));
+	if (outputTag)
+		StrCpy(outputTag, szID);
+
+	++pc0;
+	while (*pc0 == ' ' || *pc0 == '\t')
+		++pc0;
+	if (pOutput)
+	{
+		StrCpy(pOutput, pc0);
+		++scanLine;
+		for (;;)
+		{
+			const char* pData = r.GetLineString(scanLine, 0);
+			if (!pData || !StrLen(pData))
+				break;
+			if (*pData != ' ' && *pData != '\t')
+				break;
+			while (*pData == ' ' || *pData == '\t')
+				++pData;
 
 
 
@@ -520,29 +541,8 @@ inline bool TStringTable_Implementation::TNameTable::L_ReadString(TTextReader& r
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+			ASSERTMSG(StrLen(pData) + StrLen(pOutput) < MAX_DATA_LEN, TErrorString("String table data can't exceed %d bytes, but limit is exceeded by '%s'", MAX_DATA_LEN, pOutput));
+#else
 
 
 	ASSERTMSG(len < MAX_TAG_LEN, TErrorString("String table tags can't be longer than %d bytes, but found string '%s'", len, szID));
@@ -573,6 +573,7 @@ inline bool TStringTable_Implementation::TNameTable::L_ReadString(TTextReader& r
 
 
 			ASSERTMSG(StrLen(pData) + StrLen(pOutput) < MAX_DATA_LEN, TErrorString("String table data can't exceed %d bytes, but limit is exceeded by '%s'", MAX_DATA_LEN, pOutput));
+#endif
 			StrCat(pOutput, pData);
 			++scanLine;
 		}
@@ -597,7 +598,6 @@ inline bool TStringTable_Implementation::TNameTable::L_ReadString(TTextReader& r
 	}
 	return true;
 }
-
 
 
 
@@ -1098,3 +1098,5 @@ template void TArray<localization::TTextTable::TRecord>::Expand(int);
 // FUNCTION: SHH360 0x82a049c8 ??$sort@PAUTRecord@TTextTable@localization@@@std@@YAXPAUTRecord@TTextTable@localization@@0@Z
 // FUNCTION: SHH360 0x82a049d8 ??$sort@PAUTEntry@TNameTable@TStringTable_Implementation@?A0xff0c44ab@@@std@@YAXPAUTEntry@TNameTable@TStringTable_Implementation@?A0xff0c44ab@@0@Z
 // FUNCTION: SHH360 0x82a056f0 ??0TNameTable@TStringTable_Implementation@?A0xff0c44ab@@QAA@AAUTTextReader@@@Z
+// FUNCTION: SHH360 0x82a049e8 ??$Sort@PAUTRecord@TTextTable@localization@@@Std@@YAXPAUTRecord@TTextTable@localization@@0@Z
+// FUNCTION: SHH360 0x82a049f8 ??$Sort@PAUTEntry@TNameTable@TStringTable_Implementation@?A0xff0c44ab@@@Std@@YAXPAUTEntry@TNameTable@TStringTable_Implementation@?A0xff0c44ab@@0@Z

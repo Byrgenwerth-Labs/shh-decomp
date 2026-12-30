@@ -179,7 +179,6 @@ protected:
 	float m_fSaturationZone;
 
 	void AdjustValueToZones(float& value);
-
 public:
 	TInputDevice(INPUT_DEVICE device, unsigned char bDevID, TIF_Input* lpInput);
 	virtual ~TInputDevice();
@@ -197,14 +196,15 @@ public:
 	void SetDeadZone(float value) { m_fDeadZone = value; }
 	void SetSaturationZone(float value) { m_fSaturationZone = value; }
 };
-
 #ifdef _XBOX
-inline float TInputData::GetButtonValue(int index) const
+inline float TInputData::GetButtonValue(int index) const // FUNCTION: SHH360 0x82256560
 {
 	ASSERTMSG(index<MAX_CONTROLLER_BUTTONS && index>=0, TString("Controller buttong access, index out of range!"));
 	return CONTROLLER.m_rgrButtons[index] * (1.0f / 255.0f);
 }
 #endif
+
+
 
 inline void TInputData::ClearController() // FUNCTION: SHH 0x10f450b0 // FUNCTION: SHH360 0x829da7b8
 {

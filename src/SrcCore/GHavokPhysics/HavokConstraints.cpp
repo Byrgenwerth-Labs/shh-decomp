@@ -419,3 +419,4 @@ template hkpRagdollConstraintData* physics::factory::InstantiateHavokClass<hkpRa
 // FUNCTION: SHH360 0x829b5698 ??2hkpConstraintData@@SAPAXI@Z
 // FUNCTION: SHH360 0x829b56e0 ??2hkpConstraintInstance@@SAPAXI@Z
 // FUNCTION: SHH360 0x829b5660 ?length3@hkVector4@@QBA?AVhkSimdReal@@XZ
+// FUNCTION: SHH360 0x829b5730 ?setInWorldSpace@hkpStiffSpringConstraintData@@QAAXABVhkTransform@@0ABVhkVector4@@1@Z

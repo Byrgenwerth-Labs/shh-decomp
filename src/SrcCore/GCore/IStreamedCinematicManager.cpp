@@ -2360,6 +2360,7 @@ void TCineMusic::AdjustElapsed(float time, float& elapsed, float& m_audioTimeEla
 
 // FUNCTION: SHH360 0x83193120 static ??__E?s_dCurrentlyPlaying@IStreamedCinematicManager@@2U?$TArray@PAUIStreamedCinematicManager@@@@A@@YAXXZ
 // FUNCTION: SHH360 0x83193190 static ??__E?s_dpMeshesToDelete@IStreamedCinematicManager@@0U?$TArray@PAUTGMMesh@@@@A@@YAXXZ
+// FUNCTION: SHH360 0x83193200 static ??__E__s_IStreamedCinematicManagerScriptDef@@YAXXZ
 // FUNCTION: SHH360 0x832df4b0 static ??__F__s_IStreamedCinematicManagerScriptDef@@YAXXZ
 // FUNCTION: SHH360 0x832df4c0 static ??__F?s_dCurrentlyPlaying@IStreamedCinematicManager@@2U?$TArray@PAUIStreamedCinematicManager@@@@A@@YAXXZ
 // FUNCTION: SHH360 0x832df4d0 static ??__F?s_dpMeshesToDelete@IStreamedCinematicManager@@0U?$TArray@PAUTGMMesh@@@@A@@YAXXZ
