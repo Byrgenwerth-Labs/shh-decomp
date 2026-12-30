@@ -252,7 +252,7 @@ void TRndWeatherParticleFog::TParams::InterpolateConeParams(float front0to1) // 
 	m_interpCone.m_coneDensityScale = m_frontCone.m_coneDensityScale * front0to1 + m_sideCone.m_coneDensityScale * side0to1;
 }
 
-void TRndWeatherParticleFog::ApplyToBackBuffer() // FUNCTION: SHH 0x1117efb0 // STUB: SHH360 0x8299e780 // The flashlight direction dot product accumulates in a different order.
+void TRndWeatherParticleFog::ApplyToBackBuffer() // FUNCTION: SHH 0x1117efb0 // FUNCTION: SHH360 0x8299e780
 {
 	static bool s_bDrawColorTexture = false;
 	if (!m_enable || s_disableEffectBecauseNothingIsVisible)
@@ -283,29 +283,29 @@ void TRndWeatherParticleFog::ApplyToBackBuffer() // FUNCTION: SHH 0x1117efb0 // 
 	TRndDriver::DepthFunc_Set(D3DCMP_ALWAYS);
 	TRndDriver::CullMode_Set(D3DCULL_NONE);
 	TRndDriver::DepthTest_Set(0, 0);
-
 	float divisor[4];
-	divisor[0] = m_theEffect.m_params.m_divisorMult;
 #ifdef _XBOX
+	const TParams& params = m_theEffect.m_params; divisor[0] = params.m_divisorMult;
 	if (divisor[0] < 0.25f) divisor[0] = 0.25f;
+	divisor[1] = params.m_divisorBase; divisor[2] = params.m_averageNumParts;
+	divisor[3] = params.m_systemMaxAlpha;
 #else
+	divisor[0] = m_theEffect.m_params.m_divisorMult;
 	if (divisor[0] < 0.25) divisor[0] = 0.25f;
-#endif
 	divisor[1] = m_theEffect.m_params.m_divisorBase;
 	divisor[2] = m_theEffect.m_params.m_averageNumParts;
 	divisor[3] = m_theEffect.m_params.m_systemMaxAlpha;
+#endif
 	TRndDriver::SetPixelShaderConstant(0x83, divisor, 0, 1, 1);
 
 	float partFogColor[3];
 #ifdef _XBOX
-	partFogColor[0] = m_theEffect.m_params.m_color.r / 255.0f;
-	partFogColor[1] = m_theEffect.m_params.m_color.g / 255.0f;
-
-	partFogColor[2] = m_theEffect.m_params.m_color.b / 255.0f;
+	partFogColor[0] = params.m_color.r / 255.0f;
+	partFogColor[1] = params.m_color.g / 255.0f;
+	partFogColor[2] = params.m_color.b / 255.0f;
 #else
 	partFogColor[0] = m_theEffect.m_params.m_color.r / 255.0;
 	partFogColor[1] = m_theEffect.m_params.m_color.g / 255.0;
-
 	partFogColor[2] = m_theEffect.m_params.m_color.b / 255.0;
 #endif
 
