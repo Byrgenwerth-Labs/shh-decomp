@@ -2681,11 +2681,11 @@ template void TXMLPropertyTextStreamWriter::XML_ElementInstanceList<_UI::TUIFont
 template void TXMLPropertyBinaryStreamWriter::XML_ElementInstanceList<_UI::TUIFont, _UI::TUIFontSerializer>(TXMLPropertyFormatter&, _UI::TUIFontSerializer const&, TArray<_UI::TUIFont*>&, int);
 // FUNCTION: SHH 0x107dbce0 ??$Res_DeserializeBinary@UTUIScreen@_UI@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // FUNCTION: SHH360 0x82714998
 template void* TXMLDataLoader::Res_DeserializeBinary<_UI::TUIScreen>(TArchive&, int, TFileName const&, void*);
-// FUNCTION: SHH 0x107dc1f0 ??$Res_DeserializeText@UTUIScreen@_UI@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // STUB: SHH360 0x82714390
+// FUNCTION: SHH 0x107dc1f0 ??$Res_DeserializeText@UTUIScreen@_UI@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // FUNCTION: SHH360 0x82714390
 template void* TXMLDataLoader::Res_DeserializeText<_UI::TUIScreen>(TArchive&, int, TFileName const&, void*);
 // FUNCTION: SHH 0x107dc720 ??$Res_DeserializeBinary@UTUIScreenList@_UI@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // FUNCTION: SHH360 0x82716250
 template void* TXMLDataLoader::Res_DeserializeBinary<_UI::TUIScreenList>(TArchive&, int, TFileName const&, void*);
-// FUNCTION: SHH 0x107dcc30 ??$Res_DeserializeText@UTUIScreenList@_UI@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // STUB: SHH360 0x82716628
+// FUNCTION: SHH 0x107dcc30 ??$Res_DeserializeText@UTUIScreenList@_UI@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // FUNCTION: SHH360 0x82716628
 template void* TXMLDataLoader::Res_DeserializeText<_UI::TUIScreenList>(TArchive&, int, TFileName const&, void*);
 // FUNCTION: SHH 0x107de020 ??$XML_DeserializeBinary@UTUIScreen@_UI@@@TXMLPropertyArchiveHandler@@QAE_NAAUTUIScreen@_UI@@AAUTArchive@@@Z // FUNCTION: SHH360 0x827144b0
 template bool TXMLPropertyArchiveHandler::XML_DeserializeBinary<_UI::TUIScreen>(_UI::TUIScreen&, TArchive&);

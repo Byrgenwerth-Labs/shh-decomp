@@ -671,7 +671,7 @@ template void TXMLPropertyTextStreamWriter::XML_ElementInstanceList<TFontCharact
 template void TXMLPropertyBinaryStreamWriter::XML_ElementInstanceList<TFontCharacter, TFontCharacterSerializer>(TXMLPropertyFormatter&, TFontCharacterSerializer const&, TArray<TFontCharacter*>&, int);
 // FUNCTION: SHH 0x107e7600 ??$Res_DeserializeBinary@UTFont@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // FUNCTION: SHH360 0x8271bb10
 template void* TXMLDataLoader::Res_DeserializeBinary<TFont>(TArchive&, int, TFileName const&, void*);
-// FUNCTION: SHH 0x107e7b10 ??$Res_DeserializeText@UTFont@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // STUB: SHH360 0x8271bee8
+// FUNCTION: SHH 0x107e7b10 ??$Res_DeserializeText@UTFont@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // FUNCTION: SHH360 0x8271bee8
 template void* TXMLDataLoader::Res_DeserializeText<TFont>(TArchive&, int, TFileName const&, void*);
 // FUNCTION: SHH 0x107e8840 ??$XML_DeserializeBinary@UTFont@@@TXMLPropertyArchiveHandler@@QAE_NAAUTFont@@AAUTArchive@@@Z // FUNCTION: SHH360 0x8271b7e8
 template bool TXMLPropertyArchiveHandler::XML_DeserializeBinary<TFont>(TFont&, TArchive&);

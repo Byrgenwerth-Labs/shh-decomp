@@ -48,7 +48,7 @@ inline unsigned __int64 TTimerManager::GetTimeStamp()
 	QueryPerformanceCounter(&counter);
 	return counter.QuadPart;
 }
-
+#include "StdPlatformGuard.h"
 
 
 
@@ -803,11 +803,11 @@ void TTimer::Clear() // FUNCTION: SHH 0x10c19500 // FUNCTION: SHH360 0x82c5d428
 {
 	ownedInfo.Reset();
 	for (TTimer* p = pChild; p; p = p->pSibling)
-	{
 		p->Clear();
-	}
 }
-void TTimer::SortChildren(TTimerManagerContext* pManager, bool sortByTime) // FUNCTION: SHH 0x10c19540 // STUB: SHH360 0x82c5f320 // Xbox assertions occur 106 lines later than on PC.
+
+#ifndef _XBOX
+void TTimer::SortChildren(TTimerManagerContext* pManager, bool sortByTime) // FUNCTION: SHH 0x10c19540
 {
 	TCriticalSectionLocker __aStdCriticalSectionLocker__(TCriticalSection::StdCriticalSection(STD_CRITSEC_STDTIMER_THREAD_START));
 	if (!pChild || !pChild->pSibling) return;
@@ -843,7 +843,7 @@ void TTimer::SortChildren(TTimerManagerContext* pManager, bool sortByTime) // FU
 		pDefault->pSibling = pTimer;
 	}
 }
-
+#endif
 TTimerManagerContext::TTimerManagerContext() // FUNCTION: SHH 0x10c19820 // FUNCTION: SHH360 0x82c5f7d0
 {
 	trackLoadStats = true;
@@ -880,42 +880,42 @@ TTimerManagerContext::TTimerManagerContext() // FUNCTION: SHH 0x10c19820 // FUNC
 #endif
 }
 
-
-
-
-
-
 TTimerManagerContext::~TTimerManagerContext() // FUNCTION: SHH 0x10c19aa0 // STUB: SHH360 0x82c5f960 // The compiler uses a different base for the file statics.
 {
 	s_pManager = 0;
 	ClearAndDelete(dAllocatedList);
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-void TTimerManagerContext::PushGroup(char* pFile, int line, ETimerGroup group) // FUNCTION: SHH 0x10c19b50 // STUB: SHH360 0x82c5e278 // Xbox assertions occur 106 lines later than on PC.
+#ifdef _XBOX
+void TTimer::SortChildren(TTimerManagerContext* pManager, bool sortByTime) // FUNCTION: SHH360 0x82c5f320
 {
-	if (iTimerGroupStackCount >= TIMER_STACK_SIZE)
+	TCriticalSectionLocker __aStdCriticalSectionLocker__(TCriticalSection::StdCriticalSection(STD_CRITSEC_STDTIMER_THREAD_START));
+	if (!pChild || !pChild->pSibling) return;
+	TArray<TTimer*> dChild;
+	TTimer* pDefault = 0;
+	for (TTimer* pScan = pChild; pScan; pScan = pScan->pSibling)
 	{
+		if (pScan == &pManager->dDefaultChild[group])
+			pDefault = pScan;
+		else
+			dChild.Add(pScan);
+	}
+	if (!pDefault) pDefault = &pManager->dDefaultChild[group];
+	for (int i = 0; i < dChild.Length() - 1; ++i)
+	{
+		for (int j = i + 1; j < dChild.Length(); ++j)
+		{
+			if ((sortByTime && dChild[i]->ownedInfo.time < dChild[j]->ownedInfo.time) || (!sortByTime && StrICmp(dChild[i]->desc, dChild[j]->desc) > 0))
+			{
+				TTimer* pTemp = dChild[i];
+				dChild[i] = dChild[j];
+				dChild[j] = pTemp;
+			}
+		}
+	}
+#else
+void TTimerManagerContext::PushGroup(char* pFile, int line, ETimerGroup group) // FUNCTION: SHH 0x10c19b50
+{
+	if (iTimerGroupStackCount >= TIMER_STACK_SIZE) {
 		TString msg("Too many timer GROUPS on the stack!  The first 16 are as follows:");
 		for (int i = 0; i < iTimerGroupStackCount && i < 16; ++i)
 			msg.Append(TString("\n%d", dGroupStack[i]));
@@ -935,12 +935,12 @@ void TTimerManagerContext::PushGroup(char* pFile, int line, ETimerGroup group) /
 }
 
 
-
-
-
-
-void TTimerManagerContext::PopGroup(ETimerGroup group) // FUNCTION: SHH 0x10c19d90 // STUB: SHH360 0x82c5e408 // Xbox assertions occur 106 lines later than on PC.
+void TTimerManagerContext::PopGroup(ETimerGroup group) // FUNCTION: SHH 0x10c19d90
 {
+#endif
+
+	STD_XBOX_ONLY(ASSERT(pDefault);)
+#ifndef _XBOX
 	ASSERTMSG(iTimerGroupStackCount > 0, TString("Attempting to pop from empty timer GROUP stack!  Last set timer was %d", currentGroup));
 
 
@@ -960,6 +960,17 @@ void TTimerManagerContext::PopGroup(ETimerGroup group) // FUNCTION: SHH 0x10c19d
 	currentGroup = oldGrp;
 	ActivateTimer(pCur, false);
 }
+#else
+	pChild = pDefault;
+	pDefault->pSibling = 0;
+	while (!dChild.IsEmpty())
+	{
+		TTimer* pTimer = dChild.Pop();
+		pTimer->pSibling = pDefault->pSibling;
+		pDefault->pSibling = pTimer;
+	}
+}
+#endif
 
 void TTimerManagerContext::XboxPushTimer(char* pFile, int line, const char* pValue) // FUNCTION: SHH 0x10c1a000 // FUNCTION: SHH360 0x82c60b48
 {
@@ -984,6 +995,19 @@ void TTimerManagerContext::PushTimer(char* pFile, int line, const char* pValue) 
 }
 
 
+bool TTimerManagerContext::MakeTimerActive(TTimer* pTimer) // FUNCTION: SHH 0x10c1a840 // FUNCTION: SHH360 0x82c5e6e0
+{
+	ActivateTimer(pTimer, true);
+	return true;
+}
+TTimer* TTimerManagerContext::GetCurrent() // FUNCTION: SHH 0x10c1a860 // FUNCTION: SHH360 0x82c5d480
+{
+	return pCurrent;
+}
+void TTimerManagerContext::LockGroup(bool locked) // FUNCTION: SHH 0x10c1a880 // FUNCTION: SHH360 0x82c5d488
+{
+	groupLocked = locked;
+}
 
 
 
@@ -993,56 +1017,138 @@ void TTimerManagerContext::PushTimer(char* pFile, int line, const char* pValue) 
 
 
 
+#ifdef _XBOX
+void TTimerManagerContext::PushGroup(char* pFile, int line, ETimerGroup group) // FUNCTION: SHH360 0x82c5e278
+{
+	if (iTimerGroupStackCount >= TIMER_STACK_SIZE)
+	{
+		TString msg("Too many timer GROUPS on the stack!  The first 16 are as follows:");
+		for (int i = 0; i < iTimerGroupStackCount && i < 16; ++i)
+			msg.Append(TString("\n%d", dGroupStack[i]));
+		Abort(msg);
+		return;
+	}
+	dGroupStack[iTimerGroupStackCount] = currentGroup;
+	dStack[iTimerStackCount] = pCurrent;
+	dStack_File[iTimerStackCount] = pFile;
+	dStack_Line[iTimerStackCount] = line;
+	iTimerStackCount++;
+	iTimerGroupStackCount++;
+	ASSERT(iTimerStackCount < 255);
+	if (groupLocked) return;
+	currentGroup = group;
+	ActivateTimer(&dDefaultChild[currentGroup], true);
+}
+void TTimerManagerContext::PopGroup(ETimerGroup group) // FUNCTION: SHH360 0x82c5e408
+{
+#else
+void TTimerManagerContext::PopTimer(char* pFile, int line) // FUNCTION: SHH 0x10c1a210
+{
+	ASSERTMSG(iTimerStackCount > 0, TString("Attempting to pop from empty timer stack!  Last set timer was '%s'", pCurrent->desc));
+	unsigned char idx = iTimerStackCount - 1;
+#endif
+	STD_XBOX_ONLY(ASSERTMSG(iTimerGroupStackCount > 0, TString("Attempting to pop from empty timer GROUP stack!  Last set timer was %d", currentGroup));)
+
+
+	STD_XBOX_ONLY(if (!groupLocked))
+		STD_XBOX_ONLY(ASSERTMSG(currentGroup == group, TString("Push group %d, but you popped group %d!", group, currentGroup));) STD_PC_ONLY(ASSERT(iTimerStackCount > 0);)
+#ifndef _XBOX
+	iTimerStackCount--;
+	TTimer* pPrev = dStack[idx];
+	int _line = dStack_Line[idx];
+	char* _pFile = dStack_File[idx];
+
+
+
+
+	ASSERTMSG(!_pFile || !StrICmp(pFile, _pFile), TString("Timer is being pushed and popped in different files!  (push in file %s, line %d) (pop in file %s, line %d)", _pFile, _line, pFile, line));
+	ActivateTimer(pPrev, false);
+}
 
 
 
 
 
 
+bool TTimerManagerContext::SetTimer(const char* pDesc) // FUNCTION: SHH 0x10c1a470
+{
+	SuspendTimer();
+	TTimer* pFind = Find(pDesc);
+	TTimer* pGroupTimer = &dGroup[currentGroup];
+	ASSERTMSG(pGroupTimer->enabled, TString("You are attempting to assign a timer '%s' to group '%s', but this group is disabled!", pDesc, pGroupTimer->desc));
+
+	if (!pFind)
+	{
+		TCriticalSectionLocker __aStdCriticalSectionLocker__(TCriticalSection::StdCriticalSection(STD_CRITSEC_STDTIMER_THREAD_START));
+		pFind = new TTimer(pGroupTimer, pDesc, currentGroup);
+		dAllocatedList.Add(pFind);
+	}
+
+	ActivateTimer(pFind, true);
+	return true;
+}
 
 
 
 
 
 
+void TTimerManagerContext::SetTimerExplicit(const char* pDesc, int numHits, unsigned __int64 delta) // FUNCTION: SHH 0x10c1a640
+{
+	TTimer* pFind = Find(pDesc);
+	TTimer* pGroupTimer = &dGroup[currentGroup];
 
+	ASSERTMSG(pGroupTimer->enabled, TString("You are attempting to assign a timer '%s' to group '%s', but this group is disabled!", pDesc, pGroupTimer->desc));
 
+	if (!pFind)
+	{
+		TCriticalSectionLocker __aStdCriticalSectionLocker__(TCriticalSection::StdCriticalSection(STD_CRITSEC_STDTIMER_THREAD_START));
+		pFind = new TTimer(pGroupTimer, pDesc, currentGroup);
+		dAllocatedList.Add(pFind);
+	}
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-void TTimerManagerContext::PopTimer(char* pFile, int line) // FUNCTION: SHH 0x10c1a210 // STUB: SHH360 0x82c5e568 // Xbox assertions occur 106 lines later than on PC.
+	pFind->ownedInfo.time = (float)delta * TPersistentData<TTimerManagerPersistent>::FastGet().cpuClocksPerMillisecondRcp;
+	pFind->ownedInfo.count = numHits;
+}
+#else
+	unsigned char iPrevGroup = iTimerGroupStackCount - 1;
+	unsigned char iActiveTimer = iTimerStackCount - 1;
+	ETimerGroup oldGrp = dGroupStack[iPrevGroup];
+	TTimer* pCur = 0;
+	if (iTimerStackCount > 0)
+	{
+		iTimerStackCount--;
+		pCur = dStack[iTimerStackCount];
+	}
+	iTimerGroupStackCount--;
+	if (groupLocked) return;
+	currentGroup = oldGrp;
+	ActivateTimer(pCur, false);
+}
+#endif
+void TTimerManagerContext::XboxPopTimer(char* pFile, int line) // FUNCTION: SHH 0x10c1a1f0 // FUNCTION: SHH360 0x82c5f030
+{
+	PopTimer(pFile, line);
+}
+TTimer* TTimerManagerContext::CacheTimer(ETimerGroup group, const char* pDesc) // FUNCTION: SHH 0x10c1a8a0 // FUNCTION: SHH360 0x82c5fc80
+{
+	ETimerGroup previousGroup = currentGroup;
+	currentGroup = group;
+	TTimer* pRet = Find(pDesc);
+	if (!pRet)
+	{
+		pRet = new TTimer(&dGroup[group], pDesc, group);
+		dAllocatedList.Add(pRet);
+	}
+	currentGroup = previousGroup;
+	return pRet;
+}
+void TTimerManagerContext::DisableGroup(ETimerGroup group) // FUNCTION: SHH 0x10c1a980 // FUNCTION: SHH360 0x82c5d490
+{
+	dGroup[group].enabled = false;
+}
+#ifdef _XBOX
+void TTimerManagerContext::PopTimer(char* pFile, int line) // FUNCTION: SHH360 0x82c5e568
 {
 	ASSERTMSG(iTimerStackCount > 0, TString("Attempting to pop from empty timer stack!  Last set timer was '%s'", pCurrent->desc));
 	unsigned char idx = iTimerStackCount - 1;
@@ -1070,7 +1176,7 @@ void TTimerManagerContext::PopTimer(char* pFile, int line) // FUNCTION: SHH 0x10
 
 
 
-bool TTimerManagerContext::SetTimer(const char* pDesc) // FUNCTION: SHH 0x10c1a470 // STUB: SHH360 0x82c5fa00 // Xbox assertions occur 106 lines later than on PC.
+bool TTimerManagerContext::SetTimer(const char* pDesc) // FUNCTION: SHH360 0x82c5fa00
 {
 	SuspendTimer();
 	TTimer* pFind = Find(pDesc);
@@ -1093,7 +1199,7 @@ bool TTimerManagerContext::SetTimer(const char* pDesc) // FUNCTION: SHH 0x10c1a4
 
 
 
-void TTimerManagerContext::SetTimerExplicit(const char* pDesc, int numHits, unsigned __int64 delta) // FUNCTION: SHH 0x10c1a640 // STUB: SHH360 0x82c5fb40 // Xbox assertions occur 106 lines later than on PC.
+void TTimerManagerContext::SetTimerExplicit(const char* pDesc, int numHits, unsigned __int64 delta) // FUNCTION: SHH360 0x82c5fb40
 {
 	TTimer* pFind = Find(pDesc);
 	TTimer* pGroupTimer = &dGroup[currentGroup];
@@ -1110,112 +1216,13 @@ void TTimerManagerContext::SetTimerExplicit(const char* pDesc, int numHits, unsi
 	pFind->ownedInfo.time = (float)delta * TPersistentData<TTimerManagerPersistent>::FastGet().cpuClocksPerMillisecondRcp;
 	pFind->ownedInfo.count = numHits;
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-void TTimerManagerContext::XboxPopTimer(char* pFile, int line) // FUNCTION: SHH 0x10c1a1f0 // FUNCTION: SHH360 0x82c5f030
-{
-	PopTimer(pFile, line);
-}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-bool TTimerManagerContext::MakeTimerActive(TTimer* pTimer) // FUNCTION: SHH 0x10c1a840 // FUNCTION: SHH360 0x82c5e6e0
-{
-	ActivateTimer(pTimer, true);
-	return true;
-}
-TTimer* TTimerManagerContext::GetCurrent() // FUNCTION: SHH 0x10c1a860 // FUNCTION: SHH360 0x82c5d480
-{
-	return pCurrent;
-}
-void TTimerManagerContext::LockGroup(bool locked) // FUNCTION: SHH 0x10c1a880 // FUNCTION: SHH360 0x82c5d488
-{
-	groupLocked = locked;
-}
-TTimer* TTimerManagerContext::CacheTimer(ETimerGroup group, const char* pDesc) // FUNCTION: SHH 0x10c1a8a0 // FUNCTION: SHH360 0x82c5fc80
-{
-	ETimerGroup previousGroup = currentGroup;
-	currentGroup = group;
-	TTimer* pRet = Find(pDesc);
-	if (!pRet)
-	{
-		pRet = new TTimer(&dGroup[group], pDesc, group);
-		dAllocatedList.Add(pRet);
-	}
-	currentGroup = previousGroup;
-	return pRet;
-}
-void TTimerManagerContext::DisableGroup(ETimerGroup group) // FUNCTION: SHH 0x10c1a980 // FUNCTION: SHH360 0x82c5d490
-{
-	dGroup[group].enabled = false;
-}
-void TTimerManagerContext::LogTimer(ETimerGroup group, const TFileName* pOutputFile) // FUNCTION: SHH 0x10c1a9a0 // FUNCTION: SHH360 0x82c60290
-{
+#endif
+void TTimerManagerContext::LogTimer(ETimerGroup group, const TFileName* pOutputFile) { // FUNCTION: SHH 0x10c1a9a0 // FUNCTION: SHH360 0x82c60290
 	TTimer* pTimer = &dGroup[group];
 	TArray<TTimer*> dTimer;
-	if (pOutputFile)
-	{
+	if (pOutputFile) {
 		const TStdFileHandle* fileHandle = StdFile::Open(WriteAccess, pOutputFile->GetFilePath(), false);
-		if (!StdFile::GetError(fileHandle))
-		{
+		if (!StdFile::GetError(fileHandle)) {
 			TString text("--> Logging timer info");
 			StdFile::Serialize(fileHandle, text.Length(), (void*)text.GetBufPtr());
 			text.Set("   ** times are in seconds");
@@ -1230,14 +1237,12 @@ void TTimerManagerContext::LogTimer(ETimerGroup group, const TFileName* pOutputF
 			StdFile::Close(fileHandle);
 		}
 	}
-	else
-	{
+	else {
 		Log(TString("--> Logging timer info"));
 		Log(TString("   ** times are in seconds"));
 		Log(TString("   ** brackets define [mem allocations, mem frees]"));
 		Log(TString("   ** braces define loads {# atomic load calls, bytes transferred, bytes-per-transfer}"));
-		if (pTimer)
-		{
+		if (pTimer) {
 			pTimer->SortChildren(this, true);
 			LogTimer(dTimer, pTimer, 1, 0);
 		}
@@ -1246,8 +1251,7 @@ void TTimerManagerContext::LogTimer(ETimerGroup group, const TFileName* pOutputF
 		int totalAllocs = 0;
 		int totalFrees = 0;
 		float totalTime = 0.0f;
-		for (int i = 0; i < dTimer.Length(); ++i)
-		{
+		for (int i = 0; i < dTimer.Length(); ++i) {
 			totalCalls += dTimer[i]->loadCallCount;
 			numBytes += dTimer[i]->loadByteCount;
 			totalAllocs += dTimer[i]->allocCount;
@@ -1263,8 +1267,7 @@ void TTimerManagerContext::LogTimer(ETimerGroup group, const TFileName* pOutputF
 	}
 	trackLoadStats = false;
 }
-void TTimerManagerContext::LogTimer(TArray<TTimer*>& dOutTimer, TTimer* pTimer, int indent, const TStdFileHandle** pFileHandle) // FUNCTION: SHH 0x10c1b230 // FUNCTION: SHH360 0x82c5fd18
-{
+void TTimerManagerContext::LogTimer(TArray<TTimer*>& dOutTimer, TTimer* pTimer, int indent, const TStdFileHandle** pFileHandle) { // FUNCTION: SHH 0x10c1b230 // FUNCTION: SHH360 0x82c5fd18
 	TString display;
 	dOutTimer.Add(pTimer);
 	display.Append(TString("   [%6d,%6d] {%7d,%5dk,%6d}  ",
@@ -1273,8 +1276,7 @@ void TTimerManagerContext::LogTimer(TArray<TTimer*>& dOutTimer, TTimer* pTimer, 
 	for (int i = 0; i < indent; ++i)
 		display.Append(TString("   "));
 	float childrenTime = SumChildrenTime(pTimer);
-	if (childrenTime != 0.0 || pTimer->ownedInfo.time != 0.0)
-	{
+	if (childrenTime != 0.0 || pTimer->ownedInfo.time != 0.0) {
 		if (childrenTime != 0.0)
 			display.Append(TString("%6.3f x%3d  (%6.3f uncategorized) '%s'",
 				(pTimer->ownedInfo.time + childrenTime) * 0.001f, pTimer->ownedInfo.count,
@@ -1286,12 +1288,10 @@ void TTimerManagerContext::LogTimer(TArray<TTimer*>& dOutTimer, TTimer* pTimer, 
 		else
 			Log(display);
 	}
-	if (pTimer->pChild)
-	{
+	if (pTimer->pChild) {
 		TTimer* pScan = pTimer->pChild;
 		pScan->SortChildren(this, false);
-		while (pScan)
-		{
+		while (pScan) {
 			LogTimer(dOutTimer, pScan, indent + 1, pFileHandle);
 			pScan = pScan->pSibling;
 		}

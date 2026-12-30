@@ -7,7 +7,7 @@
 #include "../StdOS/StdThreading.h"
 #include <stdio.h>
 #include <string.h>
-
+#include "StdPlatformGuard.h"
 namespace
 {
 	enum { FILE_END_OF_DATA = 2, FILE_COMPRESSED_EOF = 30, FILE_BLOCK_EOF = 38 };
@@ -48,35 +48,36 @@ bool TDiscAccessThread::m_shutdownThread;
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-void FileSystemDiscAccessInit() // FUNCTION: SHH 0x100ace30 // STUB: SHH360 0x82c0d8c0
+#ifdef _XBOX
+void FileSystemDiscAccessInit() // FUNCTION: SHH360 0x82c0d8c0
 {
 	ASSERTMSG(sg_pDFA == NULL, "FileSystemDiscAccessInit called multiple times!");
 	sg_pDFA = new TFileDiscAccess;
 }
-void FileSystemDiscAccessShutdown() // FUNCTION: SHH 0x100acf20 // FUNCTION: SHH360 0x82c0dc70
+
+void FileSystemDiscAccessShutdown() // FUNCTION: SHH360 0x82c0dc70
 {
 	delete sg_pDFA;
 }
-TFileDiscAccess& FileSystemDiscAccess() // FUNCTION: SHH 0x100acf70 // STUB: SHH360 0x82c0ca98
+
+TFileDiscAccess& FileSystemDiscAccess() // FUNCTION: SHH360 0x82c0ca98
 {
-
-
 	ASSERTMSG(sg_pDFA != NULL, "Forgot to call FileSystemDiscAccessInit!");
+#else
+void FileSystemDiscAccessInit() { // FUNCTION: SHH 0x100ace30
+	ASSERTMSG(sg_pDFA == NULL, "FileSystemDiscAccessInit called multiple times!");
+	sg_pDFA = new TFileDiscAccess;
+}
+
+void FileSystemDiscAccessShutdown() // FUNCTION: SHH 0x100acf20
+{
+	delete sg_pDFA;
+}
+
+TFileDiscAccess& FileSystemDiscAccess() // FUNCTION: SHH 0x100acf70
+{
+	ASSERTMSG(sg_pDFA != NULL, "Forgot to call FileSystemDiscAccessInit!");
+#endif
 	return *sg_pDFA;
 }
 TDiscAccessThread::TDiscAccessThread() // FUNCTION: SHH 0x100ad010 // FUNCTION: SHH360 0x82c0cb28
@@ -108,7 +109,6 @@ void TFileSystem::DoAsyncWork() // FUNCTION: SHH 0x100ad060 // STUB: SHH360 0x82
 		SlayerFileSystem().m_pDiscAccessThreadResumeWork->WaitDone();
 		Threading_Sleep(0.03f, true);
 	} while (!gEventSleepFlags[0] || !gEventSleepFlags[1]);
-
 
 
 
@@ -644,59 +644,6 @@ void TFileDiscAccess::RegisterNextOp() // FUNCTION: SHH 0x100ad7e0 // STUB: SHH3
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 }
 
 
@@ -813,7 +760,7 @@ void TFileDiscAccess::ForwardBlocks(TFileState& fileState) // FUNCTION: SHH 0x10
 	if (blocksToForward)
 		fileState.m_fileOffset += blocksToForward * fileState.m_blockSize;
 }
-void TFileDiscAccess::RewindBlocks(TFileState& fileState) // FUNCTION: SHH 0x100ae340 // STUB: SHH360 0x82c0d138
+void TFileDiscAccess::RewindBlocks(TFileState& fileState) // FUNCTION: SHH 0x100ae340 // FUNCTION: SHH360 0x82c0d138
 {
 	if (fileState.m_currBlockStart > fileState.m_currBlockOffset)
 	{
@@ -826,7 +773,8 @@ void TFileDiscAccess::RewindBlocks(TFileState& fileState) // FUNCTION: SHH 0x100
 		if (blocksToRewind)
 		{
 			int currBlock = fileState.m_fileOffset / fileState.m_blockSize;
-			ASSERTMSG(currBlock>=blocksToRewind, "Invalid number of blocks to rewind!");
+			STD_XBOX_ONLY(ASSERTMSG(currBlock>=blocksToRewind, "Invalid number of blocks to rewind!");)
+#ifdef _XBOX
 			fileState.m_fileOffset = (currBlock - blocksToRewind) * fileState.m_blockSize;
 		}
 	}
@@ -842,8 +790,7 @@ void TFileDiscAccess::RewindBlocks(TFileState& fileState) // FUNCTION: SHH 0x100
 
 
 
-
-int TFileDiscAccess::LoadBlock() // FUNCTION: SHH 0x100ae4a0 // STUB: SHH360 0x82c0d1f8
+int TFileDiscAccess::LoadBlock() // FUNCTION: SHH360 0x82c0d1f8
 {
 	TFileState& currState = GetCurrentRequestFileState();
 	if (currState.VirtualOffset() == currState.m_fileSize)
@@ -876,8 +823,61 @@ int TFileDiscAccess::LoadBlock() // FUNCTION: SHH 0x100ae4a0 // STUB: SHH360 0x8
 
 
 			ASSERTMSG(0, "Invalid seek direction!");
-		}
+#else
 
+
+			ASSERTMSG(currBlock>=blocksToRewind, "Invalid number of blocks to rewind!");
+			fileState.m_fileOffset = (currBlock - blocksToRewind) * fileState.m_blockSize;
+		}
+	}
+	else
+	{
+		fileState.m_fileOffset = fileState.m_currBlockStart;
+	}
+	fileState.m_currBlockOffset -= fileState.m_currBlockStart;
+
+
+
+}
+
+
+
+
+int TFileDiscAccess::LoadBlock() // FUNCTION: SHH 0x100ae4a0
+{
+	TFileState& currState = GetCurrentRequestFileState();
+	if (currState.VirtualOffset() == currState.m_fileSize)
+		return FILE_BLOCK_EOF;
+
+	if (currState.m_SeekDirection != SeekDirectionNone)
+	{
+		if (currState.m_SeekDirection == SeekDirectionForward)
+		{
+			if (currState.m_currBlockOffset < currState.m_blockSize)
+				return 0;
+			else
+				ForwardBlocks(currState);
+		}
+		else if (currState.m_SeekDirection == SeekDirectionBackward)
+			RewindBlocks(currState);
+		else
+		{
+
+
+
+
+
+
+
+
+
+
+
+
+
+			ASSERTMSG(0, "Invalid seek direction!");
+#endif
+		}
 		currState.m_SeekDirection = SeekDirectionNone;
 	}
 

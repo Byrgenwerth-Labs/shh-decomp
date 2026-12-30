@@ -61,7 +61,7 @@ static inline TEInterface* IEngine() { return IStandard->base.pIF; }
 #ifdef _XBOX
 #include "StdBitField.h"
 #endif
-
+#include "StdPlatformGuard.h"
 
 
 
@@ -3734,12 +3734,13 @@ bool TDialogueEngine::IsHudType(int thread) // FUNCTION: SHH 0x1012f6c0 // FUNCT
 
 
 
-void* TDialogueEngine::SerializeBinary(TArchive& aArchive, int archiveLength, const TFileName& filename, void* pExtendedData) // FUNCTION: SHH 0x1012f6e0 // STUB: SHH360 0x82284828
+void* TDialogueEngine::SerializeBinary(TArchive& aArchive, int archiveLength, const TFileName& filename, void* pExtendedData) // FUNCTION: SHH 0x1012f6e0 // FUNCTION: SHH360 0x82284828
 {
 	unsigned int ver = DIALOGUE_DATABASE_FILEVERSION;
 	aArchive << ver;
 	if (aArchive.IsReading())
 	{
+		STD_XBOX_ONLY(ASSERTMSG(ver == DIALOGUE_DATABASE_FILEVERSION || ver == DIALOGUE_DATABASE_FILEVERSION_1, TErrorString("DDB version out of date!  Rebuild DDB files (dialogue database)"));)
 
 
 
@@ -3749,29 +3750,28 @@ void* TDialogueEngine::SerializeBinary(TArchive& aArchive, int archiveLength, co
 
 
 
-
-		ASSERTMSG(ver == DIALOGUE_DATABASE_FILEVERSION || ver == DIALOGUE_DATABASE_FILEVERSION_1, TErrorString("DDB version out of date!  Rebuild DDB files (dialogue database)"));
+		STD_PC_ONLY(ASSERTMSG(ver == DIALOGUE_DATABASE_FILEVERSION || ver == DIALOGUE_DATABASE_FILEVERSION_1, TErrorString("DDB version out of date!  Rebuild DDB files (dialogue database)"));)
 	}
 	TDialogueEngine* engine = TGO::Interface_DialogueEngine();
-	aArchive << engine->DialogueDirections;
-	aArchive << engine->DefaultCameraDirectionIndex;
-	aArchive << engine->DefaultSoundDirectionIndex;
-	aArchive << engine->Shortcuts;
+	aArchive << engine->DialogueDirections; aArchive << engine->DefaultCameraDirectionIndex;
+	aArchive << engine->DefaultSoundDirectionIndex; aArchive << engine->Shortcuts;
 	aArchive << engine->Expressions;
-	if (ver == DIALOGUE_DATABASE_FILEVERSION_1)
-		aArchive << engine->ExpressionData;
-	aArchive << engine->Actions;
-	aArchive << engine->Conditions;
-	aArchive << engine->Types;
-	aArchive << engine->Lines;
-	aArchive << engine->Speakers;
-	aArchive << engine->Missions;
+	if (ver == DIALOGUE_DATABASE_FILEVERSION_1) aArchive << engine->ExpressionData;
+	aArchive << engine->Actions; aArchive << engine->Conditions; aArchive << engine->Types;
+	aArchive << engine->Lines; aArchive << engine->Speakers; aArchive << engine->Missions;
 	aArchive << ver;
-	if (aArchive.IsReading())
-	{
+	if (aArchive.IsReading()) {
+		STD_XBOX_ONLY(ASSERTMSG(ver == DIALOGUE_DATABASE_FILEVERSION || ver == DIALOGUE_DATABASE_FILEVERSION_1, TErrorString("DDB version out of date!  Rebuild DDB files (dialogue database)"));)
 
 
-		ASSERTMSG(ver == DIALOGUE_DATABASE_FILEVERSION || ver == DIALOGUE_DATABASE_FILEVERSION_1, TErrorString("DDB version out of date!  Rebuild DDB files (dialogue database)"));
+
+
+
+
+
+
+
+		STD_PC_ONLY(ASSERTMSG(ver == DIALOGUE_DATABASE_FILEVERSION || ver == DIALOGUE_DATABASE_FILEVERSION_1, TErrorString("DDB version out of date!  Rebuild DDB files (dialogue database)"));)
 	}
 	return 0;
 }

@@ -2360,45 +2360,11 @@ void TGame::FrameUpdate_Input(float elapsed, bool isActive) // FUNCTION: SHH 0x1
 
 	if (L_HoldingAlt() && L_HoldingControl())
 	{
-		if (IEngine()->Input()->DebugKeyState(DIK_F9) == 1)
-		{
-			// The bodies of these four key tests are empty in both builds (R36).
-
-
-
-
-		}
-		if (IEngine()->Input()->DebugKeyState(DIK_F10) == 1)
-		{
-
-
-
-
-
-
-
-
-		}
-		if (IEngine()->Input()->DebugKeyState(DIK_F11) == 1)
-		{
-
-
-
-
-
-
-
-
-		}
-		if (IEngine()->Input()->DebugKeyState(DIK_F12) == 1)
-		{
-
-
-
-
-
-
-		}
+		// The bodies of these four key tests are empty in both builds (R36).
+		if (IEngine()->Input()->DebugKeyState(DIK_F9) == 1) {}
+		if (IEngine()->Input()->DebugKeyState(DIK_F10) == 1) {}
+		if (IEngine()->Input()->DebugKeyState(DIK_F11) == 1) {}
+		if (IEngine()->Input()->DebugKeyState(DIK_F12) == 1) {}
 	}
 	TConsoleDebugDisplayTrigger::Tick(elapsed);
 	TConsoleDebugDisplayTimer::Tick(elapsed);
@@ -2415,14 +2381,6 @@ void TGame::FrameUpdate_Input(float elapsed, bool isActive) // FUNCTION: SHH 0x1
 
 
 	TControllerCheatDisplay::Tick();
-
-
-
-
-
-
-
-
 }
 
 bool BootToLauncher() // FUNCTION: SHH 0x101c6f10 // FUNCTION: SHH360 0x822daea8
@@ -2443,45 +2401,9 @@ bool BootToLauncher() // FUNCTION: SHH 0x101c6f10 // FUNCTION: SHH360 0x822daea8
 #endif
 }
 
-
-
-
-
-
-
-
-
-
 // TGame::CheckSoftReboot
 void TGame::CheckSoftReboot() // FUNCTION: SHH 0x101c6f20 // STUB: SHH360 0x822e33f0
 {
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 }
 
 
@@ -2490,9 +2412,87 @@ void TGame::CheckSoftReboot() // FUNCTION: SHH 0x101c6f20 // STUB: SHH360 0x822e
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 // TGame::FrameUpdate_Sound
-void TGame::FrameUpdate_Sound(float elapsed) // FUNCTION: SHH 0x101c6f30 // STUB: SHH360 0x822daf10
-{
+void TGame::FrameUpdate_Sound(float elapsed) { // FUNCTION: SHH 0x101c6f30 // FUNCTION: SHH360 0x822daf10
+#ifdef _XBOX
+	GCORE_PUSH_TIMER("SoundProcessing");
+
+	m_earMatrix = TGO::GetCamera()->Mtx_GetWorld();
+	m_listenerZone = 0;
+	TSoundAPI::GetSingleton()->SetListenerMatrix(TGO::GetCamera()->Mtx_GetWorld());
+	TSoundAPI::GetSingleton()->SetListenerVelocity(TGO::GetCamera()->GetVelocity());
+
+	if (m_notifiedHeadphonesEnabled != IStandard->base.pIF->pDynamicParams->headphones)
+		m_notifiedHeadphonesEnabled = IStandard->base.pIF->pDynamicParams->headphones;
+
+	if (m_prevSoundScale != IStandard->base.pIF->pDynamicParams->soundVolume)
+	{
+		TSoundAPI::GetSingleton()->SetMasterVolume(IStandard->base.pIF->pDynamicParams->soundVolume * m_soundScale);
+		m_prevSoundScale = IStandard->base.pIF->pDynamicParams->soundVolume;
+	}
+
+	if (m_prevMusicScale != IStandard->base.pIF->pDynamicParams->soundVolumeMusic)
+	{
+		TSoundAPI::GetSingleton()->SetMusicVolume(IStandard->base.pIF->pDynamicParams->soundVolumeMusic * m_musicScale);
+		m_prevMusicScale = IStandard->base.pIF->pDynamicParams->soundVolumeMusic;
+	}
+
+	if (m_prevSFXScale != IStandard->base.pIF->pDynamicParams->soundVolumeFX)
+	{
+		TSoundAPI::GetSingleton()->SetSFXVolume(IStandard->base.pIF->pDynamicParams->soundVolumeFX * m_SFXScale);
+		m_prevSFXScale = IStandard->base.pIF->pDynamicParams->soundVolumeFX;
+	}
+
+	if (m_prevVoiceScale != IStandard->base.pIF->pDynamicParams->soundVolumeVoice)
+	{
+		TSoundAPI::GetSingleton()->SetDialogueVolume(IStandard->base.pIF->pDynamicParams->soundVolumeVoice * m_VoiceScale);
+		m_prevVoiceScale = IStandard->base.pIF->pDynamicParams->soundVolumeVoice;
+	}
+
+	TSoundAPI::GetSingleton()->UpdateStatus(&TGO::GetCamera()->Mtx_GetWorld(), elapsed);
+	IAudioManager::GetSingleton()->Update(elapsed);
+
+
+
+
+
+
+
+
+
+
+	GCORE_POP_TIMER();
+#else
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 	TTimerManager::PushTimer(__FILE__, __LINE__, "SoundProcessing");
 
 	m_earMatrix = TGO::GetCamera()->Mtx_GetWorld();
@@ -2540,8 +2540,8 @@ void TGame::FrameUpdate_Sound(float elapsed) // FUNCTION: SHH 0x101c6f30 // STUB
 
 
 	TTimerManager::PopTimer(__FILE__, __LINE__);
+#endif
 }
-
 #include "GObjects/IStreamedCinematicManager.h"
 #include "GObjects/ICharacterProfile.h"
 #include "../../Slayer/Engine/eGraphics/VisualHints/RndVisualHint.h"
@@ -6319,7 +6319,7 @@ template TRndModel* TResource<TRndModel>::operator->();
 template TRndSector* TResource<TRndSector>::operator->();
 // FUNCTION: SHH 0x101e2220 ??C?$TResource@UTRndWorld@@@@QAEPAUTRndWorld@@XZ // FUNCTION: SHH360 0x822dda40
 template TRndWorld* TResource<TRndWorld>::operator->();
-// FUNCTION: SHH 0x101e7d90 ??$Res_DeserializeText@UTSpecialFXXMLPreCacher@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // STUB: SHH360 0x822fa830
+// FUNCTION: SHH 0x101e7d90 ??$Res_DeserializeText@UTSpecialFXXMLPreCacher@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // FUNCTION: SHH360 0x822fa830
 template void* TXMLDataLoader::Res_DeserializeText<TSpecialFXXMLPreCacher>(TArchive&, int, TFileName const&, void*);
 // FUNCTION: SHH 0x101e88a0 ??$XML_DeserializeText@UTMeshAttachmentInfo@@@TXMLPropertyArchiveHandler@@QAE_NPBDAAUTMeshAttachmentInfo@@AAUTArchive@@HPAUTSaxParserInterface@@@Z // FUNCTION: SHH360 0x822ee6c0
 template bool TXMLPropertyArchiveHandler::XML_DeserializeText<TMeshAttachmentInfo>(char const*, TMeshAttachmentInfo&, TArchive&, int, TSaxParserInterface*);

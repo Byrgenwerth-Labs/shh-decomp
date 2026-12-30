@@ -45,7 +45,7 @@ _UI::TUIScreenItem::TUIScreenItem(_UI::TUIScreenItem* pParent, _UI::TUIScreen* p
 	m_pParent = pParent;
 	m_pScreen = pScreen;
 }
-
+#include "StdPlatformGuard.h"
 
 
 
@@ -609,28 +609,19 @@ _UI::TUITextLine::TUITextLine(const unsigned short* pSrc, unsigned short index, 
 #endif
 	const unsigned short* pRead = pSrc + index;
 	unsigned short* pDest = lineInfo;
-
-	for (int i = 0; i < count; ++i)
-	{
+	for (int i = 0; i < count; ++i) {
 		*pDest = *pRead;
-		++pDest;
-		++pRead;
+		++pDest; ++pRead;
 	}
 	*pDest = 0;
 }
 
-
-
-
 _UI::TUIWordWrappedTextScreenItem::TUIWordWrappedTextScreenItem(_UI::TUIScreenItem* pParent, _UI::TUIScreen* pScreen) // FUNCTION: SHH 0x107fd0d0 // FUNCTION: SHH360 0x827340e0
 	: TUITextScreenItem(pParent, pScreen), m_maxWidth(2000), m_maxLines(100), m_lineSpacing(0), m_startingLine(0)
-{
-}
+{}
 
 _UI::TUIWordWrappedTextScreenItem::~TUIWordWrappedTextScreenItem() // FUNCTION: SHH 0x107fd170 // FUNCTION: SHH360 0x82734288
-{
-	ClearAndDelete(m_dTextLines);
-}
+{ ClearAndDelete(m_dTextLines); }
 
 void _UI::TUIWordWrappedTextScreenItem::GetOptions(TOptionsList& aOptionsList) // FUNCTION: SHH 0x107fd260 // FUNCTION: SHH360 0x8272de18
 {
@@ -641,47 +632,56 @@ void _UI::TUIWordWrappedTextScreenItem::GetOptions(TOptionsList& aOptionsList) /
 	aOptionsList.Opt_AddInteger("StartingLine", m_startingLine, -2147483646, 2147483647, 0);
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-void _UI::TUIWordWrappedTextScreenItem::SetText(localization::TText text) // FUNCTION: SHH 0x107fd4c0 // STUB: SHH360 0x82735bf0
+void _UI::TUIWordWrappedTextScreenItem::SetText(localization::TText text) // FUNCTION: SHH 0x107fd4c0 // FUNCTION: SHH360 0x82735bf0
 {
 	TUITextScreenItem::SetText(text.UnicodeString());
-	if (!GetText())
-		return;
+	if (!GetText()) return;
 	const unsigned short* pOrignalText = text.UnicodeString();
 	int length = text.Length() + 1;
-	ASSERTMSG(length < UI_WORD_WRAPPED_TEXT_MAX_LENGTH, "More characters in a Word Wrapped Text than Allowed");
+	STD_XBOX_ONLY(ASSERTMSG(length < UI_WORD_WRAPPED_TEXT_MAX_LENGTH, "More characters in a Word Wrapped Text than Allowed");)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	STD_PC_ONLY(ASSERTMSG(length < UI_WORD_WRAPPED_TEXT_MAX_LENGTH, "More characters in a Word Wrapped Text than Allowed");)
 	unsigned short pText[UI_WORD_WRAPPED_TEXT_MAX_LENGTH];
 	MemCpy(pText, pOrignalText, length * sizeof(unsigned short));
 	if (!pText)

@@ -1726,7 +1726,7 @@ void TGameFacialAnimation::GetExpressionList(TArray<const char*>& names) // FUNC
 // FUNCTION: SHH 0x1087b500 ??$Res_DeserializeBinary@UTEmotionSystem@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // FUNCTION: SHH360 0x82793260
 #include "XMLDataLoader.hpp"
 template void* TXMLDataLoader::Res_DeserializeBinary<TEmotionSystem>(TArchive&, int, TFileName const&, void*);
-// FUNCTION: SHH 0x1087ba10 ??$Res_DeserializeText@UTEmotionSystem@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // STUB: SHH360 0x82793638
+// FUNCTION: SHH 0x1087ba10 ??$Res_DeserializeText@UTEmotionSystem@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // FUNCTION: SHH360 0x82793638
 template void* TXMLDataLoader::Res_DeserializeText<TEmotionSystem>(TArchive&, int, TFileName const&, void*);
 // FUNCTION: SHH 0x1087c340 ??$XML_DeserializeBinary@UTEmotionSystem@@@TXMLPropertyArchiveHandler@@QAE_NAAUTEmotionSystem@@AAUTArchive@@@Z // FUNCTION: SHH360 0x82792f38
 template bool TXMLPropertyArchiveHandler::XML_DeserializeBinary<TEmotionSystem>(TEmotionSystem&, TArchive&);

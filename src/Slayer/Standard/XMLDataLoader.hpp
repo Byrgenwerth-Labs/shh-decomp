@@ -11,7 +11,7 @@
 #include "../StdGlobal/EGInterface.h"
 #include "../StdGlobal/StdGlobalParams.h"
 #include "../StdGlobal/StdGlobalResource.h"
-
+#include "StdPlatformGuard.h"
 
 
 template <class T>
@@ -262,13 +262,16 @@ bool TXMLDataLoader::XML_DeserializeFromResource(const char* rootName, T& data, 
 
 	return false;
 }
-
-#ifndef _XBOX
+#ifdef _XBOX
+template <class T>
+void* TXMLDataLoader::Res_DeserializeText(TArchive& archive, int archiveLength, const TFileName& filePath, void* pExtendedData)
+{
+	TEInterface* pIF = IStandard->base.pIF;
+#else
 template <class T>
 bool TXMLDataLoader::XML_DeserializeDelegate(const char* rootName, T& data, const TFileName& filePath, unsigned int resourceType, void* (*callback)(TArchive&, int, const TFileName&, void*))
 {
 	TResource_Base* pResource = IStandard->base.pIF->pRes->GetResource(filePath, resourceType);
-
 	m_rootName = rootName;
 	m_serializedData = &data;
 
@@ -282,18 +285,16 @@ bool TXMLDataLoader::XML_DeserializeDelegate(const char* rootName, T& data, cons
 	// Raw-data and standard-text resources hold the file image; any other type holds the deserialized object.
 	if (TResourceManager::QueryAssetIsRawData(resourceType))
 	{
-
-
-
 		TRawResourceData* pRawData = static_cast<TRawResourceData*>(pResource->m_pData);
 		ASSERT(pRawData);
 		pXMLData = static_cast<const unsigned char*>(pRawData->pBuffer);
 		size = pRawData->size;
 	}
-	else if (TResourceManager::QueryAssetIsStandardText(resourceType))
-	{
+	else if (TResourceManager::QueryAssetIsStandardText(resourceType)) {
 		TTextReader* pReader = static_cast<TTextReader*>(pResource->m_pData);
-		ASSERT(pReader);
+#endif
+	STD_PC_ONLY(ASSERT(pReader);) STD_XBOX_ONLY(ASSERTMSG(pIF->pXMLPropertySystem, TString("TXMLPropertyArchiveHandler has not been initialized"));)
+#ifndef _XBOX
 		pXMLData = reinterpret_cast<const unsigned char*>(pReader->pBuffer);
 		size = pReader->nBuffer;
 	} else {
@@ -301,6 +302,21 @@ bool TXMLDataLoader::XML_DeserializeDelegate(const char* rootName, T& data, cons
 		data = *static_cast<T*>(pResource->m_pData);
 		return m_lastSerializationStatus;
 	}
+#else
+	m_lastSerializationStatus = false;
+	T& data = *static_cast<T*>(m_serializedData);
+	Mem_PushCategory("XML", MEMORYGROUP_PROGRAMMING);
+	if (pIF->pXMLPropertySystem->XML_DeserializeText(m_rootName, data, archive, archiveLength, IStandard->base.pIF->pSaxParser)) {
+		m_lastSerializationStatus = true;
+		Mem_PopCategory("XML"); return &TTextReader::s_NullReader;
+	}
+	Mem_PopCategory("XML"); return 0;
+}
+template <class T> void* TXMLDataLoader::Res_DeserializeBinary(TArchive& archive, int archiveLength, const TFileName& filename, void* pExtendedData) {
+	TEInterface* pIF = IStandard->base.pIF;
+	ASSERTMSG(pIF->pXMLPropertySystem, TString("TXMLPropertyArchiveHandler has not been initialized"));
+#endif
+#ifndef _XBOX
 	const TStdFileHandle* hXMLFile = StdFile::MemoryFileOpen(ReadAccess, pXMLData, size);
 	TArchiveReadFile archive(hXMLFile, false);
 	void* pResult = callback(archive, size, filePath, 0);
@@ -310,11 +326,10 @@ bool TXMLDataLoader::XML_DeserializeDelegate(const char* rootName, T& data, cons
 	IStandard->base.pIF->pRes->Unlock(pResource, false, false);
 	return m_lastSerializationStatus;
 }
-#else
-template <class T> void* TXMLDataLoader::Res_DeserializeBinary(TArchive& archive, int archiveLength, const TFileName& filename, void* pExtendedData)
-{
+template <class T> void* TXMLDataLoader::Res_DeserializeText(TArchive& archive, int archiveLength, const TFileName& filePath, void* pExtendedData) {
 	TEInterface* pIF = IStandard->base.pIF;
 	ASSERTMSG(pIF->pXMLPropertySystem, TString("TXMLPropertyArchiveHandler has not been initialized"));
+#else
 	m_lastSerializationStatus = false;
 	T& data = *static_cast<T*>(m_serializedData);
 	Mem_PushCategory("XMB", MEMORYGROUP_PROGRAMMING);
@@ -326,33 +341,18 @@ template <class T> void* TXMLDataLoader::Res_DeserializeBinary(TArchive& archive
 	Mem_PopCategory("XMB"); return 0;
 }
 #endif
-template <class T> void* TXMLDataLoader::Res_DeserializeText(TArchive& archive, int archiveLength, const TFileName& filePath, void* pExtendedData) {
-	TEInterface* pIF = IStandard->base.pIF;
-	ASSERTMSG(pIF->pXMLPropertySystem, TString("TXMLPropertyArchiveHandler has not been initialized"));
+#ifndef _XBOX
 	m_lastSerializationStatus = false;
 	T& data = *static_cast<T*>(m_serializedData);
 	Mem_PushCategory("XML", MEMORYGROUP_PROGRAMMING);
-	if (pIF->pXMLPropertySystem->XML_DeserializeText(m_rootName, data, archive, archiveLength, IStandard->base.pIF->pSaxParser))
-	{
+	if (pIF->pXMLPropertySystem->XML_DeserializeText(m_rootName, data, archive, archiveLength, IStandard->base.pIF->pSaxParser)) {
 		m_lastSerializationStatus = true;
 		Mem_PopCategory("XML");
 		return &TTextReader::s_NullReader;
 	}
-	Mem_PopCategory("XML");
-	return 0;
+	Mem_PopCategory("XML"); return 0;
 }
-#ifdef _XBOX
-template <class T>
-bool TXMLDataLoader::XML_SerializeText(const char* rootName, T& data, const TFileName& outputPath, void* pExtendedData)
-{
-	TEInterface* pIF = IStandard->base.pIF;
-	ASSERTMSG(pIF->pSaxParser, TString("TSaxParser has not been initialized"));
-	ASSERTMSG(pIF->pXMLPropertySystem, TString("TXMLPropertyArchiveHandler has not been initialized"));
-	return pIF->pXMLPropertySystem->XML_SerializeText(rootName, data, outputPath, pIF->pSaxParser);
-}
-#else
-template <class T>
-void* TXMLDataLoader::Res_DeserializeBinary(TArchive& archive, int archiveLength, const TFileName& filename, void* pExtendedData)
+template <class T> void* TXMLDataLoader::Res_DeserializeBinary(TArchive& archive, int archiveLength, const TFileName& filename, void* pExtendedData)
 {
 	TEInterface* pIF = IStandard->base.pIF;
 	ASSERTMSG(pIF->pXMLPropertySystem, TString("TXMLPropertyArchiveHandler has not been initialized"));
@@ -468,6 +468,14 @@ void TXMLDataLoader::XML_SerializeBinaryOnlyIfNeeded(T& data, const TFileName& f
 }
 
 #ifdef _XBOX
+template <class T>
+bool TXMLDataLoader::XML_SerializeText(const char* rootName, T& data, const TFileName& outputPath, void* pExtendedData)
+{
+	TEInterface* pIF = IStandard->base.pIF;
+	ASSERTMSG(pIF->pSaxParser, TString("TSaxParser has not been initialized"));
+	ASSERTMSG(pIF->pXMLPropertySystem, TString("TXMLPropertyArchiveHandler has not been initialized"));
+	return pIF->pXMLPropertySystem->XML_SerializeText(rootName, data, outputPath, pIF->pSaxParser);
+}
 template <class T>
 bool TXMLDataLoader::XML_SerializeBinary(T& data, const TFileName& outputPath)
 {

@@ -386,7 +386,7 @@ template void TArray<TBasePropertyGroup*>::Add<TBasePropertyGroup* const*>(TBase
 #include "XMLDataLoader.hpp"
 template void* TXMLDataLoader::Res_DeserializeBinary<TSurfaceEdgePropertyManager::TPropertyGroupList>(TArchive&, int, TFileName const&, void*);
 // FUNCTION: SHH 0x108bbe80 ??$XML_DeserializeDelegate@UTPropertyGroupList@TSurfaceEdgePropertyManager@@@TXMLDataLoader@@SA_NPBDAAUTPropertyGroupList@TSurfaceEdgePropertyManager@@ABUTFileName@@IP6APAXAAUTArchive@@H2PAX@Z@Z // FUNCTION: SHH360 0x827b7a10
-// FUNCTION: SHH 0x108bc200 ??$Res_DeserializeText@UTPropertyGroupList@TSurfaceEdgePropertyManager@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // The shared XML data loader templates still need their serialization and archive dispatch paths. // STUB: SHH360 0x827bb200
+// FUNCTION: SHH 0x108bc200 ??$Res_DeserializeText@UTPropertyGroupList@TSurfaceEdgePropertyManager@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // The shared XML data loader templates still need their serialization and archive dispatch paths. // FUNCTION: SHH360 0x827bb200
 template void* TXMLDataLoader::Res_DeserializeText<TSurfaceEdgePropertyManager::TPropertyGroupList>(TArchive&, int, TFileName const&, void*);
 // FUNCTION: SHH 0x108bc3c0 ??$XML_SerializeBinaryOnlyIfNeeded@UTPropertyGroupList@TSurfaceEdgePropertyManager@@@TXMLDataLoader@@SAXAAUTPropertyGroupList@TSurfaceEdgePropertyManager@@ABUTFileName@@I@Z // STUB: SHH360 0x827baf40
 // FUNCTION: SHH 0x108bc730 ?Add@?$TArray@PAUTBaseProperty@@@@QAEHABQAUTBaseProperty@@@Z // FUNCTION: SHH360 0x827b9bc8

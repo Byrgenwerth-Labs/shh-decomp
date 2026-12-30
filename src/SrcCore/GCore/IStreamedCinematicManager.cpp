@@ -57,7 +57,7 @@ TArray<TGMMesh*> IStreamedCinematicManager::s_dpMeshesToDelete; // GLOBAL: SHH 0
 #include "../../Slayer/Engine/eGraphics/VisualHints/RndVisualHint_Texture.h"
 #include "../../Slayer/Standard/PC/StdMathMatrix_pc.hpp"
 int IStreamedCinematicManager::m_cameraControlledCineCount = 0;
-
+#include "StdPlatformGuard.h"
 
 
 
@@ -817,9 +817,6 @@ void L_SetOffset(IFXGroup* pGroup, const TVector& position, const TVector& rotat
 	TMatrix4 mat4(mat, position);
 	pGroup->UpdatePosition(mat4);
 }
-
-
-
 void IStreamedCinematicManager::LoadFX(const TIDString& meshName, TFXHandle* pFX, const char* refID, const TVector& offset, const TVector& rotationDegrees, const TIDString& attachmentName) // FUNCTION: SHH 0x1076bc60 // FUNCTION: SHH360 0x826d5340
 {
 	if (!pFX)
@@ -868,8 +865,6 @@ void IStreamedCinematicManager::LoadFX(const TIDString& meshName, TFXHandle* pFX
 		Warning(WARNING_Cinematics, TString("Could not find mesh named ('%s') in cinematic data", *meshName.ToString()));
 	}
 }
-
-
 void IStreamedCinematicManager::TriggerFX(const TIDString& meshName, const char* refID, EParticleEventMsg msg) // FUNCTION: SHH 0x1076c0b0 // FUNCTION: SHH360 0x826d1c68
 {
 	TStreamedCinematicObject* pObject = FindObject(meshName);
@@ -885,7 +880,6 @@ void IStreamedCinematicManager::TriggerFX(const TIDString& meshName, const char*
 		}
 	}
 }
-
 bool IStreamedCinematicManager::ContainsCameraData() // FUNCTION: SHH 0x1076c170 // FUNCTION: SHH360 0x826d1080
 {
 #ifdef _XBOX
@@ -894,7 +888,6 @@ bool IStreamedCinematicManager::ContainsCameraData() // FUNCTION: SHH 0x1076c170
 	return m_assetData.IsPtrValid() && m_assetData->ContainsCameraData();
 #endif
 }
-
 IStreamedCinematicManager* IStreamedCinematicManager::IsStreamingCinePlaying() // FUNCTION: SHH 0x1076c1f0 // FUNCTION: SHH360 0x826d1d58
 {
 	for (int i = 0; i < s_dCurrentlyPlaying.Length(); ++i)
@@ -902,45 +895,8 @@ IStreamedCinematicManager* IStreamedCinematicManager::IsStreamingCinePlaying() /
 			return s_dCurrentlyPlaying[i];
 	return 0;
 }
-
-bool IStreamedCinematicManager::IsSubtitleActive() // FUNCTION: SHH 0x1076c260 // FUNCTION: SHH360 0x826cfa80
-{
-	return false;
-}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-void IStreamedCinematicManager::CinObjects_SetShot(int shotIndex) // FUNCTION: SHH 0x1076c270 // STUB: SHH360 0x826d3618
+bool IStreamedCinematicManager::IsSubtitleActive() { return false; } // FUNCTION: SHH 0x1076c260 // FUNCTION: SHH360 0x826cfa80
+void IStreamedCinematicManager::CinObjects_SetShot(int shotIndex) // FUNCTION: SHH 0x1076c270 // FUNCTION: SHH360 0x826d3618
 {
 	ElapseCamera(shotIndex, 0.0f);
 	for (int i = 0; i < m_dObject.Length(); ++i)
@@ -948,7 +904,51 @@ void IStreamedCinematicManager::CinObjects_SetShot(int shotIndex) // FUNCTION: S
 		TStreamedCinematicObject& obj = m_dObject.At(i);
 		if (obj.m_pObject)
 		{
-			ASSERTMSG(!obj.m_pObject->WaitingForDeletion(), TErrorString("Cinematic object '%s' is supposed to be in cinematic but its instance has been deleted!", m_assetData->ObjectName(obj.m_headerIndex)));
+			STD_XBOX_ONLY(ASSERTMSG(!obj.m_pObject->WaitingForDeletion(), TErrorString("Cinematic object '%s' is supposed to be in cinematic but its instance has been deleted!", m_assetData->ObjectName(obj.m_headerIndex)));)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+			STD_PC_ONLY(ASSERTMSG(!obj.m_pObject->WaitingForDeletion(), TErrorString("Cinematic object '%s' is supposed to be in cinematic but its instance has been deleted!", m_assetData->ObjectName(obj.m_headerIndex)));)
 		}
 		if (obj.m_headerIndex >= m_assetData->ObjectCount())
 		{
@@ -1062,69 +1062,69 @@ void IStreamedCinematicManager::ElapseCamera(int iShotIndex, float fElapsed) // 
 		float radians = nodeData.fov * 0.5f * (3.14159265358979323846f / 180.0f);
 		float vertFOVradians = MATan(1.0f, tanf(radians) * InvAspectRatio);
 		float camFOV = vertFOVradians * 2.0f * static_cast<float>(180.0 / 3.14159265358979323846);
-		mCam.rx *= -1.0f;
-		mCam.rz *= -1.0f;
+		mCam.rx *= -1.0f; mCam.rz *= -1.0f;
 		if (m_cameraTransformIsSet)
-		{
 			mCam = mCam * m_cameraTransform;
-		}
 		ICameraControlManager* pCamera = TGO::Interface_MasterCamera();
-		if (!pCamera->IsCameraLocked())
-		{
+		if (!pCamera->IsCameraLocked()) {
 			pCamera->SetCameraLocked(true);
 			TSoundAPI::GetSingleton()->StartDuck();
 		}
-		pCamera->SetLockedCameraMatrix(mCam);
-		pCamera->SetLockedFOV(camFOV);
+		pCamera->SetLockedCameraMatrix(mCam); pCamera->SetLockedFOV(camFOV);
 	}
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-void IStreamedCinematicManager::CinObjects_Elapse(float& startFrameShotElapsed, float thisFrameElapsed, float thisTickOnly) // FUNCTION: SHH 0x1076d350 // STUB: SHH360 0x826d39d8
-{
+void IStreamedCinematicManager::CinObjects_Elapse(float& startFrameShotElapsed, float thisFrameElapsed, float thisTickOnly) { // FUNCTION: SHH 0x1076d350 // FUNCTION: SHH360 0x826d39d8
 	float newElapsed = startFrameShotElapsed + thisFrameElapsed;
 	ElapseCamera(m_iShotIndex, newElapsed);
-	for (int i = 0; i < m_dObject.Length(); ++i)
-	{
+	for (int i = 0; i < m_dObject.Length(); ++i) {
 		TStreamedCinematicObject& obj = m_dObject.At(i);
-		if (obj.m_renderDisabled)
-			continue;
-		if (obj.m_pObject)
-		{
-			ASSERTMSG(!obj.m_pObject->WaitingForDeletion(), TErrorString("Cinematic object '%s' is supposed to be in cinematic but its instance has been deleted!", m_assetData->ObjectName(obj.m_headerIndex)));
+		if (obj.m_renderDisabled) continue;
+		if (obj.m_pObject) {
+			STD_XBOX_ONLY(ASSERTMSG(!obj.m_pObject->WaitingForDeletion(), TErrorString("Cinematic object '%s' is supposed to be in cinematic but its instance has been deleted!", m_assetData->ObjectName(obj.m_headerIndex)));)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+			STD_PC_ONLY(ASSERTMSG(!obj.m_pObject->WaitingForDeletion(), TErrorString("Cinematic object '%s' is supposed to be in cinematic but its instance has been deleted!", m_assetData->ObjectName(obj.m_headerIndex)));)
 		}
 		TGMAnimMesh* pAnimMesh = obj.m_pAnimMesh;
 		TMatrix4 transform;

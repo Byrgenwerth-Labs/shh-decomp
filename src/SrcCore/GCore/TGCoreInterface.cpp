@@ -61,7 +61,7 @@ void TGCoreInterface::GlobalPreCache() // FUNCTION: SHH 0x10883050 // FUNCTION: 
 {
 	IStandard->base.pIF->pRes->PreCacheGlobalResources();
 }
-
+#include "StdPlatformGuard.h"
 
 void TGCoreInterface::Init() // FUNCTION: SHH 0x10883070 // FUNCTION: SHH360 0x827a03d8
 {
@@ -418,22 +418,21 @@ TAIConditionMgr* TGCoreInterface::AI_AllocateConditionManager() // FUNCTION: SHH
 
 
 
-
-
-
-
-
-
-
+#define PREALLOCATE_STATE(id, cls, name) { \
+	ASSERTMSG(id < AI_GetNumberOfStates(), "State out of range!"); \
+	TAIStateBase* pState = new cls; \
+	pState->m_eStateType = id; \
+	pState->m_sStateName = TIDStringLiteral(name); \
+	m_dStateCache.At(id).Add(pState); \
+	}
 
 
 
 
 TAIStateBase* TGCoreInterface::AI_AllocateState(int eState, TIDString stateName) // FUNCTION: SHH 0x10886a30 // FUNCTION: SHH360 0x82798d00
 {
-#ifdef _XBOX
-	ASSERTMSG(m_dStateCache.Length() == AI_GetNumberOfStates(), "State cache size is incorrect. Tell Graeme.");
-#else
+
+	STD_XBOX_ONLY(ASSERTMSG(m_dStateCache.Length() == AI_GetNumberOfStates(), "State cache size is incorrect. Tell Graeme.");)
 
 
 
@@ -443,32 +442,33 @@ TAIStateBase* TGCoreInterface::AI_AllocateState(int eState, TIDString stateName)
 
 
 
-	ASSERTMSG(m_dStateCache.Length() == AI_GetNumberOfStates(), "State cache size is incorrect. Tell Graeme.");
-#endif
+
+	STD_PC_ONLY(ASSERTMSG(m_dStateCache.Length() == AI_GetNumberOfStates(), "State cache size is incorrect. Tell Graeme.");)
 	for (int i = 0; i < m_dStateCache[eState].Length(); i++)
-	{
-		if (m_dStateCache[eState][i]->m_sStateName == stateName)
-		{
+		if (m_dStateCache[eState][i]->m_sStateName == stateName) {
 			TAIStateBase* pState = m_dStateCache[eState][i]->Clone();
-			pState->m_eStateType = m_dStateCache[eState][i]->m_eStateType;
-			pState->m_sStateName = m_dStateCache[eState][i]->m_sStateName;
+			pState->m_eStateType = m_dStateCache[eState][i]->m_eStateType; pState->m_sStateName = m_dStateCache[eState][i]->m_sStateName;
 			return pState;
 		}
-	}
-	return 0;
-}
+	return 0; }
+void TGCoreInterface::AI_PreAllocateStates() { // FUNCTION: SHH 0x10886cc0 // FUNCTION: SHH360 0x8279c478
+	STD_XBOX_ONLY(ASSERTMSG(m_dStateCache.Length() == AI_GetNumberOfStates(), "State cache size is incorrect. Tell Graeme.");)
 
-#define PREALLOCATE_STATE(id, cls, name) { ASSERTMSG(id < AI_GetNumberOfStates(), "State out of range!"); TAIStateBase* pState = new cls; pState->m_eStateType = id; pState->m_sStateName = TIDStringLiteral(name); m_dStateCache.At(id).Add(pState); }
+	STD_XBOX_ONLY(PREALLOCATE_STATE(STATE_Goto, TAIStateGoto, "Goto");)
+	STD_XBOX_ONLY(PREALLOCATE_STATE(STATE_Sequence, TAIStateSequence, "Sequence");)
+	STD_XBOX_ONLY(PREALLOCATE_STATE(STATE_UseHint, TAIStateUseHint, "UseHint");)
+	STD_XBOX_ONLY(PREALLOCATE_STATE(STATE_Stalk, TAIStateStalk, "Stalk");)
 
 
-void TGCoreInterface::AI_PreAllocateStates() // FUNCTION: SHH 0x10886cc0 // STUB: SHH360 0x8279c478
-{
-	ASSERTMSG(m_dStateCache.Length() == AI_GetNumberOfStates(), "State cache size is incorrect. Tell Graeme.");
 
-	PREALLOCATE_STATE(STATE_Goto, TAIStateGoto, "Goto");
-	PREALLOCATE_STATE(STATE_Sequence, TAIStateSequence, "Sequence");
-	PREALLOCATE_STATE(STATE_UseHint, TAIStateUseHint, "UseHint");
-	PREALLOCATE_STATE(STATE_Stalk, TAIStateStalk, "Stalk");
+
+
+	STD_PC_ONLY(ASSERTMSG(m_dStateCache.Length() == AI_GetNumberOfStates(), "State cache size is incorrect. Tell Graeme.");)
+
+	STD_PC_ONLY(PREALLOCATE_STATE(STATE_Goto, TAIStateGoto, "Goto");)
+	STD_PC_ONLY(PREALLOCATE_STATE(STATE_Sequence, TAIStateSequence, "Sequence");)
+	STD_PC_ONLY(PREALLOCATE_STATE(STATE_UseHint, TAIStateUseHint, "UseHint");)
+	STD_PC_ONLY(PREALLOCATE_STATE(STATE_Stalk, TAIStateStalk, "Stalk");)
 }
 
 TAIActivity* TGCoreInterface::AI_AllocateActivity(int eActivityType) // FUNCTION: SHH 0x108872a0 // FUNCTION: SHH360 0x827999d0

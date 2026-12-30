@@ -351,7 +351,7 @@ template void TXMLPropertyFormatter::XML_ElementList<TBoneNameSerializer::TBoneR
 template void TXMLPropertyFormatter::XML_ElementList<TBoneNameSerializer::TBoneGroup>(char const*, TArray<TBoneNameSerializer::TBoneGroup>&, int);
 // FUNCTION: SHH 0x10c02dd0 ??$Res_DeserializeBinary@UTBoneGroupList@TBoneNameSerializer@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // FUNCTION: SHH360 0x82e9c580
 template void* TXMLDataLoader::Res_DeserializeBinary<TBoneNameSerializer::TBoneGroupList>(TArchive&, int, TFileName const&, void*);
-// FUNCTION: SHH 0x10c03350 ??$Res_DeserializeText@UTBoneGroupList@TBoneNameSerializer@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // STUB: SHH360 0x82e9c958
+// FUNCTION: SHH 0x10c03350 ??$Res_DeserializeText@UTBoneGroupList@TBoneNameSerializer@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // FUNCTION: SHH360 0x82e9c958
 template void* TXMLDataLoader::Res_DeserializeText<TBoneNameSerializer::TBoneGroupList>(TArchive&, int, TFileName const&, void*);
 // FUNCTION: SHH 0x10c03e90 ??$XML_DeserializeBinary@UTBoneGroupList@TBoneNameSerializer@@@TXMLPropertyArchiveHandler@@QAE_NAAUTBoneGroupList@TBoneNameSerializer@@AAUTArchive@@@Z // FUNCTION: SHH360 0x82e9c258
 template bool TXMLPropertyArchiveHandler::XML_DeserializeBinary<TBoneNameSerializer::TBoneGroupList>(TBoneNameSerializer::TBoneGroupList&, TArchive&);

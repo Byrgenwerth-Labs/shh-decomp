@@ -252,23 +252,23 @@ EBoundType physics::TBoundShapeSetupData::GetBoundType() // FUNCTION: SHH 0x10f6
 		return BOUND_TYPE_SPHERE;
 #ifdef _XBOX
 	ASSERTMSG(FALSE, TString("Get Bound Type FAILED you need to add to GetBoundType in struct TBoundShapeSetupData"));
-#else
-
-
-
-
-
-
-	ASSERTMSG(FALSE, TString("Get Bound Type FAILED you need to add to GetBoundType in struct TBoundShapeSetupData"));
-#endif
 	return BOUND_TYPE_INVALID;
 }
-void physics::TBoundShape::RemoveBound() // FUNCTION: SHH 0x10f6e570 // STUB: SHH360 0x829a8600
+
+void physics::TBoundShape::RemoveBound() // FUNCTION: SHH360 0x829a8600
 {
 	ASSERTMSG(((m_operationFlags != BOUNDSHAPE_FLAG_NONE)&&(m_operationFlags & BOUNDSHAPE_FLAG_VALID)), TString("USE OF PROTECTED FLAG IN BOUND SHAPE functionName"));
+#else
+	ASSERTMSG(FALSE, TString("Get Bound Type FAILED you need to add to GetBoundType in struct TBoundShapeSetupData"));
+	return BOUND_TYPE_INVALID;
+}
+
+void physics::TBoundShape::RemoveBound() // FUNCTION: SHH 0x10f6e570
+{
+	ASSERTMSG(((m_operationFlags != BOUNDSHAPE_FLAG_NONE)&&(m_operationFlags & BOUNDSHAPE_FLAG_VALID)), TString("USE OF PROTECTED FLAG IN BOUND SHAPE functionName"));
+#endif
 	m_operationFlags = BOUNDSHAPE_FLAG_NONE;
-	if (m_pSetupData)
-	{
+	if (m_pSetupData) {
 		m_pSetupData->RemoveShapeReference();
 		delete m_pSetupData;
 		m_pSetupData = 0;
@@ -326,32 +326,30 @@ void physics::TBoundShape::GetSlayerTransform(TMatrix4& chararacterLocalTransfor
 		temp.rl = chararacterLocalTransform * temp.rl;
 		TAnimationAPI::Skel_GetBoneTransformInWorldSpace(pMesh->GetSkelInst(), GetBoneIndex(), chararacterLocalTransform);
 		chararacterLocalTransform.rl = temp.rl;
-	}
-	else
-	{
+	} else {
 		chararacterLocalTransform = GetOwner()->Mtx_GetWorld();
 		chararacterLocalTransform.rl = TVector::ZERO;
 	}
 }
-
 void physics::TBoundShape::SetUpBound(physics::TBoundShapeSetupData* pInitInfo) // FUNCTION: SHH 0x10f6efa0 // FUNCTION: SHH360 0x829a86e8
-{
-	m_operationFlags = pInitInfo->GetFlags();
-	m_pSetupData = pInitInfo;
-}
+{ m_operationFlags = pInitInfo->GetFlags(); m_pSetupData = pInitInfo; }
+void physics::TBoundShape::UpdateBoundOffset(const TMatrix4& offset) { // FUNCTION: SHH 0x10f6efd0 // FUNCTION: SHH360 0x829a8730
+	STD_XBOX_ONLY(ASSERTMSG(m_pSetupData, TString("Invalid access TBoundShape not yet inited in functionName"));)
 
-void physics::TBoundShape::UpdateBoundOffset(const TMatrix4& offset) // FUNCTION: SHH 0x10f6efd0 // STUB: SHH360 0x829a8730
-{
-	ASSERTMSG(m_pSetupData, TString("Invalid access TBoundShape not yet inited in functionName"));
+
+
+
+
+
+
+	STD_PC_ONLY(ASSERTMSG(m_pSetupData, TString("Invalid access TBoundShape not yet inited in functionName"));)
 	if (offset == TMatrix4::IDENTITY)
 		m_operationFlags &= ~BOUNDSHAPE_FLAG_HAS_OFFSET;
 	else
 		m_operationFlags |= BOUNDSHAPE_FLAG_HAS_OFFSET;
 	m_pSetupData->SetOffset(offset);
 }
-
-void physics::TBoundTransform::SetUpBoundTransfom(physics::TBoundShape* pBoundShape) // FUNCTION: SHH 0x10f6f100 // FUNCTION: SHH360 0x829a9d90
-{
+void physics::TBoundTransform::SetUpBoundTransfom(physics::TBoundShape* pBoundShape) { // FUNCTION: SHH 0x10f6f100 // FUNCTION: SHH360 0x829a9d90
 	SetAllocationMark(12);
 	m_pBoundShape = pBoundShape;
 	TMatrix4 slayerTM;
@@ -361,63 +359,65 @@ void physics::TBoundTransform::SetUpBoundTransfom(physics::TBoundShape* pBoundSh
 	m_pTransformShape = factory::InstantiateHavokClass<hkpTransformShape, hkpShape*, hkTransform>(pShape, havokTM);
 	ClearAllocationMark();
 }
-
-void physics::TBoundTransform::UpdateTransformShape() // FUNCTION: SHH 0x10f6f190 // STUB: SHH360 0x829a9e28
-{
-
-
+void physics::TBoundTransform::UpdateTransformShape() { // FUNCTION: SHH 0x10f6f190 // FUNCTION: SHH360 0x829a9e28
+	STD_XBOX_ONLY(ASSERTMSG(m_pTransformShape && m_pBoundShape, TString("TBoundTransform referenced without initialization"));)
+	STD_XBOX_ONLY(ASSERT(BoundInPhantom());)
 
 
-	ASSERTMSG(m_pTransformShape && m_pBoundShape, TString("TBoundTransform referenced without initialization"));
-	ASSERT(BoundInPhantom());
-	if (BoundUpdating())
-	{
+
+
+
+
+	STD_PC_ONLY(ASSERTMSG(m_pTransformShape && m_pBoundShape, TString("TBoundTransform referenced without initialization"));)
+	STD_PC_ONLY(ASSERT(BoundInPhantom());)
+	if (BoundUpdating()) {
 		TMatrix4 characterLocalMat;
 		m_pBoundShape->GetSlayerTransform(characterLocalMat);
 		hkTransform transform = ToHavokTransform(characterLocalMat);
 		m_pTransformShape->setTransform(transform);
 	}
 }
-
-void physics::TBoundTransform::RemoveBoundTransform() // FUNCTION: SHH 0x10f6f390 // FUNCTION: SHH360 0x829aa978
-{
-	if (m_pBoundShape)
-	{
-		delete m_pBoundShape;
-		m_pBoundShape = 0;
+void physics::TBoundTransform::RemoveBoundTransform() { // FUNCTION: SHH 0x10f6f390 // FUNCTION: SHH360 0x829aa978
+	if (m_pBoundShape) {
+		delete m_pBoundShape; m_pBoundShape = 0;
 	}
-	if (m_pTransformShape)
-	{
-		m_pTransformShape->removeReference();
-		m_pTransformShape = 0;
+	if (m_pTransformShape) {
+		m_pTransformShape->removeReference(); m_pTransformShape = 0;
 	}
 }
-
-void physics::TBoundTransform::SetBoundUpdating(bool bBoundUpdating) // FUNCTION: SHH 0x10f6f410 // STUB: SHH360 0x829a8938
+void physics::TBoundTransform::SetBoundUpdating(bool bBoundUpdating) // FUNCTION: SHH 0x10f6f410 // FUNCTION: SHH360 0x829a8938
 {
-	ASSERTMSG(m_pTransformShape && m_pBoundShape, TString("TBoundTransform referenced without initialization"));
+	STD_XBOX_ONLY(ASSERTMSG(m_pTransformShape && m_pBoundShape, TString("TBoundTransform referenced without initialization"));)
+
+
+
+
+
+
+
+	STD_PC_ONLY(ASSERTMSG(m_pTransformShape && m_pBoundShape, TString("TBoundTransform referenced without initialization"));)
 	if (bBoundUpdating)
 		m_pBoundShape->AddOperationFlag(BOUNDSHAPE_FLAG_UPDATING);
 	else
 		m_pBoundShape->RemoveOperationFlag(BOUNDSHAPE_FLAG_UPDATING);
 }
 
-physics::TBoundTransform::TBoundTransform(const physics::TBoundTransform& other) // FUNCTION: SHH 0x10f6f530 // FUNCTION: SHH360 0x829a8a00
-{
+physics::TBoundTransform::TBoundTransform(const physics::TBoundTransform& other) { // FUNCTION: SHH 0x10f6f530 // FUNCTION: SHH360 0x829a8a00
 	m_pTransformShape = other.m_pTransformShape;
 	m_pBoundShape = other.m_pBoundShape;
 }
+void physics::TBoundTransform::SetBoundInPhantom(bool bInPhantom) { // FUNCTION: SHH 0x10f6f560 // FUNCTION: SHH360 0x829a8a18
+	if (!m_pBoundShape) return;
 
-void physics::TBoundTransform::SetBoundInPhantom(bool bInPhantom) // FUNCTION: SHH 0x10f6f560 // STUB: SHH360 0x829a8a18
-{
-	if (!m_pBoundShape)
-		return;
-
+	STD_XBOX_ONLY(ASSERTMSG(m_pTransformShape && m_pBoundShape, TString("TBoundTransform referenced without initialization"));)
 
 
 
 
-	ASSERTMSG(m_pTransformShape && m_pBoundShape, TString("TBoundTransform referenced without initialization"));
+
+
+
+	STD_PC_ONLY(ASSERTMSG(m_pTransformShape && m_pBoundShape, TString("TBoundTransform referenced without initialization"));)
 	if (bInPhantom)
 		m_pBoundShape->AddOperationFlag(BOUNDSHAPE_FLAG_IN_PHANTOM);
 	else

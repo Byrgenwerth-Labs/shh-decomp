@@ -37,7 +37,7 @@ bool IsDirtyDiscError(int error) // FUNCTION: SHH 0x10cbd230
 void DiskEjected() // FUNCTION: SHH 0x10cbd250
 {
 }
-
+#include "StdPlatformGuard.h"
 
 
 
@@ -117,8 +117,9 @@ unsigned int TFileDiscAccess::ConvertFromStdFileAttributes(unsigned int stdFileA
 
 
 
-int TFileDiscAccess::Open(EStdFileAccess AccessMode, const char* pFilename, unsigned int& size, unsigned int& lastWriteTime, int& attributes, TAsyncFileData* pFileData) // FUNCTION: SHH 0x10cbd380 // STUB: SHH360 0x82c54590
+int TFileDiscAccess::Open(EStdFileAccess AccessMode, const char* pFilename, unsigned int& size, unsigned int& lastWriteTime, int& attributes, TAsyncFileData* pFileData) // FUNCTION: SHH 0x10cbd380 // FUNCTION: SHH360 0x82c54590
 {
+	STD_XBOX_ONLY(ASSERTMSG(pFileData, "Invalid file data ptr!");)
 
 
 
@@ -137,8 +138,7 @@ int TFileDiscAccess::Open(EStdFileAccess AccessMode, const char* pFilename, unsi
 
 
 
-
-	ASSERTMSG(pFileData, "Invalid file data ptr!");
+	STD_PC_ONLY(ASSERTMSG(pFileData, "Invalid file data ptr!");)
 
 	if (!pFilename || !*pFilename || StrLen(pFilename) >= 256)
 	{
@@ -146,25 +146,24 @@ int TFileDiscAccess::Open(EStdFileAccess AccessMode, const char* pFilename, unsi
 		pFileData->m_isBusy = false;
 		return ERROR_INVALID_NAME;
 	}
-
+#ifdef _XBOX
+	int attr = GetFileAttributesA(pFilename);
+#else
 	DWORD attr = GetFileAttributesA(pFilename);
+#endif
 	OVERLAPPED* pOverlapped = reinterpret_cast<OVERLAPPED*>(pFileData->m_overlap);
-	pOverlapped->Internal = 0;
-	pOverlapped->InternalHigh = 0;
-	pOverlapped->Offset = 0;
-	pOverlapped->OffsetHigh = 0;
+	pOverlapped->Internal = 0; pOverlapped->InternalHigh = 0;
+	pOverlapped->Offset = 0; pOverlapped->OffsetHigh = 0;
 	pOverlapped->hEvent = 0;
 	pFileData->m_pBuffer = 0;
 	pFileData->m_numBytes = 0;
-
-	switch (AccessMode)
-	{
+	switch (AccessMode) {
 	case ReadAccess:
-		pFileData->m_fileHandle = CreateFileA(pFilename, GENERIC_READ, FILE_SHARE_READ, 0, OPEN_EXISTING,
-			FILE_FLAG_OVERLAPPED | FILE_FLAG_NO_BUFFERING | FILE_FLAG_SEQUENTIAL_SCAN | FILE_ATTRIBUTE_NORMAL, 0);
+		pFileData->m_fileHandle = CreateFileA(pFilename, GENERIC_READ, FILE_SHARE_READ, 0, OPEN_EXISTING,FILE_FLAG_OVERLAPPED | FILE_FLAG_NO_BUFFERING | FILE_FLAG_SEQUENTIAL_SCAN | FILE_ATTRIBUTE_NORMAL, 0);
 		break;
 	case WriteAccess:
 
+		STD_XBOX_ONLY(ASSERTMSG(!(attr&FILE_ATTRIBUTE_READONLY), "Attempting to write to a read-only file!");)
 
 
 
@@ -182,7 +181,8 @@ int TFileDiscAccess::Open(EStdFileAccess AccessMode, const char* pFilename, unsi
 
 
 
-		ASSERTMSG(!(attr&FILE_ATTRIBUTE_READONLY), "Attempting to write to a read-only file!");
+
+		STD_PC_ONLY(ASSERTMSG(!(attr&FILE_ATTRIBUTE_READONLY), "Attempting to write to a read-only file!");)
 		pFileData->m_fileHandle = CreateFileA(pFilename, GENERIC_WRITE, FILE_SHARE_WRITE, 0, OPEN_EXISTING,
 			FILE_FLAG_OVERLAPPED | FILE_FLAG_SEQUENTIAL_SCAN | FILE_ATTRIBUTE_NORMAL, 0);
 		break;
@@ -237,26 +237,6 @@ int TFileDiscAccess::Close(TAsyncFileData* pFileData) // FUNCTION: SHH 0x10cbd67
 #ifdef _XBOX
 	ASSERTMSG(pFileData, "Invalid file data ptr!");
 	ASSERTMSG(pFileData->m_fileHandle, "Invalid file handle!");
-#else
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-	ASSERTMSG(pFileData, "Invalid file data ptr!");
-	ASSERTMSG(pFileData->m_fileHandle, "Invalid file handle!");
-#endif
 	if (CloseHandle(pFileData->m_fileHandle))
 		result = 0;
 	else
@@ -265,6 +245,8 @@ int TFileDiscAccess::Close(TAsyncFileData* pFileData) // FUNCTION: SHH 0x10cbd67
 	pFileData->m_isBusy = false;
 	return result;
 }
+#endif
+#ifndef _XBOX
 
 
 
@@ -272,10 +254,28 @@ int TFileDiscAccess::Close(TAsyncFileData* pFileData) // FUNCTION: SHH 0x10cbd67
 
 
 
-
-
-
-int TFileDiscAccess::ReadAsync(TAsyncFileData* pFileData, unsigned int offset, unsigned int numBytes, void* pBuffer) // FUNCTION: SHH 0x10cbd7b0 // STUB: SHH360 0x82c548d0
+	ASSERTMSG(pFileData, "Invalid file data ptr!");
+	ASSERTMSG(pFileData->m_fileHandle, "Invalid file handle!");
+#else
+int TFileDiscAccess::ReadAsync(TAsyncFileData* pFileData, unsigned int offset, unsigned int numBytes, void* pBuffer) { // FUNCTION: SHH360 0x82c548d0
+	ASSERTMSG(pFileData, "Invalid file data ptr!");
+	ASSERTMSG(pFileData->m_fileHandle, "Invalid file handle!");
+	ASSERTMSG(pFileData->m_fileSize, "Invalid file size!");
+	ASSERTMSG(!pFileData->m_pBuffer, "Invalid file data buffer!");
+	ASSERTMSG(pBuffer, "Invalid destination buffer!");
+	ASSERTMSG(numBytes, "Invalid bytes to read!");
+	ASSERTMSG(!(numBytes & (2048-1)), "Async Read size must be a multiple of 2048 bytes!");
+#endif
+#ifndef _XBOX
+	if (CloseHandle(pFileData->m_fileHandle))
+		result = 0;
+	else
+		result = -1;
+	pFileData->m_Result = result;
+	pFileData->m_isBusy = false;
+	return result;
+}
+int TFileDiscAccess::ReadAsync(TAsyncFileData* pFileData, unsigned int offset, unsigned int numBytes, void* pBuffer) // FUNCTION: SHH 0x10cbd7b0
 {
 	ASSERTMSG(pFileData, "Invalid file data ptr!");
 	ASSERTMSG(pFileData->m_fileHandle, "Invalid file handle!");
@@ -284,7 +284,7 @@ int TFileDiscAccess::ReadAsync(TAsyncFileData* pFileData, unsigned int offset, u
 	ASSERTMSG(pBuffer, "Invalid destination buffer!");
 	ASSERTMSG(numBytes, "Invalid bytes to read!");
 	ASSERTMSG(!(numBytes & (2048-1)), "Async Read size must be a multiple of 2048 bytes!");
-
+#endif
 	OVERLAPPED* pOverlapped = reinterpret_cast<OVERLAPPED*>(pFileData->m_overlap);
 	pOverlapped->Offset = offset;
 	pFileData->m_isBusy = true;
@@ -826,12 +826,6 @@ int StdOSFile::Seek(void* fileHandle, EStdFileSeekMode SeekMode, int offset) // 
 	return position;
 }
 
-
-
-
-
-
-
 int StdOSFile::Tell(void* fileHandle, unsigned int& Pos) // FUNCTION: SHH 0x10cbe9a0 // FUNCTION: SHH360 0x82c55530
 {
 	int result = 0;
@@ -852,12 +846,6 @@ int StdOSFile::Tell(void* fileHandle, unsigned int& Pos) // FUNCTION: SHH 0x10cb
 	return result;
 }
 
-
-
-
-
-
-
 int StdOSFile::ReadSync(void* fileHandle, unsigned int numBytes, void* pBuffer) // FUNCTION: SHH 0x10cbe9f0 // FUNCTION: SHH360 0x82c55568
 {
 #ifndef _XBOX
@@ -876,11 +864,6 @@ int StdOSFile::ReadSync(void* fileHandle, unsigned int numBytes, void* pBuffer) 
 	return 0;
 }
 
-
-
-
-
-
 int StdOSFile::WriteSync(void* fileHandle, unsigned int numBytes, void* pBuffer) // FUNCTION: SHH 0x10cbea30 // FUNCTION: SHH360 0x82c55598
 {
 #ifndef _XBOX
@@ -895,7 +878,6 @@ int StdOSFile::WriteSync(void* fileHandle, unsigned int numBytes, void* pBuffer)
 #endif
 	return 0;
 }
-
 
 unsigned int StdOSFile::TimeAndDate(const TStdFileHandle* fileHandle) // FUNCTION: SHH 0x10cbea70 // FUNCTION: SHH360 0x82c555c8
 {
@@ -923,7 +905,7 @@ unsigned int StdOSFile::TimeAndDate(const char* pFilename) // FUNCTION: SHH 0x10
 
 }
 
-__int64 StdOSFile::TimeAndDate(const char* pFilename, FileData* pFileData) // FUNCTION: SHH 0x10cbeb00 // STUB: SHH360 0x82c55660 // The Xbox time conversion assertion is at 940, PC at 1024.
+__int64 StdOSFile::TimeAndDate(const char* pFilename, FileData* pFileData) // FUNCTION: SHH 0x10cbeb00 // FUNCTION: SHH360 0x82c55660
 {
 	__int64 fileTime;
 	HANDLE hFindFile;
@@ -934,9 +916,30 @@ __int64 StdOSFile::TimeAndDate(const char* pFilename, FileData* pFileData) // FU
 
 #ifdef _XBOX
 	::CloseHandle(hFindFile);
+
+	if (pFileData)
+	{
+		MemSet(pFileData, 0, sizeof(*pFileData));
+		bool bGotTime = true;
+		pFileData->attrib = findData.dwFileAttributes;
+
+		FILETIME LocalFileTime;
+		FileTimeToLocalFileTime(&findData.ftCreationTime, &LocalFileTime);
+		if (!FileTimeToSystemTime(&LocalFileTime, reinterpret_cast<SYSTEMTIME*>(&pFileData->create)))
+			bGotTime = false;
+
+		FileTimeToLocalFileTime(&findData.ftLastAccessTime, &LocalFileTime);
+		if (!FileTimeToSystemTime(&LocalFileTime, reinterpret_cast<SYSTEMTIME*>(&pFileData->access)))
+			bGotTime = false;
+
+		FileTimeToLocalFileTime(&findData.ftLastWriteTime, &LocalFileTime);
+		if (!FileTimeToSystemTime(&LocalFileTime, reinterpret_cast<SYSTEMTIME*>(&pFileData->write)))
+			bGotTime = false;
+
+
+		ASSERT(bGotTime);
 #else
 	::FindClose(hFindFile);
-#endif
 	if (pFileData)
 	{
 		MemSet(pFileData, 0, sizeof(*pFileData));
@@ -1018,17 +1021,14 @@ __int64 StdOSFile::TimeAndDate(const char* pFilename, FileData* pFileData) // FU
 
 
 
-
-
-
 		ASSERT(bGotTime);
+#endif
 		pFileData->size = (static_cast<__int64>(findData.nFileSizeHigh) << 32) + findData.nFileSizeLow;
 		StrNCpy(pFileData->name, findData.cFileName, sizeof(pFileData->name));
 		findData.ftLastWriteTime = LocalFileTime;
 	}
 	fileTime = (static_cast<__int64>(findData.ftLastWriteTime.dwHighDateTime) << 32) + findData.ftLastWriteTime.dwLowDateTime;
 	return fileTime;
-
 
 
 

@@ -281,117 +281,115 @@ void THavokIKFoot::CreateFootPlacementIkSolvers() // FUNCTION: SHH 0x10f8e010
 #endif
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-void THavokIKFoot::SolveFootPlacementIK(bool ResetIK) // FUNCTION: SHH 0x10f8e880 // STUB: SHH360 0x829bd450
+#ifdef _XBOX
+void THavokIKFoot::SolveFootPlacementIK(bool ResetIK) // FUNCTION: SHH360 0x829bd450
 {
 	HAVOK_PUSH_TIMER("HavokFootIK_AnimCB");
 
 	THavokSkeletonInst* pInst = static_cast<THavokSkeletonInst*>(m_SkelInst);
 	ASSERT(pInst != NULL);
-
-#ifdef _XBOX
 	if (!m_leftSolver && !m_rightSolver)
-#else
-	if (!unk7C && !unk80)
-#endif
 		SetupFootIKSolver();
-
 	TTimerManager::SetTimer("HavokFootIK_SetupIO");
-
 	TMatrix4 actualModelToWorld(pInst->GetModelToWorldTM());
 	if (m_VerticalOffset < 19.0f && m_VerticalOffset > -19.0f)
 		actualModelToWorld.rl.y += m_VerticalOffset;
-
-#ifdef _XBOX
 	hkQsTransform worldFromModel(hkQsTransform::IDENTITY);
-#else
-	hkQsTransform worldFromModel;
-	worldFromModel.setIdentity();
-#endif
 	worldFromModel.set4x4ColumnMajor(&actualModelToWorld.rx.x);
-
 	bool leftHit = false;
 	bool rightHit = false;
-
 	hkaFootPlacementIkSolver::Input FootIKInput;
 	FootIKInput.m_raycastInterface = m_pHavokFootIKRaycastInterface;
 	FootIKInput.m_worldFromModel = worldFromModel;
 	FootIKInput.m_footPlacementOn = m_footIKData.m_footPlacementOn;
-	if (ResetIK)
-	{
+	if (ResetIK) {
 		FootIKInput.m_groundAscendingGain = 1.0f;
 		FootIKInput.m_groundDescendingGain = 1.0f;
 		FootIKInput.m_footPlantedGain = 1.0f;
 		FootIKInput.m_footRaisedGain = 1.0f;
 		FootIKInput.m_onOffGain = 1.0f;
-	}
-	else
-	{
+	} else {
 		FootIKInput.m_groundAscendingGain = m_footIKData.m_groundAscendingGain;
 		FootIKInput.m_groundDescendingGain = m_footIKData.m_groundDescendingGain;
 		FootIKInput.m_footPlantedGain = m_footIKData.m_footPlantedGain;
 		FootIKInput.m_footRaisedGain = m_footIKData.m_footRaisedGain;
 		FootIKInput.m_onOffGain = m_footIKData.m_onOffGain;
 	}
-
 	TTimerManager::SetTimer("HavokFootIK_Solver");
-
 	FootIKInput.m_originalAnkleTransformMS = pInst->GetBonePoseModelSpace(m_footIKData.m_leftAnkleBoneId);
 	hkaFootPlacementIkSolver::Output footIKOutput;
-#ifdef _XBOX
 	m_leftSolver->doFootPlacement(FootIKInput, footIKOutput, *pInst->GetCurrentPose());
+	float leftVerticalError = footIKOutput.m_verticalError;
+	leftHit = footIKOutput.m_hitSomething;
 #else
-	unk7C->doFootPlacement(FootIKInput, footIKOutput, *pInst->GetCurrentPose());
+void THavokIKFoot::SolveFootPlacementIK(bool ResetIK) // FUNCTION: SHH 0x10f8e880
+{
+	HAVOK_PUSH_TIMER("HavokFootIK_AnimCB");
+
+	THavokSkeletonInst* pInst = static_cast<THavokSkeletonInst*>(m_SkelInst);
+	ASSERT(pInst != NULL);
+	if (!unk7C && !unk80) SetupFootIKSolver();
+	TTimerManager::SetTimer("HavokFootIK_SetupIO");
+	TMatrix4 actualModelToWorld(pInst->GetModelToWorldTM());
+	if (m_VerticalOffset < 19.0f && m_VerticalOffset > -19.0f) actualModelToWorld.rl.y += m_VerticalOffset;
+	hkQsTransform worldFromModel;
+	worldFromModel.setIdentity();
+	worldFromModel.set4x4ColumnMajor(&actualModelToWorld.rx.x);
+	bool leftHit = false, rightHit = false;
+	hkaFootPlacementIkSolver::Input FootIKInput;
+	FootIKInput.m_raycastInterface = m_pHavokFootIKRaycastInterface;
+	FootIKInput.m_worldFromModel = worldFromModel;
+	FootIKInput.m_footPlacementOn = m_footIKData.m_footPlacementOn;
+	if (ResetIK) {
+		FootIKInput.m_groundAscendingGain = 1.0f;
+		FootIKInput.m_groundDescendingGain = 1.0f;
+		FootIKInput.m_footPlantedGain = 1.0f;
+		FootIKInput.m_footRaisedGain = 1.0f;
+		FootIKInput.m_onOffGain = 1.0f;
+	} else {
+		FootIKInput.m_groundAscendingGain = m_footIKData.m_groundAscendingGain;
+		FootIKInput.m_groundDescendingGain = m_footIKData.m_groundDescendingGain;
+		FootIKInput.m_footPlantedGain = m_footIKData.m_footPlantedGain;
+		FootIKInput.m_footRaisedGain = m_footIKData.m_footRaisedGain;
+		FootIKInput.m_onOffGain = m_footIKData.m_onOffGain;
+	}
 #endif
+#ifdef _XBOX
+	FootIKInput.m_originalAnkleTransformMS = pInst->GetBonePoseModelSpace(m_footIKData.m_rightAnkleBoneId);
+	m_rightSolver->doFootPlacement(FootIKInput, footIKOutput, *pInst->GetCurrentPose());
+	float rightVerticalError = footIKOutput.m_verticalError;
+	rightHit = footIKOutput.m_hitSomething;
+	if (!leftHit && !rightHit) {
+		m_VerticalOffset = 0.0f;
+		m_isOnGround = false;
+		HAVOK_POP_TIMER();
+		return;
+	}
+
+	TTimerManager::SetTimer("HavokFootIK_Result");
+
+	m_isOnGround = true;
+	hkQsTransform rootBoneLS(pInst->GetBonePoseLocalSpace(0));
+	m_VerticalOffset = 0.0f;
+	rootBoneLS.m_translation(1) += m_VerticalOffset;
+	pInst->SetBonePoseLocalSpace(0, rootBoneLS);
+
+#else
+	TTimerManager::SetTimer("HavokFootIK_Solver");
+	FootIKInput.m_originalAnkleTransformMS = pInst->GetBonePoseModelSpace(m_footIKData.m_leftAnkleBoneId);
+	hkaFootPlacementIkSolver::Output footIKOutput;
+	unk7C->doFootPlacement(FootIKInput, footIKOutput, *pInst->GetCurrentPose());
 	float leftVerticalError = footIKOutput.m_verticalError;
 	leftHit = footIKOutput.m_hitSomething;
 
-	FootIKInput.m_originalAnkleTransformMS = pInst->GetBonePoseModelSpace(m_footIKData.m_rightAnkleBoneId);
-#ifdef _XBOX
-	m_rightSolver->doFootPlacement(FootIKInput, footIKOutput, *pInst->GetCurrentPose());
-#else
-	unk80->doFootPlacement(FootIKInput, footIKOutput, *pInst->GetCurrentPose());
 #endif
+
+#ifdef _XBOX
+	HAVOK_POP_TIMER();
+}
+#else
+	FootIKInput.m_originalAnkleTransformMS = pInst->GetBonePoseModelSpace(m_footIKData.m_rightAnkleBoneId);
+	unk80->doFootPlacement(FootIKInput, footIKOutput, *pInst->GetCurrentPose());
 	float rightVerticalError = footIKOutput.m_verticalError;
 	rightHit = footIKOutput.m_hitSomething;
 
@@ -399,6 +397,8 @@ void THavokIKFoot::SolveFootPlacementIK(bool ResetIK) // FUNCTION: SHH 0x10f8e88
 	{
 		m_VerticalOffset = 0.0f;
 		m_isOnGround = false;
+
+
 
 
 
@@ -425,29 +425,29 @@ void THavokIKFoot::SolveFootPlacementIK(bool ResetIK) // FUNCTION: SHH 0x10f8e88
 
 
 
-	HAVOK_POP_TIMER();
-}
-
-void THavokIKFoot::Teleport() // FUNCTION: SHH 0x10f8ecb0 // FUNCTION: SHH360 0x829bd7d8
-{
-#ifdef _XBOX
-	SolveFootPlacementIK(true);
-#else
-	CreateFootPlacementIkSolvers();
+	HAVOK_POP_TIMER(); }
 #endif
+#ifdef _XBOX
+int THavokSpring::GetBoneIndexFromName(void* skelInst, TIDString boneName) // FUNCTION: SHH360 0x829bd7e0
+{
+	THavokSkeletonInst* pInst = static_cast<THavokSkeletonInst*>(m_SkelInst);
+	ASSERT(pInst != NULL);
+	return pInst->GetBoneIndex(boneName);
 }
 
+void THavokSpring::Update(float Elapsed) // FUNCTION: SHH360 0x829bce48
+{
+	if (Elapsed == 0.0f)
+		return;
 
 
-
-
-
-
-
-
-
-
-
+	THavokSkeletonInst* pInst = static_cast<THavokSkeletonInst*>(m_SkelInst);
+	ASSERT(pInst != NULL);
+#else
+void THavokIKFoot::Teleport() // FUNCTION: SHH 0x10f8ecb0
+{
+	CreateFootPlacementIkSolvers();
+}
 
 
 
@@ -458,24 +458,24 @@ void THavokIKFoot::Teleport() // FUNCTION: SHH 0x10f8ecb0 // FUNCTION: SHH360 0x
 
 
 THavokSpring::THavokSpring(void* skelInst, TIDString boneName, float springConstant, float springSpeed,
-	float maxValue, float dampening, SpringDirection eDirection) // FUNCTION: SHH 0x10f8ecd0 // STUB: SHH360 0x829bd860
+	float maxValue, float dampening, SpringDirection eDirection) // FUNCTION: SHH 0x10f8ecd0
 	: TAnimationCallback(skelInst), m_sineMultiplier(0.0f), m_totalElapsed(0.0f), m_springConstant(springConstant),
 	  m_springSpeed(springSpeed), m_maxValue(maxValue), m_dampening(dampening), m_eSpringDirection(eDirection)
 {
 	m_endBoneIndex = GetBoneIndexFromName(skelInst, boneName);
 }
 
-THavokSpring::~THavokSpring() // FUNCTION: SHH 0x10f8edd0 // FUNCTION: SHH360 0x829bccc8
+THavokSpring::~THavokSpring() // FUNCTION: SHH 0x10f8edd0
 {
 }
-int THavokSpring::GetBoneIndexFromName(void* skelInst, TIDString boneName) // FUNCTION: SHH 0x10f8ee10 // STUB: SHH360 0x829bd7e0
+int THavokSpring::GetBoneIndexFromName(void* skelInst, TIDString boneName) // FUNCTION: SHH 0x10f8ee10
 {
 	THavokSkeletonInst* pInst = static_cast<THavokSkeletonInst*>(m_SkelInst);
 	ASSERT(pInst != NULL);
 	return pInst->GetBoneIndex(boneName);
 }
 
-void THavokSpring::Update(float Elapsed) // FUNCTION: SHH 0x10f8eeb0 // STUB: SHH360 0x829bce48
+void THavokSpring::Update(float Elapsed) // FUNCTION: SHH 0x10f8eeb0
 {
 	if (Elapsed == 0.0f)
 		return;
@@ -483,7 +483,7 @@ void THavokSpring::Update(float Elapsed) // FUNCTION: SHH 0x10f8eeb0 // STUB: SH
 
 	THavokSkeletonInst* pInst = static_cast<THavokSkeletonInst*>(m_SkelInst);
 	ASSERT(pInst != NULL);
-
+#endif
 	hkQsTransform rootBoneLS(pInst->GetBonePoseModelSpace(m_endBoneIndex));
 	hkVector4 currentRealLocation;
 	currentRealLocation = rootBoneLS.getTranslation();
@@ -523,6 +523,25 @@ void THavokSpring::Update(float Elapsed) // FUNCTION: SHH 0x10f8eeb0 // STUB: SH
 	rootBoneLS.setTranslation(currentRealLocation);
 	pInst->SetBonePoseModelSpace(m_endBoneIndex, rootBoneLS, 1);
 }
+
+#ifdef _XBOX
+void THavokIKFoot::Teleport() // FUNCTION: SHH360 0x829bd7d8
+{
+	SolveFootPlacementIK(true);
+}
+
+THavokSpring::THavokSpring(void* skelInst, TIDString boneName, float springConstant, float springSpeed,
+	float maxValue, float dampening, SpringDirection eDirection) // FUNCTION: SHH360 0x829bd860
+	: TAnimationCallback(skelInst), m_sineMultiplier(0.0f), m_totalElapsed(0.0f), m_springConstant(springConstant),
+	  m_springSpeed(springSpeed), m_maxValue(maxValue), m_dampening(dampening), m_eSpringDirection(eDirection)
+{
+	m_endBoneIndex = GetBoneIndexFromName(skelInst, boneName);
+}
+
+THavokSpring::~THavokSpring() // FUNCTION: SHH360 0x829bccc8
+{
+}
+#endif
 
 // FUNCTION: SHH 0x10f8fa20 // Inline closest ray hit collector constructor (HavokWorldApi.h). // FUNCTION: SHH360 0x829bc8f8
 // FUNCTION: SHH 0x10f8fb20 // Compiler-generated closest ray hit collector deleting destructor. // FUNCTION: SHH360 0x829bcd38

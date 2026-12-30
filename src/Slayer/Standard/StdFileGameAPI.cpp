@@ -177,22 +177,13 @@ int StdFile::SetStreamedMode(const TStdFileHandle* fileHandle, bool bEnable) // 
 	return 0;
 }
 #endif
-
-
-
-
-
-int StdFile::SetFileCompressionType(const TStdFileHandle* fileHandle, ECompressionMethod Type) // FUNCTION: SHH 0x100afd20 // STUB: SHH360 0x82c0ff50
+int StdFile::SetFileCompressionType(const TStdFileHandle* fileHandle, ECompressionMethod Type) // FUNCTION: SHH 0x100afd20 // FUNCTION: SHH360 0x82c0ff50
 {
-	if (fileHandle)
-	{
+	if (fileHandle) {
 		TStdFileHandle* pWorkHandle = const_cast<TStdFileHandle*>(fileHandle);
-		if (pWorkHandle->m_pSyncHandle)
-		{
-			if (Type == COMP_NONE)
-			{
-				if (pWorkHandle->m_uncompressedBlock)
-				{
+		if (pWorkHandle->m_pSyncHandle) {
+			if (Type == COMP_NONE) {
+				if (pWorkHandle->m_uncompressedBlock) {
 					SlayerFileSystem().m_fileHandleMgr.FreeUncompressedBlock(pWorkHandle->m_uncompressedBlock);
 					pWorkHandle->m_uncompressedBlock = 0;
 				}
@@ -201,21 +192,30 @@ int StdFile::SetFileCompressionType(const TStdFileHandle* fileHandle, ECompressi
 				pHandle->m_CompressionType = COMP_NONE;
 				return 0;
 			}
-			else if (pWorkHandle->m_CompressionType != Type)
-			{
+			else if (pWorkHandle->m_CompressionType != Type) {
 				OpenCompressed(pWorkHandle);
 				return 0;
 			}
 		}
-		else
-		{
+		else {
+
+
+			STD_XBOX_ONLY(ASSERTMSG(fileHandle->m_fileReferenceId!=-1, "Invalid file reference id passed to StdFile::Length()!");)
 
 
 
 
 
 
-			ASSERTMSG(fileHandle->m_fileReferenceId!=-1, "Invalid file reference id passed to StdFile::Length()!");
+
+
+
+
+
+
+
+
+			STD_PC_ONLY(ASSERTMSG(fileHandle->m_fileReferenceId!=-1, "Invalid file reference id passed to StdFile::Length()!");)
 			int stateIdx = SlayerFileSystem().m_stateTable.FindEntry(fileHandle->m_fileReferenceId);
 			if (stateIdx == -1)
 				return -1;
@@ -251,14 +251,14 @@ bool StdFile::IsACompressedFile(TStdFileHandle* pWorkHandle) // FUNCTION: SHH 0x
 	return IsCompressedFile(header);
 }
 
-bool StdFile::InitCompressedFile(TStdFileHandle* pFileHandle, unsigned char* pData, int Size, int NumBlocks, ECompressionMethod CompressionType) // FUNCTION: SHH 0x100b0010 static StdFile::InitCompressedFile
+bool StdFile::InitCompressedFile(TStdFileHandle* pFileHandle, unsigned char* pData, int Size, int NumBlocks, ECompressionMethod CompressionType) // FUNCTION: SHH 0x100b0010 static StdFile::InitCompressedFile // FUNCTION: SHH360 0x82c0e780 static StdFile::InitCompressedFile
 {
 	if (!pData)
 	{
-
-
-
-
+#ifdef _XBOX
+		Abort("Writing compressed files is currently only supported on PC.");
+		return false;
+#else
 
 
 
@@ -277,6 +277,7 @@ bool StdFile::InitCompressedFile(TStdFileHandle* pFileHandle, unsigned char* pDa
 			pData = new unsigned char[MAX_COMPRESSED_WRITE_SIZE];
 		if (!pData)
 			return false;
+#endif
 	}
 	pFileHandle->m_bIsCompressed = true;
 	pFileHandle->m_pCompressedData = pData;
@@ -290,7 +291,7 @@ bool StdFile::InitCompressedFile(TStdFileHandle* pFileHandle, unsigned char* pDa
 	return true;
 }
 
-bool StdFile::OpenCompressed(TStdFileHandle* pFileHandle) // FUNCTION: SHH 0x100aff50 // STUB: SHH360 0x82c0e840
+bool StdFile::OpenCompressed(TStdFileHandle* pFileHandle) // FUNCTION: SHH 0x100aff50 // FUNCTION: SHH360 0x82c0e840
 {
 	if (pFileHandle->m_syncReadMode)
 	{
@@ -312,8 +313,7 @@ bool StdFile::OpenCompressed(TStdFileHandle* pFileHandle) // FUNCTION: SHH 0x100
 }
 
 
-
-void StdFile::SerializeCompressed(TStdFileHandle* pWorkHandle, int buffSize, void* pBuff) // FUNCTION: SHH 0x100b0150 // STUB: SHH360 0x82c100b0
+void StdFile::SerializeCompressed(TStdFileHandle* pWorkHandle, int buffSize, void* pBuff) // FUNCTION: SHH 0x100b0150 // FUNCTION: SHH360 0x82c100b0
 {
 	if (pWorkHandle->m_pSyncHandle)
 	{
@@ -325,6 +325,7 @@ void StdFile::SerializeCompressed(TStdFileHandle* pWorkHandle, int buffSize, voi
 			{
 
 
+				STD_XBOX_ONLY(ASSERT(0);)
 
 
 
@@ -339,8 +340,7 @@ void StdFile::SerializeCompressed(TStdFileHandle* pWorkHandle, int buffSize, voi
 
 
 
-
-				ASSERT(0);
+				STD_PC_ONLY(ASSERT(0);)
 				return;
 			}
 			if (currPos + buffSize > fileSize)
@@ -372,22 +372,7 @@ void StdFile::SerializeCompressed(TStdFileHandle* pWorkHandle, int buffSize, voi
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+#ifdef _XBOX
 					ASSERTMSG(pWorkHandle->m_compressedBlockNum < pWorkHandle->m_numCompressedBlocks, "Reading past compressed data size!");
 					int CurrentBlockSize = 0;
 					unsigned char bs[4];
@@ -402,6 +387,21 @@ void StdFile::SerializeCompressed(TStdFileHandle* pWorkHandle, int buffSize, voi
 
 					ASSERTMSG(CurrentBlockSize <= sizeof(g_CompressedBlock), "Compressed file contains chunk that is bigger than the allocated buffer!");
 					ASSERTMSG(CurrentBlockSize != 0, "Compressed file contains chunk of size 0! (You might be trying to read past the end of the file.)");
+#endif
+					STD_PC_ONLY(ASSERTMSG(pWorkHandle->m_compressedBlockNum < pWorkHandle->m_numCompressedBlocks, "Reading past compressed data size!");) STD_XBOX_ONLY(StdOSFile::ReadSync(pWorkHandle->m_pSyncHandle, CurrentBlockSize, g_CompressedBlock);)
+#ifdef _XBOX
+					int procSize = 0;
+					DecompressBlock(pWorkHandle->m_CompressionType, CurrentBlockSize, g_CompressedBlock, &procSize, pWorkHandle->m_pCompressedData);
+					pWorkHandle->m_uncompressedFileReadPos += procSize;
+					ASSERTMSG(procSize <= COMPRESSION_BLOCK_SIZE, "Compressed file contains chunk which decompresses to a size greater than the allocated buffer!");
+#else
+					int CurrentBlockSize = 0;
+					unsigned char bs[4];
+					StdOSFile::ReadSync(pWorkHandle->m_pSyncHandle, sizeof(bs), bs);
+					for (int i = 0; i < 4; ++i)
+						CurrentBlockSize = (CurrentBlockSize << 8) + bs[i];
+					ASSERTMSG(CurrentBlockSize <= sizeof(g_CompressedBlock), "Compressed file contains chunk that is bigger than the allocated buffer!");
+					ASSERTMSG(CurrentBlockSize != 0, "Compressed file contains chunk of size 0! (You might be trying to read past the end of the file.)");
 					StdOSFile::ReadSync(pWorkHandle->m_pSyncHandle, CurrentBlockSize, g_CompressedBlock);
 					int procSize = 0;
 					DecompressBlock(pWorkHandle->m_CompressionType, CurrentBlockSize, g_CompressedBlock, &procSize, pWorkHandle->m_pCompressedData);
@@ -409,36 +409,38 @@ void StdFile::SerializeCompressed(TStdFileHandle* pWorkHandle, int buffSize, voi
 
 
 					ASSERTMSG(procSize <= COMPRESSION_BLOCK_SIZE, "Compressed file contains chunk which decompresses to a size greater than the allocated buffer!");
+#endif
 					++pWorkHandle->m_compressedBlockNum;
 					pWorkHandle->m_uncompressedBlockOffset = 0;
 				}
 			}
 			return;
 		}
-		else if (pWorkHandle->m_syncWriteMode)
-		{
+		else if (pWorkHandle->m_syncWriteMode) {
 			int currPos = pWorkHandle->m_memoryFileReadPos;
 			int fileSize = pWorkHandle->m_memoryFileReadLength;
 			unsigned char* pFileBuffer = pWorkHandle->m_pCompressedData;
-			if (currPos + buffSize >= fileSize)
-			{
+			if (currPos + buffSize >= fileSize) {
 				int newFileSize = ((currPos + buffSize) / (1024 * 1024) + 1) * 1024 * 1024;
+#ifdef _XBOX
+				pFileBuffer = static_cast<unsigned char*>(realloc(pFileBuffer, newFileSize));
+#else
 				pFileBuffer = static_cast<unsigned char*>(StdRealloc(pFileBuffer, newFileSize));
+#endif
 				pWorkHandle->m_memoryFileReadLength = newFileSize;
 				pWorkHandle->m_pCompressedData = pFileBuffer;
-
 			}
 			unsigned char* pData = pFileBuffer + currPos;
 			MemCpy(pData, pBuff, buffSize);
 		}
 		pWorkHandle->m_memoryFileReadPos += buffSize;
 	}
-	else
-	{
+	else {
 		if (pWorkHandle->m_syncReadMode)
 			AsyncRead(pWorkHandle, buffSize, pBuff, 0, 0, 0);
-		else
-		{
+		else {
+
+			STD_XBOX_ONLY(ASSERTMSG(0, "Unable to write compressed file asynchronously.");)
 
 
 
@@ -453,17 +455,18 @@ void StdFile::SerializeCompressed(TStdFileHandle* pWorkHandle, int buffSize, voi
 
 
 
-
-
-			ASSERTMSG(0, "Unable to write compressed file asynchronously.");
+			STD_PC_ONLY(ASSERTMSG(0, "Unable to write compressed file asynchronously.");)
 		}
 	}
 }
 
-void StdFile::CloseCompressed(TStdFileHandle* pFileHandle) // FUNCTION: SHH 0x100b06d0 // STUB: SHH360 0x82c0e958
+void StdFile::CloseCompressed(TStdFileHandle* pFileHandle) // FUNCTION: SHH 0x100b06d0 // FUNCTION: SHH360 0x82c0e958
 {
 	if (pFileHandle->m_syncWriteMode)
 	{
+#ifdef _XBOX
+		Abort("Writing compressed files is currently only supported on PC.");
+#else
 		void* pOut;
 		unsigned int uncompressedSize = pFileHandle->m_memoryFileReadPos;
 		int compressedSize;
@@ -481,6 +484,7 @@ void StdFile::CloseCompressed(TStdFileHandle* pFileHandle) // FUNCTION: SHH 0x10
 		StdOSFile::Unlock(pFileHandle->m_pSyncHandle);
 		StdOSFile::Close(pFileHandle->m_pSyncHandle);
 		delete pOut;
+#endif
 	}
 
 	if (pFileHandle->m_syncReadMode)
@@ -491,10 +495,6 @@ void StdFile::CloseCompressed(TStdFileHandle* pFileHandle) // FUNCTION: SHH 0x10
 	pFileHandle->m_pCompressedData = 0;
 	pFileHandle->m_pSyncHandle = 0;
 }
-
-
-
-
 
 
 
@@ -582,8 +582,9 @@ const TStdFileHandle* StdFile::Open(EStdFileAccess FileAccess, const char* pRela
 
 
 
-int StdFile::Seek(const TStdFileHandle* fileHandle, EStdFileSeekMode SeekPos, int offset) // FUNCTION: SHH 0x100b0a40 // STUB: SHH360 0x82c10610
+int StdFile::Seek(const TStdFileHandle* fileHandle, EStdFileSeekMode SeekPos, int offset) // FUNCTION: SHH 0x100b0a40 // FUNCTION: SHH360 0x82c10610
 {
+	STD_XBOX_ONLY(ASSERTMSG(g_fileSystemInitialized, "File system not initialized!");)
 
 
 
@@ -598,15 +599,11 @@ int StdFile::Seek(const TStdFileHandle* fileHandle, EStdFileSeekMode SeekPos, in
 
 
 
-
-	ASSERTMSG(g_fileSystemInitialized, "File system not initialized!");
-	if (fileHandle)
-	{
+	STD_PC_ONLY(ASSERTMSG(g_fileSystemInitialized, "File system not initialized!");)
+	if (fileHandle) {
 		TStdFileHandle* pWorkHandle = const_cast<TStdFileHandle*>(fileHandle);
-		if (pWorkHandle->m_bIsCompressed)
-		{
-			switch (SeekPos)
-			{
+		if (pWorkHandle->m_bIsCompressed) {
+			switch (SeekPos) {
 			case SeekPosStart:
 				if (offset > pWorkHandle->m_memoryFileReadPos)
 					SerializeCompressed(pWorkHandle, offset - pWorkHandle->m_memoryFileReadPos, 0);
@@ -623,10 +620,8 @@ int StdFile::Seek(const TStdFileHandle* fileHandle, EStdFileSeekMode SeekPos, in
 				break;
 			}
 		}
-		else if (pWorkHandle->m_bIsMemoryFile)
-		{
-			switch (SeekPos)
-			{
+		else if (pWorkHandle->m_bIsMemoryFile) {
+			switch (SeekPos) {
 			case SeekPosStart:
 				pWorkHandle->m_memoryFileReadPos = offset;
 				break;
@@ -640,23 +635,13 @@ int StdFile::Seek(const TStdFileHandle* fileHandle, EStdFileSeekMode SeekPos, in
 				Abort("Invalid seek mode.");
 				break;
 			}
-			if (pWorkHandle->m_memoryFileReadPos < 0)
-				pWorkHandle->m_memoryFileReadPos = 0;
-			if (pWorkHandle->m_memoryFileReadPos > pWorkHandle->m_memoryFileReadLength)
-				pWorkHandle->m_memoryFileReadPos = pWorkHandle->m_memoryFileReadLength;
+			if (pWorkHandle->m_memoryFileReadPos < 0) pWorkHandle->m_memoryFileReadPos = 0;
+			if (pWorkHandle->m_memoryFileReadPos > pWorkHandle->m_memoryFileReadLength) pWorkHandle->m_memoryFileReadPos = pWorkHandle->m_memoryFileReadLength;
 		}
 		else if (pWorkHandle->m_pSyncHandle)
-		{
 			StdOSFile::Seek(pWorkHandle->m_pSyncHandle, SeekPos, offset);
-		}
-		else
-		{
-
-
-
-
-
-
+		else {
+#ifdef _XBOX
 			ASSERTMSG(fileHandle->m_fileReferenceId!=-1, "Invalid file reference id passed to StdFile::Serialize()!");
 			int stateIdx = SlayerFileSystem().m_stateTable.FindEntry(pWorkHandle->m_fileReferenceId);
 			if (stateIdx == -1)
@@ -670,6 +655,22 @@ int StdFile::Seek(const TStdFileHandle* fileHandle, EStdFileSeekMode SeekPos, in
 			Result.bOperationComplete = false;
 			if (state.m_CompressionType == COMP_NONE)
 				pWorkHandle->m_requestId = SlayerFileSystem().m_requestTable.InsertSeek(pWorkHandle->m_fileReferenceId, SeekPos, offset, 0, AsyncCallback, &Result);
+			else {
+#else
+			ASSERTMSG(fileHandle->m_fileReferenceId!=-1, "Invalid file reference id passed to StdFile::Serialize()!");
+			int stateIdx = SlayerFileSystem().m_stateTable.FindEntry(pWorkHandle->m_fileReferenceId);
+			if (stateIdx == -1)
+				return -1;
+			TFileState& state = SlayerFileSystem().m_stateTable[stateIdx];
+
+#endif
+				STD_XBOX_ONLY(ASSERTMSG(SeekPos == SeekPosCurr, "Seeking through a compressed file is only supported with SeekPosCurr mode");)
+			STD_PC_ONLY(ASSERTMSG(state.m_Access == ReadAccess, "Async seek when writing files is not yet implemented.");)
+#ifndef _XBOX
+			StdFileAsyncCallbackResults Result;
+			Result.bOperationComplete = false;
+			if (state.m_CompressionType == COMP_NONE)
+				pWorkHandle->m_requestId = SlayerFileSystem().m_requestTable.InsertSeek(pWorkHandle->m_fileReferenceId, SeekPos, offset, 0, AsyncCallback, &Result);
 			else
 			{
 
@@ -678,8 +679,8 @@ int StdFile::Seek(const TStdFileHandle* fileHandle, EStdFileSeekMode SeekPos, in
 
 
 
-
 				ASSERTMSG(SeekPos == SeekPosCurr, "Seeking through a compressed file is only supported with SeekPosCurr mode");
+#endif
 				pWorkHandle->m_requestId = SlayerFileSystem().m_requestTable.InsertRead(pWorkHandle->m_fileReferenceId, offset, 0, 0, AsyncCallback, &Result);
 			}
 			while (!Result.bOperationComplete)
@@ -688,7 +689,6 @@ int StdFile::Seek(const TStdFileHandle* fileHandle, EStdFileSeekMode SeekPos, in
 	}
 	return 0;
 }
-
 int StdFile::Serialize(const TStdFileHandle* fileHandle, int buffSize, void* pBuff) // FUNCTION: SHH 0x100b0f60 // MATCH-PENDING: R17, one code-free check before ReadSync at X360 _d gap 756. The m_bIsPakFile condition is unconfirmed. // STUB: SHH360 0x82c11190
 {
 
@@ -785,8 +785,9 @@ int StdFile::Serialize(const TStdFileHandle* fileHandle, int buffSize, void* pBu
 	return -1;
 }
 
-void StdFile::Close(const TStdFileHandle* fileHandle) // FUNCTION: SHH 0x100b1300 // STUB: SHH360 0x82c0eaa8
+void StdFile::Close(const TStdFileHandle* fileHandle) // FUNCTION: SHH 0x100b1300 // FUNCTION: SHH360 0x82c0eaa8
 {
+	STD_XBOX_ONLY(ASSERTMSG(g_fileSystemInitialized, "File system not initialized!");)
 
 
 
@@ -805,8 +806,7 @@ void StdFile::Close(const TStdFileHandle* fileHandle) // FUNCTION: SHH 0x100b130
 
 
 
-
-	ASSERTMSG(g_fileSystemInitialized, "File system not initialized!");
+	STD_PC_ONLY(ASSERTMSG(g_fileSystemInitialized, "File system not initialized!");)
 	if (fileHandle)
 	{
 		TStdFileHandle* pWorkHandle = const_cast<TStdFileHandle*>(fileHandle);
@@ -973,28 +973,10 @@ int StdFile::AsyncRead(const TStdFileHandle* fileHandle, unsigned int buffSize, 
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-int StdFile::AsyncWrite(const TStdFileHandle* fileHandle, int buffSize, void* pBuff, void (*callback)(StdFileCallbackResults&, void*), unsigned int priority, void* pCallbackData) // FUNCTION: SHH 0x100b19b0 // STUB: SHH360 0x82c0ef20
+int StdFile::AsyncWrite(const TStdFileHandle* fileHandle, int buffSize, void* pBuff, void (*callback)(StdFileCallbackResults&, void*), unsigned int priority, void* pCallbackData) // FUNCTION: SHH 0x100b19b0 // FUNCTION: SHH360 0x82c0ef20
 {
-	ASSERTMSG(g_fileSystemInitialized, "File system not initialized!");
+	STD_XBOX_ONLY(ASSERTMSG(g_fileSystemInitialized, "File system not initialized!");)
+#ifdef _XBOX
 	if (fileHandle && buffSize > 0)
 	{
 		TStdFileHandle* pWorkHandle = const_cast<TStdFileHandle*>(fileHandle);
@@ -1010,24 +992,42 @@ int StdFile::AsyncWrite(const TStdFileHandle* fileHandle, int buffSize, void* pB
 
 
 
+#endif
+			STD_XBOX_ONLY(ASSERTMSG(fileHandle->m_fileReferenceId!=-1, "Invalid file reference id passed to StdFile::Serialize()!");)
+	STD_PC_ONLY(ASSERTMSG(g_fileSystemInitialized, "File system not initialized!");)
+#ifdef _XBOX
+			int stateIdx = SlayerFileSystem().m_stateTable.FindEntry(pWorkHandle->m_fileReferenceId);
+			if (stateIdx == -1)
+				return -1;
+			TFileState& state = SlayerFileSystem().m_stateTable[stateIdx];
 
-
+			ASSERT(state.m_Access == WriteAccess || state.m_Access == CreateAccess);
+#else
+	if (fileHandle && buffSize > 0) {
+		TStdFileHandle* pWorkHandle = const_cast<TStdFileHandle*>(fileHandle);
+		pWorkHandle->m_totalBytesSerialized += buffSize;
+		if (pWorkHandle->m_bIsCompressed)
+			Abort("Async writing of compressed files not yet supported.");
+		else if (pWorkHandle->m_bIsMemoryFile)
+			Abort("Async writing of memory files not yet supported.");
+		else
+		{
 			ASSERTMSG(fileHandle->m_fileReferenceId!=-1, "Invalid file reference id passed to StdFile::Serialize()!");
+
 			int stateIdx = SlayerFileSystem().m_stateTable.FindEntry(pWorkHandle->m_fileReferenceId);
 			if (stateIdx == -1)
 				return -1;
 			TFileState& state = SlayerFileSystem().m_stateTable[stateIdx];
 
 
-
 			ASSERT(state.m_Access == WriteAccess || state.m_Access == CreateAccess);
+#endif
 			pWorkHandle->m_requestId = SlayerFileSystem().m_requestTable.InsertWrite(pWorkHandle->m_fileReferenceId, buffSize, pBuff, static_cast<unsigned char>(priority), callback, pCallbackData);
 		}
 		return 0;
 	}
 	return -1;
 }
-
 
 
 

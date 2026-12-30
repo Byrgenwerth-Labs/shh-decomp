@@ -396,22 +396,7 @@ TTrivialMemoryPool* TStreamManager::AllocateStreamingBuffer(TIDString bucketName
 }
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-void TStreamManager::AddExternalJob(TIDString& jobID, void (*pExecCallback)(const TIDString&, void*), void (*pSyncCallback)(const TIDString&, void*), void* pUserData) // FUNCTION: SHH 0x10f2ac50 // STUB: SHH360 0x82a26650
+void TStreamManager::AddExternalJob(TIDString& jobID, void (*pExecCallback)(const TIDString&, void*), void (*pSyncCallback)(const TIDString&, void*), void* pUserData) // FUNCTION: SHH 0x10f2ac50 // FUNCTION: SHH360 0x82a26650
 {
 	m_streamJobListCritSec.Enter();
 
@@ -428,7 +413,22 @@ void TStreamManager::AddExternalJob(TIDString& jobID, void (*pExecCallback)(cons
 		pNewJob = new TStreamingJob;
 	}
 
-	ASSERT(pNewJob);
+	STD_XBOX_ONLY(ASSERT(pNewJob);)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	STD_PC_ONLY(ASSERT(pNewJob);)
 	if (!pNewJob)
 		return;
 
@@ -451,10 +451,6 @@ void TStreamManager::AddExternalJob(TIDString& jobID, void (*pExecCallback)(cons
 
 	m_streamJobListCritSec.Exit();
 }
-
-
-
-
 
 
 
@@ -507,20 +503,24 @@ signed char TStreamManager::RegisterStreamBucket(TIDString name, float Size, TMe
 	m_Buckets.Add(Bucket);
 	return (signed char)iBucket;
 }
-
-
-
-
-
-
-
-
-
-
-
-TTrivialMemoryPool* TStreamManager::GetStreamBucketFromGroup(int IdGroup) // FUNCTION: SHH 0x10f2b1c0 // STUB: SHH360 0x82a27038
+TTrivialMemoryPool* TStreamManager::GetStreamBucketFromGroup(int IdGroup) // FUNCTION: SHH 0x10f2b1c0 // FUNCTION: SHH360 0x82a27038
 {
-	ASSERT(IdGroup > GlobalStreamingGroup);
+	STD_XBOX_ONLY(ASSERT(IdGroup > GlobalStreamingGroup);)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	STD_PC_ONLY(ASSERT(IdGroup > GlobalStreamingGroup);)
 	if (IdGroup < 0)
 		return 0;
 
@@ -642,21 +642,6 @@ signed char TStreamManager::RegisterStreamGroup(TIDString groupName, TIDString b
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 float TStreamManager::GetStreamGroupSizeFromIndex(int IdGroup) // FUNCTION: SHH 0x10f2b850 // FUNCTION: SHH360 0x82a27138
 {
 
@@ -706,24 +691,29 @@ const char* TStreamManager::GetStreamGroupNameFromIndex(int IdGroup) // FUNCTION
 
 
 
-void TStreamManager::SetStreamGroupDummyTexture(int groupIndex, void* pDummyTexture) // FUNCTION: SHH 0x10f2b950 // STUB: SHH360 0x82a271d8
+void TStreamManager::SetStreamGroupDummyTexture(int groupIndex, void* pDummyTexture) // FUNCTION: SHH 0x10f2b950 // FUNCTION: SHH360 0x82a271d8
 {
 	if (groupIndex > GlobalStreamingGroup)
 	{
-		ASSERTMSG(pDummyTexture != NULL, "You may not set a stream group dummy texture to NULL.\nDoing so will cause the \"__missingTexture\" texture to appear instead of the streamed texture. See TRndTexture::CreateFromAsset().");
+		STD_XBOX_ONLY(ASSERTMSG(pDummyTexture != NULL, "You may not set a stream group dummy texture to NULL.\nDoing so will cause the \"__missingTexture\" texture to appear instead of the streamed texture. See TRndTexture::CreateFromAsset().");)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+		STD_PC_ONLY(ASSERTMSG(pDummyTexture != NULL, "You may not set a stream group dummy texture to NULL.\nDoing so will cause the \"__missingTexture\" texture to appear instead of the streamed texture. See TRndTexture::CreateFromAsset().");)
 		m_Groups[groupIndex].pDummyTexture = pDummyTexture;
 	}
 }
-
-
-
-
-
-
-
-
-
-
 
 void* TStreamManager::GetStreamGroupDummyTexture(int groupIndex) // FUNCTION: SHH 0x10f2ba10 // FUNCTION: SHH360 0x82a27250
 {
@@ -764,12 +754,6 @@ void TStreamManager::RegisterStreamingCallback(void (*callback)(int, void*), voi
 	}
 	if (i == (unsigned int)m_Callbacks.Length())
 		m_Callbacks.Add(handler);
-
-
-
-
-
-
 }
 
 
@@ -787,11 +771,27 @@ signed char TStreamManager::GetStreamGroupIndexFromGroupName(TIDString groupName
 }
 
 
-signed char TStreamManager::GetStreamGroupIndexFromSectorName(const char* pSectorName) // FUNCTION: SHH 0x10f2bc50 // STUB: SHH360 0x82a273d8
+
+signed char TStreamManager::GetStreamGroupIndexFromSectorName(const char* pSectorName) // FUNCTION: SHH 0x10f2bc50 // FUNCTION: SHH360 0x82a273d8
 {
 	if (!StrLen(pSectorName))
 	{
-		ASSERTMSG(0, "Called GetStreamGroupIndexFromSectorName() without specifying a valid name!");
+		STD_XBOX_ONLY(ASSERTMSG(0, "Called GetStreamGroupIndexFromSectorName() without specifying a valid name!");)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+		STD_PC_ONLY(ASSERTMSG(0, "Called GetStreamGroupIndexFromSectorName() without specifying a valid name!");)
 		return GlobalStreamingGroup;
 	}
 	int i = m_Sectors.Length();
@@ -922,15 +922,6 @@ void TStreamManager::RegisterInstanceCallback(TResource_Base* pMaster, void* pTh
 
 
 
-
-
-
-
-
-
-
-
-
 void TStreamManager::RemoveInstanceCallback(TResource_Base* pMaster, void* pThis) // FUNCTION: SHH 0x10f2c190 // FUNCTION: SHH360 0x82a2b978
 {
 	int i = m_StreamingInstanceData.Length();
@@ -940,11 +931,6 @@ void TStreamManager::RemoveInstanceCallback(TResource_Base* pMaster, void* pThis
 		if (instance.pInstance == pThis && instance.pMaster == pMaster)
 			m_StreamingInstanceData.Remove(i);
 	}
-
-
-
-
-
 
 
 }
@@ -961,10 +947,24 @@ void TStreamManager::RemoveInstanceCallbacks(void* pInstance) // FUNCTION: SHH 0
 			m_StreamingInstanceData.Remove(i);
 	}
 }
-
-void TStreamManager::BeginShutDown() // FUNCTION: SHH 0x10f2c260 // STUB: SHH360 0x82a25158
+void TStreamManager::BeginShutDown() // FUNCTION: SHH 0x10f2c260 // FUNCTION: SHH360 0x82a25158
 {
-	ASSERTMSG(Threading_GetCurrentThreadIndex() == 0, "StreamMgr Shutdown() can only be called from the main thread!");
+	STD_XBOX_ONLY(ASSERTMSG(Threading_GetCurrentThreadIndex() == 0, "StreamMgr Shutdown() can only be called from the main thread!");)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	STD_PC_ONLY(ASSERTMSG(Threading_GetCurrentThreadIndex() == 0, "StreamMgr Shutdown() can only be called from the main thread!");)
 	m_ShutDownState = SD_ForceUnloadStreamGroups;
 }
 
