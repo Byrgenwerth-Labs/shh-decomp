@@ -898,7 +898,7 @@ void ILightEffectsManager::Tick(const TGTickParams& params) // FUNCTION: SHH 0x1
 
 }
 
-void ILightEffectsManager::RenderSetup(const TGTickParams& params) // FUNCTION: SHH 0x107bd9b0 // STUB: SHH360 0x826fe250
+void ILightEffectsManager::RenderSetup(const TGTickParams& params) // FUNCTION: SHH 0x107bd9b0 // FUNCTION: SHH360 0x826fe250
 {
 	TMatrix4 cam(*sm_pCameraTransform);
 
@@ -919,14 +919,16 @@ void ILightEffectsManager::RenderSetup(const TGTickParams& params) // FUNCTION: 
 			{
 				tmAttachment = itor->m_pObject->Mtx_GetWorld();
 			}
-
 			if (itor->m_bUseOffset)
 			{
 				TMatrix4 tmTemp;
+#ifdef _XBOX
+				tmTemp = itor->m_matOffset * tmAttachment;
+#else
 				Matrix4Mul(&tmTemp, &itor->m_matOffset, &tmAttachment);
+#endif
 				tmAttachment = tmTemp;
 			}
-
 			TLightEffectTemplate* pTemplate = itor->m_pTemplate;
 			if (TGO::InViewFrustum(tmAttachment.rl, pTemplate->m_fBoundingSphere))
 			{
@@ -1053,7 +1055,7 @@ void ILightEffectsManager::RenderSetup(const TGTickParams& params) // FUNCTION: 
 						itor->m_pProjectorLight->SetLookAtMatrix(vSrcPos, vEndPos);
 						itor->m_pProjectorLight->SetColor(itor->m_currentColor);
 						itor->m_pProjectorLight->SetNearClip(1.0f);
-						itor->m_pProjectorLight->SetFarClip(pLightFan->m_fLength + 50.0);
+						itor->m_pProjectorLight->SetFarClip(pLightFan->m_fLength + GCORE_REAL(50.0));
 						itor->m_pProjectorLight->TRndLight::AddToRenderList(TRndScene::GetDefaultWorldListID());
 					}
 				}
@@ -1081,8 +1083,6 @@ void ILightEffectsManager::RenderSetup(const TGTickParams& params) // FUNCTION: 
 		m_dLensFlares[i].m_flare.Render(cam, m_dLensFlares[i].m_color);
 	}
 }
-
-
 
 
 

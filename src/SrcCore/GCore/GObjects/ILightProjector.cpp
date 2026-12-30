@@ -3,7 +3,7 @@
 #include "../IInstancePtr.hpp"
 #include "../../../Slayer/Engine/eGraphics/Scene/RndLight.hpp"
 #include "StdAssert.h"
-#include "StdTimer.h"
+#include "../GCoreTimers.h"
 #include "../../../Slayer/StdGlobal/EGInterface.h"
 #include "StdFileName.h"
 #include "TProperty.h"
@@ -27,11 +27,11 @@ struct TInstRenderDataLightProjector : public TInstRenderData
 	{
 	}
 };
-
-
-
-
-
+#ifdef _XBOX
+static const float DEGREES_TO_RADIANS = 0.017453292f;
+#else
+static const double DEGREES_TO_RADIANS = 0.017453292f;
+#endif
 
 
 
@@ -112,11 +112,11 @@ void ILightProjector::Texture_Precache() // FUNCTION: SHH 0x104ad880 // FUNCTION
 	UpdateLightFromProps();
 }
 
-void ILightProjector::UpdateLightFromProps() // FUNCTION: SHH 0x104ad8a0 // STUB: SHH360 0x824ec8e0
+void ILightProjector::UpdateLightFromProps() // FUNCTION: SHH 0x104ad8a0 // FUNCTION: SHH360 0x824ec8e0
 {
 	m_pLight->SetAttenuationType((TRndLightAttenuationType)m_aProjProps.m_nAttenuation, 1.0f);
 	m_pLight->SetColor(m_aProjProps.m_rgbColor);
-	m_pLight->SetFOV((float)(m_aProjProps.m_fFOV * (double)(3.14159265358979323846f / 180.0f)));
+	m_pLight->SetFOV(m_aProjProps.m_fFOV * DEGREES_TO_RADIANS);
 	m_pLight->SetNearClip(m_aProjProps.m_fNearDistance);
 	m_pLight->SetFarClip(m_aProjProps.m_fFarDistance);
 
@@ -179,9 +179,9 @@ void ILightProjector::SetProperties(TLightProjector* pProps) // FUNCTION: SHH 0x
 	m_aProjProps = *pProps;
 }
 
-void ILightProjector::RenderSetup(const TGTickParams& params) // FUNCTION: SHH 0x104ae480 // STUB: SHH360 0x824ed248
+void ILightProjector::RenderSetup(const TGTickParams& params) // FUNCTION: SHH 0x104ae480 // FUNCTION: SHH360 0x824ed248
 {
-	TTimerManager::PushTimer(__FILE__, __LINE__, "ProjectorLight");
+	GCORE_PUSH_TIMER("ProjectorLight");
 	if (!m_bDisabled)
 	{
 		if (!m_aProjProps.m_pAttachedTo || (m_aProjProps.m_pAttachedTo.GetPtr() && !m_aProjProps.m_pAttachedTo->Disabled() && !m_aProjProps.m_pAttachedTo->Ghosted()))
@@ -205,7 +205,7 @@ void ILightProjector::RenderSetup(const TGTickParams& params) // FUNCTION: SHH 0
 
 
 
-	TTimerManager::PopTimer(__FILE__, __LINE__);
+	GCORE_POP_TIMER();
 }
 
 void ILightProjector::Trigger() // FUNCTION: SHH 0x104ae6e0 // FUNCTION: SHH360 0x824ec1f0

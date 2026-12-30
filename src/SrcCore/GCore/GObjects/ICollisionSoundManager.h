@@ -24,7 +24,11 @@ enum TCollisionEventType {
 struct TActiveCollisionSound {
 	TActiveCollisionSound(int objectID, TCollisionEventType eEventType, const TString& soundBankName, const TString& soundCueName); // icollisionsoundmanager.cpp:32
 	bool IsPlaying(); // icollisionsoundmanager.cpp:45
-	void Play(const TMatrix4& position, float volume, int objectID); // icollisionsoundmanager.cpp:39
+#ifdef _XBOX
+	void Play(const TMatrix4& position, float volume); // icollisionsoundmanager.cpp:39
+#else
+	void Play(const TMatrix4& position, float volume, int objectID);
+#endif
 	int GetObjectID() const { return m_objectID; } // icollisionsoundmanager.h:26
 	TCollisionEventType GetCollisionEventType() const { return m_eEventType; } // icollisionsoundmanager.h:27
 private:

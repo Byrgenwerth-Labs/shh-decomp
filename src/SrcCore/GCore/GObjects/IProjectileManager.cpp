@@ -21,12 +21,12 @@
 #include "../../../Slayer/StdAudio/Compat/TSoundAPI.h"
 #include "IFXHandleManager.h"
 #include "../../../Slayer/StdGlobal/StdGlobalParticleEvents.h"
-
+#ifdef _XBOX
+static const float DEGREES_TO_RADIANS = 0.017453292f;
+#else
 static const double DEGREES_TO_RADIANS = 0.017453292f;
+#endif
 const char* BULLET_IMPACT_SOUND_BANK = "Bullets";
-
-
-
 
 
 
@@ -167,7 +167,7 @@ void TProjectileManager::GetOrigin(TMatrix4* pmOrigin, IObject* pobjOrigin, cons
 
 
 
-void TProjectileManager::GetAxis(TVector* pvAxis, const TMatrix4& mOrigin, IObject* pobjTarget, const TProjectileInfo& target) // FUNCTION: SHH 0x104bbcf0 // STUB: SHH360 0x824f5fc0
+void TProjectileManager::GetAxis(TVector* pvAxis, const TMatrix4& mOrigin, IObject* pobjTarget, const TProjectileInfo& target) // FUNCTION: SHH 0x104bbcf0 // FUNCTION: SHH360 0x824f5fc0
 {
 	if (target.bAngledShot)
 	{

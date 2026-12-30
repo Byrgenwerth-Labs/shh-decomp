@@ -251,7 +251,7 @@ void IBreakable::Trigger() // FUNCTION: SHH 0x10354020 // FUNCTION: SHH360 0x824
 
 
 
-void IBreakable::Event_Die(TEventParams_Die& params) // FUNCTION: SHH 0x10354080 // STUB: SHH360 0x82413430 // Xbox inlines SetGhostingStateFlag in SetVisible.
+void IBreakable::Event_Die(TEventParams_Die& params) // FUNCTION: SHH 0x10354080 // FUNCTION: SHH360 0x82413430
 {
 	if (m_dead)
 	{
@@ -283,9 +283,13 @@ void IBreakable::Event_Die(TEventParams_Die& params) // FUNCTION: SHH 0x10354080
 		if (TGO::Object_SpawnEnd(pExplosion, 0, m4Identity, true))
 		{
 			TMatrix4 world(Mtx_GetWorld());
+#ifdef _XBOX
+			world.rl = world * m_offsetToCenter;
+#else
 			TVector center;
 			Matrix4Transform(&center, &world, &m_offsetToCenter);
 			world.rl = TVector(center);
+#endif
 			pExplosion->Mtx_SetWorld(world, true);
 			pExplosion->Trigger();
 		}
@@ -333,10 +337,6 @@ void IBreakable::Event_Die(TEventParams_Die& params) // FUNCTION: SHH 0x10354080
 		}
 	}
 }
-
-
-
-
 
 
 

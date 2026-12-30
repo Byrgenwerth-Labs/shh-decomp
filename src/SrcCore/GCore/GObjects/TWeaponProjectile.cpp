@@ -62,7 +62,7 @@ const char* ExplosionTriggerTypeStrings[3] = { "contact", "timer", "proximity" }
 #include "GameDecalManager.h"
 #include "../../GHavokPhysics/HavokRigidBodyApi.h"
 #include "../../GHavokPhysics/HavokCharacterProxyApi.h"
-
+#include "GCoreReal.h"
 
 
 
@@ -100,39 +100,40 @@ bool TWeaponProjectileTemplate::PreCache() // FUNCTION: SHH 0x104c3050 // FUNCTI
 
 
 
-TProjectile* TWeaponProjectileTemplate::Spawn(IObject* pobjOrigin, const TProjectileInfo& origin, IObject* pobjTarget, const TProjectileInfo& target, int lFXType, IObject* pobjOwner, IProjectileFX* pExplosion) // FUNCTION: SHH 0x104c3070 // STUB: SHH360 0x824fc520
+TProjectile* TWeaponProjectileTemplate::Spawn(IObject* pobjOrigin, const TProjectileInfo& origin, IObject* pobjTarget, const TProjectileInfo& target, int lFXType, IObject* pobjOwner, IProjectileFX* pExplosion) // FUNCTION: SHH 0x104c3070 // FUNCTION: SHH360 0x824fc520
 {
-
-
-
-
 	TWeaponProjectile* pProj = NULL;
+#ifdef _XBOX
+	TVector dir;
+#endif
 	TProjectileInfo actualTarget(target);
 	IWeapon* pWeapon = rtti_cast<IWeapon>(pobjOrigin);
-
-
-
-	for (int i = 0; i < m_numRoundsPerShot; i++)
+	for (int iRound = 0; iRound < m_numRoundsPerShot; iRound++)
 	{
-		TVector dir;
+#ifdef _XBOX
 		dir = target.vDirection;
-
 		if (m_SpreadEffect)
 		{
 			if (pWeapon)
-				pWeapon->ApplyAccuracy(dir, 1.0 - m_MaxSpreadConeAngle);
+			{
+				pWeapon->ApplyAccuracy(dir, GCORE_REAL(1.0) - m_MaxSpreadConeAngle);
+			}
 			actualTarget.vDirection = dir;
 		}
 
-
-
-
-
-
-
 		pProj = TProjectileManager::GetInstance()->GetNewProjectile();
-
 		ASSERT(pProj);
+#else
+		TVector dir;
+		dir = target.vDirection;
+		if (m_SpreadEffect)
+		{
+			if (pWeapon) pWeapon->ApplyAccuracy(dir, GCORE_REAL(1.0) - m_MaxSpreadConeAngle);
+			actualTarget.vDirection = dir;
+		}
+		pProj = TProjectileManager::GetInstance()->GetNewProjectile();
+		ASSERT(pProj);
+#endif
 		pProj->SetData(this, pobjOrigin, origin, pobjTarget, actualTarget, lFXType, pobjOwner);
 	}
 	return pProj;
@@ -143,7 +144,6 @@ void TWeaponProjectileTemplate::UpdateProjectile(TWeaponProjectile* proj, float 
 }
 void TWeaponProjectileTemplate::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x104c3280 // FUNCTION: SHH360 0x82504300
 {
-
 
 
 

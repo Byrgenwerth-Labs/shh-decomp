@@ -28,29 +28,29 @@ const char* COLLISION_EVENT_TYPES[] = {
 	0
 };
 
-
-
-
-
 TActiveCollisionSound::TActiveCollisionSound(int objectID, TCollisionEventType eEventType, const TString& soundBankName, const TString& soundCueName) // FUNCTION: SHH 0x1083b3a0 // FUNCTION: SHH360 0x82767060
 {
 	m_sound.Init(*soundBankName, *soundCueName);
 	m_objectID = objectID;
 	m_eEventType = eEventType;
 }
-
-void TActiveCollisionSound::Play(const TMatrix4& position, float volume, int objectID) // FUNCTION: SHH 0x1083b420 // The clamp expansion needs original-path comparison.
+#ifdef _XBOX
+void TActiveCollisionSound::Play(const TMatrix4& position, float volume) // FUNCTION: SHH360 0x82766078
+{
+	m_sound.Set3DPosition(position);
+	m_sound.Play(MMin(MMax(volume, GCORE_REAL(0.25)), GCORE_REAL(0.75)));
+}
+#else
+void TActiveCollisionSound::Play(const TMatrix4& position, float volume, int objectID) // FUNCTION: SHH 0x1083b420
 {
 	m_sound.LinkToObject(objectID);
-	m_sound.Play(MMin(MMax(volume, 0.25), 0.75));
+	m_sound.Play(MMin(MMax(volume, GCORE_REAL(0.25)), GCORE_REAL(0.75)));
 }
-
-
+#endif
 bool TActiveCollisionSound::IsPlaying() // FUNCTION: SHH 0x1083b4b0 // FUNCTION: SHH360 0x827660f0
 {
 	return m_sound.IsPlaying();
 }
-
 
 
 
@@ -291,7 +291,7 @@ void ICollisionSoundManager::DetermineSoundVolume(const TEventParams_Bump& param
 	volume = params.m_incomingVelocity.Length() / GCORE_REAL(200.0);
 }
 
-void ICollisionSoundManager::PlaySound(int objectID, const TEventParams_Bump& params, const TString& entryName) // FUNCTION: SHH 0x1083c360 // STUB: SHH360 0x82769288
+void ICollisionSoundManager::PlaySound(int objectID, const TEventParams_Bump& params, const TString& entryName) // FUNCTION: SHH 0x1083c360 // FUNCTION: SHH360 0x82769288
 {
 	if (TGO::GetTotalElapsedGameTime() < 5.0f)
 		return;
@@ -324,18 +324,18 @@ void ICollisionSoundManager::PlaySound(int objectID, const TEventParams_Bump& pa
 	TActiveCollisionSound* pActiveSound = FindActiveSound(objectID, eEventType);
 	if (pActiveSound)
 		return;
-
 	if (!soundCueName.Length())
 		return;
-
 	pActiveSound = new TActiveCollisionSound(objectID, eEventType, soundBankName, soundCueName);
+#ifdef _XBOX
+	pActiveSound->Play(position, volume);
+#else
 	pActiveSound->Play(position, volume, objectID);
+#endif
 	m_dActiveSoundList.Add(pActiveSound);
-
 	m_TimeActive = 2.0f;
 	SetManagerFlags(managerFlags | MANAGERFLAG_UNK8);
 }
-
 // Header-owned RTTI and compiler-generated functions in ICollisionSoundManager.obj:
 // FUNCTION: SHH 0x1083cc00 ?GetTypeInfo@ICollisionSoundManager@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82768498
 // FUNCTION: SHH 0x1083cc30 ?IsTypeOf@ICollisionSoundManager@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x827684d0

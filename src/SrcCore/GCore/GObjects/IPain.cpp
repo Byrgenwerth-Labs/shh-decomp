@@ -7,9 +7,10 @@
 #include "IPoint.h"
 #include "TInstRenderData.h"
 #include "GameCharState.h"
-
-static const char* s_pDamageModeDesc[] =
-{
+#ifdef _XBOX
+#include "StdBitField.h"
+#endif
+static const char* s_pDamageModeDesc[] = {
 	"Steady",
 	"Attack",
 	"Instant kill",
@@ -17,7 +18,6 @@ static const char* s_pDamageModeDesc[] =
 	"Instant Attack",
 	0
 };
-
 // macro expansion (lines 28-28): IPain::GetClassScriptDef, IPain::GetScriptDef, IPain::GetScriptSize, IPain::GetScriptName, IPain::GetSingleton
 INSTANCE_IMPLEMENT(IPain, IEntity) // FUNCTION: SHH 0x104d4ca0 // FUNCTION: SHH 0x104d4cb0 // FUNCTION: SHH 0x104d4cc0 // FUNCTION: SHH 0x104d4cd0 // FUNCTION: SHH 0x104d4ce0 // FUNCTION: SHH360 0x82505678 // FUNCTION: SHH360 0x82505688 // FUNCTION: SHH360 0x82505698 // FUNCTION: SHH360 0x825056a0 // FUNCTION: SHH360 0x825056b0
 
@@ -134,7 +134,7 @@ bool IPain::QueryReactionClassify(TArray<TString>& dList) const // FUNCTION: SHH
 	return true;
 }
 
-void IPain::Tick(const TGTickParams& params) // FUNCTION: SHH 0x104d55a0 // STUB: SHH360 0x82506810
+void IPain::Tick(const TGTickParams& params) // FUNCTION: SHH 0x104d55a0 // STUB: SHH360 0x82506810 // The instant attack checks object IDs in a different order.
 {
 	Parent::Tick(params);
 	if (m_enabled)

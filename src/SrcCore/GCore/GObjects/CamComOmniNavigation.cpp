@@ -831,7 +831,7 @@ void TCamComOmniNavigation::CombatAdjust() // FUNCTION: SHH 0x1082b2a0 // FUNCTI
 
 
 
-void TCamComOmniNavigation::AdjustCamera(bool bForceMoveFocus) // FUNCTION: SHH 0x1082b500 // STUB: SHH360 0x82761890 // The wall turn rate uses separate multiplications in the prototype.
+void TCamComOmniNavigation::AdjustCamera(bool bForceMoveFocus) // FUNCTION: SHH 0x1082b500 // FUNCTION: SHH360 0x82761890
 {
 
 
@@ -1165,19 +1165,25 @@ void TCamComOmniNavigation::AdjustCamera(bool bForceMoveFocus) // FUNCTION: SHH 
 						TGO::TestCollision_LineTrace(collRight, newFocus, right + newFocus, 0.0f, collisionMask, NULL, NULL);
 						bRight = collLeft.t > collRight.t;
 					}
-
-
 					if (bRight)
 					{
 						if (forceRotRate.x > 0.0f)
 							forceRotRate.x = 0.0f;
+#ifdef _XBOX
+						forceRotRate.x -= 0.3f * (timeScalar * 0.04f);
+#else
 						forceRotRate.x -= timeScalar * 0.04f * 0.3f;
+#endif
 					}
 					else
 					{
 						if (forceRotRate.x < 0.0f)
 							forceRotRate.x = 0.0f;
+#ifdef _XBOX
+						forceRotRate.x += 0.3f * (timeScalar * 0.04f);
+#else
 						forceRotRate.x += timeScalar * 0.04f * 0.3f;
+#endif
 					}
 					forceRotRate.x = MClamp(forceRotRate.x, -MathMin(0.5f, timeScalar * 0.1f), MathMin(0.5f, timeScalar * 0.1f));
 					bHitWall = true;
@@ -1189,12 +1195,6 @@ void TCamComOmniNavigation::AdjustCamera(bool bForceMoveFocus) // FUNCTION: SHH 
 			UpdateCameraDistance(location);
 		}
 	}
-
-
-
-
-
-
 
 
 
@@ -1440,7 +1440,7 @@ void TCamComOmniNavigation::FindValidVantagePoint() // FUNCTION: SHH 0x1082ef90 
 
 
 
-void TCamComOmniNavigation::ControlCamera() // FUNCTION: SHH 0x1082f760 // STUB: SHH360 0x8275f888
+void TCamComOmniNavigation::ControlCamera() // FUNCTION: SHH 0x1082f760 // STUB: SHH360 0x8275f888 // The two rotation damping products have reversed operands.
 {
 	TVector moveInput;
 	TVector2 rotInput;
@@ -1450,14 +1450,15 @@ void TCamComOmniNavigation::ControlCamera() // FUNCTION: SHH 0x1082f760 // STUB:
 
 	if (!pPlayer)
 		return;
-
-
-
+#ifdef _XBOX
+	INPUT_STREAM is = pPlayer ? (INPUT_STREAM)pPlayer->QueryInputStreamId() : INPUT_STREAM_0;
+	ICameraControlManager* pManager = TGO::GetCameraManager();
+	pManager->GetCameraInput(m_bUsingMouse, moveInput, rotInput, fovZoom, false, !TGO::InTimeFreezeMode(), INPUT_STREAM_INVALID);
+#else
 	unsigned char eIS = pPlayer ? (unsigned char)pPlayer->QueryInputStreamId() : INPUT_STREAM_0; // unused: GetCameraInput reads INPUT_STREAM_COUNT
 	ICameraControlManager* pManager = TGO::GetCameraManager();
-
-
 	pManager->GetCameraInput(m_bUsingMouse, moveInput, rotInput, fovZoom, false, !TGO::InTimeFreezeMode(), INPUT_STREAM_COUNT);
+#endif
 	if (!m_bUsingMouse)
 	{
 		if (rotInput.y > -0.4f && rotInput.y < 0.4f)
@@ -1474,7 +1475,6 @@ void TCamComOmniNavigation::ControlCamera() // FUNCTION: SHH 0x1082f760 // STUB:
 		rotInput.x *= IStandard->base.pIF->pDynamicParams->rMouseSpeed * 0.8f + 0.2f;
 		rotInput.y *= IStandard->base.pIF->pDynamicParams->rMouseSpeed * 0.8f + 0.2f;
 	}
-
 
 
 
@@ -1523,13 +1523,13 @@ void TCamComOmniNavigation::ControlCamera() // FUNCTION: SHH 0x1082f760 // STUB:
 			timeSinceInput += time;
 	}
 	float pitchScale = pitch - 0.13f < 0.0f ? 0.4f : 1.0f;
-
-
+#ifdef _XBOX
+	rotInput.x = rotInput.x * (rotSpeed * (timeScalar * 0.04f));
+	rotInput.y = rotInput.y * (pitchScale * (rotSpeed * (timeScalar * 0.04f)));
+#else
 	rotInput.x *= timeScalar * 0.04f * rotSpeed;
 	rotInput.y *= timeScalar * 0.04f * rotSpeed * pitchScale;
-
-
-
+#endif
 
 
 

@@ -25,7 +25,7 @@ inline TActiveProfilerGuard::TActiveProfilerGuard(ICharacter* pCharacter, EActiv
 #include "TargetFinder.h"
 #include "../AIAttributes.h"
 #include "GCoreReal.h"
-
+#include "GCoreMatrix.h"
 
 
 
@@ -118,7 +118,7 @@ TVector ICharacter::Render_GetPosition() // FUNCTION: SHH 0x10577200 // FUNCTION
 
 
 
-void ICharacter::Render_Debug(const TDebugDrawOptions& options) // FUNCTION: SHH 0x10577240 // MATCH-PENDING: R17, two code-free statements (lines 555-556) at X360 _d lines 537-556 (no code there; owner ruling 2026-12-11) // STUB: SHH360 0x82574318 // The prototype expands the identity matrix constructor for the sight line.
+void ICharacter::Render_Debug(const TDebugDrawOptions& options) // FUNCTION: SHH 0x10577240 // MATCH-PENDING: R17, two code-free statements (lines 555-556) at X360 _d lines 537-556 (no code there; owner ruling 2026-12-11) // STUB: SHH360 0x82574318 // Two grid calculations still differ in floating-point operand order.
 {
 	TTimerManager::PushGroup(__FILE__, __LINE__, TIMERCAT_DEBUG);
 
@@ -149,7 +149,7 @@ void ICharacter::Render_Debug(const TDebugDrawOptions& options) // FUNCTION: SHH
 
 		TVector faceingDir = m_intendedFacingDir * 40.0f;
 		faceingDir.y = 20.0f;
-		TMatrix4 mat;
+		GCORE_UNINITIALIZED_MATRIX(mat);
 		mat.Identity();
 		mat.rl = Mtx_GetWorld().rl;
 		TRnd3DPrim::Line(0, centerTemp, mat * faceingDir, 5.0f, direction, false, -1);
@@ -158,7 +158,7 @@ void ICharacter::Render_Debug(const TDebugDrawOptions& options) // FUNCTION: SHH
 
 	if (IStandard->base.pIF->pDynamicParams->aiDrawFOV && GetAI() && TGO::GetPlayer() != this)
 	{
-		TMatrix4 m;
+		GCORE_UNINITIALIZED_MATRIX(m);
 
 		GetHeadBoneWorldMatrix(m);
 
@@ -226,19 +226,19 @@ void ICharacter::Render_Debug(const TDebugDrawOptions& options) // FUNCTION: SHH
 				int iParent = TAnimationAPI::Skel_GetBoneParent(m_pMesh->GetSkelInst(), i);
 				const TMatrix4& ParentBoneMatrix = dBoneMatrices[iParent];
 				const TMatrix4& BoneMatrix = dBoneMatrices[i];
-
-
 				TVector v1 = ParentBoneMatrix.rl;
 				dLink.Add(v1);
 				TVector v2 = BoneMatrix.rl - v1;
 				float len = v2.Length();
+#ifdef _XBOX
+				v2 *= MathMax(0.5f, len - 0.5f) * (GCORE_REAL(1.0) / len);
+#else
 				v2 *= GCORE_REAL(1.0) / len * MathMax(0.5f, len - 0.5f);
+#endif
 				dLink.Add(v1 + v2);
 			}
-
 		}
 		TRnd3DPrim::List(m4Identity, dLink, CONTEXTPRIM_LINELIST, TRGBA(1.0f, 1.0f, 1.0f, 1.0f), 1.0f, false, -1);
-
 
 		TRnd3DPrim::CoordinateSystem(*dBoneMatrices, TVector(0.0f, 0.0f, 0.0f), TVector(40.0f, 40.0f, 40.0f), 1.0f, false, TRGBA(1.0f, 1.0f, 0.0f, 0.0f), TRGBA(1.0f, 0.0f, 1.0f, 0.0f), TRGBA(1.0f, 0.0f, 0.0f, 1.0f), -1);
 
@@ -253,7 +253,7 @@ void ICharacter::Render_Debug(const TDebugDrawOptions& options) // FUNCTION: SHH
 		static TIDString idBlendPivot = TIDStringLiteral("Attachment_BlendPivot");
 		if (GetBoneIndex(idBlendPivot, blendPivotIndex))
 		{
-			TMatrix4 aimBone;
+			GCORE_UNINITIALIZED_MATRIX(aimBone);
 			TAnimationAPI::Skel_GetBoneTransformInWorldSpace(m_pMesh->GetSkelInst(), blendPivotIndex, aimBone);
 
 			TVector start(0.0f, 0.0f, 0.0f);
@@ -348,7 +348,7 @@ void ICharacter::Render_Debug(const TDebugDrawOptions& options) // FUNCTION: SHH
 	if (IStandard->base.pIF->pDynamicParams->conRenderOptions.bones &&
 		GetFA().GetHeadTrackEnabled() && GetFA().GetHeadTrackOn())
 	{
-		TMatrix4 m;
+		GCORE_UNINITIALIZED_MATRIX(m);
 
 		short headBoneIdx = m_headtrackmgr.HeadBoneIndex();
 		if (GetBoneWorldMatrixByIndex(headBoneIdx - 1, m))
@@ -382,19 +382,19 @@ void ICharacter::Render_Debug(const TDebugDrawOptions& options) // FUNCTION: SHH
 	}
 
 	m_headtrackmgr.RenderDebug();
-
-
 	if (IStandard->base.pIF->pDynamicParams->drawDynamicHeights)
 	{
 		float r = GetPrimaryBoundRadius();
 		float h = GetPrimaryBoundHeight();
-
+#ifdef _XBOX
+		TMatrix4 b1(false), b2(false), b3(false), b4(false);
+#else
 		TMatrix4 b1, b2, b3, b4;
+#endif
 		b1 = b2 = b3 = b4 = Mtx_GetWorld();
 		b2.rl.y += h * m_dynamicHeightData.p1;
 		b3.rl.y += h * m_dynamicHeightData.p2;
 		b4.rl.y += h;
-
 		if (m_dynamicHeightData.debugHitCount[0] > 0)
 			TRnd3DPrim::Cylinder(b1, r * 1.1f, b2.rl.y - b1.rl.y, TRGBA(0.75f, 0.0f, 0.0f, 1.0f), 2, 4, false, false, -1);
 		else
@@ -528,7 +528,7 @@ void ICharacter::Render_Debug(const TDebugDrawOptions& options) // FUNCTION: SHH
 		m_script->IsTweening(0))
 	{
 		static TIDString idHead = TIDStringLiteral("Skull");
-		TMatrix4 manaShield;
+		GCORE_UNINITIALIZED_MATRIX(manaShield);
 		short headBone = TAnimationAPI::Skel_GetBoneIndex(m_pMesh->GetSkelInst(), idHead);
 		TAnimationAPI::Skel_GetBoneTransformInWorldSpace(m_pMesh->GetSkelInst(), headBone, manaShield);
 		manaShield.rl.y += GCORE_REAL(16.0);
@@ -551,12 +551,12 @@ void ICharacter::Render_Debug(const TDebugDrawOptions& options) // FUNCTION: SHH
 
 
 
-
+#ifndef _XBOX
 	if (0) {}
 	if (0) {}
+#endif
 	TMatrix4 charTM(Mtx_GetWorld());
 	charTM.rl += Render_GetOffset();
-
 
 
 

@@ -624,7 +624,7 @@ bool TLensFlare::Apply_ScreenEdgeFade() // FUNCTION: SHH 0x10730080 // FUNCTION:
 
 
 
-void TLensFlare::UpdateLens(float fTimeElapsed, const TMatrix4& tmCamera) // FUNCTION: SHH 0x10730400 // STUB: SHH360 0x826a8a60
+void TLensFlare::UpdateLens(float fTimeElapsed, const TMatrix4& tmCamera) // FUNCTION: SHH 0x10730400 // STUB: SHH360 0x826a8a60 // The alpha fade and normalization differ in operand order.
 {
 
 
@@ -837,7 +837,7 @@ void TLensFlare::UpdateLens(float fTimeElapsed, const TMatrix4& tmCamera) // FUN
 				fAlpha *= fDot;
 				if (fDist <= m_aGlow.m_fFadeDistance)
 					fAlpha *= fDist / m_aGlow.m_fFadeDistance;
-				pParticle->wsColor.a = (unsigned char)(fAlpha * 255.0);
+				pParticle->wsColor.a = (unsigned char)(fAlpha * GCORE_REAL(255.0));
 			}
 			pParticle = pParticle->Next();
 			m_usGlowCount++;
@@ -858,7 +858,7 @@ void TLensFlare::UpdateLens(float fTimeElapsed, const TMatrix4& tmCamera) // FUN
 					fAlpha *= fDot;
 					if (fDist <= m_aGlow.m_fFadeDistance)
 						fAlpha *= fDist / m_aGlow.m_fFadeDistance;
-					pParticle->wsColor.a = (unsigned char)(fAlpha * 255.0);
+					pParticle->wsColor.a = (unsigned char)(fAlpha * GCORE_REAL(255.0));
 				}
 				pParticle->wsSize = m_aGlow.m_dGlowElements[m_usGlowCount].m_fSize * m_fFadeValue;
 				pParticle = pParticle->Next();
@@ -879,18 +879,18 @@ void TLensFlare::UpdatePosition(const TMatrix4& tmMatrix) // FUNCTION: SHH 0x107
 		m_bIsPositionDirty = true;
 	}
 }
-
-
-void TLensFlare::UpdatePosition(const TVector& vPosition) // FUNCTION: SHH 0x10731360 // STUB: SHH360 0x826a6460
+void TLensFlare::UpdatePosition(const TVector& vPosition) // FUNCTION: SHH 0x10731360 // FUNCTION: SHH360 0x826a6460
 {
 	if (m_tmMatrix.GetTranslation() != vPosition)
 	{
+#ifdef _XBOX
+		m_tmMatrix.SetTranslation(vPosition);
+#else
 		m_tmMatrix.GetTranslation() = vPosition;
+#endif
 		m_bIsPositionDirty = true;
 	}
 }
-
-
 void TLensFlare::CountElements() // FUNCTION: SHH 0x10731410 // FUNCTION: SHH360 0x826a64c0
 {
 	TFXParticleBasic* pGlow = m_pGlowList;

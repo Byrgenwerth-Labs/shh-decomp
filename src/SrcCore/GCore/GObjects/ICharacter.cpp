@@ -2743,7 +2743,7 @@ bool ICharacter::InitRequest() // FUNCTION: SHH 0x1051dd20 // FUNCTION: SHH360 0
 	bool bResult = IObject::InitRequest();
 	physics::ClearAllocationMark(); IStandard->base.pIF->pRes->SuspendStreamGroup(false); return bResult;
 }
-bool ICharacter::Init() // FUNCTION: SHH 0x1051dd70 // STUB: SHH360 0x82561868
+bool ICharacter::Init() // FUNCTION: SHH 0x1051dd70 // FUNCTION: SHH360 0x82561868
 {
 	SetManagerFlags(managerFlags);
 	if (TGO::GetPlayer() == this)
@@ -2762,16 +2762,16 @@ bool ICharacter::Init() // FUNCTION: SHH 0x1051dd70 // STUB: SHH360 0x82561868
 	if (TGO::GetPlayer() != this && !m_sleepData.neverSleep)
 		Sleep_Set(true);
 	m_pInventory = SpawnInventory();
-
-
-
-
-	if (inputId >= 4)
-		inputId = 4;
-
-	if (inputId < 4)
-		static_cast<TCommandManager*>(TCommandManager::GetSingleton())->BindToStream(this, inputId);
-
+#ifdef _XBOX
+	if (inputId >= INPUT_STREAM_COUNT || inputId < INPUT_STREAM_INVALID)
+		inputId = INPUT_STREAM_INVALID;
+	if (inputId != INPUT_STREAM_INVALID)
+#else
+	if (inputId >= INPUT_STREAM_COUNT)
+		inputId = INPUT_STREAM_COUNT;
+	if (inputId < INPUT_STREAM_COUNT)
+#endif
+		static_cast<TCommandManager*>(TCommandManager::GetSingleton())->BindToStream(this, TInputStreamId(inputId));
 	if (!TGO::Object_IsPersistent(this))
 	{
 		if (IStandard->base.pIF->pStaticParams->disableNPC)
@@ -2941,18 +2941,18 @@ bool ICharacter::Init() // FUNCTION: SHH 0x1051dd70 // STUB: SHH360 0x82561868
 			m_pSpeakerName = IStandard->base.pIF->pStringTable->GetLocalText(m_speakerID, 0);
 		}
 	}
-
-
 	if (m_pMesh->m_pModel.IsPtrValid() && (!m_pMesh->m_pModel.CanBeStreamed() || m_pMesh->m_pModel.IsLoaded()))
 	{
 		m_pMesh->m_pModel->SetAsCharacter();
 		m_pMesh->m_pModel->AddToRenderList(TRndScene::GetDefaultWorldListID(), 0);
+#ifdef _XBOX
+		m_pMesh->m_pModel->AddStateFlag(0x2000000, RndThreadIndex());
+#else
 		m_pMesh->m_pModel->AddStateFlag(0x2000000, 0);
+#endif
 		if (Ghosted())
 			m_pMesh->m_pModel->SetVisible(false);
 		SpawnCapsules();
-
-
 		if (m_idsVariationName.IsEmpty())
 			m_idsVariationName = g_idsDefault;
 		static_cast<ICharacterVariationManager*>(ICharacterVariationManager::GetSingleton())->InitCharacterVariation(this);

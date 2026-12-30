@@ -115,7 +115,7 @@ void ModfiyMeshParts(IInteractiveMesh* pIMesh, TArray<TInteractiveMeshModify>& d
 		}
 	}
 }
-
+#include "GCoreMatrix.h"
 
 void UpdateObjectAnimation(IMesh* pIMesh, float time, float& animationTween, float tweenTicks, float elapsed) // FUNCTION: SHH 0x10383ea0 // FUNCTION: SHH360 0x8242c110
 {
@@ -9490,7 +9490,7 @@ void IInteractiveMesh::StopChangeStateFX() // FUNCTION: SHH 0x103ba7e0 // FUNCTI
 			playState.m_pFX->ProcEvent(TFXEvent(PEM_UNTRIGGER));
 	}
 }
-void IInteractiveMesh::CheckMeshStateFX() // FUNCTION: SHH 0x103ba870 // STUB: SHH360 0x824748a8
+void IInteractiveMesh::CheckMeshStateFX() // FUNCTION: SHH 0x103ba870 // FUNCTION: SHH360 0x824748a8
 {
 	if (!m_pState->m_bContinueStateFXDuringInteraction && m_imsState != IMS_STATE_ACTIVE)
 		return;
@@ -9508,7 +9508,7 @@ void IInteractiveMesh::CheckMeshStateFX() // FUNCTION: SHH 0x103ba870 // STUB: S
 			playState.m_pFX = IFXHandleManager::SpawnTransientEffect(fxInfo.m_idsFXName);
 			if (playState.m_pFX)
 			{
-				TMatrix4 pos;
+				GCORE_UNINITIALIZED_MATRIX(pos);
 				GetMount(fxInfo.m_idsMountName, pos);
 				playState.m_pFX->SetPosition(pos);
 				playState.m_pFX->ProcEvent(TFXEvent(PEM_TRIGGER));
@@ -9518,7 +9518,7 @@ void IInteractiveMesh::CheckMeshStateFX() // FUNCTION: SHH 0x103ba870 // STUB: S
 			playState.m_pFX->ProcEvent(TFXEvent(PEM_TRIGGER));
 		if (playState.m_pFX && playState.m_pFX->IsActive())
 		{
-			TMatrix4 pos;
+			GCORE_UNINITIALIZED_MATRIX(pos);
 			GetMount(fxInfo.m_idsMountName, pos);
 			playState.m_pFX->SetPosition(pos);
 		}
@@ -9535,7 +9535,7 @@ void IInteractiveMesh::StopAttachmentFX() // FUNCTION: SHH 0x103baab0 // FUNCTIO
 			playState.m_pFX->ProcEvent(TFXEvent(PEM_UNTRIGGER));
 	}
 }
-void IInteractiveMesh::CheckChangeStateFX(float BeginingFrame, float Endframe) // FUNCTION: SHH 0x103bab40 // STUB: SHH360 0x82474a28
+void IInteractiveMesh::CheckChangeStateFX(float BeginingFrame, float Endframe) // FUNCTION: SHH 0x103bab40 // FUNCTION: SHH360 0x82474a28
 {
 	float LowFrame = min(BeginingFrame, Endframe);
 	float HighFrame = max(BeginingFrame, Endframe);
@@ -9562,7 +9562,7 @@ void IInteractiveMesh::CheckChangeStateFX(float BeginingFrame, float Endframe) /
 					playState.m_pFX = IFXHandleManager::SpawnTransientEffect(fxInfo.m_idsFXName);
 					if (playState.m_pFX)
 					{
-						TMatrix4 pos;
+						GCORE_UNINITIALIZED_MATRIX(pos);
 						GetMount(fxInfo.m_idsMountName, pos);
 						playState.m_pFX->SetPosition(pos);
 						playState.m_pFX->ProcEvent(TFXEvent(PEM_TRIGGER));
@@ -9575,7 +9575,7 @@ void IInteractiveMesh::CheckChangeStateFX(float BeginingFrame, float Endframe) /
 		}
 		if (playState.m_pFX && playState.m_pFX->IsActive())
 		{
-			TMatrix4 pos;
+			GCORE_UNINITIALIZED_MATRIX(pos);
 			GetMount(fxInfo.m_idsMountName, pos);
 			playState.m_pFX->SetPosition(pos);
 		}
@@ -9608,7 +9608,7 @@ void IInteractiveMesh::StopAllFX() // FUNCTION: SHH 0x103baf60 // FUNCTION: SHH3
 	if (m_dMeshStateFXState.Length())
 		StopStateFX();
 }
-void IInteractiveMesh::CheckLinkedMeshFX(float BeginingFrame, float Endframe) // FUNCTION: SHH 0x103bafe0 // STUB: SHH360 0x82474c30
+void IInteractiveMesh::CheckLinkedMeshFX(float BeginingFrame, float Endframe) // FUNCTION: SHH 0x103bafe0 // FUNCTION: SHH360 0x82474c30
 {
 	float LowFrame = min(BeginingFrame, Endframe);
 	float HighFrame = max(BeginingFrame, Endframe);
@@ -9640,7 +9640,7 @@ void IInteractiveMesh::CheckLinkedMeshFX(float BeginingFrame, float Endframe) //
 								playState.m_pFX->SetPosition(ilm.m_pIMesh->Mtx_GetWorld());
 							else
 							{
-								TMatrix4 pos;
+								GCORE_UNINITIALIZED_MATRIX(pos);
 								GetMount(iFX.m_idsMountName, pos);
 								playState.m_pFX->SetPosition(pos);
 							}
@@ -9658,7 +9658,7 @@ void IInteractiveMesh::CheckLinkedMeshFX(float BeginingFrame, float Endframe) //
 					playState.m_pFX->SetPosition(ilm.m_pIMesh->Mtx_GetWorld());
 				else
 				{
-					TMatrix4 pos;
+					GCORE_UNINITIALIZED_MATRIX(pos);
 					GetMount(iFX.m_idsMountName, pos);
 					playState.m_pFX->SetPosition(pos);
 				}
@@ -9668,7 +9668,7 @@ void IInteractiveMesh::CheckLinkedMeshFX(float BeginingFrame, float Endframe) //
 }
 
 
-void IInteractiveMesh::CheckAttachmentFX(float BeginingFrame, float Endframe) // FUNCTION: SHH 0x103bb4c0 // STUB: SHH360 0x82475088
+void IInteractiveMesh::CheckAttachmentFX(float BeginingFrame, float Endframe) // FUNCTION: SHH 0x103bb4c0 // FUNCTION: SHH360 0x82475088
 {
 	float LowFrame = min(BeginingFrame, Endframe);
 	float HighFrame = max(BeginingFrame, Endframe);
@@ -9713,7 +9713,7 @@ void IInteractiveMesh::CheckAttachmentFX(float BeginingFrame, float Endframe) //
 					playState.m_pFX = IFXHandleManager::SpawnTransientEffect(pFxInfo->m_idsFXName);
 					if (playState.m_pFX)
 					{
-						TMatrix4 pos;
+						GCORE_UNINITIALIZED_MATRIX(pos);
 						GetMount(pFxInfo->m_idsMountName, pos);
 						playState.m_pFX->SetPosition(pos);
 						playState.m_pFX->ProcEvent(TFXEvent(PEM_TRIGGER));
@@ -9726,7 +9726,7 @@ void IInteractiveMesh::CheckAttachmentFX(float BeginingFrame, float Endframe) //
 		}
 		if (playState.m_pFX && playState.m_pFX->IsActive())
 		{
-			TMatrix4 pos;
+			GCORE_UNINITIALIZED_MATRIX(pos);
 			GetMount(pFxInfo->m_idsMountName, pos);
 			playState.m_pFX->SetPosition(pos);
 		}
@@ -11276,7 +11276,7 @@ const TInteractiveMeshNPCSettings& IInteractiveMesh::GetNPCSettings() const // F
 	return m_pType->m_NPCSettings;
 }
 
-void IInteractiveMesh::UpdateNavmeshState(bool bFirstInit) // FUNCTION: SHH 0x103c3550 // STUB: SHH360 0x82437048 // The end position transform reverses the multiply operands of one fmadds.
+void IInteractiveMesh::UpdateNavmeshState(bool bFirstInit) // FUNCTION: SHH 0x103c3550 // FUNCTION: SHH360 0x82437048
 {
 	if (!TNavMesh::GetSingleton())
 		return;
@@ -11319,13 +11319,13 @@ void IInteractiveMesh::UpdateNavmeshState(bool bFirstInit) // FUNCTION: SHH 0x10
 			if (bFound)
 			{
 #ifdef _XBOX
-				TVector vStartWorld, vEndWorld;
+				TVector vStartWorld;
 				Matrix4Transform(&vStartWorld, &Mtx_GetWorld(), &vStartPosLocal);
-				Matrix4Transform(&vEndWorld, &Mtx_GetWorld(), &vEndPosLocal);
 #else
 				TVector vStartWorld = Mtx_GetWorld() * vStartPosLocal;
-				TVector vEndWorld = Mtx_GetWorld() * vEndPosLocal;
 #endif
+				TVector vEndWorld = Mtx_GetWorld() * vEndPosLocal;
+
 				TAIPath path;
 				if (TAIMgr::GetPathFinder()->FindPath(((ICharacter*)TGO::GetPlayer())->GetAI(), vStartWorld, vEndWorld, path, PATHTYPE_INVALID))
 				{

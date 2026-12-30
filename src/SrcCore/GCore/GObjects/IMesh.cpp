@@ -399,7 +399,7 @@ TVector CalculateCenterOfMass(TGMMesh* pMesh) // FUNCTION: SHH 0x1041ee50 // STU
 
 
 
-physics::TRigidBody* IMesh::InitBounds(IObject* inst, TGMMesh* mesh, PHYSICS_CLASS physicsFlags, unsigned int collisionMode, bool alwaysAllowResize, bool autoGenBounds) // FUNCTION: SHH 0x10419490 // STUB: SHH360 0x8248b5b0
+physics::TRigidBody* IMesh::InitBounds(IObject* inst, TGMMesh* mesh, PHYSICS_CLASS physicsFlags, unsigned int collisionMode, bool alwaysAllowResize, bool autoGenBounds) // FUNCTION: SHH 0x10419490 // STUB: SHH360 0x8248b5b0 // The prototype reports lines 449-451 for the three bounds assertions.
 {
 	if (!inst || !mesh)
 		return NULL;
@@ -411,8 +411,9 @@ physics::TRigidBody* IMesh::InitBounds(IObject* inst, TGMMesh* mesh, PHYSICS_CLA
 	inst->SetManagerFlags(inst->managerFlags | 0x40);
 
 	physics::TRigidBodyProps props(physicsFlags);
+#ifndef _XBOX
 	props.m_motionType = physics::TRigidBodyProps::Dynamic;
-
+#endif
 	if (rtti_cast<IStatic>(inst))
 		props.m_motionType = physics::TRigidBodyProps::Fixed;
 	else if (rtti_cast<IAnimatedMesh>(inst))
@@ -423,7 +424,6 @@ physics::TRigidBody* IMesh::InitBounds(IObject* inst, TGMMesh* mesh, PHYSICS_CLA
 		if (pBreakable->IsFixed())
 			props.m_motionType = physics::TRigidBodyProps::Fixed;
 	}
-
 	if (meshInst->m_overridePhysicsProps)
 	{
 		props.m_data = meshInst->m_physicsProps;

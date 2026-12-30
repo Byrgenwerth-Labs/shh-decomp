@@ -28,7 +28,7 @@
 #include "../../GHavokPhysics/HavokShapes.h"
 #include "../../GHavokPhysics/HavokRigidBodyApi.h"
 // include: c:\slayer\PC
-
+#include "GCoreMatrix.h"
 #include "CharScriptImplement.h"
 #include "TargetFinder.h"
 #include "AttackTable.h"
@@ -80,7 +80,7 @@ ICharacterCapsules::~ICharacterCapsules() // FUNCTION: SHH 0x1055ee90 // FUNCTIO
 
 
 
-bool ICharacterCapsules::Init() // FUNCTION: SHH 0x1055ef70 // STUB: SHH360 0x825684a0 // The XDK frame is 0x3e0 bytes instead of 0x400.
+bool ICharacterCapsules::Init() // FUNCTION: SHH 0x1055ef70 // FUNCTION: SHH360 0x825684a0
 {
 	if (!IObject::Init())
 		return false;
@@ -223,7 +223,7 @@ bool ICharacterCapsules::Init() // FUNCTION: SHH 0x1055ef70 // STUB: SHH360 0x82
 		physics::TRigidBody* rep = m_defensiveCapsules.At(i);
 		if (rep)
 		{
-			TMatrix4 transform;
+			GCORE_UNINITIALIZED_MATRIX(transform);
 			TAnimationAPI::Skel_GetBoneTransformInWorldSpace(m_pOwner->m_pMesh->GetSkelInst(), capReg.boneIndex, transform);
 			defensiveDef.m_transform = transform;
 			offensiveDef.m_transform = transform;
@@ -292,14 +292,14 @@ void ICharacterCapsules::Tick(const TGTickParams& params) // FUNCTION: SHH 0x105
 
 
 
-void ICharacterCapsules::UpdateCapsules(const TGTickParams& params, bool bUpdateOffensive) // FUNCTION: SHH 0x10560190 // STUB: SHH360 0x82568138
+void ICharacterCapsules::UpdateCapsules(const TGTickParams& params, bool bUpdateOffensive) // FUNCTION: SHH 0x10560190 // FUNCTION: SHH360 0x82568138
 {
 	if (m_pOwner->Disabled())
 		return;
 
-	TMatrix4 world;
+	GCORE_UNINITIALIZED_MATRIX(world);
 	m_pOwner->Mtx_GetCapsuleMatrix(world);
-	TMatrix4 ownerInverse;
+	GCORE_UNINITIALIZED_MATRIX(ownerInverse);
 	Matrix4Inverse(&ownerInverse, &world);
 
 	float scale = m_pOwner->Render_GetScale();
@@ -316,7 +316,7 @@ void ICharacterCapsules::UpdateCapsules(const TGTickParams& params, bool bUpdate
 		physics::TRigidBody* body = m_defensiveCapsules.At(i);
 		if (body)
 		{
-			TMatrix4 transform;
+			GCORE_UNINITIALIZED_MATRIX(transform);
 			TAnimationAPI::Skel_GetBoneTransformInWorldSpace(m_pOwner->m_pMesh->GetSkelInst(), capsule.boneIndex, transform);
 			defensiveDef.m_transform = transform;
 			offensiveDef.m_transform = transform;
