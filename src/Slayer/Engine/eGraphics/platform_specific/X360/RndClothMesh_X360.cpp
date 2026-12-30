@@ -21,65 +21,45 @@ static __forceinline void VerletIntegratePrivate(__vector4& _vOldPos, const __ve
 	const __vector4& _vNormal, const __vector4& vDamping, const __vector4& vGravity, const __vector4& vWindDirection,
 	const __vector4& vWindFactor, const __vector4& vSignMask) // FUNCTION: SHH360 0x829866f0 static VerletIntegratePrivate
 {
-	__vector4 vWind = __vmulfp(vWindFactor, __vandc(__vmsum3fp(_vNormal, vWindDirection), vSignMask));
-	__vector4 vVelocity = __vmaddfp(__vsubfp(__vsubfp(_vNewPos, _vOldPos), vWind), vDamping, vWind);
-	_vOldPos = __vaddfp(__vmaddfp(vGravity, __vspltw(_vNewPos, 3), vVelocity), _vNewPos);
+	__vector4 vDot = __vandc(__vmsum3fp(_vNormal, vWindDirection), vSignMask);
+	__vector4 vWind = __vmulfp(vWindFactor, vDot);
+	_vOldPos = __vaddfp(__vaddfp(__vmaddfp(__vsubfp(__vsubfp(_vNewPos, _vOldPos), vWind), vDamping, vWind),
+		__vmulfp(vGravity, __vspltw(_vNewPos, 3))), _vNewPos);
 }
 
-
-void TRndClothMesh::Integrate() // STUB: SHH360 0x82986740 // The XDK spills one fewer vector in the 16-vertex loop.
+void TRndClothMesh::Integrate() // FUNCTION: SHH360 0x82986740
 {
 
-	TRndClothMeshVector* __restrict pOldPositions = m_pOldPositions;
-	TRndClothMeshVector* __restrict pNewPositions = m_pNewPositions;
+	TRndClothMeshVector* __restrict pOld = m_pOldPositions;
+	TRndClothMeshVector* __restrict pNew = m_pNewPositions;
 	TRndClothMeshVector* __restrict pNormals = m_pNormals;
 
 
-	__dcbt(0, pOldPositions);
-	__dcbt(0, pNewPositions);
+	__dcbt(0, pOld);
+	__dcbt(0, pNew);
 	__dcbt(0, pNormals);
-	__dcbt(128, pOldPositions);
-	__dcbt(128, pNewPositions);
+	__dcbt(128, pOld);
+	__dcbt(128, pNew);
 	__dcbt(128, pNormals);
 
 
+	const unsigned int sizeOfVector = sizeof(TRndClothMeshVector);
+	const unsigned int batchSize = 16;
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-	__vector4 vConstants = __lvx(&m_vConstants, 0);
-	__vector4 vWindDirection = __lvx(&m_vWindDirection, 0);
-	__vector4 vWindFactor = __lvx(&m_vWindFactor, 0);
-	__vector4 vDamping = __vspltw(vConstants, 1);
-	__vector4 vGravity = __vspltisw(0);
-	vGravity.y = vConstants.x;
 	__vector4 vSignMask = __vspltisw(-1);
 	vSignMask = __vslw(vSignMask, vSignMask);
 
 
+	__vector4 vConstants = __lvx(&m_vConstants, 0);
+	__vector4 vDamping = __vspltw(vConstants, 1);
+
+	__vector4 vWindDirection = __lvx(&m_vWindDirection, 0);
+	__vector4 vWindFactor = __lvx(&m_vWindFactor, 0);
+
+	__vector4 vGravity = __vspltisw(0);
+	vGravity.y = vConstants.x;
 
 
 
@@ -90,109 +70,59 @@ void TRndClothMesh::Integrate() // STUB: SHH360 0x82986740 // The XDK spills one
 
 
 
+	const unsigned int numOfVerticesToBatch = (m_numOfVertices / batchSize) * batchSize;
+
+
+	const unsigned int i00 = 0 * sizeOfVector;
+	const unsigned int i01 = 1 * sizeOfVector;
+	const unsigned int i02 = 2 * sizeOfVector;
+	const unsigned int i03 = 3 * sizeOfVector;
+	const unsigned int i04 = 4 * sizeOfVector;
+	const unsigned int i05 = 5 * sizeOfVector;
+	const unsigned int i06 = 6 * sizeOfVector;
+	const unsigned int i07 = 7 * sizeOfVector;
+	const unsigned int i08 = 8 * sizeOfVector;
+	const unsigned int i09 = 9 * sizeOfVector;
+	const unsigned int i10 = 10 * sizeOfVector;
+	const unsigned int i11 = 11 * sizeOfVector;
+	const unsigned int i12 = 12 * sizeOfVector;
+	const unsigned int i13 = 13 * sizeOfVector;
+	const unsigned int i14 = 14 * sizeOfVector;
+	const unsigned int i15 = 15 * sizeOfVector;
+
+
+	const unsigned int byteOffsetToNormal00 = i00;
+	const unsigned int byteOffsetToNormal01 = i01;
+	const unsigned int byteOffsetToNormal02 = i02;
+	const unsigned int byteOffsetToNormal03 = i03;
+	const unsigned int byteOffsetToNormal04 = i04;
+	const unsigned int byteOffsetToNormal05 = i05;
+	const unsigned int byteOffsetToNormal06 = i06;
+	const unsigned int byteOffsetToNormal07 = i07;
+	const unsigned int byteOffsetToNormal08 = i08;
+	const unsigned int byteOffsetToNormal09 = i09;
+	const unsigned int byteOffsetToNormal10 = i10;
+	const unsigned int byteOffsetToNormal11 = i11;
+	const unsigned int byteOffsetToNormal12 = i12;
+	const unsigned int byteOffsetToNormal13 = i13;
+	const unsigned int byteOffsetToNormal14 = i14;
+	const unsigned int byteOffsetToNormal15 = i15;
 
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-	const unsigned int batchSize = 16;
-	const unsigned int numOfVerticesToBatch = m_numOfVertices & ~(batchSize - 1);
-	unsigned int vertIndex;
-
-	for (vertIndex = 0; vertIndex < numOfVerticesToBatch; vertIndex += batchSize)
+	for (unsigned int i = 0; i < numOfVerticesToBatch; i += batchSize)
 	{
 
-		__dcbt(128, pOldPositions);
-		__dcbt(128, pNewPositions);
+		__dcbt(128, pOld);
+		__dcbt(128, pNew);
 		__dcbt(128, pNormals);
-		__dcbt(256, pOldPositions);
-		__dcbt(256, pNewPositions);
+		__dcbt(256, pOld);
+		__dcbt(256, pNew);
 		__dcbt(256, pNormals);
 
 
 
-		__vector4 vOldPos00 = __lvx(pOldPositions, 0);
-		__vector4 vOldPos01 = __lvx(pOldPositions, 16);
-		__vector4 vOldPos02 = __lvx(pOldPositions, 32);
-		__vector4 vOldPos03 = __lvx(pOldPositions, 48);
-		__vector4 vOldPos04 = __lvx(pOldPositions, 64);
-		__vector4 vOldPos05 = __lvx(pOldPositions, 80);
-		__vector4 vOldPos06 = __lvx(pOldPositions, 96);
-		__vector4 vOldPos07 = __lvx(pOldPositions, 112);
-		__vector4 vOldPos08 = __lvx(pOldPositions, 128);
-		__vector4 vOldPos09 = __lvx(pOldPositions, 144);
-		__vector4 vOldPos10 = __lvx(pOldPositions, 160);
-		__vector4 vOldPos11 = __lvx(pOldPositions, 176);
-		__vector4 vOldPos12 = __lvx(pOldPositions, 192);
-		__vector4 vOldPos13 = __lvx(pOldPositions, 208);
-		__vector4 vOldPos14 = __lvx(pOldPositions, 224);
-		__vector4 vOldPos15 = __lvx(pOldPositions, 240);
-
-
-		__vector4 vNormal00 = __lvx(pNormals, 0);
-		__vector4 vNormal01 = __lvx(pNormals, 16);
-		__vector4 vNormal02 = __lvx(pNormals, 32);
-		__vector4 vNormal03 = __lvx(pNormals, 48);
-		__vector4 vNormal04 = __lvx(pNormals, 64);
-		__vector4 vNormal05 = __lvx(pNormals, 80);
-		__vector4 vNormal06 = __lvx(pNormals, 96);
-		__vector4 vNormal07 = __lvx(pNormals, 112);
-		__vector4 vNormal08 = __lvx(pNormals, 128);
-		__vector4 vNormal09 = __lvx(pNormals, 144);
-		__vector4 vNormal10 = __lvx(pNormals, 160);
-		__vector4 vNormal11 = __lvx(pNormals, 176);
-		__vector4 vNormal12 = __lvx(pNormals, 192);
-		__vector4 vNormal13 = __lvx(pNormals, 208);
-		__vector4 vNormal14 = __lvx(pNormals, 224);
-		__vector4 vNormal15 = __lvx(pNormals, 240);
-
-
-		__vector4 vNewPos00 = __lvx(pNewPositions, 0);
-		__vector4 vNewPos01 = __lvx(pNewPositions, 16);
-		__vector4 vNewPos02 = __lvx(pNewPositions, 32);
-		__vector4 vNewPos03 = __lvx(pNewPositions, 48);
-		__vector4 vNewPos04 = __lvx(pNewPositions, 64);
-		__vector4 vNewPos05 = __lvx(pNewPositions, 80);
-		__vector4 vNewPos06 = __lvx(pNewPositions, 96);
-		__vector4 vNewPos07 = __lvx(pNewPositions, 112);
-		__vector4 vNewPos08 = __lvx(pNewPositions, 128);
-		__vector4 vNewPos09 = __lvx(pNewPositions, 144);
-		__vector4 vNewPos10 = __lvx(pNewPositions, 160);
-		__vector4 vNewPos11 = __lvx(pNewPositions, 176);
-		__vector4 vNewPos12 = __lvx(pNewPositions, 192);
-		__vector4 vNewPos13 = __lvx(pNewPositions, 208);
-		__vector4 vNewPos14 = __lvx(pNewPositions, 224);
-		__vector4 vNewPos15 = __lvx(pNewPositions, 240);
-
-
-		VerletIntegratePrivate(vOldPos00, vNewPos00, vNormal00, vDamping, vGravity, vWindDirection, vWindFactor, vSignMask);
-		VerletIntegratePrivate(vOldPos01, vNewPos01, vNormal01, vDamping, vGravity, vWindDirection, vWindFactor, vSignMask);
-		VerletIntegratePrivate(vOldPos02, vNewPos02, vNormal02, vDamping, vGravity, vWindDirection, vWindFactor, vSignMask);
-		VerletIntegratePrivate(vOldPos03, vNewPos03, vNormal03, vDamping, vGravity, vWindDirection, vWindFactor, vSignMask);
-		VerletIntegratePrivate(vOldPos04, vNewPos04, vNormal04, vDamping, vGravity, vWindDirection, vWindFactor, vSignMask);
-		VerletIntegratePrivate(vOldPos05, vNewPos05, vNormal05, vDamping, vGravity, vWindDirection, vWindFactor, vSignMask);
-		VerletIntegratePrivate(vOldPos06, vNewPos06, vNormal06, vDamping, vGravity, vWindDirection, vWindFactor, vSignMask);
-		VerletIntegratePrivate(vOldPos07, vNewPos07, vNormal07, vDamping, vGravity, vWindDirection, vWindFactor, vSignMask);
-		VerletIntegratePrivate(vOldPos08, vNewPos08, vNormal08, vDamping, vGravity, vWindDirection, vWindFactor, vSignMask);
-		VerletIntegratePrivate(vOldPos09, vNewPos09, vNormal09, vDamping, vGravity, vWindDirection, vWindFactor, vSignMask);
-		VerletIntegratePrivate(vOldPos10, vNewPos10, vNormal10, vDamping, vGravity, vWindDirection, vWindFactor, vSignMask);
-		VerletIntegratePrivate(vOldPos11, vNewPos11, vNormal11, vDamping, vGravity, vWindDirection, vWindFactor, vSignMask);
-		VerletIntegratePrivate(vOldPos12, vNewPos12, vNormal12, vDamping, vGravity, vWindDirection, vWindFactor, vSignMask);
-		VerletIntegratePrivate(vOldPos13, vNewPos13, vNormal13, vDamping, vGravity, vWindDirection, vWindFactor, vSignMask);
-		VerletIntegratePrivate(vOldPos14, vNewPos14, vNormal14, vDamping, vGravity, vWindDirection, vWindFactor, vSignMask);
-		VerletIntegratePrivate(vOldPos15, vNewPos15, vNormal15, vDamping, vGravity, vWindDirection, vWindFactor, vSignMask);
 
 
 
@@ -202,66 +132,136 @@ void TRndClothMesh::Integrate() // STUB: SHH360 0x82986740 // The XDK spills one
 
 
 
-		__stvx(vOldPos00, pOldPositions + 0, 0);
-		__stvx(vOldPos01, pOldPositions + 1, 0);
-		__stvx(vOldPos02, pOldPositions + 2, 0);
-		__stvx(vOldPos03, pOldPositions + 3, 0);
-		__stvx(vOldPos04, pOldPositions + 4, 0);
-		__stvx(vOldPos05, pOldPositions + 5, 0);
-		__stvx(vOldPos06, pOldPositions + 6, 0);
-		__stvx(vOldPos07, pOldPositions + 7, 0);
-		__stvx(vOldPos08, pOldPositions + 8, 0);
-		__stvx(vOldPos09, pOldPositions + 9, 0);
-		__stvx(vOldPos10, pOldPositions + 10, 0);
-		__stvx(vOldPos11, pOldPositions + 11, 0);
-		__stvx(vOldPos12, pOldPositions + 12, 0);
-		__stvx(vOldPos13, pOldPositions + 13, 0);
-		__stvx(vOldPos14, pOldPositions + 14, 0);
-		__stvx(vOldPos15, pOldPositions + 15, 0);
 
 
-		pOldPositions += batchSize;
-		pNewPositions += batchSize;
+
+
+
+
+		__vector4 vOldPos00 = __lvx(pOld, i00);
+		__vector4 vOldPos01 = __lvx(pOld, i01);
+		__vector4 vOldPos02 = __lvx(pOld, i02);
+		__vector4 vOldPos03 = __lvx(pOld, i03);
+		__vector4 vOldPos04 = __lvx(pOld, i04);
+		__vector4 vOldPos05 = __lvx(pOld, i05);
+		__vector4 vOldPos06 = __lvx(pOld, i06);
+		__vector4 vOldPos07 = __lvx(pOld, i07);
+		__vector4 vOldPos08 = __lvx(pOld, i08);
+		__vector4 vOldPos09 = __lvx(pOld, i09);
+		__vector4 vOldPos10 = __lvx(pOld, i10);
+		__vector4 vOldPos11 = __lvx(pOld, i11);
+		__vector4 vOldPos12 = __lvx(pOld, i12);
+		__vector4 vOldPos13 = __lvx(pOld, i13);
+		__vector4 vOldPos14 = __lvx(pOld, i14);
+		__vector4 vOldPos15 = __lvx(pOld, i15);
+
+		__vector4 vNewPos00 = __lvx(pNew, i00);
+		__vector4 vNewPos01 = __lvx(pNew, i01);
+		__vector4 vNewPos02 = __lvx(pNew, i02);
+		__vector4 vNewPos03 = __lvx(pNew, i03);
+		__vector4 vNewPos04 = __lvx(pNew, i04);
+		__vector4 vNewPos05 = __lvx(pNew, i05);
+		__vector4 vNewPos06 = __lvx(pNew, i06);
+		__vector4 vNewPos07 = __lvx(pNew, i07);
+		__vector4 vNewPos08 = __lvx(pNew, i08);
+		__vector4 vNewPos09 = __lvx(pNew, i09);
+		__vector4 vNewPos10 = __lvx(pNew, i10);
+		__vector4 vNewPos11 = __lvx(pNew, i11);
+		__vector4 vNewPos12 = __lvx(pNew, i12);
+		__vector4 vNewPos13 = __lvx(pNew, i13);
+		__vector4 vNewPos14 = __lvx(pNew, i14);
+		__vector4 vNewPos15 = __lvx(pNew, i15);
+
+
+		__vector4 normal00 = __lvx(pNormals, byteOffsetToNormal00);
+		__vector4 normal01 = __lvx(pNormals, byteOffsetToNormal01);
+		__vector4 normal02 = __lvx(pNormals, byteOffsetToNormal02);
+		__vector4 normal03 = __lvx(pNormals, byteOffsetToNormal03);
+		__vector4 normal04 = __lvx(pNormals, byteOffsetToNormal04);
+		__vector4 normal05 = __lvx(pNormals, byteOffsetToNormal05);
+		__vector4 normal06 = __lvx(pNormals, byteOffsetToNormal06);
+		__vector4 normal07 = __lvx(pNormals, byteOffsetToNormal07);
+		__vector4 normal08 = __lvx(pNormals, byteOffsetToNormal08);
+		__vector4 normal09 = __lvx(pNormals, byteOffsetToNormal09);
+		__vector4 normal10 = __lvx(pNormals, byteOffsetToNormal10);
+		__vector4 normal11 = __lvx(pNormals, byteOffsetToNormal11);
+		__vector4 normal12 = __lvx(pNormals, byteOffsetToNormal12);
+		__vector4 normal13 = __lvx(pNormals, byteOffsetToNormal13);
+		__vector4 normal14 = __lvx(pNormals, byteOffsetToNormal14);
+		__vector4 normal15 = __lvx(pNormals, byteOffsetToNormal15);
+
+
+
+		VerletIntegratePrivate(vOldPos00, vNewPos00, normal00, vDamping, vGravity, vWindDirection, vWindFactor, vSignMask);
+		VerletIntegratePrivate(vOldPos01, vNewPos01, normal01, vDamping, vGravity, vWindDirection, vWindFactor, vSignMask);
+		VerletIntegratePrivate(vOldPos02, vNewPos02, normal02, vDamping, vGravity, vWindDirection, vWindFactor, vSignMask);
+		VerletIntegratePrivate(vOldPos03, vNewPos03, normal03, vDamping, vGravity, vWindDirection, vWindFactor, vSignMask);
+		VerletIntegratePrivate(vOldPos04, vNewPos04, normal04, vDamping, vGravity, vWindDirection, vWindFactor, vSignMask);
+		VerletIntegratePrivate(vOldPos05, vNewPos05, normal05, vDamping, vGravity, vWindDirection, vWindFactor, vSignMask);
+		VerletIntegratePrivate(vOldPos06, vNewPos06, normal06, vDamping, vGravity, vWindDirection, vWindFactor, vSignMask);
+		VerletIntegratePrivate(vOldPos07, vNewPos07, normal07, vDamping, vGravity, vWindDirection, vWindFactor, vSignMask);
+		VerletIntegratePrivate(vOldPos08, vNewPos08, normal08, vDamping, vGravity, vWindDirection, vWindFactor, vSignMask);
+		VerletIntegratePrivate(vOldPos09, vNewPos09, normal09, vDamping, vGravity, vWindDirection, vWindFactor, vSignMask);
+		VerletIntegratePrivate(vOldPos10, vNewPos10, normal10, vDamping, vGravity, vWindDirection, vWindFactor, vSignMask);
+		VerletIntegratePrivate(vOldPos11, vNewPos11, normal11, vDamping, vGravity, vWindDirection, vWindFactor, vSignMask);
+		VerletIntegratePrivate(vOldPos12, vNewPos12, normal12, vDamping, vGravity, vWindDirection, vWindFactor, vSignMask);
+		VerletIntegratePrivate(vOldPos13, vNewPos13, normal13, vDamping, vGravity, vWindDirection, vWindFactor, vSignMask);
+		VerletIntegratePrivate(vOldPos14, vNewPos14, normal14, vDamping, vGravity, vWindDirection, vWindFactor, vSignMask);
+		VerletIntegratePrivate(vOldPos15, vNewPos15, normal15, vDamping, vGravity, vWindDirection, vWindFactor, vSignMask);
+
+
+
+		__stvx(vOldPos00, pOld, i00);
+		__stvx(vOldPos01, pOld, i01);
+		__stvx(vOldPos02, pOld, i02);
+		__stvx(vOldPos03, pOld, i03);
+		__stvx(vOldPos04, pOld, i04);
+		__stvx(vOldPos05, pOld, i05);
+		__stvx(vOldPos06, pOld, i06);
+		__stvx(vOldPos07, pOld, i07);
+		__stvx(vOldPos08, pOld, i08);
+		__stvx(vOldPos09, pOld, i09);
+		__stvx(vOldPos10, pOld, i10);
+		__stvx(vOldPos11, pOld, i11);
+		__stvx(vOldPos12, pOld, i12);
+		__stvx(vOldPos13, pOld, i13);
+		__stvx(vOldPos14, pOld, i14);
+		__stvx(vOldPos15, pOld, i15);
+
+
+		pOld += batchSize;
+		pNew += batchSize;
 		pNormals += batchSize;
 	}
 
 
-
-
-
-
-
-
-
-
-
-	for (vertIndex = numOfVerticesToBatch; vertIndex < m_numOfVertices; ++vertIndex)
+	for (unsigned int i = numOfVerticesToBatch; i < m_numOfVertices; ++i)
 	{
-		__vector4 vOldPos = __lvx(pOldPositions, 0);
-		__vector4 vNewPos = __lvx(pNewPositions, 0);
-		__vector4 vNormal = __lvx(pNormals, 0);
 
-		VerletIntegratePrivate(vOldPos, vNewPos, vNormal, vDamping, vGravity, vWindDirection, vWindFactor, vSignMask);
 
-		__stvx(vOldPos, pOldPositions, 0);
+		__vector4 vOldPos0 = __lvx(pOld, 0);
+		__vector4 vNewPos0 = __lvx(pNew, 0);
 
-		++pOldPositions;
-		++pNewPositions;
+
+		__vector4 normal0 = __lvx(pNormals, 0);
+
+
+		VerletIntegratePrivate(vOldPos0, vNewPos0, normal0, vDamping, vGravity, vWindDirection, vWindFactor, vSignMask);
+
+
+		__stvx(vOldPos0, pOld, 0);
+
+
+		++pOld;
+		++pNew;
 		++pNormals;
 	}
-
-
-
-
-
-
 
 
 	TRndClothMeshVector* pTemp = m_pOldPositions;
 	m_pOldPositions = m_pNewPositions;
 	m_pNewPositions = pTemp;
 }
-
 
 
 
@@ -307,30 +307,30 @@ static __forceinline void SphereConstraintVectorizedInlined(const __vector4& vNe
 	VMXVector4LengthEstimateInlined(vZero_, vDelta, vLength, vInverseLength);
 
 	// On the back side of the sphere, push along the cloth normal.
-	__vector4 vBack = __vcmpgtfp(vZero_, __vmsum3fp(vDelta, vNormal_));
-	__vector4 vDirection = __vsel(vDelta, vNormal_, vBack);
-	__vector4 vScale = __vsel(__vmulfp(vRadius_, vInverseLength), vRadius_, vBack);
-	__vector4 vPosition = __vmaddfp(vScale, vDirection, vCenter_);
-
-
-
-
-
-
-
+	__vector4 vDot = __vmsum3fp(vDelta, vNormal_);
+	__vector4 vScale = vRadius_;
+	vScale = __vsel(__vmulfp(vRadius_, vInverseLength), vScale, __vcmpgtfp(vZero_, vDot));
+	vDelta = __vsel(vDelta, vNormal_, __vcmpgtfp(vZero_, vDot));
+	__vector4 vPosition = __vmaddfp(vScale, vDelta, vCenter_);
 
 	vNewVertOut_ = __vsel(vNewVert_, vPosition, __vcmpgtfp(vLength, vZero_));
 	vNewVertOut_ = __vsel(vNewVert_, vNewVertOut_, __vcmpgtfp(vRadius_, vLength));
 	vNewVertOut_ = __vrlimi(vNewVertOut_, vNewVert_, 1, 0);
 
 	// Suppress gravity if the next step would penetrate the sphere.
-	__vector4 vNext = __vaddfp(vNewVertOut_, vGravity_);
-	vDelta = __vsubfp(vNext, vCenter_);
-	VMXVector4LengthEstimateInlined(vZero_, vDelta, vLength, vInverseLength);
 	__vector4 vNoGravity = __vrlimi(vNewVertOut_, __vspltisb(0), 1, 0);
-
+	__vector4 vNextDelta = __vsubfp(__vaddfp(vNewVertOut_, vGravity_), vCenter_);
+	VMXVector4LengthEstimateInlined(vZero_, vNextDelta, vLength, vInverseLength);
 	vNewVertOut_ = __vsel(vNewVertOut_, vNoGravity, __vcmpgtfp(vRadius_, vLength));
 }
+
+
+
+
+
+
+
+
 
 
 
@@ -945,15 +945,15 @@ void TRndClothMesh::ApplyCapsuleConstraints() // FUNCTION: SHH360 0x82986dd8
 static __forceinline void ApplyTaperedCapsuleConstraintPrivateInlined(const __vector4& vZero,
 	const __vector4& vRadius0, const __vector4& vRadius1, const __vector4& vEndPoint, const __vector4& vAxisNormalized,
 	const __vector4& vInverseLength, const __vector4& vCapLength, const __vector4& vNewVert, __vector4& vNewVertOut,
-	const __vector4& vNormal, const __vector4& vGravity) // STUB: SHH360 0x82986de0 static ApplyTaperedCapsuleConstraintPrivateInlined // The inlined sphere test retains an extra copy of the input position.
+	const __vector4& vNormal, const __vector4& vGravity) // FUNCTION: SHH360 0x82986de0 static ApplyTaperedCapsuleConstraintPrivateInlined
 {
 
-	__vector4 vOffset = __vsubfp(vNewVert, vEndPoint);
-	__vector4 vProjection = __vmsum3fp(vOffset, vAxisNormalized);
-	vProjection = __vmaxfp(vZero, __vminfp(vProjection, vCapLength));
+	__vector4 vDelta = __vsubfp(vNewVert, vEndPoint);
+	__vector4 vScale = __vmsum3fp(vDelta, vAxisNormalized);
+	vScale = __vmaxfp(vZero, __vminfp(vScale, vCapLength));
 
-	__vector4 vCenter = __vmaddfp(vAxisNormalized, vProjection, vEndPoint);
-	__vector4 vAmount = __vmulfp(vProjection, vInverseLength);
+	__vector4 vCenter = __vmaddfp(vAxisNormalized, vScale, vEndPoint);
+	__vector4 vAmount = __vmulfp(vScale, vInverseLength);
 	__vector4 vRadius = __vmaddfp(__vsubfp(vRadius1, vRadius0), vAmount, vRadius0);
 
 
@@ -965,16 +965,20 @@ static __forceinline void ApplyTaperedCapsuleConstraintPrivateInlined(const __ve
 
 
 void TRndClothMesh::ApplyTaperedCapsuleConstraintPrivate(const TRndClothMeshTaperedCapsule* pConstraint,
-	bool bCapsuleExitingCorrection) // STUB: SHH360 0x82986ee0 // Prefetch registers and vector spills differ in the batched projection.
+	bool bCapsuleExitingCorrection) // FUNCTION: SHH360 0x82986ee0
 {
 
 	TRndClothMeshVector* __restrict pNewPositions = m_pNewPositions;
 	TRndClothMeshVector* __restrict pNormals = m_pNormals;
 
-	__dcbt(0, pNewPositions);
-	__dcbt(0, pNormals);
-	__dcbt(128, pNewPositions);
-	__dcbt(128, pNormals);
+
+	__dcbt(0, m_pNewPositions);
+	__dcbt(0, m_pNormals);
+	__dcbt(128, m_pNewPositions);
+	__dcbt(128, m_pNormals);
+
+
+	__vector4 vZero = __vspltisw(0);
 
 
 
@@ -984,64 +988,60 @@ void TRndClothMesh::ApplyTaperedCapsuleConstraintPrivate(const TRndClothMeshTape
 
 
 
+
+	const unsigned int sizeOfVector = sizeof(TRndClothMeshVector);
+	const unsigned int batchSize = 16;
+
+
+	const unsigned int numOfVerticesToBatch = (m_numOfVertices / batchSize) * batchSize;
+
+
+	const unsigned int i00 = 0 * sizeOfVector;
+	const unsigned int i01 = 1 * sizeOfVector;
+	const unsigned int i02 = 2 * sizeOfVector;
+	const unsigned int i03 = 3 * sizeOfVector;
+	const unsigned int i04 = 4 * sizeOfVector;
+	const unsigned int i05 = 5 * sizeOfVector;
+	const unsigned int i06 = 6 * sizeOfVector;
+	const unsigned int i07 = 7 * sizeOfVector;
+	const unsigned int i08 = 8 * sizeOfVector;
+	const unsigned int i09 = 9 * sizeOfVector;
+	const unsigned int i10 = 10 * sizeOfVector;
+	const unsigned int i11 = 11 * sizeOfVector;
+	const unsigned int i12 = 12 * sizeOfVector;
+	const unsigned int i13 = 13 * sizeOfVector;
+	const unsigned int i14 = 14 * sizeOfVector;
+	const unsigned int i15 = 15 * sizeOfVector;
+
+
+	const unsigned int byteOffsetToNormal00 = i00;
+	const unsigned int byteOffsetToNormal01 = i01;
+	const unsigned int byteOffsetToNormal02 = i02;
+	const unsigned int byteOffsetToNormal03 = i03;
+	const unsigned int byteOffsetToNormal04 = i04;
+	const unsigned int byteOffsetToNormal05 = i05;
+	const unsigned int byteOffsetToNormal06 = i06;
+	const unsigned int byteOffsetToNormal07 = i07;
+	const unsigned int byteOffsetToNormal08 = i08;
+	const unsigned int byteOffsetToNormal09 = i09;
+	const unsigned int byteOffsetToNormal10 = i10;
+	const unsigned int byteOffsetToNormal11 = i11;
+	const unsigned int byteOffsetToNormal12 = i12;
+	const unsigned int byteOffsetToNormal13 = i13;
+	const unsigned int byteOffsetToNormal14 = i14;
+	const unsigned int byteOffsetToNormal15 = i15;
 
 
 	__vector4 vCenter0 = __lvx(pConstraint, 0);
-	__vector4 vCenter1 = __lvx(pConstraint, 16);
-	__vector4 vZero = __vspltisw(0);
 	__vector4 vRadius0 = __vspltw(vCenter0, 3);
+	__vector4 vCenter1 = __lvx(pConstraint, sizeOfVector);
 	__vector4 vRadius1 = __vspltw(vCenter1, 3);
 
+
+	__vector4 vEndPoint = vCenter0;
 	__vector4 vAxis = __vsubfp(vCenter1, vCenter0);
-	__vector4 vLengthSquared = __vmsum3fp(vAxis, vAxis);
-	__vector4 vInverseLength = __vrsqrtefp(vLengthSquared);
-	__vector4 vCapLength = __vmulfp(vLengthSquared, vInverseLength);
-	__vector4 vAxisNormalized = __vmulfp(vAxis, vInverseLength);
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+	__vector4 vCapLength = __vmsum3fp(vAxis, vAxis);
+	__vector4 vInverseLength = __vrsqrtefp(vCapLength);
 
 
 
@@ -1050,11 +1050,11 @@ void TRndClothMesh::ApplyTaperedCapsuleConstraintPrivate(const TRndClothMeshTape
 	vGravity.y = vConstants.x;
 
 
-	const unsigned int batchSize = 16;
-	const unsigned int numOfVerticesToBatch = m_numOfVertices & ~(batchSize - 1);
-	unsigned int vertIndex;
+	vCapLength = __vmulfp(vCapLength, vInverseLength);
+	vAxis = __vmulfp(vAxis, vInverseLength);
 
-	for (vertIndex = 0; vertIndex < numOfVerticesToBatch; vertIndex += batchSize)
+
+	for (unsigned int j = 0; j < numOfVerticesToBatch; j += batchSize)
 	{
 
 		__dcbt(128, m_pNewPositions);
@@ -1064,75 +1064,6 @@ void TRndClothMesh::ApplyTaperedCapsuleConstraintPrivate(const TRndClothMeshTape
 
 
 
-		__vector4 vNewPos00 = __lvx(pNewPositions, 0);
-		__vector4 vNewPos01 = __lvx(pNewPositions, 16);
-		__vector4 vNewPos02 = __lvx(pNewPositions, 32);
-		__vector4 vNewPos03 = __lvx(pNewPositions, 48);
-		__vector4 vNewPos04 = __lvx(pNewPositions, 64);
-		__vector4 vNewPos05 = __lvx(pNewPositions, 80);
-		__vector4 vNewPos06 = __lvx(pNewPositions, 96);
-		__vector4 vNewPos07 = __lvx(pNewPositions, 112);
-		__vector4 vNewPos08 = __lvx(pNewPositions, 128);
-		__vector4 vNewPos09 = __lvx(pNewPositions, 144);
-		__vector4 vNewPos10 = __lvx(pNewPositions, 160);
-		__vector4 vNewPos11 = __lvx(pNewPositions, 176);
-		__vector4 vNewPos12 = __lvx(pNewPositions, 192);
-		__vector4 vNewPos13 = __lvx(pNewPositions, 208);
-		__vector4 vNewPos14 = __lvx(pNewPositions, 224);
-		__vector4 vNewPos15 = __lvx(pNewPositions, 240);
-
-
-		__vector4 vNormal00 = __lvx(pNormals, 0);
-		__vector4 vNormal01 = __lvx(pNormals, 16);
-		__vector4 vNormal02 = __lvx(pNormals, 32);
-		__vector4 vNormal03 = __lvx(pNormals, 48);
-		__vector4 vNormal04 = __lvx(pNormals, 64);
-		__vector4 vNormal05 = __lvx(pNormals, 80);
-		__vector4 vNormal06 = __lvx(pNormals, 96);
-		__vector4 vNormal07 = __lvx(pNormals, 112);
-		__vector4 vNormal08 = __lvx(pNormals, 128);
-		__vector4 vNormal09 = __lvx(pNormals, 144);
-		__vector4 vNormal10 = __lvx(pNormals, 160);
-		__vector4 vNormal11 = __lvx(pNormals, 176);
-		__vector4 vNormal12 = __lvx(pNormals, 192);
-		__vector4 vNormal13 = __lvx(pNormals, 208);
-		__vector4 vNormal14 = __lvx(pNormals, 224);
-		__vector4 vNormal15 = __lvx(pNormals, 240);
-
-		__vector4 vOutPos00;
-		__vector4 vOutPos01;
-		__vector4 vOutPos02;
-		__vector4 vOutPos03;
-		__vector4 vOutPos04;
-		__vector4 vOutPos05;
-		__vector4 vOutPos06;
-		__vector4 vOutPos07;
-		__vector4 vOutPos08;
-		__vector4 vOutPos09;
-		__vector4 vOutPos10;
-		__vector4 vOutPos11;
-		__vector4 vOutPos12;
-		__vector4 vOutPos13;
-		__vector4 vOutPos14;
-		__vector4 vOutPos15;
-
-
-		ApplyTaperedCapsuleConstraintPrivateInlined(vZero, vRadius0, vRadius1, vCenter0, vAxisNormalized, vInverseLength, vCapLength, vNewPos00, vOutPos00, vNormal00, vGravity);
-		ApplyTaperedCapsuleConstraintPrivateInlined(vZero, vRadius0, vRadius1, vCenter0, vAxisNormalized, vInverseLength, vCapLength, vNewPos01, vOutPos01, vNormal01, vGravity);
-		ApplyTaperedCapsuleConstraintPrivateInlined(vZero, vRadius0, vRadius1, vCenter0, vAxisNormalized, vInverseLength, vCapLength, vNewPos02, vOutPos02, vNormal02, vGravity);
-		ApplyTaperedCapsuleConstraintPrivateInlined(vZero, vRadius0, vRadius1, vCenter0, vAxisNormalized, vInverseLength, vCapLength, vNewPos03, vOutPos03, vNormal03, vGravity);
-		ApplyTaperedCapsuleConstraintPrivateInlined(vZero, vRadius0, vRadius1, vCenter0, vAxisNormalized, vInverseLength, vCapLength, vNewPos04, vOutPos04, vNormal04, vGravity);
-		ApplyTaperedCapsuleConstraintPrivateInlined(vZero, vRadius0, vRadius1, vCenter0, vAxisNormalized, vInverseLength, vCapLength, vNewPos05, vOutPos05, vNormal05, vGravity);
-		ApplyTaperedCapsuleConstraintPrivateInlined(vZero, vRadius0, vRadius1, vCenter0, vAxisNormalized, vInverseLength, vCapLength, vNewPos06, vOutPos06, vNormal06, vGravity);
-		ApplyTaperedCapsuleConstraintPrivateInlined(vZero, vRadius0, vRadius1, vCenter0, vAxisNormalized, vInverseLength, vCapLength, vNewPos07, vOutPos07, vNormal07, vGravity);
-		ApplyTaperedCapsuleConstraintPrivateInlined(vZero, vRadius0, vRadius1, vCenter0, vAxisNormalized, vInverseLength, vCapLength, vNewPos08, vOutPos08, vNormal08, vGravity);
-		ApplyTaperedCapsuleConstraintPrivateInlined(vZero, vRadius0, vRadius1, vCenter0, vAxisNormalized, vInverseLength, vCapLength, vNewPos09, vOutPos09, vNormal09, vGravity);
-		ApplyTaperedCapsuleConstraintPrivateInlined(vZero, vRadius0, vRadius1, vCenter0, vAxisNormalized, vInverseLength, vCapLength, vNewPos10, vOutPos10, vNormal10, vGravity);
-		ApplyTaperedCapsuleConstraintPrivateInlined(vZero, vRadius0, vRadius1, vCenter0, vAxisNormalized, vInverseLength, vCapLength, vNewPos11, vOutPos11, vNormal11, vGravity);
-		ApplyTaperedCapsuleConstraintPrivateInlined(vZero, vRadius0, vRadius1, vCenter0, vAxisNormalized, vInverseLength, vCapLength, vNewPos12, vOutPos12, vNormal12, vGravity);
-		ApplyTaperedCapsuleConstraintPrivateInlined(vZero, vRadius0, vRadius1, vCenter0, vAxisNormalized, vInverseLength, vCapLength, vNewPos13, vOutPos13, vNormal13, vGravity);
-		ApplyTaperedCapsuleConstraintPrivateInlined(vZero, vRadius0, vRadius1, vCenter0, vAxisNormalized, vInverseLength, vCapLength, vNewPos14, vOutPos14, vNormal14, vGravity);
-		ApplyTaperedCapsuleConstraintPrivateInlined(vZero, vRadius0, vRadius1, vCenter0, vAxisNormalized, vInverseLength, vCapLength, vNewPos15, vOutPos15, vNormal15, vGravity);
 
 
 
@@ -1140,22 +1071,6 @@ void TRndClothMesh::ApplyTaperedCapsuleConstraintPrivate(const TRndClothMeshTape
 
 
 
-		__stvx(vOutPos00, pNewPositions + 0, 0);
-		__stvx(vOutPos01, pNewPositions + 1, 0);
-		__stvx(vOutPos02, pNewPositions + 2, 0);
-		__stvx(vOutPos03, pNewPositions + 3, 0);
-		__stvx(vOutPos04, pNewPositions + 4, 0);
-		__stvx(vOutPos05, pNewPositions + 5, 0);
-		__stvx(vOutPos06, pNewPositions + 6, 0);
-		__stvx(vOutPos07, pNewPositions + 7, 0);
-		__stvx(vOutPos08, pNewPositions + 8, 0);
-		__stvx(vOutPos09, pNewPositions + 9, 0);
-		__stvx(vOutPos10, pNewPositions + 10, 0);
-		__stvx(vOutPos11, pNewPositions + 11, 0);
-		__stvx(vOutPos12, pNewPositions + 12, 0);
-		__stvx(vOutPos13, pNewPositions + 13, 0);
-		__stvx(vOutPos14, pNewPositions + 14, 0);
-		__stvx(vOutPos15, pNewPositions + 15, 0);
 
 
 
@@ -1163,6 +1078,95 @@ void TRndClothMesh::ApplyTaperedCapsuleConstraintPrivate(const TRndClothMeshTape
 
 
 
+
+		__vector4 vNewPos00 = __lvx(pNewPositions, i00);
+		__vector4 vNewPos01 = __lvx(pNewPositions, i01);
+		__vector4 vNewPos02 = __lvx(pNewPositions, i02);
+		__vector4 vNewPos03 = __lvx(pNewPositions, i03);
+		__vector4 vNewPos04 = __lvx(pNewPositions, i04);
+		__vector4 vNewPos05 = __lvx(pNewPositions, i05);
+		__vector4 vNewPos06 = __lvx(pNewPositions, i06);
+		__vector4 vNewPos07 = __lvx(pNewPositions, i07);
+		__vector4 vNewPos08 = __lvx(pNewPositions, i08);
+		__vector4 vNewPos09 = __lvx(pNewPositions, i09);
+		__vector4 vNewPos10 = __lvx(pNewPositions, i10);
+		__vector4 vNewPos11 = __lvx(pNewPositions, i11);
+		__vector4 vNewPos12 = __lvx(pNewPositions, i12);
+		__vector4 vNewPos13 = __lvx(pNewPositions, i13);
+		__vector4 vNewPos14 = __lvx(pNewPositions, i14);
+		__vector4 vNewPos15 = __lvx(pNewPositions, i15);
+
+
+		__vector4 vNormal00 = __lvx(pNormals, byteOffsetToNormal00);
+		__vector4 vNormal01 = __lvx(pNormals, byteOffsetToNormal01);
+		__vector4 vNormal02 = __lvx(pNormals, byteOffsetToNormal02);
+		__vector4 vNormal03 = __lvx(pNormals, byteOffsetToNormal03);
+		__vector4 vNormal04 = __lvx(pNormals, byteOffsetToNormal04);
+		__vector4 vNormal05 = __lvx(pNormals, byteOffsetToNormal05);
+		__vector4 vNormal06 = __lvx(pNormals, byteOffsetToNormal06);
+		__vector4 vNormal07 = __lvx(pNormals, byteOffsetToNormal07);
+		__vector4 vNormal08 = __lvx(pNormals, byteOffsetToNormal08);
+		__vector4 vNormal09 = __lvx(pNormals, byteOffsetToNormal09);
+		__vector4 vNormal10 = __lvx(pNormals, byteOffsetToNormal10);
+		__vector4 vNormal11 = __lvx(pNormals, byteOffsetToNormal11);
+		__vector4 vNormal12 = __lvx(pNormals, byteOffsetToNormal12);
+		__vector4 vNormal13 = __lvx(pNormals, byteOffsetToNormal13);
+		__vector4 vNormal14 = __lvx(pNormals, byteOffsetToNormal14);
+		__vector4 vNormal15 = __lvx(pNormals, byteOffsetToNormal15);
+
+
+		__vector4 vNewVertOut00;
+		__vector4 vNewVertOut01;
+		__vector4 vNewVertOut02;
+		__vector4 vNewVertOut03;
+		__vector4 vNewVertOut04;
+		__vector4 vNewVertOut05;
+		__vector4 vNewVertOut06;
+		__vector4 vNewVertOut07;
+		__vector4 vNewVertOut08;
+		__vector4 vNewVertOut09;
+		__vector4 vNewVertOut10;
+		__vector4 vNewVertOut11;
+		__vector4 vNewVertOut12;
+		__vector4 vNewVertOut13;
+		__vector4 vNewVertOut14;
+		__vector4 vNewVertOut15;
+
+
+		ApplyTaperedCapsuleConstraintPrivateInlined(vZero, vRadius0, vRadius1, vEndPoint, vAxis, vInverseLength, vCapLength, vNewPos00, vNewVertOut00, vNormal00, vGravity);
+		ApplyTaperedCapsuleConstraintPrivateInlined(vZero, vRadius0, vRadius1, vEndPoint, vAxis, vInverseLength, vCapLength, vNewPos01, vNewVertOut01, vNormal01, vGravity);
+		ApplyTaperedCapsuleConstraintPrivateInlined(vZero, vRadius0, vRadius1, vEndPoint, vAxis, vInverseLength, vCapLength, vNewPos02, vNewVertOut02, vNormal02, vGravity);
+		ApplyTaperedCapsuleConstraintPrivateInlined(vZero, vRadius0, vRadius1, vEndPoint, vAxis, vInverseLength, vCapLength, vNewPos03, vNewVertOut03, vNormal03, vGravity);
+		ApplyTaperedCapsuleConstraintPrivateInlined(vZero, vRadius0, vRadius1, vEndPoint, vAxis, vInverseLength, vCapLength, vNewPos04, vNewVertOut04, vNormal04, vGravity);
+		ApplyTaperedCapsuleConstraintPrivateInlined(vZero, vRadius0, vRadius1, vEndPoint, vAxis, vInverseLength, vCapLength, vNewPos05, vNewVertOut05, vNormal05, vGravity);
+		ApplyTaperedCapsuleConstraintPrivateInlined(vZero, vRadius0, vRadius1, vEndPoint, vAxis, vInverseLength, vCapLength, vNewPos06, vNewVertOut06, vNormal06, vGravity);
+		ApplyTaperedCapsuleConstraintPrivateInlined(vZero, vRadius0, vRadius1, vEndPoint, vAxis, vInverseLength, vCapLength, vNewPos07, vNewVertOut07, vNormal07, vGravity);
+		ApplyTaperedCapsuleConstraintPrivateInlined(vZero, vRadius0, vRadius1, vEndPoint, vAxis, vInverseLength, vCapLength, vNewPos08, vNewVertOut08, vNormal08, vGravity);
+		ApplyTaperedCapsuleConstraintPrivateInlined(vZero, vRadius0, vRadius1, vEndPoint, vAxis, vInverseLength, vCapLength, vNewPos09, vNewVertOut09, vNormal09, vGravity);
+		ApplyTaperedCapsuleConstraintPrivateInlined(vZero, vRadius0, vRadius1, vEndPoint, vAxis, vInverseLength, vCapLength, vNewPos10, vNewVertOut10, vNormal10, vGravity);
+		ApplyTaperedCapsuleConstraintPrivateInlined(vZero, vRadius0, vRadius1, vEndPoint, vAxis, vInverseLength, vCapLength, vNewPos11, vNewVertOut11, vNormal11, vGravity);
+		ApplyTaperedCapsuleConstraintPrivateInlined(vZero, vRadius0, vRadius1, vEndPoint, vAxis, vInverseLength, vCapLength, vNewPos12, vNewVertOut12, vNormal12, vGravity);
+		ApplyTaperedCapsuleConstraintPrivateInlined(vZero, vRadius0, vRadius1, vEndPoint, vAxis, vInverseLength, vCapLength, vNewPos13, vNewVertOut13, vNormal13, vGravity);
+		ApplyTaperedCapsuleConstraintPrivateInlined(vZero, vRadius0, vRadius1, vEndPoint, vAxis, vInverseLength, vCapLength, vNewPos14, vNewVertOut14, vNormal14, vGravity);
+		ApplyTaperedCapsuleConstraintPrivateInlined(vZero, vRadius0, vRadius1, vEndPoint, vAxis, vInverseLength, vCapLength, vNewPos15, vNewVertOut15, vNormal15, vGravity);
+
+
+		__stvx(vNewVertOut00, pNewPositions, i00);
+		__stvx(vNewVertOut01, pNewPositions, i01);
+		__stvx(vNewVertOut02, pNewPositions, i02);
+		__stvx(vNewVertOut03, pNewPositions, i03);
+		__stvx(vNewVertOut04, pNewPositions, i04);
+		__stvx(vNewVertOut05, pNewPositions, i05);
+		__stvx(vNewVertOut06, pNewPositions, i06);
+		__stvx(vNewVertOut07, pNewPositions, i07);
+		__stvx(vNewVertOut08, pNewPositions, i08);
+		__stvx(vNewVertOut09, pNewPositions, i09);
+		__stvx(vNewVertOut10, pNewPositions, i10);
+		__stvx(vNewVertOut11, pNewPositions, i11);
+		__stvx(vNewVertOut12, pNewPositions, i12);
+		__stvx(vNewVertOut13, pNewPositions, i13);
+		__stvx(vNewVertOut14, pNewPositions, i14);
+		__stvx(vNewVertOut15, pNewPositions, i15);
 
 
 		pNewPositions += batchSize;
@@ -1170,31 +1174,27 @@ void TRndClothMesh::ApplyTaperedCapsuleConstraintPrivate(const TRndClothMeshTape
 	}
 
 
-
-
-
-
-	for (vertIndex = numOfVerticesToBatch; vertIndex < m_numOfVertices; ++vertIndex)
+	for (unsigned int j = numOfVerticesToBatch; j < m_numOfVertices; ++j)
 	{
-		__vector4 vNewPos = __lvx(pNewPositions, 0);
-		__vector4 vOutPos;
-		__vector4 vNormal = __lvx(pNormals, 0);
-
-		ApplyTaperedCapsuleConstraintPrivateInlined(vZero, vRadius0, vRadius1, vCenter0, vAxisNormalized, vInverseLength, vCapLength, vNewPos, vOutPos, vNormal, vGravity);
-
-		__stvx(vOutPos, pNewPositions, 0);
 
 
+		__vector4 vNewVert0 = __lvx(pNewPositions, 0);
 
+
+		__vector4 vNormal0 = __lvx(pNormals, 0);
+		__vector4 vNewVertOut0;
+
+
+		ApplyTaperedCapsuleConstraintPrivateInlined(vZero, vRadius0, vRadius1, vEndPoint, vAxis, vInverseLength, vCapLength, vNewVert0, vNewVertOut0, vNormal0, vGravity);
+
+
+		__stvx(vNewVertOut0, pNewPositions, 0);
 
 
 		++pNewPositions;
 		++pNormals;
 	}
 }
-
-
-
 
 
 
@@ -1393,81 +1393,111 @@ void TRndClothMesh::ApplyTriangleTaperedCapsuleConstraints() // FUNCTION: SHH360
 
 
 
-static inline void ApplyExternalTaperedCapsuleConstraintPrivateInlined(
-	const __vector4& vZero, const __vector4& vRadius0, const __vector4& vRadius1, const __vector4& vEndPoint,
-	const __vector4& vAxisNormalized, const __vector4& vInverseLength, const __vector4& vCapLength,
-	const __vector4& vNewVert, __vector4& vNewVertOut, __vector4& vAmount)
+// Macro name inferred. Project onto the capsule axis before interpolating the radius.
+// All sixteen vertices share the same projection and sphere temporaries.
+#define APPLY_EXTERNAL_CAPSULE(vert, outVert) \
+	vDelta = __vsubfp(vert, vEndPoint); \
+	vScale = __vmulfp(__vmsum3fp(vDelta, vAxis), __vrefp(__vmsum3fp(vAxis, vAxis))); \
+	vScale = __vmaxfp(vZero, __vminfp(vScale, vCapLength)); \
+	vCenter = __vmaddfp(vAxis, vScale, vEndPoint); \
+	vAmount = __vmulfp(vScale, vInverseLength); \
+	vRadius = XMVectorLerp(vRadius0, vRadius1, vAmount.x); \
+	vSphereDelta_ = __vsubfp(vert, vCenter); \
+	VMXVector4LengthEstimate(vSphereDelta_, vSphereLength_, vSphereRecpLength_); \
+	vSphereVertNew_ = __vmaddfp(__vmulfp(vRadius, vSphereRecpLength_), vSphereDelta_, vCenter); \
+	outVert = __vsel(vert, vSphereVertNew_, __vcmpgtfp(vSphereLength_, vZero)); \
+	outVert = __vsel(vert, outVert, __vcmpgtfp(vRadius, vSphereLength_))
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+void TRndClothMesh::ApplyExternalTaperedCapsuleConstraintPrivate(const TRndClothMeshTaperedCapsule* pConstraint) // FUNCTION: SHH360 0x829880b0
 {
-	__vector4 vOffset = __vsubfp(vNewVert, vEndPoint);
-	__vector4 vProjection = __vmulfp(__vmsum3fp(vOffset, vAxisNormalized), __vrefp(__vmsum3fp(vAxisNormalized, vAxisNormalized)));
-	vProjection = __vmaxfp(vZero, __vminfp(vProjection, vCapLength));
 
-	__vector4 vCenter = __vmaddfp(vAxisNormalized, vProjection, vEndPoint);
-	vAmount = __vmulfp(vProjection, vInverseLength);
-	__vector4 vRadius = XMVectorLerp(vRadius0, vRadius1, vAmount.x);
-
-	__vector4 vDelta = __vsubfp(vNewVert, vCenter);
-	__vector4 vLength, vReciprocal;
-	VMXVector4LengthEstimate(vDelta, vLength, vReciprocal);
-	__vector4 vPosition = __vmaddfp(__vmulfp(vRadius, vReciprocal), vDelta, vCenter);
-	vPosition = __vsel(vNewVert, vPosition, __vcmpgtfp(vLength, vZero));
-	vNewVertOut = __vsel(vNewVert, vPosition, __vcmpgtfp(vRadius, vLength));
-}
+	TRndClothMeshVector* __restrict pVertices = m_pNewPositions;
 
 
+	__dcbt(0, pVertices);
+	__dcbt(128, pVertices);
+
+
+	__vector4 vZero = __vspltisw(0);
+	__vector4 vDelta, vScale;
+	__vector4 vCenter, vAmount, vRadius;
+
+	__vector4 vSphereDelta_;
+	__vector4 vSphereLength_, vSphereRecpLength_;
+	__vector4 vSphereVertNew_;
 
 
 
 
+	const unsigned int sizeOfSimVert = sizeof(TRndClothMeshVector);
+	const unsigned int batchSize = 16;
 
 
+	const unsigned int numOfVerticesToBatch = (m_numOfVertices / batchSize) * batchSize;
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-void TRndClothMesh::ApplyExternalTaperedCapsuleConstraintPrivate(const TRndClothMeshTaperedCapsule* pConstraint) // STUB: SHH360 0x829880b0 // The interpolated radii spill into a larger VMX save frame.
-{
-
-	TRndClothMeshVector* __restrict pNewPositions = m_pNewPositions;
-
-
-	__dcbt(0, pNewPositions);
-	__dcbt(128, pNewPositions);
-
-
-
-
-
-
-
-
-
-
-
+	const unsigned int i00 = 0 * sizeOfSimVert;
+	const unsigned int i01 = 1 * sizeOfSimVert;
+	const unsigned int i02 = 2 * sizeOfSimVert;
+	const unsigned int i03 = 3 * sizeOfSimVert;
+	const unsigned int i04 = 4 * sizeOfSimVert;
+	const unsigned int i05 = 5 * sizeOfSimVert;
+	const unsigned int i06 = 6 * sizeOfSimVert;
+	const unsigned int i07 = 7 * sizeOfSimVert;
+	const unsigned int i08 = 8 * sizeOfSimVert;
+	const unsigned int i09 = 9 * sizeOfSimVert;
+	const unsigned int i10 = 10 * sizeOfSimVert;
+	const unsigned int i11 = 11 * sizeOfSimVert;
+	const unsigned int i12 = 12 * sizeOfSimVert;
+	const unsigned int i13 = 13 * sizeOfSimVert;
+	const unsigned int i14 = 14 * sizeOfSimVert;
+	const unsigned int i15 = 15 * sizeOfSimVert;
 
 
 	__vector4 vCenter0 = __lvx(pConstraint, 0);
-	__vector4 vCenter1 = __lvx(pConstraint, 16);
-	__vector4 vZero = __vspltisw(0);
 	__vector4 vRadius0 = __vspltw(vCenter0, 3);
+	__vector4 vCenter1 = __lvx(pConstraint, sizeOfSimVert);
 	__vector4 vRadius1 = __vspltw(vCenter1, 3);
 
+
+	__vector4 vEndPoint = vCenter0;
 	__vector4 vAxis = __vsubfp(vCenter1, vCenter0);
-	__vector4 vLengthSquared = __vmsum3fp(vAxis, vAxis);
-	__vector4 vInverseLength = __vrsqrtefp(vLengthSquared);
-	__vector4 vCapLength = __vmulfp(vLengthSquared, vInverseLength);
-	__vector4 vAxisNormalized = __vmulfp(vAxis, vInverseLength);
+	__vector4 vCapLength = __vmsum3fp(vAxis, vAxis);
+	__vector4 vInverseLength = __vrsqrtefp(vCapLength);
+
+
+
+	vCapLength = __vmulfp(vCapLength, vInverseLength);
+	vAxis = __vmulfp(vAxis, vInverseLength);
+
 
 	vInverseLength = __vrefp(vCapLength);
 
@@ -1475,116 +1505,11 @@ void TRndClothMesh::ApplyExternalTaperedCapsuleConstraintPrivate(const TRndCloth
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-	__vector4 vAmount;
-
-	const unsigned int batchSize = 16;
-	const unsigned int numOfVerticesToBatch = m_numOfVertices & ~(batchSize - 1);
-	unsigned int vertIndex;
-
-	for (vertIndex = 0; vertIndex < numOfVerticesToBatch; vertIndex += batchSize)
+	for (unsigned int j = 0; j < numOfVerticesToBatch; j += batchSize)
 	{
 
-		__dcbt(128, pNewPositions);
-		__dcbt(256, pNewPositions);
-
-
-
-
-
-		__vector4 vNewPos00 = __lvx(pNewPositions, 0);
-		__vector4 vNewPos01 = __lvx(pNewPositions + 1, 0);
-		__vector4 vNewPos02 = __lvx(pNewPositions + 2, 0);
-		__vector4 vNewPos03 = __lvx(pNewPositions + 3, 0);
-		__vector4 vNewPos04 = __lvx(pNewPositions + 4, 0);
-		__vector4 vNewPos05 = __lvx(pNewPositions + 5, 0);
-		__vector4 vNewPos06 = __lvx(pNewPositions + 6, 0);
-		__vector4 vNewPos07 = __lvx(pNewPositions + 7, 0);
-		__vector4 vNewPos08 = __lvx(pNewPositions + 8, 0);
-		__vector4 vNewPos09 = __lvx(pNewPositions + 9, 0);
-		__vector4 vNewPos10 = __lvx(pNewPositions + 10, 0);
-		__vector4 vNewPos11 = __lvx(pNewPositions + 11, 0);
-		__vector4 vNewPos12 = __lvx(pNewPositions + 12, 0);
-		__vector4 vNewPos13 = __lvx(pNewPositions + 13, 0);
-		__vector4 vNewPos14 = __lvx(pNewPositions + 14, 0);
-		__vector4 vNewPos15 = __lvx(pNewPositions + 15, 0);
-
-		__vector4 vOutPos00;
-		__vector4 vOutPos01;
-		__vector4 vOutPos02;
-		__vector4 vOutPos03;
-		__vector4 vOutPos04;
-		__vector4 vOutPos05;
-		__vector4 vOutPos06;
-		__vector4 vOutPos07;
-		__vector4 vOutPos08;
-		__vector4 vOutPos09;
-		__vector4 vOutPos10;
-		__vector4 vOutPos11;
-		__vector4 vOutPos12;
-		__vector4 vOutPos13;
-		__vector4 vOutPos14;
-		__vector4 vOutPos15;
-
-
-		ApplyExternalTaperedCapsuleConstraintPrivateInlined(vZero, vRadius0, vRadius1, vCenter0, vAxisNormalized, vInverseLength, vCapLength, vNewPos00, vOutPos00, vAmount);
-		ApplyExternalTaperedCapsuleConstraintPrivateInlined(vZero, vRadius0, vRadius1, vCenter0, vAxisNormalized, vInverseLength, vCapLength, vNewPos01, vOutPos01, vAmount);
-		ApplyExternalTaperedCapsuleConstraintPrivateInlined(vZero, vRadius0, vRadius1, vCenter0, vAxisNormalized, vInverseLength, vCapLength, vNewPos02, vOutPos02, vAmount);
-		ApplyExternalTaperedCapsuleConstraintPrivateInlined(vZero, vRadius0, vRadius1, vCenter0, vAxisNormalized, vInverseLength, vCapLength, vNewPos03, vOutPos03, vAmount);
-		ApplyExternalTaperedCapsuleConstraintPrivateInlined(vZero, vRadius0, vRadius1, vCenter0, vAxisNormalized, vInverseLength, vCapLength, vNewPos04, vOutPos04, vAmount);
-		ApplyExternalTaperedCapsuleConstraintPrivateInlined(vZero, vRadius0, vRadius1, vCenter0, vAxisNormalized, vInverseLength, vCapLength, vNewPos05, vOutPos05, vAmount);
-		ApplyExternalTaperedCapsuleConstraintPrivateInlined(vZero, vRadius0, vRadius1, vCenter0, vAxisNormalized, vInverseLength, vCapLength, vNewPos06, vOutPos06, vAmount);
-		ApplyExternalTaperedCapsuleConstraintPrivateInlined(vZero, vRadius0, vRadius1, vCenter0, vAxisNormalized, vInverseLength, vCapLength, vNewPos07, vOutPos07, vAmount);
-		ApplyExternalTaperedCapsuleConstraintPrivateInlined(vZero, vRadius0, vRadius1, vCenter0, vAxisNormalized, vInverseLength, vCapLength, vNewPos08, vOutPos08, vAmount);
-		ApplyExternalTaperedCapsuleConstraintPrivateInlined(vZero, vRadius0, vRadius1, vCenter0, vAxisNormalized, vInverseLength, vCapLength, vNewPos09, vOutPos09, vAmount);
-		ApplyExternalTaperedCapsuleConstraintPrivateInlined(vZero, vRadius0, vRadius1, vCenter0, vAxisNormalized, vInverseLength, vCapLength, vNewPos10, vOutPos10, vAmount);
-		ApplyExternalTaperedCapsuleConstraintPrivateInlined(vZero, vRadius0, vRadius1, vCenter0, vAxisNormalized, vInverseLength, vCapLength, vNewPos11, vOutPos11, vAmount);
-		ApplyExternalTaperedCapsuleConstraintPrivateInlined(vZero, vRadius0, vRadius1, vCenter0, vAxisNormalized, vInverseLength, vCapLength, vNewPos12, vOutPos12, vAmount);
-		ApplyExternalTaperedCapsuleConstraintPrivateInlined(vZero, vRadius0, vRadius1, vCenter0, vAxisNormalized, vInverseLength, vCapLength, vNewPos13, vOutPos13, vAmount);
-		ApplyExternalTaperedCapsuleConstraintPrivateInlined(vZero, vRadius0, vRadius1, vCenter0, vAxisNormalized, vInverseLength, vCapLength, vNewPos14, vOutPos14, vAmount);
-		ApplyExternalTaperedCapsuleConstraintPrivateInlined(vZero, vRadius0, vRadius1, vCenter0, vAxisNormalized, vInverseLength, vCapLength, vNewPos15, vOutPos15, vAmount);
-
-
-
-		__stvx(vOutPos00, pNewPositions + 0, 0);
-		__stvx(vOutPos01, pNewPositions + 1, 0);
-		__stvx(vOutPos02, pNewPositions + 2, 0);
-		__stvx(vOutPos03, pNewPositions + 3, 0);
-		__stvx(vOutPos04, pNewPositions + 4, 0);
-		__stvx(vOutPos05, pNewPositions + 5, 0);
-		__stvx(vOutPos06, pNewPositions + 6, 0);
-		__stvx(vOutPos07, pNewPositions + 7, 0);
-		__stvx(vOutPos08, pNewPositions + 8, 0);
-		__stvx(vOutPos09, pNewPositions + 9, 0);
-		__stvx(vOutPos10, pNewPositions + 10, 0);
-		__stvx(vOutPos11, pNewPositions + 11, 0);
-		__stvx(vOutPos12, pNewPositions + 12, 0);
-		__stvx(vOutPos13, pNewPositions + 13, 0);
-		__stvx(vOutPos14, pNewPositions + 14, 0);
-		__stvx(vOutPos15, pNewPositions + 15, 0);
+		__dcbt(128, pVertices);
+		__dcbt(256, pVertices);
 
 
 
@@ -1601,30 +1526,105 @@ void TRndClothMesh::ApplyExternalTaperedCapsuleConstraintPrivate(const TRndCloth
 
 
 
-		pNewPositions += batchSize;
+
+
+
+		__vector4 vVert00 = __lvx(pVertices, i00);
+		__vector4 vVert01 = __lvx(pVertices, i01);
+		__vector4 vVert02 = __lvx(pVertices, i02);
+		__vector4 vVert03 = __lvx(pVertices, i03);
+		__vector4 vVert04 = __lvx(pVertices, i04);
+		__vector4 vVert05 = __lvx(pVertices, i05);
+		__vector4 vVert06 = __lvx(pVertices, i06);
+		__vector4 vVert07 = __lvx(pVertices, i07);
+		__vector4 vVert08 = __lvx(pVertices, i08);
+		__vector4 vVert09 = __lvx(pVertices, i09);
+		__vector4 vVert10 = __lvx(pVertices, i10);
+		__vector4 vVert11 = __lvx(pVertices, i11);
+		__vector4 vVert12 = __lvx(pVertices, i12);
+		__vector4 vVert13 = __lvx(pVertices, i13);
+		__vector4 vVert14 = __lvx(pVertices, i14);
+		__vector4 vVert15 = __lvx(pVertices, i15);
+
+
+		__vector4 vVertOut00;
+		__vector4 vVertOut01;
+		__vector4 vVertOut02;
+		__vector4 vVertOut03;
+		__vector4 vVertOut04;
+		__vector4 vVertOut05;
+		__vector4 vVertOut06;
+		__vector4 vVertOut07;
+		__vector4 vVertOut08;
+		__vector4 vVertOut09;
+		__vector4 vVertOut10;
+		__vector4 vVertOut11;
+		__vector4 vVertOut12;
+		__vector4 vVertOut13;
+		__vector4 vVertOut14;
+		__vector4 vVertOut15;
+
+
+		APPLY_EXTERNAL_CAPSULE(vVert00, vVertOut00);
+		APPLY_EXTERNAL_CAPSULE(vVert01, vVertOut01);
+		APPLY_EXTERNAL_CAPSULE(vVert02, vVertOut02);
+		APPLY_EXTERNAL_CAPSULE(vVert03, vVertOut03);
+		APPLY_EXTERNAL_CAPSULE(vVert04, vVertOut04);
+		APPLY_EXTERNAL_CAPSULE(vVert05, vVertOut05);
+		APPLY_EXTERNAL_CAPSULE(vVert06, vVertOut06);
+		APPLY_EXTERNAL_CAPSULE(vVert07, vVertOut07);
+		APPLY_EXTERNAL_CAPSULE(vVert08, vVertOut08);
+		APPLY_EXTERNAL_CAPSULE(vVert09, vVertOut09);
+		APPLY_EXTERNAL_CAPSULE(vVert10, vVertOut10);
+		APPLY_EXTERNAL_CAPSULE(vVert11, vVertOut11);
+		APPLY_EXTERNAL_CAPSULE(vVert12, vVertOut12);
+		APPLY_EXTERNAL_CAPSULE(vVert13, vVertOut13);
+		APPLY_EXTERNAL_CAPSULE(vVert14, vVertOut14);
+		APPLY_EXTERNAL_CAPSULE(vVert15, vVertOut15);
+
+
+		__stvx(vVertOut00, pVertices, i00);
+		__stvx(vVertOut01, pVertices, i01);
+		__stvx(vVertOut02, pVertices, i02);
+		__stvx(vVertOut03, pVertices, i03);
+		__stvx(vVertOut04, pVertices, i04);
+		__stvx(vVertOut05, pVertices, i05);
+		__stvx(vVertOut06, pVertices, i06);
+		__stvx(vVertOut07, pVertices, i07);
+		__stvx(vVertOut08, pVertices, i08);
+		__stvx(vVertOut09, pVertices, i09);
+		__stvx(vVertOut10, pVertices, i10);
+		__stvx(vVertOut11, pVertices, i11);
+		__stvx(vVertOut12, pVertices, i12);
+		__stvx(vVertOut13, pVertices, i13);
+		__stvx(vVertOut14, pVertices, i14);
+		__stvx(vVertOut15, pVertices, i15);
+
+
+		pVertices += batchSize;
 	}
 
 
-	for (vertIndex = numOfVerticesToBatch; vertIndex < m_numOfVertices; ++vertIndex)
+	for (unsigned int j = numOfVerticesToBatch; j < m_numOfVertices; ++j)
 	{
-		__vector4 vNewPos = __lvx(pNewPositions, 0);
-		__vector4 vOutPos;
 
-		ApplyExternalTaperedCapsuleConstraintPrivateInlined(vZero, vRadius0, vRadius1, vCenter0, vAxisNormalized, vInverseLength, vCapLength, vNewPos, vOutPos, vAmount);
 
-		__stvx(vOutPos, pNewPositions, 0);
+		__vector4 vVert0 = __lvx(pVertices, 0);
+		__vector4 vVertOut0;
 
 
 
 
+		APPLY_EXTERNAL_CAPSULE(vVert0, vVertOut0);
 
-		++pNewPositions;
+
+		__stvx(vVertOut0, pVertices, 0);
+
+
+		++pVertices;
 	}
 }
-
-
-
-
+#undef APPLY_EXTERNAL_CAPSULE
 
 
 
@@ -2008,15 +2008,15 @@ void TRndClothMesh::ApplyStiffConstraints() // FUNCTION: SHH360 0x82989218
 
 
 
-void TRndClothMesh::UpdateRenderData(bool bNormalizeNormals) // STUB: SHH360 0x82989778 // Basis accumulation loads and stores are scheduled differently.
+void TRndClothMesh::UpdateRenderData(bool bNormalizeNormals) // FUNCTION: SHH360 0x82989778
 {
 
-	TRndClothMeshVector* __restrict pNewPositions = m_pNewPositions;
+	TRndClothMeshVector* __restrict pSimVertBuffer = m_pNewPositions;
 	TRndClothMeshVector* __restrict pNormals = m_pNormals;
 	TRndClothMeshVector* __restrict pTangents = m_pTangents;
 	TRndClothMeshVector* __restrict pBitangents = m_pBitangents;
-	TRndClothMeshRenderVertexUV* __restrict pUVs = m_pRenderVertexUVs;
-	TRndClothMeshRenderTriangle* __restrict pTriangle = m_pRenderTriangles;
+	TRndClothMeshRenderVertexUV* __restrict pRenderVertexUVs = m_pRenderVertexUVs;
+	TRndClothMeshRenderTriangle* __restrict pRenderTriangles = m_pRenderTriangles;
 
 
 
@@ -2026,11 +2026,14 @@ void TRndClothMesh::UpdateRenderData(bool bNormalizeNormals) // STUB: SHH360 0x8
 	XMemSet(pBitangents, 0, m_numOfVertices * sizeof(TRndClothMeshVector));
 
 
-	__dcbt(0, pTriangle);
-	__dcbt(128, pTriangle);
+	__dcbt(0, pRenderTriangles);
+	__dcbt(128, pRenderTriangles);
 
-	__vector4 vNegOne = __vcfsx(__vspltisb(-1), 0);
+
 	__vector4 vZero = __vspltisw(0);
+	__vector4 vNegOne = __vcfsx(__vspltisb(-1), 0);
+	const unsigned int simVertexSize = sizeof(TRndClothMeshVector);
+	const unsigned int renderVertUVSize = sizeof(TRndClothMeshRenderVertexUV);
 
 
 
@@ -2039,157 +2042,154 @@ void TRndClothMesh::UpdateRenderData(bool bNormalizeNormals) // STUB: SHH360 0x8
 
 
 
-
-
-
-	unsigned int numTriangles = m_numOfRenderTriangles;
-	while (numTriangles)
+	for (unsigned int i = 0; i < m_numOfRenderTriangles; ++i)
 	{
-		__dcbt(256, pTriangle);
+
+		__dcbt(256, pRenderTriangles);
 
 
-		unsigned int i0 = pTriangle->m_indices[0];
-		unsigned int i1 = pTriangle->m_indices[1];
-		unsigned int i2 = pTriangle->m_indices[2];
-
-
-		__vector4 vPos0 = __lvx(&pNewPositions[i0], 0);
-		__vector4 vPos1 = __lvx(&pNewPositions[i1], 0);
-		__vector4 vPos2 = __lvx(&pNewPositions[i2], 0);
-
-		__vector4 vUV0 = __lvx(&pUVs[i0], 0);
-		__vector4 vUV1 = __lvx(&pUVs[i1], 0);
-		__vector4 vUV2 = __lvx(&pUVs[i2], 0);
-
-		__vector4 vNormal0 = __lvx(&pNormals[i0], 0);
-		__vector4 vNormal1 = __lvx(&pNormals[i1], 0);
-		__vector4 vNormal2 = __lvx(&pNormals[i2], 0);
-
-		__vector4 vTangent0 = __lvx(&pTangents[i0], 0);
-		__vector4 vTangent1 = __lvx(&pTangents[i1], 0);
-		__vector4 vTangent2 = __lvx(&pTangents[i2], 0);
-
-		__vector4 vBitangent0 = __lvx(&pBitangents[i0], 0);
-		__vector4 vBitangent1 = __lvx(&pBitangents[i1], 0);
-		__vector4 vBitangent2 = __lvx(&pBitangents[i2], 0);
+		unsigned int i0 = pRenderTriangles->m_indices[0];
+		unsigned int i1 = pRenderTriangles->m_indices[1];
+		unsigned int i2 = pRenderTriangles->m_indices[2];
 
 
 
-		__vector4 vDelta1 = __vsubfp(vPos1, vPos0);
-		__vector4 vDelta2 = __vsubfp(vPos2, vPos0);
+		unsigned int byteOffsetToNormal0 = i0 * simVertexSize;
+		unsigned int byteOffsetToTangent0 = i0 * simVertexSize;
+		unsigned int byteOffsetToBitagent0 = i0 * simVertexSize;
+
+		unsigned int byteOffsetToNormal1 = i1 * simVertexSize;
+		unsigned int byteOffsetToTangent1 = i1 * simVertexSize;
+		unsigned int byteOffsetToBitagent1 = i1 * simVertexSize;
+
+		unsigned int byteOffsetToNormal2 = i2 * simVertexSize;
+		unsigned int byteOffsetToTangent2 = i2 * simVertexSize;
+		unsigned int byteOffsetToBitagent2 = i2 * simVertexSize;
+
+
+
+
+		__vector4 normal0 = __lvx(pNormals, byteOffsetToNormal0);
+		__vector4 tangent0 = __lvx(pTangents, byteOffsetToTangent0);
+		__vector4 bitangent0 = __lvx(pBitangents, byteOffsetToBitagent0);
+
+		__vector4 normal1 = __lvx(pNormals, byteOffsetToNormal1);
+		__vector4 tangent1 = __lvx(pTangents, byteOffsetToTangent1);
+		__vector4 bitangent1 = __lvx(pBitangents, byteOffsetToBitagent1);
+
+		__vector4 normal2 = __lvx(pNormals, byteOffsetToNormal2);
+		__vector4 tangent2 = __lvx(pTangents, byteOffsetToTangent2);
+		__vector4 bitangent2 = __lvx(pBitangents, byteOffsetToBitagent2);
+
+
+
+
+
+
+
+		__vector4 vSimVert0 = __lvx(pSimVertBuffer, i0 * simVertexSize);
+		__vector4 vSimVert1 = __lvx(pSimVertBuffer, i1 * simVertexSize);
+		__vector4 vSimVert2 = __lvx(pSimVertBuffer, i2 * simVertexSize);
+
+
+		__vector4 vDelta1 = __vsubfp(vSimVert1, vSimVert0);
+		__vector4 vDelta2 = __vsubfp(vSimVert2, vSimVert0);
+
+
 		__vector4 vNormal = XMVector3Cross(vDelta2, vDelta1);
 
-		__vector4 vS0 = __vspltw(vUV0, 0);
-		__vector4 vT0 = __vspltw(vUV0, 1);
-		__vector4 vS1 = __vsubfp(vS0, __vspltw(vUV1, 0));
-		__vector4 vT1 = __vsubfp(vT0, __vspltw(vUV1, 1));
-		__vector4 vS2 = __vsubfp(vS0, __vspltw(vUV2, 0));
-		__vector4 vT2 = __vsubfp(vT0, __vspltw(vUV2, 1));
 
-		__vector4 vDet = __vsubfp(__vmulfp(vS1, vT2), __vmulfp(vS2, vT1));
-		__vector4 vScale = __vsel(__vrefp(vDet), vZero, __vcmpeqfp(vDet, vZero));
+		__vector4 uv0 = __lvx(pRenderVertexUVs, i0 * renderVertUVSize);
+		__vector4 uv1 = __lvx(pRenderVertexUVs, i1 * renderVertUVSize);
+		__vector4 uv2 = __lvx(pRenderVertexUVs, i2 * renderVertUVSize);
 
-		__vector4 vTangent = __vmaddfp(vT2, vDelta1, __vmulfp(__vmulfp(vT1, vNegOne), vDelta2));
-		__vector4 vBitangent = __vmaddfp(__vmulfp(vS2, vNegOne), vDelta1, __vmulfp(vS1, vDelta2));
-		vTangent = __vmulfp(vTangent, vScale);
-		vBitangent = __vmulfp(vBitangent, vScale);
+
+		__vector4 s1 = __vsubfp(__vspltw(uv0, 0), __vspltw(uv1, 0));
+		__vector4 t1 = __vsubfp(__vspltw(uv0, 1), __vspltw(uv1, 1));
+		__vector4 s2 = __vsubfp(__vspltw(uv0, 0), __vspltw(uv2, 0));
+		__vector4 t2 = __vsubfp(__vspltw(uv0, 1), __vspltw(uv2, 1));
+
+
+
+		__vector4 scale = __vsubfp(__vmulfp(s1, t2), __vmulfp(s2, t1));
+
+		scale = __vsel(__vrefp(scale), vZero, __vcmpeqfp(scale, vZero));
+
+
+		__vector4 vTangent = __vmulfp(__vaddfp(__vmulfp(t2, vDelta1),
+			__vmulfp(__vmulfp(t1, vNegOne), vDelta2)), scale);
+
+		__vector4 vBitangent = __vmulfp(__vaddfp(__vmulfp(__vmulfp(s2, vNegOne), vDelta1),
+			__vmulfp(s1, vDelta2)), scale);
+
 
 		vTangent = __vrlimi(vTangent, __vmulfp(vTangent, vNegOne), 2, 0);
 		vBitangent = __vrlimi(vBitangent, __vmulfp(vBitangent, vNegOne), 2, 0);
 
 
+		normal0 = __vaddfp(normal0, vNormal);
+		normal1 = __vaddfp(normal1, vNormal);
+		normal2 = __vaddfp(normal2, vNormal);
+
+		tangent0 = __vaddfp(tangent0, vTangent);
+		tangent1 = __vaddfp(tangent1, vTangent);
+		tangent2 = __vaddfp(tangent2, vTangent);
+
+		bitangent0 = __vaddfp(bitangent0, vBitangent);
+		bitangent1 = __vaddfp(bitangent1, vBitangent);
+		bitangent2 = __vaddfp(bitangent2, vBitangent);
 
 
 
+		__stvx(normal0, pNormals, byteOffsetToNormal0);
+		__stvx(tangent0, pTangents, byteOffsetToTangent0);
+		__stvx(bitangent0, pBitangents, byteOffsetToBitagent0);
+
+		__stvx(normal1, pNormals, byteOffsetToNormal1);
+		__stvx(tangent1, pTangents, byteOffsetToTangent1);
+		__stvx(bitangent1, pBitangents, byteOffsetToBitagent1);
+
+		__stvx(normal2, pNormals, byteOffsetToNormal2);
+		__stvx(tangent2, pTangents, byteOffsetToTangent2);
+		__stvx(bitangent2, pBitangents, byteOffsetToBitagent2);
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-		vNormal0 = __vaddfp(vNormal0, vNormal);
-		vNormal1 = __vaddfp(vNormal1, vNormal);
-		vNormal2 = __vaddfp(vNormal2, vNormal);
-		vTangent0 = __vaddfp(vTangent0, vTangent);
-		vTangent1 = __vaddfp(vTangent1, vTangent);
-		vTangent2 = __vaddfp(vTangent2, vTangent);
-		vBitangent0 = __vaddfp(vBitangent0, vBitangent);
-		vBitangent1 = __vaddfp(vBitangent1, vBitangent);
-		vBitangent2 = __vaddfp(vBitangent2, vBitangent);
-
-
-
-		--numTriangles;
-		++pTriangle;
-
-
-
-
-
-
-
-
-		__stvx(vNormal0, &pNormals[i0], 0);
-		__stvx(vTangent0, &pTangents[i0], 0);
-		__stvx(vBitangent0, &pBitangents[i0], 0);
-		__stvx(vNormal1, &pNormals[i1], 0);
-		__stvx(vTangent1, &pTangents[i1], 0);
-		__stvx(vBitangent1, &pBitangents[i1], 0);
-		__stvx(vNormal2, &pNormals[i2], 0);
-		__stvx(vTangent2, &pTangents[i2], 0);
-		__stvx(vBitangent2, &pBitangents[i2], 0);
+		++pRenderTriangles;
 	}
+
+
+
+
+
+
+
+
 
 
 
 
 	if (bNormalizeNormals)
 	{
-		TRndClothMeshVector* pNormal = m_pNormals;
+		pNormals = m_pNormals;
 
-		__dcbt(0, pNormal);
+		__dcbt(0, pNormals);
 
-		for (unsigned int i = m_numOfVertices; i; --i)
+		for (unsigned int i = 0; i < m_numOfVertices; ++i)
 		{
 
-			__dcbt(256, pNormal);
+			__dcbt(256, pNormals);
 
 
-			__vector4 vNormal = __lvx(pNormal, 0);
+			__vector4 vNormal = __lvx(pNormals, 0);
 
 
 			vNormal = __vmulfp(vNormal, __vrsqrtefp(__vmsum3fp(vNormal, vNormal)));
 
 
-			__stvx(vNormal, pNormal, 0);
+			__stvx(vNormal, pNormals, 0);
 
-			++pNormal;
+			++pNormals;
 		}
 	}
 }
@@ -2197,227 +2197,278 @@ void TRndClothMesh::UpdateRenderData(bool bNormalizeNormals) // STUB: SHH360 0x8
 
 
 // PackClothBasis is an inferred name. Map the signed basis to color and preserve unsigned occlusion.
-static __forceinline __vector4 PackClothBasis(__vector4 v)
+// Macro names inferred. Pack the basis as D3DCOLOR and write the unaligned position and normal together.
+#define PACK_CLOTH_BASIS(src, dst) \
+	dst = __vpermwi(src, VPERMWI_CONST(2, 1, 0, 3)); \
+	dst = __vmaddfp(dst, pack[0], pack[1]); \
+	dst = __vpkd3d(dst, dst, VPACK_D3DCOLOR, VPACK_32, 0); \
+	dst = __vspltw(dst, 3)
+
+#define STORE_CLOTH_VERTEX(position, buffer, offset) \
+	__storeunalignedvector(position, (buffer) + (offset))
+
+
+
+
+
+
+void TRndClothMesh::RenderToVertexBuffer(unsigned short streamIndex, const TRndVtxFormat* pVtxFormat, void* pVtxBuffer) // FUNCTION: SHH360 0x829899d0
 {
-	static const __vector4 pack[2] = {
-		{ 127.5f / 4194304.0f, 127.5f / 4194304.0f, 127.5f / 4194304.0f, 255.0f / 4194304.0f },
-		{ 3.0f + 128.0f / 4194304.0f, 3.0f + 128.0f / 4194304.0f, 3.0f + 128.0f / 4194304.0f, 3.0f } };
-	v = __vpermwi(v, VPERMWI_CONST(2, 1, 0, 3));
-	v = __vmaddfp(v, pack[0], pack[1]);
-	v = __vpkd3d(v, v, VPACK_D3DCOLOR, VPACK_32, 0);
-	return __vspltw(v, 3);
-}
 
-
-
-
-
-void TRndClothMesh::RenderToVertexBuffer(unsigned short streamIndex, const TRndVtxFormat* pVtxFormat, void* pVtxBuffer) // STUB: SHH360 0x829899d0 // The 16-vertex packing loop uses different addressing and VMX spills.
-{
+	unsigned char* __restrict pOutVertBuffer = static_cast<unsigned char*>(pVtxBuffer);
 	TRndClothMeshVector* __restrict pNormals = m_pNormals;
 	TRndClothMeshVector* __restrict pTangents = m_pTangents;
 	TRndClothMeshVector* __restrict pBitangents = m_pBitangents;
-	TRndClothMeshVector* __restrict pNewPositions = m_pNewPositions;
-
-	unsigned char* __restrict pOutVertBuffer = static_cast<unsigned char*>(pVtxBuffer);
+	TRndClothMeshVector* __restrict pSimVertBuffer = m_pNewPositions;
 
 
-	const unsigned int posOffset = pVtxFormat->GetByteOffsetForUsage(RND_VTXATTRIBUTEUSAGE_POSITION, 0, 0);
-	const unsigned int normalOffset = pVtxFormat->GetByteOffsetForUsage(RND_VTXATTRIBUTEUSAGE_NORMAL, 0, 0);
+	const unsigned int positionOffset = pVtxFormat->GetByteOffsetForUsage(RND_VTXATTRIBUTEUSAGE_POSITION, 0, 0);
+	const unsigned int normalAndAOOffset = pVtxFormat->GetByteOffsetForUsage(RND_VTXATTRIBUTEUSAGE_NORMAL, 0, 0);
 	const unsigned int bitangentOffset = pVtxFormat->GetByteOffsetForUsage(RND_VTXATTRIBUTEUSAGE_BINORMAL, 0, 0);
 	const unsigned int tangentOffset = pVtxFormat->GetByteOffsetForUsage(RND_VTXATTRIBUTEUSAGE_TANGENT, 0, 0);
 	const unsigned int colorOffset = pVtxFormat->GetByteOffsetForUsage(RND_VTXATTRIBUTEUSAGE_COLOR, 0, 0);
 
 
 
-	unsigned short stride = const_cast<TRndVtxFormat*>(pVtxFormat)->CalculateVtxSizeForStream(0);
+	const unsigned short vertexSize = const_cast<TRndVtxFormat*>(pVtxFormat)->CalculateVtxSizeForStream(0);
 
 
 	__dcbt(0, pOutVertBuffer);
 	__dcbt(0, pNormals);
 	__dcbt(0, pTangents);
 	__dcbt(0, pBitangents);
-	__dcbt(0, pNewPositions);
+	__dcbt(0, pSimVertBuffer);
 
 
+	const unsigned int sizeOfVector = sizeof(TRndClothMeshVector);
 	const unsigned int batchSize = 16;
-	const unsigned int numOfVerticesToBatch = m_numOfVertices & ~(batchSize - 1);
+
+	const unsigned int numOfVerticesToBatch = (m_numOfVertices / batchSize) * batchSize;
+
+
+	const unsigned int i00 = 0 * sizeOfVector;
+	const unsigned int i01 = 1 * sizeOfVector;
+	const unsigned int i02 = 2 * sizeOfVector;
+	const unsigned int i03 = 3 * sizeOfVector;
+	const unsigned int i04 = 4 * sizeOfVector;
+	const unsigned int i05 = 5 * sizeOfVector;
+	const unsigned int i06 = 6 * sizeOfVector;
+	const unsigned int i07 = 7 * sizeOfVector;
+	const unsigned int i08 = 8 * sizeOfVector;
+	const unsigned int i09 = 9 * sizeOfVector;
+	const unsigned int i10 = 10 * sizeOfVector;
+	const unsigned int i11 = 11 * sizeOfVector;
+	const unsigned int i12 = 12 * sizeOfVector;
+	const unsigned int i13 = 13 * sizeOfVector;
+	const unsigned int i14 = 14 * sizeOfVector;
+	const unsigned int i15 = 15 * sizeOfVector;
+
+
+	const unsigned int v00 = 0 * vertexSize;
+	const unsigned int v01 = 1 * vertexSize;
+	const unsigned int v02 = 2 * vertexSize;
+	const unsigned int v03 = 3 * vertexSize;
+	const unsigned int v04 = 4 * vertexSize;
+	const unsigned int v05 = 5 * vertexSize;
+	const unsigned int v06 = 6 * vertexSize;
+	const unsigned int v07 = 7 * vertexSize;
+	const unsigned int v08 = 8 * vertexSize;
+	const unsigned int v09 = 9 * vertexSize;
+	const unsigned int v10 = 10 * vertexSize;
+	const unsigned int v11 = 11 * vertexSize;
+	const unsigned int v12 = 12 * vertexSize;
+	const unsigned int v13 = 13 * vertexSize;
+	const unsigned int v14 = 14 * vertexSize;
+	const unsigned int v15 = 15 * vertexSize;
+
+
+	const unsigned int byteOffsetToNormal00 = i00;
+	const unsigned int byteOffsetToNormal01 = i01;
+	const unsigned int byteOffsetToNormal02 = i02;
+	const unsigned int byteOffsetToNormal03 = i03;
+	const unsigned int byteOffsetToNormal04 = i04;
+	const unsigned int byteOffsetToNormal05 = i05;
+	const unsigned int byteOffsetToNormal06 = i06;
+	const unsigned int byteOffsetToNormal07 = i07;
+	const unsigned int byteOffsetToNormal08 = i08;
+	const unsigned int byteOffsetToNormal09 = i09;
+	const unsigned int byteOffsetToNormal10 = i10;
+	const unsigned int byteOffsetToNormal11 = i11;
+	const unsigned int byteOffsetToNormal12 = i12;
+	const unsigned int byteOffsetToNormal13 = i13;
+	const unsigned int byteOffsetToNormal14 = i14;
+	const unsigned int byteOffsetToNormal15 = i15;
+
+
+	// Preserve ambient occlusion in the high byte of the packed normal.
+
+
+	__vector4 vAOScale = { 1.0f / 255.0f, 1.0f / 255.0f, 1.0f / 255.0f, 1.0f / 255.0f };
 
 
 
+	__vector4 vAOShift = __vslw(__vspltisw(12), __vspltisw(1));
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-	const unsigned int v0 = 0 * stride;
-	const unsigned int v1 = 1 * stride;
-	const unsigned int v2 = 2 * stride;
-	const unsigned int v3 = 3 * stride;
-	const unsigned int v4 = 4 * stride;
-	const unsigned int v5 = 5 * stride;
-	const unsigned int v6 = 6 * stride;
-	const unsigned int v7 = 7 * stride;
-	const unsigned int v8 = 8 * stride;
-	const unsigned int v9 = 9 * stride;
-	const unsigned int v10 = 10 * stride;
-	const unsigned int v11 = 11 * stride;
-	const unsigned int v12 = 12 * stride;
-	const unsigned int v13 = 13 * stride;
-	const unsigned int v14 = 14 * stride;
-	const unsigned int v15 = 15 * stride;
-
-
-
-
-
-
+	__vector4 vAOMask = __vor(__vspltisw(15), __vslw(__vspltisw(15), __vspltisw(4)));
+	static const __vector4 pack[2] = {
+		{ 127.5f / 4194304.0f, 127.5f / 4194304.0f, 127.5f / 4194304.0f, 255.0f / 4194304.0f },
+		{ 3.0f + 128.0f / 4194304.0f, 3.0f + 128.0f / 4194304.0f, 3.0f + 128.0f / 4194304.0f, 3.0f } };
 
 	TRndClothMeshVector minVec(5000000.0f, 5000000.0f, 5000000.0f, 5000000.0f);
-	__vector4 vMin = __lvx(&minVec, 0);
-	__vector4 vMax = __vmulfp(vMin, __vcfsx(__vspltisb(-1), 0));
+	__vector4 vMinVertex = __lvx(&minVec, 0);
+	__vector4 vMaxVertex = __vmulfp(vMinVertex, __vcfsx(__vspltisb(-1), 0));
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-	// Retain the ambient occlusion byte in the original normal.
-	__vector4 vAOScale = { 1.0f / 255.0f, 1.0f / 255.0f, 1.0f / 255.0f, 1.0f / 255.0f };
-	__vector4 vNibble = __vspltisw(15);
-	__vector4 vMask = __vor(vNibble, __vslw(vNibble, __vspltisw(4)));
-
-	__vector4 vShift = __vslw(__vspltisw(12), __vspltisw(1));
 
 	unsigned int vertIndex;
-
 	for (vertIndex = 0; vertIndex < numOfVerticesToBatch; vertIndex += batchSize)
 	{
 
 		__dcbt(128, pNormals);
 		__dcbt(128, pTangents);
 		__dcbt(128, pBitangents);
-		__dcbt(128, pNewPositions);
+		__dcbt(128, pSimVertBuffer);
 		__dcbt(256, pNormals);
 		__dcbt(256, pTangents);
 		__dcbt(256, pBitangents);
-		__dcbt(256, pNewPositions);
-
-
-		__vector4 vPos0 = __lvx(pNewPositions, 0 * sizeof(TRndClothMeshVector));
-		__vector4 vPos1 = __lvx(pNewPositions, 1 * sizeof(TRndClothMeshVector));
-		__vector4 vPos2 = __lvx(pNewPositions, 2 * sizeof(TRndClothMeshVector));
-		__vector4 vPos3 = __lvx(pNewPositions, 3 * sizeof(TRndClothMeshVector));
-		__vector4 vPos4 = __lvx(pNewPositions, 4 * sizeof(TRndClothMeshVector));
-		__vector4 vPos5 = __lvx(pNewPositions, 5 * sizeof(TRndClothMeshVector));
-		__vector4 vPos6 = __lvx(pNewPositions, 6 * sizeof(TRndClothMeshVector));
-		__vector4 vPos7 = __lvx(pNewPositions, 7 * sizeof(TRndClothMeshVector));
-		__vector4 vPos8 = __lvx(pNewPositions, 8 * sizeof(TRndClothMeshVector));
-		__vector4 vPos9 = __lvx(pNewPositions, 9 * sizeof(TRndClothMeshVector));
-		__vector4 vPos10 = __lvx(pNewPositions, 10 * sizeof(TRndClothMeshVector));
-		__vector4 vPos11 = __lvx(pNewPositions, 11 * sizeof(TRndClothMeshVector));
-		__vector4 vPos12 = __lvx(pNewPositions, 12 * sizeof(TRndClothMeshVector));
-		__vector4 vPos13 = __lvx(pNewPositions, 13 * sizeof(TRndClothMeshVector));
-		__vector4 vPos14 = __lvx(pNewPositions, 14 * sizeof(TRndClothMeshVector));
-		__vector4 vPos15 = __lvx(pNewPositions, 15 * sizeof(TRndClothMeshVector));
+		__dcbt(256, pSimVertBuffer);
 
 
 
-		__vector4 vNormal0 = __lvx(pNormals + 0, 0);
-		__vector4 vNormal1 = __lvx(pNormals + 1, 0);
-		__vector4 vNormal2 = __lvx(pNormals + 2, 0);
-		__vector4 vNormal3 = __lvx(pNormals + 3, 0);
-		__vector4 vNormal4 = __lvx(pNormals + 4, 0);
-		__vector4 vNormal5 = __lvx(pNormals + 5, 0);
-		__vector4 vNormal6 = __lvx(pNormals + 6, 0);
-		__vector4 vNormal7 = __lvx(pNormals + 7, 0);
-		__vector4 vNormal8 = __lvx(pNormals + 8, 0);
-		__vector4 vNormal9 = __lvx(pNormals + 9, 0);
-		__vector4 vNormal10 = __lvx(pNormals + 10, 0);
-		__vector4 vNormal11 = __lvx(pNormals + 11, 0);
-		__vector4 vNormal12 = __lvx(pNormals + 12, 0);
-		__vector4 vNormal13 = __lvx(pNormals + 13, 0);
-		__vector4 vNormal14 = __lvx(pNormals + 14, 0);
-		__vector4 vNormal15 = __lvx(pNormals + 15, 0);
-
-
-		__vector4 vTangent0 = __lvx(pTangents + 0, 0);
-		__vector4 vTangent1 = __lvx(pTangents + 1, 0);
-		__vector4 vTangent2 = __lvx(pTangents + 2, 0);
-		__vector4 vTangent3 = __lvx(pTangents + 3, 0);
-		__vector4 vTangent4 = __lvx(pTangents + 4, 0);
-		__vector4 vTangent5 = __lvx(pTangents + 5, 0);
-		__vector4 vTangent6 = __lvx(pTangents + 6, 0);
-		__vector4 vTangent7 = __lvx(pTangents + 7, 0);
-		__vector4 vTangent8 = __lvx(pTangents + 8, 0);
-		__vector4 vTangent9 = __lvx(pTangents + 9, 0);
-		__vector4 vTangent10 = __lvx(pTangents + 10, 0);
-		__vector4 vTangent11 = __lvx(pTangents + 11, 0);
-		__vector4 vTangent12 = __lvx(pTangents + 12, 0);
-		__vector4 vTangent13 = __lvx(pTangents + 13, 0);
-		__vector4 vTangent14 = __lvx(pTangents + 14, 0);
-		__vector4 vTangent15 = __lvx(pTangents + 15, 0);
-
-
-		__vector4 vBitangent0 = __lvx(pBitangents + 0, 0);
-		__vector4 vBitangent1 = __lvx(pBitangents + 1, 0);
-		__vector4 vBitangent2 = __lvx(pBitangents + 2, 0);
-		__vector4 vBitangent3 = __lvx(pBitangents + 3, 0);
-		__vector4 vBitangent4 = __lvx(pBitangents + 4, 0);
-		__vector4 vBitangent5 = __lvx(pBitangents + 5, 0);
-		__vector4 vBitangent6 = __lvx(pBitangents + 6, 0);
-		__vector4 vBitangent7 = __lvx(pBitangents + 7, 0);
-		__vector4 vBitangent8 = __lvx(pBitangents + 8, 0);
-		__vector4 vBitangent9 = __lvx(pBitangents + 9, 0);
-		__vector4 vBitangent10 = __lvx(pBitangents + 10, 0);
-		__vector4 vBitangent11 = __lvx(pBitangents + 11, 0);
-		__vector4 vBitangent12 = __lvx(pBitangents + 12, 0);
-		__vector4 vBitangent13 = __lvx(pBitangents + 13, 0);
-		__vector4 vBitangent14 = __lvx(pBitangents + 14, 0);
-		__vector4 vBitangent15 = __lvx(pBitangents + 15, 0);
 
 
 
-		vNormal0 = __vmulfp(vNormal0, __vrsqrtefp(__vmsum3fp(vNormal0, vNormal0)));
-		vNormal1 = __vmulfp(vNormal1, __vrsqrtefp(__vmsum3fp(vNormal1, vNormal1)));
-		vNormal2 = __vmulfp(vNormal2, __vrsqrtefp(__vmsum3fp(vNormal2, vNormal2)));
-		vNormal3 = __vmulfp(vNormal3, __vrsqrtefp(__vmsum3fp(vNormal3, vNormal3)));
-		vNormal4 = __vmulfp(vNormal4, __vrsqrtefp(__vmsum3fp(vNormal4, vNormal4)));
-		vNormal5 = __vmulfp(vNormal5, __vrsqrtefp(__vmsum3fp(vNormal5, vNormal5)));
-		vNormal6 = __vmulfp(vNormal6, __vrsqrtefp(__vmsum3fp(vNormal6, vNormal6)));
-		vNormal7 = __vmulfp(vNormal7, __vrsqrtefp(__vmsum3fp(vNormal7, vNormal7)));
-		vNormal8 = __vmulfp(vNormal8, __vrsqrtefp(__vmsum3fp(vNormal8, vNormal8)));
-		vNormal9 = __vmulfp(vNormal9, __vrsqrtefp(__vmsum3fp(vNormal9, vNormal9)));
+
+
+
+
+
+
+
+
+
+
+
+
+
+		__vector4 vNewPos00 = __lvx(pSimVertBuffer, i00);
+		__vector4 vNewPos01 = __lvx(pSimVertBuffer, i01);
+		__vector4 vNewPos02 = __lvx(pSimVertBuffer, i02);
+		__vector4 vNewPos03 = __lvx(pSimVertBuffer, i03);
+		__vector4 vNewPos04 = __lvx(pSimVertBuffer, i04);
+		__vector4 vNewPos05 = __lvx(pSimVertBuffer, i05);
+		__vector4 vNewPos06 = __lvx(pSimVertBuffer, i06);
+		__vector4 vNewPos07 = __lvx(pSimVertBuffer, i07);
+		__vector4 vNewPos08 = __lvx(pSimVertBuffer, i08);
+		__vector4 vNewPos09 = __lvx(pSimVertBuffer, i09);
+		__vector4 vNewPos10 = __lvx(pSimVertBuffer, i10);
+		__vector4 vNewPos11 = __lvx(pSimVertBuffer, i11);
+		__vector4 vNewPos12 = __lvx(pSimVertBuffer, i12);
+		__vector4 vNewPos13 = __lvx(pSimVertBuffer, i13);
+		__vector4 vNewPos14 = __lvx(pSimVertBuffer, i14);
+		__vector4 vNewPos15 = __lvx(pSimVertBuffer, i15);
+
+
+
+		__vector4 vNormal00 = __lvx(pNormals, byteOffsetToNormal00);
+		__vector4 vNormal01 = __lvx(pNormals, byteOffsetToNormal01);
+		__vector4 vNormal02 = __lvx(pNormals, byteOffsetToNormal02);
+		__vector4 vNormal03 = __lvx(pNormals, byteOffsetToNormal03);
+		__vector4 vNormal04 = __lvx(pNormals, byteOffsetToNormal04);
+		__vector4 vNormal05 = __lvx(pNormals, byteOffsetToNormal05);
+		__vector4 vNormal06 = __lvx(pNormals, byteOffsetToNormal06);
+		__vector4 vNormal07 = __lvx(pNormals, byteOffsetToNormal07);
+		__vector4 vNormal08 = __lvx(pNormals, byteOffsetToNormal08);
+		__vector4 vNormal09 = __lvx(pNormals, byteOffsetToNormal09);
+		__vector4 vNormal10 = __lvx(pNormals, byteOffsetToNormal10);
+		__vector4 vNormal11 = __lvx(pNormals, byteOffsetToNormal11);
+		__vector4 vNormal12 = __lvx(pNormals, byteOffsetToNormal12);
+		__vector4 vNormal13 = __lvx(pNormals, byteOffsetToNormal13);
+		__vector4 vNormal14 = __lvx(pNormals, byteOffsetToNormal14);
+		__vector4 vNormal15 = __lvx(pNormals, byteOffsetToNormal15);
+
+		__vector4 vTangent00 = __lvx(pTangents, byteOffsetToNormal00);
+		__vector4 vTangent01 = __lvx(pTangents, byteOffsetToNormal01);
+		__vector4 vTangent02 = __lvx(pTangents, byteOffsetToNormal02);
+		__vector4 vTangent03 = __lvx(pTangents, byteOffsetToNormal03);
+		__vector4 vTangent04 = __lvx(pTangents, byteOffsetToNormal04);
+		__vector4 vTangent05 = __lvx(pTangents, byteOffsetToNormal05);
+		__vector4 vTangent06 = __lvx(pTangents, byteOffsetToNormal06);
+		__vector4 vTangent07 = __lvx(pTangents, byteOffsetToNormal07);
+		__vector4 vTangent08 = __lvx(pTangents, byteOffsetToNormal08);
+		__vector4 vTangent09 = __lvx(pTangents, byteOffsetToNormal09);
+		__vector4 vTangent10 = __lvx(pTangents, byteOffsetToNormal10);
+		__vector4 vTangent11 = __lvx(pTangents, byteOffsetToNormal11);
+		__vector4 vTangent12 = __lvx(pTangents, byteOffsetToNormal12);
+		__vector4 vTangent13 = __lvx(pTangents, byteOffsetToNormal13);
+		__vector4 vTangent14 = __lvx(pTangents, byteOffsetToNormal14);
+		__vector4 vTangent15 = __lvx(pTangents, byteOffsetToNormal15);
+
+		__vector4 vBitangent00 = __lvx(pBitangents, byteOffsetToNormal00);
+		__vector4 vBitangent01 = __lvx(pBitangents, byteOffsetToNormal01);
+		__vector4 vBitangent02 = __lvx(pBitangents, byteOffsetToNormal02);
+		__vector4 vBitangent03 = __lvx(pBitangents, byteOffsetToNormal03);
+		__vector4 vBitangent04 = __lvx(pBitangents, byteOffsetToNormal04);
+		__vector4 vBitangent05 = __lvx(pBitangents, byteOffsetToNormal05);
+		__vector4 vBitangent06 = __lvx(pBitangents, byteOffsetToNormal06);
+		__vector4 vBitangent07 = __lvx(pBitangents, byteOffsetToNormal07);
+		__vector4 vBitangent08 = __lvx(pBitangents, byteOffsetToNormal08);
+		__vector4 vBitangent09 = __lvx(pBitangents, byteOffsetToNormal09);
+		__vector4 vBitangent10 = __lvx(pBitangents, byteOffsetToNormal10);
+		__vector4 vBitangent11 = __lvx(pBitangents, byteOffsetToNormal11);
+		__vector4 vBitangent12 = __lvx(pBitangents, byteOffsetToNormal12);
+		__vector4 vBitangent13 = __lvx(pBitangents, byteOffsetToNormal13);
+		__vector4 vBitangent14 = __lvx(pBitangents, byteOffsetToNormal14);
+		__vector4 vBitangent15 = __lvx(pBitangents, byteOffsetToNormal15);
+
+
+
+		vMinVertex = __vminfp(vMinVertex, vNewPos00);
+		vMinVertex = __vminfp(vMinVertex, vNewPos01);
+		vMinVertex = __vminfp(vMinVertex, vNewPos02);
+		vMinVertex = __vminfp(vMinVertex, vNewPos03);
+		vMinVertex = __vminfp(vMinVertex, vNewPos04);
+		vMinVertex = __vminfp(vMinVertex, vNewPos05);
+		vMinVertex = __vminfp(vMinVertex, vNewPos06);
+		vMinVertex = __vminfp(vMinVertex, vNewPos07);
+		vMinVertex = __vminfp(vMinVertex, vNewPos08);
+		vMinVertex = __vminfp(vMinVertex, vNewPos09);
+		vMinVertex = __vminfp(vMinVertex, vNewPos10);
+		vMinVertex = __vminfp(vMinVertex, vNewPos11);
+		vMinVertex = __vminfp(vMinVertex, vNewPos12);
+		vMinVertex = __vminfp(vMinVertex, vNewPos13);
+		vMinVertex = __vminfp(vMinVertex, vNewPos14);
+		vMinVertex = __vminfp(vMinVertex, vNewPos15);
+
+		vMaxVertex = __vmaxfp(vMaxVertex, vNewPos00);
+		vMaxVertex = __vmaxfp(vMaxVertex, vNewPos01);
+		vMaxVertex = __vmaxfp(vMaxVertex, vNewPos02);
+		vMaxVertex = __vmaxfp(vMaxVertex, vNewPos03);
+		vMaxVertex = __vmaxfp(vMaxVertex, vNewPos04);
+		vMaxVertex = __vmaxfp(vMaxVertex, vNewPos05);
+		vMaxVertex = __vmaxfp(vMaxVertex, vNewPos06);
+		vMaxVertex = __vmaxfp(vMaxVertex, vNewPos07);
+		vMaxVertex = __vmaxfp(vMaxVertex, vNewPos08);
+		vMaxVertex = __vmaxfp(vMaxVertex, vNewPos09);
+		vMaxVertex = __vmaxfp(vMaxVertex, vNewPos10);
+		vMaxVertex = __vmaxfp(vMaxVertex, vNewPos11);
+		vMaxVertex = __vmaxfp(vMaxVertex, vNewPos12);
+		vMaxVertex = __vmaxfp(vMaxVertex, vNewPos13);
+		vMaxVertex = __vmaxfp(vMaxVertex, vNewPos14);
+		vMaxVertex = __vmaxfp(vMaxVertex, vNewPos15);
+
+
+
+		vNormal00 = __vmulfp(vNormal00, __vrsqrtefp(__vmsum3fp(vNormal00, vNormal00)));
+		vNormal01 = __vmulfp(vNormal01, __vrsqrtefp(__vmsum3fp(vNormal01, vNormal01)));
+		vNormal02 = __vmulfp(vNormal02, __vrsqrtefp(__vmsum3fp(vNormal02, vNormal02)));
+		vNormal03 = __vmulfp(vNormal03, __vrsqrtefp(__vmsum3fp(vNormal03, vNormal03)));
+		vNormal04 = __vmulfp(vNormal04, __vrsqrtefp(__vmsum3fp(vNormal04, vNormal04)));
+		vNormal05 = __vmulfp(vNormal05, __vrsqrtefp(__vmsum3fp(vNormal05, vNormal05)));
+		vNormal06 = __vmulfp(vNormal06, __vrsqrtefp(__vmsum3fp(vNormal06, vNormal06)));
+		vNormal07 = __vmulfp(vNormal07, __vrsqrtefp(__vmsum3fp(vNormal07, vNormal07)));
+		vNormal08 = __vmulfp(vNormal08, __vrsqrtefp(__vmsum3fp(vNormal08, vNormal08)));
+		vNormal09 = __vmulfp(vNormal09, __vrsqrtefp(__vmsum3fp(vNormal09, vNormal09)));
 		vNormal10 = __vmulfp(vNormal10, __vrsqrtefp(__vmsum3fp(vNormal10, vNormal10)));
 		vNormal11 = __vmulfp(vNormal11, __vrsqrtefp(__vmsum3fp(vNormal11, vNormal11)));
 		vNormal12 = __vmulfp(vNormal12, __vrsqrtefp(__vmsum3fp(vNormal12, vNormal12)));
@@ -2425,17 +2476,16 @@ void TRndClothMesh::RenderToVertexBuffer(unsigned short streamIndex, const TRndV
 		vNormal14 = __vmulfp(vNormal14, __vrsqrtefp(__vmsum3fp(vNormal14, vNormal14)));
 		vNormal15 = __vmulfp(vNormal15, __vrsqrtefp(__vmsum3fp(vNormal15, vNormal15)));
 
-
-		vTangent0 = __vmulfp(vTangent0, __vrsqrtefp(__vmsum3fp(vTangent0, vTangent0)));
-		vTangent1 = __vmulfp(vTangent1, __vrsqrtefp(__vmsum3fp(vTangent1, vTangent1)));
-		vTangent2 = __vmulfp(vTangent2, __vrsqrtefp(__vmsum3fp(vTangent2, vTangent2)));
-		vTangent3 = __vmulfp(vTangent3, __vrsqrtefp(__vmsum3fp(vTangent3, vTangent3)));
-		vTangent4 = __vmulfp(vTangent4, __vrsqrtefp(__vmsum3fp(vTangent4, vTangent4)));
-		vTangent5 = __vmulfp(vTangent5, __vrsqrtefp(__vmsum3fp(vTangent5, vTangent5)));
-		vTangent6 = __vmulfp(vTangent6, __vrsqrtefp(__vmsum3fp(vTangent6, vTangent6)));
-		vTangent7 = __vmulfp(vTangent7, __vrsqrtefp(__vmsum3fp(vTangent7, vTangent7)));
-		vTangent8 = __vmulfp(vTangent8, __vrsqrtefp(__vmsum3fp(vTangent8, vTangent8)));
-		vTangent9 = __vmulfp(vTangent9, __vrsqrtefp(__vmsum3fp(vTangent9, vTangent9)));
+		vTangent00 = __vmulfp(vTangent00, __vrsqrtefp(__vmsum3fp(vTangent00, vTangent00)));
+		vTangent01 = __vmulfp(vTangent01, __vrsqrtefp(__vmsum3fp(vTangent01, vTangent01)));
+		vTangent02 = __vmulfp(vTangent02, __vrsqrtefp(__vmsum3fp(vTangent02, vTangent02)));
+		vTangent03 = __vmulfp(vTangent03, __vrsqrtefp(__vmsum3fp(vTangent03, vTangent03)));
+		vTangent04 = __vmulfp(vTangent04, __vrsqrtefp(__vmsum3fp(vTangent04, vTangent04)));
+		vTangent05 = __vmulfp(vTangent05, __vrsqrtefp(__vmsum3fp(vTangent05, vTangent05)));
+		vTangent06 = __vmulfp(vTangent06, __vrsqrtefp(__vmsum3fp(vTangent06, vTangent06)));
+		vTangent07 = __vmulfp(vTangent07, __vrsqrtefp(__vmsum3fp(vTangent07, vTangent07)));
+		vTangent08 = __vmulfp(vTangent08, __vrsqrtefp(__vmsum3fp(vTangent08, vTangent08)));
+		vTangent09 = __vmulfp(vTangent09, __vrsqrtefp(__vmsum3fp(vTangent09, vTangent09)));
 		vTangent10 = __vmulfp(vTangent10, __vrsqrtefp(__vmsum3fp(vTangent10, vTangent10)));
 		vTangent11 = __vmulfp(vTangent11, __vrsqrtefp(__vmsum3fp(vTangent11, vTangent11)));
 		vTangent12 = __vmulfp(vTangent12, __vrsqrtefp(__vmsum3fp(vTangent12, vTangent12)));
@@ -2443,17 +2493,16 @@ void TRndClothMesh::RenderToVertexBuffer(unsigned short streamIndex, const TRndV
 		vTangent14 = __vmulfp(vTangent14, __vrsqrtefp(__vmsum3fp(vTangent14, vTangent14)));
 		vTangent15 = __vmulfp(vTangent15, __vrsqrtefp(__vmsum3fp(vTangent15, vTangent15)));
 
-
-		vBitangent0 = __vmulfp(vBitangent0, __vrsqrtefp(__vmsum3fp(vBitangent0, vBitangent0)));
-		vBitangent1 = __vmulfp(vBitangent1, __vrsqrtefp(__vmsum3fp(vBitangent1, vBitangent1)));
-		vBitangent2 = __vmulfp(vBitangent2, __vrsqrtefp(__vmsum3fp(vBitangent2, vBitangent2)));
-		vBitangent3 = __vmulfp(vBitangent3, __vrsqrtefp(__vmsum3fp(vBitangent3, vBitangent3)));
-		vBitangent4 = __vmulfp(vBitangent4, __vrsqrtefp(__vmsum3fp(vBitangent4, vBitangent4)));
-		vBitangent5 = __vmulfp(vBitangent5, __vrsqrtefp(__vmsum3fp(vBitangent5, vBitangent5)));
-		vBitangent6 = __vmulfp(vBitangent6, __vrsqrtefp(__vmsum3fp(vBitangent6, vBitangent6)));
-		vBitangent7 = __vmulfp(vBitangent7, __vrsqrtefp(__vmsum3fp(vBitangent7, vBitangent7)));
-		vBitangent8 = __vmulfp(vBitangent8, __vrsqrtefp(__vmsum3fp(vBitangent8, vBitangent8)));
-		vBitangent9 = __vmulfp(vBitangent9, __vrsqrtefp(__vmsum3fp(vBitangent9, vBitangent9)));
+		vBitangent00 = __vmulfp(vBitangent00, __vrsqrtefp(__vmsum3fp(vBitangent00, vBitangent00)));
+		vBitangent01 = __vmulfp(vBitangent01, __vrsqrtefp(__vmsum3fp(vBitangent01, vBitangent01)));
+		vBitangent02 = __vmulfp(vBitangent02, __vrsqrtefp(__vmsum3fp(vBitangent02, vBitangent02)));
+		vBitangent03 = __vmulfp(vBitangent03, __vrsqrtefp(__vmsum3fp(vBitangent03, vBitangent03)));
+		vBitangent04 = __vmulfp(vBitangent04, __vrsqrtefp(__vmsum3fp(vBitangent04, vBitangent04)));
+		vBitangent05 = __vmulfp(vBitangent05, __vrsqrtefp(__vmsum3fp(vBitangent05, vBitangent05)));
+		vBitangent06 = __vmulfp(vBitangent06, __vrsqrtefp(__vmsum3fp(vBitangent06, vBitangent06)));
+		vBitangent07 = __vmulfp(vBitangent07, __vrsqrtefp(__vmsum3fp(vBitangent07, vBitangent07)));
+		vBitangent08 = __vmulfp(vBitangent08, __vrsqrtefp(__vmsum3fp(vBitangent08, vBitangent08)));
+		vBitangent09 = __vmulfp(vBitangent09, __vrsqrtefp(__vmsum3fp(vBitangent09, vBitangent09)));
 		vBitangent10 = __vmulfp(vBitangent10, __vrsqrtefp(__vmsum3fp(vBitangent10, vBitangent10)));
 		vBitangent11 = __vmulfp(vBitangent11, __vrsqrtefp(__vmsum3fp(vBitangent11, vBitangent11)));
 		vBitangent12 = __vmulfp(vBitangent12, __vrsqrtefp(__vmsum3fp(vBitangent12, vBitangent12)));
@@ -2463,317 +2512,268 @@ void TRndClothMesh::RenderToVertexBuffer(unsigned short streamIndex, const TRndV
 
 
 
-
-		vMin = __vminfp(vMin, vPos0);
-		vMin = __vminfp(vMin, vPos1);
-		vMin = __vminfp(vMin, vPos2);
-		vMin = __vminfp(vMin, vPos3);
-		vMin = __vminfp(vMin, vPos4);
-		vMin = __vminfp(vMin, vPos5);
-		vMin = __vminfp(vMin, vPos6);
-		vMin = __vminfp(vMin, vPos7);
-		vMin = __vminfp(vMin, vPos8);
-		vMin = __vminfp(vMin, vPos9);
-		vMin = __vminfp(vMin, vPos10);
-		vMin = __vminfp(vMin, vPos11);
-		vMin = __vminfp(vMin, vPos12);
-		vMin = __vminfp(vMin, vPos13);
-		vMin = __vminfp(vMin, vPos14);
-		vMin = __vminfp(vMin, vPos15);
-
-		vMax = __vmaxfp(vMax, vPos0);
-		vMax = __vmaxfp(vMax, vPos1);
-		vMax = __vmaxfp(vMax, vPos2);
-		vMax = __vmaxfp(vMax, vPos3);
-		vMax = __vmaxfp(vMax, vPos4);
-		vMax = __vmaxfp(vMax, vPos5);
-		vMax = __vmaxfp(vMax, vPos6);
-		vMax = __vmaxfp(vMax, vPos7);
-		vMax = __vmaxfp(vMax, vPos8);
-		vMax = __vmaxfp(vMax, vPos9);
-		vMax = __vmaxfp(vMax, vPos10);
-		vMax = __vmaxfp(vMax, vPos11);
-		vMax = __vmaxfp(vMax, vPos12);
-		vMax = __vmaxfp(vMax, vPos13);
-		vMax = __vmaxfp(vMax, vPos14);
-		vMax = __vmaxfp(vMax, vPos15);
+		__vector4 vAO_00 = __vspltw(__loadunalignedvector(pOutVertBuffer + (v00 + normalAndAOOffset)), 0);
+		__vector4 vAO_01 = __vspltw(__loadunalignedvector(pOutVertBuffer + (v01 + normalAndAOOffset)), 0);
+		__vector4 vAO_02 = __vspltw(__loadunalignedvector(pOutVertBuffer + (v02 + normalAndAOOffset)), 0);
+		__vector4 vAO_03 = __vspltw(__loadunalignedvector(pOutVertBuffer + (v03 + normalAndAOOffset)), 0);
+		__vector4 vAO_04 = __vspltw(__loadunalignedvector(pOutVertBuffer + (v04 + normalAndAOOffset)), 0);
+		__vector4 vAO_05 = __vspltw(__loadunalignedvector(pOutVertBuffer + (v05 + normalAndAOOffset)), 0);
+		__vector4 vAO_06 = __vspltw(__loadunalignedvector(pOutVertBuffer + (v06 + normalAndAOOffset)), 0);
+		__vector4 vAO_07 = __vspltw(__loadunalignedvector(pOutVertBuffer + (v07 + normalAndAOOffset)), 0);
+		__vector4 vAO_08 = __vspltw(__loadunalignedvector(pOutVertBuffer + (v08 + normalAndAOOffset)), 0);
+		__vector4 vAO_09 = __vspltw(__loadunalignedvector(pOutVertBuffer + (v09 + normalAndAOOffset)), 0);
+		__vector4 vAO_10 = __vspltw(__loadunalignedvector(pOutVertBuffer + (v10 + normalAndAOOffset)), 0);
+		__vector4 vAO_11 = __vspltw(__loadunalignedvector(pOutVertBuffer + (v11 + normalAndAOOffset)), 0);
+		__vector4 vAO_12 = __vspltw(__loadunalignedvector(pOutVertBuffer + (v12 + normalAndAOOffset)), 0);
+		__vector4 vAO_13 = __vspltw(__loadunalignedvector(pOutVertBuffer + (v13 + normalAndAOOffset)), 0);
+		__vector4 vAO_14 = __vspltw(__loadunalignedvector(pOutVertBuffer + (v14 + normalAndAOOffset)), 0);
+		__vector4 vAO_15 = __vspltw(__loadunalignedvector(pOutVertBuffer + (v15 + normalAndAOOffset)), 0);
 
 
-		__vector4 vAO0 = __loadunalignedvector(pOutVertBuffer + normalOffset + v0);
-		__vector4 vAO1 = __loadunalignedvector(pOutVertBuffer + normalOffset + v1);
-		__vector4 vAO2 = __loadunalignedvector(pOutVertBuffer + normalOffset + v2);
-		__vector4 vAO3 = __loadunalignedvector(pOutVertBuffer + normalOffset + v3);
-		__vector4 vAO4 = __loadunalignedvector(pOutVertBuffer + normalOffset + v4);
-		__vector4 vAO5 = __loadunalignedvector(pOutVertBuffer + normalOffset + v5);
-		__vector4 vAO6 = __loadunalignedvector(pOutVertBuffer + normalOffset + v6);
-		__vector4 vAO7 = __loadunalignedvector(pOutVertBuffer + normalOffset + v7);
-		__vector4 vAO8 = __loadunalignedvector(pOutVertBuffer + normalOffset + v8);
-		__vector4 vAO9 = __loadunalignedvector(pOutVertBuffer + normalOffset + v9);
-		__vector4 vAO10 = __loadunalignedvector(pOutVertBuffer + normalOffset + v10);
-		__vector4 vAO11 = __loadunalignedvector(pOutVertBuffer + normalOffset + v11);
-		__vector4 vAO12 = __loadunalignedvector(pOutVertBuffer + normalOffset + v12);
-		__vector4 vAO13 = __loadunalignedvector(pOutVertBuffer + normalOffset + v13);
-		__vector4 vAO14 = __loadunalignedvector(pOutVertBuffer + normalOffset + v14);
-		__vector4 vAO15 = __loadunalignedvector(pOutVertBuffer + normalOffset + v15);
 
 
-		vAO0 = __vsrw(__vspltw(vAO0, 0), vShift);
-		vAO1 = __vsrw(__vspltw(vAO1, 0), vShift);
-		vAO2 = __vsrw(__vspltw(vAO2, 0), vShift);
-		vAO3 = __vsrw(__vspltw(vAO3, 0), vShift);
-		vAO4 = __vsrw(__vspltw(vAO4, 0), vShift);
-		vAO5 = __vsrw(__vspltw(vAO5, 0), vShift);
-		vAO6 = __vsrw(__vspltw(vAO6, 0), vShift);
-		vAO7 = __vsrw(__vspltw(vAO7, 0), vShift);
-		vAO8 = __vsrw(__vspltw(vAO8, 0), vShift);
-		vAO9 = __vsrw(__vspltw(vAO9, 0), vShift);
-		vAO10 = __vsrw(__vspltw(vAO10, 0), vShift);
-		vAO11 = __vsrw(__vspltw(vAO11, 0), vShift);
-		vAO12 = __vsrw(__vspltw(vAO12, 0), vShift);
-		vAO13 = __vsrw(__vspltw(vAO13, 0), vShift);
-		vAO14 = __vsrw(__vspltw(vAO14, 0), vShift);
-		vAO15 = __vsrw(__vspltw(vAO15, 0), vShift);
+		vAO_00 = __vmulfp(__vcfux(__vand(__vsrw(vAO_00, vAOShift), vAOMask), 0), vAOScale);
+		vAO_01 = __vmulfp(__vcfux(__vand(__vsrw(vAO_01, vAOShift), vAOMask), 0), vAOScale);
+		vAO_02 = __vmulfp(__vcfux(__vand(__vsrw(vAO_02, vAOShift), vAOMask), 0), vAOScale);
+		vAO_03 = __vmulfp(__vcfux(__vand(__vsrw(vAO_03, vAOShift), vAOMask), 0), vAOScale);
+		vAO_04 = __vmulfp(__vcfux(__vand(__vsrw(vAO_04, vAOShift), vAOMask), 0), vAOScale);
+		vAO_05 = __vmulfp(__vcfux(__vand(__vsrw(vAO_05, vAOShift), vAOMask), 0), vAOScale);
+		vAO_06 = __vmulfp(__vcfux(__vand(__vsrw(vAO_06, vAOShift), vAOMask), 0), vAOScale);
+		vAO_07 = __vmulfp(__vcfux(__vand(__vsrw(vAO_07, vAOShift), vAOMask), 0), vAOScale);
+		vAO_08 = __vmulfp(__vcfux(__vand(__vsrw(vAO_08, vAOShift), vAOMask), 0), vAOScale);
+		vAO_09 = __vmulfp(__vcfux(__vand(__vsrw(vAO_09, vAOShift), vAOMask), 0), vAOScale);
+		vAO_10 = __vmulfp(__vcfux(__vand(__vsrw(vAO_10, vAOShift), vAOMask), 0), vAOScale);
+		vAO_11 = __vmulfp(__vcfux(__vand(__vsrw(vAO_11, vAOShift), vAOMask), 0), vAOScale);
+		vAO_12 = __vmulfp(__vcfux(__vand(__vsrw(vAO_12, vAOShift), vAOMask), 0), vAOScale);
+		vAO_13 = __vmulfp(__vcfux(__vand(__vsrw(vAO_13, vAOShift), vAOMask), 0), vAOScale);
+		vAO_14 = __vmulfp(__vcfux(__vand(__vsrw(vAO_14, vAOShift), vAOMask), 0), vAOScale);
+		vAO_15 = __vmulfp(__vcfux(__vand(__vsrw(vAO_15, vAOShift), vAOMask), 0), vAOScale);
 
 
-		vAO0 = __vmulfp(__vcfux(__vand(vAO0, vMask), 0), vAOScale);
-		vAO1 = __vmulfp(__vcfux(__vand(vAO1, vMask), 0), vAOScale);
-		vAO2 = __vmulfp(__vcfux(__vand(vAO2, vMask), 0), vAOScale);
-		vAO3 = __vmulfp(__vcfux(__vand(vAO3, vMask), 0), vAOScale);
-		vAO4 = __vmulfp(__vcfux(__vand(vAO4, vMask), 0), vAOScale);
-		vAO5 = __vmulfp(__vcfux(__vand(vAO5, vMask), 0), vAOScale);
-		vAO6 = __vmulfp(__vcfux(__vand(vAO6, vMask), 0), vAOScale);
-		vAO7 = __vmulfp(__vcfux(__vand(vAO7, vMask), 0), vAOScale);
-		vAO8 = __vmulfp(__vcfux(__vand(vAO8, vMask), 0), vAOScale);
-		vAO9 = __vmulfp(__vcfux(__vand(vAO9, vMask), 0), vAOScale);
-		vAO10 = __vmulfp(__vcfux(__vand(vAO10, vMask), 0), vAOScale);
-		vAO11 = __vmulfp(__vcfux(__vand(vAO11, vMask), 0), vAOScale);
-		vAO12 = __vmulfp(__vcfux(__vand(vAO12, vMask), 0), vAOScale);
-		vAO13 = __vmulfp(__vcfux(__vand(vAO13, vMask), 0), vAOScale);
-		vAO14 = __vmulfp(__vcfux(__vand(vAO14, vMask), 0), vAOScale);
-		vAO15 = __vmulfp(__vcfux(__vand(vAO15, vMask), 0), vAOScale);
+		vNormal00 = __vrlimi(vNormal00, vAO_00, 1, 0);
+		vNormal01 = __vrlimi(vNormal01, vAO_01, 1, 0);
+		vNormal02 = __vrlimi(vNormal02, vAO_02, 1, 0);
+		vNormal03 = __vrlimi(vNormal03, vAO_03, 1, 0);
+		vNormal04 = __vrlimi(vNormal04, vAO_04, 1, 0);
+		vNormal05 = __vrlimi(vNormal05, vAO_05, 1, 0);
+		vNormal06 = __vrlimi(vNormal06, vAO_06, 1, 0);
+		vNormal07 = __vrlimi(vNormal07, vAO_07, 1, 0);
+		vNormal08 = __vrlimi(vNormal08, vAO_08, 1, 0);
+		vNormal09 = __vrlimi(vNormal09, vAO_09, 1, 0);
+		vNormal10 = __vrlimi(vNormal10, vAO_10, 1, 0);
+		vNormal11 = __vrlimi(vNormal11, vAO_11, 1, 0);
+		vNormal12 = __vrlimi(vNormal12, vAO_12, 1, 0);
+		vNormal13 = __vrlimi(vNormal13, vAO_13, 1, 0);
+		vNormal14 = __vrlimi(vNormal14, vAO_14, 1, 0);
+		vNormal15 = __vrlimi(vNormal15, vAO_15, 1, 0);
 
 
-		vNormal0 = __vrlimi(vNormal0, vAO0, 1, 0);
-		vNormal1 = __vrlimi(vNormal1, vAO1, 1, 0);
-		vNormal2 = __vrlimi(vNormal2, vAO2, 1, 0);
-		vNormal3 = __vrlimi(vNormal3, vAO3, 1, 0);
-		vNormal4 = __vrlimi(vNormal4, vAO4, 1, 0);
-		vNormal5 = __vrlimi(vNormal5, vAO5, 1, 0);
-		vNormal6 = __vrlimi(vNormal6, vAO6, 1, 0);
-		vNormal7 = __vrlimi(vNormal7, vAO7, 1, 0);
-		vNormal8 = __vrlimi(vNormal8, vAO8, 1, 0);
-		vNormal9 = __vrlimi(vNormal9, vAO9, 1, 0);
-		vNormal10 = __vrlimi(vNormal10, vAO10, 1, 0);
-		vNormal11 = __vrlimi(vNormal11, vAO11, 1, 0);
-		vNormal12 = __vrlimi(vNormal12, vAO12, 1, 0);
-		vNormal13 = __vrlimi(vNormal13, vAO13, 1, 0);
-		vNormal14 = __vrlimi(vNormal14, vAO14, 1, 0);
-		vNormal15 = __vrlimi(vNormal15, vAO15, 1, 0);
+		__vector4 vPackedNormal00, vPackedTangent00, vPackedBitangent00;
+		__vector4 vPackedNormal01, vPackedTangent01, vPackedBitangent01;
+		__vector4 vPackedNormal02, vPackedTangent02, vPackedBitangent02;
+		__vector4 vPackedNormal03, vPackedTangent03, vPackedBitangent03;
+		__vector4 vPackedNormal04, vPackedTangent04, vPackedBitangent04;
+		__vector4 vPackedNormal05, vPackedTangent05, vPackedBitangent05;
+		__vector4 vPackedNormal06, vPackedTangent06, vPackedBitangent06;
+		__vector4 vPackedNormal07, vPackedTangent07, vPackedBitangent07;
+		__vector4 vPackedNormal08, vPackedTangent08, vPackedBitangent08;
+		__vector4 vPackedNormal09, vPackedTangent09, vPackedBitangent09;
+		__vector4 vPackedNormal10, vPackedTangent10, vPackedBitangent10;
+		__vector4 vPackedNormal11, vPackedTangent11, vPackedBitangent11;
+		__vector4 vPackedNormal12, vPackedTangent12, vPackedBitangent12;
+		__vector4 vPackedNormal13, vPackedTangent13, vPackedBitangent13;
+		__vector4 vPackedNormal14, vPackedTangent14, vPackedBitangent14;
+		__vector4 vPackedNormal15, vPackedTangent15, vPackedBitangent15;
 
 
-		__vector4 vPackedNormal0 = PackClothBasis(vNormal0);
-		__vector4 vPackedNormal1 = PackClothBasis(vNormal1);
-		__vector4 vPackedNormal2 = PackClothBasis(vNormal2);
-		__vector4 vPackedNormal3 = PackClothBasis(vNormal3);
-		__vector4 vPackedNormal4 = PackClothBasis(vNormal4);
-		__vector4 vPackedNormal5 = PackClothBasis(vNormal5);
-		__vector4 vPackedNormal6 = PackClothBasis(vNormal6);
-		__vector4 vPackedNormal7 = PackClothBasis(vNormal7);
-		__vector4 vPackedNormal8 = PackClothBasis(vNormal8);
-		__vector4 vPackedNormal9 = PackClothBasis(vNormal9);
-		__vector4 vPackedNormal10 = PackClothBasis(vNormal10);
-		__vector4 vPackedNormal11 = PackClothBasis(vNormal11);
-		__vector4 vPackedNormal12 = PackClothBasis(vNormal12);
-		__vector4 vPackedNormal13 = PackClothBasis(vNormal13);
-		__vector4 vPackedNormal14 = PackClothBasis(vNormal14);
-		__vector4 vPackedNormal15 = PackClothBasis(vNormal15);
+		PACK_CLOTH_BASIS(vNormal00, vPackedNormal00);
+		PACK_CLOTH_BASIS(vNormal01, vPackedNormal01);
+		PACK_CLOTH_BASIS(vNormal02, vPackedNormal02);
+		PACK_CLOTH_BASIS(vNormal03, vPackedNormal03);
+		PACK_CLOTH_BASIS(vNormal04, vPackedNormal04);
+		PACK_CLOTH_BASIS(vNormal05, vPackedNormal05);
+		PACK_CLOTH_BASIS(vNormal06, vPackedNormal06);
+		PACK_CLOTH_BASIS(vNormal07, vPackedNormal07);
+		PACK_CLOTH_BASIS(vNormal08, vPackedNormal08);
+		PACK_CLOTH_BASIS(vNormal09, vPackedNormal09);
+		PACK_CLOTH_BASIS(vNormal10, vPackedNormal10);
+		PACK_CLOTH_BASIS(vNormal11, vPackedNormal11);
+		PACK_CLOTH_BASIS(vNormal12, vPackedNormal12);
+		PACK_CLOTH_BASIS(vNormal13, vPackedNormal13);
+		PACK_CLOTH_BASIS(vNormal14, vPackedNormal14);
+		PACK_CLOTH_BASIS(vNormal15, vPackedNormal15);
+
+		PACK_CLOTH_BASIS(vTangent00, vPackedTangent00);
+		PACK_CLOTH_BASIS(vTangent01, vPackedTangent01);
+		PACK_CLOTH_BASIS(vTangent02, vPackedTangent02);
+		PACK_CLOTH_BASIS(vTangent03, vPackedTangent03);
+		PACK_CLOTH_BASIS(vTangent04, vPackedTangent04);
+		PACK_CLOTH_BASIS(vTangent05, vPackedTangent05);
+		PACK_CLOTH_BASIS(vTangent06, vPackedTangent06);
+		PACK_CLOTH_BASIS(vTangent07, vPackedTangent07);
+		PACK_CLOTH_BASIS(vTangent08, vPackedTangent08);
+		PACK_CLOTH_BASIS(vTangent09, vPackedTangent09);
+		PACK_CLOTH_BASIS(vTangent10, vPackedTangent10);
+		PACK_CLOTH_BASIS(vTangent11, vPackedTangent11);
+		PACK_CLOTH_BASIS(vTangent12, vPackedTangent12);
+		PACK_CLOTH_BASIS(vTangent13, vPackedTangent13);
+		PACK_CLOTH_BASIS(vTangent14, vPackedTangent14);
+		PACK_CLOTH_BASIS(vTangent15, vPackedTangent15);
+
+		PACK_CLOTH_BASIS(vBitangent00, vPackedBitangent00);
+		PACK_CLOTH_BASIS(vBitangent01, vPackedBitangent01);
+		PACK_CLOTH_BASIS(vBitangent02, vPackedBitangent02);
+		PACK_CLOTH_BASIS(vBitangent03, vPackedBitangent03);
+		PACK_CLOTH_BASIS(vBitangent04, vPackedBitangent04);
+		PACK_CLOTH_BASIS(vBitangent05, vPackedBitangent05);
+		PACK_CLOTH_BASIS(vBitangent06, vPackedBitangent06);
+		PACK_CLOTH_BASIS(vBitangent07, vPackedBitangent07);
+		PACK_CLOTH_BASIS(vBitangent08, vPackedBitangent08);
+		PACK_CLOTH_BASIS(vBitangent09, vPackedBitangent09);
+		PACK_CLOTH_BASIS(vBitangent10, vPackedBitangent10);
+		PACK_CLOTH_BASIS(vBitangent11, vPackedBitangent11);
+		PACK_CLOTH_BASIS(vBitangent12, vPackedBitangent12);
+		PACK_CLOTH_BASIS(vBitangent13, vPackedBitangent13);
+		PACK_CLOTH_BASIS(vBitangent14, vPackedBitangent14);
+		PACK_CLOTH_BASIS(vBitangent15, vPackedBitangent15);
 
 
-		__vector4 vPackedTangent0 = PackClothBasis(vTangent0);
-		__vector4 vPackedTangent1 = PackClothBasis(vTangent1);
-		__vector4 vPackedTangent2 = PackClothBasis(vTangent2);
-		__vector4 vPackedTangent3 = PackClothBasis(vTangent3);
-		__vector4 vPackedTangent4 = PackClothBasis(vTangent4);
-		__vector4 vPackedTangent5 = PackClothBasis(vTangent5);
-		__vector4 vPackedTangent6 = PackClothBasis(vTangent6);
-		__vector4 vPackedTangent7 = PackClothBasis(vTangent7);
-		__vector4 vPackedTangent8 = PackClothBasis(vTangent8);
-		__vector4 vPackedTangent9 = PackClothBasis(vTangent9);
-		__vector4 vPackedTangent10 = PackClothBasis(vTangent10);
-		__vector4 vPackedTangent11 = PackClothBasis(vTangent11);
-		__vector4 vPackedTangent12 = PackClothBasis(vTangent12);
-		__vector4 vPackedTangent13 = PackClothBasis(vTangent13);
-		__vector4 vPackedTangent14 = PackClothBasis(vTangent14);
-		__vector4 vPackedTangent15 = PackClothBasis(vTangent15);
 
 
-		__vector4 vPackedBitangent0 = PackClothBasis(vBitangent0);
-		__vector4 vPackedBitangent1 = PackClothBasis(vBitangent1);
-		__vector4 vPackedBitangent2 = PackClothBasis(vBitangent2);
-		__vector4 vPackedBitangent3 = PackClothBasis(vBitangent3);
-		__vector4 vPackedBitangent4 = PackClothBasis(vBitangent4);
-		__vector4 vPackedBitangent5 = PackClothBasis(vBitangent5);
-		__vector4 vPackedBitangent6 = PackClothBasis(vBitangent6);
-		__vector4 vPackedBitangent7 = PackClothBasis(vBitangent7);
-		__vector4 vPackedBitangent8 = PackClothBasis(vBitangent8);
-		__vector4 vPackedBitangent9 = PackClothBasis(vBitangent9);
-		__vector4 vPackedBitangent10 = PackClothBasis(vBitangent10);
-		__vector4 vPackedBitangent11 = PackClothBasis(vBitangent11);
-		__vector4 vPackedBitangent12 = PackClothBasis(vBitangent12);
-		__vector4 vPackedBitangent13 = PackClothBasis(vBitangent13);
-		__vector4 vPackedBitangent14 = PackClothBasis(vBitangent14);
-		__vector4 vPackedBitangent15 = PackClothBasis(vBitangent15);
+		vNewPos00 = __vrlimi(vNewPos00, vPackedNormal00, 1, 0);
+		vNewPos01 = __vrlimi(vNewPos01, vPackedNormal01, 1, 0);
+		vNewPos02 = __vrlimi(vNewPos02, vPackedNormal02, 1, 0);
+		vNewPos03 = __vrlimi(vNewPos03, vPackedNormal03, 1, 0);
+		vNewPos04 = __vrlimi(vNewPos04, vPackedNormal04, 1, 0);
+		vNewPos05 = __vrlimi(vNewPos05, vPackedNormal05, 1, 0);
+		vNewPos06 = __vrlimi(vNewPos06, vPackedNormal06, 1, 0);
+		vNewPos07 = __vrlimi(vNewPos07, vPackedNormal07, 1, 0);
+		vNewPos08 = __vrlimi(vNewPos08, vPackedNormal08, 1, 0);
+		vNewPos09 = __vrlimi(vNewPos09, vPackedNormal09, 1, 0);
+		vNewPos10 = __vrlimi(vNewPos10, vPackedNormal10, 1, 0);
+		vNewPos11 = __vrlimi(vNewPos11, vPackedNormal11, 1, 0);
+		vNewPos12 = __vrlimi(vNewPos12, vPackedNormal12, 1, 0);
+		vNewPos13 = __vrlimi(vNewPos13, vPackedNormal13, 1, 0);
+		vNewPos14 = __vrlimi(vNewPos14, vPackedNormal14, 1, 0);
+		vNewPos15 = __vrlimi(vNewPos15, vPackedNormal15, 1, 0);
 
 
-		vPos0 = __vrlimi(vPos0, vPackedNormal0, 1, 0);
-		vPos1 = __vrlimi(vPos1, vPackedNormal1, 1, 0);
-		vPos2 = __vrlimi(vPos2, vPackedNormal2, 1, 0);
-		vPos3 = __vrlimi(vPos3, vPackedNormal3, 1, 0);
-		vPos4 = __vrlimi(vPos4, vPackedNormal4, 1, 0);
-		vPos5 = __vrlimi(vPos5, vPackedNormal5, 1, 0);
-		vPos6 = __vrlimi(vPos6, vPackedNormal6, 1, 0);
-		vPos7 = __vrlimi(vPos7, vPackedNormal7, 1, 0);
-		vPos8 = __vrlimi(vPos8, vPackedNormal8, 1, 0);
-		vPos9 = __vrlimi(vPos9, vPackedNormal9, 1, 0);
-		vPos10 = __vrlimi(vPos10, vPackedNormal10, 1, 0);
-		vPos11 = __vrlimi(vPos11, vPackedNormal11, 1, 0);
-		vPos12 = __vrlimi(vPos12, vPackedNormal12, 1, 0);
-		vPos13 = __vrlimi(vPos13, vPackedNormal13, 1, 0);
-		vPos14 = __vrlimi(vPos14, vPackedNormal14, 1, 0);
-		vPos15 = __vrlimi(vPos15, vPackedNormal15, 1, 0);
 
-
-		__storeunalignedvector(vPos0, pOutVertBuffer + posOffset + v0);
-		__storeunalignedvector(vPos1, pOutVertBuffer + posOffset + v1);
-		__storeunalignedvector(vPos2, pOutVertBuffer + posOffset + v2);
-		__storeunalignedvector(vPos3, pOutVertBuffer + posOffset + v3);
-		__storeunalignedvector(vPos4, pOutVertBuffer + posOffset + v4);
-		__storeunalignedvector(vPos5, pOutVertBuffer + posOffset + v5);
-		__storeunalignedvector(vPos6, pOutVertBuffer + posOffset + v6);
-		__storeunalignedvector(vPos7, pOutVertBuffer + posOffset + v7);
-		__storeunalignedvector(vPos8, pOutVertBuffer + posOffset + v8);
-		__storeunalignedvector(vPos9, pOutVertBuffer + posOffset + v9);
-		__storeunalignedvector(vPos10, pOutVertBuffer + posOffset + v10);
-		__storeunalignedvector(vPos11, pOutVertBuffer + posOffset + v11);
-		__storeunalignedvector(vPos12, pOutVertBuffer + posOffset + v12);
-		__storeunalignedvector(vPos13, pOutVertBuffer + posOffset + v13);
-		__storeunalignedvector(vPos14, pOutVertBuffer + posOffset + v14);
-		__storeunalignedvector(vPos15, pOutVertBuffer + posOffset + v15);
-
-
-		__stvewx(vPackedTangent0, pOutVertBuffer, tangentOffset + v0);
-		__stvewx(vPackedTangent1, pOutVertBuffer, tangentOffset + v1);
-		__stvewx(vPackedTangent2, pOutVertBuffer, tangentOffset + v2);
-		__stvewx(vPackedTangent3, pOutVertBuffer, tangentOffset + v3);
-		__stvewx(vPackedTangent4, pOutVertBuffer, tangentOffset + v4);
-		__stvewx(vPackedTangent5, pOutVertBuffer, tangentOffset + v5);
-		__stvewx(vPackedTangent6, pOutVertBuffer, tangentOffset + v6);
-		__stvewx(vPackedTangent7, pOutVertBuffer, tangentOffset + v7);
-		__stvewx(vPackedTangent8, pOutVertBuffer, tangentOffset + v8);
-		__stvewx(vPackedTangent9, pOutVertBuffer, tangentOffset + v9);
-		__stvewx(vPackedTangent10, pOutVertBuffer, tangentOffset + v10);
-		__stvewx(vPackedTangent11, pOutVertBuffer, tangentOffset + v11);
-		__stvewx(vPackedTangent12, pOutVertBuffer, tangentOffset + v12);
-		__stvewx(vPackedTangent13, pOutVertBuffer, tangentOffset + v13);
-		__stvewx(vPackedTangent14, pOutVertBuffer, tangentOffset + v14);
-		__stvewx(vPackedTangent15, pOutVertBuffer, tangentOffset + v15);
-
-
-		__stvewx(vPackedBitangent0, pOutVertBuffer, bitangentOffset + v0);
-		__stvewx(vPackedBitangent1, pOutVertBuffer, bitangentOffset + v1);
-		__stvewx(vPackedBitangent2, pOutVertBuffer, bitangentOffset + v2);
-		__stvewx(vPackedBitangent3, pOutVertBuffer, bitangentOffset + v3);
-		__stvewx(vPackedBitangent4, pOutVertBuffer, bitangentOffset + v4);
-		__stvewx(vPackedBitangent5, pOutVertBuffer, bitangentOffset + v5);
-		__stvewx(vPackedBitangent6, pOutVertBuffer, bitangentOffset + v6);
-		__stvewx(vPackedBitangent7, pOutVertBuffer, bitangentOffset + v7);
-		__stvewx(vPackedBitangent8, pOutVertBuffer, bitangentOffset + v8);
-		__stvewx(vPackedBitangent9, pOutVertBuffer, bitangentOffset + v9);
-		__stvewx(vPackedBitangent10, pOutVertBuffer, bitangentOffset + v10);
-		__stvewx(vPackedBitangent11, pOutVertBuffer, bitangentOffset + v11);
-		__stvewx(vPackedBitangent12, pOutVertBuffer, bitangentOffset + v12);
-		__stvewx(vPackedBitangent13, pOutVertBuffer, bitangentOffset + v13);
-		__stvewx(vPackedBitangent14, pOutVertBuffer, bitangentOffset + v14);
-		__stvewx(vPackedBitangent15, pOutVertBuffer, bitangentOffset + v15);
-
-
-		__stvx(vNormal0, pNormals + 0, 0);
-		__stvx(vNormal1, pNormals + 1, 0);
-		__stvx(vNormal2, pNormals + 2, 0);
-		__stvx(vNormal3, pNormals + 3, 0);
-		__stvx(vNormal4, pNormals + 4, 0);
-		__stvx(vNormal5, pNormals + 5, 0);
-		__stvx(vNormal6, pNormals + 6, 0);
-		__stvx(vNormal7, pNormals + 7, 0);
-		__stvx(vNormal8, pNormals + 8, 0);
-		__stvx(vNormal9, pNormals + 9, 0);
-		__stvx(vNormal10, pNormals + 10, 0);
-		__stvx(vNormal11, pNormals + 11, 0);
-		__stvx(vNormal12, pNormals + 12, 0);
-		__stvx(vNormal13, pNormals + 13, 0);
-		__stvx(vNormal14, pNormals + 14, 0);
-		__stvx(vNormal15, pNormals + 15, 0);
-
-
-		__stvx(vTangent0, pTangents + 0, 0);
-		__stvx(vTangent1, pTangents + 1, 0);
-		__stvx(vTangent2, pTangents + 2, 0);
-		__stvx(vTangent3, pTangents + 3, 0);
-		__stvx(vTangent4, pTangents + 4, 0);
-		__stvx(vTangent5, pTangents + 5, 0);
-		__stvx(vTangent6, pTangents + 6, 0);
-		__stvx(vTangent7, pTangents + 7, 0);
-		__stvx(vTangent8, pTangents + 8, 0);
-		__stvx(vTangent9, pTangents + 9, 0);
-		__stvx(vTangent10, pTangents + 10, 0);
-		__stvx(vTangent11, pTangents + 11, 0);
-		__stvx(vTangent12, pTangents + 12, 0);
-		__stvx(vTangent13, pTangents + 13, 0);
-		__stvx(vTangent14, pTangents + 14, 0);
-		__stvx(vTangent15, pTangents + 15, 0);
-
-
-		__stvx(vBitangent0, pBitangents + 0, 0);
-		__stvx(vBitangent1, pBitangents + 1, 0);
-		__stvx(vBitangent2, pBitangents + 2, 0);
-		__stvx(vBitangent3, pBitangents + 3, 0);
-		__stvx(vBitangent4, pBitangents + 4, 0);
-		__stvx(vBitangent5, pBitangents + 5, 0);
-		__stvx(vBitangent6, pBitangents + 6, 0);
-		__stvx(vBitangent7, pBitangents + 7, 0);
-		__stvx(vBitangent8, pBitangents + 8, 0);
-		__stvx(vBitangent9, pBitangents + 9, 0);
-		__stvx(vBitangent10, pBitangents + 10, 0);
-		__stvx(vBitangent11, pBitangents + 11, 0);
-		__stvx(vBitangent12, pBitangents + 12, 0);
-		__stvx(vBitangent13, pBitangents + 13, 0);
-		__stvx(vBitangent14, pBitangents + 14, 0);
-		__stvx(vBitangent15, pBitangents + 15, 0);
+		STORE_CLOTH_VERTEX(vNewPos00, pOutVertBuffer + v00, positionOffset);
+		STORE_CLOTH_VERTEX(vNewPos01, pOutVertBuffer + v01, positionOffset);
+		STORE_CLOTH_VERTEX(vNewPos02, pOutVertBuffer + v02, positionOffset);
+		STORE_CLOTH_VERTEX(vNewPos03, pOutVertBuffer + v03, positionOffset);
+		STORE_CLOTH_VERTEX(vNewPos04, pOutVertBuffer + v04, positionOffset);
+		STORE_CLOTH_VERTEX(vNewPos05, pOutVertBuffer + v05, positionOffset);
+		STORE_CLOTH_VERTEX(vNewPos06, pOutVertBuffer + v06, positionOffset);
+		STORE_CLOTH_VERTEX(vNewPos07, pOutVertBuffer + v07, positionOffset);
+		STORE_CLOTH_VERTEX(vNewPos08, pOutVertBuffer + v08, positionOffset);
+		STORE_CLOTH_VERTEX(vNewPos09, pOutVertBuffer + v09, positionOffset);
+		STORE_CLOTH_VERTEX(vNewPos10, pOutVertBuffer + v10, positionOffset);
+		STORE_CLOTH_VERTEX(vNewPos11, pOutVertBuffer + v11, positionOffset);
+		STORE_CLOTH_VERTEX(vNewPos12, pOutVertBuffer + v12, positionOffset);
+		STORE_CLOTH_VERTEX(vNewPos13, pOutVertBuffer + v13, positionOffset);
+		STORE_CLOTH_VERTEX(vNewPos14, pOutVertBuffer + v14, positionOffset);
+		STORE_CLOTH_VERTEX(vNewPos15, pOutVertBuffer + v15, positionOffset);
 
 
 
 
 
+		__stvewx(vPackedTangent00, pOutVertBuffer + v00 + tangentOffset, 0);
+		__stvewx(vPackedTangent01, pOutVertBuffer + v01 + tangentOffset, 0);
+		__stvewx(vPackedTangent02, pOutVertBuffer + v02 + tangentOffset, 0);
+		__stvewx(vPackedTangent03, pOutVertBuffer + v03 + tangentOffset, 0);
+		__stvewx(vPackedTangent04, pOutVertBuffer + v04 + tangentOffset, 0);
+		__stvewx(vPackedTangent05, pOutVertBuffer + v05 + tangentOffset, 0);
+		__stvewx(vPackedTangent06, pOutVertBuffer + v06 + tangentOffset, 0);
+		__stvewx(vPackedTangent07, pOutVertBuffer + v07 + tangentOffset, 0);
+		__stvewx(vPackedTangent08, pOutVertBuffer + v08 + tangentOffset, 0);
+		__stvewx(vPackedTangent09, pOutVertBuffer + v09 + tangentOffset, 0);
+		__stvewx(vPackedTangent10, pOutVertBuffer + v10 + tangentOffset, 0);
+		__stvewx(vPackedTangent11, pOutVertBuffer + v11 + tangentOffset, 0);
+		__stvewx(vPackedTangent12, pOutVertBuffer + v12 + tangentOffset, 0);
+		__stvewx(vPackedTangent13, pOutVertBuffer + v13 + tangentOffset, 0);
+		__stvewx(vPackedTangent14, pOutVertBuffer + v14 + tangentOffset, 0);
+		__stvewx(vPackedTangent15, pOutVertBuffer + v15 + tangentOffset, 0);
+
+		__stvewx(vPackedBitangent00, pOutVertBuffer + v00 + bitangentOffset, 0);
+		__stvewx(vPackedBitangent01, pOutVertBuffer + v01 + bitangentOffset, 0);
+		__stvewx(vPackedBitangent02, pOutVertBuffer + v02 + bitangentOffset, 0);
+		__stvewx(vPackedBitangent03, pOutVertBuffer + v03 + bitangentOffset, 0);
+		__stvewx(vPackedBitangent04, pOutVertBuffer + v04 + bitangentOffset, 0);
+		__stvewx(vPackedBitangent05, pOutVertBuffer + v05 + bitangentOffset, 0);
+		__stvewx(vPackedBitangent06, pOutVertBuffer + v06 + bitangentOffset, 0);
+		__stvewx(vPackedBitangent07, pOutVertBuffer + v07 + bitangentOffset, 0);
+		__stvewx(vPackedBitangent08, pOutVertBuffer + v08 + bitangentOffset, 0);
+		__stvewx(vPackedBitangent09, pOutVertBuffer + v09 + bitangentOffset, 0);
+		__stvewx(vPackedBitangent10, pOutVertBuffer + v10 + bitangentOffset, 0);
+		__stvewx(vPackedBitangent11, pOutVertBuffer + v11 + bitangentOffset, 0);
+		__stvewx(vPackedBitangent12, pOutVertBuffer + v12 + bitangentOffset, 0);
+		__stvewx(vPackedBitangent13, pOutVertBuffer + v13 + bitangentOffset, 0);
+		__stvewx(vPackedBitangent14, pOutVertBuffer + v14 + bitangentOffset, 0);
+		__stvewx(vPackedBitangent15, pOutVertBuffer + v15 + bitangentOffset, 0);
 
 
 
+		__stvx(vNormal00, pNormals, byteOffsetToNormal00);
+		__stvx(vNormal01, pNormals, byteOffsetToNormal01);
+		__stvx(vNormal02, pNormals, byteOffsetToNormal02);
+		__stvx(vNormal03, pNormals, byteOffsetToNormal03);
+		__stvx(vNormal04, pNormals, byteOffsetToNormal04);
+		__stvx(vNormal05, pNormals, byteOffsetToNormal05);
+		__stvx(vNormal06, pNormals, byteOffsetToNormal06);
+		__stvx(vNormal07, pNormals, byteOffsetToNormal07);
+		__stvx(vNormal08, pNormals, byteOffsetToNormal08);
+		__stvx(vNormal09, pNormals, byteOffsetToNormal09);
+		__stvx(vNormal10, pNormals, byteOffsetToNormal10);
+		__stvx(vNormal11, pNormals, byteOffsetToNormal11);
+		__stvx(vNormal12, pNormals, byteOffsetToNormal12);
+		__stvx(vNormal13, pNormals, byteOffsetToNormal13);
+		__stvx(vNormal14, pNormals, byteOffsetToNormal14);
+		__stvx(vNormal15, pNormals, byteOffsetToNormal15);
 
+		__stvx(vTangent00, pTangents, byteOffsetToNormal00);
+		__stvx(vTangent01, pTangents, byteOffsetToNormal01);
+		__stvx(vTangent02, pTangents, byteOffsetToNormal02);
+		__stvx(vTangent03, pTangents, byteOffsetToNormal03);
+		__stvx(vTangent04, pTangents, byteOffsetToNormal04);
+		__stvx(vTangent05, pTangents, byteOffsetToNormal05);
+		__stvx(vTangent06, pTangents, byteOffsetToNormal06);
+		__stvx(vTangent07, pTangents, byteOffsetToNormal07);
+		__stvx(vTangent08, pTangents, byteOffsetToNormal08);
+		__stvx(vTangent09, pTangents, byteOffsetToNormal09);
+		__stvx(vTangent10, pTangents, byteOffsetToNormal10);
+		__stvx(vTangent11, pTangents, byteOffsetToNormal11);
+		__stvx(vTangent12, pTangents, byteOffsetToNormal12);
+		__stvx(vTangent13, pTangents, byteOffsetToNormal13);
+		__stvx(vTangent14, pTangents, byteOffsetToNormal14);
+		__stvx(vTangent15, pTangents, byteOffsetToNormal15);
 
-
-
-
-
-
-
-
+		__stvx(vBitangent00, pBitangents, byteOffsetToNormal00);
+		__stvx(vBitangent01, pBitangents, byteOffsetToNormal01);
+		__stvx(vBitangent02, pBitangents, byteOffsetToNormal02);
+		__stvx(vBitangent03, pBitangents, byteOffsetToNormal03);
+		__stvx(vBitangent04, pBitangents, byteOffsetToNormal04);
+		__stvx(vBitangent05, pBitangents, byteOffsetToNormal05);
+		__stvx(vBitangent06, pBitangents, byteOffsetToNormal06);
+		__stvx(vBitangent07, pBitangents, byteOffsetToNormal07);
+		__stvx(vBitangent08, pBitangents, byteOffsetToNormal08);
+		__stvx(vBitangent09, pBitangents, byteOffsetToNormal09);
+		__stvx(vBitangent10, pBitangents, byteOffsetToNormal10);
+		__stvx(vBitangent11, pBitangents, byteOffsetToNormal11);
+		__stvx(vBitangent12, pBitangents, byteOffsetToNormal12);
+		__stvx(vBitangent13, pBitangents, byteOffsetToNormal13);
+		__stvx(vBitangent14, pBitangents, byteOffsetToNormal14);
+		__stvx(vBitangent15, pBitangents, byteOffsetToNormal15);
 
 
 
 		pNormals += batchSize;
 		pTangents += batchSize;
 		pBitangents += batchSize;
-		pNewPositions += batchSize;
-		pOutVertBuffer += batchSize * stride;
+		pSimVertBuffer += batchSize;
+		pOutVertBuffer += vertexSize * batchSize;
 	}
 
 
@@ -2781,67 +2781,69 @@ void TRndClothMesh::RenderToVertexBuffer(unsigned short streamIndex, const TRndV
 	{
 
 
+		__vector4 vRenderVert = __lvx(pSimVertBuffer, 0);
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
+		vMinVertex = __vminfp(vMinVertex, vRenderVert);
+		vMaxVertex = __vmaxfp(vMaxVertex, vRenderVert);
 
 
 		__vector4 vNormal = __lvx(pNormals, 0);
 		__vector4 vTangent = __lvx(pTangents, 0);
 		__vector4 vBitangent = __lvx(pBitangents, 0);
-		__vector4 vPos = __lvx(pNewPositions, 0);
-
-		__vector4 vAO = __loadunalignedvector(pOutVertBuffer + normalOffset);
-		vAO = __vsrw(__vspltw(vAO, 0), vShift);
-		vAO = __vmulfp(__vcfux(__vand(vAO, vMask), 0), vAOScale);
-
-		vMin = __vminfp(vMin, vPos);
-		vMax = __vmaxfp(vMax, vPos);
-
 
 
 		vNormal = __vmulfp(vNormal, __vrsqrtefp(__vmsum3fp(vNormal, vNormal)));
 		vTangent = __vmulfp(vTangent, __vrsqrtefp(__vmsum3fp(vTangent, vTangent)));
 		vBitangent = __vmulfp(vBitangent, __vrsqrtefp(__vmsum3fp(vBitangent, vBitangent)));
 
+
+		__vector4 vAO = __vspltw(__loadunalignedvector(pOutVertBuffer + normalAndAOOffset), 0);
+
+
+
+
+		vAO = __vmulfp(__vcfux(__vand(__vsrw(vAO, vAOShift), vAOMask), 0), vAOScale);
+
+
 		vNormal = __vrlimi(vNormal, vAO, 1, 0);
 
-		__vector4 vPackedNormal = PackClothBasis(vNormal);
-		__vector4 vPackedTangent = PackClothBasis(vTangent);
-		__vector4 vPackedBitangent = PackClothBasis(vBitangent);
+		__vector4 vPackedNormal, vPackedTangent, vPackedBitangent;
 
-		vPos = __vrlimi(vPos, vPackedNormal, 1, 0);
-		__storeunalignedvector(vPos, pOutVertBuffer + posOffset);
-		__stvewx(vPackedTangent, pOutVertBuffer, tangentOffset);
-		__stvewx(vPackedBitangent, pOutVertBuffer, bitangentOffset);
+		PACK_CLOTH_BASIS(vNormal, vPackedNormal);
+		PACK_CLOTH_BASIS(vTangent, vPackedTangent);
+		PACK_CLOTH_BASIS(vBitangent, vPackedBitangent);
+
+
+
+		vRenderVert = __vrlimi(vRenderVert, vPackedNormal, 1, 0);
+
+
+		STORE_CLOTH_VERTEX(vRenderVert, pOutVertBuffer, positionOffset);
+
+
+
+
+		__stvewx(vPackedTangent, pOutVertBuffer + tangentOffset, 0);
+		__stvewx(vPackedBitangent, pOutVertBuffer + bitangentOffset, 0);
+
 
 		__stvx(vNormal, pNormals, 0);
 		__stvx(vTangent, pTangents, 0);
 		__stvx(vBitangent, pBitangents, 0);
 
+
 		++pNormals;
 		++pTangents;
 		++pBitangents;
-
-		++pNewPositions;
-
-		pOutVertBuffer += stride;
+		++pSimVertBuffer;
+		pOutVertBuffer += vertexSize;
 	}
 
 
-	__stvx(vMin, &m_vMinPosition, 0);
-	__stvx(vMax, &m_vMaxPosition, 0);
+	__stvx(vMinVertex, &m_vMinPosition, 0);
+	__stvx(vMaxVertex, &m_vMaxPosition, 0);
 }
+#undef STORE_CLOTH_VERTEX
+#undef PACK_CLOTH_BASIS
 #endif

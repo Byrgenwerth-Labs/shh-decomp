@@ -1,3 +1,4 @@
+// flags-x360: /GS-
 #include "RndShadowMapAgent.h"
 #include "RndLight.hpp"
 #include "RndProcGeometryAgent.h"
@@ -61,7 +62,6 @@ static TRectangle s_sunWorldToAtlasMapper[10] = // GLOBAL: SHH 0x11e56368
 	TRectangle(0, 6, 6, 3),
 	TRectangle(0, 0, 3, 6)
 };
-
 static TRectangle s_sunAtlasAssignment[10] = // GLOBAL: SHH 0x11e56570
 {
 	TRectangle(0, 0, 2, 2),
@@ -2023,7 +2023,10 @@ bool TRndShadowMapAgent::CalculateProjectionForPersonalizedProjector(TRndCamera*
 }
 
 
-void TRndShadowMapAgent::ProcessPersonalizedProjectorRequests() // FUNCTION: SHH 0x1112dd50 // STUB: SHH360 0x829535a0
+
+
+
+void TRndShadowMapAgent::ProcessPersonalizedProjectorRequests() // FUNCTION: SHH 0x1112dd50 // FUNCTION: SHH360 0x829535a0
 {
 	if (s_numPersonalizedProjectorGroups)
 	{
@@ -2035,17 +2038,24 @@ void TRndShadowMapAgent::ProcessPersonalizedProjectorRequests() // FUNCTION: SHH
 		{
 			unsigned int numPersonalizedProjectorsAdded = 0;
 
+
 			while (pGroup)
 			{
+#ifdef _XBOX
+				TRndColor ourColor = pGroup->m_pSourceProjector->m_color[RndOutBufferIndex];
+#else
 				TRndColor ourColor = pGroup->m_pSourceProjector->GetColor();
+#endif
 				float ourBrightness = ourColor.r * 0.3f + ourColor.g * 0.5f + ourColor.b * 0.2f;
-
 				unsigned int index;
 				for (index = 0; index < numPersonalizedProjectorsAdded; ++index)
 				{
+#ifdef _XBOX
+					TRndColor theirColor = ppGroups[index]->m_pSourceProjector->m_color[RndOutBufferIndex];
+#else
 					TRndColor theirColor = ppGroups[index]->m_pSourceProjector->GetColor();
+#endif
 					float theirBrightness = theirColor.r * 0.3f + theirColor.g * 0.5f + theirColor.b * 0.2f;
-
 					if (ourBrightness > theirBrightness)
 					{
 						for (unsigned int i = numPersonalizedProjectorsAdded; i > index; --i)
@@ -2055,12 +2065,10 @@ void TRndShadowMapAgent::ProcessPersonalizedProjectorRequests() // FUNCTION: SHH
 						break;
 					}
 				}
-
 				ppGroups[index] = pGroup;
 				++numPersonalizedProjectorsAdded;
 				pGroup = pGroup->m_pNext;
 			}
-
 			if (numPersonalizedProjectorsAdded > 2)
 				numPersonalizedProjectorsAdded = 2;
 
@@ -2069,6 +2077,7 @@ void TRndShadowMapAgent::ProcessPersonalizedProjectorRequests() // FUNCTION: SHH
 				TRndProjectorLight* pProjector = ppGroups[i]->m_pSourceProjector;
 				TRndPersonalizedProjectorGroup::TCandidateLink* pCandidate = ppGroups[i]->m_pCandidate;
 				TRndPersonalizedProjectorGroup::TCandidateLink* pStartCandidate = ppGroups[i]->m_pCandidate;
+
 
 				while (pStartCandidate && s_numPersonalizedProjectors < 2)
 				{
@@ -2082,14 +2091,18 @@ void TRndShadowMapAgent::ProcessPersonalizedProjectorRequests() // FUNCTION: SHH
 					TVector averageCentre;
 					float concatRadius;
 
+
 					while (pCandidate)
 					{
 						TRndModel* pModel = pCandidate->m_pModel;
+#ifdef _XBOX
+						const TBoundSphere& boundSphere = pModel->m_boundSphere[RndOutBufferIndex];
+#else
 						const TBoundSphere& boundSphere = *pModel->GetBoundSphere();
+#endif
 						TVector centre = boundSphere.GetCenter();
 						float radius = boundSphere.GetRadius();
 						TVector corner = centre + TVector(0.57735f, 0.57735f, 0.57735f) * radius;
-
 						if (corner.x > maxCorner_x)
 							maxCorner_x = corner.x;
 						if (corner.y > maxCorner_y)
@@ -2098,62 +2111,71 @@ void TRndShadowMapAgent::ProcessPersonalizedProjectorRequests() // FUNCTION: SHH
 							maxCorner_z = corner.z;
 						if (radius > maxRadius)
 							maxRadius = radius;
-
 						++numCandidates;
 						totalCentre += centre;
 						TVector newAverageCentre = totalCentre * (1.0f / static_cast<float>(numCandidates));
-
 						float diff_x = maxCorner_x - newAverageCentre.x;
 						float diff_y = maxCorner_y - newAverageCentre.y;
 						float diff_z = maxCorner_z - newAverageCentre.z;
 						float newConcatRadius = MSqrt(diff_x * diff_x + diff_y * diff_y + diff_z * diff_z);
 
+
+
+
 						if (newConcatRadius > maxRadius * 2.0f)
 							break;
+
+
 
 						concatRadius = newConcatRadius;
 						averageCentre = newAverageCentre;
 						numAdded = numCandidates;
+
 						pCandidate = pCandidate->m_pNext;
 					}
+
 
 					pStartCandidate = AddPersonalizedProjector(pProjector, TBoundSphere(averageCentre, concatRadius), pStartCandidate, numAdded);
 				}
 			}
 		}
-
 		s_numPersonalizedProjectorGroups = 0;
 	}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 }
 
 
-TRndPersonalizedProjectorGroup::TCandidateLink* TRndShadowMapAgent::AddPersonalizedProjector(TRndProjectorLight* pProjector, const TBoundSphere& concatBound, TRndPersonalizedProjectorGroup::TCandidateLink* pCandidate, unsigned int numCandidates) // FUNCTION: SHH 0x1112e490 // STUB: SHH360 0x82950600
+
+TRndPersonalizedProjectorGroup::TCandidateLink* TRndShadowMapAgent::AddPersonalizedProjector(TRndProjectorLight* pProjector, const TBoundSphere& concatBound, TRndPersonalizedProjectorGroup::TCandidateLink* pCandidate, unsigned int numCandidates) // FUNCTION: SHH 0x1112e490 // STUB: SHH360 0x82950600 // Three OR operands are reversed in the inlined exclusion mask update.
 {
+
 	TRndProjectorLight* pPersonalizedProjector = s_pPersonalizedProjectors[s_numPersonalizedProjectors++];
 	TRndSMData lightingExcludeFlags(0);
 	bool bNewProjectionWasValid = false;
 	TRndSceneLinkType linkType = RND_SCENELINK_DYNAMIC_LIGHT;
 
 	lightingExcludeFlags.SetBit(pProjector->GetID());
+
 	pPersonalizedProjector->SetParentSector(pProjector->m_pParentSector);
 
 	if (pProjector->m_flags & RND_LIGHT_FLAG_SUNLIGHT)
 	{
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 		TVector centre(concatBound.GetCenter());
 		float radius = concatBound.GetRadius();
 		TMatrix4 lightMtx(s_pSunLightProjector->GetMatrix());
@@ -2162,9 +2184,11 @@ TRndPersonalizedProjectorGroup::TCandidateLink* TRndShadowMapAgent::AddPersonali
 		float camToSunLength = camToSun.Normalize();
 		float cosTheta = camToSun ^ camToOurSunUnit;
 		float distToOurSun = camToSunLength * cosTheta;
-
 		TVector camToOurSun = camToOurSunUnit * distToOurSun;
+
+
 		lightMtx.rl = centre + camToOurSun;
+
 
 		pPersonalizedProjector->SetLightType(s_pSunLightProjector->m_type);
 		pPersonalizedProjector->ClearProjMatrix();
@@ -2173,13 +2197,16 @@ TRndPersonalizedProjectorGroup::TCandidateLink* TRndShadowMapAgent::AddPersonali
 		pPersonalizedProjector->SetNearAndFarClip(s_pSunLightProjector->GetNearClip(), distToOurSun + radius);
 		pPersonalizedProjector->SetAttenuationType(s_pSunLightProjector->m_attenuationType, s_pSunLightProjector->m_attenuationPower);
 		pPersonalizedProjector->SetMatrix(lightMtx);
+#ifdef _XBOX
+		pPersonalizedProjector->m_color[RndOutBufferIndex] = s_pSunLightProjector->m_color[RndOutBufferIndex];
+#else
 		pPersonalizedProjector->m_color[RndOutBufferIndex] = s_pSunLightProjector->GetColor();
+#endif
 		pPersonalizedProjector->m_updateStaticTick = 1;
 		pPersonalizedProjector->m_updateDynamicTick = 1;
 		pPersonalizedProjector->m_flags &= ~0x7ff;
 		pPersonalizedProjector->m_flags |= 0x800034;
 		pPersonalizedProjector->m_flags |= RND_LIGHT_FLAG_ACTIVELYSHADOWCASTING;
-
 		bNewProjectionWasValid = CalculateProjectionForPersonalizedProjector(
 			pCandidate->m_pCamera, pPersonalizedProjector, pPersonalizedProjector, concatBound, s_whiteTextureAtlas);
 	}
@@ -2193,21 +2220,22 @@ TRndPersonalizedProjectorGroup::TCandidateLink* TRndShadowMapAgent::AddPersonali
 		pPersonalizedProjector->SetAttenuationType(pProjector->m_attenuationType, pProjector->m_attenuationPower);
 		pPersonalizedProjector->SetNearAndFarClip(pProjector->GetNearClip(), pProjector->GetFarClip());
 		pPersonalizedProjector->SetMatrix(pProjector->GetMatrix());
+#ifdef _XBOX
+		pPersonalizedProjector->m_color[RndOutBufferIndex] = pProjector->m_color[RndOutBufferIndex];
+#else
 		pPersonalizedProjector->m_color[RndOutBufferIndex] = pProjector->GetColor();
+#endif
 		pPersonalizedProjector->m_updateStaticTick = 1;
 		pPersonalizedProjector->m_updateDynamicTick = 1;
 		pPersonalizedProjector->m_flags &= ~0x8007ff;
 		pPersonalizedProjector->m_flags |= (pProjector->m_flags & 0x7ff);
-
 		if (pProjector->m_pStaticCache && pProjector->m_pStaticCache->GetHead())
 		{
 			pPersonalizedProjector->m_pStaticCache = pProjector->m_pStaticCache;
 			linkType = RND_SCENELINK_STATIC_LIGHT;
 		}
-
 		bNewProjectionWasValid = CalculateProjectionForPersonalizedProjector(
 			pCandidate->m_pCamera, pProjector, pPersonalizedProjector, concatBound, pProjector->m_atlas);
-
 		if (bNewProjectionWasValid && !pProjector->m_shadowMap.m_lodBit)
 		{
 			unsigned int totalResolution = static_cast<unsigned int>(TRndAtlasClamp::s_gridResTotalWidth * TRndAtlasClamp::s_gridResTotalHeight);
@@ -2217,11 +2245,9 @@ TRndPersonalizedProjectorGroup::TCandidateLink* TRndShadowMapAgent::AddPersonali
 			}
 		}
 	}
-
 	if (bNewProjectionWasValid)
 	{
 		m_pInputLists[1]->AddLight(pPersonalizedProjector, linkType);
-
 		TRndSMData lightingIncludeFlags(0);
 		lightingIncludeFlags.SetBit(pPersonalizedProjector->GetID());
 
@@ -2229,50 +2255,24 @@ TRndPersonalizedProjectorGroup::TCandidateLink* TRndShadowMapAgent::AddPersonali
 		{
 			TRndModel* pModel = pCandidate->m_pModel;
 			AddModelToPersonalizedList(pModel, lightingIncludeFlags);
+
+
+
 			pModel->m_lightReceiverExclusionFlags |= lightingExcludeFlags;
 			pCandidate = pCandidate->m_pNext;
 		}
+
 
 		return pCandidate;
 	}
 	else
 	{
+
 		pPersonalizedProjector->ReleaseID();
 	}
 
 	return 0;
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 }
-
 
 
 void TRndShadowMapAgent::AddModelToPersonalizedList(TRndModel* pModel, TRndSMData& inclusionFlags) // FUNCTION: SHH 0x1112eca0 // FUNCTION: SHH360 0x8294a8d0
@@ -2736,38 +2736,32 @@ void TRndShadowMapAgent::PackProjectorTextures() // FUNCTION: SHH 0x1112ef90 // 
 
 
 
-void TRndShadowMapAgent::PackShadowMaps() // FUNCTION: SHH 0x11130940 // STUB: SHH360 0x82951010
+void TRndShadowMapAgent::PackShadowMaps() // FUNCTION: SHH 0x11130940 // FUNCTION: SHH360 0x82951010
 {
 	if (s_numProjectorsToAllocate)
 	{
 
-
-
-
-
-
-
-
 		TRndProjListGroup projList;
-
 
 		for (unsigned int i = 0; i < s_numProjectorsToAllocate; ++i)
 		{
-
-
-
 			TRndProjectorLight* pProjector = s_ppProjectorList[i];
 			unsigned int lod = pProjector->m_shadowMap.m_lodBit;
 			enum { SHADOW_ATLAS_LOD_COUNT = 2 };
 			if (lod >= SHADOW_ATLAS_LOD_COUNT || !projList.Add(pProjector, lod, lod))
 			{
+
 				TemporarilyDisableShadowCasting(pProjector);
 			}
 		}
 
+
 		s_shadowMapAtlas.Clear();
 		s_shadowMapAtlas.Reserve(s_staticShadowMapAtlas);
+
+
 		bool bWeHaveStaticProjectors = false;
+
 
 		for (int i = 0; i < 4; ++i)
 		{
@@ -2775,17 +2769,24 @@ void TRndShadowMapAgent::PackShadowMaps() // FUNCTION: SHH 0x11130940 // STUB: S
 			{
 				unsigned int cnt = projList.m_projList[i].m_projList[j].m_projListCnt;
 				TRndProjectorLight** ppProjectors = projList.m_projList[i].m_projList[j].m_ppProjList;
+
 				for (int k = 0; k < cnt; ++k)
 				{
 					TRndProjectorLight* pProjector = ppProjectors[k];
 					bool bResChanged = pProjector->m_atlas.SetResolution(i);
+
+
 					if (!bResChanged && pProjector->m_transformability == RND_LIGHT_TRANFORMABILITY_STATIC)
 					{
+
+
 						s_shadowMapAtlas.Reserve(static_cast<unsigned int>(pProjector->m_atlas.m_shadowViewport.x),
 							static_cast<unsigned int>(pProjector->m_atlas.m_shadowViewport.y),
 							static_cast<unsigned int>(pProjector->m_atlas.m_shadowViewport.width),
 							static_cast<unsigned int>(pProjector->m_atlas.m_shadowViewport.height));
+
 						pProjector->m_flags &= ~(RND_LIGHT_FLAG_SM_UPDATESTATIC | RND_LIGHT_FLAG_SM_UPDATEDYNAMIC);
+
 						ppProjectors[k] = 0;
 
 						bWeHaveStaticProjectors = true;
@@ -2793,27 +2794,30 @@ void TRndShadowMapAgent::PackShadowMaps() // FUNCTION: SHH 0x11130940 // STUB: S
 				}
 			}
 		}
-
-
 		// The PC path records a reallocation request without repeating the pass here.
 		bool bBailAndReallocate = true;
+
+
+
 		for (int i = 0; i < 4; ++i)
 		{
 			for (int j = 0; j < 4; ++j)
 			{
 				unsigned int cnt = projList.m_projList[i].m_projList[j].m_projListCnt;
 				TRndProjectorLight** ppProjectors = projList.m_projList[i].m_projList[j].m_ppProjList;
+
 				for (int k = 0; k < cnt; ++k)
 				{
 					TRndProjectorLight* pProjector = ppProjectors[k];
+
 					if (pProjector)
 					{
 						unsigned int xpos;
 						unsigned int ypos;
-
 						unsigned int width = s_gridResResolution >> i;
 						unsigned int height = s_gridResResolution >> i;
 						TRndTexture* pRenderTarget = pProjector->m_shadowMap.GetRenderTarget(RND_SHADOWMAP_STATIC);
+
 
 						if (s_shadowMapAtlas.Alloc(width, height, xpos, ypos, true))
 						{
@@ -2822,28 +2826,46 @@ void TRndShadowMapAgent::PackShadowMaps() // FUNCTION: SHH 0x11130940 // STUB: S
 							pProjector->m_atlas.m_shadowViewport.width = static_cast<float>(width);
 							pProjector->m_atlas.m_shadowViewport.height = static_cast<float>(height);
 
+#ifndef _XBOX
 							pProjector->TRndCamera::SetViewport(static_cast<int>(xpos), static_cast<int>(ypos), width, height);
+#else
+							pProjector->m_shadowMap.SetAtlasArea(RND_SHADOWMAP_STATIC, &pProjector->m_atlas.m_shadowViewport);
+							pProjector->TRndCamera::SetViewport(0, 0, width, height);
+#endif
+
 							if (!pRenderTarget)
 							{
 								pProjector->m_shadowMap.BorrowBuffer(RND_SHADOWMAP_STATIC, s_gridProjCache[2], RND_SHADOWMAP_STATIC);
 								pProjector->m_shadowMap.BorrowBuffer(RND_SHADOWMAP_DYNAMIC, s_gridProjCache[2], RND_SHADOWMAP_STATIC);
+
 								pRenderTarget = pProjector->m_shadowMap.GetRenderTarget(RND_SHADOWMAP_STATIC);
 								pProjector->TRndCamera::SetRenderTarget(pRenderTarget);
 							}
 
-							TRectangle shadowTexelViewport(static_cast<float>(xpos), static_cast<float>(ypos), static_cast<float>(width), static_cast<float>(height));
-							shadowTexelViewport.x += 0.5;
-							shadowTexelViewport.y += 0.5;
-							shadowTexelViewport.width -= 1.0;
-							shadowTexelViewport.height -= 1.0;
-							pProjector->m_atlas.m_shadowViewportTexelCorrected = shadowTexelViewport;
 
+
+
+							TRectangle shadowTexelViewport(static_cast<float>(xpos), static_cast<float>(ypos), static_cast<float>(width), static_cast<float>(height));
+
+							shadowTexelViewport.x += TRndScalar(0.5);
+							shadowTexelViewport.y += TRndScalar(0.5);
+							shadowTexelViewport.width -= TRndScalar(1.0);
+							shadowTexelViewport.height -= TRndScalar(1.0);
+
+
+
+							pProjector->m_atlas.m_shadowViewportTexelCorrected = shadowTexelViewport;
 							TRectangle textureViewport;
 							textureViewport.x = shadowTexelViewport.x / static_cast<float>(pRenderTarget->Width());
 							textureViewport.y = shadowTexelViewport.y / static_cast<float>(pRenderTarget->Height());
 							textureViewport.width = shadowTexelViewport.width / static_cast<float>(pRenderTarget->Width());
 							textureViewport.height = shadowTexelViewport.height / static_cast<float>(pRenderTarget->Height());
+
+
+
+
 							pProjector->TRndCamera::SetTextureViewport(textureViewport);
+
 
 							char statMsg[255];
 							sprintf(statMsg, "Shadowmaps allocated for resolution ID %ld", i);
@@ -2852,106 +2874,84 @@ void TRndShadowMapAgent::PackShadowMaps() // FUNCTION: SHH 0x11130940 // STUB: S
 								static TStatisticsManager::TStatisticsNode* __s_pStatNode = 0;
 								__s_pStatNode = TStatisticsManager::Increment(__s_pStatNode, __s_statName, ESTATCATEGORY_RENDER_LIGHTING, 1);
 							}
-
 							pProjector->m_flags &= ~0x40;
 							pProjector->m_flags |= RND_LIGHT_FLAG_ACTIVELYSHADOWCASTING;
 						}
 						else if (bWeHaveStaticProjectors)
 						{
 							Warning(WARNING_Programming, TErrorString("Shadowmap couldn't be allocated, possible fragmentation\n"));
+
+
 							bWeHaveStaticProjectors = false;
 							bBailAndReallocate = true;
 						}
+
+
 						else
 						{
+
 							pProjector->m_flags &= ~(RND_LIGHT_FLAG_SM_UPDATESTATIC | RND_LIGHT_FLAG_SM_UPDATEDYNAMIC | RND_LIGHT_FLAG_ACTIVELYSHADOWCASTING);
+
 							BodgeNonShadowCasterAtlas(pProjector);
 						}
+
+
 					}
 				}
 			}
 		}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 	}
 }
 
 
-inline void TRndShadowMapAgent::BodgeNonShadowCasterAtlas(TRndProjectorLight* pLight) // FUNCTION: SHH 0x11137da0 // STUB: SHH360 0x8294e660
+inline void TRndShadowMapAgent::BodgeNonShadowCasterAtlas(TRndProjectorLight* pLight) // FUNCTION: SHH 0x11137da0 // FUNCTION: SHH360 0x8294e660
 {
+
 	float xpos = 0.0f;
 	float ypos = 0.0f;
 	float width = 8.0f;
 	float height = 8.0f;
+
 	pLight->m_atlas.m_shadowViewport.x = xpos;
 	pLight->m_atlas.m_shadowViewport.y = ypos;
 	pLight->m_atlas.m_shadowViewport.width = width;
 	pLight->m_atlas.m_shadowViewport.height = height;
-	TRndTexture* pRenderTarget = s_gridProjCache[2].GetRenderTarget(RND_SHADOWMAP_STATIC);
 
-	float rcpMaxTexelX = 1.0 / static_cast<float>(pRenderTarget->Width());
-	float rcpMaxTexelY = 1.0 / static_cast<float>(pRenderTarget->Height());
+
+	TRndTexture* pRenderTarget = s_gridProjCache[2].GetRenderTarget(RND_SHADOWMAP_STATIC);
+	float rcpMaxTexelX = TRndScalar(1.0) / static_cast<float>(pRenderTarget->Width());
+	float rcpMaxTexelY = TRndScalar(1.0) / static_cast<float>(pRenderTarget->Height());
+
 
 	TRectangle shadowTexelViewport(xpos, ypos, width, height);
-	shadowTexelViewport.x += 0.5;
-	shadowTexelViewport.y += 0.5;
-	shadowTexelViewport.width -= 1.0;
-	shadowTexelViewport.height -= 1.0;
-	pLight->m_atlas.m_shadowViewportTexelCorrected = shadowTexelViewport;
 
+	shadowTexelViewport.x += TRndScalar(0.5);
+	shadowTexelViewport.y += TRndScalar(0.5);
+	shadowTexelViewport.width -= TRndScalar(1.0);
+	shadowTexelViewport.height -= TRndScalar(1.0);
+
+
+
+
+	pLight->m_atlas.m_shadowViewportTexelCorrected = shadowTexelViewport;
 	TRectangle textureViewport;
-	textureViewport.x = shadowTexelViewport.x * static_cast<double>(rcpMaxTexelX);
-	textureViewport.y = shadowTexelViewport.y * static_cast<double>(rcpMaxTexelY);
-	textureViewport.width = shadowTexelViewport.width * static_cast<double>(rcpMaxTexelX);
-	textureViewport.height = shadowTexelViewport.height * static_cast<double>(rcpMaxTexelY);
+	textureViewport.x = shadowTexelViewport.x * static_cast<TRndScalar>(rcpMaxTexelX);
+	textureViewport.y = shadowTexelViewport.y * static_cast<TRndScalar>(rcpMaxTexelY);
+	textureViewport.width = shadowTexelViewport.width * static_cast<TRndScalar>(rcpMaxTexelX);
+	textureViewport.height = shadowTexelViewport.height * static_cast<TRndScalar>(rcpMaxTexelY);
+
+
+
+
 	pLight->TRndCamera::SetTextureViewport(textureViewport);
 
 	pLight->TRndCamera::SetRenderTarget(pRenderTarget);
+
 	if (!pLight->m_shadowMap.GetRenderTarget(RND_SHADOWMAP_STATIC))
 	{
 		pLight->m_shadowMap.BorrowBuffer(RND_SHADOWMAP_STATIC, s_gridProjCache[2], RND_SHADOWMAP_STATIC);
 		pLight->m_shadowMap.BorrowBuffer(RND_SHADOWMAP_DYNAMIC, s_gridProjCache[2], RND_SHADOWMAP_STATIC);
 	}
-
-
-
-
-
-
-
-
-
-
-
-
-
 }
 
 

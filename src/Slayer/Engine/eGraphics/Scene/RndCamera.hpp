@@ -152,7 +152,7 @@ public:
 };
 
 
-inline ePlaneClipTest TRndCameraBase::GetSphereVisibility(const TBoundSphere& sphere) // FUNCTION: SHH 0x1021be10 // FUNCTION: SHH360 0x82315560
+RND_FORCEINLINE ePlaneClipTest TRndCameraBase::GetSphereVisibility(const TBoundSphere& sphere) // FUNCTION: SHH 0x1021be10 // FUNCTION: SHH360 0x82315560
 {
 	unsigned char coherency = RND_PLANECACHE_UNKNOWN_PLANE;
 

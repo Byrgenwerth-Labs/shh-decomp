@@ -141,7 +141,7 @@ public: TRndRenderableType GetRenderableType() const { return m_type; }
 	void DisablePixelLightReceiving();
 	void DisableProjectorLightReceiving();
 	RND_FORCEINLINE void EnableMotionBlur() { AddStateFlag(0x2000000, RndThreadIndex()); } // FUNCTION: SHH360 0x8252f868
-	void DisableMotionBlur() { RemoveStateFlag(0x2000000, RndThreadIndex()); }
+	RND_FORCEINLINE void DisableMotionBlur() { RemoveStateFlag(0x2000000, RndThreadIndex()); }
 	bool IsMotionBlurred() const;
 	virtual void SetAsCharacter();
 	void DisableSectorable();

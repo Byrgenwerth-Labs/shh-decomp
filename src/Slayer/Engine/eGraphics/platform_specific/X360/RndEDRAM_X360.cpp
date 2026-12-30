@@ -260,188 +260,188 @@ void TRndPlatformDriver::EvictAll(bool bPreserveContents) // FUNCTION: SHH360 0x
 
 
 
-void TRndPlatformDriver::EvictIfNotUsed(unsigned int requiredColorTileSize, eRndAllocationPolicy allocPolicy) // STUB: SHH360 0x8298f360 // Inlined pool address and size loads differ in both search directions.
+void TRndPlatformDriver::EvictIfNotUsed(unsigned int requiredColorTileSize, eRndAllocationPolicy allocPolicy) // FUNCTION: SHH360 0x8298f360
 {
-	if (!s_numLiveSurfaces)
-		return;
-
-	// Eviction compacts the cache. Keep the address of each texture's live link.
-	static TRndEDRAMCache** s_pOrderedSurfaces[32];
-	unsigned int numSurfaces = 0;
-
-	for (unsigned int i = 0; i < s_numLiveSurfaces; ++i)
+	if (s_numLiveSurfaces)
 	{
-		TRndTexture* pTexture = s_liveSurfaces[i].m_pTexture;
+		// Eviction compacts the cache. Keep the address of each texture's live link.
+		static TRndEDRAMCache** s_pOrderedSurfaces[32];
+		unsigned int numOrderedSurfaces = 0;
+		bool bDone = false;
 
-		s_pOrderedSurfaces[numSurfaces++] = &pTexture->m_platformSpecific.m_pEDRAMLocation;
-	}
-
-	bool sorted;
-	do
-	{
-		sorted = true;
-
-		for (unsigned int i = 0; i < numSurfaces - 1; ++i)
+		for (unsigned int i = 0; i < s_numLiveSurfaces; ++i)
 		{
-			TRndEDRAMCache** pFirst = s_pOrderedSurfaces[i];
-			TRndEDRAMCache** pSecond = s_pOrderedSurfaces[i + 1];
+			TRndEDRAMCache* pAllocation = &s_liveSurfaces[i];
 
-			if ((*pFirst)->m_pPool->GetAddress() > (*pSecond)->m_pPool->GetAddress())
+			s_pOrderedSurfaces[numOrderedSurfaces++] = &pAllocation->m_pTexture->m_platformSpecific.m_pEDRAMLocation;
+		}
+
+		while (!bDone)
+		{
+			bDone = true;
+
+			for (unsigned int i = 0; i < numOrderedSurfaces - 1; ++i)
 			{
-				sorted = false;
-				s_pOrderedSurfaces[i] = pSecond;
-				s_pOrderedSurfaces[i + 1] = pFirst;
+				TRndEDRAMCache** pAllocation0 = s_pOrderedSurfaces[i];
+				TRndEDRAMCache** pAllocation1 = s_pOrderedSurfaces[i + 1];
+
+				if ((*pAllocation0)->m_pPool->GetAddress() > (*pAllocation1)->m_pPool->GetAddress())
+				{
+					s_pOrderedSurfaces[i] = pAllocation1;
+					s_pOrderedSurfaces[i + 1] = pAllocation0;
+
+					bDone = false;
+				}
 			}
 		}
-	} while (!sorted);
-
-	int startIndex = -1;
-	int endIndex = -1;
 
 
-	if (allocPolicy != RND_MEM_ALLOC_FROMTOP)
-	{
-		TRndEDRAMCache* pSurface = *s_pOrderedSurfaces[0];
-		unsigned int size = pSurface->m_pPool->GetSize();
-		unsigned int start = reinterpret_cast<unsigned int>(pSurface->m_pPool->GetAddress());
+		int baseIndex = -1;
+		int endIndex = -1;
 
-		startIndex = 0;
-
-
-		if (!(pSurface->m_pTexture->m_flags & RND_TEXTUREUSAGE_RENDERTARGET_BOUND))
+		if (allocPolicy != RND_MEM_ALLOC_FROMTOP)
 		{
+			TRndEDRAMCache* pAllocation = *s_pOrderedSurfaces[0];
+			TRndPool* pPool = pAllocation->m_pPool;
+			unsigned int prevStart = reinterpret_cast<unsigned int>(pPool->GetAddress());
+			TRndTexture* pTexture = pAllocation->m_pTexture;
 
-			if (size >= requiredColorTileSize)
+
+			baseIndex = 0;
+
+
+			if (!(pTexture->m_flags & RND_TEXTUREUSAGE_RENDERTARGET_BOUND))
+			{
+				if (pPool->GetSize() >= requiredColorTileSize)
+				{
+					endIndex = 1;
+				}
+			}
+			else
+			{
+				prevStart += pPool->GetSize();
+				baseIndex = 1;
+			}
+
+			if (endIndex == -1)
 			{
 				endIndex = 1;
-			}
-		}
-		else
-		{
-			startIndex = 1;
-			start += size;
-		}
 
-		if (endIndex == -1)
-		{
-			endIndex = 1;
 
-			for (unsigned int i = 1; i < numSurfaces; ++i)
-			{
-				pSurface = *s_pOrderedSurfaces[i];
-				size = pSurface->m_pPool->GetSize();
-				unsigned int address = reinterpret_cast<unsigned int>(pSurface->m_pPool->GetAddress());
-
-				if (!(pSurface->m_pTexture->m_flags & RND_TEXTUREUSAGE_RENDERTARGET_BOUND))
+				for (int i = 1; i < numOrderedSurfaces; ++i)
 				{
-					if (size >= requiredColorTileSize)
+					TRndEDRAMCache* pAllocation = *s_pOrderedSurfaces[i];
+					TRndPool* pPool = pAllocation->m_pPool;
+					unsigned int baseAddress = reinterpret_cast<unsigned int>(pPool->GetAddress());
+					unsigned int size = pPool->GetSize();
+					TRndTexture* pTexture = pAllocation->m_pTexture;
+
+
+					if (!(pTexture->m_flags & RND_TEXTUREUSAGE_RENDERTARGET_BOUND))
 					{
-						startIndex = i;
+
+						if (size >= requiredColorTileSize)
+						{
+							baseIndex = i;
+							endIndex = i + 1;
+							break;
+						}
+
+
+						if (baseAddress - prevStart >= requiredColorTileSize)
+							break;
+
 						endIndex = i + 1;
-						break;
 					}
+					else
+					{
 
-					if (address - start >= requiredColorTileSize)
-						break;
+						baseIndex = i + 1;
+						endIndex = i + 1;
+						prevStart = baseAddress + pPool->GetSize();
+					}
 				}
-				else
-				{
-					startIndex = i + 1;
-					start = address + size;
-				}
-
-				endIndex = i + 1;
 			}
-		}
-	}
-
-
-
-
-
-
-
-
-
-	else
-	{
-		TRndEDRAMCache* pSurface = *s_pOrderedSurfaces[numSurfaces - 1];
-		unsigned int size = pSurface->m_pPool->GetSize();
-		unsigned int end = reinterpret_cast<unsigned int>(pSurface->m_pPool->GetAddress()) + size;
-
-		endIndex = numSurfaces;
-
-
-		if (!(pSurface->m_pTexture->m_flags & RND_TEXTUREUSAGE_RENDERTARGET_BOUND))
-		{
-			if (size >= requiredColorTileSize)
-				startIndex = numSurfaces - 1;
 		}
 		else
 		{
-			endIndex = numSurfaces - 1;
-		}
+			TRndEDRAMCache* pAllocation = *s_pOrderedSurfaces[numOrderedSurfaces - 1];
+			TRndPool* pPool = pAllocation->m_pPool;
+			unsigned int size = pPool->GetSize();
+			unsigned int endAddress = reinterpret_cast<unsigned int>(pPool->GetAddress()) + size;
+			TRndTexture* pTexture = pAllocation->m_pTexture;
 
-		if (startIndex == -1)
-		{
-			startIndex = numSurfaces - 1;
 
-			for (int i = numSurfaces - 2; i >= 0; --i)
+			endIndex = numOrderedSurfaces;
+
+
+			if (!(pTexture->m_flags & RND_TEXTUREUSAGE_RENDERTARGET_BOUND))
 			{
-				pSurface = *s_pOrderedSurfaces[i];
-				size = pSurface->m_pPool->GetSize();
-				unsigned int address = reinterpret_cast<unsigned int>(pSurface->m_pPool->GetAddress());
-
-				if (!(pSurface->m_pTexture->m_flags & RND_TEXTUREUSAGE_RENDERTARGET_BOUND))
+				if (pPool->GetSize() >= requiredColorTileSize)
 				{
-					if (size >= requiredColorTileSize)
+					baseIndex = numOrderedSurfaces - 1;
+				}
+			}
+			else
+			{
+
+				--endIndex;
+			}
+
+			if (baseIndex == -1)
+			{
+				baseIndex = numOrderedSurfaces - 1;
+
+
+				for (int i = numOrderedSurfaces - 2; i >= 0; --i)
+				{
+					TRndEDRAMCache* pAllocation = *s_pOrderedSurfaces[i];
+					TRndPool* pPool = pAllocation->m_pPool;
+					unsigned int size = pPool->GetSize();
+					unsigned int baseAddress = reinterpret_cast<unsigned int>(pPool->GetAddress());
+					unsigned int thisEndAddress = baseAddress + size;
+					TRndTexture* pTexture = pAllocation->m_pTexture;
+
+
+					if (!(pTexture->m_flags & RND_TEXTUREUSAGE_RENDERTARGET_BOUND))
 					{
-						startIndex = i;
-						break;
+
+						if (size >= requiredColorTileSize)
+						{
+							baseIndex = i;
+							break;
+						}
+
+
+						if (endAddress - thisEndAddress >= requiredColorTileSize)
+						{
+							break;
+						}
+						baseIndex = i;
 					}
+					else
+					{
 
-					if (end - address - size >= requiredColorTileSize)
-						break;
-				}
-				else
-				{
-					endIndex = i;
-					end = address;
-				}
+						endIndex = i;
+						baseIndex = i;
 
-				startIndex = i;
+						endAddress = baseAddress;
+					}
+				}
 			}
 		}
-	}
+
+		ASSERTMSG(endIndex != -1, "Out of EDRAM!");
 
 
+		for (unsigned int i = baseIndex; i < endIndex; ++i)
+		{
+			TRndEDRAMCache* pAllocation = *s_pOrderedSurfaces[i];
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-	ASSERTMSG(endIndex != -1, "Out of EDRAM!");
-
-
-	for (unsigned int i = startIndex; i < endIndex; ++i)
-	{
-		TRndEDRAMCache* pSurface = *s_pOrderedSurfaces[i];
-
-		Evict(pSurface->m_pTexture, true, false);
+			Evict(pAllocation->m_pTexture, true, false);
+		}
 	}
 }
-
 
 
 void TRndPlatformDriver::AllocateEDRAMForRenderTargets(const TRndFrameBuffer& newFrameBuffer) // STUB: SHH360 0x8298f6b0 // The XDK merges the color and depth surface creation exit paths.

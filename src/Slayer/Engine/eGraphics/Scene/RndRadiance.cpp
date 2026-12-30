@@ -536,7 +536,7 @@ TRndRadiance::~TRndRadiance() // FUNCTION: SHH 0x110f1900 // FUNCTION: SHH360 0x
 }
 
 
-void TRndRadiance::LoadFromArchive(TArchive& archive) // FUNCTION: SHH 0x110f1930 // STUB: SHH360 0x8291b080
+void TRndRadiance::LoadFromArchive(TArchive& archive) // FUNCTION: SHH 0x110f1930 // FUNCTION: SHH360 0x8291b080
 {
 	archive << m_dimx;
 	if (m_dimx == 0)
@@ -596,11 +596,22 @@ void TRndRadiance::LoadFromArchive(TArchive& archive) // FUNCTION: SHH 0x110f193
 		{
 			for (unsigned int j = 0; j < 6; ++j)
 			{
-				unsigned short col = *pCur++;
 #ifdef _XBOX
-				col = static_cast<unsigned short>((col << 8) | (col >> 8));
-#endif
+				// The archive stores little-endian colors with red in the low five bits.
+				unsigned short color = *pCur++;
+				color = ((color & 0xff) << 8) | ((color >> 8) & 0xff);
+				unsigned char r = color & 31;
+				unsigned char g = (color >> 5) & 31;
+				unsigned char b = (color >> 10) & 31;
+				unsigned char bit = (color >> 15) & 1;
+				m_pData[i].m_light[j].m_r = r;
+				m_pData[i].m_light[j].m_g = g;
+				m_pData[i].m_light[j].m_b = b;
+				m_pData[i].m_light[j].m_bit = bit;
+#else
+				unsigned short col = *pCur++;
 				m_pData[i].m_light[j].SetColor(col);
+#endif
 			}
 		}
 		delete[] pRawData;
