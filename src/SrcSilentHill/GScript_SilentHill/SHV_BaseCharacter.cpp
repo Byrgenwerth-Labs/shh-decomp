@@ -1935,7 +1935,7 @@ void char_script_BaseCharacter::TickStateManager(float elapsed) // FUNCTION: SHH
 
 
 
-void char_script_BaseCharacter::UpdateVariables(float elapsed) // FUNCTION: SHH 0x10aca2b0 // STUB: SHH360 0x82ddd7a8
+void char_script_BaseCharacter::UpdateVariables(float elapsed) // FUNCTION: SHH 0x10aca2b0 // FUNCTION: SHH360 0x82ddd7a8
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_BaseCharacter);
 
@@ -2045,11 +2045,11 @@ void char_script_BaseCharacter::UpdateVariables(float elapsed) // FUNCTION: SHH 
 
 
 	c.bBump_DetectionAllowed = c.Nav_ObstructionDetectionAllowed();
-
+#ifndef _XBOX
 	if (c.tTimeInReaction > 0)
 		c.tTimeInReaction.ticks--;
+#endif
 }
-
 
 
 
@@ -2195,23 +2195,23 @@ void char_script_BaseCharacter::IMS_PlayerUse(int idIMS, const char* sAttachment
 
 
 
-
-
-
-
-
-
-
-
-
-float char_script_BaseCharacter::SetTurnSpeed(float rTurnSpeed) // FUNCTION: SHH 0x10acac90 // STUB: SHH360 0x82dd1ab0
+float char_script_BaseCharacter::SetTurnSpeed(float rTurnSpeed) // FUNCTION: SHH 0x10acac90 // FUNCTION: SHH360 0x82dd1ab0
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_BaseCharacter);
+#ifdef _XBOX // Keep the assertion on its recorded line in each build.
 	ASSERT(rTurnSpeed >= 0.0f);
+#else
+
+
+
+
+
+
+	ASSERT(rTurnSpeed >= 0.0f);
+#endif
 	c.turnSpeed = rTurnSpeed;
 	return rTurnSpeed;
 }
-
 
 
 
@@ -2310,7 +2310,7 @@ bool char_script_BaseCharacter::Nav_ObstructionDetectionAllowed() // FUNCTION: S
 
 
 
-void char_script_BaseCharacter::Nav_DetectObstructions() // FUNCTION: SHH 0x10acaec0 // STUB: SHH360 0x82dd7990
+void char_script_BaseCharacter::Nav_DetectObstructions() // FUNCTION: SHH 0x10acaec0 // FUNCTION: SHH360 0x82dd7990
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_BaseCharacter);
 	if (!c.bBump_DetectionAllowed || c.GetCharacterClass(0) == CHARCLASS_BloodBoss)
@@ -2329,17 +2329,17 @@ void char_script_BaseCharacter::Nav_DetectObstructions() // FUNCTION: SHH 0x10ac
 	else
 	{
 		c.tNavBump_PollTimer = iBumpPollRate;
-		const float rFrontDist = c.DistToWall(rNavAngle, 40.0f, 75.0 + (c.GetCurrentState() && c.GetCurrentState()->GetScore() == 6 ? 50.0f : 0.0f) - 25.0, bBumpDisplayed, 0);
-		const float rRightDist = c.DistToWall(rNavAngle + 25.0, 40.0f, (75.0 + (c.GetCurrentState() && c.GetCurrentState()->GetScore() == 6 ? 50.0f : 0.0f) - 25.0) * 0.5, bBumpDisplayed, 0);
-		const float rLeftDist = c.DistToWall(rNavAngle - 25.0, 40.0f, (75.0 + (c.GetCurrentState() && c.GetCurrentState()->GetScore() == 6 ? 50.0f : 0.0f) - 25.0) * 0.5, bBumpDisplayed, 0);
-		const bool bFrontBlock = rFrontDist < (float)((75.0 + (c.GetCurrentState() && c.GetCurrentState()->GetScore() == 6 ? 50.0f : 0.0f) - 25.0) * (75.0 + (c.GetCurrentState() && c.GetCurrentState()->GetScore() == 6 ? 50.0f : 0.0f) - 25.0));
-		const bool bRightBlock = rRightDist < (float)((75.0 + (c.GetCurrentState() && c.GetCurrentState()->GetScore() == 6 ? 50.0f : 0.0f) - 25.0) * (75.0 + (c.GetCurrentState() && c.GetCurrentState()->GetScore() == 6 ? 50.0f : 0.0f) - 25.0));
-		const bool bLeftBlock = rLeftDist < (float)((75.0 + (c.GetCurrentState() && c.GetCurrentState()->GetScore() == 6 ? 50.0f : 0.0f) - 25.0) * (75.0 + (c.GetCurrentState() && c.GetCurrentState()->GetScore() == 6 ? 50.0f : 0.0f) - 25.0));
+		const float rFrontDist = c.DistToWall(rNavAngle, 40.0f, GCORE_REAL(75.0) + (c.GetCurrentState() && c.GetCurrentState()->GetScore() == 6 ? 50.0f : 0.0f) - GCORE_REAL(25.0), bBumpDisplayed, 0);
+		const float rRightDist = c.DistToWall(rNavAngle + GCORE_REAL(25.0), 40.0f, (GCORE_REAL(75.0) + (c.GetCurrentState() && c.GetCurrentState()->GetScore() == 6 ? 50.0f : 0.0f) - GCORE_REAL(25.0)) * GCORE_REAL(0.5), bBumpDisplayed, 0);
+		const float rLeftDist = c.DistToWall(rNavAngle - GCORE_REAL(25.0), 40.0f, (GCORE_REAL(75.0) + (c.GetCurrentState() && c.GetCurrentState()->GetScore() == 6 ? 50.0f : 0.0f) - GCORE_REAL(25.0)) * GCORE_REAL(0.5), bBumpDisplayed, 0);
+		const bool bFrontBlock = rFrontDist < (float)((GCORE_REAL(75.0) + (c.GetCurrentState() && c.GetCurrentState()->GetScore() == 6 ? 50.0f : 0.0f) - GCORE_REAL(25.0)) * (GCORE_REAL(75.0) + (c.GetCurrentState() && c.GetCurrentState()->GetScore() == 6 ? 50.0f : 0.0f) - GCORE_REAL(25.0)));
+		const bool bRightBlock = rRightDist < (float)((GCORE_REAL(75.0) + (c.GetCurrentState() && c.GetCurrentState()->GetScore() == 6 ? 50.0f : 0.0f) - GCORE_REAL(25.0)) * (GCORE_REAL(75.0) + (c.GetCurrentState() && c.GetCurrentState()->GetScore() == 6 ? 50.0f : 0.0f) - GCORE_REAL(25.0)));
+		const bool bLeftBlock = rLeftDist < (float)((GCORE_REAL(75.0) + (c.GetCurrentState() && c.GetCurrentState()->GetScore() == 6 ? 50.0f : 0.0f) - GCORE_REAL(25.0)) * (GCORE_REAL(75.0) + (c.GetCurrentState() && c.GetCurrentState()->GetScore() == 6 ? 50.0f : 0.0f) - GCORE_REAL(25.0)));
 		bIsUnobstructed = !(bFrontBlock && bRightBlock && bLeftBlock);
 		if (!bIsUnobstructed)
 		{
-			const bool bHeadOK = c.DistToWall(rNavAngle, 65.0f, 75.0 + (c.GetCurrentState() && c.GetCurrentState()->GetScore() == 6 ? 50.0f : 0.0f), bBumpDisplayed, 0) >= (float)(rFrontDist + 225.0);
-			const bool bFeetOK = c.DistToWall(rNavAngle, 15.0f, 75.0 + (c.GetCurrentState() && c.GetCurrentState()->GetScore() == 6 ? 50.0f : 0.0f) - 25.0 - 25.0, bBumpDisplayed, 0) <= (float)(rFrontDist - 225.0);
+			const bool bHeadOK = c.DistToWall(rNavAngle, 65.0f, GCORE_REAL(75.0) + (c.GetCurrentState() && c.GetCurrentState()->GetScore() == 6 ? 50.0f : 0.0f), bBumpDisplayed, 0) >= (float)(rFrontDist + GCORE_REAL(225.0));
+			const bool bFeetOK = c.DistToWall(rNavAngle, 15.0f, GCORE_REAL(75.0) + (c.GetCurrentState() && c.GetCurrentState()->GetScore() == 6 ? 50.0f : 0.0f) - GCORE_REAL(25.0) - GCORE_REAL(25.0), bBumpDisplayed, 0) <= (float)(rFrontDist - GCORE_REAL(225.0));
 			bIsUnobstructed = bHeadOK && bFeetOK;
 		}
 		c.bBump_AtWall = !bIsUnobstructed;

@@ -129,31 +129,31 @@ ICharacterSilentHill::~ICharacterSilentHill() // FUNCTION: SHH 0x10cd28a0 // FUN
 
 
 
-
-
-
-
-
-
-
-
-
-
-bool ICharacterSilentHill::Init() // FUNCTION: SHH 0x10cd29b0 // STUB: SHH360 0x82a3c8c0
+bool ICharacterSilentHill::Init() // FUNCTION: SHH 0x10cd29b0 // FUNCTION: SHH360 0x82a3c8c0
 {
 	if (!ICharacter::Init())
 		return false;
+#ifdef _XBOX // Keep the assertions on their recorded lines in each build.
+	ASSERTMSG(m_headtrackmgr.HeadBoneIndex() != -1, TString("Cannot find head bone for %s. It's not called %s", pBaseInformation->m_ScriptName, m_pBoneInfo ? m_pBoneInfo->m_headBoneName.ToCharPtr() : "(null)"));
+	ASSERTMSG(m_chestBoneIndex != -1, TString("Cannot find chest bone for %s. It's not called %s", pBaseInformation->m_ScriptName, m_pBoneInfo ? m_pBoneInfo->m_chestBoneName.ToCharPtr() : "(null)"));
+#else
+
+
+
+
+
+
 
 	ASSERTMSG(m_headtrackmgr.HeadBoneIndex() != -1, TString("Cannot find head bone for %s. It's not called %s", pBaseInformation->m_ScriptName, m_pBoneInfo ? m_pBoneInfo->m_headBoneName.ToCharPtr() : "(null)"));
 	ASSERTMSG(m_chestBoneIndex != -1, TString("Cannot find chest bone for %s. It's not called %s", pBaseInformation->m_ScriptName, m_pBoneInfo ? m_pBoneInfo->m_chestBoneName.ToCharPtr() : "(null)"));
+#endif
 	m_headtrackmgr.GetTargetSelector().InsertBeforeLastCondition(&m_LookAtTracker);
-	return true; }
+	return true;
+}
 void ICharacterSilentHill::InitPhysics() // FUNCTION: SHH 0x10cd2e20 // FUNCTION: SHH360 0x82a3ca08
 {
 	ICharacter::InitPhysics();
 }
-
-
 
 
 
@@ -329,8 +329,9 @@ bool ICharacterSilentHill::CanPlayAmbientDialogue() // FUNCTION: SHH 0x10cd3480 
 
 
 
-void ICharacterSilentHill::Tick(const TGTickParams& params) // FUNCTION: SHH 0x10cd34f0 // STUB: SHH360 0x82a3ef10
+void ICharacterSilentHill::Tick(const TGTickParams& params) // FUNCTION: SHH 0x10cd34f0 // FUNCTION: SHH360 0x82a3ef10
 {
+#ifndef _XBOX
 	const TVector& pos = Mtx_GetPosition();
 	if (pos.y < -6000.0)
 	{
@@ -344,6 +345,7 @@ void ICharacterSilentHill::Tick(const TGTickParams& params) // FUNCTION: SHH 0x1
 			InstantKill(0);
 		}
 	}
+#endif
 	ICharacter::Tick(params);
 	UpdateAccuracy();
 	CalcWeaponTargetHomeIn(m_weaponTargetHeadFollow, 1.0f, 100.0f, 100.0f);
@@ -405,30 +407,28 @@ void ICharacterSilentHill::Tick(const TGTickParams& params) // FUNCTION: SHH 0x1
 
 
 
-
-
-void ICharacterSilentHill::CalcWeaponTargetHomeIn(TVector& output, float minSpeed, float maxSpeed, float maxSpeedAtDist) // FUNCTION: SHH 0x10cd36a0 // STUB: SHH360 0x82a3dde0
+void ICharacterSilentHill::CalcWeaponTargetHomeIn(TVector& output, float minSpeed, float maxSpeed, float maxSpeedAtDist) // FUNCTION: SHH 0x10cd36a0 // FUNCTION: SHH360 0x82a3dde0
 {
 	TVector diff = m_weaponTarget - output;
 	if (diff.LengthSquared() < minSpeed * minSpeed)
-	{
 		output = m_weaponTarget;
-		return;
-	}
-	float t = diff.LengthSquared() / (maxSpeedAtDist * maxSpeedAtDist);
-	if (t > 1.0)
-		t = 1.0f;
-	float speed = sinf(t * 1.5707963705062866f);
-	if (speed * speed > diff.LengthSquared())
+	else
 	{
-		output = m_weaponTarget;
-		return;
+		float t = diff.LengthSquared() / (maxSpeedAtDist * maxSpeedAtDist);
+		if (t > GCORE_REAL(1.0))
+			t = 1.0f;
+		float speed = sinf(t * 1.5707963705062866f);
+		if (speed * speed > diff.LengthSquared())
+			output = m_weaponTarget;
+		else
+		{
+			if (speed * maxSpeed < minSpeed)
+				speed = minSpeed / maxSpeed;
+			TVector dir(diff);
+			dir.Normalize();
+			output += dir * (speed * maxSpeed);
+		}
 	}
-	if (speed * maxSpeed < minSpeed)
-		speed = minSpeed / maxSpeed;
-	TVector dir(diff);
-	dir.Normalize();
-	output += dir * (speed * maxSpeed);
 }
 
 

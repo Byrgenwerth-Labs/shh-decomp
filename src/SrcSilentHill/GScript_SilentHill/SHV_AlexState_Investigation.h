@@ -61,7 +61,11 @@ struct TScriptState_investigation : public scripting::TScriptStateImpl<T>
 	virtual void SetAnim()
 	{
 		T& c = *this->m_character;
+#ifdef _XBOX
+		if (!c.IsSqCat(TBitField<96>(_sqcat_attack, _sqcat_reaction, _sqcat_grab, _sqcat_grabreact, _sqcat_block, _sqcat_counter), 0) && !c.Swarm_IsAnyAttachmentPointClaimed() && !c.IsSwarmInTargetList())
+#else
 		if (!c.IsSqCat(TBitField<96>(_sqcat_attack, _sqcat_reaction, _sqcat_grab, _sqcat_grabreact, _sqcat_block, _sqcat_counter), 0) && !c.Swarm_IsAnyAttachmentPointClaimed())
+#endif
 		{
 			int iSequence = c.InvestigationGetSequenceIdx();
 			c.Blend(iSequence, 0, 0, false);
@@ -97,7 +101,11 @@ struct TScriptState_investigation : public scripting::TScriptStateImpl<T>
 			}
 			else
 			{
+#ifdef _XBOX
+				if (c.IsSqCat(TBitField<96>(_sqcat_attack, _sqcat_reaction, _sqcat_grab, _sqcat_grabreact, _sqcat_block, _sqcat_counter), 0) || c.Swarm_IsAnyAttachmentPointClaimed() || c.IsSwarmInTargetList())
+#else
 				if ((c.IsSqCat(TBitField<96>(_sqcat_attack, _sqcat_reaction, _sqcat_grab, _sqcat_grabreact, _sqcat_block, _sqcat_counter), 0) || c.Swarm_IsAnyAttachmentPointClaimed()) && !c.InvestigationNotActive())
+#endif
 				{
 					c.InvestigationInterrupted();
 					c.BlendFromCommittedState(-1, -1);
@@ -109,7 +117,11 @@ struct TScriptState_investigation : public scripting::TScriptStateImpl<T>
 						c.IMS_Use(c.idIMS, 0);
 					else
 					{
+#ifdef _XBOX
+						c.BlendFromCommittedState(-1, 50);
+#else
 						c.BlendFromCommittedState(-1, 0);
+#endif
 						c.Command_FlushStream();
 					}
 				}

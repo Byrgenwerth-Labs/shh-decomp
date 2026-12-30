@@ -100,16 +100,16 @@ IAlex::~IAlex() // FUNCTION: SHH 0x10cc9310 // FUNCTION: SHH360 0x82a3a1e0
 #include "../../SrcCore/GCore/GObjects/TWeaponManager.h"
 #include "../../Slayer/StdGlobal/StdSlayEdStreamingCache.h"
 #include "../../SrcCore/GCore/GObjects/GO.h"
-void IAlex::PreCache() // FUNCTION: SHH 0x10cc94d0 // STUB: SHH360 0x82a3ac00
+void IAlex::PreCache() // FUNCTION: SHH 0x10cc94d0 // FUNCTION: SHH360 0x82a3ac00
 {
 	ICharacter::PreCache();
-
+#ifndef _XBOX
 	TSlayEdStreamingCacheManager* pCacheManager = 0;
 	if (TGO::RunningEditor())
 		pCacheManager = IStandard->base.pIF->pRes->GetSlayEdStreamingCacheManager();
 	if (pCacheManager)
 		pCacheManager->PushArtificialGroup("Alex Inventory");
-
+#endif
 	PrecachePickupsFromRelaunch();
 
 	TWeaponManager::GetInstance()->PreCache("barehands");
@@ -130,7 +130,7 @@ void IAlex::PreCache() // FUNCTION: SHH 0x10cc94d0 // STUB: SHH360 0x82a3ac00
 	TWeaponManager::GetInstance()->PreCache("beef_jerky");
 	TWeaponManager::GetInstance()->PreCache("M01_Bunny");
 	TWeaponManager::GetInstance()->PreCache("M05_SpecialKey");
-
+#ifndef _XBOX
 	if (TGO::RunningEditor())
 	{
 		if (pCacheManager)
@@ -143,6 +143,7 @@ void IAlex::PreCache() // FUNCTION: SHH 0x10cc94d0 // STUB: SHH360 0x82a3ac00
 		if (pLevelCacheManager)
 			pLevelCacheManager->PopArtificialGroup();
 	}
+#endif
 }
 
 #include "../../SrcCore/GCore/GObjects/IWoundManager.h"
@@ -246,7 +247,7 @@ void IAlex::ReplaceModelWithCostume() // FUNCTION: SHH 0x10cc9b00 // FUNCTION: S
 }
 
 static inline TEInterface* IEngine() { return IStandard->base.pIF; }
-void IAlex::LoadPickupsFromRelaunch() // FUNCTION: SHH 0x10cccaa0 // STUB: SHH360 0x82a3a448
+void IAlex::LoadPickupsFromRelaunch() // FUNCTION: SHH 0x10cccaa0 // FUNCTION: SHH360 0x82a3a448
 {
 	TString& savedPickups = IEngine()->pStaticParams->savedPickups;
 	if (savedPickups.IsEmpty())
@@ -263,9 +264,13 @@ void IAlex::LoadPickupsFromRelaunch() // FUNCTION: SHH 0x10cccaa0 // STUB: SHH36
 		if (dPickupInfo.Length() < 4)
 			continue;
 
+#ifdef _XBOX
+		IPickup* pPickup = LoadInventoryItem(TWeaponManager::GetInstance()->GetWeaponID(*dPickupInfo[0]), 0, false, true);
+#else
 		TIDString name(*dPickupInfo[0]);
 		int iWeaponId = TWeaponManager::GetInstance()->GetWeaponID(name);
 		IPickup* pPickup = LoadInventoryItem(iWeaponId, 0, false, true);
+#endif
 		IWeapon* pWeapon = rtti_cast<IWeapon>(pPickup);
 		if (pWeapon && pWeapon->Weapon_HasRangedComponent())
 		{
@@ -331,11 +336,6 @@ void IAlex::XML_Serialize(InstanceTemplates::TXMLPropertyTemplate& t) // FUNCTIO
 	IObject::XML_Serialize(t);
 	t.GetFormattter().XML_Element("Flashlight", m_LightFlashlight, 0, "id");
 }
-
-
-
-
-
 
 
 
@@ -621,20 +621,24 @@ void IAlex::InitInLevel() // FUNCTION: SHH 0x10cc9da0 // FUNCTION: SHH360 0x82a3
 #include "../../SrcCore/GCore/GObjects/TargetFinder.h"
 #include "../../SrcCore/GCore/ScriptSequenceEditor.h"
 #include "SHV_TSilentHillLoadSaveInterface.h"
-void IAlex::Singleton_OnMapEvent(const char* szMapName, IObject::EMapEvent eEvent, unsigned int flags) // FUNCTION: SHH 0x10ccb830 // STUB: SHH360 0x82a3bd38
+void IAlex::Singleton_OnMapEvent(const char* szMapName, IObject::EMapEvent eEvent, unsigned int flags) // FUNCTION: SHH 0x10ccb830 // FUNCTION: SHH360 0x82a3bd38
 {
 	if (eEvent == MAPEVENT_Unload)
 	{
 		TFlashlightOmniProperties* pOmni = m_LightFlashlight.GetOmniProperties();
 		if (pOmni)
 			pOmni->RemoveFromRenderLists();
+#ifndef _XBOX
 		m_LightFlashlight.OnMapUnload();
 		m_LightFlashlight.HandleModelDestruction(m_pMesh->m_pModel.GetPtr());
+#endif
 
 		Mtx_SetWorld(TMatrix4::IDENTITY, true);
 		TGO::Hier_SetParent(0, this);
 		m_script->m_scriptData->m_pTargetFinder->SetTarget(-1);
-#ifndef _XBOX
+#ifdef _XBOX
+		m_wounds.Reset();
+#else
 		static_cast<IWoundManager*>(IWoundManager::GetSingleton())->ResetCharacterWounds(this, true);
 #endif
 		m_headtrackmgr.GetTargetSelector().Reset();
@@ -673,7 +677,10 @@ void IAlex::Singleton_OnMapEvent(const char* szMapName, IObject::EMapEvent eEven
 			delete DLG.m_charTable;
 			DLG.m_charTable = 0;
 		}
-
+#ifdef _XBOX
+		if (m_pMesh && m_pMesh->m_pModel.IsPtrValid())
+			m_pMesh->m_pModel.GetPtr()->VisualHint_RemoveLights();
+#endif
 		m_health.isDead = false;
 		m_isDeathInitiated = false;
 
@@ -685,6 +692,7 @@ void IAlex::Singleton_OnMapEvent(const char* szMapName, IObject::EMapEvent eEven
 		TGMMesh::OnMapUnload();
 		m_pInteractiveMesh = 0;
 
+#ifndef _XBOX
 		if (m_pMesh && m_pMesh->m_pModel.IsPtrValid())
 		{
 			TRndModel* pModel = m_pMesh->m_pModel.GetPtr();
@@ -694,10 +702,13 @@ void IAlex::Singleton_OnMapEvent(const char* szMapName, IObject::EMapEvent eEven
 
 		m_notifiedKillerOfDeath = false;
 		m_timeSinceDeathInitiated = 0.0f;
+#endif
 
 		if (m_pCostumeModel.IsPtrValid() && (m_pCostumeModel.GetResourceBase()->m_flags & RESOURCEFLAG_UNLOCK_DURING_MAP_UNLOAD))
 		{
+#ifndef _XBOX
 			m_LightFlashlight.HandleModelDestruction(m_pCostumeModel.GetPtr());
+#endif
 			m_pCostumeModel->VisualHint_RemoveLights();
 			m_pCostumeModel->RemoveFromAllRenderLists();
 			m_pCostumeModel.Free(false);
@@ -706,7 +717,9 @@ void IAlex::Singleton_OnMapEvent(const char* szMapName, IObject::EMapEvent eEven
 
 		if (m_pSecondaryModel.IsPtrValid() && (m_pSecondaryModel.GetResourceBase()->m_flags & RESOURCEFLAG_UNLOCK_DURING_MAP_UNLOAD) && !Mem_DataIsInGlobalHeap(m_pSecondaryModel.GetPtr()))
 		{
+#ifndef _XBOX
 			m_LightFlashlight.HandleModelDestruction(m_pSecondaryModel.GetPtr());
+#endif
 			m_pSecondaryModel->VisualHint_RemoveLights();
 			m_pSecondaryModel->RemoveFromAllRenderLists();
 			m_pSecondaryModel.Free(false);
@@ -715,7 +728,9 @@ void IAlex::Singleton_OnMapEvent(const char* szMapName, IObject::EMapEvent eEven
 
 		if (m_pTertiaryModel.IsPtrValid() && (m_pTertiaryModel.GetResourceBase()->m_flags & RESOURCEFLAG_UNLOCK_DURING_MAP_UNLOAD) && !Mem_DataIsInGlobalHeap(m_pTertiaryModel.GetPtr()))
 		{
+#ifndef _XBOX
 			m_LightFlashlight.HandleModelDestruction(m_pTertiaryModel.GetPtr());
+#endif
 			m_pTertiaryModel->VisualHint_RemoveLights();
 			m_pTertiaryModel->RemoveFromAllRenderLists();
 			m_pTertiaryModel.Free(false);
@@ -727,10 +742,13 @@ void IAlex::Singleton_OnMapEvent(const char* szMapName, IObject::EMapEvent eEven
 			m_pMesh->m_pModel = m_pOriginalModel;
 			m_pMesh->RemapSkeleton();
 			m_pMesh->m_pModel->SetAsCharacter();
+#ifndef _XBOX
 			m_LightFlashlight.HandleModelDestruction(m_pMesh->m_pModel.GetPtr());
+#endif
 			m_pOriginalModel = 0;
 		}
 
+#ifndef _XBOX
 		if (m_pMesh && m_pMesh->m_pModel.IsPtrValid())
 		{
 			TRndModel* pModel = m_pMesh->m_pModel.GetPtr();
@@ -742,6 +760,7 @@ void IAlex::Singleton_OnMapEvent(const char* szMapName, IObject::EMapEvent eEven
 			m_LightFlashlight.OnMapUnload();
 			m_LightFlashlight.HandleModelDestruction(m_pMesh->m_pModel.GetPtr());
 		}
+#endif
 
 		m_script->m_scriptData->m_grappleManager->Release();
 		Sessions::TSilentHillLoadSaveInterface::OnMapUnload();
@@ -749,7 +768,9 @@ void IAlex::Singleton_OnMapEvent(const char* szMapName, IObject::EMapEvent eEven
 		if (m_pPhysicsControl)
 			Phys_RemoveController();
 		TSwarmAttachmentManager::OnMapUnload();
+#ifndef _XBOX
 		m_LightFlashlight.HandleModelDestruction(m_pMesh->m_pModel.GetPtr());
+#endif
 	}
 
 	ICharacterSilentHill::Singleton_OnMapEvent(szMapName, eEvent, flags);
@@ -763,36 +784,15 @@ void IAlex::Singleton_OnMapEvent(const char* szMapName, IObject::EMapEvent eEven
 
 
 
-void IAlex::AddLightEffectToFlashlight() // FUNCTION: SHH 0x10ccc720 // STUB: SHH360 0x82a39a60
+void IAlex::AddLightEffectToFlashlight() // FUNCTION: SHH 0x10ccc720 // FUNCTION: SHH360 0x82a39a60
 {
+#ifndef _XBOX
 	m_LightFlashlight.ClearSourceLightEffect();
+#endif
 
 	for (int i = 0; i < m_dLightEffects.Length() && i < 3; i++)
 		m_LightFlashlight.AddSourceLightEffect(&m_dLightEffects.At(i));
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 

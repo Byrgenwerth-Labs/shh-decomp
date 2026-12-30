@@ -424,7 +424,7 @@ void char_script_Amnion::ExecuteFirstScriptTick(float elapsed) // FUNCTION: SHH 
 	}
 }
 
-void char_script_Amnion::ExecuteConditionalScripts(float elapsed) // FUNCTION: SHH 0x10a8c160 // STUB: SHH360 0x82daedf0
+void char_script_Amnion::ExecuteConditionalScripts(float elapsed) // FUNCTION: SHH 0x10a8c160 // FUNCTION: SHH360 0x82daedf0
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Amnion);
 	parent::ExecuteConditionalScripts(elapsed);
@@ -444,29 +444,45 @@ void char_script_Amnion::ExecuteConditionalScripts(float elapsed) // FUNCTION: S
 			else
 			{
 				float rDist = c.Target_Distance(c.GetPlayerID(), 0.0f, 0.0f, 0.0f);
+#ifdef _XBOX
+				if (rDist < 70.0f)
+#else
 				if (rDist < 100.0 && !c.Item_IsRangedInHand(c.GetPlayerID()))
+#endif
 				{
+#ifndef _XBOX
 					c.Coll_EnableDefensive(c.m_capsule_DleftTopHand, false);
+#endif
 					c.Coll_EnableDefensive(c.m_capsule_DleftTopArm, false);
 					c.Coll_EnableDefensive(c.m_capsule_DleftTopForearm2, false);
 					c.Coll_EnableDefensive(c.m_capsule_DleftTopForearm1, false);
+#ifndef _XBOX
 					c.Coll_EnableDefensive(c.m_capsule_DleftCenterHand, false);
+#endif
 					c.Coll_EnableDefensive(c.m_capsule_DleftCenterArm, false);
 					c.Coll_EnableDefensive(c.m_capsule_DleftCenterForearm2, false);
 					c.Coll_EnableDefensive(c.m_capsule_DleftCenterForearm1, false);
+#ifndef _XBOX
 					c.Coll_EnableDefensive(c.m_capsule_DleftBottomHand, false);
+#endif
 					c.Coll_EnableDefensive(c.m_capsule_DleftBottomArm, false);
 					c.Coll_EnableDefensive(c.m_capsule_DleftBottomForearm2, false);
 					c.Coll_EnableDefensive(c.m_capsule_DleftBottomForearm1, false);
+#ifndef _XBOX
 					c.Coll_EnableDefensive(c.m_capsule_DleftTopHand, false);
+#endif
 					c.Coll_EnableDefensive(c.m_capsule_DrightTopArm, false);
 					c.Coll_EnableDefensive(c.m_capsule_DrightTopForearm2, false);
 					c.Coll_EnableDefensive(c.m_capsule_DrightTopForearm1, false);
+#ifndef _XBOX
 					c.Coll_EnableDefensive(c.m_capsule_DrightCenterHand, false);
+#endif
 					c.Coll_EnableDefensive(c.m_capsule_DrightCenterArm, false);
 					c.Coll_EnableDefensive(c.m_capsule_DrightCenterForearm2, false);
 					c.Coll_EnableDefensive(c.m_capsule_DrightCenterForearm1, false);
+#ifndef _XBOX
 					c.Coll_EnableDefensive(c.m_capsule_DrightBottomHand, false);
+#endif
 					c.Coll_EnableDefensive(c.m_capsule_DrightBottomArm, false);
 					c.Coll_EnableDefensive(c.m_capsule_DrightBottomForearm2, false);
 					c.Coll_EnableDefensive(c.m_capsule_DrightBottomForearm1, false);
@@ -478,27 +494,39 @@ void char_script_Amnion::ExecuteConditionalScripts(float elapsed) // FUNCTION: S
 			float rDist = c.Target_Distance(c.GetPlayerID(), 0.0f, 0.0f, 0.0f);
 			if (rDist < 90.0 && !c.Item_IsRangedInHand(c.GetPlayerID()))
 			{
+#ifndef _XBOX
 				c.Coll_EnableDefensive(c.m_capsule_DleftTopHand, false);
+#endif
 				c.Coll_EnableDefensive(c.m_capsule_DleftTopArm, false);
 				c.Coll_EnableDefensive(c.m_capsule_DleftTopForearm2, false);
 				c.Coll_EnableDefensive(c.m_capsule_DleftTopForearm1, false);
+#ifndef _XBOX
 				c.Coll_EnableDefensive(c.m_capsule_DleftCenterHand, false);
+#endif
 				c.Coll_EnableDefensive(c.m_capsule_DleftCenterArm, false);
 				c.Coll_EnableDefensive(c.m_capsule_DleftCenterForearm2, false);
 				c.Coll_EnableDefensive(c.m_capsule_DleftCenterForearm1, false);
+#ifndef _XBOX
 				c.Coll_EnableDefensive(c.m_capsule_DleftBottomHand, false);
+#endif
 				c.Coll_EnableDefensive(c.m_capsule_DleftBottomArm, false);
 				c.Coll_EnableDefensive(c.m_capsule_DleftBottomForearm2, false);
 				c.Coll_EnableDefensive(c.m_capsule_DleftBottomForearm1, false);
+#ifndef _XBOX
 				c.Coll_EnableDefensive(c.m_capsule_DrightTopHand, false);
+#endif
 				c.Coll_EnableDefensive(c.m_capsule_DrightTopArm, false);
 				c.Coll_EnableDefensive(c.m_capsule_DrightTopForearm2, false);
 				c.Coll_EnableDefensive(c.m_capsule_DrightTopForearm1, false);
+#ifndef _XBOX
 				c.Coll_EnableDefensive(c.m_capsule_DrightCenterHand, false);
+#endif
 				c.Coll_EnableDefensive(c.m_capsule_DrightCenterArm, false);
 				c.Coll_EnableDefensive(c.m_capsule_DrightCenterForearm2, false);
 				c.Coll_EnableDefensive(c.m_capsule_DrightCenterForearm1, false);
+#ifndef _XBOX
 				c.Coll_EnableDefensive(c.m_capsule_DrightBottomHand, false);
+#endif
 				c.Coll_EnableDefensive(c.m_capsule_DrightBottomArm, false);
 				c.Coll_EnableDefensive(c.m_capsule_DrightBottomForearm2, false);
 				c.Coll_EnableDefensive(c.m_capsule_DrightBottomForearm1, false);

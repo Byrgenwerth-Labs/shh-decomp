@@ -159,12 +159,7 @@ TSilentHillSaveGameData::TSilentHillSaveGameData(const char* fileName, const uns
 
 
 
-
-
-
-
-
-bool TSilentHillSaveGameData::Serialize(TArchive& arch) // FUNCTION: SHH 0x10ee4590 // Version assertion and archive order await byte verification. // STUB: SHH360 0x82ba5b98
+bool TSilentHillSaveGameData::Serialize(TArchive& arch) // FUNCTION: SHH 0x10ee4590 // FUNCTION: SHH360 0x82ba5b98
 {
 	if (!SerializeHash(arch))
 	{
@@ -172,13 +167,18 @@ bool TSilentHillSaveGameData::Serialize(TArchive& arch) // FUNCTION: SHH 0x10ee4
 	}
 
 	arch << m_saveGameVersion;
+#ifdef _XBOX // Keep the assertion on its recorded line in each build.
+	ASSERTMSG(m_saveGameVersion == CURRENT_SAVE_GAME_VERSION, TString("Save Game with incorrect version attempting to be serialized. Please delete all old saved games."));
+#else
+
+
 
 
 	ASSERTMSG(m_saveGameVersion == CURRENT_SAVE_GAME_VERSION, TString("Save Game with incorrect version attempting to be serialized. Please delete all old saved games."));
+#endif
 	arch << m_currentSlotIndex;
 	arch << m_bGameHasBeenBeaten;
 	arch << m_bHaveSeenUFOEnding;
-
 	for (int i = 0; i < 5; ++i)
 	{
 		if (!m_dSlotList[i].Serialize(arch))

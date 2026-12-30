@@ -2269,21 +2269,22 @@ bool char_script_BaseCharacter::Swarm_AmIAttached() // FUNCTION: SHH 0x10de0930 
 
 
 
-void char_script_BaseCharacter::Swarm_ClaimOrUnClaimBone(bool claim, int attachID, int optionalSwarm) // FUNCTION: SHH 0x10de0970 // STUB: SHH360 0x82af5f58
+void char_script_BaseCharacter::Swarm_ClaimOrUnClaimBone(bool claim, int attachID, int optionalSwarm) // FUNCTION: SHH 0x10de0970 // FUNCTION: SHH360 0x82af5f58
 {
-
-
-
 
 	ICharacterSilentHill* pSHVChar = 0;
 
 	if (optionalSwarm > 0)
 	{
 		pSHVChar = rtti_cast<ICharacterSilentHill>(TGO::GetObject(optionalSwarm, false));
+#ifdef _XBOX // Keep the assertion on its recorded line in each build.
+		ASSERT(pSHVChar);
+#else
 
 
 
 		ASSERT(pSHVChar);
+#endif
 	}
 	else
 		pSHVChar = static_cast<ICharacterSilentHill*>(m_owner);
@@ -2296,7 +2297,6 @@ bool char_script_BaseCharacter::Swarm_DetachMyself() // FUNCTION: SHH 0x10de0a00
 	TSwarmAttachmentManager* pAttachmentManager = pCharacter->GetSwarmAttachmentManager();
 	return pAttachmentManager->DetachMyself();
 }
-
 
 bool char_script_BaseCharacter::Swarm_CanSeeAttachmentPoint(int attachmentID) // FUNCTION: SHH 0x10de0a30 // FUNCTION: SHH360 0x82af2ab8
 {
@@ -2711,15 +2711,16 @@ float char_script_BaseCharacter::GetRotationAnimAmountComplete(float targetRotat
 
 
 
-
-
-
-
-
-
-void char_script_BaseCharacter::EnableFootLeveling(bool enable) // FUNCTION: SHH 0x10de14a0 // STUB: SHH360 0x82af3738
+void char_script_BaseCharacter::EnableFootLeveling(bool enable) // FUNCTION: SHH 0x10de14a0 // FUNCTION: SHH360 0x82af3738
 {
+#ifdef _XBOX // Keep the assertion on its recorded line in each build.
 	ASSERT(m_owner->IsTypeOf( ICharacterSilentHill::GetRTTI() ));
+#else
+
+
+
+	ASSERT(m_owner->IsTypeOf( ICharacterSilentHill::GetRTTI() ));
+#endif
 	ICharacterSilentHill* pCharacter = static_cast<ICharacterSilentHill*>(m_owner);
 	if (pCharacter->m_pFootIK)
 		pCharacter->m_pFootIK->m_footIKData.m_footPlacementOn = enable;
@@ -2746,7 +2747,6 @@ void char_script_BaseCharacter::Asphyxia_TriggerCine() // FUNCTION: SHH 0x10de16
 	if (pAsphyxia && pAsphyxia->m_pTriggerCine)
 		pAsphyxia->SendTrigger(pAsphyxia->m_pTriggerCine, false);
 }
-
 
 void char_script_BaseCharacter::Amnion_TriggerCine() // FUNCTION: SHH 0x10de1660 // FUNCTION: SHH360 0x82af6cf8
 {

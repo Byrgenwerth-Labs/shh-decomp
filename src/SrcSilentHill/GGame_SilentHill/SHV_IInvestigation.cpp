@@ -1,3 +1,8 @@
+// cwd-x360: SrcSilentHill\GGame_SilentHill
+// include-x360: ..\..
+#ifdef _XBOX
+#include <Slayer\standard\StdBitField.h>
+#endif
 #include <standard\TPropertySystem.h>
 #include "SHV_IInvestigation.h"
 #include "SHV_IInvestigationPuzzleController.h"
@@ -39,16 +44,11 @@ template void TArray<IInvestigationFocusPoint*>::MoveToNewBuffer();
 template void TArray<IInvestigationFocusPoint*>::SetAllocLength(int);
 template IInvestigationFocusPoint** TArray<IInvestigationFocusPoint*>::Allocate(int);
 template void TArray<IInvestigationFocusPoint*>::Erase(IInvestigationFocusPoint**, IInvestigationFocusPoint**);
-// FUNCTION: SHH 0x10e5bdb0 ??0?$TArray@U?$IInstancePtr@UIInvestigationFocusPoint@@@@@@QAE@XZ
-template TArray<IInstancePtr<IInvestigationFocusPoint> >::TArray();
-// FUNCTION: SHH 0x10e5be30 ?Clear@?$TArray@U?$IInstancePtr@UIInvestigationFocusPoint@@@@@@QAEXXZ // FUNCTION: SHH360 0x82b4a8e0
-template void TArray<IInstancePtr<IInvestigationFocusPoint> >::Clear();
-// FUNCTION: SHH 0x10e5c090 ??1?$IInstancePtr@UIInvestigationFocusPoint@@@@QAE@XZ
-template IInstancePtr<IInvestigationFocusPoint>::~IInstancePtr();
-// FUNCTION: SHH 0x10e5c0a0 ??1?$IInstancePtr@UIInvestigation@@@@QAE@XZ
-template IInstancePtr<IInvestigation>::~IInstancePtr();
-// FUNCTION: SHH 0x10e5c450 ??1?$IInstancePtr@UIInvestigationPuzzleController@@@@QAE@XZ // FUNCTION: SHH360 0x82b47530
-template IInstancePtr<IInvestigationPuzzleController>::~IInstancePtr();
+template TArray<IInstancePtr<IInvestigationFocusPoint> >::TArray(); // FUNCTION: SHH 0x10e5bdb0 ??0?$TArray@U?$IInstancePtr@UIInvestigationFocusPoint@@@@@@QAE@XZ
+template void TArray<IInstancePtr<IInvestigationFocusPoint> >::Clear(); // FUNCTION: SHH 0x10e5be30 ?Clear@?$TArray@U?$IInstancePtr@UIInvestigationFocusPoint@@@@@@QAEXXZ // FUNCTION: SHH360 0x82b4a8e0
+template IInstancePtr<IInvestigationFocusPoint>::~IInstancePtr(); // FUNCTION: SHH 0x10e5c090 ??1?$IInstancePtr@UIInvestigationFocusPoint@@@@QAE@XZ
+template IInstancePtr<IInvestigation>::~IInstancePtr(); // FUNCTION: SHH 0x10e5c0a0 ??1?$IInstancePtr@UIInvestigation@@@@QAE@XZ
+template IInstancePtr<IInvestigationPuzzleController>::~IInstancePtr(); // FUNCTION: SHH 0x10e5c450 ??1?$IInstancePtr@UIInvestigationPuzzleController@@@@QAE@XZ // FUNCTION: SHH360 0x82b47530
 // FUNCTION: SHH 0x10e5ca30 ?At@?$TArray@U?$IInstancePtr@UIInvestigationFocusPoint@@@@@@QAEAAU?$IInstancePtr@UIInvestigationFocusPoint@@@@H@Z // FUNCTION: SHH360 0x82b47608
 template IInstancePtr<IInvestigationFocusPoint>& TArray<IInstancePtr<IInvestigationFocusPoint> >::At(int);
 // FUNCTION: SHH 0x10e5cb20 ?Expand@?$TArray@U?$IInstancePtr@UIInvestigationFocusPoint@@@@@@AAEXH@Z // FUNCTION: SHH360 0x82b4af98
@@ -2816,17 +2816,21 @@ void IInvestigation::PreCache() // FUNCTION: SHH 0x10e59420 // FUNCTION: SHH360 
 	}
 }
 
-bool IInvestigation::CharacterStatePreventsEntry() // FUNCTION: SHH 0x10e594c0 // STUB: SHH360 0x82b4a7f0
+bool IInvestigation::CharacterStatePreventsEntry() // FUNCTION: SHH 0x10e594c0 // FUNCTION: SHH360 0x82b4a7f0
 {
 	ICharacterSilentHill* pChar = rtti_cast<ICharacterSilentHill>(TGO::GetPlayer());
 	if (pChar)
 	{
 		if (pChar->GetSwarmAttachmentManager()->IsAnyAttachmentPointOccupied())
 			return true;
+#ifdef _XBOX
+		TBitField<96> categories(_sqcat_attack, _sqcat_reaction, _sqcat_grab, _sqcat_grabreact, _sqcat_block, _sqcat_counter);
+#else
 		TBitField<96> categories;
 		categories.Set(_sqcat_attack); categories.Set(_sqcat_reaction);
 		categories.Set(_sqcat_grab); categories.Set(_sqcat_grabreact);
 		categories.Set(_sqcat_block); categories.Set(_sqcat_counter);
+#endif
 		if (pChar->m_script->CurSequence_IsCategories(categories, 0))
 			return true;
 	}
@@ -3335,3 +3339,5 @@ IInvestigationFocusPoint* IInvestigation::GetNearestToCameraAim(TArray<IInvestig
 // FUNCTION: SHH360 0x832e09c8 static ??__F?m_idsScriptFn_Start@IInvestigation@@0UTIDString@@A@@YAXXZ
 // FUNCTION: SHH360 0x832e09d8 static ??__F__s_IInvestigationScriptDef@@YAXXZ
 // FUNCTION: SHH360 0x832e09e8 static ??__F?s_m_dActiveInvestigations@IInvestigation@@0U?$TSList@PAUIInvestigation@@@@A@@YAXXZ
+// FUNCTION: SHH360 0x82b47f50 ?Set@?$TBitField@$0GA@@@QAAXIIIIII@Z
+// FUNCTION: SHH360 0x82b49f40 ??0?$TBitField@$0GA@@@QAA@IIIIII@Z

@@ -211,7 +211,7 @@ void char_script_Swarm::HandleAction(EAIActionType action, EAIScriptEvent event,
 		break;
 	}
 }
-bool char_script_Swarm::Script_ExecuteScript(const TIDString& ScriptName, void* __pOptionalData) // FUNCTION: SHH 0x109c5800 // STUB: SHH360 0x82d22930
+bool char_script_Swarm::Script_ExecuteScript(const TIDString& ScriptName, void* __pOptionalData) // FUNCTION: SHH 0x109c5800 // FUNCTION: SHH360 0x82d22930
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Swarm);
 	if (ScriptName == TIDStringLiteral("IsSwarm"))
@@ -221,6 +221,10 @@ bool char_script_Swarm::Script_ExecuteScript(const TIDString& ScriptName, void* 
 	}
 	if (ScriptName == TIDStringLiteral("ExplodeBug"))
 	{
+#ifdef _XBOX
+		if (c.Swarm_AmIAttached())
+			c.Swarm_HurtPlayer(2);
+#endif
 		c.Swarm_DetachMyself();
 		GetWoundManager()->WoundCharacter(c.GetOwner(), 0x80, TIDStringLiteral("SWM_Pistol"), TIDStringLiteral("bind_tail"));
 		c.SwitchState(13, false);
@@ -303,9 +307,6 @@ void char_script_Swarm::HandleWoundDamageType(bool& bHandled, EAICharClass& atta
 { SCRIPT_CHARACTER_CONTEXT(char_script_Swarm); if (!bHandled)
 	parent::HandleWoundDamageType(bHandled, attackerCharacterClass, weaponName, hitLocation, damageType, boneIndex, impactPos, impactNormal, powerLevel); }
 
-
-
-
 void char_script_Swarm::TickStateManager(float elapsed) // FUNCTION: SHH 0x109c7d50 // FUNCTION: SHH360 0x82d23a88
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Swarm);
@@ -319,7 +320,6 @@ void char_script_Swarm::TickStateManager(float elapsed) // FUNCTION: SHH 0x109c7
 
 	c.ExecuteConditionalScripts(elapsed);
 }
-
 
 
 

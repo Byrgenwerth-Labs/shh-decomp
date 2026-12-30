@@ -90,6 +90,9 @@ struct TScriptState_feral_navigation : public scripting::TScriptStateImpl<T>
 			float fDegsToFacing = 0.0f;
 			fDegsToFacing = c.AI_GetAngleToFacing(VNavDirection);
 
+#ifdef _XBOX
+			TBitField<96> bf(_sqcat_attack, _sqcat_reaction, _sqcat_grab, _sqcat_grabreact, _sqcat_block, _sqcat_counter);
+#else
 			TBitField<96> bf;
 			bf.Set(_sqcat_attack);
 			bf.Set(_sqcat_reaction);
@@ -97,6 +100,7 @@ struct TScriptState_feral_navigation : public scripting::TScriptStateImpl<T>
 			bf.Set(_sqcat_grabreact);
 			bf.Set(_sqcat_block);
 			bf.Set(_sqcat_counter);
+#endif
 			if (c.IsSqCat(bf, 0) || c.bInTransition || bInStalkTurn || c.bInTurn)
 			{
 				if (c.bInTransition)

@@ -42,7 +42,7 @@ void char_script_Alex::InitCharacterSpecific() // FUNCTION: SHH 0x10de5990 // FU
 	m_pAlex = rtti_cast<IAlex>(m_owner);
 }
 
-bool char_script_Alex::IsSwarmInTargetList() // FUNCTION: SHH 0x10de59c0 // STUB: SHH360 0x82af9fd8
+bool char_script_Alex::IsSwarmInTargetList() // FUNCTION: SHH 0x10de59c0 // FUNCTION: SHH360 0x82af9fd8
 {
 	const TArray<unsigned int>& dChar = m_owner->GetAI()->GetWorkingMemory()->GetCachedEnemies(m_owner->GetAI());
 
@@ -52,9 +52,13 @@ bool char_script_Alex::IsSwarmInTargetList() // FUNCTION: SHH 0x10de59c0 // STUB
 
 		if (pTarget && pTarget->IsTypeOf(ISwarm::GetRTTI()))
 		{
+#ifdef _XBOX
+			return true;
+#else
 			TVector diff = pTarget->Mtx_GetPosition() - m_owner->Mtx_GetPosition();
 			if (diff.LengthSquared() < 67600.0)
 				return true;
+#endif
 		}
 	}
 
@@ -154,8 +158,6 @@ int char_script_Alex::GetAlexCostumeIndex() // FUNCTION: SHH 0x10de5eb0 // FUNCT
 	return IStandard->base.pIF->pStaticParams->costumeIndex;
 }
 
-
-
 void char_script_Alex::Flashlight_Suspend() // FUNCTION: SHH 0x10de5ed0 // FUNCTION: SHH360 0x82af9908
 {
 	FV.IsSuspended = true;
@@ -192,8 +194,6 @@ void char_script_Alex::Flashlight_Init() // FUNCTION: SHH 0x10de5f10 // FUNCTION
 
 	m_FlashlightDefaults.precisionTargetOffset.Set(42.0f, 0.0f, fFarDistance);
 	m_FlashlightDefaults.fDistToTarget = m_FlashlightDefaults.targetOffset.Length();
-
-
 
 
 

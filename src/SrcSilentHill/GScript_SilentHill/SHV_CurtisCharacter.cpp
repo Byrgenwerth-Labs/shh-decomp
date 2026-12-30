@@ -69,7 +69,7 @@ void char_script_Curtis::AddStates() // FUNCTION: SHH 0x108fc6e0 // FUNCTION: SH
 void char_script_Curtis::PreCache() // FUNCTION: SHH 0x108fc790 // FUNCTION: SHH360 0x82c8de30
 { parent::PreCache(); SCRIPT_CHARACTER_CONTEXT(char_script_Curtis); }
 
-void char_script_Curtis::InitScript() // FUNCTION: SHH 0x108fc7b0 // STUB: SHH360 0x82c8f878
+void char_script_Curtis::InitScript() // FUNCTION: SHH 0x108fc7b0 // FUNCTION: SHH360 0x82c8f878
 {
 	parent::InitScript();
 	SCRIPT_CHARACTER_CONTEXT(char_script_Curtis);
@@ -88,7 +88,9 @@ void char_script_Curtis::InitScript() // FUNCTION: SHH 0x108fc7b0 // STUB: SHH36
 	TScrWatch::Internal_AddWatch(c.iCurrentWatch, this, c.tTauntCooldown, "c.tTauntCooldown", m_watchList);
 	c.iWatchSeparator = c.iCurrentWatch;
 	c.bLastWatchWasSeparator = false;
+#ifndef _XBOX
 	c.baseGrowingBoundSet = c.GrowingBound_Create(c.CharacterBound_GetRadius() * 3.0, 0.0f, 6, 0.0f);
+#endif
 }
 
 void char_script_Curtis::InitInLevel() // FUNCTION: SHH 0x108fc9b0 // FUNCTION: SHH360 0x82c8de38

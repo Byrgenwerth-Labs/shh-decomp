@@ -1,3 +1,8 @@
+// cwd-x360: SrcSilentHill\GScript_SilentHill
+// include-x360: ..\..
+#ifdef _XBOX
+#include <Slayer\Standard\StdBitField.h>
+#endif
 #include "../../SrcCore/GScriptCore/ScriptCharacter.h"
 #include "StdDynArray.hpp"
 #include "SHV_SepulcherCharacter.h"
@@ -19,11 +24,6 @@ struct TRTTI;
 static TIDString Variable_elevatorBrokenL = TIDStringLiteral("ElevatorBrokenL");
 static TIDString Variable_elevatorBrokenR = TIDStringLiteral("ElevatorBrokenR");
 static TIDString Variable_elevatorBrokenF = TIDStringLiteral("ElevatorBrokenF");
-
-
-
-
-
 
 static scripting::TScriptCharacterDefImpl<char_script_Alex> tmp_cs_Alex_("Alex");
 bool char_script_Alex::m_unDeadStripped;
@@ -1160,7 +1160,7 @@ void char_script_Alex::RecoverFromDeath() // FUNCTION: SHH 0x108c7390 // FUNCTIO
 
 
 
-void char_script_Alex::ExecuteConditionalScripts(float elapsed) // FUNCTION: SHH 0x108c7470 // STUB: SHH360 0x82c6e0f8
+void char_script_Alex::ExecuteConditionalScripts(float elapsed) // FUNCTION: SHH 0x108c7470 // FUNCTION: SHH360 0x82c6e0f8
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Alex);
 
@@ -1205,7 +1205,7 @@ void char_script_Alex::ExecuteConditionalScripts(float elapsed) // FUNCTION: SHH
 			if (bInAttack && (!bSpeedModified || bAttackChanged))
 			{
 				c.sSword_LastSequence = iCurSeq;
-				c.rSword_AnimSpeedMax = c.Anim_GetSpeed(0) * 0.75;
+				c.rSword_AnimSpeedMax = c.Anim_GetSpeed(0) * GCORE_REAL(0.75);
 				c.Anim_SetSpeed(c.rSword_AnimSpeedMax, 0);
 			}
 
@@ -1615,7 +1615,7 @@ void char_script_Alex::Camera_UpdateRotationLock() // FUNCTION: SHH 0x108c8ce0 /
 
 
 
-void char_script_Alex::Item_UpdateTarget() // FUNCTION: SHH 0x108c8d50 // STUB: SHH360 0x82c6d8e0
+void char_script_Alex::Item_UpdateTarget() // FUNCTION: SHH 0x108c8d50 // STUB: SHH360 0x82c6d8e0 // One dot product multiply has reversed inputs.
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Alex);
 
@@ -1696,7 +1696,11 @@ void char_script_Alex::Item_UpdateTarget() // FUNCTION: SHH 0x108c8d50 // STUB: 
 			}
 			break;
 		case 4:
+#ifdef _XBOX
+			c.Flashlight_LockRelativeToChar();
+#else
 			c.Flashlight_SetTargetBoneFacing();
+#endif
 			break;
 		default:
 			c.Flashlight_SetSourceAndTargetToDefault();
@@ -1715,7 +1719,7 @@ void char_script_Alex::Item_UpdateTarget() // FUNCTION: SHH 0x108c8d50 // STUB: 
 	TVector4 vCFacing;
 	vCFacing.SetZeroed(c.Camera_LookDirection());
 	vCFacing.Normalize();
-	float ang = MACos(vPrevCFacing ^ vCFacing) * 57.295780181884766;
+	float ang = MACos(vPrevCFacing ^ vCFacing) * GCORE_REAL(57.295780181884766);
 	bCamHasSnapped = false;
 	if (ang > 15.0)
 		bCamHasSnapped = true;
@@ -1723,10 +1727,6 @@ void char_script_Alex::Item_UpdateTarget() // FUNCTION: SHH 0x108c8d50 // STUB: 
 	if (bCamHasSnapped)
 		c.Flashlight_Snap();
 }
-
-
-
-
 
 
 
@@ -2192,7 +2192,7 @@ template void TScriptState_investigation<char_script_Alex>::Init();
 template void TScriptState_investigation<char_script_Alex>::Enter();
 // FUNCTION: SHH 0x108ce0a0 ?Exit@?$TScriptState_investigation@Uchar_script_Alex@@@@UAEXXZ // FUNCTION: SHH360 0x82c68278
 template void TScriptState_investigation<char_script_Alex>::Exit();
-// FUNCTION: SHH 0x108ce180 ?SetAnim@?$TScriptState_investigation@Uchar_script_Alex@@@@UAEXXZ // STUB: SHH360 0x82c6b158
+// FUNCTION: SHH 0x108ce180 ?SetAnim@?$TScriptState_investigation@Uchar_script_Alex@@@@UAEXXZ // FUNCTION: SHH360 0x82c6b158
 template void TScriptState_investigation<char_script_Alex>::SetAnim();
 // FUNCTION: SHH 0x108ce250 ?ScoreControl@?$TScriptState_investigation@Uchar_script_Alex@@@@UAE_NXZ // FUNCTION: SHH360 0x82c68308
 template bool TScriptState_investigation<char_script_Alex>::ScoreControl();
@@ -2200,7 +2200,7 @@ template bool TScriptState_investigation<char_script_Alex>::ScoreControl();
 template void TScriptState_investigation<char_script_Alex>::ExecuteNavigation(float);
 // FUNCTION: SHH 0x108ce290 ?ExecuteMoves@?$TScriptState_investigation@Uchar_script_Alex@@@@UAEXM@Z // FUNCTION: SHH360 0x82c68318
 template void TScriptState_investigation<char_script_Alex>::ExecuteMoves(float);
-// FUNCTION: SHH 0x108ce2b0 ?DuringCommitted@?$TScriptState_investigation@Uchar_script_Alex@@@@UAEXM@Z // STUB: SHH360 0x82c6b218
+// FUNCTION: SHH 0x108ce2b0 ?DuringCommitted@?$TScriptState_investigation@Uchar_script_Alex@@@@UAEXM@Z // FUNCTION: SHH360 0x82c6b218
 template void TScriptState_investigation<char_script_Alex>::DuringCommitted(float);
 // FUNCTION: SHH 0x108cf2c0 ??_G?$TScriptState_investigation@Uchar_script_Alex@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82c68450
 template TScriptState_investigation<char_script_Alex>::TScriptState_investigation(char_script_Alex*);
@@ -2888,3 +2888,4 @@ template void TScriptState_stalk<char_script_Alex>::SetAnim();
 // FUNCTION: SHH360 0x832e1d80 static ??__FVariable_elevatorBrokenR@@YAXXZ
 // FUNCTION: SHH360 0x832e1d90 static ??__FVariable_elevatorBrokenF@@YAXXZ
 // FUNCTION: SHH360 0x832e1da0 static ??__FclassInfo@?1??SetupClassInfo@char_script_Alex@@UAAXXZ@YAXXZ
+// FUNCTION: SHH360 0x82c68498 ?Set@?$TBitField@$0GA@@@QAAXIII@Z

@@ -483,7 +483,7 @@ void char_script_Siam::UpdateSiamFacing() // FUNCTION: SHH 0x10a40260 // FUNCTIO
 
 
 
-void char_script_Siam::PlayerSiamFacingUpdate() // FUNCTION: SHH 0x10a40cb0 // STUB: SHH360 0x82d7c838
+void char_script_Siam::PlayerSiamFacingUpdate() // FUNCTION: SHH 0x10a40cb0 // FUNCTION: SHH360 0x82d7c838
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Siam);
 	const bool bCameraLocked = c.IsCameraLocked() || c.IsLDCamera();
@@ -513,20 +513,20 @@ void char_script_Siam::PlayerSiamFacingUpdate() // FUNCTION: SHH 0x10a40cb0 // S
 		if (rTurnScale != 0.0f)
 		{
 			float rAnglePeak = MAbs(c.replicatedControls.ctrlCameraAngle);
-			if (rAnglePeak > 90.0)
-				rAnglePeak = 90.0 - (rAnglePeak - 90.0);
-			rTurnScale = (rAnglePeak / 90.0) * c.replicatedControls.ctrlCameraSpeed;
-			rTurnScale = (MCos(rTurnScale * 3.14159265f + 3.14159265f) + 1.0) / 2.0;
+			if (rAnglePeak > GCORE_REAL(90.0))
+				rAnglePeak = GCORE_REAL(90.0) - (rAnglePeak - GCORE_REAL(90.0));
+			rTurnScale = (rAnglePeak / GCORE_REAL(90.0)) * c.replicatedControls.ctrlCameraSpeed;
+			rTurnScale = (MCos(rTurnScale * 3.14159265f + 3.14159265f) + GCORE_REAL(1.0)) / GCORE_REAL(2.0);
 		}
 		c.SetTurnScale(rTurnScale);
 	}
 	else if (c.rDestAngleDelta != 0.0f)
-		c.SetTurnScale((c.rDestAngleDelta / 180.0) * rCtrlSpeed);
+		c.SetTurnScale((c.rDestAngleDelta / GCORE_REAL(180.0)) * rCtrlSpeed);
 	if (c.GetTurnScale() == 0.0f)
 		c.ResetIntendedFacingDir();
 	else if (c.IsCurSequence(c.sTurnL_Precision) || c.IsCurSequence(c.sTurnR_Precision) || c.IsCurSequence(c.sTurnL_Stalk) || c.IsCurSequence(c.sTurnR_Stalk) || c.IsCurSequence(c.sTurnL_Hurt) || c.IsCurSequence(c.sTurnR_Hurt) || c.IsCurSequence(c.sTurnL_Wade) || c.IsCurSequence(c.sTurnR_Wade) || c.IsCurSequence(c.sTurnL) || c.IsCurSequence(c.sTurnR))
 	{
-		const float rAnimSpeed = (c.Player_Controlled() && bCameraLocked) ? 2.0 : ((c.Turn_AnimSpeed_Max - c.Turn_AnimSpeed_Min) * c.GetTurnScale() + c.Turn_AnimSpeed_Min);
+		const float rAnimSpeed = (c.Player_Controlled() && bCameraLocked) ? GCORE_REAL(2.0) : ((c.Turn_AnimSpeed_Max - c.Turn_AnimSpeed_Min) * c.GetTurnScale() + c.Turn_AnimSpeed_Min);
 		c.Anim_SetSpeed(rAnimSpeed, 0);
 	}
 	float rSpeedMin = 0.0f;

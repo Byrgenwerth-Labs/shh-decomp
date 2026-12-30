@@ -831,7 +831,7 @@ bool ISHTextMessageBoundManager::SlayEd_BorrowData(IObject* pObject) // FUNCTION
 	return bAdded;
 }
 
-void ISHTextMessageBoundManager::Tick(const TGTickParams& params) // FUNCTION: SHH 0x10d5d1a0 // STUB: SHH360 0x82aa6e20
+void ISHTextMessageBoundManager::Tick(const TGTickParams& params) // FUNCTION: SHH 0x10d5d1a0 // FUNCTION: SHH360 0x82aa6e20
 {
 	IObject::Tick(params);
 	IObject* pPlayer = TGO::GetPlayer();
@@ -848,9 +848,9 @@ void ISHTextMessageBoundManager::Tick(const TGTickParams& params) // FUNCTION: S
 
 
 
-
-
-
+#ifdef _XBOX // Keep the assertion on its recorded line in each build.
+	ASSERT( rtti_cast<ICharacter>( TGO::GetPlayer() ) );
+#else
 
 
 
@@ -878,6 +878,7 @@ void ISHTextMessageBoundManager::Tick(const TGTickParams& params) // FUNCTION: S
 
 
 	ASSERT( rtti_cast<ICharacter>( TGO::GetPlayer() ) );
+#endif
 	float characterBoundRadius = 10.0f;
 	ICharacter* pChar = (ICharacter*)TGO::GetPlayer();
 	if (pChar)
@@ -935,7 +936,7 @@ void ISHTextMessageBoundManager::Tick(const TGTickParams& params) // FUNCTION: S
 			case 2:
 			{
 				TMatrix4 World(BoundInfo.m_matrix);
-				World.rl.y += BoundInfo.m_BoundHeight * 0.5;
+				World.rl.y += BoundInfo.m_BoundHeight * GCORE_REAL(0.5);
 				TRnd3DPrim::Box(World, BoundInfo.m_BoundDepth, BoundInfo.m_BoundHeight, BoundInfo.m_BoundWidth, color, true, false, -1);
 				break;
 			}
@@ -943,7 +944,6 @@ void ISHTextMessageBoundManager::Tick(const TGTickParams& params) // FUNCTION: S
 		}
 	}
 }
-
 
 
 

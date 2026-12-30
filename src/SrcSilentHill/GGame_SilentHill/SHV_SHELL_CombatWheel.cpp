@@ -1232,7 +1232,7 @@ void _UI::TUICombatWheelScript::SendEquipMessageToScript(int nodeIndex, bool& bA
 		bAlreadyEquipped = false;
 }
 
-void _UI::TUICombatWheelScript::IncrementCurrentWeapon() // FUNCTION: SHH 0x10d88ea0 // STUB: SHH360 0x82ac2200
+void _UI::TUICombatWheelScript::IncrementCurrentWeapon() // FUNCTION: SHH 0x10d88ea0 // FUNCTION: SHH360 0x82ac2200
 {
 	ClearNodeList();
 	PopulateNodeList();
@@ -1242,12 +1242,14 @@ void _UI::TUICombatWheelScript::IncrementCurrentWeapon() // FUNCTION: SHH 0x10d8
 
 	if (pPlayer)
 	{
+#ifndef _XBOX
 		IAlex* pAlex = rtti_cast<IAlex>(pPlayer);
 		if (pAlex)
 		{
 			char_script_Alex* pAlexScript = rtti_cast<char_script_Alex>(pAlex->m_script);
 			if (pAlexScript && pAlexScript->IV.Reloading) return;
 		}
+#endif
 		IWeapon* pCurrentWeapon = rtti_cast<IWeapon>(pPlayer->Inventory()->HeldItem());
 		int currentWeaponIndex = GetIndexOfWeapon(pCurrentWeapon);
 		int index = currentWeaponIndex + 1;
@@ -1265,7 +1267,7 @@ void _UI::TUICombatWheelScript::IncrementCurrentWeapon() // FUNCTION: SHH 0x10d8
 
 }
 
-void _UI::TUICombatWheelScript::DecrementCurrentWeapon() // FUNCTION: SHH 0x10d89010 // STUB: SHH360 0x82ac2320
+void _UI::TUICombatWheelScript::DecrementCurrentWeapon() // FUNCTION: SHH 0x10d89010 // FUNCTION: SHH360 0x82ac2320
 {
 	ClearNodeList();
 	PopulateNodeList();
@@ -1275,12 +1277,14 @@ void _UI::TUICombatWheelScript::DecrementCurrentWeapon() // FUNCTION: SHH 0x10d8
 
 	if (pPlayer)
 	{
+#ifndef _XBOX
 		IAlex* pAlex = rtti_cast<IAlex>(pPlayer);
 		if (pAlex)
 		{
 			char_script_Alex* pAlexScript = rtti_cast<char_script_Alex>(pAlex->m_script);
 			if (pAlexScript && pAlexScript->IV.Reloading) return;
 		}
+#endif
 		IWeapon* pCurrentWeapon = rtti_cast<IWeapon>(pPlayer->Inventory()->HeldItem());
 		int currentWeaponIndex = GetIndexOfWeapon(pCurrentWeapon);
 		int index = currentWeaponIndex - 1;
@@ -1451,3 +1455,4 @@ template _UI::TUINonLocalizedTextScreenItem* rtti_cast<_UI::TUINonLocalizedTextS
 // FUNCTION: SHH360 0x82ac1dd0 ??1IInvestigationFocusState_Inspect@@QAA@XZ
 // FUNCTION: SHH360 0x82ac2070 ??1TInspectItem@@QAA@XZ
 // FUNCTION: SHH360 0x82ac2440 ??_GTInspectItem@@QAAPAXI@Z
+// FUNCTION: SHH360 0x82abf6f0 ??$?9UIWeapon@@@@YA_NABU?$IInstancePtr@UIWeapon@@@@H@Z

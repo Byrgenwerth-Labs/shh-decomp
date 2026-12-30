@@ -133,8 +133,6 @@ _UI::TUIScriptInterface* _UI::TInventoryWheelNode::GetScriptInterface() const //
 	return ((ISilentHillUIManager*)ISilentHillUIManager::GetSingleton())->GetSilentHillUIScript();
 }
 
-
-
 _UI::TInventoryHealthItem::TInventoryHealthItem() : m_pWeapon(0), m_pWeaponInfo(0) // FUNCTION: SHH 0x10db9e20 // FUNCTION: SHH360 0x82adf110
 {
 
@@ -197,15 +195,17 @@ void _UI::TInventoryHealthItem::Clear() // FUNCTION: SHH 0x10dba0d0 // FUNCTION:
 
 bool _UI::TInventoryHealthItem::IsAvailable() const // FUNCTION: SHH 0x10dba280 // FUNCTION: SHH360 0x82adfa00
 {
+#ifdef _XBOX
+	return m_pWeapon != 0;
+#else
 	return m_pWeapon.GetPtr() != 0;
+#endif
 }
 
 _UI::TUIScriptInterface* _UI::TInventoryHealthItem::GetScriptInterface() const // FUNCTION: SHH 0x10dba2a0 // FUNCTION: SHH360 0x82ade5d8
 {
 	return ((ISilentHillUIManager*)ISilentHillUIManager::GetSingleton())->GetSilentHillUIScript();
 }
-
-
 
 _UI::TUIInventoryWheelScript::TUIInventoryWheelScript(_UI::TUISilentHillScriptInterface* pMasterScript) // FUNCTION: SHH 0x10dba2c0 // FUNCTION: SHH360 0x82adfa30
 	: TUISilentHillScript(pMasterScript), m_pInspectItem(0), m_wheelButtonHeldElapsed(0.0f), m_currentSelectedIndex(-1), m_wheelDisabledCounter(0), m_bWheelActive(false), m_bLockedOn(false)
@@ -921,7 +921,7 @@ bool _UI::TUIInventoryWheelScript::UseCurrentItem() // FUNCTION: SHH 0x10dbc1c0 
 
 
 
-bool _UI::TUIInventoryWheelScript::UseHealthItem(int healthItemIndex) // FUNCTION: SHH 0x10dbd180 // STUB: SHH360 0x82ae0c88
+bool _UI::TUIInventoryWheelScript::UseHealthItem(int healthItemIndex) // FUNCTION: SHH 0x10dbd180 // FUNCTION: SHH360 0x82ae0c88
 {
 	if (healthItemIndex < 0 || healthItemIndex >= 2)
 		return false;

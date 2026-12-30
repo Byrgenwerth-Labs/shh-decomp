@@ -103,6 +103,9 @@ struct TScriptState_needler_navigation : public scripting::TScriptStateImpl<T>
 			const float bInnerRunDist = 200.0f;
 			const float bOuterRunDist = (float)(bInnerRunDist + 100.0);
 
+#ifdef _XBOX
+			TBitField<96> sqCategories(_sqcat_attack, _sqcat_reaction, _sqcat_grab, _sqcat_grabreact, _sqcat_block, _sqcat_counter);
+#else
 			TBitField<96> sqCategories;
 			sqCategories.Set(_sqcat_attack);
 			sqCategories.Set(_sqcat_reaction);
@@ -110,6 +113,7 @@ struct TScriptState_needler_navigation : public scripting::TScriptStateImpl<T>
 			sqCategories.Set(_sqcat_grabreact);
 			sqCategories.Set(_sqcat_block);
 			sqCategories.Set(_sqcat_counter);
+#endif
 			if (c.IsSqCat(sqCategories, 0))
 				return;
 

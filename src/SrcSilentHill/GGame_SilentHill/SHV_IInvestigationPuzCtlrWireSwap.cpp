@@ -159,18 +159,18 @@ void IInvestigationPuzzle_WireSwap::InitInLevel() // FUNCTION: SHH 0x10e8c380 //
 }
 
 
-
-bool IInvestigationPuzzle_WireSwap::StartMove(const TXML2DGridLocation& from) // FUNCTION: SHH 0x10e8cf80 // STUB: SHH360 0x82b792a8
+bool IInvestigationPuzzle_WireSwap::StartMove(const TXML2DGridLocation& from) // FUNCTION: SHH 0x10e8cf80 // FUNCTION: SHH360 0x82b792a8
 {
 	TXMLWirePuzzleWireData* wire = GetPuzzleControllerData()->GetWire(from);
 	if (!wire)
 		return false;
-
-
+#ifdef _XBOX // Keep the assertion on its recorded line in each build.
 	ASSERT(wire && m_eMoveState == MOVE_STATE_WAITING);
+#else
+	ASSERT(wire && m_eMoveState == MOVE_STATE_WAITING);
+#endif
 	m_startLocation = from;
 	m_eMoveState = MOVE_STATE_STARTED_MOVE;
-
 	if (!wire->m_to.IsValidLocation())
 	{
 		wire->m_pMesh->m_pModel->SetVisible(false);

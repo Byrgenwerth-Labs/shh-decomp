@@ -1,4 +1,5 @@
 #include "StdDynArray.hpp"
+#include "GCoreReal.h"
 #include "SHV_TFlashlight.h"
 #include "../../SrcCore/GCore/GObjects/ILightEffectsManager.h"
 #include "../../Slayer/Standard/TXMLPropertyFormatter.h"
@@ -183,7 +184,7 @@ void TFlashlight::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10e
 	f.XML_Element("Omni", m_omniProp, 0, "id");
 }
 
-bool TFlashlight::Init() // FUNCTION: SHH 0x10e4c330 // STUB: SHH360 0x82b43528
+bool TFlashlight::Init() // FUNCTION: SHH 0x10e4c330 // FUNCTION: SHH360 0x82b43528
 {
 	if (m_pLight)
 		return true;
@@ -205,9 +206,14 @@ bool TFlashlight::Init() // FUNCTION: SHH 0x10e4c330 // STUB: SHH360 0x82b43528
 	m_pSpotLight->SetColor(m_omniProp.m_color);
 	m_pSpotLight->SetRange(m_aProjProps.m_fFarDistance);
 	float fOuter = m_aProjProps.m_fFOV * 0.85f;
+#ifdef _XBOX
+	float fInner = fOuter * 0.66f;
+	m_pSpotLight->SetInner(fInner * 0.017453292f);
+#else
 	m_pSpotLight->SetInner(fOuter * 0.66f * 0.017453292f);
+#endif
 	m_pSpotLight->SetOuter(fOuter * 0.017453292f);
-	s_fOverrideRange = (float)(m_aProjProps.m_fFarDistance / 12.0);
+	s_fOverrideRange = (float)(m_aProjProps.m_fFarDistance / GCORE_REAL(12.0));
 
 	UpdateProjectorProperties();
 	return true;
@@ -296,32 +302,27 @@ void TFlashlight::InitInLevel() // FUNCTION: SHH 0x10e4c810 // FUNCTION: SHH360 
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-void TFlashlight::RenderAtEndOfFrame() // FUNCTION: SHH 0x10e4c840 // STUB: SHH360 0x82b44550
+void TFlashlight::RenderAtEndOfFrame() // FUNCTION: SHH 0x10e4c840 // FUNCTION: SHH360 0x82b44550
 {
 	if (!m_pSpotLight)
 		return;
+#ifdef _XBOX // The timer records its call site on each platform.
+	TTimerManager::XboxPushTimer(__FILE__, __LINE__, "TFlashlight");
+#else
+
+
+
+
+
+
+
+
+
+
+
+
 	TTimerManager::PushTimer(__FILE__, __LINE__, "TFlashlight");
+#endif
 	const bool isOnNow = m_bOn || m_omniProp.m_bAlwaysOn;
 	IInvestigation* pInvestigation = IInvestigation::GetActiveInvestigation();
 	bool bInvestigationActive = false;
@@ -367,9 +368,9 @@ void TFlashlight::RenderAtEndOfFrame() // FUNCTION: SHH 0x10e4c840 // STUB: SHH3
 		}
 		if (bAddlight)
 		{
-			if (s_fOverrideRange * 12.0 != m_aProjProps.m_fFarDistance)
+			if (s_fOverrideRange * GCORE_REAL(12.0) != m_aProjProps.m_fFarDistance)
 			{
-				m_aProjProps.m_fFarDistance = (float)(s_fOverrideRange * 12.0);
+				m_aProjProps.m_fFarDistance = (float)(s_fOverrideRange * GCORE_REAL(12.0));
 				m_pSpotLight->SetRange(m_aProjProps.m_fFarDistance);
 				m_pLight->SetFarClip(m_aProjProps.m_fFarDistance);
 			}
@@ -440,10 +441,9 @@ void TFlashlight::RenderAtEndOfFrame() // FUNCTION: SHH 0x10e4c840 // STUB: SHH3
 
 
 
-
-
-
-
+#ifdef _XBOX // The timer records its call site on each platform.
+	TTimerManager::XboxPopTimer(__FILE__, __LINE__);
+#else
 
 
 
@@ -457,6 +457,7 @@ void TFlashlight::RenderAtEndOfFrame() // FUNCTION: SHH 0x10e4c840 // STUB: SHH3
 
 
 	TTimerManager::PopTimer(__FILE__, __LINE__);
+#endif
 }
 
 TFlashlightOmniProperties* TFlashlight::GetOmniProperties() // FUNCTION: SHH 0x10e4d3a0 // FUNCTION: SHH360 0x82b41870
@@ -464,7 +465,7 @@ TFlashlightOmniProperties* TFlashlight::GetOmniProperties() // FUNCTION: SHH 0x1
 	return &m_omniProp;
 }
 
-void TFlashlight::UpdateOmniProperties() // FUNCTION: SHH 0x10e4d3c0 // STUB: SHH360 0x82b41878
+void TFlashlight::UpdateOmniProperties() // FUNCTION: SHH 0x10e4d3c0 // FUNCTION: SHH360 0x82b41878
 {
 	TRGB color = m_omniProp.m_color * m_omniProp.m_currentBrightness;
 	m_omniProp.m_pOmniLight->SetColor(color);
@@ -473,7 +474,7 @@ void TFlashlight::UpdateOmniProperties() // FUNCTION: SHH 0x10e4d3c0 // STUB: SH
 	m_omniProp.m_pOmniLight->SetAspectRatio(m_omniProp.m_aspectRatio);
 	m_omniProp.m_currentBrightness = m_omniProp.m_maxBrightness;
 	m_pSpotLight->SetColor(color);
-	s_fOverrideRange = (float)(m_aProjProps.m_fFarDistance / 12.0);
+	s_fOverrideRange = (float)(m_aProjProps.m_fFarDistance / GCORE_REAL(12.0));
 	m_pSpotLight->SetRange(m_aProjProps.m_fFarDistance);
 }
 
@@ -494,12 +495,12 @@ TFlashlightProperties* TFlashlight::GetProperties() // FUNCTION: SHH 0x10e4d620 
 	return &m_aProjProps;
 }
 
-void TFlashlight::UpdateProjectorProperties() // FUNCTION: SHH 0x10e4d640 // STUB: SHH360 0x82b42008
+void TFlashlight::UpdateProjectorProperties() // FUNCTION: SHH 0x10e4d640 // FUNCTION: SHH360 0x82b42008
 {
 	if (!m_pLight)
 		return;
 
-	s_fOverrideRange = (float)(m_aProjProps.m_fFarDistance / 12.0);
+	s_fOverrideRange = (float)(m_aProjProps.m_fFarDistance / GCORE_REAL(12.0));
 	m_pLight->SetLightType((TRndLightType)m_aProjProps.m_nType);
 	m_pLight->SetShadowmapContainsStatic(m_aProjProps.m_bIsShadowCaster);
 	m_pLight->SetShadowmapContainsDynamic(m_aProjProps.m_bIsShadowCaster);
@@ -1021,3 +1022,4 @@ bool TFlashlight::m_bOn = false;
 // FUNCTION: SHH360 0x82b46030 ??$XML_Element@UTFlashlightOmniProperties@@@TXMLPropertyBinaryStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTFlashlightOmniProperties@@11@Z
 // FUNCTION: SHH360 0x82b461e8 ??$XML_Element@UTFlashlightOmniProperties@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTFlashlightOmniProperties@@11@Z
 // FUNCTION: SHH360 0x82b416f8 static ValidateName
+// FUNCTION: SHH360 0x82b41838 ?SetInterpTime@TInterpolator@@QAAXM@Z

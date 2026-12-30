@@ -9,7 +9,9 @@
 #include "SHV_AchievementSystem.h"
 namespace
 {
+#ifndef _XBOX
 	const float POPUP_MESSAGE_DURATION = 3.5f;
+#endif
 	const float ATTRACT_MODE_COUNTDOWN = 30.0f;
 	const float TIME_UNTIL_CAN_END_ATTRACT = 2.0f;
 }
@@ -134,8 +136,6 @@ void ConvertDateTimeToString(const Sessions::TSessionDateTime& dateTime, TString
 	else
 		dateTimeString = TString("%d/%d/%d  %d:%d %s", dateTime.month, dateTime.day, dateTime.year, hour, dateTime.minute, pszAMPM);
 }
-
-
 
 
 
@@ -453,7 +453,11 @@ void _UI::TUISaveGameScript::Tick(float elapsed) // FUNCTION: SHH 0x10dc3290 // 
 
 void _UI::TUISaveGameScript::ResetPopupTimer() // FUNCTION: SHH 0x10dc32b0 // FUNCTION: SHH360 0x82ae3528
 {
+#ifdef _XBOX
+	m_popupMessageTimer = 3.5f;
+#else
 	m_popupMessageTimer = POPUP_MESSAGE_DURATION;
+#endif
 }
 void _UI::TUISaveGameScript::DecrementPopupTimer(float elapsed) // FUNCTION: SHH 0x10dc32d0 // FUNCTION: SHH360 0x82ae3538
 {
@@ -471,10 +475,6 @@ void _UI::TUISaveGameScript::ClearSaveGameState() // FUNCTION: SHH 0x10dc3320 //
 
 	TUIControllerInputListener::SetTimeUntilNextScane(0.5f);
 }
-
-
-
-
 
 
 
@@ -744,7 +744,7 @@ void _UI::TUISaveGameScript::OnSaveGameFailed(int returnCode) // FUNCTION: SHH 0
 	ForceExitSaveGameScreen();
 }
 
-void _UI::TUISaveGameScript::OnSaveGameSuccess() // FUNCTION: SHH 0x10dc7f70 // STUB: SHH360 0x82ae7208
+void _UI::TUISaveGameScript::OnSaveGameSuccess() // FUNCTION: SHH 0x10dc7f70 // FUNCTION: SHH360 0x82ae7208
 {
 	GetSilentHillScriptInterface()->PopupMessage_AdjustTime(TIDStringLiteral("IDS_SHELL_SAVING"), m_popupMessageTimer);
 

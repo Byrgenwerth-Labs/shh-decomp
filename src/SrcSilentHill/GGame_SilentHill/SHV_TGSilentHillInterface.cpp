@@ -1083,21 +1083,22 @@ const float* TGSilentHillInterface::S_GetEp3Budgets(bool, bool) // FUNCTION: SHH
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-void TGSilentHillInterface::AI_PreAllocateStates() // FUNCTION: SHH 0x10deac00 // STUB: SHH360 0x82b03048
+void TGSilentHillInterface::AI_PreAllocateStates() // FUNCTION: SHH 0x10deac00 // FUNCTION: SHH360 0x82b03048
 {
 	TGCoreInterface::AI_PreAllocateStates();
+#ifdef _XBOX // Keep the assertion on its recorded line in each build.
 	ASSERTMSG(STATE_Stalk < AI_GetNumberOfStates(), "State out of range!");
+#else
+
+
+
+
+
+
+
+
+	ASSERTMSG(STATE_Stalk < AI_GetNumberOfStates(), "State out of range!");
+#endif
 	TAIStateBase* pState = new TAIStateFeralStalk;
 	pState->m_eStateType = STATE_Stalk;
 	pState->m_sStateName = TIDStringLiteral("FeralStalk");
@@ -1113,7 +1114,6 @@ EAIActionType TGSilentHillInterface::AI_ActionStringToEnum(const char* actionNam
 	}
 	return ACTIONTYPE_INVALID;
 }
-
 
 
 

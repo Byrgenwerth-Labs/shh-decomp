@@ -929,7 +929,7 @@ void char_script_Human::Item_PlayEquipSFX() // FUNCTION: SHH 0x10af2080 // FUNCT
 		c.SoundPlay(c.sfxEquip_Laser, 1.0f);
 }
 
-void char_script_Human::IMS_HandleAttachAttempt() // FUNCTION: SHH 0x10ae6f00 // STUB: SHH360 0x82ddee00
+void char_script_Human::IMS_HandleAttachAttempt() // FUNCTION: SHH 0x10ae6f00 // FUNCTION: SHH360 0x82ddee00
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Human);
 	c.IMS_ClearPath();
@@ -969,7 +969,9 @@ void char_script_Human::IMS_HandleAttachAttempt() // FUNCTION: SHH 0x10ae6f00 //
 	}
 	if (bTimeout || (!bAdjustAngle && !bMoving))
 	{
+#ifndef _XBOX
 		if (c.Health_GetPoints() > 0.0f)
+#endif
 		{
 			c.IMS_Use(c.idIMS, 0);
 			c.bIMS_AttemptingToAttach = false;
@@ -1286,7 +1288,7 @@ void char_script_Human::Item_ProcessEquipControls() // FUNCTION: SHH 0x10af1580 
 		c.Item_SwitchEquipTypeImmediate(c.IV.Current_PickupID);
 }
 
-void char_script_Human::Ranged_UpdateAccuracy() // FUNCTION: SHH 0x10aeee10 // STUB: SHH360 0x82de7f48
+void char_script_Human::Ranged_UpdateAccuracy() // FUNCTION: SHH 0x10aeee10 // FUNCTION: SHH360 0x82de7f48
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Human);
 	if (!c.Item_IsRangedInHand())
@@ -1296,7 +1298,11 @@ void char_script_Human::Ranged_UpdateAccuracy() // FUNCTION: SHH 0x10aeee10 // S
 		float rAccuracy = 1.0f;
 		if (c.GetCharacterClass(0) != CHARCLASS_Sheriff)
 		{
+#ifdef _XBOX
+			rAccuracy = 0.1f;
+#else
 			rAccuracy = 0.8f;
+#endif
 			TVector vMyOriginPos = c.GetCharacterPosition(-1);
 			TVector vTargetOriginPos = c.GetCharacterPosition(c.stalkTarget);
 			TVector vMyDelta = vMyOriginPos - c.vMy_LastPos;
@@ -1306,12 +1312,18 @@ void char_script_Human::Ranged_UpdateAccuracy() // FUNCTION: SHH 0x10aeee10 // S
 			bool bMoving = vMyDelta.LengthHorizSquared() > 10.0f || vTargetDelta.LengthHorizSquared() > 10.0f;
 			bool bTargetBusy = c.Target_IsSqCat(TBitField<96>(_sqcat_attack, _sqcat_reaction, _sqcat_grab, _sqcat_grabreact, _sqcat_block, _sqcat_counter), 0);
 			bool bTargetDodging = c.Target_IsSqCat(_sqcat_dodge, -1);
+#ifdef _XBOX
+			bool bTargetFar = c.Target_Distance(-1, 0.0f, 0.0f, 0.0f) > 210.0f;
+			if (bMoving || bTargetBusy || bTargetDodging || bTargetFar)
+				rAccuracy = 0.0f;
+#else
 			bool bTargetFar = c.Target_Distance(-1, 0.0f, 0.0f, 0.0f) > 200.0f;
 			bool bTargetVeryFar = c.Target_Distance(-1, 0.0f, 0.0f, 0.0f) > 400.0f;
 			if (bMoving || bTargetBusy || bTargetDodging || bTargetVeryFar)
 				rAccuracy = 0.5f;
 			else
 				rAccuracy = 0.8f;
+#endif
 		}
 		c.SetAccuracy(rAccuracy);
 	}
@@ -1321,7 +1333,12 @@ void char_script_Human::Ranged_UpdateAccuracy() // FUNCTION: SHH 0x10aeee10 // S
 		c.Ranged_CalculateStickInaccuracyMod(c.IV.LStick_Accuracy, c.replicatedControls.ctrlSpeed);
 		float rCameraSpeed = c.IsCameraInputLocked() ? 0.0f : c.replicatedControls.ctrlCameraSpeed;
 		c.Ranged_CalculateStickInaccuracyMod(c.IV.RStick_Accuracy, rCameraSpeed);
+#ifdef _XBOX
+		float rStickInaccuracy = c.IV.RStick_Accuracy * 0.5f;
+		rStickInaccuracy += c.IV.LStick_Accuracy * 0.5f;
+#else
 		float rStickInaccuracy = c.IV.LStick_Accuracy * 0.5f + c.IV.RStick_Accuracy * 0.5f;
+#endif
 		c.IV.Recoil_Accuracy = MClamp(c.IV.RecoilTimer, 0, 10) * 0.05f;
 		rInaccuracy = MMax(rStickInaccuracy, c.IV.Recoil_Accuracy);
 		c.SetInaccuracy(rInaccuracy);
@@ -1350,7 +1367,7 @@ void char_script_Human::Ranged_CalculateStickInaccuracyMod(float& rAccuracyMod, 
 	rAccuracyMod = MClamp(rAccuracyMod, 0.0f, 0.4f);
 }
 
-void char_script_Human::Ranged_UpdateAutomaticFireRate() // FUNCTION: SHH 0x10aeeb30 // STUB: SHH360 0x82de36c8
+void char_script_Human::Ranged_UpdateAutomaticFireRate() // FUNCTION: SHH 0x10aeeb30 // FUNCTION: SHH360 0x82de36c8
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Human);
 	if (c.IV.TicksUntilNextPoll == 0)
@@ -1358,9 +1375,18 @@ void char_script_Human::Ranged_UpdateAutomaticFireRate() // FUNCTION: SHH 0x10ae
 		c.IV.TicksUntilNextPoll = 10;
 		c.IV.FrameRate = MClamp(1.0f / c.GetElapsed(), 10.0f, 60.0f);
 		c.IV.AutomaticFireRate = 1;
+#ifdef _XBOX
+		if (c.Weapon_CanInHandAutoFire())
+#else
 		if (c.Item_IsFullAutoInHand())
+#endif
 		{
+#ifdef _XBOX
+			float frameScale = c.IV.FrameRate / 60.0f;
+			c.IV.AutomaticFireRate = (int)(frameScale * 4.0f);
+#else
 			c.IV.AutomaticFireRate = (int)(c.IV.FrameRate / 60.0f * 4.0f);
+#endif
 			c.IV.AutomaticFireRate = MClamp(c.IV.AutomaticFireRate + 1, 2, 6);
 		}
 	}
@@ -1418,7 +1444,7 @@ bool char_script_Human::Ranged_IsTryingToFire() // FUNCTION: SHH 0x10aef590 // F
 	return bTryingToFire;
 }
 
-bool char_script_Human::Interact_DetermineActionType() // FUNCTION: SHH 0x10aeff80 // STUB: SHH360 0x82de3930
+bool char_script_Human::Interact_DetermineActionType() // FUNCTION: SHH 0x10aeff80 // FUNCTION: SHH360 0x82de3930
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Human);
 	if (!c.Interact_IsActionTypeSet())
@@ -1430,7 +1456,11 @@ bool char_script_Human::Interact_DetermineActionType() // FUNCTION: SHH 0x10aeff
 	if (!c.Interact_IsActionTypeSet())
 		c.bInteract_Trigger = c.bProcessUse_Success;
 	if (!c.Interact_IsActionTypeSet())
+#ifdef _XBOX
+		c.bInteract_DropTemporary = c.Item_IsTempInHand();
+#else
 		c.bInteract_DropTemporary = c.Item_Is1HTempInHand() || c.Item_Is2HTempInHand();
+#endif
 	if (!c.IV.ForceGrab)
 		c.IV.ResetGrabData();
 	return c.Interact_IsActionTypeSet();
@@ -2330,26 +2360,6 @@ void char_script_Human::Melee_StoreInput() // FUNCTION: SHH 0x10ae74d0 // FUNCTI
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 void char_script_Human::ExecuteConditionalScripts(float elapsed) // FUNCTION: SHH 0x10ae5350 // FUNCTION: SHH360 0x82defb00
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Human);
@@ -2444,16 +2454,6 @@ void char_script_Human::ExecuteConditionalScripts(float elapsed) // FUNCTION: SH
 		c.SoundStop(c.sfxSawIdleLoop);
 	}
 }
-
-
-
-
-
-
-
-
-
-
 
 
 

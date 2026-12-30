@@ -266,7 +266,7 @@ bool char_script_Needler::CheckActionPreconditions(EAIActionType action, TAIBrai
 	switch (action) { default: return parent::CheckActionPreconditions(action, Brain); }
 
 }
-void char_script_Needler::HandleAction(EAIActionType action, EAIScriptEvent event, float timeInAction, float elapsedFrame, TAIBrain& Brain, bool interrupted) // FUNCTION: SHH 0x109f61c0 // STUB: SHH360 0x82d47278
+void char_script_Needler::HandleAction(EAIActionType action, EAIScriptEvent event, float timeInAction, float elapsedFrame, TAIBrain& Brain, bool interrupted) // FUNCTION: SHH 0x109f61c0 // FUNCTION: SHH360 0x82d47278
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Needler);
 	switch (action)
@@ -295,8 +295,12 @@ void char_script_Needler::HandleAction(EAIActionType action, EAIScriptEvent even
 		case SE_ActionStart:
 		case SE_ActionTick:
 			c.Nav_JumpToCeiling();
+#ifdef _XBOX
+			c.AI_NotifyActionComplete();
+#else
 			if (c.bCylinderIsInverted)
 				c.AI_NotifyActionComplete();
+#endif
 			break;
 		}
 		break;
@@ -381,10 +385,6 @@ bool char_script_Needler::Script_ExecuteScript(const TIDString& ScriptName, void
 
 
 
-
-
-
-
 }
 void char_script_Needler::DetermineWoundDamageType(bool& bHandled, EAICharClass& attackerCharacterClass, TIDString& weaponName, unsigned int& hitLocation, TIDString& damageType, short boneIndex, const TVector& impactPos, const TVector& impactNormal, int& powerLevel) // FUNCTION: SHH 0x109f6aa0 // FUNCTION: SHH360 0x82d45e30
 {
@@ -425,7 +425,7 @@ void char_script_Needler::HandleWoundDamageType(bool& bHandled, EAICharClass& at
 // FUNCTION: SHH 0x109f7ab0 ?Exit@?$TScriptState_needler_navigation@Uchar_script_Needler@@@@UAEXXZ // FUNCTION: SHH360 0x82d46728
 // FUNCTION: SHH 0x109f7af0 ?SetAnim@?$TScriptState_needler_navigation@Uchar_script_Needler@@@@UAEXXZ // FUNCTION: SHH360 0x82d46770
 // FUNCTION: SHH 0x109f7bf0 ?ScoreControl@?$TScriptState_needler_navigation@Uchar_script_Needler@@@@UAE_NXZ // FUNCTION: SHH360 0x82d479d8
-// FUNCTION: SHH 0x109f80a0 ?ExecuteNavigation@?$TScriptState_needler_navigation@Uchar_script_Needler@@@@UAEXM@Z // STUB: SHH360 0x82d47ef8
+// FUNCTION: SHH 0x109f80a0 ?ExecuteNavigation@?$TScriptState_needler_navigation@Uchar_script_Needler@@@@UAEXM@Z // FUNCTION: SHH360 0x82d47ef8
 // FUNCTION: SHH 0x109f83b0 ?ExecuteMoves@?$TScriptState_needler_navigation@Uchar_script_Needler@@@@UAEXM@Z // FUNCTION: SHH360 0x82d467d8
 // FUNCTION: SHH 0x109f8430 ?DuringCommitted@?$TScriptState_needler_navigation@Uchar_script_Needler@@@@UAEXM@Z // FUNCTION: SHH360 0x82d46850
 // FUNCTION: SHH 0x109f8460 ?Init@?$TScriptState_needler_stalk@Uchar_script_Needler@@@@UAEXXZ // FUNCTION: SHH360 0x82d46898

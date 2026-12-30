@@ -27,13 +27,14 @@
 #include <math.h>
 static float s_fMouseYawSensitivity = 40.0f;
 static float s_fMousePitchSensitivity = 22.5f;
-void TSHVCamComFirstPerson::ResetVariables() // FUNCTION: SHH 0x10edce60 // STUB: SHH360 0x82ba0c40
+void TSHVCamComFirstPerson::ResetVariables() // FUNCTION: SHH 0x10edce60 // FUNCTION: SHH360 0x82ba0c40
 {
 	ICharacter* pPlayer = rtti_cast<ICharacter>(TGO::GetPlayer());
-
-
-
+#ifdef _XBOX // Keep the assertion on its recorded line in each build.
 	ASSERT(pPlayer);
+#else
+	ASSERT(pPlayer);
+#endif
 	IObject* pTarget = pPlayer->m_headtrackmgr.GetTargetSelector().GetTarget();
 	TMatrix4 invPlayerMtx;
 	Matrix4Inverse(&invPlayerMtx, &pPlayer->Mtx_GetWorld());
@@ -69,7 +70,6 @@ void TSHVCamComFirstPerson::ResetVariables() // FUNCTION: SHH 0x10edce60 // STUB
 	m_localPitch = MClamp(m_localPitch, -1.17809725f, 1.17809725f);
 	m_bFadingOut = true;
 }
-
 
 
 

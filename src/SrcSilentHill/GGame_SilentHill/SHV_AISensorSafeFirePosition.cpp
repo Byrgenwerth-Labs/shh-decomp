@@ -113,7 +113,7 @@ bool TAISensorSafeFirePosition::UpdateSensor() // FUNCTION: SHH 0x10e00280 // FU
 
 }
 
-bool TAISensorSafeFirePosition::IsGoodMovement(TAI* pAI, const TVector& vMoveDir, const float fDist, TVector& vGoodDest) // FUNCTION: SHH 0x10e00560 // STUB: SHH360 0x82b0e418
+bool TAISensorSafeFirePosition::IsGoodMovement(TAI* pAI, const TVector& vMoveDir, const float fDist, TVector& vGoodDest) // FUNCTION: SHH 0x10e00560 // FUNCTION: SHH360 0x82b0e418
 {
 	TVector vToTarget = pAI->GetBrain()->Get_TargetPosition() - pAI->GetPosition();
 	TVector vRight = (vToTarget % TVector::UNITY).Normal();
@@ -133,7 +133,11 @@ bool TAISensorSafeFirePosition::IsGoodMovement(TAI* pAI, const TVector& vMoveDir
 	TCollision coll;
 	IObject* pHitObject = 0;
 
+#ifdef _XBOX
+	if (TAITools::CanMoveTo(m_pAI, vNewEyePos))
+#else
 	if (TAITools::CanMoveTo(m_pAI, vNewEyePos, 6.0f))
+#endif
 	{
 		IObject* pTarget = TGO::GetObject(m_pAI->GetBrain()->Get_TargetObject(), false);
 		if (pTarget)
@@ -153,10 +157,6 @@ bool TAISensorSafeFirePosition::IsGoodMovement(TAI* pAI, const TVector& vMoveDir
 	}
 
 	return false;
-
-
-
-
 
 
 
