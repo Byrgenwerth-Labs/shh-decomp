@@ -156,7 +156,7 @@ void ISilentHillStreamTrigger::StartStreamGroupPreLoading() // FUNCTION: SHH 0x1
 	}
 }
 
-void ISilentHillStreamTrigger::StartStreamGroupLoading() // FUNCTION: SHH 0x10ee0730 // STUB: SHH360 0x82ba2b28
+void ISilentHillStreamTrigger::StartStreamGroupLoading() // FUNCTION: SHH 0x10ee0730 // FUNCTION: SHH360 0x82ba2b28
 {
 	if (m_pCurrentStreamGroup)
 		GlobalSendTrigger(m_pCurrentStreamGroup, false, 0, false, 0, false);
@@ -174,7 +174,7 @@ void ISilentHillStreamTrigger::StartStreamGroupLoading() // FUNCTION: SHH 0x10ee
 	m_elapsedSinceStateChange = 0.0f;
 }
 
-void ISilentHillStreamTrigger::StartStreamGroupPostLoading() // FUNCTION: SHH 0x10ee0810 // STUB: SHH360 0x82ba2e68
+void ISilentHillStreamTrigger::StartStreamGroupPostLoading() // FUNCTION: SHH 0x10ee0810 // FUNCTION: SHH360 0x82ba2e68
 {
 	TGO::ResumeFreezeState();
 

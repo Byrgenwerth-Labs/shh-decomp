@@ -2944,7 +2944,7 @@ void IInvestigation::HasBeenTriggered() // FUNCTION: SHH 0x10e53810 // FUNCTION:
 	ActivateTick();
 }
 
-void IInvestigation::SelectNewFocusBasedOnLocation() // FUNCTION: SHH 0x10e560f0 // STUB: SHH360 0x82b4cfc8
+void IInvestigation::SelectNewFocusBasedOnLocation() // FUNCTION: SHH 0x10e560f0 // FUNCTION: SHH360 0x82b4cfc8
 {
 	IInvestigationFocusPoint* pFP = GetActiveFocusPoint();
 	IObject* pObj = pFP->GetState()->m_pObject.GetPtr();
@@ -3045,7 +3045,7 @@ void IInvestigation::SelectNewFocusBasedOnLocation() // FUNCTION: SHH 0x10e560f0
 		SelectNewFocus(dActive[bestIdx]);
 }
 
-void IInvestigation::SelectNewFocusBasedOnStick() // FUNCTION: SHH 0x10e56df0 // STUB: SHH360 0x82b4d730
+void IInvestigation::SelectNewFocusBasedOnStick() // FUNCTION: SHH 0x10e56df0 // FUNCTION: SHH360 0x82b4d730
 {
 	ICharacter* pPlayer = rtti_cast<ICharacter>(TGO::GetPlayer());
 	TVector vStick(pPlayer->pState->pLocals->replicatedControls.ctrlX, pPlayer->pState->pLocals->replicatedControls.ctrlZ, 0.0f);

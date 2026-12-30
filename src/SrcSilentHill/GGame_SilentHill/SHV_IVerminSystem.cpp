@@ -1132,7 +1132,7 @@ void IVerminSystem::TVermin::FlyingReact() // FUNCTION: SHH 0x10ec82e0 // FUNCTI
 }
 
 
-void IVerminSystem::TVermin::StreamingCallbackLoad() // FUNCTION: SHH 0x10ec82f0 // STUB: SHH360 0x82b90cd0
+void IVerminSystem::TVermin::StreamingCallbackLoad() // FUNCTION: SHH 0x10ec82f0 // FUNCTION: SHH360 0x82b90cd0
 {
 	TBoundBox box;
 	m_pMesh->GetLocalBounds(0, box);
