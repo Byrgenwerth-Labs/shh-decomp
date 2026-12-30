@@ -5,10 +5,10 @@
 #include "../../../Slayer/StdGlobal/EGInterface.h"
 #include <RndLight.hpp>
 #include "../../../Slayer/Engine/eGraphics/Scene/RndScene.h"
+#include "GCoreReal.h"
 // include: c:\slayer\pc\slayer\engine\egraphics\scene
 static inline TEInterface* IEngine() { return IStandard->base.pIF; } static const char* s_attenuationTypes[RND_LIGHT_ATTENUATION_NUMTYPES] = { "None", "Linear", "Exponential" };
 INSTANCE_IMPLEMENT(IDynamicLight, IEntity) // FUNCTION: SHH 0x10295160 // FUNCTION: SHH 0x10295170 // FUNCTION: SHH 0x10295180 // FUNCTION: SHH 0x10295190 // FUNCTION: SHH 0x102951a0 // FUNCTION: SHH360 0x8237b518 // FUNCTION: SHH360 0x8237b528 // FUNCTION: SHH360 0x8237b538 // FUNCTION: SHH360 0x8237b540 // FUNCTION: SHH360 0x8237b550
-
 IDynamicLight::IDynamicLight() // FUNCTION: SHH 0x102951e0 // FUNCTION: SHH360 0x8237be08
 	: m_color(1.0f, 1.0f, 1.0f)
 	, m_intensity(1.0f)
@@ -239,7 +239,7 @@ void IProjectorLight::PreCache() // FUNCTION: SHH 0x102964f0 // FUNCTION: SHH360
 	}
 }
 
-bool IProjectorLight::Init() // FUNCTION: SHH 0x102965b0 // STUB: SHH360 0x8237cda0
+bool IProjectorLight::Init() // FUNCTION: SHH 0x102965b0 // FUNCTION: SHH360 0x8237cda0
 {
 	if (!IDynamicLight::Init())
 		return false;
@@ -261,7 +261,7 @@ bool IProjectorLight::Init() // FUNCTION: SHH 0x102965b0 // STUB: SHH360 0x8237c
 
 	m_light->SetNearClip(m_nearClip);
 	m_light->SetFarClip(m_farClip);
-	m_light->SetFOV(static_cast<float>(m_fov * 3.14159265358979323846f / 180.0));
+	m_light->SetFOV(static_cast<float>(m_fov * 3.14159265358979323846f / GCORE_REAL(180.0)));
 	return true;
 }
 

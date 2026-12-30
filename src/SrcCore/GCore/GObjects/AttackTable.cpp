@@ -24,15 +24,15 @@ struct TTableField;
 #include "StdBitField.h"
 #endif
 #define SCRIPT_SUBCLASS_MAX 24
-// Attack-table statics (file statics with no symbols, so the names are provisional). LoadTable sets the current attack
-// and field for InvalidTableEntry's message, and points g_pStringTable at its string table while it parses.
-static const char* s_szCurrentAttack;
-static TTableField* s_pCurrentField;
-static TAttackTable* s_pTableHead;
+// LoadTable records the current attack and field for InvalidTableEntry and points
+// g_pStringTable at its string table while it parses the attack definitions.
+static const char* g_pAttack;
+static TTableField* g_pField;
+static TAttackTable* pAllList = 0;
 int s_nSubClasses;
 char s_szSubClasses[SCRIPT_SUBCLASS_MAX][32];
-static TCSVStringTable* g_pStringTable;
-static TCSVStringTable* g_pSoundTable;
+static TCSVStringTable* g_pStringTable = 0;
+static TCSVStringTable* g_pSoundTable = 0;
 inline TTableField::TTableField(const TString& _fieldName) // FUNCTION: SHH 0x106fb8d0 // FUNCTION: SHH360 0x8267da88
 {
 	fieldName = _fieldName;
@@ -46,13 +46,13 @@ static inline TEInterface* IEngine()
 {
 	return IStandard->base.pIF;
 }
-// FUNCTION: SHH 0x106f4b50 static ?InvalidTableEntry@@YAXABUTString@@@Z
+// FUNCTION: SHH 0x106f4b50 static ?InvalidTableEntry@@YAXABUTString@@@Z // FUNCTION: SHH360 0x82679318 static ?InvalidTableEntry@@YAXABUTString@@@Z
 static void InvalidTableEntry(const TString& data)
 {
 	TString display;
-	if (s_szCurrentAttack != 0)
+	if (g_pAttack != 0)
 	{
-		display = TString("Attack table error!\nAttack '%s', field '%s'\n", s_szCurrentAttack, s_pCurrentField->fieldName.GetBufPtr());
+		display = TString("Attack table error!\nAttack '%s', field '%s'\n", g_pAttack, g_pField->fieldName.GetBufPtr());
 	}
 	else
 	{
@@ -1021,7 +1021,7 @@ void TAttackTable::Uncache(TAttackTable* pTable, bool bDeleteIfNoRefs)
 		}
 		else
 		{
-			s_pTableHead = pTable->pNext;
+			pAllList = pTable->pNext;
 		}
 		if (pTable->pNext != 0)
 		{
@@ -1040,7 +1040,7 @@ TAttackTable* TAttackTable::Cache(const char* szTableName, const scripting::TScr
 		return 0;
 	TString fullPath("%s%s.%s", "Meshes\\Chars\\Common\\", szTableName, "csv");
 	TString lockName("%s", szTableName, pDst->GetScriptName());
-	for (TAttackTable* pScan = s_pTableHead; pScan != 0; pScan = pScan->pNext)
+	for (TAttackTable* pScan = pAllList; pScan != 0; pScan = pScan->pNext)
 	{
 		if (EqualsI(pScan->pLockInfo->lockName, lockName))
 		{
@@ -1153,11 +1153,11 @@ TAttackTable* TAttackTable::Cache(const char* szTableName, const scripting::TScr
 	pData->pLockInfo = new TTableLockInfo;
 	pData->pLockInfo->lockCount = 1;
 	pData->pLockInfo->lockName = lockName;
-	if (s_pTableHead != 0)
-		s_pTableHead->pPrev = pData;
-	pData->pNext = s_pTableHead;
+	if (pAllList != 0)
+		pAllList->pPrev = pData;
+	pData->pNext = pAllList;
 	pData->pPrev = 0;
-	s_pTableHead = pData;
+	pAllList = pData;
 
 
 
@@ -1496,12 +1496,12 @@ TAttackTable* TAttackTable::LoadTable(const TString& fullPath) // FUNCTION: SHH 
 			continue;
 
 		TAttackEntry entry(0);
-		s_szCurrentAttack = 0;
+		g_pAttack = 0;
 		for (int idx = 0; idx < dColumn.Length(); idx++)
 		{
 			TTableField* pField = dColumn[idx];
 
-			s_pCurrentField = pField;
+			g_pField = pField;
 
 			char buffer[256] = "";
 			if (idx < dFieldString.Length())
@@ -1529,7 +1529,7 @@ TAttackTable* TAttackTable::LoadTable(const TString& fullPath) // FUNCTION: SHH 
 
 			if (idx == 0)
 			{
-				s_szCurrentAttack = stringTable.Get(entry.sAttack);
+				g_pAttack = stringTable.Get(entry.sAttack);
 			}
 		}
 		dEntry.Add(entry);

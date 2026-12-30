@@ -220,8 +220,7 @@ void ISilentHillControllerRemapManager::CreateBindingByCommand(unsigned char com
 	ASSERT(stream < INPUT_STREAM_INVALID);
 	ASSERT(command < COMMAND_INVALID);
 	TInputStream* pStream = static_cast<TCommandManager*>(TCommandManager::GetSingleton())->GetInputStream(stream);
-	if (!pStream)
-		return;
+	if (!pStream) return;
 	TCommandStateContainer* pStateContainer = &pStream->m_CommandBindsIndex[command];
 	for (int i = 0; i < TCommandStateContainer::MAX_BINDINGS; ++i)
 	{
@@ -233,27 +232,37 @@ void ISilentHillControllerRemapManager::CreateBindingByCommand(unsigned char com
 			controllerBinding.Create(command, stream, commandBinding.input.device, commandBinding.input.bDevID, commandBinding.input.object, commandBinding.input.binding);
 		}
 		else
-		{
 			controllerBinding.Create(command, stream, INPUT_DEVICE_COUNT, 0, 0, 0);
-		}
 		m_dBindingList.Add(controllerBinding);
 	}
 }
+#else
+void ISilentHillControllerRemapManager::RemapCommand(int command, unsigned char binding) // FUNCTION: SHH360 0x82b21018
+{
+	for (int i = 0, numBindings = m_dBindingList.Length(); i < numBindings; ++i)
+	{
+		if (m_dBindingList[i].GetCommand() == command)
+		{
+			UpdateManagerByCommand(command, m_dBindingList[i].GetCurrentBinding(), binding);
+			m_dBindingList[i].UpdateBinding(binding);
+			return;
+		}
+	}
+	ASSERT(FALSE);
+}
+#endif
+
+#ifndef _XBOX
 void ISilentHillControllerRemapManager::UpdateManager() // FUNCTION: SHH 0x10e20380
 {
 	for (int i = 0, numBindings = m_dBindingList.Length(); i < numBindings; ++i)
 	{
 		static_cast<TCommandManager*>(TCommandManager::GetSingleton())->ModifyBinding(
-			m_dBindingList[i].GetStream(),
-			m_dBindingList[i].GetCommand(),
-			m_dBindingList[i].GetPreviousDevice(),
-			m_dBindingList[i].GetCurrentDevice(),
-			m_dBindingList[i].GetPreviousDeviceID(),
-			m_dBindingList[i].GetCurrentDeviceID(),
-			m_dBindingList[i].GetPreviousObject(),
-			m_dBindingList[i].GetCurrentObject(),
-			m_dBindingList[i].GetPreviousBinding(),
-			m_dBindingList[i].GetCurrentBinding());
+			m_dBindingList[i].GetStream(), m_dBindingList[i].GetCommand(),
+			m_dBindingList[i].GetPreviousDevice(), m_dBindingList[i].GetCurrentDevice(),
+			m_dBindingList[i].GetPreviousDeviceID(), m_dBindingList[i].GetCurrentDeviceID(),
+			m_dBindingList[i].GetPreviousObject(), m_dBindingList[i].GetCurrentObject(),
+			m_dBindingList[i].GetPreviousBinding(), m_dBindingList[i].GetCurrentBinding());
 		if (m_dBindingList[i].GetStream() == 1)
 		{
 			unsigned char command = m_dBindingList[i].GetCommand();
@@ -273,24 +282,15 @@ void ISilentHillControllerRemapManager::RemapCommand(unsigned char stream, unsig
 		if (m_dBindingList[i].GetCommand() == command && m_dBindingList[i].GetStream() == stream)
 		{
 			static_cast<TCommandManager*>(TCommandManager::GetSingleton())->ModifyBinding(
-				stream,
-				command,
-				m_dBindingList[i].GetCurrentDevice(),
-				device,
-				m_dBindingList[i].GetCurrentDeviceID(),
-				deviceID,
-				m_dBindingList[i].GetCurrentObject(),
-				object,
-				m_dBindingList[i].GetCurrentBinding(),
-				binding);
+				stream, command,
+				m_dBindingList[i].GetCurrentDevice(), device,
+				m_dBindingList[i].GetCurrentDeviceID(), deviceID,
+				m_dBindingList[i].GetCurrentObject(), object,
+				m_dBindingList[i].GetCurrentBinding(), binding);
 			m_dBindingList[i].UpdateBinding(device, deviceID, object, binding);
 			return;
 		}
 	}
-
-
-
-
 
 
 
@@ -330,7 +330,47 @@ bool ISilentHillControllerRemapManager::IsStickCommand(unsigned char command) co
 		return true;
 	return false;
 }
+#else
+void ISilentHillControllerRemapManager::SwapSelectAndBack() // FUNCTION: SHH360 0x82b21ba8
+{
+	if (!AreSelectAndBackSwapped())
+	{
+		RemapCommand(COMMAND_UI_BACK, 1);
+		RemapCommand(COMMAND_JUMP, 1);
+		RemapCommand(COMMAND_UI_SELECT, 2);
+		RemapCommand(COMMAND_USE, 2);
+	}
+	else
+	{
+		RemapCommand(COMMAND_USE, 1);
+		RemapCommand(COMMAND_UI_SELECT, 1);
+		RemapCommand(COMMAND_UI_BACK, 2);
+		RemapCommand(COMMAND_JUMP, 2);
+	}
+}
 
+void ISilentHillControllerRemapManager::ResetAllCommandsToDefault() // FUNCTION: SHH360 0x82b222a8
+{
+	for (int i = 0; i < m_dBindingList.Length(); ++i)
+		ResetCommandToDefault(m_dBindingList.At(i).GetCommand());
+}
+
+void ISilentHillControllerRemapManager::ResetCommandToDefault(int command) // FUNCTION: SHH360 0x82b211f0
+{
+	for (int i = 0, numBindings = m_dBindingList.Length(); i < numBindings; ++i)
+	{
+		if (m_dBindingList[i].GetCommand() == command)
+		{
+			UpdateManagerByCommand(command, m_dBindingList[i].GetCurrentBinding(), m_dBindingList[i].GetDefaultBinding());
+			m_dBindingList[i].ClearBinding();
+			return;
+		}
+	}
+	ASSERT(FALSE);
+}
+#endif
+
+#ifndef _XBOX
 const char* ISilentHillControllerRemapManager::GetIconFileNameFromCommand(unsigned char command, bool bStruggleIcon) const // FUNCTION: SHH 0x10e20860
 {
 	if (!static_cast<unsigned char>(IStandard->base.pIF->pDynamicParams->inputstream) || static_cast<IMouseCursor*>(IMouseCursor::GetSingleton())->IsCursorEnabled())
@@ -339,24 +379,18 @@ const char* ISilentHillControllerRemapManager::GetIconFileNameFromCommand(unsign
 		{
 		case COMMAND_KICK:
 		case COMMAND_PC_UNK79:
-			if (bStruggleIcon)
-				return "pc_mouseleftflash";
-			else
-				return "shv_buttonpcmouseleft_32";
+			if (bStruggleIcon) return "pc_mouseleftflash";
+			else return "shv_buttonpcmouseleft_32";
 		case COMMAND_PUNCH:
 		case COMMAND_PC_UNK80:
-			if (bStruggleIcon)
-				return "pc_mouserightflash";
-			else
-				return "shv_buttonpcmouseright_32";
+			if (bStruggleIcon) return "pc_mouserightflash";
+			else return "shv_buttonpcmouseright_32";
 		case COMMAND_JUMP:
 		case COMMAND_BLOCK:
 		case COMMAND_ROLL:
 		case COMMAND_UI_SELECT:
-			if (bStruggleIcon)
-				return "pc_dodgeflash";
-			else
-				return "shv_buttonactionpc";
+			if (bStruggleIcon) return "pc_dodgeflash";
+			else return "shv_buttonactionpc";
 		}
 	}
 	else
@@ -383,33 +417,23 @@ const char* ISilentHillControllerRemapManager::GetIconFileNameFromCommand(unsign
 		{
 		case COMMAND_ROLL:
 		case COMMAND_UI_SELECT:
-			if (bStruggleIcon)
-				return "pc_1flash";
-			else
-				return "shv_buttonpccontrol1";
+			if (bStruggleIcon) return "pc_1flash";
+			else return "shv_buttonpccontrol1";
 		case COMMAND_JUMP:
 		case COMMAND_UI_BACK:
-			if (bStruggleIcon)
-				return "pc_2flash";
-			else
-				return "shv_buttonpccontrol2";
+			if (bStruggleIcon) return "pc_2flash";
+			else return "shv_buttonpccontrol2";
 		case COMMAND_PUNCH:
 		case COMMAND_UI_X:
-			if (bStruggleIcon)
-				return "pc_3flash";
-			else
-				return "shv_buttonpccontrol3";
+			if (bStruggleIcon) return "pc_3flash";
+			else return "shv_buttonpccontrol3";
 		case COMMAND_USE:
 		case COMMAND_UI_Y:
-			if (bStruggleIcon)
-				return "pc_4flash";
-			else
-				return "shv_buttonpccontrol4";
+			if (bStruggleIcon) return "pc_4flash";
+			else return "shv_buttonpccontrol4";
 		case COMMAND_BLOCK:
-			if (bStruggleIcon)
-				return "pc_dodgeflash";
-			else
-				return "shv_buttonactionpc";
+			if (bStruggleIcon) return "pc_dodgeflash";
+			else return "shv_buttonactionpc";
 		}
 	}
 
@@ -432,38 +456,14 @@ void ISilentHillControllerRemapManager::ResetCommandToDefault(unsigned char comm
 			static_cast<TCommandManager*>(TCommandManager::GetSingleton())->ModifyBinding(
 				GetInputStreamID(),
 				command,
-				m_dBindingList[i].GetCurrentDevice(),
-				m_dBindingList[i].GetDefaultDevice(),
-				m_dBindingList[i].GetCurrentDeviceID(),
-				m_dBindingList[i].GetDefaultDeviceID(),
-				m_dBindingList[i].GetCurrentObject(),
-				m_dBindingList[i].GetDefaultObject(),
-				m_dBindingList[i].GetCurrentBinding(),
-				m_dBindingList[i].GetDefaultBinding());
+				m_dBindingList[i].GetCurrentDevice(), m_dBindingList[i].GetDefaultDevice(),
+				m_dBindingList[i].GetCurrentDeviceID(), m_dBindingList[i].GetDefaultDeviceID(),
+				m_dBindingList[i].GetCurrentObject(), m_dBindingList[i].GetDefaultObject(),
+				m_dBindingList[i].GetCurrentBinding(), m_dBindingList[i].GetDefaultBinding());
 			m_dBindingList[i].ClearBinding();
 			return;
 		}
 	}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
@@ -712,20 +712,6 @@ void ISilentHillControllerRemapManager::UpdateManager() // FUNCTION: SHH360 0x82
 	}
 }
 
-void ISilentHillControllerRemapManager::RemapCommand(int command, unsigned char binding) // STUB: SHH360 0x82b21018 // The device type and assertion line differ.
-{
-	for (int i = 0, numBindings = m_dBindingList.Length(); i < numBindings; ++i)
-	{
-		if (m_dBindingList[i].GetCommand() == command)
-		{
-			UpdateManagerByCommand(command, m_dBindingList[i].GetCurrentBinding(), binding);
-			m_dBindingList[i].UpdateBinding(binding);
-			return;
-		}
-	}
-	ASSERT(FALSE);
-}
-
 bool ISilentHillControllerRemapManager::AreAllCommandsMapped() const // FUNCTION: SHH360 0x82b21c70
 {
 	return FindCommandWithBinding(0) == COMMAND_INVALID;
@@ -769,44 +755,6 @@ void ISilentHillControllerRemapManager::SwapSticks() // FUNCTION: SHH360 0x82b21
 bool ISilentHillControllerRemapManager::AreSelectAndBackSwapped() const // FUNCTION: SHH360 0x82b21b50
 {
 	return GetCurrentBinding(COMMAND_UI_SELECT) != GetDefaultBinding(COMMAND_UI_SELECT);
-}
-
-void ISilentHillControllerRemapManager::SwapSelectAndBack() // FUNCTION: SHH360 0x82b21ba8
-{
-	if (!AreSelectAndBackSwapped())
-	{
-		RemapCommand(COMMAND_UI_BACK, 1);
-		RemapCommand(COMMAND_JUMP, 1);
-		RemapCommand(COMMAND_UI_SELECT, 2);
-		RemapCommand(COMMAND_USE, 2);
-	}
-	else
-	{
-		RemapCommand(COMMAND_USE, 1);
-		RemapCommand(COMMAND_UI_SELECT, 1);
-		RemapCommand(COMMAND_UI_BACK, 2);
-		RemapCommand(COMMAND_JUMP, 2);
-	}
-}
-
-void ISilentHillControllerRemapManager::ResetAllCommandsToDefault() // FUNCTION: SHH360 0x82b222a8
-{
-	for (int i = 0; i < m_dBindingList.Length(); ++i)
-		ResetCommandToDefault(m_dBindingList.At(i).GetCommand());
-}
-
-void ISilentHillControllerRemapManager::ResetCommandToDefault(int command) // STUB: SHH360 0x82b211f0 // The device type and assertion line differ.
-{
-	for (int i = 0, numBindings = m_dBindingList.Length(); i < numBindings; ++i)
-	{
-		if (m_dBindingList[i].GetCommand() == command)
-		{
-			UpdateManagerByCommand(command, m_dBindingList[i].GetCurrentBinding(), m_dBindingList[i].GetDefaultBinding());
-			m_dBindingList[i].ClearBinding();
-			return;
-		}
-	}
-	ASSERT(FALSE);
 }
 
 int ISilentHillControllerRemapManager::FindCommandWithBinding(unsigned char binding) const // FUNCTION: SHH360 0x82b21420

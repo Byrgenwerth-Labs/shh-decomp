@@ -391,8 +391,13 @@ void TInstanceManager::ClearDefaultInstances(bool forceDelete) // FUNCTION: SHH 
 		sm_pScriptDefRoot->ClearDefaultInstances(forceDelete);
 	}
 }
-void TInstanceManager::OnMapUnload() // FUNCTION: SHH 0x10311a10 // STUB: SHH360 0x823e4248
+void TInstanceManager::OnMapUnload() // FUNCTION: SHH 0x10311a10 // FUNCTION: SHH360 0x823e4248
 {
+#ifdef _XBOX
+	if (sm_pScriptDefRoot && !Mem_DataIsInGlobalHeap(sm_pScriptDefRoot))
+		delete sm_pScriptDefRoot;
+	else
+#endif
 	if (sm_pScriptDefRoot)
 	{
 		sm_pScriptDefRoot->OnMapUnload(true);
@@ -418,11 +423,6 @@ void TInstanceManager::OnMapUnload() // FUNCTION: SHH 0x10311a10 // STUB: SHH360
 	{
 		sm_scriptDefLookup->OnMapUnload();
 	}
-
-
-
-
-
 
 }
 
@@ -574,7 +574,7 @@ TScriptDef::TScriptDef(const char* pszScript, const char* pszScriptParent, unsig
 
 
 
-TScriptDef::~TScriptDef() // FUNCTION: SHH 0x10311f00 // STUB: SHH360 0x823e7938
+TScriptDef::~TScriptDef() // FUNCTION: SHH 0x10311f00 // FUNCTION: SHH360 0x823e7938
 {
 
 
@@ -587,17 +587,17 @@ TScriptDef::~TScriptDef() // FUNCTION: SHH 0x10311f00 // STUB: SHH360 0x823e7938
 
 
 
-
-
-
-
+#ifdef _XBOX
+	m_pObjectFirst = 0;
+	m_pObjectLast = 0;
+#endif
 }
 
 
-static TScriptDef* s_initDefStack[16];
-static unsigned __int64 s_initStartClocks[16];
-static unsigned __int64 s_initChildClocks[16];
-static int s_initDepth;
+static TScriptDef* dScriptStack[16];
+static unsigned __int64 dClockStack[16];
+static __int64 dRemoveClocks[16];
+static int nClockStack = 0;
 
 static void L_AssignFileStats(TScriptDef* pDef) // FUNCTION: SHH 0x10312020 static L_AssignFileStats // FUNCTION: SHH360 0x823d81c8 static L_AssignFileStats
 {
@@ -614,43 +614,43 @@ static void L_AssignFileStats(TScriptDef* pDef) // FUNCTION: SHH 0x10312020 stat
 	*IStandard->base.m_memFrees = 0;
 }
 
-void TScriptDef::Begin_Init() // FUNCTION: SHH 0x10311f90 // STUB: SHH360 0x823d8270
+void TScriptDef::Begin_Init() // FUNCTION: SHH 0x10311f90 // FUNCTION: SHH360 0x823d8270
 {
-	L_AssignFileStats(s_initDepth ? s_initDefStack[s_initDepth - 1] : 0);
-	s_initDefStack[s_initDepth] = this;
-	s_initChildClocks[s_initDepth] = 0;
-	s_initStartClocks[s_initDepth] = TTimerManager::GetClocks();
-	s_initDepth++;
+	L_AssignFileStats(nClockStack ? dScriptStack[nClockStack - 1] : 0);
+	dScriptStack[nClockStack] = this;
+	dRemoveClocks[nClockStack] = 0;
+	dClockStack[nClockStack] = TTimerManager::GetClocks();
+	nClockStack++;
 }
 
-void TScriptDef::EndTime_Init() // FUNCTION: SHH 0x103120e0 // STUB: SHH360 0x823d82f8
+void TScriptDef::EndTime_Init() // FUNCTION: SHH 0x103120e0 // FUNCTION: SHH360 0x823d82f8
 {
-	L_AssignFileStats(s_initDefStack[s_initDepth - 1]);
+	L_AssignFileStats(dScriptStack[nClockStack - 1]);
 	m_initCount++;
-	s_initDepth--;
-	__int64 deltaClocks = TTimerManager::GetClocks() - s_initStartClocks[s_initDepth];
-	m_initTime += TTimerManager::ConvertClocksToMs(deltaClocks - s_initChildClocks[s_initDepth]);
-	for (int i = 0; i < s_initDepth; i++)
-		s_initChildClocks[i] += deltaClocks;
+	nClockStack--;
+	__int64 deltaClocks = TTimerManager::GetClocks() - dClockStack[nClockStack];
+	m_initTime += TTimerManager::ConvertClocksToMs(deltaClocks - dRemoveClocks[nClockStack]);
+	for (int i = 0; i < nClockStack; i++)
+		dRemoveClocks[i] += deltaClocks;
 }
 
-void TScriptDef::Begin_InitInLevel() // FUNCTION: SHH 0x103121c0 // STUB: SHH360 0x823d83a0
+void TScriptDef::Begin_InitInLevel() // FUNCTION: SHH 0x103121c0 // FUNCTION: SHH360 0x823d83a0
 {
-	L_AssignFileStats(s_initDepth ? s_initDefStack[s_initDepth - 1] : 0);
-	s_initDefStack[s_initDepth] = this;
-	s_initChildClocks[s_initDepth] = 0;
-	s_initStartClocks[s_initDepth] = TTimerManager::GetClocks();
-	s_initDepth++;
+	L_AssignFileStats(nClockStack ? dScriptStack[nClockStack - 1] : 0);
+	dScriptStack[nClockStack] = this;
+	dRemoveClocks[nClockStack] = 0;
+	dClockStack[nClockStack] = TTimerManager::GetClocks();
+	nClockStack++;
 }
 
-void TScriptDef::EndTime_InitInLevel() // FUNCTION: SHH 0x10312250 // STUB: SHH360 0x823d8428
+void TScriptDef::EndTime_InitInLevel() // FUNCTION: SHH 0x10312250 // FUNCTION: SHH360 0x823d8428
 {
-	L_AssignFileStats(s_initDefStack[s_initDepth - 1]);
-	s_initDepth--;
-	__int64 deltaClocks = TTimerManager::GetClocks() - s_initStartClocks[s_initDepth];
-	m_initInLevelTime += TTimerManager::ConvertClocksToMs(deltaClocks - s_initChildClocks[s_initDepth]);
-	for (int i = 0; i < s_initDepth; i++)
-		s_initChildClocks[i] += deltaClocks;
+	L_AssignFileStats(dScriptStack[nClockStack - 1]);
+	nClockStack--;
+	__int64 deltaClocks = TTimerManager::GetClocks() - dClockStack[nClockStack];
+	m_initInLevelTime += TTimerManager::ConvertClocksToMs(deltaClocks - dRemoveClocks[nClockStack]);
+	for (int i = 0; i < nClockStack; i++)
+		dRemoveClocks[i] += deltaClocks;
 }
 static bool AccumInitTimers(TScriptDef* pDef, int depth, void* pData);
 static int SortInitTimers(TScriptDef* const* a, TScriptDef* const* b);
@@ -1003,16 +1003,16 @@ void TScriptDef::UpdateScriptDefProperties(bool dynamicsOnly) // FUNCTION: SHH 0
 		m_pScriptDefChild->UpdateScriptDefProperties(dynamicsOnly);
 }
 
-void TScriptDef::OnMapUnload(bool bRecursive) // FUNCTION: SHH 0x103138a0 // STUB: SHH360 0x823d8858
+void TScriptDef::OnMapUnload(bool bRecursive) // FUNCTION: SHH 0x103138a0 // FUNCTION: SHH360 0x823d8858
 {
+#ifdef _XBOX
+	if (!Mem_DataIsInGlobalHeap(this))
+#else
 	if (m_pInstanceDefault->GetScriptDef() != this)
-
+#endif
 		ClearProperties(bRecursive);
-
-
 	if (bRecursive)
 	{
-
 		if (m_pScriptDefNextSibling)
 
 			m_pScriptDefNextSibling->OnMapUnload(bRecursive);
@@ -2110,7 +2110,7 @@ template TProperty_Controller const* rtti_cast<TProperty_Controller const >(TRTT
 
 // FUNCTION: SHH 0x1031c790 ?OnMapUnload@?$THashString@PAUTProperty@@$0FOJ@@@QAEXXZ // FUNCTION: SHH360 0x823dc4b8
 template void THashString<TProperty*, 1513>::OnMapUnload();
-// FUNCTION: SHH 0x10317a60 ??_GTScriptDef@@UAEPAXI@Z // STUB: SHH360 0x823e86e8
+// FUNCTION: SHH 0x10317a60 ??_GTScriptDef@@UAEPAXI@Z // FUNCTION: SHH360 0x823e86e8
 
 // FUNCTION: SHH 0x1031c250 ??0?$THashString@PAUTScriptDef@@$0ON@@@QAE@_NH@Z // FUNCTION: SHH360 0x823dee60
 template THashString<TScriptDef*, 237>::THashString(bool, int);

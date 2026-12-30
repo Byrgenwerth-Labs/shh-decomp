@@ -1125,20 +1125,20 @@ void scripting::TScriptCharacter::EatButtonInput(int buttonToEat) // FUNCTION: S
 	static_cast<TCommandManager*>(TCommandManager::GetSingleton())->IgnoreCommandUntilRelease(TInputStreamId(m_owner->QueryInputStreamId()), TCommandId(buttonToEat), true);
 }
 
-
-float scripting::TScriptCharacter::SmoothInput(float input, float desiredInput, float& velocity, float smoothing, float maxSpeed) // FUNCTION: SHH 0x105c0190 // STUB: SHH360 0x825a3210
+float scripting::TScriptCharacter::SmoothInput(float input, float desiredInput, float& velocity, float smoothing, float maxSpeed) // FUNCTION: SHH 0x105c0190 // FUNCTION: SHH360 0x825a3210
 {
 	float omega = 2.0f / smoothing;
 	float elapsed = ScriptTimer::GetElapsed();
 	float x = omega * elapsed;
+#ifdef _XBOX
+	float exponent = 1.0f / (0.235f * (x * x * x) + 0.48f * (x * x) + x + 1.0f);
+#else
 	float exponent = 1.0f / (1.0f + x + 0.48f * x * x + 0.235f * x * x * x);
+#endif
 	float change = input - desiredInput;
 	float maxChange = maxSpeed * smoothing;
-
 	change = MMin(MMax(-maxChange, change), maxChange);
-
 	float temp = (velocity + omega * change) * elapsed;
-
 	velocity = (velocity - omega * temp) * exponent;
 
 	return desiredInput + (change + temp) * exponent;

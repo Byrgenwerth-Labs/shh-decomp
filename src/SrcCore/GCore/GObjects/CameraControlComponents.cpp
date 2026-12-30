@@ -1281,7 +1281,7 @@ void TCamComFraming::XML_Serialize(TXMLPropertyFormatter& formatter) // FUNCTION
 	formatter.XML_Attr("DefaultFOV", m_defaultFov);
 	formatter.XML_Attr("FrameSize", m_frameSize);
 }
-void TCamComFraming::ModifyCameraData(TCamData& modified, TControlInput& input, bool bFirstTime) // FUNCTION: SHH 0x104773b0 // STUB: SHH360 0x824c9c88
+void TCamComFraming::ModifyCameraData(TCamData& modified, TControlInput& input, bool bFirstTime) // FUNCTION: SHH 0x104773b0 // FUNCTION: SHH360 0x824c9c88
 {	GCORE_PUSH_TIMER("CAMCOM_FRAMING_MODIFYCAMERADATA");
 	float minAngle = 0.0f;
 	float maxAngle = 0.0f;
@@ -1308,7 +1308,11 @@ void TCamComFraming::ModifyCameraData(TCamData& modified, TControlInput& input, 
 	float radius = m_focusList ? m_focusList->GetRadius() : 0.0f;
 	if (radius == 0.0f)
 		radius = 20.0f;
+#ifdef _XBOX
+	radius = (1.0f / m_frameSize) * radius;
+#else
 	radius *= 1.0f / m_frameSize;
+#endif
 	TVector dir = modified.m_pos - modified.m_foc;
 	float dist = dir.Length();
 	if (dist > 0.0f)
@@ -1320,10 +1324,6 @@ void TCamComFraming::ModifyCameraData(TCamData& modified, TControlInput& input, 
 		modified.m_pos = modified.m_foc + dir * newDist;
 		modified.m_fov = newFov;
 	}
-
-
-
-
 
 
 

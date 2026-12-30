@@ -12,16 +12,16 @@
 #include "../../GHavokPhysics/HavokCharacterPhysics.h"
 #ifdef _XBOX
 #include "PC/StdMathMatrix_pc.hpp"
-#endif
-
+static const float DEGREES_TO_RADIANS = 0.017453292f;
+#else
 static const double DEGREES_TO_RADIANS = 0.017453292f;
+#endif
 #include "../../../Slayer/Engine/eGraphics/Helpers/Rnd3DPrim.h"
 #include "TargetFinder.h"
 #include "IInteractiveMesh.h"
 #include "ICollisionPrimitive.h"
 #include "StdMathTrig.h"
 #undef GetObject
-
 
 
 
@@ -75,7 +75,7 @@ TMatrix4 scripting::TScriptCharacter::GetCharacterMatrix(int iOptionalID) // FUN
 	}
 	return pCharacter->Mtx_GetWorld();
 }
-// FUNCTION: SHH 0x105c9fa0 // Verify the aligned matrix locals and degree conversion. // STUB: SHH360 0x825aba50
+// FUNCTION: SHH 0x105c9fa0 // Verify the aligned matrix locals and degree conversion. // FUNCTION: SHH360 0x825aba50
 void scripting::TScriptCharacter::GetOffsetLocalPos(TVector& vDestination, const TMatrix4& matOrigin, float rOffsetAngle, const TVector& vOffsetPos)
 {
 

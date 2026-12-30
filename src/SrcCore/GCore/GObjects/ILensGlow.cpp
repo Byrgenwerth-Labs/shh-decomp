@@ -151,7 +151,7 @@ void ILensGlow::PreCache() // FUNCTION: SHH 0x10738e10 // FUNCTION: SHH360 0x826
 }
 #include "../../../Slayer/Engine/eGraphics/material/RndMaterial_Particle.h"
 
-bool ILensGlow::Init() // FUNCTION: SHH 0x10738e90 // STUB: SHH360 0x826ae2f8
+bool ILensGlow::Init() // FUNCTION: SHH 0x10738e90 // FUNCTION: SHH360 0x826ae2f8
 {
 	if (!IEntity::Init())
 		return false;

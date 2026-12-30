@@ -251,7 +251,7 @@ void IBreakable::Trigger() // FUNCTION: SHH 0x10354020 // FUNCTION: SHH360 0x824
 
 
 
-void IBreakable::Event_Die(TEventParams_Die& params) // FUNCTION: SHH 0x10354080 // STUB: SHH360 0x82413430
+void IBreakable::Event_Die(TEventParams_Die& params) // FUNCTION: SHH 0x10354080 // STUB: SHH360 0x82413430 // Xbox inlines SetGhostingStateFlag in SetVisible.
 {
 	if (m_dead)
 	{
@@ -292,6 +292,10 @@ void IBreakable::Event_Die(TEventParams_Die& params) // FUNCTION: SHH 0x10354080
 	}
 	IStandard->base.pIF->pRes->EndStreamGroup();
 	m_pMesh->m_pModel->SetVisible(false);
+#ifdef _XBOX
+	// The prototype passes the %d format to printf without an object ID.
+	printf(TErrorString("Breakable %d died\n").GetBuffer());
+#endif
 	m_pOriginalMesh = m_pMesh;
 	m_pMesh = 0;
 	m_dead = true;
@@ -329,10 +333,6 @@ void IBreakable::Event_Die(TEventParams_Die& params) // FUNCTION: SHH 0x10354080
 		}
 	}
 }
-
-
-
-
 
 
 
@@ -458,19 +458,19 @@ void IBreakable::RegisterStreamingMesh() // FUNCTION: SHH 0x10354980 // FUNCTION
 
 
 
-void IBreakable::StreamingCallbackLoad(TResource_Base* pMasterResource, void* pThisInstance, void* pData) // FUNCTION: SHH 0x10354b10 // STUB: SHH360 0x82412788
+void IBreakable::StreamingCallbackLoad(TResource_Base* pMasterResource, void* pThisInstance, void* pData) // FUNCTION: SHH 0x10354b10 // FUNCTION: SHH360 0x82412788
 {
 	IBreakable* pThis = static_cast<IBreakable*>(pThisInstance);
-
 	if (!pThis || pThis->IsDead())
 		return;
 
 	pThis->m_bHandledStreamUnload = false;
-
+#ifdef _XBOX
+	// The prototype passes the %d format to printf without an object ID.
+	printf(TErrorString("Breakable %d loaded\n").GetBuffer());
+#endif
 	IMesh::StreamingCallbackLoad(pMasterResource, pThisInstance, pData);
 	Mem_PushCategory("Stream_BreakableLoad", MEMORYGROUP_PROGRAMMING);
-
-
 	if (pThis->m_pMesh->m_pModel->GetNumMeshes())
 	{
 		TBoundBox box;
@@ -505,20 +505,20 @@ void IBreakable::StreamingCallbackDeactivate(TResource_Base* pMasterResource, vo
 	IMesh::StreamingCallbackDeactivate(pMasterResource, pThisInstance, pData);
 	pThis->m_pMesh = pPrevMesh;
 }
-void IBreakable::StreamingCallbackUnload(TResource_Base* pMasterResource, void* pThisInstance, void* pData) // FUNCTION: SHH 0x10354d40 // STUB: SHH360 0x82411a18
+void IBreakable::StreamingCallbackUnload(TResource_Base* pMasterResource, void* pThisInstance, void* pData) // FUNCTION: SHH 0x10354d40 // FUNCTION: SHH360 0x82411a18
 {
-
 	IBreakable* pThis = static_cast<IBreakable*>(pThisInstance);
 
 	if (!pThis || (pThis->m_bHandledStreamUnload && pThis->IsDead()))
 		return;
-
-
+#ifdef _XBOX
+	// The prototype passes the %d format to printf without an object ID.
+	printf(TErrorString("Breakable %d unload handled\n").GetBuffer());
+#endif
 	TGMMesh* pPrevMesh = pThis->m_pMesh;
 	pThis->m_pMesh = pThis->m_pOriginalMesh ? pThis->m_pOriginalMesh : pThis->m_pMesh;
 	IMesh::StreamingCallbackUnload(pMasterResource, pThisInstance, pData);
 	pThis->m_pMesh = pPrevMesh;
-
 	pThis->m_bHandledStreamUnload = true;
 }
 

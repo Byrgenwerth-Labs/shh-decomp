@@ -2204,7 +2204,7 @@ void ICameraControlManager::InitCombatEffectCamera() // FUNCTION: SHH 0x10497580
 
 
 
-void ICameraControlManager::SetCombatEffectCamera(bool bOn, float zoomLevel, float distVsFOV, float interpTime, bool bIncludePlayer, float playerYOff, ICharacter* pEnemy, float enemyYOff, float maxRelDegrees) // FUNCTION: SHH 0x104975b0 // STUB: SHH360 0x824e9a48
+void ICameraControlManager::SetCombatEffectCamera(bool bOn, float zoomLevel, float distVsFOV, float interpTime, bool bIncludePlayer, float playerYOff, ICharacter* pEnemy, float enemyYOff, float maxRelDegrees) // FUNCTION: SHH 0x104975b0 // FUNCTION: SHH360 0x824e9a48
 {
 	ICameraControl* pCamera = FindDefaultCamera("combateffect");
 
@@ -2246,8 +2246,6 @@ void ICameraControlManager::SetCombatEffectCamera(bool bOn, float zoomLevel, flo
 			pf1.m_point.Update();
 
 
-
-
 			TVector p0; pf0.m_point.GetPoint(p0);
 			TVector p1; pf1.m_point.GetPoint(p1);
 			TVector camPos = m_camData.m_pos;
@@ -2256,13 +2254,15 @@ void ICameraControlManager::SetCombatEffectCamera(bool bOn, float zoomLevel, flo
 			TVector mid = (p0 + p1) * 0.5f;
 			TVector toCam = mid - camPos; toCam.Normalize();
 			TVector between = p1 - p0; between.Normalize();
+#ifdef _XBOX
+			float angle = 90.0f - MACos(MAbs(toCam ^ between)) * 57.29578f;
+#else
 			float dot = between.x * toCam.x + between.y * toCam.y + between.z * toCam.z;
 			float angle = 90.0f - (acosf(MClamp(MAbs(dot), -1.0f, 1.0f)) * 57.29578f);
-
+#endif
 			if (angle > maxRelDegrees)
 				return;
 		}
-
 
 		pComp = pCamera->FindComponent(11);
 		TCamComFraming* pFraming = static_cast<TCamComFraming*>(pComp);
