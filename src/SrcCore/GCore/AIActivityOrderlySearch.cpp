@@ -65,7 +65,7 @@ bool TAIActivityOrderlySearch::InitializeSquad() // FUNCTION: SHH 0x106e0740 // 
 
 
 
-bool TAIActivityOrderlySearch::FindActivityParticipants() // FUNCTION: SHH 0x106e07d0 // STUB: SHH360 0x8266d760
+bool TAIActivityOrderlySearch::FindActivityParticipants() // FUNCTION: SHH 0x106e07d0 // FUNCTION: SHH360 0x8266d760
 {
 	TAI* pAI = 0;
 	TAI* pPointAI = 0;
@@ -101,12 +101,15 @@ bool TAIActivityOrderlySearch::FindActivityParticipants() // FUNCTION: SHH 0x106
 		TAIWMFact* pFact = pAI->GetWorkingMemory()->FindWMFact(factQuery);
 		if (pFact)
 			continue;
-
 		if (!pAI->GetBrain()->Get_TargetVisibleFromWeapon())
 		{
+#ifdef _XBOX
+			float fDistSq = (pTarget->Mtx_GetPosition() - pAI->GetPosition()).LengthSquared();
+#else
 			const TVector& vAIPos = pAI->GetPosition();
 			const TVector& vTargetPos = pTarget->Mtx_GetPosition();
 			float fDistSq = (vTargetPos - vAIPos).LengthSquared();
+#endif
 			if (fDistSq < fBestDistSq)
 			{
 				if (TAIMgr::GetPathFinder()->HasPath(pAI, pAI->GetBrain()->Get_TargetLastVisiblePosition(), (EAIPathType)-1))
@@ -117,22 +120,19 @@ bool TAIActivityOrderlySearch::FindActivityParticipants() // FUNCTION: SHH 0x106
 				}
 			}
 		}
-
+#ifdef _XBOX
+		if (m_vSearchDest.IsNonZero() && !TAITools::CanMoveTo(pAI, m_vSearchDest))
+#else
 		if (m_vSearchDest.IsNonZero() && !TAITools::CanMoveTo(pAI, m_vSearchDest, 6.0f))
+#endif
 			continue;
-
 		m_dSearchingAI.Add(pAI);
 	}
-
 	if (!pPointAI || m_dSearchingAI.Length() < 2)
 		return false;
-
 	m_pPointAI = pPointAI;
 	return m_dSearchingAI.Length() > 0;
 }
-
-
-
 
 
 

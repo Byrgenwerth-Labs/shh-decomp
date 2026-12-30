@@ -5,7 +5,7 @@
 #include "StdDynArray.hpp"
 #include "StdTrivialMemoryPool.h"
 #include "../../Slayer/StdOS/PC/StdThreading_PCXbox.h"
-#include "StdTimer.h"
+#include "GCoreTimers.h"
 #include "../../Slayer/StdOS/StdThreading.h"
 // GLOBAL: SHH 0x11aa12a4
 IStreamedCinematicManager* ICinematicLoader::s_pFinalizeCinematic;
@@ -28,7 +28,7 @@ INSTANCE_IMPLEMENT(ICinematicLoader, IObject) // FUNCTION: SHH 0x10756ac0 // FUN
 #include "../../Slayer/StdGlobal/EGInterface.h"
 #include "../../Slayer/StdGlobal/StdGlobalStream.h"
 #include "../../Slayer/StdGlobal/StdGlobalParams.h"
-
+#include "StdPlatformGuard.h"
 
 
 
@@ -84,7 +84,7 @@ void ICinematicLoader::CleanupSingleton() // FUNCTION: SHH 0x10756d90 // FUNCTIO
 	m_MemoryPool = 0;
 }
 
-void ICinematicLoader::InitInLevel() // FUNCTION: SHH 0x10756e70 // STUB: SHH360 0x826c3940
+void ICinematicLoader::InitInLevel() // FUNCTION: SHH 0x10756e70 // FUNCTION: SHH360 0x826c3940
 {
 	m_Cinematics.Clear();
 
@@ -108,9 +108,9 @@ void ICinematicLoader::InitInLevel() // FUNCTION: SHH 0x10756e70 // STUB: SHH360
 	{
 		if (m_Cinematics[i]->GetCinematicOrder() == m_Cinematics[i + 1]->GetCinematicOrder())
 		{
+			STD_XBOX_ONLY(Warning(WARNING_LevelDesign, TString("!!! Warning cinematics %s and %s have same order of %d! This can cause a crash when playing some cinematics.", m_Cinematics[i]->m_instanceName.ToCharPtr(), m_Cinematics[i + 1]->m_instanceName.ToCharPtr(), m_Cinematics[i]->GetCinematicOrder()));)
 
-
-			ASSERTMSG(NULL, TString("!!! Warning cinematics %s and %s have same order of %d! This can cause a crash when playing some cinematics.", m_Cinematics[i]->m_instanceName.ToCharPtr(), m_Cinematics[i + 1]->m_instanceName.ToCharPtr(), m_Cinematics[i]->GetCinematicOrder()));
+			STD_PC_ONLY(ASSERTMSG(NULL, TString("!!! Warning cinematics %s and %s have same order of %d! This can cause a crash when playing some cinematics.", m_Cinematics[i]->m_instanceName.ToCharPtr(), m_Cinematics[i + 1]->m_instanceName.ToCharPtr(), m_Cinematics[i]->GetCinematicOrder()));)
 		}
 	}
 
@@ -143,7 +143,7 @@ void ICinematicLoader::InitInLevel() // FUNCTION: SHH 0x10756e70 // STUB: SHH360
 
 
 
-void ICinematicLoader::EnsureLoaded(int cinematicIndex) // FUNCTION: SHH 0x107572e0 // STUB: SHH360 0x826c35b0
+void ICinematicLoader::EnsureLoaded(int cinematicIndex) // FUNCTION: SHH 0x107572e0 // FUNCTION: SHH360 0x826c35b0
 {
 	if (cinematicIndex >= 0)
 	{
@@ -162,18 +162,18 @@ void ICinematicLoader::EnsureLoaded(int cinematicIndex) // FUNCTION: SHH 0x10757
 	}
 
 
-
-	ASSERTMSG(cinematicIndex < 0 || m_Cinematics[cinematicIndex]->IsCinematicLoaded(), "Cinematic didn't load, wtf!");
+	STD_XBOX_ONLY(ASSERTMSG(cinematicIndex < 0 || m_Cinematics[cinematicIndex]->IsCinematicLoaded(), "Cinematic didn't load, wtf!");)
+	STD_PC_ONLY(ASSERTMSG(cinematicIndex < 0 || m_Cinematics[cinematicIndex]->IsCinematicLoaded(), "Cinematic didn't load, wtf!");)
 }
 
 
 
 
-void ICinematicLoader::AsyncStreamFunc(const TIDString& jobID, void* pUserData) // FUNCTION: SHH 0x107573f0 // STUB: SHH360 0x826c2830
+void ICinematicLoader::AsyncStreamFunc(const TIDString& jobID, void* pUserData) // FUNCTION: SHH 0x107573f0 // FUNCTION: SHH360 0x826c2830
 {
 	s_pLoadSync->WaitDone();
 	s_pLoadSync->Reset();
-	s_bWaitingOnStreamTask = false;
+	STD_PC_ONLY(s_bWaitingOnStreamTask = false;)
 
 	IStreamedCinematicManager* pCinematic = static_cast<IStreamedCinematicManager*>(pUserData);
 	if (pCinematic)
@@ -201,33 +201,33 @@ void ICinematicLoader::Tick(const TGTickParams& params) // FUNCTION: SHH 0x10757
 #define RunningFromMainThread (Threading_GetCurrentThreadIndex() == 0)
 
 
-
-
-void ICinematicLoader::FinalizeAsyncLoad() // FUNCTION: SHH 0x107574b0 // STUB: SHH360 0x826c28e0
+void ICinematicLoader::FinalizeAsyncLoad() // FUNCTION: SHH 0x107574b0 // FUNCTION: SHH360 0x826c28e0
 {
-	ASSERT(RunningFromMainThread);
-	if (s_pFinalizeCinematic)
-	{
-		TTimerManager::PushTimer(__FILE__, __LINE__, "FinalizeStreamedCinematic");
-		s_pFinalizeCinematic->InitializeObjects();
-		s_pFinalizeCinematic = 0;
-		TTimerManager::PopTimer(__FILE__, __LINE__);
+	STD_XBOX_ONLY(ASSERT(RunningFromMainThread);)
+
+	STD_PC_ONLY(ASSERT(RunningFromMainThread);)
+	if (s_pFinalizeCinematic) { STD_XBOX_ONLY(GCORE_PUSH_TIMER("FinalizeStreamedCinematic");)
+		STD_XBOX_ONLY(s_pFinalizeCinematic->InitializeObjects();)
+		STD_XBOX_ONLY(s_pFinalizeCinematic = 0;) STD_PC_ONLY(GCORE_PUSH_TIMER("FinalizeStreamedCinematic");)
+		STD_XBOX_ONLY(GCORE_POP_TIMER();) STD_PC_ONLY(s_pFinalizeCinematic->InitializeObjects();)
+		STD_PC_ONLY(s_pFinalizeCinematic = 0;)
+		STD_PC_ONLY(GCORE_POP_TIMER();)
 	}
 }
 
 
 #undef RunningFromMainThread
 
-bool ICinematicLoader::LoadNext(int cinematicIndex, bool bAllowAsync) // FUNCTION: SHH 0x10757540 // STUB: SHH360 0x826c2da8
+bool ICinematicLoader::LoadNext(int cinematicIndex, bool bAllowAsync) // FUNCTION: SHH 0x10757540 // FUNCTION: SHH360 0x826c2da8
 {
+#ifndef _XBOX
 	while (s_bWaitingOnStreamTask)
 	{
 		Threading_Sleep(1.0f, false);
 	}
-
+#endif
 	s_pLoadSync->WaitDone();
 	FinalizeAsyncLoad();
-
 	if (m_CurrentCinematic >= 0 && m_CurrentCinematic < m_Cinematics.Length())
 	{
 		m_Cinematics[m_CurrentCinematic]->FreeAnims();
@@ -249,7 +249,7 @@ bool ICinematicLoader::LoadNext(int cinematicIndex, bool bAllowAsync) // FUNCTIO
 	if (bAllowAsync && IStandard->base.pIF->pStaticParams && IStandard->base.pIF->pStaticParams->setPackMode)
 	{
 		TIDString name = TIDStringLiteral("StreamCinematicAnims");
-		s_bWaitingOnStreamTask = true;
+		STD_PC_ONLY(s_bWaitingOnStreamTask = true;)
 		IStandard->base.pIF->pStreamMgr->AddExternalJob(name, AsyncStreamFunc, NULL, m_Cinematics[m_CurrentCinematic]);
 	}
 	else
@@ -266,10 +266,10 @@ bool ICinematicLoader::LoadNext(int cinematicIndex, bool bAllowAsync) // FUNCTIO
 volatile bool ICinematicLoader::s_bAnimsAreLoading; // volatile: The PC map records flags shared with the streaming task.
 // GLOBAL: SHH 0x11aa12a1
 volatile bool ICinematicLoader::s_bAsyncLoadFailed; // volatile: The PC map records flags shared with the streaming task.
+#ifndef _XBOX
 // GLOBAL: SHH 0x11aa12a2
 volatile bool ICinematicLoader::s_bWaitingOnStreamTask; // volatile: The PC map records flags shared with the streaming task.
-
-
+#endif
 
 
 

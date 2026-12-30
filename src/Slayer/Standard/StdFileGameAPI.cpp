@@ -9,7 +9,7 @@
 #include "StdDynArray.hpp"
 #include "StdMalloc.h"
 #include "../StdOS/StdThreading.h"
-
+#include "StdPlatformGuard.h"
 namespace StdFile
 {
 	struct StdFileAsyncCallbackResults
@@ -92,10 +92,10 @@ void StdFile::ShutdownAsyncDiscAccessThread() // FUNCTION: SHH 0x100af920 // FUN
 {
 	TDiscAccessThread::Shutdown();
 }
-
-void StdFile::ShutDown() // FUNCTION: SHH 0x100af930 // STUB: SHH360 0x82c0fe88
+void StdFile::ShutDown() // FUNCTION: SHH 0x100af930 // FUNCTION: SHH360 0x82c0fe88
 {
-	ASSERTMSG(g_fileSystemInitialized, "Attempting to shut down before initializing!");
+	STD_XBOX_ONLY(ASSERTMSG(g_fileSystemInitialized, "Attempting to shut down before initializing!");)
+	STD_PC_ONLY(ASSERTMSG(g_fileSystemInitialized, "Attempting to shut down before initializing!");)
 	if (g_pDiscManagementThread)
 	{
 		delete g_pDiscManagementThread;
@@ -114,10 +114,10 @@ void StdFile::ShutDown() // FUNCTION: SHH 0x100af930 // STUB: SHH360 0x82c0fe88
 
 
 
-void StdFile::SetRoot(const char* pRoot) // FUNCTION: SHH 0x100afa40 // STUB: SHH360 0x82c0e598
+void StdFile::SetRoot(const char* pRoot) // FUNCTION: SHH 0x100afa40 // FUNCTION: SHH360 0x82c0e598
 {
-
-	ASSERTMSG(g_fileSystemInitialized, "File system not initialized!");
+	STD_XBOX_ONLY(ASSERTMSG(g_fileSystemInitialized, "File system not initialized!");)
+	STD_PC_ONLY(ASSERTMSG(g_fileSystemInitialized, "File system not initialized!");)
 	unsigned int len = StrLen(pRoot);
 	if (!len)
 	{
@@ -150,12 +150,12 @@ void StdFile::SetRoot(const char* pRoot) // FUNCTION: SHH 0x100afa40 // STUB: SH
 
 
 
-int StdFile::SetPackMode(const TStdFileHandle* fileHandle, bool bEnable) // FUNCTION: SHH 0x100afba0 // STUB: SHH360 0x82c0e6b8
+int StdFile::SetPackMode(const TStdFileHandle* fileHandle, bool bEnable) // FUNCTION: SHH 0x100afba0 // FUNCTION: SHH360 0x82c0e6b8
 {
 	if (!fileHandle)
 	{
-
-		ASSERTMSG(fileHandle != NULL, "Can not set a file to pack mode until you have successfully opened the file.");
+		STD_XBOX_ONLY(ASSERTMSG(fileHandle != NULL, "Can not set a file to pack mode until you have successfully opened the file.");)
+		STD_PC_ONLY(ASSERTMSG(fileHandle != NULL, "Can not set a file to pack mode until you have successfully opened the file.");)
 		return -1;
 	}
 	TStdFileHandle* pWorkHandle = const_cast<TStdFileHandle*>(fileHandle);

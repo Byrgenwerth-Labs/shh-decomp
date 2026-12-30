@@ -115,15 +115,15 @@ bool TAIActionIdle::ValidateContextPreconditions(TAI* pAI, TAIWorldState& worldS
 
 
 
-bool TAIActionIdle::UpdateAction(TAI* pAI, float fElapsed) // FUNCTION: SHH 0x1067ca50 // STUB: SHH360 0x8262c3e8
+bool TAIActionIdle::UpdateAction(TAI* pAI, float fElapsed) // FUNCTION: SHH 0x1067ca50 // FUNCTION: SHH360 0x8262c3e8
 {
 	Parent::UpdateAction(pAI, fElapsed);
 	TAITools::OfferDialog(pAI, "AMB");
+#ifndef _XBOX
 	if (pAI->GetBrain()->Get_TargetType() == TARGET_Character)
 		pAI->GetBrain()->Set_SelectAction(true);
-
+#endif
 	return true;
-
 
 }
 

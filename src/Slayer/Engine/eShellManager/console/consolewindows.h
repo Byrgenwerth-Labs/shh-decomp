@@ -68,10 +68,17 @@ inline void TConsoleWindow::SetExtent(int w, int h) // FUNCTION: SHH 0x10f62770 
 
 inline void TConsoleWindow::GetClientRect(TRectangle* lpRect)
 {
+#ifdef _XBOX
+	lpRect->x = m_vOffset.x + 1.0f + 20.0f;
+	lpRect->y = m_vOffset.y + 1.0f + 20.0f + 24.0f;
+	lpRect->width = m_vExtent.x - 2.0f - 40.0f;
+	lpRect->height = m_vExtent.y - 2.0f - 40.0f - 24.0f;
+#else
 	lpRect->x = m_vOffset.x + 1.0 + 20.0;
 	lpRect->y = m_vOffset.y + 1.0 + 20.0 + 24.0;
 	lpRect->width = m_vExtent.x - 2.0 - 40.0;
 	lpRect->height = m_vExtent.y - 2.0 - 40.0 - 24.0;
+#endif
 }
 
 inline void TConsoleWindow::SetOffset(int x, int y)

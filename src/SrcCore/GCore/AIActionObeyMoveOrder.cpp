@@ -55,23 +55,22 @@ void TAIActionObeyMoveOrder::InitAction(TAIDB_ActionRecord* pActionRecord) // FU
 
 
 
-bool TAIActionObeyMoveOrder::ValidateContextPreconditions(TAI* pAI, TAIWorldState& worldStateGoal, bool bIsPlanning) // FUNCTION: SHH 0x1067d5e0 // STUB: SHH360 0x8262cf60
+bool TAIActionObeyMoveOrder::ValidateContextPreconditions(TAI* pAI, TAIWorldState& worldStateGoal, bool bIsPlanning) // FUNCTION: SHH 0x1067d5e0 // FUNCTION: SHH360 0x8262cf60
 {
-
 
 	if (!Parent::ValidateContextPreconditions(pAI, worldStateGoal, bIsPlanning))
 	{
 		return false;
 	}
 
-
-
+#ifdef _XBOX
+	if (pAI->GetCurrentHint(false))
+#else
 	if (pAI->GetCurrentHint(true))
+#endif
 	{
 		return false;
 	}
-
-
 
 	TAIWMFact factQuery;
 	factQuery.SetFactType(FACT_Desire, 1.0f);
@@ -84,8 +83,6 @@ bool TAIActionObeyMoveOrder::ValidateContextPreconditions(TAI* pAI, TAIWorldStat
 		return false;
 	}
 
-
-
 	if (pFact->IsSet(TAIWMFact::FACTMASK_Direction))
 	{
 		float fDist = pFact->IsSet(TAIWMFact::FACTMASK_Radius) ? pFact->GetRadius() : 24.0f;
@@ -93,7 +90,11 @@ bool TAIActionObeyMoveOrder::ValidateContextPreconditions(TAI* pAI, TAIWorldStat
 		TVector vTestPos = pAI->GetPosition() + (vDir * fDist) + 24.0f;
 		m_vCacheDest = pAI->GetPosition() + (vDir * fDist);
 
+#ifdef _XBOX
+		if ((m_vCacheDest - pAI->GetPosition()).LengthSquared() < fRadius * fRadius)
+#else
 		if (TAITools::DistanceWithinThreshold(pAI, pAI->GetPosition(), m_vCacheDest, fRadius))
+#endif
 		{
 			return false;
 		}
@@ -107,7 +108,11 @@ bool TAIActionObeyMoveOrder::ValidateContextPreconditions(TAI* pAI, TAIWorldStat
 	{
 		m_vCacheDest = pFact->GetPos();
 
+#ifdef _XBOX
+		if ((m_vCacheDest - pAI->GetPosition()).LengthSquared() < fRadius * fRadius)
+#else
 		if (TAITools::DistanceWithinThreshold(pAI, pAI->GetPosition(), m_vCacheDest, fRadius))
+#endif
 		{
 			return false;
 		}
@@ -129,14 +134,9 @@ bool TAIActionObeyMoveOrder::ValidateContextPreconditions(TAI* pAI, TAIWorldStat
 
 
 
-
-
-
-
 void TAIActionObeyMoveOrder::ActivateAction(TAI* pAI, TAIWorldState& worldState) // FUNCTION: SHH 0x1067dcc0 // FUNCTION: SHH360 0x8262d238
 {
 	Parent::ActivateAction(pAI, worldState);
-
 
 
 	TAIWMFact factQuery;

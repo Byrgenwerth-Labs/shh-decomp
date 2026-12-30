@@ -196,32 +196,33 @@ IStreamedCinematicManager::~IStreamedCinematicManager() // FUNCTION: SHH 0x10768
 	m_dObject.Clear();
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-void IStreamedCinematicManager::Prop_Serialize() // FUNCTION: SHH 0x10768d40 // STUB: SHH360 0x826cf700
+void IStreamedCinematicManager::Prop_Serialize() // FUNCTION: SHH 0x10768d40 // FUNCTION: SHH360 0x826cf700
 {
 	IObject::Prop_Serialize();
+
+#ifdef _XBOX
 	GetClassScriptDef()->Prop_AddStr("Cinematic Stream Name", m_strCinematicStream, 0)
 		->SetHelpText("Name of cinematic stream to be played")
 		->nSlayEdPropType = 2;
-#ifndef _XBOX
-	GetClassScriptDef()->Prop_AddStr("Cinematic Audio Name Override", m_strCinematicAudioOverride, 0)
-		->SetHelpText("The name of the audio stream. If this is not set the \"Cinematic Stream Name\" is used.");
-#endif
+
 	if (GetClassScriptDef()->Prop_AddGrpBegin_(this, "Audio Settings", 0, __FILE__, __LINE__))
+#else
+
+	GetClassScriptDef()->Prop_AddStr(
+		"Cinematic Stream Name", m_strCinematicStream, 0)
+		->SetHelpText("Name of cinematic stream to be played")
+		->nSlayEdPropType = 2;
+
+	GetClassScriptDef()->Prop_AddStr(
+		"Cinematic Audio Name Override", m_strCinematicAudioOverride, 0)
+		->SetHelpText("The name of the audio stream. If this is not set the "
+					  "\"Cinematic Stream Name\" is used.");
+
+
+
+
+	if (GetClassScriptDef()->Prop_AddGrpBegin_(this, "Audio Settings", 0, __FILE__, __LINE__))
+#endif
 	{
 		m_cineMusic.mSound.Prop_Serialize(GetClassScriptDef(), 0);
 		GetClassScriptDef()->Prop_AddBool("Mute Game Audio?", m_bMuteGameAudio, 0x10)
@@ -236,7 +237,6 @@ void IStreamedCinematicManager::Prop_Serialize() // FUNCTION: SHH 0x10768d40 // 
 	GetClassScriptDef()->Prop_AddInt("Cinematic Order", m_cinematicOrder, 0, INT_MIN, INT_MAX)
 		->SetHelpText("Specifiy the cinematic in the order they will play");
 }
-
 
 
 
@@ -345,8 +345,6 @@ bool IStreamedCinematicManager::Init() // FUNCTION: SHH 0x10769300 // STUB: SHH3
 
 	return true;
 }
-
-
 void IStreamedCinematicManager::InitInLevel() // FUNCTION: SHH 0x107695d0 // FUNCTION: SHH360 0x826d8800
 {
 	InitCinematic();
@@ -356,19 +354,21 @@ void IStreamedCinematicManager::InitInLevel() // FUNCTION: SHH 0x107695d0 // FUN
 		InitializeObjects();
 	}
 }
-
-void IStreamedCinematicManager::CleanData() // FUNCTION: SHH 0x10769600 // STUB: SHH360 0x826d0e98
+void IStreamedCinematicManager::CleanData() // FUNCTION: SHH 0x10769600 // FUNCTION: SHH360 0x826d0e98
 {
 	if (m_assetData.IsPtrValid())
 	{
 		if (IStandard->base.pIF->pRes)
 		{
+#ifdef _XBOX
+			IStandard->base.pIF->pRes->Unlock(m_assetData.m_pResBase, false, false);
+#else
 			IStandard->base.pIF->Res()->Unlock(m_assetData.m_pResBase, false, false);
+#endif
 			m_assetData = 0;
 		}
 	}
 }
-
 bool IStreamedCinematicManager::LoadAnims() // FUNCTION: SHH 0x10769690 // STUB: SHH360 0x826d0f20
 {
 	if (m_assetData.IsPtrValid())
@@ -886,12 +886,16 @@ void IStreamedCinematicManager::TriggerFX(const TIDString& meshName, const char*
 	}
 }
 
-bool IStreamedCinematicManager::ContainsCameraData() // FUNCTION: SHH 0x1076c170 // Verify expansion of the cinematic's camera predicate. // STUB: SHH360 0x826d1080
+bool IStreamedCinematicManager::ContainsCameraData() // FUNCTION: SHH 0x1076c170 // FUNCTION: SHH360 0x826d1080
 {
+#ifdef _XBOX
+	return m_assetData->ContainsCameraData();
+#else
 	return m_assetData.IsPtrValid() && m_assetData->ContainsCameraData();
+#endif
 }
 
-IStreamedCinematicManager* IStreamedCinematicManager::IsStreamingCinePlaying() // FUNCTION: SHH 0x1076c1f0 // STUB: SHH360 0x826d1d58
+IStreamedCinematicManager* IStreamedCinematicManager::IsStreamingCinePlaying() // FUNCTION: SHH 0x1076c1f0 // FUNCTION: SHH360 0x826d1d58
 {
 	for (int i = 0; i < s_dCurrentlyPlaying.Length(); ++i)
 		if (s_dCurrentlyPlaying[i]->ContainsCameraData())
@@ -903,10 +907,6 @@ bool IStreamedCinematicManager::IsSubtitleActive() // FUNCTION: SHH 0x1076c260 /
 {
 	return false;
 }
-
-
-
-
 
 
 
@@ -1390,10 +1390,14 @@ void IStreamedCinematicManager::Pre_ElapseDirector() // FUNCTION: SHH 0x1076e510
 }
 
 
-void IStreamedCinematicManager::ClearStreamedCinematic() // FUNCTION: SHH 0x1076e5b0 // STUB: SHH360 0x826d4948
+void IStreamedCinematicManager::ClearStreamedCinematic() // FUNCTION: SHH 0x1076e5b0 // FUNCTION: SHH360 0x826d4948
 {
 	if (s_dCurrentlyPlaying.Contains(this))
+#ifdef _XBOX
+		s_dCurrentlyPlaying.RemoveItem(this);
+#else
 		s_dCurrentlyPlaying.Remove(s_dCurrentlyPlaying.Idx(this));
+#endif
 }
 void IStreamedCinematicManager::InitStreamedCinematic() // FUNCTION: SHH 0x1076e600 // FUNCTION: SHH360 0x826d8300
 {
@@ -1463,10 +1467,6 @@ void IStreamedCinematicManager::InitStreamedCinematic() // FUNCTION: SHH 0x1076e
 		m_dObject.Add(cinObj);
 	}
 }
-
-
-
-
 
 
 
@@ -1708,12 +1708,16 @@ void IStreamedCinematicManager::SetCameraTransformOffset(const TMatrix4& offset)
 
 
 
-void IStreamedCinematicManager::StopStreamedCinematic(bool skipAll, bool allowLoop, bool bDeleting) // FUNCTION: SHH 0x1076f7c0 // STUB: SHH360 0x826d6d88
+void IStreamedCinematicManager::StopStreamedCinematic(bool skipAll, bool allowLoop, bool bDeleting) // FUNCTION: SHH 0x1076f7c0 // FUNCTION: SHH360 0x826d6d88
 {
 	if (HasCinematic() && m_isPlaying)
 	{
 		if (s_dCurrentlyPlaying.Contains(this))
+#ifdef _XBOX
+			s_dCurrentlyPlaying.RemoveItem(this);
+#else
 			s_dCurrentlyPlaying.Remove(s_dCurrentlyPlaying.Idx(this));
+#endif
 		m_iShotIndex = -1;
 		m_iTime_LastFrame = 0.0f;
 		m_iTime = 0.0f;
@@ -1749,6 +1753,10 @@ void IStreamedCinematicManager::StopStreamedCinematic(bool skipAll, bool allowLo
 				}
 				if (obj.m_pCharacter)
 					obj.m_pCharacter->m_bTickDisabledViaCinematics = false;
+#ifdef _XBOX
+				if (obj.m_endGhosted && obj.m_pObject && obj.m_pObject != TGO::GetPlayer())
+					obj.m_pObject->Ghost();
+#endif
 				if (obj.m_pObject)
 				{
 					obj.m_pObject->SetPlayingCinematic(false);
@@ -1757,8 +1765,10 @@ void IStreamedCinematicManager::StopStreamedCinematic(bool skipAll, bool allowLo
 					if (obj.m_pAnimMesh)
 						obj.m_pAnimMesh->CinematicMode_Stop();
 				}
+#ifndef _XBOX
 				if (obj.m_endGhosted && obj.m_pObject && obj.m_pObject != TGO::GetPlayer())
 					obj.m_pObject->Ghost();
+#endif
 			}
 		}
 		TGO::Cine_SetStreamTime(0.0f);
@@ -1782,16 +1792,6 @@ void IStreamedCinematicManager::StopStreamedCinematic(bool skipAll, bool allowLo
 			Event_CineEnd();
 	}
 }
-
-
-
-
-
-
-
-
-
-
 
 
 

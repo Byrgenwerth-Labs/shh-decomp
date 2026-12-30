@@ -147,7 +147,7 @@ void TAIActionRushEnemy::ActivateAction(TAI* pAI, TAIWorldState& worldState) // 
 
 
 
-bool TAIActionRushEnemy::ValidateContextPreconditions(TAI* pAI, TAIWorldState& worldStateGoal, bool bIsPlanning) // FUNCTION: SHH 0x1067e880 // STUB: SHH360 0x8262da20
+bool TAIActionRushEnemy::ValidateContextPreconditions(TAI* pAI, TAIWorldState& worldStateGoal, bool bIsPlanning) // FUNCTION: SHH 0x1067e880 // FUNCTION: SHH360 0x8262da20
 {
 
 
@@ -204,35 +204,35 @@ bool TAIActionRushEnemy::ValidateContextPreconditions(TAI* pAI, TAIWorldState& w
 
 		if (pAI->GetAttributes()->Get_CharClass() != CHARCLASS_Lurker)
 		{
-
-
-
 			TVector vDirToEnemy = (pAI->GetBrain()->Get_TargetPosition() - pAI->GetPosition()).Normal();
 			float fInnerRadius = pAI->GetAttributes()->Get_InnerAttackZoneRadius();
 			float fOuterRadius = pAI->GetAttributes()->Get_OuterAttackZoneRadius();
+#ifndef _XBOX
 			float fMaxRadius = pAI->GetBrain()->Get_DistanceToEnemy() - pAI->GetCharacter()->GetPrimaryBoundRadius() * 4.0;
-
+#endif
 
 			m_eApproachType = APPROACH_InnerRadius;
 			m_vPositionToUse -= vDirToEnemy * fInnerRadius;
+#ifdef _XBOX
+			if (!TAIMgr::GetPathFinder()->HasPath(pAI, m_vPositionToUse, PATHTYPE_INVALID))
+#else
 			if (fMaxRadius < fInnerRadius || !TAIMgr::GetPathFinder()->HasPath(pAI, m_vPositionToUse, PATHTYPE_INVALID))
+#endif
 			{
-
-
 				m_eApproachType = APPROACH_OuterRadius;
 				m_vPositionToUse -= vDirToEnemy * (fOuterRadius - fInnerRadius);
+#ifdef _XBOX
+				if (!TAIMgr::GetPathFinder()->HasPath(pAI, m_vPositionToUse, PATHTYPE_INVALID))
+#else
 				if (fMaxRadius < fOuterRadius || !TAIMgr::GetPathFinder()->HasPath(pAI, m_vPositionToUse, PATHTYPE_INVALID))
+#endif
 				{
-
-
 					pAI->GetEvents()->HandleEvent(AIEVENT_CantPathToEnemy, 0);
 					m_vPositionToUse = TVector::ZERO;
 
 					return false;
 				}
-
 			}
-
 		}
 	}
 

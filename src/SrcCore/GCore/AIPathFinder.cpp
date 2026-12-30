@@ -627,7 +627,7 @@ bool TAIPathFinder::FindPath(TAI* pAI, const TNMFaceLocater& endFace, int nStart
 
 
 
-bool TAIPathFinder::StraightPathExists(TAI* pAI, const TVector& vEndPos, const TVector* pvStartPos, const TNMFaceLocater* pEndPoly) // FUNCTION: SHH 0x106a9950 // STUB: SHH360 0x8264a028
+bool TAIPathFinder::StraightPathExists(TAI* pAI, const TVector& vEndPos, const TVector* pvStartPos, const TNMFaceLocater* pEndPoly) // FUNCTION: SHH 0x106a9950 // FUNCTION: SHH360 0x8264a028
 {
 
 	TNavMesh* pNavMesh = TNavMesh::GetInstance();
@@ -637,12 +637,18 @@ bool TAIPathFinder::StraightPathExists(TAI* pAI, const TVector& vEndPos, const T
 
 	TNMFaceLocater faceStart;
 	TNMFaceLocater faceEnd;
+#ifndef _XBOX
 	float fDistStart = 0.0f;
 	float fDist = 0.0f;
-
+#else
+	float fDist;
+#endif
 	TVector vStartPos = pvStartPos ? *pvStartPos : pAI->GetPosition();
-
+#ifdef _XBOX
+	pNavMesh->GetNearestFace(vStartPos, faceStart, fDist, pAI->GetOrientationPlane().n, true);
+#else
 	pNavMesh->GetNearestFace(vStartPos, faceStart, fDistStart, pAI->GetOrientationPlane().n, true);
+#endif
 	if (pEndPoly)
 	{
 		faceEnd = *pEndPoly;
@@ -651,17 +657,15 @@ bool TAIPathFinder::StraightPathExists(TAI* pAI, const TVector& vEndPos, const T
 	{
 		pNavMesh->GetNearestFace(vEndPos, faceEnd, fDist, pAI->GetOrientationPlane().n, true);
 	}
-
+#ifndef _XBOX
 	if (fDist > pAI->GetAttributes()->Get_VerticalDisregardDistance())
-	{
 		return false;
-	}
+#endif
 
 	if (!faceStart.IsValid() || !faceEnd.IsValid())
 	{
 		return false;
 	}
-
 	unsigned int nStartID = m_AStarMapStraightPath.FaceLocaterToNodeID(faceStart);
 	unsigned int nEndID = m_AStarMapStraightPath.FaceLocaterToNodeID(faceEnd);
 
@@ -701,15 +705,11 @@ bool TAIPathFinder::StraightPathExists(TAI* pAI, const TVector& vEndPos, const T
 
 
 
-
-
-
-
-
-
-
-
-
+#ifdef _XBOX
+	GCORE_PUSH_TIMER("AI_StraightPathfinder");
+	m_AStarStraightPath.RunAStar(pAI);
+	GCORE_POP_TIMER();
+#else
 
 
 
@@ -719,7 +719,7 @@ bool TAIPathFinder::StraightPathExists(TAI* pAI, const TVector& vEndPos, const T
 	GCORE_PUSH_TIMER("AI_StraightPathfinder");
 	m_AStarStraightPath.RunAStar(pAI);
 	GCORE_POP_TIMER();
-
+#endif
 	TAIAStarNodeNavMeshFace* pAStarNode = m_AStarStraightPath.GetAStarNodeCur();
 	if (!pAStarNode)
 	{

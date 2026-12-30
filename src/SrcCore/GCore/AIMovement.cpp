@@ -20,8 +20,8 @@ const char* s_urgencyValues[] = {
 	"Run",
 	NULL
 };
-
-
+#include "GCoreTimers.h"
+#include "StdPlatformGuard.h"
 
 
 
@@ -450,10 +450,10 @@ void TAIMovement::CalculateDirectionAverage(TVector& vDir) // FUNCTION: SHH 0x10
 
 
 
-bool TAIMovement::ConductMovement() // FUNCTION: SHH 0x106972e0 // STUB: SHH360 0x8263e340
+bool TAIMovement::ConductMovement() // FUNCTION: SHH 0x106972e0 // FUNCTION: SHH360 0x8263e340
 {
 	m_pAI->GetBrain()->Set_MovementDir(TVector(0.0f, 0.0f, 0.0f));
-
+#ifndef _XBOX
 	if (IsMoving())
 	{
 		const TVector& vDest = m_vDest;
@@ -468,7 +468,7 @@ bool TAIMovement::ConductMovement() // FUNCTION: SHH 0x106972e0 // STUB: SHH360 
 				return false;
 		}
 	}
-
+#endif
 	if (!IsBypassed() && !IsMoving())
 		return false;
 	else
@@ -481,10 +481,18 @@ bool TAIMovement::ConductMovement() // FUNCTION: SHH 0x106972e0 // STUB: SHH360 
 
 	if (!IsBypassed())
 	{
+#ifdef _XBOX
+		if (m_pAI->GetCharacter()->GetAverageVelocity().Length() < 0.0625f)
+#else
 		if (m_pAI->GetCharacter()->GetAverageVelocity().Length() < 1.0f)
+#endif
 		{
 			m_fStuckTime += TAITools::GetLastDelta();
+#ifdef _XBOX
+			if (m_fStuckTime > 1.0f)
+#else
 			if (m_fStuckTime > 2.0)
+#endif
 			{
 				ClearMovement();
 				m_pAI->GetBrain()->Set_InvalidatePath(true);
@@ -497,14 +505,6 @@ bool TAIMovement::ConductMovement() // FUNCTION: SHH 0x106972e0 // STUB: SHH360 
 	}
 	return true;
 }
-
-
-
-
-
-
-
-
 
 
 
@@ -812,26 +812,7 @@ bool TAIMovement::IsMoving() // FUNCTION: SHH 0x106985d0 // FUNCTION: SHH360 0x8
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-void TAIMovement::GenerateSpline() // FUNCTION: SHH 0x10698610 // STUB: SHH360 0x8263f558
+void TAIMovement::GenerateSpline() // FUNCTION: SHH 0x10698610 // FUNCTION: SHH360 0x8263f558
 {
 
 
@@ -844,9 +825,9 @@ void TAIMovement::GenerateSpline() // FUNCTION: SHH 0x10698610 // STUB: SHH360 0
 
 
 
-
+#ifdef _XBOX
 	TNavMesh* pNavMesh = TNavMesh::GetInstance();
-	TTimerManager::PushTimer(__FILE__, __LINE__, "_UpdateNavSpline");
+	GCORE_PUSH_TIMER("_UpdateNavSpline");
 
 
 
@@ -860,17 +841,19 @@ void TAIMovement::GenerateSpline() // FUNCTION: SHH 0x10698610 // STUB: SHH360 0
 
 
 	const TVector& vEnd = m_vDest;
+#else
 
 
 
-
-
-
-
+	TNavMesh* pNavMesh = TNavMesh::GetInstance();
+	GCORE_PUSH_TIMER("_UpdateNavSpline");
+	const TVector& vStart = m_pAI->GetPosition();
+	const TVector& vEnd = m_vDest;
+#endif
 	TNMFaceLocater currentFace;
 	TNMEdge* pCurrentEdge = 0;
 
-	TNMEdge* pEndEdge = 0;
+	TNMEdge* pEndEdge = 0; // R36: The end-face test uses its own edge.
 	const TAIPath& path = m_pAI->GetNavigation()->GetCurrentPath();
 	int iPrevStep = path.currentStepIndex - 1;
 	int iPrevNode = m_pAI->GetNavigation()->GetPreviousNodeIndex();
@@ -900,16 +883,14 @@ void TAIMovement::GenerateSpline() // FUNCTION: SHH 0x10698610 // STUB: SHH360 0
 
 
 
-
-
-	const TVector& vFacing = m_pAI->m_pCharacter->Mtx_GetWorld().rz;
+	const TVector& vFacing = m_pAI->m_pCharacter->Mtx_GetWorld().rz; // R36: The facing vector is read but not used.
 	TVector vIntersect;
 	TVector vMoveDirAvg;
 	m_pAI->GetMovement()->CalculateDirectionAverage(vMoveDirAvg);
 	m_pAI->GetOrientationPlane().ProjectVector(vMoveDirAvg, vMoveDirAvg);
 
 
-
+#ifdef _XBOX
 	ASSERTMSG(vMoveDirAvg.ValidNumbers(), "Invalid movement.");
 	TVector vTan1;
 	if (vMoveDirAvg.IsZero())
@@ -917,6 +898,26 @@ void TAIMovement::GenerateSpline() // FUNCTION: SHH 0x10698610 // STUB: SHH360 0
 		vTan1 = vStart;
 		ASSERTMSG(vTan1.ValidNumbers(), "Invalid tangent point (1b).");
 	}
+	else
+	{
+		vTan1 = vStart + vMoveDirAvg * fTan1Length;
+		if (currentFace.IsValid() && FaceUtils_IntersectFaceEdges(vTan1, vStart, currentFace, pCurrentEdge, vIntersect))
+		{
+			m_pAI->GetOrientationPlane().ProjectPoint(vIntersect);
+			vTan1 = vIntersect;
+		}
+
+
+
+#else
+	ASSERTMSG(vMoveDirAvg.ValidNumbers(), "Invalid movement.");
+	TVector vTan1;
+	if (vMoveDirAvg.IsZero()) {
+		vTan1 = vStart;
+#endif
+		STD_XBOX_ONLY(ASSERTMSG(vTan1.ValidNumbers(), "Invalid tangent point (1c).");) STD_PC_ONLY(ASSERTMSG(vTan1.ValidNumbers(), "Invalid tangent point (1b).");)
+	}
+#ifndef _XBOX
 	else
 	{
 		vTan1 = vStart + vMoveDirAvg * fTan1Length;
@@ -933,17 +934,9 @@ void TAIMovement::GenerateSpline() // FUNCTION: SHH 0x10698610 // STUB: SHH360 0
 
 
 
-
 		ASSERTMSG(vTan1.ValidNumbers(), "Invalid tangent point (1c).");
 	}
-
-
-
-
-
-
-
-
+#endif
 	TVector vTan2;
 
 	if (m_pAI->GetBrain()->Get_NavMode() == NAVMODE_Direct)
@@ -952,28 +945,16 @@ void TAIMovement::GenerateSpline() // FUNCTION: SHH 0x10698610 // STUB: SHH360 0
 	}
 	else if (path.dPathNodes.Length() > 2 && iPrevStep < path.dPathNodes.Length() - 2)
 	{
-
-
-
-
-
-
 		vTan2 = vEnd + (vEnd - path.dPathNodes[iPrevStep + 2].vUsePos).Normal() * fTan2Length;
-
-
-
 
 		if (iPrevStep >= 0)
 		{
 			const TAIPathNode& node1 = path.dPathNodes.At(iPrevStep);
 			const TAIPathNode& node2 = path.dPathNodes.At(iPrevStep + 1);
-
-
-
 			TNMFaceLocater endFace = GetSharedFace(node1.pPathNode, node2.pPathNode);
 
 
-
+#ifdef _XBOX
 			TNMEdge* pEdge = pNavMesh->GetEdge(node2.pPathNode->m_data);
 			if (FaceUtils_IntersectFaceEdges(vTan2, vEnd, endFace, pEdge, vIntersect))
 			{
@@ -991,9 +972,28 @@ void TAIMovement::GenerateSpline() // FUNCTION: SHH 0x10698610 // STUB: SHH360 0
 	ASSERTMSG(vTan2.ValidNumbers(), "Invalid tangent point (2).");
 	m_movementSpline.Initialize(vStart, vEnd, vTan1, vTan2);
 
-	TTimerManager::PopTimer(__FILE__, __LINE__);
-}
+	GCORE_POP_TIMER();
+#else
+			TNMEdge* pEdge = pNavMesh->GetEdge(node2.pPathNode->m_data);
+			if (FaceUtils_IntersectFaceEdges(vTan2, vEnd, endFace, pEdge, vIntersect))
+			{
+				m_pAI->GetOrientationPlane().ProjectPoint(vIntersect);
+				vTan2 = vIntersect;
+			}
+		}
+	}
+	else
+	{
+		vTan2 = vEnd;
+	}
 
+
+	ASSERTMSG(vTan2.ValidNumbers(), "Invalid tangent point (2).");
+	m_movementSpline.Initialize(vStart, vEnd, vTan1, vTan2);
+
+	GCORE_POP_TIMER();
+#endif
+}
 
 
 

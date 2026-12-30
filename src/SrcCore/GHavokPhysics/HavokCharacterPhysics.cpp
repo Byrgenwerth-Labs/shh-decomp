@@ -36,8 +36,8 @@ struct TCharacterProxyPointCollector : public hkpAllCdPointCollector { virtual v
 #include "../../Slayer/Tools/HavokTools/HavokTimers.h"
 #include "../GCore/GObjects/CharScriptImplement.h"
 #include "../GCore/GObjects/GCharGrappling.h"
-
-
+#include "StdPlatformGuard.h"
+#include "../GCore/GObjects/GCoreMatrix.h"
 
 
 
@@ -153,40 +153,41 @@ void physics::TCharacterProxyListener::objectInteractionCallback(hkpCharacterPro
 }
 void physics::TCharacterProxyListener::characterInteractionCallback(hkpCharacterProxy* proxy, hkpCharacterProxy* otherProxy, const hkContactPoint& contact) // FUNCTION: SHH 0x10f6de70 // FUNCTION: SHH360 0x829a8170
 {
-
-
-
-
-
 }
-
-bool physics::TBoundShapeSetupData::Init() // FUNCTION: SHH 0x10f6de80 // STUB: SHH360 0x829a8178
+bool physics::TBoundShapeSetupData::Init() // FUNCTION: SHH 0x10f6de80 // FUNCTION: SHH360 0x829a8178
 {
 	SetAllocationMark(12);
 	if (m_idsBoneOrAttachmentName != TIDStringLiteral("THISISANINVALIDBOUNDNAME"))
 	{
 		if (m_bBoundToAttachment)
 		{
+#ifdef _XBOX
 			m_pAttachment = m_pOwner->Attachment_Get(m_idsBoneOrAttachmentName, false);
-
-
-
 			ASSERTMSG(m_pAttachment, TString("INVALID ATTACHMENT NAME %s cannot create proxy bound shape", m_idsBoneOrAttachmentName.ToCharPtr()));
 			if (!m_pAttachment)
 				return false;
-		}
-		else
-		{
-			TGMMesh* pMesh = m_pOwner->Mesh();
-			if (!pMesh)
-				return false;
-			m_boneIndex = TAnimationAPI::Skel_GetBoneIndex(pMesh->GetSkelInst(), m_idsBoneOrAttachmentName);
+#else
+			m_pAttachment = m_pOwner->Attachment_Get(
+				m_idsBoneOrAttachmentName, false);
 
+
+			ASSERTMSG(m_pAttachment, TString("INVALID ATTACHMENT NAME %s cannot create proxy bound shape", m_idsBoneOrAttachmentName.ToCharPtr()));
+			if (!m_pAttachment) return false;
+#endif
+		} else {
+			TGMMesh* pMesh = m_pOwner->Mesh();
+			if (!pMesh) return false;
+			STD_XBOX_ONLY(m_boneIndex = TAnimationAPI::Skel_GetBoneIndex(pMesh->GetSkelInst(), m_idsBoneOrAttachmentName);)
+			STD_XBOX_ONLY(ASSERTMSG(m_boneIndex >= 0, TString("INVALID BONE NAME %s cannot create proxy bound shape", m_idsBoneOrAttachmentName.ToCharPtr()));)
+#ifndef _XBOX
+			m_boneIndex = TAnimationAPI::Skel_GetBoneIndex(
+				pMesh->GetSkelInst(), m_idsBoneOrAttachmentName);
 
 
 
 
 			ASSERTMSG(m_boneIndex >= 0, TString("INVALID BONE NAME %s cannot create proxy bound shape", m_idsBoneOrAttachmentName.ToCharPtr()));
+#endif
 			if (m_boneIndex < 0)
 				return false;
 		}
@@ -194,7 +195,6 @@ bool physics::TBoundShapeSetupData::Init() // FUNCTION: SHH 0x10f6de80 // STUB: 
 	m_pShape = CreateShape();
 	ClearAllocationMark();
 	return m_pShape != NULL;
-
 }
 
 
@@ -474,10 +474,8 @@ int physics::TBoundShapeManager::AddBoundShape(physics::TBoundShapeSetupData* pB
 #endif
 	TBoundShape* pBoundShape = new TBoundShape();
 	pBoundShape->SetUpBound(pBoundShapeSetupData);
-	for (int i = m_dBoundTransforms.Length() - 1; i >= 0; --i)
-	{
-		if (!m_dBoundTransforms[i].BoundValid())
-		{
+	for (int i = m_dBoundTransforms.Length() - 1; i >= 0; --i) {
+		if (!m_dBoundTransforms[i].BoundValid()) {
 			m_dBoundTransforms[i].SetUpBoundTransfom(pBoundShape);
 			return i;
 		}
@@ -488,13 +486,15 @@ int physics::TBoundShapeManager::AddBoundShape(physics::TBoundShapeSetupData* pB
 	m_dBoundTransforms[newHandle].SetUpBoundTransfom(pBoundShape);
 	return newHandle;
 }
-bool physics::TBoundShapeManager::AddBoundShapeToPhantom(int boundHandle) // FUNCTION: SHH 0x10f6fa00 // STUB: SHH360 0x829abc08
-{
+bool physics::TBoundShapeManager::AddBoundShapeToPhantom(int boundHandle) { // FUNCTION: SHH 0x10f6fa00 // FUNCTION: SHH360 0x829abc08
+#ifdef _XBOX
+	ASSERTMSG((boundHandle < m_dBoundTransforms.Length())&&(boundHandle >= 0), TString("Invalid TBoundHandle in functionName"));
+	if (m_dBoundTransforms[boundHandle].BoundInPhantom())
+	{
 
-
-
-
-
+		ASSERTMSG(FALSE, TString("Bound already added to phantom you can ignore this assert it is safe but you should check if the bound is in the phantom using BoundShapeInPhantom"));
+	}
+#else
 
 	ASSERTMSG((boundHandle < m_dBoundTransforms.Length())&&(boundHandle >= 0), TString("Invalid TBoundHandle in functionName"));
 	if (m_dBoundTransforms[boundHandle].BoundInPhantom())
@@ -502,8 +502,8 @@ bool physics::TBoundShapeManager::AddBoundShapeToPhantom(int boundHandle) // FUN
 
 		ASSERTMSG(FALSE, TString("Bound already added to phantom you can ignore this assert it is safe but you should check if the bound is in the phantom using BoundShapeInPhantom"));
 	}
-	else
-	{
+#endif
+	else {
 		m_dBoundTransforms[boundHandle].SetBoundInPhantom(true);
 		++m_numerOfBoundsInThePhantom;
 	}
@@ -517,18 +517,15 @@ void physics::TBoundShapeManager::SetupListShape(hkpListShape** ppListShape) // 
 {
 	SetAllocationMark(12);
 	hkArray<hkpShape*> ShapeArray;
-	for (int i = 0, shapeKey = 0; i < m_dBoundTransforms.Length(); ++i)
-	{
-		if (m_dBoundTransforms[i].BoundValid() && m_dBoundTransforms[i].BoundInPhantom())
-		{
+	for (int i = 0, shapeKey = 0; i < m_dBoundTransforms.Length(); ++i) {
+		if (m_dBoundTransforms[i].BoundValid() && m_dBoundTransforms[i].BoundInPhantom()) {
 			ShapeArray.pushBack(m_dBoundTransforms[i].GetTransformShape());
 			m_dBoundTransforms[i].SetShapeKey(shapeKey);
 			++shapeKey;
 		}
 	}
 	int ShapeSize = ShapeArray.getSize();
-	if (ShapeSize == 0)
-	{
+	if (ShapeSize == 0) {
 		DestroyPhantom();
 		*ppListShape = 0;
 		ClearAllocationMark();
@@ -536,29 +533,32 @@ void physics::TBoundShapeManager::SetupListShape(hkpListShape** ppListShape) // 
 	}
 	hkpShape** ppShape = &ShapeArray[0];
 	*ppListShape = factory::InstantiateHavokClass<hkpListShape>(ppShape, ShapeSize);
-	for (int i = 0; i < m_dBoundTransforms.Length(); ++i)
-	{
-		if (m_dBoundTransforms[i].BoundValid() && m_dBoundTransforms[i].BoundInPhantom())
-		{
+	for (int i = 0; i < m_dBoundTransforms.Length(); ++i) {
+		if (m_dBoundTransforms[i].BoundValid() && m_dBoundTransforms[i].BoundInPhantom()) {
 			(*ppListShape)->setCollisionFilterInfo(m_dBoundTransforms[i].GetShapeKey(), m_dBoundTransforms[i].GetPhysicsClass());
 		}
 	}
 	ClearAllocationMark();
-
-
-
-
 }
-void physics::TBoundShapeManager::RemoveBoundShapeFromPhantom(int boundHandle) // FUNCTION: SHH 0x10f6ff30 // STUB: SHH360 0x829abd60
+void physics::TBoundShapeManager::RemoveBoundShapeFromPhantom(int boundHandle) // FUNCTION: SHH 0x10f6ff30 // FUNCTION: SHH360 0x829abd60
 {
+#ifdef _XBOX
 	ASSERTMSG((boundHandle < m_dBoundTransforms.Length())&&(boundHandle >= 0), TString("Invalid TBoundHandle in functionName"));
 	if (!m_dBoundTransforms[boundHandle].BoundInPhantom())
 	{
 
 		ASSERTMSG(FALSE, TString("Bound not in phantom you can ignore this assert it is safe but you should check if the bound is in the phantom using BoundShapeInPhantom"));
 	}
-	else
+#else
+
+	ASSERTMSG((boundHandle < m_dBoundTransforms.Length())&&(boundHandle >= 0), TString("Invalid TBoundHandle in functionName"));
+	if (!m_dBoundTransforms[boundHandle].BoundInPhantom())
 	{
+
+		ASSERTMSG(FALSE, TString("Bound not in phantom you can ignore this assert it is safe but you should check if the bound is in the phantom using BoundShapeInPhantom"));
+	}
+#endif
+	else {
 		m_dBoundTransforms[boundHandle].SetBoundInPhantom(false);
 		--m_numerOfBoundsInThePhantom;
 	}
@@ -695,63 +695,63 @@ hkpShape* physics::TBoundSphereSetupData::CreateShape() // FUNCTION: SHH 0x10f70
 	hkpShape* pShape = factory::InstantiateHavokClass<hkpSphereShape>(radius);
 	return pShape;
 }
-
 hkpShape* physics::TBoundCapsuleSetupData::CreateShape() // FUNCTION: SHH 0x10f708e0 // FUNCTION: SHH360 0x829ab3b8
 {
-
 	if (!TBoundCapsuleCylinderSetupData::CreateShape())
 		return 0;
-
-
 	hkVector4 ep1 = ToHavokVector(m_ep1);
 	hkVector4 ep2 = ToHavokVector(m_ep2);
 	float radius = ToHavokUnits(m_radius);
 	hkpShape* pShape = factory::InstantiateHavokClass<hkpCapsuleShape>(ep1, ep2, radius);
 	return pShape;
 }
-
 hkpShape* physics::TBoundCylinderSetupData::CreateShape() // FUNCTION: SHH 0x10f70980 // FUNCTION: SHH360 0x829ab4b0
 {
-
 	if (!TBoundCapsuleCylinderSetupData::CreateShape())
 		return 0;
-
-
 	hkVector4 ep1 = ToHavokVector(m_ep1);
 	hkVector4 ep2 = ToHavokVector(m_ep2);
 	float radius = ToHavokUnits(m_radius);
 	hkpShape* pShape = factory::InstantiateHavokClass<hkpCylinderShape>(ep1, ep2, radius);
 	return pShape;
 }
-
-hkpShape* physics::TBoundCapsuleCylinderSetupData::CreateShape() // FUNCTION: SHH 0x10f70a20 // STUB: SHH360 0x829a9ff0
+hkpShape* physics::TBoundCapsuleCylinderSetupData::CreateShape() // FUNCTION: SHH 0x10f70a20 // FUNCTION: SHH360 0x829a9ff0
 {
 	if (m_idsBoneOrAttachment2Name != TIDStringLiteral("THISISANINVALIDBOUNDNAME"))
 	{
 		if (m_bBoundToAttachment)
 		{
-			m_pAttachment2 = m_pOwner->Attachment_Get(m_idsBoneOrAttachment2Name, false);
 
+#ifdef _XBOX
+			m_pAttachment2 = m_pOwner->Attachment_Get(m_idsBoneOrAttachment2Name, false);
 			ASSERTMSG(m_pAttachment2, TString("INVALID ATTACHMENT NAME %s cannot create proxy bound shape", m_idsBoneOrAttachment2Name.ToCharPtr()));
 			if (!m_pAttachment2)
 				return NULL;
-		}
-		else
-		{
-			TGMMesh* pMesh = m_pOwner->Mesh();
-			if (!pMesh)
-				return NULL;
+#else
+			m_pAttachment2 = m_pOwner->Attachment_Get(
+				m_idsBoneOrAttachment2Name, false);
 
-			m_boneIndex2 = TAnimationAPI::Skel_GetBoneIndex(pMesh->GetSkelInst(), m_idsBoneOrAttachment2Name);
+#endif
+			STD_PC_ONLY(ASSERTMSG(m_pAttachment2, TString("INVALID ATTACHMENT NAME %s cannot create proxy bound shape", m_idsBoneOrAttachment2Name.ToCharPtr()));)
+			STD_PC_ONLY(if (!m_pAttachment2) return NULL;)
+		} else {
+			TGMMesh* pMesh = m_pOwner->Mesh();
+			if (!pMesh) return NULL;
+			STD_XBOX_ONLY(m_boneIndex2 = TAnimationAPI::Skel_GetBoneIndex(pMesh->GetSkelInst(), m_idsBoneOrAttachment2Name);)
+			STD_XBOX_ONLY(ASSERTMSG(m_boneIndex2 >= 0, TString("INVALID BONE NAME %s cannot create proxy bound shape", m_idsBoneOrAttachment2Name.ToCharPtr()));)
+#ifndef _XBOX
+			m_boneIndex2 = TAnimationAPI::Skel_GetBoneIndex(
+				pMesh->GetSkelInst(), m_idsBoneOrAttachment2Name);
+
 
 
 
 			ASSERTMSG(m_boneIndex2 >= 0, TString("INVALID BONE NAME %s cannot create proxy bound shape", m_idsBoneOrAttachment2Name.ToCharPtr()));
+#endif
 			if (m_boneIndex2 < 0)
 				return NULL;
 		}
 	}
-
 	if (m_bEndPointConstructor)
 	{
 		if (m_pAttachment2)
@@ -772,7 +772,7 @@ hkpShape* physics::TBoundCapsuleCylinderSetupData::CreateShape() // FUNCTION: SH
 	else if (m_boneIndex >= 0)
 	{
 		TGMMesh* pMesh = m_pOwner->Mesh();
-		TMatrix4 boneMat;
+		GCORE_UNINITIALIZED_MATRIX(boneMat);
 		TAnimationAPI::Skel_GetBoneTransformInModelSpace(pMesh->GetSkelInst(), m_boneIndex, boneMat);
 		m_ep1 = boneMat.rl;
 		TAnimationAPI::Skel_GetBoneTransformInModelSpace(pMesh->GetSkelInst(), m_boneIndex2, boneMat);

@@ -101,6 +101,11 @@ protected:
 };
 
 unsigned long ThreadLauncher(void* pData);
+#ifdef _XBOX
+struct TThreadInfo;
+extern __declspec(thread) TThreadInfo* s_pThreadInfo;
+#else
 extern unsigned long s_threadInfoKey;
+#endif
 
 #endif

@@ -86,7 +86,7 @@ void TAIActionFaceTarget::ActivateAction(TAI* pAI, TAIWorldState& worldState) //
 
 
 
-bool TAIActionFaceTarget::ValidateContextPreconditions(TAI* pAI, TAIWorldState& worldStateGoal, bool bIsPlanning) // FUNCTION: SHH 0x1067ab00 // STUB: SHH360 0x8262acd0
+bool TAIActionFaceTarget::ValidateContextPreconditions(TAI* pAI, TAIWorldState& worldStateGoal, bool bIsPlanning) // FUNCTION: SHH 0x1067ab00 // FUNCTION: SHH360 0x8262acd0
 {
 	if (!Parent::ValidateContextPreconditions(pAI, worldStateGoal, bIsPlanning))
 		return false;
@@ -96,14 +96,14 @@ bool TAIActionFaceTarget::ValidateContextPreconditions(TAI* pAI, TAIWorldState& 
 
 	if (!(pAI->GetBrain()->Get_TargetType() & TARGET_Character))
 		return false;
-
+#ifndef _XBOX
 	if (pAI->GetBrain()->Get_ContainmentRegion())
 	{
 		IContainmentRegion* pRegion = pAI->GetBrain()->Get_ContainmentRegion();
 		if (pRegion->ContainsSenses() && !pRegion->PointInRegion(pAI->GetBrain()->Get_TargetPosition(), 6.0f))
 			return false;
 	}
-
+#endif
 	return true;
 
 

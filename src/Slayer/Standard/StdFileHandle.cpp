@@ -7,7 +7,7 @@
 #else
 #include <windows.h>
 #endif
-
+#include "StdPlatformGuard.h"
 // GLOBAL: SHH 0x11a513f0
 TStdFileHandle TFileHandleMgr::m_pool[32];
 
@@ -110,10 +110,10 @@ TFileHandleMgr::TFileHandleMgr() : m_bInitialized(false) // FUNCTION: SHH 0x100b
 }
 
 
-
-void TFileHandleMgr::InitializePool() // FUNCTION: SHH 0x100b4d00 // STUB: SHH360 0x82c11458
+void TFileHandleMgr::InitializePool() // FUNCTION: SHH 0x100b4d00 // FUNCTION: SHH360 0x82c11458
 {
-	ASSERT(!m_bInitialized);
+	STD_XBOX_ONLY(ASSERT(!m_bInitialized);)
+	STD_PC_ONLY(ASSERT(!m_bInitialized);)
 	m_pFreeList = m_pool;
 	m_pActiveList = 0;
 	TStdFileHandle* pCurrPoolEntry = m_pool; // The last link is cleared after linking the pool.
@@ -134,7 +134,7 @@ void TFileHandleMgr::InitializePool() // FUNCTION: SHH 0x100b4d00 // STUB: SHH36
 
 
 
-const TStdFileHandle* TFileHandleMgr::RequestHandle() // FUNCTION: SHH 0x100b4dd0 // STUB: SHH360 0x82c11738
+const TStdFileHandle* TFileHandleMgr::RequestHandle() // FUNCTION: SHH 0x100b4dd0 // FUNCTION: SHH360 0x82c11738
 {
 	if (!m_bInitialized)
 	{
@@ -144,7 +144,6 @@ const TStdFileHandle* TFileHandleMgr::RequestHandle() // FUNCTION: SHH 0x100b4dd
 
 	if (!m_pFreeList)
 	{
-
 		IStandard->base.pLog("File handle limit hit! Listing active handles:");
 		TStdFileHandle* pHandle = m_pActiveList;
 		while (pHandle)
@@ -153,7 +152,8 @@ const TStdFileHandle* TFileHandleMgr::RequestHandle() // FUNCTION: SHH 0x100b4dd
 			pHandle = pHandle->m_pNext;
 		}
 
-		ASSERTMSG(0, "File handle limit hit!");
+		STD_XBOX_ONLY(ASSERTMSG(0, "File handle limit hit!");)
+		STD_PC_ONLY(ASSERTMSG(0, "File handle limit hit!");)
 		return 0;
 	}
 
@@ -178,9 +178,8 @@ void TFileHandleMgr::ReleaseHandle(const TStdFileHandle* fileHandle) // FUNCTION
 
 }
 
-unsigned char* TFileHandleMgr::AllocUncompressedBlock() // FUNCTION: SHH 0x100b4f30 // STUB: SHH360 0x82c121f8
+unsigned char* TFileHandleMgr::AllocUncompressedBlock() // FUNCTION: SHH 0x100b4f30 // FUNCTION: SHH360 0x82c121f8
 {
-
 
 	TUncompressedBlock* block = 0;
 
@@ -196,27 +195,28 @@ unsigned char* TFileHandleMgr::AllocUncompressedBlock() // FUNCTION: SHH 0x100b4
 	{
 		block = new TUncompressedBlock;
 		m_uncompressedBlocks.Add(block);
-		ASSERT(m_uncompressedBlocks.Length() <= 8);
+		STD_XBOX_ONLY(ASSERT(m_uncompressedBlocks.Length() <= 8);)
+		STD_PC_ONLY(ASSERT(m_uncompressedBlocks.Length() <= 8);)
 	}
-
-	ASSERT(block);
+	STD_XBOX_ONLY(ASSERT(block);)
+	STD_PC_ONLY(ASSERT(block);)
 	block->m_inUse = true;
 	return block->m_data;
 }
-
-void TFileHandleMgr::FreeUncompressedBlock(unsigned char* data) // FUNCTION: SHH 0x100b5080 // STUB: SHH360 0x82c11950
+void TFileHandleMgr::FreeUncompressedBlock(unsigned char* data) // FUNCTION: SHH 0x100b5080 // FUNCTION: SHH360 0x82c11950
 {
 	for (int i = 0; i < m_uncompressedBlocks.Length(); ++i)
 	{
 		if (m_uncompressedBlocks[i]->m_data == data)
 		{
-			ASSERT(m_uncompressedBlocks[i]->m_inUse);
+			STD_XBOX_ONLY(ASSERT(m_uncompressedBlocks[i]->m_inUse);)
+			STD_PC_ONLY(ASSERT(m_uncompressedBlocks[i]->m_inUse);)
 			m_uncompressedBlocks[i]->m_inUse = false;
 			return;
 		}
 	}
-
-	ASSERTMSG(FALSE, TString("Block not found in uncompressed list."));
+	STD_XBOX_ONLY(ASSERTMSG(FALSE, TString("Block not found in uncompressed list."));)
+	STD_PC_ONLY(ASSERTMSG(FALSE, TString("Block not found in uncompressed list."));)
 }
 
 void TFileHandleMgr::MoveToActiveList(TStdFileHandle* pHandle) // FUNCTION: SHH 0x100b5210 // FUNCTION: SHH360 0x82c114f0

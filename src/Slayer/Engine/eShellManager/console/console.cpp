@@ -2821,8 +2821,9 @@ const char* TConsole::GetCommandLine() // FUNCTION: SHH 0x10f55ea0
 // FUNCTION: SHH 0x10f5dc50 ??0TTextWrap@TConsole@@QAE@ABU01@@Z // FUNCTION: SHH360 0x829ec258
 // FUNCTION: SHH 0x10f5dd00 ??_E?$TArray@UTDebugString@TConsole@@@@UAEPAXI@Z // FUNCTION: SHH360 0x829e6480
 // FUNCTION: SHH 0x10f5fb80 ??_ETConsole@@WFE@AEPAXI@Z
-void TConsoleBase::VariableFinalImpl::GetSortedList(TArray<TString>* lpdVariables) const // FUNCTION: SHH 0x10f4ebe0 // STUB: SHH360 0x829e77e0
+void TConsoleBase::VariableFinalImpl::GetSortedList(TArray<TString>* lpdVariables) const // FUNCTION: SHH 0x10f4ebe0 // FUNCTION: SHH360 0x829e77e0
 {
+#ifndef _XBOX
 	const TVariableNode* lpNode;
 	for (int i = 0; i < m_Variables.TableSize(); ++i)
 	{
@@ -2837,9 +2838,10 @@ void TConsoleBase::VariableFinalImpl::GetSortedList(TArray<TString>* lpdVariable
 		}
 	}
 	lpdVariables->Sort(AlphaAscendingSortProc);
+#endif
 }
 // cvcolor::setstring is defined in consolevariables.h.
-// FUNCTION: SHH 0x10f5a4e0 ?GetClientRect@TConsoleWindow@@UAEXPAUTRectangle@@@Z // STUB: SHH360 0x829e8668
+// FUNCTION: SHH 0x10f5a4e0 ?GetClientRect@TConsoleWindow@@UAEXPAUTRectangle@@@Z // FUNCTION: SHH360 0x829e8668
 // FUNCTION: SHH 0x10f5a5c0 ?SetOffset@TConsoleWindow@@UAEXHH@Z // FUNCTION: SHH360 0x829e86d0
 // FUNCTION: SHH 0x10f5a5f0 ?SetStyle@TConsoleWindow@@UAEXI@Z // FUNCTION: SHH360 0x829e8708
 // FUNCTION: SHH 0x10f5a610 ?GetOffset@TConsoleWindow@@UBEABUTVector2@@XZ // FUNCTION: SHH360 0x829e8710

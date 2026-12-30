@@ -1,7 +1,7 @@
 #include "StdGlobalStream.h"
 #include "EGInterface.h"
 #include <string.h>
-
+#include "StdPlatformGuard.h"
 #include "StdDynArray.hpp"
 #include "../Standard/StdTrivialMemoryPool.h"
 #include "StdGlobalParams.h"
@@ -1105,7 +1105,7 @@ TStreamManager::~TStreamManager() // FUNCTION: SHH 0x10f2c6b0 // FUNCTION: SHH36
 
 
 
-void TStreamManager::SynchronizeWithRender() // FUNCTION: SHH 0x10f2c900 // STUB: SHH360 0x82a2bb48
+void TStreamManager::SynchronizeWithRender() // FUNCTION: SHH 0x10f2c900 // FUNCTION: SHH360 0x82a2bb48
 {
 	if (!m_bStreamingEnabled)
 		return;
@@ -1134,7 +1134,9 @@ void TStreamManager::SynchronizeWithRender() // FUNCTION: SHH 0x10f2c900 // STUB
 
 
 
-		ASSERTMSG(RunningFromMainThread, "Group activation can only occur from main thread!");
+		STD_PC_ONLY(ASSERTMSG(RunningFromMainThread, "Group activation can only occur from main thread!");)
+
+		STD_XBOX_ONLY(ASSERTMSG(RunningFromMainThread, "Group activation can only occur from main thread!");)
 		int iGroupIndex = m_dQueuedGroupsForActivation.Pop();
 		StreamingGroup& Group = m_Groups[iGroupIndex];
 		Group.status = STREAM_LOADING;
@@ -1201,10 +1203,10 @@ void TStreamManager::SynchronizeWithRender() // FUNCTION: SHH 0x10f2c900 // STUB
 
 
 
-
-
-			ASSERTMSG(InvalidStreamingBucket < bucketIndex, *TString("\"%s\" is streaming into a non-existent stream bucket (index %d)", group.name, bucketIndex));
-			ASSERTMSG(GetCurrentStreamGroup() != m_Buckets[bucketIndex].occupyingGroupIndex || group.status == STREAM_UNLOAD, "Hey! Wait a minute! Why are we replacing this group with itself?");
+			STD_PC_ONLY(ASSERTMSG(InvalidStreamingBucket < bucketIndex, *TString("\"%s\" is streaming into a non-existent stream bucket (index %d)", group.name, bucketIndex));)
+			STD_PC_ONLY(ASSERTMSG(GetCurrentStreamGroup() != m_Buckets[bucketIndex].occupyingGroupIndex || group.status == STREAM_UNLOAD, "Hey! Wait a minute! Why are we replacing this group with itself?");)
+			STD_XBOX_ONLY(ASSERTMSG(InvalidStreamingBucket < bucketIndex, *TString("\"%s\" is streaming into a non-existent stream bucket (index %d)", group.name, bucketIndex));)
+			STD_XBOX_ONLY(ASSERTMSG(GetCurrentStreamGroup() != m_Buckets[bucketIndex].occupyingGroupIndex || group.status == STREAM_UNLOAD, "Hey! Wait a minute! Why are we replacing this group with itself?");)
 			m_PreviousOccupantGroup = m_Buckets[bucketIndex].occupyingGroupIndex;
 			if (m_PreviousOccupantGroup > -1)
 			{
@@ -1278,9 +1280,9 @@ void TStreamManager::SynchronizeWithRender() // FUNCTION: SHH 0x10f2c900 // STUB
 
 
 
+					STD_PC_ONLY(ASSERTMSG(bucketIndex == m_Groups[m_PreviousOccupantGroup].bucketIndex, "Current stream group is resetting a group in a different bucket!!");)
 
-
-					ASSERTMSG(bucketIndex == m_Groups[m_PreviousOccupantGroup].bucketIndex, "Current stream group is resetting a group in a different bucket!!");
+					STD_XBOX_ONLY(ASSERTMSG(bucketIndex == m_Groups[m_PreviousOccupantGroup].bucketIndex, "Current stream group is resetting a group in a different bucket!!");)
 					int index;
 					int count;
 					GetGroupOffsetAndCount(m_PreviousOccupantGroup, index, count);
@@ -1303,7 +1305,11 @@ void TStreamManager::SynchronizeWithRender() // FUNCTION: SHH 0x10f2c900 // STUB
 					pBuffer->Reset();
 				}
 
+#ifdef _XBOX
+				m_performance.syncTime = TTimerManager::GetClocksDeltaAndConvertMs(m_performance.timeMark) * 0.001f;
+#else
 				m_performance.syncTime = TTimerManager::GetClocksDeltaAndConvertMs(m_performance.timeMark) / 1000.0;
+#endif
 				m_performance.timeMark = TTimerManager::GetClocks();
 				if (!m_bEmulateStreaming)
 					m_performance.loadTime += m_performance.syncTime;
@@ -1333,13 +1339,9 @@ void TStreamManager::SynchronizeWithRender() // FUNCTION: SHH 0x10f2c900 // STUB
 
 
 
+					STD_PC_ONLY(ASSERTMSG(m_Buckets[bucketIndex].occupyingGroupIndex == GetCurrentStreamGroup(), "Current stream group was marked for unloading, but was not the previous occupant of its stream bucket.");)
 
-
-
-
-
-
-					ASSERTMSG(m_Buckets[bucketIndex].occupyingGroupIndex == GetCurrentStreamGroup(), "Current stream group was marked for unloading, but was not the previous occupant of its stream bucket.");
+					STD_XBOX_ONLY(ASSERTMSG(m_Buckets[bucketIndex].occupyingGroupIndex == GetCurrentStreamGroup(), "Current stream group was marked for unloading, but was not the previous occupant of its stream bucket.");)
 					m_Buckets[bucketIndex].occupyingGroupIndex = -1;
 					SetCurrentStreamGroup(-1);
 					group.status = STREAM_UNLOADED;
@@ -1373,8 +1375,6 @@ void TStreamManager::SynchronizeWithRender() // FUNCTION: SHH 0x10f2c900 // STUB
 		}
 	}
 }
-
-
 
 
 
@@ -2819,7 +2819,7 @@ void TStreamManager::ProcessStreamingStateResourceSeek(TStreamManager::Streaming
 }
 
 #ifdef _XBOX
-void TStreamManager::ProcessStreamingStateResourceSerialize(TStreamManager::StreamingGroup& group) // STUB: SHH360 0x82a296f8 // Xbox bucket assertion at 2879 overlaps the PC callback check at 2880.
+void TStreamManager::ProcessStreamingStateResourceSerialize(TStreamManager::StreamingGroup& group) // FUNCTION: SHH360 0x82a296f8
 {
 	ASSERT(!m_bEmulateStreaming);
 	ASSERT(m_pStreamingResource != NULL);
@@ -2875,11 +2875,11 @@ void TStreamManager::ProcessStreamingStateResourceSerialize(TStreamManager::Stre
 	if (m_LoadCallback) {
 		TFileName streamingResourceFilename;
 		TTrivialMemoryPool* pBuffer = m_Buckets[group.bucketIndex].pBuffer;
-		ASSERT(group.bucketIndex == m_Groups[m_pStreamingResource->m_streamGroup].bucketIndex);
-#else
-	ASSERTMSG(m_LoadCallback[m_pStreamingResource->m_type] != NULL, TString("Streaming resource type %d is not yet implemented.", m_pStreamingResource->m_type));
-	if (m_LoadCallback)
-	{
+#endif
+		STD_XBOX_ONLY(ASSERT(group.bucketIndex == m_Groups[m_pStreamingResource->m_streamGroup].bucketIndex);)
+	STD_PC_ONLY(ASSERTMSG(m_LoadCallback[m_pStreamingResource->m_type] != NULL, TString("Streaming resource type %d is not yet implemented.", m_pStreamingResource->m_type));)
+#ifndef _XBOX
+	if (m_LoadCallback) {
 		TFileName streamingResourceFilename;
 		TTrivialMemoryPool* pBuffer = m_Buckets[group.bucketIndex].pBuffer;
 		ASSERT(group.bucketIndex == m_Groups[m_pStreamingResource->m_streamGroup].bucketIndex);

@@ -4,6 +4,7 @@
 #include "StdSequenceOptimizers.hpp"
 #include "../GCore/GSound.h"
 #include "Style.h"
+#include "StdPlatformGuard.h"
 namespace scripting { struct TStickyCapHierDef; }
 #include "ScriptBind.h"
 #ifdef _XBOX
@@ -27,7 +28,6 @@ scripting::TScriptCharacterDef* scripting::TScriptCharacterDef::m_scriptDefList;
 void DeleteSequenceStyles(const char* pName) { // FUNCTION: SHH 0x111988c0 // FUNCTION: SHH360 0x827f01c0
 	int numSequences = scripting::TSequenceTable::GetNumSequences();
 	scripting::TSequence** sequences = scripting::TSequenceTable::GetSequences();
-
 	for (int i = 0; i < numSequences; ++i)
 	{
 		scripting::TSequence* seq = sequences[i];
@@ -329,11 +329,7 @@ bool scripting::TScriptCharacter::LoadScriptBoundAnimations() // FUNCTION: SHH 0
 	return LoadAnimations();
 }
 
-
-
-
-
-bool scripting::TScriptCharacter::LoadAnimations() // FUNCTION: SHH 0x11199970 // STUB: SHH360 0x827f91f8
+bool scripting::TScriptCharacter::LoadAnimations() // FUNCTION: SHH 0x11199970 // FUNCTION: SHH360 0x827f91f8
 {
 
 	TArray<const char*> noMatch;
@@ -342,21 +338,25 @@ bool scripting::TScriptCharacter::LoadAnimations() // FUNCTION: SHH 0x11199970 /
 	int numSequences = TSequenceTable::GetNumSequences();
 
 
-	ASSERT(m_classInfo);
-	TStyle::ClearMissingAnims();
 
-	for (int i = 0; i < mySequences.Length(); i++)
-	{
+	STD_XBOX_ONLY(ASSERT(m_classInfo);)
+
+
+	STD_PC_ONLY(ASSERT(m_classInfo);) TStyle::ClearMissingAnims();
+	for (int i = 0; i < mySequences.Length(); i++) {
 		TSequence* pSequence = mySequences[i];
-		ASSERT(pSequence);
+		STD_XBOX_ONLY(ASSERT(pSequence);)
 
-		ASSERTMSG(pSequence->GetAnimName(), TString("Sequence '%s' has not been assigned an animation", pSequence->GetName()));
+		STD_XBOX_ONLY(ASSERTMSG(pSequence->GetAnimName(), TString("Sequence '%s' has not been assigned an animation", pSequence->GetName()));)
+		STD_PC_ONLY(ASSERT(pSequence);)
 
-
-
+		STD_PC_ONLY(ASSERTMSG(pSequence->GetAnimName(), TString("Sequence '%s' has not been assigned an animation", pSequence->GetName()));)
 		bool bScriptBound = pSequence->GetScriptBinds().Length() > 0;
 		if (!bScriptBound)
 		{
+
+
+
 
 			TInteractiveMeshScriptBind* pBind = TScriptBindSystem::GetSingleton()->GetIMSScriptBind(pSequence->GetIdsName());
 			if (pBind && pBind->m_dBindName.Length())
@@ -546,7 +546,7 @@ int scripting::TStickyCapsule::GetNextCapsule(unsigned int direction) const // F
 	return -1;
 }
 
-void scripting::TScriptCharacter::Tick(float elapsed) // FUNCTION: SHH 0x1119ad40 // STUB: SHH360 0x827f6588
+void scripting::TScriptCharacter::Tick(float elapsed) // FUNCTION: SHH 0x1119ad40 // FUNCTION: SHH360 0x827f6588
 {
 	if (elapsed <= 0.0)
 		return;
@@ -558,31 +558,31 @@ void scripting::TScriptCharacter::Tick(float elapsed) // FUNCTION: SHH 0x1119ad4
 	m_scriptData = m_owner->pScriptData;
 
 	m_owner->pState->Update();
-
-
-
 #ifdef _XBOX
 	ScriptTimer::UpdateElapsed(elapsed);
 #else
 	ScriptTimer::elapsed = elapsed;
 #endif
-	GCORE_PUSH_TIMER("TickScript");
-	TickScript(elapsed);
-	GCORE_POP_TIMER();
+	STD_XBOX_ONLY(GCORE_PUSH_TIMER("TickScript");)
+	STD_XBOX_ONLY(TickScript(elapsed);)
+	STD_XBOX_ONLY(GCORE_POP_TIMER();)
+	STD_PC_ONLY(GCORE_PUSH_TIMER("TickScript");)
+	STD_PC_ONLY(TickScript(elapsed);)
+	STD_PC_ONLY(GCORE_POP_TIMER();)
 	for (int i = 0; i < MaxSequences; ++i)
 	{
-#ifdef _XBOX
-		SetCurrentlyEvaluatingSlot(i);
-#else
-		s_currentSlot = i;
-#endif
+		STD_XBOX_ONLY(SetCurrentlyEvaluatingSlot(i);)
+		STD_PC_ONLY(s_currentSlot = i;)
 		float slotElapsedRemaining = elapsed;
 		TSequence* seq = 0;
 		while ((seq = GetSeqPtrAtSlot(i)) != 0 && slotElapsedRemaining > 0.0 && !m_frameManagers[i].IsDoneTweeningOut())
 		{
 
-			ASSERT(m_frameManagers[i].GetFrame() <= (Float)m_frameManagers[i].GetLastFrame() && m_frameManagers[i].GetFrame() >= 0);
-			GCORE_PUSH_TIMER("SequenceTick");
+			STD_XBOX_ONLY(ASSERT(m_frameManagers[i].GetFrame() <= (Float)m_frameManagers[i].GetLastFrame() && m_frameManagers[i].GetFrame() >= 0);)
+			STD_XBOX_ONLY(GCORE_PUSH_TIMER("SequenceTick");)
+
+			STD_PC_ONLY(ASSERT(m_frameManagers[i].GetFrame() <= (Float)m_frameManagers[i].GetLastFrame() && m_frameManagers[i].GetFrame() >= 0);)
+			STD_PC_ONLY(GCORE_PUSH_TIMER("SequenceTick");)
 			if (m_bEditorTick)
 			{
 				slotElapsedRemaining = m_owner->GetScriptEditorTick();
@@ -594,11 +594,11 @@ void scripting::TScriptCharacter::Tick(float elapsed) // FUNCTION: SHH 0x1119ad4
 			}
 
 
+			STD_XBOX_ONLY(GCORE_POP_TIMER();)
+			STD_XBOX_ONLY(ASSERT(m_frameManagers[i].GetFrame() <= (Float)m_frameManagers[i].GetLastFrame() && m_frameManagers[i].GetFrame() >= 0);)
 
-
-
-			GCORE_POP_TIMER();
-			ASSERT(m_frameManagers[i].GetFrame() <= (Float)m_frameManagers[i].GetLastFrame() && m_frameManagers[i].GetFrame() >= 0);
+			STD_PC_ONLY(GCORE_POP_TIMER();)
+			STD_PC_ONLY(ASSERT(m_frameManagers[i].GetFrame() <= (Float)m_frameManagers[i].GetLastFrame() && m_frameManagers[i].GetFrame() >= 0);)
 		}
 		if ((seq = GetSeqPtrAtSlot(i)) != 0)
 		{
@@ -829,20 +829,20 @@ void scripting::TScriptCharacter::RestoreOverriddenSequence(short seqIndex) // F
 	m_mySequences[seqIndex].SetBaseIndex(-1);
 }
 
-void scripting::TScriptCharacter::RemapSequence(short seqIndex, const char* names) // FUNCTION: SHH 0x1119ba90 // STUB: SHH360 0x827f4a70
+void scripting::TScriptCharacter::RemapSequence(short seqIndex, const char* names) // FUNCTION: SHH 0x1119ba90 // FUNCTION: SHH360 0x827f4a70
 {
 	TStyle* s = new TStyle;
 
 
 
-
-
-
 	TSequence* pSeq = TSequenceTable::GetSequence(seqIndex);
-	ASSERT(pSeq);
+	STD_XBOX_ONLY(ASSERT(pSeq);)
+	STD_XBOX_ONLY(TStyle* pSeqIndexStyle = pSeq->GetStyleData();)
 
-	TStyle* pSeqIndexStyle = pSeq->GetStyleData();
-	ASSERT(pSeqIndexStyle);
+	STD_PC_ONLY(ASSERT(pSeq);) STD_XBOX_ONLY(ASSERT(pSeqIndexStyle);)
+	STD_PC_ONLY(TStyle* pSeqIndexStyle = pSeq->GetStyleData();)
+
+	STD_PC_ONLY(ASSERT(pSeqIndexStyle);)
 	if (!pSeqIndexStyle)
 		return;
 #ifdef _XBOX

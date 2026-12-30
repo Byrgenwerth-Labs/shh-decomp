@@ -16,13 +16,13 @@ struct tagTHREADNAME_INFO
 	DWORD dwFlags;
 };
 
+#ifdef _XBOX
+// GLOBAL: SHH360 0x8377c404
+__declspec(thread) TThreadInfo* s_pThreadInfo;
+#else
 // GLOBAL: SHH 0x11b7bd50
 unsigned long s_threadInfoKey;
-
-
-
-
-
+#endif
 
 
 
@@ -48,13 +48,13 @@ TThread::TThread(const char* pName, unsigned long threadId) // FUNCTION: SHH 0x1
 
 
 
-TThread::~TThread() // FUNCTION: SHH 0x10c167e0 // STUB: SHH360 0x82c55a00
+TThread::~TThread() // FUNCTION: SHH 0x10c167e0 // FUNCTION: SHH360 0x82c55a00
 {
 	if (!m_bThreadHasExited)
 	{
 #ifdef _XBOX
 		if (m_pName)
-			Log(TErrorString("Destroyed Thread: %s", m_pName));
+			IStandard->base.pLog(TErrorString("Destroyed Thread: %s", m_pName).GetBuffer());
 		TThreadManager::Remove(this);
 #else
 		TThreadManager::Remove(this);
@@ -91,7 +91,7 @@ TThread::TThread(unsigned long (*pThreadProc)(void*), void* pData, const char* p
 }
 
 
-void TThread::Create(unsigned long (*pThreadProc)(void*), void* pData, const char* pName, TThread::ThreadPriority priority, unsigned long createFlags, unsigned int stackSize, unsigned long* pThreadIdentifierVar) // FUNCTION: SHH 0x10c168a0 // STUB: SHH360 0x82c562c0
+void TThread::Create(unsigned long (*pThreadProc)(void*), void* pData, const char* pName, TThread::ThreadPriority priority, unsigned long createFlags, unsigned int stackSize, unsigned long* pThreadIdentifierVar) // FUNCTION: SHH 0x10c168a0 // FUNCTION: SHH360 0x82c562c0
 {
 	ASSERT(pThreadProc != NULL);
 	m_proc = pThreadProc;
@@ -103,61 +103,61 @@ void TThread::Create(unsigned long (*pThreadProc)(void*), void* pData, const cha
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 	m_thread = CreateThread(NULL, stackSize, reinterpret_cast<LPTHREAD_START_ROUTINE>(ThreadLauncher), this,
 		(createFlags & CREATE_THREAD_SUSPENDED) ? CREATE_SUSPENDED : 0, &m_threadId);
 	if (!m_thread)
 	{
 
-		ASSERTMSG(0, "Unable to create thread.");
+
+
+
+
+#ifdef _XBOX
+		DWORD error = GetLastError();
+
+
+
+		IStandard->base.pLog("--- Logging active threads---");
+		unsigned int numThreads = TThreadManager::GetNumActiveThreads();
+		for (unsigned int i = 0; i < numThreads; ++i)
+		{
+			const char* name = TThreadManager::GetThreadNameByIndex(i);
+			IStandard->base.pLog(name);
+		}
+		IStandard->base.pLog("-----------------------------");
+
+
+
+		if (error == ERROR_NO_SYSTEM_RESOURCES)
+		{
+
+			ASSERTMSG(0, "Unable to create thread. We probably have not left enough memory for the X360 OS to allocate a stack for this thread.");
+		}
+		else
+#endif
+		{
+			ASSERTMSG(0, "Unable to create thread.");
+		}
 	}
 	else
 	{
+
+#ifdef _XBOX
+		if (m_pName)
+			IStandard->base.pLog(TErrorString("Created Thread: %s", m_pName).GetBuffer());
+#endif
+
+
 		if (pThreadIdentifierVar)
+		{
 			*pThreadIdentifierVar = m_threadId;
+		}
+
 		if (priority != PRIORITY_NORMAL)
+		{
 			ChangePriority(priority);
+		}
 	}
-
-
-
-
-
-
-
-
-
-
-
-
-
 }
 
 
@@ -233,24 +233,24 @@ void TThread::ChangePriority(TThread::ThreadPriority priority) // FUNCTION: SHH 
 
 
 
-int TThread::AssignThreadToCPU(CPUAssignment indexCPU) // FUNCTION: SHH 0x10c16b20 // STUB: SHH360 0x82c55c00
+int TThread::AssignThreadToCPU(CPUAssignment indexCPU) // FUNCTION: SHH 0x10c16b20 // FUNCTION: SHH360 0x82c55c00
 {
+#ifdef _XBOX
+	int previousCPU = XSetThreadProcessor(m_thread, indexCPU);
+
+	if (previousCPU == -1)
+	{
+		GetLastError();
+		return -1;
+	}
+	return previousCPU;
 
 
 
-
-
-
-
-
-
-
-
-
-
+#else
 	return 0;
+#endif
 }
-
 
 
 bool TThread::WaitForThread(unsigned int milliseconds) // FUNCTION: SHH 0x10c16b30 // FUNCTION: SHH360 0x82c55c38
@@ -446,7 +446,7 @@ void TMutex::Unlock(const char* pFile, int line) // FUNCTION: SHH 0x10c17080 // 
 
 
 
-void TMutex::Lock() // FUNCTION: SHH 0x10c170b0 // STUB: SHH360 0x82c560d8
+void TMutex::Lock() // FUNCTION: SHH 0x10c170b0 // FUNCTION: SHH360 0x82c560d8
 {
 	if (m_mutex)
 	{
@@ -464,7 +464,7 @@ void TMutex::Lock() // FUNCTION: SHH 0x10c170b0 // STUB: SHH360 0x82c560d8
 
 
 
-void TMutex::Unlock() // FUNCTION: SHH 0x10c17180 // STUB: SHH360 0x82c561b0
+void TMutex::Unlock() // FUNCTION: SHH 0x10c17180 // FUNCTION: SHH360 0x82c561b0
 {
 	if (m_mutex)
 	{
@@ -525,13 +525,13 @@ void TThreadManager::SetThreadName(unsigned int dwThreadID, const char* szThread
 
 
 
-void TThreadManager::AllocateThreadLocalStorage() // FUNCTION: SHH 0x10c173d0 // STUB: SHH360 0x82c56020
+void TThreadManager::AllocateThreadLocalStorage() // FUNCTION: SHH 0x10c173d0 // FUNCTION: SHH360 0x82c56020
 {
+#ifndef _XBOX
 	s_threadInfoKey = TlsAlloc();
 	if (s_threadInfoKey == TLS_OUT_OF_INDEXES)
 		Abort("Couldn't allocate thread local storage, so no multi-threading.");
-
-
+#endif
 
 
 
@@ -539,39 +539,39 @@ void TThreadManager::AllocateThreadLocalStorage() // FUNCTION: SHH 0x10c173d0 //
 
 
 
-void TThreadManager::FreeThreadLocalStorage() // FUNCTION: SHH 0x10c17460 // STUB: SHH360 0x82c56028
+void TThreadManager::FreeThreadLocalStorage() // FUNCTION: SHH 0x10c17460 // FUNCTION: SHH360 0x82c56028
 {
 
-
+#ifndef _XBOX
 	TlsFree(s_threadInfoKey);
+#endif
 }
 
 
-
-void TThreadInfo::SetThreadIndex(int index) // FUNCTION: SHH 0x10c17480 // STUB: SHH360 0x82c56030
+void TThreadInfo::SetThreadIndex(int index) // FUNCTION: SHH 0x10c17480 // FUNCTION: SHH360 0x82c56030
 {
-
-
-
 
 
 
 	m_threadIndex = index;
-
+#ifdef _XBOX
+	s_pThreadInfo = this;
+#else
 	TlsSetValue(s_threadInfoKey, this);
+#endif
 }
 
 
-int Threading_GetCurrentThreadIndex() // FUNCTION: SHH 0x10c174b0 // STUB: SHH360 0x82c56048
+int Threading_GetCurrentThreadIndex() // FUNCTION: SHH 0x10c174b0 // FUNCTION: SHH360 0x82c56048
 {
 
 
 
-
-
+#ifdef _XBOX
+	TThreadInfo* pThreadInfo = s_pThreadInfo;
+#else
 	TThreadInfo* pThreadInfo = static_cast<TThreadInfo*>(TlsGetValue(s_threadInfoKey));
-
-
+#endif
 	if (!pThreadInfo)
 	{
 		int index = TThreadManager::Add(0);

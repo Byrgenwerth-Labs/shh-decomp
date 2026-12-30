@@ -263,10 +263,11 @@ bool TAIActionGotoDisturbance::ValidateAction(TAI* pAI) // FUNCTION: SHH 0x1067b
 
 
 
-bool TAIActionGotoDisturbance::IsActionComplete(TAI* pAI) // FUNCTION: SHH 0x1067ba90 // STUB: SHH360 0x8262b5a8
+bool TAIActionGotoDisturbance::IsActionComplete(TAI* pAI) // FUNCTION: SHH 0x1067ba90 // FUNCTION: SHH360 0x8262b5a8
 {
 	if (StateComplete(pAI, STATE_Goto))
 	{
+#ifndef _XBOX
 		if (pAI->GetBrain()->Get_TargetType() == TARGET_Disturbance)
 		{
 			TAIWMFact factQuery;
@@ -274,11 +275,10 @@ bool TAIActionGotoDisturbance::IsActionComplete(TAI* pAI) // FUNCTION: SHH 0x106
 			factQuery.SetTargetObject(pAI->GetBrain()->Get_TargetObject(), 1.0f);
 			pAI->GetWorkingMemory()->ClearWMFact(factQuery);
 		}
+#endif
 		return true;
 	}
 	return false;
-
-
 
 
 }

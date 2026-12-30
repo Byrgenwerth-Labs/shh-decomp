@@ -43,7 +43,7 @@
 #include "AIWorkingMemory.h"
 #include "../../Slayer/StdGlobal/StdGlobalStream.h"
 #undef GetObject
-#include "StdTimer.h"
+#include "GCoreTimers.h"
 #include "../../Slayer/StdAudio/Compat/TSoundAPI.h"
 #include "GameInfoManager.h"
 #include "Manager_Object.h"
@@ -116,7 +116,7 @@ void (*TGame::EngineWarning)(TWarningCategory, const char*);
 #ifdef _XBOX
 #include <io.h>
 #endif
-
+#include "StdPlatformGuard.h"
 
 
 
@@ -892,12 +892,12 @@ bool TGame::IncludePreCacheStep() // FUNCTION: SHH 0x101bf2d0 // FUNCTION: SHH36
 
 
 
-
 // TGame::PreCacheGlobalSound
-void TGame::PreCacheGlobalSound() // FUNCTION: SHH 0x101bf330 // STUB: SHH360 0x822f4848
+void TGame::PreCacheGlobalSound() // FUNCTION: SHH 0x101bf330 // FUNCTION: SHH360 0x822f4848
 {
-	TTimerManager::PushTimer(__FILE__, __LINE__, "PreCache_Global_Sound");
-	ASSERT(IStandard->base.pIF);
+	STD_XBOX_ONLY(GCORE_PUSH_TIMER("PreCache_Global_Sound");)
+	STD_PC_ONLY(GCORE_PUSH_TIMER("PreCache_Global_Sound");) STD_XBOX_ONLY(ASSERT(IStandard->base.pIF);)
+	STD_PC_ONLY(ASSERT(IStandard->base.pIF);)
 
 
 	if (IStandard->base.pIF->pStaticParams && IStandard->base.pIF->pStaticParams->soundEnabled)
@@ -907,21 +907,21 @@ void TGame::PreCacheGlobalSound() // FUNCTION: SHH 0x101bf330 // STUB: SHH360 0x
 
 
 
+	STD_XBOX_ONLY(GCORE_PUSH_TIMER("LoadGlobalHierarchy");)
+	STD_PC_ONLY(GCORE_PUSH_TIMER("LoadGlobalHierarchy");)
+	TSoundAPI::GetSingleton()->LoadGlobalHierarchy(TGameInfoManager::GetSingleton()->Audio.GlobalHierarchyXML); STD_XBOX_ONLY(GCORE_POP_TIMER();)
+	STD_PC_ONLY(GCORE_POP_TIMER();)
 
-	TTimerManager::PushTimer(__FILE__, __LINE__, "LoadGlobalHierarchy");
-	TSoundAPI::GetSingleton()->LoadGlobalHierarchy(TGameInfoManager::GetSingleton()->Audio.GlobalHierarchyXML);
-	TTimerManager::PopTimer(__FILE__, __LINE__);
-
-
-	TTimerManager::PopTimer(__FILE__, __LINE__);
+	STD_XBOX_ONLY(GCORE_POP_TIMER();)
+	STD_PC_ONLY(GCORE_POP_TIMER();)
 }
 
-void TGame::PreCacheLevelSound() // FUNCTION: SHH 0x101bf410 // STUB: SHH360 0x822da960
+void TGame::PreCacheLevelSound() // FUNCTION: SHH 0x101bf410 // FUNCTION: SHH360 0x822da960
 {
-
-	TTimerManager::PushTimer(__FILE__, __LINE__, "PreCache_Level_Sound");
-	ASSERT(IStandard->base.pIF);
-	ASSERT(IStandard->base.pIF->pStaticParams);
+	STD_XBOX_ONLY(GCORE_PUSH_TIMER("PreCache_Level_Sound");)
+	STD_PC_ONLY(GCORE_PUSH_TIMER("PreCache_Level_Sound");) STD_XBOX_ONLY(ASSERT(IStandard->base.pIF);)
+	STD_PC_ONLY(ASSERT(IStandard->base.pIF);) STD_XBOX_ONLY(ASSERT(IStandard->base.pIF->pStaticParams);)
+	STD_PC_ONLY(ASSERT(IStandard->base.pIF->pStaticParams);)
 	if (IStandard->base.pIF->pStaticParams->soundEnabled)
 	{
 		if (!IStandard->base.pIF->pStaticParams->strLevelAudioConfig.IsEmpty())
@@ -946,16 +946,16 @@ void TGame::PreCacheLevelSound() // FUNCTION: SHH 0x101bf410 // STUB: SHH360 0x8
 
 
 
-
-	TTimerManager::PopTimer(__FILE__, __LINE__);
+	STD_XBOX_ONLY(GCORE_POP_TIMER();)
+	STD_PC_ONLY(GCORE_POP_TIMER();)
 }
 
-// TGame::ShutdownSound
-void TGame::ShutdownSound() // FUNCTION: SHH 0x101bf610 // STUB: SHH360 0x822e5958
+void TGame::ShutdownSound() // FUNCTION: SHH 0x101bf610 // FUNCTION: SHH360 0x822e5958
 {
 	TSoundAPI::GetSingleton()->ShutdownEngine();
-	ASSERT(IStandard->base.pIF);
-	ASSERT(IStandard->base.pIF->pRes);
+	STD_XBOX_ONLY(ASSERT(IStandard->base.pIF);)
+	STD_XBOX_ONLY(ASSERT(IStandard->base.pIF->pRes);) STD_PC_ONLY(ASSERT(IStandard->base.pIF);)
+	STD_PC_ONLY(ASSERT(IStandard->base.pIF->pRes);)
 	for (unsigned int i = 0; i < mWaveBankData.Length(); i++)
 		IStandard->base.pIF->pRes->Unlock(mWaveBankData[i], false, false);
 	for (unsigned int j = 0; j < mSoundBankData.Length(); j++)
