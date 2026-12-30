@@ -668,7 +668,7 @@ void TRndImmStream::UpdateEditable() // FUNCTION: SHH360 0x8298c370
 
 
 
-void TRndImmStream::SynchronizeForMultithreading(TRndImmStream& other) // STUB: SHH360 0x8298c440 // The mutex assertion expands differently.
+void TRndImmStream::SynchronizeForMultithreading(TRndImmStream& other) // FUNCTION: SHH360 0x8298c440
 {
 	if (other.m_numVertsAllocated)
 	{
@@ -686,9 +686,9 @@ void TRndImmStream::SynchronizeForMultithreading(TRndImmStream& other) // STUB: 
 
 
 
-		m_buffers[0] = other.m_buffers[0];
-		m_buffers[1] = other.m_buffers[1];
-		m_buffers[2] = other.m_buffers[2];
+		for (unsigned int i = 0; i < 3; ++i)
+			m_buffers[i] = other.m_buffers[i];
+
 
 		m_activeBufferIndex = other.m_activeBufferIndex;
 	}

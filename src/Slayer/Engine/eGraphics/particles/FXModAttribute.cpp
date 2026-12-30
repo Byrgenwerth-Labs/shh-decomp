@@ -14,17 +14,17 @@ float TFXModMapper::sm_fNormalizedAge;
 
 
 
-void TFXModMapper::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x11020260 // STUB: SHH360 0x828492d0
+void TFXModMapper::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x11020260 // FUNCTION: SHH360 0x828492d0
 {
 	unsigned int nVersion;
-	int len;
 	if (aArchive.IsReading())
 	{
-		char szModName[256];
+		char modName[256];
+		int len;
 		aArchive << len;
 		ASSERTMSG(len < 256, TString("Corrupt FX file %s, 'modname' is %d bytes in length", aArchive.GetName(), len));
-		aArchive.Serialize(szModName, len);
-		szModName[len] = 0;
+		aArchive.Serialize(modName, len);
+		modName[len] = 0;
 		aArchive << m_bBlendMode;
 		aArchive << m_aBehavior.GetBehavior();
 		m_aBehavior.FixLeftover();
@@ -41,9 +41,9 @@ void TFXModMapper::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x11020260 // 
 			unsigned short nTime = m_aBehavior.GetTimeMS() / 10;
 			m_aBehavior.SetTime(nTime);
 		}
-		if (szModName[0])
+		if (modName[0])
 		{
-			m_bModIndex = static_cast<unsigned char>(TFXModulatorManager::GetModulatorIndex(szModName));
+			m_bModIndex = static_cast<unsigned char>(TFXModulatorManager::GetModulatorIndex(modName));
 		}
 		else
 		{
@@ -54,8 +54,8 @@ void TFXModMapper::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x11020260 // 
 	{
 		m_bBlendMode |= 8;
 		nVersion = Version_GetTech();
-		TString strName(TFXModulatorManager::GetModulatorName(m_bModIndex));
-		aArchive << strName;
+		TString modName(TFXModulatorManager::GetModulatorName(m_bModIndex));
+		aArchive << modName;
 		aArchive << m_bBlendMode;
 		aArchive << m_aBehavior.GetBehavior();
 		aArchive << nVersion;

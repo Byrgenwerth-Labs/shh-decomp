@@ -228,7 +228,7 @@ TRndSortingAgent::TRndSortingAgent() // FUNCTION: SHH 0x111393f0 // FUNCTION: SH
 
 
 
-inline TRndSortNodeBias::TRndSortNodeBias(float val) {
+inline TRndSortNodeBias::TRndSortNodeBias(float val) { // FUNCTION: SHH360 0x829564e0
 #ifdef _XBOX
 	value = val * 8.0f + 8388608.0f;
 #else

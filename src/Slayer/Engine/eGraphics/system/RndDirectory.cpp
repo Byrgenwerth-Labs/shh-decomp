@@ -10,7 +10,6 @@ THashString<TString, 1000>* TRndDirectory::m_pDirectoryHash;
 THashString<TRndDirectoryStatus, 1000>* TRndDirectory::m_pScannedDirectories;
 void* TRndDirectory::m_pTree;
 // flags-x360: /GS-
-static bool gUseXMLFile = true; static bool gActuallyScanDirectories = true;
 #include "StdDynArray.hpp"
 #include "../../../StdOS/PC/pcStdFile.h"
 #include "StdFileName.h"
@@ -20,6 +19,7 @@ static bool gUseXMLFile = true; static bool gActuallyScanDirectories = true;
 #include "../../../StdGlobal/StdGlobalParams.h"
 #include "StdSimple.h"
 #include "../../../StdAssetManagement/PackageUtilities.h"
+static bool gUseXMLFile = true; static bool gActuallyScanDirectories = true;
 void TRndDirectory::Init() // FUNCTION: SHH 0x11149200 // FUNCTION: SHH360 0x82967258
 {
 	ASSERTMSG(!m_pDirectoryHash && !m_pScannedDirectories, "The TRndDirectory subsystem was attempted to be initialized more than once");
@@ -68,7 +68,7 @@ TRndDirectory::~TRndDirectory() // FUNCTION: SHH 0x11149500 // FUNCTION: SHH360 
 
 
 
-void TRndDirectory::SetScanningMethod(bool useXMLFile, bool actuallyScanDirectories) // FUNCTION: SHH 0x11149520 // STUB: SHH360 0x82966b60
+void TRndDirectory::SetScanningMethod(bool useXMLFile, bool actuallyScanDirectories) // FUNCTION: SHH 0x11149520 // FUNCTION: SHH360 0x82966b60
 {
 	gUseXMLFile = useXMLFile;
 	gActuallyScanDirectories = actuallyScanDirectories;
@@ -139,7 +139,7 @@ bool AMostRecentThanB(SystemTimestamp& a, SystemTimestamp& b) // FUNCTION: SHH 0
 
 
 
-void TRndDirectory::SetWorkingPath(const TString& workingPath) // FUNCTION: SHH 0x11149690 // STUB: SHH360 0x82969010
+void TRndDirectory::SetWorkingPath(const TString& workingPath) // FUNCTION: SHH 0x11149690 // FUNCTION: SHH360 0x82969010
 {
 	char workingPathBuf[1024];
 	StrCpy(workingPathBuf, *workingPath);
@@ -155,6 +155,10 @@ void TRndDirectory::SetWorkingPath(const TString& workingPath) // FUNCTION: SHH 
 	if (m_pTree)
 		delete m_pTree;
 	m_pTree = 0;
+#ifdef _XBOX
+	m_pTree = new PackageSystem::TAssetTree;
+	PackageSystem::Deserialize(*TString("%s\\assets_xenon.xml", workingPathBuf), "AssetTree", *static_cast<PackageSystem::TAssetTree*>(m_pTree), false);
+#else
 
 	unsigned char newestIndex = 0xff;
 	SystemTimestamp newestTime;
@@ -206,11 +210,7 @@ void TRndDirectory::SetWorkingPath(const TString& workingPath) // FUNCTION: SHH 
 		m_pTree = new PackageSystem::TAssetTree;
 		PackageSystem::Deserialize(*TString("%s\\assets_ps3.xml", workingPathBuf), "AssetTree", *static_cast<PackageSystem::TAssetTree*>(m_pTree), false);
 	}
-
-
-
-
-
+#endif
 
 
 
@@ -322,7 +322,7 @@ bool TRndDirectory::ScanDirectoryForFilename(const TString& directoryPath, const
 
 
 
-bool TRndDirectory::GetPathOfFilename(TString& returnedPath, const TString& filenameWithoutPath) // FUNCTION: SHH 0x1114a580 // STUB: SHH360 0x82968688 // The two scan flags use a different base address.
+bool TRndDirectory::GetPathOfFilename(TString& returnedPath, const TString& filenameWithoutPath) // FUNCTION: SHH 0x1114a580 // FUNCTION: SHH360 0x82968688
 {
 	if (m_pTree && gUseXMLFile)
 	{
@@ -538,3 +538,4 @@ bool TRndDirectory::GetPathOfFilename(TString& returnedPath, const TString& file
 // FUNCTION: SHH360 0x82967ff0 ??$XML_DeserializeText@UTAssetTree@PackageSystem@@@TXMLPropertyArchiveHandler@@QAA_NPBDAAUTAssetTree@PackageSystem@@AAUTTextReader@@PAUTSaxParserInterface@@@Z
 // FUNCTION: SHH360 0x829680b0 ??$Serialize@UTAssetTree@PackageSystem@@@TXMLPropertyTextStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTAssetTree@PackageSystem@@AAUTArchive@@@Z
 // FUNCTION: SHH360 0x82968518 ??$Serialize@UTAssetTree@PackageSystem@@@TXMLPropertyFormatter@@AAAXPBDAAUTAssetTree@PackageSystem@@AAUTArchive@@@Z
+// FUNCTION: SHH360 0x82968d70 ??$Deserialize@UTAssetTree@PackageSystem@@@PackageSystem@@YA_NPBD0AAUTAssetTree@0@_N@Z

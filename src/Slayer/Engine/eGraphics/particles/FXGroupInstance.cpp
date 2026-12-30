@@ -1780,3 +1780,4 @@ template void TArray<TParticleGroupAssetTrack::TEntryGroup*>::Erase(TParticleGro
 // FUNCTION: SHH360 0x832df850 static ??__F?s_hLookupTemplate@TParticleGroupAssetTrack@@2U?$THashString@F$0GF@@@A@@YAXXZ
 // FUNCTION: SHH360 0x832df860 static ??__F?s_hGroup@TParticleGroupAssetTrack@@2U?$THashString@PAUTEntryGroup@TParticleGroupAssetTrack@@$0GF@@@A@@YAXXZ
 // FUNCTION: SHH360 0x832df870 static ??__F?s_hId@TParticleGroupAssetTrack@@2U?$THashString@PAUTEntryGroup@TParticleGroupAssetTrack@@$0GF@@@A@@YAXXZ
+// FUNCTION: SHH360 0x8282dbd0 ?GetNumParticles@TRndParticleGroup@@QAAIXZ

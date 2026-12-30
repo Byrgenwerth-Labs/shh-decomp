@@ -234,6 +234,19 @@ public:
 
 
 
+
+
+
+
+
+
+#ifdef _XBOX
+inline void* TRndPool::GetAddress() // FUNCTION: SHH360 0x82873d98
+{
+	return reinterpret_cast<void*>((m_alignment + m_offset) & ~m_alignment);
+}
+#endif
+
 template <class T>
 inline void TRndStructPool<T>::Shutdown()
 {
@@ -257,19 +270,6 @@ inline void TRndStructPool<T>::Shutdown()
 template <class T> inline T* TRndStructPool<T>::GetHead() { if (m_pStack) return &reinterpret_cast<TRndElement*>(m_pStack)->m_data; return 0; }
 template <class T> inline T* TRndStructPool<T>::GetNext(T* pData) { if (pData) { TRndElement* pElement = reinterpret_cast<TRndElement*>(pData); if (pElement->m_pNext) return &pElement->m_pNext->m_data; } return 0; }
 template <class T> inline bool TRndStructPool<T>::IsValid() { return m_pStack != 0; }
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 

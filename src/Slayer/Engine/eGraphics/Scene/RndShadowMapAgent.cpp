@@ -45,6 +45,9 @@ static TRndAtlasOverlay s_staticShadowMapAtlas(SUN_ATLAS_INITIAL_SIZE, SUN_ATLAS
 static TRndAtlasMap s_sunAtlasScalesAndOffset[10]; // GLOBAL: SHH 0x11e568d0
 static TVector4 s_sunAtlasClamp[10]; // GLOBAL: SHH 0x11e564a0
 static float s_personalizedCameraHeightRatio = 1.15f; // GLOBAL: SHH 0x11901060
+#ifdef _XBOX
+static float s_personalizedProjectorHeightRatio = 1.5f;
+#endif
 static TRectangle s_sunWorldToAtlasMapper[10] = // GLOBAL: SHH 0x11e56368
 {
 	TRectangle(0, 0, 1, 1),
@@ -150,9 +153,6 @@ static unsigned int s_totalRes; // GLOBAL: SHH 0x11e56290
 float TRndAtlasClamp::s_gridResTotalWidth; // GLOBAL: SHH 0x11e56294
 float TRndAtlasClamp::s_gridResTotalHeight; // GLOBAL: SHH 0x11e56298
 #endif
-
-
-
 
 
 
@@ -1901,29 +1901,33 @@ unsigned int TRndShadowMapAgent::CalcClippedFrustumViewport(TRndCamera* pCamera,
 	if (viewport.width > 0.0 && viewport.height > 0.0) return totalPoints;
 	return 0;
 }
-bool TRndShadowMapAgent::RequestPersonalizedProjector(TRndModel* pModel, TRndProjectorLight* pProjector, TRndCamera* pCamera) // FUNCTION: SHH 0x1112cff0 // STUB: SHH360 0x8294e1d8
+bool TRndShadowMapAgent::RequestPersonalizedProjector(TRndModel* pModel, TRndProjectorLight* pProjector, TRndCamera* pCamera) // FUNCTION: SHH 0x1112cff0 // STUB: SHH360 0x8294e1d8 // Projected x has reversed fmuls operands at +0x300.
 {
 	TRndSMData eyeMask(0);
-
 	eyeMask.SetBit(127);
-
 
 	if (pModel->m_smFlags & eyeMask)
 	{
+#ifdef _XBOX
+		const TBoundSphere& boundSphere = pModel->m_boundSphere[RndOutBufferIndex];
+#else
 		const TBoundSphere& boundSphere = *pModel->GetBoundingSphere();
+#endif
 		const TMatrix4& camMtx = pCamera->GetViewMatrix();
 		TVector midPoint = camMtx * boundSphere.GetCenter();
 		float distance = MAbs(midPoint.z);
 		float heightWithDistanceRatioScale = 0.0f;
 
-
 		if (distance > 0.0)
 			heightWithDistanceRatioScale = distance / (boundSphere.GetRadius() * pCamera->GetProjMatrix().ry.y);
-
 		if (heightWithDistanceRatioScale < s_personalizedCameraHeightRatio)
 		{
 			TRndProjectorLight* pRuntimeProjector = (pProjector->m_flags & RND_LIGHT_FLAG_SUNLIGHT) ? s_pSunlightFarProjector : pProjector;
+#ifdef _XBOX
+			const TBoundSphere& boundSphere = pModel->m_boundSphere[RndOutBufferIndex];
+#else
 			const TBoundSphere& boundSphere = *pModel->GetBoundingSphere();
+#endif
 			const TMatrix4& projCamMtx = pProjector->GetViewMatrix();
 			const TMatrix4x4& projProjMtx = pProjector->GetProjMatrix();
 			float radius = boundSphere.GetRadius();
@@ -1936,7 +1940,6 @@ bool TRndShadowMapAgent::RequestPersonalizedProjector(TRndModel* pModel, TRndPro
 				TVector4(projProjMtx * TVector4(centre + TVector(radius, 0.0f, 0.0f), 1.0f)),
 
 				TVector4(projProjMtx * TVector4(centre + TVector(radius, radius, 0.0f), 1.0f)),
-
 
 				TVector4(projProjMtx * TVector4(centre + TVector(-radius, -radius, 0.0f), 1.0f)) };
 
@@ -1962,12 +1965,10 @@ bool TRndShadowMapAgent::RequestPersonalizedProjector(TRndModel* pModel, TRndPro
 					projBox[i].y = projectedPos.y;
 			}
 
-
 			float res = static_cast<float>(s_gridResResolution >> pProjector->m_shadowMap.m_lodBit);
 			unsigned int width = static_cast<unsigned int>((projBox[1].x - projBox[0].x) * res);
 			unsigned int height = static_cast<unsigned int>((projBox[2].y - projBox[3].y) * res);
 			unsigned int areaCovered = (width * height) >> 2;
-
 
 
 			static float s_personalizedProjectorAreaThreshold = 0.25f; // GLOBAL: SHH 0x1190106c
@@ -1988,7 +1989,6 @@ bool TRndShadowMapAgent::RequestPersonalizedProjector(TRndModel* pModel, TRndPro
 
 	return false;
 }
-
 
 bool TRndShadowMapAgent::CalculateProjectionForPersonalizedProjector(TRndCamera* pCamera, TRndProjectorLight* pOriginalProjector, TRndProjectorLight* pPersonalizedProjector, const TBoundSphere& focusBound, const TRndAtlas& srcAtlas) // FUNCTION: SHH 0x1112d970 // FUNCTION: SHH360 0x82950430
 {
@@ -4314,3 +4314,4 @@ template TRndAtlasCache* TArray<TRndAtlasCache>::Allocate(int);
 // FUNCTION: SHH360 0x83195118 static ??__Es_whiteTextureAtlas@@YAXXZ
 // FUNCTION: SHH360 0x832dfef8 static ??__Fs_gridProjResource@@YAXXZ
 // FUNCTION: SHH360 0x832dff38 static ??__Fs_gridProjDBResource@@YAXXZ
+// FUNCTION: SHH360 0x83195058 static ??__Es_projectorRegistry@@YAXXZ

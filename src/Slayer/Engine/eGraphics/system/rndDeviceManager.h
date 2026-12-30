@@ -86,7 +86,11 @@ private:
 	static float s_currentTimeDeltaSecs;
 	static float s_gammaAdjustment;
 	static float s_lastGammaAdjNeg1To1;
+#ifdef _XBOX
+	static bool s_renderTargetsWereReset;
+#else
 	static volatile bool s_renderTargetsWereReset; // volatile: retail decorated name (0_NC)
+#endif
 	static volatile bool s_resetRenderTargets; // volatile: retail decorated name (0_NC)
 	static unsigned int s_renderThreadID;
 	static unsigned int s_ownerThreadID;
@@ -219,11 +223,10 @@ public: static void EnableMovieSynchronization(bool bEnable) { s_bEnableMovieSyn
 
 
 
-
-
-
-
 	static void SetReadyForRendering(bool enabled); // rnddevicemanager.h:169
+#ifdef _XBOX
+public:
+#endif
 	static bool (*RayTrace)(const TVector&, const TVector&);
 	static void (*s_EndFrameCallbacks[3])();
 	static int s_numEndFrameCallbacks;
@@ -232,9 +235,6 @@ public:
 
 	static void DeleteDeadRenderables(); // rnddevicemanager.cpp:480
 	static void AddDeadLight(TRndLight*);
-
-
-
 
 
 

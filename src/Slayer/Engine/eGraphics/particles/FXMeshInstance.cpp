@@ -310,3 +310,4 @@ void TFXMeshInstance::FreeData() // FUNCTION: SHH 0x10ffca60
 // FUNCTION: SHH360 0x82835f68 ?IsPtrValid@?$TResource@UTFXMeshTemplate@@@@QBA_NXZ
 // FUNCTION: SHH360 0x82836290 ?GetRTTIName@TFXMeshInstance@@SAPBDXZ
 // FUNCTION: SHH360 0x828362c8 ?GetRTTI@TFXMeshInstance@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82835f90 ??C?$TResource@UTFXMeshTemplate@@@@QAAPAUTFXMeshTemplate@@XZ

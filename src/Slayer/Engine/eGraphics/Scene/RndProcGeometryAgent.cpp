@@ -21,7 +21,7 @@ unsigned int TRndProcGeometryAgent::s_currentBufferID;
 unsigned int TRndProcGeometryAgent::s_numBanks; // GLOBAL: SHH 0x11e55f00
 #include "../Geometry/RndModel.h"
 // path: Slayer\Engine\eGraphics\scene\RndProcGeometryAgent.cpp
-static THashMulti<TRndModel*>* s_pModelsProcessed; // GLOBAL: SHH 0x11e55f04
+static THashMulti<TRndModel*>* s_pCapsulesProcessed = NULL; // GLOBAL: SHH 0x11e55f04
 
 static const unsigned int RND_GEOMETRY_BLEND_SHAPES = 0x400;
 #include <d3d9.h>
@@ -33,6 +33,10 @@ static const unsigned int RND_GEOMETRY_CLOTH = 0x800;
 #ifdef _XBOX
 #include "../platform_specific/dx9/RndDriver_DX9.hpp"
 #endif
+#ifdef _XBOX
+THashMulti<TProcessedSkinnedRenderable>* TRndProcGeometryAgent::s_pSkinnedRenderablesProcessed;
+static const unsigned int RND_GEOMETRY_SKINNED = 0x1000;
+#endif
 
 
 
@@ -42,13 +46,9 @@ static const unsigned int RND_GEOMETRY_CLOTH = 0x800;
 
 
 
-
-
-
-
-static TRndCapsuleContainer* s_pCapsules;
-static TRndCapsuleContainer** s_ppCapsules;
-static TRndClothDeferredJob* s_pClothJobs;
+static TRndCapsuleContainer* s_pCapsules = NULL;
+static TRndCapsuleContainer** s_ppCapsules = NULL;
+static TRndClothDeferredJob* s_pClothJobs = NULL;
 static TRndClothDeferredJob** s_ppClothJobs = &s_pClothJobs;
 #include "../RndTimers.h"
 #include "../platform_specific/dx9/RndResource_DX9.h"
@@ -85,7 +85,7 @@ static void DeleteHashNode(void* pDeallocate, int nSize) // static: not in the P
 
 
 
-TRndProcGeometryAgent::TRndProcGeometryAgent() // FUNCTION: SHH 0x11120790 // STUB: SHH360 0x82941508
+TRndProcGeometryAgent::TRndProcGeometryAgent() // FUNCTION: SHH 0x11120790 // FUNCTION: SHH360 0x82941508
 {
 	if (s_numInstances == 0)
 	{
@@ -93,8 +93,12 @@ TRndProcGeometryAgent::TRndProcGeometryAgent() // FUNCTION: SHH 0x11120790 // ST
 		s_pRenderablesProcessed = new THashMulti<TRndRenderable*>(AllocHashNode, DeleteHashNode, true);
 		s_pRenderablesProcessed->SetDivisor(1024);
 
-		s_pModelsProcessed = new THashMulti<TRndModel*>(AllocHashNode, DeleteHashNode, true);
-		s_pModelsProcessed->SetDivisor(1024);
+		s_pCapsulesProcessed = new THashMulti<TRndModel*>(AllocHashNode, DeleteHashNode, true);
+		s_pCapsulesProcessed->SetDivisor(1024);
+#ifdef _XBOX
+		s_pSkinnedRenderablesProcessed = new THashMulti<TProcessedSkinnedRenderable>(AllocHashNode, DeleteHashNode, true);
+		s_pSkinnedRenderablesProcessed->SetDivisor(1024);
+#endif
 
 		s_numBuffers = 2;
 		s_bufferSize = 0x12a800;
@@ -128,15 +132,11 @@ TRndProcGeometryAgent::TRndProcGeometryAgent() // FUNCTION: SHH 0x11120790 // ST
 
 
 
-
-
-
-
 }
 
 
 
-TRndProcGeometryAgent::~TRndProcGeometryAgent() // FUNCTION: SHH 0x111209f0 // STUB: SHH360 0x82942948
+TRndProcGeometryAgent::~TRndProcGeometryAgent() // FUNCTION: SHH 0x111209f0 // FUNCTION: SHH360 0x82942948
 {
 	if (--s_numInstances == 0)
 	{
@@ -144,9 +144,14 @@ TRndProcGeometryAgent::~TRndProcGeometryAgent() // FUNCTION: SHH 0x111209f0 // S
 		delete s_pRenderablesProcessed;
 		s_pRenderablesProcessed = 0;
 
-		s_pModelsProcessed->Purge();
-		delete s_pModelsProcessed;
-		s_pModelsProcessed = 0;
+		s_pCapsulesProcessed->Purge();
+		delete s_pCapsulesProcessed;
+		s_pCapsulesProcessed = 0;
+#ifdef _XBOX
+		s_pSkinnedRenderablesProcessed->Purge();
+		delete s_pSkinnedRenderablesProcessed;
+		s_pSkinnedRenderablesProcessed = 0;
+#endif
 
 		for (unsigned int i = 0; i < s_numBanks; ++i)
 		{
@@ -166,16 +171,11 @@ TRndProcGeometryAgent::~TRndProcGeometryAgent() // FUNCTION: SHH 0x111209f0 // S
 
 
 
-
-
-
-
-
 }
 
 
 
-void TRndProcGeometryAgent::BeginFrame() // FUNCTION: SHH 0x11120c00 // STUB: SHH360 0x829425d8
+void TRndProcGeometryAgent::BeginFrame() // FUNCTION: SHH 0x11120c00 // FUNCTION: SHH360 0x829425d8
 {
 	for (unsigned int i = 0; i < s_numBanks; ++i)
 	{
@@ -184,10 +184,10 @@ void TRndProcGeometryAgent::BeginFrame() // FUNCTION: SHH 0x11120c00 // STUB: SH
 	++s_currentFrameID;
 	s_currentBufferID = s_currentFrameID % s_numBuffers;
 	s_pRenderablesProcessed->Clear();
-	s_pModelsProcessed->Clear();
-
-
-
+	s_pCapsulesProcessed->Clear();
+#ifdef _XBOX
+	s_pSkinnedRenderablesProcessed->Clear();
+#endif
 
 
 
@@ -251,7 +251,7 @@ TRndProcGeometryVtxBank::TProcVtxBuffer::~TProcVtxBuffer() // FUNCTION: SHH 0x11
 		TRndResourceManager::Destroy(m_pBuffer);
 	}
 }
-void TRndProcGeometryAgent::OnMapUnload() // FUNCTION: SHH 0x11120d00 // STUB: SHH360 0x82942680
+void TRndProcGeometryAgent::OnMapUnload() // FUNCTION: SHH 0x11120d00 // FUNCTION: SHH360 0x82942680
 {
 	for (int i = s_numBanks - 1; i >= 0; --i)
 	{
@@ -263,10 +263,10 @@ void TRndProcGeometryAgent::OnMapUnload() // FUNCTION: SHH 0x11120d00 // STUB: S
 		}
 	}
 	s_pRenderablesProcessed->Clear();
-	s_pModelsProcessed->Clear();
-
-
-
+	s_pCapsulesProcessed->Clear();
+#ifdef _XBOX
+	s_pSkinnedRenderablesProcessed->Clear();
+#endif
 
 
 
@@ -436,7 +436,7 @@ void TRndProcGeometryAgent::ResetMeshVertexBuffers(TRndMesh* pMesh) // FUNCTION:
 
 
 
-void TRndProcGeometryAgent::ProcessClothMesh(TRndMeshStatic* pMesh) // FUNCTION: SHH 0x11121450 // STUB: SHH360 0x82941898
+void TRndProcGeometryAgent::ProcessClothMesh(TRndMeshStatic* pMesh) // FUNCTION: SHH 0x11121450 // FUNCTION: SHH360 0x82941898
 {
 	TRndGeometry* pGeometry = pMesh->m_pGeometries;
 #ifdef _XBOX
@@ -450,16 +450,29 @@ void TRndProcGeometryAgent::ProcessClothMesh(TRndMeshStatic* pMesh) // FUNCTION:
 		bool bTeleported = false;
 		if (pParentRenderable)
 		{
+#ifdef _XBOX
+			const TMatrix4& parentTransform = pParentRenderable->m_worldTransform[RndThreadIndex()];
+#else
 			const TMatrix4& parentTransform = pParentRenderable->m_worldTransform[0];
+#endif
 			const TMatrix4& clothTransform = pClothMesh->m_previousWorldTransform;
 			const float threshold = 8.0f;
 			bool hasTranslatedSuddenly = false;
+#ifdef _XBOX
+			if ((parentTransform.rl.x + threshold < clothTransform.rl.x) ||
+				(parentTransform.rl.x - threshold > clothTransform.rl.x) ||
+				(parentTransform.rl.y + threshold < clothTransform.rl.y) ||
+				(parentTransform.rl.y - threshold > clothTransform.rl.y) ||
+				(parentTransform.rl.z + threshold < clothTransform.rl.z) ||
+				(parentTransform.rl.z - threshold > clothTransform.rl.z))
+#else
 			if ((clothTransform.rl.x > parentTransform.rl.x + threshold) ||
 				(clothTransform.rl.x < parentTransform.rl.x - threshold) ||
 				(clothTransform.rl.y > parentTransform.rl.y + threshold) ||
 				(clothTransform.rl.y < parentTransform.rl.y - threshold) ||
 				(clothTransform.rl.z > parentTransform.rl.z + threshold) ||
 				(clothTransform.rl.z < parentTransform.rl.z - threshold))
+#endif
 			{
 				hasTranslatedSuddenly = true;
 			}
@@ -479,7 +492,6 @@ void TRndProcGeometryAgent::ProcessClothMesh(TRndMeshStatic* pMesh) // FUNCTION:
 				pClothMesh->UpdateInternalCollisionPrimitives(pParentRenderable);
 			}
 		}
-
 		TRndClothDeferredJob* pBatch = static_cast<TRndClothDeferredJob*>(TRndStackPool::Alloc(sizeof(TRndClothDeferredJob), RND_MEM_ALIGN_16));
 		pBatch->m_pMesh = pClothMesh;
 		pBatch->m_pParentRenderable = pParentRenderable;
@@ -491,18 +503,6 @@ void TRndProcGeometryAgent::ProcessClothMesh(TRndMeshStatic* pMesh) // FUNCTION:
 	}
 	else
 	{
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
@@ -611,7 +611,7 @@ void TRndProcGeometryAgent::ProcessDeferredSkinning() // FUNCTION: SHH 0x1112170
 
 
 
-void TRndProcGeometryAgent::ProcessSkinning(TRndMeshStatic* pMesh) // FUNCTION: SHH 0x11121710 // STUB: SHH360 0x82941dd0
+void TRndProcGeometryAgent::ProcessSkinning(TRndMeshStatic* pMesh) // FUNCTION: SHH 0x11121710 // STUB: SHH360 0x82941dd0 // The mesh, geometry offset and zero use different registers.
 {
 	const TRndDynamicRenderable* pTransformParent = pMesh->m_pTransformParent; // NOTE: The PC build reads the parent even though the skinning code is compiled out.
 
@@ -663,44 +663,44 @@ void TRndProcGeometryAgent::ProcessSkinning(TRndMeshStatic* pMesh) // FUNCTION: 
 
 
 
+#ifdef _XBOX
+	const TRndBoneData* pBoneData = pTransformParent->GetBoneData();
+	const TMatrix4* matrices = pTransformParent->GetBoneMatrices();
 
 
 
+	for (unsigned int i = 0; i < pMesh->m_numGeometries; ++i)
+	{
 
 
 
+		TRndGeometry* pGeometry = &pMesh->m_pGeometries[i];
+		if (pGeometry->m_stateFlags.Flags() & RND_GEOMETRY_SKINNED)
+		{
+			TProcessedSkinnedRenderable buffer;
+			buffer.renderable = pGeometry;
+
+			unsigned int groupID = pGeometry->GetBoneGroupID();
+			const unsigned int* indices = pBoneData->m_pBoneGroupIndices[groupID];
+			int numBones = pBoneData->m_pBoneGroupIndexCounts[groupID];
 
 
 
+			bool success = MakeTemporarySkinningMatrixVertexBuffer(buffer, matrices, indices, numBones, -1);
+
+			ASSERTMSG(success, "Chris, we've run out of memory for the bone buffer, please handle gracefully!");
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+			if (success)
+				s_pSkinnedRenderablesProcessed->Insert(reinterpret_cast<unsigned int>(buffer.renderable) >> 4, buffer);
+		}
+	}
+#endif
 }
 
 
 
-void TRndProcGeometryAgent::ProcessCapsules(TRndRenderable* pRenderable) // FUNCTION: SHH 0x11121730 // STUB: SHH360 0x82941f98
+void TRndProcGeometryAgent::ProcessCapsules(TRndRenderable* pRenderable) // FUNCTION: SHH 0x11121730 // FUNCTION: SHH360 0x82941f98
 {
 	const TRndDynamicRenderable* pParent = pRenderable->m_pTransformParent;
 	if (pParent && pParent->GetRenderableType() == RND_RENDERABLE_MODEL)
@@ -710,7 +710,7 @@ void TRndProcGeometryAgent::ProcessCapsules(TRndRenderable* pRenderable) // FUNC
 		{
 			TRndCapsuleContainer* pEntry;
 			unsigned int hash = reinterpret_cast<unsigned int>(pModel) >> 4;
-			if (s_pModelsProcessed->Contains(hash, pModel))
+			if (s_pCapsulesProcessed->Contains(hash, pModel))
 			{
 				return;
 			}
@@ -721,7 +721,7 @@ void TRndProcGeometryAgent::ProcessCapsules(TRndRenderable* pRenderable) // FUNC
 				pEntry->m_pNext = 0;
 				*s_ppCapsules = pEntry;
 				s_ppCapsules = &pEntry->m_pNext;
-				s_pModelsProcessed->Insert(hash, pModel);
+				s_pCapsulesProcessed->Insert(hash, pModel);
 			}
 		}
 	}
@@ -732,7 +732,7 @@ void TRndProcGeometryAgent::ProcessCapsules(TRndRenderable* pRenderable) // FUNC
 }
 
 
-void TRndProcGeometryAgent::UpdateClothRenderableData() // FUNCTION: SHH 0x11121810 // STUB: SHH360 0x82941080
+void TRndProcGeometryAgent::UpdateClothRenderableData() // FUNCTION: SHH 0x11121810 // FUNCTION: SHH360 0x82941080
 {
 	TRndClothDeferredJob* pJob = s_pClothJobs;
 	while (pJob)
@@ -747,14 +747,14 @@ void TRndProcGeometryAgent::UpdateClothRenderableData() // FUNCTION: SHH 0x11121
 
 			RND_PUSH_TIMER("ClothMeshLockVBuffer");
 			void* pVtxData = 0;
-			HRESULT result = pGeometry->m_pVtxStreams[streamIndex].m_pVertexBuffer->Lock(
-				pGeometry->m_pVtxStreams[streamIndex].m_vertexBufferOffset,
+#ifndef _XBOX
+			HRESULT result = pGeometry->m_pVtxStreams[streamIndex].m_pVertexBuffer->Lock(pGeometry->m_pVtxStreams[streamIndex].m_vertexBufferOffset,
 				pGeometry->m_pVtxStreams[streamIndex].m_vtxSize * pGeometry->m_numVtx, &pVtxData, D3DLOCK_NOOVERWRITE);
 			ASSERT(result == D3D_OK);
-
-
-
-
+#else
+			pGeometry->m_pVtxStreams[streamIndex].m_pVertexBuffer->Lock(0, 0, &pVtxData, 0);
+			pVtxData = static_cast<char*>(pVtxData) + pGeometry->m_pVtxStreams[streamIndex].m_vertexBufferOffset;
+#endif
 
 
 
@@ -766,11 +766,11 @@ void TRndProcGeometryAgent::UpdateClothRenderableData() // FUNCTION: SHH 0x11121
 
 
 			RND_PUSH_TIMER("ClothMeshSplatOrigVBuffer");
+#ifdef _XBOX
+			XMemCpy(pVtxData, pGeometry->m_pVtxStreams[0].m_pOriginalVtxData, pGeometry->m_pVtxStreams[0].m_originalVtxDataLength);
+#else
 			MemCpy(pVtxData, pGeometry->m_pVtxStreams[0].m_pOriginalVtxData, pGeometry->m_pVtxStreams[0].m_originalVtxDataLength);
-
-
-
-
+#endif
 
 
 
@@ -800,76 +800,76 @@ void TRndProcGeometryAgent::UpdateClothRenderableData() // FUNCTION: SHH 0x11121
 
 
 
+#ifdef _XBOX
+TProcessedSkinnedRenderable TRndProcGeometryAgent::GetSkinningMatrixVertexBuffer(TRndRenderable* renderable) // FUNCTION: SHH360 0x829411d0
+{
+	TProcessedSkinnedRenderable buffer;
+	buffer.renderable = renderable;
 
+	unsigned int key = reinterpret_cast<unsigned int>(renderable) >> 4;
+	THashNodeMulti<TProcessedSkinnedRenderable>* pNode = s_pSkinnedRenderablesProcessed->Find(key, buffer);
+	if (pNode)
+		return pNode->Get();
 
+	return buffer;
+}
 
 
 
+bool TRndProcGeometryAgent::MakeTemporarySkinningMatrixVertexBuffer(TProcessedSkinnedRenderable& resultBuffer, const TMatrix4* matrices, const unsigned int* indices, int size, int copyCount) // FUNCTION: SHH360 0x82941258
+{
+	if (!AllocateScratchSpace(size * 12 * sizeof(float), &resultBuffer.vbHandle, resultBuffer.vbOffset))
+		return false;
 
+	resultBuffer.numberOfMatrices = size;
 
+	WriteMatricesIntoSkinningMatrixVertexBuffer(resultBuffer, matrices, indices,
+		copyCount == -1 ? size : copyCount, 0);
 
 
+	return true;
 
+}
 
 
 
+void TRndProcGeometryAgent::WriteMatricesIntoSkinningMatrixVertexBuffer(TProcessedSkinnedRenderable& buffer, const TMatrix4* matrices, const unsigned int* indices, int count, int offset) // FUNCTION: SHH360 0x82940048
+{
+	ASSERT(buffer.numberOfMatrices >= count + offset);
 
+	void* pData;
+	buffer.vbHandle->Lock(0, 0, &pData, D3DLOCK_NOOVERWRITE);
 
+	float* pDst = reinterpret_cast<float*>(static_cast<char*>(pData) + buffer.vbOffset);
+	pDst += offset * 12;
 
 
+	for (unsigned int i = 0; i < count; ++i)
+	{
+		unsigned int index = i;
+		if (indices)
+			index = *indices++;
+		const TMatrix4& matrix = matrices[index];
 
+		*pDst++ = matrix.rx.x;
+		*pDst++ = matrix.ry.x;
+		*pDst++ = matrix.rz.x;
+		*pDst++ = matrix.rl.x;
 
+		*pDst++ = matrix.rx.y;
+		*pDst++ = matrix.ry.y;
+		*pDst++ = matrix.rz.y;
+		*pDst++ = matrix.rl.y;
 
+		*pDst++ = matrix.rx.z;
+		*pDst++ = matrix.ry.z;
+		*pDst++ = matrix.rz.z;
+		*pDst++ = matrix.rl.z;
+	}
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+	buffer.vbHandle->Unlock();
+}
+#endif
 
 
 
@@ -880,7 +880,7 @@ bool TRndProcGeometryAgent::CheckProcessed(TRndRenderable* pRenderable) // FUNCT
 
 
 
-void TRndProcGeometryAgent::Execute() // FUNCTION: SHH 0x11121a40 // STUB: SHH360 0x82942048
+void TRndProcGeometryAgent::Execute() // FUNCTION: SHH 0x11121a40 // FUNCTION: SHH360 0x82942048
 {
 	TRndSceneList* pFirstList = m_pInputLists[0];
 	bool bBlendShapesEnabled = !TRndDisplayManager::DebugRenderModeEnabled(static_cast<TRndDebugMode>(0x8000));
@@ -946,6 +946,10 @@ void TRndProcGeometryAgent::Execute() // FUNCTION: SHH 0x11121a40 // STUB: SHH36
 						{
 							ProcessClothMesh(pMesh);
 						}
+#ifdef _XBOX
+						if (flags & RND_GEOMETRY_SKINNED)
+							ProcessSkinning(pMesh);
+#endif
 						if (flags & 0x8000000)
 						{
 							ProcessCapsules(pMesh);
@@ -966,10 +970,6 @@ void TRndProcGeometryAgent::Execute() // FUNCTION: SHH 0x11121a40 // STUB: SHH36
 	m_currentIndex = 0;
 	m_maxIndex = 1;
 	ClearInputLists();
-
-
-
-
 
 
 
@@ -1058,3 +1058,17 @@ void TRndProcGeometryAgent::Execute() // FUNCTION: SHH 0x11121a40 // STUB: SHH36
 // FUNCTION: SHH360 0x82942888 ??_G?$THashMulti@PAUTRndModel@@@@QAAPAXI@Z
 // FUNCTION: SHH360 0x8293fdd8 ?InsertFence@D3DDevice@@QAAKXZ
 // FUNCTION: SHH360 0x8293fde0 ?BlockOnFence@D3DDevice@@QAAJK@Z
+// FUNCTION: SHH360 0x829404c8 ?Get@?$THashNodeMulti@UTProcessedSkinnedRenderable@@@@QAA?AUTProcessedSkinnedRenderable@@XZ
+// FUNCTION: SHH360 0x829407a0 ??0?$THashMulti@UTProcessedSkinnedRenderable@@@@QAA@P6APAXH@ZP6AXPAXH@Z_N@Z
+// FUNCTION: SHH360 0x82940840 ?SetDivisor@?$THashMulti@UTProcessedSkinnedRenderable@@@@QAAXI@Z
+// FUNCTION: SHH360 0x829408f8 ?Find@?$THashMulti@UTProcessedSkinnedRenderable@@@@QBAPAU?$THashNodeMulti@UTProcessedSkinnedRenderable@@@@IUTProcessedSkinnedRenderable@@@Z
+// FUNCTION: SHH360 0x82940ab0 ??0?$THashNodeMulti@UTProcessedSkinnedRenderable@@@@AAA@XZ
+// FUNCTION: SHH360 0x82940ac8 ??1?$THashNodeMulti@UTProcessedSkinnedRenderable@@@@AAA@XZ
+// FUNCTION: SHH360 0x829413a0 ?GetNewNode@?$THashMulti@UTProcessedSkinnedRenderable@@@@AAAPAU?$THashNodeMulti@UTProcessedSkinnedRenderable@@@@XZ
+// FUNCTION: SHH360 0x829414c8 ??_G?$THashNodeMulti@UTProcessedSkinnedRenderable@@@@AAAPAXI@Z
+// FUNCTION: SHH360 0x82941c58 ?Insert@?$THashMulti@UTProcessedSkinnedRenderable@@@@QAAXIUTProcessedSkinnedRenderable@@@Z
+// FUNCTION: SHH360 0x82941d90 ?FreeNode@?$THashMulti@UTProcessedSkinnedRenderable@@@@AAAXPAU?$THashNodeMulti@UTProcessedSkinnedRenderable@@@@@Z
+// FUNCTION: SHH360 0x829424e0 ?Clear@?$THashMulti@UTProcessedSkinnedRenderable@@@@QAAXXZ
+// FUNCTION: SHH360 0x82942598 ?Purge@?$THashMulti@UTProcessedSkinnedRenderable@@@@QAAXXZ
+// FUNCTION: SHH360 0x829427e8 ??1?$THashMulti@UTProcessedSkinnedRenderable@@@@QAA@XZ
+// FUNCTION: SHH360 0x829428e8 ??_G?$THashMulti@UTProcessedSkinnedRenderable@@@@QAAPAXI@Z

@@ -110,7 +110,7 @@ void TRndTextureProcedureManager::AttachSharedTextureProcedureList(TRndTexturePr
 
 }
 
-void TRndTextureProcedureManager::RemoveTextureProcedureList(TRndRenderable* renderable, TRndTextureProcedureList* list) // FUNCTION: SHH 0x11070d40 // STUB: SHH360 0x828883a0
+void TRndTextureProcedureManager::RemoveTextureProcedureList(TRndRenderable* renderable, TRndTextureProcedureList* list) // FUNCTION: SHH 0x11070d40 // FUNCTION: SHH360 0x828883a0
 {
 	if (!s_Instance.m_bInitialized)
 		return;
@@ -121,27 +121,27 @@ void TRndTextureProcedureManager::RemoveTextureProcedureList(TRndRenderable* ren
 		if (associations[i].renderable == renderable &&
 		    (associations[i].list == list || list == NULL))
 		{
+#ifdef _XBOX
+			associations[i].deleteMe = true;
+#else
 			--associations[i].list->m_ReferenceCount;
 			associations.Remove(i);
+#endif
 		}
 	}
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+#ifdef _XBOX
+	TCriticalSectionLocker lock(TCriticalSection::StdCriticalSection(RND_CRITSEC_PROCEDURALTEXTURESYSTEM));
+	TArray<Association>& newAssociations = GetInstance().m_NewAssociations;
+	for (int i = newAssociations.Length() - 1; i >= 0; --i)
+	{
+		if (newAssociations[i].renderable == renderable &&
+		    (newAssociations[i].list == list || list == NULL))
+			newAssociations.Remove(i);
+	}
+#endif
 }
+
 
 void TRndTextureProcedureManager::RegisterTextureProcedure(TRndTextureProcedure* procedure) // FUNCTION: SHH 0x11070e00 // FUNCTION: SHH360 0x82888580
 {
@@ -180,7 +180,7 @@ TRndTextureProcedureList* TRndTextureProcedureManager::GetTextureProcedureList(c
 	return NULL;
 }
 
-void TRndTextureProcedureManager::UpdateInternal() // FUNCTION: SHH 0x11070ec0 // STUB: SHH360 0x828868d0
+void TRndTextureProcedureManager::UpdateInternal() // FUNCTION: SHH 0x11070ec0 // FUNCTION: SHH360 0x828868d0
 {
 	ASSERT(s_Instance.m_bInitialized);
 	if (!s_Instance.m_bInitialized)
@@ -220,8 +220,7 @@ void TRndTextureProcedureManager::UpdateInternal() // FUNCTION: SHH 0x11070ec0 /
 
 
 
-
-
+#ifndef _XBOX
 	for (int i = s_Instance.m_Lists.Length() - 1; i >= 0; --i)
 	{
 		if (s_Instance.m_Lists[i]->m_ReferenceCount <= 0)
@@ -238,6 +237,7 @@ void TRndTextureProcedureManager::UpdateInternal() // FUNCTION: SHH 0x11070ec0 /
 			s_Instance.m_Procedures.Remove(i);
 		}
 	}
+#endif
 	for (TRndTextureProcedure** it = s_Instance.m_Procedures.Begin(); it != s_Instance.m_Procedures.End(); ++it)
 		(*it)->SetFlag(TRndTextureProcedure::VISIBLE_THIS_FRAME, false);
 
@@ -323,77 +323,77 @@ void TRndTextureProcedureManager::InstantiateTemplatesForModel(TRndModel* render
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-void TRndTextureProcedureManager::SynchronizeForMultithreadingInternal() // FUNCTION: SHH 0x11071670 // STUB: SHH360 0x82888d28
+void TRndTextureProcedureManager::SynchronizeForMultithreadingInternal() // FUNCTION: SHH 0x11071670 // FUNCTION: SHH360 0x82888d28
 {
+#ifdef _XBOX
+	if (!s_Instance.m_bInitialized)
+		return;
+
+
+	for (int i = 0; i < m_NewProcedures.Length(); ++i)
+		m_Procedures.Add(m_NewProcedures[i]);
+	m_NewProcedures.Clear();
+
+
+	for (int i = 0; i < m_NewLists.Length(); ++i)
+		m_Lists.Add(m_NewLists[i]);
+	m_NewLists.Clear();
+
+
+
+
+	for (int i = m_Associations.Length() - 1; i >= 0; --i)
+	{
+		if (m_Associations[i].deleteMe)
+		{
+			--m_Associations[i].list->m_ReferenceCount;
+			m_Associations.Remove(i);
+		}
+	}
+
+
+	for (int i = 0; i < m_NewAssociations.Length(); ++i)
+	{
+		++m_NewAssociations[i].list->m_ReferenceCount;
+		m_Associations.Add(m_NewAssociations[i]);
+	}
+	m_NewAssociations.Clear();
+
+
+
+
+
+
+	for (int i = 0; i < m_Lists.Length(); ++i)
+		m_Lists[i]->SynchronizeForMultithreading();
+
+
+
+	for (int i = s_Instance.m_Lists.Length() - 1; i >= 0; --i)
+	{
+		if (s_Instance.m_Lists[i]->m_ReferenceCount <= 0)
+		{
+			delete s_Instance.m_Lists[i];
+			s_Instance.m_Lists.Remove(i);
+		}
+	}
+
+
+	for (int i = s_Instance.m_Procedures.Length() - 1; i >= 0; --i)
+	{
+		if (s_Instance.m_Procedures[i]->GetReferenceCount() <= 0)
+		{
+			delete s_Instance.m_Procedures[i];
+			s_Instance.m_Procedures.Remove(i);
+		}
+	}
+
+
+
+	for (int i = m_Procedures.Length() - 1; i >= 0; --i)
+		m_Procedures[i]->SynchronizeForMultithreading();
+#endif
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 

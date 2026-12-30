@@ -1238,3 +1238,4 @@ TRndCamera* TRndCamera::CloneAndSynchronize() // FUNCTION: SHH 0x110e1a80 // FUN
 // FUNCTION: SHH360 0x832dfc10 static ??__Fs_IDPool@@YAXXZ
 // FUNCTION: SHH360 0x832dfc58 static ??__Fs_deferredCameraDeleteList@@YAXXZ
 // FUNCTION: SHH360 0x832dfc68 static ??__Fs_clonedCameras@@YAXXZ
+// FUNCTION: SHH360 0x8290c660 ?Alloc@?$TRndStructPool@UTRndCamera@@@@QAAPAUTRndCamera@@XZ

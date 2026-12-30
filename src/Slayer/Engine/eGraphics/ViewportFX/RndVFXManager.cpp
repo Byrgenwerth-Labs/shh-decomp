@@ -113,7 +113,7 @@ void TRndVFX::ShutDown() // FUNCTION: SHH 0x11160530 // FUNCTION: SHH360 0x8297f
 }
 
 
-void TRndVFX::PrepareAllForRendering() // FUNCTION: SHH 0x11160590 // STUB: SHH360 0x8297fb98
+void TRndVFX::PrepareAllForRendering() // FUNCTION: SHH 0x11160590 // FUNCTION: SHH360 0x8297fb98
 {
 	if (!TRndDisplayManager::DebugRenderModeEnabled(RND_DEBUGMODE_NOFULLSCREENFX))
 	{

@@ -1,18 +1,12 @@
 #include "../../Geometry/RndVtxFormat.h"
 #include "RndDriver_DX9.hpp"
+#ifdef _XBOX
+#include <new>
+#endif
 #include "../../../../Standard/StdMem_Track.h"
 #include "../../../../Standard/StdEndian.h"
 
-static D3DDECLTYPE s_attributeTypes[RND_VTXATTRIBUTESIZE_NUMTYPES] =
-{
-	D3DDECLTYPE_UNUSED, D3DDECLTYPE_FLOAT16_2, D3DDECLTYPE_UNUSED, D3DDECLTYPE_FLOAT16_4,
-	D3DDECLTYPE_FLOAT1, D3DDECLTYPE_FLOAT2, D3DDECLTYPE_FLOAT3, D3DDECLTYPE_FLOAT4,
-	D3DDECLTYPE_UNUSED, D3DDECLTYPE_UNUSED, D3DDECLTYPE_UNUSED, D3DDECLTYPE_UBYTE4,
-	D3DDECLTYPE_UNUSED, D3DDECLTYPE_SHORT2, D3DDECLTYPE_UNUSED, D3DDECLTYPE_SHORT4,
-	D3DDECLTYPE_D3DCOLOR, D3DDECLTYPE_UBYTE4N, D3DDECLTYPE_SHORT2N, D3DDECLTYPE_SHORT4N
-};
-
-static BYTE s_attributeUsage[RND_VTXATTRIBUTEUSAGE_NUMTYPES] =
+static BYTE gpUsageTranslationLookupTable[RND_VTXATTRIBUTEUSAGE_NUMTYPES] =
 {
 	0, 0, D3DDECLUSAGE_POSITION, D3DDECLUSAGE_COLOR, D3DDECLUSAGE_TEXCOORD,
 	D3DDECLUSAGE_BLENDINDICES, D3DDECLUSAGE_BLENDWEIGHT, D3DDECLUSAGE_NORMAL,
@@ -20,12 +14,18 @@ static BYTE s_attributeUsage[RND_VTXATTRIBUTEUSAGE_NUMTYPES] =
 	D3DDECLUSAGE_NORMAL, 0
 };
 
-
-
-
-
-
-
+#ifdef _XBOX
+static unsigned long gpTypeTranslationLookupTable[RND_VTXATTRIBUTESIZE_NUMTYPES] =
+#else
+static D3DDECLTYPE gpTypeTranslationLookupTable[RND_VTXATTRIBUTESIZE_NUMTYPES] =
+#endif
+{
+	D3DDECLTYPE_UNUSED, D3DDECLTYPE_FLOAT16_2, D3DDECLTYPE_UNUSED, D3DDECLTYPE_FLOAT16_4,
+	D3DDECLTYPE_FLOAT1, D3DDECLTYPE_FLOAT2, D3DDECLTYPE_FLOAT3, D3DDECLTYPE_FLOAT4,
+	D3DDECLTYPE_UNUSED, D3DDECLTYPE_UNUSED, D3DDECLTYPE_UNUSED, D3DDECLTYPE_UBYTE4,
+	D3DDECLTYPE_UNUSED, D3DDECLTYPE_SHORT2, D3DDECLTYPE_UNUSED, D3DDECLTYPE_SHORT4,
+	D3DDECLTYPE_D3DCOLOR, D3DDECLTYPE_UBYTE4N, D3DDECLTYPE_SHORT2N, D3DDECLTYPE_SHORT4N
+};
 
 
 
@@ -99,7 +99,7 @@ void TRndVtxFormat::ShutdownPlatformSpecific() // FUNCTION: SHH 0x11167840 // FU
 
 
 
-void TRndVtxFormat::ConvertToPlatformSpecific() // FUNCTION: SHH 0x11167880 // STUB: SHH360 0x82980ec8
+void TRndVtxFormat::ConvertToPlatformSpecific() // FUNCTION: SHH 0x11167880 // FUNCTION: SHH360 0x82980ec8
 {
 	unsigned short numD3DVtxElements = 1;
 	for (unsigned short i = 0; i < m_numVtxAttributes; ++i)
@@ -132,11 +132,15 @@ void TRndVtxFormat::ConvertToPlatformSpecific() // FUNCTION: SHH 0x11167880 // S
 		}
 		else
 		{
-			unsigned long type = s_attributeTypes[m_pVtxAttributes[i].m_size];
-			unsigned long usage = s_attributeUsage[m_pVtxAttributes[i].m_usage];
+			unsigned long type = gpTypeTranslationLookupTable[m_pVtxAttributes[i].m_size];
+			unsigned long usage = gpUsageTranslationLookupTable[m_pVtxAttributes[i].m_usage];
 			pD3DVtxElements[numD3DVtxElementsAdded].Stream = currentStreamIdx;
 			pD3DVtxElements[numD3DVtxElementsAdded].Offset = currentOffset;
+#ifdef _XBOX
+			pD3DVtxElements[numD3DVtxElementsAdded].Type = type;
+#else
 			pD3DVtxElements[numD3DVtxElementsAdded].Type = BYTE(type);
+#endif
 			pD3DVtxElements[numD3DVtxElementsAdded].Method = D3DDECLMETHOD_DEFAULT;
 			pD3DVtxElements[numD3DVtxElementsAdded].Usage = BYTE(usage);
 			if (usage == D3DDECLUSAGE_TEXCOORD)
@@ -279,10 +283,6 @@ void TRndVtxFormat::ConvertToPlatformSpecific() // FUNCTION: SHH 0x11167880 // S
 
 
 
-
-
-
-
 }
 
 
@@ -306,7 +306,7 @@ static inline void SwapVertexDwordEndian(unsigned char* p)
 	p[2] = byte;
 }
 
-unsigned int TRndVtxFormat::SwapVertexStreamEndian(void* streamVx) // FUNCTION: SHH 0x11167bf0 // STUB: SHH360 0x82981168
+unsigned int TRndVtxFormat::SwapVertexStreamEndian(void* streamVx) // FUNCTION: SHH 0x11167bf0 // FUNCTION: SHH360 0x82981168
 {
 	unsigned char* pData = static_cast<unsigned char*>(streamVx);
 	for (unsigned short i = 0; i < m_numVtxAttributes; ++i)
@@ -315,8 +315,12 @@ unsigned int TRndVtxFormat::SwapVertexStreamEndian(void* streamVx) // FUNCTION: 
 			|| m_pVtxAttributes[i].m_usage == RND_VTXATTRIBUTEUSAGE_UNKNOWN)
 			continue;
 
-		D3DDECLTYPE type = s_attributeTypes[m_pVtxAttributes[i].m_size];
-		unsigned int usage = s_attributeUsage[m_pVtxAttributes[i].m_usage];
+#ifdef _XBOX
+		unsigned long type = gpTypeTranslationLookupTable[m_pVtxAttributes[i].m_size];
+#else
+		D3DDECLTYPE type = gpTypeTranslationLookupTable[m_pVtxAttributes[i].m_size];
+#endif
+		unsigned int usage = gpUsageTranslationLookupTable[m_pVtxAttributes[i].m_usage];
 		switch (type)
 		{
 		case D3DDECLTYPE_FLOAT16_2:
@@ -409,10 +413,6 @@ unsigned int TRndVtxFormat::SwapVertexStreamEndian(void* streamVx) // FUNCTION: 
 		}
 	}
 	return pData - static_cast<unsigned char*>(streamVx);
-
-
-
-
 
 
 

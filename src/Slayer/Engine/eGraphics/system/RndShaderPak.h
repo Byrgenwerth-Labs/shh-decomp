@@ -63,7 +63,11 @@ private:
 
 int CompareRefList(const TRefFile** ppFile1, const TRefFile** ppFile2);
 extern char szConvertBuffer[128];
+#ifdef _XBOX
+extern const char* s_shaderPakFile;
+#else
 extern const char* const s_shaderPakFile;
 extern const char* const s_shaderPakFileLOW;
+#endif
 
 #endif

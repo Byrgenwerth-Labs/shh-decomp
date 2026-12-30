@@ -12,39 +12,55 @@
 #endif
 #include "../Geometry/RndRenderable.h"
 bool (*TRndDeviceManager::RayTrace)(const TVector&, const TVector&);
-float TRndDeviceManager::s_currentTimeMs;
-float TRndDeviceManager::s_currentTimeSecs;
+float TRndDeviceManager::s_currentTimeMs; float TRndDeviceManager::s_currentTimeSecs;
 float TRndDeviceManager::s_currentTimeDeltaMs;
-float TRndDeviceManager::s_currentTimeDeltaSecs;
 float TRndDeviceManager::s_gammaAdjustment;
 float TRndDeviceManager::s_lastGammaAdjNeg1To1;
 unsigned int TRndDeviceManager::s_renderThreadID;
 unsigned int TRndDeviceManager::s_ownerThreadID;
 volatile bool TRndDeviceManager::s_bActivated = true; // volatile: retail decorated name and X360 type
 unsigned int g_renderThreadID; unsigned int g_loadingThreadID;
-unsigned int g_mainThreadID; float TRndDeviceManager::s_absToVirtualWidthScale = 1.0f; float TRndDeviceManager::s_absToVirtualHeightScale = 1.0f; volatile bool TRndDeviceManager::s_renderTargetsWereReset = true; bool TRndDeviceManager::s_bEnableMovieSynchronization = true; char TRndDeviceManager::s_shaderPath[272]; bool TRndDeviceManager::s_bInitialized; volatile bool TRndDeviceManager::s_resetRenderTargets; bool TRndDeviceManager::s_bDoingSafeDelete; bool TRndDeviceManager::s_bReadyForRendering; TRndDeviceManagerParams TRndDeviceManager::s_clientParams; // volatile: retail decorated name (0_NC)
-static bool s_bOwnerThreadIsMainThread;
-static TSynchronizationEvent* s_pThreadSync;
-static TThread* s_pMovieThreadHandle;
-static TSynchronizationEvent* s_pMovieThreadStart;
-static TSynchronizationEvent* s_pMovieThreadSync;
-static bool s_bMovieThreadActive;
-static volatile bool s_bShuttingDownMoviePlayer; // volatile: X360 PDB
-static bool s_bMapUnloading; // name inferred: set while OnMapUnload runs; BeginFrame skips movie compositing then
+unsigned int g_mainThreadID; float TRndDeviceManager::s_absToVirtualWidthScale = 1.0f; float TRndDeviceManager::s_absToVirtualHeightScale = 1.0f; bool TRndDeviceManager::s_bEnableMovieSynchronization = true; char TRndDeviceManager::s_shaderPath[272]; bool TRndDeviceManager::s_bInitialized; bool TRndDeviceManager::s_bDoingSafeDelete; bool TRndDeviceManager::s_bReadyForRendering; TRndDeviceManagerParams TRndDeviceManager::s_clientParams;
+float TRndDeviceManager::s_currentTimeDeltaSecs = 0.0f;
+#ifdef _XBOX
+bool TRndDeviceManager::s_renderTargetsWereReset = true;
+static bool s_bDisableRendering = false; static bool s_bRenderThreadActive = false;
+static volatile bool s_bShuttingDown = false; // volatile: X360 PDB
+#else
+volatile bool TRndDeviceManager::s_renderTargetsWereReset = true; volatile bool TRndDeviceManager::s_resetRenderTargets; // volatile: PC decorated names (0_NC)
+#endif
+static bool s_bMovieThreadActive = false;
 enum { RND_MAX_END_FRAME_CALLBACKS = 3 };
-void (*TRndDeviceManager::s_EndFrameCallbacks[3])();
-int TRndDeviceManager::s_numEndFrameCallbacks;
+void (*TRndDeviceManager::s_EndFrameCallbacks[3])() = { NULL };
+int TRndDeviceManager::s_numEndFrameCallbacks = 0;
+#ifdef _XBOX
+static TThread* s_pThreadHandle = NULL; static TSynchronizationEvent* s_pThreadStart = NULL;
+#endif
+static TSynchronizationEvent* s_pThreadSync = NULL;
+static unsigned int s_deleteListIndex = 0;
+static TThread* s_pMovieThreadHandle = NULL;
+static TSynchronizationEvent* s_pMovieThreadStart = NULL;
+static TSynchronizationEvent* s_pMovieThreadSync = NULL;
+static volatile bool s_bShuttingDownMoviePlayer = false; // volatile: X360 PDB
+static bool s_bEnableStreamingSynchronization = false;
+static bool s_bMapUnloading;
+#ifdef _XBOX
+unsigned int g_currentOwnerThreadID = 0;
+enum { RND_DEFERRED_DEAD_LISTS = 4 };
+#else
+enum { RND_DEFERRED_DEAD_LISTS = 1 };
+#endif
 #include "../../../Standard/StdCriticalSection.h"
 #include "../../../Standard/StdDynArray.h"
-static TArray<TRndRenderable*> s_deadRenderables;
-enum { RND_DEFERRED_DEAD_LISTS = 1 };
-static TArray<TRndRenderable*> s_deferredDeadRenderables[RND_DEFERRED_DEAD_LISTS];
-static unsigned int s_deferredDeadRenderableIndex;
+static TArray<TRndRenderable*> s_pendingDeadList;
+static TArray<TRndRenderable*> s_deleteList[RND_DEFERRED_DEAD_LISTS];
 // The PC-only device lock precedes the renderer categories in STD_CRITSEC_CATEGORY.
 #ifdef _XBOX
 static const STD_CRITSEC_CATEGORY RND_CRITSEC_RENDERABLEDEADLIST = static_cast<STD_CRITSEC_CATEGORY>(24);
+static const STD_CRITSEC_CATEGORY RND_CRITSEC_DEFERREDDEADLIST = static_cast<STD_CRITSEC_CATEGORY>(22);
 #else
 static const STD_CRITSEC_CATEGORY RND_CRITSEC_RENDERABLEDEADLIST = STD_CRITSEC_RENDERABLEDEADLIST;
+static const STD_CRITSEC_CATEGORY RND_CRITSEC_DEFERREDDEADLIST = static_cast<STD_CRITSEC_CATEGORY>(23);
 #endif
 #include "../Components/rndWeatherFog.h"
 #include "../Components/rndWeatherParticleFog.h"
@@ -105,7 +121,6 @@ static const STD_CRITSEC_CATEGORY RND_CRITSEC_RENDERABLEDEADLIST = STD_CRITSEC_R
 #include "../particles/FXParticleInstance.h"
 #include "../platform_specific/dx9/RndProfile_DX9.hpp"
 // The PC renderer guards the deferred-deletion lists with category 23.
-static const STD_CRITSEC_CATEGORY STD_CRITSEC_DEFERREDDEADLIST_PC = static_cast<STD_CRITSEC_CATEGORY>(23);
 #include "../../../StdGlobal/EGInterface.h"
 #include "../../../StdGlobal/StdGlobalParams.h"
 #include "../../../StdGlobal/StdGlobalStream.h"
@@ -140,10 +155,6 @@ bool DummyCollisionCallback(const TVector& srcPos, const TVector& destPos) // FU
 #include "../Geometry/RndGeometry.h"
 void VerifyStructSizesCorrect() // FUNCTION: SHH 0x11145d80 // FUNCTION: SHH360 0x82964820
 {
-
-
-
-
 	unsigned int sizeofFloat = sizeof(float);
 	unsigned int sizeofUlong = sizeof(unsigned long);
 	unsigned int sizeofSlong = sizeof(signed long);
@@ -151,7 +162,6 @@ void VerifyStructSizesCorrect() // FUNCTION: SHH 0x11145d80 // FUNCTION: SHH360 
 	unsigned int sizeofSShort = sizeof(signed short);
 	unsigned int sizeofByte = sizeof(unsigned char);
 	unsigned int sizeofBool = sizeof(bool);
-
 	unsigned int sizeofTArray = sizeof(TArray<int>);
 	unsigned int sizeofTIDString = sizeof(TIDString);
 	unsigned int sizeofTResource = sizeof(TResource<TRndModel>);
@@ -160,7 +170,6 @@ void VerifyStructSizesCorrect() // FUNCTION: SHH 0x11145d80 // FUNCTION: SHH360 
 	unsigned int sizeofTBoundBox = sizeof(TBoundBox);
 	unsigned int sizeofTBoundSphere = sizeof(TBoundSphere);
 	unsigned int sizeofTRndBlendVector = sizeof(TRndBlendVector);
-
 	unsigned int sizeofTRndRenderableType = sizeof(TRndRenderableType);
 	unsigned int sizeofTRndSMData = sizeof(TRndSMData);
 	unsigned int sizeofTRndConvexHull = sizeof(TRndConvexHull);
@@ -173,7 +182,6 @@ void VerifyStructSizesCorrect() // FUNCTION: SHH 0x11145d80 // FUNCTION: SHH360 
 	unsigned int sizeofTRndThreadSafeMergeableFlags16 = sizeof(TRndThreadSafeMergeableFlags<unsigned short>);
 	unsigned int sizeofTRndThreadSafeMergeableFlags32 = sizeof(TRndThreadSafeMergeableFlags<unsigned int>);
 	unsigned int sizeofTRndVisualHintManager = sizeof(TRndVisualHintManager);
-
 	unsigned int sizeofTRndVtxStream = sizeof(TRndVtxStream);
 	unsigned int sizeofTRndVtxAttribute = sizeof(TRndVtxAttribute);
 	unsigned int sizeofTRndVtxFormat = sizeof(TRndVtxFormat);
@@ -187,14 +195,6 @@ void VerifyStructSizesCorrect() // FUNCTION: SHH 0x11145d80 // FUNCTION: SHH360 
 	unsigned int sizeofTRndMeshDynamic = sizeof(TRndMeshDynamic);
 	unsigned int sizeofTRndMeshRef = sizeof(TRndMeshRef);
 	unsigned int sizeofTRndModel = sizeof(TRndModel);
-
-
-
-
-
-
-
-
 	ASSERTMSG(sizeofFloat == 4, "The Float datatype changed in size. Its used in mem images and the size change will invalidate them");
 	ASSERTMSG(sizeofUlong == 4, "The Ulong datatype changed in size. Its used in mem images and the size change will invalidate them");
 	ASSERTMSG(sizeofSlong == 4, "The Slong datatype changed in size. Its used in mem images and the size change will invalidate them");
@@ -336,11 +336,11 @@ bool TRndDeviceManager::Init(const TRndDeviceManagerParams& params, TRndWindowMa
 	s_currentTimeDeltaMs = 0.0f;
 	s_renderThreadID = 0;
 	s_bDoingSafeDelete = false;
-	s_deferredDeadRenderableIndex = 0;
+	s_deleteListIndex = 0;
 
-	s_deadRenderables.Reserve(64);
+	s_pendingDeadList.Reserve(64);
 	for (int i = 0; i < RND_DEFERRED_DEAD_LISTS; ++i)
-		s_deferredDeadRenderables[i].Reserve(64);
+		s_deleteList[i].Reserve(64);
 
 
 
@@ -477,22 +477,22 @@ bool TRndDeviceManager::Init(const TRndDeviceManagerParams& params, TRndWindowMa
 void TRndDeviceManager::AddDeadRenderable(TRndRenderable* pRenderable) // FUNCTION: SHH 0x111476d0 // FUNCTION: SHH360 0x82966278
 {
 	TCriticalSectionLocker lock(TCriticalSection::StdCriticalSection(RND_CRITSEC_RENDERABLEDEADLIST));
-	s_deadRenderables.Add(pRenderable);
+	s_pendingDeadList.Add(pRenderable);
 
 }
 
-void TRndDeviceManager::DeleteDeadRenderables() // FUNCTION: SHH 0x11147740 // STUB: SHH360 0x829662c8
+void TRndDeviceManager::DeleteDeadRenderables() // FUNCTION: SHH 0x11147740 // FUNCTION: SHH360 0x829662c8
 {
 	TCriticalSectionLocker lock(TCriticalSection::StdCriticalSection(RND_CRITSEC_RENDERABLEDEADLIST));
 
-	s_deferredDeadRenderableIndex = (s_deferredDeadRenderableIndex + 1) & (RND_DEFERRED_DEAD_LISTS - 1);
+	s_deleteListIndex = (s_deleteListIndex + 1) & (RND_DEFERRED_DEAD_LISTS - 1);
 
-	unsigned int numEntries = s_deadRenderables.Length();
+	unsigned int numEntries = s_pendingDeadList.Length();
 	unsigned int numDeleted = 0;
 	unsigned int numSeen = 0;
 	for (unsigned int i = 0; i < numEntries; ++i)
 	{
-		TRndRenderable* pRenderable = s_deadRenderables.At(i);
+		TRndRenderable* pRenderable = s_pendingDeadList.At(i);
 
 		if (pRenderable)
 		{
@@ -502,8 +502,8 @@ void TRndDeviceManager::DeleteDeadRenderables() // FUNCTION: SHH 0x11147740 // S
 			{
 				++numDeleted;
 
-				s_deferredDeadRenderables[s_deferredDeadRenderableIndex].Add(pRenderable);
-				s_deadRenderables.At(i) = 0;
+				s_deleteList[s_deleteListIndex].Add(pRenderable);
+				s_pendingDeadList.At(i) = 0;
 			}
 		}
 	}
@@ -511,65 +511,65 @@ void TRndDeviceManager::DeleteDeadRenderables() // FUNCTION: SHH 0x11147740 // S
 
 
 	if (numDeleted == numSeen)
-		s_deadRenderables.Clear();
+		s_pendingDeadList.Clear();
 }
 
 
-static void DeleteDeferredDeadRenderables() // FUNCTION: SHH 0x11147d70 static DeleteDeferredDeadRenderables
+static void DeleteDeferredDeadRenderables() // FUNCTION: SHH 0x11147d70 static DeleteDeferredDeadRenderables // FUNCTION: SHH360 0x829656c8 static DeleteDeferredDeadRenderables
 {
 
-	TArray<TRndRenderable*>& deadList = s_deferredDeadRenderables[(s_deferredDeadRenderableIndex + 1) & (RND_DEFERRED_DEAD_LISTS - 1)];
+	TArray<TRndRenderable*>& deadList = s_deleteList[(s_deleteListIndex + 1) & (RND_DEFERRED_DEAD_LISTS - 1)];
 
 
 
 
 
 	unsigned int numEntries = deadList.Length();
-	TCriticalSection::StdCriticalSection(STD_CRITSEC_DEFERREDDEADLIST_PC).Enter();
+	TCriticalSection::StdCriticalSection(RND_CRITSEC_DEFERREDDEADLIST).Enter();
 	for (unsigned int i = 0; i < numEntries; ++i)
 	{
 		delete deadList.At(i);
 	}
 
-	TCriticalSection::StdCriticalSection(STD_CRITSEC_DEFERREDDEADLIST_PC).Exit();
+	TCriticalSection::StdCriticalSection(RND_CRITSEC_DEFERREDDEADLIST).Exit();
 
 	deadList.Clear();
 }
 
 
-void TRndDeviceManager::SetOwnerThread() // FUNCTION: SHH 0x11147870 // STUB: SHH360 0x82964828
+void TRndDeviceManager::SetOwnerThread() // FUNCTION: SHH 0x11147870 // FUNCTION: SHH360 0x82964828
 {
+#ifdef _XBOX
+	if (s_bRenderThreadActive)
+	{
+		s_pThreadSync->WaitDone();
+		s_pThreadSync->Reset();
+		TRndScene::PostProcessRenderListsForMultiThreading(s_ownerThreadID);
+		s_bRenderThreadActive = false;
+	}
+	g_currentOwnerThreadID = Threading_GetCurrentThreadId();
+
+	if (s_bMovieThreadActive)
+	{
+		s_pMovieThreadSync->WaitDone();
+		s_pMovieThreadSync->Reset();
+		s_bMovieThreadActive = false;
+	}
+
+	s_ownerThreadID = Threading_GetCurrentThreadId();
+	if (s_ownerThreadID == g_mainThreadID || s_ownerThreadID == g_loadingThreadID)
+#else
 	s_renderThreadID = Threading_GetCurrentThreadId();
 	s_ownerThreadID = Threading_GetCurrentThreadId();
 	if (s_ownerThreadID == g_mainThreadID)
+#endif
 	{
-		s_bOwnerThreadIsMainThread = true;
+		s_bEnableStreamingSynchronization = true;
 	}
 	else
 	{
-		s_bOwnerThreadIsMainThread = false;
+		s_bEnableStreamingSynchronization = false;
 	}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
@@ -631,12 +631,12 @@ bool TRndDeviceManager::BeginFrame() // FUNCTION: SHH 0x111478b0 // STUB: SHH360
 
 
 	ASSERT(IsActivated()==TRUE);
-	if (IStandard->base.pIF->Stream() && s_bOwnerThreadIsMainThread)
+	if (IStandard->base.pIF->Stream() && s_bEnableStreamingSynchronization)
 		IStandard->base.pIF->Stream()->SynchronizeWithRender();
-	if (s_bOwnerThreadIsMainThread)
+	if (s_bEnableStreamingSynchronization)
 		TRndLight::SychronizeRenderableAssociation();
 	TRndLight::DeleteDeferredLights();
-	if (s_bOwnerThreadIsMainThread)
+	if (s_bEnableStreamingSynchronization)
 		TRndShadowMapAgent::SynchronizeRegisteredProjectors();
 	TRndCamera::DeleteDeferredCameras();
 	DeleteDeadRenderables();
@@ -782,13 +782,15 @@ void TRndDeviceManager::RemoveEndFrameCallback(void (*pCallback)()) // FUNCTION:
 	}
 }
 
-bool TRndDeviceManager::EndFrame() // FUNCTION: SHH 0x11147cd0 // STUB: SHH360 0x82964ae8
+bool TRndDeviceManager::EndFrame() // FUNCTION: SHH 0x11147cd0 // FUNCTION: SHH360 0x82964ae8
 {
 	Mem_PushCategory("UNKNOWN", MEMORYGROUP_RENDERER_SYSTEM);
 	s_bReadyForRendering = false;
+#ifndef _XBOX
 	DeleteDeferredDeadRenderables();
 	TRndMoviePlayer::DeleteDeferredTextures();
 	TRndProfile::OutputStats();
+#endif
 	TRndStackPool::Clear();
 	TRndImmGeometry::SwapBuffers();
 	TRndScene::CleanAll();
@@ -798,8 +800,16 @@ bool TRndDeviceManager::EndFrame() // FUNCTION: SHH 0x11147cd0 // STUB: SHH360 0
 			s_EndFrameCallbacks[i]();
 	}
 	Mem_PopCategory("UNKNOWN");
+#ifdef _XBOX
+	s_pMovieThreadStart->Set();
+	s_bMovieThreadActive = true;
+	s_pThreadStart->Set();
+	s_bRenderThreadActive = true;
+	s_renderTargetsWereReset = false;
+#else
 	s_renderTargetsWereReset = s_resetRenderTargets;
 	s_resetRenderTargets = false;
+#endif
 	return true;
 }
 
@@ -820,35 +830,25 @@ bool TRndDeviceManager::EndFrame() // FUNCTION: SHH 0x11147cd0 // STUB: SHH360 0
 
 
 
-
-
-
-
-
-
-
-
-
-
-static void SyncRenderThreads() // FUNCTION: SHH 0x11147fe0 static SyncRenderThreads
+static void SyncRenderThreads() // FUNCTION: SHH 0x11147fe0 static SyncRenderThreads // FUNCTION: SHH360 0x82964bb0 static SyncRenderThreads
 {
-	// The PC build renders on the calling thread, so there is nothing to synchronise.
+#ifdef _XBOX
+	if (s_bRenderThreadActive)
+	{
+		s_pThreadSync->WaitDone();
+		s_pThreadSync->Reset();
 
+		s_bRenderThreadActive = false;
+	}
 
+	if (s_bMovieThreadActive)
+	{
+		s_pMovieThreadSync->WaitDone();
+		s_pMovieThreadSync->Reset();
 
-
-
-
-
-
-
-
-
-
-
-
-
-
+		s_bMovieThreadActive = false;
+	}
+#endif
 
 
 
@@ -856,16 +856,16 @@ static void SyncRenderThreads() // FUNCTION: SHH 0x11147fe0 static SyncRenderThr
 }
 
 
-bool RenderablesPendingDeletion() // FUNCTION: SHH 0x11147e20 // STUB: SHH360 0x82965628
+bool RenderablesPendingDeletion() // FUNCTION: SHH 0x11147e20 // FUNCTION: SHH360 0x82965628
 {
 	TCriticalSectionLocker lock(TCriticalSection::StdCriticalSection(RND_CRITSEC_RENDERABLEDEADLIST));
 
-	if (s_deadRenderables.Length() > 0)
+	if (s_pendingDeadList.Length() > 0)
 		return true;
 
 	for (int i = 0; i < RND_DEFERRED_DEAD_LISTS; ++i)
 	{
-		if (s_deferredDeadRenderables[i].Length() > 0)
+		if (s_deleteList[i].Length() > 0)
 			return true;
 	}
 
@@ -1189,11 +1189,13 @@ unsigned long BinkVideoThread(void* pData) // FUNCTION: SHH 0x11148010 // STUB: 
 
 
 
-void TRndDeviceManager::ShutdownMovieThread() // FUNCTION: SHH 0x11148020 // STUB: SHH360 0x82964e90
+void TRndDeviceManager::ShutdownMovieThread() // FUNCTION: SHH 0x11148020 // FUNCTION: SHH360 0x82964e90
 {
 	if (s_pMovieThreadHandle)
 	{
+#ifndef _XBOX
 		s_pMovieThreadStart->Set();
+#endif
 		s_pMovieThreadSync->WaitDone();
 		s_pMovieThreadSync->Reset();
 		s_bShuttingDownMoviePlayer = true;
@@ -1259,19 +1261,17 @@ void TRndDeviceManager::ShutdownMovieThread() // FUNCTION: SHH 0x11148020 // STU
 
 
 
-
-
-
-void TRndDeviceManager::ShutdownMovieSystem() // FUNCTION: SHH 0x11148080 // STUB: SHH360 0x82964f08
+void TRndDeviceManager::ShutdownMovieSystem() // FUNCTION: SHH 0x11148080 // FUNCTION: SHH360 0x82964f08
 {
+#ifndef _XBOX
 	ASSERT(s_bMovieThreadActive == FALSE);
+#endif
 	TRndPlaybackInterface::Shutdown();
 	TRndMoviePlayer::Shutdown();
 }
 
 bool TRndDeviceManager::ShutDown() // FUNCTION: SHH 0x111480d0 // STUB: SHH360 0x829667e8
 {
-
 
 	ASSERTMSG(s_bInitialized==TRUE, TString("Renderer was attempted to be shutdown without being initialized first (or was already shutdown)"));
 	if (!s_bInitialized)
@@ -1286,7 +1286,7 @@ bool TRndDeviceManager::ShutDown() // FUNCTION: SHH 0x111480d0 // STUB: SHH360 0
 	for (unsigned int i = 0; i < RND_DEFERRED_DEAD_LISTS; ++i)
 	{
 		DeleteDeferredDeadRenderables();
-		s_deferredDeadRenderableIndex = (s_deferredDeadRenderableIndex + 1) & (RND_DEFERRED_DEAD_LISTS - 1);
+		s_deleteListIndex = (s_deleteListIndex + 1) & (RND_DEFERRED_DEAD_LISTS - 1);
 	}
 	TRndVFX::ShutDown();
 	TRndImmGeometry::ShutDown();
@@ -1309,9 +1309,9 @@ bool TRndDeviceManager::ShutDown() // FUNCTION: SHH 0x111480d0 // STUB: SHH360 0
 	TRndCamID::Shutdown();
 	TRndVtxFormat::ShutDown();
 	TRndMemImage::Shutdown();
-	s_deadRenderables.Reset();
+	s_pendingDeadList.Reset();
 	for (int j = 0; j < RND_DEFERRED_DEAD_LISTS; ++j)
-		s_deferredDeadRenderables[j].Reset();
+		s_deleteList[j].Reset();
 	TRndHeap::ShutdownPreAllocated();
 	return true;
 }
@@ -1359,13 +1359,13 @@ bool TRndDeviceManager::ShutDown() // FUNCTION: SHH 0x111480d0 // STUB: SHH360 0
 
 
 
-bool TRndDeviceManager::IsActivated() // FUNCTION: SHH 0x11148300 // STUB: SHH360 0x82964f30
+bool TRndDeviceManager::IsActivated() // FUNCTION: SHH 0x11148300 // FUNCTION: SHH360 0x82964f30
 {
+#ifdef _XBOX
+	return true;
+#else
 	return s_bActivated;
-
-
-
-
+#endif
 }
 
 
@@ -1662,11 +1662,7 @@ void TRndDeviceManager::GetGammaRamp(TRndGammaRamp& output) // FUNCTION: SHH 0x1
 
 
 
-
-
-
-
-void TRndDeviceManager::LoadShaders() // FUNCTION: SHH 0x11148590 // STUB: SHH360 0x82965430
+void TRndDeviceManager::LoadShaders() // FUNCTION: SHH 0x11148590 // FUNCTION: SHH360 0x82965430
 {
 	TRndDisplayManager::LoadShaders();
 	TRndMaterial_Specular::LoadShaders();
@@ -1707,15 +1703,15 @@ void TRndDeviceManager::LoadShaders() // FUNCTION: SHH 0x11148590 // STUB: SHH36
 	TRndTextureOperator_OverrideModelRenderToTexture::LoadShaders();
 	TRndTextureProcedure_DynamicWater::LoadShaders();
 	TRndMoviePlayer::LoadShaders();
+#ifdef _XBOX
+	TRndMotionBlurAgent::LoadShaders();
+#endif
 	TRndRadianceAgent::LoadShaders();
 	TRndVolumetricAgent::LoadShaders();
 	TRndReflectionAgent::LoadShaders();
-
-
-
 }
 
-void TRndDeviceManager::UnloadShaders() // FUNCTION: SHH 0x11148670 // STUB: SHH360 0x829654f8
+void TRndDeviceManager::UnloadShaders() // FUNCTION: SHH 0x11148670 // FUNCTION: SHH360 0x829654f8
 {
 	TRndDisplayManager::UnloadShaders();
 	TRndMaterial_Specular::UnloadShaders();
@@ -1756,12 +1752,12 @@ void TRndDeviceManager::UnloadShaders() // FUNCTION: SHH 0x11148670 // STUB: SHH
 	TRndTextureOperator_OverrideModelRenderToTexture::UnloadShaders();
 	TRndTextureProcedure_DynamicWater::UnloadShaders();
 	TRndMoviePlayer::UnloadShaders();
+#ifdef _XBOX
+	TRndMotionBlurAgent::UnloadShaders();
+#endif
 	TRndRadianceAgent::UnloadShaders();
 	TRndVolumetricAgent::UnloadShaders();
 	TRndReflectionAgent::UnloadShaders();
-
-
-
 }
 
 void TRndDeviceManager::LoadStartupShaders() // FUNCTION: SHH 0x11148750 // FUNCTION: SHH360 0x829655c0

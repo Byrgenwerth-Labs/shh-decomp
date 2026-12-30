@@ -1749,3 +1749,6 @@ bool TRndProjectorLight::GenerateVisibleFrustumGeometry(TRndConvexHull& cameraHu
 // FUNCTION: SHH360 0x832dfcb8 static ??__Fs_deferredLightAssociationRemoveList@@YAXXZ
 // FUNCTION: SHH360 0x832dfcc8 static ??__Fs_clonedPixelLights@@YAXXZ
 // FUNCTION: SHH360 0x832dfcd8 static ??__Fs_clonedProjectorLights@@YAXXZ
+// FUNCTION: SHH360 0x829144d0 ?Alloc@?$TRndStructPool@UTRndProjectorLight@@@@QAAPAUTRndProjectorLight@@XZ
+// FUNCTION: SHH360 0x829145f8 ?Alloc@?$TRndStructPool@UTRndPixelLight@@@@QAAPAUTRndPixelLight@@XZ
+// FUNCTION: SHH360 0x82916b50 ??0TRndAtlas@@QAA@ABU0@@Z

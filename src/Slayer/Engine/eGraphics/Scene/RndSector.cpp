@@ -971,17 +971,17 @@ bool TRndSector::LoadFromArchive(TArchive& archive, TResource<TRndModel>* pModel
 	return true;
 }
 enum { STDFILE_SUCCESS = 0 };
-bool TRndSector::LoadFromFile(const char* filename, TResource<TRndModel>* pModelList) // FUNCTION: SHH 0x110f9a90 // STUB: SHH360 0x82923408
+bool TRndSector::LoadFromFile(const char* filename, TResource<TRndModel>* pModelList) // FUNCTION: SHH 0x110f9a90 // FUNCTION: SHH360 0x82923408
 {
 	const TStdFileHandle* fileHandle = StdFile::Open(ReadAccess, filename, false);
 	ASSERTMSG(StdFile::GetError(fileHandle) == STDFILE_SUCCESS, TString("Couldnt open sector file"));
 	TArchiveReadFile tArchive(fileHandle, false);
+#ifdef _XBOX
+	tArchive.SetRequiresEndianSwap(true);
+#endif
 	LoadFromArchive(tArchive, pModelList);
 	StdFile::Close(fileHandle);
 	return true;
-
-
-
 
 
 
@@ -1415,9 +1415,9 @@ void TRndSector::MarkForDeletion() // FUNCTION: SHH 0x110faf60 // FUNCTION: SHH3
 
 
 }
-
-
-
+#ifdef _XBOX
+#include "../RndTimers.h"
+#endif
 void TRndSector::AdjustAmbientLight(const TRGB& ambTint, const TRGB& ambAdd) // FUNCTION: SHH 0x110fafc0 // FUNCTION: SHH360 0x8291f078
 {
 	if (ambTint != TRGB(1.0f, 1.0f, 1.0f) || ambAdd != TRGB(0.0f, 0.0f, 0.0f))
@@ -1449,86 +1449,86 @@ void TRndSector::CalculateLODAndBlendScale(const TMatrix4& camMtx, const float v
 }
 
 
-void TRndSector::SynchronizeForMultiThreading() // FUNCTION: SHH 0x110fb1c0 // STUB: SHH360 0x82920070
+void TRndSector::SynchronizeForMultiThreading() // FUNCTION: SHH 0x110fb1c0 // FUNCTION: SHH360 0x82920070
 {
+#ifdef _XBOX
+	RND_PUSH_TIMER("Sync_Sector");
 
 
 
+	TResource<TRndModel>* pModel = m_pModels;
+	unsigned int numModels = m_numModels;
 
+	TRndModel* pCurrent = pModel[0].GetPtr(); // The prototype assumes at least one model.
 
 
+	__dcbt(0, pCurrent);
+	__dcbt(128, pCurrent);
+	__dcbt(256, pCurrent);
 
+	while (--numModels)
+	{
+		TRndModel* pNext = pModel[1].GetPtr();
 
+		__dcbt(0, pNext);
+		__dcbt(128, pNext);
+		__dcbt(256, pNext);
 
+		pCurrent->SynchronizeForMultiThreading();
+		pCurrent = pNext;
+		++pModel;
+	}
+	pCurrent->SynchronizeForMultiThreading();
 
 
 
+	TRndProjectorLight* pProjectorLight = m_pProjectorLights;
+	for (unsigned int i = 0; i < m_numProjectorLights; ++i)
+	{
+		pProjectorLight->SynchronizeForMultiThreading();
+		++pProjectorLight;
+	}
 
 
+	TRndPixelLight* pPixelLight = m_pPixelLights;
+	for (unsigned int i = 0; i < m_numPixelLights; ++i)
+	{
+		pPixelLight->SynchronizeForMultiThreading();
+		++pPixelLight;
+	}
 
 
 
+	TRndVolumetric* pVolumetric = m_pVolumetrics;
+	for (unsigned int i = 0; i < m_numVolumetrics; ++i)
+	{
+		pVolumetric->SynchronizeForMultiThreading();
+		++pVolumetric;
+	}
 
 
+	TRndPortal* pPortal = m_pPortals;
+	unsigned int numPortals = m_numPortals;
 
+	while (numPortals--)
+	{
 
+		bool enabled = pPortal->m_bIsEnabled[0];
 
+		if (pPortal->m_bIsEnabled[1] != enabled)
+		{
+			TRndPortalAgent::InvalidateSunlightVisibility();
 
+			pPortal->m_bIsEnabled[1] = enabled;
+		}
 
+		++pPortal;
+	}
 
+	m_synchronizeListState = 0;
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+	RND_POP_TIMER();
+#endif
 }
 
 

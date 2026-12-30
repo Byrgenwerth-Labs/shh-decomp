@@ -1009,3 +1009,4 @@ void TRndScene::PostProcessRenderListsForMultiThreading(unsigned int optionalThr
 
 // FUNCTION: SHH360 0x83194ee0 static ??__E?m_agentInput@TRndScene@@0PAUTRndAgentInput@1@A@@YAXXZ
 // FUNCTION: SHH360 0x832dfce8 static ??__F?m_agentInput@TRndScene@@0PAUTRndAgentInput@1@A@@YAXXZ
+// FUNCTION: SHH360 0x8291bae8 ??_4TRndThreadSafeFlags32@@QAAAAU0@ABU0@@Z

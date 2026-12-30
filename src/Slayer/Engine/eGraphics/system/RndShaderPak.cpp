@@ -37,8 +37,12 @@ TArray<TRndVShader*> TRndShaderPak::m_vertexShaders;
 	RND_POP_TIMER(); \
 	TTimerManager::PopGroup(TIMERCAT_DEBUG)
 #include "../../../StdGlobal/StdGlobalParams.h"
+#ifdef _XBOX
+const char* s_shaderPakFile = "SHADERS.PAK";
+#else
 const char* const s_shaderPakFile = "SHADERS.PAK";
 const char* const s_shaderPakFileLOW = "SHADERSL.PAK";
+#endif
 int CompareRefList(const TRefFile** ppFile1, const TRefFile** ppFile2) // FUNCTION: SHH 0x11155070 // FUNCTION: SHH360 0x829716e8
 {
 	bool greaterOrEqual = TString((*ppFile1)->name) >= TString((*ppFile2)->name);
@@ -60,13 +64,11 @@ void TRndShaderPak::Load(const char* pakPath) // FUNCTION: SHH 0x111551f0 // FUN
 	m_allocatedCount = m_entryNames.Length();
 	m_fileNames = new char*[m_allocatedCount];
 	m_functionNames = new char*[m_allocatedCount];
-
 	TString filename;
 	TPakFileEntry entry;
 	TString file;
 	TString function;
 	int split = 0;
-
 	for (int fileIndex = 0; fileIndex < m_allocatedCount; ++fileIndex)
 	{
 		filename = m_entryNames[fileIndex];
@@ -83,11 +85,9 @@ void TRndShaderPak::Load(const char* pakPath) // FUNCTION: SHH 0x111551f0 // FUN
 			split = filename.InStr("VS_");
 		if (split < 0)
 			continue;
-
 		file = filename.Left(split - 1);
 		m_fileNames[fileIndex] = new char[file.Length() + 1];
 		StrCpy(m_fileNames[fileIndex], *file);
-
 		function = TString(filename.GetSubStr(split));
 		m_functionNames[fileIndex] = new char[function.Length() + 1];
 		StrCpy(m_functionNames[fileIndex], *function);
@@ -109,7 +109,7 @@ void TRndShaderPak::Load(const char* pakPath) // FUNCTION: SHH 0x111551f0 // FUN
 	Close();
 	m_initialized = true;
 }
-bool TRndShaderPak::Open(const char* pakPath) // FUNCTION: SHH 0x11155700 // STUB: SHH360 0x829731c8 // The compiler folds the shader pack name instead of loading the pointer.
+bool TRndShaderPak::Open(const char* pakPath) // FUNCTION: SHH 0x11155700 // FUNCTION: SHH360 0x829731c8
 {
 	if (!m_divisorSet)
 	{

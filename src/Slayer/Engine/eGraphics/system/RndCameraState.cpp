@@ -918,3 +918,5 @@ void TRndCameraState::GetDepthCoefficientsForDepthTextureRendering(float& zMul, 
 // FUNCTION: SHH360 0x829616b0 static D3DDevice_EndScene
 // FUNCTION: SHH360 0x829616b8 static D3DDevice_SetStreamSource_Inline
 // FUNCTION: SHH360 0x829616e0 static D3DDevice_SetTexture_Inline
+// FUNCTION: SHH360 0x82961690 static D3DTagCollection_Set
+// FUNCTION: SHH360 0x82961770 static D3DDevice_SetPixelShaderConstantF

@@ -17,6 +17,11 @@ struct TProcessedSkinnedRenderable
 
 	TProcessedSkinnedRenderable()
 		: renderable(NULL), vbHandle(NULL), vbOffset(0), numberOfMatrices(0) {}
+
+	bool operator==(const TProcessedSkinnedRenderable& other) const // FUNCTION: SHH360 0x8293fe50
+	{
+		return renderable == other.renderable;
+	}
 };
 #else
 struct TRndVertexBufferResource;
@@ -82,11 +87,6 @@ public:
 	static void BeginFrame();
 	static void EndFrame();
 };
-
-
-
-
-
 
 
 
