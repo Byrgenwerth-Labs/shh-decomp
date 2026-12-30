@@ -32,7 +32,7 @@
 #include "../../SrcCore/GCore/GObjects/CharScriptImplement.h"
 #include "../../SrcCore/GCore/GObjects/GameCharState.h"
 #include "GCoreReal.h"
-
+#include "GCoreMatrix.h"
 
 
 
@@ -1116,7 +1116,7 @@ void THeldItemIK::Init() // FUNCTION: SHH 0x10cd4d50 // FUNCTION: SHH360 0x82a3d
 
 
 
-void THeldItemIK::Update(float Elapsed) // FUNCTION: SHH 0x10cd5090 // STUB: SHH360 0x82a3d370
+void THeldItemIK::Update(float Elapsed) // FUNCTION: SHH 0x10cd5090 // FUNCTION: SHH360 0x82a3d370
 {
 	if (!m_LeftArmEnabled && !m_RightArmEnabled)
 		return;
@@ -1127,14 +1127,14 @@ void THeldItemIK::Update(float Elapsed) // FUNCTION: SHH 0x10cd5090 // STUB: SHH
 			int hand = m_pCharacter->Inventory()->HeldHand();
 			if (m_LeftArmEnabled && hand == 1)
 			{
-				TMatrix4 m4AttachBone;
+				GCORE_UNINITIALIZED_MATRIX(m4AttachBone);
 				TAnimationAPI::Skel_GetBoneTransformInModelSpace(m_SkelInst, m_idLeftArmIK, m4AttachBone);
 				m_TwoJointIKData.m_endTargetMS = m4AttachBone.rl;
 				SolveTwoJointIK(m_TwoJointIKData);
 			}
 			if (m_RightArmEnabled && hand == 0)
 			{
-				TMatrix4 m4AttachBone;
+				GCORE_UNINITIALIZED_MATRIX(m4AttachBone);
 				TAnimationAPI::Skel_GetBoneTransformInModelSpace(m_SkelInst, m_idRightArmIK, m4AttachBone);
 				m_RightArmTwoJointIKData.m_endTargetMS = m4AttachBone.rl;
 				SolveTwoJointIK(m_RightArmTwoJointIKData);

@@ -361,8 +361,9 @@ void TCamComAnim::TCameraAnim::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTI
 
 
 
-void TCamComAnim::TCameraAnim::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x10cfcfc0 // STUB: SHH360 0x82a5bd70
+void TCamComAnim::TCameraAnim::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x10cfcfc0 // FUNCTION: SHH360 0x82a5bd70
 {
+#ifndef _XBOX
 	if (TGO::RunningEditor())
 	{
 		if (s_dAnimationNames.IsEmpty() || s_dAnimationNames[0] == TString("None"))
@@ -388,14 +389,13 @@ void TCamComAnim::TCameraAnim::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTIO
 		pScriptDef->Prop_AddDynDrpStr("Camera Animation", m_AnimationName, 0, s_dAnimationNames);
 	}
 	else
+#endif
 	{
 		pScriptDef->Prop_AddStr("Camera Animation", m_AnimationName, 0);
 	}
 	pScriptDef->Prop_AddFlt("Time Scale", m_TimeScale, 0, 0.0f, 1e38f);
 	pScriptDef->Prop_AddInstPtr("Trigger When Animation Is Done", m_pTriggerWhenAnimationIsDone, 0);
 }
-
-
 
 
 

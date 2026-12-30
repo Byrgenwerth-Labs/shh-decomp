@@ -20,14 +20,14 @@
 #include "../../SrcCore/GCore/GObjects/CameraTools.h"
 #include "../../SrcCore/GCore/GObjects/GO.h"
 #include "../../Slayer/Engine/eGraphics/Geometry/RndModel.h"
-
+#include "CommandManager.h"
+#include "GCoreReal.h"
 // GLOBAL: SHH 0x118fc3b8
 const char* pExtraStrings[] = {
 	"None",
 	"Inventory",
 	"Book"
 };
-
 
 
 
@@ -697,7 +697,7 @@ void IInvestigationFocusState_Inspect::DisableScreenEffects() // FUNCTION: SHH 0
 	static_cast<TXMLSpecialFXManager*>(TXMLSpecialFXManager::GetSingleton())->ClearEffectChannel(INVESTIGATION_BLUR_CHANNEL);
 }
 
-void IInvestigationFocusState_Inspect::UpdateObjectRotation(float elapsed) // FUNCTION: SHH 0x10e69c90 // STUB: SHH360 0x82b57448
+void IInvestigationFocusState_Inspect::UpdateObjectRotation(float elapsed) // FUNCTION: SHH 0x10e69c90 // FUNCTION: SHH360 0x82b57448
 {
 	if (!m_pObject)
 		return;
@@ -706,6 +706,7 @@ void IInvestigationFocusState_Inspect::UpdateObjectRotation(float elapsed) // FU
 	float x = 0.0f;
 	float y = 0.0f;
 
+#ifndef _XBOX
 	if (!static_cast<unsigned char>(IStandard->base.pIF->pDynamicParams->inputstream) || static_cast<IMouseCursor*>(IMouseCursor::GetSingleton())->IsCursorEnabled())
 	{
 		x = TGO::GetControl(0x4d, 0xff);
@@ -714,16 +715,17 @@ void IInvestigationFocusState_Inspect::UpdateObjectRotation(float elapsed) // FU
 		m_XRotRate = y * 90.0;
 	}
 	else
+#endif
 	{
 		if (m_bUIMode)
 		{
-			x = TGO::GetControl(0x13, 0xff);
-			y = TGO::GetControl(0x14, 0xff);
+			x = TGO::GetControl(TCommandId(0x13), TInputStreamId(INPUT_STREAM_INVALID));
+			y = TGO::GetControl(TCommandId(0x14), TInputStreamId(INPUT_STREAM_INVALID));
 		}
 		else
 		{
-			x = TGO::GetControl(2, 0xff) + TGO::GetControl(3, 0xff);
-			y = TGO::GetControl(0, 0xff) + TGO::GetControl(1, 0xff);
+			x = TGO::GetControl(TCommandId(2), TInputStreamId(INPUT_STREAM_INVALID)) + TGO::GetControl(TCommandId(3), TInputStreamId(INPUT_STREAM_INVALID));
+			y = TGO::GetControl(TCommandId(0), TInputStreamId(INPUT_STREAM_INVALID)) + TGO::GetControl(TCommandId(1), TInputStreamId(INPUT_STREAM_INVALID));
 		}
 
 		if (MAbs(x) < 0.2)
@@ -741,12 +743,12 @@ void IInvestigationFocusState_Inspect::UpdateObjectRotation(float elapsed) // FU
 			y = -1.0f;
 
 		if (MAbs(x) > 0.001f)
-			m_YRotRate += x * 11.25 * elapsed;
+			m_YRotRate += x * GCORE_REAL(11.25) * elapsed;
 		else
 			m_YRotRate = Smooth(m_YRotRate, 0.0f, m_RotYVel, 0.5f, elapsed);
 
 		if (MAbs(y) > 0.001f)
-			m_XRotRate += y * 11.25 * elapsed;
+			m_XRotRate += y * GCORE_REAL(11.25) * elapsed;
 		else
 			m_XRotRate = Smooth(m_XRotRate, 0.0f, m_RotXVel, 0.5f, elapsed);
 	}
@@ -759,8 +761,6 @@ void IInvestigationFocusState_Inspect::UpdateObjectRotation(float elapsed) // FU
 
 	static_cast<_UI::ISilentHillUIManager*>(_UI::ISilentHillUIManager::GetSingleton())->SetInspectionMeshOrientation((int)m_XRotCur, (int)m_YRotCur, 0);
 }
-
-
 
 
 

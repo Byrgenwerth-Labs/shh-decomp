@@ -21,7 +21,7 @@ INSTANCE_IMPLEMENT(IInvestigationPuzzle_Keypad, IInvestigationPuzzleController) 
 TArray<TString> IInvestigationPuzzle_Keypad::s_dVariableArray;
 static inline TEInterface* IEngine() { return IStandard->base.pIF; }
 #include "GCoreReal.h"
-
+#include "SHV_Platform.h"
 
 
 
@@ -48,7 +48,7 @@ IInvestigationPuzzle_Keypad::~IInvestigationPuzzle_Keypad() // FUNCTION: SHH 0x1
 	m_pXMLData = 0;
 }
 
-bool IInvestigationPuzzle_Keypad::Init() // FUNCTION: SHH 0x10e832c0 // STUB: SHH360 0x82b67548
+bool IInvestigationPuzzle_Keypad::Init() // FUNCTION: SHH 0x10e832c0 // FUNCTION: SHH360 0x82b67548
 {
 	if (!IInvestigationPuzzleController::Init())
 		return false;
@@ -57,21 +57,21 @@ bool IInvestigationPuzzle_Keypad::Init() // FUNCTION: SHH 0x10e832c0 // STUB: SH
 
 	const int BufferLength = 256;
 	char ConvertBuffer[256];
-
 	if (!m_UpperdigitsVariable.IsEmpty())
 	{
 		int StringLength = StrChr(*m_UpperdigitsVariable, ',') - *m_UpperdigitsVariable;
 		StrNCpy(ConvertBuffer, *m_UpperdigitsVariable, StringLength);
-		ASSERT(StringLength < BufferLength);
+		SHV_XBOX_ONLY(ASSERT(StringLength < BufferLength);)
+		SHV_PC_ONLY(ASSERT(StringLength < BufferLength);)
 		ConvertBuffer[StringLength] = 0;
 		m_upperDigitsVarTID = TIDString(ConvertBuffer);
 	}
-
 	if (!m_LowerdigitsVariable.IsEmpty())
 	{
 		int StringLength = StrChr(*m_LowerdigitsVariable, ',') - *m_LowerdigitsVariable;
 		StrNCpy(ConvertBuffer, *m_LowerdigitsVariable, StringLength);
-		ASSERT(StringLength < BufferLength);
+		SHV_XBOX_ONLY(ASSERT(StringLength < BufferLength);)
+		SHV_PC_ONLY(ASSERT(StringLength < BufferLength);)
 		ConvertBuffer[StringLength] = 0;
 		m_lowerDigitsVarTID = TIDString(ConvertBuffer);
 	}
@@ -337,25 +337,26 @@ void IInvestigationPuzzle_Keypad::SetSolutionFromVariables() // FUNCTION: SHH 0x
 void IInvestigationPuzzle_Keypad::PressButton(const TXML2DGridLocation& location) // FUNCTION: SHH 0x10e84880 // FUNCTION: SHH360 0x82b68a48
 {
 	m_pButton = GetPuzzleControllerData()->GetButton(location);
-#ifdef _XBOX
-	ASSERT(m_pButton);
-#else
 
-	ASSERT(m_pButton);
-#endif
-	TVector offset(0.0f, 0.0f, GetPuzzleControllerData()->m_offsetDistance * -GCORE_REAL(1.0));
-	TMatrix4 oldLocation = m_pButton->m_pMesh->m_pModel->GetWorldTransform();
-	TMatrix4 newLocation = oldLocation;
+	SHV_XBOX_ONLY(ASSERT(m_pButton);)
+	TVector offset;
 	TVector worldOffset;
+	SHV_PC_ONLY(ASSERT(m_pButton);)
+	offset.Set(0.0f, 0.0f, GetPuzzleControllerData()->m_offsetDistance * -GCORE_REAL(1.0));
+	TMatrix4 oldLocation = m_pButton->m_pMesh->m_pModel->GetWorldTransform(), newLocation = oldLocation;
 	Matrix3Transform(&worldOffset, oldLocation.Get_Matrix3(), &offset);
 	newLocation.rl = newLocation.rl + worldOffset;
 	MoveMesh(m_pButton->m_pMesh, oldLocation, newLocation, GetPuzzleControllerData()->m_buttonPressTime);
-	m_bMeshMovementPaused = true;
-	m_bInAction = true;
+	m_bInAction = m_bMeshMovementPaused = true;
 }
-void IInvestigationPuzzle_Keypad::UnpressButton() // FUNCTION: SHH 0x10e84a60 // STUB: SHH360 0x82b67bf0
+void IInvestigationPuzzle_Keypad::UnpressButton() // FUNCTION: SHH 0x10e84a60 // FUNCTION: SHH360 0x82b67bf0
 {
+#ifdef _XBOX
 	ASSERT(m_pButton);
+#endif
+#ifndef _XBOX
+	ASSERT(m_pButton);
+#endif
 	if (m_pButton->m_buttonValue >= 0)
 	{
 		bool bPlayError = true;
@@ -435,7 +436,6 @@ void IInvestigationPuzzle_Keypad::UnpressButton() // FUNCTION: SHH 0x10e84a60 //
 	MoveMesh(m_pButton->m_pMesh, oldLocation, newLocation, GetPuzzleControllerData()->m_buttonPressTime);
 	m_bInAction = false;
 }
-
 
 
 

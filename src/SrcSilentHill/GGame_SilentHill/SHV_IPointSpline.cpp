@@ -396,7 +396,7 @@ void ISplineManager::Event_Delete() // FUNCTION: SHH 0x10eac6e0 // FUNCTION: SHH
 	}
 }
 
-void ISplineManager::Tick(const TGTickParams& params) // FUNCTION: SHH 0x10eac790 // STUB: SHH360 0x82b88520
+void ISplineManager::Tick(const TGTickParams& params) // FUNCTION: SHH 0x10eac790 // FUNCTION: SHH360 0x82b88520
 {
 	if (TGSilentHillInterface::GetInterface()->GetOptions().m_DrawSpline)
 	{
@@ -716,22 +716,24 @@ float TSplineCR::GetSplineTime() // FUNCTION: SHH 0x10eaef90 // FUNCTION: SHH360
 	return fTime;
 }
 
-bool TSplineCR::PrependControlPoint(TControlPoint* pControlPoint) // FUNCTION: SHH 0x10eaf150 // STUB: SHH360 0x82b8ad38
+bool TSplineCR::PrependControlPoint(TControlPoint* pControlPoint) // FUNCTION: SHH 0x10eaf150 // FUNCTION: SHH360 0x82b8ad38
 {
 	if (!pControlPoint)
 		return false;
 	if (!m_bInited || !IsSplineValid())
 		return false;
+#ifdef _XBOX
+	delete m_dpControlPoints[0];
+	m_dpControlPoints[0] = pControlPoint;
+#else
 	delete m_dpControlPoints.At(0);
 	m_dpControlPoints.At(0) = pControlPoint;
+#endif
 	m_dpControlPoints.Insert(m_dpControlPoints.Begin(), new TControlPoint(
 		pControlPoint->m_position + (pControlPoint->m_position - m_dpControlPoints[1]->m_position),
-		pControlPoint->m_up,
-		pControlPoint->m_bLinear,
-		pControlPoint->m_deviationUp,
-		pControlPoint->m_deviationDown,
-		pControlPoint->m_deviationRight,
-		pControlPoint->m_deviationLeft));
+		pControlPoint->m_up, pControlPoint->m_bLinear,
+		pControlPoint->m_deviationUp, pControlPoint->m_deviationDown,
+		pControlPoint->m_deviationRight, pControlPoint->m_deviationLeft));
 	CalculateNumCombinedSegments();
 	return true;
 }
@@ -903,7 +905,6 @@ TMatrix4 TSplineCR::InterpMatrix4(float time, float& velocity) // FUNCTION: SHH 
 	return SplineCRMatrix4(time, m_dpControlPoints, velocity);
 }
 
-
 TVector TSplineCR::FirstDerivative(float time) // FUNCTION: SHH 0x10eb0470 // FUNCTION: SHH360 0x82b8bac0
 {
 	if (!m_bInited && !Init())
@@ -923,7 +924,6 @@ TVector TSplineCR::FirstDerivative(float time) // FUNCTION: SHH 0x10eb0470 // FU
 
 	return SplineCRFirstDerivative(time, m_dpControlPoints);
 }
-
 
 TVector TSplineCR::SecondDerivative(float time) // FUNCTION: SHH 0x10eb0620 // FUNCTION: SHH360 0x82b8bbe0
 {
@@ -2079,18 +2079,18 @@ template TProperty_GroupList<TStrippedIPointSpline>* rtti_cast<TProperty_GroupLi
 template void TArray<TStrippedIPointSpline>::Erase(TStrippedIPointSpline*, TStrippedIPointSpline*);
 // FUNCTION: SHH 0x10ebe8d0 ??_G?$TArray@UTStrippedIPointSpline@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82b87a58
 // FUNCTION: SHH 0x10ec02f0 ??_G?$TProperty_GroupList@UTStrippedIPointSpline@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82b8d1a8
-bool TSplineCR::PrependControlPoint(TVector& Position, const TVector& Up, bool bLinear, float DeviationUp, float DeviationDown, float DeviationRight, float DeviationLeft) // FUNCTION: SHH 0x10eaf020 // STUB: SHH360 0x82b8df50
+bool TSplineCR::PrependControlPoint(TVector& Position, const TVector& Up, bool bLinear, float DeviationUp, float DeviationDown, float DeviationRight, float DeviationLeft) // FUNCTION: SHH 0x10eaf020 // FUNCTION: SHH360 0x82b8df50
 {
 	if (!m_bInited || IsSplineValid())
 		return false;
 	// This overload only replaces the leading point before the spline has four points.
+#ifdef _XBOX
+	delete m_dpControlPoints[0];
+	m_dpControlPoints[0] = 0;
+#else
 	delete m_dpControlPoints.At(0);
 	m_dpControlPoints.At(0) = 0;
-
-
-
-
-
+#endif
 
 
 	TControlPoint* pControlPoint = new TControlPoint(Position, Up, bLinear, DeviationUp, DeviationDown, DeviationRight, DeviationLeft);

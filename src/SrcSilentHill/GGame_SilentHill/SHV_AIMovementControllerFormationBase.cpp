@@ -1003,16 +1003,16 @@ void TAIMovementControllerFormationBase::Reset() // FUNCTION: SHH 0x10e099b0 // 
 
 
 
-void TAIMovementControllerFormationBase::ResetConfiguration() // FUNCTION: SHH 0x10e099e0 // STUB: SHH360 0x82b14d98
+void TAIMovementControllerFormationBase::ResetConfiguration() // FUNCTION: SHH 0x10e099e0 // FUNCTION: SHH360 0x82b14d98
 {
 
 
 	for (unsigned short i = 0; i < m_dFormationSectors.Length(); ++i)
-
+#ifdef _XBOX
+		m_dFormationSectors[i].m_hOccupant = 0;
+#else
 		m_dFormationSectors.At(i).m_hOccupant = 0;
-
-
-
+#endif
 
 	for (short j = 0; j < m_dCharactersInFormation.Length(); ++j)
 	{

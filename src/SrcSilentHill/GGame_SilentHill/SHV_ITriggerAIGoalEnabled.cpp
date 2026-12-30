@@ -31,12 +31,12 @@ ITriggerAIGoalEnabled::~ITriggerAIGoalEnabled() // FUNCTION: SHH 0x10e356d0 // F
 
 }
 
-void ITriggerAIGoalEnabled::Prop_Serialize() // FUNCTION: SHH 0x10e35740 // STUB: SHH360 0x82b32cf0
+void ITriggerAIGoalEnabled::Prop_Serialize() // FUNCTION: SHH 0x10e35740 // FUNCTION: SHH360 0x82b32cf0
 {
 	IObject::Prop_Serialize();
+#ifndef _XBOX
 	CheckGoalNamesLoaded();
-
-
+#endif
 
 
 

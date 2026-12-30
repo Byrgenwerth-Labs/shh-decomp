@@ -227,13 +227,16 @@ IVerminManager::TVermin::TVermin() // FUNCTION: SHH 0x10ec2050 // FUNCTION: SHH3
 {
 }
 
-
-void IVerminManager::TVermin::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10ec2130 // Verify formatter and ID-string inline expansions. // STUB: SHH360 0x82b98b40
+void IVerminManager::TVermin::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10ec2130 // FUNCTION: SHH360 0x82b98b40
 {
 	f.XML_Attr("Name", m_idsName);
 	f.XML_Attr("ReactRadius", reactRadius);
 	if (f.XML_IsReading())
+#ifdef _XBOX
+		m_reactRadiusSq = reactRadius * reactRadius;
+#else
 		m_reactRadiusSq = static_cast<double>(reactRadius) * static_cast<double>(reactRadius);
+#endif
 
 	f.XML_Attr("IdleState", m_idsIdleState);
 	f.XML_Attr("ReactState", m_idsReactState);
@@ -252,8 +255,6 @@ void IVerminManager::TVermin::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTIO
 	f.XML_ElementList("State", m_dState, INT_MAX);
 }
 
-
-
 void IVerminManager::TVermin::Reset() // FUNCTION: SHH 0x10ec23d0 // FUNCTION: SHH360 0x82b90f70
 {
 	for (unsigned int i = 0, numi = m_dMesh.Length(); i < numi; i++)
@@ -271,7 +272,6 @@ void IVerminManager::TVermin::PreCache() // FUNCTION: SHH 0x10ec2470 // FUNCTION
 	for (unsigned int i = 0, numi = m_dState.Length(); i < numi; i++)
 		m_dState.At(i).PreCache();
 }
-
 
 bool IVerminManager::TVermin::Init() // FUNCTION: SHH 0x10ec2510 // FUNCTION: SHH360 0x82b91218
 {
@@ -690,7 +690,7 @@ bool IVerminSystem::TVermin::SetState(TIDString stateName) // FUNCTION: SHH 0x10
 	return true;
 }
 
-void IVerminSystem::TVermin::Tick(float elapsed) // FUNCTION: SHH 0x10ec4da0 // STUB: SHH360 0x82b9c680 // Vector reductions and the options accessor assertion differ.
+void IVerminSystem::TVermin::Tick(float elapsed) // FUNCTION: SHH 0x10ec4da0 // STUB: SHH360 0x82b9c680 // The Xbox squared lengths accumulate the vector components in a different order.
 {
 	static bool bUpdateBase = true;
 	static bool bUpdateSlotAnimTime = true;
@@ -1245,7 +1245,7 @@ void IVerminSystem::InitInLevel() // FUNCTION: SHH 0x10ec8950 // FUNCTION: SHH36
 
 
 
-void IVerminSystem::Tick(const TGTickParams& params) // FUNCTION: SHH 0x10ec8cd0 // STUB: SHH360 0x82b9dd08 // GetOptions embeds a different assertion line.
+void IVerminSystem::Tick(const TGTickParams& params) // FUNCTION: SHH 0x10ec8cd0 // FUNCTION: SHH360 0x82b9dd08
 {
 	Parent::Tick(params);
 

@@ -169,14 +169,16 @@ void TManager_SilentHill::Map_PostInitInLevel() // FUNCTION: SHH 0x10dd9420 // F
 }
 
 
-void TManager_SilentHill::Map_PreInit() // FUNCTION: SHH 0x10dd9430 // STUB: SHH360 0x82aefda8
+void TManager_SilentHill::Map_PreInit() // FUNCTION: SHH 0x10dd9430 // FUNCTION: SHH360 0x82aefda8
 {
+#ifndef _XBOX
 	s_bIsCinematicLevel = false;
 	TString fullLevelName;
 	TGO::Map_QueryName(fullLevelName);
 	if (StrIStr(*fullLevelName, "m15_") || StrIStr(*fullLevelName, "m09_050a_town") || StrIStr(*fullLevelName, "m09_050b_lake")
 		|| StrIStr(*fullLevelName, "m03_030") || StrIStr(*fullLevelName, "m09_020") || StrIStr(*fullLevelName, "m14_049"))
 		s_bIsCinematicLevel = true;
+#endif
 	if (TSilentHillPersistentDataManager::GetInstance())
 		TSilentHillPersistentDataManager::GetInstance()->DistributePersistentData();
 }
@@ -184,8 +186,6 @@ void TManager_SilentHill::Map_PostInit() // FUNCTION: SHH 0x10dd9550 // FUNCTION
 {
 	TGO::EnableHUD(true);
 }
-
-
 
 
 void TManager_SilentHill::Map_Loaded(TMapSetParameters& params) // FUNCTION: SHH 0x10dd9570 // FUNCTION: SHH360 0x82aefde0

@@ -70,7 +70,7 @@ void IInvestigationFocusState_Place::Init() // FUNCTION: SHH 0x10e6c150 // FUNCT
 	}
 }
 
-void IInvestigationFocusState_Place::Prop_Serialize(TScriptDef* pDef) // FUNCTION: SHH 0x10e6c290 // STUB: SHH360 0x82b59dc8
+void IInvestigationFocusState_Place::Prop_Serialize(TScriptDef* pDef) // FUNCTION: SHH 0x10e6c290 // FUNCTION: SHH360 0x82b59dc8
 {
 #ifndef _XBOX
 	if (unk2C.Length() == 0)
@@ -83,6 +83,7 @@ void IInvestigationFocusState_Place::Prop_Serialize(TScriptDef* pDef) // FUNCTIO
 	pProp = pDef->Prop_AddIDStr("TID Invitation to Place", m_tidInvitation, 0);
 	pProp->SetHelpText("TID string tag for invitation to this placement point.  This better make sense for placing an item here.");
 
+#ifndef _XBOX
 	if (TGO::RunningEditor())
 	{
 		TWeaponManager* pMgr = TWeaponManager::GetInstance();
@@ -99,11 +100,13 @@ void IInvestigationFocusState_Place::Prop_Serialize(TScriptDef* pDef) // FUNCTIO
 		pProp->SetHelpText("Select an object that must be placed on this focus point before it will considered a success. This one item will trigger the success triggers below.");
 	}
 	else
+#endif
 	{
 		m_tsExpectedObject.Set("None");
 		pProp = pDef->Prop_AddStr("Required placement item", m_tsExpectedObject, 0);
 	}
 
+#ifndef _XBOX
 	if (TGO::RunningEditor())
 	{
 		TWeaponManager* pMgr = TWeaponManager::GetInstance();
@@ -120,6 +123,7 @@ void IInvestigationFocusState_Place::Prop_Serialize(TScriptDef* pDef) // FUNCTIO
 		pProp->SetHelpText("Select objects that can be placed on this focus point.  It's optional to place the Required placement item in this list.");
 	}
 	else
+#endif
 	{
 		m_dtsAcceptableObjects.Add("None");
 		pProp = pDef->Prop_AddStrList("Acceptable placement item", m_dtsAcceptableObjects, 5, 0);
@@ -164,10 +168,6 @@ void IInvestigationFocusState_Place::Prop_Serialize(TScriptDef* pDef) // FUNCTIO
 	pProp = pDef->Prop_AddStr("Place - Sound for Take", m_takeSound, 0);
 	pProp->SetHelpText("Generic sound triggered with object take.");
 }
-
-
-
-
 
 
 

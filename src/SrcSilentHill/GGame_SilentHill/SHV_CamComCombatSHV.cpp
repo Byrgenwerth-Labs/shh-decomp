@@ -41,7 +41,7 @@
 #else
 #define DEFAULT_COLLISION_TRACE_RADIUS 6.0f
 #endif
-
+#include "SHV_Platform.h"
 
 void TCamComCombatSHV::TSHVCamComCombatWaypoint::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10d0d0f0 // FUNCTION: SHH360 0x82a717c8
 {
@@ -276,43 +276,43 @@ void TCamComCombatSHV::TSHVCamComCombatPathSet::XML_Serialize(TXMLPropertyFormat
 	}
 }
 
-TVector TCamComCombatSHV::TSHVCamComCombatPathSet::GetPositionByTValue(float t, TArray<TSHVCamComCombatWaypoint>& dWaypoint, TArray<TSHVCamComCombatPath>& dPaths) // FUNCTION: SHH 0x10d0e300 // STUB: SHH360 0x82a6a420
+TVector TCamComCombatSHV::TSHVCamComCombatPathSet::GetPositionByTValue(float t, TArray<TSHVCamComCombatWaypoint>& dWaypoint, TArray<TSHVCamComCombatPath>& dPaths) // FUNCTION: SHH 0x10d0e300 // FUNCTION: SHH360 0x82a6a420
 {
 
-
-	ASSERT(m_bPathSetValid);
+	SHV_XBOX_ONLY(ASSERT(m_bPathSetValid);)
+	SHV_PC_ONLY(ASSERT(m_bPathSetValid);)
 	return TGO::Interpolate(dPaths[m_dPaths[m_nearPathIndex].m_pathIndex].GetPositionByTValue(t, dWaypoint), dPaths[m_dPaths[m_farPathIndex].m_pathIndex].GetPositionByTValue(t, dWaypoint), m_t);
 }
 
-TVector TCamComCombatSHV::TSHVCamComCombatPathSet::GetTargetPositionByTValue(float t, TArray<TSHVCamComCombatWaypoint>& dWaypoint, TArray<TSHVCamComCombatPath>& dPaths) // FUNCTION: SHH 0x10d0e490 // STUB: SHH360 0x82a6a550
+TVector TCamComCombatSHV::TSHVCamComCombatPathSet::GetTargetPositionByTValue(float t, TArray<TSHVCamComCombatWaypoint>& dWaypoint, TArray<TSHVCamComCombatPath>& dPaths) // FUNCTION: SHH 0x10d0e490 // FUNCTION: SHH360 0x82a6a550
 {
 
-
-	ASSERT(m_bPathSetValid);
+	SHV_XBOX_ONLY(ASSERT(m_bPathSetValid);)
+	SHV_PC_ONLY(ASSERT(m_bPathSetValid);)
 	return TGO::Interpolate(dPaths[m_dPaths[m_nearPathIndex].m_pathIndex].GetTargetPositionByTValue(t, dWaypoint), dPaths[m_dPaths[m_farPathIndex].m_pathIndex].GetTargetPositionByTValue(t, dWaypoint), m_t);
 }
 
-TVector TCamComCombatSHV::TSHVCamComCombatPathSet::GetPositionByPathPointIndex(int index, TArray<TSHVCamComCombatWaypoint>& dWaypoint, TArray<TSHVCamComCombatPath>& dPaths) // FUNCTION: SHH 0x10d0e620 // STUB: SHH360 0x82a67410
+TVector TCamComCombatSHV::TSHVCamComCombatPathSet::GetPositionByPathPointIndex(int index, TArray<TSHVCamComCombatWaypoint>& dWaypoint, TArray<TSHVCamComCombatPath>& dPaths) // FUNCTION: SHH 0x10d0e620 // FUNCTION: SHH360 0x82a67410
 {
 
-
-	ASSERT(m_bPathSetValid);
+	SHV_XBOX_ONLY(ASSERT(m_bPathSetValid);)
+	SHV_PC_ONLY(ASSERT(m_bPathSetValid);)
 	return TGO::Interpolate(dPaths[m_dPaths[m_nearPathIndex].m_pathIndex].GetPositionByPathPointIndex(index, dWaypoint), dPaths[m_dPaths[m_farPathIndex].m_pathIndex].GetPositionByPathPointIndex(index, dWaypoint), m_t);
 }
 
-TVector TCamComCombatSHV::TSHVCamComCombatPathSet::GetTargetPositionByPathPointIndex(int index, TArray<TSHVCamComCombatWaypoint>& dWaypoint, TArray<TSHVCamComCombatPath>& dPaths) // FUNCTION: SHH 0x10d0e7a0 // STUB: SHH360 0x82a67550
+TVector TCamComCombatSHV::TSHVCamComCombatPathSet::GetTargetPositionByPathPointIndex(int index, TArray<TSHVCamComCombatWaypoint>& dWaypoint, TArray<TSHVCamComCombatPath>& dPaths) // FUNCTION: SHH 0x10d0e7a0 // FUNCTION: SHH360 0x82a67550
 {
 
-
-	ASSERT(m_bPathSetValid);
+	SHV_XBOX_ONLY(ASSERT(m_bPathSetValid);)
+	SHV_PC_ONLY(ASSERT(m_bPathSetValid);)
 	return TGO::Interpolate(dPaths[m_dPaths[m_nearPathIndex].m_pathIndex].GetTargetPositionByPathPointIndex(index, dWaypoint), dPaths[m_dPaths[m_farPathIndex].m_pathIndex].GetTargetPositionByPathPointIndex(index, dWaypoint), m_t);
 }
 
-int TCamComCombatSHV::TSHVCamComCombatPathSet::GetNearPathIndexByDistance(float distance, TArray<TSHVCamComCombatPath>& dPaths) // FUNCTION: SHH 0x10d0e920 // Verify interval comparison order and the path-set assertion. // STUB: SHH360 0x82a67690
+int TCamComCombatSHV::TSHVCamComCombatPathSet::GetNearPathIndexByDistance(float distance, TArray<TSHVCamComCombatPath>& dPaths) // FUNCTION: SHH 0x10d0e920 // FUNCTION: SHH360 0x82a67690
 {
 
-
-	ASSERT(m_bPathSetValid);
+	SHV_XBOX_ONLY(ASSERT(m_bPathSetValid);)
+	SHV_PC_ONLY(ASSERT(m_bPathSetValid);)
 	if (distance < m_dPaths[0].m_startDistanceToTarget)
 	{
 		return 0;
@@ -329,11 +329,11 @@ int TCamComCombatSHV::TSHVCamComCombatPathSet::GetNearPathIndexByDistance(float 
 
 	return m_dPaths.Length() - 1;
 }
-int TCamComCombatSHV::TSHVCamComCombatPathSet::GetFarPathIndexByDistance(float distance, TArray<TSHVCamComCombatPath>& dPaths) // FUNCTION: SHH 0x10d0ea20 // STUB: SHH360 0x82a677c0
+int TCamComCombatSHV::TSHVCamComCombatPathSet::GetFarPathIndexByDistance(float distance, TArray<TSHVCamComCombatPath>& dPaths) // FUNCTION: SHH 0x10d0ea20 // FUNCTION: SHH360 0x82a677c0
 {
 
-
-	ASSERT(m_bPathSetValid);
+	SHV_XBOX_ONLY(ASSERT(m_bPathSetValid);)
+	SHV_PC_ONLY(ASSERT(m_bPathSetValid);)
 	if (m_dPaths.Length() == 1 || distance >= m_dPaths[m_dPaths.Length() - 1].m_startDistanceToTarget)
 	{
 		return m_dPaths.Length() - 1;
@@ -348,8 +348,8 @@ int TCamComCombatSHV::TSHVCamComCombatPathSet::GetFarPathIndexByDistance(float d
 	}
 
 
-
-	ASSERT(FALSE);
+	SHV_XBOX_ONLY(ASSERT(FALSE);)
+	SHV_PC_ONLY(ASSERT(FALSE);)
 	return m_dPaths.Length() - 1;
 }
 
@@ -361,20 +361,20 @@ TCamComCombatSHV::TSHVCamComCombatPathSet::TSHVCamComCombatPathSet() : m_name(TI
 }
 
 
-bool TCamComCombatSHV::TSHVCamComCombatPathSet::CheckPathSet(TArray<TSHVCamComCombatWaypoint>& dWaypoints, TArray<TSHVCamComCombatPath>& dPaths) // FUNCTION: SHH 0x10d0ebe0 // STUB: SHH360 0x82a678a0
+bool TCamComCombatSHV::TSHVCamComCombatPathSet::CheckPathSet(TArray<TSHVCamComCombatWaypoint>& dWaypoints, TArray<TSHVCamComCombatPath>& dPaths) // FUNCTION: SHH 0x10d0ebe0 // FUNCTION: SHH360 0x82a678a0
 {
 	bool bValid = true;
+	SHV_XBOX_ONLY(ASSERTMSG(m_dPaths.Length() > 0, TErrorString("Combat Camera Path Set With no paths this is illegal"));)
+	SHV_PC_ONLY(ASSERTMSG(m_dPaths.Length() > 0, TErrorString("Combat Camera Path Set With no paths this is illegal"));)
 
-	ASSERTMSG(m_dPaths.Length() > 0, TErrorString("Combat Camera Path Set With no paths this is illegal"));
 	for (int i = 0, nPaths = m_dPaths.Length(); i < nPaths; ++i)
 	{
 		if (!m_dPaths[i].CheckPath(dPaths))
-		{
 			bValid = false;
-		}
 		else if (i > 0 && bValid)
 		{
-			ASSERTMSG(dPaths[m_dPaths[i-1].m_pathIndex].GetNumberOfPathPoints() == dPaths[m_dPaths[i].m_pathIndex].GetNumberOfPathPoints(), TErrorString("Combat Camera Path set number of path points differs for paths this is illegal"));
+			SHV_XBOX_ONLY(ASSERTMSG(dPaths[m_dPaths[i-1].m_pathIndex].GetNumberOfPathPoints() == dPaths[m_dPaths[i].m_pathIndex].GetNumberOfPathPoints(), TErrorString("Combat Camera Path set number of path points differs for paths this is illegal"));)
+			SHV_PC_ONLY(ASSERTMSG(dPaths[m_dPaths[i-1].m_pathIndex].GetNumberOfPathPoints() == dPaths[m_dPaths[i].m_pathIndex].GetNumberOfPathPoints(), TErrorString("Combat Camera Path set number of path points differs for paths this is illegal"));)
 		}
 	}
 	m_bPathSetValid = bValid;
@@ -382,35 +382,35 @@ bool TCamComCombatSHV::TSHVCamComCombatPathSet::CheckPathSet(TArray<TSHVCamComCo
 }
 
 
-float TCamComCombatSHV::TSHVCamComCombatPathSet::GetPathLength(TArray<TSHVCamComCombatPath>& dPaths) // FUNCTION: SHH 0x10d0edf0 // STUB: SHH360 0x82a67a80
+float TCamComCombatSHV::TSHVCamComCombatPathSet::GetPathLength(TArray<TSHVCamComCombatPath>& dPaths) // FUNCTION: SHH 0x10d0edf0 // FUNCTION: SHH360 0x82a67a80
 {
 
-
-	ASSERT(m_bPathSetValid);
+	SHV_XBOX_ONLY(ASSERT(m_bPathSetValid);)
+	SHV_PC_ONLY(ASSERT(m_bPathSetValid);)
 	return TGO::Interpolate(dPaths[m_dPaths[m_nearPathIndex].m_pathIndex].GetPathLength(),
 		dPaths[m_dPaths[m_farPathIndex].m_pathIndex].GetPathLength(), m_t);
 }
-float TCamComCombatSHV::TSHVCamComCombatPathSet::GetLocationInRangeByPathPointIndex(int index, TArray<TSHVCamComCombatPath>& dPaths) // FUNCTION: SHH 0x10d0ef00 // STUB: SHH360 0x82a67b38
+float TCamComCombatSHV::TSHVCamComCombatPathSet::GetLocationInRangeByPathPointIndex(int index, TArray<TSHVCamComCombatPath>& dPaths) // FUNCTION: SHH 0x10d0ef00 // FUNCTION: SHH360 0x82a67b38
 {
 
-
-	ASSERT(m_bPathSetValid);
+	SHV_XBOX_ONLY(ASSERT(m_bPathSetValid);)
+	SHV_PC_ONLY(ASSERT(m_bPathSetValid);)
 	return TGO::Interpolate(dPaths[m_dPaths[m_nearPathIndex].m_pathIndex].GetLocationInRangeByPathPointIndex(index),
 		dPaths[m_dPaths[m_farPathIndex].m_pathIndex].GetLocationInRangeByPathPointIndex(index), m_t);
 }
-int TCamComCombatSHV::TSHVCamComCombatPathSet::GetStartPointIndexByTValue(float t, TArray<TSHVCamComCombatPath>& dPaths) // FUNCTION: SHH 0x10d0eff0 // STUB: SHH360 0x82a67c00
+int TCamComCombatSHV::TSHVCamComCombatPathSet::GetStartPointIndexByTValue(float t, TArray<TSHVCamComCombatPath>& dPaths) // FUNCTION: SHH 0x10d0eff0 // FUNCTION: SHH360 0x82a67c00
 {
 
-
-	ASSERT(m_bPathSetValid);
+	SHV_XBOX_ONLY(ASSERT(m_bPathSetValid);)
+	SHV_PC_ONLY(ASSERT(m_bPathSetValid);)
 	return (int)TGO::Interpolate((float)dPaths[m_dPaths[m_nearPathIndex].m_pathIndex].GetStartPointIndexByTValue(t),
 		(float)dPaths[m_dPaths[m_farPathIndex].m_pathIndex].GetStartPointIndexByTValue(t), m_t);
 }
-void TCamComCombatSHV::TSHVCamComCombatPathSet::UpdateSetTAndIndices(TArray<TSHVCamComCombatPath>& dPaths) // FUNCTION: SHH 0x10d0f110 // STUB: SHH360 0x82a67d08
+void TCamComCombatSHV::TSHVCamComCombatPathSet::UpdateSetTAndIndices(TArray<TSHVCamComCombatPath>& dPaths) // FUNCTION: SHH 0x10d0f110 // FUNCTION: SHH360 0x82a67d08
 {
 
-
-	ASSERT(m_bPathSetValid);
+	SHV_XBOX_ONLY(ASSERT(m_bPathSetValid);)
+	SHV_PC_ONLY(ASSERT(m_bPathSetValid);)
 	ICharacter* pPlayer = rtti_cast<ICharacter>(TGO::GetPlayer());
 	if (!pPlayer)
 	{
@@ -437,11 +437,11 @@ void TCamComCombatSHV::TSHVCamComCombatPathSet::UpdateSetTAndIndices(TArray<TSHV
 
 
 
-int TCamComCombatSHV::TSHVCamComCombatPathSet::GetNumberOfPathPoints(TArray<TSHVCamComCombatPath>& dPaths) // FUNCTION: SHH 0x10d0f3b0 // STUB: SHH360 0x82a67ed0
+int TCamComCombatSHV::TSHVCamComCombatPathSet::GetNumberOfPathPoints(TArray<TSHVCamComCombatPath>& dPaths) // FUNCTION: SHH 0x10d0f3b0 // FUNCTION: SHH360 0x82a67ed0
 {
 
-
-	ASSERT(m_bPathSetValid);
+	SHV_XBOX_ONLY(ASSERT(m_bPathSetValid);)
+	SHV_PC_ONLY(ASSERT(m_bPathSetValid);)
 	return dPaths[m_dPaths[0].m_pathIndex].GetNumberOfPathPoints();
 }
 

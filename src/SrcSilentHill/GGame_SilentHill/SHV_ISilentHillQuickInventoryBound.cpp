@@ -32,18 +32,18 @@ TQuickInventoryBoundData::~TQuickInventoryBoundData() // FUNCTION: SHH 0x10d5779
 }
 
 
-void TQuickInventoryBoundData::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x10d577e0 // STUB: SHH360 0x82a9c660
+void TQuickInventoryBoundData::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x10d577e0 // FUNCTION: SHH360 0x82a9c660
 {
+#ifndef _XBOX
 	if (TGO::RunningEditor())
 	{
 		pScriptDef->Prop_AddDynDrpStr("Usable Pickup Name", m_usablePickupName, 0, TWeaponManager::GetInstance()->GetAllWeaponsList())->SetHelpText("The name of the item that can be used.");
 	}
 	else
+#endif
 	{
 		pScriptDef->Prop_AddStr("Usable Pickup Name", m_usablePickupName, 0);
 	}
-
-
 
 
 	pScriptDef->Prop_AddInstPtr("Trigger On Use", m_pTriggerOnUse, 0)->SetHelpText("The object to trigger when the player uses the correct item.");
@@ -134,22 +134,22 @@ void ISilentHillQuickInventoryBound::Object_Remove() // FUNCTION: SHH 0x10d57ca0
 
 
 
-void ISilentHillQuickInventoryBound::Prop_Serialize() // FUNCTION: SHH 0x10d57cd0 // STUB: SHH360 0x82a9cd80
+void ISilentHillQuickInventoryBound::Prop_Serialize() // FUNCTION: SHH 0x10d57cd0 // FUNCTION: SHH360 0x82a9cd80
 {
 	IBound::Prop_Serialize();
 
+#ifndef _XBOX
 	if (TGO::RunningEditor())
 	{
 		GetClassScriptDef()->Prop_AddDynDrpStr("Usable Pickup", m_usablePickup, 0, TWeaponManager::GetInstance()->GetAllWeaponsList())->SetHelpText("The name of the item that can be used.");
 		GetClassScriptDef()->Prop_AddDynDrpStrList("Usable Pickup List", m_dUsablePickupList, 16, 0, TWeaponManager::GetInstance()->GetAllWeaponsList())->SetHelpText("The list of items that can be used.");
 	}
 	else
+#endif
 	{
 		GetClassScriptDef()->Prop_AddStr("Usable Pickup", m_usablePickup, 0);
 		GetClassScriptDef()->Prop_AddStrList("Usable Pickup List", m_dUsablePickupList, 16, 0);
 	}
-
-
 
 
 

@@ -1,7 +1,10 @@
 #include "SHV_TInspectItem.h"
 
-
-TInspectItem::TInspectItem() : m_input(INPUT_NONE), m_bPerformingAction(false) // FUNCTION: SHH 0x10ee3e20 // STUB: SHH360 0x82ba5640
+TInspectItem::TInspectItem() : // FUNCTION: SHH 0x10ee3e20 // FUNCTION: SHH360 0x82ba5640
+#ifndef _XBOX
+	m_input(INPUT_NONE),
+#endif
+	m_bPerformingAction(false)
 {
 }
 

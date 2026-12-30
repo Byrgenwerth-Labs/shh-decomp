@@ -1028,7 +1028,7 @@ void IDialogueTree::OpenTree() // FUNCTION: SHH 0x10d430d0 // FUNCTION: SHH360 0
 	}
 }
 
-void IDialogueTree::CloseTree() // FUNCTION: SHH 0x10d431d0 // STUB: SHH360 0x82a8e1e8
+void IDialogueTree::CloseTree() // FUNCTION: SHH 0x10d431d0 // FUNCTION: SHH360 0x82a8e1e8
 {
 	if (IDialogueTreeManager::Instance()->GetActiveTree() != this)
 		return;
@@ -1045,8 +1045,10 @@ void IDialogueTree::CloseTree() // FUNCTION: SHH 0x10d431d0 // STUB: SHH360 0x82
 
 	static_cast<TXMLSpecialFXManager*>(TXMLSpecialFXManager::GetSingleton())->SHVDOFHackFunction(0.0f, 0.0f, 0.0f, 0.0f, false, 0.0f, 6);
 
+#ifndef _XBOX
 	if (!static_cast<unsigned char>(IStandard->base.pIF->pDynamicParams->inputstream) || static_cast<IMouseCursor*>(IMouseCursor::GetSingleton())->IsCursorEnabled())
 		_UI::IUIManager::Instance()->DisableCursor();
+#endif
 }
 
 bool IDialogueTree::ScanTreeInput() // FUNCTION: SHH 0x10d432f0 // FUNCTION: SHH360 0x82a8e2c8

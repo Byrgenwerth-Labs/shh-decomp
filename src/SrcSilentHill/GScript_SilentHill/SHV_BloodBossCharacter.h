@@ -2,7 +2,7 @@
 #define SHV_BLOODBOSSCHARACTER_H
 
 #include "SHV_NightmareCharacter.h"
-
+#include "GCoreReal.h"
 struct TTypeInfoPrim;
 namespace scripting { struct TScriptCharacterDef; }
 template <class T> struct TArray;
@@ -105,7 +105,7 @@ names.Add("BloodBoss"); names.Add("Nightmare"); names.Add("BaseCharacter"); name
 	int GA_BB_StruggleSuc_CAM;
 	bool bFirstTickHappened;
 	bool bCamResetAlready;
-	virtual void InitLocals() // FUNCTION: SHH 0x109432a0 // STUB: SHH360 0x82cc0300
+	virtual void InitLocals() // FUNCTION: SHH 0x109432a0 // FUNCTION: SHH360 0x82cc0300
 	{
 		parent::InitLocals();
 		bIsBiped = true;
@@ -133,11 +133,11 @@ names.Add("BloodBoss"); names.Add("Nightmare"); names.Add("BaseCharacter"); name
 			BiBodyPartsBroken[i] = false;
 		rChestFDmgCtr = 0.0f;
 		bChestFBroke = false;
-		rHealthQuadStunOne = (float)(rQuadHealthStart - 100.0);
-		rHealthQuadStunTwo = (float)(rHealthQuadStunOne - 100.0);
+		rHealthQuadStunOne = (float)(rQuadHealthStart - GCORE_REAL(100.0));
+		rHealthQuadStunTwo = (float)(rHealthQuadStunOne - GCORE_REAL(100.0));
 		bQuadStunTwoPast = false;
 		bQuadStunOnePast = false;
-		rQuadFinalStunHealth = (float)(rHealthQuadStunTwo - 100.0);
+		rQuadFinalStunHealth = (float)(rHealthQuadStunTwo - GCORE_REAL(100.0));
 		rStartStalkTime = 0.0f;
 		bBBDoingTurn = false;
 		bOnCeiling = false;

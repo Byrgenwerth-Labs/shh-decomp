@@ -4,7 +4,7 @@
 #include "../../SrcCore/GCore/TGCoreInterface.h"
 #include "../../SrcCore/GCore/GameConsoleCommands.h"
 #include "StdAssert.h"
-
+#include "SHV_Platform.h"
 struct IWeapon;
 struct TSilentHillOptions;
 
@@ -126,10 +126,10 @@ struct TConsoleCommandTest : public TConsoleCommand
 
 
 
-
 inline TSilentHillOptions& TGSilentHillInterface::GetOptions()
 {
-	ASSERT(m_pSilentHillOptions);
+	SHV_XBOX_ONLY(ASSERT(m_pSilentHillOptions);)
+	SHV_PC_ONLY(ASSERT(m_pSilentHillOptions);)
 	return *m_pSilentHillOptions;
 }
 

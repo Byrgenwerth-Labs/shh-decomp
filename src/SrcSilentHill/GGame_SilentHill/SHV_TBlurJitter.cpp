@@ -7,9 +7,9 @@
 #include "StdMathTrig.h"
 #include <math.h>
 // flags: /D RND_EXTERNAL
-
-
-
+#include "GO.h"
+#include "GCoreReal.h"
+#include "GCoreMatrix.h"
 
 
 
@@ -132,7 +132,7 @@ bool TBlurJitter::IsRunning() // FUNCTION: SHH 0x10df1180 // FUNCTION: SHH360 0x
 	return GetTGMMesh() != 0;
 }
 
-void TBlurJitter::Tick(float fElapsed) // FUNCTION: SHH 0x10df11a0 // STUB: SHH360 0x82b05640
+void TBlurJitter::Tick(float fElapsed) // FUNCTION: SHH 0x10df11a0 // STUB: SHH360 0x82b05640 // Xbox vector temporaries and pulse multiply scheduling differ.
 {
 	TGMMesh* pTGMMesh = GetTGMMesh();
 
@@ -146,7 +146,7 @@ void TBlurJitter::Tick(float fElapsed) // FUNCTION: SHH 0x10df11a0 // STUB: SHH3
 	if (bBlurOn)
 	{
 		float fBlurTimeRatio = m_BlurOnOff.CurrentRatio();
-		float fRemainder = 1.0 - fPulseScale;
+		float fRemainder = GCORE_REAL(1.0) - fPulseScale;
 		fNormalizedPulse = sinf(fBlurTimeRatio * 3.1415927f);
 		fPulseScale += fRemainder * fNormalizedPulse;
 		fPulseScale = MClamp(fPulseScale, 0.0f, 1.0f);
@@ -158,7 +158,7 @@ void TBlurJitter::Tick(float fElapsed) // FUNCTION: SHH 0x10df11a0 // STUB: SHH3
 		if (pWeapon && !pWeapon->GlowDisabled() && m_bUseWeaponGlowTint)
 		{
 			TWpnComMsgSetHighlightScale glowscalemsg;
-			glowscalemsg.fScale = 1.0 - m_BlurOnOff.RampRatio();
+			glowscalemsg.fScale = GCORE_REAL(1.0) - m_BlurOnOff.RampRatio();
 			pWeapon->BeginAction(WEAPON_ACTION_GLOW_SET_SCALE, &glowscalemsg);
 		}
 	}
@@ -171,40 +171,40 @@ void TBlurJitter::Tick(float fElapsed) // FUNCTION: SHH 0x10df11a0 // STUB: SHH3
 		pTGMMesh->m_pModel->VisualHint_Tint(1.0f, colorGold, TRGBA(0.0f, 0.0f, 0.0f, 0.0f), false);
 	}
 
+#ifdef _XBOX
+	if (bBlurOn)
+	{
+		TVector depth = m_AxisDepth;
 
+		TVector pulse;
+		pulse.x = sinf(TGO::TimeGetTotalElapsed() * 60.0f);
+		pulse.y = sinf(TGO::TimeGetTotalElapsed() * 100.0f);
+		pulse.z = sinf(TGO::TimeGetTotalElapsed() * 70.0f);
 
+		depth *= pulse;
+		depth *= fNormalizedPulse * fNormalizedPulse;
 
+		if (m_bOrientToCamera && TGO::GetCamera())
+		{
+			GCORE_UNINITIALIZED_MATRIX(LookAtMtx);
+			TVector LookFromPos;
 
+			if (m_pIMesh)
+				LookFromPos = m_pIMesh->Mtx_GetPosition();
+			else
+				LookFromPos = pTGMMesh->GetMeshOrigin();
 
+			TVector LookAtPos = TGO::GetCamera()->Mtx_GetPosition();
+			Matrix4LookAt(LookAtMtx, LookFromPos, LookAtPos, g_vY);
+			m_OrientationMtx = *LookAtMtx.Get_Matrix3();
+		}
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+		TVector offsetPos = m_OrientationMtx.rx * depth.x
+			+ m_OrientationMtx.ry * depth.y
+			+ m_OrientationMtx.rz * depth.z;
+		pTGMMesh->m_pModel->VisualHint_MotionBlurNudge(offsetPos, TResource<TRndMaterial>::Null);
+	}
+#endif
 }
 
 

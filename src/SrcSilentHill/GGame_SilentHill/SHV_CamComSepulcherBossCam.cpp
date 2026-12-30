@@ -14,7 +14,7 @@
 void TSHVCamComSepulcherBossCam::ResetVariables() // FUNCTION: SHH 0x10ede8b0 // FUNCTION: SHH360 0x82ba1720
 {
 }
-void TSHVCamComSepulcherBossCam::ModifyCameraData(TCamData& modified, TControlInput& input, bool bFirstTime) // FUNCTION: SHH 0x10ede8c0 // STUB: SHH360 0x82ba1a80
+void TSHVCamComSepulcherBossCam::ModifyCameraData(TCamData& modified, TControlInput& input, bool bFirstTime) // FUNCTION: SHH 0x10ede8c0 // FUNCTION: SHH360 0x82ba1a80
 {
 	ICharacter* pPlayer = rtti_cast<ICharacter>(TGO::GetPlayer());
 	if (!pPlayer)
@@ -38,7 +38,11 @@ void TSHVCamComSepulcherBossCam::ModifyCameraData(TCamData& modified, TControlIn
 	vOffset = playerTM * vOffset;
 	vOffset.y = fOffsetY;
 	modified.m_pos += vOffset;
+#ifdef _XBOX
+	modified.m_roll *= 0.5;
+#else
 	modified.m_roll *= 0.5f;
+#endif
 	m_position = modified.m_pos;
 }void TSHVCamComSepulcherBossCam::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10edec50 // FUNCTION: SHH360 0x82ba1d38
 {

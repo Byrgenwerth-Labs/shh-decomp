@@ -416,10 +416,11 @@ TVector IBound::GetBack() // FUNCTION: SHH 0x10e11dd0 // FUNCTION: SHH360 0x82b1
 	return Mtx_GetPosition() + Mtx_GetWorld().ry * m_BoundHalfHeight + Mtx_GetWorld().rz * -m_BoundHalfWidth;
 }
 
-TInstRenderDataBoundHandler::TInstRenderDataBoundHandler(IBound* pBound) // FUNCTION: SHH 0x10e105f0 // STUB: SHH360 0x82b19470
+TInstRenderDataBoundHandler::TInstRenderDataBoundHandler(IBound* pBound) // FUNCTION: SHH 0x10e105f0 // FUNCTION: SHH360 0x82b19470
 {
 	m_pBound = pBound;
 
+#ifndef _XBOX
 	switch (m_pBound->GetBoundType())
 	{
 	case 1:
@@ -469,10 +470,12 @@ TInstRenderDataBoundHandler::TInstRenderDataBoundHandler(IBound* pBound) // FUNC
 	}
 	break;
 	}
+#endif
 }
 
-bool TInstRenderDataBoundHandler::OnHandleUpdate(TInstHandleData* pInstHandleData) // FUNCTION: SHH 0x10e11410 // STUB: SHH360 0x82b17cd8
+bool TInstRenderDataBoundHandler::OnHandleUpdate(TInstHandleData* pInstHandleData) // FUNCTION: SHH 0x10e11410 // FUNCTION: SHH360 0x82b17cd8
 {
+#ifndef _XBOX
 	switch (m_pBound->GetBoundType())
 	{
 	case 1:
@@ -535,6 +538,7 @@ bool TInstRenderDataBoundHandler::OnHandleUpdate(TInstHandleData* pInstHandleDat
 	}
 	break;
 	}
+#endif
 	return true;
 }
 

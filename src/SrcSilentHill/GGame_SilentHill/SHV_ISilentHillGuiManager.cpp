@@ -145,7 +145,7 @@ void _UI::ISilentHillUIManager::Tick(const TGTickParams& params) // FUNCTION: SH
 }
 
 
-void _UI::ISilentHillUIManager::RenderSetup(const TGTickParams& params) // FUNCTION: SHH 0x10d53a00 // STUB: SHH360 0x82a9a2d0
+void _UI::ISilentHillUIManager::RenderSetup(const TGTickParams& params) // FUNCTION: SHH 0x10d53a00 // FUNCTION: SHH360 0x82a9a2d0
 {
 	if (TManager_SilentHill::GameMode() == GAMEMODE_Shell)
 		return;
@@ -155,6 +155,7 @@ void _UI::ISilentHillUIManager::RenderSetup(const TGTickParams& params) // FUNCT
 		GetSilentHillUIScript()->Subtitle_ForceRender();
 		GetSilentHillUIScript()->PopupMessage_ForceRender();
 
+#ifndef _XBOX
 		IUIManager* pManager = IUIManager::Instance();
 		if (pManager && pManager->GetScreenList())
 		{
@@ -166,12 +167,13 @@ void _UI::ISilentHillUIManager::RenderSetup(const TGTickParams& params) // FUNCT
 					pItem->Render();
 			}
 		}
+#endif
 	}
 
 	IUIManager::RenderSetup(params);
 }
 
-void _UI::ISilentHillUIManager::Singleton_OnMapEvent(const char* szMapName, IObject::EMapEvent eEvent, unsigned int flags) // FUNCTION: SHH 0x10d53b30 // STUB: SHH360 0x82a978c0
+void _UI::ISilentHillUIManager::Singleton_OnMapEvent(const char* szMapName, IObject::EMapEvent eEvent, unsigned int flags) // FUNCTION: SHH 0x10d53b30 // FUNCTION: SHH360 0x82a978c0
 {
 	if (eEvent == IObject::MAPEVENT_PreStart)
 	{
@@ -182,6 +184,7 @@ void _UI::ISilentHillUIManager::Singleton_OnMapEvent(const char* szMapName, IObj
 		if (!IsInputEnabled())
 			SetInputEnabled(true);
 
+#ifndef _XBOX
 		bool bDisableWheel = false;
 		char levelName[4];
 		StrNCpy(levelName, *IStandard->base.pIF->pStaticParams->levelName, 3);
@@ -193,6 +196,7 @@ void _UI::ISilentHillUIManager::Singleton_OnMapEvent(const char* szMapName, IObj
 			GetSilentHillUIScript()->CombatWheel_DisableWheel(false);
 			GetSilentHillUIScript()->QuickInventory_DisableWheel(false);
 		}
+#endif
 		m_pScriptInterface->OnMapUnload();
 	}
 
@@ -497,7 +501,7 @@ void _UI::ISilentHillShellManager::RenderSetup(const TGTickParams& params) // FU
 }
 
 
-void _UI::ISilentHillShellManager::Singleton_OnMapEvent(const char* szMapName, IObject::EMapEvent eEvent, unsigned int flags) // FUNCTION: SHH 0x10d54f70 // STUB: SHH360 0x82a99530
+void _UI::ISilentHillShellManager::Singleton_OnMapEvent(const char* szMapName, IObject::EMapEvent eEvent, unsigned int flags) // FUNCTION: SHH 0x10d54f70 // FUNCTION: SHH360 0x82a99530
 {
 	if (TManager_SilentHill::GameMode() != GAMEMODE_Shell)
 		return;
@@ -512,11 +516,16 @@ void _UI::ISilentHillShellManager::Singleton_OnMapEvent(const char* szMapName, I
 	else if (eEvent == IObject::MAPEVENT_PostStart)
 	{
 		for (int i = 0; i < 4; i++)
-			static_cast<TCommandManager*>(TCommandManager::GetSingleton())->LockInputStream(i, true, true);
+			static_cast<TCommandManager*>(TCommandManager::GetSingleton())->LockInputStream(TInputStreamId(i), true, true);
 	}
 	else if (eEvent == IObject::MAPEVENT_Unload)
 	{
+#ifdef _XBOX
+		for (int i = 0; i < 4; i++)
+			static_cast<TCommandManager*>(TCommandManager::GetSingleton())->LockInputStream(TInputStreamId(i), false, false);
+#else
 		static_cast<TCommandManager*>(TCommandManager::GetSingleton())->ClearLockedInputStream();
+#endif
 	}
 
 
