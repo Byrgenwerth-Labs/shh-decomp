@@ -270,7 +270,11 @@ struct TItemRotationDir : public TItemBase {
 		unsigned char angle; /* +0x004 */
 	}; // sizeof 0x8
 	TItemRotationDir(int _offset) { offset = _offset; defaultValid = false; } // attacktable.cpp:408
+#ifdef _XBOX
+	TItemRotationDir* SetDefault(unsigned char angle) { defaultValid = true; defaultValue = angle; Optional(); return this; } // FUNCTION: SHH360 0x82679d00
+#else
 	TItemRotationDir* SetDefault(unsigned char angle) { defaultValid = true; defaultValue = angle; return this; } // attacktable.cpp:409
+#endif
 	virtual void Process(void* pAddress, const char* source); // override, attacktable.cpp:412
 }; // sizeof 0x14
 
@@ -282,7 +286,11 @@ struct TItemReverseRotationDir : public TItemBase {
 		unsigned char angle; /* +0x004 */
 	}; // sizeof 0x8
 	TItemReverseRotationDir(int _offset) { offset = _offset; defaultValid = false; } // attacktable.cpp:474
+#ifdef _XBOX
+	TItemReverseRotationDir* SetDefault(unsigned char angle) { defaultValid = true; defaultValue = angle; Optional(); return this; } // FUNCTION: SHH360 0x82679f90
+#else
 	TItemReverseRotationDir* SetDefault(unsigned char angle) { defaultValid = true; defaultValue = angle; return this; } // attacktable.cpp:475
+#endif
 	virtual void Process(void* pAddress, const char* source); // override, attacktable.cpp:478
 }; // sizeof 0x14
 
@@ -290,7 +298,11 @@ struct TItemRotationAngle : public TItemBase {
 	bool defaultValid; /* +0x00C */
 	int defaultValue; /* +0x010 */
 	TItemRotationAngle(int _offset) { offset = _offset; defaultValid = false; } // attacktable.cpp:534
+#ifdef _XBOX
+	TItemRotationAngle* SetDefault(short angle) { defaultValid = true; defaultValue = angle; Optional(); return this; } // FUNCTION: SHH360 0x8267a220
+#else
 	TItemRotationAngle* SetDefault(short angle) { defaultValid = true; defaultValue = angle; return this; } // attacktable.cpp:535
+#endif
 	virtual void Process(void* pAddress, const char* source); // override, attacktable.cpp:537
 }; // sizeof 0x14
 

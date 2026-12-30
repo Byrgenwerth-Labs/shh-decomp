@@ -166,6 +166,24 @@ struct TControlPoint {
 	float BackHalfDistance(); // no body in the PDB (shv_ipointspline.h; body not recovered)
 }; // sizeof 0x60
 
+#ifdef _XBOX
+inline float TControlPoint::FrontFirstOneEighthsDistance() { return FirstEighthDistance(); } // FUNCTION: SHH360 0x82b7ff78
+inline float TControlPoint::FrontSecondOneEighthsDistance() { return SecondEighthDistance(); } // FUNCTION: SHH360 0x82b80098
+inline float TControlPoint::FrontThirdOneEighthsDistance() { return ThirdEighthDistance(); } // FUNCTION: SHH360 0x82b80178
+inline float TControlPoint::FrontFourthOneEighthsDistance() { return FourthEighthDistance(); } // FUNCTION: SHH360 0x82b80220
+inline float TControlPoint::FrontFifthOneEighthsDistance() { return FifthEighthDistance(); } // FUNCTION: SHH360 0x82b80298
+inline float TControlPoint::FrontSixthOneEighthsDistance() { return SixthEighthDistance(); } // FUNCTION: SHH360 0x82b802e8
+inline float TControlPoint::FrontSeventhOneEighthsDistance() { return SeventhEighthDistance(); } // FUNCTION: SHH360 0x82b80318
+inline float TControlPoint::FrontEighthOneEighthsDistance() { return EighthEighthDistance(); } // FUNCTION: SHH360 0x82b80330
+inline float TControlPoint::BackFirstOneEighthsDistance() { return EighthEighthDistance(); } // FUNCTION: SHH360 0x82b80338
+inline float TControlPoint::BackSecondOneEighthsDistance() { return SeventhEighthDistance(); } // FUNCTION: SHH360 0x82b80418
+inline float TControlPoint::BackThirdOneEighthsDistance() { return SixthEighthDistance(); } // FUNCTION: SHH360 0x82b804c0
+inline float TControlPoint::BackFourthOneEighthsDistance() { return FifthEighthDistance(); } // FUNCTION: SHH360 0x82b80538
+inline float TControlPoint::BackFifthOneEighthsDistance() { return FourthEighthDistance(); } // FUNCTION: SHH360 0x82b80588
+inline float TControlPoint::BackSixthOneEighthsDistance() { return ThirdEighthDistance(); } // FUNCTION: SHH360 0x82b805b8
+inline float TControlPoint::BackSeventhOneEighthsDistance() { return SecondEighthDistance(); } // FUNCTION: SHH360 0x82b805d0
+#endif
+
 struct TSplineCR {
 	TSplineCR(); // shv_ipointspline.cpp:760
 	TSplineCR(TArray<TVector>& dPosition, const TVector& Up, bool bLinear, float DeviationUp, float DeviationDown, float DeviationRight, float DeviationLeft); // shv_ipointspline.cpp:773

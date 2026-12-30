@@ -83,7 +83,7 @@ void IElle::DefineControllers() // FUNCTION: SHH 0x10ce75e0 // FUNCTION: SHH360 
 
 
 
-void ISheriff::DefineControllers() // FUNCTION: SHH 0x10ce76d0 // STUB: SHH360 0x82a4b9c0
+void ISheriff::DefineControllers() // FUNCTION: SHH 0x10ce76d0 // FUNCTION: SHH360 0x82a4b9c0
 {
 
 	CONTROLLERS_INHERIT();
@@ -96,9 +96,9 @@ void ISheriff::DefineControllers() // FUNCTION: SHH 0x10ce76d0 // STUB: SHH360 0
 	pAttribs->Set_ActivitySetName("Sheriff");
 
 	pAttribs->LoadSet("Sheriff");
-
-
-
+#ifdef _XBOX
+	pAttribs->Set_Accuracy(0.05f);
+#endif
 }
 
 

@@ -5,6 +5,7 @@
 #endif
 #include "AttackTable.h"
 #include "GCoreReal.h"
+#include "StdPlatformGuard.h"
 #include "StdDynArray.hpp"
 #include "../TGCoreInterface.h"
 #include "csvtable.h"
@@ -77,7 +78,6 @@ static void RangeCheck(float value, float min, float max)
 		InvalidTableEntry(TString("Value %f is out of range %f to %f", value, min, max));
 	}
 }
-
 
 
 
@@ -1401,14 +1401,14 @@ TAttackTable* TAttackTable::LoadTable(const TString& fullPath) // FUNCTION: SHH 
 
 
 		dColumn.Add(pDst = new TTableField("Facing"));
-		pDst->dData.Add((new TItemRotationDir(ENTRY_OFFSET(aiTrans.targetAngle)))->SetDefault(0)->Optional());
-		pDst->dData.Add((new TItemRotationAngle(ENTRY_OFFSET(aiTrans.arcLength)))->SetDefault(360)->Optional());
+		pDst->dData.Add((new TItemRotationDir(ENTRY_OFFSET(aiTrans.targetAngle)))->SetDefault(0) STD_PC_ONLY(->Optional()));
+		pDst->dData.Add((new TItemRotationAngle(ENTRY_OFFSET(aiTrans.arcLength)))->SetDefault(360) STD_PC_ONLY(->Optional()));
 
 
 		dColumn.Add(pDst = new TTableField("Homing"));
 		pDst->dData.Add((new TItemByte(ENTRY_OFFSET(aiTrans.homing.nTicks), 0, 255))->SetDefault(15));
 		pDst->dData.Add((new TItemShort(ENTRY_OFFSET(aiTrans.homing.degreesPerSecond), -30000, 32767))->SetDefault(0));
-		pDst->dData.Add((new TItemRotationDir(ENTRY_OFFSET(aiTrans.homing.offset)))->SetDefault(0)->Optional());
+		pDst->dData.Add((new TItemRotationDir(ENTRY_OFFSET(aiTrans.homing.offset)))->SetDefault(0) STD_PC_ONLY(->Optional()));
 		pDst->dData.Add((new TItemShort(ENTRY_OFFSET(aiTrans.homing.scootDistance), -30000, 32767))->SetDefault(-1));
 		pDst->dData.Add((new TItemShort(ENTRY_OFFSET(aiTrans.homing.maxScootMove), -30000, 32767))->SetDefault(-1));
 
@@ -1452,8 +1452,8 @@ TAttackTable* TAttackTable::LoadTable(const TString& fullPath) // FUNCTION: SHH 
 
 
 		dColumn.Add(pDst = new TTableField("EnemyFacing"));
-		pDst->dData.Add((new TItemReverseRotationDir(ENTRY_OFFSET(aiTrans.enemyFacingAngle)))->SetDefault(0)->Optional());
-		pDst->dData.Add((new TItemRotationAngle(ENTRY_OFFSET(aiTrans.facingArcLength)))->SetDefault(360)->Optional());
+		pDst->dData.Add((new TItemReverseRotationDir(ENTRY_OFFSET(aiTrans.enemyFacingAngle)))->SetDefault(0) STD_PC_ONLY(->Optional()));
+		pDst->dData.Add((new TItemRotationAngle(ENTRY_OFFSET(aiTrans.facingArcLength)))->SetDefault(360) STD_PC_ONLY(->Optional()));
 
 
 		dColumn.Add(pDst = new TTableField("Aggression"));

@@ -680,19 +680,19 @@ void ISilentHillControllerRemapManager::CreateBindingList() // FUNCTION: SHH360 
 	CreateBindingByCommand(COMMAND(COMMAND_UI_BACK), pStream);
 }
 
-void ISilentHillControllerRemapManager::CreateBindingByCommand(COMMAND command, TInputStream* pStream) // STUB: SHH360 0x82b22808 // TCommandBinding still includes the PC flags at +0x10.
+void ISilentHillControllerRemapManager::CreateBindingByCommand(COMMAND eCommand, TInputStream* pStream) // FUNCTION: SHH360 0x82b22808
 {
-	TCommandStateContainer* pStateContainer = &pStream->m_CommandBindsIndex[command];
+	TCommandStateContainer& CommandMap = pStream->m_CommandBindsIndex[eCommand];
 	for (int i = 0; i < TCommandStateContainer::MAX_BINDINGS; ++i)
 	{
-		int bindingIndex = pStateContainer->m_CommandStateIndex[i];
-		if (bindingIndex == 0xFF)
-			continue;
-
-		TCommandBinding commandBinding = pStream->m_CommandBinds[bindingIndex];
-		TSilentHillControllerBinding controllerBinding;
-		controllerBinding.Create(command, commandBinding.input.binding);
-		m_dBindingList.Add(controllerBinding);
+		if (CommandMap.m_CommandStateIndex[i] != 0xFF)
+		{
+			int bindingIndex = CommandMap.m_CommandStateIndex[i];
+			TCommandBinding commandBinding = pStream->m_CommandBinds[bindingIndex];
+			TSilentHillControllerBinding controllerBinding;
+			controllerBinding.Create(eCommand, commandBinding.input.binding);
+			m_dBindingList.Add(controllerBinding);
+		}
 	}
 }
 
@@ -804,45 +804,46 @@ unsigned char ISilentHillControllerRemapManager::GetDefaultBinding(int command) 
 		else return xbox; \
 	}
 
-const char* ISilentHillControllerRemapManager::GetIconFileNameFromCommand(int command, bool bStruggleIcon) const // STUB: SHH360 0x82b21ca0 // Command and struggle flag register allocation differs.
+const char* ISilentHillControllerRemapManager::GetIconFileNameFromCommand(int command, bool bStruggleIcon) const // FUNCTION: SHH360 0x82b21ca0
 {
 	switch (command)
 	{
 	case COMMAND_UI_X: BUTTON_ICON("shv_buttonps3_square_32", "shv_squareflash", "shv_buttonxbox360_x_32", "shv_x360xflash");
 	case COMMAND_UI_Y: BUTTON_ICON("shv_buttonps3_triangle_32", "shv_triangleflash", "shv_buttonxbox360_y_32", "shv_yflash");
-	case COMMAND_UI_STICK_LEFT:
-	case COMMAND_UI_STICK_RIGHT:
-	case COMMAND_UI_STICK_UP:
-	case COMMAND_UI_STICK_DOWN:
-		BUTTON_ICON("shv_buttonps3stickl", "shv_lshake", "shv_buttonstickx360_l", "shv_lshake");
+	case COMMAND_UI_STICK_LEFT: BUTTON_ICON("shv_buttonps3stickl", "shv_lshake", "shv_buttonstickx360_l", "shv_lshake");
+	case COMMAND_UI_STICK_RIGHT: BUTTON_ICON("shv_buttonps3stickl", "shv_lshake", "shv_buttonstickx360_l", "shv_lshake");
+	case COMMAND_UI_STICK_UP: BUTTON_ICON("shv_buttonps3stickl", "shv_lshake", "shv_buttonstickx360_l", "shv_lshake");
+	case COMMAND_UI_STICK_DOWN: BUTTON_ICON("shv_buttonps3stickl", "shv_lshake", "shv_buttonstickx360_l", "shv_lshake");
 	case COMMAND_SHOWHUD: BUTTON_ICON("shv_buttonxbox360_back", "none", "shv_buttonxbox360_back", "none");
 	case COMMAND_RIGHT_THUMBSTICK_BUTTON: BUTTON_ICON("shv_buttonps3stickr", "none", "shv_buttonstickx360_r", "none");
-	}
-
-	unsigned char binding = GetCurrentBinding(command);
-	if (IsStickCommand(command))
+	default:
 	{
-		switch (binding)
+		unsigned char currentBinding = GetCurrentBinding(command);
+		if (IsStickCommand(command))
 		{
-		case 1:
-		case 2: BUTTON_ICON("shv_buttonps3stickl", "shv_lshake", "shv_buttonstickx360_l", "shv_lshake");
-		case 4:
-		case 5: BUTTON_ICON("shv_buttonps3stickr", "shv_rshake", "shv_buttonstickx360_r", "shv_rshake");
+			switch (currentBinding)
+			{
+			case 1: BUTTON_ICON("shv_buttonps3stickl", "shv_lshake", "shv_buttonstickx360_l", "shv_lshake");
+			case 2: BUTTON_ICON("shv_buttonps3stickl", "shv_lshake", "shv_buttonstickx360_l", "shv_lshake");
+			case 4: BUTTON_ICON("shv_buttonps3stickr", "shv_rshake", "shv_buttonstickx360_r", "shv_rshake");
+			case 5: BUTTON_ICON("shv_buttonps3stickr", "shv_rshake", "shv_buttonstickx360_r", "shv_rshake");
+			}
+		}
+		else
+		{
+			switch (currentBinding)
+			{
+			case 1: BUTTON_ICON("shv_buttonps3_x_32", "shv_xflash", "shv_buttonxbox360_a_32", "shv_aflash");
+			case 2: BUTTON_ICON("shv_buttonps3_circle_32", "shv_circleflash", "shv_buttonxbox360_b_32", "shv_bflash");
+			case 3: BUTTON_ICON("shv_buttonps3_square_32", "shv_squareflash", "shv_buttonxbox360_x_32", "shv_x360xflash");
+			case 4: BUTTON_ICON("shv_buttonps3_triangle_32", "shv_triangleflash", "shv_buttonxbox360_y_32", "shv_yflash");
+			case 7: BUTTON_ICON("shv_buttonps3l1", "shv_l1flash", "shv_buttonxboxlb", "shv_lbflash");
+			case 8: BUTTON_ICON("shv_buttonps3r1", "shv_r1flash", "shv_buttonxboxrb", "shv_rbflash");
+			case 17: BUTTON_ICON("shv_buttonps3l2", "shv_l2flash", "shv_buttonxboxlt", "shv_ltflash");
+			case 18: BUTTON_ICON("shv_buttonps3r2", "shv_r2flash", "shv_buttonxboxrt", "shv_rtflash");
+			}
 		}
 	}
-	else
-	{
-		switch (binding)
-		{
-		case 1: BUTTON_ICON("shv_buttonps3_x_32", "shv_xflash", "shv_buttonxbox360_a_32", "shv_aflash");
-		case 2: BUTTON_ICON("shv_buttonps3_circle_32", "shv_circleflash", "shv_buttonxbox360_b_32", "shv_bflash");
-		case 3: BUTTON_ICON("shv_buttonps3_square_32", "shv_squareflash", "shv_buttonxbox360_x_32", "shv_x360xflash");
-		case 4: BUTTON_ICON("shv_buttonps3_triangle_32", "shv_triangleflash", "shv_buttonxbox360_y_32", "shv_yflash");
-		case 7: BUTTON_ICON("shv_buttonps3l1", "shv_l1flash", "shv_buttonxboxlb", "shv_lbflash");
-		case 8: BUTTON_ICON("shv_buttonps3r1", "shv_r1flash", "shv_buttonxboxrb", "shv_rbflash");
-		case 17: BUTTON_ICON("shv_buttonps3l2", "shv_l2flash", "shv_buttonxboxlt", "shv_ltflash");
-		case 18: BUTTON_ICON("shv_buttonps3r2", "shv_r2flash", "shv_buttonxboxrt", "shv_rtflash");
-		}
 	}
 
 	Warning(WARNING_Programming, TString("Command #%d not associated with button icon", command));

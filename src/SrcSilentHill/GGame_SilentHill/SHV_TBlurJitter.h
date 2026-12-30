@@ -10,8 +10,8 @@ struct TGMMesh;
 struct TBlurJitter
 {
 	TBlurJitter();
-	void SetMesh(IObject* pIMesh) { m_pIMesh = pIMesh; m_pTGMMesh = 0; }
-	void SetMesh(TGMMesh* pTGMMesh) { m_pTGMMesh = pTGMMesh; m_pIMesh = 0; } // shv_tblurjitter.h:24
+	void SetMesh(IObject* pIMesh) { m_pIMesh = pIMesh; m_pTGMMesh = 0; } // FUNCTION: SHH360 0x82b050c0
+	void SetMesh(TGMMesh* pTGMMesh) { m_pTGMMesh = pTGMMesh; m_pIMesh = 0; } // shv_tblurjitter.h:24 // FUNCTION: SHH360 0x82b050d0
 	void SetAxisX(const TVector&);
 	void SetAxisY(const TVector&);
 	void SetAxisZ(const TVector&);

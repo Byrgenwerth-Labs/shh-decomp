@@ -18,23 +18,23 @@
 
 
 
-
-
-
-
-
-
-
-
+#ifndef _XBOX
 static const char* pActiveProfilerDesc[ACTIVEPROF_COUNT + 1] =
 {
 	"Tick", "FixedTick", "CapsuleTick", "Render", 0,
 };
+#endif
 
 static const char* pProfilerDesc[PROFILER_MAX + 1] =
 {
 	"WaterCheck", "Drop", "SnapUp", "LedgeCheck", "SlideOff", "Bumping", "Collide", 0,
 };
+#ifdef _XBOX
+static const char* pActiveProfilerDesc[ACTIVEPROF_COUNT + 1] =
+{
+	"Tick", "FixedTick", "CapsuleTick", "Render", 0,
+};
+#endif
 
 
 
@@ -84,7 +84,7 @@ void IActiveCharacterProfileManager::AdvanceFrame() // FUNCTION: SHH 0x10575880 
 		m_profilers[i]->NextActiveProfilerFrame();
 	}
 }
-TCharacterProfile::TCharacterProfile(ICharacter* pCharacter) // FUNCTION: SHH 0x105758e0 // STUB: SHH360 0x825722d8
+TCharacterProfile::TCharacterProfile(ICharacter* pCharacter) // FUNCTION: SHH 0x105758e0 // FUNCTION: SHH360 0x825722d8
 {
 	m_pCharacter = pCharacter;
 	for (int i = 0; i < PROFILER_MAX; ++i)

@@ -174,13 +174,17 @@ void _UI::TUISubtitleScript::QueueSubtitle(localization::TText speakerTag, local
 	m_dSubtitleDataList.Add(pSubtitleData);
 }
 
-void _UI::TUISubtitleScript::StartSubtitle() // FUNCTION: SHH 0x10d9e7a0 // STUB: SHH360 0x82ad57f0
+void _UI::TUISubtitleScript::StartSubtitle() // FUNCTION: SHH 0x10d9e7a0 // FUNCTION: SHH360 0x82ad57f0
 {
 	TUITextScreenItem* pSpeakerText = GetSpeakerTextScreenItem();
 	TUIWordWrappedTextScreenItem* pDialogueText = GetDialogueTextScreenItem();
 	TUIScreenItem* pSubContainer = GetSubtitleContainer();
 	TUIScreenItem* pSpeakerContainer = GetSpeakerContainer();
+#ifdef _XBOX
+	m_pCurrentSubtitle = m_dSubtitleDataList.Front();
+#else
 	m_pCurrentSubtitle = m_dSubtitleDataList[0];
+#endif
 	m_dSubtitleDataList.Remove(0);
 	if (pSpeakerText)
 		pSpeakerText->SetText(m_pCurrentSubtitle->speakerTag.UnicodeString());
@@ -451,11 +455,15 @@ void _UI::TUITextMessageScript::RemoveTextMessage(TIDString textTag) // FUNCTION
 	}
 }
 
-void _UI::TUITextMessageScript::StartTextMessage() // FUNCTION: SHH 0x10d9fa20 // STUB: SHH360 0x82ad5ac0
+void _UI::TUITextMessageScript::StartTextMessage() // FUNCTION: SHH 0x10d9fa20 // FUNCTION: SHH360 0x82ad5ac0
 {
 	TUITextScreenItem* pScreenItem = GetTextMessageScreenItem();
 
+#ifdef _XBOX
+	m_pCurrentTextMessage = m_dTextMessageDataList.Front();
+#else
 	m_pCurrentTextMessage = m_dTextMessageDataList[0];
+#endif
 	m_dTextMessageDataList.Remove(0);
 
 
@@ -1888,3 +1896,5 @@ void _UI::TUIAmmoCountScript::TurnOffInstantly() // FUNCTION: SHH 0x10da2210
 // FUNCTION: SHH360 0x82ad3698 ?GetRTTI@TUIDialogueTreeScript@_UI@@SA?AUTTypeInfoPrim@@XZ
 // FUNCTION: SHH360 0x82acdca8 ?GetState@IInvestigationFocusState_Inspect@@QAAHXZ
 // FUNCTION: SHH360 0x82acdcb0 ?GetState@TInspectItem@@QAAHXZ
+// FUNCTION: SHH360 0x82acf988 ?Front@?$TArray@PAUTSubtitleData@_UI@@@@QAAAAPAUTSubtitleData@_UI@@XZ
+// FUNCTION: SHH360 0x82acfa10 ?Front@?$TArray@PAUTTextMessageData@_UI@@@@QAAAAPAUTTextMessageData@_UI@@XZ

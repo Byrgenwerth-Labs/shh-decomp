@@ -74,8 +74,12 @@ void TBlurJitter::Stop(IObject* pIMesh) // FUNCTION: SHH 0x10df0f30 // FUNCTION:
 {
 	IObject* pOldIMesh = m_pIMesh;
 	TGMMesh* pOldTGMMesh = m_pTGMMesh;
+#ifdef _XBOX
+	SetMesh(pIMesh);
+#else
 	m_pIMesh = pIMesh;
 	m_pTGMMesh = 0;
+#endif
 	Stop();
 	m_pIMesh = pOldIMesh; m_pTGMMesh = pOldTGMMesh;
 }
@@ -84,8 +88,12 @@ void TBlurJitter::Stop(TGMMesh* pTGMMesh) // FUNCTION: SHH 0x10df0f80 // FUNCTIO
 {
 	IObject* pOldIMesh = m_pIMesh;
 	TGMMesh* pOldTGMMesh = m_pTGMMesh;
+#ifdef _XBOX
+	SetMesh(pTGMMesh);
+#else
 	m_pTGMMesh = pTGMMesh;
 	m_pIMesh = 0;
+#endif
 	Stop();
 	m_pIMesh = pOldIMesh; m_pTGMMesh = pOldTGMMesh;
 }

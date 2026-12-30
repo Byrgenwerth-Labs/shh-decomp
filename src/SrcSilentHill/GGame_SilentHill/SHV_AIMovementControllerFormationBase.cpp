@@ -327,7 +327,7 @@ unsigned int TAIMovementControllerFormationBase::EvaluateAsFollower(TAISquad* pS
 
 
 
-unsigned int TAIMovementControllerFormationBase::EvaluateAsLeader(TAISquad* pSquad) // FUNCTION: SHH 0x10e07b30 // STUB: SHH360 0x82b15980 // The indexed load of m_dSortedSectorIndices reverses the base and index registers.
+unsigned int TAIMovementControllerFormationBase::EvaluateAsLeader(TAISquad* pSquad) // FUNCTION: SHH 0x10e07b30 // FUNCTION: SHH360 0x82b15980
 {
 	const TVector& vLeaderDest = m_pAI->GetBrain()->Get_DestPos();
 	const TArray<TAI*>& dSquadMembers = pSquad->GetSquadMembers();
@@ -379,7 +379,11 @@ unsigned int TAIMovementControllerFormationBase::EvaluateAsLeader(TAISquad* pSqu
 			for (it = dSquadMembers.Begin(); it != dSquadMembers.End(); ++it)
 			{
 				TAI* pParticipant = *it;
+#ifdef _XBOX
+				if (TAITools::GetAIObjectID(pParticipant) == m_hFormationLeader)
+#else
 				if (pParticipant->GetHOBJECT() == m_hFormationLeader)
+#endif
 					continue;
 				if (!IsValidParticipant(pParticipant, vLeaderDest))
 					continue;
@@ -411,7 +415,11 @@ unsigned int TAIMovementControllerFormationBase::EvaluateAsLeader(TAISquad* pSqu
 				TVector vShiftPeg = pParticipant->GetPosition() + vShiftDelta;
 
 				short iOccupiedSector;
+#ifdef _XBOX
+				if (GetOccupiedSector(TAITools::GetAIObjectID(pParticipant), iOccupiedSector))
+#else
 				if (GetOccupiedSector(pParticipant, iOccupiedSector))
+#endif
 					continue;
 
 				TVector vPegToLeader = vLeaderPos - vShiftPeg;
@@ -532,14 +540,6 @@ unsigned int TAIMovementControllerFormationBase::EvaluateAsLeader(TAISquad* pSqu
 
 	return CONTROLLERFLAG_Pass;
 }
-
-
-
-
-
-
-
-
 
 
 

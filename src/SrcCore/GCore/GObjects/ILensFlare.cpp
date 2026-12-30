@@ -1214,14 +1214,16 @@ void ILensFlare::SlayEd_Init() // FUNCTION: SHH 0x10732170
 
 
 
-void ILensFlare::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList) // FUNCTION: SHH 0x10732180
+void ILensFlare::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList) // FUNCTION: SHH 0x10732180 // FUNCTION: SHH360 0x826a67f8
 {
+#ifndef _XBOX
 	dList.Add(new TInstRenderDataSprite("Lensflare", 32.0f));
 	if (m_pLensFlare)
 	{
 		dList.Add(new TInstRenderDataSphere(TVector(0.0f, 0.0f, 0.0f), m_pLensFlare->GetRenderOptions().m_fBoundSphere));
 	}
 	IEntity::SlayEd_QueryDrawInfo(dList);
+#endif
 }
 
 
@@ -1325,13 +1327,11 @@ void ILensFlare::RenderSetup(const TGTickParams& params) // FUNCTION: SHH 0x1073
 bool ILensFlare::Render_Init() // FUNCTION: SHH 0x107326a0 // FUNCTION: SHH360 0x826a6810
 {
 	m_boundSphere.m_center = Mtx_GetPosition();
+#ifdef _XBOX
+	m_boundSphere.m_radius = m_pLensFlare->GetRenderOptions().m_fBoundSphere;
+#else
 	m_boundSphere.m_radius = m_pLensFlare->m_aRenderOptions.m_fBoundSphere;
-
-
-
-
-
-
+#endif
 
 
 

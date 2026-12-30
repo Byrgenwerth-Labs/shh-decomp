@@ -621,7 +621,7 @@ void _UI::TUIMapScript::UpdatePlayerArrow(float elapsed) // FUNCTION: SHH 0x10d9
 	m_pCurrentMapEntity->GetPlayerArrow()->Tick(elapsed);
 }
 
-bool _UI::TUIMapScript::GetObjectPosition(IInstancePtr<IObject> pObject, TVector& position) // FUNCTION: SHH 0x10d9be20 // STUB: SHH360 0x82acb4a8
+bool _UI::TUIMapScript::GetObjectPosition(IInstancePtr<IObject> pObject, TVector& position) // FUNCTION: SHH 0x10d9be20 // FUNCTION: SHH360 0x82acb4a8
 {
 	if (!m_pCurrentMapEntity)
 		return false;
@@ -638,6 +638,20 @@ bool _UI::TUIMapScript::GetObjectPosition(IInstancePtr<IObject> pObject, TVector
 	float mapWidth = GetMapWidth();
 	float mapHeight = GetMapHeight();
 	TVector upperLeft = GetUpperLeftCorner()->GetWorld().GetTranslation();
+#ifdef _XBOX
+	if (IsMapHorizontal())
+	{
+		position.x = upperLeft.x - ratio.y * mapWidth;
+		position.y = upperLeft.y - ratio.x * mapHeight;
+		position.z = upperLeft.z - 0.01f;
+	}
+	else
+	{
+		position.x = upperLeft.x + ratio.x * mapWidth;
+		position.y = upperLeft.y - ratio.y * mapHeight;
+		position.z = upperLeft.z - 0.01f;
+	}
+#else
 	float scaledWidth = mapWidth * (1.0f / GetUpperLeftCorner()->GetScale());
 	float scaledHeight = mapHeight * (1.0f / GetUpperLeftCorner()->GetScale());
 	if (IsMapHorizontal())
@@ -652,6 +666,7 @@ bool _UI::TUIMapScript::GetObjectPosition(IInstancePtr<IObject> pObject, TVector
 		position.x = upperLeft.x + scaledWidth * ratio.x; position.y = upperLeft.y - scaledHeight * ratio.y;
 		position.z = upperLeft.z - 0.01f;
 	}
+#endif
 	return true;
 }
 
