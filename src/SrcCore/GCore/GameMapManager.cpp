@@ -892,7 +892,7 @@ void TGameMapManager::ManageMap_SetInstances(TArray<IInstance *>& dInstance) // 
 
 
 
-void TGameMapManager::ManageMap_Initialize(const TFileName& mapName) // FUNCTION: SHH 0x101f0ed0 // STUB: SHH360 0x82304c48
+void TGameMapManager::ManageMap_Initialize(const TFileName& mapName) // FUNCTION: SHH 0x101f0ed0 // FUNCTION: SHH360 0x82304c48
 {
 	m_dSectorInfo.Clear();
 	for (int i = 0; i < m_tempInstances.Length(); i++)
@@ -929,52 +929,52 @@ void TGameMapManager::ManageMap_Initialize(const TFileName& mapName) // FUNCTION
 		}
 	}
 
+// Local names for the dialog load shared across platforms and the timing shared by characters and meshes.
+#define LOAD_DIALOG_DATABASE() \
+	TGameLoadLog::Message("Mounting dialog files", false, true); \
+	TString capsName(mapName.GetFile(REMOVE_EXT)); \
+	capsName.ToUpper(); \
+	IStandard->base.pIF->pRes->Push_DepartmentWarningCategory(WARNING_Design); \
+	gGame->m_pDialogueEngine->LoadDialogueDatabase(capsName); \
+	IStandard->base.pIF->pRes->Pop_DepartmentWarningCategory()
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+#define START_LOAD_TIMER(object) \
+	{ \
+		TLoadTimer timer; \
+		timer.pObject = object; \
+		m_dLoadTimeMesh.Add(timer); \
+		pTimer = &m_dLoadTimeMesh.At(m_dLoadTimeMesh.Length() - 1); \
+		clocks = TTimerManager::GetClocks(); \
+	}
 
 	m_pLevelProperties->Init();
-
-
 
 	TTimerManager::SetTimer("PreInitInstances");
 
 	Mem_PushCategory("Dialog database", MEMORYGROUP_AUDIO);
 
 
+#ifdef _XBOX
+	TTimerManager::XboxPushTimer(__FILE__, __LINE__, "DialogLoad");
+	LOAD_DIALOG_DATABASE();
+#else
 
 
 
 	TTimerManager::PushTimer(__FILE__, __LINE__, "DialogLoad");
-	TGameLoadLog::Message("Mounting dialog files", false, true);
-	TString capsName(mapName.GetFile(REMOVE_EXT));
-	capsName.ToUpper();
-	IStandard->base.pIF->pRes->Push_DepartmentWarningCategory(WARNING_Design);
-	gGame->m_pDialogueEngine->LoadDialogueDatabase(capsName);
-	IStandard->base.pIF->pRes->Pop_DepartmentWarningCategory();
+#endif
+#ifdef _XBOX
+	TTimerManager::XboxPopTimer(__FILE__, __LINE__);
+#else
+	LOAD_DIALOG_DATABASE();
+
 
 
 	TTimerManager::PopTimer(__FILE__, __LINE__);
+#endif
+#undef LOAD_DIALOG_DATABASE
+
 	Mem_PopCategory("Dialog database");
-
-
-
 
 
 	Mem_PushCategory("Game Objects: Initialized", MEMORYGROUP_PROGRAMMING);
@@ -1017,47 +1017,47 @@ void TGameMapManager::ManageMap_Initialize(const TFileName& mapName) // FUNCTION
 			unsigned __int64 clocks = 0;
 			TGMMeshSpec* spec;
 			TGMMesh* mesh;
-
-
-
-
-
+#ifdef _XBOX
+			if (rtti_cast<ICharacter>(pObject))
+			{
+				TTimerManager::XboxPushTimer(__FILE__, __LINE__, "InitChar");
+#else
 
 
 			if (rtti_cast<ICharacter>(pObject))
 			{
 				TTimerManager::PushTimer(__FILE__, __LINE__, "InitChar");
+#endif
 				if (IStandard->base.pIF->pStaticParams->logLoad)
-				{
-					TLoadTimer timer;
-					timer.pObject = pObject;
-					m_dLoadTimeMesh.Add(timer);
-					pTimer = &m_dLoadTimeMesh.At(m_dLoadTimeMesh.Length() - 1);
-					clocks = TTimerManager::GetClocks();
-				}
+					START_LOAD_TIMER(pObject)
 			}
-
 			else if (rtti_cast<IBreakable>(pObject))
-			{
-				TTimerManager::PushTimer(__FILE__, __LINE__, "InitBreakables");
-			}
+#ifdef _XBOX
+				TTimerManager::XboxPushTimer(__FILE__, __LINE__, "InitBreakables");
 			else if (pObject->Mesh_Get(spec, mesh))
 			{
+
+				TTimerManager::XboxPushTimer(__FILE__, __LINE__, "InitMeshes");
+#else
+				TTimerManager::PushTimer(__FILE__, __LINE__, "InitBreakables");
+			else if (pObject->Mesh_Get(spec, mesh))
+			{
+
 				TTimerManager::PushTimer(__FILE__, __LINE__, "InitMeshes");
+#endif
 				if (IStandard->base.pIF->pStaticParams->logLoad)
-				{
-					TLoadTimer timer;
-					timer.pObject = pObject;
-					m_dLoadTimeMesh.Add(timer);
-					pTimer = &m_dLoadTimeMesh.At(m_dLoadTimeMesh.Length() - 1);
-					clocks = TTimerManager::GetClocks();
-				}
+					START_LOAD_TIMER(pObject)
 			}
+#ifdef _XBOX
+			else if (rtti_cast<IAudio>(pObject))
+				TTimerManager::XboxPushTimer(__FILE__, __LINE__, "InitSound");
+#else
+
 
 			else if (rtti_cast<IAudio>(pObject))
-			{
+
 				TTimerManager::PushTimer(__FILE__, __LINE__, "InitSound");
-			}
+#endif
 			else
 			{
 				changed = false;
@@ -1085,14 +1085,7 @@ void TGameMapManager::ManageMap_Initialize(const TFileName& mapName) // FUNCTION
 				}
 			}
 
-
-
-
-
-
-
-
-
+#undef START_LOAD_TIMER
 
 			if (changed)
 			{
@@ -1101,7 +1094,15 @@ void TGameMapManager::ManageMap_Initialize(const TFileName& mapName) // FUNCTION
 					clocks = TTimerManager::GetClocks() - clocks;
 					pTimer->elapsed = TTimerManager::ConvertClocksToMs(clocks) * 0.001f;
 				}
+#ifdef _XBOX
+				TTimerManager::XboxPopTimer(__FILE__, __LINE__);
+#else
+
+
+
+
 				TTimerManager::PopTimer(__FILE__, __LINE__);
+#endif
 			}
 		}
 	}
@@ -1111,7 +1112,6 @@ void TGameMapManager::ManageMap_Initialize(const TFileName& mapName) // FUNCTION
 	m_fJustLoadedMap = true;
 	m_tempInstances.Clear();
 }
-
 void TGameMapManager::ManageMap_ReInitialize() // FUNCTION: SHH 0x101f1b80 // FUNCTION: SHH360 0x823057c8
 {
 	if (!m_pLevelProperties)

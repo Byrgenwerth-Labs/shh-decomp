@@ -352,11 +352,11 @@ void TGameNetDebugAttachedClient::CheckForIncomingData_Text() // FUNCTION: SHH 0
 
 
 
-
-
-
-void OnEndFrameCallback() // FUNCTION: SHH 0x10206a30 // STUB: SHH360 0x82310c00
+void OnEndFrameCallback() // FUNCTION: SHH 0x10206a30 // FUNCTION: SHH360 0x82310c00
 {
+#ifdef _XBOX
+	TGameNetDebugServer::GetInstance()->HandleRendererComplete();
+#endif
 }
 
 
@@ -997,50 +997,51 @@ void TGameNetDebugServer::UnpackMatrix(const TString& s1, const TString& s2, con
 
 
 
-
-
-
-
-
-
-
-void TGameNetDebugServer::HandleRendererComplete() // FUNCTION: SHH 0x102085b0 // STUB: SHH360 0x823109f0
+void TGameNetDebugServer::HandleRendererComplete() // FUNCTION: SHH 0x102085b0 // FUNCTION: SHH360 0x823109f0
 {
+#ifdef _XBOX
+
+
+	if (m_nWaitFrames > 0)
+	{
+		--m_nWaitFrames;
+		return;
+	}
+
+	if (m_dAssetNamesForPrepare.Length() > 0)
+	{
+		for (int i = 0; i < m_dAssetNamesForPrepare.Length(); ++i)
+		{
+			const TString& assetName = m_dAssetNamesForPrepare[i];
+			PrepareForAssetReload(assetName);
+			m_dAssetNamesForDeferredReload.Add(assetName);
+		}
+
+		m_dAssetNamesForPrepare.Clear();
+	}
+
+	if (m_dAssetNamesForDeferredReload.Length() > 0)
+	{
+		bool bReinitializing = IStandard->base.pIF->pRes->IsGameReinitializing();
+		if (!bReinitializing)
+			IStandard->base.pIF->pRes->SetGameReinitializing(true);
+
+		bool bDebugLock = IStandard->base.pIF->pRes->IsDebugLockEnabled();
+		if (!bDebugLock)
+			IStandard->base.pIF->pRes->BeginDebugLock();
+
+		for (int i = 0; i < m_dAssetNamesForDeferredReload.Length(); ++i)
+			ReloadAsset(m_dAssetNamesForDeferredReload[i]);
+
+		if (!bDebugLock)
+			IStandard->base.pIF->pRes->EndDebugLock();
+		if (!bReinitializing)
+			IStandard->base.pIF->pRes->SetGameReinitializing(false);
+
+		m_dAssetNamesForDeferredReload.Clear();
+	}
+#endif
 }
-
-#include "../../Slayer/StdGlobal/EGInterface.h"
-#include "../../Slayer/StdGlobal/StdGlobalResource.h"
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 

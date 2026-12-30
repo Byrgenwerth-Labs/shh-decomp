@@ -6540,18 +6540,11 @@ void TConsoleDebugDisplayStreamCinematic::DrawDebugInfo(const TRectangle&, const
 	}
 }
 
-
-
-
-
-
-
 void TConsoleDebugDisplayLightTime::DrawDebugInfo(const TRectangle& __formal, const TVector2& vTextExtent) // FUNCTION: SHH 0x1017b6a0 // FUNCTION: SHH360 0x8229b138
 {
 }
 
-
-void TConsoleDebugDisplayParticleProfile::DrawDebugInfo(const TRectangle&, const TVector2& vTextExtent) // FUNCTION: SHH 0x1017b6b0 // STUB: SHH360 0x822bee00
+void TConsoleDebugDisplayParticleProfile::DrawDebugInfo(const TRectangle&, const TVector2& vTextExtent) // FUNCTION: SHH 0x1017b6b0 // STUB: SHH360 0x822bee00 // Xbox still differs in the array assertion spills and the order of floating-point additions.
 {
 
 	TArray<TFXParticleTemplate*> dParams;
@@ -6563,9 +6556,7 @@ void TConsoleDebugDisplayParticleProfile::DrawDebugInfo(const TRectangle&, const
 
 	TRGBA useColor(1.0f, 1.0f, 1.0f, 1.0f);
 
-
 	TVector2 vOffset(0.0f, 0.0f);
-
 
 	float time_emit = 0.0f;
 	float time_render = 0.0f;
@@ -6582,25 +6573,36 @@ void TConsoleDebugDisplayParticleProfile::DrawDebugInfo(const TRectangle&, const
 		qty_tick += dParams[i]->m_profile.m_avgTickParticle;
 		qty_render += dParams[i]->m_profile.m_avgRenderParticle;
 	}
-
 	int clocks[3];
-
+#ifdef _XBOX
+	clocks[0] = (int)(time_emit != 0.0f ? time_emit * 0.001f / qty_emit * TTimerManager::GetClocksPerSecond() : 0.0f);
+	clocks[1] = (int)(time_tick != 0.0f ? time_tick * 0.001f / qty_tick * TTimerManager::GetClocksPerSecond() : 0.0f);
+	clocks[2] = (int)(time_render != 0.0f ? time_render * 0.001f / qty_render * TTimerManager::GetClocksPerSecond() : 0.0f);
+#else
 	clocks[0] = (int)(time_emit != 0.0 ? time_emit * 0.001f / qty_emit * TTimerManager::GetClocksPerSecond() : 0.0);
 	clocks[1] = (int)(time_tick != 0.0 ? time_tick * 0.001f / qty_tick * TTimerManager::GetClocksPerSecond() : 0.0);
 
 	clocks[2] = (int)(time_render != 0.0 ? time_render * 0.001f / qty_render * TTimerManager::GetClocksPerSecond() : 0.0);
-
+#endif
 
 	int nParticleInstActive = TFXEffectsInstanceManager::GetInstanceActive(FXPARTICLE);
 	int nParticleInstPeak = TFXEffectsInstanceManager::GetInstancePeak(FXPARTICLE);
 	int nMeshInstActive = TFXEffectsInstanceManager::GetInstanceActive(FXMESH);
 	int nMeshInstPeak = TFXEffectsInstanceManager::GetInstancePeak(FXMESH);
 
+#ifdef _XBOX
+	IStandard->base.pIF->lpConsole->DrawDebugString(m_hDbgWnd, TString("Emit time   : %5.3f (%3d%%) %5d cpp   ParticleInst : %3d Peak %d", time_emit, (int)(time_emit * 100.0f / (time_emit + time_tick + time_render)), clocks[0], nParticleInstActive, nParticleInstPeak).GetBufPtr(), vOffset, useColor, DBGALIGN_LEFT);
+	vOffset.y += vTextExtent.y;
+	IStandard->base.pIF->lpConsole->DrawDebugString(m_hDbgWnd, TString("Tick time   : %5.3f (%3d%%) %5d cpp   MeshInst     : %3d Peak %d", time_tick, (int)(time_tick * 100.0f / (time_emit + time_tick + time_render)), clocks[1], nMeshInstActive, nMeshInstPeak).GetBufPtr(), vOffset, useColor, DBGALIGN_LEFT);
+	vOffset.y += vTextExtent.y;
+	IStandard->base.pIF->lpConsole->DrawDebugString(m_hDbgWnd, TString("Render time : %5.3f (%3d%%) %5d cpp", time_render, (int)(time_render * 100.0f / (time_emit + time_tick + time_render)), clocks[2]).GetBufPtr(), vOffset, useColor, DBGALIGN_LEFT);
+#else
 	IStandard->base.pIF->lpConsole->DrawDebugString(m_hDbgWnd, TString("Emit time   : %5.3f (%3d%%) %5d cpp   ParticleInst : %3d Peak %d", time_emit, (int)(time_emit * 100.0 / (time_emit + time_tick + time_render)), clocks[0], nParticleInstActive, nParticleInstPeak).GetBufPtr(), vOffset, useColor, DBGALIGN_LEFT);
 	vOffset.y += vTextExtent.y;
 	IStandard->base.pIF->lpConsole->DrawDebugString(m_hDbgWnd, TString("Tick time   : %5.3f (%3d%%) %5d cpp   MeshInst     : %3d Peak %d", time_tick, (int)(time_tick * 100.0 / (time_emit + time_tick + time_render)), clocks[1], nMeshInstActive, nMeshInstPeak).GetBufPtr(), vOffset, useColor, DBGALIGN_LEFT);
 	vOffset.y += vTextExtent.y;
 	IStandard->base.pIF->lpConsole->DrawDebugString(m_hDbgWnd, TString("Render time : %5.3f (%3d%%) %5d cpp", time_render, (int)(time_render * 100.0 / (time_emit + time_tick + time_render)), clocks[2]).GetBufPtr(), vOffset, useColor, DBGALIGN_LEFT);
+#endif
 	vOffset.y += vTextExtent.y;
 	vOffset.y += vTextExtent.y;
 
@@ -6609,11 +6611,18 @@ void TConsoleDebugDisplayParticleProfile::DrawDebugInfo(const TRectangle&, const
 	int nPages = GetNumberOfActivePages();
 	int nPagesTotal = GetTotalNumberOfPages();
 
+#ifdef _XBOX
+	IStandard->base.pIF->lpConsole->DrawDebugString(m_hDbgWnd, TString("Allocated : %3d of %3d (%7.3f%%)", nAlloc, nTotal, (float)nAlloc * 100.0f / (float)nTotal).GetBufPtr(), vOffset, useColor, DBGALIGN_LEFT);
+#else
 	IStandard->base.pIF->lpConsole->DrawDebugString(m_hDbgWnd, TString("Allocated : %3d of %3d (%7.3f%%)", nAlloc, nTotal, (float)nAlloc * 100.0 / (float)nTotal).GetBufPtr(), vOffset, useColor, DBGALIGN_LEFT);
+#endif
 	vOffset.y += vTextExtent.y;
 
-
+#ifdef _XBOX
+	IStandard->base.pIF->lpConsole->DrawDebugString(m_hDbgWnd, TString("Pages : %3d of %3d (%7.3f%%)", nPages, nPagesTotal, (float)nPages * 100.0f / (float)nPagesTotal).GetBufPtr(), vOffset, useColor, DBGALIGN_LEFT);
+#else
 	IStandard->base.pIF->lpConsole->DrawDebugString(m_hDbgWnd, TString("Pages : %3d of %3d (%7.3f%%)", nPages, nPagesTotal, (float)nPages * 100.0 / (float)nPagesTotal).GetBufPtr(), vOffset, useColor, DBGALIGN_LEFT);
+#endif
 	vOffset.y += vTextExtent.y;
 
 	TString str("%-23s  TK  (tim) ##/Em Clock   RN  (tim) Qt  Totl", "NAME");
@@ -6648,8 +6657,11 @@ void TConsoleDebugDisplayParticleProfile::DrawDebugInfo(const TRectangle&, const
 
 
 
-
+#ifdef _XBOX
+		unsigned int clocksPer = (unsigned int)(pProf->m_avgTickParticle != 0.0f ? pProf->m_avgMillisecondTick * 0.001f / pProf->m_avgTickParticle * TTimerManager::GetClocksPerSecond() : 0.0f);
+#else
 		unsigned int clocksPer = (unsigned int)(pProf->m_avgTickParticle != 0.0 ? pProf->m_avgMillisecondTick * 0.001f / pProf->m_avgTickParticle * TTimerManager::GetClocksPerSecond() : 0.0);
+#endif
 		if (pProf->m_avgMillisecondTick + pProf->m_avgMillisecondRender < 0.01f)
 		{
 			other.m_avgTickCall += pProf->m_avgTickCall;
@@ -6670,9 +6682,15 @@ void TConsoleDebugDisplayParticleProfile::DrawDebugInfo(const TRectangle&, const
 
 
 			str.Set("%-23s  %2d  %4.2f %3d %2d %5d   %2d  %4.2f %3d  %4.2f", resource.GetFile(REMOVE_EXT),
+#ifdef _XBOX
+				MFloor(pProf->m_avgTickCall + 0.5f), pProf->m_avgMillisecondTick + pProf->m_avgMillisecondEmit,
+				MFloor(pProf->m_avgTickParticle + 0.5f), MFloor(pProf->m_avgEmitParticle + 0.5f), clocksPer,
+				MFloor(pProf->m_avgRenderCall + 0.5f), pProf->m_avgMillisecondRender, MFloor(pProf->m_avgRenderParticle + 0.5f),
+#else
 				MFloor(pProf->m_avgTickCall + 0.5), pProf->m_avgMillisecondTick + pProf->m_avgMillisecondEmit,
 				MFloor(pProf->m_avgTickParticle + 0.5), MFloor(pProf->m_avgEmitParticle + 0.5), clocksPer,
 				MFloor(pProf->m_avgRenderCall + 0.5), pProf->m_avgMillisecondRender, MFloor(pProf->m_avgRenderParticle + 0.5),
+#endif
 				pProf->m_avgMillisecondTick + pProf->m_avgMillisecondRender);
 			IStandard->base.pIF->lpConsole->DrawDebugString(m_hDbgWnd, *str, vOffset, useColor, DBGALIGN_LEFT);
 			vOffset.y += vTextExtent.y;
@@ -6699,9 +6717,15 @@ void TConsoleDebugDisplayParticleProfile::DrawDebugInfo(const TRectangle&, const
 
 
 
+#ifdef _XBOX
+	str.Set("%-23s  %2d  %4.2f %3d %2d %5d   %2d  %4.2f %3d  %4.2f", "TOTAL", MFloor(total.m_avgTickCall + 0.5f),
+		total.m_avgMillisecondTick + total.m_avgMillisecondEmit, MFloor(total.m_avgTickParticle + 0.5f), MFloor(total.m_avgEmitParticle + 0.5f), clocksPer,
+		MFloor(total.m_avgRenderCall + 0.5f), total.m_avgMillisecondRender, MFloor(total.m_avgRenderParticle + 0.5f), total.m_avgMillisecondTick + total.m_avgMillisecondRender);
+#else
 	str.Set("%-23s  %2d  %4.2f %3d %2d %5d   %2d  %4.2f %3d  %4.2f", "TOTAL", MFloor(total.m_avgTickCall + 0.5),
 		total.m_avgMillisecondTick + total.m_avgMillisecondEmit, MFloor(total.m_avgTickParticle + 0.5), MFloor(total.m_avgEmitParticle + 0.5), clocksPer,
 		MFloor(total.m_avgRenderCall + 0.5), total.m_avgMillisecondRender, MFloor(total.m_avgRenderParticle + 0.5), total.m_avgMillisecondTick + total.m_avgMillisecondRender);
+#endif
 	IStandard->base.pIF->lpConsole->DrawDebugString(m_hDbgWnd, *str, vOffset, useColor, DBGALIGN_LEFT);
 
 }
@@ -6709,30 +6733,6 @@ void TConsoleDebugDisplayParticleProfile::DrawDebugInfo(const TRectangle&, const
 void TConsoleDebugSKUMemory::DrawDebugInfo(const TRectangle& rcArea, const TVector2& vTextExtent) // FUNCTION: SHH 0x1017cd00 // FUNCTION: SHH360 0x8229b140
 {
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 void TConsoleDebugGPUPerfTracking::Show() // FUNCTION: SHH 0x1017cd10 // FUNCTION: SHH360 0x8229b1a8

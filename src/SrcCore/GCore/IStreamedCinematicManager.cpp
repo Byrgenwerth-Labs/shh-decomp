@@ -1850,7 +1850,7 @@ bool IStreamedCinematicManager::IsCinematicLoaded() const // FUNCTION: SHH 0x107
 
 
 
-void IStreamedCinematicManager::GetPlayInfo(TStreamCinematicStatus& status) // FUNCTION: SHH 0x1076fe30 // STUB: SHH360 0x826d5608
+void IStreamedCinematicManager::GetPlayInfo(TStreamCinematicStatus& status) // FUNCTION: SHH 0x1076fe30 // FUNCTION: SHH360 0x826d5608
 {
 	status.dynamicLoading = false;
 	status.dynamicLoad = m_cinematicOrder > 0;
@@ -1858,7 +1858,11 @@ void IStreamedCinematicManager::GetPlayInfo(TStreamCinematicStatus& status) // F
 
 	if (m_isPlaying)
 	{
+#ifdef _XBOX
+		status.totalTime = m_assetData->Duration() * TTickTime::m_tickTime;
+#else
 		status.totalTime = m_assetData->Duration() * static_cast<double>(TTickTime::m_tickTime);
+#endif
 		status.nObject = m_assetData->ObjectCount();
 		status.iSegment = m_iShotIndex;
 		status.nTotalSegment = m_assetData.IsPtrValid() ? m_assetData->GetShotCount() : 0;

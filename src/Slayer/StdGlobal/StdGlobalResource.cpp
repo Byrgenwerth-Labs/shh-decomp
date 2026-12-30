@@ -4346,7 +4346,7 @@ void TResourceManager::ApproximateAggregateAssetTotals(TResourceManager::TApprox
 
 
 
-
+#ifndef _XBOX
 // The memory group names of G_GetMemoryGroupName (StdMemory.h), expanded inline here as in the other report units.
 static inline const char* GetBudgetMemoryGroupName(TMemoryGroup group)
 {
@@ -4366,7 +4366,7 @@ static inline const char* GetBudgetMemoryGroupName(TMemoryGroup group)
 	default: return "?";
 	}
 }
-
+#endif
 void Mem_QueryRefinementCategory(short minIndex, short maxIndex, bool (*cbfn)(int, short, short)); // defined in StdMemory.cpp
 
 
@@ -4800,9 +4800,9 @@ void* TResourceManager::_RawData_Load(TArchive& archive, int archiveLength, cons
 
 
 
-
-
-
+#ifdef _XBOX
+#include "StdMem_Manager.h"
+#endif
 
 static float QueryMemoryBudget(TMemoryGroup GroupIndex) // FUNCTION: SHH 0x10f22320 static QueryMemoryBudget
 {
@@ -4810,9 +4810,13 @@ static float QueryMemoryBudget(TMemoryGroup GroupIndex) // FUNCTION: SHH 0x10f22
 	return s_gameTitleMemoryBudget[GroupIndex];
 }
 
-void TResourceManager::LogMemoryStats() // FUNCTION: SHH 0x10f1e6e0 // STUB: SHH360 0x82a1e6e0
+void TResourceManager::LogMemoryStats() // FUNCTION: SHH 0x10f1e6e0 // STUB: SHH360 0x82a1e6e0 // QueryMemoryBudget assertion line, indexed sums and stream group argument order differ.
 {
+#ifdef _XBOX
+	char platform[] = "X360";
+#else
 	char platform[] = "PC";
+#endif
 	char build[] = "Release";
 	char pWriteBuffer[1024] = { 0 };
 	const char* pReportFilename = 0;
@@ -4899,9 +4903,17 @@ void TResourceManager::LogMemoryStats() // FUNCTION: SHH 0x10f1e6e0 // STUB: SHH
 	MemReport Report;
 	Mem_GetAllocationStats(Report);
 	TResourceManager::TApproximatedAggregates approxAggregates;
+#ifdef _XBOX
+	if (IStandard->base.pIF->pStaticParams->skipFirstTextureMIP < 4096 || IStandard->base.pIF->pStaticParams->autoDownResTextures)
+#else
 	if (IStandard->base.pIF->pStaticParams->skipFirstTextureMIP < 4096 || IStandard->base.pIF->pDynamicParams->AutoDownResTextures)
+#endif
 	{
+#ifdef _XBOX
+		sprintf(pWriteBuffer, "\n\n\n,,,======== WARNING ========\n\n,,\"skipFirstTextureMIP=%d, autoDownResTextures=%d\" so reported texture usage is approximated!!  Some sections are omitted from report.\n\n,,,======== WARNING ========\n\n\n\n", IStandard->base.pIF->pStaticParams->skipFirstTextureMIP, IStandard->base.pIF->pStaticParams->autoDownResTextures);
+#else
 		sprintf(pWriteBuffer, "\n\n\n,,,======== WARNING ========\n\n,,\"skipFirstTextureMIP=%d, autoDownResTextures=%d\" so reported texture usage is approximated!!  Some sections are omitted from report.\n\n,,,======== WARNING ========\n\n\n\n", IStandard->base.pIF->pStaticParams->skipFirstTextureMIP, IStandard->base.pIF->pDynamicParams->AutoDownResTextures);
+#endif
 		WriteFile(fp, pWriteBuffer, StrLen(pWriteBuffer), &dummy, 0);
 		bReportIsApproximated = true;
 		ApproximateAggregateAssetTotals(approxAggregates);
@@ -4932,13 +4944,66 @@ void TResourceManager::LogMemoryStats() // FUNCTION: SHH 0x10f1e6e0 // STUB: SHH
 		}
 	}
 
+#ifdef _XBOX
+	if (!bReportIsApproximated)
+	{
+		bool bDynamicHeap = StdMem::MemGetPersistentHeap() != StdMem::MemGetDefaultHeap();
+		sprintf(pWriteBuffer, "%.2f,MB Total Console Memory,\n", Report.TotalMem / OneMB);
+		WriteFile(fp, pWriteBuffer, StrLen(pWriteBuffer), &dummy, 0);
+		sprintf(pWriteBuffer, "%.2f,MB Stolen Before Game Start\n", Report.TotalMemStolen / OneMB);
+		WriteFile(fp, pWriteBuffer, StrLen(pWriteBuffer), &dummy, 0);
+		if (bDynamicHeap)
+		{
+			sprintf(pWriteBuffer, "%.2f,MB Dyn. Heap Total Size\n", Report.DynamicHeapSize / OneMB);
+			WriteFile(fp, pWriteBuffer, StrLen(pWriteBuffer), &dummy, 0);
+			sprintf(pWriteBuffer, "%.2f,MB Persist. Heap Total Size\n", Report.PersistentHeapSize / OneMB);
+			WriteFile(fp, pWriteBuffer, StrLen(pWriteBuffer), &dummy, 0);
+		}
+		else
+		{
+			sprintf(pWriteBuffer, "%.2f,MB Heap Total Size\n", Report.PersistentHeapSize / OneMB);
+			WriteFile(fp, pWriteBuffer, StrLen(pWriteBuffer), &dummy, 0);
+		}
+
+		if (bDynamicHeap)
+		{
+			sprintf(pWriteBuffer, ",%.2f,MB of Dyn. Heap Available (%.2f%%)\n", Report.DynamicHeapFree / OneMB, (float)Report.DynamicHeapFree / Report.DynamicHeapSize * 100.0f);
+			WriteFile(fp, pWriteBuffer, StrLen(pWriteBuffer), &dummy, 0);
+			sprintf(pWriteBuffer, ",%.2f,MB of Dyn. Heap Used (%.2f%%)\n", Report.DynamicHeapInUse / OneMB, (float)Report.DynamicHeapInUse / Report.DynamicHeapSize * 100.0f);
+			WriteFile(fp, pWriteBuffer, StrLen(pWriteBuffer), &dummy, 0);
+			sprintf(pWriteBuffer, ",%.2f,MB of Persist. Heap Waste (%.2f%%)\n", Report.PersistentHeapFree / OneMB, (float)Report.PersistentHeapFree / Report.PersistentHeapSize * 100.0f);
+			WriteFile(fp, pWriteBuffer, StrLen(pWriteBuffer), &dummy, 0);
+		}
+		else
+		{
+			sprintf(pWriteBuffer, ",%.2f,MB of Heap Available (%.2f%%)\n", Report.PersistentHeapFree / OneMB, (float)Report.PersistentHeapFree / Report.PersistentHeapSize * 100.0f);
+			WriteFile(fp, pWriteBuffer, StrLen(pWriteBuffer), &dummy, 0);
+			sprintf(pWriteBuffer, ",%.2f,MB of Heap Used (%.2f%%)\n", Report.PersistentHeapInUse / OneMB, (float)Report.PersistentHeapInUse / Report.PersistentHeapSize * 100.0f);
+			WriteFile(fp, pWriteBuffer, StrLen(pWriteBuffer), &dummy, 0);
+		}
+
+		sprintf(pWriteBuffer, ",,%.2f,MB of memory heap used for asset allocations\n", TotalAssetMemory / OneMB);
+		WriteFile(fp, pWriteBuffer, StrLen(pWriteBuffer), &dummy, 0);
+		sprintf(pWriteBuffer, ",,%.2f,MB of memory heap used for non-asset allocations\n", (Report.TotalHeapInUse - TotalAssetMemory - Report.TotalAllocations * Report.DebugBytesPerAlloc) / OneMB);
+		WriteFile(fp, pWriteBuffer, StrLen(pWriteBuffer), &dummy, 0);
+		sprintf(pWriteBuffer, ",,%.2f,MB of memory heap used for memory tracking overhead\n", Report.TotalAllocations * Report.DebugBytesPerAlloc / OneMB);
+		WriteFile(fp, pWriteBuffer, StrLen(pWriteBuffer), &dummy, 0);
+		sprintf(pWriteBuffer, "\n");
+		WriteFile(fp, pWriteBuffer, StrLen(pWriteBuffer), &dummy, 0);
+	}
+#endif
+
 	sprintf(pWriteBuffer, "\nAsset Allocations by type:\n\n");
 	WriteFile(fp, pWriteBuffer, StrLen(pWriteBuffer), &dummy, 0);
 	sprintf(pWriteBuffer, "Extension,Type,AssetCount,KB,MB,Allocs,AvgKB,");
 	WriteFile(fp, pWriteBuffer, StrLen(pWriteBuffer), &dummy, 0);
 	for (int i = 0; i < MEMORYGROUP_MAX; i++)
 	{
+#ifdef _XBOX
+		sprintf(pWriteBuffer, ",%s", G_GetMemoryGroupName(static_cast<TMemoryGroup>(i)));
+#else
 		sprintf(pWriteBuffer, ",%s", GetBudgetMemoryGroupName(static_cast<TMemoryGroup>(i)));
+#endif
 		WriteFile(fp, pWriteBuffer, StrLen(pWriteBuffer), &dummy, 0);
 	}
 	sprintf(pWriteBuffer, "\n");
@@ -5070,7 +5135,11 @@ void TResourceManager::LogMemoryStats() // FUNCTION: SHH 0x10f1e6e0 // STUB: SHH
 					}
 					else
 					{
+#ifdef _XBOX
+						if (StrCmp(G_GetMemoryGroupName(static_cast<TMemoryGroup>(m_dRefinement[dInst[i]->m_refinementCategory].category)), G_GetMemoryGroupName(static_cast<TMemoryGroup>(m_dRefinement[dInst[j]->m_refinementCategory].category))) > 0)
+#else
 						if (StrCmp(GetBudgetMemoryGroupName(static_cast<TMemoryGroup>(m_dRefinement[dInst[i]->m_refinementCategory].category)), GetBudgetMemoryGroupName(static_cast<TMemoryGroup>(m_dRefinement[dInst[j]->m_refinementCategory].category))) > 0)
+#endif
 						{
 							TResource_Base* temp = dInst[j];
 							dInst[j] = dInst[i];
@@ -5148,17 +5217,29 @@ void TResourceManager::LogMemoryStats() // FUNCTION: SHH 0x10f1e6e0 // STUB: SHH
 					QueryPath(res.m_filename.ToCharPtr(), res.m_type, path);
 					if (res.m_streamGroup == -1 || res.m_type == RESOURCETYPE_MATERIAL)
 					{
+#ifdef _XBOX
+						if (res.GetType() == RESOURCETYPE_TEXTURE && (IStandard->base.pIF->pStaticParams->skipFirstTextureMIP < 4096 || IStandard->base.pIF->pStaticParams->autoDownResTextures))
+#else
 						if (res.GetType() == RESOURCETYPE_TEXTURE && (IStandard->base.pIF->pStaticParams->skipFirstTextureMIP < 4096 || IStandard->base.pIF->pDynamicParams->AutoDownResTextures))
+#endif
 						{
 							if (res.m_pData || res.m_pStreamedData)
 							{
+#ifdef _XBOX
+								sprintf(pWriteBuffer, ",%s,%s,Global,%s,%d,%d", path.GetFile(), path.GetFilePath(), G_GetMemoryGroupName(static_cast<TMemoryGroup>(m_dRefinement[res.m_refinementCategory].category)), static_cast<int>(res.m_origSize / 1024.0f), m_dRefinement[res.m_refinementCategory].allocs);
+#else
 								sprintf(pWriteBuffer, ",%s,%s,Global,%s,%d,%d", path.GetFile(), path.GetFilePath(), GetBudgetMemoryGroupName(static_cast<TMemoryGroup>(m_dRefinement[res.m_refinementCategory].category)), static_cast<int>(res.m_origSize / 1024.0f), m_dRefinement[res.m_refinementCategory].allocs);
+#endif
 								WriteFile(fp, pWriteBuffer, StrLen(pWriteBuffer), &dummy, 0);
 							}
 						}
 						else
 						{
+#ifdef _XBOX
+							sprintf(pWriteBuffer, ",%s,%s,Global,%s,%d,%d", path.GetFile(), path.GetFilePath(), G_GetMemoryGroupName(static_cast<TMemoryGroup>(m_dRefinement[res.m_refinementCategory].category)), m_dRefinement[res.m_refinementCategory].bytes / 1024, m_dRefinement[res.m_refinementCategory].allocs);
+#else
 							sprintf(pWriteBuffer, ",%s,%s,Global,%s,%d,%d", path.GetFile(), path.GetFilePath(), GetBudgetMemoryGroupName(static_cast<TMemoryGroup>(m_dRefinement[res.m_refinementCategory].category)), m_dRefinement[res.m_refinementCategory].bytes / 1024, m_dRefinement[res.m_refinementCategory].allocs);
+#endif
 							WriteFile(fp, pWriteBuffer, StrLen(pWriteBuffer), &dummy, 0);
 						}
 					}
@@ -5175,7 +5256,11 @@ void TResourceManager::LogMemoryStats() // FUNCTION: SHH 0x10f1e6e0 // STUB: SHH
 						}
 						else
 							streamGroupInfo.Append("   (Invalid Bucket)");
+#ifdef _XBOX
+						sprintf(pWriteBuffer, ",%s,%s,%s,%s,%d,%d", path.GetFile(), path.GetFilePath(), streamGroupInfo.GetBufPtr(), G_GetMemoryGroupName(static_cast<TMemoryGroup>(m_dRefinement[res.m_refinementCategory].category)), static_cast<int>(res.m_origSize / 1024.0f), m_dRefinement[res.m_refinementCategory].allocs);
+#else
 						sprintf(pWriteBuffer, ",%s,%s,%s,%s,%d,%d", path.GetFile(), path.GetFilePath(), *streamGroupInfo, GetBudgetMemoryGroupName(static_cast<TMemoryGroup>(m_dRefinement[res.m_refinementCategory].category)), static_cast<int>(res.m_origSize / 1024.0f), m_dRefinement[res.m_refinementCategory].allocs);
+#endif
 						WriteFile(fp, pWriteBuffer, StrLen(pWriteBuffer), &dummy, 0);
 					}
 					bool bBypassLine = false;
@@ -5225,7 +5310,11 @@ void TResourceManager::LogMemoryStats() // FUNCTION: SHH 0x10f1e6e0 // STUB: SHH
 					TResource_Base& res = *dInst[j];
 					TFileName path;
 					QueryPath(res.m_filename.ToCharPtr(), res.m_type, path);
+#ifdef _XBOX
+					sprintf(pWriteBuffer, ",%s,%s,%s,%s,%d,%d\n", path.GetFile(), path.GetFilePath(), "Global", G_GetMemoryGroupName(static_cast<TMemoryGroup>(m_dRefinement[res.m_refinementCategory].category)), m_dRefinement[res.m_refinementCategory].bytes / 1024, m_dRefinement[res.m_refinementCategory].allocs);
+#else
 					sprintf(pWriteBuffer, ",%s,%s,%s,%s,%d,%d\n", path.GetFile(), path.GetFilePath(), "Global", GetBudgetMemoryGroupName(static_cast<TMemoryGroup>(m_dRefinement[res.m_refinementCategory].category)), m_dRefinement[res.m_refinementCategory].bytes / 1024, m_dRefinement[res.m_refinementCategory].allocs);
+#endif
 					WriteFile(fp, pWriteBuffer, StrLen(pWriteBuffer), &dummy, 0);
 				}
 			}
@@ -5266,7 +5355,11 @@ void TResourceManager::LogMemoryStats() // FUNCTION: SHH 0x10f1e6e0 // STUB: SHH
 	WriteFile(fp, pWriteBuffer, StrLen(pWriteBuffer), &dummy, 0);
 	for (int iGroup = 0; iGroup < MEMORYGROUP_MAX; iGroup++)
 	{
+#ifdef _XBOX
+		sprintf(pWriteBuffer, "\n%s,,%.2f,%.2f,%d\n", G_GetMemoryGroupName(static_cast<TMemoryGroup>(iGroup)), Report.GroupStats[iGroup].TotalBytes / OneMB, QueryMemoryBudget(static_cast<TMemoryGroup>(iGroup)), Report.GroupStats[iGroup].TotalAllocs);
+#else
 		sprintf(pWriteBuffer, "\n%s,,%.2f,%.2f,%d\n", GetBudgetMemoryGroupName(static_cast<TMemoryGroup>(iGroup)), Report.GroupStats[iGroup].TotalBytes / OneMB, QueryMemoryBudget(static_cast<TMemoryGroup>(iGroup)), Report.GroupStats[iGroup].TotalAllocs);
+#endif
 		WriteFile(fp, pWriteBuffer, StrLen(pWriteBuffer), &dummy, 0);
 		for (int iCategory = 0; iCategory < Report.NumCategories; iCategory++)
 		{
@@ -5294,37 +5387,65 @@ void TResourceManager::LogMemoryStats() // FUNCTION: SHH 0x10f1e6e0 // STUB: SHH
 	WriteFile(fp, pWriteBuffer, StrLen(pWriteBuffer), &dummy, 0);
 	for (int iGroup = 0; iGroup < MEMORYGROUP_MAX; iGroup++)
 	{
+#ifdef _XBOX
+		sprintf(pWriteBuffer, "%s,,%.2f,%.2f,%d\n", G_GetMemoryGroupName(static_cast<TMemoryGroup>(iGroup)), Report.GroupStats[iGroup].TotalBytes / OneMB, QueryMemoryBudget(static_cast<TMemoryGroup>(iGroup)), Report.GroupStats[iGroup].TotalAllocs);
+#else
 		sprintf(pWriteBuffer, "%s,,%.2f,%.2f,%d\n", GetBudgetMemoryGroupName(static_cast<TMemoryGroup>(iGroup)), Report.GroupStats[iGroup].TotalBytes / OneMB, QueryMemoryBudget(static_cast<TMemoryGroup>(iGroup)), Report.GroupStats[iGroup].TotalAllocs);
+#endif
 		WriteFile(fp, pWriteBuffer, StrLen(pWriteBuffer), &dummy, 0);
 		fSumBytes += Report.GroupStats[iGroup].TotalBytes;
 	}
+
+#ifdef _XBOX
+	sprintf(pWriteBuffer, "Stolen Before Game Start,,%.2f\n", Report.TotalMemStolen / OneMB);
+	WriteFile(fp, pWriteBuffer, StrLen(pWriteBuffer), &dummy, 0);
+	sprintf(pWriteBuffer, "Mem Track Overhead,,%.2f,,%d bpa\n", Report.TotalAllocations * Report.DebugBytesPerAlloc / OneMB, Report.DebugBytesPerAlloc);
+	WriteFile(fp, pWriteBuffer, StrLen(pWriteBuffer), &dummy, 0);
+	sprintf(pWriteBuffer, "\n\n");
+	WriteFile(fp, pWriteBuffer, StrLen(pWriteBuffer), &dummy, 0);
+	sprintf(pWriteBuffer, "TOTAL PHYS,,%.2f\n", Report.TotalMem / OneMB);
+	WriteFile(fp, pWriteBuffer, StrLen(pWriteBuffer), &dummy, 0);
+	if (StdMem::MemGetDefaultHeap() != StdMem::MemGetPersistentHeap())
+	{
+		sprintf(pWriteBuffer, "PERSIST HEAP SIZE,,%.2f\n", Report.PersistentHeapSize / OneMB);
+		WriteFile(fp, pWriteBuffer, StrLen(pWriteBuffer), &dummy, 0);
+		sprintf(pWriteBuffer, "DYNAMIC HEAP SIZE,,%.2f\n", Report.DynamicHeapSize / OneMB);
+		WriteFile(fp, pWriteBuffer, StrLen(pWriteBuffer), &dummy, 0);
+		sprintf(pWriteBuffer, "PERSIST HEAP WASTE,,%.2f\n", Report.PersistentHeapFree / OneMB);
+		WriteFile(fp, pWriteBuffer, StrLen(pWriteBuffer), &dummy, 0);
+		sprintf(pWriteBuffer, "DYNAMIC HEAP FREE,,%.2f\n", Report.DynamicHeapFree / OneMB);
+		WriteFile(fp, pWriteBuffer, StrLen(pWriteBuffer), &dummy, 0);
+		sprintf(pWriteBuffer, "LARGEST FREE BLOCK,,%.2f\n", Report.LargestBlockFree / OneMB);
+		WriteFile(fp, pWriteBuffer, StrLen(pWriteBuffer), &dummy, 0);
+	}
+	else
+	{
+		sprintf(pWriteBuffer, "HEAP SIZE,,%.2f\n", Report.PersistentHeapSize / OneMB);
+		WriteFile(fp, pWriteBuffer, StrLen(pWriteBuffer), &dummy, 0);
+		sprintf(pWriteBuffer, "HEAP FREE,,%.2f\n", Report.PersistentHeapFree / OneMB);
+		WriteFile(fp, pWriteBuffer, StrLen(pWriteBuffer), &dummy, 0);
+		sprintf(pWriteBuffer, "LARGEST FREE BLOCK,,%.2f\n", Report.LargestBlockFree / OneMB);
+		WriteFile(fp, pWriteBuffer, StrLen(pWriteBuffer), &dummy, 0);
+	}
+#endif
 
 	CloseHandle(fp);
 	fp = 0;
 	m_dRefinement.Reset();
 }
 
-void TResourceManager::GenerateDummyLoadedFile() const // FUNCTION: SHH 0x10f22360 // STUB: SHH360 0x82a191e8
+void TResourceManager::GenerateDummyLoadedFile() const // FUNCTION: SHH 0x10f22360 // FUNCTION: SHH360 0x82a191e8
 {
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+#ifdef _XBOX
+	static char dummyText[] = "This file signals to the automated build tester that the game has completed loading and is now running (hopefully).";
+	const TStdFileHandle* fp = StdFile::Open(CreateAccess, "game_has_loaded.txt", false);
+	if (fp)
+	{
+		StdFile::Serialize(fp, StrLen(dummyText), dummyText);
+		StdFile::Close(fp);
+	}
+#endif
 }
-
-
-
-
 
 
 
@@ -5372,81 +5493,6 @@ void TResourceManager::OnMapUnload(const TString& prevMapName, const TString& ne
 	m_numResources = s_numGlobalResources;
 	s_bUnloadingMap = false;
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 void TResourceManager::LogStreamGroups(TString LevelName) // FUNCTION: SHH 0x10f22650 // FUNCTION: SHH360 0x82a19fb0
 {
@@ -5529,31 +5575,6 @@ void TResourceManager::LogStreamGroups(TString LevelName) // FUNCTION: SHH 0x10f
 		StdFile::Close(outFile);
 	}
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 int AdjustTextureSizeForDownresing(int nSize, TSYTImageHeader& header) // FUNCTION: SHH 0x10f11d20
 {
@@ -5709,7 +5730,7 @@ bool CreateXBox360CompressedFile(unsigned short, TString& strInFile, TString& st
 	return true;
 }
 #endif
-void TResourceManager::SetLoadComplete() // FUNCTION: SHH 0x10f1cfb0 // STUB: SHH360 0x82a23830
+void TResourceManager::SetLoadComplete() // FUNCTION: SHH 0x10f1cfb0 // FUNCTION: SHH360 0x82a23830
 {
 	m_isPrecaching = false;
 	m_loadComplete = true;
@@ -5799,27 +5820,6 @@ void TResourceManager::WritePakFiles(const TFileName& mapName) // FUNCTION: SHH 
 	}
 	Log(TString("\n\nFinished writing pak files\n\n"));
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 

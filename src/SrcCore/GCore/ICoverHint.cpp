@@ -694,7 +694,7 @@ void ICoverHint::GetFavoredDirection(TAI* pAI, const THintUsageRequest* pRequest
 	}
 }
 
-void ICoverHint::RenderDebug() // FUNCTION: SHH 0x106c2e30 // STUB: SHH360 0x82659170
+void ICoverHint::RenderDebug() // FUNCTION: SHH 0x106c2e30 // FUNCTION: SHH360 0x82659170
 {
 	if (!TGO::InViewFrustum(Mtx_GetPosition(), 0.0f))
 		return;
@@ -702,8 +702,13 @@ void ICoverHint::RenderDebug() // FUNCTION: SHH 0x106c2e30 // STUB: SHH360 0x826
 		return;
 	IAIHint::RenderDebug();
 
+#ifdef _XBOX
+	TRotation rotPos(Mtx_GetWorld().ry, m_fFOV * 0.5f);
+	TRotation rotNeg(Mtx_GetWorld().ry, -m_fFOV * 0.5f);
+#else
 	TRotation rotPos(Mtx_GetWorld().ry, static_cast<float>(m_fFOV * 0.5));
 	TRotation rotNeg(Mtx_GetWorld().ry, static_cast<float>(-m_fFOV * 0.5));
+#endif
 	TVector pos = Mtx_GetPosition();
 	pos.y += 6.0f;
 

@@ -1142,7 +1142,7 @@ bool TGO::TypeQuery_GetClassNames(TArray<TString>& dList, TTypeInfoPrim idRoot, 
 
 
 
-TVector TGO::GetEyeLocation(IObject* pObject) // FUNCTION: SHH 0x10213bb0 // STUB: SHH360 0x8231a0c0
+TVector TGO::GetEyeLocation(IObject* pObject) // FUNCTION: SHH 0x10213bb0 // FUNCTION: SHH360 0x8231a0c0
 {
 	ASSERTMSG(pObject, TErrorString("You are passing a NULL object to a TGO interface function '%s'", "GetEyeLocation"));
 
@@ -1156,11 +1156,11 @@ TVector TGO::GetEyeLocation(IObject* pObject) // FUNCTION: SHH 0x10213bb0 // STU
 
 
 
-
-
-
-
+#ifdef _XBOX
+		headMat.rl.y += 1.0f;
+#else
 		headMat.rl.y += 1.0;
+#endif
 		ASSERTMSG((headMat.rl).ValidNumbers(), TErrorString("Invalid Vector: %.2f, %.2f, %.2f - Line %i - %s", headMat.rl.x, headMat.rl.y, headMat.rl.z, __LINE__, __FILE__));
 		return headMat.rl;
 	}
@@ -2517,20 +2517,20 @@ void TGO::List_GetAllObjects(TArray<IObject *>& dOutput) // FUNCTION: SHH 0x1021
 
 
 
-void TGO::List_DeleteAllObjects(const char* pName) // FUNCTION: SHH 0x10218890 // STUB: SHH360 0x82317a10
+void TGO::List_DeleteAllObjects(const char* pName) // FUNCTION: SHH 0x10218890 // FUNCTION: SHH360 0x82317a10
 {
 	TScriptDef* pDef = TInstanceManager::FindScriptDef(pName);
-
-
-
-
-
-
-
-
+#ifdef _XBOX
+	if (pDef)
+	{
+		for (IObject* pObject = pDef->m_pObjectFirst; pObject; pObject = pObject->m_pObjectNext)
+		{
+			pObject->Ghost();
+			Object_Delete(pObject);
+		}
+	}
+#endif
 }
-
-
 
 
 void TGO::UpdateTouchList(IObject* pObject) // FUNCTION: SHH 0x102188b0 // FUNCTION: SHH360 0x82317a78

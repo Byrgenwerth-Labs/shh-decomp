@@ -26,6 +26,9 @@ struct TBoundBox
 	bool Contains(const TBoundBox& bb, float fExtend) const;
 	TVector GetCenter() const;
 	float GetRadius() const; float GetMaxRadius() const; float GetXLength() const { return m_vMax.x - m_vMin.x; } float GetYLength() const { return m_vMax.y - m_vMin.y; } float GetZLength() const { return m_vMax.z - m_vMin.z; }
+#ifdef _XBOX
+	void ToSphere(TVector& center, float& radius) const;
+#endif
 	void ToSphere(TBoundSphere& sphere) const;
 	void FromBoxes(TBoundBox* boxes, unsigned int numBoxes);
 	void SplitQuad(TBoundBox* box) const;
@@ -197,7 +200,13 @@ inline float TBoundBox::GetMaxRadius() const
 	return MMax(MMax(fWidth, fHeight), fDepth) * 0.5;
 }
 
-
+#ifdef _XBOX
+inline void TBoundBox::ToSphere(TVector& center, float& radius) const
+{
+	center = GetCenter();
+	radius = (m_vMax - m_vMin).Length() * 0.5f;
+}
+#endif
 
 inline void TBoundBox::ToSphere(TBoundSphere& sphere) const // FUNCTION: SHH 0x10093730 // FUNCTION: SHH360 0x827c5fd8
 {

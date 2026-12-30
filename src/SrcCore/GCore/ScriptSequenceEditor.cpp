@@ -277,7 +277,7 @@ bool TInGameSequenceEditor::Init() // FUNCTION: SHH 0x10856d00 // STUB: SHH360 0
 
 
 
-void TInGameSequenceEditor::DrawDebugInfo(const TRectangle& rectangle, const TVector2& textExtent) // FUNCTION: SHH 0x10857920 // STUB: SHH360 0x82784ef8
+void TInGameSequenceEditor::DrawDebugInfo(const TRectangle& rectangle, const TVector2& textExtent) // FUNCTION: SHH 0x10857920 // STUB: SHH360 0x82784ef8 // Xbox inlines the camera offset transform and uses different temporary slots.
 {
 
 	m_bIgnoreEvents = false;
@@ -328,16 +328,18 @@ void TInGameSequenceEditor::DrawDebugInfo(const TRectangle& rectangle, const TVe
 		}
 
 
-
-
-
-
-
-
-
-
 		TVector2 delta(0.0f, 0.0f);
 
+#ifdef _XBOX
+		if (m_moveWindowUpCommand.Held(true) || m_moveWindowUpCommand.On(true))
+			delta.y -= 1.0f;
+		if (m_moveWindowDownCommand.Held(true) || m_moveWindowDownCommand.On(true))
+			delta.y += 1.0f;
+		if (m_moveEventBackCommand.Held(true) || m_moveEventBackCommand.On(true))
+			delta.x -= 1.0f;
+		if (m_moveEventForwardtCommand.Held(true) || m_moveEventForwardtCommand.On(true))
+			delta.x += 1.0f;
+#else
 		if (m_moveWindowUpCommand.Held(true) || m_moveWindowUpCommand.On(true))
 			delta.y -= 1.0;
 		if (m_moveWindowDownCommand.Held(true) || m_moveWindowDownCommand.On(true))
@@ -346,10 +348,8 @@ void TInGameSequenceEditor::DrawDebugInfo(const TRectangle& rectangle, const TVe
 			delta.x -= 1.0;
 		if (m_moveEventForwardtCommand.Held(true) || m_moveEventForwardtCommand.On(true))
 			delta.x += 1.0;
+#endif
 		PositionWindowByDelta(delta);
-
-
-
 
 		if (m_forwardCommand.On(true))
 		{
@@ -770,7 +770,11 @@ void TInGameSequenceEditor::DrawDebugInfo(const TRectangle& rectangle, const TVe
 		if (m_bPlayToCursor)
 			endFrame = static_cast<float>(m_currentPlayToCursorFrame);
 		else
+#ifdef _XBOX
+			endFrame = static_cast<float>(GetSequenceSelectedGroup()->GetSequence()->GetSequenceTicks()) - 1.0f;
+#else
 			endFrame = static_cast<float>(GetSequenceSelectedGroup()->GetSequence()->GetSequenceTicks()) - 1.0;
+#endif
 		float currentFrame = GetSelectedCharacter()->m_script->GetSequenceTick(0) + TTickTime::TimeToTicks(m_tickTime) * GetSelectedCharacter()->m_script->GetSequenceSpeed(0);
 		if (endFrame <= currentFrame)
 		{
@@ -799,10 +803,6 @@ void TInGameSequenceEditor::DrawDebugInfo(const TRectangle& rectangle, const TVe
 			m_bIgnoreEvents = true;
 		}
 	}
-
-
-
-
 
 }
 
@@ -1813,9 +1813,17 @@ void TTimeScrubber::AddSequenceEvent(TCharEvent_Sequence* pParent, TCharEvent_Ti
 	}
 }
 
-void TTimeScrubber::Tick() // FUNCTION: SHH 0x10860740 // STUB: SHH360 0x8277ce70
+void TTimeScrubber::Tick() // FUNCTION: SHH 0x10860740 // FUNCTION: SHH360 0x8277ce70
 {
+#ifdef _XBOX
+	if (!m_bEventSorted)
+	{
+		m_dpSequenceEvents.Sort(TTimeScrubberSequenceEventBase::TickSort);
+		m_bEventSorted = true;
+	}
+#else
 	SortEvents();
+#endif
 	UpdateSizeVars();
 	RenderScrubber();
 	RenderEvents();
@@ -1856,14 +1864,22 @@ void TTimeScrubber::RenderScrubber() // FUNCTION: SHH 0x108607a0 // FUNCTION: SH
 	}
 }
 
-void TTimeScrubber::RenderEvents() // FUNCTION: SHH 0x10860b50 // STUB: SHH360 0x8277ac68
+void TTimeScrubber::RenderEvents() // FUNCTION: SHH 0x10860b50 // FUNCTION: SHH360 0x8277ac68
 {
+#ifdef _XBOX
+	int endFrame = Ceil(m_extents.x / m_tickIncrement) + m_currentStartOfRender;
+#else
 	int endFrame = Ceil((float)((double)m_extents.x / (double)m_tickIncrement)) + m_currentStartOfRender;
+#endif
 	int i;
 	for (i = 0; i < m_dpSequenceEvents.Length() && m_dpSequenceEvents[i]->GetTick() < m_currentStartOfRender; ++i);
 	for (; i < m_dpSequenceEvents.Length() && m_dpSequenceEvents[i]->GetTick() < endFrame; ++i)
 	{
+#ifdef _XBOX
+		unsigned int currentTick = m_dpSequenceEvents[i]->GetTick();
+#else
 		int currentTick = m_dpSequenceEvents[i]->GetTick();
+#endif
 		int j;
 		for (j = i; j < m_dpSequenceEvents.Length() && m_dpSequenceEvents[j]->GetTick() == currentTick; ++j);
 		float height;
@@ -1881,14 +1897,6 @@ void TTimeScrubber::RenderEvents() // FUNCTION: SHH 0x10860b50 // STUB: SHH360 0
 		}
 	}
 }
-
-
-
-
-
-
-
-
 
 
 
@@ -1930,24 +1938,16 @@ void TTimeScrubber::UpdateSizeVars() // FUNCTION: SHH 0x108610b0 // FUNCTION: SH
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-void TTimeScrubber::SetCurrentFrame(unsigned int currentFrame) // FUNCTION: SHH 0x10861100 // STUB: SHH360 0x8277b210
+void TTimeScrubber::SetCurrentFrame(unsigned int currentFrame) // FUNCTION: SHH 0x10861100 // FUNCTION: SHH360 0x8277b210
 {
 
 	m_currentFrame = currentFrame;
 
+#ifdef _XBOX
+	if (m_currentFrame >= m_startFrame + Ceil(m_extents.x / m_tickIncrement) - 1)
+#else
 	if (m_currentFrame >= m_startFrame + Ceil((float)((double)m_extents.x / (double)m_tickIncrement)) - 1)
+#endif
 		m_currentFrame = -1;
 
 	for (int i = 0, len = m_dpSequenceEvents.Length(); i < len; ++i)
@@ -2030,17 +2030,19 @@ void TTimeScrubber::MoveSelectedEvents(int frameDelta) // FUNCTION: SHH 0x108615
 		{
 			newTick = GetNumberOfFrames() - 1;
 		}
-
 		if (newTick >= GetNumberOfFrames())
 		{
 			newTick = 0;
 		}
-
 		m_dpSelectedSequenceEvents[i]->SetTick(newTick);
 		m_dpSelectedSequenceEvents[i]->SetUpdated();
 		m_dpSelectedSequenceEvents[i]->RequestReSort();
 	}
+#ifdef _XBOX
+	SortEvents();
+#else
 	m_bEventSorted = false;
+#endif
 }
 
 int TTimeScrubberSequenceEventBase::TickSort(TTimeScrubberSequenceEventBase* const* p1, TTimeScrubberSequenceEventBase* const* p2) // FUNCTION: SHH 0x108616e0 // FUNCTION: SHH360 0x8277a298
@@ -2052,11 +2054,9 @@ int TTimeScrubberSequenceEventBase::TickSort(TTimeScrubberSequenceEventBase* con
 	return 0;
 }
 
-
 TTimeScrubberSequenceEventBase::TTimeScrubberSequenceEventBase(TCharEvent_Sequence* pParent, TCharEvent_TickEvent* pEvent) : m_pParent(pParent), m_pEvent(pEvent), m_position(0.0f, 0.0f), m_bSelected(false), m_scale(1.0f) // FUNCTION: SHH 0x10861740 // FUNCTION: SHH360 0x827778c8
 {
 }
-
 
 void TTimeScrubberSequenceEventBase::CreateTI_C_D_D_Elements(TInGameSequenceEditorEventElement* pParentGroup) // FUNCTION: SHH 0x108617b0 // Verify the event-creator call and base conversion. // FUNCTION: SHH360 0x82782bc0
 {
@@ -3298,7 +3298,7 @@ template bool TXMLPropertyArchiveHandler::XML_DeserializeText<TInGameSequenceEdi
 // FUNCTION: SHH360 0x82776910 ?GetSelectedEvents@TTimeScrubber@@QBAABU?$TArray@PAUTTimeScrubberSequenceEventBase@@@@XZ
 // FUNCTION: SHH360 0x82776920 ?GetTickTime@TTimeScrubber@@QAAMXZ
 // FUNCTION: SHH360 0x82776928 ?GetNumberOfFrames@TTimeScrubber@@QAAIXZ
-// STUB: SHH360 0x82776930 ?SortEvents@TTimeScrubber@@IAAXXZ
+// FUNCTION: SHH360 0x82776930 ?SortEvents@TTimeScrubber@@IAAXXZ
 // FUNCTION: SHH360 0x82776940 ?GetRTTIName@TInGameSequenceEditorCharacterElement@@SAPBDXZ
 // FUNCTION: SHH360 0x82776950 ?GetRTTIName@TInGameSequenceEditorSoundListElement@@SAPBDXZ
 // FUNCTION: SHH360 0x82776960 ?GetRTTIName@TInGameSequenceEditorEventEditElement@@SAPBDXZ

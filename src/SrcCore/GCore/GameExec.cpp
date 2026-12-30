@@ -1147,64 +1147,64 @@ void TGame::CreateLevelHeap() // FUNCTION: SHH 0x101bfe70 // FUNCTION: SHH360 0x
 
 
 
+#ifdef _XBOX
+// GLOBAL: SHH360 0x83442110
+TFragReport s_fragReport[3];
+
+void TGame::LogFragReport(TFragReport* pReport) // FUNCTION: SHH360 0x822dae48
+{
+	Mem_LogFragReport(*pReport);
+}
+
+
+void TGame::GameLoadLogDrawCallback(float x, float y, void* pData) // FUNCTION: SHH360 0x822e18c0
+{
+	TFragReport* pReport = static_cast<TFragReport*>(pData);
+	if (!pReport)
+		return;
+
+
+
+
+
+	const unsigned int width = 1000;
+	const unsigned int height = 20;
+	unsigned int iPos = (unsigned int)(x + 4.0f);
+	unsigned int bytesPerPixel = pReport->m_nHeapSize / width;
+
+	TRGB freeColor(0.5f, 0.5f, 0.5f);
+	TRGB usedColor(0.6f, 0.0f, 0.0f);
 
 
 
 
 
 
+	TRectangle rect(x + 2.0f, y - 1.0f, width, height + 2);
+	TRnd2DPrim::Rectangle(rect, true, freeColor, true, 0.0f, false, -1);
+
+	TRnd2DPrim::Rectangle(rect, false, TRGB(1.0f, 1.0f, 1.0f), true, 0.0f, false, -1);
+
+	unsigned int heapStart = pReport->m_nHeapStart;
+	for (int i = 0; i < 20; ++i)
+	{
+		const TFragReport::TBlockInfo& block = pReport->m_largestUsedBlocks[i];
+
+		if (!block.sizeBytes)
+			continue;
 
 
+		unsigned int blockWidth = block.sizeBytes / bytesPerPixel;
 
+		unsigned int nBlockPixelOffset = (int)((float)(block.position - heapStart) / pReport->m_nHeapSize * width);
+		if (!blockWidth && block.sizeBytes >= 16)
+			blockWidth = 1;
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-// TGame::ResetLevelHeap
+		rect.Set(iPos + nBlockPixelOffset, (unsigned int)y, blockWidth, height);
+		TRnd2DPrim::Rectangle(rect, true, usedColor, true, 0.0f, false, -1);
+	}
+}
+#endif
 void TGame::ResetLevelHeap() // FUNCTION: SHH 0x101bfe90 // FUNCTION: SHH360 0x822e30b0
 {
 	IStandard->base.pLog("Resetting level heap.");
@@ -1230,72 +1230,72 @@ void TGame::ResetLevelHeap() // FUNCTION: SHH 0x101bfe90 // FUNCTION: SHH360 0x8
 	TStdContainerManager::GetInstance()->OnHeapResetComplete();
 }
 
-void TGame::OutputMemoryStats(bool bOutputStats, bool bGenFragReport, bool bMapLoaded) // FUNCTION: SHH 0x101bff20 // STUB: SHH360 0x822e1b08
+void TGame::OutputMemoryStats(bool bOutputStats, bool bGenFragReport, bool bMapLoaded) // FUNCTION: SHH 0x101bff20 // FUNCTION: SHH360 0x822e1b08
 {
+#ifdef _XBOX
+	const float OneMB = 1024.0f * 1024.0f;
+	if (bOutputStats)
+	{
+		MemReport report;
+		Mem_GetAllocationStats(report);
+
+		TGameLoadLog::Message(*TString("Level Heap: %.2f MB, Persistent %.2f MB, %.2f MB Wasted.",
+			report.DynamicHeapSize / OneMB, report.PersistentHeapSize / OneMB, report.PersistentHeapFree / OneMB),
+			false, true, TRGB(0.0f, 1.0f, 0.0f));
+
+		if (Mem_IsInLevelHeap())
+		{
+			if (report.DynamicHeapInUse)
+			{
+				TGameLoadLog::Message("Leaks found!");
+
+				TGameLoadLog::Message(*TString("Level Heap In-Use: %.2f MB, Largest Block: %.2f MB",
+					report.DynamicHeapInUse / OneMB, report.LargestBlockFree / OneMB),
+					false, true, TRGB(0.0f, 1.0f, 0.0f));
+			}
+			else
+			{
+
+
+
+
+
+				TGameLoadLog::Message("No leaks found!");
+
+
+				bGenFragReport = false;
+			}
+		}
+	}
+
+	if (bGenFragReport)
+	{
+		TFragReport* pReport;
+		if (!Mem_IsInLevelHeap())
+			pReport = &s_fragReport[0];
+		else if (bMapLoaded)
+			pReport = &s_fragReport[1];
+		else
+			pReport = &s_fragReport[2];
+
+		Mem_GetFragReport(*pReport, SORT_Sequence);
+		TGameLoadLog::Custom(GameLoadLogDrawCallback, pReport, false, true);
+		LogFragReport(pReport);
+	}
+#endif
 
 
 	if (bOutputStats)
 	{
 		physics::TPhysicsMemoryStats havokStats;
 		physics::GetFixedMemoryStats(havokStats, false);
+#ifdef _XBOX
+		TGameLoadLog::Message(TString("Havok Memory: %.2f MB Free, %.2f MB Used, %.2f MB Largest Block", havokStats.nFreeBytes / OneMB, havokStats.nUsedBytes / OneMB, havokStats.nLargestBlockBytes / OneMB).GetBufPtr(), false, true, TRGB(0.0f, 1.0f, 0.0f));
+#else
 		TGameLoadLog::Message(TString("Havok Memory: %.2f MB Free, %.2f MB Used, %.2f MB Largest Block", havokStats.nFreeBytes / (1024.0 * 1024.0), havokStats.nUsedBytes / (1024.0 * 1024.0), havokStats.nLargestBlockBytes / (1024.0 * 1024.0)).GetBufPtr(), false, true, TRGB(0.0f, 1.0f, 0.0f));
+#endif
 	}
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-// TGame::NotifyRenderFrameComplete
 void TGame::NotifyRenderFrameComplete() // FUNCTION: SHH 0x101c00d0 // FUNCTION: SHH360 0x822dae50
 {
 

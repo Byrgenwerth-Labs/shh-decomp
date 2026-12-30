@@ -272,7 +272,7 @@ inline TColor::TColor(const TRGB& pSrc)
 	Set(pSrc);
 }
 
-inline void TColor::Set(const TRGB& pSrc) // FUNCTION: SHH 0x100beb70 // STUB: SHH360 0x822d9a48
+inline void TColor::Set(const TRGB& pSrc) // FUNCTION: SHH 0x100beb70 // FUNCTION: SHH360 0x822d9a48
 {
 	unsigned int conv;
 

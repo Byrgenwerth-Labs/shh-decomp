@@ -11,6 +11,46 @@ enum EStdMemState
 extern EStdMemState gStdMemState;
 
 #ifdef _XBOX
+namespace StdMem { struct TBlock; }
+
+struct TFragReport
+{
+	struct TBlockInfo
+	{
+		const StdMem::TBlock* block;
+		unsigned int position;
+		unsigned int sizeBytes;
+		const StdMem::TBlock* priorSameClassBlock;
+		const StdMem::TBlock* nextSameClassBlock;
+		unsigned int numBytesToPriorSameClassBlock;
+		unsigned int numBytesToNextSameClassBlock;
+		unsigned int numBlocksToPriorSameClassBlock;
+		unsigned int numBlocksToNextSameClassBlock;
+		unsigned int sequence;
+	};
+
+	TBlockInfo m_largestFreeBlocks[20];
+	TBlockInfo m_largestUsedBlocks[20];
+	unsigned int m_nHeapAllocBytes;
+	unsigned int m_nHeapSize;
+	unsigned int m_nHeapFree;
+	unsigned int m_nBlocksInUse;
+	unsigned int m_nBlocksFree;
+	unsigned int m_nHeapFrag;
+	unsigned int m_nHeapStart;
+	float m_fFragFactor;
+};
+
+enum EFragReportSortResults
+{
+	SORT_LargeToSmall,
+	SORT_SmallToLarge,
+	SORT_Sequence
+};
+
+void Mem_GetFragReport(TFragReport& report, EFragReportSortResults eSort);
+void Mem_LogFragReport(TFragReport& report);
+
 void Mem_SetBaseMemory(unsigned int size);
 void Mem_SetHeapBounds(unsigned int low, unsigned int high);
 void Mem_PushIgnoreOutOfMemory();

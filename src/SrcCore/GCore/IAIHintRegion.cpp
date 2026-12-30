@@ -413,12 +413,19 @@ bool IAIHintRegion::PointInRegion(const TVector& vPoint, float fBloat) // FUNCTI
 	return false;
 }
 
-void IAIHintRegion::GetAABB(TBoundBox& AABB) // FUNCTION: SHH 0x106ba7e0 // STUB: SHH360 0x826539e8
+void IAIHintRegion::GetAABB(TBoundBox& AABB) // FUNCTION: SHH 0x106ba7e0 // FUNCTION: SHH360 0x826539e8
 {
+#ifdef _XBOX
+	TVector vBoxCorner1(-m_fDepth * 0.5f, 0.0f, -m_fWidth * 0.5f);
+	TVector vBoxCorner2(m_fDepth * 0.5f, m_fHeight, m_fWidth * 0.5f);
+	TVector vCylMin(-m_fWidth * 0.5f, 0.0f, -m_fWidth * 0.5f);
+	TVector vCylMax(m_fWidth * 0.5f, m_fHeight, m_fWidth * 0.5f);
+#else
 	TVector vBoxCorner1((float)(-m_fDepth * 0.5), 0.0f, (float)(-m_fWidth * 0.5));
 	TVector vBoxCorner2((float)(m_fDepth * 0.5), m_fHeight, (float)(m_fWidth * 0.5));
 	TVector vCylMin((float)(-m_fWidth * 0.5), 0.0f, (float)(-m_fWidth * 0.5));
 	TVector vCylMax((float)(m_fWidth * 0.5), m_fHeight, (float)(m_fWidth * 0.5));
+#endif
 	const TMatrix4& mBoundWorld = Mtx_GetWorld();
 
 	switch (m_eBoundType)

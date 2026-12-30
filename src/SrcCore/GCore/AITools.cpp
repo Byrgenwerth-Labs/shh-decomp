@@ -1824,7 +1824,7 @@ bool TAITools::CanMySquadSeeTarget(TAI* pAI, EAITargetType eType) // FUNCTION: S
 	return false;
 }
 
-ICharacter* TAITools::GetClosestSquadMember(TAI* pAI, const TVector& direction, float angle, float range) // FUNCTION: SHH 0x10615f30 // STUB: SHH360 0x825e0138
+ICharacter* TAITools::GetClosestSquadMember(TAI* pAI, const TVector& direction, float angle, float range) // FUNCTION: SHH 0x10615f30 // FUNCTION: SHH360 0x825e0138
 {
 	unsigned int squadID = TAIMgr::GetSquadMgr()->GetSquadID(pAI);
 
@@ -1846,9 +1846,7 @@ ICharacter* TAITools::GetClosestSquadMember(TAI* pAI, const TVector& direction, 
 					continue;
 
 
-
 				if (pSquadChar)
-
 				{
 					ICharacter* newChar = pSquadAI->m_pCharacter;
 					TVector newDist = newChar->Mtx_GetPosition() - pMe->Mtx_GetPosition();
@@ -1857,14 +1855,16 @@ ICharacter* TAITools::GetClosestSquadMember(TAI* pAI, const TVector& direction, 
 					if (newDist.LengthSquared() < rangeSq && newDist.LengthSquared() < oldDist.LengthSquared())
 					{
 						float cos = direction ^ newDist.Normal();
+#ifdef _XBOX
+						TRotation rotation(pMe->Mtx_GetWorld().ry, angle * 0.5f);
+#else
 						TRotation rotation(pMe->Mtx_GetWorld().ry, (float)(angle * 0.5));
+#endif
 						TVector angleVector = rotation.ToMatrix() * direction;
-
 						if (cos >= (direction ^ angleVector))
 
 							pSquadChar = newChar;
 					}
-
 				}
 				else
 				{
@@ -1873,17 +1873,17 @@ ICharacter* TAITools::GetClosestSquadMember(TAI* pAI, const TVector& direction, 
 					if (dist.LengthSquared() < rangeSq)
 					{
 						float cos = direction ^ dist.Normal();
+#ifdef _XBOX
+						TRotation rotation(pMe->Mtx_GetWorld().ry, angle * 0.5f);
+#else
 						TRotation rotation(pMe->Mtx_GetWorld().ry, (float)(angle * 0.5));
+#endif
 						TVector angleVector = rotation.ToMatrix() * direction;
-
 						if (cos >= (direction ^ angleVector))
-
 							pSquadChar = pSquadAI->m_pCharacter;
 					}
 				}
-
 			}
-
 			return pSquadChar;
 		}
 	}

@@ -199,6 +199,9 @@ protected:
 	void RenderScrubber(); // scriptsequenceeditor.cpp:1830
 	void RenderEvents(); // scriptsequenceeditor.cpp:1863
 	void RenderCursor(); // scriptsequenceeditor.cpp:1896
+#ifdef _XBOX
+	void SortEvents() { m_bEventSorted = false; }
+#else
 	void SortEvents()
 	{
 		if (!m_bEventSorted)
@@ -207,6 +210,7 @@ protected:
 			m_bEventSorted = true;
 		}
 	}
+#endif
 	static TTimeScrubberSequenceEventBase* CreateTimeScrubberEventFromCharEventNode(TCharEvent_Sequence* pParent, TCharEvent_TickEvent* pEvent); // scriptsequenceeditor.cpp:1792
 	TArray<TTimeScrubberSequenceEventBase *> m_dpSequenceEvents; /* +0x004 */
 	TArray<TTimeScrubberSequenceEventBase *> m_dpSelectedSequenceEvents; /* +0x024 */
@@ -544,10 +548,6 @@ public:
 protected:
 	virtual void CopyThis(TI_C_D_D_Base* other); // override, scriptsequenceeditor.cpp:2824
 }; // sizeof 0x18
-
-
-
-
 
 
 

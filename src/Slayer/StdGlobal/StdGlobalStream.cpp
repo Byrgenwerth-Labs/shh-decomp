@@ -2049,11 +2049,6 @@ void TStreamManager::TallyAssetSizesCallback(TResource_Base* pResource, void* pA
 
 
 
-
-
-
-
-
 void TStreamManager::NotifyInstances(TResource_Base* pResource, TStreamingCallbackType type) // FUNCTION: SHH 0x10f2ebe0 // FUNCTION: SHH360 0x82a27a68
 {
 	int i = m_StreamingInstanceData.Length();
@@ -2081,16 +2076,21 @@ void TStreamManager::NotifyInstances(TResource_Base* pResource, TStreamingCallba
 			case StreamingCallbackTypeActivate:
 				callback = instance.pActivate;
 				break;
+#ifndef _XBOX
 			default:
 				ASSERTMSG(FALSE, "Specified streaming callback type not yet supported.");
 				break;
+#else
+			default:
+				ASSERTMSG(FALSE, "Specified streaming callback type not yet supported.");
+				break;
+#endif
 			}
 			if (callback)
 				callback(instance.pMaster, instance.pInstance, instance.pData);
 		}
 	}
 }
-
 
 
 
@@ -3209,7 +3209,7 @@ void TStreamManager::ProcessStreamingStateResourceSerialize(TStreamManager::Stre
 
 
 #define MAX_DEFERRED_CALLBACK_QUEUE 8
-void TStreamManager::ProcessStreamingState() // FUNCTION: SHH 0x10f30900 // STUB: SHH360 0x82a2c990
+void TStreamManager::ProcessStreamingState() // FUNCTION: SHH 0x10f30900 // FUNCTION: SHH360 0x82a2c990
 {
 	if (GetCurrentStreamGroup() < 0)
 		return;
@@ -3272,9 +3272,9 @@ void TStreamManager::ProcessStreamingState() // FUNCTION: SHH 0x10f30900 // STUB
 
 
 
-
-
-
+#ifdef _XBOX
+		ASSERT(!m_bEmulateStreaming);
+#else
 
 
 
@@ -3359,6 +3359,7 @@ void TStreamManager::ProcessStreamingState() // FUNCTION: SHH 0x10f30900 // STUB
 
 
 		ASSERT(!m_bEmulateStreaming);
+#endif
 		if (m_AsyncStreamingResult.bOperationComplete)
 		{
 			if (m_AsyncStreamingResult.ErrorCode == 0)
@@ -3395,7 +3396,12 @@ void TStreamManager::ProcessStreamingState() // FUNCTION: SHH 0x10f30900 // STUB
 		if (m_performance.loadTime > 0.0f)
 		{
 			unsigned int LoadSize = (unsigned int)(m_bEmulateStreaming ? Group.totalAssetSize : (float)m_Buckets[Group.bucketIndex].pBuffer->Query_BytesUsed());
+#ifdef _XBOX
+			float megabytes = m_performance.bytesLoaded / 1048576.0f;
+			Group.bandwidth = megabytes / m_performance.loadTime;
+#else
 			Group.bandwidth = (float)((double)m_performance.bytesLoaded * (1.0 / 1048576.0) / m_performance.loadTime);
+#endif
 		}
 
 
@@ -3406,6 +3412,23 @@ void TStreamManager::ProcessStreamingState() // FUNCTION: SHH 0x10f30900 // STUB
 
 
 
+#ifdef _XBOX
+		ASSERT(m_iDeferredCallbackQueuePos < MAX_DEFERRED_CALLBACK_QUEUE + 1);
+		m_aDeferredCallbackQueue[++m_iDeferredCallbackQueuePos] = m_CurrentStreamingGroup;
+
+		SetCurrentStreamGroup(GlobalStreamingGroup);
+
+
+
+
+
+
+		if (!m_bEmulateStreaming)
+		{
+			StreamingBucket& Bucket = m_Buckets[Group.bucketIndex];
+			float groupSize = (float)Bucket.pBuffer->Query_BytesUsed();
+
+			if (Bucket.pBuffer->Query_FailedToAllocate())
 
 
 
@@ -3418,47 +3441,24 @@ void TStreamManager::ProcessStreamingState() // FUNCTION: SHH 0x10f30900 // STUB
 
 
 
+				Abort(TErrorString("Stream Group \"%s\" (%.2f MB) has spilled over Stream Bucket \"%s\" (%.2f MB).", Group.name.ToCharPtr(), groupSize / 1048576.0f, Bucket.name.ToCharPtr(), Bucket.size / 1048576.0f));
+		}
 
 
 
 
 
 
+		m_StreamingResourceState = StreamingStateIdle;
+		break;
+	}
+	case StreamingStateIdle:
+		break;
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+	default:
+		ASSERTMSG(0, "Streaming system is in an unknown state!");
+#else
 
 
 
@@ -3543,6 +3543,7 @@ void TStreamManager::ProcessStreamingState() // FUNCTION: SHH 0x10f30900 // STUB
 
 
 		ASSERTMSG(0, "Streaming system is in an unknown state!");
+#endif
 		break;
 	}
 	{
@@ -3572,7 +3573,6 @@ TStreamGroupState TStreamManager::QueryStreamGroupStatus(int groupIndex, float* 
 		*pLoadTime = m_Groups[groupIndex].status == STREAM_LOADING ? m_performance.loadTime : 0.0f;
 	return m_Groups[groupIndex].status;
 }
-
 
 
 
@@ -3818,20 +3818,20 @@ void TStreamManager::ProcessPendingGroupList(bool bCheckCancellationOnly) // FUN
 
 
 
-void TStreamManager::WaitForStreamGroup(int GroupIndex) // FUNCTION: SHH 0x10f31d50 // STUB: SHH360 0x82a29f08
+void TStreamManager::WaitForStreamGroup(int GroupIndex) // FUNCTION: SHH 0x10f31d50 // FUNCTION: SHH360 0x82a29f08
 {
 
-
-
-
-
+#ifdef _XBOX
+	while (!IsStreamGroupLoaded(GroupIndex))
+		Threading_Sleep(0.03f, false);
+#endif
 
 
 }
 
 
 
-void TStreamManager::LoadAndWaitForStreamGroup(int GroupIndex) // FUNCTION: SHH 0x10f31d60 // STUB: SHH360 0x82a29fb8
+void TStreamManager::LoadAndWaitForStreamGroup(int GroupIndex) // FUNCTION: SHH 0x10f31d60 // FUNCTION: SHH360 0x82a29fb8
 {
 	LoadStreamGroup(GroupIndex);
 	WaitForStreamGroup(GroupIndex);
