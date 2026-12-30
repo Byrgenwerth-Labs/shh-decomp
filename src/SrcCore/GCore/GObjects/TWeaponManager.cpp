@@ -700,7 +700,7 @@ template TWeaponInfo* TArray<TWeaponInfo>::Insert(TWeaponInfo*, TWeaponInfo cons
 // FUNCTION: SHH 0x104536c0 ??$Res_DeserializeBinary@UTPickupLoadRules@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // FUNCTION: SHH360 0x824b25a8
 #include "XMLDataLoader.hpp"
 template void* TXMLDataLoader::Res_DeserializeBinary<TPickupLoadRules>(TArchive&, int, TFileName const&, void*);
-// FUNCTION: SHH 0x10453be0 ??$Res_DeserializeText@UTPickupLoadRules@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // STUB: SHH360 0x824b2980
+// FUNCTION: SHH 0x10453be0 ??$Res_DeserializeText@UTPickupLoadRules@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // FUNCTION: SHH360 0x824b2980
 template void* TXMLDataLoader::Res_DeserializeText<TPickupLoadRules>(TArchive&, int, TFileName const&, void*);
 // FUNCTION: SHH 0x104543e0 ??$XML_DeserializeBinary@UTPickupLoadRules@@@TXMLPropertyArchiveHandler@@QAE_NAAUTPickupLoadRules@@AAUTArchive@@@Z // FUNCTION: SHH360 0x824b2280
 template bool TXMLPropertyArchiveHandler::XML_DeserializeBinary<TPickupLoadRules>(TPickupLoadRules&, TArchive&);

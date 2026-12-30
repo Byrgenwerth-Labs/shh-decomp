@@ -400,7 +400,7 @@ template void TXMLPropertyTextStreamWriter::Serialize<TSilentHillJournalDatabase
 template void TXMLPropertyFormatter::XML_ElementList<TSilentHillJournalEntry>(char const*, TArray<TSilentHillJournalEntry>&, int);
 // FUNCTION: SHH 0x10d72e50 ??$Res_DeserializeBinary@UTSilentHillJournalDatabase@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // FUNCTION: SHH360 0x82ab11d8
 template void* TXMLDataLoader::Res_DeserializeBinary<TSilentHillJournalDatabase>(TArchive&, int, TFileName const&, void*);
-// FUNCTION: SHH 0x10d73380 ??$Res_DeserializeText@UTSilentHillJournalDatabase@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // STUB: SHH360 0x82ab15b0
+// FUNCTION: SHH 0x10d73380 ??$Res_DeserializeText@UTSilentHillJournalDatabase@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // FUNCTION: SHH360 0x82ab15b0
 template void* TXMLDataLoader::Res_DeserializeText<TSilentHillJournalDatabase>(TArchive&, int, TFileName const&, void*);
 // FUNCTION: SHH 0x10d73c50 ??$XML_DeserializeBinary@UTSilentHillJournalDatabase@@@TXMLPropertyArchiveHandler@@QAE_NAAUTSilentHillJournalDatabase@@AAUTArchive@@@Z // FUNCTION: SHH360 0x82ab0eb0
 template bool TXMLPropertyArchiveHandler::XML_DeserializeBinary<TSilentHillJournalDatabase>(TSilentHillJournalDatabase&, TArchive&);

@@ -913,7 +913,7 @@ template bool TXMLDataLoader::XML_SerializeBinary<TCharEventTree>(TCharEventTree
 template bool TXMLDataLoader::XML_SerializeText<TCharEventTree>(char const*, TCharEventTree&, TFileName const&, void*);
 // FUNCTION: SHH 0x1071eea0 ??$Res_DeserializeBinary@UTCharEventTree@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // FUNCTION: SHH360 0x8269a8b8
 template void* TXMLDataLoader::Res_DeserializeBinary<TCharEventTree>(TArchive&, int, TFileName const&, void*);
-// FUNCTION: SHH 0x1071f3b0 ??$Res_DeserializeText@UTCharEventTree@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // STUB: SHH360 0x8269acd8
+// FUNCTION: SHH 0x1071f3b0 ??$Res_DeserializeText@UTCharEventTree@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // FUNCTION: SHH360 0x8269acd8
 template void* TXMLDataLoader::Res_DeserializeText<TCharEventTree>(TArchive&, int, TFileName const&, void*);
 // FUNCTION: SHH 0x107211c0 ??$XML_SerializeBinary@UTCharEventTree@@@TXMLPropertyArchiveHandler@@QAE_NAAUTCharEventTree@@AAUTArchive@@@Z // FUNCTION: SHH360 0x8269a2e0
 template bool TXMLPropertyArchiveHandler::XML_SerializeBinary<TCharEventTree>(TCharEventTree&, TArchive&);

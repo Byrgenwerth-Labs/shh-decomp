@@ -1077,7 +1077,7 @@ template void TXMLPropertyTextStreamWriter::Serialize<TSilentHillMapDatabase>(TX
 // FUNCTION: SHH 0x10d7c7b0 ??$Res_DeserializeBinary@UTSilentHillMapDatabase@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // FUNCTION: SHH360 0x82ab8eb8
 #include "XMLDataLoader.hpp"
 template void* TXMLDataLoader::Res_DeserializeBinary<TSilentHillMapDatabase>(TArchive&, int, TFileName const&, void*);
-// FUNCTION: SHH 0x10d7cce0 ??$Res_DeserializeText@UTSilentHillMapDatabase@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // STUB: SHH360 0x82ab9290
+// FUNCTION: SHH 0x10d7cce0 ??$Res_DeserializeText@UTSilentHillMapDatabase@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // FUNCTION: SHH360 0x82ab9290
 template void* TXMLDataLoader::Res_DeserializeText<TSilentHillMapDatabase>(TArchive&, int, TFileName const&, void*);
 // FUNCTION: SHH 0x10d7d590 ??$XML_DeserializeBinary@UTSilentHillMapDatabase@@@TXMLPropertyArchiveHandler@@QAE_NAAUTSilentHillMapDatabase@@AAUTArchive@@@Z // FUNCTION: SHH360 0x82ab8b90
 template bool TXMLPropertyArchiveHandler::XML_DeserializeBinary<TSilentHillMapDatabase>(TSilentHillMapDatabase&, TArchive&);

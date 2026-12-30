@@ -1657,7 +1657,7 @@ template void TXMLPropertyTextStreamWriter::Serialize<IMeshVariationManager::TXM
 template bool TXMLDataLoader::XML_SerializeBinary<IMeshVariationManager::TXML>(IMeshVariationManager::TXML&, TFileName const&);
 // FUNCTION: SHH 0x10424ae0 ??$Res_DeserializeBinary@UTXML@IMeshVariationManager@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // FUNCTION: SHH360 0x824929b0
 template void* TXMLDataLoader::Res_DeserializeBinary<IMeshVariationManager::TXML>(TArchive&, int, TFileName const&, void*);
-// FUNCTION: SHH 0x10425000 ??$Res_DeserializeText@UTXML@IMeshVariationManager@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // STUB: SHH360 0x82492d88
+// FUNCTION: SHH 0x10425000 ??$Res_DeserializeText@UTXML@IMeshVariationManager@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // FUNCTION: SHH360 0x82492d88
 template void* TXMLDataLoader::Res_DeserializeText<IMeshVariationManager::TXML>(TArchive&, int, TFileName const&, void*);
 // FUNCTION: SHH 0x10425530 ??$XML_SerializeBinary@UTXML@IMeshVariationManager@@@TXMLPropertyArchiveHandler@@QAE_NAAUTXML@IMeshVariationManager@@AAUTArchive@@@Z // FUNCTION: SHH360 0x82492590
 template bool TXMLPropertyArchiveHandler::XML_SerializeBinary<IMeshVariationManager::TXML>(IMeshVariationManager::TXML&, TArchive&);

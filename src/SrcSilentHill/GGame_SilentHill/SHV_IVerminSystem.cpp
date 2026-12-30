@@ -1893,7 +1893,7 @@ template void TXMLPropertyTextStreamWriter::Serialize<IVerminManager>(TXMLProper
 // FUNCTION: SHH 0x10ed1430 ??$Res_DeserializeBinary@UIVerminManager@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // FUNCTION: SHH360 0x82b9a0e0
 #include "XMLDataLoader.hpp"
 template void* TXMLDataLoader::Res_DeserializeBinary<IVerminManager>(TArchive&, int, TFileName const&, void*);
-// FUNCTION: SHH 0x10ed1990 ??$Res_DeserializeText@UIVerminManager@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // STUB: SHH360 0x82b9a4b8
+// FUNCTION: SHH 0x10ed1990 ??$Res_DeserializeText@UIVerminManager@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // FUNCTION: SHH360 0x82b9a4b8
 template void* TXMLDataLoader::Res_DeserializeText<IVerminManager>(TArchive&, int, TFileName const&, void*);
 // FUNCTION: SHH 0x10ed4dd0 ??$XML_DeserializeBinary@UIVerminManager@@@TXMLPropertyArchiveHandler@@QAE_NAAUIVerminManager@@AAUTArchive@@@Z // FUNCTION: SHH360 0x82b99db8
 template bool TXMLPropertyArchiveHandler::XML_DeserializeBinary<IVerminManager>(IVerminManager&, TArchive&);

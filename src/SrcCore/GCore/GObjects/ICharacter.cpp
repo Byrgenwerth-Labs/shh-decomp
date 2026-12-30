@@ -8962,7 +8962,7 @@ template bool TXMLDataLoader::XML_SerializeBinary<ICharacterVariationManager::TX
 template void TXMLPropertyTextStreamWriter::XML_ChildValue<TString>(TXMLPropertyFormatter&, char const*, TString&);
 // FUNCTION: SHH 0x10548fb0 ??$Res_DeserializeBinary@UTXML@ICharacterVariationManager@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // FUNCTION: SHH360 0x8255fb58
 template void* TXMLDataLoader::Res_DeserializeBinary<ICharacterVariationManager::TXML>(TArchive&, int, TFileName const&, void*);
-// FUNCTION: SHH 0x10549510 ??$Res_DeserializeText@UTXML@ICharacterVariationManager@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // STUB: SHH360 0x8255ff30
+// FUNCTION: SHH 0x10549510 ??$Res_DeserializeText@UTXML@ICharacterVariationManager@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // FUNCTION: SHH360 0x8255ff30
 template void* TXMLDataLoader::Res_DeserializeText<ICharacterVariationManager::TXML>(TArchive&, int, TFileName const&, void*);
 // FUNCTION: SHH 0x10549a40 ??$XML_SerializeBinary@UTXML@ICharacterVariationManager@@@TXMLPropertyArchiveHandler@@QAE_NAAUTXML@ICharacterVariationManager@@AAUTArchive@@@Z // FUNCTION: SHH360 0x8255f738
 template bool TXMLPropertyArchiveHandler::XML_SerializeBinary<ICharacterVariationManager::TXML>(ICharacterVariationManager::TXML&, TArchive&);
@@ -8972,11 +8972,11 @@ template void TXMLPropertyTextStreamWriter::XML_Element<ICharacterVariationManag
 template void TXMLPropertyTextStreamWriter::XML_Element<ICharacterVariationManager::TXML::TCharacter::TVariation>(TXMLPropertyFormatter&, char const*, ICharacterVariationManager::TXML::TCharacter::TVariation&, char const*, char const*);
 // FUNCTION: SHH 0x1054c680 ??$Res_DeserializeBinary@UTCharacterLoadInfo@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // FUNCTION: SHH360 0x8254d7b0
 template void* TXMLDataLoader::Res_DeserializeBinary<TCharacterLoadInfo>(TArchive&, int, TFileName const&, void*);
-// FUNCTION: SHH 0x1054cb90 ??$Res_DeserializeText@UTCharacterLoadInfo@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // STUB: SHH360 0x825496d8
+// FUNCTION: SHH 0x1054cb90 ??$Res_DeserializeText@UTCharacterLoadInfo@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // FUNCTION: SHH360 0x825496d8
 template void* TXMLDataLoader::Res_DeserializeText<TCharacterLoadInfo>(TArchive&, int, TFileName const&, void*);
 // FUNCTION: SHH 0x1054d0c0 ??$Res_DeserializeBinary@UTCharacterBoneInfo@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // FUNCTION: SHH360 0x8254dac0
 template void* TXMLDataLoader::Res_DeserializeBinary<TCharacterBoneInfo>(TArchive&, int, TFileName const&, void*);
-// FUNCTION: SHH 0x1054d5d0 ??$Res_DeserializeText@UTCharacterBoneInfo@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // STUB: SHH360 0x825497f8
+// FUNCTION: SHH 0x1054d5d0 ??$Res_DeserializeText@UTCharacterBoneInfo@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // FUNCTION: SHH360 0x825497f8
 template void* TXMLDataLoader::Res_DeserializeText<TCharacterBoneInfo>(TArchive&, int, TFileName const&, void*);
 // FUNCTION: SHH 0x10553090 ??$XML_DeserializeBinary@UTXML@ICharacterVariationManager@@@TXMLPropertyArchiveHandler@@QAE_NAAUTXML@ICharacterVariationManager@@AAUTArchive@@@Z // FUNCTION: SHH360 0x8255f818
 template bool TXMLPropertyArchiveHandler::XML_DeserializeBinary<ICharacterVariationManager::TXML>(ICharacterVariationManager::TXML&, TArchive&);

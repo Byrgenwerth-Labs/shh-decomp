@@ -13709,7 +13709,7 @@ template bool TXMLDataLoader::XML_SerializeText<TInteractiveMeshScriptBindsXML>(
 template bool TXMLDataLoader::XML_SerializeBinary<TInteractiveMeshScriptBindsXML>(TInteractiveMeshScriptBindsXML&, TFileName const&);
 // FUNCTION: SHH 0x103f0950 ??$Res_DeserializeBinary@UTInteractiveMeshXML@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // FUNCTION: SHH360 0x8246c428
 template void* TXMLDataLoader::Res_DeserializeBinary<TInteractiveMeshXML>(TArchive&, int, TFileName const&, void*);
-// FUNCTION: SHH 0x103f0e70 ??$Res_DeserializeText@UTInteractiveMeshXML@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // STUB: SHH360 0x8246c800
+// FUNCTION: SHH 0x103f0e70 ??$Res_DeserializeText@UTInteractiveMeshXML@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // FUNCTION: SHH360 0x8246c800
 template void* TXMLDataLoader::Res_DeserializeText<TInteractiveMeshXML>(TArchive&, int, TFileName const&, void*);
 // FUNCTION: SHH 0x103f13a0 ??$XML_SerializeBinary@UTInteractiveMeshXML@@@TXMLPropertyArchiveHandler@@QAE_NAAUTInteractiveMeshXML@@AAUTArchive@@@Z // FUNCTION: SHH360 0x8246c008
 template bool TXMLPropertyArchiveHandler::XML_SerializeBinary<TInteractiveMeshXML>(TInteractiveMeshXML&, TArchive&);
@@ -13719,7 +13719,7 @@ template bool TXMLPropertyArchiveHandler::XML_SerializeBinary<TInteractiveMeshBi
 template bool TXMLPropertyArchiveHandler::XML_SerializeBinary<TInteractiveMeshScriptBindsXML>(TInteractiveMeshScriptBindsXML&, TArchive&);
 // FUNCTION: SHH 0x103f2980 ??$Res_DeserializeBinary@UTMeshAttachmentInfo@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // FUNCTION: SHH360 0x824405d0
 template void* TXMLDataLoader::Res_DeserializeBinary<TMeshAttachmentInfo>(TArchive&, int, TFileName const&, void*);
-// FUNCTION: SHH 0x103f2ea0 ??$Res_DeserializeText@UTMeshAttachmentInfo@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // STUB: SHH360 0x8243bab8
+// FUNCTION: SHH 0x103f2ea0 ??$Res_DeserializeText@UTMeshAttachmentInfo@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // FUNCTION: SHH360 0x8243bab8
 template void* TXMLDataLoader::Res_DeserializeText<TMeshAttachmentInfo>(TArchive&, int, TFileName const&, void*);
 // FUNCTION: SHH 0x10400500 ??$XML_DeserializeBinary@UTInteractiveMeshXML@@@TXMLPropertyArchiveHandler@@QAE_NAAUTInteractiveMeshXML@@AAUTArchive@@@Z // FUNCTION: SHH360 0x8246c0e8
 template bool TXMLPropertyArchiveHandler::XML_DeserializeBinary<TInteractiveMeshXML>(TInteractiveMeshXML&, TArchive&);

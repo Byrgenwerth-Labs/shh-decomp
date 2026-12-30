@@ -324,7 +324,7 @@ template void TXMLPropertyTextStreamWriter::Serialize<TSilentHillObjectiveDataba
 template void TXMLPropertyFormatter::XML_ElementList<TSilentHillObjective>(char const*, TArray<TSilentHillObjective>&, int);
 // FUNCTION: SHH 0x10d83140 ??$Res_DeserializeBinary@UTSilentHillObjectiveDatabase@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // FUNCTION: SHH360 0x82abd458
 template void* TXMLDataLoader::Res_DeserializeBinary<TSilentHillObjectiveDatabase>(TArchive&, int, TFileName const&, void*);
-// FUNCTION: SHH 0x10d83670 ??$Res_DeserializeText@UTSilentHillObjectiveDatabase@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // STUB: SHH360 0x82abd830
+// FUNCTION: SHH 0x10d83670 ??$Res_DeserializeText@UTSilentHillObjectiveDatabase@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // FUNCTION: SHH360 0x82abd830
 template void* TXMLDataLoader::Res_DeserializeText<TSilentHillObjectiveDatabase>(TArchive&, int, TFileName const&, void*);
 // FUNCTION: SHH 0x10d83ed0 ??$XML_DeserializeBinary@UTSilentHillObjectiveDatabase@@@TXMLPropertyArchiveHandler@@QAE_NAAUTSilentHillObjectiveDatabase@@AAUTArchive@@@Z // FUNCTION: SHH360 0x82abd130
 template bool TXMLPropertyArchiveHandler::XML_DeserializeBinary<TSilentHillObjectiveDatabase>(TSilentHillObjectiveDatabase&, TArchive&);
