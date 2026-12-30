@@ -672,7 +672,7 @@ void IObject::Script_Setup() // FUNCTION: SHH 0x1033bc00 // FUNCTION: SHH360 0x8
 
 
 
-void IObject::Prop_Serialize() // FUNCTION: SHH 0x1033bc10 // STUB: SHH360 0x8240ae10
+void IObject::Prop_Serialize() // FUNCTION: SHH 0x1033bc10 // FUNCTION: SHH360 0x8240ae10
 {
 	IInstance::Prop_Serialize();
 
@@ -695,8 +695,6 @@ void IObject::Prop_Serialize() // FUNCTION: SHH 0x1033bc10 // STUB: SHH360 0x824
 
 
 
-
-
 	pProp = GetClassScriptDef()->Prop_AddInt("Trigger List", m_DEBUG_TriggerFilter, 0, INT_MIN, INT_MAX);
 	pProp->SetHelpText("This property will determine which list a trigger from this object gets reported in.");
 	GetClassScriptDef()->Prop_AddTfmInst("Transform", m_matrix, 2);
@@ -706,12 +704,14 @@ void IObject::Prop_Serialize() // FUNCTION: SHH 0x1033bc10 // STUB: SHH360 0x824
 #endif
 	if (managerFlags & 0x40000)
 		GetClassScriptDef()->Prop_AddFlt("Uniform scale", m_objectScale, 0, 0.01f, 1000.0f)->nSlayEdPropType = 2;
-	GetClassScriptDef()->Prop_AddStr("Unit", strUnit, 8);
+	SHV_PC_ONLY(GetClassScriptDef()->Prop_AddStr("Unit", strUnit, 8);)
 	GetClassScriptDef()->Prop_AddInstPtr("Tie to sector of...", m_tieToSector, 0);
 	GetClassScriptDef()->Prop_AddInstPtr("Tie to stream group", m_tieToStreamGroup, 0);
 	GetClassScriptDef()->Prop_AddBool("Ghosted?", m_ghosted, 0);
 
-	GetClassScriptDef()->Prop_AddFlg_Begin_("Trigger Flags", m_triggerFlags, 0, __FILE__, __LINE__)->SetHelpText("Affects the behavior of how this object responds to trigger events")->nSlayEdPropType = 2;
+	SHV_XBOX_ONLY(GetClassScriptDef()->Prop_AddFlg_Begin_("Trigger Flags", m_triggerFlags, 0, __FILE__, __LINE__)->SetHelpText("Affects the behavior of how this object responds to trigger events")->nSlayEdPropType = 2;)
+
+	SHV_PC_ONLY(GetClassScriptDef()->Prop_AddFlg_Begin_("Trigger Flags", m_triggerFlags, 0, __FILE__, __LINE__)->SetHelpText("Affects the behavior of how this object responds to trigger events")->nSlayEdPropType = 2;)
 	GetClassScriptDef()->Prop_AddFlgBit("Trigger Toggles", m_triggerFlags, 0, TriggerToggles)->SetHelpText("This object will toggle the trigger status of whoever it is supposed to trigger, meaining it may UnTrigger");
 	GetClassScriptDef()->Prop_AddFlgBit("Be triggered only once", m_triggerFlags, 0, TriggerOnlyOnce)->SetHelpText("This object may only be triggered once, and not UnTriggered");
 	GetClassScriptDef()->Prop_AddFlgBit("Ignore UnTriggeres", m_triggerFlags, 0, IgnoreUnTriggers)->SetHelpText("Whenever this object is UnTriggered, it is ignored");
@@ -720,15 +720,15 @@ void IObject::Prop_Serialize() // FUNCTION: SHH 0x1033bc10 // STUB: SHH360 0x824
 	GetClassScriptDef()->Prop_AddFlgBit("Trigger at startup", m_triggerFlags, 0, TriggerAtStartup)->SetHelpText("This object will be triggered immediately after the map is loaded");
 	GetClassScriptDef()->Prop_AddFlgBit("Ignore trigger loops", m_triggerFlags, 0, IgnoreTriggerLoops)->SetHelpText("When not set, this object will check for trigger loops (like where A triggers B triggers A, etc)");
 	GetClassScriptDef()->Prop_AddFlg_End();
-
 	GetClassScriptDef()->Prop_AddInstPtrList<IObject>("Pass-through triggers", m_dPassthroughTrigger, 8, 0)->SetHelpText("This target object will be triggered immediately after I am triggered")->nSlayEdPropType = 2;
 	GetClassScriptDef()->Prop_AddStr("Target Cinematic Sequence", m_strTargetCinematicSequence, 0)->SetHelpText("If this object sends cinematics triggers, this is the name of the sequence to start.");
 	GetClassScriptDef()->Prop_AddBool("Target Cinematic Relative", m_bCinematicTriggerRelative, 0)->SetHelpText("If true, the target object will start the given cinematic at its current matrix, not its original matrix.");
 	GetClassScriptDef()->Prop_AddBool("Transform Cinematics", m_bTransformCinematics, 0)->SetHelpText("If true, all the cinematic sequences will move / rotate with this object when the object is moved / rotated in Design mode.");
 	GetClassScriptDef()->Prop_AddFlt("Gravity Scale", m_scaleGravity, 0, -1e38f, 1e38f)->SetHelpText("The gravity applied to this object will have this factor applied to it.");
-
 	GetClassScriptDef()->Prop_AddInstPtr("Enabler Class", m_pEnabler, 0);
-	GetClassScriptDef()->Prop_AddIGrp_("Health", m_health, 0, __FILE__, __LINE__);
+	SHV_XBOX_ONLY(GetClassScriptDef()->Prop_AddIGrp_("Health", m_health, 0, __FILE__, __LINE__);)
+
+	SHV_PC_ONLY(GetClassScriptDef()->Prop_AddIGrp_("Health", m_health, 0, __FILE__, __LINE__);)
 	GetClassScriptDef()->Prop_AddInstPtr("Trigger When Dead", m_pTriggerWhenDead, 0);
 
 
@@ -737,9 +737,9 @@ void IObject::Prop_Serialize() // FUNCTION: SHH 0x1033bc10 // STUB: SHH360 0x824
 
 
 	GetClassScriptDef()->Prop_AddBool("Don't Block Navmesh", m_bDisallowBlocking, 0)->SetHelpText("If TRUE, this object will not block navmesh polys.");
+	SHV_XBOX_ONLY(GetClassScriptDef()->Prop_AddGrpList_("Light Effects", m_dLightEffects, 16, 0, __FILE__, __LINE__);)
 
-
-	GetClassScriptDef()->Prop_AddGrpList_("Light Effects", m_dLightEffects, 16, 0, __FILE__, __LINE__);
+	SHV_PC_ONLY(GetClassScriptDef()->Prop_AddGrpList_("Light Effects", m_dLightEffects, 16, 0, __FILE__, __LINE__);)
 
 	GetClassScriptDef()->Prop_AddInstPtr("Parent", m_pParent, 0)->SetHelpText("Parent of this Object.");
 }

@@ -207,18 +207,6 @@ void char_script_Alex::Flashlight_Init() // FUNCTION: SHH 0x10de5f10 // FUNCTION
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
 	m_pAlex->m_LightFlashlight.SetSourceTrackCharacterJoint(m_pAlex, m_FlashlightDefaults.sourceJointName, m_FlashlightDefaults.sourceOffset);
 	m_pAlex->m_LightFlashlight.SetTargetTrackCharRelativeWithCamPitch(m_pAlex, TGO::GetCamera(), m_FlashlightDefaults.targetOffset);
 
@@ -269,23 +257,35 @@ void char_script_Alex::Flashlight_SetTargetPrecision() // FUNCTION: SHH 0x10de63
 }
 
 
+
+
+
+
 void char_script_Alex::Flashlight_SetTargetToLookAt() // FUNCTION: SHH 0x10de63a0 // FUNCTION: SHH360 0x82af9e70
 {
 	m_pAlex->m_LightFlashlight.SetInterpTargetMode(true);
 
 	m_pAlex->m_LightFlashlight.SetTargetTrackObject(TGO::GetCamera(), TVector(0.0f, 0.0f, 500.0f));
 }
-
-
-
-
-
-void char_script_Alex::Flashlight_EnableParticleFogHighlighting(bool enabled, float interpTime) // FUNCTION: SHH 0x10de6410 // STUB: SHH360 0x82af9a78
+#ifdef _XBOX
+void char_script_Alex::Flashlight_EnableParticleFogHighlighting(bool enabled, float interpTime) // FUNCTION: SHH360 0x82af9a78
 {
 	ASSERT(m_pAlex);
 	m_pAlex->m_LightFlashlight.EnableParticleFogHighlighting(enabled, interpTime);
 }
+#else
 
+
+
+
+
+
+void char_script_Alex::Flashlight_EnableParticleFogHighlighting(bool enabled, float interpTime) // FUNCTION: SHH 0x10de6410
+{
+	ASSERT(m_pAlex);
+	m_pAlex->m_LightFlashlight.EnableParticleFogHighlighting(enabled, interpTime);
+}
+#endif
 
 void char_script_Alex::Flashlight_Log(char* message) // FUNCTION: SHH 0x10de6490
 {
@@ -422,30 +422,8 @@ void char_script_Alex::InventoryItem_Restore(const TString& sWeaponName) // FUNC
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-void char_script_Alex::InvestigationCamera_SetFOV(float fov, float filterRatio) // FUNCTION: SHH 0x10de69a0 // STUB: SHH360 0x82afa578
+#ifdef _XBOX
+void char_script_Alex::InvestigationCamera_SetFOV(float fov, float filterRatio) // FUNCTION: SHH360 0x82afa578
 {
 	ICameraControl* pCamCtl = TGO::GetCameraManager()->FindDefaultCamera("Investigation");
 	TCamComInvestigation* pCCI = rtti_cast<TCamComInvestigation>(pCamCtl->FindComponent(0x24));
@@ -455,7 +433,29 @@ void char_script_Alex::InvestigationCamera_SetFOV(float fov, float filterRatio) 
 
 	pCCI->SetFOV(fov, filterRatio);
 }
+#else
 
+
+
+
+
+
+
+
+
+
+
+void char_script_Alex::InvestigationCamera_SetFOV(float fov, float filterRatio) // FUNCTION: SHH 0x10de69a0
+{
+	ICameraControl* pCamCtl = TGO::GetCameraManager()->FindDefaultCamera("Investigation");
+	TCamComInvestigation* pCCI = rtti_cast<TCamComInvestigation>(pCamCtl->FindComponent(0x24));
+
+	ASSERT(pCamCtl != NULL);
+	ASSERT(pCCI != NULL);
+
+	pCCI->SetFOV(fov, filterRatio);
+}
+#endif
 
 
 

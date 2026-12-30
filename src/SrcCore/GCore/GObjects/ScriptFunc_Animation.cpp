@@ -3411,21 +3411,21 @@ const TVector& scripting::TScriptCharacter::GetBonePos(TIDString boneID) // FUNC
 
 	return aimBone.rl;
 }
-const TVector& scripting::TScriptCharacter::GetBonePosByIndex(short boneIndex, int targetID) // FUNCTION: SHH 0x105ad260 // STUB: SHH360 0x82597890
+const TVector& scripting::TScriptCharacter::GetBonePosByIndex(short boneIndex, int targetID) // FUNCTION: SHH 0x105ad260 // FUNCTION: SHH360 0x82597890
 {
-
-
 
 
 	TMatrix4 boneWorld;
 
+	STD_XBOX_ONLY(ASSERTMSG(targetID, "Trying to get a bone pos for an invalid target.");)
 
-	ASSERTMSG(targetID, "Trying to get a bone pos for an invalid target.");
 
-	if (targetID > 0)
-	{
-		ICharacter* pTarget = rtti_cast<ICharacter>(TGO::GetObject(targetID, false));
-		ASSERT(pTarget);
+	STD_PC_ONLY(ASSERTMSG(targetID, "Trying to get a bone pos for an invalid target.");)
+	if (targetID > 0) {
+		ICharacter* pTarget = rtti_cast<ICharacter>(TGO::GetObject(targetID, false)); STD_XBOX_ONLY(ASSERT(pTarget);)
+
+
+		STD_PC_ONLY(ASSERT(pTarget);)
 		pTarget->GetBoneWorldMatrixByIndex(boneIndex, boneWorld);
 	}
 	else
@@ -3661,18 +3661,18 @@ void scripting::TScriptCharacter::AnimCam_Stop() // FUNCTION: SHH 0x105adf20 // 
 
 bool scripting::TScriptCharacter::AnimCam_IsPathObscured(int handle, int path, float rayLength0to1) // FUNCTION: SHH 0x105adf50 // FUNCTION: SHH360 0x82592030
 {
-#ifdef _XBOX
-	ASSERT(handle != -1);
-#else
 
-	ASSERT(handle != -1);
-#endif
+	STD_XBOX_ONLY(ASSERT(handle != -1);)
+
+
+	STD_PC_ONLY(ASSERT(handle != -1);)
 	if (handle == -1) return false;
-	return static_cast<IAnimCamManager*>(IAnimCamManager::GetSingleton())->IsObscured(handle, path, m_owner, 0.1f, rayLength0to1);
-}
-int scripting::TScriptCharacter::AnimCam_GetNumPaths(int handle) // FUNCTION: SHH 0x105adfd0 // STUB: SHH360 0x825920c0
-{
-	ASSERT(handle != -1);
+	return static_cast<IAnimCamManager*>(IAnimCamManager::GetSingleton())->IsObscured(handle, path, m_owner, 0.1f, rayLength0to1); }
+int scripting::TScriptCharacter::AnimCam_GetNumPaths(int handle) { // FUNCTION: SHH 0x105adfd0 // FUNCTION: SHH360 0x825920c0
+	STD_XBOX_ONLY(ASSERT(handle != -1);)
+
+
+	STD_PC_ONLY(ASSERT(handle != -1);)
 	if (handle == -1)
 		return 0;
 	return static_cast<IAnimCamManager*>(IAnimCamManager::GetSingleton())->GetNumPaths(handle);

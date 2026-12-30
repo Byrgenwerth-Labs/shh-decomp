@@ -98,6 +98,9 @@ static const char* g_pCharacterTextureSuffix = 0;
 #include "../../../Slayer/StdAudio/Compat/TSoundAPI.h"
 #include "../../../Slayer/StdGlobal/StdGlobalIDStringTable.h"
 #include "GCoreReal.h"
+#ifdef _XBOX
+static const char* pTeleportBehaviorDesc[] = { "Sequential", "Random", "Closest to player", "Farthest from player", NULL };
+#endif
 const char* pWatchDesc[] =
 {
 	"Standard",
@@ -117,14 +120,11 @@ const char* pWatchDesc[] =
 	"Physics",
 	NULL
 };
+#ifdef _XBOX
+static const char* pControllerDesc[] = { "Input Stream 1", "Input Stream 2", "Input Stream 3", "Input Stream 4", "Null", NULL };
+#endif
 #include "../GCoreTimers.h"
 #include "StdPlatformGuard.h"
-
-
-
-
-
-
 
 
 
@@ -1908,7 +1908,7 @@ bool ICharacter::CanDieFromDamage(const TGDamage* damage) // FUNCTION: SHH 0x105
 }
 
 
-void ICharacter::Prop_Serialize() // FUNCTION: SHH 0x10519ee0 // STUB: SHH360 0x8254b620
+void ICharacter::Prop_Serialize() // FUNCTION: SHH 0x10519ee0 // FUNCTION: SHH360 0x8254b620
 {
 	IObject::Prop_Serialize();
 
@@ -1922,8 +1922,9 @@ void ICharacter::Prop_Serialize() // FUNCTION: SHH 0x10519ee0 // STUB: SHH360 0x
 	GetClassScriptDef()->Prop_AddBool("Disable Occlusion Fading?", m_disallowNearFade, 0)->SetHelpText("Stop this particular character from fading when occluding player.");
 
 	GetClassScriptDef()->Prop_AddClr("Ambient light", reinterpret_cast<TRGB&>(m_ambient.r), 0)->SetHelpText("This is the ambient color applied to the materials of this entity (only applies to meshes)");
-
+#ifndef _XBOX
 	static const char* pControllerDesc[] = { "Input Stream 1", "Input Stream 2", "Input Stream 3", "Input Stream 4", "Null" };
+#endif
 	GetClassScriptDef()->Prop_AddDrp("Controller Id", (unsigned int&)inputId, 0, pControllerDesc, 5);
 	GetClassScriptDef()->Prop_AddInstPtr("Trigger When Hit", m_pTriggerWhenHit, 0);
 	GetClassScriptDef()->Prop_AddInstPtr("Trigger When Dying", m_pTriggerWhenDying, 0);
@@ -1946,8 +1947,12 @@ void ICharacter::Prop_Serialize() // FUNCTION: SHH 0x10519ee0 // STUB: SHH360 0x
 	GetClassScriptDef()->Prop_AddInstPtrList("Triggered from script 3", m_ddScriptTriggerEventList[3], 256, 0);
 	GetClassScriptDef()->Prop_AddInstPtrList("Triggered from script 4", m_ddScriptTriggerEventList[4], 256, 0);
 	GetClassScriptDef()->Prop_AddFlt("Delay Destroy", m_delayDestroy, 0, -1.0f, 1e38f)->SetHelpText("How long the character stays around after death.  Leave at 0 to use script defaults. Set to -1 to keep it around forever (not recommended).");
+#ifdef _XBOX
+	GetClassScriptDef()->Prop_AddDrp("Teleport Target Determination", (unsigned int&)m_nTeleportBehavior, 0, pTeleportBehaviorDesc, 4);
+#else
 	static const char* pTeleportDesc[] = { "Sequential", "Random", "Closest to player", "Farthest from player" };
 	GetClassScriptDef()->Prop_AddDrp("Teleport Target Determination", (unsigned int&)m_nTeleportBehavior, 0, pTeleportDesc, 4);
+#endif
 	GetClassScriptDef()->Prop_AddInstPtrList("Teleport Targets", m_dTeleportTarget, 32, 0, ITeleportTarget::GetRTTI());
 	GetClassScriptDef()->Prop_AddFlt("Stun Override", m_StunMaxPoints, 0, 1.0f, 100000.0f)->SetHelpText("This is the stun points the character");
 
@@ -1960,11 +1965,6 @@ void ICharacter::Prop_Serialize() // FUNCTION: SHH 0x10519ee0 // STUB: SHH360 0x
 
 	GetClassScriptDef()->Prop_AddBool("Use HiRes Shadows", m_UseHiResShadows, 0)->SetHelpText("TRUE means the character has much higher res shadows. Only use this for cinematic characters!");
 }
-
-
-
-
-
 
 
 
@@ -4207,12 +4207,12 @@ bool ICharacter::Event_Timer(const TEventParams_Timer& params) // FUNCTION: SHH 
 
 
 
-
-
-
-
-
-
+#ifdef _XBOX
+void ICharacter::Event_ReceivedMessage_Script(TScriptMessage* pMessage) // FUNCTION: SHH360 0x825312a8
+{
+	ASSERTMSG(pMessage->m_Size, TErrorString("Size of message structure must be initialized"));
+}
+#endif
 
 
 const char* ICharacter::Cine_GetScriptName() // FUNCTION: SHH 0x10522ff0 // FUNCTION: SHH360 0x82531328
@@ -4239,13 +4239,13 @@ TVector ICharacter::GetTranslation(scripting::TSequence* pSequence) // FUNCTION:
 
 
 
-
-void ICharacter::Event_ReceivedMessage_Script(TScriptMessage* pMessage) // FUNCTION: SHH 0x10522f40 // STUB: SHH360 0x825312a8
+#ifndef _XBOX
+void ICharacter::Event_ReceivedMessage_Script(TScriptMessage* pMessage) // FUNCTION: SHH 0x10522f40
 {
 	ASSERTMSG(pMessage->m_Size, TErrorString("Size of message structure must be initialized"));
 }
-void ICharacter::Cine_AdjustAnimationSpeed(float fElapsed) // FUNCTION: SHH 0x105231c0 // FUNCTION: SHH360 0x825314f0
-{
+#endif
+void ICharacter::Cine_AdjustAnimationSpeed(float fElapsed) { // FUNCTION: SHH 0x105231c0 // FUNCTION: SHH360 0x825314f0
 	STD_XBOX_ONLY(ASSERTMSG(m_pCinematics, TErrorString("NULL m_pCinematics. Internal Error. Tell Michel."));)
 
 
@@ -7195,9 +7195,13 @@ TGMAttachment* ICharacter::Attachment_AddWorld(const TIDString& strName, const T
 TGMAttachment* ICharacter::Attachment_Add(const TIDString& strName, const TMatrix4& worldPosition) // FUNCTION: SHH 0x1052ebf0
 {
 	ASSERTMSG(0, "ICharacter::Attachment_Add is horribly broken.");
+#endif
 	return 0;
 }
 
+#ifdef _XBOX
+TGMAttachment* ICharacter::Attachment_AddLocal(const TIDString& strName, const TMatrix4& localPosition, short boneIndex) // FUNCTION: SHH360 0x825322e0
+{
 
 
 
@@ -7212,22 +7216,18 @@ TGMAttachment* ICharacter::Attachment_Add(const TIDString& strName, const TMatri
 
 
 
-
-
-
-
-
-
-
-
+	ASSERTMSG(0, "ICharacter::Attachment_AddLocal is horribly broken.");
+	return 0;
+}
+#else
 
 
 TGMAttachment* ICharacter::Attachment_AddWorld(const TIDString& strName, const TMatrix4& worldPosition, short boneIndex) // FUNCTION: SHH 0x1052ec90
 {
 	ASSERTMSG(0, "ICharacter::Attachment_AddWorld is horribly broken.");
-#endif
 	return 0;
 }
+#endif
 
 ICharacter* ICharacter::GetEnemy(bool bIncludeSearchEnemy) // FUNCTION: SHH 0x1052ede0 // FUNCTION: SHH360 0x8253ee28
 {
@@ -7248,13 +7248,13 @@ ICharacter* ICharacter::GetEnemy(bool bIncludeSearchEnemy) // FUNCTION: SHH 0x10
 }
 
 
-
-TGMAttachment* ICharacter::Attachment_AddLocal(const TIDString& strName, const TMatrix4& localPosition, short boneIndex) // FUNCTION: SHH 0x1052ed30 // STUB: SHH360 0x825322e0
+#ifndef _XBOX
+TGMAttachment* ICharacter::Attachment_AddLocal(const TIDString& strName, const TMatrix4& localPosition, short boneIndex) // FUNCTION: SHH 0x1052ed30
 {
 	ASSERTMSG(0, "ICharacter::Attachment_AddLocal is horribly broken.");
 	return 0;
 }
-
+#endif
 void ICharacter::FX_Init() // FUNCTION: SHH 0x1052edd0 // FUNCTION: SHH360 0x82532358
 {
 }

@@ -2759,50 +2759,13 @@ void char_script_BaseCharacter::Nav_UpdateStickControl() // FUNCTION: SHH 0x10ac
 	c.Nav_UpdateRotation();
 	if (!(c.GetCurrentState() && c.GetCurrentState()->GetScore() == 6))
 		c.Nav_UpdateBlendRatio();
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 }
-
-
-
-
-
 void char_script_BaseCharacter::Nav_ClearDecel() // FUNCTION: SHH 0x10acd880 // FUNCTION: SHH360 0x82dd1be0
 { SCRIPT_CHARACTER_CONTEXT(char_script_BaseCharacter);
 	c.rLastNavZ = 0.0f; c.rLastNavX = 0.0f;
 	c.rCurNavZ = 0.0f; c.rCurNavX = 0.0f;
 
 }
-
 
 
 
@@ -2816,12 +2779,7 @@ void char_script_BaseCharacter::Nav_Reset() // FUNCTION: SHH 0x10acd8e0 // FUNCT
 			c.Anim_SetSpeed(1.0f, 0);
 		c.ResetIntendedFacingDir();
 	}
-
-
-
 }
-
-
 
 
 
@@ -2852,8 +2810,6 @@ float char_script_BaseCharacter::Nav_UpdateDecel(float& rLastNav) // FUNCTION: S
 }
 
 
-
-
 float char_script_BaseCharacter::Nav_UpdateAccel(float rCurNav, float rLastNav) // FUNCTION: SHH 0x10acdab0 // FUNCTION: SHH360 0x82dd1d78
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_BaseCharacter);
@@ -2875,17 +2831,7 @@ float char_script_BaseCharacter::Nav_UpdateAccel(float rCurNav, float rLastNav) 
 			rNewNav += (rCurNav < rLastNav) ? -rAccelInc : rAccelInc;
 	}
 	return rNewNav;
-
-
-
-
-
-
 }
-
-
-
-
 
 
 #ifndef _XBOX
@@ -3160,7 +3106,7 @@ void char_script_BaseCharacter::Nav_UpdateRotation() // FUNCTION: SHH 0x10acdc70
 	}
 }
 
-void char_script_BaseCharacter::Nav_UpdateBlendRatio() // FUNCTION: SHH 0x10acf860 // STUB: SHH360 0x82dd7370
+void char_script_BaseCharacter::Nav_UpdateBlendRatio() // FUNCTION: SHH 0x10acf860 // STUB: SHH360 0x82dd7370 // The Xbox addition of rRatioModifier still has reversed operands.
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_BaseCharacter);
 	if (c.bCharacterIsHuman && c.nav_State != STALKING && c.nav_State != WADING)
@@ -3170,7 +3116,7 @@ void char_script_BaseCharacter::Nav_UpdateBlendRatio() // FUNCTION: SHH 0x10acf8
 		if (bAllowUpdate)
 		{
 			const float rBlendInc = 0.05f;
-			float rRatioModifier = (c.IntendedBlendRatio == 0.0) ? (rBlendInc * -1.0) : rBlendInc;
+			float rRatioModifier = (c.IntendedBlendRatio == 0.0) ? (rBlendInc * -GCORE_REAL(1.0)) : rBlendInc;
 			rRatioModifier *= TTickTime::m_tps * c.GetElapsed();
 			c.ActualBlendRatio = MClamp(c.ActualBlendRatio + rRatioModifier, 0.0f, 1.0f);
 		}
@@ -3197,21 +3143,77 @@ void char_script_BaseCharacter::Nav_UpdateBlendRatio() // FUNCTION: SHH 0x10acf8
 
 
 
+
+
+
 void char_script_BaseCharacter::Nav_UpdateOmniBlend() // FUNCTION: SHH 0x10acfd60 // FUNCTION: SHH360 0x82dd1e60
 {
 
 
 	SCRIPT_CHARACTER_CONTEXT(char_script_BaseCharacter);
 	c.Setup4AnimAndCenterBlend(c.rCurNavX, c.rCurNavZ, c.rLastNavX, c.rLastNavZ, c.Stalk_InnerRadius, c.GetElapsed(), 20.0f);
+
 	c.Setup2AnimBlend(c.ActualBlendRatio);
 	c.UpdateBlendRatio(0, 1.0f);
 }
 
 
 
+#ifdef _XBOX
+bool char_script_BaseCharacter::Nav_PushCharacters(float rNudgeDist, float rRadius) // FUNCTION: SHH360 0x82ddb190
+{
+
+	SCRIPT_CHARACTER_CONTEXT(char_script_BaseCharacter);
+	bool bPushedACharacter = false;
+	const int iCharID = c.GetID();
+
+	TArray<scripting::TScriptCharacter*> dCharacters;
 
 
-bool char_script_BaseCharacter::Nav_PushCharacters(float rNudgeDist, float rRadius) // FUNCTION: SHH 0x10acfdf0 // FUNCTION: SHH360 0x82ddb190
+
+
+
+
+
+
+	dCharacters.SetAllocLength(100);
+	c.List_GetNearCharacters(dCharacters, rRadius);
+
+	for (int i = 0, Count = dCharacters.Length(); i < Count; ++i)
+	{
+		if (dCharacters[i]->Health_GetPoints() <= 0.0f)
+			continue;
+
+		bPushedACharacter = true;
+
+		TVector vNudgeDir = -dCharacters[i]->Target_DirLocal(iCharID);
+		vNudgeDir.x *= rNudgeDist;
+		vNudgeDir.y *= rNudgeDist;
+		vNudgeDir.z *= rNudgeDist;
+		dCharacters[i]->Phys_Nudge(vNudgeDir.x, 0.0f, vNudgeDir.z);
+	}
+
+
+
+	return bPushedACharacter;
+}
+
+
+
+
+
+void char_script_BaseCharacter::Melee_ChargeUpAttack(const char* sLabelName, int iStartTick, int iEndTick, int iChargedTick, float rMinAnimSpeed, float rMaxAnimSpeed, float rAnimAccel) // FUNCTION: SHH360 0x82dd1ee0
+{
+	SCRIPT_CHARACTER_CONTEXT(char_script_BaseCharacter);
+
+	const int iLastTick = c.Sequence_GetLength(0);
+
+	ASSERTMSG((iStartTick >= 0), "The start tick must be greater than zero.");
+	ASSERTMSG((iStartTick < iEndTick), "The start tick must be less than the end tick.");
+	ASSERTMSG((iEndTick < iLastTick), "The end tick must be less than the sequence's length.");
+#else
+
+bool char_script_BaseCharacter::Nav_PushCharacters(float rNudgeDist, float rRadius) // FUNCTION: SHH 0x10acfdf0
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_BaseCharacter);
 	bool bPushedACharacter = false;
@@ -3231,24 +3233,23 @@ bool char_script_BaseCharacter::Nav_PushCharacters(float rNudgeDist, float rRadi
 		dCharacters[i]->Phys_Nudge(vNudgeDir.x, 0.0f, vNudgeDir.z);
 	}
 	return bPushedACharacter;
-
-
-
-
-
 }
 
 
 
 
 
-void char_script_BaseCharacter::Melee_ChargeUpAttack(const char* sLabelName, int iStartTick, int iEndTick, int iChargedTick, float rMinAnimSpeed, float rMaxAnimSpeed, float rAnimAccel) // FUNCTION: SHH 0x10ad0010 // STUB: SHH360 0x82dd1ee0
+
+
+
+void char_script_BaseCharacter::Melee_ChargeUpAttack(const char* sLabelName, int iStartTick, int iEndTick, int iChargedTick, float rMinAnimSpeed, float rMaxAnimSpeed, float rAnimAccel) // FUNCTION: SHH 0x10ad0010
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_BaseCharacter);
 	const int iLastTick = c.Sequence_GetLength(0);
 	ASSERTMSG((iStartTick >= 0), "The start tick must be greater than zero.");
 	ASSERTMSG((iStartTick < iEndTick), "The start tick must be less than the end tick.");
 	ASSERTMSG((iEndTick < iLastTick), "The end tick must be less than the sequence's length.");
+#endif
 	const int iCurrentTick = c.Sequence_GetTick(0);
 	const bool bAfterWindow = iCurrentTick > iEndTick;
 	if (iCurrentTick <= iStartTick && c.tTicksSpentInSeq.time != 0.0f)
@@ -3295,7 +3296,6 @@ void char_script_BaseCharacter::Melee_ChargeUpAttack(const char* sLabelName, int
 	{
 		c.StopRumble("FallLite");
 	}
-
 
 
 
@@ -4081,14 +4081,7 @@ void char_script_BaseCharacter::Death_Enter() // FUNCTION: SHH 0x10ad3a40 // FUN
 
 	if (!c.bDoNotPlayDeathDialog)
 		c.PlayDialogLine("DIE", 0, true, false, 0);
-
-
-
-
 }
-
-
-
 
 void char_script_BaseCharacter::Death_Exit() // FUNCTION: SHH 0x10ad3b50 // FUNCTION: SHH360 0x82dd36d8
 {
@@ -4098,13 +4091,7 @@ void char_script_BaseCharacter::Death_Exit() // FUNCTION: SHH 0x10ad3b50 // FUNC
 	c.Coll_EnableAllDefensive(true);
 	c.Phys_RestoreCollisions();
 	c.Phys_ScaleMyGravity(1.0f);
-
-
-
 }
-
-
-
 
 void char_script_BaseCharacter::Death_SetAnim() // FUNCTION: SHH 0x10ad3ba0 // FUNCTION: SHH360 0x82dd3730
 {
@@ -4128,9 +4115,6 @@ void char_script_BaseCharacter::Death_SetAnim() // FUNCTION: SHH 0x10ad3ba0 // F
 		c.Blend(c.sDeath, nStartFrame, nBlendFrames, false);
 	}
 }
-
-
-
 
 void char_script_BaseCharacter::Death_UpdateState() // FUNCTION: SHH 0x10ad3c60 // FUNCTION: SHH360 0x82dd3810
 {
@@ -4169,39 +4153,7 @@ void char_script_BaseCharacter::Death_UpdateState() // FUNCTION: SHH 0x10ad3c60 
 #endif
 		}
 	}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 }
-
 
 void char_script_BaseCharacter::Death_KillCharacter(bool bPlayDeathAnim) // FUNCTION: SHH 0x10ad3e20 // FUNCTION: SHH360 0x82dd39e8
 {
@@ -4209,7 +4161,6 @@ void char_script_BaseCharacter::Death_KillCharacter(bool bPlayDeathAnim) // FUNC
 	c.bDoNotSetDeathAnimation = !bPlayDeathAnim;
 	c.SwitchState(13, bPlayDeathAnim);
 }
-
 
 void char_script_BaseCharacter::UpdateReactionTimer() // FUNCTION: SHH 0x10ad3e60 // FUNCTION: SHH360 0x82dd3a10
 {
@@ -4249,25 +4200,22 @@ void char_script_BaseCharacter::UpdateReactionTimer() // FUNCTION: SHH 0x10ad3e6
 		c.unkC60 = 0;
 	}
 #endif
-
 }
-
-
-bool char_script_BaseCharacter::InReactionForAmountOfTime(float rTime) // FUNCTION: SHH 0x10ad3fa0 // FUNCTION: SHH360 0x82dd3b90
+#ifdef _XBOX
+bool char_script_BaseCharacter::InReactionForAmountOfTime(float rTime) // FUNCTION: SHH360 0x82dd3b90
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_BaseCharacter);
-#ifdef _XBOX
+
 	if (tTimeInReaction.time >= rTime)
-#else
-	if (tReactionBuffer.time >= rTime)
-#endif
 		return true;
 	else
 		return false;
 
 }
 
-float char_script_BaseCharacter::UrgencyToMagnitude(EAIMoveUrgency eUrgency) // FUNCTION: SHH 0x10ad3fe0 // FUNCTION: SHH360 0x82dd3ba8
+
+
+float char_script_BaseCharacter::UrgencyToMagnitude(EAIMoveUrgency eUrgency) // FUNCTION: SHH360 0x82dd3ba8
 {
 	switch (eUrgency)
 	{
@@ -4283,6 +4231,73 @@ float char_script_BaseCharacter::UrgencyToMagnitude(EAIMoveUrgency eUrgency) // 
 
 
 
+bool char_script_BaseCharacter::Control_DetermineStickInput(bool bStick, float rTestAngle, float rAngleWidth) // FUNCTION: SHH360 0x82dd3c28
+{
+	SCRIPT_CHARACTER_CONTEXT(char_script_BaseCharacter);
+
+	ASSERTMSG((MAbs(rTestAngle) <= 180.0f), "Angle should not be greater than 180 or less than -180.");
+	ASSERTMSG((rAngleWidth >= 0.0f), "Angle width should be a positive value.");
+
+	const float rAngleAllowance = rAngleWidth * 0.5f;
+	const float rLowerAngleBound = rTestAngle - rAngleAllowance;
+	const float rUpperAngleBound = rTestAngle + rAngleAllowance;
+
+
+	float rStickAngle = bStick ? c.replicatedControls.ctrlAngle : c.replicatedControls.ctrlCameraAngle;
+
+
+	while (rStickAngle > rUpperAngleBound)
+		rStickAngle -= 360.0f;
+	while (rStickAngle < rLowerAngleBound)
+		rStickAngle += 360.0f;
+	if (rStickAngle >= rLowerAngleBound && rStickAngle <= rUpperAngleBound)
+		return true;
+
+	return false;
+}
+
+#else
+
+
+
+
+bool char_script_BaseCharacter::InReactionForAmountOfTime(float rTime) // FUNCTION: SHH 0x10ad3fa0
+{
+	SCRIPT_CHARACTER_CONTEXT(char_script_BaseCharacter);
+
+	if (tReactionBuffer.time >= rTime)
+		return true;
+	else
+		return false;
+}
+
+
+
+
+float char_script_BaseCharacter::UrgencyToMagnitude(EAIMoveUrgency eUrgency) // FUNCTION: SHH 0x10ad3fe0
+{
+	switch (eUrgency)
+	{
+	case MOVEURGENCY_Stopped:
+		return 0.0f;
+
+	case MOVEURGENCY_None:
+		return 0.4f;
+
+	case MOVEURGENCY_FastWalk:
+		return 0.7f;
+
+	case MOVEURGENCY_Jog:
+		return 0.85f;
+
+	case MOVEURGENCY_Run:
+		return 1.0f;
+
+	default:
+		return 0.5f;
+
+	}
+}
 
 
 
@@ -4293,22 +4308,7 @@ float char_script_BaseCharacter::UrgencyToMagnitude(EAIMoveUrgency eUrgency) // 
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-bool char_script_BaseCharacter::Control_DetermineStickInput(bool bStick, float rTestAngle, float rAngleWidth) // FUNCTION: SHH 0x10ad4040 // STUB: SHH360 0x82dd3c28
+bool char_script_BaseCharacter::Control_DetermineStickInput(bool bStick, float rTestAngle, float rAngleWidth) // FUNCTION: SHH 0x10ad4040
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_BaseCharacter);
 	ASSERTMSG((MAbs(rTestAngle) <= 180.0f), "Angle should not be greater than 180 or less than -180.");
@@ -4325,7 +4325,7 @@ bool char_script_BaseCharacter::Control_DetermineStickInput(bool bStick, float r
 		return true;
 	return false;
 }
-
+#endif
 void char_script_BaseCharacter::DisplayButtonPressPrompt(bool bTrigger, int iButtonID) // FUNCTION: SHH 0x10ad4290 // FUNCTION: SHH360 0x82dd3d90
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_BaseCharacter);

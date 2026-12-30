@@ -681,24 +681,14 @@ void TWeaponComponentMelee::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION:
 	f.XML_Element("AttackCapsule", m_AttackCapsule);
 }
 
-
-
-
-
 TWeaponAttackCapsule::TWeaponAttackCapsule() // FUNCTION: SHH 0x104639d0 // FUNCTION: SHH360 0x824ba068
 : m_originOffset(0.0f, 0.0f, 0.0f), m_endPoint(0.0f, 0.0f, 0.0f), m_radius(0.0f), m_autoGen(true), m_scaleRadiusOverride(0.0f), m_scaleLengthOverride(0.0f)
 {
 }
 
 
-
-
-
-
-
-
-
-void TWeaponAttackCapsule::Init(IWeapon* weapon) // FUNCTION: SHH 0x10463a80 // STUB: SHH360 0x824ba448
+#ifdef _XBOX
+void TWeaponAttackCapsule::Init(IWeapon* weapon) // FUNCTION: SHH360 0x824ba448
 {
 	if (m_autoGen) {
 		TGMMesh* mesh = weapon->Mesh();
@@ -706,6 +696,17 @@ void TWeaponAttackCapsule::Init(IWeapon* weapon) // FUNCTION: SHH 0x10463a80 // 
 		const TBoundSphere* boundSphere = mesh->m_pModel->GetBoundingSphere();
 		const TBoundBox* boundBox = mesh->m_pModel->GetBoundingBox();
 		ASSERT(boundSphere && boundBox);
+#else
+
+void TWeaponAttackCapsule::Init(IWeapon* weapon) // FUNCTION: SHH 0x10463a80
+{
+	if (m_autoGen) {
+		TGMMesh* mesh = weapon->Mesh();
+		ASSERTMSG(mesh, TErrorString("Weapon '%s_%d' does not have a mesh, cannot create attack capsule.", weapon->GetName(), weapon->GetID()));
+		const TBoundSphere* boundSphere = mesh->m_pModel->GetBoundingSphere();
+		const TBoundBox* boundBox = mesh->m_pModel->GetBoundingBox();
+		ASSERT(boundSphere && boundBox);
+#endif
 		TVector boxCenter = boundBox->GetCenter();
 		m_originOffset = m_endPoint = boundBox->m_vMin;
 		TVector dims = boundBox->m_vMax - boundBox->m_vMin;
@@ -729,7 +730,6 @@ void TWeaponAttackCapsule::Init(IWeapon* weapon) // FUNCTION: SHH 0x10463a80 // 
 		}
 	}
 }
-
 
 
 

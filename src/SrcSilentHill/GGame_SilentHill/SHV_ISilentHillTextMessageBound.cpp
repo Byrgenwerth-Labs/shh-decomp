@@ -946,32 +946,6 @@ void ISHTextMessageBoundManager::Tick(const TGTickParams& params) // FUNCTION: S
 }
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 bool ISHTextMessageBoundManager::Init() // FUNCTION: SHH 0x10d5d840 // FUNCTION: SHH360 0x82a9f938
 {
 	if (!IEntity::Init())
@@ -984,51 +958,78 @@ bool ISHTextMessageBoundManager::Init() // FUNCTION: SHH 0x10d5d840 // FUNCTION:
 	return true;
 }
 
-
-
-
-void TTextMessageBoundSector::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x10d5d8b0 // STUB: SHH360 0x82aa8ad8
+#ifdef _XBOX
+void TTextMessageBoundSector::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH360 0x82aa8ad8
 {
 	pScriptDef->Prop_AddGrpList_("HullData", m_dHulls, 256, 0, __FILE__, __LINE__);
 }
 
-void TTextMessageBoundHull::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x10d5d8f0 // FUNCTION: SHH360 0x82a9d6a0
+void TTextMessageBoundHull::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH360 0x82a9d6a0
+{
+	// Keep the original spelling of the serialized property.
+	pScriptDef->Prop_AddIntList("BoundIndicies", m_dBoundIndices, 256, 0, INT_MIN, INT_MAX);
+}
+TTextMessageBound::TTextMessageBound() // FUNCTION: SHH360 0x82aa1588
+	: m_acceptableAngle(45.0f), m_linkedItemDepth(20.0f),
+	  m_linkedItemXRotation(0.0f), m_linkedItemYRotation(0.0f), m_linkedItemZRotation(0.0f),
+	  m_currentIndex(0),
+	  m_bDisplayAutomatically(false),
+	  m_bUnderLDControl(false),
+	  m_bImmobilizePlayer(false),
+	  m_bBlurScreen(false),
+	  m_bActive(false),
+	  m_bAllowStickInput(false),
+	  m_bRequiresBackButtonToExit(false),
+	  m_bCannotExitManually(false),
+	  m_bExitWhenCombatWheelActive(false),
+	  m_bExitWhenQuickInventoryActive(false),
+	  m_bCannotBackOut(false), m_TickEnabled(false), m_InBound(false)
+{
+}
+#else
+void TTextMessageBoundSector::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x10d5d8b0
+{
+	pScriptDef->Prop_AddGrpList_("HullData", m_dHulls, 256, 0, __FILE__, __LINE__);
+}
+#endif
+#ifdef _XBOX
+void TTextMessageBound::Init() // FUNCTION: SHH360 0x82a9ed78
+{
+	m_bound.Init();
+}
+
+void TTextMessageBound::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH360 0x82aa6130
+{
+	pScriptDef->Prop_AddGrpList_("Text Data List", m_dTextTagList, 32, 0, __FILE__, __LINE__)->SetHelpText("Entries in the strings file.");
+#else
+
+void TTextMessageBoundHull::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x10d5d8f0
 {
 	// Keep the original spelling of the serialized property.
 	pScriptDef->Prop_AddIntList("BoundIndicies", m_dBoundIndices, 256, 0, INT_MIN, INT_MAX);
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-TTextMessageBound::TTextMessageBound() // FUNCTION: SHH 0x10d5d930 // FUNCTION: SHH360 0x82aa1588
-	: m_acceptableAngle(45.0f), m_linkedItemDepth(20.0f), m_linkedItemXRotation(0.0f), m_linkedItemYRotation(0.0f), m_linkedItemZRotation(0.0f), m_currentIndex(0),
-	  m_bDisplayAutomatically(false), m_bUnderLDControl(false), m_bImmobilizePlayer(false), m_bBlurScreen(false), m_bActive(false), m_bAllowStickInput(false), m_bRequiresBackButtonToExit(false), m_bCannotExitManually(false), m_bExitWhenCombatWheelActive(false), m_bExitWhenQuickInventoryActive(false), m_bCannotBackOut(false), m_TickEnabled(false), m_InBound(false)
+TTextMessageBound::TTextMessageBound() // FUNCTION: SHH 0x10d5d930
+	: m_acceptableAngle(45.0f), m_linkedItemDepth(20.0f),
+	  m_linkedItemXRotation(0.0f), m_linkedItemYRotation(0.0f), m_linkedItemZRotation(0.0f),
+	  m_currentIndex(0),
+	  m_bDisplayAutomatically(false), m_bUnderLDControl(false),
+	  m_bImmobilizePlayer(false), m_bBlurScreen(false), m_bActive(false),
+	  m_bAllowStickInput(false), m_bRequiresBackButtonToExit(false),
+	  m_bCannotExitManually(false), m_bExitWhenCombatWheelActive(false),
+	  m_bExitWhenQuickInventoryActive(false), m_bCannotBackOut(false),
+	  m_TickEnabled(false), m_InBound(false)
 {}
 
-void TTextMessageBound::Init() // FUNCTION: SHH 0x10d5dae0 // FUNCTION: SHH360 0x82a9ed78
+void TTextMessageBound::Init() // FUNCTION: SHH 0x10d5dae0
 {
 	m_bound.Init();
 }
 
-void TTextMessageBound::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x10d5db00 // STUB: SHH360 0x82aa6130
+void TTextMessageBound::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x10d5db00
 {
 	pScriptDef->Prop_AddGrpList_("Text Data List", m_dTextTagList, 32, 0, __FILE__, __LINE__)->SetHelpText("Entries in the strings file.");
+#endif
 	pScriptDef->Prop_AddInstPtr("Trigger On Exit", m_pTriggerOnExit, 0)->SetHelpText("The object to trigger when message gets closed (intentionally or interrupted by an enemy)");
 	pScriptDef->Prop_AddInstPtr("Trigger On Finished", m_pTriggerOnFinished, 0)->SetHelpText("The object to trigger when the player buttons through the entire message.");
 	pScriptDef->Prop_AddInstPtr("Trigger On Use", m_pTriggerOnUse, 0)->SetHelpText("The object to trigger every time the player opens the message.");
@@ -1050,7 +1051,6 @@ void TTextMessageBound::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 
 	pScriptDef->Prop_AddIDStr("Invitation Message", m_actionPromptTag, 0)->SetHelpText("The Invitation Message to display to the player, from the strings file.");
 	m_bound.Prop_Serialize(pScriptDef);
 }
-
 void TTextMessageBound::Tick(const TMatrix4& playerMatrix) // FUNCTION: SHH 0x10d5dee0 // FUNCTION: SHH360 0x82aa6468
 {
 	if (m_bound.PointInBound(TVector(playerMatrix.rl)))
@@ -2085,7 +2085,7 @@ template IInstance* TScriptDefTemplate<ISHTextMessageBoundManager>::CreateDefaul
 // FUNCTION: SHH 0x10d6a760 ??$MoveOpt@PAUTTextMessageBound@@PAU1@@detail@opt@@YAXPAUTTextMessageBound@@00U?$IsPODTag@$0A@@01@@Z // FUNCTION: SHH360 0x82aa7428
 // FUNCTION: SHH 0x10d63f60 ??$Prop_AddGrpList__@UTTextMessageBoundData@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTTextMessageBoundData@@@@FG0H@Z // FUNCTION: SHH360 0x82aa4d68
 template TProperty* TPropertySystem::Prop_AddGrpList__<TTextMessageBoundData, TScriptDef>(const char*, TArray<TTextMessageBoundData>&, short, unsigned short, const char*, int);
-// FUNCTION: SHH 0x10d64490 ??$Prop_AddGrpList__@UTTextMessageBoundSector@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTTextMessageBoundSector@@@@FG0H@Z // STUB: SHH360 0x82aa94b8
+// FUNCTION: SHH 0x10d64490 ??$Prop_AddGrpList__@UTTextMessageBoundSector@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTTextMessageBoundSector@@@@FG0H@Z // FUNCTION: SHH360 0x82aa94b8
 template TProperty* TPropertySystem::Prop_AddGrpList__<TTextMessageBoundSector, TScriptDef>(const char*, TArray<TTextMessageBoundSector>&, short, unsigned short, const char*, int);
 // FUNCTION: SHH 0x10d647b0 ??$Prop_AddGrpList__@UTTextMessageBound@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTTextMessageBound@@@@FG0H@Z // FUNCTION: SHH360 0x82aa8710
 template TProperty* TPropertySystem::Prop_AddGrpList__<TTextMessageBound, TScriptDef>(const char*, TArray<TTextMessageBound>&, short, unsigned short, const char*, int);

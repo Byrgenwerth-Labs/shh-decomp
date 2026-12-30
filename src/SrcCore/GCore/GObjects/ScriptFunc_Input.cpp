@@ -960,39 +960,39 @@ float scripting::TScriptCharacter::grCtrl_Speed(int backtick) // FUNCTION: SHH 0
 
 	float rX = grCtrl_X(backtick);
 	float rZ = grCtrl_Z(backtick);
-
-	STD_XBOX_ONLY(ASSERTMSG(MValidFloat(rX), TErrorString("Ctrl speed compute x: %.2f", rX));)
-	STD_XBOX_ONLY(ASSERTMSG(MValidFloat(rZ), TErrorString("Ctrl speed compute z: %.2f", rZ));)
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-	STD_PC_ONLY(ASSERTMSG(MValidFloat(rX), TErrorString("Ctrl speed compute x: %.2f", rX));)
-	STD_PC_ONLY(ASSERTMSG(MValidFloat(rZ), TErrorString("Ctrl speed compute z: %.2f", rZ));)
-
+#ifdef _XBOX
+	ASSERTMSG(MValidFloat(rX), TErrorString("Ctrl speed compute x: %.2f", rX));
+	ASSERTMSG(MValidFloat(rZ), TErrorString("Ctrl speed compute z: %.2f", rZ));
 	return MathMin(1.0f, sqrtf(rX * rX + rZ * rZ));
-
-
-
-
 }
 
-float scripting::TScriptCharacter::grCtrl_CameraSpeed(int backtick) // FUNCTION: SHH 0x105bf930 // STUB: SHH360 0x825a2ec0
+
+
+
+
+
+float scripting::TScriptCharacter::grCtrl_CameraSpeed(int backtick) // FUNCTION: SHH360 0x825a2ec0
+{
+
+	float rX = 0.0f;
+	float rZ = 0.0f;
+
+	const TCommandState& CommandCamX = static_cast<TCommandManager*>(TCommandManager::GetSingleton())->GetCommandState(TInputStreamId(m_owner->inputId), TCommandId(0x13), true, backtick);
+	const TCommandState& CommandCamZ = static_cast<TCommandManager*>(TCommandManager::GetSingleton())->GetCommandState(TInputStreamId(m_owner->inputId), TCommandId(0x14), true, backtick);
+	rX = CommandCamX.m_Info.m_value;
+	rZ = CommandCamZ.m_Info.m_value;
+#else
+	ASSERTMSG(MValidFloat(rX), TErrorString("Ctrl speed compute x: %.2f", rX));
+	ASSERTMSG(MValidFloat(rZ), TErrorString("Ctrl speed compute z: %.2f", rZ));
+	return MathMin(1.0f, sqrtf(rX * rX + rZ * rZ)); }
+#endif
+	STD_XBOX_ONLY(ASSERTMSG(MValidFloat(rX), TErrorString("Ctrl speed compute x: %.2f", rX));)
+	STD_XBOX_ONLY(ASSERTMSG(MValidFloat(rZ), TErrorString("Ctrl speed compute z: %.2f", rZ));)
+#ifndef _XBOX
+
+
+
+float scripting::TScriptCharacter::grCtrl_CameraSpeed(int backtick) // FUNCTION: SHH 0x105bf930
 {
 
 	float rLength = 0.0f;
@@ -1009,8 +1009,8 @@ float scripting::TScriptCharacter::grCtrl_CameraSpeed(int backtick) // FUNCTION:
 
 	ASSERTMSG(MValidFloat(rX), TErrorString("Ctrl speed compute x: %.2f", rX));
 	ASSERTMSG(MValidFloat(rZ), TErrorString("Ctrl speed compute z: %.2f", rZ));
+#endif
 	return MathMin(1.0f, sqrtf(rX * rX + rZ * rZ));
-
 }
 
 void scripting::TScriptCharacter::PlayRumble(const char* name, float time, float fadeUpTime, float fadeDownTime, bool bLoop, float range) // FUNCTION: SHH 0x105bfb50 // FUNCTION: SHH360 0x825a3008
